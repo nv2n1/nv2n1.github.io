@@ -8,157 +8,43 @@ url: "/docs/linux/man/1-perlxs/"
 description: "perlxs – XS language reference manual"
 ---
 
-<p> perlxs &#8211; XS language reference manual </p>
-<h2>DESCRIPTION</h2>
-<h3>Introduction</h3>
-<p> XS is an interface description file format used to create an extension interface between Perl and C code (or a C library) which one wishes to use with Perl. The XS interface is combined with the library to create a new library which can then be either dynamically loaded or statically linked into perl. The XS interface description is written in the XS language and is the core component of the Perl extension interface. </p>
-<p> Before writing XS, read the &#8220;CAVEATS&#8221; section below. </p>
-<p> An <code>XSUB</code> forms the basic unit of the XS interface. After compilation by the <code>xsubpp</code> compiler, each XSUB amounts to a C function definition which will provide the glue between Perl calling conventions and C calling conventions. </p>
-<p> The glue code pulls the arguments from the Perl stack, converts these Perl values to the formats expected by a C function, call this C function, transfers the return values of the C function back to Perl. Return values here may be a conventional C return value or any C function arguments that may serve as output parameters. These return values may be passed back to Perl either by putting them on the Perl stack, or by modifying the arguments supplied from the Perl side. </p>
-<p> The above is a somewhat simplified view of what really happens. Since Perl allows more flexible calling conventions than C, XSUBs may do much more in practice, such as checking input parameters for validity, throwing exceptions (or returning undef/empty list) if the return value from the C function indicates failure, calling different C functions based on numbers and types of the arguments, providing an object-oriented interface, etc. </p>
-<p> Of course, one could write such glue code directly in C. However, this would be a tedious task, especially if one needs to write glue for multiple C functions, and/or one is not familiar enough with the Perl stack discipline and other such arcana. XS comes to the rescue here: instead of writing this glue C code in long-hand, one can write a more concise short-hand <i>description</i> of what should be done by the glue, and let the XS compiler <code>xsubpp</code> handle the rest. </p>
-<p> The XS language allows one to describe the mapping between how the C routine is used, and how the corresponding Perl routine is used. It also allows creation of Perl routines which are directly translated to C code and which are not related to a pre-existing C function. In cases when the C interface coincides with the Perl interface, the XSUB declaration is almost identical to a declaration of a C function (in K&amp;R style). In such circumstances, there is another tool called <tt>&quot;h2xs&quot;</tt> that is able to translate an entire C header file into a corresponding XS file that will provide glue to the functions/macros described in the header file. </p>
-<p> The XS compiler is called <code>xsubpp</code>. This compiler creates the constructs necessary to let an XSUB manipulate Perl values, and creates the glue necessary to let Perl call the XSUB. The compiler uses <code>typemaps</code> to determine how to map C function parameters and output values to Perl values and back. The default typemap (which comes with Perl) handles many common C types. A supplementary typemap may also be needed to handle any special structures and types for the library being linked. For more information on typemaps, see perlxstypemap. </p>
-<p> A file in XS format starts with a C language section which goes until the first <tt>&quot;MODULE =&quot;</tt> directive. Other XS directives and XSUB definitions may follow this line. The &#8220;language&#8221; used in this part of the file is usually referred to as the XS language. <code>xsubpp</code> recognizes and skips POD (see perlpod) in both the C and XS language sections, which allows the XS file to contain embedded documentation. </p>
-<p> See perlxstut for a tutorial on the whole extension creation process. </p>
-<p> Note: For some extensions, Dave Beazley&#8217;s SWIG system may provide a significantly more convenient mechanism for creating the extension glue code. See &lt;<a rel="nofollow" href="http://www.swig.org/">http://www.swig.org/</a>&gt; for more information.</p>
-<h3>On The Road</h3>
-<p> Many of the examples which follow will concentrate on creating an interface between Perl and the ONC+ RPC bind library functions. The <code>rpcb_gettime()</code> function is used to demonstrate many features of the XS language. This function has two parameters; the first is an input parameter and the second is an output parameter. The function also returns a status value. </p>
-<pre><code>
-bool_t rpcb_gettime(const char *host, time_t *timep);
-</code></pre>
-<p> From C this function will be called with the following statements. </p>
-<p>#include &lt;rpc/rpc.h&gt;<br/>
-bool_t status;<br/>
-time_t timep;<br/>
-status = rpcb_gettime(&#8220;localhost&#8221;, &amp;timep);</p>
-<p> If an XSUB is created to offer a direct translation between this function and Perl, then this XSUB will be used from Perl with the following code. The <tt>$status</tt> and <tt>$timep</tt> variables will contain the output of the function. </p>
-<p>use RPC;<br/>
-$status = rpcb_gettime(&#8220;localhost&#8221;, $timep);</p>
-<p> The following XS file shows an XS subroutine, or XSUB, which demonstrates one possible interface to the <code>rpcb_gettime()</code> function. This XSUB represents a direct translation between C and Perl and so preserves the interface even from Perl. This XSUB will be invoked from Perl with the usage shown above. Note that the first three #include statements, for <tt>&quot;EXTERN.h&quot;</tt>, <tt>&quot;perl.h&quot;</tt>, and <tt>&quot;XSUB.h&quot;</tt>, will always be present at the beginning of an XS file. This approach and others will be expanded later in this document. A #define for <tt>&quot;PERL_NO_GET_CONTEXT&quot;</tt> should be present to fetch the interpreter context more efficiently, see perlguts for details. </p>
-<p>#define PERL_NO_GET_CONTEXT<br/>
-#include &#8220;EXTERN.h&#8221;<br/>
-#include &#8220;XSUB.h&#8221;<br/>
-#include &#8220;perl.h&#8221;<br/>
-#include &lt;rpc/rpc.h&gt;<br/>
-MODULE = RPC PACKAGE = RPC<br/>
-    bool_t<br/>
-    rpcb_gettime(host, timep)<br/>
-char *host<br/>
-    time_t &amp;timep<br/>
-        OUTPUT : timep</p>
-<p> Any extension to Perl, including those containing XSUBs, should have a Perl module to serve as the bootstrap which pulls the extension into Perl. This module will export the extension&#8217;s functions and variables to the Perl program and will cause the extension&#8217;s XSUBs to be linked into Perl. The following module will be used for most of the examples in this document and should be used from Perl with the <tt>&quot;use&quot;</tt> command as shown earlier. Perl modules are explained in more detail later in this document. </p>
-<p>package RPC;<br/>
-require Exporter;<br/>
-require DynaLoader;<br/>
-@ISA = qw(Exporter DynaLoader);<br/>
-@EXPORT = qw(rpcb_gettime);<br/>
-bootstrap RPC;<br/>
-1;</p>
-<p> Throughout this document a variety of interfaces to the <code>rpcb_gettime()</code> XSUB will be explored. The XSUBs will take their parameters in different orders or will take different numbers of parameters. In each case the XSUB is an abstraction between Perl and the real C <code>rpcb_gettime()</code> function, and the XSUB must always ensure that the real <code>rpcb_gettime()</code> function is called with the correct parameters. This abstraction will allow the programmer to create a more Perl-like interface to the C function.</p>
-<h3>The Anatomy of an XSUB</h3>
-<p> The simplest XSUBs consist of 3 parts: a description of the return value, the name of the XSUB routine and the names of its arguments, and a description of types or formats of the arguments. </p>
-<p> The following XSUB allows a Perl program to access a C library function called <code>sin()</code>. The XSUB will imitate the C function which takes a single argument and returns a single value. </p>
-<pre>
-     double
-     sin(x)
-       double x
+<p>perlxs – XS language reference manual</p> <h2>DESCRIPTION</h2> <h3>Introduction</h3>
+<p>XS is an interface description file format used to create an extension interface between Perl and C code (or a C library) which one wishes to use with Perl. The XS interface is combined with the library to create a new library which can then be either dynamically loaded or statically linked into perl. The XS interface description is written in the XS language and is the core component of the Perl extension interface.</p>
+<p>This documents the XS language, but it's important to first note that XS code has full access to system calls including C library functions. It thus has the capability of interfering with things that the Perl core or other modules have set up, such as signal handlers or file handles. It could mess with the memory, or any number of harmful things. Don't. Further detail is in perlclib, which you should read before actually writing any production XS.</p>
+<p>An <b>XSUB</b> forms the basic unit of the XS interface. After compilation by the <b>xsubpp</b> compiler, each XSUB amounts to a C function definition which will provide the glue between Perl calling conventions and C calling conventions.</p>
+<p>The glue code pulls the arguments from the Perl stack, converts these Perl values to the formats expected by a C function, calls this C function, and then transfers the return values of the C function back to Perl. Return values here may be a conventional C return value or any C function arguments that may serve as output parameters. These return values may be passed back to Perl either by putting them on the Perl stack, or by modifying the arguments supplied from the Perl side.</p>
+<p>The above is a somewhat simplified view of what really happens. Since Perl allows more flexible calling conventions than C, XSUBs may do much more in practice, such as checking input parameters for validity, throwing exceptions (or returning undef/empty list) if the return value from the C function indicates failure, calling different C functions based on numbers and types of the arguments, providing an object-oriented interface, etc.</p>
+<p>Of course, one could write such glue code directly in C. However, this would be a tedious task, especially if one needs to write glue for multiple C functions, and/or one is not familiar enough with the Perl stack discipline and other such arcana. XS comes to the rescue here: instead of writing this glue C code in long-hand, one can write a more concise short-hand <i>description</i> of what should be done by the glue, and let the XS compiler <b>xsubpp</b> handle the rest.</p>
+<p>The XS language allows one to describe the mapping between how the C routine is used, and how the corresponding Perl routine is used. It also allows creation of Perl routines which are directly translated to C code and which are not related to a pre-existing C function. In cases when the C interface coincides with the Perl interface, the XSUB declaration is almost identical to a declaration of a C function (in K&amp;R style). In such circumstances, there is another tool called &quot;h2xs&quot; that is able to translate an entire C header file into a corresponding XS file that will provide glue to the functions/macros described in the header file.</p>
+<p>The XS compiler is called <b>xsubpp</b>. This compiler creates the constructs necessary to let an XSUB manipulate Perl values, and creates the glue necessary to let Perl call the XSUB. The compiler uses <b>typemaps</b> to determine how to map C function parameters and output values to Perl values and back. The default typemap (which comes with Perl) handles many common C types. A supplementary typemap may also be needed to handle any special structures and types for the library being linked. For more information on typemaps, see perlxstypemap.</p>
+<p>A file in XS format starts with a C language section which goes until the first &quot;MODULE =&quot; directive. Other XS directives and XSUB definitions may follow this line. The &quot;language&quot; used in this part of the file is usually referred to as the XS language. <b>xsubpp</b> recognizes and skips POD (see perlpod) in both the C and XS language sections, which allows the XS file to contain embedded documentation.</p>
+<p>See perlxstut for a tutorial on the whole extension creation process.</p>
+<p>Note: For some extensions, Dave Beazley's SWIG system may provide a significantly more convenient mechanism for creating the extension glue code. See &lt;http://www.swig.org/&gt; for more information.</p>
+<p>For simple bindings to C libraries as well as other machine code libraries, consider instead using the much simpler libffi &lt;http://sourceware.org/libffi/&gt; interface via CPAN modules like FFI::Platypus or FFI::Raw.</p> <h3>On The Road</h3>
+<p>Many of the examples which follow will concentrate on creating an interface between Perl and the ONC+ RPC bind library functions. The <b>rpcb_gettime()</b> function is used to demonstrate many features of the XS language. This function has two parameters; the first is an input parameter and the second is an output parameter. The function also returns a status value.</p>
+
+<pre>        bool_t rpcb_gettime(const char *host, time_t *timep);
 </pre>
-<p> Optionally, one can merge the description of types and the list of argument names, rewriting this as </p>
-<pre>
-     double
-     sin(double x)
+<p>From C this function will be called with the following statements.</p>
+
+<pre>     #include &lt;rpc/rpc.h&gt;
+     bool_t status;
+     time_t timep;
+     status = rpcb_gettime( &quot;localhost&quot;, &amp;timep );
 </pre>
-<p> This makes this XSUB look similar to an ANSI C declaration. An optional semicolon is allowed after the argument list, as in </p>
-<p>double<br/>
-sin(double x);</p>
-<p> Parameters with C pointer types can have different semantic: C functions with similar declarations </p>
-<p>bool string_looks_as_a_number(char *s);<br/>
-bool make_char_uppercase(char *c);</p>
-<p> are used in absolutely incompatible manner. Parameters to these functions could be described <code>xsubpp</code> like this: </p>
-<pre>
-     char *  s
-     char    &amp;c
+<p>If an XSUB is created to offer a direct translation between this function and Perl, then this XSUB will be used from Perl with the following code. The $status and $timep variables will contain the output of the function.</p>
+
+<pre>     use RPC;
+     $status = rpcb_gettime( &quot;localhost&quot;, $timep );
 </pre>
-<p> Both these XS declarations correspond to the <tt>&quot;char*&quot;</tt> C type, but they have different semantics, see &#8220;The &amp; Unary Operator&#8221;. </p>
-<p> It is convenient to think that the indirection operator <tt>&quot;*&quot;</tt> should be considered as a part of the type and the address operator <tt>&quot;&amp;&quot;</tt> should be considered part of the variable. See perlxstypemap for more info about handling qualifiers and unary operators in C types. </p>
-<p> The function name and the return type must be placed on separate lines and should be flush left-adjusted. </p>
-<p>INCORRECT CORRECT double sin(x)<br/>
-double double x sin(x)<br/>
-double x</p>
-<p> The rest of the function description may be indented or left-adjusted. The following example shows a function with its body left-adjusted. Most examples in this document will indent the body for better readability. </p>
-<pre>
-  CORRECT
-  double
-  sin(x)
-  double x
-</pre>
-<p> More complicated XSUBs may contain many other sections. Each section of an XSUB starts with the corresponding keyword, such as INIT: or CLEANUP:. However, the first two lines of an XSUB always contain the same data: descriptions of the return type and the names of the function and its parameters. Whatever immediately follows these is considered to be an INPUT: section unless explicitly marked with another keyword. (See &#8220;The INPUT: Keyword&#8221;.) </p>
-<p> An XSUB section continues until another section-start keyword is found.</p>
-<h3>The Argument Stack</h3>
-<p> The Perl argument stack is used to store the values which are sent as parameters to the XSUB and to store the XSUB&#8216;s return value(s). In reality all Perl functions (including non-XSUB ones) keep their values on this stack all the same time, each limited to its own range of positions on the stack. In this document the first position on that stack which belongs to the active function will be referred to as position 0 for that function. </p>
-<p> XSUBs refer to their stack arguments with the macro <code>ST</code><code>(x)</code>, where <i>x</i> refers to a position in this XSUB&#8216;s part of the stack. Position 0 for that function would be known to the XSUB as <code>ST</code>(0). The XSUB&#8216;s incoming parameters and outgoing return values always begin at <code>ST</code>(0). For many simple cases the <code>xsubpp</code> compiler will generate the code necessary to handle the argument stack by embedding code fragments found in the typemaps. In more complex cases the programmer must supply the code.</p>
-<h3>The RETVAL Variable</h3>
-<p> The RETVAL variable is a special C variable that is declared automatically for you. The C type of RETVAL matches the return type of the C library function. The <code>xsubpp</code> compiler will declare this variable in each XSUB with non-<tt>&quot;void&quot;</tt> return type. By default the generated C function will use RETVAL to hold the return value of the C library function being called. In simple cases the value of RETVAL will be placed in <code>ST</code>(0) of the argument stack where it can be received by Perl as the return value of the XSUB. </p>
-<p> If the XSUB has a return type of <tt>&quot;void&quot;</tt> then the compiler will not declare a RETVAL variable for that function. When using a PPCODE: section no manipulation of the RETVAL variable is required, the section may use direct stack manipulation to place output values on the stack. </p>
-<p> If PPCODE: directive is not used, <tt>&quot;void&quot;</tt> return value should be used only for subroutines which do not return a value, <i>even if</i> CODE: directive is used which sets <code>ST</code>(0) explicitly. </p>
-<p> Older versions of this document recommended to use <tt>&quot;void&quot;</tt> return value in such cases. It was discovered that this could lead to segfaults in cases when XSUB was <i>truly</i> <tt>&quot;void&quot;</tt>. This practice is now deprecated, and may be not supported at some future version. Use the return value <tt>&quot;SV *&quot;</tt> in such cases. (Currently <tt>&quot;xsubpp&quot;</tt> contains some heuristic code which tries to disambiguate between &#8220;truly-void&#8221; and &#8220;old-practice-declared-as-void&#8221; functions. Hence your code is at mercy of this heuristics unless you use <tt>&quot;SV *&quot;</tt> as return value.)</p>
-<h3>Returning SVs, AVs and HVs through RETVAL</h3>
-<p> When you&#8217;re using RETVAL to return an <tt>&quot;SV *&quot;</tt>, there&#8217;s some magic going on behind the scenes that should be mentioned. When you&#8217;re manipulating the argument stack using the ST(x) macro, for example, you usually have to pay special attention to reference counts. (For more about reference counts, see perlguts.) To make your life easier, the typemap file automatically makes <tt>&quot;RETVAL&quot;</tt> mortal when you&#8217;re returning an <tt>&quot;SV *&quot;</tt>. Thus, the following two XSUBs are more or less equivalent: </p>
-<p>void alpha()<br/>
-    PPCODE : ST(0) = newSVpv(&#8220;Hello World&#8221;, 0);<br/>
-sv_2mortal(ST(0));<br/>
-XSRETURN(1);<br/>
-SV *beta()<br/>
-    CODE : RETVAL = newSVpv(&#8220;Hello World&#8221;, 0);<br/>
-OUTPUT : RETVAL</p>
-<p> This is quite useful as it usually improves readability. While this works fine for an <tt>&quot;SV *&quot;</tt>, it&#8217;s unfortunately not as easy to have <tt>&quot;AV *&quot;</tt> or <tt>&quot;HV *&quot;</tt> as a return value. You <i>should</i> be able to write: </p>
-<pre>
-  AV *
-  array()
-      CODE:
-          RETVAL = newAV();
-          /* do something with RETVAL */
-      OUTPUT:
-          RETVAL
-</pre>
-<p> But due to an unfixable bug (fixing it would break lots of existing CPAN modules) in the typemap file, the reference count of the <tt>&quot;AV *&quot;</tt> is not properly decremented. Thus, the above XSUB would leak memory whenever it is being called. The same problem exists for <tt>&quot;HV *&quot;</tt>, <tt>&quot;CV *&quot;</tt>, and <tt>&quot;SVREF&quot;</tt> (which indicates a scalar reference, not a general <tt>&quot;SV *&quot;</tt>). In XS code on perls starting with perl 5.16, you can override the typemaps for any of these types with a version that has proper handling of refcounts. In your <tt>&quot;TYPEMAP&quot;</tt> section, do </p>
-<pre>
-  AV*   T_AVREF_REFCOUNT_FIXED
-</pre>
-<p> to get the repaired variant. For backward compatibility with older versions of perl, you can instead decrement the reference count manually when you&#8217;re returning one of the aforementioned types using <tt>&quot;sv_2mortal&quot;</tt>: </p>
-<p>AV *array()<br/>
-    CODE : RETVAL = newAV();<br/>
-sv_2mortal((SV *)RETVAL);<br/>
-/* do something with RETVAL */<br/>
-OUTPUT : RETVAL</p>
-<p> Remember that you don&#8217;t have to do this for an <tt>&quot;SV *&quot;</tt>. The reference documentation for all core typemaps can be found in perlxstypemap.</p>
-<h3>The MODULE Keyword</h3>
-<p> The MODULE keyword is used to start the XS code and to specify the package of the functions which are being defined. All text preceding the first MODULE keyword is considered C code and is passed through to the output with POD stripped, but otherwise untouched. Every XS module will have a bootstrap function which is used to hook the XSUBs into Perl. The package name of this bootstrap function will match the value of the last MODULE statement in the XS source files. The value of MODULE should always remain constant within the same XS file, though this is not required. </p>
-<p> The following example will start the XS code and will place all functions in a package named RPC. </p>
-<pre>
-     MODULE = RPC
-</pre>
-<h3>The PACKAGE Keyword</h3>
-<p> When functions within an XS source file must be separated into packages the PACKAGE keyword should be used. This keyword is used with the MODULE keyword and must follow immediately after it when used. </p>
-<p>MODULE = RPC PACKAGE = RPC<br/>
-    [XS code in package RPC] MODULE = RPC PACKAGE = RPCB<br/>
-        [XS code in package RPCB] MODULE = RPC PACKAGE = RPC<br/>
-            [XS code in package RPC]</p>
-<p> The same package name can be used more than once, allowing for non-contiguous code. This is useful if you have a stronger ordering principle than package names. </p>
-<p> Although this keyword is optional and in some cases provides redundant information it should always be used. This keyword will ensure that the XSUBs appear in the desired package.</p>
-<h3>The PREFIX Keyword</h3>
-<p> The PREFIX keyword designates prefixes which should be removed from the Perl function names. If the C function is <tt>&quot;rpcb_gettime()&quot;</tt> and the PREFIX value is <tt>&quot;rpcb_&quot;</tt> then Perl will see this function as <tt>&quot;gettime()&quot;</tt>. </p>
-<p> This keyword should follow the PACKAGE keyword when used. If PACKAGE is not used then PREFIX should follow the MODULE keyword. </p>
-<pre>
-     MODULE = RPC  PREFIX = rpc_
-     MODULE = RPC  PACKAGE = RPCB  PREFIX = rpcb_
-</pre>
-<h3>The OUTPUT: Keyword</h3>
-<p> The OUTPUT: keyword indicates that certain function parameters should be updated (new values made visible to Perl) when the XSUB terminates or that certain values should be returned to the calling Perl function. For simple functions which have no CODE: or PPCODE: section, such as the <code>sin()</code> function above, the RETVAL variable is automatically designated as an output value. For more complex functions the <code>xsubpp</code> compiler will need help to determine which variables are output variables. </p>
-<p> This keyword will normally be used to complement the CODE: keyword. The RETVAL variable is not recognized as an output variable when the CODE: keyword is present. The OUTPUT: keyword is used in this situation to tell the compiler that RETVAL really is an output variable. </p>
-<p> The OUTPUT: keyword can also be used to indicate that function parameters are output variables. This may be necessary when a parameter has been modified within the function and the programmer would like the update to be seen by Perl. </p>
-<pre>
+<p>The following XS file shows an XS subroutine, or XSUB, which demonstrates one possible interface to the <b>rpcb_gettime()</b> function. This XSUB represents a direct translation between C and Perl and so preserves the interface even from Perl. This XSUB will be invoked from Perl with the usage shown above. Note that the first three #include statements, for &quot;EXTERN.h&quot;, &quot;perl.h&quot;, and &quot;XSUB.h&quot;, will always be present at the beginning of an XS file. This approach and others will be expanded later in this document. A #define for &quot;PERL_NO_GET_CONTEXT&quot; should be present to fetch the interpreter context more efficiently, see perlguts for details.</p>
+
+<pre>     #define PERL_NO_GET_CONTEXT
+     #include &quot;EXTERN.h&quot;
+     #include &quot;perl.h&quot;
+     #include &quot;XSUB.h&quot;
+     #include &lt;rpc/rpc.h&gt;
+     MODULE = RPC  PACKAGE = RPC
      bool_t
      rpcb_gettime(host,timep)
           char *host
@@ -166,148 +52,327 @@ OUTPUT : RETVAL</p>
         OUTPUT:
           timep
 </pre>
-<p> The OUTPUT: keyword will also allow an output parameter to be mapped to a matching piece of code rather than to a typemap. </p>
-<p>bool_t<br/>
-rpcb_gettime(host, timep)<br/>
-char *host<br/>
-    time_t &amp;timep<br/>
-        OUTPUT : timep sv_setnv(ST(1), (double)timep);</p>
-<p> <code>xsubpp</code> emits an automatic <tt>&quot;SvSETMAGIC()&quot;</tt> for all parameters in the OUTPUT section of the XSUB, except RETVAL. This is the usually desired behavior, as it takes care of properly invoking &#8216;set&#8217; magic on output parameters (needed for hash or array element parameters that must be created if they didn&#8217;t exist). If for some reason, this behavior is not desired, the OUTPUT section may contain a <tt>&quot;SETMAGIC: DISABLE&quot;</tt> line to disable it for the remainder of the parameters in the OUTPUT section. Likewise, <tt>&quot;SETMAGIC: ENABLE&quot;</tt> can be used to reenable it for the remainder of the OUTPUT section. See perlguts for more details about &#8216;set&#8217; magic.</p>
-<h3>The NO_OUTPUT Keyword</h3>
-<p> The NO_OUTPUT can be placed as the first token of the XSUB. This keyword indicates that while the C subroutine we provide an interface to has a non-<tt>&quot;void&quot;</tt> return type, the return value of this C subroutine should not be returned from the generated Perl subroutine. </p>
-<p> With this keyword present &#8220;The RETVAL Variable&#8221; is created, and in the generated call to the subroutine this variable is assigned to, but the value of this variable is not going to be used in the auto-generated code. </p>
-<p> This keyword makes sense only if <tt>&quot;RETVAL&quot;</tt> is going to be accessed by the user-supplied code. It is especially useful to make a function interface more Perl-like, especially when the C return value is just an error condition indicator. For example, </p>
-<p>NO_OUTPUT int<br/>
-delete_file(char *name)<br/>
-    POSTCALL : if (RETVAL != 0)<br/>
-                   croak(&#8220;Error %d while deleting file &#8216;%s'&#8221;, RETVAL, name);</p>
-<p> Here the generated XS function returns nothing on success, and will <code>die()</code> with a meaningful error message on error.</p>
-<h3>The CODE: Keyword</h3>
-<p> This keyword is used in more complicated XSUBs which require special handling for the C function. The RETVAL variable is still declared, but it will not be returned unless it is specified in the OUTPUT: section. </p>
-<p> The following XSUB is for a C function which requires special handling of its parameters. The Perl usage is given first. </p>
-<pre>
-     $status = rpcb_gettime( &quot;localhost&quot;, $timep );
+<p>Any extension to Perl, including those containing XSUBs, should have a Perl module to serve as the bootstrap which pulls the extension into Perl. This module will export the extension's functions and variables to the Perl program and will cause the extension's XSUBs to be linked into Perl. The following module will be used for most of the examples in this document and should be used from Perl with the &quot;use&quot; command as shown earlier. Perl modules are explained in more detail later in this document.</p>
+
+<pre>     package RPC;
+     require Exporter;
+     require DynaLoader;
+     @ISA = qw(Exporter DynaLoader);
+     @EXPORT = qw( rpcb_gettime );
+     bootstrap RPC;
+     1;
 </pre>
-<p> The XSUB follows. </p>
-<p>bool_t<br/>
-rpcb_gettime(host, timep)<br/>
-char *host<br/>
-    time_t timep<br/>
-        CODE : RETVAL = rpcb_gettime(host, &amp;timep);<br/>
-OUTPUT : timep<br/>
-             RETVAL</p>
-<h3>The INIT: Keyword</h3>
-<p> The INIT: keyword allows initialization to be inserted into the XSUB before the compiler generates the call to the C function. Unlike the CODE: keyword above, this keyword does not affect the way the compiler handles RETVAL. </p>
-<p>bool_t<br/>
-rpcb_gettime(host, timep)<br/>
-char *host<br/>
-    time_t &amp;timep<br/>
-        INIT : printf(&#8220;# Host is %s
-&#8221;, host);<br/>
-OUTPUT : timep</p>
-<p> Another use for the INIT: section is to check for preconditions before making a call to the C function: </p>
-<p>long long<br/>
-lldiv(a, b)<br/>
-long long a long long b<br/>
-    INIT : if (a == 0 &amp;&amp; b == 0)<br/>
-               XSRETURN_UNDEF;<br/>
-if (b == 0)<br/>
-    croak(&#8220;lldiv: cannot divide by 0&#8221;);</p>
-<h3>The NO_INIT Keyword</h3>
-<p> The NO_INIT keyword is used to indicate that a function parameter is being used only as an output value. The <code>xsubpp</code> compiler will normally generate code to read the values of all function parameters from the argument stack and assign them to C variables upon entry to the function. NO_INIT will tell the compiler that some parameters will be used for output rather than for input and that they will be handled before the function terminates. </p>
-<p> The following example shows a variation of the <code>rpcb_gettime()</code> function. This function uses the timep variable only as an output variable and does not care about its initial contents. </p>
-<pre>
-     bool_t
+<p>Throughout this document a variety of interfaces to the <b>rpcb_gettime()</b> XSUB will be explored. The XSUBs will take their parameters in different orders or will take different numbers of parameters. In each case the XSUB is an abstraction between Perl and the real C <b>rpcb_gettime()</b> function, and the XSUB must always ensure that the real <b>rpcb_gettime()</b> function is called with the correct parameters. This abstraction will allow the programmer to create a more Perl-like interface to the C function.</p> <h3>The Anatomy of an XSUB</h3>
+<p>The simplest XSUBs consist of 3 parts: a description of the return value, the name of the XSUB routine and the names of its arguments, and a description of types or formats of the arguments.</p>
+<p>The following XSUB allows a Perl program to access a C library function called <b>sin()</b>. The XSUB will imitate the C function which takes a single argument and returns a single value.</p>
+
+<pre>     double
+     sin(x)
+       double x
+</pre>
+<p>Optionally, one can merge the description of types and the list of argument names, rewriting this as</p>
+
+<pre>     double
+     sin(double x)
+</pre>
+<p>This makes this XSUB look similar to an ANSI C declaration. An optional semicolon is allowed after the argument list, as in</p>
+
+<pre>     double
+     sin(double x);
+</pre>
+<p>Parameters with C pointer types can have different semantic: C functions with similar declarations</p>
+
+<pre>     bool string_looks_as_a_number(char *s);
+     bool make_char_uppercase(char *c);
+</pre>
+<p>are used in absolutely incompatible manner. Parameters to these functions could be described to <b>xsubpp</b> like this:</p>
+
+<pre>     char *  s
+     char    &amp;c
+</pre>
+<p>Both these XS declarations correspond to the &quot;char*&quot; C type, but they have different semantics, see &quot;The &amp; Unary Operator&quot;.</p>
+<p>It is convenient to think that the indirection operator &quot;*&quot; should be considered as a part of the type and the address operator &quot;&amp;&quot; should be considered part of the variable. See perlxstypemap for more info about handling qualifiers and unary operators in C types.</p>
+<p>The function name and the return type must be placed on separate lines and should be flush left-adjusted.</p>
+
+<pre>  INCORRECT                        CORRECT
+  double sin(x)                    double
+    double x                       sin(x)
+                                     double x
+</pre>
+<p>The rest of the function description may be indented or left-adjusted. The following example shows a function with its body left-adjusted. Most examples in this document will indent the body for better readability.</p>
+
+<pre>  CORRECT
+  double
+  sin(x)
+  double x
+</pre>
+<p>More complicated XSUBs may contain many other sections. Each section of an XSUB starts with the corresponding keyword, such as INIT: or CLEANUP:. However, the first two lines of an XSUB always contain the same data: descriptions of the return type and the names of the function and its parameters. Whatever immediately follows these is considered to be an INPUT: section unless explicitly marked with another keyword. (See &quot;The INPUT: Keyword&quot;.)</p>
+<p>An XSUB section continues until another section-start keyword is found.</p> <h3>The Argument Stack</h3>
+<p>The Perl argument stack is used to store the values which are sent as parameters to the XSUB and to store the XSUB's return value(s). In reality all Perl functions (including non-XSUB ones) keep their values on this stack all the same time, each limited to its own range of positions on the stack. In this document the first position on that stack which belongs to the active function will be referred to as position 0 for that function.</p>
+<p>XSUBs refer to their stack arguments with the macro <b>ST(x)</b>, where <i>x</i> refers to a position in this XSUB's part of the stack. Position 0 for that function would be known to the XSUB as <b>ST</b>(0). The XSUB's incoming parameters and outgoing return values always begin at <b>ST</b>(0). For many simple cases the <b>xsubpp</b> compiler will generate the code necessary to handle the argument stack by embedding code fragments found in the typemaps. In more complex cases the programmer must supply the code.</p> <h3>The RETVAL Variable</h3>
+<p>The RETVAL variable is a special C variable that is declared automatically for you. The C type of RETVAL matches the return type of the C library function. The <b>xsubpp</b> compiler will declare this variable in each XSUB with non-&quot;void&quot; return type. By default the generated C function will use RETVAL to hold the return value of the C library function being called. In simple cases the value of RETVAL will be placed in <b>ST</b>(0) of the argument stack where it can be received by Perl as the return value of the XSUB.</p>
+<p>If the XSUB has a return type of &quot;void&quot; then the compiler will not declare a RETVAL variable for that function. When using a PPCODE: section no manipulation of the RETVAL variable is required, the section may use direct stack manipulation to place output values on the stack.</p>
+<p>If PPCODE: directive is not used, &quot;void&quot; return value should be used only for subroutines which do not return a value, <i>even if</i> CODE: directive is used which sets <b>ST</b>(0) explicitly.</p>
+<p>Older versions of this document recommended to use &quot;void&quot; return value in such cases. It was discovered that this could lead to segfaults in cases when XSUB was <i>truly</i> &quot;void&quot;. This practice is now deprecated, and may be not supported at some future version. Use the return value &quot;SV *&quot; in such cases. (Currently &quot;xsubpp&quot; contains some heuristic code which tries to disambiguate between &quot;truly-void&quot; and &quot;old-practice-declared-as-void&quot; functions. Hence your code is at mercy of this heuristics unless you use &quot;SV *&quot; as return value.)</p> <h3>Returning SVs, AVs and HVs through RETVAL</h3>
+<p>When you're using RETVAL to return an &quot;SV *&quot;, there's some magic going on behind the scenes that should be mentioned. When you're manipulating the argument stack using the ST(x) macro, for example, you usually have to pay special attention to reference counts. (For more about reference counts, see perlguts.) To make your life easier, the typemap file automatically makes &quot;RETVAL&quot; mortal when you're returning an &quot;SV *&quot;. Thus, the following two XSUBs are more or less equivalent:</p>
+
+<pre>  void
+  alpha()
+      PPCODE:
+          ST(0) = newSVpv(&quot;Hello World&quot;,0);
+          sv_2mortal(ST(0));
+          XSRETURN(1);
+  SV *
+  beta()
+      CODE:
+          RETVAL = newSVpv(&quot;Hello World&quot;,0);
+      OUTPUT:
+          RETVAL
+</pre>
+<p>This is quite useful as it usually improves readability. While this works fine for an &quot;SV *&quot;, it's unfortunately not as easy to have &quot;AV *&quot; or &quot;HV *&quot; as a return value. You <i>should</i> be able to write:</p>
+
+<pre>  AV *
+  array()
+      CODE:
+          RETVAL = newAV();
+          /* do something with RETVAL */
+      OUTPUT:
+          RETVAL
+</pre>
+<p>But due to an unfixable bug (fixing it would break lots of existing CPAN modules) in the typemap file, the reference count of the &quot;AV *&quot; is not properly decremented. Thus, the above XSUB would leak memory whenever it is being called. The same problem exists for &quot;HV *&quot;, &quot;CV *&quot;, and &quot;SVREF&quot; (which indicates a scalar reference, not a general &quot;SV *&quot;). In XS code on perls starting with perl 5.16, you can override the typemaps for any of these types with a version that has proper handling of refcounts. In your &quot;TYPEMAP&quot; section, do</p>
+
+<pre>  AV*   T_AVREF_REFCOUNT_FIXED
+</pre>
+<p>to get the repaired variant. For backward compatibility with older versions of perl, you can instead decrement the reference count manually when you're returning one of the aforementioned types using &quot;sv_2mortal&quot;:</p>
+
+<pre>  AV *
+  array()
+      CODE:
+          RETVAL = newAV();
+          sv_2mortal((SV*)RETVAL);
+          /* do something with RETVAL */
+      OUTPUT:
+          RETVAL
+</pre>
+<p>Remember that you don't have to do this for an &quot;SV *&quot;. The reference documentation for all core typemaps can be found in perlxstypemap.</p> <h3>The MODULE Keyword</h3>
+<p>The MODULE keyword is used to start the XS code and to specify the package of the functions which are being defined. All text preceding the first MODULE keyword is considered C code and is passed through to the output with POD stripped, but otherwise untouched. Every XS module will have a bootstrap function which is used to hook the XSUBs into Perl. The package name of this bootstrap function will match the value of the last MODULE statement in the XS source files. The value of MODULE should always remain constant within the same XS file, though this is not required.</p>
+<p>The following example will start the XS code and will place all functions in a package named RPC.</p>
+
+<pre>     MODULE = RPC
+</pre> <h3>The PACKAGE Keyword</h3>
+<p>When functions within an XS source file must be separated into packages the PACKAGE keyword should be used. This keyword is used with the MODULE keyword and must follow immediately after it when used.</p>
+
+<pre>     MODULE = RPC  PACKAGE = RPC
+     [ XS code in package RPC ]
+     MODULE = RPC  PACKAGE = RPCB
+     [ XS code in package RPCB ]
+     MODULE = RPC  PACKAGE = RPC
+     [ XS code in package RPC ]
+</pre>
+<p>The same package name can be used more than once, allowing for non-contiguous code. This is useful if you have a stronger ordering principle than package names.</p>
+<p>Although this keyword is optional and in some cases provides redundant information it should always be used. This keyword will ensure that the XSUBs appear in the desired package.</p> <h3>The PREFIX Keyword</h3>
+<p>The PREFIX keyword designates prefixes which should be removed from the Perl function names. If the C function is rpcb_gettime() and the PREFIX value is &quot;rpcb_&quot; then Perl will see this function as gettime().</p>
+<p>This keyword should follow the PACKAGE keyword when used. If PACKAGE is not used then PREFIX should follow the MODULE keyword.</p>
+
+<pre>     MODULE = RPC  PREFIX = rpc_
+     MODULE = RPC  PACKAGE = RPCB  PREFIX = rpcb_
+</pre> <h3>The OUTPUT: Keyword</h3>
+<p>The OUTPUT: keyword indicates that certain function parameters should be updated (new values made visible to Perl) when the XSUB terminates or that certain values should be returned to the calling Perl function. For simple functions which have no CODE: or PPCODE: section, such as the <b>sin()</b> function above, the RETVAL variable is automatically designated as an output value. For more complex functions the <b>xsubpp</b> compiler will need help to determine which variables are output variables.</p>
+<p>This keyword will normally be used to complement the CODE: keyword. The RETVAL variable is not recognized as an output variable when the CODE: keyword is present. The OUTPUT: keyword is used in this situation to tell the compiler that RETVAL really is an output variable.</p>
+<p>The OUTPUT: keyword can also be used to indicate that function parameters are output variables. This may be necessary when a parameter has been modified within the function and the programmer would like the update to be seen by Perl.</p>
+
+<pre>     bool_t
+     rpcb_gettime(host,timep)
+          char *host
+          time_t &amp;timep
+        OUTPUT:
+          timep
+</pre>
+<p>The OUTPUT: keyword will also allow an output parameter to be mapped to a matching piece of code rather than to a typemap.</p>
+
+<pre>     bool_t
+     rpcb_gettime(host,timep)
+          char *host
+          time_t &amp;timep
+        OUTPUT:
+          timep sv_setnv(ST(1), (double)timep);
+</pre>
+<p><b>xsubpp</b> emits an automatic SvSETMAGIC() for all parameters in the OUTPUT section of the XSUB, except RETVAL. This is the usually desired behavior, as it takes care of properly invoking 'set' magic on output parameters (needed for hash or array element parameters that must be created if they didn't exist). If for some reason, this behavior is not desired, the OUTPUT section may contain a &quot;SETMAGIC: DISABLE&quot; line to disable it for the remainder of the parameters in the OUTPUT section. Likewise, &quot;SETMAGIC: ENABLE&quot; can be used to reenable it for the remainder of the OUTPUT section. See perlguts for more details about 'set' magic.</p> <h3>The NO_OUTPUT Keyword</h3>
+<p>The NO_OUTPUT can be placed as the first token of the XSUB. This keyword indicates that while the C subroutine we provide an interface to has a non-&quot;void&quot; return type, the return value of this C subroutine should not be returned from the generated Perl subroutine.</p>
+<p>With this keyword present &quot;The RETVAL Variable&quot; is created, and in the generated call to the subroutine this variable is assigned to, but the value of this variable is not going to be used in the auto-generated code.</p>
+<p>This keyword makes sense only if &quot;RETVAL&quot; is going to be accessed by the user-supplied code. It is especially useful to make a function interface more Perl-like, especially when the C return value is just an error condition indicator. For example,</p>
+
+<pre>  NO_OUTPUT int
+  delete_file(char *name)
+    POSTCALL:
+      if (RETVAL != 0)
+          croak(&quot;Error %d while deleting file '%s'&quot;, RETVAL, name);
+</pre>
+<p>Here the generated XS function returns nothing on success, and will <b>die()</b> with a meaningful error message on error.</p> <h3>The CODE: Keyword</h3>
+<p>This keyword is used in more complicated XSUBs which require special handling for the C function. The RETVAL variable is still declared, but it will not be returned unless it is specified in the OUTPUT: section.</p>
+<p>The following XSUB is for a C function which requires special handling of its parameters. The Perl usage is given first.</p>
+
+<pre>     $status = rpcb_gettime( &quot;localhost&quot;, $timep );
+</pre>
+<p>The XSUB follows.</p>
+
+<pre>     bool_t
+     rpcb_gettime(host,timep)
+          char *host
+          time_t timep
+        CODE:
+               RETVAL = rpcb_gettime( host, &amp;timep );
+        OUTPUT:
+          timep
+          RETVAL
+</pre> <h3>The INIT: Keyword</h3>
+<p>The INIT: keyword allows initialization to be inserted into the XSUB before the compiler generates the call to the C function. Unlike the CODE: keyword above, this keyword does not affect the way the compiler handles RETVAL.</p>
+
+<pre>    bool_t
+    rpcb_gettime(host,timep)
+          char *host
+          time_t &amp;timep
+        INIT:
+          printf(&quot;# Host is %s\n&quot;, host );
+        OUTPUT:
+          timep
+</pre>
+<p>Another use for the INIT: section is to check for preconditions before making a call to the C function:</p>
+
+<pre>    long long
+    lldiv(a,b)
+        long long a
+        long long b
+      INIT:
+        if (a == 0 &amp;&amp; b == 0)
+            XSRETURN_UNDEF;
+        if (b == 0)
+            croak(&quot;lldiv: cannot divide by 0&quot;);
+</pre> <h3>The NO_INIT Keyword</h3>
+<p>The NO_INIT keyword is used to indicate that a function parameter is being used only as an output value. The <b>xsubpp</b> compiler will normally generate code to read the values of all function parameters from the argument stack and assign them to C variables upon entry to the function. NO_INIT will tell the compiler that some parameters will be used for output rather than for input and that they will be handled before the function terminates.</p>
+<p>The following example shows a variation of the <b>rpcb_gettime()</b> function. This function uses the timep variable only as an output variable and does not care about its initial contents.</p>
+
+<pre>     bool_t
      rpcb_gettime(host,timep)
           char *host
           time_t &amp;timep = NO_INIT
         OUTPUT:
           timep
-</pre>
-<h3>The TYPEMAP: Keyword</h3>
-<p> Starting with Perl 5.16, you can embed typemaps into your XS code instead of or in addition to typemaps in a separate file. Multiple such embedded typemaps will be processed in order of appearance in the XS code and like local typemap files take precedence over the default typemap, the embedded typemaps may overwrite previous definitions of TYPEMAP, INPUT, and OUTPUT stanzas. The syntax for embedded typemaps is </p>
-<pre>
-      TYPEMAP: &lt;&lt;HERE
+</pre> <h3>The TYPEMAP: Keyword</h3>
+<p>Starting with Perl 5.16, you can embed typemaps into your XS code instead of or in addition to typemaps in a separate file. Multiple such embedded typemaps will be processed in order of appearance in the XS code and like local typemap files take precedence over the default typemap, the embedded typemaps may overwrite previous definitions of TYPEMAP, INPUT, and OUTPUT stanzas. The syntax for embedded typemaps is</p>
+
+<pre>      TYPEMAP: &lt;&lt;HERE
       ... your typemap code here ...
       HERE
 </pre>
-<p> where the <tt>&quot;TYPEMAP&quot;</tt> keyword must appear in the first column of a new line. </p>
-<p> Refer to perlxstypemap for details on writing typemaps.</p>
-<h3>Initializing Function Parameters</h3>
-<p> C function parameters are normally initialized with their values from the argument stack (which in turn contains the parameters that were passed to the XSUB from Perl). The typemaps contain the code segments which are used to translate the Perl values to the C parameters. The programmer, however, is allowed to override the typemaps and supply alternate (or additional) initialization code. Initialization code starts with the first <tt>&quot;=&quot;</tt>, <tt>&quot;;&quot;</tt> or <tt>&quot;+&quot;</tt> on a line in the INPUT: section. The only exception happens if this <tt>&quot;;&quot;</tt> terminates the line, then this <tt>&quot;;&quot;</tt> is quietly ignored. </p>
-<p> The following code demonstrates how to supply initialization code for function parameters. The initialization code is eval&#8217;ed within double quotes by the compiler before it is added to the output so anything which should be interpreted literally [mainly <tt>&quot;$&quot;</tt>, <tt>&quot;@&quot;</tt>, or <tt>&quot;\&quot;</tt>] must be protected with backslashes. The variables <tt>$var</tt>, <tt>$arg</tt>, and <tt>$type</tt> can be used as in typemaps. </p>
-<p>bool_t<br/>
-rpcb_gettime(host, timep)<br/>
-char *host = (char *)SvPV_nolen($arg);<br/>
-time_t &amp;timep = 0;<br/>
-OUTPUT : timep</p>
-<p> This should not be used to supply default values for parameters. One would normally use this when a function parameter must be processed by another library function before it can be used. Default parameters are covered in the next section. </p>
-<p> If the initialization begins with <tt>&quot;=&quot;</tt>, then it is output in the declaration for the input variable, replacing the initialization supplied by the typemap. If the initialization begins with <tt>&quot;;&quot;</tt> or <tt>&quot;+&quot;</tt>, then it is performed after all of the input variables have been declared. In the <tt>&quot;;&quot;</tt> case the initialization normally supplied by the typemap is not performed. For the <tt>&quot;+&quot;</tt> case, the declaration for the variable will include the initialization from the typemap. A global variable, <tt>%v</tt>, is available for the truly rare case where information from one initialization is needed in another initialization. </p>
-<p> Here&#8217;s a truly obscure example: </p>
-<p>bool_t<br/>
-    rpcb_gettime(host, timep)<br/>
-        time_t &amp;timep; /* \$v{timep}=@{[$v{timep}=$arg]} */<br/>
-char *host + SvOK($v{timep}) ? SvPV_nolen($arg) : NULL;<br/>
-OUTPUT : timep</p>
-<p> The construct <tt>&quot;\$v{timep}=@{[$v{timep}=$arg]}&quot;</tt> used in the above example has a two-fold purpose: first, when this line is processed by <code>xsubpp</code>, the Perl snippet <tt>&quot;$v{timep}=$arg&quot;</tt> is evaluated. Second, the text of the evaluated snippet is output into the generated C file (inside a C comment)! During the processing of <tt>&quot;char *host&quot;</tt> line, <tt>$arg</tt> will evaluate to <tt>ST(0)</tt>, and <tt>$v{timep}</tt> will evaluate to <tt>ST(1)</tt>.</p>
-<h3>Default Parameter Values</h3>
-<p> Default values for XSUB arguments can be specified by placing an assignment statement in the parameter list. The default value may be a number, a string or the special string <tt>&quot;NO_INIT&quot;</tt>. Defaults should always be used on the right-most parameters only. </p>
-<p> To allow the XSUB for <code>rpcb_gettime()</code> to have a default host value the parameters to the XSUB could be rearranged. The XSUB will then call the real <code>rpcb_gettime()</code> function with the parameters in the correct order. This XSUB can be called from Perl with either of the following statements: </p>
-<p>$status = rpcb_gettime($timep, $host);<br/>
-$status = rpcb_gettime($timep);</p>
-<p> The XSUB will look like the code which follows. A CODE: block is used to call the real <code>rpcb_gettime()</code> function with the parameters in the correct order for that function. </p>
-<p>bool_t<br/>
-    rpcb_gettime(timep, host = &#8220;localhost&#8221;) char *host<br/>
-    time_t timep = NO_INIT CODE : RETVAL = rpcb_gettime(host, &amp;timep);<br/>
-OUTPUT : timep<br/>
-             RETVAL</p>
-<h3>The PREINIT: Keyword</h3>
-<p> The PREINIT: keyword allows extra variables to be declared immediately before or after the declarations of the parameters from the INPUT: section are emitted. </p>
-<p> If a variable is declared inside a CODE: section it will follow any typemap code that is emitted for the input parameters. This may result in the declaration ending up after C code, which is C syntax error. Similar errors may happen with an explicit <tt>&quot;;&quot;</tt>-type or <tt>&quot;+&quot;</tt>-type initialization of parameters is used (see &#8220;Initializing Function Parameters&#8221;). Declaring these variables in an INIT: section will not help. </p>
-<p> In such cases, to force an additional variable to be declared together with declarations of other variables, place the declaration into a PREINIT: section. The PREINIT: keyword may be used one or more times within an XSUB. </p>
-<p> The following examples are equivalent, but if the code is using complex typemaps then the first example is safer. </p>
-<p>bool_t<br/>
-rpcb_gettime(timep)<br/>
-time_t timep = NO_INIT<br/>
-    PREINIT : char *host = &#8220;localhost&#8221;;<br/>
-CODE : RETVAL = rpcb_gettime(host, &amp;timep);<br/>
-OUTPUT : timep<br/>
-             RETVAL</p>
-<p> For this particular case an INIT: keyword would generate the same C code as the PREINIT: keyword. Another correct, but error-prone example: </p>
-<p>bool_t<br/>
-rpcb_gettime(timep)<br/>
-time_t timep = NO_INIT<br/>
-    CODE : char *host = &#8220;localhost&#8221;;<br/>
-RETVAL = rpcb_gettime(host, &amp;timep);<br/>
-OUTPUT : timep<br/>
-             RETVAL</p>
-<p> Another way to declare <tt>&quot;host&quot;</tt> is to use a C block in the CODE: section: </p>
-<p>bool_t<br/>
-rpcb_gettime(timep)<br/>
-time_t timep = NO_INIT<br/>
-    CODE:<br/>
-{<br/>
-    char *host = &#8220;localhost&#8221;;<br/>
-    RETVAL = rpcb_gettime(host, &amp;timep);<br/>
-}<br/>
-OUTPUT : timep<br/>
-             RETVAL</p>
-<p> The ability to put additional declarations before the typemap entries are processed is very handy in the cases when typemap conversions manipulate some global state: </p>
-<p>MyObject<br/>
-    mutate(o)<br/>
-        PREINIT : MyState st = global_state;<br/>
-INPUT : MyObject o;<br/>
-CLEANUP : reset_to(global_state, st);</p>
-<p> Here we suppose that conversion to <tt>&quot;MyObject&quot;</tt> in the INPUT: section and from MyObject when processing RETVAL will modify a global variable <tt>&quot;global_state&quot;</tt>. After these conversions are performed, we restore the old value of <tt>&quot;global_state&quot;</tt> (to avoid memory leaks, for example). </p>
-<p> There is another way to trade clarity for compactness: INPUT sections allow declaration of C variables which do not appear in the parameter list of a subroutine. Thus the above code for <code>mutate()</code> can be rewritten as </p>
-<p>MyObject<br/>
-mutate(o)<br/>
-MyState st = global_state;<br/>
-MyObject o;<br/>
-CLEANUP : reset_to(global_state, st);</p>
-<p> and the code for <code>rpcb_gettime()</code> can be rewritten as </p>
-<pre>
-     bool_t
+<p>where the &quot;TYPEMAP&quot; keyword must appear in the first column of a new line.</p>
+<p>Refer to perlxstypemap for details on writing typemaps.</p> <h3>Initializing Function Parameters</h3>
+<p>C function parameters are normally initialized with their values from the argument stack (which in turn contains the parameters that were passed to the XSUB from Perl). The typemaps contain the code segments which are used to translate the Perl values to the C parameters. The programmer, however, is allowed to override the typemaps and supply alternate (or additional) initialization code. Initialization code starts with the first &quot;=&quot;, &quot;;&quot; or &quot;+&quot; on a line in the INPUT: section. The only exception happens if this &quot;;&quot; terminates the line, then this &quot;;&quot; is quietly ignored.</p>
+<p>The following code demonstrates how to supply initialization code for function parameters. The initialization code is eval'ed within double quotes by the compiler before it is added to the output so anything which should be interpreted literally [mainly &quot;$&quot;, &quot;@&quot;, or &quot;\\&quot;] must be protected with backslashes. The variables $var, $arg, and $type can be used as in typemaps.</p>
+
+<pre>     bool_t
+     rpcb_gettime(host,timep)
+          char *host = (char *)SvPVbyte_nolen($arg);
+          time_t &amp;timep = 0;
+        OUTPUT:
+          timep
+</pre>
+<p>This should not be used to supply default values for parameters. One would normally use this when a function parameter must be processed by another library function before it can be used. Default parameters are covered in the next section.</p>
+<p>If the initialization begins with &quot;=&quot;, then it is output in the declaration for the input variable, replacing the initialization supplied by the typemap. If the initialization begins with &quot;;&quot; or &quot;+&quot;, then it is performed after all of the input variables have been declared. In the &quot;;&quot; case the initialization normally supplied by the typemap is not performed. For the &quot;+&quot; case, the declaration for the variable will include the initialization from the typemap. A global variable, %v, is available for the truly rare case where information from one initialization is needed in another initialization.</p>
+<p>Here's a truly obscure example:</p>
+
+<pre>     bool_t
+     rpcb_gettime(host,timep)
+          time_t &amp;timep; /* \$v{timep}=@{[$v{timep}=$arg]} */
+          char *host + SvOK($v{timep}) ? SvPVbyte_nolen($arg) : NULL;
+        OUTPUT:
+          timep
+</pre>
+<p>The construct &quot;\$v{timep}=@{[$v{timep}=$arg]}&quot; used in the above example has a two-fold purpose: first, when this line is processed by <b>xsubpp</b>, the Perl snippet &quot;$v{timep}=$arg&quot; is evaluated. Second, the text of the evaluated snippet is output into the generated C file (inside a C comment)! During the processing of &quot;char *host&quot; line, $arg will evaluate to ST(0), and $v{timep} will evaluate to ST(1).</p> <h3>Default Parameter Values</h3>
+<p>Default values for XSUB arguments can be specified by placing an assignment statement in the parameter list. The default value may be a number, a string or the special string &quot;NO_INIT&quot;. Defaults should always be used on the right-most parameters only.</p>
+<p>To allow the XSUB for <b>rpcb_gettime()</b> to have a default host value the parameters to the XSUB could be rearranged. The XSUB will then call the real <b>rpcb_gettime()</b> function with the parameters in the correct order. This XSUB can be called from Perl with either of the following statements:</p>
+
+<pre>     $status = rpcb_gettime( $timep, $host );
+     $status = rpcb_gettime( $timep );
+</pre>
+<p>The XSUB will look like the code which follows. A CODE: block is used to call the real <b>rpcb_gettime()</b> function with the parameters in the correct order for that function.</p>
+
+<pre>     bool_t
+     rpcb_gettime(timep,host=&quot;localhost&quot;)
+          char *host
+          time_t timep = NO_INIT
+        CODE:
+               RETVAL = rpcb_gettime( host, &amp;timep );
+        OUTPUT:
+          timep
+          RETVAL
+</pre> <h3>The PREINIT: Keyword</h3>
+<p>The PREINIT: keyword allows extra variables to be declared immediately before or after the declarations of the parameters from the INPUT: section are emitted.</p>
+<p>If a variable is declared inside a CODE: section it will follow any typemap code that is emitted for the input parameters. This may result in the declaration ending up after C code, which is C syntax error. Similar errors may happen with an explicit &quot;;&quot;-type or &quot;+&quot;-type initialization of parameters is used (see &quot;Initializing Function Parameters&quot;). Declaring these variables in an INIT: section will not help.</p>
+<p>In such cases, to force an additional variable to be declared together with declarations of other variables, place the declaration into a PREINIT: section. The PREINIT: keyword may be used one or more times within an XSUB.</p>
+<p>The following examples are equivalent, but if the code is using complex typemaps then the first example is safer.</p>
+
+<pre>     bool_t
+     rpcb_gettime(timep)
+          time_t timep = NO_INIT
+        PREINIT:
+          char *host = &quot;localhost&quot;;
+        CODE:
+          RETVAL = rpcb_gettime( host, &amp;timep );
+        OUTPUT:
+          timep
+          RETVAL
+</pre>
+<p>For this particular case an INIT: keyword would generate the same C code as the PREINIT: keyword. Another correct, but error-prone example:</p>
+
+<pre>     bool_t
+     rpcb_gettime(timep)
+          time_t timep = NO_INIT
+        CODE:
+          char *host = &quot;localhost&quot;;
+          RETVAL = rpcb_gettime( host, &amp;timep );
+        OUTPUT:
+          timep
+          RETVAL
+</pre>
+<p>Another way to declare &quot;host&quot; is to use a C block in the CODE: section:</p>
+
+<pre>     bool_t
+     rpcb_gettime(timep)
+          time_t timep = NO_INIT
+        CODE:
+          {
+            char *host = &quot;localhost&quot;;
+            RETVAL = rpcb_gettime( host, &amp;timep );
+          }
+        OUTPUT:
+          timep
+          RETVAL
+</pre>
+<p>The ability to put additional declarations before the typemap entries are processed is very handy in the cases when typemap conversions manipulate some global state:</p>
+
+<pre>    MyObject
+    mutate(o)
+        PREINIT:
+            MyState st = global_state;
+        INPUT:
+            MyObject o;
+        CLEANUP:
+            reset_to(global_state, st);
+</pre>
+<p>Here we suppose that conversion to &quot;MyObject&quot; in the INPUT: section and from MyObject when processing RETVAL will modify a global variable &quot;global_state&quot;. After these conversions are performed, we restore the old value of &quot;global_state&quot; (to avoid memory leaks, for example).</p>
+<p>There is another way to trade clarity for compactness: INPUT sections allow declaration of C variables which do not appear in the parameter list of a subroutine. Thus the above code for <b>mutate()</b> can be rewritten as</p>
+
+<pre>    MyObject
+    mutate(o)
+          MyState st = global_state;
+          MyObject o;
+        CLEANUP:
+          reset_to(global_state, st);
+</pre>
+<p>and the code for <b>rpcb_gettime()</b> can be rewritten as</p>
+
+<pre>     bool_t
      rpcb_gettime(timep)
           time_t timep = NO_INIT
           char *host = &quot;localhost&quot;;
@@ -316,282 +381,387 @@ CLEANUP : reset_to(global_state, st);</p>
         OUTPUT:
           timep
           RETVAL
+</pre> <h3>The SCOPE: Keyword</h3>
+<p>The SCOPE: keyword allows scoping to be enabled for a particular XSUB. If enabled, the XSUB will invoke ENTER and LEAVE automatically.</p>
+<p>To support potentially complex type mappings, if a typemap entry used by an XSUB contains a comment like &quot;/*scope*/&quot; then scoping will be automatically enabled for that XSUB.</p>
+<p>To enable scoping:</p>
+
+<pre>    SCOPE: ENABLE
 </pre>
-<h3>The SCOPE: Keyword</h3>
-<p> The SCOPE: keyword allows scoping to be enabled for a particular XSUB. If enabled, the XSUB will invoke ENTER and LEAVE automatically. </p>
-<p> To support potentially complex type mappings, if a typemap entry used by an XSUB contains a comment like <tt>&quot;/*scope*/&quot;</tt> then scoping will be automatically enabled for that XSUB. </p>
-<p> To enable scoping: </p>
-<pre>
-    SCOPE: ENABLE
+<p>To disable scoping:</p>
+
+<pre>    SCOPE: DISABLE
+</pre> <h3>The INPUT: Keyword</h3>
+<p>The XSUB's parameters are usually evaluated immediately after entering the XSUB. The INPUT: keyword can be used to force those parameters to be evaluated a little later. The INPUT: keyword can be used multiple times within an XSUB and can be used to list one or more input variables. This keyword is used with the PREINIT: keyword.</p>
+<p>The following example shows how the input parameter &quot;timep&quot; can be evaluated late, after a PREINIT.</p>
+
+<pre>    bool_t
+    rpcb_gettime(host,timep)
+          char *host
+        PREINIT:
+          time_t tt;
+        INPUT:
+          time_t timep
+        CODE:
+               RETVAL = rpcb_gettime( host, &amp;tt );
+               timep = tt;
+        OUTPUT:
+          timep
+          RETVAL
 </pre>
-<p> To disable scoping: </p>
-<pre>
-    SCOPE: DISABLE
+<p>The next example shows each input parameter evaluated late.</p>
+
+<pre>    bool_t
+    rpcb_gettime(host,timep)
+        PREINIT:
+          time_t tt;
+        INPUT:
+          char *host
+        PREINIT:
+          char *h;
+        INPUT:
+          time_t timep
+        CODE:
+               h = host;
+               RETVAL = rpcb_gettime( h, &amp;tt );
+               timep = tt;
+        OUTPUT:
+          timep
+          RETVAL
 </pre>
-<h3>The INPUT: Keyword</h3>
-<p> The XSUB&#8216;s parameters are usually evaluated immediately after entering the XSUB. The INPUT: keyword can be used to force those parameters to be evaluated a little later. The INPUT: keyword can be used multiple times within an XSUB and can be used to list one or more input variables. This keyword is used with the PREINIT: keyword. </p>
-<p> The following example shows how the input parameter <tt>&quot;timep&quot;</tt> can be evaluated late, after a PREINIT. </p>
-<p>bool_t<br/>
-rpcb_gettime(host, timep)<br/>
-char *host<br/>
-    PREINIT : time_t tt;<br/>
-INPUT : time_t timep<br/>
-            CODE : RETVAL = rpcb_gettime(host, &amp;tt);<br/>
-timep = tt;<br/>
-OUTPUT : timep<br/>
-             RETVAL</p>
-<p> The next example shows each input parameter evaluated late. </p>
-<p>bool_t<br/>
-    rpcb_gettime(host, timep)<br/>
-        PREINIT : time_t tt;<br/>
-INPUT : char *host<br/>
-            PREINIT : char *h;<br/>
-INPUT : time_t timep<br/>
-            CODE : h = host;<br/>
-RETVAL = rpcb_gettime(h, &amp;tt);<br/>
-timep = tt;<br/>
-OUTPUT : timep<br/>
-             RETVAL</p>
-<p> Since INPUT sections allow declaration of C variables which do not appear in the parameter list of a subroutine, this may be shortened to: </p>
-<p>bool_t<br/>
-rpcb_gettime(host, timep)<br/>
-time_t tt;<br/>
-char *host;<br/>
-char *h = host;<br/>
-time_t timep;<br/>
-CODE : RETVAL = rpcb_gettime(h, &amp;tt);<br/>
-timep = tt;<br/>
-OUTPUT : timep<br/>
-             RETVAL</p>
-<p> (We used our knowledge that input conversion for <tt>&quot;char *&quot;</tt> is a &#8220;simple&#8221; one, thus <tt>&quot;host&quot;</tt> is initialized on the declaration line, and our assignment <tt>&quot;h = host&quot;</tt> is not performed too early. Otherwise one would need to have the assignment <tt>&quot;h = host&quot;</tt> in a CODE: or INIT: section.)</p>
-<h3>The IN/OUTLIST/IN_OUTLIST/OUT/IN_OUT Keywords</h3>
-<p> In the list of parameters for an XSUB, one can precede parameter names by the <tt>&quot;IN&quot;</tt>/<tt>&quot;OUTLIST&quot;</tt>/<tt>&quot;IN_OUTLIST&quot;</tt>/<tt>&quot;OUT&quot;</tt>/<tt>&quot;IN_OUT&quot;</tt> keywords. <tt>&quot;IN&quot;</tt> keyword is the default, the other keywords indicate how the Perl interface should differ from the C interface. </p>
-<p> Parameters preceded by <tt>&quot;OUTLIST&quot;</tt>/<tt>&quot;IN_OUTLIST&quot;</tt>/<tt>&quot;OUT&quot;</tt>/<tt>&quot;IN_OUT&quot;</tt> keywords are considered to be used by the C subroutine <i>via pointers</i>. <tt>&quot;OUTLIST&quot;</tt>/<tt>&quot;OUT&quot;</tt> keywords indicate that the C subroutine does not inspect the memory pointed by this parameter, but will write through this pointer to provide additional return values. </p>
-<p> Parameters preceded by <tt>&quot;OUTLIST&quot;</tt> keyword do not appear in the usage signature of the generated Perl function. </p>
-<p> Parameters preceded by <tt>&quot;IN_OUTLIST&quot;</tt>/<tt>&quot;IN_OUT&quot;</tt>/<tt>&quot;OUT&quot;</tt> <i>do</i> appear as parameters to the Perl function. With the exception of <tt>&quot;OUT&quot;</tt>-parameters, these parameters are converted to the corresponding C type, then pointers to these data are given as arguments to the C function. It is expected that the C function will write through these pointers. </p>
-<p> The return list of the generated Perl function consists of the C return value from the function (unless the XSUB is of <tt>&quot;void&quot;</tt> return type or <tt>&quot;The NO_OUTPUT Keyword&quot;</tt> was used) followed by all the <tt>&quot;OUTLIST&quot;</tt> and <tt>&quot;IN_OUTLIST&quot;</tt> parameters (in the order of appearance). On the return from the XSUB the <tt>&quot;IN_OUT&quot;</tt>/<tt>&quot;OUT&quot;</tt> Perl parameter will be modified to have the values written by the C function. </p>
-<p> For example, an XSUB </p>
-<p>void day_month(OUTLIST day, IN unix_time, OUTLIST month) int day<br/>
-    int unix_time<br/>
-    int month</p>
-<p> should be used from Perl as </p>
-<pre>
-  my ($day, $month) = day_month(time);
+<p>Since INPUT sections allow declaration of C variables which do not appear in the parameter list of a subroutine, this may be shortened to:</p>
+
+<pre>    bool_t
+    rpcb_gettime(host,timep)
+          time_t tt;
+          char *host;
+          char *h = host;
+          time_t timep;
+        CODE:
+          RETVAL = rpcb_gettime( h, &amp;tt );
+          timep = tt;
+        OUTPUT:
+          timep
+          RETVAL
 </pre>
-<p> The C signature of the corresponding function should be </p>
-<p>void day_month(int *day, int unix_time, int *month);</p>
-<p> The <tt>&quot;IN&quot;</tt>/<tt>&quot;OUTLIST&quot;</tt>/<tt>&quot;IN_OUTLIST&quot;</tt>/<tt>&quot;IN_OUT&quot;</tt>/<tt>&quot;OUT&quot;</tt> keywords can be mixed with ANSI-style declarations, as in </p>
-<p>void day_month(OUTLIST int day, int unix_time, OUTLIST int month)</p>
-<p> (here the optional <tt>&quot;IN&quot;</tt> keyword is omitted). </p>
-<p> The <tt>&quot;IN_OUT&quot;</tt> parameters are identical with parameters introduced with &#8220;The &amp; Unary Operator&#8221; and put into the <tt>&quot;OUTPUT:&quot;</tt> section (see &#8220;The OUTPUT: Keyword&#8221;). The <tt>&quot;IN_OUTLIST&quot;</tt> parameters are very similar, the only difference being that the value C function writes through the pointer would not modify the Perl parameter, but is put in the output list. </p>
-<p> The <tt>&quot;OUTLIST&quot;</tt>/<tt>&quot;OUT&quot;</tt> parameter differ from <tt>&quot;IN_OUTLIST&quot;</tt>/<tt>&quot;IN_OUT&quot;</tt> parameters only by the initial value of the Perl parameter not being read (and not being given to the C function &#8211; which gets some garbage instead). For example, the same C function as above can be interfaced with as </p>
-<p>void day_month(OUT int day, int unix_time, OUT int month);</p>
-<p> or </p>
-<p>void day_month(day, unix_time, month) int &amp;day = NO_INIT int unix_time<br/>
-    int &amp;month = NO_INIT OUTPUT : day<br/>
-                                  month</p>
-<p> However, the generated Perl function is called in very C-ish style: </p>
-<p>my($day, $month);<br/>
-day_month($day, time, $month);</p>
-<h3>The length(NAME) Keyword</h3>
-<p> If one of the input arguments to the C function is the length of a string argument <tt>&quot;NAME&quot;</tt>, one can substitute the name of the length-argument by <tt>&quot;length(NAME)&quot;</tt> in the XSUB declaration. This argument must be omitted when the generated Perl function is called. E.g., </p>
-<p>void dump_chars(char *s, short l)<br/>
-{<br/>
-    short n = 0;<br/>
-    while (n &lt; l) {<br/>
-        printf(&#8220;s[%d] = \&#8221;\%#03o\&#8221;
-&#8221;, n, (int)s[n]);<br/>
-        n++;<br/>
-    }<br/>
-}<br/>
-MODULE = x PACKAGE = x void dump_chars(char *s, short length(s))</p>
-<p> should be called as <tt>&quot;dump_chars($string)&quot;</tt>. </p>
-<p> This directive is supported with ANSI-type function declarations only.</p>
-<h3>Variable-length Parameter Lists</h3>
-<p> XSUBs can have variable-length parameter lists by specifying an ellipsis <tt>&quot;(...)&quot;</tt> in the parameter list. This use of the ellipsis is similar to that found in ANSI C. The programmer is able to determine the number of arguments passed to the XSUB by examining the <tt>&quot;items&quot;</tt> variable which the <code>xsubpp</code> compiler supplies for all XSUBs. By using this mechanism one can create an XSUB which accepts a list of parameters of unknown length. </p>
-<p> The <i>host</i> parameter for the <code>rpcb_gettime()</code> XSUB can be optional so the ellipsis can be used to indicate that the XSUB will take a variable number of parameters. Perl should be able to call this XSUB with either of the following statements. </p>
-<p>$status = rpcb_gettime($timep, $host);<br/>
-$status = rpcb_gettime($timep);</p>
-<p> The XS code, with ellipsis, follows. </p>
-<p>bool_t<br/>
-rpcb_gettime(timep, &#8230;)<br/>
-    time_t timep = NO_INIT PREINIT : char *host = &#8220;localhost&#8221;;<br/>
-CODE : if (items &gt; 1)<br/>
-           host = (char *)SvPV_nolen(ST(1));<br/>
-RETVAL = rpcb_gettime(host, &amp;timep);<br/>
-OUTPUT : timep<br/>
-             RETVAL</p>
-<h3>The C_ARGS: Keyword</h3>
-<p> The C_ARGS: keyword allows creating of XSUBS which have different calling sequence from Perl than from C, without a need to write CODE: or PPCODE: section. The contents of the C_ARGS: paragraph is put as the argument to the called C function without any change. </p>
-<p> For example, suppose that a C function is declared as </p>
-<p>symbolic nth_derivative(int n, symbolic function, int flags);</p>
-<p> and that the default flags are kept in a global C variable <tt>&quot;default_flags&quot;</tt>. Suppose that you want to create an interface which is called as </p>
-<p>$second_deriv = $function-&gt;nth_derivative(2);</p>
-<p> To do this, declare the XSUB as </p>
-<pre>
-    symbolic
+<p>(We used our knowledge that input conversion for &quot;char *&quot; is a &quot;simple&quot; one, thus &quot;host&quot; is initialized on the declaration line, and our assignment &quot;h = host&quot; is not performed too early. Otherwise one would need to have the assignment &quot;h = host&quot; in a CODE: or INIT: section.)</p> <h3>The IN/OUTLIST/IN_OUTLIST/OUT/IN_OUT Keywords</h3>
+<p>In the list of parameters for an XSUB, one can precede parameter names by the &quot;IN&quot;/&quot;OUTLIST&quot;/&quot;IN_OUTLIST&quot;/&quot;OUT&quot;/&quot;IN_OUT&quot; keywords. &quot;IN&quot; keyword is the default, the other keywords indicate how the Perl interface should differ from the C interface.</p>
+<p>Parameters preceded by &quot;OUTLIST&quot;/&quot;IN_OUTLIST&quot;/&quot;OUT&quot;/&quot;IN_OUT&quot; keywords are considered to be used by the C subroutine <i>via</i> <i>pointers</i>. &quot;OUTLIST&quot;/&quot;OUT&quot; keywords indicate that the C subroutine does not inspect the memory pointed by this parameter, but will write through this pointer to provide additional return values.</p>
+<p>Parameters preceded by &quot;OUTLIST&quot; keyword do not appear in the usage signature of the generated Perl function.</p>
+<p>Parameters preceded by &quot;IN_OUTLIST&quot;/&quot;IN_OUT&quot;/&quot;OUT&quot; <i>do</i> appear as parameters to the Perl function. With the exception of &quot;OUT&quot;-parameters, these parameters are converted to the corresponding C type, then pointers to these data are given as arguments to the C function. It is expected that the C function will write through these pointers.</p>
+<p>The return list of the generated Perl function consists of the C return value from the function (unless the XSUB is of &quot;void&quot; return type or &quot;The NO_OUTPUT Keyword&quot; was used) followed by all the &quot;OUTLIST&quot; and &quot;IN_OUTLIST&quot; parameters (in the order of appearance). On the return from the XSUB the &quot;IN_OUT&quot;/&quot;OUT&quot; Perl parameter will be modified to have the values written by the C function.</p>
+<p>For example, an XSUB</p>
+
+<pre>  void
+  day_month(OUTLIST day, IN unix_time, OUTLIST month)
+    int day
+    int unix_time
+    int month
+</pre>
+<p>should be used from Perl as</p>
+
+<pre>  my ($day, $month) = day_month(time);
+</pre>
+<p>The C signature of the corresponding function should be</p>
+
+<pre>  void day_month(int *day, int unix_time, int *month);
+</pre>
+<p>The &quot;IN&quot;/&quot;OUTLIST&quot;/&quot;IN_OUTLIST&quot;/&quot;IN_OUT&quot;/&quot;OUT&quot; keywords can be mixed with ANSI-style declarations, as in</p>
+
+<pre>  void
+  day_month(OUTLIST int day, int unix_time, OUTLIST int month)
+</pre>
+<p>(here the optional &quot;IN&quot; keyword is omitted).</p>
+<p>The &quot;IN_OUT&quot; parameters are identical with parameters introduced with &quot;The &amp; Unary Operator&quot; and put into the &quot;OUTPUT:&quot; section (see &quot;The OUTPUT: Keyword&quot;). The &quot;IN_OUTLIST&quot; parameters are very similar, the only difference being that the value C function writes through the pointer would not modify the Perl parameter, but is put in the output list.</p>
+<p>The &quot;OUTLIST&quot;/&quot;OUT&quot; parameter differ from &quot;IN_OUTLIST&quot;/&quot;IN_OUT&quot; parameters only by the initial value of the Perl parameter not being read (and not being given to the C function - which gets some garbage instead). For example, the same C function as above can be interfaced with as</p>
+
+<pre>  void day_month(OUT int day, int unix_time, OUT int month);
+</pre>
+<p>or</p>
+
+<pre>  void
+  day_month(day, unix_time, month)
+      int &amp;day = NO_INIT
+      int  unix_time
+      int &amp;month = NO_INIT
+    OUTPUT:
+      day
+      month
+</pre>
+<p>However, the generated Perl function is called in very C-ish style:</p>
+
+<pre>  my ($day, $month);
+  day_month($day, time, $month);
+</pre> <h3>The length(NAME) Keyword</h3>
+<p>If one of the input arguments to the C function is the length of a string argument &quot;NAME&quot;, one can substitute the name of the length-argument by length(NAME) in the XSUB declaration. This argument must be omitted when the generated Perl function is called. E.g.,</p>
+
+<pre>  void
+  dump_chars(char *s, short l)
+  {
+    short n = 0;
+    while (n &lt; l) {
+        printf(&quot;s[%d] = \&quot;\\%#03o\&quot;\n&quot;, n, (int)s[n]);
+        n++;
+    }
+  }
+  MODULE = x            PACKAGE = x
+  void dump_chars(char *s, short length(s))
+</pre>
+<p>should be called as dump_chars($string).</p>
+<p>This directive is supported with ANSI-type function declarations only.</p> <h3>Variable-length Parameter Lists</h3>
+<p>XSUBs can have variable-length parameter lists by specifying an ellipsis &quot;(...)&quot; in the parameter list. This use of the ellipsis is similar to that found in ANSI C. The programmer is able to determine the number of arguments passed to the XSUB by examining the &quot;items&quot; variable which the <b>xsubpp</b> compiler supplies for all XSUBs. By using this mechanism one can create an XSUB which accepts a list of parameters of unknown length.</p>
+<p>The <i>host</i> parameter for the <b>rpcb_gettime()</b> XSUB can be optional so the ellipsis can be used to indicate that the XSUB will take a variable number of parameters. Perl should be able to call this XSUB with either of the following statements.</p>
+
+<pre>     $status = rpcb_gettime( $timep, $host );
+     $status = rpcb_gettime( $timep );
+</pre>
+<p>The XS code, with ellipsis, follows.</p>
+
+<pre>     bool_t
+     rpcb_gettime(timep, ...)
+          time_t timep = NO_INIT
+        PREINIT:
+          char *host = &quot;localhost&quot;;
+        CODE:
+          if( items &gt; 1 )
+               host = (char *)SvPVbyte_nolen(ST(1));
+          RETVAL = rpcb_gettime( host, &amp;timep );
+        OUTPUT:
+          timep
+          RETVAL
+</pre> <h3>The C_ARGS: Keyword</h3>
+<p>The C_ARGS: keyword allows creating of XSUBS which have different calling sequence from Perl than from C, without a need to write CODE: or PPCODE: section. The contents of the C_ARGS: paragraph is put as the argument to the called C function without any change.</p>
+<p>For example, suppose that a C function is declared as</p>
+
+<pre>    symbolic nth_derivative(int n, symbolic function, int flags);
+</pre>
+<p>and that the default flags are kept in a global C variable &quot;default_flags&quot;. Suppose that you want to create an interface which is called as</p>
+
+<pre>    $second_deriv = $function-&gt;nth_derivative(2);
+</pre>
+<p>To do this, declare the XSUB as</p>
+
+<pre>    symbolic
     nth_derivative(function, n)
         symbolic        function
         int             n
       C_ARGS:
         n, function, default_flags
+</pre> <h3>The PPCODE: Keyword</h3>
+<p>The PPCODE: keyword is an alternate form of the CODE: keyword and is used to tell the <b>xsubpp</b> compiler that the programmer is supplying the code to control the argument stack for the XSUBs return values. Occasionally one will want an XSUB to return a list of values rather than a single value. In these cases one must use PPCODE: and then explicitly push the list of values on the stack. The PPCODE: and CODE: keywords should not be used together within the same XSUB.</p>
+<p>The actual difference between PPCODE: and CODE: sections is in the initialization of &quot;SP&quot; macro (which stands for the <i>current</i> Perl stack pointer), and in the handling of data on the stack when returning from an XSUB. In CODE: sections SP preserves the value which was on entry to the XSUB: SP is on the function pointer (which follows the last parameter). In PPCODE: sections SP is moved backward to the beginning of the parameter list, which allows &quot;PUSH*()&quot; macros to place output values in the place Perl expects them to be when the XSUB returns back to Perl.</p>
+<p>The generated trailer for a CODE: section ensures that the number of return values Perl will see is either 0 or 1 (depending on the &quot;void&quot;ness of the return value of the C function, and heuristics mentioned in &quot;The RETVAL Variable&quot;). The trailer generated for a PPCODE: section is based on the number of return values and on the number of times &quot;SP&quot; was updated by &quot;[X]PUSH*()&quot; macros.</p>
+<p>Note that macros ST(i), &quot;XST_m*()&quot; and &quot;XSRETURN*()&quot; work equally well in CODE: sections and PPCODE: sections.</p>
+<p>The following XSUB will call the C <b>rpcb_gettime()</b> function and will return its two output values, timep and status, to Perl as a single list.</p>
+
+<pre>     void
+     rpcb_gettime(host)
+          char *host
+        PREINIT:
+          time_t  timep;
+          bool_t  status;
+        PPCODE:
+          status = rpcb_gettime( host, &amp;timep );
+          EXTEND(SP, 2);
+          PUSHs(sv_2mortal(newSViv(status)));
+          PUSHs(sv_2mortal(newSViv(timep)));
 </pre>
-<h3>The PPCODE: Keyword</h3>
-<p> The PPCODE: keyword is an alternate form of the CODE: keyword and is used to tell the <code>xsubpp</code> compiler that the programmer is supplying the code to control the argument stack for the XSUBs return values. Occasionally one will want an XSUB to return a list of values rather than a single value. In these cases one must use PPCODE: and then explicitly push the list of values on the stack. The PPCODE: and CODE: keywords should not be used together within the same XSUB. </p>
-<p> The actual difference between PPCODE: and CODE: sections is in the initialization of <tt>&quot;SP&quot;</tt> macro (which stands for the <i>current</i> Perl stack pointer), and in the handling of data on the stack when returning from an XSUB. In CODE: sections SP preserves the value which was on entry to the XSUB: SP is on the function pointer (which follows the last parameter). In PPCODE: sections SP is moved backward to the beginning of the parameter list, which allows <tt>&quot;PUSH*()&quot;</tt> macros to place output values in the place Perl expects them to be when the XSUB returns back to Perl. </p>
-<p> The generated trailer for a CODE: section ensures that the number of return values Perl will see is either 0 or 1 (depending on the <tt>&quot;void&quot;</tt>ness of the return value of the C function, and heuristics mentioned in &#8220;The RETVAL Variable&#8221;). The trailer generated for a PPCODE: section is based on the number of return values and on the number of times <tt>&quot;SP&quot;</tt> was updated by <tt>&quot;[X]PUSH*()&quot;</tt> macros. </p>
-<p> Note that macros <tt>ST(i)</tt>, <tt>&quot;XST_m*()&quot;</tt> and <tt>&quot;XSRETURN*()&quot;</tt> work equally well in CODE: sections and PPCODE: sections. </p>
-<p> The following XSUB will call the C <code>rpcb_gettime()</code> function and will return its two output values, timep and status, to Perl as a single list. </p>
-<p>void<br/>
-    rpcb_gettime(host) char *host<br/>
-    PREINIT : time_t timep;<br/>
-bool_t status;<br/>
-PPCODE : status = rpcb_gettime(host, &amp;timep);<br/>
-EXTEND(SP, 2);<br/>
-PUSHs(sv_2mortal(newSViv(status)));<br/>
-PUSHs(sv_2mortal(newSViv(timep)));</p>
-<p> Notice that the programmer must supply the C code necessary to have the real <code>rpcb_gettime()</code> function called and to have the return values properly placed on the argument stack. </p>
-<p> The <tt>&quot;void&quot;</tt> return type for this function tells the <code>xsubpp</code> compiler that the RETVAL variable is not needed or used and that it should not be created. In most scenarios the void return type should be used with the PPCODE: directive. </p>
-<p> The <code>EXTEND</code><code>()</code> macro is used to make room on the argument stack for 2 return values. The PPCODE: directive causes the <code>xsubpp</code> compiler to create a stack pointer available as <tt>&quot;SP&quot;</tt>, and it is this pointer which is being used in the <code>EXTEND</code><code>()</code> macro. The values are then pushed onto the stack with the <code>PUSHs()</code> macro. </p>
-<p> Now the <code>rpcb_gettime()</code> function can be used from Perl with the following statement. </p>
-<pre>
-     ($status, $timep) = rpcb_gettime(&quot;localhost&quot;);
+<p>Notice that the programmer must supply the C code necessary to have the real <b>rpcb_gettime()</b> function called and to have the return values properly placed on the argument stack.</p>
+<p>The &quot;void&quot; return type for this function tells the <b>xsubpp</b> compiler that the RETVAL variable is not needed or used and that it should not be created. In most scenarios the void return type should be used with the PPCODE: directive.</p>
+<p>The <b>EXTEND()</b> macro is used to make room on the argument stack for 2 return values. The PPCODE: directive causes the <b>xsubpp</b> compiler to create a stack pointer available as &quot;SP&quot;, and it is this pointer which is being used in the <b>EXTEND()</b> macro. The values are then pushed onto the stack with the <b>PUSHs()</b> macro.</p>
+<p>Now the <b>rpcb_gettime()</b> function can be used from Perl with the following statement.</p>
+
+<pre>     ($status, $timep) = rpcb_gettime(&quot;localhost&quot;);
 </pre>
-<p> When handling output parameters with a PPCODE section, be sure to handle &#8216;set&#8217; magic properly. See perlguts for details about &#8216;set&#8217; magic.</p>
-<h3>Returning Undef And Empty Lists</h3>
-<p> Occasionally the programmer will want to return simply <tt>&quot;undef&quot;</tt> or an empty list if a function fails rather than a separate status value. The <code>rpcb_gettime()</code> function offers just this situation. If the function succeeds we would like to have it return the time and if it fails we would like to have undef returned. In the following Perl code the value of <tt>$timep</tt> will either be undef or it will be a valid time. </p>
-<pre>
-     $timep = rpcb_gettime( &quot;localhost&quot; );
+<p>When handling output parameters with a PPCODE section, be sure to handle 'set' magic properly. See perlguts for details about 'set' magic.</p> <h3>Returning Undef And Empty Lists</h3>
+<p>Occasionally the programmer will want to return simply &quot;undef&quot; or an empty list if a function fails rather than a separate status value. The <b>rpcb_gettime()</b> function offers just this situation. If the function succeeds we would like to have it return the time and if it fails we would like to have undef returned. In the following Perl code the value of $timep will either be undef or it will be a valid time.</p>
+
+<pre>     $timep = rpcb_gettime( &quot;localhost&quot; );
 </pre>
-<p> The following XSUB uses the <tt>&quot;SV *&quot;</tt> return type as a mnemonic only, and uses a CODE: block to indicate to the compiler that the programmer has supplied all the necessary code. The <code>sv_newmortal()</code> call will initialize the return value to undef, making that the default return value. </p>
-<p>SV *rpcb_gettime(host)<br/>
-char *host<br/>
-    PREINIT : time_t timep;<br/>
-bool_t x;<br/>
-CODE : ST(0) = sv_newmortal();<br/>
-if (rpcb_gettime(host, &amp;timep))<br/>
-    sv_setnv(ST(0), (double)timep);</p>
-<p> The next example demonstrates how one would place an explicit undef in the return value, should the need arise. </p>
-<p>SV *rpcb_gettime(host)<br/>
-char *host<br/>
-    PREINIT : time_t timep;<br/>
-bool_t x;<br/>
-CODE : if (rpcb_gettime(host, &amp;timep))<br/>
-{<br/>
-    ST(0) = sv_newmortal();<br/>
-    sv_setnv(ST(0), (double)timep);<br/>
-}<br/>
-else<br/>
-{<br/>
-    ST(0) = &amp;PL_sv_undef;<br/>
-}</p>
-<p> To return an empty list one must use a PPCODE: block and then not push return values on the stack. </p>
-<p>void<br/>
-    rpcb_gettime(host) char *host<br/>
-    PREINIT : time_t timep;<br/>
-PPCODE : if (rpcb_gettime(host, &amp;timep))<br/>
-             PUSHs(sv_2mortal(newSViv(timep)));<br/>
-else<br/>
-{<br/>
-    /* Nothing pushed on stack, so an empty<br/>
-     * list is implicitly returned. */<br/>
-}</p>
-<p> Some people may be inclined to include an explicit <tt>&quot;return&quot;</tt> in the above XSUB, rather than letting control fall through to the end. In those situations <tt>&quot;XSRETURN_EMPTY&quot;</tt> should be used, instead. This will ensure that the XSUB stack is properly adjusted. Consult perlapi for other <tt>&quot;XSRETURN&quot;</tt> macros. </p>
-<p> Since <tt>&quot;XSRETURN_*&quot;</tt> macros can be used with CODE blocks as well, one can rewrite this example as: </p>
-<p>int rpcb_gettime(host)<br/>
-char *host<br/>
-    PREINIT : time_t timep;<br/>
-CODE : RETVAL = rpcb_gettime(host, &amp;timep);<br/>
-if (RETVAL == 0)<br/>
-    XSRETURN_UNDEF;<br/>
-OUTPUT : RETVAL</p>
-<p> In fact, one can put this check into a POSTCALL: section as well. Together with PREINIT: simplifications, this leads to: </p>
-<p>int rpcb_gettime(host)<br/>
-char *host<br/>
-    time_t timep;<br/>
-POSTCALL : if (RETVAL == 0)<br/>
-               XSRETURN_UNDEF;</p>
-<h3>The REQUIRE: Keyword</h3>
-<p> The REQUIRE: keyword is used to indicate the minimum version of the <code>xsubpp</code> compiler needed to compile the XS module. An XS module which contains the following statement will compile with only <code>xsubpp</code> version 1.922 or greater: </p>
-<pre>
-        REQUIRE: 1.922
+<p>The following XSUB uses the &quot;SV *&quot; return type as a mnemonic only, and uses a CODE: block to indicate to the compiler that the programmer has supplied all the necessary code. The <b>sv_newmortal()</b> call will initialize the return value to undef, making that the default return value.</p>
+
+<pre>     SV *
+     rpcb_gettime(host)
+          char *  host
+        PREINIT:
+          time_t  timep;
+          bool_t x;
+        CODE:
+          ST(0) = sv_newmortal();
+          if( rpcb_gettime( host, &amp;timep ) )
+               sv_setnv( ST(0), (double)timep);
 </pre>
-<h3>The CLEANUP: Keyword</h3>
-<p> This keyword can be used when an XSUB requires special cleanup procedures before it terminates. When the CLEANUP: keyword is used it must follow any CODE:, or OUTPUT: blocks which are present in the XSUB. The code specified for the cleanup block will be added as the last statements in the XSUB.</p>
-<h3>The POSTCALL: Keyword</h3>
-<p> This keyword can be used when an XSUB requires special procedures executed after the C subroutine call is performed. When the POSTCALL: keyword is used it must precede OUTPUT: and CLEANUP: blocks which are present in the XSUB. </p>
-<p> See examples in &#8220;The NO_OUTPUT Keyword&#8221; and &#8220;Returning Undef And Empty Lists&#8221;. </p>
-<p> The POSTCALL: block does not make a lot of sense when the C subroutine call is supplied by user by providing either CODE: or PPCODE: section.</p>
-<h3>The BOOT: Keyword</h3>
-<p> The BOOT: keyword is used to add code to the extension&#8217;s bootstrap function. The bootstrap function is generated by the <code>xsubpp</code> compiler and normally holds the statements necessary to register any XSUBs with Perl. With the BOOT: keyword the programmer can tell the compiler to add extra statements to the bootstrap function. </p>
-<p> This keyword may be used any time after the first MODULE keyword and should appear on a line by itself. The first blank line after the keyword will terminate the code block. </p>
-<pre>
-     BOOT:
+<p>The next example demonstrates how one would place an explicit undef in the return value, should the need arise.</p>
+
+<pre>     SV *
+     rpcb_gettime(host)
+          char *  host
+        PREINIT:
+          time_t  timep;
+          bool_t x;
+        CODE:
+          if( rpcb_gettime( host, &amp;timep ) ){
+               ST(0) = sv_newmortal();
+               sv_setnv( ST(0), (double)timep);
+          }
+          else{
+               ST(0) = &amp;PL_sv_undef;
+          }
+</pre>
+<p>To return an empty list one must use a PPCODE: block and then not push return values on the stack.</p>
+
+<pre>     void
+     rpcb_gettime(host)
+          char *host
+        PREINIT:
+          time_t  timep;
+        PPCODE:
+          if( rpcb_gettime( host, &amp;timep ) )
+               PUSHs(sv_2mortal(newSViv(timep)));
+          else{
+              /* Nothing pushed on stack, so an empty
+               * list is implicitly returned. */
+          }
+</pre>
+<p>Some people may be inclined to include an explicit &quot;return&quot; in the above XSUB, rather than letting control fall through to the end. In those situations &quot;XSRETURN_EMPTY&quot; should be used, instead. This will ensure that the XSUB stack is properly adjusted. Consult perlapi for other &quot;XSRETURN&quot; macros.</p>
+<p>Since &quot;XSRETURN_*&quot; macros can be used with CODE blocks as well, one can rewrite this example as:</p>
+
+<pre>     int
+     rpcb_gettime(host)
+          char *host
+        PREINIT:
+          time_t  timep;
+        CODE:
+          RETVAL = rpcb_gettime( host, &amp;timep );
+          if (RETVAL == 0)
+                XSRETURN_UNDEF;
+        OUTPUT:
+          RETVAL
+</pre>
+<p>In fact, one can put this check into a POSTCALL: section as well. Together with PREINIT: simplifications, this leads to:</p>
+
+<pre>     int
+     rpcb_gettime(host)
+          char *host
+          time_t  timep;
+        POSTCALL:
+          if (RETVAL == 0)
+                XSRETURN_UNDEF;
+</pre> <h3>The REQUIRE: Keyword</h3>
+<p>The REQUIRE: keyword is used to indicate the minimum version of the <b>xsubpp</b> compiler needed to compile the XS module. An XS module which contains the following statement will compile with only <b>xsubpp</b> version 1.922 or greater:</p>
+
+<pre>        REQUIRE: 1.922
+</pre> <h3>The CLEANUP: Keyword</h3>
+<p>This keyword can be used when an XSUB requires special cleanup procedures before it terminates. When the CLEANUP: keyword is used it must follow any CODE:, or OUTPUT: blocks which are present in the XSUB. The code specified for the cleanup block will be added as the last statements in the XSUB.</p> <h3>The POSTCALL: Keyword</h3>
+<p>This keyword can be used when an XSUB requires special procedures executed after the C subroutine call is performed. When the POSTCALL: keyword is used it must precede OUTPUT: and CLEANUP: blocks which are present in the XSUB.</p>
+<p>See examples in &quot;The NO_OUTPUT Keyword&quot; and &quot;Returning Undef And Empty Lists&quot;.</p>
+<p>The POSTCALL: block does not make a lot of sense when the C subroutine call is supplied by user by providing either CODE: or PPCODE: section.</p> <h3>The BOOT: Keyword</h3>
+<p>The BOOT: keyword is used to add code to the extension's bootstrap function. The bootstrap function is generated by the <b>xsubpp</b> compiler and normally holds the statements necessary to register any XSUBs with Perl. With the BOOT: keyword the programmer can tell the compiler to add extra statements to the bootstrap function.</p>
+<p>This keyword may be used any time after the first MODULE keyword and should appear on a line by itself. The first blank line after the keyword will terminate the code block.</p>
+
+<pre>     BOOT:
      # The following message will be printed when the
      # bootstrap function executes.
-     printf(&quot;Hello from the bootstrap!
-&quot;);
+     printf(&quot;Hello from the bootstrap!\n&quot;);
+</pre> <h3>The VERSIONCHECK: Keyword</h3>
+<p>The VERSIONCHECK: keyword corresponds to <b>xsubpp</b>'s &quot;-versioncheck&quot; and &quot;-noversioncheck&quot; options. This keyword overrides the command line options. Version checking is enabled by default. When version checking is enabled the XS module will attempt to verify that its version matches the version of the PM module.</p>
+<p>To enable version checking:</p>
+
+<pre>    VERSIONCHECK: ENABLE
 </pre>
-<h3>The VERSIONCHECK: Keyword</h3>
-<p> The VERSIONCHECK: keyword corresponds to <code>xsubpp</code>&#8216;s <tt>&quot;-versioncheck&quot;</tt> and <tt>&quot;-noversioncheck&quot;</tt> options. This keyword overrides the command line options. Version checking is enabled by default. When version checking is enabled the XS module will attempt to verify that its version matches the version of the PM module. </p>
-<p> To enable version checking: </p>
-<pre>
-    VERSIONCHECK: ENABLE
+<p>To disable version checking:</p>
+
+<pre>    VERSIONCHECK: DISABLE
 </pre>
-<p> To disable version checking: </p>
-<pre>
-    VERSIONCHECK: DISABLE
+<p>Note that if the version of the PM module is an NV (a floating point number), it will be stringified with a possible loss of precision (currently chopping to nine decimal places) so that it may not match the version of the XS module anymore. Quoting the $VERSION declaration to make it a string is recommended if long version numbers are used.</p> <h3>The PROTOTYPES: Keyword</h3>
+<p>The PROTOTYPES: keyword corresponds to <b>xsubpp</b>'s &quot;-prototypes&quot; and &quot;-noprototypes&quot; options. This keyword overrides the command line options. Prototypes are disabled by default. When prototypes are enabled, XSUBs will be given Perl prototypes. This keyword may be used multiple times in an XS module to enable and disable prototypes for different parts of the module. Note that <b>xsubpp</b> will nag you if you don't explicitly enable or disable prototypes, with:</p>
+
+<pre>    Please specify prototyping behavior for Foo.xs (see perlxs manual)
 </pre>
-<p> Note that if the version of the PM module is an NV (a floating point number), it will be stringified with a possible loss of precision (currently chopping to nine decimal places) so that it may not match the version of the XS module anymore. Quoting the <tt>$VERSION</tt> declaration to make it a string is recommended if long version numbers are used.</p>
-<h3>The PROTOTYPES: Keyword</h3>
-<p> The PROTOTYPES: keyword corresponds to <code>xsubpp</code>&#8216;s <tt>&quot;-prototypes&quot;</tt> and <tt>&quot;-noprototypes&quot;</tt> options. This keyword overrides the command line options. Prototypes are disabled by default. When prototypes are enabled, XSUBs will be given Perl prototypes. This keyword may be used multiple times in an XS module to enable and disable prototypes for different parts of the module. Note that <code>xsubpp</code> will nag you if you don&#8217;t explicitly enable or disable prototypes, with: </p>
-<pre>
-    Please specify prototyping behavior for Foo.xs (see perlxs manual)
+<p>To enable prototypes:</p>
+
+<pre>    PROTOTYPES: ENABLE
 </pre>
-<p> To enable prototypes: </p>
-<pre>
-    PROTOTYPES: ENABLE
+<p>To disable prototypes:</p>
+
+<pre>    PROTOTYPES: DISABLE
+</pre> <h3>The PROTOTYPE: Keyword</h3>
+<p>This keyword is similar to the PROTOTYPES: keyword above but can be used to force <b>xsubpp</b> to use a specific prototype for the XSUB. This keyword overrides all other prototype options and keywords but affects only the current XSUB. Consult &quot;Prototypes&quot; in perlsub for information about Perl prototypes.</p>
+
+<pre>    bool_t
+    rpcb_gettime(timep, ...)
+          time_t timep = NO_INIT
+        PROTOTYPE: $;$
+        PREINIT:
+          char *host = &quot;localhost&quot;;
+        CODE:
+                  if( items &gt; 1 )
+                       host = (char *)SvPVbyte_nolen(ST(1));
+                  RETVAL = rpcb_gettime( host, &amp;timep );
+        OUTPUT:
+          timep
+          RETVAL
 </pre>
-<p> To disable prototypes: </p>
-<pre>
-    PROTOTYPES: DISABLE
-</pre>
-<h3>The PROTOTYPE: Keyword</h3>
-<p> This keyword is similar to the PROTOTYPES: keyword above but can be used to force <code>xsubpp</code> to use a specific prototype for the XSUB. This keyword overrides all other prototype options and keywords but affects only the current XSUB. Consult &#8220;Prototypes&#8221; in perlsub for information about Perl prototypes. </p>
-<p>bool_t<br/>
-rpcb_gettime(timep, &#8230;)<br/>
-    time_t timep = NO_INIT PROTOTYPE : $;<br/>
-$<br/>
-    PREINIT : char *host = &#8220;localhost&#8221;;<br/>
-CODE : if (items &gt; 1)<br/>
-           host = (char *)SvPV_nolen(ST(1));<br/>
-RETVAL = rpcb_gettime(host, &amp;timep);<br/>
-OUTPUT : timep<br/>
-             RETVAL</p>
-<p> If the prototypes are enabled, you can disable it locally for a given XSUB as in the following example: </p>
-<pre>
-    void
+<p>If the prototypes are enabled, you can disable it locally for a given XSUB as in the following example:</p>
+
+<pre>    void
     rpcb_gettime_noproto()
         PROTOTYPE: DISABLE
     ...
+</pre> <h3>The ALIAS: Keyword</h3>
+<p>The ALIAS: keyword allows an XSUB to have two or more unique Perl names and to know which of those names was used when it was invoked. The Perl names may be fully-qualified with package names. Each alias is given an index. The compiler will setup a variable called &quot;ix&quot; which contain the index of the alias which was used. When the XSUB is called with its declared name &quot;ix&quot; will be 0.</p>
+<p>The following example will create aliases FOO::gettime() and BAR::getit() for this function.</p>
+
+<pre>    bool_t
+    rpcb_gettime(host,timep)
+          char *host
+          time_t &amp;timep
+        ALIAS:
+            FOO::gettime = 1
+            BAR::getit = 2
+        INIT:
+          printf(&quot;# ix = %d\n&quot;, ix );
+        OUTPUT:
+          timep
 </pre>
-<h3>The ALIAS: Keyword</h3>
-<p> The ALIAS: keyword allows an XSUB to have two or more unique Perl names and to know which of those names was used when it was invoked. The Perl names may be fully-qualified with package names. Each alias is given an index. The compiler will setup a variable called <tt>&quot;ix&quot;</tt> which contain the index of the alias which was used. When the XSUB is called with its declared name <tt>&quot;ix&quot;</tt> will be 0. </p>
-<p> The following example will create aliases <tt>&quot;FOO::gettime()&quot;</tt> and <tt>&quot;BAR::getit()&quot;</tt> for this function. </p>
-<p>bool_t<br/>
-rpcb_gettime(host, timep)<br/>
-char *host<br/>
-    time_t &amp;timep<br/>
-        ALIAS : FOO::gettime = 1 BAR::getit = 2 INIT : printf(&#8220;# ix = %d
-&#8221;, ix);<br/>
-OUTPUT : timep</p>
-<h3>The OVERLOAD: Keyword</h3>
-<p> Instead of writing an overloaded interface using pure Perl, you can also use the OVERLOAD keyword to define additional Perl names for your functions (like the ALIAS: keyword above). However, the overloaded functions must be defined in such a way as to accept the number of parameters supplied by perl&#8217;s overload system. For most overload methods, it will be three parameters; for the <tt>&quot;nomethod&quot;</tt> function it will be four. However, the bitwise operators <tt>&quot;&amp;&quot;</tt>, <tt>&quot;|&quot;</tt>, <tt>&quot;^&quot;</tt>, and <tt>&quot;~&quot;</tt> may be called with three <i>or</i> five arguments (see overload). </p>
-<p> If any function has the OVERLOAD: keyword, several additional lines will be defined in the c file generated by xsubpp in order to register with the overload magic. </p>
-<p> Since blessed objects are actually stored as RV&#8216;s, it is useful to use the typemap features to preprocess parameters and extract the actual SV stored within the blessed RV. See the sample for T_PTROBJ_SPECIAL below. </p>
-<p> To use the OVERLOAD: keyword, create an XS function which takes three input parameters (or use the C-style &#8216;&#8230;&#8217; definition) like this: </p>
-<pre>
-    SV *
+<p>A warning will be produced when you create more than one alias to the same value. This may be worked around in a backwards compatible way by creating multiple defines which resolve to the same value, or with a modern version of ExtUtils::ParseXS you can use a symbolic alias, which are denoted with a &quot;=&gt;&quot; instead of a &quot;=&quot;. For instance you could change the above so that the alias section looked like this:</p>
+
+<pre>        ALIAS:
+            FOO::gettime = 1
+            BAR::getit = 2
+            BAZ::gettime =&gt; FOO::gettime
+</pre>
+<p>this would have the same effect as this:</p>
+
+<pre>        ALIAS:
+            FOO::gettime = 1
+            BAR::getit = 2
+            BAZ::gettime = 1
+</pre>
+<p>except that the latter will produce warnings during the build process. A mechanism that would work in a backwards compatible way with older versions of our tool chain would be to do this:</p>
+
+<pre>    #define FOO_GETTIME 1
+    #define BAR_GETIT 2
+    #define BAZ_GETTIME 1
+    bool_t
+    rpcb_gettime(host,timep)
+          char *host
+          time_t &amp;timep
+        ALIAS:
+            FOO::gettime = FOO_GETTIME
+            BAR::getit = BAR_GETIT
+            BAZ::gettime = BAZ_GETTIME
+        INIT:
+          printf(&quot;# ix = %d\n&quot;, ix );
+        OUTPUT:
+          timep
+</pre> <h3>The OVERLOAD: Keyword</h3>
+<p>Instead of writing an overloaded interface using pure Perl, you can also use the OVERLOAD keyword to define additional Perl names for your functions (like the ALIAS: keyword above). However, the overloaded functions must be defined in such a way as to accept the number of parameters supplied by perl's overload system. For most overload methods, it will be three parameters; for the &quot;nomethod&quot; function it will be four. However, the bitwise operators &quot;&amp;&quot;, &quot;|&quot;, &quot;^&quot;, and &quot;~&quot; may be called with three <i>or</i> five arguments (see overload).</p>
+<p>If any function has the OVERLOAD: keyword, several additional lines will be defined in the c file generated by xsubpp in order to register with the overload magic.</p>
+<p>Since blessed objects are actually stored as RV's, it is useful to use the typemap features to preprocess parameters and extract the actual SV stored within the blessed RV. See the sample for T_PTROBJ_SPECIAL in perlxstypemap.</p>
+<p>To use the OVERLOAD: keyword, create an XS function which takes three input parameters (or use the C-style '...' definition) like this:</p>
+
+<pre>    SV *
     cmp (lobj, robj, swap)
     My_Module_obj    lobj
     My_Module_obj    robj
@@ -599,25 +769,23 @@ OUTPUT : timep</p>
     OVERLOAD: cmp &lt;=&gt;
     { /* function defined here */}
 </pre>
-<p> In this case, the function will overload both of the three way comparison operators. For all overload operations using non-alpha characters, you must type the parameter without quoting, separating multiple overloads with whitespace. Note that &quot;&#8220; (the stringify overload) should be entered as \&#8221;\&quot; (i.e. escaped). </p>
-<p> Since, as mentioned above, bitwise operators may take extra arguments, you may want to use something like <tt>&quot;(lobj, robj, swap, ...)&quot;</tt> (with literal <tt>&quot;...&quot;</tt>) as your parameter list.</p>
-<h3>The FALLBACK: Keyword</h3>
-<p> In addition to the OVERLOAD keyword, if you need to control how Perl autogenerates missing overloaded operators, you can set the FALLBACK keyword in the module header section, like this: </p>
-<pre>
-    MODULE = RPC  PACKAGE = RPC
+<p>In this case, the function will overload both of the three way comparison operators. For all overload operations using non-alpha characters, you must type the parameter without quoting, separating multiple overloads with whitespace. Note that &quot;&quot; (the stringify overload) should be entered as \&quot;\&quot; (i.e. escaped).</p>
+<p>Since, as mentioned above, bitwise operators may take extra arguments, you may want to use something like &quot;(lobj, robj, swap, ...)&quot; (with literal &quot;...&quot;) as your parameter list.</p> <h3>The FALLBACK: Keyword</h3>
+<p>In addition to the OVERLOAD keyword, if you need to control how Perl autogenerates missing overloaded operators, you can set the FALLBACK keyword in the module header section, like this:</p>
+
+<pre>    MODULE = RPC  PACKAGE = RPC
     FALLBACK: TRUE
     ...
 </pre>
-<p> where FALLBACK can take any of the three values TRUE, FALSE, or UNDEF. If you do not set any FALLBACK value when using OVERLOAD, it defaults to UNDEF. FALLBACK is not used except when one or more functions using OVERLOAD have been defined. Please see &#8220;fallback&#8221; in overload for more details.</p>
-<h3>The INTERFACE: Keyword</h3>
-<p> This keyword declares the current XSUB as a keeper of the given calling signature. If some text follows this keyword, it is considered as a list of functions which have this signature, and should be attached to the current XSUB. </p>
-<p> For example, if you have 4 C functions <code>multiply()</code>, <code>divide()</code>, <code>add()</code>, <code>subtract()</code> all having the signature: </p>
-<pre>
-    symbolic f(symbolic, symbolic);
+<p>where FALLBACK can take any of the three values TRUE, FALSE, or UNDEF. If you do not set any FALLBACK value when using OVERLOAD, it defaults to UNDEF. FALLBACK is not used except when one or more functions using OVERLOAD have been defined. Please see &quot;fallback&quot; in overload for more details.</p> <h3>The INTERFACE: Keyword</h3>
+<p>This keyword declares the current XSUB as a keeper of the given calling signature. If some text follows this keyword, it is considered as a list of functions which have this signature, and should be attached to the current XSUB.</p>
+<p>For example, if you have 4 C functions <b>multiply()</b>, <b>divide()</b>, <b>add()</b>, <b>subtract()</b> all having the signature:</p>
+
+<pre>    symbolic f(symbolic, symbolic);
 </pre>
-<p> you can make them all to use the same XSUB using this: </p>
-<pre>
-    symbolic
+<p>you can make them all to use the same XSUB using this:</p>
+
+<pre>    symbolic
     interface_s_ss(arg1, arg2)
         symbolic        arg1
         symbolic        arg2
@@ -625,23 +793,26 @@ OUTPUT : timep</p>
         multiply divide
         add subtract
 </pre>
-<p> (This is the complete XSUB code for 4 Perl functions!) Four generated Perl function share names with corresponding C functions. </p>
-<p> The advantage of this approach comparing to ALIAS: keyword is that there is no need to code a switch statement, each Perl function (which shares the same XSUB) knows which C function it should call. Additionally, one can attach an extra function <code>remainder()</code> at runtime by using </p>
-<p>CV *mycv = newXSproto(&#8220;Symbolic::remainder&#8221;,<br/>
-                      XS_Symbolic_interface_s_ss, __FILE__, &#8220;$$&#8221;);<br/>
-XSINTERFACE_FUNC_SET(mycv, remainder);</p>
-<p> say, from another XSUB. (This example supposes that there was no INTERFACE_MACRO: section, otherwise one needs to use something else instead of <tt>&quot;XSINTERFACE_FUNC_SET&quot;</tt>, see the next section.)</p>
-<h3>The INTERFACE_MACRO: Keyword</h3>
-<p> This keyword allows one to define an INTERFACE using a different way to extract a function pointer from an XSUB. The text which follows this keyword should give the name of macros which would extract/set a function pointer. The extractor macro is given return type, <tt>&quot;CV*&quot;</tt>, and <tt>&quot;XSANY.any_dptr&quot;</tt> for this <tt>&quot;CV*&quot;</tt>. The setter macro is given cv, and the function pointer. </p>
-<p> The default value is <tt>&quot;XSINTERFACE_FUNC&quot;</tt> and <tt>&quot;XSINTERFACE_FUNC_SET&quot;</tt>. An INTERFACE keyword with an empty list of functions can be omitted if INTERFACE_MACRO keyword is used. </p>
-<p> Suppose that in the previous example functions pointers for <code>multiply()</code>, <code>divide()</code>, <code>add()</code>, <code>subtract()</code> are kept in a global C array <tt>&quot;fp[]&quot;</tt> with offsets being <tt>&quot;multiply_off&quot;</tt>, <tt>&quot;divide_off&quot;</tt>, <tt>&quot;add_off&quot;</tt>, <tt>&quot;subtract_off&quot;</tt>. Then one can use </p>
-<p>#define XSINTERFACE_FUNC_BYOFFSET(ret, cv, f) \<br/>
-    ((XSINTERFACE_CVT_ANON(ret))fp[CvXSUBANY(cv).any_i32])<br/>
-#define XSINTERFACE_FUNC_BYOFFSET_set(cv, f) \<br/>
-    CvXSUBANY(cv).any_i32 = CAT2(f, _off)</p>
-<p> in C section, </p>
-<pre>
-    symbolic
+<p>(This is the complete XSUB code for 4 Perl functions!) Four generated Perl function share names with corresponding C functions.</p>
+<p>The advantage of this approach comparing to ALIAS: keyword is that there is no need to code a switch statement, each Perl function (which shares the same XSUB) knows which C function it should call. Additionally, one can attach an extra function <b>remainder()</b> at runtime by using</p>
+
+<pre>    CV *mycv = newXSproto(&quot;Symbolic::remainder&quot;,
+                          XS_Symbolic_interface_s_ss, __FILE__, &quot;$$&quot;);
+    XSINTERFACE_FUNC_SET(mycv, remainder);
+</pre>
+<p>say, from another XSUB. (This example supposes that there was no INTERFACE_MACRO: section, otherwise one needs to use something else instead of &quot;XSINTERFACE_FUNC_SET&quot;, see the next section.)</p> <h3>The INTERFACE_MACRO: Keyword</h3>
+<p>This keyword allows one to define an INTERFACE using a different way to extract a function pointer from an XSUB. The text which follows this keyword should give the name of macros which would extract/set a function pointer. The extractor macro is given return type, &quot;CV*&quot;, and &quot;XSANY.any_dptr&quot; for this &quot;CV*&quot;. The setter macro is given cv, and the function pointer.</p>
+<p>The default value is &quot;XSINTERFACE_FUNC&quot; and &quot;XSINTERFACE_FUNC_SET&quot;. An INTERFACE keyword with an empty list of functions can be omitted if INTERFACE_MACRO keyword is used.</p>
+<p>Suppose that in the previous example functions pointers for <b>multiply()</b>, <b>divide()</b>, <b>add()</b>, <b>subtract()</b> are kept in a global C array &quot;fp[]&quot; with offsets being &quot;multiply_off&quot;, &quot;divide_off&quot;, &quot;add_off&quot;, &quot;subtract_off&quot;. Then one can use</p>
+
+<pre>    #define XSINTERFACE_FUNC_BYOFFSET(ret,cv,f) \
+        ((XSINTERFACE_CVT_ANON(ret))fp[CvXSUBANY(cv).any_i32])
+    #define XSINTERFACE_FUNC_BYOFFSET_set(cv,f) \
+        CvXSUBANY(cv).any_i32 = CAT2( f, _off )
+</pre>
+<p>in C section,</p>
+
+<pre>    symbolic
     interface_s_ss(arg1, arg2)
         symbolic        arg1
         symbolic        arg2
@@ -652,408 +823,388 @@ XSINTERFACE_FUNC_SET(mycv, remainder);</p>
         multiply divide
         add subtract
 </pre>
-<p> in XSUB section.</p>
-<h3>The INCLUDE: Keyword</h3>
-<p> This keyword can be used to pull other files into the XS module. The other files may have XS code. INCLUDE: can also be used to run a command to generate the XS code to be pulled into the module. </p>
-<p> The file <i>Rpcb1.xsh</i> contains our <tt>&quot;rpcb_gettime()&quot;</tt> function: </p>
-<pre>
-    bool_t
+<p>in XSUB section.</p> <h3>The INCLUDE: Keyword</h3>
+<p>This keyword can be used to pull other files into the XS module. The other files may have XS code. INCLUDE: can also be used to run a command to generate the XS code to be pulled into the module.</p>
+<p>The file <i>Rpcb1.xsh</i> contains our rpcb_gettime() function:</p>
+
+<pre>    bool_t
     rpcb_gettime(host,timep)
           char *host
           time_t &amp;timep
         OUTPUT:
           timep
 </pre>
-<p> The XS module can use INCLUDE: to pull that file into it. </p>
-<pre>
-    INCLUDE: Rpcb1.xsh
+<p>The XS module can use INCLUDE: to pull that file into it.</p>
+
+<pre>    INCLUDE: Rpcb1.xsh
 </pre>
-<p> If the parameters to the INCLUDE: keyword are followed by a pipe (<tt>&quot;|&quot;</tt>) then the compiler will interpret the parameters as a command. This feature is mildly deprecated in favour of the <tt>&quot;INCLUDE_COMMAND:&quot;</tt> directive, as documented below. </p>
-<pre>
-    INCLUDE: cat Rpcb1.xsh |
+<p>If the parameters to the INCLUDE: keyword are followed by a pipe (&quot;|&quot;) then the compiler will interpret the parameters as a command. This feature is mildly deprecated in favour of the &quot;INCLUDE_COMMAND:&quot; directive, as documented below.</p>
+
+<pre>    INCLUDE: cat Rpcb1.xsh |
 </pre>
-<p> Do not use this to run perl: <tt>&quot;INCLUDE: perl |&quot;</tt> will run the perl that happens to be the first in your path and not necessarily the same perl that is used to run <tt>&quot;xsubpp&quot;</tt>. See &#8220;The INCLUDE_COMMAND: Keyword&#8221;.</p>
-<h3>The INCLUDE_COMMAND: Keyword</h3>
-<p> Runs the supplied command and includes its output into the current XS document. <tt>&quot;INCLUDE_COMMAND&quot;</tt> assigns special meaning to the <tt>$^X</tt> token in that it runs the same perl interpreter that is running <tt>&quot;xsubpp&quot;</tt>: </p>
-<pre>
-    INCLUDE_COMMAND: cat Rpcb1.xsh
+<p>Do not use this to run perl: &quot;INCLUDE: perl |&quot; will run the perl that happens to be the first in your path and not necessarily the same perl that is used to run &quot;xsubpp&quot;. See &quot;The INCLUDE_COMMAND: Keyword&quot;.</p> <h3>The INCLUDE_COMMAND: Keyword</h3>
+<p>Runs the supplied command and includes its output into the current XS document. &quot;INCLUDE_COMMAND&quot; assigns special meaning to the $^X token in that it runs the same perl interpreter that is running &quot;xsubpp&quot;:</p>
+
+<pre>    INCLUDE_COMMAND: cat Rpcb1.xsh
     INCLUDE_COMMAND: $^X -e ...
+</pre> <h3>The CASE: Keyword</h3>
+<p>The CASE: keyword allows an XSUB to have multiple distinct parts with each part acting as a virtual XSUB. CASE: is greedy and if it is used then all other XS keywords must be contained within a CASE:. This means nothing may precede the first CASE: in the XSUB and anything following the last CASE: is included in that case.</p>
+<p>A CASE: might switch via a parameter of the XSUB, via the &quot;ix&quot; ALIAS: variable (see &quot;The ALIAS: Keyword&quot;), or maybe via the &quot;items&quot; variable (see &quot;Variable-length Parameter Lists&quot;). The last CASE: becomes the <b>default</b> case if it is not associated with a conditional. The following example shows CASE switched via &quot;ix&quot; with a function rpcb_gettime() having an alias x_gettime(). When the function is called as rpcb_gettime() its parameters are the usual &quot;(char *host, time_t *timep)&quot;, but when the function is called as x_gettime() its parameters are reversed, &quot;(time_t *timep, char *host)&quot;.</p>
+
+<pre>    long
+    rpcb_gettime(a,b)
+      CASE: ix == 1
+        ALIAS:
+          x_gettime = 1
+        INPUT:
+          # 'a' is timep, 'b' is host
+          char *b
+          time_t a = NO_INIT
+        CODE:
+               RETVAL = rpcb_gettime( b, &amp;a );
+        OUTPUT:
+          a
+          RETVAL
+      CASE:
+          # 'a' is host, 'b' is timep
+          char *a
+          time_t &amp;b = NO_INIT
+        OUTPUT:
+          b
+          RETVAL
 </pre>
-<h3>The CASE: Keyword</h3>
-<p> The CASE: keyword allows an XSUB to have multiple distinct parts with each part acting as a virtual XSUB. CASE: is greedy and if it is used then all other XS keywords must be contained within a CASE:. This means nothing may precede the first CASE: in the XSUB and anything following the last CASE: is included in that case. </p>
-<p> A CASE: might switch via a parameter of the XSUB, via the <tt>&quot;ix&quot;</tt> ALIAS: variable (see &#8220;The ALIAS: Keyword&#8221;), or maybe via the <tt>&quot;items&quot;</tt> variable (see &#8220;Variable-length Parameter Lists&#8221;). The last CASE: becomes the <code>default</code> case if it is not associated with a conditional. The following example shows CASE switched via <tt>&quot;ix&quot;</tt> with a function <tt>&quot;rpcb_gettime()&quot;</tt> having an alias <tt>&quot;x_gettime()&quot;</tt>. When the function is called as <tt>&quot;rpcb_gettime()&quot;</tt> its parameters are the usual <tt>&quot;(char *host, time_t *timep)&quot;</tt>, but when the function is called as <tt>&quot;x_gettime()&quot;</tt> its parameters are reversed, <tt>&quot;(time_t *timep, char *host)&quot;</tt>. </p>
-<p>long<br/>
-        rpcb_gettime(a, b)<br/>
-            CASE : ix<br/>
-                   == 1 ALIAS : x_gettime = 1 INPUT :<br/>
-#&#8217;a&#8217; is timep, &#8216;b&#8217; is host<br/>
-    char *b<br/>
-    time_t a = NO_INIT CODE : RETVAL = rpcb_gettime(b, &amp;a);<br/>
-OUTPUT : a<br/>
-             RETVAL<br/>
-                 CASE :<br/>
-#&#8217;a&#8217; is host, &#8216;b&#8217; is timep<br/>
-    char *a<br/>
-        time_t &amp;b = NO_INIT<br/>
-            OUTPUT : b<br/>
-                         RETVAL</p>
-<p> That function can be called with either of the following statements. Note the different argument lists. </p>
-<p>$status = rpcb_gettime($host, $timep);<br/>
-$status = x_gettime($timep, $host);</p>
-<h3>The EXPORT_XSUB_SYMBOLS: Keyword</h3>
-<p> The EXPORT_XSUB_SYMBOLS: keyword is likely something you will never need. In perl versions earlier than 5.16.0, this keyword does nothing. Starting with 5.16, XSUB symbols are no longer exported by default. That is, they are <tt>&quot;static&quot;</tt> functions. If you include </p>
-<pre>
-  EXPORT_XSUB_SYMBOLS: ENABLE
+<p>That function can be called with either of the following statements. Note the different argument lists.</p>
+
+<pre>        $status = rpcb_gettime( $host, $timep );
+        $status = x_gettime( $timep, $host );
+</pre> <h3>The EXPORT_XSUB_SYMBOLS: Keyword</h3>
+<p>The EXPORT_XSUB_SYMBOLS: keyword is likely something you will never need. In perl versions earlier than 5.16.0, this keyword does nothing. Starting with 5.16, XSUB symbols are no longer exported by default. That is, they are &quot;static&quot; functions. If you include</p>
+
+<pre>  EXPORT_XSUB_SYMBOLS: ENABLE
 </pre>
-<p> in your XS code, the XSUBs following this line will not be declared <tt>&quot;static&quot;</tt>. You can later disable this with </p>
-<pre>
-  EXPORT_XSUB_SYMBOLS: DISABLE
+<p>in your XS code, the XSUBs following this line will not be declared &quot;static&quot;. You can later disable this with</p>
+
+<pre>  EXPORT_XSUB_SYMBOLS: DISABLE
 </pre>
-<p> which, again, is the default that you should probably never change. You cannot use this keyword on versions of perl before 5.16 to make XSUBs <tt>&quot;static&quot;</tt>.</p>
-<h3>The &amp; Unary Operator</h3>
-<p> The <tt>&quot;&amp;&quot;</tt> unary operator in the INPUT: section is used to tell <code>xsubpp</code> that it should convert a Perl value to/from C using the C type to the left of <tt>&quot;&amp;&quot;</tt>, but provide a pointer to this value when the C function is called. </p>
-<p> This is useful to avoid a CODE: block for a C function which takes a parameter by reference. Typically, the parameter should be not a pointer type (an <tt>&quot;int&quot;</tt> or <tt>&quot;long&quot;</tt> but not an <tt>&quot;int*&quot;</tt> or <tt>&quot;long*&quot;</tt>). </p>
-<p> The following XSUB will generate incorrect C code. The <code>xsubpp</code> compiler will turn this into code which calls <tt>&quot;rpcb_gettime()&quot;</tt> with parameters <tt>&quot;(char *host, time_t timep)&quot;</tt>, but the real <tt>&quot;rpcb_gettime()&quot;</tt> wants the <tt>&quot;timep&quot;</tt> parameter to be of type <tt>&quot;time_t*&quot;</tt> rather than <tt>&quot;time_t&quot;</tt>. </p>
-<pre>
-    bool_t
+<p>which, again, is the default that you should probably never change. You cannot use this keyword on versions of perl before 5.16 to make XSUBs &quot;static&quot;.</p> <h3>The &amp; Unary Operator</h3>
+<p>The &quot;&amp;&quot; unary operator in the INPUT: section is used to tell <b>xsubpp</b> that it should convert a Perl value to/from C using the C type to the left of &quot;&amp;&quot;, but provide a pointer to this value when the C function is called.</p>
+<p>This is useful to avoid a CODE: block for a C function which takes a parameter by reference. Typically, the parameter should be not a pointer type (an &quot;int&quot; or &quot;long&quot; but not an &quot;int*&quot; or &quot;long*&quot;).</p>
+<p>The following XSUB will generate incorrect C code. The <b>xsubpp</b> compiler will turn this into code which calls rpcb_gettime() with parameters &quot;(char *host, time_t timep)&quot;, but the real rpcb_gettime() wants the &quot;timep&quot; parameter to be of type &quot;time_t*&quot; rather than &quot;time_t&quot;.</p>
+
+<pre>    bool_t
     rpcb_gettime(host,timep)
           char *host
           time_t timep
         OUTPUT:
           timep
 </pre>
-<p> That problem is corrected by using the <tt>&quot;&amp;&quot;</tt> operator. The <code>xsubpp</code> compiler will now turn this into code which calls <tt>&quot;rpcb_gettime()&quot;</tt> correctly with parameters <tt>&quot;(char *host, time_t *timep)&quot;</tt>. It does this by carrying the <tt>&quot;&amp;&quot;</tt> through, so the function call looks like <tt>&quot;rpcb_gettime(host, &amp;timep)&quot;</tt>. </p>
-<pre>
-    bool_t
+<p>That problem is corrected by using the &quot;&amp;&quot; operator. The <b>xsubpp</b> compiler will now turn this into code which calls rpcb_gettime() correctly with parameters &quot;(char *host, time_t *timep)&quot;. It does this by carrying the &quot;&amp;&quot; through, so the function call looks like &quot;rpcb_gettime(host, &amp;timep)&quot;.</p>
+
+<pre>    bool_t
     rpcb_gettime(host,timep)
           char *host
           time_t &amp;timep
         OUTPUT:
           timep
+</pre> <h3>Inserting POD, Comments and C Preprocessor Directives</h3>
+<p>C preprocessor directives are allowed within BOOT:, PREINIT: INIT:, CODE:, PPCODE:, POSTCALL:, and CLEANUP: blocks, as well as outside the functions. Comments are allowed anywhere after the MODULE keyword. The compiler will pass the preprocessor directives through untouched and will remove the commented lines. POD documentation is allowed at any point, both in the C and XS language sections. POD must be terminated with a &quot;=cut&quot; command; &quot;xsubpp&quot; will exit with an error if it does not. It is very unlikely that human generated C code will be mistaken for POD, as most indenting styles result in whitespace in front of any line starting with &quot;=&quot;. Machine generated XS files may fall into this trap unless care is taken to ensure that a space breaks the sequence &quot;\n=&quot;.</p>
+<p>Comments can be added to XSUBs by placing a &quot;#&quot; as the first non-whitespace of a line. Care should be taken to avoid making the comment look like a C preprocessor directive, lest it be interpreted as such. The simplest way to prevent this is to put whitespace in front of the &quot;#&quot;.</p>
+<p>If you use preprocessor directives to choose one of two versions of a function, use</p>
+
+<pre>    #if ... version1
+    #else /* ... version2  */
+    #endif
 </pre>
-<h3>Inserting POD, Comments and C Preprocessor Directives</h3>
-<p> C preprocessor directives are allowed within BOOT:, PREINIT: INIT:, CODE:, PPCODE:, POSTCALL:, and CLEANUP: blocks, as well as outside the functions. Comments are allowed anywhere after the MODULE keyword. The compiler will pass the preprocessor directives through untouched and will remove the commented lines. POD documentation is allowed at any point, both in the C and XS language sections. POD must be terminated with a <tt>&quot;=cut&quot;</tt> command; <tt>&quot;xsubpp&quot;</tt> will exit with an error if it does not. It is very unlikely that human generated C code will be mistaken for POD, as most indenting styles result in whitespace in front of any line starting with <tt>&quot;=&quot;</tt>. Machine generated XS files may fall into this trap unless care is taken to ensure that a space breaks the sequence &#8220;
-=&#8221;. </p>
-<p> Comments can be added to XSUBs by placing a <tt>&quot;#&quot;</tt> as the first non-whitespace of a line. Care should be taken to avoid making the comment look like a C preprocessor directive, lest it be interpreted as such. The simplest way to prevent this is to put whitespace in front of the <tt>&quot;#&quot;</tt>. </p>
-<p> If you use preprocessor directives to choose one of two versions of a function, use </p>
-<p>#if&#8230; version1<br/>
-#else /* &#8230; version2  */<br/>
-#endif</p>
-<p> and not </p>
-<p>#if&#8230; version1<br/>
-#endif<br/>
-#if&#8230; version2<br/>
-#endif</p>
-<p> because otherwise <code>xsubpp</code> will believe that you made a duplicate definition of the function. Also, put a blank line before the #else/#endif so it will not be seen as part of the function body.</p>
-<h3>Using XS With C++</h3>
-<p> If an XSUB name contains <tt>&quot;::&quot;</tt>, it is considered to be a C++ method. The generated Perl function will assume that its first argument is an object pointer. The object pointer will be stored in a variable called THIS. The object should have been created by C++ with the <code>new()</code> function and should be blessed by Perl with the <code>sv_setref_pv()</code> macro. The blessing of the object by Perl can be handled by a typemap. An example typemap is shown at the end of this section. </p>
-<p> If the return type of the XSUB includes <tt>&quot;static&quot;</tt>, the method is considered to be a static method. It will call the C++ function using the <code>class::method()</code> syntax. If the method is not static the function will be called using the THIS-&gt;<code>method()</code> syntax. </p>
-<p> The next examples will use the following C++ class. </p>
-<p>class color<br/>
-{<br/>
-  public:<br/>
-    color();<br/>
-    ~color();<br/>
-    int blue();<br/>
-    void set_blue(int);</p>
-<p>  private:<br/>
-    int c_blue;<br/>
-};</p>
-<p> The XSUBs for the <code>blue()</code> and <code>set_blue()</code> methods are defined with the class name but the parameter for the object (THIS, or &#8220;self&#8221;) is implicit and is not listed. </p>
-<pre>
-     int
+<p>and not</p>
+
+<pre>    #if ... version1
+    #endif
+    #if ... version2
+    #endif
+</pre>
+<p>because otherwise <b>xsubpp</b> will believe that you made a duplicate definition of the function. Also, put a blank line before the #else/#endif so it will not be seen as part of the function body.</p> <h3>Using XS With C++</h3>
+<p>If an XSUB name contains &quot;::&quot;, it is considered to be a C++ method. The generated Perl function will assume that its first argument is an object pointer. The object pointer will be stored in a variable called THIS. The object should have been created by C++ with the <b>new()</b> function and should be blessed by Perl with the <b>sv_setref_pv()</b> macro. The blessing of the object by Perl can be handled by a typemap. An example typemap is shown at the end of this section.</p>
+<p>If the return type of the XSUB includes &quot;static&quot;, the method is considered to be a static method. It will call the C++ function using the <b>class::method()</b> syntax. If the method is not static the function will be called using the THIS-&gt;<b>method()</b> syntax.</p>
+<p>The next examples will use the following C++ class.</p>
+
+<pre>     class color {
+          public:
+          color();
+          ~color();
+          int blue();
+          void set_blue( int );
+          private:
+          int c_blue;
+     };
+</pre>
+<p>The XSUBs for the <b>blue()</b> and <b>set_blue()</b> methods are defined with the class name but the parameter for the object (THIS, or &quot;self&quot;) is implicit and is not listed.</p>
+
+<pre>     int
      color::blue()
      void
      color::set_blue( val )
           int val
 </pre>
-<p> Both Perl functions will expect an object as the first parameter. In the generated C++ code the object is called <tt>&quot;THIS&quot;</tt>, and the method call will be performed on this object. So in the C++ code the <code>blue()</code> and <code>set_blue()</code> methods will be called as this: </p>
-<p>RETVAL = THIS-&gt;blue();<br/>
-THIS-&gt;set_blue(val);</p>
-<p> You could also write a single get/set method using an optional argument: </p>
-<p>int<br/>
-    color::blue(val = NO_INIT) int val<br/>
-    PROTOTYPE $;<br/>
-$<br/>
-    CODE : if (items &gt; 1)<br/>
-               THIS-&gt;set_blue(val);<br/>
-RETVAL = THIS-&gt;blue();<br/>
-OUTPUT : RETVAL</p>
-<p> If the function&#8217;s name is <code>DESTROY</code> then the C++ <tt>&quot;delete&quot;</tt> function will be called and <tt>&quot;THIS&quot;</tt> will be given as its parameter. The generated C++ code for </p>
-<pre>
-     void
+<p>Both Perl functions will expect an object as the first parameter. In the generated C++ code the object is called &quot;THIS&quot;, and the method call will be performed on this object. So in the C++ code the <b>blue()</b> and <b>set_blue()</b> methods will be called as this:</p>
+
+<pre>     RETVAL = THIS-&gt;blue();
+     THIS-&gt;set_blue( val );
+</pre>
+<p>You could also write a single get/set method using an optional argument:</p>
+
+<pre>     int
+     color::blue( val = NO_INIT )
+         int val
+         PROTOTYPE $;$
+         CODE:
+             if (items &gt; 1)
+                 THIS-&gt;set_blue( val );
+             RETVAL = THIS-&gt;blue();
+         OUTPUT:
+             RETVAL
+</pre>
+<p>If the function's name is <b>DESTROY</b> then the C++ &quot;delete&quot; function will be called and &quot;THIS&quot; will be given as its parameter. The generated C++ code for</p>
+
+<pre>     void
      color::DESTROY()
 </pre>
-<p> will look like this: </p>
-<pre>
-     color *THIS = ...;  // Initialized as in typemap
+<p>will look like this:</p>
+
+<pre>     color *THIS = ...;  // Initialized as in typemap
      delete THIS;
 </pre>
-<p> If the function&#8217;s name is <code>new</code> then the C++ <tt>&quot;new&quot;</tt> function will be called to create a dynamic C++ object. The XSUB will expect the class name, which will be kept in a variable called <tt>&quot;CLASS&quot;</tt>, to be given as the first argument. </p>
-<pre>
-     color *
+<p>If the function's name is <b>new</b> then the C++ &quot;new&quot; function will be called to create a dynamic C++ object. The XSUB will expect the class name, which will be kept in a variable called &quot;CLASS&quot;, to be given as the first argument.</p>
+
+<pre>     color *
      color::new()
 </pre>
-<p> The generated C++ code will call <tt>&quot;new&quot;</tt>. </p>
-<pre>
-     RETVAL = new color();
+<p>The generated C++ code will call &quot;new&quot;.</p>
+
+<pre>     RETVAL = new color();
 </pre>
-<p> The following is an example of a typemap that could be used for this C++ example. </p>
-<p>TYPEMAP<br/>
-color *O_OBJECT<br/>
-    OUTPUT<br/>
-#The Perl object is blessed into &#8216;CLASS&#8217;, which should be a<br/>
-#char *having the name of the package for the blessing.<br/>
-        O_OBJECT<br/>
-            sv_setref_pv($arg, CLASS, (void *)$var);<br/>
-INPUT<br/>
-O_OBJECT<br/>
-if (sv_isobject($arg) &amp;&amp; (SvTYPE(SvRV($arg)) == SVt_PVMG))<br/>
-    $var = ($type)SvIV((SV *)SvRV($arg));<br/>
-else {<br/>
-    warn(&#8220;${Package}::$func_name() &#8212; &#8220;.&#8221;$var is not a blessed SV reference&#8221;);<br/>
-    XSRETURN_UNDEF;<br/>
-}</p>
-<h3>Interface Strategy</h3>
-<p> When designing an interface between Perl and a C library a straight translation from C to XS (such as created by <tt>&quot;h2xs -x&quot;</tt>) is often sufficient. However, sometimes the interface will look very C-like and occasionally nonintuitive, especially when the C function modifies one of its parameters, or returns failure inband (as in &#8220;negative return values mean failure&#8221;). In cases where the programmer wishes to create a more Perl-like interface the following strategy may help to identify the more critical parts of the interface. </p>
-<p> Identify the C functions with input/output or output parameters. The XSUBs for these functions may be able to return lists to Perl. </p>
-<p> Identify the C functions which use some inband info as an indication of failure. They may be candidates to return undef or an empty list in case of failure. If the failure may be detected without a call to the C function, you may want to use an INIT: section to report the failure. For failures detectable after the C function returns one may want to use a POSTCALL: section to process the failure. In more complicated cases use CODE: or PPCODE: sections. </p>
-<p> If many functions use the same failure indication based on the return value, you may want to create a special typedef to handle this situation. Put </p>
-<pre>
-  typedef int negative_is_failure;
+<p>The following is an example of a typemap that could be used for this C++ example.</p>
+
+<pre>    TYPEMAP
+    color *  O_OBJECT
+    OUTPUT
+    # The Perl object is blessed into 'CLASS', which should be a
+    # char* having the name of the package for the blessing.
+    O_OBJECT
+        sv_setref_pv( $arg, CLASS, (void*)$var );
+    INPUT
+    O_OBJECT
+        if( sv_isobject($arg) &amp;&amp; (SvTYPE(SvRV($arg)) == SVt_PVMG) )
+            $var = ($type)SvIV((SV*)SvRV( $arg ));
+        else{
+            warn(\&quot;${Package}::$func_name() -- \&quot;
+                \&quot;$var is not a blessed SV reference\&quot;);
+            XSRETURN_UNDEF;
+        }
+</pre> <h3>Interface Strategy</h3>
+<p>When designing an interface between Perl and a C library a straight translation from C to XS (such as created by &quot;h2xs -x&quot;) is often sufficient. However, sometimes the interface will look very C-like and occasionally nonintuitive, especially when the C function modifies one of its parameters, or returns failure inband (as in &quot;negative return values mean failure&quot;). In cases where the programmer wishes to create a more Perl-like interface the following strategy may help to identify the more critical parts of the interface.</p>
+<p>Identify the C functions with input/output or output parameters. The XSUBs for these functions may be able to return lists to Perl.</p>
+<p>Identify the C functions which use some inband info as an indication of failure. They may be candidates to return undef or an empty list in case of failure. If the failure may be detected without a call to the C function, you may want to use an INIT: section to report the failure. For failures detectable after the C function returns one may want to use a POSTCALL: section to process the failure. In more complicated cases use CODE: or PPCODE: sections.</p>
+<p>If many functions use the same failure indication based on the return value, you may want to create a special typedef to handle this situation. Put</p>
+
+<pre>  typedef int negative_is_failure;
 </pre>
-<p> near the beginning of XS file, and create an OUTPUT typemap entry for <tt>&quot;negative_is_failure&quot;</tt> which converts negative values to <tt>&quot;undef&quot;</tt>, or maybe <code>croak()</code>s. After this the return value of type <tt>&quot;negative_is_failure&quot;</tt> will create more Perl-like interface. </p>
-<p> Identify which values are used by only the C and XSUB functions themselves, say, when a parameter to a function should be a contents of a global variable. If Perl does not need to access the contents of the value then it may not be necessary to provide a translation for that value from C to Perl. </p>
-<p> Identify the pointers in the C function parameter lists and return values. Some pointers may be used to implement input/output or output parameters, they can be handled in XS with the <tt>&quot;&amp;&quot;</tt> unary operator, and, possibly, using the NO_INIT keyword. Some others will require handling of types like <tt>&quot;int *&quot;</tt>, and one needs to decide what a useful Perl translation will do in such a case. When the semantic is clear, it is advisable to put the translation into a typemap file. </p>
-<p> Identify the structures used by the C functions. In many cases it may be helpful to use the T_PTROBJ typemap for these structures so they can be manipulated by Perl as blessed objects. (This is handled automatically by <tt>&quot;h2xs -x&quot;</tt>.) </p>
-<p> If the same C type is used in several different contexts which require different translations, <tt>&quot;typedef&quot;</tt> several new types mapped to this C type, and create separate <i>typemap</i> entries for these new types. Use these types in declarations of return type and parameters to XSUBs.</p>
-<h3>Perl Objects And C Structures</h3>
-<p> When dealing with C structures one should select either <code>T_PTROBJ</code> or <code>T_PTRREF</code> for the XS type. Both types are designed to handle pointers to complex objects. The T_PTRREF type will allow the Perl object to be unblessed while the T_PTROBJ type requires that the object be blessed. By using T_PTROBJ one can achieve a form of type-checking because the XSUB will attempt to verify that the Perl object is of the expected type. </p>
-<p> The following XS code shows the <code>getnetconfigent()</code> function which is used with ONC+ TIRPC. The <code>getnetconfigent()</code> function will return a pointer to a C structure and has the C prototype shown below. The example will demonstrate how the C pointer will become a Perl reference. Perl will consider this reference to be a pointer to a blessed object and will attempt to call a destructor for the object. A destructor will be provided in the XS source to free the memory used by <code>getnetconfigent()</code>. Destructors in XS can be created by specifying an XSUB function whose name ends with the word <code>DESTROY</code>. XS destructors can be used to free memory which may have been malloc&#8217;d by another XSUB. </p>
-<p>struct netconfig *getnetconfigent(const char *netid);</p>
-<p> A <tt>&quot;typedef&quot;</tt> will be created for <tt>&quot;struct netconfig&quot;</tt>. The Perl object will be blessed in a class matching the name of the C type, with the tag <tt>&quot;Ptr&quot;</tt> appended, and the name should not have embedded spaces if it will be a Perl package name. The destructor will be placed in a class corresponding to the class of the object and the PREFIX keyword will be used to trim the name to the word DESTROY as Perl will expect. </p>
-<p>typedef struct netconfig Netconfig;<br/>
-MODULE = RPC PACKAGE = RPC<br/>
-                           Netconfig *<br/>
-                       getnetconfigent(netid)<br/>
-char *netid<br/>
-    MODULE = RPC PACKAGE = NetconfigPtr PREFIX = rpcb_ void<br/>
-                                                     rpcb_DESTROY(netconf)<br/>
-                                                         Netconfig *<br/>
-                                                 netconf<br/>
-                                                     CODE : printf(&#8220;Now in NetconfigPtr::DESTROY
-&#8221;);<br/>
-free(netconf);</p>
-<p> This example requires the following typemap entry. Consult perlxstypemap for more information about adding new typemaps for an extension. </p>
-<pre>
-     TYPEMAP
+<p>near the beginning of XS file, and create an OUTPUT typemap entry for &quot;negative_is_failure&quot; which converts negative values to &quot;undef&quot;, or maybe <b>croak()</b>s. After this the return value of type &quot;negative_is_failure&quot; will create more Perl-like interface.</p>
+<p>Identify which values are used by only the C and XSUB functions themselves, say, when a parameter to a function should be a contents of a global variable. If Perl does not need to access the contents of the value then it may not be necessary to provide a translation for that value from C to Perl.</p>
+<p>Identify the pointers in the C function parameter lists and return values. Some pointers may be used to implement input/output or output parameters, they can be handled in XS with the &quot;&amp;&quot; unary operator, and, possibly, using the NO_INIT keyword. Some others will require handling of types like &quot;int *&quot;, and one needs to decide what a useful Perl translation will do in such a case. When the semantic is clear, it is advisable to put the translation into a typemap file.</p>
+<p>Identify the structures used by the C functions. In many cases it may be helpful to use the T_PTROBJ typemap for these structures so they can be manipulated by Perl as blessed objects. (This is handled automatically by &quot;h2xs -x&quot;.)</p>
+<p>If the same C type is used in several different contexts which require different translations, &quot;typedef&quot; several new types mapped to this C type, and create separate <i>typemap</i> entries for these new types. Use these types in declarations of return type and parameters to XSUBs.</p> <h3>Perl Objects And C Structures</h3>
+<p>When dealing with C structures one should select either <b>T_PTROBJ</b> or <b>T_PTRREF</b> for the XS type. Both types are designed to handle pointers to complex objects. The T_PTRREF type will allow the Perl object to be unblessed while the T_PTROBJ type requires that the object be blessed. By using T_PTROBJ one can achieve a form of type-checking because the XSUB will attempt to verify that the Perl object is of the expected type.</p>
+<p>The following XS code shows the <b>getnetconfigent()</b> function which is used with ONC+ TIRPC. The <b>getnetconfigent()</b> function will return a pointer to a C structure and has the C prototype shown below. The example will demonstrate how the C pointer will become a Perl reference. Perl will consider this reference to be a pointer to a blessed object and will attempt to call a destructor for the object. A destructor will be provided in the XS source to free the memory used by <b>getnetconfigent()</b>. Destructors in XS can be created by specifying an XSUB function whose name ends with the word <b>DESTROY</b>. XS destructors can be used to free memory which may have been malloc'd by another XSUB.</p>
+
+<pre>     struct netconfig *getnetconfigent(const char *netid);
+</pre>
+<p>A &quot;typedef&quot; will be created for &quot;struct netconfig&quot;. The Perl object will be blessed in a class matching the name of the C type, with the tag &quot;Ptr&quot; appended, and the name should not have embedded spaces if it will be a Perl package name. The destructor will be placed in a class corresponding to the class of the object and the PREFIX keyword will be used to trim the name to the word DESTROY as Perl will expect.</p>
+
+<pre>     typedef struct netconfig Netconfig;
+     MODULE = RPC  PACKAGE = RPC
+     Netconfig *
+     getnetconfigent(netid)
+          char *netid
+     MODULE = RPC  PACKAGE = NetconfigPtr  PREFIX = rpcb_
+     void
+     rpcb_DESTROY(netconf)
+          Netconfig *netconf
+        CODE:
+          printf(&quot;Now in NetconfigPtr::DESTROY\n&quot;);
+          free( netconf );
+</pre>
+<p>This example requires the following typemap entry. Consult perlxstypemap for more information about adding new typemaps for an extension.</p>
+
+<pre>     TYPEMAP
      Netconfig *  T_PTROBJ
 </pre>
-<p> This example will be used with the following Perl statements. </p>
-<p>use RPC;<br/>
-$netconf = getnetconfigent(&#8220;udp&#8221;);</p>
-<p> When Perl destroys the object referenced by <tt>$netconf</tt> it will send the object to the supplied XSUB DESTROY function. Perl cannot determine, and does not care, that this object is a C struct and not a Perl object. In this sense, there is no difference between the object created by the <code>getnetconfigent()</code> XSUB and an object created by a normal Perl subroutine.</p>
-<h3>Safely Storing Static Data in XS</h3>
-<p> Starting with Perl 5.8, a macro framework has been defined to allow static data to be safely stored in XS modules that will be accessed from a multi-threaded Perl. </p>
-<p> Although primarily designed for use with multi-threaded Perl, the macros have been designed so that they will work with non-threaded Perl as well. </p>
-<p> It is therefore strongly recommended that these macros be used by all XS modules that make use of static data. </p>
-<p> The easiest way to get a template set of macros to use is by specifying the <tt>&quot;-g&quot;</tt> (<tt>&quot;--global&quot;</tt>) option with h2xs (see h2xs). </p>
-<p> Below is an example module that makes use of the macros. </p>
-<p>#define PERL_NO_GET_CONTEXT<br/>
-#include &#8220;EXTERN.h&#8221;<br/>
-#include &#8220;XSUB.h&#8221;<br/>
-#include &#8220;perl.h&#8221;<br/>
-/* Global Data */<br/>
-#define MY_CXT_KEY &#8220;BlindMice::_guts&#8221; XS_VERSION<br/>
-typedef struct {<br/>
-    int count;<br/>
-    char name[3][100];<br/>
-} my_cxt_t;<br/>
-START_MY_CXT<br/>
-MODULE = BlindMice PACKAGE = BlindMice<br/>
-    BOOT:<br/>
-{<br/>
-    MY_CXT_INIT;<br/>
-    MY_CXT.count = 0;<br/>
-    strcpy(MY_CXT.name[0], &#8220;None&#8221;);<br/>
-    strcpy(MY_CXT.name[1], &#8220;None&#8221;);<br/>
-    strcpy(MY_CXT.name[2], &#8220;None&#8221;);<br/>
-}<br/>
-int newMouse(char *name)<br/>
-    PREINIT : dMY_CXT;<br/>
-CODE : if (MY_CXT.count &gt;= 3)<br/>
-{<br/>
-    warn(&#8220;Already have 3 blind mice&#8221;);<br/>
-    RETVAL = 0;<br/>
-}<br/>
-else<br/>
-{<br/>
-    RETVAL = ++MY_CXT.count;<br/>
-    strcpy(MY_CXT.name[MY_CXT.count &#8211; 1], name);<br/>
-}<br/>
-OUTPUT : RETVAL char *<br/>
-         get_mouse_name(index)<br/>
-int index<br/>
-    PREINIT : dMY_CXT;<br/>
-CODE : if (index &gt; MY_CXT.count)<br/>
-           croak(&#8220;There are only 3 blind mice.&#8221;);<br/>
-else RETVAL = MY_CXT.name[index &#8211; 1];<br/>
-OUTPUT : RETVAL void<br/>
-         CLONE(&#8230;)<br/>
-             CODE : MY_CXT_CLONE;</p>
-<p> <i></i><i>MY_CXT REFERENCE</i><i></i></p>
-<dl>
-<dt>MY_CXT_KEY</dt>
-<dd> This macro is used to define a unique key to refer to the static data for an XS module. The suggested naming scheme, as used by h2xs, is to use a string that consists of the module name, the string &#8220;::_guts&#8221; and the module version number. </dd>
-<p>#define MY_CXT_KEY &#8220;MyModule::_guts&#8221; XS_VERSION</p>
-<dt>typedef my_cxt_t</dt>
-<dd> This struct typedef <i>must</i> always be called <tt>&quot;my_cxt_t&quot;</tt>. The other <tt>&quot;CXT*&quot;</tt> macros assume the existence of the <tt>&quot;my_cxt_t&quot;</tt> typedef name. </dd>
-<p> Declare a typedef named <tt>&quot;my_cxt_t&quot;</tt> that is a structure that contains all the data that needs to be interpreter-local. </p>
-<p>typedef struct {<br/>
-    int some_value;<br/>
-} my_cxt_t;</p>
-<dt>START_MY_CXT</dt>
-<dd> Always place the START_MY_CXT macro directly after the declaration of <tt>&quot;my_cxt_t&quot;</tt>.</dd>
-<dt>MY_CXT_INIT</dt>
-<dd> The MY_CXT_INIT macro initializes storage for the <tt>&quot;my_cxt_t&quot;</tt> struct. </dd>
-<p> It <i>must</i> be called exactly once, typically in a BOOT: section. If you are maintaining multiple interpreters, it should be called once in each interpreter instance, except for interpreters cloned from existing ones. (But see &#8220;MY_CXT_CLONE&#8221; below.)</p>
-<dt>dMY_CXT</dt>
-<dd> Use the dMY_CXT macro (a declaration) in all the functions that access MY_CXT.</dd>
-<dt>MY_CXT</dt>
-<dd> Use the MY_CXT macro to access members of the <tt>&quot;my_cxt_t&quot;</tt> struct. For example, if <tt>&quot;my_cxt_t&quot;</tt> is </dd>
-<p>typedef struct {<br/>
-    int index;<br/>
-} my_cxt_t;</p>
-<p> then use this to access the <tt>&quot;index&quot;</tt> member </p>
-<pre>
-    dMY_CXT;
+<p>This example will be used with the following Perl statements.</p>
+
+<pre>     use RPC;
+     $netconf = getnetconfigent(&quot;udp&quot;);
+</pre>
+<p>When Perl destroys the object referenced by $netconf it will send the object to the supplied XSUB DESTROY function. Perl cannot determine, and does not care, that this object is a C struct and not a Perl object. In this sense, there is no difference between the object created by the <b>getnetconfigent()</b> XSUB and an object created by a normal Perl subroutine.</p> <h3>Safely Storing Static Data in XS</h3>
+<p>Starting with Perl 5.8, a macro framework has been defined to allow static data to be safely stored in XS modules that will be accessed from a multi-threaded Perl.</p>
+<p>Although primarily designed for use with multi-threaded Perl, the macros have been designed so that they will work with non-threaded Perl as well.</p>
+<p>It is therefore strongly recommended that these macros be used by all XS modules that make use of static data.</p>
+<p>The easiest way to get a template set of macros to use is by specifying the &quot;-g&quot; (&quot;--global&quot;) option with h2xs (see h2xs).</p>
+<p>Below is an example module that makes use of the macros.</p>
+
+<pre>    #define PERL_NO_GET_CONTEXT
+    #include &quot;EXTERN.h&quot;
+    #include &quot;perl.h&quot;
+    #include &quot;XSUB.h&quot;
+    /* Global Data */
+    #define MY_CXT_KEY &quot;BlindMice::_guts&quot; XS_VERSION
+    typedef struct {
+        int count;
+        char name[3][100];
+    } my_cxt_t;
+    START_MY_CXT
+    MODULE = BlindMice           PACKAGE = BlindMice
+    BOOT:
+    {
+        MY_CXT_INIT;
+        MY_CXT.count = 0;
+        strcpy(MY_CXT.name[0], &quot;None&quot;);
+        strcpy(MY_CXT.name[1], &quot;None&quot;);
+        strcpy(MY_CXT.name[2], &quot;None&quot;);
+    }
+    int
+    newMouse(char * name)
+        PREINIT:
+          dMY_CXT;
+        CODE:
+          if (MY_CXT.count &gt;= 3) {
+              warn(&quot;Already have 3 blind mice&quot;);
+              RETVAL = 0;
+          }
+          else {
+              RETVAL = ++ MY_CXT.count;
+              strcpy(MY_CXT.name[MY_CXT.count - 1], name);
+          }
+        OUTPUT:
+          RETVAL
+    char *
+    get_mouse_name(index)
+          int index
+        PREINIT:
+          dMY_CXT;
+        CODE:
+          if (index &gt; MY_CXT.count)
+            croak(&quot;There are only 3 blind mice.&quot;);
+          else
+            RETVAL = MY_CXT.name[index - 1];
+        OUTPUT:
+          RETVAL
+    void
+    CLONE(...)
+        CODE:
+          MY_CXT_CLONE;
+</pre>
+<p><i>MY_CXT REFERENCE</i></p>
+<dl> 
+<dt>MY_CXT_KEY</dt> 
+<dd>This macro is used to define a unique key to refer to the static data for an XS module. The suggested naming scheme, as used by h2xs, is to use a string that consists of the module name, the string &quot;::_guts&quot; and the module version number.  <pre>    #define MY_CXT_KEY &quot;MyModule::_guts&quot; XS_VERSION
+    </pre> </dd> 
+<dt>typedef my_cxt_t</dt> 
+<dd>This struct typedef <i>must</i> always be called &quot;my_cxt_t&quot;. The other &quot;CXT*&quot; macros assume the existence of the &quot;my_cxt_t&quot; typedef name. <p>Declare a typedef named &quot;my_cxt_t&quot; that is a structure that contains all the data that needs to be interpreter-local.</p>  <pre>    typedef struct {
+        int some_value;
+    } my_cxt_t;
+    </pre> </dd> 
+<dt>START_MY_CXT</dt> 
+<dd>Always place the START_MY_CXT macro directly after the declaration of &quot;my_cxt_t&quot;.</dd> 
+<dt>MY_CXT_INIT</dt> 
+<dd>The MY_CXT_INIT macro initializes storage for the &quot;my_cxt_t&quot; struct. <p>It <i>must</i> be called exactly once, typically in a BOOT: section. If you are maintaining multiple interpreters, it should be called once in each interpreter instance, except for interpreters cloned from existing ones. (But see &quot;MY_CXT_CLONE&quot; below.)</p> </dd> 
+<dt>dMY_CXT</dt> 
+<dd>Use the dMY_CXT macro (a declaration) in all the functions that access MY_CXT.</dd> 
+<dt>MY_CXT</dt> 
+<dd>Use the MY_CXT macro to access members of the &quot;my_cxt_t&quot; struct. For example, if &quot;my_cxt_t&quot; is  <pre>    typedef struct {
+        int index;
+    } my_cxt_t;
+    </pre> <p>then use this to access the &quot;index&quot; member</p>  <pre>    dMY_CXT;
     MY_CXT.index = 2;
+    </pre> </dd> 
+<dt>aMY_CXT/pMY_CXT</dt> 
+<dd>&quot;dMY_CXT&quot; may be quite expensive to calculate, and to avoid the overhead of invoking it in each function it is possible to pass the declaration onto other functions using the &quot;aMY_CXT&quot;/&quot;pMY_CXT&quot; macros, eg  <pre>    void sub1() {
+        dMY_CXT;
+        MY_CXT.index = 1;
+        sub2(aMY_CXT);
+    }
+    void sub2(pMY_CXT) {
+        MY_CXT.index = 2;
+    }
+    </pre> <p>Analogously to &quot;pTHX&quot;, there are equivalent forms for when the macro is the first or last in multiple arguments, where an underscore represents a comma, i.e. &quot;_aMY_CXT&quot;, &quot;aMY_CXT_&quot;, &quot;_pMY_CXT&quot; and &quot;pMY_CXT_&quot;.</p> </dd> 
+<dt>MY_CXT_CLONE</dt> 
+<dd>By default, when a new interpreter is created as a copy of an existing one (eg via &quot;threads-&gt;create()&quot;), both interpreters share the same physical my_cxt_t structure. Calling &quot;MY_CXT_CLONE&quot; (typically via the package's CLONE() function), causes a byte-for-byte copy of the structure to be taken, and any future dMY_CXT will cause the copy to be accessed instead.</dd> 
+<dt>MY_CXT_INIT_INTERP(my_perl)</dt> 
+ 
+<dt>dMY_CXT_INTERP(my_perl)</dt> 
+<dd>These are versions of the macros which take an explicit interpreter as an argument.</dd>
+</dl>
+<p>Note that these macros will only work together within the <i>same</i> source file; that is, a dMY_CTX in one source file will access a different structure than a dMY_CTX in another source file.</p> <h2>EXAMPLES</h2>
+<p>File &quot;RPC.xs&quot;: Interface to some ONC+ RPC bind library functions.</p>
+
+<pre>     #define PERL_NO_GET_CONTEXT
+     #include &quot;EXTERN.h&quot;
+     #include &quot;perl.h&quot;
+     #include &quot;XSUB.h&quot;
+     /* Note: On glibc 2.13 and earlier, this needs be &lt;rpc/rpc.h&gt; */
+     #include &lt;tirpc/rpc.h&gt;
+     typedef struct netconfig Netconfig;
+     MODULE = RPC  PACKAGE = RPC
+     SV *
+     rpcb_gettime(host=&quot;localhost&quot;)
+          char *host
+        PREINIT:
+          time_t  timep;
+        CODE:
+          ST(0) = sv_newmortal();
+          if( rpcb_gettime( host, &amp;timep ) )
+               sv_setnv( ST(0), (double)timep );
+     Netconfig *
+     getnetconfigent(netid=&quot;udp&quot;)
+          char *netid
+     MODULE = RPC  PACKAGE = NetconfigPtr  PREFIX = rpcb_
+     void
+     rpcb_DESTROY(netconf)
+          Netconfig *netconf
+        CODE:
+          printf(&quot;NetconfigPtr::DESTROY\n&quot;);
+          free( netconf );
 </pre>
-<dt>aMY_CXT/pMY_CXT</dt>
-<dd> <tt>&quot;dMY_CXT&quot;</tt> may be quite expensive to calculate, and to avoid the overhead of invoking it in each function it is possible to pass the declaration onto other functions using the <tt>&quot;aMY_CXT&quot;</tt>/<tt>&quot;pMY_CXT&quot;</tt> macros, eg </dd>
-<p>void sub1()<br/>
-{<br/>
-    dMY_CXT;<br/>
-    MY_CXT.index = 1;<br/>
-    sub2(aMY_CXT);<br/>
-}<br/>
-void sub2(pMY_CXT)<br/>
-{<br/>
-    MY_CXT.index = 2;<br/>
-}</p>
-<p> Analogously to <tt>&quot;pTHX&quot;</tt>, there are equivalent forms for when the macro is the first or last in multiple arguments, where an underscore represents a comma, i.e. <tt>&quot;_aMY_CXT&quot;</tt>, <tt>&quot;aMY_CXT_&quot;</tt>, <tt>&quot;_pMY_CXT&quot;</tt> and <tt>&quot;pMY_CXT_&quot;</tt>.</p>
-<dt>MY_CXT_CLONE</dt>
-<dd> By default, when a new interpreter is created as a copy of an existing one (eg via <tt>&quot;threads-&gt;create()&quot;</tt>), both interpreters share the same physical my_cxt_t structure. Calling <tt>&quot;MY_CXT_CLONE&quot;</tt> (typically via the package&#8217;s <tt>&quot;CLONE()&quot;</tt> function), causes a byte-for-byte copy of the structure to be taken, and any future dMY_CXT will cause the copy to be accessed instead.</dd>
-<dt>MY_CXT_INIT_INTERP(my_perl)</dt>
-<dt>dMY_CXT_INTERP(my_perl)</dt>
-<dd> These are versions of the macros which take an explicit interpreter as an argument.</dd></dl>
-<p> Note that these macros will only work together within the <i>same</i> source file; that is, a dMY_CTX in one source file will access a different structure than a dMY_CTX in another source file.</p>
-<h3>Thread-aware system interfaces</h3>
-<p> Starting from Perl 5.8, in C/C++ level Perl knows how to wrap system/library interfaces that have thread-aware versions (e.g. <code>getpwent_r()</code>) into frontend macros (e.g. <code>getpwent()</code>) that correctly handle the multithreaded interaction with the Perl interpreter. This will happen transparently, the only thing you need to do is to instantiate a Perl interpreter. </p>
-<p> This wrapping happens always when compiling Perl core source (PERL_CORE is defined) or the Perl core extensions (PERL_EXT is defined). When compiling XS code outside of the Perl core, the wrapping does not take place before Perl 5.28. Starting in that release you can </p>
-<p>#define PERL_REENTRANT</p>
-<p> in your code to enable the wrapping. It is advisable to do so if you are using such functions, as intermixing the <tt>&quot;_r&quot;</tt>-forms (as Perl compiled for multithreaded operation will do) and the <tt>&quot;_r&quot;</tt>-less forms is neither well-defined (inconsistent results, data corruption, or even crashes become more likely), nor is it very portable. Unfortunately, not all systems have all the <tt>&quot;_r&quot;</tt> forms, but using this <tt>&quot;#define&quot;</tt> gives you whatever protection that Perl is aware is available on each system.</p>
-<h2>EXAMPLES</h2>
-<p> File <tt>&quot;RPC.xs&quot;</tt>: Interface to some ONC+ RPC bind library functions. </p>
-<p>#define PERL_NO_GET_CONTEXT<br/>
-#include &#8220;EXTERN.h&#8221;<br/>
-#include &#8220;XSUB.h&#8221;<br/>
-#include &#8220;perl.h&#8221;<br/>
-#include &lt;rpc/rpc.h&gt;<br/>
-typedef struct netconfig Netconfig;<br/>
-MODULE = RPC PACKAGE = RPC<br/>
-                           SV *<br/>
-                       rpcb_gettime(host = &#8220;localhost&#8221;) char * host PREINIT : time_t timep;<br/>
-CODE : ST(0) = sv_newmortal();<br/>
-if (rpcb_gettime(host, &amp;timep))<br/>
-    sv_setnv(ST(0), (double)timep);<br/>
-Netconfig *<br/>
-    getnetconfigent(netid = &#8220;udp&#8221;) char *netid<br/>
-    MODULE = RPC PACKAGE = NetconfigPtr PREFIX = rpcb_ void rpcb_DESTROY(netconf)<br/>
-                                                     Netconfig<br/>
-                                                 * netconf<br/>
-                                                 CODE : printf(&#8220;NetconfigPtr::DESTROY
-&#8221;);<br/>
-free(netconf);</p>
-<p> File <tt>&quot;typemap&quot;</tt>: Custom typemap for RPC.xs. (cf. perlxstypemap) </p>
-<pre>
-     TYPEMAP
+<p>File &quot;typemap&quot;: Custom typemap for RPC.xs. (cf. perlxstypemap)</p>
+
+<pre>     TYPEMAP
      Netconfig *  T_PTROBJ
 </pre>
-<p> File <tt>&quot;RPC.pm&quot;</tt>: Perl module for the RPC extension. </p>
-<p>package RPC;<br/>
-require Exporter;<br/>
-require DynaLoader;<br/>
-@ISA = qw(Exporter DynaLoader);<br/>
-@EXPORT = qw(rpcb_gettime getnetconfigent);<br/>
-bootstrap RPC;<br/>
-1;</p>
-<p> File <tt>&quot;rpctest.pl&quot;</tt>: Perl test program for the RPC extension. </p>
-<p>use RPC;<br/>
-$netconf = getnetconfigent();<br/>
-$a = rpcb_gettime();<br/>
-print &#8220;time = $a
-&#8221;;<br/>
-print &#8220;netconf = $netconf
-&#8221;;<br/>
-$netconf = getnetconfigent(&#8220;tcp&#8221;);<br/>
-$a = rpcb_gettime(&#8220;poplar&#8221;);<br/>
-print &#8220;time = $a
-&#8221;;<br/>
-print &#8220;netconf = $netconf
-&#8221;;</p>
-<h2>CAVEATS</h2>
-<p> XS code has full access to system calls including C library functions. It thus has the capability of interfering with things that the Perl core or other modules have set up, such as signal handlers or file handles. It could mess with the memory, or any number of harmful things. Don&#8217;t. </p>
-<p> Some modules have an event loop, waiting for user-input. It is highly unlikely that two such modules would work adequately together in a single Perl application. </p>
-<p> In general, the perl interpreter views itself as the center of the universe as far as the Perl program goes. XS code is viewed as a help-mate, to accomplish things that perl doesn&#8217;t do, or doesn&#8217;t do fast enough, but always subservient to perl. The closer XS code adheres to this model, the less likely conflicts will occur. </p>
-<p> One area where there has been conflict is in regards to C locales. (See perllocale.) perl, with one exception and unless told otherwise, sets up the underlying locale the program is running in to the locale passed into it from the environment. This is an important difference from a generic C language program, where the underlying locale is the &#8220;C&#8221; locale unless the program changes it. As of v5.20, this underlying locale is completely hidden from pure Perl code outside the lexical scope of <tt>&quot;use locale&quot;</tt> except for a couple of function calls in the POSIX module which of necessity use it. But the underlying locale, with that one exception is exposed to XS code, affecting all C library routines whose behavior is locale-dependent. Your XS code better not assume that the underlying locale is &#8220;C&#8221;. The exception is the <tt>&quot;LC_NUMERIC&quot;</tt> locale category, and the reason it is an exception is that experience has shown that it can be problematic for XS code, whereas we have not had reports of problems with the other locale categories. And the reason for this one category being problematic is that the character used as a decimal point can vary. Many European languages use a comma, whereas English, and hence Perl are expecting a dot (U+002E: FULL STOP). Many modules can handle only the radix character being a dot, and so perl attempts to make it so. Up through Perl v5.20, the attempt was merely to set <tt>&quot;LC_NUMERIC&quot;</tt> upon startup to the <tt>&quot;C&quot;</tt> locale. Any <code>setlocale()</code> otherwise would change it; this caused some failures. Therefore, starting in v5.22, perl tries to keep <tt>&quot;LC_NUMERIC&quot;</tt> always set to <tt>&quot;C&quot;</tt> for XS code. </p>
-<p> To summarize, here&#8217;s what to expect and how to handle locales in XS code:</p>
-<dl>
-<dt>Non-locale-aware XS code</dt>
-<dd> Keep in mind that even if you think your code is not locale-aware, it may call a library function that is. Hopefully the man page for such a function will indicate that dependency, but the documentation is imperfect. </dd>
-<p> The current locale is exposed to XS code except possibly <tt>&quot;LC_NUMERIC&quot;</tt> (explained in the next paragraph). There have not been reports of problems with the other categories. Perl initializes things on start-up so that the current locale is the one which is indicated by the user&#8217;s environment in effect at that time. See &#8220;ENVIRONMENT&#8221; in perllocale. </p>
-<p> However, up through v5.20, Perl initialized things on start-up so that <tt>&quot;LC_NUMERIC&quot;</tt> was set to the &#8220;C&#8221; locale. But if any code anywhere changed it, it would stay changed. This means that your module can&#8217;t count on <tt>&quot;LC_NUMERIC&quot;</tt> being something in particular, and you can&#8217;t expect floating point numbers (including version strings) to have dots in them. If you don&#8217;t allow for a non-dot, your code could break if anyone anywhere changed the locale. For this reason, v5.22 changed the behavior so that Perl tries to keep <tt>&quot;LC_NUMERIC&quot;</tt> in the &#8220;C&#8221; locale except around the operations internally where it should be something else. Misbehaving XS code will always be able to change the locale anyway, but the most common instance of this is checked for and handled.</p>
-<dt>Locale-aware XS code</dt>
-<dd> If the locale from the user&#8217;s environment is desired, there should be no need for XS code to set the locale except for <tt>&quot;LC_NUMERIC&quot;</tt>, as perl has already set the others up. XS code should avoid changing the locale, as it can adversely affect other, unrelated, code and may not be thread-safe. To minimize problems, the macros &#8220;STORE_LC_NUMERIC_SET_TO_NEEDED&#8221; in perlapi, &#8220;STORE_LC_NUMERIC_FORCE_TO_UNDERLYING&#8221; in perlapi, and &#8220;RESTORE_LC_NUMERIC&#8221; in perlapi should be used to affect any needed change. </dd>
-<p> But, starting with Perl v5.28, locales are thread-safe on platforms that support this functionality. Windows has this starting with Visual Studio 2005. Many other modern platforms support the thread-safe POSIX 2008 functions. The C <tt>&quot;#define&quot;</tt> <tt>&quot;USE_THREAD_SAFE_LOCALE&quot;</tt> will be defined iff this build is using these. From Perl-space, the read-only variable <tt>&quot;${SAFE_LOCALES}&quot;</tt> is 1 if either the build is not threaded, or if <tt>&quot;USE_THREAD_SAFE_LOCALE&quot;</tt> is defined; otherwise it is 0. </p>
-<p> The way this works under-the-hood is that every thread has a choice of using a locale specific to it (this is the Windows and POSIX 2008 functionality), or the global locale that is accessible to all threads (this is the functionality that has always been there). The implementations for Windows and POSIX are completely different. On Windows, the runtime can be set up so that the standard <tt><a href="/docs/linux/man/3-setlocale/">setlocale</a>(3)</tt> function either only knows about the global locale or the locale for this thread. On POSIX, <tt>&quot;setlocale&quot;</tt> always deals with the global locale, and other functions have been created to handle per-thread locales. Perl makes this transparent to perl-space code. It continues to use <tt>&quot;POSIX::setlocale()&quot;</tt>, and the interpreter translates that into the per-thread functions. </p>
-<p> All other locale-senstive functions automatically use the per-thread locale, if that is turned on, and failing that, the global locale. Thus calls to <tt>&quot;setlocale&quot;</tt> are ineffective on POSIX systems for the current thread if that thread is using a per-thread locale. If perl is compiled for single-thread operation, it does not use the per-thread functions, so <tt>&quot;setlocale&quot;</tt> does work as expected. </p>
-<p> If you have loaded the <tt>&quot;POSIX&quot;</tt> module you can use the methods given in perlcall to call <tt>&quot;POSIX::setlocale&quot;</tt> to safely change or query the locale (on systems where it is safe to do so), or you can use the new 5.28 function &#8220;Perl_setlocale&#8221; in perlapi instead, which is a drop-in replacement for the system <tt><a href="/docs/linux/man/3-setlocale/">setlocale</a>(3)</tt>, and handles single-threaded and multi-threaded applications transparently. </p>
-<p> There are some locale-related library calls that still aren&#8217;t thread-safe because they return data in a buffer global to all threads. In the past, these didn&#8217;t matter as locales weren&#8217;t thread-safe at all. But now you have to be aware of them in case your module is called in a multi-threaded application. The known ones are </p>
-<p>asctime()<br/>
-    ctime()<br/>
-        gcvt()[POSIX .1 &#8211; 2001 only(function removed in POSIX .1 &#8211; 2008)] getdate()<br/>
-            wcrtomb() if its final argument is NULL<br/>
-    wcsrtombs() if its final argument is NULL<br/>
-    wcstombs()<br/>
-        wctomb()</p>
-<p> Some of these shouldn&#8217;t really be called in a Perl application, and for others there are thread-safe versions of these already implemented: </p>
-<pre>
- asctime_r()
- ctime_r()
- Perl_langinfo()
+<p>File &quot;RPC.pm&quot;: Perl module for the RPC extension.</p>
+
+<pre>     package RPC;
+     require Exporter;
+     require DynaLoader;
+     @ISA = qw(Exporter DynaLoader);
+     @EXPORT = qw(rpcb_gettime getnetconfigent);
+     bootstrap RPC;
+     1;
 </pre>
-<p> The <tt>&quot;_r&quot;</tt> forms are automatically used, starting in Perl 5.28, if you compile your code, with </p>
-<pre><code>
-#define PERL_REENTRANT
-</code></pre>
-<p> See also &#8220;Perl_langinfo&#8221; in perlapi. You can use the methods given in perlcall, to get the best available locale-safe versions of these </p>
-<pre>
- POSIX::localeconv()
- POSIX::wcstombs()
- POSIX::wctomb()
+<p>File &quot;rpctest.pl&quot;: Perl test program for the RPC extension.</p>
+
+<pre>     use RPC;
+     $netconf = getnetconfigent();
+     $a = rpcb_gettime();
+     print &quot;time = $a\n&quot;;
+     print &quot;netconf = $netconf\n&quot;;
+     $netconf = getnetconfigent(&quot;tcp&quot;);
+     $a = rpcb_gettime(&quot;poplar&quot;);
+     print &quot;time = $a\n&quot;;
+     print &quot;netconf = $netconf\n&quot;;
 </pre>
-<p> And note, that some items returned by <tt>&quot;Localeconv&quot;</tt> are available through &#8220;Perl_langinfo&#8221; in perlapi. </p>
-<p> The others shouldn&#8217;t be used in a threaded application. </p>
-<p> Some modules may call a non-perl library that is locale-aware. This is fine as long as it doesn&#8217;t try to query or change the locale using the system <tt>&quot;setlocale&quot;</tt>. But if these do call the system <tt>&quot;setlocale&quot;</tt>, those calls may be ineffective. Instead, <tt>&quot;Perl_setlocale&quot;</tt> works in all circumstances. Plain setlocale is ineffective on multi-threaded POSIX 2008 systems. It operates only on the global locale, whereas each thread has its own locale, paying no attention to the global one. Since converting these non-Perl libraries to <tt>&quot;Perl_setlocale&quot;</tt> is out of the question, there is a new function in v5.28 <tt>&quot;switch_to_global_locale&quot;</tt> that will switch the thread it is called from so that any system <tt>&quot;setlocale&quot;</tt> calls will have their desired effect. The function <tt>&quot;sync_locale&quot;</tt> must be called before returning to perl. </p>
-<p> This thread can change the locale all it wants and it won&#8217;t affect any other thread, except any that also have been switched to the global locale. This means that a multi-threaded application can have a single thread using an alien library without a problem; but no more than a single thread can be so-occupied. Bad results likely will happen. </p>
-<p> In perls without multi-thread locale support, some alien libraries, such as <tt>&quot;Gtk&quot;</tt> change locales. This can cause problems for the Perl core and other modules. For these, before control is returned to perl, starting in v5.20.1, calling the function <code>sync_locale()</code> from XS should be sufficient to avoid most of these problems. Prior to this, you need a pure Perl statement that does this: </p>
-<pre>
- POSIX::setlocale(LC_ALL, POSIX::setlocale(LC_ALL));
-</pre>
-<p> or use the methods given in perlcall.</dl>
-<h2>XS VERSION</h2>
-<p> This document covers features supported by <tt>&quot;ExtUtils::ParseXS&quot;</tt> (also known as <tt>&quot;xsubpp&quot;</tt>) 3.13_01.</p>
-<h2>AUTHOR</h2>
-<p> Originally written by Dean Roehrich &lt;<i>roehrich [at] cray.com</i>&gt;. </p>
-<p> Maintained since 1996 by The Perl Porters &lt;<i>perlbug [at] perl.org</i>&gt;. </p>
+<p>In Makefile.PL add -ltirpc and -I/usr/include/tirpc.</p> <h2>CAVEATS</h2> <h3>Use of standard C library functions</h3>
+<p>See perlclib.</p> <h3>Event loops and control flow</h3>
+<p>Some modules have an event loop, waiting for user-input. It is highly unlikely that two such modules would work adequately together in a single Perl application.</p>
+<p>In general, the perl interpreter views itself as the center of the universe as far as the Perl program goes. XS code is viewed as a help-mate, to accomplish things that perl doesn't do, or doesn't do fast enough, but always subservient to perl. The closer XS code adheres to this model, the less likely conflicts will occur.</p> <h2>XS VERSION</h2>
+<p>This document covers features supported by &quot;ExtUtils::ParseXS&quot; (also known as &quot;xsubpp&quot;) 3.57.</p> <h2>AUTHOR DIAGNOSTICS</h2>
+<p>As of version 3.49 certain warnings are disabled by default. While developing you can set $ENV{AUTHOR_WARNINGS} to true in your environment or in your Makefile.PL, or set $ExtUtils::ParseXS::AUTHOR_WARNINGS to true via code, or pass &quot;author_warnings=&gt;1&quot; into <b>process_file()</b> explicitly. Currently this will enable stricter alias checking but more warnings might be added in the future. The kind of warnings this will enable are only helpful to the author of the XS file, and the diagnostics produced will not include installation specific details so they are only useful to the maintainer of the XS code itself.</p> <h2>AUTHOR</h2>
+<p>Originally written by Dean Roehrich &lt;<i>roehrich@cray.com</i>&gt;.</p>
+<p>Maintained since 1996 by The Perl Porters &lt;<i>perl5-porters@perl.org</i>&gt;.</p>
