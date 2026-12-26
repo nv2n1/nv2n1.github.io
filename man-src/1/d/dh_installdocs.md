@@ -8,70 +8,56 @@ url: "/docs/linux/man/1-dh_installdocs/"
 description: "dh_installdocs – install documentation into package build directories"
 ---
 
-<p> dh_installdocs &#8211; install documentation into package build directories </p>
-<h2>SYNOPSIS</h2>
-<p> <code>dh_installdocs</code> [<i>debhelper options</i>] [<code>-A</code>] [<code>-X</code><i>item</i>] [<i>file</i> &#8230;]</p>
-<h2>DESCRIPTION</h2>
-<p> <code>dh_installdocs</code> is a debhelper program that is responsible for installing documentation into <i>usr/share/doc/package</i> in package build directories. </p>
-<p> In compat 10 and earlier, <i><a href="/docs/linux/man/1-dh_install/">dh_install</a></i>(1) may be a better tool for handling the upstream documentation, when upstream&#8217;s own build system installs all the desired documentation correctly. In this case, <code>dh_installdocs</code> is still useful for installing packaging related documentation (e.g. the <i>debian/copyright</i> file). </p>
-<p> From debhelper compatibility level 11 on, <code>dh_install</code> will fall back to looking in <i>debian/tmp</i> for files, if it does not find them in the current directory (or wherever you&#8217;ve told it to look using <code>--sourcedir</code>). </p>
-<p> In compat 11 and later, <code>dh_installdocs</code> offers many of the features that <i><a href="/docs/linux/man/1-dh_install/">dh_install</a></i>(1) also have. Furthermore, <code>dh_installdocs</code> also supports the <code>nodoc</code> build profile to exclude documentation (regardless of compat level).</p>
-<h2>FILES</h2>
-<dl>
-<dt>debian/<i>package</i>.docs</dt>
-<dd> List documentation files to be installed into <i>package</i>.</dd>
-<dt><i>debian/copyright</i></dt>
-<dd> The copyright file is installed into all packages, unless a more specific copyright file is available.</dd>
-<dt>debian/<i>package</i>.copyright</dt>
-<dt>debian/<i>package</i>.README.Debian</dt>
-<dt>debian/<i>package</i>.TODO</dt>
-<dd> Each of these files is automatically installed if present for a <i>package</i>.</dd>
-<dt><i>debian/README.Debian</i></dt>
-<dt><i>debian/TODO</i></dt>
-<dd> These files are installed into the first binary package listed in debian/control. </dd>
-<p> Note that <i></i><i>README</i><i>.debian</i> files are also installed as <i></i><i>README</i><i>.Debian</i>, and <i></i><i>TODO</i><i></i> files will be installed as <i></i><i>TODO</i><i>.Debian</i> in non-native packages.</p>
-<dt>debian/<i>package</i>.doc-base</dt>
-<dd> Installed as doc-base control files. Note that the doc-id will be determined from the <code>Document:</code> entry in the doc-base control file in question. In the event that multiple doc-base files in a single source package share the same doc-id, they will be installed to usr/share/doc-base/package instead of usr/share/doc-base/doc-id.</dd>
-<dt>debian/<i>package</i>.doc-base.*</dt>
-<dd> If your package needs to register more than one document, you need multiple doc-base files, and can name them like this. In the event that multiple doc-base files of this style in a single source package share the same doc-id, they will be installed to usr/share/doc-base/package-* instead of usr/share/doc-base/doc-id.</dd></dl>
-<h2>OPTIONS</h2>
-<dl>
-<dt><code>-A</code>, <code>--all</code></dt>
-<dd> Install all files specified by command line parameters in ALL packages acted on.</dd>
-<dt><code>-X</code><i>item</i>, <code>--exclude=</code><i>item</i></dt>
-<dd> Exclude files that contain <i>item</i> anywhere in their filename from being installed. Note that this includes doc-base files.</dd>
-<dt><code>--sourcedir=</code><i>dir</i></dt>
-<dd> Look in the specified directory for files to be installed. This option requires compat 11 or later (it is silently ignored in compat 10 or earlier). </dd>
-<p> Note that this is not the same as the <code>--sourcedirectory</code> option used by the <code>dh_auto_</code><i>*</i> commands. You rarely need to use this option, since <code>dh_installman</code> automatically looks for files in <i>debian/tmp</i> in debhelper compatibility level 11 and above.</p>
-<dt><code>--doc-main-package=</code><i>main-package</i></dt>
-<dd> Set the main package for a documentation package. This is used to install the documentation of the documentation package in <i>/usr/share/doc/main-package</i> as recommended by the Debian policy manual 3.9.7 in §12.3. </dd>
-<p> In compat 11 (or later), this option is only useful if debhelper&#8217;s auto-detection of the main package is wrong. The option can also be used to silence a warning from debhelper when the auto-detection fails but the default happens to be correct. </p>
-<p> This option cannot be used when <code>dh_installdocs</code> is instructed to act on multiple packages. If you need this option, you will generally need to combine it with <code>-p</code> to ensure exactly one package is acted on. </p>
-<p> Please keep in mind that some documentation (the copyright file, README.Debian, etc.) will be unaffected by this option.</p>
-<dt><code>--link-doc=</code><i>package</i></dt>
-<dd> Make the documentation directory of all packages acted on be a symlink to the documentation directory of <i>package</i>. This has no effect when acting on <i>package</i> itself, or if the documentation directory to be created already exists when <code>dh_installdocs</code> is run. To comply with policy, <i>package</i> must be a binary package that comes from the same source package. </dd>
-<p> debhelper will try to avoid installing files into linked documentation directories that would cause conflicts with the linked package. The <code>-A</code> option will have no effect on packages with linked documentation directories, and <i>copyright</i>, <i>changelog</i>, <i></i><i>README</i><i>.Debian</i>, and <i></i><i>TODO</i><i></i> files will not be installed. </p>
-<p> (An older method to accomplish the same thing, which is still supported, is to make the documentation directory of a package be a dangling symlink, before calling <code>dh_installdocs</code>.) </p>
-<p> Please note that this option only applies to the documentation directory for the package itself. When the package ships documentation for another package (e.g. see <code>--doc-main-package</code>), it will not use a symlink for the documentation of the other package. </p>
-<p> <code>CAVEAT 1</code>: If a previous version of the package was built without this option and is now built with it (or vice-versa), it requires a &#8220;dir to symlink&#8221; (or &#8220;symlink to dir&#8221;) migration. Since debhelper has no knowledge of previous versions, you have to enable this migration itself. </p>
-<p> This can be done by providing a &quot;debian/<i>package</i>.maintscript&quot; file and using <i><a href="/docs/linux/man/1-dh_installdeb/">dh_installdeb</a></i>(1) to provide the relevant maintainer script snippets. </p>
-<p> <code>CAVEAT 2</code>: The use of <code>--link-doc</code> should only be done when the packages have same &#8220;architecture&#8221; type. A link from a architecture independent package to a architecture dependent package (or vice versa) will not work. Since compat 10, debhelper will actively reject unsupported combinations.</p>
-<dt><i>file</i> &#8230;</dt>
-<dd> Install these files as documentation into the first package acted on. (Or in all packages if <code>-A</code> is specified).</dd></dl>
-<h2>EXAMPLES</h2>
-<p> This is an example of a <i>debian/package.docs</i> file: </p>
-<pre>
-  README
+<p>dh_installdocs – install documentation into package build directories</p> <h2>SYNOPSIS</h2>
+<pre><code>dh_installdocs [debhelper options] [-A] [-Xitem] [file ...]</code></pre><h2>DESCRIPTION</h2>
+<p><b>dh_installdocs</b> is a debhelper program that is responsible for installing documentation into <i>usr/share/doc/package</i> in package build directories.</p>
+<p>In compat 10 and earlier, <b><a href="/docs/linux/man/1-dh_install/">dh_install</a></b>(1) may be a better tool for handling the upstream documentation, when upstream's own build system installs all the desired documentation correctly. In this case, <b>dh_installdocs</b> is still useful for installing packaging related documentation (e.g. the <i>debian/copyright</i> file).</p>
+<p>From debhelper compatibility level 11 on, <b>dh_install</b> will fall back to looking in <i>debian/tmp</i> for files, if it does not find them in the current directory (or wherever you've told it to look using <b>--sourcedir</b>).</p>
+<p>In compat 11 and later, <b>dh_installdocs</b> offers many of the features that <b><a href="/docs/linux/man/1-dh_install/">dh_install</a></b>(1) also has. Furthermore, <b>dh_installdocs</b> also supports the <b>nodoc</b> build profile to exclude documentation (regardless of compat level).</p> <h2>FILES</h2>
+<dl> 
+<dt>debian/<i>package</i>.docs</dt> 
+<dd>List documentation files to be installed into <i>package</i>. <p>Supports substitution variables in compat 13 and later as documented in <b><a href="/docs/linux/man/7-debhelper/">debhelper</a></b>(7).</p> </dd> 
+<dt><i>debian/copyright</i></dt> 
+<dd>The copyright file is installed into all packages, unless a more specific copyright file is available.</dd> 
+<dt>debian/<i>package</i>.copyright</dt> 
+ 
+<dt>debian/<i>package</i>.README.Debian</dt> 
+ 
+<dt>debian/<i>package</i>.TODO</dt> 
+<dd>Each of these files is automatically installed if present for a <i>package</i>.</dd> 
+<dt><i>debian/README.Debian</i></dt> 
+ 
+<dt><i>debian/TODO</i></dt> 
+<dd>These files are installed into the first binary package listed in debian/control. <p>Note that <i>README.debian</i> files are also installed as <i>README.Debian</i>, and <i>TODO</i> files will be installed as <i>TODO.Debian</i> in non-native packages.</p> </dd> 
+<dt>debian/<i>package</i>.doc-base</dt> 
+<dd>Installed as doc-base control files. Note that the doc-id will be determined from the <b>Document:</b> entry in the doc-base control file in question.</dd> 
+<dt>debian/<i>package</i>.doc-base.*</dt> 
+<dd>If your package needs to register more than one document, you need multiple doc-base files, and can name them like this. <p>Please be aware that the files are deduplicated in memory based on their doc-id. To work correctly, it requires <b>dh_installdocs</b> to be called no more than once during the package build. Calling <b>dh_installdocs -p</b><i>package</i> in combination with using <i>debian/</i><i>package</i><i>.doc-base.*</i> files can lead to uninstallable packages. See &lt;https://bugs.debian.org/980903&gt; for details.</p> </dd>
+</dl> <h2>OPTIONS</h2>
+<dl> 
+<dt><b>-A</b>, <b>--all</b></dt> 
+<dd>Install all files specified by command line parameters in ALL packages acted on.</dd> 
+<dt><b>-X</b><i>item</i>, <b>--exclude=</b><i>item</i></dt> 
+<dd>Exclude files that contain <i>item</i> anywhere in their filename from being installed. Note that this includes doc-base files.</dd> 
+<dt><b>--sourcedir=</b><i>dir</i></dt> 
+<dd>Look in the specified directory for files to be installed. This option requires compat 11 or later (it is silently ignored in compat 10 or earlier). <p>Note that this is not the same as the <b>--sourcedirectory</b> option used by the <b>dh_auto_</b><i>*</i> commands. You rarely need to use this option, since <b>dh_installman</b> automatically looks for files in <i>debian/tmp</i> in debhelper compatibility level 11 and above.</p> </dd> 
+<dt><b>--doc-main-package=</b><i>main-package</i></dt> 
+<dd>Set the main package for a documentation package. This is used to install the documentation of the documentation package in <i>/usr/share/doc/main-package</i> as recommended by the Debian policy manual 3.9.7 in §12.3. <p>In compat 11 (or later), this option is only useful if debhelper's auto-detection of the main package is wrong. The option can also be used to silence a warning from debhelper when the auto-detection fails but the default happens to be correct.</p> <p>This option cannot be used when <b>dh_installdocs</b> is instructed to act on multiple packages. If you need this option, you will generally need to combine it with <b>-p</b> to ensure exactly one package is acted on.</p> <p>The <b>X-Doc-Main-Package</b> field can be used instead since <b>debhelper/13.28</b>. It has similar semantics but does not require command line options.</p> <p>Please keep in mind that some documentation (the copyright file, README.Debian, etc.) will be unaffected by this option and the <b>X-Doc-Main-Package</b> field.</p> </dd> 
+<dt><b>--link-doc=</b><i>package</i></dt> 
+<dd>Make the documentation directory of all packages acted on be a symlink to the documentation directory of <i>package</i>. This has no effect when acting on <i>package</i> itself, or if the documentation directory to be created already exists when <b>dh_installdocs</b> is run. To comply with policy, <i>package</i> must be a binary package that comes from the same source package. <p>debhelper will try to avoid installing files into linked documentation directories that would cause conflicts with the linked package. The <b>-A</b> option will have no effect on packages with linked documentation directories, and <i>copyright</i>, <i>changelog</i>, <i>README.Debian</i>, and <i>TODO</i> files will not be installed.</p> <p>(An older method to accomplish the same thing, which is still supported, is to make the documentation directory of a package be a dangling symlink, before calling <b>dh_installdocs</b>.)</p> <p>Please note that this option only applies to the documentation directory for the package itself. When the package ships documentation for another package (e.g. see <b>--doc-main-package</b>), it will not use a symlink for the documentation of the other package.</p> <p><b>CAVEAT 1</b>: If a previous version of the package was built without this option and is now built with it (or vice-versa), it requires a &quot;dir to symlink&quot; (or &quot;symlink to dir&quot;) migration. Since debhelper has no knowledge of previous versions, you have to enable this migration itself.</p> <p>This can be done by providing a &quot;debian/<i>package</i>.maintscript&quot; file and using <b><a href="/docs/linux/man/1-dh_installdeb/">dh_installdeb</a></b>(1) to provide the relevant maintainer script snippets.</p> <p><b>CAVEAT 2</b>: The use of <b>--link-doc</b> should only be done when the packages have same &quot;architecture&quot; type. A link from an architecture independent package to an architecture dependent package (or vice versa) will not work. Since compat 10, debhelper will actively reject unsupported combinations.</p> </dd> 
+<dt><i>file</i> ...</dt> 
+<dd>Install these files as documentation into the first package acted on. (Or in all packages if <b>-A</b> is specified).</dd>
+</dl> <h2>EXAMPLES</h2>
+<p>This is an example of a <i>debian/package.docs</i> file:</p>
+
+<pre>  README
   TODO
   debian/notes-for-maintainers.txt
   docs/manual.txt
   docs/manual.pdf
   docs/manual-html/
-</pre>
-<h2>NOTES</h2>
-<p> Note that <code>dh_installdocs</code> will happily copy entire directory hierarchies if you ask it to (similar to <code>cp -a</code>). If it is asked to install a directory, it will install the complete contents of the directory.</p>
-<h2>SEE ALSO</h2>
-<p> <i><a href="/docs/linux/man/7-debhelper/">debhelper</a></i>(7) </p>
-<p> This program is a part of debhelper.</p>
-<h2>AUTHOR</h2>
-<p> Joey Hess &lt;joeyh [at] debian.org&gt; </p>
+</pre> <h2>NOTES</h2>
+<p>Note that <b>dh_installdocs</b> will happily copy entire directory hierarchies if you ask it to (similar to <b>cp -a</b>, but excluding empty files). If it is asked to install a directory, it will install the complete contents of the directory.</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/7-debhelper/">debhelper</a></b>(7)</p>
+<p>This program is a part of debhelper.</p> <h2>AUTHOR</h2>
+<p>Joey Hess &lt;joeyh@debian.org&gt;</p>
