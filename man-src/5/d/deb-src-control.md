@@ -4,165 +4,209 @@ name: "deb-src-control"
 section: "5"
 letter: "d"
 url: "/docs/linux/man/5-deb-src-control/"
-description: "deb-src-control – Debian source packages' master control file format"
+description: "deb-src-control – Debian source package template control file format"
 ---
 
-<p>deb-src-control &#8211; Debian source packages&#8217; master control file format</p>
-<h2>Synopsis</h2>
-<p><code>debian/control</code></p>
-<h2>Description</h2>
-<p>Each Debian source package contains the master &laquo;<code>debian/control</code>&raquo; file, and its <code><a href="/docs/linux/man/5-deb822/">deb822</a></code>(5) format is a superset of the <code>control</code> file shipped in Debian binary packages, see <code><a href="/docs/linux/man/5-deb-control/">deb-control</a></code>(5). </p>
-<p> This file contains at least 2 paragraphs, separated by a blank line. The first paragraph lists all information about the source package in general, while each following paragraph describes exactly one binary package. Each paragraph consists of at least one field. A field starts with a fieldname, such as <code>Package</code> or <code>Section</code> (case insensitive), followed by a colon, the body of the field (case sensitive unless stated otherwise) and a newline. Multi-line fields are also allowed, but each supplementary line, without a fieldname, should start with at least one space. The content of the multi-line fields is generally joined to a single line by the tools (except in the case of the <code>Description</code> field, see below). To insert empty lines into a multi-line field, insert a dot after the space. Lines starting with a &#8216;<code>#</code>&#8216; are treated as comments.</p>
-<h2>Source Fields</h2>
-<dl>
-<dt><code>Source:</code> <i>source-package-name</i> (required)</dt>
-<dd>The value of this field is the name of the source package, and should match the name of the source package in the debian/changelog file. A package name must consist only of lowercase letters (a-z), digits (0-9), plus (+) and minus (-) signs, and periods (.). Package names must be at least two characters long and must start with a lowercase alphanumeric character (a-z0-9).</dd>
-<dt><code>Maintainer:</code> <i>fullname-email</i> (recommended)</dt>
-<dd>Should be in the format &laquo;Joe Bloggs &lt;jbloggs [at] foo.com&gt;&raquo;, and references the person who currently maintains the package, as opposed to the author of the software or the original packager.</dd>
-<dt><code>Uploaders:</code> <i>fullname-email</i></dt>
-<dd>Lists all the names and email addresses of co-maintainers of the package, in the same format as the <code>Maintainer</code> field. Multiple co-maintainers should be separated by a comma.</dd>
-<dt><code>Standards-Version:</code> <i>version-string</i></dt>
-<dd>This documents the most recent version of the distribution policy standards this package complies with.</dd>
-<dt><code>Description</code> <i>short-description</i></dt>
-<dt> <i>long-description</i></dt>
-<dd>The format for the source package description is a short brief summary on the first line (after the <code>Description</code> field). The following lines should be used as a longer, more detailed description. Each line of the long description must be preceded by a space, and blank lines in the long description must contain a single &#8216;<code>.</code>&#8216; following the preceding space.</dd>
-<dt><code>Homepage:</code> <i>url</i></dt>
-<dd>The upstream project home page URL.</dd>
-<dt><code>Bugs:</code> <i>url</i></dt>
-<dd>The <i>url</i> of the bug tracking system for this package. The current used format is <i>bts-type</i><code>://</code><i>bts-address</i>, like <code>debbugs://bugs.debian.org</code>. This field is usually not needed.</dd>
-<dt><code>Rules-Requires-Root:</code> <code>no</code>|<code>binary-targets</code>|<i>impl-keywords</i></dt>
-<dd>This field is used to indicate whether the <code>debian/rules</code> file requires (fake)root privileges to run some of its targets, and if so when.</dd>
-<dl>
-<dl>
-<dt><code>no</code></dt>
-<dd>The binary targets will not require (fake)root at all.</dd>
-<dt><code>binary-targets</code></dt>
-<dd>The binary targets must always be run under (fake)root. This value is the default when the field is omitted; adding the field with an explicit <code>binary-targets</code> while not strictly needed, marks it as having been analyzed for this requirement.</dd>
-<dt><i>impl-keywords</i></dt>
-<dd>This is a space-separated list of keywords which define when (fake)root is required. </dd>
-<p> Keywords consist of <i>namespace</i>/<i>cases</i>. The <i>namespace</i> part cannot contain &#8220;/&#8221; or whitespace. The <i>cases</i> part cannot contain whitespace. Furthermore, both parts must consist entirely of printable ASCII characters. </p>
-<p> Each tool/package will define a namespace named after itself and provide a number of cases where (fake)root is required. (See &#8220;Implementation provided keywords&#8221; in <i>rootless-builds.txt</i>). </p>
-<p> When the field is set to one of the <i>impl-keywords</i>, the builder will expose an interface that is used to run a command under (fake)root. (See &#8220;Gain Root API&#8221; in <i>rootless-builds.txt</i>.)</dl>
+<p>deb-src-control – Debian source package template control file format</p> <h2>SYNOPSIS</h2>
+<pre><code>debian/control</code></pre><h2>DESCRIPTION</h2>
+<p>Each Debian source package contains the «<b>debian/control</b>» template source control file, and its <b><a href="/docs/linux/man/5-deb822/">deb822</a></b>(5) format is a superset of the <b>control</b> file shipped in Debian binary packages, see <b><a href="/docs/linux/man/5-deb-control/">deb-control</a></b>(5).</p>
+<p>This file contains at least 2 stanzas, separated by a blank line. The first stanza is called the source package stanza and lists all information about the source package in general, while each following stanzas are called the binary package stanzas and describe exactly one binary package per stanza. Each stanza consists of at least one field. A field starts with a field name, such as <b>Package</b> or <b>Section</b> (case insensitive), followed by a colon, the body of the field (case sensitive unless stated otherwise) and a newline. Multi-line fields are also allowed, but each supplementary line, without a field name, must start with at least one space. The content of the multi-line fields is generally joined to a single line by the tools (except in the case of the <b>Description</b> field, see below). To insert empty lines into a multi-line field, insert a dot after the space. Lines starting with a ‘<b>#</b>’ are treated as comments.</p> <h2>SOURCE FIELDS</h2>
+<dl> 
+<dt><b>Source:</b> <i>source-package-name</i> (required)</dt> 
+<dd>The value of this field is the name of the source package, and must match the name of the source package in the debian/changelog file. A package name must consist only of lowercase letters (a-z), digits (0-9), plus (+) and minus (-) signs, and periods (.). Package names must be at least two characters long and must start with a lowercase alphanumeric character (a-z0-9).</dd> 
+<dt><b>Maintainer:</b> <i>fullname-email</i> (recommended)</dt> 
+<dd>Should be in the format «Joe Bloggs &lt;jbloggs@foo.com&gt;», and references the person who currently maintains the package, as opposed to the author of the software or the original packager.</dd> 
+<dt><b>Uploaders:</b> <i>fullname-email</i></dt> 
+<dd>Lists all the names and email addresses of co-maintainers of the package, in the same format as the <b>Maintainer</b> field. Multiple co-maintainers should be separated by a comma.</dd> 
+<dt><b>Standards-Version:</b> <i>version-string</i></dt> 
+<dd>This documents the most recent version of the distribution policy standards this package complies with.</dd> 
+<dt><b>Description</b> <i>short-description</i></dt> 
+ 
+<dt> <i>long-description</i></dt> 
+<dd>The format for the source package description is a short brief summary on the first line (after the <b>Description</b> field). The following lines should be used as a longer, more detailed description. Each line of the long description must be preceded by a space, and blank lines in the long description must contain a single ‘<b>.</b>’ following the preceding space.</dd> 
+<dt><b>Homepage:</b> <i>url</i></dt> 
+<dd>The upstream project home page URL.</dd> 
+<dt><b>Bugs:</b> <i>url</i></dt> 
+<dd>The <i>url</i> of the bug tracking system for this package. The current used format is <i>bts-type</i><b>://</b><i>bts-address</i>, like <b>debbugs://bugs.debian.org</b>. This field is usually not needed.</dd> 
+<dt><b>Build-Driver:</b> <i>driver-name</i></dt> 
+<dd>This experimental field specifies the name of the build driver to use to build this package. When omitted the <i>driver-name</i> defaults to <b>debian-rules</b>. <p>This field is supported since dpkg 1.22.7.</p> </dd> 
+<dt><b>Rules-Requires-Root:</b> <b>no</b>|<b>binary-targets</b>|<i>impl-keywords</i></dt> 
+<dd>This field is used to indicate whether the <b>debian/rules</b> file requires (fake)root privileges to run some of its targets, and if so when.</dd>
+</dl> <dl> 
+<dt><b>no</b></dt> 
+<dd>The binary targets will not require (fake)root at all. This is the default in <b>dpkg-build-api</b> level &gt;= 1, or since dpkg 1.22.13.</dd> 
+<dt><b>binary-targets</b></dt> 
+<dd>The binary targets must always be run under (fake)root. This value is the default in <b>dpkg-build-api</b> level 0 until dpkg 1.22.13, when the field is omitted; adding the field with an explicit <b>binary-targets</b>, while not strictly needed, marks it as having been analyzed for this requirement.</dd> 
+<dt><i>impl-keywords</i></dt> 
+<dd>This is a space-separated list of keywords which define when (fake)root is required. <p>Keywords consist of <i>namespace</i>/<i>cases</i>. The <i>namespace</i> part cannot contain &quot;/&quot; or whitespace. The <i>cases</i> part cannot contain whitespace. Furthermore, both parts must consist entirely of printable ASCII characters.</p> <p>Each tool/package will define a namespace named after itself and provide a number of cases where (fake)root is required. (See &quot;Implementation provided keywords&quot; in <i>rootless-builds.txt</i>).</p> <p>When the field is set to one of the <i>impl-keywords</i>, the builder will expose an interface that is used to run a command under (fake)root. (See &quot;Gain Root API&quot; in <i>rootless-builds.txt</i>.)</p> </dd>
+</dl> 
+<dl> 
+<dt><b>Testsuite:</b> <i>name-list</i></dt> 
+ 
+<dt><b>Testsuite-Triggers:</b> <i>package-list</i></dt> 
+<dd>These fields are described in the <b><a href="/docs/linux/man/5-dsc/">dsc</a></b>(5) manual page, as they are generated from information inferred from <b>debian/tests/control</b> or copied literally to the source control file.</dd> 
+<dt><b>Vcs-Arch:</b> <i>url</i></dt> 
+ 
+<dt><b>Vcs-Bzr:</b> <i>url</i></dt> 
+ 
+<dt><b>Vcs-Cvs:</b> <i>url</i></dt> 
+ 
+<dt><b>Vcs-Darcs:</b> <i>url</i></dt> 
+ 
+<dt><b>Vcs-Git:</b> <i>url</i></dt> 
+ 
+<dt><b>Vcs-Hg:</b> <i>url</i></dt> 
+ 
+<dt><b>Vcs-Mtn:</b> <i>url</i></dt> 
+ 
+<dt><b>Vcs-Svn:</b> <i>url</i></dt> 
+<dd>The <i>url</i> of the Version Control System repository used to maintain this package. Currently supported are <b>Arch</b>, <b>Bzr</b> (Bazaar), <b>Cvs</b>, <b>Darcs</b>, <b>Git</b>, <b>Hg</b> (Mercurial), <b>Mtn</b> (Monotone) and <b>Svn</b> (Subversion). Usually this field points to the latest version of the package, such as the main branch or the trunk.</dd> 
+<dt><b>Vcs-Browser:</b> <i>url</i></dt> 
+<dd>The <i>url</i> of a web interface to browse the Version Control System repository.</dd> 
+<dt><b>Origin:</b> <i>name</i></dt> 
+<dd>The name of the distribution this package is originating from. This field is usually not needed.</dd> 
+<dt><b>Section:</b> <i>section</i></dt> 
+<dd>This is a general field that gives the package a category based on the software that it installs. Some common sections are <b>utils</b>, <b>net</b>, <b>mail</b>, <b>text</b>, <b>x11</b>, etc. <p>When omitted, the <i>section</i> defaults to <b>unknown</b> (since dpkg 1.22.13).</p> <p>The accepted values are based on the specific distribution policy.</p> </dd> 
+<dt><b>Priority:</b> <i>priority</i></dt> 
+<dd>Sets the importance of this package in relation to the system as a whole. The known priorities are <b>required</b>, <b>important</b>, <b>standard</b>, <b>optional</b>, <b>extra</b>, and <b>unknown</b>, but other values can be used as well. <p>When omitted, the <i>priority</i> defaults to <b>optional</b> (since dpkg 1.22.13).</p> <p>How to apply these values depends on the specific distribution policy.</p> </dd> 
+<dt><b>Build-Depends:</b> <i>package-list</i></dt> 
+<dd>A list of packages that need to be installed and configured to be able to build from source package. These dependencies need to be satisfied when building binary architecture dependent or independent packages and source packages. Including a dependency in this field does not have the exact same effect as including it in both <b>Build-Depends-Arch</b> and <b>Build-Depends-Indep</b>, because the dependency also needs to be satisfied when building the source package.</dd> 
+<dt><b>Build-Depends-Arch:</b> <i>package-list</i></dt> 
+<dd>Same as <b>Build-Depends</b>, but they are only needed when building the architecture dependent packages. The <b>Build-Depends</b> are also installed in this case. This field is supported since dpkg 1.16.4; in order to build with older dpkg versions, <b>Build-Depends</b> should be used instead.</dd> 
+<dt><b>Build-Depends-Indep:</b> <i>package-list</i></dt> 
+<dd>Same as <b>Build-Depends</b>, but they are only needed when building the architecture independent packages. The <b>Build-Depends</b> are also installed in this case.</dd> 
+<dt><b>Build-Conflicts:</b> <i>package-list</i></dt> 
+<dd>A list of packages that should not be installed when the package is built, for example because they interfere with the build system used. Including a dependency in this list has the same effect as including it in both <b>Build-Conflicts-Arch</b> and <b>Build-Conflicts-Indep</b>, with the additional effect of being used for source-only builds.</dd> 
+<dt><b>Build-Conflicts-Arch:</b> <i>package-list</i></dt> 
+<dd>Same as <b>Build-Conflicts</b>, but only when building the architecture dependent packages. This field is supported since dpkg 1.16.4; in order to build with older dpkg versions, <b>Build-Conflicts</b> should be used instead.</dd> 
+<dt><b>Build-Conflicts-Indep:</b> <i>package-list</i></dt> 
+<dd>Same as <b>Build-Conflicts</b>, but only when building the architecture independent packages.</dd>
 </dl>
-<dl>
+<p>The syntax of the <b>Build-Depends</b>, <b>Build-Depends-Arch</b> and <b>Build-Depends-Indep</b> fields is a list of groups of alternative packages. Each group is a list of packages separated by vertical bar (or “pipe”) symbols, ‘<b>|</b>’. The groups are separated by commas ‘<b>,</b>’, and can end with a trailing comma that will be eliminated when generating the fields for <b><a href="/docs/linux/man/5-deb-control/">deb-control</a></b>(5) (since dpkg 1.10.14). Commas are to be read as “AND”, and pipes as “OR”, with pipes binding more tightly. Each package name is optionally followed by an architecture qualifier appended after a colon ‘<b>:</b>’, optionally followed by a version number specification in parentheses ‘<b>(</b>’ and ‘<b>)</b>’, an architecture specification in square brackets ‘<b>[</b>’ and ‘<b>]</b>’, and a restriction formula consisting of one or more lists of profile names in angle brackets ‘<b>&lt;</b>’ and ‘<b>&gt;</b>’.</p>
+<p>The syntax of the <b>Build-Conflicts</b>, <b>Build-Conflicts-Arch</b> and <b>Build-Conflicts-Indep</b> fields is a list of comma-separated package names, where the comma is read as an “AND”, and where the list can end with a trailing comma that will be eliminated when generating the fields for <b><a href="/docs/linux/man/5-deb-control/">deb-control</a></b>(5) (since dpkg 1.10.14). Specifying alternative packages using a “pipe” is not supported. Each package name is optionally followed by a version number specification in parentheses, an architecture specification in square brackets, and a restriction formula consisting of one or more lists of profile names in angle brackets.</p>
+<p>An architecture qualifier name can be a real Debian architecture name (since dpkg 1.16.5), <b>any</b> (since dpkg 1.16.2) or <b>native</b> (since dpkg 1.16.5). If omitted, the default for <b>Build-Depends</b> fields is the current host architecture, the default for <b>Build-Conflicts</b> fields is <b>any</b>. A real Debian architecture name will match exactly that architecture for that package name, <b>any</b> will match any architecture for that package name if the package is marked with <b>Multi-Arch: allowed</b>, and <b>native</b> will match the current build architecture if the package is not marked with <b>Multi-Arch: foreign</b>.</p>
+<p>A version number may start with a ‘<b>&gt;&gt;</b>’, in which case any later version will match, and may specify or omit the Debian packaging revision (separated by a hyphen). Accepted version relationships are ‘<b>&gt;&gt;</b>’ for greater than, ‘<b>&lt;&lt;</b>’ for less than, ‘<b>&gt;=</b>’ for greater than or equal to, ‘<b>&lt;=</b>’ for less than or equal to, and ‘<b>=</b>’ for equal to.</p>
+<p>An architecture specification consists of one or more architecture names, separated by whitespace. Exclamation marks (<b>!</b>) may be prepended to each of the names, meaning “NOT”.</p>
+<p>A restriction formula consists of one or more restriction lists, separated by whitespace. Each restriction list is enclosed in angle brackets (<b>&lt;</b> and <b>&gt;</b>). Items in the restriction list are build profile names, separated by whitespace and can be prefixed with an exclamation mark (<b>!</b>), meaning “NOT”. A restriction formula represents a disjunctive normal form expression, that is whitespace inside enclosed angle brackets is read as “AND”, and whitespace between enclosing angle brackets is read as “OR“, such as “<b>&lt;</b>foo AND bar<b>&gt;</b> OR <b>&lt;</b>quux AND baz<b>&gt;</b>”.</p>
+<p>Note that dependencies on packages in the <b>build-essential</b> set can be omitted and that declaring build conflicts against them is impossible. A list of these packages is in the build-essential package.</p> <h2>BINARY FIELDS</h2>
+<dl> 
+<dt><b>Package:</b> <i>binary-package-name</i> (required)</dt> 
+<dd>This field is used to name the binary package name. The same restrictions as to a source package name apply.</dd> 
+<dt><b>Package-Type:</b> <b>deb</b>|<b>udeb</b>|<i>type</i></dt> 
+<dd>This field defines the type of the package. <b>udeb</b> is for size-constrained packages used by the debian installer. <b>deb</b> is the default value, it is assumed if the field is absent. More types might be added in the future.</dd> 
+<dt><b>Architecture:</b> <i>arch-list</i> (required)</dt> 
+<dd>The architecture list specifies on which type of machine this package runs. The value should be a list of architecture names and/or wildcards separated by spaces. <p>The special <b>all</b> value, by itself, is meant for packages that are architecture independent (such as shell and Perl scripts or documentation), the special <b>any</b> wildcard value, by itself, is meant for packages that are architecture dependent but run on all architectures (which matches on all specific architecture names, excluding <b>all</b>). Most packages will use either <b>all</b> or <b>any</b>. To restrict the packages to a certain set of architectures, specify one or more architecture names and/or architecture wildcards, separated by spaces.</p> <p>An architecture name or wildcard must start with an alphanumeric character (“0-9a-zA-Z”), and then gets followed by alphanumeric and dash (”-”) characters.</p> <p>For more information about architecture names and wildcards, see <b><a href="/docs/linux/man/1-dpkg-architecture/">dpkg-architecture</a></b>(1).</p> </dd> 
+<dt><b>Build-Profiles:</b> <i>restriction-formula</i></dt> 
+<dd>This field specifies the conditions for which this binary package does or does not build. To express that condition, the same restriction formula syntax from the <b>Build-Depends</b> field is used (including the angle brackets). <p>If a binary package stanza does not contain this field, then it implicitly means that it builds with all build profiles (including none at all).</p> <p>In other words, if a binary package stanza is annotated with a non-empty <b>Build-Profiles</b> field, then this binary package is generated if and only if the condition expressed by the conjunctive normal form expression evaluates to true.</p> </dd> 
+<dt><b>Protected:</b> <b>yes</b>|<b>no</b></dt> 
+ 
+<dt><b>Essential:</b> <b>yes</b>|<b>no</b></dt> 
+ 
+<dt><b>Build-Essential:</b> <b>yes</b>|<b>no</b></dt> 
+ 
+<dt><b>Multi-Arch:</b> <b>same</b>|<b>foreign</b>|<b>allowed</b>|<b>no</b></dt> 
+ 
+<dt><b>Tag:</b> <i>tag-list</i></dt> 
+ 
+<dt><b>Description:</b> <i>short-description</i> (recommended)</dt> 
+<dd>These fields are described in the <b><a href="/docs/linux/man/5-deb-control/">deb-control</a></b>(5) manual page, as they are copied literally to the control file of the binary package.</dd> 
+<dt><b>Section:</b> <i>section</i></dt> 
+<dd>Overrides the value from the same field in the source package stanza. <p>If there is no field in the binary or source stanza, then the it defaults to <b>unknown</b> (since dpkg 1.22.13).</p> </dd> 
+<dt><b>Priority:</b> <i>priority</i></dt> 
+<dd>Overrides the value from the same field in the source package stanza. <p>If there is no field in the binary or source stanza, then the it defaults to <b>optional</b> (since dpkg 1.22.13).</p> </dd> 
+<dt><b>Homepage:</b> <i>url</i></dt> 
+<dd>Overrides the value from the same field in the source package stanza.</dd> 
+<dt><b>Depends:</b> <i>package-list</i></dt> 
+ 
+<dt><b>Pre-Depends:</b> <i>package-list</i></dt> 
+ 
+<dt><b>Recommends:</b> <i>package-list</i></dt> 
+ 
+<dt><b>Suggests:</b> <i>package-list</i></dt> 
+ 
+<dt><b>Breaks:</b> <i>package-list</i></dt> 
+ 
+<dt><b>Enhances:</b> <i>package-list</i></dt> 
+ 
+<dt><b>Replaces:</b> <i>package-list</i></dt> 
+ 
+<dt><b>Conflicts:</b> <i>package-list</i></dt> 
+ 
+<dt><b>Provides:</b> <i>package-list</i></dt> 
+ 
+<dt><b>Built-Using:</b> <i>package-list</i></dt> 
+ 
+<dt><b>Static-Built-Using:</b> <i>package-list</i></dt> 
+<dd>These fields declare relationships between packages. They are discussed in the <b><a href="/docs/linux/man/5-deb-control/">deb-control</a></b>(5) manual page. When these fields are found in <i>debian/control</i> they can also end with a trailing comma (since dpkg 1.10.14), have architecture specifications and restriction formulas which will all get reduced when generating the fields for <b><a href="/docs/linux/man/5-deb-control/">deb-control</a></b>(5).</dd> 
+<dt><b>Subarchitecture:</b> <i>value</i></dt> 
+ 
+<dt><b>Kernel-Version:</b> <i>value</i></dt> 
+ 
+<dt><b>Installer-Menu-Item:</b> <i>value</i></dt> 
+<dd>These fields are used by the debian-installer in <b>udeb</b>s and are usually not needed. For more details about them, see &lt;https://salsa.debian.org/installer-team/debian-installer/-/raw/master/doc/devel/modules.txt&gt;.</dd>
+</dl> <h2>USER-DEFINED FIELDS</h2>
+<p>It is allowed to add additional user-defined fields to the control file. The tools will ignore these fields. If you want the fields to be copied over to the output files, such as the binary packages, you need to use a custom naming scheme: the fields should start with an <b>X</b>, followed by zero or more of the letters <b>SBC</b> and a hyphen.</p>
+<dl> 
+<dt><b>S</b></dt> 
+<dd>The field will appear in the source package control file, see <b><a href="/docs/linux/man/5-dsc/">dsc</a></b>(5). <p>Only expected in the source package stanza.</p> </dd> 
+<dt><b>B</b></dt> 
+<dd>The field will appear in the control file in the binary package, see <b><a href="/docs/linux/man/5-deb-control/">deb-control</a></b>(5). <p>Allowed in the source package stanza or any binary package stanza.</p> </dd> 
+<dt><b>C</b></dt> 
+<dd>The field will appear in the upload control (.changes) file, see <b><a href="/docs/linux/man/5-deb-changes/">deb-changes</a></b>(5). <p>Only expected in the source package stanza.</p> </dd>
 </dl>
-<dt><code>Testsuite:</code> <i>name-list</i></dt>
-<dt><code>Testsuite-Triggers:</code> <i>package-list</i></dt>
-<dd>These fields are described in the <code><a href="/docs/linux/man/5-dsc/">dsc</a></code>(5) manual page, as they are generated from information inferred from <code>debian/tests/control</code> or copied literally to the source control file.</dd>
-<dt><code>Vcs-Arch:</code> <i>url</i></dt>
-<dt><code>Vcs-Bzr:</code> <i>url</i></dt>
-<dt><code>Vcs-Cvs:</code> <i>url</i></dt>
-<dt><code>Vcs-Darcs:</code> <i>url</i></dt>
-<dt><code>Vcs-Git:</code> <i>url</i></dt>
-<dt><code>Vcs-Hg:</code> <i>url</i></dt>
-<dt><code>Vcs-Mtn:</code> <i>url</i></dt>
-<dt><code>Vcs-Svn:</code> <i>url</i></dt>
-<dd>The <i>url</i> of the Version Control System repository used to maintain this package. Currently supported are <code>Arch</code>, <code>Bzr</code> (Bazaar), <code>Cvs</code>, <code>Darcs</code>, <code>Git</code>, <code>Hg</code> (Mercurial), <code>Mtn</code> (Monotone) and <code>Svn</code> (Subversion). Usually this field points to the latest version of the package, such as the main branch or the trunk.</dd>
-<dt><code>Vcs-Browser:</code> <i>url</i></dt>
-<dd>The <i>url</i> of a webinterface to browse the Version Control System repository.</dd>
-<dt><code>Origin:</code> <i>name</i></dt>
-<dd>The name of the distribution this package is originating from. This field is usually not needed.</dd>
-<dt><code>Section:</code> <i>section</i></dt>
-<dd>This is a general field that gives the package a category based on the software that it installs. Some common sections are <code>utils</code>, <code>net</code>, <code>mail</code>, <code>text</code>, <code>x11</code>, etc.</dd>
-<dt><code>Priority:</code> <i>priority</i></dt>
-<dd>Sets the importance of this package in relation to the system as a whole. Common priorities are <code>required</code>, <code>standard</code>, <code>optional</code>, <code>extra</code>, etc. </dd>
-<p> The <code>Section</code> and <code>Priority</code> fields usually have a defined set of accepted values based on the specific distribution policy.</p>
-<dt><code>Build-Depends:</code> <i>package-list</i></dt>
-<dd>A list of packages that need to be installed and configured to be able to build from source package. These dependencies need to be satisfied when building binary architecture dependent or independent packages and source packages. Including a dependency in this field does not have the exact same effect as including it in both <code>Build-Depends-Arch</code> and <code>Build-Depends-Indep</code>, because the dependency also needs to be satisfied when building the source package.</dd>
-<dt><code>Build-Depends-Arch:</code> <i>package-list</i></dt>
-<dd>Same as <code>Build-Depends</code>, but they are only needed when building the architecture dependent packages. The <code>Build-Depends</code> are also installed in this case. This field is supported since dpkg 1.16.4; in order to build with older dpkg versions, <code>Build-Depends</code> should be used instead.</dd>
-<dt><code>Build-Depends-Indep:</code> <i>package-list</i></dt>
-<dd>Same as <code>Build-Depends</code>, but they are only needed when building the architecture independent packages. The <code>Build-Depends</code> are also installed in this case.</dd>
-<dt><code>Build-Conflicts:</code> <i>package-list</i></dt>
-<dd>A list of packages that should not be installed when the package is built, for example because they interfere with the build system used. Including a dependency in this list has the same effect as including it in both <code>Build-Conflicts-Arch</code> and <code>Build-Conflicts-Indep</code>, with the additional effect of being used for source-only builds.</dd>
-<dt><code>Build-Conflicts-Arch:</code> <i>package-list</i></dt>
-<dd>Same as <code>Build-Conflicts</code>, but only when building the architecture dependent packages. This field is supported since dpkg 1.16.4; in order to build with older dpkg versions, <code>Build-Conflicts</code> should be used instead.</dd>
-<dt><code>Build-Conflicts-Indep:</code> <i>package-list</i></dt>
-<dd>Same as <code>Build-Conflicts</code>, but only when building the architecture independent packages.</dd></dl>
-<p> The syntax of the <code>Build-Depends</code>, <code>Build-Depends-Arch</code> and <code>Build-Depends-Indep</code> fields is a list of groups of alternative packages. Each group is a list of packages separated by vertical bar (or &#8220;pipe&#8221;) symbols, &#8216;<code>|</code>&#8216;. The groups are separated by commas &#8216;<code>,</code>&#8216;, and can end with a trailing comma that will be eliminated when generating the fields for <code><a href="/docs/linux/man/5-deb-control/">deb-control</a></code>(5) (since dpkg 1.10.14). Commas are to be read as &#8220;AND&#8221;, and pipes as &#8220;OR&#8221;, with pipes binding more tightly. Each package name is optionally followed by an architecture qualifier appended after a colon &#8216;<code>:</code>&#8216;, optionally followed by a version number specification in parentheses &#8216;<code>(</code>&#8216; and &#8216;<code>)</code>&#8216;, an architecture specification in square brackets &#8216;<code>[</code>&#8216; and &#8216;<code>]</code>&#8216;, and a restriction formula consisting of one or more lists of profile names in angle brackets &#8216;<code>&lt;</code>&#8216; and &#8216;<code>&gt;</code>&#8216;. </p>
-<p> The syntax of the <code>Build-Conflicts</code>, <code>Build-Conflicts-Arch</code> and <code>Build-Conflicts-Indep</code> fields is a list of comma-separated package names, where the comma is read as an &#8220;AND&#8221;, and where the list can end with a trailing comma that will be eliminated when generating the fields for <code><a href="/docs/linux/man/5-deb-control/">deb-control</a></code>(5) (since dpkg 1.10.14). Specifying alternative packages using a &#8220;pipe&#8221; is not supported. Each package name is optionally followed by a version number specification in parentheses, an architecture specification in square brackets, and a restriction formula consisting of one or more lists of profile names in angle brackets. </p>
-<p> An architecture qualifier name can be a real Debian architecture name (since dpkg 1.16.5), <code>any</code> (since dpkg 1.16.2) or <code>native</code> (since dpkg 1.16.5). If omitted, the default for <code>Build-Depends</code> fields is the current host architecture, the default for <code>Build-Conflicts</code> fields is <code>any</code>. A real Debian architecture name will match exactly that architecture for that package name, <code>any</code> will match any architecture for that package name if the package is marked with <code>Multi-Arch: allowed</code>, and <code>native</code> will match the current build architecture if the package is not marked with <code>Multi-Arch: foreign</code>. </p>
-<p> A version number may start with a &#8216;<code>&gt;&gt;</code>&#8216;, in which case any later version will match, and may specify or omit the Debian packaging revision (separated by a hyphen). Accepted version relationships are &#8216;<code>&gt;&gt;</code>&#8216; for greater than, &#8216;<code>&lt;&lt;</code>&#8216; for less than, &#8216;<code>&gt;=</code>&#8216; for greater than or equal to, &#8216;<code>&lt;=</code>&#8216; for less than or equal to, and &#8216;<code>=</code>&#8216; for equal to. </p>
-<p> An architecture specification consists of one or more architecture names, separated by whitespace. Exclamation marks may be prepended to each of the names, meaning &#8220;NOT&#8221;. </p>
-<p> A restriction formula consists of one or more restriction lists, separated by whitespace. Each restriction list is enclosed in angle brackets. Items in the restriction list are build profile names, separated by whitespace and can be prefixed with an exclamation mark, meaning &#8220;NOT&#8221;. A restriction formula represents a disjunctive normal form expression. </p>
-<p> Note that dependencies on packages in the <code>build-essential</code> set can be omitted and that declaring build conflicts against them is impossible. A list of these packages is in the build-essential package.</p>
-<h2>Binary Fields</h2>
-<p>Note that the <code>Priority</code>, <code>Section</code> and <code>Homepage</code> fields can also be in a binary paragraph to override the global value from the source package.</p>
-<dl>
-<dt><code>Package:</code> <i>binary-package-name</i> (required)</dt>
-<dd>This field is used to name the binary package name. The same restrictions as to a source package name apply.</dd>
-<dt><code>Package-Type:</code> <code>deb</code>|<code>udeb</code>|<i>type</i></dt>
-<dd>This field defines the type of the package. <code>udeb</code> is for size-constrained packages used by the debian installer. <code>deb</code> is the default value, it is assumed if the field is absent. More types might be added in the future.</dd>
-<dt><code>Architecture:</code> <i>arch</i>|<code>all</code>|<code>any</code> (required)</dt>
-<dd>The architecture specifies on which type of hardware this package runs. For packages that run on all architectures, use the <code>any</code> value. For packages that are architecture independent, such as shell and Perl scripts or documentation, use the <code>all</code> value. To restrict the packages to a certain set of architectures, specify the architecture names, separated by a space. It&#8217;s also possible to put architecture wildcards in that list (see <code><a href="/docs/linux/man/1-dpkg-architecture/">dpkg-architecture</a></code>(1) for more information about them).</dd>
-<dt><code>Build-Profiles:</code> <i>restriction-formula</i></dt>
-<dd>This field specifies the conditions for which this binary package does or does not build. To express that condition, the same restriction formula syntax from the <code>Build-Depends</code> field is used. </dd>
-<p> If a binary package paragraph does not contain this field, then it implicitly means that it builds with all build profiles (including none at all). </p>
-<p> In other words, if a binary package paragraph is annotated with a non-empty <code>Build-Profiles</code> field, then this binary package is generated if and only if the condition expressed by the conjunctive normal form expression evaluates to true.</p>
-<dt><code>Protected:</code> <code>Byes</code>|<code>no</code></dt>
-<dt><code>Essential:</code> <code>yes</code>|<code>no</code></dt>
-<dt><code>Build-Essential:</code> <code>yes</code>|<code>no</code></dt>
-<dt><code>Multi-Arch:</code> <code>same</code>|<code>foreign</code>|<code>allowed</code>|<code>no</code></dt>
-<dt><code>Tag:</code> <i>tag-list</i></dt>
-<dt><code>Description:</code> <i>short-description</i> (recommended)</dt>
-<dd>These fields are described in the <code><a href="/docs/linux/man/5-deb-control/">deb-control</a></code>(5) manual page, as they are copied literally to the control file of the binary package.</dd>
-<dt><code>Depends:</code> <i>package-list</i></dt>
-<dt><code>Pre-Depends:</code> <i>package-list</i></dt>
-<dt><code>Recommends:</code> <i>package-list</i></dt>
-<dt><code>Suggests:</code> <i>package-list</i></dt>
-<dt><code>Breaks:</code> <i>package-list</i></dt>
-<dt><code>Enhances:</code> <i>package-list</i></dt>
-<dt><code>Replaces:</code> <i>package-list</i></dt>
-<dt><code>Conflicts:</code> <i>package-list</i></dt>
-<dt><code>Provides:</code> <i>package-list</i></dt>
-<dt><code>Built-Using:</code> <i>package-list</i></dt>
-<dd>These fields declare relationships between packages. They are discussed in the <code><a href="/docs/linux/man/5-deb-control/">deb-control</a></code>(5) manpage. When these fields are found in <i>debian/control</i> they can also end with a trailing comma (since dpkg 1.10.14), have architecture specifications and restriction formulas which will all get reduced when generating the fields for <code><a href="/docs/linux/man/5-deb-control/">deb-control</a></code>(5).</dd>
-<dt><code>Subarchitecture:</code> <i>value</i></dt>
-<dt><code>Kernel-Version:</code> <i>value</i></dt>
-<dt><code>Installer-Menu-Item:</code> <i>value</i></dt>
-<dd>These fields are used by the debian-installer in <code>udeb</code>s and are usually not needed. See /usr/share/doc/debian-installer/devel/modules.txt from the <code>debian-installer</code> package for more details about them.</dd></dl>
-<h2>User-Defined Fields</h2>
-<p>It is allowed to add additional user-defined fields to the control file. The tools will ignore these fields. If you want the fields to be copied over to the output files, such as the binary packages, you need to use a custom naming scheme: the fields should start with an <code>X</code>, followed by zero or more of the letters <code>SBC</code> and a hyphen.</p>
-<dl>
-<dt><code>S</code></dt>
-<dd>The field will appear in the source package control file, see <code><a href="/docs/linux/man/5-dsc/">dsc</a></code>(5).</dd>
-<dt><code>B</code></dt>
-<dd>The field will appear in the control file in the binary package, see <code><a href="/docs/linux/man/5-deb-control/">deb-control</a></code>(5).</dd>
-<dt><code>C</code></dt>
-<dd>The field will appear in the upload control (.changes) file, see <code><a href="/docs/linux/man/5-deb-changes/">deb-changes</a></code>(5).</dd></dl>
-<p> Note that the <code>X</code>[<code>SBC</code>]<code>--</code> prefixes are stripped when the fields are copied over to the output files. A field <code>XC-Approved-By</code> will appear as <code>Approved-By</code> in the changes file and will not appear in the binary or source package control files. </p>
-<p> Take into account that these user-defined fields will be using the global namespace, which might at some point in the future collide with officially recognized fields. To avoid such potential situation you can prefix those fields with <code>Private-</code>, such as <code>XB-Private-New-Field</code>.</p>
-<h2>Example</h2>
-<pre> # Comment
+<p>Note that the <b>X</b>[<b>SBC</b>]<b>-</b> prefixes are stripped when the fields are copied over to the output files. A field <b>XC-Approved-By</b> will appear as <b>Approved-By</b> in the changes file and will not appear in the binary or source package control files.</p>
+<p>Take into account that these user-defined fields will be using the global namespace, which might at some point in the future collide with officially recognized fields. To avoid such potential situation you can prefix those fields with <b>Private-</b>, such as <b>XB-Private-New-Field</b>.</p> <h2>EXAMPLE</h2>
+<pre> # Comment.
  Source: dpkg
  Section: admin
  Priority: required
- Maintainer: Dpkg Developers &lt;debian-dpkg [at] lists.debian.org&gt;
- # this field is copied to the binary and source packages
+ Maintainer: Dpkg Developers &lt;debian-dpkg@lists.debian.org&gt;
+ # This field is copied to the binary and source packages.
  XBS-Upstream-Release-Status: stable
- Homepage: <a rel="nofollow" href="https://wiki.debian.org/Teams/Dpkg">https://wiki.debian.org/Teams/Dpkg</a>
- Vcs-Browser: <a rel="nofollow" href="https://git.dpkg.org/cgit/dpkg/dpkg.git">https://git.dpkg.org/cgit/dpkg/dpkg.git</a>
- Vcs-Git: <a rel="nofollow" href="https://git.dpkg.org/git/dpkg/dpkg.git">https://git.dpkg.org/git/dpkg/dpkg.git</a>
- Standards-Version: 3.7.3
- Build-Depends: pkg-config, debhelper (&gt;= 4.1.81),
- libselinux1-dev (&gt;= 1.28-4) [!linux-any]
+ Homepage: https://wiki.debian.org/Teams/Dpkg
+ Vcs-Browser: https://git.dpkg.org/cgit/dpkg/dpkg.git
+ Vcs-Git: https://git.dpkg.org/git/dpkg/dpkg.git
+ Standards-Version: 4.7.3
+ Build-Depends:
+  dpkg-build-api (= 1),
+  debhelper-compat (= 13),
+  debhelper (&gt;= 13.10~),
+  pkgconf,
+  libselinux1-dev (&gt;= 1.28-4) [!linux-any],
  Package: dpkg-dev
  Section: utils
  Priority: optional
  Architecture: all
- # this is a custom field in the binary package
- XB-Mentoring-Contact: Raphael Hertzog &lt;hertzog [at] debian.org&gt;
- Depends: dpkg (&gt;= 1.14.6), perl5, perl-modules, cpio (&gt;= 2.4.2-2),
- bzip2, lzma, patch (&gt;= 2.2-1), make, binutils, libtimedate-perl
- Recommends: gcc | c-compiler, build-essential
- Suggests: gnupg, debian-keyring
- Conflicts: dpkg-cross (&lt;&lt; 2.0.0), devscripts (&lt;&lt; 2.10.26)
- Replaces: manpages-pl (&lt;= 20051117-1)
+ # This is a custom field in the binary package.
+ XB-Mentoring-Contact: Raphael Hertzog &lt;hertzog@debian.org&gt;
+ Depends:
+  libdpkg-perl (= ${source:Version}),
+  dpkg (&gt;= 1.14.6),
+  binutils,
+  bzip2,
+  xz-utils,
+ # This is a comment in the middle of a field value.
+  make,
+  patch (&gt;= 2.2-1),
+  perl-modules,
+  perl5,
+ Recommends:
+  build-essential,
+  gcc | c-compiler,
+ Suggests:
+  debian-keyring,
+ Conflicts:
+  devscripts (&lt;&lt; 2.10.26),
+ Replaces:
+  manpages-pl (&lt;= 20051117-1),
+ Provides:
+  dpkg-build-api (= 0),
+  dpkg-build-api (= 1),
  Description: Debian package development tools
- This package provides the development tools (including dpkg-source)
- required to unpack, build and upload Debian source packages.
- .
- Most Debian source packages will require additional tools to build;
- for example, most packages need make and the C compiler gcc.</pre>
-<h2>See Also</h2>
-<p><code><a href="/docs/linux/man/5-deb822/">deb822</a></code>(5), <code><a href="/docs/linux/man/5-deb-control/">deb-control</a></code>(5), <code><a href="/docs/linux/man/7-deb-version/">deb-version</a></code>(7), <code><a href="/docs/linux/man/1-dpkg-source/">dpkg-source</a></code>(1) </p>
+  This package provides the development tools (including dpkg-source)
+  required to unpack, build and upload Debian source packages.
+  .
+  Most Debian source packages will require additional tools to build;
+  for example, most packages need make and the C compiler gcc.
+</pre> <h2>SEE ALSO</h2>
+<p><i>/usr/share/doc/dpkg/spec/rootless-builds.txt</i>, <b><a href="/docs/linux/man/5-deb822/">deb822</a></b>(5), <b><a href="/docs/linux/man/5-deb-control/">deb-control</a></b>(5), <b><a href="/docs/linux/man/7-deb-version/">deb-version</a></b>(7), <b><a href="/docs/linux/man/1-dpkg-source/">dpkg-source</a></b>(1)</p>
