@@ -8,148 +8,177 @@ url: "/docs/linux/man/3-memcached_behavior_set/"
 description: "memcached_behavior_set – libmemcached Documentation"
 ---
 
-<p> memcached_behavior_set &#8211; libmemcached Documentation </p>
-<p> Manipulate the behavior of a memcached_st structure.</p>
-<h2>SYNOPSIS</h2>
-<p> #include &lt;libmemcached/memcached.h&gt;</p>
-<dl>
-<dt><code>memcached_behavior_t</code></dt>
-<dt><code>uint64_t memcached_behavior_get(memcached_st</code><i>&nbsp;*ptr</i>, <i>memcached_behavior_t</i><i>&nbsp;flag</i>)</dt>
-<dt><code>memcached_return_t memcached_behavior_set(memcached_st</code><i>&nbsp;*ptr</i>, <i>memcached_behavior_t</i><i>&nbsp;flag</i>, uint64_t<i>&nbsp;data</i>)</dt>
-<dd>
-<p> Compile and link with -lmemcached</dd></dl>
-<h2>DESCRIPTION</h2>
-<p> <i><a href="/docs/linux/man/3-libmemcached/">libmemcached</a>(3)</i> behavior can be modified by using <i>memcached_behavior_set()</i>. Default behavior is the library strives to be quick and accurate. Some behavior, while being faster, can also result in not entirely accurate behavior (for instance, <code>memcached_set()</code> will always respond with <code>MEMCACHED_SUCCESS</code>). </p>
-<p> <i>memcached_behavior_get()</i> takes a behavior flag and returns whether or not that behavior is currently enabled in the client. </p>
-<p> <i>memcached_behavior_set()</i> changes the value of a particular option of the client. It takes both a flag (listed below) and a value. For simple on or off options you just need to pass in a value of 1. Calls to <i>memcached_behavior_set()</i> will flush and reset all connections.</p>
-<dl>
-<dt><code>MEMCACHED_BEHAVIOR_USE_UDP</code></dt>
-<dd>
-<p> Causes <i><a href="/docs/linux/man/3-libmemcached/">libmemcached</a>(3)</i> to use the UDP transport when communicating with a memcached server. Not all I/O operations are testsed when this behavior is enababled. The following operations will return <code>MEMCACHED_NOT_SUPPORTED</code> when executed with the <i>MEMCACHED_BEHAVIOR_USE_UDP</i> enabled: <code>memcached_version()</code>, <code>memcached_stat()</code>, <code>memcached_get()</code>, <code>memcached_get_by_key()</code>, <code>memcached_mget()</code>, <code>memcached_mget_by_key()</code>, <code>memcached_fetch()</code>, <code>memcached_fetch_result()</code>, <code>memcached_fetch_execute()</code>. </p>
-<p> All other operations are testsed but are executed in a &#8216;fire-and-forget&#8217; mode, in which once the client has executed the operation, no attempt will be made to ensure the operation has been received and acted on by the server. </p>
-<p> <i><a href="/docs/linux/man/3-libmemcached/">libmemcached</a>(3)</i> does not allow TCP and UDP servers to be shared within the same libmemached(3) client &#8216;instance&#8217;. An attempt to add a TCP server when this behavior is enabled will result in a <code>MEMCACHED_INVALID_HOST_PROTOCOL</code>, as will attempting to add a UDP server when this behavior has not been enabled.</p>
-</dd><dt><code>MEMCACHED_BEHAVIOR_NO_BLOCK</code></dt>
-<dd>
-<p> Causes <i><a href="/docs/linux/man/3-libmemcached/">libmemcached</a>(3)</i> to use asychronous IO. This is the fastest transport available for storage functions.</p>
-</dd><dt><code>MEMCACHED_BEHAVIOR_SND_TIMEOUT</code></dt>
-<dd>
-<p> This sets the microsecond behavior of the socket against the SO_SNDTIMEO flag. In cases where you cannot use non-blocking IO this will allow you to still have timeouts on the sending of data.</p>
-</dd><dt><code>MEMCACHED_BEHAVIOR_RCV_TIMEOUT</code></dt>
-<dd>
-<p> This sets the microsecond behavior of the socket against the SO_RCVTIMEO flag. </p>
-<p> In cases where you cannot use non-blocking IO this will allow you to still have timeouts on the reading of data.</p>
-</dd><dt><code>MEMCACHED_BEHAVIOR_TCP_NODELAY</code></dt>
-<dd>
-<p> Turns on the no-delay feature for connecting sockets (may be faster in some environments).</p>
-</dd><dt><code>MEMCACHED_BEHAVIOR_HASH</code></dt>
-<dd>
-<p> Makes the default hashing algorithm for keys use MD5. The value can be set to either <code>MEMCACHED_HASH_DEFAULT</code>, <code>MEMCACHED_HASH_MD5</code>, <code>MEMCACHED_HASH_CRC</code>, <code>MEMCACHED_HASH_FNV1_64</code>, <code>MEMCACHED_HASH_FNV1A_64</code>, <code>MEMCACHED_HASH_FNV1_32</code>, <code>MEMCACHED_HASH_FNV1A_32</code>, <code>MEMCACHED_HASH_JENKINS</code>, <code>MEMCACHED_HASH_HSIEH</code>, and <code>MEMCACHED_HASH_MURMUR</code>. </p>
-<p> Each hash has it&#8217;s advantages and it&#8217;s weaknesses. If you don&#8217;t know or don&#8217;t care, just go with the default. </p>
-<p> Support for <code>MEMCACHED_HASH_HSIEH</code> is a compile time option that is disabled by default. To enable tests for this hashing algorithm, configure and build libmemcached with the --enable-hash_hsieh.</p>
-</dd><dt><code>MEMCACHED_BEHAVIOR_DISTRIBUTION</code></dt>
-<dd>
-<p> Using this you can enable different means of distributing values to servers. </p>
-<p> The default method is MEMCACHED_DISTRIBUTION_MODULA. You can enable consistent hashing by setting MEMCACHED_DISTRIBUTION_CONSISTENT. Consistent hashing delivers better distribution and allows servers to be added to the cluster with minimal cache losses. Currently MEMCACHED_DISTRIBUTION_CONSISTENT is an alias for the value MEMCACHED_DISTRIBUTION_CONSISTENT_KETAMA.</p>
-</dd><dt><code>MEMCACHED_BEHAVIOR_CACHE_LOOKUPS</code></dt>
-<dd>
-<p> Deprecated since version 0.46(?): DNS lookups are now always cached until an error occurs with the server. </p>
-<p> Memcached can cache named lookups so that DNS lookups are made only once. </p>
-</dd><dt><code>MEMCACHED_BEHAVIOR_SUPPORT_CAS</code></dt>
-<dd>
-<p> Support CAS operations (this is not enabled by default at this point in the server since it imposes a slight performance penalty).</p>
-</dd><dt><code>MEMCACHED_BEHAVIOR_KETAMA</code></dt>
-<dd>
-<p> Sets the default distribution to MEMCACHED_DISTRIBUTION_CONSISTENT_KETAMA and the hash to <code>MEMCACHED_HASH_MD5</code>.</p>
-</dd><dt><code>MEMCACHED_BEHAVIOR_KETAMA_WEIGHTED</code></dt>
-<dd> Sets the default distribution to MEMCACHED_DISTRIBUTION_CONSISTENT_KETAMA with the weighted tests. and the hash to MEMCACHED_HASH_MD5.</dd>
-<dt><code>MEMCACHED_BEHAVIOR_KETAMA_HASH</code></dt>
-<dd>
-<p> Sets the hashing algorithm for host mapping on continuum. The value can be set to either <code>MEMCACHED_HASH_DEFAULT</code>, <code>MEMCACHED_HASH_MD5</code>, <code>MEMCACHED_HASH_CRC</code>, <code>MEMCACHED_HASH_FNV1_64</code>, <code>MEMCACHED_HASH_FNV1A_64</code>, <code>MEMCACHED_HASH_FNV1_32</code>, and <code>MEMCACHED_HASH_FNV1A_32</code>.</p>
-</dd><dt><code>MEMCACHED_BEHAVIOR_KETAMA_COMPAT</code></dt>
-<dd>
-<p> Sets the compatibility mode. The value can be set to either MEMCACHED_KETAMA_COMPAT_LIBMEMCACHED (this is the default) or MEMCACHED_KETAMA_COMPAT_SPY to be compatible with the SPY Memcached client for Java.</p>
-</dd><dt><code>MEMCACHED_BEHAVIOR_POLL_TIMEOUT</code></dt>
-<dd>
-<p> Modify the timeout value that is used by poll. The default value is -1. An signed int must be passed to memcached_behavior_set to change this value (this requires casting). For memcached_behavior_get a signed int value will be cast and returned as the unsigned long long.</p>
-</dd><dt><code>MEMCACHED_BEHAVIOR_USER_DATA</code></dt>
-<dd>
-<p> Deprecated since version &lt;: 0.30</p>
-</dd><dt><code>MEMCACHED_BEHAVIOR_BUFFER_REQUESTS</code></dt>
-<dd>
-<p> Enabling buffered IO causes commands to &quot;buffer&quot; instead of being sent. Any action that gets data causes this buffer to be be sent to the remote connection. Quiting the connection or closing down the connection will also cause the buffered data to be pushed to the remote connection.</p>
-</dd><dt><code>MEMCACHED_BEHAVIOR_VERIFY_KEY</code></dt>
-<dd>
-<p> Enabling this will cause <i><a href="/docs/linux/man/3-libmemcached/">libmemcached</a>(3)</i> to test all keys to verify that they are valid keys.</p>
-</dd><dt><code>MEMCACHED_BEHAVIOR_SORT_HOSTS</code></dt>
-<dd>
-<p> Enabling this will cause hosts that are added to be placed in the host list in sorted order. This will defeat consisten hashing.</p>
-</dd><dt><code>MEMCACHED_BEHAVIOR_CONNECT_TIMEOUT</code></dt>
-<dd>
-<p> In non-blocking mode this changes the value of the timeout during socket connection in milliseconds. Specifying -1 means an infinite time‐out.</p>
-</dd><dt><code>MEMCACHED_BEHAVIOR_BINARY_PROTOCOL</code></dt>
-<dd>
-<p> Enable the use of the binary protocol. Please note that you cannot toggle this flag on an open connection.</p>
-</dd><dt><code>MEMCACHED_BEHAVIOR_SERVER_FAILURE_LIMIT</code></dt>
-<dd>
-<p> Set this value to enable the server be removed after continuous MEMCACHED_BEHAVIOR_SERVER_FAILURE_LIMIT times connection failure.</p>
-</dd><dt><code>MEMCACHED_BEHAVIOR_IO_MSG_WATERMARK</code></dt>
-<dd>
-<p> Set this value to tune the number of messages that may be sent before libmemcached should start to automatically drain the input queue. Setting this value to high, may cause libmemcached to deadlock (trying to send data, but the send will block because the input buffer in the kernel is full).</p>
-</dd><dt><code>MEMCACHED_BEHAVIOR_IO_BYTES_WATERMARK</code></dt>
-<dd>
-<p> Set this value to tune the number of bytes that may be sent before libmemcached should start to automatically drain the input queue (need at least 10 IO requests sent without reading the input buffer). Setting this value to high, may cause libmemcached to deadlock (trying to send data, but the send will block because the input buffer in the kernel is full).</p>
-</dd><dt><code>MEMCACHED_BEHAVIOR_IO_KEY_PREFETCH</code></dt>
-<dd>
-<p> The binary protocol works a bit different than the textual protocol in that a multiget is implemented as a pipe of single get-operations which are sent to the server in a chunk. If you are using large multigets from your application, you may improve the latency of the gets by setting this value so you send out the first chunk of requests when you hit the specified limit. It allows the servers to start processing the requests to send the data back while the rest of the requests are created and sent to the server.</p>
-</dd><dt><code>MEMCACHED_BEHAVIOR_NOREPLY</code></dt>
-<dd>
-<p> Set this value to specify that you really don&#8217;t care about the result from your storage commands (set, add, replace, append, prepend).</p>
-</dd><dt><code>MEMCACHED_BEHAVIOR_NUMBER_OF_REPLICAS</code></dt>
-<dd>
-<p> If you just want &quot;a poor mans HA&quot;, you may specify the numbers of replicas libmemcached should store of each item (on different servers). This replication does not dedicate certain memcached servers to store the replicas in, but instead it will store the replicas together with all of the other objects (on the &#8216;n&#8217; next servers specified in your server list).</p>
-</dd><dt><code>MEMCACHED_BEHAVIOR_RANDOMIZE_REPLICA_READ</code></dt>
-<dd>
-<p> Allows randomizing the replica reads starting point. Normally the read is done from primary server and in case of miss the read is done from primary + 1, then primary + 2 all the way to &#8216;n&#8217; replicas. If this option is set on the starting point of the replica reads is randomized between the servers. This allows distributing read load to multiple servers with the expense of more write traffic.</p>
-</dd><dt><code>MEMCACHED_BEHAVIOR_CORK</code></dt>
-<dd>
-<p> This open has been deprecated with the behavior now built and used appropriately on selected platforms.</p>
-</dd><dt><code>MEMCACHED_BEHAVIOR_KEEPALIVE</code></dt>
-<dd>
-<p> Enable TCP_KEEPALIVE behavior.</p>
-</dd><dt><code>MEMCACHED_BEHAVIOR_KEEPALIVE_IDLE</code></dt>
-<dd>
-<p> Specify time, in seconds, to mark a connection as idle. This is only available as an option Linux.</p>
-</dd><dt><code>MEMCACHED_BEHAVIOR_SOCKET_SEND_SIZE</code></dt>
-<dd>
-<p> Find the current size of SO_SNDBUF. A value of 0 means either an error occured or no hosts were available. It is safe to assume system default if this occurs. If an error occurs you can checked the last cached errno statement to find the specific error.</p>
-</dd><dt><code>MEMCACHED_BEHAVIOR_SOCKET_RECV_SIZE</code></dt>
-<dd>
-<p> Find the current size of SO_RCVBUF. A value of 0 means either an error occured or no hosts were available. It is safe to assume system default if this occurs. If an error occurs you can checked the last cached errno statement to find the specific error.</p>
-</dd><dt><code>MEMCACHED_BEHAVIOR_SERVER_FAILURE_LIMIT</code></dt>
-<dd>
-<p> Deprecated since version 0.48: See <i>MEMCACHED_BEHAVIOR_REMOVE_FAILED_SERVERS</i> </p>
-<p> This number of times a host can have an error before it is disabled. </p>
-</dd><dt><code>MEMCACHED_BEHAVIOR_AUTO_EJECT_HOSTS</code></dt>
-<dd>
-<p> Deprecated since version 0.48: See <i>MEMCACHED_BEHAVIOR_REMOVE_FAILED_SERVERS</i> </p>
-<p> If enabled any hosts which have been flagged as disabled will be removed from the list of servers in the memcached_st structure. This must be used in combination with MEMCACHED_BEHAVIOR_SERVER_FAILURE_LIMIT. </p>
-</dd><dt><code>MEMCACHED_BEHAVIOR_REMOVE_FAILED_SERVERS</code></dt>
-<dd> If enabled any hosts which have been flagged as disabled will be removed from the list of servers in the memcached_st structure.</dd>
-<dt><code>MEMCACHED_BEHAVIOR_RETRY_TIMEOUT</code></dt>
-<dd>
-<p> When enabled a host which is problematic will only be checked for usage based on the amount of time set by this behavior. The value is in seconds.</p>
-</dd><dt><code>MEMCACHED_BEHAVIOR_HASH_WITH_PREFIX_KEY</code></dt>
-<dd>
-<p> When enabled the prefix key will be added to the key when determining server by hash. See <code>MEMCACHED_CALLBACK_NAMESPACE</code> for additional information.</dd></dl>
-<h2>RETURN</h2>
-<p> memcached_behavior_get returns either the current value of the get, or 0 or 1 on simple flag behaviors (1 being enabled). memcached_behavior_set returns failure or success.</p>
-<h2>NOTES</h2>
-<p> memcached_behavior_set in version .17 was changed from taking a pointer to data value, to taking a uin64_t.</p>
-<h2>HOME</h2>
-<p> To find out more information please check: <i><a rel="nofollow" href="http://libmemcached.org/">http://libmemcached.org/</a></i></p>
-<h2>SEE ALSO</h2>
-<p> <i><a href="/docs/linux/man/1-memcached/">memcached</a>(1)</i> <i><a href="/docs/linux/man/3-libmemcached/">libmemcached</a>(3)</i> <i><a href="/docs/linux/man/3-memcached_strerror/">memcached_strerror</a>(3)</i></p>
-<h2>AUTHOR</h2>
-<p> Brian Aker</p>
-<h2>COPYRIGHT</h2>
-<p> 2011-2013, Brian Aker DataDifferential, <a rel="nofollow" href="http://datadifferential.com/">http://datadifferential.com/</a> </p>
+<p>memcached_behavior_set – libmemcached Documentation</p>
+<p>Manipulate the behavior of a memcached_st structure.</p> <h2>SYNOPSIS</h2>
+<dl> 
+<dt><b>#include &lt;libmemcached/memcached.h&gt;</b></dt> 
+<dd>Compile and link with -lmemcached</dd>
+</dl><dl> 
+<dt><b>uint64_t memcached_behavior_get(memcached_st *ptr, memcached_behavior_t flag)</b></dt> 
+
+</dl><dl> 
+<dt><b>Parameters</b></dt> 
+
+</dl><ul> <li><b>ptr</b> -- pointer to initialized <b>memcached_st</b> struct</li> <li><b>flag</b> -- <b>memcached_behavior_t</b> to query</li>
+</ul><dl> 
+<dt><b>Returns</b></dt> 
+<dd>the vaue set for <b>flag</b></dd>
+</dl><dl> 
+<dt><b>memcached_return_t memcached_behavior_set(memcached_st *ptr, memcached_behavior_t flag, uint64_t data)</b></dt> 
+
+</dl><dl> 
+<dt><b>Parameters</b></dt> 
+
+</dl><ul> <li><b>ptr</b> -- pointer to initialized <b>memcached_st</b> struct</li> <li><b>flag</b> -- <b>memcached_behavior_t</b> to set</li> <li><b>data</b> -- the value to set for <b>flag</b></li>
+</ul><dl> 
+<dt><b>Returns</b></dt> 
+<dd><b>memcached_return_t</b> indicating success</dd>
+</dl><p>Changed in version 0.17: The data argument of memcached_behavior_set() was changed from taking a pointer to data value, to taking a uin64_t.</p><dl> 
+<dt><b>typedef enum memcached_behavior_t memcached_behavior_t</b></dt> 
+
+</dl><dl> 
+<dt><b>enum memcached_behavior_t</b></dt> 
+
+</dl><dl> 
+<dt><b>enumerator MEMCACHED_BEHAVIOR_USE_UDP</b></dt> 
+<dd>Causes <b>libmemcached</b> to use the UDP transport when communicating with a memcached server. Not all I/O operations are tested when this behavior is enabled. <p>The following operations will return <b>MEMCACHED_NOT_SUPPORTED</b> when executed with <b>MEMCACHED_BEHAVIOR_USE_UDP</b> enabled:</p> </dd>
+</dl><ul> <li><b>memcached_version()</b>,</li> <li><b>memcached_stat()</b>,</li> <li><b>memcached_get()</b>,</li> <li><b>memcached_get_by_key()</b>,</li> <li><b>memcached_mget()</b>,</li> <li><b>memcached_mget_by_key()</b>,</li> <li><b>memcached_fetch()</b>,</li> <li><b>memcached_fetch_result()</b>,</li> <li><b>memcached_fetch_execute()</b>.</li>
+</ul><p>All other operations are tested but are executed in a 'fire-and-forget' mode, in which once the client has executed the operation, no attempt will be made to ensure the operation has been received and acted on by the server.</p><p>libmemcached does not allow TCP and UDP servers to be shared within the same libmemcached client 'instance'. An attempt to add a TCP server when this behavior is enabled will result in a MEMCACHED_INVALID_HOST_PROTOCOL, as will attempting to add a UDP server when this behavior has not been enabled.</p><dl> 
+<dt><b>enumerator MEMCACHED_BEHAVIOR_NO_BLOCK</b></dt> 
+<dd>This enables <b>SO_LINGER</b> only, so the <b><a href="/docs/linux/man/2-close/">close</a>(2)</b> call on the socket returns immediately. I/O is always handled asynchronously in recent versions of <b>libmemcached</b>.</dd>
+</dl><dl> 
+<dt><b>enumerator MEMCACHED_BEHAVIOR_SND_TIMEOUT</b></dt> 
+<dd>This sets the microsecond behavior of the socket against the SO_SNDTIMEO flag.</dd>
+</dl><dl> 
+<dt><b>enumerator MEMCACHED_BEHAVIOR_RCV_TIMEOUT</b></dt> 
+<dd>This sets the microsecond behavior of the socket against the SO_RCVTIMEO flag.</dd>
+</dl><dl> 
+<dt><b>enumerator MEMCACHED_BEHAVIOR_TCP_NODELAY</b></dt> 
+<dd>Disables Nagle's algorithm. See RFC 896 &lt;https://tools.ietf.org/html/rfc896&gt;.</dd>
+</dl><dl> 
+<dt><b>enumerator MEMCACHED_BEHAVIOR_HASH</b></dt> 
+<dd>Set the <b>hash algorithm</b> used for keys. <p>Each hash has its advantages and its weaknesses. If you don't know or don't care, just go with the default.</p> </dd>
+</dl><dl> 
+<dt><b>enumerator MEMCACHED_BEHAVIOR_DISTRIBUTION</b></dt> 
+<dd>Setting a <b>memcached_server_distribution_t</b> you can enable different means of distributing values to servers. <p>The default method is <b>MEMCACHED_DISTRIBUTION_MODULA</b> (hash of the key modulo number of servers).</p> <p>You can enable consistent hashing by setting <b>MEMCACHED_DISTRIBUTION_CONSISTENT</b>. Consistent hashing delivers better distribution and allows servers to be added to the cluster with minimal cache losses.</p> <p>Currently <b>MEMCACHED_DISTRIBUTION_CONSISTENT</b> is an alias for the value <b>MEMCACHED_DISTRIBUTION_CONSISTENT_KETAMA</b>.</p> </dd>
+</dl><dl> 
+<dt><b>enumerator MEMCACHED_BEHAVIOR_CACHE_LOOKUPS</b></dt> 
+
+</dl><p>Deprecated since version 0.46(?): DNS lookups are now always cached until an error occurs with the server.</p><p>Memcached can cache named lookups so that DNS lookups are made only once.</p><dl> 
+<dt><b>enumerator MEMCACHED_BEHAVIOR_SUPPORT_CAS</b></dt> 
+<dd>Support CAS operations (this is not enabled by default at this point in the server since it imposes a slight performance penalty).</dd>
+</dl><dl> 
+<dt><b>enumerator MEMCACHED_BEHAVIOR_KETAMA</b></dt> 
+<dd>Sets the default distribution to <b>MEMCACHED_DISTRIBUTION_CONSISTENT_KETAMA</b> and the hash to <b>MEMCACHED_HASH_MD5</b>.</dd>
+</dl><dl> 
+<dt><b>enumerator MEMCACHED_BEHAVIOR_KETAMA_WEIGHTED</b></dt> 
+<dd>Sets the default distribution to <b>MEMCACHED_DISTRIBUTION_CONSISTENT_KETAMA</b> with the weighted tests. Makes the default hashing algorithm for keys use <b>MEMCACHED_HASH_MD5</b>.</dd>
+</dl><dl> 
+<dt><b>enumerator MEMCACHED_BEHAVIOR_KETAMA_HASH</b></dt> 
+<dd>Sets the <b>hashing algorithm</b> for host mapping on continuum.</dd>
+</dl><dl> 
+<dt><b>enumerator MEMCACHED_BEHAVIOR_KETAMA_COMPAT</b></dt> 
+<dd>Sets the compatibility mode. The value can be set to either <b>MEMCACHED_KETAMA_COMPAT_LIBMEMCACHED</b> (this is the default) or <b>MEMCACHED_KETAMA_COMPAT_SPY</b> to be compatible with the SPY Memcached client for Java.</dd>
+</dl><dl> 
+<dt><b>enumerator MEMCACHED_BEHAVIOR_POLL_TIMEOUT</b></dt> 
+<dd>Modify the timeout in milliseconds value that is used by poll. The default value is -1. An signed int must be passed to <b>memcached_behavior_set()</b> to change this value (this requires casting). For <b>memcached_behavior_get()</b> a 'signed int' value will be cast and returned as 'unsigned long long'.</dd>
+</dl><dl> 
+<dt><b>enumerator MEMCACHED_BEHAVIOR_USER_DATA</b></dt> 
+<dd>Deprecated since version &lt;: 0.30  </dd>
+</dl><dl> 
+<dt><b>enumerator MEMCACHED_BEHAVIOR_BUFFER_REQUESTS</b></dt> 
+<dd>Enabling buffered IO causes commands to &quot;buffer&quot; instead of being sent. Any action that gets data causes this buffer to be be sent to the remote connection. Quiting the connection or closing down the connection will also cause the buffered data to be pushed to the remote connection.</dd>
+</dl><dl> 
+<dt><b>enumerator MEMCACHED_BEHAVIOR_VERIFY_KEY</b></dt> 
+<dd>Enabling this will cause <b>libmemcached</b> to test all keys to verify that they are valid keys.</dd>
+</dl><dl> 
+<dt><b>enumerator MEMCACHED_BEHAVIOR_SORT_HOSTS</b></dt> 
+<dd>Enabling this will cause hosts that are added to be placed in the host list in sorted order. This will defeat consistent hashing.</dd>
+</dl><dl> 
+<dt><b>enumerator MEMCACHED_BEHAVIOR_CONNECT_TIMEOUT</b></dt> 
+<dd>Set the timeout during socket connection in milliseconds. Specifying -1 means an infinite time‐out.</dd>
+</dl><dl> 
+<dt><b>enumerator MEMCACHED_BEHAVIOR_BINARY_PROTOCOL</b></dt> 
+<dd>Enable the use of the binary protocol. Please note that you cannot toggle this flag on an open connection.</dd>
+</dl><dl> 
+<dt><b>enumerator MEMCACHED_BEHAVIOR_IO_MSG_WATERMARK</b></dt> 
+<dd>Set this value to tune the number of messages that may be sent before <b>libmemcached</b> should start to automatically drain the input queue. <p>Setting this value to high, may cause <b>libmemcached</b> to deadlock (trying to send data, but the send will block because the input buffer in the kernel is full).</p> </dd>
+</dl><dl> 
+<dt><b>enumerator MEMCACHED_BEHAVIOR_IO_BYTES_WATERMARK</b></dt> 
+<dd>Set this value to tune the number of bytes that may be sent before <b>libmemcached</b> should start to automatically drain the input queue (need at least 10 IO requests sent without reading the input buffer). <p>Setting this value to high, may cause libmemcached to deadlock (trying to send data, but the send will block because the input buffer in the kernel is full).</p> </dd>
+</dl><dl> 
+<dt><b>enumerator MEMCACHED_BEHAVIOR_IO_KEY_PREFETCH</b></dt> 
+<dd>The binary protocol works a bit different than the textual protocol in that a multiget is implemented as a pipe of single get-operations which are sent to the server in a chunk. <p>If you are using large multigets from your application, you may improve the latency of the gets by setting this value so you send out the first chunk of requests when you hit the specified limit. It allows the servers to start processing the requests to send the data back while the rest of the requests are created and sent to the server.</p> </dd>
+</dl><dl> 
+<dt><b>enumerator MEMCACHED_BEHAVIOR_NOREPLY</b></dt> 
+<dd>Set this value to specify that you really don't care about the result from your storage commands (set, add, replace, append, prepend).</dd>
+</dl><dl> 
+<dt><b>enumerator MEMCACHED_BEHAVIOR_NUMBER_OF_REPLICAS</b></dt> 
+<dd>Specify the number of replicas <b>libmemcached</b> should store of each item (on different servers). <p>This replication does not dedicate certain memcached servers to store the replicas in, but instead it will store the replicas together with all of the other objects (on the 'n' next servers specified in your server list).</p> <p>Requires the binary protocol and only supports (M)GET/SET/DELETE.</p> <p><b>NOTE</b>: <b>libmemcached</b> does not guarantee nor enforce any consistency.</p> </dd>
+</dl><dl> 
+<dt><b>enumerator MEMCACHED_BEHAVIOR_RANDOMIZE_REPLICA_READ</b></dt> 
+<dd>Allows randomizing the replica reads starting point. Normally the read is done from primary server and in case of failure the read is done from primary + 1, then primary + 2 all the way to 'n' replicas. <p>This allows distributing read load to multiple servers with the expense of more write traffic.</p> <p><b>NOTE</b>: Only errors to communicate with a server are considered failures, so <b>MEMCACHED_NOTFOUND</b> does <i>not</i> account for failure.</p> </dd>
+</dl><dl> 
+<dt><b>enumerator MEMCACHED_BEHAVIOR_CORK</b></dt> 
+<dd>Deprecated since version ?: This option has been deprecated with the behavior now built in and used appropriately on selected platforms.  </dd>
+</dl><dl> 
+<dt><b>enumerator MEMCACHED_BEHAVIOR_KEEPALIVE</b></dt> 
+<dd>Enable TCP_KEEPALIVE behavior.</dd>
+</dl><dl> 
+<dt><b>enumerator MEMCACHED_BEHAVIOR_KEEPALIVE_IDLE</b></dt> 
+<dd>Specify time, in seconds, to mark a connection as idle. This is only available as an option on Linux.</dd>
+</dl><dl> 
+<dt><b>enumerator MEMCACHED_BEHAVIOR_SOCKET_SEND_SIZE</b></dt> 
+<dd>Find the current size of SO_SNDBUF. A value of 0 means either an error occurred or no hosts were available. It is safe to assume system default if this occurs. <p>If an error occurs you can check the last cached errno to find the specific error.</p> </dd>
+</dl><dl> 
+<dt><b>enumerator MEMCACHED_BEHAVIOR_SOCKET_RECV_SIZE</b></dt> 
+<dd>Find the current size of SO_RCVBUF. A value of 0 means either an error occurred or no hosts were available. It is safe to assume system default if this occurs. <p>If an error occurs you can check the last cached errno to find the specific error.</p> </dd>
+</dl><dl> 
+<dt><b>enumerator MEMCACHED_BEHAVIOR_SERVER_FAILURE_LIMIT</b></dt> 
+<dd>Deprecated since version 0.48: See <b>MEMCACHED_BEHAVIOR_REMOVE_FAILED_SERVERS</b>  <p>Set this value to enable the server be removed after continuous <b>MEMCACHED_BEHAVIOR_SERVER_FAILURE_LIMIT</b> times connection failure.</p> </dd>
+</dl><dl> 
+<dt><b>enumerator MEMCACHED_BEHAVIOR_AUTO_EJECT_HOSTS</b></dt> 
+<dd>Deprecated since version 0.48: See <b>MEMCACHED_BEHAVIOR_REMOVE_FAILED_SERVERS</b>  <p>If enabled any hosts which have been flagged as disabled will be removed from the list of servers in the <b>memcached_st</b> structure. This must be used in combination with <b>MEMCACHED_BEHAVIOR_SERVER_FAILURE_LIMIT</b>.</p> </dd>
+</dl><dl> 
+<dt><b>enumerator MEMCACHED_BEHAVIOR_REMOVE_FAILED_SERVERS</b></dt> 
+<dd>If enabled any hosts which have been flagged as disabled will be removed from the list of servers in the <b>memcached_st</b> structure.</dd>
+</dl><dl> 
+<dt><b>enumerator MEMCACHED_BEHAVIOR_RETRY_TIMEOUT</b></dt> 
+<dd>When enabled a host which is problematic will only be checked for usage based on the amount of time set by this behavior. The value is in seconds.</dd>
+</dl><dl> 
+<dt><b>enumerator MEMCACHED_BEHAVIOR_HASH_WITH_PREFIX_KEY</b></dt> 
+<dd>When enabled the prefix key will be added to the key when determining server by hash. See <b>MEMCACHED_CALLBACK_NAMESPACE</b> for additional information.</dd>
+</dl><dl> 
+<dt><b>typedef enum memcached_server_distribution_t memcached_server_distribution_t</b></dt> 
+
+</dl><dl> 
+<dt><b>enum memcached_server_distribution_t</b></dt> 
+
+</dl><dl> 
+<dt><b>enumerator MEMCACHED_DISTRIBUTION_MODULA</b></dt> 
+<dd>Distribute keys by hash modulo number of servers.</dd>
+</dl><dl> 
+<dt><b>enumerator MEMCACHED_DISTRIBUTION_CONSISTENT</b></dt> 
+<dd>Alias for <b>MEMCACHED_DISTRIBUTION_CONSISTENT_KETAMA</b>.</dd>
+</dl><dl> 
+<dt><b>enumerator MEMCACHED_DISTRIBUTION_CONSISTENT_KETAMA</b></dt> 
+<dd>Unweighted consistent key distribution.</dd>
+</dl><dl> 
+<dt><b>enumerator MEMCACHED_DISTRIBUTION_RANDOM</b></dt> 
+<dd>Distribute keys by <b><a href="/docs/linux/man/3-rand/">rand</a>(3)</b> modulo number of servers.</dd>
+</dl><dl> 
+<dt><b>enumerator MEMCACHED_DISTRIBUTION_CONSISTENT_KETAMA_SPY</b></dt> 
+<dd>Unweighted consistent key distribution compatible with the SPY client.</dd>
+</dl><dl> 
+<dt><b>enumerator MEMCACHED_DISTRIBUTION_CONSISTENT_WEIGHTED</b></dt> 
+<dd>Weighted consistent key distribution.</dd>
+</dl><dl> 
+<dt><b>enumerator MEMCACHED_DISTRIBUTION_VIRTUAL_BUCKET</b></dt> 
+<dd>Consistent key distribution by virtual buckets.</dd>
+</dl><h2>DESCRIPTION</h2>
+<p><b>libmemcached</b> behavior can be modified by using <b>memcached_behavior_set()</b>. Default behavior is the library strives to be quick and accurate. Some behavior, while being faster, can also result in not entirely accurate behavior (for instance, <b>memcached_set()</b> will always respond with <b>MEMCACHED_SUCCESS</b>).</p>
+<p><b>memcached_behavior_get()</b> takes a behavior <b>flag</b> and returns whether or not that behavior is currently enabled in the client.</p>
+<p><b>memcached_behavior_set()</b> changes the value of a particular option of the client. It takes both a <b>flag</b> and a <b>value</b>. For simple on or off options you just need to pass in a value of 1. Calls to <b>memcached_behavior_set()</b> will flush and reset all connections.</p> <h2>RETURN VALUE</h2>
+<p><b>memcached_behavior_get()</b> returns either the current value of the key, or 0 or 1 on simple flag behaviors (1 being enabled). <b>memcached_behavior_set()</b> returns failure or success.</p> <h2>NOTES</h2>
+<p>The <b>data</b> argument of <b>memcached_behavior_set()</b> was changed in version 0.17 from taking a pointer to data value, to taking a uin64_t.</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-memcached/">memcached</a>(1)</b> <b><a href="/docs/linux/man/3-setsockopt/">setsockopt</a>(3)</b> <b><a href="/docs/linux/man/3-libmemcached/">libmemcached</a>(3)</b> <b><a href="/docs/linux/man/3-memcached_strerror/">memcached_strerror</a>(3)</b></p>

@@ -5,28 +5,29 @@ name: "memcached_cas"
 section: "3"
 letter: "m"
 url: "/docs/linux/man/3-memcached_cas/"
-description: "memcached_cas – Working with data on the server in an atomic fashion"
+description: "memcached_cas – Atomic Compare and Swap"
 ---
 
-<p> memcached_cas &#8211; Working with data on the server in an atomic fashion</p>
-<h2>SYNOPSIS</h2>
-<p> #include &lt;libmemcached/memcached.h&gt;</p>
-<dl>
-<dt><code>memcached_return_t memcached_cas(memcached_st</code><i>&nbsp;*ptr</i>, const char<i>&nbsp;*key</i>, size_t<i>&nbsp;key_length</i>, const char<i>&nbsp;*value</i>, size_t<i>&nbsp;value_length</i>, time_t<i>&nbsp;expiration</i>, uint32_t<i>&nbsp;flags</i>, uint64_t<i>&nbsp;cas</i>)</dt>
-<dt><code>memcached_return_t memcached_cas_by_key(memcached_st</code><i>&nbsp;*ptr</i>, const char<i>&nbsp;*group_key</i>, size_t<i>&nbsp;group_key_length</i>, const char<i>&nbsp;*key</i>, size_t<i>&nbsp;key_length</i>, const char<i>&nbsp;*value</i>, size_t<i>&nbsp;value_length</i>, time_t<i>&nbsp;expiration</i>, uint32_t<i>&nbsp;flags</i>, uint64_t<i>&nbsp;cas</i>)</dt>
-<dd>
-<p> Compile and link with -lmemcached</dd></dl>
-<h2>DESCRIPTION</h2>
-<p> <i>memcached_cas()</i> overwrites data in the server as long as the &quot;cas&quot; value is still the same in the server. You can get the cas value of a result by calling <code>memcached_result_cas()</code> on a memcached_result_st(3) structure. At the point that this note was written cas is still buggy in memached. Turning on tests for it in <a href="/docs/linux/man/3-libmemcached/">libmemcached</a>(3) is optional. Please see <code>memcached_set()</code> for information on how to do this. </p>
-<p> <i>memcached_cas_by_key()</i> method behaves in a similar method as the non key methods. The difference is that it uses the group_key parameter to map objects to particular servers. </p>
-<p> <i>memcached_cas()</i> is testsed with the <code>MEMCACHED_BEHAVIOR_USE_UDP</code> behavior enabled. However, when using these operations with this behavior on, there are limits to the size of the payload being sent to the server. The reason for these limits is that the Memcached Server does not allow multi-datagram requests and the current server implementation sets a datagram size to 1400 bytes. Due to protocol overhead, the actual limit of the user supplied data is less than 1400 bytes and depends on the protocol in use as, well as the operation being executed. When running with the binary protocol, <code>MEMCACHED_BEHAVIOR_BINARY_PROTOCOL</code>, the size of the key,value, flags and expiry combined may not exceed 1368 bytes. When running with the ASCII protocol, the exact limit fluctuates depending on which function is being executed and whether the function is a cas operation or not. For non-cas ASCII set operations, there are at least 1335 bytes available to split among the key, key_prefix, and value; for cas ASCII operations there are at least 1318 bytes available to split among the key, key_prefix and value. If the total size of the command, including overhead, exceeds 1400 bytes, a <code>MEMCACHED_WRITE_FAILURE</code> will be returned.</p>
-<h2>RETURN</h2>
-<p> All methods return a value of type <code>memcached_return_t</code>. On success the value will be <code>MEMCACHED_SUCCESS</code>. Use <code>memcached_strerror()</code> to translate this value to a printable string.</p>
-<h2>HOME</h2>
-<p> To find out more information please check: <i><a rel="nofollow" href="http://libmemcached.org/">http://libmemcached.org/</a></i></p>
-<h2>SEE ALSO</h2>
-<p> <i><a href="/docs/linux/man/1-memcached/">memcached</a>(1)</i> <i>libmemached(3)</i> <i><a href="/docs/linux/man/3-memcached_strerror/">memcached_strerror</a>(3)</i> <i><a href="/docs/linux/man/3-memcached_set/">memcached_set</a>(3)</i> <i><a href="/docs/linux/man/3-memcached_append/">memcached_append</a>(3)</i> <i><a href="/docs/linux/man/3-memcached_add/">memcached_add</a>(3)</i> <i><a href="/docs/linux/man/3-memcached_prepend/">memcached_prepend</a>(3)</i> <i><a href="/docs/linux/man/3-memcached_replace/">memcached_replace</a>(3)</i></p>
-<h2>AUTHOR</h2>
-<p> Brian Aker</p>
-<h2>COPYRIGHT</h2>
-<p> 2011-2013, Brian Aker DataDifferential, <a rel="nofollow" href="http://datadifferential.com/">http://datadifferential.com/</a> </p>
+<p>memcached_cas – Atomic Compare and Swap</p> <h2>SYNOPSIS</h2>
+<dl> 
+<dt><b>#include &lt;libmemcached/memcached.h&gt;</b></dt> 
+<dd>Compile and link with -lmemcached</dd>
+</dl><dl> 
+<dt><b>memcached_return_t memcached_cas(memcached_st *ptr, const char *key, size_t key_length, const char *value, size_t value_length, time_t expiration, uint32_t flags, uint64_t cas)</b></dt> 
+
+</dl><dl> 
+<dt><b>memcached_return_t memcached_cas_by_key(memcached_st *ptr, const char *group_key, size_t group_key_length, const char *key, size_t key_length, const char *value, size_t value_length, time_t expiration, uint32_t flags, uint64_t cas)</b></dt> 
+
+</dl><dl> 
+<dt><b>Parameters</b></dt> 
+
+</dl><ul> <li><b>ptr</b> -- pointer to an initialized <b>memcached_st</b> struct</li> <li><b>group_key</b> -- key namespace</li> <li><b>group_key_length</b> -- length of the <b>group_key</b> without any trailing zero</li> <li><b>key</b> -- the key to check</li> <li><b>key_length</b> -- the length of the <b>key</b> without any trailing zero</li> <li><b>value</b> -- the value to set</li> <li><b>value_length</b> -- the length of the <b>value</b> without any trailing zero</li> <li><b>expiration</b> -- expiration time as unix timestamp or relative time in seconds</li> <li><b>flags</b> -- 16 bit flags</li> <li><b>cas</b> -- the <b>cas</b> value to compare</li>
+</ul><dl> 
+<dt><b>Returns</b></dt> 
+<dd><b>memcached_return_t</b> indicating success</dd>
+</dl><h2>DESCRIPTION</h2>
+<p><b>memcached_cas()</b> overwrites data in the server as long as the <b>cas</b> value is still the same in the server. You can get the <b>cas</b> value of a result by calling <b>memcached_result_cas()</b> on a <b>memcached_result_st</b> structure.</p>
+<p><b>memcached_cas_by_key()</b> method behaves in a similar way as the non key methods. The difference is that it uses the <b>group_key</b> parameter to map objects to particular servers.</p>
+<p><b>memcached_cas()</b> is tested with the <b>MEMCACHED_BEHAVIOR_USE_UDP</b> behavior enabled. However, when using these operations with this behavior on, there are limits to the size of the payload being sent to the server. The reason for these limits is that the Memcached Server does not allow multi-datagram requests and the current server implementation sets a datagram size to 1400 bytes. Due to protocol overhead, the actual limit of the user supplied data is less than 1400 bytes and depends on the protocol in use as, well as the operation being executed. When running with the binary protocol, <b>MEMCACHED_BEHAVIOR_BINARY_PROTOCOL</b>, the size of the key,value, flags and expiry combined may not exceed 1368 bytes. When running with the ASCII protocol, the exact limit fluctuates depending on which function is being executed and whether the function is a cas operation or not. For non-cas ASCII set operations, there are at least 1335 bytes available to split among the key, key_prefix, and value; for cas ASCII operations there are at least 1318 bytes available to split among the key, key_prefix and value. If the total size of the command, including overhead, exceeds 1400 bytes, a <b>MEMCACHED_WRITE_FAILURE</b> will be returned.</p> <h2>RETURN VALUE</h2>
+<p>All methods return a value of type <b>memcached_return_t</b>. On success the value will be <b>MEMCACHED_SUCCESS</b>. Use <b>memcached_strerror()</b> to translate this value to a printable string.</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-memcached/">memcached</a>(1)</b> <b><a href="/docs/linux/man/3-libmemcached/">libmemcached</a>(3)</b> <b><a href="/docs/linux/man/3-memcached_strerror/">memcached_strerror</a>(3)</b> <b><a href="/docs/linux/man/3-memcached_set/">memcached_set</a>(3)</b> <b><a href="/docs/linux/man/3-memcached_append/">memcached_append</a>(3)</b> <b><a href="/docs/linux/man/3-memcached_add/">memcached_add</a>(3)</b> <b><a href="/docs/linux/man/3-memcached_prepend/">memcached_prepend</a>(3)</b> <b><a href="/docs/linux/man/3-memcached_replace/">memcached_replace</a>(3)</b></p>
