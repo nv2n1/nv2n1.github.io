@@ -4,152 +4,106 @@ name: "mongoc_uri_t"
 section: "3"
 letter: "m"
 url: "/docs/linux/man/3-mongoc_uri_t/"
-description: "mongoc_uri_t – mongoc_uri_t provides an abstraction on top of the MongoDB connection URI format. It provides standardized parsing as well as convenience methods for extracting useful information su..."
+description: "mongoc_uri_t provides an abstraction on top of the MongoDB connection URI format."
 ---
 
-<p>mongoc_uri_t &#8211; mongoc_uri_t provides an abstraction on top of the MongoDB connection URI format. It provides standardized parsing as well as convenience methods for extracting useful information such as replica hosts or authorization information.</p>
-<h2>Synopsis</h2>
-<pre>typedef struct _mongoc_uri_t mongoc_uri_t;</pre>
-<h2>Description</h2>
-<p><code>mongoc_uri_t</code> provides an abstraction on top of the MongoDB connection URI format. It provides standardized parsing as well as convenience methods for extracting useful information such as replica hosts or authorization information. </p>
-<p> See <code>Connection String URI Reference</code> on the MongoDB website for more information. </p>
-<h2>Format</h2>
-<pre>mongodb:// &lt;1&gt;
- [username:password@] &lt;2&gt;
- host1 &lt;3&gt;
- [:port1] &lt;4&gt;
- [,host2[:port2],...[,hostN[:portN]]] &lt;5&gt;
- [/[database] &lt;6&gt;
- [?options]] &lt;7&gt;</pre>
-<dl COMPACT>
-<dt>\[bu]</dt>
-<dd>mongodb is the specifier of the MongoDB protocol.</dd>
-<dt>\[bu]</dt>
-<dd>An optional username and password.</dd>
-<dt>\[bu]</dt>
-<dd>The only required part of the uri. This specifies either a hostname, IP address or UNIX domain socket.</dd>
-<dt>\[bu]</dt>
-<dd>An optional port number. Defaults to :27017.</dd>
-<dt>\[bu]</dt>
-<dd>Extra optional hosts and ports. You would specify multiple hosts, for example, for connections to replica sets.</dd>
-<dt>\[bu]</dt>
-<dd>The name of the database to authenticate if the connection string includes authentication credentials. If /database is not specified and the connection string includes credentials, defaults to the &#8216;admin&#8217; database.</dd>
-<dt>\[bu]</dt>
-<dd>Connection specific options. </dd>
-</dl>
-<h2>Replica Set Example</h2>
-<p>To describe a connection to a replica set named &#8216;test&#8217; with the following mongod hosts: </p>
-<dl COMPACT>
-<dt>\[bu]</dt>
-<dd><code>db1.example.com</code> on port <code>27017</code></dd>
-<dt>\[bu]</dt>
-<dd><code>db2.example.com</code> on port <code>2500</code> </dd>
-<p> You would use the connection string that resembles the following. </p>
-<pre>mongodb://db1.example.com,db2.example.com:2500/?replicaSet=test</pre>
-</dl>
-<h2>Connection Options</h2>
-<dl COMPACT>
-<dt><code>ssl</code></dt>
-<dd>{true|false}, indicating if SSL must be used. (See also <code>mongoc_client_set_ssl_opts</code> and <code>mongoc_client_pool_set_ssl_opts</code> \&amp;.)</dd></dl>
-<dl COMPACT>
-<dt><code>connectTimeoutMS</code></dt>
-<dd>A timeout in milliseconds to attempt a connection before timing out. This setting applies to server discovery and monitoring connections as well as to connections for application operations. The default is 10 seconds.</dd></dl>
-<dl COMPACT>
-<dt><code>socketTimeoutMS</code></dt>
-<dd>The time in milliseconds to attempt to send or receive on a socket before the attempt times out. The default is 5 minutes.</dd></dl>
-<p> <code>NOTE</code></p>
-<dl COMPACT>
-<dd>Setting any of the *TimeoutMS options above to <code>0</code> will be interpreted as &quot;use the default value&quot; </dd>
-</dl>
-<h2>Server Discovery, Monitoring, And Selection Options</h2>
-<p><code>NOTE</code></p>
-<dl COMPACT>
-<dd>Clients in a <code>mongoc_client_pool_t</code> share a topology scanner that runs on a background thread. The thread wakes every <code>heartbeatFrequencyMS</code> (default 10 seconds) to scan all MongoDB servers in parallel. Whenever an application operation requires a server that is not known&#8211;for example, if there is no known primary and your application attempts an insert&#8211;the thread rescans all servers every half-second. In this situation the pooled client waits up to <code>serverSelectionTimeoutMS</code> (default 30 seconds) for the thread to find a server suitable for the operation, then returns an error with domain <code>MONGOC_ERROR_SERVER_SELECTION</code> \&amp;. </dd>
-<p> Technically, the total time an operation may wait while a pooled client scans the topology is controlled both by <code>serverSelectionTimeoutMS</code> and <code>connectTimeoutMS</code> \&amp;. The longest wait occurs if the last scan begins just at the end of the selection timeout, and a slow or down server requires the full connection timeout before the client gives up. </p>
-<p> A non-pooled client is single-threaded. Every <code>heartbeatFrequencyMS</code> , it blocks the next application operation while it does a parallel scan. This scan takes as long as needed to check the slowest server: roughly <code>connectTimeoutMS</code> \&amp;. Therefore the default <code>heartbeatFrequencyMS</code> for single-threaded clients is greater than for pooled clients: 60 seconds. </p>
-<p> By default, single-threaded (non-pooled) clients scan only once when an operation requires a server that is not known. If you attempt an insert and there is no known primary, the client checks all servers once trying to find it, then succeeds or returns an error with domain <code>MONGOC_ERROR_SERVER_SELECTION</code> \&amp;. But if you set <code>serverSelectionTryOnce</code> to &quot;false&quot;, the single-threaded client loops, checking all servers every half-second, until <code>serverSelectionTimeoutMS</code> \&amp;. </p>
-<p> The total time an operation may wait for a single-threaded client to scan the topology is determined by <code>connectTimeoutMS</code> in the try-once case, or <code>serverSelectionTimeoutMS</code> and <code>connectTimeoutMS</code> if <code>serverSelectionTryOnce</code> is set &quot;false&quot;. </p>
-</dl>
-<dl COMPACT>
-<dt><code>heartbeatFrequencyMS</code></dt>
-<dd>The interval between server monitoring checks. Defaults to 10 seconds in pooled (multi-threaded) mode, 60 seconds in non-pooled mode (single-threaded).</dd></dl>
-<dl COMPACT>
-<dt><code>serverSelectionTimeoutMS</code></dt>
-<dd>A timeout in milliseconds to block for server selection before throwing an exception. The default is 30 seconds.</dd></dl>
-<dl COMPACT>
-<dt><code>serverSelectionTryOnce</code></dt>
-<dd>If &quot;true&quot;, the driver scans the topology exactly once after server selection fails, then either selects a server or returns an error. If it is false, then the driver repeatedly searches for a suitable server for up to <code>serverSelectionTimeoutMS</code> milliseconds (pausing a half second between attempts). The default for <code>serverSelectionTryOnce</code> is &quot;false&quot; for pooled clients, otherwise &quot;true&quot;. Pooled clients ignore serverSelectionTryOnce; they signal the thread to rescan the topology every half-second until serverSelectionTimeoutMS expires.</dd></dl>
-<dl COMPACT>
-<dt><code>socketCheckIntervalMS</code></dt>
-<dd>Only applies to single threaded clients. If a socket has not been used within this time, its connection is checked with a quick &quot;isMaster&quot; call before it is used again. Defaults to 5 seconds.</dd></dl>
-<p> <code>NOTE</code></p>
-<dl COMPACT>
-<dd>Setting any of the *TimeoutMS options above to <code>0</code> will be interpreted as &quot;use the default value&quot; </dd>
-</dl>
-<h2>Connection Pool Options</h2>
-<dl COMPACT>
-<dt><code>maxPoolSize</code></dt>
-<dd>The maximum number of connections in the pool. The default value is 100.</dd></dl>
-<dl COMPACT>
-<dt><code>minPoolSize</code></dt>
-<dd>The minimum number of connections in the connection pool. Default value is 0. These are lazily created.</dd></dl>
-<dl COMPACT>
-<dt><code>maxIdleTimeMS</code></dt>
-<dd>Not implemented.</dd></dl>
-<dl COMPACT>
-<dt><code>waitQueueMultiple</code></dt>
-<dd>Not implemented.</dd></dl>
-<dl COMPACT>
-<dt><code>waitQueueTimeoutMS</code></dt>
-<dd>Not implemented.</dd></dl>
-<h2>Write Concern Options</h2>
-<dl COMPACT>
-<dt><code>w</code></dt>
-<dt><code>0</code></dt>
-<dd>The driver will not acknowledge write operations but will pass or handle any network and socket errors that it receives to the client. If you disable write concern but enable the getLastError command's w option, w overrides the w option.</dd></dl>
-<dl COMPACT>
-<dt><code>1</code></dt>
-<dd>Provides basic acknowledgment of write operations. By specifying 1, you require that a standalone mongod instance, or the primary for replica sets, acknowledge all write operations. For drivers released after the default write concern change, this is the default write concern setting.</dd></dl>
-<dl COMPACT>
-<dt><code>majority</code></dt>
-<dd>For replica sets, if you specify the special majority value to w option, write operations will only return successfully after a majority of the configured replica set members have acknowledged the write operation.</dd></dl>
-<dl COMPACT>
-<dt><code>n</code></dt>
-<dd>For replica sets, if you specify a number n greater than 1, operations with this write concern return only after n members of the set have acknowledged the write. If you set n to a number that is greater than the number of available set members or members that hold data, MongoDB will wait, potentially indefinitely, for these members to become available.</dd></dl>
-<dl COMPACT>
-<dt><code>tags</code></dt>
-<dd>For replica sets, you can specify a tag set to require that all members of the set that have these tags configured return confirmation of the write operation.</dd></dl>
-<dl COMPACT>
-<dt><code>wtimeoutMS</code></dt>
-<dd>The time in milliseconds to wait for replication to succeed, as specified in the w option, before timing out. When wtimeoutMS is 0, write operations will never time out.</dd></dl>
-<dl COMPACT>
-<dt><code>journal</code></dt>
-<dd>Controls whether write operations will wait until the mongod acknowledges the write operations and commits the data to the on disk journal.</dd>
-<dt><code>true</code></dt>
-<dd>Enables journal commit acknowledgment write concern. Equivalent to specifying the getLastError command with the j option enabled.</dd></dl>
-<dl COMPACT>
-<dt><code>false</code></dt>
-<dd>Does not require that mongod commit write operations to the journal before acknowledging the write operation. This is the default option for the journal parameter.</dd></dl>
-<h2>Read Concern Options</h2>
-<dl COMPACT>
-<dt><code>readConcernLevel</code></dt>
-<dd>The level of isolation for read operations. If the level is left unspecified, the server default will be used. See the <code>readConcern in the MongoDB Manual</code> for details.</dd></dl>
-<h2>Read Preference Options</h2>
-<dl COMPACT>
-<dt><code>readPreference</code></dt>
-<dd>Specifies the replica set read preference for this connection. This setting overrides any slaveOk value. The read preference values are the following:</dd>
-<dt>\[bu]</dt>
-<dd>primary</dd>
-<dt>\[bu]</dt>
-<dd>primaryPreferred</dd>
-<dt>\[bu]</dt>
-<dd>secondary</dd>
-<dt>\[bu]</dt>
-<dd>secondaryPreferred</dd>
-<dt>\[bu]</dt>
-<dd>nearest</dd></dl>
-<dl COMPACT>
-<dt><code>readPreferenceTags</code></dt>
-<dd>Specifies a tag set as a comma-seperated list of colon-separted key-value pairs.</dd></dl>
-<h2>Colophon</h2>
-<p>This page is part of MongoDB C Driver. Please report any bugs at <a rel="nofollow" href="https://jira.mongodb.org/browse/CDRIVER.">https://jira.mongodb.org/browse/CDRIVER.</a></p>
+<pre><code>typedef struct _mongoc_uri_t mongoc_uri_t;</code></pre><h2>DESCRIPTION</h2>
+<p><b>mongoc_uri_t</b> provides an abstraction on top of the MongoDB connection URI format. It provides standardized parsing as well as convenience methods for extracting useful information such as replica hosts or authorization information.</p>
+<p>See Connection String URI Reference &lt;https://www.mongodb.com/docs/manual/reference/connection-string/&gt; on the MongoDB website for more information.</p> <h2>FORMAT</h2> 
+<pre>mongodb[+srv]://                             &lt;1&gt;
+   [username:password@]                      &lt;2&gt;
+   host1                                     &lt;3&gt;
+   [:port1]                                  &lt;4&gt;
+   [,host2[:port2],...[,hostN[:portN]]]      &lt;5&gt;
+   [/[database]                              &lt;6&gt;
+   [?options]]                               &lt;7&gt;
+</pre>
+<dl> 
+<dt>1.</dt> 
+<dd>&quot;mongodb&quot; is the specifier of the MongoDB protocol. Use &quot;mongodb+srv&quot; with a single service name in place of &quot;host1&quot; to specify the initial list of servers with an SRV record.</dd> 
+<dt>2.</dt> 
+<dd>An optional username and password.</dd> 
+<dt>3.</dt> 
+<dd>The only required part of the uri. This specifies either a hostname, IPv4 address, IPv6 address enclosed in &quot;[&quot; and &quot;]&quot;, or UNIX domain socket.</dd> 
+<dt>4.</dt> 
+<dd>An optional port number. Defaults to :27017.</dd> 
+<dt>5.</dt> 
+<dd>Extra optional hosts and ports. You would specify multiple hosts, for example, for connections to replica sets.</dd> 
+<dt>6.</dt> 
+<dd>The name of the database to authenticate if the connection string includes authentication credentials. If /database is not specified and the connection string includes credentials, defaults to the 'admin' database.</dd> 
+<dt>7.</dt> 
+<dd>Connection specific options.</dd>
+</dl><p><b>Note:</b></p> <p>Option names are case-insensitive. Do not repeat the same option (e.g. &quot;mongodb://localhost/db?opt=value1&amp;OPT=value2&quot;) since this may have unexpected results.</p><p>The MongoDB C Driver exposes constants for each supported connection option. These constants make it easier to discover connection options, but their string values can be used as well.</p>
+<p>For example, the following calls are equal.</p> 
+<pre>uri = mongoc_uri_new (&quot;mongodb://localhost/?&quot; MONGOC_URI_APPNAME &quot;=applicationName&quot;);
+uri = mongoc_uri_new (&quot;mongodb://localhost/?appname=applicationName&quot;);
+uri = mongoc_uri_new (&quot;mongodb://localhost/?appName=applicationName&quot;);
+</pre>
+<h2>REPLICA SET EXAMPLE</h2>
+<p>To describe a connection to a replica set named 'test' with the following mongod hosts:</p> <ul> <li><b>db1.example.com</b> on port <b>27017</b></li> <li><b>db2.example.com</b> on port <b>2500</b></li>
+</ul><p>You would use a connection string that resembles the following.</p> 
+<pre>mongodb://db1.example.com,db2.example.com:2500/?replicaSet=test
+</pre>
+<h2>SRV EXAMPLE</h2>
+<p>If you have configured an SRV record &lt;https://www.ietf.org/rfc/rfc2782.txt&gt; with a name like &quot;_mongodb._tcp.server.example.com&quot; whose records are a list of one or more MongoDB server hostnames, use a connection string like this:</p> 
+<pre>uri = mongoc_uri_new (&quot;mongodb+srv://server.example.com/?replicaSet=rs&amp;appName=applicationName&quot;);
+</pre>
+<p>The driver prefixes the service name with &quot;_mongodb._tcp.&quot;, then performs a DNS SRV query to resolve the service name to one or more hostnames. If this query succeeds, the driver performs a DNS TXT query on the service name (without the &quot;_mongodb._tcp&quot; prefix) for additional URI options configured as TXT records.</p>
+<p>On Unix, the MongoDB C Driver relies on libresolv to look up SRV and TXT records. If libresolv is unavailable, then using a &quot;mongodb+srv&quot; URI will cause an error. If your libresolv lacks <b>res_nsearch</b> then the driver will fall back to <b>res_search</b>, which is not thread-safe.</p>
+<p>Set the environment variable <b>MONGOC_EXPERIMENTAL_SRV_PREFER_TCP</b> to prefer TCP for the initial queries. The environment variable is ignored for <b>res_search</b>. Large DNS responses over UDP may be truncated due to UDP size limitations. DNS resolvers are expected to retry over TCP if the UDP response indicates truncation. Some observed DNS environments do not set the truncation flag (TC), preventing the TCP retry. This environment variable is currently experimental and subject to change.</p> <h2>IPV4 AND IPV6</h2>
+<p>If connecting to a hostname that has both IPv4 and IPv6 DNS records, the behavior follows RFC-6555 &lt;https://www.ietf.org/rfc/rfc6555.txt&gt;. A connection to the IPv6 address is attempted first. If IPv6 fails, then a connection is attempted to the IPv4 address. If the connection attempt to IPv6 does not complete within 250ms, then IPv4 is tried in parallel. Whichever succeeds connection first cancels the other. The successful DNS result is cached for 10 minutes.</p>
+<p>As a consequence, attempts to connect to a mongod only listening on IPv4 may be delayed if there are both A (IPv4) and AAAA (IPv6) DNS records associated with the host.</p>
+<p>To avoid a delay, configure hostnames to match the MongoDB configuration. That is, only create an A record if the mongod is only listening on IPv4.</p> <h2>CONNECTION OPTIONS</h2>
+<table style="border-style: solid;"> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;">Constant</td> <td style="border-right-style: solid;">Key</td> <td style="border-right-style: solid;">Default</td> <td>Description</td> </tr> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;">MONGOC_URI_RETRYREADS</td> <td style="border-right-style: solid;">retryreads</td> <td style="border-right-style: solid;">true</td> <td>If &quot;true&quot; and the server is a MongoDB 3.6+ standalone, replica set, or sharded cluster, the driver safely retries a read that failed due to a network error or replica set failover.</td> </tr> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;">MONGOC_URI_RETRYWRITES</td> <td style="border-right-style: solid;">retrywrites</td> <td style="border-right-style: solid;">true if driver built w/ TLS</td> <td>If &quot;true&quot; and the server is a MongoDB 3.6+ replica set or sharded cluster, the driver safely retries a write that failed due to a network error or replica set failover. Only inserts, updates of single documents, or deletes of single documents are retried.</td> </tr> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;">MONGOC_URI_MAXADAPTIVERETRIES</td> <td style="border-right-style: solid;">maxadaptiveretries</td> <td style="border-right-style: solid;">2</td> <td>The maximum number of times the driver retries an operation that fails with a SystemOverloadedError. Must be a non-negative integer. This option works with MongoDB Atlas Server Version 9.0 and above.</td> </tr> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;">MONGOC_URI_ENABLEOVERLOADRETARGETING</td> <td style="border-right-style: solid;">enableoverloadretargeting</td> <td style="border-right-style: solid;">false</td> <td>If &quot;true&quot;, the driver deprioritizes servers which returned a SystemOverloadedError when selecting a server to retry an operation. This option works with MongoDB Atlas Server Version 9.0 and above.</td> </tr> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;">MONGOC_URI_APPNAME</td> <td style="border-right-style: solid;">appname</td> <td style="border-right-style: solid;">Empty (no appname)</td> <td>The client application name. This value is used by MongoDB when it logs connection information and profile information, such as slow queries.</td> </tr> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;">MONGOC_URI_TLS</td> <td style="border-right-style: solid;">tls</td> <td style="border-right-style: solid;">Empty (not set, same as false)</td> <td>{true|false}, indicating if TLS must be used. (See also mongoc_client_set_ssl_opts() and mongoc_client_pool_set_ssl_opts().)</td> </tr> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;">MONGOC_URI_COMPRESSORS</td> <td style="border-right-style: solid;">compressors</td> <td style="border-right-style: solid;">Empty (no compressors)</td> <td>Comma separated list of compressors, if any, to use to compress the wire protocol messages. Snappy, zlib, and zstd are optional build time dependencies, and enable the &quot;snappy&quot;, &quot;zlib&quot;, and &quot;zstd&quot; values respectively.</td> </tr> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;">MONGOC_URI_CONNECTTIMEOUTMS</td> <td style="border-right-style: solid;">connecttimeoutms</td> <td style="border-right-style: solid;">10,000 ms (10 seconds)</td> <td>This setting applies to new server connections. It is also used as the socket timeout for server discovery and monitoring operations.</td> </tr> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;">MONGOC_URI_SOCKETTIMEOUTMS</td> <td style="border-right-style: solid;">sockettimeoutms</td> <td style="border-right-style: solid;">300,000 ms (5 minutes)</td> <td>The time in milliseconds to attempt to send or receive on a socket before the attempt times out.</td> </tr> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;">MONGOC_URI_REPLICASET</td> <td style="border-right-style: solid;">replicaset</td> <td style="border-right-style: solid;">Empty (no replicaset)</td> <td>The name of the Replica Set that the driver should connect to.</td> </tr> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;">MONGOC_URI_ZLIBCOMPRESSIONLEVEL</td> <td style="border-right-style: solid;">zlibcompressionlevel</td> <td style="border-right-style: solid;">-1</td> <td>When the MONGOC_URI_COMPRESSORS includes &quot;zlib&quot; this options configures the zlib compression level, when the zlib compressor is used to compress client data.</td> </tr> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;">MONGOC_URI_LOADBALANCED</td> <td style="border-right-style: solid;">loadbalanced</td> <td style="border-right-style: solid;">false</td> <td>If true, this indicates the driver is connecting to a MongoDB cluster behind a load balancer.</td> </tr> <tr> <td style="border-right-style: solid;">MONGOC_URI_SRVMAXHOSTS</td> <td style="border-right-style: solid;">srvmaxhosts</td> <td style="border-right-style: solid;">0</td> <td>If zero, the number of hosts in DNS results is unlimited. If greater than zero, the number of hosts in DNS results is limited to being less than or equal to the given value.</td> </tr>
+</table>
+<p><b>Warning:</b></p> <p>Setting any of the *timeoutMS options above to either <b>0</b> or a negative value is discouraged due to unspecified and inconsistent behavior. The &quot;default value&quot; historically specified as a fallback for <b>0</b> or a negative value is NOT related to the default values for the *timeoutMS options documented above. The meaning of a timeout of <b>0</b> or a negative value may vary depending on the operation being executed, even when specified by the same URI option. To specify the documented default value for a *timeoutMS option, use the MONGOC_DEFAULT_* constants defined in <b>mongoc-client.h</b> instead.</p><h2>AUTHENTICATION OPTIONS</h2>
+<table style="border-style: solid;"> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;">Constant</td> <td style="border-right-style: solid;">Key</td> <td>Description</td> </tr> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;">MONGOC_URI_AUTHMECHANISM</td> <td style="border-right-style: solid;">authmechanism</td> <td>Specifies the mechanism to use when authenticating as the provided user. See Authentication &lt;https://www.mongodb.com/docs/languages/c/c-driver/current/libmongoc/authentication/&gt; for supported values.</td> </tr> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;">MONGOC_URI_AUTHMECHANISMPROPERTIES</td> <td style="border-right-style: solid;">authmechanismproperties</td> <td>Additional properties for the specified mechanism using key-value pair format, e.g. <b>key1:value1,key2:value2</b>.</td> </tr> <tr> <td style="border-right-style: solid;">MONGOC_URI_AUTHSOURCE</td> <td style="border-right-style: solid;">authsource</td> <td>The name of the database to which authentication commands are sent or <b>$external</b> depending on the specified mechanism. Overrides the auth database in the URI when applicable.</td> </tr>
+</table> <h3>Mechanism Properties</h3>
+<p>The following properties may be specified as key-value pairs for the <b>MONGOC_URI_AUTHMECHANISMPROPERTIES</b> option.</p>
+<p>Invalid or unsupported properties may be reported as a client error when a corresponding authentication mechanism is also specified.</p> <h3>MONGODB-OIDC</h3>
+<table style="border-style: solid;"> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;">Key</td> <td>Value</td> </tr> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;">ENVIRONMENT</td> <td>The name of a built-in OIDC provider integration. Must be one of [&quot;azure&quot;, &quot;gcp&quot;, &quot;k8s&quot;].</td> </tr> <tr> <td style="border-right-style: solid;">TOKEN_RESOURCE</td> <td>The URI of the target resource. <b>ENVIRONMENT</b> must be one of [&quot;azure&quot;, &quot;gcp&quot;].</td> </tr>
+</table>
+<p><b>Warning:</b></p> <p>A <b>TOKEN_RESOURCE</b> property value MUST NOT contain the comma character &quot;,&quot; when specified as a connection string query option, even when percent-encoded. A value containing a comma character may be set using mongoc_uri_set_mechanism_properties() instead. However, the value MAY contain the colon character &quot;:&quot;, as only the first colon is interpreted as a key-value delimiter.</p><h3>GSSAPI</h3>
+<table style="border-style: solid;"> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;">Key</td> <td>Value</td> </tr> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;">SERVICE_NAME</td> <td>Optional. Defaults to &quot;mongodb&quot;.</td> </tr> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;">CANONICALIZE_HOST_NAME</td> <td>Optional. Must be one of [&quot;false&quot;, &quot;true&quot;]. &quot;false&quot; performs no canonicalization (aka &quot;none&quot;). &quot;true&quot; performs a forward DNS lookup and then a reverse lookup on that value to canonicalize the hostname (aka &quot;forwardAndReverse&quot;).</td> </tr> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;">SERVICE_REALM</td> <td>Optional. May be needed for cross-realm authentication where the user and service exist in different realms.</td> </tr> <tr> <td style="border-right-style: solid;">SERVICE_HOST</td> <td>Optional. May be needed to use a service host that differs from the initial role.</td> </tr>
+</table> <h3>MONGODB-AWS</h3>
+<table style="border-style: solid;"> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;">Key</td> <td>Value</td> </tr> <tr> <td style="border-right-style: solid;">AWS_SESSION_TOKEN</td> <td>Optional. An AWS session token to use for authentication with temporary credentials.</td> </tr>
+</table> <h3>Deprecated Mechanism Property Options</h3>
+<p>The following options have been deprecated and may be removed from future releases of libmongoc.</p>
+<table style="border-style: solid;"> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;">Constant</td> <td style="border-right-style: solid;">Key</td> <td style="border-right-style: solid;">Deprecated For</td> <td>Key</td> </tr> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;">MONGOC_URI_CANONICALIZEHOSTNAME</td> <td style="border-right-style: solid;">canonicalizehostname</td> <td style="border-right-style: solid;">MONGOC_URI_AUTHMECHANISMPROPERTIES (CANONICALIZE_HOST_NAME)</td> <td>authmechanismproperties</td> </tr> <tr> <td style="border-right-style: solid;">MONGOC_URI_GSSAPISERVICENAME</td> <td style="border-right-style: solid;">gssapiservicename</td> <td style="border-right-style: solid;">MONGOC_URI_AUTHMECHANISMPROPERTIES (SERVICE_NAME)</td> <td>authmechanismproperties</td> </tr>
+</table> <h2>TLS OPTIONS</h2>
+<table style="border-style: solid;"> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;">Constant</td> <td style="border-right-style: solid;">Key</td> <td>Description</td> </tr> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;">MONGOC_URI_TLS</td> <td style="border-right-style: solid;">tls</td> <td>{true|false}, indicating if TLS must be used.</td> </tr> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;">MONGOC_URI_TLSCERTIFICATEKEYFILE</td> <td style="border-right-style: solid;">tlscertificatekeyfile</td> <td>Path to PEM formatted Private Key, with its Public Certificate concatenated at the end.</td> </tr> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;">MONGOC_URI_TLSCERTIFICATEKEYFILEPASSWORD</td> <td style="border-right-style: solid;">tlscertificatekeypassword</td> <td>The password, if any, to use to unlock encrypted Private Key.</td> </tr> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;">MONGOC_URI_TLSCAFILE</td> <td style="border-right-style: solid;">tlscafile</td> <td>One, or a bundle of, Certificate Authorities whom should be considered to be trusted.</td> </tr> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;">MONGOC_URI_TLSALLOWINVALIDCERTIFICATES</td> <td style="border-right-style: solid;">tlsallowinvalidcertificates</td> <td>Accept and ignore certificate verification errors (e.g. untrusted issuer, expired, etc.)</td> </tr> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;">MONGOC_URI_TLSALLOWINVALIDHOSTNAMES</td> <td style="border-right-style: solid;">tlsallowinvalidhostnames</td> <td>Ignore hostname verification of the certificate (e.g. Man In The Middle, using valid certificate, but issued for another hostname)</td> </tr> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;">MONGOC_URI_TLSINSECURE</td> <td style="border-right-style: solid;">tlsinsecure</td> <td>{true|false}, indicating if insecure TLS options should be used. Currently this implies MONGOC_URI_TLSALLOWINVALIDCERTIFICATES and MONGOC_URI_TLSALLOWINVALIDHOSTNAMES.</td> </tr> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;">MONGOC_URI_TLSDISABLECERTIFICATEREVOCATIONCHECK</td> <td style="border-right-style: solid;">tlsdisablecertificaterevocationcheck</td> <td>{true|false}, indicates if revocation checking (CRL / OCSP) should be disabled.</td> </tr> <tr> <td style="border-right-style: solid;">MONGOC_URI_TLSDISABLEOCSPENDPOINTCHECK</td> <td style="border-right-style: solid;">tlsdisableocspendpointcheck</td> <td>{true|false}, indicates if OCSP responder endpoints should not be requested when an OCSP response is not stapled.</td> </tr>
+</table>
+<p>See Configuring TLS &lt;https://www.mongodb.com/docs/languages/c/c-driver/current/libmongoc/guides/configuring_tls/&gt; for details about these options and about building libmongoc with TLS support.</p> <h2>DEPRECATED SSL OPTIONS</h2>
+<p>The following options have been deprecated and may be removed from future releases of libmongoc.</p>
+<table style="border-style: solid;"> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;">Constant</td> <td style="border-right-style: solid;">Key</td> <td style="border-right-style: solid;">Deprecated For</td> <td>Key</td> </tr> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;">MONGOC_URI_SSL</td> <td style="border-right-style: solid;">ssl</td> <td style="border-right-style: solid;">MONGOC_URI_TLS</td> <td>tls</td> </tr> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;">MONGOC_URI_SSLCLIENTCERTIFICATEKEYFILE</td> <td style="border-right-style: solid;">sslclientcertificatekeyfile</td> <td style="border-right-style: solid;">MONGOC_URI_TLSCERTIFICATEKEYFILE</td> <td>tlscertificatekeyfile</td> </tr> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;">MONGOC_URI_SSLCLIENTCERTIFICATEKEYPASSWORD</td> <td style="border-right-style: solid;">sslclientcertificatekeypassword</td> <td style="border-right-style: solid;">MONGOC_URI_TLSCERTIFICATEKEYFILEPASSWORD</td> <td>tlscertificatekeypassword</td> </tr> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;">MONGOC_URI_SSLCERTIFICATEAUTHORITYFILE</td> <td style="border-right-style: solid;">sslcertificateauthorityfile</td> <td style="border-right-style: solid;">MONGOC_URI_TLSCAFILE</td> <td>tlscafile</td> </tr> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;">MONGOC_URI_SSLALLOWINVALIDCERTIFICATES</td> <td style="border-right-style: solid;">sslallowinvalidcertificates</td> <td style="border-right-style: solid;">MONGOC_URI_TLSALLOWINVALIDCERTIFICATES</td> <td>tlsallowinvalidcertificates</td> </tr> <tr> <td style="border-right-style: solid;">MONGOC_URI_SSLALLOWINVALIDHOSTNAMES</td> <td style="border-right-style: solid;">sslallowinvalidhostnames</td> <td style="border-right-style: solid;">MONGOC_URI_TLSALLOWINVALIDHOSTNAMES</td> <td>tlsallowinvalidhostnames</td> </tr>
+</table> <h2>SERVER DISCOVERY, MONITORING, AND SELECTION OPTIONS</h2>
+<p>Clients in a mongoc_client_pool_t share a topology scanner that runs on a background thread. The thread wakes every <b>heartbeatFrequencyMS</b> (default 10 seconds) to scan all MongoDB servers in parallel. Whenever an application operation requires a server that is not known--for example, if there is no known primary and your application attempts an insert--the thread rescans all servers every half-second. In this situation the pooled client waits up to <b>serverSelectionTimeoutMS</b> (default 30 seconds) for the thread to find a server suitable for the operation, then returns an error with domain <b>MONGOC_ERROR_SERVER_SELECTION</b>.</p>
+<p>Technically, the total time an operation may wait while a pooled client scans the topology is controlled both by <b>serverSelectionTimeoutMS</b> and <b>connectTimeoutMS</b>. The longest wait occurs if the last scan begins just at the end of the selection timeout, and a slow or down server requires the full connection timeout before the client gives up.</p>
+<p>A non-pooled client is single-threaded. Every <b>heartbeatFrequencyMS</b>, it blocks the next application operation while it does a parallel scan. This scan takes as long as needed to check the slowest server: roughly <b>connectTimeoutMS</b>. Therefore the default <b>heartbeatFrequencyMS</b> for single-threaded clients is greater than for pooled clients: 60 seconds.</p>
+<p>By default, single-threaded (non-pooled) clients scan only once when an operation requires a server that is not known. If you attempt an insert and there is no known primary, the client checks all servers once trying to find it, then succeeds or returns an error with domain <b>MONGOC_ERROR_SERVER_SELECTION</b>. But if you set <b>serverSelectionTryOnce</b> to &quot;false&quot;, the single-threaded client loops, checking all servers every half-second, until <b>serverSelectionTimeoutMS</b>.</p>
+<p>The total time an operation may wait for a single-threaded client to scan the topology is determined by <b>connectTimeoutMS</b> in the try-once case, or <b>serverSelectionTimeoutMS</b> and <b>connectTimeoutMS</b> if <b>serverSelectionTryOnce</b> is set &quot;false&quot;.</p>
+<table style="border-style: solid;"> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;">Constant</td> <td style="border-right-style: solid;">Key</td> <td>Description</td> </tr> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;">MONGOC_URI_HEARTBEATFREQUENCYMS</td> <td style="border-right-style: solid;">heartbeatfrequencyms</td> <td>The interval between server monitoring checks. Defaults to 10,000ms (10 seconds) in pooled (multi-threaded) mode, 60,000ms (60 seconds) in non-pooled mode (single-threaded).</td> </tr> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;">MONGOC_URI_SERVERSELECTIONTIMEOUTMS</td> <td style="border-right-style: solid;">serverselectiontimeoutms</td> <td>A timeout in milliseconds to block for server selection before throwing an exception. The default is 30,0000ms (30 seconds).</td> </tr> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;">MONGOC_URI_SERVERSELECTIONTRYONCE</td> <td style="border-right-style: solid;">serverselectiontryonce</td> <td>If &quot;true&quot;, the driver scans the topology exactly once after server selection fails, then either selects a server or returns an error. If it is false, then the driver repeatedly searches for a suitable server for up to <b>serverSelectionTimeoutMS</b> milliseconds (pausing a half second between attempts). The default for <b>serverSelectionTryOnce</b> is &quot;false&quot; for pooled clients, otherwise &quot;true&quot;. Pooled clients ignore serverSelectionTryOnce; they signal the thread to rescan the topology every half-second until serverSelectionTimeoutMS expires.</td> </tr> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;">MONGOC_URI_SOCKETCHECKINTERVALMS</td> <td style="border-right-style: solid;">socketcheckintervalms</td> <td>Only applies to single threaded clients. If a socket has not been used within this time, its connection is checked with a quick &quot;hello&quot; call before it is used again. Defaults to 5,000ms (5 seconds).</td> </tr> <tr> <td style="border-right-style: solid;">MONGOC_URI_DIRECTCONNECTION</td> <td style="border-right-style: solid;">directconnection</td> <td>If &quot;true&quot;, the driver connects to a single server directly and will not monitor additional servers. If &quot;false&quot;, the driver connects based on the presence and value of the <b>replicaSet</b> option.</td> </tr>
+</table>
+<p>Setting any of the *TimeoutMS options above to <b>0</b> will be interpreted as &quot;use the default value&quot;.</p> <h2>CONNECTION POOL OPTIONS</h2>
+<p>These options govern the behavior of a mongoc_client_pool_t. They are ignored by a non-pooled mongoc_client_t.</p>
+<table style="border-style: solid;"> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;">Constant</td> <td style="border-right-style: solid;">Key</td> <td>Description</td> </tr> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;">MONGOC_URI_MAXPOOLSIZE</td> <td style="border-right-style: solid;">maxpoolsize</td> <td>The maximum number of clients created by a mongoc_client_pool_t total (both in the pool and checked out). The default value is 100. Once it is reached, mongoc_client_pool_pop() blocks until another thread pushes a client.</td> </tr> <tr> <td style="border-right-style: solid;">MONGOC_URI_WAITQUEUETIMEOUTMS</td> <td style="border-right-style: solid;">waitqueuetimeoutms</td> <td>The maximum time to wait for a client to become available from the pool.</td> </tr>
+</table> <h2>WRITE CONCERN OPTIONS</h2>
+<table style="border-style: solid;"> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;">Constant</td> <td style="border-right-style: solid;">Key</td> <td>Description</td> </tr> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;">MONGOC_URI_W</td> <td style="border-right-style: solid;">w</td> <td>Determines the write concern (guarantee). Valid values: 0.0 • 2 0 = The driver will not acknowledge write operations but will pass or handle any network and socket errors that it receives to the client. If you disable write concern but enable the getLastError command’s w option, w overrides the w option. • 2 1 = Provides basic acknowledgement of write operations. By specifying 1, you require that a standalone mongod instance, or the primary for replica sets, acknowledge all write operations. For drivers released after the default write concern change, this is the default write concern setting. • 2 majority = For replica sets, if you specify the special majority value to w option, write operations will only return successfully after a majority of the configured replica set members have acknowledged the write operation. • 2 n = For replica sets, if you specify a number n greater than 1, operations with this write concern return only after n members of the set have acknowledged the write. If you set n to a number that is greater than the number of available set members or members that hold data, MongoDB will wait, potentially indefinitely, for these members to become available. • 2 tags = For replica sets, you can specify a tag set to require that all members of the set that have these tags configured return confirmation of the write operation. 168u</td> </tr> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;">MONGOC_URI_WTIMEOUTMS</td> <td style="border-right-style: solid;">wtimeoutms</td> <td>The time in milliseconds to wait for replication to succeed, as specified in the w option, before timing out. When wtimeoutMS is 0, write operations will never time out.</td> </tr> <tr> <td style="border-right-style: solid;">MONGOC_URI_JOURNAL</td> <td style="border-right-style: solid;">journal</td> <td>Controls whether write operations will wait until the mongod acknowledges the write operations and commits the data to the on disk journal. 0.0 • 2 true = Enables journal commit acknowledgement write concern. Equivalent to specifying the getLastError command with the j option enabled. • 2 false = Does not require that mongod commit write operations to the journal before acknowledging the write operation. This is the default option for the journal parameter. 168u</td> </tr>
+</table> <h2>READ CONCERN OPTIONS</h2>
+<table style="border-style: solid;"> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;">Constant</td> <td style="border-right-style: solid;">Key</td> <td>Description</td> </tr> <tr> <td style="border-right-style: solid;">MONGOC_URI_READCONCERNLEVEL</td> <td style="border-right-style: solid;">readconcernlevel</td> <td>The level of isolation for read operations. If the level is left unspecified, the server default will be used. See readConcern in the MongoDB Manual &lt;https://www.mongodb.com/docs/master/reference/readConcern/&gt; for details.</td> </tr>
+</table> <h2>READ PREFERENCE OPTIONS</h2>
+<p>When connected to a replica set, the driver chooses which member to query using the read preference:</p> <dl> 
+<dt>1.</dt> 
+<dd>Choose members whose type matches &quot;readPreference&quot;.</dd> 
+<dt>2.</dt> 
+<dd>From these, if there are any tags sets configured, choose members matching the first tag set. If there are none, fall back to the next tag set and so on, until some members are chosen or the tag sets are exhausted.</dd> 
+<dt>3.</dt> 
+<dd>From the chosen servers, distribute queries randomly among the server with the fastest round-trip times. These include the server with the fastest time and any whose round-trip time is no more than &quot;localThresholdMS&quot; slower.</dd>
+</dl><table style="border-style: solid;"> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;">Constant</td> <td style="border-right-style: solid;">Key</td> <td>Description</td> </tr> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;">MONGOC_URI_READPREFERENCE</td> <td style="border-right-style: solid;">readpreference</td> <td>Specifies the replica set read preference for this connection. This setting overrides any secondaryOk value. The read preference values are the following: 0.0 • 2 primary (default) • 2 primaryPreferred • 2 secondary • 2 secondaryPreferred • 2 nearest 168u</td> </tr> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;">MONGOC_URI_READPREFERENCETAGS</td> <td style="border-right-style: solid;">readpreferencetags</td> <td>A representation of a tag set. See also Tag Sets &lt;#mongoc-read-prefs-tag-sets&gt;.</td> </tr> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;">MONGOC_URI_LOCALTHRESHOLDMS</td> <td style="border-right-style: solid;">localthresholdms</td> <td>How far to distribute queries, beyond the server with the fastest round-trip time. By default, only servers within 15ms of the fastest round-trip time receive queries.</td> </tr> <tr> <td style="border-right-style: solid;">MONGOC_URI_MAXSTALENESSSECONDS</td> <td style="border-right-style: solid;">maxstalenessseconds</td> <td>The maximum replication lag, in wall clock time, that a secondary can suffer and still be eligible. The smallest allowed value for maxStalenessSeconds is 90 seconds.</td> </tr>
+</table>
+<p><b>Note:</b></p> <p>When connecting to more than one mongos, libmongoc's localThresholdMS applies only to the selection of mongos servers. The threshold for selecting among replica set members in shards is controlled by the mongos's localThreshold command line option &lt;https://www.mongodb.com/docs/manual/reference/program/mongos/#cmdoption-localthreshold&gt;.</p><h2>LEGACY OPTIONS</h2>
+<p>For historical reasons, the following options are available. They should however not be used.</p>
+<table style="border-style: solid;"> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;">Constant</td> <td style="border-right-style: solid;">Key</td> <td>Description</td> </tr> <tr> <td style="border-right-style: solid;">MONGOC_URI_SAFE</td> <td style="border-right-style: solid;">safe</td> <td>{true|false} Same as w={1|0}</td> </tr>
+</table> <h2>Author</h2>
+<p>MongoDB, Inc</p> <h2>Copyright</h2>
+<p>2009-present, MongoDB, Inc.</p>

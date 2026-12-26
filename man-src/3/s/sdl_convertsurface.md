@@ -4,19 +4,26 @@ name: "sdl_convertsurface"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-sdl_convertsurface/"
-description: "SDL_ConvertSurface – Converts a surface to the same format as another surface."
+description: "SDL_ConvertSurface – Copy an existing surface to a new surface of the specified format."
 ---
 
-<p>SDL_ConvertSurface &#8211; Converts a surface to the same format as another surface.</p>
-<h2>Synopsis</h2>
-<p><code>#include &quot;SDL/SDL.h&quot; </p>
-<p> SDL_Surface *SDL_ConvertSurface</code>(<code>SDL_Surface *src, SDL_PixelFormat *fmt, Uint32 flags</code>);</p>
-<h2>Description</h2>
-<p>Creates a new surface of the specified format, and then copies and maps the given surface to it. If this function fails, it returns <code>NULL</code>. </p>
-<p> The <code>flags</code> parameter is passed to <i></i><code>SDL_CreateRGBSurface</code> and has those semantics. </p>
-<p> This function is used internally by <i></i><code>SDL_DisplayFormat</code>. </p>
-<p> This function can only be called after SDL_Init.</p>
-<h2>Return Value</h2>
-<p>Returns either a pointer to the new surface, or <code>NULL</code> on error.</p>
-<h2>See Also</h2>
-<p><i></i><code>SDL_CreateRGBSurface</code>, <i></i><code>SDL_DisplayFormat</code>, <i></i><code>SDL_PixelFormat</code>, <i></i><code>SDL_Surface</code></p>
+<p>SDL_ConvertSurface – Copy an existing surface to a new surface of the specified format.</p> <h2>SYNOPSIS</h2>
+<pre><code>#include &lt;SDL3/SDL_surface.h&gt;
+SDL_Surface * SDL_ConvertSurface(SDL_Surface *surface, SDL_PixelFormat format);</code></pre><h2>DESCRIPTION</h2>
+<p>This function is used to optimize images for faster <i>repeat</i> blitting. This is accomplished by converting the original and storing the result as a new surface. The new, optimized surface can then be used as the source for future blits, making them faster.</p>
+<p>If you are converting to an indexed surface and want to map colors to a palette, you can use <b>SDL_ConvertSurfaceAndColorspace</b>() instead.</p>
+<p>If the original surface has alternate images, the new surface will have a reference to them as well.</p>
+ <h2>FUNCTION PARAMETERS</h2>
+<dl> 
+<dt><i>surface</i></dt> 
+<dd>the existing <b>SDL_Surface</b> structure to convert.</dd> 
+<dt><i>format</i></dt> 
+<dd>the new pixel format.</dd>
+</dl> <h2>RETURN VALUE</h2>
+<p>Returns the new <b>SDL_Surface</b> structure that is created or NULL on failure; call <b>SDL_GetError</b>() for more information.</p>
+ <h2>THREAD SAFETY</h2>
+<p>This function can be called on different threads with different surfaces.</p>
+ <h2>AVAILABILITY</h2>
+<p>This function is available since SDL 3.2.0.</p>
+ <h2>SEE ALSO</h2>
+<p><b>SDL_ConvertSurfaceAndColorspace</b>(3), <b>SDL_DestroySurface</b>(3)</p>

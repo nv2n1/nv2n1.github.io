@@ -4,25 +4,20 @@ name: "mongoc_stream_uncork"
 section: "3"
 letter: "m"
 url: "/docs/linux/man/3-mongoc_stream_uncork/"
-description: "mongoc_stream_uncork() – This function shall allow a previously corked socket to pass bytes to the underlying socket."
+description: "mongoc_stream_uncork"
 ---
 
-<p>mongoc_stream_uncork() &#8211; This function shall allow a previously corked socket to pass bytes to the underlying socket.</p>
-<h2>Synopsis</h2>
-<pre>int
-mongoc_stream_uncork (mongoc_stream_t *stream);</pre>
-<h2>Parameters</h2>
-<dl COMPACT>
-<dt><code>stream</code></dt>
-<dd>A <code>mongoc_stream_t</code> \&amp;.</dd></dl>
-<p> This function shall allow a previously corked socket to pass bytes to the underlying socket. </p>
-<p> <code>NOTE</code></p>
-<dl COMPACT>
-<dd>Not all streams implement this function. Buffering generally works better.</dd></dl>
-<h2>Returns</h2>
-<p><code>0</code> on success, <code>-1</code> on failure and <code>errno</code> is set. </p>
-<h2>See Also</h2>
-<p><code><a href="/docs/linux/man/3-mongoc_stream_buffered_new/">mongoc_stream_buffered_new</a>(3)</code> \&amp;. </p>
-<p> <code><a href="/docs/linux/man/3-mongoc_stream_cork/">mongoc_stream_cork</a>(3)</code> \&amp;. </p>
-<h2>Colophon</h2>
-<p>This page is part of MongoDB C Driver. Please report any bugs at <a rel="nofollow" href="https://jira.mongodb.org/browse/CDRIVER.">https://jira.mongodb.org/browse/CDRIVER.</a></p>
+<pre><code>int
+mongoc_stream_uncork (mongoc_stream_t *stream);</code></pre><h2>PARAMETERS</h2> <dl> 
+<dt>•</dt> 
+<dd><b>stream</b>: A mongoc_stream_t.</dd>
+</dl><p>This function shall allow a previously corked socket to pass bytes to the underlying socket.</p>
+<p><b>Note:</b></p> <p>Not all streams implement this function. Buffering generally works better.</p><h2>RETURNS</h2>
+<p><b>0</b> on success, <b>-1</b> on failure and <b>errno</b> is set.</p>
+<p><b>See also:</b></p> <pre>mongoc_stream_buffered_new().</pre>
+
+<pre>mongoc_stream_cork().</pre>
+
+<h2>Author</h2>
+<p>MongoDB, Inc</p> <h2>Copyright</h2>
+<p>2009-present, MongoDB, Inc.</p>

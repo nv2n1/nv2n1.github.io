@@ -7,15 +7,17 @@ url: "/docs/linux/man/3-sdl_delay/"
 description: "SDL_Delay – Wait a specified number of milliseconds before returning."
 ---
 
-<p>SDL_Delay &#8211; Wait a specified number of milliseconds before returning.</p>
-<h2>Synopsis</h2>
-<p> <code>#include &quot;SDL.h&quot; </p>
-<p> void SDL_Delay</code>(<code>Uint32 ms</code>);</p>
-<h2>Description</h2>
-<p> Wait a specified number of milliseconds before returning. <code>SDL_Delay</code> will wait at <i>least</i> the specified time, but possible longer due to OS scheduling. </p>
-<dl COMPACT>
-<dd> <code>Note: </dd>
-<p> Count on a delay granularity of </code><i>at least</i> 10 ms. Some platforms have shorter clock ticks but this is the most common.</dl>
-<h2>See Also</h2>
-<p> <i></i><code>SDL_AddTimer</code></p>
-</p>
+<p>SDL_Delay – Wait a specified number of milliseconds before returning.</p> <h2>SYNOPSIS</h2>
+<pre><code>#include &lt;SDL3/SDL_timer.h&gt;
+void SDL_Delay(Uint32 ms);</code></pre><h2>DESCRIPTION</h2>
+<p>This function waits a specified number of milliseconds before returning. It waits at least the specified time, but possibly longer due to OS scheduling.</p>
+ <h2>FUNCTION PARAMETERS</h2>
+<dl> 
+<dt><i>ms</i></dt> 
+<dd>the number of milliseconds to delay.</dd>
+</dl> <h2>THREAD SAFETY</h2>
+<p>It is safe to call this function from any thread.</p>
+ <h2>AVAILABILITY</h2>
+<p>This function is available since SDL 3.2.0.</p>
+ <h2>SEE ALSO</h2>
+<p><b>SDL_DelayNS</b>(3), <b>SDL_DelayPrecise</b>(3)</p>

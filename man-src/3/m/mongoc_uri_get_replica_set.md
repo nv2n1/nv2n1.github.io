@@ -4,20 +4,15 @@ name: "mongoc_uri_get_replica_set"
 section: "3"
 letter: "m"
 url: "/docs/linux/man/3-mongoc_uri_get_replica_set/"
-description: "mongoc_uri_get_replica_set() – Fetches the replicaSet parameter of an URI."
+description: "mongoc_uri_get_replica_set – Fetches the replicaSet parameter of an URI."
 ---
 
-<p>mongoc_uri_get_replica_set() &#8211; Fetches the replicaSet parameter of an URI.</p>
-<h2>Synopsis</h2>
-<pre>const char *
-mongoc_uri_get_replica_set (const mongoc_uri_t *uri);</pre>
-<h2>Parameters</h2>
-<dl COMPACT>
-<dt><code>uri</code></dt>
-<dd>A <code>mongoc_uri_t</code> \&amp;.</dd></dl>
-<h2>Description</h2>
-<p>Fetches the <code>replicaSet</code> parameter of an URI. </p>
-<h2>Returns</h2>
-<p>Returns a string which should not be modified or freed. </p>
-<h2>Colophon</h2>
-<p>This page is part of MongoDB C Driver. Please report any bugs at <a rel="nofollow" href="https://jira.mongodb.org/browse/CDRIVER.">https://jira.mongodb.org/browse/CDRIVER.</a></p>
+<pre><code>const char *
+mongoc_uri_get_replica_set (const mongoc_uri_t *uri);</code></pre><h2>PARAMETERS</h2> <dl> 
+<dt>•</dt> 
+<dd><b>uri</b>: A mongoc_uri_t.</dd>
+</dl><h2>DESCRIPTION</h2>
+<p>Fetches the <b>replicaSet</b> parameter of an URI.</p> <h2>RETURNS</h2>
+<p>Returns a string which should not be modified or freed. Returns <b>NULL</b> if the <b>replicaSet</b> parameter was not provided to <b>uri</b>.</p> <h2>Author</h2>
+<p>MongoDB, Inc</p> <h2>Copyright</h2>
+<p>2009-present, MongoDB, Inc.</p>
