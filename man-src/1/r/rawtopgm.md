@@ -19,7 +19,7 @@ description: "rawtopgm – convert raw grayscale bytes to a PGM image"
 <p>If you don't specify <i>imagefile</i>, or specify <b>-</b>, the input is from Standard Input.</p>
 <p>The PGM output is to Standard Output.</p>
  <h2>OPTIONS</h2>
-<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>rawtopgm</b> recognizes the following command line options:</p>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>rawtopgm</b> recognizes the following command line options:</p>
 
 <dl> 
 <dt><b>-maxval</b> <i>N</i></dt> 

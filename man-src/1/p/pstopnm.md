@@ -71,10 +71,10 @@ description: "pstopnm – convert a PostScript file to a PNM image"
 
 </pre>
 <p>Note that Ghostscript bugs can keep this from doing a perfect reversible conversion.</p>
-<p>PDF is a subset of Postscript, so <b>pstopnm</b> can convert from PDF to Netpbm format, but often produces the wrong size image because of <b>pstopnm</b>'s reliance on a BoundingBox DSC statement, which PDF does not have. With pure text PDFs, it works fine. In other cases, you can get better results by converting to general Postscript with the <b>pdf2ps</b> program that comes with Ghostscript. For more information about converting to and from PDF, see <a href="index.html#document">Document/Graphics Software</a> .</p>
+<p>PDF is a subset of Postscript, so <b>pstopnm</b> can convert from PDF to Netpbm format, but often produces the wrong size image because of <b>pstopnm</b>'s reliance on a BoundingBox DSC statement, which PDF does not have. With pure text PDFs, it works fine. In other cases, you can get better results by converting to general Postscript with the <b>pdf2ps</b> program that comes with Ghostscript. For more information about converting to and from PDF, see Document/Graphics Software .</p>
 
  <h2>OPTIONS</h2>
-<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>pstopnm</b> recognizes the following command line options:</p>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>pstopnm</b> recognizes the following command line options:</p>
 
 <dl> 
 <dt><b>-forceplain</b></dt> 

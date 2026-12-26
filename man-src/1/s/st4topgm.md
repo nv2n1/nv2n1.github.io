@@ -16,7 +16,7 @@ description: "st4topgm – convert an SBIG ST-4 camera file to PGM"
 <p>Additional information on SBIG cameras and documentation of the file format is available at the Web site, <a href="http://www.sbig.com/">http://www.sbig.com/</a> .</p>
 
  <h2>OPTIONS</h2>
-<p>There are no command line options defined specifically for <b>st4topgm</b>, but it recognizes the options common to all programs based on libnetpbm (See <a href="index.html#commonoptions"> <br/> Common Options</a> .)</p>
+<p>There are no command line options defined specifically for <b>st4topgm</b>, but it recognizes the options common to all programs based on libnetpbm (See Common Options .)</p>
  <h2>SEE ALSO</h2>
 <p><b>pgmtost4</b>(1) <b><a href="/docs/linux/man/1-sbigtopgm/">sbigtopgm</a></b>(1) <b>pgm</b>(1)</p>
  <h2>HISTORY</h2>

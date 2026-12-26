@@ -14,7 +14,7 @@ description: "sldtoppm – convert an AutoCAD slide file to a PPM image"
 <p>This program is part of <b><a href="/docs/linux/man/1-netpbm/">Netpbm</a></b>(1).</p>
 <p><b>sldtoppm</b> reads an AutoCAD® slide file and outputs a PPM image. If you don't specify <i>slidefile</i>, <b>sldtoppm</b> reads input from Standard Input. <b>sldtoppm</b> uses the <b>ppmdraw</b> library to convert the vector and polygon information in the slide file to a raster; see the file <b>ppmdraw.h</b> for details on this package.</p>
  <h2>OPTIONS</h2>
-<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>sldtoppm</b> recognizes the following command line options:</p>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>sldtoppm</b> recognizes the following command line options:</p>
 
 <dl> 
 <dt><b>-adjust</b></dt> 

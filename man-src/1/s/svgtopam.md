@@ -19,7 +19,7 @@ description: "svgtopam – convert an SVG (Scalable Vector Graphics) image to Ne
 <p>For more information on SVG, see <a href="http://www.w3.org/Graphics/SVG/">the Worldwide Web Consortium's SVG web page</a> .</p>
 
  <h2>OPTIONS</h2>
-<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>svgtopam</b> recognizes the following command line option:</p>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>svgtopam</b> recognizes the following command line option:</p>
 
 <dl> 
 <dt><b>-trace</b></dt> 

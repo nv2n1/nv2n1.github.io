@@ -15,7 +15,7 @@ description: "rawtoppm – convert a stream of raw RGB bytes to a PPM image"
 <p><b>rawtoppm</b> reads raw RGB bytes as input and produces a PPM image as output. The input file is just RGB bytes. You have to specify the width and height on the command line, since the program obviously can't get them from the file. <b>rawtoppm</b> assumes the maxval of the input samples is 255, and makes the maxval of the output PPM 255.</p>
 <p><b>rawtoppm</b> assumes the pixels come top first in the input stream. If they are actually bottom first, the resulting PPM is upside down, so run it through <b>pamflip -tb</b>.</p>
  <h2>OPTIONS</h2>
-<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>rawtoppm</b> recognizes the following command line options:</p>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>rawtoppm</b> recognizes the following command line options:</p>
 
 <dl> 
 <dt><b>-headerskip</b></dt> 

@@ -15,7 +15,7 @@ description: "rgb3toppm – combine three PGM images (R, G, B) into one PPM imag
 <p>This program is part of <b><a href="/docs/linux/man/1-netpbm/">Netpbm</a></b>(1).</p>
 <p><b>rgb3toppm</b> reads three PGM images as input, taking each to represent one component (red, green, and blue) of a color image. It produces a PPM image as output.</p>
  <h2>OPTIONS</h2>
-<p>There are no command line options defined specifically for <b>rgb3toppm</b>, but it recognizes the options common to all programs based on libnetpbm (See <a href="index.html#commonoptions"> <br/> Common Options</a> .)</p>
+<p>There are no command line options defined specifically for <b>rgb3toppm</b>, but it recognizes the options common to all programs based on libnetpbm (See Common Options .)</p>
  <h2>SEE ALSO</h2>
 <p><b><a href="/docs/linux/man/1-ppmtorgb3/">ppmtorgb3</a></b>(1), <b><a href="/docs/linux/man/1-pamstack/">pamstack</a></b>(1), <b><a href="/docs/linux/man/1-pgmtoppm/">pgmtoppm</a></b>(1), <b><a href="/docs/linux/man/1-ppmtopgm/">ppmtopgm</a></b>(1), <b>ppm</b>(1), <b>pgm</b>(1)</p>
  <h2>AUTHOR</h2>

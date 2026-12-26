@@ -15,7 +15,7 @@ description: "rletopnm – convert a Utah Raster Tools RLE image file to a PNM i
 <p><b>rletopnm</b> converts Utah Raster Toolkit RLE image files to PNM image files. <b>rletopnm</b> handles four types of RLE files: Grayscale (8 bit data, no color map), Pseudocolor (8 bit data with a color map), Truecolor (24 bit data with color map), and Directcolor (24 bit data, no color map). <b>rletopnm</b> generates a PPM file for all these cases except for the Grayscale file, for which <b>rletopnm</b> generates a PGM file.</p>
 <p><i>rlefile</i> is the RLE input file. If it is absent or <b>-</b>, the input comes from Standard Input.</p>
  <h2>OPTIONS</h2>
-<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>rletopnm</b> recognizes the following command line options:</p>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>rletopnm</b> recognizes the following command line options:</p>
 
 <dl> 
 <dt><b>--alphaout=</b><i>alpha-filename</i></dt> 

@@ -16,7 +16,7 @@ description: "rlatopam – convert Alias/Wavefront RLA and RPF image files to PA
 <p><i>rlafile</i> is the file name of the input file. If you omit this parameter, <b>rlatopam</b> reads the image from Standard Input.</p>
 <p>There is no program in Netpbm that converts the other direction.x</p>
  <h2>OPTIONS</h2>
-<p>There are no command line options defined specifically for <b>rlatopam</b>, but it recognizes the options common to all programs based on libnetpbm (See <a href="index.html#commonoptions"> <br/> Common Options</a> .)</p>
+<p>There are no command line options defined specifically for <b>rlatopam</b>, but it recognizes the options common to all programs based on libnetpbm (See Common Options .)</p>
  <h2>SEE ALSO</h2>
 <p><b>pam</b>(1)</p>
  <h2>HISTORY</h2>

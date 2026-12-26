@@ -18,7 +18,7 @@ description: "sunicontopnm – convert a Sun icon into a Netpbm image"
 <p>If the input is color, the output is still PGM (the program can't do any better because developers haven't figured out how). If you know the palette used by the Sun icon image, you can use <b>pamlookup</b> to convert the PGM output to the proper color Netpbm image.</p>
 
  <h2>OPTIONS</h2>
-<p>There are no command line options defined specifically for <b>sunicontopnm</b>, but it recognizes the options common to all programs based on libnetpbm (See <a href="index.html#commonoptions"> <br/> Common Options</a> .)</p>
+<p>There are no command line options defined specifically for <b>sunicontopnm</b>, but it recognizes the options common to all programs based on libnetpbm (See Common Options .)</p>
  <h2>ABOUT SUN ICONS</h2>
 <p>It seems that this icon format was used in Sunview and was usable in its successor Openlook/Openwindows in Sun 4.1.1, which offered backward compatibility for Sunview, including the icons. Sunview's desktop was monochrome. OpenWindows had color icons. Sun 4 came with OpenWindows. OpenWindows appears to have been an X-based gui so presumably the icons were mostly XPM files.</p>
 <p>So in addition to <b>sunicontopnm</b>, you should try <b>xpmtoppm</b> and <b>xbmtopbm</b> on icons from a Sun Workstation.</p>

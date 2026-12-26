@@ -15,7 +15,7 @@ description: "sbigtopgm – convert an SBIG CCDOPS file to PGM"
 <p><b>sbigtopgm</b> reads an image file in the native format used by the Santa Barbara Instrument Group (SBIG) astronomical CCD cameras, and produces a PGM image as output. Additional information on SBIG cameras and documentation of the file format is available at the Web site, <a href="http://www.sbig.com/">http://www.sbig.com/</a> .</p>
 <p><b>sbigtopgm</b> recognizes some variation on the documented SBIG Type 3 format. It allows any capitalization in the header. It ignores all whitespace in the header except newlines. So a header line can end in newline, CRLF, or the bizarre LF-CR actually required by the spec.</p>
  <h2>OPTIONS</h2>
-<p>There are no command line options defined specifically for <b>sbigtopgm</b>, but it recognizes the options common to all programs based on libnetpbm (See <a href="index.html#commonoptions"> <br/> Common Options</a> .)</p>
+<p>There are no command line options defined specifically for <b>sbigtopgm</b>, but it recognizes the options common to all programs based on libnetpbm (See Common Options .)</p>
  <h2>SEE ALSO</h2>
 <p><b>pgmtosbig</b>(1) <b>pgm</b>(1)</p>
  <h2>AUTHOR</h2>

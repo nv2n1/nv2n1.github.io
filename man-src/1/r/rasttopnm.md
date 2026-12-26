@@ -14,7 +14,7 @@ description: "rasttopnm – convert a Sun rasterfile to a PNM image"
 <p>This program is part of <b><a href="/docs/linux/man/1-netpbm/">Netpbm</a></b>(1).</p>
 <p><b>rasttopnm</b> reads a Sun rasterfile as input and produces a PNM image as output. The type of the output file depends on the input file - if it's black and white, <b>rasttopnm</b> writes a PBM image. If it's grayscale, <b>rasttopnm</b> writes a PGM. If it's color, <b>rasttopnm</b> writes a PPM. The program tells you which type it is generating.</p>
  <h2>OPTIONS</h2>
-<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>rasttopnm</b> recognizes the following command line option:</p>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>rasttopnm</b> recognizes the following command line option:</p>
 
 <dl> 
 <dt><b>-index</b></dt> 

@@ -19,7 +19,7 @@ description: "sgitopnm – convert a SGI image file to PNM"
 <p>Before Netpbm 10.67 (June 2014), <b>sgitopnm</b> requires its input to be a seekable file, so for example you can't feed it from a pipe.</p>
 
  <h2>OPTIONS</h2>
-<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>sgitopnm</b> recognizes the following command line options:</p>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>sgitopnm</b> recognizes the following command line options:</p>
 
 <dl> 
 <dt><b>-verbose</b></dt> 

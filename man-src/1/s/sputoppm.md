@@ -14,7 +14,7 @@ description: "sputoppm – convert an Atari uncompressed Spectrum file to a PPM 
 <p>This program is part of <b><a href="/docs/linux/man/1-netpbm/">Netpbm</a></b>(1).</p>
 <p><b>sputoppm</b> reads an Atari uncompressed Spectrum file as input and produces a PPM image as output.</p>
  <h2>OPTIONS</h2>
-<p>There are no command line options defined specifically for <b>sputoppm</b>, but it recognizes the options common to all programs based on libnetpbm (See <a href="index.html#commonoptions"> <br/> Common Options</a> .)</p>
+<p>There are no command line options defined specifically for <b>sputoppm</b>, but it recognizes the options common to all programs based on libnetpbm (See Common Options .)</p>
  <h2>SEE ALSO</h2>
 <p><b><a href="/docs/linux/man/1-ppmtospu/">ppmtospu</a></b>(1), <b><a href="/docs/linux/man/1-spctoppm/">spctoppm</a></b>(1), <b>ppm</b>(1)</p>
  <h2>AUTHOR</h2>
