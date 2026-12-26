@@ -5,38 +5,59 @@ name: "ppmpat"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-ppmpat/"
-description: "ppmpat – make a pretty pixmap"
+description: "ppmpat – make a pretty PPM image"
 ---
 
-<p> ppmpat &#8211; make a pretty pixmap </p>
-<h2>SYNOPSIS</h2>
-<p> <code>ppmpat</code> <code>-gingham2</code>|<code>-g2</code>|<code>-gingham3</code>| <code>-g3</code>|<code>-madras</code>|<code>-tartan</code>| <code>-poles</code>|<code>-squig</code>|<code>-camo</code>| <code>-anticamo</code> <i>width height</i></p>
-<h2>DESCRIPTION</h2>
-<p> Produces a portable pixmap of the specified width and height, with a pattern in it. </p>
-<p> This program is mainly to demonstrate use of the ppmdraw routines, a simple but powerful drawing library. See the ppmdraw.h include file for more info on using these routines. Still, some of the patterns can be rather pretty. If you have a color workstation, something like <code>ppmpat -squig 300 300 | ppmquant 128</code> should generate a nice background.</p>
-<h2>OPTIONS</h2>
-<p> The different flags specify various different pattern types:</p>
-<dl>
-<dt><code>-gingham2</code></dt>
-<dd> A gingham check pattern. Can be tiled.</dd>
-<dt><code>-gingham3</code></dt>
-<dd> A slightly more complicated gingham. Can be tiled.</dd>
-<dt><code>-madras</code></dt>
-<dd> A madras plaid. Can be tiled.</dd>
-<dt><code>-tartan</code></dt>
-<dd> A tartan plaid. Can be tiled.</dd>
-<dt><code>-poles</code></dt>
-<dd> Color gradients centered on randomly-placed poles. May need to be run through <i>ppmquant</i>.</dd>
-<dt><code>-squig</code></dt>
-<dd> Squiggley tubular pattern. Can be tiled. May need to be run through <i>ppmquant</i>.</dd>
-<dt><code>-camo</code></dt>
-<dd> Camouflage pattern. May need to be run through <i>ppmquant</i>.</dd>
-<dt><code>-anticamo</code></dt>
-<dd> Anti-camouflage pattern &#8211; like -camo, but ultra-bright colors. May need to be run through <i>ppmquant</i>.</dd></dl>
-<p> All flags can be abbreviated to their shortest unique prefix.</p>
-<h2>REFERENCES</h2>
-<p> Some of the patterns are from &quot;Designer&#8217;s Guide to Color 3&quot; by Jeanne Allen.</p>
-<h2>SEE ALSO</h2>
-<p> <a href="/docs/linux/man/1-pnmtile/">pnmtile</a>(1), <a href="/docs/linux/man/1-ppmquant/">ppmquant</a>(1), <a href="/docs/linux/man/5-ppm/">ppm</a>(5)</p>
-<h2>AUTHOR</h2>
-<p> Copyright (C) 1989 by Jef Poskanzer. </p>
+<p>ppmpat – make a pretty PPM image</p>
+ <h2>SYNOPSIS</h2>
+<p>ppmpat [{-gingham2|-g2} | {-gingham3|-g3} | -madras | -tartan | -poles | -squig | -camo | -anticamo | -argyle1 | -argyle2] [-color colorlist] [-mesh] [-randomseed integer]</p><p>width height</p><p>You can abbreviate any option to its shortest unique prefix.</p><h2>DESCRIPTION</h2>
+<p>This program is part of <b><a href="/docs/linux/man/1-netpbm/">Netpbm</a></b>(1).</p>
+<p><b>ppmpat</b> produces a PPM of the specified width and height, with a pattern in it.</p>
+<p>You could, for example, use it to create wallpaper for a computer screen.</p>
+<p>One use of this program is as an example of the Netpbm library <b>drawing</b>(1) functions, which it uses.</p>
+<p>Some of the patterns have large numbers of colors, so if you want a simpler pattern, use <b>pnmquant</b> on the output.</p>
+ <h2>OPTIONS</h2>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>ppmpat</b> recognizes the following command line options:</p>
+ <h3>Pattern Specification</h3>
+<p>Specify the pattern type with these options. One pattern type must be specified.</p>
+
+<dl> 
+<dt><b>-gingham2</b> <b>-g2</b></dt> 
+<dd>A gingham check pattern. Can be tiled. <p>If you specify -color, give two colors: background and foreground, in that order.</p>  </dd> 
+<dt><b>-gingham3</b> <b>-g3</b></dt> 
+<dd>A slightly more complicated gingham. Can be tiled. <p>If you specify -color, give three colors: background and two foregrounds, in that order.</p>  </dd> 
+<dt><b>-madras</b></dt> 
+<dd>A madras plaid. Can be tiled. <p>If you specify -color, give three colors: background and two foregrounds, in that order.</p>  </dd> 
+<dt><b>-tartan</b></dt> 
+<dd>A tartan plaid. Can be tiled. <p>If you specify -color, give three colors: background and two foregrounds, in that order.</p>  </dd> 
+<dt><b>-poles</b></dt> 
+<dd>Color gradients centered on randomly-placed poles: a Voronoi diagram. <p>(There are many examples of this pattern in nature. One is the hide of a giraffe).</p> <p>If you specify -color, give two or more colors.</p>  </dd> 
+<dt><b>-squig</b></dt> 
+<dd>Squiggley tubular pattern. Can be tiled. <p>If you specify -color, give three or more colors. The first is the background color.</p>  </dd> 
+<dt><b>-camo</b></dt> 
+<dd>Camouflage pattern. <p>If you specify <b>-color</b>, give three or more colors. The first is the background color; the others are colors for the leafy foreground shapes. The foreground shapes will probably occupy nearly the entire image, so that the background color is barely visible.</p>  </dd> 
+<dt><b>-anticamo</b></dt> 
+<dd>Anti-camouflage pattern - like -camo, but ultra-bright colors. <p>If you specify <b>-color</b>, this is the same as <b>-camo</b>.</p>  </dd> 
+<dt><b>-argyle1</b></dt> 
+<dd>A diamond argyle pattern, without a cross through the diamond, with one diamond. Can be tiled. <p>If you specify -color, give two colors: background and foreground, in that order.</p> <p>This option was new in Netpbm 10.78 (March 2017).</p>  </dd> 
+<dt><b>-argyle2</b></dt> 
+<dd>A diamond argyle pattern, with a cross through the diamond, with one diamond. Can be tiled. <p>If you specify -color, give three colors: background, foreground, and stripe, in that order.</p> <p>This option was new in Netpbm 10.78 (March 2017).</p>    </dd>
+</dl> <h3>Other Options</h3>
+<dl> 
+<dt><b>-color</b> <i>colorlist</i></dt> 
+<dd>This specifies the colors to appear in the pattern. <p>If you do not specify this option, <b>ppmpat</b> chooses colors at random.</p> <p>Different patterns take different numbers of colors. Some can involve variable numbers of colors. If you specify a number of colors incompatible with the pattern you specify, <b>ppmpat</b> fails, telling you how many colors to specify.</p> <p><i>colorlist</i> is a comma-separated list of colors.</p> <p>Specify each color as described for the argument of the <b>pnm_parsecolor()</b> library routine .</p> <p>Example: <b>-color red, green, rgbi:1.0/0.5/.25</b> .</p> <p>This option was new in Netpbm 10.78 (March 2017).</p>  </dd> 
+<dt><b>-mesh</b></dt> 
+<dd>This option affects the patterns generated by the <b>-gingham2</b>, <b>-gingham3</b>, <b>-madras</b>, and <b>-tartan</b>. When this option is <i>not</i> specified, when two colors intersect, the program mixes them and puts the average in the rectangular intersection region. with <b>-mesh</b>, the program fills that region with a checkerboard pattern consisting of the two colors. The resulting image looks like a true woven fabric, with separate threads for the separate colors. <p>This option was new in Netpbm 10.97 (December 2021).</p>   </dd> 
+<dt><b>-randomseed</b> <i>integer</i></dt> 
+<dd>This is the seed for the random number generator that generates the pixels. <p>Use this to ensure you get the same image on separate invocations.</p> <p>By default, <b>ppmpat</b> uses a seed derived from the time of day and process ID, which gives you fairly uncorrelated results in multiple invocations.</p> <p>This option was new in Netpbm 10.61 (December 2012).</p>    </dd>
+</dl> <h2>REFERENCES</h2>
+<p>Some of the patterns are from &quot;Designer's Guide to Color 3&quot; by Jeanne Allen.</p>
+ <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-pnmtile/">pnmtile</a></b>(1), <b><a href="/docs/linux/man/1-pnmquant/">pnmquant</a></b>(1), <b><a href="/docs/linux/man/1-ppmmake/">ppmmake</a></b>(1), <b><a href="/docs/linux/man/1-ppmrainbow/">ppmrainbow</a></b>(1), <b><a href="/docs/linux/man/1-pamgradient/">pamgradient</a></b>(1), <b>ppm</b>(1)</p>
+ <h2>AUTHOR</h2>
+<p>Copyright (C) 1989 by Jef Poskanzer.</p> <h2>DOCUMENT SOURCE</h2>
+<p>This manual page was generated by the Netpbm tool 'makeman' from HTML source. The master documentation is at</p>
+<dl> 
+ 
+<dd><b>http://netpbm.sourceforge.net/doc/ppmpat.html</b></dd>
+</dl>

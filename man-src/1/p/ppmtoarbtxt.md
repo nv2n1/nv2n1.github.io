@@ -8,93 +8,109 @@ url: "/docs/linux/man/1-ppmtoarbtxt/"
 description: "ppmtoarbtxt – generate image in arbitrary text format from PPM image"
 ---
 
-<p> ppmtoarbtxt &#8211; generate image in arbitrary text format from PPM image</p>
-<h2>SYNOPSIS</h2>
-<p> <code>ppmtoarbtxt</code> <i>bodyskl</i> [<code>-hd</code> <i>headskl</i>] [<code>-tl</code> <i>tailskl</i>] [<i>ppmfile</i>] </p>
-<h2>DESCRIPTION</h2>
-<p> This program is part of <code><a href="/docs/linux/man/1-netpbm/">Netpbm</a></code>(1) </p>
-<p> <code>ppmtoarbtxt</code> generates simple text-based graphics formats based on format descriptions given as input. A text-based graphics format is one in which an image is represented by text (like PNM plain format, but unlike PNM raw format). </p>
-<p> <code>ppmtoarbtxt</code> reads a PPM image as input. For each pixel in the image, <code>ppmtoarbtxt</code> writes the contents of the skeleton file <i>bodyskl</i>, with certain substitutions based on the value of the pixel, to stdout. The substitutions are as follows: </p>
-<dl>
-<dt><code>#(ired</code><i> format blackref whiteref</i><code>)</code></dt>
-<dd> generates an integer in the range <i>blackref</i> to <i>whiteref</i> using <i>format</i> representing the red intensity of the pixel. A red intensity of 0 becomes <i>blackref</i>; a red intensity of maxval becomes <i>whiteref</i>. </dd>
-<p> <code>#(ired)</code> is equivalent to <code>#(ired %d 0 255)</code>. </p>
-<dt><code>#(igreen</code><i> format blackref whiteref</i><code>)</code></dt>
-<dd> Same as <code>#(ired&#8230;</code>, but for green. </dd>
-<dt><code>#(iblue</code><i> format blackref whiteref</i><code>)</code></dt>
-<dd> Same as <code>#(ired&#8230;</code>, but for blue. </dd>
-<dt><code>#(ilum</code><i> format blackref whiteref</i><code>)</code></dt>
-<dd> Same as <code>#(ired&#8230;</code>, but representing the luminance value (0.299*red + 0.587*green + 0.114*blue) of the pixel. </dd>
-<dt><code>#(fred</code><i> format blackref whiteref</i><code>)</code></dt>
-<dd> Same as <code>#(ired&#8230;</code>, but generates a floating point number instead of an integer. </dd>
-<p> <code>#(fred)</code> is equivalent to <code>#(fred %f 0.0 1.0)</code>. </p>
-<dt><code>#(fgreen</code><i> format blackref whiteref</i><code>)</code></dt>
-<dd> Same as <code>#(fred&#8230;</code>, but for green. </dd>
-<dt><code>#(fblue</code><i> format blackref whiteref</i><code>)</code></dt>
-<dd> Same as <code>#(fred&#8230;</code>, but for blue. </dd>
-<dt><code>#(flum</code><i> format blackref whiteref</i><code>)</code></dt>
-<dd> Same as <code>#(fred&#8230;</code>, but representing the luminance value (0.299*red + 0.587*green + 0.114*blue) of the pixel. </dd>
-<dt><code>#(width)</code></dt>
-<dd> Generates the width in pixels of the image. </dd>
-<dt><code>#(height)</code></dt>
-<dd> Generates the height in pixels of the image. </dd>
-<dt><code>#(posx)</code></dt>
-<dd> Generates the horizontal position of the pixel, in pixels from the left edge of the image. </dd>
-<dt><code>#(posy)</code></dt>
-<dd> Generates the vertical position of the pixel, in pixels from the top edge of the image. </dd>
+<p>ppmtoarbtxt – generate image in arbitrary text format from PPM image</p>
+ <h2>SYNOPSIS</h2>
+<pre><code>ppmtoarbtxt bodytmpl [-hd headtmpl]
+    [-tl tailtmpl] [ppmfile]</code></pre><h2>DESCRIPTION</h2>
+<p>This program is part of <b><a href="/docs/linux/man/1-netpbm/">Netpbm</a></b>(1).</p>
+<p><b>ppmtoarbtxt</b> generates simple text-based graphics formats based on format descriptions given as input. A text-based graphics format is one in which an image is represented by text (like PNM plain format, but unlike PNM raw format).</p>
+<p><b>ppmtoarbtxt</b> reads a PPM image as input. For each pixel in the image, <b>ppmtoarbtxt</b> writes the contents of the template file <i>bodytmpl</i>, with certain substitutions based on the value of the pixel, to Standard Output.</p>
+<p>You may also supply a head template file, in which case <b>ppmtoarbtxt</b> generates text from the template file, based on the image dimensions, and includes it in the output before anything else.</p>
+<p>Likewise, you may supply a tail template file to cause text to be placed at the end of the output.</p>
+
+ <h3>Template Files</h3>
+<p>The text that <b>ppmtoarbtxt</b> generates from a template file is the literal text of the template file, except with substitution specifier replaced with something else. The program recognizes a substitution specifier as text of the form <b>#(</b>...<b>)</b>.</p>
+<p><b>ppmtoarbtxt</b> treats white space in the template files the same as any other characters, placing it in the output, with one exception: If the template file ends with a newline character, <b>ppmtoarbtxt</b> ignores it -- it does not include it in the output.</p>
+<p>Many substitution specifiers use format strings (another form of template) to specify the substitution. You should make these format strings as minimal as possible, placing literal text outside the substitution specifier instead of inside the format string. For example,</p>
+<p>Wrong: #(flum %%%2.2f 0 1) </p>
+<p>Right: %#(flum %2.2f 0 1) </p>
+<p>The valid substitution specifiers are as follows. Text that has the form of a substitution specifier but is not actually valid (e.g. <b>#(random junk)</b> usually just specifies its literal value, but if it is close enough to something valid, <b>ppmtoarbtxt</b> assumes you made a mistake and fails.</p>
+<p>Useful in a body template, to do substitutions based on a particular pixel:</p>
+
+<dl> 
+<dt><b>#(ired</b><i> format blackref whiteref</i><b>)</b></dt> 
+<dd>generates an integer in the range <i>blackref</i> to <i>whiteref</i> in a format specified by <i>format</i> representing the red intensity of the pixel. A red intensity of 0 becomes <i>blackref</i>; a red intensity of maxval becomes <i>whiteref</i>, with the rest linearly interpolated in between. <p><i>format</i> is a printf-like format specifier like &quot;%d&quot;. <b>ppmtoarbtxt</b> uses as the entire format string to a <b>fprintf</b> POSIX library call whose only other argument is the red itensity as an integer data type. <b>ppmtoarbtxt</b> does not necessarily verify that your format string makes sense; there are values you could specify that could even crash the program. To avoid unexpected behavior, keep format strings simple and hardcoded, and never include a per cent sign or newline.</p> <p><b>#(ired)</b> is equivalent to <b>#(ired %d 0 255)</b>.</p>  </dd> 
+<dt><b>#(igreen</b><i> format blackref whiteref</i><b>)</b></dt> 
+<dd>Same as <b>#(ired...</b>, but for green.  </dd> 
+<dt><b>#(iblue</b><i> format blackref whiteref</i><b>)</b></dt> 
+<dd>Same as <b>#(ired...</b>, but for blue.  </dd> 
+<dt><b>#(ilum</b><i> format blackref whiteref</i><b>)</b></dt> 
+<dd>Same as <b>#(ired...</b>, but representing the luminance value (0.299*red + 0.587*green + 0.114*blue) of the pixel.  </dd> 
+<dt><b>#(fred</b><i> format blackref whiteref</i><b>)</b></dt> 
+<dd>Same as <b>#(ired...</b>, but generates a floating point number instead of an integer. <p>In this case, the second argument to the <b>fprintf</b> that uses <i>format</i> has a double precision floating point data type.</p> <p><b>#(fred)</b> is equivalent to <b>#(fred %f 0.0 1.0)</b>.</p>  </dd> 
+<dt><b>#(fgreen </b><i>format blackref whiteref</i><b>)</b></dt> 
+<dd>Same as <b>#(fred...</b>, but for green.  </dd> 
+<dt><b>#(fblue </b><i>format blackref whiteref</i><b>)</b></dt> 
+<dd>Same as <b>#(fred...</b>, but for blue.  </dd> 
+<dt><b>#(flum </b><i>format blackref whiteref</i><b>)</b></dt> 
+<dd>Same as <b>#(fred...</b>, but representing the luminance value (0.299*red + 0.587*green + 0.114*blue) of the pixel.  </dd> 
+<dt><b>#(posx </b><i>format</i><b>)</b></dt> 
+<dd>Generates the horizontal position of the pixel, in pixels from the left edge of the image. <p>The second argument to the <b>fprintf</b> that uses <i>format</i> has an unsigned integer data type.</p> <p><i>format</i> defaults to <b>%u</b></p>  </dd> 
+<dt><b>#(posy </b><i>format</i><b>)</b></dt> 
+<dd>Same as <b>#(width...</b>, but for the vertical position.   </dd>
 </dl>
-<p> If the skeleton file ends with a LF-character, <code>ppmtoarbtxt</code> ignores it &#8212; it does not include it in the output. </p>
-<h2>OPTIONS</h2>
-<dl>
-<dt><code>-hd</code> <i>headskl</i></dt>
-<dd> This option causes <code>ppmtoarbtxt</code> to place the contents of the file named <i>headskl</i> at the beginning of the output, before the first pixel. It does the same substitutions as for <i>bodyskl</i>, except substitutions based on a pixel value are undefined. </dd>
-<dt><code>-tl</code> <i>tailskl</i></dt>
-<dd> This option causes <code>ppmtoarbtxt</code> to place the contents of the file named <i>tailskl</i> at the end of the output, after the last pixel. It is analogous to <code>-hd</code>. </dd>
-</dl>
-<h2>EXAMPLES</h2>
-<h3>gray inversion</h3>
-<p> Here we generate a PGM plain-format image with gray inversion (like <code>ppmtopgm | pnminvert</code>). </p>
-<p> Contents of our head skeleton file: </p>
-<pre>
-P2
+<p>If you use any of the above substitution specifiers in a head or tail template, the result is undefined.</p>
+<p>Useful in a head or tail template, to do substitutions based on whole-image attributes:</p>
+
+<dl> 
+<dt><b>#(width </b><i>format</i><b>)</b></dt> 
+<dd>Generates the width in pixels of the image. <p>The second argument to the <b>fprintf</b> that uses <i>format</i> has an unsigned integer data type.</p> <p><i>format</i> defaults to <b>%u</b></p>  </dd> 
+<dt><b>#(height </b><i>format</i><b>)</b></dt> 
+<dd>Same as <b>#(width...</b>, but for the height of the image.     </dd>
+</dl> <h2>OPTIONS</h2>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>ppmtoarbtxt</b> recognizes the following command line options:</p>
+
+<dl> 
+<dt><b>-hd</b> <i>headtmpl</i></dt> 
+<dd>This option specifies a head template (<i>headtmpl</i> is the name of the head template file); it causes <b>ppmtoarbtxt</b> to place the contents of the file named <i>headtmpl</i> at the beginning of the output  </dd> 
+<dt><b>-tl</b> <i>tailtmpl</i></dt> 
+<dd>This option specifies a tail template; it is analogous to <b>-hd</b>.    </dd>
+</dl> <h2>EXAMPLES</h2> <h3>gray inversion</h3>
+<p>Here we generate a PGM plain-format image with gray inversion (like <b>ppmtopgm | pnminvert</b>).</p>
+<p>Contents of our head template file:</p>
+
+<pre>P2
 #(width) #(height)
 255
 </pre>
-<p> Contents of our body skeleton file: </p>
-<pre>
-#(ilum %d 255 0)
+<p>Contents of our body skeleton file:</p>
+
+<pre>#(ilum %d 255 0)
 </pre>
-<h3>povray file</h3>
-<p> Here we generate a povray file where each pixel is represented by a sphere at location (x,y,z) = (posx,height-posy,luminance). The color of the sphere is the color of the pixel. </p>
-<p> Contents of our head skeleton: </p>
-<pre><code>
-#include 'colors.inc'
-#include 'textures.inc'
-camera{
-    location&lt;#(width)*0.6, #(height)*0.7, 80&gt;
-        look_at&lt;#(width)*0.5, #(height)*0.5, 0&gt;} light_source
-{
-    &lt;#(width)*0.5, #(height)*0.5, 25&gt; color White
+ <h3>povray file</h3>
+<p>Here we generate a povray file where each pixel is represented by a sphere at location (x,y,z) = (posx,height-posy,luminance). The color of the sphere is the color of the pixel.</p>
+<p>Contents of our head skeleton:</p>
+
+<pre>#include &quot;colors.inc&quot;
+#include &quot;textures.inc&quot;
+camera {
+   location  &lt;#(width) * 0.6, #(height) * 0.7, 80&gt;
+   look_at   &lt;#(width) * 0.5, #(height) * 0.5, 0&gt;
 }
-</code></pre>
-<p> Contents of our body skeleton: </p>
-<pre><code>
-sphere
-{
-    &lt;#(posx), #(height) - #(posy), #(ilum % d 0 10)&gt;, 0.5 texture
-    {
-        pigment{
-            color rgb&lt;#(fred), #(fgreen), #(fblue)&gt;} finish
-        {
-            phong 1
-        }
+light_source { &lt;#(width) * 0.5, #(height) * 0.5, 25&gt; color White
+}
+</pre>
+<p>Contents of our body skeleton:</p>
+
+<pre>sphere { &lt;#(posx),#(height)-#(posy),#(ilum %d 0 10)&gt;, 0.5
+  texture {
+    pigment {
+      color rgb &lt;#(fred),#(fgreen),#(fblue)&gt;
     }
+    finish {
+      phong 1
+    }
+  }
 }
-</code></pre>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-pnmtoplainpnm/">pnmtoplainpnm</a></code>(1) </p>
-<p> <code>ppm</code>(1) </p>
-<h2>HISTORY</h2>
-<p> <code>ppmtoarbtxt</code> was added to Netpbm in Release 10.14 (March 2003). It existed under the name <code>ppmtotxt</code> since 1995. </p>
-<h2>AUTHOR</h2>
-<p> Copyright (C) 1995 by Peter Kirchgessner </p>
+</pre>
+ <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-pnmtoplainpnm/">pnmtoplainpnm</a></b>(1) <b>pamtable</b>(1) <b>ppm</b>(1)</p>
+ <h2>HISTORY</h2>
+<p><b>ppmtoarbtxt</b> was added to Netpbm in Release 10.14 (March 2003). It existed under the name <b>ppmtotxt</b> since 1995.</p>
+ <h2>AUTHOR</h2>
+<p>Copyright (C) 1995 by Peter Kirchgessner</p> <h2>DOCUMENT SOURCE</h2>
+<p>This manual page was generated by the Netpbm tool 'makeman' from HTML source. The master documentation is at</p>
+<dl> 
+ 
+<dd><b>http://netpbm.sourceforge.net/doc/ppmtoarbtxt.html</b></dd>
+</dl>

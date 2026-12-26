@@ -5,67 +5,54 @@ name: "ppmrough"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-ppmrough/"
-description: "ppmrough – create PPM image of two colors with a ragged border between them"
+description: "ppmrough – create PPM image of a single color rectangle with ragged edges on a different color background"
 ---
 
-<p> ppmrough &#8211; create PPM image of two colors with a ragged border between them</p>
-<h2>SYNOPSIS</h2>
-<p> <code>ppmrough</code> </p>
-<p> [<code>-left </code><i>pixels</i>] </p>
-<p> [<code>-right </code><i>pixels</i>] </p>
-<p> [<code>-top </code><i>pixels</i>] </p>
-<p> [<code>-bottom </code><i>pixels</i>] </p>
-<p> [<code>-width </code><i>pixels</i>] </p>
-<p> [<code>-height </code><i>pixels</i>] </p>
-<p> [<code>-bg </code><i>rgb:##/##/##</i>] </p>
-<p> [<code>-fg </code><i>rgb:##/##/##</i>] </p>
-<p> [<code>-var </code><i>pixels</i>] </p>
-<p> [<code>-randomseed </code><i>seed</i>] </p>
-<p> [<code>-verbose</code>] </p>
-<p> All options can be abbreviated to their shortest unique prefix. You may use two hyphens instead of one. You may separate an option name and its value with white space instead of an equals sign. </p>
-<h2>DESCRIPTION</h2>
-<p> This program is part of <code><a href="/docs/linux/man/1-netpbm/">Netpbm</a></code>(1) </p>
-<p> <code>ppmrough</code> generates a PPM image of the specified width, height, and colors. <code>ppmrough</code> tiles the image into semi-rectangular regions with a ragged borders between them. It calculates the fluctuations with the <code>rand()</code> standard C library function. </p>
-<p> <code>ppmrough</code> writes the PPM image to Standard Output. </p>
-<p> The maxval of the output image is 255 (You can change this with <code>pamdepth</code>). </p>
-<p> Use the options <code>-left</code> or <code>-right</code>, respectively, to make vertical borders, and <code>-top</code> or <code>-bottom</code>, respectively, to generate horizontal borders inside the image. Each of these options needs an integer value <i>pixels</i> that determines the average distance of the interior border to the related edge of the image. You may combine the <code>-left</code>, <code>-right</code>, <code>-top</code>, and <code>-bottom</code> options to generate an image with more than one border. The algorithm ensures that you can concatenate two images produced with the same (i.e. <code>-left</code>) value without dislocations. </p>
-<p> You specify the dimensions of the generated image with the <code>-width</code> and <code>-height</code> options. </p>
-<p> Use the <code>-bg</code> and <code>-fg</code> options to set the background (margin) color and the foreground (interior) color, respectively. If you don&#8217;t specify any of the <code>-left</code>, <code>-right</code>, <code>-top</code>, and <code>-bottom</code> options, all pixels are set to foreground color. The defaults are white foreground and black background. </p>
-<p> Use the <code>-var</code> option to control the &#8216;raggedness&#8217; of the border. The less its value is the smoother the border is. You can initialize the pseudo-random generator with the <code>-init</code> option. </p>
-<p> You could use <code>ppmrough</code> with <code>ppmtopgm</code> to create a PGM alpha mask and use it to roughen up the edges of another image. </p>
-<h2>OPTIONS</h2>
-<dl>
-<dt><code>-left=</code><i>pixels</i></dt>
-<dd>
-&nbsp;Specifies the mean distance of the border from the left margin (default: no border). </dd>
-<dt><code>-right=</code><i>pixels</i></dt>
-<dd> Specifies the mean distance of the border from the right margin (default: no border). </dd>
-<dt><code>-top=</code><i>pixels</i></dt>
-<dd> Specifies the mean distance of the border from the top margin (default: no border). </dd>
-<dt><code>-bottom=</code><i>pixels</i></dt>
-<dd> Specifies the mean distance of the border from the bottom margin (default: no border). </dd>
-<dt><code>-width=</code><i>pixels</i></dt>
-<dd> Specifies the width of the image (default: 100). </dd>
-<dt><code>-height=</code><i>pixels</i></dt>
-<dd> Specifies the height of the image (default: 100). </dd>
-<dt><code>-bg=</code><i>color</i></dt>
-<dd> Background color. Specify this the same way you specify a color with<br/>
-&nbsp;&nbsp;<code>ppmmake</code>.&nbsp;&nbsp;Default is black. </dd>
-<dt><code>-fg=</code><i>color</i></dt>
-<dd> Foreground color. Specify this the same way you specify a color with<br/>
-&nbsp;&nbsp;<code>ppmmake</code>.&nbsp;&nbsp;Default is white. </dd>
-<dt><code>-var=</code><i>pixels</i></dt>
-<dd>
-&nbsp;Specifies the variance of the ragged border&nbsp;(default: 10). Must be a positive integer. Set <i>pixels</i> to 1 to get a straight border. </dd>
-<dt><code>-randomseed=</code><i>seed</i></dt>
-<dd> Use this option to initialize the pseudo-random number generator (the Standard C library <code>srand()</code> function) with <i>seed</i>. </dd>
-<p> Before Netpbm 10.61 (December 2012), this is called <code>-init</code>, and that still works. </p>
-<dt><code>-verbose</code></dt>
-<dd> Run <code>ppmrough</code> in verbose mode. It reports all parameters on Standard Error. </dd>
+<p>ppmrough – create PPM image of a single color rectangle with ragged edges on a different color background</p>
+ <h2>SYNOPSIS</h2>
+<p>ppmrough</p><p>[-left pixels]</p><p>[-right pixels]</p><p>[-top pixels]</p><p>[-bottom pixels]</p><p>[-width pixels]</p><p>[-height pixels]</p><p>[-bg colorspec]</p><p>[-fg colorspec]</p><p>[-var pixels]</p><p>[-randomseed seed]</p><p>[-verbose]</p><p>All options can be abbreviated to their shortest unique prefix. You may use two hyphens instead of one. You may separate an option name and its value with white space instead of an equals sign.</p><h2>DESCRIPTION</h2>
+<p>This program is part of <b><a href="/docs/linux/man/1-netpbm/">Netpbm</a></b>(1).</p>
+<p><b>ppmrough</b> generates a PPM image of the specified width and height. <br/> The image consists of a rectangle of the specified foreground color <br/> surrounded by borders of the specified size and background color, except <br/> that the boundary between the foreground rectangle and the borders is <br/> ragged. The ragged effect is random.</p>
+<p><b>ppmrough</b> writes the PPM image to Standard Output.</p>
+<p>The maxval of the output image is 255 (You can change this with <b>pamdepth</b>).</p>
+<p>Use the options <b>-left</b> or <b>-right</b>, respectively, to make vertical borders, and <b>-top</b> or <b>-bottom</b>, respectively, to generate horizontal borders inside the image. The value of each of these options is the minimum width of the border on that edge. Beyond that minimum, the width at any given location on that edge is random, varying along the edge in a fractal kind of way.</p>
+
+<p>Use the <b>-var</b> option to control the &quot;raggedness&quot; of the border. The lower its value, the smoother the border is. You can initialize the pseudo-random generator with the <b>-init</b> option.</p>
+<p>You could use <b>ppmrough</b> with <b>ppmtopgm</b> to create a PGM transparency mask and use it to roughen up the edges of another image.</p>
+ <h2>OPTIONS</h2>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>ppmrough</b> recognizes the following command line options:</p>
+
+<dl> 
+<dt><b>-width=</b><i>pixels</i></dt> 
+<dd>This specifies the width of the image in pixels (default: 100).  </dd> 
+<dt><b>-height=</b><i>pixels</i></dt> 
+<dd>This specifies the height of the image in pixels (default: 100).  </dd> 
+<dt><b>-left=</b><i>pixels</i></dt> 
+ 
+<dt><b>-right=</b><i>pixels</i></dt> 
+ 
+<dt><b>-top=</b><i>pixels</i></dt> 
+ 
+<dt><b>-bottom=</b><i>pixels</i></dt> 
+<dd>This option causes the program to create a left, right, top, or bottom border, respectively, at least <i>pixels</i> pixels wide, varying randomly beyond that. You may specify any combination of these.  </dd> 
+<dt><b>-bg=</b><i>colorspec</i></dt> 
+<dd>This is the background color, i.e. the color of the borders. <i>colorspec</i> is as described for the argument of the <b>pnm_parsecolor()</b> library routine . Default is black.  </dd> 
+<dt><b>-fg=</b><i>color</i></dt> 
+<dd>This specifies the foreground color, i.e. the color of the center of the mage -- everything but the borders. <i>colorspec</i> is as described for the argument of the <b>pnm_parsecolor()</b> library routine . Default is white.  </dd> 
+<dt><b>-var=</b><i>pixels</i></dt> 
+<dd>This specifies how ragged the borders are -- how much and how quickly its width varies along the image edge. Its specific meaning is complex, but the larger it is, the more the border varies. Zero means it does not vary at all -- the edge of the foreground is straight. <p>This must be a nonnegative integer. The default is 10.</p>  </dd> 
+<dt><b>-randomseed=</b><i>seed</i></dt> 
+<dd>Use this option to initialize the pseudo-random number generator with <i>seed</i>. <p>You can use this to cause the program to produce repeatable output.</p> <p>Before Netpbm 10.61 (December 2012), this is called <b>-init</b>, and that still works.</p>  </dd> 
+<dt><b>-verbose</b></dt> 
+<dd>Run <b>ppmrough</b> in verbose mode. It reports all parameters on Standard Error.    </dd>
+</dl> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-ppmmake/">ppmmake</a></b>(1), <b>pamcat</b>(1), <b><a href="/docs/linux/man/1-ppmtopgm/">ppmtopgm</a></b>(1), <b>ppm</b>(1),</p>
+ <h2>HISTORY</h2>
+<p>This program was added to Netpbm in Release 10.9 (September 2002).</p>
+ <h2>AUTHOR</h2>
+<p>Copyright (C) 2002 by Eckard Specht.</p> <h2>DOCUMENT SOURCE</h2>
+<p>This manual page was generated by the Netpbm tool 'makeman' from HTML source. The master documentation is at</p>
+<dl> 
+ 
+<dd><b>http://netpbm.sourceforge.net/doc/ppmrough.html</b></dd>
 </dl>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-ppmmake/">ppmmake</a></code>(1) , <code><a href="/docs/linux/man/1-pnmcat/">pnmcat</a></code>(1) , <code><a href="/docs/linux/man/1-ppmtopgm/">ppmtopgm</a></code>(1) , <code>ppm</code>(1) , </p>
-<h2>HISTORY</h2>
-<p> This program was added to Netpbm in Release 10.9 (September 2002). </p>
-<h2>AUTHOR</h2>
-<p> Copyright (C) 2002 by Eckard Specht. </p>

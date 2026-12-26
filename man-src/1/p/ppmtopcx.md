@@ -5,35 +5,51 @@ name: "ppmtopcx"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-ppmtopcx/"
-description: "ppmtopcx – convert a portable pixmap into a PCX file"
+description: "ppmtopcx – convert a PPM image to a PCX file"
 ---
 
-<p> ppmtopcx &#8211; convert a portable pixmap into a PCX file</p>
-<h2>SYNOPSIS</h2>
-<p> <code>ppmtopcx</code> [<code>-24bit</code>] [<code>-packed</code>] [<code>-xpos=</code><i>cols</i>] [<code>-ypos=</code><i>rows</i>] [<i>ppmfile</i>] </p>
-<h2>DESCRIPTION</h2>
-<p> Reads a PPM image as input. Produces a PCX file as output. The type of the PCX file depends on the number of colors in the pixmap:</p>
-<dl>
-<dt>16 colors or less:</dt>
-<dd> 1 bit/pixel, 1-4 planes.</dd>
-<dt>256 colors or less:</dt>
-<dd> 8 bits/pixel, 1 plane, colormap at the end of the file.</dd>
-<dt>More than 256 colors:</dt>
-<dd> 24bit truecolor file (8 bits/pixel, 3 planes).</dd></dl>
-<h2>OPTIONS</h2>
-<dl>
-<dt><code>-24bit</code></dt>
-<dd> Produce a 24bit truecolor file, even if the pixmap has 256 colors or less.</dd>
-<dt><code>-packed</code></dt>
-<dd> Use &quot;packed pixel&quot; format for files with 16 colors or less: 1, 2, or 4 bits/pixel, 1 plane.</dd>
-<dt><code>-xpos=</code><i>cols</i></dt>
-<dt><code>-ypos=</code><i>rows</i></dt>
-<dd> These options set the position of the image in some field (e.g. on a screen) in columns to the right of the left edge and rows below the top edge. The PCX format contains image position information. Don&#8217;t confuse this with the position of an area of interest within the image. For example, using <code>pnmpad</code> to add a 10 pixel left border to an image and then converting that image to PCX with xpos = 0 is not the same as converting the original image to PCX and setting xpos = 10. </dd>
-<p> The values may be from -32767 to 32768. </p>
-<p> The default for each is zero. </p>
+<p>ppmtopcx – convert a PPM image to a PCX file</p>
+ <h2>SYNOPSIS</h2>
+<p>ppmtopcx</p><p>[-24bit]</p><p>[-8bit]</p><p>[-packed]</p><p>[-stdpalette]</p><p>[-palette=palettefile]</p><p>[-planes=planes]</p><p>[-xpos=cols]</p><p>[-ypos=rows]</p><p>[ppmfile]</p><h2>DESCRIPTION</h2>
+<p>This program is part of <b><a href="/docs/linux/man/1-netpbm/">Netpbm</a></b>(1).</p>
+<p><b>ppmtopcx</b> reads a PPM image as input and produces a PCX file as output. The type of the PCX file depends on the number of colors in the input image:</p>
+
+<dl> 
+<dt>16 colors or fewer:</dt> 
+<dd>1 bit/pixel, 1-4 planes, colormap in header  </dd> 
+<dt>more than 16 colors, but no more than 256:</dt> 
+<dd>8 bits/pixel, 1 plane, colormap at the end of the file.  </dd> 
+<dt>More than 256 colors:</dt> 
+<dd>24bit truecolor file (8 bits/pixel, 3 planes).   </dd>
 </dl>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-pcxtoppm/">pcxtoppm</a></code>(1), <code><a href="/docs/linux/man/5-ppm/">ppm</a></code>(5) </p>
-<h2>AUTHORS</h2>
-<p> Copyright (C) 1994 by Ingo Wilken (Ingo.Wilken [at] informatik.uni-oldenburg.de)<br/>
- Based on previous work by Michael Davidson. </p>
+<p>You can override some of that and explicitly choose the format with the options below.</p>
+ <h2>OPTIONS</h2>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>ppmtopcx</b> recognizes the following command line options:</p>
+
+<dl> 
+<dt><b>-24bit</b></dt> 
+<dd>Produce a 24bit truecolor PCX file, even if the image has 256 colors or fewer.  </dd> 
+<dt><b>-8bit</b></dt> 
+<dd>Produce an 8bit (256 colors) PCX file, even if the image has 16 colors or fewer. <p>This option was added in Netpbm 10.18 (August 2003).</p>  </dd> 
+<dt><b>-packed</b></dt> 
+<dd>Use &quot;packed pixel&quot; format for files with 16 colors or fewer: 1, 2, or 4 bits/pixel, 1 plane.  </dd> 
+<dt><b>-stdpalette</b></dt> 
+<dd>Instead of computing a palette from the colors in the image, use a standard, built-in 16 color palette. If the image contains a color that is not in the standard palette, <b>ppmtopcx</b> fails. <p>The standard palette is not only a set of colors, but a specific mapping of palette indexes to colors. E.g. red is 4.</p> <p>You can use <b>pnmremap</b> with a suitable PPM image of the standard palette to adapt your image to use exactly those colors in the palette so that <b>ppmtopcx -stdpalette</b> will work on it.</p> <p>The file <b>pcxstd.ppm</b>, part of Netpbm, contains the standard palette.</p> <p>Although the PCX header tells exactly what palette is used in the file, some older PCX interpreters do not use that information. They instead assume the standard palette. If you don't use the <b>-stdpalette</b> option, <b>ppmtopcx</b>, <b>ppmtopcx</b> may create an image that uses a different palette (a rearrangement of the same colors) and then one of these older interpreters would interpret the colors in the image wrong.</p> <p>You cannot specify this option along with <b>-palette</b>.</p> <p>This option was new in Netpbm 10.22 (April 2004).</p>  </dd> 
+<dt><b>-palette=</b><i>palettefile</i></dt> 
+<dd>Instead of computing the palette from the colors in the image, use the palette from the file <i>palettefile</i>. If the palette contains a color that is not in that palette, <b>ppmtopcx</b> fails. <p>The palette file must be a PPM image that contains one pixel for each color in the palette. It doesn't matter what the aspect ratio of the palette image is. The order of the colors in the PCX palette is the order of the pixels in the PPM image in standard western reading order (left to right, top to bottom). If there is a duplicate color in the palette, <b>ppmtopcx</b> chooses between them arbitrarily in building the PCX raster.</p> <p>You would need this only if you have a PCX reader that can't read the palette that is in the PCX file and instead assumes some particular palette. See also the <b>-stdpalette</b> option.</p> <p>If your input image might contain colors other than those in your palette, you can convert the input image to one that contains only those colors in your palette with <b>pnmremap</b>.</p> <p>You cannot specify this along with <b>-stdpalette</b>.</p> <p>This option was new in Netpbhm 10.25 (October 2004).</p>  </dd> 
+<dt><b>-planes=</b><i>planes</i></dt> 
+<dd>Generate a PCX file with <i>planes</i> planes, even though the number of colors in the image could be represented in fewer. This makes the file larger, but some PCX interpreters are capable of processing only certain numbers of planes. <p>This is meaningful only when <b>ppmtopcx</b> generates an image in the 16 color palette format without packed pixels. Consequently, you cannot specify this option together with <b>-24bit</b> or <b>-8bit</b> or <b>-packed</b>.</p> <p>The valid values for <i>planes</i> are 1, 2, 3, and 4. By default, <b>ppmtopcx</b> chooses the smallest number of planes that can represent the colors in the image. E.g. if there are 5 colors, <b>ppmtopcx</b> chooses 3 planes.</p> <p>This option was new in Netpbm 10.21 (March 2004).</p>  </dd> 
+<dt><b>-xpos=</b><i>cols</i></dt> 
+ 
+<dt><b>-ypos=</b><i>rows</i></dt> 
+<dd>These options set the position of the image in some field (e.g. on a screen) in columns to the right of the left edge and rows below the top edge. The PCX format contains image position information. Don't confuse this with the position of an area of interest within the image. For example, using <b>pnmpad</b> to add a 10 pixel left border to an image and then converting that image to PCX with xpos = 0 is not the same as converting the original image to PCX and setting xpos = 10. <p>The values may be from -32767 to 32768.</p> <p>The default for each is zero.</p>    </dd>
+</dl> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-pcxtoppm/">pcxtoppm</a></b>(1), <b>ppm</b>(1)</p>
+ <h2>AUTHORS</h2>
+<p>Copyright (C) 1994 by Ingo Wilken (<i>Ingo.Wilken@informatik.uni-oldenburg.de</i>)</p>
+<p>Based on previous work by Michael Davidson.</p> <h2>DOCUMENT SOURCE</h2>
+<p>This manual page was generated by the Netpbm tool 'makeman' from HTML source. The master documentation is at</p>
+<dl> 
+ 
+<dd><b>http://netpbm.sourceforge.net/doc/ppmtopcx.html</b></dd>
+</dl>
