@@ -4,50 +4,50 @@ name: "go-packages"
 section: "7"
 letter: "g"
 url: "/docs/linux/man/7-go-packages/"
-description: "go - tool for managing Go source code"
+description: "packages – package lists and patterns"
 ---
 
-go - tool for managing Go source code
-
-<h2>Description</h2>
-
-Many commands apply to a set of packages: 
-
- <pre> go action [packages]</pre>Usually, [packages] is a list of import paths. 
-
- An import path that is a rooted path or that begins with a . or .. element is interpreted as a file system path and denotes the package in that directory. 
-
- Otherwise, the import path P denotes the package found in the directory DIR/src/P for some DIR listed in the GOPATH environment variable (For more details see: 'go help gopath'). 
-
- If no import paths are given, the action applies to the package in the current directory. 
-
- There are four reserved names for paths that should not be used for packages to be built with the go tool:
-<dl><dt>&bull;
-</dt><dd>&quot;main&quot; denotes the top-level package in a stand-alone executable.
-</dd><dt>&bull;
-</dt><dd>&quot;all&quot; expands to all packages found in all the GOPATH trees. For example, 'go list all' lists all the packages on the local system. When using modules, &quot;all&quot; expands to all packages in the main module and their dependencies, including dependencies needed by tests of any of those.
-</dd><dt>&bull;
-</dt><dd>&quot;std&quot; is like all but expands to just the packages in the standard Go library.
-</dd><dt>&bull;
-</dt><dd>&quot;cmd&quot; expands to the Go repository's commands and their internal libraries.</dd></dl>
- 
-
- Import paths beginning with &quot;cmd/&quot; only match source code in the Go repository. 
-
- An import path is a pattern if it includes one or more &quot;...&quot; wildcards, each of which can match any string, including the empty string and strings containing slashes. Such a pattern expands to all package directories found in the GOPATH trees with names matching the patterns. 
-
- To make common patterns more convenient, there are two special cases. First, /... at the end of the pattern can match an empty string, so that net/... matches both net and packages in its subdirectories, like net/http. Second, any slash-separated pattern element containing a wildcard never participates in a match of the &quot;vendor&quot; element in the path of a vendored package, so that ./... does not match packages in subdirectories of ./vendor or ./mycode/vendor, but ./vendor/... and ./mycode/vendor/... do. Note, however, that a directory named vendor that itself contains code is not a vendored package: cmd/vendor would be a command named vendor, and the pattern cmd/... matches it. See golang.org/s/go15vendor for more about vendoring. 
-
- An import path can also name a package to be downloaded from a remote repository. Run 'go help importpath' for details. 
-
- Every package in a program must have a unique import path. By convention, this is arranged by starting each path with a unique prefix that belongs to you. For example, paths used internally at Google all begin with 'google', and paths denoting remote repositories begin with the path to the code, such as 'github.com/user/repo'. 
-
- Packages in a program need not have unique package names, but there are two reserved package names with special meaning. The name main indicates a command, not a library. Commands are built into binaries and cannot be imported. The name documentation indicates documentation for a non-Go program in the directory. Files in package documentation are ignored by the go command. 
-
- As a special case, if the package list is a list of .go files from a single directory, the command is applied to a single synthesized package made up of exactly those files, ignoring any build constraints in those files and ignoring any other files in the directory. 
-
- Directory and file names that begin with &quot;.&quot; or &quot;_&quot; are ignored by the go tool, as are directories named &quot;testdata&quot;.
-
-<h2>Author</h2>
-
-This manual page was written by Michael Stapelberg &lt;stapelberg [at] debian.org&gt; and is maintained by the Debian Go Compiler Team &lt;team+go-compiler [at] tracker.debian.org&gt; based on the output of 'go help packages' for the Debian project (and may be used by others).
+<p>packages – package lists and patterns</p> <h2>DESCRIPTION</h2>
+<p>Many commands apply to a set of packages:</p>
+<p><b>go</b> &lt;<i>action</i>&gt; [<i>packages</i>]</p>
+<p>Usually, [<i>packages</i>] is a list of package patterns, which can take several forms:</p>
+<ul> <li>A relative or absolute path to a file system directory, which can contain “...” wildcard elements.</li> <li>An import path, which can also contain “...” wildcard elements.</li> <li>A reserved name that expands to a set of packages</li> <li>A list of files</li>
+</ul>
+<p>If no import paths are given, the action applies to the package in the current directory.</p>
+<p>“...” elements in filesystem or import paths expand to match 0 or more path elements. Specific rules are described below.</p>
+<p>File system patterns</p>
+<p>Patterns beginning with a file system root like / on Unixes, or a volume name like C: on Windows are interpreted as absolute file system paths. Patterns beginning with a “.” or “..” element are interpreted as relative file system paths. File system paths denote the package contained within the given directory.</p>
+<p>Relative paths can be used as a shorthand on the command line. If you are working in the directory containing the code imported as “unicode” and want to run the tests for “unicode/utf8”, you can type “go test ./utf8” instead of needing to specify the full path. Similarly, in the reverse situation, “go test ..” will test “unicode” from the “unicode/utf8” directory. Relative patterns are also allowed, such as “go test ./...” to test all subdirectories.</p>
+<p>File system patterns expanded with the “...” wildcard exclude the following:</p>
+<ul> <li>Directories named “vendor”</li> <li>Directories named “testdata”</li> <li>Files and directories with names beginning with “_” or “.”</li> <li>Directories that contain a go.mod file</li> <li>Directories matching an ignore directive in a module’s go.mod file</li>
+</ul>
+<p>These can be included by either using them in the prefix, or changing into the directories. For example, “./...” won’t match a “./testdata/foo” package, but “./testdata/...” will.</p>
+<p>Directories containing other go modules, which are denoted by the presence of a go.mod file, can only be matched by changing the working directory into module.</p>
+<p>Import path patterns</p>
+<p>Patterns may be import paths as described in “go help importpath”. Import path patterns natch the packages from modules in the build list. The “build list” is the list of module versions used for a build. See https://go.dev/ref/mod#glos-build-list for more details.</p>
+<p>Some commands accept versioned package patterns, such as:</p>
+<p>“example.com/my/module@v1.2.3”</p>
+<p>These describe the matching package at the given version, independent of the versions used by the current module.</p>
+<p>Import path patterns may also use a “...” wildcard, such as:</p>
+<p>“example.com/my/module/...”.</p>
+<p>This can be combined with the version specifier such as:</p>
+<p>“example.com/my/module/...@latest”.</p>
+<p>Import path pattern expansion with “...” depends on context:</p>
+<ul> <li>“prefix/...” matches all packages in modules in the build list that share the prefix, even if they belong to different modules.</li> <li>patterns that include a version specifier such as in “prefix/...@latest” only match packages from the module that “prefix” belongs to.</li>
+</ul>
+<p>Reserved names</p>
+<p>The following reserved names expand to a set of packages:</p>
+<ul> <li>“work” expands to all packages in the main module (or workspace modules).</li> <li>“tool” expands to the tools defined in the current module’s go.mod file.</li> <li>“all” expands to all packages in the main module (or workspace modules) and their dependencies, including dependencies needed by tests of any of those. In the legacy GOPATH mode, “all” expands to all packages found in all the GOPATH trees.</li> <li>“std” expands to all the packages in the standard library and their internal libraries.</li> <li>“cmd” expands to the Go repository’s commands and their internal libraries.</li>
+</ul>
+<p>List of .go files</p>
+<p>If the pattern is a list of Go files rather than a complete package, the go command synthesizes a virtual package named “command-line-arguments” containing just the given files. In most cases, it is an error to do so (e.g. “go build main.go” or “go build *.go”). Instead prefer to operate on complete packages (directories), such as: “go build .”</p>
+<p>Package names</p>
+<p>Packages are identified by their import path. Import paths for packages in the standard library use their relative path under “$GOROOT/src”. Import paths for all other packages are a combination of their module name and their relative directory path within the module. Within a program, all packages must be identified by a unique import path.</p>
+<p>Packages also have names, declared with the “package” keyword in a .go file, and used as the identifier when imported by another package. By convention, the names of importable packages match the last element of their import path, generally the name of the directory containing the package.</p>
+<p>Package names do not have to be unique within a module, but packages that share the same name can’t be imported together without one of them being aliased to a different name.</p>
+<p>As the go command primarily operates on directories, all non test .go files within a directory (excluding subdirectories) should share the same package declaration. Test files may suffix their package declaration with “_test”, tests in these files are compiled as a separate package and don’t have access to unexported identifiers of their corresponding package. See “go help test” and “go help testflag” for details.</p>
+<p>There following package names have special meanings:</p>
+<ul> <li>“main” denotes the top-level package in a stand-alone executable. “main” packages cannot be imported.</li> <li>“documentation” indicates documentation for a non-Go program in the directory. Files in package documentation are ignored by the go command.</li> <li>“_test” suffix in “*_test.go” files. These form a separate test package that only has access to the colocated package’s exported identifiers. See “go doc testing” for details.</li>
+</ul>
+<p>For more information about import paths, see “go help importpath”.</p> <h2>AUTHOR</h2>
+<p>This manual page was created using help2man and afterwards updating the output. It is maintained by the Debian Go Compiler Team &lt;team+go-compiler@tracker.debian.org&gt; for the Debian project (and may be used by others).</p>

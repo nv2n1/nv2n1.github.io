@@ -46831,9 +46831,9 @@
 {"id": 341585, "section": "5", "name": "greylist-conf", "url": "/docs/linux/man/5-greylist-conf/", "title": "greylist-conf(5)", "description": "greylist.conf – milter-greylist configuration file"}
 {"id": 341586, "section": "5", "name": "greylist", "url": "/docs/linux/man/5-greylist/", "title": "greylist(5)", "description": "greylist.conf – milter-greylist configuration file"}
 {"id": 341587, "section": "5", "name": "groff_filenames", "url": "/docs/linux/man/5-groff_filenames/", "title": "groff_filenames(5)", "description": "groff_filenames – filename extensions for roff and groff"}
-{"id": 341588, "section": "5", "name": "groff_font", "url": "/docs/linux/man/5-groff_font/", "title": "groff_font(5)", "description": "groff_font – format of groff device and font description files"}
-{"id": 341589, "section": "5", "name": "groff_out", "url": "/docs/linux/man/5-groff_out/", "title": "groff_out(5)", "description": "groff_out – groff intermediate output format"}
-{"id": 341590, "section": "5", "name": "groff_tmac", "url": "/docs/linux/man/5-groff_tmac/", "title": "groff_tmac(5)", "description": "groff_tmac – macro files in the roff typesetting system"}
+{"id": 341588, "section": "5", "name": "groff_font", "url": "/docs/linux/man/5-groff_font/", "title": "groff_font(5)", "description": "groff_font – GNU roff device and font description files"}
+{"id": 341589, "section": "5", "name": "groff_out", "url": "/docs/linux/man/5-groff_out/", "title": "groff_out(5)", "description": "groff_out – GNU roff device-independent page description language"}
+{"id": 341590, "section": "5", "name": "groff_tmac", "url": "/docs/linux/man/5-groff_tmac/", "title": "groff_tmac(5)", "description": "groff_tmac – macro files in the GNU roff typesetting system"}
 {"id": 341591, "section": "5", "name": "group-conf", "url": "/docs/linux/man/5-group-conf/", "title": "group-conf(5)", "description": "group.conf – configuration file for the pam_group module"}
 {"id": 341592, "section": "5", "name": "group", "url": "/docs/linux/man/5-group/", "title": "group(5)", "description": "group – user group file"}
 {"id": 341593, "section": "5", "name": "groups-conf", "url": "/docs/linux/man/5-groups-conf/", "title": "groups-conf(5)", "description": "groups.conf – Configuration file for ClusterShell node groups"}
@@ -47258,7 +47258,7 @@
 {"id": 342014, "section": "5", "name": "package", "url": "/docs/linux/man/5-package/", "title": "package(5)", "description": "The most important things in your package.json are the name and version fields. Those are actually required, and your package won't install without them. The name and version together form an ident..."}
 {"id": 342015, "section": "5", "name": "pam-conf", "url": "/docs/linux/man/5-pam-conf/", "title": "pam-conf(5)", "description": "pam.conf, pam.d – PAM configuration files"}
 {"id": 342016, "section": "5", "name": "pam-d", "url": "/docs/linux/man/5-pam-d/", "title": "pam-d(5)", "description": "pam.conf, pam.d – PAM configuration files"}
-{"id": 342017, "section": "5", "name": "pam", "url": "/docs/linux/man/5-pam/", "title": "pam(5)", "description": "pam – portable arbitrary map file format"}
+{"id": 342017, "section": "5", "name": "pam", "url": "/docs/linux/man/5-pam/", "title": "pam(5)", "description": "pam – Netpbm common 2-dimensional bitmap format"}
 {"id": 342018, "section": "5", "name": "pam_afs_session", "url": "/docs/linux/man/5-pam_afs_session/", "title": "pam_afs_session(5)", "description": "pam_afs_session – AFS PAG and token PAM module"}
 {"id": 342019, "section": "5", "name": "pam_env-conf", "url": "/docs/linux/man/5-pam_env-conf/", "title": "pam_env-conf(5)", "description": "pam_env.conf, environment – the environment variables config files"}
 {"id": 342020, "section": "5", "name": "pam_env", "url": "/docs/linux/man/5-pam_env/", "title": "pam_env(5)", "description": "pam_env.conf – the environment variables config file"}
@@ -47275,7 +47275,7 @@
 {"id": 342031, "section": "5", "name": "passwdqc-conf", "url": "/docs/linux/man/5-passwdqc-conf/", "title": "passwdqc-conf(5)", "description": "passwdqc.conf – libpasswdqc configuration file"}
 {"id": 342032, "section": "5", "name": "passwdqc", "url": "/docs/linux/man/5-passwdqc/", "title": "passwdqc(5)", "description": "passwdqc.conf – libpasswdqc configuration file"}
 {"id": 342033, "section": "5", "name": "password-auth-ac", "url": "/docs/linux/man/5-password-auth-ac/", "title": "password-auth-ac(5)", "description": "system-auth-ac, password-auth-ac, smartcard-auth-ac, fingerprint-auth-ac, postlogin-ac – Common configuration files for PAMified services written by authconfig(8)"}
-{"id": 342034, "section": "5", "name": "pbm", "url": "/docs/linux/man/5-pbm/", "title": "pbm(5)", "description": "pbm – portable bitmap file format"}
+{"id": 342034, "section": "5", "name": "pbm", "url": "/docs/linux/man/5-pbm/", "title": "pbm(5)", "description": "pbm – Netpbm bi-level image format"}
 {"id": 342035, "section": "5", "name": "pcap-savefile", "url": "/docs/linux/man/5-pcap-savefile/", "title": "pcap-savefile(5)", "description": "pcap-savefile – libpcap savefile format"}
 {"id": 342036, "section": "5", "name": "pci-ids", "url": "/docs/linux/man/5-pci-ids/", "title": "pci-ids(5)", "description": "pci.ids – list of known identifiers related to PCI devices"}
 {"id": 342037, "section": "5", "name": "pcp-archive", "url": "/docs/linux/man/5-pcp-archive/", "title": "pcp-archive(5)", "description": "pcp-archive – Archive Files for Performance Co-Pilot"}
@@ -47286,7 +47286,7 @@
 {"id": 342042, "section": "5", "name": "pear-conf", "url": "/docs/linux/man/5-pear-conf/", "title": "pear-conf(5)", "description": "pear.conf – configuration file for PEAR applications."}
 {"id": 342043, "section": "5", "name": "perfevent-conf", "url": "/docs/linux/man/5-perfevent-conf/", "title": "perfevent-conf(5)", "description": "perfevent.conf – the Performance Co-Pilot perfevent PMDA configuration file"}
 {"id": 342044, "section": "5", "name": "pfm", "url": "/docs/linux/man/5-pfm/", "title": "pfm(5)", "description": "PFM – PFM graphic image file format"}
-{"id": 342045, "section": "5", "name": "pgm", "url": "/docs/linux/man/5-pgm/", "title": "pgm(5)", "description": "pgm – portable graymap file format"}
+{"id": 342045, "section": "5", "name": "pgm", "url": "/docs/linux/man/5-pgm/", "title": "pgm(5)", "description": "pgm – Netpbm grayscale image format"}
 {"id": 342046, "section": "5", "name": "pgsql_table", "url": "/docs/linux/man/5-pgsql_table/", "title": "pgsql_table(5)", "description": "pgsql_table – Postfix PostgreSQL client configuration"}
 {"id": 342047, "section": "5", "name": "pingd-conf", "url": "/docs/linux/man/5-pingd-conf/", "title": "pingd-conf(5)", "description": "pingd.conf – pingd configuration file"}
 {"id": 342048, "section": "5", "name": "pipewire-conf", "url": "/docs/linux/man/5-pipewire-conf/", "title": "pipewire-conf(5)", "description": "pipewire.conf – The PipeWire server configuration file"}
@@ -47305,7 +47305,7 @@
 {"id": 342061, "section": "5", "name": "pmview", "url": "/docs/linux/man/5-pmview/", "title": "pmview(5)", "description": "pmview – configuration file format for performance"}
 {"id": 342062, "section": "5", "name": "png", "url": "/docs/linux/man/5-png/", "title": "png(5)", "description": "png – Portable Network Graphics (PNG) format"}
 {"id": 342063, "section": "5", "name": "png12", "url": "/docs/linux/man/5-png12/", "title": "png12(5)", "description": ""}
-{"id": 342064, "section": "5", "name": "pnm", "url": "/docs/linux/man/5-pnm/", "title": "pnm(5)", "description": ""}
+{"id": 342064, "section": "5", "name": "pnm", "url": "/docs/linux/man/5-pnm/", "title": "pnm(5)", "description": "pnm – Netpbm superformat"}
 {"id": 342065, "section": "5", "name": "po4a-build-conf", "url": "/docs/linux/man/5-po4a-build-conf/", "title": "po4a-build-conf(5)", "description": ""}
 {"id": 342066, "section": "5", "name": "poolset", "url": "/docs/linux/man/5-poolset/", "title": "poolset(5)", "description": "poolset – persistent memory pool configuration file format"}
 {"id": 342067, "section": "5", "name": "postconf", "url": "/docs/linux/man/5-postconf/", "title": "postconf(5)", "description": "postconf – Postfix configuration parameters"}
@@ -47316,7 +47316,7 @@
 {"id": 342072, "section": "5", "name": "powerman-dev", "url": "/docs/linux/man/5-powerman-dev/", "title": "powerman-dev(5)", "description": "powerman.dev – PowerMan device specification files"}
 {"id": 342073, "section": "5", "name": "powerman", "url": "/docs/linux/man/5-powerman/", "title": "powerman(5)", "description": "powerman.dev – PowerMan device specification files"}
 {"id": 342074, "section": "5", "name": "ppdcfile", "url": "/docs/linux/man/5-ppdcfile/", "title": "ppdcfile(5)", "description": "ppdcfile – cups ppd compiler source file format (deprecated)"}
-{"id": 342075, "section": "5", "name": "ppm", "url": "/docs/linux/man/5-ppm/", "title": "ppm(5)", "description": "ppm – portable pixmap file format"}
+{"id": 342075, "section": "5", "name": "ppm", "url": "/docs/linux/man/5-ppm/", "title": "ppm(5)", "description": "PPM – Netpbm color image format"}
 {"id": 342076, "section": "5", "name": "pppoe-conf", "url": "/docs/linux/man/5-pppoe-conf/", "title": "pppoe-conf(5)", "description": "ifcfg-ppp0 – Configuration file used by"}
 {"id": 342077, "section": "5", "name": "pppoe", "url": "/docs/linux/man/5-pppoe/", "title": "pppoe(5)", "description": "ifcfg-ppp0 – Configuration file used by"}
 {"id": 342078, "section": "5", "name": "pptpd-conf", "url": "/docs/linux/man/5-pptpd-conf/", "title": "pptpd-conf(5)", "description": "pptpd.conf – PPTP VPN daemon configuration"}
@@ -47906,7 +47906,7 @@
 {"id": 342665, "section": "5", "name": "terminal-colors", "url": "/docs/linux/man/5-terminal-colors/", "title": "terminal-colors(5)", "description": "terminal-colors.d – Configure output colorization for various utilities"}
 {"id": 342666, "section": "5", "name": "terminator_config", "url": "/docs/linux/man/5-terminator_config/", "title": "terminator_config(5)", "description": "~/.config/terminator/config – the config file for Terminator terminal emulator."}
 {"id": 342667, "section": "5", "name": "terminfo", "url": "/docs/linux/man/5-terminfo/", "title": "terminfo(5)", "description": "terminfo – terminal capability database"}
-{"id": 342668, "section": "5", "name": "texinfo", "url": "/docs/linux/man/5-texinfo/", "title": "texinfo(5)", "description": ""}
+{"id": 342668, "section": "5", "name": "texinfo", "url": "/docs/linux/man/5-texinfo/", "title": "texinfo(5)", "description": "texinfo – software documentation system"}
 {"id": 342669, "section": "5", "name": "thermal-conf-xml", "url": "/docs/linux/man/5-thermal-conf-xml/", "title": "thermal-conf-xml(5)", "description": "thermal-conf.xml – Configuration file for thermal daemon"}
 {"id": 342670, "section": "5", "name": "tigrc", "url": "/docs/linux/man/5-tigrc/", "title": "tigrc(5)", "description": "tigrc – Tig configuration file"}
 {"id": 342671, "section": "5", "name": "time-conf", "url": "/docs/linux/man/5-time-conf/", "title": "time-conf(5)", "description": "time.conf – configuration file for the pam_time module"}
@@ -47952,7 +47952,7 @@
 {"id": 342711, "section": "5", "name": "umax_pp", "url": "/docs/linux/man/5-umax_pp/", "title": "umax_pp(5)", "description": "sane-umax_pp – SANE backend for Umax Astra parallel port flatbed scanners"}
 {"id": 342712, "section": "5", "name": "unbound-conf", "url": "/docs/linux/man/5-unbound-conf/", "title": "unbound-conf(5)", "description": "unbound.conf – Unbound configuration file."}
 {"id": 342713, "section": "5", "name": "unicharambigs", "url": "/docs/linux/man/5-unicharambigs/", "title": "unicharambigs(5)", "description": "unicharambigs – Tesseract unicharset ambiguities"}
-{"id": 342714, "section": "5", "name": "unicharset", "url": "/docs/linux/man/5-unicharset/", "title": "unicharset(5)", "description": "unicharset – character properties file used by"}
+{"id": 342714, "section": "5", "name": "unicharset", "url": "/docs/linux/man/5-unicharset/", "title": "unicharset(5)", "description": "unicharset – character properties file used by tesseract(1)"}
 {"id": 342715, "section": "5", "name": "unlang", "url": "/docs/linux/man/5-unlang/", "title": "unlang(5)", "description": "unlang – FreeRADIUS Processing un-language"}
 {"id": 342716, "section": "5", "name": "up2date", "url": "/docs/linux/man/5-up2date/", "title": "up2date(5)", "description": "up2date – Configuration file for Red Hat Satellite client programs."}
 {"id": 342717, "section": "5", "name": "update-initramfs-conf", "url": "/docs/linux/man/5-update-initramfs-conf/", "title": "update-initramfs-conf(5)", "description": "update-initramfs.conf – configuration file for update-initramfs"}
@@ -48277,7 +48277,7 @@
 {"id": 343037, "section": "7", "name": "address_families", "url": "/docs/linux/man/7-address_families/", "title": "address_families(7)", "description": "address_families – socket address families (domains)"}
 {"id": 343038, "section": "7", "name": "aio", "url": "/docs/linux/man/7-aio/", "title": "aio(7)", "description": "aio – POSIX asynchronous I/O overview"}
 {"id": 343039, "section": "7", "name": "all-swaps", "url": "/docs/linux/man/7-all-swaps/", "title": "all-swaps(7)", "description": "all-swaps – event signalling that all swap partitions have been activated"}
-{"id": 343040, "section": "7", "name": "alsactl_init", "url": "/docs/linux/man/7-alsactl_init/", "title": "alsactl_init(7)", "description": "alsactl_init – alsa control management – initialization"}
+{"id": 343040, "section": "7", "name": "alsactl_init", "url": "/docs/linux/man/7-alsactl_init/", "title": "alsactl_init(7)", "description": "alsactl_init – alsa control management - initialization"}
 {"id": 343068, "section": "7", "name": "amanda-applications", "url": "/docs/linux/man/7-amanda-applications/", "title": "amanda-applications(7)", "description": "amanda-applications – Application-api for amanda"}
 {"id": 343069, "section": "7", "name": "amanda-auth", "url": "/docs/linux/man/7-amanda-auth/", "title": "amanda-auth(7)", "description": "amanda-auth – Communication/Authentication methods between Amanda server and client"}
 {"id": 343070, "section": "7", "name": "amanda-changers", "url": "/docs/linux/man/7-amanda-changers/", "title": "amanda-changers(7)", "description": "amanda-changers – Configuring and Using Amanda Changers"}
@@ -48468,14 +48468,14 @@
 {"id": 343330, "section": "7", "name": "gnome-options", "url": "/docs/linux/man/7-gnome-options/", "title": "gnome-options(7)", "description": "gnome-options – Standard Command Line Options for GNOME 2 Programs"}
 {"id": 343331, "section": "7", "name": "gnupg", "url": "/docs/linux/man/7-gnupg/", "title": "gnupg(7)", "description": "gnupg – The GNU Privacy Guard suite of programs"}
 {"id": 343332, "section": "7", "name": "gnupg2", "url": "/docs/linux/man/7-gnupg2/", "title": "gnupg2(7)", "description": "GnuPG – The GNU Privacy Guard suite of programs"}
-{"id": 343333, "section": "7", "name": "go-packages", "url": "/docs/linux/man/7-go-packages/", "title": "go-packages(7)", "description": ""}
+{"id": 343333, "section": "7", "name": "go-packages", "url": "/docs/linux/man/7-go-packages/", "title": "go-packages(7)", "description": "packages – package lists and patterns"}
 {"id": 343334, "section": "7", "name": "go-path", "url": "/docs/linux/man/7-go-path/", "title": "go-path(7)", "description": ""}
 {"id": 343335, "section": "7", "name": "go-remote", "url": "/docs/linux/man/7-go-remote/", "title": "go-remote(7)", "description": "go – tool for managing Go source code"}
-{"id": 343336, "section": "7", "name": "go-testflag", "url": "/docs/linux/man/7-go-testflag/", "title": "go-testflag(7)", "description": "go – tool for managing Go source code"}
-{"id": 343337, "section": "7", "name": "go-testfunc", "url": "/docs/linux/man/7-go-testfunc/", "title": "go-testfunc(7)", "description": ""}
+{"id": 343336, "section": "7", "name": "go-testflag", "url": "/docs/linux/man/7-go-testflag/", "title": "go-testflag(7)", "description": "testflag – testing flags"}
+{"id": 343337, "section": "7", "name": "go-testfunc", "url": "/docs/linux/man/7-go-testfunc/", "title": "go-testfunc(7)", "description": "testfunc – testing functions"}
 {"id": 343338, "section": "7", "name": "gpm-types", "url": "/docs/linux/man/7-gpm-types/", "title": "gpm-types(7)", "description": "gpm-types – pointer types (mice, tablets, etc.) managed by gpm. The information below is extracted from the texinfo file, which is the preferred source of information."}
 {"id": 343340, "section": "7", "name": "graphviz", "url": "/docs/linux/man/7-graphviz/", "title": "graphviz(7)", "description": "graphviz – rich set of graph drawing tools"}
-{"id": 343341, "section": "7", "name": "groff", "url": "/docs/linux/man/7-groff/", "title": "groff(7)", "description": "groff – a short reference for the GNU roff language"}
+{"id": 343341, "section": "7", "name": "groff", "url": "/docs/linux/man/7-groff/", "title": "groff(7)", "description": "groff – GNU roff language reference"}
 {"id": 343342, "section": "7", "name": "groff_char", "url": "/docs/linux/man/7-groff_char/", "title": "groff_char(7)", "description": "groff_char – GNU roff special character and glyph repertoire"}
 {"id": 343343, "section": "7", "name": "groff_diff", "url": "/docs/linux/man/7-groff_diff/", "title": "groff_diff(7)", "description": "groff_diff – differences between GNU roff and AT&T troff"}
 {"id": 343344, "section": "7", "name": "groff_hdtbl", "url": "/docs/linux/man/7-groff_hdtbl/", "title": "groff_hdtbl(7)", "description": "groff_hdtbl – Heidelberger table macros for GNU roff"}
