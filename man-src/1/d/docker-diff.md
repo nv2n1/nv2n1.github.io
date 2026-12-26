@@ -8,12 +8,11 @@ url: "/docs/linux/man/1-docker-diff/"
 description: "docker-diff – Inspect changes to files or directories on a container's filesystem"
 ---
 
-<p> docker-diff &#8211; Inspect changes to files or directories on a container&#8217;s filesystem </p>
-<h2>SYNOPSIS</h2>
-<p> <code>docker diff CONTAINER</code> </p>
-<h2>DESCRIPTION</h2>
-<p> Alias for docker container diff. </p>
-<h2>OPTIONS</h2>
-<p> <code>-h</code>, <code>--help</code>[=false] <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>help for diff</p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-docker/">docker</a>(1)</code> </p>
+<p>docker-diff – Inspect changes to files or directories on a container's filesystem</p>
+
+ <h2>SYNOPSIS</h2>
+<pre><code>docker diff CONTAINER</code></pre><h2>DESCRIPTION</h2>
+<p>Alias for <b>docker container diff</b>.</p>
+
+ <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-docker/">docker</a>(1)</b></p>

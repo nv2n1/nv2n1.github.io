@@ -8,13 +8,14 @@ url: "/docs/linux/man/1-docker-export/"
 description: "docker-export – Export a container's filesystem as a tar archive"
 ---
 
-<p> docker-export &#8211; Export a container&#8217;s filesystem as a tar archive </p>
-<h2>SYNOPSIS</h2>
-<p> <code>docker export [OPTIONS] CONTAINER</code> </p>
-<h2>DESCRIPTION</h2>
-<p> Alias for docker container export. </p>
-<h2>OPTIONS</h2>
-<p> <code>-h</code>, <code>--help</code>[=false] <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>help for export</p>
-<p> <code>-o</code>, <code>--output</code>=&quot;&quot; <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Write to a file, instead of STDOUT</p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-docker/">docker</a>(1)</code> </p>
+<p>docker-export – Export a container's filesystem as a tar archive</p>
+
+ <h2>SYNOPSIS</h2>
+<pre><code>docker export [OPTIONS] CONTAINER</code></pre><h2>DESCRIPTION</h2>
+<p>Alias for <b>docker container export</b>.</p>
+
+ <h2>OPTIONS</h2>
+<p><b>-o</b>, <b>--output</b>=&quot;&quot; 	Write to a file, instead of STDOUT</p>
+
+ <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-docker/">docker</a>(1)</b></p>
