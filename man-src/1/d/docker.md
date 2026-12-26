@@ -8,50 +8,47 @@ url: "/docs/linux/man/1-docker/"
 description: "docker – Docker image and container command line interface"
 ---
 
-<p> docker &#8211; Docker image and container command line interface </p>
-<h2>SYNOPSIS</h2>
-<p> <code>docker</code> [OPTIONS] COMMAND [ARG&#8230;] </p>
-<p> <code>docker</code> [--help|-v|&#8211;version] </p>
-<h2>DESCRIPTION</h2>
-<p> <code>docker</code> is a client for interacting with the daemon (see <code><a href="/docs/linux/man/8-dockerd/">dockerd</a>(8)</code>) through the CLI. </p>
-<p> The Docker CLI has over 30 commands. The commands are listed below and each has its own man page which explain usage and arguments. </p>
-<p> To see the man page for a command run <code>man docker </code>. </p>
-<h2>OPTIONS</h2>
-<p> <code>--help</code><br/>
-&nbsp;&nbsp;Print usage statement </p>
-<p> <code>--config</code>=&quot;&quot;<br/>
-&nbsp;&nbsp;Specifies the location of the Docker client configuration files. The default is&nbsp;&#8216;~/.docker&#8217;. </p>
-<p> <code>-D</code>, <code>--debug</code>=<i>true</i>|<i>false</i><br/>
-&nbsp;&nbsp;Enable debug mode. Default is false. </p>
-<p> <code>-H</code>, <code>--host</code>=[<i><a href="unix:///var/run/docker.sock">unix:///var/run/docker.sock</a></i>]: <a href="tcp://[host]:[port][path]">tcp://[host]:[port][path]</a> to bind or <a href="unix://[/path/to/socket]">unix://[/path/to/socket]</a> to use.<br/>
-&nbsp;&nbsp;The socket(s)&nbsp;to bind to in daemon mode specified using one or more<br/>
-&nbsp;&nbsp;<a href="tcp://host:port/path,">tcp://host:port/path,</a>&nbsp;<a href="unix:///path/to/socket,">unix:///path/to/socket,</a>&nbsp;fd://*&nbsp;or fd://socketfd.<br/>
-&nbsp;&nbsp;If the tcp port is not specified, then it will default to either 2375 when<br/>
-&nbsp;&nbsp;&#8211;tls is off, or 2376 when --tls is on, or --tlsverify is specified. </p>
-<p> <code>-l</code>, <code>--log-level</code>=&quot;<i>debug</i>|<i>info</i>|<i>warn</i>|<i>error</i>|<i>fatal</i>&quot;<br/>
-&nbsp;&nbsp;Set the logging level. Default is info. </p>
-<p> <code>--tls</code>=<i>true</i>|<i>false</i><br/>
-&nbsp;&nbsp;Use TLS;&nbsp;implied by --tlsverify. Default is false. </p>
-<p> <code>--tlscacert</code>=<i>~/.docker/ca.pem</i><br/>
-&nbsp;&nbsp;Trust certs signed only by this CA. </p>
-<p> <code>--tlscert</code>=<i>~/.docker/cert.pem</i><br/>
-&nbsp;&nbsp;Path to TLS certificate file. </p>
-<p> <code>--tlskey</code>=<i>~/.docker/key.pem</i><br/>
-&nbsp;&nbsp;Path to TLS key file. </p>
-<p> <code>--tlsverify</code>=<i>true</i>|<i>false</i><br/>
-&nbsp;&nbsp;Use TLS and verify the remote&nbsp;(daemon: verify client, client: verify daemon).<br/>
-&nbsp;&nbsp;Default is false. </p>
-<p> <code>-v</code>, <code>--version</code>=<i>true</i>|<i>false</i><br/>
-&nbsp;&nbsp;Print version information and quit. Default is false. </p>
-<h2>COMMANDS</h2>
-<p> Use &quot;docker help&quot; or &quot;docker --help&quot; to get an overview of available commands. </p>
-<h2>EXAMPLES</h2>
-<p> For specific client examples please see the man page for the specific Docker command. For example: </p>
-<dl>
-<dd>
-<pre>
-man docker-run
+<p>docker – Docker image and container command line interface</p>
+
+ <h2>SYNOPSIS</h2>
+<p>docker [OPTIONS] COMMAND [ARG...]</p><p>docker [--help|-v|--version]</p><h2>DESCRIPTION</h2>
+<p><b>docker</b> is a client for interacting with the daemon (see <b><a href="/docs/linux/man/8-dockerd/">dockerd</a>(8)</b>) through the CLI.</p>
+
+<p>The Docker CLI has over 30 commands. The commands are listed below and each has its own man page which explains usage and arguments.</p>
+
+<p>To see the man page for a command run <b>man docker </b>.</p>
+
+ <h2>OPTIONS</h2>
+<p><b>--help</b> <br/> Print usage statement</p>
+
+<p><b>--config</b>=&quot;&quot; <br/> Specifies the location of the Docker client configuration files. The default is '~/.docker'.</p>
+
+<p><b>-D</b>, <b>--debug</b>=<i>true</i>|<i>false</i> <br/> Enable debug mode. Default is false.</p>
+
+<p><b>-H</b>, <b>--host</b>=[<i>unix:///var/run/docker.sock</i>]: tcp://[host]:[port][path] to bind or unix://[/path/to/socket] to use. <br/> The socket(s) to bind to in daemon mode specified using one or more <br/> tcp://host:port/path, unix:///path/to/socket, fd://* or fd://socketfd. <br/> If the tcp port is not specified, then it will default to either <b>2375</b> when <br/> <b>--tls</b> is off, or <b>2376</b> when <b>--tls</b> is on, or <b>--tlsverify</b> is specified.</p>
+
+<p><b>-l</b>, <b>--log-level</b>=&quot;<i>debug</i>|<i>info</i>|<i>warn</i>|<i>error</i>|<i>fatal</i>&quot; <br/> Set the logging level. Default is <b>info</b>.</p>
+
+<p><b>--tls</b>=<i>true</i>|<i>false</i> <br/> Use TLS; implied by --tlsverify. Default is false.</p>
+
+<p><b>--tlscacert</b>=<i>~/.docker/ca.pem</i> <br/> Trust certs signed only by this CA.</p>
+
+<p><b>--tlscert</b>=<i>~/.docker/cert.pem</i> <br/> Path to TLS certificate file.</p>
+
+<p><b>--tlskey</b>=<i>~/.docker/key.pem</i> <br/> Path to TLS key file.</p>
+
+<p><b>--tlsverify</b>=<i>true</i>|<i>false</i> <br/> Use TLS and verify the remote (daemon: verify client, client: verify daemon). <br/> Default is false.</p>
+
+<p><b>-v</b>, <b>--version</b>=<i>true</i>|<i>false</i> <br/> Print version information and quit. Default is false.</p>
+
+ <h2>COMMANDS</h2>
+<p>Use &quot;docker help&quot; or &quot;docker --help&quot; to get an overview of available commands.</p>
+
+ <h2>EXAMPLES</h2>
+<p>For specific client examples see the man page for the specific Docker command. For example:</p>
+
+<pre>man docker-run
 </pre>
-</dd></dl>
-<h2>HISTORY</h2>
-<p> April 2014, Originally compiled by William Henry (whenry at redhat dot com) based on docker.com source material and internal work. </p>
+
+ <h2>HISTORY</h2>
+<p>April 2014, Originally compiled by William Henry (whenry at redhat dot com) based on docker.com source material and internal work.</p>

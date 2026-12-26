@@ -8,64 +8,63 @@ url: "/docs/linux/man/1-aria_read_log/"
 description: "aria_read_log – display Aria log file contents"
 ---
 
-<p> aria_read_log &#8211; display Aria log file contents</p>
-<h2>SYNOPSIS</h2>
-<p> <code>aria_read_log</code> <i>OPTIONS</i></p>
-<h2>DESCRIPTION</h2>
-<p> Display and apply log records from a Aria transaction log found in the current directory (for now) </p>
-<p> Note: Aria is compiled without <code>-DIDENTICAL_PAGES_AFTER_RECOVERY</code> which means that the table files are not byte-to-byte identical to files created during normal execution. This should be ok, except for test scripts that tries to compare files before and after recovery. </p>
-<p> You need to use one of <code>-d</code> or <code>-a</code></p>
-<dl>
-<dt><code>-a</code>, <code>--apply</code></dt>
-<dd> Apply log to tables: modifies tables! you should make a backup first! Displays a lot of information if not run with <code>--silent</code></dd>
-<dt><code>--character-sets-dir</code>=<i>name</i></dt>
-<dd> Directory where character sets are.</dd>
-<dt><code>-c</code>, <code>--check</code></dt>
-<dd> if <code>--display-only</code>, check if record is fully readable (for debugging)</dd>
-<dt><code>-#</code>, <code>--debug</code>[=<i>name</i>]</dt>
-<dd> Output debug log. Often the argument is &#8216;d:t:o,filename&#8217;.</dd>
-<dt><code>--force-crash=</code>#</dt>
-<dd> Force crash after # recovery events</dd>
-<dt><code>-?</code>, <code>--help</code></dt>
-<dd> Display this help and exit.</dd>
-<dt><code>-d</code>, <code>--display-only</code></dt>
-<dd> display brief info read from records&#8217; header</dd>
-<dt><code>-e</code>, <code>--end-lsn=</code>#</dt>
-<dd> Stop applying at this lsn. If end-lsn is used, UNDO:s will not be applied</dd>
-<dt><code>-h</code>, <code>--aria-log-dir-path</code>=<i>name</i></dt>
-<dd> Path to the directory where to store transactional log</dd>
-<dt><code>-P</code>, <code>--page-buffer-size=</code>#</dt>
-<dd> The size of the buffer used for index blocks for Aria tables</dd>
-<dt><code>-o</code>, <code>--start-from-lsn=</code>#</dt>
-<dd> Start reading log from this lsn</dd>
-<dt><code>-C</code>, <code>--start-from-checkpoint</code></dt>
-<dd> Start applying from last checkpoint</dd>
-<dt><code>-s</code>, <code>--silent</code></dt>
-<dd> Print less information during apply/undo phase</dd>
-<dt><code>-T</code>, <code>--tables-to-redo</code>=<i>name</i></dt>
-<dd> List of tables sepearated with , that we should apply REDO on. Use this if you only want to recover some tables</dd>
-<dt><code>-t</code>, <code>--tmpdir</code>=<i>name</i></dt>
-<dd> Path for temporary files. Multiple paths can be specified, separated by colon (:)</dd>
-<dt><code>--translog-buffer-size=</code>#</dt>
-<dd> The size of the buffer used for transaction log for Aria tables</dd>
-<dt><code>-u</code>, <code>--undo</code></dt>
-<dd> Apply UNDO records to tables. (disable with <code>--disable-undo</code>) (Defaults to on; use <code>--skip-undo</code> to disable.)</dd>
-<dt><code>-v</code>, <code>--verbose</code></dt>
-<dd> Print more information during apply/undo phase</dd>
-<dt><code>-V</code>, <code>--version</code></dt>
-<dd> Print version and exit.</dd></dl>
-<p> Default options are read from the following files in the given order: <code>/etc/my.cnf /etc/mysql/my.cnf ~/.my.cnf</code> </p>
-<p> The following groups are read: <code>aria_read_log</code> </p>
-<p> The following options may be given as the first argument:</p>
-<dl>
-<dt><code>--print-defaults</code></dt>
-<dd> Print the program argument list and exit.</dd>
-<dt><code>--no-defaults</code></dt>
-<dd> Don&#8217;t read default options from any option file.</dd>
-<dt><code>--defaults-file=</code>#</dt>
-<dd> Only read default options from the given file #.</dd>
-<dt><code>--defaults-extra-file=</code>#</dt>
-<dd> Read this file after the global files are read.</dd></dl>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-myisamlog/">myisamlog</a>(1)</code> </p>
-<p> For more information, please refer to the MariaDB Knowledge Base, available online at <a rel="nofollow" href="https://mariadb.com/kb/">https://mariadb.com/kb/</a> </p>
+<p>aria_read_log – display Aria log file contents</p> <h2>SYNOPSIS</h2>
+<pre><code>aria_read_log OPTIONS</code></pre><h2>DESCRIPTION</h2>
+<p>Display and apply log records from a Aria transaction log found in the current directory (for now)</p>
+<p>Note: Aria is compiled without <b>-DIDENTICAL_PAGES_AFTER_RECOVERY</b> which means that the table files are not byte-to-byte identical to files created during normal execution. This should be ok, except for test scripts that tries to compare files before and after recovery.</p>
+<p>You need to use one of <b>-d</b> or <b>-a</b></p>
+<dl> 
+<dt><b>-a</b>, <b>--apply</b></dt> 
+<dd>Apply log to tables: modifies tables! you should make a backup first! Displays a lot of information if not run with <b>--silent</b></dd> 
+<dt><b>--character-sets-dir</b>=<i>name</i></dt> 
+<dd>Directory where character sets are.</dd> 
+<dt><b>-c</b>, <b>--check</b></dt> 
+<dd>if <b>--display-only</b>, check if record is fully readable (for debugging)</dd> 
+<dt><b>-#</b>, <b>--debug</b>[=<i>name</i>]</dt> 
+<dd>Output debug log. Often the argument is 'd:t:o,filename'.</dd> 
+<dt><b>--force-crash=</b>#</dt> 
+<dd>Force crash after # recovery events</dd> 
+<dt><b>-?</b>, <b>--help</b></dt> 
+<dd>Display this help and exit.</dd> 
+<dt><b>-d</b>, <b>--display-only</b></dt> 
+<dd>display brief info read from records' header</dd> 
+<dt><b>-e</b>, <b>--end-lsn=</b>#</dt> 
+<dd>Stop applying at this lsn. If end-lsn is used, UNDO:s will not be applied</dd> 
+<dt><b>-h</b>, <b>--aria-log-dir-path</b>=<i>name</i></dt> 
+<dd>Path to the directory where to store transactional log</dd> 
+<dt><b>-P</b>, <b>--page-buffer-size=</b>#</dt> 
+<dd>The size of the buffer used for index blocks for Aria tables</dd> 
+<dt><b>-o</b>, <b>--start-from-lsn=</b>#</dt> 
+<dd>Start reading log from this lsn</dd> 
+<dt><b>-C</b>, <b>--start-from-checkpoint</b></dt> 
+<dd>Start applying from last checkpoint</dd> 
+<dt><b>-s</b>, <b>--silent</b></dt> 
+<dd>Print less information during apply/undo phase</dd> 
+<dt><b>-T</b>, <b>--tables-to-redo</b>=<i>name</i></dt> 
+<dd>List of tables separated with , that we should apply REDO on. Use this if you only want to recover some tables</dd> 
+<dt><b>-t</b>, <b>--tmpdir</b>=<i>name</i></dt> 
+<dd>Path for temporary files. Multiple paths can be specified, separated by colon (:)</dd> 
+<dt><b>--translog-buffer-size=</b>#</dt> 
+<dd>The size of the buffer used for transaction log for Aria tables</dd> 
+<dt><b>-u</b>, <b>--undo</b></dt> 
+<dd>Apply UNDO records to tables. (disable with <b>--disable-undo</b>) (Defaults to on; use <b>--skip-undo</b> to disable.)</dd> 
+<dt><b>-v</b>, <b>--verbose</b></dt> 
+<dd>Print more information during apply/undo phase</dd> 
+<dt><b>-V</b>, <b>--version</b></dt> 
+<dd>Print version and exit.</dd>
+</dl>
+<p>Default options are read from the following files in the given order: <b>/etc/my.cnf /etc/mysql/my.cnf ~/.my.cnf</b></p>
+<p>The following groups are read: <b>aria_read_log</b></p>
+<p>The following options may be given as the first argument:</p>
+<dl> 
+<dt><b>--print-defaults</b></dt> 
+<dd>Print the program argument list and exit.</dd> 
+<dt><b>--no-defaults</b></dt> 
+<dd>Don't read default options from any option file.</dd> 
+<dt><b>--defaults-file=</b>#</dt> 
+<dd>Only read default options from the given file #.</dd> 
+<dt><b>--defaults-extra-file=</b>#</dt> 
+<dd>Read this file after the global files are read.</dd>
+</dl> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-myisamlog/">myisamlog</a>(1)</b></p>
+<p>For more information, please refer to the MariaDB Documentation, available online at https://mariadb.com/docs/</p>

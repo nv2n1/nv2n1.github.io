@@ -8,48 +8,47 @@ url: "/docs/linux/man/1-aria_pack/"
 description: "aria_pack – generate compressed, read-only Aria tables"
 ---
 
-<p> aria_pack &#8211; generate compressed, read-only Aria tables</p>
-<h2>SYNOPSIS</h2>
-<p> <code>aria_pack</code> [<i>OPTIONS</i>] <i>filename</i>&#8230;</p>
-<h2>DESCRIPTION</h2>
-<p> Pack a Aria-table to take much less space. Keys are not updated, you must run <code>aria_chk -rq</code> on the index (.MAI) file afterwards to update the keys. You should give the .MAI file as the filename argument. To unpack a packed table, run <code>aria_chk -u</code> on the table</p>
-<dl>
-<dt><code>-b</code>, <code>--backup</code></dt>
-<dd> Make a backup of the table as table_name.OLD.</dd>
-<dt><code>--character-sets-dir</code>=<i>name</i></dt>
-<dd> Directory where character sets are.</dd>
-<dt><code>-#</code>, <code>--debug</code>[=<i>name</i>]</dt>
-<dd> Output debug log. Often this is &#8216;d:t:o,filename&#8217;.</dd>
-<dt><code>-f</code>, <code>--force</code></dt>
-<dd> Force packing of table even if it gets bigger or if tempfile exists.</dd>
-<dt><code>-j</code>, <code>--join</code>=<i>name</i></dt>
-<dd> Join all given tables into &#8216;new_table_name&#8217;. All tables MUST have identical layouts.</dd>
-<dt><code>-?</code>, <code>--help</code></dt>
-<dd> Display this help and exit.</dd>
-<dt><code>-s</code>, <code>--silent</code></dt>
-<dd> Be more silent.</dd>
-<dt><code>-T</code>, <code>--tmpdir</code>=<i>name</i></dt>
-<dd> Use temporary directory to store temporary table.</dd>
-<dt><code>-t</code>, <code>--test</code></dt>
-<dd> Don&#8217;t pack table, only test packing it.</dd>
-<dt><code>-v</code>, <code>--verbose</code></dt>
-<dd> Write info about progress and packing result. Use many <code>-v</code> for more verbosity!</dd>
-<dt><code>-V</code>, <code>--version</code></dt>
-<dd> Output version information and exit.</dd>
-<dt><code>-w</code>, <code>--wait</code></dt>
-<dd> Wait and retry if table is in use.</dd></dl>
-<p> Default options are read from the following files in the given order: <code>/etc/my.cnf /etc/mysql/my.cnf ~/.my.cnf</code> </p>
-<p> The following groups are read: <code>ariapack</code> </p>
-<p> The following options may be given as the first argument:</p>
-<dl>
-<dt><code>--print-defaults</code></dt>
-<dd> Print the program argument list and exit.</dd>
-<dt><code>--no-defaults</code></dt>
-<dd> Don&#8217;t read default options from any option file.</dd>
-<dt><code>--defaults-file=</code>#</dt>
-<dd> Only read default options from the given file #.</dd>
-<dt><code>--defaults-extra-file=</code>#</dt>
-<dd> Read this file after the global files are read.</dd></dl>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-myisampack/">myisampack</a>(1)</code> </p>
-<p> For more information, please refer to the MariaDB Knowledge Base, available online at <a rel="nofollow" href="https://mariadb.com/kb/">https://mariadb.com/kb/</a> </p>
+<p>aria_pack – generate compressed, read-only Aria tables</p> <h2>SYNOPSIS</h2>
+<pre><code>aria_pack [OPTIONS] filename...</code></pre><h2>DESCRIPTION</h2>
+<p>Pack a Aria-table to take much less space. Keys are not updated, you must run <b>aria_chk -rq</b> on the index (.MAI) file afterwards to update the keys. You should give the .MAI file as the filename argument. To unpack a packed table, run <b>aria_chk -u</b> on the table</p>
+<dl> 
+<dt><b>-b</b>, <b>--backup</b></dt> 
+<dd>Make a backup of the table as table_name.OLD.</dd> 
+<dt><b>--character-sets-dir</b>=<i>name</i></dt> 
+<dd>Directory where character sets are.</dd> 
+<dt><b>-#</b>, <b>--debug</b>[=<i>name</i>]</dt> 
+<dd>Output debug log. Often this is 'd:t:o,filename'.</dd> 
+<dt><b>-f</b>, <b>--force</b></dt> 
+<dd>Force packing of table even if it gets bigger or if tempfile exists.</dd> 
+<dt><b>-j</b>, <b>--join</b>=<i>name</i></dt> 
+<dd>Join all given tables into 'new_table_name'. All tables MUST have identical layouts.</dd> 
+<dt><b>-?</b>, <b>--help</b></dt> 
+<dd>Display this help and exit.</dd> 
+<dt><b>-s</b>, <b>--silent</b></dt> 
+<dd>Be more silent.</dd> 
+<dt><b>-T</b>, <b>--tmpdir</b>=<i>name</i></dt> 
+<dd>Use temporary directory to store temporary table.</dd> 
+<dt><b>-t</b>, <b>--test</b></dt> 
+<dd>Don't pack table, only test packing it.</dd> 
+<dt><b>-v</b>, <b>--verbose</b></dt> 
+<dd>Write info about progress and packing result. Use many <b>-v</b> for more verbosity!</dd> 
+<dt><b>-V</b>, <b>--version</b></dt> 
+<dd>Output version information and exit.</dd> 
+<dt><b>-w</b>, <b>--wait</b></dt> 
+<dd>Wait and retry if table is in use.</dd>
+</dl>
+<p>Default options are read from the following files in the given order: <b>/etc/my.cnf /etc/mysql/my.cnf ~/.my.cnf</b></p>
+<p>The following groups are read: <b>ariapack</b></p>
+<p>The following options may be given as the first argument:</p>
+<dl> 
+<dt><b>--print-defaults</b></dt> 
+<dd>Print the program argument list and exit.</dd> 
+<dt><b>--no-defaults</b></dt> 
+<dd>Don't read default options from any option file.</dd> 
+<dt><b>--defaults-file=</b>#</dt> 
+<dd>Only read default options from the given file #.</dd> 
+<dt><b>--defaults-extra-file=</b>#</dt> 
+<dd>Read this file after the global files are read.</dd>
+</dl> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-myisampack/">myisampack</a>(1)</b></p>
+<p>For more information, please refer to the MariaDB Documentation, available online at https://mariadb.com/docs/</p>

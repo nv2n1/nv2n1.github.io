@@ -8,12 +8,11 @@ url: "/docs/linux/man/1-docker-builder/"
 description: "docker-builder – Manage builds"
 ---
 
-<p> docker-builder &#8211; Manage builds </p>
-<h2>SYNOPSIS</h2>
-<p> <code>docker builder</code> </p>
-<h2>DESCRIPTION</h2>
-<p> Manage builds </p>
-<h2>OPTIONS</h2>
-<p> <code>-h</code>, <code>--help</code>[=false] <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>help for builder</p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-docker/">docker</a>(1)</code>, <code><a href="/docs/linux/man/1-docker-builder-build/">docker-builder-build</a>(1)</code>, <code><a href="/docs/linux/man/1-docker-builder-prune/">docker-builder-prune</a>(1)</code> </p>
+<p>docker-builder – Manage builds</p>
+
+ <h2>SYNOPSIS</h2>
+<pre><code>docker builder</code></pre><h2>DESCRIPTION</h2>
+<p>Manage builds</p>
+
+ <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-docker/">docker</a>(1)</b>, <b><a href="/docs/linux/man/1-docker-builder-build/">docker-builder-build</a>(1)</b>, <b><a href="/docs/linux/man/1-docker-builder-prune/">docker-builder-prune</a>(1)</b></p>

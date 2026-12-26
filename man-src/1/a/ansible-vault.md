@@ -5,59 +5,47 @@ name: "ansible-vault"
 section: "1"
 letter: "a"
 url: "/docs/linux/man/1-ansible-vault/"
-description: "ansible-vault – manage encrypted ansible vars files (YAML)."
+description: "ansible-vault – encryption/decryption utility for Ansible data files"
 ---
 
-<p> ansible-vault &#8211; manage encrypted ansible vars files (YAML). </p>
-<h2>SYNOPSIS</h2>
-<p> ansible-vault [create|decrypt|edit|encrypt|rekey] [--help] [options] file_name</p>
-<h2>DESCRIPTION</h2>
-<p> <code>ansible-vault</code> can encrypt any structured data file used by Ansible. This can include <code>group_vars/</code> or <code>host_vars/</code> inventory variables, variables loaded by <code>include_vars</code> or <code>vars_files</code>, or variable files passed on the ansible-playbook command line with <code>-e @file.yml</code> or <code>-e @file.json</code>. Role variables and defaults are also included! </p>
-<p> Because Ansible tasks, handlers, and so on are also data, these can also be encrypted with vault. If you&#8217;d like to not betray what variables you are even using, you can go as far to keep an individual task file entirely encrypted. </p>
-<p> The password used with vault currently must be the same for all files you wish to use together at the same time.</p>
-<h2>COMMON OPTIONS</h2>
-<p> The following options are available to all sub-commands: </p>
-<p> <code>--vault-password-file=</code><i>FILE</i></p>
-<dl>
-<dd> A file containing the vault password to be used during the encryption/decryption steps. Be sure to keep this file secured if it is used. If the file is executable, it will be run and its standard output will be used as the password.</dd></dl>
-<p> <code>--new-vault-password-file=</code><i>FILE</i></p>
-<dl>
-<dd> A file containing the new vault password to be used when rekeying a file. Be sure to keep this file secured if it is used. If the file is executable, it will be run and its standard output will be used as the password.</dd></dl>
-<p> <code>-h</code>, <code>--help</code></p>
-<dl>
-<dd> Show a help message related to the given sub-command.</dd></dl>
-<p> If <i>--vault-password-file</i> is not supplied ansible-vault will automatically prompt for passwords as required.</p>
-<h2>CREATE</h2>
-<p> <code>$ ansible-vault create [options] FILE</code> </p>
-<p> The <code>create</code> sub-command is used to initialize a new encrypted file. </p>
-<p> After providing a password, the tool will launch whatever editor you have defined with $EDITOR, and defaults to vi. Once you are done with the editor session, the file will be saved as encrypted data. </p>
-<p> The default cipher is AES (which is shared-secret based).</p>
-<h2>EDIT</h2>
-<p> <code>$ ansible-vault edit [options] FILE</code> </p>
-<p> The <code>edit</code> sub-command is used to modify a file which was previously encrypted using ansible-vault. </p>
-<p> This command will decrypt the file to a temporary file and allow you to edit the file, saving it back when done and removing the temporary file.</p>
-<h2>REKEY</h2>
-<p> <code>$ ansible-vault rekey [options] FILE_1 [FILE_2, &#8230;, FILE_N]</code> </p>
-<p> The <code>rekey</code> command is used to change the password on a vault-encrypted files. This command can update multiple files at once.</p>
-<h2>ENCRYPT</h2>
-<p> <code>$ ansible-vault encrypt [options] FILE_1 [FILE_2, &#8230;, FILE_N]</code> </p>
-<p> The <code>encrypt</code> sub-command is used to encrypt pre-existing data files. As with the <code>rekey</code> command, you can specify multiple files in one command. </p>
-<p> The <code>encrypt</code> command accepts an <code>--output FILENAME</code> option to determine where encrypted output is stored. With this option, input is read from the (at most one) filename given on the command line; if no input file is given, input is read from stdin. Either the input or the output file may be given as <i>&#8211;</i> for stdin and stdout respectively. If neither input nor output file is given, the command acts as a filter, reading plaintext from stdin and writing it to stdout. </p>
-<p> Thus any of the following invocations can be used: </p>
-<p> <code>$ ansible-vault encrypt</code> </p>
-<p> <code>$ ansible-vault encrypt --output OUTFILE</code> </p>
-<p> <code>$ ansible-vault encrypt INFILE --output OUTFILE</code> </p>
-<p> <code>$ echo secret|ansible-vault encrypt --output OUTFILE</code> </p>
-<p> Reading from stdin and writing only encrypted output is a good way to prevent sensitive data from ever hitting disk (either interactively or from a script).</p>
-<h2>DECRYPT</h2>
-<p> <code>$ ansible-vault decrypt [options] FILE_1 [FILE_2, &#8230;, FILE_N]</code> </p>
-<p> The <code>decrypt</code> sub-command is used to remove all encryption from data files. The files will be stored as plain-text YAML once again, so be sure that you do not run this command on data files with active passwords or other sensitive data. In most cases, users will want to use the <code>edit</code> sub-command to modify the files securely. </p>
-<p> As with <code>encrypt</code>, the <code>decrypt</code> subcommand also accepts the <code>--output FILENAME</code> option to specify where plaintext output is stored, and stdin/stdout is handled as described above.</p>
-<h2>AUTHOR</h2>
-<p> Ansible was originally written by Michael DeHaan. See the AUTHORS file for a complete list of contributors.</p>
-<h2>COPYRIGHT</h2>
-<p> Copyright &#169; 2014, Michael DeHaan </p>
-<p> Ansible is released under the terms of the GPLv3 License.</p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-ansible/">ansible</a></code>(1), <code><a href="/docs/linux/man/1-ansible-pull/">ansible-pull</a></code>(1), <code><a href="/docs/linux/man/1-ansible-doc/">ansible-doc</a></code>(1), <code><a href="/docs/linux/man/1-ansible-playbook/">ansible-playbook</a></code>(1), <code><a href="/docs/linux/man/1-ansible-galaxy/">ansible-galaxy</a></code>(1) </p>
-<p> Extensive documentation is available in the documentation site: <a rel="nofollow" href="http://docs.ansible.com.">http://docs.ansible.com.</a> IRC and mailing list info can be found in file CONTRIBUTING.md, available in: <a href="https://github.com/ansible/ansible">https://github.com/ansible/ansible</a> </p>
+<p>ansible-vault - encryption/decryption utility for Ansible data files</p> <h2>SYNOPSIS</h2>
+<dl> 
+<dt><b>usage: ansible-vault [-h] [--version] [-v]</b></dt> 
+<dd>{create,decrypt,edit,view,encrypt,encrypt_string,rekey} ...</dd>
+</dl><h2>DESCRIPTION</h2>
+<p>can encrypt any structured data file used by Ansible. This can include <i>group_vars/</i> or <i>host_vars/</i> inventory variables, variables loaded by <i>include_vars</i> or <i>vars_files</i>, or variable files passed on the ansible-playbook command line with <i>-e @file.yml</i> or <i>-e</i> <i>@file.json</i>. Role variables and defaults are also included!</p>
+<p>Because Ansible tasks, handlers, and other objects are data, these can also be encrypted with vault. If you'd like to not expose what variables you are using, you can keep an individual task file entirely encrypted.</p> <h2>COMMON OPTIONS</h2>
+<p><b>--version</b></p> <p>show program's version number, config file location, configured module search path, module location, executable location and exit</p><p><b>-h</b>, <b>--help</b></p> <p>show this help message and exit</p><p><b>-v</b>, <b>--verbose</b></p> <p>Causes Ansible to print more debug messages. Adding multiple -v will increase the verbosity, the builtin plugins currently evaluate up to -vvvvvv. A reasonable level to start is -vvv, connection debugging might require -vvvv. This argument may be specified multiple times.</p><h2>ACTIONS</h2> <dl> 
+<dt><b><b>create</b></b></dt> 
+<dd>create and open a file in an editor that will be encrypted with the provided vault secret when closed <p><b>--encrypt-vault-id</b> 'ENCRYPT_VAULT_ID'</p> </dd>
+</dl> <p>the vault id used to encrypt (required if more than one vault-id is provided)</p><p><b>--skip-tty-check</b></p> <p>allows editor to be opened when no tty attached</p><p><b>--vault-id</b></p> <p>the vault identity to use. This argument may be specified multiple times.</p><p><b>--vault-password-file</b>, <b>--vault-pass-file</b></p> <p>vault password file</p><p><b>-J</b>, <b>--ask-vault-password</b>, <b>--ask-vault-pass</b></p> <p>ask for vault password</p><dl> 
+<dt><b><b>decrypt</b></b></dt> 
+<dd>decrypt the supplied file using the provided vault secret <p><b>--output</b> 'OUTPUT_FILE'</p> </dd>
+</dl> <p>output file name for encrypt or decrypt; use - for stdout</p><p><b>--vault-id</b></p> <p>the vault identity to use. This argument may be specified multiple times.</p><p><b>--vault-password-file</b>, <b>--vault-pass-file</b></p> <p>vault password file</p><p><b>-J</b>, <b>--ask-vault-password</b>, <b>--ask-vault-pass</b></p> <p>ask for vault password</p><dl> 
+<dt><b><b>edit</b></b></dt> 
+<dd>open and decrypt an existing vaulted file in an editor, that will be encrypted again when closed <p><b>--encrypt-vault-id</b> 'ENCRYPT_VAULT_ID'</p> </dd>
+</dl> <p>the vault id used to encrypt (required if more than one vault-id is provided)</p><p><b>--vault-id</b></p> <p>the vault identity to use. This argument may be specified multiple times.</p><p><b>--vault-password-file</b>, <b>--vault-pass-file</b></p> <p>vault password file</p><p><b>-J</b>, <b>--ask-vault-password</b>, <b>--ask-vault-pass</b></p> <p>ask for vault password</p><dl> 
+<dt><b><b>view</b></b></dt> 
+<dd>open, decrypt and view an existing vaulted file using a pager using the supplied vault secret <p><b>--vault-id</b></p> </dd>
+</dl> <p>the vault identity to use. This argument may be specified multiple times.</p><p><b>--vault-password-file</b>, <b>--vault-pass-file</b></p> <p>vault password file</p><p><b>-J</b>, <b>--ask-vault-password</b>, <b>--ask-vault-pass</b></p> <p>ask for vault password</p><dl> 
+<dt><b><b>encrypt</b></b></dt> 
+<dd>encrypt the supplied file using the provided vault secret <p><b>--encrypt-vault-id</b> 'ENCRYPT_VAULT_ID'</p> </dd>
+</dl> <p>the vault id used to encrypt (required if more than one vault-id is provided)</p><p><b>--output</b> 'OUTPUT_FILE'</p> <p>output file name for encrypt or decrypt; use - for stdout</p><p><b>--vault-id</b></p> <p>the vault identity to use. This argument may be specified multiple times.</p><p><b>--vault-password-file</b>, <b>--vault-pass-file</b></p> <p>vault password file</p><p><b>-J</b>, <b>--ask-vault-password</b>, <b>--ask-vault-pass</b></p> <p>ask for vault password</p><dl> 
+<dt><b><b>encrypt_string</b></b></dt> 
+<dd>encrypt the supplied string using the provided vault secret <p><b>--encrypt-vault-id</b> 'ENCRYPT_VAULT_ID'</p> </dd>
+</dl> <p>the vault id used to encrypt (required if more than one vault-id is provided)</p><p><b>--output</b> 'OUTPUT_FILE'</p> <p>output file name for encrypt or decrypt; use - for stdout</p><p><b>--show-input</b></p> <p>Do not hide input when prompted for the string to encrypt</p><p><b>--stdin-name</b> 'ENCRYPT_STRING_STDIN_NAME'</p> <p>Specify the variable name for stdin</p><p><b>--vault-id</b></p> <p>the vault identity to use. This argument may be specified multiple times.</p><p><b>--vault-password-file</b>, <b>--vault-pass-file</b></p> <p>vault password file</p><p><b>-J</b>, <b>--ask-vault-password</b>, <b>--ask-vault-pass</b></p> <p>ask for vault password</p><p><b>-n</b>, <b>--name</b></p> <p>Specify the variable name. This argument may be specified multiple times.</p><p><b>-p</b>, <b>--prompt</b></p> <p>Prompt for the string to encrypt</p><dl> 
+<dt><b><b>rekey</b></b></dt> 
+<dd>re-encrypt a vaulted file with a new secret, the previous secret is required <p><b>--encrypt-vault-id</b> 'ENCRYPT_VAULT_ID'</p> </dd>
+</dl> <p>the vault id used to encrypt (required if more than one vault-id is provided)</p><p><b>--new-vault-id</b> 'NEW_VAULT_ID'</p> <p>the new vault identity to use for rekey</p><p><b>--new-vault-password-file</b> 'NEW_VAULT_PASSWORD_FILE'</p> <p>new vault password file for rekey</p><p><b>--vault-id</b></p> <p>the vault identity to use. This argument may be specified multiple times.</p><p><b>--vault-password-file</b>, <b>--vault-pass-file</b></p> <p>vault password file</p><p><b>-J</b>, <b>--ask-vault-password</b>, <b>--ask-vault-pass</b></p> <p>ask for vault password</p><h2>ENVIRONMENT</h2>
+<p>The following environment variables may be specified.</p>
+<p>ANSIBLE_CONFIG -- Specify override location for the ansible config file</p>
+<p>Many more are available for most options in ansible.cfg</p>
+<p>For a full list check &lt;https://docs.ansible.com/&gt;. or use the <i>ansible-config</i> command.</p> <h2>FILES</h2>
+<p>/etc/ansible/ansible.cfg -- Config file, used if present</p>
+<p>~/.ansible.cfg -- User config file, overrides the default config if present</p>
+<p>./ansible.cfg -- Local config file (in current working directory) assumed to be 'project specific' and overrides the rest if present.</p>
+<p>As mentioned above, the ANSIBLE_CONFIG environment variable will override all others.</p> <h2>AUTHOR</h2>
+<p>Ansible was originally written by Michael DeHaan.</p> <h2>COPYRIGHT</h2>
+<p>Copyright © 2018 Red Hat, Inc | Ansible. Ansible is released under the terms of the GPLv3 license.</p> <h2>SEE ALSO</h2>
+<p><b>ansible</b> (1), <b>ansible-config</b> (1), <b>ansible-console</b> (1), <b>ansible-doc</b> (1), <b>ansible-galaxy</b> (1), <b>ansible-inventory</b> (1), <b>ansible-playbook</b> (1), <b>ansible-pull</b> (1),</p>
+<p>Extensive documentation is available in the documentation site: &lt;&lt;https://docs.ansible.com&gt;&gt;. IRC and mailing list info can be found in file CONTRIBUTING.md, available in: &lt;&lt;https://github.com/ansible/ansible&gt;&gt;</p>

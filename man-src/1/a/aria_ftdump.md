@@ -8,22 +8,21 @@ url: "/docs/linux/man/1-aria_ftdump/"
 description: "aria_ftdump – display full-text index information"
 ---
 
-<p> aria_ftdump &#8211; display full-text index information</p>
-<h2>DESCRIPTION</h2>
-<p> Use: aria_ft_dump &lt;table_name&gt; &lt;index_num&gt;</p>
-<dl>
-<dt><code>-?</code>, <code>-h</code>, <code>--help</code></dt>
-<dd> Display help and exit.</dd>
-<dt><code>-c</code>, <code>--count</code></dt>
-<dd> Calculate per-word stats (counts and global weights).</dd>
-<dt><code>-d</code>, <code>--dump</code></dt>
-<dd> Dump index (incl. data offsets and word weights).</dd>
-<dt><code>-l</code>, <code>--length</code></dt>
-<dd> Report length distribution.</dd>
-<dt><code>-s</code>, <code>--stats</code></dt>
-<dd> Report global stats.</dd>
-<dt><code>-v</code>, <code>--verbose</code></dt>
-<dd> Be verbose.</dd></dl>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-myisam_ftdump/">myisam_ftdump</a>(1)</code> </p>
-<p> For more information, please refer to the MariaDB Knowledge Base, available online at <a rel="nofollow" href="https://mariadb.com/kb/">https://mariadb.com/kb/</a> </p>
+<p>aria_ftdump – display full-text index information</p> <h2>DESCRIPTION</h2>
+<p>Use: aria_ft_dump &lt;table_name&gt; &lt;index_num&gt;</p>
+<dl> 
+<dt><b>-?</b>, <b>-h</b>, <b>--help</b></dt> 
+<dd>Display help and exit.</dd> 
+<dt><b>-c</b>, <b>--count</b></dt> 
+<dd>Calculate per-word stats (counts and global weights).</dd> 
+<dt><b>-d</b>, <b>--dump</b></dt> 
+<dd>Dump index (incl. data offsets and word weights).</dd> 
+<dt><b>-l</b>, <b>--length</b></dt> 
+<dd>Report length distribution.</dd> 
+<dt><b>-s</b>, <b>--stats</b></dt> 
+<dd>Report global stats.</dd> 
+<dt><b>-v</b>, <b>--verbose</b></dt> 
+<dd>Be verbose.</dd>
+</dl> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-myisam_ftdump/">myisam_ftdump</a>(1)</b></p>
+<p>For more information, please refer to the MariaDB Documentation, available online at https://mariadb.com/docs/</p>

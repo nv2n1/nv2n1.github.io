@@ -5,176 +5,75 @@ name: "ansible-galaxy"
 section: "1"
 letter: "a"
 url: "/docs/linux/man/1-ansible-galaxy/"
-description: "ansible-galaxy – manage roles using galaxy.ansible.com"
+description: "ansible-galaxy – Perform various Role and Collection related operations."
 ---
 
-<p> ansible-galaxy &#8211; manage roles using galaxy.ansible.com </p>
-<h2>SYNOPSIS</h2>
-<p> ansible-galaxy [delete|import|info|init|install|list|login|remove|search|setup] [--help] [options] &#8230;</p>
-<h2>DESCRIPTION</h2>
-<p> <code>Ansible Galaxy</code> is a shared repository for Ansible roles. The ansible-galaxy command can be used to manage these roles, or for creating a skeleton framework for roles you&#8217;d like to upload to Galaxy.</p>
-<h2>COMMON OPTIONS</h2>
-<p> <code>-h</code>, <code>--help</code></p>
-<dl>
-<dd> Show a help message related to the given sub-command.</dd></dl>
-<h2>INSTALL</h2>
-<p> The <code>install</code> sub-command is used to install roles.</p>
-<h3>USAGE</h3>
-<p> $ ansible-galaxy install [options] [-r FILE | role_name(s)[,version] | tar_file(s)] </p>
-<p> Roles can be installed in several different ways: </p>
-<dl>
-<dd> &bull; A username.rolename[,version] &#8211; this will install a single role. The Galaxy API will be contacted to provide the information about the role, and the corresponding .tar.gz will be downloaded from <code>github.com</code>. If the version is omitted, the most recent version available will be installed.</dd></dl>
-<dl>
-<dd> &bull; A file name, using <code>-r</code> &#8211; this will install multiple roles listed one per line. The format of each line is the same as above: username.rolename[,version]</dd></dl>
-<dl>
-<dd> &bull; A .tar.gz of a valid role you&#8217;ve downloaded directly from <code>github.com</code>. This is mainly useful when the system running Ansible does not have access to the Galaxy API, for instance when behind a firewall or proxy.</dd></dl>
-<h3>OPTIONS</h3>
-<p> <code>-f</code>, <code>--force</code></p>
-<dl>
-<dd> Force overwriting an existing role.</dd></dl>
-<p> <code>-i</code>, <code>--ignore-errors</code></p>
-<dl>
-<dd> Ignore errors and continue with the next specified role.</dd></dl>
-<p> <code>-n</code>, <code>--no-deps</code></p>
-<dl>
-<dd> Don&#8217;t download roles listed as dependencies.</dd></dl>
-<p> <code>-p</code> <i>ROLES_PATH</i>, <code>--roles-path=</code><i>ROLES_PATH</i></p>
-<dl>
-<dd> The path to the directory containing your roles. The default is the <code>roles_path</code> configured in your <code>ansible.cfg</code> file (/etc/ansible/roles if not configured)</dd></dl>
-<p> <code>-r</code> <i>ROLE_FILE</i>, <code>--role-file=</code><i>ROLE_FILE</i></p>
-<dl>
-<dd> A file containing a list of roles to be imported, as specified above. This option cannot be used if a rolename or .tar.gz have been specified.</dd></dl>
-<h2>REMOVE</h2>
-<p> The <code>remove</code> sub-command is used to remove one or more roles.</p>
-<h3>USAGE</h3>
-<p> $ ansible-galaxy remove role1 role2 &#8230;</p>
-<h3>OPTIONS</h3>
-<p> <code>-p</code> <i>ROLES_PATH</i>, <code>--roles-path=</code><i>ROLES_PATH</i></p>
-<dl>
-<dd> The path to the directory containing your roles. The default is the <code>roles_path</code> configured in your <code>ansible.cfg</code> file (/etc/ansible/roles if not configured)</dd></dl>
-<h2>INIT</h2>
-<p> The <code>init</code> command is used to create an empty role suitable for uploading to <a rel="nofollow" href="https://galaxy.ansible.com">https://galaxy.ansible.com</a> (or for roles in general).</p>
-<h3>USAGE</h3>
-<p> $ ansible-galaxy init [options] role_name</p>
-<h3>OPTIONS</h3>
-<p> <code>-f</code>, <code>--force</code></p>
-<dl>
-<dd> Force overwriting an existing role.</dd></dl>
-<p> <code>-p</code> <i>INIT_PATH</i>, <code>--init-path=</code><i>INIT_PATH</i></p>
-<dl>
-<dd> The path in which the skeleton role will be created.The default is the current working directory.</dd></dl>
-<p> <code>--offline</code></p>
-<dl>
-<dd> Don&#8217;t query the galaxy API when creating roles</dd></dl>
-<h2>LIST</h2>
-<p> The <code>list</code> sub-command is used to show what roles are currently installed. You can specify a role name, and if installed only that role will be shown.</p>
-<h3>USAGE</h3>
-<p> $ ansible-galaxy list [role_name]</p>
-<h3>OPTIONS</h3>
-<p> <code>-p</code> <i>ROLES_PATH</i>, <code>--roles-path=</code><i>ROLES_PATH</i></p>
-<dl>
-<dd> The path to the directory containing your roles. The default is the <code>roles_path</code> configured in your <code>ansible.cfg</code> file (/etc/ansible/roles if not configured)</dd></dl>
-<h2>SEARCH</h2>
-<p> The <code>search</code> sub-command returns a filtered list of roles found on the remote server.</p>
-<h3>USAGE</h3>
-<p> $ ansible-galaxy search [options] [searchterm1 searchterm2]</p>
-<h3>OPTIONS</h3>
-<p> <code>--galaxy-tags</code></p>
-<dl>
-<dd> Provide a comma separated list of Galaxy Tags on which to filter.</dd></dl>
-<p> <code>--platforms</code></p>
-<dl>
-<dd> Provide a comma separated list of Platforms on which to filter.</dd></dl>
-<p> <code>--author</code></p>
-<dl>
-<dd> Specify the username of a Galaxy contributor on which to filter.</dd></dl>
-<p> <code>-c</code>, <code>--ignore-certs</code></p>
-<dl>
-<dd> Ignore TLS certificate errors.</dd></dl>
-<p> <code>-s</code>, <code>--server</code></p>
-<dl>
-<dd> Override the default server <a rel="nofollow" href="https://galaxy.ansible.com.">https://galaxy.ansible.com.</a></dd></dl>
-<h2>INFO</h2>
-<p> The <code>info</code> sub-command shows detailed information for a specific role. Details returned about the role included information from the local copy as well as information from galaxy.ansible.com.</p>
-<h3>USAGE</h3>
-<p> $ ansible-galaxy info [options] role_name[, version]</p>
-<h3>OPTIONS</h3>
-<p> <code>-p</code> <i>ROLES_PATH</i>, <code>--roles-path=</code><i>ROLES_PATH</i></p>
-<dl>
-<dd> The path to the directory containing your roles. The default is the <code>roles_path</code> configured in your <code>ansible.cfg</code> file (/etc/ansible/roles if not configured)</dd></dl>
-<p> <code>-c</code>, <code>--ignore-certs</code></p>
-<dl>
-<dd> Ignore TLS certificate errors.</dd></dl>
-<p> <code>-s</code>, <code>--server</code></p>
-<dl>
-<dd> Override the default server <a rel="nofollow" href="https://galaxy.ansible.com.">https://galaxy.ansible.com.</a></dd></dl>
-<h2>LOGIN</h2>
-<p> The <code>login</code> sub-command is used to authenticate with galaxy.ansible.com. Authentication is required to use the import, delete and setup commands. It will authenticate the user, retrieve a token from Galaxy, and store it in the user&#8217;s home directory.</p>
-<h3>USAGE</h3>
-<p> $ ansible-galaxy login [options] </p>
-<p> The <code>login</code> sub-command prompts for a <code>GitHub</code> username and password. It does NOT send your password to Galaxy. It actually authenticates with GitHub and creates a personal access token. It then sends the personal access token to Galaxy, which in turn verifies that you are you and returns a Galaxy access token. After authentication completes the <code>GitHub</code> personal access token is destroyed. </p>
-<p> If you do not wish to use your GitHub password, or if you have two-factor authentication enabled with GitHub, use the <code>--github-token</code> option to pass a personal access token that you create. Log into GitHub, go to Settings and click on Personal Access Token to create a token.</p>
-<h3>OPTIONS</h3>
-<p> <code>-c</code>, <code>--ignore-certs</code></p>
-<dl>
-<dd> Ignore TLS certificate errors.</dd></dl>
-<p> <code>-s</code>, <code>--server</code></p>
-<dl>
-<dd> Override the default server <a rel="nofollow" href="https://galaxy.ansible.com.">https://galaxy.ansible.com.</a></dd></dl>
-<p> <code>--github-token</code></p>
-<dl>
-<dd> Authenticate using a <code>GitHub</code> personal access token rather than a password.</dd></dl>
-<h2>IMPORT</h2>
-<p> Import a role from <code>GitHub</code> to galaxy.ansible.com. Requires the user first authenticate with galaxy.ansible.com using the <code>login</code> subcommand.</p>
-<h3>USAGE</h3>
-<p> $ ansible-galaxy import [options] github_user github_repo</p>
-<h3>OPTIONS</h3>
-<p> <code>-c</code>, <code>--ignore-certs</code></p>
-<dl>
-<dd> Ignore TLS certificate errors.</dd></dl>
-<p> <code>-s</code>, <code>--server</code></p>
-<dl>
-<dd> Override the default server <a rel="nofollow" href="https://galaxy.ansible.com.">https://galaxy.ansible.com.</a></dd></dl>
-<p> <code>--branch</code></p>
-<dl>
-<dd> Provide a specific branch to import. When a branch is not specified the branch found in meta/main.yml is used. If no branch is specified in meta/main.yml, the repo&#8217;s default branch (usually master) is used.</dd></dl>
-<h2>DELETE</h2>
-<p> The <code>delete</code> sub-command will delete a role from galaxy.ansible.com. Requires the user first authenticate with galaxy.ansible.com using the <code>login</code> subcommand.</p>
-<h3>USAGE</h3>
-<p> $ ansible-galaxy delete [options] github_user github_repo</p>
-<h3>OPTIONS</h3>
-<p> <code>-c</code>, <code>--ignore-certs</code></p>
-<dl>
-<dd> Ignore TLS certificate errors.</dd></dl>
-<p> <code>-s</code>, <code>--server</code></p>
-<dl>
-<dd> Override the default server <a rel="nofollow" href="https://galaxy.ansible.com.">https://galaxy.ansible.com.</a></dd></dl>
-<h2>SETUP</h2>
-<p> The <code>setup</code> sub-command creates an integration point for <code>Travis CI</code>, enabling galaxy.ansible.com to receive notifications from <code>Travis</code> on build completion. Requires the user first authenticate with galaxy.ansible.com using the <code>login</code> subcommand.</p>
-<h3>USAGE</h3>
-<p> $ ansible-galaxy setup [options] source github_user github_repo secret </p>
-<dl>
-<dd> &bull; Use <code>travis</code> as the source value. In the future additional source values may be added.</dd></dl>
-<dl>
-<dd> &bull; Provide your <code>Travis</code> user token as the secret. The token is not stored by galaxy.ansible.com. A hash is created using github_user, github_repo and your token. The hash value is what actually gets stored.</dd></dl>
-<h3>OPTIONS</h3>
-<p> <code>-c</code>, <code>--ignore-certs</code></p>
-<dl>
-<dd> Ignore TLS certificate errors.</dd></dl>
-<p> <code>-s</code>, <code>--server</code></p>
-<dl>
-<dd> Override the default server <a rel="nofollow" href="https://galaxy.ansible.com.">https://galaxy.ansible.com.</a></dd></dl>
-<p> --list</p>
-<dl>
-<dd> Show your configured integrations. Provides the ID of each integration which can be used with the remove option.</dd></dl>
-<p> --remove</p>
-<dl>
-<dd> Remove a specific integration. Provide the ID of the integration to be removed.</dd></dl>
-<h2>AUTHOR</h2>
-<p> Ansible was originally written by Michael DeHaan. See the AUTHORS file for a complete list of contributors.</p>
-<h2>COPYRIGHT</h2>
-<p> Copyright &#169; 2014, Michael DeHaan </p>
-<p> Ansible is released under the terms of the GPLv3 License.</p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-ansible/">ansible</a></code>(1), <code><a href="/docs/linux/man/1-ansible-pull/">ansible-pull</a></code>(1), <code><a href="/docs/linux/man/1-ansible-doc/">ansible-doc</a></code>(1), <code><a href="/docs/linux/man/1-ansible-playbook/">ansible-playbook</a></code>(1), <code><a href="/docs/linux/man/1-ansible-vault/">ansible-vault</a></code>(1) </p>
-<p> Extensive documentation is available in the documentation site: <a rel="nofollow" href="http://docs.ansible.com.">http://docs.ansible.com.</a> IRC and mailing list info can be found in file CONTRIBUTING.md, available in: <a href="https://github.com/ansible/ansible">https://github.com/ansible/ansible</a> </p>
+<p>ansible-galaxy - Perform various Role and Collection related operations.</p> <h2>SYNOPSIS</h2>
+<pre><code>usage: ansible-galaxy [-h] [--version] [-v] TYPE ...</code></pre><h2>DESCRIPTION</h2>
+<p>Command to manage Ansible roles and collections.</p>
+<p>None of the CLI tools are designed to run concurrently with themselves. Use an external scheduler and/or locking to ensure there are no clashing operations.</p> <h2>COMMON OPTIONS</h2>
+<p><b>--version</b></p> <p>show program's version number, config file location, configured module search path, module location, executable location and exit</p><p><b>-h</b>, <b>--help</b></p> <p>show this help message and exit</p><p><b>-v</b>, <b>--verbose</b></p> <p>Causes Ansible to print more debug messages. Adding multiple -v will increase the verbosity, the builtin plugins currently evaluate up to -vvvvvv. A reasonable level to start is -vvv, connection debugging might require -vvvv. This argument may be specified multiple times.</p><h2>ACTIONS</h2> <dl> 
+<dt><b><b>collection</b></b></dt> 
+<dd>Perform the action on an Ansible Galaxy collection. Must be combined with a further action like init/install as listed below.</dd> 
+<dt><b><b>collection download</b></b></dt> 
+<dd>Download collections and their dependencies as a tarball for an offline install. <p><b>--clear-response-cache</b></p> </dd>
+</dl> <p>Clear the existing server response cache.</p><p><b>--no-cache</b></p> <p>Do not use the server response cache.</p><p><b>--pre</b></p> <p>Include pre-release versions. Semantic versioning pre-releases are ignored by default</p><p><b>--timeout</b> 'TIMEOUT'</p> <p>The time to wait for operations against the galaxy server, defaults to 60s.</p><p><b>--token</b> 'API_KEY', <b>--api-key</b> 'API_KEY'</p> <p>The Ansible Galaxy API key which can be found at &lt;https://galaxy.ansible.com/ui/token&gt;.</p><p><b>-c</b>, <b>--ignore-certs</b></p> <p>Ignore SSL certificate validation errors.</p><p><b>-n</b>, <b>--no-deps</b></p> <p>Don't download collection(s) listed as dependencies.</p><p><b>-p</b> 'DOWNLOAD_PATH', <b>--download-path</b> 'DOWNLOAD_PATH'</p> <p>The directory to download the collections to.</p><p><b>-r</b> 'REQUIREMENTS', <b>--requirements-file</b> 'REQUIREMENTS'</p> <p>A file containing a list of collections to be downloaded.</p><p><b>-s</b> 'API_SERVER', <b>--server</b> 'API_SERVER'</p> <p>The Galaxy API server URL</p><dl> 
+<dt><b><b>collection init</b></b></dt> 
+<dd>Creates the skeleton framework of a role or collection that complies with the Galaxy metadata format. Requires a role or collection name. The collection name must be in the format <b>&lt;namespace&gt;.&lt;collection&gt;</b>. <p><b>--collection-skeleton</b> 'COLLECTION_SKELETON'</p> </dd>
+</dl> <p>The path to a collection skeleton that the new collection should be based upon.</p><p><b>--init-path</b> 'INIT_PATH'</p> <p>The path in which the skeleton collection will be created. The default is the current working directory.</p><p><b>--timeout</b> 'TIMEOUT'</p> <p>The time to wait for operations against the galaxy server, defaults to 60s.</p><p><b>--token</b> 'API_KEY', <b>--api-key</b> 'API_KEY'</p> <p>The Ansible Galaxy API key which can be found at &lt;https://galaxy.ansible.com/ui/token&gt;.</p><p><b>-c</b>, <b>--ignore-certs</b></p> <p>Ignore SSL certificate validation errors.</p><p><b>-e</b>, <b>--extra-vars</b></p> <p>set additional variables as key=value or YAML/JSON, if filename prepend with @. This argument may be specified multiple times.</p><p><b>-f</b>, <b>--force</b></p> <p>Force overwriting an existing role or collection</p><p><b>-s</b> 'API_SERVER', <b>--server</b> 'API_SERVER'</p> <p>The Galaxy API server URL</p><dl> 
+<dt><b><b>collection build</b></b></dt> 
+<dd>Build an Ansible Galaxy collection artifact that can be stored in a central repository like Ansible Galaxy. By default, this command builds from the current working directory. You can optionally pass in the collection input path (where the <b>galaxy.yml</b> file is). <p><b>--output-path</b> 'OUTPUT_PATH'</p> </dd>
+</dl> <p>The path in which the collection is built to. The default is the current working directory.</p><p><b>--timeout</b> 'TIMEOUT'</p> <p>The time to wait for operations against the galaxy server, defaults to 60s.</p><p><b>--token</b> 'API_KEY', <b>--api-key</b> 'API_KEY'</p> <p>The Ansible Galaxy API key which can be found at &lt;https://galaxy.ansible.com/ui/token&gt;.</p><p><b>-c</b>, <b>--ignore-certs</b></p> <p>Ignore SSL certificate validation errors.</p><p><b>-f</b>, <b>--force</b></p> <p>Force overwriting an existing role or collection</p><p><b>-s</b> 'API_SERVER', <b>--server</b> 'API_SERVER'</p> <p>The Galaxy API server URL</p><dl> 
+<dt><b><b>collection publish</b></b></dt> 
+<dd>Publish a collection into Ansible Galaxy. Requires the path to the collection tarball to publish. <p><b>--import-timeout</b> 'IMPORT_TIMEOUT'</p> </dd>
+</dl> <p>The time to wait for the collection import process to finish.</p><p><b>--no-wait</b></p> <p>Don't wait for import validation results.</p><p><b>--timeout</b> 'TIMEOUT'</p> <p>The time to wait for operations against the galaxy server, defaults to 60s.</p><p><b>--token</b> 'API_KEY', <b>--api-key</b> 'API_KEY'</p> <p>The Ansible Galaxy API key which can be found at &lt;https://galaxy.ansible.com/ui/token&gt;.</p><p><b>-c</b>, <b>--ignore-certs</b></p> <p>Ignore SSL certificate validation errors.</p><p><b>-s</b> 'API_SERVER', <b>--server</b> 'API_SERVER'</p> <p>The Galaxy API server URL</p><dl> 
+<dt><b><b>collection install</b></b></dt> 
+<dd>Install one or more roles(<b>ansible-galaxy role install</b>), or one or more collections(<b>ansible-galaxy collection install</b>). You can pass in a list (roles or collections) or use the file option listed below (these are mutually exclusive). If you pass in a list, it can be a name (which will be downloaded via the galaxy API and github), or it can be a local tar archive file. <p><b>--clear-response-cache</b></p> </dd>
+</dl> <p>Clear the existing server response cache.</p><p><b>--disable-gpg-verify</b></p> <p>Disable GPG signature verification when installing collections from a Galaxy server</p><p><b>--force-with-deps</b></p> <p>Force overwriting an existing collection and its dependencies.</p><p><b>--ignore-signature-status-code</b></p> <p>==SUPPRESS==. This argument may be specified multiple times.</p><p><b>--ignore-signature-status-codes</b></p> <p>A space separated list of status codes to ignore during signature verification (for example, NO_PUBKEY FAILURE). Descriptions for the choices can be seen at L(&lt;https://github.com/gpg/gnupg/blob/master/doc/DETAILS#general-status-codes).Note&gt;: specify these after positional arguments or use -- to separate them. This argument may be specified multiple times.</p><p><b>--keyring</b> 'KEYRING'</p> <p>The keyring used during signature verification</p><p><b>--no-cache</b></p> <p>Do not use the server response cache.</p><p><b>--offline</b></p> <p>Install collection artifacts (tarballs) without contacting any distribution servers. This does not apply to collections in remote Git repositories or URLs to remote tarballs.</p><p><b>--pre</b></p> <p>Include pre-release versions. Semantic versioning pre-releases are ignored by default</p><p><b>--required-valid-signature-count</b> 'REQUIRED_VALID_SIGNATURE_COUNT'</p> <p>The number of signatures that must successfully verify the collection. This should be a positive integer or -1 to signify that all signatures must be used to verify the collection. Prepend the value with + to fail if no valid signatures are found for the collection (e.g. +all).</p><p><b>--signature</b></p> <p>An additional signature source to verify the authenticity of the MANIFEST.json before installing the collection from a Galaxy server. Use in conjunction with a positional collection name (mutually exclusive with --requirements-file). This argument may be specified multiple times.</p><p><b>--timeout</b> 'TIMEOUT'</p> <p>The time to wait for operations against the galaxy server, defaults to 60s.</p><p><b>--token</b> 'API_KEY', <b>--api-key</b> 'API_KEY'</p> <p>The Ansible Galaxy API key which can be found at &lt;https://galaxy.ansible.com/ui/token&gt;.</p><p><b>-U</b>, <b>--upgrade</b></p> <p>Upgrade installed collection artifacts. This will also update dependencies unless --no-deps is provided</p><p><b>-c</b>, <b>--ignore-certs</b></p> <p>Ignore SSL certificate validation errors.</p><p><b>-f</b>, <b>--force</b></p> <p>Force overwriting an existing role or collection</p><p><b>-i</b>, <b>--ignore-errors</b></p> <p>Ignore errors during installation and continue with the next specified collection. This will not ignore dependency conflict errors.</p><p><b>-n</b>, <b>--no-deps</b></p> <p>Don't download collections listed as dependencies.</p><p><b>-p</b> 'COLLECTIONS_PATH', <b>--collections-path</b> 'COLLECTIONS_PATH'</p> <p>The path to the directory containing your collections.</p><p><b>-r</b> 'REQUIREMENTS', <b>--requirements-file</b> 'REQUIREMENTS'</p> <p>A file containing a list of collections to be installed.</p><p><b>-s</b> 'API_SERVER', <b>--server</b> 'API_SERVER'</p> <p>The Galaxy API server URL</p><dl> 
+<dt><b><b>collection list</b></b></dt> 
+<dd>List installed collections or roles <p><b>--format</b> 'OUTPUT_FORMAT'</p> </dd>
+</dl> <p>Format to display the list of collections in.</p><p><b>--timeout</b> 'TIMEOUT'</p> <p>The time to wait for operations against the galaxy server, defaults to 60s.</p><p><b>--token</b> 'API_KEY', <b>--api-key</b> 'API_KEY'</p> <p>The Ansible Galaxy API key which can be found at &lt;https://galaxy.ansible.com/ui/token&gt;.</p><p><b>-c</b>, <b>--ignore-certs</b></p> <p>Ignore SSL certificate validation errors.</p><p><b>-p</b>, <b>--collections-path</b></p> <p>One or more directories to search for collections in addition to the default COLLECTIONS_PATHS. Separate multiple paths with ':'. This argument may be specified multiple times.</p><p><b>-s</b> 'API_SERVER', <b>--server</b> 'API_SERVER'</p> <p>The Galaxy API server URL</p><dl> 
+<dt><b><b>collection verify</b></b></dt> 
+<dd>Compare checksums with the collection(s) found on the server and the installed copy. This does not verify dependencies. <p><b>--ignore-signature-status-code</b></p> </dd>
+</dl> <p>==SUPPRESS==. This argument may be specified multiple times.</p><p><b>--ignore-signature-status-codes</b></p> <p>A space separated list of status codes to ignore during signature verification (for example, NO_PUBKEY FAILURE). Descriptions for the choices can be seen at L(&lt;https://github.com/gpg/gnupg/blob/master/doc/DETAILS#general-status-codes).Note&gt;: specify these after positional arguments or use -- to separate them. This argument may be specified multiple times.</p><p><b>--keyring</b> 'KEYRING'</p> <p>The keyring used during signature verification</p><p><b>--offline</b></p> <p>Validate collection integrity locally without contacting server for canonical manifest hash.</p><p><b>--required-valid-signature-count</b> 'REQUIRED_VALID_SIGNATURE_COUNT'</p> <p>The number of signatures that must successfully verify the collection. This should be a positive integer or all to signify that all signatures must be used to verify the collection. Prepend the value with + to fail if no valid signatures are found for the collection (e.g. +all).</p><p><b>--signature</b></p> <p>An additional signature source to verify the authenticity of the MANIFEST.json before using it to verify the rest of the contents of a collection from a Galaxy server. Use in conjunction with a positional collection name (mutually exclusive with --requirements-file). This argument may be specified multiple times.</p><p><b>--timeout</b> 'TIMEOUT'</p> <p>The time to wait for operations against the galaxy server, defaults to 60s.</p><p><b>--token</b> 'API_KEY', <b>--api-key</b> 'API_KEY'</p> <p>The Ansible Galaxy API key which can be found at &lt;https://galaxy.ansible.com/ui/token&gt;.</p><p><b>-c</b>, <b>--ignore-certs</b></p> <p>Ignore SSL certificate validation errors.</p><p><b>-i</b>, <b>--ignore-errors</b></p> <p>Ignore errors during verification and continue with the next specified collection.</p><p><b>-p</b>, <b>--collections-path</b></p> <p>One or more directories to search for collections in addition to the default COLLECTIONS_PATHS. Separate multiple paths with ':'. This argument may be specified multiple times.</p><p><b>-r</b> 'REQUIREMENTS', <b>--requirements-file</b> 'REQUIREMENTS'</p> <p>A file containing a list of collections to be verified.</p><p><b>-s</b> 'API_SERVER', <b>--server</b> 'API_SERVER'</p> <p>The Galaxy API server URL</p><dl> 
+<dt><b><b>role</b></b></dt> 
+<dd>Perform the action on an Ansible Galaxy role. Must be combined with a further action like delete/install/init as listed below.</dd> 
+<dt><b><b>role init</b></b></dt> 
+<dd>Creates the skeleton framework of a role or collection that complies with the Galaxy metadata format. Requires a role or collection name. The collection name must be in the format <b>&lt;namespace&gt;.&lt;collection&gt;</b>. <p><b>--init-path</b> 'INIT_PATH'</p> </dd>
+</dl> <p>The path in which the skeleton role will be created. The default is the current working directory.</p><p><b>--offline</b></p> <p>Don't query the galaxy API when creating roles</p><p><b>--role-skeleton</b> 'ROLE_SKELETON'</p> <p>The path to a role skeleton that the new role should be based upon.</p><p><b>--timeout</b> 'TIMEOUT'</p> <p>The time to wait for operations against the galaxy server, defaults to 60s.</p><p><b>--token</b> 'API_KEY', <b>--api-key</b> 'API_KEY'</p> <p>The Ansible Galaxy API key which can be found at &lt;https://galaxy.ansible.com/ui/token&gt;.</p><p><b>--type</b> 'ROLE_TYPE'</p> <p>Initialize using an alternate role type. Valid types include: 'container', 'apb' and 'network'.</p><p><b>-c</b>, <b>--ignore-certs</b></p> <p>Ignore SSL certificate validation errors.</p><p><b>-e</b>, <b>--extra-vars</b></p> <p>set additional variables as key=value or YAML/JSON, if filename prepend with @. This argument may be specified multiple times.</p><p><b>-f</b>, <b>--force</b></p> <p>Force overwriting an existing role or collection</p><p><b>-s</b> 'API_SERVER', <b>--server</b> 'API_SERVER'</p> <p>The Galaxy API server URL</p><dl> 
+<dt><b><b>role remove</b></b></dt> 
+<dd>removes the list of roles passed as arguments from the local system. <p><b>--timeout</b> 'TIMEOUT'</p> </dd>
+</dl> <p>The time to wait for operations against the galaxy server, defaults to 60s.</p><p><b>--token</b> 'API_KEY', <b>--api-key</b> 'API_KEY'</p> <p>The Ansible Galaxy API key which can be found at &lt;https://galaxy.ansible.com/ui/token&gt;.</p><p><b>-c</b>, <b>--ignore-certs</b></p> <p>Ignore SSL certificate validation errors.</p><p><b>-p</b>, <b>--roles-path</b></p> <p>The path to the directory containing your roles. The default is the first writable one configured via DEFAULT_ROLES_PATH: {{ ANSIBLE_HOME ~ &quot;/roles:/usr/share/ansible/roles:/etc/ansible/roles&quot; }} . This argument may be specified multiple times.</p><p><b>-s</b> 'API_SERVER', <b>--server</b> 'API_SERVER'</p> <p>The Galaxy API server URL</p><dl> 
+<dt><b><b>role delete</b></b></dt> 
+<dd>Delete a role from Ansible Galaxy. <p><b>--timeout</b> 'TIMEOUT'</p> </dd>
+</dl> <p>The time to wait for operations against the galaxy server, defaults to 60s.</p><p><b>--token</b> 'API_KEY', <b>--api-key</b> 'API_KEY'</p> <p>The Ansible Galaxy API key which can be found at &lt;https://galaxy.ansible.com/ui/token&gt;.</p><p><b>-c</b>, <b>--ignore-certs</b></p> <p>Ignore SSL certificate validation errors.</p><p><b>-s</b> 'API_SERVER', <b>--server</b> 'API_SERVER'</p> <p>The Galaxy API server URL</p><dl> 
+<dt><b><b>role list</b></b></dt> 
+<dd>List installed collections or roles <p><b>--timeout</b> 'TIMEOUT'</p> </dd>
+</dl> <p>The time to wait for operations against the galaxy server, defaults to 60s.</p><p><b>--token</b> 'API_KEY', <b>--api-key</b> 'API_KEY'</p> <p>The Ansible Galaxy API key which can be found at &lt;https://galaxy.ansible.com/ui/token&gt;.</p><p><b>-c</b>, <b>--ignore-certs</b></p> <p>Ignore SSL certificate validation errors.</p><p><b>-p</b>, <b>--roles-path</b></p> <p>The path to the directory containing your roles. The default is the first writable one configured via DEFAULT_ROLES_PATH: {{ ANSIBLE_HOME ~ &quot;/roles:/usr/share/ansible/roles:/etc/ansible/roles&quot; }} . This argument may be specified multiple times.</p><p><b>-s</b> 'API_SERVER', <b>--server</b> 'API_SERVER'</p> <p>The Galaxy API server URL</p><dl> 
+<dt><b><b>role search</b></b></dt> 
+<dd>searches for roles on the Ansible Galaxy server <p><b>--author</b> 'AUTHOR'</p> </dd>
+</dl> <p>GitHub username</p><p><b>--galaxy-tags</b> 'GALAXY_TAGS'</p> <p>list of galaxy tags to filter by</p><p><b>--platforms</b> 'PLATFORMS'</p> <p>list of OS platforms to filter by</p><p><b>--timeout</b> 'TIMEOUT'</p> <p>The time to wait for operations against the galaxy server, defaults to 60s.</p><p><b>--token</b> 'API_KEY', <b>--api-key</b> 'API_KEY'</p> <p>The Ansible Galaxy API key which can be found at &lt;https://galaxy.ansible.com/ui/token&gt;.</p><p><b>-c</b>, <b>--ignore-certs</b></p> <p>Ignore SSL certificate validation errors.</p><p><b>-s</b> 'API_SERVER', <b>--server</b> 'API_SERVER'</p> <p>The Galaxy API server URL</p><dl> 
+<dt><b><b>role import</b></b></dt> 
+<dd>used to import a role into Ansible Galaxy <p><b>--branch</b> 'REFERENCE'</p> </dd>
+</dl> <p>The name of a branch to import. Defaults to the repository's default branch (usually master)</p><p><b>--no-wait</b></p> <p>Don't wait for import results.</p><p><b>--role-name</b> 'ROLE_NAME'</p> <p>The name the role should have, if different than the repo name</p><p><b>--status</b></p> <p>Check the status of the most recent import request for given github_user/github_repo.</p><p><b>--timeout</b> 'TIMEOUT'</p> <p>The time to wait for operations against the galaxy server, defaults to 60s.</p><p><b>--token</b> 'API_KEY', <b>--api-key</b> 'API_KEY'</p> <p>The Ansible Galaxy API key which can be found at &lt;https://galaxy.ansible.com/ui/token&gt;.</p><p><b>-c</b>, <b>--ignore-certs</b></p> <p>Ignore SSL certificate validation errors.</p><p><b>-s</b> 'API_SERVER', <b>--server</b> 'API_SERVER'</p> <p>The Galaxy API server URL</p><dl> 
+<dt><b><b>role setup</b></b></dt> 
+<dd>Setup an integration from Github or Travis for Ansible Galaxy roles <p><b>--list</b></p> </dd>
+</dl> <p>List all of your integrations.</p><p><b>--remove</b> 'REMOVE_ID'</p> <p>Remove the integration matching the provided ID value. Use --list to see ID values.</p><p><b>--timeout</b> 'TIMEOUT'</p> <p>The time to wait for operations against the galaxy server, defaults to 60s.</p><p><b>--token</b> 'API_KEY', <b>--api-key</b> 'API_KEY'</p> <p>The Ansible Galaxy API key which can be found at &lt;https://galaxy.ansible.com/ui/token&gt;.</p><p><b>-c</b>, <b>--ignore-certs</b></p> <p>Ignore SSL certificate validation errors.</p><p><b>-p</b>, <b>--roles-path</b></p> <p>The path to the directory containing your roles. The default is the first writable one configured via DEFAULT_ROLES_PATH: {{ ANSIBLE_HOME ~ &quot;/roles:/usr/share/ansible/roles:/etc/ansible/roles&quot; }} . This argument may be specified multiple times.</p><p><b>-s</b> 'API_SERVER', <b>--server</b> 'API_SERVER'</p> <p>The Galaxy API server URL</p><dl> 
+<dt><b><b>role info</b></b></dt> 
+<dd>prints out detailed information about an installed role as well as info available from the galaxy API. <p><b>--offline</b></p> </dd>
+</dl> <p>Don't query the galaxy API when creating roles</p><p><b>--timeout</b> 'TIMEOUT'</p> <p>The time to wait for operations against the galaxy server, defaults to 60s.</p><p><b>--token</b> 'API_KEY', <b>--api-key</b> 'API_KEY'</p> <p>The Ansible Galaxy API key which can be found at &lt;https://galaxy.ansible.com/ui/token&gt;.</p><p><b>-c</b>, <b>--ignore-certs</b></p> <p>Ignore SSL certificate validation errors.</p><p><b>-p</b>, <b>--roles-path</b></p> <p>The path to the directory containing your roles. The default is the first writable one configured via DEFAULT_ROLES_PATH: {{ ANSIBLE_HOME ~ &quot;/roles:/usr/share/ansible/roles:/etc/ansible/roles&quot; }} . This argument may be specified multiple times.</p><p><b>-s</b> 'API_SERVER', <b>--server</b> 'API_SERVER'</p> <p>The Galaxy API server URL</p><dl> 
+<dt><b><b>role install</b></b></dt> 
+<dd>Install one or more roles(<b>ansible-galaxy role install</b>), or one or more collections(<b>ansible-galaxy collection install</b>). You can pass in a list (roles or collections) or use the file option listed below (these are mutually exclusive). If you pass in a list, it can be a name (which will be downloaded via the galaxy API and github), or it can be a local tar archive file. <p><b>--force-with-deps</b></p> </dd>
+</dl> <p>Force overwriting an existing role and its dependencies.</p><p><b>--timeout</b> 'TIMEOUT'</p> <p>The time to wait for operations against the galaxy server, defaults to 60s.</p><p><b>--token</b> 'API_KEY', <b>--api-key</b> 'API_KEY'</p> <p>The Ansible Galaxy API key which can be found at &lt;https://galaxy.ansible.com/ui/token&gt;.</p><p><b>-c</b>, <b>--ignore-certs</b></p> <p>Ignore SSL certificate validation errors.</p><p><b>-f</b>, <b>--force</b></p> <p>Force overwriting an existing role or collection</p><p><b>-g</b>, <b>--keep-scm-meta</b></p> <p>Use tar instead of the scm archive option when packaging the role.</p><p><b>-i</b>, <b>--ignore-errors</b></p> <p>Ignore errors and continue with the next specified role.</p><p><b>-n</b>, <b>--no-deps</b></p> <p>Don't download roles listed as dependencies.</p><p><b>-p</b>, <b>--roles-path</b></p> <p>The path to the directory containing your roles. The default is the first writable one configured via DEFAULT_ROLES_PATH: {{ ANSIBLE_HOME ~ &quot;/roles:/usr/share/ansible/roles:/etc/ansible/roles&quot; }} . This argument may be specified multiple times.</p><p><b>-r</b> 'REQUIREMENTS', <b>--role-file</b> 'REQUIREMENTS'</p> <p>A file containing a list of roles to be installed.</p><p><b>-s</b> 'API_SERVER', <b>--server</b> 'API_SERVER'</p> <p>The Galaxy API server URL</p><h2>ENVIRONMENT</h2>
+<p>The following environment variables may be specified.</p>
+<p>ANSIBLE_CONFIG -- Specify override location for the ansible config file</p>
+<p>Many more are available for most options in ansible.cfg</p>
+<p>For a full list check &lt;https://docs.ansible.com/&gt;. or use the <i>ansible-config</i> command.</p> <h2>FILES</h2>
+<p>/etc/ansible/ansible.cfg -- Config file, used if present</p>
+<p>~/.ansible.cfg -- User config file, overrides the default config if present</p>
+<p>./ansible.cfg -- Local config file (in current working directory) assumed to be 'project specific' and overrides the rest if present.</p>
+<p>As mentioned above, the ANSIBLE_CONFIG environment variable will override all others.</p> <h2>AUTHOR</h2>
+<p>Ansible was originally written by Michael DeHaan.</p> <h2>COPYRIGHT</h2>
+<p>Copyright © 2018 Red Hat, Inc | Ansible. Ansible is released under the terms of the GPLv3 license.</p> <h2>SEE ALSO</h2>
+<p><b>ansible</b> (1), <b>ansible-config</b> (1), <b>ansible-console</b> (1), <b>ansible-doc</b> (1), <b>ansible-inventory</b> (1), <b>ansible-playbook</b> (1), <b>ansible-pull</b> (1), <b>ansible-vault</b> (1)</p>
+<p>Extensive documentation is available in the documentation site: &lt;&lt;https://docs.ansible.com&gt;&gt;. IRC and mailing list info can be found in file CONTRIBUTING.md, available in: &lt;&lt;https://github.com/ansible/ansible&gt;&gt;</p>

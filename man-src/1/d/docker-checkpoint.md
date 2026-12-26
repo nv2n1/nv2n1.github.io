@@ -8,12 +8,11 @@ url: "/docs/linux/man/1-docker-checkpoint/"
 description: "docker-checkpoint – Manage checkpoints"
 ---
 
-<p> docker-checkpoint &#8211; Manage checkpoints </p>
-<h2>SYNOPSIS</h2>
-<p> <code>docker checkpoint</code> </p>
-<h2>DESCRIPTION</h2>
-<p> Manage checkpoints </p>
-<h2>OPTIONS</h2>
-<p> <code>-h</code>, <code>--help</code>[=false] <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>help for checkpoint</p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-docker/">docker</a>(1)</code>, <code><a href="/docs/linux/man/1-docker-checkpoint-create/">docker-checkpoint-create</a>(1)</code>, <code><a href="/docs/linux/man/1-docker-checkpoint-ls/">docker-checkpoint-ls</a>(1)</code>, <code><a href="/docs/linux/man/1-docker-checkpoint-rm/">docker-checkpoint-rm</a>(1)</code> </p>
+<p>docker-checkpoint – Manage checkpoints</p>
+
+ <h2>SYNOPSIS</h2>
+<pre><code>docker checkpoint</code></pre><h2>DESCRIPTION</h2>
+<p>Manage checkpoints</p>
+
+ <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-docker/">docker</a>(1)</b>, <b><a href="/docs/linux/man/1-docker-checkpoint-create/">docker-checkpoint-create</a>(1)</b>, <b><a href="/docs/linux/man/1-docker-checkpoint-ls/">docker-checkpoint-ls</a>(1)</b>, <b><a href="/docs/linux/man/1-docker-checkpoint-rm/">docker-checkpoint-rm</a>(1)</b></p>
