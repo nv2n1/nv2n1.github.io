@@ -8,19 +8,35 @@ url: "/docs/linux/man/1-pnmsmooth/"
 description: "pnmsmooth – smooth out an image"
 ---
 
-<p> pnmsmooth &#8211; smooth out an image </p>
-<h2>SYNOPSIS</h2>
-<p> <code>pnmsmooth</code> [<code>-size</code> <i>width</i> <i>height</i>] [<code>-dump</code> <i>dumpfile</i>] [<i>pnmfile</i>]</p>
-<h2>DESCRIPTION</h2>
-<p> Smooths out an image by replacing each pixel with the average of its width X height neighbors. It is implemented as a C progam that generates a PGM convolution matrix and then invokes <i>pnmconvol</i>.</p>
-<h2>OPTIONS</h2>
-<dl>
-<dt><code>-size width height</code></dt>
-<dd> Specifies the size of the convolution matrix. Default size is a 3&#215;3 matrix. Width and height sizes must be odd. Maximum size of convolution matrix is limited by the maximum value for a pixel such that (width * height * 2) must not exceed the maximum pixel value.</dd>
-<dt><code>-dump dumpfile</code></dt>
-<dd> Generates and saves the convolution file only. Use of this option does not invoke pnmconvol.</dd></dl>
-<h2>SEE ALSO</h2>
-<p> <a href="/docs/linux/man/1-pnmconvol/">pnmconvol</a>(1), <a href="/docs/linux/man/5-pnm/">pnm</a>(5)</p>
-<h2>AUTHORS</h2>
-<p> Copyright (C) 1989, 1991 by Jef Poskanzer.<br/>
- Converted from script to C program December 1994 by Mike Burns (burns [at] chem.psu.edu). </p>
+<p>pnmsmooth – smooth out an image</p>
+ <h2>SYNOPSIS</h2>
+<p>pnmsmooth [-width=cols] [-height=rows] [pnmfile] [-size]</p><p>Minimum unique abbreviations of options is acceptable. You may use double hyphens instead of single hyphen to denote options. You may use white space in place of the equals sign to separate an option name from its value.</p><h2>DESCRIPTION</h2>
+<p>This program is part of <b><a href="/docs/linux/man/1-netpbm/">Netpbm</a></b>(1).</p>
+<p><b>pnmsmooth</b> smoothes out an image by replacing each pixel with the average of its width X height neighbors. It is implemented as a program that invokes <b>pnmconvol</b> with an appropriate convolution matrix.</p>
+ <h2>OPTIONS</h2>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>pnmsmooth</b> recognizes the following command line options:</p>
+
+<dl> 
+<dt><b>-width=</b><i>cols</i></dt> 
+ 
+<dt><b>-height=</b><i>rows</i></dt> 
+<dd>These options specify the dimensions of the convolution matrix. Default dimensions are 3 wide and 3 high. <p>Before Netpbm 10.49 (December 2009), the maximum size of the convolution matrix is limited by the maxval of the image such that width * height * 2 must not exceed the maxval. (use <b>pamdepth</b> to increase the maxval if necessary).</p> <p>These options were new in Netpbm 10.32 (February 2006). Before that, use <b>-size</b>.</p>  </dd> 
+<dt><b>-size</b></dt> 
+<dd>This deprecated option exists in current Netpbm for backward compatibility. It was obsoleted by <b>-width</b> and <b>-height</b> in Netpbm 10.32 (February 2006). <p>When you use this option, the first two program arguments are the width and height, respectively, of the convolution matrix and do the same thing as the <b>-width</b> and <b>-height</b> option values. The third (optional) program argument is the input file name.</p> <p>In reality, in old <b>pnmsmooth</b>, the width and height are two values of the <b>-size</b> option, but the modern Netpbm command syntax paradigm doesn't allow an option with multiple values, so instead <b>-size</b> is an option with no value and width and height are program arguments. That has the fortunate effect of making the following command mean the same in current <b>pnmsmooth</b> as in old <b>pnmsmooth</b>:</p> <pre>     pnmsmooth -size 5 5 infile.ppm &gt;outfile.ppm
+
+    </pre>  </dd> 
+<dt><b>-dump=</b><i>dumpfile</i></dt> 
+<dd>This options makes <b>pnmsmooth</b> only show you the convolution matrix. It writes to Standard Output a <b>pnmconvol</b> <b>-matrix</b> option value that represents the matrix. It does not invoke <b>pnmconvol</b> and does not produce an output image. <p>Before Netpbm 10.49 (December 2009), this option is rather different. It takes a file name as a value, and it writes to that file the convolution matrix as a PGM file (as used to be the normal input for <b>pnmconvol</b>).</p>      </dd>
+</dl> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-pnmconvol/">pnmconvol</a></b>(1), <b>pnm</b>(1)</p>
+ <h2>HISTORY</h2>
+<p>Before Netpbm 10.32 (February 2006), <b>pnmsmooth</b> did not use the modern Netpbm command line parser, so had an unconventional command line syntax. Most importantly, you could not use an equal sign or double hyphens in the options.</p>
+<p>Before Netpbm 10.49 (December 2009), there was a <b>-dump</b> option. This strange option caused <b>pnmsmooth</b> not to do any smoothing or produce any output image but instead write the convolution matrix it would have used, as PGM file such as <b>pnmconvol</b> used to use, to a file you specify. The idea was you could then use that file with a separate invocation of <b>pnmconvol</b>.</p>
+<p>Then, in Netpbm 10.49, there was a rather different <b>-dump</b> option with a similar purpose: It caused <b>pnmsmooth</b> to write to Standard Error a string suitable as a value for the <b>pnmconvol</b> <b>-matrix</b> option (an option that was new in Netpbm 10.49).</p>
+<p>But in Netpbm 10.51 (June 2010), <b>pnmconvol</b> started using the even newer <b>pnmconvol</b> <b>-normalize</b> option (new in 10.50), which made specifying the convolution matrix for the kind of smoothing that <b>pnmsmooth</b> does trivial, so <b>-dump</b> disappeared from <b>pnmsmooth</b>.</p>
+<p>(There were also ease of implementation issues that kept us from simply keeping the original <b>-dump</b> around for backward compatibility: As we modified <b>pnmsmooth</b> to take advantage of the new features of <b>pnmconvol</b>, which <b>pnmsmooth</b> uses internally, the information needed to implement <b>-dump</b> was no longer available in the program).</p> <h2>DOCUMENT SOURCE</h2>
+<p>This manual page was generated by the Netpbm tool 'makeman' from HTML source. The master documentation is at</p>
+<dl> 
+ 
+<dd><b>http://netpbm.sourceforge.net/doc/pnmsmooth.html</b></dd>
+</dl>

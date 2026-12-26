@@ -5,17 +5,51 @@ name: "pnmscalefixed"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-pnmscalefixed/"
-description: "pnmscalefixed – scale a portable anymap quickly, but less accurate"
+description: "pnmscalefixed – scale a PNM file quickly"
 ---
 
-<p> pnmscalefixed &#8211; scale a portable anymap quickly, but less accurate</p>
-<h2>DESCRIPTION</h2>
-<p> <code>pnmscalefixed</code> is the same thing as <code>pnmscale</code> except that it uses fixed point arithmetic internally instead of floating point, which makes it run faster. In turn, it is less accurate and may distort the image. </p>
-<p> Use the <code>pnmscale</code> man page with <code>pnmscalefixed</code>. This man page only describes the difference. </p>
-<p> <code>pnmscalefixed</code> uses fixed point 12 bit arithmetic. By contrast, <code>pnmscale</code> uses floating point arithmetic which on most machines is probably 24 bit precision. This makes <code>pnmscalefixed</code> run faster (30% faster in one experiment), but the imprecision can cause distortions at the right and bottom edges. </p>
-<p> The distortion takes the following form: One pixel from the edge of the input is rendered larger in the output than the scaling factor requires. Consequently, the rest of the image is smaller than the scaling factor requires, because the overall dimensions of the image are always as requested. This distortion will usually be very hard to see. </p>
-<p> <code>pnmscalefixed</code> with the <code>-verbose</code> option tells you how much distortion there is. </p>
-<p> The amount of distortion depends on the size of the input image and how close the scaling factor is to an integral 1/4096th. </p>
-<p> If the scaling factor is an exact multiple of 1/4096, there is no distortion. So, for example doubling or halving an image causes no distortion. But reducing it or enlarging it by a third would cause some distortion. To consider an extreme case, scaling a 100,000 row image down to 50,022 rows would create an output image with all of the input squeezed into the top 50,000 rows, and the last row of the input copied into the bottom 22 rows of output. </p>
-<p> <code>pnmscalefixed</code> could probably be modified to use 16 bit or better arithmetic without losing anything. The modification would consist of a single constant in the source code. Until there is a demonstrated need for that, though, the Netpbm maintainer wants to keep the safety cushion afforded by the original 12 bit precision. </p>
-<p> <code>pnmscalefixed</code> does not have <code>pnmscale &#8216;s</code> <code>-nomix</code> option. </p>
+<p>pnmscalefixed – scale a PNM file quickly</p>
+ <h2>DESCRIPTION</h2>
+<p>This program is part of <b><a href="/docs/linux/man/1-netpbm/">Netpbm</a></b>(1).</p>
+<p><b>pnmscalefixed</b> is like <b>pamscale</b> except that it uses fixed point arithmetic internally instead of floating point, which may make it run faster. In turn, it is less accurate and may distort the image. It also lacks many of the features of <b>pamscale</b>.</p>
+<p>Use the <b>pamscale</b> user manual with <b>pnmscalefixed</b>. This document only describes the difference. Avoid any feature mentioned in the <b>pamscale</b> manual as not existing before Netpbm 9.9.</p>
+<p><b>pnmscalefixed</b> uses fixed point 12 bit arithmetic. By contrast, <b>pamscale</b> uses floating point arithmetic which on most machines is probably 24 bit precision. This makes <b>pnmscalefixed</b> run faster (30% faster in one experiment), but the imprecision can cause distortions at the right and bottom edges.</p>
+<p>The distortion takes the following form: One pixel from the edge of the input is rendered larger in the output than the scaling factor requires. Consequently, the rest of the image is smaller than the scaling factor requires, because the overall dimensions of the image are always as requested. This distortion will usually be very hard to see.</p>
+<p><b>pnmscalefixed</b> with the <b>-verbose</b> option tells you how much distortion there is.</p>
+<p>The amount of distortion depends on the size of the input image and how close the scaling factor is to an integral 1/4096th.</p>
+<p>If the scaling factor is an exact multiple of 1/4096, there is no distortion. So, for example doubling or halving an image causes no distortion. But reducing it or enlarging it by a third would cause some distortion. To consider an extreme case, scaling a 100,000 row image down to 50,022 rows would create an output image with all of the input squeezed into the top 50,000 rows, and the last row of the input copied into the bottom 22 rows of output.</p>
+<p><b>pnmscalefixed</b> could probably be modified to use 16 bit or better arithmetic without losing anything. The modification would consist of a single constant in the source code. Until there is a demonstrated need for that, though, the Netpbm maintainer wants to keep the safety cushion afforded by the original 12 bit precision.</p>
+<p><b>pnmscalefixed</b> does not have <b>pamscale</b>'s <b>-nomix</b> option.</p>
+ <h2>OPTIONS</h2>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>pnmscalefixed</b> recognizes the following command line options:</p>
+
+<dl> 
+<dt><b>-xsize</b></dt> 
+ 
+<dt><b>-width</b></dt> 
+ 
+<dt><b>-ysize</b></dt> 
+ 
+<dt><b>-height</b></dt> 
+ 
+<dt><b>-xscale</b></dt> 
+ 
+<dt><b>-yscale</b></dt> 
+ 
+<dt><b>-pixels</b></dt> 
+ 
+<dt><b>-xysize</b></dt> 
+ 
+<dt><b>-reduce</b></dt> 
+<dd> <p>These options determine the scale factors. See the <b><b>pamscale</b></b>(1) user manual for details.</p>  </dd> 
+<dt><b>-verbose</b></dt> 
+<dd> <p>Report details of the transformation.</p>   </dd>
+</dl> <h2>HISTORY</h2>
+<p><b>pnmscalefixed</b> was originally <b>pnmscale</b>. In Netpbm 9.9 (November 2000) <b>pnmscale</b> was rewritten to use floating point arithmetic; the former fixed point arithmetic version was renamed <b>pnmscalefixed</b>.</p>
+ <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-pamscale/">pamscale</a></b>(1), <b><a href="/docs/linux/man/1-pamstretch/">pamstretch</a></b>(1), <b><a href="/docs/linux/man/1-pamstretch-gen/">pamstretch-gen</a></b>(1), <b><a href="/docs/linux/man/1-pbmreduce/">pbmreduce</a></b>(1), <b><a href="/docs/linux/man/1-pbmpscale/">pbmpscale</a></b>(1), <b><a href="/docs/linux/man/1-pamenlarge/">pamenlarge</a></b>(1), <b><a href="/docs/linux/man/1-pnmscale/">pnmscale</a></b>(1), <b>pnm</b>(1), <b>pam</b>(1)</p> <h2>DOCUMENT SOURCE</h2>
+<p>This manual page was generated by the Netpbm tool 'makeman' from HTML source. The master documentation is at</p>
+<dl> 
+ 
+<dd><b>http://netpbm.sourceforge.net/doc/pnmscalefixed.html</b></dd>
+</dl>

@@ -5,53 +5,101 @@ name: "pnmtops"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-pnmtops/"
-description: "pnmtops – convert portable anymap to PostScript"
+description: "pnmtops – convert PNM image to Postscript"
 ---
 
-<p> pnmtops &#8211; convert portable anymap to PostScript </p>
-<h2>SYNOPSIS</h2>
-<p> <code>pnmtops</code> [<code>-scale</code> <i>s</i>] [<code>-dpi</code> <i>n</i>] [<code>-imagewidth</code> <i>n</i>] [<code>-imageheight</code> <i>n</i>] [<code>-width=</code><i>N</i>] [<code>-height=</code><i>N</i>] [<code>-equalpixels</code>] [<code>-turn</code>|<code>-noturn</code>] [<code>-rle</code>|<code>-runlength</code>] [<code>-nocenter</code>] [<code>-setpage</code>] [<code>-nosetpage</code>] [<i>pnmfile</i>] </p>
-<p> All options can be abbreviated to their shortest unique prefix. You may use two hyphens instead of one. You may separate an option name and its value with white space instead of an equals sign. </p>
-<h2>DESCRIPTION</h2>
-<p> Reads a Netpbm image as input. Produces Encapsulated PostScript as output. </p>
-<p> If the input file is in color (PPM), <code>pnmtops</code> generates a color PostScript file. Some PostScript interpreters can&#8217;t handle color PostScript. If you have one of these you will need to run your image through <code>ppmtopgm</code> first. </p>
-<p> If you specify no output dimensioning options, the output image is dimensioned as if you had specified <code>-scale=1.0</code>, which means aproximately 72 pixels of the input image generate one inch of output (if that fits the page). </p>
-<p> Use <code>-imagewidth</code>, <code>-imageheight</code>, <code>-equalpixels</code>, <code>-width</code>, <code>-height</code>, and <code>-scale</code> to adjust that. </p>
-<h2>OPTIONS</h2>
-<dl>
-<dt><code>-imagewidth</code></dt>
-<dd> <code>-imageheight</code> Tells how wide and high you want the image on the page, in inches. The aspect ratio of the image is preserved, so if you specify both of these, the image on the page will be the largest image that will fit within the box of those dimensions. </dd>
-<p> If these dimensions are greater than the page size, you get Postscript output that runs off the page. </p>
-<p> You cannot use <code>imagewidth</code> or <code>imageheight</code> with <code>-scale</code> or <code>-equalpixels</code>. </p>
-<dt><code>-equalpixels</code></dt>
-<dd> This option causes the output image to have the same number of pixels as the input image. So if the output device is 600 dpi and your image is 3000 pixels wide, the output image would be 5 inches wide. </dd>
-<p> You cannot use <code>-equalpixels</code> with <code>-imagewidth</code>, <code>-imageheight</code>, or <code>-scale</code>. </p>
-<dt><code>-scale</code></dt>
-<dd> tells how big you want the image on the page. The value is the number of inches of output image that you want 72 pixels of the input to generate. </dd>
-<p> But <code>pnmtops </code> rounds the number to something that is an integral number of output device pixels. E.g. if the output device is 300 dpi and you specify <code>-scale=1.0</code>, then 75 (not 72) pixels of input becomes one inch of output (4 output pixels for each input pixel). Note that the <code>-dpi</code> option tell <code>pnmtops</code> how many pixels per inch the output device generates. </p>
-<p> If the size so specified does not fit on the page (as measured either by the <code>-width</code> and <code>-height</code> options or the default page size of 8.5 inches by 11 inches), <code>pnmtops</code> ignores the <code>-scale</code> option, issues a warning, and scales the image to fit on the page. </p>
-<dt><code>-dpi</code></dt>
-<dd> This option specifies the dots per inch of your output device. The default is 300 dpi. In theory PostScript is device-independent and you don&#8217;t have to worry about this, but in practice its raster rendering can have unsightly bands if the device pixels and the image pixels aren&#8217;t in sync. </dd>
-<p> Also this option is crucial to the working of the <code>equalpixels</code> option. </p>
-<dt><code>-width</code></dt>
-<dd>
- <code>-height</code> These options specify the dimensions of the page on which the output is to be printed. This can affect the size of the output image. </dd>
-<p> The page size has no effect, however, when you specify the <code>-imagewidth</code>, <code>-imageheight</code>, or <code>-equalpixels</code> options. </p>
-<p> These options may also affect positioning of the image on the page and even the paper selected (or cut) by the printer/plotter when the output is printed. See the <code>-nosetpage</code> option. </p>
-<p> The default is 8.5 inches by 11 inches. </p>
-<dt><code>-turn</code></dt>
-<dd> <code>-noturn</code> These options control whether the image gets turned 90 degrees. Normally, if an image fits the page better when turned (e.g. the image is wider than it is tall, but the page is taller than it is wide), it gets turned automatically to better fit the page. If you specify the <code>-turn</code> option, <code>pnmtops </code> turns the image no matter what its shape; If you specify <code>-noturn</code>, <code>pnmtops</code> does <i>not</i> turn it no matter what its shape.</dd>
-<dt><code>-rle</code></dt>
-<dd> <code>-runlength</code> These identical options specify run-length compression. This may save time if the host-to-printer link is slow; but normally the printer&#8217;s processing time dominates, so <code>-rle</code> makes things slower.</dd>
-<dt><code>-nocenter</code></dt>
-<dd> By default, <code>pnmtops</code> centers the image on the output page. You can cause <code>pnmtops</code> to instead put the image against the upper left corner of the page with the <code>-nocenter </code> option. This is useful for programs which can include PostScript files, but can&#8217;t cope with pictures which are not positioned in the upper left corner. </dd>
-<p> For backward compatibility, <code>pnmtops</code> accepts the option <code>-center</code>, but it has no effect. </p>
-<dt><code>-setpage</code></dt>
-<dd> <code>pnmtops </code> can generate a &quot;setpagedevice&quot; directive to tell the printer/plotter what size paper to use (or cut). The dimensions it specifies on this directive are those selected or defaulted by the <code>width</code> and <code>height</code> options or defaulted. If you want a &quot;setpagedevice&quot; directive in the output, specify <code>-setpage</code>. This can be useful if your printer chokes on this directive, which has not always been defined in Postscript, or you want to fake out the printer and print on one size paper as if you&#8217;re printing on another. </dd>
-<p> Before release 10.0 the default was to generate the &quot;setpagedevice&quot; directive, and there is the switch <code>-nosetpage</code> to supress it, but that&#8217;s actually a no-op now. </p>
+<p>pnmtops – convert PNM image to Postscript</p>
+ <h2>SYNOPSIS</h2>
+<p>pnmtops [-scale=s] [-dpi=N[xN]] [-imagewidth=n] [-imageheight=n] [-width=N] [-height=N] [-equalpixels] [-bitspersample=N] [-turn|-noturn] [-rle|-runlength] [-flate] [-ascii85] [-nocenter|-center] [-nosetpage|-setpage] [-level=N] [-dict] [-vmreclaim] [-psfilter] [-noshowpage] [-verbose] [pnmfile]</p><p>All options can be abbreviated to their shortest unique prefix. You may use two hyphens instead of one. You may separate an option name and its value with white space instead of an equals sign.</p><h2>DESCRIPTION</h2>
+<p>This program is part of <b><a href="/docs/linux/man/1-netpbm/">Netpbm</a></b>(1).</p>
+<p><b>pnmtops</b> reads a Netpbm image stream as input and produces Encapsulated Postscript (EPSF) as output.</p>
+<p>(Note: people usually render the name as &quot;PostScript,&quot; but we use standard typography in the Netpbm manual, so capitalize only the first letter).</p>
+<p>If the input file is in color (PPM), <b>pnmtops</b> generates a color Postscript file. Some Postscript interpreters can't handle color Postscript. If you have one of these you will need to run your image through <b>ppmtopgm</b> first.</p>
+<p>If you specify no output dimensioning options, the output image is dimensioned as if you had specified <b>-scale=1.0</b>, which means approximately 72 pixels of the input image generate one inch of output (if that fits the page).</p>
+<p>Use <b>-imagewidth</b>, <b>-imageheight</b>, <b>-equalpixels</b>, <b>-width</b>, <b>-height</b>, and <b>-scale</b> to adjust that.</p>
+<p>Each image in the input stream becomes one complete one-page Postscript program in the output. (This may not be the best way to create a multi-page Postscript stream; someone who knows Postscript should work on this).</p>
+<p>The line at the top of the file produced by <b>pnmtops</b> is either &quot;%!PS-Adobe-3.0 EPSF-3.0&quot; or just &quot;%!PS-Adobe-3.0&quot;. The numbers do not reflect the Postscript language level, but the version of the DSC comment specification and EPS specification implemented. The Postscript language level is in the &quot;%%LanguageLevel:&quot; comment. <b>pnmtops</b> omits &quot;EPSF-3.0&quot; if you specify <b>-setpage</b>, because it is incorrect to claim EPS compliance if the file uses <b>setpagedevice</b>.</p>
+
+ <h3>What is Encapsulated Postscript?</h3>
+<p>Encapsulated Postscript (EPSF) is a subset of Postscript (i.e. the set of streams that conform to EPSF is a subset of those that conform to Postscript). It is designed so that an EPSF stream can be embedded in another Postscript stream. A typical reason to do that is to have an EPSF stream that describes a picture you can put in a larger document.</p>
+<p>But EPSF is not an image format -- converting from Netpbm format to EPSF really means generating a program to print that Netpbm image on paper. Note that there are myriad ways to print an image on paper; <b>pnmtops</b> command line options let you control some of them.</p>
+<p>An Encapsulated Postscript document conforms to the DSC (Document Structuring Convention). The DSC defines some Postscript comments (they're comments from a Postscript point of view, but have semantic value from a DSC point of view).</p>
+<p>More information about Encapsulated Postscript is at <b></b> http://www.tailrecursive.org/postscript/eps.html&quot; (1).</p>
+<p>Many of the ideas in <b>pnmtops</b> come from Dirk Krause's <b>bmeps</b>. See SEE ALSO .</p>
+ <h2>OPTIONS</h2>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>pnmtops</b> recognizes the following command line options:</p>
+
+<dl> 
+<dt><b>-imagewidth</b>, <b>-imageheight</b></dt> 
+<dd>Tells how wide and high you want the image on the page, in inches. The aspect ratio of the image is preserved, so if you specify both of these, the image on the page will be the largest image that will fit within the box of those dimensions. <p>If these dimensions are greater than the page size, you get Postscript output that runs off the page.</p> <p>You cannot use <b>imagewidth</b> or <b>imageheight</b> with <b>-scale</b> or <b>-equalpixels</b>.</p>  </dd> 
+<dt><b>-equalpixels</b></dt> 
+<dd>This option causes the output image to have the same number of pixels as the input image. So if the output device is 600 dpi and your image is 3000 pixels wide, the output image would be 5 inches wide. <p>You cannot use <b>-equalpixels</b> with <b>-imagewidth</b>, <b>-imageheight</b>, or <b>-scale</b>.</p>  </dd> 
+<dt><b>-bitspersample=</b><i>N</i></dt> 
+<dd>This option selects the number of bits for each component of each pixel in the Postscript output. By default, <b>pnmtops</b> chooses the value that corresponds to the maxval of the PNM input, subject to constraints of the Postscript language. In particular, if you don't select Postscript level 2 (<b>-level</b>) with built-in Postscript (<b>-psfilter</b>), the most bits per pixel you can have is 8. <p>The value must be 1, 2, 4, 8, or 12, with 12 being restricted to the case described above.</p> <p>This option was new in Netpbm 10.51 (June 2010).</p>  </dd> 
+<dt><b>-scale</b></dt> 
+<dd>tells how big you want the image on the page. The value is the number of inches of output image that you want 72 pixels of the input to generate. <p>But <b>pnmtops </b> rounds the number to something that is an integral number of output device pixels. E.g. if the output device is 300 dpi and you specify <b>-scale=1.0</b>, then 75 (not 72) pixels of input becomes one inch of output (4 output pixels for each input pixel). Note that the <b>-dpi</b> option tells <b>pnmtops</b> how many pixels per inch the output device generates.</p> <p>If the size so specified does not fit on the page (as measured either by the <b>-width</b> and <b>-height</b> options or the default page size of 8.5 inches by 11 inches), <b>pnmtops</b> ignores the <b>-scale</b> option, issues a warning, and scales the image to fit on the page.</p>  </dd> 
+<dt><b>-dpi=</b><i>N</i>[<b>x</b><i>N</i>]</dt> 
+<dd> <p>This option specifies the dots per inch resolution of your output device. The default is 300 dpi. In theory PostScript is device-independent and you don't have to worry about this, but in practice its raster rendering can have unsightly bands if the device pixels and the image pixels aren't in sync.</p> <p>Also this option is crucial to the working of the <b>equalpixels</b> option.</p> <p>If you specify <i>N</i><b>x</b><i>N</i>, the first number is the horizontal resolution and the second number is the vertical resolution. If you specify just a single number <i>N</i>, that is the resolution in both directions.</p>  </dd> 
+<dt><b>-width</b>, <b>-height</b></dt> 
+<dd>These options specify the dimensions, in inches, of the page on which the output is to be printed. This can affect the size of the output image. <p>The page size has no effect, however, when you specify the <b>-imagewidth</b>, <b>-imageheight</b>, or <b>-equalpixels</b> options.</p> <p>These options may also affect positioning of the image on the page and even the paper selected (or cut) by the printer/plotter when the output is printed. See the <b>-nosetpage</b> option.</p> <p>The default is 8.5 inches by 11 inches.</p>  </dd> 
+<dt><b>-turn</b></dt> 
+ 
+<dt><b>-noturn</b></dt> 
+<dd>These options control whether the image gets turned 90 degrees. Normally, if an image fits the page better when turned (e.g. the image is wider than it is tall, but the page is taller than it is wide), it gets turned automatically to better fit the page. If you specify the <b>-turn</b> option, <b>pnmtops </b> turns the image no matter what its shape; If you specify <b>-noturn</b>, <b>pnmtops</b> does <i>not</i> turn it no matter what its shape.  </dd> 
+<dt><b>-rle</b></dt> 
+ 
+<dt><b>-runlength</b></dt> 
+<dd>These identical options tell <b>pnmtops</b> to use run length compression in encoding the image in the Postscript program. This may save time if the host-to-printer link is slow; but normally the printer's processing time dominates, so <b>-rle</b> has no effect (and in the absence of buffering, may make things slower). <p>This may, however, make the Postscript program considerable smaller.</p> <p>This usually doesn't help at all with a color image and <b>-psfilter</b>, because in that case, the Postscript program <b>pnmtops</b> creates has the red, green, and blue values for each pixel together, which means you would see long runs of identical bytes only in the unlikely event that the red, green, and blue values for a bunch of adjacent pixels are all the same. But without <b>-psfilter</b>, the Postscript program has all the red values, then all the green values, then all the blue values, so long runs appear wherever there are long stretches of the same color.</p> <p>Here is an explanation by Jef Poskanzer of why he invented the <b>-rle</b> option:</p>  </dd>
 </dl>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/5-pnm/">pnm</a></code>(5), <code><a href="/docs/linux/man/1-gs/">gs</a></code>(1), <code><a href="/docs/linux/man/1-psidtopgm/">psidtopgm</a></code>(1), <code><a href="/docs/linux/man/1-pstopnm/">pstopnm</a></code>(1), <code><a href="/docs/linux/man/1-pbmtolps/">pbmtolps</a></code>(1), <code><a href="/docs/linux/man/1-pbmtoepsi/">pbmtoepsi</a></code>(1), <code><a href="/docs/linux/man/1-pbmtopsg3/">pbmtopsg3</a></code>(1), <code><a href="/docs/linux/man/1-ppmtopgm/">ppmtopgm</a></code>(1), </p>
-<h2>AUTHOR</h2>
-<p> Copyright (C) 1989, 1991 by Jef Poskanzer.<br/>
- Modified November 1993 by Wolfgang Stuerzlinger, wrzl [at] gup.uni-linz.ac.at </p>
+<p>I just spent a few hours modifying my pbmtops filter to produce run length encoded PostScript output. The results are not spectacular for me - yes, the files are smaller, but the printing times are about the same. But I'm printing over the network. If you were stuck with the serial line, this would be a big win. I've appended a sample program generated by my filter. If anyone sees ways to improve the code, please let me know, I'm not much of a PostScript hacker. This version of pbmtops will be distributed to comp.sources.misc and expo.lcs.mit.edu sometime in October. - Jef</p>
+<p>This is from a forum about Postscript (http://www.lngpstscrpt.tk/re-postscript-run-length-encoding-again), extracted in October 2010. Jef added -rle in August 1988. In those days, RS-232 lines (referred to as &quot;serial&quot; in the quotation) were typically 9600bps. 2400 bps lines were still around. What the quotation calls &quot;the network&quot; is probably a 10 Mbps Ethernet connection.</p>
+
+<dl> 
+<dt><b>-flate</b></dt> 
+<dd>This option tells <b>pnmtops</b> to use &quot;flate&quot; compression (i.e. compression via the &quot;Z&quot; library -- the same as PNG). <p>See the <b>-rle</b> option for information about compression in general.</p> <p>You must specify <b>-psfilter</b> if you specify <b>-flate</b>.</p> <p>There exist modern versions of <b>pnmtops</b> that cannot do flate compression; these versions were built without the Z library and built not to require the Z library. If you have such a version, it fails with an explanatory error message when you specify <b>-flate</b>.</p> <p>This option was new in Netbpm 10.27 (March 2005).</p> <p>Before Netpbm 10.32 (February 2006), you could not specify <b>-rle</b> and <b>-flate</b> together.</p>   </dd> 
+<dt><b>-ascii85</b></dt> 
+<dd>By default, <b>pnmtops</b> uses &quot;asciihex&quot; encoding of the image raster. The image raster is a stream of bits, while a Postscript program is text, so there has to be an encoding from bits to text. Asciihex encoding is just the common hexadecimal representation of bits. E.g. 8 1 bits would be encoded as the two characters &quot;FF&quot;. <p>With the <b>-ascii85</b> option, <b>pnmtops</b> uses &quot;ascii85&quot; encoding instead. This is an encoding in which 32 bits are encoded into five characters of text. Thus, it produces less text for the same raster than asciihex. But ascii85 is not available in Postscript Level 1, whereas asciihex is.</p> <p>This option was new in Netbpm 10.27 (March 2005).</p>  </dd> 
+<dt><b>-psfilter</b></dt> 
+<dd><b>pnmtops</b> can generate two different kinds of Encapsulated Postscript programs to represent an image. By default, it generates a program that redefines <b>readstring</b> in a custom manner and doesn't rely on any built-in Postscript filters. But with the <b>-psfilter</b> option, <b>pnmtops</b> leaves <b>readstring</b> alone and uses the built-in Postscript filters <b>/ASCII85Decode</b>, <b>/ASCIIHexDecode</b>, <b>/RunLengthDecode</b>, and <b>/FlateDecode</b>. <p>This option was new in Netbpm 10.27 (March 2005). Before that, <b>pnmtops</b> always used the custom <b>readstring</b>.</p> <p>The custom code can't do flate or ascii85 encoding, so you must use <b>-psfilter</b> if you want those (see <b>-flate</b>, <b>-ascii85</b>).</p>  </dd> 
+<dt><b>-level</b></dt> 
+<dd>This option determines the level (version number) of Postscript that <b>pnmtops</b> uses. By default, <b>pnmtops</b> uses Level 2. Some features of <b>pnmtops</b> are available only in higher Postscript levels, so if you specify too low a level for your image and your options, <b>pnmtops</b> fails. For example, <b>pnmtops</b> cannot do a color image in Level 1. <p>This option was new in Netpbm 10.27 (March 2005). Before that, <b>pnmtops</b> always used Level 2.</p>  </dd> 
+<dt><b>-dict</b></dt> 
+<dd>This causes the Postscript program create a separated dictionary for its local variables and remove it from the stack as it exits. <p>This option was new in Netbpm 10.27 (March 2005).</p>  </dd> 
+<dt><b>-vmreclaim</b></dt> 
+<dd>This option causes the Postscript program to force a memory garbage collection as it exits. <p>This option was new in Netbpm 10.27 (March 2005).</p>  </dd> 
+<dt><b>-nocenter</b></dt> 
+<dd>By default, <b>pnmtops</b> centers the image on the output page. <br/> You can cause <b>pnmtops</b> to instead put the image against the <br/> lower left corner of the page with the <b>-nocenter </b> <br/> option. This is useful for programs which can include <br/> PostScript files, but can't cope with pictures which are not <br/> positioned in the lower left corner. <p> <br/> If you want to position an image on the page arbitrarily, use <br/> <b>pamcomp</b> to create an image of the full page with the image in <br/> question at the proper place and the rest of the page white, and use <br/> <b>pnmtops</b> to convert the composed result to Encapsulated Postscript.</p> <p> <br/> For backward compatibility, <b>pnmtops</b> accepts the option <br/> <b>-center</b>, but it has no effect.</p>  </dd> 
+<dt><b>-setpage</b></dt> 
+<dd>This causes <b>pnmtops</b> to include a &quot;setpagedevice&quot; <br/> directive in the output. This causes the output to violate specifications <br/> of EPSF encapsulated Postscript, but if you're not using it in an <br/> encapsulated way, may be what you need. The directive tells the <br/> printer/plotter what size paper to use (or cut). The dimensions it <br/> specifies on this directive are those selected by the <br/> <b>-width</b> and <b>-height</b> options or defaulted. <p>From January through May 2002, the default was to include <br/> &quot;setpagedevice&quot; and this option did not exist. Before <br/> January 2002, there was no way to include &quot;setpagedevice&quot; <br/> and neither the <b>-setpage</b> nor <b>-nosetpage</b> option existed.</p>  </dd> 
+<dt><b>-nosetpage</b></dt> 
+<dd>This tells <b>pnmtops</b> not to include a &quot;setpagedevice&quot; <br/> directive in the output. This is the default, so the option has no <br/> effect. <p>See the <b>-setpage</b> option for the history of this option.</p>  </dd> 
+<dt><b>-noshowpage</b></dt> 
+<dd>This tells <b>pnmtops</b> not to include a &quot;showpage&quot; <br/> directive in the output. By default, <b>pnmtops</b> includes a <br/> &quot;showpage&quot; at the end of the EPSF program. According to <br/> EPSF specs, this is OK, and the program that includes the EPSF is <br/> supposed to redefine showpage so this doesn't cause undesirable <br/> behavior. But it's often easier just not to have the showpage. <p>This options was new in Netpbm 10.27 (March 2005). Earlier <br/> versions of <b>pnmtops</b> always include the showpage.</p>  </dd> 
+<dt><b>-showpage</b></dt> 
+<dd>This tells <b>pnmtops</b> to include a &quot;showpage&quot; directive <br/> at the end of the EPSF output. This is the default, so the option has <br/> no effect. <p>This option was new in Netpbm 10.27 (March 2005).</p>  </dd> 
+<dt><b>-verbose</b></dt> 
+<dd>This causes informational messages about the conversion process and <br/> result.    </dd>
+</dl> <h2>LIMITATIONS</h2>
+<p>If the PNM image has a maxval greater than 255, <b>pnmtops</b> will produce output with 8 bits per sample resolution unless you specify -psfilter, even though Postscript Level 2 has a 12 bits per sample format. <b>pnmtops</b>'s custom raster-generating code just doesn't know the 12 bit format.</p>
+ <h2>APPLICATIONS</h2>
+<p>You can use the Postscript output a number of ways. Many printers take Postscript input (but you still need some kind of printer driver to transport the Postscript to the printer).</p>
+<p>There is also the Ghostscript program (not part of Netpbm), which takes Postscript as input and generates an output stream to control any of myriad models of printer (but you still need some kind of printer driver to transport that stream to the printer).</p>
+<p>Ghostscript also can convert the Postscript file to PDF, which is a very popular document and image format. Use Ghostscript's <b>pdfwrite</b> output device type. The program <b>ps2pdf</b> (distributed with Ghostscript) is a convenient way to run Ghostscript with <b>pdfwrite</b>. For more information about converting to and from PDF, see Document/Graphics Software .</p>
+
+ <h2>SEE ALSO</h2>
+<p><b><b>bmpp</b></b>(1) converts from Netpbm and other formats to Encapsulated Postscript.</p>
+<p><b>bmpp</b> has a few functions <b>pnmtops</b> does not, such as the ability to use LZW compression.</p>
+<p><b>pnm</b>(1), <b>gs</b>, <b><a href="/docs/linux/man/1-psidtopgm/">psidtopgm</a></b>(1), <b><a href="/docs/linux/man/1-pstopnm/">pstopnm</a></b>(1), <b><a href="/docs/linux/man/1-pbmtolps/">pbmtolps</a></b>(1), <b><a href="/docs/linux/man/1-pbmtoepsi/">pbmtoepsi</a></b>(1), <b><a href="/docs/linux/man/1-pbmtopsg3/">pbmtopsg3</a></b>(1), <b><a href="/docs/linux/man/1-ppmtopgm/">ppmtopgm</a></b>(1),</p>
+
+ <h2>HISTORY</h2>
+<p>Copyright (C) 1989, 1991 by Jef Poskanzer.</p>
+<p>Modified November 1993 by Wolfgang Stuerzlinger, <i>wrzl@gup.uni-linz.ac.at</i></p>
+<p>The program was originally <b>pbmtops</b>. It became <b>pgmtops</b> in October 1988 and was merged with <b>ppmtops</b> to form <b>pnmtops</b> in January 1991. <b>ppmtops</b> came into being some time before September 1989.</p>
+ <h2>Table Of Contents</h2>
+<ul> <li>SYNOPSIS </li> <li>DESCRIPTION </li> <li>OPTIONS </li> <li>LIMITATIONS </li> <li>APPLICATIONS </li> <li>SEE ALSO </li> <li>HISTORY </li>
+</ul> <h2>DOCUMENT SOURCE</h2>
+<p>This manual page was generated by the Netpbm tool 'makeman' from HTML source. The master documentation is at</p>
+<dl> 
+ 
+<dd><b>http://netpbm.sourceforge.net/doc/pnmtops.html</b></dd>
+</dl>

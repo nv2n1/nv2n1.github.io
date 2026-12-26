@@ -5,17 +5,37 @@ name: "ppm3d"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-ppm3d/"
-description: "ppm3d – convert two portable pixmap into a red/blue 3d glasses pixmap"
+description: "ppm3d – convert two PPM images into an anaglyph (red/blue 3d glasses) PPM"
 ---
 
-<p> ppm3d &#8211; convert two portable pixmap into a red/blue 3d glasses pixmap </p>
-<h2>SYNOPSIS</h2>
-<p> <code>ppm3d</code> <i>leftppmfile</i> <i>rightppmfile</i> [<i>horizontal_offset</i>]  </p>
-<h2>DESCRIPTION</h2>
-<p> Reads two portable pixmaps as input. Produces a portable pixmap as output, with the images overlapping by <i>horizontal_offset </i> </p>
-<p> pixels in blue/red format. </p>
-<p> <i>horizontal_offset</i> defaults to 30 pixels. Pixmaps MUST be the same size. </p>
-<h2>SEE ALSO</h2>
-<p> <a href="/docs/linux/man/5-ppm/">ppm</a>(5)  </p>
-<h2>AUTHOR</h2>
-<p> Copyright (C) 1993 by David K. Drum. </p>
+<p>ppm3d – convert two PPM images into an anaglyph (red/blue 3d glasses) PPM</p>
+ <h2>SYNOPSIS</h2>
+<p>ppm3d [-color] [-offset=horizontal_offset] leftppmfile rightppmfile</p><p>Deprecated optional 3rd argument: horizontal_offset</p><h2>DESCRIPTION</h2>
+<p>This program is part of <b><a href="/docs/linux/man/1-netpbm/">Netpbm</a></b>(1).</p>
+<p><b>ppm3d</b> reads two PPM images as input and produces a PPM as output, with the images overlapping by the specified number of pixels in blue-green/red format. The idea is that if you look at the image with 3-D glasses (glasses that admit only red through one eye and only green or blue through the other), you see an image with depth. This is called an anaglyph stereogram.</p>
+<p><b>ppm3d</b> can produce either of two kinds of anaglyph stereogram: monochrome or color. Use the <b>-color</b> option to choose.</p>
+<p>In the monochrome version, <b>ppm3d</b> ignores any color (actually, chrominance) in the input images and produces a result which is monochrome. Viewed through red-green glasses it is yellow, but without any other color in the field, your brain tends to see it as grayscale.</p>
+<p>In the color version, <b>ppm3d</b> generates a result which is close to the color of the original. It's not great, though, because each eye necessarily cannot see the entire spectrum. Red and cyan don't work well, but most other colors -- especially when heavily saturated -- come out quite well.</p>
+<p>To view a color anaglyph stereogram, you need glasses with a left lens that admits only red light and a right lens that admits only blue and green light. (The right lens may be called a cyan lens because that is its pigment in white light; don't be misled into thinking that cyan is the only color that gets through it). Your brain is wired so that even though the components of light are coming in through different eyes, they mix in your brain to form the same sensation as if you were looking at the combined light with both eyes.</p>
+<p>The input PPMs must be the same dimensions.</p>
+<p>To make a different kind of stereogram, use <b>pamstereogram</b>. That makes a stereogram that you view without special glasses, just by letting your eyes unfocus so that each eye sees different parts of the image.</p>
+ <h2>ARGUMENTS</h2>
+<p>The mandatory arguments are file names of the left and right input images.</p>
+<p>An optional third argument specifies the same thing as the value of the <b>-offset</b> argument, but is deprecated because -offset is easier to use and read. Before Netpbm 10.38 (March 2007), this third argument is the only way to specify the offset.</p>
+ <h2>OPTIONS</h2>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>ppm3d</b> recognizes the following command line options:</p>
+
+<dl> 
+<dt><b>-offset=</b><i>horizontal_offset</i></dt> 
+<dd>This option indicates the amount, in pixels, by which the left and image is offset to the right of the right image in the output. <p>The effect of this option is to move the entire image forward (positive numbers) or backward (negative numbers). With a zero offset, the main subject of the picture appears in the plane of the picture (i.e. if the image is projected on a screen, the location of the screen). The main subject is the subject at the location where the line of sight of the left camera intersects the line of sight of the right camera -- the main subject appears at the same location in both the left and right images.</p> <p>Default is zero.</p> <p>This option was new in Netpbm 10.38 (March 2007). Before that, use the third argument instead. Also, before Netpbm 10.38 the default is +30 pixels.</p>  </dd> 
+<dt><b>-color</b></dt> 
+<dd>This option causes <b>ppm3d</b> to generate a color anaglyph stereogram. By default, it generates monochrome. <p>This option was new in Netpbm 10.38 (March 2007).</p>    </dd>
+</dl> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-pamstereogram/">pamstereogram</a></b>(1) <b>ppm</b>(1)</p>
+ <h2>AUTHOR</h2>
+<p>Copyright (C) 1993 by David K. Drum.</p> <h2>DOCUMENT SOURCE</h2>
+<p>This manual page was generated by the Netpbm tool 'makeman' from HTML source. The master documentation is at</p>
+<dl> 
+ 
+<dd><b>http://netpbm.sourceforge.net/doc/ppm3d.html</b></dd>
+</dl>

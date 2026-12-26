@@ -5,75 +5,135 @@ name: "pnmtopng"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-pnmtopng/"
-description: "pnmtopng – convert a portable anymap into a Portable Network Graphics file"
+description: "pnmtopng – convert a PNM image to PNG"
 ---
 
-<p> pnmtopng &#8211; convert a portable anymap into a Portable Network Graphics file </p>
-<h2>SYNOPSIS</h2>
-<p> <code>pnmtopng</code> [-verbose] [-downscale] [-interlace] [-alpha file]<br/>
- [-transparent [=]color] [-background color] [-gamma value]<br/>
- [-hist] [-chroma wx wy rx ry gx gy bx by] [-phys x y unit]<br/>
- [-text file] [-ztxt file] [-time [yy]yy-mm-dd hh:mm:ss]<br/>
- [-filter type] [-compression level] [-force] [<i>pnmfile</i>]</p>
-<h2>DESCRIPTION</h2>
-<p> Reads a portable pixmap as input. Produces a Portable Network Graphics file as output. </p>
-<p> Color values in PNG files are either eight or sixteen bits wide, so <i>pnmtopng</i> will automatically scale colors to have a maxval of 255 or 65535. Grayscale files will be produced with bit depths 1, 2, 4, 8 or 16. An extra <i>pnmdepth</i> step is not necessary.</p>
-<h2>OPTIONS</h2>
-<dl>
-<dt><code>-verbose</code></dt>
-<dd> Display the format of the output file.</dd>
-<dt><code>-downscale</code></dt>
-<dd> Enables scaling of maxvalues of more then 65535 to 16 bit. Since this means loss of image data, the step is not performed by default.</dd>
-<dt><code>-interlace</code></dt>
-<dd> Creates an interlaced PNG file (Adam7).</dd>
-<dt><code>-alpha file</code></dt>
-<dd> The alpha channel of pixel (or image) specifies the transparency of a pixel. To create this fourth pixel value a separate <i>.pbm-</i> or <i>.pgm-file</i> is needed. In this file black (0) stands for fully transparant and white (1) will become opaque. The sizes of both pbm/pgm/ppm-files must be the same. If the information contained in the alpha mask can also be represented as a transparency index, it will be used, since this should result in a smaller image file.</dd>
-<dt><code>-transparent color</code></dt>
-<dd> <code>ppmtogif</code> marks the specified color as transparent in the PNG image. </dd>
-<p> You specify the color as in <code><a href="/docs/linux/man/1-ppmmake/">ppmmake</a></code>(1).<code>E.g.</code> <code>red</code> or <code>rgb:ff/00/0d</code>. If the color you specify is not present in the image, <code>pnmtopnm</code> selects instead the color in the image that is closest to the one you specify. Closeness is measured as a cartesian distance between colors in RGB space. If multiple colors are equidistant, <code>pnmtopnm</code> chooses one of them arbitrarily. </p>
-<p> However, if you prefix your color specification with &quot;=&quot;, e.g. </p>
-<p> <code>-transparent =red</code> </p>
-<p> Only the exact color you specify will be transparent. If that color does not appear in the image, there will be no transparency. <code>pnmtopng</code> issues an information message when this is the case. </p>
-<dt><code>-background color</code></dt>
-<dd> To create a background color chunck in the <i>png-file,</i> which can be used for subsequent alpha-channel or transparent-color conversions. See -transparent for format of color.</dd>
-<dt><code>-gamma value</code></dt>
-<dd> Creates an gAMA chunk. By providing the gamma-value of the <i>pnm-file</i> the software that lateron will display the <i>png-file</i> will be able to do the necessary gamma-corrections. A good rule-of-thumb is that when the file is created by a software program (like a CAD-program or a ray-tracer) the value is probably 1.0. When the <i>pnm-file</i> looks good on a non-gamma corrected PC display (which has itself a gamma-value of 2.2 &#8211; 2.8), a value of 0.45 should be given.</dd>
-<dt><code>-hist</code></dt>
-<dd> Use this parameter to create a chunk that specifies the frequency (or histogram) of the colors in the image.</dd>
-<dt><code>-chroma white point X and Y, red X and Y, green X and Y, and blue X and Y</code></dt>
-<dd> To specify the white point and rgb values following the CIE-1931 spec.</dd>
-<dt><code>-phys x y unit</code></dt>
-<dd> When your image should not be displayed with square but with rectangular pixels this option should be used to create a pHYS chunk. When the unit-value is 0 the x and y only gives the ratio of pixel width and height. When it is 1 the x and y specify the number of pixels per meter.</dd>
-<dt><code>-text file</code></dt>
-<dd> Allows to include comments in the text-chunk of the <i>png-file.</i> The format of the text-file is as follows: when the first column does not contain a blank or a tab, the first word is considered to be the keyword. For keywords to contain spaces, enclose them in double-quotes.<br/>
- When the first character on a line is a blank or tab, the rest of the line is a new line of the current comment. Note that the initial spaces are not considered to be part of the comment line. </dd>
-<p> Here is an example:<br/>
- &#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;-<br/>
- Title PNG-file<br/>
- Author your name<br/>
- Description how to include a text-chunk<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;into a PNG file<br/>
- &quot;Creation date&quot; 3-feb-1987<br/>
- Software pnmtopng<br/>
- &#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;-</p>
-<dt><code>-ztxt file</code></dt>
-<dd> The same as -text, but now the text will be compressed.</dd>
-<dt><code>-time yy-mm-dd hh:mm:ss or -time yyyy-mm-dd hh:mm:ss</code></dt>
-<dd> This option allows you to specify the (modification)time. The year parameter can be given as a two- or a four-digit value.</dd>
-<dt><code>-filter type</code></dt>
-<dd> When the types of filters must be restricted you can specify here which filter you want to use. Allowed values are: 0 (none), 1 (sub), 2 (up), 3 (avg) and 4 (paeth).</dd>
-<dt><code>-compression level</code></dt>
-<dd> To explicitly set the compression level of zlib use this parameter. Select a level between 0 for no compression (max speed) and 9 for maximum compression.</dd>
-<dt><code>-force</code></dt>
-<dd> When set, -force limits the optimizations of pnmtopng. A png-file similar to the pnm-input is as much as possible enforced. For example no paletted files will be created and alpha-channel images will not be converted to images with a transparency chunck.</dd></dl>
-<p> All flags can be abbreviated to their shortest unique prefix.</p>
-<h2>SEE ALSO</h2>
-<p> <a href="/docs/linux/man/1-pngtopnm/">pngtopnm</a>(1), <a href="/docs/linux/man/1-gif2png/">gif2png</a>(1), <a href="/docs/linux/man/1-pnmgamma/">pnmgamma</a>(1), <a href="/docs/linux/man/5-pnm/">pnm</a>(5)</p>
-<h2>NOTE</h2>
-<p> Instead of xxxtopnm|pnmtopng, a specific converter should be used, if available. E.g. <i>gif2png</i> (GIF conversion), etc.</p>
-<h2>BUGS</h2>
-<p> There could be an option to read the comment text from pnm comments instead of a separate file. </p>
-<p> The program could be much faster, with a bit of code optimizing.</p>
-<h2>AUTHORS</h2>
-<p> Copyright (C) 1995-1997 by Alexander Lehmann </p>
-<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;and Willem van Schaik. </p>
+<p>pnmtopng – convert a PNM image to PNG</p>
+ <h2>SYNOPSIS</h2>
+<pre><code>pnmtopng [-verbose] [-downscale]
+    [-interlace] [-alpha=file]
+    [-transparent=[=]color]
+    [-background=color] [-palette=palettefile]
+    [-gamma=value] [-hist] [-text=file]
+    [-ztxt=file] [-rgb='wx wy
+  
+   rx ry gx gy bx by']
+    [-size='x y unit']
+    [-srgbintent=intent]
+    [-modtime='[yy]yy-mm-dd
+  
+   hh:mm:ss'] [-nofilter]
+    [-sub] [-up] [-avg] [-paeth]
+    [-compression=n] [-comp_mem_level=n]
+    [-comp_strategy={huffman_only|filtered}]
+    [-comp_method=deflated] [-comp_window_bits=n]
+    [-comp_buffer_size=n] [-force] [-libversion]
+    [pnmfile]</code></pre><h2>OPTION USAGE</h2>
+<p>Obsolete options:</p>
+<p>[<b>-filter </b><i>n</i>]</p>
+<p>Options available only in older versions:</p>
+<p>[<b>-chroma</b> <i>wx wy rx ry gx gy bx by</i>] [<b>-phys</b> <i>x</i> <i>y</i> <i>unit</i>] [<b>-time </b>[<i>yy</i>]<i>yy</i><b>-</b><i>mm</i><b>-</b><i>dd</i> <br/> <i>hh</i><b>:</b><i>mm</i><b>:</b><i>ss</i>]</p>
+<p>Minimum unique abbreviation of option is acceptable. You may use double hyphens instead of single hyphen to denote options. You may use white space in place of the equals sign to separate an option name from its value.</p>
+ <h2>DESCRIPTION</h2>
+<p>This program is part of <b><a href="/docs/linux/man/1-netpbm/">Netpbm</a></b>(1).</p>
+<p><b>pnmtopng</b> reads a PNM image as input and produces a PNG image as output.</p>
+<p>Color component values in PNG files are either eight or sixteen bits wide, so <b>pnmtopng</b> will automatically scale colors to have a maxval of 255 or 65535.</p>
+<p>For a grayscale image, <b>pnmtopng</b> produces a PNG bit depth 1, 2, 4, 8 or 16. When the input image has a small maxval, the output PNG image has a correspondingly small bit depth. But in mapping the PNM maxval to the PNG maxval (which is by definition the maximum value that can be represented in the number of bits), a fair amount of distortion happens with these low maxvals. For example, with a PNM maxval of 5 and a PNG maxval of 7, the input sample 2 becomes the output sample 3. The input brightness is 2/5 = .40, while the output brightness is 3/7 = .43. Note that this is not a problem if you view the maxval as a precision, because in .4 and .43 are identical within the precision implied by maxval 5. Indeed, if you convert this PNG back to a maxval 5 PGM, the pixel's value will again be 2, exactly as it was originally. But if you need precisely the same colors in the output PNG as in the input PNM, make sure your input PNM has a maxval which is a power of two minus one. If you can't do that, then convert it with <b>pamdepth</b> to something with a large maxval that is a power of two minus one (255 and 65535 are good choices) to minimize the error.</p>
+
+ <h2>OPTIONS</h2> <h3>Note: Option Syntax of Older Versions</h3>
+<p><b>pnmtopng</b> changed in Netpbm 10.30 (October 2005) to use the standard Netpbm command line syntax. Before that, you could not use double hyphens to denote an option and could not use an equal sign to separate an option name from its value. And the options had to come before the non-option program arguments.</p>
+<p>Furthermore, the options <b>-chroma</b>, <b>-phys</b>, and <b>-time</b> were replaced by <b>-rgb</b>, <b>-size</b>, and <b>-modtime</b>, respectively. The only difference, taking <b>-phys</b>/<b>-size</b> as an example, is that <b>-phys</b> takes multiple program arguments as the option argument, whereas <b>-size</b> takes a single program argument which is composed of multiple words. E.g. the old shell command</p>
+
+<pre>   pnmtopng -phys 800 800 0 input.pnm &gt; output.png
+
+</pre>
+<p>is equivalent to the new shell command</p>
+
+<pre>   pnmtopng -size &quot;800 800 0&quot; input.pnm &gt; output.png
+
+</pre>
+<p>If you're writing a program that needs to work with both new and old , have it first try with the new syntax, and if it fails with &quot;unrecognized option,&quot; fall back to the old syntax.</p>
+ <h3>Current Options</h3>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>pnmtopng</b> recognizes the following command line options:</p>
+
+<dl> 
+<dt><b>-verbose</b></dt> 
+<dd>This causes <b>pnmtopng</b> to display information about the format of the output file. <p> </p>  </dd> 
+<dt><b>-downscale</b></dt> 
+<dd>This enables <b>pnmtopng</b> to scale maxvalues of more then 65535 to 16 bits. Since this means loss of image data, <b>pnmtopng</b> does not do it by default. <p> </p>  </dd> 
+<dt><b>-interlace</b></dt> 
+<dd>This causes the PNG file to be interlaced, in Adam7 format. The interlaced format is one in which the raster data starts with a low-resolution representation of the entire image, then continues with additional information for the entire image, then even more information, etc. In Adam7 in particular, there are seven such passes of the whole image. This is useful when you are receiving the image over a slow communication line as someone is waiting to see it. The simplest thing to do in that case is wait for the entire image to arrive and then display it instantly, but then the user is wasting time staring at a blank space until the whole image arrives. With the standard non-interlaced format, the data arrives row-by-row starting at the top, so the displayer could display each row of the image as it arrives and gradually paint down to the bottom. But with an interlaced image, the displayer can start by showing a low-resolution version of the image, then gradually improve the display as more data arrives. <p> </p>  </dd> 
+<dt><b>-alpha=</b><i>filename</i></dt> 
+<dd>This specifies the transparency (alpha) channel of the image. You supply the transparency channel as a standard PGM transparency mask (see the <b>PGM</b>(1) specification. <b>pnmtopng</b> does not necessarily represents the transparency information as a transparency channel in the PNG format. If it can represent the transparency information through a palette, it will do so in order to make a smaller PNG file. <b>pnmtopng</b> even sorts the palette so it can omit the opaque colors from the transparency part of the palette and save space for the palette. <p> </p>  </dd> 
+<dt><b>-transparent=</b><i>color</i></dt> 
+<dd><b>pnmtopng</b> marks the specified color as transparent in the PNG image. <p>Specify the color (<i>color</i>) as described for the argument of the <b>pnm_parsecolor()</b> library routine . E.g. <b>red</b> or <b>rgb:ff/00/0d</b>. If the color you specify is not present in the image, <b>pnmtopng</b> selects instead the color in the image that is closest to the one you specify. Closeness is measured as a Cartesian distance between colors in RGB space. If multiple colors are equidistant, <b>pnmtopng</b> chooses one of them arbitrarily.</p> <p>However, if you prefix your color specification with &quot;=&quot;, e.g.</p>  <pre>                    -transparent =red
+
+    </pre> <p> <br/> only the exact color you specify will be transparent. If that color does not appear in the image, there will be no transparency. <b>pnmtopng</b> issues an information message when this is the case.</p>  </dd> 
+<dt><b>-background=</b><i>color</i></dt> 
+<dd>Causes <b>pnmtopng</b> to create a background color chunk in the PNG output which can be used for subsequent transparency channel or transparent color conversions. Specify <i>color</i> the same as for <b>-transparent</b>. <p> </p>  </dd> 
+<dt><b>-palette=</b><i>palettefile</i></dt> 
+<dd>This option specifies a palette to use in the PNG. It forces <b>pnmtopng</b> to create the paletted (colormapped) variety of PNG -- if that isn't possible, <b>pnmtopng</b> fails. If the palette you specify doesn't contain exactly the colors in the image, <b>pnmtopng</b> fails. Since <b>pnmtopng</b> will automatically generate a paletted PNG, with a correct palette, when appropriate, the only reason you would specify the <b>-palette</b> option is if you care in what order the colors appear in the palette. The PNG palette has colors in the same order as the palette you specify. <p>You specify the palette by naming a PPM file that has one pixel for each color in the palette.</p> <p>Alternatively, consider the case that have a palette and you want to make sure your PNG contains only colors from the palette, approximating if necessary. You don't care what indexes the PNG uses internally for the colors (i.e. the order of the PNG palette). In this case, you don't need <b>-palette</b>. Pass the Netpbm input image and your palette PPM through <b>pnmremap</b>. Though you might think it would, using <b>-palette</b> in this case wouldn't even save <b>pnmtopng</b> any work.</p>  </dd> 
+<dt><b>-gamma=</b><i>value</i></dt> 
+<dd>Causes <b>pnmtopng</b> to create a gAMA chunk. This information helps describe how the color values in the PNG must be interpreted. Without the gAMA chunk, whatever interprets the PNG must get this information separately (or just assume something standard). If your input is a true PPM or PGM image, you should specify <b>-gamma=.52</b>. But sometimes people generate images which are ostensibly PPM except the image uses a different gamma transfer function than the one specified for PPM. A common case of this is when the image is created by simple hardware that doesn't have digital computational ability. Also, some simple programs that generate images from scratch do it with a gamma transfer in which the gamma value is 1.0. <p> </p>  </dd> 
+<dt><b>-hist</b></dt> 
+<dd>Use this parameter to create a chunk that specifies the frequency (or histogram) of the colors in the image. <p> </p>  </dd> 
+<dt><b>-text=</b><i>filename</i></dt> 
+<dd>This option lets you include arbitrary text strings in the PNG output, as tEXt chunks. <p><i>filename</i> is the name of a file that contains your text strings.</p> <p>The output contains a distinct tEXt chunk for each entry in the file.</p> <p>Here is an example of a text string file:</p>  <pre>	Title           PNG file
+	Author          John Doe
+	Description     how to include a text chunk
+                        PNG file
+	&quot;Creation Date&quot; 2015-may-11
+	Software        pamtopng
+    </pre> <p>The file is divided into entries, each entry comprising consecutive lines of text. The first line of an entry starts in the first column (i.e. the first column is not white space) and every other line has white space in the first column. The first entry starts in the first line, so it is not valid for the first line of the file to have white space in its first column.</p> <p>The first word in an entry is the key of the text string (e.g. 'Title'). It begins in column one of the line and continues up to, but not including, the first delimiter character or the end of the line, whichever is first. You can enclose the key in double quotes in which case the key can consists of multiple words. The quotes are not part of the key. The text string per se begins after the key and any delimiter characters after it, plus the text in subsequent continuation lines.</p> <p>There is no limit on the length of a file line or entry or key or text string. There is no limit on the number of entries.</p>  </dd> 
+<dt><b>-ztxt=</b><i>filename</i></dt> 
+<dd>The same as <b>-text</b>, except the text string is compressed in the PNG output. <b>pnmtopng</b> uses zTXt chunks instead of a tEXt chunks, unless the key for the text string starts with 'A' or 'T'. This odd exception exists for backward compatibility; we don't know why the program was originally designed this way, except that the distinction was meant to roughly identify the keys 'Author' and 'Title'. <p> </p>  </dd> 
+<dt><b>-rgb=</b><i>chroma_list</i></dt> 
+<dd>This option specifies how red, green, and blue component values of a pixel specify a particular color, by telling the chromaticities of those 3 primary illuminants and of white (i.e. full strength of all three). <p>The <i>chroma_list</i> value is a blank-separated list of 8 floating point decimal numbers: the CIE-1931 X and Y chromaticities (in that order) of each of white, red, green, and blue, in that order.</p> <p>This information goes into the PNG's cHRM chunk.</p> <p>In a shell command, make sure you use quotation marks so that the blanks in <i>chroma_list</i> don't make the shell see multiple command arguments.</p> <p>This option was new in Netpbm 10.30 (October 2005). Before that, the option <b>-chroma</b> does the same thing, but with slightly different syntax.</p>  </dd> 
+<dt><b>-size=&quot;</b><i>x</i> <i>y</i> <i>unit</i><b>&quot;</b></dt> 
+<dd>This option determines the aspect ratio of the individual pixels of your image as well as the physical resolution of it. <p><i>unit</i> is either <b>0</b> or <i>1</i>. When it is <i>1</i>, the option specifies the physical resolution of the image in pixels per meter. For example, <b>-size=&quot;10000 15000 1&quot;</b> means that when someone displays the image, he should make it so that 10,000 pixels horizontally occupy 1 meter and 15,000 pixels vertically occupy one meter. And even if he doesn't take this advice on the overall size of the displayed image, he should at least make it so that each pixel displays as 1.5 times as high as wide.</p> <p>When <i>unit</i> is <b>0</b>, that means there is no advice on the absolute physical resolution; just on the ratio of horizontal to vertical physical resolution.</p> <p>This information goes into the PNG's pHYS chunk.</p> <p>When you don't specify <b>-size</b>, <b>pnmtopng</b> creates the image with no pHYS chunk, which means square pixels of no absolute resolution.</p> <p>This option was new in Netpbm 10.30 (October 2005). Before that, the option <b>-phys</b> does the same thing, but with slightly different syntax.</p>  </dd> 
+<dt><b>-srgbintent=</b><i>intent</i></dt> 
+<dd>This asserts that the input is a pseudo-Netpbm image that uses an sRGB color space (unlike true Netpbm) and indicates how you intend for the colors to be rendered. It causes <b>pnmtopng</b> to include an sRGB chunk in the PNG image that specifies that intent, so see the PNG documentation for more information on what this really means. <p><i>intent</i> is one of:</p>   </dd>
+</dl>
+<ul> <li><b>perceptual</b></li> <li><b>relativecolorimetric</b></li> <li><b>saturation</b></li> <li><b>absolutecolorimetric</b>  <p>This option was new in Netpbm 10.71 (June 2015). Before that, <b>pnmtopng</b> never generates an sRGB chunk.</p>  </li>
+</ul>
+<dl> 
+<dt><b>-modtime=&quot;</b>[<i>yy</i>]<i>yy-mm-dd hh:mm:ss</i><b>&quot;</b></dt> 
+<dd>This option allows you to specify the modification time value to be placed in the PNG output. You can specify the year parameter either as a two digit or four digit value. <p>This option was new in Netpbm 10.30 (October 2005). Before that, the option <b>-time</b> does the same thing, but with slightly different syntax.</p>  </dd> 
+<dt><b>-filter=</b><i>n</i></dt> 
+<dd>This option is obsolete. Before Netpbm 10.22 (April 2004), this was the only way to specify a row filter. It specifies a single type of row filter, by number, that <b>pnmtopng</b> must use on each row. <p>Use <b>-nofilter</b>, <b>-sub</b>, <b>-up</b>, <b>-avg</b>, and <b>-paeth</b> in current Netpbm.</p>  </dd> 
+<dt><b>-nofilter</b></dt> 
+ 
+<dt><b>-sub</b></dt> 
+ 
+<dt><b>-up</b></dt> 
+ 
+<dt><b>-avg</b></dt> 
+ 
+<dt><b>-paeth</b></dt> 
+<dd>Each of these options permits <b>pnmtopng</b> to use one type of row filter. <b>pnmtopng</b> chooses whichever of the permitted filters it finds to be optimal. If you specify none of these options, it is the same as specifying all of them -- <b>pnmtopng</b> uses any row filter type it finds optimal. <p>These options were new with Netpbm 10.22 (April 2004). Before that, you could use the <b>-filter</b> option to specify one permitted row filter type. The default, when you specify no filter options, was the same.</p>  </dd> 
+<dt><b>-compression=</b><i>n</i></dt> 
+<dd>This option sets set the compression level of the zlib compression. Select a level from 0 for no compression (maximum speed) to 9 for maximum compression (minimum speed). <p>The default is the default of the zlib library.</p>  </dd> 
+<dt><b>-comp_mem_level=</b><i>n</i></dt> 
+<dd>This option sets the memory usage level of the zlib compression. Select a level from 1 for minimum memory usage (and minimum speed) to 9 for maximum memory usage (and speed). <p>The default is the default of the zlib library.</p> <p>This option was new in Netpbm 10.30 (October 2005).</p>  </dd> 
+<dt><b>-comp_strategy=</b>{<b>huffman_only</b>|<b>filtered</b>}</dt> 
+<dd>This options sets the compression strategy of the zlib compression. See Zlib documentation for information on what these strategies are. <p>The default is the default of the zlib library.</p> <p>This option was new in Netpbm 10.30 (October 2005).</p>  </dd> 
+<dt><b>-comp_method=</b><b>deflated</b></dt> 
+<dd>This option does nothing. It is here for mathematical completeness and for possible forward compatibility. It theoretically selects the compression method of the zlib compression, but the Z library knows only one method today, so there's nothing to choose. <p>The default is the default of the zlib library.</p> <p>This option was new in Netpbm 10.30 (October 2005).</p>  </dd> 
+<dt><b>-comp_window_bits=</b><i>N</i></dt> 
+<dd>This option tells how big a window the zlib compression algorithm uses. The value is the base 2 logarithm of the window size in bytes, so 8 means 256 bytes. The value must be from 8 to 15 (i.e. 256 bytes to 32K). <p>See Zlib documentation for details on what this window size is.</p> <p>The default is the default of the zlib library.</p> <p>This option was new in Netpbm 10.30 (October 2005).</p>  </dd> 
+<dt><b>-comp_buffer_size</b>=<i>N</i></dt> 
+<dd>This option determines in what size pieces <b>pnmtopng</b> does the zlib compression. One compressed piece goes in each IDAT chunk in the PNG. So the bigger this value, the fewer IDAT chunks your PNG will have. Theoretically, this makes the PNG smaller because 1) you have less per-IDAT-chunk overhead, and 2) the compression algorithm has more data to work with. But in reality, the difference will probably not be noticeable above about 8K, which is the default. <p>The value <i>n</i> is the size of the compressed piece (i.e. the compression buffer) in bytes.</p> <p>This option was new in Netpbm 10.30 (October 2005).</p>   </dd> 
+<dt><b>-force</b></dt> 
+<dd>When you specify this, <b>pnmtopng</b> limits its optimizations. The resulting PNG output is as similar to the Netpbm input as possible. For example, the PNG output will not be paletted and the transparency channel will be represented as a full transparency channel even if the information could be represented more succinctly with a transparency chunk. <p> </p>  </dd> 
+<dt><b>-libversion</b></dt> 
+<dd>This option causes <b>pnmtopng</b> to display version information about itself and the libraries it uses, <b>in addition to all its</b> <b>normal function</b>. Do not confuse this with the Netpbm common option <b>-version</b>, which causes the program to display version information about the Netpbm library and do nothing else. <p>You can't really use this option in a program that invokes <b>pnmtopng</b> and needs to know which version it is. Its function has changed too much over the history of <b>pnmtopng</b>. The option is good only for human eyes.</p>    </dd>
+</dl> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-pngtopam/">pngtopam</a></b>(1), <b>pamtopng</b>(1), <b><a href="/docs/linux/man/1-pnmremap/">pnmremap</a></b>(1), <b><a href="/docs/linux/man/1-pnmgamma/">pnmgamma</a></b>(1), <b>pnm</b>(1)</p>
+<p>For information on the PNG format, see <a href="http://schaik.com/png">http://schaik.com/png</a> .</p>
+ <h2>AUTHOR</h2>
+<p>Copyright (C) 1995-1997 by Alexander Lehmann and Willem van Schaik.</p> <h2>DOCUMENT SOURCE</h2>
+<p>This manual page was generated by the Netpbm tool 'makeman' from HTML source. The master documentation is at</p>
+<dl> 
+ 
+<dd><b>http://netpbm.sourceforge.net/doc/pnmtopng.html</b></dd>
+</dl>

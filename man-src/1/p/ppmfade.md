@@ -5,50 +5,58 @@ name: "ppmfade"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-ppmfade/"
-description: "ppmfade – generate a transition between two image files using special effects."
+description: "ppmfade – generate a transition between two image files using special effects"
 ---
 
-<p> ppmfade &#8211; generate a transition between two image files using special effects. </p>
-<h2>SYNOPSIS</h2>
-<p> <code>ppmfade</code> [ <code>-f </code> <i>first.ppm</i> ] [ <code>-l </code> <i>last.ppm</i> ] [ <code>-mix</code>|<code>-spread</code>|<code>-shift</code>|<code>-relief</code>|<code>-oil</code>|<code>-edge</code>|<code>-bentley</code>|<code>-block</code> ] [ <code>-base </code> <i>name</i> ] </p>
-<h2>DESCRIPTION</h2>
-<p> This program generates a transition between either two input images or between one input image and black. You can use the 30 intermediate images generated to show a smooth transition between segments of a movie. The input and output images are in the Portable Pixmap (PPM) format. If you specify both input images, they should both be the same size. If you want to fade from black to an image, specify only the last image. If you want to fade from an image to black, specify only the first image. <code>ppmfade </code> names the resulting image files <i>base</i><code>.</code><i>nnnn</i> <code>.ppm</code>, where <i>nnnn </i> is a number varying between 0001 and 0030 and <i>base</i> is what you specify with via the <code>-base</code> option (default <code>fade</code>). </p>
-<p> Another way to convert by steps from one image to another is morphing. You can use <code>xmorph</code> to do that. </p>
-<h2>OPTIONS</h2>
-<dl>
-<dt><code>-f first.ppm</code></dt>
-<dd> This is the image file (PPM format) to be used at the beginning of the transition. If not specified, the fade will start from black.</dd>
-<dt><code>-l last.ppm</code></dt>
-<dd> This is the image file (PPM format) to be used at the ending of the transition. If not specified, the fade will end with black.</dd>
-<dt><code>-mix</code></dt>
-<dd> The two images are superimposed with the brightness of the first image decreasing from full to none and the brightness of the final image increasing from none to full. The transition is quadratic in brightness with faster transition in the beginning and slower at the end.</dd>
-<dt><code>-spread</code></dt>
-<dd> The pixels in the first image will be moved (spread) further and further from their original location and then moved into the proper location in the final image. This is the default transition.</dd>
-<dt><code>-shift</code></dt>
-<dd> The pixels in the first image will be shifted further and further horizontally from their original location and then moved into the proper location in the final image.</dd>
-<dt><code>-relief</code></dt>
-<dd> The first image is faded to a Laplacian relief filtered version of the first image. This is then faded to a Laplacian relief filtered version of the second image and finally faded to the final image.</dd>
-<dt><code>-oil</code></dt>
-<dd> The first image is faded to an &quot;oil transfer&quot; version of the first image. This is then faded to an &quot;oil transfer&quot; version of the second image and finally faded to the final image.</dd>
-<dt><code>-edge</code></dt>
-<dd> The first image is faded to an edge detected version of the first image. This is then faded to an edge detected version of the second image and finally faded to the final image.</dd>
-<dt><code>-bentley</code></dt>
-<dd> The first image is faded to a &quot;Bentley Effect&quot; version of the first image. This is then faded to a &quot;Bentley Effect&quot; version of the second image and finally faded to the final image.</dd>
-<dt><code>-block</code></dt>
-<dd> The first image is defocused to small blocks. The small blocks are converted to match a defocused version of the last image. The block version of the last image is then focused to the final image.</dd>
-<dt><code>-base</code><i>name</i></dt>
-<dd> This forms part of the output filenames, as described above.</dd>
+<p>ppmfade – generate a transition between two image files using special effects</p>
+ <h2>SYNOPSIS</h2>
+<pre><code>ppmfade [-f first.ppm] [-l
+    last.ppm] [-mix|-spread|-shift|
+    -relief|-oil|-edge|-bentley|-block]
+    [-base name]</code></pre><h2>DESCRIPTION</h2>
+<p>This program is part of <b><a href="/docs/linux/man/1-netpbm/">Netpbm</a></b>(1).</p>
+<p><b>ppmfade</b>generates a transition between either two input images or between one input image and black. You can use the 30 intermediate images generated to show a smooth transition between segments of a movie. The input and output images are in the PPM format. If you specify both input images, they should both be the same size. If you want to fade from black to an image, specify only the last image. If you want to fade from an image to black, specify only the first image. <b>ppmfade</b> names the resulting image files <i>base</i><b>.</b><i>nnnn</i><b>.ppm</b>, where <i>nnnn</i> is a number varying between 0001 and 0030 and <i>base</i> is what you specify with via the <b>-base</b> option (default <b>fade</b>).</p>
+<p>Another way to convert by steps from one image to another is morphing. You can use <b>xmorph</b> to do that.</p>
+ <h2>OPTIONS</h2>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>ppmfade</b> recognizes the following command line options:</p>
+
+<dl> 
+<dt><b>-f</b> <i>first.ppm</i></dt> 
+<dd>This is the image file (PPM format) to be used at the beginning of the transition. If you don't specify this, the fade will start from black.  </dd> 
+<dt><b>-l</b> <i>last.ppm</i></dt> 
+<dd>This is the image file (PPM format) to be used at the ending of the transition. If you don't specify this, the fade will end with black.  </dd> 
+<dt><b>-mix</b></dt> 
+<dd>The two images are superimposed with the brightness of the first image decreasing from full to none and the brightness of the final image increasing from none to full. The transition is quadratic in brightness with faster transition in the beginning and slower at the end.  </dd> 
+<dt><b>-spread</b></dt> 
+<dd>The pixels in the first image will be moved (spread) further and further from their original location and then moved into the proper location in the final image. This is the default transition.  </dd> 
+<dt><b>-shift</b></dt> 
+<dd>The pixels in the first image will be shifted further and further horizontally from their original location and then moved into the proper location in the final image.  </dd> 
+<dt><b>-relief</b></dt> 
+<dd>The first image is faded to a Laplacian relief filtered version of the first image. This is then faded to a Laplacian relief filtered version of the second image and finally faded to the final image.  </dd> 
+<dt><b>-oil</b></dt> 
+<dd>The first image is faded to an &quot;oil transfer&quot; version of the first image. This is then faded to an &quot;oil transfer&quot; version of the second image and finally faded to the final image.  </dd> 
+<dt><b>-edge</b></dt> 
+<dd>The first image is faded to an edge detected version of the first image. This is then faded to an edge detected version of the second image and finally faded to the final image.  </dd> 
+<dt><b>-bentley</b></dt> 
+<dd>The first image is faded to a &quot;Bentley Effect&quot; version of the first image. This is then faded to a &quot;Bentley Effect&quot; version of the second image and finally faded to the final image.  </dd> 
+<dt><b>-block</b></dt> 
+<dd>The first image is defocused to small blocks. The small blocks are converted to match a defocused version of the last image. The block version of the last image is then focused to the final image.  </dd> 
+<dt><b>-base</b> <i>name</i></dt> 
+<dd>This forms part of the output filenames, as described above.    </dd>
+</dl> <h2>EXAMPLES</h2>
+<p><b>ppmfade -f teapot.ppm -l pyr.ppm</b></p>
+<p>Fade from teapot.ppm to pyr.ppm generating fade.0001.ppm to fade.0030.ppm using the &quot;spread&quot; transition.</p>
+<p><b>ppmfade -l teapot.ppm</b></p>
+<p>Fade from black to teapot.ppm generating fade.0001.ppm to fade.0030.ppm.</p>
+<p><b>ppmfade -f teapot.ppm -base end</b></p>
+<p>Fade from teapot.ppm to black generating end.0001.ppm to end.0030.ppm.</p>
+ <h2>SEE ALSO</h2>
+<p><b>tontsc</b> manual, <b>sgifade</b> manual, <b>smart_vfr</b> manual, <b>xmorph</b> manual, <b>ppm</b>(1)</p>
+ <h2>AUTHOR</h2>
+<p>Bryan Henderson, Olympia WA; April 2000</p>
+<p>Inspired by and intended as a replacement for <b>pbmfade</b> (not a Netpbm program) by Wesley C. Barris.</p> <h2>DOCUMENT SOURCE</h2>
+<p>This manual page was generated by the Netpbm tool 'makeman' from HTML source. The master documentation is at</p>
+<dl> 
+ 
+<dd><b>http://netpbm.sourceforge.net/doc/ppmfade.html</b></dd>
 </dl>
-<h2>EXAMPLES</h2>
-<p> <code>ppmfade -f teapot.ppm -l pyr.ppm</code> </p>
-<p> Fade from teapot.ppm to pyr.ppm generating fade.0001.ppm to fade.0030.ppm using the &quot;spread&quot; transition. </p>
-<p> <code>ppmfade -l teapot.ppm</code> </p>
-<p> Fade from black to teapot.ppm generating fade.0001.ppm to fade.0030.ppm. </p>
-<p> <code>ppmfade -f teapot.ppm -base end</code> </p>
-<p> Fade from teapot.ppm to black generating end.0001.ppm to end.0030.ppm. </p>
-<h2>SEE ALSO</h2>
-<p> <code>tontsc</code>(1), <code>sgifade</code>(1), <code>smart_vfr</code>(1), <code>xmorph</code>(1), <code><a href="/docs/linux/man/5-ppm/">ppm</a></code>(5), </p>
-<h2>AUTHOR</h2>
-<p> Wesley C. Barris (wesb [at] msc.edu)<br/>
- Army High Performance Computing Research Center (AHPCRC)<br/>
- Minnesota Supercomputer Center, Inc. </p>
