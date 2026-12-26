@@ -20,7 +20,7 @@ description: "pampick – pick images out of a multi-image Netpbm image stream"
 <p>To extract all the images in a stream into separate named files, use <b>pamsplit</b>.</p>
 
  <h2>OPTIONS</h2>
-<p>There are no command line options defined specifically for <b>pampick</b>, but it recognizes the options common to all programs based on libnetpbm (See <a href="index.html#commonoptions"> <br/> Common Options</a> .)</p>
+<p>There are no command line options defined specifically for <b>pampick</b>, but it recognizes the options common to all programs based on libnetpbm (See Common Options .)</p>
  <h2>SEE ALSO</h2>
 <p><b><a href="/docs/linux/man/1-pamfile/">pamfile</a></b>(1), <b><a href="/docs/linux/man/1-pamsplit/">pamsplit</a></b>(1), <b>pnm</b>(1), <b>pam</b>(1), <b>cat</b> man page</p>
  <h2>HISTORY</h2>

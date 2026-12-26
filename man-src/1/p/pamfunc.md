@@ -36,7 +36,7 @@ description: "pamfunc – Apply a simple monadic arithmetic function to a Netpbm
 <p>But the PBM format is irrelevant, because <b>pamfunc</b> operates on the numbers found in the PAM equivalent (see above). In a PAM black and white image, black is 0 and white is 1 (0.0 and 1.0 normalized). So white plus 1 (clipped to the maximum of 1.0) is white.</p>
 
  <h2>OPTIONS</h2>
-<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>pamfunc</b> recognizes the following command line options:</p>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>pamfunc</b> recognizes the following command line options:</p>
 
 <dl> 
 <dt><b>-multiplier=</b><i>realnum</i><b></b><i></i></dt> 

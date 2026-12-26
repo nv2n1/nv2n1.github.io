@@ -18,7 +18,7 @@ description: "pamedge – edge-detect an image"
 <p>The edge detection technique used is to take the Pythagorean sum of two Sobel gradient operators at 90 degrees to each other. For more details see &quot;Digital Image Processing&quot; by Gonzalez and Wintz, chapter 7.</p>
 <p>The maxval of the output is the same as the maxval of the input, except at least 255. The effect is better with larger maxvals, so you may want to increase the maxval of the input by running it through <b>pamdepth</b> first.</p>
  <h2>OPTIONS</h2>
-<p>There are no command line options defined specifically for <b>pamedge</b>, but it recognizes the options common to all programs based on libnetpbm (See <a href="index.html#commonoptions"> <br/> Common Options</a> .)</p>
+<p>There are no command line options defined specifically for <b>pamedge</b>, but it recognizes the options common to all programs based on libnetpbm (See Common Options .)</p>
  <h2>SEE ALSO</h2>
 <p><b><a href="/docs/linux/man/1-pgmenhance/">pgmenhance</a></b>(1), <b><a href="/docs/linux/man/1-pamditherbw/">pamditherbw</a></b>(1), <b><a href="/docs/linux/man/1-pamdepth/">pamdepth</a></b>(1), <b><a href="/docs/linux/man/1-pammasksharpen/">pammasksharpen</a></b>(1), <b><a href="/docs/linux/man/1-pamsharpness/">pamsharpness</a></b>(1), <b><a href="/docs/linux/man/1-pamsharpmap/">pamsharpmap</a></b>(1), <b>pam</b>(1), <b>pnm</b>(1)</p>
  <h2>HISTORY</h2>

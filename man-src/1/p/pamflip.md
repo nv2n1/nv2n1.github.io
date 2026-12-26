@@ -19,7 +19,7 @@ description: "pamflip – flip or rotate a PAM or PNM image"
 <p>You can flip an image in chunks, by using <b>pamdice</b> and <b>pamundice</b> with <b>pamflip</b>. This might be useful for improved parallelism or resource usage. The index image feature of <b>pamdice</b> and <b>pamundice</b> is especially useful in this task, because you can use <b>pamflip</b> on the index image. There is an example of flipping an image in chunks, using an index image, in the <b>pamundice</b> manual.</p>
 
  <h2>OPTIONS</h2>
-<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>pamflip</b> recognizes the following command line options:</p>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>pamflip</b> recognizes the following command line options:</p>
  <h3>Specifying the Transformation</h3>
 <p>You must supply exactly one of the following options:</p>
 <p><b>pamflip</b>'s predecessor (before Netpbm 10.7 - August 2002) <b>pnmflip</b> did not have the <b>-xform</b> option and instead allowed you to specify any number of the other options, including zero. It applied all the indicated transformations, in the order given, just like with <b>pamflip</b>'s <b>-xform</b> option. (Reason for the change: this kind of interpretation of options is inconsistent with the rest of Netpbm and most of the Unix world, and thus hard to understand and to implement).</p>

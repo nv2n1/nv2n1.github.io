@@ -28,7 +28,7 @@ description: "pamcut – select a rectangular region of a PAM, PBM, PGM, or PPM 
 <p>If you are splitting a single image into multiple same-size images, <b>pamdice</b> is faster and easier than running <b>pamcut</b> multiple times.</p>
 <p><b>pamcomp</b> is also useful for cutting and padding an image to a certain size. You create a background image of the desired frame dimensions and overlay the subject image on it.</p>
  <h2>OPTIONS</h2>
-<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>pamcut</b> recognizes the following command line options:</p>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>pamcut</b> recognizes the following command line options:</p>
 
 <dl> 
 <dt><b>-left=</b><i>colnum</i></dt> 

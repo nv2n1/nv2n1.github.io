@@ -17,7 +17,7 @@ description: "pampop9 – simulate a multi-lens camera such as the Pop9"
 <p>The top line of tiles in the output is taken from the top of the source image, the second starts with the <i>ydelta</i> row of the source image, the next with the 2*<i>ydelta</i> row, and so on. Similarly, the first column of tiles in the output is taken from the left of the source image, the next starts with the <i>xdelta</i> column, the next with the 2*<i>xdelta</i> column, and so on.</p>
 
  <h2>OPTIONS</h2>
-<p>There are no command line options defined specifically for <b>pampop9</b>, but it recognizes the options common to all programs based on libnetpbm (See <a href="index.html#commonoptions"> <br/> Common Options</a> .)</p>
+<p>There are no command line options defined specifically for <b>pampop9</b>, but it recognizes the options common to all programs based on libnetpbm (See Common Options .)</p>
  <h2>EXAMPLES</h2>
 <p>With a 100 x 100 source image, then the output image from <b>pampop9</b> <i>3 3 10 10</i> will appear to be a three-by-three grid, each tile being 80 x 80 pixels. If the origin is taken to be the top-left corner, then the top row of tiles will take start at (0, 0) (10, 0) (20, 0) within the source image, the middle row will start at (0, 10) (10, 10) (20, 10), and the bottom row at (0, 20) (10, 20) (20, 20).</p>
 

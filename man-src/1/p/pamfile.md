@@ -15,7 +15,7 @@ description: "pamfile – describe a Netpbm (PAM or PNM) file"
 <p><b>pamfile</b> reads one or more Netpbm files as input and writes out short descriptions of the image type, size, etc. This is partly for use in shell scripts, so the format is not particularly pretty.</p>
 <p>By default, <b>pamfile</b> reads only the header of the input file. If that file is a pipe, that might cause problems for the process that is feeding the pipe. In that case, see the <b>-allimages</b> option.</p>
  <h2>OPTIONS</h2>
-<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>pamfile</b> recognizes the following command line options:</p>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>pamfile</b> recognizes the following command line options:</p>
 
 <dl> 
 <dt><b>-allimages</b></dt> 

@@ -17,7 +17,7 @@ description: "pamsharpness – measure the sharpness of a PNM/PAM image"
 <p><b>pamsharpness</b> does not include the edges of the image, where there are not 8 pixels surrounding a pixel, in its computation.</p>
 <p><b>pamsharpness</b> assumes that the image is a PNM or PNM equivalent PAM. If it isn't, the results are not necessarily meaningful.</p>
  <h2>OPTIONS</h2>
-<p>There are no command line options defined specifically for <b>pamsharpness</b>, but it recognizes the options common to all programs based on libnetpbm (See <a href="index.html#commonoptions"> <br/> Common Options</a> .)</p>
+<p>There are no command line options defined specifically for <b>pamsharpness</b>, but it recognizes the options common to all programs based on libnetpbm (See Common Options .)</p>
  <h2>SEE ALSO</h2>
 <p><b><a href="/docs/linux/man/1-pamsharpmap/">pamsharpmap</a></b>(1), <b><a href="/docs/linux/man/1-pammasksharpen/">pammasksharpen</a></b>(1), <b>pam</b>(1), <b>pnm</b>(1)</p>
  <h2>HISTORY</h2>

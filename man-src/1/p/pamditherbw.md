@@ -21,7 +21,7 @@ description: "pamditherbw – dither grayscale image to black and white"
 <p>If all you want is to change a PGM image with maxval 1 to a PBM image, <b>pamtopnm</b> will do that.</p>
 
  <h2>OPTIONS</h2>
-<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>pamditherbw</b> recognizes the following command line options:</p>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>pamditherbw</b> recognizes the following command line options:</p>
  <h3>Quantization Method</h3>
 <p>The default quantization method is boustrophedonic Floyd-Steinberg error diffusion (<b>-floyd</b> or <b>-fs</b>).</p>
 <p>Also available are simple thresholding (<b>-threshold</b>); Bayer's ordered dither (<b>-dither8</b>) with a 16x16 matrix; <a href="http://www.tinrocket.com/projects/programming/graphics/00158/"> <br/> Atkinson</a> ; and three different sizes of 45-degree clustered-dot dither (<b>-cluster3</b>, <b>-cluster4</b>, <b>-cluster8</b>).</p>

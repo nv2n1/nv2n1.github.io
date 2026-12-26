@@ -19,7 +19,7 @@ description: "pammixinterlace – mix adjacent lines to merge interlaced images"
 <p>You may prefer the effect of simply extracting one of two images. You can do that with <b>pamdeinterlace</b>.</p>
 
  <h2>OPTIONS</h2>
-<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>pammixinterlace</b> recognizes the following command line options:</p>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>pammixinterlace</b> recognizes the following command line options:</p>
 
 <dl> 
 <dt><b>-filter=</b>{<b>linear</b>,<b>fir</b>,<b>ffmpeg</b>}</dt> 

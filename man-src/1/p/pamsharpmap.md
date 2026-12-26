@@ -19,7 +19,7 @@ description: "pamsharpmap – create map of sharpness in a PNM/PAM image"
 <p><b>pamsharpmap</b> assumes that the image is a PNM or PNM equivalent PAM. If it isn't, the results are not necessarily meaningful.</p>
 <p>The output image is the same dimensions, depth, and tuple type as the input, and has maxval 255.</p>
  <h2>OPTIONS</h2>
-<p>There are no command line options defined specifically for <b>pamsharpmap</b>, but it recognizes the options common to all programs based on libnetpbm (See <a href="index.html#commonoptions"> <br/> Common Options</a> .)</p>
+<p>There are no command line options defined specifically for <b>pamsharpmap</b>, but it recognizes the options common to all programs based on libnetpbm (See Common Options .)</p>
  <h2>SEE ALSO</h2>
 <p><b><a href="/docs/linux/man/1-pamsharpness/">pamsharpness</a></b>(1), <b><a href="/docs/linux/man/1-pammasksharpen/">pammasksharpen</a></b>(1), <b><a href="/docs/linux/man/1-pamedge/">pamedge</a></b>(1), <b>pam</b>(1), <b>pnm</b>(1)</p>
  <h2>HISTORY</h2>

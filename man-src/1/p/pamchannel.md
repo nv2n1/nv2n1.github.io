@@ -18,7 +18,7 @@ description: "pamchannel – extract channels from a PAM image"
 <p>This program works on multi-image streams, producing a corresponding output stream. But before Netpbm 10.32 (February 2006), it ignored every image after the first.</p>
 <p><b>pamstack</b> does the opposite of <b>pamchannel</b>: It takes multiple PAM or PNM images as input and stacks their planes (channels) on top of one another to yield a single PAM.</p>
  <h2>OPTIONS</h2>
-<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>pamchannel</b> recognizes the following command line options:</p>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>pamchannel</b> recognizes the following command line options:</p>
 
 <dl> 
 <dt><b>-infile</b> <i>infile</i></dt> 

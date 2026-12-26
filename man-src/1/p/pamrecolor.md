@@ -17,7 +17,7 @@ description: "pamrecolor – alter colors without affecting luminance"
 <p>The output is a PAM image on standard output. Options control the exact format of the PAM. If you want a PNM (PBM, PGM, or PPM) image, use <b><a href="/docs/linux/man/1-pamtopnm/">pamtopnm</a></b>(1) on the output. There is no need to convert if you will use the image as input to a current Netpbm program, but many other programs don't know what a PAM is.</p>
 
  <h2>OPTIONS</h2>
-<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>pamrecolor</b> recognizes the following command line options:</p>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>pamrecolor</b> recognizes the following command line options:</p>
 
 <dl> 
 <dt><b>--colorspace</b>=<i>name</i></dt> 
@@ -45,7 +45,7 @@ description: "pamrecolor – alter colors without affecting luminance"
 <dt><b>--bmult</b>=<i>fraction</i></dt> 
 <dd>Instead of selecting a color space by name, you can specify explicitly the contribution of each color channel to the overall luminance as red, green, and blue multipliers. These three options must be used together, and the three <i>fraction</i> values must sum to 1.0. For example, you can specify the ProPhoto (ROMM) RGB color space with &quot;<b>--rmult</b>=0.2880402 <b>--gmult</b>=0.7118741 <b>--bmult</b>=0.0000857&quot;.  </dd> 
 <dt><b>--targetcolor</b>=<i>color</i></dt> 
-<dd>Designate <i>color</i> as the target color for the image. <b>pamrecolor</b> will make each pixel as close as possible to <i>color</i> subject to the constraint that the luminance must stay the same as in the original image. Specify <i>color</i> as in the <a href="libnetpbm_image.html#colorname">argument of the <b>pnm_parsecolor()</b> library routine</a> (e.g., &quot;hotpink&quot; or &quot;#ff69b4&quot;). <p>If you specify neither <b>--targetcolor</b> nor <b>--colorfile</b>, <b>pamrecolor</b> will randomly select a target color for each pixel of the input image.</p> <p>You may not specify both <b>-targetcolor</b> and <b>-colorfile</b>.</p>    </dd> 
+<dd>Designate <i>color</i> as the target color for the image. <b>pamrecolor</b> will make each pixel as close as possible to <i>color</i> subject to the constraint that the luminance must stay the same as in the original image. Specify <i>color</i> as in the argument of the <b>pnm_parsecolor()</b> library routine (e.g., &quot;hotpink&quot; or &quot;#ff69b4&quot;). <p>If you specify neither <b>--targetcolor</b> nor <b>--colorfile</b>, <b>pamrecolor</b> will randomly select a target color for each pixel of the input image.</p> <p>You may not specify both <b>-targetcolor</b> and <b>-colorfile</b>.</p>    </dd> 
 <dt><b>--colorfile</b>=<i>file</i></dt> 
 <dd>Take per-pixel target colors from Netpbm file <i>file</i> instead of using a single target color for the entire image. <i>file</i> should be a PPM or color PAM image. If the image in the file wider or taller than the input image, <b>pamrecolor</b> uses only the left and top part of it. If the image is narrower or shorter, <b>pamrecolor</b> considers the image to be repeated in a tile pattern. <p>If you specify neither <b>--targetcolor</b> nor <b>--colorfile</b>, <b>pamrecolor</b> will randomly select a target color for each pixel of the input image.</p> <p>You may not specify both <b>-targetcolor</b> and <b>-colorfile</b>.</p>  </dd> 
 <dt><b>-randomseed=</b><i>integer</i></dt> 

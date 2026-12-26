@@ -37,7 +37,7 @@ description: "pamfix – repair a Netpbm image with various corruptions"
 <p>You cannot specify both <b>-clip</b> and <b>-changemaxval</b>.</p>
 
  <h2>OPTIONS</h2>
-<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>pamfix</b> recognizes the following command line options:</p>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>pamfix</b> recognizes the following command line options:</p>
 
 <dl> 
 <dt><b>-truncate</b></dt> 

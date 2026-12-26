@@ -51,7 +51,7 @@ description: "pamseq – generate PAM image of a numerical sequence of tuple val
 <p> <br/> <b>pamseq</b> varies first the highest numbered plane, then the next lower <br/> numbered plane, etc. Within each plane, the program varies from low sample <br/> value to high.</p>
 
  <h2>OPTIONS</h2>
-<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>pamseq</b> recognizes the following command line options:</p>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>pamseq</b> recognizes the following command line options:</p>
 
 <dl> 
 <dt><b>-tupletype</b></dt> 

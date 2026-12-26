@@ -46,7 +46,7 @@ description: "pamarith – perform arithmetic on two Netpbm images"
 <p><b>pamarith</b> applies only binary functions. If you want to apply a unary function, e.g. &quot;halve&quot;, to a single image, use <b>pamfunc</b>.</p>
 
  <h2>OPTIONS</h2>
-<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>pamarith</b> recognizes the following command line options:</p>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>pamarith</b> recognizes the following command line options:</p>
  <h3>The Function</h3>
 <p>These options select the function that <b>pamarith</b> applies.</p>
 <p>You must specify one of these, and cannot specify more than one.</p>

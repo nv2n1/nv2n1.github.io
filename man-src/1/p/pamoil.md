@@ -18,7 +18,7 @@ description: "pamoil – turn a PAM image into an oil painting"
 <p>For color images, or any arbitrary multi-channel image, <b>pamoil</b> computes each channel (e.g. red, green, and blue) separately the same way as the grayscale case above.</p>
 <p>At the edges of the image, where the regular neighborhood would run off the edge of the image, <b>pamoil</b> uses a clipped neighborhood.</p>
  <h2>OPTIONS</h2>
-<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>pamoil</b> recognizes the following command line option:</p>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>pamoil</b> recognizes the following command line option:</p>
 
 <dl> 
 <dt><b>-n</b> <i>size</i></dt> 

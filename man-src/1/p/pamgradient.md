@@ -13,10 +13,10 @@ description: "pamgradient – create a four-corner gradient PAM image"
 <p>pamgradient [-maxval=maxval] color-tl color-tr color-bl color-br width height</p><p>Minimum unique abbreviation of option is acceptable. You may use double hyphens instead of single hyphen to denote options. You may use white space in place of the equals sign to separate an option name from its value.</p><h2>DESCRIPTION</h2>
 <p>This program is part of <b><a href="/docs/linux/man/1-netpbm/">Netpbm</a></b>(1).</p>
 <p><b>pamgradient</b> creates an image of the specified dimensions <i>width</i> by <i>height</i> which contains a smooth, two-dimensional gradient between the specified colors of the four corners (from top left to bottom right).</p>
-<p>Specify the colors as described for the <a href="libnetpbm_image.html#colorname">argument of the <b>pnm_parsecolor()</b> library routine</a> .</p>
+<p>Specify the colors as described for the argument of the <b>pnm_parsecolor()</b> library routine .</p>
 <p>If all four colors are gray values, <b>pamgradient</b> creates a grayscale image (PAM tuple type GRAYSCALE). Otherwise, it creates a color image (PAM tuple type RGB).</p>
  <h2>OPTIONS</h2>
-<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>pamgradient</b> recognizes the following command line option:</p>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>pamgradient</b> recognizes the following command line option:</p>
 
 <dl> 
 <dt><b>-maxval=</b><i>maxval</i></dt> 

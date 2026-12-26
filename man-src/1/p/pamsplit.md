@@ -23,7 +23,7 @@ description: "pamsplit – split a multi-image Netpbm file into single-image fil
 <p>To run a program on each image in a stream without the hassle of temporary files, use <b>pamexec</b>.</p>
 
  <h2>OPTIONS</h2>
-<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>pamsplit</b> recognizes the following command line option:</p>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>pamsplit</b> recognizes the following command line option:</p>
 
 <dl> 
 <dt><b>-padname=</b><i>n</i></dt> 

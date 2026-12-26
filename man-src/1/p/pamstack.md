@@ -30,7 +30,7 @@ description: "pamstack – stack planes of multiple PAM images into one PAM imag
 
 </pre>
  <h2>OPTIONS</h2>
-<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>pamstack</b> recognizes the following command line option:</p>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>pamstack</b> recognizes the following command line option:</p>
 
 <dl> 
 <dt><b>-tupletype </b><i>tupletype</i></dt> 

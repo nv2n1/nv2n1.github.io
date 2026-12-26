@@ -30,7 +30,7 @@ description: "pamenlarge – Enlarge a Netpbm image N times by duplicating pixel
 <p>You can also specify the scale factor as an argument, for backward compatibility, but the preferred way to do that is with a <b>-scale</b> option, because it is easier to remember and read that way. The scale factor argument goes before the file name argument.</p>
 
  <h2>OPTIONS</h2>
-<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>pamenlarge</b> recognizes the following command line options:</p>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>pamenlarge</b> recognizes the following command line options:</p>
 
 <dl> 
 <dt><b>-scale=</b><i>integer</i></dt> 

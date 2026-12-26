@@ -17,7 +17,7 @@ description: "pammosaicknit – validate a mosaic knitting pattern"
 <p>For clarity, there are two shades of red in the output image. Dark red pixels indicate pixels that were black in the input image but which must contain one or more white pixels. Light red pixels indicate pixels that were white in the input image but which must contain one or more black pixels.</p>
 <p>If the output image contains no red pixels, then the input image represents a valid mosaic knitting pattern.</p>
  <h2>OPTIONS</h2>
-<p>There are no command line options defined specifically for <b>pammosaicknit</b>, but it recognizes the options common to all programs based on libnetpbm (See <a href="index.html#commonoptions"> <br/> Common Options</a> .)</p>
+<p>There are no command line options defined specifically for <b>pammosaicknit</b>, but it recognizes the options common to all programs based on libnetpbm (See Common Options .)</p>
  <h2>ARGUMENTS</h2>
 <p><b>pammosaicknit</b>'s only argument, <i>in_netpbmfile</i>, is the name of an image file that represents a mosaic knitting pattern. If you don't specify <i>in_netpbmfile</i>, the program reads the image from Standard Input.</p>
 

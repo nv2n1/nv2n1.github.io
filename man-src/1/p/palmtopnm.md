@@ -18,7 +18,7 @@ description: "palmtopnm – convert a Palm Bitmap to a PNM image"
 
 <ul> <li>Version 0</li> <li>Version 1</li> <li>Version 2</li> <li>Version 3 (new in Netpbm 10.27 (March 2005))</li> <li>Scanline compression</li> <li>RLE compression</li> <li>Packbits compression (new in Netpbm 10.27 (March 2005))   </li>
 </ul> <h2>OPTIONS</h2>
-<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>palmtopnm</b> recognizes the following command line options:</p>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>palmtopnm</b> recognizes the following command line options:</p>
 
 <dl> 
 <dt><b>-verbose</b></dt> 

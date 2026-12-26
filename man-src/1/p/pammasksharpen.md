@@ -26,7 +26,7 @@ description: "pammasksharpen – Sharpen an image via an unsharp mask"
 <p>When you create an unsharp mask like this, you will have to choose the side length of the convolution kernel. That length implements the parameter of unsharp mask sharpening usually known as &quot;radius.&quot; In particular, a radius of R pixels corresponds to a convolution kernel 2R+1 pixels on a side.</p>
 <p>Radius is a very important parameter; you can ruin an image with a radius too large. You can safely use the highest radius with an inanimate object, while a human face demands the least. Landscapes fall in between. But it really depends on the size of the details. Fine detail needs a smaller radius, or else you may obliterate tiny detail of the same size as the Radius width. A large image often has larger detail (more pixels involved), so can use a larger radius. Radius and sharpness (see <b>-sharpness</b> option) interact: reducing one allows you to increase the other.</p>
  <h2>OPTIONS</h2>
-<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>pammasksharpen</b> recognizes the following command line options:</p>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>pammasksharpen</b> recognizes the following command line options:</p>
 
 <dl> 
 <dt><b>-sharpness=</b><i>realnum</i></dt> 

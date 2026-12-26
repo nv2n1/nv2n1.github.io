@@ -18,11 +18,11 @@ description: "pampaintspill – smoothly spill colors into the background"
 </ul>
 <p>Results are generally best when the input image contains just a few, crisp spots of color. Use your drawing program's pencil tool - as opposed to a paintbrush or airbrush tool - with a small nib.</p>
  <h2>OPTIONS</h2>
-<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>pampaintspill</b> recognizes the following command line options:</p>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>pampaintspill</b> recognizes the following command line options:</p>
 
 <dl> 
 <dt><b>--bgcolor</b>=<i>color</i></dt> 
-<dd> <p>Explicitly specify the background color. <i>color</i> can be <br/> specified using any of the formats accepted by the <a href="libnetpbm_image.html#colorname">pnm_parsecolor() library routine</a> such as red or #ff0000. If <br/> <b>--bgcolor</b> is not specified, <b>pampaintspill</b> makes an <br/> educated guess about the background color based on the colors in the <br/> image's corners.</p>  </dd> 
+<dd> <p>Explicitly specify the background color. <i>color</i> can be <br/> specified using any of the formats accepted by the pnm_parsecolor() library routine such as red or #ff0000. If <br/> <b>--bgcolor</b> is not specified, <b>pampaintspill</b> makes an <br/> educated guess about the background color based on the colors in the <br/> image's corners.</p>  </dd> 
 <dt><b>--wrap</b></dt> 
 <dd> <p>Allow gradients to wrap around image borders. That is, colors <br/> that spill off the right side of the image reappear on the left side of <br/> the image and likewise for left/right, top/bottom, and <br/> bottom/top. <b>--wrap</b> makes images tileable, which is nice for <br/> producing desktop backgrounds.</p>  </dd> 
 <dt><b>--all</b></dt> 

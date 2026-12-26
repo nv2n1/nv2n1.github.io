@@ -36,7 +36,7 @@ description: "pamdice – slice a Netpbm image into many horizontally and/or ver
 <p>If you want to cut pieces from an image individually, not in a regular grid, use <b>pamcut</b>.</p>
 
  <h2>OPTIONS</h2>
-<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>pamdice</b> recognizes the following command line options:</p>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>pamdice</b> recognizes the following command line options:</p>
 
 <dl> 
 <dt><b>-outstem=</b><i>filenamestem</i></dt> 

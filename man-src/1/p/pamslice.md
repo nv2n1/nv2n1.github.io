@@ -20,7 +20,7 @@ description: "pamslice – extract one line of values out of a Netpbm image"
 <p>The table has one line per tuple, consisting of blank-separated ASCII decimal numbers. The first number is the column number if you specified a row slice or the row number if you specified a column slice. The rest of the numbers are the sample values in plane number order. For a PBM or PGM input, there is only one plane. For a PPM input, Plane 0 is red, Plane 1 is green, and Plane 2 is blue. See the specifications of the image formats for details on exactly what these numbers mean.</p>
 <p>If you want to see the entire raster of a Netpbm image, use <b>pamtable</b>.</p>
  <h2>OPTIONS</h2>
-<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>pamslice</b> recognizes the following command line options:</p>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>pamslice</b> recognizes the following command line options:</p>
 
 <dl> 
 <dt><b>-row=</b><i>rownumber</i></dt> 

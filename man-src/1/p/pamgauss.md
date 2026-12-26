@@ -24,7 +24,7 @@ description: "pamgauss – create a two-dimensional Gaussian function as a PAM i
 <p><b>pamgauss</b> oversamples and averages to represent the continuous Gaussian function in discrete samples in the PAM output. Consider an image 11 samples wide and an oversampling factor of 10. The samples can be thought of as contiguous squares one unit wide. The center of the image is thus the center of the 6th sample from the left. The 3rd sample from the left covers a range of distances from 3 to 4 units from the center of the image. Because the oversampling factor is 10, <b>pamgauss</b> computes the value of the Gaussian function at 10 points evenly spaced between 3 and 4 units from the center of the image and assigns the 3rd sample from the left the mean of those 10 values.</p>
 
  <h2>OPTIONS</h2>
-<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>pamgauss</b> recognizes the following command line options:</p>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>pamgauss</b> recognizes the following command line options:</p>
 
 <dl> 
 <dt><b>-sigma=</b><i>number</i></dt> 

@@ -30,7 +30,7 @@ description: "pambackground – create a mask of the background area of an image
 <p>To simply make a mask of all the areas of a specified color, use <b>ppmcolormask</b>. If you have a unique background color (one that doesn't occur in the foreground) and know what it is, this can create a background mask in cases that <b>pambackground</b> cannot: where there are see-through holes in the foreground image.</p>
 
  <h2>OPTIONS</h2>
-<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>pambackground</b> recognizes the following command line option:</p>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>pambackground</b> recognizes the following command line option:</p>
 
 <dl> 
 <dt><b>-verbose</b></dt> 

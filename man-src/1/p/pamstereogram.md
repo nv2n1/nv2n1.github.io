@@ -32,7 +32,7 @@ description: "pamstereogram – create a single-image stereogram from a PAM dept
 
  <h2>OPTIONS</h2>
 <p>You may use either single or double hyphens to denote options. You may use either whitespace or an equals sign to separate an option name from its value.</p>
-<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>pamstereogram</b> recognizes the following command line options:</p>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>pamstereogram</b> recognizes the following command line options:</p>
 
 <dl> 
 <dt><b>-verbose</b></dt> 
@@ -52,7 +52,7 @@ description: "pamstereogram – create a single-image stereogram from a PAM dept
 <dt><b>-texfile=</b><i>pamfile</i></dt> 
 <dd>Specify an image to use as the texture for a mapped-texture stereogram. The idea is that the depth-map image provides the depth values of the 3-D object/scene while the texture image provides the true-color values. Consequently, the texture image should align with the depth-map image. (Note that it's required to have the same dimensions.) The texture image's background color is ignored when blending colors. <p>This option was new in Netpbm 10.53 (December 2010).</p>   </dd> 
 <dt><b>-bgcolor=</b><i>color</i></dt> 
-<dd>Use <i>color</i> as the texture image's background color instead of letting <b>pamstereogram</b> determine it automatically. Specify the color as described for the <a href="libnetpbm_image.html#colorname">argument of the pnm_parsecolor() library routine</a> . The <b>-bgcolor</b> option is meaningful only in conjunction with <b>-texfile</b>. <p>This option was new in Netpbm 10.53 (December 2010).</p>   </dd> 
+<dd>Use <i>color</i> as the texture image's background color instead of letting <b>pamstereogram</b> determine it automatically. Specify the color as described for the argument of the pnm_parsecolor() library routine . The <b>-bgcolor</b> option is meaningful only in conjunction with <b>-texfile</b>. <p>This option was new in Netpbm 10.53 (December 2010).</p>   </dd> 
 <dt><b>-smoothing=</b><i>pixels</i></dt> 
 <dd>When used without <b>-texfile</b>, attempt to eliminate artifacts introduced by edges in the depth map if <i>pixels</i> is greater than zero. <p>When used with <b>-texfile</b>, horizontally blur non-background colors into background pixels up to a distance of <i>pixels</i> pixels. This helps smooth over distracting glitches introduced by the stereogram's color constraints when producing a mapped-texture stereogram. In this case, the <b>-smoothing</b> option is helpful when the texture image includes smooth color transitions (as in a photograph) but makes crisp texture images (as in a line drawing) appear blurry.</p> <p>This option was new in Netpbm 10.53 (December 2010). Before Netpbm 10.61 (December 2012), it has no effect without <b>-texfile</b>.</p>   </dd> 
 <dt><b>-xshift=</b><i>pixels</i></dt> 

@@ -14,7 +14,7 @@ description: "pamaddnoise – add noise to a Netpbm image"
 <p>This program is part of <b><a href="/docs/linux/man/1-netpbm/">Netpbm</a></b>(1).</p>
 <p><b>pamaddnoise</b> adds the specified noise type to a Netpbm image. <b>pamaddnoise</b> treats a PPM image as 3 independent planes, not as a plane of colors in a color space.</p>
  <h2>OPTIONS</h2>
-<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>pamaddnoise</b> recognizes the following command line options:</p>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>pamaddnoise</b> recognizes the following command line options:</p>
 
 <dl> 
 <dt><b>-type</b> <i>noise_type</i></dt> 

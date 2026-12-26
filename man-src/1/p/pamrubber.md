@@ -25,7 +25,7 @@ description: "pamrubber – a rubber-sheeting utility that stretches an image ba
 <p><i>filename</i> is the name of the input file. If you don't specify this, <b>pamrubber</b> reads the image from Standard Input.</p>
 
  <h2>OPTIONS</h2>
-<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>pamrubber</b> recognizes the following command line options:</p>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>pamrubber</b> recognizes the following command line options:</p>
 
 <dl> 
 <dt><b>-tri</b> | <b>-quad</b></dt> 

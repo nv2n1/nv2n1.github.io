@@ -25,7 +25,7 @@ description: "pamdepth – change the depth (color resolution) in a Netpbm image
 <p>Before Netpbm 10.92 (September 2020), <b>pamdepth</b> failed if the input was PAM with a black and white tuple type and the new maxval was anything but 1. But it always promoted PBM to PGM.</p>
 
  <h2>OPTIONS</h2>
-<p>There are no command line options defined specifically for <b>pamdepth</b>, but it recognizes the options common to all programs based on libnetpbm (See <a href="index.html#commonoptions"> <br/> Common Options</a> .)</p>
+<p>There are no command line options defined specifically for <b>pamdepth</b>, but it recognizes the options common to all programs based on libnetpbm (See Common Options .)</p>
  <h2>SEE ALSO</h2>
 <p><b>pnm</b>(1), <b>pam</b>(1), <b><a href="/docs/linux/man/1-pnmquant/">pnmquant</a></b>(1), <b><a href="/docs/linux/man/1-ppmdither/">ppmdither</a></b>(1) <b>pambrighten</b>(1) <b><a href="/docs/linux/man/1-pamfunc/">pamfunc</a></b>(1)</p>
  <h2>HISTORY</h2>

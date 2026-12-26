@@ -31,7 +31,7 @@ description: "pamcomp – composite (overlay) two Netpbm images together"
 <p>The <i>output_file</i> argument is the name of the file to which <br/> <b>pamcomp</b> writes the output, creating or truncating it first. You may <br/> specify '-' to indicate Standard Output, in which <br/> case <b>pamcomp</b> does not truncate it. Note that <b>pamcomp</b> is <br/> unusual among Netpbm programs, as a historical accident, in having an output <br/> file argument; Netpbm programs normally write to Standard Output only.</p>
 
  <h2>OPTIONS</h2>
-<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>pamcomp</b> recognizes the following command line options:</p>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>pamcomp</b> recognizes the following command line options:</p>
 
 <dl> 
 <dt><b>-align=</b><i>alignment</i></dt> 

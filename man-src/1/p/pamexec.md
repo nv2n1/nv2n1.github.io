@@ -19,7 +19,7 @@ description: "pamexec – Execute a shell command on each image in a Netpbm imag
 <p>To run your command on a subset of the images in the stream, use <b>pampick</b> to select the desired images from the input stream and pipe the result to <b>pamexec</b>.</p>
 
  <h2>OPTIONS</h2>
-<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>pamexec</b> recognizes the following command line option:</p>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>pamexec</b> recognizes the following command line option:</p>
 
 <dl> 
 <dt><b>-check</b></dt> 

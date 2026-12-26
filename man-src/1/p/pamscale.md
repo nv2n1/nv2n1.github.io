@@ -179,7 +179,7 @@ description: "pamscale – scale a Netpbm image"
  <h3>Precision</h3>
 <p><b>pamscale</b> uses floating point arithmetic internally. There is a speed cost associated with this. For some images, you can get the acceptable results (in fact, sometimes identical results) faster with <b>pnmscalefixed</b>, which uses fixed point arithmetic. <b>pnmscalefixed</b> may, however, distort your image a little. See the <b>pnmscalefixed</b> user manual for a complete discussion of the difference.</p>
  <h2>OPTIONS</h2>
-<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>pamscale</b> recognizes the following command line options:</p>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>pamscale</b> recognizes the following command line options:</p>
 
 <dl> 
 <dt><b>-width</b></dt> 

@@ -55,7 +55,7 @@ description: "pamperspective – a reverse scanline renderer for Netpbm images"
 <p>The input is from <i>infile</i>, or from Standard Input, if <i>infile</i> is not specified. The output is to Standard Output.</p>
 
  <h2>OPTIONS</h2>
-<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>pamperspective</b> recognizes the following command line options:</p>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>pamperspective</b> recognizes the following command line options:</p>
 <p>For options of the form <b>--name=</b><i>num</i>, You can specify the value <i>num</i> in any of the traditional ways. Additionally, you can specify it as <i>num1</i>/<i>num2</i>, where <i>num1</i> and <i>num2</i> are specified traditionally. This is useful for specifying a width/height ratio of 4/3, without having to write infinitely many digits. Where <i>num</i> is supposed to be a natural number, <b>pamperspective</b> does not allow this format.</p>
  <h3>Quadrilateral Specification Options</h3>
 <dl> 

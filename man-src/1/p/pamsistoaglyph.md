@@ -18,7 +18,7 @@ description: "pamsistoaglyph – convert a single-image stereogram to a red/cyan
 <p><b>pamsistoaglyph</b> can convert single-image random-dot stereograms (SIRDS), wallpaper stereograms, and even dual-image stereograms to anaglyphic images.</p>
 
  <h2>OPTIONS</h2>
-<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>pamsistoaglyph</b> recognizes the following command line options:</p>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>pamsistoaglyph</b> recognizes the following command line options:</p>
 <p>For most images, no command-line options need to be specified. The following options are available, however, for unusual circumstances.</p>
 
 <dl> 
