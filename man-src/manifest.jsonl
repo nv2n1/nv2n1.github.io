@@ -8636,8 +8636,8 @@
 {"id": 299688, "section": "1", "name": "pamsplit", "url": "/docs/linux/man/1-pamsplit/", "title": "pamsplit(1)", "description": "pamsplit – split a multi-image Netpbm file into single-image files"}
 {"id": 299689, "section": "1", "name": "pamstack", "url": "/docs/linux/man/1-pamstack/", "title": "pamstack(1)", "description": "pamstack – stack planes of multiple PAM images into one PAM image"}
 {"id": 299690, "section": "1", "name": "pamstereogram", "url": "/docs/linux/man/1-pamstereogram/", "title": "pamstereogram(1)", "description": "pamstereogram – create a single-image stereogram from a PAM depth map"}
-{"id": 299691, "section": "1", "name": "pamstretch-gen", "url": "/docs/linux/man/1-pamstretch-gen/", "title": "pamstretch-gen(1)", "description": "pamstretch-gen – use pamstretch and pnmscale to scale by non-integer values"}
-{"id": 299692, "section": "1", "name": "pamstretch", "url": "/docs/linux/man/1-pamstretch/", "title": "pamstretch(1)", "description": "pamstretch – scale up a PNM or PAM image by interpolating between pixels"}
+{"id": 299691, "section": "1", "name": "pamstretch-gen", "url": "/docs/linux/man/1-pamstretch-gen/", "title": "pamstretch-gen(1)", "description": "pamstretch-gen – use pamstretch and pamscale to scale by non-integer values"}
+{"id": 299692, "section": "1", "name": "pamstretch", "url": "/docs/linux/man/1-pamstretch/", "title": "pamstretch(1)", "description": "pamstretch – scale up a PNM or PAM image by interpolating between pixels."}
 {"id": 299693, "section": "1", "name": "pamsumm", "url": "/docs/linux/man/1-pamsumm/", "title": "pamsumm(1)", "description": "pamsumm – Summarize the samples in a Netpbm image arithmetically"}
 {"id": 299694, "section": "1", "name": "pamsummcol", "url": "/docs/linux/man/1-pamsummcol/", "title": "pamsummcol(1)", "description": "pamsummcol – summarize (sum, average, etc) a Netpbm image by column"}
 {"id": 299695, "section": "1", "name": "pamtester", "url": "/docs/linux/man/1-pamtester/", "title": "pamtester(1)", "description": "pamtester – test pluggable authentication module (PAM) facility"}
@@ -8653,16 +8653,16 @@
 {"id": 299705, "section": "1", "name": "pamtompfont", "url": "/docs/linux/man/1-pamtompfont/", "title": "pamtompfont(1)", "description": "pamtompfont – Convert Netpbm image to Mplayer bitmap font file"}
 {"id": 299706, "section": "1", "name": "pamtooctaveimg", "url": "/docs/linux/man/1-pamtooctaveimg/", "title": "pamtooctaveimg(1)", "description": "pamtooctaveimg – convert a Netpbm image to a GNU Octave image"}
 {"id": 299707, "section": "1", "name": "pamtopam", "url": "/docs/linux/man/1-pamtopam/", "title": "pamtopam(1)", "description": "pamtopam – copy PAM image"}
-{"id": 299708, "section": "1", "name": "pamtopdbimg", "url": "/docs/linux/man/1-pamtopdbimg/", "title": "pamtopdbimg(1)", "description": "pamtodbimg – convert a Netpbm image to a Palm Pilot Image Viewer PDB Image"}
+{"id": 299708, "section": "1", "name": "pamtopdbimg", "url": "/docs/linux/man/1-pamtopdbimg/", "title": "pamtopdbimg(1)", "description": "pamtopdbimg – convert a Netpbm image to a Palm Pilot Image Viewer PDB Image"}
 {"id": 299709, "section": "1", "name": "pamtopfm", "url": "/docs/linux/man/1-pamtopfm/", "title": "pamtopfm(1)", "description": "pamtopfm – Convert Netpbm image to PFM (Portable Float Map)"}
 {"id": 299710, "section": "1", "name": "pamtopnm", "url": "/docs/linux/man/1-pamtopnm/", "title": "pamtopnm(1)", "description": "pamtopnm – convert PAM image to PBM, PGM, or PPM"}
 {"id": 299711, "section": "1", "name": "pamtosrf", "url": "/docs/linux/man/1-pamtosrf/", "title": "pamtosrf(1)", "description": "pamtosrf – convert a sequence of Netpbm images to a SRF image file"}
 {"id": 299712, "section": "1", "name": "pamtosvg", "url": "/docs/linux/man/1-pamtosvg/", "title": "pamtosvg(1)", "description": "pamtosvg – convert a Netpbm image to a SVG (Scalable Vector Graphics) image"}
 {"id": 299713, "section": "1", "name": "pamtotga", "url": "/docs/linux/man/1-pamtotga/", "title": "pamtotga(1)", "description": "pamtotga – convert a Netpbm image to a TrueVision Targa file"}
 {"id": 299714, "section": "1", "name": "pamtotiff", "url": "/docs/linux/man/1-pamtotiff/", "title": "pamtotiff(1)", "description": "pamtotiff – convert a Netpbm image to a TIFF file"}
-{"id": 299715, "section": "1", "name": "pamtouil", "url": "/docs/linux/man/1-pamtouil/", "title": "pamtouil(1)", "description": "pamtouil – convert a PNM or PNM/alpha image into a Motif UIL icon file"}
+{"id": 299715, "section": "1", "name": "pamtouil", "url": "/docs/linux/man/1-pamtouil/", "title": "pamtouil(1)", "description": "pamtouil – convert a PNM or PNM/transparency image into a Motif UIL icon file"}
 {"id": 299716, "section": "1", "name": "pamtowinicon", "url": "/docs/linux/man/1-pamtowinicon/", "title": "pamtowinicon(1)", "description": "pamtowinicon – convert Netpbm PAM images to a Microsoft Windows icon file"}
-{"id": 299717, "section": "1", "name": "pamtoxvmini", "url": "/docs/linux/man/1-pamtoxvmini/", "title": "pamtoxvmini(1)", "description": "pamtoxvmini – convert Netpbm image to an XV 'thumbnail' picture"}
+{"id": 299717, "section": "1", "name": "pamtoxvmini", "url": "/docs/linux/man/1-pamtoxvmini/", "title": "pamtoxvmini(1)", "description": "pamtoxvmini – convert Netpbm image to an XV \"thumbnail\" picture"}
 {"id": 299718, "section": "1", "name": "pamundice", "url": "/docs/linux/man/1-pamundice/", "title": "pamundice(1)", "description": "pamundice – combine grid of images (tiles) into one"}
 {"id": 299719, "section": "1", "name": "pamvalidate", "url": "/docs/linux/man/1-pamvalidate/", "title": "pamvalidate(1)", "description": "pamvalidate – validate Netpbm image format"}
 {"id": 299720, "section": "1", "name": "pamwipeout", "url": "/docs/linux/man/1-pamwipeout/", "title": "pamwipeout(1)", "description": "pamwipeout – replace detail with smooth gradient from one edge to the other"}
@@ -8721,28 +8721,28 @@
 {"id": 299773, "section": "1", "name": "pbind", "url": "/docs/linux/man/1-pbind/", "title": "pbind(1)", "description": "pbind – recombine output files generated by AS"}
 {"id": 299774, "section": "1", "name": "pbm2g3", "url": "/docs/linux/man/1-pbm2g3/", "title": "pbm2g3(1)", "description": "pbm2g3 – convert portable bitmaps (PBM) into G3 fax files"}
 {"id": 299775, "section": "1", "name": "pbm2ppa", "url": "/docs/linux/man/1-pbm2ppa/", "title": "pbm2ppa(1)", "description": "pbm2ppa – convert portable bitmap (PBM) to HP's Printing Performance Architecture (PPA) file format"}
-{"id": 299776, "section": "1", "name": "pbmclean", "url": "/docs/linux/man/1-pbmclean/", "title": "pbmclean(1)", "description": "pbmclean – flip isolated pixels in portable bitmap"}
+{"id": 299776, "section": "1", "name": "pbmclean", "url": "/docs/linux/man/1-pbmclean/", "title": "pbmclean(1)", "description": "pbmclean – despeckle a PBM image"}
 {"id": 299777, "section": "1", "name": "pbmfilters", "url": "/docs/linux/man/1-pbmfilters/", "title": "pbmfilters(1)", "description": "pbmfilters – list of all programs in the netpbm package"}
-{"id": 299778, "section": "1", "name": "pbmlife", "url": "/docs/linux/man/1-pbmlife/", "title": "pbmlife(1)", "description": "pbmlife – apply Conway's rules of Life to a portable bitmap"}
+{"id": 299778, "section": "1", "name": "pbmlife", "url": "/docs/linux/man/1-pbmlife/", "title": "pbmlife(1)", "description": "pbmlife – apply Conway's rules of Life to a PBM image"}
 {"id": 299779, "section": "1", "name": "pbmmake", "url": "/docs/linux/man/1-pbmmake/", "title": "pbmmake(1)", "description": "pbmmake – create a blank bitmap of a specified size"}
 {"id": 299780, "section": "1", "name": "pbmmask", "url": "/docs/linux/man/1-pbmmask/", "title": "pbmmask(1)", "description": "pbmmask – create a mask bitmap from a regular bitmap"}
 {"id": 299781, "section": "1", "name": "pbmminkowski", "url": "/docs/linux/man/1-pbmminkowski/", "title": "pbmminkowski(1)", "description": "pbmminkowski – compute Minkowski integral"}
 {"id": 299782, "section": "1", "name": "pbmpage", "url": "/docs/linux/man/1-pbmpage/", "title": "pbmpage(1)", "description": "pbmpage – create a one page test pattern for printing"}
-{"id": 299783, "section": "1", "name": "pbmpscale", "url": "/docs/linux/man/1-pbmpscale/", "title": "pbmpscale(1)", "description": ""}
-{"id": 299784, "section": "1", "name": "pbmreduce", "url": "/docs/linux/man/1-pbmreduce/", "title": "pbmreduce(1)", "description": "pbmreduce – read a portable bitmap and reduce it N times"}
-{"id": 299785, "section": "1", "name": "pbmtext", "url": "/docs/linux/man/1-pbmtext/", "title": "pbmtext(1)", "description": "pbmtext – render text into a bitmap"}
-{"id": 299786, "section": "1", "name": "pbmtextps", "url": "/docs/linux/man/1-pbmtextps/", "title": "pbmtextps(1)", "description": "pbmtextps – render text into a bitmap via postscript"}
-{"id": 299787, "section": "1", "name": "pbmto10x", "url": "/docs/linux/man/1-pbmto10x/", "title": "pbmto10x(1)", "description": "pbmto10x – convert a portable bitmap into Gemini 10X printer graphics"}
+{"id": 299783, "section": "1", "name": "pbmpscale", "url": "/docs/linux/man/1-pbmpscale/", "title": "pbmpscale(1)", "description": "pbmpscale – enlarge a PBM image with edge smoothing"}
+{"id": 299784, "section": "1", "name": "pbmreduce", "url": "/docs/linux/man/1-pbmreduce/", "title": "pbmreduce(1)", "description": "pbmreduce – read a PBM image and reduce it N times"}
+{"id": 299785, "section": "1", "name": "pbmtext", "url": "/docs/linux/man/1-pbmtext/", "title": "pbmtext(1)", "description": "pbmtext – render text into a PBM image"}
+{"id": 299786, "section": "1", "name": "pbmtextps", "url": "/docs/linux/man/1-pbmtextps/", "title": "pbmtextps(1)", "description": "pbmtextps – render text into a PBM image using a postscript interpreter"}
+{"id": 299787, "section": "1", "name": "pbmto10x", "url": "/docs/linux/man/1-pbmto10x/", "title": "pbmto10x(1)", "description": "pbmto10x – convert a PBM image into Gemini 10X printer graphics"}
 {"id": 299788, "section": "1", "name": "pbmto4425", "url": "/docs/linux/man/1-pbmto4425/", "title": "pbmto4425(1)", "description": "pbmto4425 – Display PBM images on an AT&T 4425 terminal"}
-{"id": 299789, "section": "1", "name": "pbmtoascii", "url": "/docs/linux/man/1-pbmtoascii/", "title": "pbmtoascii(1)", "description": "pbmtoascii – convert a portable bitmap into ASCII graphics"}
-{"id": 299790, "section": "1", "name": "pbmtoatk", "url": "/docs/linux/man/1-pbmtoatk/", "title": "pbmtoatk(1)", "description": "pbmtoatk – convert portable bitmap to Andrew Toolkit raster object"}
-{"id": 299791, "section": "1", "name": "pbmtobbnbg", "url": "/docs/linux/man/1-pbmtobbnbg/", "title": "pbmtobbnbg(1)", "description": "pbmtobbnbg – convert a portable bitmap into BitGraph graphics"}
+{"id": 299789, "section": "1", "name": "pbmtoascii", "url": "/docs/linux/man/1-pbmtoascii/", "title": "pbmtoascii(1)", "description": "pbmtoascii – convert a PBM image to ASCII graphics"}
+{"id": 299790, "section": "1", "name": "pbmtoatk", "url": "/docs/linux/man/1-pbmtoatk/", "title": "pbmtoatk(1)", "description": "pbmtoatk – convert a PBM image to a Andrew Toolkit raster object"}
+{"id": 299791, "section": "1", "name": "pbmtobbnbg", "url": "/docs/linux/man/1-pbmtobbnbg/", "title": "pbmtobbnbg(1)", "description": "pbmtobbnbg – convert a PBM image into BitGraph graphics"}
 {"id": 299792, "section": "1", "name": "pbmtocis", "url": "/docs/linux/man/1-pbmtocis/", "title": "pbmtocis(1)", "description": "pbmtocis – convert a PBM image to a CompuServe RLE image"}
 {"id": 299793, "section": "1", "name": "javadoc-java-1-8-0-openjdk-1-8-0-121-0-b13-el7_3-x86_64-debug", "url": "/docs/linux/man/1-javadoc-java-1-8-0-openjdk-1-8-0-121-0-b13-el7_3-x86_64-debug/", "title": "javadoc-java-1-8-0-openjdk-1-8-0-121-0-b13-el7_3-x86_64-debug(1)", "description": "javadoc – Generates HTML pages of API documentation from Java source files."}
-{"id": 299794, "section": "1", "name": "pbmtocmuwm", "url": "/docs/linux/man/1-pbmtocmuwm/", "title": "pbmtocmuwm(1)", "description": "pbmtocmuwm – convert a portable bitmap into a CMU window manager bitmap"}
+{"id": 299794, "section": "1", "name": "pbmtocmuwm", "url": "/docs/linux/man/1-pbmtocmuwm/", "title": "pbmtocmuwm(1)", "description": "pbmtocmuwm – convert a PBM image into a CMU window manager bitmap"}
 {"id": 299795, "section": "1", "name": "pbmtodjvurle", "url": "/docs/linux/man/1-pbmtodjvurle/", "title": "pbmtodjvurle(1)", "description": "pbmtodjvurle – convert a PBM image to DjVu Bitonal RLE format"}
-{"id": 299797, "section": "1", "name": "pbmtoepsi", "url": "/docs/linux/man/1-pbmtoepsi/", "title": "pbmtoepsi(1)", "description": "pbmtoepsi – convert a portable bitmap into an encapsulated PostScript style preview bitmap"}
-{"id": 299798, "section": "1", "name": "pbmtoepson", "url": "/docs/linux/man/1-pbmtoepson/", "title": "pbmtoepson(1)", "description": "pbmtoepson – convert a portable bitmap into Epson printer graphics"}
+{"id": 299797, "section": "1", "name": "pbmtoepsi", "url": "/docs/linux/man/1-pbmtoepsi/", "title": "pbmtoepsi(1)", "description": "pbmtoepsi – convert a PBM image to an encapsulated PostScript style preview bitmap"}
+{"id": 299798, "section": "1", "name": "pbmtoepson", "url": "/docs/linux/man/1-pbmtoepson/", "title": "pbmtoepson(1)", "description": "pbmtoepson – convert a PBM image into Epson printer graphics"}
 {"id": 299799, "section": "1", "name": "pbmtoescp2", "url": "/docs/linux/man/1-pbmtoescp2/", "title": "pbmtoescp2(1)", "description": "pbmtoescp2 – convert a PBM image to a ESC/P2 printer file"}
 {"id": 299800, "section": "1", "name": "pbmtog3", "url": "/docs/linux/man/1-pbmtog3/", "title": "pbmtog3(1)", "description": "pbmtog3 – convert a portable bitmap into a Group 3 fax file"}
 {"id": 299801, "section": "1", "name": "pbmtogem", "url": "/docs/linux/man/1-pbmtogem/", "title": "pbmtogem(1)", "description": "pbmtogem – convert a portable bitmap into a GEM .img file"}

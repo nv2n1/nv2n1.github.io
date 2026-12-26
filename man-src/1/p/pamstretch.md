@@ -5,36 +5,42 @@ name: "pamstretch"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-pamstretch/"
-description: "pamstretch – scale up a PNM or PAM image by interpolating between pixels"
+description: "pamstretch – scale up a PNM or PAM image by interpolating between pixels."
 ---
 
-<p> pamstretch &#8211; scale up a PNM or PAM image by interpolating between pixels </p>
-<h2>SYNOPSIS</h2>
-<p> <code>pamstretch</code> [<code>-xscale=</code><i>X</i>] [<code>-yscale=</code><i>Y</i>]<br/>
- [<code>-blackedge</code>] [<code>-dropedge</code>] <i>N</i> [<i>infile</i>] </p>
-<p> You can use the minimum unique abbreviation of the options. You can use two hyphens instead of one. You can separate an option name from its value with white space instead of an equals sign. </p>
-<h2>DESCRIPTION</h2>
-<p> <code>pamstretch </code> scales up pictures by integer values, either vertically, horizontally, or both. <code>pamstretch </code> differs from <code>pnmscale</code> and <code>pnmenlarge</code> in that when it inserts the additional rows and columns, instead of making the new row or column a copy of its neighbor, <code>pamstretch</code> makes the new row or column an interpolation between its neighbors. In some images, this produces better looking output. </p>
-<p> To scale up to non-integer pixel sizes, e.g. 2.5, try <code><a href="/docs/linux/man/1-pamstretch-gen/">pamstretch-gen</a></code>(1) instead. </p>
-<p> Options let you select alternative methods of dealing with the right/bottom edges of the picture. Since the interpolation is done between the top-left corners of the scaled-up pixels, it&#8217;s not obvious what to do with the right/bottom edges. The default behaviour is to scale those up without interpolation (more precisely, the right edge is only interpolated vertically, and the bottom edge is only interpolated horizontally), but there are two other possibilities, selected by the <code>blackedge</code> and <code>dropedge</code> options. </p>
-<h2>PARAMETERS</h2>
-<p> The <i>N</i> parameter is the scale factor. It is valid only if you <i>don&#8217;t</i> specify <code>-xscale</code> or <code>-yscale</code>. In that case, <code>pamstretch</code> scales in both dimensions and by the scale factor <i>N</i>. </p>
-<h2>OPTIONS</h2>
-<dl>
-<dt><code>-xscale=</code><i>X</i></dt>
-<dd> This is the horizontal scale factor. If you don&#8217;t specify this, but do specify a vertical scale factor, the horizontal scale factor is 1. </dd>
-<dt><code>-yscale=</code><i>Y</i></dt>
-<dd> This is the vertical scale factor. If you don&#8217;t specify this, but do specify a horizontal scale factor, the vertical scale factor is 1. </dd>
+<p>pamstretch – scale up a PNM or PAM image by interpolating between pixels.</p>
+ <h2>SYNOPSIS</h2>
+<p>pamstretch</p><p>[-xscale=X]</p><p>[-yscale=Y] [-blackedge]</p><p>[-dropedge]</p><p>N</p><p>[infile]</p><p>You can use the minimum unique abbreviation of the options. You can use two hyphens instead of one. You can separate an option name from its value with white space instead of an equals sign.</p><h2>DESCRIPTION</h2>
+<p>This program is part of <b><a href="/docs/linux/man/1-netpbm/">Netpbm</a></b>(1).</p>
+<p><b>pamstretch </b> scales up pictures by integer values, either vertically, horizontally, or both. <b>pamstretch </b> differs from <b>pamscale</b> and <b>pamenlarge</b> in that when it inserts the additional rows and columns, instead of making the new row or column a copy of its neighbor, <b>pamstretch</b> makes the new row or column an interpolation between its neighbors. In some images, this produces better looking output.</p>
+<p>To scale up to non-integer pixel sizes, e.g. 2.5, try <b><a href="/docs/linux/man/1-pamstretch-gen/">pamstretch-gen</a></b>(1) instead.</p>
+<p>Options let you select alternative methods of dealing with the right/bottom edges of the picture. Since the interpolation is done between the top-left corners of the scaled-up pixels, it's not obvious what to do with the right/bottom edges. The default behavior is to scale those up without interpolation (more precisely, the right edge is interpolated only vertically, and the bottom edge is interpolated only horizontally), but there are two other possibilities, selected by the <b>-blackedge</b> and <b>-dropedge</b> options.</p>
+<p>In the special case that the stretch factor is 1, there is no issue with the right and bottom edges, the edges of the output are identical to the edges of the input regardless of <b>-blackedge</b> and <b>-dropedge</b>. However, before Netpbm 10.86 (March 2019), <b>-dropedge</b> would cause the edge to be dropped even where the stretch factor was 1.</p>
+
+ <h2>PARAMETERS</h2>
+<p>The <i>N</i> parameter is the scale factor. It is valid only if you <i>don't</i> specify <b>-xscale</b> or <b>-yscale</b>. In that case, <b>pamstretch</b> scales in both dimensions and by the scale factor <i>N</i>.</p>
+<p>Before Netpbm 10.86 (March 2019), 1 was not a valid value.</p>
+
+ <h2>OPTIONS</h2>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>pamstretch</b> recognizes the following command line options:</p>
+
+<dl> 
+<dt><b>-xscale=</b><i>X</i></dt> 
+<dd>This is the horizontal scale factor. If you don't specify this, but do specify a vertical scale factor, the horizontal scale factor is 1. <p>This option was new in Netpbm 9.21 (December 2001).</p>  </dd> 
+<dt><b>-yscale=</b><i>Y</i></dt> 
+<dd>This is the vertical scale factor. If you don't specify this, but do specify a horizontal scale factor, the vertical scale factor is 1. <p>This option was new in Netpbm 9.21 (December 2001).</p>  </dd> 
+<dt><b>-blackedge</b></dt> 
+<dd>interpolate to black at right/bottom edges.  </dd> 
+<dt><b>-dropedge</b></dt> 
+<dd>drop one (source) pixel at right/bottom edges. This is arguably more logical than the default behavior, but it means producing output which is a slightly odd size.    </dd>
+</dl> <h2>LIMITATIONS</h2>
+<p>Usually produces fairly ugly output for PBMs. For most PBM input you'll probably want to reduce the `noise' first using something like <b><a href="/docs/linux/man/1-pnmnlfilt/">pnmnlfilt</a></b>(1).</p>
+ <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-pamstretch-gen/">pamstretch-gen</a></b>(1), <b><a href="/docs/linux/man/1-pamenlarge/">pamenlarge</a></b>(1), <b><a href="/docs/linux/man/1-pamscale/">pamscale</a></b>(1), <b><a href="/docs/linux/man/1-pnmnlfilt/">pnmnlfilt</a></b>(1)</p>
+ <h2>AUTHOR</h2>
+<p>Russell Marks (<i>russell.marks@ntlworld.com</i>).</p> <h2>DOCUMENT SOURCE</h2>
+<p>This manual page was generated by the Netpbm tool 'makeman' from HTML source. The master documentation is at</p>
+<dl> 
+ 
+<dd><b>http://netpbm.sourceforge.net/doc/pamstretch.html</b></dd>
 </dl>
-<dl>
-<dt><code>-blackedge</code></dt>
-<dd> interpolate to black at right/bottom edges.</dd>
-<dt><code>-dropedge</code></dt>
-<dd> drop one (source) pixel at right/bottom edges. This is arguably more logical than the default behaviour, but it means producing output which is a slightly odd size. </dd>
-</dl>
-<h2>BUGS</h2>
-<p> Usually produces fairly ugly output for PBMs. For most PBM input you&#8217;ll probably want to reduce the `noise&#8217; first using something like <code><a href="/docs/linux/man/1-pnmnlfilt/">pnmnlfilt</a></code>(1). </p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-pamstretch-gen/">pamstretch-gen</a></code>(1), <code><a href="/docs/linux/man/1-pnmenlarge/">pnmenlarge</a></code>(1), <code><a href="/docs/linux/man/1-pnmscale/">pnmscale</a></code>(1), <code><a href="/docs/linux/man/1-pnmnlfilt/">pnmnlfilt</a></code>(1) </p>
-<h2>AUTHOR</h2>
-<p> Russell Marks (russell.marks [at] ntlworld.com). </p>

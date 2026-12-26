@@ -5,34 +5,40 @@ name: "pamtopdbimg"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-pamtopdbimg/"
-description: "pamtodbimg – convert a Netpbm image to a Palm Pilot Image Viewer PDB Image"
+description: "pamtopdbimg – convert a Netpbm image to a Palm Pilot Image Viewer PDB Image"
 ---
 
-<p> pamtodbimg &#8211; convert a Netpbm image to a Palm Pilot Image Viewer PDB Image</p>
-<h2>SYNOPSIS</h2>
-<p> <code>pamtopdbimg</code> </p>
-<p> [<code>-notefile=</code><i>filename</i>] [<code>-title=</code><i>text</i>] [<code>-compressed</code>] [<code>-uncompressed</code>] [<code>-maybecompressed</code>] [<code>-4depth</code>] </p>
-<p> [<i>netpbmfile</i>] </p>
-<h2>DESCRIPTION</h2>
-<p> This program is part of <code><a href="/docs/linux/man/1-netpbm/">Netpbm</a></code>(1) </p>
-<p> <code>pamtopdbimg</code> reads a Netpbm image as input and produced a Palm Pilot Image Viewer image (and Image record in a PDB file) as output. </p>
-<p> If the Neptbm image is black and white, the Pilot image is monochrome. Otherwise, the Pilot image is either 4-level or 16-level grayscale, depending on the <code>-4depth</code> option. </p>
-<h2>OPTIONS</h2>
-<dl>
-<dt><code>-title=</code><i>text</i></dt>
-<dd> The title of the image, to be included in the image. </dd>
-<dt><code>-compressed</code></dt>
-<dt><code>-uncompressed</code></dt>
-<dt><code>-maybecompressed</code></dt>
-<dd> You may specify only one of these. <code>-compressed</code> says to generate the image in compressed format. <code>-uncompressed</code> says to generate the image in uncompressed format. <code>-maybecompressed</code> says to generate whichever format is smaller (the compression algorithm sometimes actually makes the data larger). </dd>
-<dt><code>-4depth</code></dt>
-<dd> This option makes <code>pamtopdbimg</code> create the image in 16-level grayscale (4 bits per pixel) format. If you don&#8217;t specify this, <code>pamtopdbimg</code> uses 4-level (2 bits per pixel) format. </dd>
-<p> This option has no effect when the input is black and white (maxval 1). In that case, <code>pamtopdbimg</code> generates the monochrome (1 bit per pixel) format regardless. </p>
-<dt><code>-notefile=</code><i>filename</i></dt>
-<dd> Attach the note in the specified file to the image. </dd>
-<p> If you don&#8217;t specify this, <code>pamtopdbimg</code> does not attach any note. </p>
+<p>pamtopdbimg – convert a Netpbm image to a Palm Pilot Image Viewer PDB Image</p>
+ <h2>SYNOPSIS</h2>
+<p>pamtopdbimg</p><p>[-notefile=filename] [-title=text] [-compressed] [-uncompressed] [-maybecompressed] [-4depth] [-fixedtime]</p><p>[netpbmfile]</p><h2>DESCRIPTION</h2>
+<p>This program is part of <b><a href="/docs/linux/man/1-netpbm/">Netpbm</a></b>(1).</p>
+<p><b>pamtopdbimg</b> reads a Netpbm image as input and produced a Palm Pilot Image Viewer image (and Image record in a PDB file) as output.</p>
+<p>If the Netpbm image is black and white, the Pilot image is monochrome. Otherwise, the Pilot image is either 4-level or 16-level grayscale, depending on the <b>-4depth</b> option.</p>
+
+ <h2>OPTIONS</h2>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>pamtopdbimg</b> recognizes the following command line options:</p>
+
+<dl> 
+<dt><b>-title=</b><i>text</i></dt> 
+<dd>The title of the image, to be included in the image.  </dd> 
+<dt><b>-compressed</b></dt> 
+ 
+<dt><b>-uncompressed</b></dt> 
+ 
+<dt><b>-maybecompressed</b></dt> 
+<dd>You may specify only one of these. <b>-compressed</b> says to generate the image in compressed format. <b>-uncompressed</b> says to generate the image in uncompressed format. <b>-maybecompressed</b> says to generate whichever format is smaller (the compression algorithm sometimes actually makes the data larger).  </dd> 
+<dt><b>-4depth</b></dt> 
+<dd>This option makes <b>pamtopdbimg</b> create the image in 16-level grayscale (4 bits per pixel) format. If you don't specify this, <b>pamtopdbimg</b> uses 4-level (2 bits per pixel) format. <p>This option has no effect when the input is black and white (maxval 1). In that case, <b>pamtopdbimg</b> generates the monochrome (1 bit per pixel) format regardless.</p>  </dd> 
+<dt><b>-notefile=</b><i>filename</i></dt> 
+<dd>Attach the note in the specified file to the image. <p>If you don't specify this, <b>pamtopdbimg</b> does not attach any note.</p>  </dd> 
+<dt><b>-fixedtime</b></dt> 
+<dd>Fake the mtime and ctime vaues in the PDB image with a value that is the same every time you run the program. This facilitates testing and verification because it means with the same input you always get the same output. <p>This option was new in Netpbm 10.98 (March 2022).</p>    </dd>
+</dl> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-pdbimgtopam/">pdbimgtopam</a></b>(1), <b><a href="/docs/linux/man/1-palmtopnm/">palmtopnm</a></b>(1), <b>pam</b>(1),</p>
+ <h2>HISTORY</h2>
+<p><b>pamtopdbimg</b> was new in Netpbm 10.52 (September 2010). It was modelled after Eric A. Howe's <b>imgvtopbm</b> package, which dates back to September 1997.</p> <h2>DOCUMENT SOURCE</h2>
+<p>This manual page was generated by the Netpbm tool 'makeman' from HTML source. The master documentation is at</p>
+<dl> 
+ 
+<dd><b>http://netpbm.sourceforge.net/doc/pamtopdbimg.html</b></dd>
 </dl>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-pdbimgtopam/">pdbimgtopam</a></code>(1) , <code><a href="/docs/linux/man/1-palmtopnm/">palmtopnm</a></code>(1) , <code>pam</code>(1) , </p>
-<h2>HISTORY</h2>
-<p> <code>pamtopdbimg</code> was new in Netpbm 10.52 (September 2010). It was modelled after Eric A. Howe&#8217;s <code>imgvtopbm</code> package, which dates back to September 1997. </p>

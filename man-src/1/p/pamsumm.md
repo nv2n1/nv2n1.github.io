@@ -8,55 +8,39 @@ url: "/docs/linux/man/1-pamsumm/"
 description: "pamsumm – Summarize the samples in a Netpbm image arithmetically"
 ---
 
-<p> pamsumm &#8211; Summarize the samples in a Netpbm image arithmetically</p>
-<h2>SYNOPSIS</h2>
-<p> <code>pamsumm</code> { <code>-sum</code> | <code>-mean</code> | <code>-min</code> | <code>-max</code> } [<code>-normalize</code>] [<code>-brief</code>] [<i>imagefile</i>] </p>
-<p> All options can be abbreviated to their shortest unique prefix. You may use two hyphens instead of one. You may separate an option name and its value with white space instead of an equals sign. </p>
-<h2>DESCRIPTION</h2>
-<p> This program is part of <code><a href="/docs/linux/man/1-netpbm/">Netpbm</a></code>(1) </p>
-<p> <code>pamsumm</code> reads a Netpbm image (PNM or PAM) and performs a summary function over all the samples in all the rows, columns, and planes and prints the result to Standard Output. </p>
-<p> <code>pamsumm</code> performs the operation on the actual sample values. In the case of a PGM or PPM or PAM equivalent (i.e. a visual image), this is not the same as the light intensities represented by those samples. See the format specifications of <code>PGM</code>(1) , <code>PPM</code>(1) , and <code>PAM</code>(1) , for the precise meanings of samples in these formats. If you want to do arithmetic on light intensities of such a visual image, you can use <code>pnmgamma</code> to convert it to one with samples proportional to light intensity, and then use <code>pamsumm</code> on the result. </p>
-<p> If you want to summarize by column (e.g. add up the columns separately), use <code>pamsummcol</code>. If you want to summarize by row, use a combination of <code>pamsummcol</code> and <code>pamflip</code>. If you want to summarize a particular plane, use <code>pamchannel</code> to extract it and then <code>pamsumm</code>. </p>
-<h2>OPTIONS</h2>
-<p> You must specify exactly one of <code>-sum</code>, <code>-mean</code>, <code>-min</code>, or <code>-max</code>. </p>
-<dl>
-<dt><code>-sum</code></dt>
-<dd>
-<p> This option makes the summary function addition. </p>
-</dd><dt><code>-mean</code></dt>
-<dd>
-<p> This option makes the summary function arithmetic mean. </p>
-</dd><dt><code>-min</code></dt>
-<dd>
-<p> This option makes the summary function arithmetic minimum. </p>
-</dd><dt><code>-max</code></dt>
-<dd>
-<p> This option makes the summary function arithmetic maximum. </p>
-</dd><dt><code>-normalize</code></dt>
-<dd>
-<p> This option causes each sample to be normalized to a fraction<br/>
-&nbsp;&nbsp;(in the range 0..1)&nbsp;so the result is independent of the image&#8217;s<br/>
-&nbsp;&nbsp;maxval.&nbsp;&nbsp;E.g. if you request the mean of an image which has maxval<br/>
-&nbsp;&nbsp;200 and all the samples have value 50,&nbsp;<code>pamsumm</code>&nbsp;will give you<br/>
-&nbsp;&nbsp;50 as an answer.&nbsp;&nbsp;But&nbsp;<code>pamsumm -normalize</code>&nbsp;will give you .25. </p>
-<p> If instead you want a result that is independent of maxval but still<br/>
-&nbsp;&nbsp;in integers, you can use&nbsp;<code>pamdepth</code>&nbsp;to convert the input to some<br/>
-&nbsp;&nbsp;standard maxval and not use&nbsp;<code>-normalize</code>.&nbsp;&nbsp;For example, if you want<br/>
-&nbsp;&nbsp;the mean brightness of a PPM image, on a scale of 0 to 99, do </p>
-<pre>
-<tt>
-    pamdepth 99 myimage.ppm | pamsumm -mean
-</tt>
-</pre>
-<p> This option was new in Netpbm 10.22 (April 2004)<br/>
-&nbsp;&nbsp;</p>
-</dd><dt><code>-brief</code></dt>
-<dd>
-<p> This option causes <code>pamsumm</code> to display the answer as a bare<br/>
-&nbsp;&nbsp;number, rather than in a complete sentence. </p>
-<p> This option was new in Netpbm 10.22 (April 2004) </p>
-</dd></dl>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-pamsumm/">pamsumm</a></code>(1) , <code>pam</code>(1) , </p>
-<h2>HISTORY</h2>
-<p> <code>pamsumm</code> was added to Netpbm in Release 10.21 (March 2004). </p>
+<p>pamsumm – Summarize the samples in a Netpbm image arithmetically</p>
+ <h2>SYNOPSIS</h2>
+<p>pamsumm { -sum | -mean | -min | -max } [-normalize] [-brief] [imagefile]</p><p>All options can be abbreviated to their shortest unique prefix. You may use two hyphens instead of one. You may separate an option name and its value with white space instead of an equals sign.</p><h2>DESCRIPTION</h2>
+<p>This program is part of <b><a href="/docs/linux/man/1-netpbm/">Netpbm</a></b>(1).</p>
+<p><b>pamsumm</b> reads a Netpbm image (PNM or PAM) and performs a summary function over all the samples in all the rows, columns, and planes and prints the result to Standard Output.</p>
+<p><b>pamsumm</b> performs the operation on the actual sample values. In the case of a PGM or PPM or PAM equivalent (i.e. a visual image), this is not the same as the light intensities represented by those samples. See the format specifications of <b>PGM</b>(1), <b>PPM</b>(1), and <b>PAM</b>(1), for the precise meanings of samples in these formats. If you want to do arithmetic on light intensities of such a visual image, you can use <b>pnmgamma</b> to convert it to one with samples proportional to light intensity, and then use <b>pamsumm</b> on the result.</p>
+<p>If you want to summarize by column (e.g. add up the columns separately), use <b>pamsummcol</b>. If you want to summarize by row, use a combination of <b>pamsummcol</b> and <b>pamflip</b>. If you want to summarize a particular plane, use <b>pamchannel</b> to extract it and then <b>pamsumm</b>.</p>
+
+ <h2>OPTIONS</h2>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>pamsumm</b> recognizes the following command line options:</p>
+<p>You must specify exactly one of <b>-sum</b>, <b>-mean</b>, <b>-min</b>, or <b>-max</b>.</p>
+
+<dl> 
+<dt><b>-sum</b></dt> 
+<dd> <p>This option makes the summary function addition.</p>  </dd> 
+<dt><b>-mean</b></dt> 
+<dd> <p>This option makes the summary function arithmetic mean.</p>  </dd> 
+<dt><b>-min</b></dt> 
+<dd> <p>This option makes the summary function arithmetic minimum.</p>  </dd> 
+<dt><b>-max</b></dt> 
+<dd> <p>This option makes the summary function arithmetic maximum.</p>  </dd> 
+<dt><b>-normalize</b></dt> 
+<dd> <p>This option causes each sample to be normalized to a fraction <br/> (in the range 0..1) so the result is independent of the image's <br/> maxval. E.g. if you request the mean of an image which has maxval <br/> 200 and all the samples have value 50, <b>pamsumm</b> will give you <br/> 50 as an answer. But <b>pamsumm -normalize</b> will give you .25.</p> <p>If instead you want a result that is independent of maxval but still <br/> in integers, you can use <b>pamdepth</b> to convert the input to some <br/> standard maxval and not use <b>-normalize</b>. For example, if you want <br/> the mean brightness of a PPM image, on a scale of 0 to 99, do</p>  <pre>    pamdepth 99 myimage.ppm | pamsumm -mean
+
+    </pre> <p>This option was new in Netpbm 10.22 (April 2004)</p>  </dd> 
+<dt><b>-brief</b></dt> 
+<dd> <p>This option causes <b>pamsumm</b> to display the answer as a bare <br/> number, rather than in a complete sentence.</p> <p>This option was new in Netpbm 10.22 (April 2004)</p>    </dd>
+</dl> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-pamsummcol/">pamsummcol</a></b>(1), <b>pam</b>(1),</p>
+ <h2>HISTORY</h2>
+<p><b>pamsumm</b> was added to Netpbm in Release 10.21 (March 2004).</p> <h2>DOCUMENT SOURCE</h2>
+<p>This manual page was generated by the Netpbm tool 'makeman' from HTML source. The master documentation is at</p>
+<dl> 
+ 
+<dd><b>http://netpbm.sourceforge.net/doc/pamsumm.html</b></dd>
+</dl>

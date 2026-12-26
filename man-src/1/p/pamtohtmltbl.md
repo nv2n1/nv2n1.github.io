@@ -8,28 +8,31 @@ url: "/docs/linux/man/1-pamtohtmltbl/"
 description: "pamtohtmltbl – convert pnm/pam visual image to an HTML table"
 ---
 
-<p> pamtohtmltbl &#8211; convert pnm/pam visual image to an HTML table</p>
-<h2>SYNOPSIS</h2>
-<p> <code>pamtohtmltbl</code> [<code>-transparent=</code><i>color</i>] [<code>-verbose</code>] [<i>file</i>] </p>
-<p> Minimum unique abbreviation of option is acceptable. You may use double hyphens instead of single hyphen to denote options. You may use white space in place of the equals sign to separate an option name from its value. </p>
-<h2>DESCRIPTION</h2>
-<p> This program is part of <code><a href="/docs/linux/man/1-netpbm/">Netpbm</a></code>(1) </p>
-<p> <code>pamtohtmltbl</code> converts a visual image to an HTML table with one cell per pixel. The cell is empty, but its background color is that of the pixel. </p>
-<p> <i>file</i> is a PBM, PGM, PPM, or PAM file. If PAM, it must be a standard visual image of tuple type RGB, GRAYSCALE, or BLACKANDWHITE, or something equivalent with extra higher numbered channels, but <code>pamtohtmltbl</code> doesn&#8217;t check the tuple type; it just assumes. </p>
-<p> Note that the more normal way to include a visual image in an HTML document is with a &lt;IMG&gt; tag. </p>
-<p> Not all web browsers render tables as <code>pamtohtmltbl</code> expects, and therefore show a grossly distorted image. Internet Explorer 7 on Windows and Opera 9.02 on Windows have been seen to work; Firefox 2.0.0.16 on the same Windows system has been seen not to. </p>
-<h2>OPTIONS</h2>
-<dl>
-<dt><code>-transparent=</code><i>color</i></dt>
-<dd> This option indicates that pixels of the specified color are to be transparent in the HTML table. The table cell for a pixel of this color will have no background color specified. </dd>
-<p> Specify the color (<i>color</i>) as described for the argument of the <code>ppm_parsecolor()</code> library routine . </p>
-<dt><code>-verbose</code></dt>
-<dd> This option causes <code>pamtohtmltbl</code> to display messages about the conversion process.<br/>
-&nbsp;&nbsp;</dd></dl>
-<h2>SEE ALSO</h2>
-<p> <code>pnm</code>(1) </p>
-<p> <code>pam</code>(1) </p>
-<h2>HISTORY</h2>
-<p> <code>pamtohtmltbl</code> was new in Netpbm 10.15 (April 2003). </p>
-<h2>AUTHORS</h2>
-<p> Alexander B. Ivanov (SSH) wrote a program he called <code>pnm2html</code>. Bryan Henderson adapted it to use the Netpbm libraries and handle PAM images and follow Netpbm conventions, and named it <code>pamtohtmltbl</code>. </p>
+<p>pamtohtmltbl – convert pnm/pam visual image to an HTML table</p>
+ <h2>SYNOPSIS</h2>
+<p>pamtohtmltbl [-transparent=color] [-verbose] [file]</p><p>Minimum unique abbreviation of option is acceptable. You may use double hyphens instead of single hyphen to denote options. You may use white space in place of the equals sign to separate an option name from its value.</p><h2>DESCRIPTION</h2>
+<p>This program is part of <b><a href="/docs/linux/man/1-netpbm/">Netpbm</a></b>(1).</p>
+<p><b>pamtohtmltbl</b> converts a visual image to an HTML table with one cell per pixel. The cell is empty, but its background color is that of the pixel.</p>
+<p><i>file</i> is a PBM, PGM, PPM, or PAM file. If PAM, it must be a standard visual image of tuple type RGB, GRAYSCALE, or BLACKANDWHITE, or something equivalent with extra higher numbered channels, but <b>pamtohtmltbl</b> doesn't check the tuple type; it just assumes.</p>
+<p>Note that the more normal way to include a visual image in an HTML document is with a &lt;IMG&gt; tag.</p>
+<p>Not all web browsers render tables as <b>pamtohtmltbl</b> expects, and therefore show a grossly distorted image. Internet Explorer 7 on Windows and Opera 9.02 on Windows have been seen to work; Firefox 2.0.0.16 on the same Windows system has been seen not to.</p>
+ <h2>OPTIONS</h2>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>pamtohtmltbl</b> recognizes the following command line options:</p>
+
+<dl> 
+<dt><b>-transparent=</b><i>color</i></dt> 
+<dd>This option indicates that pixels of the specified color are to be transparent in the HTML table. The table cell for a pixel of this color will have no background color specified. <p>Specify the color (<i>color</i>) as described for the <a href="libnetpbm_image.html#colorname">argument of the <b>pnm_parsecolor()</b> library routine</a> .</p>   </dd> 
+<dt><b>-verbose</b></dt> 
+<dd>This option causes <b>pamtohtmltbl</b> to display messages about the conversion process.  </dd>
+</dl> <h2>SEE ALSO</h2>
+<p><b>pnm</b>(1) <b>pam</b>(1)</p>
+ <h2>HISTORY</h2>
+<p><b>pamtohtmltbl</b> was new in Netpbm 10.15 (April 2003).</p>
+
+ <h2>AUTHORS</h2>
+<p>Alexander B. Ivanov (SSH) wrote a program he called <b>pnm2html</b>. Bryan Henderson adapted it to use the Netpbm libraries and handle PAM images and follow Netpbm conventions, and named it <b>pamtohtmltbl</b>.</p> <h2>DOCUMENT SOURCE</h2>
+<p>This manual page was generated by the Netpbm tool 'makeman' from HTML source. The master documentation is at</p>
+<dl> 
+ 
+<dd><b>http://netpbm.sourceforge.net/doc/pamtohtmltbl.html</b></dd>
+</dl>

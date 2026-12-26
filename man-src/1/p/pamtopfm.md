@@ -8,39 +8,31 @@ url: "/docs/linux/man/1-pamtopfm/"
 description: "pamtopfm – Convert Netpbm image to PFM (Portable Float Map)"
 ---
 
-<p> pamtopfm &#8211; Convert Netpbm image to PFM (Portable Float Map) </p>
-<h2>SYNOPSIS</h2>
-<p> <code>pamtopfm</code> [<code>-endian=</code>{<code>big</code>|<code>little</code>}] [<code>-scale=</code><i>float</i>] [<i>imagefile</i>] </p>
-<p> All options can be abbreviated to their shortest unique prefix. You may use two hyphens instead of one. You may separate an option name and its value with white space instead of an equals sign. </p>
-<h2>DESCRIPTION</h2>
-<p> This program is part of <code><a href="/docs/linux/man/1-netpbm/">Netpbm</a></code>(1) </p>
-<p> <code>pamtopfm</code> reads a Netpbm image (PNM or PAM) and converts it to a PFM (Portable Float Map) image. </p>
-<p> The PFM (Portable Float Map) image format is a lot like PPM, but uses floating point numbers with no maxval to achieve a High Dynamic Range (HDR) format. That means it doesn&#8217;t have a concept of absolute color and it can represent generic light intensity information rather than just visual information like PPM does. For example, two pixels that are so close in intensity that the human eye cannot tell them apart are not visually distinct, so a visual image format such as PPM would have no reason to use different sample values for them. But an HDR format would. </p>
-<p> There are details of the PFM format in the <code>PFM</code> Format Description (1) </p>
-<p> USC&#8217;s HDRShop program and a program called Lefty use it. </p>
-<p> <code>pamtopfm</code> creates a color PFM image if its input is RGB (PPM) and a non-color PFM otherwise. </p>
-<p> Use <code><a href="/docs/linux/man/1-pfmtopam/">pfmtopam</a></code>(1)<br/>
-&nbsp;to convert a PFM image to Netpbm format. </p>
-<h2>OPTIONS</h2>
-<dl>
-<dt><code>-scale=</code><i>float</i></dt>
-<dd>
-<p> This specifies the scale factor of the PFM image.<br/>
-&nbsp;&nbsp;Scale factor is a component of the PFM format.<br/>
-&nbsp;&nbsp;Default is 1.0. </p>
-</dd><dt><code>-endian=</code>{<code>big</code>|<code>little</code>}</dt>
-<dd>
-<p> This specifies the endianness of the PFM image. The samples<br/>
-&nbsp;&nbsp;in the raster of a PFM image are 4 byte IEEE floating point<br/>
-&nbsp;&nbsp;numbers.&nbsp;&nbsp;A parameter of the IEEE format, and therefore the PFM<br/>
-&nbsp;&nbsp;format, is endianness, i.e. whether the specified bytes are<br/>
-&nbsp;&nbsp;ordered from low addresses to high addresses or vice versa. </p>
-<p> <code>big</code> means big endian &#8212; the natural ordering;<br/>
-&nbsp;&nbsp;<code>little</code>&nbsp;means little-endian, the Intel-friendly ordering. </p>
-<p> Default is whichever endianness the machine on which <code>pamtopfm</code><br/>
-&nbsp;&nbsp;runs uses internally, which results in the faster execution. </p>
-</dd></dl>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-netpbm/">Netpbm</a></code>(1) , <code><a href="/docs/linux/man/1-pfmtopam/">pfmtopam</a></code>(1) , <code>pam</code>(1) </p>
-<h2>HISTORY</h2>
-<p> <code>pamtopfm</code> was added to Netpbm in Release 10.22 (April 2004). </p>
+<p>pamtopfm – Convert Netpbm image to PFM (Portable Float Map)</p>
+ <h2>SYNOPSIS</h2>
+<p>pamtopfm [-endian={big|little}] [-scale=float] [imagefile]</p><p>All options can be abbreviated to their shortest unique prefix. You may use two hyphens instead of one. You may separate an option name and its value with white space instead of an equals sign.</p><h2>DESCRIPTION</h2>
+<p>This program is part of <b><a href="/docs/linux/man/1-netpbm/">Netpbm</a></b>(1).</p>
+<p><b>pamtopfm</b> reads a Netpbm image (PNM or PAM) and converts it to a PFM (Portable Float Map) image.</p>
+<p>The PFM (Portable Float Map) image format is a lot like PPM, but uses floating point numbers with no maxval to achieve a High Dynamic Range (HDR) format. That means it doesn't have a concept of absolute color and it can represent generic light intensity information rather than just visual information like PPM does. For example, two pixels that are so close in intensity that the human eye cannot tell them apart are not visually distinct, so a visual image format such as PPM would have no reason to use different sample values for them. But an HDR format would.</p>
+<p>There are details of the PFM format in the <b>PFM</b> Format Description&quot; (1).</p>
+<p><a href="https://vgl.ict.usc.edu/HDRShop/">USC's HDRShop program</a> and a program called Lefty use it.</p>
+<p><b>pamtopfm</b> creates a color PFM image if its input is RGB (PPM) and a non-color PFM otherwise.</p>
+<p>Use <b><b>pfmtopam</b></b>(1) to convert a PFM image to Netpbm format.</p>
+
+ <h2>OPTIONS</h2>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>pamtopfm</b> recognizes the following command line options:</p>
+
+<dl> 
+<dt><b>-scale=</b><i>float</i></dt> 
+<dd> <p>This specifies the scale factor of the PFM image. <br/> Scale factor is a component of the PFM format. <br/> Default is 1.0.</p>  </dd> 
+<dt><b>-endian=</b>{<b>big</b>|<b>little</b>}</dt> 
+<dd> <p>This specifies the endianness of the PFM image. The samples <br/> in the raster of a PFM image are 4 byte IEEE floating point <br/> numbers. A parameter of the IEEE format, and therefore the PFM <br/> format, is endianness, i.e. whether the specified bytes are <br/> ordered from low addresses to high addresses or vice versa.</p> <p><b>big</b> means big endian -- the natural ordering; <br/> <b>little</b> means little-endian, the Intel-friendly ordering.</p> <p>Default is whichever endianness the machine on which <b>pamtopfm</b> <br/> runs uses internally, which results in the faster execution.</p>    </dd>
+</dl> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-netpbm/">Netpbm</a></b>(1), <b><a href="/docs/linux/man/1-pfmtopam/">pfmtopam</a></b>(1), <b>pam</b>(1)</p>
+ <h2>HISTORY</h2>
+<p><b>pamtopfm</b> was added to Netpbm in Release 10.22 (April 2004).</p> <h2>DOCUMENT SOURCE</h2>
+<p>This manual page was generated by the Netpbm tool 'makeman' from HTML source. The master documentation is at</p>
+<dl> 
+ 
+<dd><b>http://netpbm.sourceforge.net/doc/pamtopfm.html</b></dd>
+</dl>
