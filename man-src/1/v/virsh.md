@@ -8,1489 +8,2303 @@ url: "/docs/linux/man/1-virsh/"
 description: "virsh – management user interface"
 ---
 
-<p> virsh &#8211; management user interface </p>
-<h2>SYNOPSIS</h2>
-<p> <code>virsh</code> [<i></i><i>OPTION</i><i></i>]&#8230; [<i></i><i>COMMAND_STRING</i><i></i>] </p>
-<p> <code>virsh</code> [<i></i><i>OPTION</i><i></i>]&#8230; <i></i><i>COMMAND</i><i></i> [<i></i><i>ARG</i><i></i>]&#8230;</p>
-<h2>DESCRIPTION</h2>
-<p> The <code>virsh</code> program is the main interface for managing virsh guest domains. The program can be used to create, pause, and shutdown domains. It can also be used to list current domains. Libvirt is a C toolkit to interact with the virtualization capabilities of recent versions of Linux (and other OSes). It is free software available under the GNU Lesser General Public License. Virtualization of the Linux Operating System means the ability to run multiple instances of Operating Systems concurrently on a single hardware system where the basic resources are driven by a Linux instance. The library aims at providing a long term stable C API.  It currently supports Xen, QEMU, KVM, LXC, OpenVZ, VirtualBox and VMware ESX. </p>
-<p> The basic structure of most virsh usage is: </p>
-<pre><code>
-virsh[OPTION]...&lt;command&gt;&lt;domain&gt;[ARG]...
-</code></pre>
-<p> Where <i>command</i> is one of the commands listed below; <i>domain</i> is the numeric domain id, or the domain name, or the domain UUID; and <i></i><i>ARGS</i><i></i> are command specific options. There are a few exceptions to this rule in the cases where the command in question acts on all domains, the entire machine, or directly on the xen hypervisor. Those exceptions will be clear for each of those commands. Note: it is permissible to give numeric names to domains, however, doing so will result in a domain that can only be identified by domain id. In other words, if a numeric value is supplied it will be interpreted as a domain id, not as a name. </p>
-<p> The <code>virsh</code> program can be used either to run one <i></i><i>COMMAND</i><i></i> by giving the command and its arguments on the shell command line, or a <i></i><i>COMMAND_STRING</i><i></i> which is a single shell argument consisting of multiple <i></i><i>COMMAND</i><i></i> actions and their arguments joined with whitespace, and separated by semicolons between commands. Within <i></i><i>COMMAND_STRING</i><i></i>, virsh understands the same single, double, and backslash escapes as the shell, although you must add another layer of shell escaping in creating the single shell argument. If no command is given in the command line, <code>virsh</code> will then start a minimal interpreter waiting for your commands, and the <code>quit</code> command will then exit the program. </p>
-<p> The <code>virsh</code> program understands the following <i></i><i>OPTIONS</i><i></i>.</p>
-<dl>
-<dt><code>-c</code>, <code>--connect</code> <i></i><i>URI</i><i></i></dt>
-<dd> Connect to the specified <i></i><i>URI</i><i></i>, as if by the <code>connect</code> command, instead of the default connection.</dd>
-<dt><code>-d</code>, <code>--debug</code> <i></i><i>LEVEL</i><i></i></dt>
-<dd> Enable debug messages at integer <i></i><i>LEVEL</i><i></i> and above. <i></i><i>LEVEL</i><i></i> can range from 0 to 4 (default). See the documentation of <code>VIRSH_DEBUG</code> environment variable below for the description of each <i></i><i>LEVEL</i><i></i>.</dd>
-<dt><code>-e</code>, <code>--escape</code> <i>string</i></dt>
-<dd> Set alternative escape sequence for <i>console</i> command. By default, telnet&#8217;s <code>^]</code> is used. Allowed characters when using hat notation are: alphabetic character, @, [, ], \, ^, _.</dd>
-<dt><code>-h</code>, <code>--help</code></dt>
-<dd> Ignore all other arguments, and behave as if the <code>help</code> command were given instead.</dd>
-<dt><code>-k</code>, <code>--keepalive-interval</code> <i></i><i>INTERVAL</i><i></i></dt>
-<dd> Set an <i></i><i>INTERVAL</i><i></i> (in seconds) for sending keepalive messages to check whether connection to the server is still alive. Setting the interval to 0 disables client keepalive mechanism.</dd>
-<dt><code>-K</code>, <code>--keepalive-count</code> <i></i><i>COUNT</i><i></i></dt>
-<dd> Set a number of times keepalive message can be sent without getting an answer from the server without marking the connection dead. There is no effect to this setting in case the <i></i><i>INTERVAL</i><i></i> is set to 0.</dd>
-<dt><code>-l</code>, <code>--log</code> <i></i><i>FILE</i><i></i></dt>
-<dd> Output logging details to <i></i><i>FILE</i><i></i>.</dd>
-<dt><code>-q</code>, <code>--quiet</code></dt>
-<dd> Avoid extra informational messages.</dd>
-<dt><code>-r</code>, <code>--readonly</code></dt>
-<dd> Make the initial connection read-only, as if by the <i>--readonly</i> option of the <code>connect</code> command.</dd>
-<dt><code>-t</code>, <code>--timing</code></dt>
-<dd> Output elapsed time information for each command.</dd>
-<dt><code>-v</code>, <code>--version[=short]</code></dt>
-<dd> Ignore all other arguments, and prints the version of the libvirt library virsh is coming from</dd>
-<dt><code>-V</code>, <code>--version=long</code></dt>
-<dd> Ignore all other arguments, and prints the version of the libvirt library virsh is coming from and which options and driver are compiled in.</dd></dl>
-<h2>NOTES</h2>
-<p> Most <code>virsh</code> operations rely upon the libvirt library being able to connect to an already running libvirtd service. This can usually be done using the command <code>service libvirtd start</code>. </p>
-<p> Most <code>virsh</code> commands require root privileges to run due to the communications channels used to talk to the hypervisor. Running as non root will return an error. </p>
-<p> Most <code>virsh</code> commands act synchronously, except maybe shutdown, setvcpus and setmem. In those cases the fact that the <code>virsh</code> program returned, may not mean the action is complete and you must poll periodically to detect that the guest completed the operation. </p>
-<p> <code>virsh</code> strives for backward compatibility. Although the <code>help</code> command only lists the preferred usage of a command, if an older version of <code>virsh</code> supported an alternate spelling of a command or option (such as <i>--tunnelled</i> instead of <i>--tunneled</i>), then scripts using that older spelling will continue to work. </p>
-<p> Several <code>virsh</code> commands take an optionally scaled integer; if no scale is provided, then the default is listed in the command (for historical reasons, some commands default to bytes, while other commands default to kibibytes). The following case-insensitive suffixes can be used to select a specific scale:<br/>
-&nbsp;&nbsp;b, byte&nbsp;&nbsp;byte&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1<br/>
-&nbsp;&nbsp;KB&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;kilobyte&nbsp;&nbsp;1,000<br/>
-&nbsp;&nbsp;k, KiB&nbsp;&nbsp;&nbsp;kibibyte&nbsp;&nbsp;1,024<br/>
-&nbsp;&nbsp;MB&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;megabyte&nbsp;&nbsp;1,000,000<br/>
-&nbsp;&nbsp;M, MiB&nbsp;&nbsp;&nbsp;mebibyte&nbsp;&nbsp;1,048,576<br/>
-&nbsp;&nbsp;GB&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;gigabyte&nbsp;&nbsp;1,000,000,000<br/>
-&nbsp;&nbsp;G, GiB&nbsp;&nbsp;&nbsp;gibibyte&nbsp;&nbsp;1,073,741,824<br/>
-&nbsp;&nbsp;TB&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;terabyte&nbsp;&nbsp;1,000,000,000,000<br/>
-&nbsp;&nbsp;T, TiB&nbsp;&nbsp;&nbsp;tebibyte&nbsp;&nbsp;1,099,511,627,776<br/>
-&nbsp;&nbsp;PB&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;petabyte&nbsp;&nbsp;1,000,000,000,000,000<br/>
-&nbsp;&nbsp;P, PiB&nbsp;&nbsp;&nbsp;pebibyte&nbsp;&nbsp;1,125,899,906,842,624<br/>
-&nbsp;&nbsp;EB&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;exabyte&nbsp;&nbsp;&nbsp;1,000,000,000,000,000,000<br/>
-&nbsp;&nbsp;E, EiB&nbsp;&nbsp;&nbsp;exbibyte&nbsp;&nbsp;1,152,921,504,606,846,976</p>
+<p>virsh - management user interface</p> <h2>SYNOPSIS</h2>
+<p>virsh [OPTION]... [COMMAND_STRING]</p><p>virsh [OPTION]... COMMAND [ARG]...</p><h2>DESCRIPTION</h2>
+<p>The <b>virsh</b> program is the main interface for managing virsh guest domains. The program can be used to create, pause, and shutdown domains. It can also be used to list current domains. Libvirt is a C toolkit to interact with the virtualization capabilities of recent versions of Linux (and other OSes). It is free software available under the GNU Lesser General Public License. Virtualization of the Linux Operating System means the ability to run multiple instances of Operating Systems concurrently on a single hardware system where the basic resources are driven by a Linux instance. The library aims at providing a long term stable C API. It currently supports Xen, QEMU, KVM, LXC, OpenVZ, VirtualBox and VMware ESX.</p>
+<p>The basic structure of most virsh usage is:</p> 
+<pre>virsh [OPTION]... &lt;command&gt; &lt;domain&gt; [ARG]...
+</pre>
+<p>Where <i>command</i> is one of the commands listed below; <i>domain</i> is the numeric domain id, or the domain name, or the domain UUID; and <i>ARGS</i> are command specific options. There are a few exceptions to this rule in the cases where the command in question acts on all domains, the entire machine, or directly on the xen hypervisor. Those exceptions will be clear for each of those commands. Note: it is permissible to give numeric names to domains, however, doing so will result in a domain that can only be identified by domain id. In other words, if a numeric value is supplied it will be interpreted as a domain id, not as a name. Any <i>command</i> starting with <b>#</b> is treated as a comment and silently ignored, all other unrecognized <i>commands</i> are diagnosed.</p>
+<p>The <b>virsh</b> program can be used either to run one <i>COMMAND</i> by giving the command and its arguments on the shell command line, or a <i>COMMAND_STRING</i> which is a single shell argument consisting of multiple <i>COMMAND</i> actions and their arguments joined with whitespace and separated by semicolons or newlines between commands, where unquoted backslash-newline pairs are elided. Within <i>COMMAND_STRING</i>, virsh understands the same single, double, and backslash escapes as the shell, although you must add another layer of shell escaping in creating the single shell argument, and any word starting with unquoted <i>#</i> begins a comment that ends at newline. If no command is given in the command line, <b>virsh</b> will then start a minimal interpreter waiting for your commands, and the <b>quit</b> command will then exit the program.</p>
+<p>The <b>virsh</b> program understands the following <i>OPTIONS</i>.</p>
+<p><b>-c</b>, <b>--connect</b> <i>URI</i></p>
+<p>Connect to the specified <i>URI</i>, as if by the <b>connect</b> command, instead of the default connection.</p>
+<p><b>-d</b>, <b>--debug</b> <i>LEVEL</i></p>
+<p>Enable debug messages at integer <i>LEVEL</i> and above. <i>LEVEL</i> can range from 0 to 4 (default). See the documentation of <b>VIRSH_DEBUG</b> environment variable below for the description of each <i>LEVEL</i>.</p> <dl> 
+<dt>•</dt> 
+<dd><b>-e</b>, <b>--escape</b> <i>string</i></dd>
+</dl><p>Set alternative escape sequence for <i>console</i> command. By default, telnet's <b>^]</b> is used. Allowed characters when using hat notation are: alphabetic character, @, [, ], , ^, _.</p> <dl> 
+<dt>•</dt> 
+<dd><b>-h</b>, <b>--help</b></dd>
+</dl><p>Ignore all other arguments, and behave as if the <b>help</b> command were given instead.</p> <dl> 
+<dt>•</dt> 
+<dd><b>-k</b>, <b>--keepalive-interval</b> <i>INTERVAL</i></dd>
+</dl><p>Set an <i>INTERVAL</i> (in seconds) for sending keepalive messages to check whether connection to the server is still alive. Setting the interval to 0 disables client keepalive mechanism.</p> <dl> 
+<dt>•</dt> 
+<dd><b>-K</b>, <b>--keepalive-count</b> <i>COUNT</i></dd>
+</dl><p>Set a number of times keepalive message can be sent without getting an answer from the server without marking the connection dead. There is no effect to this setting in case the <i>INTERVAL</i> is set to 0.</p> <dl> 
+<dt>•</dt> 
+<dd><b>-l</b>, <b>--log</b> <i>FILE</i></dd>
+</dl><p>Output logging details to <i>FILE</i>.</p> <dl> 
+<dt>•</dt> 
+<dd><b>-q</b>, <b>--quiet</b></dd>
+</dl><p>Avoid extra informational messages.</p> <dl> 
+<dt>•</dt> 
+<dd><b>-r</b>, <b>--readonly</b></dd>
+</dl><p>Make the initial connection read-only, as if by the <i>--readonly</i> option of the <b>connect</b> command.</p> <dl> 
+<dt>•</dt> 
+<dd><b>-t</b>, <b>--timing</b></dd>
+</dl><p>Output elapsed time information for each command.</p> <dl> 
+<dt>•</dt> 
+<dd><b>--no-pkttyagent</b></dd>
+</dl><p>Do not register <b>pkttyagent</b> as authentication agent with the polkit system daemon, even if <b>virsh</b> has been started from a terminal.</p> <dl> 
+<dt>•</dt> 
+<dd><b>-v</b>, <b>--version[=short]</b></dd>
+</dl><p>Ignore all other arguments, and prints the version of the libvirt library virsh is coming from</p> <dl> 
+<dt>•</dt> 
+<dd><b>-V</b>, <b>--version=long</b></dd>
+</dl><p>Ignore all other arguments, and prints the version of the libvirt library virsh is coming from and which options and driver are compiled in.</p> <h2>NOTES</h2>
+<p>Most <b>virsh</b> operations rely upon the libvirt library being able to connect to an already running libvirtd service. This can usually be done using the command <b>service libvirtd start</b>.</p>
+<p>Most <b>virsh</b> commands require root privileges to run due to the communications channels used to talk to the hypervisor. Running as non root will return an error.</p>
+<p>Most <b>virsh</b> commands act synchronously, except maybe shutdown, setvcpus and setmem. In those cases the fact that the <b>virsh</b> program returned, may not mean the action is complete and you must poll periodically to detect that the guest completed the operation.</p>
+<p><b>virsh</b> strives for backward compatibility. Although the <b>help</b> command only lists the preferred usage of a command, if an older version of <b>virsh</b> supported an alternate spelling of a command or option (such as <i>--tunnelled</i> instead of <i>--tunneled</i>), then scripts using that older spelling will continue to work.</p>
+<p>Several <b>virsh</b> commands take an optionally scaled integer; if no scale is provided, then the default is listed in the command (for historical reasons, some commands default to bytes, while other commands default to kibibytes). The following case-insensitive suffixes can be used to select a specific scale:</p> 
+<pre>b, byte  byte      1
+KB       kilobyte  1,000
+k, KiB   kibibyte  1,024
+MB       megabyte  1,000,000
+M, MiB   mebibyte  1,048,576
+GB       gigabyte  1,000,000,000
+G, GiB   gibibyte  1,073,741,824
+TB       terabyte  1,000,000,000,000
+T, TiB   tebibyte  1,099,511,627,776
+PB       petabyte  1,000,000,000,000,000
+P, PiB   pebibyte  1,125,899,906,842,624
+EB       exabyte   1,000,000,000,000,000,000
+E, EiB   exbibyte  1,152,921,504,606,846,976
+</pre>
 <h2>GENERIC COMMANDS</h2>
-<p> The following commands are generic i.e. not specific to a domain.</p>
-<dl>
-<dt><code>help</code> [<i>command-or-group</i>]</dt>
-<dd> This lists each of the virsh commands. When used without options, all commands are listed, one per line, grouped into related categories, displaying the keyword for each group. </dd>
-<p> To display only commands for a specific group, give the keyword for that group as an option. For example: </p>
-<pre>
- virsh # help host
-  Host and Hypervisor (help keyword 'host'):
-     capabilities                   capabilities
-     cpu-models                     show the CPU models for an architecture
-     connect                        (re)connect to hypervisor
-     freecell                       NUMA free memory
-     hostname                       print the hypervisor hostname
-     qemu-attach                    Attach to existing QEMU process
-     qemu-monitor-command           QEMU Monitor Command
-     qemu-agent-command             QEMU Guest Agent Command
-     sysinfo                        print the hypervisor sysinfo
-     uri                            print the hypervisor canonical URI
+<p>The following commands are generic i.e. not specific to a domain.</p> <h3>help</h3>
+<p><b>Syntax:</b></p> 
+<pre>help [command-or-group]
 </pre>
-<p> To display detailed information for a specific command, give its name as the option instead. For example: </p>
-<p>virsh #help list<br/>
-        NAME<br/>
-            list &#8211;<br/>
-    list domains<br/>
-        SYNOPSIS<br/>
-            list[--inactive][--all] DESCRIPTION<br/>
-                Returns list of domains.OPTIONS&#8211; inactive list inactive domains&#8211; all list inactive &amp;active domains</p>
-<dt><code>quit</code>, <code>exit</code></dt>
-<dd> quit this interactive terminal</dd>
-<dt><code>version</code> [<i>--daemon</i>]</dt>
-<dd> Will print out the major version info about what this built from. If <i>--daemon</i> is specified then the version of the libvirt daemon is included in the output.</dd>
-<dl>
-<dl>
-<dd> <code>Example</code> </dd>
-<pre>
- $ virsh version
- Compiled against library: libvirt 1.2.3
- Using library: libvirt 1.2.3
- Using API: QEMU 1.2.3
- Running hypervisor: QEMU 2.0.50
- $ virsh version --daemon
- Compiled against library: libvirt 1.2.3
- Using library: libvirt 1.2.3
- Using API: QEMU 1.2.3
- Running hypervisor: QEMU 2.0.50
- Running against daemon: 1.2.6
+<p>This lists each of the virsh commands. When used without options, all commands are listed, one per line, grouped into related categories, displaying the keyword for each group.</p>
+<p>To display only commands for a specific group, give the keyword for that group as an option. For example:</p>
+<p><b>Example 1:</b></p> 
+<pre>virsh # help host
+Host and Hypervisor (help keyword 'host'):
+    capabilities                   capabilities
+    cpu-models                     show the CPU models for an architecture
+    connect                        (re)connect to hypervisor
+    freecell                       NUMA free memory
+    hostname                       print the hypervisor hostname
+    qemu-attach                    Attach to existing QEMU process
+    qemu-monitor-command           QEMU Monitor Command
+    qemu-agent-command             QEMU Guest Agent Command
+    sysinfo                        print the hypervisor sysinfo
+    uri                            print the hypervisor canonical URI
 </pre>
+<p>To display detailed information for a specific command, give its name as the option instead. For example:</p>
+<p><b>Example 2:</b></p> 
+<pre>virsh # help list
+  NAME
+    list - list domains
+  SYNOPSIS
+    list [--inactive] [--all]
+  DESCRIPTION
+    Returns list of domains.
+  OPTIONS
+    --inactive       list inactive domains
+    --all            list inactive &amp; active domains
+</pre>
+<h3>quit, exit</h3>
+<p><b>Syntax:</b></p> 
+<pre>quit
+exit
+</pre>
+<p>quit this interactive terminal</p> <h3>version</h3>
+<p><b>Syntax:</b></p> 
+<pre>version [--daemon]
+</pre>
+<p>Will print out the major version info about what this built from. If <i>--daemon</i> is specified then the version of the libvirt daemon is included in the output.</p>
+<p><b>Example:</b></p> 
+<pre>$ virsh version
+Compiled against library: libvirt 1.2.3
+Using library: libvirt 1.2.3
+Using API: QEMU 1.2.3
+Running hypervisor: QEMU 2.0.50
+$ virsh version --daemon
+Compiled against library: libvirt 1.2.3
+Using library: libvirt 1.2.3
+Using API: QEMU 1.2.3
+Running hypervisor: QEMU 2.0.50
+Running against daemon: 1.2.6
+</pre>
+<h3>cd</h3>
+<p><b>Syntax:</b></p> 
+<pre>cd [directory]
+</pre>
+<p>Will change current directory to <i>directory</i>. The default directory for the <b>cd</b> command is the home directory or, if there is no <i>HOME</i> variable in the environment, the root directory.</p> <h3>pwd</h3>
+<p><b>Syntax:</b></p> 
+<pre>pwd
+</pre>
+<p>Will print the current directory.</p> <h3>connect</h3>
+<p><b>Syntax:</b></p> 
+<pre>connect [URI] [--readonly]
+</pre>
+<p>(Re)-Connect to the hypervisor. When the shell is first started, this is automatically run with the <i>URI</i> parameter requested by the <b>-c</b> option on the command line. The <i>URI</i> parameter specifies how to connect to the hypervisor. The URI docs &lt;https://libvirt.org/uri.html&gt; list the values supported, but the most common are:</p> <ul> <li>xen:///system <p>this is used to connect to the local Xen hypervisor</p> </li> <li>qemu:///system <p>connect locally as root to the daemon supervising QEMU and KVM domains</p> </li> <li>qemu:///session <p>connect locally as a normal user to his own set of QEMU and KVM domains</p> </li> <li>lxc:///system <p>connect to a local linux container</p> </li>
+</ul><p>To find the currently used URI, check the <i>uri</i> command documented below.</p>
+<p>For remote access see the URI docs &lt;https://libvirt.org/uri.html&gt; on how to make URIs. The <i>--readonly</i> option allows for read-only connection</p> <h3>uri</h3>
+<p><b>Syntax:</b></p> 
+<pre>uri
+</pre>
+<p>Prints the hypervisor canonical URI, can be useful in shell mode.</p> <h3>hostname</h3>
+<p><b>Syntax:</b></p> 
+<pre>hostname
+</pre>
+<p>Print the hypervisor hostname.</p> <h3>sysinfo</h3>
+<p><b>Syntax:</b></p> 
+<pre>sysinfo
+</pre>
+<p>Print the XML representation of the hypervisor sysinfo, if available.</p> <h3>nodeinfo</h3>
+<p><b>Syntax:</b></p> 
+<pre>nodeinfo
+</pre>
+<p>Returns basic information about the node, like number and type of CPU, and size of the physical memory.</p>
+<p>Use of this command is strongly discouraged as the information provided is not guaranteed to be accurate on all hardware platforms.</p>
+<p>The <i>CPU frequency</i> value merely reflects the speed that the first CPU in the machine is currently running at. This speed may vary across CPUs and changes continually as the host OS throttles.</p>
+<p>The data structure used to fetch the data is not extensible thus only supports global nodes/sockets/cores/threads (sockets/cores/threads is per NUMA node) topology information. If the host CPU has any further groupings (e.g. dies, clusters, etc) or the NUMA topology is non-symmetrical the data structure can't faithfully represent the system. In such cases a fake topology (nodes = 1, sockets = 1, cores = number of host cpus, threads = 1) which only correctly represents the total host CPU count is reported.</p>
+<p>Recommended replacement is to use the <i>capabilities</i> command which reports the data (except frequency) under <b>/capabilities/host/topology</b> XPath.</p> <h3>nodecpumap</h3>
+<p><b>Syntax:</b></p> 
+<pre>nodecpumap [--pretty]
+</pre>
+<p>Displays the node's total number of CPUs, the number of online CPUs and the list of online CPUs.</p>
+<p>With <i>--pretty</i> the online CPUs are printed as a range instead of a list.</p> <h3>nodecpustats</h3>
+<p><b>Syntax:</b></p> 
+<pre>nodecpustats [cpu] [--percent]
+</pre>
+<p>Returns cpu stats of the node. If <i>cpu</i> is specified, this will print the specified cpu statistics only. If <i>--percent</i> is specified, this will print the percentage of each kind of cpu statistics during 1 second.</p> <h3>nodememstats</h3>
+<p><b>Syntax:</b></p> 
+<pre>nodememstats [cell]
+</pre>
+<p>Returns memory stats of the node. If <i>cell</i> is specified, this will print the specified cell statistics only.</p> <h3>nodesevinfo</h3>
+<p><b>Syntax:</b></p> 
+<pre>nodesevinfo
+</pre>
+<p>Reports information about the AMD SEV launch security features for the node, if any. Some of this information is also reported in the domain capabilities XML document.</p> <h3>nodesuspend</h3>
+<p><b>Syntax:</b></p> 
+<pre>nodesuspend [target] [duration]
+</pre>
+<p>Puts the node (host machine) into a system-wide sleep state and schedule the node's Real-Time-Clock interrupt to resume the node after the time duration specified by <i>duration</i> is out. <i>target</i> specifies the state to which the host will be suspended to, it can be &quot;mem&quot; (suspend to RAM), &quot;disk&quot; (suspend to disk), or &quot;hybrid&quot; (suspend to both RAM and disk). <i>duration</i> specifies the time duration in seconds for which the host has to be suspended, it should be at least 60 seconds.</p> <h3>node-memory-tune</h3>
+<p><b>Syntax:</b></p> 
+<pre>node-memory-tune [shm-pages-to-scan] [shm-sleep-millisecs] [shm-merge-across-nodes]
+</pre>
+<p>Allows you to display or set the node memory parameters. <i>shm-pages-to-scan</i> can be used to set the number of pages to scan before the shared memory service goes to sleep; <i>shm-sleep-millisecs</i> can be used to set the number of millisecs the shared memory service should sleep before next scan; <i>shm-merge-across-nodes</i> specifies if pages from different numa nodes can be merged. When set to 0, only pages which physically reside in the memory area of same NUMA node can be merged. When set to 1, pages from all nodes can be merged. Default to 1.</p>
+<p><b>Note</b>: Currently the &quot;shared memory service&quot; only means KSM (Kernel Samepage Merging).</p> <h3>capabilities</h3>
+<p><b>Syntax:</b></p> 
+<pre>capabilities [--xpath EXPRESSION] [--wrap]
+</pre>
+<p>Print an XML document describing the capabilities of the hypervisor we are currently connected to. This includes a section on the host capabilities in terms of CPU and features, and a set of description for each kind of guest which can be virtualized. For a more complete description see:</p>
+<p>&lt;https://libvirt.org/formatcaps.html&gt;</p>
+<p>The XML also show the NUMA topology information if available.</p>
+<p>If the <b>--xpath</b> argument provides an XPath expression, it will be evaluated against the output XML and only those matching nodes will be printed. The default behaviour is to print each matching node as a standalone document, however, for ease of additional processing, the <b>--wrap</b> argument will cause the matching node to be wrapped in a common root node.</p> <h3>domcapabilities</h3>
+<p><b>Syntax:</b></p> 
+<pre>domcapabilities [virttype] [emulatorbin] [arch] [machine]
+                [--xpath EXPRESSION] [--wrap]
+                [--disable-deprecated-features]
+                [--expand-cpu-features] [--supported-cpu-features]
+</pre>
+<p>Print an XML document describing the domain capabilities for the hypervisor we are connected to using information either sourced from an existing domain or taken from the <b>virsh capabilities</b> output. This may be useful if you intend to create a new domain and are curious if for instance it could make use of VFIO by creating a domain for the hypervisor with a specific emulator and architecture.</p>
+<p>Each hypervisor will have different requirements regarding which options are required and which are optional. A hypervisor can support providing a default value for any of the options.</p>
+<p>The <i>virttype</i> option specifies the virtualization type used. The value to be used is either from the 'type' attribute of the &lt;domain/&gt; top level element from the domain XML or the 'type' attribute found within each &lt;guest/&gt; element from the <b>virsh capabilities</b> output. The <i>emulatorbin</i> option specifies the path to the emulator. The value to be used is either the &lt;emulator&gt; element in the domain XML or the <b>virsh capabilities</b> output. The <i>arch</i> option specifies the architecture to be used for the domain. The value to be used is either the &quot;arch&quot; attribute from the domain's XML &lt;os/&gt; element and &lt;type/&gt; subelement or the &quot;name&quot; attribute of an &lt;arch/&gt; element from the <b>virsh capabililites</b> output. The <i>machine</i> specifies the machine type for the emulator. The value to be used is either the &quot;machine&quot; attribute from the domain's XML &lt;os/&gt; element and &lt;type/&gt; subelement or one from a list of machines from the <b>virsh capabilities</b> output for a specific architecture and domain type.</p>
+<p>For the QEMU hypervisor, a <i>virttype</i> of either 'qemu' or 'kvm' must be supplied along with either the <i>emulatorbin</i> or <i>arch</i> in order to generate output for the default <i>machine</i>. Supplying a <i>machine</i> value will generate output for the specific machine.</p>
+<p>If the <b>--xpath</b> argument provides an XPath expression, it will be evaluated against the output XML and only those matching nodes will be printed. The default behaviour is to print each matching node as a standalone document, however, for ease of additional processing, the <b>--wrap</b> argument will cause the matching node to be wrapped in a common root node.</p>
+<p>The <b>--disable-deprecated-features</b> argument will modify the contents of host-model CPU XML, updating the features list with any features flagged as deprecated for the CPU model by the hypervisor. These features will be paired with the &quot;disable&quot; policy.</p>
+<p>The <b>--expand-cpu-features</b> option will cause the host-model CPU definition to contain all required CPU features including those implicitly enabled by the selected CPU model. Without this flag features that are part of the CPU model itself will not be listed.</p>
+<p>The <b>--supported-cpu-features</b> option will update the host-model CPU definition with features that are supported on the host, but will not be enabled by default when starting a domain with host-model CPU. Using both <b>--supported-cpu-features</b> and <b>--expand-cpu-features</b> will provide a complete list of features that can be enabled on the host.</p> <h3>pool-capabilities</h3>
+<p><b>Syntax:</b></p> 
+<pre>pool-capabilities
+</pre>
+<p>Print an XML document describing the storage pool capabilities for the connected storage driver. This may be useful if you intend to create a new storage pool and need to know the available pool types and supported storage pool source and target volume formats as well as the required source elements to create the pool.</p> <h3>inject-nmi</h3>
+<p><b>Syntax:</b></p> 
+<pre>inject-nmi domain
+</pre>
+<p>Inject NMI to the guest.</p> <h3>list</h3>
+<p><b>Syntax:</b></p> 
+<pre>list [--inactive | --all]
+     [--managed-save] [--title]
+     { [--table] | --name | --id } [--uuid]
+     [--persistent] [--transient]
+     [--with-managed-save] [--without-managed-save]
+     [--autostart] [--no-autostart]
+     [--with-snapshot] [--without-snapshot]
+     [--with-checkpoint] [--without-checkpoint]
+     [--state-running] [--state-paused]
+     [--state-shutoff] [--state-other]
+</pre>
+<p>Prints information about existing domains. If no options are specified it prints out information about running domains.</p>
+<p><b>Example 1:</b></p>
+<p>An example format for the list is as follows:</p> 
+<pre>``virsh`` list
+  Id    Name                           State
+----------------------------------------------------
+  0     Domain-0                       running
+  2     fedora                         paused
+</pre>
+<p>Name is the name of the domain. ID the domain numeric id. State is the run state (see below).</p>
+<p><b>STATES</b></p>
+<p>The State field lists what state each domain is currently in. A domain can be in one of the following possible states:</p> <ul> <li><b>running</b> <p>The domain is currently running on a CPU</p> </li> <li><b>idle</b> <p>The domain is idle, and not running or runnable. This can be caused because the domain is waiting on IO (a traditional wait state) or has gone to sleep because there was nothing else for it to do.</p> </li> <li><b>paused</b> <p>The domain has been paused, usually occurring through the administrator running <b>virsh suspend</b>. When in a paused state the domain will still consume allocated resources like memory, but will not be eligible for scheduling by the hypervisor.</p> </li> <li><b>in shutdown</b> <p>The domain is in the process of shutting down, i.e. the guest operating system has been notified and should be in the process of stopping its operations gracefully.</p> </li> <li><b>shut off</b> <p>The domain is not running. Usually this indicates the domain has been shut down completely, or has not been started.</p> </li> <li><b>crashed</b> <p>The domain has crashed, which is always a violent ending. Usually this state can only occur if the domain has been configured not to restart on crash.</p> </li> <li><b>pmsuspended</b> <p>The domain has been suspended by guest power management, e.g. entered into s3 state.</p> </li>
+</ul><p>Normally only active domains are listed. To list inactive domains specify <i>--inactive</i> or <i>--all</i> to list both active and inactive domains.</p>
+<p><b>Filtering</b></p>
+<p>To further filter the list of domains you may specify one or more of filtering flags supported by the <b>list</b> command. These flags are grouped by function. Specifying one or more flags from a group enables the filter group. Note that some combinations of flags may yield no results. Supported filtering flags and groups:</p> <h3>Persistence</h3>
+<p>Flag <i>--persistent</i> is used to include persistent guests in the returned list. To include transient guests specify <i>--transient</i>.</p> <h3>Existence of managed save image</h3>
+<p>To list domains having a managed save image specify flag <i>--with-managed-save</i>. For domains that don't have a managed save image specify <i>--without-managed-save</i>.</p> <h3>Domain state</h3>
+<p>The following filter flags select a domain by its state: <i>--state-running</i> for running domains, <i>--state-paused</i> for paused domains, <i>--state-shutoff</i> for turned off domains and <i>--state-other</i> for all other states as a fallback.</p> <h3>Autostarting domains</h3>
+<p>To list autostarting domains use the flag <i>--autostart</i>. To list domains with this feature disabled use <i>--no-autostart</i>.</p> <h3>Snapshot existence</h3>
+<p>Domains that have snapshot images can be listed using flag <i>--with-snapshot</i>, domains without a snapshot <i>--without-snapshot</i>.</p> <h3>Checkpoint existence</h3>
+<p>Domains that have checkpoints can be listed using flag <i>--with-checkpoint</i>, domains without a checkpoint <i>--without-checkpoint</i>.</p>
+<p>When talking to older servers, this command is forced to use a series of API calls with an inherent race, where a domain might not be listed or might appear more than once if it changed state between calls while the list was being collected. Newer servers do not have this problem.</p>
+<p>If <i>--managed-save</i> is specified, then domains that have managed save state (only possible if they are in the <b>shut off</b> state, so you need to specify <i>--inactive</i> or <i>--all</i> to actually list them) will instead show as <b>saved</b> in the listing. This flag is usable only with the default <i>--table</i> output. Note that this flag does not filter the list of domains.</p>
+<p>If <i>--name</i> is specified, domain names are printed instead of the table formatted one per line. If <i>--uuid</i> is specified domain's UUID's are printed instead of names. If <i>--id</i> is specified then domain's ID's are printed indead of names. However, it is possible to combine <i>--name</i>, <i>--uuid</i> and <i>--id</i> to select only desired fields for printing. Flag <i>--table</i> specifies that the legacy table-formatted output should be used, but it is mutually exclusive with <i>--name</i>, and <i>--id</i>. This is the default and will be used if neither of <i>--name</i>, <i>--uuid</i> or <i>--id</i> is specified. If neither <i>--name</i> nor <i>--uuid</i> is specified, but <i>--id</i> is, then only active domains are listed, even with the <i>--all</i> parameter as otherwise the output would just contain bunch of lines with just <i>-1</i>. If <i>--table</i> is combined with <i>--uuid</i>, then domain uuid is printed as an extra column.</p>
+<p>If <i>--title</i> is specified, then the short domain description (title) is printed in an extra column. This flag is usable only with the default <i>--table</i> output.</p>
+<p><b>Example 2:</b></p> 
+<pre>$ virsh list --title
+  Id    Name        State      Title
+ -------------------------------------------
+  0     Domain-0    running    Mailserver 1
+  2     fedora      paused
+</pre>
+<h3>freecell</h3>
+<p><b>Syntax:</b></p> 
+<pre>freecell [{ [--cellno] cellno | --all }]
+</pre>
+<p>Prints the available amount of memory on the machine or within a NUMA cell. The freecell command can provide one of three different displays of available memory on the machine depending on the options specified. With no options, it displays the total free memory on the machine. With the --all option, it displays the free memory in each cell and the total free memory on the machine. Finally, with a numeric argument or with --cellno plus a cell number it will display the free memory for the specified cell only.</p> <h3>freepages</h3>
+<p><b>Syntax:</b></p> 
+<pre>freepages [{ [--cellno] cellno [--pagesize] pagesize |     --all }]
+</pre>
+<p>Prints the available amount of pages within a NUMA cell. <i>cellno</i> refers to the NUMA cell you're interested in. <i>pagesize</i> is a scaled integer (see <b>NOTES</b> above). Alternatively, if <i>--all</i> is used, info on each possible combination of NUMA cell and page size is printed out.</p> <h3>allocpages</h3>
+<p><b>Syntax:</b></p> 
+<pre>allocpages [--pagesize] pagesize [--pagecount] pagecount [[--cellno] cellno] [--add] [--all]
+</pre>
+<p>Change the size of pages pool of <i>pagesize</i> on the host. If <i>--add</i> is specified, then <i>pagecount</i> pages are added into the pool. However, if <i>--add</i> wasn't specified, then the <i>pagecount</i> is taken as the new absolute size of the pool (this may be used to free some pages and size the pool down). The <i>cellno</i> modifier can be used to narrow the modification down to a single host NUMA cell. On the other end of spectrum lies <i>--all</i> which executes the modification on all NUMA cells.</p> <h3>cpu-baseline</h3>
+<p><b>Syntax:</b></p> 
+<pre>cpu-baseline FILE [--features] [--migratable]
+</pre>
+<p>Compute baseline CPU which will be supported by all host CPUs given in &lt;file&gt;. (See <b>hypervisor-cpu-baseline</b> command to get a CPU which can be provided by a specific hypervisor.) The list of host CPUs is built by extracting all &lt;cpu&gt; elements from the &lt;file&gt;. Thus, the &lt;file&gt; can contain either a set of &lt;cpu&gt; elements separated by new lines or even a set of complete &lt;capabilities&gt; elements printed by <b>capabilities</b> command. If <i>--features</i> is specified, then the resulting XML description will explicitly include all features that make up the CPU, without this option features that are part of the CPU model will not be listed in the XML description. If <i>--migratable</i> is specified, features that block migration will not be included in the resulting CPU.</p> <h3>cpu-compare</h3>
+<p><b>Syntax:</b></p> 
+<pre>cpu-compare FILE [--error] [--validate]
+</pre>
+<p>Compare CPU definition from XML &lt;file&gt; with host CPU. (See <b>hypervisor-cpu-compare</b> command for comparing the CPU definition with the CPU which a specific hypervisor is able to provide on the host.) The XML &lt;file&gt; may contain either host or guest CPU definition. The host CPU definition is the &lt;cpu&gt; element and its contents as printed by <b>capabilities</b> command. The guest CPU definition is the &lt;cpu&gt; element and its contents from domain XML definition or the CPU definition created from the host CPU model found in domain capabilities XML (printed by <b>domcapabilities</b> command). In addition to the &lt;cpu&gt; element itself, this command accepts full domain XML, capabilities XML, or domain capabilities XML containing the CPU definition. For more information on guest CPU definition see: https://libvirt.org/formatdomain.html#elementsCPU &lt;https://libvirt.org/formatdomain.html#cpu-model-and-topology&gt;. If <i>--error</i> is specified, the command will return an error when the given CPU is incompatible with host CPU and a message providing more details about the incompatibility will be printed out. If <i>--validate</i> is specified, validates the format of the XML document against an internal RNG schema.</p> <h3>cpu-models</h3>
+<p><b>Syntax:</b></p> 
+<pre>cpu-models arch
+</pre>
+<p>Print the list of CPU models known by libvirt for the specified architecture. Whether a specific hypervisor is able to create a domain which uses any of the printed CPU models is a separate question which can be answered by looking at the domain capabilities XML returned by <b>domcapabilities</b> command. Moreover, for some architectures libvirt does not know any CPU models and the usable CPU models are only limited by the hypervisor. This command will print that all CPU models are accepted for these architectures and the actual list of supported CPU models can be checked in the domain capabilities XML.</p> <h3>hypervisor-cpu-compare</h3>
+<p><b>Syntax:</b></p> 
+<pre>hypervisor-cpu-compare FILE [virttype] [emulator] [arch] [machine] [--error] [--validate]
+</pre>
+<p>Compare CPU definition from XML &lt;file&gt; with the CPU the hypervisor is able to provide on the host. (This is different from <b>cpu-compare</b> which compares the CPU definition with the host CPU without considering any specific hypervisor and its abilities.)</p>
+<p>The XML <i>FILE</i> should contain a guest CPU definition: either the <b>&lt;cpu&gt;</b> element and its contents from a domain XML definition or a CPU definition created from the host CPU model found in the <b>&lt;mode name=&quot;host-model&quot;&gt;</b> element in the domain capabilities XML (printed by the <b>domcapabilities</b> command). The <b>&lt;mode name=&quot;host-model&quot;&gt;</b> element itself or even its <b>&lt;cpu&gt;</b> parent element found in domain capabilities XML is not accepted. The element has to be transformed into an actual CPU definition. For more information on guest CPU definition see: https://libvirt.org/formatdomain.html#elementsCPU &lt;https://libvirt.org/formatdomain.html#cpu-model-and-topology&gt;.</p>
+<p>Alternatively this command will automatically extract the CPU definition when provided with a full domain or domain capabilities XML.</p>
+<p>For historical reasons the XML <i>FILE</i> may also contain a host CPU definition, but such usage is strongly discouraged as it will most likely provide incorrect results.</p>
+<p>The <i>virttype</i> option specifies the virtualization type (usable in the 'type' attribute of the &lt;domain&gt; top level element from the domain XML). <i>emulator</i> specifies the path to the emulator, <i>arch</i> specifies the CPU architecture, and <i>machine</i> specifies the machine type. If <i>--error</i> is specified, the command will return an error when the given CPU is incompatible with the host CPU and a message providing more details about the incompatibility will be printed out. If <i>--validate</i> is specified, validates the format of the XML document against an internal RNG schema.</p> <h3>hypervisor-cpu-baseline</h3>
+<p><b>Syntax:</b></p> 
+<pre>hypervisor-cpu-baseline [FILE] [virttype] [emulator] [arch] [machine]
+   [--features] [--migratable] [--ignore-host] [model]
+</pre>
+<p>Compute a baseline CPU which will be compatible with all CPUs defined in an XML <i>FILE</i>. This command must be called on one of the hosts described in <i>FILE</i>. Calling it on another host results in an undefined behavior as the computed CPU model is influenced by the hypervisor (the result may use an unexpected CPU model or some features may disabled even though they are supported on all input CPUs). The undefined behavior can be avoided using <i>--ignore-host</i> option (see below).</p>
+<p>This is different from <b>cpu-baseline</b> which does not consider any hypervisor abilities when computing the baseline CPU.</p>
+<p>As an alternative for <i>FILE</i> in case the XML would only contain a CPU model with no additional features the CPU model name itself can be passed as <i>model</i>. Exactly one of <i>FILE</i> and <i>model</i> must be used.</p>
+<p>The XML <i>FILE</i> should contain guest CPU definitions created from the host CPU model found in the <b>&lt;mode name=&quot;host-model&quot;&gt;</b> element domain capabilities XMLs (printed by the <b>domcapabilities</b> command on each host). The <b>&lt;mode name=&quot;host-model&quot;&gt;</b> elements themselves or even their <b>&lt;cpu&gt;</b> parent elements found in domain capabilities XMLs are not accepted. The elements have to be transformed into actual CPU definitions.</p>
+<p>Alternatively this command will automatically extract the CPU definitions when provided with domain capabilities XMLs.</p>
+<p>For historical reasons the XML <i>FILE</i> may also contain host CPU definitions, but such usage is strongly discouraged as it will most likely provide incorrect results.</p>
+<p>When <i>FILE</i> contains only a single CPU definition, the command will print the same CPU with restrictions imposed by the capabilities of the hypervisor. Specifically, running the <b>virsh hypervisor-cpu-baseline</b> command with no additional options on the result of <b>virsh domcapabilities</b> will transform the host CPU model from domain capabilities XML to a form directly usable in domain XML. Running the command with <i>model</i> (or <i>FILE</i> containing just a single CPU definition with model and no feature elements) which is marked as unusable in <b>virsh domcapabilities</b> will provide a list of features that block this CPU model from being usable.</p>
+<p>The <i>virttype</i> option specifies the virtualization type (usable in the 'type' attribute of the &lt;domain&gt; top level element from the domain XML). <i>emulator</i> specifies the path to the emulator, <i>arch</i> specifies the CPU architecture, and <i>machine</i> specifies the machine type. If <i>--features</i> is specified, then the resulting XML description will explicitly include all features that make up the CPU, without this option features that are part of the CPU model will not be listed in the XML description. If <i>--migratable</i> is specified, features that block migration will not be included in the resulting CPU. If <i>--ignore-host</i> is specified and <i>FILE</i> contains more than one CPU, the command will not consider hypervisor abilities when computing the baseline. With this option baseline can be safely computed on any host (even those not described in <i>FILE</i>).</p> <h3>hypervisor-cpu-models</h3>
+<p><b>Syntax:</b></p> 
+<pre>hypervisor-cpu-models [--virttype virttype] [--emulator emulator]
+   [--arch arch] [--machine machine] [--all]
+</pre>
+<p>Print the list of CPU models known by the hypervisor for the specified architecture. It is not guaranteed that a listed CPU will run on the host. To determine CPU model compatibility with the host, see <b>virsh hypervisor-cpu-baseline</b> and <b>virsh hypervisor-cpu-compare</b>.</p>
+<p>The <i>virttype</i> option specifies the virtualization type (usable in the 'type' attribute of the &lt;domain&gt; top level element from the domain XML). <i>emulator</i> specifies the path to the emulator, <i>arch</i> specifies the CPU architecture, and <i>machine</i> specifies the machine type.</p>
+<p>By default, only the models that are claimed to be &quot;usable&quot; by the hypervisor on the host are reported. The option <i>--all</i> will report every CPU model known to the hypervisor, including ones that are not supported on the hypervisor (e.g. newer generation models).</p> <h2>DOMAIN COMMANDS</h2>
+<p>The following commands manipulate domains directly, as stated previously most commands take domain as the first parameter. The <i>domain</i> can be specified as a short integer, a name or a full UUID.</p> <h3>autostart</h3>
+<p><b>Syntax:</b></p> 
+<pre>autostart [--disable] [--once] domain
+</pre>
+<p>Configure a domain to be automatically started at each boot of the host. The <i>--once</i> option configures the domain to be started on the next boot of the host.</p>
+<p>The option <i>--disable</i> disables the corresponding autostarting.</p>
+<p>Note that autostart configured via the <i>--once</i> option is independent from the autostart configured without it. Enabling either of them will cause the VM to be started on the next boot of the host.</p> <h3>blkdeviotune</h3>
+<p><b>Syntax:</b></p> 
+<pre>blkdeviotune domain device [[--config] [--live] | [--current]]
+   [[total-bytes-sec] | [read-bytes-sec] [write-bytes-sec]]
+   [[total-iops-sec] | [read-iops-sec] [write-iops-sec]]
+   [[total-bytes-sec-max] | [read-bytes-sec-max] [write-bytes-sec-max]]
+   [[total-iops-sec-max] | [read-iops-sec-max] [write-iops-sec-max]]
+   [[total-bytes-sec-max-length] |
+    [read-bytes-sec-max-length] [write-bytes-sec-max-length]]
+   [[total-iops-sec-max-length] |
+    [read-iops-sec-max-length] [write-iops-sec-max-length]]
+   [size-iops-sec] [group-name]
+</pre>
+<p>Set or query the block disk io parameters for a block device of <i>domain</i>. <i>device</i> specifies a unique target name (&lt;target dev='name'/&gt;) or source file (&lt;source file='name'/&gt;) for one of the disk devices attached to <i>domain</i> (see also <b>domblklist</b> for listing these names).</p>
+<p>If no limit is specified, it will query current I/O limits setting. Otherwise, alter the limits with these flags: <i>--total-bytes-sec</i> specifies total throughput limit as a scaled integer, the default being bytes per second if no suffix is specified. <i>--read-bytes-sec</i> specifies read throughput limit as a scaled integer, the default being bytes per second if no suffix is specified. <i>--write-bytes-sec</i> specifies write throughput limit as a scaled integer, the default being bytes per second if no suffix is specified. <i>--total-iops-sec</i> specifies total I/O operations limit per second. <i>--read-iops-sec</i> specifies read I/O operations limit per second. <i>--write-iops-sec</i> specifies write I/O operations limit per second. <i>--total-bytes-sec-max</i> specifies maximum total throughput limit as a scaled integer, the default being bytes per second if no suffix is specified <i>--read-bytes-sec-max</i> specifies maximum read throughput limit as a scaled integer, the default being bytes per second if no suffix is specified. <i>--write-bytes-sec-max</i> specifies maximum write throughput limit as a scaled integer, the default being bytes per second if no suffix is specified. <i>--total-iops-sec-max</i> specifies maximum total I/O operations limit per second. <i>--read-iops-sec-max</i> specifies maximum read I/O operations limit per second. <i>--write-iops-sec-max</i> specifies maximum write I/O operations limit per second. <i>--total-bytes-sec-max-length</i> specifies duration in seconds to allow maximum total throughput limit. <i>--read-bytes-sec-max-length</i> specifies duration in seconds to allow maximum read throughput limit. <i>--write-bytes-sec-max-length</i> specifies duration in seconds to allow maximum write throughput limit. <i>--total-iops-sec-max-length</i> specifies duration in seconds to allow maximum total I/O operations limit. <i>--read-iops-sec-max-length</i> specifies duration in seconds to allow maximum read I/O operations limit. <i>--write-iops-sec-max-length</i> specifies duration in seconds to allow maximum write I/O operations limit. <i>--size-iops-sec</i> specifies size I/O operations limit per second. <i>--group-name</i> specifies group name to share I/O quota between multiple drives. For a QEMU domain, if no name is provided, then the default is to have a single group for each <i>device</i>.</p>
+<p>Older versions of virsh only accepted these options with underscore instead of dash, as in <i>--total_bytes_sec</i>.</p>
+<p>Bytes and iops values are independent, but setting only one value (such as --read-bytes-sec) resets the other two in that category to unlimited. An explicit 0 also clears any limit. A non-zero value for a given total cannot be mixed with non-zero values for read or write.</p>
+<p>It is up to the hypervisor to determine how to handle the length values. For the QEMU hypervisor, if an I/O limit value or maximum value is set, then the default value of 1 second will be displayed. Supplying a 0 will reset the value back to the default.</p>
+<p>If <i>--live</i> is specified, affect a running guest. If <i>--config</i> is specified, affect the next start of a persistent guest. If <i>--current</i> is specified, it is equivalent to either <i>--live</i> or <i>--config</i>, depending on the current state of the guest. When setting the disk io parameters both <i>--live</i> and <i>--config</i> flags may be given, but <i>--current</i> is exclusive. For querying only one of <i>--live</i>, <i>--config</i> or <i>--current</i> can be specified. If no flag is specified, behavior is different depending on hypervisor.</p> <h3>domthrottlegroupset</h3>
+<p><b>Syntax:</b></p> 
+<pre>domthrottlegroupset domain group-name [[--config] [--live] | [--current]]
+   [[total-bytes-sec] | [read-bytes-sec] [write-bytes-sec]]
+   [[total-iops-sec] | [read-iops-sec] [write-iops-sec]]
+   [[total-bytes-sec-max] | [read-bytes-sec-max] [write-bytes-sec-max]]
+   [[total-iops-sec-max] | [read-iops-sec-max] [write-iops-sec-max]]
+   [[total-bytes-sec-max-length] |
+    [read-bytes-sec-max-length] [write-bytes-sec-max-length]]
+   [[total-iops-sec-max-length] |
+    [read-iops-sec-max-length] [write-iops-sec-max-length]]
+   [size-iops-sec]
+</pre>
+<p>Add or update a throttle group against specific <i>domain</i>. <i>group-name</i> specifies a unique throttle group name, which defines limit, and will be referenced by drives.</p>
+<p>If no limit is specified, default them as all zeros, which will fail, Otherwise, set limits with these flags: <i>--total-bytes-sec</i> specifies total throughput limit as a scaled integer, the default being bytes per second if no suffix is specified. <i>--read-bytes-sec</i> specifies read throughput limit as a scaled integer, the default being bytes per second if no suffix is specified. <i>--write-bytes-sec</i> specifies write throughput limit as a scaled integer, the default being bytes per second if no suffix is specified. <i>--total-iops-sec</i> specifies total I/O operations limit per second. <i>--read-iops-sec</i> specifies read I/O operations limit per second. <i>--write-iops-sec</i> specifies write I/O operations limit per second. <i>--total-bytes-sec-max</i> specifies maximum total throughput limit as a scaled integer, the default being bytes per second if no suffix is specified <i>--read-bytes-sec-max</i> specifies maximum read throughput limit as a scaled integer, the default being bytes per second if no suffix is specified. <i>--write-bytes-sec-max</i> specifies maximum write throughput limit as a scaled integer, the default being bytes per second if no suffix is specified. <i>--total-iops-sec-max</i> specifies maximum total I/O operations limit per second. <i>--read-iops-sec-max</i> specifies maximum read I/O operations limit per second. <i>--write-iops-sec-max</i> specifies maximum write I/O operations limit per second. <i>--total-bytes-sec-max-length</i> specifies duration in seconds to allow maximum total throughput limit. <i>--read-bytes-sec-max-length</i> specifies duration in seconds to allow maximum read throughput limit. <i>--write-bytes-sec-max-length</i> specifies duration in seconds to allow maximum write throughput limit. <i>--total-iops-sec-max-length</i> specifies duration in seconds to allow maximum total I/O operations limit. <i>--read-iops-sec-max-length</i> specifies duration in seconds to allow maximum read I/O operations limit. <i>--write-iops-sec-max-length</i> specifies duration in seconds to allow maximum write I/O operations limit. <i>--size-iops-sec</i> specifies size I/O operations limit per second.</p>
+<p>Bytes and iops values are independent, but setting only one value (such as --read-bytes-sec) resets the other two in that category to unlimited. An explicit 0 also clears any limit. A non-zero value for a given total cannot be mixed with non-zero values for read or write.</p>
+<p>It is up to the hypervisor to determine how to handle the length values. For the QEMU hypervisor, if an I/O limit value or maximum value is set, then the default value of 1 second will be displayed. Supplying a 0 will reset the value back to the default.</p>
+<p>If <i>--live</i> is specified, affect a running guest. If <i>--config</i> is specified, affect the next start of a persistent guest. If <i>--current</i> is specified, it is equivalent to either <i>--live</i> or <i>--config</i>, depending on the current state of the guest. When setting the disk io parameters both <i>--live</i> and <i>--config</i> are specified, both live configuration and config are updated while setting the description, but <i>--current</i> is exclusive. If no flag is specified, behavior is different depending on hypervisor.</p> <h3>domthrottlegroupdel</h3>
+<p><b>Syntax:</b></p> 
+<pre>domthrottlegroupdel domain group-name [[--config] [--live] | [--current]]
+</pre>
+<p>Delete a Throttlegroup from the domain using the specified <i>group-name</i>. If an Throttlegroup is currently referenced by a disk resource, then the attempt to remove the Throttlegroup will fail. If the <i>group-name</i> does not exist an error will occur.</p>
+<p>If <i>--live</i> is specified, affect a running guest. If the guest is not running an error is returned. If <i>--config</i> is specified, affect the next start of a persistent guest. If <i>--current</i> is specified, it is equivalent to either <i>--live</i> or <i>--config</i>, depending on the current state of the guest.</p> <h3>domthrottlegroupinfo</h3>
+<p><b>Syntax:</b></p> 
+<pre>domthrottlegroupinfo domain group-name [[--config] [--live] | [--current]]
+</pre>
+<p>Display domain Throttlegroup information including I/O limits setting.</p>
+<p>If <i>--live</i> is specified, get the Throttlegroup data from the running guest. If the guest is not running, an error is returned. If <i>--config</i> is specified, get the Throttlegroup data from the next start of a persistent guest. If <i>--current</i> is specified or <i>--live</i> and <i>--config</i> are not specified, then get the Throttlegroup data based on the current guest state, which can either be live or offline. If both <i>--live</i> and <i>--config</i> are specified, the <i>--config</i> option takes precedence on getting the current description.</p> <h3>domthrottlegrouplist</h3>
+<p><b>Syntax:</b></p> 
+<pre>domthrottlegrouplist domain [--inactive]
+</pre>
+<p>Print a table showing names of all throttle groups associated with <i>domain</i>. If <i>--inactive</i> is specified, query the Throttlegroup data that will be used on the next boot, rather than those currently in use by a running domain.</p> <h3>blkiotune</h3>
+<p><b>Syntax:</b></p> 
+<pre>blkiotune domain [--weight weight] [--device-weights device-weights]
+   [--device-read-iops-sec device-read-iops-sec]
+   [--device-write-iops-sec device-write-iops-sec]
+   [--device-read-bytes-sec device-read-bytes-sec]
+   [--device-write-bytes-sec device-write-bytes-sec]
+   [[--config] [--live] | [--current]]
+</pre>
+<p>Display or set the blkio parameters. QEMU/KVM supports <i>--weight</i>. <i>--weight</i> is in range [100, 1000]. After kernel 2.6.39, the value could be in the range [10, 1000].</p>
+<p><b>device-weights</b> is a single string listing one or more device/weight pairs, in the format of /path/to/device,weight,/path/to/device,weight. Each weight is in the range [100, 1000], [10, 1000] after kernel 2.6.39, or the value 0 to remove that device from per-device listings. Only the devices listed in the string are modified; any existing per-device weights for other devices remain unchanged.</p>
+<p><b>device-read-iops-sec</b> is a single string listing one or more device/read_iops_sec pairs, int the format of /path/to/device,read_iops_sec,/path/to/device,read_iops_sec. Each read_iops_sec is a number which type is unsigned int, value 0 to remove that device from per-device listing. Only the devices listed in the string are modified; any existing per-device read_iops_sec for other devices remain unchanged.</p>
+<p><b>device-write-iops-sec</b> is a single string listing one or more device/write_iops_sec pairs, int the format of /path/to/device,write_iops_sec,/path/to/device,write_iops_sec. Each write_iops_sec is a number which type is unsigned int, value 0 to remove that device from per-device listing. Only the devices listed in the string are modified; any existing per-device write_iops_sec for other devices remain unchanged.</p>
+<p><b>device-read-bytes-sec</b> is a single string listing one or more device/read_bytes_sec pairs, int the format of /path/to/device,read_bytes_sec,/path/to/device,read_bytes_sec. Each read_bytes_sec is a number which type is unsigned long long, value 0 to remove that device from per-device listing. Only the devices listed in the string are modified; any existing per-device read_bytes_sec for other devices remain unchanged.</p>
+<p><b>device-write-bytes-sec</b> is a single string listing one or more device/write_bytes_sec pairs, int the format of /path/to/device,write_bytes_sec,/path/to/device,write_bytes_sec. Each write_bytes_sec is a number which type is unsigned long long, value 0 to remove that device from per-device listing. Only the devices listed in the string are modified; any existing per-device write_bytes_sec for other devices remain unchanged.</p>
+<p>If <i>--live</i> is specified, affect a running guest. If <i>--config</i> is specified, affect the next start of a persistent guest. If <i>--current</i> is specified, it is equivalent to either <i>--live</i> or <i>--config</i>, depending on the current state of the guest. Both <i>--live</i> and <i>--config</i> flags may be given, but <i>--current</i> is exclusive. If no flag is specified, behavior is different depending on hypervisor.</p> <h3>blockcommit</h3>
+<p><b>Syntax:</b></p> 
+<pre>blockcommit domain path [bandwidth] [--bytes] [base]
+   [--shallow] [top] [--delete] [--keep-relative]
+   [--wait [--async] [--verbose]] [--timeout seconds]
+   [--active] [{--pivot | --keep-overlay}]
+</pre>
+<p>Reduce the length of a backing image chain, by committing changes at the top of the chain (snapshot or delta files) into backing images. By default, this command attempts to flatten the entire chain. If <i>base</i> and/or <i>top</i> are specified as files within the backing chain, then the operation is constrained to committing just that portion of the chain; <i>--shallow</i> can be used instead of <i>base</i> to specify the immediate backing file of the resulting top image to be committed. The files being committed are rendered invalid, possibly as soon as the operation starts; using the <i>--delete</i> flag will attempt to remove these invalidated files at the successful completion of the commit operation. When the <i>--keep-relative</i> flag is used, the backing file paths will be kept relative.</p>
+<p>When <i>top</i> is omitted or specified as the active image, it is also possible to specify <i>--active</i> to trigger a two-phase active commit. In the first phase, <i>top</i> is copied into <i>base</i> and the job can only be canceled, with top still containing data not yet in base. In the second phase, <i>top</i> and <i>base</i> remain identical until a call to <b>blockjob</b> with the <i>--abort</i> flag (keeping top as the active image that tracks changes from that point in time) or the <i>--pivot</i> flag (making base the new active image and invalidating top).</p>
+<p>By default, this command returns as soon as possible, and data for the entire disk is committed in the background; the progress of the operation can be checked with <b>blockjob</b>. However, if <i>--wait</i> is specified, then this command will block until the operation completes (or for <i>--active</i>, enters the second phase), or until the operation is canceled because the optional <i>timeout</i> in seconds elapses or SIGINT is sent (usually with <b>Ctrl-C</b>). Using <i>--verbose</i> along with <i>--wait</i> will produce periodic status updates. If job cancellation is triggered, <i>--async</i> will return control to the user as fast as possible, otherwise the command may continue to block a little while longer until the job is done cleaning up. Using <i>--pivot</i> is shorthand for combining <i>--active</i> <i>--wait</i> with an automatic <b>blockjob</b> <i>--pivot</i>; and using <i>--keep-overlay</i> is shorthand for combining <i>--active</i> <i>--wait</i> with an automatic <b>blockjob</b> <i>--abort</i>.</p>
+<p><i>path</i> specifies fully-qualified path of the disk; it corresponds to a unique target name (&lt;target dev='name'/&gt;) or source file (&lt;source file='name'/&gt;) for one of the disk devices attached to <i>domain</i> (see also <b>domblklist</b> for listing these names). <i>bandwidth</i> specifies copying bandwidth limit in MiB/s, although for QEMU, it may be non-zero only for an online domain. For further information on the <i>bandwidth</i> argument see the corresponding section for the <b>blockjob</b> command.</p> <h3>blockcopy</h3>
+<p><b>Syntax:</b></p> 
+<pre>blockcopy domain path { dest [format] [--blockdev] | --xml file }
+   [--shallow] [--reuse-external] [bandwidth]
+   [--wait [--async] [--verbose]] [{--pivot | --finish}]
+   [--timeout seconds] [granularity] [buf-size] [--bytes]
+   [--transient-job] [--synchronous-writes] [--dest-is-zero] [--print-xml]
+</pre>
+<p>Copy a disk backing image chain to a destination. Either <i>dest</i> as the destination file name, or <i>--xml</i> with the name of an XML file containing a top-level &lt;disk&gt; element describing the destination, must be present. Additionally, if <i>dest</i> is given, <i>format</i> should be specified to declare the format of the destination (if <i>format</i> is omitted, then libvirt will reuse the format of the source, or with <i>--reuse-external</i> will be forced to probe the destination format, which could be a potential security hole). The command supports <i>--raw</i> as a boolean flag synonym for <i>--format=raw</i>. When using <i>dest</i>, the destination is treated as a regular file unless <i>--blockdev</i> is used to signal that it is a block device. By default, this command flattens the entire chain; but if <i>--shallow</i> is specified, the copy shares the backing chain.</p>
+<p>If <i>--reuse-external</i> is specified, then the destination must exist and have sufficient space to hold the copy. If <i>--shallow</i> is used in conjunction with <i>--reuse-external</i> then the pre-created image must have guest visible contents identical to guest visible contents of the backing file of the original image. This may be used to modify the backing file names on the destination.</p>
+<p>By default, the copy job runs in the background, and consists of two phases. Initially, the job must copy all data from the source, and during this phase, the job can only be canceled to revert back to the source disk, with no guarantees about the destination. After this phase completes, both the source and the destination remain mirrored until a call to <b>blockjob</b> with the <i>--abort</i> and <i>--pivot</i> flags pivots over to the copy, or a call without <i>--pivot</i> leaves the destination as a faithful copy of that point in time. However, if <i>--wait</i> is specified, then this command will block until the mirroring phase begins, or cancel the operation if the optional <i>timeout</i> in seconds elapses or SIGINT is sent (usually with <b>Ctrl-C</b>). Using <i>--verbose</i> along with <i>--wait</i> will produce periodic status updates. Using <i>--pivot</i> (similar to <b>blockjob</b> <i>--pivot</i>) or <i>--finish</i> (similar to <b>blockjob</b> <i>--abort</i>) implies <i>--wait</i>, and will additionally end the job cleanly rather than leaving things in the mirroring phase. If job cancellation is triggered by timeout or by <i>--finish</i>, <i>--async</i> will return control to the user as fast as possible, otherwise the command may continue to block a little while longer until the job has actually cancelled.</p>
+<p><i>path</i> specifies fully-qualified path of the disk. <i>bandwidth</i> specifies copying bandwidth limit in MiB/s. Specifying a negative value is interpreted as an unsigned long long value that might be essentially unlimited, but more likely would overflow; it is safer to use 0 for that purpose. For further information on the <i>bandwidth</i> argument see the corresponding section for the <b>blockjob</b> command. Specifying <i>granularity</i> allows fine-tuning of the granularity that will be copied when a dirty region is detected; larger values trigger less I/O overhead but may end up copying more data overall (the default value is usually correct); hypervisors may restrict this to be a power of two or fall within a certain range. Specifying <i>buf-size</i> will control how much data can be simultaneously in-flight during the copy; larger values use more memory but may allow faster completion (the default value is usually correct).</p>
+<p><i>--transient-job</i> allows specifying that the user does not require the job to be recovered if the VM crashes or is turned off before the job completes. This flag removes the restriction of copy jobs to transient domains if that restriction is applied by the hypervisor.</p>
+<p>If <i>--synchronous-writes</i> is specified the block job will wait for guest writes to be propagated both to the original image and to the destination of the copy so that it's guaranteed that the job converges if the destination storage is slower. This may impact performance of writes while the blockjob is running.</p>
+<p>If <i>--dest-is-zero</i> is specified the hypervisor may assume that the target image was already cleared (any offset reads 0x00 bytes) and thus may skip clearing it.</p>
+<p>If <i>--print-xml</i> is specified, then the XML used to start the block copy job is printed instead of starting the job.</p> <h3>blockjob</h3>
+<p><b>Syntax:</b></p> 
+<pre>blockjob domain path { [--abort] [--async] [--pivot] |
+   [--info] [--raw] [--bytes] | [bandwidth] }
+</pre>
+<p>Manage active block operations. There are three mutually-exclusive modes: <i>--info</i>, <i>bandwidth</i>, and <i>--abort</i>. <i>--async</i> and <i>--pivot</i> imply abort mode; <i>--raw</i> implies info mode; and if no mode was given, <i>--info</i> mode is assumed.</p>
+<p><i>path</i> specifies fully-qualified path of the disk; it corresponds to a unique target name (&lt;target dev='name'/&gt;) or source file (&lt;source file='name'/&gt;) for one of the disk devices attached to <i>domain</i> (see also <b>domblklist</b> for listing these names).</p>
+<p>In <i>--abort</i> mode, the active job on the specified disk will be aborted. If <i>--async</i> is also specified, this command will return immediately, rather than waiting for the cancellation to complete. If <i>--pivot</i> is specified, this requests that an active copy or active commit job be pivoted over to the new image.</p>
+<p>In <i>--info</i> mode, the active job information on the specified disk will be printed. By default, the output is a single human-readable summary line; this format may change in future versions. Adding <i>--raw</i> lists each field of the struct, in a stable format. If the <i>--bytes</i> flag is set, then the command errors out if the server could not supply bytes/s resolution; when omitting the flag, raw output is listed in MiB/s and human-readable output automatically selects the best resolution supported by the server.</p>
+<p><i>bandwidth</i> can be used to set bandwidth limit for the active job in MiB/s. If <i>--bytes</i> is specified then the bandwidth value is interpreted in bytes/s. Specifying a negative value is interpreted as an unsigned long value or essentially unlimited. The hypervisor can choose whether to reject the value or convert it to the maximum value allowed. Optionally a scaled positive number may be used as bandwidth (see <b>NOTES</b> above). Using <i>--bytes</i> with a scaled value permits a finer granularity to be selected. A scaled value used without <i>--bytes</i> will be rounded down to MiB/s. Note that the <i>--bytes</i> may be unsupported by the hypervisor.</p>
+<p>Note that the progress reported for blockjobs corresponding to a pull-mode backup don't report progress of the backup but rather usage of temporary space required for the backup.</p> <h3>blockpull</h3>
+<p><b>Syntax:</b></p> 
+<pre>blockpull domain path [bandwidth] [--bytes] [base]
+   [--wait [--verbose] [--timeout seconds] [--async]]
+   [--keep-relative]
+</pre>
+<p>Populate a disk from its backing image chain. By default, this command flattens the entire chain; but if <i>base</i> is specified, containing the name of one of the backing files in the chain, then that file becomes the new backing file and only the intermediate portion of the chain is pulled. Once all requested data from the backing image chain has been pulled, the disk no longer depends on that portion of the backing chain.</p>
+<p>By default, this command returns as soon as possible, and data for the entire disk is pulled in the background; the progress of the operation can be checked with <b>blockjob</b>. However, if <i>--wait</i> is specified, then this command will block until the operation completes, or cancel the operation if the optional <i>timeout</i> in seconds elapses or SIGINT is sent (usually with <b>Ctrl-C</b>). Using <i>--verbose</i> along with <i>--wait</i> will produce periodic status updates. If job cancellation is triggered, <i>--async</i> will return control to the user as fast as possible, otherwise the command may continue to block a little while longer until the job is done cleaning up.</p>
+<p>Using the <i>--keep-relative</i> flag will keep the backing chain names relative.</p>
+<p><i>path</i> specifies fully-qualified path of the disk; it corresponds to a unique target name (&lt;target dev='name'/&gt;) or source file (&lt;source file='name'/&gt;) for one of the disk devices attached to <i>domain</i> (see also <b>domblklist</b> for listing these names). <i>bandwidth</i> specifies copying bandwidth limit in MiB/s. For further information on the <i>bandwidth</i> argument see the corresponding section for the <b>blockjob</b> command.</p> <h3>blockresize</h3>
+<p><b>Syntax:</b></p> 
+<pre>blockresize domain path ([size] | [--capacity]) [--extend]
+</pre>
+<p>Resize a block device of domain while the domain is running, <i>path</i> specifies the absolute path of the block device; it corresponds to a unique target name (&lt;target dev='name'/&gt;) or source file (&lt;source file='name'/&gt;) for one of the disk devices attached to <i>domain</i> (see also <b>domblklist</b> for listing these names).</p>
+<p>The <i>--extend</i> flag instructs the hypervisor to ensure that the new size isn't smaller than the old size, thus prevents (accidental) shrinking of the block device which may lead to data loss. Users are encouraged to always use this flag unless communicating with an older hypervisor.</p>
+<p>For image formats without metadata (raw) stored inside fixed-size storage (e.g. block devices) the --capacity flag can be used to resize the device to the full size of the backing device.</p>
+<p><i>size</i> is a scaled integer (see <b>NOTES</b> above) which defaults to KiB (blocks of 1024 bytes) if there is no suffix. You must use a suffix of &quot;B&quot; to get bytes (note that for historical reasons, this differs from <b>vol-resize</b> which defaults to bytes without a suffix).</p> <h3>console</h3>
+<p><b>Syntax:</b></p> 
+<pre>console domain [devname] [--safe] [--force] [--resume]
+</pre>
+<p>Connect the virtual serial console for the guest. The optional <i>devname</i> parameter refers to the device alias of an alternate console, serial or parallel device configured for the guest. If omitted, the primary console will be opened.</p>
+<p>If the flag <i>--safe</i> is specified, the connection is only attempted if the driver supports safe console handling. This flag specifies that the server has to ensure exclusive access to console devices. Optionally the <i>--force</i> flag may be specified, requesting to disconnect any existing sessions, such as in a case of a broken connection.</p>
+<p>If the flag <i>--resume</i> is specified then the guest is resumed after connecting to the console.</p> <h3>cpu-stats</h3>
+<p><b>Syntax:</b></p> 
+<pre>cpu-stats domain [--total] [start] [count]
+</pre>
+<p>Provide cpu statistics information of a domain. The domain should be running. Default it shows stats for all CPUs, and a total. Use <i>--total</i> for only the total stats, <i>start</i> for only the per-cpu stats of the CPUs from <i>start</i>, <i>count</i> for only <i>count</i> CPUs' stats.</p> <h3>create</h3>
+<p><b>Syntax:</b></p> 
+<pre>create FILE [--console] [--paused] [--autodestroy]
+   [--pass-fds N,M,...] [--validate] [--reset-nvram]
+</pre>
+<p>Create a domain from an XML &lt;file&gt;. Optionally, <i>--validate</i> option can be passed to validate the format of the input XML file against an internal RNG schema (identical to using <a href="/docs/linux/man/1-virt-xml-validate/">virt-xml-validate</a>(1) tool). Domains created using this command are going to be either transient (temporary ones that will vanish once destroyed) or existing persistent guests that will run with one-time use configuration, leaving the persistent XML untouched (this can come handy during an automated testing of various configurations all based on the original XML). See the example below for usage demonstration.</p>
+<p>The domain will be paused if the <i>--paused</i> option is used and supported by the driver; otherwise it will be running. If <i>--console</i> is requested, attach to the console after creation. If <i>--autodestroy</i> is requested, then the guest will be automatically destroyed when virsh closes its connection to libvirt, or otherwise exits.</p>
+<p>If <i>--pass-fds</i> is specified, the argument is a comma separated list of open file descriptors which should be pass on into the guest. The file descriptors will be re-numbered in the guest, starting from 3. This is only supported with container based virtualization.</p>
+<p>If <i>--reset-nvram</i> is specified, any existing NVRAM/varstore file will be deleted and re-initialized from its pristine template.</p>
+<p><b>Example:</b></p> <dl> 
+<dt>1.</dt> 
+<dd>prepare a template from an existing domain (skip directly to 3a if writing one from scratch)</dd>
+</dl> 
+<pre># virsh dumpxml &lt;domain&gt; &gt; domain.xml
+</pre>
+<dl> 
+<dt>2.</dt> 
+<dd>edit the template using an editor of your choice and:</dd>
+</dl> <dl> 
+<dt>a.</dt> 
+<dd>DO CHANGE! &lt;name&gt; and &lt;uuid&gt; (&lt;uuid&gt; can also be removed), or</dd> 
+<dt>b.</dt> 
+<dd>DON'T CHANGE! either &lt;name&gt; or &lt;uuid&gt;</dd>
 </dl>
+ 
+<pre># $EDITOR domain.xml
+</pre>
+<dl> 
+<dt>3.</dt> 
+<dd>create a domain from domain.xml, depending on whether following 2a or 2b respectively:</dd>
+</dl> <dl> 
+<dt>a.</dt> 
+<dd>the domain is going to be transient</dd> 
+<dt>b.</dt> 
+<dd>an existing persistent guest will run with a modified one-time configuration</dd>
 </dl>
-<dl>
+ 
+<pre># virsh create domain.xml
+</pre>
+<h3>define</h3>
+<p><b>Syntax:</b></p> 
+<pre>define FILE [--validate]
+</pre>
+<p>Define a domain from an XML &lt;file&gt;. Optionally, the format of the input XML file can be validated against an internal RNG schema with <i>--validate</i> (identical to using <a href="/docs/linux/man/1-virt-xml-validate/">virt-xml-validate</a>(1) tool). The domain definition is registered but not started. If domain is already running, the changes will take effect on the next boot.</p> <h3>desc</h3>
+<p><b>Syntax:</b></p> 
+<pre>desc domain [[--live] [--config] |
+   [--current]] [--title] [--edit] [--new-desc
+   New description or title message]
+</pre>
+<p>Show or modify description and title of a domain. These values are user fields that allow storing arbitrary textual data to allow easy identification of domains. Title should be short, although it's not enforced. (See also <b>metadata</b> that works with XML based domain metadata.)</p>
+<p>Flags <i>--live</i> or <i>--config</i> select whether this command works on live or persistent definitions of the domain. If both <i>--live</i> and <i>--config</i> are specified, the <i>--config</i> option takes precedence on getting the current description and both live configuration and config are updated while setting the description. <i>--current</i> is exclusive and implied if none of these was specified.</p>
+<p>Flag <i>--edit</i> specifies that an editor with the contents of current description or title should be opened and the contents saved back afterwards.</p>
+<p>Flag <i>--title</i> selects operation on the title field instead of description.</p>
+<p>If neither of <i>--edit</i> and <i>--new-desc</i> are specified the note or description is displayed instead of being modified.</p> <h3>destroy</h3>
+<p><b>Syntax:</b></p> 
+<pre>destroy domain [--graceful] [--remove-logs]
+</pre>
+<p>Immediately terminate the domain <i>domain</i>. This doesn't give the domain OS any chance to react, and it's the equivalent of ripping the power cord out on a physical machine. In most cases you will want to use the <b>shutdown</b> command instead. However, this does not delete any storage volumes used by the guest, and if the domain is persistent, it can be restarted later.</p>
+<p>If <i>domain</i> is transient, then the metadata of any snapshots will be lost once the guest stops running, but the snapshot contents still exist, and a new domain with the same name and UUID can restore the snapshot metadata with <b>snapshot-create</b>. Similarly, the metadata of any checkpoints will be lost, but can be restored with <b>checkpoint-create</b>.</p>
+<p>If <i>--graceful</i> is specified, don't resort to extreme measures (e.g. SIGKILL) when the guest doesn't stop after a reasonable timeout; return an error instead.</p>
+<p>If <i>--remove-logs</i> is specified, remove per <i>domain</i> log files. Not all deployment configuration can be supported.</p>
+<p>In case of QEMU the flag is only supported if virlogd is used to handle QEMU process output. Otherwise the flag is ignored.</p> <h3>domblkerror</h3>
+<p><b>Syntax:</b></p> 
+<pre>domblkerror domain
+</pre>
+<p>Show errors on block devices. This command usually comes handy when <b>domstate</b> command says that a domain was paused due to I/O error. The <b>domblkerror</b> command lists all block devices in error state and the error seen on each of them.</p> <h3>domblkinfo</h3>
+<p><b>Syntax:</b></p> 
+<pre>domblkinfo domain [block-device --all] [--human]
+</pre>
+<p>Get block device size info for a domain. A <i>block-device</i> corresponds to a unique target name (&lt;target dev='name'/&gt;) or source file (&lt;source file='name'/&gt;) for one of the disk devices attached to <i>domain</i> (see also <b>domblklist</b> for listing these names). If <i>--human</i> is set, the output will have a human readable output. If <i>--all</i> is set, the output will be a table showing all block devices size info associated with <i>domain</i>. The <i>--all</i> option takes precedence of the others.</p> <h3>domblklist</h3>
+<p><b>Syntax:</b></p> 
+<pre>domblklist domain [--inactive] [--details]
+</pre>
+<p>Print a table showing the brief information of all block devices associated with <i>domain</i>. If <i>--inactive</i> is specified, query the block devices that will be used on the next boot, rather than those currently in use by a running domain. If <i>--details</i> is specified, disk type and device value will also be printed. Other contexts that require a block device name (such as <i>domblkinfo</i> or <i>snapshot-create</i> for disk snapshots) will accept either target or unique source names printed by this command.</p> <h3>domblkstat</h3>
+<p><b>Syntax:</b></p> 
+<pre>domblkstat domain [block-device] [--human]
+</pre>
+<p>Get device block stats for a running domain. A <i>block-device</i> corresponds to a unique target name (&lt;target dev='name'/&gt;) or source file (&lt;source file='name'/&gt;) for one of the disk devices attached to <i>domain</i> (see also <b>domblklist</b> for listing these names). On a LXC or QEMU domain, omitting the <i>block-device</i> yields device block stats summarily for the entire domain.</p>
+<p>Use <i>--human</i> for a more human readable output.</p>
+<p>Availability of these fields depends on hypervisor. Unsupported fields are missing from the output. Other fields may appear if communicating with a newer version of libvirtd.</p>
+<p>Explanation of fields (fields appear in the following order):</p> <ul> <li>rd_req - count of read operations</li> <li>rd_bytes - count of read bytes</li> <li>wr_req - count of write operations</li> <li>wr_bytes - count of written bytes</li> <li>errs - error count</li> <li>flush_operations - count of flush operations</li> <li>rd_total_times - total time read operations took (ns)</li> <li>wr_total_times - total time write operations took (ns)</li> <li>flush_total_times - total time flush operations took (ns)</li> <li>&lt;-- other fields provided by hypervisor --&gt;</li>
+</ul><h3>domblkthreshold</h3>
+<p><b>Syntax:</b></p> 
+<pre>domblkthreshold domain dev threshold
+</pre>
+<p>Set the threshold value for delivering the block-threshold event. <i>dev</i> specifies the disk device target or backing chain element of given device using the 'target[1]' syntax. <i>threshold</i> is a scaled value of the offset. If the block device should write beyond that offset the event will be delivered.</p> <h3>domcontrol</h3>
+<p><b>Syntax:</b></p> 
+<pre>domcontrol domain
+</pre>
+<p>Returns state of an interface to VMM used to control a domain. For states other than &quot;ok&quot; or &quot;error&quot; the command also prints number of seconds elapsed since the control interface entered its current state.</p> <h3>domdirtyrate-calc</h3>
+<p><b>Syntax:</b></p> 
+<pre>domdirtyrate-calc &lt;domain&gt; [--seconds &lt;sec&gt;]
+   --mode=[page-sampling | dirty-bitmap | dirty-ring]
+</pre>
+<p>Calculate an active domain's memory dirty rate which may be expected by user in order to decide whether it's proper to be migrated out or not. The <b>seconds</b> parameter can be used to calculate dirty rate in a specific time which allows 60s at most now and would be default to 1s if missing. These three <i>page-sampling, dirty-bitmap, dirty-ring</i> modes are mutually exclusive and alternative when specify calculation mode, <i>page-sampling</i> is the default mode if missing. The calculated dirty rate information is available by calling 'domstats --dirtyrate'.</p> <h3>domdisplay</h3>
+<p><b>Syntax:</b></p> 
+<pre>domdisplay domain [--include-password] [[--type] type] [--all]
+</pre>
+<p>Output a URI which can be used to connect to the graphical display of the domain via VNC, SPICE or RDP. The particular graphical display type can be selected using the <b>type</b> parameter (e.g. &quot;vnc&quot;, &quot;spice&quot;, &quot;rdp&quot;). If <i>--include-password</i> is specified, the SPICE channel password will be included in the URI. If <i>--all</i> is specified, then all show all possible graphical displays, for a VM could have more than one graphical displays.</p> <h3>domdisplay-reload</h3>
+<p><b>Syntax:</b></p> 
+<pre>domdisplay-reload &lt;domain&gt; [--type &lt;type&gt;]
+</pre>
+<p>Reload the domain's graphical display. This reloads its TLS certificates without restarting the domain. <b>type</b> can be any constant from the <i>virDomainGraphicsReloadType</i> enum. By default any supported type is reloaded (so far only VNC).</p> <h3>domfsfreeze</h3>
+<p><b>Syntax:</b></p> 
+<pre>domfsfreeze domain [[--mountpoint] mountpoint...]
+</pre>
+<p>Freeze mounted filesystems within a running domain to prepare for consistent snapshots.</p>
+<p>The <i>--mountpoint</i> option takes a parameter <b>mountpoint</b>, which is a mount point path of the filesystem to be frozen. This option can occur multiple times. If this is not specified, every mounted filesystem is frozen.</p>
+<p>Note: <b>snapshot-create</b> command has a <i>--quiesce</i> option to freeze and thaw the filesystems automatically to keep snapshots consistent. <b>domfsfreeze</b> command is only needed when a user wants to utilize the native snapshot features of storage devices not supported by libvirt.</p> <h3>domfsinfo</h3>
+<p><b>Syntax:</b></p> 
+<pre>domfsinfo domain
+</pre>
+<p>Show a list of mounted filesystems within the running domain. The list contains mountpoints, names of a mounted device in the guest, filesystem types, and unique target names used in the domain XML (&lt;target dev='name'/&gt;).</p>
+<p>Note that this command requires a guest agent configured and running in the domain's guest OS.</p> <h3>domfsthaw</h3>
+<p><b>Syntax:</b></p> 
+<pre>domfsthaw domain [[--mountpoint] mountpoint...]
+</pre>
+<p>Thaw mounted filesystems within a running domain, which have been frozen by domfsfreeze command.</p>
+<p>The <i>--mountpoint</i> option takes a parameter <b>mountpoint</b>, which is a mount point path of the filesystem to be thawed. This option can occur multiple times. If this is not specified, every mounted filesystem is thawed.</p> <h3>domfstrim</h3>
+<p><b>Syntax:</b></p> 
+<pre>domfstrim domain [--minimum bytes] [--mountpoint mountPoint]
+</pre>
+<p>Issue a fstrim command on all mounted filesystems within a running domain. It discards blocks which are not in use by the filesystem. If <i>--minimum</i> <b>bytes</b> is specified, it tells guest kernel length of contiguous free range. Smaller than this may be ignored (this is a hint and the guest may not respect it). By increasing this value, the fstrim operation will complete more quickly for filesystems with badly fragmented free space, although not all blocks will be discarded. The default value is zero, meaning &quot;discard every free block&quot;. Moreover, if a user wants to trim only one mount point, it can be specified via optional <i>--mountpoint</i> parameter.</p> <h3>domhostname</h3>
+<p><b>Syntax:</b></p> 
+<pre>domhostname domain [--source lease|agent]
+</pre>
+<p>Returns the hostname of a domain, if the hypervisor makes it available.</p>
+<p>The <i>--source</i> argument specifies what data source to use for the hostnames, currently 'lease' to read DHCP leases or 'agent' to query the guest OS via an agent. If unspecified, driver returns the default method available (some drivers support only one type of source).</p> <h3>domid</h3>
+<p><b>Syntax:</b></p> 
+<pre>domid domain-name-or-uuid
+</pre>
+<p>Convert a domain name (or UUID) to a domain id</p> <h3>domif-getlink</h3>
+<p><b>Syntax:</b></p> 
+<pre>domif-getlink domain interface-device [--config]
+</pre>
+<p>Query link state of the domain's virtual interface. If <i>--config</i> is specified, query the persistent configuration, for compatibility purposes, <i>--persistent</i> is alias of <i>--config</i>.</p>
+<p><i>interface-device</i> can be the interface's target name or the MAC address.</p> <h3>domif-setlink</h3>
+<p><b>Syntax:</b></p> 
+<pre>domif-setlink domain interface-device state [--config] [--print-xml]
+</pre>
+<p>Modify link state of the domain's virtual interface. Possible values for state are &quot;up&quot; and &quot;down&quot;. If <i>--config</i> is specified, only the persistent configuration of the domain is modified, for compatibility purposes, <i>--persistent</i> is alias of <i>--config</i>. <i>interface-device</i> can be the interface's target name or the MAC address.</p>
+<p>If <i>--print-xml</i> is specified, then the XML used to update the interface is printed instead.</p> <h3>domifaddr</h3>
+<p><b>Syntax:</b></p> 
+<pre>domifaddr domain [interface] [--full]
+   [--source lease|agent|arp]
+</pre>
+<p>Get a list of interfaces of a running domain along with their IP and MAC addresses, or limited output just for one interface if <i>interface</i> is specified. Note that <i>interface</i> can be driver dependent, it can be the name within guest OS or the name you would see in domain XML. Moreover, the whole command may require a guest agent to be configured for the queried domain under some hypervisors, notably QEMU.</p>
+<p>If <i>--full</i> is specified, the interface name and MAC address is always displayed when the interface has multiple IP addresses or aliases; otherwise, only the interface name and MAC address is displayed for the first name and MAC address with &quot;-&quot; for the others using the same name and MAC address.</p>
+<p>The <i>--source</i> argument specifies what data source to use for the addresses, currently 'lease' to read DHCP leases, 'agent' to query the guest OS via an agent, or 'arp' to get IP from host's arp tables. If unspecified, 'lease' is the default.</p> <h3>backup-begin</h3>
+<p><b>Syntax:</b></p> 
+<pre>backup-begin domain [backupxml] [checkpointxml] [--reuse-external]
+    [--preserve-domain-on-shutdown]
+</pre>
+<p>Begin a new backup job. If <i>backupxml</i> is omitted, this defaults to a full backup using a push model to filenames generated by libvirt; supplying XML allows fine-tuning such as requesting an incremental backup relative to an earlier checkpoint, controlling which disks participate or which filenames are involved, or requesting the use of a pull model backup. The <i>backup-dumpxml</i> command shows any resulting values assigned by libvirt. For more information on backup XML, see: &lt;https://libvirt.org/formatbackup.html&gt;</p>
+<p>If <i>--reuse-external</i> is used it instructs libvirt to reuse temporary and output files provided by the user in <i>backupxml</i>.</p>
+<p>When the <i>--preserve-domain-on-shutdown</i> flag is used libvirt will not terminate the VM if the guest OS shuts down while the backup is running. The VM will be instead kept in VIR_DOMAIN_PAUSED state until the backup job finishes. The vm can be also resumed in order to boot again.</p>
+<p>If <i>checkpointxml</i> is specified, a second file with a top-level element of <i>domaincheckpoint</i> is used to create a simultaneous checkpoint, for doing a later incremental backup relative to the time the backup was created. See <i>checkpoint-create</i> for more details on checkpoints.</p>
+<p>This command returns as soon as possible, and the backup job runs in the background; the progress of a push model backup can be checked with <i>domjobinfo</i> or by waiting for an event with <i>event</i> (the progress of a pull model backup is under the control of whatever third party connects to the NBD export). The job is ended with <i>domjobabort</i>.</p> <h3>backup-dumpxml</h3>
+<p><b>Syntax:</b></p> 
+<pre>backup-dumpxml [--xpath EXPRESSION] [--wrap] domain
+</pre>
+<p>Output XML describing the current backup job.</p>
+<p>If the <b>--xpath</b> argument provides an XPath expression, it will be evaluated against the output XML and only those matching nodes will be printed. The default behaviour is to print each matching node as a standalone document, however, for ease of additional processing, the <b>--wrap</b> argument will cause the matching node to be wrapped in a common root node.</p> <h3>domiflist</h3>
+<p><b>Syntax:</b></p> 
+<pre>domiflist domain [--inactive]
+</pre>
+<p>Print a table showing the brief information of all virtual interfaces associated with <i>domain</i>. If <i>--inactive</i> is specified, query the virtual interfaces that will be used on the next boot, rather than those currently in use by a running domain. Other contexts that require a MAC address of virtual interface (such as <i>detach-interface</i> or <i>domif-setlink</i>) will accept the MAC address printed by this command.</p> <h3>domifstat</h3>
+<p><b>Syntax:</b></p> 
+<pre>domifstat domain interface-device
+</pre>
+<p>Get network interface stats for a running domain. The network interface stats are only available for interfaces that have a physical source interface. This does not include, for example, a 'user' interface type since it is a virtual LAN with NAT to the outside world. <i>interface-device</i> can be the interface target by name or MAC address. Please note, for an unmanaged <i>ethernet</i> type returned stats might have RX/TX swapped.</p> <h3>domiftune</h3>
+<p><b>Syntax:</b></p> 
+<pre>domiftune domain interface-device [[--config] [--live] | [--current]]
+   [*--inbound average,peak,burst,floor*]
+   [*--outbound average,peak,burst*]
+</pre>
+<p>Set or query the domain's network interface's bandwidth parameters. <i>interface-device</i> can be the interface's target name (&lt;target dev='name'/&gt;), or the MAC address.</p>
+<p>If no <i>--inbound</i> or <i>--outbound</i> is specified, this command will query and show the bandwidth settings. Otherwise, it will set the inbound or outbound bandwidth. <i>average,peak,burst,floor</i> is the same as in command <i>attach-interface</i>. Values for <i>average</i>, <i>peak</i> and <i>floor</i> are expressed in kiB per second, while <i>burst</i> is expressed in kiB in a single burst at <i>peak</i> speed as described in the Network XML documentation at &lt;https://libvirt.org/formatnetwork.html#quality-of-service&gt;.</p>
+<p>To clear inbound or outbound settings, use <i>--inbound</i> or <i>--outbound</i> respectfully with average value of zero.</p>
+<p>If <i>--live</i> is specified, affect a running guest. If <i>--config</i> is specified, affect the next start of a persistent guest. If <i>--current</i> is specified, it is equivalent to either <i>--live</i> or <i>--config</i>, depending on the current state of the guest. Both <i>--live</i> and <i>--config</i> flags may be given, but <i>--current</i> is exclusive. If no flag is specified, behavior is different depending on hypervisor.</p> <h3>domifannounce</h3>
+<p><b>Syntax</b></p> 
+<pre>domifannounce domain [interface-device] [parameters]
+</pre>
+<p>Request that a domain inject &quot;gratuitous&quot; ARP responses into the outbound data stream of a specific network interface of the domain (or if no interface-device is given, inject ARP responses on the outbound data stream of all interfaces of the domain). This can be helpful to re-sync network switches in the broadcast domain of said interfaces when the network topology has changed. This is usually done automatically when a domain is started, or after it has migrated (for example, that is the behavior of QEMU), but a more complicated setup where the topology changes around an already active domain (or possibly all the plumbing isn't yet connected and passing traffic at the time the automatic announcement takes place) might benefit from a manually triggered announce.</p>
+<p>The optional parameters are:</p> <ul> <li><i>--initial n</i> <p>initial delay before first announcement (milliseconds) default: 50</p> </li> <li><i>--max n</i> <p>maximum delay between announcements (milliseconds) default: 550</p> </li> <li><i>--rounds n</i> <p>total number of announcements default: 5</p> </li> <li><i>--step n</i> <p>increment added to delay (milliseconds) after each announcement default 50</p> </li>
+</ul><h3>dominfo</h3>
+<p><b>Syntax:</b></p> 
+<pre>dominfo domain
+</pre>
+<p>Returns basic information about the domain.</p> <h3>domjobabort</h3>
+<p><b>Syntax:</b></p> 
+<pre>domjobabort domain [--postcopy]
+</pre>
+<p>Abort the currently running domain job.</p>
+<p>When the job to be aborted is a migration which entered post-copy mode, it cannot be aborted as none of the hosts involved in migration has a complete state of the domain. Optional <i>--postcopy</i> can be used to interrupt such migration although doing so may effectively suspend the domain until the migration is resumed (see also <i>--postcopy-resume</i> option of <b>migrate</b>).</p> <h3>domjobinfo</h3>
+<p><b>Syntax:</b></p> 
+<pre>domjobinfo domain [--completed [--keep-completed]] [--anystats] [--rawstats]
+</pre>
+<p>Returns information about jobs running on a domain. <i>--completed</i> tells virsh to return information about a recently finished job. Statistics of a completed job are automatically destroyed once read (unless <i>--keep-completed</i> is used) or when libvirtd is restarted.</p>
+<p>Normally only statistics for running and successful completed jobs are printed. <i>--anystats</i> can be used to also display statistics for failed jobs.</p>
+<p>In case <i>--rawstats</i> is used, all fields are printed as received from the server without any attempts to interpret the data. The &quot;Job type:&quot; field is special, since it's reported by the API and not part of stats.</p>
+<p>Note that time information returned for completed migrations may be completely irrelevant unless both source and destination hosts have synchronized time (i.e., NTP daemon is running on both of them).</p> <h3>domlaunchsecinfo</h3>
+<p><b>Syntax:</b></p> 
+<pre>domlaunchsecinfo domain
+</pre>
+<p>Returns information about the launch security parameters associated with a running domain.</p>
+<p>The set of parameters reported will vary depending on which type of launch security protection is active. If none is active, no parameters will be reported.</p> <h3>domsetlaunchsecstate</h3>
+<p><b>Syntax:</b></p> 
+<pre>domsetlaunchsecstate domain --secrethdr hdr-filename
+    --secret secret-filename [--set-address address]
+</pre>
+<p>Set a launch security secret in the guest's memory. The guest must have a launchSecurity type enabled in its configuration and be in a paused state. On success, the guest can be transitioned to a running state. On failure, the guest should be destroyed.</p>
+<p><i>--secrethdr</i> specifies a filename containing the base64-encoded secret header. The header includes artifacts needed by the hypervisor firmware to recover the plain text of the launch secret. <i>--secret</i> specifies the filename containing the base64-encoded encrypted launch secret.</p>
+<p>The <i>--set-address</i> option can be used to specify a physical address within the guest's memory to set the secret. If not specified, the address will be determined by the hypervisor.</p> <h3>dommemstat</h3>
+<p><b>Syntax:</b></p> 
+<pre>dommemstat domain [--period seconds] [[--config] [--live] | [--current]]
+</pre>
+<p>Get memory stats for a running domain.</p>
+<p>Availability of these fields depends on hypervisor. Unsupported fields are missing from the output. Other fields may appear if communicating with a newer version of libvirtd.</p>
+<p>Explanation of fields:</p> <ul> <li><b>swap_in</b> - The amount of data read from swap space (in KiB)</li> <li><b>swap_out</b> - The amount of memory written out to swap space (in KiB)</li> <li><b>major_fault</b> - The number of page faults where disk IO was required</li> <li><b>minor_fault</b> - The number of other page faults</li> <li><b>unused</b> - The amount of memory left unused by the system (in KiB)</li> <li><b>available</b> - The amount of usable memory as seen by the domain (in KiB)</li> <li><b>actual</b> - Current balloon value (in KiB)</li> <li><b>rss</b> - Resident Set Size of the running domain's process (in KiB)</li> <li><b>usable</b> - The amount of memory which can be reclaimed by balloon without causing host swapping (in KiB)</li> <li><b>last-update</b> - Timestamp of the last update of statistics (in seconds)</li> <li><b>disk_caches</b> - The amount of memory that can be reclaimed without additional I/O, typically disk caches (in KiB)</li> <li><b>hugetlb_pgalloc</b> - The number of successful huge page allocations initiated from within the domain</li> <li><b>hugetlb_pgfail</b> - The number of failed huge page allocations initiated from within the domain</li>
+</ul><p>For QEMU/KVM with a memory balloon, setting the optional <i>--period</i> to a value larger than 0 in seconds will allow the balloon driver to return additional statistics which will be displayed by subsequent <b>dommemstat</b> commands. Setting the <i>--period</i> to 0 will stop the balloon driver collection, but does not clear the statistics in the balloon driver. Requires at least QEMU/KVM 1.5 to be running on the host.</p>
+<p>The <i>--live</i>, <i>--config</i>, and <i>--current</i> flags are only valid when using the <i>--period</i> option in order to set the collection period for the balloon driver. If <i>--live</i> is specified, only the running guest collection period is affected. If <i>--config</i> is specified, affect the next start of a persistent guest. If <i>--current</i> is specified, it is equivalent to either <i>--live</i> or <i>--config</i>, depending on the current state of the guest.</p>
+<p>Both <i>--live</i> and <i>--config</i> flags may be given, but <i>--current</i> is exclusive. If no flag is specified, behavior is different depending on the guest state.</p> <h3>domname</h3>
+<p><b>Syntax:</b></p> 
+<pre>domname domain-id-or-uuid
+</pre>
+<p>Convert a domain Id (or UUID) to domain name</p> <h3>dompmsuspend</h3>
+<p><b>Syntax:</b></p> 
+<pre>dompmsuspend domain target [--duration]
+</pre>
+<p>Suspend a running domain into one of these states (possible <i>target</i> values):</p> <ul> <li><b>mem</b> - equivalent of S3 ACPI state</li> <li><b>disk</b> - equivalent of S4 ACPI state</li> <li><b>hybrid</b> - RAM is saved to disk but not powered off</li>
+</ul><p>The <i>--duration</i> argument specifies number of seconds before the domain is woken up after it was suspended (see also <b>dompmwakeup</b>). Default is 0 for unlimited suspend time. (This feature isn't currently supported by any hypervisor driver and 0 should be used.).</p>
+<p>Note that this command requires a guest agent configured and running in the domain's guest OS.</p>
+<p>Beware that at least for QEMU, the domain's process will be terminated when target disk is used and a new process will be launched when libvirt is asked to wake up the domain. As a result of this, any runtime changes, such as device hotplug or memory settings, are lost unless such changes were made with <i>--config</i> flag.</p> <h3>dompmwakeup</h3>
+<p><b>Syntax:</b></p> 
+<pre>dompmwakeup domain
+</pre>
+<p>Wakeup a domain from pmsuspended state (either suspended by dompmsuspend or from the guest itself). Injects a wakeup into the guest that is in pmsuspended state, rather than waiting for the previously requested duration (if any) to elapse. This operation does not necessarily fail if the domain is running.</p> <h3>domrename</h3>
+<p><b>Syntax:</b></p> 
+<pre>domrename domain new-name
+</pre>
+<p>Rename a domain. This command changes current domain name to the new name specified in the second argument.</p>
+<p><b>Note</b>: Domain must be inactive.</p> <h3>domstate</h3>
+<p><b>Syntax:</b></p> 
+<pre>domstate domain [--reason]
+</pre>
+<p>Returns state about a domain. <i>--reason</i> tells virsh to also print reason for the state.</p> <h3>domstats</h3>
+<p><b>Syntax:</b></p> 
+<pre>domstats [--raw] [--enforce] [--backing] [--nowait] [--state]
+   [--cpu-total] [--balloon] [--vcpu] [--interface]
+   [--block] [--perf] [--iothread] [--memory] [--dirtyrate] [--vm]
+   [[--list-active] [--list-inactive]
+    [--list-persistent] [--list-transient] [--list-running]y
+    [--list-paused] [--list-shutoff] [--list-other]] | [domain ...]
+</pre>
+<p>Get statistics for multiple or all domains. Without any argument this command prints all available statistics for all domains.</p>
+<p>The list of domains to gather stats for can be either limited by listing the domains as a space separated list, or by specifying one of the filtering flags <i>--list-NNN</i>. (The approaches can't be combined.)</p>
+<p>By default some of the returned fields may be converted to more human friendly values by a set of pretty-printers. To suppress this behavior use the <i>--raw</i> flag.</p>
+<p>The individual statistics groups are selectable via specific flags. By default all supported statistics groups are returned. Supported statistics groups flags are: <i>--state</i>, <i>--cpu-total</i>, <i>--balloon</i>, <i>--vcpu</i>, <i>--interface</i>, <i>--block</i>, <i>--perf</i>, <i>--iothread</i>, <i>--memory</i>, <i>--dirtyrate</i>, <i>--vm</i>.</p>
+<p>Note that - depending on the hypervisor type and version or the domain state - not all of the following statistics may be returned.</p>
+<p>When selecting the <i>--state</i> group the following fields are returned:</p> <ul> <li><b>state.state</b> - state of the VM, returned as number from virDomainState enum</li> <li><b>state.reason</b> - reason for entering given state, returned as int from virDomain*Reason enum corresponding to given state</li>
+</ul><p><i>--cpu-total</i> returns:</p> <ul> <li><b>cpu.time</b> - total cpu time spent for this domain in nanoseconds</li> <li><b>cpu.user</b> - user cpu time spent in nanoseconds</li> <li><b>cpu.system</b> - system cpu time spent in nanoseconds</li> <li><b>cpu.haltpoll.success.time</b> - cpu halt polling success time spent in nanoseconds</li> <li><b>cpu.haltpoll.fail.time</b> - cpu halt polling fail time spent in nanoseconds</li> <li><b>cpu.cache.monitor.count</b> - the number of cache monitors for this domain</li> <li><b>cpu.cache.monitor.&lt;num&gt;.name</b> - the name of cache monitor &lt;num&gt;</li> <li><b>cpu.cache.monitor.&lt;num&gt;.vcpus</b> - vcpu list of cache monitor &lt;num&gt;</li> <li><b>cpu.cache.monitor.&lt;num&gt;.bank.count</b> - the number of cache banks in cache monitor &lt;num&gt;</li> <li><b>cpu.cache.monitor.&lt;num&gt;.bank.&lt;index&gt;.id</b> - host allocated cache id for bank &lt;index&gt; in cache monitor &lt;num&gt;</li> <li><b>cpu.cache.monitor.&lt;num&gt;.bank.&lt;index&gt;.bytes</b> - the number of bytes of last level cache that the domain is using on cache bank &lt;index&gt;</li>
+</ul><p><i>--balloon</i> returns:</p> <ul> <li><b>balloon.current</b> - the memory in KiB currently used</li> <li><b>balloon.maximum</b> - the maximum memory in KiB allowed</li> <li><b>balloon.swap_in</b> - the amount of data read from swap space (in KiB)</li> <li><b>balloon.swap_out</b> - the amount of memory written out to swap space (in KiB)</li> <li><b>balloon.major_fault</b> - the number of page faults when disk IO was required</li> <li><b>balloon.minor_fault</b> - the number of other page faults</li> <li><b>balloon.unused</b> - the amount of memory left unused by the system (in KiB)</li> <li><b>balloon.available</b> - the amount of usable memory as seen by the domain (in KiB)</li> <li><b>balloon.rss</b> - Resident Set Size of running domain's process (in KiB)</li> <li><b>balloon.usable</b> - the amount of memory which can be reclaimed by balloon without causing host swapping (in KiB)</li> <li><b>balloon.last-update</b> - timestamp of the last update of statistics (in seconds)</li> <li><b>balloon.disk_caches</b> - the amount of memory that can be reclaimed without additional I/O, typically disk (in KiB)</li> <li><b>balloon.hugetlb_pgalloc</b> - the number of successful huge page allocations from inside the domain via virtio balloon</li> <li><b>balloon.hugetlb_pgfail</b> - the number of failed huge page allocations from inside the domain via virtio balloon</li>
+</ul><p><i>--vcpu</i> returns:</p> <ul> <li><b>vcpu.current</b> - current number of online virtual CPUs</li> <li><b>vcpu.maximum</b> - maximum number of online virtual CPUs</li> <li><b>vcpu.&lt;num&gt;.state</b> - state of the virtual CPU &lt;num&gt;, as number from virVcpuState enum</li> <li><b>vcpu.&lt;num&gt;.time</b> - virtual cpu time spent by virtual CPU &lt;num&gt; (in nanoseconds)</li> <li><b>vcpu.&lt;num&gt;.wait</b> - time the vCPU &lt;num&gt; thread was waiting in the runqueue as the scheduler has something else running ahead of it (in nanoseconds), requires CONFIG_SCHED_INFO on Linux</li> <li><b>vcpu.&lt;num&gt;.halted</b> - virtual CPU &lt;num&gt; is halted: yes or no (may indicate the processor is idle or even disabled, depending on the architecture)</li> <li><b>vcpu.&lt;num&gt;.delay</b> - time the vCPU &lt;num&gt; thread was waiting in the runqueue as the scheduler has something else running ahead of it (in nanoseconds). Exposed to the VM as a steal time.</li>
+</ul><p>This group of statistics also reports additional hypervisor-originating per-vCPU stats. The hypervisor-specific statistics in this group have the following naming scheme:</p> <p><b>vcpu.&lt;num&gt;.$NAME.$TYPE</b></p>
+<dl> 
+<dt><b><b>$NAME</b></b></dt> 
+<dd>name of the statistics field provided by the hypervisor</dd> 
+<dt><b><b>$TYPE</b></b></dt> 
+<dd>Type of the value. The following types are returned:</dd>
+</dl> <dl> 
+<dt><b><b>cur</b></b></dt> 
+<dd>current instant value</dd> 
+<dt><b><b>sum</b></b></dt> 
+<dd>aggregate value</dd> 
+<dt><b><b>max</b></b></dt> 
+<dd>peak value</dd>
 </dl>
-<dt><code>cd</code> [<i>directory</i>]</dt>
-<dd> Will change current directory to <i>directory</i>. The default directory for the <code>cd</code> command is the home directory or, if there is no <i></i><i>HOME</i><i></i> variable in the environment, the root directory. </dd>
-<p> This command is only available in interactive mode.</p>
-<dt><code>pwd</code></dt>
-<dd> Will print the current directory.</dd>
-<dt><code>connect</code> [<i></i><i>URI</i><i></i>] [<i>--readonly</i>]</dt>
-<dd> (Re)-Connect to the hypervisor. When the shell is first started, this is automatically run with the <i></i><i>URI</i><i></i> parameter requested by the <tt>&quot;-c&quot;</tt> option on the command line. The <i></i><i>URI</i><i></i> parameter specifies how to connect to the hypervisor. The documentation page at &lt;<a rel="nofollow" href="http://libvirt.org/uri.html">http://libvirt.org/uri.html</a>&gt; list the values supported, but the most common are:</dd>
-<dl>
-<dl>
-<dt><a href="xen:///">xen:///</a></dt>
-<dd> this is used to connect to the local Xen hypervisor</dd>
-<dt><a href="qemu:///system">qemu:///system</a></dt>
-<dd> connect locally as root to the daemon supervising QEMU and KVM domains</dd>
-<dt><a href="qemu:///session">qemu:///session</a></dt>
-<dd> connect locally as a normal user to his own set of QEMU and KVM domains</dd>
-<dt><a href="lxc:///">lxc:///</a></dt>
-<dd> connect to a local linux container</dd></dl>
+<p>The returned value may be either an unsigned long long or a boolean. Meaning is hypervisor specific. Please see the disclaimer for the <i>--vm</i> group which also consists of hypervisor-specific stats.</p>
+<p><i>--interface</i> returns:</p> <ul> <li><b>net.count</b> - number of network interfaces on this domain</li> <li><b>net.&lt;num&gt;.name</b> - name of the interface &lt;num&gt;</li> <li><b>net.&lt;num&gt;.rx.bytes</b> - number of bytes received</li> <li><b>net.&lt;num&gt;.rx.pkts</b> - number of packets received</li> <li><b>net.&lt;num&gt;.rx.errs</b> - number of receive errors</li> <li><b>net.&lt;num&gt;.rx.drop</b> - number of receive packets dropped</li> <li><b>net.&lt;num&gt;.tx.bytes</b> - number of bytes transmitted</li> <li><b>net.&lt;num&gt;.tx.pkts</b> - number of packets transmitted</li> <li><b>net.&lt;num&gt;.tx.errs</b> - number of transmission errors</li> <li><b>net.&lt;num&gt;.tx.drop</b> - number of transmit packets dropped</li>
+</ul><p><i>--perf</i> returns the statistics of all enabled perf events:</p> <ul> <li><b>perf.cmt</b> - the cache usage in Byte currently used</li> <li><b>perf.mbmt</b> - total system bandwidth from one level of cache</li> <li><b>perf.mbml</b> - bandwidth of memory traffic for a memory controller</li> <li><b>perf.cpu_cycles</b> - the count of cpu cycles (total/elapsed)</li> <li><b>perf.instructions</b> - the count of instructions</li> <li><b>perf.cache_references</b> - the count of cache hits</li> <li><b>perf.cache_misses</b> - the count of caches misses</li> <li><b>perf.branch_instructions</b> - the count of branch instructions</li> <li><b>perf.branch_misses</b> - the count of branch misses</li> <li><b>perf.bus_cycles</b> - the count of bus cycles</li> <li><b>perf.stalled_cycles_frontend</b> - the count of stalled frontend cpu cycles</li> <li><b>perf.stalled_cycles_backend</b> - the count of stalled backend cpu cycles</li> <li><b>perf.ref_cpu_cycles</b> - the count of ref cpu cycles</li> <li><b>perf.cpu_clock</b> - the count of cpu clock time</li> <li><b>perf.task_clock</b> - the count of task clock time</li> <li><b>perf.page_faults</b> - the count of page faults</li> <li><b>perf.context_switches</b> - the count of context switches</li> <li><b>perf.cpu_migrations</b> - the count of cpu migrations</li> <li><b>perf.page_faults_min</b> - the count of minor page faults</li> <li><b>perf.page_faults_maj</b> - the count of major page faults</li> <li><b>perf.alignment_faults</b> - the count of alignment faults</li> <li><b>perf.emulation_faults</b> - the count of emulation faults</li>
+</ul><p>See the <b>perf</b> command for more details about each event.</p>
+<p><i>--block</i> returns information about disks associated with each domain. Using the <i>--backing</i> flag extends this information to cover all resources in the backing chain, rather than the default of limiting information to the active layer for each guest disk. Information listed includes:</p> <ul> <li><b>block.count</b> - number of block devices being listed</li> <li><b>block.&lt;num&gt;.name</b> - name of the target of the block device &lt;num&gt; (the same name for multiple entries if <i>--backing</i> is present)</li> <li><b>block.&lt;num&gt;.backingIndex</b> - when <i>--backing</i> is present, matches up with the &lt;backingStore&gt; index listed in domain XML for backing files</li> <li><b>block.&lt;num&gt;.path</b> - file source of block device &lt;num&gt;, if it is a local file or block device</li> <li><b>block.&lt;num&gt;.rd.reqs</b> - number of read requests</li> <li><b>block.&lt;num&gt;.rd.bytes</b> - number of read bytes</li> <li><b>block.&lt;num&gt;.rd.times</b> - total time (ns) spent on reads</li> <li><b>block.&lt;num&gt;.wr.reqs</b> - number of write requests</li> <li><b>block.&lt;num&gt;.wr.bytes</b> - number of written bytes</li> <li><b>block.&lt;num&gt;.wr.times</b> - total time (ns) spent on writes</li> <li><b>block.&lt;num&gt;.fl.reqs</b> - total flush requests</li> <li><b>block.&lt;num&gt;.fl.times</b> - total time (ns) spent on cache flushing</li> <li><b>block.&lt;num&gt;.errors</b> - Xen only: the 'oo_req' value</li> <li><b>block.&lt;num&gt;.allocation</b> - offset of highest written sector in bytes</li> <li><b>block.&lt;num&gt;.capacity</b> - logical size of source file in bytes</li> <li><b>block.&lt;num&gt;.physical</b> - physical size of source file in bytes</li> <li><b>block.&lt;num&gt;.threshold</b> - threshold (in bytes) for delivering the VIR_DOMAIN_EVENT_ID_BLOCK_THRESHOLD event. See domblkthreshold.</li> <li><b>block.&lt;num&gt;.limits.request_alignment</b> - Alignment requirement for requests in bytes</li> <li><b>block.&lt;num&gt;.limits.discard_max</b> - Maximum number of bytes that can be discarded at once</li> <li><b>block.&lt;num&gt;.limits.discard_alignment</b> - Optimal alignment for discard requests in bytes</li> <li><b>block.&lt;num&gt;.limits.write_zeroes_max</b> - Maximum number of bytes that can be zeroed out at once</li> <li><b>block.&lt;num&gt;.limits.write_zeroes_alignment</b> - Optimal alignment for write_zeroes requests in bytes</li> <li><b>block.&lt;num&gt;.limits.transfer_optimal</b> - Optimal transfer length in bytes</li> <li><b>block.&lt;num&gt;.limits.transfer_max</b> - Maximal transfer length in bytes</li> <li><b>block.&lt;num&gt;.limits.transfer_hw_max</b> - Maximal hardware transfer length of requests bypassing kernel IO scheduler in bytes</li> <li><b>block.&lt;num&gt;.limits.iov_max</b> - Maximum number of scatter/gather elements</li> <li><b>block.&lt;num&gt;.limits.iov_hw_max</b> - Maximal number of scatter/gather elements of requests bypassing kernel IO scheduler</li> <li><b>block.&lt;num&gt;.limits.memory_alignment_minimal</b> - memory alignment in bytes so that no bounce buffer is needed</li> <li><b>block.&lt;num&gt;.limits.memory_alignment_optimal</b> - memory alignment in bytes that is used for bounce buffers</li> <li><b>block.&lt;num&gt;.timed_group.count</b> - number of blocks of timed group statistics</li> <li><b>block.&lt;num&gt;.timed_group.&lt;num&gt;.interval_length</b> - The time interval in seconds for which the statistics in this group were collected.</li> <li><b>block.&lt;num&gt;.timed_group.&lt;num&gt;.rd_latency_min</b> - minimum latency of read operations in the defined interval in nanoseconds</li> <li><b>block.&lt;num&gt;.timed_group.&lt;num&gt;.rd_latency_max</b> - maximum latency of read operations in the defined interval in nanoseconds</li> <li><b>block.&lt;num&gt;.timed_group.&lt;num&gt;.rd_latency_avg</b> - average latency of read operations in the defined interval in nanoseconds</li> <li><b>block.&lt;num&gt;.timed_group.&lt;num&gt;.wr_latency_min</b> - minimum latency of write operations in the defined interval in nanoseconds</li> <li><b>block.&lt;num&gt;.timed_group.&lt;num&gt;.wr_latency_max</b> - maximum latency of write operations in the defined interval in nanoseconds</li> <li><b>block.&lt;num&gt;.timed_group.&lt;num&gt;.wr_latency_avg</b> - average latency of write operations in the defined interval in nanoseconds</li> <li><b>block.&lt;num&gt;.timed_group.&lt;num&gt;.zone_append_latency_min</b> - minimum latency of zone append operations in the defined interval in nanoseconds</li> <li><b>block.&lt;num&gt;.timed_group.&lt;num&gt;.zone_append_latency_max</b> - maximum latency of zone append operations in the defined interval in nanoseconds</li> <li><b>block.&lt;num&gt;.timed_group.&lt;num&gt;.zone_append_latency_avg</b> - average latency of zone append operations in the defined interval in nanoseconds</li> <li><b>block.&lt;num&gt;.timed_group.&lt;num&gt;.flush_latency_min</b> - minimum latency of flush operations in the defined interval in nanoseconds</li> <li><b>block.&lt;num&gt;.timed_group.&lt;num&gt;.flush_latency_max</b> - maximum latency of flush operations in the defined interval in nanoseconds</li> <li><b>block.&lt;num&gt;.timed_group.&lt;num&gt;.flush_latency_avg</b> - average latency of flush operations in the defined interval in nanoseconds</li> <li><b>block.&lt;num&gt;.timed_group.&lt;num&gt;.rd_queue_depth_avg</b> - average number of pending read operations in the defined interval</li> <li><b>block.&lt;num&gt;.timed_group.&lt;num&gt;.wr_queue_depth_avg</b> - average number of pending write operations in the defined interval</li> <li><b>block.&lt;num&gt;.timed_group.&lt;num&gt;.zone_append_queue_depth_avg</b> - average number of pending zone append operations in the defined interval</li> <li><b>block.&lt;num&gt;.latency_histogram.&lt;type&gt;.bin.count</b> - number of bins in latency histogram. &lt;type&gt; is one of <b>read</b>, <b>write</b>, <b>zone_append</b>, or <b>flush</b></li> <li><b>block.&lt;num&gt;.latency_histogram.&lt;type&gt;.bin.&lt;num&gt;.start</b> start boundary of a latency histogram bin in nanoseconds of given operation duration</li> <li><b>block.&lt;num&gt;.latency_histogram.&lt;type&gt;.bin.&lt;num&gt;.value</b> current number of events corresponding to the given bin and type</li>
+</ul><p><i>--iothread</i> returns information about IOThreads on the running guest if supported by the hypervisor.</p>
+<p>The &quot;poll-max-ns&quot; for each thread is the maximum nanoseconds to allow each polling interval to occur. A polling interval is a period of time allowed for a thread to process data before being the guest gives up its CPU quantum back to the host. A value set too small will not allow the IOThread to run long enough on a CPU to process data. A value set too high will consume too much CPU time per IOThread failing to allow other threads running on the CPU to get time. The polling interval is not available for statistical purposes.</p> <dl> 
+<dt>•</dt> 
+
+</dl> <dl> 
+<dt><b><b>iothread.count</b> - maximum number of IOThreads in the subsequent list</b></dt> 
+<dd>as unsigned int. Each IOThread in the list will will use it's iothread_id value as the &lt;id&gt;. There may be fewer &lt;id&gt; entries than the iothread.count value if the polling values are not supported.</dd>
 </dl>
-<dl>
-<dd>
-<p> To find the currently used URI, check the <i>uri</i> command documented below. </p>
-<p> For remote access see the documentation page at &lt;<a rel="nofollow" href="http://libvirt.org/uri.html">http://libvirt.org/uri.html</a>&gt; on how to make URIs. The <i>--readonly</i> option allows for read-only connection</dd></dl>
-<dt><code>uri</code></dt>
-<dd> Prints the hypervisor canonical URI, can be useful in shell mode.</dd>
-<dt><code>hostname</code></dt>
-<dd> Print the hypervisor hostname.</dd>
-<dt><code>sysinfo</code></dt>
-<dd> Print the XML representation of the hypervisor sysinfo, if available.</dd>
-<dt><code>nodeinfo</code></dt>
-<dd> Returns basic information about the node, like number and type of CPU, and size of the physical memory. The output corresponds to virNodeInfo structure. Specifically, the &#8220;CPU socket(s)&#8221; field means number of CPU sockets per NUMA cell. The information libvirt displays is dependent upon what each architecture may provide.</dd>
-<dt><code>nodecpumap</code> [<i>--pretty</i>]</dt>
-<dd> Displays the node&#8217;s total number of CPUs, the number of online CPUs and the list of online CPUs. </dd>
-<p> With <i>--pretty</i> the online CPUs are printed as a range instead of a list.</p>
-<dt><code>nodecpustats</code> [<i>cpu</i>] [<i>--percent</i>]</dt>
-<dd> Returns cpu stats of the node. If <i>cpu</i> is specified, this will print the specified cpu statistics only. If <i>--percent</i> is specified, this will print the percentage of each kind of cpu statistics during 1 second.</dd>
-<dt><code>nodememstats</code> [<i>cell</i>]</dt>
-<dd> Returns memory stats of the node. If <i>cell</i> is specified, this will print the specified cell statistics only.</dd>
-<dt><code>nodesuspend</code> [<i>target</i>] [<i>duration</i>]</dt>
-<dd> Puts the node (host machine) into a system-wide sleep state and schedule the node&#8217;s Real-Time-Clock interrupt to resume the node after the time duration specified by <i>duration</i> is out. <i>target</i> specifies the state to which the host will be suspended to, it can be &#8220;mem&#8221; (suspend to RAM), &#8220;disk&#8221; (suspend to disk), or &#8220;hybrid&#8221; (suspend to both RAM and disk). <i>duration</i> specifies the time duration in seconds for which the host has to be suspended, it should be at least 60 seconds.</dd>
-<dt><code>node-memory-tune</code> [<i>shm-pages-to-scan</i>] [<i>shm-sleep-millisecs</i>] [<i>shm-merge-across-nodes</i>]</dt>
-<dd> Allows you to display or set the node memory parameters. <i>shm-pages-to-scan</i> can be used to set the number of pages to scan before the shared memory service goes to sleep; <i>shm-sleep-millisecs</i> can be used to set the number of millisecs the shared memory service should sleep before next scan; <i>shm-merge-across-nodes</i> specifies if pages from different numa nodes can be merged. When set to 0, only pages which physically reside in the memory area of same NUMA node can be merged. When set to 1, pages from all nodes can be merged. Default to 1. </dd>
-<p> <code>Note</code>: Currently the &#8220;shared memory service&#8221; only means KSM (Kernel Samepage Merging).</p>
-<dt><code>capabilities</code></dt>
-<dd> Print an XML document describing the capabilities of the hypervisor we are currently connected to. This includes a section on the host capabilities in terms of CPU and features, and a set of description for each kind of guest which can be virtualized. For a more complete description see:<br/>
-&nbsp;&nbsp;&lt;<a rel="nofollow" href="http://libvirt.org/formatcaps.html">http://libvirt.org/formatcaps.html</a>&gt; The XML also show the NUMA topology information if available.</dd>
-<dt><code>domcapabilities</code> [<i>virttype</i>] [<i>emulatorbin</i>] [<i>arch</i>] [<i>machine</i>]</dt>
-<dd> Print an XML document describing the domain capabilities for the hypervisor we are connected to using information either sourced from an existing domain or taken from the <code>virsh capabilities</code> output. This may be useful if you intend to create a new domain and are curious if for instance it could make use of VFIO by creating a domain for the hypervisor with a specific emulator and architecture. </dd>
-<p> Each hypervisor will have different requirements regarding which options are required and which are optional. A hypervisor can support providing a default value for any of the options. </p>
-<p> The <i>virttype</i> option specifies the virtualization type used. The value to be used is either from the &#8216;type&#8217; attribute of the &lt;domain/&gt; top level element from the domain XML or the &#8216;type&#8217; attribute found within each &lt;guest/&gt; element from the <code>virsh capabilities</code> output. The <i>emulatorbin</i> option specifies the path to the emulator. The value to be used is either the &lt;emulator&gt; element in the domain XML or the <code>virsh capabilities</code> output. The <i>arch</i> option specifies the architecture to be used for the domain. The value to be used is either the &#8220;arch&#8221; attribute from the domain&#8217;s XML &lt;os/&gt; element and &lt;type/&gt; subelement or the &#8220;name&#8221; attribute of an &lt;arch/&gt; element from the <code>virsh capabililites</code> output. The <i>machine</i> specifies the machine type for the emulator. The value to be used is either the &#8220;machine&#8221; attribute from the domain&#8217;s XML &lt;os/&gt; element and &lt;type/&gt; subelement or one from a list of machines from the <code>virsh capabilities</code> output for a specific architecture and domain type. </p>
-<p> For the qemu hypervisor, a <i>virttype</i> of either &#8216;qemu&#8217; or &#8216;kvm&#8217; must be supplied along with either the <i>emulatorbin</i> or <i>arch</i> in order to generate output for the default <i>machine</i>. Supplying a <i>machine</i> value will generate output for the specific machine.</p>
-<dt><code>inject-nmi</code> <i>domain</i></dt>
-<dd> Inject NMI to the guest.</dd>
-<dt><code>list</code> [<i>--inactive</i> | <i>--all</i>] [<i>--managed-save</i>] [<i>--title</i>] { [<i>--table</i>] | <i>--name</i> | <i>--uuid</i> } [<i>--persistent</i>] [<i>--transient</i>] [<i>--with-managed-save</i>] [<i>--without-managed-save</i>] [<i>--autostart</i>] [<i>--no-autostart</i>] [<i>--with-snapshot</i>] [<i>--without-snapshot</i>] [<i>--state-running</i>] [<i>--state-paused</i>] [<i>--state-shutoff</i>] [<i>--state-other</i>]</dt>
-<dd> Prints information about existing domains. If no options are specified it prints out information about running domains. </dd>
-<p> An example format for the list is as follows: </p>
-<p> <code>virsh</code> list<br/>
-&nbsp;&nbsp;Id&nbsp;&nbsp;&nbsp;&nbsp;Name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;State<br/>
-&nbsp;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;-<br/>
-&nbsp;&nbsp;0&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Domain-0&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;running<br/>
-&nbsp;&nbsp;2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;fedora&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;paused </p>
-<p> Name is the name of the domain. ID the domain numeric id. State is the run state (see below). </p>
-<p> <code>STATES</code> </p>
-<p> The State field lists what state each domain is currently in. A domain can be in one of the following possible states:</p>
-<dl>
-<dl>
-<dt><code>running</code></dt>
-<dd> The domain is currently running on a CPU</dd>
-<dt><code>idle</code></dt>
-<dd> The domain is idle, and not running or runnable. This can be caused because the domain is waiting on IO (a traditional wait state) or has gone to sleep because there was nothing else for it to do.</dd>
-<dt><code>paused</code></dt>
-<dd> The domain has been paused, usually occurring through the administrator running <code>virsh suspend</code>. When in a paused state the domain will still consume allocated resources like memory, but will not be eligible for scheduling by the hypervisor.</dd>
-<dt><code>in shutdown</code></dt>
-<dd> The domain is in the process of shutting down, i.e. the guest operating system has been notified and should be in the process of stopping its operations gracefully.</dd>
-<dt><code>shut off</code></dt>
-<dd> The domain is not running. Usually this indicates the domain has been shut down completely, or has not been started.</dd>
-<dt><code>crashed</code></dt>
-<dd> The domain has crashed, which is always a violent ending. Usually this state can only occur if the domain has been configured not to restart on crash.</dd>
-<dt><code>pmsuspended</code></dt>
-<dd> The domain has been suspended by guest power management, e.g. entered into s3 state.</dd></dl>
+<ul> <li><b>iothread.&lt;id&gt;.poll-max-ns</b> - maximum polling time in nanoseconds used by the &lt;id&gt; IOThread. A value of 0 (zero) indicates polling is disabled.</li> <li><b>iothread.&lt;id&gt;.poll-grow</b> - polling time grow value. A value of 0 (zero) growth is managed by the hypervisor.</li> <li><b>iothread.&lt;id&gt;.poll-shrink</b> - polling time shrink value. A value of (zero) indicates shrink is managed by hypervisor.</li>
+</ul><p><i>--memory</i> returns:</p> <ul> <li><b>memory.bandwidth.monitor.count</b> - the number of memory bandwidth monitors for this domain</li> <li><b>memory.bandwidth.monitor.&lt;num&gt;.name</b> - the name of monitor &lt;num&gt;</li> <li><b>memory.bandwidth.monitor.&lt;num&gt;.vcpus</b> - the vcpu list of monitor &lt;num&gt;</li> <li></li>
+</ul> <dl> 
+<dt><b><b>memory.bandwidth.monitor.&lt;num&gt;.node.count</b> - the number of memory</b></dt> 
+<dd>controller in monitor &lt;num&gt;</dd>
 </dl>
-<dl>
-<dd>
-<p> Normally only active domains are listed. To list inactive domains specify <i>--inactive</i> or <i>--all</i> to list both active and inactive domains. </p>
-<p> To further filter the list of domains you may specify one or more of filtering flags supported by the <code>list</code> command. These flags are grouped by function. Specifying one or more flags from a group enables the filter group. Note that some combinations of flags may yield no results. Supported filtering flags and groups:</p>
-</dd><dl>
-<dt><code>Persistence</code></dt>
-<dd> Flag <i>--persistent</i> is used to include persistent domains in the returned list. To include transient domains specify <i>--transient</i>.</dd>
-<dt><code>Existence of managed save image</code></dt>
-<dd> To list domains having a managed save image specify flag <i>--with-managed-save</i>. For domains that don&#8217;t have a managed save image specify <i>--without-managed-save</i>.</dd>
-<dt><code>Domain state</code></dt>
-<dd> The following filter flags select a domain by its state: <i>--state-running</i> for running domains, <i>--state-paused</i> for paused domains, <i>--state-shutoff</i> for turned off domains and <i>--state-other</i> for all other states as a fallback.</dd>
-<dt><code>Autostarting domains</code></dt>
-<dd> To list autostarting domains use the flag <i>--autostart</i>. To list domains with this feature disabled use <i>--no-autostart</i>.</dd>
-<dt><code>Snapshot existence</code></dt>
-<dd> Domains that have snapshot images can be listed using flag <i>--with-snapshot</i>, domains without a snapshot <i>--without-snapshot</i>.</dd></dl>
+<ul> <li><b>memory.bandwidth.monitor.&lt;num&gt;.node.&lt;index&gt;.id</b> - host allocated memory controller id for controller &lt;index&gt; of monitor &lt;num&gt;</li> <li><b>memory.bandwidth.monitor.&lt;num&gt;.node.&lt;index&gt;.bytes.local</b> - the accumulative bytes consumed by @vcpus that passing through the memory controller in the same processor that the scheduled host CPU belongs to.</li> <li><b>memory.bandwidth.monitor.&lt;num&gt;.node.&lt;index&gt;.bytes.total</b> - the total bytes consumed by @vcpus that passing through all memory controllers, either local or remote controller.</li>
+</ul><p><i>--dirtyrate</i> returns:</p> <ul> <li><b>dirtyrate.calc_status</b> - the status of last memory dirty rate calculation, returned as number from virDomainDirtyRateStatus enum.</li> <li><b>dirtyrate.calc_start_time</b> - the start time of last memory dirty rate calculation.</li> <li><b>dirtyrate.calc_period</b> - the period of last memory dirty rate calculation.</li> <li><b>dirtyrate.megabytes_per_second</b> - the calculated memory dirty rate in MiB/s.</li> <li><b>dirtyrate.calc_mode</b> - the calculation mode used last measurement (<b>page-sampling</b>/<b>dirty-bitmap</b>/<b>dirty-ring</b>)</li> <li><b>dirtyrate.vcpu.&lt;num&gt;.megabytes_per_second</b> - the calculated memory dirty rate for a virtual cpu in MiB/s</li>
+</ul><p><i>--vm</i> returns:</p>
+<p>The <i>--vm</i> option enables reporting of hypervisor-specific statistics. Naming and meaning of the fields is entirely hypervisor dependent.</p>
+<p>The statistics in this group have the following naming scheme:</p> <p><b>vm.$NAME.$TYPE</b></p>
+<dl> 
+<dt><b><b>$NAME</b></b></dt> 
+<dd>name of the statistics field provided by the hypervisor</dd> 
+<dt><b><b>$TYPE</b></b></dt> 
+<dd>Type of the value. The following types are returned:</dd>
+</dl> <dl> 
+<dt><b><b>cur</b></b></dt> 
+<dd>current instant value</dd> 
+<dt><b><b>sum</b></b></dt> 
+<dd>aggregate value</dd> 
+<dt><b><b>max</b></b></dt> 
+<dd>peak value</dd>
 </dl>
-<dl>
-<dd>
-<p> When talking to older servers, this command is forced to use a series of API calls with an inherent race, where a domain might not be listed or might appear more than once if it changed state between calls while the list was being collected. Newer servers do not have this problem. </p>
-<p> If <i>--managed-save</i> is specified, then domains that have managed save state (only possible if they are in the <code>shut off</code> state, so you need to specify <i>--inactive</i> or <i>--all</i> to actually list them) will instead show as <code>saved</code> in the listing. This flag is usable only with the default <i>--table</i> output. Note that this flag does not filter the list of domains. </p>
-<p> If <i>--name</i> is specified, domain names are printed instead of the table formatted one per line. If <i>--uuid</i> is specified domain&#8217;s UUID&#8216;s are printed instead of names. Flag <i>--table</i> specifies that the legacy table-formatted output should be used. This is the default. </p>
-<p> If both <i>--name</i> and <i>--uuid</i> are specified, domain UUID&#8216;s and names are printed side by side without any header. Flag <i>--table</i> specifies that the legacy table-formatted output should be used. This is the default if neither <i>--name</i> nor <i>--uuid</i> are specified. Option <i>--table</i> is mutually exclusive with options <i>--uuid</i> and <i>--name</i>. </p>
-<p> If <i>--title</i> is specified, then the short domain description (title) is printed in an extra column. This flag is usable only with the default <i>--table</i> output. </p>
-<p> Example: </p>
-<p> <code>virsh</code> list --title<br/>
-&nbsp;&nbsp;Id&nbsp;&nbsp;&nbsp;&nbsp;Name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;State&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Title<br/>
-&nbsp;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8211;<br/>
-&nbsp;&nbsp;0&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Domain-0&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;running&nbsp;&nbsp;&nbsp;&nbsp;Mailserver 1<br/>
-&nbsp;&nbsp;2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;fedora&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;paused</dd></dl>
-<dt><code>freecell</code> [{ [<i>--cellno</i>] <code>cellno</code> | <i>--all</i> }]</dt>
-<dd> Prints the available amount of memory on the machine or within a NUMA cell. The freecell command can provide one of three different displays of available memory on the machine depending on the options specified. With no options, it displays the total free memory on the machine. With the --all option, it displays the free memory in each cell and the total free memory on the machine. Finally, with a numeric argument or with --cellno plus a cell number it will display the free memory for the specified cell only.</dd>
-<dt><code>freepages</code> [{ [<i>--cellno</i>] <i>cellno</i> [<i>--pagesize</i>] <i>pagesize</i> | <i>--all</i> }]</dt>
-<dd> Prints the available amount of pages within a NUMA cell. <i>cellno</i> refers to the NUMA cell you&#8217;re interested in. <i>pagesize</i> is a scaled integer (see <code>NOTES</code> above). Alternatively, if <i>--all</i> is used, info on each possible combination of NUMA cell and page size is printed out.</dd>
-<dt><code>allocpages</code> [<i>--pagesize</i>] <i>pagesize</i> [<i>--pagecount</i>] <i>pagecount</i> [[<i>--cellno</i>] <i>cellno</i>] [<i>--add</i>] [<i>--all</i>]</dt>
-<dd> Change the size of pages pool of <i>pagesize</i> on the host. If <i>--add</i> is specified, then <i>pagecount</i> pages are added into the pool. However, if <i>--add</i> wasn&#8217;t specified, then the <i>pagecount</i> is taken as the new absolute size of the pool (this may be used to free some pages and size the pool down). The <i>cellno</i> modifier can be used to narrow the modification down to a single host NUMA cell. On the other end of spectrum lies <i>--all</i> which executes the modification on all NUMA cells.</dd>
-<dt><code>cpu-baseline</code> <i></i><i>FILE</i><i></i> [<i>--features</i>] [<i>--migratable</i>]</dt>
-<dd> Compute baseline CPU which will be supported by all host CPUs given in &lt;file&gt;. The list of host CPUs is built by extracting all &lt;cpu&gt; elements from the &lt;file&gt;. Thus, the &lt;file&gt; can contain either a set of &lt;cpu&gt; elements separated by new lines or even a set of complete &lt;capabilities&gt; elements printed by <code>capabilities</code> command. If <i>--features</i> is specified then the resulting XML description will explicitly include all features that make up the CPU, without this option features that are part of the CPU model will not be listed in the XML description. If <i>--migratable</i> is specified, features that block migration will not be included in the resulting CPU.</dd>
-<dt><code>cpu-compare</code> <i></i><i>FILE</i><i></i> [<i>--error</i>]</dt>
-<dd> Compare CPU definition from XML &lt;file&gt; with host CPU. The XML &lt;file&gt; may contain either host or guest CPU definition. The host CPU definition is the &lt;cpu&gt; element and its contents as printed by <code>capabilities</code> command. The guest CPU definition is the &lt;cpu&gt; element and its contents from domain XML definition. For more information on guest CPU definition see: &lt;<a rel="nofollow" href="http://libvirt.org/formatdomain.html#elementsCPU">http://libvirt.org/formatdomain.html#elementsCPU</a>&gt;. If <i>--error</i> is specified, the command will return an error when the given CPU is incompatible with host CPU and a message providing more details about the incompatibility will be printed out.</dd>
-<dt><code>cpu-models</code> <i>arch</i></dt>
-<dd> Print the list of CPU models known for the specified architecture.</dd>
-<dt><code>echo</code> [<i>--shell</i>] [<i>--xml</i>] [<i>arg</i>&#8230;]</dt>
-<dd> Echo back each <i>arg</i>, separated by space. If <i>--shell</i> is specified, then the output will be single-quoted where needed, so that it is suitable for reuse in a shell context. If <i>--xml</i> is specified, then the output will be escaped for use in XML.</dd></dl>
-<h2>DOMAIN COMMANDS</h2>
-<p> The following commands manipulate domains directly, as stated previously most commands take domain as the first parameter. The <i>domain</i> can be specified as a short integer, a name or a full UUID.</p>
-<dl>
-<dt><code>autostart</code> [<i>--disable</i>] <i>domain</i></dt>
-<dd> Configure a domain to be automatically started at boot. </dd>
-<p> The option <i>--disable</i> disables autostarting.</p>
-<dt><code>console</code> <i>domain</i> [<i>devname</i>] [<i>--safe</i>] [<i>--force</i>]</dt>
-<dd> Connect the virtual serial console for the guest. The optional <i>devname</i> parameter refers to the device alias of an alternate console, serial or parallel device configured for the guest. If omitted, the primary console will be opened. </dd>
-<p> If the flag <i>--safe</i> is specified, the connection is only attempted if the driver supports safe console handling. This flag specifies that the server has to ensure exclusive access to console devices. Optionally the <i>--force</i> flag may be specified, requesting to disconnect any existing sessions, such as in a case of a broken connection.</p>
-<dt><code>create</code> <i></i><i>FILE</i><i></i> [<i>--console</i>] [<i>--paused</i>] [<i>--autodestroy</i>] [<i>--pass-fds N,M,&#8230;</i>]</dt>
-<dd> Create a domain from an XML &lt;file&gt;. An easy way to create the XML &lt;file&gt; is to use the <code>dumpxml</code> command to obtain the definition of a pre-existing guest. The domain will be paused if the <i>--paused</i> option is used and supported by the driver; otherwise it will be running. If <i>--console</i> is requested, attach to the console after creation. If <i>--autodestroy</i> is requested, then the guest will be automatically destroyed when virsh closes its connection to libvirt, or otherwise exits. </dd>
-<p> If <i>--pass-fds</i> is specified, the argument is a comma separated list of open file descriptors which should be pass on into the guest. The file descriptors will be re-numbered in the guest, starting from 3. This is only supported with container based virtualization. </p>
-<p> <code>Example</code> </p>
-<pre>
- virsh dumpxml &lt;domain&gt; &gt; domain.xml
- vi domain.xml (or make changes with your other text editor)
- virsh create domain.xml
+<p>The returned value may be either an unsigned long long or a boolean.</p>
+<p><b>WARNING</b>: The stats reported in this group are runtime-collected and hypervisor originated, thus fall outside of the usual stable API policies of libvirt.</p>
+<p>Libvirt can't guarantee that the statistics reported from the outside source will be present in further versions of the hypervisor, or that naming or meaning will stay consistent. Changes to existing fields, however, are expected to be rare.</p>
+<p>Selecting a specific statistics groups doesn't guarantee that the daemon supports the selected group of stats. Flag <i>--enforce</i> forces the command to fail if the daemon doesn't support the selected group.</p>
+<p>When collecting stats libvirtd may wait for some time if there's already another job running on given domain for it to finish. This may cause unnecessary delay in delivering stats. Using <i>--nowait</i> suppresses this behaviour. On the other hand some statistics might be missing for such domain.</p> <h3>domtime</h3>
+<p><b>Syntax:</b></p> 
+<pre>domtime domain { [--now] [--pretty] [--sync] [--time time] }
 </pre>
-<dt><code>define</code> <i></i><i>FILE</i><i></i></dt>
-<dd> Define a domain from an XML &lt;file&gt;. The domain definition is registered but not started. If domain is already running, the changes will take effect on the next boot.</dd>
-<dt><code>desc</code> <i>domain</i> [[<i>--live</i>] [<i>--config</i>] | [<i>--current</i>]] [<i>--title</i>] [<i>--edit</i>] [<i>--new-desc</i> New description or title message]</dt>
-<dd> Show or modify description and title of a domain. These values are user fields that allow to store arbitrary textual data to allow easy identification of domains. Title should be short, although it&#8217;s not enforced. (See also <code>metadata</code> that works with XML based domain metadata.) </dd>
-<p> Flags <i>--live</i> or <i>--config</i> select whether this command works on live or persistent definitions of the domain. If both <i>--live</i> and <i>--config</i> are specified, the <i>--config</i> option takes precedence on getting the current description and both live configuration and config are updated while setting the description. <i>--current</i> is exclusive and implied if none of these was specified. </p>
-<p> Flag <i>--edit</i> specifies that an editor with the contents of current description or title should be opened and the contents saved back afterwards. </p>
-<p> Flag <i>--title</i> selects operation on the title field instead of description. </p>
-<p> If neither of <i>--edit</i> and <i>--new-desc</i> are specified the note or description is displayed instead of being modified.</p>
-<dt><code>destroy</code> <i>domain</i> [<i>--graceful</i>]</dt>
-<dd> Immediately terminate the domain <i>domain</i>. This doesn&#8217;t give the domain OS any chance to react, and it&#8217;s the equivalent of ripping the power cord out on a physical machine. In most cases you will want to use the <code>shutdown</code> command instead. However, this does not delete any storage volumes used by the guest, and if the domain is persistent, it can be restarted later. </dd>
-<p> If <i>domain</i> is transient, then the metadata of any snapshots will be lost once the guest stops running, but the snapshot contents still exist, and a new domain with the same name and UUID can restore the snapshot metadata with <code>snapshot-create</code>. </p>
-<p> If <i>--graceful</i> is specified, don&#8217;t resort to extreme measures (e.g. SIGKILL) when the guest doesn&#8217;t stop after a reasonable timeout; return an error instead.</p>
-<dt><code>domblkstat</code> <i>domain</i> [<i>block-device</i>] [<i>--human</i>]</dt>
-<dd> Get device block stats for a running domain. A <i>block-device</i> corresponds to a unique target name (&lt;target dev=&#8217;name&#8217;/&gt;) or source file (&lt;source file=&#8217;name&#8217;/&gt;) for one of the disk devices attached to <i>domain</i> (see also <code>domblklist</code> for listing these names). On a lxc or qemu domain, omitting the <i>block-device</i> yields device block stats summarily for the entire domain. </dd>
-<p> Use <i>--human</i> for a more human readable output. </p>
-<p> Availability of these fields depends on hypervisor. Unsupported fields are missing from the output. Other fields may appear if communicating with a newer version of libvirtd. </p>
-<p> <code>Explanation of fields</code> (fields appear in the following order):<br/>
-&nbsp;&nbsp;rd_req&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#8211; count of read operations<br/>
-&nbsp;&nbsp;rd_bytes&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#8211; count of read bytes<br/>
-&nbsp;&nbsp;wr_req&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#8211; count of write operations<br/>
-&nbsp;&nbsp;wr_bytes&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#8211; count of written bytes<br/>
-&nbsp;&nbsp;errs&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#8211; error count<br/>
-&nbsp;&nbsp;flush_operations&nbsp;&nbsp;&#8211; count of flush operations<br/>
-&nbsp;&nbsp;rd_total_times&nbsp;&nbsp;&nbsp;&nbsp;&#8211; total time read operations took&nbsp;(ns)<br/>
-&nbsp;&nbsp;wr_total_times&nbsp;&nbsp;&nbsp;&nbsp;&#8211; total time write operations took&nbsp;(ns)<br/>
-&nbsp;&nbsp;flush_total_times &#8211; total time flush operations took&nbsp;(ns)<br/>
-&nbsp;&lt;&#8211; other fields provided by hypervisor &#8211;&gt;</p>
-<dt><code>domifaddr</code> <i>domain</i> [<i>interface</i>] [<i>--full</i>] [<i>--source lease|agent</i>]</dt>
-<dd> Get a list of interfaces of a running domain along with their IP and MAC addresses, or limited output just for one interface if <i>interface</i> is specified. Note that <i>interface</i> can be driver dependent, it can be the name within guest OS or the name you would see in domain XML. Moreover, the whole command may require a guest agent to be configured for the queried domain under some drivers, notably qemu. If <i>--full</i> is specified, the interface name is always displayed when the interface has multiple addresses or alias, otherwise it only displays the interface name for the first address, and &#8220;-&#8221; for the others. The <i>--source</i> argument specifies what data source to use for the addresses, currently one of &#8216;lease&#8217; to read DHCP leases, or &#8216;agent&#8217; to query the guest OS via an agent. If unspecified, &#8216;lease&#8217; is the default.</dd>
-<dt><code>domifstat</code> <i>domain</i> <i>interface-device</i></dt>
-<dd> Get network interface stats for a running domain.</dd>
-<dt><code>domif-setlink</code> <i>domain</i> <i>interface-device</i> <i>state</i> [<i>--config</i>]</dt>
-<dd> Modify link state of the domain&#8217;s virtual interface. Possible values for state are &#8220;up&#8221; and &#8220;down&#8221;. If <i>--config</i> is specified, only the persistent configuration of the domain is modified, for compatibility purposes, <i>--persistent</i> is alias of <i>--config</i>. <i>interface-device</i> can be the interface&#8217;s target name or the MAC address.</dd>
-<dt><code>domif-getlink</code> <i>domain</i> <i>interface-device</i> [<i>--config</i>]</dt>
-<dd> Query link state of the domain&#8217;s virtual interface. If <i>--config</i> is specified, query the persistent configuration, for compatibility purposes, <i>--persistent</i> is alias of <i>--config</i>. </dd>
-<p> <i>interface-device</i> can be the interface&#8217;s target name or the MAC address.</p>
-<dt><code>domiftune</code> <i>domain</i> <i>interface-device</i> [[<i>--config</i>] [<i>--live</i>] | [<i>--current</i>]] [<i>--inbound average,peak,burst,floor</i>] [<i>--outbound average,peak,burst</i>]</dt>
-<dd> Set or query the domain&#8217;s network interface&#8217;s bandwidth parameters. <i>interface-device</i> can be the interface&#8217;s target name (&lt;target dev=&#8217;name&#8217;/&gt;), or the MAC address. </dd>
-<p> If no <i>--inbound</i> or <i>--outbound</i> is specified, this command will query and show the bandwidth settings. Otherwise, it will set the inbound or outbound bandwidth. <i>average,peak,burst,floor</i> is the same as in command <i>attach-interface</i>. Values for <i>average</i>, <i>peak</i> and <i>floor</i> are expressed in kilobytes per second, while <i>burst</i> is expressed in kilobytes in a single burst at <i>peak</i> speed as described in the Network XML documentation at &lt;<a rel="nofollow" href="http://libvirt.org/formatnetwork.html#elementQoS">http://libvirt.org/formatnetwork.html#elementQoS</a>&gt;. </p>
-<p> To clear inbound or outbound settings, use <i>--inbound</i> or <i>--outbound</i> respectfully with average value of zero. </p>
-<p> If <i>--live</i> is specified, affect a running guest. If <i>--config</i> is specified, affect the next boot of a persistent guest. If <i>--current</i> is specified, affect the current guest state. Both <i>--live</i> and <i>--config</i> flags may be given, but <i>--current</i> is exclusive. If no flag is specified, behavior is different depending on hypervisor.</p>
-<dt><code>dommemstat</code> <i>domain</i> [<i>--period</i> <code>seconds</code>] [[<i>--config</i>] [<i>--live</i>] | [<i>--current</i>]]</dt>
-<dd> Get memory stats for a running domain. </dd>
-<p> Availability of these fields depends on hypervisor. Unsupported fields are missing from the output. Other fields may appear if communicating with a newer version of libvirtd. </p>
-<p> <code>Explanation of fields</code>:<br/>
-&nbsp;&nbsp;swap_in&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#8211; The amount of data read from swap space&nbsp;(in kB)<br/>
-&nbsp;&nbsp;swap_out&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#8211; The amount of memory written out to swap space&nbsp;(in kB)<br/>
-&nbsp;&nbsp;major_fault&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#8211; The number of page faults where disk&nbsp;IO&nbsp;was required<br/>
-&nbsp;&nbsp;minor_fault&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#8211; The number of other page faults<br/>
-&nbsp;&nbsp;unused&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#8211; The amount of memory left unused by the system&nbsp;(in kB)<br/>
-&nbsp;&nbsp;available&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#8211; The amount of usable memory as seen by the domain&nbsp;(in kB)<br/>
-&nbsp;&nbsp;actual&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#8211; Current balloon value&nbsp;(in&nbsp;KB)<br/>
-&nbsp;&nbsp;rss&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#8211; Resident Set Size of the running domain&#8217;s process&nbsp;(in kB)<br/>
-&nbsp;&nbsp;usable&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#8211; The amount of memory which can be reclaimed by balloon without causing host swapping (in KB)<br/>
-&nbsp;&nbsp;last-update&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#8211; Timestamp of the last update of statistics&nbsp;(in seconds) </p>
-<p> For QEMU/KVM with a memory balloon, setting the optional <i>--period</i> to a value larger than 0 in seconds will allow the balloon driver to return additional statistics which will be displayed by subsequent <code>dommemstat</code> commands. Setting the <i>--period</i> to 0 will stop the balloon driver collection, but does not clear the statistics in the balloon driver. Requires at least QEMU/KVM 1.5 to be running on the host. </p>
-<p> The <i>--live</i>, <i>--config</i>, and <i>--current</i> flags are only valid when using the <i>--period</i> option in order to set the collection period for the balloon driver. If <i>--live</i> is specified, only the running guest collection period is affected. If <i>--config</i> is specified, affect the next boot of a persistent guest. If <i>--current</i> is specified, affect the current guest state. </p>
-<p> Both <i>--live</i> and <i>--config</i> flags may be given, but <i>--current</i> is exclusive. If no flag is specified, behavior is different depending on the guest state.</p>
-<dt><code>domblkerror</code> <i>domain</i></dt>
-<dd> Show errors on block devices. This command usually comes handy when <code>domstate</code> command says that a domain was paused due to I/O error. The <code>domblkerror</code> command lists all block devices in error state and the error seen on each of them.</dd>
-<dt><code>domblkinfo</code> <i>domain</i> <i>block-device</i></dt>
-<dd> Get block device size info for a domain. A <i>block-device</i> corresponds to a unique target name (&lt;target dev=&#8217;name&#8217;/&gt;) or source file (&lt;source file=&#8217;name&#8217;/&gt;) for one of the disk devices attached to <i>domain</i> (see also <code>domblklist</code> for listing these names).</dd>
-<dt><code>domblklist</code> <i>domain</i> [<i>--inactive</i>] [<i>--details</i>]</dt>
-<dd> Print a table showing the brief information of all block devices associated with <i>domain</i>. If <i>--inactive</i> is specified, query the block devices that will be used on the next boot, rather than those currently in use by a running domain. If <i>--details</i> is specified, disk type and device value will also be printed. Other contexts that require a block device name (such as <i>domblkinfo</i> or <i>snapshot-create</i> for disk snapshots) will accept either target or unique source names printed by this command.</dd>
-<dt><code>domstats</code> [<i>--raw</i>] [<i>--enforce</i>] [<i>--backing</i>] [<i>--state</i>] [<i>--cpu-total</i>] [<i>--balloon</i>] [<i>--vcpu</i>] [<i>--interface</i>] [<i>--block</i>] [<i>--perf</i>] [[<i>--list-active</i>] [<i>--list-inactive</i>] [<i>--list-persistent</i>] [<i>--list-transient</i>] [<i>--list-running</i>] [<i>--list-paused</i>] [<i>--list-shutoff</i>] [<i>--list-other</i>]] | [<i>domain</i> &#8230;]</dt>
-<dd> Get statistics for multiple or all domains. Without any argument this command prints all available statistics for all domains. </dd>
-<p> The list of domains to gather stats for can be either limited by listing the domains as a space separated list, or by specifying one of the filtering flags <i>--list-*</i>. (The approaches can&#8217;t be combined.) </p>
-<p> By default some of the returned fields may be converted to more human friendly values by a set of pretty-printers. To suppress this behavior use the <i>--raw</i> flag. </p>
-<p> The individual statistics groups are selectable via specific flags. By default all supported statistics groups are returned. Supported statistics groups flags are: <i>--state</i>, <i>--cpu-total</i>, <i>--balloon</i>, <i>--vcpu</i>, <i>--interface</i>, <i>--block</i>, <i>--perf</i>. </p>
-<p> Note that &#8211; depending on the hypervisor type and version or the domain state &#8211; not all of the following statistics may be returned. </p>
-<p> When selecting the <i>--state</i> group the following fields are returned: </p>
-<p> &#8220;state.state&#8221; &#8211; state of the VM, returned as number from<br/>
-                 virDomainState enum<br/>
- &#8220;state.reason&#8221; &#8211; reason for entering given state, returned<br/>
-                  as int from virDomain*Reason enum corresponding<br/>
-                  to given state</p>
-<p> <i>--cpu-total</i> returns: </p>
-<pre>
- &quot;cpu.time&quot; - total cpu time spent for this domain in nanoseconds
- &quot;cpu.user&quot; - user cpu time spent in nanoseconds
- &quot;cpu.system&quot; - system cpu time spent in nanoseconds
+<p>Gets or sets the domain's system time. When run without any arguments (but <i>domain</i>), the current domain's system time is printed out. The <i>--pretty</i> modifier can be used to print the time in more human readable form.</p>
+<p>When <i>--time</i> <b>time</b> is specified, the domain's time is not gotten but set instead. The <i>--now</i> modifier acts like if it was an alias for <i>--time</i> <b>$now</b>, which means it sets the time that is currently on the host virsh is running at. In both cases (setting and getting), time is in seconds relative to Epoch of 1970-01-01 in UTC. The <i>--sync</i> modifies the set behavior a bit: The time passed is ignored, but the time to set is read from domain's RTC instead. Please note, that some hypervisors may require a guest agent to be configured in order to get or set the guest time.</p> <h3>domuuid</h3>
+<p><b>Syntax:</b></p> 
+<pre>domuuid domain-name-or-id
 </pre>
-<p> <i>--balloon</i> returns: </p>
-<pre>
- &quot;balloon.current&quot; - the memory in kiB currently used
- &quot;balloon.maximum&quot; - the maximum memory in kiB allowed
- &quot;balloon.swap_in&quot; - the amount of data read from swap space (in kB)
- &quot;balloon.swap_out&quot; - the amount of memory written out to swap
-                      space (in kB)
- &quot;balloon.major_fault&quot; - the number of page faults then disk IO
-                         was required
- &quot;balloon.minor_fault&quot; - the number of other page faults
- &quot;balloon.unused&quot; - the amount of memory left unused by the
-                    system (in kB)
- &quot;balloon.available&quot; - the amount of usable memory as seen by
-                       the domain (in kB)
- &quot;balloon.rss&quot; - Resident Set Size of running domain's process
-                 (in kB)
- &quot;balloon.usable&quot; - the amount of memory which can be reclaimed by
-                    balloon without causing host swapping (in KB)
- &quot;balloon.last-update&quot; - timestamp of the last update of statistics
-                         (in seconds)
+<p>Convert a domain name or id to domain UUID</p> <h3>domxml-from-native</h3>
+<p><b>Syntax:</b></p> 
+<pre>domxml-from-native format config
 </pre>
-<p> <i>--vcpu</i> returns: </p>
-<pre>
- &quot;vcpu.current&quot; - current number of online virtual CPUs
- &quot;vcpu.maximum&quot; - maximum number of online virtual CPUs
- &quot;vcpu.&lt;num&gt;.state&quot; - state of the virtual CPU &lt;num&gt;, as
-                      number from virVcpuState enum
- &quot;vcpu.&lt;num&gt;.time&quot; - virtual cpu time spent by virtual
-                     CPU &lt;num&gt; (in microseconds)
- &quot;vcpu.&lt;num&gt;.wait&quot; - virtual cpu time spent by virtual
-                     CPU &lt;num&gt; waiting on I/O (in microseconds)
- &quot;vcpu.&lt;num&gt;.halted&quot; - virtual CPU &lt;num&gt; is halted: yes or
-                       no (may indicate the processor is idle
-                       or even disabled, depending on the
-                       architecture)
+<p>Convert the file <i>config</i> in the native guest configuration format named by <i>format</i> to a domain XML format. For QEMU/KVM hypervisor, the <i>format</i> argument must be <b>qemu-argv</b>. For Xen hypervisor, the <i>format</i> argument may be <b>xen-xm</b>, <b>xen-xl</b>, or <b>xen-sxpr</b>. For LXC hypervisor, the <i>format</i> argument must be <b>lxc-tools</b>. For VMware/ESX hypervisor, the <i>format</i> argument must be <b>vmware-vmx</b>. For the Bhyve hypervisor, the <i>format</i> argument must be <b>bhyve-argv</b>.</p> <h3>domxml-to-native</h3>
+<p><b>Syntax:</b></p> 
+<pre>domxml-to-native format { [--xml] xml | --domain domain-name-or-id-or-uuid }
 </pre>
-<p> <i>--interface</i> returns: </p>
-<pre>
- &quot;net.count&quot; - number of network interfaces on this domain
- &quot;net.&lt;num&gt;.name&quot; - name of the interface &lt;num&gt;
- &quot;net.&lt;num&gt;.rx.bytes&quot; - number of bytes received
- &quot;net.&lt;num&gt;.rx.pkts&quot; - number of packets received
- &quot;net.&lt;num&gt;.rx.errs&quot; - number of receive errors
- &quot;net.&lt;num&gt;.rx.drop&quot; - number of receive packets dropped
- &quot;net.&lt;num&gt;.tx.bytes&quot; - number of bytes transmitted
- &quot;net.&lt;num&gt;.tx.pkts&quot; - number of packets transmitted
- &quot;net.&lt;num&gt;.tx.errs&quot; - number of transmission errors
- &quot;net.&lt;num&gt;.tx.drop&quot; - number of transmit packets dropped
+<p>Convert the file <i>xml</i> into domain XML format or convert an existing <i>--domain</i> to the native guest configuration format named by <i>format</i>. The <i>xml</i> and <i>--domain</i> arguments are mutually exclusive. For the types of <i>format</i> argument, refer to <b>domxml-from-native</b>.</p> <h3>dump</h3>
+<p><b>Syntax:</b></p> 
+<pre>dump domain corefilepath [--bypass-cache]
+   { [--live] | [--crash] | [--reset] }
+   [--verbose] [--memory-only] [--format string]
 </pre>
-<p> <i>--perf</i> returns the statistics of all enabled perf events: </p>
-<pre>
- &quot;perf.cmt&quot; - the cache usage in Byte currently used
- &quot;perf.mbmt&quot; - total system bandwidth from one level of cache
- &quot;perf.mbml&quot; - bandwidth of memory traffic for a memory controller
- &quot;perf.cpu_cycles&quot; - the count of cpu cycles (total/elapsed)
- &quot;perf.instructions&quot; - the count of instructions
- &quot;perf.cache_references&quot; - the count of cache hits
- &quot;perf.cache_misses&quot; - the count of caches misses
- &quot;perf.branch_instructions&quot; - the count of branch instructions
- &quot;perf.branch_misses&quot; - the count of branch misses
- &quot;perf.bus_cycles&quot; - the count of bus cycles
- &quot;perf.stalled_cycles_frontend&quot; - the count of stalled frontend
-                                  cpu cycles
- &quot;perf.stalled_cycles_backend&quot; - the count of stalled backend
-                                 cpu cycles
- &quot;perf.ref_cpu_cycles&quot; - the count of ref cpu cycles
- &quot;perf.cpu_clock&quot; - the count of cpu clock time
- &quot;perf.task_clock&quot; - the count of task clock time
- &quot;perf.page_faults&quot; - the count of page faults
- &quot;perf.context_switches&quot; - the count of context switches
- &quot;perf.cpu_migrations&quot; - the count of cpu migrations
- &quot;perf.page_faults_min&quot; - the count of minor page faults
- &quot;perf.page_faults_maj&quot; - the count of major page faults
- &quot;perf.alignment_faults&quot; - the count of alignment faults
- &quot;perf.emulation_faults&quot; - the count of emulation faults
+<p>Dumps the core of a domain to a file for analysis. If <i>--live</i> is specified, the domain continues to run until the core dump is complete, rather than pausing up front. If <i>--crash</i> is specified, the domain is halted with a crashed status, rather than merely left in a paused state. If <i>--reset</i> is specified, the domain is reset after successful dump. Note, these three switches are mutually exclusive. If <i>--bypass-cache</i> is specified, the save will avoid the file system cache, although this may slow down the operation. If <i>--memory-only</i> is specified, the file is elf file, and will only include domain's memory and cpu common register value. It is very useful if the domain uses host devices directly. <i>--format</i> <i>string</i> is used to specify the format of 'memory-only' dump, and <i>string</i> can be one of: elf, kdump-zlib(kdump-compressed format with zlib-compressed), kdump-lzo(kdump-compressed format with lzo-compressed), kdump-snappy(kdump-compressed format with snappy-compressed), win-dmp(Windows full crashdump format).</p>
+<p>The progress may be monitored using <b>domjobinfo</b> virsh command and canceled with <b>domjobabort</b> command (sent by another virsh instance). Another option is to send SIGINT (usually with <b>Ctrl-C</b>) to the virsh process running <b>dump</b> command. <i>--verbose</i> displays the progress of dump.</p>
+<p>NOTE: Some hypervisors may require the user to manually ensure proper permissions on file and path specified by argument <i>corefilepath</i>.</p>
+<p>NOTE: Crash dump in a old kvmdump format is being obsolete and cannot be loaded and processed by crash utility since its version 6.1.0. A --memory-only option is required in order to produce valid ELF file which can be later processed by the crash utility.</p> <h3>dumpxml</h3>
+<p><b>Syntax:</b></p> 
+<pre>dumpxml [--inactive] [--security-info] [--update-cpu] [--migratable]
+        [--xpath EXPRESSION] [--wrap] domain
 </pre>
-<p> See the <code>perf</code> command for more details about each event. </p>
-<p> <i>--block</i> returns information about disks associated with each domain. Using the <i>--backing</i> flag extends this information to cover all resources in the backing chain, rather than the default of limiting information to the active layer for each guest disk. Information listed includes: </p>
-<p> &#8220;block.count&#8221; &#8211; number of block devices being listed<br/>
- &#8220;block.&lt;num&gt;.name&#8221; &#8211; name of the target of the block<br/>
-                      device &lt;num&gt; (the same name for<br/>
-                      multiple entries if I&lt;&#8211;backing&gt;<br/>
-                      is present)<br/>
- &#8220;block.&lt;num&gt;.backingIndex&#8221; &#8211; when I&lt;&#8211;backing&gt; is present,<br/>
-                              matches up with the &lt;backingStore&gt;<br/>
-                              index listed in domain XML for<br/>
-                              backing files<br/>
- &#8220;block.&lt;num&gt;.path&#8221; &#8211; file source of block device &lt;num&gt;, if<br/>
-                      it is a local file or block device<br/>
- &#8220;block.&lt;num&gt;.rd.reqs&#8221; &#8211; number of read requests<br/>
- &#8220;block.&lt;num&gt;.rd.bytes&#8221; &#8211; number of read bytes<br/>
- &#8220;block.&lt;num&gt;.rd.times&#8221; &#8211; total time (ns)<br/>
- spent on reads<br/>
-     &#8220;block.&lt;num&gt;.wr.reqs&#8221; &#8211;<br/>
-     number of write requests<br/>
-     &#8220;block.&lt;num&gt;.wr.bytes&#8221; &#8211;<br/>
-     number of written bytes<br/>
-     &#8220;block.&lt;num&gt;.wr.times&#8221; &#8211;<br/>
-     total time(ns)<br/>
- spent on writes<br/>
-     &#8220;block.&lt;num&gt;.fl.reqs&#8221; &#8211;<br/>
-     total flush requests<br/>
-     &#8220;block.&lt;num&gt;.fl.times&#8221; &#8211;<br/>
-     total time(ns) spent on cache flushing<br/>
- &#8220;block.&lt;num&gt;.errors&#8221; &#8211; Xen only: the &#8216;oo_req&#8217; value<br/>
- &#8220;block.&lt;num&gt;.allocation&#8221; &#8211; offset of highest written sector in bytes<br/>
- &#8220;block.&lt;num&gt;.capacity&#8221; &#8211; logical size of source file in bytes<br/>
- &#8220;block.&lt;num&gt;.physical&#8221; &#8211; physical size of source file in bytes<br/>
- &#8220;block.&lt;num&gt;.threshold&#8221; &#8211; threshold (in bytes) for delivering the<br/>
-                           VIR_DOMAIN_EVENT_ID_BLOCK_THRESHOLD event<br/>
-                           See domblkthreshold.</p>
-<p> Selecting a specific statistics groups doesn&#8217;t guarantee that the daemon supports the selected group of stats. Flag <i>--enforce</i> forces the command to fail if the daemon doesn&#8217;t support the selected group.</p>
-<dt><code>domiflist</code> <i>domain</i> [<i>--inactive</i>]</dt>
-<dd> Print a table showing the brief information of all virtual interfaces associated with <i>domain</i>. If <i>--inactive</i> is specified, query the virtual interfaces that will be used on the next boot, rather than those currently in use by a running domain. Other contexts that require a MAC address of virtual interface (such as <i>detach-interface</i> or <i>domif-setlink</i>) will accept the MAC address printed by this command.</dd>
-<dt><code>blockcommit</code> <i>domain</i> <i>path</i> [<i>bandwidth</i>] [<i>--bytes</i>] [<i>base</i>] [<i>--shallow</i>] [<i>top</i>] [<i>--delete</i>] [<i>--keep-relative</i>] [<i>--wait</i> [<i>--async</i>] [<i>--verbose</i>]] [<i>--timeout</i> <code>seconds</code>] [<i>--active</i>] [{<i>--pivot</i> | <i>--keep-overlay</i>}]</dt>
-<dd> Reduce the length of a backing image chain, by committing changes at the top of the chain (snapshot or delta files) into backing images. By default, this command attempts to flatten the entire chain. If <i>base</i> and/or <i>top</i> are specified as files within the backing chain, then the operation is constrained to committing just that portion of the chain; <i>--shallow</i> can be used instead of <i>base</i> to specify the immediate backing file of the resulting top image to be committed. The files being committed are rendered invalid, possibly as soon as the operation starts; using the <i>--delete</i> flag will attempt to remove these invalidated files at the successful completion of the commit operation. When the <i>--keep-relative</i> flag is used, the backing file paths will be kept relative. </dd>
-<p> When <i>top</i> is omitted or specified as the active image, it is also possible to specify <i>--active</i> to trigger a two-phase active commit. In the first phase, <i>top</i> is copied into <i>base</i> and the job can only be canceled, with top still containing data not yet in base. In the second phase, <i>top</i> and <i>base</i> remain identical until a call to <code>blockjob</code> with the <i>--abort</i> flag (keeping top as the active image that tracks changes from that point in time) or the <i>--pivot</i> flag (making base the new active image and invalidating top). </p>
-<p> By default, this command returns as soon as possible, and data for the entire disk is committed in the background; the progress of the operation can be checked with <code>blockjob</code>. However, if <i>--wait</i> is specified, then this command will block until the operation completes (or for <i>--active</i>, enters the second phase), or until the operation is canceled because the optional <i>timeout</i> in seconds elapses or SIGINT is sent (usually with <tt>&quot;Ctrl-C&quot;</tt>). Using <i>--verbose</i> along with <i>--wait</i> will produce periodic status updates. If job cancellation is triggered, <i>--async</i> will return control to the user as fast as possible, otherwise the command may continue to block a little while longer until the job is done cleaning up. Using <i>--pivot</i> is shorthand for combining <i>--active</i> <i>--wait</i> with an automatic <code>blockjob</code> <i>--pivot</i>; and using <i>--keep-overlay</i> is shorthand for combining <i>--active</i> <i>--wait</i> with an automatic <code>blockjob</code> <i>--abort</i>. </p>
-<p> <i>path</i> specifies fully-qualified path of the disk; it corresponds to a unique target name (&lt;target dev=&#8217;name&#8217;/&gt;) or source file (&lt;source file=&#8217;name&#8217;/&gt;) for one of the disk devices attached to <i>domain</i> (see also <code>domblklist</code> for listing these names). <i>bandwidth</i> specifies copying bandwidth limit in MiB/s, although for qemu, it may be non-zero only for an online domain. For further information on the <i>bandwidth</i> argument see the corresponding section for the <code>blockjob</code> command.</p>
-<dt><code>blockcopy</code> <i>domain</i> <i>path</i> { <i>dest</i> [<i>format</i>] [<i>--blockdev</i>] | <i>--xml</i> <code>file</code> } [<i>--shallow</i>] [<i>--reuse-external</i>] [<i>bandwidth</i>] [<i>--wait</i> [<i>--async</i>] [<i>--verbose</i>]] [{<i>--pivot</i> | <i>--finish</i>}] [<i>--timeout</i> <code>seconds</code>] [<i>granularity</i>] [<i>buf-size</i>] [<i>--bytes</i>] [<i>--transient-job</i>]</dt>
-<dd> Copy a disk backing image chain to a destination. Either <i>dest</i> as the destination file name, or <i>--xml</i> with the name of an XML file containing a top-level &lt;disk&gt; element describing the destination, must be present. Additionally, if <i>dest</i> is given, <i>format</i> should be specified to declare the format of the destination (if <i>format</i> is omitted, then libvirt will reuse the format of the source, or with <i>--reuse-external</i> will be forced to probe the destination format, which could be a potential security hole). The command supports <i>--raw</i> as a boolean flag synonym for <i>--format=raw</i>. When using <i>dest</i>, the destination is treated as a regular file unless <i>--blockdev</i> is used to signal that it is a block device. By default, this command flattens the entire chain; but if <i>--shallow</i> is specified, the copy shares the backing chain. </dd>
-<p> If <i>--reuse-external</i> is specified, then the destination must exist and have sufficient space to hold the copy. If <i>--shallow</i> is used in conjunction with <i>--reuse-external</i> then the pre-created image must have guest visible contents identical to guest visible contents of the backing file of the original image. This may be used to modify the backing file names on the destination. </p>
-<p> By default, the copy job runs in the background, and consists of two phases. Initially, the job must copy all data from the source, and during this phase, the job can only be canceled to revert back to the source disk, with no guarantees about the destination. After this phase completes, both the source and the destination remain mirrored until a call to <code>blockjob</code> with the <i>--abort</i> and <i>--pivot</i> flags pivots over to the copy, or a call without <i>--pivot</i> leaves the destination as a faithful copy of that point in time. However, if <i>--wait</i> is specified, then this command will block until the mirroring phase begins, or cancel the operation if the optional <i>timeout</i> in seconds elapses or SIGINT is sent (usually with <tt>&quot;Ctrl-C&quot;</tt>). Using <i>--verbose</i> along with <i>--wait</i> will produce periodic status updates. Using <i>--pivot</i> (similar to <code>blockjob</code> <i>--pivot</i>) or <i>--finish</i> (similar to <code>blockjob</code> <i>--abort</i>) implies <i>--wait</i>, and will additionally end the job cleanly rather than leaving things in the mirroring phase. If job cancellation is triggered by timeout or by <i>--finish</i>, <i>--async</i> will return control to the user as fast as possible, otherwise the command may continue to block a little while longer until the job has actually cancelled. </p>
-<p> <i>path</i> specifies fully-qualified path of the disk. <i>bandwidth</i> specifies copying bandwidth limit in MiB/s. Specifying a negative value is interpreted as an unsigned long long value that might be essentially unlimited, but more likely would overflow; it is safer to use 0 for that purpose. For further information on the <i>bandwidth</i> argument see the corresponding section for the <code>blockjob</code> command. Specifying <i>granularity</i> allows fine-tuning of the granularity that will be copied when a dirty region is detected; larger values trigger less I/O overhead but may end up copying more data overall (the default value is usually correct); hypervisors may restrict this to be a power of two or fall within a certain range. Specifying <i>buf-size</i> will control how much data can be simultaneously in-flight during the copy; larger values use more memory but may allow faster completion (the default value is usually correct). </p>
-<p> <i>--transient-job</i> allows to specify that the user does not require the job to be recovered if the VM crashes or is turned off before the job completes. This flag removes the restriction of copy jobs to transient domains if that restriction is applied by the hypervisor.</p>
-<dt><code>blockpull</code> <i>domain</i> <i>path</i> [<i>bandwidth</i>] [<i>--bytes</i>] [<i>base</i>] [<i>--wait</i> [<i>--verbose</i>] [<i>--timeout</i> <code>seconds</code>] [<i>--async</i>]] [<i>--keep-relative</i>]</dt>
-<dd> Populate a disk from its backing image chain. By default, this command flattens the entire chain; but if <i>base</i> is specified, containing the name of one of the backing files in the chain, then that file becomes the new backing file and only the intermediate portion of the chain is pulled. Once all requested data from the backing image chain has been pulled, the disk no longer depends on that portion of the backing chain. </dd>
-<p> By default, this command returns as soon as possible, and data for the entire disk is pulled in the background; the progress of the operation can be checked with <code>blockjob</code>. However, if <i>--wait</i> is specified, then this command will block until the operation completes, or cancel the operation if the optional <i>timeout</i> in seconds elapses or SIGINT is sent (usually with <tt>&quot;Ctrl-C&quot;</tt>). Using <i>--verbose</i> along with <i>--wait</i> will produce periodic status updates. If job cancellation is triggered, <i>--async</i> will return control to the user as fast as possible, otherwise the command may continue to block a little while longer until the job is done cleaning up. </p>
-<p> Using the <i>--keep-relative</i> flag will keep the backing chain names relative. </p>
-<p> <i>path</i> specifies fully-qualified path of the disk; it corresponds to a unique target name (&lt;target dev=&#8217;name&#8217;/&gt;) or source file (&lt;source file=&#8217;name&#8217;/&gt;) for one of the disk devices attached to <i>domain</i> (see also <code>domblklist</code> for listing these names). <i>bandwidth</i> specifies copying bandwidth limit in MiB/s. For further information on the <i>bandwidth</i> argument see the corresponding section for the <code>blockjob</code> command.</p>
-<dt><code>blkdeviotune</code> <i>domain</i> <i>device</i> [[<i>--config</i>] [<i>--live</i>] | [<i>--current</i>]] [[<i>total-bytes-sec</i>] | [<i>read-bytes-sec</i>] [<i>write-bytes-sec</i>]] [[<i>total-iops-sec</i>] | [<i>read-iops-sec</i>] [<i>write-iops-sec</i>]] [[<i>total-bytes-sec-max</i>] | [<i>read-bytes-sec-max</i>] [<i>write-bytes-sec-max</i>]] [[<i>total-iops-sec-max</i>] | [<i>read-iops-sec-max</i>] [<i>write-iops-sec-max</i>]] [[<i>total-bytes-sec-max-length</i>] | [<i>read-bytes-sec-max-length</i>] [<i>write-bytes-sec-max-length</i>]] [[<i>total-iops-sec-max-length</i>] | [<i>read-iops-sec-max-length</i>] [<i>write-iops-sec-max-length</i>]] [<i>size-iops-sec</i>] [<i>group-name</i>]</dt>
-<dd> Set or query the block disk io parameters for a block device of <i>domain</i>. <i>device</i> specifies a unique target name (&lt;target dev=&#8217;name&#8217;/&gt;) or source file (&lt;source file=&#8217;name&#8217;/&gt;) for one of the disk devices attached to <i>domain</i> (see also <code>domblklist</code> for listing these names). </dd>
-<p> If no limit is specified, it will query current I/O limits setting. Otherwise, alter the limits with these flags: <i>--total-bytes-sec</i> specifies total throughput limit as a scaled integer, the default being bytes per second if no suffix is specified. <i>--read-bytes-sec</i> specifies read throughput limit as a scaled integer, the default being bytes per second if no suffix is specified. <i>--write-bytes-sec</i> specifies write throughput limit as a scaled integer, the default being bytes per second if no suffix is specified. <i>--total-iops-sec</i> specifies total I/O operations limit per second. <i>--read-iops-sec</i> specifies read I/O operations limit per second. <i>--write-iops-sec</i> specifies write I/O operations limit per second. <i>--total-bytes-sec-max</i> specifies maximum total throughput limit as a scaled integer, the default being bytes per second if no suffix is specified <i>--read-bytes-sec-max</i> specifies maximum read throughput limit as a scaled integer, the default being bytes per second if no suffix is specified. <i>--write-bytes-sec-max</i> specifies maximum write throughput limit as a scaled integer, the default being bytes per second if no suffix is specified. <i>--total-iops-sec-max</i> specifies maximum total I/O operations limit per second. <i>--read-iops-sec-max</i> specifies maximum read I/O operations limit per second. <i>--write-iops-sec-max</i> specifies maximum write I/O operations limit per second. <i>--total-bytes-sec-max-length</i> specifies duration in seconds to allow maximum total throughput limit. <i>--read-bytes-sec-max-length</i> specifies duration in seconds to allow maximum read throughput limit. <i>--write-bytes-sec-max-length</i> specifies duration in seconds to allow maximum write throughput limit. <i>--total-iops-sec-max-length</i> specifies duration in seconds to allow maximum total I/O operations limit. <i>--read-iops-sec-max-length</i> specifies duration in seconds to allow maximum read I/O operations limit. <i>--write-iops-sec-max-length</i> specifies duration in seconds to allow maximum write I/O operations limit. <i>--size-iops-sec</i> specifies size I/O operations limit per second. <i>--group-name</i> specifies group name to share I/O quota between multiple drives. For a qemu domain, if no name is provided, then the default is to have a single group for each <i>device</i>. </p>
-<p> Older versions of virsh only accepted these options with underscore instead of dash, as in <i>--total_bytes_sec</i>. </p>
-<p> Bytes and iops values are independent, but setting only one value (such as --read-bytes-sec) resets the other two in that category to unlimited. An explicit 0 also clears any limit. A non-zero value for a given total cannot be mixed with non-zero values for read or write. </p>
-<p> It is up to the hypervisor to determine how to handle the length values. For the qemu hypervisor, if an I/O limit value or maximum value is set, then the default value of 1 second will be displayed. Supplying a 0 will reset the value back to the default. </p>
-<p> If <i>--live</i> is specified, affect a running guest. If <i>--config</i> is specified, affect the next boot of a persistent guest. If <i>--current</i> is specified, affect the current guest state. When setting the disk io parameters both <i>--live</i> and <i>--config</i> flags may be given, but <i>--current</i> is exclusive. For querying only one of <i>--live</i>, <i>--config</i> or <i>--current</i> can be specified. If no flag is specified, behavior is different depending on hypervisor.</p>
-<dt><code>blockjob</code> <i>domain</i> <i>path</i> { [<i>--abort</i>] [<i>--async</i>] [<i>--pivot</i>] | [<i>--info</i>] [<i>--raw</i>] [<i>--bytes</i>] | [<i>bandwidth</i>] }</dt>
-<dd> Manage active block operations. There are three mutually-exclusive modes: <i>--info</i>, <i>bandwidth</i>, and <i>--abort</i>. <i>--async</i> and <i>--pivot</i> imply abort mode; <i>--raw</i> implies info mode; and if no mode was given, <i>--info</i> mode is assumed. </dd>
-<p> <i>path</i> specifies fully-qualified path of the disk; it corresponds to a unique target name (&lt;target dev=&#8217;name&#8217;/&gt;) or source file (&lt;source file=&#8217;name&#8217;/&gt;) for one of the disk devices attached to <i>domain</i> (see also <code>domblklist</code> for listing these names). </p>
-<p> In <i>--abort</i> mode, the active job on the specified disk will be aborted. If <i>--async</i> is also specified, this command will return immediately, rather than waiting for the cancellation to complete. If <i>--pivot</i> is specified, this requests that an active copy or active commit job be pivoted over to the new image. </p>
-<p> In <i>--info</i> mode, the active job information on the specified disk will be printed. By default, the output is a single human-readable summary line; this format may change in future versions. Adding <i>--raw</i> lists each field of the struct, in a stable format. If the <i>--bytes</i> flag is set, then the command errors out if the server could not supply bytes/s resolution; when omitting the flag, raw output is listed in MiB/s and human-readable output automatically selects the best resolution supported by the server. </p>
-<p> <i>bandwidth</i> can be used to set bandwidth limit for the active job in MiB/s. If <i>--bytes</i> is specified then the bandwidth value is interpreted in bytes/s. Specifying a negative value is interpreted as an unsigned long value or essentially unlimited. The hypervisor can choose whether to reject the value or convert it to the maximum value allowed. Optionally a scaled positive number may be used as bandwidth (see <code>NOTES</code> above). Using <i>--bytes</i> with a scaled value allows to use finer granularity. A scaled value used without <i>--bytes</i> will be rounded down to MiB/s. Note that the <i>--bytes</i> may be unsupported by the hypervisor.</p>
-<dt><code>domblkthreshold</code> <i>domain</i> <i>dev</i> <i>threshold</i></dt>
-<dd> Set the threshold value for delivering the block-threshold event. <i>dev</i> specifies the disk device target or backing chain element of given device using the &#8216;target[1]&#8217; syntax. <i>threshold</i> is a scaled value of the offset. If the block device should write beyond that offset the event will be delivered.</dd>
-<dt><code>blockresize</code> <i>domain</i> <i>path</i> <i>size</i></dt>
-<dd> Resize a block device of domain while the domain is running, <i>path</i> specifies the absolute path of the block device; it corresponds to a unique target name (&lt;target dev=&#8217;name&#8217;/&gt;) or source file (&lt;source file=&#8217;name&#8217;/&gt;) for one of the disk devices attached to <i>domain</i> (see also <code>domblklist</code> for listing these names). </dd>
-<p> <i>size</i> is a scaled integer (see <code>NOTES</code> above) which defaults to KiB (blocks of 1024 bytes) if there is no suffix. You must use a suffix of &#8220;B&#8221; to get bytes (note that for historical reasons, this differs from <code>vol-resize</code> which defaults to bytes without a suffix).</p>
-<dt><code>domdisplay</code> <i>domain</i> [<i>--include-password</i>] [[<i>--type</i>] <code>type</code>] [<i>--all</i>]</dt>
-<dd> Output a URI which can be used to connect to the graphical display of the domain via VNC, SPICE or RDP.  The particular graphical display type can be selected using the <code>type</code> parameter (e.g. &#8220;vnc&#8221;, &#8220;spice&#8221;, &#8220;rdp&#8221;). If <i>--include-password</i> is specified, the SPICE channel password will be included in the URI. If <i>--all</i> is specified, then all show all possible graphical displays, for a VM could have more than one graphical displays.</dd>
-<dt><code>domfsinfo</code> <i>domain</i></dt>
-<dd> Show a list of mounted filesystems within the running domain. The list contains mountpoints, names of a mounted device in the guest, filesystem types, and unique target names used in the domain XML (&lt;target dev=&#8217;name&#8217;/&gt;). </dd>
-<p> Note that this command requires a guest agent configured and running in the domain&#8217;s guest OS.</p>
-<dt><code>domfsfreeze</code> <i>domain</i> [[<i>--mountpoint</i>] <code>mountpoint</code>&#8230;]</dt>
-<dd> Freeze mounted filesystems within a running domain to prepare for consistent snapshots. </dd>
-<p> The <i>--mountpoint</i> option takes a parameter <code>mountpoint</code>, which is a mount point path of the filesystem to be frozen. This option can occur multiple times. If this is not specified, every mounted filesystem is frozen. </p>
-<p> Note: <code>snapshot-create</code> command has a <i>--quiesce</i> option to freeze and thaw the filesystems automatically to keep snapshots consistent. <code>domfsfreeze</code> command is only needed when a user wants to utilize the native snapshot features of storage devices not supported by libvirt.</p>
-<dt><code>domfsthaw</code> <i>domain</i> [[<i>--mountpoint</i>] <code>mountpoint</code>&#8230;]</dt>
-<dd> Thaw mounted filesystems within a running domain, which have been frozen by domfsfreeze command. </dd>
-<p> The <i>--mountpoint</i> option takes a parameter <code>mountpoint</code>, which is a mount point path of the filesystem to be thawed. This option can occur multiple times. If this is not specified, every mounted filesystem is thawed.</p>
-<dt><code>domfstrim</code> <i>domain</i> [<i>--minimum</i> <code>bytes</code>] [<i>--mountpoint mountPoint</i>]</dt>
-<dd> Issue a fstrim command on all mounted filesystems within a running domain. It discards blocks which are not in use by the filesystem. If <i>--minimum</i> <code>bytes</code> is specified, it tells guest kernel length of contiguous free range. Smaller than this may be ignored (this is a hint and the guest may not respect it). By increasing this value, the fstrim operation will complete more quickly for filesystems with badly fragmented free space, although not all blocks will be discarded. The default value is zero, meaning &#8220;discard every free block&#8221;. Moreover, if a user wants to trim only one mount point, it can be specified via optional <i>--mountpoint</i> parameter.</dd>
-<dt><code>domhostname</code> <i>domain</i></dt>
-<dd> Returns the hostname of a domain, if the hypervisor makes it available.</dd>
-<dt><code>dominfo</code> <i>domain</i></dt>
-<dd> Returns basic information about the domain.</dd>
-<dt><code>domuuid</code> <i>domain-name-or-id</i></dt>
-<dd> Convert a domain name or id to domain UUID</dd>
-<dt><code>domid</code> <i>domain-name-or-uuid</i></dt>
-<dd> Convert a domain name (or UUID) to a domain id</dd>
-<dt><code>domjobabort</code> <i>domain</i></dt>
-<dd> Abort the currently running domain job.</dd>
-<dt><code>domjobinfo</code> <i>domain</i> [<i>--completed</i>]</dt>
-<dd> Returns information about jobs running on a domain. <i>--completed</i> tells virsh to return information about a recently finished job. Statistics of a completed job are automatically destroyed once read or when libvirtd is restarted. Note that time information returned for completed migrations may be completely irrelevant unless both source and destination hosts have synchronized time (i.e., NTP daemon is running on both of them).</dd>
-<dt><code>domname</code> <i>domain-id-or-uuid</i></dt>
-<dd> Convert a domain Id (or UUID) to domain name</dd>
-<dt><code>domrename</code> <i>domain</i> <i>new-name</i></dt>
-<dd> Rename a domain. This command changes current domain name to the new name specified in the second argument. </dd>
-<p> <code>Note</code>: Domain must be inactive and without snapshots.</p>
-<dt><code>domstate</code> <i>domain</i> [<i>--reason</i>]</dt>
-<dd> Returns state about a domain. <i>--reason</i> tells virsh to also print reason for the state.</dd>
-<dt><code>domcontrol</code> <i>domain</i></dt>
-<dd> Returns state of an interface to VMM used to control a domain. For states other than &#8220;ok&#8221; or &#8220;error&#8221; the command also prints number of seconds elapsed since the control interface entered its current state.</dd>
-<dt><code>domtime</code> <i>domain</i> { [<i>--now</i>] [<i>--pretty</i>] [<i>--sync</i>] [<i>--time</i> <code>time</code>] }</dt>
-<dd> Gets or sets the domain&#8217;s system time. When run without any arguments (but <i>domain</i>), the current domain&#8217;s system time is printed out. The <i>--pretty</i> modifier can be used to print the time in more human readable form. </dd>
-<p> When <i>--time</i> <code>time</code> is specified, the domain&#8217;s time is not gotten but set instead. The <i>--now</i> modifier acts like if it was an alias for <i>--time</i> $now, which means it sets the time that is currently on the host virsh is running at. In both cases (setting and getting), time is in seconds relative to Epoch of 1970-01-01 in UTC. The <i>--sync</i> modifies the set behavior a bit: The time passed is ignored, but the time to set is read from domain&#8217;s RTC instead. Please note, that some hypervisors may require a guest agent to be configured in order to get or set the guest time.</p>
-<dt><code>domxml-from-native</code> <i>format</i> <i>config</i></dt>
-<dd> Convert the file <i>config</i> in the native guest configuration format named by <i>format</i> to a domain XML format. For QEMU/KVM hypervisor, the <i>format</i> argument must be <code>qemu-argv</code>. For Xen hypervisor, the <i>format</i> argument may be <code>xen-xm</code>, <code>xen-xl</code>, or <code>xen-sxpr</code>. For LXC hypervisor, the <i>format</i> argument must be <code>lxc-tools</code>.</dd>
-<dt><code>domxml-to-native</code> <i>format</i> <i>xml</i></dt>
-<dd> Convert the file <i>xml</i> in domain XML format to the native guest configuration format named by <i>format</i>. For QEMU/KVM hypervisor, the <i>format</i> argument must be <code>qemu-argv</code>. For Xen hypervisor, the <i>format</i> argument may be <code>xen-xm</code>, <code>xen-xl</code>, or <code>xen-sxpr</code>. For LXC hypervisor, the <i>format</i> argument must be <code>lxc-tools</code>.</dd>
-<dt><code>dump</code> <i>domain</i> <i>corefilepath</i> [<i>--bypass-cache</i>] { [<i>--live</i>] | [<i>--crash</i>] | [<i>--reset</i>] } [<i>--verbose</i>] [<i>--memory-only</i>] [<i>--format</i> <i>string</i>]</dt>
-<dd> Dumps the core of a domain to a file for analysis. If <i>--live</i> is specified, the domain continues to run until the core dump is complete, rather than pausing up front. If <i>--crash</i> is specified, the domain is halted with a crashed status, rather than merely left in a paused state. If <i>--reset</i> is specified, the domain is reset after successful dump. Note, these three switches are mutually exclusive. If <i>--bypass-cache</i> is specified, the save will avoid the file system cache, although this may slow down the operation. If <i>--memory-only</i> is specified, the file is elf file, and will only include domain&#8217;s memory and cpu common register value. It is very useful if the domain uses host devices directly. <i>--format</i> <i>string</i> is used to specify the format of &#8216;memory-only&#8217; dump, and <i>string</i> can be one of them: elf, kdump-zlib(kdump-compressed format with zlib-compressed), kdump-lzo(kdump-compressed format with lzo-compressed), kdump-snappy(kdump-compressed format with snappy-compressed). </dd>
-<p> The progress may be monitored using <code>domjobinfo</code> virsh command and canceled with <code>domjobabort</code> command (sent by another virsh instance). Another option is to send SIGINT (usually with <tt>&quot;Ctrl-C&quot;</tt>) to the virsh process running <code>dump</code> command. <i>--verbose</i> displays the progress of dump. </p>
-<p> NOTE: Some hypervisors may require the user to manually ensure proper permissions on file and path specified by argument <i>corefilepath</i>. </p>
-<p> NOTE: Crash dump in a old kvmdump format is being obsolete and cannot be loaded and processed by crash utility since its version 6.1.0. A --memory-only option is required in order to produce valid ELF file which can be later processed by the crash utility.</p>
-<dt><code>dumpxml</code> <i>domain</i> [<i>--inactive</i>] [<i>--security-info</i>] [<i>--update-cpu</i>] [<i>--migratable</i>]</dt>
-<dd> Output the domain information as an XML dump to stdout, this format can be used by the <code>create</code> command. Additional options affecting the XML dump may be used. <i>--inactive</i> tells virsh to dump domain configuration that will be used on next start of the domain as opposed to the current domain configuration. Using <i>--security-info</i> will also include security sensitive information in the XML dump. <i>--update-cpu</i> updates domain CPU requirements according to host CPU. With <i>--migratable</i> one can request an XML that is suitable for migrations, i.e., compatible with older libvirt releases and possibly amended with internal run-time options. This option may automatically enable other options (<i>--update-cpu</i>, <i>--security-info</i>, &#8230;) as necessary.</dd>
-<dt><code>edit</code> <i>domain</i></dt>
-<dd> Edit the XML configuration file for a domain, which will affect the next boot of the guest. </dd>
-<p> This is equivalent to: </p>
-<pre>
- virsh dumpxml --inactive --security-info domain &gt; domain.xml
- vi domain.xml (or make changes with your other text editor)
- virsh define domain.xml
+<p>Output the domain information as an XML dump to stdout, this format can be used by the <b>create</b> command. Additional options affecting the XML dump may be used. <i>--inactive</i> tells virsh to dump domain configuration that will be used on next start of the domain as opposed to the current domain configuration. Using <i>--security-info</i> will also include security sensitive information in the XML dump. <i>--update-cpu</i> updates domain CPU requirements according to host CPU. With <i>--migratable</i> one can request an XML that is suitable for migrations, i.e., compatible with older libvirt releases and possibly amended with internal run-time options. This option may automatically enable other options (<i>--update-cpu</i>, <i>--security-info</i>, ...) as necessary.</p>
+<p>If the <b>--xpath</b> argument provides an XPath expression, it will be evaluated against the output XML and only those matching nodes will be printed. The default behaviour is to print each matching node as a standalone document, however, for ease of additional processing, the <b>--wrap</b> argument will cause the matching node to be wrapped in a common root node.</p> <h3>edit</h3>
+<p><b>Syntax:</b></p> 
+<pre>edit domain
 </pre>
-<p> except that it does some error checking. </p>
-<p> The editor used can be supplied by the <tt>$VISUAL</tt> or <tt>$EDITOR</tt> environment variables, and defaults to <tt>&quot;vi&quot;</tt>.</p>
-<dt><code>event</code> {[<i>domain</i>] { <i>event</i> | <i>--all</i> } [<i>--loop</i>] [<i>--timeout</i> <i>seconds</i>] [<i>--timestamp</i>] | <i>--list</i>}</dt>
-<dd> Wait for a class of domain events to occur, and print appropriate details of events as they happen. The events can optionally be filtered by <i>domain</i>. Using <i>--list</i> as the only argument will provide a list of possible <i>event</i> values known by this client, although the connection might not allow registering for all these events. It is also possible to use <i>--all</i> instead of <i>event</i> to register for all possible event types at once. </dd>
-<p> By default, this command is one-shot, and returns success once an event occurs; you can send SIGINT (usually via <tt>&quot;Ctrl-C&quot;</tt>) to quit immediately. If <i>--timeout</i> is specified, the command gives up waiting for events after <i>seconds</i> have elapsed. With <i>--loop</i>, the command prints all events until a timeout or interrupt key. </p>
-<p> When <i>--timestamp</i> is used, a human-readable timestamp will be printed before the event.</p>
-<dt><code>iothreadinfo</code> <i>domain</i> [[<i>--live</i>] [<i>--config</i>] | [<i>--current</i>]]</dt>
-<dd> Display basic domain IOThreads information including the IOThread ID and the CPU Affinity for each IOThread. </dd>
-<p> If <i>--live</i> is specified, get the IOThreads data from the running guest. If the guest is not running, an error is returned. If <i>--config</i> is specified, get the IOThreads data from the next boot of a persistent guest. If <i>--current</i> is specified or <i>--live</i> and <i>--config</i> are not specified, then get the IOThread data based on the current guest state.</p>
-<dt><code>iothreadpin</code> <i>domain</i> <i>iothread</i> <i>cpulist</i> [[<i>--live</i>] [<i>--config</i>] | [<i>--current</i>]]</dt>
-<dd> Change the pinning of a domain IOThread to host physical CPUs. In order to retrieve a list of all IOThreads, use <code>iothreadinfo</code>. To pin an <i>iothread</i> specify the <i>cpulist</i> desired for the IOThread ID as listed in the <code>iothreadinfo</code> output. </dd>
-<p> <i>cpulist</i> is a list of physical CPU numbers. Its syntax is a comma separated list and a special markup using &#8216;-&#8216; and &#8216;^&#8217; (ex. &#8216;0-4&#8217;, &#8216;0-3,^2&#8217;) can also be allowed. The &#8216;-&#8216; denotes the range and the &#8216;^&#8217; denotes exclusive. If you want to reset iothreadpin setting, that is, to pin an <i>iothread</i> to all physical cpus, simply specify &#8216;r&#8217; as a <i>cpulist</i>. </p>
-<p> If <i>--live</i> is specified, affect a running guest. If the guest is not running, an error is returned. If <i>--config</i> is specified, affect the next boot of a persistent guest. If <i>--current</i> is specified or <i>--live</i> and <i>--config</i> are not specified, affect the current guest state. Both <i>--live</i> and <i>--config</i> flags may be given if <i>cpulist</i> is present, but <i>--current</i> is exclusive. If no flag is specified, behavior is different depending on hypervisor. </p>
-<p> <code>Note</code>: The expression is sequentially evaluated, so &#8220;0-15,^8&#8221; is identical to &#8220;9-14,0-7,15&#8221; but not identical to &#8220;^8,0-15&#8221;.</p>
-<dt><code>iothreadadd</code> <i>domain</i> <i>iothread_id</i> [[<i>--config</i>] [<i>--live</i>] | [<i>--current</i>]]</dt>
-<dd> Add a new IOThread to the domain using the specified <i>iothread_id</i>. If the <i>iothread_id</i> already exists, the command will fail. The <i>iothread_id</i> must be greater than zero. </dd>
-<p> If <i>--live</i> is specified, affect a running guest. If the guest is not running an error is returned. If <i>--config</i> is specified, affect the next boot of a persistent guest. If <i>--current</i> is specified or <i>--live</i> and <i>--config</i> are not specified, affect the current guest state.</p>
-<dt><code>iothreaddel</code> <i>domain</i> <i>iothread_id</i> [[<i>--config</i>] [<i>--live</i>] | [<i>--current</i>]]</dt>
-<dd> Delete an IOThread from the domain using the specified <i>iothread_id</i>. If an IOThread is currently assigned to a disk resource such as via the <code>attach-disk</code> command, then the attempt to remove the IOThread will fail. If the <i>iothread_id</i> does not exist an error will occur. </dd>
-<p> If <i>--live</i> is specified, affect a running guest. If the guest is not running an error is returned. If <i>--config</i> is specified, affect the next boot of a persistent guest. If <i>--current</i> is specified or <i>--live</i> and <i>--config</i> are not specified, affect the current guest state.</p>
-<dt><code>managedsave</code> <i>domain</i> [<i>--bypass-cache</i>] [{<i>--running</i> | <i>--paused</i>}] [<i>--verbose</i>]</dt>
-<dd> Save and destroy (stop) a running domain, so it can be restarted from the same state at a later time. When the virsh <code>start</code> command is next run for the domain, it will automatically be started from this saved state. If <i>--bypass-cache</i> is specified, the save will avoid the file system cache, although this may slow down the operation. </dd>
-<p> The progress may be monitored using <code>domjobinfo</code> virsh command and canceled with <code>domjobabort</code> command (sent by another virsh instance). Another option is to send SIGINT (usually with <tt>&quot;Ctrl-C&quot;</tt>) to the virsh process running <code>managedsave</code> command. <i>--verbose</i> displays the progress of save. </p>
-<p> Normally, starting a managed save will decide between running or paused based on the state the domain was in when the save was done; passing either the <i>--running</i> or <i>--paused</i> flag will allow overriding which state the <code>start</code> should use. </p>
-<p> The <code>dominfo</code> command can be used to query whether a domain currently has any managed save image.</p>
-<dt><code>managedsave-remove</code> <i>domain</i></dt>
-<dd> Remove the <code>managedsave</code> state file for a domain, if it exists. This ensures the domain will do a full boot the next time it is started.</dd>
-<dt><code>maxvcpus</code> [<i>type</i>]</dt>
-<dd> Provide the maximum number of virtual CPUs supported for a guest VM on this connection. If provided, the <i>type</i> parameter must be a valid type attribute for the &lt;domain&gt; element of XML.</dd>
-<dt><code>cpu-stats</code> <i>domain</i> [<i>--total</i>] [<i>start</i>] [<i>count</i>]</dt>
-<dd> Provide cpu statistics information of a domain. The domain should be running. Default it shows stats for all CPUs, and a total. Use <i>--total</i> for only the total stats, <i>start</i> for only the per-cpu stats of the CPUs from <i>start</i>, <i>count</i> for only <i>count</i> CPUs&#8217; stats.</dd>
-<dt><code>metadata</code> <i>domain</i> [[<i>--live</i>] [<i>--config</i>] | [<i>--current</i>]] [<i>--edit</i>] [<i>uri</i>] [<i>key</i>] [<i>set</i>] [<i>--remove</i>]</dt>
-<dd> Show or modify custom XML metadata of a domain. The metadata is a user defined XML that allows to store arbitrary XML data in the domain definition. Multiple separate custom metadata pieces can be stored in the domain XML. The pieces are identified by a private XML namespace provided via the <i>uri</i> argument. (See also <code>desc</code> that works with textual metadata of a domain.) </dd>
-<p> Flags <i>--live</i> or <i>--config</i> select whether this command works on live or persistent definitions of the domain. If both <i>--live</i> and <i>--config</i> are specified, the <i>--config</i> option takes precedence on getting the current description and both live configuration and config are updated while setting the description. <i>--current</i> is exclusive and implied if none of these was specified. </p>
-<p> Flag <i>--remove</i> specifies that the metadata element specified by the <i>uri</i> argument should be removed rather than updated. </p>
-<p> Flag <i>--edit</i> specifies that an editor with the metadata identified by the <i>uri</i> argument should be opened and the contents saved back afterwards. Otherwise the new contents can be provided via the <i>set</i> argument. </p>
-<p> When setting metadata via <i>--edit</i> or <i>set</i> the <i>key</i> argument must be specified and is used to prefix the custom elements to bind them to the private namespace. </p>
-<p> If neither of <i>--edit</i> and <i>set</i> are specified the XML metadata corresponding to the <i>uri</i> namespace is displayed instead of being modified.</p>
-<dt><code>migrate</code> [<i>--live</i>] [<i>--offline</i>] [<i>--direct</i>] [<i>--p2p</i> [<i>--tunnelled</i>]] [<i>--persistent</i>] [<i>--undefinesource</i>] [<i>--suspend</i>] [<i>--copy-storage-all</i>] [<i>--copy-storage-inc</i>] [<i>--change-protection</i>] [<i>--unsafe</i>] [<i>--verbose</i>] [<i>--rdma-pin-all</i>] [<i>--abort-on-error</i>] [<i>--postcopy</i>] [<i>--postcopy-after-precopy</i>] <i>domain</i> <i>desturi</i> [<i>migrateuri</i>] [<i>graphicsuri</i>] [<i>listen-address</i>] [<i>dname</i>] [<i>--timeout</i> <code>seconds</code> [<i>--timeout-suspend</i> | <i>--timeout-postcopy</i>]] [<i>--xml</i> <code>file</code>] [<i>--migrate-disks</i> <code>disk-list</code>] [<i>--disks-port</i> <code>port</code>] [<i>--compressed</i>] [<i>--comp-methods</i> <code>method-list</code>] [<i>--comp-mt-level</i>] [<i>--comp-mt-threads</i>] [<i>--comp-mt-dthreads</i>] [<i>--comp-xbzrle-cache</i>] [<i>--auto-converge</i>] [<i>auto-converge-initial</i>] [<i>auto-converge-increment</i>] [<i>--persistent-xml</i> <code>file</code>] [<i>--tls</i>]</dt>
-<dd> Migrate domain to another host. Add <i>--live</i> for live migration; &lt;&#8211;p2p&gt; for peer-2-peer migration; <i>--direct</i> for direct migration; or <i>--tunnelled</i> for tunnelled migration. <i>--offline</i> migrates domain definition without starting the domain on destination and without stopping it on source host. Offline migration may be used with inactive domains and it must be used with <i>--persistent</i> option. <i>--persistent</i> leaves the domain persistent on destination host, <i>--undefinesource</i> undefines the domain on the source host, and <i>--suspend</i> leaves the domain paused on the destination host. <i>--copy-storage-all</i> indicates migration with non-shared storage with full disk copy, <i>--copy-storage-inc</i> indicates migration with non-shared storage with incremental copy (same base image shared between source and destination). In both cases the disk images have to exist on destination host, the <i>--copy-storage-&#8230;</i> options only tell libvirt to transfer data from the images on source host to the images found at the same place on the destination host. By default only non-shared non-readonly images are transferred. Use <i>--migrate-disks</i> to explicitly specify a list of disk targets to transfer via the comma separated <code>disk-list</code> argument. <i>--change-protection</i> enforces that no incompatible configuration changes will be made to the domain while the migration is underway; this flag is implicitly enabled when supported by the hypervisor, but can be explicitly used to reject the migration if the hypervisor lacks change protection support. <i>--verbose</i> displays the progress of migration. <i>--abort-on-error</i> cancels the migration if a soft error (for example I/O error) happens during the migration. <i>--postcopy</i> enables post-copy logic in migration, but does not actually start post-copy, i.e., migration is started in pre-copy mode. Once migration is running, the user may switch to post-copy using the <code>migrate-postcopy</code> command sent from another virsh instance or use <i>--postcopy-after-precopy</i> along with <i>--postcopy</i> to let libvirt automatically switch to post-copy after the first pass of pre-copy is finished. </dd>
-<p> <i>--auto-converge</i> forces convergence during live migration. The initial guest CPU throttling rate can be set with <i>auto-converge-initial</i>. If the initial throttling rate is not enough to ensure convergence, the rate is periodically increased by <i>auto-converge-increment</i>. </p>
-<p> <i>--rdma-pin-all</i> can be used with RDMA migration (i.e., when <i>migrateuri</i> starts with <a href="rdma://)">rdma://)</a> to tell the hypervisor to pin all domain&#8217;s memory at once before migration starts rather than letting it pin memory pages as needed. </p>
-<p> <code>Note</code>: Individual hypervisors usually do not support all possible types of migration. For example, QEMU does not support direct migration. </p>
-<p> In some cases libvirt may refuse to migrate the domain because doing so may lead to potential problems such as data corruption, and thus the migration is considered unsafe. For QEMU domain, this may happen if the domain uses disks without explicitly setting cache mode to &#8220;none&#8221;. Migrating such domains is unsafe unless the disk images are stored on coherent clustered filesystem, such as GFS2 or GPFS. If you are sure the migration is safe or you just do not care, use <i>--unsafe</i> to force the migration. </p>
-<p> <i>dname</i> is used for renaming the domain to new name during migration, which also usually can be omitted. Likewise, <i>--xml</i> <code>file</code> is usually omitted, but can be used to supply an alternative XML file for use on the destination to supply a larger set of changes to any host-specific portions of the domain XML, such as accounting for naming differences between source and destination in accessing underlying storage. If <i>--persistent</i> is enabled, <i>--persistent-xml</i> <code>file</code> can be used to supply an alternative XML file which will be used as the persistent domain definition on the destination host. </p>
-<p> <i>--timeout</i> <code>seconds</code> tells virsh to run a specified action when live migration exceeds that many seconds. It can only be used with <i>--live</i>. If <i>--timeout-suspend</i> is specified, the domain will be suspended after the timeout and the migration will complete offline; this is the default if no <i>--timeout-*</i> option is specified on the command line. When <i>--timeout-postcopy</i> is used, virsh will switch migration from pre-copy to post-copy upon timeout; migration has to be started with <i>--postcopy</i> option for this to work. </p>
-<p> <i>--compressed</i> activates compression, the compression method is chosen with <i>--comp-methods</i>. Supported methods are &#8220;mt&#8221; and &#8220;xbzrle&#8221; and can be used in any combination. When no methods are specified, a hypervisor default methods will be used. QEMU defaults to &#8220;xbzrle&#8221;. Compression methods can be tuned further. <i>--comp-mt-level</i> sets compression level. Values are in range from 0 to 9, where 1 is maximum speed and 9 is maximum compression. <i>--comp-mt-threads</i> and <i>--comp-mt-dthreads</i> set the number of compress threads on source and the number of decompress threads on target respectively. <i>--comp-xbzrle-cache</i> sets size of page cache in bytes. </p>
-<p> Providing <i>--tls</i> causes the migration to use the host configured TLS setup (see migrate_tls_x509_cert_dir in /etc/libvirt/qemu.conf) in order to perform the migration of the domain. Usage requires proper TLS setup for both source and target. </p>
-<p> Running migration can be canceled by interrupting virsh (usually using <tt>&quot;Ctrl-C&quot;</tt>) or by <code>domjobabort</code> command sent from another virsh instance. </p>
-<p> The <i>desturi</i> and <i>migrateuri</i> parameters can be used to control which destination the migration uses. <i>desturi</i> is important for managed migration, but unused for direct migration; <i>migrateuri</i> is required for direct migration, but can usually be automatically determined for managed migration. </p>
-<p> <code>Note</code>: The <i>desturi</i> parameter for normal migration and peer2peer migration has different semantics:</p>
-<dl>
-<dl>
-<dt>&bull;</dt>
-<dd> normal migration: the <i>desturi</i> is an address of the target host as seen from the client machine.</dd>
-<dt>&bull;</dt>
-<dd> peer2peer migration: the <i>desturi</i> is an address of the target host as seen from the source machine.</dd></dl>
-</dl>
-<dl>
-<dd>
-<p> When <i>migrateuri</i> is not specified, libvirt will automatically determine the hypervisor specific URI.  Some hypervisors, including QEMU, have an optional &#8220;migration_host&#8221; configuration parameter (useful when the host has multiple network interfaces). If this is unspecified, libvirt determines a name by looking up the target host&#8217;s configured hostname. </p>
-<p> There are a few scenarios where specifying <i>migrateuri</i> may help:</p>
-</dd><dl>
-<dt>&bull;</dt>
-<dd> The configured hostname is incorrect, or DNS is broken. If a host has a hostname which will not resolve to match one of its public IP addresses, then libvirt will generate an incorrect URI.  In this case <i>migrateuri</i> should be explicitly specified, using an IP address, or a correct hostname.</dd>
-<dt>&bull;</dt>
-<dd> The host has multiple network interfaces. If a host has multiple network interfaces, it might be desirable for the migration data stream to be sent over a specific interface for either security or performance reasons. In this case <i>migrateuri</i> should be explicitly specified, using an IP address associated with the network to be used.</dd>
-<dt>&bull;</dt>
-<dd> The firewall restricts what ports are available. When libvirt generates a migration URI, it will pick a port number using hypervisor specific rules. Some hypervisors only require a single port to be open in the firewalls, while others require a whole range of port numbers. In the latter case <i>migrateuri</i> might be specified to choose a specific port number outside the default range in order to comply with local firewall policies.</dd></dl>
-</dl>
-<dl>
-<dd>
-<p> See &lt;<a rel="nofollow" href="http://libvirt.org/migration.html#uris">http://libvirt.org/migration.html#uris</a>&gt; for more details on migration URIs. </p>
-<p> Optional <i>graphicsuri</i> overrides connection parameters used for automatically reconnecting a graphical clients at the end of migration. If omitted, libvirt will compute the parameters based on target host IP address. In case the client does not have a direct access to the network virtualization hosts are connected to and needs to connect through a proxy, <i>graphicsuri</i> may be used to specify the address the client should connect to. The URI is formed as follows: </p>
-<p>protocol: // hostname[:port]/[?parameters]</p>
-<p> where protocol is either &#8220;spice&#8221; or &#8220;vnc&#8221; and parameters is a list of protocol specific parameters separated by &#8216;&amp;&#8217;. Currently recognized parameters are &#8220;tlsPort&#8221; and &#8220;tlsSubject&#8221;. For example, </p>
-<pre>
-    <a href="spice://target.host.com:1234/?tlsPort=4567">spice://target.host.com:1234/?tlsPort=4567</a>
+<p>Edit the XML configuration file for a domain, which will affect the next boot of the guest.</p>
+<p>This is equivalent to:</p> 
+<pre>virsh dumpxml --inactive --security-info domain &gt; domain.xml
+vi domain.xml (or make changes with your other text editor)
+virsh define domain.xml
 </pre>
-<p> Optional <i>listen-address</i> sets the listen address that hypervisor on the destination side should bind to for incoming migration. Both IPv4 and IPv6 addresses are accepted as well as hostnames (the resolving is done on destination). Some hypervisors do not support this feature and will return an error if this parameter is used. </p>
-<p> Optional <i>disks-port</i> sets the port that hypervisor on destination side should bind to for incoming disks traffic. Currently it is supported only by qemu.</dd></dl>
-<dt><code>migrate-setmaxdowntime</code> <i>domain</i> <i>downtime</i></dt>
-<dd> Set maximum tolerable downtime for a domain which is being live-migrated to another host. The <i>downtime</i> is a number of milliseconds the guest is allowed to be down at the end of live migration.</dd>
-<dt><code>migrate-compcache</code> <i>domain</i> [<i>--size</i> <code>bytes</code>]</dt>
-<dd> Sets and/or gets size of the cache (in bytes) used for compressing repeatedly transferred memory pages during live migration. When called without <i>size</i>, the command just prints current size of the compression cache. When <i>size</i> is specified, the hypervisor is asked to change compression cache to <i>size</i> bytes and then the current size is printed (the result may differ from the requested size due to rounding done by the hypervisor). The <i>size</i> option is supposed to be used while the domain is being live-migrated as a reaction to migration progress and increasing number of compression cache misses obtained from domjobinfo.</dd>
-<dt><code>migrate-setspeed</code> <i>domain</i> <i>bandwidth</i></dt>
-<dd> Set the maximum migration bandwidth (in MiB/s) for a domain which is being migrated to another host. <i>bandwidth</i> is interpreted as an unsigned long long value. Specifying a negative value results in an essentially unlimited value being provided to the hypervisor. The hypervisor can choose whether to reject the value or convert it to the maximum value allowed.</dd>
-<dt><code>migrate-getspeed</code> <i>domain</i></dt>
-<dd> Get the maximum migration bandwidth (in MiB/s) for a domain.</dd>
-<dt><code>migrate-postcopy</code> <i>domain</i></dt>
-<dd> Switch the current migration from pre-copy to post-copy. This is only supported for a migration started with <i>--postcopy</i> option.</dd>
-<dt><code>numatune</code> <i>domain</i> [<i>--mode</i> <code>mode</code>] [<i>--nodeset</i> <code>nodeset</code>] [[<i>--config</i>] [<i>--live</i>] | [<i>--current</i>]]</dt>
-<dd> Set or get a domain&#8217;s numa parameters, corresponding to the &lt;numatune&gt; element of domain XML.  Without flags, the current settings are displayed. </dd>
-<p> <i>mode</i> can be one of `strict&#8217;, `interleave&#8217; and `preferred&#8217; or any valid number from the virDomainNumatuneMemMode enum in case the daemon supports it. For a running domain, the mode can&#8217;t be changed, and the nodeset can be changed only if the domain was started with a mode of `strict&#8217;. </p>
-<p> <i>nodeset</i> is a list of numa nodes used by the host for running the domain. Its syntax is a comma separated list, with &#8216;-&#8216; for ranges and &#8216;^&#8217; for excluding a node. </p>
-<p> If <i>--live</i> is specified, set scheduler information of a running guest. If <i>--config</i> is specified, affect the next boot of a persistent guest. If <i>--current</i> is specified, affect the current guest state.</p>
-<dt><code>reboot</code> <i>domain</i> [<i>--mode MODE-LIST</i>]</dt>
-<dd> Reboot a domain. This acts just as if the domain had the <code>reboot</code> command run from the console. The command returns as soon as it has executed the reboot action, which may be significantly before the domain actually reboots. </dd>
-<p> The exact behavior of a domain when it reboots is set by the <i>on_reboot</i> parameter in the domain&#8217;s XML definition. </p>
-<p> By default the hypervisor will try to pick a suitable shutdown method. To specify an alternative method, the <i>--mode</i> parameter can specify a comma separated list which includes <tt>&quot;acpi&quot;</tt>, <tt>&quot;agent&quot;</tt>, <tt>&quot;initctl&quot;</tt>, <tt>&quot;signal&quot;</tt> and <tt>&quot;paravirt&quot;</tt>. The order in which drivers will try each mode is undefined, and not related to the order specified to virsh. For strict control over ordering, use a single mode at a time and repeat the command.</p>
-<dt><code>reset</code> <i>domain</i></dt>
-<dd> Reset a domain immediately without any guest shutdown. <code>reset</code> emulates the power reset button on a machine, where all guest hardware sees the RST line set and reinitializes internal state. </dd>
-<p> <code>Note</code>: Reset without any guest OS shutdown risks data loss.</p>
-<dt><code>restore</code> <i>state-file</i> [<i>--bypass-cache</i>] [<i>--xml</i> <code>file</code>] [{<i>--running</i> | <i>--paused</i>}]</dt>
-<dd> Restores a domain from a <code>virsh save</code> state file. See <i>save</i> for more info. </dd>
-<p> If <i>--bypass-cache</i> is specified, the restore will avoid the file system cache, although this may slow down the operation. </p>
-<p> <i>--xml</i> <code>file</code> is usually omitted, but can be used to supply an alternative XML file for use on the restored guest with changes only in the host-specific portions of the domain XML.  For example, it can be used to account for file naming differences in underlying storage due to disk snapshots taken after the guest was saved. </p>
-<p> Normally, restoring a saved image will use the state recorded in the save image to decide between running or paused; passing either the <i>--running</i> or <i>--paused</i> flag will allow overriding which state the domain should be started in. </p>
-<p> <code>Note</code>: To avoid corrupting file system contents within the domain, you should not reuse the saved state file for a second <code>restore</code> unless you have also reverted all storage volumes back to the same contents as when the state file was created.</p>
-<dt><code>save</code> <i>domain</i> <i>state-file</i> [<i>--bypass-cache</i>] [<i>--xml</i> <code>file</code>] [{<i>--running</i> | <i>--paused</i>}] [<i>--verbose</i>]</dt>
-<dd> Saves a running domain (RAM, but not disk state) to a state file so that it can be restored later. Once saved, the domain will no longer be running on the system, thus the memory allocated for the domain will be free for other domains to use. <code>virsh restore</code> restores from this state file. If <i>--bypass-cache</i> is specified, the save will avoid the file system cache, although this may slow down the operation. </dd>
-<p> The progress may be monitored using <code>domjobinfo</code> virsh command and canceled with <code>domjobabort</code> command (sent by another virsh instance). Another option is to send SIGINT (usually with <tt>&quot;Ctrl-C&quot;</tt>) to the virsh process running <code>save</code> command. <i>--verbose</i> displays the progress of save. </p>
-<p> This is roughly equivalent to doing a hibernate on a running computer, with all the same limitations. Open network connections may be severed upon restore, as TCP timeouts may have expired. </p>
-<p> <i>--xml</i> <code>file</code> is usually omitted, but can be used to supply an alternative XML file for use on the restored guest with changes only in the host-specific portions of the domain XML.  For example, it can be used to account for file naming differences that are planned to be made via disk snapshots of underlying storage after the guest is saved. </p>
-<p> Normally, restoring a saved image will decide between running or paused based on the state the domain was in when the save was done; passing either the <i>--running</i> or <i>--paused</i> flag will allow overriding which state the <code>restore</code> should use. </p>
-<p> Domain saved state files assume that disk images will be unchanged between the creation and restore point. For a more complete system restore point, where the disk state is saved alongside the memory state, see the <code>snapshot</code> family of commands.</p>
-<dt><code>save-image-define</code> <i>file</i> <i>xml</i> [{<i>--running</i> | <i>--paused</i>}]</dt>
-<dd> Update the domain XML that will be used when <i>file</i> is later used in the <code>restore</code> command. The <i>xml</i> argument must be a file name containing the alternative XML, with changes only in the host-specific portions of the domain XML.  For example, it can be used to account for file naming differences resulting from creating disk snapshots of underlying storage after the guest was saved. </dd>
-<p> The save image records whether the domain should be restored to a running or paused state. Normally, this command does not alter the recorded state; passing either the <i>--running</i> or <i>--paused</i> flag will allow overriding which state the <code>restore</code> should use.</p>
-<dt><code>save-image-dumpxml</code> <i>file</i> [<i>--security-info</i>]</dt>
-<dd> Extract the domain XML that was in effect at the time the saved state file <i>file</i> was created with the <code>save</code> command. Using <i>--security-info</i> will also include security sensitive information.</dd>
-<dt><code>save-image-edit</code> <i>file</i> [{<i>--running</i> | <i>--paused</i>}]</dt>
-<dd> Edit the XML configuration associated with a saved state file <i>file</i> created by the <code>save</code> command. </dd>
-<p> The save image records whether the domain should be restored to a running or paused state. Normally, this command does not alter the recorded state; passing either the <i>--running</i> or <i>--paused</i> flag will allow overriding which state the <code>restore</code> should use. </p>
-<p> This is equivalent to: </p>
-<pre>
- virsh save-image-dumpxml state-file &gt; state-file.xml
- vi state-file.xml (or make changes with your other text editor)
- virsh save-image-define state-file state-file-xml
+<p>except that it does some error checking.</p>
+<p>The editor used can be supplied by the <b>$VISUAL</b> or <b>$EDITOR</b> environment variables, and defaults to <b>vi</b>.</p> <h3>emulatorpin</h3>
+<p><b>Syntax:</b></p> 
+<pre>emulatorpin domain [cpulist] [[--live] [--config]  | [--current]]
 </pre>
-<p> except that it does some error checking. </p>
-<p> The editor used can be supplied by the <tt>$VISUAL</tt> or <tt>$EDITOR</tt> environment variables, and defaults to <tt>&quot;vi&quot;</tt>.</p>
-<dt><code>schedinfo</code> <i>domain</i> [[<i>--config</i>] [<i>--live</i>] | [<i>--current</i>]] [[<i>--set</i>] <code>parameter=value</code>]&#8230;</dt>
-<dt><code>schedinfo</code> [<i>--weight</i> <code>number</code>] [<i>--cap</i> <code>number</code>] <i>domain</i></dt>
-<dd> Allows you to show (and set) the domain scheduler parameters. The parameters available for each hypervisor are: </dd>
-<p> LXC (posix scheduler) : cpu_shares, vcpu_period, vcpu_quota </p>
-<p> QEMU/KVM (posix scheduler): cpu_shares, vcpu_period, vcpu_quota, emulator_period, emulator_quota, iothread_quota, iothread_period </p>
-<p> Xen (credit scheduler): weight, cap </p>
-<p> ESX (allocation scheduler): reservation, limit, shares </p>
-<p> If <i>--live</i> is specified, set scheduler information of a running guest. If <i>--config</i> is specified, affect the next boot of a persistent guest. If <i>--current</i> is specified, affect the current guest state. </p>
-<p> <code>Note</code>: The cpu_shares parameter has a valid value range of 0-262144; Negative values are wrapped to positive, and larger values are capped at the maximum. Therefore, -1 is a useful shorthand for 262144. On the Linux kernel, the values 0 and 1 are automatically converted to a minimal value of 2. </p>
-<p> <code>Note</code>: The weight and cap parameters are defined only for the XEN_CREDIT scheduler. </p>
-<p> <code>Note</code>: The vcpu_period, emulator_period, and iothread_period parameters have a valid value range of 1000-1000000 or 0, and the vcpu_quota, emulator_quota, and iothread_quota parameters have a valid value range of 1000-18446744073709551 or less than 0. The value 0 for either parameter is the same as not specifying that parameter.</p>
-<dt><code>screenshot</code> <i>domain</i> [<i>imagefilepath</i>] [<i>--screen</i> <code>screenID</code>]</dt>
-<dd> Takes a screenshot of a current domain console and stores it into a file. Optionally, if hypervisor supports more displays for a domain, <i>screenID</i> allows to specify which screen will be captured. It is the sequential number of screen. In case of multiple graphics cards, heads are enumerated before devices, e.g. having two graphics cards, both with four heads, screen ID 5 addresses the second head on the second card.</dd>
-<dt><code>send-key</code> <i>domain</i> [<i>--codeset</i> <code>codeset</code>] [<i>--holdtime</i> <code>holdtime</code>] <i>keycode</i>&#8230;</dt>
-<dd> Parse the <i>keycode</i> sequence as keystrokes to send to <i>domain</i>. Each <i>keycode</i> can either be a numeric value or a symbolic name from the corresponding codeset. If <i>--holdtime</i> is given, each keystroke will be held for that many milliseconds. The default codeset is <code>linux</code>, but use of the <i>--codeset</i> option allows other codesets to be chosen. </dd>
-<p> If multiple keycodes are specified, they are all sent simultaneously to the guest, and they may be received in random order. If you need distinct keypresses, you must use multiple send-key invocations.</p>
-<dl>
-<dl>
-<dt><code>linux</code></dt>
-<dd> The numeric values are those defined by the Linux generic input event subsystem. The symbolic names match the corresponding Linux key constant macro names.</dd>
-<dt><code>xt</code></dt>
-<dd> The numeric values are those defined by the original XT keyboard controller. No symbolic names are provided</dd>
-<dt><code>atset1</code></dt>
-<dd> The numeric values are those defined by the AT keyboard controller, set 1 (aka XT compatible set). Extended keycoes from <code>atset1</code> may differ from extended keycodes in the <code>xt</code> codeset. No symbolic names are provided</dd>
-<dt><code>atset2</code></dt>
-<dd> The numeric values are those defined by the AT keyboard controller, set 2. No symbolic names are provided</dd>
-<dt><code>atset3</code></dt>
-<dd> The numeric values are those defined by the AT keyboard controller, set 3 (aka PS/2 compatible set). No symbolic names are provided</dd>
-<dt><code>os_x</code></dt>
-<dd> The numeric values are those defined by the OS-X keyboard input subsystem. The symbolic names match the corresponding OS-X key constant macro names</dd>
-<dt><code>xt_kbd</code></dt>
-<dd> The numeric values are those defined by the Linux KBD device. These are a variant on the original XT codeset, but often with different encoding for extended keycodes. No symbolic names are provided.</dd>
-<dt><code>win32</code></dt>
-<dd> The numeric values are those defined by the Win32 keyboard input subsystem. The symbolic names match the corresponding Win32 key constant macro names</dd>
-<dt><code>usb</code></dt>
-<dd> The numeric values are those defined by the USB HID specification for keyboard input. No symbolic names are provided</dd>
-<dt><code>rfb</code></dt>
-<dd> The numeric values are those defined by the RFB extension for sending raw keycodes. These are a variant on the XT codeset, but extended keycodes have the low bit of the second byte set, instead of the high bit of the first byte. No symbolic names are provided.</dd></dl>
-</dl>
-<dl>
-<dd>
-<p> <code>Examples</code><br/>
-&nbsp;&nbsp;#&nbsp;send three strokes&nbsp;&#8216;k&#8217;,&nbsp;&#8216;e&#8217;,&nbsp;&#8216;y&#8217;, using xt codeset. these<br/>
-&nbsp;&nbsp;#&nbsp;are all pressed simultaneously and may be received by the guest<br/>
-&nbsp;&nbsp;#&nbsp;in random order<br/>
-&nbsp;&nbsp;virsh send-key dom --codeset xt 37 18 21 </p>
-<pre>
-  # send one stroke 'right-ctrl+C'
-  virsh send-key dom KEY_RIGHTCTRL KEY_C
-  # send a tab, held for 1 second
-  virsh send-key --holdtime 1000 0xf
+<p>Query or change the pinning of domain's emulator threads to host physical CPUs.</p>
+<p>See <b>vcpupin</b> for <i>cpulist</i>.</p>
+<p>If <i>--live</i> is specified, affect a running guest. If <i>--config</i> is specified, affect the next start of a persistent guest. If <i>--current</i> is specified, it is equivalent to either <i>--live</i> or <i>--config</i>, depending on the current state of the guest. Both <i>--live</i> and <i>--config</i> flags may be given if <i>cpulist</i> is present, but <i>--current</i> is exclusive. If no flag is specified, behavior is different depending on hypervisor.</p> <h3>event</h3>
+<p><b>Syntax:</b></p> 
+<pre>event {[domain] { event | --all } [--loop] [--timeout seconds] [--timestamp] | --list}
 </pre>
-</dd></dl>
-<dt><code>send-process-signal</code> <i>domain-id</i> <i>pid</i> <i>signame</i></dt>
-<dd> Send a signal <i>signame</i> to the process identified by <i>pid</i> running in the virtual domain <i>domain-id</i>. The <i>pid</i> is a process ID in the virtual domain namespace. </dd>
-<p> The <i>signame</i> argument may be either an integer signal constant number, or one of the symbolic names: </p>
-<pre>
-    &quot;nop&quot;, &quot;hup&quot;, &quot;int&quot;, &quot;quit&quot;, &quot;ill&quot;,
-    &quot;trap&quot;, &quot;abrt&quot;, &quot;bus&quot;, &quot;fpe&quot;, &quot;kill&quot;,
-    &quot;usr1&quot;, &quot;segv&quot;, &quot;usr2&quot;, &quot;pipe&quot;, &quot;alrm&quot;,
-    &quot;term&quot;, &quot;stkflt&quot;, &quot;chld&quot;, &quot;cont&quot;, &quot;stop&quot;,
-    &quot;tstp&quot;, &quot;ttin&quot;, &quot;ttou&quot;, &quot;urg&quot;, &quot;xcpu&quot;,
-    &quot;xfsz&quot;, &quot;vtalrm&quot;, &quot;prof&quot;, &quot;winch&quot;, &quot;poll&quot;,
-    &quot;pwr&quot;, &quot;sys&quot;, &quot;rt0&quot;, &quot;rt1&quot;, &quot;rt2&quot;, &quot;rt3&quot;,
-    &quot;rt4&quot;, &quot;rt5&quot;, &quot;rt6&quot;, &quot;rt7&quot;, &quot;rt8&quot;, &quot;rt9&quot;,
-    &quot;rt10&quot;, &quot;rt11&quot;, &quot;rt12&quot;, &quot;rt13&quot;, &quot;rt14&quot;, &quot;rt15&quot;,
-    &quot;rt16&quot;, &quot;rt17&quot;, &quot;rt18&quot;, &quot;rt19&quot;, &quot;rt20&quot;, &quot;rt21&quot;,
-    &quot;rt22&quot;, &quot;rt23&quot;, &quot;rt24&quot;, &quot;rt25&quot;, &quot;rt26&quot;, &quot;rt27&quot;,
-    &quot;rt28&quot;, &quot;rt29&quot;, &quot;rt30&quot;, &quot;rt31&quot;, &quot;rt32&quot;
+<p>Wait for a class of domain events to occur, and print appropriate details of events as they happen. The events can optionally be filtered by <i>domain</i>. Using <i>--list</i> as the only argument will provide a list of possible <i>event</i> values known by this client, although the connection might not allow registering for all these events. It is also possible to use <i>--all</i> instead of <i>event</i> to register for all possible event types at once.</p>
+<p>By default, this command is one-shot, and returns success once an event occurs; you can send SIGINT (usually via <b>Ctrl-C</b>) to quit immediately. If <i>--timeout</i> is specified, the command gives up waiting for events after <i>seconds</i> have elapsed. With <i>--loop</i>, the command prints all events until a timeout or interrupt key.</p>
+<p>When <i>--timestamp</i> is used, a human-readable timestamp will be printed before the event.</p> <h3>await</h3>
+<p><b>Syntax:</b></p> 
+<pre>await &lt;domain&gt; --condition &lt;string&gt; [--timeout seconds]
 </pre>
-<p> The symbol name may optionally be prefixed with &#8216;sig&#8217; or &#8216;sig_&#8217; and may be in uppercase or lowercase. </p>
-<p> <code>Examples</code><br/>
-&nbsp;&nbsp;virsh send-process-signal myguest 1 15<br/>
-&nbsp;&nbsp;virsh send-process-signal myguest 1 term<br/>
-&nbsp;&nbsp;virsh send-process-signal myguest 1 sigterm<br/>
-&nbsp;&nbsp;virsh send-process-signal myguest 1&nbsp;SIG_HUP</p>
-<dt><code>setmem</code> <i>domain</i> <code>size</code> [[<i>--config</i>] [<i>--live</i>] | [<i>--current</i>]]</dt>
-<dd> Change the memory allocation for a guest domain. If <i>--live</i> is specified, perform a memory balloon of a running guest. If <i>--config</i> is specified, affect the next boot of a persistent guest. If <i>--current</i> is specified, affect the current guest state. Both <i>--live</i> and <i>--config</i> flags may be given, but <i>--current</i> is exclusive. If no flag is specified, behavior is different depending on hypervisor. </dd>
-<p> <i>size</i> is a scaled integer (see <code>NOTES</code> above); it defaults to kibibytes (blocks of 1024 bytes) unless you provide a suffix (and the older option name <i>--kilobytes</i> is available as a deprecated synonym) . Libvirt rounds up to the nearest kibibyte. Some hypervisors require a larger granularity than KiB, and requests that are not an even multiple will be rounded up. For example, vSphere/ESX rounds the parameter up to mebibytes (1024 kibibytes). </p>
-<p> For Xen, you can only adjust the memory of a running domain if the domain is paravirtualized or running the PV balloon driver. </p>
-<p> For LXC, the value being set is the cgroups value for limit_in_bytes or the maximum amount of user memory (including file cache). When viewing memory inside the container, this is the /proc/meminfo &#8220;MemTotal&#8221; value. When viewing the value from the host, use the <code>virsh memtune</code> command. In order to view the current memory in use and the maximum value allowed to set memory, use the <code>virsh dominfo</code> command.</p>
-<dt><code>set-user-password</code> <i>domain</i> <i>user</i> <i>password</i> [<i>--encrypted</i>]</dt>
-<dd> Set the password for the <i>user</i> account in the guest domain. </dd>
-<p> If <i>--encrypted</i> is specified, the password is assumed to be already encrypted by the method required by the guest OS. </p>
-<p> For QEMU/KVM, this requires the guest agent to be configured and running.</p>
-<dt><code>setmaxmem</code> <i>domain</i> <code>size</code> [[<i>--config</i>] [<i>--live</i>] | [<i>--current</i>]]</dt>
-<dd> Change the maximum memory allocation limit for a guest domain. If <i>--live</i> is specified, affect a running guest. If <i>--config</i> is specified, affect the next boot of a persistent guest. If <i>--current</i> is specified, affect the current guest state. Both <i>--live</i> and <i>--config</i> flags may be given, but <i>--current</i> is exclusive. If no flag is specified, behavior is different depending on hypervisor. </dd>
-<p> Some hypervisors such as QEMU/KVM don&#8217;t support live changes (especially increasing) of the maximum memory limit. Even persistent configuration changes might not be performed with some hypervisors/configuration (e.g. on NUMA enabled domains on QEMU). For complex configuration changes use command <code>edit</code> instead). </p>
-<p> <i>size</i> is a scaled integer (see <code>NOTES</code> above); it defaults to kibibytes (blocks of 1024 bytes) unless you provide a suffix (and the older option name <i>--kilobytes</i> is available as a deprecated synonym) . Libvirt rounds up to the nearest kibibyte. Some hypervisors require a larger granularity than KiB, and requests that are not an even multiple will be rounded up. For example, vSphere/ESX rounds the parameter up to mebibytes (1024 kibibytes).</p>
-<dt><code>memtune</code> <i>domain</i> [<i>--hard-limit</i> <code>size</code>] [<i>--soft-limit</i> <code>size</code>] [<i>--swap-hard-limit</i> <code>size</code>] [<i>--min-guarantee</i> <code>size</code>] [[<i>--config</i>] [<i>--live</i>] | [<i>--current</i>]]</dt>
-<dd> Allows you to display or set the domain memory parameters. Without flags, the current settings are displayed; with a flag, the appropriate limit is adjusted if supported by the hypervisor. LXC and QEMU/KVM support <i>--hard-limit</i>, <i>--soft-limit</i>, and <i>--swap-hard-limit</i>. <i>--min-guarantee</i> is supported only by ESX hypervisor. Each of these limits are scaled integers (see <code>NOTES</code> above), with a default of kibibytes (blocks of 1024 bytes) if no suffix is present. Libvirt rounds up to the nearest kibibyte. Some hypervisors require a larger granularity than KiB, and requests that are not an even multiple will be rounded up. For example, vSphere/ESX rounds the parameter up to mebibytes (1024 kibibytes). </dd>
-<p> If <i>--live</i> is specified, affect a running guest. If <i>--config</i> is specified, affect the next boot of a persistent guest. If <i>--current</i> is specified, affect the current guest state. Both <i>--live</i> and <i>--config</i> flags may be given, but <i>--current</i> is exclusive. If no flag is specified, behavior is different depending on hypervisor. </p>
-<p> For QEMU/KVM, the parameters are applied to the QEMU process as a whole. Thus, when counting them, one needs to add up guest RAM, guest video RAM, and some memory overhead of QEMU itself. The last piece is hard to determine so one needs guess and try. </p>
-<p> For LXC, the displayed hard_limit value is the current memory setting from the XML or the results from a <code>virsh setmem</code> command.</p>
-<dl>
-<dl>
-<dt><i>--hard-limit</i></dt>
-<dd> The maximum memory the guest can use.</dd>
-<dt><i>--soft-limit</i></dt>
-<dd> The memory limit to enforce during memory contention.</dd>
-<dt><i>--swap-hard-limit</i></dt>
-<dd> The maximum memory plus swap the guest can use. This has to be more than hard-limit value provided.</dd>
-<dt><i>--min-guarantee</i></dt>
-<dd> The guaranteed minimum memory allocation for the guest.</dd></dl>
-</dl>
-<dl>
-<dd>
-<p> Specifying -1 as a value for these limits is interpreted as unlimited.</dd></dl>
-<dt><code>perf</code> <i>domain</i> [<i>--enable</i> <code>eventSpec</code>] [<i>--disable</i> <code>eventSpec</code>] [[<i>--config</i>] [<i>--live</i>] | [<i>--current</i>]]</dt>
-<dd> Get the current perf events setting or enable/disable specific perf events for a guest domain. </dd>
-<p> Perf is a performance analyzing tool in Linux, and it can instrument CPU performance counters, tracepoints, kprobes, and uprobes (dynamic tracing). Perf supports a list of measurable events, and can measure events coming from different sources. For instance, some event are pure kernel counters, in this case they are called software events, including context-switches, minor-faults, etc.. Now dozens of events from different sources can be supported by perf. </p>
-<p> Currently only QEMU/KVM supports this command. The <i>--enable</i> and <i>--disable</i> option combined with <code>eventSpec</code> can be used to enable or disable specific performance event. <code>eventSpec</code> is a string list of one or more events separated by commas. Valid event names are as follows: </p>
-<p> <code>Valid perf event names</code><br/>
-&nbsp;&nbsp;cmt&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#8211; A PQos&nbsp;(Platform Qos)&nbsp;feature to monitor the<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;usage of cache by applications running on the<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;platform.<br/>
-&nbsp;&nbsp;mbmt&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#8211; Provides a way to monitor the total system<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;memory bandwidth between one level of cache<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;and another.<br/>
-&nbsp;&nbsp;mbml&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#8211; Provides a way to limit the amount of data<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(bytes/s)&nbsp;send through the memory controller<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;on the socket.<br/>
-&nbsp;&nbsp;cache_misses&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#8211; Provides the count of cache misses by<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;applications running on the platform.<br/>
-&nbsp;&nbsp;cache_references &#8211; Provides the count of cache hits by<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;applications running on th e platform.<br/>
-&nbsp;&nbsp;instructions&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#8211; Provides the count of instructions executed<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;by applications running on the platform.<br/>
-&nbsp;&nbsp;cpu_cycles&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#8211; Provides the count of cpu cycles<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(total/elapsed). May be used with<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;instructions in order to get a cycles<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;per instruction.<br/>
-&nbsp;&nbsp;branch_instructions &#8211; Provides the count of branch instructions<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;executed by applications running on the<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;platform.<br/>
-&nbsp;&nbsp;branch_misses&nbsp;&nbsp;&nbsp;&nbsp;&#8211; Provides the count of branch misses executed<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;by applications running on the platform.<br/>
-&nbsp;&nbsp;bus_cycles&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#8211; Provides the count of bus cycles executed<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;by applications running on the platform.<br/>
-&nbsp;&nbsp;stalled_cycles_frontend &#8211; Provides the count of stalled cpu<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cycles in the frontend of the<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;instruction processor pipeline by<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;applications running on the platform.<br/>
-&nbsp;&nbsp;stalled_cycles_backend &#8211; Provides the count of stalled cpu<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cycles in the backend of the<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;instruction processor pipeline by<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;applications running on the platform.<br/>
-&nbsp;&nbsp;ref_cpu_cycles&nbsp;&nbsp;&nbsp;&#8211;&nbsp;&nbsp;Provides the count of total cpu cycles<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;not affected by&nbsp;CPU&nbsp;frequency scaling by<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;applications running on the platform.<br/>
-&nbsp;&nbsp;cpu_clock &#8211; Provides the cpu clock time consumed by<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;applications running on the platform.<br/>
-&nbsp;&nbsp;task_clock &#8211; Provides the task clock time consumed by<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;applications running on the platform.<br/>
-&nbsp;&nbsp;page_faults &#8211; Provides the count of page faults by<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;applications running on the platform.<br/>
-&nbsp;&nbsp;context_switches &#8211; Provides the count of context switches<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;by applications running on the platform.<br/>
-&nbsp;&nbsp;cpu_migrations &#8211; Provides the count cpu migrations by<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;applications running on the platform.<br/>
-&nbsp;&nbsp;page_faults_min &#8211; Provides the count minor page faults<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;by applications running on the platform.<br/>
-&nbsp;&nbsp;page_faults_maj &#8211; Provides the count major page faults<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;by applications running on the platform.<br/>
-&nbsp;&nbsp;alignment_faults &#8211; Provides the count alignment faults<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;by applications running on the platform.<br/>
-&nbsp;&nbsp;emulation_faults &#8211; Provides the count emulation faults<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;by applications running on the platform. </p>
-<p> <code>Note</code>: The statistics can be retrieved using the <code>domstats</code> command using the <i>--perf</i> flag. </p>
-<p> If <i>--live</i> is specified, affect a running guest. If <i>--config</i> is specified, affect the next boot of a persistent guest. If <i>--current</i> is specified, affect the current guest state. Both <i>--live</i> and <i>--config</i> flags may be given, but <i>--current</i> is exclusive. If no flag is specified, behavior is different depending on hypervisor.</p>
-<dt><code>blkiotune</code> <i>domain</i> [<i>--weight</i> <code>weight</code>] [<i>--device-weights</i> <code>device-weights</code>] [<i>--device-read-iops-sec</i> <code>device-read-iops-sec</code>] [<i>--device-write-iops-sec</i> <code>device-write-iops-sec</code>] [<i>--device-read-bytes-sec</i> <code>device-read-bytes-sec</code>] [<i>--device-write-bytes-sec</i> <code>device-write-bytes-sec</code>] [[<i>--config</i>] [<i>--live</i>] | [<i>--current</i>]]</dt>
-<dd> Display or set the blkio parameters. QEMU/KVM supports <i>--weight</i>. <i>--weight</i> is in range [100, 1000]. After kernel 2.6.39, the value could be in the range [10, 1000]. </dd>
-<p> <code>device-weights</code> is a single string listing one or more device/weight pairs, in the format of /path/to/device,weight,/path/to/device,weight. Each weight is in the range [100, 1000], [10, 1000] after kernel 2.6.39, or the value 0 to remove that device from per-device listings. Only the devices listed in the string are modified; any existing per-device weights for other devices remain unchanged. </p>
-<p> <code>device-read-iops-sec</code> is a single string listing one or more device/read_iops_sec pairs, int the format of /path/to/device,read_iops_sec,/path/to/device,read_iops_sec. Each read_iops_sec is a number which type is unsigned int, value 0 to remove that device from per-device listing. Only the devices listed in the string are modified; any existing per-device read_iops_sec for other devices remain unchanged. </p>
-<p> <code>device-write-iops-sec</code> is a single string listing one or more device/write_iops_sec pairs, int the format of /path/to/device,write_iops_sec,/path/to/device,write_iops_sec. Each write_iops_sec is a number which type is unsigned int, value 0 to remove that device from per-device listing. Only the devices listed in the string are modified; any existing per-device write_iops_sec for other devices remain unchanged. </p>
-<p> <code>device-read-bytes-sec</code> is a single string listing one or more device/read_bytes_sec pairs, int the format of /path/to/device,read_bytes_sec,/path/to/device,read_bytes_sec. Each read_bytes_sec is a number which type is unsigned long long, value 0 to remove that device from per-device listing. Only the devices listed in the string are modified; any existing per-device read_bytes_sec for other devices remain unchanged. </p>
-<p> <code>device-write-bytes-sec</code> is a single string listing one or more device/write_bytes_sec pairs, int the format of /path/to/device,write_bytes_sec,/path/to/device,write_bytes_sec. Each write_bytes_sec is a number which type is unsigned long long, value 0 to remove that device from per-device listing. Only the devices listed in the string are modified; any existing per-device write_bytes_sec for other devices remain unchanged. </p>
-<p> If <i>--live</i> is specified, affect a running guest. If <i>--config</i> is specified, affect the next boot of a persistent guest. If <i>--current</i> is specified, affect the current guest state. Both <i>--live</i> and <i>--config</i> flags may be given, but <i>--current</i> is exclusive. If no flag is specified, behavior is different depending on hypervisor.</p>
-<dt><code>setvcpus</code> <i>domain</i> <i>count</i> [<i>--maximum</i>] [[<i>--config</i>] [<i>--live</i>] | [<i>--current</i>]] [<i>--guest</i>] [<i>--hotpluggable</i>]</dt>
-<dd> Change the number of virtual CPUs active in a guest domain. By default, this command works on active guest domains. To change the settings for an inactive guest domain, use the <i>--config</i> flag. </dd>
-<p> The <i>count</i> value may be limited by host, hypervisor, or a limit coming from the original description of the guest domain. For Xen, you can only adjust the virtual CPUs of a running domain if the domain is paravirtualized. </p>
-<p> If the <i>--config</i> flag is specified, the change is made to the stored XML configuration for the guest domain, and will only take effect when the guest domain is next started. </p>
-<p> If <i>--live</i> is specified, the guest domain must be active, and the change takes place immediately. Both the <i>--config</i> and <i>--live</i> flags may be specified together if supported by the hypervisor. If this command is run before the guest has finished booting, the guest may fail to process the change. </p>
-<p> If <i>--current</i> is specified, affect the current guest state. </p>
-<p> When no flags are given, the <i>--live</i> flag is assumed and the guest domain must be active. In this situation it is up to the hypervisor whether the <i>--config</i> flag is also assumed, and therefore whether the XML configuration is adjusted to make the change persistent. </p>
-<p> If <i>--guest</i> is specified, then the count of cpus is modified in the guest instead of the hypervisor. This flag is usable only for live domains and may require guest agent to be configured in the guest. </p>
-<p> To allow adding vcpus to persistent definitions that can be later hotunplugged after the domain is booted it is necessary to specify the <i>--hotpluggable</i> flag. Vcpus added to live domains supporting vcpu unplug are automatically marked as hotpluggable. </p>
-<p> The <i>--maximum</i> flag controls the maximum number of virtual cpus that can be hot-plugged the next time the domain is booted. As such, it must only be used with the <i>--config</i> flag, and not with the <i>--live</i> or the <i>--current</i> flag.</p>
-<dt><code>setvcpu</code> <i>domain</i> <i>vcpulist</i> [<i>--enable</i>] | [<i>--disable</i>] [[<i>--live</i>] [<i>--config</i>] | [<i>--current</i>]]</dt>
-<dd> Change state of individual vCPUs using hot(un)plug mechanism. </dd>
-<p> See <code>vcpupin</code> for information on format of <i>vcpulist</i>. Hypervisor drivers may require that <i>vcpulist</i> contains exactly vCPUs belonging to one hotpluggable entity. This is usually just a single vCPU but certain architectures such as ppc64 require a full core to be specified at once. </p>
-<p> Note that hypervisors may refuse to disable certain vcpus such as vcpu 0 or others. </p>
-<p> If <i>--live</i> is specified, affect a running domain. If <i>--config</i> is specified, affect the next startup of a persistent domain. If <i>--current</i> is specified, affect the current domain state. This is the default. Both <i>--live</i> and <i>--config</i> flags may be given, but <i>--current</i> is exclusive.</p>
-<dt><code>shutdown</code> <i>domain</i> [<i>--mode MODE-LIST</i>]</dt>
-<dd> Gracefully shuts down a domain. This coordinates with the domain OS to perform graceful shutdown, so there is no guarantee that it will succeed, and may take a variable length of time depending on what services must be shutdown in the domain. </dd>
-<p> The exact behavior of a domain when it shuts down is set by the <i>on_poweroff</i> parameter in the domain&#8217;s XML definition. </p>
-<p> If <i>domain</i> is transient, then the metadata of any snapshots will be lost once the guest stops running, but the snapshot contents still exist, and a new domain with the same name and UUID can restore the snapshot metadata with <code>snapshot-create</code>. </p>
-<p> By default the hypervisor will try to pick a suitable shutdown method. To specify an alternative method, the <i>--mode</i> parameter can specify a comma separated list which includes <tt>&quot;acpi&quot;</tt>, <tt>&quot;agent&quot;</tt>, <tt>&quot;initctl&quot;</tt>, <tt>&quot;signal&quot;</tt> and <tt>&quot;paravirt&quot;</tt>. The order in which drivers will try each mode is undefined, and not related to the order specified to virsh. For strict control over ordering, use a single mode at a time and repeat the command.</p>
-<dt><code>start</code> <i>domain-name-or-uuid</i> [<i>--console</i>] [<i>--paused</i>] [<i>--autodestroy</i>] [<i>--bypass-cache</i>] [<i>--force-boot</i>] [<i>--pass-fds N,M,&#8230;</i>]</dt>
-<dd> Start a (previously defined) inactive domain, either from the last <code>managedsave</code> state, or via a fresh boot if no managedsave state is present. The domain will be paused if the <i>--paused</i> option is used and supported by the driver; otherwise it will be running. If <i>--console</i> is requested, attach to the console after creation. If <i>--autodestroy</i> is requested, then the guest will be automatically destroyed when virsh closes its connection to libvirt, or otherwise exits. If <i>--bypass-cache</i> is specified, and managedsave state exists, the restore will avoid the file system cache, although this may slow down the operation. If <i>--force-boot</i> is specified, then any managedsave state is discarded and a fresh boot occurs. </dd>
-<p> If <i>--pass-fds</i> is specified, the argument is a comma separated list of open file descriptors which should be pass on into the guest. The file descriptors will be re-numbered in the guest, starting from 3. This is only supported with container based virtualization.</p>
-<dt><code>suspend</code> <i>domain</i></dt>
-<dd> Suspend a running domain. It is kept in memory but won&#8217;t be scheduled anymore.</dd>
-<dt><code>resume</code> <i>domain</i></dt>
-<dd> Moves a domain out of the suspended state. This will allow a previously suspended domain to now be eligible for scheduling by the underlying hypervisor.</dd>
-<dt><code>dompmsuspend</code> <i>domain</i> <i>target</i> [<i>--duration</i>]</dt>
-<dd> Suspend a running domain into one of these states (possible <i>target</i> values):<br/>
-&nbsp;mem equivalent of S3&nbsp;ACPI&nbsp;state<br/>
-&nbsp;disk equivalent of S4&nbsp;ACPI&nbsp;state<br/>
-&nbsp;hybrid&nbsp;RAM&nbsp;is saved to disk but not powered off </dd>
-<p> The <i>--duration</i> argument specifies number of seconds before the domain is woken up after it was suspended (see also <code>dompmwakeup</code>). Default is 0 for unlimited suspend time. (This feature isn&#8217;t currently supported by any hypervisor driver and 0 should be used.). </p>
-<p> Note that this command requires a guest agent configured and running in the domain&#8217;s guest OS. </p>
-<p> Beware that at least for QEMU, the domain&#8217;s process will be terminated when target disk is used and a new process will be launched when libvirt is asked to wake up the domain. As a result of this, any runtime changes, such as device hotplug or memory settings, are lost unless such changes were made with <i>--config</i> flag.</p>
-<dt><code>dompmwakeup</code> <i>domain</i></dt>
-<dd> Wakeup a domain from pmsuspended state (either suspended by dompmsuspend or from the guest itself). Injects a wakeup into the guest that is in pmsuspended state, rather than waiting for the previously requested duration (if any) to elapse. This operation doesn&#8217;t not necessarily fail if the domain is running.</dd>
-<dt><code>ttyconsole</code> <i>domain</i></dt>
-<dd> Output the device used for the TTY console of the domain. If the information is not available the processes will provide an exit code of 1.</dd>
-<dt><code>undefine</code> <i>domain</i> [<i>--managed-save</i>] [<i>--snapshots-metadata</i>] [<i>--nvram</i>] [<i>--keep-nvram</i>] [ {<i>--storage</i> <code>volumes</code> | <i>--remove-all-storage</i> [<i>--delete-snapshots</i>]} <i>--wipe-storage</i>]</dt>
-<dd> Undefine a domain. If the domain is running, this converts it to a transient domain, without stopping it. If the domain is inactive, the domain configuration is removed. </dd>
-<p> The <i>--managed-save</i> flag guarantees that any managed save image (see the <code>managedsave</code> command) is also cleaned up. Without the flag, attempts to undefine a domain with a managed save image will fail. </p>
-<p> The <i>--snapshots-metadata</i> flag guarantees that any snapshots (see the <code>snapshot-list</code> command) are also cleaned up when undefining an inactive domain. Without the flag, attempts to undefine an inactive domain with snapshot metadata will fail. If the domain is active, this flag is ignored. </p>
-<p> <i>--nvram</i> and <i>--keep-nvram</i> specify accordingly to delete or keep nvram (/domain/os/nvram/) file. If the domain has an nvram file and the flags are omitted, the undefine will fail. </p>
-<p> The <i>--storage</i> flag takes a parameter <code>volumes</code>, which is a comma separated list of volume target names or source paths of storage volumes to be removed along with the undefined domain. Volumes can be undefined and thus removed only on inactive domains. Volume deletion is only attempted after the domain is undefined; if not all of the requested volumes could be deleted, the error message indicates what still remains behind. If a volume path is not found in the domain definition, it&#8217;s treated as if the volume was successfully deleted. Only volumes managed by libvirt in storage pools can be removed this way. (See <code>domblklist</code> for list of target names associated to a domain). Example: --storage vda,/path/to/storage.img </p>
-<p> The <i>--remove-all-storage</i> flag specifies that all of the domain&#8217;s storage volumes should be deleted. </p>
-<p> The <i>--delete-snapshots</i> flag specifies that any snapshots associated with the storage volume should be deleted as well. Requires the <i>--remove-all-storage</i> flag to be provided. Not all storage drivers support this option, presently only rbd. </p>
-<p> The flag <i>--wipe-storage</i> specifies that the storage volumes should be wiped before removal. </p>
-<p> NOTE: For an inactive domain, the domain name or UUID must be used as the <i>domain</i>.</p>
-<dt><code>vcpucount</code> <i>domain</i> [{<i>--maximum</i> | <i>--active</i>} {<i>--config</i> | <i>--live</i> | <i>--current</i>}] [<i>--guest</i>]</dt>
-<dd> Print information about the virtual cpu counts of the given <i>domain</i>. If no flags are specified, all possible counts are listed in a table; otherwise, the output is limited to just the numeric value requested. For historical reasons, the table lists the label &#8220;current&#8221; on the rows that can be queried in isolation via the <i>--active</i> flag, rather than relating to the <i>--current</i> flag. </dd>
-<p> <i>--maximum</i> requests information on the maximum cap of vcpus that a domain can add via <code>setvcpus</code>, while <i>--active</i> shows the current usage; these two flags cannot both be specified. <i>--config</i> requires a persistent domain and requests information regarding the next time the domain will be booted, <i>--live</i> requires a running domain and lists current values, and <i>--current</i> queries according to the current state of the domain (corresponding to <i>--live</i> if running, or <i>--config</i> if inactive); these three flags are mutually exclusive. </p>
-<p> If <i>--guest</i> is specified, then the count of cpus is reported from the perspective of the guest. This flag is usable only for live domains and may require guest agent to be configured in the guest.</p>
-<dt><code>vcpuinfo</code> <i>domain</i> [<i>--pretty</i>]</dt>
-<dd> Returns basic information about the domain virtual CPUs, like the number of vCPUs, the running time, the affinity to physical processors. </dd>
-<p> With <i>--pretty</i>, cpu affinities are shown as ranges. </p>
-<p> An example output is </p>
-<pre>
- $ virsh vcpuinfo fedora
- VCPU:           0
- CPU:            0
- State:          running
- CPU time:       7,0s
- CPU Affinity:   yyyy
- VCPU:           1
- CPU:            1
- State:          running
- CPU time:       0,7s
- CPU Affinity:   yyyy
+<p>Wait until the <i>--condition</i> for &lt;domain&gt; is satisfied. Uses events for efficient state updates.</p>
+<p>Supported conditions:</p> <p><i>domain-inactive</i></p>
+<p>domain is or becomes inactive</p><p><i>guest-agent-available</i></p> <p>the guest agent inside the guest connects and becomes available for commands (usually means that the guest has booted)</p><p>If <i>--timeout</i> is specified, the command gives up waiting for the condition to satisfy after <i>seconds</i> have elapsed. If SIGINT is delivered to virsh (usually via <b>Ctrl-C</b>) the wait is given up immediately. In non-interactive mode virsh will return '2' if either of those cases instead of '1' which means an error happened.</p> <h3>get-user-sshkeys</h3>
+<p><b>Syntax:</b></p> 
+<pre>get-user-sshkeys domain user
 </pre>
-<p> <code>STATES</code> </p>
-<p> The State field displays the current operating state of a virtual CPU</p>
-<dl>
-<dl>
-<dt><code>offline</code></dt>
-<dd> The virtual CPU is offline and not usable by the domain. This state is not supported by all hypervisors.</dd>
-<dt><code>running</code></dt>
-<dd> The virtual CPU is available to the domain and is operating.</dd>
-<dt><code>blocked</code></dt>
-<dd> The virtual CPU is available to the domain but is waiting for a resource. This state is not supported by all hypervisors, in which case <i>running</i> may be reported instead.</dd>
-<dt><code>no state</code></dt>
-<dd> The virtual CPU state could not be determined. This could happen if the hypervisor is newer than virsh.</dd>
-<dt><code>N/A</code></dt>
-<dd> There&#8217;s no information about the virtual CPU state available. This can be the case if the domain is not running or the hypervisor does not report the virtual CPU state.</dd></dl>
-</dl>
-<dl>
-</dl>
-<dt><code>vcpupin</code> <i>domain</i> [<i>vcpu</i>] [<i>cpulist</i>] [[<i>--live</i>] [<i>--config</i>] | [<i>--current</i>]]</dt>
-<dd> Query or change the pinning of domain VCPUs to host physical CPUs. To pin a single <i>vcpu</i>, specify <i>cpulist</i>; otherwise, you can query one <i>vcpu</i> or omit <i>vcpu</i> to list all at once. </dd>
-<p> <i>cpulist</i> is a list of physical CPU numbers. Its syntax is a comma separated list and a special markup using &#8216;-&#8216; and &#8216;^&#8217; (ex. &#8216;0-4&#8217;, &#8216;0-3,^2&#8217;) can also be allowed. The &#8216;-&#8216; denotes the range and the &#8216;^&#8217; denotes exclusive. For pinning the <i>vcpu</i> to all physical cpus specify &#8216;r&#8217; as a <i>cpulist</i>. If <i>--live</i> is specified, affect a running guest. If <i>--config</i> is specified, affect the next boot of a persistent guest. If <i>--current</i> is specified, affect the current guest state. Both <i>--live</i> and <i>--config</i> flags may be given if <i>cpulist</i> is present, but <i>--current</i> is exclusive. If no flag is specified, behavior is different depending on hypervisor. </p>
-<p> <code>Note</code>: The expression is sequentially evaluated, so &#8220;0-15,^8&#8221; is identical to &#8220;9-14,0-7,15&#8221; but not identical to &#8220;^8,0-15&#8221;.</p>
-<dt><code>emulatorpin</code> <i>domain</i> [<i>cpulist</i>] [[<i>--live</i>] [<i>--config</i>] | [<i>--current</i>]]</dt>
-<dd> Query or change the pinning of domain&#8217;s emulator threads to host physical CPUs. </dd>
-<p> See <code>vcpupin</code> for <i>cpulist</i>. </p>
-<p> If <i>--live</i> is specified, affect a running guest. If <i>--config</i> is specified, affect the next boot of a persistent guest. If <i>--current</i> is specified, affect the current guest state. Both <i>--live</i> and <i>--config</i> flags may be given if <i>cpulist</i> is present, but <i>--current</i> is exclusive. If no flag is specified, behavior is different depending on hypervisor.</p>
-<dt><code>guestvcpus</code> <i>domain</i> [[<i>--enable</i>] | [<i>--disable</i>]] [<i>cpulist</i>]</dt>
-<dd> Query or change state of vCPUs from guest&#8217;s point of view using the guest agent. When invoked without <i>cpulist</i> the guest is queried for available guest vCPUs, their state and possibility to be offlined. </dd>
-<p> If <i>cpulist</i> is provided then one of <i>--enable</i> or <i>--disable</i> must be provided too. The desired operation is then executed on the domain. </p>
-<p> See <code>vcpupin</code> for information on <i>cpulist</i>.</p>
-<dt><code>vncdisplay</code> <i>domain</i></dt>
-<dd> Output the IP address and port number for the VNC display. If the information is not available the processes will provide an exit code of 1.</dd></dl>
-<h2>DEVICE COMMANDS</h2>
-<p> The following commands manipulate devices associated to domains. The <i>domain</i> can be specified as a short integer, a name or a full UUID. To better understand the values allowed as options for the command reading the documentation at &lt;<a rel="nofollow" href="http://libvirt.org/formatdomain.html">http://libvirt.org/formatdomain.html</a>&gt; on the format of the device sections to get the most accurate set of accepted values.</p>
-<dl>
-<dt><code>attach-device</code> <i>domain</i> <i></i><i>FILE</i><i></i> [[[<i>--live</i>] [<i>--config</i>] | [<i>--current</i>]] | [<i>--persistent</i>]]</dt>
-<dd> Attach a device to the domain, using a device definition in an XML file using a device definition element such as &lt;disk&gt; or &lt;interface&gt; as the top-level element. See the documentation at &lt;<a rel="nofollow" href="http://libvirt.org/formatdomain.html#elementsDevices">http://libvirt.org/formatdomain.html#elementsDevices</a>&gt; to learn about libvirt XML format for a device. If <i>--config</i> is specified the command alters the persistent domain configuration with the device attach taking effect the next time libvirt starts the domain. For cdrom and floppy devices, this command only replaces the media within an existing device; consider using <code>update-device</code> for this usage. For passthrough host devices, see also <code>nodedev-detach</code>, needed if the PCI device does not use managed mode. </dd>
-<p> If <i>--live</i> is specified, affect a running domain. If <i>--config</i> is specified, affect the next startup of a persistent domain. If <i>--current</i> is specified, affect the current domain state. Both <i>--live</i> and <i>--config</i> flags may be given, but <i>--current</i> is exclusive. When no flag is specified legacy API is used whose behavior depends on the hypervisor driver. </p>
-<p> For compatibility purposes, <i>--persistent</i> behaves like <i>--config</i> for an offline domain, and like <i>--live</i> <i>--config</i> for a running domain. </p>
-<p> <code>Note</code>: using of partial device definition XML files may lead to unexpected results as some fields may be autogenerated and thus match devices other than expected.</p>
-<dt><code>attach-disk</code> <i>domain</i> <i>source</i> <i>target</i> [[[<i>--live</i>] [<i>--config</i>] | [<i>--current</i>]] | [<i>--persistent</i>]] [<i>--targetbus bus</i>] [<i>--driver driver</i>] [<i>--subdriver subdriver</i>] [<i>--iothread iothread</i>] [<i>--cache cache</i>] [<i>--type type</i>] [<i>--mode mode</i>] [<i>--sourcetype sourcetype</i>] [<i>--serial serial</i>] [<i>--wwn wwn</i>] [<i>--rawio</i>] [<i>--address address</i>] [<i>--multifunction</i>] [<i>--print-xml</i>]</dt>
-<dd> Attach a new disk device to the domain. <i>source</i> is path for the files and devices. <i>target</i> controls the bus or device under which the disk is exposed to the guest OS. It indicates the &#8220;logical&#8221; device name; the optional <i>targetbus</i> attribute specifies the type of disk device to emulate; possible values are driver specific, with typical values being <i>ide</i>, <i>scsi</i>, <i>virtio</i>, <i>xen</i>, <i>usb</i>, <i>sata</i>, or <i>sd</i>, if omitted, the bus type is inferred from the style of the device name (e.g. a device named &#8216;sda&#8217; will typically be exported using a SCSI bus). <i>driver</i> can be <i>file</i>, <i>tap</i> or <i>phy</i> for the Xen hypervisor depending on the kind of access; or <i>qemu</i> for the QEMU emulator. Further details to the driver can be passed using <i>subdriver</i>. For Xen <i>subdriver</i> can be <i>aio</i>, while for QEMU subdriver should match the format of the disk source, such as <i>raw</i> or <i>qcow2</i>. Hypervisor default will be used if <i>subdriver</i> is not specified. However, the default may not be correct, esp. for QEMU as for security reasons it is configured not to detect disk formats. <i>type</i> can indicate <i>lun</i>, <i>cdrom</i> or <i>floppy</i> as alternative to the disk default, although this use only replaces the media within the existing virtual cdrom or floppy device; consider using <code>update-device</code> for this usage instead. <i>mode</i> can specify the two specific mode <i>readonly</i> or <i>shareable</i>. <i>sourcetype</i> can indicate the type of source (block|file) <i>cache</i> can be one of &#8220;default&#8221;, &#8220;none&#8221;, &#8220;writethrough&#8221;, &#8220;writeback&#8221;, &#8220;directsync&#8221; or &#8220;unsafe&#8221;. <i>iothread</i> is the number within the range of domain IOThreads to which this disk may be attached (QEMU only). <i>serial</i> is the serial of disk device. <i>wwn</i> is the wwn of disk device. <i>rawio</i> indicates the disk needs rawio capability. <i>address</i> is the address of disk device in the form of pci:domain.bus.slot.function, scsi:controller.bus.unit, ide:controller.bus.unit or ccw:cssid.ssid.devno. Virtio-ccw devices must have their cssid set to 0xfe. <i>multifunction</i> indicates specified pci address is a multifunction pci device address. </dd>
-<p> If <i>--print-xml</i> is specified, then the XML of the disk that would be attached is printed instead. </p>
-<p> If <i>--live</i> is specified, affect a running domain. If <i>--config</i> is specified, affect the next startup of a persistent domain. If <i>--current</i> is specified, affect the current domain state. Both <i>--live</i> and <i>--config</i> flags may be given, but <i>--current</i> is exclusive. When no flag is specified legacy API is used whose behavior depends on the hypervisor driver. </p>
-<p> For compatibility purposes, <i>--persistent</i> behaves like <i>--config</i> for an offline domain, and like <i>--live</i> <i>--config</i> for a running domain. Likewise, <i>--shareable</i> is an alias for <i>--mode shareable</i>.</p>
-<dt><code>attach-interface</code> <i>domain</i> <i>type</i> <i>source</i> [[[<i>--live</i>] [<i>--config</i>] | [<i>--current</i>]] | [<i>--persistent</i>]] [<i>--target target</i>] [<i>--mac mac</i>] [<i>--script script</i>] [<i>--model model</i>] [<i>--inbound average,peak,burst,floor</i>] [<i>--outbound average,peak,burst</i>] [<i>--managed</i>] [<i>--print-xml</i>]</dt>
-<dd> Attach a new network interface to the domain. </dd>
-<p> <code>type</code> can be one of the:</p>
-<dl>
-<dl>
-<dd> <i>network</i> to indicate connection via a libvirt virtual network, </dd>
-<p> <i>bridge</i> to indicate connection via a bridge device on the host, </p>
-<p> <i>direct</i> to indicate connection directly to one of the host&#8217;s network interfaces or bridges, </p>
-<p> <i>hostdev</i> to indicate connection using a passthrough of PCI device on the host.</dl>
-</dl>
-<dl>
-<dd>
-<p> <code>source</code> indicates the source of the connection. The source depends on the type of the interface: </p>
-</dd><dl>
-<dd> <i>network</i> name of the virtual network, </dd>
-<p> <i>bridge</i> the name of the bridge device, </p>
-<p> <i>direct</i> the name of the host&#8217;s interface or bridge, </p>
-<p> <i>hostdev</i> the PCI address of the host&#8217;s interface formatted as domain:bus:slot.function.</dl>
-</dl>
-<dl>
-<dd>
-<p> <code>--target</code> is used to specify the tap/macvtap device to be used to connect the domain to the source. Names starting with &#8216;vnet&#8217; are considered as auto-generated and are blanked out/regenerated each time the interface is attached. </p>
-<p> <code>--mac</code> specifies the MAC address of the network interface; if a MAC address is not given, a new address will be automatically generated (and stored in the persistent configuration if &#8220;--config&#8221; is given on the command line). </p>
-<p> <code>--script</code> is used to specify a path to a custom script to be called while attaching to a bridge &#8211; this will be called instead of the default script not in addition to it. This is valid only for interfaces of <i>bridge</i> type and only for Xen domains. </p>
-<p> <code>--model</code> specifies the network device model to be presented to the domain. </p>
-<p> <code>--inbound</code> and <code>--outbound</code> control the bandwidth of the interface. At least one from the <i>average</i>, <i>floor</i> pair must be specified. The other two <i>peak</i> and <i>burst</i> are optional, so &#8220;average,peak&#8221;, &#8220;average,,burst&#8221;, &#8220;average,,,floor&#8221;, &#8220;average&#8221; and &#8220;,,,floor&#8221; are also legal. Values for <i>average</i>, <i>floor</i> and <i>peak</i> are expressed in kilobytes per second, while <i>burst</i> is expressed in kilobytes in a single burst at <i>peak</i> speed as described in the Network XML documentation at &lt;<a rel="nofollow" href="http://libvirt.org/formatnetwork.html#elementQoS">http://libvirt.org/formatnetwork.html#elementQoS</a>&gt;. </p>
-<p> <code>--managed</code> is usable only for <i>hostdev</i> type and tells libvirt that the interface should be managed, which means detached and reattached from/to the host by libvirt. </p>
-<p> If <code>--print-xml</code> is specified, then the XML of the interface that would be attached is printed instead. </p>
-<p> If <code>--live</code> is specified, affect a running domain. If <code>--config</code> is specified, affect the next startup of a persistent domain. If <code>--current</code> is specified, affect the current domain state. Both <code>--live</code> and <code>--config</code> flags may be given, but <code>--current</code> is exclusive. When no flag is specified legacy API is used whose behavior depends on the hypervisor driver. </p>
-<p> For compatibility purposes, <code>--persistent</code> behaves like <code>--config</code> for an offline domain, and like <code>--live</code> <code>--config</code> for a running domain. </p>
-<p> <code>Note</code>: the optional target value is the name of a device to be created as the back-end on the node. If not provided a device named &#8220;vnetN&#8221; or &#8220;vifN&#8221; will be created automatically.</dd></dl>
-<dt><code>detach-device</code> <i>domain</i> <i></i><i>FILE</i><i></i> [[[<i>--live</i>] [<i>--config</i>] | [<i>--current</i>]] | [<i>--persistent</i>]]</dt>
-<dd> Detach a device from the domain, takes the same kind of XML descriptions as command <code>attach-device</code>. For passthrough host devices, see also <code>nodedev-reattach</code>, needed if the device does not use managed mode. </dd>
-<p> <code>Note</code>: The supplied XML description of the device should be as specific as its definition in the domain XML. The set of attributes used to match the device are internal to the drivers. Using a partial definition, or attempting to detach a device that is not present in the domain XML, but shares some specific attributes with one that is present, may lead to unexpected results. </p>
-<p> If <i>--live</i> is specified, affect a running domain. If <i>--config</i> is specified, affect the next startup of a persistent domain. If <i>--current</i> is specified, affect the current domain state. Both <i>--live</i> and <i>--config</i> flags may be given, but <i>--current</i> is exclusive. When no flag is specified legacy API is used whose behavior depends on the hypervisor driver. </p>
-<p> For compatibility purposes, <i>--persistent</i> behaves like <i>--config</i> for an offline domain, and like <i>--live</i> <i>--config</i> for a running domain. </p>
-<p> Note that older versions of virsh used <i>--config</i> as an alias for <i>--persistent</i>.</p>
-<dt><code>detach-disk</code> <i>domain</i> <i>target</i> [[[<i>--live</i>] [<i>--config</i>] | [<i>--current</i>]] | [<i>--persistent</i>]]</dt>
-<dd> Detach a disk device from a domain. The <i>target</i> is the device as seen from the domain. </dd>
-<p> If <i>--live</i> is specified, affect a running domain. If <i>--config</i> is specified, affect the next startup of a persistent domain. If <i>--current</i> is specified, affect the current domain state. Both <i>--live</i> and <i>--config</i> flags may be given, but <i>--current</i> is exclusive. When no flag is specified legacy API is used whose behavior depends on the hypervisor driver. </p>
-<p> For compatibility purposes, <i>--persistent</i> behaves like <i>--config</i> for an offline domain, and like <i>--live</i> <i>--config</i> for a running domain. </p>
-<p> Note that older versions of virsh used <i>--config</i> as an alias for <i>--persistent</i>.</p>
-<dt><code>detach-interface</code> <i>domain</i> <i>type</i> [<i>--mac mac</i>] [[[<i>--live</i>] [<i>--config</i>] | [<i>--current</i>]] | [<i>--persistent</i>]]</dt>
-<dd> Detach a network interface from a domain. <i>type</i> can be either <i>network</i> to indicate a physical network device or <i>bridge</i> to indicate a bridge to a device. It is recommended to use the <i>mac</i> option to distinguish between the interfaces if more than one are present on the domain. </dd>
-<p> If <i>--live</i> is specified, affect a running domain. If <i>--config</i> is specified, affect the next startup of a persistent domain. If <i>--current</i> is specified, affect the current domain state. Both <i>--live</i> and <i>--config</i> flags may be given, but <i>--current</i> is exclusive. When no flag is specified legacy API is used whose behavior depends on the hypervisor driver. </p>
-<p> For compatibility purposes, <i>--persistent</i> behaves like <i>--config</i> for an offline domain, and like <i>--live</i> <i>--config</i> for a running domain. </p>
-<p> Note that older versions of virsh used <i>--config</i> as an alias for <i>--persistent</i>.</p>
-<dt><code>update-device</code> <i>domain</i> <i>file</i> [<i>--force</i>] [[[<i>--live</i>] [<i>--config</i>] | [<i>--current</i>]] | [<i>--persistent</i>]]</dt>
-<dd> Update the characteristics of a device associated with <i>domain</i>, based on the device definition in an XML <i>file</i>. The <i>--force</i> option can be used to force device update, e.g., to eject a CD-ROM even if it is locked/mounted in the domain. See the documentation at &lt;<a rel="nofollow" href="http://libvirt.org/formatdomain.html#elementsDevices">http://libvirt.org/formatdomain.html#elementsDevices</a>&gt; to learn about libvirt XML format for a device. </dd>
-<p> If <i>--live</i> is specified, affect a running domain. If <i>--config</i> is specified, affect the next startup of a persistent domain. If <i>--current</i> is specified, affect the current domain state. Both <i>--live</i> and <i>--config</i> flags may be given, but <i>--current</i> is exclusive. Not specifying any flag is the same as specifying <i>--current</i>. </p>
-<p> For compatibility purposes, <i>--persistent</i> behaves like <i>--config</i> for an offline domain, and like <i>--live</i> <i>--config</i> for a running domain. </p>
-<p> Note that older versions of virsh used <i>--config</i> as an alias for <i>--persistent</i>. </p>
-<p> <code>Note</code>: using of partial device definition XML files may lead to unexpected results as some fields may be autogenerated and thus match devices other than expected.</p>
-<dt><code>change-media</code> <i>domain</i> <i>path</i> [<i>--eject</i>] [<i>--insert</i>] [<i>--update</i>] [<i>source</i>] [<i>--force</i>] [[<i>--live</i>] [<i>--config</i>] | [<i>--current</i>]] [<i>--print-xml</i>] [<i>--block</i>]</dt>
-<dd> Change media of CDROM or floppy drive. <i>path</i> can be the fully-qualified path or the unique target name (&lt;target dev=&#8217;hdc&#8217;&gt;) of the disk device. <i>source</i> specifies the path of the media to be inserted or updated. Flag <i>--block</i> allows to set the backing type in case a block device is used as media for the CDROM or floppy drive instead of a file. </dd>
-<p> <i>--eject</i> indicates the media will be ejected. <i>--insert</i> indicates the media will be inserted. <i>source</i> must be specified. If the device has source (e.g. &lt;source file=&#8217;media&#8217;&gt;), and <i>source</i> is not specified, <i>--update</i> is equal to <i>--eject</i>. If the device has no source, and <i>source</i> is specified, <i>--update</i> is equal to <i>--insert</i>. If the device has source, and <i>source</i> is specified, <i>--update</i> behaves like combination of <i>--eject</i> and <i>--insert</i>. If none of <i>--eject</i>, <i>--insert</i>, and <i>--update</i> is specified, <i>--update</i> is used by default. The <i>--force</i> option can be used to force media changing. If <i>--live</i> is specified, alter live configuration of running guest. If <i>--config</i> is specified, alter persistent configuration, effect observed on next boot. <i>--current</i> can be either or both of <i>live</i> and <i>config</i>, depends on the hypervisor&#8217;s implementation. Both <i>--live</i> and <i>--config</i> flags may be given, but <i>--current</i> is exclusive. If no flag is specified, behavior is different depending on hypervisor. If <i>--print-xml</i> is specified, the XML that would be used to change media is printed instead of changing the media.</dl>
-<h2>NODEDEV COMMANDS</h2>
-<p> The following commands manipulate host devices that are intended to be passed through to guest domains via &lt;hostdev&gt; elements in a domain&#8217;s &lt;devices&gt; section. A node device key is generally specified by the bus name followed by its address, using underscores between all components, such as pci_0000_00_02_1, usb_1_5_3, or net_eth1_00_27_13_6a_fe_00. The <code>nodedev-list</code> gives the full list of host devices that are known to libvirt, although this includes devices that cannot be assigned to a guest (for example, attempting to detach the PCI device that controls the host&#8217;s hard disk controller where the guest&#8217;s disk images live could cause the host system to lock up or reboot). </p>
-<p> For more information on node device definition see: &lt;<a rel="nofollow" href="http://libvirt.org/formatnode.html">http://libvirt.org/formatnode.html</a>&gt;. </p>
-<p> Passthrough devices cannot be simultaneously used by the host and its guest domains, nor by multiple active guests at once. If the &lt;hostdev&gt; description of a PCI device includes the attribute <code>managed=&#8217;yes&#8217;</code>, and the hypervisor driver supports it, then the device is in managed mode, and attempts to use that passthrough device in an active guest will automatically behave as if <code>nodedev-detach</code> (guest start, device hot-plug) and <code>nodedev-reattach</code> (guest stop, device hot-unplug) were called at the right points. If a PCI device is not marked as managed, then it must manually be detached before guests can use it, and manually reattached to be returned to the host. Also, if a device is manually detached, then the host does not regain control of the device without a matching reattach, even if the guests use the device in managed mode.</p>
-<dl>
-<dt><code>nodedev-create</code> <i></i><i>FILE</i><i></i></dt>
-<dd> Create a device on the host node that can then be assigned to virtual machines. Normally, libvirt is able to automatically determine which host nodes are available for use, but this allows registration of host hardware that libvirt did not automatically detect. <i>file</i> contains xml for a top-level &lt;device&gt; description of a node device.</dd>
-<dt><code>nodedev-destroy</code> <i>device</i></dt>
-<dd> Destroy (stop) a device on the host. <i>device</i> can be either device name or wwn pair in &#8220;wwnn,wwpn&#8221; format (only works for vHBA currently). Note that this makes libvirt quit managing a host device, and may even make that device unusable by the rest of the physical host until a reboot.</dd>
-<dt><code>nodedev-detach</code> <i>nodedev</i> [<i>--driver backend_driver</i>]</dt>
-<dd> Detach <i>nodedev</i> from the host, so that it can safely be used by guests via &lt;hostdev&gt; passthrough. This is reversed with <code>nodedev-reattach</code>, and is done automatically for managed devices. </dd>
-<p> Different backend drivers expect the device to be bound to different dummy devices. For example, QEMU&#8216;s &#8220;kvm&#8221; backend driver (the default) expects the device to be bound to pci-stub, but its &#8220;vfio&#8221; backend driver expects the device to be bound to vfio-pci. The <i>--driver</i> parameter can be used to specify the desired backend driver.</p>
-<dt><code>nodedev-dumpxml</code> <i>device</i></dt>
-<dd> Dump a &lt;device&gt; XML representation for the given node device, including such information as the device name, which bus owns the device, the vendor and product id, and any capabilities of the device usable by libvirt (such as whether device reset is supported). <i>device</i> can be either device name or wwn pair in &#8220;wwnn,wwpn&#8221; format (only works for HBA).</dd>
-<dt><code>nodedev-list</code> <i>cap</i> <i>--tree</i></dt>
-<dd> List all of the devices available on the node that are known by libvirt. <i>cap</i> is used to filter the list by capability types, the types must be separated by comma, e.g. --cap pci,scsi. Valid capability types include &#8216;system&#8217;, &#8216;pci&#8217;, &#8216;usb_device&#8217;, &#8216;usb&#8217;, &#8216;net&#8217;, &#8216;scsi_host&#8217;, &#8216;scsi_target&#8217;, &#8216;scsi&#8217;, &#8216;storage&#8217;, &#8216;fc_host&#8217;, &#8216;vports&#8217;, &#8216;scsi_generic&#8217;, &#8216;drm&#8217;, &#8216;mdev&#8217;, &#8216;mdev_types&#8217;. If <i>--tree</i> is used, the output is formatted in a tree representing parents of each node. <i>cap</i> and <i>--tree</i> are mutually exclusive.</dd>
-<dt><code>nodedev-reattach</code> <i>nodedev</i></dt>
-<dd> Declare that <i>nodedev</i> is no longer in use by any guests, and that the host can resume normal use of the device. This is done automatically for PCI devices in managed mode and USB devices, but must be done explicitly to match any explicit <code>nodedev-detach</code>.</dd>
-<dt><code>nodedev-reset</code> <i>nodedev</i></dt>
-<dd> Trigger a device reset for <i>nodedev</i>, useful prior to transferring a node device between guest passthrough or the host. Libvirt will often do this action implicitly when required, but this command allows an explicit reset when needed.</dd>
-<dt><code>nodedev-event</code> {[<i>nodedev</i>] <i>event</i> [<i>--loop</i>] [<i>--timeout</i> <i>seconds</i>] [<i>--timestamp</i>] | <i>--list</i>}</dt>
-<dd> Wait for a class of node device events to occur, and print appropriate details of events as they happen. The events can optionally be filtered by <i>nodedev</i>. Using <i>--list</i> as the only argument will provide a list of possible <i>event</i> values known by this client, although the connection might not allow registering for all these events. </dd>
-<p> By default, this command is one-shot, and returns success once an event occurs; you can send SIGINT (usually via <tt>&quot;Ctrl-C&quot;</tt>) to quit immediately. If <i>--timeout</i> is specified, the command gives up waiting for events after <i>seconds</i> have elapsed. With <i>--loop</i>, the command prints all events until a timeout or interrupt key. </p>
-<p> When <i>--timestamp</i> is used, a human-readable timestamp will be printed before the event.</dl>
-<h2>VIRTUAL NETWORK COMMANDS</h2>
-<p> The following commands manipulate networks. Libvirt has the capability to define virtual networks which can then be used by domains and linked to actual network devices. For more detailed information about this feature see the documentation at &lt;<a rel="nofollow" href="http://libvirt.org/formatnetwork.html">http://libvirt.org/formatnetwork.html</a>&gt; . Many of the commands for virtual networks are similar to the ones used for domains, but the way to name a virtual network is either by its name or UUID.</p>
-<dl>
-<dt><code>net-autostart</code> <i>network</i> [<i>--disable</i>]</dt>
-<dd> Configure a virtual network to be automatically started at boot. The <i>--disable</i> option disable autostarting.</dd>
-<dt><code>net-create</code> <i>file</i></dt>
-<dd> Create a transient (temporary) virtual network from an XML <i>file</i> and instantiate (start) the network. See the documentation at &lt;<a rel="nofollow" href="http://libvirt.org/formatnetwork.html">http://libvirt.org/formatnetwork.html</a>&gt; to get a description of the XML network format used by libvirt.</dd>
-<dt><code>net-define</code> <i>file</i></dt>
-<dd> Define an inactive persistent virtual network or modify an existing persistent one from the XML <i>file</i>.</dd>
-<dt><code>net-destroy</code> <i>network</i></dt>
-<dd> Destroy (stop) a given transient or persistent virtual network specified by its name or UUID. This takes effect immediately.</dd>
-<dt><code>net-dumpxml</code> <i>network</i> [<i>--inactive</i>]</dt>
-<dd> Output the virtual network information as an XML dump to stdout. If <i>--inactive</i> is specified, then physical functions are not expanded into their associated virtual functions.</dd>
-<dt><code>net-edit</code> <i>network</i></dt>
-<dd> Edit the XML configuration file for a network. </dd>
-<p> This is equivalent to: </p>
-<pre>
- virsh net-dumpxml --inactive network &gt; network.xml
- vi network.xml (or make changes with your other text editor)
- virsh net-define network.xml
+<p>Print SSH authorized keys for given <i>user</i> in the guest <i>domain</i>. Please note, that an entry in the file has internal structure as defined by <i><a href="/docs/linux/man/8-sshd/">sshd</a>(8)</i> and virsh/libvirt does handle keys as opaque strings, i.e. does not interpret them.</p> <h3>guest-agent-timeout</h3>
+<p><b>Syntax:</b></p> 
+<pre>guest-agent-timeout domain [--timeout value]
 </pre>
-<p> except that it does some error checking. </p>
-<p> The editor used can be supplied by the <tt>$VISUAL</tt> or <tt>$EDITOR</tt> environment variables, and defaults to <tt>&quot;vi&quot;</tt>.</p>
-<dt><code>net-event</code> {[<i>network</i>] <i>event</i> [<i>--loop</i>] [<i>--timeout</i> <i>seconds</i>] [<i>--timestamp</i>] | <i>--list</i>}</dt>
-<dd> Wait for a class of network events to occur, and print appropriate details of events as they happen. The events can optionally be filtered by <i>network</i>. Using <i>--list</i> as the only argument will provide a list of possible <i>event</i> values known by this client, although the connection might not allow registering for all these events. </dd>
-<p> By default, this command is one-shot, and returns success once an event occurs; you can send SIGINT (usually via <tt>&quot;Ctrl-C&quot;</tt>) to quit immediately. If <i>--timeout</i> is specified, the command gives up waiting for events after <i>seconds</i> have elapsed. With <i>--loop</i>, the command prints all events until a timeout or interrupt key. </p>
-<p> When <i>--timestamp</i> is used, a human-readable timestamp will be printed before the event.</p>
-<dt><code>net-info</code> <i>network</i></dt>
-<dd> Returns basic information about the <i>network</i> object.</dd>
-<dt><code>net-list</code> [<i>--inactive</i> | <i>--all</i>] { [<i>--table</i>] | <i>--name</i> | <i>--uuid</i> } [<i>--persistent</i>] [&lt;&#8211;transient&gt;] [<i>--autostart</i>] [&lt;&#8211;no-autostart&gt;]</dt>
-<dd> Returns the list of active networks, if <i>--all</i> is specified this will also include defined but inactive networks, if <i>--inactive</i> is specified only the inactive ones will be listed. You may also want to filter the returned networks by <i>--persistent</i> to list the persistent ones, <i>--transient</i> to list the transient ones, <i>--autostart</i> to list the ones with autostart enabled, and <i>--no-autostart</i> to list the ones with autostart disabled. </dd>
-<p> If <i>--name</i> is specified, network names are printed instead of the table formatted one per line. If <i>--uuid</i> is specified network&#8217;s UUID&#8216;s are printed instead of names. Flag <i>--table</i> specifies that the legacy table-formatted output should be used. This is the default. All of these are mutually exclusive. </p>
-<p> NOTE: When talking to older servers, this command is forced to use a series of API calls with an inherent race, where a pool might not be listed or might appear more than once if it changed state between calls while the list was being collected. Newer servers do not have this problem.</p>
-<dt><code>net-name</code> <i>network-UUID</i></dt>
-<dd> Convert a network UUID to network name.</dd>
-<dt><code>net-start</code> <i>network</i></dt>
-<dd> Start a (previously defined) inactive network.</dd>
-<dt><code>net-undefine</code> <i>network</i></dt>
-<dd> Undefine the configuration for a persistent network. If the network is active, make it transient.</dd>
-<dt><code>net-uuid</code> <i>network-name</i></dt>
-<dd> Convert a network name to network UUID.</dd>
-<dt><code>net-update</code> <i>network</i> <i>command</i> <i>section</i> <i>xml</i> [<i>--parent-index</i> <i>index</i>] [[<i>--live</i>] [<i>--config</i>] | [<i>--current</i>]]</dt>
-<dd> Update the given section of an existing network definition, with the changes optionally taking effect immediately, without needing to destroy and re-start the network. </dd>
-<p> <i>command</i> is one of &#8220;add-first&#8221;, &#8220;add-last&#8221;, &#8220;add&#8221; (a synonym for add-last), &#8220;delete&#8221;, or &#8220;modify&#8221;. </p>
-<p> <i>section</i> is one of &#8220;bridge&#8221;, &#8220;domain&#8221;, &#8220;ip&#8221;, &#8220;ip-dhcp-host&#8221;, &#8220;ip-dhcp-range&#8221;, &#8220;forward&#8221;, &#8220;forward-interface&#8221;, &#8220;forward-pf&#8221;, &#8220;portgroup&#8221;, &#8220;dns-host&#8221;, &#8220;dns-txt&#8221;, or &#8220;dns-srv&#8221;, each section being named by a concatenation of the xml element hierarchy leading to the element being changed. For example, &#8220;ip-dhcp-host&#8221; will change a &lt;host&gt; element that is contained inside a &lt;dhcp&gt; element inside an &lt;ip&gt; element of the network. </p>
-<p> <i>xml</i> is either the text of a complete xml element of the type being changed (e.g. &#8220;&lt;host mac=&#8221;00:11:22:33:44:55&#8242; ip=&#8217;1.2.3.4&#8217;/&gt;&#8220;, or the name of a file that contains a complete xml element. Disambiguation is done by looking at the first character of the provided text &#8211; if the first character is &#8221;&lt;&#8220;, it is xml text, if the first character is not &#8221;&lt;&quot;, it is the name of a file that contains the xml text to be used. </p>
-<p> The <i>--parent-index</i> option is used to specify which of several parent elements the requested element is in (0-based). For example, a dhcp &lt;host&gt; element could be in any one of multiple &lt;ip&gt; elements in the network; if a parent-index isn&#8217;t provided, the &#8220;most appropriate&#8221; &lt;ip&gt; element will be selected (usually the only one that already has a &lt;dhcp&gt; element), but if <i>--parent-index</i> is given, that particular instance of &lt;ip&gt; will get the modification. </p>
-<p> If <i>--live</i> is specified, affect a running network. If <i>--config</i> is specified, affect the next startup of a persistent network. If <i>--current</i> is specified, affect the current network state. Both <i>--live</i> and <i>--config</i> flags may be given, but <i>--current</i> is exclusive. Not specifying any flag is the same as specifying <i>--current</i>.</p>
-<dt><code>net-dhcp-leases</code> <i>network</i> [<i>mac</i>]</dt>
-<dd> Get a list of dhcp leases for all network interfaces connected to the given virtual <i>network</i> or limited output just for one interface if <i>mac</i> is specified.</dd></dl>
-<h2>INTERFACE COMMANDS</h2>
-<p> The following commands manipulate host interfaces. Often, these host interfaces can then be used by name within domain &lt;interface&gt; elements (such as a system-created bridge interface), but there is no requirement that host interfaces be tied to any particular guest configuration XML at all. </p>
-<p> Many of the commands for host interfaces are similar to the ones used for domains, and the way to name an interface is either by its name or its MAC address. However, using a MAC address for an <i>iface</i> argument only works when that address is unique (if an interface and a bridge share the same MAC address, which is often the case, then using that MAC address results in an error due to ambiguity, and you must resort to a name instead).</p>
-<dl>
-<dt><code>iface-bridge</code> <i>interface</i> <i>bridge</i> [<i>--no-stp</i>] [<i>delay</i>] [<i>--no-start</i>]</dt>
-<dd> Create a bridge device named <i>bridge</i>, and attach the existing network device <i>interface</i> to the new bridge. The new bridge defaults to starting immediately, with STP enabled and a delay of 0; these settings can be altered with <i>--no-stp</i>, <i>--no-start</i>, and an integer number of seconds for <i>delay</i>. All IP address configuration of <i>interface</i> will be moved to the new bridge device. </dd>
-<p> See also <code>iface-unbridge</code> for undoing this operation.</p>
-<dt><code>iface-define</code> <i>file</i></dt>
-<dd> Define an inactive persistent physical host interface or modify an existing persistent one from the XML <i>file</i>.</dd>
-<dt><code>iface-destroy</code> <i>interface</i></dt>
-<dd> Destroy (stop) a given host interface, such as by running &#8220;if-down&#8221; to disable that interface from active use. This takes effect immediately.</dd>
-<dt><code>iface-dumpxml</code> <i>interface</i> [<i>--inactive</i>]</dt>
-<dd> Output the host interface information as an XML dump to stdout. If <i>--inactive</i> is specified, then the output reflects the persistent state of the interface that will be used the next time it is started.</dd>
-<dt><code>iface-edit</code> <i>interface</i></dt>
-<dd> Edit the XML configuration file for a host interface. </dd>
-<p> This is equivalent to: </p>
-<pre>
- virsh iface-dumpxml iface &gt; iface.xml
- vi iface.xml (or make changes with your other text editor)
- virsh iface-define iface.xml
+<p>Set how long to wait for a response from guest agent commands. By default, agent commands block forever waiting for a response. <b>value</b> must be a positive value (wait for given amount of seconds) or one of the following values:</p> <ul> <li>-2 - block forever waiting for a result (used when --timeout is omitted),</li> <li>-1 - reset timeout to the default value (currently defined as 5 seconds in libvirt daemon),</li> <li>0 - do not wait at all,</li>
+</ul><p>In all guest-agent based APIs when a timeout happens if an actual command was send to the guest agent the returned error code will be VIR_ERR_AGENT_COMMAND_TIMEOUT.</p> <h3>guestinfo</h3>
+<p><b>Syntax:</b></p> 
+<pre>guestinfo domain [--user] [--os] [--timezone] [--hostname] [--filesystem]
+   [--disk] [--interface]
 </pre>
-<p> except that it does some error checking. </p>
-<p> The editor used can be supplied by the <tt>$VISUAL</tt> or <tt>$EDITOR</tt> environment variables, and defaults to <tt>&quot;vi&quot;</tt>.</p>
-<dt><code>iface-list</code> [<i>--inactive</i> | <i>--all</i>]</dt>
-<dd> Returns the list of active host interfaces. If <i>--all</i> is specified this will also include defined but inactive interfaces. If <i>--inactive</i> is specified only the inactive ones will be listed.</dd>
-<dt><code>iface-name</code> <i>interface</i></dt>
-<dd> Convert a host interface MAC to interface name, if the MAC address is unique among the host&#8217;s interfaces. </dd>
-<p> <i>interface</i> specifies the interface MAC address.</p>
-<dt><code>iface-mac</code> <i>interface</i></dt>
-<dd> Convert a host interface name to MAC address. </dd>
-<p> <i>interface</i> specifies the interface name.</p>
-<dt><code>iface-start</code> <i>interface</i></dt>
-<dd> Start a (previously defined) host interface, such as by running &#8220;if-up&#8221;.</dd>
-<dt><code>iface-unbridge</code> <i>bridge</i> [<i>--no-start</i>]</dt>
-<dd> Tear down a bridge device named <i>bridge</i>, releasing its underlying interface back to normal usage, and moving all IP address configuration from the bridge device to the underlying device. The underlying interface is restarted unless <i>--no-start</i> is present; this flag is present for symmetry, but generally not recommended. </dd>
-<p> See also <code>iface-bridge</code> for creating a bridge.</p>
-<dt><code>iface-undefine</code> <i>interface</i></dt>
-<dd> Undefine the configuration for an inactive host interface.</dd>
-<dt><code>iface-begin</code></dt>
-<dd> Create a snapshot of current host interface settings, which can later be committed (<i>iface-commit</i>) or restored (<i>iface-rollback</i>). If a snapshot already exists, then this command will fail until the previous snapshot has been committed or restored. Undefined behavior results if any external changes are made to host interfaces outside of the libvirt API between the beginning of a snapshot and its eventual commit or rollback.</dd>
-<dt><code>iface-commit</code></dt>
-<dd> Declare all changes since the last <i>iface-begin</i> as working, and delete the rollback point. If no interface snapshot has already been started, then this command will fail.</dd>
-<dt><code>iface-rollback</code></dt>
-<dd> Revert all host interface settings back to the state recorded in the last <i>iface-begin</i>. If no interface snapshot has already been started, then this command will fail. Rebooting the host also serves as an implicit rollback point.</dd></dl>
-<h2>STORAGE POOL COMMANDS</h2>
-<p> The following commands manipulate storage pools. Libvirt has the capability to manage various storage solutions, including files, raw partitions, and domain-specific formats, used to provide the storage volumes visible as devices within virtual machines. For more detailed information about this feature, see the documentation at &lt;<a rel="nofollow" href="http://libvirt.org/formatstorage.html">http://libvirt.org/formatstorage.html</a>&gt; . Many of the commands for pools are similar to the ones used for domains.</p>
-<dl>
-<dt><code>find-storage-pool-sources</code> <i>type</i> [<i>srcSpec</i>]</dt>
-<dd> Returns XML describing all possible available storage pool sources that could be used to create or define a storage pool of a given <i>type</i>. If <i>srcSpec</i> is provided, it is a file that contains XML to further restrict the query for pools. </dd>
-<p> Not all storage pools support discovery in this manner. Furthermore, for those that do support discovery, only specific XML elements are required in order to return valid data, while other elements and even attributes of some elements are ignored since they are not necessary to find the pool based on the search criteria. The following lists the supported <i>type</i> options and the expected minimal XML elements used to perform the search. </p>
-<p> For a &#8220;netfs&#8221; or &#8220;gluster&#8221; pool, the minimal expected XML required is the &lt;host&gt; element with a &#8220;name&#8221; attribute describing the IP address or hostname to be used to find the pool. The &#8220;port&#8221; attribute will be ignored as will any other provided XML elements in <i>srcSpec</i>. </p>
-<p> For a &#8220;logical&#8221; pool, the contents of the <i>srcSpec</i> file are ignored, although if provided the file must at least exist. </p>
-<p> For an &#8220;iscsi&#8221; pool, the minimal expect XML required is the &lt;host&gt; element with a &#8220;name&#8221; attribute describing the IP address or hostname to be used to find the pool (the iSCSI server address). Optionally, the &#8220;port&#8221; attribute may be provided, although it will default to 3260. Optionally, an &lt;initiator&gt; XML element with a &#8220;name&#8221; attribute may be provided to further restrict the iSCSI target search to a specific initiator for multi-iqn iSCSI storage pools.</p>
-<dt><code>find-storage-pool-sources-as</code> <i>type</i> [<i>host</i>] [<i>port</i>] [<i>initiator</i>]</dt>
-<dd> Rather than providing <i>srcSpec</i> XML file for <code>find-storage-pool-sources</code> use this command option in order to have virsh generate the query XML file using the optional arguments. The command will return the same output XML as <code>find-storage-pool-sources</code>. </dd>
-<p> Use <i>host</i> to describe a specific host to use for networked storage, such as netfs, gluster, and iscsi <i>type</i> pools. </p>
-<p> Use <i>port</i> to further restrict which networked port to utilize for the connection if required by the specific storage backend, such as iscsi. </p>
-<p> Use <i>initiator</i> to further restrict the iscsi <i>type</i> pool searches to specific target initiators.</p>
-<dt><code>pool-autostart</code> <i>pool-or-uuid</i> [<i>--disable</i>]</dt>
-<dd> Configure whether <i>pool</i> should automatically start at boot.</dd>
-<dt><code>pool-build</code> <i>pool-or-uuid</i> [<i>--overwrite</i>] [<i>--no-overwrite</i>]</dt>
-<dd> Build a given pool. </dd>
-<p> Options <i>--overwrite</i> and <i>--no-overwrite</i> can only be used for <code>pool-build</code> a filesystem, disk, or logical pool. </p>
-<p> For a file system pool if neither flag is specified, then <code>pool-build</code> just makes the target path directory and no attempt to run mkfs on the target volume device. If <i>--no-overwrite</i> is specified, it probes to determine if a filesystem already exists on the target device, returning an error if one exists or using mkfs to format the target device if not. If <i>--overwrite</i> is specified, mkfs is always executed and any existing data on the target device is overwritten unconditionally. </p>
-<p> For a disk pool, if neither of them is specified or <i>--no-overwrite</i> is specified, <code>pool-build</code> will check the target volume device for existing filesystems or partitions before attempting to write a new label on the target volume device. If the target volume device already has a label, the command will fail. If <i>--overwrite</i> is specified, then no check will be made on the target volume device prior to writing a new label. Writing of the label uses the pool source format type or &#8220;dos&#8221; if not specified. </p>
-<p> For a logical pool, if neither of them is specified or <i>--no-overwrite</i> is specified, <code>pool-build</code> will check the target volume devices for existing filesystems or partitions before attempting to initialize and format each device for usage by the logical pool. If any target volume device already has a label, the command will fail. If <i>--overwrite</i> is specified, then no check will be made on the target volume devices prior to initializing and formatting each device. Once all the target volume devices are properly formatted via pvcreate, the volume group will be created using all the devices.</p>
-<dt><code>pool-create</code> <i>file</i> [<i>--build</i>] [[<i>--overwrite</i>] | [<i>--no-overwrite</i>]]</dt>
-<dd> Create and start a pool object from the XML <i>file</i>. </dd>
-<p> [<i>--build</i>] [[<i>--overwrite</i>] | [<i>--no-overwrite</i>]] perform a <code>pool-build</code> after creation in order to remove the need for a follow-up command to build the pool. The <i>--overwrite</i> and <i>--no-overwrite</i> flags follow the same rules as <code>pool-build</code>. If just <i>--build</i> is provided, then <code>pool-build</code> is called with no flags.</p>
-<dt><code>pool-create-as</code> <i>name</i> <i>type</i> [<i>--source-host hostname</i>] [<i>--source-path path</i>] [<i>--source-dev path</i>] [<i>--source-name name</i>] [<i>--target path</i>] [<i>--source-format format</i>] [<i>--auth-type authtype</i> <i>--auth-username username</i> <i>--secret-usage usage</i>] [[<i>--adapter-name name</i>] | [<i>--adapter-wwnn</i> <i>--adapter-wwpn</i>] [<i>--adapter-parent parent</i>]] [<i>--build</i>] [[<i>--overwrite</i>] | [<i>--no-overwrite</i>]] [<i>--print-xml</i>]</dt>
-<dd> Create and start a pool object <i>name</i> from the raw parameters. If <i>--print-xml</i> is specified, then print the XML of the pool object without creating the pool. Otherwise, the pool has the specified <i>type</i>. When using <code>pool-create-as</code> for a pool of <i>type</i> &#8220;disk&#8221;, the existing partitions found on the <i>--source-dev path</i> will be used to populate the disk pool. Therefore, it is suggested to use <code>pool-define-as</code> and <code>pool-build</code> with the <i>--overwrite</i> in order to properly initialize the disk pool. </dd>
-<p> [<i>--source-host hostname</i>] provides the source hostname for pools backed by storage from a remote server (pool types netfs, iscsi, rbd, sheepdog, gluster). </p>
-<p> [<i>--source-path path</i>] provides the source directory path for pools backed by directories (pool type dir). </p>
-<p> [<i>--source-dev path</i>] provides the source path for pools backed by physical devices (pool types fs, logical, disk, iscsi, zfs). </p>
-<p> [<i>--source-name name</i>] provides the source name for pools backed by storage from a named element (pool types logical, rbd, sheepdog, gluster). </p>
-<p> [<i>--target path</i>] is the path for the mapping of the storage pool into the host file system. </p>
-<p> [<i>--source-format format</i>] provides information about the format of the pool (pool types fs, netfs, disk, logical). </p>
-<p> [<i>--auth-type authtype</i> <i>--auth-username username</i> <i>--secret-usage usage</i>] provides the elements required to generate authentication credentials for the storage pool. The <i>authtype</i> is either chap for iscsi <i>type</i> pools or ceph for rbd <i>type</i> pools. </p>
-<p> [<i>--adapter-name name</i>] defines the scsi_hostN adapter name to be used for the scsi_host adapter type pool. </p>
-<p> [<i>--adapter-wwnn</i> <i>--adapter-wwpn</i> [<i>--adapter-parent parent</i>]] defines the wwnn and wwpn to be used for the fc_host adapter type pool. The parent optionally provides the name of the scsi_hostN node device to be used for the vHBA. </p>
-<p> [<i>--build</i>] [[<i>--overwrite</i>] | [<i>--no-overwrite</i>]] perform a <code>pool-build</code> after creation in order to remove the need for a follow-up command to build the pool. The <i>--overwrite</i> and <i>--no-overwrite</i> flags follow the same rules as <code>pool-build</code>. If just <i>--build</i> is provided, then <code>pool-build</code> is called with no flags. </p>
-<p> For a &#8220;logical&#8221; pool only [<i>--name</i>] needs to be provided. The [<i>--source-name</i>] if provided must match the Volume Group name. If not provided, one will be generated using the [<i>--name</i>]. If provided the [<i>--target</i>] is ignored and a target source is generated using the [<i>--source-name</i>] (or as generated from the [<i>--name</i>]).</p>
-<dt><code>pool-define</code> <i>file</i></dt>
-<dd> Define an inactive persistent storage pool or modify an existing persistent one from the XML <i>file</i>.</dd>
-<dt><code>pool-define-as</code> <i>name</i> <i>type</i> [<i>--source-host hostname</i>] [<i>--source-path path</i>] [<i>--source-dev path</i>] [<i>--source-name name</i>] [<i>--target path</i>] [<i>--source-format format</i>] [<i>--auth-type authtype</i> <i>--auth-username username</i> <i>--secret-usage usage</i>] [[<i>--adapter-name name</i>] | [<i>--adapter-wwnn</i> <i>--adapter-wwpn</i>] [<i>--adapter-parent parent</i>]] [<i>--print-xml</i>]</dt>
-<dd> Create, but do not start, a pool object <i>name</i> from the raw parameters. If <i>--print-xml</i> is specified, then print the XML of the pool object without defining the pool. Otherwise, the pool has the specified <i>type</i>. </dd>
-<p> Use the same arguments as <code>pool-create-as</code>, except for the <i>--build</i>, <i>--overwrite</i>, and <i>--no-overwrite</i> options.</p>
-<dt><code>pool-destroy</code> <i>pool-or-uuid</i></dt>
-<dd> Destroy (stop) a given <i>pool</i> object. Libvirt will no longer manage the storage described by the pool object, but the raw data contained in the pool is not changed, and can be later recovered with <code>pool-create</code>.</dd>
-<dt><code>pool-delete</code> <i>pool-or-uuid</i></dt>
-<dd> Destroy the resources used by a given <i>pool</i> object. This operation is non-recoverable. The <i>pool</i> object will still exist after this command, ready for the creation of new storage volumes.</dd>
-<dt><code>pool-dumpxml</code> [<i>--inactive</i>] <i>pool-or-uuid</i></dt>
-<dd> Returns the XML information about the <i>pool</i> object. <i>--inactive</i> tells virsh to dump pool configuration that will be used on next start of the pool as opposed to the current pool configuration.</dd>
-<dt><code>pool-edit</code> <i>pool-or-uuid</i></dt>
-<dd> Edit the XML configuration file for a storage pool. </dd>
-<p> This is equivalent to: </p>
-<pre>
- virsh pool-dumpxml pool &gt; pool.xml
- vi pool.xml (or make changes with your other text editor)
- virsh pool-define pool.xml
+<p>Print information about the guest from the point of view of the guest agent. Note that this command requires a guest agent to be configured and running in the domain's guest OS.</p>
+<p>When run without any arguments, this command prints all information types that are supported by the guest agent at that point, omitting unavailable ones. Success is always reported in this case.</p>
+<p>You can limit the types of information that are returned by specifying one or more flags. Available information types flags are <i>--user</i>, <i>--os</i>, <i>--timezone</i>, <i>--hostname</i>, <i>--filesystem</i>, <i>--disk</i>, <i>--interface</i> and <i>--load</i>. If an explicitly requested information type is not supported by the guest agent at that point, the processes will provide an exit code of 1.</p>
+<p>Note that depending on the hypervisor type and the version of the guest agent running within the domain, not all of the following information may be returned.</p>
+<p>When selecting the <i>--user</i> information type, the following fields may be returned:</p> <ul> <li><b>user.count</b> - the number of active users on this domain</li> <li><b>user.&lt;num&gt;.name</b> - username of user &lt;num&gt;</li> <li><b>user.&lt;num&gt;.domain</b> - domain of the user &lt;num&gt; (may only be present on certain guets types)</li> <li><b>user.&lt;num&gt;.login-time</b> - the login time of user &lt;num&gt; in milliseconds since the epoch</li>
+</ul><p><i>--os</i> returns:</p> <ul> <li><b>os.id</b> - a string identifying the operating system</li> <li><b>os.name</b> - the name of the operating system</li> <li><b>os.pretty-name</b> - a pretty name for the operating system</li> <li><b>os.version</b> - the version of the operating system</li> <li><b>os.version-id</b> - the version id of the operating system</li> <li><b>os.kernel-release</b> - the release of the operating system kernel</li> <li><b>os.kernel-version</b> - the version of the operating system kernel</li> <li><b>os.machine</b> - the machine hardware name</li> <li><b>os.variant</b> - a specific variant or edition of the operating system</li> <li><b>os.variant-id</b> - the id for a specific variant or edition of the operating system</li>
+</ul><p><i>--timezone</i> returns:</p> <ul> <li><b>timezone.name</b> - the name of the timezone</li> <li><b>timezone.offset</b> - the offset to UTC in seconds</li>
+</ul><p><i>--hostname</i> returns:</p> <dl> 
+<dt>•</dt> 
+<dd><b>hostname</b> - the hostname of the domain</dd>
+</dl><p><i>--filesystem</i> returns:</p> <ul> <li><b>fs.count</b> - the number of filesystems defined on this domain</li> <li><b>fs.&lt;num&gt;.mountpoint</b> - the path to the mount point for filesystem &lt;num&gt;</li> <li><b>fs.&lt;num&gt;.name</b> - device name in the guest (e.g. <b>sda1</b>) for filesystem &lt;num&gt;</li> <li><b>fs.&lt;num&gt;.fstype</b> - the type of filesystem &lt;num&gt;</li> <li><b>fs.&lt;num&gt;.total-bytes</b> - the total size of filesystem &lt;num&gt;</li> <li><b>fs.&lt;num&gt;.used-bytes</b> - the number of bytes used in filesystem &lt;num&gt;</li> <li><b>fs.&lt;num&gt;.disk.count</b> - the number of disks targeted by filesystem &lt;num&gt;</li> <li><b>fs.&lt;num&gt;.disk.&lt;num&gt;.alias</b> - the device alias of disk &lt;num&gt; (e.g. sda)</li> <li><b>fs.&lt;num&gt;.disk.&lt;num&gt;.serial</b> - the serial number of disk &lt;num&gt;</li> <li><b>fs.&lt;num&gt;.disk.&lt;num&gt;.device</b> - the device node of disk &lt;num&gt;</li>
+</ul><p><i>--disk</i> returns:</p> <ul> <li><b>disk.count</b> - the number of disks defined on this domain</li> <li><b>disk.&lt;num&gt;.name</b> - device node (Linux) or device UNC (Windows)</li> <li><b>disk.&lt;num&gt;.partition</b> - whether this is a partition or disk</li> <li><b>disk.&lt;num&gt;.dependency.count</b> - the number of device dependencies</li> <li><b>disk.&lt;num&gt;.dependency.&lt;num&gt;.name</b> - a dependency name</li> <li><b>disk.&lt;num&gt;.serial</b> - optional disk serial number</li> <li><b>disk.&lt;num&gt;.alias</b> - the device alias of the disk (e.g. sda)</li> <li><b>disk.&lt;num&gt;.guest_alias</b> - optional alias assigned to the disk</li> <li><b>disk.&lt;num&gt;.guest_bus</b> - bus type as reported by the guest</li>
+</ul><p><i>--interface</i> returns: * <b>if.count</b> - the number of interfaces defined on this domain * <b>if.&lt;num&gt;.name</b> - name in the guest (e.g. <b>eth0</b>) for interface &lt;num&gt; * <b>if.&lt;num&gt;.hwaddr</b> - hardware address in the guest for interface &lt;num&gt; * <b>if.&lt;num&gt;.addr.count</b> - the number of IP addresses of interface &lt;num&gt; * <b>if.&lt;num&gt;.addr.&lt;num1&gt;.type</b> - the IP address type of addr &lt;num1&gt; (e.g. ipv4) * <b>if.&lt;num&gt;.addr.&lt;num1&gt;.addr</b> - the IP address of addr &lt;num1&gt; * <b>if.&lt;num&gt;.addr.&lt;num1&gt;.prefix</b> - the prefix of IP address of addr &lt;num1&gt;</p>
+<p><i>--load</i> returns: * <b>load.1m</b> - average load in guest for last 1 minute * <b>load.5m</b> - average load in guest for last 5 minutes * <b>load.15m</b> - average load in guest for last 15 minutes</p> <h3>guestvcpus</h3>
+<p><b>Syntax:</b></p> 
+<pre>guestvcpus domain [[--enable] | [--disable]] [cpulist]
 </pre>
-<p> except that it does some error checking. </p>
-<p> The editor used can be supplied by the <tt>$VISUAL</tt> or <tt>$EDITOR</tt> environment variables, and defaults to <tt>&quot;vi&quot;</tt>.</p>
-<dt><code>pool-info</code> [<i>--bytes</i>] <i>pool-or-uuid</i></dt>
-<dd> Returns basic information about the <i>pool</i> object. If <i>--bytes</i> is specified the sizes of basic info are not converted to human friendly units.</dd>
-<dt><code>pool-list</code> [<i>--inactive</i>] [<i>--all</i>] [<i>--persistent</i>] [<i>--transient</i>] [<i>--autostart</i>] [<i>--no-autostart</i>] [[<i>--details</i>] [<i>--uuid</i>] [<i>--name</i>] [&lt;type&gt;]</dt>
-<dd> List pool objects known to libvirt. By default, only active pools are listed; <i>--inactive</i> lists just the inactive pools, and <i>--all</i> lists all pools. </dd>
-<p> In addition, there are several sets of filtering flags. <i>--persistent</i> is to list the persistent pools, <i>--transient</i> is to list the transient pools. <i>--autostart</i> lists the autostarting pools, <i>--no-autostart</i> lists the pools with autostarting disabled. If <i>--uuid</i> is specified only pool&#8217;s UUIDs are printed. If <i>--name</i> is specified only pool&#8217;s names are printed. If both <i>--name</i> and <i>--uuid</i> are specified, pool&#8217;s UUID and names are printed side by side without any header. Option <i>--details</i> is mutually exclusive with options <i>--uuid</i> and <i>--name</i>. </p>
-<p> You may also want to list pools with specified types using <i>type</i>, the pool types must be separated by comma, e.g. --type dir,disk. The valid pool types include &#8216;dir&#8217;, &#8216;fs&#8217;, &#8216;netfs&#8217;, &#8216;logical&#8217;, &#8216;disk&#8217;, &#8216;iscsi&#8217;, &#8216;scsi&#8217;, &#8216;mpath&#8217;, &#8216;rbd&#8217;, &#8216;sheepdog&#8217; and &#8216;gluster&#8217;. </p>
-<p> The <i>--details</i> option instructs virsh to additionally display pool persistence and capacity related information where available. </p>
-<p> NOTE: When talking to older servers, this command is forced to use a series of API calls with an inherent race, where a pool might not be listed or might appear more than once if it changed state between calls while the list was being collected. Newer servers do not have this problem.</p>
-<dt><code>pool-name</code> <i>uuid</i></dt>
-<dd> Convert the <i>uuid</i> to a pool name.</dd>
-<dt><code>pool-refresh</code> <i>pool-or-uuid</i></dt>
-<dd> Refresh the list of volumes contained in <i>pool</i>.</dd>
-<dt><code>pool-start</code> <i>pool-or-uuid</i> [<i>--build</i>] [[<i>--overwrite</i>] | [<i>--no-overwrite</i>]]</dt>
-<dd> Start the storage <i>pool</i>, which is previously defined but inactive. </dd>
-<p> [<i>--build</i>] [[<i>--overwrite</i>] | [<i>--no-overwrite</i>]] perform a <code>pool-build</code> prior to <code>pool-start</code> to ensure the pool environment is in an expected state rather than needing to run the build command prior to startup. The <i>--overwrite</i> and <i>--no-overwrite</i> flags follow the same rules as <code>pool-build</code>. If just <i>--build</i> is provided, then <code>pool-build</code> is called with no flags. </p>
-<p> <code>Note</code>: A storage pool that relies on remote resources such as an &#8220;iscsi&#8221; or a (v)HBA backed &#8220;scsi&#8221; pool may need to be refreshed multiple times in order to have all the volumes detected (see <code>pool-refresh</code>). This is because the corresponding volume devices may not be present in the host&#8217;s filesystem during the initial pool startup or the current refresh attempt. The number of refresh retries is dependent upon the network connection and the time the host takes to export the corresponding devices.</p>
-<dt><code>pool-undefine</code> <i>pool-or-uuid</i></dt>
-<dd> Undefine the configuration for an inactive <i>pool</i>.</dd>
-<dt><code>pool-uuid</code> <i>pool</i></dt>
-<dd> Returns the UUID of the named <i>pool</i>.</dd>
-<dt><code>pool-event</code> {[<i>pool</i>] <i>event</i> [<i>--loop</i>] [<i>--timeout</i> <i>seconds</i>] [<i>--timestamp</i>] | <i>--list</i>}</dt>
-<dd> Wait for a class of storage pool events to occur, and print appropriate details of events as they happen. The events can optionally be filtered by <i>pool</i>. Using <i>--list</i> as the only argument will provide a list of possible <i>event</i> values known by this client, although the connection might not allow registering for all these events. </dd>
-<p> By default, this command is one-shot, and returns success once an event occurs; you can send SIGINT (usually via <tt>&quot;Ctrl-C&quot;</tt>) to quit immediately. If <i>--timeout</i> is specified, the command gives up waiting for events after <i>seconds</i> have elapsed. With <i>--loop</i>, the command prints all events until a timeout or interrupt key. </p>
-<p> When <i>--timestamp</i> is used, a human-readable timestamp will be printed before the event.</dl>
-<h2>VOLUME COMMANDS</h2>
-<dl>
-<dt><code>vol-create</code> <i>pool-or-uuid</i> <i></i><i>FILE</i><i></i> [<i>--prealloc-metadata</i>]</dt>
-<dd> Create a volume from an XML &lt;file&gt;. <i>pool-or-uuid</i> is the name or UUID of the storage pool to create the volume in. <i></i><i>FILE</i><i></i> is the XML &lt;file&gt; with the volume definition. An easy way to create the XML &lt;file&gt; is to use the <code>vol-dumpxml</code> command to obtain the definition of a pre-existing volume. [<i>--prealloc-metadata</i>] preallocate metadata (for qcow2 images which don&#8217;t support full allocation). This option creates a sparse image file with metadata, resulting in higher performance compared to images with no preallocation and only slightly higher initial disk space usage. </dd>
-<p> <code>Example</code> </p>
-<pre>
- virsh vol-dumpxml --pool storagepool1 appvolume1 &gt; newvolume.xml
- vi newvolume.xml (or make changes with your other text editor)
- virsh vol-create differentstoragepool newvolume.xml
+<p>Query or change state of vCPUs from guest's point of view using the guest agent. When invoked without <i>cpulist</i> the guest is queried for available guest vCPUs, their state and possibility to be offlined.</p>
+<p>If <i>cpulist</i> is provided then one of <i>--enable</i> or <i>--disable</i> must be provided too. The desired operation is then executed on the domain.</p>
+<p>See <b>vcpupin</b> for information on <i>cpulist</i>.</p> <h3>iothreadadd</h3>
+<p><b>Syntax:</b></p> 
+<pre>iothreadadd domain iothread_id [[--config] [--live] | [--current]]
 </pre>
-<dt><code>vol-create-from</code> <i>pool-or-uuid</i> <i></i><i>FILE</i><i></i> [<i>--inputpool</i> <i>pool-or-uuid</i>] <i>vol-name-or-key-or-path</i> [<i>--prealloc-metadata</i>] [<i>--reflink</i>]</dt>
-<dd> Create a volume, using another volume as input. <i>pool-or-uuid</i> is the name or UUID of the storage pool to create the volume in. <i></i><i>FILE</i><i></i> is the XML &lt;file&gt; with the volume definition. <i>--inputpool</i> <i>pool-or-uuid</i> is the name or uuid of the storage pool the source volume is in. <i>vol-name-or-key-or-path</i> is the name or key or path of the source volume. [<i>--prealloc-metadata</i>] preallocate metadata (for qcow2 images which don&#8217;t support full allocation). This option creates a sparse image file with metadata, resulting in higher performance compared to images with no preallocation and only slightly higher initial disk space usage. When <i>--reflink</i> is specified, perform a COW lightweight copy, where the data blocks are copied only when modified. If this is not possible, the copy fails.</dd>
-<dt><code>vol-create-as</code> <i>pool-or-uuid</i> <i>name</i> <i>capacity</i> [<i>--allocation</i> <i>size</i>] [<i>--format</i> <i>string</i>] [<i>--backing-vol</i> <i>vol-name-or-key-or-path</i>] [<i>--backing-vol-format</i> <i>string</i>] [<i>--prealloc-metadata</i>] [<i>--print-xml</i>]</dt>
-<dd> Create a volume from a set of arguments unless <i>--print-xml</i> is specified, in which case just the XML of the volume object is printed out without any actual object creation. <i>pool-or-uuid</i> is the name or UUID of the storage pool to create the volume in. <i>name</i> is the name of the new volume. For a disk pool, this must match the partition name as determined from the pool&#8217;s source device path and the next available partition. For example, a source device path of /dev/sdb and there are no partitions on the disk, then the name must be sdb1 with the next name being sdb2 and so on. <i>capacity</i> is the size of the volume to be created, as a scaled integer (see <code>NOTES</code> above), defaulting to bytes if there is no suffix. <i>--allocation</i> <i>size</i> is the initial size to be allocated in the volume, also as a scaled integer defaulting to bytes. <i>--format</i> <i>string</i> is used in file based storage pools to specify the volume file format to use; raw, bochs, qcow, qcow2, vmdk, qed. Use extended for disk storage pools in order to create an extended partition (other values are validity checked but not preserved when libvirtd is restarted or the pool is refreshed). <i>--backing-vol</i> <i>vol-name-or-key-or-path</i> is the source backing volume to be used if taking a snapshot of an existing volume. <i>--backing-vol-format</i> <i>string</i> is the format of the snapshot backing volume; raw, bochs, qcow, qcow2, qed, vmdk, host_device. These are, however, meant for file based storage pools. [<i>--prealloc-metadata</i>] preallocate metadata (for qcow2 images which don&#8217;t support full allocation). This option creates a sparse image file with metadata, resulting in higher performance compared to images with no preallocation and only slightly higher initial disk space usage.</dd>
-<dt><code>vol-clone</code> [<i>--pool</i> <i>pool-or-uuid</i>] <i>vol-name-or-key-or-path</i> <i>name</i> [<i>--prealloc-metadata</i>] [<i>--reflink</i>]</dt>
-<dd> Clone an existing volume within the parent pool. Less powerful, but easier to type, version of <code>vol-create-from</code>. <i>--pool</i> <i>pool-or-uuid</i> is the name or UUID of the storage pool that contains the source volume, and will contain the new volume. <i>vol-name-or-key-or-path</i> is the name or key or path of the source volume. <i>name</i> is the name of the new volume. [<i>--prealloc-metadata</i>] preallocate metadata (for qcow2 images which don&#8217;t support full allocation). This option creates a sparse image file with metadata, resulting in higher performance compared to images with no preallocation and only slightly higher initial disk space usage. When <i>--reflink</i> is specified, perform a COW lightweight copy, where the data blocks are copied only when modified. If this is not possible, the copy fails.</dd>
-<dt><code>vol-delete</code> [<i>--pool</i> <i>pool-or-uuid</i>] <i>vol-name-or-key-or-path</i> [<i>--delete-snapshots</i>]</dt>
-<dd> Delete a given volume. <i>--pool</i> <i>pool-or-uuid</i> is the name or UUID of the storage pool the volume is in. <i>vol-name-or-key-or-path</i> is the name or key or path of the volume to delete. </dd>
-<p> The <i>--delete-snapshots</i> flag specifies that any snapshots associated with the storage volume should be deleted as well. Not all storage drivers support this option, presently only rbd.</p>
-<dt><code>vol-upload</code> [<i>--pool</i> <i>pool-or-uuid</i>] [<i>--offset</i> <i>bytes</i>] [<i>--length</i> <i>bytes</i>] <i>vol-name-or-key-or-path</i> <i>local-file</i></dt>
-<dd> Upload the contents of <i>local-file</i> to a storage volume. <i>--pool</i> <i>pool-or-uuid</i> is the name or UUID of the storage pool the volume is in. <i>vol-name-or-key-or-path</i> is the name or key or path of the volume where the file will be uploaded. <i>--offset</i> is the position in the storage volume at which to start writing the data. The value must be 0 or larger. <i>--length</i> is an upper bound of the amount of data to be uploaded. A negative value is interpreted as an unsigned long long value to essentially include everything from the offset to the end of the volume. An error will occur if the <i>local-file</i> is greater than the specified length. See the description for the libvirt virStorageVolUpload API for details regarding possible target volume and pool changes as a result of the pool refresh when the upload is attempted.</dd>
-<dt><code>vol-download</code> [<i>--pool</i> <i>pool-or-uuid</i>] [<i>--offset</i> <i>bytes</i>] [<i>--length</i> <i>bytes</i>] <i>vol-name-or-key-or-path</i> <i>local-file</i></dt>
-<dd> Download the contents of a storage volume to <i>local-file</i>. <i>--pool</i> <i>pool-or-uuid</i> is the name or UUID of the storage pool the volume is in. <i>vol-name-or-key-or-path</i> is the name or key or path of the volume to download. <i>--offset</i> is the position in the storage volume at which to start reading the data. The value must be 0 or larger. <i>--length</i> is an upper bound of the amount of data to be downloaded. A negative value is interpreted as an unsigned long long value to essentially include everything from the offset to the end of the volume.</dd>
-<dt><code>vol-wipe</code> [<i>--pool</i> <i>pool-or-uuid</i>] [<i>--algorithm</i> <i>algorithm</i>] <i>vol-name-or-key-or-path</i></dt>
-<dd> Wipe a volume, ensure data previously on the volume is not accessible to future reads. <i>--pool</i> <i>pool-or-uuid</i> is the name or UUID of the storage pool the volume is in. <i>vol-name-or-key-or-path</i> is the name or key or path of the volume to wipe. It is possible to choose different wiping algorithms instead of re-writing volume with zeroes. This can be done via <i>--algorithm</i> switch. </dd>
-<p> <code>Supported algorithms</code><br/>
-&nbsp;&nbsp;zero&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#8211; 1-pass all zeroes<br/>
-&nbsp;&nbsp;nnsa&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#8211; 4-pass&nbsp;NNSA&nbsp;Policy Letter&nbsp;NAP-14.1-C&nbsp;(XVI-8)&nbsp;for<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;sanitizing removable and non-removable hard disks:<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;random x2, 0x00, verify.<br/>
-&nbsp;&nbsp;dod&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#8211; 4-pass DoD 5220.22-M section 8-306 procedure for<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;sanitizing removable and non-removable rigid<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;disks: random, 0x00, 0xff, verify.<br/>
-&nbsp;&nbsp;bsi&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#8211; 9-pass method recommended by the German Center of<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Security in Information Technologies<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(<a rel="nofollow" href="http://www.bsi.bund.de">http://www.bsi.bund.de</a>):&nbsp;0xff, 0xfe, 0xfd, 0xfb,<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0xf7, 0xef, 0xdf, 0xbf, 0x7f.<br/>
-&nbsp;&nbsp;gutmann&nbsp;&nbsp;&nbsp;&nbsp;&#8211; The canonical 35-pass sequence described in<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Gutmann&#8217;s paper.<br/>
-&nbsp;&nbsp;schneier&nbsp;&nbsp;&nbsp;&#8211; 7-pass method described by Bruce Schneier in<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#8220;Applied Cryptography&#8221;&nbsp;(1996): 0x00, 0xff,<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;random x5.<br/>
-&nbsp;&nbsp;pfitzner7&nbsp;&nbsp;&#8211; Roy Pfitzner&#8217;s 7-random-pass method: random x7.<br/>
-&nbsp;&nbsp;pfitzner33 &#8211; Roy Pfitzner&#8217;s 33-random-pass method: random x33.<br/>
-&nbsp;&nbsp;random&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#8211; 1-pass pattern: random.<br/>
-&nbsp;&nbsp;trim&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#8211; 1-pass trimming the volume using&nbsp;TRIM&nbsp;or&nbsp;DISCARD </p>
-<p> <code>Note</code>: The <tt>&quot;scrub&quot;</tt> binary will be used to handle the &#8216;nnsa&#8217;, &#8216;dod&#8217;, &#8216;bsi&#8217;, &#8216;gutmann&#8217;, &#8216;schneier&#8217;, &#8216;pfitzner7&#8217; and &#8216;pfitzner33&#8217; algorithms. The availability of the algorithms may be limited by the version of the <tt>&quot;scrub&quot;</tt> binary installed on the host. The &#8216;zero&#8217; algorithm will write zeroes to the entire volume. For some volumes, such as sparse or rbd volumes, this may result in completely filling the volume with zeroes making it appear to be completely full. As an alternative, the &#8216;trim&#8217; algorithm does not overwrite all the data in a volume, rather it expects the storage driver to be able to discard all bytes in a volume. It is up to the storage driver to handle how the discarding occurs. Not all storage drivers or volume types can support &#8216;trim&#8217;.</p>
-<dt><code>vol-dumpxml</code> [<i>--pool</i> <i>pool-or-uuid</i>] <i>vol-name-or-key-or-path</i></dt>
-<dd> Output the volume information as an XML dump to stdout. <i>--pool</i> <i>pool-or-uuid</i> is the name or UUID of the storage pool the volume is in. <i>vol-name-or-key-or-path</i> is the name or key or path of the volume to output the XML of.</dd>
-<dt><code>vol-info</code> [<i>--pool</i> <i>pool-or-uuid</i>] <i>vol-name-or-key-or-path</i> [<i>--bytes</i>] [<i>--physical</i>]</dt>
-<dd> Returns basic information about the given storage volume. <i>--pool</i> <i>pool-or-uuid</i> is the name or UUID of the storage pool the volume is in. <i>vol-name-or-key-or-path</i> is the name or key or path of the volume to return information for. If <i>--bytes</i> is specified the sizes are not converted to human friendly units. If <i>--physical</i> is specified, then the host physical size is returned and displayed instead of the allocation value. The physical value for some file types, such as qcow2 may have a different (larger) physical value than is shown for allocation. Additionally sparse files will have different physical and allocation values.</dd>
-<dt><code>vol-list</code> [<i>--pool</i> <i>pool-or-uuid</i>] [<i>--details</i>]</dt>
-<dd> Return the list of volumes in the given storage pool. <i>--pool</i> <i>pool-or-uuid</i> is the name or UUID of the storage pool. The <i>--details</i> option instructs virsh to additionally display volume type and capacity related information where available.</dd>
-<dt><code>vol-pool</code> [<i>--uuid</i>] <i>vol-key-or-path</i></dt>
-<dd> Return the pool name or UUID for a given volume. By default, the pool name is returned. If the <i>--uuid</i> option is given, the pool UUID is returned instead. <i>vol-key-or-path</i> is the key or path of the volume to return the pool information for.</dd>
-<dt><code>vol-path</code> [<i>--pool</i> <i>pool-or-uuid</i>] <i>vol-name-or-key</i></dt>
-<dd> Return the path for a given volume. <i>--pool</i> <i>pool-or-uuid</i> is the name or UUID of the storage pool the volume is in. <i>vol-name-or-key</i> is the name or key of the volume to return the path for.</dd>
-<dt><code>vol-name</code> <i>vol-key-or-path</i></dt>
-<dd> Return the name for a given volume. <i>vol-key-or-path</i> is the key or path of the volume to return the name for.</dd>
-<dt><code>vol-key</code> [<i>--pool</i> <i>pool-or-uuid</i>] <i>vol-name-or-path</i></dt>
-<dd> Return the volume key for a given volume. <i>--pool</i> <i>pool-or-uuid</i> is the name or UUID of the storage pool the volume is in. <i>vol-name-or-path</i> is the name or path of the volume to return the volume key for.</dd>
-<dt><code>vol-resize</code> [<i>--pool</i> <i>pool-or-uuid</i>] <i>vol-name-or-path</i> <i>pool-or-uuid</i> <i>capacity</i> [<i>--allocate</i>] [<i>--delta</i>] [<i>--shrink</i>]</dt>
-<dd> Resize the capacity of the given volume, in bytes. <i>--pool</i> <i>pool-or-uuid</i> is the name or UUID of the storage pool the volume is in. <i>vol-name-or-key-or-path</i> is the name or key or path of the volume to resize. The new capacity might be sparse unless <i>--allocate</i> is specified. Normally, <i>capacity</i> is the new size, but if <i>--delta</i> is present, then it is added to the existing size. Attempts to shrink the volume will fail unless <i>--shrink</i> is present; <i>capacity</i> cannot be negative unless <i>--shrink</i> is provided, but a negative sign is not necessary. <i>capacity</i> is a scaled integer (see <code>NOTES</code> above), which defaults to bytes if there is no suffix. This command is only safe for storage volumes not in use by an active guest; see also <code>blockresize</code> for live resizing.</dd></dl>
-<h2>SECRET COMMANDS</h2>
-<p> The following commands manipulate &#8220;secrets&#8221; (e.g. passwords, passphrases and encryption keys). Libvirt can store secrets independently from their use, and other objects (e.g. volumes or domains) can refer to the secrets for encryption or possibly other uses. Secrets are identified using a UUID.  See &lt;<a rel="nofollow" href="http://libvirt.org/formatsecret.html">http://libvirt.org/formatsecret.html</a>&gt; for documentation of the XML format used to represent properties of secrets.</p>
-<dl>
-<dt><code>secret-define</code> <i>file</i></dt>
-<dd> Create a secret with the properties specified in <i>file</i>, with no associated secret value. If <i>file</i> does not specify a UUID, choose one automatically. If <i>file</i> specifies a UUID of an existing secret, replace its properties by properties defined in <i>file</i>, without affecting the secret value.</dd>
-<dt><code>secret-dumpxml</code> <i>secret</i></dt>
-<dd> Output properties of <i>secret</i> (specified by its UUID) as an XML dump to stdout.</dd>
-<dt><code>secret-event</code> {[<i>secret</i>] <i>event</i> [<i>--loop</i>] [<i>--timeout</i> <i>seconds</i>] [<i>--timestamp</i>] | <i>--list</i>}</dt>
-<dd> Wait for a class of secret events to occur, and print appropriate details of events as they happen. The events can optionally be filtered by <i>secret</i>. Using <i>--list</i> as the only argument will provide a list of possible <i>event</i> values known by this client, although the connection might not allow registering for all these events. </dd>
-<p> By default, this command is one-shot, and returns success once an event occurs; you can send SIGINT (usually via <tt>&quot;Ctrl-C&quot;</tt>) to quit immediately. If <i>--timeout</i> is specified, the command gives up waiting for events after <i>seconds</i> have elapsed. With <i>--loop</i>, the command prints all events until a timeout or interrupt key. </p>
-<p> When <i>--timestamp</i> is used, a human-readable timestamp will be printed before the event.</p>
-<dt><code>secret-set-value</code> <i>secret</i> <i>base64</i></dt>
-<dd> Set the value associated with <i>secret</i> (specified by its UUID) to the value Base64-encoded value <i>base64</i>.</dd>
-<dt><code>secret-get-value</code> <i>secret</i></dt>
-<dd> Output the value associated with <i>secret</i> (specified by its UUID) to stdout, encoded using Base64.</dd>
-<dt><code>secret-undefine</code> <i>secret</i></dt>
-<dd> Delete a <i>secret</i> (specified by its UUID), including the associated value, if any.</dd>
-<dt><code>secret-list</code> [<i>--ephemeral</i>] [<i>--no-ephemeral</i>] [<i>--private</i>] [<i>--no-private</i>]</dt>
-<dd> Returns the list of secrets. You may also want to filter the returned secrets by <i>--ephemeral</i> to list the ephemeral ones, <i>--no-ephemeral</i> to list the non-ephemeral ones, <i>--private</i> to list the private ones, and <i>--no-private</i> to list the non-private ones.</dd></dl>
-<h2>SNAPSHOT COMMANDS</h2>
-<p> The following commands manipulate domain snapshots. Snapshots take the disk, memory, and device state of a domain at a point-of-time, and save it for future use. They have many uses, from saving a &#8220;clean&#8221; copy of an OS image to saving a domain&#8217;s state before a potentially destructive operation. Snapshots are identified with a unique name. See &lt;<a rel="nofollow" href="http://libvirt.org/formatsnapshot.html">http://libvirt.org/formatsnapshot.html</a>&gt; for documentation of the XML format used to represent properties of snapshots.</p>
-<dl>
-<dt><code>snapshot-create</code> <i>domain</i> [<i>xmlfile</i>] {[<i>--redefine</i> [<i>--current</i>]] | [<i>--no-metadata</i>] [<i>--halt</i>] [<i>--disk-only</i>] [<i>--reuse-external</i>] [<i>--quiesce</i>] [<i>--atomic</i>] [<i>--live</i>]}</dt>
-<dd> Create a snapshot for domain <i>domain</i> with the properties specified in <i>xmlfile</i>. Normally, the only properties settable for a domain snapshot are the &lt;name&gt; and &lt;description&gt; elements, as well as &lt;disks&gt; if <i>--disk-only</i> is given; the rest of the fields are ignored, and automatically filled in by libvirt. If <i>xmlfile</i> is completely omitted, then libvirt will choose a value for all fields. The new snapshot will become current, as listed by <code>snapshot-current</code>. </dd>
-<p> If <i>--halt</i> is specified, the domain will be left in an inactive state after the snapshot is created. </p>
-<p> If <i>--disk-only</i> is specified, the snapshot will only include disk state rather than the usual system checkpoint with vm state. Disk snapshots are faster than full system checkpoints, but reverting to a disk snapshot may require fsck or journal replays, since it is like the disk state at the point when the power cord is abruptly pulled; and mixing <i>--halt</i> and <i>--disk-only</i> loses any data that was not flushed to disk at the time. </p>
-<p> If <i>--redefine</i> is specified, then all XML elements produced by <code>snapshot-dumpxml</code> are valid; this can be used to migrate snapshot hierarchy from one machine to another, to recreate hierarchy for the case of a transient domain that goes away and is later recreated with the same name and UUID, or to make slight alterations in the snapshot metadata (such as host-specific aspects of the domain XML embedded in the snapshot). When this flag is supplied, the <i>xmlfile</i> argument is mandatory, and the domain&#8217;s current snapshot will not be altered unless the <i>--current</i> flag is also given. </p>
-<p> If <i>--no-metadata</i> is specified, then the snapshot data is created, but any metadata is immediately discarded (that is, libvirt does not treat the snapshot as current, and cannot revert to the snapshot unless <i>--redefine</i> is later used to teach libvirt about the metadata again). </p>
-<p> If <i>--reuse-external</i> is specified, and the snapshot XML requests an external snapshot with a destination of an existing file, then the destination must exist and be pre-created with correct format and metadata. The file is then reused; otherwise, a snapshot is refused to avoid losing contents of the existing files. </p>
-<p> If <i>--quiesce</i> is specified, libvirt will try to use guest agent to freeze and unfreeze domain&#8217;s mounted file systems. However, if domain has no guest agent, snapshot creation will fail. Currently, this requires <i>--disk-only</i> to be passed as well. </p>
-<p> If <i>--atomic</i> is specified, libvirt will guarantee that the snapshot either succeeds, or fails with no changes; not all hypervisors support this. If this flag is not specified, then some hypervisors may fail after partially performing the action, and <code>dumpxml</code> must be used to see whether any partial changes occurred. </p>
-<p> If <i>--live</i> is specified, libvirt takes the snapshot (checkpoint) while the guest is running. Both disk snapshot and domain memory snapshot are taken. This increases the size of the memory image of the external checkpoint. This is currently supported only for external checkpoints. </p>
-<p> Existence of snapshot metadata will prevent attempts to <code>undefine</code> a persistent domain. However, for transient domains, snapshot metadata is silently lost when the domain quits running (whether by command such as <code>destroy</code> or by internal guest action).</p>
-<dt><code>snapshot-create-as</code> <i>domain</i> {[<i>--print-xml</i>] | [<i>--no-metadata</i>] [<i>--halt</i>] [<i>--reuse-external</i>]} [<i>name</i>] [<i>description</i>] [<i>--disk-only</i> [<i>--quiesce</i>]] [<i>--atomic</i>] [[<i>--live</i>] [<i>--memspec</i> <code>memspec</code>]] [<i>--diskspec</i>] <code>diskspec</code>]&#8230;</dt>
-<dd> Create a snapshot for domain <i>domain</i> with the given &lt;name&gt; and &lt;description&gt;; if either value is omitted, libvirt will choose a value. If <i>--print-xml</i> is specified, then XML appropriate for <i>snapshot-create</i> is output, rather than actually creating a snapshot. Otherwise, if <i>--halt</i> is specified, the domain will be left in an inactive state after the snapshot is created, and if <i>--disk-only</i> is specified, the snapshot will not include vm state. </dd>
-<p> The <i>--memspec</i> option can be used to control whether a checkpoint is internal or external. The <i>--memspec</i> flag is mandatory, followed by a <code>memspec</code> of the form <code>[file=]name[,snapshot=type]</code>, where type can be <code>no</code>, <code>internal</code>, or <code>external</code>. To include a literal comma in <code>file=name</code>, escape it with a second comma. <i>--memspec</i> cannot be used together with <i>--disk-only</i>. </p>
-<p> The <i>--diskspec</i> option can be used to control how <i>--disk-only</i> and external checkpoints create external files. This option can occur multiple times, according to the number of &lt;disk&gt; elements in the domain xml. Each &lt;diskspec&gt; is in the form <code>disk[,snapshot=type][,driver=type][,file=name]</code>. A <i>diskspec</i> must be provided for disks backed by block devices as libvirt doesn&#8217;t auto-generate file names for those. To include a literal comma in <code>disk</code> or in <code>file=name</code>, escape it with a second comma. A literal <i>--diskspec</i> must precede each <code>diskspec</code> unless all three of <i>domain</i>, <i>name</i>, and <i>description</i> are also present. For example, a diskspec of &#8220;vda,snapshot=external,file=/path/to,,new&#8221; results in the following XML:<br/>
-&nbsp;&nbsp;&lt;disk name=&#8217;vda&#8217;&nbsp;snapshot=&#8217;external&#8217;&gt;<br/>
-&nbsp;&lt;source file=&#8217;/path/to,new&#8217;/&gt;<br/>
-&nbsp;&nbsp;&lt;/disk&gt; </p>
-<p> If <i>--reuse-external</i> is specified, and the domain XML or <i>diskspec</i> option requests an external snapshot with a destination of an existing file, then the destination must exist and be pre-created with correct format and metadata. The file is then reused; otherwise, a snapshot is refused to avoid losing contents of the existing files. </p>
-<p> If <i>--quiesce</i> is specified, libvirt will try to use guest agent to freeze and unfreeze domain&#8217;s mounted file systems. However, if domain has no guest agent, snapshot creation will fail. Currently, this requires <i>--disk-only</i> to be passed as well. </p>
-<p> If <i>--no-metadata</i> is specified, then the snapshot data is created, but any metadata is immediately discarded (that is, libvirt does not treat the snapshot as current, and cannot revert to the snapshot unless <code>snapshot-create</code> is later used to teach libvirt about the metadata again). This flag is incompatible with <i>--print-xml</i>. </p>
-<p> If <i>--atomic</i> is specified, libvirt will guarantee that the snapshot either succeeds, or fails with no changes; not all hypervisors support this. If this flag is not specified, then some hypervisors may fail after partially performing the action, and <code>dumpxml</code> must be used to see whether any partial changes occurred. </p>
-<p> If <i>--live</i> is specified, libvirt takes the snapshot while the guest is running. This increases the size of the memory image of the external checkpoint. This is currently supported only for external checkpoints.</p>
-<dt><code>snapshot-current</code> <i>domain</i> {[<i>--name</i>] | [<i>--security-info</i>] | [<i>snapshotname</i>]}</dt>
-<dd> Without <i>snapshotname</i>, this will output the snapshot XML for the domain&#8217;s current snapshot (if any). If <i>--name</i> is specified, just the current snapshot name instead of the full xml. Otherwise, using <i>--security-info</i> will also include security sensitive information in the XML. </dd>
-<p> With <i>snapshotname</i>, this is a request to make the existing named snapshot become the current snapshot, without reverting the domain.</p>
-<dt><code>snapshot-edit</code> <i>domain</i> [<i>snapshotname</i>] [<i>--current</i>] {[<i>--rename</i>] | [<i>--clone</i>]}</dt>
-<dd> Edit the XML configuration file for <i>snapshotname</i> of a domain. If both <i>snapshotname</i> and <i>--current</i> are specified, also force the edited snapshot to become the current snapshot. If <i>snapshotname</i> is omitted, then <i>--current</i> must be supplied, to edit the current snapshot. </dd>
-<p> This is equivalent to: </p>
-<pre><code>
-virsh snapshot - dumpxml dom name &gt; snapshot.xml
-                                            vi snapshot.xml(or make changes with your other text editor)
-                                                virsh snapshot
-                                        - create dom snapshot.xml-- redefine[--current]
-</code></pre>
-<p> except that it does some error checking. </p>
-<p> The editor used can be supplied by the <tt>$VISUAL</tt> or <tt>$EDITOR</tt> environment variables, and defaults to <tt>&quot;vi&quot;</tt>. </p>
-<p> If <i>--rename</i> is specified, then the edits can change the snapshot name. If <i>--clone</i> is specified, then changing the snapshot name will create a clone of the snapshot metadata. If neither is specified, then the edits must not change the snapshot name. Note that changing a snapshot name must be done with care, since the contents of some snapshots, such as internal snapshots within a single qcow2 file, are accessible only from the original name.</p>
-<dt><code>snapshot-info</code> <i>domain</i> {<i>snapshot</i> | <i>--current</i>}</dt>
-<dd> Output basic information about a named &lt;snapshot&gt;, or the current snapshot with <i>--current</i>.</dd>
-<dt><code>snapshot-list</code> <i>domain</i> [<i>--metadata</i>] [<i>--no-metadata</i>] [{<i>--parent</i> | <i>--roots</i> | [{<i>--tree</i> | <i>--name</i>}]}] [{[<i>--from</i>] <code>snapshot</code> | <i>--current</i>} [<i>--descendants</i>]] [<i>--leaves</i>] [<i>--no-leaves</i>] [<i>--inactive</i>] [<i>--active</i>] [<i>--disk-only</i>] [<i>--internal</i>] [<i>--external</i>]</dt>
-<dd> List all of the available snapshots for the given domain, defaulting to show columns for the snapshot name, creation time, and domain state. </dd>
-<p> If <i>--parent</i> is specified, add a column to the output table giving the name of the parent of each snapshot. If <i>--roots</i> is specified, the list will be filtered to just snapshots that have no parents. If <i>--tree</i> is specified, the output will be in a tree format, listing just snapshot names. These three options are mutually exclusive. If <i>--name</i> is specified only the snapshot name is printed. This option is mutually exclusive with <i>--tree</i>. </p>
-<p> If <i>--from</i> is provided, filter the list to snapshots which are children of the given <code>snapshot</code>; or if <i>--current</i> is provided, start at the current snapshot. When used in isolation or with <i>--parent</i>, the list is limited to direct children unless <i>--descendants</i> is also present. When used with <i>--tree</i>, the use of <i>--descendants</i> is implied. This option is not compatible with <i>--roots</i>. Note that the starting point of <i>--from</i> or <i>--current</i> is not included in the list unless the <i>--tree</i> option is also present. </p>
-<p> If <i>--leaves</i> is specified, the list will be filtered to just snapshots that have no children. Likewise, if <i>--no-leaves</i> is specified, the list will be filtered to just snapshots with children. (Note that omitting both options does no filtering, while providing both options will either produce the same list or error out depending on whether the server recognizes the flags). Filtering options are not compatible with <i>--tree</i>. </p>
-<p> If <i>--metadata</i> is specified, the list will be filtered to just snapshots that involve libvirt metadata, and thus would prevent <code>undefine</code> of a persistent domain, or be lost on <code>destroy</code> of a transient domain. Likewise, if <i>--no-metadata</i> is specified, the list will be filtered to just snapshots that exist without the need for libvirt metadata. </p>
-<p> If <i>--inactive</i> is specified, the list will be filtered to snapshots that were taken when the domain was shut off. If <i>--active</i> is specified, the list will be filtered to snapshots that were taken when the domain was running, and where the snapshot includes the memory state to revert to that running state. If <i>--disk-only</i> is specified, the list will be filtered to snapshots that were taken when the domain was running, but where the snapshot includes only disk state. </p>
-<p> If <i>--internal</i> is specified, the list will be filtered to snapshots that use internal storage of existing disk images. If <i>--external</i> is specified, the list will be filtered to snapshots that use external files for disk images or memory state.</p>
-<dt><code>snapshot-dumpxml</code> <i>domain</i> <i>snapshot</i> [<i>--security-info</i>]</dt>
-<dd> Output the snapshot XML for the domain&#8217;s snapshot named <i>snapshot</i>. Using <i>--security-info</i> will also include security sensitive information. Use <code>snapshot-current</code> to easily access the XML of the current snapshot.</dd>
-<dt><code>snapshot-parent</code> <i>domain</i> {<i>snapshot</i> | <i>--current</i>}</dt>
-<dd> Output the name of the parent snapshot, if any, for the given <i>snapshot</i>, or for the current snapshot with <i>--current</i>.</dd>
-<dt><code>snapshot-revert</code> <i>domain</i> {<i>snapshot</i> | <i>--current</i>} [{<i>--running</i> | <i>--paused</i>}] [<i>--force</i>]</dt>
-<dd> Revert the given domain to the snapshot specified by <i>snapshot</i>, or to the current snapshot with <i>--current</i>. Be aware that this is a destructive action; any changes in the domain since the last snapshot was taken will be lost. Also note that the state of the domain after snapshot-revert is complete will be the state of the domain at the time the original snapshot was taken. </dd>
-<p> Normally, reverting to a snapshot leaves the domain in the state it was at the time the snapshot was created, except that a disk snapshot with no vm state leaves the domain in an inactive state. Passing either the <i>--running</i> or <i>--paused</i> flag will perform additional state changes (such as booting an inactive domain, or pausing a running domain). Since transient domains cannot be inactive, it is required to use one of these flags when reverting to a disk snapshot of a transient domain. </p>
-<p> There are two cases where a snapshot revert involves extra risk, which requires the use of <i>--force</i> to proceed. One is the case of a snapshot that lacks full domain information for reverting configuration (such as snapshots created prior to libvirt 0.9.5); since libvirt cannot prove that the current configuration matches what was in use at the time of the snapshot, supplying <i>--force</i> assures libvirt that the snapshot is compatible with the current configuration (and if it is not, the domain will likely fail to run). The other is the case of reverting from a running domain to an active state where a new hypervisor has to be created rather than reusing the existing hypervisor, because it implies drawbacks such as breaking any existing VNC or Spice connections; this condition happens with an active snapshot that uses a provably incompatible configuration, as well as with an inactive snapshot that is combined with the <i>--start</i> or <i>--pause</i> flag.</p>
-<dt><code>snapshot-delete</code> <i>domain</i> {<i>snapshot</i> | <i>--current</i>} [<i>--metadata</i>] [{<i>--children</i> | <i>--children-only</i>}]</dt>
-<dd> Delete the snapshot for the domain named <i>snapshot</i>, or the current snapshot with <i>--current</i>. If this snapshot has child snapshots, changes from this snapshot will be merged into the children. If <i>--children</i> is passed, then delete this snapshot and any children of this snapshot. If <i>--children-only</i> is passed, then delete any children of this snapshot, but leave this snapshot intact. These two flags are mutually exclusive. </dd>
-<p> If <i>--metadata</i> is specified, then only delete the snapshot metadata maintained by libvirt, while leaving the snapshot contents intact for access by external tools; otherwise deleting a snapshot also removes the data contents from that point in time.</dl>
-<h2>NWFILTER COMMANDS</h2>
-<p> The following commands manipulate network filters. Network filters allow filtering of the network traffic coming from and going to virtual machines. Individual network traffic filters are written in XML and may contain references to other network filters, describe traffic filtering rules, or contain both. Network filters are referenced by virtual machines from within their interface description. A network filter may be referenced by multiple virtual machines&#8217; interfaces.</p>
-<dl>
-<dt><code>nwfilter-define</code> <i>xmlfile</i></dt>
-<dd> Make a new network filter known to libvirt. If a network filter with the same name already exists, it will be replaced with the new XML. Any running virtual machine referencing this network filter will have its network traffic rules adapted. If for any reason the network traffic filtering rules cannot be instantiated by any of the running virtual machines, then the new XML will be rejected.</dd>
-<dt><code>nwfilter-undefine</code> <i>nwfilter-name</i></dt>
-<dd> Delete a network filter. The deletion will fail if any running virtual machine is currently using this network filter.</dd>
-<dt><code>nwfilter-list</code></dt>
-<dd> List all of the available network filters.</dd>
-<dt><code>nwfilter-dumpxml</code> <i>nwfilter-name</i></dt>
-<dd> Output the network filter XML.</dd>
-<dt><code>nwfilter-edit</code> <i>nwfilter-name</i></dt>
-<dd> Edit the XML of a network filter. </dd>
-<p> This is equivalent to: </p>
-<pre>
- virsh nwfilter-dumpxml myfilter &gt; myfilter.xml
- vi myfilter.xml (or make changes with your other text editor)
- virsh nwfilter-define myfilter.xml
+<p>Add a new IOThread to the domain using the specified <i>iothread_id</i>. If the <i>iothread_id</i> already exists, the command will fail. The <i>iothread_id</i> must be greater than zero.</p>
+<p>If <i>--live</i> is specified, affect a running guest. If the guest is not running an error is returned. If <i>--config</i> is specified, affect the next start of a persistent guest. If <i>--current</i> is specified, it is equivalent to either <i>--live</i> or <i>--config</i>, depending on the current state of the guest.</p> <h3>iothreaddel</h3>
+<p><b>Syntax:</b></p> 
+<pre>iothreaddel domain iothread_id [[--config] [--live] | [--current]]
 </pre>
-<p> except that it does some error checking. The new network filter may be rejected due to the same reason as mentioned in <i>nwfilter-define</i>. </p>
-<p> The editor used can be supplied by the <tt>$VISUAL</tt> or <tt>$EDITOR</tt> environment variables, and defaults to <tt>&quot;vi&quot;</tt>.</dl>
-<h2>HYPERVISOR-SPECIFIC COMMANDS</h2>
-<p> NOTE: Use of the following commands is <code>strongly</code> discouraged. They can cause libvirt to become confused and do the wrong thing on subsequent operations. Once you have used these commands, please do not report problems to the libvirt developers; the reports will be ignored. If you find that these commands are the only way to accomplish something, then it is better to request that the feature be added as a first-class citizen in the regular libvirt library.</p>
-<dl>
-<dt><code>qemu-attach</code> <i>pid</i></dt>
-<dd> Attach an externally launched QEMU process to the libvirt QEMU driver. The QEMU process must have been created with a monitor connection using the UNIX driver. Ideally the process will also have had the &#8216;-name&#8217; argument specified.</dd>
-<dl>
-<dd>
-<pre>
-     $ qemu-kvm -cdrom ~/demo.iso \
-         -monitor unix:/tmp/demo,server,nowait \
-         -name foo \
-         -uuid cece4f9f-dff0-575d-0e8e-01fe380f12ea  &amp;
-     $ QEMUPID=$!
-     $ virsh qemu-attach $QEMUPID
+<p>Delete an IOThread from the domain using the specified <i>iothread_id</i>. If an IOThread is currently assigned to a disk resource such as via the <b>attach-disk</b> command, then the attempt to remove the IOThread will fail. If the <i>iothread_id</i> does not exist an error will occur.</p>
+<p>If <i>--live</i> is specified, affect a running guest. If the guest is not running an error is returned. If <i>--config</i> is specified, affect the next start of a persistent guest. If <i>--current</i> is specified, it is equivalent to either <i>--live</i> or <i>--config</i>, depending on the current state of the guest.</p> <h3>iothreadinfo</h3>
+<p><b>Syntax:</b></p> 
+<pre>iothreadinfo domain [[--live] [--config] | [--current]]
 </pre>
-</dd></dl>
-<dl>
-<dd>
-<p> Not all functions of libvirt are expected to work reliably after attaching to an externally launched QEMU process. There may be issues with the guest ABI changing upon migration and device hotplug or hotunplug may not work. The attached environment should be considered primarily read-only.</dd></dl>
-<dt><code>qemu-monitor-command</code> <i>domain</i> { [<i>--hmp</i>] | [<i>--pretty</i>] } <i>command</i>&#8230;</dt>
-<dd> Send an arbitrary monitor command <i>command</i> to domain <i>domain</i> through the qemu monitor. The results of the command will be printed on stdout. If <i>--hmp</i> is passed, the command is considered to be a human monitor command and libvirt will automatically convert it into QMP if needed. In that case the result will also be converted back from QMP.  If <i>--pretty</i> is given, and the monitor uses QMP, then the output will be pretty-printed. If more than one argument is provided for <i>command</i>, they are concatenated with a space in between before passing the single command to the monitor.</dd>
-<dt><code>qemu-agent-command</code> <i>domain</i> [<i>--timeout</i> <i>seconds</i> | <i>--async</i> | <i>--block</i>] <i>command</i>&#8230;</dt>
-<dd> Send an arbitrary guest agent command <i>command</i> to domain <i>domain</i> through qemu agent. <i>--timeout</i>, <i>--async</i> and <i>--block</i> options are exclusive. <i>--timeout</i> requires timeout seconds <i>seconds</i> and it must be positive. When <i>--aysnc</i> is given, the command waits for timeout whether success or failed. And when <i>--block</i> is given, the command waits forever with blocking timeout.</dd>
-<dt><code>qemu-monitor-event</code> [<i>domain</i>] [<i>--event</i> <i>event-name</i>] [<i>--loop</i>] [<i>--timeout</i> <i>seconds</i>] [<i>--pretty</i>] [<i>--regex</i>] [<i>--no-case</i>] [<i>--timestamp</i>]</dt>
-<dd> Wait for arbitrary QEMU monitor events to occur, and print out the details of events as they happen. The events can optionally be filtered by <i>domain</i> or <i>event-name</i>. The &#8216;query-events&#8217; QMP command can be used via <i>qemu-monitor-command</i> to learn what events are supported. If <i>--regex</i> is used, <i>event-name</i> is a basic regular expression instead of a literal string. If <i>--no-case</i> is used, <i>event-name</i> will match case-insensitively. </dd>
-<p> By default, this command is one-shot, and returns success once an event occurs; you can send SIGINT (usually via <tt>&quot;Ctrl-C&quot;</tt>) to quit immediately. If <i>--timeout</i> is specified, the command gives up waiting for events after <i>seconds</i> have elapsed. With <i>--loop</i>, the command prints all events until a timeout or interrupt key. If <i>--pretty</i> is specified, any JSON event details are pretty-printed for better legibility. </p>
-<p> When <i>--timestamp</i> is used, a human-readable timestamp will be printed before the event, and the timing information provided by QEMU will be omitted.</p>
-<dt><code>lxc-enter-namespace</code> <i>domain</i> [<i>--noseclabel</i>] &#8212; /path/to/binary [arg1, [arg2, &#8230;]]</dt>
-<dd> Enter the namespace of <i>domain</i> and execute the command <tt>&quot;/path/to/binary&quot;</tt> passing the requested args. The binary path is relative to the container root filesystem, not the host root filesystem. The binary will inherit the environment variables / console visible to virsh. The command will be run with the same sVirt context and cgroups placement as processes within the container. This command only works when connected to the LXC hypervisor driver. This command succeeds only if <tt>&quot;/path/to/binary&quot;</tt> has 0 exit status. </dd>
-<p> By default the new process will run with the security label of the new parent container. Use the <i>--noseclabel</i> option to instead have the process keep the same security label as <tt>&quot;virsh&quot;</tt>.</dl>
-<h2>ENVIRONMENT</h2>
-<p> The following environment variables can be set to alter the behaviour of <tt>&quot;virsh&quot;</tt></p>
-<dl>
-<dt>VIRSH_DEBUG=&lt;0 to 4&gt;</dt>
-<dd> Turn on verbose debugging of virsh commands. Valid levels are</dd>
-<dl>
-<dl>
-<dt>&bull;</dt>
-<dd> VIRSH_DEBUG=0 </dd>
-<p> DEBUG &#8211; Messages at ALL levels get logged</p>
-<dt>&bull;</dt>
-<dd> VIRSH_DEBUG=1 </dd>
-<p> INFO &#8211; Logs messages at levels INFO, NOTICE, WARNING and ERROR</p>
-<dt>&bull;</dt>
-<dd> VIRSH_DEBUG=2 </dd>
-<p> NOTICE &#8211; Logs messages at levels NOTICE, WARNING and ERROR</p>
-<dt>&bull;</dt>
-<dd> VIRSH_DEBUG=3 </dd>
-<p> WARNING &#8211; Logs messages at levels WARNING and ERROR</p>
-<dt>&bull;</dt>
-<dd> VIRSH_DEBUG=4 </dd>
-<p> ERROR &#8211; Messages at only ERROR level gets logged.</dl>
-</dl>
-<dl>
-</dl>
-<dt>VIRSH_LOG_FILE=&quot;LOGFILE&quot;</dt>
-<dd> The file to log virsh debug messages.</dd>
-<dt>VIRSH_DEFAULT_CONNECT_URI</dt>
-<dd> The hypervisor to connect to by default. Set this to a URI, in the same format as accepted by the <code>connect</code> option. This environment variable is deprecated in favour of the global <code>LIBVIRT_DEFAULT_URI</code> variable which serves the same purpose.</dd>
-<dt>LIBVIRT_DEFAULT_URI</dt>
-<dd> The hypervisor to connect to by default. Set this to a URI, in the same format as accepted by the <code>connect</code> option. This overrides the default URI set in any client config file and prevents libvirt from probing for drivers.</dd>
-<dt>VISUAL</dt>
-<dd> The editor to use by the <code>edit</code> and related options.</dd>
-<dt>EDITOR</dt>
-<dd> The editor to use by the <code>edit</code> and related options, if <tt>&quot;VISUAL&quot;</tt> is not set.</dd>
-<dt>VIRSH_HISTSIZE</dt>
-<dd> The number of commands to remember in the command history. The default value is 500.</dd>
-<dt>LIBVIRT_DEBUG=LEVEL</dt>
-<dd> Turn on verbose debugging of all libvirt API calls. Valid levels are</dd>
-<dl>
-<dl>
-<dt>&bull;</dt>
-<dd> LIBVIRT_DEBUG=1 </dd>
-<p> Messages at level DEBUG or above</p>
-<dt>&bull;</dt>
-<dd> LIBVIRT_DEBUG=2 </dd>
-<p> Messages at level INFO or above</p>
-<dt>&bull;</dt>
-<dd> LIBVIRT_DEBUG=3 </dd>
-<p> Messages at level WARNING or above</p>
-<dt>&bull;</dt>
-<dd> LIBVIRT_DEBUG=4 </dd>
-<p> Messages at level ERROR</dl>
-</dl>
-<dl>
-<dd>
-<p> For further information about debugging options consult &lt;<a rel="nofollow" href="http://libvirt.org/logging.html">http://libvirt.org/logging.html</a>&gt;</dd></dl>
-</dl>
-<h2>BUGS</h2>
-<p> Report any bugs discovered to the libvirt community via the mailing list &lt;<a rel="nofollow" href="http://libvirt.org/contact.html">http://libvirt.org/contact.html</a>&gt; or bug tracker &lt;<a rel="nofollow" href="http://libvirt.org/bugs.html">http://libvirt.org/bugs.html</a>&gt;. Alternatively report bugs to your software distributor / vendor.</p>
-<h2>AUTHORS</h2>
-<pre>
-  Please refer to the AUTHORS file distributed with libvirt.
-  Based on the xm man page by:
-  Sean Dague &lt;sean at dague dot net&gt;
-  Daniel Stekloff &lt;dsteklof at us dot ibm dot com&gt;
+<p>Display basic domain IOThreads information including the IOThread ID and the CPU Affinity for each IOThread.</p>
+<p>If <i>--live</i> is specified, get the IOThreads data from the running guest. If the guest is not running, an error is returned. If <i>--config</i> is specified, get the IOThreads data from the next start of a persistent guest. If <i>--current</i> is specified or <i>--live</i> and <i>--config</i> are not specified, then get the IOThread data based on the current guest state, which can either be live or offline.</p> <h3>iothreadpin</h3>
+<p><b>Syntax:</b></p> 
+<pre>iothreadpin domain iothread cpulist [[--live] [--config] | [--current]]
 </pre>
-<h2>COPYRIGHT</h2>
-<p> Copyright (C) 2005, 2007-2015 Red Hat, Inc., and the authors listed in the libvirt AUTHORS file.</p>
-<h2>LICENSE</h2>
-<p> virsh is distributed under the terms of the GNU LGPL v2+. This is free software; see the source for copying conditions. There is NO warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE</p>
-<h2>SEE ALSO</h2>
-<p> <i><a href="/docs/linux/man/1-virt-install/">virt-install</a></i>(1), <i><a href="/docs/linux/man/1-virt-xml-validate/">virt-xml-validate</a></i>(1), <i><a href="/docs/linux/man/1-virt-top/">virt-top</a></i>(1), <i><a href="/docs/linux/man/1-virt-df/">virt-df</a></i>(1), &lt;<a rel="nofollow" href="http://www.libvirt.org/">http://www.libvirt.org/</a>&gt; </p>
+<p>Change the pinning of a domain IOThread to host physical CPUs. In order to retrieve a list of all IOThreads, use <b>iothreadinfo</b>. To pin an <i>iothread</i> specify the <i>cpulist</i> desired for the IOThread ID as listed in the <b>iothreadinfo</b> output.</p>
+<p><i>cpulist</i> is a list of physical CPU numbers. Its syntax is a comma separated list and a special markup using '-' and '^' (ex. '0-4', '0-3,^2') can also be allowed. The '-' denotes the range and the '^' denotes exclusive. If you want to reset iothreadpin setting, that is, to pin an <i>iothread</i> to all physical cpus, simply specify 'r' as a <i>cpulist</i>.</p>
+<p>If <i>--live</i> is specified, affect a running guest. If the guest is not running, an error is returned. If <i>--config</i> is specified, affect the next start of a persistent guest. If <i>--current</i> is specified, it is equivalent to either <i>--live</i> or <i>--config</i>, depending on the current state of the guest. Both <i>--live</i> and <i>--config</i> flags may be given if <i>cpulist</i> is present, but <i>--current</i> is exclusive. If no flag is specified, behavior is different depending on hypervisor.</p>
+<p><b>Note</b>: The expression is sequentially evaluated, so &quot;0-15,^8&quot; is identical to &quot;9-14,0-7,15&quot; but not identical to &quot;^8,0-15&quot;.</p> <h3>iothreadset</h3>
+<p><b>Syntax:</b></p> 
+<pre>iothreadset domain iothread_id [[--poll-max-ns ns] [--poll-grow factor]
+   [--poll-shrink divisor] [--thread-pool-min value]
+   [--thread-pool-max value]]
+   [[--config] [--live] | [--current]]
+</pre>
+<p>Modifies an existing iothread of the domain using the specified <i>iothread_id</i>. The <i>--poll-max-ns</i> provides the maximum polling interval to be allowed for an IOThread in ns. If a 0 (zero) is provided, then polling for the IOThread is disabled. The <i>--poll-grow</i> is the factor by which the current polling time will be adjusted in order to reach the maximum polling time. If a 0 (zero) is provided, then the default factor will be used. The <i>--poll-shrink</i> is the quotient by which the current polling time will be reduced in order to get below the maximum polling interval. If a 0 (zero) is provided, then the default quotient will be used. The polling values are purely dynamic for a running guest. Saving, destroying, stopping, etc. the guest will result in the polling values returning to hypervisor defaults at the next start, restore, etc.</p>
+<p>The <i>--thread-pool-min</i> and <i>--thread-pool-max</i> options then set lower and upper bound, respectively of number of threads in worker pool of given iothread. For changes to an inactive configuration -1 can be specified to remove corresponding boundary from the domain configuration. For changes to a running guest it's recommended to set the upper boundary first (<i>--thread-pool-max</i>) and only after that set the lower boundary (<i>--thread-pool-min</i>). It is allowed for the lower boundary to be the same as the upper boundary, however it's not allowed for the upper boundary to be value of zero.</p>
+<p>If <i>--live</i> is specified, affect a running guest. If the guest is not running an error is returned. If <i>--current</i> is specified or <i>--live</i> is not specified, then handle as if <i>--live</i> was specified. (Where &quot;current&quot; here means whatever the present guest state is: live or offline.)</p> <h3>managedsave</h3>
+<p><b>Syntax:</b></p> 
+<pre>managedsave domain [--bypass-cache] [{--running | --paused}] [--verbose]
+</pre>
+<p>Save and destroy (stop) a running domain, so it can be restarted from the same state at a later time. When the virsh <b>start</b> command is next run for the domain, it will automatically be started from this saved state. If <i>--bypass-cache</i> is specified, the save will avoid the file system cache, although this may slow down the operation.</p>
+<p>The progress may be monitored using <b>domjobinfo</b> virsh command and canceled with <b>domjobabort</b> command (sent by another virsh instance). Another option is to send SIGINT (usually with <b>Ctrl-C</b>) to the virsh process running <b>managedsave</b> command. <i>--verbose</i> displays the progress of save.</p>
+<p>Normally, starting a managed save will decide between running or paused based on the state the domain was in when the save was done; passing either the <i>--running</i> or <i>--paused</i> flag will allow overriding which state the <b>start</b> should use.</p>
+<p>The <b>dominfo</b> command can be used to query whether a domain currently has any managed save image.</p> <h3>managedsave-define</h3>
+<p><b>Syntax:</b></p> 
+<pre>managedsave-define domain xml [{--running | --paused}]
+</pre>
+<p>Update the domain XML that will be used when <i>domain</i> is later started. The <i>xml</i> argument must be a file name containing the alternative XML, with changes only in the host-specific portions of the domain XML. For example, it can be used to change disk file paths.</p>
+<p>The managed save image records whether the domain should be started to a running or paused state. Normally, this command does not alter the recorded state; passing either the <i>--running</i> or <i>--paused</i> flag will allow overriding which state the <b>start</b> should use.</p> <h3>managedsave-dumpxml</h3>
+<p><b>Syntax:</b></p> 
+<pre>managedsave-dumpxml [--security-info] [--xpath EXPRESSION] [--wrap] domain
+</pre>
+<p>Extract the domain XML that was in effect at the time the saved state file <i>file</i> was created with the <b>managedsave</b> command. Using <i>--security-info</i> will also include security sensitive information.</p>
+<p>If the <b>--xpath</b> argument provides an XPath expression, it will be evaluated against the output XML and only those matching nodes will be printed. The default behaviour is to print each matching node as a standalone document, however, for ease of additional processing, the <b>--wrap</b> argument will cause the matching node to be wrapped in a common root node.</p> <h3>managedsave-edit</h3>
+<p><b>Syntax:</b></p> 
+<pre>managedsave-edit domain [{--running | --paused}]
+</pre>
+<p>Edit the XML configuration associated with a saved state file of a <i>domain</i> was created by the <b>managedsave</b> command.</p>
+<p>The managed save image records whether the domain should be started to a running or paused state. Normally, this command does not alter the recorded state; passing either the <i>--running</i> or <i>--paused</i> flag will allow overriding which state the <b>restore</b> should use.</p>
+<p>This is equivalent to:</p> 
+<pre>virsh managedsave-dumpxml domain-name &gt; state-file.xml
+vi state-file.xml (or make changes with your other text editor)
+virsh managedsave-define domain-name state-file-xml
+</pre>
+<p>except that it does some error checking.</p>
+<p>The editor used can be supplied by the <b>$VISUAL</b> or <b>$EDITOR</b> environment variables, and defaults to <b>vi</b>.</p> <h3>managedsave-remove</h3>
+<p><b>Syntax:</b></p> 
+<pre>managedsave-remove domain
+</pre>
+<p>Remove the <b>managedsave</b> state file for a domain, if it exists. This ensures the domain will do a full boot the next time it is started.</p> <h3>maxvcpus</h3>
+<p><b>Syntax:</b></p> 
+<pre>maxvcpus [type]
+</pre>
+<p>Provide the maximum number of virtual CPUs supported for a guest VM on this connection. If provided, the <i>type</i> parameter must be a valid type attribute for the &lt;domain&gt; element of XML.</p> <h3>memtune</h3>
+<p><b>Syntax:</b></p> 
+<pre>memtune domain [--hard-limit size] [--soft-limit size] [--swap-hard-limit size]
+   [--min-guarantee size] [[--config] [--live] | [--current]]
+</pre>
+<p>Allows you to display or set the domain memory parameters. Without flags, the current settings are displayed; with a flag, the appropriate limit is adjusted if supported by the hypervisor. LXC and QEMU/KVM support <i>--hard-limit</i>, <i>--soft-limit</i>, and <i>--swap-hard-limit</i>. <i>--min-guarantee</i> is supported only by ESX hypervisor. Each of these limits are scaled integers (see <b>NOTES</b> above), with a default of kibibytes (blocks of 1024 bytes) if no suffix is present. Libvirt rounds up to the nearest kibibyte. Some hypervisors require a larger granularity than KiB, and requests that are not an even multiple will be rounded up. For example, vSphere/ESX rounds the parameter up to mebibytes (1024 kibibytes).</p>
+<p>If <i>--live</i> is specified, affect a running guest. If <i>--config</i> is specified, affect the next start of a persistent guest. If <i>--current</i> is specified, it is equivalent to either <i>--live</i> or <i>--config</i>, depending on the current state of the guest. Both <i>--live</i> and <i>--config</i> flags may be given, but <i>--current</i> is exclusive. If no flag is specified, behavior is different depending on hypervisor.</p>
+<p>For QEMU/KVM, the parameters are applied to the QEMU process as a whole. Thus, when counting them, one needs to add up guest RAM, guest video RAM, and some memory overhead of QEMU itself. The last piece is hard to determine so one needs guess and try.</p>
+<p>For LXC, the displayed hard_limit value is the current memory setting from the XML or the results from a <b>virsh setmem</b> command.</p> <ul> <li><i>--hard-limit</i> <p>The maximum memory the guest can use.</p> </li> <li><i>--soft-limit</i> <p>The memory limit to enforce during memory contention.</p> </li> <li><i>--swap-hard-limit</i> <p>The maximum memory plus swap the guest can use. This has to be more than hard-limit value provided.</p> </li> <li><i>--min-guarantee</i> <p>The guaranteed minimum memory allocation for the guest.</p> </li>
+</ul><p>Specifying -1 as a value for these limits is interpreted as unlimited.</p> <h3>metadata</h3>
+<p><b>Syntax:</b></p> 
+<pre>metadata domain [[--live] [--config] | [--current]]
+   [--edit] [uri] [key] [set] [--remove]
+</pre>
+<p>Show or modify custom XML metadata of a domain. The metadata is a user defined XML that allows storing arbitrary XML data in the domain definition. Multiple separate custom metadata pieces can be stored in the domain XML. The pieces are identified by a private XML namespace provided via the <i>uri</i> argument. (See also <b>desc</b> that works with textual metadata of a domain.)</p>
+<p>Flags <i>--live</i> or <i>--config</i> select whether this command works on live or persistent definitions of the domain. If both <i>--live</i> and <i>--config</i> are specified, the <i>--config</i> option takes precedence on getting the current description and both live configuration and config are updated while setting the description. <i>--current</i> is exclusive and implied if none of these was specified.</p>
+<p>Flag <i>--remove</i> specifies that the metadata element specified by the <i>uri</i> argument should be removed rather than updated.</p>
+<p>Flag <i>--edit</i> specifies that an editor with the metadata identified by the <i>uri</i> argument should be opened and the contents saved back afterwards. Otherwise the new contents can be provided via the <i>set</i> argument.</p>
+<p>When setting metadata via <i>--edit</i> or <i>set</i> the <i>key</i> argument must be specified and is used to prefix the custom elements to bind them to the private namespace.</p>
+<p>If neither of <i>--edit</i> and <i>set</i> are specified the XML metadata corresponding to the <i>uri</i> namespace is displayed instead of being modified.</p> <h3>migrate</h3>
+<p><b>Syntax:</b></p> 
+<pre>migrate [--live] [--offline] [--direct] [--p2p [--tunnelled]]
+   [--persistent] [--undefinesource] [--suspend] [--copy-storage-all]
+   [--copy-storage-inc] [--change-protection] [--unsafe] [--verbose]
+   [--rdma-pin-all] [--abort-on-error] [--postcopy]
+   [--postcopy-after-precopy] [--postcopy-resume] [--zerocopy]
+   domain desturi [migrateuri] [graphicsuri] [listen-address] [dname]
+   [--timeout seconds [--timeout-suspend | --timeout-postcopy]]
+   [--xml file]
+   [--migrate-disks disk-list] [--migrate-disks-detect-zeroes disk-list]
+   [--migrate-disks-target-zero disk-list]
+   [--disks-port port]
+   [--compressed] [--comp-methods method-list]
+   [--comp-mt-level] [--comp-mt-threads] [--comp-mt-dthreads]
+   [--comp-xbzrle-cache] [--comp-zlib-level] [--comp-zstd-level]
+   [--auto-converge] [auto-converge-initial]
+   [auto-converge-increment] [--persistent-xml file] [--tls]
+   [--postcopy-bandwidth bandwidth]
+   [--parallel [--parallel-connections connections]]
+   [--bandwidth bandwidth] [--tls-destination hostname]
+   [--disks-uri URI] [--copy-storage-synchronous-writes]
+   [--available-switchover-bandwidth bandwidth]
+</pre>
+<p>Migrate domain to another host. Add <i>--live</i> for live migration; &lt;--p2p&gt; for peer-2-peer migration; <i>--direct</i> for direct migration; or <i>--tunnelled</i> for tunnelled migration. <i>--offline</i> migrates domain definition without starting the domain on destination and without stopping it on source host. Offline migration may be used with inactive domains and it must be used with <i>--persistent</i> option.</p>
+<p><i>--persistent</i> leaves the domain persistent on destination host (See below for quirks when used together with <i>--xml</i>), <i>--undefinesource</i> undefines the domain on the source host, and <i>--suspend</i> leaves the domain paused on the destination host.</p>
+<p><i>--copy-storage-all</i> indicates migration with non-shared storage with full disk copy, <i>--copy-storage-inc</i> indicates migration with non-shared storage with incremental copy (same base image shared between source and destination). In both cases the disk images have to exist on destination host, the <i>--copy-storage-...</i> options only tell libvirt to transfer data from the images on source host to the images found at the same place on the destination host. By default only non-shared non-readonly images are transferred. Use <i>--migrate-disks</i> to explicitly specify a list of disk targets to transfer via the comma separated <b>disk-list</b> argument. The <i>--migrate-disks-detect-zeroes</i> option which takes a comma separated list of disk target names enables zeroed block detection for the listed migrated disks. These blocks are not transferred or allocated (requires that 'discard' option on given disk is set to 'unmap') on destination, effectively sparsifying the disk at the cost of CPU overhead. The <i>--migrate-disks-target-zero</i> option which takes a comma separated list of disk target names specifies disk images where the target was zeroed out prior to the migration and thus hypervisor will not attempt to zero them. With <i>--copy-storage-synchronous-writes</i> flag used the disk data migration will synchronously handle guest disk writes to both the original source and the destination to ensure that the disk migration converges at the price of possibly decreased burst performance.</p>
+<p><i>--change-protection</i> enforces that no incompatible configuration changes will be made to the domain while the migration is underway; this flag is implicitly enabled when supported by the hypervisor, but can be explicitly used to reject the migration if the hypervisor lacks change protection support.</p>
+<p><i>--verbose</i> displays the progress of migration.</p>
+<p><i>--abort-on-error</i> cancels the migration if a soft error (for example I/O error) happens during the migration.</p>
+<p><i>--postcopy</i> enables post-copy logic in migration, but does not actually start post-copy, i.e., migration is started in pre-copy mode. Once migration is running, the user may switch to post-copy using the <b>migrate-postcopy</b> command sent from another virsh instance or use <i>--postcopy-after-precopy</i> along with <i>--postcopy</i> to let libvirt automatically switch to post-copy after the first pass of pre-copy is finished. The maximum bandwidth consumed during the post-copy phase may be limited using <i>--postcopy-bandwidth</i>. The maximum bandwidth consumed during the pre-copy phase may be limited using <i>--bandwidth</i>. In case connection between the hosts breaks while migration is in post-copy mode, the domain cannot be resumed on either source or destination host and the <b>migrate</b> command will report an error leaving the domain active on both hosts. To recover from such situation repeat the original <b>migrate</b> command with an additional <i>--postcopy-resume</i> flag.</p>
+<p><i>--auto-converge</i> forces convergence during live migration. The initial guest CPU throttling rate can be set with <i>auto-converge-initial</i>. If the initial throttling rate is not enough to ensure convergence, the rate is periodically increased by <i>auto-converge-increment</i>.</p>
+<p><i>--rdma-pin-all</i> can be used with RDMA migration (i.e., when <i>migrateuri</i> starts with rdma://) to tell the hypervisor to pin all domain's memory at once before migration starts rather than letting it pin memory pages as needed. For QEMU/KVM this requires hard_limit memory tuning element (in the domain XML) to be used and set to the maximum memory configured for the domain plus any memory consumed by the QEMU process itself. Beware of setting the memory limit too high (and thus allowing the domain to lock most of the host's memory). Doing so may be dangerous to both the domain and the host itself since the host's kernel may run out of memory.</p>
+<p><i>--zerocopy</i> requests zero-copy mechanism to be used for migrating memory pages. For QEMU/KVM this means QEMU will be temporarily allowed to lock all guest pages in host's memory, although only those that are queued for transfer will be locked at the same time.</p>
+<p><b>Note</b>: Individual hypervisors usually do not support all possible types of migration. For example, QEMU does not support direct migration.</p>
+<p>In some cases libvirt may refuse to migrate the domain because doing so may lead to potential problems such as data corruption, and thus the migration is considered unsafe. For QEMU domain, this may happen if the domain uses disks without explicitly setting cache mode to &quot;none&quot;. Migrating such domains is unsafe unless the disk images are stored on coherent clustered filesystem, such as GFS2 or GPFS. If you are sure the migration is safe or you just do not care, use <i>--unsafe</i> to force the migration.</p>
+<p><i>dname</i> is used for renaming the domain to new name during migration, which also usually can be omitted.</p>
+<p><i>--xml</i> <b>file</b>, while usually not required, can be used to supply an alternative XML file for use on the destination to supply a larger set of changes to any host-specific portions of the domain XML, such as accounting for naming differences between source and destination in accessing underlying storage. If <i>--xml</i> is used together with <i>--persistent</i> it's usually required to provide a persistent XML definition via <i>--persistent-xml</i> (see below) which is fixed the same way as the XML passed to <i>--file</i> was.</p>
+<p>If <i>--persistent</i> is enabled, <i>--persistent-xml</i> <b>file</b> can be used to supply an alternative XML file which will be used as the persistent guest definition on the destination host.</p>
+<p><i>--timeout</i> <b>seconds</b> tells virsh to run a specified action when live migration exceeds that many seconds. It can only be used with <i>--live</i>. If <i>--timeout-suspend</i> is specified, the domain will be suspended after the timeout and the migration will complete offline; this is the default if no <i>--timeout-\`` option is specified on the command line. When</i> <i>*--timeout-postcopy</i> is used, virsh will switch migration from pre-copy to post-copy upon timeout; migration has to be started with <i>--postcopy</i> option for this to work.</p>
+<p><i>--compressed</i> activates compression, the compression method is chosen with <i>--comp-methods</i>. Supported methods are &quot;mt&quot;, &quot;xbzrle&quot;, &quot;zlib&quot;, and &quot;zstd&quot;. The supported set of methods and their combinations depend on a hypervisor and migration options. QEMU only supports &quot;zlib&quot; and &quot;zstd&quot; methods when <i>--parallel</i> is used and they cannot be used at once. When no methods are specified, a hypervisor default methods will be used. QEMU defaults to &quot;xbzrle&quot; as long as <i>--parallel</i> is not used. For <i>--parallel</i> migrations QEMU does not provide any default compression method and thus it has to be specified explicitly using <i>--comp-method</i>. Compression methods can be tuned further. <i>--comp-mt-level</i> sets compression level for &quot;mt&quot; method. Values are in range from 0 to 9, where 1 is maximum speed and 9 is maximum compression. <i>--comp-mt-threads</i> and <i>--comp-mt-dthreads</i> set the number of compress threads on source and the number of decompress threads on target respectively. <i>--comp-xbzrle-cache</i> sets size of page cache in bytes. <i>--comp-zlib-level</i> sets the compression level when using &quot;zlib&quot; method. Values are in range from 0 to 9 and defaults to 1, where 0 is no compression, 1 is maximum speed and 9 is maximum compression. <i>--comp-zstd-level</i> sets the compression level when using &quot;zstd&quot; method. Values are in range from 0 to 20 and defaults to 1, where 0 is no compression, 1 is maximum speed and 20 is maximum compression.</p>
+<p>Providing <i>--tls</i> causes the migration to use the host configured TLS setup (see migrate_tls_x509_cert_dir in /etc/libvirt/qemu.conf) in order to perform the migration of the domain. Usage requires proper TLS setup for both source and target. Normally the TLS certificate from the destination host must match the host's name for TLS verification to succeed. When the certificate does not match the destination hostname and the expected certificate's hostname is known, <i>--tls-destination</i> can be used to pass the expected <i>hostname</i> when starting the migration.</p>
+<p><i>--parallel</i> option will cause migration data to be sent over multiple parallel connections. The number of such connections can be set using <i>--parallel-connections</i>. Parallel connections may help with saturating the network link between the source and the target and thus speeding up the migration.</p>
+<p>Running migration can be canceled by interrupting virsh (usually using <b>Ctrl-C</b>) or by <b>domjobabort</b> command sent from another virsh instance.</p>
+<p>The <i>desturi</i> and <i>migrateuri</i> parameters can be used to control which destination the migration uses. <i>desturi</i> is important for managed migration, but unused for direct migration; <i>migrateuri</i> is required for direct migration, but can usually be automatically determined for managed migration.</p>
+<p><b>Note</b>: The <i>desturi</i> parameter for normal migration and peer2peer migration has different semantics:</p> <ul> <li>normal migration: the <i>desturi</i> is an address of the target host as seen from the client machine.</li> <li>peer2peer migration: the <i>desturi</i> is an address of the target host as seen from the source machine.</li>
+</ul><p>In a special circumstance where you require a complete control of the connection and/or libvirt does not have network access to the remote side you can use a UNIX transport in the URI and specify a socket path in the query, for example with the qemu driver you could use this:</p> 
+<pre>qemu+unix:///system?socket=/path/to/socket
+</pre>
+<p>When <i>migrateuri</i> is not specified, libvirt will automatically determine the hypervisor specific URI. Some hypervisors, including QEMU, have an optional &quot;migration_host&quot; configuration parameter (useful when the host has multiple network interfaces). If this is unspecified, libvirt determines a name by looking up the target host's configured hostname.</p>
+<p>There are a few scenarios where specifying <i>migrateuri</i> may help:</p> <ul> <li>The configured hostname is incorrect, or DNS is broken. If a host has a hostname which will not resolve to match one of its public IP addresses, then libvirt will generate an incorrect URI. In this case <i>migrateuri</i> should be explicitly specified, using an IP address, or a correct hostname.</li> <li>The host has multiple network interfaces. If a host has multiple network interfaces, it might be desirable for the migration data stream to be sent over a specific interface for either security or performance reasons. In this case <i>migrateuri</i> should be explicitly specified, using an IP address associated with the network to be used.</li> <li>The firewall restricts what ports are available. When libvirt generates a migration URI, it will pick a port number using hypervisor specific rules. Some hypervisors only require a single port to be open in the firewalls, while others require a whole range of port numbers. In the latter case <i>migrateuri</i> might be specified to choose a specific port number outside the default range in order to comply with local firewall policies.</li> <li>The <i>desturi</i> uses UNIX transport method. In this advanced case libvirt should not guess a <i>migrateuri</i> and it should be specified using UNIX socket path URI:</li>
+</ul>
+<pre>unix:///path/to/socket
+</pre>
+<p>See &lt;https://libvirt.org/migration.html#uris&gt; for more details on migration URIs.</p>
+<p>Optional <i>graphicsuri</i> overrides connection parameters used for automatically reconnecting a graphical clients at the end of migration. If omitted, libvirt will compute the parameters based on target host IP address. In case the client does not have a direct access to the network virtualization hosts are connected to and needs to connect through a proxy, <i>graphicsuri</i> may be used to specify the address the client should connect to. The URI is formed as follows:</p> 
+<pre>protocol://hostname[:port]/[?parameters]
+</pre>
+<p>where protocol is either &quot;spice&quot; or &quot;vnc&quot; and parameters is a list of protocol specific parameters separated by '&amp;'. Currently recognized parameters are &quot;tlsPort&quot; and &quot;tlsSubject&quot;. For example,</p> 
+<pre>spice://target.host.com:1234/?tlsPort=4567
+</pre>
+<p>Optional <i>listen-address</i> sets the listen address that hypervisor on the destination side should bind to for incoming migration. Both IPv4 and IPv6 addresses are accepted as well as hostnames (the resolving is done on destination). Some hypervisors do not support specifying the listen address and will return an error if this parameter is used. This parameter cannot be used if <i>desturi</i> uses UNIX transport method.</p>
+<p>Optional <i>disks-port</i> sets the port that hypervisor on destination side should bind to for incoming disks traffic. Currently it is supported only by QEMU.</p>
+<p>Optional <i>disks-uri</i> can also be specified (mutually exclusive with <i>disks-port</i>) to specify what the remote hypervisor should bind/connect to when migrating disks. This can be <i>tcp://address:port</i> to specify a listen address (which overrides <i>--migrate-uri</i> and <i>--listen-address</i> for the disk migration) and a port or <i>unix:///path/to/socket</i> in case you need the disk migration to happen over a UNIX socket with that specified path. In this case you need to make sure the same socket path is accessible to both source and destination hypervisors and connecting to the socket on the source (after hypervisor creates it on the destination) will actually connect to the destination. If you are using SELinux (at least on the source host) you need to make sure the socket on the source is accessible to libvirtd/QEMU for connection. Libvirt cannot change the context of the existing socket because it is different from the file representation of the socket and the context is chosen by its creator (usually by using <i>setsockcreatecon{,_raw}()</i> functions).</p>
+<p>Optional <i>--available-switchover-bandwidth</i> overrides the automatically computed bandwidth (in MiB/s) available for the final phase of (pre-copy) migration during which CPUs are stopped and all the remaining memory and device state is transferred. Knowing this bandwidth is important for accurate estimation of the domain downtime and deciding the right moment for switching over. Normally this would be estimated based on the bandwidth used by migration, but this could be lower than the actual available bandwidth. Using this option may help with migration convergence when the migration would keep iterating over and over thinking there's not enough bandwidth to comply with the configured maximum downtime.</p> <h3>migrate-compcache</h3>
+<p><b>Syntax:</b></p> 
+<pre>migrate-compcache domain [--size bytes]
+</pre>
+<p>Sets and/or gets size of the cache (in bytes) used for compressing repeatedly transferred memory pages during live migration. When called without <i>size</i>, the command just prints current size of the compression cache. When <i>size</i> is specified, the hypervisor is asked to change compression cache to <i>size</i> bytes and then the current size is printed (the result may differ from the requested size due to rounding done by the hypervisor). The <i>size</i> option is supposed to be used while the domain is being live-migrated as a reaction to migration progress and increasing number of compression cache misses obtained from domjobinfo.</p> <h3>migrate-getmaxdowntime</h3>
+<p><b>Syntax:</b></p> 
+<pre>migrate-getmaxdowntime domain
+</pre>
+<p>Get the maximum tolerable downtime for a domain which is being live-migrated to another host. This is the number of milliseconds the guest is allowed to be down at the end of live migration.</p> <h3>migrate-getspeed</h3>
+<p><b>Syntax:</b></p> 
+<pre>migrate-getspeed domain [--postcopy]
+</pre>
+<p>Get the maximum migration bandwidth (in MiB/s) for a domain. If the <i>--postcopy</i> option is specified, the command will get the maximum bandwidth allowed during a post-copy migration phase.</p> <h3>migrate-postcopy</h3>
+<p><b>Syntax:</b></p> 
+<pre>migrate-postcopy domain
+</pre>
+<p>Switch the current migration from pre-copy to post-copy. This is only supported for a migration started with <i>--postcopy</i> option.</p> <h3>migrate-setmaxdowntime</h3>
+<p><b>Syntax:</b></p> 
+<pre>migrate-setmaxdowntime domain downtime
+</pre>
+<p>Set maximum tolerable downtime for a domain which is being live-migrated to another host. The <i>downtime</i> is a number of milliseconds the guest is allowed to be down at the end of live migration.</p> <h3>migrate-setspeed</h3>
+<p><b>Syntax:</b></p> 
+<pre>migrate-setspeed domain bandwidth [--postcopy]
+</pre>
+<p>Set the maximum migration bandwidth (in MiB/s) for a domain which is being migrated to another host. <i>bandwidth</i> is interpreted as an unsigned long long value. Specifying a negative value results in an essentially unlimited value being provided to the hypervisor. The hypervisor can choose whether to reject the value or convert it to the maximum value allowed. If the <i>--postcopy</i> option is specified, the command will set the maximum bandwidth allowed during a post-copy migration phase.</p> <h3>numatune</h3>
+<p><b>Syntax:</b></p> 
+<pre>numatune domain [--mode mode] [--nodeset nodeset]
+   [[--config] [--live] | [--current]]
+</pre>
+<p>Set or get a domain's numa parameters, corresponding to the &lt;numatune&gt; element of domain XML. Without flags, the current settings are displayed.</p>
+<p><i>mode</i> can be one of `strict', `interleave', `preferred' and 'restrictive' or any valid number from the virDomainNumatuneMemMode enum in case the daemon supports it. For a running domain, the mode can't be changed, and the nodeset can be changed only if the domain was started with `restrictive' mode.</p>
+<p><i>nodeset</i> is a list of numa nodes used by the host for running the domain. Its syntax is a comma separated list, with '-' for ranges and '^' for excluding a node.</p>
+<p>If <i>--live</i> is specified, set scheduler information of a running guest. If <i>--config</i> is specified, affect the next start of a persistent guest. If <i>--current</i> is specified, it is equivalent to either <i>--live</i> or <i>--config</i>, depending on the current state of the guest.</p>
+<p>For running guests in Linux hosts, the changes made in the domain's numa parameters does not imply that the guest memory will be moved to a different nodeset immediately. The memory migration depends on the guest activity, and the memory of an idle guest will remain in its previous nodeset for longer. The presence of VFIO devices will also lock parts of the guest memory in the same nodeset used to start the guest, regardless of nodeset changes.</p> <h3>perf</h3>
+<p><b>Syntax:</b></p> 
+<pre>perf domain [--enable eventSpec] [--disable eventSpec]
+   [[--config] [--live] | [--current]]
+</pre>
+<p>Get the current perf events setting or enable/disable specific perf events for a guest domain.</p>
+<p>Perf is a performance analyzing tool in Linux, and it can instrument CPU performance counters, tracepoints, kprobes, and uprobes (dynamic tracing). Perf supports a list of measurable events, and can measure events coming from different sources. For instance, some event are pure kernel counters, in this case they are called software events, including context-switches, minor-faults, etc.. Now dozens of events from different sources can be supported by perf.</p>
+<p>Currently only QEMU/KVM supports this command. The <i>--enable</i> and <i>--disable</i> option combined with <b>eventSpec</b> can be used to enable or disable specific performance event. <b>eventSpec</b> is a string list of one or more events separated by commas. Valid event names are as follows:</p>
+<p><b>Valid perf event names</b></p> <ul> <li><b>cmt</b> - A PQos (Platform Qos) feature to monitor the usage of cache by applications running on the platform.</li> <li><b>mbmt</b> - Provides a way to monitor the total system memory bandwidth between one level of cache and another.</li> <li><b>mbml</b> - Provides a way to limit the amount of data (bytes/s) send through the memory controller on the socket.</li> <li><b>cache_misses</b> - Provides the count of cache misses by applications running on the platform.</li> <li><b>cache_references</b> - Provides the count of cache hits by applications running on th e platform.</li> <li><b>instructions</b> - Provides the count of instructions executed by applications running on the platform.</li> <li><b>cpu_cycles</b> - Provides the count of cpu cycles (total/elapsed). May be used with instructions in order to get a cycles per instruction.</li> <li><b>branch_instructions</b> - Provides the count of branch instructions executed by applications running on the platform.</li> <li><b>branch_misses</b> - Provides the count of branch misses executed by applications running on the platform.</li> <li><b>bus_cycles</b> - Provides the count of bus cycles executed by applications running on the platform.</li> <li><b>stalled_cycles_frontend</b> - Provides the count of stalled cpu cycles in the frontend of the instruction processor pipeline by applications running on the platform.</li> <li><b>stalled_cycles_backend</b> - Provides the count of stalled cpu cycles in the backend of the instruction processor pipeline by applications running on the platform.</li> <li><b>ref_cpu_cycles</b> - Provides the count of total cpu cycles not affected by CPU frequency scaling by applications running on the platform.</li> <li><b>cpu_clock</b> - Provides the cpu clock time consumed by applications running on the platform.</li> <li><b>task_clock</b> - Provides the task clock time consumed by applications running on the platform.</li> <li><b>page_faults</b> - Provides the count of page faults by applications running on the platform.</li> <li><b>context_switches</b> - Provides the count of context switches by applications running on the platform.</li> <li><b>cpu_migrations</b> - Provides the count cpu migrations by applications running on the platform.</li> <li><b>page_faults_min</b> - Provides the count minor page faults by applications running on the platform.</li> <li><b>page_faults_maj</b> - Provides the count major page faults by applications running on the platform.</li> <li><b>alignment_faults</b> - Provides the count alignment faults by applications running on the platform.</li> <li><b>emulation_faults</b> - Provides the count emulation faults by applications running on the platform.</li>
+</ul><p><b>Note</b>: The statistics can be retrieved using the <b>domstats</b> command using the <i>--perf</i> flag.</p>
+<p>If <i>--live</i> is specified, affect a running guest. If <i>--config</i> is specified, affect the next start of a persistent guest. If <i>--current</i> is specified, it is equivalent to either <i>--live</i> or <i>--config</i>, depending on the current state of the guest. Both <i>--live</i> and <i>--config</i> flags may be given, but <i>--current</i> is exclusive. If no flag is specified, behavior is different depending on hypervisor.</p> <h3>reboot</h3>
+<p><b>Syntax:</b></p> 
+<pre>reboot domain [--mode MODE-LIST]
+</pre>
+<p>Reboot a domain. This acts just as if the domain had the <b>reboot</b> command run from the console. The command returns as soon as it has executed the reboot action, which may be significantly before the domain actually reboots.</p>
+<p>The exact behavior of a domain when it reboots is set by the <i>on_reboot</i> parameter in the domain's XML definition.</p>
+<p>By default the hypervisor will try to pick a suitable shutdown method. To specify an alternative method, the <i>--mode</i> parameter can specify a comma separated list which includes <b>acpi</b>, <b>agent</b>, <b>initctl</b>, <b>signal</b> and <b>paravirt</b>. The order in which drivers will try each mode is undefined, and not related to the order specified to virsh. For strict control over ordering, use a single mode at a time and repeat the command.</p> <h3>reset</h3>
+<p><b>Syntax:</b></p> 
+<pre>reset domain
+</pre>
+<p>Reset a domain immediately without any guest shutdown. <b>reset</b> emulates the power reset button on a machine, where all guest hardware sees the RST line set and reinitializes internal state.</p>
+<p><b>Note</b>: Reset without any guest OS shutdown risks data loss.</p> <h3>restore</h3>
+<p><b>Syntax:</b></p> 
+<pre>restore state-file [--bypass-cache] [--xml file]
+   [{--running | --paused}] [--reset-nvram] [--parallel-channels]
+</pre>
+<p>Restores a domain from a <b>virsh save</b> state file. See <i>save</i> for more info.</p>
+<p>If <i>--bypass-cache</i> is specified, the restore will avoid the file system cache. Depending on the specific scenario this may slow down or speed up the operation.</p>
+<p><i>--xml</i> <b>file</b> is usually omitted, but can be used to supply an alternative XML file for use on the restored guest with changes only in the host-specific portions of the domain XML. For example, it can be used to account for file naming differences in underlying storage due to disk snapshots taken after the guest was saved.</p>
+<p>Normally, restoring a saved image will use the state recorded in the save image to decide between running or paused; passing either the <i>--running</i> or <i>--paused</i> flag will allow overriding which state the domain should be started in.</p>
+<p>If <i>--reset-nvram</i> is specified, any existing NVRAM/varstore file will be deleted and re-initialized from its pristine template.</p>
+<p><i>--parallel-channels</i> option can specify number of parallel IO channels to be used when loading memory from file. Parallel save may significantly reduce the time required to save large memory domains.</p>
+<p><b>Note</b>: To avoid corrupting file system contents within the domain, you should not reuse the saved state file for a second <b>restore</b> unless you have also reverted all storage volumes back to the same contents as when the state file was created.</p> <h3>resume</h3>
+<p><b>Syntax:</b></p> 
+<pre>resume domain
+</pre>
+<p>Moves a domain out of the suspended state. This will allow a previously suspended domain to now be eligible for scheduling by the underlying hypervisor.</p> <h3>save</h3>
+<p><b>Syntax:</b></p> 
+<pre>save domain state-file [--bypass-cache] [--xml file]
+   [--image-format format]
+   [--parallel-channels channels]
+   [{--running | --paused}] [--verbose]
+</pre>
+<p>Saves a running domain (RAM, but not disk state) to a state file so that it can be restored later. Once saved, the domain will no longer be running on the system, thus the memory allocated for the domain will be free for other domains to use. <b>virsh restore</b> restores from this state file.</p>
+<p>If <i>--bypass-cache</i> is specified, the save will avoid the file system cache. Depending on the specific scenario this may slow down or speed up the operation.</p>
+<p>The progress may be monitored using <b>domjobinfo</b> virsh command and canceled with <b>domjobabort</b> command (sent by another virsh instance). Another option is to send SIGINT (usually with <b>Ctrl-C</b>) to the virsh process running <b>save</b> command. <i>--verbose</i> displays the progress of save.</p>
+<p>This is roughly equivalent to doing a hibernate on a running computer, with all the same limitations. Open network connections may be severed upon restore, as TCP timeouts may have expired.</p>
+<p><i>--xml</i> <b>file</b> is usually omitted, but can be used to supply an alternative XML file for use on the restored guest with changes only in the host-specific portions of the domain XML. For example, it can be used to account for file naming differences that are planned to be made via disk snapshots of underlying storage after the guest is saved.</p>
+<p>Normally, restoring a saved image will decide between running or paused based on the state the domain was in when the save was done; passing either the <i>--running</i> or <i>--paused</i> flag will allow overriding which state the <b>restore</b> should use.</p>
+<p><i>--image-format</i> option can change the default image format used to save data into file. For more details consult the qemu.conf configuration file.</p>
+<p><i>--parallel-channels</i> option can specify number of parallel IO channels to be used when saving memory to file. Using parallel IO channels requires the use of <b>sparse</b> image save format. Parallel save may significantly reduce the time required to save large memory domains.</p>
+<p>Domain saved state files assume that disk images will be unchanged between the creation and restore point. For a more complete system restore point, where the disk state is saved alongside the memory state, see the <b>snapshot</b> family of commands.</p> <h3>save-image-define</h3>
+<p><b>Syntax:</b></p> 
+<pre>save-image-define file xml [{--running | --paused}]
+</pre>
+<p>Update the domain XML that will be used when <i>file</i> is later used in the <b>restore</b> command. The <i>xml</i> argument must be a file name containing the alternative XML, with changes only in the host-specific portions of the domain XML. For example, it can be used to account for file naming differences resulting from creating disk snapshots of underlying storage after the guest was saved.</p>
+<p>The save image records whether the domain should be restored to a running or paused state. Normally, this command does not alter the recorded state; passing either the <i>--running</i> or <i>--paused</i> flag will allow overriding which state the <b>restore</b> should use.</p> <h3>save-image-dumpxml</h3>
+<p><b>Syntax:</b></p> 
+<pre>save-image-dumpxml [--security-info] [--xpath EXPRESSION] [--wrap] file
+</pre>
+<p>Extract the domain XML that was in effect at the time the saved state file <i>file</i> was created with the <b>save</b> command. Using <i>--security-info</i> will also include security sensitive information.</p>
+<p>If the <b>--xpath</b> argument provides an XPath expression, it will be evaluated against the output XML and only those matching nodes will be printed. The default behaviour is to print each matching node as a standalone document, however, for ease of additional processing, the <b>--wrap</b> argument will cause the matching node to be wrapped in a common root node.</p> <h3>save-image-edit</h3>
+<p><b>Syntax:</b></p> 
+<pre>save-image-edit file [{--running | --paused}]
+</pre>
+<p>Edit the XML configuration associated with a saved state file <i>file</i> created by the <b>save</b> command.</p>
+<p>The save image records whether the domain should be restored to a running or paused state. Normally, this command does not alter the recorded state; passing either the <i>--running</i> or <i>--paused</i> flag will allow overriding which state the <b>restore</b> should use.</p>
+<p>This is equivalent to:</p> 
+<pre>virsh save-image-dumpxml state-file &gt; state-file.xml
+vi state-file.xml (or make changes with your other text editor)
+virsh save-image-define state-file state-file-xml
+</pre>
+<p>except that it does some error checking.</p>
+<p>The editor used can be supplied by the <b>$VISUAL</b> or <b>$EDITOR</b> environment variables, and defaults to <b>vi</b>.</p> <h3>schedinfo</h3>
+<p><b>Syntax:</b></p> 
+<pre>schedinfo domain [[--config] [--live] | [--current]] [[--set] parameter=value]...
+schedinfo [--weight number] [--cap number] domain
+</pre>
+<p>Allows you to show (and set) the domain scheduler parameters. The parameters available for each hypervisor are:</p>
+<p>LXC (posix scheduler) : cpu_shares, vcpu_period, vcpu_quota</p>
+<p>QEMU/KVM (posix scheduler): cpu_shares, vcpu_period, vcpu_quota, emulator_period, emulator_quota, global_period, global_quota, iothread_period, iothread_quota</p>
+<p>Xen (credit scheduler): weight, cap</p>
+<p>ESX (allocation scheduler): reservation, limit, shares</p>
+<p>If <i>--live</i> is specified, set scheduler information of a running guest. If <i>--config</i> is specified, affect the next start of a persistent guest. If <i>--current</i> is specified, it is equivalent to either <i>--live</i> or <i>--config</i>, depending on the current state of the guest.</p>
+<p><b>Note</b>: The cpu_shares parameter has a valid value range of 2-262144 with cgroups v1, 1-10000 with cgroups v2.</p>
+<p><b>Note</b>: The weight and cap parameters are defined only for the XEN_CREDIT scheduler.</p>
+<p><b>Note</b>: The vcpu_period, emulator_period, and iothread_period parameters have a valid value range of 1000-1000000 or 0, and the vcpu_quota, emulator_quota, and iothread_quota parameters have a valid value range of 1000-17592186044415 or less than 0. The value 0 for either parameter is the same as not specifying that parameter.</p> <h3>screenshot</h3>
+<p><b>Syntax:</b></p> 
+<pre>screenshot domain [imagefilepath] [--screen screenID]
+</pre>
+<p>Takes a screenshot of a current domain console and stores it into a file. Optionally, if the hypervisor supports more displays for a domain, <i>screenID</i> allows specifying which screen will be captured. It is the sequential number of screen. In case of multiple graphics cards, heads are enumerated before devices, e.g. having two graphics cards, both with four heads, screen ID 5 addresses the second head on the second card.</p> <h3>send-key</h3>
+<p><b>Syntax:</b></p> 
+<pre>send-key domain [--codeset codeset] [--holdtime holdtime] keycode...
+</pre>
+<p>Parse the <i>keycode</i> sequence as keystrokes to send to <i>domain</i>. Each <i>keycode</i> can either be a numeric value or a symbolic name from the corresponding codeset. If <i>--holdtime</i> is given, each keystroke will be held for that many milliseconds. The default codeset is <b>linux</b>, but use of the <i>--codeset</i> option allows other codesets to be chosen.</p>
+<p>If multiple keycodes are specified, they are all sent simultaneously to the guest, and they may be received in random order. If you need distinct keypresses, you must use multiple send-key invocations.</p> <ul> <li><b>linux</b> <p>The numeric values are those defined by the Linux generic input event subsystem. The symbolic names match the corresponding Linux key constant macro names.</p> <p>See virkeycode-linux(7) and virkeyname-linux(7)</p> </li> <li><b>xt</b> <p>The numeric values are those defined by the original XT keyboard controller. No symbolic names are provided</p> <p>See virkeycode-xt(7)</p> </li> <li><b>atset1</b> <p>The numeric values are those defined by the AT keyboard controller, set 1 (aka XT compatible set). Extended keycoes from <b>atset1</b> may differ from extended keycodes in the <b>xt</b> codeset. No symbolic names are provided</p> <p>See virkeycode-atset1(7)</p> </li> <li><b>atset2</b> <p>The numeric values are those defined by the AT keyboard controller, set 2. No symbolic names are provided</p> <p>See virkeycode-atset2(7)</p> </li> <li><b>atset3</b> <p>The numeric values are those defined by the AT keyboard controller, set 3 (aka PS/2 compatible set). No symbolic names are provided</p> <p>See virkeycode-atset3(7)</p> </li> <li><b>os_x</b> <p>The numeric values are those defined by the macOS keyboard input subsystem. The symbolic names match the corresponding macOS key constant macro names</p> <p>See virkeycode-osx(7) and virkeyname-osx(7)</p> </li> <li><b>xt_kbd</b> <p>The numeric values are those defined by the Linux KBD device. These are a variant on the original XT codeset, but often with different encoding for extended keycodes. No symbolic names are provided.</p> <p>See virkeycode-xtkbd(7)</p> </li> <li><b>win32</b> <p>The numeric values are those defined by the Win32 keyboard input subsystem. The symbolic names match the corresponding Win32 key constant macro names</p> <p>See virkeycode-win32(7) and virkeyname-win32(7)</p> </li> <li><b>usb</b> <p>The numeric values are those defined by the USB HID specification for keyboard input. No symbolic names are provided</p> <p>See virkeycode-usb(7)</p> </li> <li><b>qnum</b> <p>The numeric values are those defined by the QNUM extension for sending raw keycodes. These are a variant on the XT codeset, but extended keycodes have the low bit of the second byte set, instead of the high bit of the first byte. No symbolic names are provided.</p> <p>See virkeycode-qnum(7)</p> </li>
+</ul><p><b>Examples:</b></p> 
+<pre># send three strokes 'k', 'e', 'y', using xt codeset. these
+# are all pressed simultaneously and may be received by the guest
+# in random order
+virsh send-key dom --codeset xt 37 18 21
+# send one stroke 'right-ctrl+C'
+virsh send-key dom KEY_RIGHTCTRL KEY_C
+# send a tab, held for 1 second
+virsh send-key --holdtime 1000 0xf
+</pre>
+<h3>send-process-signal</h3>
+<p><b>Syntax:</b></p> 
+<pre>send-process-signal domain-id pid signame
+</pre>
+<p>Send a signal <i>signame</i> to the process identified by <i>pid</i> running in the virtual domain <i>domain-id</i>. The <i>pid</i> is a process ID in the virtual domain namespace.</p>
+<p>The <i>signame</i> argument may be either an integer signal constant number, or one of the symbolic names:</p> 
+<pre>&quot;nop&quot;, &quot;hup&quot;, &quot;int&quot;, &quot;quit&quot;, &quot;ill&quot;,
+&quot;trap&quot;, &quot;abrt&quot;, &quot;bus&quot;, &quot;fpe&quot;, &quot;kill&quot;,
+&quot;usr1&quot;, &quot;segv&quot;, &quot;usr2&quot;, &quot;pipe&quot;, &quot;alrm&quot;,
+&quot;term&quot;, &quot;stkflt&quot;, &quot;chld&quot;, &quot;cont&quot;, &quot;stop&quot;,
+&quot;tstp&quot;, &quot;ttin&quot;, &quot;ttou&quot;, &quot;urg&quot;, &quot;xcpu&quot;,
+&quot;xfsz&quot;, &quot;vtalrm&quot;, &quot;prof&quot;, &quot;winch&quot;, &quot;poll&quot;,
+&quot;pwr&quot;, &quot;sys&quot;, &quot;rt0&quot;, &quot;rt1&quot;, &quot;rt2&quot;, &quot;rt3&quot;,
+&quot;rt4&quot;, &quot;rt5&quot;, &quot;rt6&quot;, &quot;rt7&quot;, &quot;rt8&quot;, &quot;rt9&quot;,
+&quot;rt10&quot;, &quot;rt11&quot;, &quot;rt12&quot;, &quot;rt13&quot;, &quot;rt14&quot;, &quot;rt15&quot;,
+&quot;rt16&quot;, &quot;rt17&quot;, &quot;rt18&quot;, &quot;rt19&quot;, &quot;rt20&quot;, &quot;rt21&quot;,
+&quot;rt22&quot;, &quot;rt23&quot;, &quot;rt24&quot;, &quot;rt25&quot;, &quot;rt26&quot;, &quot;rt27&quot;,
+&quot;rt28&quot;, &quot;rt29&quot;, &quot;rt30&quot;, &quot;rt31&quot;, &quot;rt32&quot;
+</pre>
+<p>The symbol name may optionally be prefixed with <b>sig</b> or <b>sig_</b> and may be in uppercase or lowercase.</p>
+<p><b>Examples:</b></p> 
+<pre>virsh send-process-signal myguest 1 15
+virsh send-process-signal myguest 1 term
+virsh send-process-signal myguest 1 sigterm
+virsh send-process-signal myguest 1 SIG_HUP
+</pre>
+<h3>set-lifecycle-action</h3>
+<p><b>Syntax:</b></p> 
+<pre>set-lifecycle-action domain type action
+   [[--config] [--live] | [--current]]
+</pre>
+<p>Set the lifecycle <i>action</i> for specified lifecycle <i>type</i>. The valid types are &quot;poweroff&quot;, &quot;reboot&quot; and &quot;crash&quot;, and for each of them valid <i>action</i> is one of &quot;destroy&quot;, &quot;restart&quot;, &quot;rename-restart&quot;, &quot;preserve&quot;. For <i>type</i> &quot;crash&quot;, additional actions &quot;coredump-destroy&quot; and &quot;coredump-restart&quot; are supported.</p> <h3>set-user-password</h3>
+<p><b>Syntax:</b></p> 
+<pre>set-user-password domain user password [--encrypted]
+</pre>
+<p>Set the password for the <i>user</i> account in the guest domain.</p>
+<p>If <i>--encrypted</i> is specified, the password is assumed to be already encrypted by the method required by the guest OS.</p>
+<p>For QEMU/KVM, this requires the guest agent to be configured and running.</p> <h3>set-user-sshkeys</h3>
+<p><b>Syntax:</b></p> 
+<pre>set-user-sshkeys domain user [--file FILE] [{--reset | --remove}]
+</pre>
+<p>Append keys read from <i>FILE</i> into <i>user</i>'s SSH authorized keys file in the guest <i>domain</i>. In the <i>FILE</i> keys must be on separate lines and each line must follow authorized keys format as defined by <i><a href="/docs/linux/man/8-sshd/">sshd</a>(8)</i>.</p>
+<p>If <i>--reset</i> is specified, then the guest authorized keys file content is removed before appending new keys. As a special case, if <i>--reset</i> is provided and no <i>FILE</i> was provided then no new keys are added and the authorized keys file is cleared out.</p>
+<p>If <i>--remove</i> is specified, then instead of adding any new keys then keys read from <i>FILE</i> are removed from the authorized keys file. It is not considered an error if the key does not exist in the file.</p> <h3>setmaxmem</h3>
+<p><b>Syntax:</b></p> 
+<pre>setmaxmem domain size [[--config] [--live] | [--current]]
+</pre>
+<p>Change the maximum memory allocation limit for a guest domain. If <i>--live</i> is specified, affect a running guest. If <i>--config</i> is specified, affect the next start of a persistent guest. If <i>--current</i> is specified, it is equivalent to either <i>--live</i> or <i>--config</i>, depending on the current state of the guest. Both <i>--live</i> and <i>--config</i> flags may be given, but <i>--current</i> is exclusive. If no flag is specified, behavior is different depending on hypervisor.</p>
+<p>Some hypervisors such as QEMU/KVM don't support live changes (especially increasing) of the maximum memory limit. Even persistent configuration changes might not be performed with some hypervisors/configuration (e.g. on NUMA enabled domains on QEMU). For complex configuration changes use command <b>edit</b> instead).</p>
+<p><i>size</i> is a scaled integer (see <b>NOTES</b> above); it defaults to kibibytes (blocks of 1024 bytes) unless you provide a suffix (and the older option name <i>--kilobytes</i> is available as a deprecated synonym) . Libvirt rounds up to the nearest kibibyte. Some hypervisors require a larger granularity than KiB, and requests that are not an even multiple will be rounded up. For example, vSphere/ESX rounds the parameter up to mebibytes (1024 kibibytes).</p> <h3>setmem</h3>
+<p><b>Syntax:</b></p> 
+<pre>setmem domain size [[--config] [--live] | [--current]]
+</pre>
+<p>Change the memory allocation for a guest domain. If <i>--live</i> is specified, perform a memory balloon of a running guest. If <i>--config</i> is specified, affect the next start of a persistent guest. If <i>--current</i> is specified, it is equivalent to either <i>--live</i> or <i>--config</i>, depending on the current state of the guest. Both <i>--live</i> and <i>--config</i> flags may be given, but <i>--current</i> is exclusive. If no flag is specified, behavior is different depending on hypervisor.</p>
+<p><i>size</i> is a scaled integer (see <b>NOTES</b> above); it defaults to kibibytes (blocks of 1024 bytes) unless you provide a suffix (and the older option name <i>--kilobytes</i> is available as a deprecated synonym) . Libvirt rounds up to the nearest kibibyte. Some hypervisors require a larger granularity than KiB, and requests that are not an even multiple will be rounded up. For example, vSphere/ESX rounds the parameter up to mebibytes (1024 kibibytes).</p>
+<p>For Xen, you can only adjust the memory of a running domain if the domain is paravirtualized or running the PV balloon driver.</p>
+<p>For LXC, the value being set is the cgroups value for limit_in_bytes or the maximum amount of user memory (including file cache). When viewing memory inside the container, this is the /proc/meminfo &quot;MemTotal&quot; value. When viewing the value from the host, use the <b>virsh memtune</b> command. In order to view the current memory in use and the maximum value allowed to set memory, use the <b>virsh dominfo</b> command.</p> <h3>setvcpus</h3>
+<p><b>Syntax:</b></p> 
+<pre>setvcpus domain count [--maximum] [[--config] [--live] | [--current]] [--guest] [--hotpluggable] [--async]
+</pre>
+<p>Change the number of virtual CPUs active in a guest domain. By default, this command works on active guest domains. To change the settings for an inactive guest domain, use the <i>--config</i> flag.</p>
+<p>The <i>count</i> value may be limited by host, hypervisor, or a limit coming from the original description of the guest domain. For Xen, you can only adjust the virtual CPUs of a running domain if the domain is paravirtualized.</p>
+<p>If the <i>--config</i> flag is specified, the change is made to the stored XML configuration for the guest domain, and will only take effect when the guest domain is next started.</p>
+<p>If <i>--live</i> is specified, the guest domain must be active, and the change takes place immediately. Both the <i>--config</i> and <i>--live</i> flags may be specified together if supported by the hypervisor. If this command is run before the guest has finished booting, the guest may fail to process the change.</p>
+<p>If <i>--current</i> is specified, it is equivalent to either <i>--live</i> or <i>--config</i>, depending on the current state of the guest.</p>
+<p>When no flags are given, the <i>--live</i> flag is assumed and the guest domain must be active. In this situation it is up to the hypervisor whether the <i>--config</i> flag is also assumed, and therefore whether the XML configuration is adjusted to make the change persistent.</p>
+<p>If <i>--async</i> is specified, live vCPU unplug requests are fired without waiting for the guest to comply. Final completion is reported by the <b>vcpu-removed</b> domain event, while rejected unplug requests continue to be reported by <b>device-removal-failed</b>. This flag cannot be combined with <i>--guest</i>.</p>
+<p>If <i>--guest</i> is specified, then the count of cpus is modified in the guest instead of the hypervisor. This flag is usable only for live domains and may require guest agent to be configured in the guest.</p>
+<p>To allow adding vcpus to persistent definitions that can be later hotunplugged after the domain is booted it is necessary to specify the <i>--hotpluggable</i> flag. Vcpus added to live domains supporting vcpu unplug are automatically marked as hotpluggable.</p>
+<p>The <i>--maximum</i> flag controls the maximum number of virtual cpus that can be hot-plugged the next time the domain is booted. As such, it must only be used with the <i>--config</i> flag, and not with the <i>--live</i> or the <i>--current</i> flag. Note that it may not be possible to change the maximum vcpu count if the processor topology is specified for the guest.</p> <h3>setvcpu</h3>
+<p><b>Syntax:</b></p> 
+<pre>setvcpu domain vcpulist [--enable] | [--disable] [--async]
+   [[--live] [--config] | [--current]]
+</pre>
+<p>Change state of individual vCPUs using hot(un)plug mechanism.</p>
+<p>See <b>vcpupin</b> for information on format of <i>vcpulist</i>. Hypervisor drivers may require that <i>vcpulist</i> contains exactly vCPUs belonging to one hotpluggable entity. This is usually just a single vCPU but certain architectures such as ppc64 require a full core to be specified at once.</p>
+<p>Note that hypervisors may refuse to disable certain vcpus such as vcpu 0 or others.</p>
+<p>If <i>--live</i> is specified, affect a running domain. If <i>--config</i> is specified, affect the next startup of a persistent guest. If <i>--current</i> is specified, it is equivalent to either <i>--live</i> or <i>--config</i>, depending on the current state of the guest. This is the default. Both <i>--live</i> and <i>--config</i> flags may be given, but <i>--current</i> is exclusive.</p>
+<p>If <i>--async</i> is specified with <i>--disable</i>, live vCPU unplug requests are fired without waiting for the guest to comply. Final completion of this operation is reported by the <b>vcpu-removed</b> domain event, while rejected unplug requests continue to be reported by <b>device-removal-failed</b>.</p> <h3>shutdown</h3>
+<p><b>Syntax:</b></p> 
+<pre>shutdown domain [--mode MODE-LIST]
+</pre>
+<p>Gracefully shuts down a domain. This coordinates with the domain OS to perform graceful shutdown, so there is no guarantee that it will succeed, and may take a variable length of time depending on what services must be shutdown in the domain.</p>
+<p>The exact behavior of a domain when it shuts down is set by the <i>on_poweroff</i> parameter in the domain's XML definition.</p>
+<p>If <i>domain</i> is transient, then the metadata of any snapshots and checkpoints will be lost once the guest stops running, but the underlying contents still exist, and a new domain with the same name and UUID can restore the snapshot metadata with <b>snapshot-create</b>, and the checkpoint metadata with <b>checkpoint-create</b>.</p>
+<p>By default the hypervisor will try to pick a suitable shutdown method. To specify an alternative method, the <i>--mode</i> parameter can specify a comma separated list which includes <b>acpi</b>, <b>agent</b>, <b>initctl</b>, <b>signal</b> and <b>paravirt</b>. The order in which drivers will try each mode is undefined, and not related to the order specified to virsh. For strict control over ordering, use a single mode at a time and repeat the command.</p> <h3>start</h3>
+<p><b>Syntax:</b></p> 
+<pre>start domain-name-or-uuid [--console] [--paused]
+   [--autodestroy] [--bypass-cache] [--force-boot]
+   [--pass-fds N,M,...] [--reset-nvram]
+</pre>
+<p>Start a (previously defined) inactive domain, either from the last <b>managedsave</b> state, or via a fresh boot if no managedsave state is present. The domain will be paused if the <i>--paused</i> option is used and supported by the driver; otherwise it will be running. If <i>--console</i> is requested, attach to the console after creation. If <i>--autodestroy</i> is requested, then the guest will be automatically destroyed when virsh closes its connection to libvirt, or otherwise exits. If <i>--bypass-cache</i> is specified, and managedsave state exists, the restore will avoid the file system cache, although this may slow down the operation. If <i>--force-boot</i> is specified, then any managedsave state is discarded and a fresh boot occurs.</p>
+<p>If <i>--pass-fds</i> is specified, the argument is a comma separated list of open file descriptors which should be pass on into the guest. The file descriptors will be re-numbered in the guest, starting from 3. This is only supported with container based virtualization.</p>
+<p>If <i>--reset-nvram</i> is specified, any existing NVRAM/varstore file will be deleted and re-initialized from its pristine template.</p> <h3>suspend</h3>
+<p><b>Syntax:</b></p> 
+<pre>suspend domain
+</pre>
+<p>Suspend a running domain. It is kept in memory but won't be scheduled anymore.</p> <h3>ttyconsole</h3>
+<p><b>Syntax:</b></p> 
+<pre>ttyconsole domain
+</pre>
+<p>Output the device used for the TTY console of the domain. If the information is not available the processes will provide an exit code of 1.</p> <h3>undefine</h3>
+<p><b>Syntax:</b></p> 
+<pre>undefine domain [--managed-save] [--snapshots-metadata]
+   [--checkpoints-metadata] [--nvram] [--keep-nvram]
+   [ {--storage volumes | --remove-all-storage
+      [--delete-storage-volume-snapshots]} --wipe-storage]
+   [--tpm] [--keep-tpm]
+</pre>
+<p>Undefine a domain. If the domain is running, this converts it to a transient domain, without stopping it. If the domain is inactive, the domain configuration is removed.</p>
+<p>The <i>--managed-save</i> flag guarantees that any managed save image (see the <b>managedsave</b> command) is also cleaned up. Without the flag, attempts to undefine a domain with a managed save image will fail.</p>
+<p>The <i>--snapshots-metadata</i> flag guarantees that any snapshots (see the <b>snapshot-list</b> command) are also cleaned up when undefining an inactive domain. Without the flag, attempts to undefine an inactive domain with snapshot metadata will fail. If the domain is active, this flag is ignored.</p>
+<p>The <i>--checkpoints-metadata</i> flag guarantees that any checkpoints (see the <b>checkpoint-list</b> command) are also cleaned up when undefining an inactive domain. Without the flag, attempts to undefine an inactive domain with checkpoint metadata will fail. If the domain is active, this flag is ignored.</p>
+<p>The <i>--nvram</i> and <i>--keep-nvram</i> flags specify whether to delete or keep the NVRAM (/domain/os/nvram/) or varstore (/domain/os/varstore) file respectively. If the domain has an NVRAM/varstore file and the flags are omitted, the undefine operation will fail.</p>
+<p>The <i>--storage</i> flag takes a parameter <b>volumes</b>, which is a comma separated list of volume target names or source paths of storage volumes to be removed along with the undefined domain. Volumes can be undefined and thus removed only on inactive domains. Volume deletion is only attempted after the domain is undefined; if not all of the requested volumes could be deleted, the error message indicates what still remains behind. If a volume path is not found in the domain definition, it's treated as if the volume was successfully deleted. Only volumes managed by libvirt in storage pools can be removed this way. Note that this also removes only the top level image of a backing chain, any backing stores of the image are kept as they may be shared. (See <b>domblklist</b> for list of target names associated to a domain). Example: --storage vda,/path/to/storage.img</p>
+<p>The <i>--remove-all-storage</i> flag specifies that all of the domain's storage volumes should be deleted as if they were specified via <i>--storage</i>.</p>
+<p>The <i>--delete-storage-volume-snapshots</i> (previously <i>--delete-snapshots</i>) flag specifies that any snapshots associated with the storage volume should be deleted as well. Requires the <i>--remove-all-storage</i> flag to be provided. Not all storage drivers support this option, presently only rbd. Using this when also removing volumes handled by a storage driver which does not support the flag will result in failure.</p>
+<p>The flag <i>--wipe-storage</i> specifies that the storage volumes should be wiped before removal.</p>
+<p><i>--tpm</i> and <i>--keep-tpm</i> specify accordingly to delete or keep a TPM's persistent state directory structure and files. If the flags are omitted then the persistent_state attribute in the TPM emulator definition in the domain XML determines whether the TPM state is kept.</p>
+<p>NOTE: For an inactive domain, the domain name or UUID must be used as the <i>domain</i>.</p> <h3>vcpucount</h3>
+<p><b>Syntax:</b></p> 
+<pre>vcpucount domain  [{--maximum | --active}
+   {--config | --live | --current}] [--guest]
+</pre>
+<p>Print information about the virtual cpu counts of the given <i>domain</i>. If no flags are specified, all possible counts are listed in a table; otherwise, the output is limited to just the numeric value requested. For historical reasons, the table lists the label &quot;current&quot; on the rows that can be queried in isolation via the <i>--active</i> flag, rather than relating to the <i>--current</i> flag.</p>
+<p><i>--maximum</i> requests information on the maximum cap of vcpus that a domain can add via <b>setvcpus</b>, while <i>--active</i> shows the current usage; these two flags cannot both be specified. <i>--config</i> requires a persistent guest and requests information regarding the next time the domain will be booted, <i>--live</i> requires a running domain and lists current values, and <i>--current</i> queries according to the current state of the domain (corresponding to <i>--live</i> if running, or <i>--config</i> if inactive); these three flags are mutually exclusive.</p>
+<p>If <i>--guest</i> is specified, then the count of cpus is reported from the perspective of the guest. This flag is usable only for live domains and may require guest agent to be configured in the guest.</p> <h3>vcpuinfo</h3>
+<p><b>Syntax:</b></p> 
+<pre>vcpuinfo domain [--pretty]
+</pre>
+<p>Returns basic information about the domain virtual CPUs, like the number of vCPUs, the running time, the affinity to physical processors.</p>
+<p>With <i>--pretty</i>, cpu affinities are shown as ranges.</p>
+<p><b>Example:</b></p> 
+<pre>$ virsh vcpuinfo fedora
+VCPU:           0
+CPU:            0
+State:          running
+CPU time:       7,0s
+CPU Affinity:   yyyy
+VCPU:           1
+CPU:            1
+State:          running
+CPU time:       0,7s
+CPU Affinity:   yyyy
+</pre>
+<p><b>STATES</b></p>
+<p>The State field displays the current operating state of a virtual CPU</p> <ul> <li><b>offline</b> <p>The virtual CPU is offline and not usable by the domain. This state is not supported by all hypervisors.</p> </li> <li><b>running</b> <p>The virtual CPU is available to the domain and is operating.</p> </li> <li><b>blocked</b> <p>The virtual CPU is available to the domain but is waiting for a resource. This state is not supported by all hypervisors, in which case <i>running</i> may be reported instead.</p> </li> <li><b>no state</b> <p>The virtual CPU state could not be determined. This could happen if the hypervisor is newer than virsh.</p> </li> <li><b>N/A</b> <p>There's no information about the virtual CPU state available. This can be the case if the domain is not running or the hypervisor does not report the virtual CPU state.</p> </li>
+</ul><h3>vcpupin</h3>
+<p><b>Syntax:</b></p> 
+<pre>vcpupin domain [vcpu] [cpulist] [[--live] [--config] | [--current]]
+</pre>
+<p>Query or change the pinning of domain VCPUs to host physical CPUs. To pin a single <i>vcpu</i>, specify <i>cpulist</i>; otherwise, you can query one <i>vcpu</i> or omit <i>vcpu</i> to list all at once.</p>
+<p><i>cpulist</i> is a list of physical CPU numbers. Its syntax is a comma separated list and a special markup using '-' and '^' (ex. '0-4', '0-3,^2') can also be allowed. The '-' denotes the range and the '^' denotes exclusive. For pinning the <i>vcpu</i> to all physical cpus specify 'r' as a <i>cpulist</i>. If <i>--live</i> is specified, affect a running guest. If <i>--config</i> is specified, affect the next start of a persistent guest. If <i>--current</i> is specified, it is equivalent to either <i>--live</i> or <i>--config</i>, depending on the current state of the guest. Both <i>--live</i> and <i>--config</i> flags may be given if <i>cpulist</i> is present, but <i>--current</i> is exclusive. If no flag is specified, behavior is different depending on hypervisor.</p>
+<p><b>Note</b>: The expression is sequentially evaluated, so &quot;0-15,^8&quot; is identical to &quot;9-14,0-7,15&quot; but not identical to &quot;^8,0-15&quot;.</p> <h3>vncdisplay</h3>
+<p><b>Syntax:</b></p> 
+<pre>vncdisplay domain
+</pre>
+<p>Output the IP address and port number for the VNC display. If the information is not available the processes will provide an exit code of 1.</p> <h2>DEVICE COMMANDS</h2>
+<p>The following commands manipulate devices associated to domains. The <i>domain</i> can be specified as a short integer, a name or a full UUID. To better understand the values allowed as options for the command reading the documentation at &lt;https://libvirt.org/formatdomain.html&gt; on the format of the device sections to get the most accurate set of accepted values.</p> <h3>attach-device</h3>
+<p><b>Syntax:</b></p> 
+<pre>attach-device domain FILE [[[--live] [--config] | [--current]] | [--persistent]]
+</pre>
+<p>Attach a device to the domain, using a device definition in an XML file using a device definition element such as &lt;disk&gt; or &lt;interface&gt; as the top-level element. See the documentation at https://libvirt.org/formatdomain.html#elementsDevices &lt;https://libvirt.org/formatdomain.html#devices&gt; to learn about libvirt XML format for a device. If <i>--config</i> is specified the command alters the persistent guest configuration with the device attach taking effect the next time libvirt starts the domain. For cdrom and floppy devices, this command only replaces the media within an existing device; consider using <b>update-device</b> for this usage. For passthrough host devices, see also <b>nodedev-detach</b>, needed if the PCI device does not use managed mode.</p>
+<p>If <i>--live</i> is specified, affect a running domain. If <i>--config</i> is specified, affect the next startup of a persistent guest. If <i>--current</i> is specified, it is equivalent to either <i>--live</i> or <i>--config</i>, depending on the current state of the guest. Both <i>--live</i> and <i>--config</i> flags may be given, but <i>--current</i> is exclusive. When no flag is specified legacy API is used whose behavior depends on the hypervisor driver.</p>
+<p>For compatibility purposes, <i>--persistent</i> behaves like <i>--config</i> for an offline domain, and like <i>--live</i> <i>--config</i> for a running domain.</p>
+<p><b>Note</b>: using of partial device definition XML files may lead to unexpected results as some fields may be autogenerated and thus match devices other than expected.</p> <h3>attach-disk</h3>
+<p><b>Syntax:</b></p> 
+<pre>attach-disk domain source target [[[--live] [--config] |
+   [--current]] | [--persistent]] [--targetbus bus]
+   [--driver driver] [--subdriver subdriver] [--iothread iothread]
+   [--cache cache] [--io io] [--type type] [--alias alias]
+   [--mode mode] [--sourcetype sourcetype]
+   [--source-protocol protocol] [--source-host-name hostname:port]
+   [--source-host-transport transport] [--source-host-socket socket]
+   [--serial serial] [--wwn wwn] [--rawio] [--address address]
+   [--multifunction] [--print-xml] [--throttle-groups groups]
+</pre>
+<p>Attach a new disk device to the domain. <i>source</i> is path for the files and devices unless <i>--source-protocol</i> is specified, in which case <i>source</i> is the name of a network disk. <i>target</i> controls the bus or device under which the disk is exposed to the guest OS. It indicates the &quot;logical&quot; device name; the optional <i>targetbus</i> attribute specifies the type of disk device to emulate; possible values are driver specific, with typical values being <i>ide</i>, <i>scsi</i>, <i>virtio</i>, <i>xen</i>, <i>usb</i>, <i>sata</i>, or <i>sd</i>, if omitted, the bus type is inferred from the style of the device name (e.g. a device named 'sda' will typically be exported using a SCSI bus). <i>driver</i> can be <i>file</i>, <i>tap</i> or <i>phy</i> for the Xen hypervisor depending on the kind of access; or <i>qemu</i> for the QEMU emulator. Further details to the driver can be passed using <i>subdriver</i>. For Xen <i>subdriver</i> can be <i>aio</i>, while for QEMU subdriver should match the format of the disk source, such as <i>raw</i> or <i>qcow2</i>. Hypervisor default will be used if <i>subdriver</i> is not specified. However, the default may not be correct, esp. for QEMU as for security reasons it is configured not to detect disk formats. <i>type</i> can indicate <i>lun</i>, <i>cdrom</i> or <i>floppy</i> as alternative to the disk default, although this use only replaces the media within the existing virtual cdrom or floppy device; consider using <b>update-device</b> for this usage instead. <i>alias</i> can set user supplied alias. <i>mode</i> can specify the two specific mode <i>readonly</i> or <i>shareable</i>. <i>sourcetype</i> can indicate the type of source (block|file|network) <i>cache</i> can be one of &quot;default&quot;, &quot;none&quot;, &quot;writethrough&quot;, &quot;writeback&quot;, &quot;directsync&quot; or &quot;unsafe&quot;. <i>io</i> controls specific policies on I/O; QEMU guests support &quot;threads&quot;, &quot;native&quot; and &quot;io_uring&quot;. <i>iothread</i> is the number within the range of domain IOThreads to which this disk may be attached (QEMU only). <i>serial</i> is the serial of disk device. <i>wwn</i> is the wwn of disk device. <i>rawio</i> indicates the disk needs rawio capability. <i>address</i> is the address of disk device in the form of pci:domain.bus.slot.function, scsi:controller.bus.unit, ide:controller.bus.unit, usb:bus.port, sata:controller.bus.unit or ccw:cssid.ssid.devno. Virtio-ccw devices must have their cssid set to 0xfe. <i>multifunction</i> indicates specified pci address is a multifunction pci device address. <i>throttle-groups</i> is comma separated list of throttle groups to be applied.</p>
+<p>There is also support for using a network disk. As specified, the user can provide a <i>--source-protocol</i> in which case the <i>source</i> parameter will be interpreted as the source name. <i>--source-protocol</i> must be provided if the user intends to provide a network disk or host information. Host information can be provided using the tags <i>--source-host-name</i>, <i>--source-host-transport</i>, and <i>--source-host-socket</i>, which respectively denote the name of the host, the host's transport method, and the socket that the host uses. <i>--source-host-socket</i> and <i>--source-host-name</i> cannot both be provided, and the user must provide a <i>--source-host-transport</i> if they want to provide a <i>--source-host-socket</i>. The <i>--source-host-name</i> parameter supports host:port syntax if the user wants to provide a port as well.</p>
+<p>If <i>--print-xml</i> is specified, then the XML of the disk that would be attached is printed instead.</p>
+<p>If <i>--live</i> is specified, affect a running domain. If <i>--config</i> is specified, affect the next startup of a persistent guest. If <i>--current</i> is specified, it is equivalent to either <i>--live</i> or <i>--config</i>, depending on the current state of the guest. Both <i>--live</i> and <i>--config</i> flags may be given, but <i>--current</i> is exclusive. When no flag is specified legacy API is used whose behavior depends on the hypervisor driver.</p>
+<p>For compatibility purposes, <i>--persistent</i> behaves like <i>--config</i> for an offline domain, and like <i>--live</i> <i>--config</i> for a running domain. Likewise, <i>--shareable</i> is an alias for <i>--mode shareable</i>.</p> <h3>attach-interface</h3>
+<p><b>Syntax:</b></p> 
+<pre>attach-interface domain type source [[[--live]
+   [--config] | [--current]] | [--persistent]]
+   [--target target] [--mac mac] [--script script] [--model model]
+   [--inbound average,peak,burst,floor] [--outbound average,peak,burst]
+   [--alias alias] [--managed] [--print-xml]
+   [--source-mode mode]
+</pre>
+<p>Attach a new network interface to the domain.</p>
+<p><b>type</b> can be one of the:</p>
+<p><i>network</i> to indicate connection via a libvirt virtual network,</p>
+<p><i>bridge</i> to indicate connection via a bridge device on the host,</p>
+<p><i>direct</i> to indicate connection directly to one of the host's network interfaces or bridges,</p>
+<p><i>hostdev</i> to indicate connection using a passthrough of PCI device on the host,</p>
+<p><i>vhostuser</i> to indicate connection using a virtio transport protocol.</p>
+<p><b>source</b> indicates the source of the connection. The source depends on the type of the interface:</p>
+<p><i>network</i> name of the virtual network,</p>
+<p><i>bridge</i> the name of the bridge device,</p>
+<p><i>direct</i> the name of the host's interface or bridge,</p>
+<p><i>hostdev</i> the PCI address of the host's interface formatted as domain:bus:slot.function.</p>
+<p><i>vhostuser</i> the path to UNIX socket (control plane)</p>
+<p><b>--target</b> is used to specify the tap/macvtap device to be used to connect the domain to the source. Names starting with 'vnet' are considered as auto-generated and are blanked out/regenerated each time the interface is attached.</p>
+<p><b>--mac</b> specifies the MAC address of the network interface; if a MAC address is not given, a new address will be automatically generated (and stored in the persistent configuration if &quot;--config&quot; is given on the command line).</p>
+<p><b>--script</b> is used to specify a path to a custom script to be called while attaching to a bridge - this will be called instead of the default script not in addition to it. This is valid only for interfaces of <i>bridge</i> type and only for Xen domains.</p>
+<p><b>--model</b> specifies the network device model to be presented to the domain.</p>
+<p><b>alias</b> can set user supplied alias.</p>
+<p><b>--inbound</b> and <b>--outbound</b> control the bandwidth of the interface. At least one from the <i>average</i>, <i>floor</i> pair must be specified. The other two <i>peak</i> and <i>burst</i> are optional, so &quot;average,peak&quot;, &quot;average,,burst&quot;, &quot;average,,,floor&quot;, &quot;average&quot; and &quot;,,,floor&quot; are also legal. Values for <i>average</i>, <i>floor</i> and <i>peak</i> are expressed in kiB per second, while <i>burst</i> is expressed in kiB in a single burst at <i>peak</i> speed as described in the Network XML documentation at &lt;https://libvirt.org/formatnetwork.html#quality-of-service&gt;.</p>
+<p><b>--managed</b> is usable only for <i>hostdev</i> type and tells libvirt that the interface should be managed, which means detached and reattached from/to the host by libvirt.</p>
+<p><b>--source-mode</b> is mandatory for <i>vhostuser</i> interface and accepts values <i>server</i> and <i>client</i> that control whether hypervisor waits for the other process to connect, or initiates connection, respectively.</p>
+<p>If <b>--print-xml</b> is specified, then the XML of the interface that would be attached is printed instead.</p>
+<p>If <b>--live</b> is specified, affect a running domain. If <b>--config</b> is specified, affect the next startup of a persistent guest. If <b>--current</b> is specified, affect the current domain state, which can either be live or offline. Both <b>--live</b> and <b>--config</b> flags may be given, but <b>--current</b> is exclusive. When no flag is specified legacy API is used whose behavior depends on the hypervisor driver.</p>
+<p>For compatibility purposes, <b>--persistent</b> behaves like <b>--config</b> for an offline domain, and like <b>--live</b> <b>--config</b> for a running domain.</p>
+<p><b>Note</b>: the optional target value is the name of a device to be created as the back-end on the node. If not provided a device named &quot;vnetN&quot; or &quot;vifN&quot; will be created automatically.</p> <h3>detach-device</h3>
+<p><b>Syntax:</b></p> 
+<pre>detach-device domain FILE [[[--live] [--config] |
+   [--current]] | [--persistent]]
+</pre>
+<p>Detach a device from the domain, takes the same kind of XML descriptions as command <b>attach-device</b>. For passthrough host devices, see also <b>nodedev-reattach</b>, needed if the device does not use managed mode.</p>
+<p><b>Note</b>: The supplied XML description of the device should be as specific as its definition in the domain XML. The set of attributes used to match the device are internal to the drivers. Using a partial definition, or attempting to detach a device that is not present in the domain XML, but shares some specific attributes with one that is present, may lead to unexpected results.</p>
+<p><b>Quirk</b>: Device unplug is asynchronous in most cases and requires guest cooperation. This means that it's up to the discretion of the guest to disallow or delay the unplug arbitrarily. As the libvirt API used in this command was designed as synchronous it returns success after some timeout even if the device was not unplugged yet to allow further interactions with the domain e.g. if the guest is unresponsive. Callers which need to make sure that the device was unplugged can use libvirt events (see virsh event) to be notified when the device is removed. Note that the event may arrive before the command returns.</p>
+<p>If <i>--live</i> is specified, affect a running domain. If <i>--config</i> is specified, affect the next startup of a persistent guest. If <i>--current</i> is specified, it is equivalent to either <i>--live</i> or <i>--config</i>, depending on the current state of the guest. Both <i>--live</i> and <i>--config</i> flags may be given, but <i>--current</i> is exclusive. When no flag is specified legacy API is used whose behavior depends on the hypervisor driver.</p>
+<p>For compatibility purposes, <i>--persistent</i> behaves like <i>--config</i> for an offline domain, and like <i>--live</i> <i>--config</i> for a running domain.</p>
+<p>Note that older versions of virsh used <i>--config</i> as an alias for <i>--persistent</i>.</p> <h3>detach-device-alias</h3>
+<p><b>Syntax:</b></p> 
+<pre>detach-device-alias domain alias [[[--live] [--config] | [--current]]]]
+</pre>
+<p>Detach a device with given <i>alias</i> from the <i>domain</i>. This command returns successfully after the unplug request was sent to the hypervisor. The actual removal of the device is notified asynchronously via libvirt events (see virsh event).</p>
+<p>If <i>--live</i> is specified, affect a running domain. If <i>--config</i> is specified, affect the next startup of a persistent guest. If <i>--current</i> is specified, it is equivalent to either <i>--live</i> or <i>--config</i>, depending on the current state of the guest. Both <i>--live</i> and <i>--config</i> flags may be given, but <i>--current</i> is exclusive.</p> <h3>detach-disk</h3>
+<p><b>Syntax:</b></p> 
+<pre>detach-disk domain target [[[--live] [--config] |
+   [--current]] | [--persistent]] [--print-xml]
+</pre>
+<p>Detach a disk device from a domain. The <i>target</i> is the device as seen from the domain.</p>
+<p>If <i>--live</i> is specified, affect a running domain. If <i>--config</i> is specified, affect the next startup of a persistent guest. If <i>--current</i> is specified, it is equivalent to either <i>--live</i> or <i>--config</i>, depending on the current state of the guest. Both <i>--live</i> and <i>--config</i> flags may be given, but <i>--current</i> is exclusive. When no flag is specified legacy API is used whose behavior depends on the hypervisor driver.</p>
+<p>For compatibility purposes, <i>--persistent</i> behaves like <i>--config</i> for an offline domain, and like <i>--live</i> <i>--config</i> for a running domain.</p>
+<p>Note that older versions of virsh used <i>--config</i> as an alias for <i>--persistent</i>.</p>
+<p>If <b>--print-xml</b> is specified, then the XML which would be used to detach the disk is printed instead.</p>
+<p>Please see documentation for <b>detach-device</b> for known quirks.</p> <h3>detach-interface</h3>
+<p><b>Syntax:</b></p> 
+<pre>detach-interface domain [type] [--mac mac]
+   [[[--live] [--config] | [--current]] | [--persistent]] [--print-xml]
+</pre>
+<p>Detach a network interface from a domain.</p>
+<p>In case when multiple interfaces are present in the <i>type</i> and/or <i>--mac</i> must be used to narrow down the selection to 1 interface.</p>
+<p><i>type</i> can be either <i>network</i> to indicate a physical network device <i>bridge</i> to indicate a bridge to a device.</p>
+<p><i>--mac</i> can select the interface based on the configured MAC address.</p>
+<p>If <i>--live</i> is specified, affect a running domain. If <i>--config</i> is specified, affect the next startup of a persistent guest. If <i>--current</i> is specified, it is equivalent to either <i>--live</i> or <i>--config</i>, depending on the current state of the guest. Both <i>--live</i> and <i>--config</i> flags may be given, but <i>--current</i> is exclusive. When no flag is specified legacy API is used whose behavior depends on the hypervisor driver.</p>
+<p>For compatibility purposes, <i>--persistent</i> behaves like <i>--config</i> for an offline domain, and like <i>--live</i> <i>--config</i> for a running domain.</p>
+<p>Note that older versions of virsh used <i>--config</i> as an alias for <i>--persistent</i>.</p>
+<p>If <i>--print-xml</i> is specified, then the XML used to detach the interface is printed instead.</p>
+<p>Please see documentation for <b>detach-device</b> for known quirks.</p> <h3>update-device</h3>
+<p><b>Syntax:</b></p> 
+<pre>update-device domain file [--force] [[[--live]
+   [--config] | [--current]] | [--persistent]]
+</pre>
+<p>Update the characteristics of a device associated with <i>domain</i>, based on the device definition in an XML <i>file</i>. The <i>--force</i> option can be used to force device update, e.g., to eject a CD-ROM even if it is locked/mounted in the domain. See the documentation at https://libvirt.org/formatdomain.html#elementsDevices &lt;https://libvirt.org/formatdomain.html#devices&gt; to learn about libvirt XML format for a device.</p>
+<p>If <i>--live</i> is specified, affect a running domain. If <i>--config</i> is specified, affect the next startup of a persistent guest. If <i>--current</i> is specified, it is equivalent to either <i>--live</i> or <i>--config</i>, depending on the current state of the guest. Both <i>--live</i> and <i>--config</i> flags may be given, but <i>--current</i> is exclusive. Not specifying any flag is the same as specifying <i>--current</i>.</p>
+<p>For compatibility purposes, <i>--persistent</i> behaves like <i>--config</i> for an offline domain, and like <i>--live</i> <i>--config</i> for a running domain.</p>
+<p>Note that older versions of virsh used <i>--config</i> as an alias for <i>--persistent</i>.</p>
+<p><b>Note</b>: using of partial device definition XML files may lead to unexpected results as some fields may be autogenerated and thus match devices other than expected.</p> <h3>update-memory-device</h3>
+<p><b>Syntax:</b></p> 
+<pre>update-memory-device domain [--print-xml] [[--alias alias] | [--node node]]
+  [[--live] [--config] | [--current]]
+  [--requested-size size]
+</pre>
+<p>This command finds <b>&lt;memory/&gt;</b> device inside given <i>domain</i>, changes requested values and passes updated device XML to daemon. If <i>--print-xml</i> is specified then the device is not changed, but the updated device XML is printed to stdout. If there are more than one <b>&lt;memory/&gt;</b> devices in <i>domain</i> use <i>--alias</i> or <i>--node</i> to select the desired one.</p>
+<p>If <i>--live</i> is specified, affect a running domain. If <i>--config</i> is specified, affect the next startup of a persistent guest. If <i>--current</i> is specified, it is equivalent to either <i>--live</i> or <i>--config</i>, depending on the current state of the guest. Both <i>--live</i> and <i>--config</i> flags may be given, but <i>--current</i> is exclusive. Not specifying any flag is the same as specifying <i>--current</i>.</p>
+<p>If <i>--requested-size</i> is specified then <b>&lt;requested/&gt;</b> under memory target is changed to requested <i>size</i> (as scaled integer, see <b>NOTES</b> above). It defaults to kibibytes if no suffix is provided. The option is valid only for <b>virtio-mem</b> memory device model.</p> <h3>change-media</h3>
+<p><b>Syntax:</b></p> 
+<pre>change-media domain path [--eject] [--insert]
+   [--update] [source] [--force] [[--live] [--config] |
+   [--current]] [--print-xml] [--block]
+</pre>
+<p>Change media of CDROM or floppy drive. <i>path</i> can be the fully-qualified path or the unique target name (&lt;target dev='hdc'&gt;) of the disk device. <i>source</i> specifies the path of the media to be inserted or updated. The <i>--block</i> flag allows setting the backing type in case a block device is used as media for the CDROM or floppy drive instead of a file.</p>
+<p><i>--eject</i> indicates the media will be ejected. <i>--insert</i> indicates the media will be inserted. <i>source</i> must be specified. If the device has source (e.g. &lt;source file='media'&gt;), and <i>source</i> is not specified, <i>--update</i> is equal to <i>--eject</i>. If the device has no source, and <i>source</i> is specified, <i>--update</i> is equal to <i>--insert</i>. If the device has source, and <i>source</i> is specified, <i>--update</i> behaves like combination of <i>--eject</i> and <i>--insert</i>. If none of <i>--eject</i>, <i>--insert</i>, and <i>--update</i> is specified, <i>--update</i> is used by default. The <i>--force</i> option can be used to force media changing. If <i>--live</i> is specified, alter live configuration of running guest. If <i>--config</i> is specified, alter persistent configuration, effect observed on next startup of the guest. <i>--current</i> can be either or both of <i>live</i> and <i>config</i>, depends on the hypervisor's implementation. Both <i>--live</i> and <i>--config</i> flags may be given, but <i>--current</i> is exclusive. If no flag is specified, behavior is different depending on hypervisor. If <i>--print-xml</i> is specified, the XML that would be used to change media is printed instead of changing the media.</p> <h3>dom-fd-associate</h3>
+<p><b>Syntax:</b></p> 
+<pre>dom-fd-associate domain --name FDGROUPNAME --pass-fds M,N,....
+    [--seclabel-writable] [--seclabel-restore]
+</pre>
+<p>Associate one or more fds described via <i>--pass-fds</i> argument to <i>domain</i> as <i>--name</i>. The lifetime of the passed fd group is the same as the connection, thus exiting virsh un-registers them afterwards.</p>
+<p>By default security labels are applied if needed but they are not restored after use to avoid keeping them open unnecessarily. Best-effort security label restore may be requested by using the <i>--seclabel-restore</i> flag.</p> <h2>NODEDEV COMMANDS</h2>
+<p>The following commands manipulate host devices that are intended to be passed through to guest domains via &lt;hostdev&gt; elements in a domain's &lt;devices&gt; section. A node device key is generally specified by the bus name followed by its address, using underscores between all components, such as pci_0000_00_02_1, usb_1_5_3, or net_eth1_00_27_13_6a_fe_00. The <b>nodedev-list</b> gives the full list of host devices that are known to libvirt, although this includes devices that cannot be assigned to a guest (for example, attempting to detach the PCI device that controls the host's hard disk controller where the guest's disk images live could cause the host system to lock up or reboot).</p>
+<p>For more information on node device definition see: &lt;https://libvirt.org/formatnode.html&gt;.</p>
+<p>Passthrough devices cannot be simultaneously used by the host and its guest domains, nor by multiple active guests at once. If the &lt;hostdev&gt; description of a PCI device includes the attribute <b>managed='yes'</b>, and the hypervisor driver supports it, then the device is in managed mode, and attempts to use that passthrough device in an active guest will automatically behave as if <b>nodedev-detach</b> (guest start, device hot-plug) and <b>nodedev-reattach</b> (guest stop, device hot-unplug) were called at the right points. If a PCI device is not marked as managed, then it must manually be detached before guests can use it, and manually reattached to be returned to the host. Also, if a device is manually detached, then the host does not regain control of the device without a matching reattach, even if the guests use the device in managed mode.</p> <h3>nodedev-create</h3>
+<p><b>Syntax:</b></p> 
+<pre>nodedev-create FILE [--validate]
+</pre>
+<p>Create a device on the host node that can then be assigned to virtual machines. Normally, libvirt is able to automatically determine which host nodes are available for use, but this allows registration of host hardware that libvirt did not automatically detect. <i>file</i> contains xml for a top-level &lt;device&gt; description of a node device.</p>
+<p>If <i>--validate</i> is specified, validates the format of the XML document against an internal RNG schema.</p> <h3>nodedev-update</h3>
+<p><b>Syntax:</b></p> 
+<pre>nodedev-update device FILE [[--live] [--config] | [--current]]
+</pre>
+<p>Update a device on the host. <i>device</i> can be either device name or wwn pair in &quot;wwnn,wwpn&quot; format (only works for vHBA currently). <i>file</i> contains xml for a top-level &lt;device&gt; description of the node device. <i>--current</i> can be either or both of <i>live</i> and <i>config</i>, depends on the hypervisor's implementation. Both <i>--live</i> and <i>--config</i> flags may be given, but <i>--current</i> is exclusive. If no flag is specified, behavior is different depending on hypervisor.</p> <h3>nodedev-destroy</h3>
+<p><b>Syntax:</b></p> 
+<pre>nodedev-destroy device
+</pre>
+<p>Destroy (stop) a device on the host. <i>device</i> can be either device name or wwn pair in &quot;wwnn,wwpn&quot; format (only works for vHBA currently). Note that this makes libvirt quit managing a host device, and may even make that device unusable by the rest of the physical host until a reboot.</p> <h3>nodedev-define</h3>
+<p><b>Syntax:</b></p> 
+<pre>nodedev-define FILE [--validate]
+</pre>
+<p>Define an inactive persistent device or modify an existing persistent one from the XML <i>FILE</i>.</p>
+<p>If <i>--validate</i> is specified, validates the format of the XML document against an internal RNG schema.</p> <h3>nodedev-undefine</h3>
+<p><b>Syntax:</b></p> 
+<pre>nodedev-undefine device
+</pre>
+<p>Undefine the configuration for a persistent device. If the device is active, make it transient.</p> <h3>nodedev-start</h3>
+<p><b>Syntax:</b></p> 
+<pre>nodedev-start device
+</pre>
+<p>Start a (previously defined) inactive device.</p> <h3>nodedev-detach</h3>
+<p><b>Syntax:</b></p> 
+<pre>nodedev-detach nodedev [--driver backend_driver]
+</pre>
+<p>Detach <i>nodedev</i> from the host driver and bind it to a special driver that provides the API needed by the hypervisor for assigning the device to a virtual machine (using &lt;hostdev&gt; in the domain XML definition). This is reversed with <b>nodedev-reattach</b>, and is done automatically by the hypervisor driver for managed devices (those devices with &quot;managed='yes'&quot; in their XML definition).</p>
+<p>Different hypervisors expect the device being assigned to be bound to different drivers. For example, QEMU's &quot;vfio&quot; backend requires the device to be bound to the driver &quot;vfio-pci&quot; or to a &quot;VFIO variant&quot; driver (this is a driver that supports the full API provided by vfio-pci, plus some other APIs to support things like live migration). The <i>--driver</i> parameter can be used to specify a particular driver (e.g. a device-specific VFIO variant driver) the device should be bound to. When <i>--driver</i> is omitted, the default driver for the hypervisor is used (&quot;vfio-pci&quot; for QEMU, &quot;pciback&quot; for Xen).</p> <h3>nodedev-dumpxml</h3>
+<p><b>Syntax:</b></p> 
+<pre>nodedev-dumpxml [--inactive] [--xpath EXPRESSION] [--wrap] device
+</pre>
+<p>Dump a &lt;device&gt; XML representation for the given node device, including such information as the device name, which bus owns the device, the vendor and product id, and any capabilities of the device usable by libvirt (such as whether device reset is supported). <i>device</i> can be either device name or wwn pair in &quot;wwnn,wwpn&quot; format (only works for HBA). An additional option affecting the XML dump may be used. <i>--inactive</i> tells virsh to dump the node device configuration that will be used on next start of the node device as opposed to the current node device configuration.</p>
+<p>If the <b>--xpath</b> argument provides an XPath expression, it will be evaluated against the output XML and only those matching nodes will be printed. The default behaviour is to print each matching node as a standalone document, however, for ease of additional processing, the <b>--wrap</b> argument will cause the matching node to be wrapped in a common root node.</p> <h3>nodedev-info</h3>
+<p><b>Syntax:</b></p> 
+<pre>nodedev-info device
+</pre>
+<p>Returns basic information about the <i>device</i> object.</p> <h3>nodedev-list</h3>
+<p><b>Syntax:</b></p> 
+<pre>nodedev-list [--cap capability] [--tree] [--inactive | --all] [--persistent | --transient]
+</pre>
+<p>List all of the devices available on the node that are known by libvirt. <i>cap</i> is used to filter the list by capability types, the types must be separated by comma, e.g. --cap pci,scsi. Valid capability types include 'system', 'pci', 'usb_device', 'usb', 'net', 'scsi_host', 'scsi_target', 'scsi', 'storage', 'fc_host', 'vports', 'scsi_generic', 'drm', 'mdev', 'mdev_types', 'ccw', 'ccwgroup', 'ccwgroup_member', 'css', 'ap_card', 'ap_queue', 'ap_matrix'. By default, only active devices are listed. <i>--inactive</i> is used to list only inactive devices, and <i>--all</i> is used to list both active and inactive devices. <i>--persistent</i> is used to list only persistent devices, and <i>--transient</i> is used to list only transient devices. Not providing <i>--persistent</i> or <i>--transient</i> will list all devices unless filtered otherwise. <i>--transient</i> is mutually exclusive with <i>--persistent</i> and <i>--inactive</i>. If <i>--tree</i> is used, the output is formatted in a tree representing parents of each node. <i>--tree</i> is mutually exclusive with all other options but <i>--all</i>.</p> <h3>nodedev-reattach</h3>
+<p><b>Syntax:</b></p> 
+<pre>nodedev-reattach nodedev
+</pre>
+<p>Declare that <i>nodedev</i> is no longer in use by any guests, and that the host can resume normal use of the device. This is done automatically for PCI devices in managed mode and USB devices, but must be done explicitly to match any explicit <b>nodedev-detach</b>.</p> <h3>nodedev-reset</h3>
+<p><b>Syntax:</b></p> 
+<pre>nodedev-reset nodedev
+</pre>
+<p>Trigger a device reset for <i>nodedev</i>, useful prior to transferring a node device between guest passthrough or the host. Libvirt will often do this action implicitly when required, but this command allows an explicit reset when needed.</p> <h3>nodedev-event</h3>
+<p><b>Syntax:</b></p> 
+<pre>nodedev-event {[nodedev] event [--loop] [--timeout seconds] [--timestamp] | --list}
+</pre>
+<p>Wait for a class of node device events to occur, and print appropriate details of events as they happen. The events can optionally be filtered by <i>nodedev</i>. Using <i>--list</i> as the only argument will provide a list of possible <i>event</i> values known by this client, although the connection might not allow registering for all these events.</p>
+<p>By default, this command is one-shot, and returns success once an event occurs; you can send SIGINT (usually via <b>Ctrl-C</b>) to quit immediately. If <i>--timeout</i> is specified, the command gives up waiting for events after <i>seconds</i> have elapsed. With <i>--loop</i>, the command prints all events until a timeout or interrupt key.</p>
+<p>When <i>--timestamp</i> is used, a human-readable timestamp will be printed before the event.</p> <h3>nodedev-autostart</h3>
+<p><b>Syntax:</b></p> 
+<pre>nodedev-autostart [--disable] device
+</pre>
+<p>Configure a device to be automatically started when the host machine boots or the parent device becomes available. With <i>--disable</i>, the device will be set to manual mode and will no longer be automatically started by the host. This command is only supported for persistently-defined mediated devices.</p> <h2>VIRTUAL NETWORK COMMANDS</h2>
+<p>The following commands manipulate networks. Libvirt has the capability to define virtual networks which can then be used by domains and linked to actual network devices. For more detailed information about this feature see the documentation at &lt;https://libvirt.org/formatnetwork.html&gt; . Many of the commands for virtual networks are similar to the ones used for domains, but the way to name a virtual network is either by its name or UUID.</p> <h3>net-autostart</h3>
+<p><b>Syntax:</b></p> 
+<pre>net-autostart network [--disable]
+</pre>
+<p>Configure a virtual network to be automatically started at boot. The <i>--disable</i> option disable autostarting.</p> <h3>net-create</h3>
+<p><b>Syntax:</b></p> 
+<pre>net-create file [--validate]
+</pre>
+<p>Create a transient (temporary) virtual network from an XML <i>file</i> and instantiate (start) the network. See the documentation at &lt;https://libvirt.org/formatnetwork.html&gt; to get a description of the XML network format used by libvirt.</p>
+<p>Optionally, the format of the input XML file can be validated against an internal RNG schema with <i>--validate</i>.</p> <h3>net-define</h3>
+<p><b>Syntax:</b></p> 
+<pre>net-define file [--validate]
+</pre>
+<p>Define an inactive persistent virtual network or modify an existing persistent one from the XML <i>file</i>. Optionally, the format of the input XML file can be validated against an internal RNG schema with <i>--validate</i>.</p> <h3>net-desc</h3>
+<p><b>Syntax:</b></p> 
+<pre>net-desc network [[--live] [--config] |
+   [--current]] [--title] [--edit] [--new-desc
+   New description or title message]
+</pre>
+<p>Show or modify description and title of a network. These values are user fields that allow storing arbitrary textual data to allow easy identification of networks. Title should be short, although it's not enforced. (See also <b>net-metadata</b> that works with XML based network metadata.)</p>
+<p>Flags <i>--live</i> or <i>--config</i> select whether this command works on live or persistent definitions of the network. If both <i>--live</i> and <i>--config</i> are specified, the <i>--config</i> option takes precedence on getting the current description and both live configuration and config are updated while setting the description. <i>--current</i> is exclusive and implied if none of these was specified.</p>
+<p>Flag <i>--edit</i> specifies that an editor with the contents of current description or title should be opened and the contents saved back afterwards.</p>
+<p>Flag <i>--title</i> selects operation on the title field instead of description.</p>
+<p>If neither of <i>--edit</i> and <i>--new-desc</i> are specified the note or description is displayed instead of being modified.</p> <h3>net-destroy</h3>
+<p><b>Syntax:</b></p> 
+<pre>net-destroy network
+</pre>
+<p>Destroy (stop) a given transient or persistent virtual network specified by its name or UUID. This takes effect immediately.</p> <h3>net-dumpxml</h3>
+<p><b>Syntax:</b></p> 
+<pre>net-dumpxml [--inactive] [--xpath EXPRESSION] [--wrap] network
+</pre>
+<p>Output the virtual network information as an XML dump to stdout. If <i>--inactive</i> is specified, then physical functions are not expanded into their associated virtual functions.</p>
+<p>If the <b>--xpath</b> argument provides an XPath expression, it will be evaluated against the output XML and only those matching nodes will be printed. The default behaviour is to print each matching node as a standalone document, however, for ease of additional processing, the <b>--wrap</b> argument will cause the matching node to be wrapped in a common root node.</p> <h3>net-edit</h3>
+<p><b>Syntax:</b></p> 
+<pre>net-edit network
+</pre>
+<p>Edit the XML configuration file for a network.</p>
+<p>This is equivalent to:</p> 
+<pre>virsh net-dumpxml --inactive network &gt; network.xml
+vi network.xml (or make changes with your other text editor)
+virsh net-define network.xml
+</pre>
+<p>except that it does some error checking.</p>
+<p>The editor used can be supplied by the <b>$VISUAL</b> or <b>$EDITOR</b> environment variables, and defaults to <b>vi</b>.</p> <h3>net-event</h3>
+<p><b>Syntax:</b></p> 
+<pre>net-event {[network] event [--loop] [--timeout seconds] [--timestamp] | --list}
+</pre>
+<p>Wait for a class of network events to occur, and print appropriate details of events as they happen. The events can optionally be filtered by <i>network</i>. Using <i>--list</i> as the only argument will provide a list of possible <i>event</i> values known by this client, although the connection might not allow registering for all these events.</p>
+<p>By default, this command is one-shot, and returns success once an event occurs; you can send SIGINT (usually via <b>Ctrl-C</b>) to quit immediately. If <i>--timeout</i> is specified, the command gives up waiting for events after <i>seconds</i> have elapsed. With <i>--loop</i>, the command prints all events until a timeout or interrupt key.</p>
+<p>When <i>--timestamp</i> is used, a human-readable timestamp will be printed before the event.</p> <h3>net-info</h3>
+<p><b>Syntax:</b></p> 
+<pre>net-info network
+</pre>
+<p>Returns basic information about the <i>network</i> object.</p> <h3>net-list</h3>
+<p><b>Syntax:</b></p> 
+<pre>net-list [--inactive | --all]
+   { [--table] | --name | --uuid }
+   [--persistent] [&lt;--transient&gt;]
+   [--autostart] [&lt;--no-autostart&gt;]
+   [--title]
+</pre>
+<p>Returns the list of active networks, if <i>--all</i> is specified this will also include defined but inactive networks, if <i>--inactive</i> is specified only the inactive ones will be listed. You may also want to filter the returned networks by <i>--persistent</i> to list the persistent ones, <i>--transient</i> to list the transient ones, <i>--autostart</i> to list the ones with autostart enabled, and <i>--no-autostart</i> to list the ones with autostart disabled.</p>
+<p>If <i>--name</i> is specified, network names are printed instead of the table formatted one per line. If <i>--uuid</i> is specified network's UUID's are printed instead of names. Flag <i>--table</i> specifies that the legacy table-formatted output should be used. This is the default. All of these are mutually exclusive.</p>
+<p>If <i>--title</i> is specified, then the short network description (title) is printed in an extra column. This flag is usable only with the default <i>--table</i> output.</p>
+<p>NOTE: When talking to older servers, this command is forced to use a series of API calls with an inherent race, where a pool might not be listed or might appear more than once if it changed state between calls while the list was being collected. Newer servers do not have this problem.</p> <h3>net-metadata</h3>
+<p><b>Syntax:</b></p> 
+<pre>net-metadata network [[--live] [--config] | [--current]]
+   [--edit] [uri] [key] [set] [--remove]
+</pre>
+<p>Show or modify custom XML metadata of a network. The metadata is a user defined XML that allows storing arbitrary XML data in the network definition. Multiple separate custom metadata pieces can be stored in the network XML. The pieces are identified by a private XML namespace provided via the <i>uri</i> argument. (See also <b>net-desc</b> that works with textual metadata of a network, such as title and description.)</p>
+<p>Flags <i>--live</i> or <i>--config</i> select whether this command works on live or persistent definitions of the network. If both <i>--live</i> and <i>--config</i> are specified, the <i>--config</i> option takes precedence on getting the current description and both live configuration and config are updated while setting the description. <i>--current</i> is exclusive and implied if none of these was specified.</p>
+<p>Flag <i>--remove</i> specifies that the metadata element specified by the <i>uri</i> argument should be removed rather than updated.</p>
+<p>Flag <i>--edit</i> specifies that an editor with the metadata identified by the <i>uri</i> argument should be opened and the contents saved back afterwards. Otherwise the new contents can be provided via the <i>set</i> argument.</p>
+<p>When setting metadata via <i>--edit</i> or <i>set</i> the <i>key</i> argument must be specified and is used to prefix the custom elements to bind them to the private namespace.</p>
+<p>If neither of <i>--edit</i> and <i>set</i> are specified the XML metadata corresponding to the <i>uri</i> namespace is displayed instead of being modified.</p> <h3>net-name</h3>
+<p><b>Syntax:</b></p> 
+<pre>net-name network-UUID
+</pre>
+<p>Convert a network UUID to network name.</p> <h3>net-start</h3>
+<p><b>Syntax:</b></p> 
+<pre>net-start network
+</pre>
+<p>Start a (previously defined) inactive network.</p> <h3>net-undefine</h3>
+<p><b>Syntax:</b></p> 
+<pre>net-undefine network
+</pre>
+<p>Undefine the configuration for a persistent network. If the network is active, make it transient.</p> <h3>net-uuid</h3>
+<p><b>Syntax:</b></p> 
+<pre>net-uuid network-name
+</pre>
+<p>Convert a network name to network UUID.</p> <h3>net-update</h3>
+<p><b>Syntax:</b></p> 
+<pre>net-update network command section xml
+   [--parent-index index] [[--live] [--config] | [--current]]
+</pre>
+<p>Update the given section of an existing network definition, with the changes optionally taking effect immediately, without needing to destroy and re-start the network.</p>
+<p><i>command</i> is one of &quot;add-first&quot;, &quot;add-last&quot;, &quot;add&quot; (a synonym for add-last), &quot;delete&quot;, or &quot;modify&quot;.</p>
+<p><i>section</i> is one of &quot;bridge&quot;, &quot;domain&quot;, &quot;ip&quot;, &quot;ip-dhcp-host&quot;, &quot;ip-dhcp-range&quot;, &quot;forward&quot;, &quot;forward-interface&quot;, &quot;forward-pf&quot;, &quot;portgroup&quot;, &quot;dns-host&quot;, &quot;dns-txt&quot;, or &quot;dns-srv&quot;, each section being named by a concatenation of the xml element hierarchy leading to the element being changed. For example, &quot;ip-dhcp-host&quot; will change a &lt;host&gt; element that is contained inside a &lt;dhcp&gt; element inside an &lt;ip&gt; element of the network.</p>
+<p><i>xml</i> is either the text of a complete xml element of the type being changed (e.g. &quot;&lt;host mac=&quot;00:11:22:33:44:55' ip='1.2.3.4'/&gt;&quot;, or the name of a file that contains a complete xml element. Disambiguation is done by looking at the first character of the provided text - if the first character is &quot;&lt;&quot;, it is xml text, if the first character is not &quot;&lt;&quot;, it is the name of a file that contains the xml text to be used.</p>
+<p>The <i>--parent-index</i> option is used to specify which of several parent elements the requested element is in (0-based). For example, a dhcp &lt;host&gt; element could be in any one of multiple &lt;ip&gt; elements in the network; if a parent-index isn't provided, the &quot;most appropriate&quot; &lt;ip&gt; element will be selected (usually the only one that already has a &lt;dhcp&gt; element), but if <i>--parent-index</i> is given, that particular instance of &lt;ip&gt; will get the modification.</p>
+<p>If <i>--live</i> is specified, affect a running network. If <i>--config</i> is specified, affect the next startup of a persistent network. If <i>--current</i> is specified, it is equivalent to either <i>--live</i> or <i>--config</i>, depending on the current state of the guest. Both <i>--live</i> and <i>--config</i> flags may be given, but <i>--current</i> is exclusive. Not specifying any flag is the same as specifying <i>--current</i>.</p> <h3>net-dhcp-leases</h3>
+<p><b>Syntax:</b></p> 
+<pre>net-dhcp-leases network [mac]
+</pre>
+<p>Get a list of dhcp leases for all network interfaces connected to the given virtual <i>network</i> or limited output just for one interface if <i>mac</i> is specified.</p> <h2>NETWORK PORT COMMANDS</h2>
+<p>The following commands manipulate network ports. Libvirt virtual networks have ports created when a virtual machine has a virtual network interface added. In general there should be no need to use any of the commands here, since the hypervisor drivers run these commands are the right point in a virtual machine's lifecycle. They can be useful for debugging problems and / or recovering from bugs / stale state.</p> <h3>net-port-list</h3>
+<p><b>Syntax:</b></p> 
+<pre>net-port-list { [--table] | --uuid } network
+</pre>
+<p>List all network ports recorded against the network.</p>
+<p>If <i>--uuid</i> is specified network ports' UUID's are printed instead of a table. Flag <i>--table</i> specifies that the legacy table-formatted output should be used. This is the default. All of these are mutually exclusive.</p> <h3>net-port-create</h3>
+<p><b>Syntax:</b></p> 
+<pre>net-port-create network file [--validate]
+</pre>
+<p>Allocate a new network port reserving resources based on the port description. Optionally, the format of the input XML file can be validated against an internal RNG schema with <i>--validate</i>.</p> <h3>net-port-dumpxml</h3>
+<p><b>Syntax:</b></p> 
+<pre>net-port-dumpxml [--xpath EXPRESSION] [--wrap] network port
+</pre>
+<p>Output the network port information as an XML dump to stdout.</p>
+<p>If the <b>--xpath</b> argument provides an XPath expression, it will be evaluated against the output XML and only those matching nodes will be printed. The default behaviour is to print each matching node as a standalone document, however, for ease of additional processing, the <b>--wrap</b> argument will cause the matching node to be wrapped in a common root node.</p> <h3>net-port-delete</h3>
+<p><b>Syntax:</b></p> 
+<pre>net-port-delete network port
+</pre>
+<p>Delete record of the network port and release its resources</p> <h2>INTERFACE COMMANDS</h2>
+<p>The following commands manipulate host interfaces. Often, these host interfaces can then be used by name within domain &lt;interface&gt; elements (such as a system-created bridge interface), but there is no requirement that host interfaces be tied to any particular guest configuration XML at all.</p>
+<p>Many of the commands for host interfaces are similar to the ones used for domains, and the way to name an interface is either by its name or its MAC address. However, using a MAC address for an <i>iface</i> argument only works when that address is unique (if an interface and a bridge share the same MAC address, which is often the case, then using that MAC address results in an error due to ambiguity, and you must resort to a name instead).</p> <h3>iface-bridge</h3>
+<p><b>Syntax:</b></p> 
+<pre>iface-bridge interface bridge [--no-stp] [delay] [--no-start]
+</pre>
+<p>Create a bridge device named <i>bridge</i>, and attach the existing network device <i>interface</i> to the new bridge. The new bridge defaults to starting immediately, with STP enabled and a delay of 0; these settings can be altered with <i>--no-stp</i>, <i>--no-start</i>, and an integer number of seconds for <i>delay</i>. All IP address configuration of <i>interface</i> will be moved to the new bridge device.</p>
+<p>See also <b>iface-unbridge</b> for undoing this operation.</p> <h3>iface-define</h3>
+<p><b>Syntax:</b></p> 
+<pre>iface-define file [--validate]
+</pre>
+<p>Define an inactive persistent physical host interface or modify an existing persistent one from the XML <i>file</i>. Optionally, the format of the input XML file can be validated against an internal RNG schema with <i>--validate</i>.</p> <h3>iface-destroy</h3>
+<p><b>Syntax:</b></p> 
+<pre>iface-destroy interface
+</pre>
+<p>Destroy (stop) a given host interface, such as by running &quot;if-down&quot; to disable that interface from active use. This takes effect immediately.</p> <h3>iface-dumpxml</h3>
+<p><b>Syntax:</b></p> 
+<pre>iface-dumpxml [--inactive] [--xpath EXPRESSION] [--wrap] interface
+</pre>
+<p>Output the host interface information as an XML dump to stdout. If <i>--inactive</i> is specified, then the output reflects the persistent state of the interface that will be used the next time it is started.</p>
+<p>If the <b>--xpath</b> argument provides an XPath expression, it will be evaluated against the output XML and only those matching nodes will be printed. The default behaviour is to print each matching node as a standalone document, however, for ease of additional processing, the <b>--wrap</b> argument will cause the matching node to be wrapped in a common root node.</p> <h3>iface-edit</h3>
+<p><b>Syntax:</b></p> 
+<pre>iface-edit interface
+</pre>
+<p>Edit the XML configuration file for a host interface.</p>
+<p>This is equivalent to:</p> 
+<pre>virsh iface-dumpxml iface &gt; iface.xml
+vi iface.xml (or make changes with your other text editor)
+virsh iface-define iface.xml
+</pre>
+<p>except that it does some error checking.</p>
+<p>The editor used can be supplied by the <b>$VISUAL</b> or <b>$EDITOR</b> environment variables, and defaults to <b>vi</b>.</p> <h3>iface-list</h3>
+<p><b>Syntax:</b></p> 
+<pre>iface-list [--inactive | --all]
+</pre>
+<p>Returns the list of active host interfaces. If <i>--all</i> is specified this will also include defined but inactive interfaces. If <i>--inactive</i> is specified only the inactive ones will be listed.</p> <h3>iface-name</h3>
+<p><b>Syntax:</b></p> 
+<pre>iface-name interface
+</pre>
+<p>Convert a host interface MAC to interface name, if the MAC address is unique among the host's interfaces.</p>
+<p><i>interface</i> specifies the interface MAC address.</p> <h3>iface-mac</h3>
+<p><b>Syntax:</b></p> 
+<pre>iface-mac interface
+</pre>
+<p>Convert a host interface name to MAC address.</p>
+<p><i>interface</i> specifies the interface name.</p> <h3>iface-start</h3>
+<p><b>Syntax:</b></p> 
+<pre>iface-start interface
+</pre>
+<p>Start a (previously defined) host interface, such as by running &quot;if-up&quot;.</p> <h3>iface-unbridge</h3>
+<p><b>Syntax:</b></p> 
+<pre>iface-unbridge bridge [--no-start]
+</pre>
+<p>Tear down a bridge device named <i>bridge</i>, releasing its underlying interface back to normal usage, and moving all IP address configuration from the bridge device to the underlying device. The underlying interface is restarted unless <i>--no-start</i> is present; this flag is present for symmetry, but generally not recommended.</p>
+<p>See also <b>iface-bridge</b> for creating a bridge.</p> <h3>iface-undefine</h3>
+<p><b>Syntax:</b></p> 
+<pre>iface-undefine interface
+</pre>
+<p>Undefine the configuration for an inactive host interface.</p> <h3>iface-begin</h3>
+<p><b>Syntax:</b></p> 
+<pre>iface-begin
+</pre>
+<p>Create a snapshot of current host interface settings, which can later be committed (<i>iface-commit</i>) or restored (<i>iface-rollback</i>). If a snapshot already exists, then this command will fail until the previous snapshot has been committed or restored. Undefined behavior results if any external changes are made to host interfaces outside of the libvirt API between the beginning of a snapshot and its eventual commit or rollback.</p> <h3>iface-commit</h3>
+<p><b>Syntax:</b></p> 
+<pre>iface-commit
+</pre>
+<p>Declare all changes since the last <i>iface-begin</i> as working, and delete the rollback point. If no interface snapshot has already been started, then this command will fail.</p> <h3>iface-rollback</h3>
+<p><b>Syntax:</b></p> 
+<pre>iface-rollback
+</pre>
+<p>Revert all host interface settings back to the state recorded in the last <i>iface-begin</i>. If no interface snapshot has already been started, then this command will fail. Rebooting the host also serves as an implicit rollback point.</p> <h2>STORAGE POOL COMMANDS</h2>
+<p>The following commands manipulate storage pools. Libvirt has the capability to manage various storage solutions, including files, raw partitions, and domain-specific formats, used to provide the storage volumes visible as devices within virtual machines. For more detailed information about this feature, see the documentation at &lt;https://libvirt.org/formatstorage.html&gt; . Many of the commands for pools are similar to the ones used for domains.</p> <h3>find-storage-pool-sources</h3>
+<p><b>Syntax:</b></p> 
+<pre>find-storage-pool-sources type [srcSpec]
+</pre>
+<p>Returns XML describing all possible available storage pool sources that could be used to create or define a storage pool of a given <i>type</i>. If <i>srcSpec</i> is provided, it is a file that contains XML to further restrict the query for pools.</p>
+<p>Not all storage pools support discovery in this manner. Furthermore, for those that do support discovery, only specific XML elements are required in order to return valid data, while other elements and even attributes of some elements are ignored since they are not necessary to find the pool based on the search criteria. The following lists the supported <i>type</i> options and the expected minimal XML elements used to perform the search.</p>
+<p>For a &quot;netfs&quot; or &quot;gluster&quot; pool, the minimal expected XML required is the &lt;host&gt; element with a &quot;name&quot; attribute describing the IP address or hostname to be used to find the pool. The &quot;port&quot; attribute will be ignored as will any other provided XML elements in <i>srcSpec</i>.</p>
+<p>For a &quot;logical&quot; pool, the contents of the <i>srcSpec</i> file are ignored, although if provided the file must at least exist.</p>
+<p>For an &quot;iscsi&quot; or &quot;iscsi-direct&quot; pool, the minimal expect XML required is the &lt;host&gt; element with a &quot;name&quot; attribute describing the IP address or hostname to be used to find the pool (the iSCSI server address). Optionally, the &quot;port&quot; attribute may be provided, although it will default to 3260. Optionally, an &lt;initiator&gt; XML element with a &quot;name&quot; attribute may be provided to further restrict the iSCSI target search to a specific initiator for multi-iqn iSCSI storage pools.</p> <h3>find-pool-sources-as</h3>
+<p><b>Syntax:</b></p> 
+<pre>find-storage-pool-sources-as type [host] [port] [initiator]
+</pre>
+<p>Rather than providing <i>srcSpec</i> XML file for <b>find-storage-pool-sources</b> use this command option in order to have virsh generate the query XML file using the optional arguments. The command will return the same output XML as <b>find-storage-pool-sources</b>.</p>
+<p>Use <i>host</i> to describe a specific host to use for networked storage, such as netfs, gluster, and iscsi <i>type</i> pools.</p>
+<p>Use <i>port</i> to further restrict which networked port to utilize for the connection if required by the specific storage backend, such as iscsi.</p>
+<p>Use <i>initiator</i> to further restrict the iscsi <i>type</i> pool searches to specific target initiators.</p> <h3>pool-autostart</h3>
+<p><b>Syntax:</b></p> 
+<pre>pool-autostart pool-or-uuid [--disable]
+</pre>
+<p>Configure whether <i>pool</i> should automatically start at boot.</p> <h3>pool-build</h3>
+<p><b>Syntax:</b></p> 
+<pre>pool-build pool-or-uuid [--overwrite] [--no-overwrite]
+</pre>
+<p>Build a given pool.</p>
+<p>Options <i>--overwrite</i> and <i>--no-overwrite</i> can only be used for <b>pool-build</b> a filesystem, disk, or logical pool.</p>
+<p>For a file system pool if neither flag is specified, then <b>pool-build</b> just makes the target path directory and no attempt to run mkfs on the target volume device. If <i>--no-overwrite</i> is specified, it probes to determine if a filesystem already exists on the target device, returning an error if one exists or using mkfs to format the target device if not. If <i>--overwrite</i> is specified, mkfs is always executed and any existing data on the target device is overwritten unconditionally.</p>
+<p>For a disk pool, if neither of them is specified or <i>--no-overwrite</i> is specified, <b>pool-build</b> will check the target volume device for existing filesystems or partitions before attempting to write a new label on the target volume device. If the target volume device already has a label, the command will fail. If <i>--overwrite</i> is specified, then no check will be made on the target volume device prior to writing a new label. Writing of the label uses the pool source format type or &quot;dos&quot; if not specified.</p>
+<p>For a logical pool, if neither of them is specified or <i>--no-overwrite</i> is specified, <b>pool-build</b> will check the target volume devices for existing filesystems or partitions before attempting to initialize and format each device for usage by the logical pool. If any target volume device already has a label, the command will fail. If <i>--overwrite</i> is specified, then no check will be made on the target volume devices prior to initializing and formatting each device. Once all the target volume devices are properly formatted via pvcreate, the volume group will be created using all the devices.</p> <h3>pool-create</h3>
+<p><b>Syntax:</b></p> 
+<pre>pool-create file [--build] [[--overwrite] | [--no-overwrite]]
+</pre>
+<p>Create and start a pool object from the XML <i>file</i>.</p>
+<p>[<i>--build</i>] [[<i>--overwrite</i>] | [<i>--no-overwrite</i>]] perform a <b>pool-build</b> after creation in order to remove the need for a follow-up command to build the pool. The <i>--overwrite</i> and <i>--no-overwrite</i> flags follow the same rules as <b>pool-build</b>. If just <i>--build</i> is provided, then <b>pool-build</b> is called with no flags.</p> <h3>pool-create-as</h3>
+<p><b>Syntax:</b></p> 
+<pre>pool-create-as name type
+   [--source-host hostname] [--source-path path] [--source-dev path]
+   [--source-name name] [--target path] [--source-format format]
+   [--source-initiator initiator-iqn]
+   [--auth-type authtype --auth-username username
+   [--secret-usage usage | --secret-uuid uuid]]
+   [--source-protocol-ver ver]
+   [[--adapter-name name] | [--adapter-wwnn wwnn --adapter-wwpn wwpn]
+   [--adapter-parent parent |
+   --adapter-parent-wwnn parent_wwnn adapter-parent-wwpn parent_wwpn |
+   --adapter-parent-fabric-wwn parent_fabric_wwn]]
+   [--build] [[--overwrite] | [--no-overwrite]] [--print-xml]
+</pre>
+<p>Create and start a pool object <i>name</i> from the raw parameters. If <i>--print-xml</i> is specified, then print the XML of the pool object without creating the pool. Otherwise, the pool has the specified <i>type</i>. When using <b>pool-create-as</b> for a pool of <i>type</i> &quot;disk&quot;, the existing partitions found on the <i>--source-dev path</i> will be used to populate the disk pool. Therefore, it is suggested to use <b>pool-define-as</b> and <b>pool-build</b> with the <i>--overwrite</i> in order to properly initialize the disk pool.</p>
+<p>[<i>--source-host hostname</i>] provides the source hostname for pools backed by storage from a remote server (pool types netfs, iscsi, rbd, sheepdog, gluster).</p>
+<p>[<i>--source-path path</i>] provides the source directory path for pools backed by directories (pool type dir).</p>
+<p>[<i>--source-dev path</i>] provides the source path for pools backed by physical devices (pool types fs, logical, disk, iscsi, zfs).</p>
+<p>[<i>--source-name name</i>] provides the source name for pools backed by storage from a named element (pool types logical, rbd, sheepdog, gluster).</p>
+<p>[<i>--target path</i>] is the path for the mapping of the storage pool into the host file system.</p>
+<p>[<i>--source-format format</i>] provides information about the format of the pool (pool types fs, netfs, disk, logical).</p>
+<p>[<i>--source-initiator initiator-iqn</i>] provides the initiator iqn for iscsi connection of the pool (pool type iscsi-direct).</p>
+<p>[<i>--auth-type authtype</i> <i>--auth-username username</i> [<i>--secret-usage usage</i> | <i>--secret-uuid uuid</i>]] provides the elements required to generate authentication credentials for the storage pool. The <i>authtype</i> is either chap for iscsi <i>type</i> pools or ceph for rbd <i>type</i> pools. Either the secret <i>usage</i> or <i>uuid</i> value may be provided, but not both.</p>
+<p>[<i>--source-protocol-ver ver</i>] provides the NFS protocol version number used to contact the server's NFS service via nfs mount option 'nfsvers=n'. It is expect the <i>ver</i> value is an unsigned integer.</p>
+<p>[<i>--adapter-name name</i>] defines the scsi_hostN adapter name to be used for the scsi_host adapter type pool.</p>
+<p>[<i>--adapter-wwnn wwnn</i> <i>--adapter-wwpn wwpn</i> [<i>--adapter-parent parent</i> | <i>--adapter-parent-wwnn parent_wwnn</i> <i>adapter-parent-wwpn parent_wwpn</i> | <i>--adapter-parent-fabric-wwn parent_fabric_wwn</i>]] defines the wwnn and wwpn to be used for the fc_host adapter type pool. Optionally provide the parent scsi_hostN node device to be used for the vHBA either by parent name, parent_wwnn and parent_wwpn, or parent_fabric_wwn. The parent name could change between reboots if the hardware environment changes, so providing the parent_wwnn and parent_wwpn ensure usage of the same physical HBA even if the scsi_hostN node device changes. Usage of the parent_fabric_wwn allows a bit more flexibility to choose an HBA on the same storage fabric in order to define the pool.</p>
+<p>[<i>--build</i>] [[<i>--overwrite</i>] | [<i>--no-overwrite</i>]] perform a <b>pool-build</b> after creation in order to remove the need for a follow-up command to build the pool. The <i>--overwrite</i> and <i>--no-overwrite</i> flags follow the same rules as <b>pool-build</b>. If just <i>--build</i> is provided, then <b>pool-build</b> is called with no flags.</p>
+<p>For a &quot;logical&quot; pool only [<i>--name</i>] needs to be provided. The [<i>--source-name</i>] if provided must match the Volume Group name. If not provided, one will be generated using the [<i>--name</i>]. If provided the [<i>--target</i>] is ignored and a target source is generated using the [<i>--source-name</i>] (or as generated from the [<i>--name</i>]).</p> <h3>pool-define</h3>
+<p><b>Syntax:</b></p> 
+<pre>pool-define file [--validate]
+</pre>
+<p>Define an inactive persistent storage pool or modify an existing persistent one from the XML <i>file</i>. Optionally, the format of the input XML file can be validated against an internal RNG schema with <i>--validate</i>.</p> <h3>pool-define-as</h3>
+<p><b>Syntax:</b></p> 
+<pre>pool-define-as name type
+   [--source-host hostname] [--source-path path] [--source-dev path]
+   [*--source-name name*] [*--target path*] [*--source-format format*]
+   [--source-initiator initiator-iqn]
+   [*--auth-type authtype* *--auth-username username*
+   [*--secret-usage usage* | *--secret-uuid uuid*]]
+   [*--source-protocol-ver ver*]
+   [[*--adapter-name name*] | [*--adapter-wwnn* *--adapter-wwpn*]
+   [*--adapter-parent parent*]] [*--print-xml*]
+</pre>
+<p>Create, but do not start, a pool object <i>name</i> from the raw parameters. If <i>--print-xml</i> is specified, then print the XML of the pool object without defining the pool. Otherwise, the pool has the specified <i>type</i>.</p>
+<p>Use the same arguments as <b>pool-create-as</b>, except for the <i>--build</i>, <i>--overwrite</i>, and <i>--no-overwrite</i> options.</p> <h3>pool-destroy</h3>
+<p><b>Syntax:</b></p> 
+<pre>pool-destroy pool-or-uuid
+</pre>
+<p>Destroy (stop) a given <i>pool</i> object. Libvirt will no longer manage the storage described by the pool object, but the raw data contained in the pool is not changed, and can be later recovered with <b>pool-create</b>.</p> <h3>pool-delete</h3>
+<p><b>Syntax:</b></p> 
+<pre>pool-delete pool-or-uuid
+</pre>
+<p>Destroy the resources used by a given <i>pool</i> object. This operation is non-recoverable. The <i>pool</i> object will still exist after this command, ready for the creation of new storage volumes.</p> <h3>pool-dumpxml</h3>
+<p><b>Syntax:</b></p> 
+<pre>pool-dumpxml [--inactive] [--xpath EXPRESSION] [--wrap] pool-or-uuid
+</pre>
+<p>Returns the XML information about the <i>pool</i> object. <i>--inactive</i> tells virsh to dump pool configuration that will be used on next start of the pool as opposed to the current pool configuration.</p>
+<p>If the <b>--xpath</b> argument provides an XPath expression, it will be evaluated against the output XML and only those matching nodes will be printed. The default behaviour is to print each matching node as a standalone document, however, for ease of additional processing, the <b>--wrap</b> argument will cause the matching node to be wrapped in a common root node.</p> <h3>pool-edit</h3>
+<p><b>Syntax:</b></p> 
+<pre>pool-edit pool-or-uuid
+</pre>
+<p>Edit the XML configuration file for a storage pool.</p>
+<p>This is equivalent to:</p> 
+<pre>virsh pool-dumpxml pool &gt; pool.xml
+vi pool.xml (or make changes with your other text editor)
+virsh pool-define pool.xml
+</pre>
+<p>except that it does some error checking.</p>
+<p>The editor used can be supplied by the <b>$VISUAL</b> or <b>$EDITOR</b> environment variables, and defaults to <b>vi</b>.</p> <h3>pool-info</h3>
+<p><b>Syntax:</b></p> 
+<pre>pool-info [--bytes] pool-or-uuid
+</pre>
+<p>Returns basic information about the <i>pool</i> object. If <i>--bytes</i> is specified the sizes of basic info are not converted to human friendly units.</p> <h3>pool-list</h3>
+<p><b>Syntax:</b></p> 
+<pre>pool-list [--inactive] [--all]
+   [--persistent] [--transient]
+   [--autostart] [--no-autostart]
+   [[--details] [--uuid]
+   [--name] [&lt;type&gt;]
+</pre>
+<p>List pool objects known to libvirt. By default, only active pools are listed; <i>--inactive</i> lists just the inactive pools, and <i>--all</i> lists all pools.</p>
+<p>In addition, there are several sets of filtering flags. <i>--persistent</i> is to list the persistent pools, <i>--transient</i> is to list the transient pools. <i>--autostart</i> lists the autostarting pools, <i>--no-autostart</i> lists the pools with autostarting disabled. If <i>--uuid</i> is specified only pool's UUIDs are printed. If <i>--name</i> is specified only pool's names are printed. If both <i>--name</i> and <i>--uuid</i> are specified, pool's UUID and names are printed side by side without any header. Option <i>--details</i> is mutually exclusive with options <i>--uuid</i> and <i>--name</i>.</p>
+<p>You may also want to list pools with specified types using <i>type</i>, the pool types must be separated by comma, e.g. --type dir,disk. The valid pool types include 'dir', 'fs', 'netfs', 'logical', 'disk', 'iscsi', 'scsi', 'mpath', 'rbd', 'sheepdog', 'gluster', 'zfs', 'vstorage' and 'iscsi-direct'.</p>
+<p>The <i>--details</i> option instructs virsh to additionally display pool persistence and capacity related information where available.</p>
+<p>NOTE: When talking to older servers, this command is forced to use a series of API calls with an inherent race, where a pool might not be listed or might appear more than once if it changed state between calls while the list was being collected. Newer servers do not have this problem.</p> <h3>pool-name</h3>
+<p><b>Syntax:</b></p> 
+<pre>pool-name uuid
+</pre>
+<p>Convert the <i>uuid</i> to a pool name.</p> <h3>pool-refresh</h3>
+<p><b>Syntax:</b></p> 
+<pre>pool-refresh pool-or-uuid
+</pre>
+<p>Refresh the list of volumes contained in <i>pool</i>.</p> <h3>pool-start</h3>
+<p><b>Syntax:</b></p> 
+<pre>pool-start pool-or-uuid [--build] [[--overwrite] | [--no-overwrite]]
+</pre>
+<p>Start the storage <i>pool</i>, which is previously defined but inactive.</p>
+<p>[<i>--build</i>] [[<i>--overwrite</i>] | [<i>--no-overwrite</i>]] perform a <b>pool-build</b> prior to <b>pool-start</b> to ensure the pool environment is in an expected state rather than needing to run the build command prior to startup. The <i>--overwrite</i> and <i>--no-overwrite</i> flags follow the same rules as <b>pool-build</b>. If just <i>--build</i> is provided, then <b>pool-build</b> is called with no flags.</p>
+<p><b>Note</b>: A storage pool that relies on remote resources such as an &quot;iscsi&quot; or a (v)HBA backed &quot;scsi&quot; pool may need to be refreshed multiple times in order to have all the volumes detected (see <b>pool-refresh</b>). This is because the corresponding volume devices may not be present in the host's filesystem during the initial pool startup or the current refresh attempt. The number of refresh retries is dependent upon the network connection and the time the host takes to export the corresponding devices.</p> <h3>pool-undefine</h3>
+<p><b>Syntax:</b></p> 
+<pre>pool-undefine pool-or-uuid
+</pre>
+<p>Undefine the configuration for an inactive <i>pool</i>.</p> <h3>pool-uuid</h3>
+<p><b>Syntax:</b></p> 
+<pre>pool-uuid pool
+</pre>
+<p>Returns the UUID of the named <i>pool</i>.</p> <h3>pool-event</h3>
+<p><b>Syntax:</b></p> 
+<pre>pool-event {[pool] event [--loop] [--timeout seconds] [--timestamp] | --list}
+</pre>
+<p>Wait for a class of storage pool events to occur, and print appropriate details of events as they happen. The events can optionally be filtered by <i>pool</i>. Using <i>--list</i> as the only argument will provide a list of possible <i>event</i> values known by this client, although the connection might not allow registering for all these events.</p>
+<p>By default, this command is one-shot, and returns success once an event occurs; you can send SIGINT (usually via <b>Ctrl-C</b>) to quit immediately. If <i>--timeout</i> is specified, the command gives up waiting for events after <i>seconds</i> have elapsed. With <i>--loop</i>, the command prints all events until a timeout or interrupt key.</p>
+<p>When <i>--timestamp</i> is used, a human-readable timestamp will be printed before the event.</p> <h2>VOLUME COMMANDS</h2> <h3>vol-create</h3>
+<p><b>Syntax:</b></p> 
+<pre>vol-create pool-or-uuid FILE [--prealloc-metadata] [--validate]
+</pre>
+<p>Create a volume from an XML &lt;file&gt;.</p>
+<p><i>pool-or-uuid</i> is the name or UUID of the storage pool to create the volume in.</p>
+<p><i>FILE</i> is the XML &lt;file&gt; with the volume definition. An easy way to create the XML &lt;file&gt; is to use the <b>vol-dumpxml</b> command to obtain the definition of a pre-existing volume.</p>
+<p>[<i>--prealloc-metadata</i>] preallocate metadata (for qcow2 images which don't support full allocation). This option creates a sparse image file with metadata, resulting in higher performance compared to images with no preallocation and only slightly higher initial disk space usage.</p>
+<p>If <i>--validate</i> is specified, validates the format of the XML document against an internal RNG schema.</p>
+<p><b>Example:</b></p> 
+<pre>virsh vol-dumpxml --pool storagepool1 appvolume1 &gt; newvolume.xml
+vi newvolume.xml (or make changes with your other text editor)
+virsh vol-create differentstoragepool newvolume.xml
+</pre>
+<h3>vol-create-from</h3>
+<p><b>Syntax:</b></p> 
+<pre>vol-create-from pool-or-uuid FILE vol-name-or-key-or-path
+   [--inputpool pool-or-uuid]  [--prealloc-metadata] [--reflink] [--validate]
+</pre>
+<p>Create a volume, using another volume as input.</p>
+<p><i>pool-or-uuid</i> is the name or UUID of the storage pool to create the volume in.</p>
+<p><i>FILE</i> is the XML &lt;file&gt; with the volume definition.</p>
+<p><i>vol-name-or-key-or-path</i> is the name or key or path of the source volume.</p>
+<p><i>--inputpool</i> <i>pool-or-uuid</i> is the name or uuid of the storage pool the source volume is in.</p>
+<p>[<i>--prealloc-metadata</i>] preallocate metadata (for qcow2 images which don't support full allocation). This option creates a sparse image file with metadata, resulting in higher performance compared to images with no preallocation and only slightly higher initial disk space usage.</p>
+<p>When <i>--reflink</i> is specified, perform a COW lightweight copy, where the data blocks are copied only when modified. If this is not possible, the copy fails.</p>
+<p>If <i>--validate</i> is specified, validates the format of the XML document against an internal RNG schema.</p> <h3>vol-create-as</h3>
+<p><b>Syntax:</b></p> 
+<pre>vol-create-as pool-or-uuid name capacity [--allocation size] [--format string]
+   [--backing-vol vol-name-or-key-or-path]
+   [--backing-vol-format string] [--prealloc-metadata] [--print-xml]
+</pre>
+<p>Create a volume from a set of arguments unless <i>--print-xml</i> is specified, in which case just the XML of the volume object is printed out without any actual object creation.</p>
+<p><i>pool-or-uuid</i> is the name or UUID of the storage pool to create the volume in.</p>
+<p><i>name</i> is the name of the new volume. For a disk pool, this must match the partition name as determined from the pool's source device path and the next available partition. For example, a source device path of /dev/sdb and there are no partitions on the disk, then the name must be sdb1 with the next name being sdb2 and so on.</p>
+<p><i>capacity</i> is the size of the volume to be created, as a scaled integer (see <b>NOTES</b> above), defaulting to bytes if there is no suffix.</p>
+<p><i>--allocation</i> <i>size</i> is the initial size to be allocated in the volume, also as a scaled integer defaulting to bytes.</p>
+<p><i>--format</i> <i>string</i> is used in file based storage pools to specify the volume file format to use; raw, bochs, qcow, qcow2, vmdk, qed. Use extended for disk storage pools in order to create an extended partition (other values are validity checked but not preserved when libvirtd is restarted or the pool is refreshed).</p>
+<p><i>--backing-vol</i> <i>vol-name-or-key-or-path</i> is the source backing volume to be used if taking a snapshot of an existing volume.</p>
+<p><i>--backing-vol-format</i> <i>string</i> is the format of the snapshot backing volume; raw, bochs, qcow, qcow2, qed, vmdk, host_device. These are, however, meant for file based storage pools.</p>
+<p>[<i>--prealloc-metadata</i>] preallocate metadata (for qcow2 images which don't support full allocation). This option creates a sparse image file with metadata, resulting in higher performance compared to images with no preallocation and only slightly higher initial disk space usage.</p> <h3>vol-clone</h3>
+<p><b>Syntax:</b></p> 
+<pre>vol-clone vol-name-or-key-or-path name
+   [--pool pool-or-uuid] [--prealloc-metadata] [--reflink] [--print-xml]
+</pre>
+<p>Clone an existing volume within the parent pool. Less powerful, but easier to type, version of <b>vol-create-from</b>.</p>
+<p><i>vol-name-or-key-or-path</i> is the name or key or path of the source volume.</p>
+<p><i>name</i> is the name of the new volume.</p>
+<p><i>--pool</i> <i>pool-or-uuid</i> is the name or UUID of the storage pool that contains the source volume and will contain the new volume. If the source volume name is provided instead of the key or path, then providing the pool is necessary to find the volume to be cloned; otherwise, the first volume found by the key or path will be used.</p>
+<p>[<i>--prealloc-metadata</i>] preallocate metadata (for qcow2 images which don't support full allocation). This option creates a sparse image file with metadata, resulting in higher performance compared to images with no preallocation and only slightly higher initial disk space usage.</p>
+<p>When <i>--reflink</i> is specified, perform a COW lightweight copy, where the data blocks are copied only when modified. If this is not possible, the copy fails.</p>
+<p>If <i>--print-xml</i> is specified, then the XML used to clone the volume is printed instead.</p> <h3>vol-delete</h3>
+<p><b>Syntax:</b></p> 
+<pre>vol-delete vol-name-or-key-or-path [--pool pool-or-uuid] [--delete-snapshots]
+</pre>
+<p>Delete a given volume.</p>
+<p><i>vol-name-or-key-or-path</i> is the volume name or key or path of the volume to delete.</p>
+<p>[<i>--pool</i> <i>pool-or-uuid</i>] is the name or UUID of the storage pool the volume is in. If the volume name is provided instead of the key or path, then providing the pool is necessary to find the volume to be deleted; otherwise, the first volume found by the key or path will be used.</p>
+<p>The <i>--delete-snapshots</i> flag specifies that any snapshots associated with the storage volume should be deleted as well. Not all storage drivers support this option, presently only rbd.</p> <h3>vol-upload</h3>
+<p><b>Syntax:</b></p> 
+<pre>vol-upload vol-name-or-key-or-path local-file
+   [--pool pool-or-uuid] [--offset bytes]
+   [--length bytes] [--sparse]
+</pre>
+<p>Upload the contents of <i>local-file</i> to a storage volume.</p>
+<p><i>vol-name-or-key-or-path</i> is the name or key or path of the volume where the <i>local-file</i> will be uploaded.</p>
+<p><i>--pool</i> <i>pool-or-uuid</i> is the name or UUID of the storage pool the volume is in. If the volume name is provided instead of the key or path, then providing the pool is necessary to find the volume to be uploaded into; otherwise, the first volume found by the key or path will be used.</p>
+<p><i>--offset</i> is the position in the storage volume at which to start writing the data. The value must be 0 or larger.</p>
+<p><i>--length</i> is an upper bound of the amount of data to be uploaded. A negative value is interpreted as an unsigned long long value to essentially include everything from the offset to the end of the volume.</p>
+<p>If <i>--sparse</i> is specified, this command will preserve volume sparseness.</p>
+<p>An error will occur if the <i>local-file</i> is greater than the specified <i>length</i>.</p>
+<p>See the description for the libvirt virStorageVolUpload API for details regarding possible target volume and pool changes as a result of the pool refresh when the upload is attempted.</p> <h3>vol-download</h3>
+<p><b>Syntax:</b></p> 
+<pre>vol-download vol-name-or-key-or-path local-file
+   [--pool pool-or-uuid] [--offset bytes] [--length bytes]
+   [--sparse]
+</pre>
+<p>Download the contents of a storage volume to <i>local-file</i>.</p>
+<p><i>vol-name-or-key-or-path</i> is the name or key or path of the volume to download into <i>local-file</i>.</p>
+<p><i>--pool</i> <i>pool-or-uuid</i> is the name or UUID of the storage pool the volume is in. If the volume name is provided instead of the key or path, then providing the pool is necessary to find the volume to be uploaded into; otherwise, the first volume found by the key or path will be used.</p>
+<p><i>--offset</i> is the position in the storage volume at which to start reading the data. The value must be 0 or larger.</p>
+<p><i>--length</i> is an upper bound of the amount of data to be downloaded. A negative value is interpreted as an unsigned long long value to essentially include everything from the offset to the end of the volume.</p>
+<p>If <i>--sparse</i> is specified, this command will preserve volume sparseness.</p> <h3>vol-wipe</h3>
+<p><b>Syntax:</b></p> 
+<pre>vol-wipe vol-name-or-key-or-path [--pool pool-or-uuid] [--algorithm algorithm]
+</pre>
+<p>Wipe a volume, ensure data previously on the volume is not accessible to future reads.</p>
+<p><i>vol-name-or-key-or-path</i> is the name or key or path of the volume to wipe. It is possible to choose different wiping algorithms instead of re-writing volume with zeroes.</p>
+<p><i>--pool</i> <i>pool-or-uuid</i> is the name or UUID of the storage pool the volume is in. If the volume name is provided instead of the key or path, then providing the pool is necessary to find the volume to be wiped; otherwise, the first volume found by the key or path will be used.</p>
+<p>Use the <i>--algorithm</i> switch choosing from the list of the following algorithms in order to define which algorithm to use for the wipe.</p>
+<p><b>Supported algorithms</b></p> <ul> <li>zero - 1-pass all zeroes</li> <li>nnsa - 4-pass NNSA Policy Letter NAP-14.1-C (XVI-8) for sanitizing removable and non-removable hard disks: random x2, 0x00, verify.</li> <li>dod - 4-pass DoD 5220.22-M section 8-306 procedure for sanitizing removable and non-removable rigid disks: random, 0x00, 0xff, verify.</li> <li>bsi - 9-pass method recommended by the German Center of Security in Information Technologies (&lt;https://www.bsi.bund.de&gt;): 0xff, 0xfe, 0xfd, 0xfb, 0xf7, 0xef, 0xdf, 0xbf, 0x7f.</li> <li>gutmann - The canonical 35-pass sequence described in Gutmann's paper.</li> <li>schneier - 7-pass method described by Bruce Schneier in &quot;Applied Cryptography&quot; (1996): 0x00, 0xff, random x5.</li> <li>pfitzner7 - Roy Pfitzner's 7-random-pass method: random x7.</li> <li>pfitzner33 - Roy Pfitzner's 33-random-pass method: random x33.</li> <li>random - 1-pass pattern: random.</li> <li>trim - 1-pass trimming the volume using TRIM or DISCARD</li>
+</ul><p><b>Note</b>: The <b>scrub</b> binary will be used to handle the 'nnsa', 'dod', 'bsi', 'gutmann', 'schneier', 'pfitzner7' and 'pfitzner33' algorithms. The availability of the algorithms may be limited by the version of the <b>scrub</b> binary installed on the host. The 'zero' algorithm will write zeroes to the entire volume. For some volumes, such as sparse or rbd volumes, this may result in completely filling the volume with zeroes making it appear to be completely full. As an alternative, the 'trim' algorithm does not overwrite all the data in a volume, rather it expects the storage driver to be able to discard all bytes in a volume. It is up to the storage driver to handle how the discarding occurs. Not all storage drivers or volume types can support 'trim'.</p> <h3>vol-dumpxml</h3>
+<p><b>Syntax:</b></p> 
+<pre>vol-dumpxml [--pool pool-or-uuid] [--xpath EXPRESSION] [--wrap]
+            vol-name-or-key-or-path
+</pre>
+<p>Output the volume information as an XML dump to stdout.</p>
+<p><i>vol-name-or-key-or-path</i> is the name or key or path of the volume to output the XML.</p>
+<p><i>--pool</i> <i>pool-or-uuid</i> is the name or UUID of the storage pool the volume is in. If the volume name is provided instead of the key or path, then providing the pool is necessary to find the volume to be uploaded into; otherwise, the first volume found by the key or path will be used.</p>
+<p>If the <b>--xpath</b> argument provides an XPath expression, it will be evaluated against the output XML and only those matching nodes will be printed. The default behaviour is to print each matching node as a standalone document, however, for ease of additional processing, the <b>--wrap</b> argument will cause the matching node to be wrapped in a common root node.</p> <h3>vol-info</h3>
+<p><b>Syntax:</b></p> 
+<pre>vol-info vol-name-or-key-or-path [--pool pool-or-uuid] [--bytes] [--physical]
+</pre>
+<p>Returns basic information about the given storage volume.</p>
+<p><i>vol-name-or-key-or-path</i> is the name or key or path of the volume to return information for.</p>
+<p><i>--pool</i> <i>pool-or-uuid</i> is the name or UUID of the storage pool the volume is in. If the volume name is provided instead of the key or path, then providing the pool is necessary to find the volume to be uploaded into; otherwise, the first volume found by the key or path will be used.</p>
+<p>If <i>--bytes</i> is specified the sizes are not converted to human friendly units.</p>
+<p>If <i>--physical</i> is specified, then the host physical size is returned and displayed instead of the allocation value. The physical value for some file types, such as qcow2 may have a different (larger) physical value than is shown for allocation. Additionally sparse files will have different physical and allocation values.</p> <h3>vol-list</h3>
+<p><b>Syntax:</b></p> 
+<pre>vol-list [--pool pool-or-uuid] [--details]
+</pre>
+<p>Return the list of volumes in the given storage pool.</p>
+<p><i>--pool</i> <i>pool-or-uuid</i> is the name or UUID of the storage pool.</p>
+<p>The <i>--details</i> option instructs virsh to additionally display volume type and capacity related information where available.</p> <h3>vol-pool</h3>
+<p><b>Syntax:</b></p> 
+<pre>vol-pool vol-key-or-path [--uuid]
+</pre>
+<p>Return the pool name or UUID for a given volume. By default, the pool name is returned.</p>
+<p><i>vol-key-or-path</i> is the key or path of the volume to return the pool information.</p>
+<p>If the <i>--uuid</i> option is given, the pool UUID is returned instead.</p> <h3>vol-path</h3>
+<p><b>Syntax:</b></p> 
+<pre>vol-path vol-name-or-key [--pool pool-or-uuid]
+</pre>
+<p>Return the path for a given volume.</p>
+<p><i>vol-name-or-key</i> is the name or key of the volume to return the path.</p>
+<p><i>--pool</i> <i>pool-or-uuid</i> is the name or UUID of the storage pool the volume is in. If the volume name is provided instead of the key, then providing the pool is necessary to find the volume to be uploaded into; otherwise, the first volume found by the key will be used.</p> <h3>vol-name</h3>
+<p><b>Syntax:</b></p> 
+<pre>vol-name vol-key-or-path
+</pre>
+<p>Return the name for a given volume.</p>
+<p><i>vol-key-or-path</i> is the key or path of the volume to return the name.</p> <h3>vol-key</h3>
+<p><b>Syntax:</b></p> 
+<pre>vol-key vol-name-or-path [--pool pool-or-uuid]
+</pre>
+<p>Return the volume key for a given volume.</p>
+<p><i>vol-name-or-path</i> is the name or path of the volume to return the volume key.</p>
+<p><i>--pool</i> <i>pool-or-uuid</i> is the name or UUID of the storage pool the volume is in. If the volume name is provided instead of the path, then providing the pool is necessary to find the volume to be uploaded into; otherwise, the first volume found by the path will be used.</p> <h3>vol-resize</h3>
+<p><b>Syntax:</b></p> 
+<pre>vol-resize vol-name-or-path capacity [--pool pool-or-uuid] [--allocate] [--delta] [--shrink]
+</pre>
+<p>Resize the capacity of the given volume, in bytes.</p>
+<p><i>vol-name-or-key-or-path</i> is the name or key or path of the volume to resize.</p>
+<p><i>capacity</i> is a scaled integer (see <b>NOTES</b> above) for the volume, which defaults to bytes if there is no suffix.</p>
+<p><i>--pool</i> <i>pool-or-uuid</i> is the name or UUID of the storage pool the volume is in. If the volume name is provided instead of the key or path, then providing the pool is necessary to find the volume to be uploaded into; otherwise, the first volume found by the key or path will be used.</p>
+<p>The new <i>capacity</i> might be sparse unless <i>--allocate</i> is specified.</p>
+<p>Normally, <i>capacity</i> is the new size, but if <i>--delta</i> is present, then it is added to the existing size.</p>
+<p>Attempts to shrink the volume will fail unless <i>--shrink</i> is present. The <i>capacity</i> cannot be negative unless <i>--shrink</i> is provided, but a negative sign is not necessary.</p>
+<p>This command is only safe for storage volumes not in use by an active guest; see also <b>blockresize</b> for live resizing.</p> <h2>SECRET COMMANDS</h2>
+<p>The following commands manipulate &quot;secrets&quot; (e.g. passwords, passphrases and encryption keys). Libvirt can store secrets independently from their use, and other objects (e.g. volumes or domains) can refer to the secrets for encryption or possibly other uses. Secrets are identified using a UUID. See &lt;https://libvirt.org/formatsecret.html&gt; for documentation of the XML format used to represent properties of secrets.</p> <h3>secret-define</h3>
+<p><b>Syntax:</b></p> 
+<pre>secret-define file [--validate]
+</pre>
+<p>Create a secret with the properties specified in <i>file</i>, with no associated secret value. If <i>file</i> does not specify a UUID, choose one automatically. If <i>file</i> specifies a UUID of an existing secret, replace its properties by properties defined in <i>file</i>, without affecting the secret value.</p>
+<p>Optionally, the format of the input XML file can be validated against an internal RNG schema with <i>--validate</i>.</p> <h3>secret-dumpxml</h3>
+<p><b>Syntax:</b></p> 
+<pre>secret-dumpxml [--xpath EXPRESSION] [--wrap] secret
+</pre>
+<p>Output properties of <i>secret</i> (specified by its UUID) as an XML dump to stdout.</p>
+<p>If the <b>--xpath</b> argument provides an XPath expression, it will be evaluated against the output XML and only those matching nodes will be printed. The default behaviour is to print each matching node as a standalone document, however, for ease of additional processing, the <b>--wrap</b> argument will cause the matching node to be wrapped in a common root node.</p> <h3>secret-event</h3>
+<p><b>Syntax:</b></p> 
+<pre>secret-event {[secret] event [--loop] [--timeout seconds] [--timestamp] | --list}
+</pre>
+<p>Wait for a class of secret events to occur, and print appropriate details of events as they happen. The events can optionally be filtered by <i>secret</i>. Using <i>--list</i> as the only argument will provide a list of possible <i>event</i> values known by this client, although the connection might not allow registering for all these events.</p>
+<p>By default, this command is one-shot, and returns success once an event occurs; you can send SIGINT (usually via <b>Ctrl-C</b>) to quit immediately. If <i>--timeout</i> is specified, the command gives up waiting for events after <i>seconds</i> have elapsed. With <i>--loop</i>, the command prints all events until a timeout or interrupt key.</p>
+<p>When <i>--timestamp</i> is used, a human-readable timestamp will be printed before the event.</p> <h3>secret-set-value</h3>
+<p><b>Syntax:</b></p> 
+<pre>secret-set-value secret (--file filename [--plain] | --interactive | base64)
+</pre>
+<p>Set the value associated with <i>secret</i> (specified by its UUID) to the value Base64-encoded value <i>base64</i> or Base-64-encoded contents of file named <i>filename</i>. Using the <i>--plain</i> flag is together with <i>--file</i> allows one to use the file contents directly as the secret value.</p>
+<p>If <i>--interactive</i> flag is used the secret value is read as a password from the terminal.</p>
+<p>Note that <i>--file</i>, <i>--interactive</i> and <i>base64</i> options are mutually exclusive.</p>
+<p>Passing secrets via the <i>base64</i> option on command line is INSECURE and deprecated. Use the <i>--file</i> option instead.</p> <h3>secret-get-value</h3>
+<p><b>Syntax:</b></p> 
+<pre>secret-get-value [--plain] secret
+</pre>
+<p>Output the value associated with <i>secret</i> (specified by its UUID) to stdout, encoded using Base64.</p>
+<p>If the <i>--plain</i> flag is used the value is not base64 encoded, but rather printed raw. Note that unless virsh is started in quiet mode (<i>virsh -q</i>) it prints a newline at the end of the command. This newline is not part of the secret.</p> <h3>secret-undefine</h3>
+<p><b>Syntax:</b></p> 
+<pre>secret-undefine secret
+</pre>
+<p>Delete a <i>secret</i> (specified by its UUID), including the associated value, if any.</p> <h3>secret-list</h3>
+<p><b>Syntax:</b></p> 
+<pre>secret-list [--ephemeral] [--no-ephemeral]
+   [--private] [--no-private]
+</pre>
+<p>Returns the list of secrets. You may also want to filter the returned secrets by <i>--ephemeral</i> to list the ephemeral ones, <i>--no-ephemeral</i> to list the non-ephemeral ones, <i>--private</i> to list the private ones, and <i>--no-private</i> to list the non-private ones.</p> <h2>SNAPSHOT COMMANDS</h2>
+<p>The following commands manipulate domain snapshots. Snapshots take the disk, memory, and device state of a domain at a point-of-time, and save it for future use. They have many uses, from saving a &quot;clean&quot; copy of an OS image to saving a domain's state before a potentially destructive operation. Snapshots are identified with a unique name. See &lt;https://libvirt.org/formatsnapshot.html&gt; for documentation of the XML format used to represent properties of snapshots.</p> <h3>snapshot-create</h3>
+<p><b>Syntax:</b></p> 
+<pre>snapshot-create domain [xmlfile] {[--redefine [--current]] |
+   [--no-metadata] [--halt] [--disk-only] [--reuse-external]
+   [--quiesce] [--atomic] [--live]} [--validate]
+</pre>
+<p>Create a snapshot for domain <i>domain</i> with the properties specified in <i>xmlfile</i>. Optionally, the <i>--validate</i> option can be passed to validate the format of the input XML file against an internal RNG schema (identical to using the <a href="/docs/linux/man/1-virt-xml-validate/">virt-xml-validate</a>(1) tool). Normally, the only properties settable for a domain snapshot are the &lt;name&gt; and &lt;description&gt; elements, as well as &lt;disks&gt; if <i>--disk-only</i> is given; the rest of the fields are ignored, and automatically filled in by libvirt. If <i>xmlfile</i> is completely omitted, then libvirt will choose a value for all fields. The new snapshot will become current, as listed by <b>snapshot-current</b>.</p>
+<p>If <i>--halt</i> is specified, the domain will be left in an inactive state after the snapshot is created.</p>
+<p>If <i>--disk-only</i> is specified, the snapshot will only include disk content rather than the usual full system snapshot with vm state. Disk snapshots are captured faster than full system snapshots, but reverting to a disk snapshot may require fsck or journal replays, since it is like the disk state at the point when the power cord is abruptly pulled; and mixing <i>--halt</i> and <i>--disk-only</i> loses any data that was not flushed to disk at the time.</p>
+<p>If <i>--redefine</i> is specified, then all XML elements produced by <b>snapshot-dumpxml</b> are valid; this can be used to migrate snapshot hierarchy from one machine to another, to recreate hierarchy for the case of a transient domain that goes away and is later recreated with the same name and UUID, or to make slight alterations in the snapshot metadata (such as host-specific aspects of the domain XML embedded in the snapshot). When this flag is supplied, the <i>xmlfile</i> argument is mandatory, and the domain's current snapshot will not be altered unless the <i>--current</i> flag is also given.</p>
+<p>If <i>--no-metadata</i> is specified, then the snapshot data is created, but any metadata is immediately discarded (that is, libvirt does not treat the snapshot as current, and cannot revert to the snapshot unless <i>--redefine</i> is later used to teach libvirt about the metadata again).</p>
+<p>If <i>--reuse-external</i> is specified, and the snapshot XML requests an external snapshot with a destination of an existing file, then the destination must exist and be pre-created with correct format and metadata. The file is then reused; otherwise, a snapshot is refused to avoid losing contents of the existing files.</p>
+<p>If <i>--quiesce</i> is specified, libvirt will try to use guest agent to freeze and unfreeze domain's mounted file systems. However, if domain has no guest agent, snapshot creation will fail. Currently, this requires <i>--disk-only</i> to be passed as well.</p>
+<p>If <i>--atomic</i> is specified, libvirt will guarantee that the snapshot either succeeds, or fails with no changes; not all hypervisors support this. If this flag is not specified, then some hypervisors may fail after partially performing the action, and <b>dumpxml</b> must be used to see whether any partial changes occurred.</p>
+<p>If <i>--live</i> is specified, libvirt takes the snapshot while the guest is running. Both disk snapshot and domain memory snapshot are taken. This increases the size of the memory image of the external snapshot. This is currently supported only for full system external snapshots.</p>
+<p>Existence of snapshot metadata will prevent attempts to <b>undefine</b> a persistent guest. However, for transient domains, snapshot metadata is silently lost when the domain quits running (whether by command such as <b>destroy</b> or by internal guest action).</p>
+<p>For now, it is not possible to create snapshots in a domain that has checkpoints, although this restriction will be lifted in a future release.</p> <h3>snapshot-create-as</h3>
+<p><b>Syntax:</b></p> 
+<pre>snapshot-create-as domain {[--print-xml] [--no-metadata]
+   [--halt] [--reuse-external]} [name]
+   [description] [--disk-only [--quiesce]] [--atomic] [--validate]
+   [[--live] [--memspec memspec]] [--diskspec] diskspec]...
+</pre>
+<p>Create a snapshot for domain <i>domain</i> with the given &lt;name&gt; and &lt;description&gt;; if either value is omitted, libvirt will choose a value. If <i>--print-xml</i> is specified, then XML appropriate for <i>snapshot-create</i> is output, rather than actually creating a snapshot. Otherwise, if <i>--halt</i> is specified, the domain will be left in an inactive state after the snapshot is created, and if <i>--disk-only</i> is specified, the snapshot will not include vm state.</p>
+<p>The <i>--memspec</i> option can be used to control whether a full system snapshot is internal or external. The <i>--memspec</i> flag is mandatory, followed by a <b>memspec</b> of the form <b>[file=]name[,snapshot=type]</b>, where type can be <b>no</b>, <b>internal</b>, or <b>external</b>. To include a literal comma in <b>file=name</b>, escape it with a second comma. <i>--memspec</i> cannot be used together with <i>--disk-only</i>.</p>
+<p>The <i>--diskspec</i> option can be used to control how <i>--disk-only</i> and external full system snapshots create external files. This option can occur multiple times, according to the number of &lt;disk&gt; elements in the domain xml. Each &lt;diskspec&gt; is in the form <b>disk[,snapshot=type][,driver=type][,stype=type][,file=name]</b>. A <i>diskspec</i> must be provided for disks backed by block devices as libvirt doesn't auto-generate file names for those. The optional <b>stype</b> parameter allows one to control the type of the source file. Supported values are 'file' (default) and 'block'. To exclude a disk from an external snapshot use <b>--diskspec disk,snapshot=no</b>.</p>
+<p>To include a literal comma in <b>disk</b> or in <b>file=name</b>, escape it with a second comma. A literal <i>--diskspec</i> must precede each <b>diskspec</b> unless all three of <i>domain</i>, <i>name</i>, and <i>description</i> are also present. For example, a diskspec of &quot;vda,snapshot=external,file=/path/to,,new&quot; results in the following XML:</p> 
+<pre>&lt;disk name='vda' snapshot='external'&gt;
+  &lt;source file='/path/to,new'/&gt;
+&lt;/disk&gt;
+</pre>
+<p>If <i>--reuse-external</i> is specified, and the domain XML or <i>diskspec</i> option requests an external snapshot with a destination of an existing file, then the destination must exist and be pre-created with correct format and metadata. The file is then reused; otherwise, a snapshot is refused to avoid losing contents of the existing files.</p>
+<p>If <i>--quiesce</i> is specified, libvirt will try to use guest agent to freeze and unfreeze domain's mounted file systems. However, if domain has no guest agent, snapshot creation will fail. Currently, this requires <i>--disk-only</i> to be passed as well.</p>
+<p>If <i>--no-metadata</i> is specified, then the snapshot data is created, but any metadata is immediately discarded (that is, libvirt does not treat the snapshot as current, and cannot revert to the snapshot unless <b>snapshot-create</b> is later used to teach libvirt about the metadata again).</p>
+<p>If <i>--atomic</i> is specified, libvirt will guarantee that the snapshot either succeeds, or fails with no changes; not all hypervisors support this. If this flag is not specified, then some hypervisors may fail after partially performing the action, and <b>dumpxml</b> must be used to see whether any partial changes occurred.</p>
+<p>If <i>--live</i> is specified, libvirt takes the snapshot while the guest is running. This increases the size of the memory image of the external snapshot. This is currently supported only for external full system snapshots.</p>
+<p>For now, it is not possible to create snapshots in a domain that has checkpoints, although this restriction will be lifted in a future release.</p>
+<p>Optionally, the <i>--validate</i> option can be passed to validate XML document which is internally generated by this command against the internal RNG schema.</p> <h3>snapshot-current</h3>
+<p><b>Syntax:</b></p> 
+<pre>snapshot-current domain {[--name] | [--security-info] | [snapshotname]}
+</pre>
+<p>Without <i>snapshotname</i>, this will output the snapshot XML for the domain's current snapshot (if any). If <i>--name</i> is specified, just the current snapshot name instead of the full xml. Otherwise, using <i>--security-info</i> will also include security sensitive information in the XML.</p>
+<p>With <i>snapshotname</i>, this is a request to make the existing named snapshot become the current snapshot, without reverting the domain.</p> <h3>snapshot-edit</h3>
+<p><b>Syntax:</b></p> 
+<pre>snapshot-edit domain [snapshotname] [--current] {[--rename] | [--clone]}
+</pre>
+<p>Edit the XML configuration file for <i>snapshotname</i> of a domain. If both <i>snapshotname</i> and <i>--current</i> are specified, also force the edited snapshot to become the current snapshot. If <i>snapshotname</i> is omitted, then <i>--current</i> must be supplied, to edit the current snapshot.</p>
+<p>This is equivalent to:</p> 
+<pre>virsh snapshot-dumpxml dom name &gt; snapshot.xml
+vi snapshot.xml (or make changes with your other text editor)
+virsh snapshot-create dom snapshot.xml --redefine [--current]
+</pre>
+<p>except that it does some error checking.</p>
+<p>The editor used can be supplied by the <b>$VISUAL</b> or <b>$EDITOR</b> environment variables, and defaults to <b>vi</b>.</p>
+<p>If <i>--rename</i> is specified, then the edits can change the snapshot name. If <i>--clone</i> is specified, then changing the snapshot name will create a clone of the snapshot metadata. If neither is specified, then the edits must not change the snapshot name. Note that changing a snapshot name must be done with care, since the contents of some snapshots, such as internal snapshots within a single qcow2 file, are accessible only from the original name.</p> <h3>snapshot-info</h3>
+<p><b>Syntax:</b></p> 
+<pre>snapshot-info domain {snapshot | --current}
+</pre>
+<p>Output basic information about a named &lt;snapshot&gt;, or the current snapshot with <i>--current</i>.</p> <h3>snapshot-list</h3>
+<p><b>Syntax:</b></p> 
+<pre>snapshot-list domain [--metadata] [--no-metadata]
+   [{--parent | --roots | [{--tree | --name}]}] [--topological]
+   [{[--from] snapshot | --current} [--descendants]]
+   [--leaves] [--no-leaves] [--inactive] [--active]
+   [--disk-only] [--internal] [--external]
+</pre>
+<p>List all of the available snapshots for the given domain, defaulting to show columns for the snapshot name, creation time, and domain state.</p>
+<p>Normally, table form output is sorted by snapshot name; using <i>--topological</i> instead sorts so that no child is listed before its ancestors (although there may be more than one possible ordering with this property).</p>
+<p>If <i>--parent</i> is specified, add a column to the output table giving the name of the parent of each snapshot. If <i>--roots</i> is specified, the list will be filtered to just snapshots that have no parents. If <i>--tree</i> is specified, the output will be in a tree format, listing just snapshot names. These three options are mutually exclusive.</p>
+<p>If <i>--name</i> is specified only the snapshot name is printed optionally followed by a tab-separated name of the parent snapshot if <i>--parent</i> is used as well. This option is mutually exclusive with <i>--tree</i>.</p>
+<p>If <i>--from</i> is provided, filter the list to snapshots which are children of the given <b>snapshot</b>; or if <i>--current</i> is provided, start at the current snapshot. When used in isolation or with <i>--parent</i>, the list is limited to direct children unless <i>--descendants</i> is also present. When used with <i>--tree</i>, the use of <i>--descendants</i> is implied. This option is not compatible with <i>--roots</i>. Note that the starting point of <i>--from</i> or <i>--current</i> is not included in the list unless the <i>--tree</i> option is also present.</p>
+<p>If <i>--leaves</i> is specified, the list will be filtered to just snapshots that have no children. Likewise, if <i>--no-leaves</i> is specified, the list will be filtered to just snapshots with children. (Note that omitting both options does no filtering, while providing both options will either produce the same list or error out depending on whether the server recognizes the flags). Filtering options are not compatible with <i>--tree</i>.</p>
+<p>If <i>--metadata</i> is specified, the list will be filtered to just snapshots that involve libvirt metadata, and thus would prevent <b>undefine</b> of a persistent guest, or be lost on <b>destroy</b> of a transient domain. Likewise, if <i>--no-metadata</i> is specified, the list will be filtered to just snapshots that exist without the need for libvirt metadata.</p>
+<p>If <i>--inactive</i> is specified, the list will be filtered to snapshots that were taken when the domain was shut off. If <i>--active</i> is specified, the list will be filtered to snapshots that were taken when the domain was running, and where the snapshot includes the memory state to revert to that running state. If <i>--disk-only</i> is specified, the list will be filtered to snapshots that were taken when the domain was running, but where the snapshot includes only disk state.</p>
+<p>If <i>--internal</i> is specified, the list will be filtered to snapshots that use internal storage of existing disk images. If <i>--external</i> is specified, the list will be filtered to snapshots that use external files for disk images or memory state.</p> <h3>snapshot-dumpxml</h3>
+<p><b>Syntax:</b></p> 
+<pre>snapshot-dumpxml [--security-info] [--xpath EXPRESSION] [--wrap]
+                 domain snapshot
+</pre>
+<p>Output the snapshot XML for the domain's snapshot named <i>snapshot</i>. Using <i>--security-info</i> will also include security sensitive information. Use <b>snapshot-current</b> to easily access the XML of the current snapshot.</p>
+<p>If the <b>--xpath</b> argument provides an XPath expression, it will be evaluated against the output XML and only those matching nodes will be printed. The default behaviour is to print each matching node as a standalone document, however, for ease of additional processing, the <b>--wrap</b> argument will cause the matching node to be wrapped in a common root node.</p> <h3>snapshot-parent</h3>
+<p><b>Syntax:</b></p> 
+<pre>snapshot-parent domain {snapshot | --current}
+</pre>
+<p>Output the name of the parent snapshot, if any, for the given <i>snapshot</i>, or for the current snapshot with <i>--current</i>.</p> <h3>snapshot-revert</h3>
+<p><b>Syntax:</b></p> 
+<pre>snapshot-revert domain {snapshot | --current} [{--running | --paused}]
+   [--force] [--reset-nvram]
+</pre>
+<p>Revert the given domain to the snapshot specified by <i>snapshot</i>, or to the current snapshot with <i>--current</i>. Be aware that this is a destructive action; any changes in the domain since the last snapshot was taken will be lost. Also note that the state of the domain after snapshot-revert is complete will be the state of the domain at the time the original snapshot was taken.</p>
+<p>Normally, reverting to a snapshot leaves the domain in the state it was at the time the snapshot was created, except that a disk snapshot with no vm state leaves the domain in an inactive state. Passing either the <i>--running</i> or <i>--paused</i> flag will perform additional state changes (such as booting an inactive domain, or pausing a running domain). Since transient domains cannot be inactive, it is required to use one of these flags when reverting to a disk snapshot of a transient domain.</p>
+<p>Since libvirt 7.10.0 the VM process is always restarted so the following paragraph is no longer valid. If the snapshot metadata lacks the full VM XML it's no longer possible to revert to such snapshot.</p>
+<p>There are a number of cases where a snapshot revert involves extra risk, which requires the use of <i>--force</i> to proceed:</p> <ul> <li>One is the case of a snapshot that lacks full domain information for reverting configuration (such as snapshots created prior to libvirt 0.9.5); since libvirt cannot prove that the current configuration matches what was in use at the time of the snapshot, supplying <i>--force</i> assures libvirt that the snapshot is compatible with the current configuration (and if it is not, the domain will likely fail to run).</li> <li>Another is the case of reverting from a running domain to an active state where a new hypervisor has to be created rather than reusing the existing hypervisor, because it implies drawbacks such as breaking any existing VNC or Spice connections; this condition happens with an active snapshot that uses a provably incompatible configuration, as well as with an inactive snapshot that is combined with the <i>--start</i> or <i>--pause</i> flag.</li> <li>Also, libvirt will refuse to restore snapshots of inactive QEMU domains while there is managed saved state. This is because those snapshots do not contain memory state and will therefore not replace the existing memory state. This ends up switching a disk underneath a running system and will likely cause extensive filesystem corruption or crashes due to swap content mismatches when run.</li>
+</ul>
+<p>If <i>--reset-nvram</i> is specified, any existing NVRAM/varstore file will be deleted and re-initialized from its pristine template.</p> <h3>snapshot-delete</h3>
+<p><b>Syntax:</b></p> 
+<pre>snapshot-delete domain {snapshot | --current}
+   [--metadata] [{--children | --children-only}]
+</pre>
+<p>Delete the snapshot for the domain named <i>snapshot</i>, or the current snapshot with <i>--current</i>. If this snapshot has child snapshots, changes from this snapshot will be merged into the children. If <i>--children</i> is passed, then delete this snapshot and any children of this snapshot. If <i>--children-only</i> is passed, then delete any children of this snapshot, but leave this snapshot intact. These two flags are mutually exclusive.</p>
+<p>If <i>--metadata</i> is specified, then only delete the snapshot metadata maintained by libvirt, while leaving the snapshot contents intact for access by external tools; otherwise deleting a snapshot also removes the data contents from that point in time.</p> <h2>CHECKPOINT COMMANDS</h2>
+<p>The following commands manipulate domain checkpoints. Checkpoints serve as a point in time to identify which portions of a guest's disks have changed after that time, making it possible to perform incremental and differential backups. Checkpoints are identified with a unique name. See &lt;https://libvirt.org/formatcheckpoint.html&gt; for documentation of the XML format used to represent properties of checkpoints.</p> <h3>checkpoint-create</h3>
+<p><b>Syntax:</b></p> 
+<pre>checkpoint-create domain [xmlfile] { --redefine [--redefine-validate] | [--quiesce]}
+</pre>
+<p>Create a checkpoint for domain <i>domain</i> with the properties specified in <i>xmlfile</i> describing a &lt;domaincheckpoint&gt; top-level element. The format of the input XML file will be validated against an internal RNG schema (identical to using the <a href="/docs/linux/man/1-virt-xml-validate/">virt-xml-validate</a>(1) tool). If <i>xmlfile</i> is completely omitted, then libvirt will create a checkpoint with a name based on the current time.</p>
+<p>If <i>--redefine</i> is specified, then all XML elements produced by <b>checkpoint-dumpxml</b> are valid; this can be used to migrate checkpoint hierarchy from one machine to another, to recreate hierarchy for the case of a transient domain that goes away and is later recreated with the same name and UUID, or to make slight alterations in the checkpoint metadata (such as host-specific aspects of the domain XML embedded in the checkpoint). When this flag is supplied, the <i>xmlfile</i> argument is mandatory.</p>
+<p>If <i>--redefine-validate</i> is specified along with <i>--redefine</i> the hypervisor performs validation of metadata associated with the checkpoint stored in places besides the checkpoint XML. Note that some hypervisors may require that the domain is running to perform validation.</p>
+<p>If <i>--quiesce</i> is specified, libvirt will try to use guest agent to freeze and unfreeze domain's mounted file systems. However, if domain has no guest agent, checkpoint creation will fail.</p>
+<p>Existence of checkpoint metadata will prevent attempts to <b>undefine</b> a persistent guest. However, for transient domains, checkpoint metadata is silently lost when the domain quits running (whether by command such as <b>destroy</b> or by internal guest action).</p>
+<p>For now, it is not possible to create checkpoints in a domain that has snapshots, although this restriction will be lifted in a future release.</p> <h3>checkpoint-create-as</h3>
+<p><b>Syntax:</b></p> 
+<pre>checkpoint-create-as domain [--print-xml] [name]
+   [description] [--quiesce] [--diskspec] diskspec]...
+</pre>
+<p>Create a checkpoint for domain <i>domain</i> with the given &lt;name&gt; and &lt;description&gt;; if either value is omitted, libvirt will choose a value. If <i>--print-xml</i> is specified, then XML appropriate for <i>checkpoint-create</i> is output, rather than actually creating a checkpoint.</p>
+<p>The <i>--diskspec</i> option can be used to control which guest disks participate in the checkpoint. This option can occur multiple times, according to the number of &lt;disk&gt; elements in the domain xml. Each &lt;diskspec&gt; is in the form <b>disk[,checkpoint=type][,bitmap=name]</b>. A literal <i>--diskspec</i> must precede each <b>diskspec</b> unless all three of <i>domain</i>, <i>name</i>, and <i>description</i> are also present. For example, a diskspec of &quot;vda,checkpoint=bitmap,bitmap=map1&quot; results in the following XML:</p> 
+<pre>&lt;disk name='vda' checkpoint='bitmap' bitmap='map1'/&gt;
+</pre>
+<p>If <i>--quiesce</i> is specified, libvirt will try to use guest agent to freeze and unfreeze domain's mounted file systems. However, if domain has no guest agent, checkpoint creation will fail.</p>
+<p>For now, it is not possible to create checkpoints in a domain that has snapshots, although this restriction will be lifted in a future release.</p> <h3>checkpoint-edit</h3>
+<p><b>Syntax:</b></p> 
+<pre>checkpoint-edit domain checkpointname
+</pre>
+<p>Edit the XML configuration file for <i>checkpointname</i> of a domain.</p>
+<p>This is equivalent to:</p> 
+<pre>virsh checkpoint-dumpxml dom name &gt; checkpoint.xml
+vi checkpoint.xml (or make changes with your other text editor)
+virsh checkpoint-create dom checkpoint.xml --redefine
+</pre>
+<p>except that it does some error checking, including that the edits should not attempt to change the checkpoint name.</p>
+<p>The editor used can be supplied by the <b>$VISUAL</b> or <b>$EDITOR</b> environment variables, and defaults to <b>vi</b>.</p> <h3>checkpoint-info</h3>
+<p><b>Syntax:</b></p> 
+<pre>checkpoint-info domain checkpoint
+</pre>
+<p>Output basic information about a named &lt;checkpoint&gt;.</p> <h3>checkpoint-list</h3>
+<p><b>Syntax:</b></p> 
+<pre>checkpoint-list domain [{--parent | --roots |
+   [{--tree | --name}]}] [--topological]
+   [[--from] checkpoint | [--descendants]]
+   [--leaves] [--no-leaves]
+</pre>
+<p>List all of the available checkpoints for the given domain, defaulting to show columns for the checkpoint name and creation time.</p>
+<p>Normally, table form output is sorted by checkpoint name; using <i>--topological</i> instead sorts so that no child is listed before its ancestors (although there may be more than one possible ordering with this property).</p>
+<p>If <i>--parent</i> is specified, add a column to the output table giving the name of the parent of each checkpoint. If <i>--roots</i> is specified, the list will be filtered to just checkpoints that have no parents. If <i>--tree</i> is specified, the output will be in a tree format, listing just checkpoint names. These three options are mutually exclusive.</p>
+<p>If <i>--name</i> is specified only the checkpoint name is printed optionally followed by a tab-separated name of the parent checkpoint if <i>--parent</i> is used as well. This option is mutually exclusive with <i>--tree</i>.</p>
+<p>If <i>--from</i> is provided, filter the list to checkpoints which are children of the given <b>checkpoint</b>. When used in isolation or with <i>--parent</i>, the list is limited to direct children unless <i>--descendants</i> is also present. When used with <i>--tree</i>, the use of <i>--descendants</i> is implied. This option is not compatible with <i>--roots</i>. Note that the starting point of <i>--from</i> is not included in the list unless the <i>--tree</i> option is also present.</p>
+<p>If <i>--leaves</i> is specified, the list will be filtered to just checkpoints that have no children. Likewise, if <i>--no-leaves</i> is specified, the list will be filtered to just checkpoints with children. (Note that omitting both options does no filtering, while providing both options will either produce the same list or error out depending on whether the server recognizes the flags). Filtering options are not compatible with <i>--tree</i>.</p> <h3>checkpoint-dumpxml</h3>
+<p><b>Syntax:</b></p> 
+<pre>checkpoint-dumpxml [--security-info] [--no-domain] [--size]
+                   [--xpath EXPRESSION] [--wrap] domain checkpoint
+</pre>
+<p>Output the checkpoint XML for the domain's checkpoint named <i>checkpoint</i>. Using <i>--security-info</i> will also include security sensitive information.</p>
+<p>Using <i>--size</i> will add XML indicating the current size in bytes of guest data that has changed since the checkpoint was created (although remember that guest activity between a size check and actually creating a backup can result in the backup needing slightly more space). Note that some hypervisors may require that <i>domain</i> is running when <i>--size</i> is used.</p>
+<p>Using <i>--no-domain</i> will omit the &lt;domain&gt; element from the output for a more compact view.</p>
+<p>If the <b>--xpath</b> argument provides an XPath expression, it will be evaluated against the output XML and only those matching nodes will be printed. The default behaviour is to print each matching node as a standalone document, however, for ease of additional processing, the <b>--wrap</b> argument will cause the matching node to be wrapped in a common root node.</p> <h3>checkpoint-parent</h3>
+<p><b>Syntax:</b></p> 
+<pre>checkpoint-parent domain checkpoint
+</pre>
+<p>Output the name of the parent checkpoint, if any, for the given <i>checkpoint</i>.</p> <h3>checkpoint-delete</h3>
+<p><b>Syntax:</b></p> 
+<pre>checkpoint-delete domain checkpoint
+   [--metadata] [{--children | --children-only}]
+</pre>
+<p>Delete the checkpoint for the domain named <i>checkpoint</i>. The record of which portions of the disk changed since the checkpoint are merged into the parent checkpoint (if any). If <i>--children</i> is passed, then delete this checkpoint and any children of this checkpoint. If <i>--children-only</i> is passed, then delete any children of this checkpoint, but leave this checkpoint intact. These two flags are mutually exclusive.</p>
+<p>If <i>--metadata</i> is specified, then only delete the checkpoint metadata maintained by libvirt, while leaving the checkpoint contents intact for access by external tools; otherwise deleting a checkpoint also removes the ability to perform an incremental backup from that point in time.</p> <h2>NWFILTER COMMANDS</h2>
+<p>The following commands manipulate network filters. Network filters allow filtering of the network traffic coming from and going to virtual machines. Individual network traffic filters are written in XML and may contain references to other network filters, describe traffic filtering rules, or contain both. Network filters are referenced by virtual machines from within their interface description. A network filter may be referenced by multiple virtual machines' interfaces.</p> <h3>nwfilter-define</h3>
+<p><b>Syntax:</b></p> 
+<pre>nwfilter-define xmlfile [--validate]
+</pre>
+<p>Make a new network filter known to libvirt. If a network filter with the same name already exists, it will be replaced with the new XML. Any running virtual machine referencing this network filter will have its network traffic rules adapted. If for any reason the network traffic filtering rules cannot be instantiated by any of the running virtual machines, then the new XML will be rejected.</p>
+<p>Optionally, the format of the input XML file can be validated against an internal RNG schema with <i>--validate</i>.</p> <h3>nwfilter-undefine</h3>
+<p><b>Syntax:</b></p> 
+<pre>nwfilter-undefine nwfilter-name
+</pre>
+<p>Delete a network filter. The deletion will fail if any running virtual machine is currently using this network filter.</p> <h3>nwfilter-list</h3>
+<p><b>Syntax:</b></p> 
+<pre>nwfilter-list
+</pre>
+<p>List all of the available network filters.</p> <h3>nwfilter-dumpxml</h3>
+<p><b>Syntax:</b></p> 
+<pre>nwfilter-dumpxml [--xpath EXPRESSION] [--wrap] nwfilter-name
+</pre>
+<p>Output the network filter XML.</p>
+<p>If the <b>--xpath</b> argument provides an XPath expression, it will be evaluated against the output XML and only those matching nodes will be printed. The default behaviour is to print each matching node as a standalone document, however, for ease of additional processing, the <b>--wrap</b> argument will cause the matching node to be wrapped in a common root node.</p> <h3>nwfilter-edit</h3>
+<p><b>Syntax:</b></p> 
+<pre>nwfilter-edit nwfilter-name
+</pre>
+<p>Edit the XML of a network filter.</p>
+<p>This is equivalent to:</p> 
+<pre>virsh nwfilter-dumpxml myfilter &gt; myfilter.xml
+vi myfilter.xml (or make changes with your other text editor)
+virsh nwfilter-define myfilter.xml
+</pre>
+<p>except that it does some error checking. The new network filter may be rejected due to the same reason as mentioned in <i>nwfilter-define</i>.</p>
+<p>The editor used can be supplied by the <b>$VISUAL</b> or <b>$EDITOR</b> environment variables, and defaults to <b>vi</b>.</p> <h2>NWFILTER BINDING COMMANDS</h2>
+<p>The following commands manipulate network filter bindings. Network filter bindings track the association between a network port and a network filter. Generally the bindings are managed automatically by the hypervisor drivers when adding/removing NICs on a guest.</p>
+<p>If an admin is creating/deleting TAP devices for non-guest usage, however, the network filter binding commands provide a way to make use of the network filters directly.</p> <h3>nwfilter-binding-create</h3>
+<p><b>Syntax:</b></p> 
+<pre>nwfilter-binding-create xmlfile [--validate]
+</pre>
+<p>Associate a network port with a network filter. The network filter backend will immediately attempt to instantiate the filter rules on the port. This command may be used to associate a filter with a currently running guest that does not have a filter defined for a specific network port. Since the bindings are generally automatically managed by the hypervisor, using this command to define a filter for a network port and then starting the guest afterwards may prevent the guest from starting if it attempts to use the network port and finds a filter already defined.</p>
+<p>Optionally, the format of the input XML file can be validated against an internal RNG schema with <i>--validate</i>.</p> <h3>nwfilter-binding-delete</h3>
+<p><b>Syntax:</b></p> 
+<pre>nwfilter-binding-delete port-name
+</pre>
+<p>Disassociate a network port from a network filter. The network filter backend will immediately tear down the filter rules that exist on the port. This command may be used to remove the network port binding for a filter currently in use for the guest while the guest is running without needing to restart the guest. Restoring the network port binding filter for the running guest would be accomplished by using <i>nwfilter-binding-create</i>.</p> <h3>nwfilter-binding-list</h3>
+<p><b>Syntax:</b></p> 
+<pre>nwfilter-binding-list
+</pre>
+<p>List all of the network ports which have filters associated with them.</p> <h3>nwfilter-binding-dumpxml</h3>
+<p><b>Syntax:</b></p> 
+<pre>nwfilter-binding-dumpxml [--xpath EXPRESSION] [--wrap] port-name
+</pre>
+<p>Output the network filter binding XML for the network device called <b>port-name</b>.</p>
+<p>If the <b>--xpath</b> argument provides an XPath expression, it will be evaluated against the output XML and only those matching nodes will be printed. The default behaviour is to print each matching node as a standalone document, however, for ease of additional processing, the <b>--wrap</b> argument will cause the matching node to be wrapped in a common root node.</p> <h2>HYPERVISOR-SPECIFIC COMMANDS</h2>
+<p>NOTE: Use of the following commands is <b>strongly</b> discouraged. They can cause libvirt to become confused and do the wrong thing on subsequent operations. Once you have used these commands, please do not report problems to the libvirt developers; the reports will be ignored. If you find that these commands are the only way to accomplish something, then it is better to request that the feature be added as a first-class citizen in the regular libvirt library.</p> <h3>qemu-attach</h3>
+<p><b>Syntax:</b></p> 
+<pre>qemu-attach pid
+</pre>
+<p>Attach an externally launched QEMU process to the libvirt QEMU driver. The QEMU process must have been created with a monitor connection using the UNIX driver. Ideally the process will also have had the '-name' argument specified.</p> 
+<pre>$ qemu-kvm -cdrom ~/demo.iso \
+    -monitor unix:/tmp/demo,server,nowait \
+    -name foo \
+    -uuid cece4f9f-dff0-575d-0e8e-01fe380f12ea  &amp;
+$ QEMUPID=$!
+$ virsh qemu-attach $QEMUPID
+</pre>
+<p>Not all functions of libvirt are expected to work reliably after attaching to an externally launched QEMU process. There may be issues with the guest ABI changing upon migration and device hotplug or hotunplug may not work. The attached environment should be considered primarily read-only.</p> <h3>qemu-monitor-command</h3>
+<p><b>Syntax:</b></p> 
+<pre>qemu-monitor-command domain { [--hmp] | [--pretty] [--return-value] }
+    [--pass-fds N,M,...] command...
+</pre>
+<p>Send an arbitrary monitor command <i>command</i> to domain <i>domain</i> through the QEMU monitor. The results of the command will be printed on stdout.</p>
+<p>If more than one argument is provided for <i>command</i>, they are concatenated with a space in between before passing the single command to the monitor.</p>
+<p>Note that libvirt uses the QMP to talk to qemu so <i>command</i> must be valid JSON in QMP format to work properly. If <i>command</i> is not a JSON object libvirt tries to wrap it as a JSON object to provide convenient interface such as the groups of commands with identical handling:</p> 
+<pre># simple command
+$ virsh qemu-monitor-command VM commandname
+$ virsh qemu-monitor-command VM '{&quot;execute&quot;:&quot;commandname&quot;}'
+# with arguments
+$ virsh qemu-monitor-command VM commandname '&quot;arg1&quot;:123' '&quot;arg2&quot;:&quot;test&quot;'
+$ virsh qemu-monitor-command VM commandname '{&quot;arg1&quot;:123,&quot;arg2&quot;:&quot;test&quot;}'
+$ virsh qemu-monitor-command VM '{&quot;execute&quot;:&quot;commandname&quot;, &quot;arguments&quot;:{&quot;arg1&quot;:123,&quot;arg2&quot;:&quot;test&quot;}}'
+</pre>
+<p>If <i>--pretty</i> is given the QMP reply is pretty-printed.</p>
+<p>If <i>--return-value</i> is given the 'return' key of the QMP response object is extracted rather than passing through the full reply from QEMU.</p>
+<p>If <i>--hmp</i> is passed, the command is considered to be a human monitor command and libvirt will automatically convert it into QMP and convert the result back.</p>
+<p>If <i>--pass-fds</i> is specified, the argument is a comma separated list of open file descriptors which should be passed on to qemu along with the command.</p> <h3>qemu-agent-command</h3>
+<p><b>Syntax:</b></p> 
+<pre>qemu-agent-command domain [--timeout seconds | --async | --block] command...
+</pre>
+<p>Send an arbitrary guest agent command <i>command</i> to domain <i>domain</i> through QEMU agent. <i>--timeout</i>, <i>--async</i> and <i>--block</i> options are exclusive. <i>--timeout</i> requires timeout seconds <i>seconds</i> and it must be positive. When <i>--aysnc</i> is given, the command waits for timeout whether success or failed. And when <i>--block</i> is given, the command waits forever with blocking timeout.</p> <h3>qemu-monitor-event</h3>
+<p><b>Syntax:</b></p> 
+<pre>qemu-monitor-event [domain] [--event event-name]
+  [--loop] [--timeout seconds] [--pretty] [--regex] [--no-case]
+  [--timestamp]
+</pre>
+<p>Wait for arbitrary QEMU monitor events to occur, and print out the details of events as they happen. The events can optionally be filtered by <i>domain</i> or <i>event-name</i>. The 'query-events' QMP command can be used via <i>qemu-monitor-command</i> to learn what events are supported. If <i>--regex</i> is used, <i>event-name</i> is a basic regular expression instead of a literal string. If <i>--no-case</i> is used, <i>event-name</i> will match case-insensitively.</p>
+<p>By default, this command is one-shot, and returns success once an event occurs; you can send SIGINT (usually via <b>Ctrl-C</b>) to quit immediately. If <i>--timeout</i> is specified, the command gives up waiting for events after <i>seconds</i> have elapsed. With <i>--loop</i>, the command prints all events until a timeout or interrupt key. If <i>--pretty</i> is specified, any JSON event details are pretty-printed for better legibility.</p>
+<p>When <i>--timestamp</i> is used, a human-readable timestamp will be printed before the event, and the timing information provided by QEMU will be omitted.</p> <h3>lxc-enter-namespace</h3>
+<p><b>Syntax:</b></p> 
+<pre>lxc-enter-namespace domain [--noseclabel] --
+   /path/to/binary [arg1, [arg2, ...]]
+</pre>
+<p>Enter the namespace of <i>domain</i> and execute the command <b>/path/to/binary</b> passing the requested args. The binary path is relative to the container root filesystem, not the host root filesystem. The binary will inherit the environment variables / console visible to virsh. The command will be run with the same sVirt context and cgroups placement as processes within the container. This command only works when connected to the LXC hypervisor driver. This command succeeds only if <b>/path/to/binary</b> has 0 exit status.</p>
+<p>By default the new process will run with the security label of the new parent container. Use the <i>--noseclabel</i> option to instead have the process keep the same security label as <b>virsh</b>.</p> <h2>ENVIRONMENT</h2>
+<p>The following environment variables can be set to alter the behaviour of <b>virsh</b></p> <dl> 
+<dt>•</dt> 
+<dd>VIRSH_DEBUG=&lt;0 to 4&gt; <p>Turn on verbose debugging of virsh commands. Valid levels are</p> </dd>
+</dl> <ul> <li>VIRSH_DEBUG=0 <p>DEBUG - Messages at ALL levels get logged</p> </li> <li>VIRSH_DEBUG=1 <p>INFO - Logs messages at levels INFO, NOTICE, WARNING and ERROR</p> </li> <li>VIRSH_DEBUG=2 <p>NOTICE - Logs messages at levels NOTICE, WARNING and ERROR</p> </li> <li>VIRSH_DEBUG=3 <p>WARNING - Logs messages at levels WARNING and ERROR</p> </li> <li>VIRSH_DEBUG=4 <p>ERROR - Messages at only ERROR level gets logged.</p> </li>
+</ul>
+<ul> <li>VIRSH_LOG_FILE=``LOGFILE`` <p>The file to log virsh debug messages.</p> </li> <li>VIRSH_DEFAULT_CONNECT_URI <p>The hypervisor to connect to by default. Set this to a URI, in the same format as accepted by the <b>connect</b> option. This environment variable is deprecated in favour of the global <b>LIBVIRT_DEFAULT_URI</b> variable which serves the same purpose.</p> </li> <li>LIBVIRT_DEFAULT_URI <p>The hypervisor to connect to by default. Set this to a URI, in the same format as accepted by the <b>connect</b> option. This overrides the default URI set in any client config file and prevents libvirt from probing for drivers.</p> </li> <li>VISUAL <p>The editor to use by the <b>edit</b> and related options.</p> </li> <li>EDITOR <p>The editor to use by the <b>edit</b> and related options, if <b>VISUAL</b> is not set.</p> </li> <li>VIRSH_HISTSIZE <p>The number of commands to remember in the command history. The default value is 500.</p> </li> <li>LIBVIRT_DEBUG=LEVEL <p>Turn on verbose debugging of all libvirt API calls. Valid levels are</p> </li>
+</ul> <ul> <li>LIBVIRT_DEBUG=1 <p>Messages at level DEBUG or above</p> </li> <li>LIBVIRT_DEBUG=2 <p>Messages at level INFO or above</p> </li> <li>LIBVIRT_DEBUG=3 <p>Messages at level WARNING or above</p> </li> <li>LIBVIRT_DEBUG=4 <p>Messages at level ERROR</p> </li>
+</ul>
+<p>For further information about debugging options consult &lt;https://libvirt.org/logging.html&gt;</p> <h2>BUGS</h2>
+<p>Please report all bugs you discover. This should be done via either:</p> <dl> 
+<dt>1.</dt> 
+<dd>the mailing list <p>&lt;https://libvirt.org/contact.html&gt;</p> </dd> 
+<dt>2.</dt> 
+<dd>the bug tracker <p>&lt;https://libvirt.org/bugs.html&gt;</p> </dd>
+</dl><p>Alternatively, you may report bugs to your software distributor / vendor.</p> <h2>AUTHORS</h2>
+<p>Please refer to the AUTHORS file distributed with libvirt.</p> <h2>COPYRIGHT</h2>
+<p>Copyright (C) 2005, 2007-2015 Red Hat, Inc., and the authors listed in the libvirt AUTHORS file.</p> <h2>LICENSE</h2>
+<p><b>virsh</b> is distributed under the terms of the GNU LGPL v2+. This is free software; see the source for copying conditions. There is NO warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE</p> <h2>SEE ALSO</h2>
+<p><a href="/docs/linux/man/1-virt-install/">virt-install</a>(1), <a href="/docs/linux/man/1-virt-xml-validate/">virt-xml-validate</a>(1), <a href="/docs/linux/man/1-virt-top/">virt-top</a>(1), <a href="/docs/linux/man/1-virt-df/">virt-df</a>(1), &lt;https://libvirt.org/&gt;</p>

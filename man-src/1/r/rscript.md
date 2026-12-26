@@ -7,42 +7,32 @@ url: "/docs/linux/man/1-rscript/"
 description: "Rscript – front end for scripting with R"
 ---
 
-<p>Rscript &#8211; front end for scripting with R </p>
-<h2>Synopsis</h2>
-<p><code>Rscript</code> [<i>--options</i>] [<i>-e expr</i>] <i>file </i>[<i>args</i>]</p>
-<h2>Description</h2>
-<p>A binary front-end to R, for use in scripting applications.</p>
-<dl>
-<dt><code>expr</code></dt>
-<dd>An optional expression to be evaluated, used in place of <code>file</code>.</dd>
-<dt><code>file</code></dt>
-<dd>Input file of R expressions</dd>
-<dt><code>args</code></dt>
-<dd>Optional further arguments to be processed by <i>commandArgs</i> in the R interpreter.</dd></dl>
-<h2>Options</h2>
-<p><code>--options</code> accepted are</p>
-<dl>
-<dt><code>--help</code></dt>
-<dd>Print usage and exit</dd>
-<dt><code>--version</code></dt>
-<dd>Print version and exit</dd>
-<dt><code>--verbose</code></dt>
-<dd>Print information on progress</dd>
-<dt><code>--default-packages</code>=<i>list</i></dt>
-<dd>Where &#8216;list&#8217; is a comma-separated set of package names, or &#8216;NULL&#8217;</dd></dl>
-<p> and also options to R (in addition to <code>--no-echo</code> <code>--no-restore</code>), such as</p>
-<dl>
-<dt><code>--save</code></dt>
-<dd>Do save workspace at the end of the session</dd>
-<dt><code>--no-environ</code></dt>
-<dd>Don&#8217;t read the site and user environment files</dd>
-<dt><code>--no-site-file</code></dt>
-<dd>Don&#8217;t read the site-wide Rprofile</dd>
-<dt><code>--no-init-file</code></dt>
-<dd>Don&#8217;t read the user R profile</dd>
-<dt><code>--restore</code></dt>
-<dd>Do restore previously saved objects at startup</dd>
-<dt><code>--vanilla</code></dt>
-<dd>Combine <code>--no-save</code>, <code>--no-restore</code>, <code>--no-site-file</code> <code>--no-init-file</code> and <code>--no-environ</code></dd></dl>
-<h2>See Also</h2>
-<p><code><a href="/docs/linux/man/1-r/">R</a>(1)</code></p>
+<p>Rscript – front end for scripting with R</p> <h2>SYNOPSIS</h2>
+<pre><code>Rscript [options] file [args]
+Rscript [options] -e expr [-e expr2 ...] [args]</code></pre><h2>DESCRIPTION</h2>
+<p>A binary front-end to R, for use in scripting applications.</p> <h2>OPTIONS</h2>
+<dl> 
+<dt><b>--help</b></dt> 
+<dd>Print usage and exit</dd> 
+<dt><b>--version</b></dt> 
+<dd>Print version and exit</dd> 
+<dt><b>--verbose</b></dt> 
+<dd>Print information on progress</dd> 
+<dt><b>--default-packages</b>=<i>LIST</i></dt> 
+<dd>Attach these packages on startup; a comma-separated LIST of package names, or 'NULL'</dd>
+</dl> <h3>and options to R (in addition to --no-echo --no-restore), for example:</h3>
+<dl> 
+<dt><b>--save</b></dt> 
+<dd>Do save workspace at the end of the session</dd> 
+<dt><b>--no-environ</b></dt> 
+<dd>Don't read the site and user environment files</dd> 
+<dt><b>--no-site-file</b></dt> 
+<dd>Don't read the site-wide Rprofile</dd> 
+<dt><b>--no-init-file</b></dt> 
+<dd>Don't read the user R profile</dd> 
+<dt><b>--restore</b></dt> 
+<dd>Do restore previously saved objects at startup</dd> 
+<dt><b>--vanilla</b></dt> 
+<dd>Combine <b>--no-save</b>, <b>--no-restore</b>, <b>--no-site-file</b>, <b>--no-init-file</b> and <b>--no-environ</b></dd>
+</dl>
+<p>Expressions (one or more '-e &lt;expr&gt;') may be used *instead* of 'file'. Any additional 'args' can be accessed from R via 'commandArgs(TRUE)'. See also ?Rscript from within R.</p>

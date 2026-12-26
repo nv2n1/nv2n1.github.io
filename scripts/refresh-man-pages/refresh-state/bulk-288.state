@@ -1,0 +1,13 @@
+# bulk-288.state - 12 changed (12 updated, 0 added, 5175 lines)
+1:rscript
+1:runghc
+1:sbcl
+1:sigtool
+1:smbencrypt
+1:uconv
+1:virsh
+1:virt-pki-validate
+1:virt-xml-validate
+1:vtysh
+1:zipcmp
+1:zipmerge

@@ -10780,7 +10780,7 @@
 {"id": 301837, "section": "1", "name": "saxon", "url": "/docs/linux/man/1-saxon/", "title": "saxon(1)", "description": "saxon8 – manual page for saxon8"}
 {"id": 301838, "section": "1", "name": "saxonq", "url": "/docs/linux/man/1-saxonq/", "title": "saxonq(1)", "description": "saxon8q – manual page for saxon8q"}
 {"id": 301839, "section": "1", "name": "sbattach", "url": "/docs/linux/man/1-sbattach/", "title": "sbattach(1)", "description": "sbattach – UEFI secure boot detached signature tool"}
-{"id": 301840, "section": "1", "name": "sbcl", "url": "/docs/linux/man/1-sbcl/", "title": "sbcl(1)", "description": "SBCL — Steel Bank Common Lisp"}
+{"id": 301840, "section": "1", "name": "sbcl", "url": "/docs/linux/man/1-sbcl/", "title": "sbcl(1)", "description": "SBCL – - Steel Bank Common Lisp"}
 {"id": 301841, "section": "1", "name": "sbigtopgm", "url": "/docs/linux/man/1-sbigtopgm/", "title": "sbigtopgm(1)", "description": "sbigtopgm – convert an SBIG CCDOPS file to PGM"}
 {"id": 301842, "section": "1", "name": "sbkeysync", "url": "/docs/linux/man/1-sbkeysync/", "title": "sbkeysync(1)", "description": "sbkeysync – UEFI secure boot key synchronization tool"}
 {"id": 301843, "section": "1", "name": "sbsiglist", "url": "/docs/linux/man/1-sbsiglist/", "title": "sbsiglist(1)", "description": "sbsiglist – Create EFI_SIGNATURE_LIST signature databases"}
@@ -12437,7 +12437,7 @@
 {"id": 303500, "section": "1", "name": "vprerex", "url": "/docs/linux/man/1-vprerex/", "title": "vprerex(1)", "description": "vprerex – graphical front-end and viewer for the"}
 {"id": 303501, "section": "1", "name": "vptovf", "url": "/docs/linux/man/1-vptovf/", "title": "vptovf(1)", "description": "vptovf – convert virtual property lists to virtual font metrics"}
 {"id": 303502, "section": "1", "name": "vstp", "url": "/docs/linux/man/1-vstp/", "title": "vstp(1)", "description": "vstpg, vstpp – VisioBraille file transferring"}
-{"id": 303503, "section": "1", "name": "vtysh", "url": "/docs/linux/man/1-vtysh/", "title": "vtysh(1)", "description": "vtysh – a integrated shell for Quagga routing software"}
+{"id": 303503, "section": "1", "name": "vtysh", "url": "/docs/linux/man/1-vtysh/", "title": "vtysh(1)", "description": "vtysh – an integrated shell for FRRouting."}
 {"id": 303504, "section": "1", "name": "vvp", "url": "/docs/linux/man/1-vvp/", "title": "vvp(1)", "description": "vvp – Icarus Verilog vvp runtime engine"}
 {"id": 303505, "section": "1", "name": "vzt2vcd", "url": "/docs/linux/man/1-vzt2vcd/", "title": "vzt2vcd(1)", "description": "vzt2vcd – Converts VZT files to VCD"}
 {"id": 303506, "section": "1", "name": "vztminer", "url": "/docs/linux/man/1-vztminer/", "title": "vztminer(1)", "description": "vztminer – Data mining of VZT files"}
