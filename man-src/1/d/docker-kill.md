@@ -8,13 +8,14 @@ url: "/docs/linux/man/1-docker-kill/"
 description: "docker-kill – Kill one or more running containers"
 ---
 
-<p> docker-kill &#8211; Kill one or more running containers </p>
-<h2>SYNOPSIS</h2>
-<p> <code>docker kill [OPTIONS] CONTAINER [CONTAINER&#8230;]</code> </p>
-<h2>DESCRIPTION</h2>
-<p> Alias for docker container kill. </p>
-<h2>OPTIONS</h2>
-<p> <code>-h</code>, <code>--help</code>[=false] <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>help for kill</p>
-<p> <code>-s</code>, <code>--signal</code>=&quot;KILL&quot; <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Signal to send to the container</p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-docker/">docker</a>(1)</code> </p>
+<p>docker-kill – Kill one or more running containers</p>
+
+ <h2>SYNOPSIS</h2>
+<pre><code>docker kill [OPTIONS] CONTAINER [CONTAINER...]</code></pre><h2>DESCRIPTION</h2>
+<p>Alias for <b>docker container kill</b>.</p>
+
+ <h2>OPTIONS</h2>
+<p><b>-s</b>, <b>--signal</b>=&quot;&quot; 	Signal to send to the container</p>
+
+ <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-docker/">docker</a>(1)</b></p>

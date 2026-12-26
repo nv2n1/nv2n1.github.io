@@ -2325,8 +2325,8 @@
 {"id": 293332, "section": "1", "name": "docker-latest-wait", "url": "/docs/linux/man/1-docker-latest-wait/", "title": "docker-latest-wait(1)", "description": "docker-wait – Block until a container stops, then print its exit code."}
 {"id": 293333, "section": "1", "name": "docker-latest", "url": "/docs/linux/man/1-docker-latest/", "title": "docker-latest(1)", "description": "docker – Docker image and container command line interface"}
 {"id": 293334, "section": "1", "name": "docker-load", "url": "/docs/linux/man/1-docker-load/", "title": "docker-load(1)", "description": "docker-load – Load an image from a tar archive or STDIN"}
-{"id": 293335, "section": "1", "name": "docker-login", "url": "/docs/linux/man/1-docker-login/", "title": "docker-login(1)", "description": "docker-login – Log in to a Docker registry"}
-{"id": 293336, "section": "1", "name": "docker-logout", "url": "/docs/linux/man/1-docker-logout/", "title": "docker-logout(1)", "description": "docker-logout – Log out from a Docker registry"}
+{"id": 293335, "section": "1", "name": "docker-login", "url": "/docs/linux/man/1-docker-login/", "title": "docker-login(1)", "description": "docker-login – Authenticate to a registry"}
+{"id": 293336, "section": "1", "name": "docker-logout", "url": "/docs/linux/man/1-docker-logout/", "title": "docker-logout(1)", "description": "docker-logout – Log out from a registry"}
 {"id": 293337, "section": "1", "name": "docker-logs", "url": "/docs/linux/man/1-docker-logs/", "title": "docker-logs(1)", "description": "docker-logs – Fetch the logs of a container"}
 {"id": 293338, "section": "1", "name": "docker-manifest-annotate", "url": "/docs/linux/man/1-docker-manifest-annotate/", "title": "docker-manifest-annotate(1)", "description": "docker-manifest-annotate – Add additional information to a local image manifest"}
 {"id": 293339, "section": "1", "name": "docker-manifest-create", "url": "/docs/linux/man/1-docker-manifest-create/", "title": "docker-manifest-create(1)", "description": "docker-manifest-create – Create a local manifest list for annotating and pushing to a registry"}
@@ -2364,8 +2364,8 @@
 {"id": 293371, "section": "1", "name": "docker-plugin", "url": "/docs/linux/man/1-docker-plugin/", "title": "docker-plugin(1)", "description": "docker-plugin – Manage plugins"}
 {"id": 293372, "section": "1", "name": "docker-port", "url": "/docs/linux/man/1-docker-port/", "title": "docker-port(1)", "description": "docker-port – List port mappings or a specific mapping for the container"}
 {"id": 293373, "section": "1", "name": "docker-ps", "url": "/docs/linux/man/1-docker-ps/", "title": "docker-ps(1)", "description": "docker-ps – List containers"}
-{"id": 293374, "section": "1", "name": "docker-pull", "url": "/docs/linux/man/1-docker-pull/", "title": "docker-pull(1)", "description": "docker-pull – Pull an image or a repository from a registry"}
-{"id": 293375, "section": "1", "name": "docker-push", "url": "/docs/linux/man/1-docker-push/", "title": "docker-push(1)", "description": "docker-push – Push an image or a repository to a registry"}
+{"id": 293374, "section": "1", "name": "docker-pull", "url": "/docs/linux/man/1-docker-pull/", "title": "docker-pull(1)", "description": "docker-pull – Download an image from a registry"}
+{"id": 293375, "section": "1", "name": "docker-push", "url": "/docs/linux/man/1-docker-push/", "title": "docker-push(1)", "description": "docker-push – Upload an image to a registry"}
 {"id": 293376, "section": "1", "name": "docker-rename", "url": "/docs/linux/man/1-docker-rename/", "title": "docker-rename(1)", "description": "docker-rename – Rename a container"}
 {"id": 293377, "section": "1", "name": "docker-restart", "url": "/docs/linux/man/1-docker-restart/", "title": "docker-restart(1)", "description": "docker-restart – Restart one or more containers"}
 {"id": 293378, "section": "1", "name": "docker-rm", "url": "/docs/linux/man/1-docker-rm/", "title": "docker-rm(1)", "description": "docker-rm – Remove one or more containers"}

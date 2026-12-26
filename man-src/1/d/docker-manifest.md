@@ -8,20 +8,18 @@ url: "/docs/linux/man/1-docker-manifest/"
 description: "docker-manifest – Manage Docker image manifests and manifest lists"
 ---
 
-<p> docker-manifest &#8211; Manage Docker image manifests and manifest lists </p>
-<h2>SYNOPSIS</h2>
-<p> <code>docker manifest COMMAND</code> </p>
-<h2>DESCRIPTION</h2>
-<p> The <code>docker manifest</code> command has subcommands for managing image manifests and manifest lists. A manifest list allows you to use one name to refer to the same image built for multiple architectures. </p>
-<p> To see help for a subcommand, use: </p>
-<dl>
-<dd>
-<pre>
-docker manifest CMD --help
+<p>docker-manifest – Manage Docker image manifests and manifest lists</p>
+
+ <h2>SYNOPSIS</h2>
+<pre><code>docker manifest COMMAND</code></pre><h2>DESCRIPTION</h2>
+<p>The <b>docker manifest</b> command has subcommands for managing image manifests and manifest lists. A manifest list allows you to use one name to refer to the same image built for multiple architectures.</p>
+
+<p>To see help for a subcommand, use:</p>
+
+<pre>docker manifest CMD --help
 </pre>
-</dd></dl>
-<p> For full details on using docker manifest lists, see the registry v2 specification. </p>
-<h2>OPTIONS</h2>
-<p> <code>-h</code>, <code>--help</code>[=false] <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>help for manifest</p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-docker/">docker</a>(1)</code>, <code><a href="/docs/linux/man/1-docker-manifest-annotate/">docker-manifest-annotate</a>(1)</code>, <code><a href="/docs/linux/man/1-docker-manifest-create/">docker-manifest-create</a>(1)</code>, <code><a href="/docs/linux/man/1-docker-manifest-inspect/">docker-manifest-inspect</a>(1)</code>, <code><a href="/docs/linux/man/1-docker-manifest-push/">docker-manifest-push</a>(1)</code>, <code><a href="/docs/linux/man/1-docker-manifest-rm/">docker-manifest-rm</a>(1)</code> </p>
+
+<p>For full details on using docker manifest lists, see the registry v2 specification.</p>
+
+ <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-docker/">docker</a>(1)</b>, <b><a href="/docs/linux/man/1-docker-manifest-annotate/">docker-manifest-annotate</a>(1)</b>, <b><a href="/docs/linux/man/1-docker-manifest-create/">docker-manifest-create</a>(1)</b>, <b><a href="/docs/linux/man/1-docker-manifest-inspect/">docker-manifest-inspect</a>(1)</b>, <b><a href="/docs/linux/man/1-docker-manifest-push/">docker-manifest-push</a>(1)</b>, <b><a href="/docs/linux/man/1-docker-manifest-rm/">docker-manifest-rm</a>(1)</b></p>
