@@ -7,21 +7,14 @@ url: "/docs/linux/man/3-pcre2_serialize_encode/"
 description: "PCRE2 – Perl-compatible regular expressions (revised API)"
 ---
 
-<p>PCRE2 &#8211; Perl-compatible regular expressions (revised API)</p>
-<h2>Synopsis</h2>
-<pre><code>#include &lt;pcre2.h&gt;</code></pre>
-<pre><code>int32_t pcre2_serialize_encode(const pcre2_code **</code><i>codes</i>,
-<code> int32_t </code><i>number_of_codes</i>, uint8_t **<i>serialized_bytes</i>,
-<code> PCRE2_SIZE *</code><i>serialized_size</i>, pcre2_general_context *<i>gcontext</i>);</pre>
-<h2>Description</h2>
-<p>This function encodes a list of compiled patterns into a byte stream that can be saved on disc or elsewhere. Note that this is not an abstract format like Java or .NET. Conversion of the byte stream back into usable compiled patterns can only happen on a host that is running the same version of PCRE2, with the same code unit width, and the host must also have the same endianness, pointer width and PCRE2_SIZE type. The arguments for <code>pcre2_serialize_encode()</code> are:<br/>
-&nbsp;&nbsp;<i>codes</i>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;pointer to a vector containing the list<br/>
-&nbsp;&nbsp;<i>number_of_codes</i>&nbsp;&nbsp;&nbsp;number of slots in the vector<br/>
-&nbsp;&nbsp;<i>serialized_bytes</i>&nbsp;&nbsp;set to point to the serialized byte stream<br/>
-&nbsp;&nbsp;<i>serialized_size</i>&nbsp;&nbsp;&nbsp;set to the number of bytes in the byte stream<br/>
-&nbsp;&nbsp;<i>gcontext</i>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;pointer to a general context or NULL The context argument is used to obtain memory for the byte stream. When the serialized data is no longer needed, it must be freed by calling <code>pcre2_serialize_free()</code>. The yield of the function is the number of serialized patterns, or one of the following negative error codes:<br/>
-&nbsp;&nbsp;PCRE2_ERROR_BADDATA&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>number_of_codes</i>&nbsp;is zero or less<br/>
-&nbsp;&nbsp;PCRE2_ERROR_BADMAGIC&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;mismatch of id bytes in one of the patterns<br/>
-&nbsp;&nbsp;PCRE2_ERROR_MEMORY&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;memory allocation failed<br/>
-&nbsp;&nbsp;PCRE2_ERROR_MIXEDTABLES&nbsp;&nbsp;the patterns do not all use the same tables<br/>
-&nbsp;&nbsp;PCRE2_ERROR_NULL&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;an argument other than&nbsp;<i>gcontext</i>&nbsp;is NULL PCRE2_ERROR_BADMAGIC means either that a pattern&#8217;s code has been corrupted, or that a slot in the vector does not point to a compiled pattern. There is a complete description of the PCRE2 native API in the <code>pcre2api</code> page and a description of the serialization functions in the <code>pcre2serialize</code> page. </p>
+<p>PCRE2 – Perl-compatible regular expressions (revised API)</p> <h2>SYNOPSIS</h2>
+<pre><code>#include &lt;pcre2.h&gt;
+int32_t pcre2_serialize_encode(const pcre2_code **codes,
+  int32_t number_of_codes, uint8_t **serialized_bytes,
+  PCRE2_SIZE *serialized_size, pcre2_general_context *gcontext);</code></pre><h2>DESCRIPTION</h2>
+<p>This function encodes a list of compiled patterns into a byte stream that can be saved on disc or elsewhere. Note that this is not an abstract format like Java or .NET. Conversion of the byte stream back into usable compiled patterns can only happen on a host that is running the same version of PCRE2, with the same code unit width, and the host must also have the same endianness, pointer width and PCRE2_SIZE type. The arguments for <b>pcre2_serialize_encode()</b> are:</p>
+<p> <br/> <i>codes</i> pointer to a vector containing the list <br/> <i>number_of_codes</i> number of slots in the vector <br/> <i>serialized_bytes</i> set to point to the serialized byte stream <br/> <i>serialized_size</i> set to the number of bytes in the byte stream <br/> <i>gcontext</i> pointer to a general context or NULL</p>
+<p>The context argument is used to obtain memory for the byte stream. When the serialized data is no longer needed, it must be freed by calling <b>pcre2_serialize_free()</b>. The yield of the function is the number of serialized patterns, or one of the following negative error codes:</p>
+<p> <br/> PCRE2_ERROR_BADDATA <i>number_of_codes</i> is zero or less <br/> PCRE2_ERROR_BADMAGIC mismatch of id bytes in one of the patterns <br/> PCRE2_ERROR_MEMORY memory allocation failed <br/> PCRE2_ERROR_MIXEDTABLES the patterns do not all use the same tables <br/> PCRE2_ERROR_NULL an argument other than <i>gcontext</i> is NULL</p>
+<p>PCRE2_ERROR_BADMAGIC means either that a pattern's code has been corrupted, or that a slot in the vector does not point to a compiled pattern.</p>
+<p>There is a complete description of the PCRE2 native API in the <b>pcre2api</b> page and a description of the serialization functions in the <b>pcre2serialize</b> page.</p>
