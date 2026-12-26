@@ -7,36 +7,36 @@ url: "/docs/linux/man/8-slapdn/"
 description: "slapdn – Check a list of string-represented LDAP DNs based on schema syntax"
 ---
 
-<p>slapdn &#8211; Check a list of string-represented LDAP DNs based on schema syntax</p>
-<h2>Synopsis</h2>
-<p><code>/usr/sbin/slapdn</code> [<code>-d</code><i>&nbsp;debug-level</i>] [<code>-f</code><i>&nbsp;slapd.conf</i>] [<code>-F</code><i>&nbsp;confdir</i>] [<code>-N</code>|<code>-P</code>] [<code>-o</code><i>&nbsp;option</i>[<code>=</code><i>value</i>]] [<code>-v</code>] <i>DN</i>&nbsp;[&#8230;] </p>
-<h2>Description</h2>
-<p><code>Slapdn</code> is used to check the conformance of a DN based on the schema defined in <code><a href="/docs/linux/man/8-slapd/">slapd</a></code>(8) and that loaded via <code><a href="/docs/linux/man/5-slapd-conf/">slapd.conf</a></code>(5). It opens the <code><a href="/docs/linux/man/5-slapd-conf/">slapd.conf</a></code>(5) configuration file or the slapd-config (5) backend, reads in the schema definitions, and then parses the <i>DN</i> list given on the command-line. </p>
-<h2>Options</h2>
-<dl>
-<dt><code>-d</code><i>&nbsp;debug-level</i></dt>
-<dd>enable debugging messages as defined by the specified <i>debug-level</i>; see <code><a href="/docs/linux/man/8-slapd/">slapd</a></code>(8) for details.</dd>
-<dt><code>-f</code><i>&nbsp;slapd.conf</i></dt>
-<dd>specify an alternative <code><a href="/docs/linux/man/5-slapd-conf/">slapd.conf</a></code>(5) file.</dd>
-<dt><code>-F</code><i>&nbsp;confdir</i></dt>
-<dd>specify a config directory. If both <code>-f</code> and <code>-F</code> are specified, the config file will be read and converted to config directory format and written to the specified directory. If neither option is specified, an attempt to read the default config directory will be made before trying to use the default config file. If a valid config directory exists then the default config file is ignored.</dd>
-<dt><code>-N</code></dt>
-<dd>only output a normalized form of the <i>DN</i>, suitable to be used in a normalization tool; incompatible with <code>-P</code>.</dd>
-<dt><code>-o</code><i>&nbsp;option</i>[<code>=</code><i>value</i>]</dt>
-<dd>Specify an <i>option</i> with a(n optional) <i>value</i>. Possible generic options/values are:</dd></dl>
-<pre> syslog=&lt;subsystems&gt; (see `-s' in <a href="//www.systutorials.com/docs/linux/man/8-slapd/">slapd</a>(8))
- syslog-level=&lt;level&gt; (see `-S' in <a href="//www.systutorials.com/docs/linux/man/8-slapd/">slapd</a>(8))
- syslog-user=&lt;user&gt; (see `-l' in <a href="//www.systutorials.com/docs/linux/man/8-slapd/">slapd</a>(8))</pre>
-<dl>
-<dt><code>-P</code></dt>
-<dd>only output a prettified form of the <i>DN</i>, suitable to be used in a check and beautification tool; incompatible with <code>-N</code>.</dd>
-<dt><code>-v</code></dt>
-<dd>enable verbose mode.</dd></dl>
-<h2>Examples</h2>
-<p>To check a <code>DN</code> give the command: </p>
-<pre> /usr/sbin/slapdn -f //etc/openldap/slapd.conf -v DN</pre>
-<h2>See Also</h2>
-<p><code><a href="/docs/linux/man/3-ldap/">ldap</a></code>(3), <code><a href="/docs/linux/man/8-slapd/">slapd</a></code>(8), <code><a href="/docs/linux/man/8-slaptest/">slaptest</a></code>(8) </p>
-<p> &quot;OpenLDAP Administrator&#8217;s Guide&quot; (<a rel="nofollow" href="http://www.OpenLDAP.org/doc/admin/)">http://www.OpenLDAP.org/doc/admin/)</a></p>
-<h2>Acknowledgements</h2>
-<p><code>OpenLDAP Software</code> is developed and maintained by The OpenLDAP Project &lt;<a rel="nofollow" href="http://www.openldap.org/">http://www.openldap.org/</a>&gt;. <code>OpenLDAP Software</code> is derived from University of Michigan LDAP 3.3 Release.</p>
+<p>slapdn – Check a list of string-represented LDAP DNs based on schema syntax</p> <h2>SYNOPSIS</h2>
+<pre><code>/usr/sbin/slapdn [-d debug-level] [-f slapd.conf] [-F confdir] [-N|-P] [-o option[=value]] [-v] DN [...]</code></pre><h2>DESCRIPTION</h2>
+<p><b>Slapdn</b> is used to check the conformance of a DN based on the schema defined in <b><a href="/docs/linux/man/8-slapd/">slapd</a></b>(8) and that loaded via <b><a href="/docs/linux/man/5-slapd-conf/">slapd.conf</a></b>(5). It opens the <b><a href="/docs/linux/man/5-slapd-conf/">slapd.conf</a></b>(5) configuration file or the slapd-config (5) backend, reads in the schema definitions, and then parses the <i>DN</i> list given on the command-line.</p> <h2>OPTIONS</h2>
+<dl> 
+<dt><b>-d</b><i> debug-level</i></dt> 
+<dd>enable debugging messages as defined by the specified <i>debug-level</i>; see <b><a href="/docs/linux/man/8-slapd/">slapd</a></b>(8) for details.</dd> 
+<dt><b>-f</b><i> slapd.conf</i></dt> 
+<dd>specify an alternative <b><a href="/docs/linux/man/5-slapd-conf/">slapd.conf</a></b>(5) file.</dd> 
+<dt><b>-F</b><i> confdir</i></dt> 
+<dd>specify a config directory. If both <b>-f</b> and <b>-F</b> are specified, the config file will be read and converted to config directory format and written to the specified directory. If neither option is specified, an attempt to read the default config directory will be made before trying to use the default config file. If a valid config directory exists then the default config file is ignored.</dd> 
+<dt><b>-N</b></dt> 
+<dd>only output a normalized form of the <i>DN</i>, suitable to be used in a normalization tool; incompatible with <b>-P</b>.</dd> 
+<dt><b>-o</b><i> option[</i><b>=</b><i>value]</i></dt> 
+<dd>Specify an <i>option</i> with a(n optional) <i>value</i>. Possible generic options/values are:</dd>
+</dl>
+
+<pre>              syslog=&lt;subsystems&gt;  (see `-s' in slapd(8))
+              syslog-level=&lt;level&gt; (see `-S' in slapd(8))
+              syslog-user=&lt;user&gt;   (see `-l' in slapd(8))
+</pre>
+<dl> 
+<dt><b>-P</b></dt> 
+<dd>only output a prettified form of the <i>DN</i>, suitable to be used in a check and beautification tool; incompatible with <b>-N</b>.</dd> 
+<dt><b>-v</b></dt> 
+<dd>enable verbose mode.</dd>
+</dl> <h2>EXAMPLES</h2>
+<p>To check a <b>DN</b> give the command:</p>
+
+<pre>	/usr/sbin/slapdn -f //etc/ldap/slapd.conf -v DN
+</pre> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/3-ldap/">ldap</a></b>(3), <b><a href="/docs/linux/man/8-slapd/">slapd</a></b>(8), <b><a href="/docs/linux/man/8-slaptest/">slaptest</a></b>(8)</p>
+<p>&quot;OpenLDAP Administrator's Guide&quot; (http://www.OpenLDAP.org/doc/admin/)</p> <h2>ACKNOWLEDGEMENTS</h2>
+<p><b>OpenLDAP Software</b> is developed and maintained by The OpenLDAP Project &lt;http://www.openldap.org/&gt;. <b>OpenLDAP Software</b> is derived from the University of Michigan LDAP 3.3 Release.</p>
