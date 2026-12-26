@@ -260,6 +260,13 @@ def pre_text(x):
     t = re.sub(r"\n{2,}", "\n", t)
     return t.strip("\n")
 
+def p_synopsis_text(x):
+    """Text of a <p> block in SYNOPSIS: keep only explicit <br/> line breaks,
+    collapsing mandoc's soft HTML source wrapping and indentation into single spaces."""
+    parts = re.split(r"<br\s*/?>", x, flags=re.I)
+    lines = [inline_text(p) for p in parts]
+    return "\n".join(line for line in lines if line)
+
 def is_codeish(t):
     if "#include" in t or "#define" in t or "typedef" in t or "extern " in t:
         return True
@@ -288,7 +295,7 @@ def synopsis_to_pre(x):
                 if b.startswith("<pre>"):
                     code.append(pre_text(b))
                 elif b.startswith("<p>"):
-                    flat, br = inline_text(b), pre_text(b)
+                    flat, br = inline_text(b), p_synopsis_text(b)
                     if not flat.strip():
                         continue
                     if is_codeish(flat):
@@ -303,9 +310,16 @@ def synopsis_to_pre(x):
             if code:
                 flush_code()
             if len(out) == 1 and out[0].startswith("<p>") and p_orig:
-                # single plain-paragraph synopsis (GNU help2man style)
-                out = ["<pre><code>" + htmllib.escape(p_orig[0], quote=False)
-                       + "</code></pre>"]
+                # single plain-paragraph synopsis (GNU help2man style), but keep
+                # multi-sentence prose paragraphs (e.g. dbe(3)) as <p>
+                single = p_orig[0]
+                is_prose = bool(
+                    re.search(r"(?<!\.)\.\s+[A-Z]", single)
+                    or (len(single) > 120 and re.search(r"[a-z]\.$", single.rstrip()))
+                )
+                if not is_prose:
+                    out = ["<pre><code>" + htmllib.escape(single, quote=False)
+                           + "</code></pre>"]
             rest = tail[len(nxt):]
             parts[i + 1] = "\n" + "".join(out) + rest
             break
@@ -467,6 +481,28 @@ def normalize_esc_bytes(x):
     return x.replace("\x1b", "\\")
 
 
+def clean_external_artifacts(x):
+    """Unwrap broken relative *.html and file:/// links (e.g. Netpbm makeman,
+    groff local doc links) and strip Sphinx C/C++ anchor and linux.die.net URL tails."""
+    def unwrap_link(m):
+        inner = re.sub(r"^\s*<br\s*/?>\s*", "", m.group(1), flags=re.I)
+        return inner.strip()
+
+    x = re.sub(
+        r'<a\s+href="(?!https?://|/|#|mailto:)[^"]*\.html(?:[^"]*)"[^>]*>(.*?)</a>',
+        unwrap_link, x, flags=re.S | re.I,
+    )
+    x = re.sub(
+        r'<a\s+href="file:///[^"]*"[^>]*>(.*?)</a>',
+        unwrap_link, x, flags=re.S | re.I,
+    )
+    x = re.sub(r"[ \t]*&lt;#_CPPv4[^&]*?&gt;", "", x)
+    x = re.sub(r"[ \t]*&lt;#c\.[^&]*?&gt;", "", x)
+    x = re.sub(r"[ \t]*&lt;#std-[^&]*?&gt;", "", x)
+    x = re.sub(r"[ \t]*&lt;https://linux\.die\.net/man/[^&]*?&gt;", "", x)
+    return x
+
+
 def extract_description(body_html, name):
     m = re.search(r"<h2>\s*NAME\s*</h2>\s*<p>(.*?)</p>", body_html, re.S | re.I)
     if not m:
@@ -500,6 +536,7 @@ def render(sec, name, known, mode="update"):
     body = synopsis_to_pre(body)
     body = unwrap_html(body)
     body = linkify(body, known)
+    body = clean_external_artifacts(body)
     body = clean_pre_brs(body)
     body = re.sub(r"<p>\s*</p>", "", body)
     body = re.sub(r"<pre>[ \t]*</pre>", "", body)  # stray empty pre from Tcl/Tk man macros

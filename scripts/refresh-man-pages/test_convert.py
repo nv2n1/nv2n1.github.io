@@ -451,6 +451,69 @@ class ReadSourceSoInclude(unittest.TestCase):
         codes = [c for c, _ in validate.validate_content(md)]
         self.assertIn("control_char", codes)
 
+    def test_synopsis_collapses_soft_wraps_and_keeps_br(self):
+        html = (
+            "<h2>SYNOPSIS</h2>\n"
+            "<p><b>void avc_entry_ref_init(struct avc_entry_ref\n"
+            "    *</b><i>aeref</i><b>);</b></p>\n"
+            "<p><b>int avc_has_perm(security_id_t </b><i>ssid</i><b>,\n"
+            "    security_id_t </b><i>tsid</i><b>,</b>\n"
+            "  <br/>\n"
+            "  <b>security_class_t </b><i>tclass</i><b>, access_vector_t\n"
+            "    </b><i>requested</i><b>);</b>\n"
+            "  <br/>\n"
+            "</p>\n"
+            "<h2>DESCRIPTION</h2>\n"
+        )
+        out = convert.synopsis_to_pre(html)
+        expected = (
+            "<h2>SYNOPSIS</h2>\n"
+            "<pre><code>void avc_entry_ref_init(struct avc_entry_ref *aeref);\n"
+            "int avc_has_perm(security_id_t ssid, security_id_t tsid,\n"
+            "security_class_t tclass, access_vector_t requested);</code></pre>"
+            "<h2>DESCRIPTION</h2>\n"
+        )
+        self.assertEqual(out, expected)
+
+    def test_synopsis_prose_stays_paragraph_while_cli_becomes_pre(self):
+        prose = (
+            "<h2>SYNOPSIS</h2>\n"
+            "<p>The Double Buffer Extension (DBE) provides a standard way to utilize\n"
+            "double-buffering within the framework of the X Window System. Double-buffering\n"
+            "uses two buffers, called front and back, which hold images.</p>\n"
+            "<h2>DESCRIPTION</h2>\n"
+        )
+        out_prose = convert.synopsis_to_pre(prose)
+        self.assertIn("<p>The Double Buffer Extension (DBE)", out_prose)
+        self.assertNotIn("<pre><code>", out_prose)
+
+        cli = (
+            "<h2>SYNOPSIS</h2>\n"
+            "<p><b>demo</b> [<i>OPTION</i>]... [<i>FILE</i>]...</p>\n"
+            "<h2>DESCRIPTION</h2>\n"
+        )
+        out_cli = convert.synopsis_to_pre(cli)
+        self.assertIn("<pre><code>demo [OPTION]... [FILE]...</code></pre>", out_cli)
+
+    def test_clean_external_artifacts(self):
+        html = (
+            '<p>See <a href="index.html#commonoptions"> <br/> Common Options</a> '
+            'and <a href="file:///usr/share/doc/foo.txt">foo.txt</a> '
+            'and <a href="/docs/linux/man/1-ls/">ls</a>(1).</p>\n'
+            '<p><code>memcached_st</code> &lt;#_CPPv412memcached_st&gt; '
+            '<code>MEMCACHED_SUCCESS</code> &lt;#c.MEMCACHED_SUCCESS&gt; '
+            '<a href="/docs/linux/man/1-memcached/">memcached</a>(1) '
+            '&lt;https://linux.die.net/man/1/memcached&gt;</p>'
+        )
+        out = convert.clean_external_artifacts(html)
+        self.assertIn("See Common Options and foo.txt and ", out)
+        self.assertIn('<a href="/docs/linux/man/1-ls/">ls</a>(1)', out)
+        self.assertNotIn("index.html", out)
+        self.assertNotIn("file:///", out)
+        self.assertNotIn("_CPPv4", out)
+        self.assertNotIn("#c.", out)
+        self.assertNotIn("linux.die.net", out)
+
 
 if __name__ == "__main__":
     unittest.main()
