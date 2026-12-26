@@ -5,23 +5,13 @@ name: "bson_value_copy"
 section: "3"
 letter: "b"
 url: "/docs/linux/man/3-bson_value_copy/"
-description: "bson_value_copy() – This function will copy the boxed content in src into dst. dst must be freed with bson_value_destroy() when no longer in use."
+description: "bson_value_copy – This function will copy the boxed content in src into dst."
 ---
 
-<p> bson_value_copy() &#8211; This function will copy the boxed content in src into dst. dst must be freed with bson_value_destroy() when no longer in use.</p>
-<h2>SYNOPSIS</h2>
-<pre><code>
-void bson_value_copy(const bson_value_t *src,
-                     bson_value_t *dst);
-</code></pre>
-<h2>PARAMETERS</h2>
-<dl>
-<dt><code>src</code></dt>
-<dd> A <code>bson_value_t</code> to copy from.</dd></dl>
-<dl>
-<dt><code>dst</code></dt>
-<dd> A <code>bson_value_t</code> to copy into.</dd></dl>
-<h2>DESCRIPTION</h2>
-<p> This function will copy the boxed content in <code>src</code> into <code>dst</code> \&amp;. <code>dst</code> must be freed with <code><a href="/docs/linux/man/3-bson_value_destroy/">bson_value_destroy</a>(3)</code> when no longer in use. </p>
-<h2>COLOPHON</h2>
-<p> This page is part of libbson. Please report any bugs at <a rel="nofollow" href="https://jira.mongodb.org/browse/CDRIVER.">https://jira.mongodb.org/browse/CDRIVER.</a> </p>
+<pre><code>void
+bson_value_copy (const bson_value_t *src, bson_value_t *dst);</code></pre><h2>PARAMETERS</h2> <ul> <li><b>src</b>: A bson_value_t to copy from.</li> <li><b>dst</b>: A bson_value_t to copy into.</li>
+</ul><h2>DESCRIPTION</h2>
+<p>This function will copy the boxed content in <b>src</b> into <b>dst</b>. <b>dst</b> must be freed with bson_value_destroy() when no longer in use. <b>dst</b> <i>MUST</i> be an uninitialized bson_value_t to avoid leaking memory.</p>
+<p><b>Note:</b></p> <p>If <b>src</b> represents a BSON UTF-8 string, bson_value_copy() attempts to NULL terminate the copied string in <b>dst</b>. If <b>src.value.v_utf8.len</b> is <i>SIZE_MAX</i>, the copied string is (necessarily) not NULL terminated.</p><h2>Author</h2>
+<p>MongoDB, Inc</p> <h2>Copyright</h2>
+<p>2009-present, MongoDB, Inc.</p>
