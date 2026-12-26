@@ -16,7 +16,7 @@ description: "hipstopgm – convert a HIPS file into a PGM image"
 <p>If the HIPS file contains more than one frame in sequence, <b>hipstopgm</b> will concatenate all the frames vertically.</p>
 <p>HIPS is a format developed at the Human Information Processing Laboratory, NYU.</p>
  <h2>OPTIONS</h2>
-<p>There are no command line options defined specifically for <b>hipstopgm</b>, but it recognizes the options common to all programs based on libnetpbm (See <a href="index.html#commonoptions"> <br/> Common Options</a> .)</p>
+<p>There are no command line options defined specifically for <b>hipstopgm</b>, but it recognizes the options common to all programs based on libnetpbm (See Common Options .)</p>
  <h2>SEE ALSO</h2>
 <p><b>pgm</b>(1)</p>
  <h2>AUTHOR</h2>

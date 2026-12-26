@@ -14,7 +14,7 @@ description: "gouldtoppm – convert Gould scanner file into a PPM image"
 <p>This program is part of <b><a href="/docs/linux/man/1-netpbm/">Netpbm</a></b>(1).</p>
 <p><b>gouldtoppm</b> reads a file produced by the Gould scanner as input and produces a PPM image as output.</p>
  <h2>OPTIONS</h2>
-<p>There are no command line options defined specifically for <b>gouldtoppm</b>, but it recognizes the options common to all programs based on libnetpbm (See <a href="index.html#commonoptions"> <br/> Common Options</a> .)</p>
+<p>There are no command line options defined specifically for <b>gouldtoppm</b>, but it recognizes the options common to all programs based on libnetpbm (See Common Options .)</p>
  <h2>SEE ALSO</h2>
 <p><b>ppm</b>(1)</p>
  <h2>AUTHOR</h2>

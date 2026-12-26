@@ -14,7 +14,7 @@ description: "hdifftopam – convert horizontal difference image to original PAM
 <p>This program is part of <b><a href="/docs/linux/man/1-netpbm/">Netpbm</a></b>(1).</p>
 <p><b>hdifftopam</b> undoes what <b>pamtohdiff</b> does.</p>
  <h2>OPTIONS</h2>
-<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>hdifftopam</b> recognizes the following command line options:</p>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>hdifftopam</b> recognizes the following command line options:</p>
 
 <dl> 
 <dt><b>-pnm</b></dt> 
