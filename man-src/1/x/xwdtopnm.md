@@ -19,7 +19,7 @@ description: "xwdtopnm – convert an X11 or X10 window dump file to a PNM image
 <p><b>xwdtopnm</b> can't convert every kind of XWD image (which essentially means it can't convert an XWD created from every kind of X display configuration). In particular, it cannot convert one with more than 24 bits per pixel.</p>
 
  <h2>OPTIONS</h2>
-<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>xwdtopnm</b> recognizes the following command line options:</p>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>xwdtopnm</b> recognizes the following command line options:</p>
 
 <dl> 
 <dt><b>-verbose</b></dt> 
@@ -33,7 +33,7 @@ description: "xwdtopnm – convert an X11 or X10 window dump file to a PNM image
 <ul> <li>Pass the output through <b>pamendian</b> to produce the format the program expects.</li> <li>Pass the output through <b>pamdepth</b> to reduce the maxval below 256 so there is only one byte per sample.  </li>
 </ul>
 <p>Often, there is no good reason to have a maxval greater than 255. It happens because in XWD, but not PNM, each color component of a pixel can have different resolution, for example 5 bits for blue (maxval 31), 5 bits for red (maxval 31), and 6 bits for green (maxval 63), for a total of 16 bits per pixel. In order to reproduce the colors as closely as possible, <b>xwdtopnm</b> has to use a large maxval. In this example, it would use maxval 31 * 63 = 1953, which requires two bytes per sample, totalling 48 bits per pixel.</p>
-<p>Because this is a common and frustrating problem when using <b>xwdtopnm</b>, the program issues a warning whenever it generates output with two byte samples. You can quiet this warning with the <b>-quiet</b> <a href="index.html#commonoptions">common option</a> . The warning was new in Netpbm 10.46 (March 2009).</p>
+<p>Because this is a common and frustrating problem when using <b>xwdtopnm</b>, the program issues a warning whenever it generates output with two byte samples. You can quiet this warning with the <b>-quiet</b> common option . The warning was new in Netpbm 10.46 (March 2009).</p>
 
  <h2>SEE ALSO</h2>
 <p><b><a href="/docs/linux/man/1-pnmtoxwd/">pnmtoxwd</a></b>(1), <b><a href="/docs/linux/man/1-pamendian/">pamendian</a></b>(1), <b><a href="/docs/linux/man/1-pamdepth/">pamdepth</a></b>(1), <b>pnm</b>(1), <b>xwd</b> man page</p>

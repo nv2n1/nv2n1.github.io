@@ -26,7 +26,7 @@ description: "tifftopnm – convert a TIFF file into a PNM image"
 <p>The PNM output has the same maxval as the Tiff input, except that if the Tiff input is colormapped (which implies a maxval of 65535) the PNM output has a maxval of 255. Though this may result in lost information, such input images hardly ever actually have more color resolution than a maxval of 255 provides and people often cannot deal with PNM files that have maxval &gt; 255. By contrast, a non-colormapped Tiff image that doesn't need a maxval &gt; 255 doesn't <i>have</i> a maxval &gt; 255, so when <b>tifftopnm</b> sees a non-colormapped maxval &gt; 255, it takes it seriously and produces a matching output maxval.</p>
 <p>Another exception is where the TIFF maxval is greater than 65535, which is the maximum allowed by the Netpbm formats. In that case, <b>tifftopnm</b> uses a maxval of 65535, and you lose some information in the conversion.</p>
  <h2>OPTIONS</h2>
-<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>tifftopnm</b> recognizes the following command line options:</p>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>tifftopnm</b> recognizes the following command line options:</p>
 <p>You may abbreviate any option to its shortest unique prefix. You may use two hyphens instead of one in options. You may separate an option and its value either by an equals sign or white space.</p>
 
 <dl> 

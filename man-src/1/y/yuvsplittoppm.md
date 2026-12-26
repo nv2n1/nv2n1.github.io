@@ -15,7 +15,7 @@ description: "yuvsplittoppm – convert separate Y, U, and V files into a PPM im
 <p><b>yuvsplittoppm</b> reads three files, containing the YUV components, as input. These files are <i>basename</i>.Y, <i>basename</i>.U, and <i>basename</i>.V. Produces a PPM image on Standard Output.</p>
 <p>Since the YUV files are raw files, the dimensions <i>width</i> and <i>height</i> must be specified on the command line.</p>
  <h2>OPTIONS</h2>
-<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>yuvsplittoppm</b> recognizes the following command line option:</p>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>yuvsplittoppm</b> recognizes the following command line option:</p>
 
 <dl> 
 <dt><b>-ccir601</b></dt> 

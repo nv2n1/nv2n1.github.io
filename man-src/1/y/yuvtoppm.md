@@ -15,7 +15,7 @@ description: "yuvtoppm – convert Abekas YUV bytes to PPM"
 <p><b>yuvtoppm</b> reads raw Abekas YUV bytes as input and produces a PPM image as output. The input file is just YUV bytes. You have to specify the width and height on the command line, since the program obviously can't get them from the file. <b>yuvotppm</b> assumes the maxval of the input is 255.</p>
 <p>The <b><b>ppmtoyuv</b> manual</b>(1) tells a little about the Abekas YUV format.</p>
  <h2>OPTIONS</h2>
-<p>There are no command line options defined specifically for <b>yuvtoppm</b>, but it recognizes the options common to all programs based on libnetpbm. (See <a href="index.html#commonoptions"> <br/> Common Options</a> ).</p>
+<p>There are no command line options defined specifically for <b>yuvtoppm</b>, but it recognizes the options common to all programs based on libnetpbm. (See Common Options ).</p>
  <h2>SEE ALSO</h2>
 <p><b><a href="/docs/linux/man/1-ppmtoyuv/">ppmtoyuv</a></b>(1), <b>ppm</b>(1)</p>
  <h2>AUTHOR</h2>

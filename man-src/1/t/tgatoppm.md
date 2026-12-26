@@ -16,7 +16,7 @@ description: "tgatoppm – convert TrueVision Targa file to a PPM image"
 <p>This program is part of <b><a href="/docs/linux/man/1-netpbm/">Netpbm</a></b>(1).</p>
 <p><b>tgatoppm</b> reads a TrueVision Targa file as input and produces a PPM image as output.</p>
  <h2>OPTIONS</h2>
-<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>tgatoppm</b> recognizes the following command line options:</p>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>tgatoppm</b> recognizes the following command line options:</p>
 <p>All options can be abbreviated to their shortest unique prefix.</p>
 
 <dl> 

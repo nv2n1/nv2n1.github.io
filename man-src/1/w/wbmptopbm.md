@@ -14,7 +14,7 @@ description: "wbmptopbm – convert a wireless bitmap (wbmp) file to a PBM"
 <p>This program is part of <b><a href="/docs/linux/man/1-netpbm/">Netpbm</a></b>(1).</p>
 <p><b>wbmptopbm</b> reads a wbmp file as input and produces a PBM image as output.</p>
  <h2>OPTIONS</h2>
-<p>There are no command line options defined specifically for <b>wbmptopbm</b>, but it recognizes the options common to all programs based on libnetpbm (See <a href="index.html#commonoptions"> <br/> Common Options</a> .)</p>
+<p>There are no command line options defined specifically for <b>wbmptopbm</b>, but it recognizes the options common to all programs based on libnetpbm (See Common Options .)</p>
  <h2>LIMITATIONS</h2>
 <p><b>wbmptopbm</b> recognizes only WBMP type 0. This is the only type specified in the WAP 1.1 specifications.</p>
  <h2>SEE ALSO</h2>

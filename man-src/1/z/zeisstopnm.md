@@ -16,7 +16,7 @@ description: "zeisstopnm – convert a Zeiss confocal file to PNM"
 <p>By default, the exact type of the output depends on the input file: If it's grayscale a PGM image; otherwise a PPM. The program tells you which type it is writing. You can override the default with the <b>-pgm</b> and <b>-ppm</b> options.</p>
 
  <h2>OPTIONS</h2>
-<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>zeisstopnm</b> recognizes the following command line options:</p>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>zeisstopnm</b> recognizes the following command line options:</p>
 
 <dl> 
 <dt><b>-pgm</b></dt> 

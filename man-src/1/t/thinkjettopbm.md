@@ -16,7 +16,7 @@ description: "thinkjettopbm – convert HP ThinkJet printer commands file to PBM
 <p><b>thinkjettopbm</b> silently ignores text and non-graphics command sequences.</p>
 
  <h2>OPTIONS</h2>
-<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>thinkjettopbm</b> recognizes the following command line option:</p>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>thinkjettopbm</b> recognizes the following command line option:</p>
 
 <dl> 
 <dt><b>-debug</b></dt> 

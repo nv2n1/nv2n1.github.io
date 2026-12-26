@@ -21,7 +21,7 @@ description: "winicontoppm – convert a Windows .ico image into 1 or more PPM i
 <p> <br/> When you specify the <b>-writeands</b> option, the file names above are modified to include the string <b>xor</b> as in <i>ppmdestfile</i><b>_xor.ppm</b> or <i>ppmdestfile</i><b>_xor_1.ppm</b>.</p>
 <p><b>winicontoppm</b> can convert .ico images with 1, 4, 8, 24, or 32 bits per pixel. Before Netpbm 10.15 (April 2003), it could not handle 24 and 32.</p>
  <h2>OPTIONS</h2>
-<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>winicontoppm</b> recognizes the following command line options:</p>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>winicontoppm</b> recognizes the following command line options:</p>
 
 <dl> 
 <dt><b>-writeands</b></dt> 
