@@ -8,246 +8,179 @@ url: "/docs/linux/man/1-git-interpret-trailers/"
 description: "git-interpret-trailers – Add or parse structured information in commit messages"
 ---
 
-<p> git-interpret-trailers &#8211; Add or parse structured information in commit messages </p>
-<h2>SYNOPSIS</h2>
-<pre><code>
-git interpret - trailers[&lt;options&gt;][(--trailer&lt;token&gt;[(= |
-                                                       :) &lt; value &gt; ])...][&lt;file&gt;...] git interpret -
-    trailers[&lt;options&gt;][--parse][&lt;file&gt;...]
-</code></pre>
-<h2>DESCRIPTION</h2>
-<p> Help parsing or adding <i>trailers</i> lines, that look similar to RFC 822 e-mail headers, at the end of the otherwise free-form part of a commit message. </p>
-<p> This command reads some patches or commit messages from either the &lt;file&gt; arguments or the standard input if no &lt;file&gt; is specified. If <code>--parse</code> is specified, the output consists of the parsed trailers. </p>
-<p> Otherwise, this command applies the arguments passed using the <code>--trailer</code> option, if any, to the commit message part of each input file. The result is emitted on the standard output. </p>
-<p> Some configuration variables control the way the <code>--trailer</code> arguments are applied to each commit message and the way any existing trailer in the commit message is changed. They also make it possible to automatically add some trailers. </p>
-<p> By default, a <i>&lt;token&gt;=&lt;value&gt;</i> or <i>&lt;token&gt;:&lt;value&gt;</i> argument given using <code>--trailer</code> will be appended after the existing trailers only if the last trailer has a different (&lt;token&gt;, &lt;value&gt;) pair (or if there is no existing trailer). The &lt;token&gt; and &lt;value&gt; parts will be trimmed to remove starting and trailing whitespace, and the resulting trimmed &lt;token&gt; and &lt;value&gt; will appear in the message like this: </p>
-<dl>
-<dd>
-<pre>
-token: value
-</pre>
-</dd></dl>
-<p> This means that the trimmed &lt;token&gt; and &lt;value&gt; will be separated by <code>&#8216;: &#8216;</code> (one colon followed by one space). </p>
-<p> By default the new trailer will appear at the end of all the existing trailers. If there is no existing trailer, the new trailer will appear after the commit message part of the output, and, if there is no line with only spaces at the end of the commit message part, one blank line will be added before the new trailer. </p>
-<p> Existing trailers are extracted from the input message by looking for a group of one or more lines that (i) is all trailers, or (ii) contains at least one Git-generated or user-configured trailer and consists of at least 25% trailers. The group must be preceded by one or more empty (or whitespace-only) lines. The group must either be at the end of the message or be the last non-whitespace lines before a line that starts with <i>&#8212;</i> (followed by a space or the end of the line). Such three minus signs start the patch part of the message. See also <code>--no-divider</code> below. </p>
-<p> When reading trailers, there can be whitespaces after the token, the separator and the value. There can also be whitespaces inside the token and the value. The value may be split over multiple lines with each subsequent line starting with whitespace, like the &quot;folding&quot; in RFC 822. </p>
-<p> Note that <i>trailers</i> do not follow and are not intended to follow many rules for RFC 822 headers. For example they do not follow the encoding rules and probably many other rules.</p>
-<h2>OPTIONS</h2>
-<p> --in-place</p>
-<dl>
-<dd> Edit the files in place.</dd></dl>
-<p> --trim-empty</p>
-<dl>
-<dd> If the &lt;value&gt; part of any trailer contains only whitespace, the whole trailer will be removed from the resulting message. This applies to existing trailers as well as new trailers.</dd></dl>
-<p> --trailer &lt;token&gt;[(=|:)&lt;value&gt;]</p>
-<dl>
-<dd> Specify a (&lt;token&gt;, &lt;value&gt;) pair that should be applied as a trailer to the input messages. See the description of this command.</dd></dl>
-<p> --where &lt;placement&gt;, --no-where</p>
-<dl>
-<dd> Specify where all new trailers will be added. A setting provided with <i>--where</i> overrides all configuration variables and applies to all <i>--trailer</i> options until the next occurrence of <i>--where</i> or <i>--no-where</i>. Possible values are <code>after</code>, <code>before</code>, <code>end</code> or <code>start</code>.</dd></dl>
-<p> --if-exists &lt;action&gt;, --no-if-exists</p>
-<dl>
-<dd> Specify what action will be performed when there is already at least one trailer with the same &lt;token&gt; in the message. A setting provided with <i>--if-exists</i> overrides all configuration variables and applies to all <i>--trailer</i> options until the next occurrence of <i>--if-exists</i> or <i>--no-if-exists</i>. Possible actions are <code>addIfDifferent</code>, <code>addIfDifferentNeighbor</code>, <code>add</code>, <code>replace</code> and <code>doNothing</code>.</dd></dl>
-<p> --if-missing &lt;action&gt;, --no-if-missing</p>
-<dl>
-<dd> Specify what action will be performed when there is no other trailer with the same &lt;token&gt; in the message. A setting provided with <i>--if-missing</i> overrides all configuration variables and applies to all <i>--trailer</i> options until the next occurrence of <i>--if-missing</i> or <i>--no-if-missing</i>. Possible actions are <code>doNothing</code> or <code>add</code>.</dd></dl>
-<p> --only-trailers</p>
-<dl>
-<dd> Output only the trailers, not any other parts of the input.</dd></dl>
-<p> --only-input</p>
-<dl>
-<dd> Output only trailers that exist in the input; do not add any from the command-line or by following configured <code>trailer.*</code> rules.</dd></dl>
-<p> --unfold</p>
-<dl>
-<dd> Remove any whitespace-continuation in trailers, so that each trailer appears on a line by itself with its full content.</dd></dl>
-<p> --parse</p>
-<dl>
-<dd> A convenience alias for <code>--only-trailers --only-input --unfold</code>.</dd></dl>
-<p> --no-divider</p>
-<dl>
-<dd> Do not treat <code>&#8212;</code> as the end of the commit message. Use this when you know your input contains just the commit message itself (and not an email or the output of <code>git format-patch</code>).</dd></dl>
-<h2>CONFIGURATION VARIABLES</h2>
-<p> trailer.separators</p>
-<dl>
-<dd> This option tells which characters are recognized as trailer separators. By default only <i>:</i> is recognized as a trailer separator, except that <i>=</i> is always accepted on the command line for compatibility with other git commands. </dd>
-<p> The first character given by this option will be the default character used when another separator is not specified in the config for this trailer. </p>
-<p> For example, if the value for this option is &quot;%=$&quot;, then only lines using the format <i>&lt;token&gt;&lt;sep&gt;&lt;value&gt;</i> with &lt;sep&gt; containing <i>%</i>, <i>=</i> or <i>$</i> and then spaces will be considered trailers. And <i>%</i> will be the default separator used, so by default trailers will appear like: <i>&lt;token&gt;% &lt;value&gt;</i> (one percent sign and one space will appear between the token and the value).</dl>
-<p> trailer.where</p>
-<dl>
-<dd> This option tells where a new trailer will be added. </dd>
-<p> This can be <code>end</code>, which is the default, <code>start</code>, <code>after</code> or <code>before</code>. </p>
-<p> If it is <code>end</code>, then each new trailer will appear at the end of the existing trailers. </p>
-<p> If it is <code>start</code>, then each new trailer will appear at the start, instead of the end, of the existing trailers. </p>
-<p> If it is <code>after</code>, then each new trailer will appear just after the last trailer with the same &lt;token&gt;. </p>
-<p> If it is <code>before</code>, then each new trailer will appear just before the first trailer with the same &lt;token&gt;.</dl>
-<p> trailer.ifexists</p>
-<dl>
-<dd> This option makes it possible to choose what action will be performed when there is already at least one trailer with the same &lt;token&gt; in the message. </dd>
-<p> The valid values for this option are: <code>addIfDifferentNeighbor</code> (this is the default), <code>addIfDifferent</code>, <code>add</code>, <code>replace</code> or <code>doNothing</code>. </p>
-<p> With <code>addIfDifferentNeighbor</code>, a new trailer will be added only if no trailer with the same (&lt;token&gt;, &lt;value&gt;) pair is above or below the line where the new trailer will be added. </p>
-<p> With <code>addIfDifferent</code>, a new trailer will be added only if no trailer with the same (&lt;token&gt;, &lt;value&gt;) pair is already in the message. </p>
-<p> With <code>add</code>, a new trailer will be added, even if some trailers with the same (&lt;token&gt;, &lt;value&gt;) pair are already in the message. </p>
-<p> With <code>replace</code>, an existing trailer with the same &lt;token&gt; will be deleted and the new trailer will be added. The deleted trailer will be the closest one (with the same &lt;token&gt;) to the place where the new one will be added. </p>
-<p> With <code>doNothing</code>, nothing will be done; that is no new trailer will be added if there is already one with the same &lt;token&gt; in the message.</dl>
-<p> trailer.ifmissing</p>
-<dl>
-<dd> This option makes it possible to choose what action will be performed when there is not yet any trailer with the same &lt;token&gt; in the message. </dd>
-<p> The valid values for this option are: <code>add</code> (this is the default) and <code>doNothing</code>. </p>
-<p> With <code>add</code>, a new trailer will be added. </p>
-<p> With <code>doNothing</code>, nothing will be done.</dl>
-<p> trailer.&lt;token&gt;.key</p>
-<dl>
-<dd> This <code>key</code> will be used instead of &lt;token&gt; in the trailer. At the end of this key, a separator can appear and then some space characters. By default the only valid separator is <i>:</i>, but this can be changed using the <code>trailer.separators</code> config variable. </dd>
-<p> If there is a separator, then the key will be used instead of both the &lt;token&gt; and the default separator when adding the trailer.</dl>
-<p> trailer.&lt;token&gt;.where</p>
-<dl>
-<dd> This option takes the same values as the <i>trailer.where</i> configuration variable and it overrides what is specified by that option for trailers with the specified &lt;token&gt;.</dd></dl>
-<p> trailer.&lt;token&gt;.ifexists</p>
-<dl>
-<dd> This option takes the same values as the <i>trailer.ifexists</i> configuration variable and it overrides what is specified by that option for trailers with the specified &lt;token&gt;.</dd></dl>
-<p> trailer.&lt;token&gt;.ifmissing</p>
-<dl>
-<dd> This option takes the same values as the <i>trailer.ifmissing</i> configuration variable and it overrides what is specified by that option for trailers with the specified &lt;token&gt;.</dd></dl>
-<p> trailer.&lt;token&gt;.command</p>
-<dl>
-<dd> This option behaves in the same way as <i>trailer.&lt;token&gt;.cmd</i>, except that it doesn&#8217;t pass anything as argument to the specified command. Instead the first occurrence of substring $ARG is replaced by the value that would be passed as argument. </dd>
-<p> The <i>trailer.&lt;token&gt;.command</i> option has been deprecated in favor of <i>trailer.&lt;token&gt;.cmd</i> due to the fact that $ARG in the user&#8217;s command is only replaced once and that the original way of replacing $ARG is not safe. </p>
-<p> When both <i>trailer.&lt;token&gt;.cmd</i> and <i>trailer.&lt;token&gt;.command</i> are given for the same &lt;token&gt;, <i>trailer.&lt;token&gt;.cmd</i> is used and <i>trailer.&lt;token&gt;.command</i> is ignored.</dl>
-<p> trailer.&lt;token&gt;.cmd</p>
-<dl>
-<dd> This option can be used to specify a shell command that will be called: once to automatically add a trailer with the specified &lt;token&gt;, and then each time a <i>--trailer &lt;token&gt;=&lt;value&gt;</i> argument to modify the &lt;value&gt; of the trailer that this option would produce. </dd>
-<p> When the specified command is first called to add a trailer with the specified &lt;token&gt;, the behavior is as if a special <i>--trailer &lt;token&gt;=&lt;value&gt;</i> argument was added at the beginning of the &quot;git interpret-trailers&quot; command, where &lt;value&gt; is taken to be the standard output of the command with any leading and trailing whitespace trimmed off. </p>
-<p> If some <i>--trailer &lt;token&gt;=&lt;value&gt;</i> arguments are also passed on the command line, the command is called again once for each of these arguments with the same &lt;token&gt;. And the &lt;value&gt; part of these arguments, if any, will be passed to the command as its first argument. This way the command can produce a &lt;value&gt; computed from the &lt;value&gt; passed in the <i>--trailer &lt;token&gt;=&lt;value&gt;</i> argument.</dl>
-<h2>EXAMPLES</h2>
-<dl>
-<dd> &bull; Configure a <i>sign</i> trailer with a <i>Signed-off-by</i> key, and then add two of these trailers to a message: </dd>
-<dl>
-<dd>
-$ git config trailer.sign.key &#8220;Signed-off-by&#8221; $ cat msg.txt<br/>
-        subject<br/>
-            message<br/>
-                $ cat msg.txt |<br/>
-    git interpret &#8211; trailers&#8211; trailer &#8216;sign: Alice &lt;alice [at] example.com&gt;&#8217; --trailer &#8216;sign: Bob &lt;bob [at] example.com&gt;&#8217; subject message Signed &#8211; off &#8211; by : Alice&lt;alice[at] example.com&gt; Signed &#8211; off &#8211; by : Bob&lt;bob[at] example.com&gt;
-</dd></dl>
-</dl>
-<dl>
-<dd> &bull; Use the <code>--in-place</code> option to edit a message file in place: </dd>
-<dl>
-<dd>
-$ cat msg.txt<br/>
-        subject<br/>
-            message<br/>
-                Signed &#8211;<br/>
-    off &#8211; by : Bob&lt;bob[at] example.com&gt; $ git interpret &#8211; trailers&#8211; trailer &#8216;Acked-by: Alice &lt;alice [at] example.com&gt;&#8217; --in &#8211; place msg.txt $ cat msg.txt subject message Signed &#8211; off &#8211; by : Bob&lt;bob[at] example.com&gt; Acked &#8211; by : Alice&lt;alice[at] example.com&gt;
-</dd></dl>
-</dl>
-<dl>
-<dd> &bull; Extract the last commit as a patch, and add a <i>Cc</i> and a <i>Reviewed-by</i> trailer to it: </dd>
-<dl>
-<dd>
-$ git format &#8211; patch &#8211; 1 0001 &#8211; foo.patch $ git interpret &#8211; trailers&#8211; trailer &#8216;Cc: Alice &lt;alice [at] example.com&gt;&#8217; --trailer &#8216;Reviewed-by: Bob &lt;bob [at] example.com&gt;&#8217; 0001 &#8211; foo.patch &gt; 0001 &#8211; bar.patch
-</dd></dl>
-</dl>
-<dl>
-<dd> &bull; Configure a <i>sign</i> trailer with a command to automatically add a &#8216;Signed-off-by: &#8216; with the author information only if there is no &#8216;Signed-off-by: &#8216; already, and show how it works: </dd>
-<dl>
-<dd>
-$ git config trailer.sign.key &#8220;Signed-off-by: &#8221; $ git config trailer.sign.ifmissing add<br/>
-                $ git config trailer.sign.ifexists doNothing<br/>
-                    $ git config trailer.sign.command &#8216;echo &#8220;$(git config user.name) &lt;$(git config user.email)&gt;&#8221;&#8216; $ git interpret &#8211;<br/>
-            trailers<br/>
-        &lt;&lt; EOF &gt;<br/>
-    EOF<br/>
-                Signed &#8211;<br/>
-            off &#8211; by : Bob&lt;bob[at] example.com&gt; $ git interpret &#8211; trailers<br/>
-        &lt;&lt; EOF &gt;<br/>
-    Signed &#8211; off &#8211; by : Alice&lt;alice[at] example.com&gt; &gt; EOF<br/>
-                                                               Signed &#8211;<br/>
-                                                           off &#8211; by : Alice&lt;alice[at] example.com&gt;
-</dd></dl>
-</dl>
-<dl>
-<dd> &bull; Configure a <i>fix</i> trailer with a key that contains a <i>#</i> and no space after this character, and show how it works: </dd>
-<dl>
-<dd>
-<pre>
-$ git config trailer.separators &quot;:#&quot;
+<p>git-interpret-trailers – Add or parse structured information in commit messages</p> <h2>SYNOPSIS</h2>
+<pre><code>git interpret-trailers [--in-place] [--trim-empty]
+                        [(--trailer (&lt;key&gt;|&lt;key-alias&gt;)[(=|:)&lt;value&gt;])...]
+                        [--parse] [&lt;file&gt;...]</code></pre><h2>DESCRIPTION</h2>
+<p>Add or parse <i>trailer</i> lines that look similar to RFC 822 e-mail headers, at the end of the otherwise free-form part of a commit message. For example, in the following commit message</p>
+ <pre>subject
+Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+Signed-off-by: Alice &lt;alice@example.com&gt;
+Signed-off-by: Bob &lt;bob@example.com&gt;</pre> 
+<p>the last two lines starting with <b>Signed-off-by</b> are trailers.</p>
+<p>This command reads commit messages from either the <i>&lt;file&gt;</i> arguments or the standard input if no <i>&lt;file&gt;</i> is specified. If <b>--parse</b> is specified, the output consists of the parsed trailers coming from the input, without influencing them with any command line options or configuration variables.</p>
+<p>Otherwise, this command applies <b>trailer.</b><i>&lt;key-alias&gt;</i> configuration variables (which could potentially add new trailers, as well as reposition them), as well as any command line arguments that can override configuration variables (such as <b>--trailer=.</b>.. which could also add new trailers), to each input file. The result is emitted on the standard output.</p>
+<p>This command can also operate on the output of <b><a href="/docs/linux/man/1-git-format-patch/">git-format-patch</a></b>(1), which is more elaborate than a plain commit message. Namely, such output includes a commit message (as above), a <b>---</b> divider line, and a patch part. For these inputs, the divider and patch parts are not modified by this command and are emitted as is on the output, unless <b>--no-divider</b> is specified.</p>
+<p>Some configuration variables control the way the <b>--trailer</b> arguments are applied to each input and the way any existing trailer in the input is changed. They also make it possible to automatically add some trailers.</p>
+<p>By default, a <i>&lt;key&gt;</i><b>=</b><i>&lt;value&gt;</i> or <i>&lt;key&gt;</i><b>:</b><i>&lt;value&gt;</i> argument given using <b>--trailer</b> will be appended after the existing trailers only if the last trailer has a different (<i>&lt;key&gt;</i>, <i>&lt;value&gt;</i>) pair (or if there is no existing trailer). The <i>&lt;key&gt;</i> and <i>&lt;value&gt;</i> parts will be trimmed to remove starting and trailing whitespace, and the resulting trimmed <i>&lt;key&gt;</i> and <i>&lt;value&gt;</i> will appear in the output like this:</p>
+ <pre>key: value</pre> 
+<p>This means that the trimmed <i>&lt;key&gt;</i> and <i>&lt;value&gt;</i> will be separated by &quot;<b>:</b> &quot; (one colon followed by one space).</p>
+<p>For convenience, a <i>&lt;key-alias&gt;</i> can be configured to make using <b>--trailer</b> shorter to type on the command line. This can be configured using the <b>trailer.</b><i>&lt;key-alias&gt;</i><b>.key</b> configuration variable. The <i>&lt;key-alias&gt;</i> must be a prefix of the full <i>&lt;key&gt;</i> string, although case sensitivity does not matter. For example, if you have</p>
+ <pre>trailer.sign.key &quot;Signed-off-by: &quot;</pre> 
+<p>in your configuration, you only need to specify <b>--trailer=</b>&quot;sign: <b>foo</b>&quot; on the command line instead of <b>--trailer=</b>&quot;Signed-off-by: <b>foo</b>&quot;.</p>
+<p>By default the new trailer will appear at the end of all the existing trailers. If there is no existing trailer, the new trailer will appear at the end of the input. A blank line will be added before the new trailer if there isn’t one already.</p>
+<p>Existing trailers are extracted from the input by looking for a group of one or more lines that (i) is all trailers, or (ii) contains at least one Git-generated or user-configured trailer and consists of at least 25% trailers. The group must be preceded by one or more empty (or whitespace-only) lines. The group must either be at the end of the input or be the last non-whitespace lines before a line that starts with <b>---</b> (followed by a space or the end of the line).</p>
+<p>When reading trailers, there can be no whitespace before or inside the <i>&lt;key&gt;</i>, but any number of regular space and tab characters are allowed between the <i>&lt;key&gt;</i> and the separator. There can be whitespaces before, inside or after the <i>&lt;value&gt;</i>. The <i>&lt;value&gt;</i> may be split over multiple lines with each subsequent line starting with at least one whitespace, like the &quot;folding&quot; in RFC 822. Example:</p>
+ <pre>key: This is a very long value, with spaces and
+  newlines in it.</pre> 
+<p>Note that trailers do not follow (nor are they intended to follow) many of the rules for RFC 822 headers. For example they do not follow the encoding rule.</p> <h2>OPTIONS</h2>
+<p><b>--in-place</b>, <b>--no-in-place</b></p>
+<p>Edit the files in place. The default is <b>--no-in-place</b>.</p>
+<p><b>--trim-empty</b>, <b>--no-trim-empty</b></p>
+<p>If the <i>&lt;value&gt;</i> part of any trailer contains only whitespace, the whole trailer will be removed from the output. This applies to existing trailers as well as new trailers.</p><p>The default is <b>--no-trim-empty</b>.</p> <p><b>--trailer=</b><i>&lt;key&gt;</i>[(<b>=</b>|<b>:</b>)<i>&lt;value&gt;</i>], <b>--no-trailer</b></p>
+<p>Specify a (<i>&lt;key&gt;</i>, <i>&lt;value&gt;</i>) pair that should be applied as a trailer to the inputs. See the description of this command. Can be given multiple times.</p><p>Use <b>--no-trailer</b> to reset the list.</p> <p><b>--where=</b><i>&lt;placement&gt;</i>, <b>--no-where</b></p>
+<p>Specify where all new trailers will be added. A setting provided with <b>--where</b> overrides the <b>trailer.where</b> and any applicable <b>trailer.</b><i>&lt;key-alias&gt;</i><b>.where</b> configuration variables and applies to all <b>--trailer</b> options until the next occurrence of <b>--where</b> or <b>--no-where</b>. Possible placements are <b>after</b>, <b>before</b>, <b>end</b> or <b>start</b>.</p><p>Use <b>--no-where</b> to clear the effect of any previous use of <b>--where</b>, such that the relevant configuration variables are no longer overridden.</p> <p><b>--if-exists=</b><i>&lt;action&gt;</i>, <b>--no-if-exists</b></p>
+<p>Specify what action will be performed when there is already at least one trailer with the same <i>&lt;key&gt;</i> in the input. A setting provided with <b>--if-exists</b> overrides the <b>trailer.ifExists</b> and any applicable <b>trailer.</b><i>&lt;key-alias&gt;</i><b>.ifExists</b> configuration variables and applies to all <b>--trailer</b> options until the next occurrence of <b>--if-exists</b> or <b>--no-if-exists</b>. Possible actions are <b>addIfDifferent</b>, <b>addIfDifferentNeighbor</b>, <b>add</b>, <b>replace</b> and <b>doNothing</b>.</p><p>Use <b>--no-if-exists</b> to clear the effect of any previous use of <b>--if-exists</b>, such that the relevant configuration variables are no longer overridden.</p> <p><b>--if-missing=</b><i>&lt;action&gt;</i>, <b>--no-if-missing</b></p>
+<p>Specify what action will be performed when there is no other trailer with the same <i>&lt;key&gt;</i> in the input. A setting provided with <b>--if-missing</b> overrides the <b>trailer.ifMissing</b> and any applicable <b>trailer.</b><i>&lt;key-alias&gt;</i><b>.ifMissing</b> configuration variables and applies to all <b>--trailer</b> options until the next occurrence of <b>--if-missing</b> or <b>--no-if-missing</b>. Possible actions are <b>doNothing</b> or <b>add</b>.</p><p>Use <b>--no-if-missing</b> to clear the effect of any previous use of <b>--if-missing</b>, such that the relevant configuration variables are no longer overridden.</p> <p><b>--only-trailers</b>, <b>--no-only-trailers</b></p>
+<p>Output only the trailers, not any other parts of the input. The default is <b>--no-only-trailers</b>.</p>
+<p><b>--only-input</b>, <b>--no-only-input</b></p>
+<p>Output only trailers that exist in the input; do not add any from the command-line or by applying <b>trailer.</b><i>&lt;key-alias&gt;</i> configuration variables. The default is <b>--no-only-input</b>.</p>
+<p><b>--unfold</b>, <b>--no-unfold</b></p>
+<p>If a trailer has a value that runs over multiple lines (aka &quot;folded&quot;), reformat the value into a single line. The default is <b>--no-unfold</b>.</p>
+<p><b>--parse</b></p>
+<p>A convenience alias for <b>--only-trailers</b> <b>--only-input</b> <b>--unfold</b>. This makes it easier to only see the trailers coming from the input without influencing them with any command line options or configuration variables, while also making the output machine-friendly with <b>--unfold</b>.</p><p>There is no convenience alias to negate this alias.</p> <p><b>--divider</b>, <b>--no-divider</b></p>
+<p>Treat <b>---</b> as the end of the commit message. This is the default. Use <b>--no-divider</b> when you know your input contains just the commit message itself (and not an email or the output of <b><a href="/docs/linux/man/1-git-format-patch/">git-format-patch</a></b>(1)).</p> <h2>CONFIGURATION VARIABLES</h2>
+<p>Everything below this line in this section is selectively included from the <b><a href="/docs/linux/man/1-git-config/">git-config</a></b>(1) documentation. The content is the same as what’s found there:</p>
+<p><b>trailer.separators</b></p>
+<p>This option tells which characters are recognized as trailer separators. By default only <b>:</b> is recognized as a trailer separator, except that <b>=</b> is always accepted on the command line for compatibility with other git commands.</p><p>The first character given by this option will be the default character used when another separator is not specified in the config for this trailer.</p>
+<p>For example, if the value for this option is <b>%=$</b>, then only lines using the format <i>&lt;key&gt;&lt;sep&gt;&lt;value&gt;</i> with <i>&lt;sep&gt;</i> containing <b>%</b>, <b>=</b> or <b>$</b> and then spaces will be considered trailers. And <b>%</b> will be the default separator used, so by default trailers will appear like: <i>&lt;key&gt;</i><b>%</b> <i>&lt;value&gt;</i> (one percent sign and one space will appear between the key and the value).</p> <p><b>trailer.where</b></p>
+<p>This option tells where a new trailer will be added.</p><p>This can be <b>end</b>, which is the default, <b>start</b>, <b>after</b> or <b>before</b>.</p>
+<p>If it is <b>end</b>, then each new trailer will appear at the end of the existing trailers.</p>
+<p>If it is <b>start</b>, then each new trailer will appear at the start, instead of the end, of the existing trailers.</p>
+<p>If it is <b>after</b>, then each new trailer will appear just after the last trailer with the same <i>&lt;key&gt;</i>.</p>
+<p>If it is <b>before</b>, then each new trailer will appear just before the first trailer with the same <i>&lt;key&gt;</i>.</p> <p><b>trailer.ifexists</b></p>
+<p>This option makes it possible to choose what action will be performed when there is already at least one trailer with the same <i>&lt;key&gt;</i> in the input.</p><p>The valid values for this option are: <b>addIfDifferentNeighbor</b> (this is the default), <b>addIfDifferent</b>, <b>add</b>, <b>replace</b> or <b>doNothing</b>.</p>
+<p>With <b>addIfDifferentNeighbor</b>, a new trailer will be added only if no trailer with the same (<i>&lt;key&gt;</i>, <i>&lt;value&gt;</i>) pair is above or below the line where the new trailer will be added.</p>
+<p>With <b>addIfDifferent</b>, a new trailer will be added only if no trailer with the same (<i>&lt;key&gt;</i>, <i>&lt;value&gt;</i>) pair is already in the input.</p>
+<p>With <b>add</b>, a new trailer will be added, even if some trailers with the same (<i>&lt;key&gt;</i>, <i>&lt;value&gt;</i>) pair are already in the input.</p>
+<p>With <b>replace</b>, an existing trailer with the same <i>&lt;key&gt;</i> will be deleted and the new trailer will be added. The deleted trailer will be the closest one (with the same <i>&lt;key&gt;</i>) to the place where the new one will be added.</p>
+<p>With <b>doNothing</b>, nothing will be done; that is no new trailer will be added if there is already one with the same <i>&lt;key&gt;</i> in the input.</p> <p><b>trailer.ifmissing</b></p>
+<p>This option makes it possible to choose what action will be performed when there is not yet any trailer with the same <i>&lt;key&gt;</i> in the input.</p><p>The valid values for this option are: <b>add</b> (this is the default) and <b>doNothing</b>.</p>
+<p>With <b>add</b>, a new trailer will be added.</p>
+<p>With <b>doNothing</b>, nothing will be done.</p> <p><b>trailer.</b><i>&lt;key-alias&gt;</i><b>.key</b></p>
+<p>Defines a <i>&lt;key-alias&gt;</i> for the <i>&lt;key&gt;</i>. The <i>&lt;key-alias&gt;</i> must be a prefix (case does not matter) of the <i>&lt;key&gt;</i>. For example, in <b>git</b> <b>config</b> <b>trailer.ack.key</b> &quot;Acked-by&quot; the <b>Acked-by</b> is the <i>&lt;key&gt;</i> and the <b>ack</b> is the <i>&lt;key-alias&gt;</i>. This configuration allows the shorter <b>--trailer</b> &quot;ack:<b>...</b>&quot; invocation on the command line using the &quot;ack&quot; <i>&lt;key-alias&gt;</i> instead of the longer <b>--trailer</b> &quot;Acked-by:<b>...</b>&quot;.</p><p>At the end of the <i>&lt;key&gt;</i>, a separator can appear and then some space characters. By default the only valid separator is <b>:</b>, but this can be changed using the <b>trailer.separators</b> config variable.</p>
+<p>If there is a separator in the key, then it overrides the default separator when adding the trailer.</p> <p><b>trailer.</b><i>&lt;key-alias&gt;</i><b>.where</b></p>
+<p>This option takes the same values as the <b>trailer.where</b> configuration variable and it overrides what is specified by that option for trailers with the specified <i>&lt;key-alias&gt;</i>.</p>
+<p><b>trailer.</b><i>&lt;key-alias&gt;</i><b>.ifexists</b></p>
+<p>This option takes the same values as the <b>trailer.ifexists</b> configuration variable and it overrides what is specified by that option for trailers with the specified <i>&lt;key-alias&gt;</i>.</p>
+<p><b>trailer.</b><i>&lt;key-alias&gt;</i><b>.ifmissing</b></p>
+<p>This option takes the same values as the <b>trailer.ifmissing</b> configuration variable and it overrides what is specified by that option for trailers with the specified <i>&lt;key-alias&gt;</i>.</p>
+<p><b>trailer.</b><i>&lt;key-alias&gt;</i><b>.command</b></p>
+<p>Deprecated in favor of <b>trailer.</b><i>&lt;key-alias&gt;</i><b>.cmd</b>. This option behaves in the same way as <b>trailer.</b><i>&lt;key-alias&gt;</i><b>.cmd</b>, except that it doesn’t pass anything as argument to the specified command. Instead the first occurrence of substring <b>$ARG</b> is replaced by the <i>&lt;value&gt;</i> that would be passed as argument.</p><p>Note that <b>$ARG</b> in the user’s command is only replaced once and that the original way of replacing <b>$ARG</b> is not safe.</p>
+<p>When both <b>trailer.</b><i>&lt;key-alias&gt;</i><b>.cmd</b> and <b>trailer.</b><i>&lt;key-alias&gt;</i><b>.command</b> are given for the same <i>&lt;key-alias&gt;</i>, <b>trailer.</b><i>&lt;key-alias&gt;</i><b>.cmd</b> is used and <b>trailer.</b><i>&lt;key-alias&gt;</i><b>.command</b> is ignored.</p> <p><b>trailer.</b><i>&lt;key-alias&gt;</i><b>.cmd</b></p>
+<p>This option can be used to specify a shell command that will be called once to automatically add a trailer with the specified <i>&lt;key-alias&gt;</i>, and then called each time a <b>--trailer</b> <i>&lt;key-alias&gt;</i><b>=</b><i>&lt;value&gt;</i> argument is specified to modify the <i>&lt;value&gt;</i> of the trailer that this option would produce.</p><p>When the specified command is first called to add a trailer with the specified <i>&lt;key-alias&gt;</i>, the behavior is as if a special <b>--trailer</b> <i>&lt;key-alias&gt;</i><b>=</b><i>&lt;value&gt;</i> argument was added at the beginning of <b><a href="/docs/linux/man/1-git-interpret-trailers/">git-interpret-trailers</a></b>(1), where <i>&lt;value&gt;</i> is taken to be the standard output of the command with any leading and trailing whitespace trimmed off.</p>
+<p>If some <b>--trailer</b> <i>&lt;key-alias&gt;</i><b>=</b><i>&lt;value&gt;</i> arguments are also passed on the command line, the command is called again once for each of these arguments with the same <i>&lt;key-alias&gt;</i>. And the <i>&lt;value&gt;</i> part of these arguments, if any, will be passed to the command as its first argument. This way the command can produce a <i>&lt;value&gt;</i> computed from the <i>&lt;value&gt;</i> passed in the <b>--trailer</b> <i>&lt;key-alias&gt;</i><b>=</b><i>&lt;value&gt;</i> argument.</p> <h2>EXAMPLES</h2>
+<p>•Configure a <b>sign</b> trailer with a <b>Signed-off-by</b> key, and then add two of these trailers to a commit message file:</p> <pre>$ git config trailer.sign.key &quot;Signed-off-by&quot;
+$ cat msg.txt
+subject
+body text
+$ git interpret-trailers --trailer 'sign: Alice &lt;alice@example.com&gt;' --trailer 'sign: Bob &lt;bob@example.com&gt;' &lt;msg.txt
+subject
+body text
+Signed-off-by: Alice &lt;alice@example.com&gt;
+Signed-off-by: Bob &lt;bob@example.com&gt;</pre>  
+<p>•Use the <b>--in-place</b> option to edit a commit message file in place:</p> <pre>$ cat msg.txt
+subject
+body text
+Signed-off-by: Bob &lt;bob@example.com&gt;
+$ git interpret-trailers --trailer 'Acked-by: Alice &lt;alice@example.com&gt;' --in-place msg.txt
+$ cat msg.txt
+subject
+body text
+Signed-off-by: Bob &lt;bob@example.com&gt;
+Acked-by: Alice &lt;alice@example.com&gt;</pre>  
+<p>•Extract the last commit as a patch, and add a <b>Cc</b> and a <b>Reviewed-by</b> trailer to it:</p> <pre>$ git format-patch -1
+0001-foo.patch
+$ git interpret-trailers --trailer 'Cc: Alice &lt;alice@example.com&gt;' --trailer 'Reviewed-by: Bob &lt;bob@example.com&gt;' 0001-foo.patch &gt;0001-bar.patch</pre>  
+<p>•Configure a <b>sign</b> trailer with a command to automatically add a &quot;<b>Signed-off-by:</b> &quot; with the author information only if there is no &quot;<b>Signed-off-by:</b> &quot; already, and show how it works:</p> <pre>$ cat msg1.txt
+subject
+body text
+$ git config trailer.sign.key &quot;Signed-off-by: &quot;
+$ git config trailer.sign.ifmissing add
+$ git config trailer.sign.ifexists doNothing
+$ git config trailer.sign.cmd 'echo &quot;$(git config user.name) &lt;$(git config user.email)&gt;&quot;'
+$ git interpret-trailers --trailer sign &lt;msg1.txt
+subject
+body text
+Signed-off-by: Bob &lt;bob@example.com&gt;
+$ cat msg2.txt
+subject
+body text
+Signed-off-by: Alice &lt;alice@example.com&gt;
+$ git interpret-trailers --trailer sign &lt;msg2.txt
+subject
+body text
+Signed-off-by: Alice &lt;alice@example.com&gt;</pre>  
+<p>•Configure a <b>fix</b> trailer with a key that contains a # and no space after this character, and show how it works:</p> <pre>$ git config trailer.separators &quot;:#&quot;
 $ git config trailer.fix.key &quot;Fix #&quot;
 $ echo &quot;subject&quot; | git interpret-trailers --trailer fix=42
 subject
-Fix #42
-</pre>
-</dd></dl>
-</dl>
-<dl>
-<dd> &bull; Configure a <i>help</i> trailer with a cmd use a script <code>glog-find-author</code> which search specified author identity from git log in git repository and show how it works: </dd>
-<dl>
-<dd>
-$ cat ~ / bin / glog &#8211; find &#8211; author<br/>
-#!/ bin / sh<br/>
-                                  test &#8211;<br/>
-    n &#8220;$1&#8221; &amp;&amp;git log&#8211; author = &#8220;$1&#8221; --pretty = &#8220;%an &lt;%ae&gt;&#8221; &#8211; 1 || true $ git config trailer.help.key &#8220;Helped-by: &#8221; $ git config trailer.help.ifExists &#8220;addIfDifferentNeighbor&#8221; $ git config trailer.help.cmd &#8220;~/bin/glog-find-author&#8221; $ git interpret &#8211; trailers&#8211; trailer = &#8220;help:Junio&#8221; --trailer = &#8220;help:Couder&#8221; &lt;&lt; EOF &gt; subject &gt;&gt; message &gt;&gt; EOF<br/>
-                                                                                                                                                                                                                                                                                                                                                            subject<br/>
-                                                                                                                                                                                                                                                                                                                                                                message<br/>
-                                                                                                                                                                                                                                                                                                                                                                    Helped &#8211;<br/>
-                                                                                                                                                                                                                                                                                                                                                        by : Junio C Hamano&lt;gitster[at] pobox.com&gt;<br/>
-                                                                                                                                                                                                                                                                                                                                                                 Helped &#8211;<br/>
-                                                                                                                                                                                                                                                                                                                                                             by : Christian Couder&lt;christian.couder[at] gmail.com&gt;
-</dd></dl>
-</dl>
-<dl>
-<dd> &bull; Configure a <i>ref</i> trailer with a cmd use a script <code>glog-grep</code> to grep last relevant commit from git log in the git repository and show how it works: </dd>
-<dl>
-<dd>
-$ cat ~ / bin / glog &#8211; grep<br/>
-#!/ bin / sh<br/>
-                           test &#8211;<br/>
-    n &#8220;$1&#8221; &amp;&amp;git log&#8211; grep &#8220;$1&#8221; --pretty = reference &#8211; 1 || true $ git config trailer.ref.key &#8220;Reference-to: &#8221; $ git config trailer.ref.ifExists &#8220;replace&#8221; $ git config trailer.ref.cmd &#8220;~/bin/glog-grep&#8221; $ git interpret &#8211; trailers&#8211; trailer = &#8220;ref:Add copyright notices.&#8221; &lt;&lt; EOF &gt; subject &gt;&gt; message &gt;&gt; EOF<br/>
-                                                                                                                                                                                                                                                                                                                      subject<br/>
-                                                                                                                                                                                                                                                                                                                          message<br/>
-                                                                                                                                                                                                                                                                                                                              Reference &#8211;<br/>
-                                                                                                                                                                                                                                                                                                                  to : 8bc9a0c769(Add copyright notices., 2005 &#8211; 04 &#8211; 07)
-</dd></dl>
-</dl>
-<dl>
-<dd> &bull; Configure a <i>see</i> trailer with a command to show the subject of a commit that is related, and show how it works: </dd>
-<dl>
-<dd>
-<pre><code>
-$ git config trailer.see.key "See-also: " $ git config trailer.see.ifExists "replace" $ git config trailer.see.ifMissing "doNothing" $ git config trailer.see.command "git log -1 --oneline --format=\"%h (%s)\" --abbrev-commit --abbrev=14 \$ARG" $ git interpret - trailers &lt;&lt; EOF &gt; subject &gt;&gt; message &gt;&gt; see : HEAD ~2 &gt; EOF
-                                                                                                                                                                                                                                                                                                                                      subject
-                                                                                                                                                                                                                                                                                                                                          message
-                                                                                                                                                                                                                                                                                                                                              See -
-                                                                                                                                                                                                                                                                                                                                  also : fe3187489d69c4(subject of related commit)
-</code></pre>
-</dd></dl>
-</dl>
-<dl>
-<dd> &bull; Configure a commit template with some trailers with empty values (using sed to show and keep the trailing spaces at the end of the trailers), then configure a commit-msg hook that uses <i>git interpret-trailers</i> to remove trailers with empty values and to add a <i>git-version</i> trailer: </dd>
-<dl>
-<dd>
-<pre>
-$ sed -e 's/ Z$/ /' &gt;commit_template.txt &lt;&lt;EOF
-&gt; ***subject***
-&gt;
-&gt; ***message***
-&gt;
-&gt; Fixes: Z
-&gt; Cc: Z
-&gt; Reviewed-by: Z
-&gt; Signed-off-by: Z
-&gt; EOF
+Fix #42</pre>  
+<p>•Configure a <b>help</b> trailer with a cmd use a script <b>glog-find-author</b> which search specified author identity from git log in git repository and show how it works:</p> <pre>$ cat ~/bin/glog-find-author
+#!/bin/sh
+test -n &quot;$1&quot; &amp;&amp; git log --author=&quot;$1&quot; --pretty=&quot;%an &lt;%ae&gt;&quot; -1 || true
+$ cat msg.txt
+subject
+body text
+$ git config trailer.help.key &quot;Helped-by: &quot;
+$ git config trailer.help.ifExists &quot;addIfDifferentNeighbor&quot;
+$ git config trailer.help.cmd &quot;~/bin/glog-find-author&quot;
+$ git interpret-trailers --trailer=&quot;help:Junio&quot; --trailer=&quot;help:Couder&quot; &lt;msg.txt
+subject
+body text
+Helped-by: Junio C Hamano &lt;gitster@pobox.com&gt;
+Helped-by: Christian Couder &lt;christian.couder@gmail.com&gt;</pre>  
+<p>•Configure a <b>ref</b> trailer with a cmd use a script <b>glog-grep</b> to grep last relevant commit from git log in the git repository and show how it works:</p> <pre>$ cat ~/bin/glog-grep
+#!/bin/sh
+test -n &quot;$1&quot; &amp;&amp; git log --grep &quot;$1&quot; --pretty=reference -1 || true
+$ cat msg.txt
+subject
+body text
+$ git config trailer.ref.key &quot;Reference-to: &quot;
+$ git config trailer.ref.ifExists &quot;replace&quot;
+$ git config trailer.ref.cmd &quot;~/bin/glog-grep&quot;
+$ git interpret-trailers --trailer=&quot;ref:Add copyright notices.&quot; &lt;msg.txt
+subject
+body text
+Reference-to: 8bc9a0c769 (Add copyright notices., 2005-04-07)</pre>  
+<p>•Configure a <b>see</b> trailer with a command to show the subject of a commit that is related, and show how it works:</p> <pre>$ cat msg.txt
+subject
+body text
+see: HEAD~2
+$ cat ~/bin/glog-ref
+#!/bin/sh
+git log -1 --oneline --format=&quot;%h (%s)&quot; --abbrev-commit --abbrev=14
+$ git config trailer.see.key &quot;See-also: &quot;
+$ git config trailer.see.ifExists &quot;replace&quot;
+$ git config trailer.see.ifMissing &quot;doNothing&quot;
+$ git config trailer.see.cmd &quot;glog-ref&quot;
+$ git interpret-trailers --trailer=see &lt;msg.txt
+subject
+body text
+See-also: fe3187489d69c4 (subject of related commit)</pre>  
+<p>•Configure a commit template with some trailers with empty values (using sed to show and keep the trailing spaces at the end of the trailers), then configure a commit-msg hook that uses <a href="/docs/linux/man/1-git-interpret-trailers/">git-interpret-trailers</a>(1) to remove trailers with empty values and to add a <b>git-version</b> trailer:</p> <pre>$ cat temp.txt
+***subject***
+***message***
+Fixes: Z
+Cc: Z
+Reviewed-by: Z
+Signed-off-by: Z
+$ sed -e 's/ Z$/ /' temp.txt &gt; commit_template.txt
 $ git config commit.template commit_template.txt
-$ cat &gt;.git/hooks/commit-msg &lt;&lt;EOF
-&gt; #!/bin/sh
-&gt; git interpret-trailers --trim-empty --trailer &quot;git-version: \$(git describe)&quot; &quot;\$1&quot; &gt; &quot;\$1.new&quot;
-&gt; mv &quot;\$1.new&quot; &quot;\$1&quot;
-&gt; EOF
-$ chmod +x .git/hooks/commit-msg
-</pre>
-</dd></dl>
-</dl>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-git-commit/">git-commit</a></code>(1), <code><a href="/docs/linux/man/1-git-format-patch/">git-format-patch</a></code>(1), <code><a href="/docs/linux/man/1-git-config/">git-config</a></code>(1)</p>
-<h2>GIT</h2>
-<p> Part of the <code><a href="/docs/linux/man/1-git/">git</a></code>(1) suite </p>
+$ cat .git/hooks/commit-msg
+#!/bin/sh
+git interpret-trailers --trim-empty --trailer &quot;git-version: \$(git describe)&quot; &quot;\$1&quot; &gt; &quot;\$1.new&quot;
+mv &quot;\$1.new&quot; &quot;\$1&quot;
+$ chmod +x .git/hooks/commit-msg</pre>  <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-git-commit/">git-commit</a></b>(1), <b><a href="/docs/linux/man/1-git-format-patch/">git-format-patch</a></b>(1), <b><a href="/docs/linux/man/1-git-config/">git-config</a></b>(1)</p> <h2>GIT</h2>
+<p>Part of the <b><a href="/docs/linux/man/1-git/">git</a></b>(1) suite</p>

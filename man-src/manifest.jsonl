@@ -4374,7 +4374,7 @@
 {"id": 295399, "section": "1", "name": "git-grep", "url": "/docs/linux/man/1-git-grep/", "title": "git-grep(1)", "description": "git-grep – Print lines matching a pattern"}
 {"id": 295400, "section": "1", "name": "git-gui", "url": "/docs/linux/man/1-git-gui/", "title": "git-gui(1)", "description": "git-gui – A portable graphical interface to Git"}
 {"id": 295401, "section": "1", "name": "git-guilt", "url": "/docs/linux/man/1-git-guilt/", "title": "git-guilt(1)", "description": "git-guilt – calculate change between two revisions"}
-{"id": 295402, "section": "1", "name": "git-hash-object", "url": "/docs/linux/man/1-git-hash-object/", "title": "git-hash-object(1)", "description": "git-hash-object – Compute object ID and optionally creates a blob from a file"}
+{"id": 295402, "section": "1", "name": "git-hash-object", "url": "/docs/linux/man/1-git-hash-object/", "title": "git-hash-object(1)", "description": "git-hash-object – Compute object ID and optionally create an object from a file"}
 {"id": 295403, "section": "1", "name": "git-help", "url": "/docs/linux/man/1-git-help/", "title": "git-help(1)", "description": "git-help – Display help information about Git"}
 {"id": 295404, "section": "1", "name": "git-http-backend", "url": "/docs/linux/man/1-git-http-backend/", "title": "git-http-backend(1)", "description": "git-http-backend – Server side implementation of Git over HTTP"}
 {"id": 295405, "section": "1", "name": "git-http-fetch", "url": "/docs/linux/man/1-git-http-fetch/", "title": "git-http-fetch(1)", "description": "git-http-fetch – Download from a remote Git repository via HTTP"}
@@ -4404,11 +4404,11 @@
 {"id": 295429, "section": "1", "name": "git-merge-base", "url": "/docs/linux/man/1-git-merge-base/", "title": "git-merge-base(1)", "description": "git-merge-base – Find as good common ancestors as possible for a merge"}
 {"id": 295430, "section": "1", "name": "git-merge-changelog", "url": "/docs/linux/man/1-git-merge-changelog/", "title": "git-merge-changelog(1)", "description": "git-merge-changelog – manual page for git-merge-changelog /builddir/build/BUILDROOT/gnulib-0-14.20150325git.el7.x86_64/usr/bin/git-merge-changelog"}
 {"id": 295431, "section": "1", "name": "git-merge-file", "url": "/docs/linux/man/1-git-merge-file/", "title": "git-merge-file(1)", "description": "git-merge-file – Run a three-way file merge"}
-{"id": 295432, "section": "1", "name": "git-merge-index", "url": "/docs/linux/man/1-git-merge-index/", "title": "git-merge-index(1)", "description": ""}
+{"id": 295432, "section": "1", "name": "git-merge-index", "url": "/docs/linux/man/1-git-merge-index/", "title": "git-merge-index(1)", "description": "git-merge-index – Run a merge for files needing merging"}
 {"id": 295433, "section": "1", "name": "git-merge-into", "url": "/docs/linux/man/1-git-merge-into/", "title": "git-merge-into(1)", "description": "git-merge-into – Merge one branch into another"}
 {"id": 295434, "section": "1", "name": "git-merge-one-file", "url": "/docs/linux/man/1-git-merge-one-file/", "title": "git-merge-one-file(1)", "description": "git-merge-one-file – The standard helper program to use with git-merge-index"}
 {"id": 295435, "section": "1", "name": "git-merge-repo", "url": "/docs/linux/man/1-git-merge-repo/", "title": "git-merge-repo(1)", "description": "git-merge-repo – Merge two repo histories"}
-{"id": 295436, "section": "1", "name": "git-merge-tree", "url": "/docs/linux/man/1-git-merge-tree/", "title": "git-merge-tree(1)", "description": "git-merge-tree – Show three-way merge without touching index"}
+{"id": 295436, "section": "1", "name": "git-merge-tree", "url": "/docs/linux/man/1-git-merge-tree/", "title": "git-merge-tree(1)", "description": "git-merge-tree – Perform merge without touching index or working tree"}
 {"id": 295437, "section": "1", "name": "git-merge", "url": "/docs/linux/man/1-git-merge/", "title": "git-merge(1)", "description": "git-merge – Join two or more development histories together"}
 {"id": 295438, "section": "1", "name": "git-mergetool-lib", "url": "/docs/linux/man/1-git-mergetool-lib/", "title": "git-mergetool-lib(1)", "description": "git-mergetool–lib – Common Git merge tool shell scriptlets"}
 {"id": 295439, "section": "1", "name": "git-mergetool", "url": "/docs/linux/man/1-git-mergetool/", "title": "git-mergetool(1)", "description": "git-mergetool – Run merge conflict resolution tools to resolve merge conflicts"}
@@ -4425,7 +4425,7 @@
 {"id": 295450, "section": "1", "name": "git-pack-redundant", "url": "/docs/linux/man/1-git-pack-redundant/", "title": "git-pack-redundant(1)", "description": "git-pack-redundant – Find redundant pack files"}
 {"id": 295451, "section": "1", "name": "git-pack-refs", "url": "/docs/linux/man/1-git-pack-refs/", "title": "git-pack-refs(1)", "description": "git-pack-refs – Pack heads and tags for efficient repository access"}
 {"id": 295452, "section": "1", "name": "git-parse-remote", "url": "/docs/linux/man/1-git-parse-remote/", "title": "git-parse-remote(1)", "description": "git-parse-remote – Routines to help parsing remote repository access parameters"}
-{"id": 295453, "section": "1", "name": "git-patch-id", "url": "/docs/linux/man/1-git-patch-id/", "title": "git-patch-id(1)", "description": "git-patch-id – Compute unique ID for a patch"}
+{"id": 295453, "section": "1", "name": "git-patch-id", "url": "/docs/linux/man/1-git-patch-id/", "title": "git-patch-id(1)", "description": "git-patch-id – Compute unique IDs for patches"}
 {"id": 295454, "section": "1", "name": "git-peek-remote", "url": "/docs/linux/man/1-git-peek-remote/", "title": "git-peek-remote(1)", "description": "git-peek-remote – List the references in a remote repository"}
 {"id": 295455, "section": "1", "name": "git-pr", "url": "/docs/linux/man/1-git-pr/", "title": "git-pr(1)", "description": "git-pr – Checks out a pull request locally"}
 {"id": 295456, "section": "1", "name": "git-prune-packed", "url": "/docs/linux/man/1-git-prune-packed/", "title": "git-prune-packed(1)", "description": "git-prune-packed – Remove extra objects that are already in pack files"}

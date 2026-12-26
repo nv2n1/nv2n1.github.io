@@ -8,143 +8,145 @@ url: "/docs/linux/man/1-git-maintenance/"
 description: "git-maintenance – Run tasks to optimize Git repository data"
 ---
 
-<p> git-maintenance &#8211; Run tasks to optimize Git repository data </p>
-<h2>SYNOPSIS</h2>
-<pre>
-<i>git maintenance</i> run [&lt;options&gt;]
-</pre>
-<h2>DESCRIPTION</h2>
-<p> Run tasks to optimize Git repository data, speeding up other Git commands and reducing storage requirements for the repository. </p>
-<p> Git commands that add repository data, such as <code>git add</code> or <code>git fetch</code>, are optimized for a responsive user experience. These commands do not take time to optimize the Git data, since such optimizations scale with the full size of the repository while these user commands each perform a relatively small action. </p>
-<p> The <code>git maintenance</code> command provides flexibility for how to optimize the Git repository.</p>
-<h2>SUBCOMMANDS</h2>
-<p> register</p>
-<dl>
-<dd> Initialize Git config values so any scheduled maintenance will start running on this repository. This adds the repository to the <code>maintenance.repo</code> config variable in the current user&#8217;s global config and enables some recommended configuration values for <code>maintenance.&lt;task&gt;.schedule</code>. The tasks that are enabled are safe for running in the background without disrupting foreground processes. </dd>
-<p> The <code>register</code> subcommand will also set the <code>maintenance.strategy</code> config value to <code>incremental</code>, if this value is not previously set. The <code>incremental</code> strategy uses the following schedule for each maintenance task: </p>
-<dl>
-<dd> &bull; <code>gc</code>: disabled.</dd></dl>
-<dl>
-<dd> &bull; <code>commit-graph</code>: hourly.</dd></dl>
-<dl>
-<dd> &bull; <code>prefetch</code>: hourly.</dd></dl>
-<dl>
-<dd> &bull; <code>loose-objects</code>: daily.</dd></dl>
-<dl>
-<dd> &bull; <code>incremental-repack</code>: daily.</dd></dl>
-<p> <code>git maintenance register</code> will also disable foreground maintenance by setting <code>maintenance.auto = false</code> in the current repository. This config setting will remain after a <code>git maintenance unregister</code> command.</dl>
-<p> run</p>
-<dl>
-<dd> Run one or more maintenance tasks. If one or more <code>--task</code> options are specified, then those tasks are run in that order. Otherwise, the tasks are determined by which <code>maintenance.&lt;task&gt;.enabled</code> config options are true. By default, only <code>maintenance.gc.enabled</code> is true.</dd></dl>
-<p> start</p>
-<dl>
-<dd> Start running maintenance on the current repository. This performs the same config updates as the <code>register</code> subcommand, then updates the background scheduler to run <code>git maintenance run --scheduled</code> on an hourly basis.</dd></dl>
-<p> stop</p>
-<dl>
-<dd> Halt the background maintenance schedule. The current repository is not removed from the list of maintained repositories, in case the background maintenance is restarted later.</dd></dl>
-<p> unregister</p>
-<dl>
-<dd> Remove the current repository from background maintenance. This only removes the repository from the configured list. It does not stop the background maintenance processes from running.</dd></dl>
-<h2>TASKS</h2>
-<p> commit-graph</p>
-<dl>
-<dd> The <code>commit-graph</code> job updates the <code>commit-graph</code> files incrementally, then verifies that the written data is correct. The incremental write is safe to run alongside concurrent Git processes since it will not expire <code>.graph</code> files that were in the previous <code>commit-graph-chain</code> file. They will be deleted by a later run based on the expiration delay.</dd></dl>
-<p> prefetch</p>
-<dl>
-<dd> The <code>prefetch</code> task updates the object directory with the latest objects from all registered remotes. For each remote, a <code>git fetch</code> command is run. The configured refspec is modified to place all requested refs within <code>refs/prefetch/</code>. Also, tags are not updated. </dd>
-<p> This is done to avoid disrupting the remote-tracking branches. The end users expect these refs to stay unmoved unless they initiate a fetch. With prefetch task, however, the objects necessary to complete a later real fetch would already be obtained, so the real fetch would go faster. In the ideal case, it will just become an update to a bunch of remote-tracking branches without any object transfer.</dl>
-<p> gc</p>
-<dl>
-<dd> Clean up unnecessary files and optimize the local repository. &quot;GC&quot; stands for &quot;garbage collection,&quot; but this task performs many smaller tasks. This task can be expensive for large repositories, as it repacks all Git objects into a single pack-file. It can also be disruptive in some situations, as it deletes stale data. See <code><a href="/docs/linux/man/1-git-gc/">git-gc</a></code>(1) for more details on garbage collection in Git.</dd></dl>
-<p> loose-objects</p>
-<dl>
-<dd> The <code>loose-objects</code> job cleans up loose objects and places them into pack-files. In order to prevent race conditions with concurrent Git commands, it follows a two-step process. First, it deletes any loose objects that already exist in a pack-file; concurrent Git processes will examine the pack-file for the object data instead of the loose object. Second, it creates a new pack-file (starting with &quot;loose-&quot;) containing a batch of loose objects. The batch size is limited to 50 thousand objects to prevent the job from taking too long on a repository with many loose objects. The <code>gc</code> task writes unreachable objects as loose objects to be cleaned up by a later step only if they are not re-added to a pack-file; for this reason it is not advisable to enable both the <code>loose-objects</code> and <code>gc</code> tasks at the same time.</dd></dl>
-<p> incremental-repack</p>
-<dl>
-<dd> The <code>incremental-repack</code> job repacks the object directory using the <code>multi-pack-index</code> feature. In order to prevent race conditions with concurrent Git commands, it follows a two-step process. First, it calls <code>git multi-pack-index expire</code> to delete pack-files unreferenced by the <code>multi-pack-index</code> file. Second, it calls <code>git multi-pack-index repack</code> to select several small pack-files and repack them into a bigger one, and then update the <code>multi-pack-index</code> entries that refer to the small pack-files to refer to the new pack-file. This prepares those small pack-files for deletion upon the next run of <code>git multi-pack-index expire</code>. The selection of the small pack-files is such that the expected size of the big pack-file is at least the batch size; see the <code>--batch-size</code> option for the <code>repack</code> subcommand in <code><a href="/docs/linux/man/1-git-multi-pack-index/">git-multi-pack-index</a></code>(1). The default batch-size is zero, which is a special case that attempts to repack all pack-files into a single pack-file.</dd></dl>
-<p> pack-refs</p>
-<dl>
-<dd> The <code>pack-refs</code> task collects the loose reference files and collects them into a single file. This speeds up operations that need to iterate across many references. See <code><a href="/docs/linux/man/1-git-pack-refs/">git-pack-refs</a></code>(1) for more information.</dd></dl>
-<h2>OPTIONS</h2>
-<p> --auto</p>
-<dl>
-<dd> When combined with the <code>run</code> subcommand, run maintenance tasks only if certain thresholds are met. For example, the <code>gc</code> task runs when the number of loose objects exceeds the number stored in the <code>gc.auto</code> config setting, or when the number of pack-files exceeds the <code>gc.autoPackLimit</code> config setting. Not compatible with the <code>--schedule</code> option.</dd></dl>
-<p> --schedule</p>
-<dl>
-<dd> When combined with the <code>run</code> subcommand, run maintenance tasks only if certain time conditions are met, as specified by the <code>maintenance.&lt;task&gt;.schedule</code> config value for each <code>&lt;task&gt;</code>. This config value specifies a number of seconds since the last time that task ran, according to the <code>maintenance.&lt;task&gt;.lastRun</code> config value. The tasks that are tested are those provided by the <code>--task=&lt;task&gt;</code> option(s) or those with <code>maintenance.&lt;task&gt;.enabled</code> set to true.</dd></dl>
-<p> --quiet</p>
-<dl>
-<dd> Do not report progress or other information over <code>stderr</code>.</dd></dl>
-<p> --task=&lt;task&gt;</p>
-<dl>
-<dd> If this option is specified one or more times, then only run the specified tasks in the specified order. If no <code>--task=&lt;task&gt;</code> arguments are specified, then only the tasks with <code>maintenance.&lt;task&gt;.enabled</code> configured as <code>true</code> are considered. See the <i>TASKS</i> section for the list of accepted <code>&lt;task&gt;</code> values.</dd></dl>
-<p> --scheduler=auto|crontab|systemd-timer|launchctl|schtasks</p>
-<dl>
-<dd> When combined with the <code>start</code> subcommand, specify the scheduler for running the hourly, daily and weekly executions of <code>git maintenance run</code>. Possible values for <code>&lt;scheduler&gt;</code> are <code>auto</code>, <code>crontab</code> (POSIX), <code>systemd-timer</code> (Linux), <code>launchctl</code> (macOS), and <code>schtasks</code> (Windows). When <code>auto</code> is specified, the appropriate platform-specific scheduler is used; on Linux, <code>systemd-timer</code> is used if available, otherwise <code>crontab</code>. Default is <code>auto</code>.</dd></dl>
-<h2>TROUBLESHOOTING</h2>
-<p> The <code>git maintenance</code> command is designed to simplify the repository maintenance patterns while minimizing user wait time during Git commands. A variety of configuration options are available to allow customizing this process. The default maintenance options focus on operations that complete quickly, even on large repositories. </p>
-<p> Users may find some cases where scheduled maintenance tasks do not run as frequently as intended. Each <code>git maintenance run</code> command takes a lock on the repository&#8217;s object database, and this prevents other concurrent <code>git maintenance run</code> commands from running on the same repository. Without this safeguard, competing processes could leave the repository in an unpredictable state. </p>
-<p> The background maintenance schedule runs <code>git maintenance run</code> processes on an hourly basis. Each run executes the &quot;hourly&quot; tasks. At midnight, that process also executes the &quot;daily&quot; tasks. At midnight on the first day of the week, that process also executes the &quot;weekly&quot; tasks. A single process iterates over each registered repository, performing the scheduled tasks for that frequency. Depending on the number of registered repositories and their sizes, this process may take longer than an hour. In this case, multiple <code>git maintenance run</code> commands may run on the same repository at the same time, colliding on the object database lock. This results in one of the two tasks not running. </p>
-<p> If you find that some maintenance windows are taking longer than one hour to complete, then consider reducing the complexity of your maintenance tasks. For example, the <code>gc</code> task is much slower than the <code>incremental-repack</code> task. However, this comes at a cost of a slightly larger object database. Consider moving more expensive tasks to be run less frequently. </p>
-<p> Expert users may consider scheduling their own maintenance tasks using a different schedule than is available through <code>git maintenance start</code> and Git configuration options. These users should be aware of the object database lock and how concurrent <code>git maintenance run</code> commands behave. Further, the <code>git gc</code> command should not be combined with <code>git maintenance run</code> commands. <code>git gc</code> modifies the object database but does not take the lock in the same way as <code>git maintenance run</code>. If possible, use <code>git maintenance run --task=gc</code> instead of <code>git gc</code>. </p>
-<p> The following sections describe the mechanisms put in place to run background maintenance by <code>git maintenance start</code> and how to customize them.</p>
-<h2>BACKGROUND MAINTENANCE ON POSIX SYSTEMS</h2>
-<p> The standard mechanism for scheduling background tasks on POSIX systems is <a href="/docs/linux/man/8-cron/">cron</a>(8). This tool executes commands based on a given schedule. The current list of user-scheduled tasks can be found by running <code>crontab -l</code>. The schedule written by <code>git maintenance start</code> is similar to this: </p>
-<dl>
-<dd>
-<pre><code>
-#BEGIN GIT MAINTENANCE SCHEDULE
-#The following schedule was created by Git
-#Any edits made in this region might be
-#replaced in the future by a Git command.
-0 1-23 * * * "/&lt;path&gt;/git" --exec-path="/&lt;path&gt;" for-each-repo --config=maintenance.repo maintenance run --schedule=hourly
-0 0 * * 1-6 "/&lt;path&gt;/git" --exec-path="/&lt;path&gt;" for-each-repo --config=maintenance.repo maintenance run --schedule=daily
-0 0 * * 0 "/&lt;path&gt;/git" --exec-path="/&lt;path&gt;" for-each-repo --config=maintenance.repo maintenance run --schedule=weekly
-#END GIT MAINTENANCE SCHEDULE
-</code></pre>
-</dd></dl>
-<p> The comments are used as a region to mark the schedule as written by Git. Any modifications within this region will be completely deleted by <code>git maintenance stop</code> or overwritten by <code>git maintenance start</code>. </p>
-<p> The <code>crontab</code> entry specifies the full path of the <code>git</code> executable to ensure that the executed <code>git</code> command is the same one with which <code>git maintenance start</code> was issued independent of <code>PATH</code>. If the same user runs <code>git maintenance start</code> with multiple Git executables, then only the latest executable is used. </p>
-<p> These commands use <code>git for-each-repo --config=maintenance.repo</code> to run <code>git maintenance run --schedule=&lt;frequency&gt;</code> on each repository listed in the multi-valued <code>maintenance.repo</code> config option. These are typically loaded from the user-specific global config. The <code>git maintenance</code> process then determines which maintenance tasks are configured to run on each repository with each <code>&lt;frequency&gt;</code> using the <code>maintenance.&lt;task&gt;.schedule</code> config options. These values are loaded from the global or repository config values. </p>
-<p> If the config values are insufficient to achieve your desired background maintenance schedule, then you can create your own schedule. If you run <code>crontab -e</code>, then an editor will load with your user-specific <code>cron</code> schedule. In that editor, you can add your own schedule lines. You could start by adapting the default schedule listed earlier, or you could read the <a href="/docs/linux/man/5-crontab/">crontab</a>(5) documentation for advanced scheduling techniques. Please do use the full path and <code>--exec-path</code> techniques from the default schedule to ensure you are executing the correct binaries in your schedule.</p>
-<h2>BACKGROUND MAINTENANCE ON LINUX SYSTEMD SYSTEMS</h2>
-<p> While Linux supports <code>cron</code>, depending on the distribution, <code>cron</code> may be an optional package not necessarily installed. On modern Linux distributions, systemd timers are superseding it. </p>
-<p> If user systemd timers are available, they will be used as a replacement of <code>cron</code>. </p>
-<p> In this case, <code>git maintenance start</code> will create user systemd timer units and start the timers. The current list of user-scheduled tasks can be found by running <code>systemctl --user list-timers</code>. The timers written by <code>git maintenance start</code> are similar to this: </p>
-<dl>
-<dd>
-$ systemctl&#8211; user list &#8211; timers NEXT LEFT LAST PASSED UNIT ACTIVATES Thu 2021 &#8211; 04 &#8211; 29 19 : 00 : 00 CEST 42min left Thu 2021 &#8211; 04 &#8211; 29 18 : 00 : 11 CEST 17min ago git &#8211; maintenance[at] hourly.timer git &#8211; maintenance[at] hourly.service Fri 2021 &#8211; 04 &#8211; 30 00 : 00 : 00 CEST 5h 42min left Thu 2021 &#8211; 04 &#8211; 29 00 : 00 : 11 CEST 18h ago git &#8211; maintenance[at] daily.timer git &#8211; maintenance[at] daily.service Mon 2021 &#8211; 05 &#8211; 03 00 : 00 : 00 CEST 3 days left Mon 2021 &#8211; 04 &#8211; 26 00 : 00 : 11 CEST 3 days ago git &#8211; maintenance[at] weekly.timer git &#8211; maintenance[at] weekly.service
-</dd></dl>
-<p> One timer is registered for each <code>--schedule=&lt;frequency&gt;</code> option. </p>
-<p> The definition of the systemd units can be inspected in the following files: </p>
-<dl>
-<dd>
-<pre><code>
-~ /.config / systemd / user / git - maintenance[at].timer ~ /.config / systemd / user / git - maintenance[at].service ~ /.config / systemd / user / timers.target.wants / git - maintenance[at] hourly.timer ~ /.config / systemd / user / timers.target.wants / git - maintenance[at] daily.timer ~ /.config / systemd / user / timers.target.wants / git - maintenance[at] weekly.timer
-</code></pre>
-</dd></dl>
-<p> <code>git maintenance start</code> will overwrite these files and start the timer again with <code>systemctl --user</code>, so any customization should be done by creating a drop-in file, i.e. a <code>.conf</code> suffixed file in the <code>~/.config/systemd/user/git-maintenance [at] .service.d</code> directory. </p>
-<p> <code>git maintenance stop</code> will stop the user systemd timers and delete the above mentioned files. </p>
-<p> For more details, see <code><a href="/docs/linux/man/5-systemd-timer/">systemd.timer</a>(5)</code>.</p>
-<h2>BACKGROUND MAINTENANCE ON MACOS SYSTEMS</h2>
-<p> While macOS technically supports <code>cron</code>, using <code>crontab -e</code> requires elevated privileges and the executed process does not have a full user context. Without a full user context, Git and its credential helpers cannot access stored credentials, so some maintenance tasks are not functional. </p>
-<p> Instead, <code>git maintenance start</code> interacts with the <code>launchctl</code> tool, which is the recommended way to schedule timed jobs in macOS. Scheduling maintenance through <code>git maintenance (start|stop)</code> requires some <code>launchctl</code> features available only in macOS 10.11 or later. </p>
-<p> Your user-specific scheduled tasks are stored as XML-formatted <code>.plist</code> files in <code>~/Library/LaunchAgents/</code>. You can see the currently-registered tasks using the following command: </p>
-<dl>
-<dd>
-<pre>
-$ ls ~/Library/LaunchAgents/org.git-scm.git*
+<p>git-maintenance – Run tasks to optimize Git repository data</p> <h2>SYNOPSIS</h2>
+<pre><code>git maintenance run [&lt;options&gt;]
+git maintenance start [--scheduler=&lt;scheduler&gt;]
+git maintenance (stop|register|unregister) [&lt;options&gt;]
+git maintenance is-needed [&lt;options&gt;]</code></pre><h2>DESCRIPTION</h2>
+<p>Run tasks to optimize Git repository data, speeding up other Git commands and reducing storage requirements for the repository.</p>
+<p>Git commands that add repository data, such as <b>git</b> <b>add</b> or <b>git</b> <b>fetch</b>, are optimized for a responsive user experience. These commands do not take time to optimize the Git data, since such optimizations scale with the full size of the repository while these user commands each perform a relatively small action.</p>
+<p>The <b>git</b> <b>maintenance</b> command provides flexibility for how to optimize the Git repository.</p> <h2>SUBCOMMANDS</h2>
+<p>run</p>
+<p>Run one or more maintenance tasks. If one or more <b>--task</b> options are specified, then those tasks are run in that order. Otherwise, the tasks are determined by which <b>maintenance.</b><i>&lt;task&gt;</i><b>.enabled</b> config options are true. By default, only <b>maintenance.gc.enabled</b> is true.</p>
+<p>start</p>
+<p>Start running maintenance on the current repository. This performs the same config updates as the <b>register</b> subcommand, then updates the background scheduler to run <b>git</b> <b>maintenance</b> <b>run</b> <b>--scheduled</b> on an hourly basis.</p>
+<p>stop</p>
+<p>Halt the background maintenance schedule. The current repository is not removed from the list of maintained repositories, in case the background maintenance is restarted later.</p>
+<p>register</p>
+<p>Initialize Git config values so any scheduled maintenance will start running on this repository. This adds the repository to the <b>maintenance.repo</b> config variable in the current user’s global config, or the config specified by --config-file option, and enables some recommended configuration values for <b>maintenance.</b><i>&lt;task&gt;</i><b>.schedule</b>. The tasks that are enabled are safe for running in the background without disrupting foreground processes.</p><p>The <b>register</b> subcommand will also set the <b>maintenance.strategy</b> config value to <b>incremental</b>, if this value is not previously set. The <b>incremental</b> strategy uses the following schedule for each maintenance task:</p>
+
+<p>•<b>gc</b>: disabled.</p>
+
+<p>•<b>commit-graph</b>: hourly.</p>
+
+<p>•<b>prefetch</b>: hourly.</p>
+
+<p>•<b>loose-objects</b>: daily.</p>
+
+<p>•<b>incremental-repack</b>: daily.</p>
+<p><b>git</b> <b>maintenance</b> <b>register</b> will also disable foreground maintenance by setting <b>maintenance.auto</b> <b>=</b> <b>false</b> in the current repository. This config setting will remain after a <b>git</b> <b>maintenance</b> <b>unregister</b> command.</p> <p>unregister</p>
+<p>Remove the current repository from background maintenance. This only removes the repository from the configured list. It does not stop the background maintenance processes from running.</p><p>The <b>unregister</b> subcommand will report an error if the current repository is not already registered. Use the <b>--force</b> option to return success even when the current repository is not registered.</p> <p>is-needed</p>
+<p>Check whether maintenance needs to be run without actually running it. Exits with a 0 status code if maintenance needs to be run, 1 otherwise. Ideally used with the <i>--auto</i> flag.</p><p>If one or more <b>--task</b> options are specified, then those tasks are checked in that order. Otherwise, the tasks are determined by which <b>maintenance.</b><i>&lt;task&gt;</i><b>.enabled</b> config options are true. By default, only <b>maintenance.gc.enabled</b> is true.</p> <h2>TASKS</h2>
+<p>commit-graph</p>
+<p>The <b>commit-graph</b> job updates the <b>commit-graph</b> files incrementally, then verifies that the written data is correct. The incremental write is safe to run alongside concurrent Git processes since it will not expire <b>.graph</b> files that were in the previous <b>commit-graph-chain</b> file. They will be deleted by a later run based on the expiration delay.</p>
+<p>prefetch</p>
+<p>The <b>prefetch</b> task updates the object directory with the latest objects from all registered remotes. For each remote, a <b>git</b> <b>fetch</b> command is run. The configured refspec is modified to place all requested refs within <b>refs/prefetch/</b>. Also, tags are not updated.</p><p>This is done to avoid disrupting the remote-tracking branches. The end users expect these refs to stay unmoved unless they initiate a fetch. However, with the prefetch task, the objects necessary to complete a later real fetch would already be obtained, making the real fetch faster. In the ideal case, it will just become an update to a bunch of remote-tracking branches without any object transfer.</p>
+<p>The <b>remote.</b><i>&lt;name&gt;</i><b>.skipFetchAll</b> configuration can be used to exclude a particular remote from getting prefetched.</p> <p>gc</p>
+<p>Clean up unnecessary files and optimize the local repository. &quot;GC&quot; stands for &quot;garbage collection,&quot; but this task performs many smaller tasks. This task can be expensive for large repositories, as it repacks all Git objects into a single pack-file. It can also be disruptive in some situations, as it deletes stale data. See <b><a href="/docs/linux/man/1-git-gc/">git-gc</a></b>(1) for more details on garbage collection in Git.</p>
+<p>loose-objects</p>
+<p>The <b>loose-objects</b> job cleans up loose objects and places them into pack-files. In order to prevent race conditions with concurrent Git commands, it follows a two-step process. First, it deletes any loose objects that already exist in a pack-file; concurrent Git processes will examine the pack-file for the object data instead of the loose object. Second, it creates a new pack-file (starting with &quot;loose-&quot;) containing a batch of loose objects.</p><p>The batch size defaults to fifty thousand objects to prevent the job from taking too long on a repository with many loose objects. Use the <b>maintenance.loose-objects.batchSize</b> config option to adjust this size, including a value of <b>0</b> to remove the limit.</p>
+<p>The <b>gc</b> task writes unreachable objects as loose objects to be cleaned up by a later step only if they are not re-added to a pack-file; for this reason it is not advisable to enable both the <b>loose-objects</b> and <b>gc</b> tasks at the same time.</p> <p>incremental-repack</p>
+<p>The <b>incremental-repack</b> job repacks the object directory using the <b>multi-pack-index</b> feature. In order to prevent race conditions with concurrent Git commands, it follows a two-step process. First, it calls <b>git</b> <b>multi-pack-index</b> <b>expire</b> to delete pack-files unreferenced by the <b>multi-pack-index</b> file. Second, it calls <b>git</b> <b>multi-pack-index</b> <b>repack</b> to select several small pack-files and repack them into a bigger one, and then update the <b>multi-pack-index</b> entries that refer to the small pack-files to refer to the new pack-file. This prepares those small pack-files for deletion upon the next run of <b>git</b> <b>multi-pack-index</b> <b>expire</b>. The selection of the small pack-files is such that the expected size of the big pack-file is at least the batch size; see the <b>--batch-size</b> option for the <b>repack</b> subcommand in <b><a href="/docs/linux/man/1-git-multi-pack-index/">git-multi-pack-index</a></b>(1). The default batch-size is zero, which is a special case that attempts to repack all pack-files into a single pack-file.</p>
+<p>pack-refs</p>
+<p>The <b>pack-refs</b> task collects the loose reference files and collects them into a single file. This speeds up operations that need to iterate across many references. See <b><a href="/docs/linux/man/1-git-pack-refs/">git-pack-refs</a></b>(1) for more information.</p>
+<p>reflog-expire</p>
+<p>The <b>reflog-expire</b> task deletes any entries in the reflog older than the expiry threshold. See <b><a href="/docs/linux/man/1-git-reflog/">git-reflog</a></b>(1) for more information.</p>
+<p>rerere-gc</p>
+<p>The <b>rerere-gc</b> task invokes garbage collection for stale entries in the rerere cache. See <b><a href="/docs/linux/man/1-git-rerere/">git-rerere</a></b>(1) for more information.</p>
+<p>worktree-prune</p>
+<p>The <b>worktree-prune</b> task deletes stale or broken worktrees. See <b><a href="/docs/linux/man/1-git-worktree/">git-worktree</a></b>(1) for more information.</p> <h2>OPTIONS</h2>
+<p>--auto</p>
+<p>When combined with the <b>run</b> subcommand, run maintenance tasks only if certain thresholds are met. For example, the <b>gc</b> task runs when the number of loose objects exceeds the number stored in the <b>gc.auto</b> config setting, or when the number of pack-files exceeds the <b>gc.autoPackLimit</b> config setting. Not compatible with the <b>--schedule</b> option. When combined with the <b>is-needed</b> subcommand, check if the required thresholds are met without actually running maintenance.</p>
+<p>--schedule</p>
+<p>When combined with the <b>run</b> subcommand, run maintenance tasks only if certain time conditions are met, as specified by the <b>maintenance.</b><i>&lt;task&gt;</i><b>.schedule</b> config value for each <i>&lt;task&gt;</i>. This config value specifies a number of seconds since the last time that task ran, according to the <b>maintenance.</b><i>&lt;task&gt;</i><b>.lastRun</b> config value. The tasks that are tested are those provided by the <b>--task=</b><i>&lt;task&gt;</i> option(s) or those with <b>maintenance.</b><i>&lt;task&gt;</i><b>.enabled</b> set to true.</p>
+<p>--quiet</p>
+<p>Do not report progress or other information over <b>stderr</b>.</p>
+<p>--task=&lt;task&gt;</p>
+<p>If this option is specified one or more times, then only run the specified tasks in the specified order. If no <b>--task=</b><i>&lt;task&gt;</i> arguments are specified, then only the tasks with <b>maintenance.</b><i>&lt;task&gt;</i><b>.enabled</b> configured as <b>true</b> are considered. See the <i>TASKS</i> section for the list of accepted <i>&lt;task&gt;</i> values.</p>
+<p>--scheduler=auto|crontab|systemd-timer|launchctl|schtasks</p>
+<p>When combined with the <b>start</b> subcommand, specify the scheduler for running the hourly, daily and weekly executions of <b>git</b> <b>maintenance</b> <b>run</b>. Possible values for <i>&lt;scheduler&gt;</i> are <b>auto</b>, <b>crontab</b> (POSIX), <b>systemd-timer</b> (Linux), <b>launchctl</b> (macOS), and <b>schtasks</b> (Windows). When <b>auto</b> is specified, the appropriate platform-specific scheduler is used; on Linux, <b>systemd-timer</b> is used if available, otherwise <b>crontab</b>. Default is <b>auto</b>.</p> <h2>TROUBLESHOOTING</h2>
+<p>The <b>git</b> <b>maintenance</b> command is designed to simplify the repository maintenance patterns while minimizing user wait time during Git commands. A variety of configuration options are available to allow customizing this process. The default maintenance options focus on operations that complete quickly, even on large repositories.</p>
+<p>Users may find some cases where scheduled maintenance tasks do not run as frequently as intended. Each <b>git</b> <b>maintenance</b> <b>run</b> command takes a lock on the repository’s object database, and this prevents other concurrent <b>git</b> <b>maintenance</b> <b>run</b> commands from running on the same repository. Without this safeguard, competing processes could leave the repository in an unpredictable state.</p>
+<p>The background maintenance schedule runs <b>git</b> <b>maintenance</b> <b>run</b> processes on an hourly basis. Each run executes the &quot;hourly&quot; tasks. At midnight, that process also executes the &quot;daily&quot; tasks. At midnight on the first day of the week, that process also executes the &quot;weekly&quot; tasks. A single process iterates over each registered repository, performing the scheduled tasks for that frequency. The processes are scheduled to a random minute of the hour per client to spread out the load that multiple clients might generate (e.g. from prefetching). Depending on the number of registered repositories and their sizes, this process may take longer than an hour. In this case, multiple <b>git</b> <b>maintenance</b> <b>run</b> commands may run on the same repository at the same time, colliding on the object database lock. This results in one of the two tasks not running.</p>
+<p>If you find that some maintenance windows are taking longer than one hour to complete, then consider reducing the complexity of your maintenance tasks. For example, the <b>gc</b> task is much slower than the <b>incremental-repack</b> task. However, this comes at a cost of a slightly larger object database. Consider moving more expensive tasks to be run less frequently.</p>
+<p>Expert users may consider scheduling their own maintenance tasks using a different schedule than is available through <b>git</b> <b>maintenance</b> <b>start</b> and Git configuration options. These users should be aware of the object database lock and how concurrent <b>git</b> <b>maintenance</b> <b>run</b> commands behave. Further, the <b>git</b> <b>gc</b> command should not be combined with <b>git</b> <b>maintenance</b> <b>run</b> commands. <b>git</b> <b>gc</b> modifies the object database but does not take the lock in the same way as <b>git</b> <b>maintenance</b> <b>run</b>. If possible, use <b>git</b> <b>maintenance</b> <b>run</b> <b>--task=gc</b> instead of <b>git</b> <b>gc</b>.</p>
+<p>The following sections describe the mechanisms put in place to run background maintenance by <b>git</b> <b>maintenance</b> <b>start</b> and how to customize them.</p> <h2>BACKGROUND MAINTENANCE ON POSIX SYSTEMS</h2>
+<p>The standard mechanism for scheduling background tasks on POSIX systems is <a href="/docs/linux/man/8-cron/">cron</a>(8). This tool executes commands based on a given schedule. The current list of user-scheduled tasks can be found by running <b>crontab</b> <b>-l</b>. The schedule written by <b>git</b> <b>maintenance</b> <b>start</b> is similar to this:</p>
+ <pre># BEGIN GIT MAINTENANCE SCHEDULE
+# The following schedule was created by Git
+# Any edits made in this region might be
+# replaced in the future by a Git command.
+0 1-23 * * * &quot;/&lt;path&gt;/git&quot; --exec-path=&quot;/&lt;path&gt;&quot; for-each-repo --config=maintenance.repo maintenance run --schedule=hourly
+0 0 * * 1-6 &quot;/&lt;path&gt;/git&quot; --exec-path=&quot;/&lt;path&gt;&quot; for-each-repo --config=maintenance.repo maintenance run --schedule=daily
+0 0 * * 0 &quot;/&lt;path&gt;/git&quot; --exec-path=&quot;/&lt;path&gt;&quot; for-each-repo --config=maintenance.repo maintenance run --schedule=weekly
+# END GIT MAINTENANCE SCHEDULE</pre> 
+<p>The comments are used as a region to mark the schedule as written by Git. Any modifications within this region will be completely deleted by <b>git</b> <b>maintenance</b> <b>stop</b> or overwritten by <b>git</b> <b>maintenance</b> <b>start</b>.</p>
+<p>The <b>crontab</b> entry specifies the full path of the <b>git</b> executable to ensure that the executed <b>git</b> command is the same one with which <b>git</b> <b>maintenance</b> <b>start</b> was issued independent of <b>PATH</b>. If the same user runs <b>git</b> <b>maintenance</b> <b>start</b> with multiple Git executables, then only the latest executable is used.</p>
+<p>These commands use <b>git</b> <b>for-each-repo</b> <b>--config=maintenance.repo</b> to run <b>git</b> <b>maintenance</b> <b>run</b> <b>--schedule=</b><i>&lt;frequency&gt;</i> on each repository listed in the multi-valued <b>maintenance.repo</b> config option. These are typically loaded from the user-specific global config. The <b>git</b> <b>maintenance</b> process then determines which maintenance tasks are configured to run on each repository with each <i>&lt;frequency&gt;</i> using the <b>maintenance.</b><i>&lt;task&gt;</i><b>.schedule</b> config options. These values are loaded from the global or repository config values.</p>
+<p>If the config values are insufficient to achieve your desired background maintenance schedule, then you can create your own schedule. If you run <b>crontab</b> <b>-e</b>, then an editor will load with your user-specific <b>cron</b> schedule. In that editor, you can add your own schedule lines. You could start by adapting the default schedule listed earlier, or you could read the <a href="/docs/linux/man/5-crontab/">crontab</a>(5) documentation for advanced scheduling techniques. Please do use the full path and <b>--exec-path</b> techniques from the default schedule to ensure you are executing the correct binaries in your schedule.</p> <h2>BACKGROUND MAINTENANCE ON LINUX SYSTEMD SYSTEMS</h2>
+<p>While Linux supports <b>cron</b>, depending on the distribution, <b>cron</b> may be an optional package not necessarily installed. On modern Linux distributions, systemd timers are superseding it.</p>
+<p>If user systemd timers are available, they will be used as a replacement of <b>cron</b>.</p>
+<p>In this case, <b>git</b> <b>maintenance</b> <b>start</b> will create user systemd timer units and start the timers. The current list of user-scheduled tasks can be found by running <b>systemctl</b> <b>--user</b> <b>list-timers</b>. The timers written by <b>git</b> <b>maintenance</b> <b>start</b> are similar to this:</p>
+ <pre>$ systemctl --user list-timers
+NEXT                         LEFT          LAST                         PASSED     UNIT                         ACTIVATES
+Thu 2021-04-29 19:00:00 CEST 42min left    Thu 2021-04-29 18:00:11 CEST 17min ago  git-maintenance@hourly.timer git-maintenance@hourly.service
+Fri 2021-04-30 00:00:00 CEST 5h 42min left Thu 2021-04-29 00:00:11 CEST 18h ago    git-maintenance@daily.timer  git-maintenance@daily.service
+Mon 2021-05-03 00:00:00 CEST 3 days left   Mon 2021-04-26 00:00:11 CEST 3 days ago git-maintenance@weekly.timer git-maintenance@weekly.service</pre> 
+<p>One timer is registered for each <b>--schedule=</b><i>&lt;frequency&gt;</i> option.</p>
+<p>The definition of the systemd units can be inspected in the following files:</p>
+ <pre>~/.config/systemd/user/git-maintenance@.timer
+~/.config/systemd/user/git-maintenance@.service
+~/.config/systemd/user/timers.target.wants/git-maintenance@hourly.timer
+~/.config/systemd/user/timers.target.wants/git-maintenance@daily.timer
+~/.config/systemd/user/timers.target.wants/git-maintenance@weekly.timer</pre> 
+<p><b>git</b> <b>maintenance</b> <b>start</b> will overwrite these files and start the timer again with <b>systemctl</b> <b>--user</b>, so any customization should be done by creating a drop-in file, i.e. a <b>.conf</b> suffixed file in the <b>~/.config/systemd/user/git-maintenance@.service.d</b> directory.</p>
+<p><b>git</b> <b>maintenance</b> <b>stop</b> will stop the user systemd timers and delete the above mentioned files.</p>
+<p>For more details, see <b>systemd.timer</b>(<b>5</b>).</p> <h2>BACKGROUND MAINTENANCE ON MACOS SYSTEMS</h2>
+<p>While macOS technically supports <b>cron</b>, using <b>crontab</b> <b>-e</b> requires elevated privileges and the executed process does not have a full user context. Without a full user context, Git and its credential helpers cannot access stored credentials, so some maintenance tasks are not functional.</p>
+<p>Instead, <b>git</b> <b>maintenance</b> <b>start</b> interacts with the <b>launchctl</b> tool, which is the recommended way to schedule timed jobs in macOS. Scheduling maintenance through <b>git</b> <b>maintenance</b> (<b>start</b>|<b>stop</b>) requires some <b>launchctl</b> features available only in macOS 10.11 or later.</p>
+<p>Your user-specific scheduled tasks are stored as XML-formatted <b>.plist</b> files in <b>~/Library/LaunchAgents/</b>. You can see the currently-registered tasks using the following command:</p>
+ <pre>$ ls ~/Library/LaunchAgents/org.git-scm.git*
 org.git-scm.git.daily.plist
 org.git-scm.git.hourly.plist
-org.git-scm.git.weekly.plist
-</pre>
-</dd></dl>
-<p> One task is registered for each <code>--schedule=&lt;frequency&gt;</code> option. To inspect how the XML format describes each schedule, open one of these <code>.plist</code> files in an editor and inspect the <code>&lt;array&gt;</code> element following the <code>&lt;key&gt;StartCalendarInterval&lt;/key&gt;</code> element. </p>
-<p> <code>git maintenance start</code> will overwrite these files and register the tasks again with <code>launchctl</code>, so any customizations should be done by creating your own <code>.plist</code> files with distinct names. Similarly, the <code>git maintenance stop</code> command will unregister the tasks with <code>launchctl</code> and delete the <code>.plist</code> files. </p>
-<p> To create more advanced customizations to your background tasks, see launchctl.plist(5) for more information.</p>
-<h2>BACKGROUND MAINTENANCE ON WINDOWS SYSTEMS</h2>
-<p> Windows does not support <code>cron</code> and instead has its own system for scheduling background tasks. The <code>git maintenance start</code> command uses the <code>schtasks</code> command to submit tasks to this system. You can inspect all background tasks using the Task Scheduler application. The tasks added by Git have names of the form <code>Git Maintenance (&lt;frequency&gt;)</code>. The Task Scheduler GUI has ways to inspect these tasks, but you can also export the tasks to XML files and view the details there. </p>
-<p> Note that since Git is a console application, these background tasks create a console window visible to the current user. This can be changed manually by selecting the &quot;Run whether user is logged in or not&quot; option in Task Scheduler. This change requires a password input, which is why <code>git maintenance start</code> does not select it by default. </p>
-<p> If you want to customize the background tasks, please rename the tasks so future calls to <code>git maintenance (start|stop)</code> do not overwrite your custom tasks.</p>
-<h2>GIT</h2>
-<p> Part of the <code><a href="/docs/linux/man/1-git/">git</a></code>(1) suite </p>
+org.git-scm.git.weekly.plist</pre> 
+<p>One task is registered for each <b>--schedule=</b><i>&lt;frequency&gt;</i> option. To inspect how the XML format describes each schedule, open one of these <b>.plist</b> files in an editor and inspect the <i>&lt;array&gt;</i> element following the <i>&lt;key&gt;</i><b>StartCalendarInterval</b>&lt;/key&gt; element.</p>
+<p><b>git</b> <b>maintenance</b> <b>start</b> will overwrite these files and register the tasks again with <b>launchctl</b>, so any customizations should be done by creating your own <b>.plist</b> files with distinct names. Similarly, the <b>git</b> <b>maintenance</b> <b>stop</b> command will unregister the tasks with <b>launchctl</b> and delete the <b>.plist</b> files.</p>
+<p>To create more advanced customizations to your background tasks, see launchctl.plist(5) for more information.</p> <h2>BACKGROUND MAINTENANCE ON WINDOWS SYSTEMS</h2>
+<p>Windows does not support <b>cron</b> and instead has its own system for scheduling background tasks. The <b>git</b> <b>maintenance</b> <b>start</b> command uses the <b>schtasks</b> command to submit tasks to this system. You can inspect all background tasks using the Task Scheduler application. The tasks added by Git have names of the form <b>Git</b> <b>Maintenance</b> (<i>&lt;frequency&gt;</i>). The Task Scheduler GUI has ways to inspect these tasks, but you can also export the tasks to XML files and view the details there.</p>
+<p>Note that since Git is a console application, these background tasks create a console window visible to the current user. This can be changed manually by selecting the &quot;Run whether user is logged in or not&quot; option in Task Scheduler. This change requires a password input, which is why <b>git</b> <b>maintenance</b> <b>start</b> does not select it by default.</p>
+<p>If you want to customize the background tasks, please rename the tasks so future calls to <b>git</b> <b>maintenance</b> (<b>start</b>|<b>stop</b>) do not overwrite your custom tasks.</p> <h2>CONFIGURATION</h2>
+<p>Everything below this line in this section is selectively included from the <b><a href="/docs/linux/man/1-git-config/">git-config</a></b>(1) documentation. The content is the same as what’s found there:</p>
+<p>maintenance.auto</p>
+<p>This boolean config option controls whether some commands run <b>git</b> <b>maintenance</b> <b>run</b> <b>--auto</b> after doing their normal work. Defaults to true.</p>
+<p>maintenance.autoDetach</p>
+<p>Many Git commands trigger automatic maintenance after they have written data into the repository. This boolean config option controls whether this automatic maintenance shall happen in the foreground or whether the maintenance process shall detach and continue to run in the background.</p><p>If unset, the value of <b>gc.autoDetach</b> is used as a fallback. Defaults to true if both are unset, meaning that the maintenance process will detach.</p> <p>maintenance.strategy</p>
+<p>This string config option provides a way to specify one of a few recommended strategies for repository maintenance. This affects which tasks are run during <b>git</b> <b>maintenance</b> <b>run</b>, provided no <b>--task=</b><i>&lt;task&gt;</i> arguments are provided. This setting impacts manual maintenance, auto-maintenance as well as scheduled maintenance. The tasks that run may be different depending on the maintenance type.</p><p>The maintenance strategy can be further tweaked by setting <b>maintenance.</b><i>&lt;task&gt;</i><b>.enabled</b> and <b>maintenance.</b><i>&lt;task&gt;</i><b>.schedule</b>. If set, these values are used instead of the defaults provided by <b>maintenance.strategy</b>.</p>
+<p>The possible strategies are:</p>
+
+<p>•<b>none</b>: This strategy implies no tasks are run at all. This is the default strategy for scheduled maintenance.</p>
+
+<p>•<b>gc</b>: This strategy runs the <b>gc</b> task.</p>
+
+<p>•<b>geometric</b>: This strategy performs geometric repacking of packfiles and keeps auxiliary data structures up-to-date. The strategy expires data in the reflog and removes worktrees that cannot be located anymore. When the geometric repacking strategy would decide to do an all-into-one repack, then the strategy generates a cruft pack for all unreachable objects. Objects that are already part of a cruft pack will be expired.</p><p>This repacking strategy is a full replacement for the <b>gc</b> strategy and is recommended for large repositories. This is the default strategy for manual maintenance. * <b>incremental</b>: This setting optimizes for performing small maintenance activities that do not delete any data. This does not schedule the <b>gc</b> task, but runs the <b>prefetch</b> and <b>commit-graph</b> tasks hourly, the <b>loose-objects</b> and <b>incremental-repack</b> tasks daily, and the <b>pack-refs</b> task weekly. Manual repository maintenance uses the <b>gc</b> task.</p> <p>maintenance.&lt;task&gt;.enabled</p>
+<p>This boolean config option controls whether the maintenance task with name <i>&lt;task&gt;</i> is run when no <b>--task</b> option is specified to <b>git</b> <b>maintenance</b> <b>run</b>. These config values are ignored if a <b>--task</b> option exists. By default, only <b>maintenance.gc.enabled</b> is true.</p>
+<p>maintenance.&lt;task&gt;.schedule</p>
+<p>This config option controls whether or not the given <i>&lt;task&gt;</i> runs during a <b>git</b> <b>maintenance</b> <b>run</b> <b>--schedule=</b><i>&lt;frequency&gt;</i> command. The value must be one of &quot;hourly&quot;, &quot;daily&quot;, or &quot;weekly&quot;.</p>
+<p>maintenance.commit-graph.auto</p>
+<p>This integer config option controls how often the <b>commit-graph</b> task should be run as part of <b>git</b> <b>maintenance</b> <b>run</b> <b>--auto</b>. If zero, then the <b>commit-graph</b> task will not run with the <b>--auto</b> option. A negative value will force the task to run every time. Otherwise, a positive value implies the command should run when the number of reachable commits that are not in the commit-graph file is at least the value of <b>maintenance.commit-graph.auto</b>. The default value is 100.</p>
+<p>maintenance.loose-objects.auto</p>
+<p>This integer config option controls how often the <b>loose-objects</b> task should be run as part of <b>git</b> <b>maintenance</b> <b>run</b> <b>--auto</b>. If zero, then the <b>loose-objects</b> task will not run with the <b>--auto</b> option. A negative value will force the task to run every time. Otherwise, a positive value implies the command should run when the number of loose objects is at least the value of <b>maintenance.loose-objects.auto</b>. The default value is 100.</p>
+<p>maintenance.loose-objects.batchSize</p>
+<p>This integer config option controls the maximum number of loose objects written into a packfile during the <b>loose-objects</b> task. The default is fifty thousand. Use value <b>0</b> to indicate no limit.</p>
+<p>maintenance.incremental-repack.auto</p>
+<p>This integer config option controls how often the <b>incremental-repack</b> task should be run as part of <b>git</b> <b>maintenance</b> <b>run</b> <b>--auto</b>. If zero, then the <b>incremental-repack</b> task will not run with the <b>--auto</b> option. A negative value will force the task to run every time. Otherwise, a positive value implies the command should run when the number of pack-files not in the multi-pack-index is at least the value of <b>maintenance.incremental-repack.auto</b>. The default value is 10.</p>
+<p>maintenance.geometric-repack.auto</p>
+<p>This integer config option controls how often the <b>geometric-repack</b> task should be run as part of <b>git</b> <b>maintenance</b> <b>run</b> <b>--auto</b>. If zero, then the <b>geometric-repack</b> task will not run with the <b>--auto</b> option. A negative value will force the task to run every time. Otherwise, a positive value implies the command should run either when there are packfiles that need to be merged together to retain the geometric progression, or when there are at least this many loose objects that would be written into a new packfile. The default value is 100.</p>
+<p>maintenance.geometric-repack.splitFactor</p>
+<p>This integer config option controls the factor used for the geometric sequence. See the <b>--geometric=</b> option in <b><a href="/docs/linux/man/1-git-repack/">git-repack</a></b>(1) for more details. Defaults to <b>2</b>.</p>
+<p>maintenance.reflog-expire.auto</p>
+<p>This integer config option controls how often the <b>reflog-expire</b> task should be run as part of <b>git</b> <b>maintenance</b> <b>run</b> <b>--auto</b>. If zero, then the <b>reflog-expire</b> task will not run with the <b>--auto</b> option. A negative value will force the task to run every time. Otherwise, a positive value implies the command should run when the number of expired reflog entries in the &quot;HEAD&quot; reflog is at least the value of <b>maintenance.loose-objects.auto</b>. The default value is 100.</p>
+<p>maintenance.rerere-gc.auto</p>
+<p>This integer config option controls how often the <b>rerere-gc</b> task should be run as part of <b>git</b> <b>maintenance</b> <b>run</b> <b>--auto</b>. If zero, then the <b>rerere-gc</b> task will not run with the <b>--auto</b> option. A negative value will force the task to run every time. Otherwise, any positive value implies the command will run when the &quot;rr-cache&quot; directory exists and has at least one entry, regardless of whether it is stale or not. This heuristic may be refined in the future. The default value is 1.</p>
+<p>maintenance.worktree-prune.auto</p>
+<p>This integer config option controls how often the <b>worktree-prune</b> task should be run as part of <b>git</b> <b>maintenance</b> <b>run</b> <b>--auto</b>. If zero, then the <b>worktree-prune</b> task will not run with the <b>--auto</b> option. A negative value will force the task to run every time. Otherwise, a positive value implies the command should run when the number of prunable worktrees exceeds the value. The default value is 1.</p> <h2>GIT</h2>
+<p>Part of the <b><a href="/docs/linux/man/1-git/">git</a></b>(1) suite</p>

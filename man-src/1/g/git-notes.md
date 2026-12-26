@@ -8,181 +8,130 @@ url: "/docs/linux/man/1-git-notes/"
 description: "git-notes – Add or inspect object notes"
 ---
 
-<p> git-notes &#8211; Add or inspect object notes </p>
-<h2>SYNOPSIS</h2>
-<pre><code>
-git notes[list[&lt;object&gt;]] git notes add[-f][--allow - empty][-F&lt;file&gt; | -m&lt;msg&gt; | (-c | -C) &lt; object &gt; ][&lt;object&gt;] git notes copy[-f](--stdin | &lt;from - object&gt;[&lt;to - object&gt;])
-        git notes append[--allow - empty][-F&lt;file&gt; | -m&lt;msg&gt; | (-c | -C) &lt; object &gt; ][&lt;object&gt;] git notes edit[--allow - empty][&lt;object&gt;] git notes show[&lt;object&gt;] git notes merge[-v | -q][-s&lt;strategy&gt;]&lt;notes - ref&gt; git notes merge-- commit[-v | -q] git notes merge-- abort[-v | -q] git notes remove[--ignore - missing][--stdin][&lt;object&gt;...] git notes prune[-n][-v] git notes get
-    - ref
-</code></pre>
-<h2>DESCRIPTION</h2>
-<p> Adds, removes, or reads notes attached to objects, without touching the objects themselves. </p>
-<p> By default, notes are saved to and read from <code>refs/notes/commits</code>, but this default can be overridden. See the OPTIONS, CONFIGURATION, and ENVIRONMENT sections below. If this ref does not exist, it will be quietly created when it is first needed to store a note. </p>
-<p> A typical use of notes is to supplement a commit message without changing the commit itself. Notes can be shown by <i>git log</i> along with the original commit message. To distinguish these notes from the message stored in the commit object, the notes are indented like the message, after an unindented line saying &quot;Notes (&lt;refname&gt;):&quot; (or &quot;Notes:&quot; for <code>refs/notes/commits</code>). </p>
-<p> Notes can also be added to patches prepared with <code>git format-patch</code> by using the <code>--notes</code> option. Such notes are added as a patch commentary after a three dash separator line. </p>
-<p> To change which notes are shown by <i>git log</i>, see the &quot;notes.displayRef&quot; configuration in <code><a href="/docs/linux/man/1-git-log/">git-log</a></code>(1). </p>
-<p> See the &quot;notes.rewrite.&lt;command&gt;&quot; configuration for a way to carry notes across commands that rewrite commits.</p>
-<h2>SUBCOMMANDS</h2>
-<p> list</p>
-<dl>
-<dd> List the notes object for a given object. If no object is given, show a list of all note objects and the objects they annotate (in the format &quot;&lt;note object&gt; &lt;annotated object&gt;&quot;). This is the default subcommand if no subcommand is given.</dd></dl>
-<p> add</p>
-<dl>
-<dd> Add notes for a given object (defaults to HEAD). Abort if the object already has notes (use <code>-f</code> to overwrite existing notes). However, if you&#8217;re using <code>add</code> interactively (using an editor to supply the notes contents), then &#8211; instead of aborting &#8211; the existing notes will be opened in the editor (like the <code>edit</code> subcommand).</dd></dl>
-<p> copy</p>
-<dl>
-<dd> Copy the notes for the first object onto the second object (defaults to HEAD). Abort if the second object already has notes, or if the first object has none (use -f to overwrite existing notes to the second object). This subcommand is equivalent to: <code>git notes add [-f] -C $(git notes list &lt;from-object&gt;) &lt;to-object&gt;</code> </dd>
-<p> In <code>--stdin</code> mode, take lines in the format </p>
-<dl>
-<dd>
-<pre>
-&lt;from-object&gt; SP &lt;to-object&gt; [ SP &lt;rest&gt; ] LF
-</pre>
-</dd></dl>
-<p> on standard input, and copy the notes from each &lt;from-object&gt; to its corresponding &lt;to-object&gt;. (The optional <code>&lt;rest&gt;</code> is ignored so that the command can read the input given to the <code>post-rewrite</code> hook.)</dl>
-<p> append</p>
-<dl>
-<dd> Append to the notes of an existing object (defaults to HEAD). Creates a new notes object if needed.</dd></dl>
-<p> edit</p>
-<dl>
-<dd> Edit the notes for a given object (defaults to HEAD).</dd></dl>
-<p> show</p>
-<dl>
-<dd> Show the notes for a given object (defaults to HEAD).</dd></dl>
-<p> merge</p>
-<dl>
-<dd> Merge the given notes ref into the current notes ref. This will try to merge the changes made by the given notes ref (called &quot;remote&quot;) since the merge-base (if any) into the current notes ref (called &quot;local&quot;). </dd>
-<p> If conflicts arise and a strategy for automatically resolving conflicting notes (see the &quot;NOTES MERGE STRATEGIES&quot; section) is not given, the &quot;manual&quot; resolver is used. This resolver checks out the conflicting notes in a special worktree (<code>.git/NOTES_MERGE_WORKTREE</code>), and instructs the user to manually resolve the conflicts there. When done, the user can either finalize the merge with <i>git notes merge --commit</i>, or abort the merge with <i>git notes merge --abort</i>.</dl>
-<p> remove</p>
-<dl>
-<dd> Remove the notes for given objects (defaults to HEAD). When giving zero or one object from the command line, this is equivalent to specifying an empty note message to the <code>edit</code> subcommand.</dd></dl>
-<p> prune</p>
-<dl>
-<dd> Remove all notes for non-existing/unreachable objects.</dd></dl>
-<p> get-ref</p>
-<dl>
-<dd> Print the current notes ref. This provides an easy way to retrieve the current notes ref (e.g. from scripts).</dd></dl>
-<h2>OPTIONS</h2>
-<p> -f, --force</p>
-<dl>
-<dd> When adding notes to an object that already has notes, overwrite the existing notes (instead of aborting).</dd></dl>
-<p> -m &lt;msg&gt;, --message=&lt;msg&gt;</p>
-<dl>
-<dd> Use the given note message (instead of prompting). If multiple <code>-m</code> options are given, their values are concatenated as separate paragraphs. Lines starting with <code>#</code> and empty lines other than a single line between paragraphs will be stripped out.</dd></dl>
-<p> -F &lt;file&gt;, --file=&lt;file&gt;</p>
-<dl>
-<dd> Take the note message from the given file. Use <i>&#8211;</i> to read the note message from the standard input. Lines starting with <code>#</code> and empty lines other than a single line between paragraphs will be stripped out.</dd></dl>
-<p> -C &lt;object&gt;, --reuse-message=&lt;object&gt;</p>
-<dl>
-<dd> Take the given blob object (for example, another note) as the note message. (Use <code>git notes copy &lt;object&gt;</code> instead to copy notes between objects.)</dd></dl>
-<p> -c &lt;object&gt;, --reedit-message=&lt;object&gt;</p>
-<dl>
-<dd> Like <i>-C</i>, but with <code>-c</code> the editor is invoked, so that the user can further edit the note message.</dd></dl>
-<p> --allow-empty</p>
-<dl>
-<dd> Allow an empty note object to be stored. The default behavior is to automatically remove empty notes.</dd></dl>
-<p> --ref &lt;ref&gt;</p>
-<dl>
-<dd> Manipulate the notes tree in &lt;ref&gt;. This overrides <code>GIT_NOTES_REF</code> and the &quot;core.notesRef&quot; configuration. The ref specifies the full refname when it begins with <code>refs/notes/</code>; when it begins with <code>notes/</code>, <code>refs/</code> and otherwise <code>refs/notes/</code> is prefixed to form a full name of the ref.</dd></dl>
-<p> --ignore-missing</p>
-<dl>
-<dd> Do not consider it an error to request removing notes from an object that does not have notes attached to it.</dd></dl>
-<p> --stdin</p>
-<dl>
-<dd> Also read the object names to remove notes from the standard input (there is no reason you cannot combine this with object names from the command line).</dd></dl>
-<p> -n, --dry-run</p>
-<dl>
-<dd> Do not remove anything; just report the object names whose notes would be removed.</dd></dl>
-<p> -s &lt;strategy&gt;, --strategy=&lt;strategy&gt;</p>
-<dl>
-<dd> When merging notes, resolve notes conflicts using the given strategy. The following strategies are recognized: &quot;manual&quot; (default), &quot;ours&quot;, &quot;theirs&quot;, &quot;union&quot; and &quot;cat_sort_uniq&quot;. This option overrides the &quot;notes.mergeStrategy&quot; configuration setting. See the &quot;NOTES MERGE STRATEGIES&quot; section below for more information on each notes merge strategy.</dd></dl>
-<p> --commit</p>
-<dl>
-<dd> Finalize an in-progress <i>git notes merge</i>. Use this option when you have resolved the conflicts that <i>git notes merge</i> stored in .git/NOTES_MERGE_WORKTREE. This amends the partial merge commit created by <i>git notes merge</i> (stored in .git/NOTES_MERGE_PARTIAL) by adding the notes in .git/NOTES_MERGE_WORKTREE. The notes ref stored in the .git/NOTES_MERGE_REF symref is updated to the resulting commit.</dd></dl>
-<p> --abort</p>
-<dl>
-<dd> Abort/reset an in-progress <i>git notes merge</i>, i.e. a notes merge with conflicts. This simply removes all files related to the notes merge.</dd></dl>
-<p> -q, --quiet</p>
-<dl>
-<dd> When merging notes, operate quietly.</dd></dl>
-<p> -v, --verbose</p>
-<dl>
-<dd> When merging notes, be more verbose. When pruning notes, report all object names whose notes are removed.</dd></dl>
-<h2>DISCUSSION</h2>
-<p> Commit notes are blobs containing extra information about an object (usually information to supplement a commit&#8217;s message). These blobs are taken from notes refs. A notes ref is usually a branch which contains &quot;files&quot; whose paths are the object names for the objects they describe, with some directory separators included for performance reasons [1]. </p>
-<p> Every notes change creates a new commit at the specified notes ref. You can therefore inspect the history of the notes by invoking, e.g., <code>git log -p notes/commits</code>. Currently the commit message only records which operation triggered the update, and the commit authorship is determined according to the usual rules (see <code><a href="/docs/linux/man/1-git-commit/">git-commit</a></code>(1)). These details may change in the future. </p>
-<p> It is also permitted for a notes ref to point directly to a tree object, in which case the history of the notes can be read with <code>git log -p -g &lt;refname&gt;</code>.</p>
-<h2>NOTES MERGE STRATEGIES</h2>
-<p> The default notes merge strategy is &quot;manual&quot;, which checks out conflicting notes in a special work tree for resolving notes conflicts (<code>.git/NOTES_MERGE_WORKTREE</code>), and instructs the user to resolve the conflicts in that work tree. When done, the user can either finalize the merge with <i>git notes merge --commit</i>, or abort the merge with <i>git notes merge --abort</i>. </p>
-<p> Users may select an automated merge strategy from among the following using either -s/&#8211;strategy option or configuring notes.mergeStrategy accordingly: </p>
-<p> &quot;ours&quot; automatically resolves conflicting notes in favor of the local version (i.e. the current notes ref). </p>
-<p> &quot;theirs&quot; automatically resolves notes conflicts in favor of the remote version (i.e. the given notes ref being merged into the current notes ref). </p>
-<p> &quot;union&quot; automatically resolves notes conflicts by concatenating the local and remote versions. </p>
-<p> &quot;cat_sort_uniq&quot; is similar to &quot;union&quot;, but in addition to concatenating the local and remote versions, this strategy also sorts the resulting lines, and removes duplicate lines from the result. This is equivalent to applying the &quot;cat | sort | uniq&quot; shell pipeline to the local and remote versions. This strategy is useful if the notes follow a line-based format where one wants to avoid duplicated lines in the merge result. Note that if either the local or remote version contain duplicate lines prior to the merge, these will also be removed by this notes merge strategy.</p>
-<h2>EXAMPLES</h2>
-<p> You can use notes to add annotations with information that was not available at the time a commit was written. </p>
-<dl>
-<dd>
-<pre><code>
-$ git notes add - m 'Tested-by: Johannes Sixt &lt;j6t [at] kdbg.org&gt;' 72a144e2 $ git show - s 72a144e [...] Signed - off - by : Junio C Hamano&lt;gitster[at] pobox.com&gt; Notes : Tested - by : Johannes Sixt&lt;j6t[at] kdbg.org&gt;
-</code></pre>
-</dd></dl>
-<p> In principle, a note is a regular Git blob, and any kind of (non-)format is accepted. You can binary-safely create notes from arbitrary files using <i>git hash-object</i>: </p>
-<dl>
-<dd>
-<pre>
-$ cc *.c
+<p>git-notes – Add or inspect object notes</p> <h2>SYNOPSIS</h2>
+<pre><code>git notes [list [&lt;object&gt;]]
+git notes add [-f] [--allow-empty] [--[no-]separator | --separator=&lt;paragraph-break&gt;] [--[no-]stripspace] [-F &lt;file&gt; | -m &lt;msg&gt; | (-c | -C) &lt;object&gt;] [-e] [&lt;object&gt;]
+git notes copy [-f] ( --stdin | &lt;from-object&gt; [&lt;to-object&gt;] )
+git notes append [--allow-empty] [--[no-]separator | --separator=&lt;paragraph-break&gt;] [--[no-]stripspace] [-F &lt;file&gt; | -m &lt;msg&gt; | (-c | -C) &lt;object&gt;] [-e] [&lt;object&gt;]
+git notes edit [--allow-empty] [&lt;object&gt;] [--[no-]stripspace]
+git notes show [&lt;object&gt;]
+git notes merge [-v | -q] [-s &lt;strategy&gt; ] &lt;notes-ref&gt;
+git notes merge --commit [-v | -q]
+git notes merge --abort [-v | -q]
+git notes remove [--ignore-missing] [--stdin] [&lt;object&gt;...]
+git notes prune [-n] [-v]
+git notes get-ref</code></pre><h2>DESCRIPTION</h2>
+<p>Adds, removes, or reads notes attached to objects, without touching the objects themselves.</p>
+<p>By default, notes are saved to and read from <b>refs/notes/commits</b>, but this default can be overridden. See the OPTIONS, CONFIGURATION, and ENVIRONMENT sections below. If this ref does not exist, it will be quietly created when it is first needed to store a note.</p>
+<p>A typical use of notes is to supplement a commit message without changing the commit itself. Notes can be shown by <b>git</b> <b>log</b> along with the original commit message. To distinguish these notes from the message stored in the commit object, the notes are indented like the message, after an unindented line saying &quot;Notes (<i>&lt;refname&gt;</i>):&quot; (or &quot;Notes:&quot; for <b>refs/notes/commits</b>).</p>
+<p>Notes can also be added to patches prepared with <b>git</b> <b>format-patch</b> by using the <b>--notes</b> option. Such notes are added as a patch commentary after a three dash separator line.</p>
+<p>To change which notes are shown by <b>git</b> <b>log</b>, see the <b>notes.displayRef</b> discussion in CONFIGURATION.</p>
+<p>See the <b>notes.rewrite.</b><i>&lt;command&gt;</i> configuration for a way to carry notes across commands that rewrite commits.</p> <h2>SUBCOMMANDS</h2>
+<p><b>list</b></p>
+<p>List the notes object for a given object. If no object is given, show a list of all note objects and the objects they annotate (in the format &quot;<i>&lt;note-object&gt;</i> <i>&lt;annotated-object&gt;</i>&quot;). This is the default subcommand if no subcommand is given.</p>
+<p><b>add</b></p>
+<p>Add notes for a given object (defaults to <b>HEAD</b>). Abort if the object already has notes (use <b>-f</b> to overwrite existing notes). However, if you’re using <b>add</b> interactively (using an editor to supply the notes contents), then - instead of aborting - the existing notes will be opened in the editor (like the <b>edit</b> subcommand). If you specify multiple <b>-m</b> and <b>-F</b>, a blank line will be inserted between the messages. Use the <b>--separator</b> option to insert other delimiters. You can use <b>-e</b> to edit and fine-tune the message(s) supplied from <b>-m</b> and <b>-F</b> options interactively (using an editor) before adding the note.</p>
+<p><b>copy</b></p>
+<p>Copy the notes for the first object onto the second object (defaults to <b>HEAD</b>). Abort if the second object already has notes, or if the first object has none (use <b>-f</b> to overwrite existing notes to the second object). This subcommand is equivalent to: <b>git</b> <b>notes</b> <b>add</b> [<b>-f</b>] <b>-C</b> <b>$</b>(<b>git</b> <b>notes</b> <b>list</b> <i>&lt;from-object&gt;</i>) <i>&lt;to-object&gt;</i></p><p>In <b>--stdin</b> mode, take lines in the format</p>
+ <pre>&lt;from-object&gt; SP &lt;to-object&gt; [ SP &lt;rest&gt; ] LF</pre> <p>on standard input, and copy the notes from each <i>&lt;from-object&gt;</i> to its corresponding <i>&lt;to-object&gt;</i>. (The optional <i>&lt;rest&gt;</i> is ignored so that the command can read the input given to the <b>post-rewrite</b> hook.)</p>
+<p><b>--stdin</b> cannot be combined with object names given on the command line.</p> <p><b>append</b></p>
+<p>Append new message(s) given by <b>-m</b> or <b>-F</b> options to an existing note, or add them as a new note if one does not exist, for the object (defaults to <b>HEAD</b>). When appending to an existing note, a blank line is added before each new message as an inter-paragraph separator. The separator can be customized with the <b>--separator</b> option. Edit the notes to be appended given by <b>-m</b> and <b>-F</b> options with <b>-e</b> interactively (using an editor) before appending the note.</p>
+<p><b>edit</b></p>
+<p>Edit the notes for a given object (defaults to <b>HEAD</b>).</p>
+<p><b>show</b></p>
+<p>Show the notes for a given object (defaults to <b>HEAD</b>).</p>
+<p><b>merge</b></p>
+<p>Merge the given notes ref into the current notes ref. This will try to merge the changes made by the given notes ref (called &quot;remote&quot;) since the merge-base (if any) into the current notes ref (called &quot;local&quot;).</p><p>If conflicts arise and a strategy for automatically resolving conflicting notes (see the &quot;NOTES MERGE STRATEGIES&quot; section) is not given, the <b>manual</b> resolver is used. This resolver checks out the conflicting notes in a special worktree (<b>.git/NOTES_MERGE_WORKTREE</b>), and instructs the user to manually resolve the conflicts there. When done, the user can either finalize the merge with <b>git</b> <b>notes</b> <b>merge</b> <b>--commit</b>, or abort the merge with <b>git</b> <b>notes</b> <b>merge</b> <b>--abort</b>.</p> <p><b>remove</b></p>
+<p>Remove the notes for given objects (defaults to <b>HEAD</b>). When giving zero or one object from the command line, this is equivalent to specifying an empty note message to the <b>edit</b> subcommand.</p><p>In <b>--stdin</b> mode, also remove the object names given on standard input. In other words, <b>--stdin</b> can be combined with object names from the command line.</p> <p><b>prune</b></p>
+<p>Remove all notes for non-existing/unreachable objects.</p>
+<p><b>get-ref</b></p>
+<p>Print the current notes ref. This provides an easy way to retrieve the current notes ref (e.g. from scripts).</p> <h2>OPTIONS</h2>
+<p><b>-f</b>, <b>--force</b></p>
+<p>When adding notes to an object that already has notes, overwrite the existing notes (instead of aborting).</p>
+<p><b>-m</b> <i>&lt;msg&gt;</i>, <b>--message=</b><i>&lt;msg&gt;</i></p>
+<p>Use the given note message (instead of prompting). If multiple <b>-m</b> options are given, their values are concatenated as separate paragraphs.</p>
+<p><b>-F</b> <i>&lt;file&gt;</i>, <b>--file=</b><i>&lt;file&gt;</i></p>
+<p>Take the note message from the given file. Use <b>-</b> to read the note message from the standard input.</p>
+<p><b>-C</b> <i>&lt;object&gt;</i>, <b>--reuse-message=</b><i>&lt;object&gt;</i></p>
+<p>Take the given blob object (for example, another note) as the note message. (Use <b>git</b> <b>notes</b> <b>copy</b> <i>&lt;object&gt;</i> instead to copy notes between objects.) Implies <b>--no-stripspace</b> since the default behavior is to copy the message verbatim.</p>
+<p><b>-c</b> <i>&lt;object&gt;</i>, <b>--reedit-message=</b><i>&lt;object&gt;</i></p>
+<p>Like <b>-C</b>, but with <b>-c</b> the editor is invoked, so that the user can further edit the note message.</p>
+<p><b>--allow-empty</b></p>
+<p>Allow an empty note object to be stored. The default behavior is to automatically remove empty notes.</p>
+<p><b>--separator=</b><i>&lt;paragraph-break&gt;</i>, <b>--separator</b>, <b>--no-separator</b></p>
+<p>Specify a string used as a custom inter-paragraph separator (a newline is added at the end as needed). If <b>--no-separator</b>, no separators will be added between paragraphs. Defaults to a blank line.</p>
+<p><b>--stripspace</b>, <b>--no-stripspace</b></p>
+<p>Clean up whitespace. Specifically (see <b><a href="/docs/linux/man/1-git-stripspace/">git-stripspace</a></b>(1)):</p>
+<p>•remove trailing whitespace from all lines</p>
+
+<p>•collapse multiple consecutive empty lines into one empty line</p>
+
+<p>•remove empty lines from the beginning and end of the input</p>
+
+<p>•add a missing <b>\n</b> to the last line if necessary.</p>
+<p><b>--stripspace</b> is the default except for <b>-C</b>/<b>--reuse-message</b>. However, keep in mind that this depends on the order of similar options. For example, for <b>-C</b> <i>&lt;object&gt;</i> <b>-m</b><i>&lt;message&gt;</i>, <b>--stripspace</b> will be used because the default for <b>-m</b> overrides the previous <b>-C</b>. This is a known limitation that may be fixed in the future.</p> <p><b>--ref=</b><i>&lt;ref&gt;</i></p>
+<p>Manipulate the notes tree in <i>&lt;ref&gt;</i>. This overrides <b>GIT_NOTES_REF</b> and the <b>core.notesRef</b> configuration. The ref specifies the full refname when it begins with <b>refs/notes/</b>; when it begins with <b>notes/</b>, <b>refs/</b> and otherwise <b>refs/notes/</b> is prefixed to form a full name of the ref.</p>
+<p><b>--ignore-missing</b></p>
+<p>Do not consider it an error to request removing notes from an object that does not have notes attached to it.</p>
+<p><b>--stdin</b></p>
+<p>Only valid for <b>remove</b> and <b>copy</b>. See the respective subcommands.</p>
+<p><b>-n</b>, <b>--dry-run</b></p>
+<p>Do not remove anything; just report the object names whose notes would be removed.</p>
+<p><b>-s</b> <i>&lt;strategy&gt;</i>, <b>--strategy=</b><i>&lt;strategy&gt;</i></p>
+<p>When merging notes, resolve notes conflicts using the given strategy. The following strategies are recognized: <b>manual</b> (default), <b>ours</b>, <b>theirs</b>, <b>union</b> and <b>cat_sort_uniq</b>. This option overrides the <b>notes.mergeStrategy</b> configuration setting. See the &quot;NOTES MERGE STRATEGIES&quot; section below for more information on each notes merge strategy.</p>
+<p><b>--commit</b></p>
+<p>Finalize an in-progress <b>git</b> <b>notes</b> <b>merge</b>. Use this option when you have resolved the conflicts that <b>git</b> <b>notes</b> <b>merge</b> stored in <b>.git/NOTES_MERGE_WORKTREE</b>. This amends the partial merge commit created by <b>git</b> <b>notes</b> <b>merge</b> (stored in <b>.git/NOTES_MERGE_PARTIAL</b>) by adding the notes in <b>.git/NOTES_MERGE_WORKTREE</b>. The notes ref stored in the <b>.git/NOTES_MERGE_REF</b> symref is updated to the resulting commit.</p>
+<p><b>--abort</b></p>
+<p>Abort/reset an in-progress <b>git</b> <b>notes</b> <b>merge</b>, i.e. a notes merge with conflicts. This simply removes all files related to the notes merge.</p>
+<p><b>-q</b>, <b>--quiet</b></p>
+<p>When merging notes, operate quietly.</p>
+<p><b>-v</b>, <b>--verbose</b></p>
+<p>When merging notes, be more verbose. When pruning notes, report all object names whose notes are removed.</p> <h2>DISCUSSION</h2>
+<p>Commit notes are blobs containing extra information about an object (usually information to supplement a commit’s message). These blobs are taken from notes refs. A notes ref is usually a branch which contains &quot;files&quot; whose paths are the object names for the objects they describe, with some directory separators included for performance reasons [1].</p>
+<p>Every notes change creates a new commit at the specified notes ref. You can therefore inspect the history of the notes by invoking, e.g., <b>git</b> <b>log</b> <b>-p</b> <b>notes/commits</b>. Currently the commit message only records which operation triggered the update, and the commit authorship is determined according to the usual rules (see <b><a href="/docs/linux/man/1-git-commit/">git-commit</a></b>(1)). These details may change in the future.</p>
+<p>It is also permitted for a notes ref to point directly to a tree object, in which case the history of the notes can be read with <b>git</b> <b>log</b> <b>-p</b> <b>-g</b> <i>&lt;refname&gt;</i>.</p> <h2>NOTES MERGE STRATEGIES</h2>
+<p>The default notes merge strategy is <b>manual</b>, which checks out conflicting notes in a special work tree for resolving notes conflicts (<b>.git/NOTES_MERGE_WORKTREE</b>), and instructs the user to resolve the conflicts in that work tree. When done, the user can either finalize the merge with <b>git</b> <b>notes</b> <b>merge</b> <b>--commit</b>, or abort the merge with <b>git</b> <b>notes</b> <b>merge</b> <b>--abort</b>.</p>
+<p>Users may select an automated merge strategy from among the following using either <b>-s</b>/<b>--strategy</b> option or configuring <b>notes.mergeStrategy</b> accordingly:</p>
+<p><b>ours</b> automatically resolves conflicting notes in favor of the local version (i.e. the current notes ref).</p>
+<p><b>theirs</b> automatically resolves notes conflicts in favor of the remote version (i.e. the given notes ref being merged into the current notes ref).</p>
+<p><b>union</b> automatically resolves notes conflicts by concatenating the local and remote versions.</p>
+<p><b>cat_sort_uniq</b> is similar to <b>union</b>, but in addition to concatenating the local and remote versions, this strategy also sorts the resulting lines, and removes duplicate lines from the result. This is equivalent to applying the &quot;cat | sort | uniq&quot; shell pipeline to the local and remote versions. This strategy is useful if the notes follow a line-based format where one wants to avoid duplicated lines in the merge result. Note that if either the local or remote version contain duplicate lines prior to the merge, these will also be removed by this notes merge strategy.</p> <h2>EXAMPLES</h2>
+<p>You can use notes to add annotations with information that was not available at the time a commit was written.</p>
+ <pre>$ git notes add -m 'Tested-by: Johannes Sixt &lt;j6t@kdbg.org&gt;' 72a144e2
+$ git show -s 72a144e
+[...]
+    Signed-off-by: Junio C Hamano &lt;gitster@pobox.com&gt;
+Notes:
+    Tested-by: Johannes Sixt &lt;j6t@kdbg.org&gt;</pre> 
+<p>In principle, a note is a regular Git blob, and any kind of (non-)format is accepted. You can binary-safely create notes from arbitrary files using <b>git</b> <b>hash-object</b>:</p>
+ <pre>$ cc *.c
 $ blob=$(git hash-object -w a.out)
-$ git notes --ref=built add --allow-empty -C &quot;$blob&quot; HEAD
-</pre>
-</dd></dl>
-<p> (You cannot simply use <code>git notes --ref=built add -F a.out HEAD</code> because that is not binary-safe.) Of course, it doesn&#8217;t make much sense to display non-text-format notes with <i>git log</i>, so if you use such notes, you&#8217;ll probably need to write some special-purpose tools to do something useful with them.</p>
-<h2>CONFIGURATION</h2>
-<p> core.notesRef</p>
-<dl>
-<dd> Notes ref to read and manipulate instead of <code>refs/notes/commits</code>. Must be an unabbreviated ref name. This setting can be overridden through the environment and command line.</dd></dl>
-<p> notes.mergeStrategy</p>
-<dl>
-<dd> Which merge strategy to choose by default when resolving notes conflicts. Must be one of <code>manual</code>, <code>ours</code>, <code>theirs</code>, <code>union</code>, or <code>cat_sort_uniq</code>. Defaults to <code>manual</code>. See &quot;NOTES MERGE STRATEGIES&quot; section above for more information on each strategy. </dd>
-<p> This setting can be overridden by passing the <code>--strategy</code> option.</dl>
-<p> notes.&lt;name&gt;.mergeStrategy</p>
-<dl>
-<dd> Which merge strategy to choose when doing a notes merge into refs/notes/&lt;name&gt;. This overrides the more general &quot;notes.mergeStrategy&quot;. See the &quot;NOTES MERGE STRATEGIES&quot; section above for more information on each available strategy.</dd></dl>
-<p> notes.displayRef</p>
-<dl>
-<dd> Which ref (or refs, if a glob or specified more than once), in addition to the default set by <code>core.notesRef</code> or <code>GIT_NOTES_REF</code>, to read notes from when showing commit messages with the <i>git log</i> family of commands. This setting can be overridden on the command line or by the <code>GIT_NOTES_DISPLAY_REF</code> environment variable. See <code><a href="/docs/linux/man/1-git-log/">git-log</a></code>(1).</dd></dl>
-<p> notes.rewrite.&lt;command&gt;</p>
-<dl>
-<dd> When rewriting commits with &lt;command&gt; (currently <code>amend</code> or <code>rebase</code>), if this variable is <code>false</code>, git will not copy notes from the original to the rewritten commit. Defaults to <code>true</code>. See also &quot;<code>notes.rewriteRef</code>&quot; below. </dd>
-<p> This setting can be overridden by the <code>GIT_NOTES_REWRITE_REF</code> environment variable.</dl>
-<p> notes.rewriteMode</p>
-<dl>
-<dd> When copying notes during a rewrite, what to do if the target commit already has a note. Must be one of <code>overwrite</code>, <code>concatenate</code>, <code>cat_sort_uniq</code>, or <code>ignore</code>. Defaults to <code>concatenate</code>. </dd>
-<p> This setting can be overridden with the <code>GIT_NOTES_REWRITE_MODE</code> environment variable.</dl>
-<p> notes.rewriteRef</p>
-<dl>
-<dd> When copying notes during a rewrite, specifies the (fully qualified) ref whose notes should be copied. May be a glob, in which case notes in all matching refs will be copied. You may also specify this configuration several times. </dd>
-<p> Does not have a default value; you must configure this variable to enable note rewriting. </p>
-<p> Can be overridden with the <code>GIT_NOTES_REWRITE_REF</code> environment variable.</dl>
-<h2>ENVIRONMENT</h2>
-<p> <code>GIT_NOTES_REF</code></p>
-<dl>
-<dd> Which ref to manipulate notes from, instead of <code>refs/notes/commits</code>. This overrides the <code>core.notesRef</code> setting.</dd></dl>
-<p> <code>GIT_NOTES_DISPLAY_REF</code></p>
-<dl>
-<dd> Colon-delimited list of refs or globs indicating which refs, in addition to the default from <code>core.notesRef</code> or <code>GIT_NOTES_REF</code>, to read notes from when showing commit messages. This overrides the <code>notes.displayRef</code> setting. </dd>
-<p> A warning will be issued for refs that do not exist, but a glob that does not match any refs is silently ignored.</dl>
-<p> <code>GIT_NOTES_REWRITE_MODE</code></p>
-<dl>
-<dd> When copying notes during a rewrite, what to do if the target commit already has a note. Must be one of <code>overwrite</code>, <code>concatenate</code>, <code>cat_sort_uniq</code>, or <code>ignore</code>. This overrides the <code>core.rewriteMode</code> setting.</dd></dl>
-<p> <code>GIT_NOTES_REWRITE_REF</code></p>
-<dl>
-<dd> When rewriting commits, which notes to copy from the original to the rewritten commit. Must be a colon-delimited list of refs or globs. </dd>
-<p> If not set in the environment, the list of notes to copy depends on the <code>notes.rewrite.&lt;command&gt;</code> and <code>notes.rewriteRef</code> settings.</dl>
-<h2>GIT</h2>
-<p> Part of the <code><a href="/docs/linux/man/1-git/">git</a></code>(1) suite</p>
-<h2>NOTES</h2>
-<dl>
-<dt> 1.</dt>
-<dd> Permitted pathnames have the form <i>bf</i><code>/</code><i>fe</i><code>/</code><i>30</i><code>/</code><i>&#8230;</i><code>/</code><i>680d5a&#8230;</i>: a sequence of directory names of two hexadecimal digits each followed by a filename with the rest of the object ID. </dd>
+$ git notes --ref=built add --allow-empty -C &quot;$blob&quot; HEAD</pre> 
+<p>(You cannot simply use <b>git</b> <b>notes</b> <b>--ref=built</b> <b>add</b> <b>-F</b> <b>a.out</b> <b>HEAD</b> because that is not binary-safe.) Of course, it doesn’t make much sense to display non-text-format notes with <b>git</b> <b>log</b>, so if you use such notes, you’ll probably need to write some special-purpose tools to do something useful with them.</p> <h2>CONFIGURATION</h2>
+<p><b>core.notesRef</b></p>
+<p>Notes ref to read and manipulate instead of <b>refs/notes/commits</b>. Must be an unabbreviated ref name. This setting can be overridden through the environment and command line.</p>
+<p>Everything above this line in this section isn’t included from the <b><a href="/docs/linux/man/1-git-config/">git-config</a></b>(1) documentation. The content that follows is the same as what’s found there:</p>
+<p><b>notes.mergeStrategy</b></p>
+<p>Which merge strategy to choose by default when resolving notes conflicts. Must be one of <b>manual</b>, <b>ours</b>, <b>theirs</b>, <b>union</b>, or <b>cat_sort_uniq</b>. Defaults to <b>manual</b>. See the &quot;NOTES MERGE STRATEGIES&quot; section of <b><a href="/docs/linux/man/1-git-notes/">git-notes</a></b>(1) for more information on each strategy.</p><p>This setting can be overridden by passing the <b>--strategy</b> option to <b><a href="/docs/linux/man/1-git-notes/">git-notes</a></b>(1).</p> <p><b>notes.</b><i>&lt;name&gt;</i><b>.mergeStrategy</b></p>
+<p>Which merge strategy to choose when doing a notes merge into <b>refs/notes/</b><i>&lt;name&gt;</i>. This overrides the more general <b>notes.mergeStrategy</b>. See the &quot;NOTES MERGE STRATEGIES&quot; section in <b><a href="/docs/linux/man/1-git-notes/">git-notes</a></b>(1) for more information on the available strategies.</p>
+<p><b>notes.displayRef</b></p>
+<p>Which ref (or refs, if a glob or specified more than once), in addition to the default set by <b>core.notesRef</b> or <b>GIT_NOTES_REF</b>, to read notes from when showing commit messages with the <b>git</b> <b>log</b> family of commands.</p><p>This setting can be overridden with the <b>GIT_NOTES_DISPLAY_REF</b> environment variable, which must be a colon separated list of refs or globs.</p>
+<p>A warning will be issued for refs that do not exist, but a glob that does not match any refs is silently ignored.</p>
+<p>This setting can be disabled by the <b>--no-notes</b> option to the <b><a href="/docs/linux/man/1-git-log/">git-log</a></b>(1) family of commands, or by the <b>--notes=</b><i>&lt;ref&gt;</i> option accepted by those commands.</p>
+<p>The effective value of <b>core.notesRef</b> (possibly overridden by <b>GIT_NOTES_REF</b>) is also implicitly added to the list of refs to be displayed.</p> <p><b>notes.rewrite.</b><i>&lt;command&gt;</i></p>
+<p>When rewriting commits with <i>&lt;command&gt;</i> (currently <b>amend</b> or <b>rebase</b>), if this variable is <b>false</b>, git will not copy notes from the original to the rewritten commit. Defaults to <b>true</b>. See also <b>notes.rewriteRef</b> below.</p><p>This setting can be overridden with the <b>GIT_NOTES_REWRITE_REF</b> environment variable, which must be a colon separated list of refs or globs.</p> <p><b>notes.rewriteMode</b></p>
+<p>When copying notes during a rewrite (see the <b>notes.rewrite.</b><i>&lt;command&gt;</i> option), determines what to do if the target commit already has a note. Must be one of <b>overwrite</b>, <b>concatenate</b>, <b>cat_sort_uniq</b>, or <b>ignore</b>. Defaults to <b>concatenate</b>.</p><p>This setting can be overridden with the <b>GIT_NOTES_REWRITE_MODE</b> environment variable.</p> <p><b>notes.rewriteRef</b></p>
+<p>When copying notes during a rewrite, specifies the (fully qualified) ref whose notes should be copied. May be a glob, in which case notes in all matching refs will be copied. You may also specify this configuration several times.</p><p>Does not have a default value; you must configure this variable to enable note rewriting. Set it to <b>refs/notes/commits</b> to enable rewriting for the default commit notes.</p>
+<p>Can be overridden with the <b>GIT_NOTES_REWRITE_REF</b> environment variable. See <b>notes.rewrite.</b><i>&lt;command&gt;</i> above for a further description of its format.</p> <h2>ENVIRONMENT</h2>
+<p><b>GIT_NOTES_REF</b></p>
+<p>Which ref to manipulate notes from, instead of <b>refs/notes/commits</b>. This overrides the <b>core.notesRef</b> setting.</p>
+<p><b>GIT_NOTES_DISPLAY_REF</b></p>
+<p>Colon-delimited list of refs or globs indicating which refs, in addition to the default from <b>core.notesRef</b> or <b>GIT_NOTES_REF</b>, to read notes from when showing commit messages. This overrides the <b>notes.displayRef</b> setting.</p><p>A warning will be issued for refs that do not exist, but a glob that does not match any refs is silently ignored.</p> <p><b>GIT_NOTES_REWRITE_MODE</b></p>
+<p>When copying notes during a rewrite, what to do if the target commit already has a note. Must be one of <b>overwrite</b>, <b>concatenate</b>, <b>cat_sort_uniq</b>, or <b>ignore</b>. This overrides the <b>core.rewriteMode</b> setting.</p>
+<p><b>GIT_NOTES_REWRITE_REF</b></p>
+<p>When rewriting commits, which notes to copy from the original to the rewritten commit. Must be a colon-delimited list of refs or globs.</p><p>If not set in the environment, the list of notes to copy depends on the <b>notes.rewrite.</b><i>&lt;command&gt;</i> and <b>notes.rewriteRef</b> settings.</p> <h2>GIT</h2>
+<p>Part of the <b><a href="/docs/linux/man/1-git/">git</a></b>(1) suite</p> <h2>NOTES</h2>
+<dl> 
+<dt> 1.</dt> 
+<dd>Permitted pathnames have the form <i>bf</i><b>/</b><i>fe</i><b>/</b><i>30</i><b>/</b><i>...</i><b>/</b><i>680d5a...</i>: a sequence of directory names of two hexadecimal digits each followed by a filename with the rest of the object ID.  </dd>
 </dl>
