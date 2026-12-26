@@ -4,7 +4,7 @@ name: "mongoc_write_concern_new"
 section: "3"
 letter: "m"
 url: "/docs/linux/man/3-mongoc_write_concern_new/"
-description: "mongoc_write_concern_new"
+description: "mongoc_write_concern_new – Creates a newly allocated write concern that can be configured based on user preference."
 ---
 
 <pre><code>mongoc_write_concern_t *

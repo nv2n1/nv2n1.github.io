@@ -4,7 +4,7 @@ name: "mongoc_stream_write"
 section: "3"
 letter: "m"
 url: "/docs/linux/man/3-mongoc_stream_write/"
-description: "mongoc_stream_write"
+description: "mongoc_stream_write – The mongoc_stream_write() function returns the number of bytes written on success."
 ---
 
 <pre><code>ssize_t

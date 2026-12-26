@@ -4,7 +4,7 @@ name: "mongoc_stream_uncork"
 section: "3"
 letter: "m"
 url: "/docs/linux/man/3-mongoc_stream_uncork/"
-description: "mongoc_stream_uncork"
+description: "mongoc_stream_uncork – 0 on success, -1 on failure and errno is set."
 ---
 
 <pre><code>int

@@ -4,7 +4,7 @@ name: "mongoc_stream_writev"
 section: "3"
 letter: "m"
 url: "/docs/linux/man/3-mongoc_stream_writev/"
-description: "mongoc_stream_writev"
+description: "mongoc_stream_writev – The number of bytes written on success, or -1 upon failure and errno is set."
 ---
 
 <pre><code>ssize_t
