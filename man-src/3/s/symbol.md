@@ -4,72 +4,36 @@ name: "symbol"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-symbol/"
-description: "QuantLib::Currency – Currency specification"
+description: "Symbol – manipulate Perl symbols and their names"
 ---
 
-<p>QuantLib::Currency &#8211; Currency specification </p>
-<h2>Synopsis</h2>
-<pre><code>const std::string &amp; name () const
-currency name, e.g, 'U.S. Dollar'
-const std::string &amp; code () const
-ISO 4217 three-letter code, e.g, 'USD'.
-Integer numericCode () const
-ISO 4217 numeric code, e.g, '840'.
-const std::string &amp; symbol () const
-symbol, e.g, '$'
-const std::string &amp; fractionSymbol () const
-fraction symbol, e.g, '¢'
-Integer fractionsPerUnit () const
-number of fractionary parts in a unit, e.g, 100
-const Rounding &amp; rounding () const
-rounding convention
-std::string format () const
-output format</code></pre>
-<p> Inherited by <code>ARSCurrency</code>, <code>ATSCurrency</code>, <code>AUDCurrency</code>, <code>BDTCurrency</code>, <code>BEFCurrency</code>, <code>BGLCurrency</code>, <code>BRLCurrency</code>, <code>BYRCurrency</code>, <code>CADCurrency</code>, <code>CHFCurrency</code>, <code>CLPCurrency</code>, <code>CNYCurrency</code>, <code>COPCurrency</code>, <code>CYPCurrency</code>, <code>CZKCurrency</code>, <code>DEMCurrency</code>, <code>DKKCurrency</code>, <code>EEKCurrency</code>, <code>ESPCurrency</code>, <code>EURCurrency</code>, <code>FIMCurrency</code>, <code>FRFCurrency</code>, <code>GBPCurrency</code>, <code>GRDCurrency</code>, <code>HKDCurrency</code>, <code>HUFCurrency</code>, <code>IEPCurrency</code>, <code>ILSCurrency</code>, <code>INRCurrency</code>, <code>IQDCurrency</code>, <code>IRRCurrency</code>, <code>ISKCurrency</code>, <code>ITLCurrency</code>, <code>JPYCurrency</code>, <code>KRWCurrency</code>, <code>KWDCurrency</code>, <code>LTLCurrency</code>, <code>LUFCurrency</code>, <code>LVLCurrency</code>, <code>MTLCurrency</code>, <code>MXNCurrency</code>, <code>NLGCurrency</code>, <code>NOKCurrency</code>, <code>NPRCurrency</code>, <code>NZDCurrency</code>, <code>PEHCurrency</code>, <code>PEICurrency</code>, <code>PENCurrency</code>, <code>PKRCurrency</code>, <code>PLNCurrency</code>, <code>PTECurrency</code>, <code>ROLCurrency</code>, <code>RONCurrency</code>, <code>SARCurrency</code>, <code>SEKCurrency</code>, <code>SGDCurrency</code>, <code>SITCurrency</code>, <code>SKKCurrency</code>, <code>THBCurrency</code>, <code>TRLCurrency</code>, <code>TRYCurrency</code>, <code>TTDCurrency</code>, <code>TWDCurrency</code>, <code>USDCurrency</code>, <code>VEBCurrency</code>, and <code>ZARCurrency</code>.</p>
-<h3>Public Member Functions</h3>
-<p><code>Currency</code> ()<br/>
- <i>default constructor </i> <code>Inspectors</code> </p>
-<pre><code>const std::string &amp; name () const
-currency name, e.g, 'U.S. Dollar'
-const std::string &amp; code () const
-ISO 4217 three-letter code, e.g, 'USD'.
-Integer numericCode () const
-ISO 4217 numeric code, e.g, '840'.
-const std::string &amp; symbol () const
-symbol, e.g, '$'
-const std::string &amp; fractionSymbol () const
-fraction symbol, e.g, '¢'
-Integer fractionsPerUnit () const
-number of fractionary parts in a unit, e.g, 100
-const Rounding &amp; rounding () const
-rounding convention
-std::string format () const
-output format</code></pre>
-<p> <code>Other information</code> </p>
-<p> bool <code>empty</code> () const<br/>
- <i>is this a usable instance? </i><br/>
- const <code>Currency</code> &amp; <code>triangulationCurrency</code> () const<br/>
- <i>currency used for triangulated exchange when required </i></p>
-<h3>Protected Attributes</h3>
-<p>boost::shared_ptr&lt; Data &gt; <code>data_</code></p>
-<h3>Related Functions</h3>
-<p>(Note that these are not member functions.)<br/>
- bool <code>operator==</code> (const <code>Currency</code> &amp;, const <code>Currency</code> &amp;) </p>
-<p> bool <code>operator!=</code> (const <code>Currency</code> &amp;, const <code>Currency</code> &amp;) </p>
-<p> std::ostream &amp; <code>operator&lt;&lt;</code> (std::ostream &amp;, const <code>Currency</code> &amp;)</p>
-<h2>Detailed Description</h2>
-<p>Currency specification</p>
-<h2>Constructor &amp; Destructor Documentation</h2>
-<h3><code>Currency</code> ()</h3>
-<p>default constructor </p>
-<p> Instances built via this constructor have undefined behavior. Such instances can only act as placeholders and must be reassigned to a valid currency before being used.</p>
-<h2>Member Function Documentation</h2>
-<h3>std::string format () const</h3>
-<p>output format </p>
-<p> The format will be fed three positional parameters, namely, value, code, and symbol, in this order.</p>
-<h2>Friends And Related Function Documentation</h2>
-<h3>bool operator== (const <code>Currency</code> &amp;, const <code>Currency</code> &amp;) [related]</h3>
-<h3>bool operator!= (const <code>Currency</code> &amp;, const <code>Currency</code> &amp;) [related]</h3>
-<h3>std::ostream &amp; operator&lt;&lt; (std::ostream &amp;, const <code>Currency</code> &amp;) [related]</h3>
-<h2>Author</h2>
-<p>Generated automatically by Doxygen for QuantLib from the source code.</p>
+<p>Symbol – manipulate Perl symbols and their names</p> <h2>SYNOPSIS</h2>
+<pre><code>    use Symbol;
+    $sym = gensym;
+    open($sym, '&lt;', "filename");
+    $_ = &lt;$sym&gt;;
+    # etc.
+    ungensym $sym;      # no effect
+    # replace *FOO{IO} handle but not $FOO, %FOO, etc.
+    *FOO = geniosym;
+    print qualify("x"), "\n";              # "main::x"
+    print qualify("x", "FOO"), "\n";       # "FOO::x"
+    print qualify("BAR::x"), "\n";         # "BAR::x"
+    print qualify("BAR::x", "FOO"), "\n";  # "BAR::x"
+    print qualify("STDOUT", "FOO"), "\n";  # "main::STDOUT" (global)
+    print qualify(\*x), "\n";              # returns \*x
+    print qualify(\*x, "FOO"), "\n";       # returns \*x
+    use strict refs;
+    print { qualify_to_ref $fh } "foo!\n";
+    $ref = qualify_to_ref $name, $pkg;
+    use Symbol qw(delete_package);
+    delete_package('Foo::Bar');
+    print "deleted\n" unless exists $Foo::{'Bar::'};</code></pre><h2>DESCRIPTION</h2>
+<p>&quot;Symbol::gensym&quot; creates an anonymous glob and returns a reference to it. Such a glob reference can be used as a file or directory handle.</p>
+<p>For backward compatibility with older implementations that didn't support anonymous globs, &quot;Symbol::ungensym&quot; is also provided. But it doesn't do anything.</p>
+<p>&quot;Symbol::geniosym&quot; creates an anonymous IO handle. This can be assigned into an existing glob without affecting the non-IO portions of the glob.</p>
+<p>&quot;Symbol::qualify&quot; turns unqualified symbol names into qualified variable names (e.g. &quot;myvar&quot; -&gt; &quot;MyPackage::myvar&quot;). If it is given a second parameter, &quot;qualify&quot; uses it as the default package; otherwise, it uses the package of its caller. Regardless, global variable names (e.g. &quot;STDOUT&quot;, &quot;ENV&quot;, &quot;SIG&quot;) are always qualified with &quot;main::&quot;.</p>
+<p>Qualification applies only to symbol names (strings). References are left unchanged under the assumption that they are glob references, which are qualified by their nature.</p>
+<p>&quot;Symbol::qualify_to_ref&quot; is just like &quot;Symbol::qualify&quot; except that it returns a glob ref rather than a symbol name, so you can use the result even if &quot;use strict 'refs'&quot; is in effect.</p>
+<p>&quot;Symbol::delete_package&quot; wipes out a whole package namespace. Note this routine is not exported by default--you may want to import it explicitly.</p> <h2>BUGS</h2>
+<p>&quot;Symbol::delete_package&quot; is a bit too powerful. It undefines every symbol that lives in the specified package. Since perl, for performance reasons, does not perform a symbol table lookup each time a function is called or a global variable is accessed, some code that has already been loaded and that makes use of symbols in package &quot;Foo&quot; may stop working after you delete &quot;Foo&quot;, even if you reload the &quot;Foo&quot; module afterwards.</p>

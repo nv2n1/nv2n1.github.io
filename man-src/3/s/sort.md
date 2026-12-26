@@ -4,95 +4,24 @@ name: "sort"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-sort/"
-description: "QuantLib::GeneralStatistics – Statistics tool."
+description: "sort – perl pragma to control sort() behaviour"
 ---
 
-<p>QuantLib::GeneralStatistics &#8211; Statistics tool. </p>
-<h2>Synopsis</h2>
-<pre><code>void add (Real value, Real weight=1.0)
-adds a datum to the set, possibly with a weight
-template&lt;class DataIterator &gt; void addSequence (DataIterator begin, DataIterator end)
-adds a sequence of data to the set, with default weight
-template&lt;class DataIterator , class WeightIterator &gt; void addSequence (DataIterator begin, DataIterator end, WeightIterator wbegin)
-adds a sequence of data to the set, each with its weight
-void reset ()
-resets the data to a null set
-void sort () const
-sort the data set in increasing order</code></pre>
-<h3>Public Types</h3>
-<p>typedef Real <code>value_type</code></p>
-<h3>Public Member Functions</h3>
-<p><code>Inspectors</code> </p>
-<p> Size <code>samples</code> () const<br/>
- <i>number of samples collected </i><br/>
- const std::vector&lt; std::pair&lt; Real, Real &gt; &gt; &amp; <code>data</code> () const<br/>
- <i>collected data </i><br/>
- Real <code>weightSum</code> () const<br/>
- <i>sum of data weights </i><br/>
- Real <code>mean</code> () const </p>
-<p> Real <code>variance</code> () const </p>
-<p> Real <code>standardDeviation</code> () const </p>
-<p> Real <code>errorEstimate</code> () const </p>
-<p> Real <code>skewness</code> () const </p>
-<p> Real <code>kurtosis</code> () const </p>
-<p> Real <code>min</code> () const </p>
-<p> Real <code>max</code> () const </p>
-<p> template&lt;class Func , class Predicate &gt; std::pair&lt; Real, Size &gt; <code>expectationValue</code> (const Func &amp;f, const Predicate &amp;inRange) const </p>
-<p> Real <code>percentile</code> (Real y) const </p>
-<p> Real <code>topPercentile</code> (Real y) const<br/>
- <code>Modifiers</code> </p>
-<pre><code>void add (Real value, Real weight=1.0)
-adds a datum to the set, possibly with a weight
-template&lt;class DataIterator &gt; void addSequence (DataIterator begin, DataIterator end)
-adds a sequence of data to the set, with default weight
-template&lt;class DataIterator , class WeightIterator &gt; void addSequence (DataIterator begin, DataIterator end, WeightIterator wbegin)
-adds a sequence of data to the set, each with its weight
-void reset ()
-resets the data to a null set
-void sort () const
-sort the data set in increasing order</code></pre>
-<h2>Detailed Description</h2>
-<p>Statistics tool. </p>
-<p> This class accumulates a set of data and returns their statistics (e.g: mean, variance, skewness, kurtosis, error estimation, percentile, etc.) based on the empirical distribution (no gaussian assumption) </p>
-<p> It doesn&#8217;t suffer the numerical instability problem of <code>IncrementalStatistics</code>. The downside is that it stores all samples, thus increasing the memory requirements.</p>
-<h2>Member Function Documentation</h2>
-<h3>Real mean () const</h3>
-<p>returns the mean, defined as [ </p>
-<hr>
-<p>ngle = ac{um w_i x_i}{um w_i}. ]</p>
-<h3>Real variance () const</h3>
-<p>returns the variance, defined as [ igma^2 = ac{N}{N-1} </p>
-<hr>
-<p>. ]</p>
-<h3>Real standardDeviation () const</h3>
-<p>returns the standard deviation $ igma $, defined as the square root of the variance.</p>
-<h3>Real errorEstimate () const</h3>
-<p>returns the error estimate on the mean value, defined as $ \psilon = igma/qrt{N}. $</p>
-<h3>Real skewness () const</h3>
-<p>returns the skewness, defined as [ ac{N^2}{(N-1)(N-2)} ac{</p>
-<hr>
-<p>}{igma^3}. ] The above evaluates to 0 for a Gaussian distribution.</p>
-<h3>Real kurtosis () const</h3>
-<p>returns the excess kurtosis, defined as [ ac{N^2(N+1)}{(N-1)(N-2)(N-3)} ac{</p>
-<hr>
-<p>}{igma^4} &#8211; ac{3(N-1)^2}{(N-2)(N-3)}. ] The above evaluates to 0 for a Gaussian distribution.</p>
-<h3>Real min () const</h3>
-<p>returns the minimum sample value</p>
-<h3>Real max () const</h3>
-<p>returns the maximum sample value</p>
-<h3>std::pair&lt;Real,Size&gt; expectationValue (const Func &amp; f, const Predicate &amp; inRange) const</h3>
-<p>Expectation value of a function $ f $ on a given range $ mathcal{R} $, i.e., [ mathrm{E}</p>
-<hr>
-<p> range is passed as a boolean function returning true if the argument belongs to the range or false otherwise. </p>
-<p> The function returns a pair made of the result and the number of observations in the given range.</p>
-<h3>Real percentile (Real y) const</h3>
-<p>$ y $-th percentile, defined as the value $ t [ y = ac{um_{x_i &lt; nge $ (0-1]. $</p>
-<h3>Real topPercentile (Real y) const</h3>
-<p>$ y $-th top percentile, defined as the value $ t [ y = ac{um_{x_i &gt; nge $ (0-1]. $</p>
-<h3>void add (Real value, Real weight = 1.0)</h3>
-<p>adds a datum to the set, possibly with a weight </p>
-<p> <code>Precondition:</code></p>
-<dl>
-<dd>weights must be positive or null</dd></dl>
-<h2>Author</h2>
-<p>Generated automatically by Doxygen for QuantLib from the source code.</p>
+<p>sort – perl pragma to control sort() behaviour</p> <h2>SYNOPSIS</h2>
+<p>The sort pragma is now a no-op, and its use is discouraged. These three operations are valid, but have no effect:</p><pre><code>    use sort 'stable';          # guarantee stability
+    use sort 'defaults';        # revert to default behavior
+    no  sort 'stable';          # stability not important</code></pre><h2>DESCRIPTION</h2>
+<p>Historically the &quot;sort&quot; pragma you can control the behaviour of the builtin sort() function.</p>
+<p>Prior to v5.28.0 there were two other options:</p>
+
+<pre>    use sort '_mergesort';
+    use sort '_qsort';          # or '_quicksort'
+</pre>
+<p>If you try and specify either of these in v5.28+ it will croak.</p>
+<p>The default sort has been stable since v5.8.0, and given this consistent behaviour for almost two decades, everyone has come to assume stability.</p>
+<p>Stability will remain the default - hence there is no need for a pragma for code to opt into stability &quot;just in case&quot; this changes - it won't.</p>
+<p>We do not foresee going back to offering multiple implementations of general purpose sorting - hence there is no future need to offer a pragma to choose between them.</p>
+<p>If you know that you care that much about performance of your sorting, and that for your use case and your data, it was worth investigating alternatives, possible to identify an alternative from our default that was better, and the cost of switching was worth it, then you know more than we do. Likely whatever choices we can give are not as good as implementing your own. (For example, a Radix sort can be faster than O(n log n), but can't be used for all keys and has larger overheads.)</p>
+<p>We are not averse to <b>changing</b> the sort algorithm, but we don't see the benefit in offering the choice of two general purpose implementations.</p> <h2>CAVEATS</h2>
+<p>The function sort::current() was provided to report the current state of the sort pragmata. This function was not exported, and there is no code to call it on CPAN. It is now deprecated, and will warn by default.</p>
+<p>As we no longer store any sort &quot;state&quot;, it can no longer return the correct value, so it will always return the string &quot;stable&quot;, as this is consistent with what we actually have implemented.</p>

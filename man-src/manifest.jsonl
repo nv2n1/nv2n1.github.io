@@ -18894,15 +18894,15 @@
 {"id": 310032, "section": "3", "name": "sdl_settimer", "url": "/docs/linux/man/3-sdl_settimer/", "title": "sdl_settimer(3)", "description": "SDL_SetTimer – Set a callback to run after the specified number of milliseconds has elapsed."}
 {"id": 310033, "section": "3", "name": "sdl_setvideomode", "url": "/docs/linux/man/3-sdl_setvideomode/", "title": "sdl_setvideomode(3)", "description": "SDL_SetVideoMode – Set up a video mode with the specified width, height and bits-per-pixel."}
 {"id": 310034, "section": "3", "name": "sdl_showcursor", "url": "/docs/linux/man/3-sdl_showcursor/", "title": "sdl_showcursor(3)", "description": "SDL_ShowCursor – Show the cursor."}
-{"id": 310035, "section": "3", "name": "sdl_surface", "url": "/docs/linux/man/3-sdl_surface/", "title": "sdl_surface(3)", "description": "SDL_Surface – Graphical Surface Structure"}
+{"id": 310035, "section": "3", "name": "sdl_surface", "url": "/docs/linux/man/3-sdl_surface/", "title": "sdl_surface(3)", "description": "SDL_Surface – A collection of pixels used in software blitting."}
 {"id": 310036, "section": "3", "name": "sdl_syswmevent", "url": "/docs/linux/man/3-sdl_syswmevent/", "title": "sdl_syswmevent(3)", "description": "SDL_SysWMEvent – Platform-dependent window manager event."}
-{"id": 310037, "section": "3", "name": "sdl_threadid", "url": "/docs/linux/man/3-sdl_threadid/", "title": "sdl_threadid(3)", "description": "SDL_ThreadID – Get the 32-bit thread identifier for the current thread."}
+{"id": 310037, "section": "3", "name": "sdl_threadid", "url": "/docs/linux/man/3-sdl_threadid/", "title": "sdl_threadid(3)", "description": "SDL_ThreadID – A unique numeric ID that identifies a thread."}
 {"id": 310038, "section": "3", "name": "sdl_unlockaudio", "url": "/docs/linux/man/3-sdl_unlockaudio/", "title": "sdl_unlockaudio(3)", "description": "SDL_UnlockAudio – Unlock the callback function"}
-{"id": 310039, "section": "3", "name": "sdl_unlocksurface", "url": "/docs/linux/man/3-sdl_unlocksurface/", "title": "sdl_unlocksurface(3)", "description": "SDL_UnlockSurface – Unlocks a previously locked surface."}
+{"id": 310039, "section": "3", "name": "sdl_unlocksurface", "url": "/docs/linux/man/3-sdl_unlocksurface/", "title": "sdl_unlocksurface(3)", "description": "SDL_UnlockSurface – Release a surface after directly accessing the pixels."}
 {"id": 310040, "section": "3", "name": "sdl_unlockyuvoverlay", "url": "/docs/linux/man/3-sdl_unlockyuvoverlay/", "title": "sdl_unlockyuvoverlay(3)", "description": "SDL_UnlockYUVOverlay – Unlock an overlay"}
 {"id": 310041, "section": "3", "name": "sdl_updaterect", "url": "/docs/linux/man/3-sdl_updaterect/", "title": "sdl_updaterect(3)", "description": "SDL_UpdateRect – Makes sure the given area is updated on the given screen."}
 {"id": 310042, "section": "3", "name": "sdl_updaterects", "url": "/docs/linux/man/3-sdl_updaterects/", "title": "sdl_updaterects(3)", "description": "SDL_UpdateRects – Makes sure the given list of rectangles is updated on the given screen."}
-{"id": 310043, "section": "3", "name": "sdl_userevent", "url": "/docs/linux/man/3-sdl_userevent/", "title": "sdl_userevent(3)", "description": "SDL_UserEvent – A user-defined event type"}
+{"id": 310043, "section": "3", "name": "sdl_userevent", "url": "/docs/linux/man/3-sdl_userevent/", "title": "sdl_userevent(3)", "description": "SDL_UserEvent – A user-defined event type (event.user.*)"}
 {"id": 310044, "section": "3", "name": "sdl_videodrivername", "url": "/docs/linux/man/3-sdl_videodrivername/", "title": "sdl_videodrivername(3)", "description": "SDL_VideoDriverName – Obtain the name of the video driver"}
 {"id": 310045, "section": "3", "name": "sdl_videoinfo", "url": "/docs/linux/man/3-sdl_videoinfo/", "title": "sdl_videoinfo(3)", "description": "SDL_VideoInfo – Video Target information"}
 {"id": 310046, "section": "3", "name": "sdl_videomodeok", "url": "/docs/linux/man/3-sdl_videomodeok/", "title": "sdl_videomodeok(3)", "description": "SDL_VideoModeOK – Check to see if a particular video mode is supported."}
@@ -18912,10 +18912,10 @@
 {"id": 310050, "section": "3", "name": "sdl_wm_setcaption", "url": "/docs/linux/man/3-sdl_wm_setcaption/", "title": "sdl_wm_setcaption(3)", "description": "SDL_WM_SetCaption – Sets the window tile and icon name."}
 {"id": 310051, "section": "3", "name": "sdl_wm_seticon", "url": "/docs/linux/man/3-sdl_wm_seticon/", "title": "sdl_wm_seticon(3)", "description": "SDL_WM_SetIcon – Sets the icon for the display window."}
 {"id": 310052, "section": "3", "name": "sdl_wm_togglefullscreen", "url": "/docs/linux/man/3-sdl_wm_togglefullscreen/", "title": "sdl_wm_togglefullscreen(3)", "description": "SDL_WM_ToggleFullScreen – Toggles fullscreen mode"}
-{"id": 310053, "section": "3", "name": "sdl_waitevent", "url": "/docs/linux/man/3-sdl_waitevent/", "title": "sdl_waitevent(3)", "description": ""}
-{"id": 310054, "section": "3", "name": "sdl_waitthread", "url": "/docs/linux/man/3-sdl_waitthread/", "title": "sdl_waitthread(3)", "description": ""}
+{"id": 310053, "section": "3", "name": "sdl_waitevent", "url": "/docs/linux/man/3-sdl_waitevent/", "title": "sdl_waitevent(3)", "description": "SDL_WaitEvent – Wait indefinitely for the next available event."}
+{"id": 310054, "section": "3", "name": "sdl_waitthread", "url": "/docs/linux/man/3-sdl_waitthread/", "title": "sdl_waitthread(3)", "description": "SDL_WaitThread – Wait for a thread to finish."}
 {"id": 310055, "section": "3", "name": "sdl_warpmouse", "url": "/docs/linux/man/3-sdl_warpmouse/", "title": "sdl_warpmouse(3)", "description": ""}
-{"id": 310056, "section": "3", "name": "sdl_wasinit", "url": "/docs/linux/man/3-sdl_wasinit/", "title": "sdl_wasinit(3)", "description": ""}
+{"id": 310056, "section": "3", "name": "sdl_wasinit", "url": "/docs/linux/man/3-sdl_wasinit/", "title": "sdl_wasinit(3)", "description": "SDL_WasInit – Get a mask of the specified subsystems which are currently initialized."}
 {"id": 310057, "section": "3", "name": "sdl_keysym", "url": "/docs/linux/man/3-sdl_keysym/", "title": "sdl_keysym(3)", "description": ""}
 {"id": 310058, "section": "3", "name": "sdl_mutexp", "url": "/docs/linux/man/3-sdl_mutexp/", "title": "sdl_mutexp(3)", "description": ""}
 {"id": 310059, "section": "3", "name": "sdl_mutexv", "url": "/docs/linux/man/3-sdl_mutexv/", "title": "sdl_mutexv(3)", "description": ""}
@@ -20770,7 +20770,7 @@
 {"id": 311911, "section": "3", "name": "vegabumpcollection", "url": "/docs/linux/man/3-vegabumpcollection/", "title": "vegabumpcollection(3)", "description": "QuantLib::VegaBumpCollection –"}
 {"id": 311912, "section": "3", "name": "vendorrelease", "url": "/docs/linux/man/3-vendorrelease/", "title": "vendorrelease(3)", "description": "AllPlanes, BlackPixel, WhitePixel, ConnectionNumber, DefaultColormap, DefaultDepth, XListDepths, DefaultGC, DefaultRootWindow, DefaultScreenOfDisplay, DefaultScreen, DefaultVisual, DisplayCells, DisplayPlanes, DisplayString, XMaxRequestSize, XExtendedMaxRequestSize, LastKnownRequestProcessed, NextRequest, ProtocolVersion, ProtocolRevision, QLength, RootWindow, ScreenCount, ScreenOfDisplay, ServerVendor, VendorRelease – Display macros and functions"}
 {"id": 311913, "section": "3", "name": "vendorshell", "url": "/docs/linux/man/3-vendorshell/", "title": "vendorshell(3)", "description": "VendorShell — The VendorShell widget class"}
-{"id": 311914, "section": "3", "name": "version", "url": "/docs/linux/man/3-version/", "title": "version(3)", "description": ""}
+{"id": 311914, "section": "3", "name": "version", "url": "/docs/linux/man/3-version/", "title": "version(3)", "description": "version – Perl extension for Version Objects"}
 {"id": 311915, "section": "3", "name": "virtualbindings", "url": "/docs/linux/man/3-virtualbindings/", "title": "virtualbindings(3)", "description": "VirtualBindings — Bindings for virtual mouse and key events"}
 {"id": 311916, "section": "3", "name": "visualofccc", "url": "/docs/linux/man/3-visualofccc/", "title": "visualofccc(3)", "description": "DisplayOfCCC, VisualOfCCC, ScreenNumberOfCCC, ScreenWhitePointOfCCC, ClientWhitePointOfCCC – Color Conversion Context macros"}
 {"id": 311917, "section": "3", "name": "volpack", "url": "/docs/linux/man/3-volpack/", "title": "volpack(3)", "description": ""}
@@ -38461,7 +38461,7 @@
 {"id": 331835, "section": "3", "name": "sormrz-f-3", "url": "/docs/linux/man/3-sormrz-f-3/", "title": "sormrz-f-3(3)", "description": "sormrz.f –"}
 {"id": 331837, "section": "3", "name": "sormtr-f", "url": "/docs/linux/man/3-sormtr-f/", "title": "sormtr-f(3)", "description": "sormtr.f –"}
 {"id": 331838, "section": "3", "name": "sormtr-2", "url": "/docs/linux/man/3-sormtr-2/", "title": "sormtr-2(3)", "description": "sormtr.f –"}
-{"id": 331839, "section": "3", "name": "sort", "url": "/docs/linux/man/3-sort/", "title": "sort(3)", "description": "QuantLib::GeneralStatistics – Statistics tool."}
+{"id": 331839, "section": "3", "name": "sort", "url": "/docs/linux/man/3-sort/", "title": "sort(3)", "description": "sort – perl pragma to control sort() behaviour"}
 {"id": 331840, "section": "3", "name": "source", "url": "/docs/linux/man/3-source/", "title": "source(3)", "description": "QuantLib::ExchangeRate – exchange rate between two currencies"}
 {"id": 331841, "section": "3", "name": "spbcon-f", "url": "/docs/linux/man/3-spbcon-f/", "title": "spbcon-f(3)", "description": "spbcon.f –"}
 {"id": 331842, "section": "3", "name": "spbcon-2", "url": "/docs/linux/man/3-spbcon-2/", "title": "spbcon-2(3)", "description": "spbcon.f –"}
@@ -41862,7 +41862,7 @@
 {"id": 336588, "section": "3", "name": "swaptionvolmatrix", "url": "/docs/linux/man/3-swaptionvolmatrix/", "title": "swaptionvolmatrix(3)", "description": "ql/termstructures/volatility/swaption/swaptionvolmatrix.hpp – Swaption at-the-money volatility matrix."}
 {"id": 336589, "section": "3", "name": "switchstrike", "url": "/docs/linux/man/3-switchstrike/", "title": "switchstrike(3)", "description": "QuantLib::OptionletStripper1 –"}
 {"id": 336590, "section": "3", "name": "swprintf", "url": "/docs/linux/man/3-swprintf/", "title": "swprintf(3)", "description": "wprintf, fwprintf, swprintf, vwprintf, vfwprintf, vswprintf – formatted wide-character output conversion"}
-{"id": 336591, "section": "3", "name": "symbol", "url": "/docs/linux/man/3-symbol/", "title": "symbol(3)", "description": "QuantLib::Currency – Currency specification"}
+{"id": 336591, "section": "3", "name": "symbol", "url": "/docs/linux/man/3-symbol/", "title": "symbol(3)", "description": "Symbol – manipulate Perl symbols and their names"}
 {"id": 336593, "section": "3", "name": "syntheticcdoengines", "url": "/docs/linux/man/3-syntheticcdoengines/", "title": "syntheticcdoengines(3)", "description": "ql/experimental/credit/syntheticcdoengines.hpp – Pricing engines for the Synthetic CDO instrument."}
 {"id": 336594, "section": "3", "name": "sys_errlist", "url": "/docs/linux/man/3-sys_errlist/", "title": "sys_errlist(3)", "description": "perror – print a system error message"}
 {"id": 336595, "section": "3", "name": "sys_nerr", "url": "/docs/linux/man/3-sys_nerr/", "title": "sys_nerr(3)", "description": "perror – print a system error message"}
@@ -41924,7 +41924,7 @@
 {"id": 336653, "section": "3", "name": "termstructure_", "url": "/docs/linux/man/3-termstructure_/", "title": "termstructure_(3)", "description": ""}
 {"id": 336654, "section": "3", "name": "terminationdatebusinessdayconvention", "url": "/docs/linux/man/3-terminationdatebusinessdayconvention/", "title": "terminationdatebusinessdayconvention(3)", "description": "QuantLib::Schedule – Payment schedule."}
 {"id": 336655, "section": "3", "name": "termios", "url": "/docs/linux/man/3-termios/", "title": "termios(3)", "description": "termios – terminal input/output settings"}
-{"id": 336657, "section": "3", "name": "test", "url": "/docs/linux/man/3-test/", "title": "test(3)", "description": "test – Test Suite"}
+{"id": 336657, "section": "3", "name": "test", "url": "/docs/linux/man/3-test/", "title": "test(3)", "description": "Test – provides a simple framework for writing test scripts"}
 {"id": 336658, "section": "3", "name": "testcumulativey", "url": "/docs/linux/man/3-testcumulativey/", "title": "testcumulativey(3)", "description": "QuantLib::OneFactorGaussianCopula – One-factor Gaussian Copula."}
 {"id": 336659, "section": "3", "name": "testparams", "url": "/docs/linux/man/3-testparams/", "title": "testparams(3)", "description": "QuantLib::Parameter – Base class for model arguments."}
 {"id": 336660, "section": "3", "name": "tevent", "url": "/docs/linux/man/3-tevent/", "title": "tevent(3)", "description": "The tevent API – The tevent low-level API."}
