@@ -15,7 +15,7 @@ description: "pbmtoplot – convert a PBM image into a Unix 'plot' file"
 <p><b>pbmtoplot</b> reads a PBM image as input and produces a Unix <b>plot</b> file as output.</p>
 <p>Note that there is no plottopbm tool - this transformation is one-way.</p>
  <h2>OPTIONS</h2>
-<p>There are no command line options defined specifically for <b>pbmtoplot</b>, but it recognizes the options common to all programs based on libnetpbm (See <a href="index.html#commonoptions"> <br/> Common Options</a> .)</p>
+<p>There are no command line options defined specifically for <b>pbmtoplot</b>, but it recognizes the options common to all programs based on libnetpbm (See Common Options .)</p>
  <h2>SEE ALSO</h2>
 <p><b>pbm</b>(1), <b><a href="/docs/linux/man/1-plot/">plot</a></b>(1)</p>
  <h2>AUTHOR</h2>

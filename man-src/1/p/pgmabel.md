@@ -20,7 +20,7 @@ description: "pgmabel – create cross section using Abel Integration for Deconv
 <p>Where the calculation generates a negative result, the output is black.</p>
 <p>The computation is unstable against periodic structures with size 2 in the vertical direction.</p>
  <h2>OPTIONS</h2>
-<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>pgmabel</b> recognizes the following command line options:</p>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>pgmabel</b> recognizes the following command line options:</p>
 <p>You can abbreviate any option to its shortest unique prefix.</p>
 
 <dl> 

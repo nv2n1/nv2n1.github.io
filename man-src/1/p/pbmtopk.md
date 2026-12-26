@@ -20,7 +20,7 @@ description: "pbmtopk – convert a PBM image into a packed (PK) format font"
 <p>This program is part of <b><a href="/docs/linux/man/1-netpbm/">Netpbm</a></b>(1).</p>
 <p><b>pbmtopk</b> reads PBM images as input and produces a packed (PK) font file and a TFM (TeX font metric) file as output. The resolution parameter indicates the resolution of the font, in dots per inch. If the filename &quot;-&quot; is used for any of the filenames, <b>pbmtopk</b> uses Standard Input or Standard Output.</p>
  <h2>OPTIONS</h2>
-<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>pbmtopk</b> recognizes the following command line options:</p>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>pbmtopk</b> recognizes the following command line options:</p>
 
 <dl> 
 <dt><b>-s</b> <i>designsize</i></dt> 

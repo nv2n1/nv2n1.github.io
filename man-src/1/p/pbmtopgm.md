@@ -20,7 +20,7 @@ description: "pbmtopgm – convert PBM image to PGM by averaging areas"
 <p>You don't need <b>pbmtopgm</b> just to use a PGM program on a PBM image. Any PGM program (assuming it uses the Netpbm libraries to read the PGM input) takes PBM input as if it were PGM, with only the minimum and maximum gray levels. So unless your convolution rectangle is bigger than one pixel, you're not gaining anything with a <b>pbmtopgm</b> step.</p>
 <p>The opposite transformation (which would turn a PGM into a PBM) is dithering. See <b>pamditherbw</b>.</p>
  <h2>OPTIONS</h2>
-<p>There are no command line options defined specifically for <b>pbmtopgm</b>, but it recognizes the options common to all programs based on libnetpbm (See <a href="index.html#commonoptions"> <br/> Common Options</a> .)</p>
+<p>There are no command line options defined specifically for <b>pbmtopgm</b>, but it recognizes the options common to all programs based on libnetpbm (See Common Options .)</p>
  <h2>SEE ALSO</h2>
 <p><b><a href="/docs/linux/man/1-pamditherbw/">pamditherbw</a></b>(1), <b><a href="/docs/linux/man/1-pnmconvol/">pnmconvol</a></b>(1), <b>pbm</b>(1), <b>pgm</b>(1)</p>
  <h2>AUTHOR</h2>

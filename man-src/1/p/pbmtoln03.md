@@ -14,7 +14,7 @@ description: "pbmtoln03 – convert PBM image to DEC LN03+ Sixel output"
 <p>This program is part of <b><a href="/docs/linux/man/1-netpbm/">Netpbm</a></b>(1).</p>
 <p><b>pbmtoln03</b> reads a PBM image as input and produces a DEC LN03+ Sixel output file.</p>
  <h2>OPTIONS</h2>
-<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>pbmtoln03</b> recognizes the following command line options:</p>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>pbmtoln03</b> recognizes the following command line options:</p>
 
 <dl> 
 <dt><b>-l nn</b></dt> 

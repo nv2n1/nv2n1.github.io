@@ -21,7 +21,7 @@ description: "pgmmake – create a PGM image of a specified gray level and dimen
 </pre>
 
  <h2>OPTIONS</h2>
-<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>pgmmake</b> recognizes the following command line option:</p>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>pgmmake</b> recognizes the following command line option:</p>
 
 <dl> 
 <dt><b>-maxval=</b><i>maxval</i></dt> 

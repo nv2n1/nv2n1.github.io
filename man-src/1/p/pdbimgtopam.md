@@ -16,7 +16,7 @@ description: "pdbimgtopam – convert a Palm Pilot Image Viewer PDB Image to a P
 <p>If the Pilot image is monochrome, the PAM output has maxval 1. Otherwise, it has maxval 255. Note that Pilot images are always monochrome. The PAM image has tuple type GRAYSCALE.</p>
 
  <h2>OPTIONS</h2>
-<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>pdbimgtopam</b> recognizes the following command line options:</p>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>pdbimgtopam</b> recognizes the following command line options:</p>
 
 <dl> 
 <dt><b>-verbose</b></dt> 

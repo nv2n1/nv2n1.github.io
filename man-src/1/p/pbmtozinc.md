@@ -14,7 +14,7 @@ description: "pbmtozinc – convert a PBM image into a Zinc bitmap"
 <p>This program is part of <b><a href="/docs/linux/man/1-netpbm/">Netpbm</a></b>(1).</p>
 <p><b>pbmtozinc</b> reads a PBM image as input and produces a bitmap in the format used by the Zinc Interface Library (ZIL) Version 1.0 as output.</p>
  <h2>OPTIONS</h2>
-<p>There are no command line options defined specifically for <b>pbmtozinc</b>, but it recognizes the options common to all programs based on libnetpbm (See <a href="index.html#commonoptions"> <br/> Common Options</a> .)</p>
+<p>There are no command line options defined specifically for <b>pbmtozinc</b>, but it recognizes the options common to all programs based on libnetpbm (See Common Options .)</p>
  <h2>SEE ALSO</h2>
 <p><b>pbm</b>(1)</p>
  <h2>AUTHOR</h2>

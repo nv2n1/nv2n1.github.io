@@ -17,7 +17,7 @@ description: "pbmtomrf – convert a PBM format image to MRF"
 <p><b>pbmtomrf</b> takes the PBM image from the file named by the <i>input.pbm</i> argument, or Standard Input if you don't specify <i>input.pbm</i>. The output goes to Standard Output.</p>
 <p>The compression of the edges of pictures with width and/or height not an exact multiple of 64 is not optimal in all cases.</p>
  <h2>OPTIONS</h2>
-<p>There are no command line options defined specifically for <b>pbmtomrf</b>, but it recognizes the options common to all programs based on libnetpbm (See <a href="index.html#commonoptions"> <br/> Common Options</a> .)</p>
+<p>There are no command line options defined specifically for <b>pbmtomrf</b>, but it recognizes the options common to all programs based on libnetpbm (See Common Options .)</p>
  <h2>AUTHOR</h2>
 <p>Russell Marks.</p>
  <h2>SEE ALSO</h2>

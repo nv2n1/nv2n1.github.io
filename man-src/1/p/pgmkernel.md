@@ -21,7 +21,7 @@ description: "pgmkernel – generate a convolution kernel"
 <p>The sample values in the PGM output have this value scaled and biased using the protocol <b>pnmconvol</b> specifies for representing the real numbers K in PGM.</p>
 
  <h2>OPTIONS</h2>
-<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>pgmkernel</b> recognizes the following command line options:</p>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>pgmkernel</b> recognizes the following command line options:</p>
 
 <dl> 
 <dt><b>-weight=</b><i>number</i></dt> 

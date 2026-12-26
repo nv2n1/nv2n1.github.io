@@ -21,7 +21,7 @@ description: "pbmtopsg3 – convert PBM images to Postscript with G3 fax compres
 <pre>cat faxpage* | pbmtopsg3 &gt;fax.ps
 </pre>
  <h2>OPTIONS</h2>
-<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>pbmtopsg3</b> recognizes the following command line options:</p>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>pbmtopsg3</b> recognizes the following command line options:</p>
 
 <dl> 
 <dt><b>-title</b></dt> 

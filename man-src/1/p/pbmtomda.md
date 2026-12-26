@@ -15,7 +15,7 @@ description: "pbmtomda – convert a PBM image to a Microdesign .mda"
 <p><b>pbmtomda</b> reads a PBM image as input and produces a MicroDesign 2 area file (.MDA) as output.</p>
 <p>If you do not specify <i>pbmfile</i>, <b>pbmtomda</b> uses Standard Input.</p>
  <h2>OPTIONS</h2>
-<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>pbmtomda</b> recognizes the following command line options:</p>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>pbmtomda</b> recognizes the following command line options:</p>
 
 <dl> 
 <dt><b>-d</b></dt> 

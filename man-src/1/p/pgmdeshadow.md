@@ -16,7 +16,7 @@ description: "pgmdeshadow – Deshadow a PGM image"
 <p>The algorithm is the &quot;fast hybrid grayscale reruction&quot; algorithm from Luc Vincent, &quot;Morphological Grayscale Reruction in Image Analysis: Applications and Efficient Algorithms.</p>
 
  <h2>OPTIONS</h2>
-<p>There are no command line options defined specifically for <b>pgmdeshadow</b>, but it recognizes the options common to all programs based on libnetpbm (See <a href="index.html#commonoptions"> <br/> Common Options</a> .)</p>
+<p>There are no command line options defined specifically for <b>pgmdeshadow</b>, but it recognizes the options common to all programs based on libnetpbm (See Common Options .)</p>
  <h2>REFERENCES</h2>
 <dl> 
 <dt>•</dt> 

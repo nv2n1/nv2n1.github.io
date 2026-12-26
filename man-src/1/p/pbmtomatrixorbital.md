@@ -15,7 +15,7 @@ description: "pbmtomatrixorbital – convert a PBM image to a Matrix Orbital LCD
 <p><b>pbmtomatrixorbital</b> reads a PBM image as input and produces as output an image that can be uploaded to a Matrix Orbital LCD display.</p>
 <p>You can upload the image to the LCD via the serial port to which it is connected with the program <b>mo-upload.pl</b>, which you can get from the package <b>pbmtomatrixorbital</b>. Yes, the package is the same name as this Netpbm program, and it contains its own <b>pbmtomatrixorbital</b> program which is slightly different from this one because it is not part of the Netpbm package.</p>
  <h2>OPTIONS</h2>
-<p>There are no command line options defined specifically for <b>pbmtomatrixorbital</b>, but it recognizes the options common to all programs based on libnetpbm (See <a href="index.html#commonoptions"> <br/> Common Options</a> .)</p>
+<p>There are no command line options defined specifically for <b>pbmtomatrixorbital</b>, but it recognizes the options common to all programs based on libnetpbm (See Common Options .)</p>
  <h2>HISTORY</h2>
 <p><b>pbmtomatrixorbital</b> was added to Netpbm in Release 10.18 (September 2003).</p>
  <h2>SEE ALSO</h2>

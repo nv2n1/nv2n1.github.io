@@ -25,7 +25,7 @@ description: "pgmminkowski – compute Minkowski integral"
 <p>In addition to the three Minkowski integrals, <b>pgmminkowski</b> also lists the horizontal and vertical edge counts.</p>
 
  <h2>OPTIONS</h2>
-<p>There are no command line options defined specifically for <b>pgmminkowski</b>, but it recognizes the options common to all programs based on libnetpbm (See <a href="index.html#commonoptions"> <br/> Common Options</a> .)</p>
+<p>There are no command line options defined specifically for <b>pgmminkowski</b>, but it recognizes the options common to all programs based on libnetpbm (See Common Options .)</p>
  <h2>SEE ALSO</h2>
 <p><b><a href="/docs/linux/man/1-pgmmorphconv/">pgmmorphconv</a></b>(1) <b><a href="/docs/linux/man/1-pbmminkowski/">pbmminkowski</a></b>(1) <b>pgm</b>(1)</p>
  <h2>AUTHORS</h2>

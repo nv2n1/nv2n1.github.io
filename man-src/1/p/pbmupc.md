@@ -16,7 +16,7 @@ description: "pbmupc – create a Universal Product Code PBM image"
 <p><b>pbmupc</b> produces an image 230 bits wide and 175 bits high. If you want a different size run the output through <b>pamscale</b>.</p>
 
  <h2>OPTIONS</h2>
-<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>pbmupc</b> recognizes the following command line options:</p>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>pbmupc</b> recognizes the following command line options:</p>
 <p>The <b>-s1</b> and <b>-s2</b> options select the style of UPC to generate. The default, <b>-s1</b>, looks more or less like this:</p>
 
 <pre> ||||||||||||||||

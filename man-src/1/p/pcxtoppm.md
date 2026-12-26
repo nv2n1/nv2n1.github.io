@@ -18,7 +18,7 @@ description: "pcxtoppm – convert a PCX file into a PPM image"
 
 <ul> <li>Colormapped files with 2-16 colors. <p>&quot;Packed pixel&quot; format (1, 2 or 4 bits/pixel, 1 plane) or bitplane format (1 bit/pixel, 1-4 planes). The program uses a predefined standard palette if the image does not provide one. &quot;Does not provide one&quot; means the palette in the PCX header is completely black.</p>  </li> <li>Colormapped files with 256 colors. <p>8 bits/pixel, 1 plane, colormap at the end of the file.</p>  </li> <li>24bit truecolor files. <p>24bit RGB: 8 bits/pixel, 3 planes.</p>  </li> <li>32bit truecolor files. <p>24bit RGB + 8bit intensity: 8 bits/pixel, 4 planes.</p>    </li>
 </ul> <h2>OPTIONS</h2>
-<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>pcxtoppm</b> recognizes the following command line options:</p>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>pcxtoppm</b> recognizes the following command line options:</p>
 
 <dl> 
 <dt><b>-stdpalette</b></dt> 

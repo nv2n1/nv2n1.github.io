@@ -15,7 +15,7 @@ description: "pcdovtoppm – create index image for a photo CD"
 <p>This program generates an index image in PPM format for a photo CD, based on the photo CD overview file.</p>
 <p>You can achieve a similar result with <b>hpcdtoppm -Overview</b> followed by <b>pnmindex -black</b> on the generated PPM images.</p>
  <h2>OPTIONS</h2>
-<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>pcdovtoppm</b> recognizes the following command line options:</p>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>pcdovtoppm</b> recognizes the following command line options:</p>
 <p>Where options conflict, the rightmost one takes precedence.</p>
 
 <dl> 

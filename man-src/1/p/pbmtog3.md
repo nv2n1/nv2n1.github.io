@@ -17,7 +17,7 @@ description: "pbmtog3 – convert a PBM image into a Group 3 MH fax file"
 <p>You can also generate a TIFF file that uses the same encoding inside, with <b>pamtotiff</b>.</p>
 <p>There is no program in Netpbm that generates other fax formats, such as MR and MMR, but <b>pamtotiff</b> can generate TIFF files that use those encodings.</p>
  <h2>OPTIONS</h2>
-<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>pbmtog3</b> recognizes the following command line options:</p>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>pbmtog3</b> recognizes the following command line options:</p>
 
 <dl> 
 <dt><b>-reversebits</b></dt> 

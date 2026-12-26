@@ -15,7 +15,7 @@ description: "pbmtomgr – convert a PBM image into a MGR bitmap"
 <p><b>pbmtomgr</b> reads a PBM image as input and produces a MGR bitmap as output.</p>
 <p><b>MGR</b>(1) is a window manager that is a smaller alternative to the X Windows System.</p>
  <h2>OPTIONS</h2>
-<p>There are no command line options defined specifically for <b>pbmtomgr</b>, but it recognizes the options common to all programs based on libnetpbm (See <a href="index.html#commonoptions"> <br/> Common Options</a> .)</p>
+<p>There are no command line options defined specifically for <b>pbmtomgr</b>, but it recognizes the options common to all programs based on libnetpbm (See Common Options .)</p>
  <h2>SEE ALSO</h2>
 <p><b><a href="/docs/linux/man/1-mgrtopbm/">mgrtopbm</a></b>(1), <b>pbm</b>(1)</p>
  <h2>AUTHOR</h2>

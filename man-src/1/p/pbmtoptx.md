@@ -15,7 +15,7 @@ description: "pbmtoptx – convert a PBM image into Printronix printer graphics"
 <p><b>pbmtoptx</b> reads a PBM image as input and produces a file of Printronix printer graphics as output.</p>
 <p>Note that there is no ptxtopbm tool - this transformation is one way.</p>
  <h2>OPTIONS</h2>
-<p>There are no command line options defined specifically for <b>pbmtoptx</b>, but it recognizes the options common to all programs based on libnetpbm (See <a href="index.html#commonoptions"> <br/> Common Options</a> .)</p>
+<p>There are no command line options defined specifically for <b>pbmtoptx</b>, but it recognizes the options common to all programs based on libnetpbm (See Common Options .)</p>
  <h2>SEE ALSO</h2>
 <p><b>pbm</b>(1)</p>
  <h2>AUTHOR</h2>

@@ -18,7 +18,7 @@ description: "pbmtolps – convert PBM image to PostScript"
 
 <p>The Postscript program <b>pbmtolps</b> generates draws paths of less than 1000 segments so as not to overrun limits on the Apple Laserwriter and possibly other printers.</p>
  <h2>OPTIONS</h2>
-<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>pbmtolps</b> recognizes the following command line option:</p>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>pbmtolps</b> recognizes the following command line option:</p>
 
 <dl> 
 <dt><b>-dpi=</b><i>n</i></dt> 

@@ -15,7 +15,7 @@ description: "pgmbentley – Bentleyize a PGM image"
 <p><b>pgmbentley</b> reads a PGM image as input and performs the Bentley Effect, and writes a PGM image as output.</p>
 <p>The Bentley Effect is described in &quot;Beyond Photography&quot; by Holzmann, chapter 4, photo 4. It's a vertical smearing based on brightness.</p>
  <h2>OPTIONS</h2>
-<p>There are no command line options defined specifically for <b>pgmbentley</b>, but it recognizes the options common to all programs based on libnetpbm (See <a href="index.html#commonoptions"> <br/> Common Options</a> .)</p>
+<p>There are no command line options defined specifically for <b>pgmbentley</b>, but it recognizes the options common to all programs based on libnetpbm (See Common Options .)</p>
  <h2>SEE ALSO</h2>
 <p><b><a href="/docs/linux/man/1-pgmoil/">pgmoil</a></b>(1), <b><a href="/docs/linux/man/1-ppmrelief/">ppmrelief</a></b>(1), <b>pgm</b>(1)</p>
  <h2>AUTHOR</h2>

@@ -17,7 +17,7 @@ description: "pbmtolj – convert a PBM image to HP LaserJet format"
 <p>The input may be a multi-image PBM stream. Each input image becomes a page of output. But before Netpbm 10.28 (June 2005), images after the first one are ignored.</p>
 <p>Note that there is no ljtopbm tool.</p>
  <h2>OPTIONS</h2>
-<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>pbmtolj</b> recognizes the following command line options:</p>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>pbmtolj</b> recognizes the following command line options:</p>
 
 <dl> 
 <dt><b>-resolution</b></dt> 

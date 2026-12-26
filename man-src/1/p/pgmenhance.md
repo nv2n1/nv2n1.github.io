@@ -15,7 +15,7 @@ description: "pgmenhance – edge-enhance a PGM image"
 <p><b>pgmenhance</b> reads a PGM image as input, enhances the edges, and writes a PGM image as output.</p>
 <p>The edge enhancing technique is taken from Philip R. Thompson's &quot;xim&quot; program, which in turn took it from section 6 of &quot;Digital Halftones by Dot Diffusion&quot;, D. E. Knuth, ACM Transaction on Graphics Vol. 6, No. 4, October 1987, which in turn got it from two 1976 papers by J. F. Jarvis et. al.</p>
  <h2>OPTIONS</h2>
-<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>pgmenhance</b> recognizes the following command line option:</p>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>pgmenhance</b> recognizes the following command line option:</p>
 
 <dl> 
 <dt><b>-</b><i>N</i></dt> 

@@ -15,7 +15,7 @@ description: "pbmtogo – convert a PBM image into compressed GraphOn graphics"
 <p><b>pbmtogo</b> reads a PBM image as input and produces 2D compressed GraphOn graphics as output.</p>
 <p>Be sure to set up your GraphOn with the following modes: 8 bits / no parity; obeys no XON/XOFF; NULs are accepted. These are all on the Comm menu. Also, remember to turn off tty post processing. Note that there is no gotopbm tool.</p>
  <h2>OPTIONS</h2>
-<p>There are no command line options defined specifically for <b>pbmtogo</b>, but it recognizes the options common to all programs based on libnetpbm (See <a href="index.html#commonoptions"> <br/> Common Options</a> .)</p>
+<p>There are no command line options defined specifically for <b>pbmtogo</b>, but it recognizes the options common to all programs based on libnetpbm (See Common Options .)</p>
  <h2>SEE ALSO</h2>
 <p><b>pbm</b>(1)</p>
  <h2>AUTHOR</h2>

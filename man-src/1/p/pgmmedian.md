@@ -19,7 +19,7 @@ description: "pgmmedian – apply a median filter to a PGM file"
 <p>See the <b>-type</b> and <b>-cutoff</b> options for information on how <b>pgmmedian</b> chooses between the two methods.</p>
 
  <h2>OPTIONS</h2>
-<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>pgmmedian</b> recognizes the following command line options:</p>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>pgmmedian</b> recognizes the following command line options:</p>
 
 <dl> 
 <dt><b>-cutoff</b> <i>int</i></dt> 

@@ -17,7 +17,7 @@ description: "pbmtomacp – convert a PBM image to a MacPaint file"
 <p> <br/> The generated file is only the data fork of a picture. You will need a program such as <b>mcvert</b> to generate a Macbinary or a BinHex file that contains the necessary information to identify the file as a PNTG file to MacOS.</p>
 
  <h2>OPTIONS</h2>
-<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>pbmtomacp</b> recognizes the following command line options:</p>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>pbmtomacp</b> recognizes the following command line options:</p>
 
 <dl> 
 <dt><b>-norle</b></dt> 

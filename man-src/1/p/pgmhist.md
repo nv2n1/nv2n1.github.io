@@ -17,7 +17,7 @@ description: "pgmhist – print a histogram of the values in a PGM image"
 <p><b>-median</b>, <b>-quartile</b>, and <b>-decile</b> options cause <b>pgmhist</b> instead to print the indicated quantiles. Each quantile is a gray value that actually appears in the image (as opposed to fractional values that are sometimes used for quantiles). The 3rd quartile is the least gray value for which at least 75% of the pixels are as dark or darker than it. The 4th quartile is the brightest gray value that appears in the image.</p>
 
  <h2>OPTIONS</h2>
-<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>pgmhist</b> recognizes the following command line options:</p>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>pgmhist</b> recognizes the following command line options:</p>
 <p>You may specify at most one of <b>-median</b>, <b>-quartile</b>, and <b>-decile</b>. If none of these is specified <b>pgmhist</b> prints a histogram of gray values.</p>
 
 <dl> 

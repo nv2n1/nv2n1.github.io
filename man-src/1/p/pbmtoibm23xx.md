@@ -15,7 +15,7 @@ description: "pbmtoibm23xx – convert a PBM image to IBM 23XX printer stream"
 <p><b>pbmtoibm23xx</b> reads one or more PBM files as input and writes an IBM 23XX printer command stream to generate all the images in all the files to Standard Output.</p>
 <p>If you don't specify any file names, <b>pbmtoibm23xx</b> reads from Standard Input.</p>
  <h2>OPTIONS</h2>
-<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>pbmtoibm23xx</b> recognizes the following command line options:</p>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>pbmtoibm23xx</b> recognizes the following command line options:</p>
 
 <dl> 
 <dt><b>-xres=</b><i>dpi</i></dt> 

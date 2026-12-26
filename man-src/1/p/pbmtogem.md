@@ -14,7 +14,7 @@ description: "pbmtogem – convert a PBM image into a GEM .img file"
 <p>This program is part of <b><a href="/docs/linux/man/1-netpbm/">Netpbm</a></b>(1).</p>
 <p><b>pbmtogem</b> reads a PBM image as input and produces a compressed GEM .img file as output.</p>
  <h2>OPTIONS</h2>
-<p>There are no command line options defined specifically for <b>pbmtogem</b>, but it recognizes the options common to all programs based on libnetpbm (See <a href="index.html#commonoptions"> <br/> Common Options</a> .)</p>
+<p>There are no command line options defined specifically for <b>pbmtogem</b>, but it recognizes the options common to all programs based on libnetpbm (See Common Options .)</p>
  <h2>LIMITATIONS</h2>
 <p><b>pbmtogem</b> cannot compress repeated lines.</p>
  <h2>SEE ALSO</h2>
