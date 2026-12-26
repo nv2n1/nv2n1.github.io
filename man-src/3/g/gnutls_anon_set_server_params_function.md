@@ -8,26 +8,22 @@ url: "/docs/linux/man/3-gnutls_anon_set_server_params_function/"
 description: "gnutls_anon_set_server_params_function – API function"
 ---
 
-<p> gnutls_anon_set_server_params_function &#8211; API function</p>
-<h2>SYNOPSIS</h2>
-<p> <code>#include &lt;gnutls/gnutls.h&gt;</code> </p>
-<p> <code>void gnutls_anon_set_server_params_function(gnutls_anon_server_credentials_t </code><i>res</i><code>, gnutls_params_function * </code><i>func</i><code>);</code></p>
-<h2>ARGUMENTS</h2>
-<dl>
-<dt>gnutls_anon_server_credentials_t res</dt>
-<dd> is a gnutls_certificate_credentials_t structure</dd>
-<dt>gnutls_params_function * func</dt>
-<dd> is the function to be called</dd></dl>
-<h2>DESCRIPTION</h2>
-<p> This function will set a callback in order for the server to get the Diffie-Hellman parameters for anonymous authentication. The callback should return <code>GNUTLS_E_SUCCESS</code> (0) on success.</p>
-<h2>REPORTING BUGS</h2>
-<p> Report bugs to &lt;bugs [at] gnutls.org&gt;.<br/>
- Home page: <a rel="nofollow" href="http://www.gnutls.org">http://www.gnutls.org</a> </p>
-<h2>COPYRIGHT</h2>
-<p> Copyright &#169; 2001-2014 Free Software Foundation, Inc..<br/>
- Copying and distribution of this file, with or without modification, are permitted in any medium without royalty provided the copyright notice and this notice are preserved.</p>
-<h2>SEE ALSO</h2>
-<p> The full documentation for <code>gnutls</code> is maintained as a Texinfo manual. If the /usr/share/doc/gnutls/ directory does not contain the HTML form visit <code></p>
-<dl>
-<dt><a rel="nofollow" href="http://www.gnutls.org/manual/">http://www.gnutls.org/manual/</a></dt>
-<dd> </code></dd></dl>
+<p>gnutls_anon_set_server_params_function – API function</p> <h2>SYNOPSIS</h2>
+<pre><code>#include &lt;gnutls/gnutls.h&gt;
+void gnutls_anon_set_server_params_function(gnutls_anon_server_credentials_t res, gnutls_params_function * func);</code></pre><h2>ARGUMENTS</h2>
+<dl> 
+<dt>gnutls_anon_server_credentials_t res</dt> 
+<dd>is a gnutls_certificate_credentials_t type</dd> 
+<dt>gnutls_params_function * func</dt> 
+<dd>is the function to be called</dd>
+</dl> <h2>DESCRIPTION</h2>
+<p>This function will set a callback in order for the server to get the Diffie-Hellman parameters for anonymous authentication. The callback should return <b>GNUTLS_E_SUCCESS</b> (0) on success.</p> <h2>DEPRECATED</h2>
+<p>This function is unnecessary and discouraged on GnuTLS 3.6.0 or later. Since 3.6.0, DH parameters are negotiated following RFC7919.</p> <h2>REPORTING BUGS</h2>
+<p>Report bugs to &lt;bugs@gnutls.org&gt;. <br/> Home page: https://www.gnutls.org</p>
+ <h2>COPYRIGHT</h2>
+<p>Copyright © 2001-2023 Free Software Foundation, Inc., and others. <br/> Copying and distribution of this file, with or without modification, are permitted in any medium without royalty provided the copyright notice and this notice are preserved.</p> <h2>SEE ALSO</h2>
+<p>The full documentation for <b>gnutls</b> is maintained as a Texinfo manual. If the /usr/share/doc/gnutls/ directory does not contain the HTML form visit</p>
+<dl> 
+<dt>https://www.gnutls.org/manual/</dt> 
+
+</dl>

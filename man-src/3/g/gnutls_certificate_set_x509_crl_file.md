@@ -8,30 +8,24 @@ url: "/docs/linux/man/3-gnutls_certificate_set_x509_crl_file/"
 description: "gnutls_certificate_set_x509_crl_file – API function"
 ---
 
-<p> gnutls_certificate_set_x509_crl_file &#8211; API function</p>
-<h2>SYNOPSIS</h2>
-<p> <code>#include &lt;gnutls/gnutls.h&gt;</code> </p>
-<p> <code>int gnutls_certificate_set_x509_crl_file(gnutls_certificate_credentials_t </code><i>res</i><code>, const char * </code><i>crlfile</i><code>, gnutls_x509_crt_fmt_t </code><i>type</i><code>);</code></p>
-<h2>ARGUMENTS</h2>
-<dl>
-<dt>gnutls_certificate_credentials_t res</dt>
-<dd> is a <code>gnutls_certificate_credentials_t</code> structure.</dd>
-<dt>const char * crlfile</dt>
-<dd> is a file containing the list of verified CRLs (DER or PEM list)</dd>
-<dt>gnutls_x509_crt_fmt_t type</dt>
-<dd> is PEM or DER</dd></dl>
-<h2>DESCRIPTION</h2>
-<p> This function adds the trusted CRLs in order to verify client or server certificates. In case of a client this is not required to be called if the certificates are not verified using <code>gnutls_certificate_verify_peers2()</code>. This function may be called multiple times.</p>
-<h2>RETURNS</h2>
-<p> number of CRLs processed or a negative error code on error.</p>
-<h2>REPORTING BUGS</h2>
-<p> Report bugs to &lt;bugs [at] gnutls.org&gt;.<br/>
- Home page: <a rel="nofollow" href="http://www.gnutls.org">http://www.gnutls.org</a> </p>
-<h2>COPYRIGHT</h2>
-<p> Copyright &#169; 2001-2014 Free Software Foundation, Inc..<br/>
- Copying and distribution of this file, with or without modification, are permitted in any medium without royalty provided the copyright notice and this notice are preserved.</p>
-<h2>SEE ALSO</h2>
-<p> The full documentation for <code>gnutls</code> is maintained as a Texinfo manual. If the /usr/share/doc/gnutls/ directory does not contain the HTML form visit <code></p>
-<dl>
-<dt><a rel="nofollow" href="http://www.gnutls.org/manual/">http://www.gnutls.org/manual/</a></dt>
-<dd> </code></dd></dl>
+<p>gnutls_certificate_set_x509_crl_file – API function</p> <h2>SYNOPSIS</h2>
+<pre><code>#include &lt;gnutls/gnutls.h&gt;
+int gnutls_certificate_set_x509_crl_file(gnutls_certificate_credentials_t res, const char * crlfile, gnutls_x509_crt_fmt_t type);</code></pre><h2>ARGUMENTS</h2>
+<dl> 
+<dt>gnutls_certificate_credentials_t res</dt> 
+<dd>is a <b>gnutls_certificate_credentials_t</b> type.</dd> 
+<dt>const char * crlfile</dt> 
+<dd>is a file containing the list of verified CRLs (DER or PEM list)</dd> 
+<dt>gnutls_x509_crt_fmt_t type</dt> 
+<dd>is PEM or DER</dd>
+</dl> <h2>DESCRIPTION</h2>
+<p>This function adds the trusted CRLs in order to verify client or server certificates. In case of a client this is not required to be called if the certificates are not verified using <b>gnutls_certificate_verify_peers2()</b>. This function may be called multiple times.</p> <h2>RETURNS</h2>
+<p>number of CRLs processed or a negative error code on error.</p> <h2>REPORTING BUGS</h2>
+<p>Report bugs to &lt;bugs@gnutls.org&gt;. <br/> Home page: https://www.gnutls.org</p>
+ <h2>COPYRIGHT</h2>
+<p>Copyright © 2001-2023 Free Software Foundation, Inc., and others. <br/> Copying and distribution of this file, with or without modification, are permitted in any medium without royalty provided the copyright notice and this notice are preserved.</p> <h2>SEE ALSO</h2>
+<p>The full documentation for <b>gnutls</b> is maintained as a Texinfo manual. If the /usr/share/doc/gnutls/ directory does not contain the HTML form visit</p>
+<dl> 
+<dt>https://www.gnutls.org/manual/</dt> 
+
+</dl>
