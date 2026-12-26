@@ -8,49 +8,37 @@ url: "/docs/linux/man/1-pamsummcol/"
 description: "pamsummcol – summarize (sum, average, etc) a Netpbm image by column"
 ---
 
-<p> pamsummcol &#8211; summarize (sum, average, etc) a Netpbm image by column</p>
-<h2>SYNOPSIS</h2>
-<p> <code>pamsummcol</code> { <code>-sum</code> | <code>-mean</code> | <code>-min</code> | <code>-max</code> } [<i>imagefile</i>] </p>
-<p> All options can be abbreviated to their shortest unique prefix. You may use two hyphens instead of one. You may separate an option name and its value with white space instead of an equals sign. </p>
-<h2>DESCRIPTION</h2>
-<p> This program is part of <code><a href="/docs/linux/man/1-netpbm/">Netpbm</a></code>(1) </p>
-<p> <code>pamsummcol</code> reads a Netpbm image (PNM or PAM) and performs a summary function over all the rows in each column (sum, mean, etc.). It produces an image of the same kind that the same width and depth as the input, and one row high. Its sample values are the result of the summary. </p>
-<p> <code>pamsummcol</code> performs the summary operation on each plane independently. </p>
-<p> <code>pamsummcol</code> performs the operation on the actual sample values, not on the light intensities represented by them in the case that the image is a PGM or PPM image. </p>
-<p> If you want to summarize by row instead of by column, run the input through <code>pamflip</code> first (and if you want the output to be a single column instead of a single row, use <code>pamflip</code> again). </p>
-<p> If you want to summarize over the entire image (getting a one-tuple output image), use <code>pamsumm</code> to get a summary row, <code>pamflip</code> to turn that into a column, the <code>pamsumm</code> again to summarize the column. </p>
-<p> If you want to summarize the individual samples in an entire image, instead of by tuple, use <code>pamsumm</code>. </p>
-<p> <code>pamsummcol</code> performs the operation on the actual sample values, not on the light intensities represented by them in the case that the image is a PGM or PPM image or PAM equivalent. You can use <code>pnmgamma</code> to convert such an image to one with samples proportional to light intensity, and then use <code>pamsummcol</code> on the result. </p>
-<p> You can achieve the same thing as <code>pamsummcol -mean</code> with <code>pamscale</code>. Just scale vertically to a single row, without scaling horizontally at all. Use the pixel mixing method. </p>
-<h2>OPTIONS</h2>
-<p> You must specify exactly one of <code>-sum</code>, <code>-mean</code>, <code>-min</code>, or <code>-max</code>. </p>
-<dl>
-<dt><code>-sum</code></dt>
-<dd>
-<p> This option makes the summary function addition.<br/>
-&nbsp;&nbsp;In each column and plane of the output row, the sample value is the<br/>
-&nbsp;&nbsp;sum of all the samples values in the same column and plane of the input.<br/>
-&nbsp;&nbsp;If a result is greater than the image maxval, it is clipped to<br/>
-&nbsp;&nbsp;the maxval. </p>
-</dd><dt><code>-mean</code></dt>
-<dd>
-<p> This option makes the summary function arithmetic mean.<br/>
-&nbsp;&nbsp;In each column and plane of the output row, the sample value is the<br/>
-&nbsp;&nbsp;mean of all the samples values in the same column and plane of the input. </p>
-</dd><dt><code>-min</code></dt>
-<dd>
-<p> This option makes the summary function arithmetic minimum.<br/>
-&nbsp;&nbsp;In each column and plane of the output row, the sample value is the<br/>
-&nbsp;&nbsp;minimum of all the samples values in the same column and plane of<br/>
-&nbsp;&nbsp;the input. </p>
-</dd><dt><code>-max</code></dt>
-<dd>
-<p> This option makes the summary function arithmetic maximum.<br/>
-&nbsp;&nbsp;In each column and plane of the output row, the sample value is<br/>
-&nbsp;&nbsp;the maximum of all the samples values in the same column and<br/>
-&nbsp;&nbsp;plane of the input. </p>
-</dd></dl>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-pamsumm/">pamsumm</a></code>(1) , <code><a href="/docs/linux/man/1-pamscale/">pamscale</a></code>(1) , <code><a href="/docs/linux/man/1-pamfunc/">pamfunc</a></code>(1) , <code><a href="/docs/linux/man/1-pamarith/">pamarith</a></code>(1) , <code><a href="/docs/linux/man/1-pamscale/">pamscale</a></code>(1) , <code>pam</code>(1) , </p>
-<h2>HISTORY</h2>
-<p> <code>pamsummcol</code> was added to Netpbm in Release 10.21 (March 2004). </p>
+<p>pamsummcol – summarize (sum, average, etc) a Netpbm image by column</p>
+ <h2>SYNOPSIS</h2>
+<p>pamsummcol { -sum | -mean | -min | -max } [imagefile]</p><p>All options can be abbreviated to their shortest unique prefix. You may use two hyphens instead of one. You may separate an option name and its value with white space instead of an equals sign.</p><h2>DESCRIPTION</h2>
+<p>This program is part of <b><a href="/docs/linux/man/1-netpbm/">Netpbm</a></b>(1).</p>
+<p><b>pamsummcol</b> reads a Netpbm image (PNM or PAM) and performs a summary function over all the rows in each column (sum, mean, etc.). It produces an image of the same kind that the same width and depth as the input, and one row high. Its sample values are the result of the summary.</p>
+<p><b>pamsummcol</b> performs the summary operation on each plane independently.</p>
+<p><b>pamsummcol</b> performs the operation on the actual sample values, not on the light intensities represented by them in the case that the image is a PGM or PPM image.</p>
+<p>If you want to summarize by row instead of by column, run the input through <b>pamflip</b> first (and if you want the output to be a single column instead of a single row, use <b>pamflip</b> again).</p>
+<p>If you want to summarize over the entire image (getting a one-tuple output image), use <b>pamsumm</b> to get a summary row, <b>pamflip</b> to turn that into a column, the <b>pamsumm</b> again to summarize the column.</p>
+<p>If you want to summarize the individual samples in an entire image, instead of by tuple, use <b>pamsumm</b>.</p>
+<p><b>pamsummcol</b> performs the operation on the actual sample values, not on the light intensities represented by them in the case that the image is a PGM or PPM image or PAM equivalent. You can use <b>pnmgamma</b> to convert such an image to one with samples proportional to light intensity, and then use <b>pamsummcol</b> on the result.</p>
+<p>You can achieve the same thing as <b>pamsummcol -mean</b> with <b>pamscale</b>. Just scale vertically to a single row, without scaling horizontally at all. Use the pixel mixing method.</p>
+ <h2>OPTIONS</h2>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>pamsummcol</b> recognizes the following command line options:</p>
+<p>You must specify exactly one of <b>-sum</b>, <b>-mean</b>, <b>-min</b>, or <b>-max</b>.</p>
+
+<dl> 
+<dt><b>-sum</b></dt> 
+<dd> <p>This option makes the summary function addition. <br/> In each column and plane of the output row, the sample value is the <br/> sum of all the samples values in the same column and plane of the input. <br/> If a result is greater than the image maxval, it is clipped to <br/> the maxval.</p>  </dd> 
+<dt><b>-mean</b></dt> 
+<dd> <p>This option makes the summary function arithmetic mean. <br/> In each column and plane of the output row, the sample value is the <br/> mean of all the samples values in the same column and plane of the input.</p>  </dd> 
+<dt><b>-min</b></dt> 
+<dd> <p>This option makes the summary function arithmetic minimum. <br/> In each column and plane of the output row, the sample value is the <br/> minimum of all the samples values in the same column and plane of <br/> the input.</p>  </dd> 
+<dt><b>-max</b></dt> 
+<dd> <p>This option makes the summary function arithmetic maximum. <br/> In each column and plane of the output row, the sample value is <br/> the maximum of all the samples values in the same column and <br/> plane of the input.</p>    </dd>
+</dl> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-pamsumm/">pamsumm</a></b>(1), <b><a href="/docs/linux/man/1-pamflip/">pamflip</a></b>(1), <b><a href="/docs/linux/man/1-pamfunc/">pamfunc</a></b>(1), <b><a href="/docs/linux/man/1-pamarith/">pamarith</a></b>(1), <b><a href="/docs/linux/man/1-pamscale/">pamscale</a></b>(1), <b>pam</b>(1),</p>
+ <h2>HISTORY</h2>
+<p><b>pamsummcol</b> was added to Netpbm in Release 10.21 (March 2004).</p> <h2>DOCUMENT SOURCE</h2>
+<p>This manual page was generated by the Netpbm tool 'makeman' from HTML source. The master documentation is at</p>
+<dl> 
+ 
+<dd><b>http://netpbm.sourceforge.net/doc/pamsummcol.html</b></dd>
+</dl>

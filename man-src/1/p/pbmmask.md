@@ -8,38 +8,48 @@ url: "/docs/linux/man/1-pbmmask/"
 description: "pbmmask – create a mask bitmap from a regular bitmap"
 ---
 
-<p> pbmmask &#8211; create a mask bitmap from a regular bitmap </p>
-<h2>SYNOPSIS</h2>
-<p> <code>pbmmask</code> [<code>-expand</code>] [<i>pbmfile</i>]</p>
-<h2>DESCRIPTION</h2>
-<p> Reads a portable bitmap as input. Creates a corresponding mask bitmap and writes it out. </p>
-<p> The color to be interpreted as &quot;background&quot; is determined automatically. Regardless of which color is background, the mask will be white where the background is and black where the figure is. </p>
-<p> This lets you do a masked paste like this, for objects with a black background: </p>
-<pre>
-    pbmmask obj &gt; objmask
+<p>pbmmask – create a mask bitmap from a regular bitmap</p>
+ <h2>SYNOPSIS</h2>
+<pre><code>pbmmask [-expand] [pbmfile]</code></pre><h2>DESCRIPTION</h2>
+<p>This program is part of <b><a href="/docs/linux/man/1-netpbm/">Netpbm</a></b>(1).</p>
+<p><b>pbmmask</b> reads a PBM image as input and generates a corresponding mask of the foreground areas as another PBM image.</p>
+<p>This is probably obsoleted by <b>pambackground</b>.</p>
+
+<p>The color to be interpreted as &quot;background&quot; is determined automatically. Regardless of which color is background, the mask will be white where the background is and black where the figure is.</p>
+<p>This lets you do a masked paste like this, for objects with a black background:</p>
+
+<pre>    pbmmask obj &gt; objmask
     pnmpaste &lt; dest -and objmask &lt;x&gt; &lt;y&gt; | pnmpaste -or obj &lt;x&gt; &lt;y&gt;
 </pre>
-<p> For objects with a white background, you can either invert them or add a step: </p>
-<pre>
-    pbmmask obj &gt; objmask
+<p>For objects with a white background, you can either invert them or add a step:</p>
+<pre>    pbmmask obj &gt; objmask
     pnminvert objmask | pnmpaste -and obj 0 0 &gt; blackback
     pnmpaste &lt; dest -and objmask &lt;x&gt; &lt;y&gt; | pnmpaste -or blackback &lt;x&gt; &lt;y&gt;
 </pre>
-<p> Note that this three-step version works for objects with black backgrounds too, if you don&#8217;t care about the wasted time. </p>
-<p> You can also use masks with graymaps and pixmaps, using the <i>pnmarith</i> tool. For instance: </p>
-<pre>
-    ppmtopgm obj.ppm | pgmtopbm -threshold | pbmmask &gt; objmask.pbm
+<p>Note that this three-step version works for objects with black backgrounds too, if you don't care about the wasted time.</p>
+<p>You can also use masks with grayscale and color images, using the <i>pnmarith</i> tool. For instance:</p>
+
+<pre>    ppmtopgm obj.ppm | pamditherbw -threshold | pbmmask &gt; objmask.pbm
     pnmarith -multiply dest.ppm objmask.pbm &gt; t1.ppm
     pnminvert objmask.pbm | pnmarith -multiply obj.ppm - &gt; t2.ppm
     pnmarith -add t1.ppm t2.ppm
 </pre>
-<p> An interesting variation on this is to pipe the mask through the <i>pnmsmooth</i> script before using it. This makes the boundary between the two images less sharp. </p>
-<h2>OPTIONS</h2>
-<dl>
-<dt><code>-expand</code></dt>
-<dd> Expands the mask by one pixel out from the image. This is useful if you want a little white border around your image. (A better solution might be to turn the <i>pbmlife</i> tool into a general cellular automaton tool&#8230;) </dd>
+<p>An interesting variation on this is to pipe the mask through <i>pnmsmooth</i> before using it. This makes the boundary between the two images less sharp.</p>
+ <h2>OPTIONS</h2>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>pbmmask</b> recognizes the following command line option:</p>
+
+<dl> 
+<dt><b>-expand</b></dt> 
+<dd>Expands the mask by one pixel out from the image. This is useful if you want a little white border around your image. (A better solution might be to turn the <b>pbmlife</b> program into a general cellular automaton tool...)    </dd>
+</dl> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-pambackground/">pambackground</a></b>(1) <b><a href="/docs/linux/man/1-ppmcolormask/">ppmcolormask</a></b>(1), <b><a href="/docs/linux/man/1-pnmpaste/">pnmpaste</a></b>(1), <b><a href="/docs/linux/man/1-pnminvert/">pnminvert</a></b>(1), <b><a href="/docs/linux/man/1-pnmarith/">pnmarith</a></b>(1), <b><a href="/docs/linux/man/1-pnmsmooth/">pnmsmooth</a></b>(1) <b>pbm</b>(1),</p>
+ <h2>AUTHOR</h2>
+<p>Copyright (C) 1988 by Jef Poskanzer.</p>
+ <h2>HISTORY</h2>
+<p><b>pbmmask</b> is one of the oldest programs in Netpbm. In September 2021, <br/> the date on this manual was August 8, 1989 (being the date of the last <br/> substantial update). We updated the page then just to add this historical <br/> information and recommend <b>pambackground</b>.</p>
+<p>It is likely that when Bryan wrote <b>pambackground</b> in 2006, he was <br/> unaware <b>pbmmask</b> existed. Otherwise, he would presumably have <br/> replaced <b>pbmmask</b> with a wrapper around <b>pambackground</b>.</p> <h2>DOCUMENT SOURCE</h2>
+<p>This manual page was generated by the Netpbm tool 'makeman' from HTML source. The master documentation is at</p>
+<dl> 
+ 
+<dd><b>http://netpbm.sourceforge.net/doc/pbmmask.html</b></dd>
 </dl>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-ppmcolormask/">ppmcolormask</a></code>(1), <code><a href="/docs/linux/man/1-pnmpaste/">pnmpaste</a></code>(1), <code><a href="/docs/linux/man/1-pnminvert/">pnminvert</a></code>(1), <code><a href="/docs/linux/man/5-pbm/">pbm</a></code>(5), <code><a href="/docs/linux/man/1-pnmarith/">pnmarith</a></code>(1), <code><a href="/docs/linux/man/1-pnmsmooth/">pnmsmooth</a></code>(1)</p>
-<h2>AUTHOR</h2>
-<p> Copyright (C) 1988 by Jef Poskanzer. </p>

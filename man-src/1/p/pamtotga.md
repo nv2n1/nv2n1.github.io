@@ -8,35 +8,40 @@ url: "/docs/linux/man/1-pamtotga/"
 description: "pamtotga – convert a Netpbm image to a TrueVision Targa file"
 ---
 
-<p> pamtotga &#8211; convert a Netpbm image to a TrueVision Targa file</p>
-<h2>SYNOPSIS</h2>
-<p> <code>pamtotga</code> [<code>-mono|-cmap|-rgb</code>] [<code>-norle</code>] [<code>-name=</code><i>name</i> [<i>pamfile</i>] </p>
-<p> All options can be abbreviated to their shortest unique prefix. You may use two hyphens instead of one to designate an option. You may use either white space or equals signs between an option name and its value. </p>
-<h2>DESCRIPTION</h2>
-<p> This program is part of <code><a href="/docs/linux/man/1-netpbm/">Netpbm</a></code>(1) </p>
-<p> <code>pamtotga</code> reads a PBM, PGM, PPM, or PAM image as input and produces a TrueVision Targa file as output. The PAM image may be either a BLACKANDWHITE, GRAYSCALE, RGB, or RGB_ALPHA image. </p>
-<p> To create a TGA image with transparency (i.e. with an alpha mask), use RGB_ALPHA PAM input. Some Netpbm programs that generate images with alpha masks generate them in that format. For another way to create the proper input stream, see <code><a href="/docs/linux/man/1-pamstack/">pamstack</a></code>(1) </p>
-<p> It is unclear that anything except <code>pamtotga</code> knows about TGAs with transparency. The history behind this feature of <code>pamtotga</code> is not clear. The format <code>pamtotga</code> produces is simply the same as an ordinary RGB TGA image except with a 4th plane added for transparency. The PixelSize field of the TGA header specifies 32 bits instead of 24 and the raster has an extra byte added to each pixel, at the tail end. The value of that byte has the same meaning as in a PAM image with maxval 255. </p>
-<h2>OPTIONS</h2>
-<dl>
-<dt><code>-cmap</code></dt>
-<dd> Make output Targa file of type 24 bit colormapped. Input must contain no more than 256 distinct colors. </dd>
-<dt><code>-mono</code></dt>
-<dd> Make output Targa file of type 8 bit monochrome. Input must be PBM or PGM or a PAM with BLACKANDWHITE or GRAYSCALE tuple type. See <code>-cmap</code>. </dd>
-<p> You may specify at most one of <code>-mono</code>, <code>-cmap</code>, and <code>-rgb</code>. If you specify neither, the default image type is the most highly constrained compatible type is used, where monochrome is more constrained than colormapped which is in turn more constrained than unmapped. </p>
-<dt><code>-rgb</code></dt>
-<dd> Make output Targa file of type 24 bit unmapped color. See <code>-cmap</code>. </dd>
-<dt><code>-norle</code></dt>
-<dd> Do not use run-length encoding in the output Targa file. Run-length encoded files are smaller, but Some Targa readers can&#8217;t read run-length encoded files. </dd>
-<dt><code>-name=</code><i>name</i></dt>
-<dd> This is the value for the image ID stated in the header of the TGA output file. <code>pamtotga</code> truncates it as necessary to meet TGA standards. </dd>
-<p> By default, <code>pamtotga</code> uses the input file name argument, up to the first period (or the whole thing if there is no period). It truncates it as necessary to meet TGA standards. If you specify (or default to) Standard Input, <code>pamtotga</code> omits the image ID from the TGA header. </p>
+<p>pamtotga – convert a Netpbm image to a TrueVision Targa file</p>
+ <h2>SYNOPSIS</h2>
+<p>pamtotga [-mono|-cmap|-cmap16|-rgb] [-norle] [-name=name [-verhose] [pamfile]</p><p>All options can be abbreviated to their shortest unique prefix. You may use two hyphens instead of one to designate an option. You may use either white space or equals signs between an option name and its value.</p><h2>DESCRIPTION</h2>
+<p>This program is part of <b><a href="/docs/linux/man/1-netpbm/">Netpbm</a></b>(1).</p>
+<p><b>pamtotga</b> reads a PBM, PGM, PPM, or PAM image as input and produces a TrueVision Targa file as output. The PAM image may be either a BLACKANDWHITE, GRAYSCALE, RGB, or RGB_ALPHA image.</p>
+<p>To create a TGA image with transparency (i.e. with a transparency mask), use RGB_ALPHA PAM input. Some Netpbm programs that generate images with transparency masks generate them in that format. For another way to create the proper input stream, see <b><b>pamstack</b></b>(1).</p>
+<p>It is unclear that anything except <b>pamtotga</b> knows about TGAs with transparency. The history behind this feature of <b>pamtotga</b> is not clear. The format <b>pamtotga</b> produces is simply the same as an ordinary RGB TGA image except with a 4th plane added for transparency. The PixelSize field of the TGA header specifies 32 bits instead of 24 and the raster has an extra byte added to each pixel, at the tail end. The value of that byte has the same meaning as in a PAM image with maxval 255.</p>
+ <h2>OPTIONS</h2>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>pamtotga</b> recognizes the following command line options:</p>
+
+<dl> 
+<dt><b>-cmap</b></dt> 
+<dd>Make output Targa file use a color map (palette) to make the output smaller. <p>Each color in the color map is 3 bytes, 8 bits each of red, green, and blue, unless the input is black and white or grayscale, in which case each color in the palette is represented by one byte.</p> <p>Input must contain no more than 256 distinct colors and must not contain transparency information.</p> <p>(The transparency limitation is not a limitation of the format, but of <b>pamtotga</b>. Implementing a color map that contains transparency information is harder to implement).</p>  </dd> 
+<dt><b>-cmap16</b></dt> 
+<dd>Same as <b>-cmap</b>, except a color map entry for full color input is 5 bits each of red, green, and blue, stored as two bytes (16 bits). <p>Restrictions are the same as for <b>-cmap</b>.</p> <p>This option was new in Netpbm 10.85 (December 2018).</p>  </dd> 
+<dt><b>-mono</b></dt> 
+<dd>Make output Targa file of type 8 bit monochrome. Input must be PBM or PGM or a PAM with BLACKANDWHITE or GRAYSCALE tuple type. See <b>-cmap</b>. <p>You may specify at most one of <b>-mono</b>, <b>-cmap</b>, and <b>-rgb</b>. If you specify neither, the default image type is the most highly constrained compatible type is used, where monochrome is more constrained than colormapped which is in turn more constrained than unmapped.</p>  </dd> 
+<dt><b>-rgb</b></dt> 
+<dd>Make output Targa file of type 24 bit unmapped color. See <b>-cmap</b>.  </dd> 
+<dt><b>-norle</b></dt> 
+<dd>Do not use run-length encoding in the output Targa file. Run-length encoded files are smaller, but Some Targa readers can't read run-length encoded files.  </dd> 
+<dt><b>-name=</b><i>name</i></dt> 
+<dd>This is the value for the image ID stated in the header of the TGA output file. <b>pamtotga</b> truncates it as necessary to meet TGA standards. <p>By default, <b>pamtotga</b> uses the input file name argument, up to the first period (or the whole thing if there is no period). It truncates it as necessary to meet TGA standards. If you specify (or default to) Standard Input, <b>pamtotga</b> omits the image ID from the TGA header.</p>  </dd> 
+<dt><b>-verbose</b></dt> 
+<dd>This causes <b>pamtotga</b> to issues messages about the conversion process.     </dd>
+</dl> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-tgatoppm/">tgatoppm</a></b>(1), <b><a href="/docs/linux/man/1-pnmquant/">pnmquant</a></b>(1), <b><a href="/docs/linux/man/1-pamstack/">pamstack</a></b>(1), <b>pam</b>(1) <b>pnm</b>(1)</p>
+ <h2>HISTORY</h2>
+<p>This program was called <b>ppmtotga</b> until Netpbm 10.6 (July 2002). That was always a misnomer, though, because a PPM class program would not be able to tell the difference between PGM and PPM input (it would all look like PPM), and thus could not choose the output Targa image type based on the type of the input. Netpbm 10.6 also added the ability to handle a transparency channel, so it became a PAM class program.</p>
+<p>In Netpbm 10.15 (April 2003), the program became the first in the Netpbm package to recognize a transparency channel in a PAM. It recognized tuple type &quot;RGBA&quot;. But when this kind of PAM image was later added to the PAM specification, it was specified with tuple type &quot;RGB_ALPHA&quot;. So in Netpbm 10.26 (January 2005), <b>pamtotga</b> changed to recognize &quot;RGB_ALPHA&quot; instead of &quot;RGBA&quot;.</p>
+ <h2>AUTHOR</h2>
+<p>Copyright (C) 1989, 1991 by Mark Shand and Jef Poskanzer.</p> <h2>DOCUMENT SOURCE</h2>
+<p>This manual page was generated by the Netpbm tool 'makeman' from HTML source. The master documentation is at</p>
+<dl> 
+ 
+<dd><b>http://netpbm.sourceforge.net/doc/pamtotga.html</b></dd>
 </dl>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-tgatoppm/">tgatoppm</a></code>(1) , <code><a href="/docs/linux/man/1-pnmquant/">pnmquant</a></code>(1) , <code><a href="/docs/linux/man/1-pamstack/">pamstack</a></code>(1) , <code>pam</code>(1) </p>
-<p> <code>pnm</code>(1) </p>
-<h2>HISTORY</h2>
-<p> This program was called <code>ppmtotga</code> until Netpbm 10.6 (July 2002). That was always a misnomer, though, because a PPM class program would not be able to tell the difference between PGM and PPM input (it would all look like PPM), and thus could not choose the output Targa image type based on the type of the input. Netpbm 10.6 also added the ability to handle an alpha channel, so it became a PAM class program. </p>
-<p> In Netpbm 10.15 (April 2003), the program became the first in the Netpbm package to recognize an alpha channel in a PAM. It recognized tuple type &#8216;RGBA&#8217;. But when this kind of PAM image was later added to the PAM specification, it was specified with tuple type &#8216;RGB_ALPHA&#8217;. So in Netpbm 10-26 (January 2005), <code>pamtotga</code> changed to recognize &#8216;RGB_ALPHA&#8217; instead of &#8216;RGBA&#8217;. </p>
-<h2>AUTHOR</h2>
-<p> Copyright (C) 1989, 1991 by Mark Shand and Jef Poskanzer. </p>
