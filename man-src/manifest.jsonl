@@ -11684,10 +11684,10 @@
 {"id": 302742, "section": "1", "name": "texworks", "url": "/docs/linux/man/1-texworks/", "title": "texworks(1)", "description": "texworks – a simple TeX front-end program"}
 {"id": 302743, "section": "1", "name": "tf", "url": "/docs/linux/man/1-tf/", "title": "tf(1)", "description": "tf – TinyFugue, a MUD client"}
 {"id": 302744, "section": "1", "name": "tfdocgen", "url": "/docs/linux/man/1-tfdocgen/", "title": "tfdocgen(1)", "description": "tfdocgen – Tilp Framework Doc Generator"}
-{"id": 302745, "section": "1", "name": "tfmtodit", "url": "/docs/linux/man/1-tfmtodit/", "title": "tfmtodit(1)", "description": "tfmtodit – create font files for use with groff -Tdvi"}
+{"id": 302745, "section": "1", "name": "tfmtodit", "url": "/docs/linux/man/1-tfmtodit/", "title": "tfmtodit(1)", "description": "tfmtodit – adapt TeX Font Metrics files for use with groff and grodvi"}
 {"id": 302746, "section": "1", "name": "tftopl", "url": "/docs/linux/man/1-tftopl/", "title": "tftopl(1)", "description": "tftopl – convert TeX font metric (tfm) files to property lists"}
 {"id": 302747, "section": "1", "name": "tftp", "url": "/docs/linux/man/1-tftp/", "title": "tftp(1)", "description": "tftp – IPv4 Trivial File Transfer Protocol client"}
-{"id": 302748, "section": "1", "name": "tgatoppm", "url": "/docs/linux/man/1-tgatoppm/", "title": "tgatoppm(1)", "description": ""}
+{"id": 302748, "section": "1", "name": "tgatoppm", "url": "/docs/linux/man/1-tgatoppm/", "title": "tgatoppm(1)", "description": "tgatoppm – convert TrueVision Targa file to a PPM image"}
 {"id": 302749, "section": "1", "name": "tgz", "url": "/docs/linux/man/1-tgz/", "title": "tgz(1)", "description": "tgz – makes a gzip'd tar archive"}
 {"id": 302750, "section": "1", "name": "thinkjettopbm", "url": "/docs/linux/man/1-thinkjettopbm/", "title": "thinkjettopbm(1)", "description": "thinkjettopbm – convert HP ThinkJet printer commands file to PBM"}
 {"id": 302751, "section": "1", "name": "thrift", "url": "/docs/linux/man/1-thrift/", "title": "thrift(1)", "description": "thrift – program to do something"}
@@ -11714,7 +11714,7 @@
 {"id": 302773, "section": "1", "name": "tiffmedian", "url": "/docs/linux/man/1-tiffmedian/", "title": "tiffmedian(1)", "description": "tiffmedian – apply the median cut algorithm to data in a TIFF file"}
 {"id": 302774, "section": "1", "name": "tiffset", "url": "/docs/linux/man/1-tiffset/", "title": "tiffset(1)", "description": "tiffset – set a field in a TIFF header"}
 {"id": 302775, "section": "1", "name": "tiffsplit", "url": "/docs/linux/man/1-tiffsplit/", "title": "tiffsplit(1)", "description": "tiffsplit – split a multi-image TIFF into single-image TIFF files"}
-{"id": 302776, "section": "1", "name": "tifftopnm", "url": "/docs/linux/man/1-tifftopnm/", "title": "tifftopnm(1)", "description": "tifftopnm – convert a TIFF file into a portable anymap"}
+{"id": 302776, "section": "1", "name": "tifftopnm", "url": "/docs/linux/man/1-tifftopnm/", "title": "tifftopnm(1)", "description": "tifftopnm – convert a TIFF file into a PNM image"}
 {"id": 302777, "section": "1", "name": "tificc", "url": "/docs/linux/man/1-tificc/", "title": "tificc(1)", "description": "tificc – little cms ICC profile applier for TIFF."}
 {"id": 302778, "section": "1", "name": "tificc2", "url": "/docs/linux/man/1-tificc2/", "title": "tificc2(1)", "description": "tifficc – little cms ICC profile applier for TIFF."}
 {"id": 302779, "section": "1", "name": "tig", "url": "/docs/linux/man/1-tig/", "title": "tig(1)", "description": "tig – text-mode interface for Git"}
@@ -12059,7 +12059,7 @@
 {"id": 303118, "section": "1", "name": "unexpand", "url": "/docs/linux/man/1-unexpand/", "title": "unexpand(1)", "description": "unexpand – convert spaces to tabs"}
 {"id": 303119, "section": "1", "name": "unflatten", "url": "/docs/linux/man/1-unflatten/", "title": "unflatten(1)", "description": "unflatten – adjust directed graphs to improve layout aspect ratio"}
 {"id": 303120, "section": "1", "name": "unhex", "url": "/docs/linux/man/1-unhex/", "title": "unhex(1)", "description": "megatron, unhex, unbin, unsingle, hqx2bin, single2bin, macbinary – Macintosh file format transformer"}
-{"id": 303121, "section": "1", "name": "unicharset_extractor", "url": "/docs/linux/man/1-unicharset_extractor/", "title": "unicharset_extractor(1)", "description": "unicharset_extractor – extract unicharset from Tesseract boxfiles"}
+{"id": 303121, "section": "1", "name": "unicharset_extractor", "url": "/docs/linux/man/1-unicharset_extractor/", "title": "unicharset_extractor(1)", "description": "unicharset_extractor – Reads box or plain text files to extract the unicharset."}
 {"id": 303122, "section": "1", "name": "unicode_start", "url": "/docs/linux/man/1-unicode_start/", "title": "unicode_start(1)", "description": "unicode_start – put keyboard and console in unicode mode"}
 {"id": 303123, "section": "1", "name": "unicode_stop", "url": "/docs/linux/man/1-unicode_stop/", "title": "unicode_stop(1)", "description": "unicode_stop – revert keyboard and console from unicode mode"}
 {"id": 303124, "section": "1", "name": "uniconv", "url": "/docs/linux/man/1-uniconv/", "title": "uniconv(1)", "description": "uniconv – convert Netatalk volume encoding"}
@@ -12071,7 +12071,7 @@
 {"id": 303130, "section": "1", "name": "unix2dos", "url": "/docs/linux/man/1-unix2dos/", "title": "unix2dos(1)", "description": "dos2unix – DOS/Mac to Unix and vice versa text file format converter"}
 {"id": 303131, "section": "1", "name": "unix2mac", "url": "/docs/linux/man/1-unix2mac/", "title": "unix2mac(1)", "description": "dos2unix – DOS/Mac to Unix and vice versa text file format converter"}
 {"id": 303132, "section": "1", "name": "unlink", "url": "/docs/linux/man/1-unlink/", "title": "unlink(1)", "description": "unlink – call the unlink function to remove the specified file"}
-{"id": 303133, "section": "1", "name": "unlz4", "url": "/docs/linux/man/1-unlz4/", "title": "unlz4(1)", "description": "lz4 – lz4, unlz4, lz4cat – Compress or decompress .lz4 files"}
+{"id": 303133, "section": "1", "name": "unlz4", "url": "/docs/linux/man/1-unlz4/", "title": "unlz4(1)", "description": "lz4 – lz4, unlz4, lz4cat - Compress or decompress .lz4 files"}
 {"id": 303134, "section": "1", "name": "unlzma", "url": "/docs/linux/man/1-unlzma/", "title": "unlzma(1)", "description": "xz, unxz, xzcat, lzma, unlzma, lzcat – Compress or decompress .xz and .lzma files"}
 {"id": 303135, "section": "1", "name": "unmunge", "url": "/docs/linux/man/1-unmunge/", "title": "unmunge(1)", "description": "unmunge – MUNGE credential decoder"}
 {"id": 303136, "section": "1", "name": "unoconv", "url": "/docs/linux/man/1-unoconv/", "title": "unoconv(1)", "description": "unoconv – convert any document from and to any LibreOffice supported format"}
@@ -12102,7 +12102,7 @@
 {"id": 303161, "section": "1", "name": "unshare", "url": "/docs/linux/man/1-unshare/", "title": "unshare(1)", "description": "unshare – run program in new namespaces"}
 {"id": 303162, "section": "1", "name": "unshield", "url": "/docs/linux/man/1-unshield/", "title": "unshield(1)", "description": "unshield – extract CAB files from an InstallShield installer archive"}
 {"id": 303163, "section": "1", "name": "unsingle", "url": "/docs/linux/man/1-unsingle/", "title": "unsingle(1)", "description": "megatron, unhex, unbin, unsingle, hqx2bin, single2bin, macbinary – Macintosh file format transformer"}
-{"id": 303164, "section": "1", "name": "unsquashfs", "url": "/docs/linux/man/1-unsquashfs/", "title": "unsquashfs(1)", "description": "unsquashfs – tool to uncompress squashfs filesystems"}
+{"id": 303164, "section": "1", "name": "unsquashfs", "url": "/docs/linux/man/1-unsquashfs/", "title": "unsquashfs(1)", "description": "unsquashfs – tool to uncompress, extract and list squashfs filesystems"}
 {"id": 303165, "section": "1", "name": "unwrapdiff", "url": "/docs/linux/man/1-unwrapdiff/", "title": "unwrapdiff(1)", "description": "unwrapdiff – demangle word-wrapped patches"}
 {"id": 303166, "section": "1", "name": "unxrandr", "url": "/docs/linux/man/1-unxrandr/", "title": "unxrandr(1)", "description": "unxrandr – inverse tool of xrandr"}
 {"id": 303167, "section": "1", "name": "unxz", "url": "/docs/linux/man/1-unxz/", "title": "unxz(1)", "description": "xz, unxz, xzcat, lzma, unlzma, lzcat – Compress or decompress .xz and .lzma files"}
@@ -12456,7 +12456,7 @@
 {"id": 303519, "section": "1", "name": "wbemcli", "url": "/docs/linux/man/1-wbemcli/", "title": "wbemcli(1)", "description": "wbemcli – independent command line CIM Client"}
 {"id": 303520, "section": "1", "name": "wbemexec", "url": "/docs/linux/man/1-wbemexec/", "title": "wbemexec(1)", "description": "wbemexec – submit a CIM operation request to a CIM Server"}
 {"id": 303521, "section": "1", "name": "wbinfo", "url": "/docs/linux/man/1-wbinfo/", "title": "wbinfo(1)", "description": "wbinfo – Query information from winbind daemon"}
-{"id": 303522, "section": "1", "name": "wbmptopbm", "url": "/docs/linux/man/1-wbmptopbm/", "title": "wbmptopbm(1)", "description": "wbmptopbm – convert a wireless bitmap (wbmp) file to a portable bitmap (pbm)"}
+{"id": 303522, "section": "1", "name": "wbmptopbm", "url": "/docs/linux/man/1-wbmptopbm/", "title": "wbmptopbm(1)", "description": "wbmptopbm – convert a wireless bitmap (wbmp) file to a PBM"}
 {"id": 303523, "section": "1", "name": "wbox", "url": "/docs/linux/man/1-wbox/", "title": "wbox(1)", "description": "wbox – HTTP testing tool and configuration-less HTTP server"}
 {"id": 303524, "section": "1", "name": "wc", "url": "/docs/linux/man/1-wc/", "title": "wc(1)", "description": "wc – print newline, word, and byte counts for each file"}
 {"id": 303525, "section": "1", "name": "wcmgr", "url": "/docs/linux/man/1-wcmgr/", "title": "wcmgr(1)", "description": "wcmgr – Webalizer (DNS) Cache file Manager"}
@@ -12471,7 +12471,7 @@
 {"id": 303534, "section": "1", "name": "webcam", "url": "/docs/linux/man/1-webcam/", "title": "webcam(1)", "description": "webcam – capture images and upload them to a webserver using ftp"}
 {"id": 303535, "section": "1", "name": "webcheckout", "url": "/docs/linux/man/1-webcheckout/", "title": "webcheckout(1)", "description": "webcheckout – check out repositories referenced on a web page"}
 {"id": 303536, "section": "1", "name": "webhttrack", "url": "/docs/linux/man/1-webhttrack/", "title": "webhttrack(1)", "description": "webhttrack – offline browser : copy websites to a local directory"}
-{"id": 303537, "section": "1", "name": "webpmux", "url": "/docs/linux/man/1-webpmux/", "title": "webpmux(1)", "description": "webpmux – command line tool to create WebP Mux/container file."}
+{"id": 303537, "section": "1", "name": "webpmux", "url": "/docs/linux/man/1-webpmux/", "title": "webpmux(1)", "description": "webpmux – create animated WebP files from non-animated WebP images, extract frames from animated WebP images, and manage XMP/EXIF metadata and ICC profile."}
 {"id": 303538, "section": "1", "name": "webquiz", "url": "/docs/linux/man/1-webquiz/", "title": "webquiz(1)", "description": "WebQuiz: a LaTeX package for writing online quizzes –"}
 {"id": 303539, "section": "1", "name": "websockify", "url": "/docs/linux/man/1-websockify/", "title": "websockify(1)", "description": ""}
 {"id": 303540, "section": "1", "name": "weechat", "url": "/docs/linux/man/1-weechat/", "title": "weechat(1)", "description": "weechat – the extensible chat client"}
@@ -12559,7 +12559,7 @@
 {"id": 303622, "section": "1", "name": "winff", "url": "/docs/linux/man/1-winff/", "title": "winff(1)", "description": "winff – video and audio batch converter using ffmpeg or avconv"}
 {"id": 303623, "section": "1", "name": "winicon", "url": "/docs/linux/man/1-winicon/", "title": "winicon(1)", "description": "Microsoft Windows icon files"}
 {"id": 303624, "section": "1", "name": "winicontopam", "url": "/docs/linux/man/1-winicontopam/", "title": "winicontopam(1)", "description": "winicontopam – convert a Microsoft Windows icon file into a Netpbm PAM file"}
-{"id": 303625, "section": "1", "name": "winicontoppm", "url": "/docs/linux/man/1-winicontoppm/", "title": "winicontoppm(1)", "description": "winicontoppm – convert a Windows .ico file into 1 or more portable pixmap files"}
+{"id": 303625, "section": "1", "name": "winicontoppm", "url": "/docs/linux/man/1-winicontoppm/", "title": "winicontoppm(1)", "description": "winicontoppm – convert a Windows .ico image into 1 or more PPM images"}
 {"id": 303626, "section": "1", "name": "wireshark", "url": "/docs/linux/man/1-wireshark/", "title": "wireshark(1)", "description": "wireshark – Interactively dump and analyze network traffic"}
 {"id": 303627, "section": "1", "name": "wish", "url": "/docs/linux/man/1-wish/", "title": "wish(1)", "description": "wish – Simple windowing shell"}
 {"id": 303628, "section": "1", "name": "wish8-6", "url": "/docs/linux/man/1-wish8-6/", "title": "wish8-6(1)", "description": "wish – Simple windowing shell"}
@@ -12609,7 +12609,7 @@
 {"id": 303673, "section": "1", "name": "write-ul", "url": "/docs/linux/man/1-write-ul/", "title": "write-ul(1)", "description": "write – send a message to another user"}
 {"id": 303674, "section": "1", "name": "wrjpgcom", "url": "/docs/linux/man/1-wrjpgcom/", "title": "wrjpgcom(1)", "description": "wrjpgcom – insert text comments into a JPEG file"}
 {"id": 303675, "section": "1", "name": "wrmsr", "url": "/docs/linux/man/1-wrmsr/", "title": "wrmsr(1)", "description": "wrmsr – tool for writing CPU machine specific registers (MSR)"}
-{"id": 303676, "section": "1", "name": "wrudf", "url": "/docs/linux/man/1-wrudf/", "title": "wrudf(1)", "description": "wrudf – Maintain an UDF filesystem."}
+{"id": 303676, "section": "1", "name": "wrudf", "url": "/docs/linux/man/1-wrudf/", "title": "wrudf(1)", "description": "wrudf – Maintain a UDF filesystem."}
 {"id": 303677, "section": "1", "name": "wsdl", "url": "/docs/linux/man/1-wsdl/", "title": "wsdl(1)", "description": "wsdl – Mono's Web Service Proxy Generator"}
 {"id": 303678, "section": "1", "name": "wsdl2h", "url": "/docs/linux/man/1-wsdl2h/", "title": "wsdl2h(1)", "description": "wsdl2h – the gSOAP WSDL parser for C and C++"}
 {"id": 303679, "section": "1", "name": "wsdl2hed", "url": "/docs/linux/man/1-wsdl2hed/", "title": "wsdl2hed(1)", "description": "wsdl2hed – ARC skeleton generator"}
@@ -12814,7 +12814,7 @@
 {"id": 303878, "section": "1", "name": "xbiff", "url": "/docs/linux/man/1-xbiff/", "title": "xbiff(1)", "description": "xbiff – mailbox flag for X"}
 {"id": 303879, "section": "1", "name": "xbindkeys", "url": "/docs/linux/man/1-xbindkeys/", "title": "xbindkeys(1)", "description": "xbindkeys – a grabbing keys program for X"}
 {"id": 303880, "section": "1", "name": "xbindkeys_show", "url": "/docs/linux/man/1-xbindkeys_show/", "title": "xbindkeys_show(1)", "description": "xbindkeys_show – a program to show the grabbing keys used in xbindkeys"}
-{"id": 303881, "section": "1", "name": "xbmtopbm", "url": "/docs/linux/man/1-xbmtopbm/", "title": "xbmtopbm(1)", "description": "xbmtopbm – convert an X11 or X10 bitmap into a portable bitmap"}
+{"id": 303881, "section": "1", "name": "xbmtopbm", "url": "/docs/linux/man/1-xbmtopbm/", "title": "xbmtopbm(1)", "description": "xbmtopbm – convert an X11 or X10 bitmap to a PBM image"}
 {"id": 303882, "section": "1", "name": "xboxdrv-daemon", "url": "/docs/linux/man/1-xboxdrv-daemon/", "title": "xboxdrv-daemon(1)", "description": "xboxdrv-daemon – A simple daemon that automatically launches xboxdrv when it detects a controller."}
 {"id": 303883, "section": "1", "name": "xboxdrv", "url": "/docs/linux/man/1-xboxdrv/", "title": "xboxdrv(1)", "description": "xboxdrv – A Xbox/Xbox360 gamepad driver that works in userspace"}
 {"id": 303884, "section": "1", "name": "xbrlapi", "url": "/docs/linux/man/1-xbrlapi/", "title": "xbrlapi(1)", "description": "xbrlapi – X11 BrlAPI helper for Linux/Unix"}
@@ -12930,7 +12930,7 @@
 {"id": 303994, "section": "1", "name": "xhost", "url": "/docs/linux/man/1-xhost/", "title": "xhost(1)", "description": "xhost – server access control program for X"}
 {"id": 303995, "section": "1", "name": "xhydra", "url": "/docs/linux/man/1-xhydra/", "title": "xhydra(1)", "description": "xhydra – Gtk+2 frontend for thc-hydra"}
 {"id": 303996, "section": "1", "name": "xilogin", "url": "/docs/linux/man/1-xilogin/", "title": "xilogin(1)", "description": "clogin – Cisco login script"}
-{"id": 303997, "section": "1", "name": "ximtoppm", "url": "/docs/linux/man/1-ximtoppm/", "title": "ximtoppm(1)", "description": "ximtoppm – convert an Xim file into a portable pixmap"}
+{"id": 303997, "section": "1", "name": "ximtoppm", "url": "/docs/linux/man/1-ximtoppm/", "title": "ximtoppm(1)", "description": "ximtoppm – convert an Xim file to a PPM image"}
 {"id": 303998, "section": "1", "name": "xine-bugreport", "url": "/docs/linux/man/1-xine-bugreport/", "title": "xine-bugreport(1)", "description": "xine-check – a checker for the xine video player"}
 {"id": 303999, "section": "1", "name": "xine-check", "url": "/docs/linux/man/1-xine-check/", "title": "xine-check(1)", "description": "xine-check – a checker for the xine video player"}
 {"id": 304000, "section": "1", "name": "xine-config", "url": "/docs/linux/man/1-xine-config/", "title": "xine-config(1)", "description": "xine-config – script to get information about the installed version of libxine"}
@@ -13033,7 +13033,7 @@
 {"id": 304097, "section": "1", "name": "xpdf", "url": "/docs/linux/man/1-xpdf/", "title": "xpdf(1)", "description": "xpdf – Portable Document Format (PDF) file viewer for X (version 3.04)"}
 {"id": 304098, "section": "1", "name": "xpdtest", "url": "/docs/linux/man/1-xpdtest/", "title": "xpdtest(1)", "description": "xpdtest – xproofd test utility"}
 {"id": 304099, "section": "1", "name": "xplanet", "url": "/docs/linux/man/1-xplanet/", "title": "xplanet(1)", "description": "xplanet – render an image of a planet into an X window or file"}
-{"id": 304100, "section": "1", "name": "xpmtoppm", "url": "/docs/linux/man/1-xpmtoppm/", "title": "xpmtoppm(1)", "description": "xpmtoppm – convert an X11 pixmap into a portable pixmap"}
+{"id": 304100, "section": "1", "name": "xpmtoppm", "url": "/docs/linux/man/1-xpmtoppm/", "title": "xpmtoppm(1)", "description": "xpmtoppm – convert an X11 pixmap to a PPM image"}
 {"id": 304101, "section": "1", "name": "xpr", "url": "/docs/linux/man/1-xpr/", "title": "xpr(1)", "description": "xpr – print an X window dump"}
 {"id": 304102, "section": "1", "name": "xprep", "url": "/docs/linux/man/1-xprep/", "title": "xprep(1)", "description": "xprep – prepare one or more files for access"}
 {"id": 304103, "section": "1", "name": "xproofd", "url": "/docs/linux/man/1-xproofd/", "title": "xproofd(1)", "description": "xproofd – PROOF (The Parallel ROOT Facility) xrootd version"}
@@ -13083,7 +13083,7 @@
 {"id": 304147, "section": "1", "name": "xsubpp", "url": "/docs/linux/man/1-xsubpp/", "title": "xsubpp(1)", "description": "xsubpp – compiler to convert Perl XS code into C code"}
 {"id": 304148, "section": "1", "name": "xterm", "url": "/docs/linux/man/1-xterm/", "title": "xterm(1)", "description": "xterm – terminal emulator for X"}
 {"id": 304149, "section": "1", "name": "xtightvncviewer", "url": "/docs/linux/man/1-xtightvncviewer/", "title": "xtightvncviewer(1)", "description": "vncviewer – an X viewer client for VNC"}
-{"id": 304150, "section": "1", "name": "xtotroff", "url": "/docs/linux/man/1-xtotroff/", "title": "xtotroff(1)", "description": "xtotroff – convert X font metrics into GNU troff font metrics"}
+{"id": 304150, "section": "1", "name": "xtotroff", "url": "/docs/linux/man/1-xtotroff/", "title": "xtotroff(1)", "description": "xtotroff – convert X font metrics into groff font metrics"}
 {"id": 304151, "section": "1", "name": "xv", "url": "/docs/linux/man/1-xv/", "title": "xv(1)", "description": "xv – interactive image display for the X Window System"}
 {"id": 304152, "section": "1", "name": "xvattr", "url": "/docs/linux/man/1-xvattr/", "title": "xvattr(1)", "description": "xvattr – Query/Set X11 XVideo Setting(s)"}
 {"id": 304153, "section": "1", "name": "xvfb-run", "url": "/docs/linux/man/1-xvfb-run/", "title": "xvfb-run(1)", "description": "xvfb-run – run specified X client or command in a virtual X server environment"}
@@ -13091,12 +13091,12 @@
 {"id": 304155, "section": "1", "name": "xvile", "url": "/docs/linux/man/1-xvile/", "title": "xvile(1)", "description": "vile, xvile, uxvile, lxvile – VI Like Emacs"}
 {"id": 304156, "section": "1", "name": "xvinfo", "url": "/docs/linux/man/1-xvinfo/", "title": "xvinfo(1)", "description": "xvinfo – Print out X-Video extension adaptor information"}
 {"id": 304157, "section": "1", "name": "xvkbd", "url": "/docs/linux/man/1-xvkbd/", "title": "xvkbd(1)", "description": "xvkbd – virtual keyboard for X window system"}
-{"id": 304158, "section": "1", "name": "xvminitoppm", "url": "/docs/linux/man/1-xvminitoppm/", "title": "xvminitoppm(1)", "description": "xvminitoppm – convert a XV \"thumbnail\" picture to PPM"}
+{"id": 304158, "section": "1", "name": "xvminitoppm", "url": "/docs/linux/man/1-xvminitoppm/", "title": "xvminitoppm(1)", "description": "xvminitoppm – convert an XV \"thumbnail\" picture to PPM"}
 {"id": 304159, "section": "1", "name": "xvnc4viewer", "url": "/docs/linux/man/1-xvnc4viewer/", "title": "xvnc4viewer(1)", "description": "vncviewer – VNC viewer for X"}
 {"id": 304160, "section": "1", "name": "xvncviewer", "url": "/docs/linux/man/1-xvncviewer/", "title": "xvncviewer(1)", "description": "vncviewer – VNC viewer for X"}
 {"id": 304161, "section": "1", "name": "xvpictoppm", "url": "/docs/linux/man/1-xvpictoppm/", "title": "xvpictoppm(1)", "description": "xvpictoppm – converts XV 'thumbnail' files to standard PPM format"}
 {"id": 304162, "section": "1", "name": "xwd", "url": "/docs/linux/man/1-xwd/", "title": "xwd(1)", "description": "xwd – dump an image of an X window"}
-{"id": 304163, "section": "1", "name": "xwdtopnm", "url": "/docs/linux/man/1-xwdtopnm/", "title": "xwdtopnm(1)", "description": "xwdtopnm – convert a X11 or X10 window dump file into a portable anymap"}
+{"id": 304163, "section": "1", "name": "xwdtopnm", "url": "/docs/linux/man/1-xwdtopnm/", "title": "xwdtopnm(1)", "description": "xwdtopnm – convert an X11 or X10 window dump file to a PNM image"}
 {"id": 304164, "section": "1", "name": "xwininfo", "url": "/docs/linux/man/1-xwininfo/", "title": "xwininfo(1)", "description": "xwininfo – window information utility for X"}
 {"id": 304165, "section": "1", "name": "xwud", "url": "/docs/linux/man/1-xwud/", "title": "xwud(1)", "description": "xwud – image displayer for X"}
 {"id": 304166, "section": "1", "name": "xxd", "url": "/docs/linux/man/1-xxd/", "title": "xxd(1)", "description": "xxd – make a hexdump or do the reverse."}
@@ -13133,7 +13133,7 @@
 {"id": 304197, "section": "1", "name": "yarnpkg", "url": "/docs/linux/man/1-yarnpkg/", "title": "yarnpkg(1)", "description": "yarnpkg – Fast, reliable and secure npm alternative"}
 {"id": 304198, "section": "1", "name": "yasm", "url": "/docs/linux/man/1-yasm/", "title": "yasm(1)", "description": "yasm – The Yasm Modular Assembler"}
 {"id": 304199, "section": "1", "name": "yaws", "url": "/docs/linux/man/1-yaws/", "title": "yaws(1)", "description": "yaws – yet another webserver"}
-{"id": 304200, "section": "1", "name": "ybmtopbm", "url": "/docs/linux/man/1-ybmtopbm/", "title": "ybmtopbm(1)", "description": "ybmtopbm – convert a Bennet Yee \"face\" file into a portable bitmap"}
+{"id": 304200, "section": "1", "name": "ybmtopbm", "url": "/docs/linux/man/1-ybmtopbm/", "title": "ybmtopbm(1)", "description": "ybmtopbm – convert a Bennet Yee \"face\" file to PBM"}
 {"id": 304201, "section": "1", "name": "yelp", "url": "/docs/linux/man/1-yelp/", "title": "yelp(1)", "description": ""}
 {"id": 304202, "section": "1", "name": "yes", "url": "/docs/linux/man/1-yes/", "title": "yes(1)", "description": "yes – output a string repeatedly until killed"}
 {"id": 304203, "section": "1", "name": "ykchalresp", "url": "/docs/linux/man/1-ykchalresp/", "title": "ykchalresp(1)", "description": "ykchalresp – Perform challenge-response operation with YubiKey"}
@@ -13177,8 +13177,8 @@
 {"id": 304241, "section": "1", "name": "yuvmedianfilter", "url": "/docs/linux/man/1-yuvmedianfilter/", "title": "yuvmedianfilter(1)", "description": "yuvmedianfilter – A filter for yuv images produced by the mjpeg tools"}
 {"id": 304242, "section": "1", "name": "yuvplay", "url": "/docs/linux/man/1-yuvplay/", "title": "yuvplay(1)", "description": "yuvplay – Display YUV4MPEG2 streams (using SDL)"}
 {"id": 304243, "section": "1", "name": "yuvscaler", "url": "/docs/linux/man/1-yuvscaler/", "title": "yuvscaler(1)", "description": "yuvscaler – UPscales or DOWNscales a YUV4MPEG2 stream to a specified format"}
-{"id": 304244, "section": "1", "name": "yuvsplittoppm", "url": "/docs/linux/man/1-yuvsplittoppm/", "title": "yuvsplittoppm(1)", "description": "yuvsplittoppm – convert a Y- and a U- and a V-file into a portable pixmap"}
-{"id": 304245, "section": "1", "name": "yuvtoppm", "url": "/docs/linux/man/1-yuvtoppm/", "title": "yuvtoppm(1)", "description": "yuvtoppm – convert Abekas YUV bytes into a portable pixmap"}
+{"id": 304244, "section": "1", "name": "yuvsplittoppm", "url": "/docs/linux/man/1-yuvsplittoppm/", "title": "yuvsplittoppm(1)", "description": "yuvsplittoppm – convert separate Y, U, and V files into a PPM image"}
+{"id": 304245, "section": "1", "name": "yuvtoppm", "url": "/docs/linux/man/1-yuvtoppm/", "title": "yuvtoppm(1)", "description": "yuvtoppm – convert Abekas YUV bytes to PPM"}
 {"id": 304246, "section": "1", "name": "yuvycsnoise", "url": "/docs/linux/man/1-yuvycsnoise/", "title": "yuvycsnoise(1)", "description": "yuvycsnoise – Noise filter specialized for NTSC Y/C separation noise"}
 {"id": 304247, "section": "1", "name": "zarafa-admin", "url": "/docs/linux/man/1-zarafa-admin/", "title": "zarafa-admin(1)", "description": "zarafa-admin – Manages Zarafa users and stores."}
 {"id": 304248, "section": "1", "name": "zarafa-archiver", "url": "/docs/linux/man/1-zarafa-archiver/", "title": "zarafa-archiver(1)", "description": "zarafa-archiver – Manages zarafa archives and performs the archive operation."}
@@ -13205,7 +13205,7 @@
 {"id": 304269, "section": "1", "name": "zcmp", "url": "/docs/linux/man/1-zcmp/", "title": "zcmp(1)", "description": "zcmp, zdiff – compare compressed files"}
 {"id": 304270, "section": "1", "name": "zdiff", "url": "/docs/linux/man/1-zdiff/", "title": "zdiff(1)", "description": "zcmp, zdiff – compare compressed files"}
 {"id": 304271, "section": "1", "name": "zegrep", "url": "/docs/linux/man/1-zegrep/", "title": "zegrep(1)", "description": "zgrep – search possibly compressed files for a regular expression"}
-{"id": 304272, "section": "1", "name": "zeisstopnm", "url": "/docs/linux/man/1-zeisstopnm/", "title": "zeisstopnm(1)", "description": "zeisstopnm – convert a Zeiss confocal file into a portable anymap"}
+{"id": 304272, "section": "1", "name": "zeisstopnm", "url": "/docs/linux/man/1-zeisstopnm/", "title": "zeisstopnm(1)", "description": "zeisstopnm – convert a Zeiss confocal file to PNM"}
 {"id": 304273, "section": "1", "name": "zeitgeist-daemon", "url": "/docs/linux/man/1-zeitgeist-daemon/", "title": "zeitgeist-daemon(1)", "description": "zeitgeist-daemon – D-Bus interface providing a log of activities"}
 {"id": 304274, "section": "1", "name": "zeitgeist-datahub", "url": "/docs/linux/man/1-zeitgeist-datahub/", "title": "zeitgeist-datahub(1)", "description": "zeitgeist-datahub – passive loggers for Zeitgeist"}
 {"id": 304275, "section": "1", "name": "zenity", "url": "/docs/linux/man/1-zenity/", "title": "zenity(1)", "description": "zenity – display GTK+ dialogs"}
@@ -46716,7 +46716,7 @@
 {"id": 341470, "section": "5", "name": "epylog-conf", "url": "/docs/linux/man/5-epylog-conf/", "title": "epylog-conf(5)", "description": "epylog.conf – epylog configuration"}
 {"id": 341471, "section": "5", "name": "epylog", "url": "/docs/linux/man/5-epylog/", "title": "epylog(5)", "description": "epylog.conf – epylog configuration"}
 {"id": 341472, "section": "5", "name": "esmtprc", "url": "/docs/linux/man/5-esmtprc/", "title": "esmtprc(5)", "description": "esmtprc – esmtp configuration file."}
-{"id": 341473, "section": "5", "name": "ethers", "url": "/docs/linux/man/5-ethers/", "title": "ethers(5)", "description": ""}
+{"id": 341473, "section": "5", "name": "ethers", "url": "/docs/linux/man/5-ethers/", "title": "ethers(5)", "description": "ethers – Ethernet address to IP number database"}
 {"id": 341474, "section": "5", "name": "etter", "url": "/docs/linux/man/5-etter/", "title": "etter(5)", "description": "etter.conf – Ettercap configuration file"}
 {"id": 341475, "section": "5", "name": "events", "url": "/docs/linux/man/5-events/", "title": "events(5)", "description": "events – format of event files used by the upstart init system"}
 {"id": 341476, "section": "5", "name": "expire-ctl", "url": "/docs/linux/man/5-expire-ctl/", "title": "expire-ctl(5)", "description": "expire.ctl – Configuration file for article expiration"}

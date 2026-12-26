@@ -5,42 +5,70 @@ name: "tifftopnm"
 section: "1"
 letter: "t"
 url: "/docs/linux/man/1-tifftopnm/"
-description: "tifftopnm – convert a TIFF file into a portable anymap"
+description: "tifftopnm – convert a TIFF file into a PNM image"
 ---
 
-<p> tifftopnm &#8211; convert a TIFF file into a portable anymap</p>
-<h2>SYNOPSIS</h2>
-<p> <code>tifftopnm</code> [<code>-alphaout=</code>{<i>alpha-filename</i>,<code>--</code>}] [<code>-headerdump</code>] [<code>-respectfillorder</code>] [<i>tiff-filename</i>] </p>
-<p> You may abbreviate any option to its shortest unique prefix. You may use two hyphens instead of one in options. You may separate an option and its value either by an equals sign or white space. </p>
-<h2>DESCRIPTION</h2>
-<p> Reads a TIFF file as input. Produces a portable anymap as output. The type of the output file depends on the input file &#8211; if it&#8217;s black &amp; white, generates a <i>pbm</i> file; if it&#8217;s grayscale, generates a <i>pgm</i> file; otherwise, a <i>ppm</i> file. The program tells you which type it is writing. </p>
-<p> This program cannot read every possible TIFF file &#8212; there are myriad variations of the TIFF format. However, it does understand monochrome and gray scale, RGB, RGBA (red/green/blue with alpha channel), CMYK (Cyan-Magenta-Yellow-Black ink color separation), and color palette TIFF files. An RGB file can have either single plane (interleaved) color or multiple plane format. The program reads 1-8 and 16 bit-per-sample input, the latter in either bigendian or littlendian encoding. Tiff directory information may also be either bigendian or littendian. </p>
-<p> One reason this program isn&#8217;t as general as TIFF programs often are is that it does not use the TIFFRGBAImageGet() function of the TIFF library to read TIFF files. Rather, it uses the more primitive TIFFReadScanLine() function and decodes it itself. </p>
-<p> There is no fundamental reason that this program could not read other kinds of TIFF files; the existing limitations are mainly because no one has asked for more. </p>
-<p> The PNM output has the same maxval as the Tiff input, except that if the Tiff input is colormapped (which implies a maxval of 65535) the PNM output has a maxval of 255. Though this may result in lost information, such input images hardly ever actually have more color resolution than a maxval of 255 provides and people often cannot deal with PNM files that have maxval &gt; 255. By contrast, a non-colormapped Tiff image that doesn&#8217;t need a maxval &gt; 255 doesn&#8217;t <i>have</i> a maxval &gt; 255, so when we see a non-colormapped maxval &gt; 255, we take it seriously and produce a matching output maxval. </p>
-<p> The <i>tiff-filename</i> argument names the regular file that contains the Tiff image. If you specify &quot;-&quot; or don&#8217;t specify this argument, <code>tfftopnm</code> uses Standard Input. In either case, the file must be seekable. That means no pipe, but any regular file is fine. </p>
-<h2>OPTIONS</h2>
-<dl>
-<dt><code>-alphaout=</code><i>alpha-filename</i></dt>
-<dd> <code>tifftopnm </code> creates a PGM (portable graymap) file containing the alpha channel values in the input image. If the input image doesn&#8217;t contain an alpha channel, the <i>alpha-filename</i> file contains all zero (transparent) alpha values. If you don&#8217;t specify <code>-alphaout</code>, <code>tifftopnm</code> does not generate an alpha file, and if the input image has an alpha channel, <code>tifftopnm</code> simply discards it. </dd>
-<p> If you specify <code>--</code> as the filename, <code>tifftopnm</code> writes the alpha output to Standard Output and discards the image. </p>
-<p> See <code><a href="/docs/linux/man/1-pnmcomp/">pnmcomp</a></code>(1) for one way to use the alpha output file.</p>
-<dt><code>-respectfillorder</code></dt>
-<dd> By default, <code>tifftopnm </code> ignores the &quot;fillorder&quot; tag in the TIFF input, which means it may incorrectly interpret the image. To make it follow the spec, use this option. For a lengthy but engaging discussion of why <code>tifftopnm</code> works this way and how to use the <code>-respectfillorder</code> option, see the note on fillorder below. </dd>
-<dt><code>-headerdump</code></dt>
-<dd> Dump TIFF file information to stderr. This information may be useful in debugging TIFF file conversion problems.</dd></dl>
-<p> All options can be abbreviated to their shortest unique prefix. </p>
-<h2>NOTES</h2>
-<h3>Fillorder</h3>
-<p> There is a piece of information in the header of a TIFF image called &quot;fillorder.&quot; The TIFF specification quite clearly states that this value tells the order in which bits are arranged in a byte in the description of the image&#8217;s pixels. There are two options, assuming that the image has a format where more than one pixel can be represented by a single byte: 1) the byte is filled from most signficant bit to least signficant bit going left to right in the image; and 2) the opposite. </p>
-<p> However, there is confusion in the world as to the meaning of fillorder. Evidence shows that some people believe it has to do with byte order when a single value is represented by two bytes. </p>
-<p> These people cause TIFF images to be created that, while they use a MSB-to-LSB fillorder, have a fillorder tag that says they used LSB-to-MSB. A program that properly interprets a TIFF image will not end up with the image that the author intended in this case. </p>
-<p> For a long time, <code>tifftopnm</code> did not understand fillorder itself and assumed the fillorder was MSB-to-LSB regardless of the fillorder tag in the TIFF header. And as far as I know, there is no legitimate reason to use a fillorder other than MSB-to-LSB. So users of <code>tifftopnm</code> were happily using those TIFF images that had incorrect fillorder tags. </p>
-<p> So that those users can continue to be happy, <code>tifftopnm</code> today continues to ignore the fillorder tag unless you tell it not to. (It does, however, warn you when the fillorder tag does not say MSB-to-LSB that the tag is being ignored). </p>
-<p> If for some reason you have a TIFF image that actually has LSB-to-MSB fillorder, and its fillorder tag correctly indicates that, you must use the <code>-respectfillorder</code> option on <code>tifftopnm</code> to get proper results. </p>
-<p> Examples of incorrect TIFF images are at <a href="ftp://weather.noaa.gov.">ftp://weather.noaa.gov.</a> They are apparently created by a program called <code>faxtotiff</code>. </p>
-<p> This note was written on January 1, 2002. </p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-pnmtotiff/">pnmtotiff</a></code>(1), <code><a href="/docs/linux/man/1-pnmtotiffcmyk/">pnmtotiffcmyk</a></code>(1), <code><a href="/docs/linux/man/1-pnmcomp/">pnmcomp</a></code>(1), <code><a href="/docs/linux/man/5-pnm/">pnm</a></code>(5)</p>
-<h2>AUTHOR</h2>
-<p> Derived by Jef Poskanzer from tif2ras.c, which is Copyright (c) 1990 by Sun Microsystems, Inc. Author: Patrick J. Naughton (naughton [at] wind.sun.com). </p>
+<p>tifftopnm – convert a TIFF file into a PNM image</p>
+ <h2>SYNOPSIS</h2>
+<p>tifftopnm</p><p>[-alphaout={alpha-filename,-}] [-headerdump] [-verbose] [-respectfillorder] [-byrow] [-orientraw] [tiff-filename]</p><h2>DESCRIPTION</h2>
+<p>This program is part of <b><a href="/docs/linux/man/1-netpbm/">Netpbm</a></b>(1).</p>
+<p><b>tifftopnm</b> reads a TIFF file as input and produces a PNM image as output. The type of the output file depends on the input file - if it's black and white, <b>tifftopnm</b> generates a PBM image; if it's grayscale, it generates a PGM image; otherwise, the output is PPM. The program tells you which type it is writing.</p>
+<p>If the TIFF file contains multiple images (multiple &quot;directories&quot;), <b>tifftopnm</b> generates a multi-image PNM output stream. Before Netpbm 10.27 (March 2005), however, it would just ignore all but the first input image.</p>
+<p>The <i>tiff-filename</i> argument names the file that contains the Tiff image. If you specify &quot;-&quot; or don't specify this argument, <b>tifftopnm</b> uses Standard Input.</p>
+<p>In either case, before Netpbm 10.70 (March 2015), the file must be seekable. That means no pipe, but any regular file is fine. In current Netpbm, the file need not be seekable, but if it isn't, <b>tifftopnm</b> creates a temporary regular file containing the entire image, so you must have resources for that (and it may defeat your reason for using a pipe).</p>
+ <h3>TIFF Capability</h3>
+<p><b>pamtotiff</b> uses the Libtiff.org TIFF library (or whatever equivalent you provide) to interpret the TIFF input. So the set of files it is able to interpret is determined mostly by that library.</p>
+<p>This program cannot read every possible TIFF file -- there are myriad variations of the TIFF format. However, it does understand monochrome and gray scale, RGB, RGBA (red/green/blue with transparency channel), CMYK (Cyan-Magenta-Yellow-Black ink color separation), and color palette TIFF files. An RGB file can have either single plane (interleaved) color or multiple plane format. The program reads 1-8 and 16 bit-per-sample input, the latter in either bigendian or littlendian encoding. Tiff directory information may also be either bigendian or littlendian.</p>
+<p>There are many TIFF formats that <b>tifftopnm</b> can read only if the image is small enough to fit in memory. <b>tifftopnm</b> uses the TIFF library's TIFFRGBAImageGet() function to process the TIFF image if it can get enough memory for TIFFRGBAImageGet() to store the whole image in memory at once (that's what TIFFRGBAImageGet() does). If not, <b>tifftopnm</b> uses a more primitive row-by-row conversion strategy using the raw data returned by TIFFReadScanLine() and native intelligence. That native intelligence does not know as many formats as TIFFRGBAImageGet() does. And certain compressed formats simply cannot be read with TIFFReadScanLine().</p>
+<p>Before Netpbm 10.11 (October 2002), <b>tifftopnm</b> never used TIFFRGBAImageGet(), so it could not interpret many of the formats it can interpret today.</p>
+<p>There is no fundamental reason that this program could not read other kinds of TIFF files even when they don't fit in memory all at once. The existing limitations are mainly because no one has asked for more.</p>
+ <h3>Output Image</h3>
+<p>The PNM output has the same maxval as the Tiff input, except that if the Tiff input is colormapped (which implies a maxval of 65535) the PNM output has a maxval of 255. Though this may result in lost information, such input images hardly ever actually have more color resolution than a maxval of 255 provides and people often cannot deal with PNM files that have maxval &gt; 255. By contrast, a non-colormapped Tiff image that doesn't need a maxval &gt; 255 doesn't <i>have</i> a maxval &gt; 255, so when <b>tifftopnm</b> sees a non-colormapped maxval &gt; 255, it takes it seriously and produces a matching output maxval.</p>
+<p>Another exception is where the TIFF maxval is greater than 65535, which is the maximum allowed by the Netpbm formats. In that case, <b>tifftopnm</b> uses a maxval of 65535, and you lose some information in the conversion.</p>
+ <h2>OPTIONS</h2>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>tifftopnm</b> recognizes the following command line options:</p>
+<p>You may abbreviate any option to its shortest unique prefix. You may use two hyphens instead of one in options. You may separate an option and its value either by an equals sign or white space.</p>
+
+<dl> 
+<dt><b>-alphaout=</b><i>alpha-filename</i></dt> 
+<dd><b>tifftopnm </b>creates a PGM file containing the alpha channel values in the input image. If the input image doesn't contain a transparency channel, the <i>alpha-filename</i> file contains all zero (transparent) transparency values. If you don't specify <b>-alphaout</b>, <p><b>tifftopnm</b> does not generate a transparency file, and if the input image has an transparency channel, <b>tifftopnm</b> simply discards it.</p> <p>If you specify <b>-</b> as the filename, <b>tifftopnm</b> writes the transparency output to Standard Output and discards the image.</p> <p>See <b><a href="/docs/linux/man/1-pamcomp/">pamcomp</a></b>(1) for one way to use the transparency output file.</p>  </dd> 
+<dt><b>-respectfillorder</b></dt> 
+<dd>By default, <b>tifftopnm </b> ignores the &quot;fillorder&quot; tag in the TIFF input, which means it may incorrectly interpret the image. To make it follow the spec, use this option. For a lengthy but engaging discussion of why <b>tifftopnm</b> works this way and how to use the <b>-respectfillorder</b> option, see the note on fillorder below.  </dd> 
+<dt><b>-byrow</b></dt> 
+<dd>This option can make <b>tifftopnm</b> run faster. <p><b>tifftopnm</b> has two ways to do the conversion from Tiff to PNM, using respectively two facilities of the TIFF library:</p>    </dd> 
+<dt>Whole Image</dt> 
+<dd>Decode the entire image into memory at once, using <b>TIFFRGBAImageGet()</b>, then convert to PNM and output row by row.  </dd> 
+<dt>Row By Row</dt> 
+<dd>Read, convert, and output one row at a time using <b>TIFFReadScanline()</b>   <p>Whole Image is preferable because the Tiff library does more of the work, which means it understands more of the Tiff format possibilities now and in the future. Also, some compressed TIFF formats don't allow you to extract an individual row.</p> <p>Row By Row uses far less memory, which means with large images, it can run in environments where Whole Image cannot and may also run faster. And because Netpbm code does more of the work, it's possible that it can be more flexible or at least give better diagnostic information if there's something wrong with the TIFF.</p> <p>The Netpbm native code may do something correctly that the TIFF library does incorrectly, or vice versa.</p> <p>In Netpbm, we stress function over performance, so by default we try Whole Image first, and if we can't get enough memory for the decoded image or <b>TIFFRGBAImageGet()</b> fails, we fall back to Row By Row. But if you specify the <b>-byrow</b> option, <b>tifftopnm</b> will not attempt Whole Image. If Row By Row does not work, it simply fails.</p> <p>See Color Separation (CMYK) TIFFs for a description of one way Row By Row makes a significant difference in your results.</p> <p>Whole Image costs you precision when your TIFF image uses more than 8 bits per sample. <b>TIFFRGBAImageGet()</b> converts the samples to 8 bits. <b>tifftopnm</b> then scales them back to maxval 65535, but the lower 8 bits of information is gone.</p> <p>In many versions of the TIFF library, <b>TIFFRGBAImageGet()</b> does not correctly interpret TIFF files in which the raster orientation is column-major (i.e. a row of the raster is a column of the image). With such a TIFF library and file, you must use <b>-byrow</b> to get correct output.</p> <p>Before Netpbm 10.11 (October 2002), <b>tifftopnm</b> always did Row By Row. Netpbm 10.12 always tried Whole Image first. <b>-byrow</b> came in with Netpbm 10.13 (January 2003).</p>  </dd> 
+<dt><b>-orientraw</b></dt> 
+<dd>A TIFF stream contains raster data which can be arranged in the stream various ways. Most commonly, it is arranged by rows, with the top row first, and the pixels left to right within each row, but many other orientations are possible. <p>The common orientation is the same one the Netpbm formats use, so <b>tifftopnm</b> can do its jobs quite efficiently when the TIFF raster is oriented that way.</p> <p>But if the TIFF raster is oriented any other way, it can take a considerable amount of processing for <b>tifftopnm</b> to convert it to Netpbm format.</p> <p><b>-orientraw</b> says to produce an output image that represents the raw raster in the TIFF stream rather than the image the TIFF stream is supposed to represent. In the output, the top left corner corresponds to the start of the TIFF raster, the next pixel to the right is the next pixel in the TIFF raster, etc. <b>tifftopnm</b> can do this easily, but you don't get the right image out. You can use <b>pamflip</b> to turn the output into the image the TIFF stream represents (but if you do that, you pretty much lose the benefit of <b>-orientraw</b>).</p> <p>With this option, <b>tifftopnm</b> always uses the Row By Row method (see <b>-byrow</b>).</p> <p>This option was new in Netpbm 10.42 (March 2008). Before that, <b>tifftopnm</b> generally produces arbitrary results with TIFF images that have an orientation other than the common one.</p>  </dd> 
+<dt><b>-verbose</b></dt> 
+<dd>Print extra messages to Standard Error about the conversion.  </dd> 
+<dt><b>-headerdump</b></dt> 
+<dd>Also dump TIFF file information to stderr. This information may be useful in debugging TIFF file conversion problems.    </dd>
+</dl> <h2>NOTES</h2> <h3>Fillorder</h3>
+<p>There is a piece of information in the header of a TIFF image called &quot;fillorder.&quot; The TIFF specification quite clearly states that this value tells the order in which bits are arranged in a byte in the description of the image's pixels. There are two options, assuming that the image has a format where more than one pixel can be represented by a single byte: 1) the byte is filled from most significant bit to least significant bit going left to right in the image; and 2) the opposite.</p>
+<p>However, there is confusion in the world as to the meaning of fillorder. Evidence shows that some people believe it has to do with byte order when a single value is represented by two bytes.</p>
+<p>These people cause TIFF images to be created that, while they use a MSB-to-LSB fillorder, have a fillorder tag that says they used LSB-to-MSB. A program that properly interprets a TIFF image will not end up with the image that the author intended in this case.</p>
+<p>For a long time, <b>tifftopnm</b> did not understand fillorder itself and assumed the fillorder was MSB-to-LSB regardless of the fillorder tag in the TIFF header. And as far as I know, there is no legitimate reason to use a fillorder other than MSB-to-LSB. So users of <b>tifftopnm</b> were happily using those TIFF images that had incorrect fillorder tags.</p>
+<p>So that those users can continue to be happy, <b>tifftopnm</b> today continues to ignore the fillorder tag unless you tell it not to. (It does, however, warn you when the fillorder tag does not say MSB-to-LSB that the tag is being ignored).</p>
+<p>If for some reason you have a TIFF image that actually has LSB-to-MSB fillorder, and its fillorder tag correctly indicates that, you must use the <b>-respectfillorder</b> option on <b>tifftopnm</b> to get proper results.</p>
+<p>Examples of incorrect TIFF images are at <a href="ftp://weather.noaa.gov.">ftp://weather.noaa.gov.</a> They are apparently created by a program called <b>faxtotiff</b>.</p>
+<p>This note was written on January 1, 2002.</p>
+
+ <h3>Color Separation (CMYK) TIFFs</h3>
+<p>Some TIFF images contain color information in CMYK form, whereas PNM images use RGB. There are various formulas for converting between these two forms, and <b>tifftopnm</b> can use either of two.</p>
+<p>The TIFF library (Version 3.5.4 from libtiff.org) uses Y=(1-K)*(1-B) (similar for R and G) in its TIFFRGBAImageGet() service. When <b>tifftopnm</b> works in Whole Image mode, it uses that service, so that's the conversion you get.</p>
+<p>But when <b>tifftopnm</b> runs in Row By Row mode, it does not use TIFFRGBAImageGet(), and you get what appears to be more useful: Y=1-(B+K). This is the inverse of what <b>pnmtotiffcmyk</b> does.</p>
+<p>See the <b>-byrow</b> option for more information on Whole Image versus Row By Row mode.</p>
+<p>Before Netpbm 10.21 (March 2004), <b>tifftopnm</b> used the Y=(1-K)*(1-B) formula always.</p>
+
+ <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-pnmtotiff/">pnmtotiff</a></b>(1), <b><a href="/docs/linux/man/1-pnmtotiffcmyk/">pnmtotiffcmyk</a></b>(1), <b><a href="/docs/linux/man/1-pamcomp/">pamcomp</a></b>(1), <b>pnm</b>(1)</p>
+ <h2>AUTHOR</h2>
+<p>Derived by Jef Poskanzer from tif2ras.c, which is Copyright (c) 1990 by Sun Microsystems, Inc. Author: Patrick J. Naughton (<i>naughton@wind.sun.com</i>).</p> <h2>DOCUMENT SOURCE</h2>
+<p>This manual page was generated by the Netpbm tool 'makeman' from HTML source. The master documentation is at</p>
+<dl> 
+ 
+<dd><b>http://netpbm.sourceforge.net/doc/tifftopnm.html</b></dd>
+</dl>
