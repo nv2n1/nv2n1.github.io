@@ -4,25 +4,16 @@ name: "mongoc_bulk_operation_insert"
 section: "3"
 letter: "m"
 url: "/docs/linux/man/3-mongoc_bulk_operation_insert/"
-description: "mongoc_bulk_operation_insert() – None"
+description: "mongoc_bulk_operation_insert"
 ---
 
-<p>mongoc_bulk_operation_insert() &#8211; None</p>
-<h2>Synopsis</h2>
-<pre>
-void
+<pre><code>void
 mongoc_bulk_operation_insert (mongoc_bulk_operation_t *bulk,
-                              const bson_t            *document);
-</pre>
-<p> Queue an insert of a single document into a bulk operation. The insert is not performed until <code><a href="/docs/linux/man/3-mongoc_bulk_operation_execute/">mongoc_bulk_operation_execute</a>(3)</code> is called. </p>
-<h2>Parameters</h2>
-<dl COMPACT>
-<dt><code>bulk</code></dt>
-<dd> A <code>mongoc_bulk_operation_t</code> \&amp;.</dd></dl>
-<dl COMPACT>
-<dt><code>document</code></dt>
-<dd> A <code>bson_t</code> \&amp;.</dd></dl>
-<h2>Errors</h2>
-<p> Errors are propagated via <code><a href="/docs/linux/man/3-mongoc_bulk_operation_execute/">mongoc_bulk_operation_execute</a>(3)</code> \&amp;. </p>
-<h2>Colophon</h2>
-<p> This page is part of MongoDB C Driver. Please report any bugs at <a rel="nofollow" href="https://jira.mongodb.org/browse/CDRIVER.">https://jira.mongodb.org/browse/CDRIVER.</a></p>
+                              const bson_t *document);</code></pre><p>Queue an insert of a single document into a bulk operation. The insert is not performed until mongoc_bulk_operation_execute() is called.</p><p>This function is superseded by mongoc_bulk_operation_insert_with_opts().</p><h2>PARAMETERS</h2> <ul> <li><b>bulk</b>: A mongoc_bulk_operation_t.</li> <li><b>document</b>: A <b>bson_t</b> &lt;https://www.mongoc.org/libbson/current/bson_t.html&gt;.</li>
+</ul><h2>ERRORS</h2>
+<p>Errors are propagated via mongoc_bulk_operation_execute().</p>
+<p><b>See also:</b></p> <pre>Bulk Write Operations &lt;https://www.mongodb.com/docs/languages/c/c-driver/current/libmongoc/guides/bulk/&gt;</pre>
+
+<h2>Author</h2>
+<p>MongoDB, Inc</p> <h2>Copyright</h2>
+<p>2009-present, MongoDB, Inc.</p>
