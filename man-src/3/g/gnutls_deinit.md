@@ -8,24 +8,19 @@ url: "/docs/linux/man/3-gnutls_deinit/"
 description: "gnutls_deinit – API function"
 ---
 
-<p> gnutls_deinit &#8211; API function</p>
-<h2>SYNOPSIS</h2>
-<p> <code>#include &lt;gnutls/gnutls.h&gt;</code> </p>
-<p> <code>void gnutls_deinit(gnutls_session_t </code><i>session</i><code>);</code></p>
-<h2>ARGUMENTS</h2>
-<dl>
-<dt>gnutls_session_t session</dt>
-<dd> is a <code>gnutls_session_t</code> structure.</dd></dl>
-<h2>DESCRIPTION</h2>
-<p> This function clears all buffers associated with the <i>session</i> . This function will also remove session data from the session database if the session was terminated abnormally.</p>
-<h2>REPORTING BUGS</h2>
-<p> Report bugs to &lt;bugs [at] gnutls.org&gt;.<br/>
- Home page: <a rel="nofollow" href="http://www.gnutls.org">http://www.gnutls.org</a> </p>
-<h2>COPYRIGHT</h2>
-<p> Copyright &#169; 2001-2014 Free Software Foundation, Inc..<br/>
- Copying and distribution of this file, with or without modification, are permitted in any medium without royalty provided the copyright notice and this notice are preserved.</p>
-<h2>SEE ALSO</h2>
-<p> The full documentation for <code>gnutls</code> is maintained as a Texinfo manual. If the /usr/share/doc/gnutls/ directory does not contain the HTML form visit <code></p>
-<dl>
-<dt><a rel="nofollow" href="http://www.gnutls.org/manual/">http://www.gnutls.org/manual/</a></dt>
-<dd> </code></dd></dl>
+<p>gnutls_deinit – API function</p> <h2>SYNOPSIS</h2>
+<pre><code>#include &lt;gnutls/gnutls.h&gt;
+void gnutls_deinit(gnutls_session_t session);</code></pre><h2>ARGUMENTS</h2>
+<dl> 
+<dt>gnutls_session_t session</dt> 
+<dd>is a <b>gnutls_session_t</b> type.</dd>
+</dl> <h2>DESCRIPTION</h2>
+<p>This function clears all buffers associated with the <i>session</i> . This function will also remove session data from the session database if the session was terminated abnormally.</p> <h2>REPORTING BUGS</h2>
+<p>Report bugs to &lt;bugs@gnutls.org&gt;. <br/> Home page: https://www.gnutls.org</p>
+ <h2>COPYRIGHT</h2>
+<p>Copyright © 2001-2023 Free Software Foundation, Inc., and others. <br/> Copying and distribution of this file, with or without modification, are permitted in any medium without royalty provided the copyright notice and this notice are preserved.</p> <h2>SEE ALSO</h2>
+<p>The full documentation for <b>gnutls</b> is maintained as a Texinfo manual. If the /usr/share/doc/gnutls/ directory does not contain the HTML form visit</p>
+<dl> 
+<dt>https://www.gnutls.org/manual/</dt> 
+
+</dl>
