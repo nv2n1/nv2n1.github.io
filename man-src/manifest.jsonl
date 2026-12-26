@@ -29924,7 +29924,7 @@
 {"id": 322700, "section": "3", "name": "gnutls_pkcs12_verify_mac", "url": "/docs/linux/man/3-gnutls_pkcs12_verify_mac/", "title": "gnutls_pkcs12_verify_mac(3)", "description": "gnutls_pkcs12_verify_mac – API function"}
 {"id": 322701, "section": "3", "name": "gnutls_pkcs7_deinit", "url": "/docs/linux/man/3-gnutls_pkcs7_deinit/", "title": "gnutls_pkcs7_deinit(3)", "description": "gnutls_pkcs7_deinit – API function"}
 {"id": 322702, "section": "3", "name": "gnutls_pkcs7_delete_crl", "url": "/docs/linux/man/3-gnutls_pkcs7_delete_crl/", "title": "gnutls_pkcs7_delete_crl(3)", "description": "gnutls_pkcs7_delete_crl – API function"}
-{"id": 322703, "section": "3", "name": "gnutls_pkcs7_delete_crt", "url": "/docs/linux/man/3-gnutls_pkcs7_delete_crt/", "title": "gnutls_pkcs7_delete_crt(3)", "description": ""}
+{"id": 322703, "section": "3", "name": "gnutls_pkcs7_delete_crt", "url": "/docs/linux/man/3-gnutls_pkcs7_delete_crt/", "title": "gnutls_pkcs7_delete_crt(3)", "description": "gnutls_pkcs7_delete_crt – API function"}
 {"id": 322704, "section": "3", "name": "gnutls_pkcs7_export", "url": "/docs/linux/man/3-gnutls_pkcs7_export/", "title": "gnutls_pkcs7_export(3)", "description": "gnutls_pkcs7_export – API function"}
 {"id": 322705, "section": "3", "name": "gnutls_pkcs7_export2", "url": "/docs/linux/man/3-gnutls_pkcs7_export2/", "title": "gnutls_pkcs7_export2(3)", "description": "gnutls_pkcs7_export2 – API function"}
 {"id": 322706, "section": "3", "name": "gnutls_pkcs7_get_crl_count", "url": "/docs/linux/man/3-gnutls_pkcs7_get_crl_count/", "title": "gnutls_pkcs7_get_crl_count(3)", "description": "gnutls_pkcs7_get_crl_count – API function"}
