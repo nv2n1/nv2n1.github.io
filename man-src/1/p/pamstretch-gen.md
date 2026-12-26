@@ -16,7 +16,7 @@ description: "pamstretch-gen – use pamstretch and pamscale to scale by non-int
 <p><b>pamstretch-gen</b> uses the <b>-dropedge</b> option on <b>pamstretch</b>.</p>
 
  <h2>OPTIONS</h2>
-<p>There are no command line options defined specifically for <b>pamstretch-gen</b>, but it recognizes the options common to all programs based on libnetpbm (See <a href="index.html#commonoptions"> <br/> Common Options</a> .)</p>
+<p>There are no command line options defined specifically for <b>pamstretch-gen</b>, but it recognizes the options common to all programs based on libnetpbm (See Common Options .)</p>
 <p>The Netpbm global options <b>-quiet</b> and <b>-plain</b> did not exist on <b>pamstretch-gen</b> prior to version 10.86 (March 2019). <b>-quiet</b> did not work until version 10.91 (June 2020).</p>
 
  <h2>SEE ALSO</h2>

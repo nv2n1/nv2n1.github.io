@@ -42,7 +42,7 @@ description: "pamtotiff – convert a Netpbm image to a TIFF file"
  <h3>TIFF Capability</h3>
 <p><b>pamtotiff</b> uses the Libtiff.org TIFF library (or whatever equivalent you provide) to generate the TIFF output. Details of the format it produces are therefore controlled by that library.</p>
  <h2>OPTIONS</h2>
-<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>pamtotiff</b> recognizes the following command line options:</p>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>pamtotiff</b> recognizes the following command line options:</p>
  <h3>Compression</h3>
 <p>By default, <b>pamtotiff</b> creates a TIFF file with no compression. This is your best bet most of the time. If you want to try another compression scheme or tweak some of the other even more obscure output options, there are a number of options which to play.</p>
 <p>Before Netpbm 8.4 (April 2000), the default was to use LZW compression. But then new releases of the TIFF library started omitting the LZW compression capability because of concern about patents on LZW. So since then, the default has been no compression. The LZW patents have now expired and new TIFF libraries do LZW, but the <b>pamtotiff</b> behavior remains the same for compatibility with older TIFF libraries and applications of <b>pamtotiff</b>.</p>

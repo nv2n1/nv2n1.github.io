@@ -16,7 +16,7 @@ description: "pbmtoepsi – convert a PBM image to an encapsulated PostScript st
 <p><b>pbmtoepsi</b> assumes the PBM input describes a whole output page, with one pixel on the page corresponding to one PBM pixel. It detects white borders in the image and generates Postscript output that contains a Bounding Box statement to describe the location of the principal image (the image excluding the white borders) on the page and thus does not include the borders in the raster part of the Postscript output.</p>
 <p>There is no <b>epsitopbm</b> tool - this transformation is one way.</p>
  <h2>OPTIONS</h2>
-<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>pbmtoepsi</b> recognizes the following command line options:</p>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>pbmtoepsi</b> recognizes the following command line options:</p>
 
 <dl> 
 <dt><b>-dpi=</b><i>N</i>[<b>x</b><i>N</i>]</dt> 

@@ -17,7 +17,7 @@ description: "pbmtoescp2 – convert a PBM image to a ESC/P2 printer file"
 <p>The printed output has one pixel for each pixel of the input image, except that it is padded up to the stripe size (see <b>-stripeheight</b> option) vertically and to a multiple of 8 columns horizontally. Before Netpbm 10.72 (September 2015), the output is instead truncated to those boundaries.</p>
 <p>Input is read from file <i>pbmfile</i> if specified, otherwise from stdin. Output is written to stdout.</p>
  <h2>OPTIONS</h2>
-<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>pbmtoescp2</b> recognizes the following command line options:</p>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>pbmtoescp2</b> recognizes the following command line options:</p>
 
 <dl> 
 <dt><b>-compress=</b><i>compressionmode</i></dt> 

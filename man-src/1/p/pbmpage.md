@@ -27,7 +27,7 @@ description: "pbmpage – create a one page test pattern for printing"
 <dt><b>3</b></dt> 
 <dd>Two diagonal line segments, one starting at the upper left corner of the page, the other starting from the lower right corner of the page. Both extend 1/2&quot; toward the center of the page at 45 degrees.   </dd>
 </dl> <h2>OPTIONS</h2>
-<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>pbmpage</b> recognizes the following command line option:</p>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>pbmpage</b> recognizes the following command line option:</p>
 
 <dl> 
 <dt><b>-a4</b></dt> 

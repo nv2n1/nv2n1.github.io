@@ -16,7 +16,7 @@ description: "pamtopam – copy PAM image"
 <p>Even that is of limited usefulness because of the fact that almost any program to which you would feed the resulting PAM image could also just take the original image directly. However, sometimes you really want a true PAM image.</p>
 <p>You can do a more general job of translating PAM/PNM to PAM with <b>pamchannel</b>.</p>
  <h2>OPTIONS</h2>
-<p>There are no command line options defined specifically for <b>pamtopam</b>, but it recognizes the options common to all programs based on libnetpbm (See <a href="index.html#commonoptions"> <br/> Common Options</a> .)</p>
+<p>There are no command line options defined specifically for <b>pamtopam</b>, but it recognizes the options common to all programs based on libnetpbm (See Common Options .)</p>
  <h2>SEE ALSO</h2>
 <p><b><a href="/docs/linux/man/1-pamtopnm/">pamtopnm</a></b>(1), <b><a href="/docs/linux/man/1-ppmtoppm/">ppmtoppm</a></b>(1), <b><a href="/docs/linux/man/1-pgmtopgm/">pgmtopgm</a></b>(1), <b>pam</b>(1), <b>pnm</b>(1), <b>ppm</b>(1), <b>pgm</b>(1), <b>pbm</b>(1)</p>
  <h2>HISTORY</h2>

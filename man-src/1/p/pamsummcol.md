@@ -21,7 +21,7 @@ description: "pamsummcol – summarize (sum, average, etc) a Netpbm image by col
 <p><b>pamsummcol</b> performs the operation on the actual sample values, not on the light intensities represented by them in the case that the image is a PGM or PPM image or PAM equivalent. You can use <b>pnmgamma</b> to convert such an image to one with samples proportional to light intensity, and then use <b>pamsummcol</b> on the result.</p>
 <p>You can achieve the same thing as <b>pamsummcol -mean</b> with <b>pamscale</b>. Just scale vertically to a single row, without scaling horizontally at all. Use the pixel mixing method.</p>
  <h2>OPTIONS</h2>
-<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>pamsummcol</b> recognizes the following command line options:</p>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>pamsummcol</b> recognizes the following command line options:</p>
 <p>You must specify exactly one of <b>-sum</b>, <b>-mean</b>, <b>-min</b>, or <b>-max</b>.</p>
 
 <dl> 

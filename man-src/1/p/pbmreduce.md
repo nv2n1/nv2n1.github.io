@@ -16,7 +16,7 @@ description: "pbmreduce – read a PBM image and reduce it N times"
 <p><b>pbmreduce</b> duplicates a lot of the functionality of <b>pamditherbw</b>; you could do something like pamscale | pamditherbw, but <b>pbmreduce</b> is a lot faster.</p>
 <p>You can use <b>pbmreduce</b> to &quot;re-halftone&quot; an image. Let's say you have a scanner that only produces black&amp;white, not grayscale, and it does a terrible job of halftoning (most b&amp;w scanners fit this description). One way to fix the halftoning is to scan at the highest possible resolution, say 300 dpi, and then reduce by a factor of three or so using <b>pbmreduce</b>. You can even correct the brightness of an image, by using the <b>-value</b> option.</p>
  <h2>OPTIONS</h2>
-<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>pbmreduce</b> recognizes the following command line options:</p>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>pbmreduce</b> recognizes the following command line options:</p>
 
 <dl> 
 <dt><b>-threshold</b></dt> 

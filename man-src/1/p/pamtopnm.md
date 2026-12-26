@@ -20,7 +20,7 @@ description: "pamtopnm – convert PAM image to PBM, PGM, or PPM"
 
 <p>As with any Netpbm program that reads PAM images, <b>pamtopnm</b> also reads PNM images as if they were PAM. In that case, <b>pamtopnm</b>'s function reduces to simply copying the input to the output. But this can be useful in a program that doesn't know whether its input is PAM or PNM but needs to feed it to a program that only recognizes PNM.</p>
  <h2>OPTIONS</h2>
-<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>pamtopnm</b> recognizes the following command line option:</p>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>pamtopnm</b> recognizes the following command line option:</p>
 
 <dl> 
 <dt><b>-assume</b></dt> 

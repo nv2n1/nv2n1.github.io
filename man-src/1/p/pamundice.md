@@ -15,7 +15,7 @@ description: "pamundice – combine grid of images (tiles) into one"
     $ pamundice myimage_part_%2a -across=13 -hoverlap=9
 
 </pre>
-<p>See <a href="pamdice.html#example">pamdice</a> for more examples.</p>
+<p>See pamdice for more examples.</p>
  <h2>SYNOPSIS</h2>
 <p>pamundice</p><p>{ [-across=n]</p><p>[-down=n] , -indexfile=pamfilename }</p><p>[-hoverlap=pixels]</p><p>[-voverlap=pixels]</p><p>[-verbose]</p><p>{input_filename_pattern, -listfile=textfilename}</p><p>You can use the minimum unique abbreviation of the options. You can use two hyphens instead of one. You can separate an option name from its value with white space instead of an equals sign.</p><h2>DESCRIPTION</h2>
 <p>This program is part of <b><a href="/docs/linux/man/1-netpbm/">Netpbm</a></b>(1).</p>
@@ -59,7 +59,7 @@ description: "pamundice – combine grid of images (tiles) into one"
 <p>Note that a pattern with no %d or no %a effects a replication.</p>
 
  <h2>OPTIONS</h2>
-<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>pamundice</b> recognizes the following command line options:</p>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>pamundice</b> recognizes the following command line options:</p>
 
 <dl> 
 <dt><b>-across=</b><i>N</i></dt> 

@@ -17,7 +17,7 @@ description: "pamwipeout – replace detail with smooth gradient from one edge t
  <h2>PARAMETERS</h2>
 <p><b></b><i>Filename</i><b></b><i> is the name of the input file. If you don't</i> <i>specify this, </i><b>pamwipeout</b><i> reads the image from Standard Input.</i></p>
  <h2>OPTIONS</h2>
-<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>pamwipeout</b> recognizes the following command line options:</p>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>pamwipeout</b> recognizes the following command line options:</p>
 
 <dl> 
 <dt><b>-tb</b> | <b>-lr</b></dt> 

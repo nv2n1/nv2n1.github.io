@@ -22,7 +22,7 @@ description: "pamstretch – scale up a PNM or PAM image by interpolating betwee
 <p>Before Netpbm 10.86 (March 2019), 1 was not a valid value.</p>
 
  <h2>OPTIONS</h2>
-<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>pamstretch</b> recognizes the following command line options:</p>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>pamstretch</b> recognizes the following command line options:</p>
 
 <dl> 
 <dt><b>-xscale=</b><i>X</i></dt> 

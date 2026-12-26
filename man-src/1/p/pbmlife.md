@@ -15,7 +15,7 @@ description: "pbmlife – apply Conway's rules of Life to a PBM image"
 <p><b>pbmlife</b> reads a PBM image as input, applies the rules of Life to it for one generation, and produces a PBM image as output.</p>
 <p>A white pixel in the image is interpreted as a live beastie, and a black pixel as an empty space.</p>
  <h2>OPTIONS</h2>
-<p>There are no command line options defined specifically for <b>pbmlife</b>, but it recognizes the options common to all programs based on libnetpbm (See <a href="index.html#commonoptions"> <br/> Common Options</a> .)</p>
+<p>There are no command line options defined specifically for <b>pbmlife</b>, but it recognizes the options common to all programs based on libnetpbm (See Common Options .)</p>
  <h2>SEE ALSO</h2>
 <p><b>pbm</b>(1)</p>
  <h2>AUTHOR</h2>

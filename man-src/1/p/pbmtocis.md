@@ -15,7 +15,7 @@ description: "pbmtocis – convert a PBM image to a CompuServe RLE image"
 <p><b>pbmtocis</b> reads a PBM image as input and produces a CompuServe RLE image as output.</p>
 <p>A CompuServe RLE image can be either 128 x 96 pixels or 256 x 192 pixels. Anything in excess on the right or bottom is cropped. If width or height is insufficient, padding is added on the right or bottom. For better control of the size adjustment use <b>pamcut</b> or <b>pnmpad</b>.</p>
  <h2>OPTIONS</h2>
-<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>pbmtocis</b> recognizes the following command line options:</p>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>pbmtocis</b> recognizes the following command line options:</p>
 
 <dl> 
 <dt><b>-i</b></dt> 

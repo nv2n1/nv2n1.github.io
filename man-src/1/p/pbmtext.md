@@ -25,7 +25,7 @@ description: "pbmtext – render text into a PBM image"
 <p><b>pbmtextps</b> does the same thing as <b>pbmtext</b>, but uses Ghostscript to generate the characters, which means you can use Postscript fonts. But it also means you have to have Ghostscript installed and it isn't as fast. Also, <b>pbmtextps</b> generates only one line of text, whereas <b>pbmtext</b> can create multiple lines.</p>
 <p><b>pbmtext</b> is meant for simple text. If you're working with a <i>document</i>, you would be better off using a document formatting program to &quot;print&quot; to a Postscript file, then feeding that Postscript to <b>pstopnm</b>.</p>
  <h2>OPTIONS</h2>
-<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>pbmtext</b> recognizes the following command line options:</p>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>pbmtext</b> recognizes the following command line options:</p>
 
 <dl> 
 <dt><b>-wchar</b></dt> 

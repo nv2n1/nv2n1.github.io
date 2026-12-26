@@ -14,11 +14,11 @@ description: "pamtodjvurle – convert a Netpbm image to DjVu Color RLE format"
 <p>This program is part of <b><a href="/docs/linux/man/1-netpbm/">Netpbm</a></b>(1).</p>
 <p><b>pamtodjvurle</b> reads a Netpbm image (PNM or PAM equivalent of PNM) as input and produces DjVu Color RLE format as output.</p>
  <h2>OPTIONS</h2>
-<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>pamtodjvurle</b> recognizes the following command line option:</p>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>pamtodjvurle</b> recognizes the following command line option:</p>
 
 <dl> 
 <dt><b>-transparent</b> <i>colorname</i></dt> 
-<dd>This option indicates which color in the image should be considered transparent. <p>Specify the color (<i>color</i>) as described for the <a href="libnetpbm_image.html#colorname">argument of the <b>pnm_parsecolor()</b> library routine</a> .</p> <p>Default is &quot;white&quot;.</p>   </dd>
+<dd>This option indicates which color in the image should be considered transparent. <p>Specify the color (<i>color</i>) as described for the argument of the <b>pnm_parsecolor()</b> library routine .</p> <p>Default is &quot;white&quot;.</p>   </dd>
 </dl> <h2>SEE ALSO</h2>
 <p><b><a href="/docs/linux/man/1-pbmtodjvurle/">pbmtodjvurle</a></b>(1) <b>pam</b>(1)</p>
  <h2>HISTORY</h2>

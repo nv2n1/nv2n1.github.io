@@ -19,7 +19,7 @@ description: "pbmtoepson – convert a PBM image into Epson printer graphics"
 <p>The Epson printer protocols are described in Epson's protocol specification.</p>
 <p>Note that there is no epsontopbm tool - this transformation is one way.</p>
  <h2>OPTIONS</h2>
-<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>pbmtoepson</b> recognizes the following command line options:</p>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>pbmtoepson</b> recognizes the following command line options:</p>
 
 <dl> 
 <dt><b>-protocol=</b>{<b>escp9</b>|<b>escp</b>}</dt> 

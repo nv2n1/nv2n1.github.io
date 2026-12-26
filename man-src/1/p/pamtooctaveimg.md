@@ -21,7 +21,7 @@ description: "pamtooctaveimg – convert a Netpbm image to a GNU Octave image"
 <p>See the <a href="http://www.gnu.org/software/octave/doc/interpreter/Image-Processing.html#Image-Processing"> <br/> Image Processing chapter</a> of the GNU Octave manual for details.</p>
 <p><b>pamtooctaveimg</b> writes the output Octave image to Standard Output.</p>
  <h2>OPTIONS</h2>
-<p>There are no command line options defined specifically for <b>pamtooctaveimg</b>, but it recognizes the options common to all programs based on libnetpbm (See <a href="index.html#commonoptions"> <br/> Common Options</a> .)</p>
+<p>There are no command line options defined specifically for <b>pamtooctaveimg</b>, but it recognizes the options common to all programs based on libnetpbm (See Common Options .)</p>
  <h2>ARGUMENTS</h2>
 <p><i>netpbmfile</i> is the name of the file containing the input PNM or PAM image, or <b>-</b> to indicate Standard Input. If you don't specify <i>netpbmfile</i>, the input is from Standard Input. <b>pamtooctaveimg</b> converts only the first image in the input stream.</p>
  <h2>EXAMPLES</h2>

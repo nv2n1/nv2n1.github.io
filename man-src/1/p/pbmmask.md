@@ -36,7 +36,7 @@ description: "pbmmask – create a mask bitmap from a regular bitmap"
 </pre>
 <p>An interesting variation on this is to pipe the mask through <i>pnmsmooth</i> before using it. This makes the boundary between the two images less sharp.</p>
  <h2>OPTIONS</h2>
-<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>pbmmask</b> recognizes the following command line option:</p>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>pbmmask</b> recognizes the following command line option:</p>
 
 <dl> 
 <dt><b>-expand</b></dt> 

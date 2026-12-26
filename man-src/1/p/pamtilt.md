@@ -27,7 +27,7 @@ description: "pamtilt – print the tilt angle of a PGM file"
 <p><b>pamtilt</b> operates on the first plane of the input image, which is either PNM or PAM, and ignores any other planes. Ordinarily, the input is PGM or GRAYSCALE PAM, so there is only one plane.</p>
 <p><b>pamtilt</b> works on bilevel (PBM, BLACKANDWHITE PAM) images as well as grayscale, but you will minimize artifacts if you scan and rotate in grayscale before you apply a threshold to make a bilevel image.</p>
  <h2>OPTIONS</h2>
-<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>pamtilt</b> recognizes the following command line options:</p>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>pamtilt</b> recognizes the following command line options:</p>
 
 <dl> 
 <dt><b>-angle=</b><i>maxangle</i></dt> 

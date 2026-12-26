@@ -22,11 +22,11 @@ description: "pamtosvg – convert a Netpbm image to a SVG (Scalable Vector Grap
 <p>For more information on SVG, see <a href="http://www.w3.org/Graphics/SVG/">the Worldwide Web Consortium's SVG web page</a> .</p>
 
  <h2>OPTIONS</h2>
-<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>pamtosvg</b> recognizes the following command line options:</p>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>pamtosvg</b> recognizes the following command line options:</p>
 
 <dl> 
 <dt><b>-background-color=</b><i>colorname</i></dt> 
-<dd>Treat the specified color as the background color and ignore it. <p>If you don't specify this option, <b>pamtosvg</b> does not recognize any background color.</p> <p>Specify the color (<i>colorname</i>) as described for the <a href="libnetpbm_image.html#colorname">argument of the <b>pnm_parsecolor()</b> library routine</a> .</p>  </dd> 
+<dd>Treat the specified color as the background color and ignore it. <p>If you don't specify this option, <b>pamtosvg</b> does not recognize any background color.</p> <p>Specify the color (<i>colorname</i>) as described for the argument of the <b>pnm_parsecolor()</b> library routine .</p>  </dd> 
 <dt><b>-centerline</b></dt> 
 <dd>Trace an object's centerline. <p>By default, <b>pamtosvg</b> traces an object's outline.</p>  </dd> 
 <dt><b>-corner-always-threshold=</b><i>angle</i></dt> 

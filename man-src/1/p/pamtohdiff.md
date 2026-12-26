@@ -20,7 +20,7 @@ description: "pamtohdiff – convert PAM image to horizontal difference image"
 <p>You can use <b>hdifftopam</b> to recover the original image from a horizontal difference image PAM.</p>
 
  <h2>OPTIONS</h2>
-<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>pamtohdiff</b> recognizes the following command line option:</p>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>pamtohdiff</b> recognizes the following command line option:</p>
 
 <dl> 
 <dt><b>-verbose</b></dt> 

@@ -33,7 +33,7 @@ description: "pbmclean – despeckle a PBM image"
 <p>Extended mode was new in Netpbm 10.56 (September 2011).</p>
 
  <h2>OPTIONS</h2>
-<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>pbmclean</b> recognizes the following command line options:</p>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>pbmclean</b> recognizes the following command line options:</p>
 
 <dl> 
 <dt><b>-black</b></dt> 

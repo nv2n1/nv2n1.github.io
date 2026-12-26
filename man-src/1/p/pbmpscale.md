@@ -15,7 +15,7 @@ description: "pbmpscale – enlarge a PBM image with edge smoothing"
 <p><b>pbmpscale</b> reads a PBM image as input, and outputs a PBM image enlarged N times. <b>pbmpscale</b> does this enlargement by pixel replication, with some additional smoothing of corners and edges.</p>
 
  <h2>OPTIONS</h2>
-<p>There are no command line options defined specifically for <b>pbmpscale</b>, but it recognizes the options common to all programs based on libnetpbm (See <a href="index.html#commonoptions"> <br/> Common Options</a> .)</p>
+<p>There are no command line options defined specifically for <b>pbmpscale</b>, but it recognizes the options common to all programs based on libnetpbm (See Common Options .)</p>
  <h2>SEE ALSO</h2>
 <p><b><a href="/docs/linux/man/1-pamenlarge/">pamenlarge</a></b>(1), <b><a href="/docs/linux/man/1-pamscale/">pamscale</a></b>(1), <b><a href="/docs/linux/man/1-pamstretch/">pamstretch</a></b>(1), <b>pbm</b>(1)</p>
 

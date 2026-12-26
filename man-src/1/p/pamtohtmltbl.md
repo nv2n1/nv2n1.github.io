@@ -17,11 +17,11 @@ description: "pamtohtmltbl – convert pnm/pam visual image to an HTML table"
 <p>Note that the more normal way to include a visual image in an HTML document is with a &lt;IMG&gt; tag.</p>
 <p>Not all web browsers render tables as <b>pamtohtmltbl</b> expects, and therefore show a grossly distorted image. Internet Explorer 7 on Windows and Opera 9.02 on Windows have been seen to work; Firefox 2.0.0.16 on the same Windows system has been seen not to.</p>
  <h2>OPTIONS</h2>
-<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>pamtohtmltbl</b> recognizes the following command line options:</p>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>pamtohtmltbl</b> recognizes the following command line options:</p>
 
 <dl> 
 <dt><b>-transparent=</b><i>color</i></dt> 
-<dd>This option indicates that pixels of the specified color are to be transparent in the HTML table. The table cell for a pixel of this color will have no background color specified. <p>Specify the color (<i>color</i>) as described for the <a href="libnetpbm_image.html#colorname">argument of the <b>pnm_parsecolor()</b> library routine</a> .</p>   </dd> 
+<dd>This option indicates that pixels of the specified color are to be transparent in the HTML table. The table cell for a pixel of this color will have no background color specified. <p>Specify the color (<i>color</i>) as described for the argument of the <b>pnm_parsecolor()</b> library routine .</p>   </dd> 
 <dt><b>-verbose</b></dt> 
 <dd>This option causes <b>pamtohtmltbl</b> to display messages about the conversion process.  </dd>
 </dl> <h2>SEE ALSO</h2>

@@ -20,7 +20,7 @@ description: "pamtosrf – convert a sequence of Netpbm images to a SRF image fi
 <p><i>netpbmfile</i> is the input stream, which defaults to Standard Input. Output is always on Standard Output.</p>
 
  <h2>OPTIONS</h2>
-<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>pamtosrf</b> recognizes the following command line option:</p>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>pamtosrf</b> recognizes the following command line option:</p>
 
 <dl> 
 <dt><b>-verbose</b></dt> 

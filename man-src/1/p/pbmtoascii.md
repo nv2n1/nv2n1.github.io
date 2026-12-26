@@ -17,7 +17,7 @@ description: "pbmtoascii – convert a PBM image to ASCII graphics"
 <p><b>ppmtoterm</b> does a similar thing for color images to be displayed on color text terminals.</p>
 
  <h2>OPTIONS</h2>
-<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>pbmtoascii</b> recognizes the following command line options:</p>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>pbmtoascii</b> recognizes the following command line options:</p>
 <p>The <b>-1x2</b> and <b>-2x4</b> options give you two alternate ways for the pixels to get mapped to characters. With <b>1x2</b>, the default, each character represents a group of 1 pixel across by 2 pixels down. With <b>-2x4</b>, each character represents 2 pixels across by 4 pixels down. With the 1x2 mode you can see the individual pixels, so it's useful for previewing small images on a non-graphics terminal. The 2x4 mode lets you display larger images on a small display, but it obscures pixel-level details. 2x4 mode is also good for displaying PGM images:</p>
 
 <pre>pamscale -width 158 | pnmnorm | pamditherbw -threshold | pbmtoascii -2x4

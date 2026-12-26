@@ -20,7 +20,7 @@ description: "pamtopfm – Convert Netpbm image to PFM (Portable Float Map)"
 <p>Use <b><b>pfmtopam</b></b>(1) to convert a PFM image to Netpbm format.</p>
 
  <h2>OPTIONS</h2>
-<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>pamtopfm</b> recognizes the following command line options:</p>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>pamtopfm</b> recognizes the following command line options:</p>
 
 <dl> 
 <dt><b>-scale=</b><i>float</i></dt> 

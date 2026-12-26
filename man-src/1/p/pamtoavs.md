@@ -21,7 +21,7 @@ description: "pamtoavs – convert a Netpbm image to an AVS X image"
 <p>See the <b>Gnuplot</b> manual&quot; (1) for more information.</p>
 
  <h2>OPTIONS</h2>
-<p>There are no command line options defined specifically for <b>pamtoavs</b>, but it recognizes the options common to all programs based on libnetpbm (See <a href="index.html#commonoptions"> <br/> Common Options</a> .)</p>
+<p>There are no command line options defined specifically for <b>pamtoavs</b>, but it recognizes the options common to all programs based on libnetpbm (See Common Options .)</p>
  <h2>AUTHOR</h2>
 <p>Copyright © 2010 Scott Pakin, <i>scott+pbm@pakin.org</i></p>
  <h2>SEE ALSO</h2>

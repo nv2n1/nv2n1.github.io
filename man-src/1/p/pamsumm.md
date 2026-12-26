@@ -17,7 +17,7 @@ description: "pamsumm – Summarize the samples in a Netpbm image arithmetically
 <p>If you want to summarize by column (e.g. add up the columns separately), use <b>pamsummcol</b>. If you want to summarize by row, use a combination of <b>pamsummcol</b> and <b>pamflip</b>. If you want to summarize a particular plane, use <b>pamchannel</b> to extract it and then <b>pamsumm</b>.</p>
 
  <h2>OPTIONS</h2>
-<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>pamsumm</b> recognizes the following command line options:</p>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>pamsumm</b> recognizes the following command line options:</p>
 <p>You must specify exactly one of <b>-sum</b>, <b>-mean</b>, <b>-min</b>, or <b>-max</b>.</p>
 
 <dl> 

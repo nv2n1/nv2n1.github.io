@@ -15,7 +15,7 @@ description: "pbmto10x – convert a PBM image into Gemini 10X printer graphics"
 <p><b>pbmto10x</b> reads a PBM image as input and produces a file of Gemini 10X printer graphics as output. The 10x's printer codes are alleged to be similar to the Epson codes.</p>
 <p>Note that there is no 10xtopbm tool - this transformation is one way.</p>
  <h2>OPTIONS</h2>
-<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>pbmto10x</b> recognizes the following command line option:</p>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>pbmto10x</b> recognizes the following command line option:</p>
 
 <dl> 
 <dt><b>-h</b></dt> 

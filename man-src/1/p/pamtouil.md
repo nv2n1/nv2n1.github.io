@@ -15,7 +15,7 @@ description: "pamtouil – convert a PNM or PNM/transparency image into a Motif 
 <p><b>pamtouil</b> reads a PNM or PAM image as input and produces a Motif UIL icon file as output. If the input is PAM, it may be either a regular grayscale or color image or grayscale+transparency or color+transparency. Where the transparency channel is present, <b>pamtouil</b> renders pixels that are more than half transparent as transparent in the output.</p>
 <p>In the UIL's colormap, <b>pamtouil</b> uses the color names from the RGB database -- the same one <b><a href="/docs/linux/man/1-ppmmake/">ppmmake</a></b>(1) uses. Where a color in the input does not exactly match one of the colors named in the RGB database, <b>pamtouil</b> uses the closest color named in the RGB database.</p>
  <h2>OPTIONS</h2>
-<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>pamtouil</b> recognizes the following command line option:</p>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>pamtouil</b> recognizes the following command line option:</p>
 
 <dl> 
 <dt><b>-name</b></dt> 

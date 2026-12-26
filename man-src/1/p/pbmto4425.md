@@ -22,7 +22,7 @@ description: "pbmto4425 – Display PBM images on an AT&T 4425 terminal"
 <b>    | pbmto4425</b>
 </pre>
  <h2>OPTIONS</h2>
-<p>There are no command line options defined specifically for <b>pbmto4425</b>, but it recognizes the options common to all programs based on libnetpbm (See <a href="index.html#commonoptions"> <br/> Common Options</a> .)</p>
+<p>There are no command line options defined specifically for <b>pbmto4425</b>, but it recognizes the options common to all programs based on libnetpbm (See Common Options .)</p>
  <h2>SEE ALSO</h2>
 <p><b><a href="/docs/linux/man/1-pbmtoascii/">pbmtoascii</a></b>(1), <b><a href="/docs/linux/man/1-ppmtoterm/">ppmtoterm</a></b>(1), <b>pbm</b>(1)</p>
  <h2>AUTHOR</h2>

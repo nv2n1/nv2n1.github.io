@@ -16,7 +16,7 @@ description: "pbmtobbnbg – convert a PBM image into BitGraph graphics"
 <p> <br/> The rasterop can be specified on the command line. If you omit this, the <br/> program uses 3 (replace). You can also specify a position in (x,y) <br/> coordinates. If you give both, the rasterop comes first. The PBM always <br/> comes from Standard Input.</p>
 <p>Note that there is no <b>bbnbgtopbm</b> tool.</p>
  <h2>OPTIONS</h2>
-<p>There are no command line options defined specifically for <b>pbmtobbnbg</b>, but it recognizes the options common to all programs based on libnetpbm (See <a href="index.html#commonoptions"> <br/> Common Options</a> .)</p>
+<p>There are no command line options defined specifically for <b>pbmtobbnbg</b>, but it recognizes the options common to all programs based on libnetpbm (See Common Options .)</p>
  <h2>SEE ALSO</h2>
 <p><b>pbm</b>(1)</p>
  <h2>AUTHOR</h2>

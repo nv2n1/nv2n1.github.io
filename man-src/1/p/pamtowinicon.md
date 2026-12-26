@@ -17,7 +17,7 @@ description: "pamtowinicon – convert Netpbm PAM images to a Microsoft Windows 
 <p>The input is a multi-image PAM file; each image becomes an icon in the output file. If you have input images in multiple files, you can simply combine them with <b>cat</b> and pass the result to <b>pamtowinicon</b>.</p>
 
  <h2>OPTIONS</h2>
-<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions">Common Options</a> ), <b>pamtowinicon</b> recognizes the following command line options:</p>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>pamtowinicon</b> recognizes the following command line options:</p>
 
 <dl> 
 <dt><b>-pngthreshold=</b><i>threshold</i></dt> 

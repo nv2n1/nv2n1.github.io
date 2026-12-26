@@ -16,7 +16,7 @@ description: "pamtotga – convert a Netpbm image to a TrueVision Targa file"
 <p>To create a TGA image with transparency (i.e. with a transparency mask), use RGB_ALPHA PAM input. Some Netpbm programs that generate images with transparency masks generate them in that format. For another way to create the proper input stream, see <b><b>pamstack</b></b>(1).</p>
 <p>It is unclear that anything except <b>pamtotga</b> knows about TGAs with transparency. The history behind this feature of <b>pamtotga</b> is not clear. The format <b>pamtotga</b> produces is simply the same as an ordinary RGB TGA image except with a 4th plane added for transparency. The PixelSize field of the TGA header specifies 32 bits instead of 24 and the raster has an extra byte added to each pixel, at the tail end. The value of that byte has the same meaning as in a PAM image with maxval 255.</p>
  <h2>OPTIONS</h2>
-<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>pamtotga</b> recognizes the following command line options:</p>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>pamtotga</b> recognizes the following command line options:</p>
 
 <dl> 
 <dt><b>-cmap</b></dt> 

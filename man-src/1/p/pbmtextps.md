@@ -20,7 +20,7 @@ description: "pbmtextps – render text into a PBM image using a postscript inte
 <p>This program is part of <b><a href="/docs/linux/man/1-netpbm/">Netpbm</a></b>(1).</p>
 <p><b>pbmtextps</b> takes a single line of text from the command line and renders it into a PBM image. The image is of a single line of text; newline characters in the input have no effect.</p>
 <p>See <b>pbmtext</b> for a more sophisticated generator of text, but using less common font formats. <b>pbmtext</b> can generate multiple lines of text.</p>
-<p>The <b>-plain</b> <a href="index.html#commonoptions">common option</a> has no effect before Netpbm 10.42 (March 2008). The output is always raw PBM.</p>
+<p>The <b>-plain</b> common option has no effect before Netpbm 10.42 (March 2008). The output is always raw PBM.</p>
  <h3>Margins</h3>
 <p>By default, the image is cropped at the top and the right. It is not cropped at the left or bottom so that the text begins at the same position relative to the origin. The size of the default left and bottom margins is explained below.</p>
 <p>You can set whatever margin you want with options <b>-leftmargin</b>, <b>-rightmargin</b>, <b>-topmargin</b> and <b>-bottommargin</b>. The specified amount of white space gets added to the far edge of type, e.g. if you specify 10 points for <b>-topmargin</b>, you will get 10 points of white space above the highest character on the line. Specify 0 to crop a side.</p>
@@ -97,7 +97,7 @@ description: "pbmtextps – render text into a PBM image using a postscript inte
 <p>With an <b>-ascii85</b> option, you can specify the text in Postscript's ASCII-85 code. This is analogous to <b>-asciihex</b>. The Postscript delimiters for an ASCII-85 text string are &lt;~ ~&gt;.</p>
 
  <h2>OPTIONS</h2>
-<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>pbmtextps</b> recognizes the following command line options:</p>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>pbmtextps</b> recognizes the following command line options:</p>
 
 <dl> 
 <dt><b>-font=</b><i>fontname</i></dt> 

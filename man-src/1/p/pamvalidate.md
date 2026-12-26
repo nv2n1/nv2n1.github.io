@@ -22,7 +22,7 @@ description: "pamvalidate – validate Netpbm image format"
 <p>See <b>pamfix</b> for a way to salvage an invalid Netpbm image stream.</p>
 
  <h2>OPTIONS</h2>
-<p>There are no command line options defined specifically for <b>pamvalidate</b>, but it recognizes the options common to all programs based on libnetpbm (See <a href="index.html#commonoptions"> <br/> Common Options</a> .)</p>
+<p>There are no command line options defined specifically for <b>pamvalidate</b>, but it recognizes the options common to all programs based on libnetpbm (See Common Options .)</p>
  <h2>SEE ALSO</h2>
 <p><b>pam</b>(1) <b>pnm</b>(1) <b><a href="/docs/linux/man/1-pamfix/">pamfix</a></b>(1)</p>
 

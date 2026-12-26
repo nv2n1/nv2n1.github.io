@@ -16,7 +16,7 @@ description: "pamtopdbimg – convert a Netpbm image to a Palm Pilot Image Viewe
 <p>If the Netpbm image is black and white, the Pilot image is monochrome. Otherwise, the Pilot image is either 4-level or 16-level grayscale, depending on the <b>-4depth</b> option.</p>
 
  <h2>OPTIONS</h2>
-<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see <a href="index.html#commonoptions"> <br/> Common Options</a> ), <b>pamtopdbimg</b> recognizes the following command line options:</p>
+<p>In addition to the options common to all programs based on libnetpbm (most notably <b>-quiet</b>, see Common Options ), <b>pamtopdbimg</b> recognizes the following command line options:</p>
 
 <dl> 
 <dt><b>-title=</b><i>text</i></dt> 
