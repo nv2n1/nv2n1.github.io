@@ -1,0 +1,118 @@
+---
+title: "git-lfs-config(5)"
+name: "git-lfs-config"
+section: "5"
+letter: "g"
+url: "/docs/linux/man/5-git-lfs-config/"
+description: "git-lfs-config – Configuration options for git-lfs"
+---
+
+<p>git-lfs-config – Configuration options for git-lfs</p> <h2>CONFIGURATION FILES</h2>
+<p>git-lfs reads its configuration from any file supported by git config -l, including all per-repository, per-user, and per-system Git configuration files.</p>
+<p>Additionally, a small number of settings can be specified in a file called .lfsconfig at the root of the repository; see the &quot;LFSCONFIG&quot; section for more details. This configuration file is useful for setting options such as the LFS URL or access type for all users of a repository, especially when these differ from the default. The .lfsconfig file uses the same format as .gitconfig.</p>
+<p>If the .lfsconfig file is missing, the index is checked for a version of the file, and that is used instead. If both are missing, HEAD is checked for the file. If the repository is bare, only HEAD is checked. This order may change for checkouts in the future to better match Git’s behavior.</p>
+<p>Settings from Git configuration files override the .lfsconfig file. This allows you to override settings like lfs.url in your local environment without having to modify the .lfsconfig file.</p>
+<p>Most options regarding git-lfs are contained in the [lfs] section, meaning they are all named lfs.foo or similar, although occasionally an lfs option can be scoped inside the configuration for a remote.</p> <h2>LIST OF OPTIONS</h2> <h3>General settings</h3>
+<p>•lfs.url / remote.&lt;remote&gt;.lfsurl</p><p>The url used to call the Git LFS remote API. Default blank (derive from clone URL).</p> 
+<p>•lfs.pushurl / remote.&lt;remote&gt;.lfspushurl</p><p>The url used to call the Git LFS remote API when pushing. Default blank (derive from either LFS non-push urls or clone url).</p> 
+<p>•remote.lfsdefault</p><p>The remote used to find the Git LFS remote API. lfs.url and branch.*.remote for the current branch override this setting. If this setting is not specified and there is exactly one remote, that remote is picked; otherwise, the default is origin.</p> 
+<p>•remote.lfspushdefault</p><p>The remote used to find the Git LFS remote API when pushing. lfs.url and branch.*.pushremote for the current branch override this setting. If this setting is not set, remote.pushdefault is used, or if that is not set, the order of selection is used as specified in the remote.lfsdefault above.</p> 
+<p>•lfs.remote.autodetect</p><p>This boolean option enables the remote autodetect feaure within Git LFS. LFS tries to derive the corresponding remote from the commit information and, in case of success, ignores the settings defined by remote.lfsdefault and remote.&lt;remote&gt;.lfsurl.</p> 
+<p>•lfs.remote.searchall</p><p>This boolean option enables Git LFS to search all registered remotes to find LFS data. This is a fallback mechanism executed only if the LFS data could not be found via the ordinary heuristics as described in remote.lfsdefault, remote.&lt;remote&gt;.lfsurl and, if enabled, lfs.remote.autodetect.</p> 
+<p>•lfs.dialtimeout</p><p>Sets the maximum time, in seconds, that the HTTP client will wait to initiate a connection. This does not include the time to send a request and wait for a response. Default: 30 seconds</p> 
+<p>•lfs.tlstimeout</p><p>Sets the maximum time, in seconds, that the HTTP client will wait for a TLS handshake. Default: 30 seconds.</p> 
+<p>•lfs.activitytimeout / lfs.https://&lt;host&gt;.activitytimeout</p><p>Sets the maximum time, in seconds, that the HTTP client will wait for the next tcp read or write. If &lt; 1, no activity timeout is used at all. Default: 30 seconds</p> 
+<p>•lfs.keepalive</p><p>Sets the maximum time, in seconds, for the HTTP client to maintain keepalive connections. Default: 30 minutes.</p> 
+<p>•lfs.ssh.automultiplex</p><p>When using the pure SSH-based protocol, whether to multiplex requests over a single connection when possible. This option requires the use of OpenSSH or a compatible SSH client. Default: false on Windows, otherwise true.</p> 
+<p>•lfs.ssh.retries</p><p>Specifies the number of times Git LFS will attempt to obtain authorization via SSH before aborting. Default: 5.</p> 
+<p>•core.askpass, GIT_ASKPASS</p><p>Given as a program and its arguments, this is invoked when authentication is needed against the LFS API. The contents of stdout are interpreted as the password.</p> 
+<p>•lfs.cachecredentials</p><p>Enables in-memory SSH and Git Credential caching for a single 'git lfs' command. Default: enabled.</p> 
+<p>•lfs.pathFilterCacheSize</p><p>Sets the size of the in-memory cache of results from matching file paths against the filter defined by the lfs.fetchInclude and lfs.fetchExclude options, or for commands which accept them, by the --include and --exclude command-line options or their -I and -X equivalents. Set to 0 or none to disable the cache, or to unlimited to allow the cache to grow without bound. Default: 10,000 unique file paths.</p> 
+<p>•lfs.storage</p><p>Allow override LFS storage directory. Non-absolute path is relativized to inside of Git repository directory (usually .git).</p>
+<p>Note: you should not run git lfs prune if you have different repositories sharing the same storage directory.</p>
+<p>Default: lfs in Git repository directory (usually .git/lfs).</p> 
+<p>•lfs.largefilewarning</p><p>Warn when a file is 4 GiB or larger. Such files will be corrupted when using Windows (unless smudging is disabled) with a Git for Windows version less than 2.34.0 due to a limitation in Git. Default: true if the version is less than 2.34.0, false otherwise.</p> <h3>Upload and download transfer settings</h3>
+<p>These settings control how the upload and download of LFS content occurs.</p>
+
+<p>•lfs.concurrenttransfers</p><p>The number of concurrent uploads/downloads. Default is 8.</p> 
+<p>•lfs.basictransfersonly</p><p>If set to true, only basic HTTP upload/download transfers will be used, ignoring any more advanced transfers that the client/server may support. This is primarily to work around bugs or incompatibilities.</p>
+<p>The git-lfs client supports basic HTTP downloads, resumable HTTP downloads (using Range headers), and resumable uploads via tus.io protocol. Custom transfer methods can be added via lfs.customtransfer (see next section). However setting this value to true limits the client to simple HTTP.</p> 
+<p>•lfs.tustransfers</p><p>If set to true, this enables resumable uploads of LFS objects through the tus.io API. Once this feature is finalized, this setting will be removed, and tus.io uploads will be available for all clients.</p> 
+<p>•lfs.standalonetransferagent</p><p>Allows the specified custom transfer agent to be used directly for transferring files, without asking the server how the transfers should be made. The custom transfer agent must be defined in a lfs.customtransfer.&lt;name&gt; settings group, or else must be the internal lfs-standalone-file transfer adapter. Other values will be ignored.</p>
+<p>See git-lfs-standalone-file(1) for details of the internal lfs-standalone-file custom transfer adapter, which is intended for use with local <i></i> &lt;file:///&gt;<i></i> <i>URLs.</i></p> 
+<p>•lfs.customtransfer.&lt;name&gt;.path</p><p>lfs.customtransfer.&lt;name&gt; is a settings group which defines a custom transfer hook which allows you to upload/download via an intermediate process, using any mechanism you like (rather than just HTTP). path should point to the process you wish to invoke. The protocol between the git-lfs client and the custom transfer process is documented at <i></i> &lt;https://github.com/git-lfs/git-lfs/blob/main/docs/custom-transfers.md&gt;</p>
+<p>The &lt;name&gt; must be a unique identifier that the LFS server understands and which does not conflict with the name of any pre-defined internal transfer adapter in the client such as &quot;basic&quot; or &quot;ssh&quot;, as these will always override a custom transfer adapter with the same name. When calling the LFS API the client will include a list of supported transfer types. If the server also supports this named transfer type, it will select it and actions returned from the API will be in relation to that transfer type (may not be traditional URLs for example). Only if the server accepts as a transfer it supports will this custom transfer process be invoked.</p>
+<p>If multiple lfs.customtransfer.&lt;name&gt; settings are defined, they must all be contained within the same configuration sub-section, meaning that the sub-section portion of their names must be identical. For instance, if lfs.customTransfer.myAdapter.path is defined, then lfs.customTransfer.myAdapter.args will be accepted, while lfs.customtransfer.myadapter.args will not.</p> 
+<p>•lfs.customtransfer.&lt;name&gt;.args</p><p>If the custom transfer process requires any arguments, these can be provided here. This string will be expanded by the shell.</p> 
+<p>•lfs.customtransfer.&lt;name&gt;.concurrent</p><p>If true (the default), git-lfs will invoke the custom transfer process multiple times in parallel, according to lfs.concurrenttransfers, splitting the transfer workload between the processes.</p> 
+<p>•lfs.customtransfer.&lt;name&gt;.direction</p><p>Specifies which direction the custom transfer process supports, either &quot;download&quot;, &quot;upload&quot;, or &quot;both&quot;. The default if unspecified is &quot;both&quot;.</p> 
+<p>•lfs.transfer.httpDownloadEncoding / lfs.transfer.&lt;url&gt;.httpDownloadEncoding</p><p>Specifies the compression encoding to use when downloading LFS objects over HTTP. Valid values are gzip or zstd. Default is gzip.</p>
+<p>This option may be applied selectively to some URLs, following the same matching rules as those defined for Git’s http.&lt;url&gt;.* <i>options</i> &lt;https://git-scm.com/docs/git-config#Documentation/git-config.txt-httplturlgt&gt;. For example, to set this option only for a specific host, use:</p>
+ <pre>git config lfs.transfer.https://example.com/.httpDownloadEncoding zstd</pre> 
+<p>•lfs.transfer.maxretries</p><p>Specifies how many retries LFS will attempt per OID before marking the transfer as failed. Must be an integer which is at least one. If the value is not an integer, is less than one, or is not given, a value of eight will be used instead.</p> 
+<p>•lfs.transfer.maxretrydelay</p><p>Specifies the maximum time in seconds LFS will wait between each retry attempt. LFS uses exponential backoff for retries, doubling the time between each retry until reaching this limit. If a server requests a delay using the Retry-After header, the header value overrides the exponential delay for that attempt and is not limited by this option.</p>
+<p>Must be an integer which is not negative. Use zero to disable delays between retries unless requested by a server. If the value is not an integer, is negative, or is not given, a value of ten will be used instead.</p> 
+<p>•lfs.transfer.maxRetryTime</p><p>Specifies the maximum time in seconds LFS will wait before aborting a transfer when a server requests a delay using the Retry-After header. If the server indicates a wait time longer than this value, LFS will log a warning and mark the transfer as failed rather than sleeping for the full requested duration.</p>
+<p>Must be an integer which is at least one. If the value is not an integer, is less than one, or is not given, a value of 300 will be used instead.</p> 
+<p>•lfs.transfer.maxverifies</p><p>Specifies how many verification requests LFS will attempt per OID before marking the transfer as failed, if the object has a verification action associated with it. Must be an integer which is at least one. If the value is not an integer, is less than one, or is not given, a default value of three will be used instead.</p> 
+<p>•lfs.transfer.enablehrefrewrite</p><p>If set to true, this enables rewriting href of LFS objects using url.*.insteadof/pushinsteadof config. pushinsteadof is used only for uploading, and insteadof is used for downloading and for uploading when pushinsteadof is not set.</p> 
+<p>•lfs.transfer.batchSize</p><p>The number of objects to download/upload sent in a single batch request to the LFS server. Default is 100.</p>
+<p>This value should be changed with caution, as it can have a significant impact on the performance of the LFS server and the server is free to return an HTTP 413 status code if this value is too high as the Batch API specification states.</p> <h3>Push settings</h3>
+<p>•lfs.allowincompletepush</p><p>When pushing, allow objects to be missing from the local cache without halting a Git push. Default: false.</p> <h3>Fetch settings</h3>
+<p>•lfs.fetchinclude</p><p>When fetching, only download objects which match any entry on this comma-separated list of paths/filenames. Wildcard matching is as per <a href="/docs/linux/man/5-gitignore/">gitignore</a>(5). See git-lfs-fetch(1) for examples.</p> 
+<p>•lfs.fetchexclude</p><p>When fetching, do not download objects which match any item on this comma-separated list of paths/filenames. Wildcard matching is as per <a href="/docs/linux/man/5-gitignore/">gitignore</a>(5). See git-lfs-fetch(1) for examples.</p> 
+<p>•lfs.fetchrecentrefsdays</p><p>If non-zero, fetches refs which have commits within N days of the current date. Only local refs are included unless lfs.fetchrecentremoterefs is true. Also used as a basis for pruning old files. The default is 7 days.</p> 
+<p>•lfs.fetchrecentremoterefs</p><p>If true, fetches remote refs (for the remote you’re fetching) as well as local refs in the recent window. This is useful to fetch objects for remote branches you might want to check out later. The default is true; if you set this to false, fetching for those branches will only occur when you either check them out (losing the advantage of fetch --recent), or create a tracking local branch separately then fetch again.</p> 
+<p>•lfs.fetchrecentcommitsdays</p><p>In addition to fetching at refs, also fetches previous changes made within N days of the latest commit on the ref. This is useful if you’re often reviewing recent changes. Also used as a basis for pruning old files. The default is 0 (no previous changes).</p> 
+<p>•lfs.fetchrecentalways</p><p>Always operate as if --recent was included in a git lfs fetch call. Default false.</p> <h3>Prune settings</h3>
+<p>•lfs.pruneoffsetdays</p><p>The number of days added to the lfs.fetchrecent* settings to determine what can be pruned. Default is 3 days, i.e. that anything fetched at the very oldest edge of the 'recent window' is eligible for pruning 3 days later.</p> 
+<p>•lfs.pruneremotetocheck</p><p>Set the remote that LFS files must have been pushed to in order for them to be considered eligible for local pruning. Also the remote which is called if --verify-remote is enabled.</p> 
+<p>•lfs.pruneverifyremotealways</p><p>Always run git lfs prune as if --verify-remote was provided.</p> 
+<p>•lfs.pruneverifyunreachablealways</p><p>Always run git lfs prune as if --verify-unreachable was provided.</p> <h3>Extensions</h3>
+<p>•lfs.extension.&lt;name&gt;.&lt;setting&gt;</p><p>Git LFS extensions enable the manipulation of files streams during smudge and clean. name groups the settings for a single extension, and the settings are: <b> </b>clean<b> The command which runs when files are added to the index</b> <b></b> smudge The command which runs when files are written to the working copy ** priority The order of this extension compared to others</p> <h3>Other settings</h3>
+<p>•lfs.&lt;url&gt;.access</p><p>Note: this setting is normally set by LFS itself on receiving a 401 response (authentication required), you don’t normally need to set it manually.</p>
+<p>If set to &quot;basic&quot; then credentials will be requested before making batch requests to this url, otherwise a public request will initially be attempted.</p> 
+<p>•lfs.&lt;url&gt;.locksverify</p><p>Determines whether locks are checked before Git pushes. This prevents you from pushing changes to files that other users have locked. The Git LFS pre-push hook varies its behavior based on the value of this config key. <b> </b>null<b> - In the absence of a value, Git LFS will attempt the call,</b> <b>and warn if it returns an error. If the response is valid, Git LFS will</b> <b>set the value to </b>true<b>, and will halt the push if the user attempts to</b> <b>update a file locked by another user. If the server returns a</b> <b></b>501 Not Implemented<b> response, Git LFS will set the value to </b>false.<b></b> <b></b> true - Git LFS will attempt to verify locks, halting the Git push if there are any server issues, or if the user attempts to update a file locked by another user. ** false - Git LFS will completely skip the lock check in the pre-push hook. You should set this if you’re not using File Locking, or your Git server verifies locked files on pushes automatically.</p>
+<p>+ Supports URL config lookup as described in: <i></i> &lt;https://git-scm.com/docs/git-config#Documentation/git-config.txt-httplturlgt&gt;. To set this value per-host: git config --global lfs.https://github.com/.locksverify [true|false].</p> 
+<p>•lfs.sshtransfer / lfs.&lt;url&gt;.sshtransfer</p><p>Configures whether SSH transfers (the pure SSH protocol) are used. By default (or if the value is set to negotiate), the pure SSH protocol is tried first, and then the older hybrid protocol. If always is used, then only the pure SSH protocol is tried. Similarly, if never is used, then only the hybrid protocol is attempted.</p> 
+<p>•lfs.&lt;url&gt;.contenttype</p><p>Determines whether Git LFS should attempt to detect an appropriate HTTP Content-Type header when uploading using the 'basic' upload adapter. If set to false, the default header of Content-Type: application/octet-stream is chosen instead. Default: 'true'.</p> 
+<p>•lfs.skipdownloaderrors</p><p>Causes Git LFS not to abort the smudge filter when a download error is encountered, which allows actions such as checkout to work when you are unable to download the LFS content. LFS files which could not download will contain pointer content instead.</p>
+<p>Note that this will result in git commands which call the smudge filter to report success even in cases when LFS downloads fail, which may affect scripts.</p>
+<p>You can also set the environment variable GIT_LFS_SKIP_DOWNLOAD_ERRORS=1 to get the same effect.</p> 
+<p>•GIT_LFS_PROGRESS</p><p>This environment variable causes Git LFS to emit progress updates to an absolute file-path on disk when cleaning, smudging, or fetching.</p>
+<p>Progress is reported periodically in the form of a new line being appended to the end of the file. Each new line will take the following format:</p>
+<p>&lt;direction&gt; &lt;current&gt;/&lt;total files&gt; &lt;downloaded&gt;/&lt;total&gt; &lt;name&gt;</p>
+<p>Each field is described below: <b> </b>direction<b>: The direction of transfer, either &quot;checkout&quot;,</b> <b>&quot;download&quot;, or &quot;upload&quot;.</b> <b></b> current The index of the currently transferring file. <b> </b>total files<b> The estimated count of all files to be transferred.</b> <b></b> downloaded The number of bytes already downloaded. <b> </b>total<b> The entire size of the file, in bytes.</b> <b></b> name The name of the file.</p> 
+<p>•GIT_LFS_FORCE_PROGRESS lfs.forceprogress</p><p>Controls whether Git LFS will suppress progress status when the standard output stream is not attached to a terminal. The default is false which makes Git LFS detect whether stdout is a terminal and suppress progress when it’s not; you can disable this behaviour and force progress status even when standard output stream is not a terminal by setting either variable to 1, 'yes' or 'true'.</p> 
+<p>•GIT_LFS_SKIP_SMUDGE</p><p>Sets whether or not Git LFS will skip attempting to convert pointers of files tracked into their corresponding objects when checked out into a working copy. If 'true', '1', 'on', or similar, Git LFS will skip the smudge process in both git lfs smudge and git lfs filter-process. If unset, or set to 'false', '0', 'off', or similar, Git LFS will smudge files as normal.</p> 
+<p>•GIT_LFS_SKIP_PUSH</p><p>Sets whether or not Git LFS will attempt to upload new Git LFS object in a pre-push hook. If 'true', '1', 'on', or similar, Git LFS will skip the pre-push hook, so no new Git LFS objects will be uploaded. If unset, or set to 'false', '0', 'off', or similar, Git LFS will proceed as normal.</p> 
+<p>•GIT_LFS_SET_LOCKABLE_READONLY lfs.setlockablereadonly</p><p>These settings, the first an environment variable and the second a gitconfig setting, control whether files marked as 'lockable' in git lfs track are made read-only in the working copy when not locked by the current user. The default is true; you can disable this behaviour and have all files writeable by setting either variable to 0, 'no' or 'false'.</p> 
+<p>•lfs.lockignoredfiles</p><p>This setting controls whether Git LFS will set ignored files that match the lockable pattern read only as well as tracked files. The default is false; you can enable this behavior by setting the variable to 1, 'yes', or 'true'.</p> 
+<p>•lfs.defaulttokenttl</p><p>This setting sets a default token TTL when git-lfs-authenticate does not include the TTL in the JSON response but still enforces it.</p>
+<p>Note that this is only necessary for larger repositories hosted on LFS servers that don’t include the TTL.</p> <h2>LFSCONFIG</h2>
+<p>The .lfsconfig file in a repository is read and interpreted in the same format as the file stored in .git/config. It allows a subset of keys to be used, including and limited to:</p>
+
+<p>•lfs.allowincompletepush</p>
+
+<p>•lfs.fetchexclude</p>
+
+<p>•lfs.fetchinclude</p>
+
+<p>•lfs.gitprotocol</p>
+
+<p>•lfs.locksverify</p>
+
+<p>•lfs.pushurl</p>
+
+<p>•lfs.skipdownloaderrors</p>
+
+<p>•lfs.url</p>
+
+<p>•lfs.\{*}.access</p>
+
+<p>•remote.{name}.lfsurl</p>
+<p>The set of keys allowed in this file is restricted for security reasons.</p> <h2>EXAMPLES</h2>
+<p>•Configure a custom LFS endpoint for your repository:</p>
+<p>git config -f .lfsconfig lfs.url <i></i> &lt;https://lfs.example.com/foo/bar/info/lfs&gt;<i></i></p> <h2>SEE ALSO</h2>
+<p><a href="/docs/linux/man/1-git-config/">git-config</a>(1), git-lfs-install(1), git-lfs-standalone-file(1), <a href="/docs/linux/man/5-gitattributes/">gitattributes</a>(5), <a href="/docs/linux/man/5-gitignore/">gitignore</a>(5).</p>
+<p>Part of the git-lfs(1) suite.</p>

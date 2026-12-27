@@ -1,0 +1,332 @@
+---
+title: "gitprotocol-v2(5)"
+name: "gitprotocol-v2"
+section: "5"
+letter: "g"
+url: "/docs/linux/man/5-gitprotocol-v2/"
+description: "gitprotocol-v2 – Git Wire Protocol, Version 2"
+---
+
+<p>gitprotocol-v2 – Git Wire Protocol, Version 2</p> <h2>SYNOPSIS</h2>
+<pre><code>&lt;over-the-wire-protocol&gt;</code></pre><h2>DESCRIPTION</h2>
+<p>This document presents a specification for a version 2 of Git’s wire protocol. Protocol v2 will improve upon v1 in the following ways:</p>
+
+<p>•Instead of multiple service names, multiple commands will be supported by a single service</p>
+
+<p>•Easily extendable as capabilities are moved into their own section of the protocol, no longer being hidden behind a NUL byte and limited by the size of a pkt-line</p>
+
+<p>•Separate out other information hidden behind NUL bytes (e.g. agent string as a capability and symrefs can be requested using <i>ls-refs</i>)</p>
+
+<p>•Reference advertisement will be omitted unless explicitly requested</p>
+
+<p>•ls-refs command to explicitly request some refs</p>
+
+<p>•Designed with http and stateless-rpc in mind. With clear flush semantics the http remote helper can simply act as a proxy</p>
+<p>In protocol v2 communication is command oriented. When first contacting a server a list of capabilities will be advertised. Some of these capabilities will be commands which a client can request be executed. Once a command has completed, a client can reuse the connection and request that other commands be executed.</p> <h2>PACKET-LINE FRAMING</h2>
+<p>All communication is done using packet-line framing, just as in v1. See <b>gitprotocol-pack</b>(5) and <b>gitprotocol-common</b>(5) for more information.</p>
+<p>In protocol v2 these special packets will have the following semantics:</p>
+
+<p>•<i>0000</i> Flush Packet (flush-pkt) - indicates the end of a message</p>
+
+<p>•<i>0001</i> Delimiter Packet (delim-pkt) - separates sections of a message</p>
+
+<p>•<i>0002</i> Response End Packet (response-end-pkt) - indicates the end of a response for stateless connections</p> <h2>INITIAL CLIENT REQUEST</h2>
+<p>In general a client can request to speak protocol v2 by sending <b>version=2</b> through the respective side-channel for the transport being used which inevitably sets <b>GIT_PROTOCOL</b>. More information can be found in <b>gitprotocol-pack</b>(5) and <b>gitprotocol-http</b>(5), as well as the <b>GIT_PROTOCOL</b> definition in <b><a href="/docs/linux/man/1-git/">git</a></b>(1). In all cases the response from the server is the capability advertisement.</p> <h3>Git Transport</h3>
+<p>When using the git:// transport, you can request to use protocol v2 by sending &quot;version=2&quot; as an extra parameter:</p>
+ <pre>003egit-upload-pack /project.git\0host=myserver.com\0\0version=2\0</pre> <h3>SSH and File Transport</h3>
+<p>When using either the ssh:// or file:// transport, the GIT_PROTOCOL environment variable must be set explicitly to include &quot;version=2&quot;. The server may need to be configured to allow this environment variable to pass.</p> <h3>HTTP Transport</h3>
+<p>When using the http:// or https:// transport a client makes a &quot;smart&quot; info/refs request as described in <b>gitprotocol-http</b>(5) and requests that v2 be used by supplying &quot;version=2&quot; in the <b>Git-Protocol</b> header.</p>
+ <pre>C: GET $GIT_URL/info/refs?service=git-upload-pack HTTP/1.0
+C: Git-Protocol: version=2</pre> <p>A v2 server would reply:</p>
+ <pre>S: 200 OK
+S: &lt;Some headers&gt;
+S: ...
+S:
+S: 000eversion 2\n
+S: &lt;capability-advertisement&gt;</pre> <p>Subsequent requests are then made directly to the service <b>$GIT_URL/git-upload-pack</b>. (This works the same for git-receive-pack).</p>
+<p>Uses the <b>--http-backend-info-refs</b> option to <b><a href="/docs/linux/man/1-git-upload-pack/">git-upload-pack</a></b>(1).</p>
+<p>The server may need to be configured to pass this header’s contents via the <b>GIT_PROTOCOL</b> variable. See the discussion in <b><a href="/docs/linux/man/1-git-http-backend/">git-http-backend</a></b>(1).</p> <h2>CAPABILITY ADVERTISEMENT</h2>
+<p>A server which decides to communicate (based on a request from a client) using protocol version 2, notifies the client by sending a version string in its initial response followed by an advertisement of its capabilities. Each capability is a key with an optional value. Clients must ignore all unknown keys. Semantics of unknown values are left to the definition of each key. Some capabilities will describe commands which can be requested to be executed by the client.</p>
+ <pre>capability-advertisement = protocol-version
+                           capability-list
+                           flush-pkt</pre>  <pre>protocol-version = PKT-LINE(&quot;version 2&quot; LF)
+capability-list = *capability
+capability = PKT-LINE(key[=value] LF)</pre>  <pre>key = 1*(ALPHA | DIGIT | &quot;-_&quot;)
+value = 1*(ALPHA | DIGIT | &quot; -_.,?\/{}[]()&lt;&gt;!@#$%^&amp;*+=:;&quot;)</pre> <h2>COMMAND REQUEST</h2>
+<p>After receiving the capability advertisement, a client can then issue a request to select the command it wants with any particular capabilities or arguments. There is then an optional section where the client can provide any command specific parameters or queries. Only a single command can be requested at a time.</p>
+ <pre>request = empty-request | command-request
+empty-request = flush-pkt
+command-request = command
+                  capability-list
+                  delim-pkt
+                  command-args
+                  flush-pkt
+command = PKT-LINE(&quot;command=&quot; key LF)
+command-args = *command-specific-arg</pre>  <pre>command-specific-args are packet line framed arguments defined by
+each individual command.</pre> <p>The server will then check to ensure that the client’s request is comprised of a valid command as well as valid capabilities which were advertised. If the request is valid the server will then execute the command. A server MUST wait till it has received the client’s entire request before issuing a response. The format of the response is determined by the command being executed, but in all cases a flush-pkt indicates the end of the response.</p>
+<p>When a command has finished, and the client has received the entire response from the server, a client can either request that another command be executed or can terminate the connection. A client may optionally send an empty request consisting of just a flush-pkt to indicate that no more requests will be made.</p> <h2>CAPABILITIES</h2>
+<p>There are two different types of capabilities: normal capabilities, which can be used to convey information or alter the behavior of a request, and commands, which are the core actions that a client wants to perform (fetch, push, etc).</p>
+<p>Protocol version 2 is stateless by default. This means that all commands must only last a single round and be stateless from the perspective of the server side, unless the client has requested a capability indicating that state should be maintained by the server. Clients MUST NOT require state management on the server side in order to function correctly. This permits simple round-robin load-balancing on the server side, without needing to worry about state management.</p> <h3>agent</h3>
+<p>The server can advertise the <b>agent</b> capability with a value <b>X</b> (in the form <b>agent=X</b>) to notify the client that the server is running version <b>X</b>. The client may optionally send its own agent string by including the <b>agent</b> capability with a value <b>Y</b> (in the form <b>agent=Y</b>) in its request to the server (but it MUST NOT do so if the server did not advertise the agent capability). The <b>X</b> and <b>Y</b> strings may contain any printable ASCII characters except space (i.e., the byte range 33 ⟨ x ⟨ 126), and are typically of the form &quot;package/version-os&quot; (e.g., &quot;git/1.8.3.1-Linux&quot;) where <b>os</b> is the operating system name (e.g., &quot;Linux&quot;). <b>X</b> and <b>Y</b> can be configured using the GIT_USER_AGENT environment variable and it takes priority. The <b>os</b> is retrieved using the <i>sysname</i> field of the <b>uname</b>(<b>2</b>) system call or its equivalent. The agent strings are purely informative for statistics and debugging purposes, and MUST NOT be used to programmatically assume the presence or absence of particular features.</p> <h3>ls-refs</h3>
+<p><b>ls-refs</b> is the command used to request a reference advertisement in v2. Unlike the current reference advertisement, ls-refs takes in arguments which can be used to limit the refs sent from the server.</p>
+<p>Additional features not supported in the base command will be advertised as the value of the command in the capability advertisement in the form of a space separated list of features: &quot;&lt;command&gt;=&lt;feature-1&gt; &lt;feature-2&gt;&quot;</p>
+<p>ls-refs takes in the following arguments:</p>
+ <pre>symrefs
+    In addition to the object pointed by it, show the underlying ref
+    pointed by it when showing a symbolic ref.
+peel
+    Show peeled tags.
+ref-prefix &lt;prefix&gt;
+    When specified, only references having a prefix matching one of
+    the provided prefixes are displayed. Multiple instances may be
+    given, in which case references matching any prefix will be
+    shown. Note that this is purely for optimization; a server MAY
+    show refs not matching the prefix if it chooses, and clients
+    should filter the result themselves.</pre> <p>If the <i>unborn</i> feature is advertised the following argument can be included in the client’s request.</p>
+ <pre>unborn
+    The server will send information about HEAD even if it is a symref
+    pointing to an unborn branch in the form &quot;unborn HEAD
+    symref-target:&lt;target&gt;&quot;.</pre> <p>The output of ls-refs is as follows:</p>
+ <pre>output = *ref
+         flush-pkt
+obj-id-or-unborn = (obj-id | &quot;unborn&quot;)
+ref = PKT-LINE(obj-id-or-unborn SP refname *(SP ref-attribute) LF)
+ref-attribute = (symref | peeled)
+symref = &quot;symref-target:&quot; symref-target
+peeled = &quot;peeled:&quot; obj-id</pre> <h3>fetch</h3>
+<p><b>fetch</b> is the command used to fetch a packfile in v2. It can be looked at as a modified version of the v1 fetch where the ref-advertisement is stripped out (since the <b>ls-refs</b> command fills that role) and the message format is tweaked to eliminate redundancies and permit easy addition of future extensions.</p>
+<p>Additional features not supported in the base command will be advertised as the value of the command in the capability advertisement in the form of a space separated list of features: &quot;&lt;command&gt;=&lt;feature-1&gt; &lt;feature-2&gt;&quot;</p>
+<p>A <b>fetch</b> request can take the following arguments:</p>
+ <pre>want &lt;oid&gt;
+    Indicates to the server an object which the client wants to
+    retrieve.  Wants can be anything and are not limited to
+    advertised objects.</pre>  <pre>have &lt;oid&gt;
+    Indicates to the server an object which the client has locally.
+    This allows the server to make a packfile which only contains
+    the objects that the client needs. Multiple 'have' lines can be
+    supplied.</pre>  <pre>done
+    Indicates to the server that negotiation should terminate (or
+    not even begin if performing a clone) and that the server should
+    use the information supplied in the request to construct the
+    packfile.</pre>  <pre>thin-pack
+    Request that a thin pack be sent, which is a pack with deltas
+    which reference base objects not contained within the pack (but
+    are known to exist at the receiving end). This can reduce the
+    network traffic significantly, but it requires the receiving end
+    to know how to &quot;thicken&quot; these packs by adding the missing bases
+    to the pack.</pre>  <pre>no-progress
+    Request that progress information that would normally be sent on
+    side-band channel 2, during the packfile transfer, should not be
+    sent.  However, the side-band channel 3 is still used for error
+    responses.</pre>  <pre>include-tag
+    Request that annotated tags should be sent if the objects they
+    point to are being sent.</pre>  <pre>ofs-delta
+    Indicate that the client understands PACKv2 with delta referring
+    to its base by position in pack rather than by an oid.  That is,
+    they can read OBJ_OFS_DELTA (aka type 6) in a packfile.</pre> <p>If the <i>shallow</i> feature is advertised the following arguments can be included in the clients request as well as the potential addition of the <i>shallow-info</i> section in the server’s response as explained below.</p>
+ <pre>shallow &lt;oid&gt;
+    A client must notify the server of all commits for which it only
+    has shallow copies (meaning that it doesn't have the parents of
+    a commit) by supplying a 'shallow &lt;oid&gt;' line for each such
+    object so that the server is aware of the limitations of the
+    client's history.  This is so that the server is aware that the
+    client may not have all objects reachable from such commits.</pre>  <pre>deepen &lt;depth&gt;
+    Requests that the fetch/clone should be shallow having a commit
+    depth of &lt;depth&gt; relative to the remote side.</pre>  <pre>deepen-relative
+    Requests that the semantics of the &quot;deepen&quot; command be changed
+    to indicate that the depth requested is relative to the client's
+    current shallow boundary, instead of relative to the requested
+    commits.</pre>  <pre>deepen-since &lt;timestamp&gt;
+    Requests that the shallow clone/fetch should be cut at a
+    specific time, instead of depth.  Internally it's equivalent to
+    doing &quot;git rev-list --max-age=&lt;timestamp&gt;&quot;. Cannot be used with
+    &quot;deepen&quot;.</pre>  <pre>deepen-not &lt;rev&gt;
+    Requests that the shallow clone/fetch should be cut at a
+    specific revision specified by '&lt;rev&gt;', instead of a depth.
+    Internally it's equivalent of doing &quot;git rev-list --not &lt;rev&gt;&quot;.
+    Cannot be used with &quot;deepen&quot;, but can be used with
+    &quot;deepen-since&quot;.</pre> <p>If the <i>filter</i> feature is advertised, the following argument can be included in the client’s request:</p>
+ <pre>filter &lt;filter-spec&gt;
+    Request that various objects from the packfile be omitted
+    using one of several filtering techniques. These are intended
+    for use with partial clone and partial fetch operations. See
+    `rev-list` for possible &quot;filter-spec&quot; values. When communicating
+    with other processes, senders SHOULD translate scaled integers
+    (e.g. &quot;1k&quot;) into a fully-expanded form (e.g. &quot;1024&quot;) to aid
+    interoperability with older receivers that may not understand
+    newly-invented scaling suffixes. However, receivers SHOULD
+    accept the following suffixes: 'k', 'm', and 'g' for 1024,
+    1048576, and 1073741824, respectively.</pre> <p>If the <i>ref-in-want</i> feature is advertised, the following argument can be included in the client’s request as well as the potential addition of the <i>wanted-refs</i> section in the server’s response as explained below.</p>
+ <pre>want-ref &lt;ref&gt;
+    Indicates to the server that the client wants to retrieve a
+    particular ref, where &lt;ref&gt; is the full name of a ref on the
+    server.  It is a protocol error to send want-ref for the
+    same ref more than once.</pre> <p>If the <i>sideband-all</i> feature is advertised, the following argument can be included in the client’s request:</p>
+ <pre>sideband-all
+    Instruct the server to send the whole response multiplexed, not just
+    the packfile section. All non-flush and non-delim PKT-LINE in the
+    response (not only in the packfile section) will then start with a byte
+    indicating its sideband (1, 2, or 3), and the server may send &quot;0005\2&quot;
+    (a PKT-LINE of sideband 2 with no payload) as a keepalive packet.</pre> <p>If the <i>packfile-uris</i> feature is advertised, the following argument can be included in the client’s request as well as the potential addition of the <i>packfile-uris</i> section in the server’s response as explained below. Note that at most one <b>packfile-uris</b> line can be sent to the server.</p>
+ <pre>packfile-uris &lt;comma-separated-list-of-protocols&gt;
+    Indicates to the server that the client is willing to receive
+    URIs of any of the given protocols in place of objects in the
+    sent packfile. Before performing the connectivity check, the
+    client should download from all given URIs. Currently, the
+    protocols supported are &quot;http&quot; and &quot;https&quot;.</pre> <p>If the <i>wait-for-done</i> feature is advertised, the following argument can be included in the client’s request.</p>
+ <pre>wait-for-done
+    Indicates to the server that it should never send &quot;ready&quot;, but
+    should wait for the client to say &quot;done&quot; before sending the
+    packfile.</pre> <p>The response of <b>fetch</b> is broken into a number of sections separated by delimiter packets (0001), with each section beginning with its section header. Most sections are sent only when the packfile is sent.</p>
+ <pre>output = acknowledgements flush-pkt |
+         [acknowledgments delim-pkt] [shallow-info delim-pkt]
+         [wanted-refs delim-pkt] [packfile-uris delim-pkt]
+         packfile flush-pkt</pre>  <pre>acknowledgments = PKT-LINE(&quot;acknowledgments&quot; LF)
+                  (nak | *ack)
+                  (ready)
+ready = PKT-LINE(&quot;ready&quot; LF)
+nak = PKT-LINE(&quot;NAK&quot; LF)
+ack = PKT-LINE(&quot;ACK&quot; SP obj-id LF)</pre>  <pre>shallow-info = PKT-LINE(&quot;shallow-info&quot; LF)
+               *PKT-LINE((shallow | unshallow) LF)
+shallow = &quot;shallow&quot; SP obj-id
+unshallow = &quot;unshallow&quot; SP obj-id</pre>  <pre>wanted-refs = PKT-LINE(&quot;wanted-refs&quot; LF)
+              *PKT-LINE(wanted-ref LF)
+wanted-ref = obj-id SP refname</pre>  <pre>packfile-uris = PKT-LINE(&quot;packfile-uris&quot; LF) *packfile-uri
+packfile-uri = PKT-LINE(40*(HEXDIGIT) SP *%x20-ff LF)</pre>  <pre>packfile = PKT-LINE(&quot;packfile&quot; LF)
+           *PKT-LINE(%x01-03 *%x00-ff)</pre>  <pre>acknowledgments section
+    * If the client determines that it is finished with negotiations by
+      sending a &quot;done&quot; line (thus requiring the server to send a packfile),
+      the acknowledgments sections MUST be omitted from the server's
+      response.</pre> 
+<p>•Always begins with the section header &quot;acknowledgments&quot;</p>
+
+<p>•The server will respond with &quot;NAK&quot; if none of the object ids sent as have lines were common.</p>
+
+<p>•The server will respond with &quot;ACK obj-id&quot; for all of the object ids sent as have lines which are common.</p>
+
+<p>•A response cannot have both &quot;ACK&quot; lines as well as a &quot;NAK&quot; line.</p>
+
+<p>•The server will respond with a &quot;ready&quot; line indicating that the server has found an acceptable common base and is ready to make and send a packfile (which will be found in the packfile section of the same response)</p>
+
+<p>•If the server has found a suitable cut point and has decided to send a &quot;ready&quot; line, then the server can decide to (as an optimization) omit any &quot;ACK&quot; lines it would have sent during its response. This is because the server will have already determined the objects it plans to send to the client and no further negotiation is needed.</p> <pre>shallow-info section
+    * If the client has requested a shallow fetch/clone, a shallow
+      client requests a fetch or the server is shallow then the
+      server's response may include a shallow-info section.  The
+      shallow-info section will be included if (due to one of the
+      above conditions) the server needs to inform the client of any
+      shallow boundaries or adjustments to the clients already
+      existing shallow boundaries.</pre> 
+<p>•Always begins with the section header &quot;shallow-info&quot;</p>
+
+<p>•If a positive depth is requested, the server will compute the set of commits which are no deeper than the desired depth.</p>
+
+<p>•The server sends a &quot;shallow obj-id&quot; line for each commit whose parents will not be sent in the following packfile.</p>
+
+<p>•The server sends an &quot;unshallow obj-id&quot; line for each commit which the client has indicated is shallow, but is no longer shallow as a result of the fetch (due to its parents being sent in the following packfile).</p>
+
+<p>•The server MUST NOT send any &quot;unshallow&quot; lines for anything which the client has not indicated was shallow as a part of its request.</p> <pre>wanted-refs section
+    * This section is only included if the client has requested a
+      ref using a 'want-ref' line and if a packfile section is also
+      included in the response.</pre> 
+<p>•Always begins with the section header &quot;wanted-refs&quot;.</p>
+
+<p>•The server will send a ref listing (&quot;&lt;oid&gt; &lt;refname&gt;&quot;) for each reference requested using <i>want-ref</i> lines.</p>
+
+<p>•The server MUST NOT send any refs which were not requested using <i>want-ref</i> lines.</p> <pre>packfile-uris section
+    * This section is only included if the client sent
+      'packfile-uris' and the server has at least one such URI to
+      send.</pre> 
+<p>•Always begins with the section header &quot;packfile-uris&quot;.</p>
+
+<p>•For each URI the server sends, it sends a hash of the pack’s contents (as output by git index-pack) followed by the URI.</p>
+
+<p>•The hashes are 40 hex characters long. When Git upgrades to a new hash algorithm, this might need to be updated. (It should match whatever index-pack outputs after &quot;pack\t&quot; or &quot;keep\t&quot;.</p> <pre>packfile section
+    * This section is only included if the client has sent 'want'
+      lines in its request and either requested that no more
+      negotiation be done by sending 'done' or if the server has
+      decided it has found a sufficient cut point to produce a
+      packfile.</pre> 
+<p>•Always begins with the section header &quot;packfile&quot;</p>
+
+<p>•The transmission of the packfile begins immediately after the section header</p>
+
+<p>•The data transfer of the packfile is always multiplexed, using the same semantics of the <i>side-band-64k</i> capability from protocol version 1. This means that each packet, during the packfile data stream, is made up of a leading 4-byte pkt-line length (typical of the pkt-line format), followed by a 1-byte stream code, followed by the actual data.</p> <pre>The stream code can be one of:
+      1 - pack data
+      2 - progress messages
+      3 - fatal error message just before stream aborts</pre> <h3>server-option</h3>
+<p>If advertised, indicates that any number of server specific options can be included in a request. This is done by sending each option as a &quot;server-option=&lt;option&gt;&quot; capability line in the capability-list section of a request.</p>
+<p>The provided options must not contain a NUL or LF character.</p> <h3>object-format</h3>
+<p>The server can advertise the <b>object-format</b> capability with a value <b>X</b> (in the form <b>object-format=X</b>) to notify the client that the server is able to deal with objects using hash algorithm X. If not specified, the server is assumed to only handle SHA-1. If the client would like to use a hash algorithm other than SHA-1, it should specify its object-format string.</p> <h3>session-id=&lt;session-id&gt;</h3>
+<p>The server may advertise a session ID that can be used to identify this process across multiple requests. The client may advertise its own session ID back to the server as well.</p>
+<p>Session IDs should be unique to a given process. They must fit within a packet-line, and must not contain non-printable or whitespace characters. The current implementation uses trace2 session IDs (see <b>api-trace2</b>[1] for details), but this may change and users of the session ID should not rely on this fact.</p> <h3>object-info</h3>
+<p><b>object-info</b> is the command to retrieve information about one or more objects. Its main purpose is to allow a client to make decisions based on this information without having to fully fetch objects. Object size is the only information that is currently supported.</p>
+<p>An <b>object-info</b> request takes the following arguments:</p>
+ <pre>size
+Requests size information to be returned for each listed object id.</pre>  <pre>oid &lt;oid&gt;
+Indicates to the server an object which the client wants to obtain
+information for.</pre> <p>The response of <b>object-info</b> is a list of the requested object ids and associated requested information, each separated by a single space.</p>
+ <pre>output = info flush-pkt</pre>  <pre>info = PKT-LINE(attrs) LF)
+        *PKT-LINE(obj-info LF)</pre>  <pre>attrs = attr | attrs SP attrs</pre>  <pre>attr = &quot;size&quot;</pre>  <pre>obj-info = obj-id SP obj-size</pre> <h3>bundle-uri</h3>
+<p>If the <i>bundle-uri</i> capability is advertised, the server supports the ‘bundle-uri’ command.</p>
+<p>The capability is currently advertised with no value (i.e. not &quot;bundle-uri=somevalue&quot;), a value may be added in the future for supporting command-wide extensions. Clients MUST ignore any unknown capability values and proceed with the 'bundle-uri` dialog they support.</p>
+<p>The <i>bundle-uri</i> command is intended to be issued before <b>fetch</b> to get URIs to bundle files (see <b><a href="/docs/linux/man/1-git-bundle/">git-bundle</a></b>(1)) to &quot;seed&quot; and inform the subsequent <b>fetch</b> command.</p>
+<p>The client CAN issue <b>bundle-uri</b> before or after any other valid command. To be useful to clients it’s expected that it’ll be issued after an <b>ls-refs</b> and before <b>fetch</b>, but CAN be issued at any time in the dialog.</p>
+<p><b>DISCUSSION of bundle-uri</b> <br/>
+</p> <p>The intent of the feature is optimize for server resource consumption in the common case by changing the common case of fetching a very large PACK during <b><a href="/docs/linux/man/1-git-clone/">git-clone</a></b>(1) into a smaller incremental fetch.</p>
+<p>It also allows servers to achieve better caching in combination with an <b>uploadpack.packObjectsHook</b> (see <b><a href="/docs/linux/man/1-git-config/">git-config</a></b>(1)).</p>
+<p>By having new clones or fetches be a more predictable and common negotiation against the tips of recently produces *.bundle file(s). Servers might even pre-generate the results of such negotiations for the <b>uploadpack.packObjectsHook</b> as new pushes come in.</p>
+<p>One way that servers could take advantage of these bundles is that the server would anticipate that fresh clones will download a known bundle, followed by catching up to the current state of the repository using ref tips found in that bundle (or bundles).</p> <p><b>PROTOCOL for bundle-uri</b> <br/>
+</p> <p>A <b>bundle-uri</b> request takes no arguments, and as noted above does not currently advertise a capability value. Both may be added in the future.</p>
+<p>When the client issues a <b>command=bundle-uri</b> request, the response is a list of key-value pairs provided as packet lines with value <i>&lt;key&gt;</i><b>=</b><i>&lt;value&gt;</i>. Each <i>&lt;key&gt;</i> should be interpreted as a config key from the <b>bundle.*</b> namespace to construct a list of bundles. These keys are grouped by a <b>bundle.</b><i>&lt;id&gt;</i>. subsection, where each key corresponding to a given <i>&lt;id&gt;</i> contributes attributes to the bundle defined by that <i>&lt;id&gt;</i>. See <b><a href="/docs/linux/man/1-git-config/">git-config</a></b>(1) for the specific details of these keys and how the Git client will interpret their values.</p>
+<p>Clients MUST parse the line according to the above format, lines that do not conform to the format SHOULD be discarded. The user MAY be warned in such a case.</p> <p><b>bundle-uri CLIENT AND SERVER EXPECTATIONS</b> <br/>
+</p> <p>URI CONTENTS</p>
+<p>The content at the advertised URIs MUST be one of two types.</p><p>The advertised URI may contain a bundle file that <b>git</b> <b>bundle</b> <b>verify</b> would accept. I.e. they MUST contain one or more reference tips for use by the client, MUST indicate prerequisites (in any) with standard &quot;-&quot; prefixes, and MUST indicate their &quot;object-format&quot;, if applicable.</p>
+<p>The advertised URI may alternatively contain a plaintext file that <b>git</b> <b>config</b> <b>list</b> would accept (with the <b>--file</b> option). The key-value pairs in this list are in the <b>bundle.*</b> namespace (see <b><a href="/docs/linux/man/1-git-config/">git-config</a></b>(1)).</p> <p>bundle-uri CLIENT ERROR RECOVERY</p>
+<p>A client MUST above all gracefully degrade on errors, whether that error is because of bad missing/data in the bundle URI(s), because that client is too dumb to e.g. understand and fully parse out bundle headers and their prerequisite relationships, or something else.</p><p>Server operators should feel confident in turning on &quot;bundle-uri&quot; and not worry if e.g. their CDN goes down that clones or fetches will run into hard failures. Even if the server bundle(s) are incomplete, or bad in some way the client should still end up with a functioning repository, just as if it had chosen not to use this protocol extension.</p>
+<p>All subsequent discussion on client and server interaction MUST keep this in mind.</p> <p>bundle-uri SERVER TO CLIENT</p>
+<p>The ordering of the returned bundle uris is not significant. Clients MUST parse their headers to discover their contained OIDS and prerequisites. A client MUST consider the content of the bundle(s) themselves and their header as the ultimate source of truth.</p><p>A server MAY even return bundle(s) that don’t have any direct relationship to the repository being cloned (either through accident, or intentional &quot;clever&quot; configuration), and expect a client to sort out what data they’d like from the bundle(s), if any.</p> <p>bundle-uri CLIENT TO SERVER</p>
+<p>The client SHOULD provide reference tips found in the bundle header(s) as <i>have</i> lines in any subsequent <b>fetch</b> request. A client MAY also ignore the bundle(s) entirely if doing so is deemed worse for some reason, e.g. if the bundles can’t be downloaded, it doesn’t like the tips it finds etc.</p>
+<p>WHEN ADVERTISED BUNDLE(S) REQUIRE NO FURTHER NEGOTIATION</p>
+<p>If after issuing <b>bundle-uri</b> and <b>ls-refs</b>, and getting the header(s) of the bundle(s) the client finds that the ref tips it wants can be retrieved entirely from advertised bundle(s), the client MAY disconnect from the Git server. The results of such a <i>clone</i> or <i>fetch</i> should be indistinguishable from the state attained without using bundle-uri.</p>
+<p>EARLY CLIENT DISCONNECTIONS AND ERROR RECOVERY</p>
+<p>A client MAY perform an early disconnect while still downloading the bundle(s) (having streamed and parsed their headers). In such a case the client MUST gracefully recover from any errors related to finishing the download and validation of the bundle(s).</p><p>I.e. a client might need to re-connect and issue a <i>fetch</i> command, and possibly fall back to not making use of <i>bundle-uri</i> at all.</p>
+<p>This &quot;MAY&quot; behavior is specified as such (and not a &quot;SHOULD&quot;) on the assumption that a server advertising bundle uris is more likely than not to be serving up a relatively large repository, and to be pointing to URIs that have a good chance of being in working order. A client MAY e.g. look at the payload size of the bundles as a heuristic to see if an early disconnect is worth it, should falling back on a full &quot;fetch&quot; dialog be necessary.</p> <p>WHEN ADVERTISED BUNDLE(S) REQUIRE FURTHER NEGOTIATION</p>
+<p>A client SHOULD commence a negotiation of a PACK from the server via the &quot;fetch&quot; command using the OID tips found in advertised bundles, even if’s still in the process of downloading those bundle(s).</p><p>This allows for aggressive early disconnects from any interactive server dialog. The client blindly trusts that the advertised OID tips are relevant, and issues them as <i>have</i> lines, it then requests any tips it would like (usually from the &quot;ls-refs&quot; advertisement) via <i>want</i> lines. The server will then compute a (hopefully small) PACK with the expected difference between the tips from the bundle(s) and the data requested.</p>
+<p>The only connection the client then needs to keep active is to the concurrently downloading static bundle(s), when those and the incremental PACK are retrieved they should be inflated and validated. Any errors at this point should be gracefully recovered from, see above.</p> <p><b>bundle-uri PROTOCOL FEATURES</b> <br/>
+</p> <p>The client constructs a bundle list from the <i>&lt;key&gt;</i><b>=</b><i>&lt;value&gt;</i> pairs provided by the server. These pairs are part of the <b>bundle.*</b> namespace as documented in <b><a href="/docs/linux/man/1-git-config/">git-config</a></b>(1). In this section, we discuss some of these keys and describe the actions the client will do in response to this information.</p>
+<p>In particular, the <b>bundle.version</b> key specifies an integer value. The only accepted value at the moment is <b>1</b>, but if the client sees an unexpected value here then the client MUST ignore the bundle list.</p>
+<p>As long as <b>bundle.version</b> is understood, all other unknown keys MAY be ignored by the client. The server will guarantee compatibility with older clients, though newer clients may be better able to use the extra keys to minimize downloads.</p>
+<p>Any backwards-incompatible addition of pre-URI key-value will be guarded by a new <b>bundle.version</b> value or values in <i>bundle-uri</i> capability advertisement itself, and/or by new future <b>bundle-uri</b> request arguments.</p>
+<p>Some example key-value pairs that are not currently implemented but could be implemented in the future include:</p>
+
+<p>•Add a &quot;hash=&lt;val&gt;&quot; or &quot;size=&lt;bytes&gt;&quot; advertise the expected hash or size of the bundle file.</p>
+
+<p>•Advertise that one or more bundle files are the same (to e.g. have clients round-robin or otherwise choose one of N possible files).</p>
+
+<p>•A &quot;oid=&lt;OID&gt;&quot; shortcut and &quot;prerequisite=&lt;OID&gt;&quot; shortcut. For expressing the common case of a bundle with one tip and no prerequisites, or one tip and one prerequisite.</p><p>This would allow for optimizing the common case of servers who’d like to provide one &quot;big bundle&quot; containing only their &quot;main&quot; branch, and/or incremental updates thereof.</p>
+<p>A client receiving such a response MAY assume that they can skip retrieving the header from a bundle at the indicated URI, and thus save themselves and the server(s) the request(s) needed to inspect the headers of that bundle or bundles.</p> <h3>promisor-remote=&lt;pr-info&gt;</h3>
+<p>The server may advertise some promisor remotes it is using or knows about to a client which may want to use them as its promisor remotes, instead of this repository. In this case &lt;pr-info&gt; should be of the form:</p>
+ <pre>pr-info = pr-fields | pr-info &quot;;&quot; pr-fields</pre>  <pre>pr-fields = pr-field | pr-fields &quot;,&quot; pr-field</pre>  <pre>pr-field = field-name &quot;=&quot; field-value</pre> <p>where all the <b>field-name</b> and <b>field-value</b> in a given <b>pr-fields</b> are field names and values related to a single promisor remote. A given <b>field-name</b> MUST NOT appear more than once in given <b>pr-fields</b>.</p>
+<p>The server MUST advertise at least the &quot;name&quot; and &quot;url&quot; field names along with the associated field values, which are the name of a valid remote and its URL, in each <b>pr-fields</b>. The &quot;name&quot; and &quot;url&quot; fields MUST appear first in each pr-fields, in that order.</p>
+<p>After these mandatory fields, the server MAY advertise the following optional fields in any order:</p>
+<p><b>partialCloneFilter</b></p>
+<p>The filter specification for the remote. It corresponds to the &quot;remote.&lt;name&gt;.partialCloneFilter&quot; config setting. Clients can use this to determine if the remote’s filtering strategy is compatible with their needs (e.g., checking if both use &quot;blob:none&quot;). Additionally they can use this through the <b>--filter=auto</b> option in <b><a href="/docs/linux/man/1-git-clone/">git-clone</a></b>(1). With that option, the filter specification of the clone will be automatically computed by combining the filter specifications of the promisor remotes the client accepts.</p>
+<p><b>token</b></p>
+<p>An authentication token that clients can use when connecting to the remote. It corresponds to the &quot;remote.&lt;name&gt;.token&quot; config setting.</p>
+<p>No other fields are defined by the protocol at this time. Field names are case-sensitive and MUST be transmitted exactly as specified above. Clients MUST ignore fields they don’t recognize to allow for future protocol extensions.</p>
+<p>The client can use information transmitted through these fields to decide if it accepts the advertised promisor remote. Also, the client can be configured to store the values of these fields or use them to automatically configure the repository (see &quot;promisor.storeFields&quot; in <b><a href="/docs/linux/man/1-git-config/">git-config</a></b>(1) and <b>--filter=auto</b> in <b><a href="/docs/linux/man/1-git-clone/">git-clone</a></b>(1)).</p>
+<p>Field values MUST be urlencoded.</p>
+<p>If the client decides to use one or more promisor remotes the server advertised, it can reply with &quot;promisor-remote=&lt;pr-names&gt;&quot; where &lt;pr-names&gt; should be of the form:</p>
+ <pre>pr-names = pr-name | pr-names &quot;;&quot; pr-name</pre> <p>where <b>pr-name</b> is the urlencoded name of a promisor remote the server advertised and the client accepts.</p>
+<p>The promisor remotes that the client accepted will be tried before the other configured promisor remotes when the client attempts to fetch missing objects.</p>
+<p>Note that, everywhere in this document, the <i>;</i> and <i>,</i> characters MUST be encoded if they appear in <b>pr-name</b> or <b>field-value</b>.</p>
+<p>If the server doesn’t know any promisor remote that could be good for a client to use, or prefers a client not to use any promisor remote it uses or knows about, it shouldn’t advertise the &quot;promisor-remote&quot; capability at all.</p>
+<p>In this case, or if the client doesn’t want to use any promisor remote the server advertised, the client shouldn’t advertise the &quot;promisor-remote&quot; capability at all in its reply.</p>
+<p>On the server side, the &quot;promisor.advertise&quot; and &quot;promisor.sendFields&quot; configuration options can be used to control what it advertises. On the client side, the &quot;promisor.acceptFromServer&quot; configuration option can be used to control what it accepts, and the &quot;promisor.storeFields&quot; option, to control what it stores. See the documentation of these configuration options in <b><a href="/docs/linux/man/1-git-config/">git-config</a></b>(1) for more information.</p>
+<p>Note that in the future it would be nice if the &quot;promisor-remote&quot; protocol capability could be used by the server, when responding to <b>git</b> <b>fetch</b> or <b>git</b> <b>clone</b>, to advertise better-connected remotes that the client can use as promisor remotes, instead of this repository, so that the client can lazily fetch objects from these other better-connected remotes. This would require the server to omit in its response the objects available on the better-connected remotes that the client has accepted. This hasn’t been implemented yet though. So for now this &quot;promisor-remote&quot; capability is useful only when the server advertises some promisor remotes it already uses to borrow objects from.</p> <h2>GIT</h2>
+<p>Part of the <b><a href="/docs/linux/man/1-git/">git</a></b>(1) suite</p> <h2>NOTES</h2>
+<dl> 
+<dt> 1.</dt> 
+<dd>api-trace2</dd>
+</dl>
+<p>file:///usr/share/doc/git/html/technical/api-trace2.html</p>
