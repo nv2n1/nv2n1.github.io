@@ -310,10 +310,9 @@ nav.crumbs, .crumbs {
   margin-bottom: 1.6rem;
 }
 
-/* AdSense slots: all units use rectangle formats, up to 280px tall
-   (+ ~20px label); reserve the height so the page does not jump when
-   the ad loads, and cap the width on desktop so no 970px unit lands
-   inside the text */
+/* AdSense slots: units use auto responsive format; reserve 300px so
+   rectangle/in-content units do not shift the page on load, and cap the
+   width on desktop so no 970px unit lands inside the text */
 .ad-slot {
   margin: 2rem auto;
   min-height: 300px;
@@ -331,10 +330,18 @@ nav.crumbs, .crumbs {
   letter-spacing: 0.05em;
 }
 
-/* blocked script or no fill: leave no hole */
+/* blocked script or no fill (including unfill-optimized): leave no hole;
+   only hide <ins> once AdSense explicitly marks it unfilled so late-loading
+   scripts can still measure and fill slots after the 5s fallback timer */
 .ad-slot.ad-empty {
   min-height: 0;
   margin: 0;
+}
+
+.ad-slot.ad-empty ins.adsbygoogle[data-ad-status="unfilled"],
+.ad-slot.ad-empty ins.adsbygoogle[data-ad-status="unfill-optimized"] {
+  display: none !important;
+  height: 0 !important;
 }
 
 @media (min-width: 768px) {

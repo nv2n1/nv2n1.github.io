@@ -10,6 +10,8 @@
 
 <p><a href="/search/">Search the whole website</a></p>
 
+{{ partial "ad.html" (dict "slot" "7135370395" "class" "ad-slot" "format" "auto" "label" "hub-bottom-1") }}
+
 <table class="man-sections">
 {{ $ids := slice "1" "2" "3" "4" "5" "6" "7" "8" "9" }}
 {{ range $ids }}
@@ -23,8 +25,6 @@
 {{ end }}
 {{ end }}
 </table>
-
-{{ partial "ad.html" (dict "slot" "7135370395" "class" "ad-slot" "format" "rectangle" "lazy" true "label" "hub-bottom-1") }}
 
 <script>
 (function () {

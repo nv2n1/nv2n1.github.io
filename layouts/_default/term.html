@@ -20,12 +20,12 @@
 
 <p>{{ len .Pages }} posts.</p>
 {{ end }}
+{{ if ge (len .Pages) 10 }}
+{{ partial "ad.html" (dict "slot" "7135370395" "class" "ad-slot" "format" "auto" "label" "hub-bottom-1") }}
+{{ end }}
 <ul class="posts">
 {{ range .Pages.ByDate.Reverse }}
   <li><time>{{ .Date | time.Format "Jan 2, 2006" }}</time> <a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
 {{ end }}
 </ul>
-{{ if ge (len .Pages) 10 }}
-{{ partial "ad.html" (dict "slot" "7135370395" "class" "ad-slot" "format" "rectangle" "lazy" true "label" "hub-bottom-1") }}
-{{ end }}
 {{ end }}
