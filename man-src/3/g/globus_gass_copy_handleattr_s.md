@@ -5,32 +5,13 @@ name: "globus_gass_copy_handleattr_s"
 section: "3"
 letter: "g"
 url: "/docs/linux/man/3-globus_gass_copy_handleattr_s/"
-description: "globus_gass_copy_handleattr_s - Handle Attributes."
+description: "globus_gass_copy_handleattr_s – Handle Attributes."
 ---
 
-globus_gass_copy_handleattr_s - 
-
- Handle Attributes.
-
-<h2>SYNOPSIS</h2>
-
- 
- 
-
- 
-
- #include &lt;globus_gass_copy.h&gt;
-
-<h2>Detailed Description</h2>
-
- 
-
- Handle Attributes. 
-
- Contains any/all attributes that are required to create lower-level handles (ftp, gass, io). 
-
-<h2>Author</h2>
-
- 
-
- Generated automatically by Doxygen for globus_gass_copy from the source code.
+<p>globus_gass_copy_handleattr_s – Handle Attributes.</p>
+ <h2>SYNOPSIS</h2>
+<pre><code>#include &lt;globus_gass_copy.h&gt;</code></pre><h2>Detailed Description</h2>
+<p>Handle Attributes.</p>
+<p>Contains any/all attributes that are required to create lower-level handles (ftp, gass, io).</p>
+ <h2>Author</h2>
+<p>Generated automatically by Doxygen for globus_gass_copy from the source code.</p>
