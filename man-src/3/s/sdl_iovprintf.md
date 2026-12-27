@@ -1,0 +1,29 @@
+---
+title: "SDL_IOvprintf(3)"
+name: "sdl_iovprintf"
+section: "3"
+letter: "s"
+url: "/docs/linux/man/3-sdl_iovprintf/"
+description: "SDL_IOvprintf – Print to an SDL_IOStream data stream."
+---
+
+<p>SDL_IOvprintf – Print to an <b>SDL_IOStream</b> data stream.</p> <h2>SYNOPSIS</h2>
+<pre><code>#include &lt;SDL3/SDL_iostream.h&gt;
+size_t SDL_IOvprintf(SDL_IOStream *context, const char *fmt, va_list ap);</code></pre><h2>DESCRIPTION</h2>
+<p>This function does formatted printing to the stream.</p>
+ <h2>FUNCTION PARAMETERS</h2>
+<dl> 
+<dt><i>context</i></dt> 
+<dd>a pointer to an <b>SDL_IOStream</b> structure.</dd> 
+<dt><i>fmt</i></dt> 
+<dd>a printf() style format string.</dd> 
+<dt><i>ap</i></dt> 
+<dd>a variable argument list.</dd>
+</dl> <h2>RETURN VALUE</h2>
+<p>Returns the number of bytes written or 0 on failure; call <b>SDL_GetError</b>() for more information.</p>
+ <h2>THREAD SAFETY</h2>
+<p>Do not use the same <b>SDL_IOStream</b> from two threads at once.</p>
+ <h2>AVAILABILITY</h2>
+<p>This function is available since SDL 3.2.0.</p>
+ <h2>SEE ALSO</h2>
+<p><b>SDL_IOprintf</b>(3), <b>SDL_WriteIO</b>(3)</p>
