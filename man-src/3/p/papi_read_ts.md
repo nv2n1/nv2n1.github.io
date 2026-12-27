@@ -4,42 +4,35 @@ name: "papi_read_ts"
 section: "3"
 letter: "p"
 url: "/docs/linux/man/3-papi_read_ts/"
-description: "PAPI_read_ts –"
+description: "PAPI_read_ts – Read hardware counters with a timestamp."
 ---
 
-<p>PAPI_read_ts &#8211; </p>
-<p> Read hardware counters with a timestamp.</p>
-<h2>Synopsis</h2>
-<h2>Detailed Description</h2>
-<p><code>C Interface:</code></p>
-<dl COMPACT>
-<dd>#include &lt;<code>papi.h</code>&gt; </dd>
-<p>&nbsp;int&nbsp;<code>PAPI_read_ts(int EventSet, long long&nbsp;*values, long long&nbsp;*cycles&nbsp;)</code>;</dl>
-<p> <code>PAPI_read_ts()</code> copies the counters of the indicated event set into the provided array. It also places a real-time cycle timestamp into the cycles array. </p>
-<p> The counters continue counting after the read. </p>
-<p> <code>PAPI_read_ts()</code> assumes an initialized PAPI library and a properly added event set. </p>
-<p> <code>Parameters:</code></p>
-<dl COMPACT>
-<dd><i>EventSet</i> &#8212; an integer handle for a PAPI Event Set as created by <code>PAPI_create_eventset()</code><br/>
- <i>*values</i> &#8212; an array to hold the counter values of the counting events<br/>
- <i>*cycles</i> &#8212; an array to hold the timestamp values</dd></dl>
-<p> <code>Return values:</code></p>
-<dl COMPACT>
-<dd><i>PAPI_EINVAL</i> One or more of the arguments is invalid.<br/>
- <i>PAPI_ESYS</i> A system or C library call failed inside PAPI, see the errno variable.<br/>
- <i>PAPI_ENOEVST</i> The event set specified does not exist.</dd></dl>
-<p> <code>Examples</code></p>
-<dl COMPACT>
-<dd>
-<pre>* </pre>
-</dd></dl>
-<p> <code>See Also:</code></p>
-<dl COMPACT>
-<dd><code>PAPI_read</code> </dd>
-<p> <code>PAPI_accum</code> </p>
-<p> <code>PAPI_start</code> </p>
-<p> <code>PAPI_stop</code> </p>
-<p> <code>PAPI_reset</code></dl>
-<h2>Author</h2>
+<p>PAPI_read_ts – Read hardware counters with a timestamp.</p>
+  <h2>Detailed Description</h2>
+<p><b>C Interface:</b></p>
+<p>#include &lt;<b>papi.h</b>&gt;
+<br/> int PAPI_read_ts(int EventSet, long long *values, long long *cycles );</p>
+<p>PAPI_read_ts() copies the counters of the indicated event set into the provided array. It also places a real-time cycle timestamp into the cycles array.</p>
+<p>The counters continue counting after the read.</p>
+<p>PAPI_read_ts() assumes an initialized PAPI library and a properly added event set.</p>
+<p><b>Parameters</b></p>
+<p><i>EventSet</i> -- an integer handle for a PAPI Event Set as created by PAPI_create_eventset()
+<br/>
+<i>*values</i> -- an array to hold the counter values of the counting events
+<br/>
+<i>*cycles</i> -- an array to hold the timestamp values</p>
+<p><b>Return values</b></p>
+<p><i>PAPI_EINVAL</i> One or more of the arguments is invalid.
+<br/>
+<i>PAPI_ESYS</i> A system or C library call failed inside PAPI, see the errno variable.
+<br/>
+<i>PAPI_ENOEVST</i> The event set specified does not exist.</p>
+<p><b>Examples</b></p> 
+
+ <p><b>See also</b></p>
+<p><b>PAPI_read</b></p><p><b>PAPI_accum</b></p>
+<p><b>PAPI_start</b></p>
+<p><b>PAPI_stop</b></p>
+<p><b>PAPI_reset</b></p> 
+ <h2>Author</h2>
 <p>Generated automatically by Doxygen for PAPI from the source code.</p>
-</p>
