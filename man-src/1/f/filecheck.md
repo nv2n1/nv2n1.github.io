@@ -8,8 +8,7 @@ description: "FileCheck – Flexible pattern matching file verifier"
 ---
 
 <p>FileCheck – Flexible pattern matching file verifier</p> <h2>SYNOPSIS</h2>
-<pre><code>FileCheck match-filename
-    [–check-prefix=XXX] [–strict-whitespace]</code></pre><h2>DESCRIPTION</h2>
+<pre><code>FileCheck match-filename [–check-prefix=XXX] [–strict-whitespace]</code></pre><h2>DESCRIPTION</h2>
 <p><b>FileCheck</b> reads two files (one from standard input, and one specified on the command line) and uses one to verify the other. This behavior is particularly useful for the testsuite, which wants to verify that the output of some tool (e.g. <b>llc</b>) contains the expected information (for example, a movsd from esp or whatever is interesting). This is similar to using <b>grep</b>, but it is optimized for matching multiple different inputs in one file in a specific order.</p>
 <p>The <b>match-filename</b> file specifies the file that contains the patterns to match. The file to verify is read from standard input unless the <b>--input-file</b> option is used.</p> <h2>OPTIONS</h2>
 <p>Options are parsed from the environment variable <b>FILECHECK_OPTS</b> and from the command line.</p> <dl> 
