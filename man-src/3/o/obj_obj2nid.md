@@ -1,0 +1,82 @@
+---
+title: "OBJ_obj2nid(3)"
+name: "obj_obj2nid"
+section: "3"
+letter: "o"
+url: "/docs/linux/man/3-obj_obj2nid/"
+description: "i2t_ASN1_OBJECT, OBJ_length, OBJ_get0_data, OBJ_nid2obj, OBJ_nid2ln, OBJ_nid2sn, OBJ_obj2nid, OBJ_txt2nid, OBJ_ln2nid, OBJ_sn2nid, OBJ_cmp, OBJ_dup, OBJ_txt2obj, OBJ_obj2txt, OBJ_create, OBJ_cleanup, OBJ_add_sigid – ASN1 object utility functions"
+---
+
+<p>i2t_ASN1_OBJECT, OBJ_length, OBJ_get0_data, OBJ_nid2obj, OBJ_nid2ln, OBJ_nid2sn, OBJ_obj2nid, OBJ_txt2nid, OBJ_ln2nid, OBJ_sn2nid, OBJ_cmp, OBJ_dup, OBJ_txt2obj, OBJ_obj2txt, OBJ_create, OBJ_cleanup, OBJ_add_sigid - ASN1 object utility functions</p> <h2>SYNOPSIS</h2>
+<pre><code> #include &lt;openssl/objects.h&gt;
+ ASN1_OBJECT *OBJ_nid2obj(int n);
+ const char *OBJ_nid2ln(int n);
+ const char *OBJ_nid2sn(int n);
+ int OBJ_obj2nid(const ASN1_OBJECT *o);
+ int OBJ_ln2nid(const char *ln);
+ int OBJ_sn2nid(const char *sn);
+ int OBJ_txt2nid(const char *s);
+ ASN1_OBJECT *OBJ_txt2obj(const char *s, int no_name);
+ int OBJ_obj2txt(char *buf, int buf_len, const ASN1_OBJECT *a, int no_name);
+ int i2t_ASN1_OBJECT(char *buf, int buf_len, const ASN1_OBJECT *a);
+ int OBJ_cmp(const ASN1_OBJECT *a, const ASN1_OBJECT *b);
+ ASN1_OBJECT *OBJ_dup(const ASN1_OBJECT *o);
+ int OBJ_create(const char *oid, const char *sn, const char *ln);
+ size_t OBJ_length(const ASN1_OBJECT *obj);
+ const unsigned char *OBJ_get0_data(const ASN1_OBJECT *obj);
+ int OBJ_add_sigid(int signid, int dig_id, int pkey_id);</code></pre><p>The following function has been deprecated since OpenSSL 1.1.0, and can be hidden entirely by defining OPENSSL_API_COMPAT with a suitable version value, see openssl_user_macros(7):</p><pre><code> void OBJ_cleanup(void);</code></pre><h2>DESCRIPTION</h2>
+<p>The ASN1 object utility functions process ASN1_OBJECT structures which are a representation of the ASN1 OBJECT IDENTIFIER (OID) type. For convenience, OIDs are usually represented in source code as numeric identifiers, or <b>NID</b>s. OpenSSL has an internal table of OIDs that are generated when the library is built, and their corresponding NIDs are available as defined constants. For the functions below, application code should treat all returned values -- OIDs, NIDs, or names -- as constants.</p>
+<p><b>OBJ_nid2obj()</b>, <b>OBJ_nid2ln()</b> and <b>OBJ_nid2sn()</b> convert the NID <i>n</i> to an ASN1_OBJECT structure, its long name and its short name respectively, or <b>NULL</b> if an error occurred.</p>
+<p><b>OBJ_obj2nid()</b>, <b>OBJ_ln2nid()</b>, <b>OBJ_sn2nid()</b> return the corresponding NID for the object <i>o</i>, the long name <i>ln</i> or the short name <i>sn</i> respectively or NID_undef if an error occurred.</p>
+<p><b>OBJ_txt2nid()</b> returns NID corresponding to text string <i>s</i>. <i>s</i> can be a long name, a short name or the numerical representation of an object.</p>
+<p><b>OBJ_txt2obj()</b> converts the text string <i>s</i> into an ASN1_OBJECT structure. If <i>no_name</i> is 0 then long names and short names will be interpreted as well as numerical forms. If <i>no_name</i> is 1 only the numerical form is acceptable.</p>
+<p><b>OBJ_obj2txt()</b> converts the <b>ASN1_OBJECT</b> <i>a</i> into a textual representation. Unless <i>buf</i> is NULL, the representation is written as a NUL-terminated string to <i>buf</i>, where at most <i>buf_len</i> bytes are written, truncating the result if necessary. In any case it returns the total string length, excluding the NUL character, required for non-truncated representation, or -1 on error. If <i>no_name</i> is 0 then if the object has a long or short name then that will be used, otherwise the numerical form will be used. If <i>no_name</i> is 1 then the numerical form will always be used.</p>
+<p><b>i2t_ASN1_OBJECT()</b> is the same as <b>OBJ_obj2txt()</b> with the <i>no_name</i> set to zero.</p>
+<p><b>OBJ_cmp()</b> compares <i>a</i> to <i>b</i>. If the two are identical 0 is returned.</p>
+<p><b>OBJ_dup()</b> returns a copy of <i>o</i>.</p>
+<p><b>OBJ_create()</b> adds a new object to the internal table. <i>oid</i> is the numerical form of the object, <i>sn</i> the short name and <i>ln</i> the long name. A new NID is returned for the created object in case of success and NID_undef in case of failure. Any of <i>oid</i>, <i>sn</i> and <i>ln</i> may be NULL, but not all at once.</p>
+<p><b>OBJ_length()</b> returns the size of the content octets of <i>obj</i>.</p>
+<p><b>OBJ_get0_data()</b> returns a pointer to the content octets of <i>obj</i>. The returned pointer is an internal pointer which <b>must not</b> be freed.</p>
+<p><b>OBJ_add_sigid()</b> creates a new composite &quot;Signature Algorithm&quot; that associates a given NID with two other NIDs - one representing the underlying signature algorithm and the other representing a digest algorithm to be used in conjunction with it. <i>signid</i> represents the NID for the composite &quot;Signature Algorithm&quot;, <i>dig_id</i> is the NID for the digest algorithm and <i>pkey_id</i> is the NID for the underlying signature algorithm. As there are signature algorithms that do not require a digest, NID_undef is a valid <i>dig_id</i>.</p>
+<p><b>OBJ_cleanup()</b> releases any resources allocated by creating new objects.</p> <h2>NOTES</h2>
+<p>Objects in OpenSSL can have a short name, a long name and a numerical identifier (NID) associated with them. A standard set of objects is represented in an internal table. The appropriate values are defined in the header file <b>objects.h</b>.</p>
+<p>For example the OID for commonName has the following definitions:</p>
+
+<pre> #define SN_commonName                   &quot;CN&quot;
+ #define LN_commonName                   &quot;commonName&quot;
+ #define NID_commonName                  13
+</pre>
+<p>New objects can be added by calling <b>OBJ_create()</b>.</p>
+<p>Table objects have certain advantages over other objects: for example their NIDs can be used in a C language switch statement. They are also static constant structures which are shared: that is there is only a single constant structure for each table object.</p>
+<p>Objects which are not in the table have the NID value NID_undef.</p>
+<p>Objects do not need to be in the internal tables to be processed, the functions <b>OBJ_txt2obj()</b> and <b>OBJ_obj2txt()</b> can process the numerical form of an OID.</p>
+<p>Some objects are used to represent algorithms which do not have a corresponding ASN.1 OBJECT IDENTIFIER encoding (for example no OID currently exists for a particular algorithm). As a result they <b>cannot</b> be encoded or decoded as part of ASN.1 structures. Applications can determine if there is a corresponding OBJECT IDENTIFIER by checking <b>OBJ_length()</b> is not zero.</p>
+<p>These functions cannot return <b>const</b> because an <b>ASN1_OBJECT</b> can represent both an internal, constant, OID and a dynamically-created one. The latter cannot be constant because it needs to be freed after use.</p>
+<p>These functions were not thread safe in OpenSSL 3.0 and before.</p> <h2>RETURN VALUES</h2>
+<p><b>OBJ_nid2obj()</b> returns an <b>ASN1_OBJECT</b> structure or <b>NULL</b> is an error occurred.</p>
+<p><b>OBJ_nid2ln()</b> and <b>OBJ_nid2sn()</b> returns a valid string or <b>NULL</b> on error.</p>
+<p><b>OBJ_obj2nid()</b>, <b>OBJ_ln2nid()</b>, <b>OBJ_sn2nid()</b> and <b>OBJ_txt2nid()</b> return a NID or <b>NID_undef</b> on error.</p>
+<p><b>OBJ_add_sigid()</b> returns 1 on success or 0 on error.</p>
+<p><b>i2t_ASN1_OBJECT()</b> an <b>OBJ_obj2txt()</b> return -1 on error. On success, they return the length of the string written to <i>buf</i> if <i>buf</i> is not NULL and <i>buf_len</i> is big enough, otherwise the total string length. Note that this does not count the trailing NUL character.</p> <h2>EXAMPLES</h2>
+<p>Create an object for <b>commonName</b>:</p>
+
+<pre> ASN1_OBJECT *o = OBJ_nid2obj(NID_commonName);
+</pre>
+<p>Check if an object is <b>commonName</b></p>
+
+<pre> if (OBJ_obj2nid(obj) == NID_commonName)
+     /* Do something */
+</pre>
+<p>Create a new NID and initialize an object from it:</p>
+
+<pre> int new_nid = OBJ_create(&quot;1.2.3.4&quot;, &quot;NewOID&quot;, &quot;New Object Identifier&quot;);
+ ASN1_OBJECT *obj = OBJ_nid2obj(new_nid);
+</pre>
+<p>Create a new object directly:</p>
+
+<pre> obj = OBJ_txt2obj(&quot;1.2.3.4&quot;, 1);
+</pre> <h2>SEE ALSO</h2>
+<p><b>ERR_get_error</b>(3)</p> <h2>HISTORY</h2>
+<p><b>OBJ_cleanup()</b> was deprecated in OpenSSL 1.1.0 by <b>OPENSSL_init_crypto</b>(3) and should not be used.</p> <h2>COPYRIGHT</h2>
+<p>Copyright 2002-2021 The OpenSSL Project Authors. All Rights Reserved.</p>
+<p>Licensed under the Apache License 2.0 (the &quot;License&quot;). You may not use this file except in compliance with the License. You can obtain a copy in the file LICENSE in the source distribution or at &lt;https://www.openssl.org/source/license.html&gt;.</p>
