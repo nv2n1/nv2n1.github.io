@@ -8,200 +8,169 @@ url: "/docs/linux/man/1-machinectl/"
 description: "machinectl – Control the systemd machine manager"
 ---
 
-<p> machinectl &#8211; Control the systemd machine manager </p>
-<h2>SYNOPSIS</h2>
-<dl>
-<dt> <code>machinectl</code> [OPTIONS&#8230;] {COMMAND} [NAME&#8230;]</dt></dl>
-<h2>DESCRIPTION</h2>
-<p> <code>machinectl</code></p>
-<dd>may be used to introspect and control the state of the <code><a href="/docs/linux/man/1-systemd/">systemd</a></code>(1) virtual machine and container registration manager <code><a href="/docs/linux/man/8-systemd-machined-service/">systemd-machined.service</a></code>(8).</dd>
-<h2>OPTIONS</h2>
-<p> The following options are understood: </p>
-<p> <code>-p</code>, <code>--property=</code></p>
-<dl>
-<dd> When showing machine or image properties, limit the output to certain properties as specified by the argument. If not specified, all set properties are shown. The argument should be a property name, such as &quot;Name&quot;. If specified more than once, all properties with the specified names are shown.</dd></dl>
-<p> <code>-a</code>, <code>--all</code></p>
-<dl>
-<dd> When showing machine or image properties, show all properties regardless of whether they are set or not. </dd>
-<p> When listing VM or container images, do not suppress images beginning in a dot character (&quot;.&quot;).</dl>
-<p> <code>-l</code>, <code>--full</code></p>
-<dl>
-<dd> Do not ellipsize process tree entries.</dd></dl>
-<p> <code>--no-ask-password</code></p>
-<dl>
-<dd> Do not query the user for authentication for privileged operations.</dd></dl>
-<p> <code>--kill-who=</code></p>
-<dl>
-<dd> When used with <code>kill</code>, choose which processes to kill. Must be one of <code>leader</code>, or <code>all</code> to select whether to kill only the leader process of the machine or all processes of the machine. If omitted, defaults to <code>all</code>.</dd></dl>
-<p> <code>-s</code>, <code>--signal=</code></p>
-<dl>
-<dd> When used with <code>kill</code>, choose which signal to send to selected processes. Must be one of the well-known signal specifiers, such as <code>SIGTERM</code>, <code>SIGINT</code> or <code>SIGSTOP</code>. If omitted, defaults to <code>SIGTERM</code>.</dd></dl>
-<p> <code>--mkdir</code></p>
-<dl>
-<dd> When used with <code>bind</code> creates the destination directory before applying the bind mount.</dd></dl>
-<p> <code>--read-only</code></p>
-<dl>
-<dd> When used with <code>bind</code> applies a read-only bind mount.</dd></dl>
-<p> <code>-n</code>, <code>--lines=</code></p>
-<dl>
-<dd> When used with <code>status</code>, controls the number of journal lines to show, counting from the most recent ones. Takes a positive integer argument. Defaults to 10.</dd></dl>
-<p> <code>-o</code>, <code>--output=</code></p>
-<dl>
-<dd> When used with <code>status</code>, controls the formatting of the journal entries that are shown. For the available choices, see <code><a href="/docs/linux/man/1-journalctl/">journalctl</a></code>(1). Defaults to &quot;short&quot;.</dd></dl>
-<p> <code>--verify=</code></p>
-<dl>
-<dd> When downloading a container or VM image, specify whether the image shall be verified before it is made available. Takes one of &quot;no&quot;, &quot;checksum&quot; and &quot;signature&quot;. If &quot;no&quot; no verification is done. If &quot;checksum&quot; is specified the download is checked for integrity after transfer is complete, but no signatures are verified. If &quot;signature&quot; is specified, the checksum is verified and the images&#8217;s signature is checked against a local keyring of trustable vendors. It is strongly recommended to set this option to &quot;signature&quot; if the server and protocol support this. Defaults to &quot;signature&quot;.</dd></dl>
-<p> <code>--force</code></p>
-<dl>
-<dd> When downloading a container or VM image, and a local copy by the specified local machine name already exists, delete it first and replace it by the newly downloaded image.</dd></dl>
-<p> <code>-H</code>, <code>--host=</code></p>
-<dl>
-<dd> Execute the operation remotely. Specify a hostname, or a username and hostname separated by &quot;@&quot;, to connect to. The hostname may optionally be suffixed by a container name, separated by &quot;:&quot;, which connects directly to a specific container on the specified host. This will use SSH to talk to the remote machine manager instance. Container names may be enumerated with <code>machinectl -H </code><i>HOST</i>.</dd></dl>
-<p> <code>-M</code>, <code>--machine=</code></p>
-<dl>
-<dd> Execute operation on a local container. Specify a container name to connect to.</dd></dl>
-<p> <code>--no-pager</code></p>
-<dl>
-<dd> Do not pipe output into a pager.</dd></dl>
-<p> <code>--no-legend</code></p>
-<dl>
-<dd> Do not print the legend, i.e. column headers and the footer with hints.</dd></dl>
-<p> <code>-h</code>, <code>--help</code></p>
-<dl>
-<dd> Print a short help text and exit.</dd></dl>
-<p> <code>--version</code></p>
-<dl>
-<dd> Print a short version string and exit.</dd></dl>
-<h2>COMMANDS</h2>
-<p> The following commands are understood:</p>
-<h3>Machine Commands</h3>
-<p> <code>list</code></p>
-<dl>
-<dd> List currently running (online) virtual machines and containers. To enumerate container images that can be started, use <code>list-images</code> (see below).</dd></dl>
-<p> <code>status</code> <i>NAME</i>&#8230;</p>
-<dl>
-<dd> Show terse runtime status information about one or more virtual machines and containers, followed by the most recent log data from the journal. This function is intended to generate human-readable output. If you are looking for computer-parsable output, use <code>show</code> instead. Note that the log data shown is reported by the virtual machine or container manager, and frequently contains console output of the machine, but not necessarily journal contents of the machine itself.</dd></dl>
-<p> <code>show</code> <i>NAME</i>&#8230;</p>
-<dl>
-<dd> Show properties of one or more registered virtual machines or containers or the manager itself. If no argument is specified, properties of the manager will be shown. If an NAME is specified, properties of this virtual machine or container are shown. By default, empty properties are suppressed. Use <code>--all</code> to show those too. To select specific properties to show, use <code>--property=</code>. This command is intended to be used whenever computer-parsable output is required. Use <code>status</code> if you are looking for formatted human-readable output.</dd></dl>
-<p> <code>start</code> <i>NAME</i>&#8230;</p>
-<dl>
-<dd> Start a container as a system service, using <code><a href="/docs/linux/man/1-systemd-nspawn/">systemd-nspawn</a></code>(1). This starts systemd-nspawn [at] .service, instantiated for the specified machine name, similar to the effect of <code>systemctl start</code> on the service name. <code>systemd-nspawn</code> looks for a container image by the specified name in /var/lib/machines/ (and other search paths, see below) and runs it. Use <code>list-images</code> (see below), for listing available container images to start. </dd>
-<p> Note that <code><a href="/docs/linux/man/8-systemd-machined-service/">systemd-machined.service</a></code>(8) also interfaces with a variety of other container and VM managers, <code>systemd-nspawn</code> is just one implementation of it. Most of the commands available in <code>machinectl</code> may be used on containers or VMs controlled by other managers, not just <code>systemd-nspawn</code>. Starting VMs and container images on those managers requires manager-specific tools. </p>
-<p> To interactively start a container on the command line with full access to the container&#8217;s console, please invoke <code>systemd-nspawn</code> directly. To stop a running container use <code>machinectl poweroff</code>, see below.</dl>
-<p> <code>login</code> <i>NAME</i></p>
-<dl>
-<dd> Open an interactive terminal login session to a container. This will create a TTY connection to a specific container and asks for the execution of a getty on it. Note that this is only supported for containers running <code><a href="/docs/linux/man/1-systemd/">systemd</a></code>(1) as init system. </dd>
-<p> This command will open a full login prompt on the container, which then asks for username and password. Use <code><a href="/docs/linux/man/1-systemd-run/">systemd-run</a></code>(1) with the <code>--machine=</code> switch to invoke a single command, either interactively or in the background within a local container.</dl>
-<p> <code>enable</code> <i>NAME</i>&#8230;, <code>disable</code> <i>NAME</i>&#8230;</p>
-<dl>
-<dd> Enable or disable a container as a system service to start at system boot, using <code><a href="/docs/linux/man/1-systemd-nspawn/">systemd-nspawn</a></code>(1). This enables or disables systemd-nspawn [at] .service, instantiated for the specified machine name, similar to the effect of <code>systemctl enable</code> or <code>systemctl disable</code> on the service name.</dd></dl>
-<p> <code>poweroff</code> <i>NAME</i>&#8230;</p>
-<dl>
-<dd> Power off one or more containers. This will trigger a reboot by sending SIGRTMIN+4 to the container&#8217;s init process, which causes systemd-compatible init systems to shut down cleanly. This operation does not work on containers that do not run a <code><a href="/docs/linux/man/1-systemd/">systemd</a></code>(1)-compatible init system, such as sysvinit. Use <code>terminate</code> (see below) to immediately terminate a container or VM, without cleanly shutting it down.</dd></dl>
-<p> <code>reboot</code> <i>NAME</i>&#8230;</p>
-<dl>
-<dd> Reboot one or more containers. This will trigger a reboot by sending SIGINT to the container&#8217;s init process, which is roughly equivalent to pressing Ctrl+Alt+Del on a non-containerized system, and is compatible with containers running any system manager.</dd></dl>
-<p> <code>terminate</code> <i>NAME</i>&#8230;</p>
-<dl>
-<dd> Immediately terminates a virtual machine or container, without cleanly shutting it down. This kills all processes of the virtual machine or container and deallocates all resources attached to that instance. Use <code>poweroff</code> to issue a clean shutdown request.</dd></dl>
-<p> <code>kill</code> <i>NAME</i>&#8230;</p>
-<dl>
-<dd> Send a signal to one or more processes of the virtual machine or container. This means processes as seen by the host, not the processes inside the virtual machine or container. Use <code>--kill-who=</code> to select which process to kill. Use <code>--signal=</code> to select the signal to send.</dd></dl>
-<p> <code>bind</code> <i>NAME</i> <i>PATH</i> [<i>PATH</i>]</p>
-<dl>
-<dd> Bind mounts a directory from the host into the specified container. The first directory argument is the source directory on the host, the second directory argument the source directory on the host. When the latter is omitted the destination path in the container is the same as the source path on the host. When combined with the <code>--read-only</code> switch a ready-only bind mount is created. When combined with the <code>--mkdir</code> switch the destination path is first created before the mount is applied. Note that this option is currently only supported for <code><a href="/docs/linux/man/1-systemd-nspawn/">systemd-nspawn</a></code>(1) containers.</dd></dl>
-<p> <code>copy-to</code> <i>NAME</i> <i>PATH</i> [<i>PATH</i>]</p>
-<dl>
-<dd> Copies files or directories from the host system into a running container. Takes a container name, followed by the source path on the host and the destination path in the container. If the destination path is omitted the same as the source path is used.</dd></dl>
-<p> <code>copy-from</code> <i>NAME</i> <i>PATH</i> [<i>PATH</i>]</p>
-<dl>
-<dd> Copies files or directories from a container into the host system. Takes a container name, followed by the source path in the container the destination path on the host. If the destination path is omitted the same as the source path is used.</dd></dl>
-<h3>Image Commands</h3>
-<p> <code>list-images</code></p>
-<dl>
-<dd> Show a list of locally installed container and VM images. This enumerates all raw disk images and container directories and subvolumes in /var/lib/machines/ (and other search paths, see below). Use <code>start</code> (see above) to run a container off one of the listed images. Note that by default containers whose name begins with a dot (&quot;.&quot;) are not shown. To show these too, specify <code>--all</code>. Note that a special image &quot;.host&quot; always implicitly exists and refers to the image the host itself is booted from.</dd></dl>
-<p> <code>image-status</code> <i>NAME</i>&#8230;</p>
-<dl>
-<dd> Show terse status information about one or more container or VM images. This function is intended to generate human-readable output. Use <code>show-image</code> (see below) to generate computer-parsable output instead.</dd></dl>
-<p> <code>show-image</code> <i>NAME</i>&#8230;</p>
-<dl>
-<dd> Show properties of one or more registered virtual machine or container images, or the manager itself. If no argument is specified, properties of the manager will be shown. If an NAME is specified, properties of this virtual machine or container image are shown. By default, empty properties are suppressed. Use <code>--all</code> to show those too. To select specific properties to show, use <code>--property=</code>. This command is intended to be used whenever computer-parsable output is required. Use <code>image-status</code> if you are looking for formatted human-readable output.</dd></dl>
-<p> <code>clone</code> <i>NAME</i> <i>NAME</i></p>
-<dl>
-<dd> Clones a container or disk image. The arguments specify the name of the image to clone and the name of the newly cloned image. Note that plain directory container images are cloned into subvolume images with this command. Note that cloning a container or VM image is optimized for btrfs file systems, and might not be efficient on others, due to file system limitations.</dd></dl>
-<p> <code>rename</code> <i>NAME</i> <i>NAME</i></p>
-<dl>
-<dd> Renames a container or disk image. The arguments specify the name of the image to rename and the new name of the image.</dd></dl>
-<p> <code>read-only</code> <i>NAME</i> [<i>BOOL</i>]</p>
-<dl>
-<dd> Marks or (unmarks) a container or disk image read-only. Takes a VM or container image name, followed by a boolean as arguments. If the boolean is omitted, positive is implied, i.e. the image is marked read-only.</dd></dl>
-<p> <code>remove</code> <i>NAME</i>&#8230;</p>
-<dl>
-<dd> Removes one or more container or disk images. The special image &quot;.host&quot;, which refers to the host&#8217;s own directory tree may not be removed.</dd></dl>
-<h3>Image Transfer Commands</h3>
-<p> <code>pull-tar</code> <i>URL</i> [<i>NAME</i>]</p>
-<dl>
-<dd> Downloads a .tar container image from the specified URL, and makes it available under the specified local machine name. The URL must be of type &quot;http://&quot; or &quot;https://&quot;, and must refer to a .tar, .tar.gz, .tar.xz or .tar.bz2 archive file. If the local machine name is omitted the name it is automatically derived from the last component of the URL, with its suffix removed. </dd>
-<p> The image is verified before it is made available, unless <code>--verify=no</code> is specified. Verification is done via SHA256SUMS and SHA256SUMS.gpg files, that need to be made available on the same web server, under the same URL as the .tar file, but with the last component (the filename) of the URL replaced. With <code>--verify=checksum</code> only the SHA256 checksum for the file is verified, based on the SHA256SUMS file. With <code>--verify=signature</code> the SHA256SUMS file is first verified with detached GPG signature file SHA256SUMS.gpg. The public key for this verification step needs to be available in /usr/lib/systemd/import-pubring.gpg or /etc/systemd/import-pubring.gpg. </p>
-<p> The container image will be downloaded and stored in a read-only subvolume in /var/lib/machines/, that is named after the specified URL and its HTTP etag. A writable snapshot is then taken from this subvolume, and named after the specified local name. This behaviour ensures that creating multiple container instances of the same URL is efficient, as multiple downloads are not necessary. In order to create only the read-only image, and avoid creating its writable snapshot, specify &quot;-&quot; as local machine name. </p>
-<p> Note that the read-only subvolume is prefixed with .tar-, and is thus now shown by <code>list-images</code>, unless <code>--all</code> is passed. </p>
-<p> Note that pressing C-c during execution of this command will not abort the download. Use <code>cancel-transfer</code>, described below.</dl>
-<p> <code>pull-raw</code> <i>URL</i> [<i>NAME</i>]</p>
-<dl>
-<dd> Downloads a .raw container or VM disk image from the specified URL, and makes it available under the specified local machine name. The URL must be of type &quot;http://&quot; or &quot;https://&quot;. The container image must either be a .qcow2 or raw disk image, optionally compressed as .gz, .xz, or .bz2. If the local machine name is omitted the name it is automatically derived from the last component of the URL, with its suffix removed. </dd>
-<p> Image verification is identical for raw and tar images (see above). </p>
-<p> If the the downloaded image is in .qcow2 format it es converted into a raw image file before it is made available. </p>
-<p> Downloaded images of this type will be placed as read-only .raw file in /var/lib/machines/. A local, writable (reflinked) copy is then made under the specified local machine name. To omit creation of the local, writable copy pass &quot;-&quot; as local machine name. </p>
-<p> Similar to the behaviour of <code>pull-tar</code>, the read-only image is prefixed with .raw-, and thus now shown by <code>list-images</code>, unless <code>--all</code> is passed. </p>
-<p> Note that pressing C-c during execution of this command will not abort the download. Use <code>cancel-transfer</code>, described below.</dl>
-<p> <code>list-transfers</code></p>
-<dl>
-<dd> Shows a list of container or VM image downloads that are currently in progress.</dd></dl>
-<p> <code>cancel-transfers</code> <i>ID</i>&#8230;</p>
-<dl>
-<dd> Aborts download of the container or VM image with the specified ID. To list ongoing transfers and their IDs, use <code>list-transfers</code>.</dd></dl>
-<h2>FILES AND DIRECTORIES</h2>
-<p> Machine images are preferably stored in /var/lib/machines/, but are also searched for in /usr/local/lib/machines/ and /usr/lib/machines/. For compatibility reasons the directory /var/lib/container/ is searched, too. Note that images stored below /usr are always considered read-only. It is possible to symlink machines images from other directories into /var/lib/machines/ to make them available for control with <code>machinectl</code>. </p>
-<p> Disk images are understood by <code><a href="/docs/linux/man/1-systemd-nspawn/">systemd-nspawn</a></code>(1) and <code>machinectl</code> in three formats: </p>
-<dl>
-<dd> &bull; A simple directory tree, containing the files and directories of the container to boot.</dd></dl>
-<dl>
-<dd> &bull; A subvolume (on btrfs file systems), which are similar to the simple directories, described above. However, they have additional benefits, such as efficient cloning and quota reporting.</dd></dl>
-<dl>
-<dd> &bull; &quot;Raw&quot; disk images, i.e. binary images of disks with a GPT or MBR partition table. Images of this type are regular files with the suffix &quot;.raw&quot;.</dd></dl>
-<p> See <code><a href="/docs/linux/man/1-systemd-nspawn/">systemd-nspawn</a></code>(1) for more information on image formats, in particular it&#8217;s <code>--directory=</code> and <code>--image=</code> options.</p>
-<h2>EXAMPLES</h2>
-<p> <code>Example 1. Download an Ubuntu image and open a shell in it</code> </p>
-<dl>
-<dd>
-<pre>
-# machinectl pull-tar <a rel="nofollow" href="https://cloud-images.ubuntu.com/trusty/current/trusty-server-cloudimg-amd64-root.tar.gz">https://cloud-images.ubuntu.com/trusty/current/trusty-server-cloudimg-amd64-root.tar.gz</a>
-# systemd-nspawn -M trusty-server-cloudimg-amd64-root
-</pre>
-</dd></dl>
-<p> This downloads and verifies the specified .tar image, and then uses <code><a href="/docs/linux/man/1-systemd-nspawn/">systemd-nspawn</a></code>(1) to open a shell in it. </p>
-<p> <code>Example 2. Download a Fedora image, set a root password in it, start it as service</code> </p>
-<dl>
-<dd>
-<pre>
-# machinectl pull-raw --verify=no <a rel="nofollow" href="http://ftp.halifax.rwth-aachen.de/fedora/linux/releases/21/Cloud/Images/x86_64/Fedora-Cloud-Base-20141203-21.x86_64.raw.xz">http://ftp.halifax.rwth-aachen.de/fedora/linux/releases/21/Cloud/Images/x86_64/Fedora-Cloud-Base-20141203-21.x86_64.raw.xz</a>
-# systemd-nspawn -M Fedora-Cloud-Base-20141203-21
-# passwd
-# exit
-# machinectl start Fedora-Cloud-Base-20141203-21
-# machinectl login Fedora-Cloud-Base-20141203-21
-</pre>
-</dd></dl>
-<p> This downloads the specified .raw image with verification disabled. Then a shell is opened in it and a root password is set. Afterwards the shell is left, and the machine started as system service. With the last command a login prompt into the container is requested.</p>
-<h2>EXIT STATUS</h2>
-<p> On success, 0 is returned, a non-zero failure code otherwise.</p>
-<h2>ENVIRONMENT</h2>
-<p> <i>$SYSTEMD_PAGER</i></p>
-<dl>
-<dd> Pager to use when <code>--no-pager</code> is not given; overrides <i>$PAGER</i>. Setting this to an empty string or the value &quot;cat&quot; is equivalent to passing <code>--no-pager</code>.</dd></dl>
-<p> <i>$SYSTEMD_LESS</i></p>
-<dl>
-<dd> Override the default options passed to <code>less</code> (&quot;FRSXMK&quot;).</dd></dl>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/8-systemd-machined-service/">systemd-machined.service</a></code>(8), <code><a href="/docs/linux/man/1-systemd-nspawn/">systemd-nspawn</a></code>(1), <code><a href="/docs/linux/man/7-systemd-special/">systemd.special</a></code>(7) </p>
+<p>machinectl – Control the systemd machine manager</p> <h2>SYNOPSIS</h2>
+<pre><code>machinectl [OPTIONS...] {COMMAND} [NAME...]</code></pre><h2>DESCRIPTION</h2>
+<p><b>machinectl</b> may be used to introspect and control the state of the <b><a href="/docs/linux/man/1-systemd/">systemd</a></b>(1) virtual machine and container registration manager <b><a href="/docs/linux/man/8-systemd-machined-service/">systemd-machined.service</a></b>(8).</p>
+<p><b>machinectl</b> may be used to execute operations on machines and images. Machines in this sense are considered running instances of:</p>
+
+<p>•Virtual Machines (VMs) that virtualize hardware to run full operating system (OS) instances (including their kernels) in a virtualized environment on top of the host OS.</p>
+
+<p>•Containers that share the hardware and OS kernel with the host OS, in order to run OS userspace instances on top the host OS.</p>
+
+<p>•The host system itself.</p>
+<p>Machines are identified by names that follow the same rules as UNIX and DNS hostnames. For details, see below.</p>
+<p>Machines are instantiated from disk or file system images that frequently — but not necessarily — carry the same name as machines running from them. Images in this sense may be:</p>
+
+<p>•Directory trees containing an OS, including the top-level directories /usr/, /etc/, and so on.</p>
+
+<p>•btrfs subvolumes containing OS trees, similar to regular directory trees.</p>
+
+<p>•Binary &quot;raw&quot; disk image files containing MBR or GPT partition tables and Linux file systems.</p>
+
+<p>•Similarly, block devices containing MBR or GPT partition tables and file systems.</p>
+
+<p>•The file system tree of the host OS itself.</p>
+<p>Images may be downloaded, imported and exported via the <b>importctl</b>(1) tool.</p> <h2>COMMANDS</h2>
+<p>The following commands are understood:</p> <h3>Machine Commands</h3>
+<p><b>list</b></p>
+<p>List currently running (online) virtual machines and containers. To enumerate machine images that can be started, use <b>list-images</b> (see below). Note that this command hides the special &quot;.host&quot; machine by default. Use the <b>--all</b> switch to show it.</p><p>Added in version 206.</p> <p><b>status</b> <i>NAME</i>...</p>
+<p>Show runtime status information about one or more virtual machines and containers, followed by the most recent log data from the journal. This function is intended to generate human-readable output. If you are looking for computer-parsable output, use <b>show</b> instead. Note that the log data shown is reported by the virtual machine or container manager, and frequently contains console output of the machine, but not necessarily journal contents of the machine itself.</p><p>Added in version 206.</p> <p><b>show</b> [<i>NAME</i>...]</p>
+<p>Show properties of one or more registered virtual machines or containers or the manager itself. If no argument is specified, properties of the manager will be shown. If a NAME is specified, properties of this virtual machine or container are shown. By default, empty properties are suppressed. Use <b>--all</b> to show those too. To select specific properties to show, use <b>--property=</b>. This command is intended to be used whenever computer-parsable output is required, and does not print the control group tree or journal entries. Use <b>status</b> if you are looking for formatted human-readable output.</p><p>Added in version 206.</p> <p><b>start</b> <i>NAME</i>...</p>
+<p>Start a container as a system service, using <b><a href="/docs/linux/man/1-systemd-nspawn/">systemd-nspawn</a></b>(1). This starts systemd-nspawn@.service, instantiated for the specified machine name, similar to the effect of <b>systemctl start</b> on the service name. <b>systemd-nspawn</b> looks for a container image by the specified name in /var/lib/machines/ (and other search paths, see below) and runs it. Use <b>list-images</b> (see below) for listing available container images to start.</p><p>Note that <b><a href="/docs/linux/man/8-systemd-machined-service/">systemd-machined.service</a></b>(8) also interfaces with a variety of other container and VM managers, <b>systemd-nspawn</b> is just one implementation of it. Most of the commands available in <b>machinectl</b> may be used on containers or VMs controlled by other managers, not just <b>systemd-nspawn</b>. Starting VMs and container images on those managers requires manager-specific tools.</p>
+<p>To interactively start a container on the command line with full access to the container's console, please invoke <b>systemd-nspawn</b> directly. To stop a running container use <b>machinectl poweroff</b>.</p>
+<p>Added in version 219.</p> <p><b>login</b> [<i>NAME</i>]</p>
+<p>Open an interactive terminal login session in a container or on the local host. If an argument is supplied, it refers to the container machine to connect to. If none is specified, or the container name is specified as the empty string, or the special machine name &quot;.host&quot; (see below) is specified, the connection is made to the local host instead. This will create a TTY connection to a specific container or the local host and asks for the execution of a getty on it. Note that this is only supported for containers running <b><a href="/docs/linux/man/1-systemd/">systemd</a></b>(1) as init system.</p><p>This command will open a full login prompt on the container or the local host, which then asks for username and password. Use <b>shell</b> (see below) or <b><a href="/docs/linux/man/1-systemd-run/">systemd-run</a></b>(1) with the <b>--machine=</b> switch to directly invoke a single command, either interactively or in the background.</p>
+<p>Added in version 209.</p> <p><b>shell</b> [[<i>NAME</i>@]<i>NAME</i> [<i>PATH</i> [<i>ARGUMENTS</i>...]]]</p>
+<p>Open an interactive shell session in a container or on the local host. The first argument refers to the container machine to connect to. If none is specified, or the machine name is specified as the empty string, or the special machine name &quot;.host&quot; (see below) is specified, the connection is made to the local host instead. This works similarly to <b>login</b>, but immediately invokes a user process. This command runs the specified executable with the specified arguments, or the default shell for the user if none is specified, or /bin/sh if no default shell is found. By default, <b>--uid=</b>, or by prefixing the machine name with a username and an &quot;@&quot; character, a different user may be selected. Use <b>--setenv=</b> to set environment variables for the executed process.</p><p>Note that <b>machinectl shell</b> does not propagate the exit code/status of the invoked shell process. Use <b>systemd-run</b> instead if that information is required (see below).</p>
+<p>Using the <b>shell</b> command without arguments (thus invoking the executed shell or command on the local host), is in many ways similar to a <b><a href="/docs/linux/man/1-su/">su</a></b>(1) session, but, unlike <b>su</b>, completely isolates the new session from the originating session, so that it shares no process or session properties and is in a clean well-defined state. It will be tracked in a new utmp, login, audit, security, and keyring sessions, and will not inherit any environment variables or resource limits, among other properties.</p>
+<p>Note that <b><a href="/docs/linux/man/1-systemd-run/">systemd-run</a></b>(1) with its <b>--machine=</b> switch may be used in place of the <b>machinectl shell</b> command, and allows non-interactive operation, more detailed and low-level configuration of the invoked unit, as well as access to runtime and exit code/status information of the invoked shell process. In particular, use <b>systemd-run</b>'s <b>--wait</b> switch to propagate exit status information of the invoked process. Use <b>systemd-run</b>'s <b>--pty</b> switch to acquire an interactive shell, similarly to <b>machinectl shell</b>. In general, <b>systemd-run</b> is preferable for scripting purposes. However, note that <b>systemd-run</b> might require higher privileges than <b>machinectl shell</b>.</p>
+<p>Added in version 225.</p> <p><b>enable</b> <i>NAME</i>..., <b>disable</b> <i>NAME</i>...</p>
+<p>Enable or disable a container as a system service to start at system boot, using <b><a href="/docs/linux/man/1-systemd-nspawn/">systemd-nspawn</a></b>(1). This enables or disables systemd-nspawn@.service, instantiated for the specified machine name, similarly to the effect of <b>systemctl enable</b> or <b>systemctl disable</b> on the service name.</p><p>This command implicitly reloads the system manager configuration after completing the operation. Note that this command does not implicitly start or power off the containers that are being operated on. If this is desired, combine the command with the <b>--now</b> switch.</p>
+<p>Added in version 219.</p> <p><b>poweroff</b> <i>NAME</i>...</p>
+<p>Power off one or more machines. For VMs managed by <b>systemd-vmspawn</b>(1), this sends an ACPI powerdown request via QMP. For containers, this sends SIGRTMIN+4 to the container's init process, which causes systemd-compatible init systems to shut down cleanly. This operation does not work on containers that do not run a <b><a href="/docs/linux/man/1-systemd/">systemd</a></b>(1)-compatible init system, such as sysvinit. Use <b>stop</b> as alias for <b>poweroff</b>. Use <b>terminate</b> (see below) to immediately terminate a machine without cleanly shutting it down.</p><p>Added in version 212.</p> <p><b>reboot</b> <i>NAME</i>...</p>
+<p>Reboot one or more machines. For VMs managed by <b>systemd-vmspawn</b>(1), this sends a system reset request via QMP. For containers, this sends SIGINT to the container's init process, which is roughly equivalent to pressing Ctrl+Alt+Del on a non-containerized system, and is compatible with containers running any system manager. Use <b>restart</b> as alias for <b>reboot</b>.</p><p>Added in version 209.</p> <p><b>pause</b> <i>NAME</i>...</p>
+<p>Pause one or more machines. For VMs managed by <b>systemd-vmspawn</b>(1), this freezes vCPU execution at the hypervisor level — the guest operating system is not notified and does not observe an ACPI suspend. From the guest's perspective time simply stops until the machine is resumed with <b>resume</b>.</p><p>Added in version 261.</p> <p><b>resume</b> <i>NAME</i>...</p>
+<p>Resume one or more previously paused machines. This restarts execution after a <b>pause</b>.</p><p>Added in version 261.</p> <p><b>terminate</b> <i>NAME</i>...</p>
+<p>Immediately terminates a virtual machine or container, without cleanly shutting it down. This kills all processes of the virtual machine or container and deallocates all resources attached to that instance. Use <b>poweroff</b> to issue a clean shutdown request.</p><p>Added in version 206.</p> <p><b>kill</b> <i>NAME</i>...</p>
+<p>Send a signal to one or more processes of the virtual machine or container. This means processes as seen by the host, not the processes inside the virtual machine or container. Use <b>--kill-whom=</b> to select which process to kill. Use <b>--signal=</b> to select the signal to send.</p><p>Added in version 206.</p> <p><b>bind</b> <i>NAME</i> <i>PATH</i> [<i>PATH</i>]</p>
+<p>Bind mounts a file or directory from the host into the specified container. The first path argument is the source file or directory on the host, the second path argument is the destination file or directory in the container. When the latter is omitted, the destination path in the container is the same as the source path on the host. When combined with the <b>--read-only</b> switch, a read-only bind mount is created. When combined with the <b>--mkdir</b> switch, the destination path is first created before the mount is applied. Note that this option is currently only supported for <b><a href="/docs/linux/man/1-systemd-nspawn/">systemd-nspawn</a></b>(1) containers, and only if user namespacing (<b>--private-users</b>) is not used. This command supports bind mounting directories, regular files, device nodes, <b>AF_UNIX</b> socket nodes, as well as FIFOs.</p><p>Added in version 219.</p> <p><b>bind-volume</b> <i>NAME</i> <i>SPEC</i></p>
+<p>Acquire a storage volume from a <b><a href="/docs/linux/man/1-storagectl/">storagectl</a></b>(1) provider and attach it to the running machine. <i>SPEC</i> is a string of the form &quot;<i>PROVIDER</i>:<i>VOLUME</i>[:<i>CONFIG</i>][:<i>K=V</i>,...]&quot;, identical in grammar to the <b>--bind-volume=</b> argument of <b>systemd-vmspawn</b>(1).</p><p>The attached volume is identified by the name &quot;<i>PROVIDER</i>:<i>VOLUME</i>&quot; and may be detached at runtime via <b>unbind-volume</b>. Currently only supported for <b>systemd-vmspawn</b> machines that expose an <b>io.systemd.MachineInstance</b> control socket.</p>
+<p>Added in version 261.</p> <p><b>unbind-volume</b> <i>NAME</i> <i>STORAGE-NAME</i></p>
+<p>Detach a storage volume from the running machine. <i>STORAGE-NAME</i> is the &quot;<i>PROVIDER</i>:<i>VOLUME</i>&quot; identifier that was specified at <b>bind-volume</b> time. Volumes that were attached at machine startup (e.g. via <b>--bind-volume=</b> on <b>systemd-vmspawn</b>(1)) cannot be detached and will fail with <b>io.systemd.MachineInstance.StorageImmutable</b>.</p><p>Added in version 261.</p> <p><b>copy-to</b> <i>NAME</i> <i>PATH</i> [<i>PATH</i>] <b>--force</b></p>
+<p>Copies files or directories from the host system into a running container. Takes a container name, followed by the source path on the host and the destination path in the container. If the destination path is omitted, the same as the source path is used.</p><p>If host and container share the same user and group namespace, file ownership by numeric user ID and group ID is preserved for the copy, otherwise all files and directories in the copy will be owned by the root user and group (UID/GID 0).</p>
+<p>Added in version 219.</p> <p><b>copy-from</b> <i>NAME</i> <i>PATH</i> [<i>PATH</i>] <b>--force</b></p>
+<p>Copies files or directories from a container into the host system. Takes a container name, followed by the source path in the container and the destination path on the host. If the destination path is omitted, the same as the source path is used.</p><p>If host and container share the same user and group namespace, file ownership by numeric user ID and group ID is preserved for the copy, otherwise all files and directories in the copy will be owned by the root user and group (UID/GID 0).</p>
+<p>Added in version 219.</p> <h3>Image Commands</h3>
+<p><b>list-images</b></p>
+<p>Show a list of locally installed container and VM images. This enumerates all raw disk images and container directories and subvolumes in /var/lib/machines/ (and other search paths, see below). Use <b>start</b> (see above) to run a container off one of the listed images. Note that, by default, containers whose name begins with a dot (&quot;.&quot;) are not shown. To show these too, specify <b>--all</b>. Note that a special image &quot;.host&quot; always implicitly exists and refers to the image the host itself is booted from.</p><p>Added in version 219.</p> <p><b>image-status</b> [<i>NAME</i>...]</p>
+<p>Show terse status information about one or more container or VM images. This function is intended to generate human-readable output. Use <b>show-image</b> (see below) to generate computer-parsable output instead.</p><p>Added in version 219.</p> <p><b>show-image</b> [<i>NAME</i>...]</p>
+<p>Show properties of one or more registered virtual machine or container images, or the manager itself. If no argument is specified, properties of the manager will be shown. If a NAME is specified, properties of this virtual machine or container image are shown. By default, empty properties are suppressed. Use <b>--all</b> to show those too. To select specific properties to show, use <b>--property=</b>. This command is intended to be used whenever computer-parsable output is required. Use <b>image-status</b> if you are looking for formatted human-readable output.</p><p>Added in version 219.</p> <p><b>edit</b> <i>NAME|FILE</i></p>
+<p>Edit the settings file of the specified machines. For the format of the settings file, refer to <b>systemd.nspawn</b>(5). If an existing settings file of the given machine cannot be found, <b>edit</b> automatically create a new settings file from scratch under /etc/systemd/nspawn/.</p><p>Added in version 254.</p> <p><b>cat</b> <i>NAME|FILE</i></p>
+<p>Show the settings file of the specified machines.</p><p>Added in version 254.</p> <p><b>clone</b> <i>NAME</i> <i>NAME</i></p>
+<p>Clones a container or VM image. The arguments specify the name of the image to clone and the name of the newly cloned image. Note that plain directory container images are cloned into btrfs subvolume images with this command, if the underlying file system supports this. Note that cloning a container or VM image is optimized for file systems that support copy-on-write, and might not be efficient on others, due to file system limitations.</p><p>Note that this command leaves hostname, machine ID and all other settings that could identify the instance unmodified. The original image and the cloned copy will hence share these credentials, and it might be necessary to manually change them in the copy.</p>
+<p>If combined with the <b>--read-only</b> switch a read-only cloned image is created.</p>
+<p>Added in version 219.</p> <p><b>rename</b> <i>NAME</i> <i>NAME</i></p>
+<p>Renames a container or VM image. The arguments specify the name of the image to rename and the new name of the image.</p><p>Added in version 219.</p> <p><b>read-only</b> <i>NAME</i> [<i>BOOL</i>]</p>
+<p>Marks or (unmarks) a container or VM image read-only. Takes a VM or container image name, followed by a boolean as arguments. If the boolean is omitted, positive is implied, i.e. the image is marked read-only.</p><p>Added in version 219.</p> <p><b>remove</b> <i>NAME</i>...</p>
+<p>Removes one or more container or VM images. The special image &quot;.host&quot;, which refers to the host's own directory tree, may not be removed.</p><p>Added in version 219.</p> <p><b>set-limit</b> [<i>NAME</i>] <i>BYTES</i></p>
+<p>Sets the maximum size in bytes that a specific container or VM image, or all images, may grow up to on disk (disk quota). Takes either one or two parameters. The first, optional parameter refers to a container or VM image name. If specified, the size limit of the specified image is changed. If omitted, the overall size limit of the sum of all images stored locally is changed. The final argument specifies the size limit in bytes, possibly suffixed by the usual K, M, G, T units. If the size limit shall be disabled, specify &quot;-&quot; as size.</p><p>Note that per-container size limits are only supported on btrfs file systems.</p>
+<p>Added in version 220.</p> <p><b>clean</b></p>
+<p>Remove hidden VM or container images (or all). This command removes all hidden machine images from /var/lib/machines/, i.e. those whose name begins with a dot. Use <b>machinectl list-images --all</b> to see a list of all machine images, including the hidden ones.</p><p>When combined with the <b>--all</b> switch removes all images, not just hidden ones. This command effectively empties /var/lib/machines/.</p>
+<p>Note that commands such as <b>importctl pull-tar</b> or <b>importctl pull-raw</b> usually create hidden, read-only, unmodified machine images from the downloaded image first, before cloning a writable working copy of it, in order to avoid duplicate downloads in case of images that are reused multiple times. Use <b>machinectl clean</b> to remove old, hidden images created this way.</p>
+<p>Added in version 230.</p> <h2>OPTIONS</h2>
+<p>The following options are understood:</p>
+<p><b>-p</b>, <b>--property=</b></p>
+<p>When showing machine or image properties, limit the output to certain properties as specified by the argument. If not specified, all set properties are shown. The argument should be a property name, such as &quot;Name&quot;. If specified more than once, all properties with the specified names are shown.</p><p>Added in version 206.</p> <p><b>--value</b></p>
+<p>When printing properties with <b>show</b>, only print the value, and skip the property name and &quot;=&quot;.</p><p>Added in version 230.</p> <p><b>-P</b></p>
+<p>Equivalent to <b>--value</b> <b>--property=</b>, i.e. shows the value of the property without the property name or &quot;=&quot;. Note that using <b>-P</b> once will also affect all properties listed with <b>-p</b>/<b>--property=</b>.</p><p>Added in version 256.</p> <p><b>-a</b>, <b>--all</b></p>
+<p>When showing machine or image properties, show all properties regardless of whether they are set or not.</p><p>When listing VM or container images, do not suppress images beginning in a dot character (&quot;.&quot;).</p>
+<p>When cleaning VM or container images, remove all images, not just hidden ones.</p>
+<p>Added in version 206.</p> <p><b>-l</b>, <b>--full</b></p>
+<p>Do not ellipsize process tree entries or table. This implies <b>--max-addresses=full</b>.</p><p>Added in version 206.</p> <p><b>--kill-whom=</b></p>
+<p>When used with <b>kill</b>, choose which processes to kill. Must be one of <b>leader</b>, <b>supervisor</b>, or <b>all</b> to select whether to kill only the leader process of the machine, the supervisor process of the machine, or all processes of the machine. If omitted, defaults to <b>all</b>.</p><p>Added in version 206.</p> <p><b>-s</b>, <b>--signal=</b></p>
+<p>When used with <b>kill</b>, choose which signal to send to selected processes. Must be one of the well-known signal specifiers such as <b>SIGTERM</b>, <b>SIGINT</b> or <b>SIGSTOP</b>. If omitted, defaults to <b>SIGTERM</b>.</p><p>The special value &quot;help&quot; will list the known values and the program will exit immediately, and the special value &quot;list&quot; will list known values along with the numerical signal numbers and the program will exit immediately.</p> <p><b>--uid=</b></p>
+<p>When used with the <b>shell</b> command, chooses the user ID to open the interactive shell session as. If the argument to the <b>shell</b> command also specifies a user name, this option is ignored. If the name is not specified in either way, &quot;root&quot; will be used by default. Note that this switch is not supported for the <b>login</b> command (see below).</p><p>Added in version 225.</p> <p><b>-E </b><b></b><i>NAME</i><b>[=</b><b></b><i>VALUE</i><b>]</b>, <b>--setenv=</b><b></b><i>NAME</i><b>[=</b><b></b><i>VALUE</i><b>]</b></p>
+<p>When used with the <b>shell</b> command, sets an environment variable for the executed shell. This option may be used more than once to set multiple variables. When &quot;=&quot; and <i>VALUE</i> are omitted, the value of the variable with the same name in the program environment will be used.</p><p>Note that this option is not supported for the <b>login</b> command.</p>
+<p>Added in version 230.</p> <p><b>--mkdir</b></p>
+<p>When used with <b>bind</b>, creates the destination file or directory before applying the bind mount. Note that even though the name of this option suggests that it is suitable only for directories, this option also creates the destination file node to mount over if the object to mount is not a directory, but a regular file, device node, socket or FIFO.</p><p>Added in version 219.</p> <p><b>--read-only</b></p>
+<p>When used with <b>bind</b>, creates a read-only bind mount.</p><p>When used with <b>clone</b> a read-only container or VM image is created.</p>
+<p>Added in version 219.</p> <p><b>-n</b>, <b>--lines=</b></p>
+<p>When used with <b>status</b>, controls the number of journal lines to show, counting from the most recent ones. Takes a positive integer argument. Defaults to 10.</p><p>Added in version 219.</p> <p><b>-o</b>, <b>--output=</b></p>
+<p>When used with <b>status</b>, controls the formatting of the journal entries that are shown. For the available choices, see <b><a href="/docs/linux/man/1-journalctl/">journalctl</a></b>(1). Defaults to &quot;short&quot;.</p><p>Added in version 219.</p> <p><b>--runner=</b><b>nspawn</b>|<b>vmspawn</b></p>
+<p>When operating on machines choose whether to use <b><a href="/docs/linux/man/1-systemd-nspawn/">systemd-nspawn</a></b>(1) or <b>systemd-vmspawn</b>(1). By default <b><a href="/docs/linux/man/1-systemd-nspawn/">systemd-nspawn</a></b>(1) is used.</p><p>Added in version 256.</p> <p><b>-V</b></p>
+<p><b>-V</b> is a shorthand for <b>--runner=vmspawn</b>.</p><p>Added in version 256.</p> <p><b>--now</b></p>
+<p>When used with <b>enable</b> or <b>disable</b>, the containers will also be started or powered off. The start or poweroff operation is only carried out when the respective enable or disable operation has been successful.</p><p>Added in version 253.</p> <p><b>--force</b></p>
+<p>Replace target file when copying files.</p><p>Added in version 219.</p> <p><b>--max-addresses=</b></p>
+<p>When used with the <b>list-machines</b> command, limits the number of IP addresses shown for every machine. Defaults to 1. All addresses can be requested with &quot;all&quot;. If the limit is 0, the address column is not shown. Otherwise, if the machine has more addresses than shown, &quot;...&quot; follows the last address.</p><p>Added in version 232.</p> <p><b>-q</b>, <b>--quiet</b></p>
+<p>Suppresses additional informational output while running.</p><p>Added in version 236.</p> <p><b>-H</b>, <b>--host=</b></p>
+<p>Execute the operation remotely. Specify a hostname, or a username and hostname separated by &quot;@&quot;, to connect to. The hostname may optionally be suffixed by a port ssh is listening on, separated by &quot;:&quot;, and then a container name, separated by &quot;/&quot;, which connects directly to a specific container on the specified host. This will use SSH to talk to the remote machine manager instance. Container names may be enumerated with <b>machinectl -H </b><b></b><i>HOST</i>. Put IPv6 addresses in brackets.</p>
+<p><b>-M</b>, <b>--machine=</b></p>
+<p>Connect to <b><a href="/docs/linux/man/8-systemd-machined-service/">systemd-machined.service</a></b>(8) running in a local container, to perform the specified operation within the container.</p><p>Added in version 235.</p> <p><b>--no-pager</b></p>
+<p>Do not pipe output into a pager.</p>
+<p><b>--no-legend</b></p>
+<p>Do not print the legend, i.e. column headers and the footer with hints.</p>
+<p><b>--no-ask-password</b></p>
+<p>Do not query the user for authentication for privileged operations.</p>
+<p><b>-h</b>, <b>--help</b></p>
+<p>Print a short help text and exit.</p>
+<p><b>--version</b></p>
+<p>Print a short version string and exit.</p> <h2>MACHINE AND IMAGE NAMES</h2>
+<p>The <b>machinectl</b> tool operates on machines and images whose names must be chosen following strict rules. Machine names must be suitable for use as hostnames following a conservative subset of DNS and UNIX/Linux semantics. Specifically, they must consist of one or more non-empty label strings, separated by dots. No leading or trailing dots are allowed. No sequences of multiple dots are allowed. The label strings may only consist of alphanumeric characters as well as the dash. The maximum length of a machine name is 64 characters.</p>
+<p>A special machine with the name &quot;.host&quot; refers to the running host system itself. This is useful for execution operations or inspecting the host system as well. Note that <b>machinectl list</b> will not show this special machine unless the <b>--all</b> switch is specified.</p>
+<p>Requirements on image names are less strict, however, they must be valid UTF-8, must be suitable as file names (hence not be the single or double dot, and not include a slash), and may not contain control characters. Since many operations search for an image by the name of a requested machine, it is recommended to name images in the same strict fashion as machines.</p>
+<p>A special image with the name &quot;.host&quot; refers to the image of the running host system. It hence conceptually maps to the special &quot;.host&quot; machine name described above. Note that <b>machinectl list-images</b> will not show this special image either, unless <b>--all</b> is specified.</p> <h2>FILES AND DIRECTORIES</h2>
+<p>Machine images are preferably stored in /var/lib/machines/, but are also searched for in /usr/local/lib/machines/ and /usr/lib/machines/. For compatibility reasons, the directory /var/lib/container/ is searched, too. Note that images stored below /usr/ are always considered read-only. It is possible to symlink machines images from other directories into /var/lib/machines/ to make them available for control with <b>machinectl</b>.</p>
+<p>Note that some image operations are only supported, efficient or atomic on btrfs file systems.</p>
+<p>Disk images are understood by <b><a href="/docs/linux/man/1-systemd-nspawn/">systemd-nspawn</a></b>(1) and <b>machinectl</b> in three formats:</p>
+
+<p>•A simple directory tree, containing the files and directories of the container to boot.</p>
+
+<p>•Subvolumes (on btrfs file systems), which are similar to the simple directories, described above. However, they have additional benefits, such as efficient cloning and quota reporting.</p>
+
+<p>•&quot;Raw&quot; disk images, i.e. binary images of disks with a GPT or MBR partition table. Images of this type are regular files with the suffix &quot;.raw&quot;.</p>
+<p>See <b><a href="/docs/linux/man/1-systemd-nspawn/">systemd-nspawn</a></b>(1) for more information on image formats, in particular its <b>--directory=</b> and <b>--image=</b> options.</p> <h2>EXAMPLES</h2>
+<p><b>Example 1. Download an Ubuntu RAW image, set a root password in it, start it as a service</b></p>
+ <pre># importctl pull-raw -mN \
+      https://cloud-images.ubuntu.com/jammy/current/jammy-server-cloudimg-amd64-disk-kvm.img \
+      jammy
+# systemd-firstboot --image=/var/lib/machines/jammy.raw --prompt-root-password --force
+# machinectl start jammy
+# machinectl login jammy</pre> <p>This downloads the specified .raw image and makes it available under the local name &quot;jammy&quot;. Then, a root password is set with <b><a href="/docs/linux/man/1-systemd-firstboot/">systemd-firstboot</a></b>(1). Afterwards the machine is started as system service. With the last command a login prompt into the container is requested.</p> <h2>EXIT STATUS</h2>
+<p>On success, 0 is returned, a non-zero failure code otherwise.</p> <h2>ENVIRONMENT</h2>
+<p><i>$SYSTEMD_LOG_LEVEL</i></p>
+<p>The maximum log level of emitted messages (messages with a higher log level, i.e. less important ones, will be suppressed). Takes a comma-separated list of values. A value may be either one of (in order of decreasing importance) <b>emerg</b>, <b>alert</b>, <b>crit</b>, <b>err</b>, <b>warning</b>, <b>notice</b>, <b>info</b>, <b>debug</b>, or an integer in the range 0...7. See <b><a href="/docs/linux/man/3-syslog/">syslog</a></b>(3) for more information. Each value may optionally be prefixed with one of <b>console</b>, <b>syslog</b>, <b>kmsg</b> or <b>journal</b> followed by a colon to set the maximum log level for that specific log target (e.g. <b>SYSTEMD_LOG_LEVEL=debug,console:info</b> specifies to log at debug level except when logging to the console which should be at info level). Note that the global maximum log level takes priority over any per target maximum log levels.</p>
+<p><i>$SYSTEMD_LOG_COLOR</i></p>
+<p>A boolean. If true, messages written to the tty will be colored according to priority.</p><p>This setting is only useful when messages are written directly to the terminal, because <b><a href="/docs/linux/man/1-journalctl/">journalctl</a></b>(1) and other tools that display logs will color messages based on the log level on their own.</p> <p><i>$SYSTEMD_LOG_TIME</i></p>
+<p>A boolean. If true, console log messages will be prefixed with a timestamp.</p><p>This setting is only useful when messages are written directly to the terminal or a file, because <b><a href="/docs/linux/man/1-journalctl/">journalctl</a></b>(1) and other tools that display logs will attach timestamps based on the entry metadata on their own.</p> <p><i>$SYSTEMD_LOG_LOCATION</i></p>
+<p>A boolean. If true, messages will be prefixed with a filename and line number in the source code where the message originates.</p><p>Note that the log location is often attached as metadata to journal entries anyway. Including it directly in the message text can nevertheless be convenient when debugging programs.</p> <p><i>$SYSTEMD_LOG_TID</i></p>
+<p>A boolean. If true, messages will be prefixed with the current numerical thread ID (TID).</p><p>Note that the this information is attached as metadata to journal entries anyway. Including it directly in the message text can nevertheless be convenient when debugging programs.</p> <p><i>$SYSTEMD_LOG_TARGET</i></p>
+<p>The destination for log messages. One of <b>console</b> (log to the attached tty), <b>console-prefixed</b> (log to the attached tty but with prefixes encoding the log level and &quot;facility&quot;, see <b><a href="/docs/linux/man/3-syslog/">syslog</a></b>(3), <b>kmsg</b> (log to the kernel circular log buffer), <b>journal</b> (log to the journal), <b>journal-or-kmsg</b> (log to the journal if available, and to kmsg otherwise), <b>auto</b> (determine the appropriate log target automatically, the default), <b>null</b> (disable log output).</p>
+<p><i>$SYSTEMD_LOG_RATELIMIT_KMSG</i></p>
+<p>Whether to ratelimit kmsg or not. Takes a boolean. Defaults to &quot;true&quot;. If disabled, systemd will not ratelimit messages written to kmsg.</p>
+<p><i>$SYSTEMD_PAGER</i>, <i>$PAGER</i></p>
+<p>Pager to use when <b>--no-pager</b> is not given. <i>$SYSTEMD_PAGER</i> is used if set; otherwise <i>$PAGER</i> is used. If neither <i>$SYSTEMD_PAGER</i> nor <i>$PAGER</i> are set, a set of well-known pager implementations is tried in turn, including <b><a href="/docs/linux/man/1-less/">less</a></b>(1) and <b><a href="/docs/linux/man/1-more/">more</a></b>(1), until one is found. If no pager implementation is discovered, no pager is invoked. Setting those environment variables to an empty string or the value &quot;cat&quot; is equivalent to passing <b>--no-pager</b>.</p><p>Note: if <i>$SYSTEMD_PAGERSECURE</i> is not set, <i>$SYSTEMD_PAGER</i> and <i>$PAGER</i> can only be used to disable the pager (with &quot;cat&quot; or &quot;&quot;), and are otherwise ignored.</p> <p><i>$SYSTEMD_LESS</i></p>
+<p>Override the options passed to <b>less</b> (by default &quot;FRSXMK&quot;).</p><p>Users might want to change two options in particular:</p>
+<p><b>K</b></p>
+<p>This option instructs the pager to exit immediately when Ctrl+C is pressed. To allow <b>less</b> to handle Ctrl+C itself to switch back to the pager command prompt, unset this option.</p><p>If the value of <i>$SYSTEMD_LESS</i> does not include &quot;K&quot;, and the pager that is invoked is <b>less</b>, Ctrl+C will be ignored by the executable, and needs to be handled by the pager.</p> <p><b>X</b></p>
+<p>This option instructs the pager to not send termcap initialization and deinitialization strings to the terminal. It is set by default to allow command output to remain visible in the terminal even after the pager exits. Nevertheless, this prevents some pager functionality from working, in particular paged output cannot be scrolled with the mouse.</p>
+<p>Note that setting the regular <i>$LESS</i> environment variable has no effect for <b>less</b> invocations by systemd tools.</p>
+<p>See <b><a href="/docs/linux/man/1-less/">less</a></b>(1) for more discussion.</p> <p><i>$SYSTEMD_LESSCHARSET</i></p>
+<p>Override the charset passed to <b>less</b> (by default &quot;utf-8&quot;, if the invoking terminal is determined to be UTF-8 compatible).</p><p>Note that setting the regular <i>$LESSCHARSET</i> environment variable has no effect for <b>less</b> invocations by systemd tools.</p> <p><i>$SYSTEMD_PAGERSECURE</i></p>
+<p>Common pager commands like <b><a href="/docs/linux/man/1-less/">less</a></b>(1), in addition to &quot;paging&quot;, i.e. scrolling through the output, support opening of or writing to other files and running arbitrary shell commands. When commands are invoked with elevated privileges, for example under <b><a href="/docs/linux/man/8-sudo/">sudo</a></b>(8) or <b><a href="/docs/linux/man/1-pkexec/">pkexec</a></b>(1), the pager becomes a security boundary. Care must be taken that only programs with strictly limited functionality are used as pagers, and unintended interactive features like opening or creation of new files or starting of subprocesses are not allowed. &quot;Secure mode&quot; for the pager may be enabled as described below, <i>if the pager supports that</i> (most pagers are not written in a way that takes this into consideration). It is recommended to either explicitly enable &quot;secure mode&quot; or to completely disable the pager using <b>--no-pager</b> or <i>PAGER=cat</i> when allowing untrusted users to execute commands with elevated privileges.</p><p>This option takes a boolean argument. When set to true, the &quot;secure mode&quot; of the pager is enabled. In &quot;secure mode&quot;, <b>LESSSECURE=1</b> will be set when invoking the pager, which instructs the pager to disable commands that open or create new files or start new subprocesses. Currently only <b><a href="/docs/linux/man/1-less/">less</a></b>(1) is known to understand this variable and implement &quot;secure mode&quot;.</p>
+<p>When set to false, no limitation is placed on the pager. Setting <i>SYSTEMD_PAGERSECURE=0</i> or not removing it from the inherited environment may allow the user to invoke arbitrary commands.</p>
+<p>When <i>$SYSTEMD_PAGERSECURE</i> is not set, systemd tools attempt to automatically figure out if &quot;secure mode&quot; should be enabled and whether the pager supports it. &quot;Secure mode&quot; is enabled if the effective UID is not the same as the owner of the login session, see <b><a href="/docs/linux/man/2-geteuid/">geteuid</a></b>(2) and <b><a href="/docs/linux/man/3-sd_pid_get_owner_uid/">sd_pid_get_owner_uid</a></b>(3), or when running under <b><a href="/docs/linux/man/8-sudo/">sudo</a></b>(8) or similar tools (<i>$SUDO_UID</i> is set [1]). In those cases, <i>SYSTEMD_PAGERSECURE=1</i> will be set and pagers which are not known to implement &quot;secure mode&quot; will not be used at all. Note that this autodetection only covers the most common mechanisms to elevate privileges and is intended as convenience. It is recommended to explicitly set <i>$SYSTEMD_PAGERSECURE</i> or disable the pager.</p>
+<p>Note that if the <i>$SYSTEMD_PAGER</i> or <i>$PAGER</i> variables are to be honoured, other than to disable the pager, <i>$SYSTEMD_PAGERSECURE</i> must be set too.</p> <p><i>$SYSTEMD_COLORS</i></p>
+<p>Takes a boolean argument, or a special value. By default (unset), <b>systemd</b> and related utilities will use colors in their output if possible. If <i>$COLORTERM</i> is set to &quot;truecolor&quot; or &quot;24bit&quot;, 24-bit colors will be enabled, 256 colors otherwise, unless <i>$NO_COLOR</i> or <i>$TERM</i> indicates colors are disabled.</p><p><b>true</b></p>
+<p>Same as unset, except that <i>$NO_COLOR</i> is ignored.</p>
+<p><b>false</b></p>
+<p>The output will be monochrome.</p>
+<p>&quot;16&quot;, &quot;256&quot;, &quot;24bit&quot;</p>
+<p>Always use the base 16 ANSI colors, 256 colors, or 24 bit color, respectively.</p>
+<p>&quot;auto-16&quot;, &quot;auto-256&quot;, &quot;auto-24bit&quot;</p>
+<p>Use the given quantity of colours, subject to <i>$TERM</i>, and what the console is connected to.</p> <p><i>$SYSTEMD_URLIFY</i></p>
+<p>The value must be a boolean. Controls whether clickable links should be generated in the output for terminal emulators supporting this. This can be specified to override the decision that <b>systemd</b> makes based on <i>$TERM</i> and other conditions.</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-systemd/">systemd</a></b>(1), <b><a href="/docs/linux/man/8-systemd-machined-service/">systemd-machined.service</a></b>(8), <b><a href="/docs/linux/man/1-systemd-nspawn/">systemd-nspawn</a></b>(1), <b><a href="/docs/linux/man/7-systemd-special/">systemd.special</a></b>(7), <b>importctl</b>(1), <b><a href="/docs/linux/man/1-tar/">tar</a></b>(1), <b><a href="/docs/linux/man/1-xz/">xz</a></b>(1), <b><a href="/docs/linux/man/1-gzip/">gzip</a></b>(1), <b><a href="/docs/linux/man/1-bzip2/">bzip2</a></b>(1), <b><a href="/docs/linux/man/1-zstd/">zstd</a></b>(1)</p> <h2>NOTES</h2>
+<dl> 
+<dt> 1.</dt> 
+<dd>It is recommended for other tools to set and check <i>$SUDO_UID</i> as appropriate, treating it is a common interface.  </dd>
+</dl>
