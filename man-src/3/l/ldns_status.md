@@ -5,26 +5,23 @@ name: "ldns_status"
 section: "3"
 letter: "l"
 url: "/docs/linux/man/3-ldns_status/"
-description: "ldns_status"
+description: "ldns_get_errorstr_by_id, ldns_status – errors"
 ---
 
-<p> ldns_status </p>
-<h2>SYNOPSIS</h2>
-<p> #include &lt;stdint.h&gt;<br/>
- #include &lt;stdbool.h&gt; </p>
-<p> #include &lt;ldns/ldns.h&gt; </p>
-<p>&nbsp;ldns_status(); </p>
-<h2>DESCRIPTION</h2>
-<dl>
-<dt> <i>ldns_status</i>()</dt></dl>
-<h2>AUTHOR</h2>
-<dd>The ldns team at NLnet Labs. Which consists out of Jelte Jansen and Miek Gieben. </dd>
-<h2>REPORTING BUGS</h2>
-<p> Please report bugs to ldns-team [at] nlnetlabs.nl or in our bugzilla at <a rel="nofollow" href="http://www.nlnetlabs.nl/bugs/index.html">http://www.nlnetlabs.nl/bugs/index.html</a> </p>
-<h2>COPYRIGHT</h2>
-<p> Copyright (c) 2004 &#8211; 2006 NLnet Labs. </p>
-<p> Licensed under the BSD License. There is NO warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. </p>
-<h2>SEE ALSO</h2>
-<p> <i>ldns_get_errorstr_by_id</i>. And <code>perldoc Net::DNS</code>, <code>RFC1034</code>, <code>RFC1035</code>, <code>RFC4033</code>, <code>RFC4034</code> and <code>RFC4035</code>.</p>
-<h2>REMARKS</h2>
-<p> This manpage was automaticly generated from the ldns source code by use of Doxygen and some perl. </p>
+<p>ldns_get_errorstr_by_id, ldns_status – errors</p>
+ <h2>SYNOPSIS</h2>
+<pre><code>#include &lt;stdint.h&gt;
+#include &lt;stdbool.h&gt;
+#include &lt;ldns/ldns.h&gt;
+ldns_get_errorstr_by_id();
+ldns_status();</code></pre><h2>DESCRIPTION</h2>
+<p><i>ldns_get_errorstr_by_id</i>()</p>
+<p><i>ldns_status</i>()</p> <h2>AUTHOR</h2>
+<p>The ldns team at NLnet Labs.</p>
+ <h2>REPORTING BUGS</h2>
+<p>Please report bugs to dns-team@nlnetlabs.nl or on GitHub at https://github.com/NLnetLabs/ldns/issues</p>
+ <h2>COPYRIGHT</h2>
+<p>Copyright (c) 2004 - 2006 NLnet Labs.</p>
+<p>Licensed under the BSD License. There is NO warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.</p> <h2>SEE ALSO</h2>
+<p><b>perldoc Net::DNS</b>, <b>RFC1034</b>, <b>RFC1035</b>, <b>RFC4033</b>, <b>RFC4034</b> and <b>RFC4035</b>.</p> <h2>REMARKS</h2>
+<p>This manpage was automatically generated from the ldns source code.</p>
