@@ -4,76 +4,77 @@ name: "globus_gsi_cred_error_with_cred_handle_attrs"
 section: "3"
 letter: "g"
 url: "/docs/linux/man/3-globus_gsi_cred_error_with_cred_handle_attrs/"
-description: "Credential Constants –"
+description: "globus_gsi_credential_constants – Credential Constants"
 ---
 
-<p>Credential Constants &#8211; </p>
-<h3>Enumerations</h3>
-<p>enum <code>globus_gsi_cred_error_t</code> { <code>GLOBUS_GSI_CRED_ERROR_SUCCESS</code> = 0, <code>GLOBUS_GSI_CRED_ERROR_READING_PROXY_CRED</code> = 1, <code>GLOBUS_GSI_CRED_ERROR_READING_HOST_CRED</code> = 2, <code>GLOBUS_GSI_CRED_ERROR_READING_SERVICE_CRED</code> = 3, <code>GLOBUS_GSI_CRED_ERROR_READING_CRED</code> = 4, <code>GLOBUS_GSI_CRED_ERROR_WRITING_CRED</code> = 5, <code>GLOBUS_GSI_CRED_ERROR_WRITING_PROXY_CRED</code> = 6, <code>GLOBUS_GSI_CRED_ERROR_CHECKING_PROXY</code> = 7, <code>GLOBUS_GSI_CRED_ERROR_VERIFYING_CRED</code> = 8, <code>GLOBUS_GSI_CRED_ERROR_WITH_CRED</code> = 9, <code>GLOBUS_GSI_CRED_ERROR_WITH_CRED_CERT</code> = 10, <code>GLOBUS_GSI_CRED_ERROR_WITH_CRED_PRIVATE_KEY</code> = 11, <code>GLOBUS_GSI_CRED_ERROR_WITH_CRED_CERT_CHAIN</code> = 12, <code>GLOBUS_GSI_CRED_ERROR_ERRNO</code> = 13, <code>GLOBUS_GSI_CRED_ERROR_SYSTEM_CONFIG</code> = 14, <code>GLOBUS_GSI_CRED_ERROR_WITH_CRED_HANDLE_ATTRS</code> = 15, <code>GLOBUS_GSI_CRED_ERROR_WITH_SSL_CTX</code> = 16, <code>GLOBUS_GSI_CRED_ERROR_WITH_CALLBACK_DATA</code> = 17, <code>GLOBUS_GSI_CRED_ERROR_CREATING_ERROR_OBJ</code> = 18, <code>GLOBUS_GSI_CRED_ERROR_KEY_IS_PASS_PROTECTED</code> = 19, <code>GLOBUS_GSI_CRED_ERROR_NO_CRED_FOUND</code> = 20, <code>GLOBUS_GSI_CRED_ERROR_SUBJECT_CMP</code> = 21, <code>GLOBUS_GSI_CRED_ERROR_GETTING_SERVICE_NAME</code> = 22, <code>GLOBUS_GSI_CRED_ERROR_BAD_PARAMETER</code> = 23, <code>GLOBUS_GSI_CRED_ERROR_WITH_CRED_CERT_NAME</code> = 24, <code>GLOBUS_GSI_CRED_ERROR_LAST</code> = 25 } </p>
-<p> enum <code>globus_gsi_cred_type_t</code> </p>
-<h2>Detailed Description</h2>
-<h2>Enumeration Type Documentation</h2>
-<h3>enum <code>globus_gsi_cred_error_t</code></h3>
-<p>Credential Error codes </p>
-<p> <code>Enumerator</code></p>
-<dl COMPACT>
-<dt><i>GLOBUS_GSI_CRED_ERROR_SUCCESS </i></dt>
-<dd>Success &#8211; never used</dd>
-<dt><i>GLOBUS_GSI_CRED_ERROR_READING_PROXY_CRED </i></dt>
-<dd>Failed to read proxy credential</dd>
-<dt><i>GLOBUS_GSI_CRED_ERROR_READING_HOST_CRED </i></dt>
-<dd>Failed to read host credential</dd>
-<dt><i>GLOBUS_GSI_CRED_ERROR_READING_SERVICE_CRED </i></dt>
-<dd>Failed to read service credential</dd>
-<dt><i>GLOBUS_GSI_CRED_ERROR_READING_CRED </i></dt>
-<dd>Failed to read user credential</dd>
-<dt><i>GLOBUS_GSI_CRED_ERROR_WRITING_CRED </i></dt>
-<dd>Failed to write credential</dd>
-<dt><i>GLOBUS_GSI_CRED_ERROR_WRITING_PROXY_CRED </i></dt>
-<dd>Failed to write proxy credential</dd>
-<dt><i>GLOBUS_GSI_CRED_ERROR_CHECKING_PROXY </i></dt>
-<dd>Error checking for proxy credential</dd>
-<dt><i>GLOBUS_GSI_CRED_ERROR_VERIFYING_CRED </i></dt>
-<dd>Failed to verify credential</dd>
-<dt><i>GLOBUS_GSI_CRED_ERROR_WITH_CRED </i></dt>
-<dd>Invalid credential</dd>
-<dt><i>GLOBUS_GSI_CRED_ERROR_WITH_CRED_CERT </i></dt>
-<dd>Invalid certificate</dd>
-<dt><i>GLOBUS_GSI_CRED_ERROR_WITH_CRED_PRIVATE_KEY </i></dt>
-<dd>Invalid private key</dd>
-<dt><i>GLOBUS_GSI_CRED_ERROR_WITH_CRED_CERT_CHAIN </i></dt>
-<dd>Invalid certificate chain</dd>
-<dt><i>GLOBUS_GSI_CRED_ERROR_ERRNO </i></dt>
-<dd>System error</dd>
-<dt><i>GLOBUS_GSI_CRED_ERROR_SYSTEM_CONFIG </i></dt>
-<dd>A Globus GSI System Configuration call failed</dd>
-<dt><i>GLOBUS_GSI_CRED_ERROR_WITH_CRED_HANDLE_ATTRS </i></dt>
-<dd>Invalid credential handle attributes</dd>
-<dt><i>GLOBUS_GSI_CRED_ERROR_WITH_SSL_CTX </i></dt>
-<dd>Faulty SSL context</dd>
-<dt><i>GLOBUS_GSI_CRED_ERROR_WITH_CALLBACK_DATA </i></dt>
-<dd>Faulty callback data</dd>
-<dt><i>GLOBUS_GSI_CRED_ERROR_CREATING_ERROR_OBJ </i></dt>
-<dd>Failed to aggregate errors</dd>
-<dt><i>GLOBUS_GSI_CRED_ERROR_KEY_IS_PASS_PROTECTED </i></dt>
-<dd>Error reading private key &#8211; the key is password protected</dd>
-<dt><i>GLOBUS_GSI_CRED_ERROR_NO_CRED_FOUND </i></dt>
-<dd>Couldn&#8217;t find credential to read</dd>
-<dt><i>GLOBUS_GSI_CRED_ERROR_SUBJECT_CMP </i></dt>
-<dd>Credential subjects do not compare</dd>
-<dt><i>GLOBUS_GSI_CRED_ERROR_GETTING_SERVICE_NAME </i></dt>
-<dd>Unable to obtain service name from CN entry</dd>
-<dt><i>GLOBUS_GSI_CRED_ERROR_BAD_PARAMETER </i></dt>
-<dd>Invalid function parameter</dd>
-<dt><i>GLOBUS_GSI_CRED_ERROR_WITH_CRED_CERT_NAME </i></dt>
-<dd>Failed to process certificate subject</dd>
-<dt><i>GLOBUS_GSI_CRED_ERROR_LAST </i></dt>
-<dd>End marker &#8211; never used</dd></dl>
-<h3>enum <code>globus_gsi_cred_type_t</code></h3>
-<p>Credential Type </p>
-<p> An enum representing a GSI Credential Type which holds info about the type of a particular credential. The three types of credential can be: GLOBUS_PROXY, GLOBUS_USER, or GLOBUS_HOST. </p>
-<p> <code>See Also:</code></p>
-<dl COMPACT>
-<dd><code>Credential Handle Management</code></dd></dl>
-<h2>Author</h2>
+<p>globus_gsi_credential_constants – Credential Constants</p>
+<p> <br/> - Credential Constants.</p>
+ <h2>SYNOPSIS</h2>
+<h3>Enumerations</h3><p>enum globus_gsi_cred_error_t { GLOBUS_GSI_CRED_ERROR_SUCCESS = 0, GLOBUS_GSI_CRED_ERROR_READING_PROXY_CRED = 1, GLOBUS_GSI_CRED_ERROR_READING_HOST_CRED = 2, GLOBUS_GSI_CRED_ERROR_READING_SERVICE_CRED = 3, GLOBUS_GSI_CRED_ERROR_READING_CRED = 4, GLOBUS_GSI_CRED_ERROR_WRITING_CRED = 5, GLOBUS_GSI_CRED_ERROR_WRITING_PROXY_CRED = 6, GLOBUS_GSI_CRED_ERROR_CHECKING_PROXY = 7, GLOBUS_GSI_CRED_ERROR_VERIFYING_CRED = 8, GLOBUS_GSI_CRED_ERROR_WITH_CRED = 9, GLOBUS_GSI_CRED_ERROR_WITH_CRED_CERT = 10, GLOBUS_GSI_CRED_ERROR_WITH_CRED_PRIVATE_KEY = 11, GLOBUS_GSI_CRED_ERROR_WITH_CRED_CERT_CHAIN = 12, GLOBUS_GSI_CRED_ERROR_ERRNO = 13, GLOBUS_GSI_CRED_ERROR_SYSTEM_CONFIG = 14, GLOBUS_GSI_CRED_ERROR_WITH_CRED_HANDLE_ATTRS = 15, GLOBUS_GSI_CRED_ERROR_WITH_SSL_CTX = 16, GLOBUS_GSI_CRED_ERROR_WITH_CALLBACK_DATA = 17, GLOBUS_GSI_CRED_ERROR_CREATING_ERROR_OBJ = 18, GLOBUS_GSI_CRED_ERROR_KEY_IS_PASS_PROTECTED = 19, GLOBUS_GSI_CRED_ERROR_NO_CRED_FOUND = 20, GLOBUS_GSI_CRED_ERROR_SUBJECT_CMP = 21, GLOBUS_GSI_CRED_ERROR_GETTING_SERVICE_NAME = 22, GLOBUS_GSI_CRED_ERROR_BAD_PARAMETER = 23, GLOBUS_GSI_CRED_ERROR_WITH_CRED_CERT_NAME = 24, GLOBUS_GSI_CRED_ERROR_LAST = 25 } enum globus_gsi_cred_type_t</p><h2>Detailed Description</h2>
+<p>Credential Constants.</p>
+
+ <h2>Enumeration Type Documentation</h2> <h3>enum <b>globus_gsi_cred_error_t</b></h3>
+<p>Credential Error codes</p>
+<p><b>Enumerator</b> <br/>
+</p>
+<dl> 
+<dt><b><i>GLOBUS_GSI_CRED_ERROR_SUCCESS </i></b></dt> 
+<dd>Success - never used</dd> 
+<dt><b><i>GLOBUS_GSI_CRED_ERROR_READING_PROXY_CRED </i></b></dt> 
+<dd>Failed to read proxy credential</dd> 
+<dt><b><i>GLOBUS_GSI_CRED_ERROR_READING_HOST_CRED </i></b></dt> 
+<dd>Failed to read host credential</dd> 
+<dt><b><i>GLOBUS_GSI_CRED_ERROR_READING_SERVICE_CRED </i></b></dt> 
+<dd>Failed to read service credential</dd> 
+<dt><b><i>GLOBUS_GSI_CRED_ERROR_READING_CRED </i></b></dt> 
+<dd>Failed to read user credential</dd> 
+<dt><b><i>GLOBUS_GSI_CRED_ERROR_WRITING_CRED </i></b></dt> 
+<dd>Failed to write credential</dd> 
+<dt><b><i>GLOBUS_GSI_CRED_ERROR_WRITING_PROXY_CRED </i></b></dt> 
+<dd>Failed to write proxy credential</dd> 
+<dt><b><i>GLOBUS_GSI_CRED_ERROR_CHECKING_PROXY </i></b></dt> 
+<dd>Error checking for proxy credential</dd> 
+<dt><b><i>GLOBUS_GSI_CRED_ERROR_VERIFYING_CRED </i></b></dt> 
+<dd>Failed to verify credential</dd> 
+<dt><b><i>GLOBUS_GSI_CRED_ERROR_WITH_CRED </i></b></dt> 
+<dd>Invalid credential</dd> 
+<dt><b><i>GLOBUS_GSI_CRED_ERROR_WITH_CRED_CERT </i></b></dt> 
+<dd>Invalid certificate</dd> 
+<dt><b><i>GLOBUS_GSI_CRED_ERROR_WITH_CRED_PRIVATE_KEY </i></b></dt> 
+<dd>Invalid private key</dd> 
+<dt><b><i>GLOBUS_GSI_CRED_ERROR_WITH_CRED_CERT_CHAIN </i></b></dt> 
+<dd>Invalid certificate chain</dd> 
+<dt><b><i>GLOBUS_GSI_CRED_ERROR_ERRNO </i></b></dt> 
+<dd>System error</dd> 
+<dt><b><i>GLOBUS_GSI_CRED_ERROR_SYSTEM_CONFIG </i></b></dt> 
+<dd>A Globus GSI System Configuration call failed</dd> 
+<dt><b><i>GLOBUS_GSI_CRED_ERROR_WITH_CRED_HANDLE_ATTRS </i></b></dt> 
+<dd>Invalid credential handle attributes</dd> 
+<dt><b><i>GLOBUS_GSI_CRED_ERROR_WITH_SSL_CTX </i></b></dt> 
+<dd>Faulty SSL context</dd> 
+<dt><b><i>GLOBUS_GSI_CRED_ERROR_WITH_CALLBACK_DATA </i></b></dt> 
+<dd>Faulty callback data</dd> 
+<dt><b><i>GLOBUS_GSI_CRED_ERROR_CREATING_ERROR_OBJ </i></b></dt> 
+<dd>Failed to aggregate errors</dd> 
+<dt><b><i>GLOBUS_GSI_CRED_ERROR_KEY_IS_PASS_PROTECTED </i></b></dt> 
+<dd>Error reading private key - the key is password protected</dd> 
+<dt><b><i>GLOBUS_GSI_CRED_ERROR_NO_CRED_FOUND </i></b></dt> 
+<dd>Couldn't find credential to read</dd> 
+<dt><b><i>GLOBUS_GSI_CRED_ERROR_SUBJECT_CMP </i></b></dt> 
+<dd>Credential subjects do not compare</dd> 
+<dt><b><i>GLOBUS_GSI_CRED_ERROR_GETTING_SERVICE_NAME </i></b></dt> 
+<dd>Unable to obtain service name from CN entry</dd> 
+<dt><b><i>GLOBUS_GSI_CRED_ERROR_BAD_PARAMETER </i></b></dt> 
+<dd>Invalid function parameter</dd> 
+<dt><b><i>GLOBUS_GSI_CRED_ERROR_WITH_CRED_CERT_NAME </i></b></dt> 
+<dd>Failed to process certificate subject</dd> 
+<dt><b><i>GLOBUS_GSI_CRED_ERROR_LAST </i></b></dt> 
+<dd>End marker - never used</dd>
+</dl> <h3>enum <b>globus_gsi_cred_type_t</b></h3>
+<p>Credential Type</p>
+
+<p>An enum representing a GSI Credential Type which holds info about the type of a particular credential. The three types of credential can be: GLOBUS_PROXY, GLOBUS_USER, or GLOBUS_HOST.</p>
+
+<p><b>See also</b></p>
+<p><b>Credential Handle Management</b></p> <h2>Author</h2>
 <p>Generated automatically by Doxygen for globus_gsi_credential from the source code.</p>
