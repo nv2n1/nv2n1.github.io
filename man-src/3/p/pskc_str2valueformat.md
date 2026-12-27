@@ -7,20 +7,14 @@ url: "/docs/linux/man/3-pskc_str2valueformat/"
 description: "pskc_str2valueformat – API function"
 ---
 
-<p>pskc_str2valueformat &#8211; API function</p>
-<h2>Synopsis</h2>
-<pre><code>#include &lt;pskc.h&gt;</code></pre>
-<p> <code>pskc_valueformat pskc_str2valueformat(const char * </code><i>valueformat</i><code>);</code></p>
-<h2>Arguments</h2>
-<dl>
-<dt>const char * valueformat</dt>
-<dd>an string describing a key usage.</dd></dl>
-<h2>Description</h2>
-<p>Convert a string to a <code>pskc_valueformat</code> type. For example, pskc_str2valueformat(&quot;DECIMAL&quot;) will return <code>PSKC_VALUEFORMAT_DECIMAL</code>.</p>
-<h2>Returns</h2>
-<p>The corresponding <code>pskc_valueformat</code> value.</p>
-<h2>Reporting Bugs</h2>
-<p>Report bugs to &lt;oath-toolkit-help [at] nongnu.org&gt;. libpskc home page: <a rel="nofollow" href="http://www.gnu.org/software/libpskc/">http://www.gnu.org/software/libpskc/</a> General help using GNU software: <a rel="nofollow" href="http://www.gnu.org/gethelp/">http://www.gnu.org/gethelp/</a></p>
-<h2>Copyright</h2>
-<p>Copyright &#169; 2012 Simon Josefsson.<br/>
- Copying and distribution of this file, with or without modification, are permitted in any medium without royalty provided the copyright notice and this notice are preserved.</p>
+<p>pskc_str2valueformat – API function</p> <h2>SYNOPSIS</h2>
+<pre><code>#include &lt;pskc.h&gt;
+pskc_valueformat pskc_str2valueformat(const char * valueformat);</code></pre><h2>ARGUMENTS</h2>
+<dl> 
+<dt>const char * valueformat</dt> 
+<dd>an string describing a key usage.</dd>
+</dl> <h2>DESCRIPTION</h2>
+<p>Convert a string to a <b>pskc_valueformat</b> type. For example, pskc_str2valueformat(&quot;DECIMAL&quot;) will return <b>PSKC_VALUEFORMAT_DECIMAL</b>.</p> <h2>RETURNS</h2>
+<p>The corresponding <b>pskc_valueformat</b> value.</p> <h2>REPORTING BUGS</h2>
+<p>Report bugs to &lt;oath-toolkit-help@nongnu.org&gt;. libpskc home page: https://oath-toolkit.codeberg.page/ General help using GNU software: http://www.gnu.org/gethelp/</p> <h2>COPYRIGHT</h2>
+<p>Copyright © 2009-2026 Simon Josefsson. <br/> Copying and distribution of this file, with or without modification, are permitted in any medium without royalty provided the copyright notice and this notice are preserved.</p>
