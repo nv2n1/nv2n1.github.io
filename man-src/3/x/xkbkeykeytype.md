@@ -1,0 +1,30 @@
+---
+title: "XkbKeyKeyType(3)"
+name: "xkbkeykeytype"
+section: "3"
+letter: "x"
+url: "/docs/linux/man/3-xkbkeykeytype/"
+description: "XkbKeyKeyType – Obtain the index of a key type or the pointer to a key type"
+---
+
+<p>XkbKeyKeyType – Obtain the index of a key type or the pointer to a key type</p> <h2>SYNOPSIS</h2>
+<pre><code>XkbKeyTypePtr XkbKeyKeyType (XkbDescPtr xkb, KeyCode keycode, int group);</code></pre><h2>ARGUMENTS</h2>
+<dl> 
+<dt><i>xkb</i></dt> 
+<dd>Xkb description of interest</dd> 
+<dt><i>keycode</i></dt> 
+<dd>keycode of interest</dd> 
+<dt><i>group</i></dt> 
+<dd>group index</dd>
+</dl> <h2>DESCRIPTION</h2>
+<p><i>XkbKeyKeyType</i> returns a pointer to the key type in the <i>types</i> vector of the client map in <i>xkb</i> corresponding to the given <i>keycode</i> and <i>group</i> index.</p> <h2>STRUCTURES</h2>
+<pre>typedef struct {                             /* Key Type */
+	XkbModsRec              mods;           /* modifiers used to compute shift level */
+	unsigned char           num_levels;     /* total # shift levels, do not modify directly */
+	unsigned char           map_count;      /* # entries in map, preserve (if non-NULL) */
+	XkbKTMapEntryPtr        map;            /* vector of modifiers for each shift level */
+	XkbModsPtr              preserve;       /* mods to preserve for corresponding map entry */
+	Atom                    name;           /* name of key type */
+	Atom *                  level_names;    /* array of names of each shift level */
+} XkbKeyTypeRec, *XkbKeyTypePtr;
+</pre>
