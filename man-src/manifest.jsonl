@@ -24268,32 +24268,32 @@
 {"id": 315455, "section": "3", "name": "brlapi_range_t", "url": "/docs/linux/man/3-brlapi_range_t/", "title": "brlapi_range_t(3)", "description": "brlapi_range_t –"}
 {"id": 315456, "section": "3", "name": "brlapi_readkey", "url": "/docs/linux/man/3-brlapi_readkey/", "title": "brlapi_readkey(3)", "description": "Reading key presses –"}
 {"id": 315457, "section": "3", "name": "brlapi_readpacket", "url": "/docs/linux/man/3-brlapi_readpacket/", "title": "brlapi_readpacket(3)", "description": "BrlAPI's protocol –"}
-{"id": 315458, "section": "3", "name": "brlapi_readpacketcontent", "url": "/docs/linux/man/3-brlapi_readpacketcontent/", "title": "brlapi_readpacketcontent(3)", "description": "BrlAPI's protocol –"}
-{"id": 315459, "section": "3", "name": "brlapi_readpacketheader", "url": "/docs/linux/man/3-brlapi_readpacketheader/", "title": "brlapi_readpacketheader(3)", "description": "BrlAPI's protocol –"}
-{"id": 315460, "section": "3", "name": "brlapi_recvraw", "url": "/docs/linux/man/3-brlapi_recvraw/", "title": "brlapi_recvraw(3)", "description": "Driver-Specific modes –"}
-{"id": 315461, "section": "3", "name": "brlapi_resume", "url": "/docs/linux/man/3-brlapi_resume/", "title": "brlapi_resume(3)", "description": "Deprecated names –"}
-{"id": 315462, "section": "3", "name": "brlapi_resumedriver", "url": "/docs/linux/man/3-brlapi_resumedriver/", "title": "brlapi_resumedriver(3)", "description": "Driver-Specific modes –"}
-{"id": 315463, "section": "3", "name": "brlapi_sendraw", "url": "/docs/linux/man/3-brlapi_sendraw/", "title": "brlapi_sendraw(3)", "description": "Driver-Specific modes –"}
-{"id": 315464, "section": "3", "name": "brlapi_setexceptionhandler", "url": "/docs/linux/man/3-brlapi_setexceptionhandler/", "title": "brlapi_setexceptionhandler(3)", "description": "Error handling –"}
-{"id": 315465, "section": "3", "name": "brlapi_setfocus", "url": "/docs/linux/man/3-brlapi_setfocus/", "title": "brlapi_setfocus(3)", "description": "Entering & leaving tty mode –"}
-{"id": 315466, "section": "3", "name": "brlapi_settings_t", "url": "/docs/linux/man/3-brlapi_settings_t/", "title": "brlapi_settings_t(3)", "description": "Deprecated names –"}
-{"id": 315467, "section": "3", "name": "brlapi_strerror", "url": "/docs/linux/man/3-brlapi_strerror/", "title": "brlapi_strerror(3)", "description": "Error handling –"}
-{"id": 315468, "section": "3", "name": "brlapi_strexception", "url": "/docs/linux/man/3-brlapi_strexception/", "title": "brlapi_strexception(3)", "description": "Error handling –"}
-{"id": 315469, "section": "3", "name": "brlapi_suspend", "url": "/docs/linux/man/3-brlapi_suspend/", "title": "brlapi_suspend(3)", "description": "Deprecated names –"}
-{"id": 315470, "section": "3", "name": "brlapi_suspenddriver", "url": "/docs/linux/man/3-brlapi_suspenddriver/", "title": "brlapi_suspenddriver(3)", "description": "Driver-Specific modes –"}
-{"id": 315471, "section": "3", "name": "brlapi_tty", "url": "/docs/linux/man/3-brlapi_tty/", "title": "brlapi_tty(3)", "description": "Entering & leaving tty mode –"}
-{"id": 315472, "section": "3", "name": "brlapi_unignorekeyrange", "url": "/docs/linux/man/3-brlapi_unignorekeyrange/", "title": "brlapi_unignorekeyrange(3)", "description": "Deprecated names –"}
-{"id": 315473, "section": "3", "name": "brlapi_unignorekeyset", "url": "/docs/linux/man/3-brlapi_unignorekeyset/", "title": "brlapi_unignorekeyset(3)", "description": "Deprecated names –"}
-{"id": 315474, "section": "3", "name": "brlapi_version", "url": "/docs/linux/man/3-brlapi_version/", "title": "brlapi_version(3)", "description": "Version of the BrlAPI library –"}
-{"id": 315475, "section": "3", "name": "brlapi_versionpacket_t", "url": "/docs/linux/man/3-brlapi_versionpacket_t/", "title": "brlapi_versionpacket_t(3)", "description": "brlapi_versionPacket_t –"}
-{"id": 315476, "section": "3", "name": "brlapi_write", "url": "/docs/linux/man/3-brlapi_write/", "title": "brlapi_write(3)", "description": "Writing on the braille display –"}
-{"id": 315477, "section": "3", "name": "brlapi_writeargumentspacket_t", "url": "/docs/linux/man/3-brlapi_writeargumentspacket_t/", "title": "brlapi_writeargumentspacket_t(3)", "description": "brlapi_writeArgumentsPacket_t –"}
-{"id": 315478, "section": "3", "name": "brlapi_writearguments_t", "url": "/docs/linux/man/3-brlapi_writearguments_t/", "title": "brlapi_writearguments_t(3)", "description": "brlapi_writeArguments_t –"}
-{"id": 315479, "section": "3", "name": "brlapi_writedots", "url": "/docs/linux/man/3-brlapi_writedots/", "title": "brlapi_writedots(3)", "description": "Writing on the braille display –"}
-{"id": 315480, "section": "3", "name": "brlapi_writepacket", "url": "/docs/linux/man/3-brlapi_writepacket/", "title": "brlapi_writepacket(3)", "description": "BrlAPI's protocol –"}
-{"id": 315481, "section": "3", "name": "brlapi_writestruct", "url": "/docs/linux/man/3-brlapi_writestruct/", "title": "brlapi_writestruct(3)", "description": "brlapi_writeStruct –"}
-{"id": 315482, "section": "3", "name": "brlapi_writetext", "url": "/docs/linux/man/3-brlapi_writetext/", "title": "brlapi_writetext(3)", "description": "Writing on the braille display –"}
-{"id": 315483, "section": "3", "name": "brlapi_writewtext", "url": "/docs/linux/man/3-brlapi_writewtext/", "title": "brlapi_writewtext(3)", "description": "Writing on the braille display –"}
+{"id": 315458, "section": "3", "name": "brlapi_readpacketcontent", "url": "/docs/linux/man/3-brlapi_readpacketcontent/", "title": "brlapi_readpacketcontent(3)", "description": "brlapi_protocol – BrlAPI's protocol"}
+{"id": 315459, "section": "3", "name": "brlapi_readpacketheader", "url": "/docs/linux/man/3-brlapi_readpacketheader/", "title": "brlapi_readpacketheader(3)", "description": "brlapi_protocol – BrlAPI's protocol"}
+{"id": 315460, "section": "3", "name": "brlapi_recvraw", "url": "/docs/linux/man/3-brlapi_recvraw/", "title": "brlapi_recvraw(3)", "description": "brlapi_driverspecific – Driver-Specific modes"}
+{"id": 315461, "section": "3", "name": "brlapi_resume", "url": "/docs/linux/man/3-brlapi_resume/", "title": "brlapi_resume(3)", "description": "brlapi_deprecated – Deprecated names"}
+{"id": 315462, "section": "3", "name": "brlapi_resumedriver", "url": "/docs/linux/man/3-brlapi_resumedriver/", "title": "brlapi_resumedriver(3)", "description": "brlapi_driverspecific – Driver-Specific modes"}
+{"id": 315463, "section": "3", "name": "brlapi_sendraw", "url": "/docs/linux/man/3-brlapi_sendraw/", "title": "brlapi_sendraw(3)", "description": "brlapi_driverspecific – Driver-Specific modes"}
+{"id": 315464, "section": "3", "name": "brlapi_setexceptionhandler", "url": "/docs/linux/man/3-brlapi_setexceptionhandler/", "title": "brlapi_setexceptionhandler(3)", "description": "brlapi_error – Error handling"}
+{"id": 315465, "section": "3", "name": "brlapi_setfocus", "url": "/docs/linux/man/3-brlapi_setfocus/", "title": "brlapi_setfocus(3)", "description": "brlapi_tty – Entering & leaving tty mode"}
+{"id": 315466, "section": "3", "name": "brlapi_settings_t", "url": "/docs/linux/man/3-brlapi_settings_t/", "title": "brlapi_settings_t(3)", "description": "brlapi_deprecated – Deprecated names"}
+{"id": 315467, "section": "3", "name": "brlapi_strerror", "url": "/docs/linux/man/3-brlapi_strerror/", "title": "brlapi_strerror(3)", "description": "brlapi_error – Error handling"}
+{"id": 315468, "section": "3", "name": "brlapi_strexception", "url": "/docs/linux/man/3-brlapi_strexception/", "title": "brlapi_strexception(3)", "description": "brlapi_error – Error handling"}
+{"id": 315469, "section": "3", "name": "brlapi_suspend", "url": "/docs/linux/man/3-brlapi_suspend/", "title": "brlapi_suspend(3)", "description": "brlapi_deprecated – Deprecated names"}
+{"id": 315470, "section": "3", "name": "brlapi_suspenddriver", "url": "/docs/linux/man/3-brlapi_suspenddriver/", "title": "brlapi_suspenddriver(3)", "description": "brlapi_driverspecific – Driver-Specific modes"}
+{"id": 315471, "section": "3", "name": "brlapi_tty", "url": "/docs/linux/man/3-brlapi_tty/", "title": "brlapi_tty(3)", "description": "brlapi_tty – Entering & leaving tty mode"}
+{"id": 315472, "section": "3", "name": "brlapi_unignorekeyrange", "url": "/docs/linux/man/3-brlapi_unignorekeyrange/", "title": "brlapi_unignorekeyrange(3)", "description": "brlapi_deprecated – Deprecated names"}
+{"id": 315473, "section": "3", "name": "brlapi_unignorekeyset", "url": "/docs/linux/man/3-brlapi_unignorekeyset/", "title": "brlapi_unignorekeyset(3)", "description": "brlapi_deprecated – Deprecated names"}
+{"id": 315474, "section": "3", "name": "brlapi_version", "url": "/docs/linux/man/3-brlapi_version/", "title": "brlapi_version(3)", "description": "brlapi_version – Version of the BrlAPI library"}
+{"id": 315475, "section": "3", "name": "brlapi_versionpacket_t", "url": "/docs/linux/man/3-brlapi_versionpacket_t/", "title": "brlapi_versionpacket_t(3)", "description": "brlapi_versionPacket_t"}
+{"id": 315476, "section": "3", "name": "brlapi_write", "url": "/docs/linux/man/3-brlapi_write/", "title": "brlapi_write(3)", "description": "brlapi_write – Writing on the braille display"}
+{"id": 315477, "section": "3", "name": "brlapi_writeargumentspacket_t", "url": "/docs/linux/man/3-brlapi_writeargumentspacket_t/", "title": "brlapi_writeargumentspacket_t(3)", "description": "brlapi_writeArgumentsPacket_t"}
+{"id": 315478, "section": "3", "name": "brlapi_writearguments_t", "url": "/docs/linux/man/3-brlapi_writearguments_t/", "title": "brlapi_writearguments_t(3)", "description": "brlapi_writeArguments_t"}
+{"id": 315479, "section": "3", "name": "brlapi_writedots", "url": "/docs/linux/man/3-brlapi_writedots/", "title": "brlapi_writedots(3)", "description": "brlapi_write – Writing on the braille display"}
+{"id": 315480, "section": "3", "name": "brlapi_writepacket", "url": "/docs/linux/man/3-brlapi_writepacket/", "title": "brlapi_writepacket(3)", "description": "brlapi_protocol – BrlAPI's protocol"}
+{"id": 315481, "section": "3", "name": "brlapi_writestruct", "url": "/docs/linux/man/3-brlapi_writestruct/", "title": "brlapi_writestruct(3)", "description": "brlapi_writeStruct"}
+{"id": 315482, "section": "3", "name": "brlapi_writetext", "url": "/docs/linux/man/3-brlapi_writetext/", "title": "brlapi_writetext(3)", "description": "brlapi_write – Writing on the braille display"}
+{"id": 315483, "section": "3", "name": "brlapi_writewtext", "url": "/docs/linux/man/3-brlapi_writewtext/", "title": "brlapi_writewtext(3)", "description": "brlapi_write – Writing on the braille display"}
 {"id": 315484, "section": "3", "name": "brownianbridge_", "url": "/docs/linux/man/3-brownianbridge_/", "title": "brownianbridge_(3)", "description": "QuantLib::MCPathBasketEngine – Pricing engine for path dependent basket options using Monte Carlo simulation."}
 {"id": 315485, "section": "3", "name": "browniansthisstep", "url": "/docs/linux/man/3-browniansthisstep/", "title": "browniansthisstep(3)", "description": "QuantLib::LogNormalFwdRateEuler – Euler."}
 {"id": 315486, "section": "3", "name": "browse", "url": "/docs/linux/man/3-browse/", "title": "browse(3)", "description": "QuantLib::CmsMarket – set of CMS quotes"}
@@ -27752,7 +27752,7 @@
 {"id": 320523, "section": "3", "name": "globalfloor", "url": "/docs/linux/man/3-globalfloor/", "title": "globalfloor(3)", "description": "QuantLib::CliquetOption::arguments – Arguments for cliquet option calculation"}
 {"id": 320524, "section": "3", "name": "globfree", "url": "/docs/linux/man/3-globfree/", "title": "globfree(3)", "description": "glob, globfree – find pathnames matching a pattern, free memory from glob()"}
 {"id": 320525, "section": "3", "name": "globus_x_ftp_control_data_write_stripe", "url": "/docs/linux/man/3-globus_x_ftp_control_data_write_stripe/", "title": "globus_x_ftp_control_data_write_stripe(3)", "description": "GridFTP Data Connections –"}
-{"id": 320526, "section": "3", "name": "globus_abstime_cmp", "url": "/docs/linux/man/3-globus_abstime_cmp/", "title": "globus_abstime_cmp(3)", "description": "globus_time.h –"}
+{"id": 320526, "section": "3", "name": "globus_abstime_cmp", "url": "/docs/linux/man/3-globus_abstime_cmp/", "title": "globus_abstime_cmp(3)", "description": "globus_time.h – Time Types and Macros."}
 {"id": 320527, "section": "3", "name": "globus_args-h", "url": "/docs/linux/man/3-globus_args-h/", "title": "globus_args-h(3)", "description": ""}
 {"id": 320528, "section": "3", "name": "globus_bool_t", "url": "/docs/linux/man/3-globus_bool_t/", "title": "globus_bool_t(3)", "description": "Globus Common API –"}
 {"id": 320529, "section": "3", "name": "globus_byte_t", "url": "/docs/linux/man/3-globus_byte_t/", "title": "globus_byte_t(3)", "description": "globus_types.h –"}
