@@ -4,28 +4,20 @@ name: "xcb_xfixes_create_region_from_picture_checked"
 section: "3"
 letter: "x"
 url: "/docs/linux/man/3-xcb_xfixes_create_region_from_picture_checked/"
-description: "xcb_xfixes_create_region_from_picture –"
+description: "xcb_xfixes_create_region_from_picture -"
 ---
 
-<p>xcb_xfixes_create_region_from_picture &#8211;</p>
-<h2>Synopsis</h2>
-<pre><code>#include &lt;xcb/xfixes.h&gt;
-Request function
-xcb_void_cookie_t xcb_xfixes_create_region_from_picture(xcb_connection_t *conn, xcb_xfixes_region_t region, xcb_render_picture_t picture);</code></pre>
-<h2>Request Arguments</h2>
-<dl>
-<dt><i>conn</i></dt>
-<dd>The XCB connection to X11.</dd>
-<dt><i>region</i></dt>
+<p>xcb_xfixes_create_region_from_picture -</p> <h2>SYNOPSIS</h2>
+<pre><code>#include &lt;xcb/xfixes.h&gt;</code></pre><h3>Request function</h3><pre><code>xcb_void_cookie_t xcb_xfixes_create_region_from_picture(xcb_connection_t *conn, xcb_xfixes_region_t region, xcb_render_picture_t picture);</code></pre><h2>REQUEST ARGUMENTS</h2>
+<dl> 
+<dt><i>conn</i></dt> 
+<dd>The XCB connection to X11.</dd> 
+<dt><i>region</i></dt> 
+<dd>TODO: NOT YET DOCUMENTED.</dd> 
+<dt><i>picture</i></dt> 
 <dd>TODO: NOT YET DOCUMENTED.</dd>
-<dt><i>picture</i></dt>
-<dd>TODO: NOT YET DOCUMENTED.</dd></dl>
-<h2>Description</h2>
-<h2>Return Value</h2>
-<p>Returns an <i>xcb_void_cookie_t</i>. Errors (if any) have to be handled in the event loop. </p>
-<p> If you want to handle errors directly with <i>xcb_request_check</i> instead, use <i>xcb_xfixes_create_region_from_picture_checked</i>. See <code><a href="/docs/linux/man/3-xcb-requests/">xcb-requests</a>(3)</code> for details.</p>
-<h2>Errors</h2>
-<p>This request does never generate any errors.</p>
-<h2>See Also</h2>
-<h2>Author</h2>
-<p>Generated from xfixes.xml. Contact xcb [at] lists.freedesktop.org for corrections and improvements.</p>
+</dl>  <h2>RETURN VALUE</h2>
+<p>Returns an <i>xcb_void_cookie_t</i>. Errors (if any) have to be handled in the event loop.</p>
+<p>If you want to handle errors directly with <i>xcb_request_check</i> instead, use <i>xcb_xfixes_create_region_from_picture_checked</i>. See <b><a href="/docs/linux/man/3-xcb-requests/">xcb-requests</a>(3)</b> for details.</p> <h2>ERRORS</h2>
+<p>This request does never generate any errors.</p>  <h2>AUTHOR</h2>
+<p>Generated from xfixes.xml. Contact xcb@lists.freedesktop.org for corrections and improvements.</p>
