@@ -5,30 +5,15 @@ name: "globus_xio"
 section: "3"
 letter: "g"
 url: "/docs/linux/man/3-globus_xio/"
-description: "Globus XIO –"
+description: "globus_xio – Globus XIO"
 ---
 
-<p> Globus XIO &#8211; </p>
-<p> eXtensible Input Output library</p>
-<h3>Modules</h3>
-<p> <code>Globus XIO File Driver</code> </p>
-<p> <code>Globus XIO HTTP Driver</code> </p>
-<p> <code>Globus XIO MODE_E Driver</code> </p>
-<p> <code>Globus XIO ORDERING Driver</code> </p>
-<p> <code>Globus XIO TCP Driver</code> </p>
-<p> <code>Globus XIO UDP Driver</code> </p>
-<p> <code>Globus XIO API</code> </p>
-<p> <code>XIO Examples</code> </p>
-<p> <code>Globus XIO Driver</code> </p>
-<p> <code>Data descriptors</code> </p>
-<h2>Detailed Description</h2>
-<p> eXtensible Input Output library </p>
-<dl>
-<dt>&bull;</dt>
-<dd> <code>Globus XIO API</code></dd>
-<dt>&bull;</dt>
-<dd> <code>XIO Examples</code></dd>
-<dt>&bull;</dt>
-<dd> <code>Globus XIO Driver</code></dd></dl>
-<h2>Author</h2>
-<p> Generated automatically by Doxygen for globus_xio from the source code. </p>
+<p>globus_xio – Globus XIO</p>
+<p> <br/> - eXtensible Input Output library</p>
+ <h2>SYNOPSIS</h2>
+<h3>Topics</h3><p>Globus XIO File Driver Globus XIO File Driver. Globus XIO HTTP Driver Globus XIO HTTP Driver. Globus XIO MODE_E Driver Globus XIO MODE_E Driver. Globus XIO ORDERING Driver Globus XIO ORDERING Driver. Globus XIO TCP Driver Globus XIO TCP Driver. Globus XIO UDP Driver Globus XIO UDP Driver. Globus XIO API Globus XIO API. XIO Examples XIO Examples. Globus XIO Driver Globus XIO Driver. Data descriptors Data descriptors.</p><h2>Detailed Description</h2>
+<p>eXtensible Input Output library</p>
+
+<ul> <li><b>Globus XIO API</b></li> <li><b>XIO Examples</b></li> <li><b>Globus XIO Driver</b></li>
+</ul> <h2>Author</h2>
+<p>Generated automatically by Doxygen for globus_xio from the source code.</p>
