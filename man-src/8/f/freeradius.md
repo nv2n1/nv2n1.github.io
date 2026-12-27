@@ -1,0 +1,78 @@
+---
+title: "freeradius(8)"
+name: "freeradius"
+section: "8"
+letter: "f"
+url: "/docs/linux/man/8-freeradius/"
+description: "radiusd – Authentication, Authorization and Accounting server"
+---
+
+<p>radiusd – Authentication, Authorization and Accounting server</p> <h2>SYNOPSIS</h2>
+<pre><code>radiusd [-C] [-d config_directory] [-D dictionary_directory] [-f] [-h] [-i ip-address] [-l log_file] [-m] [-n name] [-p port] [-P] [-s] [-t] [-v] [-x] [-X]</code></pre><h2>DESCRIPTION</h2>
+<p>FreeRADIUS is a high-performance and highly configurable RADIUS server. It supports many database back-ends such as flat-text files, SQL, LDAP, Perl, Python, etc. It also supports many authentication protocols such as PAP, CHAP, MS-CHAP(v2), HTTP Digest, and EAP (EAP-MD5, EAP-TLS, PEAP, EAP-TTLS, EAP-SIM, etc.).</p>
+<p>It also has full support for Cisco's VLAN Query Protocol (VMPS) and DHCP.</p>
+<p>Please read the DEBUGGING section below. It contains instructions for quickly configuring the server for your local system.</p> <h2>OPTIONS</h2>
+<p>The following command-line options are accepted by the server:</p>
+<dl> 
+<dt>-C</dt> 
+<dd>Check the configuration and exit immediately. If there is a problem reading the configuration, then the server will exit with a non-zero status code. If the configuration appears to be acceptable, then the server will exit with a zero status code. <p>Note that there are limitations to this check. Due to the complexities involved in <i>almost</i> starting a RADIUS server, these checks are necessarily incomplete. The server can return a zero status code when run with -C, but may still exit with an error when run normally.</p> <p>See the output of <b>radiusd -XC</b> for an informative list of which modules are checked for correct configuration, and which modules are skipped, and therefore not checked.</p> </dd> 
+<dt>-d <i>config directory</i></dt> 
+<dd>Defaults to <i>/etc/freeradius</i>. <b>Radiusd</b> looks here for its configuration files such as the <i>dictionary</i> and the <i>users</i> files.</dd> 
+<dt>-D <i>dictionary directory</i></dt> 
+<dd>Set main dictionary directory. Defaults to <i>/usr/share/freeradius</i>.</dd> 
+<dt>-f</dt> 
+<dd>Do not fork, stay running as a foreground process.</dd> 
+<dt>-h</dt> 
+<dd>Print usage help information.</dd> 
+<dt>-i <i>ip-address</i></dt> 
+<dd>Defines which IP address that the server uses for sending and receiving packets. <p>If this command-line option is given, then the &quot;bind_address&quot; and all &quot;listen{}&quot; entries in <i>radiusd.conf</i> are ignored.</p> <p>This option MUST be used in conjunction with &quot;-p&quot;.</p> </dd> 
+<dt>-l <i>log_file</i></dt> 
+<dd>Defaults to <i>${logdir}/radius.log</i>. <b>Radiusd</b> writes it's logging information to this file. If log_file is the string &quot;stdout&quot; logging will be written to stdout.</dd> 
+<dt>-m</dt> 
+<dd>On SIGINT or SIGQUIT exit cleanly instead of immediately. This is most useful for when running the server with &quot;valgrind&quot;.</dd> 
+<dt>-n <i>name</i></dt> 
+<dd>Read <i>freeradius/name.conf</i> instead of <i>freeradius/radiusd.conf</i>.</dd> 
+<dt>-p <i>port</i></dt> 
+<dd>Defines which port is used for receiving authentication packets. Accounting packets are received on &quot;port + 1&quot;. <p>When this command-line option is given, all &quot;listen&quot; sections in <i>radiusd.conf</i> are ignored.</p> <p>This option MUST be used in conjunction with &quot;-i&quot;.</p> </dd> 
+<dt>-P</dt> 
+<dd>Always write out PID, even with -f.</dd> 
+<dt>-s</dt> 
+<dd>Run in &quot;single server&quot; mode. The server normally runs with multiple threads and/or processes, which can lower its response time to requests. Some systems have issues with threading, however, so running in &quot;single server&quot; mode may help to address those issues. In single server mode, the server will also not &quot;daemonize&quot; (auto-background) itself.</dd> 
+<dt>-t</dt> 
+<dd>Do not spawn threads.</dd> 
+<dt>-v</dt> 
+<dd>Print server version information and exit.</dd> 
+<dt>-X</dt> 
+<dd>Debugging mode. Equivalent to &quot;-sfxx -l stdout&quot;. When trying to understand how the server works, ALWAYS run it with &quot;radiusd -X&quot;. For production servers, use &quot;raddebug&quot;</dd> 
+<dt>-x</dt> 
+<dd>Finer-grained debug mode. In this mode the server will print details of every request on it's <b>stdout</b> output. You can specify this option multiple times (-x -x or -xx) to get more detailed output.</dd>
+</dl> <h2>DEBUGGING</h2>
+<p>The default configuration is set to work in the widest possible circumstances. It requires minimal changes for your system.</p>
+<p>However, your needs may be complex, and may require significant changes to the server configuration. Making random changes is a guaranteed method of failure. Instead, we STRONGLY RECOMMEND proceeding via the following steps:</p>
+<p>1) Always run the server in debugging mode ( <b>radiusd -X</b> ) after making a configuration change. We cannot emphasize this enough. If you are not running the server in debugging mode, you <i>will not</i> be able to see what is doing, and you <i>will not</i> be able to correct any problems.</p>
+<p>If you ask questions on the mailing list, the first response will be to tell you &quot;run the server in debugging mode&quot;. Please, follow these instructions.</p>
+<p>2) Change as little as possible in the default configuration files. The server contains a decade of experience with protocols, databases, and different systems. Its default configuration is designed to work almost everywhere, and to do almost everything you need.</p>
+<p>3) When you make a small change, testing it before changing anything else. If the change works, save a copy of the configuration, and make another change. If the change doesn't work, debug it, and try to understand why it doesn't work.</p>
+<p>If you begin by making large changes to the server configuration, it will never work, and you will never be able to debug the problem.</p>
+<p>4) If you need to add a connection to a database FOO (e.g. LDAP or SQL), then:</p>
+<p> <br/> a) Edit freeradius/modules/foo <br/> This file contains the default configuration for the module. It contains comments describing what can be configured, and what those configuration entries mean. <br/> b) Edit freeradius/sites-available/default <br/> This file contains the default policy for the server. e.g. &quot;enable CHAP, MS-CHAP, and EAP authentication&quot;. Look in this file for all references to your module &quot;foo&quot;. Read the comments, and remove the leading hash '#' from the lines referencing the module. This enables the module. <br/> c) Edit freeradius/sites-available/inner-tunnel <br/> This file contains the default policy for the &quot;tunneled&quot; portion of certain EAP methods. Perform the same kind of edits as above, for the &quot;default&quot; file.. If you are not using EAP (802.1X), then this step can be skipped. <br/> d) Start the server in debugging mode ( <b>radiusd -X</b> ), and start testing. <br/>
+</p>
+<p>5) Ask questions on the mailing list (freeradius-users@lists.freeradius.org). When asking questions, include the output from debugging mode ( <b>radiusd -X</b> ). This information will allow people to help you. If you do not include it, the first response to your message will be &quot;post the output of debug mode&quot;.</p>
+<p>Ask questions earlier, rather than later. If you cannot solve a problem in a day, ask a question on the mailing list. Most questions have been seen before, and can be answered quickly.</p> <h2>BACKGROUND</h2>
+<p><b>RADIUS</b> is a protocol spoken between an access server, typically a device connected to several modems or ISDN lines, and a <b>radius</b> server. When a user connects to the access server, (s)he is asked for a loginname and a password. This information is then sent to the <b>radius</b> server. The server replies with &quot;access denied&quot;, or &quot;access OK&quot;. In the latter case login information is sent along, such as the IP address in the case of a PPP connection.</p>
+<p>The access server also sends login and logout records to the <b>radius</b> server so accounting can be done. These records are kept for each terminal server separately in a file called <b>detail</b>, and in the <i>wtmp</i> compatible logfile <b>/var/log/radwtmp</b>.</p> <h2>CONFIGURATION</h2>
+<p><b>Radiusd</b> uses a number of configuration files. Each file has it's own manpage describing the format of the file. These files are:</p>
+<dl> 
+<dt>radiusd.conf</dt> 
+<dd>The main configuration file, which sets the administrator-controlled items.</dd> 
+<dt>dictionary</dt> 
+<dd>This file is usually static. It defines all the possible RADIUS attributes used in the other configuration files. You don't have to modify it. It includes other dictionary files in the same directory.</dd> 
+<dt>hints</dt> 
+<dd>Defines certain hints to the radius server based on the users's loginname or other attributes sent by the access server. It also provides for mapping user names (such as Pusername -&gt; username). This provides the functionality that the <i>Livingston 2.0</i> server has as &quot;Prefix&quot; and &quot;Suffix&quot; support in the <i>users</i> file, but is more general. Of course the Livingston way of doing things is also supported, and you can even use both at the same time (within certain limits).</dd> 
+<dt>huntgroups</dt> 
+<dd>Defines the huntgroups that you have, and makes it possible to restrict access to certain huntgroups to certain (groups of) users.</dd> 
+<dt>users</dt> 
+<dd>Here the users are defined. On a typical setup, this file mainly contains DEFAULT entries to process the different types of logins, based on hints from the hints file. Authentication is then based on the contents of the UNIX <i>/etc/passwd</i> file. However it is also possible to define all users, and their passwords, in this file.</dd>
+</dl> <h2>SEE ALSO</h2>
+<p><a href="/docs/linux/man/5-radiusd-conf/">radiusd.conf</a>(5), <a href="/docs/linux/man/5-users/">users</a>(5), huntgroups(5), hints(5), <a href="/docs/linux/man/5-dictionary/">dictionary</a>(5), <a href="/docs/linux/man/8-raddebug/">raddebug</a>(8)</p> <h2>AUTHOR</h2>
+<p>The FreeRADIUS Server Project (http://www.freeradius.org)</p>
