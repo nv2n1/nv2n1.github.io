@@ -7,32 +7,29 @@ url: "/docs/linux/man/8-ha_logd/"
 description: "ha_logd – Logging Daemon for High-Availability Linux"
 ---
 
-<p>ha_logd &#8211; Logging Daemon for High-Availability Linux</p>
-<h2>Synopsis</h2>
-<p><code>ha_logd</code> [ -skdh ] [ -c configure file ]</p>
-<h2>Description</h2>
-<p><code>ha_logd</code> is a logging daemon for Linux-HA. It receives messages from a local domain socket <code>/var/lib/log_daemon</code>, writes them to appropriate files and syslog if enabled. The reason the logging daemon is written is that occationally Heartbeat suffers from disk I/O delays. By sending log messages to logging daemon, heatbeat can avoid disk I/O delays. </p>
-<h2>Options</h2>
-<dl>
-<dt>-s</dt>
-<dd>Show the status of ha_logd, running or stopped.</dd>
-<dt>-k</dt>
-<dd>Stop (kill) the daemon</dd>
-<dt>-d</dt>
-<dd>Make the logging daemon a daemon</dd>
-<dt>-h</dt>
-<dd>Show help message</dd>
-<dt>-c configure file</dt>
-<dd>Configure file for ha_logd. User can configure log file, debuf file, log facility, entity and useapphbd.<br/>
-&nbsp;For details, see sample configure file ha_logd.cf.</dd></dl>
-<h2>Files</h2>
-<p><i>/var/run/ha_logd.pid </i> Default PID file. </p>
-<p> <i>ha_logd.cf </i> Sample config file for ha_logd. This file is installed together with other Heartbeat documents.</p>
-<h2>See Also</h2>
-<p><a href="/docs/linux/man/8-heartbeat/">heartbeat</a>(8) ha_logger(8) </p>
-<h2>Documentation</h2>
-<p>More information may be found at <a rel="nofollow" href="http://www.linux-ha.org.">http://www.linux-ha.org.</a></p>
-<h2>Authors</h2>
-<pre> Guochun Shi &lt;gshi [at] ncsa.uiuc.edu&gt;
- Alan Robertson &lt;alanr [at] unix.sh&gt;
- Lars Marowsky-Bree &lt;lmb [at] suse.de&gt; </pre>
+<p>ha_logd – Logging Daemon for High-Availability Linux</p> <h2>SYNOPSIS</h2>
+<pre><code>ha_logd [-s] [-k] [-d] [-h] [-c file]</code></pre><h2>DESCRIPTION</h2>
+<p><b>ha_logd</b> is a logging daemon for Linux-HA. It receives messages from a local domain socket /var/lib/heartbeat/log_daemon, and writes them to appropriate files and syslog if enabled. The reason for utilizing this logging daemon is that occasionally Heartbeat suffers from disk I/O delays. By sending log messages to a logging daemon, heartbeat can avoid such I/O delays.</p> <h2>OPTIONS</h2>
+<p>The following options are supported:</p>
+<p><b>-s</b></p>
+<p>Show <b>ha_logd</b> status (either running or stopped)</p>
+<p><b>-k</b></p>
+<p>Stop (kill) the daemon</p>
+<p><b>-d</b></p>
+<p>Daemonize (without this option, <b>ha_logd</b> will run in the foreground)</p>
+<p><b>-h</b></p>
+<p>Show a brief usage message</p>
+<p><b>-c</b> <i>file</i></p>
+<p>Configuration file. You may configure a regular log file, debug log file, log facility, and entity. For details, see the example ha_logd.cf file found in the documentation.</p> <h2>FILES</h2>
+<p>•/run/ha_logd.pid – PID file</p>
+
+<p>•ha_logd.cf – example configuration file</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/8-heartbeat/">heartbeat</a></b>(8), <b><a href="/docs/linux/man/1-ha_logger/">ha_logger</a></b>(1)</p> <h2>AUTHORS</h2>
+<p><b>Alan Robertson</b> &lt;alanr@unix.sh&gt;</p>
+<p>ha_logd</p>
+<p><b>Guochun Shi</b> &lt;gshi@ncsa.uiuc.edu&gt;</p>
+<p>ha_logd</p>
+<p><b>Marowsky-Bree Lars</b> &lt;lmb@suse.de&gt;</p>
+<p>ha_logd</p>
+<p><b>Florian Haas</b> &lt;florian.haas@linbit.com&gt;</p>
+<p>man page</p>
