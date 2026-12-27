@@ -1,0 +1,18 @@
+---
+title: "pcap_set_protocol_linux(3)"
+name: "pcap_set_protocol_linux"
+section: "3"
+letter: "p"
+url: "/docs/linux/man/3-pcap_set_protocol_linux/"
+description: "pcap_set_protocol_linux – set capture protocol for a not-yet-activated capture handle"
+---
+
+<p>pcap_set_protocol_linux – set capture protocol for a not-yet-activated capture handle</p> <h2>SYNOPSIS</h2>
+<pre><code>#include &lt;pcap/pcap.h&gt;
+int pcap_set_protocol_linux(pcap_t *p, int protocol);</code></pre><h2>DESCRIPTION</h2>
+<p>On network interface devices on Linux, <b>pcap_set_protocol_linux</b>() sets the protocol to be used in the <b><a href="/docs/linux/man/2-socket/">socket</a></b>(2) call to create a capture socket when the handle is activated. The argument is a link-layer protocol value, such as the values in the <b>&lt;linux/if_ether.h&gt;</b> header file, specified in host byte order. If <i>protocol</i> is non-zero, packets of that protocol will be captured when the handle is activated, otherwise, all packets will be captured. This function is only provided on Linux, and, if it is used on any device other than a network interface, it will have no effect.</p>
+<p>It should not be used in portable code; instead, a filter should be specified with <b>pcap_setfilter</b>(3PCAP).</p>
+<p>If a given network interface provides a standard link-layer header, with a standard packet type, but provides some packet types with a different socket-layer protocol type from the one in the link-layer header, that packet type cannot be filtered with a filter specified with <b>pcap_setfilter</b>() but can be filtered by specifying the socket-layer protocol type using <b>pcap_set_protocol_linux</b>().</p> <h2>RETURN VALUE</h2>
+<p><b>pcap_set_protocol_linux</b>() returns <b>0</b> on success or <b>PCAP_ERROR_ACTIVATED</b> if called on a capture handle that has been activated.</p> <h2>BACKWARD COMPATIBILITY</h2>
+<p>This function became available in libpcap release 1.9.0.</p> <h2>SEE ALSO</h2>
+<p><b>pcap</b>(3PCAP), <b>pcap_create</b>(3PCAP), <b>pcap_activate</b>(3PCAP)</p>

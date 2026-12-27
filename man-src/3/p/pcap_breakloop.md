@@ -1,0 +1,25 @@
+---
+title: "pcap_breakloop(3)"
+name: "pcap_breakloop"
+section: "3"
+letter: "p"
+url: "/docs/linux/man/3-pcap_breakloop/"
+description: "pcap_breakloop – force a pcap_dispatch() or pcap_loop() call to return"
+---
+
+<p>pcap_breakloop – force a pcap_dispatch() or pcap_loop() call to return</p> <h2>SYNOPSIS</h2>
+<pre><code>#include &lt;pcap/pcap.h&gt;
+void pcap_breakloop(pcap_t *);</code></pre><h2>DESCRIPTION</h2>
+<p><b>pcap_breakloop</b>() sets a flag that will force <b>pcap_dispatch</b>(3PCAP) or <b>pcap_loop</b>(3PCAP) to return rather than looping; they will return the number of packets that have been processed so far, or <b>PCAP_ERROR_BREAK</b> if no packets have been processed so far. If the loop is currently blocked waiting for packets to arrive, <b>pcap_breakloop</b>() will also, on some platforms, wake up the thread that is blocked. In this version of libpcap, the only platforms on which a wakeup is caused by <b>pcap_breakloop</b>() are Linux and Windows, and the wakeup will only be caused when capturing on network interfaces; it will not be caused on other operating systems, and will not be caused on any OS when capturing on other types of devices.</p>
+<p>This routine is safe to use inside a signal handler on UNIX or a console control handler on Windows, or in a thread other than the one in which the loop is running, as it merely sets a flag that is checked within the loop and, on some platforms, performs a signal-safe and thread-safe API call.</p>
+<p>The flag is checked in loops reading packets from the OS - a signal by itself will not necessarily terminate those loops - as well as in loops processing a set of packets returned by the OS. <b>Note that if you are catching signals on UNIX systems that support</b> <b>restarting system calls after a signal, and calling pcap_breakloop()</b> <b>in the signal handler, you must specify, when catching those signals,</b> <b>that system calls should NOT be restarted by that signal. Otherwise,</b> <b>if the signal interrupted a call reading packets in a live capture,</b> <b>when your signal handler returns after calling pcap_breakloop(), the</b> <b>call will be restarted, and the loop will not terminate until more</b> <b>packets arrive and the call completes.</b></p>
+<p><b>Note also that, in a multi-threaded application, if one thread is</b> <b>blocked in pcap_dispatch(), pcap_loop(), pcap_next(3PCAP), or</b> <b>pcap_next_ex(3PCAP), a call to pcap_breakloop() in a different thread</b> <b>will only unblock that thread on the platforms and capture devices</b> <b>listed above.</b></p>
+<p>If a non-zero packet buffer timeout is set on the <b>pcap_t</b>, and you are capturing on a network interface, the thread will be unblocked with the timeout expires. This is not guaranteed to happen unless at least one packet has arrived; the only platforms on which it happens are macOS, the BSDs, Solaris 11, AIX, Tru64 UNIX, and Windows.</p>
+<p>If you want to ensure that the loop will eventually be unblocked on any other platforms, or unblocked when capturing on a device other than a network interface, you will need to use whatever mechanism the OS provides for breaking a thread out of blocking calls in order to unblock the thread, such as thread cancellation or thread signalling in systems that support POSIX threads.</p>
+<p><b>Note that if pcap_breakloop() unblocks the thread capturing packets, and</b> <b>you are running on a platform that supports packet buffering, there may</b> <b>be packets in the buffer that arrived before pcap_breakloop() were</b> <b>called but that weren't yet provided to libpcap, those packets will not</b> <b>have been processed by pcap_dispatch() or pcap_loop(). If</b> <b>pcap_breakloop() was called in order to terminate the capture process,</b> <b>then, in order to process those packets, you would have to call</b> <b>pcap_dispatch() one time in order to process the last batch of packets.</b> <b>This may block until the packet buffer timeout expires, so a non-zero</b> <b>packet buffer timeout must be used.</b></p>
+<p>Note that <b>pcap_next</b>() and <b>pcap_next_ex</b>() will, on some platforms, loop reading packets from the OS; that loop will not necessarily be terminated by a signal, so <b>pcap_breakloop</b>() should be used to terminate packet processing even if <b>pcap_next</b>() or <b>pcap_next_ex</b>() is being used.</p>
+<p><b>pcap_breakloop</b>() does not guarantee that no further packets will be processed by <b>pcap_dispatch</b>() or <b>pcap_loop</b>() after it is called; at most one more packet might be processed.</p>
+<p>If <b>PCAP_ERROR_BREAK</b> is returned from <b>pcap_dispatch</b>() or <b>pcap_loop</b>(), the flag is cleared, so a subsequent call will resume reading packets. If a positive number is returned, the flag is not cleared, so a subsequent call will return <b>PCAP_ERROR_BREAK</b> and clear the flag.</p> <h2>BACKWARD COMPATIBILITY</h2>
+<p>This function became available in libpcap release 0.8.1.</p>
+<p>In releases prior to libpcap 1.10.0, <b>pcap_breakloop</b>() will not wake up a blocked thread on any platform.</p> <h2>SEE ALSO</h2>
+<p><b>pcap</b>(3PCAP)</p>
