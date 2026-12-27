@@ -4,21 +4,19 @@ name: "papif_get_hardware_info"
 section: "3"
 letter: "p"
 url: "/docs/linux/man/3-papif_get_hardware_info/"
-description: "PAPIF_get_hardware_info –"
+description: "PAPIF_get_hardware_info – get information about the system hardware"
 ---
 
-<p>PAPIF_get_hardware_info &#8211; </p>
-<p> get information about the system hardware</p>
-<h2>Synopsis</h2>
-<h2>Detailed Description</h2>
-<p><code>Fortran Interface:</code></p>
-<dl COMPACT>
-<dd>#include &#8216;fpapi.h&#8217;<br/>
- <code>PAPIF_get_hardware_info</code>( C_INT ncpu, C_INT nnodes, C_INT totalcpus, </dd>
-<p>&nbsp;C_INT vendor, C_STRING vendor_str, C_INT model, C_STRING model_str,&nbsp; </p>
-<p>&nbsp;C_FLOAT revision, C_FLOAT mhz&nbsp;)</dl>
-<p> <code>See Also:</code></p>
-<dl COMPACT>
-<dd><code>PAPI_get_hardware_info</code></dd></dl>
-<h2>Author</h2>
+<p>PAPIF_get_hardware_info – get information about the system hardware</p>
+  <h2>Detailed Description</h2>
+<p><b>Fortran Interface:</b></p>
+<p>#include 'fpapi.h'
+<br/>
+<b>PAPIF_get_hardware_info</b>( C_INT ncpu, C_INT nnodes, C_INT totalcpus,
+<br/> C_INT vendor, C_STRING vendor_str, C_INT model, C_STRING model_str,
+<br/> C_FLOAT revision, C_FLOAT mhz )</p>
+<p><b>See also</b></p>
+<p><b>PAPI_get_hardware_info</b></p>
+
+ <h2>Author</h2>
 <p>Generated automatically by Doxygen for PAPI from the source code.</p>
