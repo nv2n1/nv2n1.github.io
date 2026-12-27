@@ -577,11 +577,17 @@ def extract_description(body_html, name):
         return name
     text = re.sub(r"\s*<https?://[^>]+\.>", "", text)
     text = re.sub(r"\s+", " ", text).strip()
-    mm = re.match(rf"({re.escape(name)})\s+[-\u2013\u2014]{{1,3}}\s*(.+)$", text, re.I)
+    mm = re.match(rf"({re.escape(name)})\s+[-\u2013\u2014]{{1,3}}\s*(.*)$", text, re.I)
     if mm:
-        text = f"{mm.group(1)} \u2013 {mm.group(2).strip()}"
-    elif re.search(r" -{1,3} ", text):
-        text = re.sub(r" -{1,3} ", " \u2013 ", text, count=1)
+        tail = mm.group(2).strip()
+        text = f"{mm.group(1)} \u2013 {tail}" if tail else f"{mm.group(1)} \u2013"
+    elif re.search(r" -{1,3}(?: |$)", text):
+        text = re.sub(
+            r" -{1,3}(?: |$)",
+            lambda m: " \u2013 " if m.group(0).endswith(" ") else " \u2013",
+            text,
+            count=1,
+        )
     # drop a dangling list comma before the dash (upstream man-pages typos,
     # e.g. "printf, ..., vdprintf, – formatted output conversion")
     return re.sub(r",\s*\u2013", " \u2013", text)
@@ -639,9 +645,10 @@ def render(sec, name, known, mode="update"):
     body = re.sub(r"\n{3,}", "\n\n", body).strip()
     # en dash in the leading NAME line, like the existing pages; drop a
     # dangling list comma before the dash (upstream typos)
-    body = re.sub(r"^<h2>NAME</h2>\s*<p>([^<]{1,200}?) - ",
+    body = re.sub(r"^<h2>NAME</h2>\s*<p>([^<]{1,200}?) -( |(?=</p>))",
                   lambda m: ("<h2>NAME</h2>\n<p>"
-                             + m.group(1).rstrip().rstrip(",") + " \u2013 "),
+                             + m.group(1).rstrip().rstrip(",")
+                             + " \u2013" + m.group(2)),
                   body)
     # site convention: drop a leading NAME/DESCRIPTION/SYNOPSIS heading
     body = re.sub(r"^<h2>\s*(NAME|INTRO|INTRODUCTION|DESCRIPTION|SYNOPSIS)\s*</h2>\s*",
