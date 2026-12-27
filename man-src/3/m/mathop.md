@@ -1,0 +1,93 @@
+---
+title: "mathop(3)"
+name: "mathop"
+section: "3"
+letter: "m"
+url: "/docs/linux/man/3-mathop/"
+description: "mathop – Mathematical operators as Tcl commands"
+---
+
+<p>mathop – Mathematical operators as Tcl commands</p> <h2>SYNOPSIS</h2>
+<p>package require Tcl 8.5</p><p>::tcl::mathop::! number ::tcl::mathop::~ number ::tcl::mathop::+ ?number ...? ::tcl::mathop::- number ?number ...? ::tcl::mathop::* ?number ...? ::tcl::mathop::/ number ?number ...? ::tcl::mathop::% number number ::tcl::mathop::** ?number ...? ::tcl::mathop::&amp; ?number ...? ::tcl::mathop::| ?number ...? ::tcl::mathop::^ ?number ...? ::tcl::mathop::&lt;&lt; number number ::tcl::mathop::&gt;&gt; number number ::tcl::mathop::== ?arg ...? ::tcl::mathop::!= arg arg ::tcl::mathop::&lt; ?arg ...? ::tcl::mathop::&lt;= ?arg ...? ::tcl::mathop::&gt;= ?arg ...? ::tcl::mathop::&gt; ?arg ...? ::tcl::mathop::eq ?arg ...? ::tcl::mathop::ne arg arg ::tcl::mathop::in arg list ::tcl::mathop::ni arg list</p><pre><code></code></pre><h2>DESCRIPTION</h2>
+<p>The commands in the <b>::tcl::mathop</b> namespace implement the same set of operations as supported by the <b>expr</b> command. All are exported from the namespace, but are not imported into any other namespace by default. Note that renaming, reimplementing or deleting any of the commands in the namespace does <i>not</i> alter the way that the <b>expr</b> command behaves, and nor does defining any new commands in the <b>::tcl::mathop</b> namespace.</p>
+<p>The following operator commands are supported:</p> <pre><b>~</b>	<b>!</b>	<b>+</b>	<b>-</b>	<b>*</b>
+<b>/</b>	<b>%</b>	<b>**</b>	<b>&amp;</b>	<b>|</b>
+<b>^</b>	<b>&gt;&gt;</b>	<b>&lt;&lt;</b>	<b>==</b>	<b>eq</b>
+<b>!=</b>	<b>ne</b>	<b>&lt;</b>	<b>&lt;=</b>	<b>&gt;</b>
+<b>&gt;=</b>	<b>in</b>	<b>ni</b></pre>  <h3>MATHEMATICAL OPERATORS</h3>
+<p>The behaviors of the mathematical operator commands are as follows:</p>
+<dl> 
+<dt><b>!</b> <i>boolean</i></dt> 
+<dd>Returns the boolean negation of <i>boolean</i>, where <i>boolean</i> may be any numeric value or any other form of boolean value (i.e. it returns truth if the argument is falsity or zero, and falsity if the argument is truth or non-zero).</dd> 
+<dt><b>+</b> ?<i>number</i> ...?</dt> 
+<dd>Returns the sum of arbitrarily many arguments. Each <i>number</i> argument may be any numeric value. If no arguments are given, the result will be zero (the summation identity).</dd> 
+<dt><b>-</b> <i>number</i> ?<i>number</i> ...?</dt> 
+<dd>If only a single <i>number</i> argument is given, returns the negation of that numeric value. Otherwise returns the number that results when all subsequent numeric values are subtracted from the first one. All <i>number</i> arguments must be numeric values. At least one argument must be given.</dd> 
+<dt><b>*</b> ?<i>number</i> ...?</dt> 
+<dd>Returns the product of arbitrarily many arguments. Each <i>number</i> may be any numeric value. If no arguments are given, the result will be one (the multiplicative identity).</dd> 
+<dt><b>/</b> <i>number</i> ?<i>number</i> ...?</dt> 
+<dd>If only a single <i>number</i> argument is given, returns the reciprocal of that numeric value (i.e. the value obtained by dividing 1.0 by that value). Otherwise returns the number that results when the first numeric argument is divided by all subsequent numeric arguments. All <i>number</i> arguments must be numeric values. At least one argument must be given.</dd>
+</dl> <p>Note that when the leading values in the list of arguments are integers, integer division will be used for those initial steps (i.e. the intermediate results will be as if the functions <i>floor</i> and <i>int</i> are applied to them, in that order). If all values in the operation are integers, the result will be an integer.</p> <dl> 
+<dt><b>%</b> <i>number number</i></dt> 
+<dd>Returns the integral modulus (i.e., remainder) of the first argument with respect to the second. Each <i>number</i> must have an integral value. Also, the sign of the result will be the same as the sign of the second <i>number</i>, which must not be zero.</dd>
+</dl> <p>Note that Tcl defines this operation exactly even for negative numbers, so that the following command returns a true value (omitting the namespace for clarity):</p>
+ <pre><b>==</b> [<b>*</b> [<b>/</b><i> x y</i>] <i>y</i>] [<b>-</b><i> x</i> [<b>%</b><i> x y</i>]]</pre> <dl> 
+<dt><b>**</b> ?<i>number</i> ...?</dt> 
+<dd>Returns the result of raising each value to the power of the result of recursively operating on the result of processing the following arguments, so “<b>** 2 3 4</b>” is the same as “<b>** 2 [** 3 4]</b>”. Each <i>number</i> may be any numeric value, though the second number must not be fractional if the first is negative. The maximum exponent value that Tcl can handle if the first number is an integer &gt; 1 is 268435455. If no arguments are given, the result will be one, and if only one argument is given, the result will be that argument. The result will have an integral value only when all arguments are integral values.</dd>
+</dl> <h3>COMPARISON OPERATORS</h3>
+<p>The behaviors of the comparison operator commands (most of which operate preferentially on numeric arguments) are as follows:</p>
+<dl> 
+<dt><b>==</b> ?<i>arg</i> ...?</dt> 
+<dd>Returns whether each argument is equal to the arguments on each side of it in the sense of the <b>expr</b> == operator (<i>i.e.</i>, numeric comparison if possible, exact string comparison otherwise). If fewer than two arguments are given, this operation always returns a true value.</dd> 
+<dt><b>eq</b> ?<i>arg</i> ...?</dt> 
+<dd>Returns whether each argument is equal to the arguments on each side of it using exact string comparison. If fewer than two arguments are given, this operation always returns a true value.</dd> 
+<dt><b>!=</b> <i>arg arg</i></dt> 
+<dd>Returns whether the two arguments are not equal to each other, in the sense of the <b>expr</b> != operator (<i>i.e.</i>, numeric comparison if possible, exact string comparison otherwise).</dd> 
+<dt><b>ne</b> <i>arg arg</i></dt> 
+<dd>Returns whether the two arguments are not equal to each other using exact string comparison.</dd> 
+<dt><b>&lt;</b> ?<i>arg</i> ...?</dt> 
+<dd>Returns whether the arbitrarily-many arguments are ordered, with each argument after the first having to be strictly more than the one preceding it. Comparisons are performed preferentially on the numeric values, and are otherwise performed using UNICODE string comparison. If fewer than two arguments are present, this operation always returns a true value. When the arguments are numeric but should be compared as strings, the <b>string</b> <b>compare</b> command should be used instead.</dd> 
+<dt><b>&lt;=</b> ?<i>arg</i> ...?</dt> 
+<dd>Returns whether the arbitrarily-many arguments are ordered, with each argument after the first having to be equal to or more than the one preceding it. Comparisons are performed preferentially on the numeric values, and are otherwise performed using UNICODE string comparison. If fewer than two arguments are present, this operation always returns a true value. When the arguments are numeric but should be compared as strings, the <b>string</b> <b>compare</b> command should be used instead.</dd> 
+<dt><b>&gt;</b> ?<i>arg</i> ...?</dt> 
+<dd>Returns whether the arbitrarily-many arguments are ordered, with each argument after the first having to be strictly less than the one preceding it. Comparisons are performed preferentially on the numeric values, and are otherwise performed using UNICODE string comparison. If fewer than two arguments are present, this operation always returns a true value. When the arguments are numeric but should be compared as strings, the <b>string</b> <b>compare</b> command should be used instead.</dd> 
+<dt><b>&gt;=</b> ?<i>arg</i> ...?</dt> 
+<dd>Returns whether the arbitrarily-many arguments are ordered, with each argument after the first having to be equal to or less than the one preceding it. Comparisons are performed preferentially on the numeric values, and are otherwise performed using UNICODE string comparison. If fewer than two arguments are present, this operation always returns a true value. When the arguments are numeric but should be compared as strings, the <b>string</b> <b>compare</b> command should be used instead.</dd>
+</dl> <h3>BIT-WISE OPERATORS</h3>
+<p>The behaviors of the bit-wise operator commands (all of which only operate on integral arguments) are as follows:</p>
+<dl> 
+<dt><b>~</b> <i>number</i></dt> 
+<dd>Returns the bit-wise negation of <i>number</i>. <i>Number</i> may be an integer of any size. Note that the result of this operation will always have the opposite sign to the input <i>number</i>.</dd> 
+<dt><b>&amp;</b> ?<i>number</i> ...?</dt> 
+<dd>Returns the bit-wise AND of each of the arbitrarily many arguments. Each <i>number</i> must have an integral value. If no arguments are given, the result will be minus one.</dd> 
+<dt><b>|</b> ?<i>number</i> ...?</dt> 
+<dd>Returns the bit-wise OR of each of the arbitrarily many arguments. Each <i>number</i> must have an integral value. If no arguments are given, the result will be zero.</dd> 
+<dt><b>^</b> ?<i>number</i> ...?</dt> 
+<dd>Returns the bit-wise XOR of each of the arbitrarily many arguments. Each <i>number</i> must have an integral value. If no arguments are given, the result will be zero.</dd> 
+<dt><b>&lt;&lt;</b> <i>number number</i></dt> 
+<dd>Returns the result of bit-wise shifting the first argument left by the number of bits specified in the second argument. Each <i>number</i> must have an integral value.</dd> 
+<dt><b>&gt;&gt;</b> <i>number number</i></dt> 
+<dd>Returns the result of bit-wise shifting the first argument right by the number of bits specified in the second argument. Each <i>number</i> must have an integral value.</dd>
+</dl> <h3>LIST OPERATORS</h3>
+<p>The behaviors of the list-oriented operator commands are as follows:</p>
+<dl> 
+<dt><b>in</b> <i>arg list</i></dt> 
+<dd>Returns whether the value <i>arg</i> is present in the list <i>list</i> (according to exact string comparison of elements).</dd> 
+<dt><b>ni</b> <i>arg list</i></dt> 
+<dd>Returns whether the value <i>arg</i> is not present in the list <i>list</i> (according to exact string comparison of elements).</dd>
+</dl> <h2>EXAMPLES</h2>
+<p>The simplest way to use the operators is often by using <b>namespace path</b> to make the commands available. This has the advantage of not affecting the set of commands defined by the current namespace.</p>
+ <pre>namespace path {<b>::tcl::mathop</b> ::tcl::mathfunc}
+<i># Compute the sum of some numbers</i>
+set sum [<b>+</b> 1 2 3]
+<i># Compute the average of a list</i>
+set list {1 2 3 4 5 6}
+set mean [<b>/</b> [<b>+</b> {*}$list] [double [llength $list]]]
+<i># Test for list membership</i>
+set gotIt [<b>in</b> 3 $list]
+<i># Test to see if a value is within some defined range</i>
+set inRange [<b>&lt;=</b> 1 $x 5]
+<i># Test to see if a list is sorted</i>
+set sorted [<b>&lt;=</b> {*}$list]</pre> <h2>SEE ALSO</h2>
+<p>expr(3tcl), mathfunc(3tcl), namespace(3tcl)</p> <h2>KEYWORDS</h2>
+<p>command, expression, operator</p>

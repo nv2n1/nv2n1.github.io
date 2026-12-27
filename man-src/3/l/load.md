@@ -1,0 +1,57 @@
+---
+title: "load(3)"
+name: "load"
+section: "3"
+letter: "l"
+url: "/docs/linux/man/3-load/"
+description: "load – Load machine code and initialize new commands"
+---
+
+<p>load – Load machine code and initialize new commands</p> <h2>SYNOPSIS</h2>
+<p>load ?-global? ?-lazy? ?--? fileName load ?-global? ?-lazy? ?--? fileName prefix load ?-global? ?-lazy? ?--? fileName prefix interp</p><pre><code></code></pre><h2>DESCRIPTION</h2>
+<p>This command loads binary code from a file into the application's address space and calls an initialization procedure in the library to incorporate it into an interpreter. <i>fileName</i> is the name of the file containing the code; its exact form varies from system to system but on most systems it is a shared library, such as a <b>.so</b> file under Solaris or a DLL under Windows. <i>prefix</i> is used to compute the name of an initialization procedure. <i>interp</i> is the path name of the interpreter into which to load the library (see the <b>interp</b> manual entry for details); if <i>interp</i> is omitted, it defaults to the interpreter in which the <b>load</b> command was invoked.</p>
+<p>Once the file has been loaded into the application's address space, one of two initialization procedures will be invoked in the new code. Typically the initialization procedure will add new commands to a Tcl interpreter. The name of the initialization procedure is determined by <i>prefix</i> and whether or not the target interpreter is a safe one. For normal interpreters the name of the initialization procedure will have the form <i>pfx</i><b>_Init</b>, where <i>pfx</i> is the same as <i>prefix</i> except that the first letter is converted to upper case and all other letters are converted to lower case. For example, if <i>prefix</i> is <b>foo</b> or <b>FOo</b>, the initialization procedure's name will be <b>Foo_Init</b>.</p>
+<p>If the target interpreter is a safe interpreter, then the name of the initialization procedure will be <i>pfx</i><b>_SafeInit</b> instead of <i>pfx</i><b>_Init</b>. The <i>pfx</i><b>_SafeInit</b> function should be written carefully, so that it initializes the safe interpreter only with partial functionality provided by the library that is safe for use by untrusted code. For more information on Safe-Tcl, see the <b>safe</b> manual entry.</p>
+<p>The initialization procedure must match the following prototype:</p>
+ <pre>typedef int <b>Tcl_PackageInitProc</b>(
+        Tcl_Interp *<i>interp</i>);</pre> <p>The <i>interp</i> argument identifies the interpreter in which the library is to be loaded. The initialization procedure must return <b>TCL_OK</b> or <b>TCL_ERROR</b> to indicate whether or not it completed successfully; in the event of an error it should set the interpreter's result to point to an error message. The result of the <b>load</b> command will be the result returned by the initialization procedure.</p>
+<p>The actual loading of a file will only be done once for each <i>fileName</i> in an application. If a given <i>fileName</i> is loaded into multiple interpreters, then the first <b>load</b> will load the code and call the initialization procedure; subsequent <b>load</b>s will call the initialization procedure without loading the code again. For Tcl versions lower than 8.5, it is not possible to unload or reload a library. From version 8.5 however, the <b>unload</b> command allows the unloading of libraries loaded with <b>load</b>, for libraries that are aware of the Tcl's unloading mechanism.</p>
+<p>The <b>load</b> command also supports libraries that are statically linked with the application, if those libraries have been registered by calling the <b>Tcl_StaticPackage</b> procedure. If <i>fileName</i> is an empty string, then <i>prefix</i> must be specified.</p>
+<p>If <i>prefix</i> is omitted or specified as an empty string, Tcl tries to guess the prefix. This may be done differently on different platforms. The default guess, which is used on most UNIX platforms, is to take the last element of <i>fileName</i>, strip off the first three characters if they are <b>lib</b>, and use any following alphabetic and underline characters, converted to titlecase as the prefix. For example, the command <b>load libxyz4.2.so</b> uses the prefix <b>Xyz</b> and the command <b>load bin/last.so {}</b> uses the prefix <b>Last</b>.</p>
+<p>If <i>fileName</i> is an empty string, then <i>prefix</i> must be specified. The <b>load</b> command first searches for a statically loaded library (one that has been registered by calling the <b>Tcl_StaticPackage</b> procedure) by that name; if one is found, it is used. Otherwise, the <b>load</b> command searches for a dynamically loaded library by that name, and uses it if it is found. If several different files have been <b>load</b>ed with different versions of the library, Tcl picks the file that was loaded first.</p>
+<p>If <b>-global</b> is specified preceding the filename, all symbols found in the shared library are exported for global use by other libraries. The option <b>-lazy</b> delays the actual loading of symbols until their first actual use. The options may be abbreviated. The option <b>--</b> indicates the end of the options, and should be used if you wish to use a filename which starts with <b>-</b> and you provide a prefix to the <b>load</b> command.</p>
+<p>On platforms which do not support the <b>-global</b> or <b>-lazy</b> options, the options still exist but have no effect. Note that use of the <b>-global</b> or <b>-lazy</b> option may lead to crashes in your application later (in case of symbol conflicts resp. missing symbols), which cannot be detected during the <b>load</b>. So, only use this when you know what you are doing, you will not get a nice error message when something is wrong with the loaded library.</p> <h2>PORTABILITY ISSUES</h2>
+<dl> 
+<dt><b>Windows</b>     </dt> 
+<dd>When a load fails with “library not found” error, it is also possible that a dependent library was not found. To see the dependent libraries, type “dumpbin -imports &lt;dllname&gt;” in a DOS console to see what the library must import. When loading a DLL in the current directory, Windows will ignore “./” as a path specifier and use a search heuristic to find the DLL instead. To avoid this, load the DLL with:</dd>
+</dl>  <pre><b>load</b> [file join [pwd] mylib.DLL]</pre> <h2>BUGS</h2>
+<p>If the same file is <b>load</b>ed by different <i>fileName</i>s, it will be loaded into the process's address space multiple times. The behavior of this varies from system to system (some systems may detect the redundant loads, others may not).</p> <h2>EXAMPLE</h2>
+<p>The following is a minimal extension:</p>
+ <pre>#include &lt;tcl.h&gt;
+#include &lt;stdio.h&gt;
+static int fooCmd(void *clientData,
+        Tcl_Interp *interp, int objc, Tcl_Obj *const objv[]) {
+    printf(&quot;called with %d arguments\n&quot;, objc);
+    return TCL_OK;
+}
+int Foo_Init(Tcl_Interp *interp) {
+    if (Tcl_InitStubs(interp, &quot;8.1&quot;, 0) == NULL) {
+	return TCL_ERROR;
+    }
+    printf(&quot;creating foo command&quot;);
+    Tcl_CreateObjCommand(interp, &quot;foo&quot;, fooCmd, NULL, NULL);
+    return TCL_OK;
+}</pre> <p>When built into a shared/dynamic library with a suitable name (e.g. <b>foo.dll</b> on Windows, <b>libfoo.so</b> on Solaris and Linux) it can then be loaded into Tcl with the following:</p>
+ <pre># Load the extension
+switch $tcl_platform(platform) {
+    windows {
+        <b>load</b> [file join [pwd] foo.dll]
+    }
+    unix {
+        <b>load</b> [file join [pwd] libfoo[info sharedlibextension]]
+    }
+}
+# Now execute the command defined by the extension
+foo</pre> <h2>SEE ALSO</h2>
+<p>info sharedlibextension, package(3tcl), <a href="/docs/linux/man/3-tcl_staticpackage/">Tcl_StaticPackage</a>(3tcl), safe(3tcl)</p> <h2>KEYWORDS</h2>
+<p>binary code, dynamic library, load, safe interpreter, shared library</p>
