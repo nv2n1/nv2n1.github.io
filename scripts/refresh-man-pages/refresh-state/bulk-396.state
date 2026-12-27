@@ -1,0 +1,25 @@
+# bulk-396.state - 24 changed (24 updated, 0 added, 5071 lines)
+3:brlapi__leavettymode
+3:brlapi__openconnection
+3:brlapi__readkey
+3:brlapi__recvraw
+3:brlapi__resumedriver
+3:brlapi__sendraw
+3:brlapi__setexceptionhandler
+3:brlapi__setfocus
+3:brlapi__strexception
+3:brlapi__suspenddriver
+3:brlapi__write
+3:brlapi__writedots
+3:brlapi__writetext
+3:brlapi__writewtext
+3:brlapi_acceptallkeys
+3:brlapi_acceptkeyranges
+3:brlapi_acceptkeys
+3:brlapi_authclientpacket_t
+3:brlapi_authserverpacket_t
+3:brlapi_closeconnection
+3:brlapi_connection
+3:brlapi_connectionsettings_t
+3:brlapi_defaultexceptionhandler
+3:brlapi_deprecated

@@ -24182,32 +24182,32 @@
 {"id": 315369, "section": "3", "name": "brlapi__ignorekeyranges", "url": "/docs/linux/man/3-brlapi__ignorekeyranges/", "title": "brlapi__ignorekeyranges(3)", "description": "Reading key presses –"}
 {"id": 315370, "section": "3", "name": "brlapi__ignorekeys", "url": "/docs/linux/man/3-brlapi__ignorekeys/", "title": "brlapi__ignorekeys(3)", "description": "Reading key presses –"}
 {"id": 315371, "section": "3", "name": "brlapi__leaverawmode", "url": "/docs/linux/man/3-brlapi__leaverawmode/", "title": "brlapi__leaverawmode(3)", "description": "Driver-Specific modes –"}
-{"id": 315372, "section": "3", "name": "brlapi__leavettymode", "url": "/docs/linux/man/3-brlapi__leavettymode/", "title": "brlapi__leavettymode(3)", "description": "Entering & leaving tty mode –"}
-{"id": 315373, "section": "3", "name": "brlapi__openconnection", "url": "/docs/linux/man/3-brlapi__openconnection/", "title": "brlapi__openconnection(3)", "description": "Connecting to BrlAPI –"}
-{"id": 315374, "section": "3", "name": "brlapi__readkey", "url": "/docs/linux/man/3-brlapi__readkey/", "title": "brlapi__readkey(3)", "description": "Reading key presses –"}
-{"id": 315375, "section": "3", "name": "brlapi__recvraw", "url": "/docs/linux/man/3-brlapi__recvraw/", "title": "brlapi__recvraw(3)", "description": "Driver-Specific modes –"}
-{"id": 315376, "section": "3", "name": "brlapi__resumedriver", "url": "/docs/linux/man/3-brlapi__resumedriver/", "title": "brlapi__resumedriver(3)", "description": "Driver-Specific modes –"}
-{"id": 315377, "section": "3", "name": "brlapi__sendraw", "url": "/docs/linux/man/3-brlapi__sendraw/", "title": "brlapi__sendraw(3)", "description": "Driver-Specific modes –"}
-{"id": 315378, "section": "3", "name": "brlapi__setexceptionhandler", "url": "/docs/linux/man/3-brlapi__setexceptionhandler/", "title": "brlapi__setexceptionhandler(3)", "description": "Error handling –"}
-{"id": 315379, "section": "3", "name": "brlapi__setfocus", "url": "/docs/linux/man/3-brlapi__setfocus/", "title": "brlapi__setfocus(3)", "description": "Entering & leaving tty mode –"}
-{"id": 315380, "section": "3", "name": "brlapi__strexception", "url": "/docs/linux/man/3-brlapi__strexception/", "title": "brlapi__strexception(3)", "description": "Error handling –"}
-{"id": 315381, "section": "3", "name": "brlapi__suspenddriver", "url": "/docs/linux/man/3-brlapi__suspenddriver/", "title": "brlapi__suspenddriver(3)", "description": "Driver-Specific modes –"}
-{"id": 315382, "section": "3", "name": "brlapi__write", "url": "/docs/linux/man/3-brlapi__write/", "title": "brlapi__write(3)", "description": "Writing on the braille display –"}
-{"id": 315383, "section": "3", "name": "brlapi__writedots", "url": "/docs/linux/man/3-brlapi__writedots/", "title": "brlapi__writedots(3)", "description": "Writing on the braille display –"}
-{"id": 315384, "section": "3", "name": "brlapi__writetext", "url": "/docs/linux/man/3-brlapi__writetext/", "title": "brlapi__writetext(3)", "description": "Writing on the braille display –"}
-{"id": 315385, "section": "3", "name": "brlapi__writewtext", "url": "/docs/linux/man/3-brlapi__writewtext/", "title": "brlapi__writewtext(3)", "description": "Writing on the braille display –"}
-{"id": 315386, "section": "3", "name": "brlapi_acceptallkeys", "url": "/docs/linux/man/3-brlapi_acceptallkeys/", "title": "brlapi_acceptallkeys(3)", "description": "Reading key presses –"}
-{"id": 315387, "section": "3", "name": "brlapi_acceptkeyranges", "url": "/docs/linux/man/3-brlapi_acceptkeyranges/", "title": "brlapi_acceptkeyranges(3)", "description": "Reading key presses –"}
-{"id": 315388, "section": "3", "name": "brlapi_acceptkeys", "url": "/docs/linux/man/3-brlapi_acceptkeys/", "title": "brlapi_acceptkeys(3)", "description": "Reading key presses –"}
-{"id": 315389, "section": "3", "name": "brlapi_authclientpacket_t", "url": "/docs/linux/man/3-brlapi_authclientpacket_t/", "title": "brlapi_authclientpacket_t(3)", "description": "brlapi_authClientPacket_t –"}
-{"id": 315390, "section": "3", "name": "brlapi_authserverpacket_t", "url": "/docs/linux/man/3-brlapi_authserverpacket_t/", "title": "brlapi_authserverpacket_t(3)", "description": "brlapi_authServerPacket_t –"}
-{"id": 315391, "section": "3", "name": "brlapi_closeconnection", "url": "/docs/linux/man/3-brlapi_closeconnection/", "title": "brlapi_closeconnection(3)", "description": "Connecting to BrlAPI –"}
-{"id": 315392, "section": "3", "name": "brlapi_connection", "url": "/docs/linux/man/3-brlapi_connection/", "title": "brlapi_connection(3)", "description": "Connecting to BrlAPI –"}
-{"id": 315393, "section": "3", "name": "brlapi_connectionsettings_t", "url": "/docs/linux/man/3-brlapi_connectionsettings_t/", "title": "brlapi_connectionsettings_t(3)", "description": "brlapi_connectionSettings_t –"}
+{"id": 315372, "section": "3", "name": "brlapi__leavettymode", "url": "/docs/linux/man/3-brlapi__leavettymode/", "title": "brlapi__leavettymode(3)", "description": "brlapi_tty – Entering & leaving tty mode"}
+{"id": 315373, "section": "3", "name": "brlapi__openconnection", "url": "/docs/linux/man/3-brlapi__openconnection/", "title": "brlapi__openconnection(3)", "description": "brlapi_connection – Connecting to BrlAPI"}
+{"id": 315374, "section": "3", "name": "brlapi__readkey", "url": "/docs/linux/man/3-brlapi__readkey/", "title": "brlapi__readkey(3)", "description": "brlapi_keys – Reading key presses"}
+{"id": 315375, "section": "3", "name": "brlapi__recvraw", "url": "/docs/linux/man/3-brlapi__recvraw/", "title": "brlapi__recvraw(3)", "description": "brlapi_driverspecific – Driver-Specific modes"}
+{"id": 315376, "section": "3", "name": "brlapi__resumedriver", "url": "/docs/linux/man/3-brlapi__resumedriver/", "title": "brlapi__resumedriver(3)", "description": "brlapi_driverspecific – Driver-Specific modes"}
+{"id": 315377, "section": "3", "name": "brlapi__sendraw", "url": "/docs/linux/man/3-brlapi__sendraw/", "title": "brlapi__sendraw(3)", "description": "brlapi_driverspecific – Driver-Specific modes"}
+{"id": 315378, "section": "3", "name": "brlapi__setexceptionhandler", "url": "/docs/linux/man/3-brlapi__setexceptionhandler/", "title": "brlapi__setexceptionhandler(3)", "description": "brlapi_error – Error handling"}
+{"id": 315379, "section": "3", "name": "brlapi__setfocus", "url": "/docs/linux/man/3-brlapi__setfocus/", "title": "brlapi__setfocus(3)", "description": "brlapi_tty – Entering & leaving tty mode"}
+{"id": 315380, "section": "3", "name": "brlapi__strexception", "url": "/docs/linux/man/3-brlapi__strexception/", "title": "brlapi__strexception(3)", "description": "brlapi_error – Error handling"}
+{"id": 315381, "section": "3", "name": "brlapi__suspenddriver", "url": "/docs/linux/man/3-brlapi__suspenddriver/", "title": "brlapi__suspenddriver(3)", "description": "brlapi_driverspecific – Driver-Specific modes"}
+{"id": 315382, "section": "3", "name": "brlapi__write", "url": "/docs/linux/man/3-brlapi__write/", "title": "brlapi__write(3)", "description": "brlapi_write – Writing on the braille display"}
+{"id": 315383, "section": "3", "name": "brlapi__writedots", "url": "/docs/linux/man/3-brlapi__writedots/", "title": "brlapi__writedots(3)", "description": "brlapi_write – Writing on the braille display"}
+{"id": 315384, "section": "3", "name": "brlapi__writetext", "url": "/docs/linux/man/3-brlapi__writetext/", "title": "brlapi__writetext(3)", "description": "brlapi_write – Writing on the braille display"}
+{"id": 315385, "section": "3", "name": "brlapi__writewtext", "url": "/docs/linux/man/3-brlapi__writewtext/", "title": "brlapi__writewtext(3)", "description": "brlapi_write – Writing on the braille display"}
+{"id": 315386, "section": "3", "name": "brlapi_acceptallkeys", "url": "/docs/linux/man/3-brlapi_acceptallkeys/", "title": "brlapi_acceptallkeys(3)", "description": "brlapi_keys – Reading key presses"}
+{"id": 315387, "section": "3", "name": "brlapi_acceptkeyranges", "url": "/docs/linux/man/3-brlapi_acceptkeyranges/", "title": "brlapi_acceptkeyranges(3)", "description": "brlapi_keys – Reading key presses"}
+{"id": 315388, "section": "3", "name": "brlapi_acceptkeys", "url": "/docs/linux/man/3-brlapi_acceptkeys/", "title": "brlapi_acceptkeys(3)", "description": "brlapi_keys – Reading key presses"}
+{"id": 315389, "section": "3", "name": "brlapi_authclientpacket_t", "url": "/docs/linux/man/3-brlapi_authclientpacket_t/", "title": "brlapi_authclientpacket_t(3)", "description": "brlapi_authClientPacket_t"}
+{"id": 315390, "section": "3", "name": "brlapi_authserverpacket_t", "url": "/docs/linux/man/3-brlapi_authserverpacket_t/", "title": "brlapi_authserverpacket_t(3)", "description": "brlapi_authServerPacket_t"}
+{"id": 315391, "section": "3", "name": "brlapi_closeconnection", "url": "/docs/linux/man/3-brlapi_closeconnection/", "title": "brlapi_closeconnection(3)", "description": "brlapi_connection – Connecting to BrlAPI"}
+{"id": 315392, "section": "3", "name": "brlapi_connection", "url": "/docs/linux/man/3-brlapi_connection/", "title": "brlapi_connection(3)", "description": "brlapi_connection – Connecting to BrlAPI"}
+{"id": 315393, "section": "3", "name": "brlapi_connectionsettings_t", "url": "/docs/linux/man/3-brlapi_connectionsettings_t/", "title": "brlapi_connectionsettings_t(3)", "description": "brlapi_connectionSettings_t – Settings structure for BrlAPI connection."}
 {"id": 315394, "section": "3", "name": "brlapi_constants-h", "url": "/docs/linux/man/3-brlapi_constants-h/", "title": "brlapi_constants-h(3)", "description": "brlapi_constants.h –"}
 {"id": 315395, "section": "3", "name": "brlapi_constants", "url": "/docs/linux/man/3-brlapi_constants/", "title": "brlapi_constants(3)", "description": "brlapi_constants.h –"}
-{"id": 315396, "section": "3", "name": "brlapi_defaultexceptionhandler", "url": "/docs/linux/man/3-brlapi_defaultexceptionhandler/", "title": "brlapi_defaultexceptionhandler(3)", "description": "Error handling –"}
-{"id": 315397, "section": "3", "name": "brlapi_deprecated", "url": "/docs/linux/man/3-brlapi_deprecated/", "title": "brlapi_deprecated(3)", "description": "Deprecated names –"}
+{"id": 315396, "section": "3", "name": "brlapi_defaultexceptionhandler", "url": "/docs/linux/man/3-brlapi_defaultexceptionhandler/", "title": "brlapi_defaultexceptionhandler(3)", "description": "brlapi_error – Error handling"}
+{"id": 315397, "section": "3", "name": "brlapi_deprecated", "url": "/docs/linux/man/3-brlapi_deprecated/", "title": "brlapi_deprecated(3)", "description": "brlapi_deprecated – Deprecated names"}
 {"id": 315398, "section": "3", "name": "brlapi_describekeycode", "url": "/docs/linux/man/3-brlapi_describekeycode/", "title": "brlapi_describekeycode(3)", "description": "Reading key presses –"}
 {"id": 315399, "section": "3", "name": "brlapi_describedkeycode_t", "url": "/docs/linux/man/3-brlapi_describedkeycode_t/", "title": "brlapi_describedkeycode_t(3)", "description": "brlapi_describedKeyCode_t –"}
 {"id": 315400, "section": "3", "name": "brlapi_driverspecific", "url": "/docs/linux/man/3-brlapi_driverspecific/", "title": "brlapi_driverspecific(3)", "description": "Driver-Specific modes –"}
