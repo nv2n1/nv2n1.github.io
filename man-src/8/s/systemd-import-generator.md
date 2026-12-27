@@ -1,0 +1,47 @@
+---
+title: "systemd-import-generator(8)"
+name: "systemd-import-generator"
+section: "8"
+letter: "s"
+url: "/docs/linux/man/8-systemd-import-generator/"
+description: "systemd-import-generator – Generator for automatically downloading disk images at boot"
+---
+
+<p>systemd-import-generator – Generator for automatically downloading disk images at boot</p> <h2>SYNOPSIS</h2>
+<pre><code>/usr/lib/systemd/system-generators/systemd-import-generator</code></pre><h2>DESCRIPTION</h2>
+<p><b>systemd-import-generator</b> may be used to automatically download disk images (tarballs or DDIs) via <b><a href="/docs/linux/man/8-systemd-importd-service/">systemd-importd.service</a></b>(8) at boot, based on parameters on the kernel command line or via system credentials. This is useful for automatically deploying an <b><a href="/docs/linux/man/8-systemd-confext/">systemd-confext</a></b>(8), <b><a href="/docs/linux/man/8-systemd-sysext/">systemd-sysext</a></b>(8), <b><a href="/docs/linux/man/1-systemd-nspawn/">systemd-nspawn</a></b>(1)/ <b>systemd-vmspawn</b>(1) or <b>systemd-portabled.service</b>(8) image at boot. This provides functionality equivalent to <b>importctl</b>(1), but accessible via the kernel command line and system credentials.</p>
+<p>systemd-import-generator implements <b><a href="/docs/linux/man/7-systemd-generator/">systemd.generator</a></b>(7).</p> <h2>KERNEL COMMAND LINE</h2>
+<p>systemd-import-generator understands the following <b><a href="/docs/linux/man/7-kernel-command-line/">kernel-command-line</a></b>(7) parameters:</p>
+<p><i>systemd.pull=</i></p>
+<p>This option takes a colon separate triplet of option string, local target image name and remote URL. The local target image name can be specified as an empty string, in which case the name is derived from the specified remote URL. The remote URL must using the &quot;http://&quot;, &quot;https://&quot;, &quot;file://&quot; schemes. The option string itself is a comma separated list of options:</p><p>rw, ro</p>
+<p>Controls whether to mark the local image as read-only. If not specified read-only defaults to off.</p><p>Added in version 257.</p> <p>verify=</p>
+<p>Controls whether to cryptographically validate the download before installing it in place. Takes one of &quot;no&quot;, &quot;checksum&quot;, or &quot;signature&quot; (the default if not specified). For details see the <b>--verify=</b> of <b>importctl</b>(1).</p><p>Added in version 257.</p> <p>sysext, confext, machine, portable</p>
+<p>Controls the image class to download, and thus ultimately the target directory for the image, depending on this choice the target directory /var/lib/extensions/, /var/lib/confexts/, /var/lib/machines/ or /var/lib/portables/ is selected.</p><p>Specification of exactly one of these options is mandatory.</p>
+<p>Added in version 257.</p> <p>tar, raw</p>
+<p>Controls the type of resource to download, i.e. a (possibly compressed) tarball that needs to be unpacked into a file system tree, or (possibly compressed) raw disk image (DDI).</p><p>Specification of exactly one of these options is mandatory.</p>
+<p>Added in version 257.</p> <p>blockdev</p>
+<p>If this option is specified the downloaded image is attached to a loopback block device (via systemd-loop@.service) after completion. This permits booting from downloaded disk images. This is only supported for &quot;raw&quot; disk images.</p><p>Note when this option is used with the purpose of mounting a disk image conforming to the <b>UAPI.3 Discoverable Disk Image Specification</b>[1] as root file system, and the automatic GPT partition discovery logic as implemented by <b><a href="/docs/linux/man/8-systemd-gpt-auto-generator/">systemd-gpt-auto-generator</a></b>(8) shall process it, it's essential to specify &quot;rootdisk&quot; as the local name for the import. Moreover, &quot;root=gpt-auto&quot; must be specified on the kernel command line explicitly. Also, prefix the &quot;systemd.pull=&quot; command line option with &quot;rd.&quot; to ensure it is executed in the initial RAM disk (initrd) already, also see below.</p>
+<p>Added in version 258.</p> <p>bootorigin</p>
+<p>If this option is specified, in place of the URL a simple filename may be specified. If the system is booted via UEFI HTTP network booting the last component of the network boot origin URL is replaced by this filename and used as download source. This hence allows one to automatically derive the URLs for disk images from the original boot URL used to invoke the kernel or boot loader.</p><p>If this option is used and the system is not actually booted via UEFI HTTP network booting, the download is gracefully skipped. Or in other words without other modifications it is possible to put together an initrd image that will boot from a local disk if available, or from downloaded disk image if used via network booting.</p>
+<p>Added in version 258.</p> <p>runtime=</p>
+<p>Takes a boolean argument. If set to true, the image is downloaded below the /run/ hierarchy, if set to false below the /var/lib/ hierarchy. If not specified defaults to true in the initial RAM disk (initrd) and to false on the host system.</p><p>Added in version 258.</p> <p>Added in version 257.</p> <p><i>systemd.pull.success_action=</i>, <i>systemd.pull.failure_action=</i></p>
+<p>Controls whether to execute an action such as reboot, power-off and similar after completing the download successfully, or unsuccessfully. See <i>SuccessAction=</i>/<i>FailureAction=</i> on <b><a href="/docs/linux/man/5-systemd-unit/">systemd.unit</a></b>(5) for details about the available actions. If not specified, no action is taken, and the system will continue to boot normally.</p><p>Added in version 257.</p> <p>These kernel command line options are interpreted by the host system only. If these options are prefixed with &quot;rd.&quot; they are interpreted by the initial RAM disk (initrd) instead.</p> <h2>CREDENTIALS</h2>
+<p><b>systemd-import-generator</b> supports the system credentials logic. The following credentials are used when passed in:</p>
+<p><i>import.pull</i></p>
+<p>This credential should be a text file, with each line referencing one download operation. Each line should follow the same format as the value of the <i>systemd.pull=</i> kernel command line option described above.</p><p>Added in version 257.</p> <h2>EXAMPLES</h2>
+<p><b>Example 1. Download Configuration Extension</b></p>
+ <pre>systemd.pull=raw,confext::https://example.com/myconfext.raw.gz</pre> <p>With a kernel command line option like the above a configuration extension DDI is downloaded automatically at boot from the specified URL, validated cryptographically, uncompressed and installed.</p>
+<p><b>Example 2. Download System Extension (Without Validation)</b></p>
+ <pre>systemd.pull=tar,sysext,verify=no::https://example.com/mysysext.tar.gz</pre> <p>With a kernel command line option like the above a system extension tarball is downloaded automatically at boot from the specified URL, uncompressed and installed – without any cryptographic validation. This is useful for development purposes in virtual machines and containers. Warning: do not deploy a system with validation disabled like this!</p>
+<p><b>Example 3. Download root disk image (raw) into memory, for booting into it</b></p>
+ <pre>rd.systemd.pull=raw,machine,verify=no,blockdev:image:https://example.com/image.raw.xz root=/dev/disk/by-loop-ref/image.raw-part2</pre> <p>This downloads the specified disk image, saving it locally under the name &quot;image&quot;, and attaches it to a loopback block device on completion. It then boots from the 2nd partition in the image.</p>
+<p><b>Example 4. Boot into disk image (raw), with URL derived from UEFI HTTP network booting</b></p>
+ <pre>rd.systemd.pull=raw,machine,verify=no,blockdev,bootorigin:rootdisk:image.raw.xz root=gpt-auto</pre> <p>This is similar to the previous example, but this time the source URL is automatically derived from the UEFI HTTP network boot URL. For example, if an UKI is booted from an URL &quot;http://example.com/image.efi&quot; this would result in a root disk being downloaded from &quot;http://example.com/image.raw.xz&quot;. Moreover this uses the <b><a href="/docs/linux/man/8-systemd-gpt-auto-generator/">systemd-gpt-auto-generator</a></b>(8) logic to mount the root file system from the disk image.</p>
+<p><b>Example 5. Boot into disk image (tar), with URL derived from UEFI HTTP network booting</b></p>
+ <pre>rd.systemd.pull=tar,machine,verify=no,bootorigin:root:image.tar.xz root=bind:/run/machines/root</pre> <p>This is similar to the previous example, but instead of a raw (i.e. block device based) disk image the system boots into a tarball that is downloaded from the originating UEFI network server.</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-systemd/">systemd</a></b>(1), <b><a href="/docs/linux/man/8-systemd-importd-service/">systemd-importd.service</a></b>(8), <b><a href="/docs/linux/man/7-kernel-command-line/">kernel-command-line</a></b>(7), <b><a href="/docs/linux/man/7-systemd-system-credentials/">systemd.system-credentials</a></b>(7), <b>importctl</b>(1), <b><a href="/docs/linux/man/8-systemd-loop-service/">systemd-loop@.service</a></b>(8), <b><a href="/docs/linux/man/8-systemd-gpt-auto-generator/">systemd-gpt-auto-generator</a></b>(8)</p> <h2>NOTES</h2>
+<dl> 
+<dt> 1.</dt> 
+<dd>UAPI.3 Discoverable Disk Image Specification</dd>
+</dl>
+<p>https://uapi-group.org/specifications/specs/discoverable_disk_image/</p>
