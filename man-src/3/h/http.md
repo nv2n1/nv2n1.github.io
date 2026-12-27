@@ -1,0 +1,255 @@
+---
+title: "http(3)"
+name: "http"
+section: "3"
+letter: "h"
+url: "/docs/linux/man/3-http/"
+description: "http – Client-side implementation of the HTTP/1.1 protocol"
+---
+
+<p>http – Client-side implementation of the HTTP/1.1 protocol</p> <h2>SYNOPSIS</h2>
+<p>package require http ?2.9?</p><p>::http::config ?-option value ...?</p><p>::http::geturl url ?-option value ...?</p><p>::http::formatQuery key value ?key value ...?</p><p>::http::quoteString value</p><p>::http::reset token ?why?</p><p>::http::wait token</p><p>::http::status token</p><p>::http::size token</p><p>::http::code token</p><p>::http::ncode token</p><p>::http::meta token</p><p>::http::data token</p><p>::http::error token</p><p>::http::cleanup token</p><p>::http::register proto port command</p><p>::http::registerError port ?message?</p><p>::http::unregister proto</p><h2>EXPORTED COMMANDS</h2>
+<p>Namespace <b>http</b> exports the commands <b>config</b>, <b>formatQuery</b>, <b>geturl</b>, <b>quoteString</b>, <b>register</b>, <b>registerError</b>, <b>reset</b>, <b>unregister</b>, and <b>wait</b>.</p>
+<p>It does not export the commands <b>cleanup</b>, <b>code</b>, <b>data</b>, <b>error</b>, <b>meta</b>, <b>ncode</b>, <b>size</b>, or <b>status</b>.</p>
+<h2>DESCRIPTION</h2>
+<p>The <b>http</b> package provides the client side of the HTTP/1.1 protocol, as defined in RFC 7230 to RFC 7235, which supersede RFC 2616. The package implements the GET, POST, and HEAD operations of HTTP/1.1. It allows configuration of a proxy host to get through firewalls. The package is compatible with the <b>Safesock</b> security policy, so it can be used by untrusted applets to do URL fetching from a restricted set of hosts. This package can be extended to support additional HTTP transport protocols, such as HTTPS, by providing a custom <b>socket</b> command, via <b>::http::register</b>.</p>
+<p>The <b>::http::geturl</b> procedure does a HTTP transaction. Its <i>options </i> determine whether a GET, POST, or HEAD transaction is performed. The return value of <b>::http::geturl</b> is a token for the transaction. The value is also the name of an array in the ::http namespace that contains state information about the transaction. The elements of this array are described in the <b>STATE ARRAY</b> section.</p>
+<p>If the <b>-command</b> option is specified, then the HTTP operation is done in the background. <b>::http::geturl</b> returns immediately after generating the HTTP request and the callback is invoked when the transaction completes. For this to work, the Tcl event loop must be active. In Tk applications this is always true. For pure-Tcl applications, the caller can use <b>::http::wait</b> after calling <b>::http::geturl</b> to start the event loop.</p>
+<p><b>Note:</b> The event queue is even used without the <b>-command</b> option. As a side effect, arbitrary commands may be processed while <b>http::geturl</b> is running.</p> <h2>COMMANDS</h2>
+<dl> 
+<dt><b>::http::config</b> ?<i>options</i>?</dt> 
+<dd>The <b>::http::config</b> command is used to set and query the name of the proxy server and port, and the User-Agent name used in the HTTP requests. If no options are specified, then the current configuration is returned. If a single argument is specified, then it should be one of the flags described below. In this case the current value of that setting is returned. Otherwise, the options should be a set of flags and values that define the configuration:</dd>
+</dl> <dl> 
+<dt><b>-accept</b> <i>mimetypes</i></dt> 
+<dd>The Accept header of the request. The default is */*, which means that all types of documents are accepted. Otherwise you can supply a comma-separated list of mime type patterns that you are willing to receive. For example, “image/gif, image/jpeg, text/*”.</dd> 
+<dt><b>-pipeline</b> <i>boolean</i></dt> 
+<dd>Specifies whether HTTP/1.1 transactions on a persistent socket will be pipelined. See the <b>PERSISTENT SOCKETS</b> section for details. The default is 1.</dd> 
+<dt><b>-postfresh</b> <i>boolean</i></dt> 
+<dd>Specifies whether requests that use the <b>POST</b> method will always use a fresh socket, overriding the <b>-keepalive</b> option of command <b>http::geturl</b>. See the <b>PERSISTENT SOCKETS</b> section for details. The default is 0.</dd> 
+<dt><b>-proxyhost</b> <i>hostname</i></dt> 
+<dd>The name of the proxy host, if any. If this value is the empty string, the URL host is contacted directly.</dd> 
+<dt><b>-proxyport</b> <i>number</i></dt> 
+<dd>The proxy port number.</dd> 
+<dt><b>-proxyfilter</b> <i>command</i></dt> 
+<dd>The command is a callback that is made during <b>::http::geturl</b> to determine if a proxy is required for a given host. One argument, a host name, is added to <i>command</i> when it is invoked. If a proxy is required, the callback should return a two-element list containing the proxy server and proxy port. Otherwise the filter should return an empty list. The default filter returns the values of the <b>-proxyhost</b> and <b>-proxyport</b> settings if they are non-empty.</dd>
+</dl> <p>The <b>::http::geturl</b> command runs the <b>-proxyfilter</b> callback inside a <b>catch</b> command. Therefore an error in the callback command does not call the <b>bgerror</b> handler. See the <b>ERRORS</b> section for details.</p> <dl> 
+<dt><b>-repost</b> <i>boolean</i></dt> 
+<dd>Specifies what to do if a POST request over a persistent connection fails because the server has half-closed the connection. If boolean <b>true</b>, the request will be automatically retried; if boolean <b>false</b> it will not, and the application that uses <b>http::geturl</b> is expected to seek user confirmation before retrying the POST. The value <b>true</b> should be used only under certain conditions. See the <b>PERSISTENT SOCKETS</b> section for details. The default is 0.</dd> 
+<dt><b>-urlencoding</b> <i>encoding</i></dt> 
+<dd>The <i>encoding</i> used for creating the x-url-encoded URLs with <b>::http::formatQuery</b> and <b>::http::quoteString</b>. The default is <b>utf-8</b>, as specified by RFC 2718. Prior to http 2.5 this was unspecified, and that behavior can be returned by specifying the empty string (<b>{}</b>), although <i>iso8859-1</i> is recommended to restore similar behavior but without the <b>::http::formatQuery</b> or <b>::http::quoteString</b> throwing an error processing non-latin-1 characters.</dd> 
+<dt><b>-useragent</b> <i>string</i></dt> 
+<dd>The value of the User-Agent header in the HTTP request. In an unsafe interpreter, the default value depends upon the operating system, and the version numbers of <b>http</b> and <b>Tcl</b>, and is (for example) “<b>Mozilla/5.0 (Windows; U; Windows NT 10.0) http/2.9.0 Tcl/8.6.9</b>”. A safe interpreter cannot determine its operating system, and so the default in a safe interpreter is to use a Windows 10 value with the current version numbers of <b>http</b> and <b>Tcl</b>.</dd> 
+<dt><b>-zip</b> <i>boolean</i></dt> 
+<dd>If the value is boolean <b>true</b>, then by default requests will send a header “<b>Accept-Encoding: gzip,deflate,compress</b>”. If the value is boolean <b>false</b>, then by default this header will not be sent. In either case the default can be overridden for an individual request by supplying a custom <b>Accept-Encoding</b> header in the <b>-headers</b> option of <b>http::geturl</b>. The default is 1.</dd>
+</dl> <dl> 
+<dt><b>::http::geturl</b> <i>url</i> ?<i>options</i>?</dt> 
+<dd>The <b>::http::geturl</b> command is the main procedure in the package. The <b>-query</b> option causes a POST operation and the <b>-validate</b> option causes a HEAD operation; otherwise, a GET operation is performed. The <b>::http::geturl</b> command returns a <i>token</i> value that can be used to get information about the transaction. See the <b>STATE ARRAY</b> and <b>ERRORS</b> section for details. The <b>::http::geturl</b> command blocks until the operation completes, unless the <b>-command</b> option specifies a callback that is invoked when the HTTP transaction completes. <b>::http::geturl</b> takes several options:</dd>
+</dl> <dl> 
+<dt><b>-binary</b> <i>boolean</i></dt> 
+<dd>Specifies whether to force interpreting the URL data as binary. Normally this is auto-detected (anything not beginning with a <b>text</b> content type or whose content encoding is <b>gzip</b> or <b>compress</b> is considered binary data).</dd> 
+<dt><b>-blocksize</b> <i>size</i></dt> 
+<dd>The block size used when reading the URL. At most <i>size</i> bytes are read at once. After each block, a call to the <b>-progress</b> callback is made (if that option is specified).</dd> 
+<dt><b>-channel</b> <i>name</i></dt> 
+<dd>Copy the URL contents to channel <i>name</i> instead of saving it in <b>state(body)</b>.</dd> 
+<dt><b>-command</b> <i>callback</i></dt> 
+<dd>Invoke <i>callback</i> after the HTTP transaction completes. This option causes <b>::http::geturl</b> to return immediately. The <i>callback</i> gets an additional argument that is the <i>token</i> returned from <b>::http::geturl</b>. This token is the name of an array that is described in the <b>STATE ARRAY</b> section. Here is a template for the callback:</dd>
+</dl>  <pre>proc httpCallback {token} {
+    upvar #0 $token state
+    # Access state as a Tcl array
+}</pre> <p>The <b>::http::geturl</b> command runs the <b>-command</b> callback inside a <b>catch</b> command. Therefore an error in the callback command does not call the <b>bgerror</b> handler. See the <b>ERRORS</b> section for details.</p> <dl> 
+<dt><b>-handler</b> <i>callback</i></dt> 
+<dd>Invoke <i>callback</i> whenever HTTP data is available; if present, nothing else will be done with the HTTP data. This procedure gets two additional arguments: the socket for the HTTP data and the <i>token</i> returned from <b>::http::geturl</b>. The token is the name of a global array that is described in the <b>STATE ARRAY</b> section. The procedure is expected to return the number of bytes read from the socket. Here is a template for the callback:</dd>
+</dl>  <pre>proc httpHandlerCallback {socket token} {
+    upvar #0 $token state
+    # Access socket, and state as a Tcl array
+    # For example...
+    ...
+    set data [read $socket 1000]
+    set nbytes [string length $data]
+    ...
+    return $nbytes
+}</pre> <p>The <b>http::geturl</b> code for the <b>-handler</b> option is not compatible with either compression or chunked transfer-encoding. If <b>-handler</b> is specified, then to work around these issues <b>http::geturl</b> will reduce the HTTP protocol to 1.0, and override the <b>-zip</b> option (i.e. it will not send the header &quot;<b>Accept-Encoding: gzip,deflate,compress</b>&quot;).</p>
+<p>If options <b>-handler</b> and <b>-channel</b> are used together, the handler is responsible for copying the data from the HTTP socket to the specified channel. The name of the channel is available to the handler as element <b>-channel</b> of the token array.</p>
+<p>The <b>::http::geturl</b> command runs the <b>-handler</b> callback inside a <b>catch</b> command. Therefore an error in the callback command does not call the <b>bgerror</b> handler. See the <b>ERRORS</b> section for details.</p> <dl> 
+<dt><b>-headers</b> <i>keyvaluelist</i></dt> 
+<dd>This option is used to add headers not already specified by <b>::http::config</b> to the HTTP request. The <i>keyvaluelist</i> argument must be a list with an even number of elements that alternate between keys and values. The keys become header field names. Newlines are stripped from the values so the header cannot be corrupted. For example, if <i>keyvaluelist</i> is <b>Pragma no-cache</b> then the following header is included in the HTTP request:</dd>
+</dl>  <pre>Pragma: no-cache</pre> <dl> 
+<dt><b>-keepalive</b> <i>boolean</i></dt> 
+<dd>If boolean <b>true</b>, attempt to keep the connection open for servicing multiple requests. Default is 0.</dd> 
+<dt><b>-method</b> <i>type</i></dt> 
+<dd>Force the HTTP request method to <i>type</i>. <b>::http::geturl</b> will auto-select GET, POST or HEAD based on other options, but this option overrides that selection and enables choices like PUT and DELETE for WebDAV support.</dd>
+</dl> <p>It is the caller's responsibility to ensure that the headers and request body (if any) conform to the requirements of the request method. For example, if using <b>-method</b> <i>POST</i> to send a POST with an empty request body, the caller must also supply the option “-headers {Content-Length 0}”.</p> <dl> 
+<dt><b>-myaddr</b> <i>address</i></dt> 
+<dd>Pass an specific local address to the underlying <b>socket</b> call in case multiple interfaces are available.</dd> 
+<dt><b>-progress</b> <i>callback</i></dt> 
+<dd>The <i>callback</i> is made after each transfer of data from the URL. The callback gets three additional arguments: the <i>token</i> from <b>::http::geturl</b>, the expected total size of the contents from the <b>Content-Length</b> meta-data, and the current number of bytes transferred so far. The expected total size may be unknown, in which case zero is passed to the callback. Here is a template for the progress callback:</dd>
+</dl>  <pre>proc httpProgress {token total current} {
+    upvar #0 $token state
+}</pre> <dl> 
+<dt><b>-protocol</b> <i>version</i></dt> 
+<dd>Select the HTTP protocol version to use. This should be 1.0 or 1.1 (the default). Should only be necessary for servers that do not understand or otherwise complain about HTTP/1.1.</dd> 
+<dt><b>-query</b> <i>query</i></dt> 
+<dd>This flag (if the value is non-empty) causes <b>::http::geturl</b> to do a POST request that passes the string <i>query</i> verbatim to the server as the request payload. The content format (and encoding) of <i>query</i> is announced by the request header <b>Content-Type</b> which is set by the option <b>-type</b>. Any value of <b>-type</b> is permitted, and it is the responsibility of the caller to supply <i>query</i> in the correct format.</dd>
+</dl> <p>If <b>-type</b> is not specified, it defaults to <i>application/x-www-form-urlencoded</i>, which requires <i>query</i> to be an x-url-encoding formatted query-string (this <b>-type</b> and query format are used in a POST submitted from an html form). The <b>::http::formatQuery</b> procedure can be used to do the formatting.</p> <dl> 
+<dt><b>-queryblocksize</b> <i>size</i></dt> 
+<dd>The block size used when posting query data to the URL. At most <i>size</i> bytes are written at once. After each block, a call to the <b>-queryprogress</b> callback is made (if that option is specified).</dd> 
+<dt><b>-querychannel</b> <i>channelID</i></dt> 
+<dd>This flag causes <b>::http::geturl</b> to do a POST request that passes the data contained in <i>channelID</i> to the server. The data contained in <i>channelID</i> must be an x-url-encoding formatted query unless the <b>-type</b> option below is used. If a Content-Length header is not specified via the <b>-headers</b> options, <b>::http::geturl</b> attempts to determine the size of the post data in order to create that header. If it is unable to determine the size, it returns an error.</dd> 
+<dt><b>-queryprogress</b> <i>callback</i></dt> 
+<dd>The <i>callback</i> is made after each transfer of data to the URL (i.e. POST) and acts exactly like the <b>-progress</b> option (the callback format is the same).</dd> 
+<dt><b>-strict</b> <i>boolean</i></dt> 
+<dd>Whether to enforce RFC 3986 URL validation on the request. Default is 1.</dd> 
+<dt><b>-timeout</b> <i>milliseconds</i></dt> 
+<dd>If <i>milliseconds</i> is non-zero, then <b>::http::geturl</b> sets up a timeout to occur after the specified number of milliseconds. A timeout results in a call to <b>::http::reset</b> and to the <b>-command</b> callback, if specified. The return value of <b>::http::status</b> is <b>timeout</b> after a timeout has occurred.</dd> 
+<dt><b>-type</b> <i>mime-type</i></dt> 
+<dd>Use <i>mime-type</i> as the <b>Content-Type</b> value, instead of the default value (<b>application/x-www-form-urlencoded</b>) during a POST operation.</dd> 
+<dt><b>-validate</b> <i>boolean</i></dt> 
+<dd>If <i>boolean</i> is non-zero, then <b>::http::geturl</b> does an HTTP HEAD request. This request returns meta information about the URL, but the contents are not returned. The meta information is available in the <b>state(meta) </b> variable after the transaction. See the <b>STATE ARRAY</b> section for details.</dd>
+</dl> <dl> 
+<dt><b>::http::formatQuery</b> <i>key value</i> ?<i>key value</i> ...?</dt> 
+<dd>This procedure does x-url-encoding of query data. It takes an even number of arguments that are the keys and values of the query. It encodes the keys and values, and generates one string that has the proper &amp; and = separators. The result is suitable for the <b>-query</b> value passed to <b>::http::geturl</b>.</dd> 
+<dt><b>::http::quoteString</b> <i>value</i></dt> 
+<dd>This procedure does x-url-encoding of string. It takes a single argument and encodes it.</dd> 
+<dt><b>::http::reset</b> <i>token</i> ?<i>why</i>?</dt> 
+<dd>This command resets the HTTP transaction identified by <i>token</i>, if any. This sets the <b>state(status)</b> value to <i>why</i>, which defaults to <b>reset</b>, and then calls the registered <b>-command</b> callback.</dd> 
+<dt><b>::http::wait</b> <i>token</i></dt> 
+<dd>This is a convenience procedure that blocks and waits for the transaction to complete. This only works in trusted code because it uses <b>vwait</b>. Also, it is not useful for the case where <b>::http::geturl</b> is called <i>without</i> the <b>-command</b> option because in this case the <b>::http::geturl</b> call does not return until the HTTP transaction is complete, and thus there is nothing to wait for.</dd> 
+<dt><b>::http::data</b> <i>token</i></dt> 
+<dd>This is a convenience procedure that returns the <b>body</b> element (i.e., the URL data) of the state array.</dd> 
+<dt><b>::http::error</b> <i>token</i></dt> 
+<dd>This is a convenience procedure that returns the <b>error</b> element of the state array.</dd> 
+<dt><b>::http::status</b> <i>token</i></dt> 
+<dd>This is a convenience procedure that returns the <b>status</b> element of the state array.</dd> 
+<dt><b>::http::code</b> <i>token</i></dt> 
+<dd>This is a convenience procedure that returns the <b>http</b> element of the state array.</dd> 
+<dt><b>::http::ncode</b> <i>token</i></dt> 
+<dd>This is a convenience procedure that returns just the numeric return code (200, 404, etc.) from the <b>http</b> element of the state array.</dd> 
+<dt><b>::http::size</b> <i>token</i></dt> 
+<dd>This is a convenience procedure that returns the <b>currentsize</b> element of the state array, which represents the number of bytes received from the URL in the <b>::http::geturl</b> call.</dd> 
+<dt><b>::http::meta</b> <i>token</i></dt> 
+<dd>This is a convenience procedure that returns the <b>meta</b> element of the state array which contains the HTTP response headers. See below for an explanation of this element.</dd> 
+<dt><b>::http::cleanup</b> <i>token</i></dt> 
+<dd>This procedure cleans up the state associated with the connection identified by <i>token</i>. After this call, the procedures like <b>::http::data</b> cannot be used to get information about the operation. It is <i>strongly</i> recommended that you call this function after you are done with a given HTTP request. Not doing so will result in memory not being freed, and if your app calls <b>::http::geturl</b> enough times, the memory leak could cause a performance hit...or worse.</dd> 
+<dt><b>::http::register</b> <i>proto port command</i></dt> 
+<dd>This procedure allows one to provide custom HTTP transport types such as HTTPS, by registering a prefix, the default port, and the command to execute to create the Tcl <b>channel</b>. E.g.:</dd>
+</dl>  <pre>package require http
+package require tls
+::http::register https 443 ::tls::socket
+set token [::http::geturl https://my.secure.site/]</pre> <dl> 
+<dt><b>::http::registerError</b> <i>port</i> ?<i>message</i>?</dt> 
+<dd>This procedure allows a registered protocol handler to deliver an error message for use by <b>http</b>. Calling this command does not raise an error. The command is useful when a registered protocol detects an problem (for example, an invalid TLS certificate) that will cause an error to propagate to <b>http</b>. The command allows <b>http</b> to provide a precise error message rather than a general one. The command returns the value provided by the last call with argument <i>message</i>, or the empty string if no such call has been made.</dd> 
+<dt><b>::http::unregister</b> <i>proto</i></dt> 
+<dd>This procedure unregisters a protocol handler that was previously registered via <b>::http::register</b>, returning a two-item list of the default port and handler command that was previously installed (via <b>::http::register</b>) if there was such a handler, and an error if there was no such handler.</dd>
+</dl> <h2>ERRORS</h2>
+<p>The <b>::http::geturl</b> procedure will raise errors in the following cases: invalid command line options, an invalid URL, a URL on a non-existent host, or a URL at a bad port on an existing host. These errors mean that it cannot even start the network transaction. It will also raise an error if it gets an I/O error while writing out the HTTP request header. For synchronous <b>::http::geturl</b> calls (where <b>-command</b> is not specified), it will raise an error if it gets an I/O error while reading the HTTP reply headers or data. Because <b>::http::geturl</b> does not return a token in these cases, it does all the required cleanup and there is no issue of your app having to call <b>::http::cleanup</b>.</p>
+<p>For asynchronous <b>::http::geturl</b> calls, all of the above error situations apply, except that if there is any error while reading the HTTP reply headers or data, no exception is thrown. This is because after writing the HTTP headers, <b>::http::geturl</b> returns, and the rest of the HTTP transaction occurs in the background. The command callback can check if any error occurred during the read by calling <b>::http::status</b> to check the status and if its <i>error</i>, calling <b>::http::error</b> to get the error message.</p>
+<p>Alternatively, if the main program flow reaches a point where it needs to know the result of the asynchronous HTTP request, it can call <b>::http::wait</b> and then check status and error, just as the callback does.</p>
+<p>The <b>::http::geturl</b> command runs the <b>-command</b>, <b>-handler</b>, and <b>-proxyfilter</b> callbacks inside a <b>catch</b> command. Therefore an error in the callback command does not call the <b>bgerror</b> handler. When debugging one of these callbacks, it may be convenient to report errors by using a <b>catch</b> command within the callback command itself, e.g. to write an error message to stdout.</p>
+<p>In any case, you must still call <b>::http::cleanup</b> to delete the state array when you are done.</p>
+<p>There are other possible results of the HTTP transaction determined by examining the status from <b>::http::status</b>. These are described below.</p>
+<dl> 
+<dt><b>ok</b></dt> 
+<dd>If the HTTP transaction completes entirely, then status will be <b>ok</b>. However, you should still check the <b>::http::code</b> value to get the HTTP status. The <b>::http::ncode</b> procedure provides just the numeric error (e.g., 200, 404 or 500) while the <b>::http::code</b> procedure returns a value like “HTTP 404 File not found”.</dd> 
+<dt><b>eof</b></dt> 
+<dd>If the server closes the socket without replying, then no error is raised, but the status of the transaction will be <b>eof</b>.</dd> 
+<dt><b>error</b></dt> 
+<dd>The error message will also be stored in the <b>error</b> status array element, accessible via <b>::http::error</b>.</dd> 
+<dt><b>timeout</b></dt> 
+<dd>A timeout occurred before the transaction could complete</dd> 
+<dt><b>reset</b></dt> 
+<dd>user-reset</dd>
+</dl>
+<p>Another error possibility is that <b>::http::geturl</b> is unable to write all the post query data to the server before the server responds and closes the socket. The error message is saved in the <b>posterror</b> status array element and then <b>::http::geturl</b> attempts to complete the transaction. If it can read the server's response it will end up with an <b>ok</b> status, otherwise it will have an <b>eof</b> status.</p> <h2>STATE ARRAY</h2>
+<p>The <b>::http::geturl</b> procedure returns a <i>token</i> that can be used to get to the state of the HTTP transaction in the form of a Tcl array. Use this construct to create an easy-to-use array variable:</p>
+ <pre>upvar #0 $token state</pre> <p>Once the data associated with the URL is no longer needed, the state array should be unset to free up storage. The <b>::http::cleanup</b> procedure is provided for that purpose. The following elements of the array are supported:</p> <dl> 
+<dt><b>binary</b></dt> 
+<dd>This is boolean <b>true</b> if (after decoding any compression specified by the “Content-Encoding” response header) the HTTP response is binary. It is boolean <b>false</b> if the HTTP response is text.</dd> 
+<dt><b>body</b></dt> 
+<dd>The contents of the URL. This will be empty if the <b>-channel</b> option has been specified. This value is returned by the <b>::http::data</b> command.</dd> 
+<dt><b>charset</b></dt> 
+<dd>The value of the charset attribute from the <b>Content-Type</b> meta-data value. If none was specified, this defaults to the RFC standard <b>iso8859-1</b>, or the value of <b>$::http::defaultCharset</b>. Incoming text data will be automatically converted from this charset to utf-8.</dd> 
+<dt><b>coding</b></dt> 
+<dd>A copy of the <b>Content-Encoding</b> meta-data value.</dd> 
+<dt><b>currentsize</b></dt> 
+<dd>The current number of bytes fetched from the URL. This value is returned by the <b>::http::size</b> command.</dd> 
+<dt><b>error</b></dt> 
+<dd>If defined, this is the error string seen when the HTTP transaction was aborted.</dd> 
+<dt><b>http</b></dt> 
+<dd>The HTTP status reply from the server. This value is returned by the <b>::http::code</b> command. The format of this value is:</dd>
+</dl>  <pre><i>HTTP/1.1 code string</i></pre> <p>The <i>code</i> is a three-digit number defined in the HTTP standard. A code of 200 is OK. Codes beginning with 4 or 5 indicate errors. Codes beginning with 3 are redirection errors. In this case the <b>Location</b> meta-data specifies a new URL that contains the requested information.</p> <dl> 
+<dt><b>meta</b></dt> 
+<dd>The HTTP protocol returns meta-data that describes the URL contents. The <b>meta</b> element of the state array is a list of the keys and values of the meta-data. This is in a format useful for initializing an array that just contains the meta-data:</dd>
+</dl>  <pre>array set meta $state(meta)</pre> <p>Some of the meta-data keys are listed below, but the HTTP standard defines more, and servers are free to add their own.</p>
+<dl> 
+<dt><b>Content-Type</b></dt> 
+<dd>The type of the URL contents. Examples include <b>text/html</b>, <b>image/gif,</b> <b>application/postscript</b> and <b>application/x-tcl</b>.</dd> 
+<dt><b>Content-Length</b></dt> 
+<dd>The advertised size of the contents. The actual size obtained by <b>::http::geturl</b> is available as <b>state(currentsize)</b>.</dd> 
+<dt><b>Location</b></dt> 
+<dd>An alternate URL that contains the requested data.</dd>
+</dl> <dl> 
+<dt><b>posterror</b></dt> 
+<dd>The error, if any, that occurred while writing the post query data to the server.</dd> 
+<dt><b>status</b></dt> 
+<dd>See description in the chapter <b>ERRORS</b> above for a list and description of <b>status</b>. During the transaction this value is the empty string.</dd> 
+<dt><b>totalsize</b></dt> 
+<dd>A copy of the <b>Content-Length</b> meta-data value.</dd> 
+<dt><b>type</b></dt> 
+<dd>A copy of the <b>Content-Type</b> meta-data value.</dd> 
+<dt><b>url</b></dt> 
+<dd>The requested URL.</dd>
+</dl> <h2>PERSISTENT CONNECTIONS</h2> <h3>BASICS</h3>
+<p>See RFC 7230 Sec 6, which supersedes RFC 2616 Sec 8.1.</p>
+<p>A persistent connection allows multiple HTTP/1.1 transactions to be carried over the same TCP connection. Pipelining allows a client to make multiple requests over a persistent connection without waiting for each response. The server sends responses in the same order that the requests were received.</p>
+<p>If a POST request fails to complete, typically user confirmation is needed before sending the request again. The user may wish to verify whether the server was modified by the failed POST request, before sending the same request again.</p>
+<p>A HTTP request will use a persistent socket if the call to <b>http::geturl</b> has the option <b>-keepalive true</b>. It will use pipelining where permitted if the <b>http::config</b> option <b>-pipeline</b> is boolean <b>true</b> (its default value).</p>
+<p>The http package maintains no more than one persistent connection to each server (i.e. each value of “domain:port”). If <b>http::geturl</b> is called to make a request over a persistent connection while the connection is busy with another request, the new request will be held in a queue until the connection is free.</p>
+<p>The http package does not support HTTP/1.0 persistent connections controlled by the <b>Keep-Alive</b> header.</p> <h3>SPECIAL CASES</h3>
+<p>This subsection discusses issues related to closure of the persistent connection by the server, automatic retry of failed requests, the special treatment necessary for POST requests, and the options for dealing with these cases.</p>
+<p>In accordance with RFC 7230, <b>http::geturl</b> does not pipeline requests that use the POST method. If a POST uses a persistent connection and is not the first request on that connection, <b>http::geturl</b> waits until it has received the response for the previous request; or (if <b>http::config</b> option <b>-postfresh</b> is boolean <b>true</b>) it uses a new connection for each POST.</p>
+<p>If the server is processing a number of pipelined requests, and sends a response header “<b>Connection: close</b>” with one of the responses (other than the last), then subsequent responses are unfulfilled. <b>http::geturl</b> will send the unfulfilled requests again over a new connection.</p>
+<p>A difficulty arises when a HTTP client sends a request over a persistent connection that has been idle for a while. The HTTP server may half-close an apparently idle connection while the client is sending a request, but before the request arrives at the server: in this case (an “asynchronous close event”) the request will fail. The difficulty arises because the client cannot be certain whether the POST modified the state of the server. For HEAD or GET requests, <b>http::geturl</b> opens another connection and retransmits the failed request. However, if the request was a POST, RFC 7230 forbids automatic retry by default, suggesting either user confirmation, or confirmation by user-agent software that has semantic understanding of the application. The <b>http::config</b> option <b>-repost</b> allows for either possibility.</p>
+<p>Asynchronous close events can occur only in a short interval of time. The <b>http</b> package monitors each persistent connection for closure by the server. Upon detection, the connection is also closed at the client end, and subsequent requests will use a fresh connection.</p>
+<p>If the <b>http::geturl</b> command is called with option <b>-keepalive true</b>, then it will both try to use an existing persistent connection (if one is available), and it will send the server a “<b>Connection: keep-alive</b>” request header asking to keep the connection open for future requests.</p>
+<p>The <b>http::config</b> options <b>-pipeline</b>, <b>-postfresh</b>, and <b>-repost</b> relate to persistent connections.</p>
+<p>Option <b>-pipeline</b>, if boolean <b>true</b>, will pipeline GET and HEAD requests made over a persistent connection. POST requests will not be pipelined - if the POST is not the first transaction on the connection, its request will not be sent until the previous response has finished. GET and HEAD requests made after a POST will not be sent until the POST response has been delivered, and will not be sent if the POST fails.</p>
+<p>Option <b>-postfresh</b>, if boolean <b>true</b>, will override the <b>http::geturl</b> option <b>-keepalive</b>, and always open a fresh connection for a POST request.</p>
+<p>Option <b>-repost</b>, if <b>true</b>, permits automatic retry of a POST request that fails because it uses a persistent connection that the server has half-closed (an “asynchronous close event”). Subsequent GET and HEAD requests in a failed pipeline will also be retried. <i>The -repost option should be used only if the application understands</i> <i>that the retry is appropriate</i> - specifically, the application must know that if the failed POST successfully modified the state of the server, a repeat POST would have no adverse effect.</p> <h2>PROTOCOL UPGRADES</h2>
+<p>The HTTP/1.1 <b>Connection</b> and <b>Upgrade</b> client headers inform the server that the client wishes to change the protocol used over the existing connection (RFC 7230). This mechanism can be used to request a WebSocket (RFC 6455), a higher version of the HTTP protocol (HTTP 2), or TLS encryption. If the server accepts the upgrade request, its response code will be 101.</p>
+<p>To request a protocol upgrade when calling <b>http::geturl</b>, the <b>-headers</b> option must supply appropriate values for <b>Connection</b> and <b>Upgrade</b>, and the <b>-command</b> option must supply a command that implements the requested protocol and can also handle the server response if the server refuses the protocol upgrade. For upgrade requests <b>http::geturl</b> ignores the value of option <b>-keepalive</b>, and always uses the value <b>0</b> so that the upgrade request is not made over a connection that is intended for multiple HTTP requests.</p>
+<p>The Tcllib library <b>websocket</b> implements WebSockets, and makes the necessary calls to commands in the <b>http</b> package.</p>
+<p>There is currently no native Tcl client library for HTTP/2.</p>
+<p>The <b>Upgrade</b> mechanism is not used to request TLS in web browsers, because <b>http</b> and <b>https</b> are served over different ports. It is used by protocols such as Internet Printing Protocol (IPP) that are built on top of <b>http(s)</b> and use the same TCP port number for both secure and insecure traffic.</p>
+<p>In browsers, opportunistic encryption is instead implemented by the <b>Upgrade-Insecure-Requests</b> client header. If a secure service is available, the server response code is a 307 redirect, and the response header <b>Location</b> specifies the target URL. The browser must call <b>http::geturl</b> again in order to fetch this URL. See https://w3c.github.io/webappsec-upgrade-insecure-requests/</p> <h2>EXAMPLE</h2>
+<p>This example creates a procedure to copy a URL to a file while printing a progress meter, and prints the meta-data associated with the URL.</p>
+ <pre>proc httpcopy { url file {chunk 4096} } {
+    set out [open $file w]
+    set token [<b>::http::geturl</b> $url -channel $out \
+            -progress httpCopyProgress -blocksize $chunk]
+    close $out
+    # This ends the line started by httpCopyProgress
+    puts stderr &quot;&quot;
+    upvar #0 $token state
+    set max 0
+    foreach {name value} $state(meta) {
+        if {[string length $name] &gt; $max} {
+            set max [string length $name]
+        }
+        if {[regexp -nocase ^location$ $name]} {
+            # Handle URL redirects
+            puts stderr &quot;Location:$value&quot;
+            return [httpcopy [string trim $value] $file $chunk]
+        }
+    }
+    incr max
+    foreach {name value} $state(meta) {
+        puts [format &quot;%-*s %s&quot; $max $name: $value]
+    }
+    return $token
+}
+proc httpCopyProgress {args} {
+    puts -nonewline stderr .
+    flush stderr
+}</pre> <h2>SEE ALSO</h2>
+<p>safe(3tcl), socket(3tcl), safesock(3tcl)</p> <h2>KEYWORDS</h2>
+<p>internet, security policy, socket, www</p>
