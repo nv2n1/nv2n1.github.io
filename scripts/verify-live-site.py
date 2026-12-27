@@ -98,6 +98,7 @@ class GuardrailRunner:
             lds = extract_jsonld(html)
             assert any(o.get("@type") == "WebSite" for o in lds), "missing WebSite JSON-LD"
             assert extract_ads(html) == [("7135370395", "auto")], f"home page expected [('7135370395','auto')], got {extract_ads(html)}"
+            assert "fundingchoicesmessages.google.com" not in html and "__h82AlnkH6D91__" not in html, "ad-recovery should be removed"
             return "nav, CSS, icon, JSON-LD, 1 eager hub auto ad"
 
         def test_css():
@@ -188,9 +189,12 @@ class GuardrailRunner:
 
         def test_ads_medium():
             for path in ("/3-ways-of-odt-to-txt-file-conversion-in-command-line-in-linux/", "/docs/linux/man/1-chown/"):
-                ads = extract_ads(self.get(path))
+                html = self.get(path)
+                ads = extract_ads(html)
                 assert 1 <= len(ads) <= 2, f"{path} expected 1-2 ads, got {ads}"
                 assert all(fmt == "auto" for _, fmt in ads), f"{path} expected all auto, got {ads}"
+                if any(slot == "3544342269" for slot, _ in ads):
+                    assert "ad-lazy" in html.split("3544342269")[0].split("<ins")[-1], f"{path} slotBottom should be lazy"
             return "<=2 auto ads"
 
         def test_ads_long_posts():
@@ -198,6 +202,7 @@ class GuardrailRunner:
             ads = extract_ads(ecrypt)
             assert len(ads) == 3, f"setting-up-ecryptfs-in-linux expected 3 ads, got {ads}"
             assert all(fmt == "auto" for _, fmt in ads), f"expected all auto on long post, got {ads}"
+            assert "ad-lazy" in ecrypt.split("3544342269")[0].split("<ins")[-1], "long post slotBottom should be lazy"
             assert "MutationObserver" in ecrypt and "800px 0px" in ecrypt, "missing updated ad-init"
 
             cmp_html = self.get("/claude-code-vs-opencode-vs-claude-desktop-vs-google-antigravity/")

@@ -14,7 +14,7 @@ Reference for the Google AdSense setup across `www.systutorials.com` (`ca-pub-59
 | `9514121721` | `man-compact-bottom` | `auto` | Eager | Intro/after content on `compact` (`150–299` word) man pages |
 | `4712122667` | `bb-code-editor-1` | `auto` | Eager | Directly below the editor textarea on `/tools/bbeditor/` |
 | `8448452066` | `bb-code-editor-2` | `auto` | Lazy | Below *Basic Grammar* on `/tools/bbeditor/` |
-| `7135370395` | `hub-bottom-1` | `auto` | Eager | Upper content on `/`, `/archive/`, `/docs/linux/man/`, Academy/Path/Hub pages, and Category pages (`>= 10` posts) |
+| `7135370395` | `hub-bottom-1` | `auto` | Eager | Upper content on `/`, `/archive/`, `/docs/linux/man/`, Academy/Path/Hub pages, and Category/Author pages (`>= 10` posts) |
 
 All ad units across the site use `data-ad-format="auto"` and `data-full-width-responsive="true"` to maximize AdSense fill rate on both desktop and mobile. Auto Ads in the AdSense console is configured for **link intent only** (no in-page banner Auto Ads).
 
@@ -26,12 +26,12 @@ Length tags are generated at CI build time (`.github/workflows/pages.yml`) into 
 
 - **Blog posts** (`scripts/gen-post-page-length.py` → `data/post-page-length.json`):
   - `short`: `< 150` body words → **0 ads**
-  - `compact`: `150–299` body words → **1 ad** (`3544342269`, after content)
+  - `compact`: `150–299` body words → **1 eager ad** (`3544342269`, near intro or after content)
   - `medium`: `300–799` body words → **≤ 2 ads**
   - `long`: `>= 800` body words → **≤ 3 ads**
 - **Linux man pages** (`scripts/gen-man-page-length.py` → `data/man-page-length.json`):
   - `short`: `< 150` body words → **0 ads**
-  - `compact`: `150–299` body words → **1 ad** (`9514121721`, after content)
+  - `compact`: `150–299` body words → **1 eager ad** (`9514121721`, near intro/SYNOPSIS or after content)
   - `medium`: `300–799` body words → **≤ 2 ads**
   - `long`: `>= 800` body words → **≤ 3 ads**
 
@@ -65,17 +65,17 @@ Length tags are generated at CI build time (`.github/workflows/pages.yml`) into 
 | Small categories (`< 10` posts) | **0** | `layouts/_default/term.html` |
 | Short posts & short man pages (`< 150w`) | **0** | `layouts/partials/ad-content.html` |
 | Compact posts & compact man pages (`150–299w`) | **1** (eager) | `layouts/partials/ad-content.html` |
-| Home (`/`), `/archive/`, `/docs/linux/man/`, Academy/Path/Hub pages, Categories (`>= 10` posts) | **1** (eager) | `index.html`, `archive.html`, `man-landing.html`, `_default/single.html`, `_default/term.html` |
+| Home (`/`), `/archive/`, `/docs/linux/man/`, Academy/Path/Hub pages, Categories & Authors (`>= 10` posts) | **1** (eager) | `index.html`, `archive.html`, `man-landing.html`, `_default/single.html`, `_default/term.html` |
 | `/tools/bbeditor/` | **2** | `content/tools/bbeditor.md` |
 | Medium posts & medium man pages (`300–799w`) | **≤ 2** | `layouts/partials/ad-content.html` |
 | Long posts & long man pages (`800+w`) | **≤ 3** | `layouts/partials/ad-content.html` |
 
 ---
 
-## 5. Loading, CLS, Recovery & Utility Gating
+## 5. Loading, CLS & Utility Gating
 
-- **Script loading (`<head>`):** Both `layouts/_default/baseof.html` and `layouts/man/baseof.html` preconnect to `pagead2.googlesyndication.com` and `googleads.g.doubleclick.net`, load `adsbygoogle.js`, and include `layouts/partials/ad-recovery.html` (Funding Choices + Google error protection).
-- **Utility page gating:** `layouts/partials/ad-recovery.html` and `layouts/partials/ad-init.html` skip `404`, `search`, and `redirect` layouts.
+- **Script loading (`<head>`):** Both `layouts/_default/baseof.html` and `layouts/man/baseof.html` preconnect to `pagead2.googlesyndication.com` and `googleads.g.doubleclick.net` and load `adsbygoogle.js`. Ad blocking recovery (`fundingchoicesmessages.google.com` / error-protection snippet) is disabled.
+- **Utility page gating:** `layouts/partials/ad-init.html` skips `404`, `search`, and `redirect` layouts.
 - **Lazy loading (`layouts/partials/ad-init.html`):**
   - Eager units (`slotTop`, `compact` units, `bb-code-editor-1`, `hub-bottom-1`) push immediately (guarded against `data-adsbygoogle-status="done"` to avoid duplicate `TagError`s).
   - Units with `.ad-lazy` (`slotMid`, `slotBottom` on `medium`/`long`, `bb-code-editor-2`) push via `IntersectionObserver` with `rootMargin: '800px 0px'`, flushing any earlier unpushed lazy units in DOM order so `adsbygoogle.push({})` always matches the observed slot.
@@ -84,7 +84,7 @@ Length tags are generated at CI build time (`.github/workflows/pages.yml`) into 
   - A `5000ms` fallback timer adds `.ad-empty` if `adsbygoogle.js` is blocked or fails to insert an iframe (while keeping `MutationObserver` active for late fills).
 - **CSS reservations (`static/css/site.css`):**
   - `.ad-slot`: `min-height: 300px`, `margin: 2rem auto`, `text-align: center`, desktop `max-width: 728px`.
-  - `.ad-slot.ad-empty`: `min-height: 0; margin: 0`, with `.ad-slot.ad-empty ins.adsbygoogle { display: none !important; height: 0 !important; }` so `unfill-optimized` inline heights collapse cleanly.
+  - `.ad-slot.ad-empty`: `min-height: 0; margin: 0`, with `.ad-slot.ad-empty ins.adsbygoogle[data-ad-status="unfilled"], .ad-slot.ad-empty ins.adsbygoogle[data-ad-status="unfill-optimized"] { display: none !important; height: 0 !important; }` so confirmed unfilled slots collapse cleanly while late-loading scripts can still fill slots after the 5s timer.
   - `.ad-slot:not(.ad-empty)::before`: renders a muted `"Advertisement"` micro-label.
 
 ---

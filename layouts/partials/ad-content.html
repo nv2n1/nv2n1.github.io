@@ -37,7 +37,7 @@
 {{ $m2 := "\x02AD2\x03" }}
 
 {{/* Section text sizes. $textBefore[i] is the visible text before
-     section i, used to aim the second unit at 60% of the text. */}}
+     section i, used to aim the second unit at 45% of the text. */}}
 {{ $sections := split $c "<h2" }}
 {{ $n := len $sections }}
 {{ $textBefore := slice }}
@@ -148,7 +148,7 @@
 {{ end }}
 
 {{/* Mark the positions, then cut on the markers. The middle unit is
-     placed only when it keeps 1200 visible characters of clearance on
+     placed only when it keeps 900 visible characters of clearance on
      both sides: after the intro unit and before the after-content
      unit. Otherwise the after-content unit falls back to the page end
      alone. */}}
@@ -200,7 +200,7 @@
   {{ else }}
     {{ $c }}
     {{ if ne .length "short" }}
-      {{ partial "ad.html" (dict "slot" .slotBottom "class" "ad-slot ad-in-content" "format" .format "label" "after-the-content-1") }}
+      {{ partial "ad.html" (dict "slot" .slotBottom "class" "ad-slot ad-in-content" "format" .format "lazy" true "label" "after-the-content-1") }}
     {{ end }}
   {{ end }}
 {{ else }}
