@@ -4,32 +4,26 @@ name: "xcb_visibility_notify_event_t"
 section: "3"
 letter: "x"
 url: "/docs/linux/man/3-xcb_visibility_notify_event_t/"
-description: "xcb_visibility_notify_event_t –"
+description: "xcb_visibility_notify_event_t -"
 ---
 
-<p>xcb_visibility_notify_event_t &#8211;</p>
-<h2>Synopsis</h2>
-<pre><code>#include &lt;xcb/xproto.h&gt;</code></pre>
-<h3>Event datastructure</h3>
-<pre>typedef struct xcb_visibility_notify_event_t {
- uint8_t <i>response_type</i>;
- uint8_t <i>pad0</i>;
- uint16_t <i>sequence</i>;
- xcb_window_t <i>window</i>;
- uint8_t <i>state</i>;
- uint8_t <i>pad1</i>[3];
-} <code>xcb_visibility_notify_event_t</code>;</pre>
-<h2>Event Fields</h2>
-<dl>
-<dt><i>response_type</i></dt>
-<dd>The type of this event, in this case <i>XCB_VISIBILITY_NOTIFY</i>. This field is also present in the <i>xcb_generic_event_t</i> and can be used to tell events apart from each other.</dd>
-<dt><i>sequence</i></dt>
-<dd>The sequence number of the last request processed by the X11 server.</dd>
-<dt><i>window</i></dt>
+<p>xcb_visibility_notify_event_t -</p> <h2>SYNOPSIS</h2>
+<pre><code>#include &lt;xcb/xproto.h&gt;</code></pre><h3>Event datastructure</h3><pre><code>typedef struct xcb_visibility_notify_event_t {
+    uint8_t      response_type;
+    uint8_t      pad0;
+    uint16_t     sequence;
+    xcb_window_t window;
+    uint8_t      state;
+    uint8_t      pad1[3];
+} xcb_visibility_notify_event_t;</code></pre><h2>EVENT FIELDS</h2>
+<dl> 
+<dt><i>response_type</i></dt> 
+<dd>The type of this event, in this case <i>XCB_VISIBILITY_NOTIFY</i>. This field is also present in the <i>xcb_generic_event_t</i> and can be used to tell events apart from each other.</dd> 
+<dt><i>sequence</i></dt> 
+<dd>The sequence number of the last request processed by the X11 server.</dd> 
+<dt><i>window</i></dt> 
+<dd>NOT YET DOCUMENTED.</dd> 
+<dt><i>state</i></dt> 
 <dd>NOT YET DOCUMENTED.</dd>
-<dt><i>state</i></dt>
-<dd>NOT YET DOCUMENTED.</dd></dl>
-<h2>Description</h2>
-<h2>See Also</h2>
-<h2>Author</h2>
-<p>Generated from xproto.xml. Contact xcb [at] lists.freedesktop.org for corrections and improvements.</p>
+</dl>   <h2>AUTHOR</h2>
+<p>Generated from xproto.xml. Contact xcb@lists.freedesktop.org for corrections and improvements.</p>
