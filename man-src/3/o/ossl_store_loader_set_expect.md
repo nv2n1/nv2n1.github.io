@@ -1,0 +1,147 @@
+---
+title: "OSSL_STORE_LOADER_set_expect(3)"
+name: "ossl_store_loader_set_expect"
+section: "3"
+letter: "o"
+url: "/docs/linux/man/3-ossl_store_loader_set_expect/"
+description: "OSSL_STORE_LOADER, OSSL_STORE_LOADER_fetch, OSSL_STORE_LOADER_up_ref, OSSL_STORE_LOADER_free, OSSL_STORE_LOADER_get0_provider, OSSL_STORE_LOADER_get0_properties, OSSL_STORE_LOADER_is_a, OSSL_STORE_LOADER_get0_description, OSSL_STORE_LOADER_do_all_provided, OSSL_STORE_LOADER_names_do_all, OSSL_STORE_LOADER_CTX, OSSL_STORE_LOADER_new, OSSL_STORE_LOADER_get0_scheme, OSSL_STORE_LOADER_set_open, OSSL_STORE_LOADER_set_open_ex, OSSL_STORE_LOADER_set_attach, OSSL_STORE_LOADER_set_ctrl, OSSL_STORE_LOADER_set_expect, OSSL_STORE_LOADER_set_find, OSSL_STORE_LOADER_set_load, OSSL_STORE_LOADER_set_eof, OSSL_STORE_LOADER_set_error, OSSL_STORE_LOADER_set_close, OSSL_STORE_LOADER_settable_ctx_params, OSSL_STORE_register_loader, OSSL_STORE_unregister_loader, OSSL_STORE_open_fn, OSSL_STORE_open_ex_fn, OSSL_STORE_attach_fn, OSSL_STORE_ctrl_fn, OSSL_STORE_expect_fn, OSSL_STORE_find_fn, OSSL_STORE_load_fn, OSSL_STORE_eof_fn, OSSL_STORE_error_fn, OSSL_STORE_close_fn – Types and functions to manipulate, register and unregister STORE loaders for different URI schemes"
+---
+
+<p>OSSL_STORE_LOADER, OSSL_STORE_LOADER_fetch, OSSL_STORE_LOADER_up_ref, OSSL_STORE_LOADER_free, OSSL_STORE_LOADER_get0_provider, OSSL_STORE_LOADER_get0_properties, OSSL_STORE_LOADER_is_a, OSSL_STORE_LOADER_get0_description, OSSL_STORE_LOADER_do_all_provided, OSSL_STORE_LOADER_names_do_all, OSSL_STORE_LOADER_CTX, OSSL_STORE_LOADER_new, OSSL_STORE_LOADER_get0_scheme, OSSL_STORE_LOADER_set_open, OSSL_STORE_LOADER_set_open_ex, OSSL_STORE_LOADER_set_attach, OSSL_STORE_LOADER_set_ctrl, OSSL_STORE_LOADER_set_expect, OSSL_STORE_LOADER_set_find, OSSL_STORE_LOADER_set_load, OSSL_STORE_LOADER_set_eof, OSSL_STORE_LOADER_set_error, OSSL_STORE_LOADER_set_close, OSSL_STORE_LOADER_settable_ctx_params, OSSL_STORE_register_loader, OSSL_STORE_unregister_loader, OSSL_STORE_open_fn, OSSL_STORE_open_ex_fn, OSSL_STORE_attach_fn, OSSL_STORE_ctrl_fn, OSSL_STORE_expect_fn, OSSL_STORE_find_fn, OSSL_STORE_load_fn, OSSL_STORE_eof_fn, OSSL_STORE_error_fn, OSSL_STORE_close_fn - Types and functions to manipulate, register and unregister STORE loaders for different URI schemes</p> <h2>SYNOPSIS</h2>
+<pre><code> #include &lt;openssl/store.h&gt;
+ typedef struct ossl_store_loader_st OSSL_STORE_LOADER;
+ OSSL_STORE_LOADER *OSSL_STORE_LOADER_fetch(OSSL_LIB_CTX *libctx,
+                                            const char *scheme,
+                                            const char *properties);
+ int OSSL_STORE_LOADER_up_ref(OSSL_STORE_LOADER *loader);
+ void OSSL_STORE_LOADER_free(OSSL_STORE_LOADER *loader);
+ const OSSL_PROVIDER *OSSL_STORE_LOADER_get0_provider(const OSSL_STORE_LOADER *
+                                                 loader);
+ const char *OSSL_STORE_LOADER_get0_properties(const OSSL_STORE_LOADER *loader);
+ const char *OSSL_STORE_LOADER_get0_description(const OSSL_STORE_LOADER *loader);
+ int OSSL_STORE_LOADER_is_a(const OSSL_STORE_LOADER *loader,
+                            const char *scheme);
+ void OSSL_STORE_LOADER_do_all_provided(OSSL_LIB_CTX *libctx,
+                                        void (*user_fn)(OSSL_STORE_LOADER *loader,
+                                                   void *arg),
+                                        void *user_arg);
+ int OSSL_STORE_LOADER_names_do_all(const OSSL_STORE_LOADER *loader,
+                                    void (*fn)(const char *name, void *data),
+                                    void *data);
+ const OSSL_PARAM *
+ OSSL_STORE_LOADER_settable_ctx_params(const OSSL_STORE_LOADER *loader);</code></pre><p>The following functions have been deprecated since OpenSSL 3.0, and can be hidden entirely by defining OPENSSL_API_COMPAT with a suitable version value, see openssl_user_macros(7):</p><pre><code> OSSL_STORE_LOADER *OSSL_STORE_LOADER_new(ENGINE *e, const char *scheme);
+ const char *OSSL_STORE_LOADER_get0_scheme(const OSSL_STORE_LOADER
+                                           *store_loader);
+ /* struct ossl_store_loader_ctx_st is defined differently by each loader */
+ typedef struct ossl_store_loader_ctx_st OSSL_STORE_LOADER_CTX;
+ typedef OSSL_STORE_LOADER_CTX *(*OSSL_STORE_open_fn)(
+     const char *uri, const UI_METHOD *ui_method, void *ui_data);
+ int OSSL_STORE_LOADER_set_open(OSSL_STORE_LOADER *store_loader,
+                                OSSL_STORE_open_fn store_open_function);
+ typedef OSSL_STORE_LOADER_CTX *(*OSSL_STORE_open_ex_fn)(
+     const char *uri, const UI_METHOD *ui_method, void *ui_data);
+ int OSSL_STORE_LOADER_set_open_ex
+     (OSSL_STORE_LOADER *store_loader,
+      OSSL_STORE_open_ex_fn store_open_ex_function);
+ typedef OSSL_STORE_LOADER_CTX *(*OSSL_STORE_attach_fn)
+     (const OSSL_STORE_LOADER *loader, BIO *bio,
+      OSSL_LIB_CTX *libctx, const char *propq,
+      const UI_METHOD *ui_method, void *ui_data);
+ int OSSL_STORE_LOADER_set_attach(OSSL_STORE_LOADER *loader,
+                                  OSSL_STORE_attach_fn attach_function);
+ typedef int (*OSSL_STORE_ctrl_fn)(OSSL_STORE_LOADER_CTX *ctx, int cmd,
+                                   va_list args);
+ int OSSL_STORE_LOADER_set_ctrl(OSSL_STORE_LOADER *store_loader,
+                                OSSL_STORE_ctrl_fn store_ctrl_function);
+ typedef int (*OSSL_STORE_expect_fn)(OSSL_STORE_LOADER_CTX *ctx, int expected);
+ int OSSL_STORE_LOADER_set_expect(OSSL_STORE_LOADER *loader,
+                                  OSSL_STORE_expect_fn expect_function);
+ typedef int (*OSSL_STORE_find_fn)(OSSL_STORE_LOADER_CTX *ctx,
+                                   OSSL_STORE_SEARCH *criteria);
+ int OSSL_STORE_LOADER_set_find(OSSL_STORE_LOADER *loader,
+                                OSSL_STORE_find_fn find_function);
+ typedef OSSL_STORE_INFO *(*OSSL_STORE_load_fn)(OSSL_STORE_LOADER_CTX *ctx,
+                                                UI_METHOD *ui_method,
+                                                void *ui_data);
+ int OSSL_STORE_LOADER_set_load(OSSL_STORE_LOADER *store_loader,
+                                OSSL_STORE_load_fn store_load_function);
+ typedef int (*OSSL_STORE_eof_fn)(OSSL_STORE_LOADER_CTX *ctx);
+ int OSSL_STORE_LOADER_set_eof(OSSL_STORE_LOADER *store_loader,
+                               OSSL_STORE_eof_fn store_eof_function);
+ typedef int (*OSSL_STORE_error_fn)(OSSL_STORE_LOADER_CTX *ctx);
+ int OSSL_STORE_LOADER_set_error(OSSL_STORE_LOADER *store_loader,
+                                 OSSL_STORE_error_fn store_error_function);
+ typedef int (*OSSL_STORE_close_fn)(OSSL_STORE_LOADER_CTX *ctx);
+ int OSSL_STORE_LOADER_set_close(OSSL_STORE_LOADER *store_loader,
+                                 OSSL_STORE_close_fn store_close_function);
+ int OSSL_STORE_register_loader(OSSL_STORE_LOADER *loader);
+ OSSL_STORE_LOADER *OSSL_STORE_unregister_loader(const char *scheme);</code></pre><h2>DESCRIPTION</h2>
+<p><b>OSSL_STORE_LOADER</b> is a method for OSSL_STORE loaders, which implement <b>OSSL_STORE_open()</b>, <b>OSSL_STORE_open_ex()</b>, <b>OSSL_STORE_load()</b>, <b>OSSL_STORE_eof()</b>, <b>OSSL_STORE_error()</b> and <b>OSSL_STORE_close()</b> for specific storage schemes.</p>
+<p><b>OSSL_STORE_LOADER_fetch()</b> looks for an implementation for a storage <i>scheme</i> within the providers that has been loaded into the <b>OSSL_LIB_CTX</b> given by <i>libctx</i>, and with the properties given by <i>properties</i>.</p>
+<p><b>OSSL_STORE_LOADER_up_ref()</b> increments the reference count for the given <i>loader</i>.</p>
+<p><b>OSSL_STORE_LOADER_free()</b> decrements the reference count for the given <i>loader</i>, and when the count reaches zero, frees it. If the argument is NULL, nothing is done.</p>
+<p><b>OSSL_STORE_LOADER_get0_provider()</b> returns the provider of the given <i>loader</i>.</p>
+<p><b>OSSL_STORE_LOADER_get0_properties()</b> returns the property definition associated with the given <i>loader</i>.</p>
+<p><b>OSSL_STORE_LOADER_is_a()</b> checks if <i>loader</i> is an implementation of an algorithm that's identifiable with <i>scheme</i>.</p>
+<p><b>OSSL_STORE_LOADER_get0_description()</b> returns a description of the <i>loader</i>, meant for display and human consumption. The description is at the discretion of the <i>loader</i> implementation.</p>
+<p><b>OSSL_STORE_LOADER_do_all_provided()</b> traverses all store implementations by all activated providers in the library context <i>libctx</i>, and for each of the implementations, calls <i>user_fn</i> with the implementation method and <i>user_arg</i> as arguments.</p>
+<p><b>OSSL_STORE_LOADER_names_do_all()</b> traverses all names for the given <i>loader</i>, and calls <i>fn</i> with each name and <i>data</i>.</p>
+<p><b>OSSL_STORE_LOADER_settable_ctx_params()</b> return a constant <b>OSSL_PARAM</b>(3) array that describes the names and types of key parameters that can be passed to <b>OSSL_STORE_open_ex</b>(3).</p> <h3>Legacy Types and Functions (deprecated)</h3>
+<p>These functions help applications to create loaders for schemes they support. These are all deprecated and discouraged in favour of provider implementations, see <b>provider-storemgmt</b>(7).</p>
+<p><b>OSSL_STORE_LOADER_CTX</b> is a type template, to be defined by each loader using &quot;struct ossl_store_loader_ctx_st { ... }&quot;.</p>
+<p><b>OSSL_STORE_open_fn</b>, <b>OSSL_STORE_open_ex_fn</b>, <b>OSSL_STORE_ctrl_fn</b>, <b>OSSL_STORE_expect_fn</b>, <b>OSSL_STORE_find_fn</b>, <b>OSSL_STORE_load_fn</b>, <b>OSSL_STORE_eof_fn</b>, and <b>OSSL_STORE_close_fn</b> are the function pointer types used within a STORE loader. The functions pointed at define the functionality of the given loader.</p>
+<dl> 
+<dt><b>OSSL_STORE_open_fn</b> and <b>OSSL_STORE_open_ex_fn</b></dt> 
+<dd><b>OSSL_STORE_open_ex_fn</b> takes a URI and is expected to interpret it in the best manner possible according to the scheme the loader implements. It also takes a <b>UI_METHOD</b> and associated data, to be used any time something needs to be prompted for, as well as a library context <i>libctx</i> with an associated property query <i>propq</i>, to be used when fetching necessary algorithms to perform the loads. Furthermore, this function is expected to initialize what needs to be initialized, to create a private data store (<b>OSSL_STORE_LOADER_CTX</b>, see above), and to return it. If something goes wrong, this function is expected to return NULL. <p><b>OSSL_STORE_open_fn</b> does the same thing as <b>OSSL_STORE_open_ex_fn</b> but uses NULL for the library context <i>libctx</i> and property query <i>propq</i>.</p> </dd> 
+<dt><b>OSSL_STORE_attach_fn</b></dt> 
+<dd>This function takes a <b>BIO</b>, otherwise works like <b>OSSL_STORE_open_ex_fn</b>.</dd> 
+<dt><b>OSSL_STORE_ctrl_fn</b></dt> 
+<dd>This function takes a <b>OSSL_STORE_LOADER_CTX</b> pointer, a command number <i>cmd</i> and a <b>va_list</b> <i>args</i> and is used to manipulate loader specific parameters. <p>Loader specific command numbers must begin at <b>OSSL_STORE_C_CUSTOM_START</b>. Any number below that is reserved for future globally known command numbers.</p> <p>This function is expected to return 1 on success, 0 on error.</p> </dd> 
+<dt><b>OSSL_STORE_expect_fn</b></dt> 
+<dd>This function takes a <b>OSSL_STORE_LOADER_CTX</b> pointer and a <b>OSSL_STORE_INFO</b> identity <i>expected</i>, and is used to tell the loader what object type is expected. <i>expected</i> may be zero to signify that no specific object type is expected. <p>This function is expected to return 1 on success, 0 on error.</p> </dd> 
+<dt><b>OSSL_STORE_find_fn</b></dt> 
+<dd>This function takes a <b>OSSL_STORE_LOADER_CTX</b> pointer and a <b>OSSL_STORE_SEARCH</b> search criterion, and is used to tell the loader what to search for. <p>When called with the loader context being NULL, this function is expected to return 1 if the loader supports the criterion, otherwise 0.</p> <p>When called with the loader context being something other than NULL, this function is expected to return 1 on success, 0 on error.</p> </dd> 
+<dt><b>OSSL_STORE_load_fn</b></dt> 
+<dd>This function takes a <b>OSSL_STORE_LOADER_CTX</b> pointer and a <b>UI_METHOD</b> with associated data. It's expected to load the next available data, mold it into a data structure that can be wrapped in a <b>OSSL_STORE_INFO</b> using one of the <b>OSSL_STORE_INFO</b>(3) functions. If no more data is available or an error occurs, this function is expected to return NULL. The <b>OSSL_STORE_eof_fn</b> and <b>OSSL_STORE_error_fn</b> functions must indicate if it was in fact the end of data or if an error occurred. <p>Note that this function retrieves <i>one</i> data item only.</p> </dd> 
+<dt><b>OSSL_STORE_eof_fn</b></dt> 
+<dd>This function takes a <b>OSSL_STORE_LOADER_CTX</b> pointer and is expected to return 1 to indicate that the end of available data has been reached. It is otherwise expected to return 0.</dd> 
+<dt><b>OSSL_STORE_error_fn</b></dt> 
+<dd>This function takes a <b>OSSL_STORE_LOADER_CTX</b> pointer and is expected to return 1 to indicate that an error occurred in a previous call to the <b>OSSL_STORE_load_fn</b> function. It is otherwise expected to return 0.</dd> 
+<dt><b>OSSL_STORE_close_fn</b></dt> 
+<dd>This function takes a <b>OSSL_STORE_LOADER_CTX</b> pointer and is expected to close or shut down what needs to be closed, and finally free the contents of the <b>OSSL_STORE_LOADER_CTX</b> pointer. It returns 1 on success and 0 on error.</dd>
+</dl>
+<p><b>OSSL_STORE_LOADER_new()</b> creates a new <b>OSSL_STORE_LOADER</b>. It takes a string <i>scheme</i>. <i>scheme</i> must <i>always</i> be set. <i>e</i> <b>must</b> be NULL. <i>scheme</i> is used as is and must therefore be alive as long as the created loader is.</p>
+<p><b>OSSL_STORE_LOADER_get0_scheme()</b> returns the scheme of the <i>store_loader</i>.</p>
+<p><b>OSSL_STORE_LOADER_set_open()</b> sets the opener function for the <i>store_loader</i>.</p>
+<p><b>OSSL_STORE_LOADER_set_open_ex()</b> sets the opener with library context function for the <i>store_loader</i>.</p>
+<p><b>OSSL_STORE_LOADER_set_attach()</b> sets the attacher function for the <i>store_loader</i>.</p>
+<p><b>OSSL_STORE_LOADER_set_ctrl()</b> sets the control function for the <i>store_loader</i>.</p>
+<p><b>OSSL_STORE_LOADER_set_expect()</b> sets the expect function for the <i>store_loader</i>.</p>
+<p><b>OSSL_STORE_LOADER_set_load()</b> sets the loader function for the <i>store_loader</i>.</p>
+<p><b>OSSL_STORE_LOADER_set_eof()</b> sets the end of file checker function for the <i>store_loader</i>.</p>
+<p><b>OSSL_STORE_LOADER_set_close()</b> sets the closing function for the <i>store_loader</i>.</p>
+<p><b>OSSL_STORE_LOADER_free()</b> frees the given <i>store_loader</i>. If the argument is NULL, nothing is done.</p>
+<p><b>OSSL_STORE_register_loader()</b> register the given <i>store_loader</i> and thereby makes it available for use with <b>OSSL_STORE_open()</b>, <b>OSSL_STORE_open_ex()</b>, <b>OSSL_STORE_load()</b>, <b>OSSL_STORE_eof()</b> and <b>OSSL_STORE_close()</b>.</p>
+<p><b>OSSL_STORE_unregister_loader()</b> unregister the store loader for the given <i>scheme</i>.</p> <h2>RETURN VALUES</h2>
+<p><b>OSSL_STORE_LOADER_fetch()</b> returns a pointer to an OSSL_STORE_LOADER object, or NULL on error.</p>
+<p><b>OSSL_STORE_LOADER_up_ref()</b> returns 1 on success, or 0 on error.</p>
+<p><b>OSSL_STORE_LOADER_names_do_all()</b> returns 1 if the callback was called for all names. A return value of 0 means that the callback was not called for any names.</p>
+<p><b>OSSL_STORE_LOADER_free()</b> doesn't return any value.</p>
+<p><b>OSSL_STORE_LOADER_get0_provider()</b> returns a pointer to a provider object, or NULL on error.</p>
+<p><b>OSSL_STORE_LOADER_get0_properties()</b> returns a pointer to a property definition string, or NULL on error.</p>
+<p><b>OSSL_STORE_LOADER_is_a()</b> returns 1 if <i>loader</i> was identifiable, otherwise 0.</p>
+<p><b>OSSL_STORE_LOADER_get0_description()</b> returns a pointer to a description, or NULL if there isn't one.</p>
+<p>The functions with the types <b>OSSL_STORE_open_fn</b>, <b>OSSL_STORE_open_ex_fn</b>, <b>OSSL_STORE_ctrl_fn</b>, <b>OSSL_STORE_expect_fn</b>, <b>OSSL_STORE_load_fn</b>, <b>OSSL_STORE_eof_fn</b> and <b>OSSL_STORE_close_fn</b> have the same return values as <b>OSSL_STORE_open()</b>, <b>OSSL_STORE_open_ex()</b>, <b>OSSL_STORE_ctrl()</b>, <b>OSSL_STORE_expect()</b>, <b>OSSL_STORE_load()</b>, <b>OSSL_STORE_eof()</b> and <b>OSSL_STORE_close()</b>, respectively.</p>
+<p><b>OSSL_STORE_LOADER_new()</b> returns a pointer to a <b>OSSL_STORE_LOADER</b> on success, or NULL on failure.</p>
+<p><b>OSSL_STORE_LOADER_set_open()</b>, <b>OSSL_STORE_LOADER_set_open_ex()</b>, <b>OSSL_STORE_LOADER_set_ctrl()</b>, <b>OSSL_STORE_LOADER_set_load()</b>, <b>OSSL_STORE_LOADER_set_eof()</b> and <b>OSSL_STORE_LOADER_set_close()</b> return 1 on success, or 0 on failure.</p>
+<p><b>OSSL_STORE_register_loader()</b> returns 1 on success, or 0 on failure.</p>
+<p><b>OSSL_STORE_unregister_loader()</b> returns the unregistered loader on success, or NULL on failure.</p> <h2>SEE ALSO</h2>
+<p><b>ossl_store</b>(7), <b>OSSL_STORE_open</b>(3), <b>OSSL_LIB_CTX</b>(3), <b>provider-storemgmt</b>(7)</p> <h2>HISTORY</h2>
+<p><b>OSSL_STORE_LOADER_fetch()</b>, <b>OSSL_STORE_LOADER_up_ref()</b>, <b>OSSL_STORE_LOADER_get0_provider()</b>, <b>OSSL_STORE_LOADER_get0_properties()</b>, <b>OSSL_STORE_LOADER_get0_description()</b>, <b>OSSL_STORE_LOADER_is_a()</b>, <b>OSSL_STORE_LOADER_do_all_provided()</b> and <b>OSSL_STORE_LOADER_names_do_all()</b> were added in OpenSSL 3.0.</p>
+<p><b>OSSL_STORE_LOADER</b> and <b>OSSL_STORE_LOADER_free()</b> were added in OpenSSL 1.1.1.</p>
+<p><b>OSSL_STORE_LOADER_set_open_ex()</b> and <b>OSSL_STORE_open_ex_fn()</b> were added in OpenSSL 3.0, and are deprecated.</p>
+<p><b>OSSL_STORE_LOADER_CTX</b>, <b>OSSL_STORE_LOADER_new()</b>, <b>OSSL_STORE_LOADER_set0_scheme()</b>, <b>OSSL_STORE_LOADER_get0_scheme()</b>, <b>OSSL_STORE_LOADER_get0_engine()</b>, <b>OSSL_STORE_LOADER_set_expect()</b>, <b>OSSL_STORE_LOADER_set_find()</b>, <b>OSSL_STORE_LOADER_set_attach()</b>, <b>OSSL_STORE_LOADER_set_open_ex()</b>, <b>OSSL_STORE_LOADER_set_open()</b>, <b>OSSL_STORE_LOADER_set_ctrl()</b>, <b>OSSL_STORE_LOADER_set_load()</b>, <b>OSSL_STORE_LOADER_set_eof()</b>, <b>OSSL_STORE_LOADER_set_close()</b>, <b>OSSL_STORE_register_loader()</b>, <b>OSSL_STORE_LOADER_set_error()</b>, <b>OSSL_STORE_unregister_loader()</b>, <b>OSSL_STORE_open_fn()</b>, <b>OSSL_STORE_ctrl_fn()</b>, <b>OSSL_STORE_load_fn()</b>, <b>OSSL_STORE_eof_fn()</b> and <b>OSSL_STORE_close_fn()</b> were added in OpenSSL 1.1.1, and became deprecated in OpenSSL 3.0.</p>
+<p><b>OSSL_STORE_LOADER_settable_ctx_params()</b> was added in OpenSSL 3.6.</p>
+<p>The <b>OSSL_STORE_LOADER_get0_engine()</b> was removed in OpenSSL 4.0.</p> <h2>COPYRIGHT</h2>
+<p>Copyright 2016-2025 The OpenSSL Project Authors. All Rights Reserved.</p>
+<p>Licensed under the Apache License 2.0 (the &quot;License&quot;). You may not use this file except in compliance with the License. You can obtain a copy in the file LICENSE in the source distribution or at &lt;https://www.openssl.org/source/license.html&gt;.</p>
