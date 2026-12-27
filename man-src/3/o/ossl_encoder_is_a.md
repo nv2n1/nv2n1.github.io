@@ -1,0 +1,55 @@
+---
+title: "OSSL_ENCODER_is_a(3)"
+name: "ossl_encoder_is_a"
+section: "3"
+letter: "o"
+url: "/docs/linux/man/3-ossl_encoder_is_a/"
+description: "OSSL_ENCODER, OSSL_ENCODER_fetch, OSSL_ENCODER_up_ref, OSSL_ENCODER_free, OSSL_ENCODER_get0_provider, OSSL_ENCODER_get0_properties, OSSL_ENCODER_is_a, OSSL_ENCODER_get0_name, OSSL_ENCODER_get0_description, OSSL_ENCODER_do_all_provided, OSSL_ENCODER_names_do_all, OSSL_ENCODER_gettable_params, OSSL_ENCODER_get_params – Encoder method routines"
+---
+
+<p>OSSL_ENCODER, OSSL_ENCODER_fetch, OSSL_ENCODER_up_ref, OSSL_ENCODER_free, OSSL_ENCODER_get0_provider, OSSL_ENCODER_get0_properties, OSSL_ENCODER_is_a, OSSL_ENCODER_get0_name, OSSL_ENCODER_get0_description, OSSL_ENCODER_do_all_provided, OSSL_ENCODER_names_do_all, OSSL_ENCODER_gettable_params, OSSL_ENCODER_get_params - Encoder method routines</p> <h2>SYNOPSIS</h2>
+<pre><code> #include &lt;openssl/encoder.h&gt;
+ typedef struct ossl_encoder_st OSSL_ENCODER;
+ OSSL_ENCODER *OSSL_ENCODER_fetch(OSSL_LIB_CTX *ctx, const char *name,
+                                  const char *properties);
+ int OSSL_ENCODER_up_ref(OSSL_ENCODER *encoder);
+ void OSSL_ENCODER_free(OSSL_ENCODER *encoder);
+ const OSSL_PROVIDER *OSSL_ENCODER_get0_provider(const OSSL_ENCODER *encoder);
+ const char *OSSL_ENCODER_get0_properties(const OSSL_ENCODER *encoder);
+ int OSSL_ENCODER_is_a(const OSSL_ENCODER *encoder, const char *name);
+ const char *OSSL_ENCODER_get0_name(const OSSL_ENCODER *encoder);
+ const char *OSSL_ENCODER_get0_description(const OSSL_ENCODER *encoder);
+ void OSSL_ENCODER_do_all_provided(OSSL_LIB_CTX *libctx,
+                                   void (*fn)(OSSL_ENCODER *encoder, void *arg),
+                                   void *arg);
+ int OSSL_ENCODER_names_do_all(const OSSL_ENCODER *encoder,
+                               void (*fn)(const char *name, void *data),
+                               void *data);
+ const OSSL_PARAM *OSSL_ENCODER_gettable_params(OSSL_ENCODER *encoder);
+ int OSSL_ENCODER_get_params(OSSL_ENCODER_CTX *ctx, const OSSL_PARAM params[]);</code></pre><h2>DESCRIPTION</h2>
+<p><b>OSSL_ENCODER</b> is a method for encoders, which know how to encode an object of some kind to a encoded form, such as PEM, DER, or even human readable text.</p>
+<p><b>OSSL_ENCODER_fetch()</b> looks for an algorithm within the provider that has been loaded into the <b>OSSL_LIB_CTX</b> given by <i>ctx</i>, having the name given by <i>name</i> and the properties given by <i>properties</i>. The <i>name</i> determines what type of object the fetched encoder method is expected to be able to encode, and the properties are used to determine the expected output type. For known properties and the values they may have, please have a look in &quot;Names and properties&quot; in <b>provider-encoder</b>(7).</p>
+<p><b>OSSL_ENCODER_up_ref()</b> increments the reference count for the given <i>encoder</i>.</p>
+<p><b>OSSL_ENCODER_free()</b> decrements the reference count for the given <i>encoder</i>, and when the count reaches zero, frees it. If the argument is NULL, nothing is done.</p>
+<p><b>OSSL_ENCODER_get0_provider()</b> returns the provider of the given <i>encoder</i>.</p>
+<p><b>OSSL_ENCODER_get0_properties()</b> returns the property definition associated with the given <i>encoder</i>.</p>
+<p><b>OSSL_ENCODER_is_a()</b> checks if <i>encoder</i> is an implementation of an algorithm that's identifiable with <i>name</i>.</p>
+<p><b>OSSL_ENCODER_get0_name()</b> returns the name used to fetch the given <i>encoder</i>.</p>
+<p><b>OSSL_ENCODER_get0_description()</b> returns a description of the <i>loader</i>, meant for display and human consumption. The description is at the discretion of the <i>loader</i> implementation.</p>
+<p><b>OSSL_ENCODER_names_do_all()</b> traverses all names for the given <i>encoder</i>, and calls <i>fn</i> with each name and <i>data</i> as arguments.</p>
+<p><b>OSSL_ENCODER_do_all_provided()</b> traverses all encoder implementations by all activated providers in the library context <i>libctx</i>, and for each of the implementations, calls <i>fn</i> with the implementation method and <i>arg</i> as arguments.</p>
+<p><b>OSSL_ENCODER_gettable_params()</b> returns an <b>OSSL_PARAM</b>(3) array of parameter descriptors.</p>
+<p><b>OSSL_ENCODER_get_params()</b> attempts to get parameters specified with an <b>OSSL_PARAM</b>(3) array <i>params</i>. Parameters that the implementation doesn't recognise should be ignored.</p> <h2>RETURN VALUES</h2>
+<p><b>OSSL_ENCODER_fetch()</b> returns a pointer to the key management implementation represented by an OSSL_ENCODER object, or NULL on error.</p>
+<p><b>OSSL_ENCODER_up_ref()</b> returns 1 on success, or 0 on error.</p>
+<p><b>OSSL_ENCODER_free()</b> doesn't return any value.</p>
+<p><b>OSSL_ENCODER_get0_provider()</b> returns a pointer to a provider object, or NULL on error.</p>
+<p><b>OSSL_ENCODER_get0_properties()</b> returns a pointer to a property definition string, or NULL on error.</p>
+<p><b>OSSL_ENCODER_is_a()</b> returns 1 of <i>encoder</i> was identifiable, otherwise 0.</p>
+<p><b>OSSL_ENCODER_get0_name()</b> returns the algorithm name from the provided implementation for the given <i>encoder</i>. Note that the <i>encoder</i> may have multiple synonyms associated with it. In this case the first name from the algorithm definition is returned. Ownership of the returned string is retained by the <i>encoder</i> object and should not be freed by the caller.</p>
+<p><b>OSSL_ENCODER_get0_description()</b> returns a pointer to a description, or NULL if there isn't one.</p>
+<p><b>OSSL_ENCODER_names_do_all()</b> returns 1 if the callback was called for all names. A return value of 0 means that the callback was not called for any names.</p> <h2>SEE ALSO</h2>
+<p><b>provider</b>(7), <b>OSSL_ENCODER_CTX</b>(3), <b>OSSL_ENCODER_to_bio</b>(3), <b>OSSL_ENCODER_CTX_new_for_pkey</b>(3), <b>OSSL_LIB_CTX</b>(3)</p> <h2>HISTORY</h2>
+<p>The functions described here were added in OpenSSL 3.0.</p> <h2>COPYRIGHT</h2>
+<p>Copyright 2019-2024 The OpenSSL Project Authors. All Rights Reserved.</p>
+<p>Licensed under the Apache License 2.0 (the &quot;License&quot;). You may not use this file except in compliance with the License. You can obtain a copy in the file LICENSE in the source distribution or at &lt;https://www.openssl.org/source/license.html&gt;.</p>
