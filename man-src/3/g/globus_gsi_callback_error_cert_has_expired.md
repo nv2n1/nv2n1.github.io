@@ -4,53 +4,55 @@ name: "globus_gsi_callback_error_cert_has_expired"
 section: "3"
 letter: "g"
 url: "/docs/linux/man/3-globus_gsi_callback_error_cert_has_expired/"
-description: "GSI Callback Constants –"
+description: "globus_gsi_callback_constants – GSI Callback Constants"
 ---
 
-<p>GSI Callback Constants &#8211; </p>
-<h3>Enumerations</h3>
-<p>enum <code>globus_gsi_callback_error_t</code> { <code>GLOBUS_GSI_CALLBACK_ERROR_SUCCESS</code> = 0, <code>GLOBUS_GSI_CALLBACK_ERROR_VERIFY_CRED</code> = 1, <code>GLOBUS_GSI_CALLBACK_ERROR_CERT_NOT_YET_VALID</code> = 2, <code>GLOBUS_GSI_CALLBACK_ERROR_CANT_GET_LOCAL_CA_CERT</code> = 3, <code>GLOBUS_GSI_CALLBACK_ERROR_CERT_HAS_EXPIRED</code> = 4, <code>GLOBUS_GSI_CALLBACK_ERROR_INVALID_PROXY</code> = 5, <code>GLOBUS_GSI_CALLBACK_ERROR_LIMITED_PROXY</code> = 6, <code>GLOBUS_GSI_CALLBACK_ERROR_INVALID_CRL</code> = 7, <code>GLOBUS_GSI_CALLBACK_ERROR_REVOKED_CERT</code> = 8, <code>GLOBUS_GSI_CALLBACK_ERROR_MIXING_DIFFERENT_PROXY_TYPES</code> = 9, <code>GLOBUS_GSI_CALLBACK_ERROR_WITH_SIGNING_POLICY</code> = 10, <code>GLOBUS_GSI_CALLBACK_ERROR_OLD_GAA</code> = 11, <code>GLOBUS_GSI_CALLBACK_ERROR_CALLBACK_DATA</code> = 12, <code>GLOBUS_GSI_CALLBACK_ERROR_ERRNO</code> = 13, <code>GLOBUS_GSI_CALLBACK_ERROR_CERT_CHAIN</code> = 14, <code>GLOBUS_GSI_CALLBACK_ERROR_WITH_CALLBACK_DATA_INDEX</code> = 15, <code>GLOBUS_GSI_CALLBACK_ERROR_PROXY_PATH_LENGTH_EXCEEDED</code> = 16, <code>GLOBUS_GSI_CALLBACK_ERROR_LAST</code> = 18 } </p>
-<h2>Detailed Description</h2>
-<h2>Enumeration Type Documentation</h2>
-<h3>enum <code>globus_gsi_callback_error_t</code></h3>
-<p>GSI Callback Error codes </p>
-<p> <code>Enumerator</code></p>
-<dl COMPACT>
-<dt><i>GLOBUS_GSI_CALLBACK_ERROR_SUCCESS </i></dt>
-<dd>Success &#8211; never used</dd>
-<dt><i>GLOBUS_GSI_CALLBACK_ERROR_VERIFY_CRED </i></dt>
-<dd>Error verifying credential</dd>
-<dt><i>GLOBUS_GSI_CALLBACK_ERROR_CERT_NOT_YET_VALID </i></dt>
-<dd>The certificate is not yet valid</dd>
-<dt><i>GLOBUS_GSI_CALLBACK_ERROR_CANT_GET_LOCAL_CA_CERT </i></dt>
-<dd>Unable to discover a local trusted CA for a given certificate</dd>
-<dt><i>GLOBUS_GSI_CALLBACK_ERROR_CERT_HAS_EXPIRED </i></dt>
-<dd>The certificate has expired</dd>
-<dt><i>GLOBUS_GSI_CALLBACK_ERROR_INVALID_PROXY </i></dt>
-<dd>The proxy format is invalid</dd>
-<dt><i>GLOBUS_GSI_CALLBACK_ERROR_LIMITED_PROXY </i></dt>
-<dd>Limited proxies are not accepted</dd>
-<dt><i>GLOBUS_GSI_CALLBACK_ERROR_INVALID_CRL </i></dt>
-<dd>Invalid CRL</dd>
-<dt><i>GLOBUS_GSI_CALLBACK_ERROR_REVOKED_CERT </i></dt>
-<dd>The certificate has been revoked</dd>
-<dt><i>GLOBUS_GSI_CALLBACK_ERROR_MIXING_DIFFERENT_PROXY_TYPES </i></dt>
-<dd>The cert chain contains both legacy on RFC compliant proxies</dd>
-<dt><i>GLOBUS_GSI_CALLBACK_ERROR_WITH_SIGNING_POLICY </i></dt>
-<dd>Could not verify certificate chain against the signing policy for the issuing CA</dd>
-<dt><i>GLOBUS_GSI_CALLBACK_ERROR_OLD_GAA </i></dt>
-<dd>OldGAA error</dd>
-<dt><i>GLOBUS_GSI_CALLBACK_ERROR_CALLBACK_DATA </i></dt>
-<dd>Error with the callback data structure</dd>
-<dt><i>GLOBUS_GSI_CALLBACK_ERROR_ERRNO </i></dt>
-<dd>System error</dd>
-<dt><i>GLOBUS_GSI_CALLBACK_ERROR_CERT_CHAIN </i></dt>
-<dd>Error setting or getting the cert chain from callback data</dd>
-<dt><i>GLOBUS_GSI_CALLBACK_ERROR_WITH_CALLBACK_DATA_INDEX </i></dt>
-<dd>Error getting callback data index</dd>
-<dt><i>GLOBUS_GSI_CALLBACK_ERROR_PROXY_PATH_LENGTH_EXCEEDED </i></dt>
-<dd>Exceeded the path length specified in the proxy cert info extension</dd>
-<dt><i>GLOBUS_GSI_CALLBACK_ERROR_LAST </i></dt>
-<dd>Last marker &#8211; never used</dd></dl>
-<h2>Author</h2>
+<p>globus_gsi_callback_constants – GSI Callback Constants</p>
+<p> <br/> - GSI Callback Constants.</p>
+ <h2>SYNOPSIS</h2>
+<h3>Enumerations</h3><p>enum globus_gsi_callback_error_t { GLOBUS_GSI_CALLBACK_ERROR_SUCCESS = 0, GLOBUS_GSI_CALLBACK_ERROR_VERIFY_CRED = 1, GLOBUS_GSI_CALLBACK_ERROR_CERT_NOT_YET_VALID = 2, GLOBUS_GSI_CALLBACK_ERROR_CANT_GET_LOCAL_CA_CERT = 3, GLOBUS_GSI_CALLBACK_ERROR_CERT_HAS_EXPIRED = 4, GLOBUS_GSI_CALLBACK_ERROR_INVALID_PROXY = 5, GLOBUS_GSI_CALLBACK_ERROR_LIMITED_PROXY = 6, GLOBUS_GSI_CALLBACK_ERROR_INVALID_CRL = 7, GLOBUS_GSI_CALLBACK_ERROR_REVOKED_CERT = 8, GLOBUS_GSI_CALLBACK_ERROR_MIXING_DIFFERENT_PROXY_TYPES = 9, GLOBUS_GSI_CALLBACK_ERROR_WITH_SIGNING_POLICY = 10, GLOBUS_GSI_CALLBACK_ERROR_OLD_GAA = 11, GLOBUS_GSI_CALLBACK_ERROR_CALLBACK_DATA = 12, GLOBUS_GSI_CALLBACK_ERROR_ERRNO = 13, GLOBUS_GSI_CALLBACK_ERROR_CERT_CHAIN = 14, GLOBUS_GSI_CALLBACK_ERROR_WITH_CALLBACK_DATA_INDEX = 15, GLOBUS_GSI_CALLBACK_ERROR_PROXY_PATH_LENGTH_EXCEEDED = 16, GLOBUS_GSI_CALLBACK_ERROR_LAST = 18 }</p><h2>Detailed Description</h2>
+<p>GSI Callback Constants.</p>
+
+ <h2>Enumeration Type Documentation</h2> <h3>enum <b>globus_gsi_callback_error_t</b></h3>
+<p>GSI Callback Error codes</p>
+<p><b>Enumerator</b> <br/>
+</p>
+<dl> 
+<dt><b><i>GLOBUS_GSI_CALLBACK_ERROR_SUCCESS </i></b></dt> 
+<dd>Success - never used</dd> 
+<dt><b><i>GLOBUS_GSI_CALLBACK_ERROR_VERIFY_CRED </i></b></dt> 
+<dd>Error verifying credential</dd> 
+<dt><b><i>GLOBUS_GSI_CALLBACK_ERROR_CERT_NOT_YET_VALID </i></b></dt> 
+<dd>The certificate is not yet valid</dd> 
+<dt><b><i>GLOBUS_GSI_CALLBACK_ERROR_CANT_GET_LOCAL_CA_CERT </i></b></dt> 
+<dd>Unable to discover a local trusted CA for a given certificate</dd> 
+<dt><b><i>GLOBUS_GSI_CALLBACK_ERROR_CERT_HAS_EXPIRED </i></b></dt> 
+<dd>The certificate has expired</dd> 
+<dt><b><i>GLOBUS_GSI_CALLBACK_ERROR_INVALID_PROXY </i></b></dt> 
+<dd>The proxy format is invalid</dd> 
+<dt><b><i>GLOBUS_GSI_CALLBACK_ERROR_LIMITED_PROXY </i></b></dt> 
+<dd>Limited proxies are not accepted</dd> 
+<dt><b><i>GLOBUS_GSI_CALLBACK_ERROR_INVALID_CRL </i></b></dt> 
+<dd>Invalid CRL</dd> 
+<dt><b><i>GLOBUS_GSI_CALLBACK_ERROR_REVOKED_CERT </i></b></dt> 
+<dd>The certificate has been revoked</dd> 
+<dt><b><i>GLOBUS_GSI_CALLBACK_ERROR_MIXING_DIFFERENT_PROXY_TYPES </i></b></dt> 
+<dd>The cert chain contains both legacy on RFC compliant proxies</dd> 
+<dt><b><i>GLOBUS_GSI_CALLBACK_ERROR_WITH_SIGNING_POLICY </i></b></dt> 
+<dd>Could not verify certificate chain against the signing policy for the issuing CA</dd> 
+<dt><b><i>GLOBUS_GSI_CALLBACK_ERROR_OLD_GAA </i></b></dt> 
+<dd>OldGAA error</dd> 
+<dt><b><i>GLOBUS_GSI_CALLBACK_ERROR_CALLBACK_DATA </i></b></dt> 
+<dd>Error with the callback data structure</dd> 
+<dt><b><i>GLOBUS_GSI_CALLBACK_ERROR_ERRNO </i></b></dt> 
+<dd>System error</dd> 
+<dt><b><i>GLOBUS_GSI_CALLBACK_ERROR_CERT_CHAIN </i></b></dt> 
+<dd>Error setting or getting the cert chain from callback data</dd> 
+<dt><b><i>GLOBUS_GSI_CALLBACK_ERROR_WITH_CALLBACK_DATA_INDEX </i></b></dt> 
+<dd>Error getting callback data index</dd> 
+<dt><b><i>GLOBUS_GSI_CALLBACK_ERROR_PROXY_PATH_LENGTH_EXCEEDED </i></b></dt> 
+<dd>Exceeded the path length specified in the proxy cert info extension</dd> 
+<dt><b><i>GLOBUS_GSI_CALLBACK_ERROR_LAST </i></b></dt> 
+<dd>Last marker - never used</dd>
+</dl> <h2>Author</h2>
 <p>Generated automatically by Doxygen for globus_gsi_callback from the source code.</p>
