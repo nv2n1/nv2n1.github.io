@@ -16277,12 +16277,12 @@
 {"id": 307346, "section": "3", "name": "globus_callout_error_with_hashtable", "url": "/docs/linux/man/3-globus_callout_error_with_hashtable/", "title": "globus_callout_error_with_hashtable(3)", "description": "Callout Constants –"}
 {"id": 307347, "section": "3", "name": "globus_callout_module", "url": "/docs/linux/man/3-globus_callout_module/", "title": "globus_callout_module(3)", "description": "Activation –"}
 {"id": 307348, "section": "3", "name": "globus_common_module", "url": "/docs/linux/man/3-globus_common_module/", "title": "globus_common_module(3)", "description": "globus_common.h –"}
-{"id": 307349, "section": "3", "name": "globus_error_type_errno", "url": "/docs/linux/man/3-globus_error_type_errno/", "title": "globus_error_type_errno(3)", "description": "Error Construction –"}
-{"id": 307350, "section": "3", "name": "globus_error_type_globus", "url": "/docs/linux/man/3-globus_error_type_globus/", "title": "globus_error_type_globus(3)", "description": "Error Construction –"}
-{"id": 307351, "section": "3", "name": "globus_error_type_gssapi", "url": "/docs/linux/man/3-globus_error_type_gssapi/", "title": "globus_error_type_gssapi(3)", "description": "Error Construction –"}
-{"id": 307352, "section": "3", "name": "globus_error_type_openssl", "url": "/docs/linux/man/3-globus_error_type_openssl/", "title": "globus_error_type_openssl(3)", "description": "Globus OpenSSL Error Object –"}
-{"id": 307353, "section": "3", "name": "globus_failure", "url": "/docs/linux/man/3-globus_failure/", "title": "globus_failure(3)", "description": "globus_types.h –"}
-{"id": 307354, "section": "3", "name": "globus_false", "url": "/docs/linux/man/3-globus_false/", "title": "globus_false(3)", "description": "globus_types.h –"}
+{"id": 307349, "section": "3", "name": "globus_error_type_errno", "url": "/docs/linux/man/3-globus_error_type_errno/", "title": "globus_error_type_errno(3)", "description": "globus_errno_error_object – Error Construction"}
+{"id": 307350, "section": "3", "name": "globus_error_type_globus", "url": "/docs/linux/man/3-globus_error_type_globus/", "title": "globus_error_type_globus(3)", "description": "globus_generic_error_object – Error Construction"}
+{"id": 307351, "section": "3", "name": "globus_error_type_gssapi", "url": "/docs/linux/man/3-globus_error_type_gssapi/", "title": "globus_error_type_gssapi(3)", "description": "globus_gssapi_error_object – Error Construction"}
+{"id": 307352, "section": "3", "name": "globus_error_type_openssl", "url": "/docs/linux/man/3-globus_error_type_openssl/", "title": "globus_error_type_openssl(3)", "description": "globus_openssl_error_object – Globus OpenSSL Error Object"}
+{"id": 307353, "section": "3", "name": "globus_failure", "url": "/docs/linux/man/3-globus_failure/", "title": "globus_failure(3)", "description": "globus_types.h – Common Primitive Types."}
+{"id": 307354, "section": "3", "name": "globus_false", "url": "/docs/linux/man/3-globus_false/", "title": "globus_false(3)", "description": "globus_types.h – Common Primitive Types."}
 {"id": 307355, "section": "3", "name": "globus_ftp_client_cmd_mask_all", "url": "/docs/linux/man/3-globus_ftp_client_cmd_mask_all/", "title": "globus_ftp_client_cmd_mask_all(3)", "description": "Plugins –"}
 {"id": 307356, "section": "3", "name": "globus_ftp_client_cmd_mask_buffer", "url": "/docs/linux/man/3-globus_ftp_client_cmd_mask_buffer/", "title": "globus_ftp_client_cmd_mask_buffer(3)", "description": "Plugins –"}
 {"id": 307357, "section": "3", "name": "globus_ftp_client_cmd_mask_control_establishment", "url": "/docs/linux/man/3-globus_ftp_client_cmd_mask_control_establishment/", "title": "globus_ftp_client_cmd_mask_control_establishment(3)", "description": "Plugins –"}
@@ -27873,39 +27873,39 @@
 {"id": 320644, "section": "3", "name": "globus_error_print_chain", "url": "/docs/linux/man/3-globus_error_print_chain/", "title": "globus_error_print_chain(3)", "description": "Error Handling Helpers –"}
 {"id": 320645, "section": "3", "name": "globus_error_print_friendly", "url": "/docs/linux/man/3-globus_error_print_friendly/", "title": "globus_error_print_friendly(3)", "description": "Error Handling Helpers –"}
 {"id": 320646, "section": "3", "name": "globus_error_print_friendly_t", "url": "/docs/linux/man/3-globus_error_print_friendly_t/", "title": "globus_error_print_friendly_t(3)", "description": "globus_error_generic.h –"}
-{"id": 320647, "section": "3", "name": "globus_error_set_cause", "url": "/docs/linux/man/3-globus_error_set_cause/", "title": "globus_error_set_cause(3)", "description": "Error Data Accessors and Modifiers –"}
-{"id": 320648, "section": "3", "name": "globus_error_set_long_desc", "url": "/docs/linux/man/3-globus_error_set_long_desc/", "title": "globus_error_set_long_desc(3)", "description": "Error Data Accessors and Modifiers –"}
-{"id": 320649, "section": "3", "name": "globus_error_set_short_desc", "url": "/docs/linux/man/3-globus_error_set_short_desc/", "title": "globus_error_set_short_desc(3)", "description": "Error Data Accessors and Modifiers –"}
-{"id": 320650, "section": "3", "name": "globus_error_set_source", "url": "/docs/linux/man/3-globus_error_set_source/", "title": "globus_error_set_source(3)", "description": "Error Data Accessors and Modifiers –"}
-{"id": 320651, "section": "3", "name": "globus_error_set_type", "url": "/docs/linux/man/3-globus_error_set_type/", "title": "globus_error_set_type(3)", "description": "Error Data Accessors and Modifiers –"}
+{"id": 320647, "section": "3", "name": "globus_error_set_cause", "url": "/docs/linux/man/3-globus_error_set_cause/", "title": "globus_error_set_cause(3)", "description": "globus_generic_error_accessor – Error Data Accessors and Modifiers"}
+{"id": 320648, "section": "3", "name": "globus_error_set_long_desc", "url": "/docs/linux/man/3-globus_error_set_long_desc/", "title": "globus_error_set_long_desc(3)", "description": "globus_generic_error_accessor – Error Data Accessors and Modifiers"}
+{"id": 320649, "section": "3", "name": "globus_error_set_short_desc", "url": "/docs/linux/man/3-globus_error_set_short_desc/", "title": "globus_error_set_short_desc(3)", "description": "globus_generic_error_accessor – Error Data Accessors and Modifiers"}
+{"id": 320650, "section": "3", "name": "globus_error_set_source", "url": "/docs/linux/man/3-globus_error_set_source/", "title": "globus_error_set_source(3)", "description": "globus_generic_error_accessor – Error Data Accessors and Modifiers"}
+{"id": 320651, "section": "3", "name": "globus_error_set_type", "url": "/docs/linux/man/3-globus_error_set_type/", "title": "globus_error_set_type(3)", "description": "globus_generic_error_accessor – Error Data Accessors and Modifiers"}
 {"id": 320652, "section": "3", "name": "globus_error_string-h", "url": "/docs/linux/man/3-globus_error_string-h/", "title": "globus_error_string-h(3)", "description": "globus_error_string.h –"}
-{"id": 320653, "section": "3", "name": "globus_error_v_construct_error", "url": "/docs/linux/man/3-globus_error_v_construct_error/", "title": "globus_error_v_construct_error(3)", "description": "Error Construction –"}
-{"id": 320654, "section": "3", "name": "globus_error_wrap_errno_error", "url": "/docs/linux/man/3-globus_error_wrap_errno_error/", "title": "globus_error_wrap_errno_error(3)", "description": "Error Handling Helpers –"}
-{"id": 320655, "section": "3", "name": "globus_error_wrap_gssapi_error", "url": "/docs/linux/man/3-globus_error_wrap_gssapi_error/", "title": "globus_error_wrap_gssapi_error(3)", "description": "Error Handling Helpers –"}
-{"id": 320656, "section": "3", "name": "globus_error_wrap_openssl_error", "url": "/docs/linux/man/3-globus_error_wrap_openssl_error/", "title": "globus_error_wrap_openssl_error(3)", "description": "Error Object Helper Functions –"}
-{"id": 320657, "section": "3", "name": "globus_eval_path", "url": "/docs/linux/man/3-globus_eval_path/", "title": "globus_eval_path(3)", "description": "Globus Common API –"}
+{"id": 320653, "section": "3", "name": "globus_error_v_construct_error", "url": "/docs/linux/man/3-globus_error_v_construct_error/", "title": "globus_error_v_construct_error(3)", "description": "globus_generic_error_object – Error Construction"}
+{"id": 320654, "section": "3", "name": "globus_error_wrap_errno_error", "url": "/docs/linux/man/3-globus_error_wrap_errno_error/", "title": "globus_error_wrap_errno_error(3)", "description": "globus_errno_error_utility – Error Handling Helpers"}
+{"id": 320655, "section": "3", "name": "globus_error_wrap_gssapi_error", "url": "/docs/linux/man/3-globus_error_wrap_gssapi_error/", "title": "globus_error_wrap_gssapi_error(3)", "description": "globus_gssapi_error_utility – Error Handling Helpers"}
+{"id": 320656, "section": "3", "name": "globus_error_wrap_openssl_error", "url": "/docs/linux/man/3-globus_error_wrap_openssl_error/", "title": "globus_error_wrap_openssl_error(3)", "description": "globus_openssl_error_utility – Error Object Helper Functions"}
+{"id": 320657, "section": "3", "name": "globus_eval_path", "url": "/docs/linux/man/3-globus_eval_path/", "title": "globus_eval_path(3)", "description": "globus_common – Globus Common API"}
 {"id": 320658, "section": "3", "name": "globus_extension-h", "url": "/docs/linux/man/3-globus_extension-h/", "title": "globus_extension-h(3)", "description": "globus_extension.h –"}
-{"id": 320659, "section": "3", "name": "globus_extension_activate", "url": "/docs/linux/man/3-globus_extension_activate/", "title": "globus_extension_activate(3)", "description": "globus_extension.h –"}
-{"id": 320660, "section": "3", "name": "globus_extension_lookup", "url": "/docs/linux/man/3-globus_extension_lookup/", "title": "globus_extension_lookup(3)", "description": "globus_extension.h –"}
-{"id": 320661, "section": "3", "name": "globus_extension_register_builtin", "url": "/docs/linux/man/3-globus_extension_register_builtin/", "title": "globus_extension_register_builtin(3)", "description": "globus_extension.h –"}
+{"id": 320659, "section": "3", "name": "globus_extension_activate", "url": "/docs/linux/man/3-globus_extension_activate/", "title": "globus_extension_activate(3)", "description": "globus_extension.h – Globus Extension Modules."}
+{"id": 320660, "section": "3", "name": "globus_extension_lookup", "url": "/docs/linux/man/3-globus_extension_lookup/", "title": "globus_extension_lookup(3)", "description": "globus_extension.h – Globus Extension Modules."}
+{"id": 320661, "section": "3", "name": "globus_extension_register_builtin", "url": "/docs/linux/man/3-globus_extension_register_builtin/", "title": "globus_extension_register_builtin(3)", "description": "globus_extension.h – Globus Extension Modules."}
 {"id": 320662, "section": "3", "name": "globus_fifo-h", "url": "/docs/linux/man/3-globus_fifo-h/", "title": "globus_fifo-h(3)", "description": "globus_fifo.h –"}
-{"id": 320663, "section": "3", "name": "globus_fifo", "url": "/docs/linux/man/3-globus_fifo/", "title": "globus_fifo(3)", "description": "FIFO Queue –"}
-{"id": 320664, "section": "3", "name": "globus_fifo_convert_to_list", "url": "/docs/linux/man/3-globus_fifo_convert_to_list/", "title": "globus_fifo_convert_to_list(3)", "description": "FIFO Queue –"}
-{"id": 320665, "section": "3", "name": "globus_fifo_copy", "url": "/docs/linux/man/3-globus_fifo_copy/", "title": "globus_fifo_copy(3)", "description": "FIFO Queue –"}
-{"id": 320666, "section": "3", "name": "globus_fifo_dequeue", "url": "/docs/linux/man/3-globus_fifo_dequeue/", "title": "globus_fifo_dequeue(3)", "description": "FIFO Queue –"}
-{"id": 320667, "section": "3", "name": "globus_fifo_destroy", "url": "/docs/linux/man/3-globus_fifo_destroy/", "title": "globus_fifo_destroy(3)", "description": "FIFO Queue –"}
-{"id": 320668, "section": "3", "name": "globus_fifo_destroy_all", "url": "/docs/linux/man/3-globus_fifo_destroy_all/", "title": "globus_fifo_destroy_all(3)", "description": "FIFO Queue –"}
-{"id": 320669, "section": "3", "name": "globus_fifo_empty", "url": "/docs/linux/man/3-globus_fifo_empty/", "title": "globus_fifo_empty(3)", "description": "FIFO Queue –"}
-{"id": 320670, "section": "3", "name": "globus_fifo_enqueue", "url": "/docs/linux/man/3-globus_fifo_enqueue/", "title": "globus_fifo_enqueue(3)", "description": "FIFO Queue –"}
-{"id": 320671, "section": "3", "name": "globus_fifo_init", "url": "/docs/linux/man/3-globus_fifo_init/", "title": "globus_fifo_init(3)", "description": "FIFO Queue –"}
-{"id": 320672, "section": "3", "name": "globus_fifo_move", "url": "/docs/linux/man/3-globus_fifo_move/", "title": "globus_fifo_move(3)", "description": "FIFO Queue –"}
-{"id": 320673, "section": "3", "name": "globus_fifo_peek", "url": "/docs/linux/man/3-globus_fifo_peek/", "title": "globus_fifo_peek(3)", "description": "FIFO Queue –"}
-{"id": 320674, "section": "3", "name": "globus_fifo_remove", "url": "/docs/linux/man/3-globus_fifo_remove/", "title": "globus_fifo_remove(3)", "description": "FIFO Queue –"}
-{"id": 320675, "section": "3", "name": "globus_fifo_size", "url": "/docs/linux/man/3-globus_fifo_size/", "title": "globus_fifo_size(3)", "description": "FIFO Queue –"}
-{"id": 320676, "section": "3", "name": "globus_fifo_t", "url": "/docs/linux/man/3-globus_fifo_t/", "title": "globus_fifo_t(3)", "description": "FIFO Queue –"}
-{"id": 320677, "section": "3", "name": "globus_fifo_tail_peek", "url": "/docs/linux/man/3-globus_fifo_tail_peek/", "title": "globus_fifo_tail_peek(3)", "description": "FIFO Queue –"}
+{"id": 320663, "section": "3", "name": "globus_fifo", "url": "/docs/linux/man/3-globus_fifo/", "title": "globus_fifo(3)", "description": "globus_fifo – FIFO Queue"}
+{"id": 320664, "section": "3", "name": "globus_fifo_convert_to_list", "url": "/docs/linux/man/3-globus_fifo_convert_to_list/", "title": "globus_fifo_convert_to_list(3)", "description": "globus_fifo – FIFO Queue"}
+{"id": 320665, "section": "3", "name": "globus_fifo_copy", "url": "/docs/linux/man/3-globus_fifo_copy/", "title": "globus_fifo_copy(3)", "description": "globus_fifo – FIFO Queue"}
+{"id": 320666, "section": "3", "name": "globus_fifo_dequeue", "url": "/docs/linux/man/3-globus_fifo_dequeue/", "title": "globus_fifo_dequeue(3)", "description": "globus_fifo – FIFO Queue"}
+{"id": 320667, "section": "3", "name": "globus_fifo_destroy", "url": "/docs/linux/man/3-globus_fifo_destroy/", "title": "globus_fifo_destroy(3)", "description": "globus_fifo – FIFO Queue"}
+{"id": 320668, "section": "3", "name": "globus_fifo_destroy_all", "url": "/docs/linux/man/3-globus_fifo_destroy_all/", "title": "globus_fifo_destroy_all(3)", "description": "globus_fifo – FIFO Queue"}
+{"id": 320669, "section": "3", "name": "globus_fifo_empty", "url": "/docs/linux/man/3-globus_fifo_empty/", "title": "globus_fifo_empty(3)", "description": "globus_fifo – FIFO Queue"}
+{"id": 320670, "section": "3", "name": "globus_fifo_enqueue", "url": "/docs/linux/man/3-globus_fifo_enqueue/", "title": "globus_fifo_enqueue(3)", "description": "globus_fifo – FIFO Queue"}
+{"id": 320671, "section": "3", "name": "globus_fifo_init", "url": "/docs/linux/man/3-globus_fifo_init/", "title": "globus_fifo_init(3)", "description": "globus_fifo – FIFO Queue"}
+{"id": 320672, "section": "3", "name": "globus_fifo_move", "url": "/docs/linux/man/3-globus_fifo_move/", "title": "globus_fifo_move(3)", "description": "globus_fifo – FIFO Queue"}
+{"id": 320673, "section": "3", "name": "globus_fifo_peek", "url": "/docs/linux/man/3-globus_fifo_peek/", "title": "globus_fifo_peek(3)", "description": "globus_fifo – FIFO Queue"}
+{"id": 320674, "section": "3", "name": "globus_fifo_remove", "url": "/docs/linux/man/3-globus_fifo_remove/", "title": "globus_fifo_remove(3)", "description": "globus_fifo – FIFO Queue"}
+{"id": 320675, "section": "3", "name": "globus_fifo_size", "url": "/docs/linux/man/3-globus_fifo_size/", "title": "globus_fifo_size(3)", "description": "globus_fifo – FIFO Queue"}
+{"id": 320676, "section": "3", "name": "globus_fifo_t", "url": "/docs/linux/man/3-globus_fifo_t/", "title": "globus_fifo_t(3)", "description": "globus_fifo – FIFO Queue"}
+{"id": 320677, "section": "3", "name": "globus_fifo_tail_peek", "url": "/docs/linux/man/3-globus_fifo_tail_peek/", "title": "globus_fifo_tail_peek(3)", "description": "globus_fifo – FIFO Queue"}
 {"id": 320678, "section": "3", "name": "globus_ftp_client-h", "url": "/docs/linux/man/3-globus_ftp_client-h/", "title": "globus_ftp_client-h(3)", "description": "globus_ftp_client.h – GridFTP Client."}
-{"id": 320679, "section": "3", "name": "globus_ftp_client_abort", "url": "/docs/linux/man/3-globus_ftp_client_abort/", "title": "globus_ftp_client_abort(3)", "description": "FTP Operations –"}
+{"id": 320679, "section": "3", "name": "globus_ftp_client_abort", "url": "/docs/linux/man/3-globus_ftp_client_abort/", "title": "globus_ftp_client_abort(3)", "description": "globus_ftp_client_operations – FTP Operations"}
 {"id": 320680, "section": "3", "name": "globus_ftp_client_activation", "url": "/docs/linux/man/3-globus_ftp_client_activation/", "title": "globus_ftp_client_activation(3)", "description": "Activation –"}
 {"id": 320681, "section": "3", "name": "globus_ftp_client_api", "url": "/docs/linux/man/3-globus_ftp_client_api/", "title": "globus_ftp_client_api(3)", "description": "Globus FTP Client API –"}
 {"id": 320682, "section": "3", "name": "globus_ftp_client_chgrp", "url": "/docs/linux/man/3-globus_ftp_client_chgrp/", "title": "globus_ftp_client_chgrp(3)", "description": ""}
