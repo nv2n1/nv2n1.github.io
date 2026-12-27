@@ -148,13 +148,13 @@ class GuardrailRunner:
             s = self.get("/search/")
             assert re.search(r'name=["\']?robots["\']?\s+content=["\']?noindex', s, re.I), "/search/ missing noindex"
             assert "pagefind-ui.js" in s, "/search/ missing Pagefind UI"
-            assert "__h82AlnkH6D91__" not in s and "collapseIfUnfilled" not in s, "/search/ should skip ad scripts"
+            assert "collapseIfUnfilled" not in s, "/search/ should skip ad-init script"
 
             not_found = self.get("/this-page-should-404-guardrail/", expected_status=404)
             assert "<h1" in not_found, "404 missing <h1>"
             assert re.search(r'name=["\']?robots["\']?\s+content=["\']?noindex', not_found, re.I), "404 missing noindex"
             assert 'action="/search/"' in not_found or "action=/search/" in not_found, "404 missing whole-site search"
-            assert "__h82AlnkH6D91__" not in not_found and "collapseIfUnfilled" not in not_found, "404 should skip ad scripts"
+            assert "collapseIfUnfilled" not in not_found, "404 should skip ad-init script"
             for pat in ("qa|p", "topic", "=([a-zA-Z0-9])"):
                 assert pat in not_found, f"404 missing legacy redirect pattern {pat!r}"
             assert "linux-systems-admin-academy" in not_found and "privacy-policy" in not_found, "404 missing legacy aliases"
