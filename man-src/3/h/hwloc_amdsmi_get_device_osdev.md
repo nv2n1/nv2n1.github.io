@@ -1,0 +1,40 @@
+---
+title: "hwloc_amdsmi_get_device_osdev(3)"
+name: "hwloc_amdsmi_get_device_osdev"
+section: "3"
+letter: "h"
+url: "/docs/linux/man/3-hwloc_amdsmi_get_device_osdev/"
+description: "hwlocality_amdsmi – Interoperability with the AMD SMI Management Library"
+---
+
+<p>hwlocality_amdsmi – Interoperability with the AMD SMI Management Library</p> <h2>SYNOPSIS</h2>
+<h3>Functions</h3><pre><code>int hwloc_amdsmi_get_device_cpuset (hwloc_topology_t topology, amdsmi_processor_handle proc, hwloc_cpuset_t set)
+hwloc_obj_t hwloc_amdsmi_get_device_osdev_by_index (hwloc_topology_t topology, uint32_t hip_id)
+hwloc_obj_t hwloc_amdsmi_get_device_osdev (hwloc_topology_t topology, amdsmi_processor_handle proc)</code></pre><h2>Detailed Description</h2>
+<p>This interface offers ways to retrieve topology information about devices managed by the AMD SMI Management Library.</p> <h2>Function Documentation</h2> <h3>int hwloc_amdsmi_get_device_cpuset (<b>hwloc_topology_t</b> topology, amdsmi_processor_handle proc, <b>hwloc_cpuset_t</b> set) [inline]</h3>
+<p>Get the CPU set of logical processors that are physically close to AMD GPU device whose index is dv_ind. Store in set the CPU-set describing the locality of the AMD GPU device whose processor handle is proc.</p>
+
+<p>Topology topology and device dv_ind must match the local machine. I/O devices detection and the ROCm SMI component are not needed in the topology.</p>
+
+<p>The function only returns the locality of the device. If more information about the device is needed, OS objects should be used instead, see <b>hwloc_amdsmi_get_device_osdev()</b> and <b>hwloc_amdsmi_get_device_osdev_by_index()</b>.</p>
+
+<p>This function is currently only implemented in a meaningful way for Linux; other systems will simply get the cpuset of the entire topology.</p>
+
+<p><b>Returns</b></p>
+<p>0 on success.</p>
+<p>-1 on error, for instance if device information could not be found.</p> <h3><b>hwloc_obj_t</b> hwloc_amdsmi_get_device_osdev (<b>hwloc_topology_t</b> topology, amdsmi_processor_handle proc) [inline]</h3>
+<p>Get the hwloc OS device object corresponding to AMD GPU device, whose processor handle is proc.</p>
+<p><b>Returns</b></p>
+<p>The hwloc OS device object that describes the given AMD GPU, whose processor handle is proc.</p>
+<p>NULL if none could be found.</p> <p>Topology topology and processor handle proc must match the local machine. I/O devices detection and the RSMI component must be enabled in the topology. If not, the locality of the object may still be found using <b>hwloc_amdsmi_get_device_cpuset()</b>.</p>
+
+<p><b>Note</b></p>
+<p>The corresponding hwloc PCI device may be found by looking at the result parent pointer (unless PCI devices are filtered out).</p> <h3><b>hwloc_obj_t</b> hwloc_amdsmi_get_device_osdev_by_index (<b>hwloc_topology_t</b> topology, uint32_t hip_id) [inline]</h3>
+<p>Get the hwloc OS device object corresponding to the AMD GPU device whose HIP index is hip_id.</p>
+<p><b>Returns</b></p>
+<p>The hwloc OS device object describing the AMD GPU device whose HIP index is hip_id.</p>
+<p>NULL if none could be found.</p> <p>The topology topology does not necessarily have to match the current machine. For instance the topology may be an XML import of a remote host. I/O devices detection and the RSMI component must be enabled in the topology.</p>
+
+<p><b>Note</b></p>
+<p>The corresponding PCI device object can be obtained by looking at the OS device parent object (unless PCI devices are filtered out).</p> <h2>Author</h2>
+<p>Generated automatically by Doxygen for Hardware Locality (hwloc) from the source code.</p>
