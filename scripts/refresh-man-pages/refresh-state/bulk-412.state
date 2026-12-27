@@ -1,0 +1,6 @@
+# bulk-412.state - 5 changed (5 updated, 0 added, 6555 lines)
+3:globus_ftp_client_error_t
+3:globus_ftp_client_exists
+3:globus_ftp_client_extended_get
+3:globus_ftp_client_extended_put
+3:globus_ftp_client_extended_third_party_transfer
