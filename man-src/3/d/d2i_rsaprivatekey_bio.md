@@ -1,0 +1,121 @@
+---
+title: "d2i_RSAPrivateKey_bio(3)"
+name: "d2i_rsaprivatekey_bio"
+section: "3"
+letter: "d"
+url: "/docs/linux/man/3-d2i_rsaprivatekey_bio/"
+description: "d2i_DSAPrivateKey, d2i_DSAPrivateKey_bio, d2i_DSAPrivateKey_fp, d2i_DSAPublicKey, d2i_DSA_PUBKEY, d2i_DSA_PUBKEY_bio, d2i_DSA_PUBKEY_fp, d2i_DSAparams, d2i_RSAPrivateKey, d2i_RSAPrivateKey_bio, d2i_RSAPrivateKey_fp, d2i_RSAPublicKey, d2i_RSAPublicKey_bio, d2i_RSAPublicKey_fp, d2i_RSA_PUBKEY, d2i_RSA_PUBKEY_bio, d2i_RSA_PUBKEY_fp, d2i_DHparams, d2i_DHparams_bio, d2i_DHparams_fp, d2i_ECParameters, d2i_ECPrivateKey, d2i_ECPrivateKey_bio, d2i_ECPrivateKey_fp, d2i_EC_PUBKEY, d2i_EC_PUBKEY_bio, d2i_EC_PUBKEY_fp, i2d_RSAPrivateKey, i2d_RSAPrivateKey_bio, i2d_RSAPrivateKey_fp, i2d_RSAPublicKey, i2d_RSAPublicKey_bio, i2d_RSAPublicKey_fp, i2d_RSA_PUBKEY, i2d_RSA_PUBKEY_bio, i2d_RSA_PUBKEY_fp, i2d_DHparams, i2d_DHparams_bio, i2d_DHparams_fp, i2d_DSAPrivateKey, i2d_DSAPrivateKey_bio, i2d_DSAPrivateKey_fp, i2d_DSAPublicKey, i2d_DSA_PUBKEY, i2d_DSA_PUBKEY_bio, i2d_DSA_PUBKEY_fp, i2d_DSAparams, i2d_ECParameters, i2d_ECPrivateKey, i2d_ECPrivateKey_bio, i2d_ECPrivateKey_fp, i2d_EC_PUBKEY, i2d_EC_PUBKEY_bio, i2d_EC_PUBKEY_fp – DEPRECATED"
+---
+
+<p>d2i_DSAPrivateKey, d2i_DSAPrivateKey_bio, d2i_DSAPrivateKey_fp, d2i_DSAPublicKey, d2i_DSA_PUBKEY, d2i_DSA_PUBKEY_bio, d2i_DSA_PUBKEY_fp, d2i_DSAparams, d2i_RSAPrivateKey, d2i_RSAPrivateKey_bio, d2i_RSAPrivateKey_fp, d2i_RSAPublicKey, d2i_RSAPublicKey_bio, d2i_RSAPublicKey_fp, d2i_RSA_PUBKEY, d2i_RSA_PUBKEY_bio, d2i_RSA_PUBKEY_fp, d2i_DHparams, d2i_DHparams_bio, d2i_DHparams_fp, d2i_ECParameters, d2i_ECPrivateKey, d2i_ECPrivateKey_bio, d2i_ECPrivateKey_fp, d2i_EC_PUBKEY, d2i_EC_PUBKEY_bio, d2i_EC_PUBKEY_fp, i2d_RSAPrivateKey, i2d_RSAPrivateKey_bio, i2d_RSAPrivateKey_fp, i2d_RSAPublicKey, i2d_RSAPublicKey_bio, i2d_RSAPublicKey_fp, i2d_RSA_PUBKEY, i2d_RSA_PUBKEY_bio, i2d_RSA_PUBKEY_fp, i2d_DHparams, i2d_DHparams_bio, i2d_DHparams_fp, i2d_DSAPrivateKey, i2d_DSAPrivateKey_bio, i2d_DSAPrivateKey_fp, i2d_DSAPublicKey, i2d_DSA_PUBKEY, i2d_DSA_PUBKEY_bio, i2d_DSA_PUBKEY_fp, i2d_DSAparams, i2d_ECParameters, i2d_ECPrivateKey, i2d_ECPrivateKey_bio, i2d_ECPrivateKey_fp, i2d_EC_PUBKEY, i2d_EC_PUBKEY_bio, i2d_EC_PUBKEY_fp - DEPRECATED</p> <h2>SYNOPSIS</h2>
+<p>The following functions have been deprecated since OpenSSL 3.0, and can be hidden entirely by defining OPENSSL_API_COMPAT with a suitable version value, see openssl_user_macros(7):</p><pre><code> TYPE *d2i_TYPEPrivateKey(TYPE **a, const unsigned char **ppin, long length);
+ TYPE *d2i_TYPEPrivateKey_bio(BIO *bp, TYPE **a);
+ TYPE *d2i_TYPEPrivateKey_fp(FILE *fp, TYPE **a);
+ TYPE *d2i_TYPEPublicKey(TYPE **a, const unsigned char **ppin, long length);
+ TYPE *d2i_TYPEPublicKey_bio(BIO *bp, TYPE **a);
+ TYPE *d2i_TYPEPublicKey_fp(FILE *fp, TYPE **a);
+ TYPE *d2i_TYPEparams(TYPE **a, const unsigned char **ppin, long length);
+ TYPE *d2i_TYPEparams_bio(BIO *bp, TYPE **a);
+ TYPE *d2i_TYPEparams_fp(FILE *fp, TYPE **a);
+ TYPE *d2i_TYPE_PUBKEY(TYPE **a, const unsigned char **ppin, long length);
+ TYPE *d2i_TYPE_PUBKEY_bio(BIO *bp, TYPE **a);
+ TYPE *d2i_TYPE_PUBKEY_fp(FILE *fp, TYPE **a);
+ int i2d_TYPEPrivateKey(const TYPE *a, unsigned char **ppout);
+ int i2d_TYPEPrivateKey(TYPE *a, unsigned char **ppout);
+ int i2d_TYPEPrivateKey_fp(FILE *fp, const TYPE *a);
+ int i2d_TYPEPrivateKey_fp(FILE *fp, TYPE *a);
+ int i2d_TYPEPrivateKey_bio(BIO *bp, const TYPE *a);
+ int i2d_TYPEPrivateKey_bio(BIO *bp, TYPE *a);
+ int i2d_TYPEPublicKey(const TYPE *a, unsigned char **ppout);
+ int i2d_TYPEPublicKey(TYPE *a, unsigned char **ppout);
+ int i2d_TYPEPublicKey_fp(FILE *fp, const TYPE *a);
+ int i2d_TYPEPublicKey_fp(FILE *fp, TYPE *a);
+ int i2d_TYPEPublicKey_bio(BIO *bp, const TYPE *a);
+ int i2d_TYPEPublicKey_bio(BIO *bp, TYPE *a);
+ int i2d_TYPEparams(const TYPE *a, unsigned char **ppout);
+ int i2d_TYPEparams(TYPE *a, unsigned char **ppout);
+ int i2d_TYPEparams_fp(FILE *fp, const TYPE *a);
+ int i2d_TYPEparams_fp(FILE *fp, TYPE *a);
+ int i2d_TYPEparams_bio(BIO *bp, const TYPE *a);
+ int i2d_TYPEparams_bio(BIO *bp, TYPE *a);
+ int i2d_TYPE_PUBKEY(const TYPE *a, unsigned char **ppout);
+ int i2d_TYPE_PUBKEY(TYPE *a, unsigned char **ppout);
+ int i2d_TYPE_PUBKEY_fp(FILE *fp, const TYPE *a);
+ int i2d_TYPE_PUBKEY_fp(FILE *fp, TYPE *a);
+ int i2d_TYPE_PUBKEY_bio(BIO *bp, const TYPE *a);
+ int i2d_TYPE_PUBKEY_bio(BIO *bp, TYPE *a);</code></pre><h2>DESCRIPTION</h2>
+<p>All functions described here are deprecated. Please use <b>OSSL_DECODER</b>(3) instead of the <b>d2i</b> functions and <b>OSSL_ENCODER</b>(3) instead of the <b>i2d</b> functions. See &quot;Migration&quot; below.</p>
+<p>In the description here, <b><i>TYPE</i></b><b></b> is used a placeholder for any of the OpenSSL datatypes, such as <b>RSA</b>. The function parameters <i>ppin</i> and <i>ppout</i> are generally either both named <i>pp</i> in the headers, or <i>in</i> and <i>out</i>.</p>
+<p>All the functions here behave the way that's described in <b>d2i_X509</b>(3).</p>
+<p>Please note that not all functions in the synopsis are available for all key types. For example, there are no <b>d2i_RSAparams()</b> or <b>i2d_RSAparams()</b>, because the PKCS#1 <b>RSA</b> structure doesn't include any key parameters.</p>
+<p><b>d2i_</b><b><i>TYPE</i></b><b>PrivateKey</b>() and derivates thereof decode DER encoded <b><i>TYPE</i></b><b></b> private key data organized in a type specific structure.</p>
+<p><b>d2i_</b><b><i>TYPE</i></b><b>PublicKey</b>() and derivates thereof decode DER encoded <b><i>TYPE</i></b><b></b> public key data organized in a type specific structure.</p>
+<p><b>d2i_</b><b><i>TYPE</i></b><b>params</b>() and derivates thereof decode DER encoded <b><i>TYPE</i></b><b></b> key parameters organized in a type specific structure.</p>
+<p><b>d2i_</b><b><i>TYPE</i></b><b>_PUBKEY</b>() and derivates thereof decode DER encoded <b><i>TYPE</i></b><b></b> public key data organized in a <b>SubjectPublicKeyInfo</b> structure.</p>
+<p><b>i2d_</b><b><i>TYPE</i></b><b>PrivateKey</b>() and derivates thereof encode the private key <b><i>TYPE</i></b><b></b> data into a type specific DER encoded structure.</p>
+<p><b>i2d_</b><b><i>TYPE</i></b><b>PublicKey</b>() and derivates thereof encode the public key <b><i>TYPE</i></b><b></b> data into a type specific DER encoded structure.</p>
+<p><b>i2d_</b><b><i>TYPE</i></b><b>params</b>() and derivates thereof encode the <b><i>TYPE</i></b><b></b> key parameters data into a type specific DER encoded structure.</p>
+<p><b>i2d_</b><b><i>TYPE</i></b><b>_PUBKEY</b>() and derivates thereof encode the public key <b><i>TYPE</i></b><b></b> data into a DER encoded <b>SubjectPublicKeyInfo</b> structure.</p>
+<p>For example, <b>d2i_RSAPrivateKey()</b> and <b>d2i_RSAPublicKey()</b> expects the structure defined by PKCS#1. Similarly, <b>i2d_RSAPrivateKey()</b> and <b>i2d_RSAPublicKey()</b> produce DER encoded string organized according to PKCS#1.</p> <h3>Migration</h3>
+<p>Migration from the diverse <b><i>TYPE</i></b><b></b>s requires using corresponding new OpenSSL types. For all <b></b><b><i>TYPE</i></b><b></b>s described here, the corresponding new type is <b>EVP_PKEY</b>. The rest of this section assumes that this has been done, exactly how to do that is described elsewhere.</p>
+<p>There are two migration paths:</p>
+<ul> <li>Replace <b>d2i_</b><b><i>TYPE</i></b><b>PrivateKey()</b> with <b>d2i_PrivateKey</b>(3), <b>d2i_</b><b><i>TYPE</i></b><b>PublicKey()</b> with <b>d2i_PublicKey</b>(3), <b>d2i_</b><b><i>TYPE</i></b><b>params()</b> with <b>d2i_KeyParams</b>(3), <b>d2i_</b><b><i>TYPE</i></b><b>_PUBKEY()</b> with <b>d2i_PUBKEY</b>(3), <b>i2d_</b><b><i>TYPE</i></b><b>PrivateKey()</b> with <b>i2d_PrivateKey</b>(3), <b>i2d_</b><b><i>TYPE</i></b><b>PublicKey()</b> with <b>i2d_PublicKey</b>(3), <b>i2d_</b><b><i>TYPE</i></b><b>params()</b> with <b>i2d_KeyParams</b>(3), <b>i2d_</b><b><i>TYPE</i></b><b>_PUBKEY()</b> with <b>i2d_PUBKEY</b>(3). A caveat is that <b>i2d_PrivateKey</b>(3) may output a DER encoded PKCS#8 outermost structure instead of the type specific structure, and that <b>d2i_PrivateKey</b>(3) recognises and unpacks a PKCS#8 structures.</li> <li>Use <b>OSSL_DECODER</b>(3) and <b>OSSL_ENCODER</b>(3). How to migrate is described below. All those descriptions assume that the key to be encoded is in the variable <i>pkey</i>.</li>
+</ul>
+<p><i>Migrating </i><b><i>i2d</i></b><i> functions to </i><b><i>OSSL_ENCODER</i></b></p>
+<p>The exact <b>OSSL_ENCODER</b>(3) output is driven by arguments rather than by function names. The sample code to get DER encoded output in a type specific structure is uniform, the only things that vary are the selection of what part of the <b>EVP_PKEY</b> should be output, and the structure. The <b>i2d</b> functions names can therefore be translated into two variables, <i>selection</i> and <i>structure</i> as follows:</p>
+<dl> 
+<dt><b>i2d_</b><b><i>TYPE</i></b><b>PrivateKey</b>() translates into:</dt> 
+<dd> <pre> int selection = EVP_PKEY_KEYPAIR;
+ const char *structure = &quot;type-specific&quot;;
+    </pre> </dd> 
+<dt><b>i2d_</b><b><i>TYPE</i></b><b>PublicKey</b>() translates into:</dt> 
+<dd> <pre> int selection = EVP_PKEY_PUBLIC_KEY;
+ const char *structure = &quot;type-specific&quot;;
+    </pre> </dd> 
+<dt><b>i2d_</b><b><i>TYPE</i></b><b>params</b>() translates into:</dt> 
+<dd> <pre> int selection = EVP_PKEY_PARAMETERS;
+ const char *structure = &quot;type-specific&quot;;
+    </pre> </dd> 
+<dt><b>i2d_</b><b><i>TYPE</i></b><b>_PUBKEY</b>() translates into:</dt> 
+<dd> <pre> int selection = EVP_PKEY_PUBLIC_KEY;
+ const char *structure = &quot;SubjectPublicKeyInfo&quot;;
+    </pre> </dd>
+</dl>
+<p>The following sample code does the rest of the work:</p>
+
+<pre> unsigned char *p = buffer;     /* |buffer| is supplied by the caller */
+ size_t len = buffer_size;      /* assumed be the size of |buffer| */
+ OSSL_ENCODER_CTX *ctx =
+     OSSL_ENCODER_CTX_new_for_pkey(pkey, selection, &quot;DER&quot;, structure,
+                                   NULL, NULL);
+ if (ctx == NULL) {
+     /* fatal error handling */
+ }
+ if (OSSL_ENCODER_CTX_get_num_encoders(ctx) == 0) {
+     OSSL_ENCODER_CTX_free(ctx);
+     /* non-fatal error handling */
+ }
+ if (!OSSL_ENCODER_to_data(ctx, &amp;p, &amp;len)) {
+     OSSL_ENCODER_CTX_free(ctx);
+     /* error handling */
+ }
+ OSSL_ENCODER_CTX_free(ctx);
+</pre> <h2>NOTES</h2>
+<p>The letters <b>i</b> and <b>d</b> in <b>i2d_</b><b><i>TYPE</i></b>() stand for &quot;internal&quot; (that is, an internal C structure) and &quot;DER&quot; respectively. So <b>i2d_</b><b><i>TYPE</i></b><b></b>() converts from internal to DER.</p>
+<p>The functions can also understand <b>BER</b> forms.</p>
+<p>The actual TYPE structure passed to <b>i2d_</b><b><i>TYPE</i></b>() must be a valid populated <b></b><b><i>TYPE</i></b><b></b> structure -- it <b>cannot</b> simply be fed with an empty structure such as that returned by <b>TYPE_new()</b>.</p>
+<p>The encoded data is in binary form and may contain embedded zeros. Therefore, any FILE pointers or BIOs should be opened in binary mode. Functions such as <b>strlen()</b> will <b>not</b> return the correct length of the encoded structure.</p>
+<p>The ways that <i>*ppin</i> and <i>*ppout</i> are incremented after the operation can trap the unwary. See the <b>WARNINGS</b> section in <b>d2i_X509</b>(3) for some common errors. The reason for this-auto increment behaviour is to reflect a typical usage of ASN1 functions: after one structure is encoded or decoded another will be processed after it.</p>
+<p>The following points about the data types might be useful:</p>
+<dl> 
+<dt><b>DSA_PUBKEY</b></dt> 
+<dd>Represents a DSA public key using a <b>SubjectPublicKeyInfo</b> structure.</dd> 
+<dt><b>DSAPublicKey</b>, <b>DSAPrivateKey</b></dt> 
+<dd>Use a non-standard OpenSSL format and should be avoided; use <b>DSA_PUBKEY</b>, <b>PEM_write_PrivateKey</b>(3), or similar instead.</dd>
+</dl> <h2>RETURN VALUES</h2>
+<p><b>d2i_</b><b><i>TYPE</i></b>(), <b>d2i_</b><b><i>TYPE</i></b><b>_bio</b>() and <b>d2i_</b><b><i>TYPE</i></b><b>_fp</b>() return a valid <b></b><b><i>TYPE</i></b><b></b> structure or NULL if an error occurs. If the &quot;reuse&quot; capability has been used with a valid structure being passed in via <i>a</i>, then the object is freed in the event of error and <i>*a</i> is set to NULL.</p>
+<p><b>i2d_</b><b><i>TYPE</i></b>() returns the number of bytes successfully encoded or a negative value if an error occurs.</p>
+<p><b>i2d_</b><b><i>TYPE</i></b><b>_bio</b>() and <b>i2d_</b><b><i>TYPE</i></b><b>_fp</b>() return 1 for success and 0 if an error occurs.</p> <h2>SEE ALSO</h2>
+<p><b>OSSL_ENCODER</b>(3), <b>OSSL_DECODER</b>(3), <b>d2i_PrivateKey</b>(3), <b>d2i_PublicKey</b>(3), <b>d2i_KeyParams</b>(3), <b>d2i_PUBKEY</b>(3), <b>i2d_PrivateKey</b>(3), <b>i2d_PublicKey</b>(3), <b>i2d_KeyParams</b>(3), <b>i2d_PUBKEY</b>(3)</p> <h2>COPYRIGHT</h2>
+<p>Copyright 2020-2025 The OpenSSL Project Authors. All Rights Reserved.</p>
+<p>Licensed under the Apache License 2.0 (the &quot;License&quot;). You may not use this file except in compliance with the License. You can obtain a copy in the file LICENSE in the source distribution or at &lt;https://www.openssl.org/source/license.html&gt;.</p>
