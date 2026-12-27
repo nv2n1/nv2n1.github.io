@@ -1,0 +1,176 @@
+---
+title: "seccomp_rule_add_exact(3)"
+name: "seccomp_rule_add_exact"
+section: "3"
+letter: "s"
+url: "/docs/linux/man/3-seccomp_rule_add_exact/"
+description: "seccomp_rule_add, seccomp_rule_add_exact – Add a seccomp filter rule"
+---
+
+<p>seccomp_rule_add, seccomp_rule_add_exact – Add a seccomp filter rule</p> <h2>SYNOPSIS</h2>
+<pre><code>#include &lt;seccomp.h&gt;
+typedef void * scmp_filter_ctx;
+int SCMP_SYS(syscall_name);
+struct scmp_arg_cmp SCMP_CMP(unsigned int arg,
+                             enum scmp_compare op, ...);
+struct scmp_arg_cmp SCMP_A0(enum scmp_compare op, ...);
+struct scmp_arg_cmp SCMP_A1(enum scmp_compare op, ...);
+struct scmp_arg_cmp SCMP_A2(enum scmp_compare op, ...);
+struct scmp_arg_cmp SCMP_A3(enum scmp_compare op, ...);
+struct scmp_arg_cmp SCMP_A4(enum scmp_compare op, ...);
+struct scmp_arg_cmp SCMP_A5(enum scmp_compare op, ...);
+struct scmp_arg_cmp SCMP_CMP64(unsigned int arg,
+                             enum scmp_compare op, ...);
+struct scmp_arg_cmp SCMP_A0_64(enum scmp_compare op, ...);
+struct scmp_arg_cmp SCMP_A1_64(enum scmp_compare op, ...);
+struct scmp_arg_cmp SCMP_A2_64(enum scmp_compare op, ...);
+struct scmp_arg_cmp SCMP_A3_64(enum scmp_compare op, ...);
+struct scmp_arg_cmp SCMP_A4_64(enum scmp_compare op, ...);
+struct scmp_arg_cmp SCMP_A5_64(enum scmp_compare op, ...);
+struct scmp_arg_cmp SCMP_CMP32(unsigned int arg,
+                             enum scmp_compare op, ...);
+struct scmp_arg_cmp SCMP_A0_32(enum scmp_compare op, ...);
+struct scmp_arg_cmp SCMP_A1_32(enum scmp_compare op, ...);
+struct scmp_arg_cmp SCMP_A2_32(enum scmp_compare op, ...);
+struct scmp_arg_cmp SCMP_A3_32(enum scmp_compare op, ...);
+struct scmp_arg_cmp SCMP_A4_32(enum scmp_compare op, ...);
+struct scmp_arg_cmp SCMP_A5_32(enum scmp_compare op, ...);
+int seccomp_rule_add(scmp_filter_ctx ctx, uint32_t action,
+                     int syscall, unsigned int arg_cnt, ...);
+int seccomp_rule_add_exact(scmp_filter_ctx ctx, uint32_t action,
+                           int syscall, unsigned int arg_cnt, ...);
+int seccomp_rule_add_array(scmp_filter_ctx ctx,
+                           uint32_t action, int syscall,
+                           unsigned int arg_cnt,
+                           const struct scmp_arg_cmp *arg_array);
+int seccomp_rule_add_exact_array(scmp_filter_ctx ctx,
+                                 uint32_t action, int syscall,
+                                 unsigned int arg_cnt,
+                                 const struct scmp_arg_cmp *arg_array);
+Link with -lseccomp.</code></pre><h2>DESCRIPTION</h2>
+<p>The <b>seccomp_rule_add</b>(), <b>seccomp_rule_add_array</b>(), <b>seccomp_rule_add_exact</b>(), and <b>seccomp_rule_add_exact_array</b>() functions all add a new filter rule to the current seccomp filter. The <b>seccomp_rule_add</b>() and <b>seccomp_rule_add_array</b>() functions will make a &quot;best effort&quot; to add the rule as specified, but may alter the rule slightly due to architecture specifics (e.g. internal rewriting of multiplexed syscalls, like socket and ipc functions on x86). The <b>seccomp_rule_add_exact</b>() and <b>seccomp_rule_add_exact_array</b>() functions will attempt to add the rule exactly as specified so it may behave differently on different architectures. While it does not guarantee a exact filter ruleset, <b>seccomp_rule_add</b>() and <b>seccomp_rule_add_array</b>() do guarantee the same behavior regardless of the architecture.</p>
+<p>The newly added filter rule does not take effect until the entire filter is loaded into the kernel using <b>seccomp_load</b>(3). When adding rules to a filter, it is important to consider the impact of previously loaded filters; see the <b>seccomp_load</b>(3) documentation for more information.</p>
+<p>All of the filter rules supplied by the calling application are combined into a union, with additional logic to eliminate redundant syscall filters. For example, if a rule is added which allows a given syscall with a specific set of argument values and later a rule is added which allows the same syscall regardless the argument values then the first, more specific rule, is effectively dropped from the filter by the second more generic rule.</p>
+<p>The <b>SCMP_CMP</b>(), <b>SCMP_CMP64</b>(), <b>SCMP_A{0-5}</b>(), and <b>SCMP_A{0-5}_64</b>() macros generate a scmp_arg_cmp structure for use with the above functions. The <b>SCMP_CMP</b>() and <b>SCMP_CMP64</b>() macros allows the caller to specify an arbitrary argument along with the comparison operator, 64-bit mask, and 64-bit datum values where the <b>SCMP_A{0-5}</b>() and <b>SCMP_A{0-5}_64</b>() macros are specific to a certain argument.</p>
+<p>The <b>SCMP_CMP32</b>() and <b>SCMP_A{0-5}_32</b>() macros are similar to the variants above, but they take 32-bit mask and 32-bit datum values.</p>
+<p>It is recommended that whenever possible developers avoid using the <b>SCMP_CMP</b>() and <b>SCMP_A{0-5}</b>() macros and use the variants which are explicitly 32 or 64-bit. This should help eliminate problems caused by an unwanted sign extension of negative datum values.</p>
+<p>If syscall argument comparisons are included in the filter rule, all of the comparisons must be true for the rule to match.</p>
+<p>When adding syscall argument comparisons to the filter it is important to remember that while it is possible to have multiple comparisons in a single rule, you can only compare each argument once in a single rule. In other words, you can not have multiple comparisons of the 3rd syscall argument in a single rule.</p>
+<p>In a filter containing multiple architectures, it is an error to add a filter rule for a syscall that does not exist in all of the filter's architectures.</p>
+<p>While it is possible to specify the <i>syscall</i> value directly using the standard <b>__NR_syscall</b> values, in order to ensure proper operation across multiple architectures it is highly recommended to use the <b>SCMP_SYS</b>() macro instead. See the EXAMPLES section below. It is also important to remember that regardless of the architectures present in the filter, the syscall numbers used in filter rules are interpreted in the context of the native architecture.</p>
+<p>Starting with Linux v4.8, there may be a need to create a rule with a syscall value of -1 to allow tracing programs to skip a syscall invocation; in order to create a rule with a -1 syscall value it is necessary to first set the <b>SCMP_FLTATR_API_TSKIP</b> attribute. See <b>seccomp_attr_set</b>(3) for more information.</p>
+<p>The filter context <i>ctx</i> is the value returned by the call to <b>seccomp_init</b>(3).</p>
+<p>Valid <i>action</i> values are as follows:</p>
+<dl> 
+<dt><b>SCMP_ACT_KILL</b></dt> 
+<dd>The thread will be killed by the kernel when it calls a syscall that matches the filter rule.</dd> 
+<dt><b>SCMP_ACT_KILL_PROCESS</b></dt> 
+<dd>The process will be killed by the kernel when it calls a syscall that matches the filter rule.</dd> 
+<dt><b>SCMP_ACT_TRAP</b></dt> 
+<dd>The thread will throw a SIGSYS signal when it calls a syscall that matches the filter rule.</dd> 
+<dt><b>SCMP_ACT_ERRNO(uint16_t errno)</b></dt> 
+<dd>The thread will receive a return value of <i>errno</i> when it calls a syscall that matches the filter rule.</dd> 
+<dt><b>SCMP_ACT_TRACE(uint16_t msg_num)</b></dt> 
+<dd>If the thread is being traced and the tracing process specified the <b>PTRACE_O_TRACESECCOMP</b> option in the call to <b><a href="/docs/linux/man/2-ptrace/">ptrace</a></b>(2), the tracing process will be notified, via <b>PTRACE_EVENT_SECCOMP</b> , and the value provided in <i>msg_num</i> can be retrieved using the <b>PTRACE_GETEVENTMSG</b> option.</dd> 
+<dt><b>SCMP_ACT_LOG</b></dt> 
+<dd>The seccomp filter will have no effect on the thread calling the syscall if it matches the filter rule but the syscall will be logged.</dd> 
+<dt><b>SCMP_ACT_ALLOW</b></dt> 
+<dd>The seccomp filter will have no effect on the thread calling the syscall if it matches the filter rule.</dd> 
+<dt><b>SCMP_ACT_NOTIFY</b></dt> 
+<dd>A monitoring process will be notified when a process running the seccomp filter calls a syscall that matches the filter rule. The process that invokes the syscall waits in the kernel until the monitoring process has responded via <b>seccomp_notify_respond (3)</b> . <p>When a filter utilizing <b>SCMP_ACT_NOTIFY</b> is loaded into the kernel, the kernel generates a notification fd that must be used to communicate between the monitoring process and the process(es) being filtered. See <b>seccomp_notify_fd (3)</b> for more information.</p>  </dd>
+</dl>
+<p>Valid comparison <i>op</i> values are as follows:</p>
+<dl> 
+<dt><b>SCMP_CMP_NE</b></dt> 
+<dd>Matches when the argument value is not equal to the datum value, example: <p>SCMP_CMP( <i>arg</i> , SCMP_CMP_NE , <i>datum</i> )</p> </dd> 
+<dt><b>SCMP_CMP_LT</b></dt> 
+<dd>Matches when the argument value is less than the datum value, example: <p>SCMP_CMP( <i>arg</i> , SCMP_CMP_LT , <i>datum</i> )</p> </dd> 
+<dt><b>SCMP_CMP_LE</b></dt> 
+<dd>Matches when the argument value is less than or equal to the datum value, example: <p>SCMP_CMP( <i>arg</i> , SCMP_CMP_LE , <i>datum</i> )</p> </dd> 
+<dt><b>SCMP_CMP_EQ</b></dt> 
+<dd>Matches when the argument value is equal to the datum value, example: <p>SCMP_CMP( <i>arg</i> , SCMP_CMP_EQ , <i>datum</i> )</p> </dd> 
+<dt><b>SCMP_CMP_GE</b></dt> 
+<dd>Matches when the argument value is greater than or equal to the datum value, example: <p>SCMP_CMP( <i>arg</i> , SCMP_CMP_GE , <i>datum</i> )</p> </dd> 
+<dt><b>SCMP_CMP_GT</b></dt> 
+<dd>Matches when the argument value is greater than the datum value, example: <p>SCMP_CMP( <i>arg</i> , SCMP_CMP_GT , <i>datum</i> )</p> </dd> 
+<dt><b>SCMP_CMP_MASKED_EQ</b></dt> 
+<dd>Matches when the masked argument value is equal to the masked datum value, example: <p>SCMP_CMP( <i>arg</i> , SCMP_CMP_MASKED_EQ , <i>mask</i> , <i>datum</i> )</p> </dd>
+</dl> <h2>RETURN VALUE</h2>
+<p>The <b>SCMP_SYS</b>() macro returns a value suitable for use as the <i>syscall</i> value in the <b>seccomp_rule_add*</b>() functions. In a similar manner, the <b>SCMP_CMP</b>() and <b>SCMP_A*</b>() macros return values suitable for use as argument comparisons in the <b>seccomp_rule_add</b>() and <b>seccomp_rule_add_exact</b>() functions.</p>
+<p>The <b>seccomp_rule_add</b>(), <b>seccomp_rule_add_array</b>(), <b>seccomp_rule_add_exact</b>(), and <b>seccomp_rule_add_exact_array</b>() functions return zero on success or one of the following error codes on failure:</p>
+<dl> 
+<dt><b>-EDOM</b></dt> 
+<dd>Architecture specific failure.</dd> 
+<dt><b>-EEXIST</b></dt> 
+<dd>The rule already exists.</dd> 
+<dt><b>-EACCES</b></dt> 
+<dd>The rule conflicts with the filter (for example, the rule <i>action</i> equals the default action of the filter).</dd> 
+<dt><b>-EFAULT</b></dt> 
+<dd>Internal libseccomp failure.</dd> 
+<dt><b>-EINVAL</b></dt> 
+<dd>Invalid input, either the context or architecture token is invalid.</dd> 
+<dt><b>-ENOMEM</b></dt> 
+<dd>The library was unable to allocate enough memory.</dd> 
+<dt><b>-EOPNOTSUPP</b></dt> 
+<dd>The library doesn't support the particular operation.</dd>
+</dl> <h2>EXAMPLES</h2>
+<pre>#include &lt;fcntl.h&gt;
+#include &lt;seccomp.h&gt;
+#include &lt;sys/stat.h&gt;
+#include &lt;sys/types.h&gt;
+#include &lt;stddef.h&gt;
+#define BUF_SIZE	256
+int main(int argc, char *argv[])
+{
+	int rc = -1;
+	scmp_filter_ctx ctx;
+	struct scmp_arg_cmp arg_cmp[] = { SCMP_A0(SCMP_CMP_EQ, 2) };
+	int fd;
+	unsigned char buf[BUF_SIZE];
+	ctx = seccomp_init(SCMP_ACT_KILL);
+	if (ctx == NULL)
+		goto out;
+	/* ... */
+	fd = open(&quot;file.txt&quot;, 0);
+	/* ... */
+	rc = seccomp_rule_add(ctx, SCMP_ACT_ALLOW, SCMP_SYS(close), 0);
+	if (rc &lt; 0)
+		goto out;
+	rc = seccomp_rule_add(ctx, SCMP_ACT_ALLOW, SCMP_SYS(exit_group), 0);
+	if (rc &lt; 0)
+		goto out;
+	rc = seccomp_rule_add(ctx, SCMP_ACT_ALLOW, SCMP_SYS(exit), 0);
+	if (rc &lt; 0)
+		goto out;
+	rc = seccomp_rule_add(ctx, SCMP_ACT_ALLOW, SCMP_SYS(read), 3,
+			      SCMP_A0(SCMP_CMP_EQ, fd),
+			      SCMP_A1(SCMP_CMP_EQ, (scmp_datum_t)buf),
+			      SCMP_A2(SCMP_CMP_LE, BUF_SIZE));
+	if (rc &lt; 0)
+		goto out;
+	rc = seccomp_rule_add(ctx, SCMP_ACT_ALLOW, SCMP_SYS(write), 1,
+			      SCMP_CMP(0, SCMP_CMP_EQ, fd));
+	if (rc &lt; 0)
+		goto out;
+	rc = seccomp_rule_add_array(ctx, SCMP_ACT_ALLOW, SCMP_SYS(write), 1,
+			            arg_cmp);
+	if (rc &lt; 0)
+		goto out;
+	rc = seccomp_load(ctx);
+	if (rc &lt; 0)
+		goto out;
+	/* ... */
+out:
+	seccomp_release(ctx);
+	return -rc;
+}</pre> <h2>NOTES</h2>
+<p>While the seccomp filter can be generated independent of the kernel, kernel support is required to load and enforce the seccomp filter generated by libseccomp.</p>
+<p>The libseccomp project site, with more information and the source code repository, can be found at https://github.com/seccomp/libseccomp. This tool, as well as the libseccomp library, is currently under development, please report any bugs at the project site or directly to the author.</p> <h2>BUGS</h2>
+<p>The runtime behavior of seccomp filters is dependent upon the kernel version, the processor architecture, and other libraries including libc. This could affect the return code of a seccomp filter.</p>
+
+<dl> 
+<dt><b>*</b></dt> 
+<dd>PowerPC glibc will not return a negative number when the <b>getpid()</b> syscall is invoked. If a seccomp filter has been created where <b>getpid()</b> will return a negative number from the kernel, then PowerPC glibc will return the absolute value of the errno. In this case, it is very difficult for an application to distinguish between the errno and a valid pid.  </dd>
+</dl> <h2>AUTHOR</h2>
+<p>Paul Moore &lt;paul@paul-moore.com&gt;</p> <h2>SEE ALSO</h2>
+<p><b>seccomp_syscall_resolve_name_rewrite</b>(3), <b>seccomp_syscall_priority</b>(3), <b>seccomp_load</b>(3), <b>seccomp_attr_set</b>(3)</p>
