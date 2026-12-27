@@ -6879,7 +6879,7 @@
 {"id": 297927, "section": "1", "name": "lzegrep", "url": "/docs/linux/man/1-lzegrep/", "title": "lzegrep(1)", "description": "xzgrep – search compressed files for a regular expression"}
 {"id": 297928, "section": "1", "name": "lzfgrep", "url": "/docs/linux/man/1-lzfgrep/", "title": "lzfgrep(1)", "description": "xzgrep – search compressed files for a regular expression"}
 {"id": 297929, "section": "1", "name": "lzgrep", "url": "/docs/linux/man/1-lzgrep/", "title": "lzgrep(1)", "description": "xzgrep – search compressed files for a regular expression"}
-{"id": 297930, "section": "1", "name": "lzip", "url": "/docs/linux/man/1-lzip/", "title": "lzip(1)", "description": "plzip – reduces the size of files"}
+{"id": 297930, "section": "1", "name": "lzip", "url": "/docs/linux/man/1-lzip/", "title": "lzip(1)", "description": "lzip – reduces the size of files"}
 {"id": 297931, "section": "1", "name": "lziprecover", "url": "/docs/linux/man/1-lziprecover/", "title": "lziprecover(1)", "description": "lziprecover – recovers data from damaged lzip files"}
 {"id": 297932, "section": "1", "name": "lzless", "url": "/docs/linux/man/1-lzless/", "title": "lzless(1)", "description": "xzless, lzless – view xz or lzma compressed (text) files"}
 {"id": 297933, "section": "1", "name": "lzma", "url": "/docs/linux/man/1-lzma/", "title": "lzma(1)", "description": "xz, unxz, xzcat, lzma, unlzma, lzcat – Compress or decompress .xz and .lzma files"}
@@ -6911,7 +6911,7 @@
 {"id": 297959, "section": "1", "name": "mailq", "url": "/docs/linux/man/1-mailq/", "title": "mailq(1)", "description": "sendmail – Postfix to Sendmail compatibility interface"}
 {"id": 297960, "section": "1", "name": "mailq-postfix", "url": "/docs/linux/man/1-mailq-postfix/", "title": "mailq-postfix(1)", "description": "sendmail – Postfix to Sendmail compatibility interface"}
 {"id": 297961, "section": "1", "name": "mailq-sendmail", "url": "/docs/linux/man/1-mailq-sendmail/", "title": "mailq-sendmail(1)", "description": "mailq – print the mail queue"}
-{"id": 297962, "section": "1", "name": "mailstat", "url": "/docs/linux/man/1-mailstat/", "title": "mailstat(1)", "description": "mailstat"}
+{"id": 297962, "section": "1", "name": "mailstat", "url": "/docs/linux/man/1-mailstat/", "title": "mailstat(1)", "description": "mailstat – shows mail-arrival statistics"}
 {"id": 297963, "section": "1", "name": "mailtool", "url": "/docs/linux/man/1-mailtool/", "title": "mailtool(1)", "description": "mailtool – Process mailboxes"}
 {"id": 297964, "section": "1", "name": "mailutil", "url": "/docs/linux/man/1-mailutil/", "title": "mailutil(1)", "description": "mailutil – mail utility program"}
 {"id": 297965, "section": "1", "name": "mailutils", "url": "/docs/linux/man/1-mailutils/", "title": "mailutils(1)", "description": "mailutils – Mailutils multi-purpose tool"}
@@ -7935,7 +7935,7 @@
 {"id": 298985, "section": "1", "name": "newsx-newsq", "url": "/docs/linux/man/1-newsx-newsq/", "title": "newsx-newsq(1)", "description": "newsq – list news server outgoing queue"}
 {"id": 298986, "section": "1", "name": "newuidmap", "url": "/docs/linux/man/1-newuidmap/", "title": "newuidmap(1)", "description": "newuidmap – set the uid mapping of a user namespace"}
 {"id": 298987, "section": "1", "name": "next", "url": "/docs/linux/man/1-next/", "title": "next(1)", "description": "next – show the next message"}
-{"id": 298988, "section": "1", "name": "nf", "url": "/docs/linux/man/1-nf/", "title": "nf(1)", "description": "col1 .. col9, NF – awk and print a column (based on the name of the program, 1-9)"}
+{"id": 298988, "section": "1", "name": "nf", "url": "/docs/linux/man/1-nf/", "title": "nf(1)", "description": "fmt-ptrn – A simple template system"}
 {"id": 298989, "section": "1", "name": "nfanon", "url": "/docs/linux/man/1-nfanon/", "title": "nfanon(1)", "description": "nfanon – netflow anonymisation"}
 {"id": 298990, "section": "1", "name": "nfcapd", "url": "/docs/linux/man/1-nfcapd/", "title": "nfcapd(1)", "description": "nfcapd – netflow capture daemon"}
 {"id": 298991, "section": "1", "name": "nfdump", "url": "/docs/linux/man/1-nfdump/", "title": "nfdump(1)", "description": "nfdump – netflow display and analyze program"}
