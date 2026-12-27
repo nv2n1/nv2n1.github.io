@@ -24250,24 +24250,24 @@
 {"id": 315437, "section": "3", "name": "brlapi_leaveraw", "url": "/docs/linux/man/3-brlapi_leaveraw/", "title": "brlapi_leaveraw(3)", "description": "brlapi_deprecated – Deprecated names"}
 {"id": 315438, "section": "3", "name": "brlapi_leaverawmode", "url": "/docs/linux/man/3-brlapi_leaverawmode/", "title": "brlapi_leaverawmode(3)", "description": "brlapi_driverspecific – Driver-Specific modes"}
 {"id": 315439, "section": "3", "name": "brlapi_leavetty", "url": "/docs/linux/man/3-brlapi_leavetty/", "title": "brlapi_leavetty(3)", "description": "brlapi_deprecated – Deprecated names"}
-{"id": 315440, "section": "3", "name": "brlapi_leavettymode", "url": "/docs/linux/man/3-brlapi_leavettymode/", "title": "brlapi_leavettymode(3)", "description": "Entering & leaving tty mode –"}
-{"id": 315441, "section": "3", "name": "brlapi_libcerrno", "url": "/docs/linux/man/3-brlapi_libcerrno/", "title": "brlapi_libcerrno(3)", "description": "Error handling –"}
-{"id": 315442, "section": "3", "name": "brlapi_nerr", "url": "/docs/linux/man/3-brlapi_nerr/", "title": "brlapi_nerr(3)", "description": "Error handling –"}
-{"id": 315443, "section": "3", "name": "brlapi_openconnection", "url": "/docs/linux/man/3-brlapi_openconnection/", "title": "brlapi_openconnection(3)", "description": "Connecting to BrlAPI –"}
-{"id": 315444, "section": "3", "name": "brlapi_packettype_t", "url": "/docs/linux/man/3-brlapi_packettype_t/", "title": "brlapi_packettype_t(3)", "description": "Error handling –"}
-{"id": 315445, "section": "3", "name": "brlapi_packet_t", "url": "/docs/linux/man/3-brlapi_packet_t/", "title": "brlapi_packet_t(3)", "description": "brlapi_packet_t –"}
-{"id": 315446, "section": "3", "name": "brlapi_perror", "url": "/docs/linux/man/3-brlapi_perror/", "title": "brlapi_perror(3)", "description": "Error handling –"}
+{"id": 315440, "section": "3", "name": "brlapi_leavettymode", "url": "/docs/linux/man/3-brlapi_leavettymode/", "title": "brlapi_leavettymode(3)", "description": "brlapi_tty – Entering & leaving tty mode"}
+{"id": 315441, "section": "3", "name": "brlapi_libcerrno", "url": "/docs/linux/man/3-brlapi_libcerrno/", "title": "brlapi_libcerrno(3)", "description": "brlapi_error – Error handling"}
+{"id": 315442, "section": "3", "name": "brlapi_nerr", "url": "/docs/linux/man/3-brlapi_nerr/", "title": "brlapi_nerr(3)", "description": "brlapi_error – Error handling"}
+{"id": 315443, "section": "3", "name": "brlapi_openconnection", "url": "/docs/linux/man/3-brlapi_openconnection/", "title": "brlapi_openconnection(3)", "description": "brlapi_connection – Connecting to BrlAPI"}
+{"id": 315444, "section": "3", "name": "brlapi_packettype_t", "url": "/docs/linux/man/3-brlapi_packettype_t/", "title": "brlapi_packettype_t(3)", "description": "brlapi_error – Error handling"}
+{"id": 315445, "section": "3", "name": "brlapi_packet_t", "url": "/docs/linux/man/3-brlapi_packet_t/", "title": "brlapi_packet_t(3)", "description": "brlapi_packet_t"}
+{"id": 315446, "section": "3", "name": "brlapi_perror", "url": "/docs/linux/man/3-brlapi_perror/", "title": "brlapi_perror(3)", "description": "brlapi_error – Error handling"}
 {"id": 315447, "section": "3", "name": "brlapi_protocol-h", "url": "/docs/linux/man/3-brlapi_protocol-h/", "title": "brlapi_protocol-h(3)", "description": "brlapi_protocol.h –"}
-{"id": 315448, "section": "3", "name": "brlapi_protocol", "url": "/docs/linux/man/3-brlapi_protocol/", "title": "brlapi_protocol(3)", "description": "BrlAPI's protocol –"}
-{"id": 315449, "section": "3", "name": "brlapi_rangetype_all", "url": "/docs/linux/man/3-brlapi_rangetype_all/", "title": "brlapi_rangetype_all(3)", "description": "Reading key presses –"}
-{"id": 315450, "section": "3", "name": "brlapi_rangetype_code", "url": "/docs/linux/man/3-brlapi_rangetype_code/", "title": "brlapi_rangetype_code(3)", "description": "Reading key presses –"}
-{"id": 315451, "section": "3", "name": "brlapi_rangetype_command", "url": "/docs/linux/man/3-brlapi_rangetype_command/", "title": "brlapi_rangetype_command(3)", "description": "Reading key presses –"}
-{"id": 315452, "section": "3", "name": "brlapi_rangetype_key", "url": "/docs/linux/man/3-brlapi_rangetype_key/", "title": "brlapi_rangetype_key(3)", "description": "Reading key presses –"}
-{"id": 315453, "section": "3", "name": "brlapi_rangetype_t", "url": "/docs/linux/man/3-brlapi_rangetype_t/", "title": "brlapi_rangetype_t(3)", "description": "Reading key presses –"}
-{"id": 315454, "section": "3", "name": "brlapi_rangetype_type", "url": "/docs/linux/man/3-brlapi_rangetype_type/", "title": "brlapi_rangetype_type(3)", "description": "Reading key presses –"}
-{"id": 315455, "section": "3", "name": "brlapi_range_t", "url": "/docs/linux/man/3-brlapi_range_t/", "title": "brlapi_range_t(3)", "description": "brlapi_range_t –"}
-{"id": 315456, "section": "3", "name": "brlapi_readkey", "url": "/docs/linux/man/3-brlapi_readkey/", "title": "brlapi_readkey(3)", "description": "Reading key presses –"}
-{"id": 315457, "section": "3", "name": "brlapi_readpacket", "url": "/docs/linux/man/3-brlapi_readpacket/", "title": "brlapi_readpacket(3)", "description": "BrlAPI's protocol –"}
+{"id": 315448, "section": "3", "name": "brlapi_protocol", "url": "/docs/linux/man/3-brlapi_protocol/", "title": "brlapi_protocol(3)", "description": "brlapi_protocol – BrlAPI's protocol"}
+{"id": 315449, "section": "3", "name": "brlapi_rangetype_all", "url": "/docs/linux/man/3-brlapi_rangetype_all/", "title": "brlapi_rangetype_all(3)", "description": "brlapi_keys – Reading key presses"}
+{"id": 315450, "section": "3", "name": "brlapi_rangetype_code", "url": "/docs/linux/man/3-brlapi_rangetype_code/", "title": "brlapi_rangetype_code(3)", "description": "brlapi_keys – Reading key presses"}
+{"id": 315451, "section": "3", "name": "brlapi_rangetype_command", "url": "/docs/linux/man/3-brlapi_rangetype_command/", "title": "brlapi_rangetype_command(3)", "description": "brlapi_keys – Reading key presses"}
+{"id": 315452, "section": "3", "name": "brlapi_rangetype_key", "url": "/docs/linux/man/3-brlapi_rangetype_key/", "title": "brlapi_rangetype_key(3)", "description": "brlapi_keys – Reading key presses"}
+{"id": 315453, "section": "3", "name": "brlapi_rangetype_t", "url": "/docs/linux/man/3-brlapi_rangetype_t/", "title": "brlapi_rangetype_t(3)", "description": "brlapi_keys – Reading key presses"}
+{"id": 315454, "section": "3", "name": "brlapi_rangetype_type", "url": "/docs/linux/man/3-brlapi_rangetype_type/", "title": "brlapi_rangetype_type(3)", "description": "brlapi_keys – Reading key presses"}
+{"id": 315455, "section": "3", "name": "brlapi_range_t", "url": "/docs/linux/man/3-brlapi_range_t/", "title": "brlapi_range_t(3)", "description": "brlapi_range_t"}
+{"id": 315456, "section": "3", "name": "brlapi_readkey", "url": "/docs/linux/man/3-brlapi_readkey/", "title": "brlapi_readkey(3)", "description": "brlapi_keys – Reading key presses"}
+{"id": 315457, "section": "3", "name": "brlapi_readpacket", "url": "/docs/linux/man/3-brlapi_readpacket/", "title": "brlapi_readpacket(3)", "description": "brlapi_protocol – BrlAPI's protocol"}
 {"id": 315458, "section": "3", "name": "brlapi_readpacketcontent", "url": "/docs/linux/man/3-brlapi_readpacketcontent/", "title": "brlapi_readpacketcontent(3)", "description": "brlapi_protocol – BrlAPI's protocol"}
 {"id": 315459, "section": "3", "name": "brlapi_readpacketheader", "url": "/docs/linux/man/3-brlapi_readpacketheader/", "title": "brlapi_readpacketheader(3)", "description": "brlapi_protocol – BrlAPI's protocol"}
 {"id": 315460, "section": "3", "name": "brlapi_recvraw", "url": "/docs/linux/man/3-brlapi_recvraw/", "title": "brlapi_recvraw(3)", "description": "brlapi_driverspecific – Driver-Specific modes"}

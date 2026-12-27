@@ -1,0 +1,18 @@
+# bulk-399.state - 17 changed (17 updated, 0 added, 5145 lines)
+3:brlapi_leavettymode
+3:brlapi_libcerrno
+3:brlapi_nerr
+3:brlapi_openconnection
+3:brlapi_packet_t
+3:brlapi_packettype_t
+3:brlapi_perror
+3:brlapi_protocol
+3:brlapi_range_t
+3:brlapi_rangetype_all
+3:brlapi_rangetype_code
+3:brlapi_rangetype_command
+3:brlapi_rangetype_key
+3:brlapi_rangetype_t
+3:brlapi_rangetype_type
+3:brlapi_readkey
+3:brlapi_readpacket
