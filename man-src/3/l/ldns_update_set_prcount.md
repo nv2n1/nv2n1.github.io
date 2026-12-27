@@ -5,38 +5,28 @@ name: "ldns_update_set_prcount"
 section: "3"
 letter: "l"
 url: "/docs/linux/man/3-ldns_update_set_prcount/"
-description: "ldns_update_set_zocount, ldns_update_set_prcount, ldns_update_set_upcount, ldns_update_set_adcount"
+description: "ldns_update_set_zocount, ldns_update_set_prcount, ldns_update_set_upcount, ldns_update_set_adcount – set the update packet counters"
 ---
 
-<p> ldns_update_set_zocount, ldns_update_set_prcount, ldns_update_set_upcount, ldns_update_set_adcount </p>
-<h2>SYNOPSIS</h2>
-<p> #include &lt;stdint.h&gt;<br/>
- #include &lt;stdbool.h&gt; </p>
-<p> #include &lt;ldns/ldns.h&gt; </p>
-<p>&nbsp;ldns_update_set_zocount(); </p>
-<p> void ldns_update_set_prcount(ldns_pkt *p, uint16_t c); </p>
-<p> void ldns_update_set_upcount(ldns_pkt *p, uint16_t c); </p>
-<p> void ldns_update_set_adcount(ldns_pkt *p, uint16_t c); </p>
-<h2>DESCRIPTION</h2>
-<dl>
-<dt> <i>ldns_update_set_zocount</i>()</dt></dl>
-<dl>
-<dt> <i>ldns_update_set_prcount</i>()</dt>
-<dd>Set the pr count .br <code>p</code>: the packet .br <code>c</code>: the pr count to set</dd></dl>
-<dl>
-<dt> <i>ldns_update_set_upcount</i>()</dt>
-<dd>Set the up count .br <code>p</code>: the packet .br <code>c</code>: the up count to set</dd></dl>
-<dl>
-<dt> <i>ldns_update_set_adcount</i>()</dt>
-<dd>Set the ad count .br <code>p</code>: the packet .br <code>c</code>: the ad count to set</dd></dl>
-<h2>AUTHOR</h2>
-<p> The ldns team at NLnet Labs. Which consists out of Jelte Jansen and Miek Gieben. </p>
-<h2>REPORTING BUGS</h2>
-<p> Please report bugs to ldns-team [at] nlnetlabs.nl or in our bugzilla at <a rel="nofollow" href="http://www.nlnetlabs.nl/bugs/index.html">http://www.nlnetlabs.nl/bugs/index.html</a> </p>
-<h2>COPYRIGHT</h2>
-<p> Copyright (c) 2004 &#8211; 2006 NLnet Labs. </p>
-<p> Licensed under the BSD License. There is NO warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. </p>
-<h2>SEE ALSO</h2>
-<p> <i>ldns_update_pkt_new</i>. And <code>perldoc Net::DNS</code>, <code>RFC1034</code>, <code>RFC1035</code>, <code>RFC4033</code>, <code>RFC4034</code> and <code>RFC4035</code>.</p>
-<h2>REMARKS</h2>
-<p> This manpage was automaticly generated from the ldns source code by use of Doxygen and some perl. </p>
+<p>ldns_update_set_zocount, ldns_update_set_prcount, ldns_update_set_upcount, ldns_update_set_adcount – set the update packet counters</p>
+ <h2>SYNOPSIS</h2>
+<pre><code>#include &lt;stdint.h&gt;
+#include &lt;stdbool.h&gt;
+#include &lt;ldns/ldns.h&gt;
+ldns_update_set_zocount();
+void ldns_update_set_prcount(ldns_pkt *p, uint16_t c);
+void ldns_update_set_upcount(ldns_pkt *p, uint16_t c);
+void ldns_update_set_adcount(ldns_pkt *p, uint16_t c);</code></pre><h2>DESCRIPTION</h2>
+<p><i>ldns_update_set_zocount</i>()</p>
+<p><i>ldns_update_set_prcount</i>() Set the pr count <br/> <b>p</b>: the packet <br/> <b>c</b>: the pr count to set</p>
+<p><i>ldns_update_set_upcount</i>() Set the up count <br/> <b>p</b>: the packet <br/> <b>c</b>: the up count to set</p>
+<p><i>ldns_update_set_adcount</i>() Set the ad count <br/> <b>p</b>: the packet <br/> <b>c</b>: the ad count to set</p> <h2>AUTHOR</h2>
+<p>The ldns team at NLnet Labs.</p>
+ <h2>REPORTING BUGS</h2>
+<p>Please report bugs to dns-team@nlnetlabs.nl or on GitHub at https://github.com/NLnetLabs/ldns/issues</p>
+ <h2>COPYRIGHT</h2>
+<p>Copyright (c) 2004 - 2006 NLnet Labs.</p>
+<p>Licensed under the BSD License. There is NO warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.</p>
+ <h2>SEE ALSO</h2>
+<p><i>ldns_update_pkt_new</i>. And <b>perldoc Net::DNS</b>, <b>RFC1034</b>, <b>RFC1035</b>, <b>RFC4033</b>, <b>RFC4034</b> and <b>RFC4035</b>.</p> <h2>REMARKS</h2>
+<p>This manpage was automatically generated from the ldns source code.</p>
