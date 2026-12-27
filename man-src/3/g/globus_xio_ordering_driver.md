@@ -5,17 +5,14 @@ name: "globus_xio_ordering_driver"
 section: "3"
 letter: "g"
 url: "/docs/linux/man/3-globus_xio_ordering_driver/"
-description: "Globus XIO ORDERING Driver –"
+description: "globus_xio_ordering_driver – Globus XIO ORDERING Driver"
 ---
 
-<p> Globus XIO ORDERING Driver &#8211; </p>
-<h3>Modules</h3>
-<p> <code>Opening/Closing</code> </p>
-<p> <code>Reading/Writing</code> </p>
-<p> <code>Env Variables</code> </p>
-<p> <code>Attributes and Cntls</code> </p>
-<p> <code>Types</code> </p>
-<p> <code>Error Types</code> </p>
-<h2>Detailed Description</h2>
-<h2>Author</h2>
-<p> Generated automatically by Doxygen for globus_xio from the source code. </p>
+<p>globus_xio_ordering_driver – Globus XIO ORDERING Driver</p>
+<p> <br/> - Globus XIO ORDERING Driver.</p>
+ <h2>SYNOPSIS</h2>
+<h3>Topics</h3><p>Opening/Closing Opening/Closing. Reading/Writing Reading/Writing. Env Variables Env Variables. Attributes and Cntls Attributes and Cntls. Types Types. Error Types Error Types.</p><h2>Detailed Description</h2>
+<p>Globus XIO ORDERING Driver.</p>
+
+ <h2>Author</h2>
+<p>Generated automatically by Doxygen for globus_xio from the source code.</p>
