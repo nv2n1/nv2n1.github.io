@@ -1,0 +1,79 @@
+---
+title: "XML::NamespaceSupport(3)"
+name: "xml-namespacesupport"
+section: "3"
+letter: "x"
+url: "/docs/linux/man/3-xml-namespacesupport/"
+description: "XML::NamespaceSupport – a simple generic namespace support class"
+---
+
+<p>XML::NamespaceSupport – A simple generic namespace processor</p> <h2>VERSION</h2>
+<p>version 1.12</p> <h2>SYNOPSIS</h2>
+<pre><code>  use XML::NamespaceSupport;
+  my $nsup = XML::NamespaceSupport-&gt;new;
+  # add a new empty context
+  $nsup-&gt;push_context;
+  # declare a few prefixes
+  $nsup-&gt;declare_prefix($prefix1, $uri1);
+  $nsup-&gt;declare_prefix($prefix2, $uri2);
+  # the same shorter
+  $nsup-&gt;declare_prefixes($prefix1 =&gt; $uri1, $prefix2 =&gt; $uri2);
+  # get a single prefix for a URI (randomly)
+  $prefix = $nsup-&gt;get_prefix($uri);
+  # get all prefixes for a URI (probably better)
+  @prefixes = $nsup-&gt;get_prefixes($uri);
+  # get all prefixes in scope
+  @prefixes = $nsup-&gt;get_prefixes();
+  # get all prefixes that were declared for the current scope
+  @prefixes = $nsup-&gt;get_declared_prefixes;
+  # get a URI for a given prefix
+  $uri = $nsup-&gt;get_uri($prefix);
+  # get info on a qname (java-ish way, it's a bit weird)
+  ($ns_uri, $local_name, $qname) = $nsup-&gt;process_name($qname, $is_attr);
+  # the same, more perlish
+  ($ns_uri, $prefix, $local_name) = $nsup-&gt;process_element_name($qname);
+  ($ns_uri, $prefix, $local_name) = $nsup-&gt;process_attribute_name($qname);
+  # remove the current context
+  $nsup-&gt;pop_context;
+  # reset the object for reuse in another document
+  $nsup-&gt;reset;
+  # a simple helper to process Clarkian Notation
+  my ($ns, $lname) = $nsup-&gt;parse_jclark_notation('{http://foo}bar');
+  # or (given that it doesn't care about the object
+  my ($ns, $lname) = XML::NamespaceSupport-&gt;parse_jclark_notation('{http://foo}bar');</code></pre><h2>DESCRIPTION</h2>
+<p>This module offers a simple to process namespaced XML names (unames) from within any application that may need them. It also helps maintain a prefix to namespace URI map, and provides a number of basic checks.</p>
+<p>The model for this module is SAX2's NamespaceSupport class, readable at http://www.saxproject.org/namespaces.html It adds a few perlisations where we thought it appropriate.</p> <h2>NAME</h2>
+<p>XML::NamespaceSupport - a simple generic namespace support class</p> <h2>METHODS</h2>
+<ul> <li>XML::NamespaceSupport-&gt;new(\%options) <p>A simple constructor.</p> <p>The options are &quot;xmlns&quot;, &quot;fatal_errors&quot;, and &quot;auto_prefix&quot;</p> <p>If &quot;xmlns&quot; is turned on (it is off by default) the mapping from the xmlns prefix to the URI defined for it in DOM level 2 is added to the list of predefined mappings (which normally only contains the xml prefix mapping).</p> <p>If &quot;fatal_errors&quot; is turned off (it is on by default) a number of validity errors will simply be flagged as failures, instead of <b>die()</b>ing.</p> <p>If &quot;auto_prefix&quot; is turned on (it is off by default) when one provides a prefix of &quot;undef&quot; to &quot;declare_prefix&quot; it will generate a random prefix mapped to that namespace. Otherwise an undef prefix will trigger a warning (you should probably know what you're doing if you turn this option on).</p> <p>If &quot;xmlns_11&quot; us turned off, it becomes illegal to undeclare namespace prefixes. It is on by default. This behaviour is compliant with Namespaces in XML 1.1, turning it off reverts you to version 1.0.</p> </li> <li>$nsup-&gt;push_context <p>Adds a new empty context to the stack. You can then populate it with new prefixes defined at this level.</p> </li> <li>$nsup-&gt;pop_context <p>Removes the topmost context in the stack and reverts to the previous one. It will <b>die()</b> if you try to pop more than you have pushed.</p> </li> <li>$nsup-&gt;declare_prefix($prefix, $uri) <p>Declares a mapping of $prefix to $uri, at the current level.</p> <p>Note that with &quot;auto_prefix&quot; turned on, if you declare a prefix mapping in which $prefix is <b>undef()</b>, you will get an automatic prefix selected for you. If it is off you will get a warning.</p> <p>This is useful when you deal with code that hasn't kept prefixes around and need to reserialize the nodes. It also means that if you want to set the default namespace (i.e. with an empty prefix) you must use the empty string instead of undef. This behaviour is consistent with the SAX 2.0 specification.</p> </li> <li>$nsup-&gt;declare_prefixes(%prefixes2uris) <p>Declares a mapping of several prefixes to URIs, at the current level.</p> </li> <li>$nsup-&gt;get_prefix($uri) <p>Returns a prefix given a URI. Note that as several prefixes may be mapped to the same URI, it returns an arbitrary one. It'll return undef on failure.</p> </li> <li>$nsup-&gt;get_prefixes($uri) <p>Returns an array of prefixes given a URI. It'll return all the prefixes if the uri is undef.</p> </li> <li>$nsup-&gt;get_declared_prefixes <p>Returns an array of all the prefixes that have been declared within this context, ie those that were declared on the last element, not those that were declared above and are simply in scope.</p> <p>Note that at least one context must be added to the stack via &quot;push_context&quot; before this method can be called.</p> </li> <li>$nsup-&gt;get_uri($prefix) <p>Returns a URI for a given prefix. Returns undef on failure.</p> </li> <li>$nsup-&gt;process_name($qname, $is_attr) <p>Given a qualified name and a boolean indicating whether this is an attribute or another type of name (those are differently affected by default namespaces), it returns a namespace URI, local name, qualified name tuple. I know that that is a rather abnormal list to return, but it is so for compatibility with the Java spec. See below for more Perlish alternatives.</p> <p>If the prefix is not declared, or if the name is not valid, it'll either die or return undef depending on the current setting of &quot;fatal_errors&quot;.</p> </li> <li>$nsup-&gt;undeclare_prefix($prefix); <p>Removes a namespace prefix from the current context. This function may be used in SAX's end_prefix_mapping when there is fear that a namespace declaration might be available outside their scope (which shouldn't normally happen, but you never know ;) ). This may be needed in order to properly support Namespace 1.1.</p> </li> <li>$nsup-&gt;process_element_name($qname) <p>Given a qualified name, it returns a namespace URI, prefix, and local name tuple. This method applies to element names.</p> <p>If the prefix is not declared, or if the name is not valid, it'll either die or return undef depending on the current setting of &quot;fatal_errors&quot;.</p> </li> <li>$nsup-&gt;process_attribute_name($qname) <p>Given a qualified name, it returns a namespace URI, prefix, and local name tuple. This method applies to attribute names.</p> <p>If the prefix is not declared, or if the name is not valid, it'll either die or return undef depending on the current setting of &quot;fatal_errors&quot;.</p> </li> <li>$nsup-&gt;reset <p>Resets the object so that it can be reused on another document.</p> </li>
+</ul>
+<p>All methods of the interface have an alias that is the name used in the original Java specification. You can use either name interchangeably. Here is the mapping:</p>
+
+<pre>  Java name                 Perl name
+  ---------------------------------------------------
+  pushContext               push_context
+  popContext                pop_context
+  declarePrefix             declare_prefix
+  declarePrefixes           declare_prefixes
+  getPrefix                 get_prefix
+  getPrefixes               get_prefixes
+  getDeclaredPrefixes       get_declared_prefixes
+  getURI                    get_uri
+  processName               process_name
+  processElementName        process_element_name
+  processAttributeName      process_attribute_name
+  parseJClarkNotation       parse_jclark_notation
+  undeclarePrefix           undeclare_prefix
+</pre> <h2>VARIABLES</h2>
+<p>Two global variables are made available to you. They used to be constants but simple scalars are easier to use in a number of contexts. They are not exported but can easily be accessed from any package, or copied into it.</p>
+<ul> <li>$NS_XMLNS <p>The namespace for xmlns prefixes, http://www.w3.org/2000/xmlns/.</p> </li> <li>$NS_XML <p>The namespace for xml prefixes, http://www.w3.org/XML/1998/namespace.</p> </li>
+</ul> <h2>TODO</h2>
+<pre> - add more tests
+ - optimise here and there
+</pre> <h2>SEE ALSO</h2>
+<p>XML::Parser::PerlSAX</p> <h2>AUTHORS</h2>
+<ul> <li>Robin Berjon &lt;robin@knowscape.com&gt;</li> <li>Chris Prather &lt;chris@prather.org&gt;</li>
+</ul> <h2>COPYRIGHT AND LICENSE</h2>
+<p>This software is copyright (c) 2015 by Robin Berjon.</p>
+<p>This is free software; you can redistribute it and/or modify it under the same terms as the Perl 5 programming language system itself.</p> <h2>CONTRIBUTORS</h2>
+<ul> <li>Chris Prather &lt;cprather@hdpublishing.com&gt;</li> <li>David Steinbrunner &lt;dsteinbrunner@pobox.com&gt;</li> <li>Paul Cochrane &lt;paul@liekut.de&gt;</li> <li>Paulo Custodio &lt;pauloscustodio@gmail.com&gt;</li>
+</ul>
