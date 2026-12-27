@@ -1,0 +1,158 @@
+---
+title: "perlsecpolicy(1)"
+name: "perlsecpolicy"
+section: "1"
+letter: "p"
+url: "/docs/linux/man/1-perlsecpolicy/"
+description: "perlsecpolicy – Perl security report handling policy"
+---
+
+<p>perlsecpolicy – Perl security report handling policy</p> <h2>DESCRIPTION</h2>
+<p>The Perl project takes security issues seriously.</p>
+<p>The responsibility for handling security reports in a timely and effective manner has been delegated to a security team composed of a subset of the Perl core developers.</p>
+<p>This document describes how the Perl security team operates and how the team evaluates new security reports.</p> <h2>REPORTING SECURITY ISSUES IN PERL</h2>
+<p>If you believe you have found a security vulnerability in the Perl interpreter or modules maintained in the core Perl codebase, email the details to perl-security@perl.org &lt;mailto:perl-security@perl.org&gt;. This address is a closed membership mailing list monitored by the Perl security team.</p>
+<p>You should receive an initial response to your report within 72 hours. If you do not receive a response in that time, please contact the Perl Steering Council &lt;mailto:steering-council@perl.org&gt;.</p>
+<p>When members of the security team reply to your messages, they will generally include the perl-security@perl.org address in the &quot;To&quot; or &quot;CC&quot; fields of the response. This allows all of the security team to follow the discussion and chime in as needed. Use the &quot;Reply-all&quot; functionality of your email client when you send subsequent responses so that the entire security team receives the message.</p>
+<p>The security team will evaluate your report and make an initial determination of whether it is likely to fit the scope of issues the team handles. General guidelines about how this is determined are detailed in the &quot;WHAT ARE SECURITY ISSUES&quot; section.</p>
+<p>If your report meets the team's criteria, you will be provided the issue's CVE ID(s). Issue identifiers have the form CVE-YYYY-NNNNN, where YYYY is the year the CVE was reported, and NNNNN is a unique number. Include this identifier with any subsequent messages you send.</p>
+<p>The security team will send periodic updates about the status of your issue and guide you through any further action that is required to complete the vulnerability remediation process. The stages vulnerabilities typically go through are explained in the &quot;HOW WE DEAL WITH SECURITY ISSUES&quot; section.</p> <h2>WHAT ARE SECURITY ISSUES</h2>
+<p>A vulnerability is a behavior of a software system that compromises the system's expected confidentiality, integrity or availability protections.</p>
+<p>A security issue is a bug in one or more specific components of a software system that creates a vulnerability.</p>
+<p>Software written in the Perl programming language is typically composed of many layers of software written by many different groups. It can be very complicated to determine which specific layer of a complex real-world application was responsible for preventing a vulnerable behavior, but this is an essential part of fixing the vulnerability.</p> <h3>Software covered by the Perl security team</h3>
+<p>The Perl security team handles security issues in:</p>
+<ul> <li>The Perl interpreter</li> <li>The Perl modules shipped with the interpreter that are developed in the core Perl repository</li> <li>The command line tools shipped with the interpreter that are developed in the core Perl repository</li>
+</ul>
+<p>Files under the <i>cpan/</i> directory in Perl's repository and release tarballs are developed and maintained independently. The Perl security team does not directly handle security issues for these modules, but since this code is bundled with Perl, we will assist in forwarding the issue to the relevant maintainer(s) and you can still report these issues to us in secrecy.</p> <h3>Bugs that may qualify as security issues in Perl</h3>
+<p>Perl is designed to be a fast and flexible general purpose programming language. The Perl interpreter and Perl modules make writing safe and secure applications easy, but they do have limitations.</p>
+<p>As a general rule, a bug in Perl needs to meet all of the following criteria to be considered a security issue:</p>
+<ul> <li>The vulnerable behavior is not mentioned in Perl's documentation or public issue tracker.</li> <li>The vulnerable behavior is not implied by an expected behavior.</li> <li>The vulnerable behavior is not a generally accepted limitation of the implementation.</li> <li>The vulnerable behavior is likely to be exposed to attack in otherwise secure applications written in Perl.</li> <li>The vulnerable behavior provides a specific tangible benefit to an attacker that triggers the behavior.</li>
+</ul> <h3>Bugs that do not qualify as security issues in Perl</h3>
+<p>There are certain categories of bugs that are frequently reported to the security team that do not meet the criteria listed above.</p>
+<p>The following is a list of commonly reported bugs that are not handled as security issues.</p>
+<p><i>Feeding untrusted code to the interpreter</i></p>
+<p>The Perl parser is not designed to evaluate untrusted code. If your application requires the evaluation of untrusted code, it should rely on an operating system level sandbox for its security.</p>
+<p><i>Stack overflows due to excessive recursion</i></p>
+<p>Excessive recursion is often caused by code that does not enforce limits on inputs. The Perl interpreter assumes limits on recursion will be enforced by the application.</p>
+<p><i>Out of memory errors</i></p>
+<p>Common Perl constructs such as &quot;pack&quot;, the &quot;x&quot; operator, and regular expressions accept numeric quantifiers that control how much memory will be allocated to store intermediate values or results. If you allow an attacker to supply these quantifiers and consume all available memory, the Perl interpreter will not prevent it.</p>
+<p><i>Escape from a Safe compartment</i></p>
+<p>Opcode restrictions and Safe compartments are not supported as security mechanisms. The Perl parser is not designed to evaluate untrusted code.</p>
+<p><i>Use of the </i><i>&quot;p&quot;</i><i> and </i><i>&quot;P&quot;</i><i> pack templates</i></p>
+<p>These templates are unsafe by design.</p>
+<p><i>Stack not reference-counted issues</i></p>
+<p>These bugs typically present as use-after-free errors or as assertion failures on the type of a &quot;SV&quot;. Stack not reference-counted crashes usually occur because code is both modifying a reference or glob and using the values referenced by that glob or reference.</p>
+<p>This type of bug is a long standing issue with the Perl interpreter that seldom occurs in normal code. Examples of this type of bug generally assume that attacker-supplied code will be evaluated by the Perl interpreter.</p>
+<p><i>Thawing attacker-supplied data with Storable</i></p>
+<p>Storable is designed to be a very fast serialization format. It is not designed to be safe for deserializing untrusted inputs.</p>
+<p><i>Using attacker supplied SDBM_File databases</i></p>
+<p>The SDBM_File module is not intended for use with untrusted SDBM databases.</p>
+<p><i>Badly encoded UTF-8 flagged scalars</i></p>
+<p>This type of bug occurs when the &quot;:utf8&quot; PerlIO layer is used to read badly encoded data, or other mechanisms are used to directly manipulate the UTF-8 flag on an SV.</p>
+<p>A badly encoded UTF-8 flagged SV is not a valid SV. Code that creates SV's in this fashion is corrupting Perl's internal state.</p>
+<p><i>Issues that exist only in blead, or in a release candidate</i></p>
+<p>The blead branch and Perl release candidates do not receive security support. Security defects that are present only in pre-release versions of Perl are handled through the normal bug reporting and resolution process.</p>
+<p><i>CPAN modules or other Perl project resources</i></p>
+<p>The Perl security team is focused on the Perl interpreter and modules maintained in the core Perl codebase. The team has no special access to fix CPAN modules, applications written in Perl, Perl project websites, Perl mailing lists or the Perl IRC servers.</p>
+<p><i>Emulated POSIX behaviors on Windows systems</i></p>
+<p>The Perl interpreter attempts to emulate &quot;fork&quot;, &quot;system&quot;, &quot;exec&quot; and other POSIX behaviors on Windows systems. This emulation has many quirks that are extensively documented in Perl's public issue tracker. Changing these behaviors would cause significant disruption for existing users on Windows.</p> <h3>Bugs that require special categorization</h3>
+<p>Some bugs in the Perl interpreter occur in areas of the codebase that are both security sensitive and prone to failure during normal usage.</p>
+<p><i>Regular expressions</i></p>
+<p>Untrusted regular expressions are generally safe to compile and match against with several caveats. The following behaviors of Perl's regular expression engine are the developer's responsibility to constrain.</p>
+<p>The evaluation of untrusted regular expressions while &quot;use re 'eval';&quot; is in effect is never safe.</p>
+<p>Regular expressions are not guaranteed to compile or evaluate in any specific finite time frame.</p>
+<p>Regular expressions may consume all available system memory when they are compiled or evaluated.</p>
+<p>Regular expressions may cause excessive recursion that halts the perl interpreter.</p>
+<p>As a general rule, do not expect Perl's regular expression engine to be resistant to denial of service attacks.</p>
+<p><i>DB_File, ODBM_File, or GDBM_File databases</i></p>
+<p>These modules rely on external libraries to interact with database files.</p>
+<p>Bugs caused by reading and writing these file formats are generally caused by the underlying library implementation and are not security issues in Perl.</p>
+<p>Bugs where Perl mishandles unexpected valid return values from the underlying libraries may qualify as security issues in Perl.</p>
+<p><i>Algorithmic complexity attacks</i></p>
+<p>The perl interpreter is reasonably robust to algorithmic complexity attacks. It is not immune to them.</p>
+<p>Algorithmic complexity bugs that depend on the interpreter processing extremely large amounts of attacker supplied data are not generally handled as security issues.</p>
+<p>See &quot;Algorithmic Complexity Attacks&quot; in perlsec for additional information.</p> <h2>HOW WE DEAL WITH SECURITY ISSUES</h2>
+<p>The Perl security team follows responsible disclosure practices. Security issues are kept secret until a fix is readily available for most users. This minimizes inherent risks users face from vulnerabilities in Perl.</p>
+<p>Hiding problems from the users temporarily is a necessary trade-off to keep them safe. Hiding problems from users permanently is not the goal.</p>
+<p>When you report a security issue privately to the perl-security@perl.org &lt;mailto:perl-security@perl.org&gt; contact address, we normally expect you to follow responsible disclosure practices in the handling of the report. If you are unable or unwilling to keep the issue secret until a fix is available to users you should state this clearly in the initial report.</p>
+<p>The security team's vulnerability remediation workflow is intended to be as open and transparent as possible about the state of your security report.</p> <h3>Perl's vulnerability remediation workflow</h3>
+<p><i>Initial contact</i></p>
+<p>New vulnerability reports will receive an initial reply within 72 hours from the time they arrive at the security team's mailing list. If you do not receive any response in that time, contact the Perl Steering Council &lt;mailto:steering-council@perl.org&gt;.</p>
+<p>The initial response sent by the security team will confirm your message was received and provide an estimated time frame for the security team's triage analysis.</p>
+<p><i>Initial triage</i></p>
+<p>The security team will evaluate the report and determine whether or not it is likely to meet the criteria for handling as a security issue.</p>
+<p>The security team aims to complete the initial report triage within two weeks' time. Complex issues that require significant discussion or research may take longer.</p>
+<p>If the security report cannot be reproduced or does not meet the team's criteria for handling as a security issue, you will be notified by email and given an opportunity to respond.</p>
+<p><i>CVE assignment</i></p>
+<p>Security reports that pass initial triage analysis are turned into CVEs. When a report progresses to this point, one or more CVEs are reserved by the security team. Issue identifiers have the form CVE-YYYY-NNNNN, where YYYY is the year the CVE was reported, and NNNNN is a unique number. The CVE will be used in any subsequent communications about the issue.</p>
+<p>The assignment of these IDs do not confirm that a security report represents a vulnerability in Perl. Many reports require further analysis to reach that determination. The vulnerability should not be discussed publicly at this stage.</p>
+<p>An internal ticket will also be opened. These identifiers have the format perl-security#NNN or Perl/perl-security#NNN.</p>
+<p>Issues in the security team's private tracker are used to collect details about the problem and track progress towards a resolution. These notes and other details are not made public when the issue is resolved. Keeping the issue notes private allows the security team to freely discuss attack methods, attack tools, and other related private issues.</p>
+<p><i>Development of patches</i></p>
+<p>Members of the security team will inspect the report and related code in detail to produce fixes for supported versions of Perl.</p>
+<p>If the team discovers that the reported issue does not meet the team's criteria at this stage, you will be notified by email and given an opportunity to respond before the issue is closed.</p>
+<p>The team may discuss potential fixes with you or provide you with patches for testing purposes during this time frame.</p>
+<p><i>The CVE is drafted</i></p>
+<p>Once an issue is fully confirmed and a potential fix has been found, the security team will communicate with the CPAN Security Group CNA &lt;https://security.metacpan.org/&gt;.</p>
+<p>Details like the range of vulnerable Perl versions and identities of the people that discovered the flaw need to be collected.</p>
+<p>The security team may ask you to clarify the exact name we should use when crediting discovery of the issue. The &quot;Vulnerability credit and bounties&quot; section of this document explains our preferred format for this credit.</p>
+<p><i>Pre-release notifications</i></p>
+<p>When the security team is satisfied that the fix for a security issue is ready to release publicly, a pre-release notification announcement is sent to the Openwall Distros List &lt;https://oss-security.openwall.org/wiki/mailing-lists/distros&gt;. Additional other repackagers are notified.</p>
+<p>NOTE: Any embargoed information sent to the Openwall Distros List expires within 2 weeks of disclosure to that location.</p>
+<p>This pre-release announcement includes a list of Perl versions that are affected by the flaw, an analysis of the risks to users, patches the security team has produced, and any information about mitigations or backporting fixes to older versions of Perl that the security team has available.</p>
+<p>The pre-release announcement will include a specific target date when the issue will be announced publicly. The time frame between the pre-release announcement and the release date allows redistributors to prepare and test their own updates and announcements. During this period the vulnerability details and fixes are embargoed (see &quot;Embargo Period&quot; ) and should not be shared publicly. This &quot;Embargo Period&quot; may be extended further if problems are discovered during testing.</p>
+<p>You will be sent the portions of pre-release announcements that are relevant to the specific issue you reported. This email will include the target release date. Additional updates will be sent if the target release date changes.</p>
+<p><i>Pre-release testing</i></p>
+<p>The Perl security team does not directly produce official Perl releases. The team releases security fixes by placing commits in Perl's public git repository and sending announcements.</p>
+<p>Many users and redistributors prefer using official Perl releases rather than applying patches to an older release. The security team works with Perl's release managers to make this possible.</p>
+<p>New official releases of Perl are generally produced and tested on private systems during the pre-release &quot;Embargo Period&quot;.</p>
+<p><i>Release of fixes and announcements</i></p>
+<p>The &quot;Embargo Period&quot; ends when the security fixes are committed to Perl's public git repository. Announcements will be sent to the perl5-porters &lt;https://lists.perl.org/list/perl5-porters.html&gt; and oss-security &lt;https://oss-security.openwall.org/wiki/mailing-lists/oss-security&gt; mailing lists.</p>
+<p>If official Perl releases are ready, they will be published at this time and announced on the perl5-porters &lt;https://lists.perl.org/list/perl5-porters.html&gt; mailing list.</p>
+<p>The security team will send a follow-up notification to everyone that participated in the pre-release &quot;Embargo Period&quot; once the release process is finished. Vulnerability reporters and Perl redistributors should not publish their own announcements or fixes until the Perl security team's release process is complete.</p> <h3>Publicly known and zero-day security issues</h3>
+<p>The security team's vulnerability remediation workflow assumes that issues are reported privately and kept secret until they are resolved. This isn't always the case and information occasionally leaks out before a fix is ready.</p>
+<p>In these situations the team must decide whether operating in secret increases or decreases the risk to users of Perl. In some cases being open about the risk a security issue creates will allow users to defend against it, in other cases calling attention to an unresolved security issue will make it more likely to be misused.</p>
+<p><i>Zero-day security issues</i></p>
+<p>If an unresolved critical security issue in Perl is being actively abused to attack systems the security team will send out announcements as rapidly as possible with any mitigations the team has available.</p>
+<p>Perl's public defect tracker will be used to handle the issue so that additional information, fixes, and CVE IDs are visible to affected users as rapidly as possible.</p>
+<p><i>Other leaks of security issue information</i></p>
+<p>Depending on the prominence of the information revealed about a security issue and the issue's risk of becoming a zero-day attack, the security team may skip all or part of its normal remediation workflow.</p>
+<p>If the security team learns of a significant security issue after it has been identified and resolved in Perl's public issue tracker, the team will request a CVE ID and send an announcement to inform users.</p> <h3>Vulnerability credit and bounties</h3>
+<p>The Perl project appreciates the effort security researchers invest in making Perl safe and secure.</p>
+<p>Since much of this work is hidden from the public, crediting researchers publicly is an important part of the vulnerability remediation process.</p>
+<p><i>Credits in vulnerability announcements</i></p>
+<p>When security issues are fixed we will attempt to credit the specific researcher(s) that discovered the flaw in our announcements.</p>
+<p>Credits are announced using the researcher's preferred full name.</p>
+<p>If the researcher's contributions were funded by a specific company or part of an organized vulnerability research project, we will include a short name for this group at the researcher's request.</p>
+<p>Perl's announcements are written in the English language using the 7bit ASCII character set to be reproducible in a variety of formats. We do not include hyperlinks, domain names or marketing material with these acknowledgments.</p>
+<p>In the event that proper credit for vulnerability discovery cannot be established or there is a disagreement between the Perl security team and the researcher about how the credit should be given, it will be omitted from announcements.</p>
+<p><i>Bounties for Perl vulnerabilities</i></p>
+<p>The Perl project is a non-profit volunteer effort. We do not provide any monetary rewards for reporting security issues in Perl.</p> <h3>Embargo Period</h3>
+<p>In the context of Perl's coordinated vulnerability disclosure process, an &quot;embargo&quot; refers to the period of time during which information about a reported vulnerability is kept confidential. This embargo begins when a security issue is reported to the Perl security team and lasts until a fix has been developed and a fix is provided in a public location.</p>
+<p>The purpose of the embargo is to allow the security team to work on a fix and prepare a coordinated release without the risk of the vulnerability being exploited or disclosed prematurely. This helps ensure that users of Perl and its modules are protected from potential attacks while the security issue is being addressed.</p>
+<p>Embargo lengths can vary depending on the complexity of the issue and the time required to develop a fix. The security team will communicate the expected duration of the embargo to the reporter and any other parties involved in the process.</p>
+<p>As a goal, the security team aims to keep the total embargo period to less than 60 days. This may be extended due to the following factors:</p>
+<ul> <li>The complexity of the issue</li> <li>The time required to develop a fix</li> <li>The need for additional testing or validation</li> <li>The availability of resources to address the issue</li> <li>Public holidays which might affect the ability of end users to apply the fix.</li>
+</ul>
+<p>During this period:</p>
+<ul> <li>Details of the vulnerability are shared only with a restricted group of trusted contributors (such as core maintainers, toolchain maintainers, and packagers), solely for the purpose of preparing and testing a fix.</li> <li>Reporters are asked not to disclose the issue publicly or share details with third parties until the embargo is lifted.</li> <li>The duration of the embargo may vary depending on the severity and complexity of the issue, but typically lasts until the relevant security patch is released and announced.</li> <li>Breaking the embargo — by prematurely disclosing details — undermines the coordinated disclosure process and can hinder the coordinated effort to protect users effectively.</li>
+</ul>
+<p>The Perl security team strives to resolve vulnerabilities promptly and encourages all parties to respect the embargo period to help protect users and downstream distributions.</p> <h3>Example Release Process</h3>
+<p>This section provides an example of how a security issue reported by a third party might be handled by the Perl security team, from the initial report to the final release.</p>
+<p><i>Step 1: Reporting the Vulnerability</i></p>
+<p>A security researcher discovers a vulnerability in the Perl interpreter that allows an attacker to cause a denial of service under specific conditions. The researcher emails the details of the issue to perl-security@perl.org &lt;mailto:perl-security@perl.org&gt;, including a proof-of-concept script and a description of the impact.</p>
+<p><i>Step 2: Initial Response</i></p>
+<p>Within 72 hours, the security team acknowledges receipt of the report and confirms that the issue is under investigation. The researcher is informed of the expected timeline for triage.</p>
+<p><i>Step 3: Initial Triage</i></p>
+<p>The security team reproduces the issue using the provided proof-of-concept and determines that it meets the criteria for handling as a security issue. One or more CVEs are reserved in coordination with the CPAN Security Group CNA &lt;https://security.metacpan.org/2025/02/25/cpansec-is-cna-for-perl-and-cpan.html&gt;. The team notifies the researcher referencing the CVE IDs.</p>
+<p><i>Step 4: Development of a Fix</i></p>
+<p>The security team analyzes the affected code and develops a patch to address the vulnerability. The patch is tested against various scenarios to ensure it resolves the issue without introducing regressions. The researcher is invited to test the patch privately and provide feedback.</p>
+<p><i>Step 5: Pre-Release Notification</i></p>
+<p>The security team prepares a pre-release notification, including details of the vulnerability, the affected Perl versions, and the patch. This notification is sent to major redistributors of Perl under embargo, giving them time to prepare their own updates.</p>
+<p><i>Step 6: Pre-Release Testing</i></p>
+<p>During the remaining embargo period, pre-notified redistributors prepare packages for release and test the patch to ensure compatibility with their systems.</p>
+<p><i>Step 7: Public Release</i></p>
+<p>On the scheduled release date, the patch is committed to Perl's public git repository. An official announcement is sent to the perl5-porters &lt;https://lists.perl.org/list/perl5-porters.html&gt; and oss-security &lt;https://oss-security.openwall.org/wiki/mailing-lists/oss-security&gt; mailing lists. If applicable, a new Perl release containing the fix is published.</p>
+<p>The security team will notify CPAN Security Group CNA to publish the CVE.</p>
+<p><i>Step 8: Vendor and Third-Party Updates</i></p>
+<p>Vendors and third-party maintainers incorporate the patch or updated Perl release into their distributions. The security team follows up with all parties involved to ensure the issue is resolved and users are protected.</p>
