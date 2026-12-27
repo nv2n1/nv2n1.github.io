@@ -4,52 +4,46 @@ name: "xcb_input_device_changed_event_t"
 section: "3"
 letter: "x"
 url: "/docs/linux/man/3-xcb_input_device_changed_event_t/"
-description: "xcb_input_device_changed_event_t –"
+description: "xcb_input_device_changed_event_t -"
 ---
 
-<p>xcb_input_device_changed_event_t &#8211;</p>
-<h2>Synopsis</h2>
-<pre><code>#include &lt;xcb/xinput.h&gt;</code></pre>
-<h3>Event datastructure</h3>
-<pre>typedef struct xcb_input_device_changed_event_t {
- uint8_t <i>response_type</i>;
- uint8_t <i>extension</i>;
- uint16_t <i>sequence</i>;
- uint32_t <i>length</i>;
- uint16_t <i>event_type</i>;
- xcb_input_device_id_t <i>deviceid</i>;
- xcb_timestamp_t <i>time</i>;
- uint16_t <i>num_classes</i>;
- xcb_input_device_id_t <i>sourceid</i>;
- uint8_t <i>reason</i>;
- uint8_t <i>pad0</i>[11];
- uint32_t <i>full_sequence</i>;
-} <code>xcb_input_device_changed_event_t</code>;</pre>
-<h2>Event Fields</h2>
-<dl>
-<dt><i>response_type</i></dt>
-<dd>The type of this event, in this case <i>XCB_INPUT_DEVICE_CHANGED</i>. This field is also present in the <i>xcb_generic_event_t</i> and can be used to tell events apart from each other.</dd>
-<dt><i>sequence</i></dt>
-<dd>The sequence number of the last request processed by the X11 server.</dd>
-<dt><i>extension</i></dt>
+<p>xcb_input_device_changed_event_t -</p> <h2>SYNOPSIS</h2>
+<pre><code>#include &lt;xcb/xinput.h&gt;</code></pre><h3>Event datastructure</h3><pre><code>typedef struct xcb_input_device_changed_event_t {
+    uint8_t               response_type;
+    uint8_t               extension;
+    uint16_t              sequence;
+    uint32_t              length;
+    uint16_t              event_type;
+    xcb_input_device_id_t deviceid;
+    xcb_timestamp_t       time;
+    uint16_t              num_classes;
+    xcb_input_device_id_t sourceid;
+    uint8_t               reason;
+    uint8_t               pad0[11];
+    uint32_t              full_sequence;
+} xcb_input_device_changed_event_t;</code></pre><h2>EVENT FIELDS</h2>
+<dl> 
+<dt><i>response_type</i></dt> 
+<dd>The type of this event, in this case <i>XCB_INPUT_DEVICE_CHANGED</i>. This field is also present in the <i>xcb_generic_event_t</i> and can be used to tell events apart from each other.</dd> 
+<dt><i>sequence</i></dt> 
+<dd>The sequence number of the last request processed by the X11 server.</dd> 
+<dt><i>extension</i></dt> 
+<dd>NOT YET DOCUMENTED.</dd> 
+<dt><i>length</i></dt> 
+<dd>NOT YET DOCUMENTED.</dd> 
+<dt><i>event_type</i></dt> 
+<dd>NOT YET DOCUMENTED.</dd> 
+<dt><i>deviceid</i></dt> 
+<dd>NOT YET DOCUMENTED.</dd> 
+<dt><i>time</i></dt> 
+<dd>NOT YET DOCUMENTED.</dd> 
+<dt><i>num_classes</i></dt> 
+<dd>NOT YET DOCUMENTED.</dd> 
+<dt><i>sourceid</i></dt> 
+<dd>NOT YET DOCUMENTED.</dd> 
+<dt><i>reason</i></dt> 
+<dd>NOT YET DOCUMENTED.</dd> 
+<dt><i>full_sequence</i></dt> 
 <dd>NOT YET DOCUMENTED.</dd>
-<dt><i>length</i></dt>
-<dd>NOT YET DOCUMENTED.</dd>
-<dt><i>event_type</i></dt>
-<dd>NOT YET DOCUMENTED.</dd>
-<dt><i>deviceid</i></dt>
-<dd>NOT YET DOCUMENTED.</dd>
-<dt><i>time</i></dt>
-<dd>NOT YET DOCUMENTED.</dd>
-<dt><i>num_classes</i></dt>
-<dd>NOT YET DOCUMENTED.</dd>
-<dt><i>sourceid</i></dt>
-<dd>NOT YET DOCUMENTED.</dd>
-<dt><i>reason</i></dt>
-<dd>NOT YET DOCUMENTED.</dd>
-<dt><i>full_sequence</i></dt>
-<dd>NOT YET DOCUMENTED.</dd></dl>
-<h2>Description</h2>
-<h2>See Also</h2>
-<h2>Author</h2>
-<p>Generated from xinput.xml. Contact xcb [at] lists.freedesktop.org for corrections and improvements.</p>
+</dl>   <h2>AUTHOR</h2>
+<p>Generated from xinput.xml. Contact xcb@lists.freedesktop.org for corrections and improvements.</p>
