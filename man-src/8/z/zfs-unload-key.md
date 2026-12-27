@@ -1,0 +1,48 @@
+---
+title: "zfs-unload-key(8)"
+name: "zfs-unload-key"
+section: "8"
+letter: "z"
+url: "/docs/linux/man/8-zfs-unload-key/"
+description: "zfs-load-key – load, unload, or change encryption key of ZFS dataset"
+---
+
+<p><code>zfs-load-key</code> – load, unload, or change encryption key of ZFS dataset</p> <h2>SYNOPSIS</h2>
+<table> <tr> <td><code>zfs</code></td> <td><code>load-key</code> [<code>-nr</code>] [<code>-L</code> <var>keylocation</var>] <code>-a</code>|<var>filesystem</var></td> </tr>
+</table><table> <tr> <td><code>zfs</code></td> <td><code>unload-key</code> [<code>-r</code>] <code>-a</code>|<var>filesystem</var></td> </tr>
+</table><table> <tr> <td><code>zfs</code></td> <td><code>change-key</code> [<code>-l</code>] [<code>-o</code> <var>keylocation</var>=<var>value</var>] [<code>-o</code> <var>keyformat</var>=<var>value</var>] [<code>-o</code> <var>pbkdf2iters</var>=<var>value</var>] <var>filesystem</var></td> </tr>
+</table><table> <tr> <td><code>zfs</code></td> <td><code>change-key</code> <code>-i</code> [<code>-l</code>] <var>filesystem</var></td> </tr>
+</table><h2>DESCRIPTION</h2>
+<dl> 
+<dt><code>zfs</code> <code>load-key</code> [<code>-nr</code>] [<code>-L</code> <var>keylocation</var>] <code>-a</code>|<var>filesystem</var></dt> 
+<dd>Load the key for <var>filesystem</var>, allowing it and all children that inherit the <b>keylocation</b> property to be accessed. The key will be expected in the format specified by the <b>keyformat</b> and location specified by the <b>keylocation</b> property. Note that if the <b>keylocation</b> is set to <b>prompt</b> the terminal will interactively wait for the key to be entered. Loading a key will not automatically mount the dataset. If that functionality is desired, <code>zfs</code> <code>mount</code> <code>-l</code> will ask for the key and mount the dataset (see zfs-mount(8)). Once the key is loaded the <b>keystatus</b> property will become <b>available</b>. <dl> 
+<dt><code>-r</code></dt> 
+<dd>Recursively loads the keys for the specified filesystem and all descendent encryption roots.</dd> 
+<dt><code>-a</code></dt> 
+<dd>Loads the keys for all encryption roots in all imported pools.</dd> 
+<dt><code>-n</code></dt> 
+<dd>Do a dry-run (&quot;No-op&quot;) <code>load-key</code>. This will cause <code>zfs</code> to simply check that the provided key is correct. This command may be run even if the key is already loaded.</dd> 
+<dt><code>-L</code> <var>keylocation</var></dt> 
+<dd>Use <var>keylocation</var> instead of the <b>keylocation</b> property. This will not change the value of the property on the dataset. Note that if used with either <code>-r</code> or <code>-a</code>, <var>keylocation</var> may only be given as <b>prompt</b>.</dd> </dl> </dd> 
+<dt><code>zfs</code> <code>unload-key</code> [<code>-r</code>] <code>-a</code>|<var>filesystem</var></dt> 
+<dd>Unloads a key from ZFS, removing the ability to access the dataset and all of its children that inherit the <b>keylocation</b> property. This requires that the dataset is not currently open or mounted. Once the key is unloaded the <b>keystatus</b> property will become <b>unavailable</b>. <dl> 
+<dt><code>-r</code></dt> 
+<dd>Recursively unloads the keys for the specified filesystem and all descendent encryption roots.</dd> 
+<dt><code>-a</code></dt> 
+<dd>Unloads the keys for all encryption roots in all imported pools.</dd> </dl> </dd> 
+<dt><code>zfs</code> <code>change-key</code> [<code>-l</code>] [<code>-o</code> <var>keylocation</var>=<var>value</var>] [<code>-o</code> <var>keyformat</var>=<var>value</var>] [<code>-o</code> <var>pbkdf2iters</var>=<var>value</var>] <var>filesystem</var></dt> <dd style="width: auto;"> </dd> 
+<dt><code>zfs</code> <code>change-key</code> <code>-i</code> [<code>-l</code>] <var>filesystem</var></dt> 
+<dd>Changes the user's key (e.g. a passphrase) used to access a dataset. This command requires that the existing key for the dataset is already loaded. This command may also be used to change the <b>keylocation</b>, <b>keyformat</b>, and <b>pbkdf2iters</b> properties as needed. If the dataset was not previously an encryption root it will become one. Alternatively, the <code>-i</code> flag may be provided to cause an encryption root to inherit the parent's key instead. <p>If the user's key is compromised, <code>zfs</code> <code>change-key</code> does not necessarily protect existing or newly-written data from attack. Newly-written data will continue to be encrypted with the same master key as the existing data. The master key is compromised if an attacker obtains a user key and the corresponding wrapped master key. Currently, <code>zfs</code> <code>change-key</code> does not overwrite the previous wrapped master key on disk, so it is accessible via forensic analysis for an indeterminate length of time.</p> <p>In the event of a master key compromise, ideally the drives should be securely erased to remove all the old data (which is readable using the compromised master key), a new pool created, and the data copied back. This can be approximated in place by creating new datasets, copying the data (e.g. using <code>zfs</code> <code>send</code> | <code>zfs</code> <code>recv</code>), and then clearing the free space with <code>zpool</code> <code>trim</code> <code>--secure</code> if supported by your hardware, otherwise <code>zpool</code> <code>initialize</code>.</p> <dl> 
+<dt><code>-l</code></dt> 
+<dd>Ensures the key is loaded before attempting to change the key. This is effectively equivalent to running <code>zfs</code> <code>load-key</code> <var>filesystem</var>; <code>zfs</code> <code>change-key</code> <var>filesystem</var></dd> 
+<dt><code>-o</code> <var>property</var>=<var>value</var></dt> 
+<dd>Allows the user to set encryption key properties (<b>keyformat</b>, <b>keylocation</b>, and <b>pbkdf2iters</b>) while changing the key. This is the only way to alter <b>keyformat</b> and <b>pbkdf2iters</b> after the dataset has been created.</dd> 
+<dt><code>-i</code></dt> 
+<dd>Indicates that zfs should make <var>filesystem</var> inherit the key of its parent. Note that this command can only be run on an encryption root that has an encrypted parent.</dd> </dl> </dd>
+</dl> <h3>Encryption</h3>
+<p>Enabling the <b>encryption</b> feature allows for the creation of encrypted filesystems and volumes. ZFS will encrypt file and volume data, file attributes, ACLs, permission bits, directory listings, FUID mappings, and <b>userused</b>/<b>groupused</b> data. ZFS will not encrypt metadata related to the pool structure, including dataset and snapshot names, dataset hierarchy, properties, file size, file holes, and deduplication tables (though the deduplicated data itself is encrypted).</p>
+<p>Key rotation is managed by ZFS. Changing the user's key (e.g. a passphrase) does not require re-encrypting the entire dataset. Datasets can be scrubbed, resilvered, renamed, and deleted without the encryption keys being loaded (see the <code>load-key</code> subcommand for more info on key loading).</p>
+<p>Creating an encrypted dataset requires specifying the <b>encryption</b> and <b>keyformat</b> properties at creation time, along with an optional <b>keylocation</b> and <b>pbkdf2iters</b>. After entering an encryption key, the created dataset will become an encryption root. Any descendant datasets will inherit their encryption key from the encryption root by default, meaning that loading, unloading, or changing the key for the encryption root will implicitly do the same for all inheriting datasets. If this inheritance is not desired, simply supply a <b>keyformat</b> when creating the child dataset or use <code>zfs</code> <code>change-key</code> to break an existing relationship, creating a new encryption root on the child. Note that the child's <b>keyformat</b> may match that of the parent while still creating a new encryption root, and that changing the <b>encryption</b> property alone does not create a new encryption root; this would simply use a different cipher suite with the same key as its encryption root. The one exception is that clones will always use their origin's encryption key. As a result of this exception, some encryption-related properties (namely <b>keystatus</b>, <b>keyformat</b>, <b>keylocation</b>, and <b>pbkdf2iters</b>) do not inherit like other ZFS properties and instead use the value determined by their encryption root. Encryption root inheritance can be tracked via the read-only <b>encryptionroot</b> property.</p>
+<p>Encryption changes the behavior of a few ZFS operations. Encryption is applied after compression so compression ratios are preserved. Normally checksums in ZFS are 256 bits long, but for encrypted data the checksum is 128 bits of the user-chosen checksum and 128 bits of MAC from the encryption suite, which provides additional protection against maliciously altered data. Deduplication is still possible with encryption enabled but for security, datasets will only deduplicate against themselves, their snapshots, and their clones.</p>
+<p>There are a few limitations on encrypted datasets. Encrypted data cannot be embedded via the <b>embedded_data</b> feature. Encrypted datasets may not have <b>copies</b>=<i>3</i> since the implementation stores some encryption metadata where the third copy would normally be. Since compression is applied before encryption, datasets may be vulnerable to a CRIME-like attack if applications accessing the data allow for it. Deduplication with encryption will leak information about which blocks are equivalent in a dataset and will incur an extra CPU cost for each block written.</p> <h2>SEE ALSO</h2>
+<p>zfsprops(7), zfs-create(8), zfs-set(8)</p>
