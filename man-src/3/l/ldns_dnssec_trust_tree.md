@@ -5,80 +5,29 @@ name: "ldns_dnssec_trust_tree"
 section: "3"
 letter: "l"
 url: "/docs/linux/man/3-ldns_dnssec_trust_tree/"
-description: "ldns_dnssec_data_chain, ldns_dnssec_data_chain_struct, ldns_dnssec_trust_tree"
+description: "ldns_dnssec_data_chain, ldns_dnssec_data_chain_struct, ldns_dnssec_trust_tree – data structures for validation chains"
 ---
 
-<p> ldns_dnssec_data_chain, ldns_dnssec_data_chain_struct, ldns_dnssec_trust_tree </p>
-<h2>SYNOPSIS</h2>
-<p> #include &lt;stdint.h&gt;<br/>
- #include &lt;stdbool.h&gt; </p>
-<p> #include &lt;ldns/ldns.h&gt; </p>
-<p>&nbsp;ldns_dnssec_data_chain_struct(); </p>
-<h2>DESCRIPTION</h2>
-<dl>
-<dt> <i>ldns_dnssec_data_chain</i></dt>
-<dd>Chain structure that contains all DNSSEC data needed to<br/>
- verify an rrset<br/>
- struct ldns_dnssec_data_chain_struct<br/>
- {<br/>
- <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>ldns_rr_list *rrset;</dd>
-<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>ldns_rr_list *signatures;</p>
-<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>ldns_rr_type parent_type;</p>
-<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>ldns_dnssec_data_chain *parent;</p>
-<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>ldns_pkt_rcode packet_rcode;</p>
-<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>ldns_rr_type packet_qtype;</p>
-<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>bool packet_nodata;</p>
-<p> }; </p>
-<p> typedef struct ldns_dnssec_data_chain_struct ldns_dnssec_data_chain;</dl>
-<dl>
-<dt> <i>ldns_dnssec_data_chain_struct</i>()</dt></dl>
-<dl>
-<dt> <i>ldns_dnssec_trust_tree</i></dt>
-<dd>Tree structure that contains the relation of DNSSEC data,<br/>
- and their cryptographic status. </dd>
-<p> This tree is derived from a data_chain, and can be used<br/>
- to look whether there is a connection between an RRSET<br/>
- and a trusted key. The tree only contains pointers to the<br/>
- data_chain, and therefore one should *never* free() the<br/>
- data_chain when there is still a trust tree derived from<br/>
- that chain. </p>
-<p> Example tree: </p>
-<p>&nbsp;key&nbsp;&nbsp;&nbsp;key&nbsp;&nbsp;&nbsp;&nbsp;key </p>
-<p>\&nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;&nbsp;/ </p>
-<p>&nbsp;\&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;/ </p>
-<p>&nbsp;&nbsp;\&nbsp;&nbsp;|&nbsp;&nbsp;/ </p>
-<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ds </p>
-<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;| </p>
-<p>&nbsp;&nbsp;&nbsp;&nbsp;key </p>
-<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;| </p>
-<p>&nbsp;&nbsp;&nbsp;&nbsp;key </p>
-<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;| </p>
-<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;rr </p>
-<p> For each signature there is a parent; if the parent<br/>
- pointer is null, it couldn&#8217;t be found and there was no<br/>
- denial; otherwise is a tree which contains either a<br/>
- DNSKEY, a DS, or a NSEC rr<br/>
- struct ldns_dnssec_trust_tree_struct<br/>
- {<br/>
- <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>ldns_rr *rr;</p>
-<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>/* the complete rrset this rr was in */</p>
-<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>ldns_rr_list *rrset;</p>
-<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>ldns_dnssec_trust_tree *parents[LDNS_DNSSEC_TRUST_TREE_MAX_PARENTS];</p>
-<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>ldns_status parent_status[LDNS_DNSSEC_TRUST_TREE_MAX_PARENTS];</p>
-<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>/** for debugging, add signatures too (you might want</p>
-<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt> those if they contain errors) */</p>
-<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>ldns_rr *parent_signature[LDNS_DNSSEC_TRUST_TREE_MAX_PARENTS];</p>
-<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>size_t parent_count;</p>
-<p> }; </p>
-<p> typedef struct ldns_dnssec_trust_tree_struct ldns_dnssec_trust_tree;</dl>
-<h2>AUTHOR</h2>
-<p> The ldns team at NLnet Labs. Which consists out of Jelte Jansen and Miek Gieben. </p>
-<h2>REPORTING BUGS</h2>
-<p> Please report bugs to ldns-team [at] nlnetlabs.nl or in our bugzilla at <a rel="nofollow" href="http://www.nlnetlabs.nl/bugs/index.html">http://www.nlnetlabs.nl/bugs/index.html</a> </p>
-<h2>COPYRIGHT</h2>
-<p> Copyright (c) 2004 &#8211; 2006 NLnet Labs. </p>
-<p> Licensed under the BSD License. There is NO warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. </p>
-<h2>SEE ALSO</h2>
-<p> <i>ldns_dnssec_data_chain_new</i>, <i>ldns_dnssec_trust_tree_new</i>, <i>ldns_dnssec_verify_denial</i>. And <code>perldoc Net::DNS</code>, <code>RFC1034</code>, <code>RFC1035</code>, <code>RFC4033</code>, <code>RFC4034</code> and <code>RFC4035</code>.</p>
-<h2>REMARKS</h2>
-<p> This manpage was automaticly generated from the ldns source code by use of Doxygen and some perl. </p>
+<p>ldns_dnssec_data_chain, ldns_dnssec_data_chain_struct, ldns_dnssec_trust_tree – data structures for validation chains</p>
+ <h2>SYNOPSIS</h2>
+<pre><code>#include &lt;stdint.h&gt;
+#include &lt;stdbool.h&gt;
+#include &lt;ldns/ldns.h&gt;
+ldns_dnssec_data_chain_struct();</code></pre><h2>DESCRIPTION</h2>
+<p><i>ldns_dnssec_data_chain</i> <br/> Chain structure that contains all DNSSEC data needed to <br/> verify an rrset <br/> struct ldns_dnssec_data_chain_struct <br/> { <br/> ldns_rr_list *rrset; <br/> ldns_rr_list *signatures; <br/> ldns_rr_type parent_type; <br/> ldns_dnssec_data_chain *parent; <br/> ldns_pkt_rcode packet_rcode; <br/> ldns_rr_type packet_qtype; <br/> bool packet_nodata; <br/> };</p>
+<p>typedef struct ldns_dnssec_data_chain_struct ldns_dnssec_data_chain;</p>
+<p><i>ldns_dnssec_data_chain_struct</i>()</p>
+<p><i>ldns_dnssec_trust_tree</i> <br/> Tree structure that contains the relation of DNSSEC data, <br/> and their cryptographic status.</p>
+<p>This tree is derived from a data_chain, and can be used <br/> to look whether there is a connection between an RRSET <br/> and a trusted key. The tree only contains pointers to the <br/> data_chain, and therefore one should *never* free() the <br/> data_chain when there is still a trust tree derived from <br/> that chain.</p>
+<p>Example tree: <br/> key key key <br/> \ | / <br/> \ | / <br/> \ | / <br/> ds <br/> | <br/> key <br/> | <br/> key <br/> | <br/> rr</p>
+<p>For each signature there is a parent; if the parent <br/> pointer is null, it couldn't be found and there was no <br/> denial; otherwise is a tree which contains either a <br/> DNSKEY, a DS, or a NSEC rr <br/> struct ldns_dnssec_trust_tree_struct <br/> { <br/> ldns_rr *rr; <br/> /* the complete rrset this rr was in */ <br/> ldns_rr_list *rrset; <br/> ldns_dnssec_trust_tree *parents[LDNS_DNSSEC_TRUST_TREE_MAX_PARENTS]; <br/> ldns_status parent_status[LDNS_DNSSEC_TRUST_TREE_MAX_PARENTS]; <br/> /** for debugging, add signatures too (you might want <br/> those if they contain errors) */ <br/> ldns_rr *parent_signature[LDNS_DNSSEC_TRUST_TREE_MAX_PARENTS]; <br/> size_t parent_count; <br/> };</p>
+<p>typedef struct ldns_dnssec_trust_tree_struct ldns_dnssec_trust_tree;</p> <h2>AUTHOR</h2>
+<p>The ldns team at NLnet Labs.</p>
+ <h2>REPORTING BUGS</h2>
+<p>Please report bugs to dns-team@nlnetlabs.nl or on GitHub at https://github.com/NLnetLabs/ldns/issues</p>
+ <h2>COPYRIGHT</h2>
+<p>Copyright (c) 2004 - 2006 NLnet Labs.</p>
+<p>Licensed under the BSD License. There is NO warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.</p>
+ <h2>SEE ALSO</h2>
+<p><i>ldns_dnssec_data_chain_new</i>, <i>ldns_dnssec_trust_tree_new</i>, <i>ldns_dnssec_verify_denial</i>. And <b>perldoc Net::DNS</b>, <b>RFC1034</b>, <b>RFC1035</b>, <b>RFC4033</b>, <b>RFC4034</b> and <b>RFC4035</b>.</p> <h2>REMARKS</h2>
+<p>This manpage was automatically generated from the ldns source code.</p>

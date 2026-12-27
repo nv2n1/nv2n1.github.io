@@ -5,33 +5,26 @@ name: "ldns_key_buf2dsa"
 section: "3"
 letter: "l"
 url: "/docs/linux/man/3-ldns_key_buf2dsa/"
-description: "ldns_key_buf2dsa, ldns_key_buf2rsa"
+description: "ldns_key_buf2dsa, ldns_key_buf2rsa – convert buffer to openssl key"
 ---
 
-<p> ldns_key_buf2dsa, ldns_key_buf2rsa </p>
-<h2>SYNOPSIS</h2>
-<p> #include &lt;stdint.h&gt;<br/>
- #include &lt;stdbool.h&gt; </p>
-<p> #include &lt;ldns/ldns.h&gt; </p>
-<p> DSA* ldns_key_buf2dsa(ldns_buffer *key); </p>
-<p> RSA* ldns_key_buf2rsa(ldns_buffer *key); </p>
-<h2>DESCRIPTION</h2>
-<dl>
-<dt> <i>ldns_key_buf2dsa</i>()</dt>
-<dd>converts a buffer holding key material to a DSA key in openssl. </dd>
-<p> .br <code>key</code>: the key to convert .br Returns a DSA * structure with the key material</dl>
-<dl>
-<dt> <i>ldns_key_buf2rsa</i>()</dt>
-<dd>converts a buffer holding key material to a RSA key in openssl. </dd>
-<p> .br <code>key</code>: the key to convert .br Returns a RSA * structure with the key material</dl>
-<h2>AUTHOR</h2>
-<p> The ldns team at NLnet Labs. Which consists out of Jelte Jansen and Miek Gieben. </p>
-<h2>REPORTING BUGS</h2>
-<p> Please report bugs to ldns-team [at] nlnetlabs.nl or in our bugzilla at <a rel="nofollow" href="http://www.nlnetlabs.nl/bugs/index.html">http://www.nlnetlabs.nl/bugs/index.html</a> </p>
-<h2>COPYRIGHT</h2>
-<p> Copyright (c) 2004 &#8211; 2006 NLnet Labs. </p>
-<p> Licensed under the BSD License. There is NO warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. </p>
-<h2>SEE ALSO</h2>
-<p> <i>ldns_key_rr2ds</i>. And <code>perldoc Net::DNS</code>, <code>RFC1034</code>, <code>RFC1035</code>, <code>RFC4033</code>, <code>RFC4034</code> and <code>RFC4035</code>.</p>
-<h2>REMARKS</h2>
-<p> This manpage was automaticly generated from the ldns source code by use of Doxygen and some perl. </p>
+<p>ldns_key_buf2dsa, ldns_key_buf2rsa – convert buffer to openssl key</p>
+ <h2>SYNOPSIS</h2>
+<pre><code>#include &lt;stdint.h&gt;
+#include &lt;stdbool.h&gt;
+#include &lt;ldns/ldns.h&gt;
+DSA* ldns_key_buf2dsa(const ldns_buffer *key);
+RSA* ldns_key_buf2rsa(const ldns_buffer *key);</code></pre><h2>DESCRIPTION</h2>
+<p><i>ldns_key_buf2dsa</i>() converts a buffer holding key material to a DSA key in openssl.</p>
+<p><b>key</b>: the key to convert <br/> Returns a DSA * structure with the key material</p>
+<p><i>ldns_key_buf2rsa</i>() converts a buffer holding key material to a RSA key in openssl.</p>
+<p><b>key</b>: the key to convert <br/> Returns a RSA * structure with the key material</p> <h2>AUTHOR</h2>
+<p>The ldns team at NLnet Labs.</p>
+ <h2>REPORTING BUGS</h2>
+<p>Please report bugs to dns-team@nlnetlabs.nl or on GitHub at https://github.com/NLnetLabs/ldns/issues</p>
+ <h2>COPYRIGHT</h2>
+<p>Copyright (c) 2004 - 2006 NLnet Labs.</p>
+<p>Licensed under the BSD License. There is NO warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.</p>
+ <h2>SEE ALSO</h2>
+<p><i>ldns_key_rr2ds</i>. And <b>perldoc Net::DNS</b>, <b>RFC1034</b>, <b>RFC1035</b>, <b>RFC4033</b>, <b>RFC4034</b> and <b>RFC4035</b>.</p> <h2>REMARKS</h2>
+<p>This manpage was automatically generated from the ldns source code.</p>
