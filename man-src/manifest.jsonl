@@ -24208,30 +24208,30 @@
 {"id": 315395, "section": "3", "name": "brlapi_constants", "url": "/docs/linux/man/3-brlapi_constants/", "title": "brlapi_constants(3)", "description": "brlapi_constants.h –"}
 {"id": 315396, "section": "3", "name": "brlapi_defaultexceptionhandler", "url": "/docs/linux/man/3-brlapi_defaultexceptionhandler/", "title": "brlapi_defaultexceptionhandler(3)", "description": "brlapi_error – Error handling"}
 {"id": 315397, "section": "3", "name": "brlapi_deprecated", "url": "/docs/linux/man/3-brlapi_deprecated/", "title": "brlapi_deprecated(3)", "description": "brlapi_deprecated – Deprecated names"}
-{"id": 315398, "section": "3", "name": "brlapi_describekeycode", "url": "/docs/linux/man/3-brlapi_describekeycode/", "title": "brlapi_describekeycode(3)", "description": "Reading key presses –"}
-{"id": 315399, "section": "3", "name": "brlapi_describedkeycode_t", "url": "/docs/linux/man/3-brlapi_describedkeycode_t/", "title": "brlapi_describedkeycode_t(3)", "description": "brlapi_describedKeyCode_t –"}
-{"id": 315400, "section": "3", "name": "brlapi_driverspecific", "url": "/docs/linux/man/3-brlapi_driverspecific/", "title": "brlapi_driverspecific(3)", "description": "Driver-Specific modes –"}
-{"id": 315401, "section": "3", "name": "brlapi_enterrawmode", "url": "/docs/linux/man/3-brlapi_enterrawmode/", "title": "brlapi_enterrawmode(3)", "description": "Driver-Specific modes –"}
-{"id": 315402, "section": "3", "name": "brlapi_enterttymode", "url": "/docs/linux/man/3-brlapi_enterttymode/", "title": "brlapi_enterttymode(3)", "description": "Entering & leaving tty mode –"}
-{"id": 315403, "section": "3", "name": "brlapi_enterttymodewithpath", "url": "/docs/linux/man/3-brlapi_enterttymodewithpath/", "title": "brlapi_enterttymodewithpath(3)", "description": "Entering & leaving tty mode –"}
-{"id": 315404, "section": "3", "name": "brlapi_errfun", "url": "/docs/linux/man/3-brlapi_errfun/", "title": "brlapi_errfun(3)", "description": "Error handling –"}
-{"id": 315405, "section": "3", "name": "brlapi_errlist", "url": "/docs/linux/man/3-brlapi_errlist/", "title": "brlapi_errlist(3)", "description": "Error handling –"}
-{"id": 315406, "section": "3", "name": "brlapi_errno", "url": "/docs/linux/man/3-brlapi_errno/", "title": "brlapi_errno(3)", "description": "Error handling –"}
-{"id": 315407, "section": "3", "name": "brlapi_error", "url": "/docs/linux/man/3-brlapi_error/", "title": "brlapi_error(3)", "description": "Error handling –"}
-{"id": 315408, "section": "3", "name": "brlapi_errorpacket_t", "url": "/docs/linux/man/3-brlapi_errorpacket_t/", "title": "brlapi_errorpacket_t(3)", "description": "brlapi_errorPacket_t –"}
-{"id": 315409, "section": "3", "name": "brlapi_error_location", "url": "/docs/linux/man/3-brlapi_error_location/", "title": "brlapi_error_location(3)", "description": "Error handling –"}
-{"id": 315410, "section": "3", "name": "brlapi_error_t", "url": "/docs/linux/man/3-brlapi_error_t/", "title": "brlapi_error_t(3)", "description": "brlapi_error_t –"}
-{"id": 315411, "section": "3", "name": "brlapi_exceptionhandler_t", "url": "/docs/linux/man/3-brlapi_exceptionhandler_t/", "title": "brlapi_exceptionhandler_t(3)", "description": "Error handling –"}
-{"id": 315412, "section": "3", "name": "brlapi_expandkeycode", "url": "/docs/linux/man/3-brlapi_expandkeycode/", "title": "brlapi_expandkeycode(3)", "description": "Reading key presses –"}
-{"id": 315413, "section": "3", "name": "brlapi_expandedkeycode_t", "url": "/docs/linux/man/3-brlapi_expandedkeycode_t/", "title": "brlapi_expandedkeycode_t(3)", "description": "brlapi_expandedKeyCode_t –"}
-{"id": 315414, "section": "3", "name": "brlapi_fd_mutex", "url": "/docs/linux/man/3-brlapi_fd_mutex/", "title": "brlapi_fd_mutex(3)", "description": "BrlAPI's protocol –"}
-{"id": 315415, "section": "3", "name": "brlapi_filedescriptor", "url": "/docs/linux/man/3-brlapi_filedescriptor/", "title": "brlapi_filedescriptor(3)", "description": "Connecting to BrlAPI –"}
-{"id": 315416, "section": "3", "name": "brlapi_gaierrno", "url": "/docs/linux/man/3-brlapi_gaierrno/", "title": "brlapi_gaierrno(3)", "description": "Error handling –"}
-{"id": 315417, "section": "3", "name": "brlapi_getdisplaysize", "url": "/docs/linux/man/3-brlapi_getdisplaysize/", "title": "brlapi_getdisplaysize(3)", "description": "Getting Terminal information –"}
-{"id": 315418, "section": "3", "name": "brlapi_getdrivername", "url": "/docs/linux/man/3-brlapi_getdrivername/", "title": "brlapi_getdrivername(3)", "description": "Getting Terminal information –"}
-{"id": 315419, "section": "3", "name": "brlapi_getdriverspecificmodepacket_t", "url": "/docs/linux/man/3-brlapi_getdriverspecificmodepacket_t/", "title": "brlapi_getdriverspecificmodepacket_t(3)", "description": "brlapi_getDriverSpecificModePacket_t –"}
-{"id": 315420, "section": "3", "name": "brlapi_gethandlesize", "url": "/docs/linux/man/3-brlapi_gethandlesize/", "title": "brlapi_gethandlesize(3)", "description": "BrlAPI handles –"}
-{"id": 315421, "section": "3", "name": "brlapi_getpackettypename", "url": "/docs/linux/man/3-brlapi_getpackettypename/", "title": "brlapi_getpackettypename(3)", "description": "Error handling –"}
+{"id": 315398, "section": "3", "name": "brlapi_describekeycode", "url": "/docs/linux/man/3-brlapi_describekeycode/", "title": "brlapi_describekeycode(3)", "description": "brlapi_keys – Reading key presses"}
+{"id": 315399, "section": "3", "name": "brlapi_describedkeycode_t", "url": "/docs/linux/man/3-brlapi_describedkeycode_t/", "title": "brlapi_describedkeycode_t(3)", "description": "brlapi_describedKeyCode_t"}
+{"id": 315400, "section": "3", "name": "brlapi_driverspecific", "url": "/docs/linux/man/3-brlapi_driverspecific/", "title": "brlapi_driverspecific(3)", "description": "brlapi_driverspecific – Driver-Specific modes"}
+{"id": 315401, "section": "3", "name": "brlapi_enterrawmode", "url": "/docs/linux/man/3-brlapi_enterrawmode/", "title": "brlapi_enterrawmode(3)", "description": "brlapi_driverspecific – Driver-Specific modes"}
+{"id": 315402, "section": "3", "name": "brlapi_enterttymode", "url": "/docs/linux/man/3-brlapi_enterttymode/", "title": "brlapi_enterttymode(3)", "description": "brlapi_tty – Entering & leaving tty mode"}
+{"id": 315403, "section": "3", "name": "brlapi_enterttymodewithpath", "url": "/docs/linux/man/3-brlapi_enterttymodewithpath/", "title": "brlapi_enterttymodewithpath(3)", "description": "brlapi_tty – Entering & leaving tty mode"}
+{"id": 315404, "section": "3", "name": "brlapi_errfun", "url": "/docs/linux/man/3-brlapi_errfun/", "title": "brlapi_errfun(3)", "description": "brlapi_error – Error handling"}
+{"id": 315405, "section": "3", "name": "brlapi_errlist", "url": "/docs/linux/man/3-brlapi_errlist/", "title": "brlapi_errlist(3)", "description": "brlapi_error – Error handling"}
+{"id": 315406, "section": "3", "name": "brlapi_errno", "url": "/docs/linux/man/3-brlapi_errno/", "title": "brlapi_errno(3)", "description": "brlapi_error – Error handling"}
+{"id": 315407, "section": "3", "name": "brlapi_error", "url": "/docs/linux/man/3-brlapi_error/", "title": "brlapi_error(3)", "description": "brlapi_error – Error handling"}
+{"id": 315408, "section": "3", "name": "brlapi_errorpacket_t", "url": "/docs/linux/man/3-brlapi_errorpacket_t/", "title": "brlapi_errorpacket_t(3)", "description": "brlapi_errorPacket_t"}
+{"id": 315409, "section": "3", "name": "brlapi_error_location", "url": "/docs/linux/man/3-brlapi_error_location/", "title": "brlapi_error_location(3)", "description": "brlapi_error – Error handling"}
+{"id": 315410, "section": "3", "name": "brlapi_error_t", "url": "/docs/linux/man/3-brlapi_error_t/", "title": "brlapi_error_t(3)", "description": "brlapi_error_t"}
+{"id": 315411, "section": "3", "name": "brlapi_exceptionhandler_t", "url": "/docs/linux/man/3-brlapi_exceptionhandler_t/", "title": "brlapi_exceptionhandler_t(3)", "description": "brlapi_error – Error handling"}
+{"id": 315412, "section": "3", "name": "brlapi_expandkeycode", "url": "/docs/linux/man/3-brlapi_expandkeycode/", "title": "brlapi_expandkeycode(3)", "description": "brlapi_keys – Reading key presses"}
+{"id": 315413, "section": "3", "name": "brlapi_expandedkeycode_t", "url": "/docs/linux/man/3-brlapi_expandedkeycode_t/", "title": "brlapi_expandedkeycode_t(3)", "description": "brlapi_expandedKeyCode_t"}
+{"id": 315414, "section": "3", "name": "brlapi_fd_mutex", "url": "/docs/linux/man/3-brlapi_fd_mutex/", "title": "brlapi_fd_mutex(3)", "description": "brlapi_protocol – BrlAPI's protocol"}
+{"id": 315415, "section": "3", "name": "brlapi_filedescriptor", "url": "/docs/linux/man/3-brlapi_filedescriptor/", "title": "brlapi_filedescriptor(3)", "description": "brlapi_connection – Connecting to BrlAPI"}
+{"id": 315416, "section": "3", "name": "brlapi_gaierrno", "url": "/docs/linux/man/3-brlapi_gaierrno/", "title": "brlapi_gaierrno(3)", "description": "brlapi_error – Error handling"}
+{"id": 315417, "section": "3", "name": "brlapi_getdisplaysize", "url": "/docs/linux/man/3-brlapi_getdisplaysize/", "title": "brlapi_getdisplaysize(3)", "description": "brlapi_info – Getting Terminal information"}
+{"id": 315418, "section": "3", "name": "brlapi_getdrivername", "url": "/docs/linux/man/3-brlapi_getdrivername/", "title": "brlapi_getdrivername(3)", "description": "brlapi_info – Getting Terminal information"}
+{"id": 315419, "section": "3", "name": "brlapi_getdriverspecificmodepacket_t", "url": "/docs/linux/man/3-brlapi_getdriverspecificmodepacket_t/", "title": "brlapi_getdriverspecificmodepacket_t(3)", "description": "brlapi_getDriverSpecificModePacket_t"}
+{"id": 315420, "section": "3", "name": "brlapi_gethandlesize", "url": "/docs/linux/man/3-brlapi_gethandlesize/", "title": "brlapi_gethandlesize(3)", "description": "brlapi_handles – BrlAPI handles"}
+{"id": 315421, "section": "3", "name": "brlapi_getpackettypename", "url": "/docs/linux/man/3-brlapi_getpackettypename/", "title": "brlapi_getpackettypename(3)", "description": "brlapi_error – Error handling"}
 {"id": 315422, "section": "3", "name": "brlapi_getraw", "url": "/docs/linux/man/3-brlapi_getraw/", "title": "brlapi_getraw(3)", "description": "brlapi_deprecated – Deprecated names"}
 {"id": 315423, "section": "3", "name": "brlapi_gettty", "url": "/docs/linux/man/3-brlapi_gettty/", "title": "brlapi_gettty(3)", "description": "brlapi_deprecated – Deprecated names"}
 {"id": 315424, "section": "3", "name": "brlapi_getttypath", "url": "/docs/linux/man/3-brlapi_getttypath/", "title": "brlapi_getttypath(3)", "description": "brlapi_deprecated – Deprecated names"}
