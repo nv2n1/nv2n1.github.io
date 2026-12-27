@@ -1,4 +1,4 @@
-# bulk-359.state - 48 changed (48 updated, 0 added, 3985 lines)
+# bulk-359.state - 41 changed (41 updated, 0 added)
 3:audit_add_rule_data
 3:audit_add_watch
 3:audit_delete_rule_data
@@ -21,13 +21,6 @@
 3:audit_set_rate_limit
 3:audit_setloginuid
 3:audit_update_watch_perms
-3:b
-3:clone
-3:core
-3:data
-3:funopen
-3:integer
-3:menu
 3:xcb_glx_make_current
 3:xcb_glx_make_current_reply
 3:xcb_glx_make_current_unchecked

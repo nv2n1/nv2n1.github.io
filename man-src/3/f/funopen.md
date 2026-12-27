@@ -5,31 +5,58 @@ name: "funopen"
 section: "3"
 letter: "f"
 url: "/docs/linux/man/3-funopen/"
-description: "funopen, fropen, fwopen – open a stream"
+description: "FunOpen – open a Funtools data file"
 ---
 
-<p><code>funopen</code>, <code>fropen</code>, <code>fwopen</code> – open a stream</p> <h2>LIBRARY</h2>
-<p>library “libbsd”</p> <h2>SYNOPSIS</h2>
-<pre><code>#include &lt;stdio.h&gt; (See libbsd(7) for include usage.)
-FILE *
-funopen(const void *cookie, int (*readfn)(void *, char *, int), int (*writefn)(void *, const char *, int), off_t (*seekfn)(void *, off_t, int), int (*closefn)(void *));
-FILE *
-fropen(void *cookie, int (*readfn)(void *, char *, int));
-FILE *
-fwopen(void *cookie, int (*writefn)(void *, const char *, int));</code></pre><h2>DESCRIPTION</h2>
-<p>The <code>funopen</code>() function associates a stream with up to four “I/O functions”. Either <var>readfn</var> or <var>writefn</var> must be specified; the others can be given as an appropriately-typed <code>NULL</code> pointer. These I/O functions will be used to read, write, seek and close the new stream.</p>
-<p>In general, omitting a function means that any attempt to perform the associated operation on the resulting stream will fail. If the close function is omitted, closing the stream will flush any buffered output and then succeed.</p>
-<p>The calling conventions of <var>readfn</var>, <var>writefn</var>, <var>seekfn</var> and <var>closefn</var> must match those, respectively, of <a href="/docs/linux/man/2-read/">read</a>(2), <a href="/docs/linux/man/2-write/">write</a>(2), <a href="/docs/linux/man/2-lseek/">lseek</a>(2), and <a href="/docs/linux/man/2-close/">close</a>(2) with the single exception that they are passed the <var>cookie</var> argument specified to <code>funopen</code>() in place of the traditional file descriptor argument.</p>
-<p>Read and write I/O functions are allowed to change the underlying buffer on fully buffered or line buffered streams by calling <a href="/docs/linux/man/3-setvbuf/">setvbuf</a>(3). They are also not required to completely fill or empty the buffer. They are not, however, allowed to change streams from unbuffered to buffered or to change the state of the line buffering flag. They must also be prepared to have read or write calls occur on buffers other than the one most recently specified.</p>
-<p>All user I/O functions can report an error by returning -1. Additionally, all of the functions should set the external variable <var>errno</var> appropriately if an error occurs.</p>
-<p>An error on <code>closefn</code>() does not keep the stream open.</p>
-<p>As a convenience, the include file <code>&lt;stdio.h&gt;</code> defines the macros <code>fropen</code>() and <code>fwopen</code>() as calls to <code>funopen</code>() with only a read or write function specified.</p> <h2>RETURN VALUES</h2>
-<p>Upon successful completion, <code>funopen</code>() returns a <code>FILE</code> pointer. Otherwise, <code>NULL</code> is returned and the global variable <var>errno</var> is set to indicate the error.</p> <h2>ERRORS</h2>
-<dl> 
-<dt>[<code>EINVAL</code>]</dt> 
-<dd>The <code>funopen</code>() function was called without either a read or write function. The <code>funopen</code>() function may also fail and set <var>errno</var> for any of the errors specified for the routine <a href="/docs/linux/man/3-malloc/">malloc</a>(3).</dd>
-</dl> <h2>SEE ALSO</h2>
-<p><a href="/docs/linux/man/2-fcntl/">fcntl</a>(2), <a href="/docs/linux/man/2-open/">open</a>(2), <a href="/docs/linux/man/3-fclose/">fclose</a>(3), <a href="/docs/linux/man/3-fopen/">fopen</a>(3), <a href="/docs/linux/man/3-fseek/">fseek</a>(3), <a href="/docs/linux/man/3-setbuf/">setbuf</a>(3)</p> <h2>HISTORY</h2>
-<p>The <code>funopen</code>() functions first appeared in 4.4BSD.</p> <h2>BUGS</h2>
-<p>The <code>funopen</code>() function may not be portable to systems other than BSD, glibc- and musl-based ones (as the libbsd implementation is only provided when the system has <code>fopencookie</code>() available).</p>
-<p>On FreeBSD, OpenBSD and DragonFly the <code>funopen</code>() interface erroneously assumes that <var>fpos_t</var> is an integral type, and uses it in the <var>seekfn</var> hook; but because code using a <var>seekfn</var> hook will fail to build on systems where <var>fpos_t</var> is a struct, and it will need to be slightly fixed anyway, the implementation provided by libbsd (in the same way as NetBSD) uses the correct <var>off_t</var> types.</p>
+<p> <code>FunOpen -- open a Funtools data file</code></p>
+<h2>SYNOPSIS</h2>
+<pre><code>
+#include &lt;funtools.h&gt;
+</code></pre>
+<p>Fun FunOpen(char *name, char *mode, Fun ref);</p>
+<h2>DESCRIPTION</h2>
+<p> The FunOpen() routine opens a Funtools data file for reading or appending, or creates a new FITS file for writing. The <code>name</code> argument specifies the name of the Funtools data file to open. You can use IRAF-style bracket notation to specify Funtools Files, Extensions, and Filters. A separate call should be made each time a different FITS extension is accessed: </p>
+<p>Fun fun;<br/>
+char *iname;<br/>
+&#8230; if (!(fun = FunOpen(iname, &#8220;r&#8221;, NULL)))<br/>
+{<br/>
+    fprintf(stderr, &#8220;could not FunOpen input file: %s
+&#8221;, iname);<br/>
+    exit(1);<br/>
+}</p>
+<p> If <code>mode</code> is &#8220;r&#8221;, the file is opened for reading, and processing is set up to begin at the specified extension. For reading, <code>name</code> can be <code>stdin</code>, in which case the standard input is read. </p>
+<p> If <code>mode</code> is &#8220;w&#8221;, the file is created if it does not exist, or opened and truncated for writing if it does exist. Processing starts at the beginning of the file. The <code>name</code> can be <code>stdout</code>, in which case the standard output is readied for processing. </p>
+<p> If <code>mode</code> is &#8220;a&#8221;, the file is created if it does not exist, or opened if it does exist. Processing starts at the end of the file. The <code>name</code> can be <code>stdout</code>, in which case the standard output is readied for processing. </p>
+<p> When a Funtools file is opened for writing or appending, a previously opened Funtools reference handle can be specified as the third argument. This handle typically is associated with the input Funtools file that will be used to generate the data for the output data. When a reference file is specified in this way, the output file will inherit the (extension) header parameters from the input file: </p>
+<p>Fun fun, fun2;<br/>
+&#8230;<br/>
+    /* open input file */<br/>
+    if (!(fun = FunOpen(argv[1], &#8220;r&#8221;, NULL)))<br/>
+        gerror(stderr, &#8220;could not FunOpen input file: %s
+&#8221;, argv[1]);<br/>
+/* open the output FITS image, inheriting params from input */<br/>
+if (!(fun2 = FunOpen(argv[2], &#8220;w&#8221;, fun)))<br/>
+    gerror(stderr, &#8220;could not FunOpen output file: %s
+&#8221;, argv[2]);</p>
+<p> Thus, in the above example, the output FITS binary table file will inherit all of the parameters associated with the input binary table extension. </p>
+<p> A file opened for writing with a Funtools reference handle also inherits the selected columns (i.e. those columns chosen for processing using the <i>FunColumnSelect()</i> routine) from the reference file as its default columns. This makes it easy to open an output file in such a way that the columns written to the output file are the same as the columns read in the input file. Of course, column selection can easily be tailored using the <i>FunColumnSelect()</i> routine. In particular, it is easy to merge user-defined columns with the input columns to generate a new file. See the evmerge for a complete example. </p>
+<p> In addition, when a Funtools reference handle is supplied in a <i>FunOpen()</i> call, it is possible also to specify that all other extensions from the reference file (other than the input extension being processed) should be copied from the reference file to the output file. This is useful, for example, in a case where you are processing a FITS binary table or image and you want to copy all of the other extensions to the output file as well. Copy of other extensions is controlled by adding a &#8220;C&#8221; or &#8220;c&#8221; to the mode string of the <i>FunOpen()</i> call of the input reference file. If &#8220;C&#8221; is specified, then other extensions are <code>always</code> copied (i.e., copy is forced by the application). If &#8220;c&#8221; is used, then other extensions are copied if the user requests copying by adding a plus sign &#8220;+&#8221; to the extension name in the bracket specification. For example, the <code>funtable</code> program utilizes &#8220;c&#8221; mode, giving users the option of copying all other extensions: </p>
+<p>/* open input file &#8212; allow user copy of other extensions */<br/>
+if (!(fun = FunOpen(argv[1], &#8220;rc&#8221;, NULL)))<br/>
+    gerror(stderr, &#8220;could not FunOpen input file: %s
+&#8221;, argv[1]);<br/>
+/* open the output FITS image, inheriting params from input */<br/>
+if (!(fun2 = FunOpen(argv[2], &#8220;w&#8221;, fun)))<br/>
+    gerror(stderr, &#8220;could not FunOpen output file: %s
+&#8221;, argv[2]);</p>
+<p> Thus, <code>funtable</code> supports either of these command lines: </p>
+<pre><code>
+#copy only the EVENTS extension
+csh &gt; funtable "test.ev[EVENTS,circle(512,512,10)]" foo.ev
+#copy ALL extensions
+          csh &gt; funtable "test.ev[EVENTS+,circle(512,512,10)]" foo.ev
+</code></pre>
+<p> Use of a Funtools reference handle implies that the input file is opened before the output file. However, it is important to note that if copy mode (&#8220;c&#8221; or &#8220;C&#8221;) is specified for the input file, the actual input file open is delayed until just after the output file is opened, since the copy of prior extensions to the output file takes place while Funtools is seeking to the specified input extension. This implies that the output file should be opened before any I/O is done on the input file or else the copy will fail. Note also that the copy of subsequent extension will be handled automatically by <i>FunClose()</i> if the output file is closed before the input file. Alternatively, it can be done explicitly by <i>FunFlush()</i>, but again, this assumes that the input file still is open. </p>
+<p> Upon success <i>FunOpen()</i> returns a Fun handle that is used in subsequent Funtools calls. On error, NULL is returned.</p>
+<h2>SEE ALSO</h2>
+<p> See funtools(n) for a list of Funtools help pages </p>
