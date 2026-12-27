@@ -5,18 +5,18 @@ name: "globus_xio_udp_driver_types"
 section: "3"
 letter: "g"
 url: "/docs/linux/man/3-globus_xio_udp_driver_types/"
-description: "Types –"
+description: "globus_xio_udp_driver_types – Types"
 ---
 
-<p> Types &#8211; </p>
-<h3>Macros</h3>
-<p> #define <code>GLOBUS_XIO_UDP_INVALID_HANDLE</code> </p>
-<h2>Detailed Description</h2>
-<h2>Macro Definition Documentation</h2>
-<h3>#define GLOBUS_XIO_UDP_INVALID_HANDLE</h3>
-<p> Invalid handle type </p>
-<p> <code>See Also:</code></p>
-<dl>
-<dd> <code>GLOBUS_XIO_UDP_SET_HANDLE</code></dd></dl>
-<h2>Author</h2>
-<p> Generated automatically by Doxygen for globus_xio from the source code. </p>
+<p>globus_xio_udp_driver_types – Types</p>
+<p> <br/> - Types.</p>
+ <h2>SYNOPSIS</h2>
+<h3>Macros</h3><pre><code>#define GLOBUS_XIO_UDP_INVALID_HANDLE</code></pre><h2>Detailed Description</h2>
+<p>Types.</p>
+
+ <h2>Macro Definition Documentation</h2> <h3>#define GLOBUS_XIO_UDP_INVALID_HANDLE</h3>
+<p>Invalid handle type</p>
+
+<p><b>See also</b></p>
+<p><b>GLOBUS_XIO_UDP_SET_HANDLE</b></p> <h2>Author</h2>
+<p>Generated automatically by Doxygen for globus_xio from the source code.</p>
