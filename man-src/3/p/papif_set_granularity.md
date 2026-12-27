@@ -4,19 +4,16 @@ name: "papif_set_granularity"
 section: "3"
 letter: "p"
 url: "/docs/linux/man/3-papif_set_granularity/"
-description: "PAPIF_set_granularity –"
+description: "PAPIF_set_granularity – Set the default counting granularity for eventsets bound to the cpu component."
 ---
 
-<p>PAPIF_set_granularity &#8211; </p>
-<p> Set the default counting granularity for eventsets bound to the cpu component.</p>
-<h2>Synopsis</h2>
-<h2>Detailed Description</h2>
-<p><code>Fortran Prototype:</code></p>
-<dl COMPACT>
-<dd>#include &#8216;fpapi.h&#8217; </dd>
-<p>&nbsp;<code>PAPIF_set_granularity(&nbsp;C_INT granularity, C_INT check&nbsp;)</code></dl>
-<p> <code>See Also:</code></p>
-<dl COMPACT>
-<dd><code>PAPI_set_granularity</code></dd></dl>
-<h2>Author</h2>
+<p>PAPIF_set_granularity – Set the default counting granularity for eventsets bound to the cpu component.</p>
+  <h2>Detailed Description</h2>
+<p><b>Fortran Prototype:</b></p>
+<p>#include 'fpapi.h'
+<br/> <b>PAPIF_set_granularity( C_INT granularity, C_INT check )</b></p>
+<p><b>See also</b></p>
+<p><b>PAPI_set_granularity</b></p>
+
+ <h2>Author</h2>
 <p>Generated automatically by Doxygen for PAPI from the source code.</p>

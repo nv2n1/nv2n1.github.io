@@ -4,19 +4,16 @@ name: "papif_set_debug"
 section: "3"
 letter: "p"
 url: "/docs/linux/man/3-papif_set_debug/"
-description: "PAPIF_set_debug –"
+description: "PAPIF_set_debug – Set the current debug level for error output from PAPI."
 ---
 
-<p>PAPIF_set_debug &#8211; </p>
-<p> Set the current debug level for error output from PAPI.</p>
-<h2>Synopsis</h2>
-<h2>Detailed Description</h2>
-<p><code>Fortran Prototype:</code></p>
-<dl COMPACT>
-<dd>#include &#8216;fpapi.h&#8217; </dd>
-<p>&nbsp;<code>PAPIF_set_debug(&nbsp;C_INT level, C_INT check&nbsp;)</code></dl>
-<p> <code>See Also:</code></p>
-<dl COMPACT>
-<dd><code>PAPI_set_debug</code></dd></dl>
-<h2>Author</h2>
+<p>PAPIF_set_debug – Set the current debug level for error output from PAPI.</p>
+  <h2>Detailed Description</h2>
+<p><b>Fortran Prototype:</b></p>
+<p>#include 'fpapi.h'
+<br/> <b>PAPIF_set_debug( C_INT level, C_INT check )</b></p>
+<p><b>See also</b></p>
+<p><b>PAPI_set_debug</b></p>
+
+ <h2>Author</h2>
 <p>Generated automatically by Doxygen for PAPI from the source code.</p>

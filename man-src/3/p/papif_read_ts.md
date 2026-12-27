@@ -4,19 +4,16 @@ name: "papif_read_ts"
 section: "3"
 letter: "p"
 url: "/docs/linux/man/3-papif_read_ts/"
-description: "PAPIF_read_ts –"
+description: "PAPIF_read_ts – Read hardware counters with a timestamp."
 ---
 
-<p>PAPIF_read_ts &#8211; </p>
-<p> Read hardware counters with a timestamp.</p>
-<h2>Synopsis</h2>
-<h2>Detailed Description</h2>
-<p><code>Fortran Interface:</code></p>
-<dl COMPACT>
-<dd>#include &#8216;fpapi.h&#8217; </dd>
-<p>&nbsp;<code>PAPIF_read_ts</code>(C_INT EventSet, C_LONG_LONG(*)&nbsp;values, C_LONG_LONG(*)&nbsp;cycles, C_INT check)</dl>
-<p> <code>See Also:</code></p>
-<dl COMPACT>
-<dd><code>PAPI_read_ts</code></dd></dl>
-<h2>Author</h2>
+<p>PAPIF_read_ts – Read hardware counters with a timestamp.</p>
+  <h2>Detailed Description</h2>
+<p><b>Fortran Interface:</b></p>
+<p>#include 'fpapi.h'
+<br/> <b>PAPIF_read_ts</b>(C_INT EventSet, C_LONG_LONG(*) values, C_LONG_LONG(*) cycles, C_INT check)</p>
+<p><b>See also</b></p>
+<p><b>PAPI_read_ts</b></p>
+
+ <h2>Author</h2>
 <p>Generated automatically by Doxygen for PAPI from the source code.</p>
