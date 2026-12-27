@@ -1,0 +1,34 @@
+---
+title: "EVP_PKEY_public_check(3)"
+name: "evp_pkey_public_check"
+section: "3"
+letter: "e"
+url: "/docs/linux/man/3-evp_pkey_public_check/"
+description: "EVP_PKEY_check, EVP_PKEY_param_check, EVP_PKEY_param_check_quick, EVP_PKEY_public_check, EVP_PKEY_public_check_quick, EVP_PKEY_private_check, EVP_PKEY_pairwise_check – key and parameter validation functions"
+---
+
+<p>EVP_PKEY_check, EVP_PKEY_param_check, EVP_PKEY_param_check_quick, EVP_PKEY_public_check, EVP_PKEY_public_check_quick, EVP_PKEY_private_check, EVP_PKEY_pairwise_check – key and parameter validation functions</p> <h2>SYNOPSIS</h2>
+<pre><code> #include &lt;openssl/evp.h&gt;
+ int EVP_PKEY_check(EVP_PKEY_CTX *ctx);
+ int EVP_PKEY_param_check(EVP_PKEY_CTX *ctx);
+ int EVP_PKEY_param_check_quick(EVP_PKEY_CTX *ctx);
+ int EVP_PKEY_public_check(EVP_PKEY_CTX *ctx);
+ int EVP_PKEY_public_check_quick(EVP_PKEY_CTX *ctx);
+ int EVP_PKEY_private_check(EVP_PKEY_CTX *ctx);
+ int EVP_PKEY_pairwise_check(EVP_PKEY_CTX *ctx);</code></pre><h2>DESCRIPTION</h2>
+<p><b>EVP_PKEY_param_check()</b> validates the parameters component of the key given by <b>ctx</b>. This check will always succeed for key types that do not have parameters.</p>
+<p><b>EVP_PKEY_param_check_quick()</b> validates the parameters component of the key given by <b>ctx</b> like <b>EVP_PKEY_param_check()</b> does. However some algorithm implementations may offer a quicker form of validation that omits some checks in order to perform a lightweight sanity check of the key. If a quicker form is not provided then this function call does the same thing as <b>EVP_PKEY_param_check()</b>.</p>
+<p><b>EVP_PKEY_public_check()</b> validates the public component of the key given by <b>ctx</b>.</p>
+<p><b>EVP_PKEY_public_check_quick()</b> validates the public component of the key given by <b>ctx</b> like <b>EVP_PKEY_public_check()</b> does. However some algorithm implementations may offer a quicker form of validation that omits some checks in order to perform a lightweight sanity check of the key. If a quicker form is not provided then this function call does the same thing as <b>EVP_PKEY_public_check()</b>.</p>
+<p><b>EVP_PKEY_private_check()</b> validates the private component of the key given by <b>ctx</b>.</p>
+<p><b>EVP_PKEY_pairwise_check()</b> validates that the public and private components have the correct mathematical relationship to each other for the key given by <b>ctx</b>.</p>
+<p><b>EVP_PKEY_check()</b> is an alias for the <b>EVP_PKEY_pairwise_check()</b> function.</p> <h2>NOTES</h2>
+<p>Key validation used by the OpenSSL FIPS provider complies with the rules within SP800-56A and SP800-56B. For backwards compatibility reasons the OpenSSL default provider may use checks that are not as restrictive for certain key types. For further information see &quot;DSA key validation&quot; in <b>EVP_PKEY-DSA</b>(7), &quot;DH key validation&quot; in <b>EVP_PKEY-DH</b>(7), &quot;EC key validation&quot; in <b>EVP_PKEY-EC</b>(7) and &quot;RSA key validation&quot; in <b>EVP_PKEY-RSA</b>(7).</p>
+<p>Refer to SP800-56A and SP800-56B for rules relating to when these functions should be called during key establishment. It is not necessary to call these functions after locally calling an approved key generation method, but may be required for assurance purposes when receiving keys from a third party.</p>
+<p>The <b>EVP_PKEY_pairwise_check()</b> and <b>EVP_PKEY_private_check()</b> might not be bounded by any key size limits as private keys are not expected to be supplied by attackers. For that reason they might take an unbounded time if run on arbitrarily large keys.</p> <h2>RETURN VALUES</h2>
+<p>All functions return 1 for success or others for failure. They return -2 if the operation is not supported for the specific algorithm.</p> <h2>SEE ALSO</h2>
+<p><b>EVP_PKEY_CTX_new</b>(3), <b>EVP_PKEY_fromdata</b>(3), <b>EVP_PKEY-DH</b>(7), <b>EVP_PKEY-FFC</b>(7), <b>EVP_PKEY-DSA</b>(7), <b>EVP_PKEY-EC</b>(7), <b>EVP_PKEY-RSA</b>(7),</p> <h2>HISTORY</h2>
+<p><b>EVP_PKEY_check()</b>, <b>EVP_PKEY_public_check()</b> and <b>EVP_PKEY_param_check()</b> were added in OpenSSL 1.1.1.</p>
+<p><b>EVP_PKEY_param_check_quick()</b>, <b>EVP_PKEY_public_check_quick()</b>, <b>EVP_PKEY_private_check()</b> and <b>EVP_PKEY_pairwise_check()</b> were added in OpenSSL 3.0.</p> <h2>COPYRIGHT</h2>
+<p>Copyright 2006-2024 The OpenSSL Project Authors. All Rights Reserved.</p>
+<p>Licensed under the Apache License 2.0 (the &quot;License&quot;). You may not use this file except in compliance with the License. You can obtain a copy in the file LICENSE in the source distribution or at &lt;https://www.openssl.org/source/license.html&gt;.</p>
