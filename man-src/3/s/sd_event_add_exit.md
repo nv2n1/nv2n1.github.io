@@ -1,0 +1,41 @@
+---
+title: "sd_event_add_exit(3)"
+name: "sd_event_add_exit"
+section: "3"
+letter: "s"
+url: "/docs/linux/man/3-sd_event_add_exit/"
+description: "sd_event_add_defer, sd_event_add_post, sd_event_add_exit, sd_event_handler_t – Add static event sources to an event loop"
+---
+
+<p>sd_event_add_defer, sd_event_add_post, sd_event_add_exit, sd_event_handler_t – Add static event sources to an event loop</p> <h2>SYNOPSIS</h2>
+<pre><code>#include &lt;systemd/sd-event.h&gt;
+typedef struct sd_event_source sd_event_source;
+typedef int (*sd_event_handler_t)(sd_event_source *s, void *userdata);
+int sd_event_add_defer(sd_event *event, sd_event_source **source, sd_event_handler_t handler, void *userdata);
+int sd_event_add_post(sd_event *event, sd_event_source **source, sd_event_handler_t handler, void *userdata);
+int sd_event_add_exit(sd_event *event, sd_event_source **source, sd_event_handler_t handler, void *userdata);</code></pre><h2>DESCRIPTION</h2>
+<p>These three functions add new static event sources to an event loop. The event loop object is specified in the <i>event</i> parameter, the event source object is returned in the <i>source</i> parameter. The event sources are enabled statically and will &quot;fire&quot; when the event loop is run and the conditions described below are met.</p>
+<p>The <i>handler</i> is a function to call or <b>NULL</b>. The handler function will be passed the <i>userdata</i> pointer, which may be chosen freely by the caller. The handler may return negative to signal an error (see below), other return values are ignored. If <i>handler</i> is <b>NULL</b>, a default handler that calls <b>sd_event_exit</b>(3) will be used.</p>
+<p><b>sd_event_add_defer()</b> adds a new event source that will be dispatched instantly, before the event loop goes to sleep again and waits for new events. By default, the handler will be called once (<b>SD_EVENT_ONESHOT</b>). Note that if the event source is set to <b>SD_EVENT_ON</b> the event loop will never go to sleep again, but continuously call the handler, possibly interleaved with other event sources.</p>
+<p><b>sd_event_add_post()</b> adds a new event source that is run before the event loop will sleep and wait for new events, but only after at least one other non-post event source was dispatched. By default, the source is enabled permanently (<b>SD_EVENT_ON</b>). Note that this event source type will still allow the event loop to go to sleep again, even if set to <b>SD_EVENT_ON</b>, as long as no other event source is ever triggered.</p>
+<p><b>sd_event_add_exit()</b> adds a new event source that will be dispatched when the event loop is terminated with <b>sd_event_exit</b>(3).</p>
+<p>The <b>sd_event_source_set_enabled</b>(3) function may be used to enable the event source permanently (<b>SD_EVENT_ON</b>) or to make it fire just once (<b>SD_EVENT_ONESHOT</b>).</p>
+<p>If the handler function returns a negative error code, it will either be disabled after the invocation, even if the <b>SD_EVENT_ON</b> mode was requested before, or it will cause the loop to terminate, see <b>sd_event_source_set_exit_on_failure</b>(3).</p>
+<p>To destroy an event source object use <b>sd_event_source_unref</b>(3), but note that the event source is only removed from the event loop when all references to the event source are dropped. To make sure an event source does not fire anymore, even when there's still a reference to it kept, consider setting the event source to <b>SD_EVENT_OFF</b> with <b>sd_event_source_set_enabled</b>(3).</p>
+<p>If the second parameter of these functions is passed as <b>NULL</b> no reference to the event source object is returned. In this case, the event source is considered &quot;floating&quot;, and will be destroyed implicitly when the event loop itself is destroyed.</p>
+<p>If the <i>handler</i> parameter to <b>sd_event_add_defer()</b> or <b>sd_event_add_post()</b> is <b>NULL</b>, and the event source fires, this will be considered a request to exit the event loop. In this case, the <i>userdata</i> parameter, cast to an integer, is passed as the exit code parameter to <b>sd_event_exit</b>(3). Similar functionality is not available for <b>sd_event_add_exit()</b>, as these types of event sources are only dispatched when exiting anyway.</p> <h2>RETURN VALUE</h2>
+<p>On success, these functions return 0 or a positive integer. On failure, they return a negative errno-style error code.</p> <h3>Errors</h3>
+<p>Returned errors may indicate the following problems:</p>
+<p><b>-ENOMEM</b></p>
+<p>Not enough memory to allocate an object.</p>
+<p><b>-EINVAL</b></p>
+<p>An invalid argument has been passed.</p>
+<p><b>-ESTALE</b></p>
+<p>The event loop is already terminated.</p>
+<p><b>-ECHILD</b></p>
+<p>The event loop has been created in a different process, library or module instance.</p> <h2>NOTES</h2>
+<p>Functions described here are available as a shared library, which can be compiled against and linked to with the <b>libsystemd</b> <b><a href="/docs/linux/man/1-pkg-config/">pkg-config</a></b>(1) file.</p>
+<p>All functions listed here are thread-agnostic and only a single thread may operate on a given object at any given time. Different threads may access the same object at different times. Multiple independent objects may be used from different threads in parallel.</p>
+<p>The code described here uses <b><a href="/docs/linux/man/3-getenv/">getenv</a></b>(3), which is declared to be not multi-thread-safe. This means that the code calling the functions described here must not call <b><a href="/docs/linux/man/3-setenv/">setenv</a></b>(3) from a parallel thread. It is recommended to only do calls to <b>setenv()</b> from an early phase of the program when no other threads have been started.</p> <h2>HISTORY</h2>
+<p><b>sd_event_add_defer()</b>, <b>sd_event_add_post()</b>, <b>sd_event_add_exit()</b>, and <b>sd_event_handler_t()</b> were added in version 217.</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-systemd/">systemd</a></b>(1), <b>sd-event</b>(3), <b>sd_event_new</b>(3), <b>sd_event_now</b>(3), <b>sd_event_add_io</b>(3), <b>sd_event_add_time</b>(3), <b>sd_event_add_signal</b>(3), <b>sd_event_add_child</b>(3), <b>sd_event_add_inotify</b>(3), <b>sd_event_source_set_enabled</b>(3), <b>sd_event_source_set_priority</b>(3), <b>sd_event_source_set_userdata</b>(3), <b>sd_event_source_set_description</b>(3), <b>sd_event_source_set_floating</b>(3), <b>sd_event_exit</b>(3)</p>
