@@ -1,0 +1,52 @@
+---
+title: "memcached_sasl(3)"
+name: "memcached_sasl"
+section: "3"
+letter: "m"
+url: "/docs/linux/man/3-memcached_sasl/"
+description: "memcached_sasl – libmemcached Documentation"
+---
+
+<p>memcached_sasl – libmemcached Documentation</p> <h2>SYNOPSIS</h2>
+<dl> 
+<dt><b>#include &lt;libmemcached/memcached.h&gt;</b></dt> 
+<dd>Compile and link with -lmemcached</dd>
+</dl><dl> 
+<dt><b>void memcached_set_sasl_callbacks(memcached_st *ptr, const sasl_callback_t *callbacks)</b></dt> 
+
+</dl><dl> 
+<dt><b>Parameters</b></dt> 
+
+</dl><ul> <li><b>ptr</b> -- pointer to initialized <b>memcached_st</b> struct</li> <li><b>callbacks</b> -- pointer to <b>sasl_callbacks_t</b> holding the callbacks to use</li>
+</ul><dl> 
+<dt><b>const sasl_callback_t *memcached_get_sasl_callbacks(memcached_st *ptr)</b></dt> 
+
+</dl><dl> 
+<dt><b>Parameters</b></dt> 
+<dd><b>ptr</b> -- pointer to initialized <b>memcached_st</b> struct</dd> 
+<dt><b>Returns</b></dt> 
+<dd>pointer to <b>sasl_callbacks_t</b> holding the callbacks currently used</dd>
+</dl><dl> 
+<dt><b>memcached_return_t memcached_set_sasl_auth_data(memcached_st *ptr, const char *username, const char *password)</b></dt> 
+
+</dl><dl> 
+<dt><b>Parameters</b></dt> 
+
+</dl><ul> <li><b>ptr</b> -- pointer to initialized <b>memcached_st</b> struct</li> <li><b>username</b> --</li> <li><b>password</b> --</li>
+</ul><dl> 
+<dt><b>Returns</b></dt> 
+<dd><b>memcached_return_t</b> indicating success</dd>
+</dl><dl> 
+<dt><b>memcached_return_t memcached_destroy_sasl_auth_data(memcached_st *ptr)</b></dt> 
+
+</dl><dl> 
+<dt><b>Parameters</b></dt> 
+<dd><b>ptr</b> -- pointer to initialized <b>memcached_st</b> struct</dd> 
+<dt><b>Returns</b></dt> 
+<dd><b>memcached_return_t</b> indicating success</dd>
+</dl><h2>DESCRIPTION</h2>
+<p><b>libmemcached</b> allows you to plug in your own callbacks function used by libsasl to perform SASL authentication.</p>
+<p>Please note that SASL requires the memcached binary protocol, and you have to specify the callbacks before you connect to the server.</p>
+<p><b>memcached_set_sasl_auth_data()</b> is a helper function defining the basic functionality for you, but it will store the username and password in memory. If you choose to use this method you have to call <b>memcached_destroy_sasl_auth_data()</b> before calling <b>memcached_free()</b> to avoid a memory leak. You should NOT call <b>memcached_destroy_sasl_auth_data()</b> if you specify your own callback function with <b>memcached_set_sasl_callbacks()</b>.</p> <h2>RETURN VALUE</h2>
+<p><b>memcached_get_sasl_callbacks()</b> returns the callbacks currently used by this memcached handle. <b>memcached_set_sasl_auth_data()</b> returns <b>MEMCACHED_SUCCESS</b> upon success.</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-memcached/">memcached</a>(1)</b> <b><a href="/docs/linux/man/3-libmemcached/">libmemcached</a>(3)</b> <b><a href="/docs/linux/man/3-memcached_strerror/">memcached_strerror</a>(3)</b> <b><a href="/docs/linux/man/3-sasl_client_new/">sasl_client_new</a>(3)</b> <b><a href="/docs/linux/man/3-sasl_callbacks/">sasl_callbacks</a>(3)</b></p>
