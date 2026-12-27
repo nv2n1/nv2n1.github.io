@@ -4,19 +4,16 @@ name: "papif_perror"
 section: "3"
 letter: "p"
 url: "/docs/linux/man/3-papif_perror/"
-description: "PAPIF_perror –"
+description: "PAPIF_perror – Convert PAPI error codes to strings, and print error message to stderr."
 ---
 
-<p>PAPIF_perror &#8211; </p>
-<p> Convert PAPI error codes to strings, and print error message to stderr.</p>
-<h2>Synopsis</h2>
-<h2>Detailed Description</h2>
-<p><code>Fortran Interface:</code></p>
-<dl COMPACT>
-<dd>#include &#8216;fpapi.h&#8217; </dd>
-<p>&nbsp;<code>PAPIF_perror(&nbsp;C_STRING message&nbsp;)</code></dl>
-<p> <code>See Also:</code></p>
-<dl COMPACT>
-<dd><code>PAPI_perror</code></dd></dl>
-<h2>Author</h2>
+<p>PAPIF_perror – Convert PAPI error codes to strings, and print error message to stderr.</p>
+  <h2>Detailed Description</h2>
+<p><b>Fortran Interface:</b></p>
+<p>#include 'fpapi.h'
+<br/> <b>PAPIF_perror( C_STRING message )</b></p>
+<p><b>See also</b></p>
+<p><b>PAPI_perror</b></p>
+
+ <h2>Author</h2>
 <p>Generated automatically by Doxygen for PAPI from the source code.</p>

@@ -4,19 +4,16 @@ name: "papif_unlock"
 section: "3"
 letter: "p"
 url: "/docs/linux/man/3-papif_unlock/"
-description: "PAPIF_unlock –"
+description: "PAPIF_unlock – Unlock one of the mutex variables defined in papi.h."
 ---
 
-<p>PAPIF_unlock &#8211; </p>
-<p> Unlock one of the mutex variables defined in <code>papi.h</code>.</p>
-<h2>Synopsis</h2>
-<h2>Detailed Description</h2>
-<p><code>Fortran Interface:</code></p>
-<dl COMPACT>
-<dd>#include &#8216;fpapi.h&#8217; </dd>
-<p>&nbsp;<code>PAPIF_unlock(&nbsp;C_INT lock&nbsp;)</code></dl>
-<p> <code>See Also:</code></p>
-<dl COMPACT>
-<dd><code>PAPI_unlock</code></dd></dl>
-<h2>Author</h2>
+<p>PAPIF_unlock – Unlock one of the mutex variables defined in <b>papi.h</b>.</p>
+  <h2>Detailed Description</h2>
+<p><b>Fortran Interface:</b></p>
+<p>#include 'fpapi.h'
+<br/> <b>PAPIF_unlock( C_INT lock )</b></p>
+<p><b>See also</b></p>
+<p><b>PAPI_unlock</b></p>
+
+ <h2>Author</h2>
 <p>Generated automatically by Doxygen for PAPI from the source code.</p>

@@ -7,23 +7,17 @@ url: "/docs/linux/man/3-pskc_get_key_data_time/"
 description: "pskc_get_key_data_time – API function"
 ---
 
-<p>pskc_get_key_data_time &#8211; API function</p>
-<h2>Synopsis</h2>
-<pre><code>#include &lt;pskc.h&gt;</code></pre>
-<p> <code>uint32_t pskc_get_key_data_time(pskc_key_t * </code><i>key</i><code>, int * </code><i>present</i><code>);</code></p>
-<h2>Arguments</h2>
-<dl>
-<dt>pskc_key_t * key</dt>
-<dd>a <code>pskc_key_t</code> handle, from <code>pskc_get_keypackage()</code>.</dd>
-<dt>int * present</dt>
-<dd>output variable indicating whether data was provided or not.</dd></dl>
-<h2>Description</h2>
-<p>Get the PSKC KeyPackage Key Data Time value. This element contains the time for time-based OTP algorithms. (If time intervals are used, this element carries the number of time intervals passed from a specific start point, normally it is algorithm dependent). </p>
-<p> If <i>present</i> is non-NULL, it will be 0 if the field is not present or 1 if it was present.</p>
-<h2>Returns</h2>
-<p>an integer holding the content.</p>
-<h2>Reporting Bugs</h2>
-<p>Report bugs to &lt;oath-toolkit-help [at] nongnu.org&gt;. libpskc home page: <a rel="nofollow" href="http://www.gnu.org/software/libpskc/">http://www.gnu.org/software/libpskc/</a> General help using GNU software: <a rel="nofollow" href="http://www.gnu.org/gethelp/">http://www.gnu.org/gethelp/</a></p>
-<h2>Copyright</h2>
-<p>Copyright &#169; 2012 Simon Josefsson.<br/>
- Copying and distribution of this file, with or without modification, are permitted in any medium without royalty provided the copyright notice and this notice are preserved.</p>
+<p>pskc_get_key_data_time – API function</p> <h2>SYNOPSIS</h2>
+<pre><code>#include &lt;pskc.h&gt;
+uint32_t pskc_get_key_data_time(pskc_key_t * key, int * present);</code></pre><h2>ARGUMENTS</h2>
+<dl> 
+<dt>pskc_key_t * key</dt> 
+<dd>a <b>pskc_key_t</b> handle, from <b>pskc_get_keypackage()</b>.</dd> 
+<dt>int * present</dt> 
+<dd>output variable indicating whether data was provided or not.</dd>
+</dl> <h2>DESCRIPTION</h2>
+<p>Get the PSKC KeyPackage Key Data Time value. This element contains the time for time-based OTP algorithms. (If time intervals are used, this element carries the number of time intervals passed from a specific start point, normally it is algorithm dependent).</p>
+<p>If <i>present</i> is non-NULL, it will be 0 if the field is not present or 1 if it was present.</p> <h2>RETURNS</h2>
+<p>an integer holding the content.</p> <h2>REPORTING BUGS</h2>
+<p>Report bugs to &lt;oath-toolkit-help@nongnu.org&gt;. libpskc home page: https://oath-toolkit.codeberg.page/ General help using GNU software: http://www.gnu.org/gethelp/</p> <h2>COPYRIGHT</h2>
+<p>Copyright © 2009-2026 Simon Josefsson. <br/> Copying and distribution of this file, with or without modification, are permitted in any medium without royalty provided the copyright notice and this notice are preserved.</p>

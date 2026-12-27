@@ -4,19 +4,16 @@ name: "papif_register_thread"
 section: "3"
 letter: "p"
 url: "/docs/linux/man/3-papif_register_thread/"
-description: "PAPIF_register_thread –"
+description: "PAPIF_register_thread – Notify PAPI that a thread has 'appeared'."
 ---
 
-<p>PAPIF_register_thread &#8211; </p>
-<p> Notify PAPI that a thread has &#8216;appeared&#8217;.</p>
-<h2>Synopsis</h2>
-<h2>Detailed Description</h2>
-<p><code>Fortran Interface:</code></p>
-<dl COMPACT>
-<dd>#include &#8216;fpapi.h&#8217; </dd>
-<p>&nbsp;<code>PAPIF_register_thread(&nbsp;C_INT check&nbsp;)</code></dl>
-<p> <code>See Also:</code></p>
-<dl COMPACT>
-<dd><code>PAPI_register_thread</code></dd></dl>
-<h2>Author</h2>
+<p>PAPIF_register_thread – Notify PAPI that a thread has 'appeared'.</p>
+  <h2>Detailed Description</h2>
+<p><b>Fortran Interface:</b></p>
+<p>#include 'fpapi.h'
+<br/> <b>PAPIF_register_thread( C_INT check )</b></p>
+<p><b>See also</b></p>
+<p><b>PAPI_register_thread</b></p>
+
+ <h2>Author</h2>
 <p>Generated automatically by Doxygen for PAPI from the source code.</p>
