@@ -27906,11 +27906,11 @@
 {"id": 320677, "section": "3", "name": "globus_fifo_tail_peek", "url": "/docs/linux/man/3-globus_fifo_tail_peek/", "title": "globus_fifo_tail_peek(3)", "description": "globus_fifo – FIFO Queue"}
 {"id": 320678, "section": "3", "name": "globus_ftp_client-h", "url": "/docs/linux/man/3-globus_ftp_client-h/", "title": "globus_ftp_client-h(3)", "description": "globus_ftp_client.h – GridFTP Client."}
 {"id": 320679, "section": "3", "name": "globus_ftp_client_abort", "url": "/docs/linux/man/3-globus_ftp_client_abort/", "title": "globus_ftp_client_abort(3)", "description": "globus_ftp_client_operations – FTP Operations"}
-{"id": 320680, "section": "3", "name": "globus_ftp_client_activation", "url": "/docs/linux/man/3-globus_ftp_client_activation/", "title": "globus_ftp_client_activation(3)", "description": "Activation –"}
-{"id": 320681, "section": "3", "name": "globus_ftp_client_api", "url": "/docs/linux/man/3-globus_ftp_client_api/", "title": "globus_ftp_client_api(3)", "description": "Globus FTP Client API –"}
-{"id": 320682, "section": "3", "name": "globus_ftp_client_chgrp", "url": "/docs/linux/man/3-globus_ftp_client_chgrp/", "title": "globus_ftp_client_chgrp(3)", "description": ""}
-{"id": 320683, "section": "3", "name": "globus_ftp_client_chmod", "url": "/docs/linux/man/3-globus_ftp_client_chmod/", "title": "globus_ftp_client_chmod(3)", "description": "FTP Operations –"}
-{"id": 320684, "section": "3", "name": "globus_ftp_client_cksm", "url": "/docs/linux/man/3-globus_ftp_client_cksm/", "title": "globus_ftp_client_cksm(3)", "description": "FTP Operations –"}
+{"id": 320680, "section": "3", "name": "globus_ftp_client_activation", "url": "/docs/linux/man/3-globus_ftp_client_activation/", "title": "globus_ftp_client_activation(3)", "description": "globus_ftp_client_activation – Activation"}
+{"id": 320681, "section": "3", "name": "globus_ftp_client_api", "url": "/docs/linux/man/3-globus_ftp_client_api/", "title": "globus_ftp_client_api(3)", "description": "globus_ftp_client_api – Globus FTP Client API"}
+{"id": 320682, "section": "3", "name": "globus_ftp_client_chgrp", "url": "/docs/linux/man/3-globus_ftp_client_chgrp/", "title": "globus_ftp_client_chgrp(3)", "description": "globus_ftp_client_operations – FTP Operations"}
+{"id": 320683, "section": "3", "name": "globus_ftp_client_chmod", "url": "/docs/linux/man/3-globus_ftp_client_chmod/", "title": "globus_ftp_client_chmod(3)", "description": "globus_ftp_client_operations – FTP Operations"}
+{"id": 320684, "section": "3", "name": "globus_ftp_client_cksm", "url": "/docs/linux/man/3-globus_ftp_client_cksm/", "title": "globus_ftp_client_cksm(3)", "description": "globus_ftp_client_operations – FTP Operations"}
 {"id": 320685, "section": "3", "name": "globus_ftp_client_complete_callback_t", "url": "/docs/linux/man/3-globus_ftp_client_complete_callback_t/", "title": "globus_ftp_client_complete_callback_t(3)", "description": "FTP Operations –"}
 {"id": 320686, "section": "3", "name": "globus_ftp_client_cwd", "url": "/docs/linux/man/3-globus_ftp_client_cwd/", "title": "globus_ftp_client_cwd(3)", "description": "FTP Operations –"}
 {"id": 320687, "section": "3", "name": "globus_ftp_client_data", "url": "/docs/linux/man/3-globus_ftp_client_data/", "title": "globus_ftp_client_data(3)", "description": ""}
