@@ -1,0 +1,213 @@
+---
+title: "Pod::Usage(3)"
+name: "pod-usage"
+section: "3"
+letter: "p"
+url: "/docs/linux/man/3-pod-usage/"
+description: "Pod::Usage – extracts POD documentation and shows usage information"
+---
+
+<p>Pod::Usage – extracts POD documentation and shows usage information</p> <h2>SYNOPSIS</h2>
+<pre><code>  use Pod::Usage;
+  my $message_text  = "This text precedes the usage message.";
+  my $exit_status   = 2;          ## The exit status to use
+  my $verbose_level = 0;          ## The verbose level to use
+  my $filehandle    = \*STDERR;   ## The filehandle to write to
+  pod2usage($message_text);
+  pod2usage($exit_status);
+  pod2usage( { -message =&gt; $message_text ,
+               -exitval =&gt; $exit_status  ,
+               -verbose =&gt; $verbose_level,
+               -output  =&gt; $filehandle } );
+  pod2usage(   -msg     =&gt; $message_text ,
+               -exitval =&gt; $exit_status  ,
+               -verbose =&gt; $verbose_level,
+               -output  =&gt; $filehandle );
+  pod2usage(   -verbose =&gt; 2,
+               -noperldoc =&gt; 1  );
+  pod2usage(   -verbose =&gt; 2,
+               -perlcmd =&gt; $path_to_perl,
+               -perldoc =&gt; $path_to_perldoc,
+               -perldocopt =&gt; $perldoc_options );</code></pre><h2>ARGUMENTS</h2>
+<p><b>pod2usage</b> should be given either a single argument, or a list of arguments corresponding to an associative array (a &quot;hash&quot;). When a single argument is given, it should correspond to exactly one of the following:</p>
+<ul> <li>A string containing the text of a message to print <i>before</i> printing the usage message</li> <li>A numeric value corresponding to the desired exit status</li> <li>A reference to a hash</li>
+</ul>
+<p>If more than one argument is given then the entire argument list is assumed to be a hash. If a hash is supplied (either as a reference or as a list) it should contain one or more elements with the following keys:</p>
+<dl> 
+<dt>&quot;-message&quot; <i>string</i></dt> 
+ 
+<dt>&quot;-msg&quot; <i>string</i></dt> 
+<dd>The text of a message to print immediately prior to printing the program's usage message.</dd> 
+<dt>&quot;-exitval&quot; <i>value</i></dt> 
+<dd>The desired exit status to pass to the <b>exit()</b> function. This should be an integer, or else the string &quot;NOEXIT&quot; to indicate that control should simply be returned without terminating the invoking process.</dd> 
+<dt>&quot;-verbose&quot; <i>value</i></dt> 
+<dd>The desired level of &quot;verboseness&quot; to use when printing the usage message. If the value is 0, then only the &quot;SYNOPSIS&quot; and/or &quot;USAGE&quot; sections of the pod documentation are printed. If the value is 1, then the &quot;SYNOPSIS&quot; and/or &quot;USAGE&quot; sections, along with any section entitled &quot;OPTIONS&quot;, &quot;ARGUMENTS&quot;, or &quot;OPTIONS AND ARGUMENTS&quot; is printed. If the corresponding value is 2 or more then the entire manpage is printed, using perldoc if available; otherwise Pod::Text is used for the formatting. For better readability, the all-capital headings are downcased, e.g. &quot;SYNOPSIS&quot; =&gt; &quot;Synopsis&quot;. <p>The special verbosity level 99 requires to also specify the -sections parameter; then these sections are extracted and printed.</p> </dd> 
+<dt>&quot;-sections&quot; <i>spec</i></dt> 
+<dd>There are two ways to specify the selection. Either a string (scalar) representing a selection regexp for sections to be printed when -verbose is set to 99, e.g.  <pre>  &quot;NAME|SYNOPSIS|DESCRIPTION|VERSION&quot;
+    </pre> <p>With the above regexp all content following (and including) any of the given &quot;=head1&quot; headings will be shown. It is possible to restrict the output to particular subsections only, e.g.:</p>  <pre>  &quot;DESCRIPTION/Algorithm&quot;
+    </pre> <p>This will output only the &quot;=head2 Algorithm&quot; heading and content within the &quot;=head1 DESCRIPTION&quot; section. The regexp binding is stronger than the section separator, such that e.g.:</p>  <pre>  &quot;DESCRIPTION|OPTIONS|ENVIRONMENT/Caveats&quot;
+    </pre> <p>will print any &quot;=head2 Caveats&quot; section (only) within any of the three &quot;=head1&quot; sections.</p> <p>Alternatively, an array reference of section specifications can be used:</p>  <pre>  pod2usage(-verbose =&gt; 99, -sections =&gt; [
+    qw(DESCRIPTION DESCRIPTION/Introduction) ] );
+    </pre> <p>This will print only the content of &quot;=head1 DESCRIPTION&quot; and the &quot;=head2 Introduction&quot; sections, but no other &quot;=head2&quot;, and no other &quot;=head1&quot; either.</p> </dd> 
+<dt>&quot;-output&quot; <i>handle</i></dt> 
+<dd>A reference to a filehandle, or the pathname of a file to which the usage message should be written. The default is &quot;\*STDERR&quot; unless the exit value is less than 2 (in which case the default is &quot;\*STDOUT&quot;).</dd> 
+<dt>&quot;-input&quot; <i>handle</i></dt> 
+<dd>A reference to a filehandle, or the pathname of a file from which the invoking script's pod documentation should be read. It defaults to the file indicated by $0 ($PROGRAM_NAME for users of <i>English.pm</i>). <p>If you are calling <b>pod2usage()</b> from a module and want to display that module's POD, you can use this:</p>  <pre>  use Pod::Find qw(pod_where);
+  pod2usage( -input =&gt; pod_where({-inc =&gt; 1}, __PACKAGE__) );
+    </pre> </dd> 
+<dt>&quot;-pathlist&quot; <i>string</i></dt> 
+<dd>A list of directory paths. If the input file does not exist, then it will be searched for in the given directory list (in the order the directories appear in the list). It defaults to the list of directories implied by $ENV{PATH}. The list may be specified either by a reference to an array, or by a string of directory paths which use the same path separator as $ENV{PATH} on your system (e.g., &quot;:&quot; for Unix, &quot;;&quot; for MSWin32 and DOS).</dd> 
+<dt>&quot;-noperldoc&quot;</dt> 
+<dd>By default, Pod::Usage will call perldoc when -verbose &gt;= 2 is specified. This does not work well e.g. if the script was packed with PAR. This option suppresses the external call to perldoc and uses the simple text formatter (Pod::Text) to output the POD.</dd> 
+<dt>&quot;-perlcmd&quot;</dt> 
+<dd>By default, Pod::Usage will call perldoc when -verbose &gt;= 2 is specified. In case of special or unusual Perl installations, this option may be used to supply the path to a perl executable which should run perldoc.</dd> 
+<dt>&quot;-perldoc&quot; <i>path-to-perldoc</i></dt> 
+<dd>By default, Pod::Usage will call perldoc when -verbose &gt;= 2 is specified. In case perldoc is not installed where the perl interpreter thinks it is (see Config), the -perldoc option may be used to supply the correct path to perldoc.</dd> 
+<dt>&quot;-perldocopt&quot; <i>string</i></dt> 
+<dd>By default, Pod::Usage will call perldoc when -verbose &gt;= 2 is specified. This option may be used to supply options to perldoc. The string may contain several, space-separated options.</dd>
+</dl> <h3>Formatting base class</h3>
+<p>The default text formatter is Pod::Text. The base class for Pod::Usage can be defined by pre-setting $Pod::Usage::Formatter <i>before</i> loading Pod::Usage, e.g.:</p>
+
+<pre>    BEGIN { $Pod::Usage::Formatter = 'Pod::Text::Termcap'; }
+    use Pod::Usage qw(pod2usage);
+</pre>
+<p>Pod::Usage uses Pod::Simple's <b>_handle_element_end()</b> method to implement the section selection, and in case of verbosity &lt; 2 it down-cases the all-caps headings to first capital letter and rest lowercase, and adds a colon/newline at the end of the headings, for better readability. Same for verbosity = 99.</p> <h3>Pass-through options</h3>
+<p>The following options are passed through to the underlying text formatter. See the manual pages of these modules for more information.</p>
+
+<pre>  alt code indent loose margin quotes sentence stderr utf8 width
+</pre> <h2>DESCRIPTION</h2>
+<p><b>pod2usage</b> will print a usage message for the invoking script (using its embedded pod documentation) and then exit the script with the desired exit status. The usage message printed may have any one of three levels of &quot;verboseness&quot;: If the verbose level is 0, then only a synopsis is printed. If the verbose level is 1, then the synopsis is printed along with a description (if present) of the command line options and arguments. If the verbose level is 2, then the entire manual page is printed.</p>
+<p>Unless they are explicitly specified, the default values for the exit status, verbose level, and output stream to use are determined as follows:</p>
+<ul> <li>If neither the exit status nor the verbose level is specified, then the default is to use an exit status of 2 with a verbose level of 0.</li> <li>If an exit status <i>is</i> specified but the verbose level is <i>not</i>, then the verbose level will default to 1 if the exit status is less than 2 and will default to 0 otherwise.</li> <li>If an exit status is <i>not</i> specified but verbose level <i>is</i> given, then the exit status will default to 2 if the verbose level is 0 and will default to 1 otherwise.</li> <li>If the exit status used is less than 2, then output is printed on &quot;STDOUT&quot;. Otherwise output is printed on &quot;STDERR&quot;.</li>
+</ul>
+<p>Although the above may seem a bit confusing at first, it generally does &quot;the right thing&quot; in most situations. This determination of the default values to use is based upon the following typical Unix conventions:</p>
+<ul> <li>An exit status of 0 implies &quot;success&quot;. For example, <b><a href="/docs/linux/man/1-diff/">diff</a>(1)</b> exits with a status of 0 if the two files have the same contents.</li> <li>An exit status of 1 implies possibly abnormal, but non-defective, program termination. For example, <b><a href="/docs/linux/man/1-grep/">grep</a>(1)</b> exits with a status of 1 if it did <i>not</i> find a matching line for the given regular expression.</li> <li>An exit status of 2 or more implies a fatal error. For example, <b><a href="/docs/linux/man/1-ls/">ls</a>(1)</b> exits with a status of 2 if you specify an illegal (unknown) option on the command line.</li> <li>Usage messages issued as a result of bad command-line syntax should go to &quot;STDERR&quot;. However, usage messages issued due to an explicit request to print usage (like specifying <b>-help</b> on the command line) should go to &quot;STDOUT&quot;, just in case the user wants to pipe the output to a pager (such as <b><a href="/docs/linux/man/1-more/">more</a>(1)</b>).</li> <li>If program usage has been explicitly requested by the user, it is often desirable to exit with a status of 1 (as opposed to 0) after issuing the user-requested usage message. It is also desirable to give a more verbose description of program usage in this case.</li>
+</ul>
+<p><b>pod2usage</b> does not force the above conventions upon you, but it will use them by default if you don't expressly tell it to do otherwise. The ability of <b>pod2usage()</b> to accept a single number or a string makes it convenient to use as an innocent looking error message handling function:</p>
+
+<pre>    use strict;
+    use Pod::Usage;
+    use Getopt::Long;
+    ## Parse options
+    my %opt;
+    GetOptions(\%opt, &quot;help|?&quot;, &quot;man&quot;, &quot;flag1&quot;)  ||  pod2usage(2);
+    pod2usage(1)  if ($opt{help});
+    pod2usage(-exitval =&gt; 0, -verbose =&gt; 2)  if ($opt{man});
+    ## Check for too many filenames
+    pod2usage(&quot;$0: Too many files given.\n&quot;)  if (@ARGV &gt; 1);
+</pre>
+<p>Some user's however may feel that the above &quot;economy of expression&quot; is not particularly readable nor consistent and may instead choose to do something more like the following:</p>
+
+<pre>    use strict;
+    use Pod::Usage qw(pod2usage);
+    use Getopt::Long qw(GetOptions);
+    ## Parse options
+    my %opt;
+    GetOptions(\%opt, &quot;help|?&quot;, &quot;man&quot;, &quot;flag1&quot;)  ||
+      pod2usage(-verbose =&gt; 0);
+    pod2usage(-verbose =&gt; 1)  if ($opt{help});
+    pod2usage(-verbose =&gt; 2)  if ($opt{man});
+    ## Check for too many filenames
+    pod2usage(-verbose =&gt; 2, -message =&gt; &quot;$0: Too many files given.\n&quot;)
+      if (@ARGV &gt; 1);
+</pre>
+<p>As with all things in Perl, <i>there's more than one way to do it</i>, and <b>pod2usage()</b> adheres to this philosophy. If you are interested in seeing a number of different ways to invoke <b>pod2usage</b> (although by no means exhaustive), please refer to &quot;EXAMPLES&quot;.</p> <h3>Scripts</h3>
+<p>The Pod::Usage distribution comes with a script pod2usage which offers a command line interface to the functionality of Pod::Usage. See pod2usage.</p> <h2>EXAMPLES</h2>
+<p>Each of the following invocations of pod2usage() will print just the &quot;SYNOPSIS&quot; section to &quot;STDERR&quot; and will exit with a status of 2:</p>
+
+<pre>    pod2usage();
+    pod2usage(2);
+    pod2usage(-verbose =&gt; 0);
+    pod2usage(-exitval =&gt; 2);
+    pod2usage({-exitval =&gt; 2, -output =&gt; \*STDERR});
+    pod2usage({-verbose =&gt; 0, -output  =&gt; \*STDERR});
+    pod2usage(-exitval =&gt; 2, -verbose =&gt; 0);
+    pod2usage(-exitval =&gt; 2, -verbose =&gt; 0, -output =&gt; \*STDERR);
+</pre>
+<p>Each of the following invocations of pod2usage() will print a message of &quot;Syntax error.&quot; (followed by a newline) to &quot;STDERR&quot;, immediately followed by just the &quot;SYNOPSIS&quot; section (also printed to &quot;STDERR&quot;) and will exit with a status of 2:</p>
+
+<pre>    pod2usage(&quot;Syntax error.&quot;);
+    pod2usage(-message =&gt; &quot;Syntax error.&quot;, -verbose =&gt; 0);
+    pod2usage(-msg  =&gt; &quot;Syntax error.&quot;, -exitval =&gt; 2);
+    pod2usage({-msg =&gt; &quot;Syntax error.&quot;, -exitval =&gt; 2, -output =&gt; \*STDERR});
+    pod2usage({-msg =&gt; &quot;Syntax error.&quot;, -verbose =&gt; 0, -output =&gt; \*STDERR});
+    pod2usage(-msg  =&gt; &quot;Syntax error.&quot;, -exitval =&gt; 2, -verbose =&gt; 0);
+    pod2usage(-message =&gt; &quot;Syntax error.&quot;,
+              -exitval =&gt; 2,
+              -verbose =&gt; 0,
+              -output  =&gt; \*STDERR);
+</pre>
+<p>Each of the following invocations of pod2usage() will print the &quot;SYNOPSIS&quot; section and any &quot;OPTIONS&quot; and/or &quot;ARGUMENTS&quot; sections to &quot;STDOUT&quot; and will exit with a status of 1:</p>
+
+<pre>    pod2usage(1);
+    pod2usage(-verbose =&gt; 1);
+    pod2usage(-exitval =&gt; 1);
+    pod2usage({-exitval =&gt; 1, -output =&gt; \*STDOUT});
+    pod2usage({-verbose =&gt; 1, -output =&gt; \*STDOUT});
+    pod2usage(-exitval =&gt; 1, -verbose =&gt; 1);
+    pod2usage(-exitval =&gt; 1, -verbose =&gt; 1, -output =&gt; \*STDOUT});
+</pre>
+<p>Each of the following invocations of pod2usage() will print the entire manual page to &quot;STDOUT&quot; and will exit with a status of 1:</p>
+
+<pre>    pod2usage(-verbose  =&gt; 2);
+    pod2usage({-verbose =&gt; 2, -output =&gt; \*STDOUT});
+    pod2usage(-exitval  =&gt; 1, -verbose =&gt; 2);
+    pod2usage({-exitval =&gt; 1, -verbose =&gt; 2, -output =&gt; \*STDOUT});
+</pre> <h3>Recommended Use</h3>
+<p>Most scripts should print some type of usage message to &quot;STDERR&quot; when a command line syntax error is detected. They should also provide an option (usually &quot;-H&quot; or &quot;-help&quot;) to print a (possibly more verbose) usage message to &quot;STDOUT&quot;. Some scripts may even wish to go so far as to provide a means of printing their complete documentation to &quot;STDOUT&quot; (perhaps by allowing a &quot;-man&quot; option). The following complete example uses <b>Pod::Usage</b> in combination with <b>Getopt::Long</b> to do all of these things:</p>
+
+<pre>    use strict;
+    use Getopt::Long qw(GetOptions);
+    use Pod::Usage qw(pod2usage);
+    my $man = 0;
+    my $help = 0;
+    ## Parse options and print usage if there is a syntax error,
+    ## or if usage was explicitly requested.
+    GetOptions('help|?' =&gt; \$help, man =&gt; \$man) or pod2usage(2);
+    pod2usage(1) if $help;
+    pod2usage(-verbose =&gt; 2) if $man;
+    ## If no arguments were given, then allow STDIN to be used only
+    ## if it's not connected to a terminal (otherwise print usage)
+    pod2usage(&quot;$0: No files given.&quot;)  if ((@ARGV == 0) &amp;&amp; (-t STDIN));
+    __END__
+    =head1 NAME
+    sample - Using GetOpt::Long and Pod::Usage
+    =head1 SYNOPSIS
+    sample [options] [file ...]
+     Options:
+       -help            brief help message
+       -man             full documentation
+    =head1 OPTIONS
+    =over 4
+    =item B&lt;-help&gt;
+    Prints a brief help message and exits.
+    =item B&lt;-man&gt;
+    Prints the manual page and exits.
+    =back
+    =head1 DESCRIPTION
+    B&lt;This program&gt; will read the given input file(s) and do something
+    useful with the contents thereof.
+    =cut
+</pre> <h2>CAVEATS</h2>
+<p>By default, <b>pod2usage()</b> will use $0 as the path to the pod input file. Unfortunately, not all systems on which Perl runs will set $0 properly (although if $0 is not found, <b>pod2usage()</b> will search $ENV{PATH} or else the list specified by the &quot;-pathlist&quot; option). If this is the case for your system, you may need to explicitly specify the path to the pod docs for the invoking script using something similar to the following:</p>
+
+<pre>    pod2usage(-exitval =&gt; 2, -input =&gt; &quot;/path/to/your/pod/docs&quot;);
+</pre>
+<p>In the pathological case that a script is called via a relative path <i>and</i> the script itself changes the current working directory (see &quot;chdir&quot; in perlfunc) <i>before</i> calling pod2usage, Pod::Usage will fail even on robust platforms. Don't do that. Or use FindBin to locate the script:</p>
+
+<pre>    use FindBin;
+    pod2usage(-input =&gt; $FindBin::Bin . &quot;/&quot; . $FindBin::Script);
+</pre> <h2>SUPPORT</h2>
+<p>This module is managed in a GitHub repository, &lt;https://github.com/Dual-Life/Pod-Usage&gt; Feel free to fork and contribute, or to clone and send patches!</p>
+<p>Please use &lt;https://github.com/Dual-Life/Pod-Usage/issues/new&gt; to file a bug report. The previous ticketing system, &lt;https://rt.cpan.org/Dist/Display.html?Queue=Pod-Usage&gt;, is deprecated for this package.</p>
+<p>More general questions or discussion about POD should be sent to the &quot;pod-people@perl.org&quot; mail list. Send an empty email to &quot;pod-people-subscribe@perl.org&quot; to subscribe.</p> <h2>AUTHOR</h2>
+<p>Marek Rouchal &lt;marekr@cpan.org&gt;</p>
+<p>Nicolas R &lt;nicolas@atoomic.org&gt;</p>
+<p>Brad Appleton &lt;bradapp@enteract.com&gt;</p>
+<p>Based on code for <b>Pod::Text::pod2text()</b> written by Tom Christiansen &lt;tchrist@mox.perl.com&gt;</p> <h2>LICENSE</h2>
+<p>Pod::Usage (the distribution) is licensed under the same terms as Perl.</p> <h2>ACKNOWLEDGMENTS</h2>
+<p>Nicolas R (ATOOMIC) for setting up the Github repo and modernizing this package.</p>
+<p>rjbs for refactoring Pod::Usage to not use Pod::Parser any more.</p>
+<p>Steven McDougall &lt;swmcd@world.std.com&gt; for his help and patience with re-writing this manpage.</p> <h2>SEE ALSO</h2>
+<p><b>Pod::Usage</b> is now a standalone distribution, depending on Pod::Text which in turn depends on Pod::Simple.</p>
+<p>Pod::Perldoc, Getopt::Long, Pod::Find, FindBin, Pod::Text, Pod::Text::Termcap, Pod::Simple</p>

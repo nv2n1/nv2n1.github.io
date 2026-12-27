@@ -1,0 +1,39 @@
+---
+title: "PKCS8_set0_pbe(3)"
+name: "pkcs8_set0_pbe"
+section: "3"
+letter: "p"
+url: "/docs/linux/man/3-pkcs8_set0_pbe/"
+description: "PKCS8_decrypt, PKCS8_decrypt_ex, PKCS8_encrypt, PKCS8_encrypt_ex, PKCS8_set0_pbe, PKCS8_set0_pbe_ex – PKCS8 encrypt/decrypt functions"
+---
+
+<p>PKCS8_decrypt, PKCS8_decrypt_ex, PKCS8_encrypt, PKCS8_encrypt_ex, PKCS8_set0_pbe, PKCS8_set0_pbe_ex – PKCS8 encrypt/decrypt functions</p> <h2>SYNOPSIS</h2>
+<pre><code> #include &lt;openssl/x509.h&gt;
+ PKCS8_PRIV_KEY_INFO *PKCS8_decrypt(const X509_SIG *p8, const char *pass,
+                                    int passlen);
+ PKCS8_PRIV_KEY_INFO *PKCS8_decrypt_ex(const X509_SIG *p8, const char *pass,
+                                       int passlen, OSSL_LIB_CTX *ctx,
+                                       const char *propq);
+ X509_SIG *PKCS8_encrypt(int pbe_nid, const EVP_CIPHER *cipher,
+                         const char *pass, int passlen, unsigned char *salt,
+                         int saltlen, int iter, PKCS8_PRIV_KEY_INFO *p8);
+ X509_SIG *PKCS8_encrypt_ex(int pbe_nid, const EVP_CIPHER *cipher,
+                            const char *pass, int passlen, unsigned char *salt,
+                            int saltlen, int iter, PKCS8_PRIV_KEY_INFO *p8,
+                            OSSL_LIB_CTX *ctx, const char *propq);
+ X509_SIG *PKCS8_set0_pbe(const char *pass, int passlen,
+                         PKCS8_PRIV_KEY_INFO *p8inf, X509_ALGOR *pbe);
+ X509_SIG *PKCS8_set0_pbe_ex(const char *pass, int passlen,
+                             PKCS8_PRIV_KEY_INFO *p8inf, X509_ALGOR *pbe,
+                             OSSL_LIB_CTX *ctx);</code></pre><h2>DESCRIPTION</h2>
+<p><b>PKCS8_encrypt()</b> and <b>PKCS8_encrypt_ex()</b> perform encryption of an object <i>p8</i> using the password <i>pass</i> of length <i>passlen</i>, salt <i>salt</i> of length <i>saltlen</i> and iteration count <i>iter</i>. The resulting <b>X509_SIG</b> contains the encoded algorithm parameters and encrypted key.</p>
+<p><b>PKCS8_decrypt()</b> and <b>PKCS8_decrypt_ex()</b> perform decryption of an <b>X509_SIG</b> in <i>p8</i> using the password <i>pass</i> of length <i>passlen</i> along with algorithm parameters obtained from the <i>p8</i>.</p>
+<p><b>PKCS8_set0_pbe()</b> and <b>PKCS8_set0_pbe_ex()</b> perform encryption of the <i>p8inf</i> using the password <i>pass</i> of length <i>passlen</i> and parameters <i>pbe</i>.</p>
+<p>Functions ending in <b>_ex()</b> allow for a library context <i>ctx</i> and property query <i>propq</i> to be used to select algorithm implementations.</p> <h2>RETURN VALUES</h2>
+<p><b>PKCS8_encrypt()</b>, <b>PKCS8_encrypt_ex()</b>, <b>PKCS8_set0_pbe()</b> and <b>PKCS8_set0_pbe_ex()</b> return an encrypted key in a <b>X509_SIG</b> structure or NULL if an error occurs.</p>
+<p><b>PKCS8_decrypt()</b> and <b>PKCS8_decrypt_ex()</b> return a <b>PKCS8_PRIV_KEY_INFO</b> or NULL if an error occurs.</p> <h2>CONFORMING TO</h2>
+<p>IETF RFC 7292 (&lt;https://tools.ietf.org/html/rfc7292&gt;)</p> <h2>SEE ALSO</h2>
+<p><b>crypto</b>(7)</p> <h2>HISTORY</h2>
+<p><b>PKCS8_decrypt_ex()</b>, <b>PKCS8_encrypt_ex()</b> and <b>PKCS8_set0_pbe_ex()</b> were added in OpenSSL 3.0.</p> <h2>COPYRIGHT</h2>
+<p>Copyright 2021 The OpenSSL Project Authors. All Rights Reserved.</p>
+<p>Licensed under the Apache License 2.0 (the &quot;License&quot;). You may not use this file except in compliance with the License. You can obtain a copy in the file LICENSE in the source distribution or at &lt;https://www.openssl.org/source/license.html&gt;.</p>
