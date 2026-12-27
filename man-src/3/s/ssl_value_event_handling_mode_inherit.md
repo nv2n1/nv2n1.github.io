@@ -1,0 +1,101 @@
+---
+title: "SSL_VALUE_EVENT_HANDLING_MODE_INHERIT(3)"
+name: "ssl_value_event_handling_mode_inherit"
+section: "3"
+letter: "s"
+url: "/docs/linux/man/3-ssl_value_event_handling_mode_inherit/"
+description: "SSL_get_value_uint, SSL_set_value_uint, SSL_get_generic_value_uint, SSL_set_generic_value_uint, SSL_get_feature_request_uint, SSL_set_feature_request_uint, SSL_get_feature_peer_request_uint, SSL_get_feature_negotiated_uint, SSL_get_quic_stream_bidi_local_avail, SSL_get_quic_stream_bidi_remote_avail, SSL_get_quic_stream_uni_local_avail, SSL_get_quic_stream_uni_remote_avail, SSL_VALUE_CLASS_GENERIC, SSL_VALUE_CLASS_FEATURE_REQUEST, SSL_VALUE_CLASS_FEATURE_PEER_REQUEST, SSL_VALUE_CLASS_FEATURE_NEGOTIATED, SSL_VALUE_QUIC_STREAM_BIDI_LOCAL_AVAIL, SSL_VALUE_QUIC_STREAM_BIDI_REMOTE_AVAIL, SSL_VALUE_QUIC_STREAM_UNI_LOCAL_AVAIL, SSL_VALUE_QUIC_STREAM_UNI_REMOTE_AVAIL, SSL_VALUE_QUIC_IDLE_TIMEOUT, SSL_VALUE_QUIC_MAX_PENDING_CONNS, SSL_VALUE_EVENT_HANDLING_MODE, SSL_VALUE_EVENT_HANDLING_MODE_INHERIT, SSL_VALUE_EVENT_HANDLING_MODE_EXPLICIT, SSL_VALUE_EVENT_HANDLING_MODE_IMPLICIT, SSL_get_event_handling_mode, SSL_set_event_handling_mode, SSL_VALUE_STREAM_WRITE_BUF_SIZE, SSL_get_stream_write_buf_size, SSL_VALUE_STREAM_WRITE_BUF_USED, SSL_get_stream_write_buf_used, SSL_VALUE_STREAM_WRITE_BUF_AVAIL, SSL_get_stream_write_buf_avail – manage negotiable features and configuration values for an SSL object"
+---
+
+<p>SSL_get_value_uint, SSL_set_value_uint, SSL_get_generic_value_uint, SSL_set_generic_value_uint, SSL_get_feature_request_uint, SSL_set_feature_request_uint, SSL_get_feature_peer_request_uint, SSL_get_feature_negotiated_uint, SSL_get_quic_stream_bidi_local_avail, SSL_get_quic_stream_bidi_remote_avail, SSL_get_quic_stream_uni_local_avail, SSL_get_quic_stream_uni_remote_avail, SSL_VALUE_CLASS_GENERIC, SSL_VALUE_CLASS_FEATURE_REQUEST, SSL_VALUE_CLASS_FEATURE_PEER_REQUEST, SSL_VALUE_CLASS_FEATURE_NEGOTIATED, SSL_VALUE_QUIC_STREAM_BIDI_LOCAL_AVAIL, SSL_VALUE_QUIC_STREAM_BIDI_REMOTE_AVAIL, SSL_VALUE_QUIC_STREAM_UNI_LOCAL_AVAIL, SSL_VALUE_QUIC_STREAM_UNI_REMOTE_AVAIL, SSL_VALUE_QUIC_IDLE_TIMEOUT, SSL_VALUE_QUIC_MAX_PENDING_CONNS, SSL_VALUE_EVENT_HANDLING_MODE, SSL_VALUE_EVENT_HANDLING_MODE_INHERIT, SSL_VALUE_EVENT_HANDLING_MODE_EXPLICIT, SSL_VALUE_EVENT_HANDLING_MODE_IMPLICIT, SSL_get_event_handling_mode, SSL_set_event_handling_mode, SSL_VALUE_STREAM_WRITE_BUF_SIZE, SSL_get_stream_write_buf_size, SSL_VALUE_STREAM_WRITE_BUF_USED, SSL_get_stream_write_buf_used, SSL_VALUE_STREAM_WRITE_BUF_AVAIL, SSL_get_stream_write_buf_avail - manage negotiable features and configuration values for an SSL object</p> <h2>SYNOPSIS</h2>
+<pre><code> #include &lt;openssl/ssl.h&gt;
+ int SSL_get_value_uint(SSL *ssl, uint32_t class_, uint32_t id,
+                        uint64_t *value);
+ int SSL_set_value_uint(SSL *ssl, uint32_t class_, uint32_t id,
+                        uint64_t value);
+ #define SSL_VALUE_CLASS_GENERIC
+ #define SSL_VALUE_CLASS_FEATURE_REQUEST
+ #define SSL_VALUE_CLASS_FEATURE_PEER_REQUEST
+ #define SSL_VALUE_CLASS_FEATURE_NEGOTIATED
+ #define SSL_VALUE_QUIC_STREAM_BIDI_LOCAL_AVAIL
+ #define SSL_VALUE_QUIC_STREAM_BIDI_REMOTE_AVAIL
+ #define SSL_VALUE_QUIC_STREAM_UNI_LOCAL_AVAIL
+ #define SSL_VALUE_QUIC_STREAM_UNI_REMOTE_AVAIL
+ #define SSL_VALUE_QUIC_IDLE_TIMEOUT
+ #define SSL_VALUE_QUIC_MAX_PENDING_CONNS
+ #define SSL_VALUE_EVENT_HANDLING_MODE
+ #define SSL_VALUE_EVENT_HANDLING_MODE_INHERIT
+ #define SSL_VALUE_EVENT_HANDLING_MODE_EXPLICIT
+ #define SSL_VALUE_EVENT_HANDLING_MODE_IMPLICIT
+ #define SSL_VALUE_STREAM_WRITE_BUF_SIZE
+ #define SSL_VALUE_STREAM_WRITE_BUF_USED
+ #define SSL_VALUE_STREAM_WRITE_BUF_AVAIL</code></pre><p>The following convenience macros can also be used:</p><pre><code> int SSL_get_generic_value_uint(SSL *ssl, uint32_t id, uint64_t *value);
+ int SSL_set_generic_value_uint(SSL *ssl, uint32_t id, uint64_t value);
+ int SSL_get_feature_request_uint(SSL *ssl, uint32_t id, uint64_t *value);
+ int SSL_set_feature_request_uint(SSL *ssl, uint32_t id, uint64_t value);
+ int SSL_get_feature_peer_request_uint(SSL *ssl, uint32_t id, uint64_t *value);
+ int SSL_get_feature_negotiated_uint(SSL *ssl, uint32_t id, uint64_t *value);
+ int SSL_get_quic_stream_bidi_local_avail(SSL *ssl, uint64_t *value);
+ int SSL_get_quic_stream_bidi_remote_avail(SSL *ssl, uint64_t *value);
+ int SSL_get_quic_stream_uni_local_avail(SSL *ssl, uint64_t *value);
+ int SSL_get_quic_stream_uni_remote_avail(SSL *ssl, uint64_t *value);
+ int SSL_get_event_handling_mode(SSL *ssl, uint64_t *value);
+ int SSL_set_event_handling_mode(SSL *ssl, uint64_t value);
+ int SSL_get_stream_write_buf_size(SSL *ssl, uint64_t *value);
+ int SSL_get_stream_write_buf_avail(SSL *ssl, uint64_t *value);
+ int SSL_get_stream_write_buf_used(SSL *ssl, uint64_t *value);</code></pre><h2>DESCRIPTION</h2>
+<p><b>SSL_get_value_uint()</b> and <b>SSL_set_value_uint()</b> provide access to configurable parameters for a given SSL object. Amongst other things, they are used to provide control over the feature negotiation process during establishment of a connection, and access to statistics about that connection.</p>
+<p><b>SSL_get_value_uint()</b> and <b>SSL_set_value_uint()</b> get and set configurable values within a given value class. The value classes are enumerated by <b>SSL_VALUE_CLASS</b> and are as follows:</p>
+<dl> 
+<dt><b>SSL_VALUE_CLASS_GENERIC</b></dt> 
+<dd>Values in this class do not participate in the feature negotiation process. They may represent connection parameters which do not participate in explicit negotiation or provide connection statistics. Values in this class might be read-write or read-only. <p>You can access values in this class using the convenience macros <b>SSL_get_generic_value_uint()</b> and <b>SSL_set_generic_value_uint()</b> for brevity.</p> </dd> 
+<dt><b>SSL_VALUE_CLASS_FEATURE_REQUEST</b></dt> 
+<dd>Values in this class are read-write, and represent what the local party is requesting during feature negotiation. Such a request will not necessarily be honoured; see <b>SSL_VALUE_CLASS_FEATURE_NEGOTIATED</b>. <p>A value in this class may become read-only in certain circumstances; for example, after a connection has been established, for a value which cannot be renegotiated after connection establishment. Setting a value in this class after connection establishment represents a request for online renegotiation of the specified feature.</p> <p>You can access values in this class using the convenience macros <b>SSL_get_feature_request_uint()</b> and <b>SSL_set_feature_request_uint()</b> for brevity.</p> </dd> 
+<dt><b>SSL_VALUE_CLASS_FEATURE_PEER_REQUEST</b></dt> 
+<dd>Values in this value class are read-only, and represent what was requested by a peer during feature negotiation. Such a request has not necessarily been honoured; see <b>SSL_VALUE_CLASS_FEATURE_NEGOTIATED</b>. <p>You can access values in this class using the convenience macro <b>SSL_get_feature_peer_request_uint()</b> for brevity.</p> </dd> 
+<dt><b>SSL_VALUE_CLASS_FEATURE_NEGOTIATED</b></dt> 
+<dd>Values in this value class are read-only, and represent the value which was actually negotiated based on both local and peer input during feature negotiation. This is the effective value in actual use. <p>Attempting to read a value in this class will generally fail if the feature negotiation process has not yet completed and the value is therefore currently unknown, unless the nature of the feature in question causes a provisional value to be used prior to completion of feature negotiation, in which case that value may be returned. If an online (post-handshake) renegotiation of a feature is in progress, retrieving the negotiated value will continue to retrieve the previous negotiated value until that process is completed. See the documentation of specific values for full details of its behaviour.</p> <p>You can access values in this class using the convenience macro <b>SSL_get_feature_negotiated_uint()</b> for brevity.</p> </dd>
+</dl> <h2>CONFIGURABLE VALUES FOR QUIC OBJECTS</h2>
+<p>The following configurable values are supported for QUIC SSL objects. Whether a value is supported for a QUIC connection SSL object or a QUIC stream SSL object is indicated in the heading for each value. Values supported for QUIC stream SSL objects are also supported on QUIC connection SSL objects if they have a default stream attached.</p>
+<p><b>SSL_get_value()</b> does not cause internal event processing to occur unless the documentation for a specific value specifies otherwise.</p>
+<dl> 
+<dt><b>SSL_VALUE_QUIC_IDLE_TIMEOUT</b> (connection object)</dt> 
+<dd>Negotiated feature value. This configures the desired QUIC idle timeout in milliseconds, where 0 represents a lack of an idle timeout. This feature can only be configured prior to connection establishment and cannot be subsequently changed. <p>This release of OpenSSL uses a default value of 30 seconds. This default value may change between releases of OpenSSL.</p> </dd> 
+<dt><b>SSL_VALUE_QUIC_MAX_PENDING_CONNS</b> (listener object)</dt> 
+<dd>Generic value, sets the limit on channels (connection objects) which a QUIC server can insert into the list of pending connections. A pending connection is a connection which the local application needs to accept (<b>SSL_accept_connection</b>(3)) in order to retrieve an SSL connection object. The connection is removed from the pending queue by a call to <b>SSL_accept_connection</b>(3). The default limit for pending connections is 256. An INITIAL QUIC packet, which is received by a QUIC server with a full pending connections queue, is silently discarded. Setting the value to zero disables the limit.</dd> 
+<dt><b>SSL_VALUE_QUIC_STREAM_BIDI_LOCAL_AVAIL</b> (connection object)</dt> 
+<dd>Generic read-only statistical value. The number of bidirectional, locally-initiated streams available to be created (but not yet created). For example, a value of 100 would mean that <b>SSL_new_stream</b>(3) could be called 100 times to create 100 bidirectional streams before <b>SSL_new_stream</b>(3) would block or fail due to backpressure. <p>Can be queried using the convenience macro <b>SSL_get_quic_stream_bidi_local_avail()</b>.</p> </dd> 
+<dt><b>SSL_VALUE_QUIC_STREAM_UNI_LOCAL_AVAIL</b> (connection object)</dt> 
+<dd>As above, but provides the number of unidirectional, locally-initiated streams available to be created (but not yet created). <p>Can be queried using the convenience macro <b>SSL_get_quic_stream_uni_local_avail()</b>.</p> </dd> 
+<dt><b>SSL_VALUE_QUIC_STREAM_BIDI_REMOTE_AVAIL</b> (connection object)</dt> 
+<dd>As above, but provides the number of bidirectional, remotely-initiated streams available to be created (but not yet created) by the peer. This represents the number of streams the local endpoint has authorised the peer to create in terms of QUIC stream creation flow control. <p>Can be queried using the convenience macro <b>SSL_get_quic_stream_bidi_remote_avail()</b>.</p> </dd> 
+<dt><b>SSL_VALUE_QUIC_STREAM_UNI_REMOTE_AVAIL</b> (connection object)</dt> 
+<dd>As above, but provides the number of unidirectional, remotely-initiated streams available to be created (but not yet created). <p>Can be queried using the convenience macro <b>SSL_get_quic_stream_uni_remote_avail()</b>.</p> </dd> 
+<dt><b>SSL_VALUE_EVENT_HANDLING_MODE</b> (connection or stream object)</dt> 
+<dd>Generic value. This is an integer value which takes one of the following values, and determines the event handling mode in use:</dd>
+</dl> <dl> 
+<dt><b>SSL_VALUE_EVENT_HANDLING_MODE_INHERIT</b></dt> 
+<dd>When set, the event handling mode used is inherited from the value set on the parent connection (for a stream), or, for a connection, defaults to the implicit event handling model. <p>When a new connection is created, or a new stream is created or accepted, it defaults to this setting.</p> </dd> 
+<dt><b>SSL_VALUE_EVENT_HANDLING_MODE_IMPLICIT</b> (Implicit event handling)</dt> 
+<dd>If set to this value, the implicit event handling model is used. Under this model, QUIC objects will automatically perform background event processing (equivalent to a call to <b>SSL_handle_events</b>(3)) when calls to I/O functions such as <b>SSL_read_ex</b>(3) or <b>SSL_write_ex</b>(3) are made on a QUIC SSL object. This helps to maintain the health of the QUIC connection and ensures that incoming datagrams and timeout events are processed.</dd> 
+<dt><b>SSL_VALUE_EVENT_HANDLING_MODE_EXPLICIT</b> (Explicit event handling)</dt> 
+<dd>If set to this value, the explicit event handling model is used. Under this model, <b>nonblocking</b> calls to I/O functions such as <b>SSL_read_ex</b>(3) or <b>SSL_write_ex</b>(3) do not result in the automatic processing of QUIC events. Any new incoming network traffic is not handled; no new outgoing network traffic is generated, and pending timeout events are not processed. This allows an application to obtain greater control over the circumstances in which QUIC event processing occurs. If this event handling model is used, it is the application's responsibility to call <b>SSL_handle_events</b>(3) as and when called for by the QUIC implementation; see the <b>SSL_get_rpoll_descriptor</b>(3) man page for more information. <p>Selecting this model does not affect the operation of blocking I/O calls, which will continue to use the implicit event handling model. Therefore, applications using this model will generally want to disable blocking operation using <b>SSL_set_blocking_mode</b>(3).</p> </dd>
+</dl> <p>Can be configured using the convenience macros <b>SSL_get_event_handling_mode()</b> and <b>SSL_set_event_handling_mode()</b>.</p>
+<p>A call to <b>SSL_set_value_uint()</b> which causes this value to switch back to the implicit event handling model does not in itself cause implicit event handling to occur; such handling will occur on the next I/O API call. Equally, a call to <b>SSL_set_value_uint()</b> which causes this value to switch to the explicit event handling model will not cause event handling to occur before making that transition.</p>
+<p>This value controls whether implicit event handling occurs when making an I/O API call on the SSL object it is set on. However, event processing is not confined to state which relates to only that object. For example, if you configure explicit event handling on QUIC stream SSL object &quot;A&quot; and configure implicit event handling on QUIC stream SSL object &quot;B&quot;, a call to an I/O function on &quot;B&quot; may result in state changes to &quot;A&quot;. In other words, if event handling does happen as a result of an API call to an object related to a connection, processing of background events (for example, received QUIC network traffic) may also affect the state of any other object related to a connection.</p> <dl> 
+<dt><b>SSL_VALUE_STREAM_WRITE_BUF_SIZE</b> (stream object)</dt> 
+<dd>Generic read-only statistical value. The size of the write buffer allocated to hold data written to a stream with <b>SSL_write_ex</b>(3) until it is transmitted and subsequently acknowledged by the peer. This value may change at any time, as buffer sizes are optimised in response to network conditions to optimise throughput. <p>Can be queried using the convenience macro <b>SSL_get_stream_write_buf_size()</b>.</p> </dd> 
+<dt><b>SSL_VALUE_STREAM_WRITE_BUF_USED</b> (stream object)</dt> 
+<dd>Generic read-only statistical value. The number of bytes currently consumed in the write buffer which have yet to be acknowledged by the peer. Successful calls to <b>SSL_write_ex</b>(3) which accept data cause this number to increase. This number will then decrease as data is acknowledged by the peer. <p>Can be queried using the convenience macro <b>SSL_get_stream_write_buf_used()</b>.</p> </dd> 
+<dt><b>SSL_VALUE_STREAM_WRITE_BUF_AVAIL</b> (stream object)</dt> 
+<dd>Generic read-only statistical value. The number of bytes available in the write buffer which have yet to be consumed by calls to <b>SSL_write_ex</b>(3). Successful calls to <b>SSL_write_ex</b>(3) which accept data cause this number to decrease. This number will increase as data is acknowledged by the peer. It may also change if the buffer is resized automatically to optimise throughput. <p>Can be queried using the convenience macro <b>SSL_get_stream_write_buf_avail()</b>.</p> </dd>
+</dl>
+<p>No configurable values are currently defined for non-QUIC SSL objects.</p> <h2>RETURN VALUES</h2>
+<p>Returns 1 on success or 0 on failure. This function can fail for a number of reasons:</p>
+<ul> <li>An argument is invalid (e.g. NULL pointer or invalid class).</li> <li>The given value is not supported by the SSL object on which it was called.</li> <li>The given operation (get or set) is not supported by the specified configurable value.</li> <li>You are trying to modify the given value and the value is not modifiable at this time.</li>
+</ul> <h2>SEE ALSO</h2>
+<p><b>SSL_ctrl</b>(3), <b>SSL_get_accept_stream_queue_len</b>(3), <b>SSL_get_stream_read_state</b>(3), <b>SSL_get_stream_write_state</b>(3), <b>SSL_get_stream_read_error_code</b>(3), <b>SSL_get_stream_write_error_code</b>(3), <b>SSL_set_default_stream_mode</b>(3), <b>SSL_set_incoming_stream_policy</b>(3), <b>SSL_accept_connection</b>(3)</p> <h2>HISTORY</h2>
+<p>The value SSL_VALUE_QUIC_MAX_PENDING_CONNS has been added in OpenSSL 4.1 and ported to older releases 4.0.2, 3.6.4 and 3.5.8.</p>
+<p>The remaining functions and values described here were all added in OpenSSL 3.3.</p> <h2>COPYRIGHT</h2>
+<p>Copyright 2002-2026 The OpenSSL Project Authors. All Rights Reserved.</p>
+<p>Licensed under the Apache License 2.0 (the &quot;License&quot;). You may not use this file except in compliance with the License. You can obtain a copy in the file LICENSE in the source distribution or at &lt;https://www.openssl.org/source/license.html&gt;.</p>
