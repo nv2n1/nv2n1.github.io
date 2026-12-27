@@ -1,0 +1,68 @@
+---
+title: "i2ctransfer(8)"
+name: "i2ctransfer"
+section: "8"
+letter: "i"
+url: "/docs/linux/man/8-i2ctransfer/"
+description: "i2ctransfer – send user-defined I2C messages in one transfer"
+---
+
+<p>i2ctransfer – send user-defined I2C messages in one transfer</p>
+ <h2>SYNOPSIS</h2>
+<pre><code>i2ctransfer [-a] [-b] [-f] [-v] [-y] i2cbus desc [data] [desc [data]] ...
+i2ctransfer -h
+i2ctransfer -V</code></pre><h2>DESCRIPTION</h2>
+<p><b>i2ctransfer</b> is a program to create I2C messages and send them combined as one transfer. For read messages, the contents of the received buffers are printed to stdout, one line per read message. <br/> Please note the difference between a <i>transfer</i> and a <i>message</i> here. A transfer may consist of multiple messages and is started with a START condition and ends with a STOP condition as described in the I2C specification. Messages within the transfer are concatenated using the REPEATED START condition which is described there as well. There are some advantages of having multiple messages in one transfer. First, some devices keep their internal states for REPEATED START but reset them after a STOP. Second, you cannot get interrupted during one transfer, but it might happen between multiple transfers. Interruption could happen on hardware level by another I2C master on the bus, or at software level by another I2C user who got its transfer scheduled between yours. This program helps you to create proper transfers for your needs.</p>
+ <h2>OPTIONS</h2>
+<dl> 
+<dt><b>-a</b></dt> 
+<dd>Allow using addresses between 0x00 - 0x07 and 0x78 - 0x7f. Not recommended.</dd> 
+<dt><b>-b</b></dt> 
+<dd>Print data from read messages as binary data. Disables <i>-v</i> (verbose). Useful for piping into a pretty printing tool like <b>hexdump</b> or for redirecting into a file to be analyzed later.</dd> 
+<dt><b>-f</b></dt> 
+<dd>Force access to the device even if it is already busy. By default, <b>i2ctransfer</b> will refuse to access a device which is already under the control of a kernel driver. Using this flag is dangerous, it can seriously confuse the kernel driver in question. It can also cause <b>i2ctransfer</b> to silently write to the wrong register. So use at your own risk and only if you know what you're doing.</dd> 
+<dt><b>-h</b></dt> 
+<dd>Display the help and exit.</dd> 
+<dt><b>-v</b></dt> 
+<dd>Enable verbose output. It will print infos about all messages sent, i.e. not only for read messages but also for write messages.</dd> 
+<dt><b>-V</b></dt> 
+<dd>Display the version and exit.</dd> 
+<dt><b>-y</b></dt> 
+<dd>Disable interactive mode. By default, <b>i2ctransfer</b> will wait for a confirmation from the user before messing with the I2C bus. When this flag is used, it will perform the operation directly. This is mainly meant to be used in scripts.  </dd>
+</dl> <h2>ARGUMENTS</h2>
+<p>The first parameter <i>i2cbus</i> indicates the number or name of the I2C bus to be used. This number should correspond to one of the busses listed by <b>i2cdetect -l.</b></p>
+
+<p>The next parameter is one or multiple <i>desc</i> blocks. The number of blocks is limited by the Linux Kernel and defined by I2C_RDWR_IOCTL_MAX_MSGS (42 as of v4.10). <i>desc</i> blocks are composed like this:</p>
+<p><i>{r|w}&lt;length_of_message&gt;[@address]</i></p>
+
+<dl> 
+<dt><b>{r|w}</b></dt> 
+<dd>specifies if the message is read or write</dd> 
+<dt><b>&lt;length_of_message&gt;</b></dt> 
+<dd>specifies the number of bytes read or written in this message. It is parsed as an unsigned 16 bit integer, but note that the Linux Kernel applies an additional upper limit (8192 as of v4.10). For read messages to targets which support SMBus Block transactions, it can also be '?', then the target will determine the length.</dd> 
+<dt><b>[@address]</b></dt> 
+<dd>specifies the 7-bit address of the chip to be accessed for this message, and is an integer. If omitted, reuse the previous address. Normally, addresses outside the range of 0x08-0x77 and addresses with a kernel driver attached to them will be blocked. This can be overridden with <i>-a</i> (all) or <i>-f</i> (force). Be very careful when using these! 10-bit addresses are currently not supported at all.  </dd>
+</dl>
+<p>If the I2C message is a write, then a <i>data</i> block with the data to be written follows. It consists of <i>&lt;length_of_message&gt;</i> bytes which can be marked with the usual prefixes for hexadecimal, octal, etc. To make it easier to create larger data blocks easily, the data byte can have a suffix.</p>
+
+<dl> 
+<dt>=</dt> 
+<dd>keep value constant until end of message (i.e. 0= means 0, 0, 0, ...)</dd> 
+<dt>+</dt> 
+<dd>increase value by 1 until end of message (i.e. 0+ means 0, 1, 2, ...)</dd> 
+<dt>-</dt> 
+<dd>decrease value by 1 until end of message (i.e. 0xff- means 0xff, 0xfe, 0xfd, ...)</dd> 
+<dt>p</dt> 
+<dd>use value as seed for an 8 bit pseudo random sequence (i.e. 0p means 0x00, 0x50, 0xb0, ...)  </dd>
+</dl> <h2>EXAMPLES</h2>
+<p>On bus 0, from an EEPROM at address 0x50, read 8 byte from offset 0x64 (first message writes one byte to set the memory pointer to 0x64, second message reads from the same chip):</p> <pre># i2ctransfer 0 w1@0x50 0x64 r8</pre> 
+<p>For the same EEPROM, at offset 0x42 write 0xff 0xfe ... 0xf0 (one write message; first byte sets the memory pointer to 0x42, 0xff is the first data byte, all following data bytes are decreased by one):</p> <pre># i2ctransfer 0 w17@0x50 0x42 0xff-</pre> 
+ <h2>WARNING</h2>
+<p><b>i2ctransfer</b> can be extremely dangerous if used improperly. It can confuse your I2C bus, cause data loss, or have more serious side effects. Writing to a serial EEPROM on a memory DIMM (chip addresses between 0x50 and 0x57) may DESTROY your memory, leaving your system unbootable! Be extremely careful using this program.</p>
+ <h2>BUGS</h2>
+<p>To report bugs or send fixes, please write to the Linux I2C mailing list &lt;linux-i2c@vger.kernel.org&gt; with Cc to the current maintainer: Jean Delvare &lt;jdelvare@suse.de&gt;.</p>
+ <h2>AUTHORS</h2>
+<p>Wolfram Sang, based on <b>i2cget</b> by Jean Delvare</p>
+<p>This manual page was originally written by Wolfram Sang based on the manual for <b>i2cset</b> by David Z Maze &lt;dmaze@debian.org&gt;.</p>
+ <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/8-i2cdetect/">i2cdetect</a></b>(8),<b><a href="/docs/linux/man/8-i2cdump/">i2cdump</a></b>(8),<b><a href="/docs/linux/man/8-i2cget/">i2cget</a></b>(8),<b><a href="/docs/linux/man/8-i2cset/">i2cset</a></b>(8)</p>
