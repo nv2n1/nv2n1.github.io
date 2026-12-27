@@ -5,22 +5,14 @@ name: "globus_gram_protocol_functions"
 section: "3"
 letter: "g"
 url: "/docs/linux/man/3-globus_gram_protocol_functions/"
-description: "Functions –"
+description: "globus_gram_protocol_functions – Functions"
 ---
 
-<p> Functions &#8211; </p>
-<p> GRAM Functions.</p>
-<h3>Modules</h3>
-<p> <code>Error Messages</code><br/>
- <i>GRAM Error Messages Functions in this section handle converting GRAM error codes to strings which can help the user diagnose GRAM problems. </i><br/>
- <code>Message Framing</code><br/>
- <i>Message Framing. </i><br/>
- <code>Message I/O</code><br/>
- <i>Mesage I/O. </i><br/>
- <code>Message Packing</code><br/>
- <i>Message Packing. </i><br/>
- <code>Message Unpacking</code> </p>
-<h2>Detailed Description</h2>
-<p> GRAM Functions. </p>
-<h2>Author</h2>
-<p> Generated automatically by Doxygen for globus_gram_protocol from the source code. </p>
+<p>globus_gram_protocol_functions – Functions</p>
+<p> <br/> - GRAM Functions.</p>
+ <h2>SYNOPSIS</h2>
+<h3>Topics</h3><p>Error Messages GRAM Error Messages. Message Framing Message Framing. Message I/O Message I/O. Message Packing Message Packing. Message Unpacking Message Unpacking.</p><h2>Detailed Description</h2>
+<p>GRAM Functions.</p>
+
+ <h2>Author</h2>
+<p>Generated automatically by Doxygen for globus_gram_protocol from the source code.</p>

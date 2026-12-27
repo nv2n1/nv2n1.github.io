@@ -5,97 +5,179 @@ name: "globus_gram_protocol_create_extension"
 section: "3"
 letter: "g"
 url: "/docs/linux/man/3-globus_gram_protocol_create_extension/"
-description: "globus_gram_protocol.h – GRAM Protocol API."
+description: "globus_gram_protocol_pack – Message Packing"
 ---
 
-<p> globus_gram_protocol.h &#8211; GRAM Protocol API.</p>
-<h2>SYNOPSIS</h2>
-<p> #include &#8216;globus_io.h&#8217;<br/>
- #include &#8216;globus_gram_protocol_constants.h&#8217; </p>
-<h3>Typedefs</h3>
-<p> typedef unsigned long <code>globus_gram_protocol_handle_t</code><br/>
- <i>Unique GRAM protocol identifier. </i><br/>
- typedef struct<br/>
- globus_gram_protocol_hash_entry_s <code>globus_gram_protocol_extension_t</code>&quot;<br/>
- <i>GRAM protocol extension attribute-value pair. </i></p>
-<h3>Functions</h3>
-<p> int <code>globus_gram_protocol_setup_attr</code> (globus_io_attr_t *attr)<br/>
- <i>Create default I/O attribute for GRAM. </i><br/>
- globus_bool_t <code>globus_gram_protocol_authorize_self</code> (gss_ctx_id_t context)<br/>
- <i>Determine if a GSSAPI context has the same source and target identities. </i><br/>
- int <code>globus_gram_protocol_allow_attach</code> (char **url, globus_gram_protocol_callback_t callback, void *callback_arg)<br/>
- <i>Create a GRAM protocol service listener. </i><br/>
- int <code>globus_gram_protocol_callback_disallow</code> (char *url)<br/>
- <i>Stop a GASS protocol listener from handling new requests. </i><br/>
- int <code>globus_gram_protocol_post</code> (const char *url, <code>globus_gram_protocol_handle_t</code> *handle, globus_io_attr_t *attr, globus_byte_t *message, globus_size_t message_size, globus_gram_protocol_callback_t callback, void *callback_arg)<br/>
- <i>Post a GRAM protocol request to a GRAM server. </i><br/>
- int <code>globus_gram_protocol_post_delegation</code> (const char *url, <code>globus_gram_protocol_handle_t</code> *handle, globus_io_attr_t *attr, globus_byte_t *message, globus_size_t message_size, gss_cred_id_t cred_handle, gss_OID_set restriction_oids, gss_buffer_set_t restriction_buffers, OM_uint32 req_flags, OM_uint32 time_req, globus_gram_protocol_callback_t callback, void *callback_arg)<br/>
- <i>Post a GRAM protocol delegation request to a GRAM server. </i><br/>
- int <code>globus_gram_protocol_reply</code> (<code>globus_gram_protocol_handle_t</code> handle, int code, globus_byte_t *message, globus_size_t message_size)<br/>
- <i>Reply to a GRAM protocol message. </i><br/>
- int <code>globus_gram_protocol_accept_delegation</code> (<code>globus_gram_protocol_handle_t</code> handle, gss_OID_set restriction_oids, gss_buffer_set_t restriction_bufers, OM_uint32 req_flags, OM_uint32 time_req, globus_gram_protocol_delegation_callback_t callback, void *arg)<br/>
- <i>Perform the server-side of the GSSAPI delegation handshake to receive a new delegated credential. </i><br/>
- int <code>globus_gram_protocol_frame_request</code> (const char *url, const globus_byte_t *msg, globus_size_t msgsize, globus_byte_t **framedmsg, globus_size_t *framedsize)<br/>
- <i>Create a HTTP-framed copy of a GRAM request. </i><br/>
- int <code>globus_gram_protocol_frame_reply</code> (int code, const globus_byte_t *msg, globus_size_t msgsize, globus_byte_t **framedmsg, globus_size_t *framedsize)<br/>
- <i>Create a HTTP-framed copy of a GRAM reply. </i><br/>
- int <code>globus_gram_protocol_pack_job_request</code> (int job_state_mask, const char *callback_url, const char *rsl, globus_byte_t **query, globus_size_t *querysize)<br/>
- <i>Pack a GRAM Job Request. </i><br/>
- int <code>globus_gram_protocol_unpack_job_request</code> (const globus_byte_t *query, globus_size_t querysize, int *job_state_mask, char **callback_url, char **description)<br/>
- <i>Unpack a GRAM Job Request. </i><br/>
- int <code>globus_gram_protocol_pack_job_request_reply</code> (int status, const char *job_contact, globus_byte_t **reply, globus_size_t *replysize)<br/>
- <i>Pack a GRAM reply message. </i><br/>
- int <code>globus_gram_protocol_unpack_job_request_reply</code> (const globus_byte_t *reply, globus_size_t replysize, int *status, char **job_contact)<br/>
- <i>Unpack a GRAM reply message. </i><br/>
- int <code>globus_gram_protocol_pack_job_request_reply_with_extensions</code> (int status, const char *job_contact, globus_hashtable_t *extensions, globus_byte_t **reply, globus_size_t *replysize)<br/>
- <i>Pack a GRAM reply message with extension attributes. </i><br/>
- int <code>globus_gram_protocol_unpack_job_request_reply_with_extensions</code> (const globus_byte_t *reply, globus_size_t replysize, int *status, char **job_contact, globus_hashtable_t *extensions)<br/>
- <i>Unpack a GRAM reply message, parsing all extensions. </i><br/>
- int <code>globus_gram_protocol_pack_status_request</code> (const char *status_request, globus_byte_t **query, globus_size_t *querysize)<br/>
- <i>Pack a GRAM query message. </i><br/>
- int <code>globus_gram_protocol_unpack_status_request</code> (const globus_byte_t *query, globus_size_t querysize, char **status_requst)<br/>
- <i>Unpack a GRAM query message. </i><br/>
- int <code>globus_gram_protocol_pack_status_reply</code> (int job_status, int failure_code, int job_failure_code, globus_byte_t **reply, globus_size_t *replysize)<br/>
- <i>Pack a GRAM query reply message. </i><br/>
- int <code>globus_gram_protocol_pack_status_reply_with_extensions</code> (int job_status, int failure_code, int job_failure_code, globus_hashtable_t *extensions, globus_byte_t **reply, globus_size_t *replysize)<br/>
- <i>Pack a GRAM query reply message with extensions. </i><br/>
- int <code>globus_gram_protocol_unpack_status_reply</code> (const globus_byte_t *reply, globus_size_t replysize, int *job_status, int *failure_code, int *job_failure_code)<br/>
- <i>Unpack a GRAM query reply. </i><br/>
- int <code>globus_gram_protocol_unpack_status_reply_with_extensions</code> (const globus_byte_t *reply, globus_size_t replysize, globus_hashtable_t *extensions)<br/>
- <i>Unpack a GRAM query reply with extensions. </i><br/>
- int <code>globus_gram_protocol_pack_status_update_message</code> (char *job_contact, int status, int failure_code, globus_byte_t **reply, globus_size_t *replysize)<br/>
- <i>Pack a GRAM status update message. </i><br/>
- int <code>globus_gram_protocol_unpack_status_update_message</code> (const globus_byte_t *reply, globus_size_t replysize, char **job_contact, int *status, int *failure_code)<br/>
- <i>Unpack a GRAM status update message. </i><br/>
- int <code>globus_gram_protocol_pack_status_update_message_with_extensions</code> (char *job_contact, int status, int failure_code, globus_hashtable_t *extensions, globus_byte_t **reply, globus_size_t *replysize)<br/>
- <i>Pack a GRAM status update message with extensions. </i><br/>
- int <code>globus_gram_protocol_unpack_status_update_message_with_extensions</code> (const globus_byte_t *reply, globus_size_t replysize, globus_hashtable_t *message_hash)<br/>
- <i>Unpack a GRAM status update message with extensions. </i><br/>
- int <code>globus_gram_protocol_pack_version_request</code> (char **request, size_t *requestsize)<br/>
- <i>Pack a GRAM version request message. </i><br/>
- void <code>globus_gram_protocol_hash_destroy</code> (globus_hashtable_t *message_hash) </p>
-<p> <code>globus_gram_protocol_extension_t</code> * <code>globus_gram_protocol_create_extension</code> (const char *attribute, const char *format,&#8230;) </p>
-<p> int <code>globus_gram_protocol_get_sec_context</code> (<code>globus_gram_protocol_handle_t</code> handle, gss_ctx_id_t *context)<br/>
- <i>Get a reference to the GSSAPI security context associated with a GRAM protocol handle. </i><br/>
- const char * <code>globus_gram_protocol_error_string</code> (int error_code)<br/>
- <i>Get a description of a a GRAM error code. </i><br/>
- void <code>globus_gram_protocol_error_7_hack_replace_message</code> (const char *message)<br/>
- <i>Replace the error message associated with error 7 with a custom message. </i><br/>
- void <code>globus_gram_protocol_error_10_hack_replace_message</code> (const char *message)<br/>
- <i>Replace the error message associated with error 10 with a custom message. </i></p>
-<h2>Detailed Description</h2>
-<p> GRAM Protocol API. </p>
-<h2>Function Documentation</h2>
-<h3><code>globus_gram_protocol_extension_t</code>* globus_gram_protocol_create_extension (const char *attribute, const char *format, &#8230;)</h3>
-<p> Create a GRAM5 protocol extension entry </p>
-<p> Allocates a new GRAM5 protocol extension entry containing an attribute-value pair. The <i>attribute</i> parameter is copied into the extension, and the <i>format</i> parameter is a printf-style format string used to construct the value of the extension. </p>
-<p> The caller is responsible for freeing the extension when done with it. The quoting rules described in <code>GRAM Protocol</code> must be implemented by the caller in the format string. </p>
-<p> <code>Parameters:</code></p>
-<dl>
-<dd> <i>attribute</i> Name of the extension attribute<br/>
- <i>format</i> Printf-style format string used along with the varargs to construct the extension&#8217;s value string.</dd></dl>
-<p> <code>Return values:</code></p>
-<dl>
-<dd> <i>A</i> new GRAM5 extension structure, or NULL if a malloc error occurred.</dd></dl>
-<h2>Author</h2>
-<p> Generated automatically by Doxygen for globus_gram_protocol from the source code. </p>
+<p>globus_gram_protocol_pack – Message Packing</p>
+<p> <br/> - Message Packing.</p>
+ <h2>SYNOPSIS</h2>
+<h3>Functions</h3><p>int globus_gram_protocol_pack_job_request (int job_state_mask, const char *callback_url, const char *rsl, globus_byte_t **query, globus_size_t *querysize) Pack a GRAM Job Request. int globus_gram_protocol_pack_job_request_reply (int status, const char *job_contact, globus_byte_t **reply, globus_size_t *replysize) Pack a GRAM reply message. int globus_gram_protocol_pack_job_request_reply_with_extensions (int status, const char *job_contact, globus_hashtable_t *extensions, globus_byte_t **reply, globus_size_t *replysize) Pack a GRAM reply message with extension attributes. int globus_gram_protocol_pack_status_request (const char *status_request, globus_byte_t **query, globus_size_t *querysize) Pack a GRAM query message. int globus_gram_protocol_pack_status_reply (int job_status, int failure_code, int job_failure_code, globus_byte_t **reply, globus_size_t *replysize) Pack a GRAM query reply message. int globus_gram_protocol_pack_status_reply_with_extensions (int job_status, int failure_code, int job_failure_code, globus_hashtable_t *extensions, globus_byte_t **reply, globus_size_t *replysize) Pack a GRAM query reply message with extensions. int globus_gram_protocol_pack_status_update_message (char *job_contact, int status, int failure_code, globus_byte_t **reply, globus_size_t *replysize) Pack a GRAM status update message. int globus_gram_protocol_pack_status_update_message_with_extensions (char *job_contact, int status, int failure_code, globus_hashtable_t *extensions, globus_byte_t **reply, globus_size_t *replysize) Pack a GRAM status update message with extensions. globus_gram_protocol_extension_t * globus_gram_protocol_create_extension (const char *attribute, const char *format,...) int globus_gram_protocol_pack_version_request (char **request, size_t *requestsize) Pack a GRAM version request message.</p><h2>Detailed Description</h2>
+<p>Message Packing.</p>
+
+ <h2>Function Documentation</h2> <h3><b>globus_gram_protocol_extension_t</b> * globus_gram_protocol_create_extension (const char * attribute, const char * format, ...)</h3>
+<p>Create a GRAM5 protocol extension entry</p>
+
+<p>Allocates a new GRAM5 protocol extension entry containing an attribute-value pair. The <i>attribute</i> parameter is copied into the extension, and the <i>format</i> parameter is a printf-style format string used to construct the value of the extension.</p>
+
+<p>The caller is responsible for freeing the extension when done with it. The quoting rules described in <b>GRAM Protocol</b> must be implemented by the caller in the format string.</p>
+
+<p><b>Parameters</b></p>
+<p><i>attribute</i> Name of the extension attribute
+<br/>
+<i>format</i> Printf-style format string used along with the varargs to construct the extension's value string.</p>
+<p><b>Return values</b></p>
+<p><i>A</i> new GRAM5 extension structure, or NULL if a malloc error occurred.</p> <h3>int globus_gram_protocol_pack_job_request (int job_state_mask, const char * callback_url, const char * rsl, globus_byte_t ** query, globus_size_t * querysize)</h3>
+<p>Pack a GRAM Job Request. The <b>globus_gram_protocol_pack_job_request()</b> function combines its parameters into a GRAM job request message body. The caller may frame and send the resulting message by calling <b>globus_gram_protocol_post()</b> or just frame it by calling <b>globus_gram_protocol_frame_request()</b> and send it by some other mechanism. The <b>globus_gram_protocol_pack_job_request()</b> function returns the packed message by modifying the <i>query</i> parameter to point to a new string containing the message. The caller is responsible for freeing that string.</p>
+
+<p><b>Parameters</b></p>
+<p><i>job_state_mask</i> The bitwise-or of the GRAM job states which the client would like to register for job state change callbacks.
+<br/>
+<i>callback_url</i> A callback contact string which will be contacted when a job state change which matches the <i>job_state_mask</i> occurs. This may be NULL, if the client does not wish to register a callback contact with this job request. Typically, this value is returned in the <i>url</i> parameter to <b>globus_gram_protocol_allow_attach()</b>.
+<br/>
+<i>rsl</i> An RSL string which contains the job request. This will be processed on the server side.
+<br/>
+<i>query</i> An output parameter which will be set to a new string containing the packed job request message. The caller must free this memory by calling free()
+<br/>
+<i>querysize</i> An output parameter which will be populated with the length of the job request message returned in <i>query</i>.</p>
+<p><b>Returns</b></p>
+<p>Upon success, <b>globus_gram_protocol_pack_job_request()</b> returns GLOBUS_SUCCESS and modifies the <i>query</i> and <i>querysize</i> parameters to point to the values described above.</p>
+<p><b>Return values</b></p>
+<p><i>GLOBUS_SUCCESS</i> Success
+<br/>
+<i>GLOBUS_GRAM_PROTOCOL_ERROR_NULL_PARAMETER</i> Null parameter</p> <h3>int globus_gram_protocol_pack_job_request_reply (int status, const char * job_contact, globus_byte_t ** reply, globus_size_t * replysize)</h3>
+<p>Pack a GRAM reply message. The <b>globus_gram_protocol_pack_job_request_reply()</b> function combines its parameters into a GRAM reply message body. The caller may frame and send the resulting message by calling <b>globus_gram_protocol_reply()</b> or just frame it by calling <b>globus_gram_protocol_frame_reply()</b> and send it by some other mechanism. The <b>globus_gram_protocol_pack_job_request_reply()</b> function returns the packed message by modifying the <i>reply</i> parameter to point to a new string containing the message. The caller is responsible for freeing that string.</p>
+
+<p><b>Parameters</b></p>
+<p><i>status</i> The job's failure code if the job failed, or 0, if the job request was processed successfully.
+<br/>
+<i>job_contact</i> A string containing the job contact string. This may be NULL, if the job request was not successful.
+<br/>
+<i>reply</i> A pointer which will be set to the packed reply string The caller must free this string by calling free().
+<br/>
+<i>replysize</i> A pointer which will be set to the length of the reply string.</p>
+<p><b>Returns</b></p>
+<p>Upon success, <b>globus_gram_protocol_pack_job_request_reply()</b> returns <i>GLOBUS_SUCCESS</i> and modifies the <i>reply</i> and <i>replysize</i> parameters to point to the values described above. If an error occurs, an integer error code is returned and the values pointed to by <i>reply</i> and <i>replysize</i> are undefined.</p>
+<p><b>Return values</b></p>
+<p><i>GLOBUS_SUCCESS</i> Success
+<br/>
+<i>GLOBUS_GRAM_PROTOCOL_MALLOC_FAILED</i> Out of memory</p> <h3>int globus_gram_protocol_pack_job_request_reply_with_extensions (int status, const char * job_contact, globus_hashtable_t * extensions, globus_byte_t ** reply, globus_size_t * replysize)</h3>
+<p>Pack a GRAM reply message with extension attributes. The <b>globus_gram_protocol_pack_job_request_reply_with_extensions()</b> function combines its parameters into a GRAM reply message body. The caller may frame and send the resulting message by calling <b>globus_gram_protocol_reply()</b> or just frame it by calling <b>globus_gram_protocol_frame_reply()</b> and send it by some other mechanism. The <b>globus_gram_protocol_pack_job_request_reply_with_extensions()</b> function returns the packed message by modifying the <i>reply</i> parameter to point to a new string containing the message. The caller is responsible for freeing that string.</p>
+
+<p><b>Parameters</b></p>
+<p><i>status</i> The job's failure code if the job failed, or 0, if the job request was processed successfully.
+<br/>
+<i>job_contact</i> A string containing the job contact string. This may be NULL, if the job request was not successful.
+<br/>
+<i>extensions</i> A pointer to a hash table keyed on a string attribute name with the hash values being pointers to <i></i><b>globus_gram_protocol_extension_t</b><i></i><b> structures. These will be encoded in the reply message after the standard attributes.</b>
+<br/>
+<i>reply</i> A pointer which will be set to the packed reply string The caller must free this string by calling free().
+<br/>
+<i>replysize</i> A pointer which will be set to the length of the reply string.</p>
+<p><b>Returns</b></p>
+<p>Upon success, <b>globus_gram_protocol_pack_job_request_reply_with_extensions()</b> returns <i>GLOBUS_SUCCESS</i> and modifies the <i>reply</i> and <i>replysize</i> parameters to point to the values described above. If an error occurs, an integer error code is returned and the values pointed to by <i>reply</i> and <i>replysize</i> are undefined.</p>
+<p><b>Return values</b></p>
+<p><i>GLOBUS_SUCCESS</i> Success
+<br/>
+<i>GLOBUS_GRAM_PROTOCOL_MALLOC_FAILED</i> Out of memory</p> <h3>int globus_gram_protocol_pack_status_reply (int job_status, int failure_code, int job_failure_code, globus_byte_t ** reply, globus_size_t * replysize)</h3>
+<p>Pack a GRAM query reply message. The <b>globus_gram_protocol_pack_status_reply()</b> function combines its parameters into a GRAM status reply message body. The caller may frame and send the resulting message by calling <b>globus_gram_protocol_reply()</b> or just frame it by calling <b>globus_gram_protocol_frame_reply()</b> and send it by some other mechanism. The <b>globus_gram_protocol_pack_status_reply()</b> function returns the packed message by modifying the <i>reply</i> parameter to point to a new string containing the message. The caller is responsible for freeing that string.</p>
+
+<p><b>Parameters</b></p>
+<p><i>job_status</i> The job's current <b>job state</b>.
+<br/>
+<i>failure_code</i> The error code generated by the query. This may be GLOBUS_SUCCESS if the query succeeded.
+<br/>
+<i>job_failure_code</i> The error code associated with the job if it has failed. This may be GLOBUS_SUCCESS if the job has not failed.
+<br/>
+<i>reply</i> An output parameter which will be set to a new string containing the packed reply message.
+<br/>
+<i>replysize</i> An output parameter which will be set to the length of the reply message returned in <i>reply</i>.</p>
+<p><b>Returns</b></p>
+<p>Upon success, <b>globus_gram_protocol_pack_status_reply()</b> returns <i>GLOBUS_SUCCESS</i> and modifies the <i>reply</i> and <i>replysize</i> parameters to point to the values described above. If an error occurs, an integer error code is returned and the values pointed to by <i>reply</i> and <i>replysize</i> are undefined.</p>
+<p><b>Return values</b></p>
+<p><i>GLOBUS_SUCCESS</i> Success
+<br/>
+<i>GLOBUS_GRAM_PROTOCOL_MALLOC_FAILED</i> Out of memory</p> <h3>int globus_gram_protocol_pack_status_reply_with_extensions (int job_status, int failure_code, int job_failure_code, globus_hashtable_t * extensions, globus_byte_t ** reply, globus_size_t * replysize)</h3>
+<p>Pack a GRAM query reply message with extensions. The <b>globus_gram_protocol_pack_status_reply_with_extensions()</b> function combines its parameters into a GRAM status reply message body. The caller may frame and send the resulting message by calling <b>globus_gram_protocol_reply()</b> or just frame it by calling <b>globus_gram_protocol_frame_reply()</b> and send it by some other mechanism. The <b>globus_gram_protocol_pack_status_reply_with_extensions()</b> function returns the packed message by modifying the <i>reply</i> parameter to point to a new string containing the message. The caller is responsible for freeing that string.</p>
+
+<p><b>Parameters</b></p>
+<p><i>job_status</i> The job's current <b>job state</b>.
+<br/>
+<i>failure_code</i> The error code generated by the query. This may be GLOBUS_SUCCESS if the query succeeded.
+<br/>
+<i>job_failure_code</i> The error code associated with the job if it has failed. This may be GLOBUS_SUCCESS if the job has not failed.
+<br/>
+<i>extensions</i> A pointer to a hash table containing the names and values of the protocol extensions to add to this message.
+<br/>
+<i>reply</i> An output parameter which will be set to a new string containing the packed reply message.
+<br/>
+<i>replysize</i> An output parameter which will be set to the length of the reply message returned in <i>reply</i>.</p>
+<p><b>Returns</b></p>
+<p>Upon success, <b>globus_gram_protocol_pack_status_reply_with_extensions()</b> returns <i>GLOBUS_SUCCESS</i> and modifies the <i>reply</i> and <i>replysize</i> parameters to point to the values described above. If an error occurs, an integer error code is returned and the values pointed to by <i>reply</i> and <i>replysize</i> are undefined.</p>
+<p><b>Return values</b></p>
+<p><i>GLOBUS_SUCCESS</i> Success
+<br/>
+<i>GLOBUS_GRAM_PROTOCOL_MALLOC_FAILED</i> Out of memory</p> <h3>int globus_gram_protocol_pack_status_request (const char * status_request, globus_byte_t ** query, globus_size_t * querysize)</h3>
+<p>Pack a GRAM query message. The <b>globus_gram_protocol_pack_status_request()</b> function combines its parameters into a GRAM status query message body. The caller may frame and send the resulting message by calling <b>globus_gram_protocol_post()</b> or just frame it by calling <b>globus_gram_protocol_frame_request()</b> and send it by some other mechanism. The <b>globus_gram_protocol_pack_status_request()</b> function returns the packed message by modifying the <i>query</i> parameter to point to a new string containing the message. The caller is responsible for freeing that string.</p>
+
+<p><b>Parameters</b></p>
+<p><i>status_request</i> A string containing the type of query message to send, including any query parameters. The valid strings supported by GRAM in GT5 are:</p><ul> <li>status</li> <li>register</li> <li>unregister</li> <li>signal</li> <li>renew</li> <li>cancel</li>
+</ul>
+<p><i>query</i> An output parameter which will be set to a new string containing the packed job query message. <br/> <i>querysize</i> An output parameter which will be set to the length of the job query message returned in <i>query</i>.</p> <p><b>Returns</b></p>
+<p>Upon success, <b>globus_gram_protocol_pack_status_request()</b> returns <i>GLOBUS_SUCCESS</i> and modifies the <i>query</i> and <i>querysize</i> parameters to point to the values described above. If an error occurs, an integer error code is returned and the values pointed to by <i>query</i> and <i>querysize</i> are undefined.</p>
+<p><b>Return values</b></p>
+<p><i>GLOBUS_SUCCESS</i> Success
+<br/>
+<i>GLOBUS_GRAM_PROTOCOL_MALLOC_FAILED</i> Out of memory</p> <h3>int globus_gram_protocol_pack_status_update_message (char * job_contact, int status, int failure_code, globus_byte_t ** reply, globus_size_t * replysize)</h3>
+<p>Pack a GRAM status update message. The <b>globus_gram_protocol_pack_status_update_message()</b> function combines its parameters into a GRAM status update message body. The caller may frame and send the resulting message by calling <b>globus_gram_protocol_post()</b> or just frame it by calling <b>globus_gram_protocol_frame_request()</b> and send it by some other mechanism. The <b>globus_gram_protocol_pack_status_update_message()</b> function returns the packed message by modifying the <i>reply</i> parameter to point to a new string containing the message. The caller is responsible for freeing that string.</p>
+
+<p><b>Parameters</b></p>
+<p><i>job_contact</i> The job contact string associated with the job.
+<br/>
+<i>status</i> The job's current <b>job state</b>.
+<br/>
+<i>failure_code</i> The error associated with this job request if the <i>status</i> value is GLOBUS_GRAM_PROTOCOL_JOB_STATE_FAILED.
+<br/>
+<i>reply</i> An output parameter which will be set to a new string containing the packed status message. The caller must free this memory by calling free()
+<br/>
+<i>replysize</i> An output parameter which will be set to the length of the status message returned in <i>reply</i>.</p>
+<p><b>Returns</b></p>
+<p>Upon success, <b>globus_gram_protocol_pack_status_update_message()</b> returns <i>GLOBUS_SUCCESS</i> and modifies the <i>reply</i> and <i>replysize</i> parameters as described above. If an error occurs, an integer error code is returned and the values pointed to by <i>reply</i> and <i>replysize</i> are undefined.</p>
+<p><b>Return values</b></p>
+<p><i>GLOBUS_SUCCESS</i> Success
+<br/>
+<i>GLOBUS_GRAM_PROTOCOL_ERROR_MALLOC_FAILED</i> Out of memory</p> <h3>int globus_gram_protocol_pack_status_update_message_with_extensions (char * job_contact, int status, int failure_code, globus_hashtable_t * extensions, globus_byte_t ** reply, globus_size_t * replysize)</h3>
+<p>Pack a GRAM status update message with extensions. The <b>globus_gram_protocol_pack_status_update_message_with_extensions()</b> function combines its parameters into a GRAM status update message body. The caller may frame and send the resulting message by calling <b>globus_gram_protocol_post()</b> or just frame it by calling <b>globus_gram_protocol_frame_request()</b> and send it by some other mechanism. The <b>globus_gram_protocol_pack_status_update_message_with_extensions()</b> function returns the packed message by modifying the <i>reply</i> parameter to point to a new string containing the message. The caller is responsible for freeing that string.</p>
+
+<p><b>Parameters</b></p>
+<p><i>job_contact</i> The job contact string associated with the job.
+<br/>
+<i>status</i> The job's current <b>job state</b>.
+<br/>
+<i>failure_code</i> The error associated with this job request if the <i>status</i> value is GLOBUS_GRAM_PROTOCOL_JOB_STATE_FAILED.
+<br/>
+<i>extensions</i> A pointer to a hash table keyed by extension attribute names with the values being pointers to <b>globus_gram_protocol_extension_t</b> structures.
+<br/>
+<i>reply</i> An output parameter which will be set to a new string containing the packed status message. The caller must free this memory by calling free()
+<br/>
+<i>replysize</i> An output parameter which will be set to the length of the status message returned in <i>reply</i>.</p>
+<p><b>Returns</b></p>
+<p>Upon success, <b>globus_gram_protocol_pack_status_update_message_with_extensions()</b> returns <i>GLOBUS_SUCCESS</i> and modifies the <i>reply</i> and <i>replysize</i> parameters as described above. If an error occurs, an integer error code is returned and the values pointed to by <i>reply</i> and <i>replysize</i> are undefined.</p>
+<p><b>Return values</b></p>
+<p><i>GLOBUS_SUCCESS</i> Success
+<br/>
+<i>GLOBUS_GRAM_PROTOCOL_ERROR_MALLOC_FAILED</i> Out of memory</p> <h3>int globus_gram_protocol_pack_version_request (char ** request, size_t * requestsize)</h3>
+<p>Pack a GRAM version request message. The <b>globus_gram_protocol_pack_job_request()</b> function creates a copy of the GRAM version request. The caller may frame and send the resulting message by calling <b>globus_gram_protocol_post()</b> or just frame it by calling <b>globus_gram_protocol_frame_request()</b> and send it by some other mechanism. The <b>globus_gram_protocol_pack_version_request()</b> function returns the packed message by modifying the <i>request</i> parameter to point to a new string containing the message. The caller is responsible for freeing that string.</p>
+
+<p><b>Parameters</b></p>
+<p><i>request</i> An output parameter which will be set to a new string containing the packed version request message. The caller must free this memory by calling free().
+<br/>
+<i>requestsize</i> An output parameter which will be populated with the length of the version request message returned in <i>query</i>.</p>
+<p><b>Returns</b></p>
+<p>Upon success, <b>globus_gram_protocol_pack_job_request()</b> returns GLOBUS_SUCCESS and modifies the <i>request</i> and <i>requestsize</i> parameters to point to the values described above. If an error occurs, <b>globus_gram_protocol_pack_version_request()</b> returns an integer error code and the values pointed to by <i>request</i> and <i>requestsize</i> are undefined.</p>
+<p><b>Return values</b></p>
+<p><i>GLOBUS_SUCCESS</i> Success
+<br/>
+<i>GLOBUS_GRAM_PROTOCOL_ERROR_NULL_PARAMETER</i> Null parameter
+<br/>
+<i>GLOBUS_GRAM_PROTOCOL_ERROR_MALLOC_FAILED</i> Out of memory</p> <h2>Author</h2>
+<p>Generated automatically by Doxygen for globus_gram_protocol from the source code.</p>
