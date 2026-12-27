@@ -11385,7 +11385,7 @@
 {"id": 302443, "section": "1", "name": "stoken-gui", "url": "/docs/linux/man/1-stoken-gui/", "title": "stoken-gui(1)", "description": "stoken-gui – GTK+ software token"}
 {"id": 302444, "section": "1", "name": "stoken", "url": "/docs/linux/man/1-stoken/", "title": "stoken(1)", "description": "stoken – software token for cryptographic authentication"}
 {"id": 302445, "section": "1", "name": "stompclt", "url": "/docs/linux/man/1-stompclt/", "title": "stompclt(1)", "description": "stompclt – versatile STOMP client"}
-{"id": 302446, "section": "1", "name": "storagectl", "url": "/docs/linux/man/1-storagectl/", "title": "storagectl(1)", "description": "storagectl, mount.storage – Enumerate and mount storage volumes provided by storage providers"}
+{"id": 302446, "section": "1", "name": "storagectl", "url": "/docs/linux/man/1-storagectl/", "title": "storagectl(1)", "description": "storagectl – The storaged command line tool"}
 {"id": 302447, "section": "1", "name": "storescp", "url": "/docs/linux/man/1-storescp/", "title": "storescp(1)", "description": "storescp – DICOM storage (C-STORE) SCP"}
 {"id": 302448, "section": "1", "name": "storescu", "url": "/docs/linux/man/1-storescu/", "title": "storescu(1)", "description": "storescu – DICOM storage (C-STORE) SCU"}
 {"id": 302449, "section": "1", "name": "strace-log-merge", "url": "/docs/linux/man/1-strace-log-merge/", "title": "strace-log-merge(1)", "description": "strace-log-merge – merge strace -ff -tt output"}
