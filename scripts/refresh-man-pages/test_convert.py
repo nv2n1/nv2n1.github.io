@@ -593,6 +593,16 @@ class ReadSourceSoInclude(unittest.TestCase):
             "foo, bar \u2013 baz -- qux",
         )
 
+        # Empty NAME descriptions (e.g. libxcb "xcb_dpms_capable \- ") still use en dash
+        self.assertEqual(
+            convert.extract_description("<p>xcb_dpms_capable -</p>", "xcb_dpms_capable"),
+            "xcb_dpms_capable \u2013",
+        )
+        self.assertEqual(
+            convert.extract_description("<p>foo, bar - </p>", "foo"),
+            "foo, bar \u2013",
+        )
+
     def test_clean_sphinx_local_anchors_gated_on_sphinx(self):
         html = "<p>See Custom Log Handlers &lt;#custom-log-handlers&gt;.</p>"
         self.assertEqual(convert.clean_external_artifacts(html, is_sphinx=False), html)
