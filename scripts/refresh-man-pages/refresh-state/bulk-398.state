@@ -1,0 +1,18 @@
+# bulk-398.state - 17 changed (17 updated, 0 added, 5094 lines)
+3:brlapi_getraw
+3:brlapi_gettty
+3:brlapi_getttypath
+3:brlapi_handle_t
+3:brlapi_handles
+3:brlapi_header_t
+3:brlapi_ignoreallkeys
+3:brlapi_ignorekeyranges
+3:brlapi_ignorekeys
+3:brlapi_info
+3:brlapi_initializeconnection
+3:brlapi_keycode_t
+3:brlapi_keycodes
+3:brlapi_keys
+3:brlapi_leaveraw
+3:brlapi_leaverawmode
+3:brlapi_leavetty

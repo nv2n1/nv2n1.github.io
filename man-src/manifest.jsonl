@@ -24232,24 +24232,24 @@
 {"id": 315419, "section": "3", "name": "brlapi_getdriverspecificmodepacket_t", "url": "/docs/linux/man/3-brlapi_getdriverspecificmodepacket_t/", "title": "brlapi_getdriverspecificmodepacket_t(3)", "description": "brlapi_getDriverSpecificModePacket_t –"}
 {"id": 315420, "section": "3", "name": "brlapi_gethandlesize", "url": "/docs/linux/man/3-brlapi_gethandlesize/", "title": "brlapi_gethandlesize(3)", "description": "BrlAPI handles –"}
 {"id": 315421, "section": "3", "name": "brlapi_getpackettypename", "url": "/docs/linux/man/3-brlapi_getpackettypename/", "title": "brlapi_getpackettypename(3)", "description": "Error handling –"}
-{"id": 315422, "section": "3", "name": "brlapi_getraw", "url": "/docs/linux/man/3-brlapi_getraw/", "title": "brlapi_getraw(3)", "description": "Deprecated names –"}
-{"id": 315423, "section": "3", "name": "brlapi_gettty", "url": "/docs/linux/man/3-brlapi_gettty/", "title": "brlapi_gettty(3)", "description": "Deprecated names –"}
-{"id": 315424, "section": "3", "name": "brlapi_getttypath", "url": "/docs/linux/man/3-brlapi_getttypath/", "title": "brlapi_getttypath(3)", "description": "Deprecated names –"}
-{"id": 315425, "section": "3", "name": "brlapi_handle_t", "url": "/docs/linux/man/3-brlapi_handle_t/", "title": "brlapi_handle_t(3)", "description": "BrlAPI handles –"}
-{"id": 315426, "section": "3", "name": "brlapi_handles", "url": "/docs/linux/man/3-brlapi_handles/", "title": "brlapi_handles(3)", "description": "BrlAPI handles –"}
-{"id": 315427, "section": "3", "name": "brlapi_header_t", "url": "/docs/linux/man/3-brlapi_header_t/", "title": "brlapi_header_t(3)", "description": "brlapi_header_t –"}
-{"id": 315428, "section": "3", "name": "brlapi_ignoreallkeys", "url": "/docs/linux/man/3-brlapi_ignoreallkeys/", "title": "brlapi_ignoreallkeys(3)", "description": "Reading key presses –"}
-{"id": 315429, "section": "3", "name": "brlapi_ignorekeyranges", "url": "/docs/linux/man/3-brlapi_ignorekeyranges/", "title": "brlapi_ignorekeyranges(3)", "description": "Reading key presses –"}
-{"id": 315430, "section": "3", "name": "brlapi_ignorekeys", "url": "/docs/linux/man/3-brlapi_ignorekeys/", "title": "brlapi_ignorekeys(3)", "description": "Reading key presses –"}
-{"id": 315431, "section": "3", "name": "brlapi_info", "url": "/docs/linux/man/3-brlapi_info/", "title": "brlapi_info(3)", "description": "Getting Terminal information –"}
-{"id": 315432, "section": "3", "name": "brlapi_initializeconnection", "url": "/docs/linux/man/3-brlapi_initializeconnection/", "title": "brlapi_initializeconnection(3)", "description": "Deprecated names –"}
-{"id": 315433, "section": "3", "name": "brlapi_keycode_t", "url": "/docs/linux/man/3-brlapi_keycode_t/", "title": "brlapi_keycode_t(3)", "description": "Types and Defines fore BrlAPI Key Codes –"}
+{"id": 315422, "section": "3", "name": "brlapi_getraw", "url": "/docs/linux/man/3-brlapi_getraw/", "title": "brlapi_getraw(3)", "description": "brlapi_deprecated – Deprecated names"}
+{"id": 315423, "section": "3", "name": "brlapi_gettty", "url": "/docs/linux/man/3-brlapi_gettty/", "title": "brlapi_gettty(3)", "description": "brlapi_deprecated – Deprecated names"}
+{"id": 315424, "section": "3", "name": "brlapi_getttypath", "url": "/docs/linux/man/3-brlapi_getttypath/", "title": "brlapi_getttypath(3)", "description": "brlapi_deprecated – Deprecated names"}
+{"id": 315425, "section": "3", "name": "brlapi_handle_t", "url": "/docs/linux/man/3-brlapi_handle_t/", "title": "brlapi_handle_t(3)", "description": "brlapi_handles – BrlAPI handles"}
+{"id": 315426, "section": "3", "name": "brlapi_handles", "url": "/docs/linux/man/3-brlapi_handles/", "title": "brlapi_handles(3)", "description": "brlapi_handles – BrlAPI handles"}
+{"id": 315427, "section": "3", "name": "brlapi_header_t", "url": "/docs/linux/man/3-brlapi_header_t/", "title": "brlapi_header_t(3)", "description": "brlapi_header_t"}
+{"id": 315428, "section": "3", "name": "brlapi_ignoreallkeys", "url": "/docs/linux/man/3-brlapi_ignoreallkeys/", "title": "brlapi_ignoreallkeys(3)", "description": "brlapi_keys – Reading key presses"}
+{"id": 315429, "section": "3", "name": "brlapi_ignorekeyranges", "url": "/docs/linux/man/3-brlapi_ignorekeyranges/", "title": "brlapi_ignorekeyranges(3)", "description": "brlapi_keys – Reading key presses"}
+{"id": 315430, "section": "3", "name": "brlapi_ignorekeys", "url": "/docs/linux/man/3-brlapi_ignorekeys/", "title": "brlapi_ignorekeys(3)", "description": "brlapi_keys – Reading key presses"}
+{"id": 315431, "section": "3", "name": "brlapi_info", "url": "/docs/linux/man/3-brlapi_info/", "title": "brlapi_info(3)", "description": "brlapi_info – Getting Terminal information"}
+{"id": 315432, "section": "3", "name": "brlapi_initializeconnection", "url": "/docs/linux/man/3-brlapi_initializeconnection/", "title": "brlapi_initializeconnection(3)", "description": "brlapi_deprecated – Deprecated names"}
+{"id": 315433, "section": "3", "name": "brlapi_keycode_t", "url": "/docs/linux/man/3-brlapi_keycode_t/", "title": "brlapi_keycode_t(3)", "description": "brlapi_keycodes – Types and Defines for \\e BrlAPI Key Codes"}
 {"id": 315434, "section": "3", "name": "brlapi_keycodes-h", "url": "/docs/linux/man/3-brlapi_keycodes-h/", "title": "brlapi_keycodes-h(3)", "description": "brlapi_keycodes.h –"}
-{"id": 315435, "section": "3", "name": "brlapi_keycodes", "url": "/docs/linux/man/3-brlapi_keycodes/", "title": "brlapi_keycodes(3)", "description": "Types and Defines fore BrlAPI Key Codes –"}
-{"id": 315436, "section": "3", "name": "brlapi_keys", "url": "/docs/linux/man/3-brlapi_keys/", "title": "brlapi_keys(3)", "description": "Reading key presses –"}
-{"id": 315437, "section": "3", "name": "brlapi_leaveraw", "url": "/docs/linux/man/3-brlapi_leaveraw/", "title": "brlapi_leaveraw(3)", "description": "Deprecated names –"}
-{"id": 315438, "section": "3", "name": "brlapi_leaverawmode", "url": "/docs/linux/man/3-brlapi_leaverawmode/", "title": "brlapi_leaverawmode(3)", "description": "Driver-Specific modes –"}
-{"id": 315439, "section": "3", "name": "brlapi_leavetty", "url": "/docs/linux/man/3-brlapi_leavetty/", "title": "brlapi_leavetty(3)", "description": "Deprecated names –"}
+{"id": 315435, "section": "3", "name": "brlapi_keycodes", "url": "/docs/linux/man/3-brlapi_keycodes/", "title": "brlapi_keycodes(3)", "description": "brlapi_keycodes – Types and Defines for \\e BrlAPI Key Codes"}
+{"id": 315436, "section": "3", "name": "brlapi_keys", "url": "/docs/linux/man/3-brlapi_keys/", "title": "brlapi_keys(3)", "description": "brlapi_keys – Reading key presses"}
+{"id": 315437, "section": "3", "name": "brlapi_leaveraw", "url": "/docs/linux/man/3-brlapi_leaveraw/", "title": "brlapi_leaveraw(3)", "description": "brlapi_deprecated – Deprecated names"}
+{"id": 315438, "section": "3", "name": "brlapi_leaverawmode", "url": "/docs/linux/man/3-brlapi_leaverawmode/", "title": "brlapi_leaverawmode(3)", "description": "brlapi_driverspecific – Driver-Specific modes"}
+{"id": 315439, "section": "3", "name": "brlapi_leavetty", "url": "/docs/linux/man/3-brlapi_leavetty/", "title": "brlapi_leavetty(3)", "description": "brlapi_deprecated – Deprecated names"}
 {"id": 315440, "section": "3", "name": "brlapi_leavettymode", "url": "/docs/linux/man/3-brlapi_leavettymode/", "title": "brlapi_leavettymode(3)", "description": "Entering & leaving tty mode –"}
 {"id": 315441, "section": "3", "name": "brlapi_libcerrno", "url": "/docs/linux/man/3-brlapi_libcerrno/", "title": "brlapi_libcerrno(3)", "description": "Error handling –"}
 {"id": 315442, "section": "3", "name": "brlapi_nerr", "url": "/docs/linux/man/3-brlapi_nerr/", "title": "brlapi_nerr(3)", "description": "Error handling –"}
