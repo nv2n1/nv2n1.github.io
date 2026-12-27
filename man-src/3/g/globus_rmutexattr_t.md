@@ -5,30 +5,15 @@ name: "globus_rmutexattr_t"
 section: "3"
 letter: "g"
 url: "/docs/linux/man/3-globus_rmutexattr_t/"
-description: "globus_thread_rmutex.h –"
+description: "globus_thread_rmutex.h – Recursive Mutex."
 ---
 
-<p> globus_thread_rmutex.h &#8211; </p>
-<p> Recursive Mutex.</p>
-<h2>SYNOPSIS</h2>
-<p> #include &#8216;globus_common_include.h&#8217;<br/>
- #include &#8216;globus_thread.h&#8217; </p>
-<h3>Data Structures</h3>
-<p> struct <code>globus_rmutex_t</code><br/>
- <i>Recursive Mutex. </i></p>
-<h3>Typedefs</h3>
-<p> typedef int <code>globus_rmutexattr_t</code><br/>
- <i>Recursive mutex attribute. </i></p>
-<h3>Functions</h3>
-<p> int <code>globus_rmutex_init</code> (<code>globus_rmutex_t</code> *rmutex, <code>globus_rmutexattr_t</code> *attr)<br/>
- <i>Initialize a recursive mutex. </i><br/>
- int <code>globus_rmutex_lock</code> (<code>globus_rmutex_t</code> *rmutex)<br/>
- <i>Lock a recursive mutex. </i><br/>
- int <code>globus_rmutex_unlock</code> (<code>globus_rmutex_t</code> *rmutex)<br/>
- <i>Unlock a recursive mutex. </i><br/>
- int <code>globus_rmutex_destroy</code> (<code>globus_rmutex_t</code> *rmutex)<br/>
- <i>Destroy a recursive mutex. </i></p>
-<h2>Detailed Description</h2>
-<p> Recursive Mutex. </p>
-<h2>Author</h2>
-<p> Generated automatically by Doxygen for globus_common from the source code. </p>
+<p>globus_thread_rmutex.h – Recursive Mutex.</p>
+ <h2>SYNOPSIS</h2>
+<pre><code>#include 'globus_common_include.h'
+#include 'globus_thread.h'</code></pre><h3>Data Structures</h3><p>struct globus_rmutex_t Recursive Mutex.</p><h3>Typedefs</h3><pre><code>typedef int globus_rmutexattr_t
+Recursive mutex attribute.</code></pre><h3>Functions</h3><p>int globus_rmutex_init (globus_rmutex_t *rmutex, globus_rmutexattr_t *attr) Initialize a recursive mutex. int globus_rmutex_lock (globus_rmutex_t *rmutex) Lock a recursive mutex. int globus_rmutex_unlock (globus_rmutex_t *rmutex) Unlock a recursive mutex. int globus_rmutex_destroy (globus_rmutex_t *rmutex) Destroy a recursive mutex.</p><h2>Detailed Description</h2>
+<p>Recursive Mutex.</p>
+
+ <h2>Author</h2>
+<p>Generated automatically by Doxygen for globus_common from the source code.</p>
