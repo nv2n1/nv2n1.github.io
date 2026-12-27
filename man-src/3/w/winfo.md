@@ -1,0 +1,121 @@
+---
+title: "winfo(3)"
+name: "winfo"
+section: "3"
+letter: "w"
+url: "/docs/linux/man/3-winfo/"
+description: "winfo – Return window-related information"
+---
+
+<p>winfo – Return window-related information</p> <h2>SYNOPSIS</h2>
+<p>winfo option ?arg arg ...?</p><pre><code></code></pre><h2>DESCRIPTION</h2>
+<p>The <b>winfo</b> command is used to retrieve information about windows managed by Tk. It can take any of a number of different forms, depending on the <i>option</i> argument. The legal forms are:</p>
+<dl> 
+<dt><b>winfo atom </b>?<b>-displayof </b><i>window</i>? <i>name</i></dt> 
+<dd>Returns a decimal string giving the integer identifier for the atom whose name is <i>name</i>. If no atom exists with the name <i>name</i> then a new one is created. If the <b>-displayof</b> option is given then the atom is looked up on the display of <i>window</i>; otherwise it is looked up on the display of the application's main window.</dd> 
+<dt><b>winfo atomname </b>?<b>-displayof </b><i>window</i>? <i>id</i></dt> 
+<dd>Returns the textual name for the atom whose integer identifier is <i>id</i>. If the <b>-displayof</b> option is given then the identifier is looked up on the display of <i>window</i>; otherwise it is looked up on the display of the application's main window. This command is the inverse of the <b>winfo atom</b> command. It generates an error if no such atom exists.</dd> 
+<dt><b>winfo cells </b><i>window</i></dt> 
+<dd>Returns a decimal string giving the number of cells in the color map for <i>window</i>.</dd> 
+<dt><b>winfo children </b><i>window</i></dt> 
+<dd>Returns a list containing the path names of all the children of <i>window</i>. Top-level windows are returned as children of their logical parents. The list is in stacking order, with the lowest window first, except for Top-level windows which are not returned in stacking order. Use the <b>wm stackorder</b> command to query the stacking order of Top-level windows.</dd> 
+<dt><b>winfo class </b><i>window</i></dt> 
+<dd>Returns the class name for <i>window</i>.</dd> 
+<dt><b>winfo colormapfull </b><i>window</i></dt> 
+<dd>Returns 1 if the colormap for <i>window</i> is known to be full, 0 otherwise. The colormap for a window is “known” to be full if the last attempt to allocate a new color on that window failed and this application has not freed any colors in the colormap since the failed allocation.</dd> 
+<dt><b>winfo containing </b>?<b>-displayof </b><i>window</i>? <i>rootX rootY</i></dt> 
+<dd>Returns the path name for the window containing the point given by <i>rootX</i> and <i>rootY</i>. <i>RootX</i> and <i>rootY</i> are specified in screen units (i.e. any form acceptable to <b>Tk_GetPixels</b>) in the coordinate system of the root window (if a virtual-root window manager is in use then the coordinate system of the virtual root window is used). If the <b>-displayof</b> option is given then the coordinates refer to the screen containing <i>window</i>; otherwise they refer to the screen of the application's main window. If no window in this application contains the point then an empty string is returned. An empty string is also returned if the point lies in the title bar or border of its highest containing toplevel in this application. (Note that with some window managers the borders may be invisible.) In selecting the containing window, children are given higher priority than parents and among siblings the highest one in the stacking order is chosen.</dd> 
+<dt><b>winfo depth </b><i>window</i></dt> 
+<dd>Returns a decimal string giving the depth of <i>window</i> (number of bits per pixel).</dd> 
+<dt><b>winfo exists </b><i>window</i></dt> 
+<dd>Returns 1 if there exists a window named <i>window</i>, 0 if no such window exists.</dd> 
+<dt><b>winfo fpixels </b><i>window</i> <i>number</i></dt> 
+<dd>Returns a floating-point value giving the number of pixels in <i>window</i> corresponding to the distance given by <i>number</i>. <i>Number</i> may be specified in any of the forms acceptable to <b>Tk_GetScreenMM</b>, such as “2.0c” or “1i”. The return value may be fractional; for an integer value, use <b>winfo pixels</b>.</dd> 
+<dt><b>winfo geometry </b><i>window</i></dt> 
+<dd>Returns the geometry for <i>window</i>, in the form <i>width</i><b>x</b><i>height</i><b>+</b><i>x</i><b>+</b><i>y</i>. All dimensions are in pixels.</dd> 
+<dt><b>winfo height </b><i>window</i></dt> 
+<dd>Returns a decimal string giving <i>window</i>'s height in pixels. When a window is first created its height will be 1 pixel; the height will eventually be changed by a geometry manager to fulfil the window's needs. If you need the true height immediately after creating a widget, invoke <b>update</b> to force the geometry manager to arrange it, or use <b>winfo reqheight</b> to get the window's requested height instead of its actual height.</dd> 
+<dt><b>winfo id </b><i>window</i></dt> 
+<dd>Returns a hexadecimal string giving a low-level platform-specific identifier for <i>window</i>. On Unix platforms, this is the X window identifier. Under Windows, this is the Windows HWND. On the Macintosh the value has no meaning outside Tk.</dd> 
+<dt><b>winfo interps </b>?<b>-displayof </b><i>window</i>?</dt> 
+<dd>Returns a list whose members are the names of all Tcl interpreters (e.g. all Tk-based applications) currently registered for a particular display. If the <b>-displayof</b> option is given then the return value refers to the display of <i>window</i>; otherwise it refers to the display of the application's main window.</dd> 
+<dt><b>winfo ismapped </b><i>window</i></dt> 
+<dd>Returns <b>1</b> if <i>window</i> is currently mapped, <b>0</b> otherwise.</dd> 
+<dt><b>winfo manager </b><i>window</i></dt> 
+<dd>Returns the name of the geometry manager currently responsible for <i>window</i>, or an empty string if <i>window</i> is not managed by any geometry manager. The name is usually the name of the Tcl command for the geometry manager, such as <b>pack</b> or <b>place</b>. If the geometry manager is a widget, such as canvases or text, the name is the widget's class command, such as <b>canvas</b>.</dd> 
+<dt><b>winfo name </b><i>window</i></dt> 
+<dd>Returns <i>window</i>'s name (i.e. its name within its parent, as opposed to its full path name). The command <b>winfo name .</b> will return the name of the application.</dd> 
+<dt><b>winfo parent </b><i>window</i></dt> 
+<dd>Returns the path name of <i>window</i>'s parent, or an empty string if <i>window</i> is the main window of the application.</dd> 
+<dt><b>winfo pathname </b>?<b>-displayof </b><i>window</i>? <i>id</i></dt> 
+<dd>Returns the path name of the window whose X identifier is <i>id</i>. <i>Id</i> must be a decimal, hexadecimal, or octal integer and must correspond to a window in the invoking application. If the <b>-displayof</b> option is given then the identifier is looked up on the display of <i>window</i>; otherwise it is looked up on the display of the application's main window.</dd> 
+<dt><b>winfo pixels </b><i>window</i> <i>number</i></dt> 
+<dd>Returns the number of pixels in <i>window</i> corresponding to the distance given by <i>number</i>. <i>Number</i> may be specified in any of the forms acceptable to <b>Tk_GetPixels</b>, such as “2.0c” or “1i”. The result is rounded to the nearest integer value; for a fractional result, use <b>winfo fpixels</b>.</dd> 
+<dt><b>winfo pointerx </b><i>window</i></dt> 
+<dd>If the mouse pointer is on the same screen as <i>window</i>, returns the pointer's x coordinate, measured in pixels in the screen's root window. If a virtual root window is in use on the screen, the position is measured in the virtual root. If the mouse pointer is not on the same screen as <i>window</i> then -1 is returned.</dd> 
+<dt><b>winfo pointerxy </b><i>window</i></dt> 
+<dd>If the mouse pointer is on the same screen as <i>window</i>, returns a list with two elements, which are the pointer's x and y coordinates measured in pixels in the screen's root window. If a virtual root window is in use on the screen, the position is computed in the virtual root. If the mouse pointer is not on the same screen as <i>window</i> then both of the returned coordinates are -1.</dd> 
+<dt><b>winfo pointery </b><i>window</i></dt> 
+<dd>If the mouse pointer is on the same screen as <i>window</i>, returns the pointer's y coordinate, measured in pixels in the screen's root window. If a virtual root window is in use on the screen, the position is computed in the virtual root. If the mouse pointer is not on the same screen as <i>window</i> then -1 is returned.</dd> 
+<dt><b>winfo reqheight </b><i>window</i></dt> 
+<dd>Returns a decimal string giving <i>window</i>'s requested height, in pixels. This is the value used by <i>window</i>'s geometry manager to compute its geometry.</dd> 
+<dt><b>winfo reqwidth </b><i>window</i></dt> 
+<dd>Returns a decimal string giving <i>window</i>'s requested width, in pixels. This is the value used by <i>window</i>'s geometry manager to compute its geometry.</dd> 
+<dt><b>winfo rgb </b><i>window color</i></dt> 
+<dd>Returns a list containing three decimal values in the range 0 to 65535, which are the red, green, and blue intensities that correspond to <i>color</i> in the window given by <i>window</i>. <i>Color</i> may be specified in any of the forms acceptable for a color option.</dd> 
+<dt><b>winfo rootx </b><i>window</i></dt> 
+<dd>Returns a decimal string giving the x-coordinate, in the root window of the screen, of the upper-left corner of <i>window</i>'s border (or <i>window</i> if it has no border).</dd> 
+<dt><b>winfo rooty </b><i>window</i></dt> 
+<dd>Returns a decimal string giving the y-coordinate, in the root window of the screen, of the upper-left corner of <i>window</i>'s border (or <i>window</i> if it has no border).</dd> 
+<dt><b>winfo screen </b><i>window</i></dt> 
+<dd>Returns the name of the screen associated with <i>window</i>, in the form <i>displayName</i>.<i>screenIndex</i>.</dd> 
+<dt><b>winfo screencells </b><i>window</i></dt> 
+<dd>Returns a decimal string giving the number of cells in the default color map for <i>window</i>'s screen.</dd> 
+<dt><b>winfo screendepth </b><i>window</i></dt> 
+<dd>Returns a decimal string giving the depth of the root window of <i>window</i>'s screen (number of bits per pixel).</dd> 
+<dt><b>winfo screenheight </b><i>window</i></dt> 
+<dd>Returns a decimal string giving the height of <i>window</i>'s screen, in pixels.</dd> 
+<dt><b>winfo screenmmheight </b><i>window</i></dt> 
+<dd>Returns a decimal string giving the height of <i>window</i>'s screen, in millimeters.</dd> 
+<dt><b>winfo screenmmwidth </b><i>window</i></dt> 
+<dd>Returns a decimal string giving the width of <i>window</i>'s screen, in millimeters.</dd> 
+<dt><b>winfo screenvisual </b><i>window</i></dt> 
+<dd>Returns one of the following strings to indicate the default visual class for <i>window</i>'s screen: <b>directcolor</b>, <b>grayscale</b>, <b>pseudocolor</b>, <b>staticcolor</b>, <b>staticgray</b>, or <b>truecolor</b>.</dd> 
+<dt><b>winfo screenwidth </b><i>window</i></dt> 
+<dd>Returns a decimal string giving the width of <i>window</i>'s screen, in pixels.</dd> 
+<dt><b>winfo server </b><i>window</i></dt> 
+<dd>Returns a string containing information about the server for <i>window</i>'s display. The exact format of this string may vary from platform to platform. For X servers the string has the form “<b>X</b><i>major</i><b>R</b><i>minor vendor vendorVersion</i>” where <i>major</i> and <i>minor</i> are the version and revision numbers provided by the server (e.g., <b>X11R5</b>), <i>vendor</i> is the name of the vendor for the server, and <i>vendorRelease</i> is an integer release number provided by the server.</dd> 
+<dt><b>winfo toplevel </b><i>window</i></dt> 
+<dd>Returns the path name of the top-of-hierarchy window containing <i>window</i>. In standard Tk this will always be a <b>toplevel</b> widget, but extensions may create other kinds of top-of-hierarchy widgets.</dd> 
+<dt><b>winfo viewable </b><i>window</i></dt> 
+<dd>Returns 1 if <i>window</i> and all of its ancestors up through the nearest toplevel window are mapped. Returns 0 if any of these windows are not mapped.</dd> 
+<dt><b>winfo visual </b><i>window</i></dt> 
+<dd>Returns one of the following strings to indicate the visual class for <i>window</i>: <b>directcolor</b>, <b>grayscale</b>, <b>pseudocolor</b>, <b>staticcolor</b>, <b>staticgray</b>, or <b>truecolor</b>.</dd> 
+<dt><b>winfo visualid </b><i>window</i></dt> 
+<dd>Returns the X identifier for the visual for <i>window</i>.</dd> 
+<dt><b>winfo visualsavailable </b><i>window</i> ?<b>includeids</b>?</dt> 
+<dd>Returns a list whose elements describe the visuals available for <i>window</i>'s screen. Each element consists of a visual class followed by an integer depth. The class has the same form as returned by <b>winfo visual</b>. The depth gives the number of bits per pixel in the visual. In addition, if the <b>includeids</b> argument is provided, then the depth is followed by the X identifier for the visual.</dd> 
+<dt><b>winfo vrootheight </b><i>window</i></dt> 
+<dd>Returns the height of the virtual root window associated with <i>window</i> if there is one; otherwise returns the height of <i>window</i>'s screen.</dd> 
+<dt><b>winfo vrootwidth </b><i>window</i></dt> 
+<dd>Returns the width of the virtual root window associated with <i>window</i> if there is one; otherwise returns the width of <i>window</i>'s screen.</dd> 
+<dt><b>winfo vrootx </b><i>window</i></dt> 
+<dd>Returns the x-offset of the virtual root window associated with <i>window</i>, relative to the root window of its screen. This is normally either zero or negative. Returns 0 if there is no virtual root window for <i>window</i>.</dd> 
+<dt><b>winfo vrooty </b><i>window</i></dt> 
+<dd>Returns the y-offset of the virtual root window associated with <i>window</i>, relative to the root window of its screen. This is normally either zero or negative. Returns 0 if there is no virtual root window for <i>window</i>.</dd> 
+<dt><b>winfo width </b><i>window</i></dt> 
+<dd>Returns a decimal string giving <i>window</i>'s width in pixels. When a window is first created its width will be 1 pixel; the width will eventually be changed by a geometry manager to fulfil the window's needs. If you need the true width immediately after creating a widget, invoke <b>update</b> to force the geometry manager to arrange it, or use <b>winfo reqwidth</b> to get the window's requested width instead of its actual width.</dd> 
+<dt><b>winfo x </b><i>window</i></dt> 
+<dd>Returns a decimal string giving the x-coordinate, in <i>window</i>'s parent, of the upper-left corner of <i>window</i>'s border (or <i>window</i> if it has no border).</dd> 
+<dt><b>winfo y </b><i>window</i></dt> 
+<dd>Returns a decimal string giving the y-coordinate, in <i>window</i>'s parent, of the upper-left corner of <i>window</i>'s border (or <i>window</i> if it has no border).</dd>
+</dl> <h2>EXAMPLE</h2>
+<p>Print where the mouse pointer is and what window it is currently over:</p> <pre>lassign [<b>winfo pointerxy</b> .] x y
+puts -nonewline &quot;Mouse pointer at ($x,$y) which is &quot;
+set win [<b>winfo containing</b> $x $y]
+if {$win eq &quot;&quot;} {
+    puts &quot;over no window&quot;
+} else {
+    puts &quot;over $win&quot;
+}</pre> <h2>KEYWORDS</h2>
+<p>atom, children, class, geometry, height, identifier, information, interpreters, mapped, parent, path name, screen, virtual root, width, window</p>
