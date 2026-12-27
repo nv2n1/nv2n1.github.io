@@ -14075,7 +14075,7 @@
 {"id": 305144, "section": "3", "name": "available_native_calls_page", "url": "/docs/linux/man/3-available_native_calls_page/", "title": "available_native_calls_page(3)", "description": "Available_Native_Calls_Page – Available Calls Embryo provides a minimal set of native calls that can be used within any Embryo script."}
 {"id": 305145, "section": "3", "name": "averagebmacoupon", "url": "/docs/linux/man/3-averagebmacoupon/", "title": "averagebmacoupon(3)", "description": "ql/cashflows/averagebmacoupon.hpp – coupon paying a weighted average of BMA-index fixings"}
 {"id": 305146, "section": "3", "name": "averagebmaleg", "url": "/docs/linux/man/3-averagebmaleg/", "title": "averagebmaleg(3)", "description": "QuantLib::AverageBMALeg – helper class building a sequence of average BMA coupons"}
-{"id": 305147, "section": "3", "name": "b", "url": "/docs/linux/man/3-b/", "title": "b(3)", "description": "QuantLib::AbcdAtmVolCurve – Abcd-interpolated at-the-money (no-smile) volatility curve."}
+{"id": 305147, "section": "3", "name": "b", "url": "/docs/linux/man/3-b/", "title": "b(3)", "description": "B – The Perl Compiler Backend"}
 {"id": 305148, "section": "3", "name": "bcs_", "url": "/docs/linux/man/3-bcs_/", "title": "bcs_(3)", "description": "QuantLib::MixedScheme – Mixed (explicit/implicit) scheme for finite difference methods."}
 {"id": 305149, "section": "3", "name": "bej", "url": "/docs/linux/man/3-bej/", "title": "bej(3)", "description": "QuantLib::Indonesia – Indonesian calendars"}
 {"id": 305150, "section": "3", "name": "bitmap", "url": "/docs/linux/man/3-bitmap/", "title": "bitmap(3)", "description": "BITMAP – Stores the contents of a bitmap. Allegro game programming library."}
@@ -14946,7 +14946,7 @@
 {"id": 306015, "section": "3", "name": "choleskydecomposition", "url": "/docs/linux/man/3-choleskydecomposition/", "title": "choleskydecomposition(3)", "description": "QuantLib::Matrix – Matrix used in linear algebra."}
 {"id": 306016, "section": "3", "name": "clientwhitepointofccc", "url": "/docs/linux/man/3-clientwhitepointofccc/", "title": "clientwhitepointofccc(3)", "description": "DisplayOfCCC, VisualOfCCC, ScreenNumberOfCCC, ScreenWhitePointOfCCC, ClientWhitePointOfCCC – Color Conversion Context macros"}
 {"id": 306017, "section": "3", "name": "cliquetoption", "url": "/docs/linux/man/3-cliquetoption/", "title": "cliquetoption(3)", "description": "ql/instruments/cliquetoption.hpp – Cliquet option."}
-{"id": 306018, "section": "3", "name": "clone", "url": "/docs/linux/man/3-clone/", "title": "clone(3)", "description": "QuantLib::Clone – cloning proxy to an underlying object"}
+{"id": 306018, "section": "3", "name": "clone", "url": "/docs/linux/man/3-clone/", "title": "clone(3)", "description": "Clone – recursively copy Perl datatypes"}
 {"id": 306019, "section": "3", "name": "closest", "url": "/docs/linux/man/3-closest/", "title": "closest(3)", "description": "QuantLib::Rounding – basic rounding class"}
 {"id": 306020, "section": "3", "name": "cmscoupon", "url": "/docs/linux/man/3-cmscoupon/", "title": "cmscoupon(3)", "description": "QuantLib::CmsCoupon – CMS coupon class."}
 {"id": 306021, "section": "3", "name": "cmscouponpricer", "url": "/docs/linux/man/3-cmscouponpricer/", "title": "cmscouponpricer(3)", "description": "QuantLib::CmsCouponPricer – base pricer for vanilla CMS coupons"}
@@ -14982,7 +14982,7 @@
 {"id": 306051, "section": "3", "name": "convertiblezerocouponbond", "url": "/docs/linux/man/3-convertiblezerocouponbond/", "title": "convertiblezerocouponbond(3)", "description": "QuantLib::ConvertibleZeroCouponBond – convertible zero-coupon bond"}
 {"id": 306052, "section": "3", "name": "convexmonotone", "url": "/docs/linux/man/3-convexmonotone/", "title": "convexmonotone(3)", "description": "QuantLib::ConvexMonotone – Convex-monotone interpolation factory and traits."}
 {"id": 306053, "section": "3", "name": "convexmonotoneinterpolation", "url": "/docs/linux/man/3-convexmonotoneinterpolation/", "title": "convexmonotoneinterpolation(3)", "description": "ql/math/interpolations/convexmonotoneinterpolation.hpp – convex monotone interpolation method"}
-{"id": 306054, "section": "3", "name": "core", "url": "/docs/linux/man/3-core/", "title": "core(3)", "description": "Core — The Core widget class"}
+{"id": 306054, "section": "3", "name": "core", "url": "/docs/linux/man/3-core/", "title": "core(3)", "description": "CORE – Namespace for Perl's core routines"}
 {"id": 306055, "section": "3", "name": "coterminalswapcurvestate", "url": "/docs/linux/man/3-coterminalswapcurvestate/", "title": "coterminalswapcurvestate(3)", "description": "QuantLib::CoterminalSwapCurveState – Curve state for coterminal-swap market models"}
 {"id": 306056, "section": "3", "name": "coupon", "url": "/docs/linux/man/3-coupon/", "title": "coupon(3)", "description": "QuantLib::Coupon – coupon accruing over a fixed period"}
 {"id": 306057, "section": "3", "name": "covariancedecomposition", "url": "/docs/linux/man/3-covariancedecomposition/", "title": "covariancedecomposition(3)", "description": "QuantLib::CovarianceDecomposition – Covariance decomposition into correlation and variances."}
@@ -17040,7 +17040,7 @@
 {"id": 308109, "section": "3", "name": "inflationswap", "url": "/docs/linux/man/3-inflationswap/", "title": "inflationswap(3)", "description": "QuantLib::InflationSwap – Abstract base class for inflation swaps."}
 {"id": 308110, "section": "3", "name": "inflationtermstructure", "url": "/docs/linux/man/3-inflationtermstructure/", "title": "inflationtermstructure(3)", "description": "ql/termstructures/inflationtermstructure.hpp – Base classes for inflation term structures."}
 {"id": 308111, "section": "3", "name": "inhomogeneouspoolcdoengine", "url": "/docs/linux/man/3-inhomogeneouspoolcdoengine/", "title": "inhomogeneouspoolcdoengine(3)", "description": "QuantLib::InhomogeneousPoolCDOEngine – CDO engine, loss disctribution bucketing for finite inhomogeneous pool."}
-{"id": 308112, "section": "3", "name": "integer", "url": "/docs/linux/man/3-integer/", "title": "integer(3)", "description": "Numeric types –"}
+{"id": 308112, "section": "3", "name": "integer", "url": "/docs/linux/man/3-integer/", "title": "integer(3)", "description": "integer – Perl pragma to use integer arithmetic instead of floating point"}
 {"id": 308113, "section": "3", "name": "integralcdoengine", "url": "/docs/linux/man/3-integralcdoengine/", "title": "integralcdoengine(3)", "description": "QuantLib::IntegralCDOEngine – CDO base engine taking (possibly) small time steps."}
 {"id": 308114, "section": "3", "name": "integralengine", "url": "/docs/linux/man/3-integralengine/", "title": "integralengine(3)", "description": "QuantLib::IntegralEngine – Pricing engine for European vanilla options using integral approach."}
 {"id": 308115, "section": "3", "name": "integralhestonvarianceoptionengine", "url": "/docs/linux/man/3-integralhestonvarianceoptionengine/", "title": "integralhestonvarianceoptionengine(3)", "description": "ql/experimental/varianceoption/integralhestonvarianceoptionengine.hpp – integral Heston-model variance-option engine"}
@@ -17270,7 +17270,7 @@
 {"id": 308339, "section": "3", "name": "mcperformanceengine", "url": "/docs/linux/man/3-mcperformanceengine/", "title": "mcperformanceengine(3)", "description": "QuantLib::MCPerformanceEngine – Pricing engine for performance options using Monte Carlo simulation."}
 {"id": 308340, "section": "3", "name": "mcvanillaengine", "url": "/docs/linux/man/3-mcvanillaengine/", "title": "mcvanillaengine(3)", "description": "QuantLib::MCVanillaEngine – Pricing engine for vanilla options using Monte Carlo simulation."}
 {"id": 308341, "section": "3", "name": "mcvarianceswapengine", "url": "/docs/linux/man/3-mcvarianceswapengine/", "title": "mcvarianceswapengine(3)", "description": "ql/pricingengines/forward/mcvarianceswapengine.hpp – Monte Carlo variance-swap engine."}
-{"id": 308342, "section": "3", "name": "menu", "url": "/docs/linux/man/3-menu/", "title": "menu(3)", "description": "MENU – Stores the entries of a menu. Allegro game programming library."}
+{"id": 308342, "section": "3", "name": "menu", "url": "/docs/linux/man/3-menu/", "title": "menu(3)", "description": "menu – present menus in curses windows"}
 {"id": 308343, "section": "3", "name": "mtbrowniangenerator", "url": "/docs/linux/man/3-mtbrowniangenerator/", "title": "mtbrowniangenerator(3)", "description": "QuantLib::MTBrownianGenerator – Mersenne-twister Brownian generator for market-model simulations."}
 {"id": 308344, "section": "3", "name": "mysub", "url": "/docs/linux/man/3-mysub/", "title": "mysub(3)", "description": "dsecndtst.f –"}
 {"id": 308345, "section": "3", "name": "m_t", "url": "/docs/linux/man/3-m_t/", "title": "m_t(3)", "description": "QuantLib::HullWhiteForwardProcess – Forward Hull-White stochastic process"}
@@ -25836,7 +25836,7 @@
 {"id": 317833, "section": "3", "name": "daalaenc-h", "url": "/docs/linux/man/3-daalaenc-h/", "title": "daalaenc-h(3)", "description": "daala/daalaenc.h –"}
 {"id": 317834, "section": "3", "name": "daemon", "url": "/docs/linux/man/3-daemon/", "title": "daemon(3)", "description": "daemon – run in the background"}
 {"id": 317837, "section": "3", "name": "dasum-f", "url": "/docs/linux/man/3-dasum-f/", "title": "dasum-f(3)", "description": "dasum.f –"}
-{"id": 317846, "section": "3", "name": "data", "url": "/docs/linux/man/3-data/", "title": "data(3)", "description": "ntlm_buf –"}
+{"id": 317846, "section": "3", "name": "data", "url": "/docs/linux/man/3-data/", "title": "data(3)", "description": "data_ahead, data_behind – test for off-screen data in given forms"}
 {"id": 317848, "section": "3", "name": "datasizeadjustment", "url": "/docs/linux/man/3-datasizeadjustment/", "title": "datasizeadjustment(3)", "description": "QuantLib::ConvexMonotone – Convex-monotone interpolation factory and traits."}
 {"id": 317850, "section": "3", "name": "data_", "url": "/docs/linux/man/3-data_/", "title": "data_(3)", "description": "QuantLib::Currency – Currency specification"}
 {"id": 317851, "section": "3", "name": "data_table", "url": "/docs/linux/man/3-data_table/", "title": "data_table(3)", "description": "QuantLib::MultiCubicSpline – N-dimensional cubic spline interpolation between discrete points."}
@@ -27322,7 +27322,7 @@
 {"id": 320087, "section": "3", "name": "funinfoput", "url": "/docs/linux/man/3-funinfoput/", "title": "funinfoput(3)", "description": "FunInfoPut – put information into a Funtools struct"}
 {"id": 320088, "section": "3", "name": "funlib", "url": "/docs/linux/man/3-funlib/", "title": "funlib(3)", "description": "FunLib: the Funtools Programming Interface"}
 {"id": 320089, "section": "3", "name": "funlockfile", "url": "/docs/linux/man/3-funlockfile/", "title": "funlockfile(3)", "description": "flockfile, ftrylockfile, funlockfile – lock FILE for stdio"}
-{"id": 320090, "section": "3", "name": "funopen", "url": "/docs/linux/man/3-funopen/", "title": "funopen(3)", "description": "FunOpen – open a Funtools data file"}
+{"id": 320090, "section": "3", "name": "funopen", "url": "/docs/linux/man/3-funopen/", "title": "funopen(3)", "description": "funopen, fropen, fwopen – open a stream"}
 {"id": 320091, "section": "3", "name": "funparamget", "url": "/docs/linux/man/3-funparamget/", "title": "funparamget(3)", "description": "FunParamGet – get a Funtools param value"}
 {"id": 320092, "section": "3", "name": "funparamput", "url": "/docs/linux/man/3-funparamput/", "title": "funparamput(3)", "description": "FunParamPut – put a Funtools param value"}
 {"id": 320093, "section": "3", "name": "funref", "url": "/docs/linux/man/3-funref/", "title": "funref(3)", "description": "FunRef: the Funtools Reference Handle"}
@@ -43474,25 +43474,25 @@
 {"id": 338224, "section": "3", "name": "xcb_glx_make_context_current", "url": "/docs/linux/man/3-xcb_glx_make_context_current/", "title": "xcb_glx_make_context_current(3)", "description": "xcb_glx_make_context_current -"}
 {"id": 338225, "section": "3", "name": "xcb_glx_make_context_current_reply", "url": "/docs/linux/man/3-xcb_glx_make_context_current_reply/", "title": "xcb_glx_make_context_current_reply(3)", "description": "xcb_glx_make_context_current -"}
 {"id": 338226, "section": "3", "name": "xcb_glx_make_context_current_unchecked", "url": "/docs/linux/man/3-xcb_glx_make_context_current_unchecked/", "title": "xcb_glx_make_context_current_unchecked(3)", "description": "xcb_glx_make_context_current -"}
-{"id": 338227, "section": "3", "name": "xcb_glx_make_current", "url": "/docs/linux/man/3-xcb_glx_make_current/", "title": "xcb_glx_make_current(3)", "description": "xcb_glx_make_current –"}
-{"id": 338228, "section": "3", "name": "xcb_glx_make_current_reply", "url": "/docs/linux/man/3-xcb_glx_make_current_reply/", "title": "xcb_glx_make_current_reply(3)", "description": "xcb_glx_make_current –"}
-{"id": 338229, "section": "3", "name": "xcb_glx_make_current_unchecked", "url": "/docs/linux/man/3-xcb_glx_make_current_unchecked/", "title": "xcb_glx_make_current_unchecked(3)", "description": "xcb_glx_make_current –"}
-{"id": 338230, "section": "3", "name": "xcb_glx_new_list", "url": "/docs/linux/man/3-xcb_glx_new_list/", "title": "xcb_glx_new_list(3)", "description": "xcb_glx_new_list –"}
-{"id": 338231, "section": "3", "name": "xcb_glx_new_list_checked", "url": "/docs/linux/man/3-xcb_glx_new_list_checked/", "title": "xcb_glx_new_list_checked(3)", "description": "xcb_glx_new_list –"}
-{"id": 338232, "section": "3", "name": "xcb_glx_pbuffer_clobber_event_t", "url": "/docs/linux/man/3-xcb_glx_pbuffer_clobber_event_t/", "title": "xcb_glx_pbuffer_clobber_event_t(3)", "description": "xcb_glx_pbuffer_clobber_event_t –"}
-{"id": 338233, "section": "3", "name": "xcb_glx_pixel_storef", "url": "/docs/linux/man/3-xcb_glx_pixel_storef/", "title": "xcb_glx_pixel_storef(3)", "description": "xcb_glx_pixel_storef –"}
-{"id": 338234, "section": "3", "name": "xcb_glx_pixel_storef_checked", "url": "/docs/linux/man/3-xcb_glx_pixel_storef_checked/", "title": "xcb_glx_pixel_storef_checked(3)", "description": "xcb_glx_pixel_storef –"}
-{"id": 338235, "section": "3", "name": "xcb_glx_pixel_storei", "url": "/docs/linux/man/3-xcb_glx_pixel_storei/", "title": "xcb_glx_pixel_storei(3)", "description": "xcb_glx_pixel_storei –"}
-{"id": 338236, "section": "3", "name": "xcb_glx_pixel_storei_checked", "url": "/docs/linux/man/3-xcb_glx_pixel_storei_checked/", "title": "xcb_glx_pixel_storei_checked(3)", "description": "xcb_glx_pixel_storei –"}
-{"id": 338237, "section": "3", "name": "xcb_glx_query_context", "url": "/docs/linux/man/3-xcb_glx_query_context/", "title": "xcb_glx_query_context(3)", "description": "xcb_glx_query_context –"}
-{"id": 338238, "section": "3", "name": "xcb_glx_query_context_attribs", "url": "/docs/linux/man/3-xcb_glx_query_context_attribs/", "title": "xcb_glx_query_context_attribs(3)", "description": "xcb_glx_query_context –"}
-{"id": 338239, "section": "3", "name": "xcb_glx_query_context_attribs_end", "url": "/docs/linux/man/3-xcb_glx_query_context_attribs_end/", "title": "xcb_glx_query_context_attribs_end(3)", "description": "xcb_glx_query_context –"}
-{"id": 338240, "section": "3", "name": "xcb_glx_query_context_attribs_length", "url": "/docs/linux/man/3-xcb_glx_query_context_attribs_length/", "title": "xcb_glx_query_context_attribs_length(3)", "description": "xcb_glx_query_context –"}
-{"id": 338241, "section": "3", "name": "xcb_glx_query_context_reply", "url": "/docs/linux/man/3-xcb_glx_query_context_reply/", "title": "xcb_glx_query_context_reply(3)", "description": "xcb_glx_query_context –"}
-{"id": 338242, "section": "3", "name": "xcb_glx_query_context_unchecked", "url": "/docs/linux/man/3-xcb_glx_query_context_unchecked/", "title": "xcb_glx_query_context_unchecked(3)", "description": "xcb_glx_query_context –"}
-{"id": 338243, "section": "3", "name": "xcb_glx_query_extensions_string", "url": "/docs/linux/man/3-xcb_glx_query_extensions_string/", "title": "xcb_glx_query_extensions_string(3)", "description": "xcb_glx_query_extensions_string –"}
-{"id": 338244, "section": "3", "name": "xcb_glx_query_extensions_string_reply", "url": "/docs/linux/man/3-xcb_glx_query_extensions_string_reply/", "title": "xcb_glx_query_extensions_string_reply(3)", "description": "xcb_glx_query_extensions_string –"}
-{"id": 338245, "section": "3", "name": "xcb_glx_query_extensions_string_unchecked", "url": "/docs/linux/man/3-xcb_glx_query_extensions_string_unchecked/", "title": "xcb_glx_query_extensions_string_unchecked(3)", "description": "xcb_glx_query_extensions_string –"}
+{"id": 338227, "section": "3", "name": "xcb_glx_make_current", "url": "/docs/linux/man/3-xcb_glx_make_current/", "title": "xcb_glx_make_current(3)", "description": "xcb_glx_make_current -"}
+{"id": 338228, "section": "3", "name": "xcb_glx_make_current_reply", "url": "/docs/linux/man/3-xcb_glx_make_current_reply/", "title": "xcb_glx_make_current_reply(3)", "description": "xcb_glx_make_current -"}
+{"id": 338229, "section": "3", "name": "xcb_glx_make_current_unchecked", "url": "/docs/linux/man/3-xcb_glx_make_current_unchecked/", "title": "xcb_glx_make_current_unchecked(3)", "description": "xcb_glx_make_current -"}
+{"id": 338230, "section": "3", "name": "xcb_glx_new_list", "url": "/docs/linux/man/3-xcb_glx_new_list/", "title": "xcb_glx_new_list(3)", "description": "xcb_glx_new_list -"}
+{"id": 338231, "section": "3", "name": "xcb_glx_new_list_checked", "url": "/docs/linux/man/3-xcb_glx_new_list_checked/", "title": "xcb_glx_new_list_checked(3)", "description": "xcb_glx_new_list -"}
+{"id": 338232, "section": "3", "name": "xcb_glx_pbuffer_clobber_event_t", "url": "/docs/linux/man/3-xcb_glx_pbuffer_clobber_event_t/", "title": "xcb_glx_pbuffer_clobber_event_t(3)", "description": "xcb_glx_pbuffer_clobber_event_t -"}
+{"id": 338233, "section": "3", "name": "xcb_glx_pixel_storef", "url": "/docs/linux/man/3-xcb_glx_pixel_storef/", "title": "xcb_glx_pixel_storef(3)", "description": "xcb_glx_pixel_storef -"}
+{"id": 338234, "section": "3", "name": "xcb_glx_pixel_storef_checked", "url": "/docs/linux/man/3-xcb_glx_pixel_storef_checked/", "title": "xcb_glx_pixel_storef_checked(3)", "description": "xcb_glx_pixel_storef -"}
+{"id": 338235, "section": "3", "name": "xcb_glx_pixel_storei", "url": "/docs/linux/man/3-xcb_glx_pixel_storei/", "title": "xcb_glx_pixel_storei(3)", "description": "xcb_glx_pixel_storei -"}
+{"id": 338236, "section": "3", "name": "xcb_glx_pixel_storei_checked", "url": "/docs/linux/man/3-xcb_glx_pixel_storei_checked/", "title": "xcb_glx_pixel_storei_checked(3)", "description": "xcb_glx_pixel_storei -"}
+{"id": 338237, "section": "3", "name": "xcb_glx_query_context", "url": "/docs/linux/man/3-xcb_glx_query_context/", "title": "xcb_glx_query_context(3)", "description": "xcb_glx_query_context -"}
+{"id": 338238, "section": "3", "name": "xcb_glx_query_context_attribs", "url": "/docs/linux/man/3-xcb_glx_query_context_attribs/", "title": "xcb_glx_query_context_attribs(3)", "description": "xcb_glx_query_context -"}
+{"id": 338239, "section": "3", "name": "xcb_glx_query_context_attribs_end", "url": "/docs/linux/man/3-xcb_glx_query_context_attribs_end/", "title": "xcb_glx_query_context_attribs_end(3)", "description": "xcb_glx_query_context -"}
+{"id": 338240, "section": "3", "name": "xcb_glx_query_context_attribs_length", "url": "/docs/linux/man/3-xcb_glx_query_context_attribs_length/", "title": "xcb_glx_query_context_attribs_length(3)", "description": "xcb_glx_query_context -"}
+{"id": 338241, "section": "3", "name": "xcb_glx_query_context_reply", "url": "/docs/linux/man/3-xcb_glx_query_context_reply/", "title": "xcb_glx_query_context_reply(3)", "description": "xcb_glx_query_context -"}
+{"id": 338242, "section": "3", "name": "xcb_glx_query_context_unchecked", "url": "/docs/linux/man/3-xcb_glx_query_context_unchecked/", "title": "xcb_glx_query_context_unchecked(3)", "description": "xcb_glx_query_context -"}
+{"id": 338243, "section": "3", "name": "xcb_glx_query_extensions_string", "url": "/docs/linux/man/3-xcb_glx_query_extensions_string/", "title": "xcb_glx_query_extensions_string(3)", "description": "xcb_glx_query_extensions_string -"}
+{"id": 338244, "section": "3", "name": "xcb_glx_query_extensions_string_reply", "url": "/docs/linux/man/3-xcb_glx_query_extensions_string_reply/", "title": "xcb_glx_query_extensions_string_reply(3)", "description": "xcb_glx_query_extensions_string -"}
+{"id": 338245, "section": "3", "name": "xcb_glx_query_extensions_string_unchecked", "url": "/docs/linux/man/3-xcb_glx_query_extensions_string_unchecked/", "title": "xcb_glx_query_extensions_string_unchecked(3)", "description": "xcb_glx_query_extensions_string -"}
 {"id": 338246, "section": "3", "name": "xcb_glx_query_server_string", "url": "/docs/linux/man/3-xcb_glx_query_server_string/", "title": "xcb_glx_query_server_string(3)", "description": "xcb_glx_query_server_string -"}
 {"id": 338247, "section": "3", "name": "xcb_glx_query_server_string_reply", "url": "/docs/linux/man/3-xcb_glx_query_server_string_reply/", "title": "xcb_glx_query_server_string_reply(3)", "description": "xcb_glx_query_server_string -"}
 {"id": 338248, "section": "3", "name": "xcb_glx_query_server_string_string", "url": "/docs/linux/man/3-xcb_glx_query_server_string_string/", "title": "xcb_glx_query_server_string_string(3)", "description": "xcb_glx_query_server_string -"}
