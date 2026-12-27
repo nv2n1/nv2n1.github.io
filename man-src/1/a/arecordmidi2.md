@@ -1,0 +1,45 @@
+---
+title: "arecordmidi2(1)"
+name: "arecordmidi2"
+section: "1"
+letter: "a"
+url: "/docs/linux/man/1-arecordmidi2/"
+description: "arecordmidi2 – record a MIDI Clip file"
+---
+
+<p>arecordmidi2 – record a MIDI Clip file</p>
+ <h2>SYNOPSIS</h2>
+<pre><code>arecordmidi2 [options] midi2file</code></pre><h2>DESCRIPTION</h2>
+<p><b>arecordmidi2</b> is a command-line utility that records a MIDI Clip file from one or more ALSA sequencer ports.</p>
+<p>To stop recording, press Ctrl+C.</p>
+<p>When <b>-</b> is passed to the MIDI Clip file argument, it's recorded to stdout. It implies <i>-s</i> option, too.</p>
+ <h2>OPTIONS</h2>
+<dl> 
+<dt><i>-h,--help</i></dt> 
+<dd>Prints a list of options.  </dd> 
+<dt><i>-V,--version</i></dt> 
+<dd>Prints the current version.  </dd> 
+<dt><i>-p,--port=client:port,...</i></dt> 
+<dd>Sets the sequencer port(s) from which events are recorded. <p>A client can be specified by its number, its name, or a prefix of its name. A port is specified by its number; for port 0 of a client, the &quot;:0&quot; part of the port specification can be omitted.</p> <p><b>arecordmidi2</b> creates a UMP Endpoint containing the same number of Function Blocks as specified by this option, each of which is connected to the specified port as a source.</p> <p>When no source ports are specified with <i>-p</i> option, <b>arecordmidi2</b> creates a UMP Endpoint with full 16 Function Blocks and records from those inputs. User can connect the sequencer ports freely via <b>aconnect</b>, for example. This mode can be used together with the interactive mode via <i>-r</i> option.</p>  </dd> 
+<dt><i>-b,--bpm=beats</i></dt> 
+<dd>Sets the musical tempo of the MIDI file, in beats per minute. The default value is 120 BPM.  </dd> 
+<dt><i>-t,--ticks=ticks</i></dt> 
+<dd>Sets the resolution of timestamps (ticks) in the MIDI file, in ticks per beat. The default value is 384 ticks/beat.  </dd> 
+<dt><i>-i,--timesig=numerator:denominator</i></dt> 
+<dd>Sets the time signature for the MIDI file. <p>The time signature is specified as usual with two numbers, representing the numerator and denominator of the time signature as it would be notated. The denominator must be a power of two. Both numbers should be separated by a colon. The time signature is 4:4 by default.</p>  </dd> 
+<dt><i>-n,--num-events=events</i></dt> 
+<dd>Stops the recording after receiving the given number of events.  </dd> 
+<dt><i>-u,--ump=version</i></dt> 
+<dd>Sets the UMP MIDI protocol version. Either 1 or 2 has to be given for MIDI 1.0 and MIDI 2.0 protocol, respectively. Default is 1.  </dd> 
+<dt><i>-r,--interactive</i></dt> 
+<dd>Run in the interactive mode. <b>arecordmidi2</b> waits for a RETURN key input from the terminal to start the recording. After starting, the recording ends when another RETURN key is input from the terminal. The received events before the start of recording are discarded.  </dd> 
+<dt><i>-s,--silent</i></dt> 
+<dd>Don't print messages to stdout.  </dd> 
+<dt><i>-P,--profile=file</i></dt> 
+<dd>Read the UMP data from the given file and put them into the configuration section of the recorded output. The file must contain only valid UMP data encoded in big-endian.  </dd> 
+<dt><i>--song=text, --clip=text, --copyright=text, --composer=text, --lyricist=text, --arranger=text, --publisher=text, --performer=text --accompany=text, --date=text, --location=text</i></dt> 
+<dd>Put the given meta data text in the configuration section.  </dd>
+</dl> <h2>SEE ALSO</h2>
+<p><a href="/docs/linux/man/1-arecordmidi/">arecordmidi</a>(1) <br/> aplaymidi2(1)</p>
+ <h2>AUTHOR</h2>
+<p>Takashi Iwai &lt;tiwai@suse.de&gt;</p>
