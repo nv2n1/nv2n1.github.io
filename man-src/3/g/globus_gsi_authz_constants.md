@@ -5,25 +5,27 @@ name: "globus_gsi_authz_constants"
 section: "3"
 letter: "g"
 url: "/docs/linux/man/3-globus_gsi_authz_constants/"
-description: "GSI Credential Constants –"
+description: "globus_gsi_authz_constants – GSI Credential Constants"
 ---
 
-<p> GSI Credential Constants &#8211; </p>
-<h3>Enumerations</h3>
-<p> enum <code>globus_gsi_authz_error_t</code> { <code>GLOBUS_GSI_AUTHZ_ERROR_SUCCESS</code> = 0, <code>GLOBUS_GSI_AUTHZ_ERROR_ERRNO</code> = 1, <code>GLOBUS_GSI_AUTHZ_ERROR_BAD_PARAMETER</code> = 2, <code>GLOBUS_GSI_AUTHZ_ERROR_CALLOUT</code> = 3 } </p>
-<h2>Detailed Description</h2>
-<h2>Enumeration Type Documentation</h2>
-<h3>enum <code>globus_gsi_authz_error_t</code></h3>
-<p> GSI Authz Error codes </p>
-<p> <code>Enumerator</code></p>
-<dl>
-<dt><i>GLOBUS_GSI_AUTHZ_ERROR_SUCCESS </i></dt>
-<dd> Success</dd>
-<dt><i>GLOBUS_GSI_AUTHZ_ERROR_ERRNO </i></dt>
-<dd> Error with system call</dd>
-<dt><i>GLOBUS_GSI_AUTHZ_ERROR_BAD_PARAMETER </i></dt>
-<dd> Invalid parameter</dd>
-<dt><i>GLOBUS_GSI_AUTHZ_ERROR_CALLOUT </i></dt>
-<dd> Callout returned an error</dd></dl>
-<h2>Author</h2>
-<p> Generated automatically by Doxygen for globus_authz from the source code. </p>
+<p>globus_gsi_authz_constants – GSI Credential Constants</p>
+<p> <br/> - GSI Credential Constants.</p>
+ <h2>SYNOPSIS</h2>
+<h3>Enumerations</h3><p>enum globus_gsi_authz_error_t { GLOBUS_GSI_AUTHZ_ERROR_SUCCESS = 0, GLOBUS_GSI_AUTHZ_ERROR_ERRNO = 1, GLOBUS_GSI_AUTHZ_ERROR_BAD_PARAMETER = 2, GLOBUS_GSI_AUTHZ_ERROR_CALLOUT = 3, GLOBUS_GSI_AUTHZ_ERROR_LAST = 4 }</p><h2>Detailed Description</h2>
+<p>GSI Credential Constants.</p>
+
+ <h2>Enumeration Type Documentation</h2> <h3>enum <b>globus_gsi_authz_error_t</b></h3>
+<p>GSI Authz Error codes</p>
+<p><b>Enumerator</b> <br/>
+</p>
+<dl> 
+<dt><b><i>GLOBUS_GSI_AUTHZ_ERROR_SUCCESS </i></b></dt> 
+<dd>Success</dd> 
+<dt><b><i>GLOBUS_GSI_AUTHZ_ERROR_ERRNO </i></b></dt> 
+<dd>Error with system call</dd> 
+<dt><b><i>GLOBUS_GSI_AUTHZ_ERROR_BAD_PARAMETER </i></b></dt> 
+<dd>Invalid parameter</dd> 
+<dt><b><i>GLOBUS_GSI_AUTHZ_ERROR_CALLOUT </i></b></dt> 
+<dd>Callout returned an error</dd>
+</dl> <h2>Author</h2>
+<p>Generated automatically by Doxygen for globus_authz from the source code.</p>
