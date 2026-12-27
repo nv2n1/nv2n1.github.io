@@ -1,0 +1,25 @@
+# bulk-397.state - 24 changed (24 updated, 0 added, 5228 lines)
+3:brlapi_describedkeycode_t
+3:brlapi_describekeycode
+3:brlapi_driverspecific
+3:brlapi_enterrawmode
+3:brlapi_enterttymode
+3:brlapi_enterttymodewithpath
+3:brlapi_errfun
+3:brlapi_errlist
+3:brlapi_errno
+3:brlapi_error
+3:brlapi_error_location
+3:brlapi_error_t
+3:brlapi_errorpacket_t
+3:brlapi_exceptionhandler_t
+3:brlapi_expandedkeycode_t
+3:brlapi_expandkeycode
+3:brlapi_fd_mutex
+3:brlapi_filedescriptor
+3:brlapi_gaierrno
+3:brlapi_getdisplaysize
+3:brlapi_getdrivername
+3:brlapi_getdriverspecificmodepacket_t
+3:brlapi_gethandlesize
+3:brlapi_getpackettypename
