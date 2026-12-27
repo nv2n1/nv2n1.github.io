@@ -60213,3 +60213,68 @@
 {"id": 355399, "section": "8", "name": "zfs-list", "url": "/docs/linux/man/8-zfs-list/", "title": "zfs-list(8)", "description": "zfs-list – list properties of ZFS datasets"}
 {"id": 355400, "section": "8", "name": "zfs-load-key", "url": "/docs/linux/man/8-zfs-load-key/", "title": "zfs-load-key(8)", "description": "zfs-load-key – load, unload, or change encryption key of ZFS dataset"}
 {"id": 355401, "section": "8", "name": "zfs", "url": "/docs/linux/man/8-zfs/", "title": "zfs(8)", "description": "zfs – configure ZFS datasets"}
+{"id": 355402, "section": "8", "name": "zfs-mount-generator", "url": "/docs/linux/man/8-zfs-mount-generator/", "title": "zfs-mount-generator(8)", "description": "zfs-mount-generator – generates systemd mount units for ZFS"}
+{"id": 355403, "section": "8", "name": "zfs-mount", "url": "/docs/linux/man/8-zfs-mount/", "title": "zfs-mount(8)", "description": "zfs-mount – manage mount state of ZFS filesystems"}
+{"id": 355404, "section": "8", "name": "zfs-program", "url": "/docs/linux/man/8-zfs-program/", "title": "zfs-program(8)", "description": "zfs-program – execute ZFS channel programs"}
+{"id": 355405, "section": "8", "name": "zfs-project", "url": "/docs/linux/man/8-zfs-project/", "title": "zfs-project(8)", "description": "zfs-project – manage projects in ZFS filesystem"}
+{"id": 355406, "section": "8", "name": "zfs-projectspace", "url": "/docs/linux/man/8-zfs-projectspace/", "title": "zfs-projectspace(8)", "description": "zfs-userspace – display space and quotas of ZFS dataset"}
+{"id": 355407, "section": "8", "name": "zfs-promote", "url": "/docs/linux/man/8-zfs-promote/", "title": "zfs-promote(8)", "description": "zfs-promote – promote clone dataset to no longer depend on origin snapshot"}
+{"id": 355408, "section": "8", "name": "zfs-receive", "url": "/docs/linux/man/8-zfs-receive/", "title": "zfs-receive(8)", "description": "zfs-receive – create snapshot from backup stream"}
+{"id": 355409, "section": "8", "name": "zfs-recv", "url": "/docs/linux/man/8-zfs-recv/", "title": "zfs-recv(8)", "description": "zfs-receive – create snapshot from backup stream"}
+{"id": 355410, "section": "8", "name": "zfs-redact", "url": "/docs/linux/man/8-zfs-redact/", "title": "zfs-redact(8)", "description": "zfs-send – generate backup stream of ZFS dataset"}
+{"id": 355411, "section": "8", "name": "zfs-release", "url": "/docs/linux/man/8-zfs-release/", "title": "zfs-release(8)", "description": "zfs-hold – hold ZFS snapshots to prevent their removal"}
+{"id": 355412, "section": "8", "name": "zfs-rename", "url": "/docs/linux/man/8-zfs-rename/", "title": "zfs-rename(8)", "description": "zfs-rename – rename ZFS dataset"}
+{"id": 355413, "section": "8", "name": "zfs-rewrite", "url": "/docs/linux/man/8-zfs-rewrite/", "title": "zfs-rewrite(8)", "description": "zfs-rewrite – rewrite specified files without modification"}
+{"id": 355414, "section": "8", "name": "zfs-rollback", "url": "/docs/linux/man/8-zfs-rollback/", "title": "zfs-rollback(8)", "description": "zfs-rollback – roll ZFS dataset back to snapshot"}
+{"id": 355415, "section": "8", "name": "zfs-send", "url": "/docs/linux/man/8-zfs-send/", "title": "zfs-send(8)", "description": "zfs-send – generate backup stream of ZFS dataset"}
+{"id": 355416, "section": "8", "name": "zfs-set", "url": "/docs/linux/man/8-zfs-set/", "title": "zfs-set(8)", "description": "zfs-set – set properties on ZFS datasets"}
+{"id": 355417, "section": "8", "name": "zfs-share", "url": "/docs/linux/man/8-zfs-share/", "title": "zfs-share(8)", "description": "zfs-share – share and unshare ZFS filesystems"}
+{"id": 355418, "section": "8", "name": "zfs-snapshot", "url": "/docs/linux/man/8-zfs-snapshot/", "title": "zfs-snapshot(8)", "description": "zfs-snapshot – create snapshots of ZFS datasets"}
+{"id": 355419, "section": "8", "name": "zfs-unallow", "url": "/docs/linux/man/8-zfs-unallow/", "title": "zfs-unallow(8)", "description": "zfs-allow – delegate ZFS administration permissions to unprivileged users"}
+{"id": 355420, "section": "8", "name": "zfs-unload-key", "url": "/docs/linux/man/8-zfs-unload-key/", "title": "zfs-unload-key(8)", "description": "zfs-load-key – load, unload, or change encryption key of ZFS dataset"}
+{"id": 355421, "section": "8", "name": "zfs-unmount", "url": "/docs/linux/man/8-zfs-unmount/", "title": "zfs-unmount(8)", "description": "zfs-mount – manage mount state of ZFS filesystems"}
+{"id": 355422, "section": "8", "name": "zfs-unzone", "url": "/docs/linux/man/8-zfs-unzone/", "title": "zfs-unzone(8)", "description": "zfs-zone, zfs-unzone – attach and detach ZFS filesystems to user namespaces"}
+{"id": 355423, "section": "8", "name": "zfs-upgrade", "url": "/docs/linux/man/8-zfs-upgrade/", "title": "zfs-upgrade(8)", "description": "zfs-upgrade – manage on-disk version of ZFS filesystems"}
+{"id": 355424, "section": "8", "name": "zfs-userspace", "url": "/docs/linux/man/8-zfs-userspace/", "title": "zfs-userspace(8)", "description": "zfs-userspace – display space and quotas of ZFS dataset"}
+{"id": 355425, "section": "8", "name": "zfs-wait", "url": "/docs/linux/man/8-zfs-wait/", "title": "zfs-wait(8)", "description": "zfs-wait – wait for activity in ZFS filesystem to stop"}
+{"id": 355426, "section": "8", "name": "zfs-zone", "url": "/docs/linux/man/8-zfs-zone/", "title": "zfs-zone(8)", "description": "zfs-zone, zfs-unzone – attach and detach ZFS filesystems to user namespaces"}
+{"id": 355427, "section": "8", "name": "zfs_ids_to_path", "url": "/docs/linux/man/8-zfs_ids_to_path/", "title": "zfs_ids_to_path(8)", "description": "zfs_ids_to_path – convert objset and object ids to names and paths"}
+{"id": 355428, "section": "8", "name": "zfs_prepare_disk", "url": "/docs/linux/man/8-zfs_prepare_disk/", "title": "zfs_prepare_disk(8)", "description": "zfs_prepare_disk – special script that gets run before bringing a disk into a pool"}
+{"id": 355429, "section": "8", "name": "zgenhostid", "url": "/docs/linux/man/8-zgenhostid/", "title": "zgenhostid(8)", "description": "zgenhostid – generate host ID into /etc/hostid"}
+{"id": 355430, "section": "8", "name": "zpool-add", "url": "/docs/linux/man/8-zpool-add/", "title": "zpool-add(8)", "description": "zpool-add – add vdevs to ZFS storage pool"}
+{"id": 355431, "section": "8", "name": "zpool-attach", "url": "/docs/linux/man/8-zpool-attach/", "title": "zpool-attach(8)", "description": "zpool-attach – attach new device to existing ZFS vdev"}
+{"id": 355432, "section": "8", "name": "zpool-checkpoint", "url": "/docs/linux/man/8-zpool-checkpoint/", "title": "zpool-checkpoint(8)", "description": "zpool-checkpoint – check-point current ZFS storage pool state"}
+{"id": 355433, "section": "8", "name": "zpool-clear", "url": "/docs/linux/man/8-zpool-clear/", "title": "zpool-clear(8)", "description": "zpool-clear – clear device errors in ZFS storage pool"}
+{"id": 355434, "section": "8", "name": "zpool-create", "url": "/docs/linux/man/8-zpool-create/", "title": "zpool-create(8)", "description": "zpool-create – create ZFS storage pool"}
+{"id": 355435, "section": "8", "name": "zpool-ddtprune", "url": "/docs/linux/man/8-zpool-ddtprune/", "title": "zpool-ddtprune(8)", "description": "zpool-ddtprune – Prunes the oldest entries from the single reference dedup table(s)"}
+{"id": 355436, "section": "8", "name": "zpool-destroy", "url": "/docs/linux/man/8-zpool-destroy/", "title": "zpool-destroy(8)", "description": "zpool-destroy – destroy ZFS storage pool"}
+{"id": 355437, "section": "8", "name": "zpool-detach", "url": "/docs/linux/man/8-zpool-detach/", "title": "zpool-detach(8)", "description": "zpool-detach – detach device from ZFS mirror"}
+{"id": 355438, "section": "8", "name": "zpool-events", "url": "/docs/linux/man/8-zpool-events/", "title": "zpool-events(8)", "description": "zpool-events – list recent events generated by kernel"}
+{"id": 355439, "section": "8", "name": "zpool-export", "url": "/docs/linux/man/8-zpool-export/", "title": "zpool-export(8)", "description": "zpool-export – export ZFS storage pools"}
+{"id": 355440, "section": "8", "name": "zpool-get", "url": "/docs/linux/man/8-zpool-get/", "title": "zpool-get(8)", "description": "zpool-get – retrieve properties of ZFS storage pools"}
+{"id": 355441, "section": "8", "name": "zpool-history", "url": "/docs/linux/man/8-zpool-history/", "title": "zpool-history(8)", "description": "zpool-history – inspect command history of ZFS storage pools"}
+{"id": 355442, "section": "8", "name": "zpool-import", "url": "/docs/linux/man/8-zpool-import/", "title": "zpool-import(8)", "description": "zpool-import – import ZFS storage pools or list available pools"}
+{"id": 355443, "section": "8", "name": "zpool-initialize", "url": "/docs/linux/man/8-zpool-initialize/", "title": "zpool-initialize(8)", "description": "zpool-initialize – write to unallocated regions of ZFS storage pool"}
+{"id": 355444, "section": "8", "name": "zpool-iostat", "url": "/docs/linux/man/8-zpool-iostat/", "title": "zpool-iostat(8)", "description": "zpool-iostat – display logical I/O statistics for ZFS storage pools"}
+{"id": 355445, "section": "8", "name": "zpool-labelclear", "url": "/docs/linux/man/8-zpool-labelclear/", "title": "zpool-labelclear(8)", "description": "zpool-labelclear – remove ZFS label information from device"}
+{"id": 355446, "section": "8", "name": "zpool-list", "url": "/docs/linux/man/8-zpool-list/", "title": "zpool-list(8)", "description": "zpool-list – list information about ZFS storage pools"}
+{"id": 355447, "section": "8", "name": "zpool-offline", "url": "/docs/linux/man/8-zpool-offline/", "title": "zpool-offline(8)", "description": "zpool-offline – take physical devices offline in ZFS storage pool"}
+{"id": 355448, "section": "8", "name": "zpool-online", "url": "/docs/linux/man/8-zpool-online/", "title": "zpool-online(8)", "description": "zpool-offline – take physical devices offline in ZFS storage pool"}
+{"id": 355449, "section": "8", "name": "zpool-prefetch", "url": "/docs/linux/man/8-zpool-prefetch/", "title": "zpool-prefetch(8)", "description": "zpool-prefetch – Prefetches pool metadata into ARC"}
+{"id": 355450, "section": "8", "name": "zpool-reguid", "url": "/docs/linux/man/8-zpool-reguid/", "title": "zpool-reguid(8)", "description": "zpool-reguid – generate new unique identifier for ZFS storage pool"}
+{"id": 355451, "section": "8", "name": "zpool-remove", "url": "/docs/linux/man/8-zpool-remove/", "title": "zpool-remove(8)", "description": "zpool-remove – remove devices from ZFS storage pool"}
+{"id": 355452, "section": "8", "name": "zpool-reopen", "url": "/docs/linux/man/8-zpool-reopen/", "title": "zpool-reopen(8)", "description": "zpool-reopen – reopen vdevs associated with ZFS storage pools"}
+{"id": 355453, "section": "8", "name": "zpool-replace", "url": "/docs/linux/man/8-zpool-replace/", "title": "zpool-replace(8)", "description": "zpool-replace – replace one device with another in ZFS storage pool"}
+{"id": 355454, "section": "8", "name": "zpool-resilver", "url": "/docs/linux/man/8-zpool-resilver/", "title": "zpool-resilver(8)", "description": "zpool-resilver – resilver devices in ZFS storage pools"}
+{"id": 355455, "section": "8", "name": "zpool-scrub", "url": "/docs/linux/man/8-zpool-scrub/", "title": "zpool-scrub(8)", "description": "zpool-scrub – begin or resume scrub of ZFS storage pools"}
+{"id": 355456, "section": "8", "name": "zpool-set", "url": "/docs/linux/man/8-zpool-set/", "title": "zpool-set(8)", "description": "zpool-get – retrieve properties of ZFS storage pools"}
+{"id": 355457, "section": "8", "name": "zpool-split", "url": "/docs/linux/man/8-zpool-split/", "title": "zpool-split(8)", "description": "zpool-split – split devices off ZFS storage pool, creating new pool"}
+{"id": 355458, "section": "8", "name": "zpool-status", "url": "/docs/linux/man/8-zpool-status/", "title": "zpool-status(8)", "description": "zpool-status – show detailed health status for ZFS storage pools"}
+{"id": 355459, "section": "8", "name": "zpool-sync", "url": "/docs/linux/man/8-zpool-sync/", "title": "zpool-sync(8)", "description": "zpool-sync – flush data to primary storage of ZFS storage pools"}
+{"id": 355460, "section": "8", "name": "zpool-trim", "url": "/docs/linux/man/8-zpool-trim/", "title": "zpool-trim(8)", "description": "zpool-trim – initiate TRIM of free space in ZFS storage pool"}
+{"id": 355461, "section": "8", "name": "zpool-upgrade", "url": "/docs/linux/man/8-zpool-upgrade/", "title": "zpool-upgrade(8)", "description": "zpool-upgrade – manage version and feature flags of ZFS storage pools"}
+{"id": 355462, "section": "8", "name": "zpool-wait", "url": "/docs/linux/man/8-zpool-wait/", "title": "zpool-wait(8)", "description": "zpool-wait – wait for activity to stop in a ZFS storage pool"}
+{"id": 355463, "section": "8", "name": "zpool", "url": "/docs/linux/man/8-zpool/", "title": "zpool(8)", "description": "zpool – configure ZFS storage pools"}
+{"id": 355464, "section": "8", "name": "zpool_influxdb", "url": "/docs/linux/man/8-zpool_influxdb/", "title": "zpool_influxdb(8)", "description": "zpool_influxdb – collect ZFS pool statistics in InfluxDB line protocol format"}
+{"id": 355465, "section": "8", "name": "zstream", "url": "/docs/linux/man/8-zstream/", "title": "zstream(8)", "description": "zstream – manipulate ZFS send streams"}
+{"id": 355466, "section": "8", "name": "zstreamdump", "url": "/docs/linux/man/8-zstreamdump/", "title": "zstreamdump(8)", "description": "zstream – manipulate ZFS send streams"}
