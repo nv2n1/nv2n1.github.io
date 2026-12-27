@@ -4,53 +4,39 @@ name: "xcb_dpms_get_timeouts"
 section: "3"
 letter: "x"
 url: "/docs/linux/man/3-xcb_dpms_get_timeouts/"
-description: "xcb_dpms_get_timeouts –"
+description: "xcb_dpms_get_timeouts -"
 ---
 
-<p>xcb_dpms_get_timeouts &#8211;</p>
-<h2>Synopsis</h2>
-<pre><code>#include &lt;xcb/dpms.h&gt;
-Request function
-xcb_dpms_get_timeouts_cookie_t xcb_dpms_get_timeouts(xcb_connection_t *conn,</code></pre>
-<h3>Reply datastructure</h3>
-<pre>typedef struct xcb_dpms_get_timeouts_reply_t {
- uint8_t <i>response_type</i>;
- uint8_t <i>pad0</i>;
- uint16_t <i>sequence</i>;
- uint32_t <i>length</i>;
- uint16_t <i>standby_timeout</i>;
- uint16_t <i>suspend_timeout</i>;
- uint16_t <i>off_timeout</i>;
- uint8_t <i>pad1</i>[18];
-} <code>xcb_dpms_get_timeouts_reply_t</code>;</pre>
-<h3>Reply function</h3>
-<dl>
-<dd>xcb_dpms_get_timeouts_reply_t *<code>xcb_dpms_get_timeouts_reply</code>(xcb_connection_t&nbsp;*<i>conn</i>, xcb_dpms_get_timeouts_cookie_t&nbsp;<i>cookie</i>, xcb_generic_error_t&nbsp;**<i>e</i>);
-</dd></dl>
-<h2>Request Arguments</h2>
-<dl>
-<dt><i>conn</i></dt>
-<dd>The XCB connection to X11.</dd></dl>
-<h2>Reply Fields</h2>
-<dl>
-<dt><i>response_type</i></dt>
-<dd>The type of this reply, in this case <i>XCB_DPMS_GET_TIMEOUTS</i>. This field is also present in the <i>xcb_generic_reply_t</i> and can be used to tell replies apart from each other.</dd>
-<dt><i>sequence</i></dt>
-<dd>The sequence number of the last request processed by the X11 server.</dd>
-<dt><i>length</i></dt>
-<dd>The length of the reply, in words (a word is 4 bytes).</dd>
-<dt><i>standby_timeout</i></dt>
+<p>xcb_dpms_get_timeouts -</p> <h2>SYNOPSIS</h2>
+<pre><code>#include &lt;xcb/dpms.h&gt;</code></pre><h3>Request function</h3><p>xcb_dpms_get_timeouts_cookie_t xcb_dpms_get_timeouts(xcb_connection_t *conn,</p><h3>Reply datastructure</h3><pre><code>typedef struct xcb_dpms_get_timeouts_reply_t {
+    uint8_t  response_type;
+    uint8_t  pad0;
+    uint16_t sequence;
+    uint32_t length;
+    uint16_t standby_timeout;
+    uint16_t suspend_timeout;
+    uint16_t off_timeout;
+    uint8_t  pad1[18];
+} xcb_dpms_get_timeouts_reply_t;</code></pre><h3>Reply function</h3><pre><code>xcb_dpms_get_timeouts_reply_t *xcb_dpms_get_timeouts_reply(xcb_connection_t *conn, xcb_dpms_get_timeouts_cookie_t cookie, xcb_generic_error_t **e);</code></pre><h2>REQUEST ARGUMENTS</h2>
+<dl> 
+<dt><i>conn</i></dt> 
+<dd>The XCB connection to X11.</dd>
+</dl> <h2>REPLY FIELDS</h2>
+<dl> 
+<dt><i>response_type</i></dt> 
+<dd>The type of this reply, in this case <i>XCB_DPMS_GET_TIMEOUTS</i>. This field is also present in the <i>xcb_generic_reply_t</i> and can be used to tell replies apart from each other.</dd> 
+<dt><i>sequence</i></dt> 
+<dd>The sequence number of the last request processed by the X11 server.</dd> 
+<dt><i>length</i></dt> 
+<dd>The length of the reply, in words (a word is 4 bytes).</dd> 
+<dt><i>standby_timeout</i></dt> 
+<dd>TODO: NOT YET DOCUMENTED.</dd> 
+<dt><i>suspend_timeout</i></dt> 
+<dd>TODO: NOT YET DOCUMENTED.</dd> 
+<dt><i>off_timeout</i></dt> 
 <dd>TODO: NOT YET DOCUMENTED.</dd>
-<dt><i>suspend_timeout</i></dt>
-<dd>TODO: NOT YET DOCUMENTED.</dd>
-<dt><i>off_timeout</i></dt>
-<dd>TODO: NOT YET DOCUMENTED.</dd></dl>
-<h2>Description</h2>
-<h2>Return Value</h2>
-<p>Returns an <i>xcb_dpms_get_timeouts_cookie_t</i>. Errors have to be handled when calling the reply function <i>xcb_dpms_get_timeouts_reply</i>. </p>
-<p> If you want to handle errors in the event loop instead, use <i>xcb_dpms_get_timeouts_unchecked</i>. See <code><a href="/docs/linux/man/3-xcb-requests/">xcb-requests</a>(3)</code> for details.</p>
-<h2>Errors</h2>
-<p>This request does never generate any errors.</p>
-<h2>See Also</h2>
-<h2>Author</h2>
-<p>Generated from dpms.xml. Contact xcb [at] lists.freedesktop.org for corrections and improvements.</p>
+</dl>  <h2>RETURN VALUE</h2>
+<p>Returns an <i>xcb_dpms_get_timeouts_cookie_t</i>. Errors have to be handled when calling the reply function <i>xcb_dpms_get_timeouts_reply</i>.</p>
+<p>If you want to handle errors in the event loop instead, use <i>xcb_dpms_get_timeouts_unchecked</i>. See <b><a href="/docs/linux/man/3-xcb-requests/">xcb-requests</a>(3)</b> for details.</p> <h2>ERRORS</h2>
+<p>This request does never generate any errors.</p>  <h2>AUTHOR</h2>
+<p>Generated from dpms.xml. Contact xcb@lists.freedesktop.org for corrections and improvements.</p>
