@@ -11385,7 +11385,7 @@
 {"id": 302443, "section": "1", "name": "stoken-gui", "url": "/docs/linux/man/1-stoken-gui/", "title": "stoken-gui(1)", "description": "stoken-gui – GTK+ software token"}
 {"id": 302444, "section": "1", "name": "stoken", "url": "/docs/linux/man/1-stoken/", "title": "stoken(1)", "description": "stoken – software token for cryptographic authentication"}
 {"id": 302445, "section": "1", "name": "stompclt", "url": "/docs/linux/man/1-stompclt/", "title": "stompclt(1)", "description": "stompclt – versatile STOMP client"}
-{"id": 302446, "section": "1", "name": "storagectl", "url": "/docs/linux/man/1-storagectl/", "title": "storagectl(1)", "description": "storagectl – The storaged command line tool"}
+{"id": 302446, "section": "1", "name": "storagectl", "url": "/docs/linux/man/1-storagectl/", "title": "storagectl(1)", "description": "storagectl, mount.storage – Enumerate and mount storage volumes provided by storage providers"}
 {"id": 302447, "section": "1", "name": "storescp", "url": "/docs/linux/man/1-storescp/", "title": "storescp(1)", "description": "storescp – DICOM storage (C-STORE) SCP"}
 {"id": 302448, "section": "1", "name": "storescu", "url": "/docs/linux/man/1-storescu/", "title": "storescu(1)", "description": "storescu – DICOM storage (C-STORE) SCU"}
 {"id": 302449, "section": "1", "name": "strace-log-merge", "url": "/docs/linux/man/1-strace-log-merge/", "title": "strace-log-merge(1)", "description": "strace-log-merge – merge strace -ff -tt output"}
@@ -11523,7 +11523,7 @@
 {"id": 302581, "section": "1", "name": "systemd-machine-id-setup", "url": "/docs/linux/man/1-systemd-machine-id-setup/", "title": "systemd-machine-id-setup(1)", "description": "systemd-machine-id-setup – Initialize the machine ID in /etc/machine-id"}
 {"id": 302582, "section": "1", "name": "systemd-mount", "url": "/docs/linux/man/1-systemd-mount/", "title": "systemd-mount(1)", "description": "systemd-mount, systemd-umount – Establish and destroy transient mount or auto-mount points"}
 {"id": 302583, "section": "1", "name": "systemd-notify", "url": "/docs/linux/man/1-systemd-notify/", "title": "systemd-notify(1)", "description": "systemd-notify – Notify service manager about start-up completion and other daemon status changes"}
-{"id": 302584, "section": "1", "name": "systemd-nspawn", "url": "/docs/linux/man/1-systemd-nspawn/", "title": "systemd-nspawn(1)", "description": "systemd-nspawn – Spawn a namespace container for debugging, testing and building"}
+{"id": 302584, "section": "1", "name": "systemd-nspawn", "url": "/docs/linux/man/1-systemd-nspawn/", "title": "systemd-nspawn(1)", "description": "systemd-nspawn – Spawn a command or OS in a lightweight container"}
 {"id": 302585, "section": "1", "name": "systemd-path", "url": "/docs/linux/man/1-systemd-path/", "title": "systemd-path(1)", "description": "systemd-path – List and query system and user paths"}
 {"id": 302586, "section": "1", "name": "systemd-resolve", "url": "/docs/linux/man/1-systemd-resolve/", "title": "systemd-resolve(1)", "description": "resolvectl, resolvconf, systemd-resolve – Resolve domain names, IPV4 and IPv6 addresses, DNS resource records, and services; introspect and reconfigure the DNS resolver"}
 {"id": 302587, "section": "1", "name": "systemd-run", "url": "/docs/linux/man/1-systemd-run/", "title": "systemd-run(1)", "description": "systemd-run – Run programs in transient scope units, service units, or path-, socket-, or timer-triggered service units"}
@@ -24167,21 +24167,21 @@
 {"id": 315354, "section": "3", "name": "bps", "url": "/docs/linux/man/3-bps/", "title": "bps(3)", "description": "QuantLib::CashFlows – cashflow-analysis functions"}
 {"id": 315355, "section": "3", "name": "branchings_", "url": "/docs/linux/man/3-branchings_/", "title": "branchings_(3)", "description": "QuantLib::TrinomialTree – Recombining trinomial tree class."}
 {"id": 315356, "section": "3", "name": "breaks", "url": "/docs/linux/man/3-breaks/", "title": "breaks(3)", "description": "QuantLib::Histogram – Histogram class."}
-{"id": 315357, "section": "3", "name": "brlapi__acceptallkeys", "url": "/docs/linux/man/3-brlapi__acceptallkeys/", "title": "brlapi__acceptallkeys(3)", "description": "Reading key presses –"}
-{"id": 315358, "section": "3", "name": "brlapi__acceptkeyranges", "url": "/docs/linux/man/3-brlapi__acceptkeyranges/", "title": "brlapi__acceptkeyranges(3)", "description": "Reading key presses –"}
-{"id": 315359, "section": "3", "name": "brlapi__acceptkeys", "url": "/docs/linux/man/3-brlapi__acceptkeys/", "title": "brlapi__acceptkeys(3)", "description": "Reading key presses –"}
-{"id": 315360, "section": "3", "name": "brlapi__closeconnection", "url": "/docs/linux/man/3-brlapi__closeconnection/", "title": "brlapi__closeconnection(3)", "description": "Connecting to BrlAPI –"}
-{"id": 315361, "section": "3", "name": "brlapi__defaultexceptionhandler", "url": "/docs/linux/man/3-brlapi__defaultexceptionhandler/", "title": "brlapi__defaultexceptionhandler(3)", "description": "Error handling –"}
-{"id": 315362, "section": "3", "name": "brlapi__enterrawmode", "url": "/docs/linux/man/3-brlapi__enterrawmode/", "title": "brlapi__enterrawmode(3)", "description": "Driver-Specific modes –"}
-{"id": 315363, "section": "3", "name": "brlapi__enterttymode", "url": "/docs/linux/man/3-brlapi__enterttymode/", "title": "brlapi__enterttymode(3)", "description": "Entering & leaving tty mode –"}
-{"id": 315364, "section": "3", "name": "brlapi__enterttymodewithpath", "url": "/docs/linux/man/3-brlapi__enterttymodewithpath/", "title": "brlapi__enterttymodewithpath(3)", "description": "Entering & leaving tty mode –"}
-{"id": 315365, "section": "3", "name": "brlapi__exceptionhandler_t", "url": "/docs/linux/man/3-brlapi__exceptionhandler_t/", "title": "brlapi__exceptionhandler_t(3)", "description": "Error handling –"}
-{"id": 315366, "section": "3", "name": "brlapi__getdisplaysize", "url": "/docs/linux/man/3-brlapi__getdisplaysize/", "title": "brlapi__getdisplaysize(3)", "description": "Getting Terminal information –"}
-{"id": 315367, "section": "3", "name": "brlapi__getdrivername", "url": "/docs/linux/man/3-brlapi__getdrivername/", "title": "brlapi__getdrivername(3)", "description": "Getting Terminal information –"}
-{"id": 315368, "section": "3", "name": "brlapi__ignoreallkeys", "url": "/docs/linux/man/3-brlapi__ignoreallkeys/", "title": "brlapi__ignoreallkeys(3)", "description": "Reading key presses –"}
-{"id": 315369, "section": "3", "name": "brlapi__ignorekeyranges", "url": "/docs/linux/man/3-brlapi__ignorekeyranges/", "title": "brlapi__ignorekeyranges(3)", "description": "Reading key presses –"}
-{"id": 315370, "section": "3", "name": "brlapi__ignorekeys", "url": "/docs/linux/man/3-brlapi__ignorekeys/", "title": "brlapi__ignorekeys(3)", "description": "Reading key presses –"}
-{"id": 315371, "section": "3", "name": "brlapi__leaverawmode", "url": "/docs/linux/man/3-brlapi__leaverawmode/", "title": "brlapi__leaverawmode(3)", "description": "Driver-Specific modes –"}
+{"id": 315357, "section": "3", "name": "brlapi__acceptallkeys", "url": "/docs/linux/man/3-brlapi__acceptallkeys/", "title": "brlapi__acceptallkeys(3)", "description": "brlapi_keys – Reading key presses"}
+{"id": 315358, "section": "3", "name": "brlapi__acceptkeyranges", "url": "/docs/linux/man/3-brlapi__acceptkeyranges/", "title": "brlapi__acceptkeyranges(3)", "description": "brlapi_keys – Reading key presses"}
+{"id": 315359, "section": "3", "name": "brlapi__acceptkeys", "url": "/docs/linux/man/3-brlapi__acceptkeys/", "title": "brlapi__acceptkeys(3)", "description": "brlapi_keys – Reading key presses"}
+{"id": 315360, "section": "3", "name": "brlapi__closeconnection", "url": "/docs/linux/man/3-brlapi__closeconnection/", "title": "brlapi__closeconnection(3)", "description": "brlapi_connection – Connecting to BrlAPI"}
+{"id": 315361, "section": "3", "name": "brlapi__defaultexceptionhandler", "url": "/docs/linux/man/3-brlapi__defaultexceptionhandler/", "title": "brlapi__defaultexceptionhandler(3)", "description": "brlapi_error – Error handling"}
+{"id": 315362, "section": "3", "name": "brlapi__enterrawmode", "url": "/docs/linux/man/3-brlapi__enterrawmode/", "title": "brlapi__enterrawmode(3)", "description": "brlapi_driverspecific – Driver-Specific modes"}
+{"id": 315363, "section": "3", "name": "brlapi__enterttymode", "url": "/docs/linux/man/3-brlapi__enterttymode/", "title": "brlapi__enterttymode(3)", "description": "brlapi_tty – Entering & leaving tty mode"}
+{"id": 315364, "section": "3", "name": "brlapi__enterttymodewithpath", "url": "/docs/linux/man/3-brlapi__enterttymodewithpath/", "title": "brlapi__enterttymodewithpath(3)", "description": "brlapi_tty – Entering & leaving tty mode"}
+{"id": 315365, "section": "3", "name": "brlapi__exceptionhandler_t", "url": "/docs/linux/man/3-brlapi__exceptionhandler_t/", "title": "brlapi__exceptionhandler_t(3)", "description": "brlapi_error – Error handling"}
+{"id": 315366, "section": "3", "name": "brlapi__getdisplaysize", "url": "/docs/linux/man/3-brlapi__getdisplaysize/", "title": "brlapi__getdisplaysize(3)", "description": "brlapi_info – Getting Terminal information"}
+{"id": 315367, "section": "3", "name": "brlapi__getdrivername", "url": "/docs/linux/man/3-brlapi__getdrivername/", "title": "brlapi__getdrivername(3)", "description": "brlapi_info – Getting Terminal information"}
+{"id": 315368, "section": "3", "name": "brlapi__ignoreallkeys", "url": "/docs/linux/man/3-brlapi__ignoreallkeys/", "title": "brlapi__ignoreallkeys(3)", "description": "brlapi_keys – Reading key presses"}
+{"id": 315369, "section": "3", "name": "brlapi__ignorekeyranges", "url": "/docs/linux/man/3-brlapi__ignorekeyranges/", "title": "brlapi__ignorekeyranges(3)", "description": "brlapi_keys – Reading key presses"}
+{"id": 315370, "section": "3", "name": "brlapi__ignorekeys", "url": "/docs/linux/man/3-brlapi__ignorekeys/", "title": "brlapi__ignorekeys(3)", "description": "brlapi_keys – Reading key presses"}
+{"id": 315371, "section": "3", "name": "brlapi__leaverawmode", "url": "/docs/linux/man/3-brlapi__leaverawmode/", "title": "brlapi__leaverawmode(3)", "description": "brlapi_driverspecific – Driver-Specific modes"}
 {"id": 315372, "section": "3", "name": "brlapi__leavettymode", "url": "/docs/linux/man/3-brlapi__leavettymode/", "title": "brlapi__leavettymode(3)", "description": "brlapi_tty – Entering & leaving tty mode"}
 {"id": 315373, "section": "3", "name": "brlapi__openconnection", "url": "/docs/linux/man/3-brlapi__openconnection/", "title": "brlapi__openconnection(3)", "description": "brlapi_connection – Connecting to BrlAPI"}
 {"id": 315374, "section": "3", "name": "brlapi__readkey", "url": "/docs/linux/man/3-brlapi__readkey/", "title": "brlapi__readkey(3)", "description": "brlapi_keys – Reading key presses"}
