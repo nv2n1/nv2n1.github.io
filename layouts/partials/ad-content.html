@@ -8,22 +8,21 @@
     slotMid    AdSense unit for the mid-content position (long pages)
     slotBottom AdSense unit for the after-content position
     slotCompact Optional AdSense unit for compact pages (defaults to slotBottom)
-    format     data-ad-format for the units ("rectangle" when empty)
+    format     data-ad-format for the units ("auto" when empty)
     intro      "synopsis" (Linux man pages: prefer the section break after
-               SYNOPSIS) or "paragraphs" (blog posts: after the second
+               SYNOPSIS) or "paragraphs" (blog posts: after the first
                paragraph)
 
   Placement:
     short   no ad
-    compact after-content unit only
+    compact eager unit near the intro (or after content if no intro cut)
     medium  intro unit, then the after-content unit
     long    intro unit, then a middle unit at the section break nearest
-            60% of the visible text, then the after-content unit
-  The intro unit sits in the top half of the text, at least a couple of
-  lines below the title (posts: right after the second paragraph). A
-  unit is dropped rather than placed too close to a neighbour. The
-  middle and after-content units load only when they near the viewport
-  (ad-init.html).
+            45% of the visible text, then the after-content unit
+  The intro unit sits in the top half of the text, right below the
+  opening paragraph (or SYNOPSIS on man pages). A unit is dropped rather
+  than placed too close to a neighbour. The middle and after-content
+  units load only when they near the viewport (ad-init.html).
 
   Cut positions are handled as whole prefixes of the content. Hugo's
   substr counts runes while split, len and replace count bytes, so byte
@@ -33,7 +32,7 @@
 {{ $p := .page }}
 {{ $c := $p.Content }}
 {{ $len := len $c }}
-{{ $minGap := 1200 }}
+{{ $minGap := 900 }}
 {{ $m1 := "\x02AD1\x03" }}
 {{ $m2 := "\x02AD2\x03" }}
 
@@ -49,16 +48,14 @@
 {{ end }}
 {{ $textLen := $tb }}
 
-{{/* Prefix after the second paragraph (posts; last resort for man pages). */}}
+{{/* Prefix after the first paragraph (or second if the first is very short). */}}
 {{ $ps := split $c "</p>" }}
 {{ $para := "" }}
-{{ if ge (len $ps) 3 }}
-  {{ $para = print (delimit (first 2 $ps) "</p>") "</p>" }}
-  {{ if and (lt (len (plainify $para)) 300) (ge (len $ps) 4) }}
-    {{ $para = print (delimit (first 3 $ps) "</p>") "</p>" }}
-  {{ end }}
-{{ else if eq (len $ps) 2 }}
+{{ if ge (len $ps) 2 }}
   {{ $para = print (delimit (first 1 $ps) "</p>") "</p>" }}
+  {{ if and (lt (len (plainify $para)) 100) (ge (len $ps) 3) }}
+    {{ $para = print (delimit (first 2 $ps) "</p>") "</p>" }}
+  {{ end }}
 {{ end }}
 
 {{/* Intro candidates for man pages: prefixes of the content, each with
@@ -123,11 +120,11 @@
   {{ $cut1 = $para }}
 {{ end }}
 
-{{/* Mid-content position: on long pages the section break nearest 60%
+{{/* Mid-content position: on long pages the section break nearest 45%
      of the text, provided it leaves enough text after the intro unit. */}}
 {{ $k := 0 }}
 {{ if and (eq .length "long") (ge $n 3) }}
-  {{ $target := div (mul $textLen 3) 5 }}
+  {{ $target := div (mul $textLen 9) 20 }}
   {{ $bestDiff := $textLen }}
   {{ range $i, $s := $sections }}
     {{ if and (ge $i 1) (le $i (sub $n 2)) }}
@@ -188,23 +185,33 @@
 {{ end }}
 
 {{ if or (eq .length "short") (eq .length "compact") (eq $cut1 "") }}
-  {{ $c }}
   {{ if eq .length "compact" }}
     {{ $compactSlot := .slotCompact | default .slotBottom }}
     {{ $compactLabel := cond (ne (.slotCompact | default "") "") "man-compact-bottom" "after-the-content-1" }}
-    {{ partial "ad.html" (dict "slot" $compactSlot "class" "ad-slot ad-in-content" "format" .format "fullWidth" "false" "lazy" true "label" $compactLabel) }}
-  {{ else if ne .length "short" }}
-    {{ partial "ad.html" (dict "slot" .slotBottom "class" "ad-slot ad-in-content" "format" .format "fullWidth" "false" "lazy" true "label" "after-the-content-1") }}
+    {{ if ne $cut1 "" }}
+      {{ $head | safeHTML }}
+      {{ partial "ad.html" (dict "slot" $compactSlot "class" "ad-slot ad-in-content" "format" .format "label" $compactLabel) }}
+      {{ $middle | safeHTML }}
+      {{ if ne $tail "" }}{{ $tail | safeHTML }}{{ end }}
+    {{ else }}
+      {{ $c }}
+      {{ partial "ad.html" (dict "slot" $compactSlot "class" "ad-slot ad-in-content" "format" .format "label" $compactLabel) }}
+    {{ end }}
+  {{ else }}
+    {{ $c }}
+    {{ if ne .length "short" }}
+      {{ partial "ad.html" (dict "slot" .slotBottom "class" "ad-slot ad-in-content" "format" .format "label" "after-the-content-1") }}
+    {{ end }}
   {{ end }}
 {{ else }}
   {{ $head | safeHTML }}
-  {{ partial "ad.html" (dict "slot" .slotTop "class" "ad-slot ad-in-content" "format" .format "fullWidth" "false" "label" "above-the-fold-1") }}
+  {{ partial "ad.html" (dict "slot" .slotTop "class" "ad-slot ad-in-content" "format" .format "label" "above-the-fold-1") }}
   {{ $middle | safeHTML }}
   {{ if and (not $skipMid) .slotMid }}
-    {{ partial "ad.html" (dict "slot" .slotMid "class" "ad-slot ad-in-content" "format" .format "fullWidth" "false" "lazy" true "label" "in-the-content-1") }}
+    {{ partial "ad.html" (dict "slot" .slotMid "class" "ad-slot ad-in-content" "format" .format "lazy" true "label" "in-the-content-1") }}
   {{ end }}
   {{ if ne $tail "" }}{{ $tail | safeHTML }}{{ end }}
   {{ if not $skipBottom }}
-    {{ partial "ad.html" (dict "slot" .slotBottom "class" "ad-slot ad-in-content" "format" .format "fullWidth" "false" "lazy" true "label" "after-the-content-1") }}
+    {{ partial "ad.html" (dict "slot" .slotBottom "class" "ad-slot ad-in-content" "format" .format "lazy" true "label" "after-the-content-1") }}
   {{ end }}
 {{ end }}

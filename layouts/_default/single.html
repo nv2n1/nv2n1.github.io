@@ -1,8 +1,22 @@
 {{ define "main" }}
+{{ $isHub := or (strings.HasSuffix .RelPermalink "-academy/") (strings.HasSuffix .RelPermalink "-path/") (strings.HasSuffix .RelPermalink "-hub/") }}
+{{ if $isHub }}
+  {{ $sections := split .Content "<h2" }}
+  {{ if ge (len $sections) 2 }}
+<article>
+{{ index $sections 0 | safeHTML }}
+{{ partial "ad.html" (dict "slot" "7135370395" "class" "ad-slot" "format" "auto" "label" "hub-bottom-1") }}
+{{ print "<h2" (delimit (after 1 $sections) "<h2") | safeHTML }}
+</article>
+  {{ else }}
 <article>
 {{ .Content }}
 </article>
-{{ if or (strings.HasSuffix .RelPermalink "-academy/") (strings.HasSuffix .RelPermalink "-path/") (strings.HasSuffix .RelPermalink "-hub/") }}
-{{ partial "ad.html" (dict "slot" "7135370395" "class" "ad-slot" "format" "rectangle" "lazy" true "label" "hub-bottom-1") }}
+{{ partial "ad.html" (dict "slot" "7135370395" "class" "ad-slot" "format" "auto" "label" "hub-bottom-1") }}
+  {{ end }}
+{{ else }}
+<article>
+{{ .Content }}
+</article>
 {{ end }}
 {{ end }}

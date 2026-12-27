@@ -25,7 +25,7 @@ $(document).ready(function() {
        style="display:block;width:100%"
        data-ad-client="ca-pub-5988258742963952"
        data-ad-slot="4712122667"
-       data-ad-format="rectangle"
+       data-ad-format="auto"
        data-full-width-responsive="true"></ins>
 </div>
 
@@ -63,7 +63,7 @@ $(document).ready(function() {
        style="display:block;width:100%"
        data-ad-client="ca-pub-5988258742963952"
        data-ad-slot="8448452066"
-       data-ad-format="rectangle"
+       data-ad-format="auto"
        data-full-width-responsive="true"></ins>
 </div>
 
