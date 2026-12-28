@@ -617,6 +617,7 @@ def render(sec, name, known, mode="update"):
     body = re.sub(r"<p>(?:\s|<br\s*/?>)+</p>", "", body)  # br-only paragraphs
     body = re.sub(r"<br\s*/?>\s*(<h[23]>)", r"\n\1", body)
     body = re.sub(r"(</pre>)\s*<br\s*/?>", r"\1", body)
+    body = fix_pod_heading_leaks(body)
     # drop the Ubuntu packaging version line, keep the license text
     body = re.sub(r"Packaged by Ubuntu \([^)]{0,60}\)\s*(<br\s*/?>\s*)?", "", body)
     body = re.sub(r"<dt>\s*</dt>", "", body)  # empty dt: dd attaches to prior dt
@@ -676,6 +677,12 @@ def render(sec, name, known, mode="update"):
               "url": f"/docs/linux/man/{main_sec}-{n}/", "description": desc}
     return fm, body, {"spec": f"{sec}:{name}", "status": mode,
                       "src": src, "description": desc}
+
+def fix_pod_heading_leaks(x):
+    # OpenSSL POD sources occasionally omit the blank line before =head1,
+    # causing pod2man to emit raw "=head1 <HEADING>" at the end of <pre><code>.
+    return re.sub(r"\n=head1\s+([A-Z][A-Z0-9 _-]{1,40})</code></pre>",
+                  r"</code></pre><h2>\1</h2>\n", x)
 
 def fix_name_dash(body):
     """mdoc .Nd and POSIX NAME lines render an em dash; the site's NAME line

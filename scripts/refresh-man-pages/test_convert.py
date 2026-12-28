@@ -611,6 +611,19 @@ class ReadSourceSoInclude(unittest.TestCase):
             "<p>See Custom Log Handlers.</p>",
         )
 
+    def test_fix_pod_heading_leaks(self):
+        html = (
+            "<pre><code>int OSSL_CMP_exec(void);\n"
+            "=head1 DESCRIPTION</code></pre><p>Body text.</p>"
+        )
+        self.assertEqual(
+            convert.fix_pod_heading_leaks(html),
+            "<pre><code>int OSSL_CMP_exec(void);</code></pre><h2>DESCRIPTION</h2>\n<p>Body text.</p>",
+        )
+        # Ordinary Pod::* prose referencing =head1 DESCRIPTION must stay untouched.
+        prose = "<p>Use <code>=head1 DESCRIPTION</code> in POD docs.</p>"
+        self.assertEqual(convert.fix_pod_heading_leaks(prose), prose)
+
 
 if __name__ == "__main__":
     unittest.main()
