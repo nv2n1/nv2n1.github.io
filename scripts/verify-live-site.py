@@ -195,7 +195,11 @@ class GuardrailRunner:
                 assert all(fmt == "auto" for _, fmt in ads), f"{path} expected all auto, got {ads}"
                 if any(slot == "3544342269" for slot, _ in ads):
                     assert "ad-lazy" in html.split("3544342269")[0].split("<ins")[-1], f"{path} slotBottom should be lazy"
-            return "<=2 auto ads"
+            tcp = self.get("/docs/linux/man/3-packet-transport-tcp/")
+            tcp_ads = extract_ads(tcp)
+            assert len(tcp_ads) == 2, f"3-packet-transport-tcp expected 2 ads, got {tcp_ads}"
+            assert all(fmt == "auto" for _, fmt in tcp_ads), f"3-packet-transport-tcp expected all auto, got {tcp_ads}"
+            return "<=2 auto ads (incl. 3-packet-transport-tcp)"
 
         def test_ads_long_posts():
             ecrypt = self.get("/setting-up-ecryptfs-in-linux/")
@@ -224,7 +228,15 @@ class GuardrailRunner:
             assert all(fmt == "auto" for _, fmt in mrcc_ads), f"expected all auto on mrcc, got {mrcc_ads}"
             first_ad_pos = mrcc.find("data-ad-slot")
             assert mrcc[:first_ad_pos].count("<blockquote") == mrcc[:first_ad_pos].count("</blockquote"), "mrcc top ad injected inside blockquote"
-            return "3 auto ads (incl. h3-only mrcc), JSON-LD, Chroma, ad-init"
+
+            bc = self.get("/docs/linux/man/1-bc/")
+            bc_ads = extract_ads(bc)
+            assert len(bc_ads) == 3, f"1-bc expected 3 ads, got {bc_ads}"
+            assert all(fmt == "auto" for _, fmt in bc_ads), f"expected all auto on 1-bc, got {bc_ads}"
+            mid_pos = bc.find("5987558224")
+            env_pos = bc.find("ENVIRONMENT VARIABLES")
+            assert mid_pos != -1 and env_pos != -1 and mid_pos < env_pos, "1-bc mid ad should appear before ENVIRONMENT VARIABLES"
+            return "3 auto ads (incl. h3-only mrcc, 1-bc), JSON-LD, Chroma, ad-init"
 
         def test_ads_bbeditor():
             bb = self.get("/tools/bbeditor/")

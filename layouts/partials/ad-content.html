@@ -128,19 +128,23 @@
     {{- end -}}
   {{- end -}}
 {{- end -}}
-{{- /* Fallback: prefix after the first top-level paragraph (or next if
-     under 100 chars), skipping </p> nested inside blockquotes, lists,
-     tables, details or pre blocks. */ -}}
+{{- /* Fallback: prefix after the first top-level paragraph (<= 75% of text;
+     or second if the first is under 100 visible chars and <= 50% of text),
+     skipping </p> nested inside blockquotes, lists, tables, details or pre
+     blocks. */ -}}
 {{- if eq $cut1 "" -}}
   {{- $ps := split $c "</p>" -}}
   {{- $para := "" -}}
   {{- $firstSafePara := "" -}}
   {{- $paraAcc := "" -}}
   {{- $openDepth := 0 -}}
+  {{- $safeCount := 0 -}}
+  {{- $paraDone := false -}}
+  {{- $maxFirstPara := div (mul $textLen 3) 4 -}}
   {{- $paraLimit := sub (len $ps) 1 -}}
   {{- if gt $paraLimit 10 -}}{{- $paraLimit = 10 -}}{{- end -}}
   {{- range $i, $seg := $ps -}}
-    {{- if and (eq $para "") (lt $i $paraLimit) -}}
+    {{- if and (not $paraDone) (lt $i $paraLimit) -}}
       {{- $piece := print $seg "</p>" -}}
       {{- $paraAcc = print $paraAcc $piece -}}
       {{- $opens := len (findRE "(?i)<(blockquote|ul|ol|li|dl|table|details|pre)[\\s>]" $piece) -}}
@@ -148,11 +152,23 @@
       {{- $openDepth = sub (add $openDepth $opens) $closes -}}
       {{- if lt $openDepth 0 -}}{{- $openDepth = 0 -}}{{- end -}}
       {{- if eq $openDepth 0 -}}
-        {{- if eq $firstSafePara "" -}}
-          {{- $firstSafePara = $paraAcc -}}
-        {{- end -}}
-        {{- if ge (len (plainify $paraAcc)) 100 -}}
-          {{- $para = $paraAcc -}}
+        {{- $safeCount = add $safeCount 1 -}}
+        {{- $t := len (plainify $paraAcc) -}}
+        {{- if eq $safeCount 1 -}}
+          {{- if le $t $maxFirstPara -}}
+            {{- $firstSafePara = $paraAcc -}}
+            {{- if or (ge $t 100) (gt $t $maxShare) -}}
+              {{- $para = $paraAcc -}}
+              {{- $paraDone = true -}}
+            {{- end -}}
+          {{- else -}}
+            {{- $paraDone = true -}}
+          {{- end -}}
+        {{- else -}}
+          {{- if le $t $maxShare -}}
+            {{- $para = $paraAcc -}}
+          {{- end -}}
+          {{- $paraDone = true -}}
         {{- end -}}
       {{- end -}}
     {{- end -}}
@@ -167,16 +183,19 @@
 
 {{- /* Mid-content position: on long pages find the break nearest 45% of
      the visible text that keeps at least $minGap visible chars on both
-     sides (after the intro unit and before the page end). Prefer <h2>
-     section breaks, falling back to <h3> breaks, then top-level </p>
-     breaks when no heading break satisfies the clearance. */ -}}
+     sides (after the intro unit and before the page end) and sits at or
+     before 75% of the visible text. Prefer <h2> section breaks, falling
+     back to <h3> breaks, then top-level </p> breaks when no heading break
+     satisfies the clearance. */ -}}
 {{- $pre2 := "" -}}
 {{- if and (eq .length "long") (ne $cut1 "") -}}
   {{- $target := div (mul $textLen 9) 20 -}}
   {{- $cut1Len := len $cut1 -}}
   {{- $cut1Text := len (plainify $cut1) -}}
   {{- $minPos := add $cut1Text $minGap -}}
+  {{- $maxMid := div (mul $textLen 3) 4 -}}
   {{- $maxPos := sub $textLen $minGap -}}
+  {{- if gt $maxPos $maxMid -}}{{- $maxPos = $maxMid -}}{{- end -}}
   {{- if le $minPos $maxPos -}}
     {{- if ge $n 2 -}}
       {{- $k := 0 -}}
