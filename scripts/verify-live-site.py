@@ -217,7 +217,14 @@ class GuardrailRunner:
 
             mig = self.get("/migrate-wordpress-to-github-pages/")
             assert "class=chroma" in mig or 'class="chroma"' in mig, "missing Chroma highlight classes"
-            return "3 auto ads, JSON-LD, Chroma, ad-init"
+
+            mrcc = self.get("/mrcc-a-distributed-c-compiler-system-on-mapreduce/")
+            mrcc_ads = extract_ads(mrcc)
+            assert len(mrcc_ads) == 3, f"mrcc (h3-only long post) expected 3 ads, got {mrcc_ads}"
+            assert all(fmt == "auto" for _, fmt in mrcc_ads), f"expected all auto on mrcc, got {mrcc_ads}"
+            first_ad_pos = mrcc.find("data-ad-slot")
+            assert mrcc[:first_ad_pos].count("<blockquote") == mrcc[:first_ad_pos].count("</blockquote"), "mrcc top ad injected inside blockquote"
+            return "3 auto ads (incl. h3-only mrcc), JSON-LD, Chroma, ad-init"
 
         def test_ads_bbeditor():
             bb = self.get("/tools/bbeditor/")
