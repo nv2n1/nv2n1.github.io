@@ -603,6 +603,47 @@ class ReadSourceSoInclude(unittest.TestCase):
             "foo, bar \u2013",
         )
 
+    def test_extract_description_collapses_long_alias_list_and_caps_length(self):
+        # 1. Giant OpenSSL-style comma-separated alias list (>220 chars) collapses
+        # to this page's symbol (preserving upstream casing) + summary.
+        aliases = [f"SYM_{i:03d}_func" for i in range(20)] + ["X509_ACERT_free", "X509_dup"]
+        html = f"<h2>NAME</h2><p>{', '.join(aliases)} - ASN1 object utilities</p>"
+        self.assertGreater(len(html), 220)
+        self.assertEqual(
+            convert.extract_description(html, "x509_acert_free"),
+            "X509_ACERT_free \u2013 ASN1 object utilities",
+        )
+
+        # 2. Alias list (>220 chars) without matching page name falls back to name.
+        self.assertEqual(
+            convert.extract_description(html, "other_sym"),
+            "other_sym \u2013 ASN1 object utilities",
+        )
+
+        # 3. Short alias list (<=220 chars) is preserved untouched.
+        short_html = "<h2>NAME</h2><p>foo, bar, baz - small helper group</p>"
+        self.assertEqual(
+            convert.extract_description(short_html, "foo"),
+            "foo, bar, baz \u2013 small helper group",
+        )
+
+        # 4. Long prose with en dash and no comma on left is not collapsed,
+        # and is word-boundary truncated with "..." to <= 220 chars.
+        prose_tail = " ".join(["description"] * 25)
+        prose_html = f"<h2>NAME</h2><p>mycmd - {prose_tail}</p>"
+        out = convert.extract_description(prose_html, "mycmd")
+        self.assertTrue(out.startswith("mycmd \u2013 description "))
+        self.assertTrue(out.endswith("..."))
+        self.assertLessEqual(len(out), 220)
+
+        # 5. Long dashless comma-separated list is truncated on a word boundary
+        # with no trailing comma before "...".
+        dashless = ", ".join([f"OSSL_CMP_LOG_SYMBOL_{i:02d}" for i in range(15)])
+        out_dashless = convert.extract_description(f"<p>{dashless}</p>", "ossl_cmp_log_symbol_00")
+        self.assertTrue(out_dashless.endswith("..."))
+        self.assertFalse(out_dashless.endswith(",..."))
+        self.assertLessEqual(len(out_dashless), 220)
+
     def test_clean_sphinx_local_anchors_gated_on_sphinx(self):
         html = "<p>See Custom Log Handlers &lt;#custom-log-handlers&gt;.</p>"
         self.assertEqual(convert.clean_external_artifacts(html, is_sphinx=False), html)

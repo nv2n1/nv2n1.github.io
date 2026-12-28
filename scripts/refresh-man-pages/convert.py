@@ -545,6 +545,42 @@ def _first_non_admonition_p(html_chunk):
     return ""
 
 
+MAX_DESCRIPTION_LEN = 220
+
+
+def collapse_description(text, name, max_len=MAX_DESCRIPTION_LEN):
+    """Keep front-matter and search-index descriptions concise.
+
+    When a NAME line lists many comma-separated aliases and exceeds max_len,
+    collapse the alias list to this page's own symbol (preserving upstream
+    casing from the alias list when present) followed by the summary. Apply
+    a word-boundary fallback cap if the description still exceeds max_len.
+    """
+    if len(text) <= max_len:
+        return text
+    if " \u2013 " in text:
+        left, right = text.split(" \u2013 ", 1)
+        if "," in left and name:
+            display_name = name
+            name_low = name.lower()
+            for tok in left.split(","):
+                tok_s = tok.strip()
+                if tok_s.lower() == name_low:
+                    display_name = tok_s
+                    break
+            right_s = right.strip()
+            text = f"{display_name} \u2013 {right_s}" if right_s else display_name
+    if len(text) > max_len:
+        cut = text[: max_len - 3]
+        if " " in cut:
+            trimmed = cut.rsplit(" ", 1)[0]
+            if trimmed:
+                cut = trimmed
+        cut = cut.rstrip(" ,;:-\u2013\u2014")
+        text = cut + "..."
+    return text
+
+
 def extract_description(body_html, name):
     m = re.search(r"<h2>\s*NAME\s*</h2>\s*<p>(.*?)</p>", body_html, re.S | re.I)
     if not m:
@@ -572,8 +608,8 @@ def extract_description(body_html, name):
             if not sent or _ADMONITION_LABEL_RE.match(sent):
                 continue
             if re.match(rf"{re.escape(name)}\b", sent, re.I):
-                return sent
-            return f"{name} \u2013 {sent}"
+                return collapse_description(sent, name)
+            return collapse_description(f"{name} \u2013 {sent}", name)
         return name
     text = re.sub(r"\s*<https?://[^>]+\.>", "", text)
     text = re.sub(r"\s+", " ", text).strip()
@@ -590,7 +626,8 @@ def extract_description(body_html, name):
         )
     # drop a dangling list comma before the dash (upstream man-pages typos,
     # e.g. "printf, ..., vdprintf, – formatted output conversion")
-    return re.sub(r",\s*\u2013", " \u2013", text)
+    text = re.sub(r",\s*\u2013", " \u2013", text)
+    return collapse_description(text, name)
 
 def url_name(name):
     return re.sub(r"[^A-Za-z0-9_-]+", "-", name).strip("-")

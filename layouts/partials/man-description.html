@@ -1,0 +1,40 @@
+{{- /* Collapse giant alias-list NAME lines and cap plain-text man descriptions. */ -}}
+{{- $max := 220 -}}
+{{- $desc := .Description | default "" -}}
+{{- if gt (len $desc) $max -}}
+  {{- if gt (strings.RuneCount $desc) $max -}}
+    {{- $parts := strings.Split $desc " – " -}}
+    {{- if gt (len $parts) 1 -}}
+      {{- $left := index $parts 0 -}}
+      {{- if strings.Contains $left "," -}}
+        {{- $name := .Params.name | default "" -}}
+        {{- if and .Title .Params.section -}}
+          {{- $tname := strings.TrimSuffix (printf "(%s)" .Params.section) .Title -}}
+          {{- if ne $tname .Title -}}
+            {{- $name = $tname -}}
+          {{- end -}}
+        {{- end -}}
+        {{- if $name -}}
+          {{- $right := strings.TrimSpace (delimit (after 1 $parts) " – ") -}}
+          {{- if $right -}}
+            {{- $desc = printf "%s – %s" $name $right -}}
+          {{- else -}}
+            {{- $desc = $name -}}
+          {{- end -}}
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
+    {{- if gt (strings.RuneCount $desc) $max -}}
+      {{- $cut := strings.Substr $desc 0 (sub $max 3) -}}
+      {{- if strings.Contains $cut " " -}}
+        {{- $trimmed := replaceRE `\s+\S*$` "" $cut -}}
+        {{- if $trimmed -}}
+          {{- $cut = $trimmed -}}
+        {{- end -}}
+      {{- end -}}
+      {{- $cut = strings.TrimRight " ,;:-–—" $cut -}}
+      {{- $desc = printf "%s..." $cut -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $desc -}}
