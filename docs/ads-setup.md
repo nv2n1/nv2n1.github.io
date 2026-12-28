@@ -50,9 +50,9 @@ Length tags are generated at CI build time (`.github/workflows/pages.yml`) into 
 |---|---|---|
 | `$maxShare` | `50%` of visible text | `slotTop` must sit in the top half of the page |
 | Intro (`synopsis`) | After `SYNOPSIS` (min `30` chars), else before `SYNOPSIS`, else after section 1/2 (`150` chars), else between first 2 `<pre>` blocks | Places `slotTop` cleanly on man pages |
-| Intro (`paragraphs`, `long` posts) | Before first `<h2>` if `>= 120` visible chars and `<= 50%` of text | Prevents `slotTop` from being pushed past tables/lists into `slotMid` |
-| Intro (`paragraphs`, fallback) | After 1st `</p>` (or 2nd `</p>` if `< 100` visible chars) | Higher blog intro placement for better viewability |
-| `$minGap` (mid-content) | `900` visible chars on both sides | Ensures `slotMid` (at `<h2>` nearest `45%` of text) has clearance from `slotTop` and `slotBottom` |
+| Intro (`paragraphs`, `long` posts) | Before first `<h2>` (or `<h3>` if no early `<h2>`) if `>= 120` visible chars and `<= 25%` of text | Keeps `slotTop` above the fold while preventing tables/lists from pushing it into `slotMid` |
+| Intro (`paragraphs`, fallback) | After 1st top-level `</p>` (`<= 75%` of text; or 2nd if `< 100` visible chars and `<= 50%` of text), skipping `</p>` inside `<blockquote>`, lists, tables, `<details>`, or `<pre>` | Higher blog intro placement without injecting slots inside container elements |
+| `$minGap` (mid-content) | `900` visible chars on both sides, capped at `<= 75%` of text | Picks the break nearest `45%` of text within `[$cut1 + 900, min(75%, end - 900)]`: prefers `<h2>`, falls back to `<h3>`, then top-level `</p>` |
 | `$minBottomGap` | `800` chars (`medium`) / `400` chars (`long`) | Prevents `slotBottom` from stacking right after `slotTop` (`$skipBottom` check) |
 
 ---
