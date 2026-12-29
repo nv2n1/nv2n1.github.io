@@ -40,14 +40,25 @@ Verification recomputes md from R, the public key and the message, checks every 
 
 ## Parameter sets
 
-| Parameter set | n | h | d | h′ | a | k | Category | Public key | Signature |
-|---|---|---|---|---|---|---|---|---|---|
-| SLH-DSA-SHA2-128s | 16 | 63 | 7 | 9 | 12 | 14 | 1 | 32 B | 7,856 B |
-| SLH-DSA-SHA2-128f | 16 | 66 | 22 | 3 | 6 | 33 | 1 | 32 B | 17,088 B |
-| SLH-DSA-SHA2-192s | 24 | 63 | 7 | 9 | 14 | 17 | 3 | 48 B | 16,224 B |
-| SLH-DSA-SHA2-192f | 24 | 66 | 22 | 3 | 8 | 33 | 3 | 48 B | 35,664 B |
-| SLH-DSA-SHA2-256s | 32 | 64 | 8 | 8 | 14 | 22 | 5 | 64 B | 29,792 B |
-| SLH-DSA-SHA2-256f | 32 | 68 | 17 | 4 | 9 | 35 | 5 | 64 B | 49,856 B |
+| Parameter set | Category | Public key | Signature |
+|---|---|---|---|
+| SLH-DSA-SHA2-128s | 1 | 32 B | 7,856 B |
+| SLH-DSA-SHA2-128f | 1 | 32 B | 17,088 B |
+| SLH-DSA-SHA2-192s | 3 | 48 B | 16,224 B |
+| SLH-DSA-SHA2-192f | 3 | 48 B | 35,664 B |
+| SLH-DSA-SHA2-256s | 5 | 64 B | 29,792 B |
+| SLH-DSA-SHA2-256f | 5 | 64 B | 49,856 B |
+
+Internal parameters for the same six sets:
+
+| Parameter set | n | h | d | h′ | a | k |
+|---|---|---|---|---|---|---|
+| SLH-DSA-SHA2-128s | 16 | 63 | 7 | 9 | 12 | 14 |
+| SLH-DSA-SHA2-128f | 16 | 66 | 22 | 3 | 6 | 33 |
+| SLH-DSA-SHA2-192s | 24 | 63 | 7 | 9 | 14 | 17 |
+| SLH-DSA-SHA2-192f | 24 | 66 | 22 | 3 | 8 | 33 |
+| SLH-DSA-SHA2-256s | 32 | 64 | 8 | 8 | 14 | 22 |
+| SLH-DSA-SHA2-256f | 32 | 68 | 17 | 4 | 9 | 35 |
 
 The signature size is n + k·(a+1)·n + d·(ℓ + h′)·n bytes: the randomizer, the FORS part and the hypertree part. Check 128s: 16 + 14·13·16 + 7·(35 + 9)·16 = 7,856. The `s` (small) variants use few layers of tall trees (d = 7, h′ = 9), which keeps the hypertree part small but forces the signer to build a whole height-9 tree per layer on every signature. The `f` (fast) variants use many layers of short trees (d = 22, h′ = 3), so each tree is cheap but every layer adds a WOTS+ signature. That is the whole trade: signing time versus signature size, at the same security level. SHAKE (Keccak-based) variants exist alongside the SHA-2 ones, with the same sizes. Security levels of 128, 192, and 256 bits reduce to standard hash function assumptions (second-preimage/target-collision resistance, PRF pseudorandomness, and interleaved target subset resilience of H_msg).
 
@@ -55,7 +66,7 @@ Each key pair may sign up to 2^64 messages, and the security categories are clai
 
 ### What it costs
 
-The hash counts follow the parameters. Verification is dominated by the WOTS+ chain walks (about d·ℓ·15/2 hash calls on average, plus the path hashes); because `f` has roughly three times as many hypertree layers d as `s` (22 versus 7 at 128- and 192-bit security), `f` does roughly three times as many chain walks and verifies noticeably slower than `s`, though both stay in the low milliseconds on a 2020s desktop core. Signing differs by more than an order of magnitude in the opposite direction, because the `s` variants compute hundreds of WOTS+ public keys per layer with the treehash algorithm while the `f` variants compute trees of 8 or 16 leaves (h′ = 3 for 128f and 192f, h′ = 4 for 256f), putting signing in the tens of milliseconds for `f` and in the hundreds of milliseconds for `s`.
+The hash counts follow the parameters. Verification is dominated by the WOTS+ chain walks (about d·ℓ·15/2 hash calls on average, plus the path hashes); because `f` has roughly three times as many hypertree layers d as `s` (22 versus 7 at 128- and 192-bit security), `f` does roughly three times as many chain walks and verifies noticeably slower than `s`, though both stay in the low milliseconds on a 2020s desktop core. Signing differs by more than an order of magnitude in the opposite direction, because the `s` variants compute hundreds of WOTS+ public keys per layer with the treehash algorithm while the `f` variants compute trees of 8 or 16 leaves (h′ = 3 for 128f and 192f, h′ = 4 for 256f). In the SPHINCS+ round-3.1 specification's Table 4 (reference implementation on Skylake, simple variants), signing takes 139M to 468M cycles for the `f` sets and 2.7B to 5.0B cycles for the `s` sets (roughly 45 to 160 ms and 0.9 to 1.7 s at 3 GHz, faster with AVX2 or SHA-NI), while verification takes 2.7M to 12M cycles (about 1 to 4 ms).
 
 ## Where it fits
 
@@ -67,7 +78,7 @@ The costs are real, though: 8 to 50 KB signatures stress TLS handshakes, and sig
 
 ## Security
 
-SLH-DSA's EUF-CMA security reduces to standard hash assumptions: the PRFs (PRF and PRF_msg) must be pseudorandom, the tweakable hashes must satisfy single-function multi-target target-collision resistance (SM-TCR) and decisional second-preimage resistance (SM-DSPR) (argued in the random oracle model for the simple variant), and H_msg must satisfy **interleaved target subset resilience (ITSR)**. Collision resistance is explicitly not required, which matters because quantum attacks weaken collision resistance to the cube root of the output size. The randomizer R exists for the ITSR step: an attacker who wants to steer a new message onto already-revealed FORS leaves in all k trees under the index chosen by H_msg cannot pick R in advance, and a fresh R per signature keeps each observed signature from becoming a reusable target.
+SLH-DSA's EUF-CMA security reduces to standard hash assumptions: the PRFs (PRF and PRF_msg) must be pseudorandom, the tweakable hashes must satisfy single-function multi-target target-collision resistance (SM-TCR) and decisional second-preimage resistance (SM-DSPR) (argued in the random oracle model for the simple variant), and H_msg must satisfy **interleaved target subset resilience (ITSR)**. Collision resistance is explicitly not required, which matters because quantum attacks weaken collision resistance to the cube root of the output size. The randomizer R serves two roles: hashing R together with the message derives both the leaf index and the FORS digest (making the index publicly verifiable and preventing an attacker from choosing a target index independently of the message), and a fresh R per signature keeps observed signatures from becoming reusable multi-target inputs for ITSR.
 
 FIPS 205 made two notable changes relative to the SPHINCS+ submission: it keeps only the "simple" variant (which drops the per-call PRF-generated bitmasks that "robust" XORed into tweakable hash inputs; H_msg is used in both), and it defines pure SLH-DSA with optional context strings alongside a pre-hash mode, HashSLH-DSA, while dropping the Haraka parameter sets. Unlike FIPS 204, FIPS 205 does not define an externalMu variant, because H_msg depends on the per-signature randomizer R derived inside signing.
 

@@ -25,7 +25,7 @@ The signature is a single curve point, and signing is deterministic: each messag
 
 A pairing is a map e: G1 × G2 → GT into a third group GT, a multiplicative subgroup of a finite field, that is bilinear, e(aP, bQ) = e(P, Q)^{ab}, and non-degenerate. BLS12-381 is a "pairing-friendly" curve constructed so that this map is efficiently computable (the optimal ate pairing) while the discrete logarithm problems in G1, G2 and GT all cost about 2^128. The name encodes the parameters: embedding degree 12, and a 381-bit base field. G1 lives in E(F_p), G2 in E′(F_p²) over a quadratic extension, and GT in F_p^12, which is why G2 points are large and pairings are expensive: a pairing is a Miller loop over elements of F_p^12 followed by a final exponentiation, and the exponentiation is the dominant cost.
 
-Verification is written as a product of pairings so that it needs one final exponentiation instead of two: e(-G, σ)·e(pk, H(m)) = 1. In practice the two Miller loops share work and the whole check takes on the order of a millisecond on a desktop core, roughly ten times an Ed25519 verification.
+Verification is written as a product of pairings so that it needs one final exponentiation instead of two: e(-G, σ)·e(pk, H(m)) = 1. In practice the two Miller loops are interleaved into a multi-pairing (sharing the F_p^12 squarings) and multiplied before a single final exponentiation, and the whole check takes on the order of a millisecond on a desktop core, roughly ten times an Ed25519 verification.
 
 ### Hashing to the curve
 

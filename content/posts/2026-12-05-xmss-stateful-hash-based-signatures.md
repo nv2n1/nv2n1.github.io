@@ -50,7 +50,7 @@ XMSS is **stateful**: the signer must persist the one-time leaf counter and neve
 RFC 8391 and SP 800-208 spell out the rules that make this safe in practice:
 
 - **Write before release.** The new index (q + 1) must be durable before the signature leaves the signer. If the device dies between the two events, index q is simply skipped and wasted, which is safe. In the reverse order, a crash after release but before the write would let q sign a second message.
-- **One active copy.** Backups, snapshots and clones of the private key are forbidden. The state is the key.
+- **One active copy per index range.** Naive backups, snapshots and clones of the private key are unsafe (and SP 800-208 restricts private keys to HSM boundaries). RFC 8391 Section 4.1.12 allows copies (for example, for load balancing or backups) only if the application guarantees that each index signs at most one message, such as by partitioning non-overlapping index ranges across devices.
 - **No help from verifiers.** A verifier that kept state could reject a reused index, but XMSS verifiers are stateless by design, so nothing on the verifying side can catch reuse. The signer is on its own.
 
 There is one more reason the state matters more here than in other schemes: every leaf secret derives from SK.seed, so a compromised state exposes every leaf, including the ones already used. [SLH-DSA (SPHINCS+)](/slh-dsa-sphincs-plus/) is the stateless answer to this: pseudo-random leaf selection removes the counter at the cost of much larger signatures.
@@ -73,7 +73,7 @@ XMSS is not a natural fit for multi-device wallets or blockchains where many cli
 
 ## Security
 
-XMSS is provably secure against existential forgery under chosen-message attack in the standard model, assuming the hash function is a PRF and second-preimage resistant, and the reduction has been extended to quantum adversaries. Nothing about the proof depends on collision resistance, for the same reason as in WOTS+: the address tweaks make every hash call in every chain a different function. The one caveat is operational rather than cryptographic: the proof assumes each leaf signs at most one message, which is exactly the property the state must enforce.
+XMSS is provably secure against existential forgery under chosen-message attack in the standard model under the assumptions in RFC 8391 Section 9.3: PRF is pseudorandom, F and H are multi-function multi-target second-preimage resistant (with the mild statistical condition that most images of F have at least two preimages), and H_msg is a multi-target extended-target-collision-resistant keyed hash function, with the reduction extended to quantum adversaries. Nothing about the proof depends on collision resistance, for the same reason as in WOTS+: the address tweaks make every hash call in every chain a different function. The one caveat is operational rather than cryptographic: the proof assumes each leaf signs at most one message, which is exactly the property the state must enforce.
 
 ## Further reading
 

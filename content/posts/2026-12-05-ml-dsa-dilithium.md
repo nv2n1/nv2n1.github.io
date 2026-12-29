@@ -63,17 +63,25 @@ Verification recomputes Â from ρ, μ from pk and the message, and c from c̃, 
 
 Two design choices look odd at first and are worth understanding, because they explain most of the parameter table.
 
-**Rejection sampling.** The response z = y + c·s₁ is the only place where the secret s₁ touches the signature. If the signer released every z, the tails of z would depend on s₁, and a lattice attack on a handful of signatures would recover the key. The check ‖z‖∞ < γ₁ - β guarantees that z - c·s₁ stays inside the sampling range for every possible s₁ and c, because ‖c·s₁‖∞ ≤ τη = β. The accepted z is therefore distributed independently of the secret, so the released signatures carry no information about s₁, and the number of rejected rounds is key-independent too. The price is the retry loop: FIPS 204 expects 4.25, 5.1 and 3.85 iterations on average for the three parameter sets, and that ratio is the main reason signing costs roughly three to five times as much as verification.
+**Rejection sampling.** The response z = y + c·s₁ is the only place where the secret s₁ touches the signature. If the signer released every z, the tails of z would depend on s₁, and a lattice attack on a handful of signatures would recover the key. The check ‖z‖∞ < γ₁ - β guarantees that z - c·s₁′ stays inside the sampling range of y for every candidate secret s₁′ and challenge c, because ‖c·s₁′‖∞ ≤ τη = β. The accepted z is therefore distributed independently of the secret, so the released signatures carry no information about s₁, and the number of rejected rounds is key-independent too. The price is the retry loop: FIPS 204 expects 4.25, 5.1 and 3.85 iterations on average for the three parameter sets, and that ratio is the main reason signing costs roughly three to five times as much as verification.
 
 **The hint.** The verifier holds only t₁, the top 10 bits of t, and never sees s₂ or t₀. Its reconstruction is A·z - c·t₁·2^13 = w - c·s₂ + c·t₀, which is close to w but not equal to it, so rounding it to multiples of 2γ₂ can land one step away from the signer's w₁. The hint is a sparse bit vector marking the coefficients where the two roundings disagree (one bit per coefficient, with no direction stored); UseHint checks the sign of r₀ = LowBits(w′) to decide whether to add or subtract 1 there. The bound ω caps how many corrections may be needed, which is what keeps the signature at a fixed length.
 
 ## Parameter sets
 
-| Parameter set | NIST security level | (k, ℓ) | η | τ | γ₁ | Public key | Signature | Private key | Expected loop iterations |
-|---|---|---|---|---|---|---|---|---|---|
-| ML-DSA-44 | Category 2 (~128-bit) | (4, 4) | 2 | 39 | 2^17 | 1,312 B | 2,420 B | 2,560 B | 4.25 |
-| ML-DSA-65 | Category 3 (~192-bit) | (6, 5) | 4 | 49 | 2^19 | 1,952 B | 3,309 B | 4,032 B | 5.1 |
-| ML-DSA-87 | Category 5 (~256-bit) | (8, 7) | 2 | 60 | 2^19 | 2,592 B | 4,627 B | 4,896 B | 3.85 |
+| Parameter set | NIST security level | Public key | Signature | Private key | Expected loop iterations |
+|---|---|---|---|---|---|
+| ML-DSA-44 | Category 2 (~128-bit) | 1,312 B | 2,420 B | 2,560 B | 4.25 |
+| ML-DSA-65 | Category 3 (~192-bit) | 1,952 B | 3,309 B | 4,032 B | 5.1 |
+| ML-DSA-87 | Category 5 (~256-bit) | 2,592 B | 4,627 B | 4,896 B | 3.85 |
+
+Internal parameters for the same three sets:
+
+| Parameter set | (k, ℓ) | η | τ | γ₁ | γ₂ | λ |
+|---|---|---|---|---|---|---|
+| ML-DSA-44 | (4, 4) | 2 | 39 | 2^17 | (q - 1)/88 | 128 |
+| ML-DSA-65 | (6, 5) | 4 | 49 | 2^19 | (q - 1)/32 | 192 |
+| ML-DSA-87 | (8, 7) | 2 | 60 | 2^19 | (q - 1)/32 | 256 |
 
 ML-DSA-65 is the common default and pairs with ML-KEM-768, the key encapsulation mechanism already deployed in TLS.
 
