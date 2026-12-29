@@ -1,7 +1,7 @@
 ---
 title: "BLS Signatures: Short, Pairing-Based, Aggregatable Signatures"
 date: 2026-12-05 15:00:00 +0000
-modified: 2026-12-05 15:00:00 +0000
+modified: 2026-12-29 13:40:00 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -21,6 +21,16 @@ BLS works in two elliptic-curve groups, G1 and G2, connected by a bilinear pairi
 
 The signature is a single curve point, and signing is deterministic: each message has exactly one valid signature per key. On the BLS12-381 curve that Ethereum adopted, a signature is 96 bytes (in G2) and a compressed public key is 48 bytes (in G1).
 
+### The pairing
+
+A pairing is a map e: G1 × G2 → GT into a third group GT, a multiplicative subgroup of a finite field, that is bilinear, e(aP, bQ) = e(P, Q)^{ab}, and non-degenerate. BLS12-381 is a "pairing-friendly" curve constructed so that this map is efficiently computable (the optimal ate pairing) while the discrete logarithm problems in G1, G2 and GT all cost about 2^128. The name encodes the parameters: embedding degree 12, and a 381-bit base field. G1 lives in E(F_p), G2 in E′(F_p²) over a quadratic extension, and GT in F_p^12, which is why G2 points are large and pairings are expensive: a pairing is a Miller loop over elements of F_p^12 followed by a final exponentiation, and the exponentiation is the dominant cost.
+
+Verification is written as a product of pairings so that it needs one final exponentiation instead of two: e(-G, σ)·e(pk, H(m)) = 1. In practice the two Miller loops share work and the whole check takes on the order of a millisecond on a desktop core, roughly ten times an Ed25519 verification.
+
+### Hashing to the curve
+
+BLS needs H(m) to be a point in G2, not a scalar. The map is hash-to-curve (RFC 9380): expand m to a field element with a domain-separated XOF, run the SSWU map to a point on the curve, and clear the cofactor to land in the order-r subgroup. The ciphersuite Ethereum uses is BLS12381G2_XMD:SHA-256_SSWU_RO_, and every signature is additionally bound to a domain separation tag, a string naming the protocol and the purpose. Ethereum keeps separate tags for deposits and for everything else, and prepends a domain (fork, chain, message type) to the message so a signature from one context cannot be replayed in another. Skipping the cofactor clearing, or forgetting the domain, produces points or signatures that fail to verify, or worse, verify where they should not.
+
 ## Aggregation
 
 Because pairing verification is multiplicative, signatures add:
@@ -28,11 +38,26 @@ Because pairing verification is multiplicative, signatures add:
 - For signatures over the same message, σ₁ + σ₂ + ... + σₙ verifies as one pairing check: e(G, Σσᵢ) = e(Σpkᵢ, H(m))
 - For distinct messages, the sum still verifies, but the check becomes e(G, Σσᵢ) = Π e(pkᵢ, H(mᵢ)), one pairing per message
 
+### The math
+
+For n signers over the same message, the aggregate signature σ = Σσᵢ verifies against the aggregate key pk = Σpkᵢ with a single pairing check, so verification cost does not grow with n at all. For distinct messages, the check Π e(pkᵢ, H(mᵢ)) = e(G, Σσᵢ) needs n Miller loops but still only one final exponentiation, which is the expensive part, so verifying an n-signature aggregate costs far less than n separate verifications. Either way the aggregate is one G2 point (96 bytes), regardless of n.
+
 This turns hundreds of signatures per committee into one. Ethereum's beacon chain aggregates validator attestations exactly this way; Chia and DFINITY (the Internet Computer) rely on BLS as well; drand builds threshold BLS on the same math for a different property, splitting one key across many nodes. Post-quantum schemes have no equivalent aggregation with anything near this efficiency, which is why Ethereum pairs BLS with a hash-based migration plan rather than a drop-in replacement.
 
 ## The rogue-key caveat
 
 Aggregation has a cost: an attacker can craft a public key that makes a forged aggregate verify. BLS deployments therefore require **proofs of possession** of secret keys at registration, or message augmentation that binds each signature to its owner's key. Any production system that aggregates BLS signatures must use one of these.
+
+The attack in one line: the attacker picks a scalar x, registers pk₂ = [x]G - pk₁, and can then "sign" on behalf of the pair (pk₁, pk₂) with σ = [x]H(m), because the aggregate key is [x]G. The IRTF BLS specification defines the two defenses as separate schemes with their own domain separation tags:
+
+- **Proof of possession**: every public key must arrive with a BLS signature, under that key, over a message containing the public key itself. A rogue key has no such signature.
+- **Message augmentation**: sign H(pk ‖ m) instead of H(m), so producing the attacker's share requires a signature that verifies under pk₂ on its own, which needs the secret key the attacker does not have.
+
+Ethereum's beacon chain relies on its deposit procedure for this: a validator is only activated with a BLS signature over a message that includes its own public key, which is the proof-of-possession pattern.
+
+### Threshold BLS
+
+BLS is the natural scheme for threshold signatures because signing is one scalar multiplication. Split the secret key into n shares with a t-of-n Shamir sharing, let t shareholders each produce σᵢ = skᵢ·H(m), and interpolate the shares with Lagrange coefficients in the exponent to get the unique σ = sk·H(m). Verifiers see an ordinary BLS signature against the group public key and never learn which nodes participated. drand's randomness beacon is this construction: each round's signature doubles as the random value, because the signature is deterministic and unpredictable until t nodes have contributed.
 
 ## Sizes and performance
 
@@ -40,9 +65,17 @@ Aggregation has a cost: an attacker can craft a public key that makes a forged a
 - Public key: 48 bytes (G1 compressed)
 - Verification is pairings, on the order of milliseconds each: heavier than ECDSA or [Ed25519](/ed25519-high-speed-eddsa-signatures/), with batch-verification tricks to soften it
 
+The orientation (keys in G1, signatures in G2) is a choice. Ethereum wants small public keys because validator keys appear in every committee list, so it accepts 96-byte signatures; systems that publish many signatures and few keys, such as drand, swap the groups and get 48-byte signatures at the price of 96-byte keys. Hashing into G1 is also cheaper than into G2, so the swapped orientation signs faster.
+
 ## The post-quantum clock
 
 BLS's pairing-friendly curves fall to Shor's algorithm like every other elliptic-curve scheme. Ethereum's December 2029 quantum-resistance deadline targets exactly these BLS credentials first, planning to replace them with hash-based signatures plus zero-knowledge aggregation rather than another pairing scheme.
+
+## Further reading
+
+- [BLS signatures](https://datatracker.ietf.org/doc/draft-irtf-cfrg-bls-signature/): the IRTF draft specifying the basic, message-augmentation and proof-of-possession schemes
+- [RFC 9380](https://www.rfc-editor.org/rfc/rfc9380): hash-to-curve, the map from messages to curve points
+- [Ethereum consensus specifications](https://github.com/ethereum/consensus-specs): the BLS12-381 usage, domain separation tags and aggregation rules of the beacon chain
 
 ## Related
 
