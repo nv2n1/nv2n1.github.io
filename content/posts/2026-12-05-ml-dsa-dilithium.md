@@ -57,7 +57,7 @@ Signing a formatted message M (see the signing modes section for how M is formed
    - κ ← κ + ℓ
 4. σ = (c̃, z, h).
 
-Verification recomputes Â from ρ, μ from pk and the message, and c from c̃, then computes w′ = A·z - c·t₁·2^13, recovers w₁′ ← UseHint(h, w′), and accepts if and only if ‖z‖∞ < γ₁ - β and H(μ ‖ w1Encode(w₁′), λ/4) = c̃.
+Verification recomputes Â from ρ, μ from pk and the message, and c from c̃, then computes w′ = A·z - c·t₁·2^13, recovers w₁′ ← UseHint(h, w′), and accepts if and only if h decodes validly with at most ω ones, ‖z‖∞ < γ₁ - β, and H(μ ‖ w1Encode(w₁′), λ/4) = c̃.
 
 ### Why the aborts and the hint exist
 
@@ -77,11 +77,11 @@ Two design choices look odd at first and are worth understanding, because they e
 
 Internal parameters for the same three sets:
 
-| Parameter set | (k, ℓ) | η | τ | γ₁ | γ₂ | λ |
-|---|---|---|---|---|---|---|
-| ML-DSA-44 | (4, 4) | 2 | 39 | 2^17 | (q - 1)/88 | 128 |
-| ML-DSA-65 | (6, 5) | 4 | 49 | 2^19 | (q - 1)/32 | 192 |
-| ML-DSA-87 | (8, 7) | 2 | 60 | 2^19 | (q - 1)/32 | 256 |
+| Parameter set | (k, ℓ) | η | τ | γ₁ | γ₂ | ω | λ |
+|---|---|---|---|---|---|---|---|
+| ML-DSA-44 | (4, 4) | 2 | 39 | 2^17 | (q - 1)/88 | 80 | 128 |
+| ML-DSA-65 | (6, 5) | 4 | 49 | 2^19 | (q - 1)/32 | 55 | 192 |
+| ML-DSA-87 | (8, 7) | 2 | 60 | 2^19 | (q - 1)/32 | 75 | 256 |
 
 ML-DSA-65 is the common default and pairs with ML-KEM-768, the key encapsulation mechanism already deployed in TLS.
 
@@ -91,7 +91,7 @@ The sizes follow directly from the parameters, which makes them easy to sanity c
 - Signature: λ/4 bytes (c̃) plus ℓ polynomials at 1 + log₂(γ₁) bits per coefficient (z) plus ω + k bytes for the hint, zero-padded to its maximum. FIPS 204 signatures have a fixed length per parameter set.
 - Private key: ρ, K and tr (128 bytes together) plus s₁, s₂ and t₀. An implementation may store only the 32-byte seed ξ and regenerate the rest when the key is loaded.
 
-Two more quantities are fixed by the table. β = τη is the largest possible ‖c·s₁‖∞, and γ₂ = (q - 1)/88 for ML-DSA-44 but (q - 1)/32 for the two larger sets, which is why ML-DSA-44 packs w₁ into 6 bits per coefficient and the others into 4. FIPS 204 Table 1 sets the collision strength λ of c̃ to 128, 192 and 256 bits (so c̃ is λ/4 = 32, 48 and 64 bytes); the expanded challenge polynomial c itself carries about 192, 225 and 257 bits of entropy (log₂(C(256, τ)·2^τ)).
+A few derived details from the table: β = τη is the largest possible ‖c·s₁‖∞; the two γ₂ values are why ML-DSA-44 packs w₁ into 6 bits per coefficient and the two larger sets into 4; and while c̃ has collision strength λ (giving λ/4 = 32, 48 and 64 bytes), the expanded challenge polynomial c itself carries about 192, 225 and 257 bits of entropy (log₂(C(256, τ)·2^τ)).
 
 ## Performance
 

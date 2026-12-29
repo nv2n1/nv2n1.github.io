@@ -22,7 +22,7 @@ The private key is a scalar d; the public key is the curve point Q = dG, where G
 
 The signature is the pair (r, s), 64 bytes for a 256-bit curve. Verification recomputes a point from Q, G, r, and s and checks its x-coordinate equals r.
 
-In full, verification computes w = s⁻¹ mod n, u₁ = h·w mod n, u₂ = r·w mod n, the point X = u₁G + u₂Q, and accepts if X ≠ ∞ and X.x mod n = r. The algebra behind it: from s = k⁻¹(h + rd) we get k = s⁻¹(h + rd) = u₁ + u₂d, so u₁G + u₂Q = (u₁ + u₂d)G = kG, the same point the signer started from.
+In full, verification first checks that 1 ≤ r, s < n (rejecting out-of-range or zero values before inverting), then computes w = s⁻¹ mod n, u₁ = h·w mod n, u₂ = r·w mod n, the point X = u₁G + u₂Q, and accepts if X ≠ ∞ and X.x mod n = r. The algebra behind it: from s = k⁻¹(h + rd) we get k = s⁻¹(h + rd) = u₁ + u₂d, so u₁G + u₂Q = (u₁ + u₂d)G = kG, the same point the signer started from.
 
 Two details the shorthand hides:
 

@@ -45,10 +45,10 @@ Verification needs no secret and no floating point: recompute c from the nonce a
 
 ## Parameter sets
 
-| Parameter set | NIST security level | n | Public key | Signature | Secret key |
+| Parameter set | NIST security level | n | Public key | Signature (padded) | Secret key |
 |---|---|---|---|---|---|
-| Falcon-512 (FN-DSA-512) | 1 (~128-bit) | 512 | 897 B | ~666 B | 1,281 B |
-| Falcon-1024 (FN-DSA-1024) | 5 (~256-bit) | 1024 | 1,793 B | ~1,280 B | 2,305 B |
+| Falcon-512 (FN-DSA-512) | 1 (~128-bit) | 512 | 897 B | 666 B | 1,281 B |
+| Falcon-1024 (FN-DSA-1024) | 5 (~256-bit) | 1024 | 1,793 B | 1,280 B | 2,305 B |
 
 At roughly two-thirds of a kilobyte, Falcon-512 signatures are about five times smaller than [ML-DSA-65](/ml-dsa-dilithium/) signatures. That gap drives most of its appeal: certificate chains, blockchain transactions, and embedded firmware all feel signature size directly.
 
@@ -66,7 +66,7 @@ Falcon signing is randomized anyway (fresh nonce and sampler randomness), so sig
 
 ### Where the standard is heading
 
-In September 2026 NIST's FIPS 206 team announced a change of plan on the NIST pqc-forum: the standard will specify fixed-point arithmetic for both key generation and signing, and will allow only that. The stated reason is new implementation work, notably a fixed-point Falcon presented at Crypto and Thomas Pornin's RAM-efficient implementation, both from 2026. If that holds, the floating-point sampler described above becomes the reference implementation's detail rather than the standardized one, and implementers should plan for fixed-point signing and verify the sampler's distribution statistically rather than trust the platform's FPU.
+In September 2026 NIST's FIPS 206 team announced a change of plan on the NIST pqc-forum: the standard plans to specify fixed-point arithmetic for signing (and for key generation as well, though the thread noted floating point could still easily be allowed for key generation). The stated reason is new implementation work, notably a fixed-point Falcon presented at Crypto and Thomas Pornin's RAM-efficient implementation, both from 2026. If that holds, the floating-point sampler described above becomes the reference implementation's detail rather than the standardized one, and implementers should plan for fixed-point signing and verify the sampler's distribution statistically rather than trust the platform's FPU.
 
 ## Where it fits
 
