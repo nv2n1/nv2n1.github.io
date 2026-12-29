@@ -27,7 +27,7 @@ jobs:
       - name: Build site with Hugo
         uses: peaceiris/actions-hugo@v3
         with:
-          hugo-version: 'latest'
+          hugo-version: '0.173.2'
       # Tag man pages short/medium/long by body word count; the layouts use
       # the tag to place the ad units (short pages carry none). Data file is
       # generated, not committed.
