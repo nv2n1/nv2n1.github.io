@@ -83,6 +83,7 @@ Recount instead of incrementing blindly; counts have gone stale before:
 ## Writing style
 
 - No em dashes. Use commas, colons, parentheses or plain hyphens.
+- No manual `**On this page:**` inline TOC lines in posts; `layouts/posts/single.html` renders the collapsible table of contents automatically.
 - Keep it simple; do not repeat content; link to canonical pages
   instead of duplicating them.
 - Date-stamp time-sensitive claims (prices, versions, benchmarks) and

@@ -24,6 +24,9 @@ MAN_MD_RE = re.compile(r"^man-src/([^/]+)/([^/]+)/([^/]+)\.md$")
 POST_MD_RE = re.compile(r"^content/posts/(\d{4}-\d{2}-\d{2})-(.+)\.md$")
 MAN_HREF_RE = re.compile(r'href="(/docs/linux/man/[^"#?]+)"')
 STATE_FILE_RE = re.compile(r"^scripts/refresh-man-pages/refresh-state/bulk-[^/]+\.state$")
+INLINE_TOC_RE = re.compile(
+    r"(?im)^\s*(?:\*\*|__|\*|_)?on this page(?::(?:\*\*|__|\*|_)?|(?:\*\*|__|\*|_)?\s*:)"
+)
 
 
 def _git(repo, *args):
@@ -315,6 +318,12 @@ def check_blog_posts(repo, changed_items, now_utc=None):
 
         if "\u2014" in text:
             errors.append(f"{rel}: contains em dash (U+2014); use comma, colon, or hyphen")
+
+        if INLINE_TOC_RE.search(text):
+            errors.append(
+                f"{rel}: contains manual 'On this page:' inline TOC; "
+                "layouts/posts/single.html renders the table of contents automatically"
+            )
 
         try:
             fm, _ = validate.parse_front_matter(text)
