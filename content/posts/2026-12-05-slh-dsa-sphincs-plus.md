@@ -20,7 +20,7 @@ Because the selection is pseudo-random, the signer never has to remember which o
 
 ### The pieces, from the bottom up
 
-The public key is two n-byte values, PK.seed and PK.root, where n is 16, 24 or 32 depending on the security level. Every hash in the scheme is a "tweakable" hash that takes an address (which tree, which leaf, which chain, which chain step) and PK.seed as public tweak. The six functions are the chain function F, the 2-to-1 node hash H, the Merkle tree hash T_ℓ, the message hash H_msg, and two PRFs. In the SHA2 parameter sets, n = 16 uses SHA-256 for all six; n = 24 and 32 use SHA-256 for F, H and T_ℓ and SHA-512 for H_msg and the PRFs. The SHAKE sets use SHAKE256 throughout.
+The public key is two n-byte values, PK.seed and PK.root, where n is 16, 24 or 32 depending on the security level. Every hash in the scheme is a "tweakable" hash that takes an address (which tree, which leaf, which chain, which chain step) and PK.seed as public tweak. The six functions are the chain function F, the 2-to-1 node hash H, the Merkle tree hash T_ℓ, the message hash H_msg, PRF, and PRF_msg. In the SHA2 parameter sets, n = 16 uses SHA-256 for all six; n = 24 and 32 use SHA-256 for F and PRF, and SHA-512 for H, T_ℓ, H_msg and PRF_msg. The SHAKE sets use SHAKE256 throughout.
 
 **WOTS+** signs one value with ℓ chains of 15 steps each. The chain length depends on n: ℓ = 35 at n = 16, 51 at n = 24 and 67 at n = 32 (the [WOTS+ post](/winternitz-one-time-signatures-wots-plus/) derives this).
 
@@ -30,10 +30,10 @@ The public key is two n-byte values, PK.seed and PK.root, where n is 16, 24 or 3
 
 ### Signing and verification
 
-1. R ← PRF(PK.seed, SK.seed ‖ M) in the deterministic variant, or n fresh random bytes in the hedged variant.
+1. R ← PRF_msg(SK.prf, opt_rand, M), where opt_rand is PK.seed in the deterministic variant and n fresh random bytes in the hedged variant.
 2. md ← H_msg(R ‖ PK.seed ‖ PK.root ‖ M): the message digest.
-3. The first h bits of md give idx, the index of the bottom-layer tree. The next k·a bits are the FORS message. Sign it with FORS at idx to get SIG_FORS and the FORS root.
-4. Sign the FORS root with the WOTS+ key at leaf idx of the bottom tree, then sign that tree's root with the next layer, and so on up to the top: d WOTS+ signatures and d authentication paths, together SIG_HT.
+3. The digest is sliced on byte boundaries and masked: first the FORS message (⌈k·a/8⌉ bytes, k·a bits), then idx_tree (h - h′ bits, selecting the bottom-layer tree), then idx_leaf (h′ bits, selecting the leaf within that tree). Sign the FORS message with FORS at (idx_tree, idx_leaf) to get SIG_FORS and the FORS root.
+4. Sign the FORS root with the WOTS+ key at leaf idx_leaf of the bottom tree idx_tree, then sign that tree's root with the next layer, and so on up to the top: d WOTS+ signatures and d authentication paths, together SIG_HT.
 5. σ = (R, SIG_FORS, SIG_HT).
 
 Verification recomputes md from R, the public key and the message, checks every FORS path and WOTS+ chain up to PK.root, and accepts if the top root matches. The verifier needs no state and never learns which leaves have been used before.
@@ -55,7 +55,7 @@ Each key pair may sign up to 2^64 messages, and the security categories are clai
 
 ### What it costs
 
-The hash counts follow the parameters. Verification is roughly the same for the `s` and `f` variants at a given level: a few thousand hash calls (about d·ℓ·15 for the chains, plus the path hashes), dominated by the WOTS+ chain walks. Signing differs by more than an order of magnitude between them, because the `s` variants compute hundreds of WOTS+ public keys per layer with the treehash algorithm while the `f` variants compute trees of only 8 leaves. On a 2020s desktop core that puts signing in the tens of milliseconds for `f` and in the hundreds of milliseconds for `s`, with verification in the low milliseconds.
+The hash counts follow the parameters. Verification is dominated by the WOTS+ chain walks (about d·ℓ·15/2 hash calls on average, plus the path hashes); because `f` has roughly three times as many hypertree layers d as `s` (22 versus 7 at 128- and 192-bit security), `f` does roughly three times as many chain walks and verifies noticeably slower than `s`, though both stay in the low milliseconds on a 2020s desktop core. Signing differs by more than an order of magnitude in the opposite direction, because the `s` variants compute hundreds of WOTS+ public keys per layer with the treehash algorithm while the `f` variants compute trees of only 8 leaves, putting signing in the tens of milliseconds for `f` and in the hundreds of milliseconds for `s`.
 
 ## Where it fits
 
@@ -69,7 +69,7 @@ The costs are real, though: 8 to 50 KB signatures stress TLS handshakes, and sig
 
 SLH-DSA's EUF-CMA security reduces to three properties of the hash functions: the PRFs must be indistinguishable from random, the chain and node hashes must be second-preimage resistant, and H_msg must be preimage resistant, all in multi-function, multi-target forms. Collision resistance is explicitly not required, which matters because quantum attacks weaken collision resistance to the cube root of the output size. The randomizer R exists for the preimage step: an attacker who wants to steer a new message onto leaves the signer has already revealed must find a message that hashes to a given index and FORS message under an R chosen in advance, and a fresh R per signature keeps each observed signature from becoming a reusable target.
 
-FIPS 205 made two changes relative to the SPHINCS+ submission: it keeps only the "simple" variant, in which H_msg is always applied, and drops the slower "robust" variant whose extra security argument was heuristic; and it adds a pre-hash mode, HashSLH-DSA, together with an externalMu variant for hardware modules, mirroring FIPS 204.
+FIPS 205 made two notable changes relative to the SPHINCS+ submission: it keeps only the "simple" variant (which drops the per-call PRF-generated bitmasks that "robust" XORed into tweakable hash inputs; H_msg is used in both), and it defines pure SLH-DSA with optional context strings alongside a pre-hash mode, HashSLH-DSA, while dropping the Haraka parameter sets. Unlike FIPS 204, FIPS 205 does not define an externalMu variant, because H_msg depends on the per-signature randomizer R derived inside signing.
 
 ## Further reading
 

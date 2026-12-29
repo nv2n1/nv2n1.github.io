@@ -18,7 +18,7 @@ FN-DSA lives in NTRU lattices rather than the module lattices behind [ML-DSA](/m
 
 ### The NTRU lattice
 
-Everything lives in R = Z[X]/(X^n + 1) with n = 512 or 1024, and in R_q with q = 12289 = 12·2^10 + 1. The modulus is the smallest prime of the form k·2^n + 1 at either ring degree, which makes the NTT complete, and it is deliberately small: large enough to defeat hybrid and trivial short-vector attacks, small enough to stay clear of the overstretched-NTRU attacks that weaken NTRU instantiations with a large q.
+Everything lives in R = Z[X]/(X^n + 1) with n = 512 or 1024, and in R_q with q = 12289 = 12·2^10 + 1. The modulus is the smallest prime of the form k·2n + 1 at either ring degree, which makes the NTT complete, and it is deliberately small: large enough to defeat hybrid and trivial short-vector attacks, small enough to stay clear of the overstretched-NTRU attacks that weaken NTRU instantiations with a large q.
 
 The secret key is four small polynomials f, g, F, G that satisfy the NTRU equation f·G - g·F = q over R. The public key is the single polynomial h = g·f⁻¹ mod q. Together they define the NTRU lattice
 
@@ -38,10 +38,10 @@ Key generation is the floating-point heavy step (8.6 ms for Falcon-512 and 27 ms
 
 1. Pick a 40-byte random nonce r and map SHAKE256(r ‖ m) to a polynomial c with coefficients uniform in Z_q, using 16-bit chunks and rejection sampling.
 2. Compute a preimage of (c, 0) under the public basis, then run fast Fourier sampling: a recursive, FFT-based discrete Gaussian sampler that uses the floating-point Gram-Schmidt orthogonalization of B to draw the coefficients of s = (s₁, s₂) one Gram-Schmidt vector at a time. The result satisfies s₁ + s₂·h ≡ c (mod q) with both parts short, and it is distributed as a discrete Gaussian of standard deviation σ = 165.74 (n = 512) or 168.39 (n = 1024) over the coset of L_h that contains (c, 0).
-3. Check ‖(s₁, s₂)‖² ≤ ⌊β²⌋, with ⌊β²⌋ = 34,034,726 for Falcon-512 and 70,265,242 for Falcon-1024. On failure, resample with the same nonce. The bound is 1.1 times the expected squared norm, so rejections are rare: the specification's own bound puts them below one in ten thousand for Falcon-512 and far lower for Falcon-1024.
+3. Check ‖(s₁, s₂)‖² ≤ ⌊β²⌋, with ⌊β²⌋ = 34,034,726 for Falcon-512 and 70,265,242 for Falcon-1024. On failure, resample with the same nonce. The bound is 1.1 times the expected Euclidean norm (1.21 times the expected squared norm), so rejections are rare: the specification's own bound puts them below one in ten thousand for Falcon-512 and far lower for Falcon-1024.
 4. Output the nonce and a compressed encoding of s₂ only. The verifier recomputes s₁ = c - s₂·h mod q, so half of the vector never leaves the signer.
 
-Verification needs no secret and no floating point: recompute c from the nonce and the message, recompute s₁ with two polynomial multiplications, and accept if and only if the squared norm is within ⌊β²⌋. That is why FN-DSA verification is among the fastest post-quantum verifications available (about 28,000 per second for Falcon-512 and 13,700 for Falcon-1024 with the reference code on the same i5), which suits systems that verify many signatures per second.
+Verification needs no secret and no floating point: recompute c from the nonce and the message, recompute s₁ with one polynomial multiplication (s₂·h), and accept if and only if the squared norm is within ⌊β²⌋. That is why FN-DSA verification is among the fastest post-quantum verifications available (about 28,000 per second for Falcon-512 and 13,700 for Falcon-1024 with the reference code on the same i5), which suits systems that verify many signatures per second.
 
 ## Parameter sets
 

@@ -20,7 +20,7 @@ The signature sizes stay small: a WOTS+ signature (~2.1 KB) plus an authenticati
 
 ### Key generation in detail
 
-RFC 8391 fixes n = 32 (SHA-256 or SHAKE256 output) and w = 16, so every WOTS+ leaf has ℓ = 67 chains of 15 steps. The parameter sets are named `XMSS-SHA2_h_256` and `XMSS-SHAKE_h_256` for h ∈ {10, 16, 20}; the trailing 256 is the hash output size in bits, which yields about 128 bits of security against a quantum adversary.
+RFC 8391 fixes w = 16 and specifies parameter sets for both n = 32 (trailing `256`: `XMSS-SHA2_h_256` with SHA-256 and `XMSS-SHAKE_h_256` with SHAKE128; SP 800-208 later added `SHAKE256_256` sets) and n = 64 (trailing `512`: `XMSS-SHA2_h_512` with SHA-512 and `XMSS-SHAKE_h_512` with SHAKE256) for h ∈ {10, 16, 20}. The rest of this section walks through the common n = 32 case, where every WOTS+ leaf has ℓ = 67 chains of 15 steps and the 256-bit hash output yields about 128 bits of security against a quantum adversary.
 
 1. Draw two n-byte seeds, SK.seed for the WOTS+ secret values and SK.prf for message randomization, plus a public seed PK.seed, and set the index q to 0.
 2. For each leaf index i in 0 … 2^h - 1, derive the 67 chain secrets with a PRF keyed by SK.seed over the leaf's address, push each through 15 chain steps with the address and step as tweak, and hash the 67 chain ends to a leaf. The address is a 32-byte structure naming the layer, the tree and the leaf, so the same seed yields different keys at every leaf.
@@ -32,7 +32,7 @@ The expensive part is that all 2^h leaves are hashed at key generation. That is 
 
 To sign message M with the current index q:
 
-1. rand ← PRF(SK.prf, toByte(q, 32) ‖ M); M′ ← H_msg(rand ‖ toByte(q, 32) ‖ root ‖ M). The index is inside the hashed input, so a signature is bound to the leaf that produced it.
+1. rand ← PRF(SK.prf, toByte(q, 32)); M′ ← H_msg(rand ‖ root ‖ toByte(q, n), M). The index is inside the hashed input, so a signature is bound to the leaf that produced it.
 2. Sign M′ with the WOTS+ key of leaf q.
 3. Compute the authentication path: the h sibling nodes needed to recompute the root from leaf q.
 4. Increment q, persist the state, then release the signature.
@@ -57,11 +57,11 @@ There is one more reason the state matters more here than in other schemes: ever
 
 ### Multi-tree XMSS
 
-XMSS^MT stacks d layers of trees, each of height h/d. A leaf on the bottom layer signs a message; a leaf on layer i signs the root of a tree on layer i - 1. Trees on the upper layers are generated on demand, so key generation no longer hashes 2^h leaves up front and the per-signature cost stays near that of a single small tree. The price is a signature of d WOTS+ parts and d authentication paths, roughly d times the single-tree size. RFC 8391 specifies only single-tree XMSS; XMSS^MT is described in the research papers behind it.
+XMSS^MT stacks d layers of trees, each of height h/d. A leaf on the bottom layer signs a message; a leaf on layer i signs the root of a tree on layer i - 1. Only the top tree (layer d - 1) is built at key generation to produce PK.root; lower-layer trees are generated on demand, so key generation no longer hashes 2^h leaves up front and the per-signature cost stays near that of a single small tree. The price is a signature of d WOTS+ parts and d authentication paths, roughly d times the single-tree size. RFC 8391 specifies both single-tree XMSS and XMSS^MT (Section 4.2, with OID parameter sets in Section 5.4).
 
 ### LMS
 
-SP 800-208 approves a second stateful scheme, LMS (RFC 8554), which uses the same Merkle-tree-over-one-time-keys structure with a simpler Winternitz variant and SHA-256 as its only hash family. LMS trees may be up to height 25, and the HSS multi-tree variant goes higher still. Implementations are typically smaller than XMSS's because there is no address scheme to get wrong.
+SP 800-208 approves a second stateful scheme, LMS (RFC 8554), which uses the same Merkle-tree-over-one-time-keys structure with a simpler Winternitz variant. RFC 8554 specifies SHA-256 as its only hash family; SP 800-208 also approves SHAKE256 (and truncated 192-bit variants of both) for LMS and HSS. LMS trees may be up to height 25, and the HSS multi-tree variant goes higher still. Implementations are typically smaller than XMSS's because there is no address scheme to get wrong.
 
 ## Where it fits
 

@@ -26,7 +26,7 @@ In full, verification computes w = s⁻¹ mod n, u₁ = h·w mod n, u₂ = r·w 
 
 Two details the shorthand hides:
 
-- **Hash truncation.** h is the leftmost log₂ n bits of the hash, not the full digest reduced mod n. FIPS 186-5 specifies the truncation. Bitcoin hashes the serialized transaction with double SHA-256 and Ethereum uses Keccak-256, but the signature arithmetic is the same.
+- **Hash truncation.** h is the leftmost ⌈log₂ n⌉ bits of the hash (when the digest is longer than the bit length of n), not the full digest reduced mod n. FIPS 186-5 specifies the truncation. Bitcoin hashes the serialized transaction with double SHA-256 and Ethereum uses Keccak-256, but the signature arithmetic is the same.
 - **The inverse.** Signing needs one modular inversion (k⁻¹) per signature, which is why ECDSA signing is slower than EdDSA signing on comparable curves. Verification needs another inversion (s⁻¹) and two scalar multiplications, which the standard trick computes as one interleaved double-scalar multiplication.
 
 ### Why a reused nonce reveals the key
@@ -51,17 +51,17 @@ The modern mitigation is RFC 6979 deterministic nonces, which derive k from the 
 
 ### How the lattice attacks work
 
-Knowing the top few bits of k for a handful of signatures is a Hidden Number Problem. Each signature gives the relation sᵢ·kᵢ ≡ hᵢ + rᵢ·d (mod n) in which kᵢ = 2^t·aᵢ + bᵢ with bᵢ known and aᵢ small, so the unknowns d, a₁, …, a_m are all small relative to n and fall out of a short vector in the lattice spanned by these relations, which LLL or BKZ will find. Nguyen and Shparlinski formalized the attack in 2003. Breitner and Heninger's 2019 "Biased Nonce Sense" measured how far it scales: a few known bits per nonce across a few hundred signatures suffice, and they recovered keys from signatures produced by buggy implementations on several blockchains. The lesson is that the nonce must be not only unreused but unbiased, and that no deterministic derivation should be weakened to save randomness.
+Knowing the top few bits of k for a handful of signatures is a Hidden Number Problem. Each signature gives the relation sᵢ·kᵢ ≡ hᵢ + rᵢ·d (mod n) in which kᵢ = bᵢ·2^ℓ + aᵢ with bᵢ known and aᵢ bounded by B = 2^ℓ (small relative to n). The private key d itself is not small relative to n, so the lattice scales the d column by B/n; then (a₁, …, a_m, d·B/n, B) is a short vector in the lattice spanned by these relations, which LLL or BKZ will find. Nguyen and Shparlinski formalized the attack in 2003. Breitner and Heninger's 2019 "Biased Nonce Sense" measured how far it scales: a few known bits per nonce across a few hundred signatures suffice, and they recovered keys from signatures produced by buggy implementations on several blockchains. The lesson is that the nonce must be not only unreused but unbiased, and that no deterministic derivation should be weakened to save randomness.
 
 ### RFC 6979 in one paragraph
 
-RFC 6979 turns HMAC-SHA-256 into a deterministic generator seeded with the private key and the message hash. It loops: compute a candidate k, accept it if it lies in [1, n - 1], otherwise update the HMAC state and try again. The result is indistinguishable from a random nonce to anyone without the key, and identical for the same key and message. libsecp256k1, used by Bitcoin Core, follows RFC 6979 and additionally mixes in auxiliary randomness when the caller provides it, so that a fault in the deterministic path cannot produce two related nonces.
+RFC 6979 turns HMAC with the chosen hash (for example, HMAC-SHA-256) into a deterministic generator seeded with the private key and the message hash. It loops: compute a candidate k, accept it if it lies in [1, n - 1], otherwise update the HMAC state and try again. The result is indistinguishable from a random nonce to anyone without the key, and identical for the same key and message. libsecp256k1, used by Bitcoin Core, follows RFC 6979 and additionally mixes in auxiliary randomness when the caller provides it, so that a fault in the deterministic path cannot produce two related nonces.
 
 ## Sizes and malleability
 
 A secp256k1 signature is 64 bytes (two 32-byte scalars), and the compressed public key is 33 bytes. The raw scheme is malleable: (r, s) and (r, n−s) are both valid signatures for the same message, which let third parties mutate Bitcoin transaction IDs until Bitcoin Core adopted the low-s rule, first proposed in BIP 62, as a relay policy in 2015 (SegWit later took signatures out of the transaction ID entirely). Ethereum's EIP-2 adopted the same low-s rule at Homestead in 2016.
 
-On the wire the two scalars usually travel DER-encoded, which adds 6 to 8 bytes of ASN.1 structure and makes the signature 70 to 72 bytes; that is the "signature length" one sees in Bitcoin transactions and TLS. The recovery identifier (one or two bits) that Ethereum appends is what lets a verifier reconstruct the public key from a signature without an account record: of the candidate points it could be, only one matches the address.
+On the wire the two scalars usually travel DER-encoded, which adds 6 to 8 bytes of ASN.1 structure and makes the signature 70 to 72 bytes; that is the "signature length" one sees in Bitcoin transactions and TLS. The recovery identifier (one or two bits) that Ethereum appends tells `ecrecover` which of the candidate curve points R was used, so a verifier directly reconstructs the single public key (and derives the sender address) from a signature without needing a separate account record.
 
 ### Curves
 

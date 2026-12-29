@@ -49,7 +49,7 @@ Signing a formatted message M (see the signing modes section for how M is formed
 2. ρ″ ← H(K ‖ rnd ‖ μ, 64): a fresh private seed per signature. rnd is random in hedged mode and all zeros in deterministic mode.
 3. Loop with counter κ until a candidate passes every check:
    - y ← ExpandMask(ρ″, κ): coefficients uniform in [-γ₁ + 1, γ₁]
-   - w₁ ← HighBits(A·y): the commitment, rounded to multiples of 2γ₂
+   - w ← A·y; w₁ ← HighBits(w): the commitment, rounded to multiples of 2γ₂
    - c̃ ← H(μ ‖ w1Encode(w₁), λ/4); c ← SampleInBall(c̃): a polynomial with exactly τ coefficients equal to +1 or -1 and the rest 0
    - z ← y + c·s₁; r₀ ← LowBits(w - c·s₂)
    - reject if ‖z‖∞ ≥ γ₁ - β or ‖r₀‖∞ ≥ γ₂ - β
@@ -63,9 +63,9 @@ Verification recomputes Â from ρ, μ from pk and the message, and c from c̃, 
 
 Two design choices look odd at first and are worth understanding, because they explain most of the parameter table.
 
-**Rejection sampling.** The response z = y + c·s₁ is the only place where the secret s₁ touches the signature. If the signer released every z, the tails of z would depend on s₁, and a lattice attack on a handful of signatures would recover the key. The check ‖z‖∞ < γ₁ - β guarantees that y - c·s₁ stays inside the sampling range for every possible s₁ and c, because ‖c·s₁‖∞ ≤ τη = β. The accepted z is therefore distributed independently of the secret, so the released signatures carry no information about s₁, and the number of rejected rounds is key-independent too. The price is the retry loop: FIPS 204 expects 4.25, 5.1 and 3.85 iterations on average for the three parameter sets, and that ratio is the main reason signing costs about three times as much as verification.
+**Rejection sampling.** The response z = y + c·s₁ is the only place where the secret s₁ touches the signature. If the signer released every z, the tails of z would depend on s₁, and a lattice attack on a handful of signatures would recover the key. The check ‖z‖∞ < γ₁ - β guarantees that z - c·s₁ stays inside the sampling range for every possible s₁ and c, because ‖c·s₁‖∞ ≤ τη = β. The accepted z is therefore distributed independently of the secret, so the released signatures carry no information about s₁, and the number of rejected rounds is key-independent too. The price is the retry loop: FIPS 204 expects 4.25, 5.1 and 3.85 iterations on average for the three parameter sets, and that ratio is the main reason signing costs about three times as much as verification.
 
-**The hint.** The verifier holds only t₁, the top 10 bits of t, and never sees s₂ or t₀. Its reconstruction is A·z - c·t₁·2^13 = w - c·s₂ + c·t₀, which is close to w but not equal to it, so rounding it to multiples of 2γ₂ can land one step away from the signer's w₁. The hint is a sparse bit vector that marks the coefficients where the two roundings disagree and in which direction; UseHint adds or subtracts 1 there. The bound ω caps how many corrections may be needed, which is what keeps the signature at a fixed length.
+**The hint.** The verifier holds only t₁, the top 10 bits of t, and never sees s₂ or t₀. Its reconstruction is A·z - c·t₁·2^13 = w - c·s₂ + c·t₀, which is close to w but not equal to it, so rounding it to multiples of 2γ₂ can land one step away from the signer's w₁. The hint is a sparse bit vector marking the coefficients where the two roundings disagree (one bit per coefficient, with no direction stored); UseHint checks the sign of r₀ = LowBits(w′) to decide whether to add or subtract 1 there. The bound ω caps how many corrections may be needed, which is what keeps the signature at a fixed length.
 
 ## Parameter sets
 
@@ -80,10 +80,10 @@ ML-DSA-65 is the common default and pairs with ML-KEM-768, the key encapsulation
 The sizes follow directly from the parameters, which makes them easy to sanity check:
 
 - Public key: 32 bytes (ρ) plus k polynomials of 256 coefficients at 10 bits each (t₁), that is 32 + 320k.
-- Signature: λ/4 bytes (c̃) plus ℓ polynomials at 1 + log₂(γ₁ - 1) bits per coefficient (z) plus ω + k bytes for the hint, zero-padded to its maximum. FIPS 204 signatures have a fixed length per parameter set.
+- Signature: λ/4 bytes (c̃) plus ℓ polynomials at 1 + log₂(γ₁) bits per coefficient (z) plus ω + k bytes for the hint, zero-padded to its maximum. FIPS 204 signatures have a fixed length per parameter set.
 - Private key: ρ, K and tr (128 bytes together) plus s₁, s₂ and t₀. An implementation may store only the 32-byte seed ξ and regenerate the rest when the key is loaded.
 
-Two more quantities are fixed by the table. β = τη is the largest possible ‖c·s₁‖∞, and γ₂ = (q - 1)/88 for ML-DSA-44 but (q - 1)/32 for the two larger sets, which is why ML-DSA-44 packs w₁ into 6 bits per coefficient and the others into 4. The challenge c̃ carries 192, 225 and 257 bits of entropy (log₂ of the number of weight-τ polynomials, plus τ for the signs), which is the "collision strength" λ in FIPS 204's table.
+Two more quantities are fixed by the table. β = τη is the largest possible ‖c·s₁‖∞, and γ₂ = (q - 1)/88 for ML-DSA-44 but (q - 1)/32 for the two larger sets, which is why ML-DSA-44 packs w₁ into 6 bits per coefficient and the others into 4. FIPS 204 Table 1 sets the collision strength λ of c̃ to 128, 192 and 256 bits (so c̃ is λ/4 = 32, 48 and 64 bytes); the expanded challenge polynomial c itself carries about 192, 225 and 257 bits of entropy (log₂(C(256, τ)·2^τ)).
 
 ## Performance
 

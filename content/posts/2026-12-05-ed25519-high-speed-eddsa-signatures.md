@@ -36,21 +36,21 @@ The 64-byte SHA-512(seed) output is split in half. The first 32 bytes become the
 
 ### Verification, the cofactor equation, and strictness
 
-RFC 8032 does not check [S]B = R + [k]A directly. It checks the cofactored equation
+RFC 8032 specifies the cofactored verification equation
 
     [8][S]B = [8]R + [8][k]A
 
-which is cheaper to evaluate correctly and accepts every signature an honest signer produces. The cofactored check deliberately discards any small-subgroup component of R. An attacker cannot exploit that to alter someone else's signature, because changing R changes the challenge k and the attacker cannot recompute S. A signer, however, can produce several distinct valid signatures for the same message by adding a torsion point to R and recomputing S, which breaks the "one signature per message" property that some protocols assume; those protocols should use the non-cofactored equation, as the "strict" verification variants do. RFC 8032 separately requires rejecting S ≥ L and non-canonical encodings of R and A, which closes the only malleability available to outsiders: adding a multiple of L to S.
+and explicitly notes (Section 5.1.7) that it is sufficient, though not required, to instead check [S]B = R + [k]A. The cofactored check deliberately discards any small-subgroup component of R, and an outsider cannot exploit that to alter someone else's signature, because changing R changes the challenge k and the attacker cannot recompute S. Even under the non-cofactored equation, a dishonest signer can still produce arbitrarily many distinct valid signatures for the same message simply by picking a random nonce r instead of the deterministic hash. What strict verification (using the non-cofactored check and rejecting small-order A) actually prevents are consensus splits between cofactored and non-cofactored verifiers when a torsion point is added to R, and arbitrary forgeries under a malicious small-order public key A (where [8][k]A = 0). RFC 8032 separately requires rejecting S ≥ L and non-canonical encodings of R and A, which closes the only malleability available to outsiders: adding a multiple of L to S.
 
 ### Variants
 
-RFC 8032 defines two more modes. Ed25519ctx binds a context string of up to 255 bytes into both hashes, so one key can be used in different protocols without signatures being interchangeable. Ed25519ph signs SHA-512(M) instead of M, which exists for hardware tokens that must not stream a large message through the signing circuit; it must not be used for small messages, because the prehash is then just a weaker hash. The same document specifies Ed448 over the Goldilocks curve with SHAKE256 for a higher security level.
+RFC 8032 defines two more modes. Ed25519ctx binds a context string of up to 255 bytes into both hashes, so one key can be used in different protocols without signatures being interchangeable. Ed25519ph signs SHA-512(M) instead of M, which exists for hardware tokens that must not stream a large message through the signing circuit; it should not be used when streaming M is feasible, because pre-hashing loses collision resilience (a SHA-512 collision on M transfers a signature, whereas pure Ed25519 hashes R ‖ A ‖ M). The same document specifies Ed448 over the Goldilocks curve with SHAKE256 for a higher security level.
 
 ## Deterministic by design
 
 The nonce r comes from hashing the prefix and the message, not from a random number generator. That removes the entire class of catastrophic nonce-reuse failures that plague [ECDSA](/ecdsa-elliptic-curve-digital-signature-algorithm/): no RNG, no bias, no repeated nonces. Two signatures of the same message are identical, which is also convenient for reproducible builds and tests.
 
-Determinism has one cost worth knowing: a fault attacker who can perturb the computation of r on a device and obtain a second signature on the same message gets the same kind of two-equation key recovery that ECDSA suffers from nonce reuse. A signer that faces fault attacks should verify its own signature before releasing it, which is cheap and catches the standard fault patterns.
+Determinism has one cost worth knowing: because r is identical across two signing runs on the same message, a fault attacker who perturbs the second hash k = SHA-512(R, A, M) (or M or A after R has been computed) gets two equations S = r + k·a and S′ = r + k′·a with the same r and different challenges, recovering the secret scalar directly via a = (S - S′)·(k - k′)⁻¹ mod L. A signer that faces fault attacks should verify its own signature before releasing it, which is cheap and catches the standard fault patterns.
 
 ## Sizes and speed
 
