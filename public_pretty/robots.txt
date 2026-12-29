@@ -1,5 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://www.systutorials.com/sitemap.xml
-Sitemap: https://www.systutorials.com/docs/sitemap.xml
