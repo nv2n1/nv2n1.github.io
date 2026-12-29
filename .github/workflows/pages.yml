@@ -27,7 +27,7 @@ jobs:
       - name: Build site with Hugo
         uses: peaceiris/actions-hugo@v3
         with:
-          hugo-version: 'latest'
+          hugo-version: '0.173.2'
       # Tag man pages short/medium/long by body word count; the layouts use
       # the tag to place the ad units (short pages carry none). Data file is
       # generated, not committed.
@@ -35,10 +35,8 @@ jobs:
       # Same length tags for blog posts.
       - run: python3 scripts/gen-post-page-length.py content/posts data
       - run: hugo --minify
-      # Chunked sitemap index for the ~56k man pages (over the 50k single-file limit)
+      # Chunked sitemap index for the ~73k man pages (over the 50k single-file limit)
       - run: python3 scripts/gen-man-sitemap.py public/docs public/docs
-      # Build chunked full-text search index for /search/
-      - run: npx --yes pagefind@1 --site public --exclude-selectors "header.site,footer.site,.keep-reading,.crumbs,.ad-slot"
       # Pages serves the Actions artifact without Jekyll processing, so this
       # is only a guard in case the Pages source ever flips to a branch.
       - run: touch public/.nojekyll

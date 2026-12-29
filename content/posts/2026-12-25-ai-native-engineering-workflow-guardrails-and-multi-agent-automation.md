@@ -1,7 +1,7 @@
 ---
 title: "AI-Native Engineering in Practice: Pipelines, Guardrails, Security Controls, and Multi-Agent Review"
 date: 2026-12-25 07:30:00 +0000
-modified: 2026-12-25 07:30:00 +0000
+modified: 2026-12-29 14:18:15 +0000
 author: "Eric Ma"
 authors: [zma]
 layout: post
@@ -61,7 +61,7 @@ Every change follows the same six-stage lifecycle, whether it is a single blog p
            |
            v
 6. Merge, Build & Post-Deploy Verification (pages.yml + verify-live-site.py)
-   Hugo --minify + chunked sitemaps + Pagefind index -> GitHub Pages -> 14 live checks
+   Hugo --minify + chunked sitemaps -> GitHub Pages -> 14 live checks
 ```
 
 ### Contract-First Repository Instructions (`AGENTS.md` and Skills)
@@ -151,8 +151,9 @@ On merge to `main`, `.github/workflows/pages.yml` builds and publishes the produ
 1. Generates dynamic length tags (`short`, `compact`, `medium`, `long`) for man pages and blog posts so ad density stays proportional to content length.
 2. Builds the site with `hugo --minify`.
 3. Generates a chunked sitemap index (`scripts/gen-man-sitemap.py`) to stay under search engines' 50,000-URL single-sitemap limit.
-4. Builds a chunked client-side search index with Pagefind (`npx pagefind@1`), excluding headers, footers, `.keep-reading` sections, breadcrumbs, and ad slots.
-5. Deploys the built artifact to GitHub Pages.
+4. Deploys the built artifact to GitHub Pages.
+
+Site search is not a build step: `/search/` embeds Google Programmable Search.
 
 ### Layer 4: Post-Deploy Live-Site Verification (`verify-live-site.py`)
 
