@@ -63,7 +63,7 @@ Verification recomputes Â from ρ, μ from pk and the message, and c from c̃, 
 
 Two design choices look odd at first and are worth understanding, because they explain most of the parameter table.
 
-**Rejection sampling.** The response z = y + c·s₁ is the only place where the secret s₁ touches the signature. If the signer released every z, the tails of z would depend on s₁, and a lattice attack on a handful of signatures would recover the key. The check ‖z‖∞ < γ₁ - β guarantees that z - c·s₁ stays inside the sampling range for every possible s₁ and c, because ‖c·s₁‖∞ ≤ τη = β. The accepted z is therefore distributed independently of the secret, so the released signatures carry no information about s₁, and the number of rejected rounds is key-independent too. The price is the retry loop: FIPS 204 expects 4.25, 5.1 and 3.85 iterations on average for the three parameter sets, and that ratio is the main reason signing costs about three times as much as verification.
+**Rejection sampling.** The response z = y + c·s₁ is the only place where the secret s₁ touches the signature. If the signer released every z, the tails of z would depend on s₁, and a lattice attack on a handful of signatures would recover the key. The check ‖z‖∞ < γ₁ - β guarantees that z - c·s₁ stays inside the sampling range for every possible s₁ and c, because ‖c·s₁‖∞ ≤ τη = β. The accepted z is therefore distributed independently of the secret, so the released signatures carry no information about s₁, and the number of rejected rounds is key-independent too. The price is the retry loop: FIPS 204 expects 4.25, 5.1 and 3.85 iterations on average for the three parameter sets, and that ratio is the main reason signing costs roughly three to five times as much as verification.
 
 **The hint.** The verifier holds only t₁, the top 10 bits of t, and never sees s₂ or t₀. Its reconstruction is A·z - c·t₁·2^13 = w - c·s₂ + c·t₀, which is close to w but not equal to it, so rounding it to multiples of 2γ₂ can land one step away from the signer's w₁. The hint is a sparse bit vector marking the coefficients where the two roundings disagree (one bit per coefficient, with no direction stored); UseHint checks the sign of r₀ = LowBits(w′) to decide whether to add or subtract 1 there. The bound ω caps how many corrections may be needed, which is what keeps the signature at a fixed length.
 
@@ -89,7 +89,7 @@ Two more quantities are fixed by the table. β = τη is the largest possible �
 
 All ML-DSA arithmetic is integer-only polynomial multiplication via the Number Theoretic Transform. There is no floating point and no discrete Gaussian sampling, which makes implementations straightforward to harden against timing side channels. That is the main reason NIST selected it as the default signature: [FN-DSA (Falcon)](/falcon-fn-dsa/) produces smaller signatures but is considerably harder to implement securely. Key generation, signing, and verification all complete in tens to hundreds of microseconds on commodity CPUs, and the 1,952-byte public key of ML-DSA-65 fits comfortably in an X.509 certificate.
 
-As a concrete data point, the Dilithium team's 2021 benchmarks on one Skylake core gave, for the ML-DSA-65 parameters, 256k cycles for key generation, 529k cycles for signing and 179k cycles for verification with the AVX2 implementation, and 544k / 2,349k / 522k cycles with the portable C reference. At 3 GHz that is roughly 0.06 to 0.17 ms for verification and 0.18 to 0.8 ms for signing. Expect the sign-to-verify ratio of about 3 to 1 on any correct implementation; it is the rejection loop, since each iteration costs about as much as a verification.
+As a concrete data point, the Dilithium team's 2021 benchmarks on one Skylake core gave, for the ML-DSA-65 parameters, 256k cycles for key generation, 529k cycles for signing and 179k cycles for verification with the AVX2 implementation, and 544k / 2,349k / 522k cycles with the portable C reference. At 3 GHz that is roughly 0.06 to 0.17 ms for verification and 0.18 to 0.8 ms for signing. Expect signing to cost roughly 3 to 5 times verification depending on the implementation (3:1 for the AVX2 numbers above, 4.5:1 for the portable C reference): each rejection-loop iteration is cheaper than a full verification because Â, μ and the NTTs of s₁, s₂ and t₀ are computed once outside the loop.
 
 ## Signing modes
 
@@ -99,9 +99,10 @@ In FIPS 204 terms the difference is exactly one input: rnd, the 32-byte value ha
 
 FIPS 204 also fixes what gets hashed into μ:
 
-- Pure ML-DSA formats the message as M = 00 ‖ len(ctx) ‖ ctx ‖ msg, where ctx is an optional context string of at most 255 bytes. This is the only mode for general use.
+- Pure ML-DSA formats the message as M = 00 ‖ len(ctx) ‖ ctx ‖ msg, where ctx is an optional context string of at most 255 bytes. This is the recommended mode for general use.
 - HashML-DSA, the pre-hash variant, hashes the message first with PH, formats it with the prefix 01, and targets hardware tokens that should not stream a large payload through twice.
-- externalMu-ML-DSA lets a separate module compute μ and hand the 64-byte representative to the signer. It is the variant typically exposed by FIPS 140 modules.
+
+FIPS 204 also allows μ to be computed outside the signing module ("external μ") and passed directly to ML-DSA.Sign_internal, which produces byte-identical signatures that verify normally; HSMs and KMSs commonly expose this interface.
 
 ## Security
 

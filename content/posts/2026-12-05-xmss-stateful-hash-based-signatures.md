@@ -26,7 +26,7 @@ RFC 8391 fixes w = 16 and specifies parameter sets for both n = 32 (trailing `25
 2. For each leaf index i in 0 … 2^h - 1, derive the 67 chain secrets with a PRF keyed by SK.seed over the leaf's address, push each through 15 chain steps with the address and step as tweak, and hash the 67 chain ends to a leaf. The address is a 32-byte structure naming the layer, the tree and the leaf, so the same seed yields different keys at every leaf.
 3. Build the Merkle tree over the 2^h leaves and publish the root together with PK.seed as the public key.
 
-The expensive part is that all 2^h leaves are hashed at key generation. That is instant at h = 10, takes a few seconds at h = 16 (65,536 leaves, about 66 million hash calls) and minutes at h = 20. After key generation the private key needs only the seeds, the root and the index; the tree is rebuilt incrementally by the treehash algorithm with a handful of cached nodes, so the stored state stays around a hundred bytes.
+The expensive part is that all 2^h leaves are hashed at key generation. That is instant at h = 10, takes a few seconds at h = 16 (65,536 leaves: about 66 million chain steps, or roughly 200 million hash calls in RFC 8391 since each step runs two PRFs for the key and bitmask plus F, on top of the L-trees and the Merkle tree) and minutes at h = 20. The minimal RFC 8391 private key holds only the index, seeds and root (132 bytes at n = 32), but signing with only that must recompute the authentication path from all 2^h leaves; practical signers keep BDS traversal state of O(h) cached nodes, which is a few KB at h = 20.
 
 ### Signing and the index
 
@@ -49,7 +49,7 @@ XMSS is **stateful**: the signer must persist the one-time leaf counter and neve
 
 RFC 8391 and SP 800-208 spell out the rules that make this safe in practice:
 
-- **Write before release.** The new index must be durable before the signature leaves the signer. If the device dies between the two events, the signature is discarded and the same index is reused for a different message, which is safe; the reverse order is not.
+- **Write before release.** The new index (q + 1) must be durable before the signature leaves the signer. If the device dies between the two events, index q is simply skipped and wasted, which is safe. In the reverse order, a crash after release but before the write would let q sign a second message.
 - **One active copy.** Backups, snapshots and clones of the private key are forbidden. The state is the key.
 - **No help from verifiers.** A verifier that kept state could reject a reused index, but XMSS verifiers are stateless by design, so nothing on the verifying side can catch reuse. The signer is on its own.
 

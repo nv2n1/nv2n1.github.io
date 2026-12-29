@@ -28,7 +28,7 @@ Curve25519 in twisted Edwards form is -x² + y² = 1 + d·x²·y² over the fiel
 
     L = 2^252 + 27742317777372353535851937790883648493
 
-and the curve has cofactor 8 (its quadratic twist has cofactor 4). Both constants are deliberately small and simple, which is the nothing-up-my-sleeve part of the design. Operationally, p fits in four or eight machine words with room for carries, and L being about 2^252 means a 512-bit SHA-512 output is reduced mod L with negligible bias, so the nonce r and the challenge are effectively uniform.
+and the curve has cofactor 8 (its quadratic twist has cofactor 4). Both constants are deliberately small and simple, which is the nothing-up-my-sleeve part of the design. Operationally, p = 2^255 - 19 makes reduction a multiply-by-19 and fits five 51-bit limbs (or ten 25.5-bit limbs) with room for carries, and L being about 2^252 means a 512-bit SHA-512 output is reduced mod L with negligible bias, so the nonce r and the challenge are effectively uniform.
 
 ### Key derivation and clamping
 
@@ -63,7 +63,7 @@ Signing is one scalar multiplication and verification is a double scalar multipl
 
 ## Where it is used
 
-Solana signs every transaction with Ed25519. OpenSSH has generated Ed25519 keys by default since version 9.5 (2023). TLS 1.3, newer certificate transparency logs, and package managers adopted it for the same reasons: small, fast, and hard to misuse. WireGuard uses the same curve for key exchange, not for signatures.
+Solana signs every transaction with Ed25519. OpenSSH has generated Ed25519 keys by default since version 9.5 (2023). TLS 1.3, newer certificate transparency logs, and package managers adopted it for the same reasons: small, fast, and hard to misuse.
 
 The same curve also serves as the Montgomery curve for X25519 key exchange (used by TLS 1.3 and WireGuard), which is why "Curve25519" appears in both contexts. The Montgomery shape gives the fast, constant-time x-only ladder that key exchange wants, and the Edwards shape gives the complete formulas that signatures want; they are the same group written in two coordinate systems.
 

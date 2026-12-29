@@ -28,8 +28,8 @@ a lattice of dimension 2n that contains every rotation of the short vectors (g, 
 
 ### Key generation
 
-1. Sample f and g with independent Gaussian coefficients of standard deviation σ_{f,g} = 1.17·sqrt(q/(2n)), about 4.05 for n = 512 and 2.87 for n = 1024, rejecting f whenever it is not invertible modulo q.
-2. Solve f·G - g·F = q for (F, G), then reduce (F, G) against the lattice spanned by (g, -f) and its rotations until the Gram-Schmidt norm of the basis B is at most 1.17·sqrt(q). This is a Babai-style reduction done in floating point, and it is what makes signing fast later.
+1. Sample f and g with independent Gaussian coefficients of standard deviation σ_{f,g} = 1.17·sqrt(q/(2n)), about 4.05 for n = 512 and 2.87 for n = 1024, rejecting f whenever it is not invertible modulo q. Check the Gram-Schmidt norm bound γ = max(‖(g, -f)‖, ‖(q·f̄/(f·f̄ + g·ḡ), q·ḡ/(f·f̄ + g·ḡ))‖) and restart if γ > 1.17·sqrt(q).
+2. Solve f·G - g·F = q for (F, G), then Babai size-reduce (F, G) against the lattice spanned by (g, -f) and its rotations. This runs to completion in floating point and is what makes signing fast later.
 3. Compute h = g·f⁻¹ mod q and publish it.
 
 Key generation is the floating-point heavy step (8.6 ms for Falcon-512 and 27 ms for Falcon-1024 with the reference implementation on an i5-8259U), but it runs once per key.
@@ -37,7 +37,7 @@ Key generation is the floating-point heavy step (8.6 ms for Falcon-512 and 27 ms
 ### Signing
 
 1. Pick a 40-byte random nonce r and map SHAKE256(r ‖ m) to a polynomial c with coefficients uniform in Z_q, using 16-bit chunks and rejection sampling.
-2. Compute a preimage of (c, 0) under the public basis, then run fast Fourier sampling: a recursive, FFT-based discrete Gaussian sampler that uses the floating-point Gram-Schmidt orthogonalization of B to draw the coefficients of s = (s₁, s₂) one Gram-Schmidt vector at a time. The result satisfies s₁ + s₂·h ≡ c (mod q) with both parts short, and it is distributed as a discrete Gaussian of standard deviation σ = 165.74 (n = 512) or 168.39 (n = 1024) over the coset of L_h that contains (c, 0).
+2. Compute t = (c, 0)·B⁻¹ in FFT representation using the secret basis, then run fast Fourier sampling: a recursive, FFT-based discrete Gaussian sampler that uses the floating-point Gram-Schmidt orthogonalization of B to draw the coefficients of s = (s₁, s₂) one Gram-Schmidt vector at a time. The result satisfies s₁ + s₂·h ≡ c (mod q) with both parts short, and it is distributed as a discrete Gaussian of standard deviation σ = 165.74 (n = 512) or 168.39 (n = 1024) over the coset of L_h that contains (c, 0).
 3. Check ‖(s₁, s₂)‖² ≤ ⌊β²⌋, with ⌊β²⌋ = 34,034,726 for Falcon-512 and 70,265,242 for Falcon-1024. On failure, resample with the same nonce. The bound is 1.1 times the expected Euclidean norm (1.21 times the expected squared norm), so rejections are rare: the specification's own bound puts them below one in ten thousand for Falcon-512 and far lower for Falcon-1024.
 4. Output the nonce and a compressed encoding of s₂ only. The verifier recomputes s₁ = c - s₂·h mod q, so half of the vector never leaves the signer.
 
@@ -62,7 +62,7 @@ The difficulty is signing. Computing the discrete Gaussian over FFT values needs
 
 The deeper issue is that the GPV security argument only holds if the signature distribution really is Gaussian. The fast Fourier sampler works with per-level centers and standard deviations computed in double precision; the specification asks for a combined error below 2^-46 to lose no security and measures about 2^-40 in the reference implementation with 53-bit doubles, a gap it argues is harmless. An implementation that uses single precision, rounds more aggressively, or lets a fused multiply-add or an x87 quirk flip one comparison produces a subtly biased sampler. Biased Gaussian samples over a lattice leak the secret basis through their Gram-Schmidt norms, and Fouque, Kirchner, Tibouchi, Wallet and Yu showed how to turn that leakage into key recovery. So the sampler must be both constant-time and distribution-correct, and the second property has to be tested statistically, not just by checking that signatures verify.
 
-Floating point also makes Falcon non-deterministic across platforms: the same key and message give different, equally valid, signatures on different CPUs, so test suites must verify rather than compare bytes.
+Falcon signing is randomized anyway (fresh nonce and sampler randomness), so signatures differ even on a single CPU. Floating point adds a reproducibility issue for testing: even with a fixed RNG seed (known-answer tests), rounding differences across platforms can change output bytes, so test suites must verify rather than compare bytes.
 
 ### Where the standard is heading
 
