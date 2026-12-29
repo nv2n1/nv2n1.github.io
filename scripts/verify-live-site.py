@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Post-deploy live site guardrail suite for https://www.systutorials.com/.
 
-Verifies SEO metadata, feeds, sitemaps, dynamic index counts, Pagefind search,
+Verifies SEO metadata, feeds, sitemaps, dynamic index counts, Google Programmable Search,
 man-page formatting, 404 legacy redirects, and AdSense slot placement/density
 against the live site (or a local/staging --base-url).
 
@@ -147,7 +147,7 @@ class GuardrailRunner:
         def test_search_and_404():
             s = self.get("/search/")
             assert re.search(r'name=["\']?robots["\']?\s+content=["\']?noindex', s, re.I), "/search/ missing noindex"
-            assert "pagefind-ui.js" in s, "/search/ missing Pagefind UI"
+            assert "cse.google.com/cse.js" in s, "/search/ missing Google Programmable Search"
             assert "collapseIfUnfilled" not in s, "/search/ should skip ad-init script"
 
             not_found = self.get("/this-page-should-404-guardrail/", expected_status=404)
