@@ -5,26 +5,19 @@ name: "libgpsmm"
 section: "3"
 letter: "l"
 url: "/docs/linux/man/3-libgpsmm/"
-description: "libgpsmm, libQgpsmm – C++ and QT class wrapper for the GPS daemon"
+description: "libgpsmm, libQgpsm – C++ and QT class wrappers for the GPS daemon"
 ---
 
-<p> libgpsmm, libQgpsmm &#8211; C++ and QT class wrapper for the GPS daemon </p>
-<h2>SYNOPSIS</h2>
-<pre><code>
-C++:
-#include &lt;libgpsmm&gt;
-</code></pre>
-<dl>
-<dt> <code>struct gps_data_t *open(char&nbsp;*</code><i>host</i><code>, char&nbsp;*</code><i>port</i><code>);</code></dt>
-<dt> <code>struct gps_data_t *open(void);</code></dt>
-<dt> <code>struct gps_data_t *send(char&nbsp;*</code><i>request</i><code>);</code></dt>
-<dt> <code>struct gps_data_t *read(void);</code></dt>
-<dt> <code>struct gps_data_t *waiting(int);</code></dt>
-<dt> <code>struct gps_data_t *stream(unsigned int</code><i>flags</i><code>);</code></dt></dl>
-<h2>DESCRIPTION</h2>
-<p> <code>libgpsmm and libQgpsmm</code></p>
-<dd>are mere wrappers over <code>libgps</code>. The important difference between the libraries is that libgpsmm is targeted at C++ applications and contained in <code>libgps</code>, while libQgpsmm is platform independent by using QTcpSocket to connect to <code>gpsd</code> and shipped as an additional library due to the necessary linking to QT. Method names are the same as the analogue C functions. For a detailed description of the functions please read <code><a href="/docs/linux/man/3-libgps/">libgps</a></code>(3). <code>open()</code> must be called after class constructor and before any other method (<code>open()</code> is not inside the constructor since it may fail, however constructors have no return value). The analogue of the C function <code>gps_close()</code> is in the destructor.</dd>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/8-gpsd/">gpsd</a></code>(8), <code><a href="/docs/linux/man/1-gps/">gps</a></code>(1), <code><a href="/docs/linux/man/3-libgps/">libgps</a></code>(3).</p>
-<h2>AUTHOR</h2>
-<p> Alfredo Pironti &lt;alfredio [at] users.sourceforge.net&gt;. </p>
+<p>libgpsmm, libQgpsm – C++ and QT class wrappers for the GPS daemon</p> <h2>SYNOPSIS</h2>
+<p>C++:</p><pre><code>#include &lt;libgpsmm&gt;
+struct gps_data_t * open(char * host char * port)
+struct gps_data_t * open(void)
+struct gps_data_t * send(char * request)
+struct gps_data_t * read(void)
+struct gps_data_t * waiting(int)
+struct gps_data_t * stream unsigned(int flags)</code></pre><h2>DESCRIPTION</h2>
+<p><i>libgpsmm</i> and <i>libQgpsmm</i> are mere wrappers over <i>libgps</i>. The important difference between the libraries is that <i>libgpsmm</i> is targeted at C++ applications and contained in <i>libgps</i>, while <i>libQgpsmm</i> is platform independent by using <i>QTcpSocket</i> to connect to <i>gpsd</i> and shipped as an additional library due to the necessary linking to QT. Method names are the same as the analogue C functions. For a detailed description of the functions please read <a href="/docs/linux/man/3-libgps/">libgps</a>(3). open() must be called after class constructor and before any other method (open()` is not inside the constructor since it may fail, however constructors have no return value). The analogue of the C function gps_close() is in the destructor.</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/8-gpsd/">gpsd</a></b>(8), <b><a href="/docs/linux/man/1-gps/">gps</a></b>(1), <b><a href="/docs/linux/man/3-libgps/">libgps</a></b>(3)</p> <h2>RESOURCES</h2>
+<p><b>Project web site:</b> <i></i> &lt;https://gpsd.io/&gt;</p> <h2>COPYING</h2>
+<p>This file is Copyright 2013 by the GPSD project <br/> SPDX-License-Identifier: BSD-2-clause</p> <h2>AUTHOR</h2>
+<p>Alfredo Pironti</p>

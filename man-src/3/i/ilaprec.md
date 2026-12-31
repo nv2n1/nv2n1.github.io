@@ -5,38 +5,27 @@ name: "ilaprec"
 section: "3"
 letter: "i"
 url: "/docs/linux/man/3-ilaprec/"
-description: "ilaprec.f –"
+description: "ilaprec – ilaprec: precision string to BLAST const"
 ---
 
-<p> ilaprec.f &#8211; </p>
-<h2>SYNOPSIS</h2>
-<h3>Functions/Subroutines</h3>
-<p> INTEGER function <code>ilaprec</code> (PREC)<br/>
- <i></i><code>ILAPREC</code></p>
-<h2>Function/Subroutine Documentation</h2>
-<h3>INTEGER function ilaprec (characterPREC)</h3>
-<p> <code>ILAPREC</code> </p>
-<p> <code>Purpose: </code></p>
-<dl>
-<dd>
-<pre>
- This subroutine translated from a character string specifying an
- intermediate precision to the relevant BLAST-specified integer
- constant.
- ILAPREC returns an INTEGER.  If ILAPREC &lt; 0, then the input is not a
- character indicating a supported intermediate precision.  Otherwise
- ILAPREC returns the constant value corresponding to PREC.
-</pre>
-<p>&nbsp;</dd></dl>
-<p> <code>Author:</code></p>
-<dl>
-<dd> Univ. of Tennessee </dd>
-<p> Univ. of California Berkeley </p>
-<p> Univ. of Colorado Denver </p>
-<p> NAG Ltd.</dl>
-<p> <code>Date:</code></p>
-<dl>
-<dd> November 2011</dd></dl>
-<p> Definition at line 59 of file ilaprec.f.</p>
-<h2>Author</h2>
-<p> Generated automatically by Doxygen for LAPACK from the source code. </p>
+<p>ilaprec – ilaprec: precision string to BLAST const</p> <h2>SYNOPSIS</h2>
+<h3>Functions</h3><p>integer function ilaprec (prec) ILAPREC</p> <h2>Function Documentation</h2> <h3>integer function ilaprec (character prec)</h3>
+<p><b>ILAPREC</b></p>
+<p><b>Purpose:</b></p> 
+
+<pre>!&gt;
+!&gt; This subroutine translated from a character string specifying an
+!&gt; intermediate precision to the relevant BLAST-specified integer
+!&gt; constant.
+!&gt;
+!&gt; ILAPREC returns an INTEGER.  If ILAPREC &lt; 0, then the input is not a
+!&gt; character indicating a supported intermediate precision.  Otherwise
+!&gt; ILAPREC returns the constant value corresponding to PREC.
+!&gt; </pre> <p><b>Author</b></p>
+<p>Univ. of Tennessee</p>
+<p>Univ. of California Berkeley</p>
+
+<p>Univ. of Colorado Denver</p>
+
+<p>NAG Ltd.</p> <h2>Author</h2>
+<p>Generated automatically by Doxygen for LAPACK from the source code.</p>

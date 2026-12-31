@@ -8,114 +8,150 @@ url: "/docs/linux/man/3-libgps/"
 description: "libgps – C service library for communicating with the GPS daemon"
 ---
 
-<p> libgps &#8211; C service library for communicating with the GPS daemon </p>
-<h2>SYNOPSIS</h2>
-<pre><code>
-C:
-#include &lt;gps.h&gt;
-</code></pre>
-<dl>
-<dt> <code>int gps_open(char&nbsp;*</code><i>server</i><code>, char&nbsp;*&nbsp;</code><i>port</i><code>, struct gps_data_t&nbsp;*</code><i>gpsdata</i><code>);</code></dt>
-<dt> <code>int gps_send(struct gps_data_t&nbsp;*</code><i>gpsdata</i><code>, char&nbsp;*</code><i>fmt</i><code>&#8230;);</code></dt>
-<dt> <code>int gps_read(struct gps_data_t&nbsp;*</code><i>gpsdata</i><code>);</code></dt>
-<dt> <code>bool gps_waiting(const struct gps_data_t&nbsp;*</code><i>gpsdata</i><code>, int&nbsp;</code><i>timeout</i><code>);</code></dt>
-<dt> <code>char *gps_data(const struct gps_data_t&nbsp;*</code><i>gpsdata</i><code>);</code></dt>
-<dt> <code>int gps_unpack(char&nbsp;*</code><i>buf</i><code>, struct gps_data_t&nbsp;*</code><i>gpsdata</i><code>);</code></dt>
-<dt> <code>void gps_close(struct gps_data_t&nbsp;*</code><i>gpsdata</i><code>);</code></dt>
-<dt> <code>int gps_stream(struct gps_data_t&nbsp;*</code><i>gpsdata</i><code>, unsigned int</code><i>flags</i><code>, void&nbsp;*</code><i>data</i><code>);</code></dt>
-<dt> <code>const char *gps_errstr(int&nbsp;</code><i>err</i><code>);</code> </dt>
-<pre>
-<dd>Python:
-import gps
+<p>libgps – C service library for communicating with the GPS daemon</p> <h2>SYNOPSIS</h2>
+<p>C:</p><pre><code>#include &lt;gps.h&gt;
+int gps_open(char * server, char * port, struct gps_data_t * gpsdata)
+int gps_send(struct gps_data_t * gpsdata, char * fmt, ...)
+int gps_read(struct gps_data_t * gpsdata, char * message,
+             int message_size)
+bool gps_waiting(const struct gps_data_t * gpsdata, int timeout)
+char * gps_data(const struct gps_data_t * gpsdata)
+int gps_unpack(char * buf, struct gps_data_t * gpsdata)
+int gps_close(struct gps_data_t * gpsdata)
+int gps_stream(struct gps_data_t * gpsdata, unsigned int flags,
+               void * data)
+int gps_mainloop(struct gps_data_t * gpsdata, int timeout,
+                 void (* hook)(struct gps_data_t *gpsdata))
+const char * gps_errstr(int err)</code></pre><p>Python:</p><pre><code>import gps
+session = gps.gps(host="localhost", port="2947")
+session.stream(flags=gps.WATCH_JSON)
+while 0 == session.read():
+    process(session)
+del session</code></pre><h2>DESCRIPTION</h2> <h3>C</h3>
+<p><b>libgps</b> is a service library which supports communicating with an instance of the <b><a href="/docs/linux/man/8-gpsd/">gpsd</a></b>(8), link it with the linker option <b>-lgps</b>. Some systems may also require <b>-lm</b>.</p>
+
+<p><br/>
+<b>Warning</b></p><p>Take care to conditionalize your code on the major and minor API version <br/> symbols in <b>gps.h</b>; ideally, force a compilation failure if GPSD_API_MAJOR_VERSION is not a version you recognize. See the GPSD project website for more information on the protocol and API changes.</p>
+ <p>All the functions described here use the <b>gps_data_t</b> structure. Consult <b>gps.h</b> to learn more about <b>gps_data_t</b>, its data members, associated structures. associated timestamps. Note that information will accumulate in the session structure over time, and the 'valid' field is not automatically zeroed by each <b>gps_read()</b>. It is up to the client to zero that field when appropriate and to keep an eye on the fix and sentence timestamps.</p>
+
+<p><br/>
+<b>Warning</b></p><p><b>gps_data_t</b> sets floating point variables to NaN when the actual <br/> variable value is unknown. Check all floats and doubles with <b>isfinite()</b> before using them. <b>isnan()</b> is not sufficient!</p>
+ <p><b>gps_open()</b></p>
+<p>Calling <b>gps_open()</b> initializes a <b>gps_data_t</b> structure to hold the data collected by the GPS, and sets up access to <b><a href="/docs/linux/man/8-gpsd/">gpsd</a></b>(8) via either the socket or shared-memory export. The shared-memory export is faster, but does not carry information about device activation and deactivation events and will not allow you to monitor device packet traffic.</p><p><b>gps_open()</b> returns 0 on success, -1 on errors and is re-entrant. errno is set depending on the error returned from the socket or shared-memory interface; see <b>gps.h</b> for values and explanations; also see <b>gps_errstr()</b>. The host address may be a DNS name, an IPv4 dotted quad, an IPV6 address, or the special value <b>GPSD_SHARED_MEMORY</b> referring to the shared-memory export; the library will do the right thing for any of these.</p> <p><b>gps_close()</b></p>
+<p><b>gps_close()</b> ends the session and should only be called after a successful <b>gps_open()</b>. It returns 0 on success, -1 on errors. The shared-memory interface close always returns 0, whereas a socket close can result in an error. For a socket close error it will have set an errno from the call to the system’s <b>close()</b>.</p>
+<p><b>gps_send()</b></p>
+<p><b>gps_send()</b> writes a command to the <b>gpsd</b> daemon. It does nothing when using the shared-memory export. The second argument must be a format string containing elements from the command set documented at <b><a href="/docs/linux/man/8-gpsd/">gpsd</a></b>(8). It may have % elements as for <a href="/docs/linux/man/3-sprintf/">sprintf</a>(3), which will be filled in from any following arguments. This function returns a -1 if there was a Unix-level write error, otherwise 0. Please read the LIMITATIONS section for additional information and cautions. See <b>gps_stream()</b> as a possible alternative.</p>
+<p><b>gps_read()</b></p>
+<p><b>gps_read()</b> accepts a response, or sequence of responses, from the <b>gpsd</b> daemon and decodes the response into a <b>gps_data_t</b>. By default, this function does either a blocking read for data from the <b>gpsd</b> daemon or a fetch from shared memory; it returns a count of bytes read for success, -1 with errno set on a Unix-level read error, -1 with errno not set if the socket to the <b>gpsd</b> daemon has closed or if the shared-memory segment was unavailable, and 0 if no data is available.</p><p>The second argument to <b>gps_read()</b> is usually NULL, and the third argument is zero. If your application wants to see the raw data from the <b>gpsd</b> daemon then set the second argument to the address of your message buffer, and the third argument is the size of your buffer. Use with care; this may not to be a NUL-terminated string if WATCH_RAW is enabled.</p> <p><b>gps_waiting()</b></p>
+<p><b>gps_waiting()</b> can be used to check whether there is new data from the <b>gpsd</b> daemon. The second argument is the maximum amount of time to block (in microseconds) waiting on input before returning. It returns true if there is input waiting, false on timeout (no data waiting) or error condition. When using the socket export, this function is a convenience wrapper around a <b><a href="/docs/linux/man/2-select/">select</a></b>(2) call, and zeros <b>errno</b> on entry; you can test <b>errno</b> after exit to get more information about error conditions.</p><p>Warning: under the shared-memory interface there is a tiny race window between <b>gps_waiting()</b> and a following <b>gps_read()</b>; in that context, because the latter does not block, it is probably better to write a simple read loop.</p> <p><b>gps_mainloop()</b></p>
+<p><b>gps_mainloop()</b> enables the provided hook function to be continually called whenever there is <b>gpsd</b> data. The second argument is the maximum amount of time to wait (in microseconds) on input before exiting the loop (and return a value of -1). It will also return a negative value on various errors.</p>
+<p><b>gps_unpack()</b></p>
+<p><b>gps_unpack()</b> parses JSON from the argument buffer into the target of the session structure pointer argument. Included in case your application wishes to manage socket I/O itself.</p>
+<p><b>gps_data()</b></p>
+<p><b>gps_data()</b> returns the contents of the client data buffer (it returns NULL when using the shared-memory export). Use with care; this may not to be a NUL-terminated string if WATCH_RAW is enabled.</p>
+<p><b>gps_stream()</b></p>
+<p><b>gps_stream()</b> asks <b>gpsd</b> to stream the reports it has at you, to be made available when you poll (not available when using the shared-memory export). The second argument is a flag mask that sets various policy bits; see the list below. Calling <b>gps_stream()</b> more than once with different flag masks is allowed.</p><p><b>WATCH_DEVICE</b></p>
+<p>Restrict watching to a specified device. The device path string is given as the third argument (data).</p>
+<p><b>WATCH_DISABLE</b></p>
+<p>Disable the reporting modes specified by the other WATCH_ flags.</p>
+<p><b>WATCH_ENABLE</b></p>
+<p>Enable the reporting modes specified by the other WATCH_ flags. This is the default.</p>
+<p><b>WATCH_JSON</b></p>
+<p>Enable JSON reporting of data. If WATCH_ENABLE is set, and no other WATCH flags are set, this is the default.</p>
+<p><b>WATCH_NEWSTYLE</b></p>
+<p>Force issuing a JSON initialization and getting new-style responses. This is the default.</p>
+<p><b>WATCH_NMEA</b></p>
+<p>Enable generated pseudo-NMEA reporting on binary devices.</p>
+<p><b>WATCH_OLDSTYLE</b></p>
+<p>Force issuing a W or R command and getting old-style responses. Warning: this flag (and the capability) will be removed in a future release.</p>
+<p><b>WATCH_RARE</b></p>
+<p>Enable reporting of binary packets in encoded hex.</p>
+<p><b>WATCH_RAW</b></p>
+<p>Enable literal passthrough of binary packets.</p>
+<p><b>WATCH_SCALED</b></p>
+<p>When reporting AIS or Subframe data, scale integer quantities to floats if they have a divisor or rendering formula associated with them.</p> <p><b>gps_errstr()</b></p>
+<p><b>gps_errstr()</b> returns an ASCII string (in English) describing the error indicated by a nonzero return value from <b>gps_open()</b>.</p> <h3>Python</h3>
+<p>The Python implementation supports the same facilities as the the C library. <b>gps_open()</b> is replaced by the initialization of a gps session object: <b>session = gps.gps(...)</b>. The other calls are methods of that object, and have the same names as the corresponding C functions.</p>
+<p>In addition to using <b>gps.read()</b> to read messages from <b>gpsd</b>, you can use the session object as an iterator, as in the code fragment given below. Python iterators implicitly call the function <b>gps.\_\_next()</b> which is just a shim over <b>gps.read()</b>. There is other advantage to using the implicit iterator and it does not allow the options that <b>gps.read()</b> does.</p>
+ <pre>import gps
 session = gps.gps(host=&quot;localhost&quot;, port=&quot;2947&quot;)
 session.stream(flags=gps.WATCH_JSON)
 for report in session:
     process(report)
-del session
-</pre>
-</dd></dl>
-<h2>DESCRIPTION</h2>
-<p> <code>libgps</code> is a service library which supports communicating with an instance of the <code><a href="/docs/linux/man/8-gpsd/">gpsd</a></code>(8); link it with the linker option -lgps. </p>
-<dl>
-<dd>
-  <code>Warning</code>  </dd>
-<p> Take care to conditionalize your code on the major and minor API version symbols in gps.h; ideally, force a compilation failure if GPSD_API_MAJOR_VERSION is not a version you recognize. See the GPSD project website for more information on the protocol and API changes. </p>
-</dl>
-<p> Calling <code>gps_open()</code> initializes a GPS-data structure to hold the data collected by the GPS, and sets up access to <code>gpsd</code>(1) via either the socket or shared-memory export. The shared-memory export is faster, but does not carry information about device activation and deactivation events and will not allow you to monitor device packet traffic. </p>
-<p> <code>gps_open()</code> returns 0 on success, -1 on errors and is re-entrant. errno is set depending on the error returned from the socket or shared-memory interface; see gps.h for values and explanations; also see <code>gps_errstr()</code>. The host address may be a DNS name, an IPv4 dotted quad, an IPV6 address, or the special value <code>GPSD_SHARED_MEMORY</code> referring to the shared-memory export; the library will do the right thing for any of these. </p>
-<p> <code>gps_close()</code> ends the session. </p>
-<p> <code>gps_send()</code> writes a command to the daemon. It does nothing when using the shared-memory export. The second argument must be a format string containing elements from the command set documented at <code>gpsd</code>(1). It may have % elements as for <code><a href="/docs/linux/man/3-sprintf/">sprintf</a></code>(3), which will be filled in from any following arguments. This function returns a -1 if there was a Unix-level write error, otherwise 0. Please read the LIMITATIONS section for additional information and cautions. See <code>gps_stream()</code> as a possible alternative. </p>
-<p> <code>gps_read()</code> accepts a response, or sequence of responses, from the daemon and interprets. This function does either a nonblocking read for data from the daemon or a fetch from shared memory; it returns a count of bytes read for success, -1 with errno set on a Unix-level read error, -1 with errno not set if the socket to the daemon has closed or if the shared-memory segment was unavailable, and 0 if no data is available. </p>
-<p> <code>gps_waiting()</code> can be used to check whether there is new data from the daemon. The second argument is the maximum amount of time to wait (in microseconds) on input before returning. It returns true if there is input waiting, false on timeout (no data waiting) or error condition. When using the socket export, this function is a convenience wrapper around a <code><a href="/docs/linux/man/2-select/">select</a></code>(2) call, and zeros <i>errno</i> on entry; you can test <i>errno</i> after exit to get more information about error conditions. </p>
-<p> <code>gps_unpack()</code> parses JSON from the argument buffer into the target of the session structure pointer argument. Included in case your application wishes to manage socket I/O itself. </p>
-<p> <code>gps_data()</code> returns the contents of the client data buffer (it returns NULL when using the shared-memory export). Use with care; this may fail to be a NUL-terminated string if WATCH_RAW is enabled. </p>
-<p> <code>gps_stream()</code> asks gpsd to stream the reports it has at you, to be made available when you poll (not available when using the shared-memory export). The second argument is a flag mask that sets various policy bits; see the list below. Calling <code>gps_stream()</code> more than once with different flag masks is allowed. </p>
-<p> WATCH_DISABLE</p>
-<dl>
-<dd> Disable the reporting modes specified by the other WATCH_ flags.</dd></dl>
-<p> WATCH_ENABLE</p>
-<dl>
-<dd> Disable the reporting modes specified by the other WATCH_ flags. This is the default.</dd></dl>
-<p> WATCH_JSON</p>
-<dl>
-<dd> Enable JSON reporting of data. If WATCH_ENABLE is set, and no other WATCH flags are set, this is the default.</dd></dl>
-<p> WATCH_NMEA</p>
-<dl>
-<dd> Enable generated pseudo-NMEA reporting on binary devices.</dd></dl>
-<p> WATCH_RARE</p>
-<dl>
-<dd> Enable reporting of binary packets in encoded hex.</dd></dl>
-<p> WATCH_RAW</p>
-<dl>
-<dd> Enable literal passthrough of binary packets.</dd></dl>
-<p> WATCH_SCALED</p>
-<dl>
-<dd> When reporting AIS or Subframe data, scale integer quantities to floats if they have a divisor or rendering formula associated with them.</dd></dl>
-<p> WATCH_NEWSTYLE</p>
-<dl>
-<dd> Force issuing a JSON initialization and getting new-style responses. This is the default.</dd></dl>
-<p> WATCH_OLDSTYLE</p>
-<dl>
-<dd> Force issuing a W or R command and getting old-style responses. Warning: this flag (and the capability) will be removed in a future release.</dd></dl>
-<p> WATCH_DEVICE</p>
-<dl>
-<dd> Restrict watching to a specified device, patch given as second argument.</dd></dl>
-<p> <code>gps_errstr()</code> returns an ASCII string (in English) describing the error indicated by a nonzero return value from <code>gps_open()</code>. </p>
-<p> Consult gps.h to learn more about the data members and associated timestamps. Note that information will accumulate in the session structure over time, and the &#8216;valid&#8217; field is not automatically zeroed by each <code>gps_read()</code>. It is up to the client to zero that field when appropriate and to keep an eye on the fix and sentence timestamps. </p>
-<p> The Python implementation supports the same facilities as the socket-export calls in the C library; there is no shared-memory interface. <code>gps_open()</code> is replaced by the initialization of a gps session object; the other calls are methods of that object, and have the same names as the corresponding C functions. However, it is simpler just to use the session object as an iterator, as in the example given below. Resources within the session object will be properly released when it is garbage-collected.</p>
-<h2>CODE EXAMPLE</h2>
-<p> The following is an excerpted and simplified version of the libgps interface code from <code><a href="/docs/linux/man/1-cgps/">cgps</a></code>(1). </p>
-<dl>
-<dd>
-<pre><code>
-struct gps_data_t gps_data;
-ret = gps_open(hostName, hostPort, &amp;gps_data);
-(void)gps_stream(&amp;gps_data, WATCH_ENABLE | WATCH_JSON, NULL);
-/* Put this in a loop with a call to a high resolution sleep () in it. */
-if (gps_waiting(&amp;gps_data, 500)) {
-    errno = 0;
-    if (gps_read(&amp;gps_data) == -1) {
-        ...
-    } else {
-        /* Display data from the GPS receiver. */
-            if (gps_data.set &amp; ...
+del session</pre> <p>Resources within the session object will be properly released when it is garbage-collected.</p>
+<p>For further information on the Python gps module, read the comments in the modules files. There is a complete Python example in the file <i>www/gpsd-client-example-code.adoc</i>.</p> <h2>ENVIRONMENT VARIABLES</h2>
+<p>By setting the environment variable <b>GPSD_SHM_KEY</b>, you can control the key value used to create shared-memory segment used for communication with <b>gpsd</b>. This will be useful mainly when isolating test instances of <b>gpsd</b> from production ones.</p> <h2>EXAMPLES</h2>
+<p>The following is a fully functional minimal C client. Check the C source for the other <b>gpsd</b> clients for more ideas.</p>
+ <pre>// example  gpsd client
+// compile this way:
+//    gcc example1.c -o example1 -lgps -lm
+#include &lt;gps.h&gt;         .. for gps_*()
+#include &lt;math.h&gt;        // for isfinite()
+#define MODE_STR_NUM 4
+static char *mode_str[MODE_STR_NUM] = {
+    &quot;n/a&quot;,
+    &quot;None&quot;,
+    &quot;2D&quot;,
+    &quot;3D&quot;
+};
+int main(int argc, char *argv[])
+{
+    struct gps_data_t gps_data;
+    if (0 != gps_open(&quot;localhost&quot;, &quot;2947&quot;, &amp;gps_data)) {
+        printf(&quot;Open error.  Bye, bye\n&quot;);
+        return 1;
     }
-}
-/* When you are done... */
-(void)gps_stream(&amp;gps_data, WATCH_DISABLE, NULL);
-(void)gps_close(&amp;gps_data);
-</code></pre>
-</dd></dl>
-<h2>LIMITATIONS</h2>
-<p> On some systems (those which do not support implicit linking in libraries) you may need to add -lm to your link line when you link libgps. It is always safe to do this. </p>
-<p> In the C API, incautious use of <code>gps_send()</code> may lead to subtle bugs. In order to not bloat struct gps_data_t with space used by responses that are not expected to be shipped in close sequence with each other, the storage for fields associated with certain responses are combined in a union. </p>
-<p> The risky set of responses includes VERSION, DEVICELIST, RTCM2, RTCM3, SUBFRAME, AIS, GST, and ERROR; it may not be limited to that set. The logic of the daemon&#8217;s watcher mode is careful to avoid dangerous sequences, but you should read and understand the layout of struct gps_data_t before using <code>gps_send()</code> to request any of these responses.</p>
-<h2>COMPATIBILITY</h2>
-<p> The <code>gps_query()</code> supported in major versions 1 and 2 of this library has been removed. With the new streaming-oriented wire protocol behind this library, it is extremely unwise to assume that the first transmission from the daemon after a command is shipped to it will be the response to command. </p>
-<p> If you must send commands to the daemon explicitly, use <code>gps_send()</code> but beware that this ties your code to the GPSD wire protocol. It is not recommended. </p>
-<p> In earlier versions of the API <code>gps_read()</code> was a blocking call and there was a POLL_NONBLOCK option to make it nonblocking. <code>gps_waiting()</code> was added to reduce the number of wrong ways to code a polling loop. </p>
-<p> See the comment above the symbol GPSD_API_MAJOR_VERSION in gps.h for recent changes.</p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/8-gpsd/">gpsd</a></code>(8), <code><a href="/docs/linux/man/1-gps/">gps</a></code>(1), <code><a href="/docs/linux/man/3-libgpsd/">libgpsd</a></code>(3). <code><a href="/docs/linux/man/3-libgpsmm/">libgpsmm</a></code>(3).</p>
-<h2>AUTHOR</h2>
-<p> Eric S. Raymond &lt;esr [at] thyrsus.com&gt;, C sample code Charles Curley &lt;charlescurley [at] charlescurley.com&gt; </p>
+    (void)gps_stream(&amp;gps_data, WATCH_ENABLE | WATCH_JSON, NULL);
+    while (gps_waiting(&amp;gps_data, 5000000)) {
+        if (-1 == gps_read(&amp;gps_data, NULL, 0)) {
+            printf(&quot;Read error.  Bye, bye\n&quot;);
+            break;
+        }
+        if (MODE_SET != (MODE_SET &amp; gps_data.set)) {
+            // did not even get mode, nothing to see here
+            continue;
+        }
+        if (0 &gt; gps_data.fix.mode ||
+            MODE_STR_NUM &lt;= gps_data.fix.mode) {
+            gps_data.fix.mode = 0;
+        }
+        printf(&quot;Fix mode: %s (%d) Time: &quot;,
+               mode_str[gps_data.fix.mode],
+               gps_data.fix.mode);
+        if (TIME_SET == (TIME_SET &amp; gps_data.set)) {
+            // not 32 bit safe
+            printf(&quot;%ld.%09ld &quot;, gps_data.fix.time.tv_sec,
+                   gps_data.fix.time.tv_nsec);
+        } else {
+            puts(&quot;n/a &quot;);
+        }
+        if (isfinite(gps_data.fix.latitude) &amp;&amp;
+            isfinite(gps_data.fix.longitude)) {
+            // Display data from the GPS receiver if valid.
+            printf(&quot;Lat %.6f Lon %.6f\n&quot;,
+                   gps_data.fix.latitude, gps_data.fix.longitude);
+        } else {
+            printf(&quot;Lat n/a Lon n/a\n&quot;);
+        }
+    }
+    // When you are done...
+    (void)gps_stream(&amp;gps_data, WATCH_DISABLE, NULL);
+    (void)gps_close(&amp;gps_data);
+    return 0;
+}</pre> <h2>LIMITATIONS</h2>
+<p>On some systems (those which do not support implicit linking in libraries) you may need to add <b>-lm</b> to your link line when you link libgps. It is always safe to do this.</p>
+<p>In the C API, incautious use of <b>gps_send()</b> may lead to subtle bugs. In order to not bloat struct <b>gps_data_t</b> with space used by responses that are not expected to be shipped in close sequence with each other, the storage for fields associated with certain responses are combined in a union.</p>
+<p>The risky set of responses includes VERSION, DEVICELIST, RTCM2, RTCM3, SUBFRAME, AIS, GST, and ERROR; it may not be limited to that set. The logic of the <b>gpsd</b> daemon’s watcher mode is careful to avoid dangerous sequences, but you should read and understand the layout of struct <b>gps_data_t</b> before using <b>gps_send()</b> to request any of these responses.</p> <h2>COMPATIBILITY</h2>
+<p>The <b>gps_query()</b> supported in major versions 1 and 2 of this library has been removed. With the new streaming-oriented wire protocol behind this library, it is extremely unwise to assume that the first transmission from the <b>gpsd</b> daemon after a command is shipped to it will be the response to command.</p>
+<p>If you must send commands to the <b>gpsd</b> daemon explicitly, use <b>gps_send()</b> but beware that this ties your code to the GPSD wire protocol. It is not recommended.</p>
+<p>In some versions of the API <b>gps_read()</b> is a blocking call and there was a POLL_NONBLOCK option to make it nonblocking. <b>gps_waiting()</b> was added to reduce the number of wrong ways to code a polling loop.</p>
+<p>See the comment above the symbol GPSD_API_MAJOR_VERSION in <b>gps.h</b> for recent changes.</p> <h2>ACKNOWLEDGEMENTS</h2>
+<p>C sample code by Gary E. Miller <i></i> &lt;gem@rellim.com&gt; and Charles Curley <i></i> &lt;charlescurley@charlescurley.com&gt;</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/8-gpsd/">gpsd</a></b>(8), <b><a href="/docs/linux/man/1-gps/">gps</a></b>(1), <b><a href="/docs/linux/man/5-gpsd_json/">gpsd_json</a></b>(5), <b><a href="/docs/linux/man/3-libgpsmm/">libgpsmm</a></b>(3)</p> <h2>RESOURCES</h2>
+<p>•<i>GPSD Client Example Code</i> &lt;https://gpsd.io/gpsd-client-example-code.html&gt; An annotated example client.</p>
+
+<p>•<i>GPSD Client HOWTO</i> &lt;https://gpsd.io/client-howto.html&gt; A GPS client HOWTO.</p>
+
+<p>•<b>Project web site:</b> <i></i> &lt;https://gpsd.io/&gt;</p> <h2>COPYING</h2>
+<p>This file is Copyright 2013 by the GPSD project <br/> SPDX-License-Identifier: BSD-2-clause</p> <h2>AUTHOR</h2>
+<p>Eric S. Raymond</p>
