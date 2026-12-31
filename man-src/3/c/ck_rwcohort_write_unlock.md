@@ -7,13 +7,12 @@ url: "/docs/linux/man/3-ck_rwcohort_write_unlock/"
 description: "CK_RWCOHORT_WRITE_UNLOCK – relinquish write access for cohort-based reader-writer lock"
 ---
 
-<p><code>CK_RWCOHORT_WRITE_UNLOCK</code> &#8211; relinquish write access for cohort-based reader-writer lock</p>
-<h2>Library</h2>
-<p>Concurrency Kit (libck, -lck)</p>
-<h2>Synopsis</h2>
-<p>In ck_cohort.h Fn CK_RWCOHORT_NEUTRAL_WRITE_UNLOCK COHORT_NAME cohort_name LOCK *lock COHORT *cohortvoid *global_context void *local_context Fn CK_RWCOHORT_RP_WRITE_UNLOCK COHORT_NAME cohort_name LOCK *lock COHORT *cohortvoid *global_context void *local_context Fn CK_RWCOHORT_WP_WRITE_UNLOCK COHORT_NAME cohort_name LOCK *lock COHORT *cohortvoid *global_context void *local_context</p>
-<h2>Description</h2>
-<p>This call will relinquish write permission for Fa lock . Fa cohort must point to a cohort whose global lock is the same as all other cohorts used with Fa lock . The Fa global_context and Fa local_context arguments will be passed along as the context arguments to any calls to Fa cohort .</p>
-<h2>See Also</h2>
-<p>ck_cohort3, CK_RWCOHORT_PROTOTYPE3, CK_RWCOHORT_INSTANCE3, CK_RWCOHORT_INITIALIZER3, CK_RWCOHORT_INIT3, CK_RWCOHORT_READ_LOCK3, CK_RWCOHORT_READ_UNLOCK3, CK_RWCOHORT_WRITE_LOCK3, </p>
-<p> Additional information available at <a rel="nofollow" href="http://concurrencykit.org/">http://concurrencykit.org/</a></p>
+<p><code>CK_RWCOHORT_WRITE_UNLOCK</code> – relinquish write access for cohort-based reader-writer lock</p> <h2>LIBRARY</h2>
+<p>Concurrency Kit (libck, -lck)</p> <h2>SYNOPSIS</h2>
+<pre><code>#include &lt;ck_cohort.h&gt;
+CK_RWCOHORT_NEUTRAL_WRITE_UNLOCK(COHORT_NAME cohort_name, LOCK *lock, COHORT *cohort"void *global_context, void *local_context);
+CK_RWCOHORT_RP_WRITE_UNLOCK(COHORT_NAME cohort_name, LOCK *lock, COHORT *cohort"void *global_context, void *local_context);
+CK_RWCOHORT_WP_WRITE_UNLOCK(COHORT_NAME cohort_name, LOCK *lock, COHORT *cohort"void *global_context, void *local_context);</code></pre><h2>DESCRIPTION</h2>
+<p>This call will relinquish write permission for <var>lock</var>. <var>cohort</var> must point to a cohort whose global lock is the same as all other cohorts used with <var>lock</var>. The <var>global_context</var> and <var>local_context</var> arguments will be passed along as the context arguments to any calls to <var>cohort</var>.</p> <h2>SEE ALSO</h2>
+<p><a href="/docs/linux/man/3-ck_cohort/">ck_cohort</a>(3), <a href="/docs/linux/man/3-ck_rwcohort_prototype/">CK_RWCOHORT_PROTOTYPE</a>(3), <a href="/docs/linux/man/3-ck_rwcohort_instance/">CK_RWCOHORT_INSTANCE</a>(3), CK_RWCOHORT_INITIALIZER(3), <a href="/docs/linux/man/3-ck_rwcohort_init/">CK_RWCOHORT_INIT</a>(3), <a href="/docs/linux/man/3-ck_rwcohort_read_lock/">CK_RWCOHORT_READ_LOCK</a>(3), <a href="/docs/linux/man/3-ck_rwcohort_read_unlock/">CK_RWCOHORT_READ_UNLOCK</a>(3), <a href="/docs/linux/man/3-ck_rwcohort_write_lock/">CK_RWCOHORT_WRITE_LOCK</a>(3),</p>
+<p>Additional information available at http://concurrencykit.org/</p>

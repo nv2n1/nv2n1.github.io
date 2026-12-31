@@ -7,13 +7,12 @@ url: "/docs/linux/man/3-ck_rwcohort_init/"
 description: "CK_RWCOHORT_INIT – initialize instance of a cohort-based reader-writer lock type"
 ---
 
-<p><code>CK_RWCOHORT_INIT</code> &#8211; initialize instance of a cohort-based reader-writer lock type</p>
-<h2>Library</h2>
-<p>Concurrency Kit (libck, -lck)</p>
-<h2>Synopsis</h2>
-<p>In ck_rwcohort.h Fn CK_RWCOHORT_NEUTRAL_INIT COHORT_NAME cohort_name LOCK *lock Fn CK_RWCOHORT_RP_INIT COHORT_NAME cohort_name LOCK *lock unsigned int wait_limit Fn CK_RWCOHORT_WP_INIT COHORT_NAME cohort_name LOCK *lock unsigned int wait_limit</p>
-<h2>Description</h2>
-<p>This macro initializes the lock instance pointed to by the Fa lock argument. Until a lock instance is initialized using the CK_RWCOHORT_INIT macro, any operations involving it will have undefined behavior. Note that the Fa wait_limit argument should only be used with reader-preference or writer-preference locks. For neutral locks, this argument should be excluded. If you are unsure of a value to use for the Fa wait_limit argument, you should use CK_RWCOHORT_STRATEGY_DEFAULT_LOCAL_WAIT_LIMIT.</p>
-<h2>See Also</h2>
-<p>ck_rwcohort3, CK_RWCOHORT_PROTOTYPE3, CK_RWCOHORT_TRYLOCK_PROTOTYPE3, CK_RWCOHORT_INSTANCE3, CK_RWCOHORT_INITIALIZER3, CK_RWCOHORT_LOCK3, CK_RWCOHORT_UNLOCK3, CK_RWCOHORT_LOCKED3, CK_RWCOHORT_TRYLOCK3, </p>
-<p> Additional information available at <a rel="nofollow" href="http://concurrencykit.org/">http://concurrencykit.org/</a></p>
+<p><code>CK_RWCOHORT_INIT</code> – initialize instance of a cohort-based reader-writer lock type</p> <h2>LIBRARY</h2>
+<p>Concurrency Kit (libck, -lck)</p> <h2>SYNOPSIS</h2>
+<pre><code>#include &lt;ck_rwcohort.h&gt;
+CK_RWCOHORT_NEUTRAL_INIT(COHORT_NAME cohort_name, LOCK *lock);
+CK_RWCOHORT_RP_INIT(COHORT_NAME cohort_name, LOCK *lock, unsigned int wait_limit);
+CK_RWCOHORT_WP_INIT(COHORT_NAME cohort_name, LOCK *lock, unsigned int wait_limit);</code></pre><h2>DESCRIPTION</h2>
+<p>This macro initializes the lock instance pointed to by the <var>lock</var> argument. Until a lock instance is initialized using the CK_RWCOHORT_INIT macro, any operations involving it will have undefined behavior. Note that the <var>wait_limit</var> argument should only be used with reader-preference or writer-preference locks. For neutral locks, this argument should be excluded. If you are unsure of a value to use for the <var>wait_limit</var> argument, you should use CK_RWCOHORT_STRATEGY_DEFAULT_LOCAL_WAIT_LIMIT.</p> <h2>SEE ALSO</h2>
+<p><a href="/docs/linux/man/3-ck_rwcohort/">ck_rwcohort</a>(3), <a href="/docs/linux/man/3-ck_rwcohort_prototype/">CK_RWCOHORT_PROTOTYPE</a>(3), CK_RWCOHORT_TRYLOCK_PROTOTYPE(3), <a href="/docs/linux/man/3-ck_rwcohort_instance/">CK_RWCOHORT_INSTANCE</a>(3), CK_RWCOHORT_INITIALIZER(3), CK_RWCOHORT_LOCK(3), CK_RWCOHORT_UNLOCK(3), CK_RWCOHORT_LOCKED(3), CK_RWCOHORT_TRYLOCK(3),</p>
+<p>Additional information available at http://concurrencykit.org/</p>

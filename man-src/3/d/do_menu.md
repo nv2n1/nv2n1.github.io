@@ -8,11 +8,9 @@ url: "/docs/linux/man/3-do_menu/"
 description: "do_menu – Displays an animates a popup menu. Allegro game programming library."
 ---
 
-<p> do_menu &#8211; Displays an animates a popup menu. Allegro game programming library.</p>
-<h2>SYNOPSIS</h2>
-<p> <code>#include &lt;<a href="file:/usr/include/allegro.h">allegro.h</a>&gt;</code> </p>
-<p> <code>int do_menu(MENU *menu, int x, int y);</code></p>
-<h2>DESCRIPTION</h2>
-<p> Displays and animates a popup menu at the specified screen coordinates (these will be adjusted if the menu does not entirely fit on the screen). Returns the index of the menu item that was selected, or -1 if the menu was cancelled. Note that the return value cannot indicate selection from child menus, so you will have to use the callback functions if you want multi-level menus. </p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/3-d_menu_proc/">d_menu_proc</a></code>(3), <code>active_menu</code>(3), <code><a href="/docs/linux/man/3-gui_menu_draw_menu/">gui_menu_draw_menu</a></code>(3), <code><a href="/docs/linux/man/3-update_menu/">update_menu</a></code>(3) </p>
+<p>do_menu – Displays an animates a popup menu. Allegro game programming library.</p> <h2>SYNOPSIS</h2>
+<pre><code>#include &lt;allegro.h&gt;
+int do_menu(MENU *menu, int x, int y);</code></pre><h2>DESCRIPTION</h2>
+<p>Displays and animates a popup menu at the specified screen coordinates (these will be adjusted if the menu does not entirely fit on the screen). Returns the index of the menu item that was selected, or -1 if the menu was cancelled. Note that the return value cannot indicate selection from child menus, so you will have to use the callback functions if you want multi-level menus.</p>
+ <h2>SEE ALSO</h2>
+<p><b>d_menu_proc</b>(3alleg4), <b>active_menu</b>(3alleg4), <b>gui_menu_draw_menu</b>(3alleg4), <b>update_menu</b>(3alleg4)</p>

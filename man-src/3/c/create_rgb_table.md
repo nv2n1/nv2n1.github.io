@@ -8,16 +8,14 @@ url: "/docs/linux/man/3-create_rgb_table/"
 description: "create_rgb_table – Generates an RGB mapping table with lookup data for a palette. Allegro game programming library."
 ---
 
-<p> create_rgb_table &#8211; Generates an RGB mapping table with lookup data for a palette. Allegro game programming library.</p>
-<h2>SYNOPSIS</h2>
-<p> <code>#include &lt;<a href="file:/usr/include/allegro.h">allegro.h</a>&gt;</code> </p>
-<p> <code>void create_rgb_table(RGB_MAP *table, const PALETTE pal,</code> <code>void (*callback)(int pos));</code></p>
-<h2>DESCRIPTION</h2>
-<p> Fills the specified RGB mapping table with lookup data for the specified palette. If the callback function is not NULL, it will be called 256 times during the calculation, allowing you to display a progress indicator. Example: </p>
-<pre><code>
-RGB_MAP rgb_table;
-create_rgb_table(&amp;rgb_table, palette, NULL);
-rgb_map = &amp;rgb_table;
-</code></pre>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/3-rgb_map/">rgb_map</a></code>(3), <code><a href="/docs/linux/man/3-ex3d/">ex3d</a></code>(3), <code><a href="/docs/linux/man/3-excolmap/">excolmap</a></code>(3), <code><a href="/docs/linux/man/3-exrgbhsv/">exrgbhsv</a></code>(3), <code><a href="/docs/linux/man/3-exshade/">exshade</a></code>(3), <code><a href="/docs/linux/man/3-extrans/">extrans</a></code>(3) </p>
+<p>create_rgb_table – Generates an RGB mapping table with lookup data for a palette. Allegro game programming library.</p> <h2>SYNOPSIS</h2>
+<pre><code>#include &lt;allegro.h&gt;
+void create_rgb_table(RGB_MAP *table, const PALETTE pal, void (*callback)(int pos));</code></pre><h2>DESCRIPTION</h2>
+<p>Fills the specified RGB mapping table with lookup data for the specified palette. If the callback function is not NULL, it will be called 256 times during the calculation, allowing you to display a progress indicator. Example:</p>
+
+<pre>   RGB_MAP rgb_table;
+   
+   create_rgb_table(&amp;rgb_table, palette, NULL);
+   rgb_map = &amp;rgb_table;</pre>
+ <h2>SEE ALSO</h2>
+<p><b>rgb_map</b>(3alleg4), <b>ex3d</b>(3alleg4), <b>excolmap</b>(3alleg4), <b>exrgbhsv</b>(3alleg4), <b>exshade</b>(3alleg4), <b>extrans</b>(3alleg4)</p>
