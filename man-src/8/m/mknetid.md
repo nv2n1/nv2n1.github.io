@@ -7,50 +7,30 @@ url: "/docs/linux/man/8-mknetid/"
 description: "mknetid – generate data for netid map"
 ---
 
-<p>mknetid &#8211; generate data for netid map</p>
-<h2>Synopsis</h2>
-<dl>
-<dt> <code>/usr/lib/yp/mknetid</code> [-q] [-h&nbsp;<i>hosts</i>] [-p&nbsp;<i>passwd</i>] [-g&nbsp;<i>group</i>] [-d&nbsp;<i>domain</i>] [-n&nbsp;<i>netid</i>]</dt>
-<dt> <code>/usr/lib/yp/mknetid</code> --version</dt></dl>
-<h2>Description</h2>
-<p><code>mknetid</code></p>
-<dd>generates the <i>netid.byname</i> NIS map from the contents of the <a href="/docs/linux/man/5-group/">group</a>(5), <a href="/docs/linux/man/5-passwd/">passwd</a>(5), <a href="/docs/linux/man/5-hosts/">hosts</a>(5) and netid files. It checks for multiple entrys of netids and warn for them or filters them out. It is only called by <i>/var/yp/Makefile</i> when rebuilding the NIS map.</dd>
-<h2>Options</h2>
-<p><code>-q</code></p>
-<dl>
-<dd>This flag turns on &#8216;quiet&#8217; mode, don&#8217;t print a warning message when finding an duplicate netid entry.</dd></dl>
-<p> <code>-h</code><i> hosts</i></p>
-<dl>
-<dd>The <code>-h</code> flag can be used to specify the use of another hosts file than the default <i>/etc/hosts</i>.</dd></dl>
-<p> <code>-p</code><i> passwd</i></p>
-<dl>
-<dd>The <code>-p</code> flag can be used to specify the use of another passwd file than the default <i>/etc/passwd</i>.</dd></dl>
-<p> <code>-g</code><i> group</i></p>
-<dl>
-<dd>The <code>-g</code> flag can be used to specify the use of another group file than the default <i>/etc/group</i>.</dd></dl>
-<p> <code>-n</code><i> netid</i></p>
-<dl>
-<dd>The <code>-n</code> flag can be used to specify the use of another netid file than the default <i>/etc/netid</i>.</dd></dl>
-<p> <code>-d</code><i> domain</i></p>
-<dl>
-<dd>The <code>mknetid</code> command uses the system domainname by default. If it is not set or you whish to override it, you must use the <code>-d</code> parameter.</dd></dl>
-<p> <code>--version</code></p>
-<dl>
-<dd>Prints the version number</dd></dl>
-<h2>Files</h2>
-<p><i>/etc/group</i></p>
-<dl>
-<dd>groups file</dd></dl>
-<p> <i>/etc/hosts</i></p>
-<dl>
-<dd>hosts database</dd></dl>
-<p> <i>/etc/netid</i></p>
-<dl>
-<dd>netname database</dd></dl>
-<p> <i>/etc/passwd</i></p>
-<dl>
-<dd>password file</dd></dl>
-<h2>See Also</h2>
-<p><code>passwd</code>(8), <code><a href="/docs/linux/man/5-group/">group</a></code>(5), <code><a href="/docs/linux/man/5-hosts/">hosts</a></code>(5), <code><a href="/docs/linux/man/5-passwd/">passwd</a></code>(5)</p>
-<h2>Author</h2>
-<p><code>mknetid</code> was written by Thorsten Kukuk &lt;kukuk [at] linux-nis.org&gt;.</p>
+<p>mknetid – generate data for netid map</p> <h2>SYNOPSIS</h2>
+<p>/usr/lib/yp/mknetid [-q] [-h hosts] [-p passwd] [-g group] [-d domain] [-n netid]</p><p>/usr/lib/yp/mknetid --version</p><h2>DESCRIPTION</h2>
+<p><b>mknetid</b> generates the <i>netid.byname</i> NIS map from the contents of the <a href="/docs/linux/man/5-group/">group</a>(5), <a href="/docs/linux/man/5-passwd/">passwd</a>(5), <a href="/docs/linux/man/5-hosts/">hosts</a>(5) and netid files. It checks for multiple entrys of netids and warn for them or filters them out. It is only called by /var/yp/Makefile when rebuilding the NIS map.</p> <h2>OPTIONS</h2>
+<p><b>-q</b></p>
+<p>This flag turns on 'quiet' mode, don't print a warning message when finding an duplicate netid entry.</p>
+<p><b>-h</b><i> hosts</i></p>
+<p>The <b>-h</b> flag can be used to specify the use of another hosts file than the default /etc/hosts.</p>
+<p><b>-p</b><i> passwd</i></p>
+<p>The <b>-p</b> flag can be used to specify the use of another passwd file than the default /etc/passwd.</p>
+<p><b>-g</b><i> group</i></p>
+<p>The <b>-g</b> flag can be used to specify the use of another group file than the default /etc/group.</p>
+<p><b>-n</b><i> netid</i></p>
+<p>The <b>-n</b> flag can be used to specify the use of another netid file than the default /etc/netid.</p>
+<p><b>-d</b><i> domain</i></p>
+<p>The <b>mknetid</b> command uses the system domainname by default. If it is not set or you whish to override it, you must use the <b>-d</b> parameter.</p>
+<p><b>--version</b></p>
+<p>Prints the version number</p> <h2>FILES</h2>
+<p>/etc/group</p>
+<p>groups file</p>
+<p>/etc/hosts</p>
+<p>hosts database</p>
+<p>/etc/netid</p>
+<p>netname database</p>
+<p>/etc/passwd</p>
+<p>password file</p> <h2>SEE ALSO</h2>
+<p><b>passwd</b>(8), <b><a href="/docs/linux/man/5-group/">group</a></b>(5), <b><a href="/docs/linux/man/5-hosts/">hosts</a></b>(5), <b><a href="/docs/linux/man/5-passwd/">passwd</a></b>(5)</p> <h2>AUTHOR</h2>
+<p><b>mknetid</b> was written by Thorsten Kukuk &lt;kukuk@linux-nis.org&gt;.</p>

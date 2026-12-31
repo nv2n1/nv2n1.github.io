@@ -7,50 +7,51 @@ url: "/docs/linux/man/8-repquota/"
 description: "repquota – summarize quotas for a filesystem"
 ---
 
-<p>repquota &#8211; summarize quotas for a filesystem</p>
-<h2>Synopsis</h2>
-<p><code>/usr/sbin/repquota</code> [ <code>-vspiug</code> ] [ <code>-c</code> | <code>-C</code> ] [ <code>-t</code> | <code>-n</code> ] [ <code>-F</code> <i>format-name</i> ] <i>filesystem</i>&#8230; </p>
-<p> <code>/usr/sbin/repquota</code> [ <code>-avtpsiug</code> ] [ <code>-c</code> | <code>-C</code> ] [ <code>-t</code> | <code>-n</code> ] [ <code>-F</code> <i>format-name</i> ]</p>
-<h2>Description</h2>
-<p> <code>repquota</code> prints a summary of the disc usage and quotas for the specified file systems. For each user the current number of files and amount of space (in kilobytes) is printed, along with any quota limits set with <code><a href="/docs/linux/man/8-edquota/">edquota</a></code>(8) or <code><a href="/docs/linux/man/8-setquota/">setquota</a></code>(8). In the second column repquota prints two characters marking which limits are exceeded. If user is over his space softlimit or reaches his space hardlimit in case softlimit is unset, the first character is &#8216;+&#8217;. Otherwise the character printed is &#8216;-&#8216;. The second character denotes the state of inode usage analogously. <code>repquota</code> has to translate ids of all users/groups to names (unless option <code>-n</code> was specified) so it may take a while to print all the information. To make translating as fast as possible <code>repquota</code> tries to detect (by reading <code>/etc/nsswitch.conf</code>) whether entries are stored in standard plain text file or in a database and either translates chunks of 1024 names or each name individually. You can override this autodetection by <code>-c</code> or <code>-C</code> options.</p>
-<h2>Options</h2>
-<dl>
-<dt><code>-a, --all</code></dt>
-<dd>Report on all filesystems indicated in <code>/etc/mtab</code> to be read-write with quotas.</dd>
-<dt><code>-v, --verbose</code></dt>
-<dd>Report all quotas, even if there is no usage. Be also more verbose about quotafile information.</dd>
-<dt><code>-c, --cache</code></dt>
-<dd>Cache entries to report and translate uids/gids to names in big chunks by scanning all users (default). This is good (fast) behaviour when using /etc/passwd file.</dd>
-<dt><code>-C, --no-cache</code></dt>
-<dd>Translate individual entries. This is faster when you have users stored in database.</dd>
-<dt><code>-t, --truncate-names</code></dt>
-<dd>Truncate user/group names longer than 9 characters. This results in nicer output when there are such names.</dd>
-<dt><code>-n, --no-names</code></dt>
-<dd>Don&#8217;t resolve UIDs/GIDs to names. This can speedup printing a lot.</dd>
-<dt><code>-s, --human-readable</code></dt>
-<dd>Try to report used space, number of used inodes and limits in more appropriate units than the default ones.</dd>
-<dt><code>-p, --raw-grace</code></dt>
-<dd>When user is in grace period, report time in seconds since epoch when his grace time runs out (or has run out). Field is &#8216;0&#8217; when no grace time is in effect. This is especially useful when parsing output by a script.</dd>
-<dt><code>-i, --no-autofs</code></dt>
-<dd>Ignore mountpoints mounted by automounter.</dd>
-<dt><code>-F, --format=</code><i>format-name</i></dt>
-<dd>Report quota for specified format (ie. don&#8217;t perform format autodetection). Possible format names are: <code>vfsold</code> Original quota format with 16-bit UIDs / GIDs, <code>vfsv0</code> Quota format with 32-bit UIDs / GIDs, 64-bit space usage, 32-bit inode usage and limits, <code>vfsv1</code> Quota format with 64-bit quota limits and usage, <code>xfs</code> (quota on XFS filesystem)</dd>
-<dt><code>-g, --group</code></dt>
-<dd>Report quotas for groups.</dd>
-<dt><code>-u, --user</code></dt>
-<dd>Report quotas for users. This is the default.</dd></dl>
-<p> Only the super-user may view quotas which are not their own.</p>
-<h2>Files</h2>
-<dl>
-<dt><code>aquota.user</code> or <code>aquota.group</code></dt>
-<dd>quota file at the filesystem root (version 2 quota, non-XFS filesystems)</dd>
-<dt><code>quota.user</code> or <code>quota.group</code></dt>
-<dd>quota file at the filesystem root (version 1 quota, non-XFS filesystems)</dd>
-<dt><code>/etc/mtab</code></dt>
-<dd>default filesystems</dd>
-<dt><code>/etc/passwd</code></dt>
-<dd>default set of users</dd>
-<dt><code>/etc/group</code></dt>
-<dd>default set of groups</dd></dl>
-<h2>See Also</h2>
-<p><code><a href="/docs/linux/man/1-quota/">quota</a></code>(1), <code><a href="/docs/linux/man/2-quotactl/">quotactl</a></code>(2), <code><a href="/docs/linux/man/8-edquota/">edquota</a></code>(8), <code><a href="/docs/linux/man/8-quotacheck/">quotacheck</a></code>(8), <code><a href="/docs/linux/man/8-quotaon/">quotaon</a></code>(8), <code><a href="/docs/linux/man/8-quota_nld/">quota_nld</a></code>(8), <code><a href="/docs/linux/man/8-setquota/">setquota</a></code>(8), <code><a href="/docs/linux/man/8-warnquota/">warnquota</a></code>(8) </p>
+<p>repquota – summarize quotas for a filesystem</p> <h2>SYNOPSIS</h2>
+<p>/usr/sbin/repquota [ -vspiugP ] [ -c | -C ] [ -t | -n ] [ -F format-name ] filesystem...</p><p>/usr/sbin/repquota [ -avtpsiugP ] [ -c | -C ] [ -t | -n ] [ -F format-name ]</p><h2>DESCRIPTION</h2>
+<p><b>repquota</b> prints a summary of the disc usage and quotas for the specified file systems. For each user the current number of files and amount of space (in kilobytes) is printed, along with any quota limits set with <b><a href="/docs/linux/man/8-edquota/">edquota</a></b>(8) or <b><a href="/docs/linux/man/8-setquota/">setquota</a></b>(8). In the second column repquota prints two characters marking which limits are exceeded. If user is over his space softlimit or reaches his space hardlimit in case softlimit is unset, the first character is '+'. Otherwise the character printed is '-'. The second character denotes the state of inode usage analogously.</p>
+<p><b>repquota</b> has to translate ids of all users/groups/projects to names (unless option <b>-n</b> was specified) so it may take a while to print all the information. To make translating as fast as possible <b>repquota</b> tries to detect (by reading <b>/etc/nsswitch.conf</b>) whether entries are stored in standard plain text file or in a database and either translates chunks of 1024 names or each name individually. You can override this autodetection by <b>-c</b> or <b>-C</b> options.</p> <h2>OPTIONS</h2>
+<dl> 
+<dt><b>-a, --all</b></dt> 
+<dd>Report on all filesystems indicated in <b>/etc/mtab</b> to be read-write with quotas.</dd> 
+<dt><b>-v, --verbose</b></dt> 
+<dd>Report all quotas, even if there is no usage. Be also more verbose about quotafile information.</dd> 
+<dt><b>-c, --cache</b></dt> 
+<dd>Cache entries to report and translate uids/gids to names in big chunks by scanning all users (default). This is good (fast) behaviour when using /etc/passwd file.</dd> 
+<dt><b>-C, --no-cache</b></dt> 
+<dd>Translate individual entries. This is faster when you have users stored in database.</dd> 
+<dt><b>-t, --truncate-names</b></dt> 
+<dd>Truncate user/group names longer than 9 characters. This results in nicer output when there are such names.</dd> 
+<dt><b>-n, --no-names</b></dt> 
+<dd>Don't resolve UIDs/GIDs to names. This can speedup printing a lot.</dd> 
+<dt><b>-s, --human-readable[=<i>units</i>]</b></dt> 
+<dd>Try to report used space, number of used inodes and limits in more appropriate units than the default ones. Units can be also specified explicitely by an optional argument in format [ <b>kgt</b> ],[ <b>kgt</b> ] where the first character specifies space units and the second character specifies inode units.</dd> 
+<dt><b>-p, --raw-grace</b></dt> 
+<dd>When user is in grace period, report time in seconds since epoch when his grace time runs out (or has run out). Field is '0' when no grace time is in effect. This is especially useful when parsing output by a script.</dd> 
+<dt><b>-i, --no-autofs</b></dt> 
+<dd>Ignore mountpoints mounted by automounter.</dd> 
+<dt><b>-F, --format=<i>format-name</i></b></dt> 
+<dd>Report quota for specified format (ie. don't perform format autodetection). Possible format names are: <b>vfsold</b> Original quota format with 16-bit UIDs / GIDs, <b>vfsv0</b> Quota format with 32-bit UIDs / GIDs, 64-bit space usage, 32-bit inode usage and limits, <b>vfsv1</b> Quota format with 64-bit quota limits and usage, <b>xfs</b> (quota on XFS filesystem)</dd> 
+<dt><b>-g, --group</b></dt> 
+<dd>Report quotas for groups.</dd> 
+<dt><b>-P, --project</b></dt> 
+<dd>Report quotas for projects.</dd> 
+<dt><b>-u, --user</b></dt> 
+<dd>Report quotas for users. This is the default.</dd> 
+<dt><b>-O, --output=<i>format-name</i></b></dt> 
+<dd>Output quota report in the specified format. Possible format names are: <b>default</b> The default format, optimized for console viewing <b>csv</b> Comma-separated values, a text file with the columns delimited by commas <b>xml</b> Output is XML encoded, useful for processing with XSLT</dd>
+</dl>
+<p>Only the super-user may view quotas which are not their own.</p> <h2>FILES</h2>
+<dl> 
+<dt><b>aquota.user</b> or <b>aquota.group</b></dt> 
+<dd>quota file at the filesystem root (version 2 quota, non-XFS filesystems)</dd> 
+<dt><b>quota.user</b> or <b>quota.group</b></dt> 
+<dd>quota file at the filesystem root (version 1 quota, non-XFS filesystems)</dd> 
+<dt><b>/etc/mtab</b></dt> 
+<dd>default filesystems</dd> 
+<dt><b>/etc/passwd</b></dt> 
+<dd>default set of users</dd> 
+<dt><b>/etc/group</b></dt> 
+<dd>default set of groups</dd>
+</dl> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-quota/">quota</a></b>(1), <b><a href="/docs/linux/man/2-quotactl/">quotactl</a></b>(2), <b><a href="/docs/linux/man/8-edquota/">edquota</a></b>(8), <b><a href="/docs/linux/man/8-quotacheck/">quotacheck</a></b>(8), <b><a href="/docs/linux/man/8-quotaon/">quotaon</a></b>(8), <b><a href="/docs/linux/man/8-quota_nld/">quota_nld</a></b>(8), <b><a href="/docs/linux/man/8-setquota/">setquota</a></b>(8), <b><a href="/docs/linux/man/8-warnquota/">warnquota</a></b>(8)</p>

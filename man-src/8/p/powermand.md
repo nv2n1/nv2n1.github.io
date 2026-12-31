@@ -7,29 +7,26 @@ url: "/docs/linux/man/8-powermand/"
 description: "powermand – power control and monitoring daemon"
 ---
 
-<p>powermand &#8211; power control and monitoring daemon</p>
-<h2>Synopsis</h2>
-<p><code>powermand</code> <i>[-options]</i> </p>
-<h2>Description</h2>
-<p><code>powermand</code> provides power management in a data center or compute cluster environment.</p>
-<h2>Options</h2>
-<dl>
-<dt><i>-c, --conf filename</i></dt>
-<dd>Override the default location of the powerman configuration file <i>/etc/powerman/powerman.conf.</i></dd>
-<dt><i>-f, --foreground</i></dt>
-<dd>Do not daemonize, and send debugging/error messages to stderr instead of syslog.</dd>
-<dt><i>-d, --debug mask</i></dt>
-<dd>Set mask for debugging output.</dd>
-<dt><i>-h, --help</i></dt>
-<dd>Provide a synopsis of the command options.</dd>
-<dt><i>-V, --version</i></dt>
-<dd>Display the powerman version number and exit. </dd>
-<p> <code>PowerMan</code> and exit. </p>
-</dl>
-<h2>Files</h2>
-<p>/usr/sbin/powermand<br/>
- /etc/powerman/powerman.conf</p>
-<h2>Origin</h2>
-<p>PowerMan was originally developed by Andrew Uselton on LLNL&#8217;s Linux clusters. This software is open source and distributed under the terms of the GNU GPL.</p>
-<h2>See Also</h2>
-<p><code><a href="/docs/linux/man/1-powerman/">powerman</a></code>(1), <code><a href="/docs/linux/man/8-powermand/">powermand</a></code>(8), <code><a href="/docs/linux/man/8-httppower/">httppower</a></code>(8), <code><a href="/docs/linux/man/8-plmpower/">plmpower</a></code>(8), <code><a href="/docs/linux/man/8-vpcd/">vpcd</a></code>(8), <code><a href="/docs/linux/man/5-powerman-conf/">powerman.conf</a></code>(5), <code><a href="/docs/linux/man/5-powerman-dev/">powerman.dev</a></code>(5). <code><a rel="nofollow" href="http://code.google.com/p/powerman">http://code.google.com/p/powerman</a></code> </p>
+<p>powermand – power control and monitoring daemon</p> <h2>SYNOPSIS</h2>
+<pre><code>powermand [-options]</code></pre><h2>DESCRIPTION</h2>
+<p><b>powermand</b> provides power management in a data center or compute cluster environment.</p> <h2>OPTIONS</h2>
+<dl> 
+<dt><i>-c, --conf filename</i></dt> 
+<dd>Override the default location of the powerman configuration file <i>/etc/powerman/powerman.conf.</i></dd> 
+<dt><i>-s, --stdio</i></dt> 
+<dd>Talk to a client on stdin/stdout rather than listening for network connections. This is useful for testing new configurations, since the powerman client protocol is friendly to humans.</dd> 
+<dt><i>-Y, --short-circuit-delay</i></dt> 
+<dd>Ignore all device script delay statements. This is useful for testing with simulated devices, where the delays slow down testing for no benefit.</dd> 
+<dt><i>-d, --debug mask</i></dt> 
+<dd>Set mask for debugging output.</dd> 
+<dt><i>-h, --help</i></dt> 
+<dd>Provide a synopsis of the command options.</dd> 
+<dt><i>-V, --version</i></dt> 
+<dd>Display the powerman version number and exit.  </dd>
+</dl> <h2>FILES</h2>
+<p>/usr/sbin/powermand <br/> /etc/powerman/powerman.conf</p>
+ <h2>ORIGIN</h2>
+<p>PowerMan was originally developed by Andrew Uselton on LLNL's Linux clusters. This software is open source and distributed under the terms of the GNU GPL.</p>
+ <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-powerman/">powerman</a></b>(1), <b><a href="/docs/linux/man/8-powermand/">powermand</a></b>(8), <b><a href="/docs/linux/man/8-httppower/">httppower</a></b>(8), <b><a href="/docs/linux/man/8-plmpower/">plmpower</a></b>(8), <b><a href="/docs/linux/man/8-vpcd/">vpcd</a></b>(8), <b><a href="/docs/linux/man/5-powerman-conf/">powerman.conf</a></b>(5), <b><a href="/docs/linux/man/5-powerman-dev/">powerman.dev</a></b>(5).</p>
+<p><b>http://github.com/chaos/powerman</b></p>

@@ -7,20 +7,15 @@ url: "/docs/linux/man/8-semanage/"
 description: "semanage – SELinux Policy Management tool"
 ---
 
-<p>semanage &#8211; SELinux Policy Management tool </p>
-<h2>Synopsis</h2>
-<p><code>semanage {import,export,login,user,port,interface,module,node,fcontext,boolean,permissive,dontaudit}</code><br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#8230; <code>positional arguments:</code> <code>import</code> Import local customizations <code>export</code> Output local customizations <code>login</code> Manage login mappings between linux users and SELinux confined users <code>user</code> Manage SELinux confined users (Roles and levels for an SELinux user) <code>port</code> Manage network port type definitions <code>interface</code> Manage network interface type definitions <code>module</code> Manage SELinux policy modules <code>node</code> Manage network node type definitions <code>fcontext</code> Manage file context mapping definitions <code>boolean</code> Manage booleans to selectively enable functionality <code>permissive</code> Manage process type enforcement mode <code>dontaudit</code> Disable/Enable dontaudit rules in policy </p>
-<h2>Description</h2>
-<p>semanage is used to configure certain elements of SELinux policy without requiring modification to or recompilation from policy sources. This includes the mapping from Linux usernames to SELinux user identities (which controls the initial security context assigned to Linux users when they login and bounds their authorized role set) as well as security context mappings for various kinds of objects, such as network ports, interfaces, and nodes (hosts) as well as the file context mapping. Note that the semanage login command deals with the mapping from Linux usernames (logins) to SELinux user identities, while the semanage user command deals with the mapping from SELinux user identities to authorized role sets. In most cases, only the former mapping needs to be adjusted by the administrator; the latter is principally defined by the base policy and usually does not require modification. </p>
-<h2>Options</h2>
-<dl>
-<dt><i>-h, --help</i></dt>
-<dd>List help information </dd>
-</dl>
-<h2>See Also</h2>
-<p><code>selinux (8),</code> <code>semanage-boolean (8),</code> <code>semanage-dontaudit (8),</code> <code>semanage-export (8),</code> <code>semanage-fcontext (8),</code> <code>semanage-import (8),</code> <code>semanage-interface (8),</code> <code>semanage-login (8),</code> <code>semanage-module (8),</code> <code>semanage-node (8),</code> <code>semanage-permissive (8),</code> <code>semanage-port (8),</code> <code>semanage-user (8)</code> </p>
-<h2>Author</h2>
-<p>This man page was written by Daniel Walsh &lt;dwalsh [at] redhat.com&gt;<br/>
- and Russell Coker &lt;rcoker [at] redhat.com&gt;.<br/>
- Examples by Thomas Bleher &lt;ThomasBleher [at] gmx.de&gt;. usage: semanage [-h]</p>
+<p>semanage – SELinux Policy Management tool</p>
+ <h2>SYNOPSIS</h2>
+<p>semanage {import,export,login,user,port,interface,module,node,fcontext,boolean,permissive,dontaudit,ibpkey,ibendport} ... positional arguments:</p><p>import Import local customizations</p><p>export Output local customizations</p><p>login Manage login mappings between linux users and SELinux confined users</p><pre><code>user Manage SELinux confined users (Roles and levels for an SELinux user)</code></pre><p>port Manage network port type definitions</p><p>interface Manage network interface type definitions</p><p>module Manage SELinux policy modules</p><p>node Manage network node type definitions</p><p>fcontext Manage file context mapping definitions</p><p>boolean Manage booleans to selectively enable functionality</p><p>permissive Manage process type enforcement mode</p><p>dontaudit Disable/Enable dontaudit rules in policy</p><p>ibpkey Manage infiniband pkey type definitions</p><p>ibendport Manage infiniband end port type definitions</p><h2>DESCRIPTION</h2>
+<p>semanage is used to configure certain elements of SELinux policy without requiring modification to or recompilation from policy sources. This includes the mapping from Linux usernames to SELinux user identities (which controls the initial security context assigned to Linux users when they login and bounds their authorized role set) as well as security context mappings for various kinds of objects, such as network ports, interfaces, infiniband pkeys and endports, and nodes (hosts) as well as the file context mapping. Note that the semanage login command deals with the mapping from Linux usernames (logins) to SELinux user identities, while the semanage user command deals with the mapping from SELinux user identities to authorized role sets. In most cases, only the former mapping needs to be adjusted by the administrator; the latter is principally defined by the base policy and usually does not require modification.</p>
+ <h2>OPTIONS</h2>
+<dl> 
+<dt><i>-h, --help</i></dt> 
+<dd>List help information  </dd>
+</dl> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/8-selinux/">selinux</a></b>(8), <b><a href="/docs/linux/man/8-semanage-boolean/">semanage-boolean</a></b>(8), <b><a href="/docs/linux/man/8-semanage-dontaudit/">semanage-dontaudit</a></b>(8), <b><a href="/docs/linux/man/8-semanage-export/">semanage-export</a></b>(8), <b><a href="/docs/linux/man/8-semanage-fcontext/">semanage-fcontext</a></b>(8), <b><a href="/docs/linux/man/8-semanage-import/">semanage-import</a></b>(8), <b><a href="/docs/linux/man/8-semanage-interface/">semanage-interface</a></b>(8), <b><a href="/docs/linux/man/8-semanage-login/">semanage-login</a></b>(8), <b><a href="/docs/linux/man/8-semanage-module/">semanage-module</a></b>(8), <b><a href="/docs/linux/man/8-semanage-node/">semanage-node</a></b>(8), <b><a href="/docs/linux/man/8-semanage-permissive/">semanage-permissive</a></b>(8), <b><a href="/docs/linux/man/8-semanage-port/">semanage-port</a></b>(8), <b><a href="/docs/linux/man/8-semanage-user/">semanage-user</a></b>(8) <b>semanage-ibkey</b>(8), <b>semanage-ibendport</b>(8),</p>
+ <h2>AUTHOR</h2>
+<p>This man page was written by Daniel Walsh &lt;dwalsh@redhat.com&gt; <br/> and Russell Coker &lt;rcoker@redhat.com&gt;. <br/> Examples by Thomas Bleher &lt;ThomasBleher@gmx.de&gt;. usage: semanage [-h]</p>

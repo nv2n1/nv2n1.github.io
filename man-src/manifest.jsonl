@@ -50872,7 +50872,7 @@
 {"id": 345771, "section": "8", "name": "keepalived_selinux", "url": "/docs/linux/man/8-keepalived_selinux/", "title": "keepalived_selinux(8)", "description": "keepalived_selinux – Security Enhanced Linux Policy for the keepalived processes"}
 {"id": 345772, "section": "8", "name": "keepalived_unconfined_script_selinux", "url": "/docs/linux/man/8-keepalived_unconfined_script_selinux/", "title": "keepalived_unconfined_script_selinux(8)", "description": "keepalived_unconfined_script_selinux – Security Enhanced Linux Policy for the keepalived_unconfined_script processes"}
 {"id": 345773, "section": "8", "name": "kerberos", "url": "/docs/linux/man/8-kerberos/", "title": "kerberos(8)", "description": "kerberos – introduction to the Kerberos system"}
-{"id": 345774, "section": "8", "name": "kerberos_selinux", "url": "/docs/linux/man/8-kerberos_selinux/", "title": "kerberos_selinux(8)", "description": ""}
+{"id": 345774, "section": "8", "name": "kerberos_selinux", "url": "/docs/linux/man/8-kerberos_selinux/", "title": "kerberos_selinux(8)", "description": "kerberos_selinux – Security Enhanced Linux Policy for Kerberos."}
 {"id": 345775, "section": "8", "name": "kernel-install", "url": "/docs/linux/man/8-kernel-install/", "title": "kernel-install(8)", "description": "kernel-install – Add and remove kernel and initrd images to and from the boot partition"}
 {"id": 345776, "section": "8", "name": "kernel_selinux", "url": "/docs/linux/man/8-kernel_selinux/", "title": "kernel_selinux(8)", "description": "kernel_selinux – Security Enhanced Linux Policy for the kernel processes"}
 {"id": 345777, "section": "8", "name": "kerneloops", "url": "/docs/linux/man/8-kerneloops/", "title": "kerneloops(8)", "description": "kerneloops – program to collect and submit kernel oopses to oops.kernel.org"}
@@ -50886,7 +50886,7 @@
 {"id": 345785, "section": "8", "name": "kfd", "url": "/docs/linux/man/8-kfd/", "title": "kfd(8)", "description": "kfd – receive forwarded tickets"}
 {"id": 345786, "section": "8", "name": "killall5", "url": "/docs/linux/man/8-killall5/", "title": "killall5(8)", "description": "killall5 — send a signal to all processes."}
 {"id": 345787, "section": "8", "name": "killpgrp", "url": "/docs/linux/man/8-killpgrp/", "title": "killpgrp(8)", "description": "killpgrp – kill all processes in the same process group"}
-{"id": 345788, "section": "8", "name": "kimpersonate", "url": "/docs/linux/man/8-kimpersonate/", "title": "kimpersonate(8)", "description": "kimpersonate – impersonate a user when there exist a srvtab, keyfile or KeyFile"}
+{"id": 345788, "section": "8", "name": "kimpersonate", "url": "/docs/linux/man/8-kimpersonate/", "title": "kimpersonate(8)", "description": "kimpersonate – impersonate a user when there exist a keyfile or KeyFile"}
 {"id": 345789, "section": "8", "name": "kismet_selinux", "url": "/docs/linux/man/8-kismet_selinux/", "title": "kismet_selinux(8)", "description": "kismet_selinux – Security Enhanced Linux Policy for the kismet processes"}
 {"id": 345790, "section": "8", "name": "kissattach", "url": "/docs/linux/man/8-kissattach/", "title": "kissattach(8)", "description": "kissattach, spattach – Attach a KISS or 6PACK interface"}
 {"id": 345791, "section": "8", "name": "kissnetd", "url": "/docs/linux/man/8-kissnetd/", "title": "kissnetd(8)", "description": "kissnetd – Create a virtual network."}
@@ -50957,10 +50957,10 @@
 {"id": 345856, "section": "8", "name": "lighttpd", "url": "/docs/linux/man/8-lighttpd/", "title": "lighttpd(8)", "description": "lighttpd – a fast, secure and flexible web server"}
 {"id": 345857, "section": "8", "name": "linux32", "url": "/docs/linux/man/8-linux32/", "title": "linux32(8)", "description": "setarch – change reported architecture in new program environment and/or set personality flags"}
 {"id": 345858, "section": "8", "name": "linux64", "url": "/docs/linux/man/8-linux64/", "title": "linux64(8)", "description": "setarch – change reported architecture in new program environment and/or set personality flags"}
-{"id": 345859, "section": "8", "name": "lircd", "url": "/docs/linux/man/8-lircd/", "title": "lircd(8)", "description": "lircd – LIRC daemon decodes infrared signals and provides them on a Unix domain socket."}
+{"id": 345859, "section": "8", "name": "lircd", "url": "/docs/linux/man/8-lircd/", "title": "lircd(8)", "description": "lircd – Decode infrared signals and provide them on a socket."}
 {"id": 345860, "section": "8", "name": "lircd_selinux", "url": "/docs/linux/man/8-lircd_selinux/", "title": "lircd_selinux(8)", "description": "lircd_selinux – Security Enhanced Linux Policy for the lircd processes"}
-{"id": 345861, "section": "8", "name": "lircmd", "url": "/docs/linux/man/8-lircmd/", "title": "lircmd(8)", "description": "lircmd – LIRC mouse daemon translates infrared signals into mouse events"}
-{"id": 345862, "section": "8", "name": "lircrcd", "url": "/docs/linux/man/8-lircrcd/", "title": "lircrcd(8)", "description": "lircrcd – daemon to handle consistent .lircrc state among client applications"}
+{"id": 345861, "section": "8", "name": "lircmd", "url": "/docs/linux/man/8-lircmd/", "title": "lircmd(8)", "description": "lircmd – Translate infrared signals into mouse events."}
+{"id": 345862, "section": "8", "name": "lircrcd", "url": "/docs/linux/man/8-lircrcd/", "title": "lircrcd(8)", "description": "lircrcd – Synchronize lircrc state among client applications."}
 {"id": 345863, "section": "8", "name": "livecd-creator", "url": "/docs/linux/man/8-livecd-creator/", "title": "livecd-creator(8)", "description": "livecd-creator – creates live CD or DVD images."}
 {"id": 345864, "section": "8", "name": "livecd-iso-to-disk", "url": "/docs/linux/man/8-livecd-iso-to-disk/", "title": "livecd-iso-to-disk(8)", "description": "livecd-iso-to-disk – installs bootable Live images onto USB/SD storage devices."}
 {"id": 345865, "section": "8", "name": "livecd_selinux", "url": "/docs/linux/man/8-livecd_selinux/", "title": "livecd_selinux(8)", "description": "livecd_selinux – Security Enhanced Linux Policy for the livecd processes"}
@@ -50987,7 +50987,7 @@
 {"id": 345886, "section": "8", "name": "loadunimap", "url": "/docs/linux/man/8-loadunimap/", "title": "loadunimap(8)", "description": "loadunimap – load the kernel unicode-to-font mapping table"}
 {"id": 345887, "section": "8", "name": "local", "url": "/docs/linux/man/8-local/", "title": "local(8)", "description": "local – Postfix local mail delivery"}
 {"id": 345888, "section": "8", "name": "local_login_selinux", "url": "/docs/linux/man/8-local_login_selinux/", "title": "local_login_selinux(8)", "description": "local_login_selinux – Security Enhanced Linux Policy for the local_login processes"}
-{"id": 345889, "section": "8", "name": "locale-gen", "url": "/docs/linux/man/8-locale-gen/", "title": "locale-gen(8)", "description": "locale-gen — generates localisation files from templates"}
+{"id": 345889, "section": "8", "name": "locale-gen", "url": "/docs/linux/man/8-locale-gen/", "title": "locale-gen(8)", "description": "locale-gen – generate localisation files from templates"}
 {"id": 345890, "section": "8", "name": "locate_selinux", "url": "/docs/linux/man/8-locate_selinux/", "title": "locate_selinux(8)", "description": "locate_selinux – Security Enhanced Linux Policy for the locate processes"}
 {"id": 345891, "section": "8", "name": "lockdev", "url": "/docs/linux/man/8-lockdev/", "title": "lockdev(8)", "description": "Lockdev is a setgid binary, which provides a reliable way to put an exclusive lock in /var/lock to devices (e.g. ttyS0) using both FSSTND and SVr4 methods, so regular users don't need write access ..."}
 {"id": 345892, "section": "8", "name": "lockdev_selinux", "url": "/docs/linux/man/8-lockdev_selinux/", "title": "lockdev_selinux(8)", "description": "lockdev_selinux – Security Enhanced Linux Policy for the lockdev processes"}
@@ -51029,8 +51029,8 @@
 {"id": 345928, "section": "8", "name": "lspcmcia", "url": "/docs/linux/man/8-lspcmcia/", "title": "lspcmcia(8)", "description": "pccardctl – PCMCIA card control utility lspcmcia – display extended PCMCIA debugging information"}
 {"id": 345929, "section": "8", "name": "lsscsi", "url": "/docs/linux/man/8-lsscsi/", "title": "lsscsi(8)", "description": "lsscsi – list SCSI devices (or hosts), list NVMe devices"}
 {"id": 345930, "section": "8", "name": "lsusb", "url": "/docs/linux/man/8-lsusb/", "title": "lsusb(8)", "description": "lsusb – list USB devices"}
-{"id": 345931, "section": "8", "name": "lttng-relayd", "url": "/docs/linux/man/8-lttng-relayd/", "title": "lttng-relayd(8)", "description": "lttng-relayd — LTTng remote trace collection daemon"}
-{"id": 345932, "section": "8", "name": "lttng-sessiond", "url": "/docs/linux/man/8-lttng-sessiond/", "title": "lttng-sessiond(8)", "description": "lttng-sessiond — LTTng 2.x central tracing registry session daemon."}
+{"id": 345931, "section": "8", "name": "lttng-relayd", "url": "/docs/linux/man/8-lttng-relayd/", "title": "lttng-relayd(8)", "description": "lttng-relayd – LTTng relay daemon"}
+{"id": 345932, "section": "8", "name": "lttng-sessiond", "url": "/docs/linux/man/8-lttng-sessiond/", "title": "lttng-sessiond(8)", "description": "lttng-sessiond – LTTng session daemon"}
 {"id": 345933, "section": "8", "name": "lttng_sessiond_selinux", "url": "/docs/linux/man/8-lttng_sessiond_selinux/", "title": "lttng_sessiond_selinux(8)", "description": "lttng_sessiond_selinux – Security Enhanced Linux Policy for the lttng_sessiond processes"}
 {"id": 345934, "section": "8", "name": "luksformat", "url": "/docs/linux/man/8-luksformat/", "title": "luksformat(8)", "description": "luksformat – Create and format an encrypted LUKS device"}
 {"id": 345935, "section": "8", "name": "lvchange", "url": "/docs/linux/man/8-lvchange/", "title": "lvchange(8)", "description": "lvchange – Change the attributes of logical volume(s)"}
@@ -51123,7 +51123,7 @@
 {"id": 346022, "section": "8", "name": "memtest-setup", "url": "/docs/linux/man/8-memtest-setup/", "title": "memtest-setup(8)", "description": "memtest-setup – Install Memtest86+ into your GRUB boot loader menu"}
 {"id": 346023, "section": "8", "name": "memtester", "url": "/docs/linux/man/8-memtester/", "title": "memtester(8)", "description": "memtester – stress test to find memory subsystem faults."}
 {"id": 346024, "section": "8", "name": "mencoder_selinux", "url": "/docs/linux/man/8-mencoder_selinux/", "title": "mencoder_selinux(8)", "description": "mencoder_selinux – Security Enhanced Linux Policy for the mencoder processes"}
-{"id": 346025, "section": "8", "name": "mergerepo_c", "url": "/docs/linux/man/8-mergerepo_c/", "title": "mergerepo_c(8)", "description": ""}
+{"id": 346025, "section": "8", "name": "mergerepo_c", "url": "/docs/linux/man/8-mergerepo_c/", "title": "mergerepo_c(8)", "description": "mergerepo_c – Merge multiple rpm-md format repositories together"}
 {"id": 346026, "section": "8", "name": "metasys", "url": "/docs/linux/man/8-metasys/", "title": "metasys(8)", "description": "metasys – Driver for Meta System UPS equipment"}
 {"id": 346027, "section": "8", "name": "mge-shut", "url": "/docs/linux/man/8-mge-shut/", "title": "mge-shut(8)", "description": "mge-shut – Driver for SHUT Protocol UPS equipment"}
 {"id": 346028, "section": "8", "name": "mge-utalk", "url": "/docs/linux/man/8-mge-utalk/", "title": "mge-utalk(8)", "description": "mge-utalk – Driver for MGE UPS SYSTEMS UTalk protocol equipment"}
@@ -51202,7 +51202,7 @@
 {"id": 346101, "section": "8", "name": "mod-active", "url": "/docs/linux/man/8-mod-active/", "title": "mod-active(8)", "description": "mod-active – Batch processing of newsgroups creation and removal commands"}
 {"id": 346102, "section": "8", "name": "mod_gridsite", "url": "/docs/linux/man/8-mod_gridsite/", "title": "mod_gridsite(8)", "description": "mod_gridsite – Grid extensions to Apache httpd"}
 {"id": 346103, "section": "8", "name": "modemmanager_selinux", "url": "/docs/linux/man/8-modemmanager_selinux/", "title": "modemmanager_selinux(8)", "description": "modemmanager_selinux – Security Enhanced Linux Policy for the modemmanager processes"}
-{"id": 346104, "section": "8", "name": "modifyrepo_c", "url": "/docs/linux/man/8-modifyrepo_c/", "title": "modifyrepo_c(8)", "description": ""}
+{"id": 346104, "section": "8", "name": "modifyrepo_c", "url": "/docs/linux/man/8-modifyrepo_c/", "title": "modifyrepo_c(8)", "description": "modifyrepo_c – Modify a repomd.xml of rpm-md format repository"}
 {"id": 346105, "section": "8", "name": "modinfo", "url": "/docs/linux/man/8-modinfo/", "title": "modinfo(8)", "description": "modinfo – Show information about a Linux Kernel module"}
 {"id": 346106, "section": "8", "name": "modprobe", "url": "/docs/linux/man/8-modprobe/", "title": "modprobe(8)", "description": "modprobe – Add and remove modules from the Linux Kernel"}
 {"id": 346107, "section": "8", "name": "mojomojo_script_selinux", "url": "/docs/linux/man/8-mojomojo_script_selinux/", "title": "mojomojo_script_selinux(8)", "description": "mojomojo_script_selinux – Security Enhanced Linux Policy for the mojomojo_script processes"}
@@ -51257,11 +51257,11 @@
 {"id": 346156, "section": "8", "name": "munged", "url": "/docs/linux/man/8-munged/", "title": "munged(8)", "description": "munged – MUNGE daemon"}
 {"id": 346157, "section": "8", "name": "munin-check", "url": "/docs/linux/man/8-munin-check/", "title": "munin-check(8)", "description": "munin-check – A program to fix permissions of Munin directories and files"}
 {"id": 346158, "section": "8", "name": "munin-cron", "url": "/docs/linux/man/8-munin-cron/", "title": "munin-cron(8)", "description": "munin-cron – A program to batch other Munin master programs"}
-{"id": 346159, "section": "8", "name": "munin-graph", "url": "/docs/linux/man/8-munin-graph/", "title": "munin-graph(8)", "description": ""}
+{"id": 346159, "section": "8", "name": "munin-graph", "url": "/docs/linux/man/8-munin-graph/", "title": "munin-graph(8)", "description": "munin-graph – generate graphs from RRD files"}
 {"id": 346160, "section": "8", "name": "munin-html", "url": "/docs/linux/man/8-munin-html/", "title": "munin-html(8)", "description": "munin-html – A program to generate html-pages in an Munin installation"}
 {"id": 346161, "section": "8", "name": "munin-limits", "url": "/docs/linux/man/8-munin-limits/", "title": "munin-limits(8)", "description": "munin-limits – A program to check for any off-limit values"}
 {"id": 346162, "section": "8", "name": "munin-update", "url": "/docs/linux/man/8-munin-update/", "title": "munin-update(8)", "description": "munin-update – A program to gather data from machines running munin-node"}
-{"id": 346163, "section": "8", "name": "munin", "url": "/docs/linux/man/8-munin/", "title": "munin(8)", "description": ""}
+{"id": 346163, "section": "8", "name": "munin", "url": "/docs/linux/man/8-munin/", "title": "munin(8)", "description": "munin – Munin manpage hub"}
 {"id": 346164, "section": "8", "name": "munin_script_selinux", "url": "/docs/linux/man/8-munin_script_selinux/", "title": "munin_script_selinux(8)", "description": "munin_script_selinux – Security Enhanced Linux Policy for the munin_script processes"}
 {"id": 346165, "section": "8", "name": "munin_selinux", "url": "/docs/linux/man/8-munin_selinux/", "title": "munin_selinux(8)", "description": "munin_selinux – Security Enhanced Linux Policy for the munin processes"}
 {"id": 346166, "section": "8", "name": "mydns-conf", "url": "/docs/linux/man/8-mydns-conf/", "title": "mydns-conf(8)", "description": "mydns-conf – Sets up a MyDNS service"}
@@ -51276,7 +51276,7 @@
 {"id": 346175, "section": "8", "name": "myproxy-admin-query", "url": "/docs/linux/man/8-myproxy-admin-query/", "title": "myproxy-admin-query(8)", "description": "myproxy-admin-query – query MyProxy repository contents"}
 {"id": 346176, "section": "8", "name": "myproxy-replicate", "url": "/docs/linux/man/8-myproxy-replicate/", "title": "myproxy-replicate(8)", "description": "myproxy-replicate – Stores data from the MyProxy master repository to all the slave servers."}
 {"id": 346177, "section": "8", "name": "myproxy-server", "url": "/docs/linux/man/8-myproxy-server/", "title": "myproxy-server(8)", "description": "myproxy-server – store credentials in an online repository"}
-{"id": 346178, "section": "8", "name": "mysqld", "url": "/docs/linux/man/8-mysqld/", "title": "mysqld(8)", "description": "mysqld – the MySQL server"}
+{"id": 346178, "section": "8", "name": "mysqld", "url": "/docs/linux/man/8-mysqld/", "title": "mysqld(8)", "description": "mariadbd – the MariaDB server (mariadbd is now a symlink to mariadbd)"}
 {"id": 346179, "section": "8", "name": "mysqld_safe_selinux", "url": "/docs/linux/man/8-mysqld_safe_selinux/", "title": "mysqld_safe_selinux(8)", "description": "mysqld_safe_selinux – Security Enhanced Linux Policy for the mysqld_safe processes"}
 {"id": 346180, "section": "8", "name": "mysqld_selinux", "url": "/docs/linux/man/8-mysqld_selinux/", "title": "mysqld_selinux(8)", "description": "mysqld_selinux – Security Enhanced Linux Policy for the mysqld processes"}
 {"id": 346181, "section": "8", "name": "mysqlmanager", "url": "/docs/linux/man/8-mysqlmanager/", "title": "mysqlmanager(8)", "description": "mysqlmanager – the MySQL Instance Manager"}
@@ -51297,7 +51297,7 @@
 {"id": 346196, "section": "8", "name": "named-checkzone", "url": "/docs/linux/man/8-named-checkzone/", "title": "named-checkzone(8)", "description": "named-checkzone, named-compilezone – zone file validity checking or converting tool"}
 {"id": 346197, "section": "8", "name": "named-journalprint", "url": "/docs/linux/man/8-named-journalprint/", "title": "named-journalprint(8)", "description": "named-journalprint – print zone journal in human-readable form"}
 {"id": 346198, "section": "8", "name": "named", "url": "/docs/linux/man/8-named/", "title": "named(8)", "description": "named – Internet domain name server"}
-{"id": 346199, "section": "8", "name": "named_selinux", "url": "/docs/linux/man/8-named_selinux/", "title": "named_selinux(8)", "description": "named_selinux – Security Enhanced Linux Policy for the named processes"}
+{"id": 346199, "section": "8", "name": "named_selinux", "url": "/docs/linux/man/8-named_selinux/", "title": "named_selinux(8)", "description": "named_selinux – Security Enhanced Linux Policy for the Internet Name server (named) daemon"}
 {"id": 346200, "section": "8", "name": "nameif", "url": "/docs/linux/man/8-nameif/", "title": "nameif(8)", "description": "nameif – name network interfaces based on MAC addresses"}
 {"id": 346201, "section": "8", "name": "namespace_init_selinux", "url": "/docs/linux/man/8-namespace_init_selinux/", "title": "namespace_init_selinux(8)", "description": "namespace_init_selinux – Security Enhanced Linux Policy for the namespace_init processes"}
 {"id": 346202, "section": "8", "name": "namespace_selinux", "url": "/docs/linux/man/8-namespace_selinux/", "title": "namespace_selinux(8)", "description": "namespace_selinux – Security Enhanced Linux Policy for the namespace processes"}
@@ -51325,7 +51325,7 @@
 {"id": 346224, "section": "8", "name": "nessusd", "url": "/docs/linux/man/8-nessusd/", "title": "nessusd(8)", "description": "nessusd – The server part of the Nessus Security Scanner"}
 {"id": 346225, "section": "8", "name": "net", "url": "/docs/linux/man/8-net/", "title": "net(8)", "description": "net – Tool for administration of Samba and remote CIFS servers."}
 {"id": 346226, "section": "8", "name": "net2kiss", "url": "/docs/linux/man/8-net2kiss/", "title": "net2kiss(8)", "description": "net2kiss – convert a network AX.25 driver to a KISS stream on a pseudo-tty"}
-{"id": 346227, "section": "8", "name": "netcap", "url": "/docs/linux/man/8-netcap/", "title": "netcap(8)", "description": "netcap – a program to see capabilities"}
+{"id": 346227, "section": "8", "name": "netcap", "url": "/docs/linux/man/8-netcap/", "title": "netcap(8)", "description": "netcap – a program to review network capability posture"}
 {"id": 346228, "section": "8", "name": "netdevstat", "url": "/docs/linux/man/8-netdevstat/", "title": "netdevstat(8)", "description": "netdevstat – tool for recording network activity"}
 {"id": 346229, "section": "8", "name": "netdump-server", "url": "/docs/linux/man/8-netdump-server/", "title": "netdump-server(8)", "description": "netdump-server – handle crash dumps over the network"}
 {"id": 346230, "section": "8", "name": "nethogs", "url": "/docs/linux/man/8-nethogs/", "title": "nethogs(8)", "description": "nethogs – Net top tool grouping bandwidth per process"}
@@ -51334,8 +51334,8 @@
 {"id": 346233, "section": "8", "name": "netlabel_selinux", "url": "/docs/linux/man/8-netlabel_selinux/", "title": "netlabel_selinux(8)", "description": "netlabel_selinux – Security Enhanced Linux Policy for the netlabel processes"}
 {"id": 346234, "section": "8", "name": "netlabelctl", "url": "/docs/linux/man/8-netlabelctl/", "title": "netlabelctl(8)", "description": "netlabelctl – NetLabel management utility"}
 {"id": 346235, "section": "8", "name": "netlogond_selinux", "url": "/docs/linux/man/8-netlogond_selinux/", "title": "netlogond_selinux(8)", "description": "netlogond_selinux – Security Enhanced Linux Policy for the netlogond processes"}
-{"id": 346236, "section": "8", "name": "netplan-apply", "url": "/docs/linux/man/8-netplan-apply/", "title": "netplan-apply(8)", "description": "netplan-apply – apply configuration from netplan YAML files to a running system"}
-{"id": 346237, "section": "8", "name": "netplan-generate", "url": "/docs/linux/man/8-netplan-generate/", "title": "netplan-generate(8)", "description": "netplan-generate – generate backend configuration from netplan YAML files"}
+{"id": 346236, "section": "8", "name": "netplan-apply", "url": "/docs/linux/man/8-netplan-apply/", "title": "netplan-apply(8)", "description": "netplan-apply – apply configuration from Netplan YAML files to a running system"}
+{"id": 346237, "section": "8", "name": "netplan-generate", "url": "/docs/linux/man/8-netplan-generate/", "title": "netplan-generate(8)", "description": "netplan-generate – generate back-end configuration from Netplan YAML files"}
 {"id": 346238, "section": "8", "name": "netplan-try", "url": "/docs/linux/man/8-netplan-try/", "title": "netplan-try(8)", "description": "netplan-try – try a configuration, optionally rolling it back"}
 {"id": 346239, "section": "8", "name": "netplugd", "url": "/docs/linux/man/8-netplugd/", "title": "netplugd(8)", "description": "netplugd – network cable hotplug management daemon"}
 {"id": 346240, "section": "8", "name": "netrom_call", "url": "/docs/linux/man/8-netrom_call/", "title": "netrom_call(8)", "description": "ax25_call, netrom_call, rose_call, tcp_call – make an AX.25, NET/ROM, ROSE or TCP connection"}
@@ -51360,7 +51360,7 @@
 {"id": 346259, "section": "8", "name": "newusers", "url": "/docs/linux/man/8-newusers/", "title": "newusers(8)", "description": "newusers – update and create new users in batch"}
 {"id": 346260, "section": "8", "name": "nfct", "url": "/docs/linux/man/8-nfct/", "title": "nfct(8)", "description": "nfct – command line tool to configure with the connection tracking system"}
 {"id": 346261, "section": "8", "name": "nfnl_osf", "url": "/docs/linux/man/8-nfnl_osf/", "title": "nfnl_osf(8)", "description": "nfnl_osf – OS fingerprint loader utility"}
-{"id": 346262, "section": "8", "name": "nfs_selinux", "url": "/docs/linux/man/8-nfs_selinux/", "title": "nfs_selinux(8)", "description": ""}
+{"id": 346262, "section": "8", "name": "nfs_selinux", "url": "/docs/linux/man/8-nfs_selinux/", "title": "nfs_selinux(8)", "description": "nfs_selinux – Security Enhanced Linux Policy for NFS"}
 {"id": 346263, "section": "8", "name": "nfsd", "url": "/docs/linux/man/8-nfsd/", "title": "nfsd(8)", "description": "rpc.nfsd – NFS server process"}
 {"id": 346264, "section": "8", "name": "nfsd_selinux", "url": "/docs/linux/man/8-nfsd_selinux/", "title": "nfsd_selinux(8)", "description": "nfsd_selinux – Security Enhanced Linux Policy for the nfsd processes"}
 {"id": 346265, "section": "8", "name": "nfsdcltrack", "url": "/docs/linux/man/8-nfsdcltrack/", "title": "nfsdcltrack(8)", "description": "nfsdcltrack – NFSv4 Client Tracking Callout Program"}
@@ -51386,7 +51386,7 @@
 {"id": 346285, "section": "8", "name": "ninfod", "url": "/docs/linux/man/8-ninfod/", "title": "ninfod(8)", "description": "ninfod – Respond to IPv6 Node Information Queries"}
 {"id": 346286, "section": "8", "name": "ninfod_selinux", "url": "/docs/linux/man/8-ninfod_selinux/", "title": "ninfod_selinux(8)", "description": "ninfod_selinux – Security Enhanced Linux Policy for the ninfod processes"}
 {"id": 346287, "section": "8", "name": "ninpaths", "url": "/docs/linux/man/8-ninpaths/", "title": "ninpaths(8)", "description": "ninpaths – Report Usenet Path header field statistics (new inpaths)"}
-{"id": 346288, "section": "8", "name": "nis_selinux", "url": "/docs/linux/man/8-nis_selinux/", "title": "nis_selinux(8)", "description": "ypbind_selinux – Security Enhanced Linux Policy for the ypbind processes"}
+{"id": 346288, "section": "8", "name": "nis_selinux", "url": "/docs/linux/man/8-nis_selinux/", "title": "nis_selinux(8)", "description": "ypbind_selinux – Security Enhanced Linux Policy for NIS."}
 {"id": 346289, "section": "8", "name": "nl-classid-lookup", "url": "/docs/linux/man/8-nl-classid-lookup/", "title": "nl-classid-lookup(8)", "description": "nl-classid-lookup – Lookup classid definitions"}
 {"id": 346290, "section": "8", "name": "nl-pktloc-lookup", "url": "/docs/linux/man/8-nl-pktloc-lookup/", "title": "nl-pktloc-lookup(8)", "description": "nl-pktloc-lookup – Lookup packet location definitions"}
 {"id": 346291, "section": "8", "name": "nl-qdisc-add", "url": "/docs/linux/man/8-nl-qdisc-add/", "title": "nl-qdisc-add(8)", "description": "nl-qdisc-{add|list|delete} – Manage queueing disciplines"}
@@ -51426,7 +51426,7 @@
 {"id": 346325, "section": "8", "name": "ns-activate-pl", "url": "/docs/linux/man/8-ns-activate-pl/", "title": "ns-activate-pl(8)", "description": "ns-activate.pl – Directory Server perl script for activating entries."}
 {"id": 346326, "section": "8", "name": "ns-inactivate-pl", "url": "/docs/linux/man/8-ns-inactivate-pl/", "title": "ns-inactivate-pl(8)", "description": "ns-inactivate.pl – Directory Server perl script for inactivating entries."}
 {"id": 346327, "section": "8", "name": "ns-newpwpolicy-pl", "url": "/docs/linux/man/8-ns-newpwpolicy-pl/", "title": "ns-newpwpolicy-pl(8)", "description": "ns-newpwpolicy.pl – Directory Server perl script for preparing new password policies."}
-{"id": 346328, "section": "8", "name": "ns-slapd", "url": "/docs/linux/man/8-ns-slapd/", "title": "ns-slapd(8)", "description": "ns-slapd – The main Directory Server daemon"}
+{"id": 346328, "section": "8", "name": "ns-slapd", "url": "/docs/linux/man/8-ns-slapd/", "title": "ns-slapd(8)", "description": "ns‐slapd – The main Directory Server daemon"}
 {"id": 346329, "section": "8", "name": "nscd", "url": "/docs/linux/man/8-nscd/", "title": "nscd(8)", "description": "nscd – name service cache daemon"}
 {"id": 346330, "section": "8", "name": "nscd_selinux", "url": "/docs/linux/man/8-nscd_selinux/", "title": "nscd_selinux(8)", "description": "nscd_selinux – Security Enhanced Linux Policy for the nscd processes"}
 {"id": 346331, "section": "8", "name": "nsd-checkconf", "url": "/docs/linux/man/8-nsd-checkconf/", "title": "nsd-checkconf(8)", "description": "nsd-checkconf – NSD configuration file checker."}
@@ -51435,7 +51435,7 @@
 {"id": 346334, "section": "8", "name": "nsd-notify", "url": "/docs/linux/man/8-nsd-notify/", "title": "nsd-notify(8)", "description": "nsd-notify – program to send NOTIFY's to remote nameservers."}
 {"id": 346335, "section": "8", "name": "nsd-patch", "url": "/docs/linux/man/8-nsd-patch/", "title": "nsd-patch(8)", "description": "nsd-patch – NSD zone patcher version 3.2.4."}
 {"id": 346336, "section": "8", "name": "nsd-xfer", "url": "/docs/linux/man/8-nsd-xfer/", "title": "nsd-xfer(8)", "description": "nsd-xfer – AXFR client to transfer zones from a name server"}
-{"id": 346337, "section": "8", "name": "nsd", "url": "/docs/linux/man/8-nsd/", "title": "nsd(8)", "description": "nsd – Name Server Daemon (NSD) version 4.1.14."}
+{"id": 346337, "section": "8", "name": "nsd", "url": "/docs/linux/man/8-nsd/", "title": "nsd(8)", "description": "nsd – Name Server Daemon (NSD) version 4.15.0."}
 {"id": 346338, "section": "8", "name": "nsd_crond_selinux", "url": "/docs/linux/man/8-nsd_crond_selinux/", "title": "nsd_crond_selinux(8)", "description": "nsd_crond_selinux – Security Enhanced Linux Policy for the nsd_crond processes"}
 {"id": 346339, "section": "8", "name": "nsd_selinux", "url": "/docs/linux/man/8-nsd_selinux/", "title": "nsd_selinux(8)", "description": "nsd_selinux – Security Enhanced Linux Policy for the nsd processes"}
 {"id": 346340, "section": "8", "name": "nsdb-annotate", "url": "/docs/linux/man/8-nsdb-annotate/", "title": "nsdb-annotate(8)", "description": "nsdb-annotate – modify an fedfsAnnotation attribute"}
@@ -51539,7 +51539,7 @@
 {"id": 346438, "section": "8", "name": "o2cb_ctl", "url": "/docs/linux/man/8-o2cb_ctl/", "title": "o2cb_ctl(8)", "description": "o2cb_ctl – Control program for the O2CB cluster service."}
 {"id": 346439, "section": "8", "name": "o2image", "url": "/docs/linux/man/8-o2image/", "title": "o2image(8)", "description": "o2image – Copy or restore OCFS2 file system meta-data"}
 {"id": 346440, "section": "8", "name": "obex_selinux", "url": "/docs/linux/man/8-obex_selinux/", "title": "obex_selinux(8)", "description": "obex_selinux – Security Enhanced Linux Policy for the obex processes"}
-{"id": 346441, "section": "8", "name": "ocfs2_hb_ctl", "url": "/docs/linux/man/8-ocfs2_hb_ctl/", "title": "ocfs2_hb_ctl(8)", "description": "ocfs2_hb_ctl – Starts and stops the OCFS2 heartbeat on a given device."}
+{"id": 346441, "section": "8", "name": "ocfs2_hb_ctl", "url": "/docs/linux/man/8-ocfs2_hb_ctl/", "title": "ocfs2_hb_ctl(8)", "description": "ocfs2_hb_ctl – Starts and stops the O2CB local heartbeat on a given device."}
 {"id": 346442, "section": "8", "name": "ocfs2console", "url": "/docs/linux/man/8-ocfs2console/", "title": "ocfs2console(8)", "description": "ocfs2console – GUI console for OCFS2."}
 {"id": 346443, "section": "8", "name": "oddjob_mkhomedir_selinux", "url": "/docs/linux/man/8-oddjob_mkhomedir_selinux/", "title": "oddjob_mkhomedir_selinux(8)", "description": "oddjob_mkhomedir_selinux – Security Enhanced Linux Policy for the oddjob_mkhomedir processes"}
 {"id": 346444, "section": "8", "name": "oddjob_selinux", "url": "/docs/linux/man/8-oddjob_selinux/", "title": "oddjob_selinux(8)", "description": "oddjob_selinux – Security Enhanced Linux Policy for the oddjob processes"}
@@ -51610,7 +51610,7 @@
 {"id": 346509, "section": "8", "name": "opaxmlfilter", "url": "/docs/linux/man/8-opaxmlfilter/", "title": "opaxmlfilter(8)", "description": ""}
 {"id": 346510, "section": "8", "name": "opaxmlgenerate", "url": "/docs/linux/man/8-opaxmlgenerate/", "title": "opaxmlgenerate(8)", "description": "opaxmlgenerate"}
 {"id": 346511, "section": "8", "name": "opaxmlindent", "url": "/docs/linux/man/8-opaxmlindent/", "title": "opaxmlindent(8)", "description": "opaxmlindent"}
-{"id": 346512, "section": "8", "name": "open_init_pty", "url": "/docs/linux/man/8-open_init_pty/", "title": "open_init_pty(8)", "description": "open_init_pty – run an program under a psuedo terminal"}
+{"id": 346512, "section": "8", "name": "open_init_pty", "url": "/docs/linux/man/8-open_init_pty/", "title": "open_init_pty(8)", "description": "open_init_pty – run an program under a pseudo terminal"}
 {"id": 346513, "section": "8", "name": "openais_overview", "url": "/docs/linux/man/8-openais_overview/", "title": "openais_overview(8)", "description": ""}
 {"id": 346514, "section": "8", "name": "openconnect", "url": "/docs/linux/man/8-openconnect/", "title": "openconnect(8)", "description": "openconnect – Connect to Cisco AnyConnect VPN"}
 {"id": 346515, "section": "8", "name": "openct_selinux", "url": "/docs/linux/man/8-openct_selinux/", "title": "openct_selinux(8)", "description": "openct_selinux – Security Enhanced Linux Policy for the openct processes"}
@@ -51722,7 +51722,7 @@
 {"id": 346622, "section": "8", "name": "pam_sepermit", "url": "/docs/linux/man/8-pam_sepermit/", "title": "pam_sepermit(8)", "description": "pam_sepermit – PAM module to allow/deny login depending on SELinux enforcement state"}
 {"id": 346623, "section": "8", "name": "pam_set_items", "url": "/docs/linux/man/8-pam_set_items/", "title": "pam_set_items(8)", "description": "pam_set_items – A PAM test module to set module-specific PAM items"}
 {"id": 346624, "section": "8", "name": "pam_setquota", "url": "/docs/linux/man/8-pam_setquota/", "title": "pam_setquota(8)", "description": "pam_setquota – PAM module to set or modify disk quotas on session start"}
-{"id": 346625, "section": "8", "name": "pam_sge-qrsh-setup", "url": "/docs/linux/man/8-pam_sge-qrsh-setup/", "title": "pam_sge-qrsh-setup(8)", "description": "pam_sge-qrsh-setup – PAM module for tight integration with xxQS_NAMExx"}
+{"id": 346625, "section": "8", "name": "pam_sge-qrsh-setup", "url": "/docs/linux/man/8-pam_sge-qrsh-setup/", "title": "pam_sge-qrsh-setup(8)", "description": "pam_sge-qrsh-setup – PAM module for tight integration with Grid Engine"}
 {"id": 346626, "section": "8", "name": "pam_sge_authorize", "url": "/docs/linux/man/8-pam_sge_authorize/", "title": "pam_sge_authorize(8)", "description": "pam_sge_authorize – PAM module to control access to SGE hosts"}
 {"id": 346627, "section": "8", "name": "pam_shells", "url": "/docs/linux/man/8-pam_shells/", "title": "pam_shells(8)", "description": "pam_shells – PAM module to check for valid login shell"}
 {"id": 346628, "section": "8", "name": "pam_snapper", "url": "/docs/linux/man/8-pam_snapper/", "title": "pam_snapper(8)", "description": "pam_snapper – PAM module which creates filesystem snapshots via \"snapper\""}
@@ -51904,8 +51904,8 @@
 {"id": 346804, "section": "8", "name": "powertop", "url": "/docs/linux/man/8-powertop/", "title": "powertop(8)", "description": "powertop – a power consumption and power management diagnosis tool."}
 {"id": 346805, "section": "8", "name": "ppp-watch", "url": "/docs/linux/man/8-ppp-watch/", "title": "ppp-watch(8)", "description": "ppp-watch – daemon to make PPP interfaces act more like other interfaces"}
 {"id": 346806, "section": "8", "name": "pppconfig", "url": "/docs/linux/man/8-pppconfig/", "title": "pppconfig(8)", "description": "pppconfig – configure pppd to connect to the Internet"}
-{"id": 346807, "section": "8", "name": "pppd-radattr", "url": "/docs/linux/man/8-pppd-radattr/", "title": "pppd-radattr(8)", "description": "radattr.so – RADIUS utility plugin for"}
-{"id": 346808, "section": "8", "name": "pppd-radius", "url": "/docs/linux/man/8-pppd-radius/", "title": "pppd-radius(8)", "description": "radius.so – RADIUS authentication plugin for"}
+{"id": 346807, "section": "8", "name": "pppd-radattr", "url": "/docs/linux/man/8-pppd-radattr/", "title": "pppd-radattr(8)", "description": "radattr.so – RADIUS utility plugin for pppd(8)"}
+{"id": 346808, "section": "8", "name": "pppd-radius", "url": "/docs/linux/man/8-pppd-radius/", "title": "pppd-radius(8)", "description": "radius.so – RADIUS authentication plugin for pppd(8)"}
 {"id": 346809, "section": "8", "name": "pppd", "url": "/docs/linux/man/8-pppd/", "title": "pppd(8)", "description": "pppd – Point-to-Point Protocol Daemon"}
 {"id": 346810, "section": "8", "name": "pppd_selinux", "url": "/docs/linux/man/8-pppd_selinux/", "title": "pppd_selinux(8)", "description": "pppd_selinux – Security Enhanced Linux Policy for the pppd processes"}
 {"id": 346811, "section": "8", "name": "pppdump", "url": "/docs/linux/man/8-pppdump/", "title": "pppdump(8)", "description": "pppdump – convert PPP record file to readable format"}
@@ -51963,10 +51963,10 @@
 {"id": 346863, "section": "8", "name": "puppet-certificate", "url": "/docs/linux/man/8-puppet-certificate/", "title": "puppet-certificate(8)", "description": "puppet-certificate – Provide access to the CA for certificate management."}
 {"id": 346864, "section": "8", "name": "puppet-certificate_request", "url": "/docs/linux/man/8-puppet-certificate_request/", "title": "puppet-certificate_request(8)", "description": "puppet-certificate_request – Manage certificate requests."}
 {"id": 346865, "section": "8", "name": "puppet-certificate_revocation_list", "url": "/docs/linux/man/8-puppet-certificate_revocation_list/", "title": "puppet-certificate_revocation_list(8)", "description": "puppet-certificate_revocation_list – Manage the list of revoked certificates."}
-{"id": 346866, "section": "8", "name": "puppet-config", "url": "/docs/linux/man/8-puppet-config/", "title": "puppet-config(8)", "description": "puppet-config – Interact with Puppet's configuration options."}
+{"id": 346866, "section": "8", "name": "puppet-config", "url": "/docs/linux/man/8-puppet-config/", "title": "puppet-config(8)", "description": "puppet-config – Interact with Puppet's settings."}
 {"id": 346867, "section": "8", "name": "puppet-describe", "url": "/docs/linux/man/8-puppet-describe/", "title": "puppet-describe(8)", "description": "puppet-describe – Display help about resource types"}
 {"id": 346868, "section": "8", "name": "puppet-device", "url": "/docs/linux/man/8-puppet-device/", "title": "puppet-device(8)", "description": "puppet-device – Manage remote network devices"}
-{"id": 346869, "section": "8", "name": "puppet-doc", "url": "/docs/linux/man/8-puppet-doc/", "title": "puppet-doc(8)", "description": "puppet-doc – Generate Puppet documentation and references"}
+{"id": 346869, "section": "8", "name": "puppet-doc", "url": "/docs/linux/man/8-puppet-doc/", "title": "puppet-doc(8)", "description": "puppet-doc – Generate Puppet references"}
 {"id": 346870, "section": "8", "name": "puppet-facts", "url": "/docs/linux/man/8-puppet-facts/", "title": "puppet-facts(8)", "description": "puppet-facts – Retrieve and store facts."}
 {"id": 346871, "section": "8", "name": "puppet-file", "url": "/docs/linux/man/8-puppet-file/", "title": "puppet-file(8)", "description": "puppet-file – Retrieve and store files in a filebucket"}
 {"id": 346872, "section": "8", "name": "puppet-filebucket", "url": "/docs/linux/man/8-puppet-filebucket/", "title": "puppet-filebucket(8)", "description": "puppet-filebucket – Store and retrieve files in a filebucket"}
@@ -51989,7 +51989,7 @@
 {"id": 346889, "section": "8", "name": "puppet-resource_type", "url": "/docs/linux/man/8-puppet-resource_type/", "title": "puppet-resource_type(8)", "description": "puppet-resource_type – View classes, defined resource types, and nodes from all manifests."}
 {"id": 346890, "section": "8", "name": "puppet-secret_agent", "url": "/docs/linux/man/8-puppet-secret_agent/", "title": "puppet-secret_agent(8)", "description": "puppet-secret_agent – Mimics puppet agent."}
 {"id": 346891, "section": "8", "name": "puppet-status", "url": "/docs/linux/man/8-puppet-status/", "title": "puppet-status(8)", "description": "puppet-status – View puppet server status."}
-{"id": 346892, "section": "8", "name": "puppet", "url": "/docs/linux/man/8-puppet/", "title": "puppet(8)", "description": "puppet See 'puppet help' for help on available puppet subcommands"}
+{"id": 346892, "section": "8", "name": "puppet", "url": "/docs/linux/man/8-puppet/", "title": "puppet(8)", "description": "puppet – an automated configuration management tool"}
 {"id": 346893, "section": "8", "name": "puppet_selinux", "url": "/docs/linux/man/8-puppet_selinux/", "title": "puppet_selinux(8)", "description": "puppet_selinux – Security Enhanced Linux Policy for the puppet processes"}
 {"id": 346894, "section": "8", "name": "puppetagent_selinux", "url": "/docs/linux/man/8-puppetagent_selinux/", "title": "puppetagent_selinux(8)", "description": "puppetagent_selinux – Security Enhanced Linux Policy for the puppetagent processes"}
 {"id": 346895, "section": "8", "name": "puppetca", "url": "/docs/linux/man/8-puppetca/", "title": "puppetca(8)", "description": "–"}
@@ -52213,7 +52213,7 @@
 {"id": 347113, "section": "8", "name": "rkhunter", "url": "/docs/linux/man/8-rkhunter/", "title": "rkhunter(8)", "description": "rkhunter – RootKit Hunter"}
 {"id": 347114, "section": "8", "name": "rlm_ippool_tool", "url": "/docs/linux/man/8-rlm_ippool_tool/", "title": "rlm_ippool_tool(8)", "description": "rlm_ippool_tool – dump the contents of the FreeRadius ippool database files"}
 {"id": 347115, "section": "8", "name": "rlogind_selinux", "url": "/docs/linux/man/8-rlogind_selinux/", "title": "rlogind_selinux(8)", "description": "rlogind_selinux – Security Enhanced Linux Policy for the rlogind processes"}
-{"id": 347116, "section": "8", "name": "rltraceroute6", "url": "/docs/linux/man/8-rltraceroute6/", "title": "rltraceroute6(8)", "description": "rltraceroute6 – IPv6 traceroute tool tcptraceroute6 – TCP/IPv6 traceroute tool"}
+{"id": 347116, "section": "8", "name": "rltraceroute6", "url": "/docs/linux/man/8-rltraceroute6/", "title": "rltraceroute6(8)", "description": "rltraceroute6 – IPv6 traceroute tool"}
 {"id": 347117, "section": "8", "name": "rmail", "url": "/docs/linux/man/8-rmail/", "title": "rmail(8)", "description": "rmail – handle remote mail received via uucp"}
 {"id": 347118, "section": "8", "name": "rmail-sendmail", "url": "/docs/linux/man/8-rmail-sendmail/", "title": "rmail-sendmail(8)", "description": "rmail – handle remote mail received via uucp"}
 {"id": 347119, "section": "8", "name": "rmcp-ping", "url": "/docs/linux/man/8-rmcp-ping/", "title": "rmcp-ping(8)", "description": "rmcpping – send RMCP Ping to network hosts"}
@@ -52271,7 +52271,7 @@
 {"id": 347171, "section": "8", "name": "rssh_chroot_helper_selinux", "url": "/docs/linux/man/8-rssh_chroot_helper_selinux/", "title": "rssh_chroot_helper_selinux(8)", "description": "rssh_chroot_helper_selinux – Security Enhanced Linux Policy for the rssh_chroot_helper processes"}
 {"id": 347172, "section": "8", "name": "rssh_selinux", "url": "/docs/linux/man/8-rssh_selinux/", "title": "rssh_selinux(8)", "description": "rssh_selinux – Security Enhanced Linux Policy for the rssh processes"}
 {"id": 347173, "section": "8", "name": "rsuplnk", "url": "/docs/linux/man/8-rsuplnk/", "title": "rsuplnk(8)", "description": "rsuplnk – User entry into the ROSE network."}
-{"id": 347174, "section": "8", "name": "rsync_selinux", "url": "/docs/linux/man/8-rsync_selinux/", "title": "rsync_selinux(8)", "description": "rsync_selinux – Security Enhanced Linux Policy for the rsync processes"}
+{"id": 347174, "section": "8", "name": "rsync_selinux", "url": "/docs/linux/man/8-rsync_selinux/", "title": "rsync_selinux(8)", "description": "rsync_selinux – Security Enhanced Linux Policy for the rsync daemon"}
 {"id": 347175, "section": "8", "name": "rsyslogd", "url": "/docs/linux/man/8-rsyslogd/", "title": "rsyslogd(8)", "description": "rsyslogd – reliable and extended syslogd"}
 {"id": 347176, "section": "8", "name": "rtacct", "url": "/docs/linux/man/8-rtacct/", "title": "rtacct(8)", "description": "nstat, rtacct – network statistics tools"}
 {"id": 347177, "section": "8", "name": "rtas_errd_selinux", "url": "/docs/linux/man/8-rtas_errd_selinux/", "title": "rtas_errd_selinux(8)", "description": "rtas_errd_selinux – Security Enhanced Linux Policy for the rtas_errd processes"}
@@ -52327,7 +52327,7 @@
 {"id": 347227, "section": "8", "name": "samba-tool", "url": "/docs/linux/man/8-samba-tool/", "title": "samba-tool(8)", "description": "samba-tool – Main Samba administration tool."}
 {"id": 347228, "section": "8", "name": "samba", "url": "/docs/linux/man/8-samba/", "title": "samba(8)", "description": "samba – Server to provide AD and SMB/CIFS services to clients"}
 {"id": 347229, "section": "8", "name": "samba_net_selinux", "url": "/docs/linux/man/8-samba_net_selinux/", "title": "samba_net_selinux(8)", "description": "samba_net_selinux – Security Enhanced Linux Policy for the samba_net processes"}
-{"id": 347230, "section": "8", "name": "samba_selinux", "url": "/docs/linux/man/8-samba_selinux/", "title": "samba_selinux(8)", "description": "smbd_selinux – Security Enhanced Linux Policy for the smbd processes"}
+{"id": 347230, "section": "8", "name": "samba_selinux", "url": "/docs/linux/man/8-samba_selinux/", "title": "samba_selinux(8)", "description": "samba_selinux – Security Enhanced Linux Policy for Samba"}
 {"id": 347231, "section": "8", "name": "samba_unconfined_net_selinux", "url": "/docs/linux/man/8-samba_unconfined_net_selinux/", "title": "samba_unconfined_net_selinux(8)", "description": "samba_unconfined_net_selinux – Security Enhanced Linux Policy for the samba_unconfined_net processes"}
 {"id": 347232, "section": "8", "name": "samba_unconfined_script_selinux", "url": "/docs/linux/man/8-samba_unconfined_script_selinux/", "title": "samba_unconfined_script_selinux(8)", "description": "samba_unconfined_script_selinux – Security Enhanced Linux Policy for the samba_unconfined_script processes"}
 {"id": 347233, "section": "8", "name": "sambagui_selinux", "url": "/docs/linux/man/8-sambagui_selinux/", "title": "sambagui_selinux(8)", "description": "sambagui_selinux – Security Enhanced Linux Policy for the sambagui processes"}

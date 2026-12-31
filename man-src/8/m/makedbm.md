@@ -7,51 +7,30 @@ url: "/docs/linux/man/8-makedbm/"
 description: "makedbm – create or dump a ypserv database file"
 ---
 
-<p>makedbm &#8211; create or dump a ypserv database file</p>
-<h2>Synopsis</h2>
-<dl>
-<dt> <code>/usr/lib/yp/makedbm</code> [-a | -r] [-b] [-c] [-s] [-l] [-i&nbsp;<i>YP_INPUT_NAME</i>] [-o&nbsp;<i>YP_OUTPUT_NAME</i>] [-m&nbsp;<i>YP_MASTER_NAME</i>] <i>inputfile</i> <i>dbname</i></dt>
-<dt> <code>/usr/lib/yp/makedbm</code> -u&nbsp;<i>dbname</i></dt>
-<dt> <code>/usr/lib/yp/makedbm</code> -c</dt>
-<dt> <code>/usr/lib/yp/makedbm</code> --version</dt></dl>
-<h2>Description</h2>
-<p><code>makedbm</code></p>
-<dd>takes the inputfile and converts it to a ypserv database file. In the moment, GDBM is used as database. Each line of the input file is converted to a single record. All characters up to the first TAB or SPACE are the key, and the rest of the line is the data. <code>makedbm</code> does not treat `#&#8217; as a special character.</dd>
-<h2>Options</h2>
-<p><code>-a</code></p>
-<dl>
-<dd>Special support for mail aliases. We couldn&#8217;t use sendmail for it, since sendmail uses db, but ypserv gdbm as database format.</dd></dl>
-<p> <code>-b</code></p>
-<dl>
-<dd>Insert the <code>YP_INTERDOMAIN</code> into the output. This key causes <code><a href="/docs/linux/man/8-ypserv/">ypserv</a></code>(8) to use <code>DNS</code> for host name and address lookups for hosts not found in the maps.</dd></dl>
-<p> <code>-c</code></p>
-<dl>
-<dd>send a <code>YPPROC_CLEAR</code> to the local <code><a href="/docs/linux/man/8-ypserv/">ypserv</a></code>(8). This causes ypserv to invalidate all cached entries.</dd></dl>
-<p> <code>-l</code></p>
-<dl>
-<dd>Convert the keys of the given map to lower case.</dd></dl>
-<p> <code>-i</code><i> YP_INPUT_NAME</i></p>
-<dl>
-<dd>Create a special entry with the key <code>YP_INPUT_NAME</code>.</dd></dl>
-<p> <code>-m</code><i> YP_MASTER_NAME</i></p>
-<dl>
-<dd>Create a special entry with the key <code>YP_MASTER_NAME</code>. If no master host name is specified, <code>YP_MASTER_NAME</code> will be set to the local host name.</dd></dl>
-<p> <code>-o</code><i> YP_OUTPUT_NAME</i></p>
-<dl>
-<dd>Create a special entry with the key <code>YP_OUTPUT_NAME</code>.</dd></dl>
-<p> <code>-r</code></p>
-<dl>
-<dd>Handle `#&#8217; as comment sign and remove the comment.</dd></dl>
-<p> <code>-s</code></p>
-<dl>
-<dd>Secure map. Accept connections from secure <code>NIS</code> networks only (reserved ports).</dd></dl>
-<p> <code>-u</code><i> dbname</i></p>
-<dl>
-<dd>Dump a ypserv database file. Prints out the file in text format, one entry per line, with a single space separating keys from values.</dd></dl>
-<p> <code>--no-limit-check</code></p>
-<dl>
-<dd>Don&#8217;t check for NIS key and data limit.</dd></dl>
-<h2>See Also</h2>
-<p><code><a href="/docs/linux/man/8-ypserv/">ypserv</a></code>(8)</p>
-<h2>Author</h2>
-<p><code>makedbm</code> was written by Thorsten Kukuk &lt;kukuk [at] linux-nis.org&gt;.</p>
+<p>makedbm – create or dump a ypserv database file</p> <h2>SYNOPSIS</h2>
+<p>/usr/lib/yp/makedbm [-a | -r] [-b] [-c] [-s] [-l] [-i YP_INPUT_NAME] [-o YP_OUTPUT_NAME] [-m YP_MASTER_NAME] inputfile dbname</p><p>/usr/lib/yp/makedbm -u dbname</p><p>/usr/lib/yp/makedbm -c</p><p>/usr/lib/yp/makedbm --version</p><h2>DESCRIPTION</h2>
+<p><b>makedbm</b> takes the inputfile and converts it to a ypserv database file. In the moment, GDBM is used as database. Each line of the input file is converted to a single record. All characters up to the first TAB or SPACE are the key, and the rest of the line is the data. <b>makedbm</b> does not treat `#' as a special character.</p> <h2>OPTIONS</h2>
+<p><b>-a</b></p>
+<p>Special support for mail aliases. We couldn't use sendmail for it, since sendmail uses db, but ypserv gdbm as database format.</p>
+<p><b>-b</b></p>
+<p>Insert the <b>YP_INTERDOMAIN</b> into the output. This key causes <b><a href="/docs/linux/man/8-ypserv/">ypserv</a></b>(8) to use <b>DNS</b> for host name and address lookups for hosts not found in the maps.</p>
+<p><b>-c</b></p>
+<p>send a <b>YPPROC_CLEAR</b> to the local <b><a href="/docs/linux/man/8-ypserv/">ypserv</a></b>(8). This causes ypserv to invalidate all cached entries.</p>
+<p><b>-l</b></p>
+<p>Convert the keys of the given map to lower case.</p>
+<p><b>-i</b><i> YP_INPUT_NAME</i></p>
+<p>Create a special entry with the key <b>YP_INPUT_NAME</b>.</p>
+<p><b>-m</b><i> YP_MASTER_NAME</i></p>
+<p>Create a special entry with the key <b>YP_MASTER_NAME</b>. If no master host name is specified, <b>YP_MASTER_NAME</b> will be set to the local host name.</p>
+<p><b>-o</b><i> YP_OUTPUT_NAME</i></p>
+<p>Create a special entry with the key <b>YP_OUTPUT_NAME</b>.</p>
+<p><b>-r</b></p>
+<p>Handle `#' as comment sign and remove the comment.</p>
+<p><b>-s</b></p>
+<p>Secure map. Accept connections from secure <b>NIS</b> networks only (reserved ports).</p>
+<p><b>-u</b><i> dbname</i></p>
+<p>Dump a ypserv database file. Prints out the file in text format, one entry per line, with a single space separating keys from values.</p>
+<p><b>--no-limit-check</b></p>
+<p>Don't check for NIS key and data limit.</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/8-ypserv/">ypserv</a></b>(8)</p> <h2>AUTHOR</h2>
+<p><b>makedbm</b> was written by Thorsten Kukuk &lt;kukuk@linux-nis.org&gt;.</p>

@@ -7,19 +7,13 @@ url: "/docs/linux/man/8-mpxstats/"
 description: "mpxstats – Multiplexing Monitor Statistics daemon"
 ---
 
-<p>mpxstats &#8211; Multiplexing Monitor Statistics daemon</p>
-<h2>Synopsis</h2>
-<pre><code>mpxstats</code> [<i>options</i>] <code>-p</code> <i>port</i></pre>
-<h2>Description</h2>
-<p>The <code>mpxstats</code> daemon multiplexes xrootd and cmsd monitoring data streams into a single sequential format suitable for ingestion by a monitoring agent (e.g. ganglia, MonaLisa, nagios, etc.). Usage synopsis can be displayed by typing &quot;<code>mpxstats</code>&quot;. Complete HTML documentation can be found at </p>
-<p> <center> <a rel="nofollow" href="http://xrootd.org/doc/prod/xrd_monitoring.htm">http://xrootd.org/doc/prod/xrd_monitoring.htm</a><br/>
- </center></p>
-<h2>Notes</h2>
-<p>Documentation for all components associated with <code>mpxstats</code> can be found at <a rel="nofollow" href="http://xrootd.org/docs.html">http://xrootd.org/docs.html</a></p>
-<h2>Diagnostics</h2>
-<p>Errors yield an error message and a non-zero exit status. The program never exits upon success. Use the kill command to terminate the program.</p>
-<h2>License</h2>
-<p>License terms can be displayed by typing &quot;<code>xrootd -H</code>&quot;.</p>
-<h2>Support Level</h2>
-<p>The <code>mpxstats</code> daemon is supported by the xrootd collaboration. Contact information can be found at <center> <a rel="nofollow" href="http://xrootd.org/contact.html">http://xrootd.org/contact.html</a><br/>
- </center></p>
+<p>mpxstats – Multiplexing Monitor Statistics daemon</p> <h2>SYNOPSIS</h2>
+<pre><code>mpxstats [options] -p port</code></pre><h2>DESCRIPTION</h2>
+<p>The <b>mpxstats</b> daemon multiplexes xrootd and cmsd monitoring data streams into a single sequential format suitable for ingestion by a monitoring agent (e.g. ganglia, MonaLisa, nagios, etc.). Usage synopsis can be displayed by typing &quot;<b>mpxstats</b>&quot;. Complete HTML documentation can be found at</p>
+<p> <br/> https://xrootd.web.cern.ch/doc/dev57/xrd_monitoring.htm <br/>
+</p> <h2>NOTES</h2>
+<p>Documentation for all components associated with <b>mpxstats</b> can be found at https://xrootd.org/docs.html</p> <h2>DIAGNOSTICS</h2>
+<p>Errors yield an error message and a non-zero exit status. The program never exits upon success. Use the kill command to terminate the program.</p> <h2>LICENSE</h2>
+<p>License terms can be displayed by typing &quot;<b>xrootd -H</b>&quot;.</p> <h2>SUPPORT LEVEL</h2>
+<p>The <b>mpxstats</b> daemon is supported by the xrootd collaboration. Contact information can be found at <br/> https://xrootd.org/contact.html <br/>
+</p>

@@ -7,41 +7,27 @@ url: "/docs/linux/man/8-plymouthd/"
 description: "plymouthd – The plymouth daemon"
 ---
 
-<p>plymouthd &#8211; The plymouth daemon</p>
-<h2>Synopsis</h2>
-<dl>
-<dt> <code>plymouthd </code><code>[OPTION&#8230;]</code></dt></dl>
-<h2>Description</h2>
-<dd>The <code>plymouthd</code> daemon is usually run out of the initrd. It does the heavy lifting of the plymouth system, logging the session and showing the splash screen. </dd>
-<p> The <code>plymouth</code> is used to send commands to plymouthd that control its behaviour.</p>
-<h2>Options</h2>
-<p>The following options are understood: </p>
-<p> <code>--help</code></p>
-<dl>
-<dd>Show summary of options.</dd></dl>
-<p> <code>--attach-to-session</code></p>
-<dl>
-<dd>Redirect console messages from screen to log.</dd></dl>
-<p> <code>--no-daemon</code></p>
-<dl>
-<dd>Do not daemonize.</dd></dl>
-<p> <code>--debug</code></p>
-<dl>
-<dd>Output debugging information.</dd></dl>
-<p> <code>--debug-file=STRING</code></p>
-<dl>
-<dd>File to write debugging information to.</dd></dl>
-<p> <code>--mode=MODE</code></p>
-<dl>
-<dd>Set mode to either boot or shutdown.</dd></dl>
-<p> <code>--pid-file=STRING</code></p>
-<dl>
-<dd>Write the PID of the daemon to a file.</dd></dl>
-<p> <code>--kernel-command-line=STRING</code></p>
-<dl>
-<dd>Fake kernel commandline to use.</dd></dl>
-<p> <code>--tty=STRING</code></p>
-<dl>
-<dd>TTY to use instead of default.</dd></dl>
-<h2>See Also</h2>
-<p><code><a href="/docs/linux/man/8-grub/">grub</a></code>(8), <code><a href="/docs/linux/man/8-plymouth/">plymouth</a></code>(8), <code><a href="/docs/linux/man/1-plymouth/">plymouth</a></code>(1), m[blue]<code><a rel="nofollow" href="http://www.freedesktop.org/wiki/Software/Plymouth">http://www.freedesktop.org/wiki/Software/Plymouth</a></code>m[] </p>
+<p>plymouthd – The plymouth daemon</p> <h2>SYNOPSIS</h2>
+<pre><code>plymouthd [OPTION...]</code></pre><h2>DESCRIPTION</h2>
+<p>The <b>plymouthd</b> daemon is usually run out of the initrd. It does the heavy lifting of the plymouth system, logging the session and showing the splash screen.</p>
+<p>The <b>plymouth</b> is used to send commands to plymouthd that control its behaviour.</p> <h2>OPTIONS</h2>
+<p>The following options are understood:</p>
+<p><b>--help</b></p>
+<p>Show summary of options.</p>
+<p><b>--attach-to-session</b></p>
+<p>Redirect console messages from screen to log.</p>
+<p><b>--no-daemon</b></p>
+<p>Do not daemonize.</p>
+<p><b>--debug</b></p>
+<p>Output debugging information.</p>
+<p><b>--debug-file=STRING</b></p>
+<p>File to write debugging information to.</p>
+<p><b>--mode=MODE</b></p>
+<p>Set mode to either boot or shutdown.</p>
+<p><b>--pid-file=STRING</b></p>
+<p>Write the PID of the daemon to a file.</p>
+<p><b>--kernel-command-line=STRING</b></p>
+<p>Fake kernel commandline to use.</p>
+<p><b>--tty=STRING</b></p>
+<p>TTY to use instead of default.</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/8-grub/">grub</a></b>(8), <b><a href="/docs/linux/man/8-plymouth/">plymouth</a></b>(8), <b><a href="/docs/linux/man/1-plymouth/">plymouth</a></b>(1), <b>http://www.freedesktop.org/wiki/Software/Plymouth</b></p>
