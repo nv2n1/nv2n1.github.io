@@ -8,51 +8,16 @@ url: "/docs/linux/man/1-eog/"
 description: "eog – a GNOME image viewer"
 ---
 
-<p> eog &#8211; a GNOME image viewer </p>
-<h2>SYNOPSIS</h2>
-<p> <code>eog</code> [<i>options</i>]<i> files</i>&#8230;</p>
-<h2>DESCRIPTION</h2>
-<p> An image viewer for GNOME which uses gdk_pixbuf</p>
-<h2>USAGE</h2>
-<p> Usage: eog [OPTION&#8230;] </p>
-<p> GNOME Options<br/>
-&nbsp;&nbsp;&#8211;disable-sound&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Disable sound server usage<br/>
-&nbsp;&nbsp;&#8211;enable-sound&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Enable sound server usage<br/>
-&nbsp;&nbsp;&#8211;espeaker=HOSTNAME:PORT&nbsp;&nbsp;&nbsp;Host:port on which the sound<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;server to use is running<br/>
-&nbsp;&nbsp;&#8211;version </p>
-<p> Help options<br/>
-&nbsp;&nbsp;-?, --help&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Show this help message<br/>
-&nbsp;&nbsp;&#8211;usage&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Display brief usage message </p>
-<p> GTK options<br/>
-&nbsp;&nbsp;&#8211;gdk-debug=FLAGS&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Gdk debugging flags to set<br/>
-&nbsp;&nbsp;&#8211;gdk-no-debug=FLAGS&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Gdk debugging flags to unset<br/>
-&nbsp;&nbsp;&#8211;display=DISPLAY&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;X display to use<br/>
-&nbsp;&nbsp;&#8211;sync&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Make X calls synchronous<br/>
-&nbsp;&nbsp;&#8211;no-xshm&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Don&#8217;t use X shared<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;memory extension<br/>
-&nbsp;&nbsp;&#8211;name=NAME&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Program name as used by the<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;window manager<br/>
-&nbsp;&nbsp;&#8211;class=CLASS&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Program class as used by the<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;window manager<br/>
-&nbsp;&nbsp;&#8211;gxid_host=HOST<br/>
-&nbsp;&nbsp;&#8211;gxid_port=PORT<br/>
-&nbsp;&nbsp;&#8211;xim-preedit=STYLE<br/>
-&nbsp;&nbsp;&#8211;xim-status=STYLE<br/>
-&nbsp;&nbsp;&#8211;gtk-debug=FLAGS&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Gtk+&nbsp;debugging flags to set<br/>
-&nbsp;&nbsp;&#8211;gtk-no-debug=FLAGS&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Gtk+&nbsp;debugging flags<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;to unset<br/>
-&nbsp;&nbsp;&#8211;g-fatal-warnings&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Make all warnings fatal<br/>
-&nbsp;&nbsp;&#8211;gtk-module=MODULE&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Load an additional<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Gtk module </p>
-<p> GNOME GUI options<br/>
-&nbsp;&nbsp;&#8211;disable-crash-dialog </p>
-<p> Session management options<br/>
-&nbsp;&nbsp;&#8211;sm-client-id=ID&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Specify session management ID<br/>
-&nbsp;&nbsp;&#8211;sm-config-prefix=PREFIX&nbsp;&nbsp;Specify prefix of saved<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;configuration<br/>
-&nbsp;&nbsp;&#8211;sm-disable&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Disable connection to<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;session manager </p>
-<h2>AUTHOR</h2>
-<p> This manual page was written for the Debian GNU/Linux distribution because the original program does not have a manual page. </p>
-<p> This manual page was written by Dan Nguyen &lt;dnn [at] debian.org&gt;, for the Debian GNU/Linux system (but may be used by others). </p>
+<p>eog – a GNOME image viewer</p> <h2>SYNOPSIS</h2>
+<pre><code>eog [options] files...</code></pre><h2>DESCRIPTION</h2>
+<p>An image viewer for GNOME which uses gdk_pixbuf</p> <h2>USAGE</h2>
+<p>Usage: eog [OPTION...]</p>
+<p>GNOME Options <br/> --disable-sound Disable sound server usage <br/> --enable-sound Enable sound server usage <br/> --espeaker=HOSTNAME:PORT Host:port on which the sound <br/> server to use is running <br/> --version</p>
+<p>Help options <br/> -?, --help Show this help message <br/> --usage Display brief usage message</p>
+<p>GTK options <br/> --gdk-debug=FLAGS Gdk debugging flags to set <br/> --gdk-no-debug=FLAGS Gdk debugging flags to unset <br/> --display=DISPLAY X display to use <br/> --sync Make X calls synchronous <br/> --no-xshm Don't use X shared <br/> memory extension <br/> --name=NAME Program name as used by the <br/> window manager <br/> --class=CLASS Program class as used by the <br/> window manager <br/> --gxid_host=HOST <br/> --gxid_port=PORT <br/> --xim-preedit=STYLE <br/> --xim-status=STYLE <br/> --gtk-debug=FLAGS Gtk+ debugging flags to set <br/> --gtk-no-debug=FLAGS Gtk+ debugging flags <br/> to unset <br/> --g-fatal-warnings Make all warnings fatal <br/> --gtk-module=MODULE Load an additional <br/> Gtk module</p>
+<p>GNOME GUI options <br/> --disable-crash-dialog</p>
+<p>Session management options <br/> --sm-client-id=ID Specify session management ID <br/> --sm-config-prefix=PREFIX Specify prefix of saved <br/> configuration <br/> --sm-disable Disable connection to <br/> session manager</p>
+
+ <h2>AUTHOR</h2>
+<p>This manual page was written for the Debian GNU/Linux distribution because the original program does not have a manual page.</p>
+<p>This manual page was written by Dan Nguyen &lt;dnn@debian.org&gt;, for the Debian GNU/Linux system (but may be used by others).</p>
