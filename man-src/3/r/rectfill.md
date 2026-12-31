@@ -7,11 +7,9 @@ url: "/docs/linux/man/3-rectfill/"
 description: "rectfill – Draws a solid filled rectangle. Allegro game programming library."
 ---
 
-<p>rectfill &#8211; Draws a solid filled rectangle. Allegro game programming library.</p>
-<h2>Synopsis</h2>
+<p>rectfill – Draws a solid filled rectangle. Allegro game programming library.</p> <h2>SYNOPSIS</h2>
 <pre><code>#include &lt;allegro.h&gt;
-void rectfill(BITMAP *bmp, int x1, int y1, int x2, int y2, int color);</code></pre>
-<h2>Description</h2>
-<p>Draws a solid, filled rectangle with the two points as its opposite corners. </p>
-<h2>See Also</h2>
-<p><code><a href="/docs/linux/man/3-rect/">rect</a></code>(3), <code>clear_bitmap</code>(3), <code><a href="/docs/linux/man/3-drawing_mode/">drawing_mode</a></code>(3), <code><a href="/docs/linux/man/3-makecol/">makecol</a></code>(3), <code><a href="/docs/linux/man/3-exalpha/">exalpha</a></code>(3), <code><a href="/docs/linux/man/3-excolmap/">excolmap</a></code>(3), <code><a href="/docs/linux/man/3-exkeys/">exkeys</a></code>(3), <code><a href="/docs/linux/man/3-exmidi/">exmidi</a></code>(3), <code><a href="/docs/linux/man/3-expat/">expat</a></code>(3), <code><a href="/docs/linux/man/3-exscroll/">exscroll</a></code>(3), <code><a href="/docs/linux/man/3-exsprite/">exsprite</a></code>(3), <code><a href="/docs/linux/man/3-exstars/">exstars</a></code>(3), <code><a href="/docs/linux/man/3-exswitch/">exswitch</a></code>(3), <code><a href="/docs/linux/man/3-extrans/">extrans</a></code>(3) </p>
+void rectfill(BITMAP *bmp, int x1, int y1, int x2, int y2, int color);</code></pre><h2>DESCRIPTION</h2>
+<p>Draws a solid, filled rectangle with the two points as its opposite corners.</p>
+ <h2>SEE ALSO</h2>
+<p><b>rect</b>(3alleg4), <b>clear_bitmap</b>(3alleg4), <b>drawing_mode</b>(3alleg4), <b>makecol</b>(3alleg4), <b>exalpha</b>(3alleg4), <b>excolmap</b>(3alleg4), <b>exkeys</b>(3alleg4), <b>exmidi</b>(3alleg4), <b>expat</b>(3alleg4), <b>exscroll</b>(3alleg4), <b>exsprite</b>(3alleg4), <b>exstars</b>(3alleg4), <b>exswitch</b>(3alleg4), <b>extrans</b>(3alleg4)</p>

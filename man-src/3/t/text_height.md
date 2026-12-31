@@ -7,15 +7,13 @@ url: "/docs/linux/man/3-text_height/"
 description: "text_height – Returns the height of a font in pixels. Allegro game programming library."
 ---
 
-<p>text_height &#8211; Returns the height of a font in pixels. Allegro game programming library.</p>
-<h2>Synopsis</h2>
+<p>text_height – Returns the height of a font in pixels. Allegro game programming library.</p> <h2>SYNOPSIS</h2>
 <pre><code>#include &lt;allegro.h&gt;
-</code></pre>
-<p> <code>int text_height(const FONT *f)</code></p>
-<h2>Description</h2>
-<p>Returns the height (in pixels) of the specified font. Example: </p>
-<pre><code>int height = text_height(font);
-... bmp = create_bitmap(width, height);
-</code></pre>
-<h2>See Also</h2>
-<p><code><a href="/docs/linux/man/3-text_length/">text_length</a></code>(3), <code><a href="/docs/linux/man/3-ex12bit/">ex12bit</a></code>(3), <code><a href="/docs/linux/man/3-exmidi/">exmidi</a></code>(3), <code><a href="/docs/linux/man/3-expackf/">expackf</a></code>(3), <code><a href="/docs/linux/man/3-expat/">expat</a></code>(3), <code><a href="/docs/linux/man/3-exsprite/">exsprite</a></code>(3), <code><a href="/docs/linux/man/3-exsyscur/">exsyscur</a></code>(3), <code><a href="/docs/linux/man/3-exunicod/">exunicod</a></code>(3) </p>
+int text_height(const FONT *f)</code></pre><h2>DESCRIPTION</h2>
+<p>Returns the height (in pixels) of the specified font. Example:</p>
+
+<pre>   int height = text_height(font);
+   ...
+   bmp = create_bitmap(width, height);</pre>
+ <h2>SEE ALSO</h2>
+<p><b>text_length</b>(3alleg4), <b>ex12bit</b>(3alleg4), <b>exmidi</b>(3alleg4), <b>expackf</b>(3alleg4), <b>expat</b>(3alleg4), <b>exsprite</b>(3alleg4), <b>exsyscur</b>(3alleg4), <b>exunicod</b>(3alleg4)</p>

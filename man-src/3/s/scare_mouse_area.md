@@ -7,11 +7,9 @@ url: "/docs/linux/man/3-scare_mouse_area/"
 description: "scare_mouse_area – Helper for hiding the mouse cursor before drawing in an area. Allegro game programming library."
 ---
 
-<p>scare_mouse_area &#8211; Helper for hiding the mouse cursor before drawing in an area. Allegro game programming library.</p>
-<h2>Synopsis</h2>
+<p>scare_mouse_area – Helper for hiding the mouse cursor before drawing in an area. Allegro game programming library.</p> <h2>SYNOPSIS</h2>
 <pre><code>#include &lt;allegro.h&gt;
-void scare_mouse_area(int x, int y, int w, int h);</code></pre>
-<h2>Description</h2>
-<p>Like scare_mouse(), but will only hide the cursor if it is inside the specified rectangle. Otherwise the cursor will simply be frozen in place until you call unscare_mouse(), so it cannot interfere with your drawing. </p>
-<h2>See Also</h2>
-<p><code>unscare_mouse</code>(3), <code><a href="/docs/linux/man/3-scare_mouse/">scare_mouse</a></code>(3), <code><a href="/docs/linux/man/3-show_mouse/">show_mouse</a></code>(3) </p>
+void scare_mouse_area(int x, int y, int w, int h);</code></pre><h2>DESCRIPTION</h2>
+<p>Like scare_mouse(), but will only hide the cursor if it is inside the specified rectangle. Otherwise the cursor will simply be frozen in place until you call unscare_mouse(), so it cannot interfere with your drawing.</p>
+ <h2>SEE ALSO</h2>
+<p><b>unscare_mouse</b>(3alleg4), <b>scare_mouse</b>(3alleg4), <b>show_mouse</b>(3alleg4)</p>

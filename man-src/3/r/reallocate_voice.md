@@ -7,14 +7,12 @@ url: "/docs/linux/man/3-reallocate_voice/"
 description: "reallocate_voice – Switches the sample of an already-allocated voice. Allegro game programming library."
 ---
 
-<p>reallocate_voice &#8211; Switches the sample of an already-allocated voice. Allegro game programming library.</p>
-<h2>Synopsis</h2>
+<p>reallocate_voice – Switches the sample of an already-allocated voice. Allegro game programming library.</p> <h2>SYNOPSIS</h2>
 <pre><code>#include &lt;allegro.h&gt;
-void reallocate_voice(int voice, const SAMPLE *spl);</code></pre>
-<h2>Description</h2>
-<p>Switches an already-allocated voice to use a different sample. Calling reallocate_voice(voice, sample) is equivalent to: </p>
-<pre><code>deallocate_voice(voice);
-voice = allocate_voice(sample);
-</code></pre>
-<h2>See Also</h2>
-<p><code><a href="/docs/linux/man/3-allocate_voice/">allocate_voice</a></code>(3), <code>deallocate_voice</code>(3), <code><a href="/docs/linux/man/3-load_sample/">load_sample</a></code>(3) </p>
+void reallocate_voice(int voice, const SAMPLE *spl);</code></pre><h2>DESCRIPTION</h2>
+<p>Switches an already-allocated voice to use a different sample. Calling reallocate_voice(voice, sample) is equivalent to:</p>
+
+<pre>   deallocate_voice(voice);
+   voice = allocate_voice(sample);</pre>
+ <h2>SEE ALSO</h2>
+<p><b>allocate_voice</b>(3alleg4), <b>deallocate_voice</b>(3alleg4), <b>load_sample</b>(3alleg4)</p>

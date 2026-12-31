@@ -4,21 +4,24 @@ name: "sample"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-sample/"
-description: "QuantLib::Sample – weighted sample"
+description: "SAMPLE – Stores sound data. Allegro game programming library."
 ---
 
-<p>QuantLib::Sample &#8211; weighted sample </p>
-<h2>Synopsis</h2>
-<p>#include &lt;ql/methods/montecarlo/sample.hpp&gt; </p>
-<h3>Public Types</h3>
-<p>typedef T <code>value_type</code> </p>
-<h3>Public Member Functions</h3>
-<p><code>Sample</code> (const T &amp;value, <code>Real</code> weight) </p>
-<h3>Public Attributes</h3>
-<p>T <code>value</code> </p>
-<p> <code>Real</code> <code>weight</code> </p>
-<h2>Detailed Description</h2>
-<h3>template&lt;class T&gt; struct QuantLib::Sample&lt; T &gt;</h3>
-<p>weighted sample </p>
-<h2>Author</h2>
-<p>Generated automatically by Doxygen for QuantLib from the source code.</p>
+<p>SAMPLE – Stores sound data. Allegro game programming library.</p> <h2>SYNOPSIS</h2>
+<pre><code>#include &lt;allegro.h&gt;
+typedef struct SAMPLE</code></pre><h2>DESCRIPTION</h2>
+<pre>   int bits;                   - 8 or 16
+   int stereo;                 - sample type flag
+   int freq;                   - sample frequency
+   int priority;               - 0-255
+   unsigned long len;          - length (in samples)
+   unsigned long loop_start;   - loop start position
+   unsigned long loop_end;     - loop finish position
+   void *data;                 - raw sample data
+   </pre>
+<p>A sample structure, which holds sound data, used by the digital sample routines. You can consider all of these fields as read only except priority, loop_start and loop_end, which you can change them for example after loading a sample from disk.</p>
+<p>The priority is a value from 0 to 255 (by default set to 128) and controls how hardware voices on the sound card are allocated if you attempt to play more than the driver can handle. This may be used to ensure that the less important sounds are cut off while the important ones are preserved.</p>
+<p>The variables loop_start and loop_end specify the loop position in sample units, and are set by default to the start and end of the sample.</p>
+<p>If you are creating your own samples on the fly, you might also want to modify the raw data of the sample pointed by the data field. The sample data are always in unsigned format. This means that if you are loading a PCM encoded sound file with signed 16-bit samples, you would have to XOR every two bytes (i.e. every sample value) with 0x8000 to change the signedness.</p>
+ <h2>SEE ALSO</h2>
+<p><b>load_sample</b>(3alleg4), <b>exsample</b>(3alleg4)</p>

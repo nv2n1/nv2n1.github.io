@@ -7,12 +7,11 @@ url: "/docs/linux/man/3-rgb/"
 description: "RGB – Single palette entry. Allegro game programming library."
 ---
 
-<p>RGB &#8211; Single palette entry. Allegro game programming library.</p>
-<h2>Synopsis</h2>
-<p><code>#include &lt;<a href="file:/usr/include/allegro.h">allegro.h</a>&gt;</code> </p>
-<p> <code>typedef struct RGB</code></p>
-<h2>Description</h2>
-<pre> unsigned char r, g, b;</pre>
-<p>Palette entry. It contains an additional field for the purpose of padding but you should not usually care about it. Read chapter &quot;Palette routines&quot; for a description on how to obtain/use this structure. </p>
-<h2>See Also</h2>
-<p><code>PALETTE</code>(3), <code><a href="/docs/linux/man/3-ex12bit/">ex12bit</a></code>(3), <code><a href="/docs/linux/man/3-ex3d/">ex3d</a></code>(3), <code><a href="/docs/linux/man/3-excolmap/">excolmap</a></code>(3), <code><a href="/docs/linux/man/3-exconfig/">exconfig</a></code>(3), <code><a href="/docs/linux/man/3-expal/">expal</a></code>(3), <code><a href="/docs/linux/man/3-exrgbhsv/">exrgbhsv</a></code>(3), <code><a href="/docs/linux/man/3-exscroll/">exscroll</a></code>(3), <code><a href="/docs/linux/man/3-exshade/">exshade</a></code>(3), <code><a href="/docs/linux/man/3-extrans/">extrans</a></code>(3), <code><a href="/docs/linux/man/3-extruec/">extruec</a></code>(3)</p>
+<p>RGB – Single palette entry. Allegro game programming library.</p> <h2>SYNOPSIS</h2>
+<pre><code>#include &lt;allegro.h&gt;
+typedef struct RGB</code></pre><h2>DESCRIPTION</h2>
+<pre>   unsigned char r, g, b;
+   </pre>
+<p>Palette entry. It contains an additional field for the purpose of padding but you should not usually care about it. Read chapter &quot;Palette routines&quot; for a description on how to obtain/use this structure.</p>
+ <h2>SEE ALSO</h2>
+<p><b>PALETTE</b>(3alleg4), <b>ex12bit</b>(3alleg4), <b>ex3d</b>(3alleg4), <b>excolmap</b>(3alleg4), <b>exconfig</b>(3alleg4), <b>expal</b>(3alleg4), <b>exrgbhsv</b>(3alleg4), <b>exscroll</b>(3alleg4), <b>exshade</b>(3alleg4), <b>extrans</b>(3alleg4), <b>extruec</b>(3alleg4)</p>
