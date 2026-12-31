@@ -5,126 +5,96 @@ name: "sfcapd"
 section: "1"
 letter: "s"
 url: "/docs/linux/man/1-sfcapd/"
-description: "sfcapd – sflow capture daemon"
+description: "sfcapd – sflow collector for sflow version v2/v4 and v5"
 ---
 
-<p> sfcapd &#8211; sflow capture daemon</p>
-<h2>SYNOPSIS</h2>
-<dl>
-<dt> <code>sfcapd [options]</code></dt></dl>
-<h2>DESCRIPTION</h2>
-<p> <code>sfcapd</code></p>
-<dd>is the sflow capture daemon of the nfdump tools. It reads sflow data from the network and stores it into nfcapd compatible files. The output file is automatically rotated and renamed every n minutes &#8211; typically 5 min &#8211; according the timestamp YYYYMMddhhmm of the interval e.g. nfcapd.200407110845 contains the data from July 11th 2004 08:45 onward. sfcapd supports sFlow version 4 and 5 datagrams. </dd>
-<p> Sflow is an industry standard developed by InMon Corporation. For more information see <a rel="nofollow" href="http://sflow.org.">http://sflow.org.</a></p>
-<h2>OPTIONS</h2>
-<dl>
-<dt><code>-p </code><i>portnum</i></dt>
-<dd> Specifies the port number to listen. Default port is 6343</dd>
-<dt><code>-b </code><i>bindhost</i></dt>
-<dd> Specifies the hostname/IPv4/IPv6 address to bind for listening. Can be an IP address or a hostname, resolving to an IP address attached to an interface. Defaults to any available IPv4 interface, if not specified.</dd>
-<dt><code>-4</code></dt>
-<dd> Forces sfcapd to listen on IPv4 addresses only. Can be used together with -b if a hostname has an IPv4 and IPv6 address record. Depending on the socket implementation -6 also accepts IPv4 data.</dd>
-<dt><code>-6</code></dt>
-<dd> Forces sfcapd to listen on IPv6 addresses only. Can be used together with -b if a hostname has an IPv4 and IPv6 address record.</dd>
-<dt><code>-j </code><i>MulticastGroup</i></dt>
-<dd> Join the specified IPv6 or IPv6 multicast group for listening.</dd>
-<dt><code>-R </code><i>host[/port}</i></dt>
-<dd> Enable packet repeater. Send all incoming packets to another <i>host</i> and <i>port</i>. <i>host</i> is either a valid IPv4/IPv6 address, or a valid simbolic hostname, which resolves to a IPv6 or IPv4 address. <i>port</i> may be ommited and defaults to port 6343. Note: Due to IPv4/IPv6 accepted addresses the port separator is &#8216;/&#8217;.</dd>
-<dt><code>-I </code><i>IdentString ( capital letter i )</i></dt>
-<dd> Specifies an ident string, which describes the source e.g. the name of the router. This string is put into the stat record to identify the source. Default is &#8216;none&#8217;. This is for compatibility with nfdump 1.5.x and used to specify a single sflow source. See <i>-n</dd>
-<dt></i><code>-l </code><i>base_directory ( letter ell )</i></dt>
-<dd> Specifies the base directory to store the output files. If a sub hierarchy is specified with -S the final directory is concatenated to <i>base_directory/sub_hierarchy</i>. This is for compatibility with nfdump 1.5.x and used to specify a single sflow source. See <i>-n</dd>
-<dt></i><code>-n </code><i>&lt;Ident,IP,base_directory&gt;</i></dt>
-<dd> Configures an sflow source named <i>Ident</i> and identified by source IP address <i>IP</i>. The base directory for the flow files is <i>base_directory</i>. If a sub hierarchy is specified with -S the final directory is concatenated to <i>base_directory/sub_hierarchy. Multiple netflow sources can be specified. All data is sent to the same port specified by -p</i>. Note: You must not mix -n option with -I and -l. Use either syntax.</dd>
-<dt><code>-f </code><i>&lt;pcap_file&gt;</i></dt>
-<dd> Read sflow packets from a give <i>pcap_file</i> instead of the network. This requires sfcapd to be compiled with the pcap option and is intended for debugging only.</dd>
-<dt><code>-S </code><i>&lt;num&gt;</i></dt>
-<dd> Allows to specify an additional directory sub hierarchy to store the data files. The default is 0, no sub hierarchy, which means the files go directly in the base directory (-l). The base directory (-l) is concatenated with the specified sub hierarchy format to form the final data directory. The following hierarchies are defined:</dd>
-<dl>
-<dd>
-&nbsp;0 default&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;no hierarchy levels </dd>
-<p>&nbsp;1&nbsp;%Y/%m/%d&nbsp;&nbsp;&nbsp;&nbsp;year/month/day </p>
-<p>&nbsp;2&nbsp;%Y/%m/%d/%H year/month/day/hour </p>
-<p>&nbsp;3&nbsp;%Y/%W/%u&nbsp;&nbsp;&nbsp;&nbsp;year/week_of_year/day_of_week </p>
-<p>&nbsp;4&nbsp;%Y/%W/%u/%H year/week_of_year/day_of_week/hour </p>
-<p>&nbsp;5&nbsp;%Y/%W/%u&nbsp;&nbsp;&nbsp;&nbsp;year/week_of_year/day_of_week </p>
-<p>&nbsp;6&nbsp;%Y/%W/%u/%H year/week_of_year/day_of_week/hour </p>
-<p>&nbsp;7&nbsp;%Y/%j&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;year/day-of-year </p>
-<p>&nbsp;8&nbsp;%Y/%j/%H&nbsp;&nbsp;&nbsp;&nbsp;year/day-of-year/hour </p>
-<p>&nbsp;9&nbsp;%Y-%m-%d&nbsp;&nbsp;&nbsp;&nbsp;year-month-day </p>
-<p> 10 %Y-%m-%d/%H year-month-day/hour</dl>
-<dt><code>-T </code><i>&lt;extension list&gt;</i></dt>
-<dd> Specifies the list of extensions, to be stored in the flow file. Regardless of the extension list, the following sflow data is stored per record: first, last, fwd status, tcp flags, proto, (src)tos, src port, dst port, src ipaddr, dst ipaddr, in(packets), in(bytes). In addition sfcapd recognises the extensions as described below.</dd>
-<dt>
-&nbsp;&nbsp;&nbsp;Extensions:</dt>
-<dl>
-<dd> sflow extensions: </dd>
-<p>&nbsp;1 input/output interface SNMP numbers. </p>
-<p>&nbsp;2 src/dst AS numbers. </p>
-<p>&nbsp;3 src/dst mask,&nbsp;(dst)TOS, direction,&nbsp; </p>
-<p>&nbsp;4 Next hop IP addr </p>
-<p>&nbsp;5 BGP next hop IP addr </p>
-<p>&nbsp;6 src/dst vlan id labels </p>
-<p> 10 in_src/out_dst MAC address </p>
-<p> By default extension 1 and 2 are selected, which provides compatibility with earlier nfdump version. Extensions can be added/deleted by specifying a &#8216;,&#8217; separated list of extension ids. Each id may be prepended by an optional sign +/- to add or remove a given id from the extension list. The string &#8216;all&#8217; means all extensions. Extensions 7-9 are not available for sfcapd. </p>
-<p> Examples: </p>
-<p> -T all Enables all possible extensions. </p>
-<p> -T +3,+4 Adds extensions 3 and 4 to the defaults 1 and 2. </p>
-<p> -T all,-5,-6 Set all extensions but 5 and 6 </p>
-<p> -T -1,4 Removes default extension 1 and adds extension 4 </p>
-<p> Note: Extensions are shared with the netflow collector nfcapd. Sflow as well as netflow data is stored in the same type of extensions.</dl>
-<dt><code>-t </code><i>interval</i></dt>
-<dd> Specifies the time interval in seconds to rotate files. The default value is 300s ( 5min ).</dd>
-<dt><code>-w</code></dt>
-<dd> Align file rotation with next n minute ( specified by -t ) interval. Example: If interval is 5 min, sync at 0,5,10&#8230; wall clock minutes Default: no alignment.</dd>
-<dt><code>-x </code><i>cmd</i></dt>
-<dd> Run command <i>cmd</i> at the end of every interval, when a new file becomes available. The following command expansion is available:</dd>
-<dl>
-<dd> %f<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Replaced by the file name e.g nfcapd.200407110845 inluding any</dd>
-<p>&nbsp;&nbsp;sub hierarchy.&nbsp;(&nbsp;2004/07/11/nfcapd.200407110845&nbsp;) </p>
-<p> %d<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Replaced by the directory where the file is located.</p>
-<p> %t<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Replaced by the time ISO format e.g. 200407110845.</p>
-<p> %u<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Replaced by the UNIX time format.</p>
-<p> %i<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Replaced ident string given by -I
-</dl>
-<dt><code>-e </code></dt>
-<dd> Auto expire files at every cycle. <i>max lifetime</i> and <i>max filesize</i> are defined using <a href="/docs/linux/man/1-nfexpire/">nfexpire</a>(1)</dd>
-<dt><code>-P </code><i>pidfile</i></dt>
-<dd> Specify name of pidfile. Default is no pidfile.</dd>
-<dt><code>-D</code></dt>
-<dd> Daemon mode: fork to background and detach from terminal. Nfcapd terminates on signal TERM, INT and HUP.</dd>
-<dt><code>-u </code><i>userid</i></dt>
-<dd> Change to the user <i>userid</i> as soon as possible. Only root is allowed to use this option.</dd>
-<dt><code>-g </code><i>groupid</i></dt>
-<dd> Change to the group <i>groupid</i> as soon as possible. Only root is allowed use this option.</dd>
-<dt><code>-B </code><i>bufflen</i></dt>
-<dd> Specifies the socket input buffer length in bytes. For high volume traffic ( near GB traffic ) it is recommended to set this value as high as possible ( typically &gt; 100k ), otherwise you risk to lose packets. The default is OS ( and kernel ) dependent.</dd>
-<dt><code>-E</code></dt>
-<dd> Print data records in nfdump raw format to stdout. This option is for debugging purpose only, to see how incoming sflow data is processed and stored.</dd>
-<dt><code>-j</code></dt>
-<dd> Compress flows. Use bz2 compression in output file. Note: not recommended while collecting</dd>
-<dt><code>-z</code></dt>
-<dd> Compress flows. Use fast LZO1X-1 compression in output file.</dd>
-<dt><code>-V</code></dt>
-<dd> Print sfcapd version and exit.</dd>
-<dt><code>-h</code></dt>
-<dd> Print help text to stdout with all options and exit.</dd></dl>
-<h2>RETURN VALUE</h2>
-<p> Returns 0 on success, or 255 if initialization failed.</p>
-<h2>LOGGING</h2>
-<p> sfcapd logs to syslog with SYSLOG_FACILITY LOG_DAEMON For normal operation level &#8216;warning&#8217; should be fine. More information is reported at level &#8216;info&#8217; and &#8216;debug&#8217;. </p>
-<p> A small statistic about the collected flows, as well as errors are reported at the end of every interval to syslog with level &#8216;info&#8217;.</p>
-<h2>EXAMPLES</h2>
-<p> Compatible with old sfcapd 1.5.x:</p>
-<dl>
-<dd> <code>sfcapd -w -D -l /data/spool/router1 -p 6343 -B 128000 -I router1 -x &#8216;/path/some_app -r %d/%f&#8217; -P /var/run/sfcapd/sfcapd.router1</code></dd></dl>
-<p> Selectively enabled sender:</p>
-<dl>
-<dd> <code>sfcapd -Tall -w -D -n router1,192.168.1.10,/data/spool/router1 -p 6343 -B 128000 -P /var/run/sfcapd/sfcapd.router1</code></dd></dl>
-<h2>NOTES</h2>
-<p> sfcapd automatically scales the packets and bytes according the sampling rate. </p>
-<p> Even with sflow version 4 and 5 support, not all available sflow elements are stored in the data files. As of this version, sfcpad supports the the same shared fields as extensions, as it&#8217;s netflow companion nfcapd for netflow version v9. See <a href="/docs/linux/man/1-nfcapd/">nfcapd</a>(1). More fields will be supported in future. </p>
-<p> The format of the data files is version independent and compatible nfcapd collected data. </p>
-<p> Socket buffer: Setting the socket buffer size is system dependent. When starting up, sfcapd returns the number of bytes the buffer was actually set. This is done by reading back the buffer size and may differ from what you requested.</p>
-<h2>SEE ALSO</h2>
-<p> <a href="/docs/linux/man/1-nfcapd/">nfcapd</a>(1), <a href="/docs/linux/man/1-nfdump/">nfdump</a>(1), <a href="/docs/linux/man/1-nfprofile/">nfprofile</a>(1), <a href="/docs/linux/man/1-nfreplay/">nfreplay</a>(1) </p>
+<p><code>sfcapd</code> – sflow collector for sflow version v2/v4 and v5</p> <h2>SYNOPSIS</h2>
+<table> <tr> <td><code>sfcapd</code></td> <td><code>-w</code> <var>flowdir</var> [<code>-C</code> <var>config</var>] [<code>-z=&lt;compress&gt;</code>] [<code>-D</code>] [<code>-u</code> <var>userid</var>] [<code>-g</code> <var>groupid</var>] [<code>-S</code> <var>num</var>] [<code>-t</code> <var>interval</var>] [<code>-P</code> <var>pidfile</var>] [<code>-p</code> <var>port</var>] [<code>-d</code> <var>device</var>] [<code>-I</code> <var>ident</var>] [<code>-b</code> <var>bindhost</var>] [<code>-f</code> <var>flowfile</var>] [<code>-4</code>] [<code>-6</code>] [<code>-j</code> <var>mcastgroup</var>] [<code>-R</code> <var>repeater</var>] [<code>-A</code>] [<code>-B</code> <var>buffsize</var>] [<code>-n</code> <var>sourceparam</var>] [<code>-M</code> <var>multiflowdir</var>] [<code>-i</code> <var>metricrate</var>] [<code>-m</code> <var>metricpath</var>] [<code>-o</code> <var>optionlist</var>] [<code>-e</code>] [<code>-x</code> <var>command</var>] [<code>-X</code> <var>extensionList</var>] [<code>-W</code> <var>workers</var>] [<code>-E</code>] [<code>-v</code>] [<code>-V</code>]</td> </tr>
+</table><h2>DESCRIPTION</h2>
+<p><code>sfcapd</code> reads sflow data from the network and stores the records into binary formatted files. The sflow implementation is based of sflowtool. The packet samples are converted into netflow compatible records.</p>
+<p>If you want to collect netflow data, please have a look at <var>nfcapd</var> which is also part of the nfdump tools.</p>
+<p>Sflow is an industry standard developed by InMon Corporation. For more information see http://sflow.org.</p>
+<p><code>sfcapd</code> is the twin of <var>nfcapd</var> and supports the same feature set. See also <var><a href="/docs/linux/man/1-nfcapd/">nfcapd</a>(1)</var> for more details.</p>
+<p>The options are as follows:</p>
+<dl> 
+<dt><code>-w</code> <var>flowdir</var></dt> 
+<dd>Set the flow directory to store the output files. If a sub hierarchy is specified with <code>-S</code> the final directory is concatenated to flowdir/subdir.</dd> 
+<dt><code>-C</code> <var>config</var></dt> 
+<dd>Reads additional configuration parameters from <var>config</var> file. <code>sfcapd</code> tries to read the config file from the install default path <var>$prefix/etc/</var> which may be overwritten by the environment variable <var>NFCONF</var> , which again is overwritten by this option <code>-C.</code> If <code>-C</code> <var>none</var> is specified, then no config file is read, even if found in the search path.</dd> 
+<dt><code>-p</code> <var>portnum</var></dt> 
+<dd>Set the port number to listen. Default port is 9995</dd> 
+<dt><code>-d</code> <var>interface</var></dt> 
+<dd>Reads sflow data from an erspan encoded datalink. All traffic sent to this <var>interface</var> is interpreted as sflow data stream.</dd> 
+<dt><code>-b</code> <var>bindhost</var></dt> 
+<dd>Specifies the hostname/IPv4/IPv6 address to bind for listening. This can be an IP address or a hostname, resolving to a local IP address.</dd> 
+<dt><code>-4</code></dt> 
+<dd>Forces <code>sfcapd</code> to listen on IPv4 addresses only. Can be used together with -b if a hostname has IPv4 and IPv6 addresses.</dd> 
+<dt><code>-6</code></dt> 
+<dd>Forces <code>sfcapd</code> to listen on IPv6 addresses only. Can be used together with -b if a hostname has IPv4 and IPv6 addresses.</dd> 
+<dt><code>-J</code> <var>mcastgroup</var></dt> 
+<dd>Join the specified IPv4 or IPv6 multicast group for listening.</dd> 
+<dt><code>-R</code> <var>host[/port]</var></dt> 
+<dd>Enables the packet repeater. All incoming packets are sent additionally to another <var>host</var> and <var>port</var>. <var>host</var> is either a valid IPv4/IPv6 address, or a symbolic hostname, which resolves to a valid IP address. <var>port</var> may be omitted and defaults to 9995. Note: As IPv4/IPv6 are accepted the host/port separator is '/'. Up to 8 additional repeaters my be defined. Use this method to daisy chain collectors.</dd> 
+<dt><code>-A</code></dt> 
+<dd>Sets source address spoofing mode for the repeater. The source address of the repeated packages is set to the original IP address. This needs <code>sfcapd</code> to be started with root privileges. Please note, that source spoofing may be blocked by firewalls or routers in your network.</dd> 
+<dt><code>-I</code> <var>ident</var></dt> 
+<dd>Sets <var>ident</var> as identification string for the current source. This string is written into the output file to identify the source. Default is 'none'. If you have multiple sources, see option <code>-n</code> below.</dd> 
+<dt><code>-n</code> <var>ident,IP,flowdir</var></dt> 
+<dd>Configures a netflow source identified by the string <var>ident, IP flowdir</var> If you have multiple sources per collector, add multiple <code>-n</code> options. All exporters send the flows to the same port <code>-p</code>. Do not mix single source configuration <code>-I</code> with multiple <code>-n</code> options.</dd> 
+<dt><code>-M</code> <var>flowdir</var></dt> 
+<dd>Set the flow directory for dynamic allocated exporters. New exporters are dynamically added when sending data. All exporters send netflow data to the same port and IP. For each dynamically added source, a new sub directory is created under <var>flowdir</var> with the name of the IP address of the exporter. All '.' and ':&quot; in IP addresses are replaced be '-'.</dd> 
+<dt><code>-D</code></dt> 
+<dd>Set daemon mode: fork to background and detach from terminal. <code>sfcapd</code> terminates on signal TERM, INT or HUP.</dd> 
+<dt><code>-P</code> <var>pidfile</var></dt> 
+<dd>Writes the running process ID into <var>pidfilw</var>. Use this option to integrate <code>sfcapd</code> in start/stop files.</dd> 
+<dt><code>-u</code> <var>userid</var></dt> 
+<dd>Drop privileges of running process to user <var>userid</var>. <code>sfcapd</code> needs to be started as user root.</dd> 
+<dt><code>-g</code> <var>groupid</var></dt> 
+<dd>Drop privileges of running process to group <var>groupid</var>. <code>sfcapd</code> needs to be started as user root.</dd> 
+<dt><code>-B</code> <var>bufflen</var></dt> 
+<dd>Sets the network socket input buffer to <var>bufflen</var> bytes. For high volume traffic it is recommended to raise this value to typically &gt; 100k, otherwise you risk to lose packets. The default is OS (and kernel) dependent.</dd> 
+<dt><code>-S</code> <var>num</var></dt> 
+<dd>Adds an additional directory sub hierarchy to store the data files. The default is 0, no sub hierarchy, which means all files go directly into <var>flowdir</var>. The <var>flowdir</var> is concatenated with the specified sub hierarchy format to create the final data directory. The following hierarchies are defined: <ul> <li>0 default no hierarchy levels</li> <li>1 %Y/%m/%d year/month/day</li> <li>2 %Y/%m/%d/%H year/month/day/hour</li> <li>3 %Y/%W/%u year/week_of_year/day_of_week</li> <li>4 %Y/%W/%u/%H year/week_of_year/day_of_week/hour</li> <li>5 %Y/%j year/day-of-year</li> <li>6 %Y/%j/%H year/day-of-year/hour</li> <li>7 %Y-%m-%d year-month-day</li> <li>8 %Y-%m-%d/%H year-month-day/hour</li> </ul> </dd> 
+<dt><code>-t</code> <var>interval</var></dt> 
+<dd>Sets the time interval in seconds to rotate files. The default value is 300s ( 5min ). The smallest available interval is 2s.</dd> 
+<dt><code>-z=lzo</code></dt> 
+<dd>Compress flow files with LZO1X-1 compression. Fastest compression.</dd> 
+<dt><code>-z=bz2</code></dt> 
+<dd>Compress flow files with bz2 compression. Slow but most efficient. It is not recommended to use bz2 in a real time capturing.</dd> 
+<dt><code>-z=lz4[:level]</code></dt> 
+<dd>Compress flow files with LZ4 compression. Fast and efficient. Optional level should be between 1..10 Changing the level results in smaller files but uses up more time to compress. Levels &gt; 5 may need more workers. See -W.</dd> 
+<dt><code>-z=zstd[:level]</code></dt> 
+<dd>Compress flow files with ZSTD compression. Fast and efficient. Optional level should be between 1..10 Changing the level results in smaller files but uses up more time to compress. Levels &gt; 5 may need more workers. See -W.</dd> 
+<dt><code>-W</code> <var>num</var></dt> 
+<dd>Sets the number of workers to compress flows. Defaults to 4. Must not be greater than the number of cores online. Useful for higher levels of compression for lz4 or zstd and large amount of flows per second.</dd> 
+<dt><code>-e</code></dt> 
+<dd>Sets auto-expire mode. At the end of every rotate interval <code>-t</code> <code>sfcapd</code> runs an expire cycle to delete files according to max lifetime and max filesize as defined by <a href="/docs/linux/man/1-nfexpire/">nfexpire</a>(1)</dd> 
+<dt><code>-x</code> <var>command</var></dt> 
+<dd>At the end of every <code>-t</code> interval and after the file rotate has completed, <code>sfcapd</code> runs the command <var>command</var>. The string for <var>command</var> may contain the following place holders, which are expanded before running: <ul> <li>%f File name of new data file including any sub hierarchy.</li> <li>%d Top <var>flowdir</var>. The full path of the new file is: %d/%f</li> <li>%t Time slot string in ISO format e.g. 201107110845.</li> <li>%u Time slot string in UNIX time format.</li> <li>%i Identification string <var>ident</var> string supplied by <code>-I</code></li> </ul> </dd> 
+<dt><code>-X</code> <var>extensionList</var></dt> 
+<dd><var>extensionList</var> is a ',' separated list of extensions to be stored by <code>sfcapd</code>. The numbers correspond to the extension list in nfxV3.h. By default extensions are added dynamically to store all data sent by the exporter. If <var>extensionList</var> is given, only those elements matching the extension are processed and stored. Usually this option is not needed, unless for specific requirements.</dd> 
+<dt><code>-o</code> <var>options</var></dt> 
+<dd>Set <code>sfcapd</code> options. This is a ',' separated list of options. Available options:</dd> 
+ 
+<dd><b>gre</b> Add GRE tunnel decoding.</dd> 
+ 
+<dd>These options may also be defined in the <b>nfdump.conf</b> config file. Options specified on the command line overwrite the value in the config file.</dd> 
+<dt><code>-m</code> <var>metricpath</var></dt> 
+<dd>Enables the flow metric exporter. Flow metric information is sent to the UNIX socket <var>metricpath</var> at the rate specified by <code>-i</code> This option may by used to export flow metric information to other systems such as InfluxDB or Prometheus. Please note: The flow metric does not include the full record. Only the flow statistics is sent.</dd> 
+<dt><code>-i</code> <var>metricrate</var></dt> 
+<dd>Sets the interval for the flow metric exporter. This interval may be different from the file rotation interval <var>t</var> and is therefore independent from file rotation.</dd> 
+<dt><code>-v</code></dt> 
+<dd>Increase verbose level by 1. The verbose level may be increased for debugging purpose up to 3.</dd> 
+<dt><code>-E</code></dt> 
+<dd>Equal to -v -v -v. Print netflow records in block format to stdout. Please note, that not all elements are printed, which are available in the flow record. To inspect all elements, use <var>nfdump</var> <code>-o</code> <var>raw</var> This option is for debugging purpose only, to verify if incoming netflow data is processed correctly.</dd> 
+<dt><code>-V</code></dt> 
+<dd>Print <code>sfcapd</code> version and exit.</dd> 
+<dt><code>-h</code></dt> 
+<dd>Print help text on stdout with all options and exit.</dd>
+</dl> <h2>RETURN VALUES</h2>
+<p><code>sfcapd</code> returns 0 on success and 255 if initialization failed.</p> <h2>SEE ALSO</h2>
+<p>http://sflow.org</p>
+<p>https://sflow.org/developers/licensing.php</p>
+<p>https://github.com/sflow/sflowtool</p>
+<p><a href="/docs/linux/man/1-nfdump/">nfdump</a>(1) <a href="/docs/linux/man/1-nfcapd/">nfcapd</a>(1) nfpcapd(1)</p> <h2>BUGS</h2>
+<p>No software without bugs! Please report any bugs back to me.</p>

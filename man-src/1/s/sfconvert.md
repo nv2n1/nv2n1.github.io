@@ -5,128 +5,25 @@ name: "sfconvert"
 section: "1"
 letter: "s"
 url: "/docs/linux/man/1-sfconvert/"
-description: "sfconvert – convert audio files"
+description: "sfconvert – convert between various audio formats"
 ---
 
-<p> sfconvert &#8211; convert audio files </p>
-<h2>SYNOPSIS</h2>
-<p> <code>sfconvert</code> <i>infile</i> <i>outfile</i> [<i>output options</i>]</p>
-<h2>DESCRIPTION</h2>
-<p> The sfconvert command converts an audio file to another file format or data format.</p>
-<h2>OPTIONS</h2>
-<p> The following keywords specify the format of the output sound file: </p>
-<p> format <i>f</i></p>
-<dl>
-<dd> Output file format. <i>f</i> must be one of the following: </dd>
-<table>
-<tr VALIGN=top>
-<td> aiff </td>
-<td> Audio Interchange File Format
-</td>
-</tr>
-<tr VALIGN=top>
-<td> aifc </td>
-<td> AIFF-C
-</td>
-</tr>
-<tr VALIGN=top>
-<td> next </td>
-<td> NeXT/Sun .snd/.au Format
-</td>
-</tr>
-<tr VALIGN=top>
-<td> wave </td>
-<td> MS RIFF WAVE
-</td>
-</tr>
-<tr VALIGN=top>
-<td> bicsf </td>
-<td> Berkeley/IRCAM/CARL Sound File Format
-</td>
-</tr>
-<tr VALIGN=top>
-<td> smp </td>
-<td> Sample Vision Format
-</td>
-</tr>
-<tr VALIGN=top>
-<td> voc </td>
-<td> Creative Voice File Format
-</td>
-</tr>
-<tr VALIGN=top>
-<td> nist </td>
-<td> NIST SPHERE Format
-</td>
-</tr>
-<tr VALIGN=top>
-<td> caf </td>
-<td> Core Audio Format
-</td>
-</tr>
-<tr VALIGN=top>
-<td> flac </td>
-<td> FLAC
-</td>
-</tr>
-</table>
-</dl>
-<p> compression <i>c</i></p>
-<dl>
-<dd>
-<table>
-<tr VALIGN=top>
-<td> ulaw </td>
-<td> G.711 mu-law
-</td>
-</tr>
-<tr VALIGN=top>
-<td> alaw </td>
-<td> G.711 A-law
-</td>
-</tr>
-<tr VALIGN=top>
-<td> ima </td>
-<td> IMA ADPCM
-</td>
-</tr>
-<tr VALIGN=top>
-<td> msadpcm </td>
-<td> Microsoft ADPCM
-</td>
-</tr>
-<tr VALIGN=top>
-<td> flac </td>
-<td> FLAC
-</td>
-</tr>
-<tr VALIGN=top>
-<td> alac </td>
-<td> Apple Lossless Audio Codec
-</td>
-</tr>
-</table>
-</dd></dl>
-<p> byteorder <i>e</i></p>
-<dl>
-<dd> Output byte order. <i>e</i> may be either big or little.</dd></dl>
-<p> channels <i>n</i></p>
-<dl>
-<dd> Number of output channels. <i>n</i> is 1 for mono, and 2 for stereo.</dd></dl>
-<p> integer <i>n</i> <i>s</i></p>
-<dl>
-<dd> Convert to integer audio data. <i>n</i> indicates the output sample width in bits. <i>s</i> specifies the sample format and may be either 2scomp for 2&#8217;s complement signed data or unsigned for unsigned data.</dd></dl>
-<p> float <i>m</i></p>
-<dl>
-<dd> Convert to floating-point audio data with a maximum amplitude of <i>m</i> (usually 1.0). The integer and float options are mutually exclusive.</dd></dl>
-<p> The following options take no additional arguments: </p>
-<p> --help, -h</p>
-<dl>
-<dd> Print help message.</dd></dl>
-<p> --version, -v</p>
-<dl>
-<dd> Print version information.</dd></dl>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-sfinfo/">sfinfo</a></code>(1)</p>
-<h2>AUTHOR</h2>
-<p> Michael Pruett &lt;michael [at] 68k.org&gt; </p>
+<p>sfconvert – convert between various audio formats</p> <h2>SYNOPSIS</h2>
+<pre><code>sfconvert infile outfile [ options ... ] [ output keywords ... ]</code></pre><h2>DESCRIPTION</h2>
+<p>The <b>sfconvert</b> tool can be used to convert audio files from one audio format to another. The files' audio formats have to be supported by <b>libaudiofile</b>.</p> <h2>OPTIONS</h2>
+<p>The following keywords specify the format of the output sound file:</p>
+<dl> 
+<dt><b>byteorder</b> <i>e</i></dt> 
+<dd>Desired endianness of output sample data. <i>e</i> may be one of <b>big</b> or <b>little</b>.</dd> 
+<dt><b>channels</b> <i>n</i></dt> 
+<dd>Number of output channels. <i>n</i> is <b>1</b> for mono, and <b>2</b> for stereo files.</dd> 
+<dt><b>format</b> <i>f</i></dt> 
+<dd>Audio format of output file. <i>f</i> has to be one of the currently supported formats: <b>aiff</b> (Audio Interchange File Format), <b>aifc</b> (AIFF-C File Format), <b>next</b> (NeXT/Sun Format), <b>wave</b> (MS RIFF WAVE Format), <b>bicsf</b> (Berkeley/IRCAM/CARL Sound File Format), <b>avr</b> (Audio Visual Research File Format), <b>iff</b> (Amiga IFF/8SVX Sound File Format), or <b>nist</b> (NIST SPHERE File Format).</dd> 
+<dt><b>integer</b> <i>n</i> <i>s</i></dt> 
+<dd>Produce integer samples. <i>n</i> specifies the width of individual samples in bits, <i>s</i> yields the encoding and may be one of <b>2scomp</b> (2's complement signed data), or <b>unsigned</b> (unsigned data). The <b>integer</b> and <b>float</b> options (see below) are mutually exclusive.</dd> 
+<dt><b>float</b> <i>m</i></dt> 
+<dd>Produce floating point samples with a maximum amplitude of <i>m</i> (usually <b>1.0</b>). This options may not be used together with option <b>integer</b>.</dd>
+</dl> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-sfinfo/">sfinfo</a></b>(1).</p> <h2>AUTHOR</h2>
+<p><b>sfconvert</b> was written by Michael Pruett &lt;michael@68k.org&gt;.</p>
+<p>This manual page was written by Daniel Kobras &lt;kobras@debian.org&gt; for the Debian GNU/Linux system (but may be used by others). It is based on the sfconvert plain text documentation as distributed with audiofile.</p>

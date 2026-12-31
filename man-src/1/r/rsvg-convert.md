@@ -5,43 +5,135 @@ name: "rsvg-convert"
 section: "1"
 letter: "r"
 url: "/docs/linux/man/1-rsvg-convert/"
-description: "rsvg-convert – turn SVG files into raster images."
+description: "rsvg-convert – Render SVG documents to PNG images, or convert them to PDF or PS."
 ---
 
-<p> rsvg-convert &#8211; turn SVG files into raster images.</p>
-<h2>SYNOPSIS</h2>
-<p> <code>rsvg-convert</code> [options] in.svg &gt; out.png <i></i></p>
-<h2>DESCRIPTION</h2>
-<p> Converts SVG images into PNG raster images, PDF, PS, or SVG vector images, or dumps of Cairo XML or recording surfaces.</p>
-<h3>OPTIONS</h3>
-<dl>
-<dt><i>-d --dpi-x number</i></dt>
-<dd> Set the X resolution of the image in pixels per inch. RSVG&#8217;s current default is 90dpi</dd>
-<dt><i>-p --dpi-y number</i></dt>
-<dd> Set the Y resolution of the image in pixels per inch. RSVG&#8217;s current default is 90dpi</dd>
-<dt><i>-x --x-zoom number</i></dt>
-<dd> X Zoom factor, as a percentage. If unspecified, 1.0 is used as the default.</dd>
-<dt><i>-y --y-zoom number</i></dt>
-<dd> Y Zoom factor, as a percentage. If unspecified, 1.0 is used as the default.</dd>
-<dt><i>-z &#8212;zoom number</i></dt>
-<dd> Zoom factor, as a percentage. If unspecified, 1.0 is used as the default.</dd>
-<dt><i>-w --width integer</i></dt>
-<dd> Specify how wide you wish the image to be. If unspecified, the natural width of the image is used as the default.</dd>
-<dt><i>-h --height integer</i></dt>
-<dd> Specify how tall you wish the image to be. If unspecified, the natural height of the image is used as the default.</dd>
-<dt><i>-f --format [png, pdf, ps, svg, xml, recording]</i></dt>
-<dd> Specify the output format you wish the image to be saved in. If unspecified, PNG is used as the default.</dd>
-<dt><i>-o --output filename</i></dt>
-<dd> Specify the output filename. If unspecified, outputs to stdout.</dd>
-<dt><i>-a --keep-aspect-ratio</i></dt>
-<dd> Specify that the aspect ratio is to be preserved. If unspecified, aspect ratio will not be preserved.</dd>
-<dt><i>-b --background-color [black, white, #abccee, #aaa&#8230;]</i></dt>
-<dd> Specify the background color. If unspecified, none is used as the default.</dd>
-<dt><i>--base-uri uri</i></dt>
-<dd> Specify the base URI for SVG files. If unspecified, none is used as the default.</dd>
-<dt><i>-v --version</i></dt>
-<dd> Display what version of rsvg this is.</dd></dl>
-<h2>MORE INFORMATION</h2>
-<p> <a rel="nofollow" href="http://librsvg.sourceforge.net/">http://librsvg.sourceforge.net/</a> <a rel="nofollow" href="http://www.w3.org/TR/SVG11/">http://www.w3.org/TR/SVG11/</a> <a rel="nofollow" href="http://www.gnome.org/">http://www.gnome.org/</a></p>
-<h2>AUTHORS</h2>
-<p> Dom Lachowicz (cinamod [at] hotmail.com), Caleb Moore (c.moore [at] student.unsw.edu.au), and a host of others. </p>
+<p>rsvg-convert - Render SVG documents to PNG images, or convert them to PDF or PS.</p> <h2>SYNOPSIS</h2>
+<p>Convert an SVG to PNG at its "natural size" and write it to standard output:</p><p>rsvg-convert input.svg &gt; output.png</p><p>Specify an output filename; the input filename must be the last argument:</p><p>rsvg-convert --output=output.png input.svg</p><p>Configure dots-per-inch (DPI) for SVGs that have physical units, as in &lt;svg width="5cm" height="3cm"&gt; - the default is 96 DPI:</p><p>rsvg-convert --dpi-x=300 --dpi-y=300 input.svg &gt; output.png</p><p>Render an SVG at a specific pixel size, scaled proportionally:</p><p>rsvg-convert --width=1024 --height=768 --keep-aspect-ratio input.svg &gt; output.png</p><h2>DESCRIPTION</h2>
+<p><b>rsvg-convert</b> renders SVG documents into PNG raster images, or converts them to PDF or PS as vector objects. By default <b>rsvg-convert</b> will render an SVG document to a raster PNG image and write it to standard output:</p> <p><b>rsvg-convert</b> <i>input.svg</i> <b>&gt;</b> <i>output.png</i></p><p>To select another format, use the <b>--format</b> option:</p> <p><b>rsvg-convert --format=pdf</b> <i>input.svg</i> <b>&gt;</b> <i>output.pdf</i></p><p>You can use <b>rsvg-convert</b> as part of a pipeline; without an argument for the input filename it will read the document from standard input:</p> <p><b>cat</b> <i>input.svg</i> <b>|</b> <b>rsvg-convert</b> <b>&gt;</b> <i>output.png</i></p><h3>SPECIFYING THE RENDERED SIZE</h3>
+<p>You can use the <b>--width</b> and <b>--height</b> options to specify the size of the output image. Most of the time you should specify <b>--keep-aspect-ratio</b> to scale the image proportionally; for compatibility with old versions this is not the default.</p> <p><b>rsvg-convert</b> <b>--width=</b><i>100</i> <b>--height=</b><i>200</i> <b>--keep-aspect-ratio</b> <i>input.svg</i> <b>&gt;</b> <i>output.png</i></p><p>You can also specify dimensions as CSS lengths, for example <b>10px</b> or <b>8.5in</b>. The unit specifiers supported are as follows:</p> <table style="border-style: solid;"> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;">px</td> <td>pixels (the unit specifier can be omitted)</td> </tr> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;">in</td> <td>inches</td> </tr> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;">cm</td> <td>centimeters</td> </tr> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;">mm</td> <td>millimeters</td> </tr> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;">pt</td> <td>points, 1/72 inch</td> </tr> <tr> <td style="border-right-style: solid;">pc</td> <td>picas, 1/6 inch</td> </tr>
+</table>
+<p>The following will create a 600*900 pixel PNG, or 2*3 inches at 300 dots-per-inch:</p> <p><b>rsvg-convert</b> <b>--width=</b><i>2in</i> <b>--height=</b><i>3in</i> <b>--keep-aspect-ratio</b> <b>--dpi-x=</b><i>300</i> <b>--dpi-y=</b><i>300</i> <i>input.svg</i> <b>&gt;</b> <i>output.png</i></p><p>This will scale an SVG document to fit in an A4 page and convert it to PDF:</p> <p><b>rsvg-convert</b> <b>--format=</b><i>pdf</i> <b>--width=</b><i>210mm</i> <b>--height=</b><i>297mm</i> <b>--keep-aspect-ratio</b> <i>input.svg</i> <b>&gt;</b> <i>output.pdf</i></p><h3>SPECIFYING A PAGE SIZE</h3>
+<p>By default the size of the output comes from the rendered size, which can be specified with the <b>--width</b> and <b>--height</b> options, but you can specify a page size independently of the rendered size with <b>--page-width</b> and <b>--page-height</b>, together with <b>--top</b> and <b>--left</b> to control the position of the rendered image within the page. In short:</p> <ul> <li><b>--page-width</b> and <b>--page-height</b> together - set the page size.</li> <li><b>--top</b> and <b>--left</b> - set the margins.</li> <li><b>--width</b> and <b>--height</b> - set the rendered size.</li>
+</ul><p>This will create a PDF with a landscape A4 page, by scaling an SVG document to 10*10 cm, and placing it with its top-left corner 5 cm away from the top and 8 cm from the left of the page:</p> <p><b>rsvg-convert</b> <b>--format=</b><i>pdf</i> <b>--page-width=</b><i>297mm</i> <b>--page-height=</b><i>210mm</i> <b>--width=</b><i>10cm</i> <b>--height=</b><i>10cm</i> <b>--keep-aspect-ratio</b> <b>--top=</b><i>5cm</i> <b>--left=</b><i>8cm</i> <i>input.svg</i> <b>&gt;</b> <i>output.pdf</i></p><h3>SPECIFYING A SCALE FACTOR INSTEAD OF A RENDERED SIZE</h3>
+<p>The <b>--zoom</b> option lets you scale the natural size of an SVG document. For example, if <i>input.svg</i> is a document with a declared size of 100*200 pixels, then the following command will render it at 250*500 pixels (zoom 2.5):</p> <p><b>rsvg-convert</b> <b>--zoom=2.5</b> <i>input.svg</i> <b>&gt;</b> <i>output.png</i></p><p>You can limit the maximum scaled size by specifying the <b>--width</b> and <b>--height</b> options together with <b>--zoom</b>. Here, the image will be scaled 10x, but limited to 1000*1000 pixels at the most:</p> <p><b>rsvg-convert</b> <b>--zoom=10</b> <b>--width=1000</b> <b>--height=1000</b> <i>input.svg</i> <b>&gt;</b> <i>output.png</i></p><p>If you need different scale factors for the horizontal and vertical dimensions, use the <b>--x-zoom</b> and <b>--y-zoom</b> options instead of <b>--zoom</b>.</p> <h3>CREATING A MULTI-PAGE DOCUMENT</h3>
+<p>The &quot;pdf&quot;, &quot;ps&quot;, and &quot;eps&quot; output formats support multiple pages. These can be created by combining multiple input SVG files. For example, this PDF file will have three pages:</p> <p><b>rsvg-convert</b> <b>--format=</b><i>pdf</i> <i>page1.svg</i> <i>page2.svg</i> <i>page3.svg</i> <b>&gt;</b> <i>out.pdf</i></p><p>The size of each page will be computed, separately, as described in the <b>DEFAULT OUTPUT SIZE</b> section. This may result in a PDF being produced with differently-sized pages. If you need to produce a PDF with all pages set to exactly the same size, use the <b>--page-width</b> and <b>--page-height</b> options.</p>
+<p>For example, the following command creates a three-page PDF out of three SVG documents. All the pages are portrait US Letter, and each SVG is scaled to fit so that there is a 1in margin around each page (hence the width of 6.5in and height of 9in for the rendered size).</p> <p><b>rsvg-convert</b> <b>--format=</b><i>pdf</i> <b>--page-width=</b><i>8.5in</i> <b>--page-height=</b><i>11in</i> <b>--width=</b><i>6.5in</i> <b>--height=</b><i>9in</i> <b>--keep-aspect-ratio</b> <b>--top=</b><i>1in</i> <b>--left=</b><i>1in</i> <i>pg1.svg</i> <i>pg2.svg</i> <i>pg3.svg</i> <b>&gt;</b> <i>out.pdf</i></p><h3>CONVERSION OF PIXELS BASED ON THE DOTS-PER-INCH</h3>
+<p><b>rsvg-convert</b> uses the <b>--dpi-x</b> and <b>--dpi-y</b> options to configure the dots-per-inch (DPI) by which pixels will be converted to/from physical units like inches or centimeters. The default for both options is 96 DPI.</p>
+<p>Consider this example SVG, which is nominally declared to be 2*3 inches in size:</p> 
+<pre>&lt;svg xmlns=&quot;http://www.w3.org/2000/svg&quot; width=&quot;2in&quot; height=&quot;3in&quot;&gt;
+  &lt;!-- graphical objects here --&gt;
+&lt;/svg&gt;
+</pre>
+<p>The following commands create PNGs of different sizes for the example SVG above:</p> <p><b>rsvg-convert</b> <i>two-by-three.svg</i> <b>&gt;</b> <i>output.png</i> #### creates a 192*288 pixel PNG</p><p><b>rsvg-convert</b> <b>--dpi-x=</b><i>300</i> <b>--dpi-y=</b><i>300</i> <i>two-by-three.svg</i> <b>&gt;</b> <i>output.png</i> #### creates a 600*900 pixel PNG</p>
+<p>Note that the final pixel dimensions are rounded up to the nearest pixel, to avoid clipping off the right/bottom edges. In the following example, <b>rsvg-convert</b> will generate a PNG 300x300 pixels in size:</p> <p><b>rsvg-convert</b> <b>--width=</b><i>299.5</i> <b>--height=</b><i>299.4</i> <i>input.svg</i> <b>&gt;</b> <i>output.png</i> #### outputs 300x300 pixel PNG with a fractionally-scaled image</p><p>If you specify dimensions in physical units, they will be multiplied by the dots-per-inch (DPI) value to obtain dimensions in pixels. For example, this will generate a 96x96 pixel PNG, since it is 1x1 inch at the default 96 DPI:</p> <p><b>rsvg-convert</b> <b>--width=</b><i>1in</i> <b>--height=</b><i>1in</i> <i>input.svg</i> <b>&gt;</b> <i>output.png</i> #### outputs 96x96 pixel PNG</p><p>Correspondingly, this will generate a 300x300 pixel PNG, since it is 1x1 inch at 300 DPI:</p> <p><b>rsvg-convert</b> <b>--width=</b><i>1in</i> <b>--height=</b><i>1in</i> <b>--dpi-x=</b><i>300</i> <b>--dpi-y=</b><i>300</i> <i>input.svg</i> <b>&gt;</b> <i>output.png</i> #### outputs 300x300 pixel PNG</p><h3>DEFAULT OUTPUT SIZE</h3>
+<p>If you do not specify <b>--width</b> or <b>--height</b> options for the output size, <b>rsvg-convert</b> will figure out a &quot;natural size&quot; for the SVG as follows:</p> <ul> <li><b>SVG with width and height in pixel units (px):</b> <b>&lt;svg</b> <b>width=&quot;96px&quot; height=&quot;192px&quot;&gt;</b> For PNG output, those same dimensions in pixels are used. For PDF/PS/EPS, that pixel size is converted to physical units based on the DPI value (see the <b>--dpi-x</b> and <b>--dpi-y</b> options),</li> <li><b>SVG with width and height in physical units:</b> <b>&lt;svg width=&quot;1in&quot;</b> <b>height=&quot;2in&quot;&gt;</b> For PNG output, the <b>width</b> and <b>height</b> attributes get converted to pixels, based on the DPI value (see the <b>--dpi-x</b> and <b>--dpi-y</b> options). For PDF/PS/EPS output, the width/height in physical units define the size of the PDF unless you specify options for the page size; see <b>SPECIFYING A PAGE SIZE</b> above.</li> <li><b>SVG with viewBox only:</b> <b>&lt;svg viewBox=&quot;0 0 20 30&quot;&gt;</b> The size of the <b>viewBox</b> attribute gets used for the pixel size of the image as in the first case above.</li> <li><b>SVG with width and height in percentages:</b> <b>&lt;svg width=&quot;100%&quot;</b> <b>height=&quot;100%&quot; viewBox=&quot;0 0 20 30&quot;&gt;</b> Percentages are meaningless unless you specify a viewport size with the <b>--width</b> and <b>--height</b> options. In their absence, <b>rsvg-convert</b> will just use the size of the <b>viewBox</b> for the pixel size, as described above.</li> <li><b>SVG with no width, height, or viewBox:</b> <b>rsvg-convert</b> will measure the extents of all graphical objects in the SVG document and render them at 1:1 scale (1 pixel for each CSS px unit). It is strongly recommended that you give SVG documents an explicit size with the <b>width</b>, <b>height</b>, or <b>viewBox</b> attributes.</li>
+</ul><h3>BACKGROUND COLOR</h3>
+<p>You can use the <b>--background-color</b> option (<b>-b</b> for short) to specify the background color that will appear in parts of the image that would otherwise be transparent. This option accepts the same syntax as the CSS <b>color</b> property, so you can use <b>#rrggbb</b> syntax, or CSS named colors like <b>white</b>, or <b>rgba()</b>.</p> <p><b>rsvg-convert</b> <b>--background-color=</b><i>white</i> <i>input.svg</i> <b>&gt;</b> <i>output.png</i> #### opaque white</p><p><b>rsvg-convert</b> <b>-b</b> <i>'#ff000080'</i> <i>input.svg</i> <b>&gt;</b> <i>output.png</i> #### translucent red - use shell quotes so the # is not interpreted as a comment</p><h3>SELECTING A LANGUAGE FOR MULTI-LANGUAGE SVG</h3>
+<p>An SVG document can use the <b>&lt;switch&gt;</b> element and children with the <b>systemLanguage</b> attribute to provide different content depending on the user's language. For example:</p> 
+<pre>&lt;svg xmlns=&quot;http://www.w3.org/2000/svg&quot; width=&quot;200&quot; height=&quot;100&quot;&gt;
+  &lt;rect width=&quot;200&quot; height=&quot;100&quot; fill=&quot;white&quot;/&gt;
+  &lt;g transform=&quot;translate(30, 30)&quot; font-size=&quot;20&quot;&gt;
+    &lt;switch allowReorder=&quot;yes&quot;&gt;
+      &lt;text systemLanguage=&quot;es&quot;&gt;Español&lt;/text&gt;
+      &lt;text systemLanguage=&quot;de&quot;&gt;Deutsch&lt;/text&gt;
+      &lt;text systemLanguage=&quot;fr&quot;&gt;Français&lt;/text&gt;
+      &lt;text&gt;English fallback&lt;/text&gt;
+    &lt;/switch&gt;
+  &lt;/g&gt;
+&lt;/svg&gt;
+</pre>
+<p>You can use the <b>--accept-language</b> option to select which language to use when rendering. This option accepts strings formatted like an HTTP Accept-Language header, which is a comma-separated list of BCP47 language tags: &lt;https://www.rfc-editor.org/info/bcp47&gt;</p> <p><b>rsvg-convert</b> <b>--accept-language=</b><i>es-MX</i> <i>input.svg</i> <b>&gt;</b> <i>output.png</i> #### selects Mexican Spanish; renders &quot;Español&quot;.</p><h3>USER STYLESHEET</h3>
+<p>You can include an extra CSS stylesheet to be used when rendering an SVG document with the <b>--stylesheet</b> option. The stylesheet will have the CSS <b>user origin</b>, while styles declared in the SVG document will have the CSS <b>author origin</b>.</p> <p><b>rsvg-convert</b> <b>--stylesheet=</b><i>extra-styles.css</i> <i>input.svg</i> <b>&gt;</b> <i>output.png</i></p><p>Please note that per the cascading rules of CSS, a user stylesheet does not necessarily override the styles defined in an SVG document. To override them reliably, you need to set your extra styles to <b>!important</b>.</p>
+<p>According to the CSS Cascading specification (<i>https://www.w3.org/TR/css-cascade-4/#cascade-sort</i>), style declarations have the following precedence. Declarations from origins later in the list win over declarations from earlier origins:</p> <ul> <li>Normal user agent declarations (librsvg's own stylesheets).</li> <li>Normal user declarations (from your user stylesheet).</li> <li>Normal author declarations (from the SVG document).</li> <li><b>!important</b> author declarations (from the SVG document).</li> <li><b>!important</b> user declarations (from your user stylesheet).</li> <li><b>!important</b> user agent declarations (librsvg's own stylesheets).</li>
+</ul><p>After that, the CSS specificity and order of appearance of declarations get taken into account.</p>
+<p>Consider the following <i>input.svg</i>; notice how the rectangle has <b>fill=&quot;red&quot;</b> as a presentation attribute, and a <b>recolorable</b> class:</p> 
+<pre>&lt;svg xmlns=&quot;http://www.w3.org/2000/svg&quot; width=&quot;100&quot; height=&quot;100&quot;&gt;
+  &lt;rect width=&quot;200&quot; height=&quot;100&quot; fill=&quot;white&quot;/&gt;
+  &lt;rect class=&quot;recolorable&quot; x=&quot;10&quot; y=&quot;10&quot; width=&quot;50&quot; height=&quot;50&quot; fill=&quot;red&quot;/&gt;
+  &lt;text x=&quot;10&quot; y=&quot;80&quot; font-size=&quot;20&quot; fill=&quot;red&quot;&gt;Hello&lt;/text&gt;
+&lt;/svg&gt;
+</pre>
+<p>And this is <i>extra-styles.css</i>:</p> 
+<pre>.recolorable { fill: blue !important; }
+text { fill: green !important; }
+</pre>
+<p>Then the PNG created by the command above will have these elements:</p> <ul> <li>A blue square instead of a red one, because of the selector for the the <b>recolorable</b> class. The <b>fill: blue !important;</b> declaration takes precedence over the <b>fill=&quot;red&quot;</b> presentation attribute.</li> <li>Text in green, since its <b>fill=&quot;red&quot;</b> gets overridden with <i>fill:</i> <i>green !important</i>.</li>
+</ul><h2>OPTIONS</h2> <h3>GENERAL OPTIONS</h3> <dl> 
+<dt><b><b>-f</b>, <b>--format</b> <i>format</i></b></dt> 
+<dd>Output format for the rendered document. Possible values are <b>png</b>, <b>pdf</b>, <b>pdf1.4</b>, <b>pdf1.5</b>, <b>pdf1.6</b>, <b>pdf1.7</b>, <b>ps</b>, <b>eps</b>, <b>svg</b>. Default is <b>png</b>. See the section &quot;PDF VERSIONS&quot; for more detail on what each one allows.</dd> 
+<dt><b><b>-o</b>, <b>--output</b> <i>filename</i></b></dt> 
+<dd>Specify the output filename. If unspecified, outputs to standard output.</dd> 
+<dt><b><b>-v</b>, <b>--version</b></b></dt> 
+<dd>Display what version of rsvg-convert you are running.</dd> 
+<dt><b><b>-?</b>, <b>--help</b></b></dt> 
+<dd>Display a summary of usage and options.</dd>
+</dl><h3>SIZE AND POSITION</h3>
+<p>In the following, <i>length</i> values must be specified with CSS &lt;length&gt; syntax: &lt;https://developer.mozilla.org/en-US/docs/Web/CSS/length&gt;. For example, <b>640px</b> or <b>25cm</b>.</p> <dl> 
+<dt><b><b>--page-width</b> <i>length</i></b></dt> 
+<dd>Page width of the output document. The default is to use the image's width as modified by the options below. Must be used together with <b>--page-height</b>.</dd> 
+<dt><b><b>--page-height</b> <i>length</i></b></dt> 
+<dd>Page height of the output document. The default is to use the image's height as modified by the options below. Must be used together with <b>--page-width</b>.</dd> 
+<dt><b><b>--top</b> <i>length</i></b></dt> 
+<dd>Distance between top edge of the page and the rendered image. Default is 0.</dd> 
+<dt><b><b>--left</b> <i>length</i></b></dt> 
+<dd>Distance between left edge of the page and the rendered image. Default is 0.</dd> 
+<dt><b><b>-w</b>, <b>--width</b> <i>length</i></b></dt> 
+<dd>Width of the rendered image. If unspecified, the natural width of the image is used. See the section &quot;SPECIFYING DIMENSIONS&quot; above for details.</dd> 
+<dt><b><b>-h</b>, <b>--height</b> <i>length</i></b></dt> 
+<dd>Height of the rendered image. If unspecified, the natural height of the image is used. See the section &quot;SPECIFYING DIMENSIONS&quot; above for details.</dd> 
+<dt><b><b>-a</b>, <b>--keep-aspect-ratio</b></b></dt> 
+<dd>Specify that the aspect ratio is to be preserved. If not specified, aspect ratio will not be preserved. The image is scaled proportionally to fit in the <b>--width</b> and <b>--height</b>.</dd> 
+<dt><b><b>-d</b>, <b>--dpi-x</b> <i>number</i></b></dt> 
+<dd>Set the X resolution of the image in pixels per inch. Default is 96 DPI.</dd> 
+<dt><b><b>-p</b>, <b>--dpi-y</b> <i>number</i></b></dt> 
+<dd>Set the Y resolution of the image in pixels per inch. Default is 96 DPI.</dd> 
+<dt><b><b>-x</b>, <b>--x-zoom</b> <i>number</i></b></dt> 
+<dd>Horizontal scaling factor. Default is 1.0.</dd> 
+<dt><b><b>-y</b>, <b>--y-zoom</b> <i>number</i></b></dt> 
+<dd>Vertical factor factor. Default is 1.0.</dd> 
+<dt><b><b>-z</b>, <b>--zoom</b> <i>number</i></b></dt> 
+<dd>Horizontal and vertical scaling factor. Default is 1.0.</dd>
+</dl><h3>CONTROLLING THE RENDERED APPEARANCE</h3> <dl> 
+<dt><b><b>-b</b>, <b>--background-color</b> <i>color</i></b></dt> 
+<dd>Specify the background color. The <i>color</i> must be specified in CSS &lt;color&gt; syntax: &lt;https://developer.mozilla.org/en-US/docs/Web/CSS/color_value&gt;; for example, <b>black</b>, <b>#ff0000</b>, <b>rgba(0.0, 1.0, 0.0, 1.0)</b>. The default is <b>none</b>; this will create transparent PNGs, or PDF/PS/EPS without a special background.</dd> 
+<dt><b><b>-s</b>, <b>--stylesheet</b> <i>filename.css</i></b></dt> 
+<dd>Filename of a custom CSS stylesheet.</dd> 
+<dt><b><b>-l</b>, <b>--accept-language</b> <i>language-tags</i></b></dt> 
+<dd>Specify which languages will be used for SVG documents with multiple languages. The value is formatted like an HTTP Accept-Language header, which is a comma-separated list of BCP47 language tags: &lt;https://www.rfc-editor.org/info/bcp47&gt; e.g <b>es-MX,fr,en</b>. The default is to use the language specified by environment variables; see the section &quot;ENVIRONMENT VARIABLES&quot; below.</dd>
+</dl><h3>OPTIONS SPECIFIC TO PDF/PS/EPS OUTPUT</h3> <dl> 
+<dt><b><b>--keep-image-data</b></b></dt> 
+<dd>For SVG documents that reference PNG or JPEG images, include the original, compressed images in the final output, rather than uncompressed RGB data. This is the default behavior for PDF and (E)PS output.</dd> 
+<dt><b><b>--no-keep-image-data</b></b></dt> 
+<dd>Do not include the original, compressed images but instead embed uncompressed RGB data in PDF or (E)PS output. This will most likely result in larger documents that are slower to read.</dd>
+</dl><h3>MISCELLANEOUS</h3> <dl> 
+<dt><b><b>-i</b>, <b>--export-id</b> <i>object-id</i></b></dt> 
+<dd>Allows to specify an SVG object that should be exported based on its XML <b>id</b> attribute. If not specified, all objects will be exported.</dd> 
+<dt><b><b>-u</b>, <b>--unlimited</b></b></dt> 
+<dd>Turn off the XML parser's guards. The XML parser has some guards designed to mitigate large CPU or memory consumption in the face of malicious documents. It may also refuse to resolve <b>data:</b> URIs used to embed image data in SVG documents. If you are running into such issues when converting a SVG, this option allows to turn off these guards.</dd> 
+<dt><b><b>--testing</b></b></dt> 
+<dd>For developers only: render images for librsvg's test suite.</dd> 
+<dt><b><b>--completion</b> <i>shell-name</i></b></dt> 
+<dd>Generate a script for a shell's Tab completion. Possible values are <b>bash</b>, <b>elvish</b>, <b>fish</b>, <b>powershell</b>, <b>zsh</b>. Rsvg-convert will then write a suitable script to standard output.</dd>
+</dl><h2>ENVIRONMENT VARIABLES</h2> <dl> 
+<dt><b><b>SOURCE_DATE_EPOCH</b></b></dt> 
+<dd>If the selected output format is PDF, this variable can be used to control the CreationDate in the PDF file. This is useful for reproducible output. The environment variable must be set to a decimal number corresponding to a UNIX timestamp, defined as the number of seconds, excluding leap seconds, since 01 Jan 1970 00:00:00 UTC. The specification for this can be found at &lt;https://reproducible-builds.org/specs/source-date-epoch/&gt;</dd> 
+<dt><b><b>System language</b></b></dt> 
+<dd>Unless the <b>--accept-language</b> option is specified, the default is to use the system's environment to detect the user's preferred language. This consults the environment variables <b>LANGUAGE</b>, <b>LC_ALL</b>, <b>LC_MESSAGES</b>, and <b>LANG</b>.</dd>
+</dl><h2>PDF VERSIONS</h2>
+<p>The <b>--format=pdf</b> option makes rsvg-convert output the latest version of PDF that it supports. Normally this is the right thing to do, except when you have tools that consume the resulting PDFs but only support certain versions.</p>
+<p>For example, LaTeX tools like pdflatex may issue a warning if you try to include a PDF image that uses a newer version than the surrounding document, similar to</p> <p><i>PDF inclusion: found PDF version &lt;1.7&gt; but at most version &lt;1.5&gt; allowed</i></p><p>In this case, you may need to restrict the PDF version that rsvg-convert produces. Instead of <b>--format=pdf</b>, you can use the following:</p> <dl> 
+<dt><b><b>--format=pdf1.4</b></b></dt> 
+<dd>Does not use PDF object streams; files may be bigger as they allow for less compression.</dd> 
+<dt><b><b>--format=pdf1.5</b></b></dt> 
+<dd>Allows creating PDFs where text can be selected and searched.</dd> 
+<dt><b><b>--format=pdf1.6</b></b></dt> 
+<dd>No special behavior.</dd> 
+<dt><b><b>--format=pdf1.7</b></b></dt> 
+<dd>Allows including UTF-8 filenames in link objects reliably.</dd>
+</dl><p>If you are using LaTeX tooling, you may want to research options like <b>\pdfminorversion=6</b>.</p> <h2>MORE INFORMATION</h2>
+<p>Librsvg source repository and bug tracker: &lt;https://gitlab.gnome.org/GNOME/librsvg&gt;</p>
+<p>Wiki project page: &lt;https://gnome.pages.gitlab.gnome.org/librsvg/&gt;</p>
+<p>SVG1.1 specification: &lt;https://www.w3.org/TR/SVG11/&gt;</p>
+<p>SVG2 specification: &lt;https://www.w3.org/TR/SVG2&gt;</p>
+<p>GNOME project page: &lt;https://www.gnome.org/&gt;</p>
