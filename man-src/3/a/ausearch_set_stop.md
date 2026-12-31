@@ -8,24 +8,19 @@ url: "/docs/linux/man/3-ausearch_set_stop/"
 description: "ausearch_set_stop – set the cursor position"
 ---
 
-<p>&nbsp;ausearch_set_stop &#8211; set the cursor position</p>
-<h2>SYNOPSIS</h2>
-<p> <code>#include &lt;auparse.h&gt;</code> </p>
-<p> int ausearch_set_stop(auparse_state_t *au, austop_t where); </p>
-<h2>DESCRIPTION</h2>
-<p> ausearch_set_stop determines where the internal cursor will stop when a search condition is met. The possible values are: </p>
-<dl>
-<dl>
-<dt><i>AUSEARCH_STOP_EVENT</i></dt>
-<dd> This one repositions the cursors to the first field of the first record of the event containing the items searched for.</dd>
-<dt><i>AUSEARCH_STOP_RECORD</i></dt>
-<dd> This one repositions the cursors to the first field of the record containing the items searched for.</dd>
-<dt><i>AUSEARCH_STOP_FIELD</i></dt>
-<dd> This one simply stops on the current field when the evaluation of the rules becomes true.</dd></dl>
-</dl>
-<h2>RETURN VALUE</h2>
-<p> Returns -1 if an error occurs; otherwise, 0 for success. </p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/3-ausearch_add_item/">ausearch_add_item</a></code>(3), <code><a href="/docs/linux/man/3-ausearch_add_regex/">ausearch_add_regex</a></code>(3), <code><a href="/docs/linux/man/3-ausearch_clear/">ausearch_clear</a></code>(3), <code><a href="/docs/linux/man/3-ausearch_next_event/">ausearch_next_event</a></code>(3). </p>
-<h2>AUTHOR</h2>
-<p> Steve Grubb </p>
+<p> ausearch_set_stop – set the cursor position</p> <h2>SYNOPSIS</h2>
+<pre><code>#include &lt;auparse.h&gt;</code></pre><p>int ausearch_set_stop(auparse_state_t *au,austop_t"where);"</p><h2>DESCRIPTION</h2>
+<p>ausearch_set_stop determines where the internal cursor will stop when a search condition is met. The possible values are:</p>
+ <dl> 
+<dt><i>AUSEARCH_STOP_EVENT</i></dt> 
+<dd>This one repositions the cursors to the first field of the first record of the event containing the items searched for.</dd> 
+<dt><i>AUSEARCH_STOP_RECORD</i></dt> 
+<dd>This one repositions the cursors to the first field of the record containing the items searched for.</dd> 
+<dt><i>AUSEARCH_STOP_FIELD</i></dt> 
+<dd>This one simply stops on the current field when the evaluation of the rules becomes true.</dd>
+</dl>  <h2>RETURN VALUE</h2>
+<p>Returns -1 if an error occurs; otherwise, 0 for success.</p>
+ <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/3-ausearch_add_item/">ausearch_add_item</a></b>(3), <b><a href="/docs/linux/man/3-ausearch_add_regex/">ausearch_add_regex</a></b>(3), <b><a href="/docs/linux/man/3-ausearch_clear/">ausearch_clear</a></b>(3), <b>ausearch_cur_event</b>(3), <b><a href="/docs/linux/man/3-ausearch_next_event/">ausearch_next_event</a></b>(3).</p>
+ <h2>AUTHOR</h2>
+<p>Steve Grubb</p>

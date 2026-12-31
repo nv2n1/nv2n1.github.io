@@ -8,166 +8,189 @@ url: "/docs/linux/man/1-storescu/"
 description: "storescu – DICOM storage (C-STORE) SCU"
 ---
 
-<p> storescu &#8211; DICOM storage (C-STORE) SCU </p>
-<h2>SYNOPSIS</h2>
-<pre>
-storescu [options] peer port dcmfile-in...
-</pre>
-<h2>DESCRIPTION</h2>
-<p> The <code>storescu</code> application implements a Service Class User (SCU) for the Storage Service Class. For each DICOM file on the command line it sends a C-STORE message to a Storage Service Class Provider (SCP) and waits for a response. The application can be used to transmit DICOM images and other DICOM composite objects.</p>
-<h2>PARAMETERS</h2>
-<pre>
-peer        hostname of DICOM peer
+<p>storescu – DICOM storage (C-STORE) SCU</p>
+ <h2>SYNOPSIS</h2>
+<pre><code>storescu [options] peer port dcmfile-in...</code></pre><h2>DESCRIPTION</h2>
+<p>The <b>storescu</b> application implements a Service Class User (SCU) for the Storage Service Class. For each DICOM file on the command line it sends a C-STORE message to a Storage Service Class Provider (SCP) and waits for a response. The application can be used to transmit DICOM images and other DICOM composite objects.</p> <h2>PARAMETERS</h2>
+<pre>peer        hostname of DICOM peer
 port        tcp/ip port number of peer
-dcmfile-in  DICOM file or directory to be transmitted
-</pre>
-<h2>OPTIONS</h2>
-<h3>general options</h3>
-<pre><code>
-- h-- help
-        print this help text and exit-- version
-            print version information and exit-- arguments
-                print expanded command line arguments -
-    q-- quiet
-        quiet mode,
-    print no warnings and errors - v-- verbose
-                                       verbose mode,
-    print processing details - d-- debug
-                                   debug mode,
-    print debug information - ll-- log - level[l] evel:string
-                                                       constant(fatal, error, warn, info, debug, trace)
+dcmfile-in  DICOM file or directory to be transmitted</pre> <h2>OPTIONS</h2> <h3>general options</h3>
+<pre>  -h    --help
+          print this help text and exit
+        --version
+          print version information and exit
+        --arguments
+          print expanded command line arguments
+  -q    --quiet
+          quiet mode, print no warnings and errors
+  -v    --verbose
+          verbose mode, print processing details
+  -d    --debug
+          debug mode, print debug information
+  -ll   --log-level  [l]evel: string constant
+          (fatal, error, warn, info, debug, trace)
           use level l for the logger
   -lc   --log-config  [f]ilename: string
           use config file f for the logger
   +v    --verbose-pc
-          show presentation contexts in verbose mode
-</code></pre>
-<h3>input options</h3>
-<p>input file format:<br/>
-  +f    --read-file<br/>
-          read file format or data set (default)<br/>
-  +fo   --read-file-only<br/>
-          read file format only<br/>
-  -f    --read-dataset<br/>
-          read data set without file meta information<br/>
-input files:<br/>
-  +sd   --scan-directories<br/>
-          scan directories for input files (dcmfile-in)<br/>
-  +sp   --scan-pattern  [p]attern: string (only with --scan-directories)<br/>
-          pattern for filename matching (wildcards)<br/>
-#possibly not available on all systems<br/>
-  -r    --no-recurse<br/>
-          do not recurse within directories (default)<br/>
-  +r    --recurse<br/>
-          recurse within specified directories</p>
-<h3>network options</h3>
-<p>application entity titles:<br/>
-  -aet  --aetitle  [a]etitle: string<br/>
-          set my calling AE title (default: STORESCU)<br/>
-  -aec  --call  [a]etitle: string<br/>
-          set called AE title of peer (default: ANY-SCP)<br/>
-association negotiation profile from configuration file:<br/>
-  -xf   --config-file  [f]ilename, [p]rofile: string<br/>
-          use profile p from config file f<br/>
-proposed transmission transfer syntaxes (not with --config-file):<br/>
-  -x=   --propose-uncompr<br/>
-          propose all uncompressed TS, explicit VR<br/>
-          with local byte ordering first (default)<br/>
-  -xe   --propose-little<br/>
-          propose all uncompressed TS, explicit VR little endian first<br/>
-  -xb   --propose-big<br/>
-          propose all uncompressed TS, explicit VR big endian first<br/>
-  -xi   --propose-implicit<br/>
-          propose implicit VR little endian TS only<br/>
-  -xs   --propose-lossless<br/>
-          propose default JPEG lossless TS<br/>
-          and all uncompressed transfer syntaxes<br/>
-  -xy   --propose-jpeg8<br/>
-          propose default JPEG lossy TS for 8 bit data<br/>
-          and all uncompressed transfer syntaxes<br/>
-  -xx   --propose-jpeg12<br/>
-          propose default JPEG lossy TS for 12 bit data<br/>
-          and all uncompressed transfer syntaxes<br/>
-  -xv   --propose-j2k-lossless<br/>
-          propose JPEG 2000 lossless TS<br/>
-          and all uncompressed transfer syntaxes<br/>
-  -xw   --propose-j2k-lossy<br/>
-          propose JPEG 2000 lossy TS<br/>
-          and all uncompressed transfer syntaxes<br/>
-  -xt   --propose-jls-lossless<br/>
-          propose JPEG-LS lossless TS<br/>
-          and all uncompressed transfer syntaxes<br/>
-  -xu   --propose-jls-lossy<br/>
-          propose JPEG-LS lossy TS<br/>
-          and all uncompressed transfer syntaxes<br/>
-  -xm   --propose-mpeg2<br/>
-          propose MPEG2 Main Profile @ Main Level TS only<br/>
-  -xh   --propose-mpeg2-high<br/>
-          propose MPEG2 Main Profile @ High Level TS only<br/>
-  -xr   --propose-rle<br/>
-          propose RLE lossless TS<br/>
-          and all uncompressed transfer syntaxes<br/>
-  -R    --required<br/>
-          propose only required presentation contexts<br/>
-          (default: propose all supported)<br/>
-  +C    --combine<br/>
-          combine proposed transfer syntaxes<br/>
-          (default: separate presentation context for each TS)<br/>
-post-1993 value representations:<br/>
-  +u    --enable-new-vr<br/>
-          enable support for new VRs (UN/UT) (default)<br/>
-  -u    --disable-new-vr<br/>
-          disable support for new VRs, convert to OB<br/>
-deflate compression level (only with --propose-deflated or --config-file):<br/>
-  +cl   --compression-level  [l]evel: integer (default: 6)<br/>
-          0=uncompressed, 1=fastest, 9=best compression<br/>
-user identity negotiation:<br/>
-  -usr  --user  [u]ser name: string<br/>
-          authenticate using user name u<br/>
-  -pwd  --password  [p]assword: string (only with --user)<br/>
-          authenticate using password p<br/>
-  -epw  --empty-password<br/>
-          send empty password (only with --user)<br/>
-  -kt   --kerberos  [f]ilename: string<br/>
-          read kerberos ticket from file f<br/>
-        --saml  [f]ilename: string<br/>
-          read SAML request from file f<br/>
-  -rsp  --pos-response<br/>
-          expect positive response<br/>
-other network options:<br/>
-  -to   --timeout  [s]econds: integer (default: unlimited)<br/>
-          timeout for connection requests<br/>
-  -ta   --acse-timeout  [s]econds: integer (default: 30)<br/>
-          timeout for ACSE messages<br/>
-  -td   --dimse-timeout  [s]econds: integer (default: unlimited)<br/>
-          timeout for DIMSE messages<br/>
-  -pdu  --max-pdu  [n]umber of bytes: integer (4096..131072)<br/>
-          set max receive pdu to n bytes (default: 16384)<br/>
-        --max-send-pdu  [n]umber of bytes: integer (4096..131072)<br/>
-          restrict max send pdu to n bytes<br/>
-        --repeat  [n]umber: integer<br/>
-          repeat n times<br/>
-        --abort<br/>
-          abort association instead of releasing it<br/>
-  -nh   --no-halt<br/>
-          do not halt if unsuccessful store encountered<br/>
-          (default: do halt)<br/>
-  -up   --uid-padding<br/>
-          silently correct space-padded UIDs<br/>
-  +II   --invent-instance<br/>
-          invent a new SOP instance UID for every image sent<br/>
-  +IR   --invent-series  [n]umber: integer (implies --invent-instance)<br/>
-          invent a new series UID after n images have been sent<br/>
-          (default: 100)<br/>
-  +IS   --invent-study  [n]umber: integer (implies --invent-instance)<br/>
-          invent a new study UID after n series have been sent<br/>
-          (default: 50)<br/>
-  +IP   --invent-patient  [n]umber: integer (implies --invent-instance)<br/>
-          invent a new patient ID and name after n studies have been sent<br/>
-          (default: 25)</p>
-<h3>transport layer security (TLS) options</h3>
-<pre><code>
-transport protocol stack:
+          show presentation contexts in verbose mode</pre> <h3>input options</h3>
+<pre>input file format:
+  +f    --read-file
+          read file format or data set (default)
+  +fo   --read-file-only
+          read file format only
+  -f    --read-dataset
+          read data set without file meta information
+input files:
+  +sd   --scan-directories
+          scan directories for input files (dcmfile-in)
+  +sp   --scan-pattern  [p]attern: string (only with --scan-directories)
+          pattern for filename matching (wildcards)
+          # possibly not available on all systems
+  -r    --no-recurse
+          do not recurse within directories (default)
+  +r    --recurse
+          recurse within specified directories
+  -rn   --no-rename
+          do not rename processed files (default)
+  +rn   --rename
+          append .done/.bad to processed files</pre> <h3>network options</h3>
+<pre>IP protocol version:
+  -i4   --ipv4
+          use IPv4 only (default)
+  -i6   --ipv6
+          use IPv6 only
+  -i0   --ip-auto
+          use DNS lookup to determine IP protocol
+application entity titles:
+  -aet  --aetitle  [a]etitle: string
+          set my calling AE title (default: STORESCU)
+  -aec  --call  [a]etitle: string
+          set called AE title of peer (default: ANY-SCP)
+association negotiation profile from configuration file:
+  -xf   --config-file  [f]ilename, [p]rofile: string
+          use profile p from config file f
+proposed transmission transfer syntaxes (not with --config-file):
+  -x=   --propose-uncompr
+          propose all uncompressed TS, explicit VR
+          with local byte ordering first (default)
+  -xe   --propose-little
+          propose all uncompressed TS, explicit VR little endian first
+  -xb   --propose-big
+          propose all uncompressed TS, explicit VR big endian first
+  -xi   --propose-implicit
+          propose implicit VR little endian TS only
+  -xs   --propose-lossless
+          propose default JPEG lossless TS
+          and all uncompressed transfer syntaxes
+  -xy   --propose-jpeg8
+          propose default JPEG lossy TS for 8 bit data
+          and all uncompressed transfer syntaxes
+  -xx   --propose-jpeg12
+          propose default JPEG lossy TS for 12 bit data
+          and all uncompressed transfer syntaxes
+  -xv   --propose-j2k-lossless
+          propose JPEG 2000 lossless TS
+          and all uncompressed transfer syntaxes
+  -xw   --propose-j2k-lossy
+          propose JPEG 2000 lossy TS
+          and all uncompressed transfer syntaxes
+  -xt   --propose-jls-lossless
+          propose JPEG-LS lossless TS
+          and all uncompressed transfer syntaxes
+  -xu   --propose-jls-lossy
+          propose JPEG-LS lossy TS
+          and all uncompressed transfer syntaxes
+  -xm   --propose-mpeg2
+          propose MPEG2 Main Profile @ Main Level TS only
+  -xh   --propose-mpeg2-high
+          propose MPEG2 Main Profile @ High Level TS only
+  -xn   --propose-mpeg4
+          propose MPEG4 AVC/H.264 High Profile / Level 4.1 TS only
+  -xl   --propose-mpeg4-bd
+          propose MPEG4 AVC/H.264 BD-compatible HP / Level 4.1 TS only
+  -x2   --propose-mpeg4-2-2d
+          propose MPEG4 AVC/H.264 HP / Level 4.2 TS for 2D Videos only
+  -x3   --propose-mpeg4-2-3d
+          propose MPEG4 AVC/H.264 HP / Level 4.2 TS for 3D Videos only
+  -xo   --propose-mpeg4-2-st
+          propose MPEG4 AVC/H.264 Stereo HP / Level 4.2 TS only
+  -x4   --propose-hevc
+          propose HEVC/H.265 Main Profile / Level 5.1 TS only
+  -x5   --propose-hevc10
+          propose HEVC/H.265 Main Profile / Level 5.1 TS only
+  -xr   --propose-rle
+          propose RLE lossless TS
+          and all uncompressed transfer syntaxes
+  -xd   --propose-deflated
+          propose deflated explicit VR little endian TS
+          and all uncompressed transfer syntaxes
+  -R    --required
+          propose only required presentation contexts
+          (default: propose all supported)
+          # This will also work with storage SOP classes that are
+          # supported by DCMTK but are not in the list of SOP classes
+          # proposed by default.
+  +C    --combine
+          combine proposed transfer syntaxes
+          (default: separate presentation context for each TS)
+post-1993 value representations:
+  +u    --enable-new-vr
+          enable support for new VRs (UN/UT) (default)
+  -u    --disable-new-vr
+          disable support for new VRs, convert to OB
+deflate compression level (only with --propose-deflated or --config-file):
+  +cl   --compression-level  [l]evel: integer (default: 6)
+          0=uncompressed, 1=fastest, 9=best compression
+user identity negotiation:
+  -usr  --user  [u]ser name: string
+          authenticate using user name u
+  -pwd  --password  [p]assword: string (only with --user)
+          authenticate using password p
+  -epw  --empty-password
+          send empty password (only with --user)
+  -kt   --kerberos  [f]ilename: string
+          read kerberos ticket from file f
+        --saml  [f]ilename: string
+          read SAML request from file f
+        --jwt  [f]ilename: string
+          read JWT data from file f
+  -rsp  --pos-response
+          expect positive response
+other network options:
+  -to   --timeout  [s]econds: integer (default: unlimited)
+          timeout for connection requests
+  -ts   --socket-timeout  [s]econds: integer (default: 60)
+          timeout for network socket (0 for none)
+  -ta   --acse-timeout  [s]econds: integer (default: 30)
+          timeout for ACSE messages
+  -td   --dimse-timeout  [s]econds: integer (default: unlimited)
+          timeout for DIMSE messages
+  -pdu  --max-pdu  [n]umber of bytes: integer (4096..131072)
+          set max receive pdu to n bytes (default: 16384)
+        --max-send-pdu  [n]umber of bytes: integer (4096..131072)
+          restrict max send pdu to n bytes
+        --repeat  [n]umber: integer
+          repeat n times
+        --abort
+          abort association instead of releasing it
+  -nh   --no-halt
+          do not halt if unsuccessful store encountered
+          (default: do halt)
+  -up   --uid-padding
+          silently correct space-padded UIDs
+  +II   --invent-instance
+          invent a new SOP instance UID for every image sent
+  +IR   --invent-series  [n]umber: integer (implies --invent-instance)
+          invent a new series UID after n images have been sent
+          (default: 100)
+  +IS   --invent-study  [n]umber: integer (implies --invent-instance)
+          invent a new study UID after n series have been sent
+          (default: 50)
+  +IP   --invent-patient  [n]umber: integer (implies --invent-instance)
+          invent a new patient ID and name after n studies have been sent
+          (default: 25)</pre> <h3>transport layer security (TLS) options</h3>
+<pre>transport protocol stack:
   -tls  --disable-tls
           use normal TCP/IP connection (default)
   +tls  --enable-tls  [p]rivate key file, [c]ertificate file: string
@@ -187,15 +210,50 @@ key and certificate file format:
   -der  --der-keys
           read keys and certificates as DER file
 certification authority:
-  +cf   --add-cert-file  [c]ertificate filename: string
+  +cf   --add-cert-file  [f]ilename: string
           add certificate file to list of certificates
-  +cd   --add-cert-dir  [c]ertificate directory: string
+  +cd   --add-cert-dir  [d]irectory: string
           add certificates in d to list of certificates
+  +crl  --add-crl-file  [f]ilename: string
+          add certificate revocation list file
+          (implies --enable-crl-vfy)
+  +crv  --enable-crl-vfy
+          enable leaf CRL verification
+  +cra  --enable-crl-all
+          enable full chain CRL verification
+security profile:
+  +ph   --list-profiles
+          list supported TLS profiles and exit
+  +pg   --profile-8996
+          BCP 195 RFC 8996 TLS Profile (default)
+  +pm   --profile-8996-mod
+          Modified BCP 195 RFC 8996 TLS Profile
+          # only available if underlying TLS library supports
+          # all TLS features required for this profile
+  +py   --profile-bcp195-nd
+          Non-downgrading BCP 195 TLS Profile (retired)
+  +px   --profile-bcp195
+          BCP 195 TLS Profile (retired)
+  +pz   --profile-bcp195-ex
+          Extended BCP 195 TLS Profile (retired)
+  +pb   --profile-basic
+          Basic TLS Secure Transport Connection Profile (retired)
+          # only available if underlying TLS library supports 3DES
+  +pa   --profile-aes
+          AES TLS Secure Transport Connection Profile (retired)
+  +pn   --profile-null
+          Authenticated unencrypted communication
+          (retired, was used in IHE ATNA)
 ciphersuite:
+  +cc   --list-ciphers
+          list supported TLS ciphersuites and exit
   +cs   --cipher  [c]iphersuite name: string
           add ciphersuite to list of negotiated suites
-  +dp   --dhparam  [f]ilename: string
-          read DH parameters for DH/DSS ciphersuites
+server name indication:
+        --no-sni
+          do not use SNI (default)
+        --request-sni  [s]erver name: string
+          request server name s
 pseudo random generator:
   +rs   --seed  [f]ilename: string
           seed random generator with contents of f
@@ -206,16 +264,12 @@ pseudo random generator:
 peer authentication:
   -rc   --require-peer-cert
           verify peer certificate, fail if absent (default)
-  -vc   --verify-peer-cert
-          verify peer certificate if present
   -ic   --ignore-peer-cert
-          don't verify peer certificate
-</code></pre>
-<h2>NOTES</h2>
-<h3>DICOM Conformance</h3>
-<p> The <code>storescu</code> application supports the following Storage SOP Classes as an SCU: </p>
-<pre>
-ComputedRadiographyImageStorage                      1.2.840.10008.5.1.4.1.1.1
+          don't verify peer certificate</pre> <h2>NOTES</h2> <h3>Scanning Directories</h3>
+<p>Adding directories as a parameter to the command line only makes sense if option <i>--scan-directories</i> is also given. If the files in the provided directories should be selected according to a specific name pattern (e.g. using wildcard matching), option <i>--scan-pattern</i> has to be used. Please note that this file pattern only applies to the files within the scanned directories, and, if any other patterns are specified on the command line outside the <i>--scan-pattern</i> option (e.g. in order to select further files), these do not apply to the specified directories.</p> <h3>DICOM Conformance</h3>
+<p>The <b>storescu</b> application supports the following Storage SOP Classes as an SCU:</p>
+
+<pre>ComputedRadiographyImageStorage                      1.2.840.10008.5.1.4.1.1.1
 DigitalXRayImageStorageForPresentation               1.2.840.10008.5.1.4.1.1.1.1
 DigitalXRayImageStorageForProcessing                 1.2.840.10008.5.1.4.1.1.1.1.1
 DigitalMammographyXRayImageStorageForPresentation    1.2.840.10008.5.1.4.1.1.1.2
@@ -278,13 +332,12 @@ RTStructureSetStorage                                1.2.840.10008.5.1.4.1.1.481
 RTBeamsTreatmentRecordStorage                        1.2.840.10008.5.1.4.1.1.481.4
 RTPlanStorage                                        1.2.840.10008.5.1.4.1.1.481.5
 RTBrachyTreatmentRecordStorage                       1.2.840.10008.5.1.4.1.1.481.6
-RTTreatmentSummaryRecordStorage                      1.2.840.10008.5.1.4.1.1.481.7
-</pre>
-<p> The default behaviour of <code>storescu</code> is to propose two presentation contexts for each supported SOP class (abstract syntax) &#8211; one with the preferred transfer syntax and one with all other uncompressed transfer syntaxes. The default preferred transfer syntax is explicit VR with byte ordering corresponding to the local byte ordering of the machine on which <code>storescu</code> is running. This behaviour can be changed with the <i>--propose</i>, <i>--combine</i> and <i>--required</i> options, see above. Depending on these options, the following transfer syntaxes are supported: </p>
-<pre>
-LittleEndianImplicitTransferSyntax                   1.2.840.10008.1.2
+RTTreatmentSummaryRecordStorage                      1.2.840.10008.5.1.4.1.1.481.7</pre>
+<p>The default behavior of <b>storescu</b> is to propose two presentation contexts for each supported SOP class (abstract syntax) - one with the preferred transfer syntax and one with all other uncompressed transfer syntaxes. The default preferred transfer syntax is explicit VR with byte ordering corresponding to the local byte ordering of the machine on which <b>storescu</b> is running. This behavior can be changed with the <i>--propose</i>, <i>--combine</i> and <i>--required</i> options, see above. Depending on these options, the following transfer syntaxes are supported:</p>
+
+<pre>LittleEndianImplicitTransferSyntax                   1.2.840.10008.1.2
 LittleEndianExplicitTransferSyntax                   1.2.840.10008.1.2.1
-DeflatedExplicitVRLittleEndianTransferSyntax         1.2.840.10008.1.2.1.99
+DeflatedExplicitVRLittleEndianTransferSyntax         1.2.840.10008.1.2.1.99 (*)
 BigEndianExplicitTransferSyntax                      1.2.840.10008.1.2.2
 JPEGProcess1TransferSyntax                           1.2.840.10008.1.2.4.50
 JPEGProcess2_4TransferSyntax                         1.2.840.10008.1.2.4.51
@@ -295,26 +348,27 @@ JPEG2000LosslessOnlyTransferSyntax                   1.2.840.10008.1.2.4.90
 JPEG2000TransferSyntax                               1.2.840.10008.1.2.4.91
 MPEG2MainProfileAtMainLevelTransferSyntax            1.2.840.10008.1.2.4.100
 MPEG2MainProfileAtHighLevelTransferSyntax            1.2.840.10008.1.2.4.101
-RLELosslessTransferSyntax                            1.2.840.10008.1.2.5
-</pre>
-<p> Additional Storage SOP Classes and Transfer Syntaxes can be used with the so-called &#8216;association negotiation profiles&#8217; (see below). </p>
-<p> The <code>storescu</code> application does not support extended negotiation by default. However, using an appropriate association negotiation profile (see below) the optional support for extended negotiation can be added to particular SOP classes.</p>
-<h3>Association Negotiation Profiles and Configuration Files</h3>
-<p> <code>storescu</code> supports a flexible mechanism for specifying the DICOM network association negotiation behaviour, based on so-called &#8216;association negotiation profiles&#8217; which may be read from a configuration file. The format and semantics of this configuration file are documented in <i>asconfig.txt</i>.</p>
-<h2>LOGGING</h2>
-<p> The level of logging output of the various command line tools and underlying libraries can be specified by the user. By default, only errors and warnings are written to the standard error stream. Using option <i>--verbose</i> also informational messages like processing details are reported. Option <i>--debug</i> can be used to get more details on the internal activity, e.g. for debugging purposes. Other logging levels can be selected using option <i>--log-level</i>. In <i>--quiet</i> mode only fatal errors are reported. In such very severe error events, the application will usually terminate. For more details on the different logging levels, see documentation of module &#8216;oflog&#8217;. </p>
-<p> In case the logging output should be written to file (optionally with logfile rotation), to syslog (Unix) or the event log (Windows) option <i>--log-config</i> can be used. This configuration file also allows for directing only certain messages to a particular output stream and for filtering certain messages based on the module or application where they are generated. An example configuration file is provided in <i>&lt;etcdir&gt;/logger.cfg</i>).</p>
-<h2>COMMAND LINE</h2>
-<p> All command line tools use the following notation for parameters: square brackets enclose optional values (0-1), three trailing dots indicate that multiple values are allowed (1-n), a combination of both means 0 to n values. </p>
-<p> Command line options are distinguished from parameters by a leading &#8216;+&#8217; or &#8216;-&#8216; sign, respectively. Usually, order and position of command line options are arbitrary (i.e. they can appear anywhere). However, if options are mutually exclusive the rightmost appearance is used. This behaviour conforms to the standard evaluation rules of common Unix shells. </p>
-<p> In addition, one or more command files can be specified using an &#8216;@&#8217; sign as a prefix to the filename (e.g. <i>@command.txt</i>). Such a command argument is replaced by the content of the corresponding text file (multiple whitespaces are treated as a single separator unless they appear between two quotation marks) prior to any further evaluation. Please note that a command file cannot contain another command file. This simple but effective approach allows to summarize common combinations of options/parameters and avoids longish and confusing command lines (an example is provided in file <i>&lt;datadir&gt;/dumppat.txt</i>).</p>
-<h2>ENVIRONMENT</h2>
-<p> The <code>storescu</code> utility will attempt to load DICOM data dictionaries specified in the <i>DCMDICTPATH</i> environment variable. By default, i.e. if the <i>DCMDICTPATH</i> environment variable is not set, the file <i>&lt;datadir&gt;/dicom.dic</i> will be loaded unless the dictionary is built into the application (default for Windows). </p>
-<p> The default behaviour should be preferred and the <i>DCMDICTPATH</i> environment variable only used when alternative data dictionaries are required. The <i>DCMDICTPATH</i> environment variable has the same format as the Unix shell <i>PATH</i> variable in that a colon (&#8216;:&#8217;) separates entries. On Windows systems, a semicolon (&#8216;;&#8217;) is used as a separator. The data dictionary code will attempt to load each file specified in the <i>DCMDICTPATH</i> environment variable. It is an error if no data dictionary can be loaded.</p>
-<h2>FILES</h2>
-<p> <i>&lt;docdir&gt;/asconfig.txt</i> &#8211; configuration file documentation<br/>
- <i>&lt;etcdir&gt;/storescu.cfg</i> &#8211; example association negotiation profile</p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-storescp/">storescp</a></code>(1)</p>
-<h2>COPYRIGHT</h2>
-<p> Copyright (C) 1996-2010 by OFFIS e.V., Escherweg 2, 26121 Oldenburg, Germany. </p>
+MPEG4HighProfileLevel4_1TransferSyntax               1.2.840.10008.1.2.4.102
+MPEG4BDcompatibleHighProfileLevel4_1TransferSyntax   1.2.840.10008.1.2.4.103
+MPEG4HighProfileLevel4_2_For2DVideoTransferSyntax    1.2.840.10008.1.2.4.104
+MPEG4HighProfileLevel4_2_For3DVideoTransferSyntax    1.2.840.10008.1.2.4.105
+MPEG4StereoHighProfileLevel4_2TransferSyntax         1.2.840.10008.1.2.4.106
+HEVCMainProfileLevel5_1TransferSyntax                1.2.840.10008.1.2.4.107
+HEVCMain10ProfileLevel5_1TransferSyntax              1.2.840.10008.1.2.4.108
+RLELosslessTransferSyntax                            1.2.840.10008.1.2.5</pre>
+<p>(*) if compiled with zlib support enabled (see <i>--version</i> output)</p>
+<p>Additional Storage SOP Classes and transfer syntaxes can be used with the so-called 'association negotiation profiles' (see below).</p>
+<p>The <b>storescu</b> application does not support extended negotiation by default. However, using an appropriate association negotiation profile (see below) the optional support for extended negotiation can be added to particular SOP classes.</p> <h3>Association Negotiation Profiles and Configuration Files</h3>
+<p><b>storescu</b> supports a flexible mechanism for specifying the DICOM network association negotiation behavior, based on so-called 'association negotiation profiles' which may be read from a configuration file. The format and semantics of this configuration file are documented in <i>asconfig.txt</i>.</p> <h3>User Identity Negotiation</h3>
+<p>When specifying user name and/or password using options <i>--user</i> and -e --password, the value has to be provided in UTF-8 encoding.</p>
+<p>If the option <i>--pos-response</i> is used, the SCP is asked to explicitly respond, i.e. acknowledge, the user credentials provided in the <b>storescu</b> request. Otherwise, if no such response is sent, <b>storescu</b> will not continue but instead abort the connection. Since User Identity Negotiation is an optional feature that has been introduced later into the standard, many SCPs will not check the user identity provided and therefore will not provide a user identity response at all.</p> <h2>LOGGING</h2>
+<p>The level of logging output of the various command line tools and underlying libraries can be specified by the user. By default, only errors and warnings are written to the standard error stream. Using option <i>--verbose</i> also informational messages like processing details are reported. Option <i>--debug</i> can be used to get more details on the internal activity, e.g. for debugging purposes. Other logging levels can be selected using option <i>--log-level</i>. In <i>--quiet</i> mode only fatal errors are reported. In such very severe error events, the application will usually terminate. For more details on the different logging levels, see documentation of module 'oflog'.</p>
+<p>In case the logging output should be written to file (optionally with logfile rotation), to syslog (Unix) or the event log (Windows) option <i>--log-config</i> can be used. This configuration file also allows for directing only certain messages to a particular output stream and for filtering certain messages based on the module or application where they are generated. An example configuration file is provided in <i>&lt;etcdir&gt;/logger.cfg</i>.</p> <h2>COMMAND LINE</h2>
+<p>All command line tools use the following notation for parameters: square brackets enclose optional values (0-1), three trailing dots indicate that multiple values are allowed (1-n), a combination of both means 0 to n values.</p>
+<p>Command line options are distinguished from parameters by a leading '+' or '-' sign, respectively. Usually, order and position of command line options are arbitrary (i.e. they can appear anywhere). However, if options are mutually exclusive the rightmost appearance is used. This behavior conforms to the standard evaluation rules of common Unix shells.</p>
+<p>In addition, one or more command files can be specified using an '@' sign as a prefix to the filename (e.g. <i>@command.txt</i>). Such a command argument is replaced by the content of the corresponding text file (multiple whitespaces are treated as a single separator unless they appear between two quotation marks) prior to any further evaluation. Please note that a command file cannot contain another command file. This simple but effective approach allows one to summarize common combinations of options/parameters and avoids longish and confusing command lines (an example is provided in file <i>&lt;datadir&gt;/dumppat.txt</i>).</p> <h2>ENVIRONMENT</h2>
+<p>The <b>storescu</b> utility will attempt to load DICOM data dictionaries specified in the <i>DCMDICTPATH</i> environment variable. By default, i.e. if the <i>DCMDICTPATH</i> environment variable is not set, the file <i>&lt;datadir&gt;/dicom.dic</i> will be loaded unless the dictionary is built into the application (default for Windows).</p>
+<p>The default behavior should be preferred and the <i>DCMDICTPATH</i> environment variable only used when alternative data dictionaries are required. The <i>DCMDICTPATH</i> environment variable has the same format as the Unix shell <i>PATH</i> variable in that a colon (':') separates entries. On Windows systems, a semicolon (';') is used as a separator. The data dictionary code will attempt to load each file specified in the <i>DCMDICTPATH</i> environment variable. It is an error if no data dictionary can be loaded.</p> <h2>FILES</h2>
+<p><i>&lt;docdir&gt;/asconfig.txt</i> - configuration file documentation <br/> <i>&lt;etcdir&gt;/storescu.cfg</i> - example association negotiation profile</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-storescp/">storescp</a></b>(1)</p> <h2>COPYRIGHT</h2>
+<p>Copyright (C) 1996-2025 by OFFIS e.V., Escherweg 2, 26121 Oldenburg, Germany.</p>
