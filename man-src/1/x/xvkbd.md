@@ -39,7 +39,7 @@ description: "xvkbd – virtual keyboard for X window system"
  <h2>Word Completion</h2>
 <p>Choosing ``<i>Word Completion...</i>'' in the main menu will popup the <i>Word Completion</i> panel.</p>
 <p>When you entered characters by clicked keys on the <i>xvkbd</i> window as usual while the <i>Word Completion</i> panel open, words started with the characters will be listed in the panel, and you can enter the remaining characters of the selected word by clicking one of the words in the list.</p>
-<p> <br/> When ``<i>Integrate Completion Panel?</i>'' on the property panel is set on, <br/> completion panel will be displayed on the main window when required. <br/> .PP The dictionary (list of words) file is <b>/usr/share/xvkbd/words.english</b> by default, but it can be changed with <i>Static Dictionary</i> on the property panel.</p>
+<p> <br/> When ``<i>Integrate Completion Panel?</i>'' on the property panel is set on, <br/> completion panel will be displayed on the main window when required. <br/> The dictionary (list of words) file is <b>/usr/share/xvkbd/words.english</b> by default, but it can be changed with <i>Static Dictionary</i> on the property panel.</p>
 <p> <br/> In addition, <i>xvkbd</i> records the used words and those scores in <b>$HOME/.xvkbd.words</b>.</p>
  <h2>Main Menu</h2>
 <p>Pressing the ``xvkbd'' logo on the main keyboard (placed near left-bottom corner in the default configuration) will popup the main menu.</p>
