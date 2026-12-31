@@ -8,14 +8,13 @@ url: "/docs/linux/man/1-uz/"
 description: "uz – gunzips and extracts a gzip'd tar'd archive"
 ---
 
-<p> uz &#8211; gunzips and extracts a gzip&#8217;d tar&#8217;d archive </p>
-<h2>SYNOPSIS</h2>
-<p> <code>uz </code> <i>file</i></p>
-<h2>DESCRIPTION</h2>
-<p> <code>uz</code> extracts a gzip&#8217;d tar&#8217;d archive, that is a <code><a href="/docs/linux/man/1-tar/">tar</a></code>(1) archive compressed with the <code><a href="/docs/linux/man/1-gzip/">gzip</a></code>(1) utility. It is not strictly necessary on Debian GNU/Linux, because the GNU <code><a href="/docs/linux/man/1-tar/">tar</a></code>(1) program provides the same capability with the command </p>
-<p> <code>tar -xzf</code> <i>file</i> </p>
-<p> but this utility is provided in the mtools package for other platforms and is retained here for completeness. </p>
-<h2>AUTHOR</h2>
-<p> Robert King (Robert.King [at] mailbox.gu.edu.au) wrote this page for the <i>Debian/GNU</i> mtools package. </p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-mtools/">mtools</a></code>(1), <code><a href="/docs/linux/man/1-gzip/">gzip</a></code>(1), <code><a href="/docs/linux/man/1-tar/">tar</a></code>(1), <code><a href="/docs/linux/man/1-lz/">lz</a></code>(1). </p>
+<p>uz – gunzips and extracts a gzip'd tar'd archive</p> <h2>SYNOPSIS</h2>
+<pre><code>uz file</code></pre><h2>DESCRIPTION</h2>
+<p><b>uz</b> extracts a gzip'd tar'd archive, that is a <b><a href="/docs/linux/man/1-tar/">tar</a></b>(1) archive compressed with the <b><a href="/docs/linux/man/1-gzip/">gzip</a></b>(1) utility. It is not strictly necessary on Debian GNU/Linux, because the GNU <b><a href="/docs/linux/man/1-tar/">tar</a></b>(1) program provides the same capability with the command</p>
+<p><b>tar -xzf</b> <i>file</i></p>
+<p>but this utility is provided in the mtools package for other platforms and is retained here for completeness.</p>
+ <h2>AUTHOR</h2>
+<p>Robert King (Robert.King@mailbox.gu.edu.au) wrote this page for the <i>Debian/GNU</i> mtools package.</p>
+
+ <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-mtools/">mtools</a></b>(1), <b><a href="/docs/linux/man/1-gzip/">gzip</a></b>(1), <b><a href="/docs/linux/man/1-tar/">tar</a></b>(1), <b><a href="/docs/linux/man/1-lz/">lz</a></b>(1)</p>

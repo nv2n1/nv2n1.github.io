@@ -5,250 +5,170 @@ name: "urxvt"
 section: "1"
 letter: "u"
 url: "/docs/linux/man/1-urxvt/"
-description: "rxvt-unicode (ouR XVT, unicode) – (a VT102 emulator for the X window system)"
+description: "rxvt-unicode – (ouR XVT, unicode), a VT102 emulator for the X window system"
 ---
 
-<p> rxvt-unicode (ouR XVT, unicode) - (a VT102 emulator for the X window system) </p>
-<h2>SYNOPSIS</h2>
-<p> <code>urxvt</code> [options] [-e command [ args ]]  </p>
-<h2>DESCRIPTION</h2>
-<p> <code>rxvt-unicode</code>, version <code>9.21</code>, is a colour vt102 terminal emulator intended as an <i><a href="/docs/linux/man/1-xterm/">xterm</a></i>(1) replacement for users who do not require features such as Tektronix 4014 emulation and toolkit-style configurability. As a result, <code>rxvt-unicode</code> uses much less swap space --- a significant advantage on a machine serving many X sessions. </p>
-<p> This document is also available on the World-Wide-Web at &lt;<a rel="nofollow" href="http://pod.tst.eu/http://cvs.schmorp.de/rxvt-unicode/doc/rxvt.1.pod">http://pod.tst.eu/http://cvs.schmorp.de/rxvt-unicode/doc/rxvt.1.pod</a>&gt;.  </p>
-<h2>FREQUENTLY ASKED QUESTIONS</h2>
-<p> See <a href="/docs/linux/man/7-urxvt/">urxvt</a>(7) (try <code>&quot;man 7 urxvt&quot;</code>) for a list of frequently asked questions and answer to them and some common problems. That document is also accessible on the World-Wide-Web at &lt;<a rel="nofollow" href="http://pod.tst.eu/http://cvs.schmorp.de/rxvt-unicode/doc/rxvt.7.pod">http://pod.tst.eu/http://cvs.schmorp.de/rxvt-unicode/doc/rxvt.7.pod</a>&gt;.  </p>
-<h2>RXVT-UNICODE VS. RXVT</h2>
-<p> Unlike the original rxvt, <code>rxvt-unicode</code> stores all text in Unicode internally. That means it can store and display most scripts in the world. Being a terminal emulator, however, some things are very difficult, especially cursive scripts such as arabic, vertically written scripts like mongolian or scripts requiring extremely complex combining rules, like tibetan or devanagari. Don&#8217;t expect pretty output when using these scripts. Most other scripts, latin, cyrillic, kanji, thai etc. should work fine, though. A somewhat difficult case are right-to-left scripts, such as hebrew: <code>rxvt-unicode</code> adopts the view that bidirectional algorithms belong in the application, not the terminal emulator (too many things --- such as cursor-movement while editing --- break otherwise), but that might change. </p>
-<p> If you are looking for a terminal that supports more exotic scripts, let me recommend <code>&quot;mlterm&quot;</code>, which is a very user friendly, lean and clean terminal emulator. In fact, the reason rxvt-unicode was born was solely because the author couldn&#8217;t get <code>&quot;mlterm&quot;</code> to use one font for latin1 and another for japanese. </p>
-<p> Therefore another design rationale was the use of multiple fonts to display characters: The idea of a single unicode font which many other programs force onto its users never made sense to me: You should be able to choose any font for any script freely. </p>
-<p> Apart from that, rxvt-unicode is also much better internationalised than its predecessor, supports things such as XFT and ISO 14755 that are handy in i18n-environments, is faster, and has a lot bugs less than the original rxvt. This all in addition to dozens of other small improvements. </p>
-<p> It is still faithfully following the original rxvt idea of being lean and nice on resources: for example, you can still configure rxvt-unicode without most of its features to get a lean binary. It also comes with a client/daemon pair that lets you open any number of terminal windows from within a single process, which makes startup time very fast and drastically reduces memory usage. See <a href="/docs/linux/man/1-urxvtd/">urxvtd</a>(1) (daemon) and <a href="/docs/linux/man/1-urxvtc/">urxvtc</a>(1) (client). </p>
-<p> It also makes technical information about escape sequences (which have been extended) more accessible: see <a href="/docs/linux/man/7-urxvt/">urxvt</a>(7) for technical reference documentation (escape sequences etc.).  </p>
-<h2>OPTIONS</h2>
-<p> The <code>urxvt</code> options (mostly a subset of <i>xterm</i>&#8216;s) are listed below. In keeping with the smaller-is-better philosophy, options may be eliminated or default values chosen at compile-time, so options and defaults listed may not accurately reflect the version installed on your system. `urxvt -h&#8217; gives a list of major compile-time options on the <i>Options</i> line. Option descriptions may be prefixed with which compile option each is dependent upon. e.g. `Compile <i></i><i>XIM</i><i></i>:&#8216; requires <i></i><i>XIM</i><i></i> on the <i>Options</i> line. Note: `urxvt -help&#8217; gives a list of all command-line options compiled into your version. </p>
-<p> Note that <code>urxvt</code> permits the resource name to be used as a long-option (--/++ option) so the potential command-line options are far greater than those listed. For example: `urxvt --loginShell --color1 Orange&#8217;. </p>
-<p> The following options are available: </p>
-<dl>
-<dt><code>-help</code>, <code>--help</code></dt>
-<dd> <p> Print out a message describing available options. </p>
- </dd>
-<dt><code>-display</code><i>displayname</i></dt>
-<dd> <p> Attempt to open a window on the named X display (the older form <code>-d</code> is still respected. but deprecated). In the absence of this option, the display specified by the <code>DISPLAY</code> environment variable is used. </p>
- </dd>
-<dt><code>-depth</code><i>bitdepth</i></dt>
-<dd> <p> Compile <i>frills</i>: Attempt to find a visual with the given bit depth; resource <code>depth</code>. </p>
-<p> [Please note that many X servers (and libXft) are buggy with respect to <code>&quot;-depth 32&quot;</code> and/or alpha channels, and will cause all sorts of graphical corruption. This is harmless, but we can&#8217;t do anything about this, so watch out] </p>
- </dd>
-<dt><code>-visual</code><i>visualID</i></dt>
-<dd> <p> Compile <i>frills</i>: Use the given visual (see e.g. <code>&quot;xdpyinfo&quot;</code> for possible visual ids) instead of the default, and also allocate a private colormap. All visual types except for DirectColor are supported. </p>
- </dd>
-<dt><code>-geometry</code><i>geom</i></dt>
-<dd> <p> Window geometry (<code>-g</code> still respected); resource <code>geometry</code>. </p>
- </dd>
-<dt><code>-rv</code>|<code>+rv</code></dt>
-<dd> <p> Turn on/off simulated reverse video; resource <code>reverseVideo</code>. </p>
- </dd>
-<dt><code>-j</code>|<code>+j</code></dt>
-<dd> <p> Turn on/off jump scrolling (allow multiple lines per refresh); resource <code>jumpScroll</code>. </p>
- </dd>
-<dt><code>-ss</code>|<code>+ss</code></dt>
-<dd> <p> Turn on/off skip scrolling (allow multiple screens per refresh); resource <code>skipScroll</code>. </p>
- </dd>
-<dt><code>-fade</code><i>number</i></dt>
-<dd> <p> Fade the text by the given percentage when focus is lost. Small values fade a little only, 100 completely replaces all colours by the fade colour; resource <code>fading</code>. </p>
- </dd>
-<dt><code>-fadecolor</code><i>colour</i></dt>
-<dd> <p> Fade to this colour when fading is used (see <code>-fade</code>). The default colour is opaque black. resource <code>fadeColor</code>. </p>
- </dd>
-<dt><code>-icon</code><i>file</i></dt>
-<dd> <p> Compile <i>pixbuf</i>: Use the specified image as application icon. This is used by many window managers, taskbars and pagers to represent the application window; resource <i>iconFile</i>. </p>
- </dd>
-<dt><code>-bg</code><i>colour</i></dt>
-<dd> <p> Window background colour; resource <code>background</code>. </p>
- </dd>
-<dt><code>-fg</code><i>colour</i></dt>
-<dd> <p> Window foreground colour; resource <code>foreground</code>. </p>
- </dd>
-<dt><code>-cr</code><i>colour</i></dt>
-<dd> <p> The cursor colour; resource <code>cursorColor</code>. </p>
- </dd>
-<dt><code>-pr</code><i>colour</i></dt>
-<dd> <p> The mouse pointer foreground colour; resource <code>pointerColor</code>. </p>
- </dd>
-<dt><code>-pr2</code><i>colour</i></dt>
-<dd> <p> The mouse pointer background colour; resource <code>pointerColor2</code>. </p>
- </dd>
-<dt><code>-bd</code><i>colour</i></dt>
-<dd> <p> The colour of the border around the text area and between the scrollbar and the text; resource <code>borderColor</code>. </p>
- </dd>
-<dt><code>-fn</code><i>fontlist</i></dt>
-<dd> <p> Select the fonts to be used. This is a comma separated list of font names that are checked in order when trying to find glyphs for characters. The first font defines the cell size for characters; other fonts might be smaller, but not (in general) larger. A (hopefully) reasonable default font list is always appended to it. See resource <code>font</code> for more details. </p>
-<p> In short, to specify an X11 core font, just specify its name or prefix it with <code>&quot;x:&quot;</code>. To specify an XFT-font, you need to prefix it with <code>&quot;xft:&quot;</code>, e.g.: </p>
-<pre><code>   urxvt -fn &quot;xft:Bitstream Vera Sans Mono:pixelsize=15&quot;
+<p>rxvt-unicode – (ouR XVT, unicode), a VT102 emulator for the X window system</p> <h2>SYNOPSIS</h2>
+<pre><code>urxvt [options] [-e command [ args ]]</code></pre><h2>DESCRIPTION</h2>
+<p><b>rxvt-unicode</b>, version <b>9.31</b>, is a colour vt102 terminal emulator intended as an <i><a href="/docs/linux/man/1-xterm/">xterm</a></i>(1) replacement for users who do not require features such as Tektronix 4014 emulation and toolkit-style configurability. As a result, <b>rxvt-unicode</b> uses much less swap space -- a significant advantage on a machine serving many X sessions.</p>
+<p>This document is also available on the World-Wide-Web at &lt;http://pod.tst.eu/http://cvs.schmorp.de/rxvt-unicode/doc/rxvt.1.pod&gt;.</p> <h2>FREQUENTLY ASKED QUESTIONS</h2>
+<p>See <a href="/docs/linux/man/7-urxvt/">urxvt</a>(7) (try &quot;man 7 urxvt&quot;) for a list of frequently asked questions and answer to them and some common problems. That document is also accessible on the World-Wide-Web at &lt;http://pod.tst.eu/http://cvs.schmorp.de/rxvt-unicode/doc/rxvt.7.pod&gt;.</p> <h2>RXVT-UNICODE VS. RXVT</h2>
+<p>Unlike the original rxvt, <b>rxvt-unicode</b> stores all text in Unicode internally. That means it can store and display most scripts in the world. Being a terminal emulator, however, some things are very difficult, especially cursive scripts such as arabic, vertically written scripts like mongolian or scripts requiring extremely complex combining rules, like tibetan or devanagari. Don't expect pretty output when using these scripts. Most other scripts, latin, cyrillic, kanji, thai etc. should work fine, though. A somewhat difficult case are right-to-left scripts, such as hebrew: <b>rxvt-unicode</b> adopts the view that bidirectional algorithms belong in the application, not the terminal emulator (too many things -- such as cursor-movement while editing -- break otherwise), but that might change.</p>
+<p>If you are looking for a terminal that supports more exotic scripts, let me recommend &quot;mlterm&quot;, which is a very user friendly, lean and clean terminal emulator. In fact, the reason rxvt-unicode was born was solely because the author couldn't get &quot;mlterm&quot; to use one font for latin1 and another for japanese.</p>
+<p>Therefore another design rationale was the use of multiple fonts to display characters: The idea of a single unicode font which many other programs force onto its users never made sense to me: You should be able to choose any font for any script freely.</p>
+<p>Apart from that, rxvt-unicode is also much better internationalised than its predecessor, supports things such as XFT and ISO 14755 that are handy in i18n-environments, is faster, and has a lot bugs less than the original rxvt. This all in addition to dozens of other small improvements.</p>
+<p>It is still faithfully following the original rxvt idea of being lean and nice on resources: for example, you can still configure rxvt-unicode without most of its features to get a lean binary. It also comes with a client/daemon pair that lets you open any number of terminal windows from within a single process, which makes startup time very fast and drastically reduces memory usage. See <a href="/docs/linux/man/1-urxvtd/">urxvtd</a>(1) (daemon) and <a href="/docs/linux/man/1-urxvtc/">urxvtc</a>(1) (client).</p>
+<p>It also makes technical information about escape sequences (which have been extended) more accessible: see <a href="/docs/linux/man/7-urxvt/">urxvt</a>(7) for technical reference documentation (escape sequences etc.).</p> <h2>OPTIONS</h2>
+<p>The <b>urxvt</b> options (mostly a subset of <i>xterm</i>'s) are listed below. In keeping with the smaller-is-better philosophy, options may be eliminated or default values chosen at compile-time, so options and defaults listed may not accurately reflect the version installed on your system. `urxvt -h' gives a list of major compile-time options on the <i>Options</i> line. Option descriptions may be prefixed with which compile option each is dependent upon. e.g. `Compile <i>XIM</i>:' requires <i>XIM</i> on the <i>Options</i> line. Note: `urxvt -help' gives a list of all command-line options compiled into your version.</p>
+<p>Note that <b>urxvt</b> permits the resource name to be used as a long-option (--/++ option) so the potential command-line options are far greater than those listed. For example: `urxvt --loginShell --color1 Orange'.</p>
+<p>The following options are available:</p>
+<dl> 
+<dt><b>-help</b>, <b>--help</b></dt> 
+<dd>Print out a message describing available options.</dd> 
+<dt><b>-display</b> <i>displayname</i></dt> 
+<dd>Attempt to open a window on the named X display (the older form <b>-d</b> is still respected. but deprecated). In the absence of this option, the display specified by the <b>DISPLAY</b> environment variable is used.</dd> 
+<dt><b>-depth</b> <i>bitdepth</i></dt> 
+<dd>Compile <i>frills</i>: Attempt to find a visual with the given bit depth; resource <b>depth</b>. <p>[Please note that many X servers (and libXft) are buggy with respect to &quot;-depth 32&quot; and/or alpha channels, and will cause all sorts of graphical corruption. This is harmless, but we can't do anything about this, so watch out]</p> </dd> 
+<dt><b>-visual</b> <i>visualID</i></dt> 
+<dd>Compile <i>frills</i>: Use the given visual (see e.g. &quot;xdpyinfo&quot; for possible visual ids) instead of the default, and also allocate a private colormap. All visual types except for DirectColor are supported.</dd> 
+<dt><b>-geometry</b> <i>geom</i></dt> 
+<dd>Window geometry (<b>-g</b> still respected); resource <b>geometry</b>.</dd> 
+<dt><b>-rv</b>|<b>+rv</b></dt> 
+<dd>Turn on/off simulated reverse video; resource <b>reverseVideo</b>.</dd> 
+<dt><b>-j</b>|<b>+j</b></dt> 
+<dd>Turn on/off jump scrolling (allow multiple lines per refresh); resource <b>jumpScroll</b>.</dd> 
+<dt><b>-ss</b>|<b>+ss</b></dt> 
+<dd>Turn on/off skip scrolling (allow multiple screens per refresh); resource <b>skipScroll</b>.</dd> 
+<dt><b>-fps</b> <i>number</i></dt> 
+<dd>Compile <i>frills</i>: Set the refresh interval (in frames per second or negative seconds); resource <b>refreshRate</b>.</dd> 
+<dt><b>-fade</b> <i>number</i></dt> 
+<dd>Fade the text by the given percentage when focus is lost. Small values fade a little only, 100 completely replaces all colours by the fade colour; resource <b>fading</b>.</dd> 
+<dt><b>-fadecolor</b> <i>colour</i></dt> 
+<dd>Fade to this colour when fading is used (see <b>-fade</b>). The default colour is opaque black. resource <b>fadeColor</b>.</dd> 
+<dt><b>-icon</b> <i>file</i></dt> 
+<dd>Compile <i>pixbuf</i>: Use the specified image as application icon. This is used by many window managers, taskbars and pagers to represent the application window; resource <i>iconFile</i>.</dd> 
+<dt><b>-bg</b> <i>colour</i></dt> 
+<dd>Window background colour; resource <b>background</b>.</dd> 
+<dt><b>-fg</b> <i>colour</i></dt> 
+<dd>Window foreground colour; resource <b>foreground</b>.</dd> 
+<dt><b>-cr</b> <i>colour</i></dt> 
+<dd>The cursor colour; resource <b>cursorColor</b>.</dd> 
+<dt><b>-pr</b> <i>colour</i></dt> 
+<dd>The mouse pointer foreground colour; resource <b>pointerColor</b>.</dd> 
+<dt><b>-pr2</b> <i>colour</i></dt> 
+<dd>The mouse pointer background colour; resource <b>pointerColor2</b>.</dd> 
+<dt><b>-bd</b> <i>colour</i></dt> 
+<dd>The colour of the border around the text area and between the scrollbar and the text; resource <b>borderColor</b>.</dd> 
+<dt><b>-fn</b> <i>fontlist</i></dt> 
+<dd>Select the fonts to be used. This is a comma separated list of font names that are checked in order when trying to find glyphs for characters. The first font defines the cell size for characters; other fonts might be smaller, but not (in general) larger. A (hopefully) reasonable default font list is always appended to it. See resource <b>font</b> for more details. <p>In short, to specify an X11 core font, just specify its name or prefix it with &quot;x:&quot;. To specify an XFT-font, you need to prefix it with &quot;xft:&quot;, e.g.:</p>  <pre>   urxvt -fn &quot;xft:Bitstream Vera Sans Mono:pixelsize=15&quot;
    urxvt -fn &quot;9x15bold,xft:Bitstream Vera Sans Mono&quot;
-</code></pre>
-<p> See also the question ``How does rxvt-unicode choose fonts?&#8216;&#8216; in the FAQ section of <a href="/docs/linux/man/7-urxvt/">urxvt</a>(7). </p>
- </dd>
-<dt><code>-fb</code><i>fontlist</i></dt>
-<dd> <p> Compile <i>font-styles</i>: The bold font list to use when <code>bold</code> characters are to be printed. See resource <code>boldFont</code> for details. </p>
- </dd>
-<dt><code>-fi</code><i>fontlist</i></dt>
-<dd> <p> Compile <i>font-styles</i>: The italic font list to use when <i>italic</i> characters are to be printed. See resource <code>italicFont</code> for details. </p>
- </dd>
-<dt><code>-fbi</code><i>fontlist</i></dt>
-<dd> <p> Compile <i>font-styles</i>: The bold italic font list to use when bold italic characters are to be printed. See resource <code>boldItalicFont</code> for details. </p>
- </dd>
-<dt><code>-is</code>|<code>+is</code></dt>
-<dd> <p> Compile <i>font-styles</i>: Bold/Blink font styles imply high intensity foreground/background (default). See resource <code>intensityStyles</code> for details. </p>
- </dd>
-<dt><code>-name</code><i>name</i></dt>
-<dd> <p> Specify the application name under which resources are to be obtained, rather than the default executable file name. Name should not contain `.&#8216; or `*&#8216; characters. Also sets the icon and title name. </p>
- </dd>
-<dt><code>-ls</code>|<code>+ls</code></dt>
-<dd> <p> Start as a login-shell/sub-shell; resource <code>loginShell</code>. </p>
- </dd>
-<dt><code>-mc</code><i>milliseconds</i></dt>
-<dd> <p> Specify the maximum time between multi-click selections. </p>
- </dd>
-<dt><code>-ut</code>|<code>+ut</code></dt>
-<dd> <p> Compile <i>utmp</i>: Inhibit/enable writing a utmp entry; resource <code>utmpInhibit</code>. </p>
- </dd>
-<dt><code>-vb</code>|<code>+vb</code></dt>
-<dd> <p> Turn on/off visual bell on receipt of a bell character; resource <code>visualBell</code>. </p>
- </dd>
-<dt><code>-sb</code>|<code>+sb</code></dt>
-<dd> <p> Turn on/off scrollbar; resource <code>scrollBar</code>. </p>
- </dd>
-<dt><code>-sr</code>|<code>+sr</code></dt>
-<dd> <p> Put scrollbar on right/left; resource <code>scrollBar_right</code>. </p>
- </dd>
-<dt><code>-st</code>|<code>+st</code></dt>
-<dd> <p> Display rxvt (non XTerm/NeXT) scrollbar without/with a trough; resource <code>scrollBar_floating</code>. </p>
- </dd>
-<dt><code>-si</code>|<code>+si</code></dt>
-<dd> <p> Turn on/off scroll-to-bottom on TTY output inhibit; resource <code>scrollTtyOutput</code> has opposite effect. </p>
- </dd>
-<dt><code>-sk</code>|<code>+sk</code></dt>
-<dd> <p> Turn on/off scroll-to-bottom on keypress; resource <code>scrollTtyKeypress</code>. </p>
- </dd>
-<dt><code>-sw</code>|<code>+sw</code></dt>
-<dd> <p> Turn on/off scrolling with the scrollback buffer as new lines appear. This only takes effect if <code>-si</code> is also given; resource <code>scrollWithBuffer</code>. </p>
- </dd>
-<dt><code>-ptab</code>|<code>+ptab</code></dt>
-<dd> <p> If enabled (default), ``Horizontal Tab&#8217;&#8216; characters are being stored as actual wide characters in the screen buffer, which makes it possible to select and paste them. Since a horizontal tab is a cursor movement and not an actual glyph, this can sometimes be visually annoying as the cursor on a tab character is displayed as a wide cursor; resource <code>pastableTabs</code>. </p>
- </dd>
-<dt><code>-bc</code>|<code>+bc</code></dt>
-<dd> <p> Blink the cursor; resource <code>cursorBlink</code>. </p>
- </dd>
-<dt><code>-uc</code>|<code>+uc</code></dt>
-<dd> <p> Make the cursor underlined; resource <code>cursorUnderline</code>. </p>
- </dd>
-<dt><code>-iconic</code></dt>
-<dd> <p> Start iconified, if the window manager supports that option. Alternative form is <code>-ic</code>. </p>
- </dd>
-<dt><code>-sl</code><i>number</i></dt>
-<dd> <p> Save <i>number</i> lines in the scrollback buffer. See resource entry for limits; resource <code>saveLines</code>. </p>
- </dd>
-<dt><code>-b</code><i>number</i></dt>
-<dd> <p> Compile <i>frills</i>: Internal border of <i>number</i> pixels. See resource entry for limits; resource <code>internalBorder</code>. </p>
- </dd>
-<dt><code>-w</code><i>number</i></dt>
-<dd> <p> Compile <i>frills</i>: External border of <i>number</i> pixels. Also, <code>-bw</code> and <code>-borderwidth</code>. See resource entry for limits; resource <code>externalBorder</code>. </p>
- </dd>
-<dt><code>-bl</code></dt>
-<dd> <p> Compile <i>frills</i>: Set MWM hints to request a borderless window, i.e. if honoured by the WM, the rxvt-unicode window will not have window decorations; resource <code>borderLess</code>. If the window manager does not support MWM hints (e.g. kwin), enables override-redirect mode. </p>
- </dd>
-<dt><code>-override-redirect</code></dt>
-<dd> <p> Compile <i>frills</i>: Sets override-redirect on the window; resource <code>override-redirect</code>. </p>
- </dd>
-<dt><code>-dockapp</code></dt>
-<dd> <p> Sets the initial state of the window to WithdrawnState, which makes window managers that support this extension treat it as a dockapp. </p>
- </dd>
-<dt><code>-sbg</code></dt>
-<dd> <p> Compile <i>frills</i>: Disable the usage of the built-in block graphics/line drawing characters and just rely on what the specified fonts provide. Use this if you have a good font and want to use its block graphic glyphs; resource <code>skipBuiltinGlyphs</code>. </p>
- </dd>
-<dt><code>-lsp</code><i>number</i></dt>
-<dd> <p> Compile <i>frills</i>: Lines (pixel height) to insert between each row of the display. Useful to work around font rendering problems; resource <code>lineSpace</code>. </p>
- </dd>
-<dt><code>-letsp</code><i>number</i></dt>
-<dd> <p> Compile <i>frills</i>: Amount to adjust the computed character width by to control overall letter spacing. Negative values will tighten up the letter spacing, positive values will space letters out more. Useful to work around odd font metrics; resource <code>letterSpace</code>. </p>
- </dd>
-<dt><code>-tn</code><i>termname</i></dt>
-<dd> <p> This option specifies the name of the terminal type to be set in the <code>TERM</code> environment variable. This terminal type must exist in the <i><a href="/docs/linux/man/5-termcap/">termcap</a>(5)</i> database and should have <i>li#</i> and <i>co#</i> entries; resource <code>termName</code>. </p>
- </dd>
-<dt><code>-e</code><i>command [arguments]</i></dt>
-<dd> <p> Run the command with its command-line arguments in the <code>urxvt</code> window; also sets the window title and icon name to be the basename of the program being executed if neither <i>-title</i> (<i>-T</i>) nor <i>-n</i> are given on the command line. If this option is used, it must be the last on the command-line. If there is no <code>-e</code> option then the default is to run the program specified by the <code>SHELL</code> environment variable or, failing that, <i><a href="/docs/linux/man/1-sh/">sh</a>(1)</i>. </p>
-<p> Please note that you must specify a program with arguments. If you want to run shell commands, you have to specify the shell, like this: </p>
-<pre><code>  urxvt -e sh -c &quot;shell commands&quot;
-</code></pre>
- </dd>
-<dt><code>-title</code><i>text</i></dt>
-<dd> <p> Window title (<code>-T</code> still respected); the default title is the basename of the program specified after the <code>-e</code> option, if any, otherwise the application name; resource <code>title</code>. </p>
- </dd>
-<dt><code>-n</code><i>text</i></dt>
-<dd> <p> Icon name; the default name is the basename of the program specified after the <code>-e</code> option, if any, otherwise the application name; resource <code>iconName</code>. </p>
- </dd>
-<dt><code>-C</code></dt>
-<dd> <p> Capture system console messages. </p>
- </dd>
-<dt><code>-pt</code><i>style</i></dt>
-<dd> <p> Compile <i></i><i>XIM</i><i></i>: input style for input method; <code>OverTheSpot</code>, <code>OffTheSpot</code>, <code>Root</code>; resource <code>preeditType</code>. </p>
- </dd>
-<dt><code>-im</code><i>text</i></dt>
-<dd> <p> Compile <i></i><i>XIM</i><i></i>: input method name. resource <code>inputMethod</code>. </p>
- </dd>
-<dt><code>-imlocale</code><i>string</i></dt>
-<dd> <p> The locale to use for opening the IM. You can use an <code>&quot;LC_CTYPE&quot;</code> of e.g. <code>&quot;de_DE.UTF-8&quot;</code> for normal text processing but <code>&quot;ja_JP.EUC-JP&quot;</code> for the input extension to be able to input japanese characters while staying in another locale. resource <code>imLocale</code>. </p>
- </dd>
-<dt><code>-imfont</code><i>fontset</i></dt>
-<dd> <p> Set the font set to use for the X Input Method, see resource <code>imFont</code> for more info. </p>
- </dd>
-<dt><code>-tcw</code></dt>
-<dd> <p> Change the meaning of triple-click selection with the left mouse button. Only effective when the original (non-perl) selection code is in-use. Instead of selecting a full line it will extend the selection to the end of the logical line only. resource <code>tripleclickwords</code>. </p>
- </dd>
-<dt><code>-insecure</code></dt>
-<dd> <p> Enable ``insecure&#8217;&#8216; mode, which currently enables most of the escape sequences that echo strings. See the resource <code>insecure</code> for more info. </p>
- </dd>
-<dt><code>-mod</code><i>modifier</i></dt>
-<dd> <p> Override detection of Meta modifier with specified key: <code>alt</code>, <code>meta</code>, <code>hyper</code>, <code>super</code>, <code>mod1</code>, <code>mod2</code>, <code>mod3</code>, <code>mod4</code>, <code>mod5</code>; resource <i>modifier</i>. </p>
- </dd>
-<dt><code>-ssc</code>|<code>+ssc</code></dt>
-<dd> <p> Turn on/off secondary screen (default enabled); resource <code>secondaryScreen</code>. </p>
- </dd>
-<dt><code>-ssr</code>|<code>+ssr</code></dt>
-<dd> <p> Turn on/off secondary screen scroll (default enabled); resource <code>secondaryScroll</code>. </p>
- </dd>
-<dt><code>-hold</code>|<code>+hold</code></dt>
-<dd> <p> Turn on/off hold window after exit support. If enabled, urxvt will not immediately destroy its window when the program executed within it exits. Instead, it will wait till it is being killed or closed by the user; resource <code>hold</code>. </p>
- </dd>
-<dt><code>-cd</code><i>path</i></dt>
-<dd> <p> Sets the working directory for the shell (or the command specified via <code>-e</code>). The <i>path</i> must be an absolute path and it must exist for urxvt to start; resource <code>chdir</code>. </p>
- </dd>
-<dt><code>-xrm</code><i>string</i></dt>
-<dd> <p> Works like the X Toolkit option of the same name, by adding the <i>string</i> as if it were specified in a resource file. Resource values specified this way take precedence over all other resource specifications. </p>
-<p> Note that you need to use the <i>same</i> syntax as in the .Xdefaults file, e.g. <code>&quot;*.background: black&quot;</code>. Also note that all urxvt-specific options can be specified as long-options on the commandline, so use of <code>-xrm</code> is mostly limited to cases where you want to specify other resources (e.g. for input methods) or for compatibility with other programs. </p>
- </dd>
-<dt><code>-keysym.</code><i>sym</i><i>string</i></dt>
-<dd> <p> Remap a key symbol. See resource <code>keysym</code>. </p>
- </dd>
-<dt><code>-embed</code><i>windowid</i></dt>
-<dd> <p> Tells urxvt to embed its windows into an already-existing window, which enables applications to easily embed a terminal. </p>
-<p> Right now, urxvt will first unmap/map the specified window, so it shouldn&#8217;t be a top-level window. urxvt will also reconfigure it quite a bit, so don&#8217;t expect it to keep some specific state. It&#8217;s best to create an extra subwindow for urxvt and leave it alone. </p>
-<p> The window will not be destroyed when urxvt exits. </p>
-<p> It might be useful to know that urxvt will not close file descriptors passed to it (except for stdin/out/err, of course), so you can use file descriptors to communicate with the programs within the terminal. This works regardless of whether the <code>&quot;-embed&quot;</code> option was used or not. </p>
-<p> Here is a short Gtk2-perl snippet that illustrates how this option can be used (a longer example is in <i>doc/embed</i>): </p>
-<pre><code>   my $rxvt = new Gtk2::Socket;
+    </pre> <p>See also the question &quot;How does rxvt-unicode choose fonts?&quot; in the FAQ section of <a href="/docs/linux/man/7-urxvt/">urxvt</a>(7).</p> </dd> 
+<dt><b>-fb</b> <i>fontlist</i></dt> 
+<dd>Compile <i>font-styles</i>: The bold font list to use when <b>bold</b> characters are to be printed. See resource <b>boldFont</b> for details.</dd> 
+<dt><b>-fi</b> <i>fontlist</i></dt> 
+<dd>Compile <i>font-styles</i>: The italic font list to use when <i>italic</i> characters are to be printed. See resource <b>italicFont</b> for details.</dd> 
+<dt><b>-fbi</b> <i>fontlist</i></dt> 
+<dd>Compile <i>font-styles</i>: The bold italic font list to use when <b><i>bold</i></b> <b><i>italic</i></b><b></b> characters are to be printed. See resource <b>boldItalicFont</b> for details.</dd> 
+<dt><b>-is</b>|<b>+is</b></dt> 
+<dd>Compile <i>font-styles</i>: Bold/Blink font styles imply high intensity foreground/background (default). See resource <b>intensityStyles</b> for details.</dd> 
+<dt><b>-name</b> <i>name</i></dt> 
+<dd>Specify the application name under which resources are to be obtained, rather than the default executable file name. Name should not contain `.' or `*' characters. Also sets the icon and title name.</dd> 
+<dt><b>-ls</b>|<b>+ls</b></dt> 
+<dd>Start as a login-shell/sub-shell; resource <b>loginShell</b>.</dd> 
+<dt><b>-mc</b> <i>milliseconds</i></dt> 
+<dd>Specify the maximum time between multi-click selections.</dd> 
+<dt><b>-ut</b>|<b>+ut</b></dt> 
+<dd>Compile <i>utmp</i>: Inhibit/enable writing a utmp entry; resource <b>utmpInhibit</b>.</dd> 
+<dt><b>-vb</b>|<b>+vb</b></dt> 
+<dd>Turn on/off visual bell on receipt of a bell character; resource <b>visualBell</b>.</dd> 
+<dt><b>-sb</b>|<b>+sb</b></dt> 
+<dd>Turn on/off scrollbar; resource <b>scrollBar</b>.</dd> 
+<dt><b>-sr</b>|<b>+sr</b></dt> 
+<dd>Put scrollbar on right/left; resource <b>scrollBar_right</b>.</dd> 
+<dt><b>-st</b>|<b>+st</b></dt> 
+<dd>Display rxvt (non XTerm/NeXT) scrollbar without/with a trough; resource <b>scrollBar_floating</b>.</dd> 
+<dt><b>-si</b>|<b>+si</b></dt> 
+<dd>Turn on/off scroll-to-bottom on TTY output inhibit; resource <b>scrollTtyOutput</b> has opposite effect.</dd> 
+<dt><b>-sk</b>|<b>+sk</b></dt> 
+<dd>Turn on/off scroll-to-bottom on keypress; resource <b>scrollTtyKeypress</b>.</dd> 
+<dt><b>-sw</b>|<b>+sw</b></dt> 
+<dd>Turn on/off scrolling with the scrollback buffer as new lines appear. This only takes effect if <b>-si</b> is also given; resource <b>scrollWithBuffer</b>.</dd> 
+<dt><b>-ptab</b>|<b>+ptab</b></dt> 
+<dd>If enabled (default), &quot;Horizontal Tab&quot; characters are being stored as actual wide characters in the screen buffer, which makes it possible to select and paste them. Since a horizontal tab is a cursor movement and not an actual glyph, this can sometimes be visually annoying as the cursor on a tab character is displayed as a wide cursor; resource <b>pastableTabs</b>.</dd> 
+<dt><b>-bc</b>|<b>+bc</b></dt> 
+<dd>Blink the cursor; resource <b>cursorBlink</b>.</dd> 
+<dt><b>-uc</b>|<b>+uc</b></dt> 
+<dd>Make the cursor underlined; resource <b>cursorUnderline</b>.</dd> 
+<dt><b>-iconic</b></dt> 
+<dd>Start iconified, if the window manager supports that option. Alternative form is <b>-ic</b>.</dd> 
+<dt><b>-sl</b> <i>number</i></dt> 
+<dd>Save <i>number</i> lines in the scrollback buffer. See resource entry for limits; resource <b>saveLines</b>.</dd> 
+<dt><b>-b</b> <i>number</i></dt> 
+<dd>Compile <i>frills</i>: Internal border of <i>number</i> pixels. See resource entry for limits; resource <b>internalBorder</b>.</dd> 
+<dt><b>-w</b> <i>number</i></dt> 
+<dd>Compile <i>frills</i>: External border of <i>number</i> pixels. Also, <b>-bw</b> and <b>-borderwidth</b>. See resource entry for limits; resource <b>externalBorder</b>.</dd> 
+<dt><b>-bl</b></dt> 
+<dd>Compile <i>frills</i>: Set MWM hints to request a borderless window, i.e. if honoured by the WM, the rxvt-unicode window will not have window decorations; resource <b>borderLess</b>. If the window manager does not support MWM hints (e.g. kwin), enables override-redirect mode.</dd> 
+<dt><b>-override-redirect</b></dt> 
+<dd>Compile <i>frills</i>: Sets override-redirect on the window; resource <b>override-redirect</b>.</dd> 
+<dt><b>-dockapp</b></dt> 
+<dd>Sets the initial state of the window to WithdrawnState, which makes window managers that support this extension treat it as a dockapp.</dd> 
+<dt><b>-sbg</b></dt> 
+<dd>Compile <i>frills</i>: Disable the usage of the built-in block graphics/line drawing characters and just rely on what the specified fonts provide. Use this if you have a good font and want to use its block graphic glyphs; resource <b>skipBuiltinGlyphs</b>.</dd> 
+<dt><b>-lsp</b> <i>number</i></dt> 
+<dd>Compile <i>frills</i>: Lines (pixel height) to insert between each row of the display. Useful to work around font rendering problems; resource <b>lineSpace</b>.</dd> 
+<dt><b>-letsp</b> <i>number</i></dt> 
+<dd>Compile <i>frills</i>: Amount to adjust the computed character width by to control overall letter spacing. Negative values will tighten up the letter spacing, positive values will space letters out more. Useful to work around odd font metrics; resource <b>letterSpace</b>.</dd> 
+<dt><b>-tn</b> <i>termname</i></dt> 
+<dd>This option specifies the name of the terminal type to be set in the <b>TERM</b> environment variable. This terminal type must exist in the <b><i>termcap</i></b><i>(5)</i> database and should have <i>li#</i> and <i>co#</i> entries; resource <b>termName</b>.</dd> 
+<dt><b>-e</b> <i>command [arguments]</i></dt> 
+<dd>Run the command with its command-line arguments in the <b>urxvt</b> window; also sets the window title and icon name to be the basename of the program being executed if neither <i>-title</i> (<i>-T</i>) nor <i>-n</i> are given on the command line. If this option is used, it must be the last on the command-line. If there is no <b>-e</b> option then the default is to run the program specified by the <b>SHELL</b> environment variable or, failing that, <b><i>sh</i></b><i>(1)</i>. <p>Please note that you must specify a program with arguments. If you want to run shell commands, you have to specify the shell, like this:</p>  <pre>  urxvt -e sh -c &quot;shell commands&quot;
+    </pre> </dd> 
+<dt><b>-title</b> <i>text</i></dt> 
+<dd>Window title (<b>-T</b> still respected); the default title is the basename of the program specified after the <b>-e</b> option, if any, otherwise the application name; resource <b>title</b>.</dd> 
+<dt><b>-n</b> <i>text</i></dt> 
+<dd>Icon name; the default name is the basename of the program specified after the <b>-e</b> option, if any, otherwise the application name; resource <b>iconName</b>.</dd> 
+<dt><b>-C</b></dt> 
+<dd>Capture system console messages.</dd> 
+<dt><b>-pt</b> <i>style</i></dt> 
+<dd>Compile <i>XIM</i>: input style for input method; <b>OverTheSpot</b>, <b>OffTheSpot</b>, <b>Root</b>; resource <b>preeditType</b>. <p>If the perl extension &quot;xim-onthespot&quot; is used (which is the default), then additionally the &quot;OnTheSpot&quot; preedit type is available.</p> </dd> 
+<dt><b>-im</b> <i>text</i></dt> 
+<dd>Compile <i>XIM</i>: input method name. resource <b>inputMethod</b>.</dd> 
+<dt><b>-imlocale</b> <i>string</i></dt> 
+<dd>The locale to use for opening the IM. You can use an &quot;LC_CTYPE&quot; of e.g. &quot;de_DE.UTF-8&quot; for normal text processing but &quot;ja_JP.EUC-JP&quot; for the input extension to be able to input japanese characters while staying in another locale. resource <b>imLocale</b>.</dd> 
+<dt><b>-imfont</b> <i>fontset</i></dt> 
+<dd>Set the font set to use for the X Input Method, see resource <b>imFont</b> for more info.</dd> 
+<dt><b>-tcw</b></dt> 
+<dd>Change the meaning of triple-click selection with the left mouse button. Only effective when the original (non-perl) selection code is in-use. Instead of selecting a full line it will extend the selection to the end of the logical line only. resource <b>tripleclickwords</b>.</dd> 
+<dt><b>-dpb</b>|<b>+dpb</b></dt> 
+<dd>Compile frills: Disable (or enable) emitting bracketed paste mode sequences (default enabled). Bracketed paste mode allows programs to detect when something is pasted. Since more and more programs abuse this, these sequences can be disabled. The command sequences to enable and query paste mode will still work, but the actual bracket sequences will no longer be emitted. You can also toggle this from the ctrl-middle-mouse-button menu; resource <b>disablePasteBrackets</b>.</dd> 
+<dt><b>-insecure</b></dt> 
+<dd>Enable &quot;insecure&quot; mode, which currently enables most of the escape sequences that echo strings. See the resource <b>insecure</b> for more info.</dd> 
+<dt><b>-mod</b> <i>modifier</i></dt> 
+<dd>Override detection of Meta modifier with specified key: <b>alt</b>, <b>meta</b>, <b>hyper</b>, <b>super</b>, <b>mod1</b>, <b>mod2</b>, <b>mod3</b>, <b>mod4</b>, <b>mod5</b>; resource <i>modifier</i>.</dd> 
+<dt><b>-ssc</b>|<b>+ssc</b></dt> 
+<dd>Turn on/off secondary screen (default enabled); resource <b>secondaryScreen</b>.</dd> 
+<dt><b>-ssr</b>|<b>+ssr</b></dt> 
+<dd>Turn on/off secondary screen scroll (default enabled); resource <b>secondaryScroll</b>.</dd> 
+<dt><b>-rm</b> <i>mode</i></dt> 
+<dd>Compile <i>frills</i>: Sets long line rewrapping behaviour on window resizes to one of <b>auto</b> (the default), <b>always</b> or <b>never</b>. The latter two modes do the obvious, <b>auto</b> rewraps (acts like <b>always</b>) if scrollback is non-empty, and wings lines (acts like <b>never</b>) otherwise; resource <b>rewrapMode</b>.</dd> 
+<dt><b>-hold</b>|<b>+hold</b></dt> 
+<dd>Turn on/off hold window after exit support. If enabled, urxvt will not immediately destroy its window when the program executed within it exits. Instead, it will wait till it is being killed or closed by the user; resource <b>hold</b>.</dd> 
+<dt><b>-cd</b> <i>path</i></dt> 
+<dd>Sets the working directory for the shell (or the command specified via <b>-e</b>). The <i>path</i> must be an absolute path and it must exist for urxvt to start; resource <b>chdir</b>.</dd> 
+<dt><b>-xrm</b> <i>string</i></dt> 
+<dd>Works like the X Toolkit option of the same name, by adding the <i>string</i> as if it were specified in a resource file. Resource values specified this way take precedence over all other resource specifications. <p>Note that you need to use the <i>same</i> syntax as in the .Xdefaults file, e.g. &quot;*.background: black&quot;. Also note that all urxvt-specific options can be specified as long-options on the commandline, so use of <b>-xrm</b> is mostly limited to cases where you want to specify other resources (e.g. for input methods) or for compatibility with other programs.</p> </dd> 
+<dt><b>-keysym.</b><i>sym</i> <i>string</i></dt> 
+<dd>Remap a key symbol. See resource <b>keysym</b>.</dd> 
+<dt><b>-embed</b> <i>windowid</i></dt> 
+<dd>Tells urxvt to embed its windows into an already-existing window, which enables applications to easily embed a terminal. <p>Right now, urxvt will first unmap/map the specified window, so it shouldn't be a top-level window. urxvt will also reconfigure it quite a bit, so don't expect it to keep some specific state. It's best to create an extra subwindow for urxvt and leave it alone.</p> <p>The window will not be destroyed when urxvt exits.</p> <p>It might be useful to know that urxvt will not close file descriptors passed to it (except for stdin/out/err, of course), so you can use file descriptors to communicate with the programs within the terminal. This works regardless of whether the &quot;-embed&quot; option was used or not.</p> <p>Here is a short Gtk2-perl snippet that illustrates how this option can be used (a longer example is in <i>doc/embed</i>):</p>  <pre>   my $rxvt = new Gtk2::Socket;
    $rxvt-&gt;signal_connect_after (realize =&gt; sub {
       my $xid = $_[0]-&gt;window-&gt;get_xid;
       system &quot;urxvt -embed $xid &amp;&quot;;
    });
-</code></pre>
- </dd>
-<dt><code>-pty-fd</code><i>file descriptor</i></dt>
-<dd> <p> Tells urxvt NOT to execute any commands or create a new pty/tty pair but instead use the given file descriptor as the tty master. This is useful if you want to drive urxvt as a generic terminal emulator without having to run a program within it. </p>
-<p> If this switch is given, urxvt will not create any utmp/wtmp entries and will not tinker with pty/tty permissions - you have to do that yourself if you want that. </p>
-<p> As an extremely special case, specifying <code>&quot;-1&quot;</code> will completely suppress pty/tty operations, which is probably only useful in conjunction with some perl extension that manages the terminal. </p>
-<p> Here is a example in perl that illustrates how this option can be used (a longer example is in <i>doc/pty-fd</i>): </p>
-<pre><code>   use IO::Pty;
+    </pre> </dd> 
+<dt><b>-pty-fd</b> <i>file descriptor</i></dt> 
+<dd>Tells urxvt NOT to execute any commands or create a new pty/tty pair but instead use the given file descriptor as the tty master. This is useful if you want to drive urxvt as a generic terminal emulator without having to run a program within it. <p>If this switch is given, urxvt will not create any utmp/wtmp entries and will not tinker with pty/tty permissions - you have to do that yourself if you want that.</p> <p>As an extremely special case, specifying -1 will completely suppress pty/tty operations, which is probably only useful in conjunction with some perl extension that manages the terminal.</p> <p>Here is a example in perl that illustrates how this option can be used (a longer example is in <i>doc/pty-fd</i>):</p>  <pre>   use IO::Pty;
    use Fcntl;
    my $pty = new IO::Pty;
    fcntl $pty, F_SETFD, 0; # clear close-on-exec
@@ -257,748 +177,371 @@ description: "rxvt-unicode (ouR XVT, unicode) – (a VT102 emulator for the X wi
    # now communicate with rxvt
    my $slave = $pty-&gt;slave;
    while (&lt;$slave&gt;) { print $slave &quot;got &lt;$_&gt;\n&quot; }
-</code></pre>
- </dd>
-<dt><code>-pe</code><i>string</i></dt>
-<dd> <p> Comma-separated list of perl extension scripts to use (or not to use) in this terminal instance. See resource <code>perl-ext</code> for details. </p>
- </dd></dl>
-<h2>RESOURCES</h2>
-<p> Note: `urxvt --help&#8217; gives a list of all resources (long options) compiled into your version. All resources are also available as long-options. </p>
-<p> You can set and change the resources using X11 tools like <code>xrdb</code>. Many distribution do also load settings from the <code>~/.Xresources</code> file when X starts. urxvt will consult the following files/resources in order, with later settings overwriting earlier ones: </p>
-<pre><code>  1. app-defaults file in $XAPPLRESDIR
+    </pre> <p>Note that, despite what the name might imply, the file descriptor does not need to be a pty, it can be a bi-directional pipe as well (e.g. a unix domain or tcp socket). While tty operations cannot be done in this case, <b>urxvt</b> can still be remote controlled with it:</p>  <pre>   use Socket;
+   use Fcntl;
+   socketpair my $URXVT, my $slave, Socket::AF_UNIX, Socket::SOCK_STREAM, Socket::PF_UNSPEC;
+   fcntl $slave, Fcntl::F_SETFD, 0;
+   system &quot;exec urxvt -pty-fd &quot; . (fileno $slave) . &quot; &amp;&quot;;
+   close $slave;
+   syswrite $URXVT, &quot;Type a secret password: &quot;;
+   my $secret = do { local $/ = &quot;\r&quot;; &lt;$URXVT&gt; };
+   print &quot;Not so secret anymore: $secret\n&quot;;
+    </pre> </dd> 
+<dt><b>-pe</b> <i>string</i></dt> 
+<dd>Comma-separated list of perl extension scripts to use (or not to use) in this terminal instance. See resource <b>perl-ext</b> for details.</dd>
+</dl> <h2>RESOURCES</h2>
+<p>Note: `urxvt --help' gives a list of all resources (long options) compiled into your version. All resources are also available as long-options.</p>
+<p>You can set and change the resources using X11 tools like <b>xrdb</b>. Many distribution do also load settings from the <b>~/.Xresources</b> file when X starts. urxvt will consult the following files/resources in order, with later settings overwriting earlier ones:</p>
+
+<pre>  1. app-defaults file in $XAPPLRESDIR
   2. $HOME/.Xdefaults
   3. RESOURCE_MANAGER property on root-window of screen 0
   4. SCREEN_RESOURCES property on root-window of the current screen
   5. $XENVIRONMENT file OR $HOME/.Xdefaults-&lt;nodename&gt;
   6. resources specified via -xrm on the commandline
-</code></pre>
-<p> Note that when reading X resources, <code>urxvt</code> recognizes two class names: <code>Rxvt</code> and <code>URxvt</code>. The class name <code>Rxvt</code> allows resources common to both <code>urxvt</code> and the original <i>rxvt</i> to be easily configured, while the class name <code>URxvt</code> allows resources unique to <code>urxvt</code>, to be shared between different <code>urxvt</code> configurations. If no resources are specified, suitable defaults will be used. Command-line arguments can be used to override resource settings. The following resources are supported (you might want to check the urxvt <i>perl</i>(3) manpage for additional settings by perl extensions not documented here): </p>
-<dl>
-<dt><code>depth:</code><i>bitdepth</i></dt>
-<dd> <p> Compile <i>xft</i>: Attempt to find a visual with the given bit depth; option <code>-depth</code>. </p>
- </dd>
-<dt><code>buffered:</code><i>boolean</i></dt>
-<dd> <p> Compile <i>xft</i>: Turn on/off double-buffering for xft (default enabled). On some card/driver combination enabling it slightly decreases performance, on most it greatly helps it. The slowdown is small, so it should normally be enabled. </p>
- </dd>
-<dt><code>geometry:</code><i>geom</i></dt>
-<dd> <p> Create the window with the specified X window geometry [default 80x24]; option <code>-geometry</code>. </p>
- </dd>
-<dt><code>background:</code><i>colour</i></dt>
-<dd> <p> Use the specified colour as the window&#8217;s background colour [default White]; option <code>-bg</code>. </p>
- </dd>
-<dt><code>foreground:</code><i>colour</i></dt>
-<dd> <p> Use the specified colour as the window&#8217;s foreground colour [default Black]; option <code>-fg</code>. </p>
- </dd>
-<dt><code>color</code><i>n</i><code>:</code><i>colour</i></dt>
-<dd> <p> Use the specified colour for the colour value <i>n</i>, where 0-7 corresponds to low-intensity (normal) colours and 8-15 corresponds to high-intensity (bold = bright foreground, blink = bright background) colours. The canonical names are as follows: 0=black, 1=red, 2=green, 3=yellow, 4=blue, 5=magenta, 6=cyan, 7=white, but the actual colour names used are listed in the <code>COLOURS AND GRAPHICS</code> section. </p>
-<p> Colours higher than 15 cannot be set using resources (yet), but can be changed using an escape command (see <a href="/docs/linux/man/7-urxvt/">urxvt</a>(7)). </p>
-<p> Colours 16-79 form a standard 4x4x4 colour cube (the same as xterm with 88 colour support). Colours 80-87 are evenly spaces grey steps. </p>
- </dd>
-<dt><code>colorBD:</code><i>colour</i></dt>
-
-<dt><code>colorIT:</code><i>colour</i></dt>
-<dd> <p> Use the specified colour to display bold or italic characters when the foreground colour is the default. If font styles are not available (Compile <i>styles</i>) and this option is unset, reverse video is used instead. </p>
- </dd>
-<dt><code>colorUL:</code><i>colour</i></dt>
-<dd> <p> Use the specified colour to display underlined characters when the foreground colour is the default. </p>
- </dd>
-<dt><code>underlineColor:</code><i>colour</i></dt>
-<dd> <p> If set, use the specified colour as the colour for the underline itself. If unset, use the foreground colour. </p>
- </dd>
-<dt><code>highlightColor:</code><i>colour</i></dt>
-<dd> <p> If set, use the specified colour as the background for highlighted characters. If unset, use reverse video. </p>
- </dd>
-<dt><code>highlightTextColor:</code><i>colour</i></dt>
-<dd> <p> If set and highlightColor is set, use the specified colour as the foreground for highlighted characters. </p>
- </dd>
-<dt><code>cursorColor:</code><i>colour</i></dt>
-<dd> <p> Use the specified colour for the cursor. The default is to use the foreground colour; option <code>-cr</code>. </p>
- </dd>
-<dt><code>cursorColor2:</code><i>colour</i></dt>
-<dd> <p> Use the specified colour for the colour of the cursor text. For this to take effect, <code>cursorColor</code> must also be specified. The default is to use the background colour. </p>
- </dd>
-<dt><code>reverseVideo:</code><i>boolean</i></dt>
-<dd> <p> <code>True</code>: simulate reverse video by foreground and background colours; option <code>-rv</code>. <code>False</code>: regular screen colours [default]; option <code>+rv</code>. See note in <code>COLOURS AND GRAPHICS</code> section. </p>
- </dd>
-<dt><code>jumpScroll:</code><i>boolean</i></dt>
-<dd> <p> <code>True</code>: specify that jump scrolling should be used. When receiving lots of lines, urxvt will only scroll once a whole screen height of lines has been read, resulting in fewer updates while still displaying every received line; option <code>-j</code>. </p>
-<p> <code>False</code>: specify that smooth scrolling should be used. urxvt will force a screen refresh on each new line it received; option <code>+j</code>. </p>
- </dd>
-<dt><code>skipScroll:</code><i>boolean</i></dt>
-<dd> <p> <code>True</code>: (the default) specify that skip scrolling should be used. When receiving lots of lines, urxvt will only scroll once in a while (around 60 times per second), resulting in far fewer updates. This can result in urxvt not ever displaying some of the lines it receives; option <code>-ss</code>. </p>
-<p> <code>False</code>: specify that everything is to be displayed, even if the refresh is too fast for the human eye to read anything (or the monitor to display anything); option <code>+ss</code>. </p>
- </dd>
-<dt><code>fading:</code><i>number</i></dt>
-<dd> <p> Fade the text by the given percentage when focus is lost; option <code>-fade</code>. </p>
- </dd>
-<dt><code>fadeColor:</code><i>colour</i></dt>
-<dd> <p> Fade to this colour, when fading is used (see <code>fading:</code>). The default colour is black; option <code>-fadecolor</code>. </p>
- </dd>
-<dt><code>iconFile:</code><i>file</i></dt>
-<dd> <p> Set the application icon pixmap; option <code>-icon</code>. </p>
- </dd>
-<dt><code>scrollColor:</code><i>colour</i></dt>
-<dd> <p> Use the specified colour for the scrollbar [default #B2B2B2]. </p>
- </dd>
-<dt><code>troughColor:</code><i>colour</i></dt>
-<dd> <p> Use the specified colour for the scrollbar&#8217;s trough area [default #969696]. Only relevant for rxvt (non XTerm/NeXT) scrollbar. </p>
- </dd>
-<dt><code>borderColor:</code><i>colour</i></dt>
-<dd> <p> The colour of the border around the text area and between the scrollbar and the text. </p>
- </dd>
-<dt><code>font:</code><i>fontlist</i></dt>
-<dd> <p> Select the fonts to be used. This is a comma separated list of font names that are checked in order when trying to find glyphs for characters. The first font defines the cell size for characters; other fonts might be smaller, but not (in general) larger. A (hopefully) reasonable default font list is always appended to it; option <code>-fn</code>. </p>
-<p> Each font can either be a standard X11 core font (XLFD) name, with optional prefix <code>&quot;x:&quot;</code> or a Xft font (Compile <i>xft</i>), prefixed with <code>&quot;xft:&quot;</code>. </p>
-<p> In addition, each font can be prefixed with additional hints and specifications enclosed in square brackets (<code>&quot;[]&quot;</code>). The only available hint currently is <code>&quot;codeset=codeset-name&quot;</code>, and this is only used for Xft fonts. </p>
-<p> For example, this font resource </p>
-<pre><code>   URxvt.font: 9x15bold,\
+</pre>
+<p>Note that when reading X resources, <b>urxvt</b> recognizes two class names: <b>Rxvt</b> and <b>URxvt</b>. The class name <b>Rxvt</b> allows resources common to both <b>urxvt</b> and the original <i>rxvt</i> to be easily configured, while the class name <b>URxvt</b> allows resources unique to <b>urxvt</b>, to be shared between different <b>urxvt</b> configurations. If no resources are specified, suitable defaults will be used. Command-line arguments can be used to override resource settings. The following resources are supported (you might want to check the urxvt<b>perl</b>(3) manpage for additional settings by perl extensions not documented here):</p>
+<dl> 
+<dt><b>depth:</b> <i>bitdepth</i></dt> 
+<dd>Compile <i>xft</i>: Attempt to find a visual with the given bit depth; option <b>-depth</b>.</dd> 
+<dt><b>buffered:</b> <i>boolean</i></dt> 
+<dd>Compile <i>xft</i>: Turn on/off double-buffering for xft (default enabled). On some card/driver combination enabling it slightly decreases performance, on most it greatly helps it. The slowdown is small, so it should normally be enabled.</dd> 
+<dt><b>geometry:</b> <i>geom</i></dt> 
+<dd>Create the window with the specified X window geometry [default 80x24]; option <b>-geometry</b>.</dd> 
+<dt><b>background:</b> <i>colour</i></dt> 
+<dd>Use the specified colour as the window's background colour [default White]; option <b>-bg</b>.</dd> 
+<dt><b>foreground:</b> <i>colour</i></dt> 
+<dd>Use the specified colour as the window's foreground colour [default Black]; option <b>-fg</b>.</dd> 
+<dt><b>color</b><i>n</i><b>:</b> <i>colour</i></dt> 
+<dd>Use the specified colour for the colour value <i>n</i>, where 0-7 corresponds to low-intensity (normal) colours and 8-15 corresponds to high-intensity (bold = bright foreground, blink = bright background) colours. The canonical names are as follows: 0=black, 1=red, 2=green, 3=yellow, 4=blue, 5=magenta, 6=cyan, 7=white, but the actual colour names used are listed in the <b>COLOURS AND GRAPHICS</b> section. <p>Colours higher than 15 cannot be set using resources (yet), but can be changed using an escape command (see <a href="/docs/linux/man/7-urxvt/">urxvt</a>(7)).</p> <p>Colours 16-79 form a standard 4x4x4 colour cube (the same as xterm with 88 colour support). Colours 80-87 are evenly spaces grey steps.</p> </dd> 
+<dt><b>colorBD:</b> <i>colour</i></dt> 
+ 
+<dt><b>colorIT:</b> <i>colour</i></dt> 
+<dd>Use the specified colour to display bold or italic characters when the foreground colour is the default. If font styles are not available (Compile <i>styles</i>) and this option is unset, reverse video is used instead.</dd> 
+<dt><b>colorUL:</b> <i>colour</i></dt> 
+<dd>Use the specified colour to display underlined characters when the foreground colour is the default.</dd> 
+<dt><b>underlineColor:</b> <i>colour</i></dt> 
+<dd>If set, use the specified colour as the colour for the underline itself. If unset, use the foreground colour.</dd> 
+<dt><b>highlightColor:</b> <i>colour</i></dt> 
+<dd>If set, use the specified colour as the background for highlighted characters. If unset, use reverse video.</dd> 
+<dt><b>highlightTextColor:</b> <i>colour</i></dt> 
+<dd>If set and highlightColor is set, use the specified colour as the foreground for highlighted characters.</dd> 
+<dt><b>cursorColor:</b> <i>colour</i></dt> 
+<dd>Use the specified colour for the cursor. The default is to use the foreground colour; option <b>-cr</b>.</dd> 
+<dt><b>cursorColor2:</b> <i>colour</i></dt> 
+<dd>Use the specified colour for the colour of the cursor text. For this to take effect, <b>cursorColor</b> must also be specified. The default is to use the background colour.</dd> 
+<dt><b>reverseVideo:</b> <i>boolean</i></dt> 
+<dd><b>True</b>: simulate reverse video by foreground and background colours; option <b>-rv</b>. <b>False</b>: regular screen colours [default]; option <b>+rv</b>. See note in <b>COLOURS AND GRAPHICS</b> section.</dd> 
+<dt><b>jumpScroll:</b> <i>boolean</i></dt> 
+<dd><b>True</b>: specify that jump scrolling should be used. When receiving lots of lines, urxvt will only scroll once a whole screen height of lines has been read, resulting in fewer updates while still displaying every received line; option <b>-j</b>. <p><b>False</b>: specify that smooth scrolling should be used. urxvt will force a screen refresh on each new line it received; option <b>+j</b>.</p> </dd> 
+<dt><b>skipScroll:</b> <i>boolean</i></dt> 
+<dd><b>True</b>: (the default) specify that skip scrolling should be used. When receiving lots of lines, urxvt will only scroll once in a while (around 60 times per second), resulting in far fewer updates. This can result in urxvt not ever displaying some of the lines it receives; option <b>-ss</b>. <p><b>False</b>: specify that everything is to be displayed, even if the refresh is too fast for the human eye to read anything (or the monitor to display anything); option <b>+ss</b>.</p> </dd> 
+<dt><b>refreshRate:</b> <i>number</i></dt> 
+<dd>Compile <i>frills</i>: When positive, sets the maximum refreshes per second (the default is 60). When zero or negative, sets the minimum interval between refreshes, negated. That is, positive numbers limit the number of refreshes per second to that number, similar to a fps limiter in games. A negative number gets negated and directly sets the minimum interval between refreshes, that is, 10 and -0.1 both specify the same refresh interval (likewise 50 and 0.02). Finally, zero makes urxvt refresh as fast as possible. Fractional values are supported; option <b>-fps</b>.</dd> 
+<dt><b>fading:</b> <i>number</i></dt> 
+<dd>Fade the text by the given percentage when focus is lost; option <b>-fade</b>.</dd> 
+<dt><b>fadeColor:</b> <i>colour</i></dt> 
+<dd>Fade to this colour, when fading is used (see <b>fading:</b>). The default colour is black; option <b>-fadecolor</b>.</dd> 
+<dt><b>iconFile:</b> <i>file</i></dt> 
+<dd>Set the application icon pixmap; option <b>-icon</b>.</dd> 
+<dt><b>scrollColor:</b> <i>colour</i></dt> 
+<dd>Use the specified colour for the scrollbar [default #B2B2B2].</dd> 
+<dt><b>troughColor:</b> <i>colour</i></dt> 
+<dd>Use the specified colour for the scrollbar's trough area [default #969696]. Only relevant for rxvt (non XTerm/NeXT) scrollbar.</dd> 
+<dt><b>borderColor:</b> <i>colour</i></dt> 
+<dd>The colour of the border around the text area and between the scrollbar and the text.</dd> 
+<dt><b>font:</b> <i>fontlist</i></dt> 
+<dd>Select the fonts to be used. This is a comma separated list of font names that are checked in order when trying to find glyphs for characters. The first font defines the cell size for characters; other fonts might be smaller, but not (in general) larger. A (hopefully) reasonable default font list is always appended to it; option <b>-fn</b>. <p>Each font can either be a standard X11 core font (XLFD) name, with optional prefix &quot;x:&quot; or a Xft font (Compile <i>xft</i>), prefixed with &quot;xft:&quot;.</p> <p>In addition, each font can be prefixed with additional hints and specifications enclosed in square brackets (&quot;[]&quot;). The only available hint currently is &quot;codeset=codeset-name&quot;, and this is only used for Xft fonts.</p> <p>For example, this font resource</p>  <pre>   URxvt.font: 9x15bold,\
                -misc-fixed-bold-r-normal--15-140-75-75-c-90-iso10646-1,\
                -misc-fixed-medium-r-normal--15-140-75-75-c-90-iso10646-1, \
                [codeset=JISX0208]xft:Kochi Gothic:antialias=false, \
                xft:Code2000:antialias=false
-</code></pre>
-<p> specifies five fonts to be used. The first one is <code>&quot;9x15bold&quot;</code> (actually the iso8859-1 version of the second font), which is the base font (because it is named first) and thus defines the character cell grid to be 9 pixels wide and 15 pixels high. </p>
-<p> The second font is just used to add additional unicode characters not in the base font, likewise the third, which is unfortunately non-bold, but the bold version of the font does contain fewer characters, so this is a useful supplement. </p>
-<p> The third font is an Xft font with aliasing turned off, and the characters are limited to the <code>JIS 0208</code> codeset (i.e. japanese kanji). The font contains other characters, but we are not interested in them. </p>
-<p> The last font is a useful catch-all font that supplies most of the remaining unicode characters. </p>
- </dd>
-<dt><code>boldFont:</code><i>fontlist</i></dt>
-
-<dt><code>italicFont:</code><i>fontlist</i></dt>
-
-<dt><code>boldItalicFont:</code><i>fontlist</i></dt>
-<dd> <p> The font list to use for displaying <code>bold</code>, <i>italic</i> or bold italic characters, respectively. </p>
-<p> If specified and non-empty, then the syntax is the same as for the <code>font</code>-resource, and the given font list will be used as is, which makes it possible to substitute completely different font styles for bold and italic. </p>
-<p> If unset (the default), a suitable font list will be synthesized by ``morphing&#8217;&#8216; the normal text font list into the desired shape. If that is not possible, replacement fonts of the desired shape will be tried. </p>
-<p> If set, but empty, then this specific style is disabled and the normal text font will being used for the given style. </p>
- </dd>
-<dt><code>intensityStyles:</code><i>boolean</i></dt>
-<dd> <p> When font styles are not enabled, or this option is enabled (<code>True</code>, option <code>-is</code>, the default), bold/blink font styles imply high intensity foreground/background colours. Disabling this option (<code>False</code>, option <code>+is</code>) disables this behaviour, the high intensity colours are not reachable. </p>
- </dd>
-<dt><code>title:</code><i>string</i></dt>
-<dd> <p> Set window title string, the default title is the command-line specified after the <code>-e</code> option, if any, otherwise the application name; option <code>-title</code>. </p>
- </dd>
-<dt><code>iconName:</code><i>string</i></dt>
-<dd> <p> Set the name used to label the window&#8217;s icon or displayed in an icon manager window, it also sets the window&#8217;s title unless it is explicitly set; option <code>-n</code>. </p>
- </dd>
-<dt><code>mapAlert:</code><i>boolean</i></dt>
-<dd> <p> <code>True</code>: de-iconify (map) on receipt of a bell character. <code>False</code>: no de-iconify (map) on receipt of a bell character [default]. </p>
- </dd>
-<dt><code>urgentOnBell:</code><i>boolean</i></dt>
-<dd> <p> <code>True</code>: set the urgency hint for the wm on receipt of a bell character. <code>False</code>: do not set the urgency hint [default]. </p>
-<p> urxvt resets the urgency hint on every focus change. </p>
- </dd>
-<dt><code>visualBell:</code><i>boolean</i></dt>
-<dd> <p> <code>True</code>: use visual bell on receipt of a bell character; option <code>-vb</code>. <code>False</code>: no visual bell [default]; option <code>+vb</code>. </p>
- </dd>
-<dt><code>loginShell:</code><i>boolean</i></dt>
-<dd> <p> <code>True</code>: start as a login shell by prepending a `-&#8216; to <code>argv[0]</code> of the shell; option <code>-ls</code>. <code>False</code>: start as a normal sub-shell [default]; option <code>+ls</code>. </p>
- </dd>
-<dt><code>multiClickTime:</code><i>number</i></dt>
-<dd> <p> Specify the maximum time in milliseconds between multi-click select events. The default is 500 milliseconds; option <code>-mc</code>. </p>
- </dd>
-<dt><code>utmpInhibit:</code><i>boolean</i></dt>
-<dd> <p> <code>True</code>: inhibit writing record into the system log file <code>utmp</code>; option <code>-ut</code>. <code>False</code>: write record into the system log file <code>utmp</code> [default]; option <code>+ut</code>. </p>
- </dd>
-<dt><code>print-pipe:</code><i>string</i></dt>
-<dd> <p> Specify a command pipe for vt100 printer [default <i><a href="/docs/linux/man/1-lpr/">lpr</a>(1)</i>]. Use <code>Print</code> to initiate a screen dump to the printer and <code>Ctrl-Print</code> or <code>Shift-Print</code> to include the scrollback as well. </p>
-<p> The string will be interpreted as if typed into the shell as-is. </p>
-<p> Example: </p>
-<pre><code>   URxvt.print-pipe: cat &gt; $(TMPDIR=$HOME mktemp urxvt.XXXXXX)
-</code></pre>
-<p> This creates a new file in your home directory with the screen contents every time you hit <code>&quot;Print&quot;</code>. </p>
- </dd>
-<dt><code>scrollstyle:</code><i>mode</i></dt>
-<dd> <p> Set scrollbar style to <code>rxvt</code>, <code>plain</code>, <code>next</code> or <code>xterm</code>. <code>plain</code> is the author&#8217;s favourite. </p>
- </dd>
-<dt><code>thickness:</code><i>number</i></dt>
-<dd> <p> Set the scrollbar width in pixels. </p>
- </dd>
-<dt><code>scrollBar:</code><i>boolean</i></dt>
-<dd> <p> <code>True</code>: enable the scrollbar [default]; option <code>-sb</code>. <code>False</code>: disable the scrollbar; option <code>+sb</code>. </p>
- </dd>
-<dt><code>scrollBar_right:</code><i>boolean</i></dt>
-<dd> <p> <code>True</code>: place the scrollbar on the right of the window; option <code>-sr</code>. <code>False</code>: place the scrollbar on the left of the window; option <code>+sr</code>. </p>
- </dd>
-<dt><code>scrollBar_floating:</code><i>boolean</i></dt>
-<dd> <p> <code>True</code>: display an rxvt scrollbar without a trough; option <code>-st</code>. <code>False</code>: display an rxvt scrollbar with a trough; option <code>+st</code>. </p>
- </dd>
-<dt><code>scrollBar_align:</code><i>mode</i></dt>
-<dd> <p> Align the <code>top</code>, <code>bottom</code> or <code>centre</code> [default] of the scrollbar thumb with the pointer on middle button press/drag. </p>
- </dd>
-<dt><code>scrollTtyOutput:</code><i>boolean</i></dt>
-<dd> <p> <code>True</code>: scroll to bottom when tty receives output; option <code>-si</code>. <code>False</code>: do not scroll to bottom when tty receives output; option <code>+si</code>. </p>
- </dd>
-<dt><code>scrollWithBuffer:</code><i>boolean</i></dt>
-<dd> <p> <code>True</code>: scroll with scrollback buffer when tty receives new lines (i.e. try to show the same lines) and <code>scrollTtyOutput</code> is False; option <code>-sw</code>. <code>False</code>: do not scroll with scrollback buffer when tty receives new lines; option <code>+sw</code>. </p>
- </dd>
-<dt><code>scrollTtyKeypress:</code><i>boolean</i></dt>
-<dd> <p> <code>True</code>: scroll to bottom when a non-special key is pressed. Special keys are those which are intercepted by rxvt-unicode for special handling and are not passed onto the shell; option <code>-sk</code>. <code>False</code>: do not scroll to bottom when a non-special key is pressed; option <code>+sk</code>. </p>
- </dd>
-<dt><code>saveLines:</code><i>number</i></dt>
-<dd> <p> Save <i>number</i> lines in the scrollback buffer [default 64]. This resource is limited on most machines to 65535; option <code>-sl</code>. </p>
- </dd>
-<dt><code>internalBorder:</code><i>number</i></dt>
-<dd> <p> Internal border of <i>number</i> pixels. This resource is limited to 100; option <code>-b</code>. </p>
- </dd>
-<dt><code>externalBorder:</code><i>number</i></dt>
-<dd> <p> External border of <i>number</i> pixels. This resource is limited to 100; option <code>-w</code>, <code>-bw</code>, <code>-borderwidth</code>. </p>
- </dd>
-<dt><code>borderLess:</code><i>boolean</i></dt>
-<dd> <p> Set MWM hints to request a borderless window, i.e. if honoured by the WM, the rxvt-unicode window will not have window decorations; option <code>-bl</code>. </p>
- </dd>
-<dt><code>skipBuiltinGlyphs:</code><i>boolean</i></dt>
-<dd> <p> Compile <i>frills</i>: Disable the usage of the built-in block graphics/line drawing characters and just rely on what the specified fonts provide. Use this if you have a good font and want to use its block graphic glyphs; option <code>-sbg</code>. </p>
- </dd>
-<dt><code>termName:</code><i>termname</i></dt>
-<dd> <p> Specifies the terminal type name to be set in the <code>TERM</code> environment variable; option <code>-tn</code>. </p>
- </dd>
-<dt><code>lineSpace:</code><i>number</i></dt>
-<dd> <p> Specifies number of lines (pixel height) to insert between each row of the display [default 0]; option <code>-lsp</code>. </p>
- </dd>
-<dt><code>meta8:</code><i>boolean</i></dt>
-<dd> <p> <code>True</code>: handle Meta (Alt) + keypress to set the 8th bit. <code>False</code>: handle Meta (Alt) + keypress as an escape prefix [default]. </p>
- </dd>
-<dt><code>mouseWheelScrollPage:</code><i>boolean</i></dt>
-<dd> <p> <code>True</code>: the mouse wheel scrolls a page full. <code>False</code>: the mouse wheel scrolls five lines [default]. </p>
- </dd>
-<dt><code>pastableTabs:</code><i>boolean</i></dt>
-<dd> <p> <code>True</code>: store tabs as wide characters. <code>False</code>: interpret tabs as cursor movement only; option <code>&quot;-ptab&quot;</code>. </p>
- </dd>
-<dt><code>cursorBlink:</code><i>boolean</i></dt>
-<dd> <p> <code>True</code>: blink the cursor. <code>False</code>: do not blink the cursor [default]; option <code>-bc</code>. </p>
- </dd>
-<dt><code>cursorUnderline:</code><i>boolean</i></dt>
-<dd> <p> <code>True</code>: Make the cursor underlined. <code>False</code>: Make the cursor a box [default]; option <code>-uc</code>. </p>
- </dd>
-<dt><code>pointerBlank:</code><i>boolean</i></dt>
-<dd> <p> <code>True</code>: blank the pointer when a key is pressed or after a set number of seconds of inactivity. <code>False</code>: the pointer is always visible [default]. </p>
- </dd>
-<dt><code>pointerColor:</code><i>colour</i></dt>
-<dd> <p> Mouse pointer foreground colour. </p>
- </dd>
-<dt><code>pointerColor2:</code><i>colour</i></dt>
-<dd> <p> Mouse pointer background colour. </p>
- </dd>
-<dt><code>pointerBlankDelay:</code><i>number</i></dt>
-<dd> <p> Specifies number of seconds before blanking the pointer [default 2]. Use a large number (e.g. <code>987654321</code>) to effectively disable the timeout. </p>
- </dd>
-<dt><code>backspacekey:</code><i>string</i></dt>
-<dd> <p> The string to send when the backspace key is pressed. If set to <code>DEC</code> or unset it will send <code>Delete</code> (code 127) or, with control, <code>Backspace</code> (code 8) - which can be reversed with the appropriate DEC private mode escape sequence. </p>
- </dd>
-<dt><code>deletekey:</code><i>string</i></dt>
-<dd> <p> The string to send when the delete key (not the keypad delete key) is pressed. If unset it will send the sequence traditionally associated with the <code>Execute</code> key. </p>
- </dd>
-<dt><code>cutchars:</code><i>string</i></dt>
-<dd> <p> The characters used as delimiters for double-click word selection (whitespace delimiting is added automatically if resource is given). </p>
-<p> When the perl selection extension is in use (the default if compiled in, see the urxvt <i>perl</i>(3) manpage), a suitable regex using these characters will be created (if the resource exists, otherwise, no regex will be created). In this mode, characters outside ISO-8859-1 can be used. </p>
-<p> When the selection extension is not used, only ISO-8859-1 characters can be used. If not specified, the built-in default is used: </p>
-<p> <code>BACKSLASH</code><code> `&quot;&#8216;&amp;()*,;&lt;=&gt;?@[]^{|}</code> </p>
- </dd>
-<dt><code>preeditType:</code><i>style</i></dt>
-<dd> <p> <code>OverTheSpot</code>, <code>OffTheSpot</code>, <code>Root</code>; option <code>-pt</code>. </p>
- </dd>
-<dt><code>inputMethod:</code><i>name</i></dt>
-<dd> <p> <i>name</i> of inputMethod to use; option <code>-im</code>. </p>
- </dd>
-<dt><code>imLocale:</code><i>name</i></dt>
-<dd> <p> The locale to use for opening the IM. You can use an <code>&quot;LC_CTYPE&quot;</code> of e.g. <code>&quot;de_DE.UTF-8&quot;</code> for normal text processing but <code>&quot;ja_JP.EUC-JP&quot;</code> for the input extension to be able to input japanese characters while staying in another locale; option <code>-imlocale</code>. </p>
- </dd>
-<dt><code>imFont:</code><i>fontset</i></dt>
-<dd> <p> Specify the font-set used for XIM styles <code>&quot;OverTheSpot&quot;</code> or <code>&quot;OffTheSpot&quot;</code>. It must be a standard X font set (XLFD patterns separated by commas), i.e. it&#8217;s not in the same format as the other font lists used in urxvt. The default will be set-up to chose *any* suitable found found, preferably one or two pixels differing in size to the base font. option <code>-imfont</code>. </p>
- </dd>
-<dt><code>tripleclickwords:</code><i>boolean</i></dt>
-<dd> <p> Change the meaning of triple-click selection with the left mouse button. Instead of selecting a full line it will extend the selection to the end of the logical line only; option <code>-tcw</code>. </p>
- </dd>
-<dt><code>insecure:</code><i>boolean</i></dt>
-<dd> <p> Enables ``insecure&#8217;&#8216; mode. Rxvt-unicode offers some escape sequences that echo arbitrary strings like the icon name or the locale. This could be abused if somebody gets 8-bit-clean access to your display, whether through a mail client displaying mail bodies unfiltered or through <i><a href="/docs/linux/man/1-write/">write</a></i>(1) or any other means. Therefore, these sequences are disabled by default. (Note that many other terminals, including xterm, have these sequences enabled by default, which doesn&#8217;t make it safer, though). </p>
-<p> You can enable them by setting this boolean resource or specifying <code>-insecure</code> as an option. At the moment, this enables display-answer, locale, findfont, icon label and window title requests. </p>
- </dd>
-<dt><code>modifier:</code><i>modifier</i></dt>
-<dd> <p> Set the key to be interpreted as the Meta key to: <code>alt</code>, <code>meta</code>, <code>hyper</code>, <code>super</code>, <code>mod1</code>, <code>mod2</code>, <code>mod3</code>, <code>mod4</code>, <code>mod5</code>; option <code>-mod</code>. </p>
- </dd>
-<dt><code>answerbackString:</code><i>string</i></dt>
-<dd> <p> Specify the reply rxvt-unicode sends to the shell when an ENQ (control-E) character is passed through. It may contain escape values as described in the entry on <code>keysym</code> following. </p>
- </dd>
-<dt><code>secondaryScreen:</code><i>boolean</i></dt>
-<dd> <p> Turn on/off secondary screen (default enabled). </p>
- </dd>
-<dt><code>secondaryScroll:</code><i>boolean</i></dt>
-<dd> <p> Turn on/off secondary screen scroll (default enabled). If this option is enabled, scrolls on the secondary screen will change the scrollback buffer and, when secondaryScreen is off, switching to/from the secondary screen will instead scroll the screen up. </p>
- </dd>
-<dt><code>hold</code>: <i>boolean</i></dt>
-<dd> <p> Turn on/off hold window after exit support. If enabled, urxvt will not immediately destroy its window when the program executed within it exits. Instead, it will wait till it is being killed or closed by the user. </p>
- </dd>
-<dt><code>chdir</code>: <i>path</i></dt>
-<dd> <p> Sets the working directory for the shell (or the command specified via <code>-e</code>). The <i>path</i> must be an absolute path and it must exist for urxvt to start. If it isn&#8217;t specified then the current working directory will be used; option <code>-cd</code>. </p>
- </dd>
-<dt><code>keysym.</code><i>sym</i>: <i>action</i></dt>
-<dd> <p> Compile <i>frills</i>: Associate <i>action</i> with keysym <i>sym</i>. The intervening resource name <code>keysym.</code> cannot be omitted. </p>
-<p> Using this resource, you can map key combinations such as <code>&quot;Ctrl-Shift-BackSpace&quot;</code> to various actions, such as outputting a different string than would normally result from that combination, making the terminal scroll up or down the way you want it, or any other thing an extension might provide. </p>
-<p> The key combination that triggers the action, <i>sym</i>, has the following format: </p>
-<pre><code>   (modifiers-)key
-</code></pre>
-<p> Where <i>modifiers</i> can be any combination of <code>ISOLevel3</code>, <code>AppKeypad</code>, <code>Control</code>, <code>NumLock</code>, <code>Shift</code>, <code>Meta</code>, <code>Lock</code>, <code>Mod1</code>, <code>Mod2</code>, <code>Mod3</code>, <code>Mod4</code>, <code>Mod5</code>, and the abbreviated <code>I</code>, <code>K</code>, <code>C</code>, <code>N</code>, <code>S</code>, <code>M</code>, <code>A</code>, <code>L</code>, <code>1</code>, <code>2</code>, <code>3</code>, <code>4</code>, <code>5</code>. </p>
-<p> The <code>NumLock</code>, <code>Meta</code> and <code>ISOLevel3</code> modifiers are usually aliased to whatever modifier the NumLock key, Meta/Alt keys or ISO Level3 Shift/AltGr keys are being mapped. <code>AppKeypad</code> is a synthetic modifier mapped to the current application keymap mode state. </p>
-<p> Due the the large number of modifier combinations, a key mapping will match if <i>at least</i> the specified identifiers are being set, and no other key mappings with those and more bits are being defined. That means that defining a mapping for <code>&quot;a&quot;</code> will automatically provide definitions for <code>&quot;Meta-a&quot;</code>, <code>&quot;Shift-a&quot;</code> and so on, unless some of those are defined mappings themselves. See the <code>&quot;builtin:&quot;</code> action, below, for a way to work around this when this is a problem. </p>
-<p> The spelling of <i>key</i> depends on your implementation of X. An easy way to find a key name is to use the <code><a href="/docs/linux/man/1-xev/">xev</a></code>(1) command. You can find a list by looking for the <code>&quot;XK_&quot;</code> macros in the <code>X11/keysymdef.h</code> include file (omit the <code>&quot;XK_&quot;</code> prefix). Alternatively you can specify <i>key</i> by its hex keysym value (<code>0x0000 - 0xFFFF</code>). </p>
-<p> As with any resource value, the <i>action</i> string may contain backslash escape sequences (<code>&quot;\n&quot;</code>: newline, <code>&quot;\\&quot;</code>: backslash, <code>&quot;\000&quot;</code>: octal number), see RESOURCES in <code>&quot;man 7 X&quot;</code> for further details. </p>
-<p> An action starts with an action prefix that selects a certain type of action, followed by a colon. An action string without colons is interpreted as a literal string to pass to the tty (as if it was prefixed with <code>&quot;string:&quot;</code>). </p>
-<p> The following action prefixes are known - extensions can provide additional prefixes: </p>
- </dd>
-<dl>
-
-<dl>
-<dt>string:STRING</dt>
-<dd> <p> If the <i>action</i> starts with <code>&quot;string:&quot;</code> (or otherwise contains no colons), then the remaining <code>&quot;STRING&quot;</code> will be passed to the program running in the terminal. For example, you could replace whatever Shift-Tab outputs by the string <code>&quot;echo rm -rf /&quot;</code> followed by a newline: </p>
-<pre><code>   URxvt.keysym.Shift-Tab: string:echo rm -rf /\n
-</code></pre>
-<p> This could in theory be used to completely redefine your keymap. </p>
-<p> In addition, for actions of this type, you can define a range of keysyms in one shot by loading the <code>&quot;keysym-list&quot;</code> perl extension and providing an <i>action</i> with pattern <code>list/PREFIX/MIDDLE/SUFFIX</code>, where the delimiter `/&#8216; should be a character not used by the strings. </p>
-<p> Its usage can be demonstrated by an example: </p>
-<pre><code>  URxvt.keysym.M-C-0x61: list|\033&lt;|abc|&gt;
-</code></pre>
-<p> The above line is equivalent to the following three lines: </p>
-<pre><code>  URxvt.keysym.Meta-Control-0x61: string:\033&lt;a&gt;
-  URxvt.keysym.Meta-Control-0x62: string:\033&lt;b&gt;
-  URxvt.keysym.Meta-Control-0x63: string:\033&lt;c&gt;
-</code></pre>
- </dd>
-<dt>command:STRING</dt>
-<dd> <p> If <i>action</i> takes the form of <code>&quot;command:STRING&quot;</code>, the specified <code>STRING</code> is interpreted and executed as urxvt&#8217;s control sequence (basically the opposite of <code>&quot;string:&quot;</code> - instead of sending it to the program running in the terminal, it will be treated as if it were program output). This is most useful to feed command sequences into urxvt. </p>
-<p> For example the following means &quot;change the current locale to <code>&quot;zh_CN.GBK&quot;</code> when Control-Meta-c is being pressed&quot;: </p>
-<pre><code>  URxvt.keysym.M-C-c: command:\033]701;zh_CN.GBK\007
-</code></pre>
-<p> The following example will map Control-Meta-1 and Control-Meta-2 to the fonts <code>&quot;suxuseuro&quot;</code> and <code>&quot;9x15bold&quot;</code>, so you can have some limited font-switching at runtime: </p>
-<pre><code>  URxvt.keysym.M-C-1: command:\033]50;suxuseuro\007
+    </pre> <p>specifies five fonts to be used. The first one is &quot;9x15bold&quot; (actually the iso8859-1 version of the second font), which is the base font (because it is named first) and thus defines the character cell grid to be 9 pixels wide and 15 pixels high.</p> <p>The second font is just used to add additional unicode characters not in the base font, likewise the third, which is unfortunately non-bold, but the bold version of the font does contain fewer characters, so this is a useful supplement.</p> <p>The third font is an Xft font with aliasing turned off, and the characters are limited to the <b>JIS 0208</b> codeset (i.e. japanese kanji). The font contains other characters, but we are not interested in them.</p> <p>The last font is a useful catch-all font that supplies most of the remaining unicode characters.</p> </dd> 
+<dt><b>boldFont:</b> <i>fontlist</i></dt> 
+ 
+<dt><b>italicFont:</b> <i>fontlist</i></dt> 
+ 
+<dt><b>boldItalicFont:</b> <i>fontlist</i></dt> 
+<dd>The font list to use for displaying <b>bold</b>, <i>italic</i> or <b><i>bold</i></b> <b><i>italic</i></b><b></b> characters, respectively. <p>If specified and non-empty, then the syntax is the same as for the <b>font</b>-resource, and the given font list will be used as is, which makes it possible to substitute completely different font styles for bold and italic.</p> <p>If unset (the default), a suitable font list will be synthesized by &quot;morphing&quot; the normal text font list into the desired shape. If that is not possible, replacement fonts of the desired shape will be tried.</p> <p>If set, but empty, then this specific style is disabled and the normal text font will being used for the given style.</p> </dd> 
+<dt><b>intensityStyles:</b> <i>boolean</i></dt> 
+<dd>When font styles are not enabled, or this option is enabled (<b>True</b>, option <b>-is</b>, the default), bold/blink font styles imply high intensity foreground/background colours. Disabling this option (<b>False</b>, option <b>+is</b>) disables this behaviour, the high intensity colours are not reachable.</dd> 
+<dt><b>title:</b> <i>string</i></dt> 
+<dd>Set window title string, the default title is the command-line specified after the <b>-e</b> option, if any, otherwise the application name; option <b>-title</b>.</dd> 
+<dt><b>iconName:</b> <i>string</i></dt> 
+<dd>Set the name used to label the window's icon or displayed in an icon manager window, it also sets the window's title unless it is explicitly set; option <b>-n</b>.</dd> 
+<dt><b>mapAlert:</b> <i>boolean</i></dt> 
+<dd><b>True</b>: de-iconify (map) on receipt of a bell character. <b>False</b>: no de-iconify (map) on receipt of a bell character [default].</dd> 
+<dt><b>urgentOnBell:</b> <i>boolean</i></dt> 
+<dd><b>True</b>: set the urgency hint for the wm on receipt of a bell character. <b>False</b>: do not set the urgency hint [default]. <p>urxvt resets the urgency hint on every focus change.</p> </dd> 
+<dt><b>visualBell:</b> <i>boolean</i></dt> 
+<dd><b>True</b>: use visual bell on receipt of a bell character; option <b>-vb</b>. <b>False</b>: no visual bell [default]; option <b>+vb</b>.</dd> 
+<dt><b>loginShell:</b> <i>boolean</i></dt> 
+<dd><b>True</b>: start as a login shell by prepending a `-' to <b>argv[0]</b> of the shell; option <b>-ls</b>. <b>False</b>: start as a normal sub-shell [default]; option <b>+ls</b>.</dd> 
+<dt><b>multiClickTime:</b> <i>number</i></dt> 
+<dd>Specify the maximum time in milliseconds between multi-click select events. The default is 500 milliseconds; option <b>-mc</b>.</dd> 
+<dt><b>utmpInhibit:</b> <i>boolean</i></dt> 
+<dd><b>True</b>: inhibit writing record into the system log file <b>utmp</b>; option <b>-ut</b>. <b>False</b>: write record into the system log file <b>utmp</b> [default]; option <b>+ut</b>.</dd> 
+<dt><b>print-pipe:</b> <i>string</i></dt> 
+<dd>Specify a command pipe for vt100 printer [default <b><i>lpr</i></b><i>(1)</i>]. Use <b>Print</b> to initiate a screen dump to the printer and <b>Ctrl-Print</b> or <b>Shift-Print</b> to include the scrollback as well. <p>The string will be interpreted as if typed into the shell as-is.</p> <p>Example:</p>  <pre>   URxvt.print-pipe: cat &gt; $(TMPDIR=$HOME mktemp urxvt.XXXXXX)
+    </pre> <p>This creates a new file in your home directory with the screen contents every time you hit &quot;Print&quot;.</p> </dd> 
+<dt><b>scrollstyle:</b> <i>mode</i></dt> 
+<dd>Set scrollbar style to <b>rxvt</b>, <b>plain</b>, <b>next</b> or <b>xterm</b>. <b>plain</b> is the author's favourite.</dd> 
+<dt><b>thickness:</b> <i>number</i></dt> 
+<dd>Set the scrollbar width in pixels.</dd> 
+<dt><b>scrollBar:</b> <i>boolean</i></dt> 
+<dd><b>True</b>: enable the scrollbar [default]; option <b>-sb</b>. <b>False</b>: disable the scrollbar; option <b>+sb</b>.</dd> 
+<dt><b>scrollBar_right:</b> <i>boolean</i></dt> 
+<dd><b>True</b>: place the scrollbar on the right of the window; option <b>-sr</b>. <b>False</b>: place the scrollbar on the left of the window; option <b>+sr</b>.</dd> 
+<dt><b>scrollBar_floating:</b> <i>boolean</i></dt> 
+<dd><b>True</b>: display an rxvt scrollbar without a trough; option <b>-st</b>. <b>False</b>: display an rxvt scrollbar with a trough; option <b>+st</b>.</dd> 
+<dt><b>scrollBar_align:</b> <i>mode</i></dt> 
+<dd>Align the <b>top</b>, <b>bottom</b> or <b>centre</b> [default] of the scrollbar thumb with the pointer on middle button press/drag.</dd> 
+<dt><b>scrollTtyOutput:</b> <i>boolean</i></dt> 
+<dd><b>True</b>: scroll to bottom when tty receives output; option <b>-si</b>. <b>False</b>: do not scroll to bottom when tty receives output; option <b>+si</b>.</dd> 
+<dt><b>scrollWithBuffer:</b> <i>boolean</i></dt> 
+<dd><b>True</b>: scroll with scrollback buffer when tty receives new lines (i.e. try to show the same lines) and <b>scrollTtyOutput</b> is False; option <b>-sw</b>. <b>False</b>: do not scroll with scrollback buffer when tty receives new lines; option <b>+sw</b>.</dd> 
+<dt><b>scrollTtyKeypress:</b> <i>boolean</i></dt> 
+<dd><b>True</b>: scroll to bottom when a non-special key is pressed. Special keys are those which are intercepted by rxvt-unicode for special handling and are not passed onto the shell; option <b>-sk</b>. <b>False</b>: do not scroll to bottom when a non-special key is pressed; option <b>+sk</b>.</dd> 
+<dt><b>saveLines:</b> <i>number</i></dt> 
+<dd>Save <i>number</i> lines in the scrollback buffer [default 1000]; option <b>-sl</b>.</dd> 
+<dt><b>internalBorder:</b> <i>number</i></dt> 
+<dd>Internal border of <i>number</i> pixels. This resource is limited to 100; option <b>-b</b>.</dd> 
+<dt><b>externalBorder:</b> <i>number</i></dt> 
+<dd>External border of <i>number</i> pixels. This resource is limited to 100; option <b>-w</b>, <b>-bw</b>, <b>-borderwidth</b>.</dd> 
+<dt><b>borderLess:</b> <i>boolean</i></dt> 
+<dd>Set MWM hints to request a borderless window, i.e. if honoured by the WM, the rxvt-unicode window will not have window decorations; option <b>-bl</b>.</dd> 
+<dt><b>skipBuiltinGlyphs:</b> <i>boolean</i></dt> 
+<dd>Compile <i>frills</i>: Disable the usage of the built-in block graphics/line drawing characters and just rely on what the specified fonts provide. Use this if you have a good font and want to use its block graphic glyphs; option <b>-sbg</b>.</dd> 
+<dt><b>termName:</b> <i>termname</i></dt> 
+<dd>Specifies the terminal type name to be set in the <b>TERM</b> environment variable; option <b>-tn</b>.</dd> 
+<dt><b>lineSpace:</b> <i>number</i></dt> 
+<dd>Specifies number of lines (pixel height) to insert between each row of the display [default 0]; option <b>-lsp</b>.</dd> 
+<dt><b>meta8:</b> <i>boolean</i></dt> 
+<dd><b>True</b>: handle Meta (Alt) + keypress to set the 8th bit. <b>False</b>: handle Meta (Alt) + keypress as an escape prefix [default].</dd> 
+<dt><b>mouseWheelScrollPage:</b> <i>boolean</i></dt> 
+<dd><b>True</b>: the mouse wheel scrolls a page full. <b>False</b>: the mouse wheel scrolls five lines [default].</dd> 
+<dt><b>pastableTabs:</b> <i>boolean</i></dt> 
+<dd><b>True</b>: store tabs as wide characters. <b>False</b>: interpret tabs as cursor movement only; option &quot;-ptab&quot;.</dd> 
+<dt><b>cursorBlink:</b> <i>boolean</i></dt> 
+<dd><b>True</b>: blink the cursor. <b>False</b>: do not blink the cursor [default]; option <b>-bc</b>.</dd> 
+<dt><b>cursorUnderline:</b> <i>boolean</i></dt> 
+<dd><b>True</b>: Make the cursor underlined. <b>False</b>: Make the cursor a box [default]; option <b>-uc</b>.</dd> 
+<dt><b>pointerBlank:</b> <i>boolean</i></dt> 
+<dd><b>True</b>: blank the pointer when a key is pressed or after a set number of seconds of inactivity. <b>False</b>: the pointer is always visible [default].</dd> 
+<dt><b>pointerColor:</b> <i>colour</i></dt> 
+<dd>Mouse pointer foreground colour.</dd> 
+<dt><b>pointerColor2:</b> <i>colour</i></dt> 
+<dd>Mouse pointer background colour.</dd> 
+<dt><b>pointerShape:</b> <i>string</i></dt> 
+<dd>Compile <i>frills</i>: Specifies the name of the mouse pointer shape [default <b>xterm</b>]. See the macros in the <b>X11/cursorfont.h</b> include file for possible values (omit the &quot;XC_&quot; prefix).</dd> 
+<dt><b>pointerBlankDelay:</b> <i>number</i></dt> 
+<dd>Specifies number of seconds before blanking the pointer [default 2]. Use a large number (e.g. 987654321) to effectively disable the timeout.</dd> 
+<dt><b>backspacekey:</b> <i>string</i></dt> 
+<dd>The string to send when the backspace key is pressed. If set to <b>DEC</b> or unset it will send <b>Delete</b> (code 127) or, with control, <b>Backspace</b> (code 8) - which can be reversed with the appropriate DEC private mode escape sequence.</dd> 
+<dt><b>deletekey:</b> <i>string</i></dt> 
+<dd>The string to send when the delete key (not the keypad delete key) is pressed. If unset it will send the sequence traditionally associated with the <b>Execute</b> key.</dd> 
+<dt><b>cutchars:</b> <i>string</i></dt> 
+<dd>The characters used as delimiters for double-click word selection (whitespace delimiting is added automatically if resource is given). <p>When the perl selection extension is in use (the default if compiled in, see the urxvt<b>perl</b>(3) manpage), a suitable regex using these characters will be created (if the resource exists, otherwise, no regex will be created). In this mode, characters outside ISO-8859-1 can be used.</p> <p>When the selection extension is not used, only ISO-8859-1 characters can be used. If not specified, the built-in default is used:</p> <p><b>BACKSLASH `&quot;'&amp;()*,;&lt;=&gt;?@[]^{|}</b></p> </dd> 
+<dt><b>preeditType:</b> <i>style</i></dt> 
+<dd><b>OnTheSpot</b>, <b>OverTheSpot</b>, <b>OffTheSpot</b>, <b>Root</b>; option <b>-pt</b>.</dd> 
+<dt><b>inputMethod:</b> <i>name</i></dt> 
+<dd><i>name</i> of inputMethod to use; option <b>-im</b>.</dd> 
+<dt><b>imLocale:</b> <i>name</i></dt> 
+<dd>The locale to use for opening the IM. You can use an &quot;LC_CTYPE&quot; of e.g. &quot;de_DE.UTF-8&quot; for normal text processing but &quot;ja_JP.EUC-JP&quot; for the input extension to be able to input japanese characters while staying in another locale; option <b>-imlocale</b>.</dd> 
+<dt><b>imFont:</b> <i>fontset</i></dt> 
+<dd>Specify the font-set used for XIM styles &quot;OverTheSpot&quot; or &quot;OffTheSpot&quot;. It must be a standard X font set (XLFD patterns separated by commas), i.e. it's not in the same format as the other font lists used in urxvt. The default will be set-up to chose *any* suitable found found, preferably one or two pixels differing in size to the base font. option <b>-imfont</b>.</dd> 
+<dt><b>tripleclickwords:</b> <i>boolean</i></dt> 
+<dd>Change the meaning of triple-click selection with the left mouse button. Instead of selecting a full line it will extend the selection to the end of the logical line only; option <b>-tcw</b>.</dd> 
+<dt><b>disablePasteBrackets:</b> <i>boolean</i></dt> 
+<dd>Prevent emission of paste bracket sequences; option <b>-dpb</b>.</dd> 
+<dt><b>insecure:</b> <i>boolean</i></dt> 
+<dd>Enable &quot;insecure&quot; mode. Rxvt-unicode offers some escape sequences that echo arbitrary strings like the icon name or the locale. This could be abused if somebody gets 8-bit-clean access to your display, whether through a mail client displaying mail bodies unfiltered or through <b><a href="/docs/linux/man/1-write/">write</a></b>(1) or any other means. Therefore, these sequences are disabled by default. (Note that many other terminals, including xterm, have these sequences enabled by default, which doesn't make it safer, though). <p>You can enable them by setting this boolean resource or specifying <b>-insecure</b> as an option. At the moment, this enables display-answer, locale, findfont, icon label and window title requests.</p> </dd> 
+<dt><b>modifier:</b> <i>modifier</i></dt> 
+<dd>Set the key to be interpreted as the Meta key to: <b>alt</b>, <b>meta</b>, <b>hyper</b>, <b>super</b>, <b>mod1</b>, <b>mod2</b>, <b>mod3</b>, <b>mod4</b>, <b>mod5</b>; option <b>-mod</b>.</dd> 
+<dt><b>answerbackString:</b> <i>string</i></dt> 
+<dd>Specify the reply rxvt-unicode sends to the shell when an ENQ (control-E) character is passed through. It may contain escape values as described in the entry on <b>keysym</b> following.</dd> 
+<dt><b>secondaryScreen:</b> <i>boolean</i></dt> 
+<dd>Turn on/off secondary screen (default enabled).</dd> 
+<dt><b>rewrapMode:</b> <i>mode</i></dt> 
+<dd>Sets long line rewrap behaviour on window resize to one of <b>auto</b> (default), <b>always</b> or <b>never</b>.</dd> 
+<dt><b>secondaryScroll:</b> <i>boolean</i></dt> 
+<dd>Turn on/off secondary screen scroll (default enabled). If this option is enabled, scrolls on the secondary screen will change the scrollback buffer and, when secondaryScreen is off, switching to/from the secondary screen will instead scroll the screen up.</dd> 
+<dt><b>hold</b>: <i>boolean</i></dt> 
+<dd>Turn on/off hold window after exit support. If enabled, urxvt will not immediately destroy its window when the program executed within it exits. Instead, it will wait till it is being killed or closed by the user.</dd> 
+<dt><b>chdir</b>: <i>path</i></dt> 
+<dd>Sets the working directory for the shell (or the command specified via <b>-e</b>). The <i>path</i> must be an absolute path and it must exist for urxvt to start. If it isn't specified then the current working directory will be used; option <b>-cd</b>.</dd> 
+<dt><b>keysym.</b><i>sym</i>: <i>action</i></dt> 
+<dd>Compile <i>frills</i>: Associate <i>action</i> with keysym <i>sym</i>. The intervening resource name <b>keysym.</b> cannot be omitted. <p>Using this resource, you can map key combinations such as &quot;Ctrl-Shift-BackSpace&quot; to various actions, such as outputting a different string than would normally result from that combination, making the terminal scroll up or down the way you want it, or any other thing an extension might provide.</p> <p>The key combination that triggers the action, <i>sym</i>, has the following format:</p>  <pre>   (modifiers-)key
+    </pre> <p>Where <i>modifiers</i> can be any combination of the following full or abbreviated modifier names:</p> <table> <tr> <td>ISOLevel3</td> <td>I</td> </tr> <tr> <td>AppKeypad</td> <td>K</td> </tr> <tr> <td>Control</td> <td>C</td> </tr> <tr> <td>NumLock</td> <td>N</td> </tr> <tr> <td>Shift</td> <td>S</td> </tr> <tr> <td>Meta</td> <td>M or A</td> </tr> <tr> <td>Lock</td> <td>L</td> </tr> <tr> <td>Mod1</td> <td>1</td> </tr> <tr> <td>Mod2</td> <td>2</td> </tr> <tr> <td>Mod3</td> <td>3</td> </tr> <tr> <td>Mod4</td> <td>4</td> </tr> <tr> <td>Mod5</td> <td>5</td> </tr> </table> <p>The <b>NumLock</b>, <b>Meta</b> and <b>ISOLevel3</b> modifiers are usually aliased to whatever modifier the NumLock key, Meta/Alt keys or ISO Level3 Shift/AltGr keys are being mapped. <b>AppKeypad</b> is a synthetic modifier mapped to the current application keymap mode state.</p> <p>Due the the large number of modifier combinations, a key mapping will match if <i>at least</i> the specified identifiers are being set, and no other key mappings with those and more bits are being defined. That means that defining a mapping for &quot;a&quot; will automatically provide definitions for &quot;Meta-a&quot;, &quot;Shift-a&quot; and so on, unless some of those are defined mappings themselves. See the &quot;builtin:&quot; action, below, for a way to work around this when this is a problem.</p> <p>The spelling of <i>key</i> depends on your implementation of X. An easy way to find a key name is to use the <b><a href="/docs/linux/man/1-xev/">xev</a></b>(1) command. You can find a list by looking for the &quot;XK_&quot; macros in the <b>X11/keysymdef.h</b> include file (omit the &quot;XK_&quot; prefix). Alternatively you can specify <i>key</i> by its hex keysym value (<b>0x0000 - 0xFFFF</b>).</p> <p>As with any resource value, the <i>action</i> string may contain backslash escape sequences (&quot;\n&quot;: newline, &quot;\\&quot;: backslash, &quot;\000&quot;: octal number), see RESOURCES in &quot;man 7 X&quot; for further details.</p> <p>An action starts with an action prefix that selects a certain type of action, followed by a colon. An action string without colons is interpreted as a literal string to pass to the tty (as if it was prefixed with &quot;string:&quot;).</p> <p>The following action prefixes are known - extensions can provide additional prefixes:</p> </dd>
+</dl> <dl> 
+<dt>string:STRING</dt> 
+<dd>If the <i>action</i> starts with &quot;string:&quot; (or otherwise contains no colons), then the remaining &quot;STRING&quot; will be passed to the program running in the terminal. For example, you could replace whatever Shift-Tab outputs by the string &quot;echo rm -rf /&quot; followed by a newline:  <pre>   URxvt.keysym.Shift-Tab: string:echo rm -rf /\n
+    </pre> <p>This could in theory be used to completely redefine your keymap.</p> <p>In addition, for actions of this type, you can define a range of keysyms in one shot by loading the &quot;keysym-list&quot; perl extension and providing an <i>action</i> with pattern <b>list/PREFIX/MIDDLE/SUFFIX</b>, where the delimiter `/' should be a character not used by the strings.</p> <p>Its usage can be demonstrated by an example:</p>  <pre>  URxvt.keysym.M-C-0x61:    list|\033&lt;|abc|&gt;
+    </pre> <p>The above line is equivalent to the following three lines:</p>  <pre>  URxvt.keysym.Meta-Control-0x61:    string:\033&lt;a&gt;
+  URxvt.keysym.Meta-Control-0x62:    string:\033&lt;b&gt;
+  URxvt.keysym.Meta-Control-0x63:    string:\033&lt;c&gt;
+    </pre> </dd> 
+<dt>command:STRING</dt> 
+<dd>If <i>action</i> takes the form of &quot;command:STRING&quot;, the specified <b>STRING</b> is interpreted and executed as urxvt's control sequence (basically the opposite of &quot;string:&quot; - instead of sending it to the program running in the terminal, it will be treated as if it were program output). This is most useful to feed command sequences into urxvt. <p>For example the following means &quot;change the current locale to &quot;zh_CN.GBK&quot; when Control-Meta-c is being pressed&quot;:</p>  <pre>  URxvt.keysym.M-C-c: command:\033]701;zh_CN.GBK\007
+    </pre> <p>The following example will map Control-Meta-1 and Control-Meta-2 to the fonts &quot;suxuseuro&quot; and &quot;9x15bold&quot;, so you can have some limited font-switching at runtime:</p>  <pre>  URxvt.keysym.M-C-1: command:\033]50;suxuseuro\007
   URxvt.keysym.M-C-2: command:\033]50;9x15bold\007
-</code></pre>
-<p> Other things are possible, e.g. resizing (see <a href="/docs/linux/man/7-urxvt/">urxvt</a>(7) for more info): </p>
-<pre><code>  URxvt.keysym.M-C-3: command:\033[8;25;80t
+    </pre> <p>Other things are possible, e.g. resizing (see <a href="/docs/linux/man/7-urxvt/">urxvt</a>(7) for more info):</p>  <pre>  URxvt.keysym.M-C-3: command:\033[8;25;80t
   URxvt.keysym.M-C-4: command:\033[8;48;110t
-</code></pre>
- </dd>
-<dt>builtin:</dt>
-<dd> <p> The builtin action is the action that urxvt would execute if no key binding existed for the key combination. The obvious use is to undo the effect of existing bindings. The not so obvious use is to reinstate bindings when another binding overrides too many modifiers. </p>
-<p> For example if you overwrite the <code>&quot;Insert&quot;</code> key you will disable urxvt&#8217;s <code>&quot;Shift-Insert&quot;</code> mapping. To re-enable that, you can poke ``holes&#8217;&#8216; into the user-defined keymap using the <code>&quot;builtin:&quot;</code> replacement: </p>
-<pre><code>  URxvt.keysym.Insert: &lt;my insert key sequence&gt;
+    </pre> </dd> 
+<dt>builtin:</dt> 
+<dd>The builtin action is the action that urxvt would execute if no key binding existed for the key combination. The obvious use is to undo the effect of existing bindings. The not so obvious use is to reinstate bindings when another binding overrides too many modifiers. <p>For example if you overwrite the &quot;Insert&quot; key you will disable urxvt's &quot;Shift-Insert&quot; mapping. To re-enable that, you can poke &quot;holes&quot; into the user-defined keymap using the &quot;builtin:&quot; replacement:</p>  <pre>  URxvt.keysym.Insert: &lt;my insert key sequence&gt;
   URxvt.keysym.S-Insert: builtin:
-</code></pre>
-<p> The first line defines a mapping for <code>&quot;Insert&quot;</code> and <i>any</i> combination of modifiers. The second line re-establishes the default mapping for <code>&quot;Shift-Insert&quot;</code>. </p>
- </dd>
-<dt>builtin-string:</dt>
-<dd> <p> This action is mainly useful to restore string mappings for keys that have predefined actions in urxvt. The exact semantics are a bit difficult to explain - basically, this action will send the string to the application that would be sent if urxvt wouldn&#8217;t have a built-in action for it. </p>
-<p> An example might make it clearer: urxvt normally pastes the selection when you press <code>&quot;Shift-Insert&quot;</code>. With the following bindings, it would instead emit the (undocumented, but what applications running in the terminal might expect) sequence <code>&quot;ESC [ 2 $&quot;</code> instead: </p>
-<pre><code>   URxvt.keysym.S-Insert: builtin-string:
+    </pre> <p>The first line defines a mapping for &quot;Insert&quot; and <i>any</i> combination of modifiers. The second line re-establishes the default mapping for &quot;Shift-Insert&quot;.</p> </dd> 
+<dt>builtin-string:</dt> 
+<dd>This action is mainly useful to restore string mappings for keys that have predefined actions in urxvt. The exact semantics are a bit difficult to explain - basically, this action will send the string to the application that would be sent if urxvt wouldn't have a built-in action for it. <p>An example might make it clearer: urxvt normally pastes the selection when you press &quot;Shift-Insert&quot;. With the following bindings, it would instead emit the (undocumented, but what applications running in the terminal might expect) sequence &quot;ESC [ 2 $&quot; instead:</p>  <pre>   URxvt.keysym.S-Insert: builtin-string:
    URxvt.keysym.C-S-Insert: builtin:
-</code></pre>
-<p> The first line disables the paste functionality for that key combination, and the second reinstates the default behaviour for <code>&quot;Control-Shift-Insert&quot;</code>, which would otherwise be overridden. </p>
-<p> Similarly, to let applications gain access to the <code>&quot;C-M-c&quot;</code> (copy to clipboard) and <code>&quot;C-M-v&quot;</code> (paste clipboard) key combination, you can do this: </p>
-<pre><code>   URxvt.keysym.C-M-c: builtin-string:
+    </pre> <p>The first line disables the paste functionality for that key combination, and the second reinstates the default behaviour for &quot;Control-Shift-Insert&quot;, which would otherwise be overridden.</p> <p>Similarly, to let applications gain access to the &quot;C-M-c&quot; (copy to clipboard) and &quot;C-M-v&quot; (paste clipboard) key combination, you can do this:</p>  <pre>   URxvt.keysym.C-M-c: builtin-string:
    URxvt.keysym.C-M-v: builtin-string:
-</code></pre>
- </dd>
-<dt>EXTENSION:STRING</dt>
-<dd> <p> An action of this form invokes the action <code>STRING</code>, if any, provided by the urxvt <i>perl</i>(3) extension <code>EXTENSION</code>. The extension will be loaded automatically if necessary. </p>
-<p> Not all extensions define actions, but popular extensions that do include the <i>selection</i> and <i>matcher</i> extensions (documented in their own manpages, urxvt-<i>selection</i>(1) and urxvt-<i>matcher</i>(1), respectively). </p>
-<p> From the silly examples department, this will rot13-``encrypt&#8217;&#8216; urxvt&#8217;s selection when Alt-Control-c is pressed on typical PC keyboards: </p>
-<pre><code>  URxvt.keysym.M-C-c: selection:rot13
-</code></pre>
- </dd>
-<dt>perl:STRING *DEPRECATED*</dt>
-<dd> <p> This is a deprecated way of invoking commands provided by perl extensions. It is still supported, but should not be used anymore. </p>
- </dd></dl>
-</dl>
-<dl>
-</dl>
-<dt><code>perl-ext-common</code>: <i>string</i></dt>
+    </pre> </dd> 
+<dt>EXTENSION:STRING</dt> 
+<dd>An action of this form invokes the action <b>STRING</b>, if any, provided by the urxvt<b>perl</b>(3) extension <b>EXTENSION</b>. The extension will be loaded automatically if necessary. <p>Not all extensions define actions, but popular extensions that do include the <i>selection</i> and <i>matcher</i> extensions (documented in their own manpages, urxvt-<b>selection</b>(1) and urxvt-<b>matcher</b>(1), respectively).</p> <p>From the silly examples department, this will rot13-&quot;encrypt&quot; urxvt's selection when Alt-Control-c is pressed on typical PC keyboards:</p>  <pre>  URxvt.keysym.M-C-c: selection:rot13
+    </pre> </dd> 
+<dt>perl:STRING *DEPRECATED*</dt> 
+<dd>This is a deprecated way of invoking commands provided by perl extensions. It is still supported, but should not be used anymore.</dd>
+</dl> 
+<dl> 
+<dt><b>perl-ext-common</b>: <i>string</i></dt> 
+ 
+<dt><b>perl-ext</b>: <i>string</i></dt> 
+<dd>Comma-separated list(s) of perl extension scripts (default: &quot;default&quot;) to use in this terminal instance; option <b>-pe</b>. <p>Extension names can be prefixed with a &quot;-&quot; sign to remove them again, in case they had been specified earlier. This can be useful to selectively disable some extensions loaded by default, or specified via the &quot;perl-ext-common&quot; resource. For example, &quot;default,-selection&quot; will use all the default extensions except &quot;selection&quot;.</p> <p>To prohibit autoloading of extensions, you can prefix them with &quot;/&quot;, which will make urxvt refuse to automatically load them (this can be overridden, however, by specifying the extension name again without a prefix, though). This does not prohibit extensions themselves loading other extensions. For example, &quot;default,/background&quot; will keep the &quot;background&quot; extension from being loaded when a background OSC sequence is received.</p> <p>The default set includes the &quot;selection&quot;, &quot;option-popup&quot;, &quot;selection-popup&quot;, &quot;readline&quot;, &quot;searchable-scrollback&quot; and &quot;confirm-paste&quot; extensions, as well as any extensions which are mentioned in <b>keysym</b> resources.</p> <p>Any extension such that a corresponding resource is given on the command line is automatically appended to <b>perl-ext</b>.</p> <p>Each extension is looked up in the library directories, loaded if necessary, and bound to the current terminal instance. When the library search path contains multiple extension files of the same name, then the first one found will be used.</p> <p>If both of these resources are the empty string, then the perl interpreter will not be initialized. The rationale for having two options is that <b>perl-ext-common</b> will be used for extensions that should be available to all instances, while <b>perl-ext</b> is used for specific instances.</p> </dd> 
+<dt><b>perl-eval</b>: <i>string</i></dt> 
+<dd>Perl code to be evaluated when all extensions have been registered. See the urxvt<b>perl</b>(3) manpage.</dd> 
+<dt><b>perl-lib</b>: <i>path</i></dt> 
+<dd>Colon-separated list of additional directories that hold extension scripts. When looking for perl extensions, urxvt will first look in these directories, then in $URXVT_PERL_LIB, <i>$HOME</i><i>/.urxvt/ext</i> and lastly in <i>/usr/lib/aarch64-linux-gnu/urxvt/perl/</i>. <p>See the urxvt<b>perl</b>(3) manpage.</p> </dd> 
+<dt><b>selection.pattern-</b><b><i>idx</i></b>: <i>perl-regex</i></dt> 
+<dd>Additional selection patterns, see the urxvt<b>perl</b>(3) manpage for details.</dd> 
+<dt><b>selection-autotransform.</b><b><i>idx</i></b>: <i>perl-transform</i></dt> 
+<dd>Selection auto-transform patterns, see the urxvt<b>perl</b>(3) manpage for details.</dd> 
+<dt><b>searchable-scrollback:</b> <i>keysym</i> *DEPRECATED*</dt> 
+<dd>This resource is deprecated and will be removed. Use a <b>keysym</b> resource instead, e.g.:  <pre>   URxvt.keysym.M-s: searchable-scrollback:start
+    </pre> </dd> 
+<dt><b>url-launcher</b>: <i>string</i></dt> 
+<dd>Specifies the program to be started with a URL argument. Used by the &quot;selection-popup&quot; and &quot;matcher&quot; perl extensions.</dd> 
+<dt><b>transient-for</b>: <i>windowid</i></dt> 
+<dd>Compile <i>frills</i>: Sets the WM_TRANSIENT_FOR property to the given window id.</dd> 
+<dt><b>override-redirect</b>: <i>boolean</i></dt> 
+<dd>Compile <i>frills</i>: Sets override-redirect for the terminal window, making it almost invisible to window managers; option <b>-override-redirect</b>.</dd> 
+<dt><b>iso14755:</b> <i>boolean</i></dt> 
+<dd>Turn on/off ISO 14755 (default enabled).</dd> 
+<dt><b>iso14755_52:</b> <i>boolean</i></dt> 
+<dd>Turn on/off ISO 14755 5.2 mode (default enabled).</dd>
+</dl> <h2>THE SCROLLBAR</h2>
+<p>Lines of text that scroll off the top of the <b>urxvt</b> window (resource: <b>saveLines</b>) and can be scrolled back using the scrollbar or by keystrokes. The normal <b>urxvt</b> scrollbar has arrows and its behaviour is fairly intuitive. The <b>xterm-scrollbar</b> is without arrows and its behaviour mimics that of <i>xterm</i></p>
+<p>Scroll down with <b>Button1</b> (<b>xterm-scrollbar</b>) or <b>Shift-Next</b>. Scroll up with <b>Button3</b> (<b>xterm-scrollbar</b>) or <b>Shift-Prior</b>. Continuous scroll with <b>Button2</b>.</p> <h2>MOUSE REPORTING</h2>
+<p>To temporarily override mouse reporting, for either the scrollbar or the normal text selection/insertion, hold either the Shift or the Meta (Alt) key while performing the desired mouse action.</p>
+<p>If mouse reporting mode is active, the normal scrollbar actions are disabled -- on the assumption that we are using a fullscreen application. Instead, pressing Button1 and Button3 sends <b>ESC [ 6 ~</b> (Next) and <b>ESC [ 5 ~</b> (Prior), respectively. Similarly, clicking on the up and down arrows sends <b>ESC [ A</b> (Up) and <b>ESC [ B</b> (Down), respectively.</p> <h2>THE SELECTION: SELECTING AND PASTING TEXT</h2>
+<p>The behaviour of text selection and insertion/pasting mechanism is similar to <i><a href="/docs/linux/man/1-xterm/">xterm</a></i>(1).</p>
+<dl> 
+<dt><b>Selecting</b>:</dt> 
+<dd>Left click at the beginning of the region, drag to the end of the region and release; Right click to extend the marked region; Left double-click to select a word; Left triple-click to select the entire logical line (which can span multiple screen lines), unless modified by resource <b>tripleclickwords</b>. <p>Starting a selection while pressing the <b>Meta</b> key (or <b>Meta+Ctrl</b> keys) (Compile: <i>frills</i>) will create a rectangular selection instead of a normal one. In this mode, every selected row becomes its own line in the selection, and trailing whitespace is visually underlined and removed from the selection.</p> </dd> 
+<dt><b>Pasting</b>:</dt> 
+<dd>Pressing and releasing the Middle mouse button in an <b>urxvt</b> window causes the value of the PRIMARY selection (or CLIPBOARD with the <b>Meta</b> modifier) to be inserted as if it had been typed on the keyboard. <p>Pressing <b>Shift-Insert</b> causes the value of the PRIMARY selection to be inserted too.</p> <p>rxvt-unicode also provides the bindings <b>Ctrl-Meta-c</b> and &lt;Ctrl-Meta-v&gt; to interact with the CLIPBOARD selection. The first binding causes the value of the internal selection to be copied to the CLIPBOARD selection, while the second binding causes the value of the CLIPBOARD selection to be inserted.</p> </dd>
+</dl> <h2>CHANGING FONTS</h2>
+<p>Changing fonts (or font sizes, respectively) via the keypad is not yet supported in rxvt-unicode. Bug me if you need this.</p>
+<p>You can, however, switch fonts at runtime using escape sequences, e.g.:</p>
 
-<dt><code>perl-ext</code>: <i>string</i></dt>
-<dd> <p> Comma-separated list(s) of perl extension scripts (default: <code>&quot;default&quot;</code>) to use in this terminal instance; option <code>-pe</code>. </p>
-<p> Extension names can be prefixed with a <code>&quot;-&quot;</code> sign to prohibit using them. This can be useful to selectively disable some extensions loaded by default, or specified via the <code>&quot;perl-ext-common&quot;</code> resource. For example, <code>&quot;default,-selection&quot;</code> will use all the default extensions except <code>&quot;selection&quot;</code>. </p>
-<p> The default set includes the <code>&quot;selection&quot;</code>, <code>&quot;option-popup&quot;</code>, <code>&quot;selection-popup&quot;</code>, <code>&quot;readline&quot;</code> and <code>&quot;searchable-scrollback&quot;</code> extensions, and extensions which are mentioned in <code>keysym</code> resources. </p>
-<p> Any extension such that a corresponding resource is given on the command line is automatically appended to <code>perl-ext</code>. </p>
-<p> Each extension is looked up in the library directories, loaded if necessary, and bound to the current terminal instance. When the library search path contains multiple extension files of the same name, then the first one found will be used. </p>
-<p> If both of these resources are the empty string, then the perl interpreter will not be initialized. The rationale for having two options is that <code>perl-ext-common</code> will be used for extensions that should be available to all instances, while <code>perl-ext</code> is used for specific instances. </p>
- </dd>
-<dt><code>perl-eval</code>: <i>string</i></dt>
-<dd> <p> Perl code to be evaluated when all extensions have been registered. See the urxvt <i>perl</i>(3) manpage. </p>
- </dd>
-<dt><code>perl-lib</code>: <i>path</i></dt>
-<dd> <p> Colon-separated list of additional directories that hold extension scripts. When looking for perl extensions, urxvt will first look in these directories, then in <code>$URXVT_PERL_LIB</code>, <i></i>$HOME <i>/.urxvt/ext</i> and lastly in <i>/usr/lib64/urxvt/perl/</i>. </p>
-<p> See the urxvt <i>perl</i>(3) manpage. </p>
- </dd>
-<dt><code>selection.pattern-</code>idx: <i>perl-regex</i></dt>
-<dd> <p> Additional selection patterns, see the urxvt <i>perl</i>(3) manpage for details. </p>
- </dd>
-<dt><code>selection-autotransform.</code>idx: <i>perl-transform</i></dt>
-<dd> <p> Selection auto-transform patterns, see the urxvt <i>perl</i>(3) manpage for details. </p>
- </dd>
-<dt><code>searchable-scrollback:</code><i>keysym</i> *DEPRECATED*</dt>
-<dd> <p> This resource is deprecated and will be removed. Use a <code>keysym</code> resource instead, e.g.: </p>
-<pre><code>   URxvt.keysym.M-s: searchable-scrollback:start
-</code></pre>
- </dd>
-<dt><code>url-launcher</code>: <i>string</i></dt>
-<dd> <p> Specifies the program to be started with a URL argument. Used by the <code>&quot;selection-popup&quot;</code> and <code>&quot;matcher&quot;</code> perl extensions. </p>
- </dd>
-<dt><code>transient-for</code>: <i>windowid</i></dt>
-<dd> <p> Compile <i>frills</i>: Sets the WM_TRANSIENT_FOR property to the given window id. </p>
- </dd>
-<dt><code>override-redirect</code>: <i>boolean</i></dt>
-<dd> <p> Compile <i>frills</i>: Sets override-redirect for the terminal window, making it almost invisible to window managers; option <code>-override-redirect</code>. </p>
- </dd>
-<dt><code>iso14755:</code><i>boolean</i></dt>
-<dd> <p> Turn on/off ISO 14755 (default enabled). </p>
- </dd>
-<dt><code>iso14755_52:</code><i>boolean</i></dt>
-<dd> <p> Turn on/off ISO 14755 5.2 mode (default enabled). </p>
- </dd></dl>
-<h2>BACKGROUND IMAGE OPTIONS AND RESOURCES</h2>
-<dl>
-<dt><code>-pixmap</code><i>file[;oplist]</i></dt>
+<pre>   printf '\e]710;%s\007' &quot;9x15bold,xft:Kochi Gothic&quot;
+</pre>
+<p>You can use keyboard shortcuts, too:</p>
 
-<dt><code>backgroundPixmap:</code><i>file[;oplist]</i></dt>
-<dd> <p> Compile <i>pixbuf</i>: Use the specified image file as the window&#8217;s background and also optionally specify a colon separated list of operations to modify it. Note that you may need to quote the <code>&quot;;&quot;</code> character when using the command line option, as <code>&quot;;&quot;</code> is usually a metacharacter in shells. Supported operations are: </p>
- </dd>
-<dl>
-
-<dl>
-<dt><code>WxH+X+Y</code></dt>
-<dd> <p> sets scale and position. <code>``W&#8217;&#8216; / ``H&#8217;&#8216;</code> specify the horizontal/vertical scale (percent), and <code>``X&#8217;&#8216; / ``Y&#8217;&#8216;</code> locate the image centre (percent). A scale of 0 disables scaling. </p>
- </dd>
-<dt><code>op=tile</code></dt>
-<dd> <p> enables tiling </p>
- </dd>
-<dt><code>op=keep-aspect</code></dt>
-<dd> <p> maintain the image aspect ratio when scaling </p>
- </dd>
-<dt><code>op=root-align</code></dt>
-<dd> <p> use the position of the terminal window relative to the root window as the image offset, simulating a root window background </p>
- </dd></dl>
-</dl>
-<dl>
-<dd> <p> The default scale and position setting is <code>&quot;100x100+50+50&quot;</code>. Alternatively, a predefined set of templates can be used to achieve the most common setups: </p>
- </dd>
-<dl>
-<dt><code>style=tiled</code></dt>
-<dd> <p> the image is tiled with no scaling. Equivalent to 0x0+0+0:op=tile </p>
- </dd>
-<dt><code>style=aspect-stretched</code></dt>
-<dd> <p> the image is scaled to fill the whole window maintaining the aspect ratio and centered. Equivalent to 100x100+50+50:op=keep-aspect </p>
- </dd>
-<dt><code>style=stretched</code></dt>
-<dd> <p> the image is scaled to fill the whole window. Equivalent to 100x100 </p>
- </dd>
-<dt><code>style=centered</code></dt>
-<dd> <p> the image is centered with no scaling. Equivalent to 0x0+50+50 </p>
- </dd>
-<dt><code>style=root-tiled</code></dt>
-<dd> <p> the image is tiled with no scaling and using &#8216;root&#8217; positioning. Equivalent to 0x0:op=tile:op=root-align </p>
- </dd></dl>
-</dl>
-<dl>
-<dd> <p> If multiple templates are specified the last one wins. Note that a template overrides all the scale, position and operations settings. </p>
-<p> If used in conjunction with pseudo-transparency, the specified pixmap will be blended over the transparent background using alpha-blending. </p>
- </dd></dl>
-<dt><code>-tr</code>|<code>+tr</code></dt>
-
-<dt><code>transparent:</code><i>boolean</i></dt>
-<dd> <p> Turn on/off pseudo-transparency by using the root pixmap as background. </p>
-<p> <code>-ip</code> (<code>inheritPixmap</code>) is still accepted as an obsolete alias but will be removed in future versions. </p>
- </dd>
-<dt><code>-tint</code><i>colour</i></dt>
-
-<dt><code>tintColor:</code><i>colour</i></dt>
-<dd> <p> Tint the transparent background with the given colour. Note that a black tint yields a completely black image while a white tint yields the image unchanged. </p>
- </dd>
-<dt><code>-sh</code><i>number</i></dt>
-
-<dt><code>shading:</code><i>number</i></dt>
-<dd> <p> Darken (0 .. 99) or lighten (101 .. 200) the transparent background. A value of 100 means no shading. </p>
- </dd>
-<dt><code>-blr</code><i>HxV</i></dt>
-
-<dt><code>blurRadius:</code><i>HxV</i></dt>
-<dd> <p> Apply gaussian blur with the specified radius to the transparent background. If a single number is specified, the vertical and horizontal radii are considered to be the same. Setting one of the radii to 1 and the other to a large number creates interesting effects on some backgrounds. The maximum radius value is 128. An horizontal or vertical radius of 0 disables blurring. </p>
- </dd>
-<dt><code>path:</code><i>path</i></dt>
-<dd> <p> Specify the colon-delimited search path for finding background image files. </p>
- </dd></dl>
-<h2>THE SCROLLBAR</h2>
-<p> Lines of text that scroll off the top of the <code>urxvt</code> window (resource: <code>saveLines</code>) and can be scrolled back using the scrollbar or by keystrokes. The normal <code>urxvt</code> scrollbar has arrows and its behaviour is fairly intuitive. The <code>xterm-scrollbar</code> is without arrows and its behaviour mimics that of <i>xterm</i> </p>
-<p> Scroll down with <code>Button1</code> (<code>xterm-scrollbar</code>) or <code>Shift-Next</code>. Scroll up with <code>Button3</code> (<code>xterm-scrollbar</code>) or <code>Shift-Prior</code>. Continuous scroll with <code>Button2</code>.  </p>
-<h2>MOUSE REPORTING</h2>
-<p> To temporarily override mouse reporting, for either the scrollbar or the normal text selection/insertion, hold either the Shift or the Meta (Alt) key while performing the desired mouse action. </p>
-<p> If mouse reporting mode is active, the normal scrollbar actions are disabled --- on the assumption that we are using a fullscreen application. Instead, pressing Button1 and Button3 sends <code>ESC</code><code> [ 6 ~</code> (Next) and <code>ESC</code><code> [ 5 ~</code> (Prior), respectively. Similarly, clicking on the up and down arrows sends <code>ESC</code><code> [ A</code> (Up) and <code>ESC</code><code> [ B</code> (Down), respectively.  </p>
-<h2>THE SELECTION: SELECTING AND PASTING TEXT</h2>
-<p> The behaviour of text selection and insertion/pasting mechanism is similar to <i><a href="/docs/linux/man/1-xterm/">xterm</a></i>(1). </p>
-<dl>
-<dt><code>Selecting</code>:</dt>
-<dd> <p> Left click at the beginning of the region, drag to the end of the region and release; Right click to extend the marked region; Left double-click to select a word; Left triple-click to select the entire logical line (which can span multiple screen lines), unless modified by resource <code>tripleclickwords</code>. </p>
-<p> Starting a selection while pressing the <code>Meta</code> key (or <code>Meta+Ctrl</code> keys) (Compile: <i>frills</i>) will create a rectangular selection instead of a normal one. In this mode, every selected row becomes its own line in the selection, and trailing whitespace is visually underlined and removed from the selection. </p>
- </dd>
-<dt><code>Pasting</code>:</dt>
-<dd> <p> Pressing and releasing the Middle mouse button in an <code>urxvt</code> window causes the value of the PRIMARY selection (or CLIPBOARD with the <code>Meta</code> modifier) to be inserted as if it had been typed on the keyboard. </p>
-<p> Pressing <code>Shift-Insert</code> causes the value of the PRIMARY selection to be inserted too. </p>
-<p> rxvt-unicode also provides the bindings <code>Ctrl-Meta-c</code> and &lt;Ctrl-Meta-v&gt; to interact with the CLIPBOARD selection. The first binding causes the value of the internal selection to be copied to the CLIPBOARD selection, while the second binding causes the value of the CLIPBOARD selection to be inserted. </p>
- </dd></dl>
-<h2>CHANGING FONTS</h2>
-<p> Changing fonts (or font sizes, respectively) via the keypad is not yet supported in rxvt-unicode. Bug me if you need this. </p>
-<p> You can, however, switch fonts at runtime using escape sequences, e.g.: </p>
-<pre><code>   printf '\e]710;%s\007' &quot;9x15bold,xft:Kochi Gothic&quot;
-</code></pre>
-<p> You can use keyboard shortcuts, too: </p>
-<pre><code>   URxvt.keysym.M-C-1: command:\033]710;suxuseuro\007\033]711;suxuseuro\007
+<pre>   URxvt.keysym.M-C-1: command:\033]710;suxuseuro\007\033]711;suxuseuro\007
    URxvt.keysym.M-C-2: command:\033]710;9x15bold\007\033]711;9x15bold\007
-</code></pre>
-<p> rxvt-unicode will automatically re-apply these fonts to the output so far.  </p>
-<h2>ISO 14755 SUPPORT</h2>
-<p> ISO 14755 is a standard for entering and viewing unicode characters and character codes using the keyboard. It consists of 4 parts. The first part is available if rxvt-unicode has been compiled with <code>&quot;--enable-frills&quot;</code>, the rest is available when rxvt-unicode was compiled with <code>&quot;--enable-iso14755&quot;</code>. </p>
-<dl>
-<dt>&bull;</dt>
-<dd> <p> 5.1: Basic method </p>
-<p> This allows you to enter unicode characters using their hexcode. </p>
-<p> Start by pressing and holding both <code>&quot;Control&quot;</code> and <code>&quot;Shift&quot;</code>, then enter hex-digits (between one and six). Releasing <code>&quot;Control&quot;</code> and <code>&quot;Shift&quot;</code> will commit the character as if it were typed directly. While holding down <code>&quot;Control&quot;</code> and <code>&quot;Shift&quot;</code> you can also enter multiple characters by pressing <code>&quot;Space&quot;</code>, which will commit the current character and lets you start a new one. </p>
-<p> As an example of use, imagine a business card with a japanese e-mail address, which you cannot type. Fortunately, the card has the e-mail address printed as hexcodes, e.g. <code>&quot;671d 65e5&quot;</code>. You can enter this easily by pressing <code>&quot;Control&quot;</code> and <code>&quot;Shift&quot;</code>, followed by <code>&quot;6-7-1-D-SPACE-6-5-E-5&quot;</code>, followed by releasing the modifier keys. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> 5.2: Keyboard symbols entry method </p>
-<p> This mode lets you input characters representing the keycap symbols of your keyboard, if representable in the current locale encoding. </p>
-<p> Start by pressing <code>&quot;Control&quot;</code> and <code>&quot;Shift&quot;</code> together, then releasing them. The next special key (cursor keys, home etc.) you enter will not invoke its usual function but instead will insert the corresponding keycap symbol. The symbol will only be entered when the key has been released, otherwise pressing e.g. <code>&quot;Shift&quot;</code> would enter the symbol for <code>&quot;ISO Level 2 Switch&quot;</code>, although your intention might have been to enter a reverse tab (Shift-Tab). </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> 5.3: Screen-selection entry method </p>
-<p> While this is implemented already (it&#8217;s basically the selection mechanism), it could be extended by displaying a unicode character map. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> 5.4: Feedback method for identifying displayed characters for later input </p>
-<p> This method lets you display the unicode character code associated with characters already displayed. </p>
-<p> You enter this mode by holding down <code>&quot;Control&quot;</code> and <code>&quot;Shift&quot;</code> together, then pressing and holding the left mouse button and moving around. The unicode hex code(s) (it might be a combining character) of the character under the pointer is displayed until you release <code>&quot;Control&quot;</code> and <code>&quot;Shift&quot;</code>. </p>
-<p> In addition to the hex codes it will display the font used to draw this character - due to implementation reasons, characters combined with combining characters, line drawing characters and unknown characters will always be drawn using the built-in support font. </p>
- </dd></dl>
-<p> With respect to conformance, rxvt-unicode is supposed to be compliant to both scenario A and B of ISO 14755, including part 5.2.  </p>
-<h2>LOGIN STAMP</h2>
-<p> <code>urxvt</code> tries to write an entry into the <i><a href="/docs/linux/man/5-utmp/">utmp</a></i>(5) file so that it can be seen via the <i><a href="/docs/linux/man/1-who/">who</a>(1)</i> command, and can accept messages. To allow this feature, <code>urxvt</code> may need to be installed setuid root on some systems or setgid to root or to some other group on others.  </p>
-<h2>COLOURS AND GRAPHICS</h2>
-<p> In addition to the default foreground and background colours, <code>urxvt</code> can display up to 88/256 colours: 8 ANSI colours plus high-intensity (potentially bold/blink) versions of the same, and 72 (or 240 in 256 colour mode) colours arranged in an 4x4x4 (or 6x6x6) colour RGB cube plus a 8 (24) colour greyscale ramp. </p>
-<p> Here is a list of the ANSI colours with their names. </p>
-<table>
-<tr VALIGN=top>
-<td>color0</td>
-<td>(black)</td>
-<td>= Black
-</td>
-</tr>
-<tr VALIGN=top>
-<td>color1</td>
-<td>(red)</td>
-<td>= Red3
-</td>
-</tr>
-<tr VALIGN=top>
-<td>color2</td>
-<td>(green)</td>
-<td>= Green3
-</td>
-</tr>
-<tr VALIGN=top>
-<td>color3</td>
-<td>(yellow)</td>
-<td>= Yellow3
-</td>
-</tr>
-<tr VALIGN=top>
-<td>color4</td>
-<td>(blue)</td>
-<td>= Blue3
-</td>
-</tr>
-<tr VALIGN=top>
-<td>color5</td>
-<td>(magenta)</td>
-<td>= Magenta3
-</td>
-</tr>
-<tr VALIGN=top>
-<td>color6</td>
-<td>(cyan)</td>
-<td>= Cyan3
-</td>
-</tr>
-<tr VALIGN=top>
-<td>color7</td>
-<td>(white)</td>
-<td>= AntiqueWhite
-</td>
-</tr>
-<tr VALIGN=top>
-<td>color8</td>
-<td>(bright black)</td>
-<td>= Grey25
-</td>
-</tr>
-<tr VALIGN=top>
-<td>color9</td>
-<td>(bright red)</td>
-<td>= Red
-</td>
-</tr>
-<tr VALIGN=top>
-<td>color10</td>
-<td>(bright green)</td>
-<td>= Green
-</td>
-</tr>
-<tr VALIGN=top>
-<td>color11</td>
-<td>(bright yellow)</td>
-<td>= Yellow
-</td>
-</tr>
-<tr VALIGN=top>
-<td>color12</td>
-<td>(bright blue)</td>
-<td>= Blue
-</td>
-</tr>
-<tr VALIGN=top>
-<td>color13</td>
-<td>(bright magenta)</td>
-<td>= Magenta
-</td>
-</tr>
-<tr VALIGN=top>
-<td>color14</td>
-<td>(bright cyan)</td>
-<td>= Cyan
-</td>
-</tr>
-<tr VALIGN=top>
-<td>color15</td>
-<td>(bright white)</td>
-<td>= White
-</td>
-</tr>
-<tr VALIGN=top>
-<td>foreground</td>
-<td></td>
-<td>= Black
-</td>
-</tr>
-<tr VALIGN=top>
-<td>background</td>
-<td></td>
-<td>= White
-</td>
-</tr>
+</pre>
+<p>rxvt-unicode will automatically re-apply these fonts to the output so far.</p> <h2>ISO 14755 SUPPORT</h2>
+<p>ISO 14755 is a standard for entering and viewing unicode characters and character codes using the keyboard. It consists of 4 parts. The first part is available if rxvt-unicode has been compiled with &quot;--enable-frills&quot;, the rest is available when rxvt-unicode was compiled with &quot;--enable-iso14755&quot;.</p>
+<ul> <li>5.1: Basic method <p>This allows you to enter unicode characters using their hexcode.</p> <p>Start by pressing and holding both &quot;Control&quot; and &quot;Shift&quot;, then enter hex-digits (between one and six). Releasing &quot;Control&quot; and &quot;Shift&quot; will commit the character as if it were typed directly. While holding down &quot;Control&quot; and &quot;Shift&quot; you can also enter multiple characters by pressing &quot;Space&quot;, which will commit the current character and lets you start a new one.</p> <p>As an example of use, imagine a business card with a japanese e-mail address, which you cannot type. Fortunately, the card has the e-mail address printed as hexcodes, e.g. &quot;671d 65e5&quot;. You can enter this easily by pressing &quot;Control&quot; and &quot;Shift&quot;, followed by &quot;6-7-1-D-SPACE-6-5-E-5&quot;, followed by releasing the modifier keys.</p> </li> <li>5.2: Keyboard symbols entry method <p>This mode lets you input characters representing the keycap symbols of your keyboard, if representable in the current locale encoding.</p> <p>Start by pressing &quot;Control&quot; and &quot;Shift&quot; together, then releasing them. The next special key (cursor keys, home etc.) you enter will not invoke its usual function but instead will insert the corresponding keycap symbol. The symbol will only be entered when the key has been released, otherwise pressing e.g. &quot;Shift&quot; would enter the symbol for &quot;ISO Level 2 Switch&quot;, although your intention might have been to enter a reverse tab (Shift-Tab).</p> </li> <li>5.3: Screen-selection entry method <p>While this is implemented already (it's basically the selection mechanism), it could be extended by displaying a unicode character map.</p> </li> <li>5.4: Feedback method for identifying displayed characters for later input <p>This method lets you display the unicode character code associated with characters already displayed.</p> <p>You enter this mode by holding down &quot;Control&quot; and &quot;Shift&quot; together, then pressing and holding the left mouse button and moving around. The unicode hex code(s) (it might be a combining character) of the character under the pointer is displayed until you release &quot;Control&quot; and &quot;Shift&quot;.</p> <p>In addition to the hex codes it will display the font used to draw this character - due to implementation reasons, characters combined with combining characters, line drawing characters and unknown characters will always be drawn using the built-in support font.</p> </li>
+</ul>
+<p>With respect to conformance, rxvt-unicode is supposed to be compliant to both scenario A and B of ISO 14755, including part 5.2.</p> <h2>LOGIN STAMP</h2>
+<p><b>urxvt</b> tries to write an entry into the <i><a href="/docs/linux/man/5-utmp/">utmp</a></i>(5) file so that it can be seen via the <b><i>who</i></b><i>(1)</i> command, and can accept messages. To allow this feature, <b>urxvt</b> may need to be installed setuid root on some systems or setgid to root or to some other group on others.</p> <h2>COLOURS AND GRAPHICS</h2>
+<p>In addition to the default foreground and background colours, <b>urxvt</b> can display up to 88/256 colours: 8 ANSI colours plus high-intensity (potentially bold/blink) versions of the same, and 72 (or 240 in 256 colour mode) colours arranged in an 4x4x4 (or 6x6x6) colour RGB cube plus a 8 (24) colour greyscale ramp.</p>
+<p><b>urxvt</b> supports direct 24-bit fg/bg RGB colour escapes &quot; ESC [ 38 ; 2 ; R ; G ; Bm &quot; / &quot; ESC [ 48 ; 2; R ; G ; Bm &quot;. However the number of 24-bit colours that can be used is limited: an internal 7x7x5 (256 colour mode) or 6x6x4 (88 colour mode) colour cube is used to index into the 24-bit colour space. When indexing collisions happen, the nearest old colour in the cube will be adapted to the new 24-bit RGB colour. That means one cannot use many similar 24-bit colours. It's typically not a problem in common scenarios.</p>
+<p>Here is a list of the ANSI colours with their names.</p>
+<table> <tr> <td>color0</td> <td>(black)</td> <td>= Black</td> </tr> <tr> <td>color1</td> <td>(red)</td> <td>= Red3</td> </tr> <tr> <td>color2</td> <td>(green)</td> <td>= Green3</td> </tr> <tr> <td>color3</td> <td>(yellow)</td> <td>= Yellow3</td> </tr> <tr> <td>color4</td> <td>(blue)</td> <td>= Blue3</td> </tr> <tr> <td>color5</td> <td>(magenta)</td> <td>= Magenta3</td> </tr> <tr> <td>color6</td> <td>(cyan)</td> <td>= Cyan3</td> </tr> <tr> <td>color7</td> <td>(white)</td> <td>= AntiqueWhite</td> </tr> <tr> <td>color8</td> <td>(bright black)</td> <td>= Grey25</td> </tr> <tr> <td>color9</td> <td>(bright red)</td> <td>= Red</td> </tr> <tr> <td>color10</td> <td>(bright green)</td> <td>= Green</td> </tr> <tr> <td>color11</td> <td>(bright yellow)</td> <td>= Yellow</td> </tr> <tr> <td>color12</td> <td>(bright blue)</td> <td>= Blue</td> </tr> <tr> <td>color13</td> <td>(bright magenta)</td> <td>= Magenta</td> </tr> <tr> <td>color14</td> <td>(bright cyan)</td> <td>= Cyan</td> </tr> <tr> <td>color15</td> <td>(bright white)</td> <td>= White</td> </tr> <tr> <td>foreground</td> <td></td> <td>= Black</td> </tr> <tr> <td>background</td> <td></td> <td>= White</td> </tr>
 </table>
-<p> It is also possible to specify the colour values of <code>foreground</code>, <code>background</code>, <code>cursorColor</code>, <code>cursorColor2</code>, <code>colorBD</code>, <code>colorUL</code> as a number 0-15, as a convenient shorthand to reference the colour name of color0-color15. </p>
-<p> The following text gives values for the standard 88 colour mode (and values for the 256 colour mode in parentheses). </p>
-<p> The RGB cube uses indices 16..79 (16..231) using the following formulas: </p>
-<pre><code>   index_88 = (r * 4 + g) * 4 + b + 16 # r, g, b = 0..3
-   index_256 = (r * 6 + g) * 6 + b + 16 # r, g, b = 0..5
-</code></pre>
-<p> The grayscale ramp uses indices 80..87 (232..239), from 10% to 90% in 10% steps (1/26 to 25/26 in 1/26 steps) - black and white are already part of the RGB cube. </p>
-<p> Together, all those colours implement the 88 (256) colour xterm colours. Only the first 16 can be changed using resources currently, the rest can only be changed via command sequences (``escape codes&#8217;&#8216;). </p>
-<p> Applications are advised to use terminfo or command sequences to discover number and RGB values of all colours (yes, you can query this...). </p>
-<p> Note that <code>-rv</code> (<code>``reverseVideo: True&#8217;&#8216;</code>) simulates reverse video by always swapping the foreground/background colours. This is in contrast to <i><a href="/docs/linux/man/1-xterm/">xterm</a></i>(1) where the colours are only swapped if they have not otherwise been specified. For example, </p>
-<pre><code>   urxvt -fg Black -bg White -rv
-</code></pre>
-<p> would yield White on Black, while on <i><a href="/docs/linux/man/1-xterm/">xterm</a></i>(1) it would yield Black on White.  </p>
-<h3>ALPHA CHANNEL SUPPORT</h3>
-<p> If Xft support has been compiled in and as long as Xft/Xrender/X don&#8217;t get their act together, rxvt-unicode will do its own alpha channel management: </p>
-<p> You can prefix any colour with an opaqueness percentage enclosed in brackets, i.e. <code>&quot;[percent]&quot;</code>, where <code>&quot;percent&quot;</code> is a decimal percentage (0-100) that specifies the opacity of the colour, where <code>0</code> is completely transparent and <code>100</code> is completely opaque. For example, <code>&quot;[50]red&quot;</code> is a half-transparent red, while <code>&quot;[95]#00ff00&quot;</code> is an almost opaque green. This is the recommended format to specify transparency values, and works with all ways to specify a colour. </p>
-<p> For complete control, rxvt-unicode also supports <code>&quot;rgba:rrrr/gggg/bbbb/aaaa&quot;</code> (exactly four hex digits/component) colour specifications, where the additional <code>&quot;aaaa&quot;</code> component specifies opacity (alpha) values. The minimum value of <code>0000</code> is completely transparent, while <code>&quot;ffff&quot;</code> is completely opaque). The two example colours from earlier could also be specified as <code>&quot;rgba:ff00/0000/0000/8000&quot;</code> and <code>&quot;rgba:0000/ff00/0000/f332&quot;</code>. </p>
-<p> You probably need to specify <code>``-depth 32&#8217;&#8216;</code>, too, to force a visual with alpha channels, and have the luck that your X-server uses ARGB pixel layout, as X is far from just supporting ARGB visuals out of the box, and rxvt-unicode just fudges around. </p>
-<p> For example, the following selects an almost completely transparent black background, and an almost opaque pink foreground: </p>
-<pre><code>   urxvt -depth 32 -bg rgba:0000/0000/0000/4444 -fg &quot;[80]pink&quot;
-</code></pre>
-<p> When not using a background image, then the interpretation of the alpha channel is up to your compositing manager (most interpret it as transparency of course). </p>
-<p> When using a background pixmap or pseudo-transparency, then the background colour will always behave as if it were completely transparent (so the background image shows instead), regardless of how it was specified, while other colours will either be transparent as specified (the background image will show through) on servers supporting the RENDER extension, or fully opaque on servers not supporting the RENDER EXTENSION. </p>
-<p> Please note that due to bugs in Xft, specifying alpha values might result in garbage being displayed when the X-server does not support the RENDER extension.  </p>
-<h2>ENVIRONMENT</h2>
-<p> <code>urxvt</code> sets and/or uses the following environment variables: </p>
-<dl>
-<dt><code>TERM</code></dt>
-<dd> <p> Normally set to <code>&quot;rxvt-unicode&quot;</code>, unless overwritten at configure time, via resources or on the command line. </p>
- </dd>
-<dt><code>COLORTERM</code></dt>
-<dd> <p> Either <code>&quot;rxvt&quot;</code>, <code>&quot;rxvt-xpm&quot;</code>, depending on whether urxvt was compiled with background image support, and optionally with the added extension <code>&quot;-mono&quot;</code> to indicate that rxvt-unicode runs on a monochrome screen. </p>
- </dd>
-<dt><code>COLORFGBG</code></dt>
-<dd> <p> Set to a string of the form <code>&quot;fg;bg&quot;</code> or <code>&quot;fg;xpm;bg&quot;</code>, where <code>&quot;fg&quot;</code> is the colour code used as default foreground/text colour (or the string <code>&quot;default&quot;</code> to indicate that the default-colour escape sequence is to be used), <code>&quot;bg&quot;</code> is the colour code used as default background colour (or the string <code>&quot;default&quot;</code>), and <code>&quot;xpm&quot;</code> is the string <code>&quot;default&quot;</code> if urxvt was compiled with background image support. Libraries like <code>&quot;ncurses&quot;</code> and <code>&quot;slang&quot;</code> can (and do) use this information to optimize screen output. </p>
- </dd>
-<dt><code>WINDOWID</code></dt>
-<dd> <p> Set to the (decimal) X Window ID of the urxvt window (the toplevel window, which usually has subwindows for the scrollbar, the terminal window and so on). </p>
- </dd>
-<dt><code>TERMINFO</code></dt>
-<dd> <p> Set to the terminfo directory iff urxvt was configured with <code>&quot;--with-terminfo=PATH&quot;</code>. </p>
- </dd>
-<dt><code>DISPLAY</code></dt>
-<dd> <p> Used by urxvt to connect to the display and set to the correct display in its child processes if <code>&quot;-display&quot;</code> isn&#8217;t used to override. It defaults to <code>&quot;:0&quot;</code> if it doesn&#8217;t exist. </p>
- </dd>
-<dt><code>SHELL</code></dt>
-<dd> <p> The shell to be used for command execution, defaults to <code>&quot;/bin/sh&quot;</code>. </p>
- </dd>
-<dt><code>RXVT_SOCKET</code> [<i>sic</i>]</dt>
-<dd> <p> The unix domain socket path used by <a href="/docs/linux/man/1-urxvtc/">urxvtc</a>(1) and <a href="/docs/linux/man/1-urxvtd/">urxvtd</a>(1). </p>
-<p> Default <i></i>$HOME <i>/.urxvt/urxvtd-&lt;nodename&gt;</i>. </p>
- </dd>
-<dt><code>URXVT_PERL_LIB</code></dt>
-<dd> <p> Additional <i>:</i>-separated library search path for perl extensions. Will be searched after <code>-perl-lib</code> but before <i>~/.urxvt/ext</i> and the system library directory. </p>
- </dd>
-<dt><code>URXVT_PERL_VERBOSITY</code></dt>
-<dd> <p> See <a href="/docs/linux/man/3-urxvtperl/">urxvtperl</a>(3). </p>
- </dd>
-<dt><code>HOME</code></dt>
-<dd> <p> Used to locate the default directory for the unix domain socket for daemon communications and to locate various resource files (such as <code>&quot;.Xdefaults&quot;</code>) </p>
- </dd>
-<dt><code>XAPPLRESDIR</code></dt>
-<dd> <p> Directory where application-specific X resource files are located. </p>
- </dd>
-<dt><code>XENVIRONMENT</code></dt>
-<dd> <p> If set and accessible, gives the name of a X resource file to be loaded by urxvt. </p>
- </dd></dl>
-<h2>FILES</h2>
-<dl>
-<dt><code>/usr/lib/X11/rgb.txt</code></dt>
-<dd> <p> Colour names. </p>
- </dd></dl>
-<h2>SEE ALSO</h2>
-<p> <a href="/docs/linux/man/7-urxvt/">urxvt</a>(7), <a href="/docs/linux/man/1-urxvtc/">urxvtc</a>(1), <a href="/docs/linux/man/1-urxvtd/">urxvtd</a>(1), urxvt-<i>extensions</i>(1), urxvt <i>perl</i>(3), <i><a href="/docs/linux/man/1-xterm/">xterm</a></i>(1), <i><a href="/docs/linux/man/1-sh/">sh</a></i>(1), <i><a href="/docs/linux/man/1-resize/">resize</a></i>(1), X(1), <i>pty</i>(4), <i><a href="/docs/linux/man/4-tty/">tty</a></i>(4), <i><a href="/docs/linux/man/5-utmp/">utmp</a></i>(5)  </p>
-<h2>CURRENT PROJECT COORDINATOR</h2>
-<dl>
-<dt>Project Coordinator</dt>
-<dd> <p> Marc A. Lehmann &lt;rxvt-unicode [at] schmorp.de&gt;. </p>
-<p> &lt;<a rel="nofollow" href="http://software.schmorp.de/pkg/rxvt-unicode.html">http://software.schmorp.de/pkg/rxvt-unicode.html</a>&gt; </p>
- </dd></dl>
-<h2>AUTHORS</h2>
-<dl>
-<dt>John Bovey</dt>
-<dd> <p> University of Kent, 1992, wrote the original Xvt. </p>
- </dd>
-<dt>Rob Nation &lt;nation [at] rocket.sanders.lockheed.com&gt;</dt>
-<dd> <p> very heavily modified Xvt and came up with Rxvt </p>
- </dd>
-<dt>Angelo Haritsis &lt;ah [at] doc.ic.ac.uk&gt;</dt>
-<dd> <p> wrote the Greek Keyboard Input (no longer in code) </p>
- </dd>
-<dt>mj olesen &lt;olesen [at] me.QueensU.CA&gt;</dt>
-<dd> <p> Wrote the menu system. </p>
-<p> Project Coordinator (changes.txt 2.11 to 2.21) </p>
- </dd>
-<dt>Oezguer Kesim &lt;kesim [at] math.fu-berlin.de&gt;</dt>
-<dd> <p> Project Coordinator (changes.txt 2.21a to 2.4.5) </p>
- </dd>
-<dt>Geoff Wing &lt;gcw [at] pobox.com&gt;</dt>
-<dd> <p> Rewrote screen display and text selection routines. </p>
-<p> Project Coordinator (changes.txt 2.4.6 - rxvt-unicode) </p>
- </dd>
-<dt>Marc Alexander Lehmann &lt;rxvt-unicode [at] schmorp.de&gt;</dt>
-<dd> <p> Forked rxvt-unicode, unicode support, rewrote almost all the code, perl extension, random hacks, numerous bugfixes and extensions. </p>
-<p> Project Coordinator (Changes 1.0 -) </p>
- </dd>
-<dt>Emanuele Giaquinta &lt;emanuele.giaquinta [at] gmail.com&gt;</dt>
-<dd> <p> pty/utmp code rewrite, image code improvements, many random hacks and bugfixes. </p>
- </dd></dl>
+<p>It is also possible to specify the colour values of <b>foreground</b>, <b>background</b>, <b>cursorColor</b>, <b>cursorColor2</b>, <b>colorBD</b>, <b>colorUL</b> as a number 0-15, as a convenient shorthand to reference the colour name of color0-color15.</p>
+<p>The following text gives values for the standard 88 colour mode (and values for the 256 colour mode in parentheses).</p>
+<p>The RGB cube uses indices 16..79 (16..231) using the following formulas:</p>
+
+<pre>   index_88  = (r * 4 + g) * 4 + b + 16   # r, g, b = 0..3
+   index_256 = (r * 6 + g) * 6 + b + 16   # r, g, b = 0..5
+</pre>
+<p>The grayscale ramp uses indices 80..87 (232..239), from 10% to 90% in 10% steps (1/26 to 25/26 in 1/26 steps) - black and white are already part of the RGB cube.</p>
+<p>Together, all those colours implement the 88 (256) colour xterm colours. Only the first 16 can be changed using resources currently, the rest can only be changed via command sequences (&quot;escape codes&quot;).</p>
+<p>Applications are advised to use terminfo or command sequences to discover number and RGB values of all colours (yes, you can query this...).</p>
+<p>Note that <b>-rv</b> (<b>&quot;reverseVideo: True&quot;</b>) simulates reverse video by always swapping the foreground/background colours. This is in contrast to <i><a href="/docs/linux/man/1-xterm/">xterm</a></i>(1) where the colours are only swapped if they have not otherwise been specified. For example,</p>
+
+<pre>   urxvt -fg Black -bg White -rv
+</pre>
+<p>would yield White on Black, while on <i><a href="/docs/linux/man/1-xterm/">xterm</a></i>(1) it would yield Black on White.</p> <h3>ALPHA CHANNEL SUPPORT</h3>
+<p>If Xft support has been compiled in and as long as Xft/Xrender/X don't get their act together, rxvt-unicode will do its own alpha channel management:</p>
+<p>You can prefix any colour with an opaqueness percentage enclosed in brackets, i.e. &quot;[percent]&quot;, where &quot;percent&quot; is a decimal percentage (0-100) that specifies the opacity of the colour, where 0 is completely transparent and 100 is completely opaque. For example, &quot;[50]red&quot; is a half-transparent red, while &quot;[95]#00ff00&quot; is an almost opaque green. This is the recommended format to specify transparency values, and works with all ways to specify a colour.</p>
+<p>For complete control, rxvt-unicode also supports &quot;rgba:rrrr/gggg/bbbb/aaaa&quot; (exactly four hex digits/component) colour specifications, where the additional &quot;aaaa&quot; component specifies opacity (alpha) values. The minimum value of 0000 is completely transparent, while &quot;ffff&quot; is completely opaque). The two example colours from earlier could also be specified as &quot;rgba:ff00/0000/0000/8000&quot; and &quot;rgba:0000/ff00/0000/f332&quot;.</p>
+<p>You probably need to specify <b>&quot;-depth 32&quot;</b>, too, to force a visual with alpha channels, and have the luck that your X-server uses ARGB pixel layout, as X is far from just supporting ARGB visuals out of the box, and rxvt-unicode just fudges around.</p>
+<p>For example, the following selects an almost completely transparent black background, and an almost opaque pink foreground:</p>
+
+<pre>   urxvt -depth 32 -bg rgba:0000/0000/0000/4444 -fg &quot;[80]pink&quot;
+</pre>
+<p>When not using a background image, then the interpretation of the alpha channel is up to your compositing manager (most interpret it as transparency of course).</p>
+<p>When using a background pixmap or pseudo-transparency, then the background colour will always behave as if it were completely transparent (so the background image shows instead), regardless of how it was specified, while other colours will either be transparent as specified (the background image will show through) on servers supporting the RENDER extension, or fully opaque on servers not supporting the RENDER EXTENSION.</p>
+<p>Please note that due to bugs in Xft, specifying alpha values might result in garbage being displayed when the X-server does not support the RENDER extension.</p> <h2>ENVIRONMENT</h2>
+<p><b>urxvt</b> sets and/or uses the following environment variables:</p>
+<dl> 
+<dt><b>TERM</b></dt> 
+<dd>Normally set to &quot;rxvt-unicode&quot;, unless overwritten at configure time, via resources or on the command line.</dd> 
+<dt><b>COLORTERM</b></dt> 
+<dd>Either &quot;rxvt&quot;, &quot;rxvt-xpm&quot;, depending on whether urxvt was compiled with background image support, and optionally with the added extension &quot;-mono&quot; to indicate that rxvt-unicode runs on a monochrome screen.</dd> 
+<dt><b>COLORFGBG</b></dt> 
+<dd>Set to a string of the form &quot;fg;bg&quot; or &quot;fg;xpm;bg&quot;, where &quot;fg&quot; is the colour code used as default foreground/text colour (or the string &quot;default&quot; to indicate that the default-colour escape sequence is to be used), &quot;bg&quot; is the colour code used as default background colour (or the string &quot;default&quot;), and &quot;xpm&quot; is the string &quot;default&quot; if urxvt was compiled with background image support. Libraries like &quot;ncurses&quot; and &quot;slang&quot; can (and do) use this information to optimize screen output.</dd> 
+<dt><b>WINDOWID</b></dt> 
+<dd>Set to the (decimal) X Window ID of the urxvt window (the toplevel window, which usually has subwindows for the scrollbar, the terminal window and so on).</dd> 
+<dt><b>TERMINFO</b></dt> 
+<dd>Set to the terminfo directory iff urxvt was configured with &quot;--with-terminfo=PATH&quot;.</dd> 
+<dt><b>DISPLAY</b></dt> 
+<dd>Used by urxvt to connect to the display and set to the correct display in its child processes if &quot;-display&quot; isn't used to override. It defaults to &quot;:0&quot; if it doesn't exist.</dd> 
+<dt><b>SHELL</b></dt> 
+<dd>The shell to be used for command execution, defaults to &quot;/bin/sh&quot;.</dd> 
+<dt><b>RXVT_SOCKET</b> [<i>sic</i>]</dt> 
+<dd>The unix domain socket path used by <a href="/docs/linux/man/1-urxvtc/">urxvtc</a>(1) and <a href="/docs/linux/man/1-urxvtd/">urxvtd</a>(1). <p>Default <i>$HOME</i><i>/.urxvt/urxvtd-&lt;nodename&gt;</i>.</p> </dd> 
+<dt><b>URXVT_PERL_LIB</b></dt> 
+<dd>Additional <i>:</i>-separated library search path for perl extensions. Will be searched after <b>-perl-lib</b> but before <i>~/.urxvt/ext</i> and the system library directory.</dd> 
+<dt><b>URXVT_PERL_VERBOSITY</b></dt> 
+<dd>See <a href="/docs/linux/man/3-urxvtperl/">urxvtperl</a>(3).</dd> 
+<dt><b>HOME</b></dt> 
+<dd>Used to locate the default directory for the unix domain socket for daemon communications and to locate various resource files (such as &quot;.Xdefaults&quot;)</dd> 
+<dt><b>XAPPLRESDIR</b></dt> 
+<dd>Directory where application-specific X resource files are located.</dd> 
+<dt><b>XENVIRONMENT</b></dt> 
+<dd>If set and accessible, gives the name of a X resource file to be loaded by urxvt.</dd>
+</dl> <h2>FILES</h2>
+<dl> 
+<dt><b>/etc/X11/rgb.txt</b></dt> 
+<dd>Colour names.</dd>
+</dl> <h2>SEE ALSO</h2>
+<p><a href="/docs/linux/man/7-urxvt/">urxvt</a>(7), <a href="/docs/linux/man/1-urxvtc/">urxvtc</a>(1), <a href="/docs/linux/man/1-urxvtd/">urxvtd</a>(1), urxvt-<b>extensions</b>(1), urxvt<b>perl</b>(3), <b><a href="/docs/linux/man/1-xterm/">xterm</a></b>(1), <b><a href="/docs/linux/man/1-sh/">sh</a></b>(1), <b><a href="/docs/linux/man/1-resize/">resize</a></b>(1), X(1), <b>pty</b>(4), <b><a href="/docs/linux/man/4-tty/">tty</a></b>(4), <b><a href="/docs/linux/man/5-utmp/">utmp</a></b>(5)</p> <h2>CURRENT PROJECT COORDINATOR</h2>
+<dl> 
+<dt>Project Coordinator</dt> 
+<dd>Marc A. Lehmann &lt;rxvt-unicode@schmorp.de&gt;. <p>&lt;http://software.schmorp.de/pkg/rxvt-unicode.html&gt;</p> </dd>
+</dl> <h2>AUTHORS</h2>
+<dl> 
+<dt>John Bovey</dt> 
+<dd>University of Kent, 1992, wrote the original Xvt.</dd> 
+<dt>Rob Nation &lt;nation@rocket.sanders.lockheed.com&gt;</dt> 
+<dd>very heavily modified Xvt and came up with Rxvt</dd> 
+<dt>Angelo Haritsis &lt;ah@doc.ic.ac.uk&gt;</dt> 
+<dd>wrote the Greek Keyboard Input (no longer in code)</dd> 
+<dt>mj olesen &lt;olesen@me.QueensU.CA&gt;</dt> 
+<dd>Wrote the menu system. <p>Project Coordinator (changes.txt 2.11 to 2.21)</p> </dd> 
+<dt>Oezguer Kesim &lt;kesim@math.fu-berlin.de&gt;</dt> 
+<dd>Project Coordinator (changes.txt 2.21a to 2.4.5)</dd> 
+<dt>Geoff Wing &lt;gcw@pobox.com&gt;</dt> 
+<dd>Rewrote screen display and text selection routines. <p>Project Coordinator (changes.txt 2.4.6 - rxvt-unicode)</p> </dd> 
+<dt>Marc Alexander Lehmann &lt;rxvt-unicode@schmorp.de&gt;</dt> 
+<dd>Forked rxvt-unicode, unicode support, rewrote almost all the code, perl extension, random hacks, numerous bugfixes and extensions. <p>Project Coordinator (Changes 1.0 -)</p> </dd> 
+<dt>Emanuele Giaquinta &lt;emanuele.giaquinta@gmail.com&gt;</dt> 
+<dd>pty/utmp code rewrite, image code improvements, many random hacks and bugfixes.</dd>
+</dl>

@@ -5,27 +5,21 @@ name: "stg-sink"
 section: "1"
 letter: "s"
 url: "/docs/linux/man/1-stg-sink/"
-description: "stg-sink – Send patches deeper down the stack"
+description: "stg-sink – Move patches deeper in the stack"
 ---
 
-<p> stg-sink &#8211; Send patches deeper down the stack </p>
-<h2>SYNOPSIS</h2>
-<pre><code>
-stg sink[-t&lt;target patch&gt;][-n][--][&lt;patches&gt;]
-</code></pre>
-<h2>DESCRIPTION</h2>
-<p> This is the opposite operation of <code><a href="/docs/linux/man/1-stg-float/">stg-float</a></code>(1): move the specified patches down the stack. It is for example useful to group stable patches near the bottom of the stack, where they are less likely to be impacted by the push of another patch, and from where they can be more easily committed or pushed. </p>
-<p> If no patch is specified on command-line, the current patch gets sunk. By default patches are sunk to the bottom of the stack, but the <i>--to</i> option allows one to place them under any applied patch. </p>
-<p> Sinking internally involves popping all patches (or all patches including &lt;target patch&gt;), then pushing the patches to sink, and then (unless <i>--nopush</i> is also given) pushing back into place the formerly-applied patches.</p>
-<h2>OPTIONS</h2>
-<p> -n, --nopush</p>
-<dl>
-<dd> Do not push back on the stack the formerly-applied patches. Only the patches to sink are pushed.</dd></dl>
-<p> -t TARGET, --to TARGET</p>
-<dl>
-<dd> Specify a target patch to place the patches below, instead of sinking them to the bottom of the stack.</dd></dl>
-<p> -k, --keep</p>
-<dl>
-<dd> Keep the local changes.</dd></dl>
-<h2>STGIT</h2>
-<p> Part of the StGit suite &#8211; see <code><a href="/docs/linux/man/1-stg/">stg</a></code>(1) </p>
+<p>stg-sink – Move patches deeper in the stack</p> <h2>SYNOPSIS</h2>
+<pre><code>stg sink [OPTIONS] [patch]...</code></pre><h2>DESCRIPTION</h2>
+<p>Move the specified patches down the stack.</p>
+<p>If no patch is specified on the command line, the current (topmost) patch is sunk. By default, patches are sunk to the bottom of the stack, but the <i>--above</i> or <i>--below</i> (alias <i>--to</i>) options may be used to place them above or below any applied patch.</p>
+<p>Internally, sinking involves popping all patches to the bottom (or to the target patch if <i>--above</i> or <i>--below</i> is used), then pushing the patches to sink, and then, unless <i>--nopush</i> is specified, pushing back any other formerly applied patches.</p>
+<p>Sinking may be useful, for example, to group stable patches at the bottom of the stack where they less likely to be impacted by the push of another patch, and from where they can be more easily committed or pushed to another repository.</p> <h2>OPTIONS</h2>
+<p>-n, --nopush</p>
+<p>Do not push any formerly applied patches after sinking. Only the patches to sink are pushed.</p>
+<p>-t &lt;target&gt;, --below=&lt;target&gt;, --to=&lt;target&gt;</p>
+<p>Sink patches below &lt;target&gt; patch.</p><p>Specified patches are placed below &lt;target&gt; instead of at the bottom of the stack.</p> <p>-T &lt;target&gt;, --above=&lt;target&gt;</p>
+<p>Sink patches above &lt;target&gt; patch.</p><p>Specified patches are placed above &lt;target&gt; instead of at the bottom of the stack.</p> <p>-k, --keep</p>
+<p>Keep the local changes</p>
+<p>--committer-date-is-author-date</p>
+<p>Instead of using the current time as the committer date, use the author date of the commit as the committer date.</p> <h2>STGIT</h2>
+<p>Part of the StGit suite - see <b><a href="/docs/linux/man/1-stg/">stg</a></b>(1)</p>

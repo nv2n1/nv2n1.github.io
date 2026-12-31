@@ -8,47 +8,38 @@ url: "/docs/linux/man/1-rrdgraph_data/"
 description: "rrdgraph_data – preparing data for graphing in rrdtool graph"
 ---
 
-<p> rrdgraph_data &#8211; preparing data for graphing in rrdtool graph </p>
-<h2>SYNOPSIS</h2>
-<p> <code>DEF:</code><i>&lt;vname&gt;</i>=<i>&lt;rrdfile&gt;</i>:<i>&lt;ds-name&gt;</i>:<i>&lt;</i><i>CF</i><i>&gt;</i>[:step=<i>&lt;step&gt;</i>][:start=<i>&lt;time&gt;</i>][:end=<i>&lt;time&gt;</i>][:reduce=<i>&lt;</i>CF<i>&gt;</i>] </p>
-<p> <code>VDEF</code>:<i>vname</i>=<i></i><i>RPN</i><i> expression</i> </p>
-<p> <code>CDEF</code>:<i>vname</i>=<i></i><i>RPN</i><i> expression</i></p>
-<h2>DESCRIPTION</h2>
-<p> These three instructions extract data values out of the <code>RRD</code> files, optionally altering them (think, for example, of a bytes to bits conversion). If so desired, you can also define variables containing useful information such as maximum, minimum etcetera. Two of the instructions use a language called <code>RPN</code> which is described in its own manual page. </p>
-<p> Variable names (<i>vname</i>) must be made up strings of the following characters <tt>&quot;A-Z, a-z, 0-9, -,_&quot;</tt> and a maximum length of 255 characters. </p>
-<p> When picking variable names, make sure you do not choose a name that is already taken by an RPN operator. A safe bet it to use lowercase or mixed case names for variables since operators will always be in uppercase.</p>
-<h2>DEF</h2>
-<p> <code>DEF:</code><i>&lt;vname&gt;</i>=<i>&lt;rrdfile&gt;</i>:<i>&lt;ds-name&gt;</i>:<i>&lt;</i><i>CF</i><i>&gt;</i>[:step=<i>&lt;step&gt;</i>][:start=<i>&lt;time&gt;</i>][:end=<i>&lt;time&gt;</i>][:reduce=<i>&lt;</i>CF<i>&gt;</i>] </p>
-<p> This command fetches data from an <code>RRD</code> file. The virtual name <i>vname</i> can then be used throughout the rest of the script. By default, an <code>RRA</code> which contains the correct consolidated data at an appropriate resolution will be chosen. The resolution can be overridden with the --step option. The resolution can again be overridden by specifying the <code>step size</code>. The time span of this data is the same as for the graph by default, you can override this by specifying <code>start and end</code>. Remember to escape colons in the time specification! </p>
-<p> If the resolution of the data is higher than the resolution of the graph, the data will be further consolidated. This may result in a graph that spans slightly more time than requested. Ideally each point in the graph should correspond with one <code>CDP</code> from an <code>RRA</code>. For instance, if your <code>RRD</code> has an <code>RRA</code> with a resolution of 1800 seconds per <code>CDP</code>, you should create an image with width 400 and time span 400*1800 seconds (use appropriate start and end times, such as <tt>&quot;--start end-8days8hours&quot;</tt>). </p>
-<p> If consolidation needs to be done, the <code>CF</code> of the <code>RRA</code> specified in the <code>DEF</code> itself will be used to reduce the data density. This behavior can be changed using <tt>&quot;:reduce=</tt>&lt;CF&gt;<tt>&quot;</tt>. This optional parameter specifies the <code>CF</code> to use during the data reduction phase. </p>
-<p> Example: </p>
-<pre>
-        DEF:ds0=router.rrd:ds0:AVERAGE
+<p>rrdgraph_data – preparing data for graphing in rrdtool graph</p> <h2>SYNOPSIS</h2>
+<p>DEF:&lt;vname&gt;=&lt;rrdfile&gt;:&lt;ds-name&gt;:&lt;CF&gt;[:step=&lt;step&gt;][:start=&lt;time&gt;][:end=&lt;time&gt;][:reduce=&lt;CF&gt;][:daemon=&lt;address&gt;]</p><p>VDEF:vname=RPN expression</p><p>CDEF:vname=RPN expression</p><h2>DESCRIPTION</h2>
+<p>These three instructions extract data values out of the <b>RRD</b> files, optionally altering them (think, for example, of a bytes to bits conversion). If so desired, you can also define variables containing useful information such as maximum, minimum etcetera. Two of the instructions use a language called <b>RPN</b> which is described in its own manual page.</p>
+<p>Variable names (<i>vname</i>) must be made up strings of the following characters &quot;A-Z, a-z, 0-9, _, -&quot; and a maximum length of 255 characters.</p>
+<p>When picking variable names, make sure you do not choose a name that is already taken by an RPN operator. A safe bet is to use lowercase or mixed case names for variables since operators will always be in uppercase.</p> <h2>DEF</h2>
+<p><b>DEF:</b><i>&lt;vname&gt;</i>=<i>&lt;rrdfile&gt;</i>:<i>&lt;ds-name&gt;</i>:<i>&lt;CF&gt;</i>[:step=<i>&lt;step&gt;</i>][:start=<i>&lt;time&gt;</i>][:end=<i>&lt;time&gt;</i>][:reduce=<i>&lt;</i><b><i>CF</i></b><i>&gt;</i>][:daemon=<i>&lt;address&gt;</i>]</p>
+<p>This command fetches data from an <b>RRD</b> file. The virtual name <i>vname</i> can then be used throughout the rest of the script. By default, an <b>RRA</b> which contains the correct consolidated data at an appropriate resolution will be chosen. The resolution can be overridden with the --step option. The resolution can again be overridden by specifying the <b>step size</b>. The time span of this data is the same as for the graph by default, you can override this by specifying <b>start and end</b>. Remember to escape colons in the time specification!</p>
+<p>If the resolution of the data is higher than the resolution of the graph, the data will be further consolidated. This may result in a graph that spans slightly more time than requested. Ideally each point in the graph should correspond with one <b>CDP</b> from an <b>RRA</b>. For instance, if your <b>RRD</b> has an <b>RRA</b> with a resolution of 1800 seconds per <b>CDP</b>, you should create an image with width 400 and time span 400*1800 seconds (use appropriate start and end times, such as &quot;--start end-8days8hours&quot;).</p>
+<p>If consolidation needs to be done, the <b>CF</b> of the <b>RRA</b> specified in the <b>DEF</b> itself will be used to reduce the data density. This behavior can be changed using &quot;:reduce=<i>&lt;</i><b>CF</b><i>&gt;</i>&quot;. This optional parameter specifies the <b>CF</b> to use during the data reduction phase.</p>
+<p>It is possible to request single data sources from a specific <i>RRDCacheD</i>, see rrdcached, using the &quot;:daemon=<i>&lt;address&gt;</i>&quot; parameter. The value given to this parameter follows the same syntax as other means to specify the address of the caching daemon. It is described in detail in rrdcached. Beware, however, that colons (in IPv6 addresses and as a port separator, for example) need to be escaped using a backslash.</p>
+<p>Example:</p>
+
+<pre>        DEF:ds0=router.rrd:ds0:AVERAGE
         DEF:ds0weekly=router.rrd:ds0:AVERAGE:step=7200
         DEF:ds0weekly=router.rrd:ds0:AVERAGE:start=end-1h
         DEF:ds0weekly=router.rrd:ds0:AVERAGE:start=11\:00:end=start+1h
-</pre>
-<h2>VDEF</h2>
-<p> <code>VDEF</code>:<i>vname</i>=<i></i><i>RPN</i><i> expression</i> </p>
-<p> This command returns a value and/or a time according to the <code>RPN</code> statements used. The resulting <i>vname</i> will, depending on the functions used, have a value and a time component. When you use this <i>vname</i> in another <code>RPN</code> expression, you are effectively inserting its value just as if you had put a number at that place. The variable can also be used in the various graph and print elements. </p>
-<p> Example: <tt>&quot;VDEF:avg=mydata,AVERAGE&quot;</tt> </p>
-<p> Note that currently only aggregation functions work in VDEF rpn expressions. Patches to change this are welcome.</p>
-<h2>CDEF</h2>
-<p> <code>CDEF</code>:<i>vname</i>=<i></i><i>RPN</i><i> expression</i> </p>
-<p> This command creates a new set of data points (in memory only, not in the <code>RRD</code> file) out of one or more other data series. The <code>RPN</code> instructions are used to evaluate a mathematical function on each data point. The resulting <i>vname</i> can then be used further on in the script, just as if it were generated by a <code>DEF</code> instruction. </p>
-<p> Example: <tt>&quot;CDEF:mydatabits=mydata,8,*&quot;</tt></p>
-<h2>About CDEF versus VDEF</h2>
-<p> At some point in processing, <code>RRDtool</code> has gathered an array of rates ready to display. </p>
-<p> <code>CDEF</code> works on such an array. For example, <i>CDEF:new=ds0,8,*</i> would multiply each of the array members by eight (probably transforming bytes into bits). The result is an array containing the new values. </p>
-<p> <code>VDEF</code> also works on such an array but in a different way. For example, <i>VDEF:max=ds0,MAXIMUM</i> would scan each of the array members and store the maximum value.</p>
-<h3>When do you use <code>VDEF</code> versus <code>CDEF</code>?</h3>
-<p> Use <code>CDEF</code> to transform your data prior to graphing. In the above example, we&#8217;d use a <code>CDEF</code> to transform bytes to bits before graphing the bits. </p>
-<p> You use a <code>VDEF</code> if you want <i>max(1,5,3,2,4)</i> to return five which would be displayed in the graph&#8217;s legend (to answer, what was the maximum value during the graph period). </p>
-<p> If you want to apply &#8216;complex&#8217; operations to the result of a VDEF you have to use a CDEF again since VDEFs only look like RPN expressions, they aren&#8217;t really.</p>
-<h2>SEE ALSO</h2>
-<p> rrdgraph gives an overview of how <code>rrdtool graph</code> works. rrdgraph_data describes <code>DEF</code>,<code>CDEF</code> and <code>VDEF</code> in detail. rrdgraph_rpn describes the <code>RPN</code> language used in the <code>?DEF</code> statements. rrdgraph_graph page describes all of the graph and print functions. </p>
-<p> Make sure to read rrdgraph_examples for tips&amp;tricks.</p>
-<h2>AUTHOR</h2>
-<p> Program by Tobias Oetiker &lt;tobi [at] oetiker.ch&gt; </p>
-<p> This manual page by Alex van den Bogaerdt &lt;alex [at] vandenbogaerdt.nl&gt; with corrections and/or additions by several people </p>
+        DEF:ds0weekly=router.rrd:ds0:AVERAGE:daemon=collect1.example.com
+</pre> <h2>VDEF</h2>
+<p><b>VDEF</b>:<i>vname</i>=<i>RPN expression</i></p>
+<p>This command returns a value and/or a time according to the <b>RPN</b> statements used. The resulting <i>vname</i> will, depending on the functions used, have a value and a time component. When you use this <i>vname</i> in another <b>RPN</b> expression, you are effectively inserting its value just as if you had put a number at that place. The variable can also be used in the various graph and print elements.</p>
+<p>Example: &quot;VDEF:avg=mydata,AVERAGE&quot;</p>
+<p>Note that currently only aggregation functions work in VDEF rpn expressions. Patches to change this are welcome.</p> <h2>CDEF</h2>
+<p><b>CDEF</b>:<i>vname</i>=<i>RPN expression</i></p>
+<p>This command creates a new set of data points (in memory only, not in the <b>RRD</b> file) out of one or more other data series. The <b>RPN</b> instructions are used to evaluate a mathematical function on each data point. The resulting <i>vname</i> can then be used further on in the script, just as if it were generated by a <b>DEF</b> instruction.</p>
+<p>Example: &quot;CDEF:mydatabits=mydata,8,*&quot;</p> <h2>About CDEF versus VDEF</h2>
+<p>At some point in processing, <b>RRDtool</b> has gathered an array of rates ready to display.</p>
+<p><b>CDEF</b> works on such an array. For example, <i>CDEF:new=ds0,8,*</i> would multiply each of the array members by eight (probably transforming bytes into bits). The result is an array containing the new values.</p>
+<p><b>VDEF</b> also works on such an array but in a different way. For example, <i>VDEF:max=ds0,MAXIMUM</i> would scan each of the array members and store the maximum value.</p> <h3>When do you use <b>VDEF</b> versus <b>CDEF</b>?</h3>
+<p>Use <b>CDEF</b> to transform your data prior to graphing. In the above example, we'd use a <b>CDEF</b> to transform bytes to bits before graphing the bits.</p>
+<p>You use a <b>VDEF</b> if you want <i>max(1,5,3,2,4)</i> to return five which would be displayed in the graph's legend (to answer, what was the maximum value during the graph period).</p>
+<p>If you want to apply 'complex' operations to the result of a VDEF you have to use a CDEF again since VDEFs only look like RPN expressions, they aren't really.</p> <h2>SEE ALSO</h2>
+<p>rrdgraph gives an overview of how <b>rrdtool graph</b> works. rrdgraph_data describes <b>DEF</b>,<b>CDEF</b> and <b>VDEF</b> in detail. rrdgraph_rpn describes the <b>RPN</b> language used in the <b>?DEF</b> statements. rrdgraph_graph page describes all of the graph and print functions.</p>
+<p>Make sure to read rrdgraph_examples for tips&amp;tricks.</p> <h2>AUTHOR</h2>
+<p>Program by Tobias Oetiker &lt;tobi@oetiker.ch&gt;</p>
+<p>This manual page by Alex van den Bogaerdt &lt;alex@vandenbogaerdt.nl&gt; with corrections and/or additions by several people</p>
