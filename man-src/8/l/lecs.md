@@ -7,13 +7,12 @@ url: "/docs/linux/man/8-lecs/"
 description: "les, bus – ATM LAN Emulation service demons"
 ---
 
-<p>les, bus &#8211; ATM LAN Emulation service demons</p>
-<h2>Synopsis</h2>
-<p><code>lecs</code> [<code>-l&nbsp;</code><i>listen_address</i>] [<code>-f&nbsp;</code><i>configuration_file</i>] [<code>-d&nbsp;]</code></p>
-<h2>Description</h2>
-<p>LE Service consists of three components: LAN Emulation Configuration Server (<code>lecs</code>), LAN Emulation Server ( <code><a href="/docs/linux/man/8-les/">les</a>(8)</code>) and Broadcast and Unknown Server (<code><a href="/docs/linux/man/8-bus/">bus</a>(8)</code>). </p>
-<p> <code>Lecs</code> implements the distribution of LECs to different emulated LANs. This is done by giving different LAN Emulation Server ATM addresses to LECs. Distribution is based on <code>lecs</code>&#8216;s configuration database and information provided by the LE client. It is not required that a <code>lecs</code> exists for all emulated LANs. It is possible to bypass this configuration phase by directly telling ATM address of the <code><a href="/docs/linux/man/8-les/">les</a>(8)</code> to the LEC. </p>
-<p> Configuration file example for <code>lecs</code>: </p>
+<p>les, bus – ATM LAN Emulation service demons</p> <h2>SYNOPSIS</h2>
+<pre><code>lecs [-l listen_address] [-f configuration_file] [-d ]</code></pre><h2>DESCRIPTION</h2>
+<p>LE Service consists of three components: LAN Emulation Configuration Server (<b>lecs</b>), LAN Emulation Server ( <b><a href="/docs/linux/man/8-les/">les</a>(8)</b>) and Broadcast and Unknown Server (<b><a href="/docs/linux/man/8-bus/">bus</a>(8)</b>).</p>
+<p><b>Lecs</b> implements the distribution of LECs to different emulated LANs. This is done by giving different LAN Emulation Server ATM addresses to LECs. Distribution is based on <b>lecs</b>'s configuration database and information provided by the LE client. It is not required that a <b>lecs</b> exists for all emulated LANs. It is possible to bypass this configuration phase by directly telling ATM address of the <b><a href="/docs/linux/man/8-les/">les</a>(8)</b> to the LEC.</p>
+<p>Configuration file example for <b>lecs</b>: <br/>
+</p>
 <pre># Our ATM address (should be included to differentiate us from 
 # e.g. LEC)
 # Must be before ELAN definitions
@@ -42,36 +41,35 @@ DEFAULT
 # other ELANs
 #DEFAULT
 LES= 470023000000030300010002010020ea000ae902
-Type=Ethernet</pre>
-<p>Rules for finding ELAN definitions using information provided in LE_CONFIGURE_REQUEST and the configuration file are as follows: </p>
+Type=Ethernet
+</pre><p>Rules for finding ELAN definitions using information provided in LE_CONFIGURE_REQUEST and the configuration file are as follows:</p>
+
 <pre>1. Find an entry where ELAN-NAME matches exactly and an 
- ATM address of the LEC is found in ELAN definition. 
- These are to match exactly with the information given in 
- LE_CONFIGURE_REQUEST. If ELAN-NAME is found, but ATM 
- address doesn't match then reject with reason &quot;Permission 
- denied&quot;.
+   ATM address of the LEC is found in ELAN definition. 
+   These are to match exactly with the information given in 
+   LE_CONFIGURE_REQUEST. If ELAN-NAME is found, but ATM 
+   address doesn't match then reject with reason &quot;Permission 
+   denied&quot;.
 2. Search for first ELAN which matches in type of emulated LAN, 
- maximum frame size and ATM address of the LEC.
+   maximum frame size and ATM address of the LEC.
 3. If matching ELAN was not found, return default ELAN 
- definitions.
+   definitions.
 4. No match, so request is rejected with reason &quot;No 
- Configuration&quot;.</pre>
-<p><code>SIGHUP</code> restarts the server.</p>
-<h2>Options</h2>
-<dl>
-<dt><code>-d</code></dt>
-<dd>Reads the configuration file, dumps its contents and exits.</dd>
-<dt><code>-l&nbsp;</code><i>listen_address</i></dt>
-<dd>Use the <i>listen_address</i> to where wait connections.</dd>
-<dt><code>-f&nbsp;</code><i>configuration_file</i></dt>
-<dd>Use the specified configuration file instead of <code>.lecs_conf</code>.</dd></dl>
-<h2>Files</h2>
-<dl>
-<dt><code>.lecs_conf</code></dt>
-<dd>configuration file</dd></dl>
-<h2>Bugs</h2>
-<p>Undocumented.</p>
-<h2>Author</h2>
-<p>Marko Kiiskila, TUT &lt;carnil [at] cs.tut.fi&gt;</p>
-<h2>See Also</h2>
-<p><a href="/docs/linux/man/8-les/">les</a>(8), <a href="/docs/linux/man/8-atmsigd/">atmsigd</a>(8), <a href="/docs/linux/man/8-zeppelin/">zeppelin</a>(8) </p>
+   Configuration&quot;.</pre>
+<p><br/>
+<b>SIGHUP</b> restarts the server.</p><h2>OPTIONS</h2>
+<dl> 
+<dt><b>-d</b></dt> 
+<dd>Reads the configuration file, dumps its contents and exits.</dd> 
+<dt><b>-l </b><i>listen_address</i><b></b></dt> 
+<dd>Use the <i>listen_address</i> to where wait connections.</dd> 
+<dt><b>-f </b><i>configuration_file</i><b></b></dt> 
+<dd>Use the specified configuration file instead of <b>.lecs_conf</b>.</dd>
+</dl> <h2>FILES</h2>
+<dl> 
+<dt><b>.lecs_conf</b></dt> 
+<dd>configuration file</dd>
+</dl> <h2>BUGS</h2>
+<p>Undocumented.</p> <h2>AUTHOR</h2>
+<p>Marko Kiiskila, TUT &lt;carnil@cs.tut.fi&gt;</p> <h2>SEE ALSO</h2>
+<p><a href="/docs/linux/man/8-les/">les</a>(8), <a href="/docs/linux/man/8-atmsigd/">atmsigd</a>(8), <a href="/docs/linux/man/8-zeppelin/">zeppelin</a>(8)</p>

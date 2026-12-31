@@ -7,21 +7,20 @@ url: "/docs/linux/man/8-mkcp/"
 description: "mkcp – make a NILFS2 checkpoint"
 ---
 
-<p>mkcp &#8211; make a NILFS2 checkpoint</p>
-<h2>Synopsis</h2>
-<p><code>mkcp</code> [<i>options</i>] [<i>device</i>]</p>
-<h2>Description</h2>
-<p><code>mkcp</code> is a utility for making a checkpoint or snapshot for the NILFS2 file system found in <i>device</i>. When <i>device</i> is omitted, it tries to find a NILFS2 file system from <i>/proc/mounts</i>. </p>
-<p> This command is valid only for mounted NILFS2 file systems, and will fail if the <i>device</i> has no active mounts.</p>
-<h2>Options</h2>
-<dl>
-<dt><code>-s</code></dt>
-<dd>Create a snapshot.</dd>
-<dt><code>-h</code></dt>
-<dd>Display help message and exit.</dd></dl>
-<h2>Author</h2>
-<p>Koji Sato &lt;koji [at] osrg.net&gt;</p>
-<h2>Availability</h2>
-<p><code>mkcp</code> is part of the nilfs-utils package and is available from <a rel="nofollow" href="http://www.nilfs.org.">http://www.nilfs.org.</a></p>
-<h2>See Also</h2>
-<p><code><a href="/docs/linux/man/8-nilfs/">nilfs</a></code>(8), <code><a href="/docs/linux/man/1-lscp/">lscp</a></code>(1), <code><a href="/docs/linux/man/8-chcp/">chcp</a></code>(8), <code><a href="/docs/linux/man/8-rmcp/">rmcp</a></code>(8). </p>
+<p>mkcp – make a NILFS2 checkpoint</p> <h2>SYNOPSIS</h2>
+<pre><code>mkcp [options] [device]</code></pre><h2>DESCRIPTION</h2>
+<p><b>mkcp</b> is a utility for making a checkpoint or snapshot for the NILFS2 file system found in <i>device</i>. When <i>device</i> is omitted, it tries to find a NILFS2 file system from <i>/proc/mounts</i>.</p>
+<p>This command is valid only for mounted NILFS2 file systems, and will fail if the <i>device</i> has no active mounts.</p> <h2>OPTIONS</h2>
+<dl> 
+<dt><b>-s</b>, <b>--snapshot</b></dt> 
+<dd>Create a snapshot.</dd> 
+<dt><b>-p</b>, <b>--print</b></dt> 
+<dd>Print the checkpoint number when successfully created.</dd> 
+<dt><b>-h</b>, <b>--help</b></dt> 
+<dd>Display help message and exit.</dd> 
+<dt><b>-V</b>, <b>--version</b></dt> 
+<dd>Display version and exit.</dd>
+</dl> <h2>AUTHOR</h2>
+<p>Koji Sato</p> <h2>AVAILABILITY</h2>
+<p><b>mkcp</b> is part of the nilfs-utils package and is available from https://nilfs.sourceforge.io.</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/8-nilfs/">nilfs</a></b>(8), <b><a href="/docs/linux/man/1-lscp/">lscp</a></b>(1), <b><a href="/docs/linux/man/8-chcp/">chcp</a></b>(8), <b><a href="/docs/linux/man/8-rmcp/">rmcp</a></b>(8), <b>nilfs-tune</b>(8).</p>

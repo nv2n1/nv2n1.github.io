@@ -7,48 +7,45 @@ url: "/docs/linux/man/8-semanage-login/"
 description: "semanage-login – SELinux Policy Management linux user to SELinux User mapping tool"
 ---
 
-<p><code>semanage-login -- SELinux Policy Management linux user to SELinux User mapping tool</code></p>
-<h2>Synopsis</h2>
-<p><code>semanage login [-h] [-n] [-N] [-S STORE] [ --add -s SEUSER -r RANGE LOGIN | --delete LOGIN | --deleteall | --extract | --list [-C] | --modify -s SEUSER -r RANGE LOGIN ]</code> </p>
-<h2>Description</h2>
-<p>semanage is used to configure certain elements of SELinux policy without requiring modification to or recompilation from policy sources. semanage login controls the mapping between a Linux User and the SELinux User. It can be used to turn on confined users. For example you could define that a particular user or group of users will login to a system as the user_u user. Prefix the group name with a &#8216;%&#8217; sign to indicate a group name. </p>
-<h2>Options</h2>
-<dl>
-<dt><i>-h, --help</i></dt>
-<dd>show this help message and exit</dd>
-<dt><i>-n, --noheading</i></dt>
-<dd>Do not print heading when listing the specified object type</dd>
-<dt><i>-N, --noreload</i></dt>
-<dd>Do not reload policy after commit</dd>
-<dt><i>-C, --locallist</i></dt>
-<dd>List local customizations</dd>
-<dt><i>-S STORE, --store STORE</i></dt>
-<dd>Select an alternate SELinux Policy Store to manage</dd>
-<dt><i>-a, --add</i></dt>
-<dd>Add a record of the specified object type</dd>
-<dt><i>-d, --delete</i></dt>
-<dd>Delete a record of the specified object type</dd>
-<dt><i>-m, --modify</i></dt>
-<dd>Modify a record of the specified object type</dd>
-<dt><i>-l, --list</i></dt>
-<dd>List records of the specified object type</dd>
-<dt><i>-E, --extract</i></dt>
-<dd>Extract customizable commands, for use within a transaction</dd>
-<dt><i>-D, --deleteall</i></dt>
-<dd>Remove all local customizations</dd>
-<dt><i>-s SEUSER, --seuser SEUSER</i></dt>
-<dd>SELinux user name</dd>
-<dt><i>-r RANGE, --range RANGE</i></dt>
-<dd>MLS/MCS Security Range (MLS/MCS Systems only) SELinux Range for SELinux login mapping defaults to the SELinux user record range. SELinux Range for SELinux user defaults to s0. </dd>
-</dl>
-<h2>Example</h2>
-<pre>Modify the default user on the system to the guest_u user
+<p><b>semanage-login - SELinux Policy Management linux user to SELinux User mapping tool</b></p> <h2>SYNOPSIS</h2>
+<pre><code>semanage login [-h] [-n] [-N] [-S STORE] [ --add -s SEUSER -r RANGE LOGIN | --delete LOGIN | --deleteall | --extract | --list [-C] | --modify -s SEUSER -r RANGE LOGIN ]</code></pre><h2>DESCRIPTION</h2>
+<p>semanage is used to configure certain elements of SELinux policy without requiring modification to or recompilation from policy sources. <b>semanage login</b> controls the mapping between a Linux User and the SELinux User. It can be used to turn on confined users. For example you could define that a particular user or group of users will login to a system as the user_u user. Prefix the group name with a '%' sign to indicate a group name.</p>
+ <h2>OPTIONS</h2>
+<dl> 
+<dt><i>-h, --help</i></dt> 
+<dd>Show this help message and exit</dd> 
+<dt><i>-n, --noheading</i></dt> 
+<dd>Do not print heading when listing the specified object type</dd> 
+<dt><i>-N, --noreload</i></dt> 
+<dd>Do not reload policy after commit</dd> 
+<dt><i>-C, --locallist</i></dt> 
+<dd>List local customizations</dd> 
+<dt><i>-S STORE, --store STORE</i></dt> 
+<dd>Select an alternate SELinux Policy Store to manage</dd> 
+<dt><i>-a, --add</i></dt> 
+<dd>Add a record of the specified object type</dd> 
+<dt><i>-d, --delete</i></dt> 
+<dd>Delete a record of the specified object type</dd> 
+<dt><i>-m, --modify</i></dt> 
+<dd>Modify a record of the specified object type</dd> 
+<dt><i>-l, --list</i></dt> 
+<dd>List records of the specified object type</dd> 
+<dt><i>-E, --extract</i></dt> 
+<dd>Extract customizable commands, for use within a transaction</dd> 
+<dt><i>-D, --deleteall</i></dt> 
+<dd>Remove all local customizations</dd> 
+<dt><i>-s SEUSER, --seuser SEUSER</i></dt> 
+<dd>SELinux user name</dd> 
+<dt><i>-r RANGE, --range RANGE</i></dt> 
+<dd>MLS/MCS Security Range (MLS/MCS Systems only) SELinux Range for SELinux login mapping defaults to the SELinux user record range. SELinux Range for SELinux user defaults to s0.  </dd>
+</dl> <h2>EXAMPLE</h2>
+<pre>Set the default SELinux user on the system to guest_u
 # semanage login -m -s guest_u __default__
-Assign gijoe user on an MLS machine a range and to the staff_u user
+Map user gijoe to SELinux user staff_u and assign MLS range SystemLow-Secret
 # semanage login -a -s staff_u -rSystemLow-Secret gijoe
-Assign all users in the engineering group to the staff_u user
-# semanage login -a -s staff_u %engineering</pre>
-<h2>See Also</h2>
-<p><code>selinux (8),</code> <code>semanage (8),</code> <code>semanage-user (8)</code> </p>
-<h2>Author</h2>
-<p>This man page was written by Daniel Walsh &lt;dwalsh [at] redhat.com&gt;</p>
+Map all users in the engineering group to SELinux user staff_u
+# semanage login -a -s staff_u %engineering
+</pre> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/8-selinux/">selinux</a></b>(8), <b><a href="/docs/linux/man/8-semanage/">semanage</a></b>(8), <b><a href="/docs/linux/man/8-semanage-user/">semanage-user</a></b>(8)</p>
+ <h2>AUTHOR</h2>
+<p>This man page was written by Daniel Walsh &lt;dwalsh@redhat.com&gt;</p>
