@@ -861,7 +861,7 @@
 {"id": 291868, "section": "1", "name": "blockmedian", "url": "/docs/linux/man/1-blockmedian/", "title": "blockmedian(1)", "description": "blockmedian – Block average (x, y, z) data tables by L1 norm"}
 {"id": 291869, "section": "1", "name": "blockmode", "url": "/docs/linux/man/1-blockmode/", "title": "blockmode(1)", "description": "blockmode – Block average (x, y, z) data tables by mode estimation"}
 {"id": 291870, "section": "1", "name": "blogin", "url": "/docs/linux/man/1-blogin/", "title": "blogin(1)", "description": "clogin – Cisco login script"}
-{"id": 291871, "section": "1", "name": "bloom", "url": "/docs/linux/man/1-bloom/", "title": "bloom(1)", "description": "bloom – utility to work with Bloom filters"}
+{"id": 291871, "section": "1", "name": "bloom", "url": "/docs/linux/man/1-bloom/", "title": "bloom(1)", "description": "bloom – bloom Documentation"}
 {"id": 291872, "section": "1", "name": "bltk", "url": "/docs/linux/man/1-bltk/", "title": "bltk(1)", "description": "bltk – tool kit is used to measure battery life and performance under different workloads on Linux."}
 {"id": 291873, "section": "1", "name": "bltk_report", "url": "/docs/linux/man/1-bltk_report/", "title": "bltk_report(1)", "description": "bltk_report – automated report creation bltk_report_table – summary table creation from several results folders bltk_plot – graph drawing"}
 {"id": 291874, "section": "1", "name": "bluefish", "url": "/docs/linux/man/1-bluefish/", "title": "bluefish(1)", "description": "bluefish – editor for experienced web designers and programmers"}
