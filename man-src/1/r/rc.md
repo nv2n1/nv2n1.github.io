@@ -5,646 +5,142 @@ name: "rc"
 section: "1"
 letter: "r"
 url: "/docs/linux/man/1-rc/"
-description: "rc – shell"
+description: "rc, cd, eval, exec, exit, flag, rfork, shift, wait, whatis, ., ~ – command language"
 ---
 
-<p> rc &#8211; shell</p>
-<h2>SYNOPSIS</h2>
-<p> <code>rc</code> [<code>-deiIlnopsvx</code>] [<code>-c</code> <i>command</i>] [<i>arguments</i>]</p>
-<h2>DESCRIPTION</h2>
-<p> <i>rc</i> is a command interpreter and programming language similar to <i><a href="/docs/linux/man/1-sh/">sh</a></i>(1). It is based on the AT&amp;T Plan 9 shell of the same name. The shell offers a C-like syntax (much more so than the C shell), and a powerful mechanism for manipulating variables. It is reasonably small and reasonably fast, especially when compared to contemporary shells. Its use is intended to be interactive, but the language lends itself well to scripts.</p>
-<h2>OPTIONS</h2>
-<dl>
-<dt> R-c</dt>
-<dd> If R-c is present, commands are executed from the immediately following argument. Any further arguments to <i>rc</i> are placed in R$*R. R$* Thus: </dd>
-<pre>
-Rrc -c 'echo $*' 1 2 3
+<p>rc, cd, eval, exec, exit, flag, rfork, shift, wait, whatis, ., ~ – command language</p> <h2>SYNOPSIS</h2>
+<pre><code>rc [ -srdiIlxepvV ] [ -c command ] [ file [ arg ... ]]</code></pre><h2>DESCRIPTION</h2>
+<p><i>Rc</i> is the Plan 9 shell. It executes command lines read from a terminal or a file or, with the <b>-c</b> flag, from <i>rc's</i> argument list.</p> <h3>Command Lines</h3>
+<p>A command line is a sequence of commands, separated by ampersands or semicolons (<b>&amp;</b> or <b>;</b>), terminated by a newline. The commands are executed in sequence from left to right. <i>Rc</i> does not wait for a command followed by <b>&amp;</b> to finish executing before starting the following command. Whenever a command followed by <b>&amp;</b> is executed, its process id is assigned to the <i>rc</i> variable <b>$apid</b>. Whenever a command <i>not</i> followed by <b>&amp;</b> exits or is terminated, the <i>rc</i> variable <b>$status</b> gets the process's wait message (see <i><a href="/docs/linux/man/3-wait/">wait</a></i>(3)); it will be the null string if the command was successful.</p>
+<p>A long command line may be continued on subsequent lines by typing a backslash (<b>\</b>) followed by a newline. This sequence is treated as though it were a blank. Backslash is not otherwise a special character.</p>
+<p>A number-sign (<b>#</b>) and any following characters up to (but not including) the next newline are ignored, except in quotation marks.</p> <h3>Simple Commands</h3>
+<p>A simple command is a sequence of arguments interspersed with I/O redirections. If the first argument is the name of an <i>rc</i> function or of one of <i>rc's</i> built-in commands, it is executed by <i>rc</i>. Otherwise if the name starts with a slash (<b>/</b>), it must be the path name of the program to be executed. Names containing no initial slash are searched for in a list of directory names stored in <b>$path</b>. The first executable file of the given name found in a directory in <b>$path</b> is the program to be executed. To be executable, the user must have execute permission (see <i><a href="/docs/linux/man/3-stat/">stat</a></i>(3)) and the file must be either an executable binary for the current machine's CPU type, or a shell script. Shell scripts begin with a line containing the full path name of a shell (usually <b>/bin/rc</b>), prefixed by</p>
+<p>The first word of a simple command cannot be a keyword unless it is quoted or otherwise disguised. The keywords are</p>
+<pre>	for in while if not switch fn ~ ! @
+</pre> <h3>Arguments and Variables</h3>
+<p>A number of constructions may be used where <i>rc's</i> syntax requires an argument to appear. In many cases a construction's value will be a list of arguments rather than a single string.</p>
+<p>The simplest kind of argument is the unquoted word: a sequence of one or more characters none of which is a blank, tab, newline, or any of the following:</p>
+<pre>	# ; &amp; | ^ $ = ` ' { } ( ) &lt; &gt;
+</pre><p>An unquoted word that contains any of the characters <b>*</b> <b>?</b> <b>[</b> is a pattern for matching against file names. The character <b>*</b> matches any sequence of characters, <b>?</b> matches any single character, and <b>[</b><i>class</i><b>]</b> matches any character in the <i>class</i>. If the first character of <i>class</i> is <b>~</b>, the class is complemented. The <i>class</i> may also contain pairs of characters separated by <b>-</b>, standing for all characters lexically between the two. The character <b>/</b> must appear explicitly in a pattern, as must the first character of the path name components <b>.</b> and <b>..</b>. A pattern is replaced by a list of arguments, one for each path name matched, except that a pattern matching no names is not replaced by the empty list, but rather stands for itself. Pattern matching is done after all other operations. Thus,</p><pre>	x=/tmp echo $x^/*.c
+</pre><p>matches <b>/tmp/*.c</b>, rather than matching <b>/*.c</b> and then prefixing <b>/tmp</b>.</p><p>A quoted word is a sequence of characters surrounded by single quotes (<b>'</b>). A single quote is represented in a quoted word by a pair of quotes (<b>''</b>).</p>
+<p>Each of the following is an argument.</p>
+<p><b>(</b><i>arguments</i><b>)</b> <br/> The value of a sequence of arguments enclosed in parentheses is a list comprising the members of each element of the sequence. Argument lists have no recursive structure, although their syntax may suggest it. The following are entirely equivalent:</p>
+<pre>	echo hi there everybody
+	((echo) (hi there) everybody)
 </pre>
-<dd> prints out </dd>
-<pre>
-R1 2 3
+<p><b>$</b><i>argument</i></p>
+<p><b>$</b><i>argument</i><b>(</b><i>subscript</i><b>)</b> <br/> The <i>argument</i> after the <b>$</b> is the name of a variable whose value is substituted. Multiple levels of indirection are possible, but of questionable utility. Variable values are lists of strings. If <i>argument</i> is a number <i>n</i>, the value is the <i>n</i>th element of <b>$*</b>, unless <b>$*</b> doesn't have <i>n</i> elements, in which case the value is empty. If <i>argument</i> is followed by a parenthesized list of subscripts, the value substituted is a list composed of the requested elements (origin 1). The parenthesis must follow the variable name with no spaces. Subscripts can also take the form <i>m</i><b>-</b><i>n</i> or <i>m</i><b>-</b> to indicate a sequence of elements. Assignments to variables are described below.</p>
+<p><b>$#</b><i>argument</i> <br/> The value is the number of elements in the named variable. A variable never assigned a value has zero elements.</p>
+<p>$&quot;<i>argument</i> <br/> The value is a single string containing the components of the named variable separated by spaces. A variable with zero elements yields the empty string.</p>
+<p><b>`{</b><i>command</i><b>}</b> <br/> <i>rc</i> executes the <i>command</i> and reads its standard output, splitting it into a list of arguments, using characters in <b>$ifs</b> as separators. If <b>$ifs</b> is not otherwise set, its value is <b>' \t\n'</b>.</p>
+<p><b>&lt;{</b><i>command</i><b>}</b></p>
+<p><b>&gt;{</b><i>command</i><b>}</b> <br/> The <i>command</i> is executed asynchronously with its standard output or standard input connected to a pipe. The value of the argument is the name of a file referring to the other end of the pipe. This allows the construction of non-linear pipelines. For example, the following runs two commands <b>old</b> and <b>new</b> and uses <b>cmp</b> to compare their outputs</p>
+<pre>	cmp &lt;{old} &lt;{new}
 </pre>
-<dt> R-d</dt>
-<dd> This flag causes <i>rc</i> not to ignore RSIGQUIT or RSIGTERMR. RSIGTERM Thus <i>rc</i> can be made to dump core if sent RSIGQUITR. RSIGQUIT This flag is only useful for debugging <i>rc</i>.</dd>
-<dt> R-e</dt>
-<dd> If the R-e flag is present, then <i>rc</i> will exit if the exit status of a command is false (nonzero). <i>rc</i> will not exit, however, if a conditional fails, e.g., an Rif() command.</dd>
-<dt> R-i</dt>
-<dd> If the R-i flag is present or if the input to <i>rc</i> is from a terminal (as determined by <i>isatty</i>(3)) then <i>rc</i> will be in <i>interactive</i> mode. That is, a prompt (from R$prompt(1)R) R$prompt(1) will be printed before an input line is taken, and <i>rc</i> will ignore RSIGINTR. RSIGINT</dd>
-<dt> R-I</dt>
-<dd> If the R-I flag is present, or if the input to <i>rc</i> is not from a terminal, then <i>rc</i> will not be in interactive mode. No prompts will be printed, and RSIGINT will cause <i>rc</i> to exit.</dd>
-<dt> R-l</dt>
-<dd> If the R-l flag is present, or if <i>rc</i>&#8216;s Rargv[0][0] is a dash R(R-R), R(R- R( then <i>rc</i> will behave as a login shell. That is, it will run commands from R$home/.rcrcR, R$home/.rcrc if this file exists, before reading any other input.</dd>
-<dt> R-n</dt>
-<dd> This flag causes <i>rc</i> to read its input and parse it, but not to execute any commands. This is useful for syntax checking on scripts. If used in combination with the R-x flag, <i>rc</i> will print each command as it is parsed in a form similar to the one used for exporting functions into the environment.</dd>
-<dt> R-o</dt>
-<dd> This flag prevents the usual practice of trying to open R/dev/null on file descriptors 0, 1, and 2, if any of those descriptors are inherited closed.</dd>
-<dt> R-p</dt>
-<dd> This flag prevents <i>rc</i> from initializing shell functions from the environment. This allows <i>rc</i> to run in a protected mode, whereby it becomes more difficult for an <i>rc</i> script to be subverted by placing false commands in the environment. (Note that the presence of this flag does <i>not</i> mean that it is safe to run setuid <i>rc</i> scripts; the usual caveats about the setuid bit still apply.)</dd>
-<dt> R-s</dt>
-<dd> This flag causes <i>rc</i> to read from standard input. Any arguments are placed in R$*R. R$*</dd>
-<dt> R-v</dt>
-<dd> This flag causes <i>rc</i> to echo its input to standard error as it is read.</dd>
-<dt> R-x</dt>
-<dd> This flag causes <i>rc</i> to print every command on standard error before it is executed. It can be useful for debugging <i>rc</i> scripts.</dd></dl>
-<h2>COMMANDS</h2>
-<p> A simple command is a sequence of words, separated by white space (space and tab) characters that ends with a newline, semicolon R(R;R), R(R; R( or ampersand R(R&amp;R). R(R&amp; R( The first word of a command is the name of that command. If the name begins with R/R, R/ R./R, R./ or R../R, R../ then the name is used as an absolute path name referring to an executable file. Otherwise, the name of the command is looked up in a table of shell functions, builtin commands, or as a file in the directories named by R$pathR. R$path</p>
-<h3>Background Tasks</h3>
-<p> A command ending with R&amp; is run in the background; that is, the shell returns immediately rather than waiting for the command to complete. Background commands have R/dev/null connected to their standard input unless an explicit redirection for standard input is used.</p>
-<h3>Subshells</h3>
-<p> A command prefixed with an at-sign R(R@R) R(R@ R( is executed in a subshell. This insulates the parent shell from the effects of state changing operations such as a <code>cd</code> or a variable assignment. For example: </p>
-<pre>
-R@ {cd ..; make}
-</pre>
-<p> will run <i><a href="/docs/linux/man/1-make/">make</a></i>(1) in the parent directory R(R..R), R(R.. R( but leaves the shell running in the current directory.</p>
-<h3>Line continuation</h3>
-<p> A long logical line may be continued over several physical lines by terminating each line (except the last) with a backslash R(R\R). R(R\ R( The backslash-newline sequence is treated as a space. A backslash is not otherwise special to <i>rc</i>. (In addition, inside quotes a backslash loses its special meaning even when it is followed by a newline.)</p>
-<h3>Quoting</h3>
-<p> <i>rc</i> interprets several characters specially; special characters automatically terminate words. The following characters are special: </p>
-<pre>
-R# ; &amp; | ^ $ = ` ' { } ( ) &lt; &gt;
-</pre>
-<p> The single quote R(R&#8217;R) R(R&#8217; R( prevents special treatment of any character other than itself. All characters, including control characters, newlines, and backslashes between two quote characters are treated as an uninterpreted string. A quote character itself may be quoted by placing two quotes in a row. The minimal sequence needed to enter the quote character is R&#8221;&#8221;R. R&#8221;&#8221; The empty string is represented by R&#8221;R. R&#8221; Thus: </p>
-<pre>
-Recho 'What''s the plan, Stan?'
-</pre>
-<p> prints out </p>
-<pre>
-RWhat's the plan, Stan?
-</pre>
-<p> The number sign R(R#R) R(R# R( begins a comment in <i>rc</i>. All characters up to but not including the next newline are ignored. Note that backslash continuation does not work inside a comment, i.e., the backslash is ignored along with everything else.</p>
-<h3>Grouping</h3>
-<p> Zero or more commands may be grouped within braces R(&#8220;R{R&#8221; R(&#8220;R{ R(&#8220; and R&#8220;R}R&#8221;), R&#8220;R} R&#8220; and are then treated as one command. Braces do not otherwise define scope; they are used only for command grouping. In particular, be wary of the command: </p>
-<pre>
-Rfor (i) {
-R    command
-R} | command
-</pre>
-<p> Since pipe binds tighter than RforR, Rfor this command does not perform what the user expects it to. Instead, enclose the whole Rfor statement in braces: </p>
-<pre>
-R{for (i) command} | command
-</pre>
-<p> Fortunately, <i>rc</i>&#8216;s grammar is simple enough that a (confident) user can understand it by examining the skeletal <i><a href="/docs/linux/man/1-yacc/">yacc</a></i>(1) grammar at the end of this man page (see the section entitled <code>GRAMMAR</code>).</p>
-<h3>Input and output</h3>
-<p> The standard output may be redirected to a file with </p>
-<pre>
-Rcommand &gt; file
-</pre>
-<p> and the standard input may be taken from a file with </p>
-<pre>
-Rcommand &lt; file
-</pre>
-<p> Redirections can appear anywhere in the line: the word following the redirection symbol is the filename and must be quoted if it contains spaces or other special characters. These are all equivalent. </p>
-<pre>
-Recho 1 2 3 &gt; foo
-R&gt; foo echo 1 2 3
-Recho 1 2 &gt; foo 3
-</pre>
-<p> File descriptors other than 0 and 1 may be specified also. For example, to redirect standard error to a file, use: </p>
-<pre>
-Rcommand &gt;[2] file
-</pre>
-<p> In order to duplicate a file descriptor, use R&gt;[InR=ImR]. R&gt;[InR=Im R&gt;[InR= R&gt;[In R&gt;[ Thus to redirect both standard output and standard error to the same file, use </p>
-<pre>
-Rcommand &gt; file &gt;[2=1]
-</pre>
-<p> As in <i>sh</i>, redirections are processed from left to right. Thus this sequence </p>
-<pre>
-Rcommand &gt;[2=1] &gt; file
-</pre>
-<p> is usually a mistake. It first duplicates standard error to standard output; then redirects standard output to a file, leaving standard error wherever standard output originally was. </p>
-<p> To close a file descriptor that may be open, use R&gt;[InR=]. R&gt;[In R&gt;[ For example, to close file descriptor 7: </p>
-<pre>
-Rcommand &gt;[7=]
-</pre>
-<p> Note that no spaces may appear in these constructs: </p>
-<pre>
-Rcommand &gt; [2] file
-</pre>
-<p> would send the output of the command to a file named R[2]R, R[2] with the intended filename appearing in the command&#8217;s argument list. </p>
-<p> In order to place the output of a command at the end of an already existing file, use: </p>
-<pre>
-Rcommand &gt;&gt; file
-</pre>
-<p> If the file does not exist, then it is created. </p>
-<p> &#8220;Here documents&#8221; are supported as in <i>sh</i> with the use of </p>
-<pre>
-Rcommand &lt;&lt; 'eof-marker'
-</pre>
-<p> Subsequent lines form the standard input of the command, till a line containing just the marker, in this case Reof-markerR, Reof-marker is encountered. </p>
-<p> If the end-of-file marker is enclosed in quotes, then no variable substitution occurs inside the here document. Otherwise, every variable is substituted by its space-separated-list value (see <code>Flat Lists</code>, below), and if a R^ character follows a variable name, it is deleted. This allows the unambiguous use of variables adjacent to text, as in </p>
-<pre>
-R$variable^follow
-</pre>
-<p> To include a literal R$ in a here document when an unquoted end-of-file marker is being used, enter it as R$$R. R$$ </p>
-<p> Additionally, <i>rc</i> supports &#8220;here strings&#8221;, which are like here documents, except that input is taken directly from a string on the command line. Their use is illustrated here: </p>
-<pre>
-Rcat &lt;&lt;&lt; 'this is a here string' | wc
-</pre>
-<p> (This feature enables <i>rc</i> to export functions using here documents into the environment; the author does not expect users to find this feature useful.)</p>
-<h3>Pipes</h3>
-<p> Two or more commands may be combined in a pipeline by placing the vertical bar R(R|R) R(R| R( between them. The standard output (file descriptor 1) of the command on the left is tied to the standard input (file descriptor 0) of the command on the right. The notation R|[InR=ImR] R|[InR=Im R|[InR= R|[In R|[ indicates that file descriptor <i>n</i> of the left process is connected to file descriptor <i>m</i> of the right process. R|[InR] R|[In R|[ is a shorthand for R|[InR=0]. R|[In R|[ As an example, to pipe the standard error of a command to <i><a href="/docs/linux/man/1-wc/">wc</a></i>(1), use: </p>
-<pre>
-Rcommand |[2] wc
-</pre>
-<p> As with file redirections, no spaces may occur in the construct specifying numbered file descriptors. </p>
-<p> The exit status of a pipeline is considered true if and only if every command in the pipeline exits true.</p>
-<h3>Commands as Arguments</h3>
-<p> Some commands, like <i><a href="/docs/linux/man/1-cmp/">cmp</a></i>(1) or <i><a href="/docs/linux/man/1-diff/">diff</a></i>(1), take their arguments on the command line, and do not read input from standard input. It is convenient sometimes to build nonlinear pipelines so that a command like <i>cmp</i> can read the output of two other commands at once. <i>rc</i> does it like this: </p>
-<pre><code>
-Rcmp &lt; {command} &lt;
-{
-    command
-}
-</code></pre>
-<p> compares the output of the two commands in braces. Note: since this form of redirection is implemented with some kind of pipe, and since one cannot <i><a href="/docs/linux/man/2-lseek/">lseek</a></i>(2) on a pipe, commands that use <i><a href="/docs/linux/man/2-lseek/">lseek</a></i>(2) will hang. For example, some versions of <i><a href="/docs/linux/man/1-diff/">diff</a></i>(1) use <i><a href="/docs/linux/man/2-lseek/">lseek</a></i>(2) on their inputs. </p>
-<p> Data can be sent down a pipe to several commands using <i><a href="/docs/linux/man/1-tee/">tee</a></i>(1) and the output version of this notation: </p>
-<p>Recho hi there | tee &gt; {sed &#8216;s/^/p1 /&#8217;} &gt;<br/>
-{<br/>
-    sed &#8216;s/^/p2 /&#8217;<br/>
-}</p>
-<h2>CONTROL STRUCTURES</h2>
-<p> The following may be used for control flow in <i>rc</i>:</p>
-<h3>If-Else Statements</h3>
-<p> Rif (ItestR) { Rif (Itest Rif (<br/>
- <i> cmd</i> </p>
-<dl>
-<dt> R} else Icmd R} else</dt>
-<dd> The <i>test</i> is executed, and if its return status is zero, the first command is executed, otherwise the second is. Braces are not mandatory around the commands. However, an Relse statement is valid only if it follows a close-brace on the same line. Otherwise, the Rif is taken to be a simple-if: </dd>
-<pre>
-Rif (test)
-R    command
-</pre>
+<p><i>argument</i><b>^</b><i>argument</i> <br/> The <b>^</b> operator concatenates its two operands. If the two operands have the same number of components, they are concatenated pairwise. If not, then one operand must have one component, and the other must be non-empty, and concatenation is distributive.</p> <h3>Free Carets</h3>
+<p>In most circumstances, <i>rc</i> will insert the <b>^</b> operator automatically between words that are not separated by white space. Whenever one of <b>$</b> <b>'</b> <b>`</b> follows a quoted or unquoted word or an unquoted word follows a quoted word with no intervening blanks or tabs, a <b>^</b> is inserted between the two. If an unquoted word immediately follows a <b>$</b> and contains a character other than an alphanumeric, underscore, or <b>*</b>, a <b>^</b> is inserted before the first such character. Thus</p>
+<dl> 
+ 
+<dd><b>cc -$flags $stem.c</b></dd>
 </dl>
-<h3>While and For Loops</h3>
-<dl>
-<dt> Rwhile (ItestR)I cmd Rwhile (ItestR) Rwhile (Itest Rwhile (</dt>
-<dd> <i>rc</i> executes the <i>test</i> and performs the command as long as the <i>test</i> is true.</dd>
-<dt> Rfor (IvarR in IlistR)I cmd Rfor (IvarR in IlistR) Rfor (IvarR in Ilist Rfor (IvarR in Rfor (Ivar Rfor (</dt>
-<dd> <i>rc</i> sets <i>var</i> to each element of <i>list</i> (which may contain variables and backquote substitutions) and runs <i>cmd</i>. If R&#8220;Rin R&#8220; <i>list</i>&#8221; is omitted, then <i>rc</i> will set <i>var</i> to each element of R$*R. R$* For example: </dd>
-<p>Rfor(i in `{ls &#8211; F | grep &#8216;\*$&#8217; | sed &#8216;s/\*$//&#8217;})<br/>
-{<br/>
-    commands<br/>
-}</p>
-<dd> will set R$i to the name of each file in the current directory that is executable.</dd></dl>
-<h3>Switch</h3>
-<dl>
-<dt> Rswitch (IlistR) { caseI &#8230;R } Rswitch (IlistR) { caseI &#8230; Rswitch (IlistR) { case Rswitch (Ilist Rswitch (</dt>
-<dd> <i>rc</i> looks inside the braces after a Rswitch for statements beginning with the word RcaseR. Rcase If any of the patterns following Rcase match the list supplied to RswitchR, Rswitch then the commands up until the next Rcase statement are executed. The metacharacters R*R, R* R[ or R? should not be quoted; matching is performed only against the strings in <i>list</i>, not against file names. (Matching for case statements is the same as for the R~ command.)</dd></dl>
-<h3>Logical Operators</h3>
-<p> There are a number of operators in <i>rc</i> which depend on the exit status of a command. </p>
-<pre>
-Rcommand &amp;&amp; command
-</pre>
-<p> executes the first command and then executes the second command if and only if the first command exits with a zero exit status (&#8220;true&#8221; in Unix). </p>
-<pre>
-Rcommand || command
-</pre>
-<p> executes the first command and then executes the second command if and only if the first command exits with a nonzero exit status (&#8220;false&#8221; in Unix). </p>
-<pre>
-R! command
-</pre>
-<p> negates the exit status of a command.</p>
-<h2>PATTERN MATCHING</h2>
-<p> There are two forms of pattern matching in <i>rc</i>. One is traditional shell globbing. This occurs in matching for file names in argument lists: </p>
-<pre>
-Rcommand argument argument ...
-</pre>
-<p> When the characters R*R, R* R[ or R? occur in an argument or command, <i>rc</i> looks at the argument as a pattern for matching against files. (Contrary to the behavior other shells exhibit, <i>rc</i> will only perform pattern matching if a metacharacter occurs unquoted and literally in the input. Thus, </p>
-<pre>
-Rfoo='*'
-Recho $foo
-</pre>
-<p> will always echo just a star. In order for non-literal metacharacters to be expanded, an Reval statement must be used in order to rescan the input.) Pattern matching occurs according to the following rules: a R* matches any number (including zero) of characters. A R? matches any single character, and a R[ followed by a number of characters followed by a R] matches a single character in that class. The rules for character class matching are the same as those for <i><a href="/docs/linux/man/1-ed/">ed</a></i>(1), with the exception that character class negation is achieved with the tilde R(R~R), R(R~ R( not the caret R(R^R), R(R^ R( since the caret already means something else in <i>rc</i>. </p>
-<p> <i>rc</i> also matches patterns against strings with the R~ command: </p>
-<pre>
-R~ subject pattern pattern ...
-</pre>
-<p> R~ sets R$status to zero if and only if a supplied pattern matches any single element of the subject list. Thus </p>
-<pre>
-R~ foo f*
-</pre>
-<p> sets status to zero, while </p>
-<pre>
-R~ (bar baz) f*
-</pre>
-<p> sets status to one. The null list is matched by the null list, so </p>
-<pre>
-R~ $foo ()
-</pre>
-<p> checks to see whether R$foo is empty or not. This may also be achieved by the test </p>
-<pre>
-R~ $#foo 0
-</pre>
-<p> Note that inside a R~ command <i>rc</i> does not match patterns against file names, so it is not necessary to quote the characters R*R, R* R[ and R?R. R? However, <i>rc</i> does expand the subject against filenames if it contains metacharacters. Thus, the command </p>
-<pre>
-R~ * ?
-</pre>
-<p> returns true if any of the files in the current directory have a single-character name. If the R~ command is given a list as its first argument, then a successful match against any of the elements of that list will cause R~ to return true. For example: </p>
-<pre>
-R~ (foo goo zoo) z*
-</pre>
-<p> is true.</p>
-<h2>LISTS AND VARIABLES</h2>
-<p> The primary data structure in <i>rc</i> is the list, which is a sequence of words. Parentheses are used to group lists. The empty list is represented by R()R. R() Lists have no hierarchical structure; a list inside another list is expanded so the outer list contains all the elements of the inner list. Thus, the following are all equivalent </p>
-<pre>
-Rone two three
-R(one two three)
-R((one) () ((two three)))
-</pre>
-<p> Note that the null string, R&#8221;R, R&#8221; and the null list, R()R, R() are two very different things. Assigning the null string to a variable is a valid operation, but it does not remove its definition. </p>
-<pre>
-Rnull = '' empty = () echo $#null $#empty
-</pre>
-<p> produces the output </p>
-<pre>
-R1 0
-</pre>
-<h3>List Concatenation</h3>
-<p> Two lists may be joined by the concatenation operator R(R^R). R(R^ R( Concatenation works according to the following rules: if the two lists have the same number of elements, then concatenation is pairwise: </p>
-<pre>
-Recho (a- b- c-)^(1 2 3)
-</pre>
-<p> produces the output </p>
-<pre>
-Ra-1 b-2 c-3
-</pre>
-<p> Otherwise, at least one of the lists must have a single element, and then the concatenation is distributive: </p>
-<pre>
-Rcc -^(O g c) (malloc alloca)^.c
-</pre>
-<p> has the effect of performing the command </p>
-<pre>
-Rcc -O -g -c malloc.c alloca.c
-</pre>
-<p> A single word is a list of length one, so </p>
-<pre>
-Recho foo^bar
-</pre>
-<p> produces the output </p>
-<pre>
-Rfoobar
-</pre>
-<h3>Free Carets</h3>
-<p> <i>rc</i> inserts carets (concatenation operators) for free in certain situations, in order to save some typing on the user&#8217;s behalf. For example, the above example could also be typed in as: </p>
-<pre>
-Ropts=(O g c) files=(malloc alloca) cc -$opts $files.c
-</pre>
-<p> <i>rc</i> takes care to insert a free-caret between the R&#8220;R-R&#8221; R&#8220;R- R&#8220; and R$optsR, R$opts as well as between R$files and R.cR. R.c The rule for free carets is as follows: if a word or keyword is immediately followed by another word, keyword, dollar-sign or backquote, then <i>rc</i> inserts a caret between them.</p>
-<h3>Variables</h3>
-<p> A list may be assigned to a variable, using the notation: </p>
-<pre>
-IvarR = IlistIvarR = 
-Ivar
-</pre>
-<p> The special variable R* may also be assigned to using this notation; <i>rc</i> has no <code>set</code> builtin. </p>
-<p> Any non-empty sequence of characters, except a sequence including only digits, may be used as a variable name. Any character except R= may be used, but special characters must be quoted. All user-defined variables are exported into the environment. </p>
-<p> The value of a variable is referenced with the dollar R(R$R) R(R$ R( operator: </p>
-<pre>
-R$IvarR$
-</pre>
-<p> Any variable which has not been assigned a value returns the null list, R()R, R() when referenced. Multiple references are allowed: </p>
-<pre>
-Ra = foo
-Rb = a
-Recho $ $ b
-</pre>
-<p> prints </p>
-<pre>
-Rfoo
-</pre>
-<p> A variable&#8217;s definition may also be removed by assigning the null list to a variable: </p>
-<pre>
-IvarR=()Ivar
-</pre>
-<p> For &#8220;free careting&#8221; to work correctly, <i>rc</i> must make certain assumptions about what characters may appear in a variable name. <i>rc</i> assumes that a variable name consists only of alphanumeric characters, underscore R(R_R) R(R_ R( and star R(R*R). R(R* R( To reference a variable with other characters in its name, quote the variable name. Thus: </p>
-<pre>
-Recho $'we$Ird:Variab!le'
-</pre>
-<h3>Local Variables</h3>
-<p> Any number of variable assignments may be made local to a single command by typing: </p>
-<pre>
-Ra=foo b=bar ... command
-</pre>
-<p> The command may be a compound command, so for example: </p>
-<pre>
-Rpath=. ifs=() {
-R    R...R    
-R}
-</pre>
-<p> sets Rpath to R. and removes Rifs for the duration of one long compound command.</p>
-<h3>Variable Subscripts</h3>
-<p> Variables may be subscripted with the notation </p>
-<pre>
-R$var(InR)R$var(In
-R$var(
-</pre>
-<p> where <i>n</i> is a list of integers (origin 1). The opening parenthesis must immediately follow the variable name. The list of subscripts need not be in order or even unique. Thus, </p>
-<pre>
-Ra=(one two three)
-Recho $a(3 3 3)
-</pre>
-<p> prints </p>
-<pre>
-Rthree three three
-</pre>
-<p> If <i>n</i> references a nonexistent element, then R$var(InR) R$var(In R$var( returns the null list. The notation R$In, R$ where <i>n</i> is an integer, is a shorthand for R$*(InR). R$*(In R$*( Thus, <i>rc</i>&#8216;s arguments may be referred to as R$1R, R$1 R$2R, R$2 and so on. </p>
-<p> Note also that the list of subscripts may be given by any of <i>rc</i>&#8216;s list operations: </p>
-<p>R$var(`{awk &#8216;BEGIN{for(i=1;i&lt;=10;i++)print i;exit; }&#8217;})</p>
-<p> returns the first 10 elements of R$varR. R$var </p>
-<p> To count the number of elements in a variable, use </p>
-<pre>
-R$#var
-</pre>
-<p> This returns a single-element list, with the number of elements in R$varR. R$var</p>
-<h3>Flat Lists</h3>
-<p> In order to create a single-element list from a multi-element list, with the components space-separated, use the dollar-caret R(R$^R) R(R$^ R( operator: </p>
-<pre>
-R$^var
-</pre>
-<p> This is useful when the normal list concatenation rules need to be bypassed. For example, to append a single period at the end of R$pathR, R$path use: </p>
-<pre>
-Recho $^path.
-</pre>
-<p> For compability with the Plan 9 rc, </p>
-<pre>
-R$var
-</pre>
-<p> is accepted as a synonym for dollar-caret.</p>
-<h3>Backquote Substitution</h3>
-<p> A list may be formed from the output of a command by using backquote substitution: </p>
-<pre>
-R`{ command }
-</pre>
-<p> returns a list formed from the standard output of the command in braces. R$ifs is used to split the output into list elements. By default, R$ifs has the value space-tab-newline. The braces may be omitted if the command is a single word. Thus R`ls may be used instead of R`{ls}R. R`{ls} This last feature is useful when defining functions that expand to useful argument lists. A frequent use is: </p>
-<p>Rfn src<br/>
-{<br/>
-    echo *.[chy]<br/>
-}</p>
-<p> followed by </p>
-<pre>
-Rwc `src
-</pre>
-<p> (This will print out a word-count of all C source files in the current directory.) </p>
-<p> In order to override the value of R$ifs for a single backquote substitution, use: </p>
-<pre>
-R`` (ifs-list) { command }
-</pre>
-<p> R$ifs will be temporarily ignored and the command&#8217;s output will be split as specified by the list following the double backquote. For example: </p>
-<pre>
-R`` ($nl :) {cat /etc/passwd}
-</pre>
-<p> splits up R/etc/passwd into fields, assuming that R$nl contains a newline as its value.</p>
-<h2>SPECIAL VARIABLES</h2>
-<p> Several variables are known to <i>rc</i> and are treated specially. In the following list, &#8220;default&#8221; indicates that <i>rc</i> gives the variable a default value on startup; &#8220;no-export&#8221; indicates that the variable is never exported; and &#8220;read-only&#8221; indicates that an attempt to set the variable will silently have no effect. </p>
-<p> Also, &#8220;alias&#8221; means that the variable is aliased to the same name in capitals. For example, an assignment to R$cdpath causes an automatic assignment to R$CDPATHR, R$CDPATH and vice-versa. If R$CDPATH is set when <i>rc</i> is started, its value is imported into R$cdpathR. R$cdpath R$cdpath and R$path are <i>rc</i> lists; R$CDPATH and R$PATH are colon-separated lists. Only the names spelt in capitals are exported into the environment.</p>
-<dl>
-<dt> R*R (no-export) R*</dt>
-<dd> The argument list of <i>rc</i>. R$1, $2, etc. are the same as R$*(1)R, R$*(1) R$*(2)R, R$*(2) etc.</dd>
-<dt> R0R (default no-export) R0</dt>
-<dd> The variable R$0 holds the value of Rargv[0] with which <i>rc</i> was invoked. Additionally, R$0 is set to the name of a function for the duration of the execution of that function, and R$0 is also set to the name of the file being interpreted for the duration of a R. command. R$0 is not an element of R$*R, R$* and is never treated as one.</dd>
-<dt> RapidR (no-export) Rapid</dt>
-<dd> The process ID of the last process started in the background.</dd>
-<dt> RapidsR (no-export read-only) Rapids</dt>
-<dd> A list whose elements are the process IDs of all background processes which are still alive, or which have died and have not been waited for yet.</dd>
-<dt> RbqstatusR (no-export) Rbqstatus</dt>
-<dd> The exit status of the <i>rc</i> forked to execute the most recent backquote substitution. Note that, unlike R$statusR, R$status R$bqstatus is always a single element list (see <code>EXIT STATUS</code> below). For example: </dd>
-<pre>
-Recho foo |grep bar; whatis status
-</pre>
-<dd> prints </dd>
-<pre>
-Rstatus=(0 1)
-</pre>
-<dd> whereas </dd>
-<pre>
-Rx=`{echo foo |grep bar}; whatis bqstatus
-</pre>
-<dd> prints </dd>
-<pre>
-Rbqstatus=1
-</pre>
-<dt> RcdpathR (alias) Rcdpath</dt>
-<dd> A list of directories to search for the target of a <code>cd</code> command. The empty string stands for the current directory. Note that if the R$cdpath variable does not contain the current directory, then the current directory will not be searched; this allows directory searching to begin in a directory other than the current directory.</dd>
-<dt> Rhistory</dt>
-<dd> R$history contains the name of a file to which commands are appended as <i>rc</i> reads them. This facilitates the use of a stand-alone history program (such as <i><a href="/docs/linux/man/1-history/">history</a></i>(1)) which parses the contents of the history file and presents them to <i>rc</i> for reinterpretation. If R$history is not set, then <i>rc</i> does not append commands to any file.</dd>
-<dt> RhomeR (alias) Rhome</dt>
-<dd> The default directory for the builtin <code>cd</code> command, and the directory in which <i>rc</i> looks to find its initialization file, R.rcrcR, R.rcrc if <i>rc</i> has been started up as a login shell.</dd>
-<dt> RifsR (default) Rifs</dt>
-<dd> The internal field separator, used for splitting up the output of backquote commands for digestion as a list. On startup, <i>rc</i> assigns the list containing the characters space, tab, and newline to R$ifsR. R$ifs</dd>
-<dt> RpathR (alias) Rpath</dt>
-<dd> This is a list of directories to search in for commands. The empty string stands for the current directory. If neither R$PATH nor R$path is set at startup time, R$path assumes a default value suitable for your system. This is typically R(/usr/local/bin /usr/bin /usr/ucb /bin .)</dd>
-<dt> RpidR (default no-export) Rpid</dt>
-<dd> On startup, R$pid is initialized to the numeric process ID of the currently running <i>rc</i>.</dd>
-<dt> RpromptR (default) Rprompt</dt>
-<dd> This variable holds the two prompts (in list form, of course) that <i>rc</i> prints. R$prompt(1) is printed before each command is read, and R$prompt(2) is printed when input is expected to continue on the next line. <i>rc</i> sets R$prompt to R(&#8216;; &#8216; &#8221;) by default. The reason for this is that it enables an <i>rc</i> user to grab commands from previous lines using a mouse, and to present them to <i>rc</i> for re-interpretation; the semicolon prompt is simply ignored by <i>rc</i>. The null R$prompt(2) also has its justification: an <i>rc</i> script, when typed interactively, will not leave R$prompt(2)R&#8217;s R$prompt(2) on the screen, and can therefore be grabbed by a mouse and placed directly into a file for use as a shell script, without further editing being necessary.</dd>
-<dt> RpromptR (function) Rprompt</dt>
-<dd> If this function is defined, then it gets executed every time <i>rc</i> is about to print R$prompt(1)R. R$prompt(1)</dd>
-<dt> RstatusR (no-export read-only) Rstatus</dt>
-<dd> The exit status of the last command. If the command exited with a numeric value, that number is the status. If the command died with a signal, the status is the name of that signal; if a core file was created, the string R&#8220;R+coreR&#8221; R&#8220;R+core R&#8220; is appended. The value of R$status for a pipeline is a list, with one entry, as above, for each process in the pipeline. For example, the command </dd>
-<pre>
-Rls | wc
-</pre>
-<dd> usually sets R$status to R(0 0)R. R(0 0)</dd>
-<dt> RversionR (default) Rversion</dt>
-<dd> On startup, the first element of this list variable is initialized to a string which identifies this version of <i>rc</i>. The second element is initialized to a string which can be found by <i><a href="/docs/linux/man/1-ident/">ident</a></i>(1) and the <i>what</i> command of <i>sccs</i>(1).</dd></dl>
-<h2>FUNCTIONS</h2>
-<p> <i>rc</i> functions are identical to <i>rc</i> scripts, except that they are stored in memory and are automatically exported into the environment. A shell function is declared as: </p>
-<pre>
-Rfn name { commands }
-</pre>
-<p> <i>rc</i> scans the definition until the close-brace, so the function can span more than one line. The function definition may be removed by typing </p>
-<pre>
-Rfn name
-</pre>
-<p> (One or more names may be specified. With an accompanying definition, all names receive the same definition. This is sometimes useful for assigning the same signal handler to many signals. Without a definition, all named functions are deleted.) When a function is executed, R$* is set to the arguments to that function for the duration of the command. Thus a reasonable definition for RlR, Rl a shorthand for <i><a href="/docs/linux/man/1-ls/">ls</a></i>(1), could be: </p>
-<pre>
-Rfn l { ls -FC $* }
-</pre>
-<p> but not </p>
-<pre>
-Rfn l { ls -FC } # WRONG
-</pre>
-<h2>INTERRUPTS AND SIGNALS</h2>
-<p> <i>rc</i> recognizes a number of signals, and allows the user to define shell functions which act as signal handlers. <i>rc</i> by default traps RSIGINT when it is in interactive mode. RSIGQUIT and RSIGTERM are ignored, unless <i>rc</i> has been invoked with the R-d flag. However, user-defined signal handlers may be written for these and all other signals. The way to define a signal handler is to write a function by the name of the signal in lower case. Thus: </p>
-<p>Rfn sighup<br/>
-{<br/>
-    echo hangup;<br/>
-    rm / tmp / rc$pid.*;<br/>
-    exit<br/>
-}</p>
-<p> In addition to Unix signals, <i>rc</i> recognizes the artificial signal RSIGEXIT which occurs as <i>rc</i> is about to exit. </p>
-<p> In order to remove a signal handler&#8217;s definition, remove it as though it were a regular function. For example: </p>
-<pre>
-Rfn sigint
-</pre>
-<p> returns the handler of RSIGINT to the default value. In order to ignore a signal, set the signal handler&#8217;s value to R{}R. R{} Thus: </p>
-<pre>
-Rfn sigint {}
-</pre>
-<p> causes RSIGINT to be ignored by the shell. Only signals that are being ignored are passed on to programs run by <i>rc</i>; signal functions are not exported. </p>
-<p> On System V-based Unix systems, <i>rc</i> will not allow you to trap RSIGCLDR. RSIGCLD</p>
-<h2>BUILTIN COMMANDS</h2>
-<p> Builtin commands execute in the context of the shell, but otherwise behave exactly like other commands. Although <code>!</code>, <code>~</code> and <code>@</code> are not strictly speaking builtin commands, they can usually be used as such.</p>
-<dl>
-<dt><code>.</code> [<code>-i</code>] <i>file </i>[<i>arg &#8230;</i>]</dt>
-<dd> Reads <i>file</i> as input to <i>rc</i> and executes its contents. With a R-i flag, input is interactive. Thus from within a shell script, </dd>
-<pre>
-R. -i /dev/tty
-</pre>
-<dd> does the &#8220;right thing&#8221;.</dd>
-<dt><code>break</code></dt>
-<dd> Breaks from the innermost Rfor or RwhileR, Rwhile as in C. It is an error to invoke <code>break</code> outside of a loop. (Note that there is no <code>break</code> keyword between commands in Rswitch statements, unlike C.)</dd>
-<dt><code>builtin </code><i>command </i>[<i>arg &#8230;</i>]</dt>
-<dd> Executes the command ignoring any function definition of the same name. This command is present to allow functions with the same names as builtins to use the underlying builtin or binary. For example: </dd>
-<pre>
-Rfn ls { builtin ls -FC $* }
-</pre>
-<dd> is a reasonable way to pass a default set of arguments to RlsR(1), Rls whereas </dd>
-<pre>
-Rfn ls { ls -FC $* } # WRONG
-</pre>
-<dd> is a non-terminating recursion, which will cause Rrc to exhaust its stack space and (eventually) terminate if it is executed.</dd>
-<dt><code>cd </code>[<i>directory</i>]</dt>
-<dd> Changes the current directory to <i>directory</i>. The variable R$cdpath is searched for possible locations of <i>directory</i>, analogous to the searching of R$path for executable files. With no argument, <code>cd</code> changes the current directory to R$homeR. R$home</dd>
-<dt><code>echo </code>[<code>-n</code>] [<code>&#8212;</code>] [<i>arg &#8230;</i>]</dt>
-<dd> Prints its arguments to standard output, terminated by a newline. Arguments are separated by spaces. If the first argument is R-n no final newline is printed. If the first argument is R&#8211;R, R&#8211; then all other arguments are echoed literally. This is used for echoing a literal R-nR. R-n</dd>
-<dt><code>eval </code>[<i>list</i>]</dt>
-<dd> Concatenates the elements of <i>list</i> with spaces and feeds the resulting string to <i>rc</i> for re-scanning. This is the only time input is rescanned in <i>rc</i>.</dd>
-<dt><code>exec </code>[<i>arg &#8230;</i>]</dt>
-<dd> Replaces <i>rc</i> with the given command. If the exec contains only redirections, then these redirections apply to the current shell and the shell does not exit. For example, </dd>
-<pre>
-Rexec &gt;[2] err.out
-</pre>
-<dd> places further output to standard error in the file <i>err.out</i>.</dd>
-<dt><code>exit </code>[<i>status</i>]</dt>
-<dd> Cause the current shell to exit with the given exit <i>status</i>. If no argument is given, the current value of R$status is used.</dd>
-<dt><code>limit </code>[<code>-h</code>] [<i>resource </i>[<i>value</i>]]</dt>
-<dd> Similar to the <i><a href="/docs/linux/man/1-csh/">csh</a></i>(1) <code>limit</code> builtin, this command operates upon the BSD-style resource limits of a process. The R-h flag displays/alters the hard limits. The resources which can be shown or altered are <code>cputime</code>, <code>filesize</code>, <code>datasize</code>, <code>stacksize</code>, <code>coredumpsize</code>, <code>memoryuse</code>, and, where supported, <code>descriptors</code>, <code>memoryuse</code>, <code>memoryrss</code>, <code>maxproc</code>, <code>memorylocked</code>, and <code>filelocks</code>. For example: </dd>
-<pre>
-Rlimit coredumpsize 0
-</pre>
-<dd> disables core dumps. To set a soft limit equal to the hard limit: </dd>
-<pre>
-Rlimit `{limit -h datasize}
-</pre>
-<dt><code>newpgrp</code></dt>
-<dd> Puts <i>rc</i> into a new process group. This builtin is useful for making <i>rc</i> behave like a job-control shell in a hostile environment. One example is the NeXT Terminal program, which implicitly assumes that each shell it forks will put itself into a new process group.</dd>
-<dt><code>return </code>[<i>n</i>]</dt>
-<dd> Returns from the current function, with status <i>n</i>, where <i>n</i> is a valid exit status, or a list of them. Thus it is legal to have </dd>
-<pre>
-Rreturn (sigpipe 1 2 3)
-</pre>
-<dd> (This is commonly used to allow a function to return with the exit status of a previously executed pipeline of commands.) If <i>n</i> is omitted, then R$status is left unchanged. It is an error to invoke <code>return</code> when not inside a function.</dd>
-<dt><code>shift </code>[<i>n</i>]</dt>
-<dd> Deletes <i>n</i> elements from the beginning of R$* and shifts the other elements down by <i>n</i>. <i>n</i> defaults to 1.</dd>
-<dt><code>umask </code>[<i>mask</i>]</dt>
-<dd> Sets the current umask (see <i><a href="/docs/linux/man/2-umask/">umask</a></i>(2)) to the octal <i>mask</i>. If no argument is present, the current mask value is printed.</dd>
-<dt><code>wait </code>[<i>pid</i>]</dt>
-<dd> Waits for process with the specified <i>pid</i>, which must have been started by <i>rc</i>, to exit. If no <i>pid</i> is specified, <i>rc</i> waits for all its child processes to exit.</dd>
-<dt><code>whatis </code>[<code>-b</code>] [<code>-f</code>] [<code>-p</code>] [<code>-s</code>] [<code>-v</code>] [<code>&#8212;</code>] [<i>name &#8230;</i>]</dt>
-<dd> Prints a definition of the named objects. For builtins, Rbuiltin <i>foo</i> is printed; for functions, including signal handlers, their definitions are printed; for executable files, path names are printed; and for variables, their values are printed. The flags restrict output to builtins, functions, executable programs, signal handlers, and variables, respectively. If no <i>name</i>s are specified, <i>rc</i> lists all objects of that type. (This is not permitted for R-pR.) R-p Without arguments, Rwhatis is equivalent to Rwhatis -fvR, Rwhatis -fv and prints the values of all shell variables and functions.</dd>
-<dd> Note that <code>whatis</code> output is suitable for input to <i>rc</i>; by saving the output of <code>whatis</code> in a file, it should be possible to recreate the state of <i>rc</i> by sourcing this file with a R. command. Another note: Rwhatis -s &gt; file cannot be used to store the state of <i>rc</i>&#8216;s signal handlers in a file, because builtins with redirections are run in a subshell, and <i>rc</i> always restores signal handlers to their default value after a Rfork()R. Rfork()</dd>
-<dd> Since <code>whatis</code> uses <i><a href="/docs/linux/man/3-getopt/">getopt</a></i>(3) to parse its arguments, you can use the special argument R&#8211; to terminate its flags. This allows you to use names beginning with a dash, such as the <i><a href="/docs/linux/man/1-history/">history</a></i>(1) commands. For example, </dd>
-<pre>
-Rwhatis -- -p
-</pre>
+<p>is equivalent to</p>
+<dl> 
+ 
+<dd><b>cc -^$flags $stem^.c</b></dd>
+</dl> <h3>I/O Redirections</h3>
+<p>The sequence <b>&gt;</b><i>file</i> redirects the standard output file (file descriptor 1, normally the terminal) to the named <i>file</i>; <b>&gt;&gt;</b><i>file</i> appends standard output to the file. The standard input file (file descriptor 0, also normally the terminal) may be redirected from a file by the sequence <b>&lt;</b><i>file</i><b>,</b> or from an inline `here document' by the sequence <b>&lt;&lt;</b><i>eof-marker.</i> The contents of a here document are lines of text taken from the command input stream up to a line containing nothing but the <i>eof-marker</i>, which may be either a quoted or unquoted word. If <i>eof-marker</i> is unquoted, variable names of the form <b>$</b><i>word</i> have their values substituted from <i>rc's</i> environment. If <b>$</b><i>word</i> is followed by a caret (<b>^</b>), the caret is deleted. If <i>eof-marker</i> is quoted, no substitution occurs.</p>
+<p>Redirections may be applied to a file-descriptor other than standard input or output by qualifying the redirection operator with a number in square brackets. For example, the diagnostic output (file descriptor 2) may be redirected by writing <b>cc junk.c &gt;[2]junk</b>.</p>
+<p>A file descriptor may be redirected to an already open descriptor by writing <b>&gt;[</b><i>fd0</i><b>=</b><i>fd1</i><b>]</b> or <b>&lt;[</b><i>fd0</i><b>=</b><i>fd1</i><b>].</b> <i>Fd1</i> is a previously opened file descriptor and <i>fd0</i> becomes a new copy (in the sense of <i><a href="/docs/linux/man/3-dup/">dup</a></i>(3)) of it. A file descriptor may be closed by writing <b>&gt;[</b><i>fd0</i><b>=]</b> or <b>&lt;[</b><i>fd0</i><b>=].</b></p>
+<p>Redirections are executed from left to right. Therefore, <b>cc junk.c &gt;/dev/null &gt;[2=1]</b> and <b>cc junk.c &gt;[2=1] &gt;/dev/null</b> have different effects: the first puts standard output in <b>/dev/null</b> and then puts diagnostic output in the same place, where the second directs diagnostic output to the terminal and sends standard output to <b>/dev/null</b>.</p> <h3>Compound Commands</h3>
+<p>A pair of commands separated by a pipe operator (<b>|</b>) is a command. The standard output of the left command is sent through a pipe to the standard input of the right command. The pipe operator may be decorated to use different file descriptors. <b>|[</b><i>fd</i><b>]</b> connects the output end of the pipe to file descriptor <i>fd</i> rather than 1. <b>|[</b><i>fd0</i><b>=</b><i>fd1</i><b>]</b> connects output to <i>fd1</i> of the left command and input to <i>fd0</i> of the right command.</p>
+<p>A pair of commands separated by <b>&amp;&amp;</b> or <b>||</b> is a command. In either case, the left command is executed and its exit status examined. If the operator is <b>&amp;&amp;</b> the right command is executed if the left command's status is null. <b>||</b> causes the right command to be executed if the left command's status is non-null.</p>
+<p>The exit status of a command may be inverted (non-null is changed to null, null is changed to non-null) by preceding it with a <b>!</b>.</p>
+<p>The <b>|</b> operator has highest precedence, and is left-associative (i.e. binds tighter to the left than the right). <b>!</b> has intermediate precedence, and <b>&amp;&amp;</b> and <b>||</b> have the lowest precedence.</p>
+<p>The unary <b>@</b> operator, with precedence equal to <b>!</b>, causes its operand to be executed in a subshell.</p>
+<p>Each of the following is a command.</p>
+<p><b>if (</b> <i>list</i> <b>)</b> <i>command</i> <br/> A <i>list</i> is a sequence of commands, separated by <b>&amp;</b>, <b>;</b>, or newline. It is executed and if its exit status is null, the <i>command</i> is executed.</p>
+<p><b>if not</b> <i>command</i> <br/> The immediately preceding command must have been <b>if(</b><i>list</i><b>)</b> <i>command</i>. If its condition was non-zero, the <i>command</i> is executed.</p>
+<p><b>for(</b><i>name</i> <b>in</b> <i>arguments</i><b>)</b> <i>command</i></p>
+<p><b>for(</b><i>name</i><b>)</b> <i>command</i> <br/> The <i>command</i> is executed once for each <i>argument</i> with that argument assigned to <i>name</i>. If the argument list is omitted, <b>$*</b> is used.</p>
+<p><b>while(</b><i>list</i><b>)</b> <i>command</i> <br/> The <i>list</i> is executed repeatedly until its exit status is non-null. Each time it returns null status, the <i>command</i> is executed. An empty <i>list</i> is taken to give null status.</p>
+<p><b>switch(</b><i>argument</i><b>){</b><i>list</i><b>}</b> <br/> The <i>list</i> is searched for simple commands beginning with the word <b>case</b>. (The search is only at the `top level' of the <i>list</i>. That is, <b>cases</b> in nested constructs are not found.) <i>Argument</i> is matched against each word following <b>case</b> using the pattern-matching algorithm described above, except that <b>/</b> and the first characters of <b>.</b> and <b>..</b> need not be matched explicitly. When a match is found, commands in the list are executed up to the next following <b>case</b> command (at the top level) or the closing brace.</p>
+<p><b>{</b><i>list</i><b>}</b> <br/> Braces serve to alter the grouping of commands implied by operator priorities. The <i>body</i> is a sequence of commands separated by <b>&amp;</b>, <b>;</b>, or newline.</p>
+<p><b>fn </b><i>name</i><b>{</b><i>list</i><b>}</b></p>
+<p><b>fn </b><i>name</i> <br/> The first form defines a function with the given <i>name</i>. Subsequently, whenever a command whose first argument is <i>name</i> is encountered, the current value of the remainder of the command's argument list will be assigned to <b>$*</b>, after saving its current value, and <i>rc</i> will execute the <i>list</i>. The second form removes <i>name</i>'s function definition.</p>
+<p><b>fn </b><i>note</i><b>{</b><i>list</i><b>}</b> <br/>
+</p>
+<p><b>fn </b><i>note</i> <br/> A function with a special name will be called when <i>rc</i> receives a corresponding note; see <i>notify</i>(3). The valid note names (and corresponding notes) are <b>sighup</b> (<b>hangup</b>), <b>sigint</b> (<b>interrupt</b>), <b>sigalrm</b> (<b>alarm</b>), and <b>sigfpe</b> (floating point trap). By default <i>rc</i> exits on receiving any signal, except when run interactively, in which case interrupts and quits normally cause <i>rc</i> to stop whatever it's doing and start reading a new command. The second form causes <i>rc</i> to handle a signal in the default manner. <i>Rc</i> recognizes an artificial note, <b>sigexit</b>, which occurs when <i>rc</i> is about to finish executing.</p>
+<p><i>name</i><b>=</b><i>argument command</i> <br/> Any command may be preceded by a sequence of assignments interspersed with redirections. The assignments remain in effect until the end of the command, unless the command is empty (i.e. the assignments stand alone), in which case they are effective until rescinded by later assignments.</p> <h3>Built-in Commands</h3>
+<p>These commands are executed internally by <i>rc</i>, usually because their execution changes or depends on <i>rc</i>'s internal state.</p>
+<p><b>.</b><i> file ...</i> <br/> Execute commands from <i>file</i>. <b>$*</b> is set for the duration to the remainder of the argument list following <i>file</i>. <i>File</i> is searched for using <b>$path</b>.</p>
+<p><b>builtin</b><i> command ...</i> <br/> Execute <i>command</i> as usual except that any function named <i>command</i> is ignored in favor of the built-in meaning.</p>
+<p><b>cd [</b><i>dir</i><b>]</b> <br/> Change the current directory to <i>dir</i>. The default argument is <b>$home</b>. <i>dir</i> is searched for in each of the directories mentioned in <b>$cdpath</b>.</p>
+<p><b>eval [</b><i>arg ...</i><b>]</b> <br/> The arguments are concatenated separated by spaces into a single string, read as input to <i>rc</i>, and executed.</p>
+<p><b>exec [</b><i>command ...</i><b>]</b> <br/> This instance of <i>rc</i> replaces itself with the given (non-built-in) <i>command</i>.</p>
+<p><b>flag </b><i>f</i><b> [+-]</b> <br/> Either set (<b>+</b>), clear (<b>-</b>), or test (neither <b>+</b> nor <b>-</b>) the flag <i>f</i>, where <i>f</i> is a single character, one of the command line flags (see Invocation, below).</p>
+<p><b>exit [</b><i>status</i><b>]</b> <br/> Exit with the given exit status. If none is given, the current value of <b>$status</b> is used.</p>
+<p><b>rfork </b>[<b>nNeEsfFm</b>] <br/> Become a new process group using <b>rfork(</b><i>flags</i><b>)</b> where <i>flags</i> is composed of the bitwise OR of the <b>rfork</b> flags specified by the option letters (see <i><a href="/docs/linux/man/2-fork/">fork</a></i>(2)). If no <i>flags</i> are given, they default to <b>ens</b>. The <i>flags</i> and their meanings are: <b>n</b> is <b>RFNAMEG</b>; <b>N</b> is <b>RFCNAMEG</b>; <b>e</b> is <b>RFENVG</b>; <b>E</b> is <b>RFCENVG</b>; <b>s</b> is <b>RFNOTEG</b>; <b>f</b> is <b>RFFDG</b>; <b>F</b> is <b>RFCFDG</b>; and <b>m</b> is <b>RFNOMNT</b>.</p>
+<p><b>shift [</b><i>n</i><b>]</b> <br/> Delete the first <i>n</i> (default 1) elements of <b>$*</b>.</p>
+<p><b>wait [</b><i>pid</i><b>]</b> <br/> Wait for the process with the given <i>pid</i> to exit. If no <i>pid</i> is given, all outstanding processes are waited for.</p>
+<p><b>whatis</b><i> name ...</i> <br/> Print the value of each <i>name</i> in a form suitable for input to <i>rc</i>. The output is an assignment to any variable, the definition of any function, a call to <b>builtin</b> for any built-in command, or the completed pathname of any executable file.</p>
+<p><b>~</b><i> subject pattern ...</i> <br/> The <i>subject</i> is matched against each <i>pattern</i> in sequence. If it matches any pattern, <b>$status</b> is set to zero. Otherwise, <b>$status</b> is set to one. Patterns are the same as for file name matching, except that <b>/</b> and the first character of <b>.</b> and <b>..</b> need not be matched explicitly. The <i>patterns</i> are not subjected to file name matching before the <b>~</b> command is executed, so they need not be enclosed in quotation marks.</p> <h3>Environment</h3>
+<p>The <i>environment</i> is a list of strings made available to executing binaries by the kernel. <i>Rc</i> creates an environment entry for each variable whose value is non-empty, and for each function. The string for a variable entry has the variable's name followed by <b>=</b> and its value. If the value has more than one component, these are separated by SOH (001) characters. The string for a function is just the <i>rc</i> input that defines the function. The name of a function in the environment is the function name preceded by</p>
+<p>When <i>rc</i> starts executing it reads variable and function definitions from its environment.</p> <h3>Special Variables</h3>
+<p>The following variables are set or used by <i>rc</i>.</p>
+<dl> 
+<dt><b>$*</b></dt> 
+<dd>Set to <i>rc</i>'s argument list during initialization. Whenever a <b>.</b> command or a function is executed, the current value is saved and <b>$*</b> receives the new argument list. The saved value is restored on completion of the <b>.</b> or function.</dd> 
+<dt><b>$apid</b></dt> 
+<dd>Whenever a process is started asynchronously with <b>&amp;</b>, <b>$apid</b> is set to its process id.</dd> 
+<dt><b>$home</b></dt> 
+<dd>The default directory for <b>cd</b>.</dd> 
+<dt><b>$ifs</b></dt> 
+<dd>The input field separators used in backquote substitutions. If <b>$ifs</b> is not set in <i>rc</i>'s environment, it is initialized to blank, tab and newline.</dd> 
+<dt><b>$path</b></dt> 
+<dd>The search path used to find commands and input files for the <b>.</b> command. If not set in the environment, it is initialized by parsing the <b>$PATH</b> variable (as in <i><a href="/docs/linux/man/1-sh/">sh</a></i>(1)) or by <b>path=(. /bin)</b>. The variables <b>$path</b> and <b>$PATH</b> are maintained together: changes to one will be reflected in the other.</dd> 
+<dt><b>$pid</b></dt> 
+<dd>Set during initialization to <i>rc</i>'s process id.</dd> 
+<dt><b>$prompt</b></dt> 
+<dd>When <i>rc</i> is run interactively, the first component of <b>$prompt</b> is printed before reading each command. The second component is printed whenever a newline is typed and more lines are required to complete the command. If not set in the environment, it is initialized by <b>prompt=('% ' ' ')</b>.</dd> 
+<dt><b>$status</b></dt> 
+<dd>Set to the wait message of the last-executed program. (unless started with <b>&amp;).</b> <b>!</b> and <b>~</b> also change <b>$status</b>. Its value is used to control execution in <b>&amp;&amp;</b>, <b>||</b>, <b>if</b> and <b>while</b> commands. When <i>rc</i> exits at end-of-file of its input or on executing an <b>exit</b> command with no argument, <b>$status</b> is its exit status.</dd>
+</dl> <h3>Invocation</h3>
+<p>If <i>rc</i> is started with no arguments it reads commands from standard input. Otherwise its first non-flag argument is the name of a file from which to read commands (but see <b>-c</b> below). Subsequent arguments become the initial value of <b>$*</b>. <i>Rc</i> accepts the following command-line flags.</p>
+<dl> 
+<dt><b>-c</b><i> string</i></dt> 
+<dd>Commands are read from <i>string</i>.</dd> 
+<dt><b>-s</b></dt> 
+<dd>Print out exit status after any command where the status is non-null.</dd> 
+<dt><b>-e</b></dt> 
+<dd>Exit if <b>$status</b> is non-null after executing a simple command.</dd> 
+<dt><b>-i</b></dt> 
+<dd>If <b>-i</b> is present, or <i>rc</i> is given no arguments and its standard input is a terminal, it runs interactively. Commands are prompted for using <b>$prompt</b>.</dd> 
+<dt><b>-I</b></dt> 
+<dd>Makes sure <i>rc</i> is not run interactively.</dd> 
+<dt><b>-l</b></dt> 
+<dd>If <b>-l</b> is given or the first character of argument zero is <b>-</b>, <i>rc</i> reads commands from <b>$home/lib/profile</b>, if it exists, before reading its normal input.</dd> 
+<dt><b>-p</b></dt> 
+<dd>A no-op.</dd> 
+<dt><b>-d</b></dt> 
+<dd>A no-op.</dd> 
+<dt><b>-v</b></dt> 
+<dd>Echo input on file descriptor 2 as it is read.</dd> 
+<dt><b>-x</b></dt> 
+<dd>Print each simple command before executing it.</dd> 
+<dt><b>-r</b></dt> 
+<dd>Print debugging information (internal form of commands as they are executed).</dd>
+</dl> <h2>SOURCE</h2>
+<p><b>/src/cmd/rc</b></p> <h2>SEE ALSO</h2>
+<p>Tom Duff, ``Rc - The Plan 9 Shell''.</p> <h2>BUGS</h2>
+<p>There should be a way to match patterns against whole lists rather than just single strings.</p>
+<p>Using <b>~</b> to check the value of <b>$status</b> changes <b>$status</b>.</p>
+<p>Functions that use here documents don't work.</p>
+<p>Free carets don't get inserted next to keywords.</p>
+<p>The <b>&lt;{</b><i>command</i><b>}</b> syntax depends on the underlying operating system providing a file descriptor device tree at <b>/dev/fd</b>.</p>
+<p>By default, FreeBSD 5 does not provide file descriptors greater than 2 in <b>/dev/fd</b>. To fix this, add</p>
+<dl> 
+ 
+<dd> <pre>/fdescfs    /dev/fd    fdescfs    rw    0    0
+    </pre> </dd>
 </dl>
-<h2>EXAMPLES</h2>
-<p> The <code>shift</code> builtin only shifts R$*R. R$* This function can shift any variable (except R$lshiftR). R$lshift </p>
-<p>Rfn lshift<br/>
-{<br/>
-    lshift = $ *;<br/>
-    *= $$1;<br/>
-    shift $lshift(2);<br/>
-    $lshift(1) = $ *<br/>
-}</p>
-<p> With this definition in place, </p>
-<pre>
-Rwalrus = (shoes ships sealing-wax cabbages kings)
-Rlshift walrus 3
-Rwhatis walrus
-</pre>
-<p> prints </p>
-<pre>
-Rwalrus=(cabbages kings)
-</pre>
-<p> The R$^var operator flattens a list by separating each element with a space. This function allows the separator to be an arbitrary string. </p>
-<p>Rfn lflat<br/>
-{<br/>
-    R lflat = $ *;<br/>
-    *= $$1<br/>
-        R while ()<br/>
-    {<br/>
-        R echo &#8211; n $1;<br/>
-        shift<br/>
-                    R ~$ # *<br/>
-                0 &amp;&amp;<br/>
-            break R echo &#8211; n $lflat(2)<br/>
-                               R<br/>
-    }</p>
-<p> With this definition in place, </p>
-<pre>
-Rhops=(uunet mcvax ukc tlg)
-Rlflat hops !
-</pre>
-<p> prints (with no final newline) </p>
-<pre>
-Ruunet!mcvax!ukc!tlg
-</pre>
-<h2>EXIT STATUS</h2>
-<p> The exit status of <i>rc</i> is normally the same as that of the last command executed. If the last command was a pipeline, <i>rc</i> exits R0 if every command in the pipeline did; otherwise it exits R1R. R1 </p>
-<p> <i>rc</i> can be made to exit with a particular status using the <code>exit</code> builtin.</p>
-<h2>GRAMMAR</h2>
-<p> Here is <i>rc</i>&#8216;s grammar, edited to remove semantic actions. </p>
-<p>R % term ANDAND BACKBACK BANG CASE COUNT DUP ELSE END FLAT FN FOR IF IN % term OROR PIPE REDIR SUB SUBSHELL SWITCH TWIDDLE WHILE WORD HUH % left WHILE &#8216;)&#8217; ELSE % left ANDAND OROR &#8216;
-&#8217; % left BANG SUBSHELL % left PIPE % right &#8216;$&#8217; % left SUB % start rc % %<br/>
-        rc : line end |<br/>
-    error end<br/>
-        end : END /* EOF */<br/>
-              |<br/>
-              &#8216;
-&#8217; cmdsa : cmd &#8216;;&#8217; | cmd &#8216;&amp;&#8217; line : cmd | cmdsa line body : cmd | cmdsan body cmdsan : cmdsa | cmd &#8216;
-&#8217; brace : &#8216;{&#8216; body &#8216;}&#8217; paren : &#8216;(&#8216; body &#8216;)&#8217; assign : first &#8216;=&#8217; word epilog : /* empty */ | redir epilog redir : DUP | REDIR word case : CASE words &#8216;;&#8217; | CASE words &#8216;
-&#8217; cbody : cmd | case cbody | cmdsan cbody iftail : cmd % prec ELSE | brace ELSE optnl cmd cmd : /* empty */ % prec WHILE | simple | brace epilog | IF paren optnl iftail | FOR &#8216;(&#8216; word IN words &#8216;)&#8217; optnl cmd | FOR &#8216;(&#8216; word &#8216;)&#8217; optnl cmd | WHILE paren optnl cmd | SWITCH &#8216;(&#8216; word &#8216;)&#8217; optnl &#8216;{&#8216; cbody &#8216;}&#8217; | TWIDDLE optcaret word words | cmd ANDAND optnl cmd | cmd OROR optnl cmd | cmd PIPE optnl cmd | redir cmd % prec BANG | assign cmd % prec BANG | BANG optcaret cmd | SUBSHELL optcaret cmd | FN words brace | FN words optcaret : /* empty */ | &#8216;^&#8217; simple : first | simple word | simple redir first : comword | first &#8216;^&#8217; sword sword : comword | keyword word : sword | word &#8216;^&#8217; sword comword : &#8216;$&#8217; sword | &#8216;$&#8217; sword SUB words &#8216;)&#8217; | COUNT sword | FLAT sword | &#8216;`&#8217; sword | &#8216;`&#8217; brace | BACKBACK word brace | BACKBACK word sword | &#8216;(&#8216; words &#8216;)&#8217; | REDIR brace | WORD keyword : FOR | IN | WHILE | IF | SWITCH | FN | ELSE | CASE | TWIDDLE | BANG | SUBSHELL words : /* empty */ | words word optnl : /* empty */ | optnl &#8216;
-&#8217;</p>
-<h2>FILES</h2>
-<p> R$HOME/.rcrcR, R$HOME/.rcrc R/tmp/rc*R, R/tmp/rc* R/dev/null</p>
-<h2>CREDITS</h2>
-<p> <i>rc</i> was written by Byron Rakitzis, with valuable help from Paul Haahr, Hugh Redelmeier and David Sanderson. The design of this shell was copied from the <i>rc</i> that Tom Duff wrote at Bell Labs.</p>
-<h2>BUGS</h2>
-<p> There is a compile-time limit on the number of R; separated commands in a line: usually 500. This is sometimes a problem for automatically generated scripts: substituting the newline character for R; avoids the limit. </p>
-<p> On modern systems that support R/dev/fd or R/proc/self/fdR, R/proc/self/fd R&lt;{foo} style redirection is implemented that way. However, on older systems it is implemented with named pipes. Allegedly, it is sometimes possible to foil <i>rc</i> into removing the FIFO it places in R/tmp prematurely, or it is even possible to cause <i>rc</i> to hang. (The current maintainer has never seen this, but then he doesn&#8217;t use systems which lack R/dev/fd any more. If anybody can reproduce this problem, please let the maintainer know.) </p>
-<p> The <code>echo</code> command does not need to be a builtin. It is one for reasons of performance and portability (of <i>rc</i> scripts). </p>
-<p> There should be a way to avoid exporting a variable. </p>
-<p> Extra parentheses around a R~ expression or a R! expression are a syntax error. Thus, this code is illegal. </p>
-<pre>
-Rwhile ((~ $1 -*) &amp;&amp; (! ~ $1 --)) { ...
-</pre>
-<dl>
-<dt>The redundant inner parentheses must be omitted.</dt>
-</dl>
-<p> Variable subscripting cannot be used in here documents. </p>
-<p> The Rlimit builtin silently ignores extra arguments. </p>
-<p> Backquote substitution never produces empty strings &#8211; multiple consecutive occurrences of the separator are treated the same as a single occurrence. </p>
-<pre><code>
-Rifs = !
-{
-    x = `{echo - n a !!b};
-    whatis x
-}
-Rx = (a b) #NOT x = (a '' b)
-                        Bug reports should be mailed to
-                            R&lt;toby[at] paccrat.org&gt;
-                                R.R&lt;toby[at] paccrat.org&gt;
-</code></pre>
-<h2>INCOMPATIBILITIES</h2>
-<p> Here is a list of features which distinguish this incarnation of <i>rc</i> from the one described in the Bell Labs manual pages: </p>
-<p> The Tenth Edition <i>rc</i> does not have the <code>else</code> keyword. Instead, <code>if</code> is optionally followed by an <code>if not</code> clause which is executed if the preceding <code>if</code> test does not succeed. </p>
-<p> Backquotes are slightly different in Tenth Edition <i>rc</i>: a backquote must always be followed by a left-brace. This restriction is not present for single-word commands in this <i>rc</i>. </p>
-<p> For R. <i>file</i>, the Tenth Edition <i>rc</i> searches R$path for <i>file</i>. This <i>rc</i> does not, since it is not considered useful. </p>
-<p> The list flattening operator, R$^fooR, R$^foo is spelt R$&quot;foo in those versions of the Bell Labs <i>rc</i> which have it. </p>
-<p> The following are all new with this version of <i>rc</i>: The R-n flag, here strings (they facilitate exporting of functions with here documents into the environment), the <code>return</code> and <code>break</code> keywords, the <code>echo</code> builtin, the Rbqstatus and Rversion variables, the support for the GNU <i><a href="/docs/linux/man/3-readline/">readline</a></i>(3) library, and the support for the Rprompt function. This <i>rc</i> also sets R$0 to the name of a function being executed/file being sourced.</p>
-<h2>SEE ALSO</h2>
-<p> &#8220;rc &#8212; A Shell for Plan 9 and UNIX Systems&#8221;, Unix Research System, Tenth Edition, Volume 2. (Saunders College Publishing) </p>
-<p> R<a rel="nofollow" href="http://static.tobold.org/rc/rc-duff.htmlR,">http://static.tobold.org/rc/rc-duff.htmlR,</a> R<a rel="nofollow" href="http://static.tobold.org/rc/rc-duff.html">http://static.tobold.org/rc/rc-duff.html</a> an updated version of the above paper. </p>
-<p> <i><a href="/docs/linux/man/1-history/">history</a></i>(1) </p>
+<p>to <b>/etc/fstab</b>, and then <b>mount</b> <b>/dev/fd</b>. (Adding the line to <b>fstab</b> ensures causes FreeBSD to mount the file system automatically at boot time.)</p>

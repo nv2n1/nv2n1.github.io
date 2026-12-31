@@ -5,48 +5,38 @@ name: "repodiff"
 section: "1"
 letter: "r"
 url: "/docs/linux/man/1-repodiff/"
-description: "repodiff – list differences between two or more Yum repositories"
+description: "repodiff – redirecting to DNF repodiff Plugin"
 ---
 
-<p> repodiff &#8211; list differences between two or more Yum repositories</p>
-<h2>SYNOPSIS</h2>
-<p> <code>repodiff</code> --old=old_repo_baseurl --new=new_repo_baseurl</p>
-<h2>DESCRIPTION</h2>
-<p> <code>repodiff</code> is a program which will list differences between two sets of repositories. <code>Note</code> that by default only source packages are compared. </p>
-<h2>GENERAL OPTIONS</h2>
-<dl>
-<dt><code>--old, -o</code></dt>
-<dd> Add a repo. as an old repo. Note that if you prefix the url with &quot;mirror:&quot; then the following url is treated as a mirror and not a baseurl.</dd>
-<dt><code>--new, -n</code></dt>
-<dd> Add a repo. as an new repo. Note that if you prefix the url with &quot;mirror:&quot; then the following url is treated as a mirror and not a baseurl.</dd>
-<dt><code>--archlist, -a</code></dt>
-<dd> Add architectures to change the default from just comparing source packages. Note that if you want the same as a native &quot;x86_64&quot; architecture machine you just need to pass &quot;x86_64&quot; (this is different from earlier versions where you needed to specify &quot;x86_64,athlon,i686,i586,i486,i386,noarch&quot; and you still got &quot;src&quot;).</dd>
-<dt><code>--size, -s</code></dt>
-<dd> Output additional data about the size of the changes.</dd>
-<dt><code>--compare-arch</code></dt>
-<dd> Normally packages are just compared based on their name, this flag makes the comparison also use the arch. So foo.i386 and foo.x86_64 are different.</dd>
-<dt><code>--simple</code></dt>
-<dd> Output a simple one line message for modified packages.</dd>
-<dt><code>--downgrade</code></dt>
-<dd> Split the data for modified packages between upgraded and downgraded packages.</dd></dl>
-<h2>EXAMPLES</h2>
-<dl>
-<dt>Compare source pkgs in two local repos:</dt>
-<dd> <code>repodiff --old=/tmp/repo-old --new=/tmp/repo-new</code></dd>
-<dt>Compare x86_64 compat. binary pkgs in two remote repos, and two local one:</dt>
-<dd> <code>repodiff -a x86_64 --old=<a rel="nofollow" href="http://example.com/repo1-old">http://example.com/repo1-old</a> --old=/tmp/repo-old --new=<a href="http://example.com/repo1-new">http://example.com/repo1-new</a> --new=/tmp/repo-new</code></dd>
-<dt>Compare x86_64 compat. binary pkgs, but also compare arch:</dt>
-<dd> <code>repodiff -a x86_64 --compare-arch --old=<a rel="nofollow" href="http://example.com/repo1-old">http://example.com/repo1-old</a> --old=/tmp/repo-old --new=<a href="http://example.com/repo1-new">http://example.com/repo1-new</a> --new=/tmp/repo-new</code></dd>
-<dt>Compare two releases of Fedora (15 =&gt; 16):</dt>
-<dd> <code>repodiff --old=&#8217;mirror:<a rel="nofollow" href="https://mirrors.fedoraproject.org/metalink?repo=fedora-source-15">https://mirrors.fedoraproject.org/metalink?repo=fedora-source-15</a>&amp;arch=i386&#8242; --new=&#8217;mirror:<a href="https://mirrors.fedoraproject.org/metalink?repo=fedora-source-16">https://mirrors.fedoraproject.org/metalink?repo=fedora-source-16</a>&amp;arch=i386&#8242; --size --simple --downgrade</code></dd></dl>
-<h2>SEE ALSO</h2>
-<pre>
-<i>yum.conf (5)</i>
-<a rel="nofollow" href="http://yum.baseurl.org/">http://yum.baseurl.org/</a>
+<p>repodiff – redirecting to DNF repodiff Plugin</p>
+<p>Display a list of differences between two or more repositories</p> <h2>SYNOPSIS</h2>
+<pre><code>dnf repodiff [&lt;options&gt;]</code></pre><h2>DESCRIPTION</h2>
+<p><i>repodiff</i> is a program which will list differences between two sets of repositories. Note that by default only source packages are compared.</p> <h3>Options</h3>
+<p>All general DNF options are accepted, see <i>Options</i> in <b><a href="/docs/linux/man/8-dnf/">dnf</a>(8)</b> for details.</p> <dl> 
+<dt><b><b>--repo-old=&lt;repoid&gt;, -o &lt;repoid&gt;</b></b></dt> 
+<dd>Add a <b>&lt;repoid&gt;</b> as an old repository. It is possible to be used in conjunction with <b>--repofrompath</b> option. Can be specified multiple times.</dd> 
+<dt><b><b>--repo-new=&lt;repoid&gt;, -n &lt;repoid&gt;</b></b></dt> 
+<dd>Add a <b>&lt;repoid&gt;</b> as a new repository. Can be specified multiple times.</dd> 
+<dt><b><b>--archlist=&lt;arch&gt;, -a &lt;arch&gt;</b></b></dt> 
+<dd>Add architectures to change the default from just comparing source packages. Note that you can use a wildcard “*” for all architectures. Can be specified multiple times.</dd> 
+<dt><b><b>--size, -s</b></b></dt> 
+<dd>Output additional data about the size of the changes.</dd> 
+<dt><b><b>--compare-arch</b></b></dt> 
+<dd>Normally packages are just compared based on their name, this flag makes the comparison also use the arch. So foo.noarch and foo.x86_64 are considered to be a different packages.</dd> 
+<dt><b><b>--simple</b></b></dt> 
+<dd>Output a simple one line message for modified packages.</dd> 
+<dt><b><b>--downgrade</b></b></dt> 
+<dd>Split the data for modified packages between upgraded and downgraded packages.</dd>
+</dl><h2>EXAMPLES</h2>
+<p>Compare source pkgs in two local repos:</p> 
+<pre>dnf repodiff --repofrompath=o,/tmp/repo-old --repofrompath=n,/tmp/repo-new --repo-old=o --repo-new=n
 </pre>
-<h2>AUTHORS</h2>
-<pre>
-See the Authors file included with this program.
+<p>Compare x86_64 compat. binary pkgs in two remote repos, and two local one:</p> 
+<pre>dnf repodiff --repofrompath=o,http://example.com/repo-old --repofrompath=n,http://example.com/repo-new --repo-old=o --repo-new=n --archlist=x86_64
 </pre>
-<h2>BUGS</h2>
-<p> There are of course no bugs, but should you find any, you should first consult the FAQ section on <a rel="nofollow" href="http://yum.baseurl.org/wiki/Faq">http://yum.baseurl.org/wiki/Faq</a> and if unsuccessful in finding a resolution contact the mailing list: yum-devel [at] lists.baseurl.org. To file a bug use <a rel="nofollow" href="http://bugzilla.redhat.com">http://bugzilla.redhat.com</a> for Fedora/RHEL/Centos related bugs and <a rel="nofollow" href="http://yum.baseurl.org/report">http://yum.baseurl.org/report</a> for all other bugs. </p>
+<p>Compare x86_64 compat. binary pkgs, but also compare architecture:</p> 
+<pre>dnf repodiff --repofrompath=o,http://example.com/repo-old --repofrompath=n,http://example.com/repo-new --repo-old=o --repo-new=n --archlist=x86_64 --compare-arch
+</pre>
+<h2>Author</h2>
+<p>See AUTHORS in your Core DNF Plugins distribution</p> <h2>Copyright</h2>
+<p>2014, Red Hat, Licensed under GPLv2+</p>

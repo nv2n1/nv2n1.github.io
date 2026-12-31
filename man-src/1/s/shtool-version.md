@@ -5,42 +5,36 @@ name: "shtool-version"
 section: "1"
 letter: "s"
 url: "/docs/linux/man/1-shtool-version/"
-description: "shtool version – GNU shtool maintain version information file"
+description: "shtool-version – GNU shtool maintain version information file"
 ---
 
-<p> shtool version &#8211; GNU shtool maintain version information file </p>
-<h2>SYNOPSIS</h2>
-<p> <code>shtool version</code> [<code>-l</code>|<code>--language</code> <i>lang</i>] [<code>-n</code>|<code>--name</code> <i>name</i>] [<code>-p</code>|<code>--prefix</code> <i>prefix</i>] [<code>-s</code>|<code>--set</code> <i>version</i>] [<code>-e</code>|<code>--edit</code>] [<code>-i</code>|<code>--increase</code> <i>knob</i>] [<code>-d</code>|<code>--display</code> <i>type</i>] <i>file</i></p>
-<h2>DESCRIPTION</h2>
-<p> This command displays and maintains version information in <i>file</i>. </p>
-<p> The version is always described with a triple &lt;<i>version</i>,<i>revision</i>,<i>level</i>&gt; and is represented by a string which always matches the regular expression &quot;<tt>&quot;[0-9]+\.[0-9]+[sabp.][0-9]+&quot;</tt>&quot;. </p>
-<p> The hexadecimal format for a version <tt>&quot;v.rtl&quot;</tt> is <tt>&quot;VVRRTLL&quot;</tt> where <tt>&quot;VV&quot;</tt> and <tt>&quot;RR&quot;</tt> directly correspond to <tt>&quot;v&quot;</tt> and <tt>&quot;r&quot;</tt>, <tt>&quot;T&quot;</tt> encodes the level type as <tt>9</tt>, <tt>2</tt>, <tt>1</tt>, <tt>0</tt> (representing <tt>&quot;s&quot;</tt>, <tt>&quot;p&quot;</tt>/<tt>&quot;.&quot;</tt>, <tt>&quot;b&quot;</tt>, <tt>&quot;a&quot;</tt> in this order) and <tt>&quot;LL&quot;</tt> is either directly corresponding to <tt>&quot;l&quot;</tt> or set to <tt>99</tt> if level type is <tt>&quot;s&quot;</tt>.</p>
-<h2>OPTIONS</h2>
-<p> The following command line options are available.</p>
-<dl>
-<dt><code>-v</code>, <code>--verbose</code></dt>
-<dd> Print verbose information during processing.</dd>
-<dt><code>-l</code>, <code>--language</code> <i>lang</i></dt>
-<dd> Choose format of version file <i>file</i>. <i>lang</i>=&quot;<tt>&quot;txt&quot;</tt>&quot;, ANSI C (<i>lang</i>=&#8220;c&#8221;), M4 (<i>lang</i>=&#8220;m4&#8221;), Perl (<i>lang</i>=&#8220;perl&#8221;) or Python (<i>lang</i>=&#8220;python&#8221;). Default is <tt>&quot;txt&quot;</tt>.</dd>
-<dt><code>-n</code>, <code>--name</code> <i>name</i></dt>
-<dd> Name the program the version is maintained for. Default is <tt>&quot;unknown&quot;</tt>.</dd>
-<dt><code>-p</code>, <code>--prefix</code> <i>prefix</i> =item <code>-s</code>, <code>--set</code> <i>version</i></dt>
-<dd> Set the version to <i>version</i>.</dd>
-<dt><code>-e</code>, <code>--edit</code></dt>
-<dd> Interactively enter a new version.</dd>
-<dt><code>-i</code>, <code>--increase</code> <i>knob</i></dt>
-<dd> When option &#8220;<code>-i</code>&#8221; is used, the current version in <i>file</i> is updated by increasing one element of the version where <i>knob</i> can be one of the following: &#8220;<tt>&quot;v&quot;</tt>&#8221; for increasing the version by 1 (and resetting revision and level to 0), &#8220;<tt>&quot;r&quot;</tt>&#8221; for increasing the revision by 1 (and resetting level to 0) or &#8220;<tt>&quot;l&quot;</tt>&#8221; for increasing the level by 1.</dd>
-<dt><code>-d</code>, <code>--display</code> <i>type</i></dt>
-<dd> Control the display type: &quot;<tt>&quot;short&quot;</tt>&#8220; for a short version display, &#8221;<tt>&quot;long&quot;</tt>&#8220; for a longer version display, &#8221;<tt>&quot;hex&quot;</tt>&#8220; for a hexadecimal display of the version and &#8221;<tt>&quot;libtool&quot;</tt>&quot; for a format suitable for use with GNU libtool.</dd></dl>
-<h2>EXAMPLE</h2>
-<pre>
- #   shell script
+<p>shtool-version – GNU shtool maintain version information file</p> <h2>SYNOPSIS</h2>
+<pre><code>shtool version [-l|--language lang] [-n|--name name] [-p|--prefix prefix] [-s|--set version] [-e|--edit] [-i|--increase knob] [-d|--display type] file</code></pre><h2>DESCRIPTION</h2>
+<p>This command displays and maintains version information in <i>file</i>.</p>
+<p>The version is always described with a triple &lt;<i>version</i>,<i>revision</i>,<i>level</i>&gt; and is represented by a string which always matches the regular expression &quot;&quot;[0-9]+\.[0-9]+[sabp.][0-9]+&quot;&quot;.</p>
+<p>The hexadecimal format for a version &quot;v.rtl&quot; is &quot;VVRRTLL&quot; where &quot;VV&quot; and &quot;RR&quot; directly correspond to &quot;v&quot; and &quot;r&quot;, &quot;T&quot; encodes the level type as 9, 2, 1, 0 (representing &quot;s&quot;, &quot;p&quot;/&quot;.&quot;, &quot;b&quot;, &quot;a&quot; in this order) and &quot;LL&quot; is either directly corresponding to &quot;l&quot; or set to 99 if level type is &quot;s&quot;.</p> <h2>OPTIONS</h2>
+<p>The following command line options are available.</p>
+<dl> 
+<dt><b>-v</b>, <b>--verbose</b></dt> 
+<dd>Print verbose information during processing.</dd> 
+<dt><b>-l</b>, <b>--language</b> <i>lang</i></dt> 
+<dd>Choose format of version file <i>file</i>. <i>lang</i>=&quot;&quot;txt&quot;&quot;, ANSI C (<i>lang</i>=&quot;c&quot;), M4 (<i>lang</i>=&quot;m4&quot;), Perl (<i>lang</i>=&quot;perl&quot;) or Python (<i>lang</i>=&quot;python&quot;). Default is &quot;txt&quot;.</dd> 
+<dt><b>-n</b>, <b>--name</b> <i>name</i></dt> 
+<dd>Name the program the version is maintained for. Default is &quot;unknown&quot;.</dd> 
+<dt><b>-p</b>, <b>--prefix</b> <i>prefix</i> =item <b>-s</b>, <b>--set</b> <i>version</i></dt> 
+<dd>Set the version to <i>version</i>.</dd> 
+<dt><b>-e</b>, <b>--edit</b></dt> 
+<dd>Interactively enter a new version.</dd> 
+<dt><b>-i</b>, <b>--increase</b> <i>knob</i></dt> 
+<dd>When option ``<b>-i</b>'' is used, the current version in <i>file</i> is updated by increasing one element of the version where <i>knob</i> can be one of the following: ``&quot;v&quot;'' for increasing the version by 1 (and resetting revision and level to 0), ``&quot;r&quot;'' for increasing the revision by 1 (and resetting level to 0) or ``&quot;l&quot;'' for increasing the level by 1.</dd> 
+<dt><b>-d</b>, <b>--display</b> <i>type</i></dt> 
+<dd>Control the display type: &quot;&quot;short&quot;&quot; for a short version display, &quot;&quot;long&quot;&quot; for a longer version display, &quot;&quot;hex&quot;&quot; for a hexadecimal display of the version and &quot;&quot;libtool&quot;&quot; for a format suitable for use with GNU libtool.</dd>
+</dl> <h2>EXAMPLE</h2>
+<pre> #   shell script
  shtool version -l c -n FooBar -p foobar -s 1.2b3 version.c
  #   configure.in
  V=`shtool version -l c -d long version.c`
  echo &quot;Configuring FooBar, Version $V&quot;
-</pre>
-<h2>HISTORY</h2>
-<p> The <code>GNU</code><code> shtool</code> <code>version</code> command was originally written by Ralf S. Engelschall &lt;rse [at] engelschall.com&gt; in 1994 for <code>OSSP</code><code> eperl</code>. It was later rewritten from scratch for inclusion into <code>GNU</code><code> shtool</code>.</p>
-<h2>SEE ALSO</h2>
-<p> <i><a href="/docs/linux/man/1-shtool/">shtool</a></i>(1). </p>
+</pre> <h2>HISTORY</h2>
+<p>The <b>GNU shtool</b> <b>version</b> command was originally written by Ralf S. Engelschall &lt;rse@engelschall.com&gt; in 1994 for <b>OSSP eperl</b>. It was later rewritten from scratch for inclusion into <b>GNU shtool</b>.</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-shtool/">shtool</a></b>(1).</p>

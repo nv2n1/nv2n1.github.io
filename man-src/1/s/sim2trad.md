@@ -8,14 +8,10 @@ url: "/docs/linux/man/1-sim2trad/"
 description: "sim2trad, trad2sim – clipboard data conversion for traditional Chinese and simplified Chinese"
 ---
 
-<p> sim2trad, trad2sim &#8211; clipboard data conversion for traditional Chinese and simplified Chinese</p>
-<h2>SYNOPSIS</h2>
-<p> <code>sim2trad</code><br/>
- <code>trad2sim</code></p>
-<h2>DESCRIPTION</h2>
-<p> <code>sim2trad</code> converts clipboard&#8217;s data from simplified Chinese to traditional Chinese. </p>
-<p> <code>trad2sim</code> converts clipboard&#8217;s data from traditional Chinese to simplified Chinese.</p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-gcin/">gcin</a></code>(1), <code>gcin-gb-toggle</code>(1).</p>
-<h2>AUTHOR</h2>
-<p> sim2trad and trad2sim were written by Edward Der-Hua Liu &lt;cp76 [at] csie.nctu.edu.tw&gt;. </p>
+<p>sim2trad, trad2sim – clipboard data conversion for traditional Chinese and simplified Chinese</p> <h2>SYNOPSIS</h2>
+<pre><code>sim2trad
+trad2sim</code></pre><h2>DESCRIPTION</h2>
+<p><b>sim2trad</b> converts clipboard's data from simplified Chinese to traditional Chinese.</p>
+<p><b>trad2sim</b> converts clipboard's data from traditional Chinese to simplified Chinese.</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-gcin/">gcin</a></b>(1), <b>gcin-gb-toggle</b>(1).</p> <h2>AUTHOR</h2>
+<p>sim2trad and trad2sim were written by Edward Der-Hua Liu &lt;cp76@csie.nctu.edu.tw&gt;.</p>

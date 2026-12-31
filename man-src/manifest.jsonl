@@ -164,8 +164,8 @@
 {"id": 291038, "section": "1", "name": "rawlogviewer", "url": "/docs/linux/man/1-rawlogviewer/", "title": "rawlogviewer(1)", "description": "RawLogViewer – GUI dataset viewer and editor"}
 {"id": 291039, "section": "1", "name": "reactivenavigationdemo", "url": "/docs/linux/man/1-reactivenavigationdemo/", "title": "reactivenavigationdemo(1)", "description": "ReactiveNavigationDemo – GUI demo of robot reactive navigation"}
 {"id": 291040, "section": "1", "name": "replication", "url": "/docs/linux/man/1-replication/", "title": "replication(1)", "description": "Replication – Example of using QuantLib"}
-{"id": 291041, "section": "1", "name": "repo", "url": "/docs/linux/man/1-repo/", "title": "repo(1)", "description": "npm-repo – Open package repository page in the browser"}
-{"id": 291042, "section": "1", "name": "rhumbsolve", "url": "/docs/linux/man/1-rhumbsolve/", "title": "rhumbsolve(1)", "description": "RhumbSolve — perform rhumb line calculations"}
+{"id": 291041, "section": "1", "name": "repo", "url": "/docs/linux/man/1-repo/", "title": "repo(1)", "description": "Repo – Example of using QuantLib"}
+{"id": 291042, "section": "1", "name": "rhumbsolve", "url": "/docs/linux/man/1-rhumbsolve/", "title": "rhumbsolve(1)", "description": "RhumbSolve – perform rhumb line calculations"}
 {"id": 291043, "section": "1", "name": "rscript", "url": "/docs/linux/man/1-rscript/", "title": "rscript(1)", "description": "Rscript – front end for scripting with R"}
 {"id": 291044, "section": "1", "name": "runsimtest", "url": "/docs/linux/man/1-runsimtest/", "title": "runsimtest(1)", "description": "RunSimTest – Run a test over the IB management simulator"}
 {"id": 291045, "section": "1", "name": "soapsh", "url": "/docs/linux/man/1-soapsh/", "title": "soapsh(1)", "description": ""}
@@ -10204,14 +10204,14 @@
 {"id": 301259, "section": "1", "name": "qping", "url": "/docs/linux/man/1-qping/", "title": "qping(1)", "description": "qping – check application status of Grid Engine daemons."}
 {"id": 301260, "section": "1", "name": "qquota", "url": "/docs/linux/man/1-qquota/", "title": "qquota(1)", "description": "qquota – shows current usage of Grid Engine resource quotas"}
 {"id": 301261, "section": "1", "name": "qr", "url": "/docs/linux/man/1-qr/", "title": "qr(1)", "description": "qr – script to create QR codes at the command line"}
-{"id": 301262, "section": "1", "name": "qrdel", "url": "/docs/linux/man/1-qrdel/", "title": "qrdel(1)", "description": "qrdel – delete xxQS_NAMExx Advance Reservations (AR)"}
+{"id": 301262, "section": "1", "name": "qrdel", "url": "/docs/linux/man/1-qrdel/", "title": "qrdel(1)", "description": "qrdel – delete Grid Engine Advance Reservations (AR)"}
 {"id": 301263, "section": "1", "name": "qrencode", "url": "/docs/linux/man/1-qrencode/", "title": "qrencode(1)", "description": "qrencode – Encode input data in a QR Code and save as a PNG or EPS image."}
 {"id": 301264, "section": "1", "name": "qrerun", "url": "/docs/linux/man/1-qrerun/", "title": "qrerun(1)", "description": "qrerun – rerun batch jobs"}
 {"id": 301265, "section": "1", "name": "qrls-ge", "url": "/docs/linux/man/1-qrls-ge/", "title": "qrls-ge(1)", "description": "qrls – release Grid Engine jobs from previous hold states"}
 {"id": 301266, "section": "1", "name": "qrls-torque", "url": "/docs/linux/man/1-qrls-torque/", "title": "qrls-torque(1)", "description": "qrls – release hold on pbs batch jobs"}
 {"id": 301267, "section": "1", "name": "qrls", "url": "/docs/linux/man/1-qrls/", "title": "qrls(1)", "description": "qrls – release batch jobs"}
-{"id": 301268, "section": "1", "name": "qrstat", "url": "/docs/linux/man/1-qrstat/", "title": "qrstat(1)", "description": "qrstat – show the status of xxQS_NAMExx Advance Reservations (AR)"}
-{"id": 301269, "section": "1", "name": "qrsub", "url": "/docs/linux/man/1-qrsub/", "title": "qrsub(1)", "description": "qrsub – Submit an Advance Reservation (AR) to xxQS_NAMExx."}
+{"id": 301268, "section": "1", "name": "qrstat", "url": "/docs/linux/man/1-qrstat/", "title": "qrstat(1)", "description": "qrstat – show the status of Grid Engine Advance Reservations (AR)"}
+{"id": 301269, "section": "1", "name": "qrsub", "url": "/docs/linux/man/1-qrsub/", "title": "qrsub(1)", "description": "qrsub – Submit an Advance Reservation (AR) to Grid Engine."}
 {"id": 301270, "section": "1", "name": "qrttoppm", "url": "/docs/linux/man/1-qrttoppm/", "title": "qrttoppm(1)", "description": "qrttoppm – convert output from the QRT ray tracer to a PPM image"}
 {"id": 301271, "section": "1", "name": "qsched", "url": "/docs/linux/man/1-qsched/", "title": "qsched(1)", "description": "qsched, process-scheduler-log – show scheduling information on resource reservation"}
 {"id": 301272, "section": "1", "name": "qselect-ge", "url": "/docs/linux/man/1-qselect-ge/", "title": "qselect-ge(1)", "description": "qselect – select queues."}
@@ -10234,7 +10234,7 @@
 {"id": 301289, "section": "1", "name": "qstat-ge", "url": "/docs/linux/man/1-qstat-ge/", "title": "qstat-ge(1)", "description": "qstat – show the status of Grid Engine jobs and queues"}
 {"id": 301290, "section": "1", "name": "qstat-torque", "url": "/docs/linux/man/1-qstat-torque/", "title": "qstat-torque(1)", "description": "qstat – show status of pbs batch jobs"}
 {"id": 301291, "section": "1", "name": "qstat", "url": "/docs/linux/man/1-qstat/", "title": "qstat(1)", "description": "qstat – show status of batch jobs"}
-{"id": 301292, "section": "1", "name": "qstatus", "url": "/docs/linux/man/1-qstatus/", "title": "qstatus(1)", "description": "qstatus – xxQS_NAMExx qstatus script"}
+{"id": 301292, "section": "1", "name": "qstatus", "url": "/docs/linux/man/1-qstatus/", "title": "qstatus(1)", "description": "qstatus – Grid Engine qstatus script"}
 {"id": 301293, "section": "1", "name": "qsub-torque", "url": "/docs/linux/man/1-qsub-torque/", "title": "qsub-torque(1)", "description": "qsub – submit pbs job"}
 {"id": 301294, "section": "1", "name": "qt-faststart", "url": "/docs/linux/man/1-qt-faststart/", "title": "qt-faststart(1)", "description": "qt-faststart – utility for Quicktime files"}
 {"id": 301295, "section": "1", "name": "qtchooser", "url": "/docs/linux/man/1-qtchooser/", "title": "qtchooser(1)", "description": "qtchooser – a wrapper used to select between Qt development binary versions"}
@@ -10319,26 +10319,26 @@
 {"id": 301375, "section": "1", "name": "rasview", "url": "/docs/linux/man/1-rasview/", "title": "rasview(1)", "description": "rasview – Raster file previewer for the X Window System."}
 {"id": 301376, "section": "1", "name": "ratop", "url": "/docs/linux/man/1-ratop/", "title": "ratop(1)", "description": "ratop – display and update sorted network flow data"}
 {"id": 301377, "section": "1", "name": "raw2hdf", "url": "/docs/linux/man/1-raw2hdf/", "title": "raw2hdf(1)", "description": "raw2hdf – Create an .hdf hard disk image from a raw data file"}
-{"id": 301378, "section": "1", "name": "raw2tiff", "url": "/docs/linux/man/1-raw2tiff/", "title": "raw2tiff(1)", "description": "raw2tiff – create a TIFF file from a raw data"}
+{"id": 301378, "section": "1", "name": "raw2tiff", "url": "/docs/linux/man/1-raw2tiff/", "title": "raw2tiff(1)", "description": "raw2tiff – create a TIFF file from a raw data file"}
 {"id": 301379, "section": "1", "name": "rawdog", "url": "/docs/linux/man/1-rawdog/", "title": "rawdog(1)", "description": "rawdog – an RSS Aggregator Without Delusions Of Grandeur"}
 {"id": 301380, "section": "1", "name": "rawlog-grabber", "url": "/docs/linux/man/1-rawlog-grabber/", "title": "rawlog-grabber(1)", "description": "rawlog-grabber – Collects data from robotic sensors"}
 {"id": 301381, "section": "1", "name": "rawshark", "url": "/docs/linux/man/1-rawshark/", "title": "rawshark(1)", "description": "rawshark – Dump and analyze raw pcap data"}
 {"id": 301382, "section": "1", "name": "rawtopgm", "url": "/docs/linux/man/1-rawtopgm/", "title": "rawtopgm(1)", "description": "rawtopgm – convert raw grayscale bytes to a PGM image"}
 {"id": 301383, "section": "1", "name": "rawtoppm", "url": "/docs/linux/man/1-rawtoppm/", "title": "rawtoppm(1)", "description": "rawtoppm – convert a stream of raw RGB bytes to a PPM image"}
 {"id": 301384, "section": "1", "name": "raxml", "url": "/docs/linux/man/1-raxml/", "title": "raxml(1)", "description": "raxml – convert argus(8) data to XML."}
-{"id": 301385, "section": "1", "name": "razor-admin", "url": "/docs/linux/man/1-razor-admin/", "title": "razor-admin(1)", "description": ""}
-{"id": 301386, "section": "1", "name": "razor-check", "url": "/docs/linux/man/1-razor-check/", "title": "razor-check(1)", "description": ""}
-{"id": 301387, "section": "1", "name": "razor-report", "url": "/docs/linux/man/1-razor-report/", "title": "razor-report(1)", "description": ""}
-{"id": 301388, "section": "1", "name": "razor-revoke", "url": "/docs/linux/man/1-razor-revoke/", "title": "razor-revoke(1)", "description": ""}
+{"id": 301385, "section": "1", "name": "razor-admin", "url": "/docs/linux/man/1-razor-admin/", "title": "razor-admin(1)", "description": "\"razor-admin\" – Razor Registering Agent"}
+{"id": 301386, "section": "1", "name": "razor-check", "url": "/docs/linux/man/1-razor-check/", "title": "razor-check(1)", "description": "\"razor-check\" – Razor Filtering Agent"}
+{"id": 301387, "section": "1", "name": "razor-report", "url": "/docs/linux/man/1-razor-report/", "title": "razor-report(1)", "description": "\"razor-report\" – Razor Reporting Agent"}
+{"id": 301388, "section": "1", "name": "razor-revoke", "url": "/docs/linux/man/1-razor-revoke/", "title": "razor-revoke(1)", "description": "\"razor-revoke\" – Razor Revoking Agent"}
 {"id": 301389, "section": "1", "name": "rbash", "url": "/docs/linux/man/1-rbash/", "title": "rbash(1)", "description": "rbash – restricted bash, see bash(1)"}
 {"id": 301390, "section": "1", "name": "rbldns-data", "url": "/docs/linux/man/1-rbldns-data/", "title": "rbldns-data(1)", "description": "rbldns-data"}
 {"id": 301391, "section": "1", "name": "rbox", "url": "/docs/linux/man/1-rbox/", "title": "rbox(1)", "description": ""}
 {"id": 301392, "section": "1", "name": "rbpf-slam", "url": "/docs/linux/man/1-rbpf-slam/", "title": "rbpf-slam(1)", "description": "rbpf-slam – Robot map building with Rao-Blackwellized Particle Filters"}
-{"id": 301393, "section": "1", "name": "rc", "url": "/docs/linux/man/1-rc/", "title": "rc(1)", "description": "rc – shell"}
+{"id": 301393, "section": "1", "name": "rc", "url": "/docs/linux/man/1-rc/", "title": "rc(1)", "description": "rc, cd, eval, exec, exit, flag, rfork, shift, wait, whatis, ., ~ – command language"}
 {"id": 301394, "section": "1", "name": "rc2po", "url": "/docs/linux/man/1-rc2po/", "title": "rc2po(1)", "description": "rc2po – Convert Windows RC files to Gettext PO localization files."}
 {"id": 301395, "section": "1", "name": "rcapid", "url": "/docs/linux/man/1-rcapid/", "title": "rcapid(1)", "description": ""}
 {"id": 301396, "section": "1", "name": "rclone", "url": "/docs/linux/man/1-rclone/", "title": "rclone(1)", "description": "rclone – syncs your files to cloud storage"}
-{"id": 301397, "section": "1", "name": "rcopy", "url": "/docs/linux/man/1-rcopy/", "title": "rcopy(1)", "description": ""}
+{"id": 301397, "section": "1", "name": "rcopy", "url": "/docs/linux/man/1-rcopy/", "title": "rcopy(1)", "description": "rcopy – simple file copy over RDMA."}
 {"id": 301398, "section": "1", "name": "rcp", "url": "/docs/linux/man/1-rcp/", "title": "rcp(1)", "description": "scp – OpenSSH secure file copy"}
 {"id": 301399, "section": "1", "name": "rcs-checkin", "url": "/docs/linux/man/1-rcs-checkin/", "title": "rcs-checkin(1)", "description": "rcs-checkin – check files into RCS"}
 {"id": 301400, "section": "1", "name": "rcs", "url": "/docs/linux/man/1-rcs/", "title": "rcs(1)", "description": "rcs – change RCS file attributes"}
@@ -10370,10 +10370,10 @@
 {"id": 301426, "section": "1", "name": "rdiscount", "url": "/docs/linux/man/1-rdiscount/", "title": "rdiscount(1)", "description": "rdiscount — humane markup to HTML conversion tool"}
 {"id": 301427, "section": "1", "name": "rdist", "url": "/docs/linux/man/1-rdist/", "title": "rdist(1)", "description": "rdist – remote file distribution client program"}
 {"id": 301428, "section": "1", "name": "rdjpgcom", "url": "/docs/linux/man/1-rdjpgcom/", "title": "rdjpgcom(1)", "description": "rdjpgcom – display text comments from a JPEG file"}
-{"id": 301429, "section": "1", "name": "rdma_client", "url": "/docs/linux/man/1-rdma_client/", "title": "rdma_client(1)", "description": ""}
-{"id": 301430, "section": "1", "name": "rdma_server", "url": "/docs/linux/man/1-rdma_server/", "title": "rdma_server(1)", "description": ""}
-{"id": 301431, "section": "1", "name": "rdma_xclient", "url": "/docs/linux/man/1-rdma_xclient/", "title": "rdma_xclient(1)", "description": ""}
-{"id": 301432, "section": "1", "name": "rdma_xserver", "url": "/docs/linux/man/1-rdma_xserver/", "title": "rdma_xserver(1)", "description": ""}
+{"id": 301429, "section": "1", "name": "rdma_client", "url": "/docs/linux/man/1-rdma_client/", "title": "rdma_client(1)", "description": "rdma_client – simple RDMA CM connection and ping-pong test."}
+{"id": 301430, "section": "1", "name": "rdma_server", "url": "/docs/linux/man/1-rdma_server/", "title": "rdma_server(1)", "description": "rdma_server – simple RDMA CM connection and ping-pong test."}
+{"id": 301431, "section": "1", "name": "rdma_xclient", "url": "/docs/linux/man/1-rdma_xclient/", "title": "rdma_xclient(1)", "description": "rdma_xclient – RDMA CM communication client test program"}
+{"id": 301432, "section": "1", "name": "rdma_xserver", "url": "/docs/linux/man/1-rdma_xserver/", "title": "rdma_xserver(1)", "description": "rdma_xserver – RDMA CM communication server test program"}
 {"id": 301433, "section": "1", "name": "rdmsr", "url": "/docs/linux/man/1-rdmsr/", "title": "rdmsr(1)", "description": "rdmsr – tool for reading CPU machine specific registers (MSR)"}
 {"id": 301434, "section": "1", "name": "rdoc", "url": "/docs/linux/man/1-rdoc/", "title": "rdoc(1)", "description": "rdoc3.0 – Generate documentation from Ruby script files"}
 {"id": 301435, "section": "1", "name": "rdoc2-5", "url": "/docs/linux/man/1-rdoc2-5/", "title": "rdoc2-5(1)", "description": "rdoc2.5 – Generate documentation from Ruby script files"}
@@ -10445,13 +10445,13 @@
 {"id": 301501, "section": "1", "name": "repl-monitor", "url": "/docs/linux/man/1-repl-monitor/", "title": "repl-monitor(1)", "description": "repl-monitor – Directory Server replication monitor"}
 {"id": 301502, "section": "1", "name": "repl", "url": "/docs/linux/man/1-repl/", "title": "repl(1)", "description": "repl – reply to an nmh message"}
 {"id": 301503, "section": "1", "name": "replace", "url": "/docs/linux/man/1-replace/", "title": "replace(1)", "description": "replace – a string-replacement utility"}
-{"id": 301504, "section": "1", "name": "repo-graph", "url": "/docs/linux/man/1-repo-graph/", "title": "repo-graph(1)", "description": "repo-graph – output a full package dependency graph in dot format"}
+{"id": 301504, "section": "1", "name": "repo-graph", "url": "/docs/linux/man/1-repo-graph/", "title": "repo-graph(1)", "description": "repo-graph – redirecting to DNF repograph Plugin"}
 {"id": 301505, "section": "1", "name": "repo-rss", "url": "/docs/linux/man/1-repo-rss/", "title": "repo-rss(1)", "description": "repo-rss – generates an RSS feed from one or more Yum repositories"}
-{"id": 301507, "section": "1", "name": "repoclosure", "url": "/docs/linux/man/1-repoclosure/", "title": "repoclosure(1)", "description": "repoclosure – display a list of unresolved dependencies for a yum repository"}
+{"id": 301507, "section": "1", "name": "repoclosure", "url": "/docs/linux/man/1-repoclosure/", "title": "repoclosure(1)", "description": "repoclosure – redirecting to DNF repoclosure Plugin"}
 {"id": 301508, "section": "1", "name": "repocutter", "url": "/docs/linux/man/1-repocutter/", "title": "repocutter(1)", "description": "repocutter – surgical and filtering operations on Subversion dump files"}
-{"id": 301509, "section": "1", "name": "repodiff", "url": "/docs/linux/man/1-repodiff/", "title": "repodiff(1)", "description": "repodiff – list differences between two or more Yum repositories"}
+{"id": 301509, "section": "1", "name": "repodiff", "url": "/docs/linux/man/1-repodiff/", "title": "repodiff(1)", "description": "repodiff – redirecting to DNF repodiff Plugin"}
 {"id": 301510, "section": "1", "name": "repodiffer", "url": "/docs/linux/man/1-repodiffer/", "title": "repodiffer(1)", "description": "repodiffer – report differences between repository histories"}
-{"id": 301511, "section": "1", "name": "repomanage", "url": "/docs/linux/man/1-repomanage/", "title": "repomanage(1)", "description": "repomanage – list the newest or oldest RPM packages in a directory"}
+{"id": 301511, "section": "1", "name": "repomanage", "url": "/docs/linux/man/1-repomanage/", "title": "repomanage(1)", "description": "repomanage – redirecting to DNF repomanage Plugin"}
 {"id": 301512, "section": "1", "name": "repomapper", "url": "/docs/linux/man/1-repomapper/", "title": "repomapper(1)", "description": "repomapper – update and manipulate contributor maps"}
 {"id": 301513, "section": "1", "name": "repomdxml2solv", "url": "/docs/linux/man/1-repomdxml2solv/", "title": "repomdxml2solv(1)", "description": "repomdxml2solv – convert a repomd.xml file into a solv file"}
 {"id": 301514, "section": "1", "name": "repoquery", "url": "/docs/linux/man/1-repoquery/", "title": "repoquery(1)", "description": "repoquery – query information from Yum repositories"}
@@ -10470,8 +10470,8 @@
 {"id": 301527, "section": "1", "name": "reportview", "url": "/docs/linux/man/1-reportview/", "title": "reportview(1)", "description": "reportview – ask KWeatherService to display a weather report"}
 {"id": 301528, "section": "1", "name": "reposdump", "url": "/docs/linux/man/1-reposdump/", "title": "reposdump(1)", "description": "reposdump – utility for dumping SBLIM Data Gatherer online metric repository"}
 {"id": 301529, "section": "1", "name": "reposurgeon", "url": "/docs/linux/man/1-reposurgeon/", "title": "reposurgeon(1)", "description": "reposurgeon – surgical operations on repositories"}
-{"id": 301530, "section": "1", "name": "reposync", "url": "/docs/linux/man/1-reposync/", "title": "reposync(1)", "description": "reposync – synchronize yum repositories to a local directory"}
-{"id": 301531, "section": "1", "name": "repotool", "url": "/docs/linux/man/1-repotool/", "title": "repotool(1)", "description": "repotool – query or manipulate a CVS, Subversion, git, bzr, hg, or darcs repository in a uniform way"}
+{"id": 301530, "section": "1", "name": "reposync", "url": "/docs/linux/man/1-reposync/", "title": "reposync(1)", "description": "reposync – redirecting to DNF reposync Plugin"}
+{"id": 301531, "section": "1", "name": "repotool", "url": "/docs/linux/man/1-repotool/", "title": "repotool(1)", "description": "repotool – operate on aany supporteed repository type in a uniform way"}
 {"id": 301532, "section": "1", "name": "repotrack", "url": "/docs/linux/man/1-repotrack/", "title": "repotrack(1)", "description": "repotrack – track a package and its dependencies and download them"}
 {"id": 301533, "section": "1", "name": "reprepro", "url": "/docs/linux/man/1-reprepro/", "title": "reprepro(1)", "description": "reprepro – produce, manage and sync a local repository of Debian packages"}
 {"id": 301534, "section": "1", "name": "repstopdf", "url": "/docs/linux/man/1-repstopdf/", "title": "repstopdf(1)", "description": "epstopdf, repstopdf – convert an EPS file to PDF"}
@@ -10518,9 +10518,9 @@
 {"id": 301575, "section": "1", "name": "rigctl", "url": "/docs/linux/man/1-rigctl/", "title": "rigctl(1)", "description": "rigctl – control radio transceivers and receivers"}
 {"id": 301576, "section": "1", "name": "rigmem", "url": "/docs/linux/man/1-rigmem/", "title": "rigmem(1)", "description": "rigmem – backup and restore memory of radio transceivers and receivers"}
 {"id": 301577, "section": "1", "name": "rigsmtr", "url": "/docs/linux/man/1-rigsmtr/", "title": "rigsmtr(1)", "description": "rigsmtr – measure S-Meter vs azimuth using Hamlib"}
-{"id": 301578, "section": "1", "name": "rigswr", "url": "/docs/linux/man/1-rigswr/", "title": "rigswr(1)", "description": "rigswr – measure VSWR vs frequency using Hamlib."}
+{"id": 301578, "section": "1", "name": "rigswr", "url": "/docs/linux/man/1-rigswr/", "title": "rigswr(1)", "description": "rigswr – measure VSWR vs frequency."}
 {"id": 301579, "section": "1", "name": "rimraf", "url": "/docs/linux/man/1-rimraf/", "title": "rimraf(1)", "description": "rimraf – Fast deep deletion (like rm -rf)"}
-{"id": 301580, "section": "1", "name": "riostream", "url": "/docs/linux/man/1-riostream/", "title": "riostream(1)", "description": ""}
+{"id": 301580, "section": "1", "name": "riostream", "url": "/docs/linux/man/1-riostream/", "title": "riostream(1)", "description": "riostream – zero-copy streaming over RDMA ping-pong test."}
 {"id": 301581, "section": "1", "name": "riparrange", "url": "/docs/linux/man/1-riparrange/", "title": "riparrange(1)", "description": "riparrange – FLAC file organiser"}
 {"id": 301582, "section": "1", "name": "ripright", "url": "/docs/linux/man/1-ripright/", "title": "ripright(1)", "description": "ripright – CD ripper"}
 {"id": 301583, "section": "1", "name": "rivlogin", "url": "/docs/linux/man/1-rivlogin/", "title": "rivlogin(1)", "description": "clogin – Cisco login script"}
@@ -10618,7 +10618,7 @@
 {"id": 301675, "section": "1", "name": "roundtrip", "url": "/docs/linux/man/1-roundtrip/", "title": "roundtrip(1)", "description": "roundtrip – a comparison program for testing roundtrip conversion"}
 {"id": 301676, "section": "1", "name": "rpcclient", "url": "/docs/linux/man/1-rpcclient/", "title": "rpcclient(1)", "description": "rpcclient – tool for executing client side MS-RPC functions"}
 {"id": 301677, "section": "1", "name": "rpdump", "url": "/docs/linux/man/1-rpdump/", "title": "rpdump(1)", "description": "rpdump – alpine remote data utility"}
-{"id": 301678, "section": "1", "name": "rping", "url": "/docs/linux/man/1-rping/", "title": "rping(1)", "description": ""}
+{"id": 301678, "section": "1", "name": "rping", "url": "/docs/linux/man/1-rping/", "title": "rping(1)", "description": "rping – RDMA CM connection and RDMA ping-pong test."}
 {"id": 301679, "section": "1", "name": "rpkg", "url": "/docs/linux/man/1-rpkg/", "title": "rpkg(1)", "description": "rpkg – RPM Packaging utility"}
 {"id": 301680, "section": "1", "name": "rpload", "url": "/docs/linux/man/1-rpload/", "title": "rpload(1)", "description": "rpload – alpine remote data utility"}
 {"id": 301681, "section": "1", "name": "rpmargs", "url": "/docs/linux/man/1-rpmargs/", "title": "rpmargs(1)", "description": "rpmargs – process RPM packages"}
@@ -10698,7 +10698,7 @@
 {"id": 301755, "section": "1", "name": "rstartd", "url": "/docs/linux/man/1-rstartd/", "title": "rstartd(1)", "description": "rstartd – a sample implementation of a Remote Start rsh helper"}
 {"id": 301756, "section": "1", "name": "rstconv", "url": "/docs/linux/man/1-rstconv/", "title": "rstconv(1)", "description": "rstconv – The Free Pascal resource string converter tool."}
 {"id": 301757, "section": "1", "name": "rstpep2html", "url": "/docs/linux/man/1-rstpep2html/", "title": "rstpep2html(1)", "description": "rstpep2html – convert reST Python Enhancement Proposals to HTML"}
-{"id": 301758, "section": "1", "name": "rstream", "url": "/docs/linux/man/1-rstream/", "title": "rstream(1)", "description": ""}
+{"id": 301758, "section": "1", "name": "rstream", "url": "/docs/linux/man/1-rstream/", "title": "rstream(1)", "description": "rstream – streaming over RDMA ping-pong test."}
 {"id": 301759, "section": "1", "name": "rsvg-convert", "url": "/docs/linux/man/1-rsvg-convert/", "title": "rsvg-convert(1)", "description": "rsvg-convert – turn SVG files into raster images."}
 {"id": 301760, "section": "1", "name": "rsvg", "url": "/docs/linux/man/1-rsvg/", "title": "rsvg(1)", "description": "rsvg – Turn SVG files into raster images."}
 {"id": 301761, "section": "1", "name": "rsync-ssl", "url": "/docs/linux/man/1-rsync-ssl/", "title": "rsync-ssl(1)", "description": "rsync-ssl – a helper script for connecting to an ssl rsync daemon"}
@@ -10861,7 +10861,7 @@
 {"id": 301919, "section": "1", "name": "seahorse-tool", "url": "/docs/linux/man/1-seahorse-tool/", "title": "seahorse-tool(1)", "description": "seahorse-tool – PGP/GnuPG file encryption for the GNOME Desktop"}
 {"id": 301920, "section": "1", "name": "seahorse", "url": "/docs/linux/man/1-seahorse/", "title": "seahorse(1)", "description": "seahorse – Passwords and Keys"}
 {"id": 301921, "section": "1", "name": "sec", "url": "/docs/linux/man/1-sec/", "title": "sec(1)", "description": "sec – simple event correlator"}
-{"id": 301922, "section": "1", "name": "sechecker", "url": "/docs/linux/man/1-sechecker/", "title": "sechecker(1)", "description": "sechecker – SELinux policy checking tool"}
+{"id": 301922, "section": "1", "name": "sechecker", "url": "/docs/linux/man/1-sechecker/", "title": "sechecker(1)", "description": "sechecker – Configuration-driven automated SELinux policy analysis"}
 {"id": 301923, "section": "1", "name": "secon", "url": "/docs/linux/man/1-secon/", "title": "secon(1)", "description": "secon – See an SELinux context, from a file, program or user input."}
 {"id": 301924, "section": "1", "name": "secret-tool", "url": "/docs/linux/man/1-secret-tool/", "title": "secret-tool(1)", "description": "secret-tool – Store and retrieve passwords"}
 {"id": 301925, "section": "1", "name": "secutil", "url": "/docs/linux/man/1-secutil/", "title": "secutil(1)", "description": "secutil – Extract X.509 certificates and strongnames from assemblies."}
@@ -10869,7 +10869,7 @@
 {"id": 301927, "section": "1", "name": "see", "url": "/docs/linux/man/1-see/", "title": "see(1)", "description": "run-mailcap, view, see, edit, compose, print – execute programs via entries in the mailcap file"}
 {"id": 301928, "section": "1", "name": "seed", "url": "/docs/linux/man/1-seed/", "title": "seed(1)", "description": "seed – libseed JavaScript REPL/Interpreter."}
 {"id": 301929, "section": "1", "name": "segy2grd", "url": "/docs/linux/man/1-segy2grd/", "title": "segy2grd(1)", "description": "segy2grd – Converting SEGY data to a GMT grid"}
-{"id": 301930, "section": "1", "name": "seinfo", "url": "/docs/linux/man/1-seinfo/", "title": "seinfo(1)", "description": "seinfo – SELinux policy query tool"}
+{"id": 301930, "section": "1", "name": "seinfo", "url": "/docs/linux/man/1-seinfo/", "title": "seinfo(1)", "description": "seinfo – SELinux policy information tool"}
 {"id": 301931, "section": "1", "name": "select-default-iwrap", "url": "/docs/linux/man/1-select-default-iwrap/", "title": "select-default-iwrap(1)", "description": "select-default-iwrap – Selects the user default ispell dictionary for use with ispell-wrapper"}
 {"id": 301932, "section": "1", "name": "select-editor", "url": "/docs/linux/man/1-select-editor/", "title": "select-editor(1)", "description": "select-editor – select your default sensible-editor from all installed editors"}
 {"id": 301933, "section": "1", "name": "selfsign-getcert", "url": "/docs/linux/man/1-selfsign-getcert/", "title": "selfsign-getcert(1)", "description": "selfsign-getcert"}
@@ -10966,7 +10966,7 @@
 {"id": 302024, "section": "1", "name": "sge-node-selection", "url": "/docs/linux/man/1-sge-node-selection/", "title": "sge-node-selection(1)", "description": "busy-nodes, idle-nodes, dead-nodes, nodes-in-job, qselect-node-list – List xxQS_NAMExx node names by various criteria"}
 {"id": 302025, "section": "1", "name": "sge_ckpt", "url": "/docs/linux/man/1-sge_ckpt/", "title": "sge_ckpt(1)", "description": "Grid Engine Checkpointing – the Grid Engine checkpointing mechanism and checkpointing support"}
 {"id": 302026, "section": "1", "name": "sge_intro", "url": "/docs/linux/man/1-sge_intro/", "title": "sge_intro(1)", "description": "sge_intro – Grid Engine, a facility for executing jobs on remote machines"}
-{"id": 302027, "section": "1", "name": "sge_share_mon", "url": "/docs/linux/man/1-sge_share_mon/", "title": "sge_share_mon(1)", "description": "sge_share_mon – print xxQS_NAMExx live share tree"}
+{"id": 302027, "section": "1", "name": "sge_share_mon", "url": "/docs/linux/man/1-sge_share_mon/", "title": "sge_share_mon(1)", "description": "sge_share_mon – print Grid Engine live share tree"}
 {"id": 302028, "section": "1", "name": "sge_types", "url": "/docs/linux/man/1-sge_types/", "title": "sge_types(1)", "description": "sge_types – Grid Engine type descriptions"}
 {"id": 302029, "section": "1", "name": "sge_work", "url": "/docs/linux/man/1-sge_work/", "title": "sge_work(1)", "description": "work – do some work for testing purposes"}
 {"id": 302030, "section": "1", "name": "sgen", "url": "/docs/linux/man/1-sgen/", "title": "sgen(1)", "description": "sgen – Mono XML Serializer GENerator"}
@@ -10982,11 +10982,11 @@
 {"id": 302040, "section": "1", "name": "sgscan", "url": "/docs/linux/man/1-sgscan/", "title": "sgscan(1)", "description": "sgscan – scan an file or mailbox for viruses/spams"}
 {"id": 302041, "section": "1", "name": "sh-distrib", "url": "/docs/linux/man/1-sh-distrib/", "title": "sh-distrib(1)", "description": "dash – command interpreter (shell)"}
 {"id": 302042, "section": "1", "name": "sh", "url": "/docs/linux/man/1-sh/", "title": "sh(1)", "description": "sh – shell, the standard command language interpreter"}
-{"id": 302043, "section": "1", "name": "sha1deep", "url": "/docs/linux/man/1-sha1deep/", "title": "sha1deep(1)", "description": "md5deep – Compute and compare MD5 message digests sha1deep – Compute and compare SHA-1 message digests sha256deep – Compute and compare SHA-256 message digests sha3deep – Compute and compare SHA-3-..."}
+{"id": 302043, "section": "1", "name": "sha1deep", "url": "/docs/linux/man/1-sha1deep/", "title": "sha1deep(1)", "description": "md5deep – Compute and compare MD5 message digests sha1deep – Compute and compare SHA-1 message digests sha256deep - Compute and compare SHA-256 message digests tigerdeep - Compute and compare Tiger message digests..."}
 {"id": 302044, "section": "1", "name": "sha1pass", "url": "/docs/linux/man/1-sha1pass/", "title": "sha1pass(1)", "description": "sha1pass – Create a SHA1 password hash"}
 {"id": 302045, "section": "1", "name": "sha1sum", "url": "/docs/linux/man/1-sha1sum/", "title": "sha1sum(1)", "description": "sha1sum – compute and check SHA1 message digest"}
 {"id": 302046, "section": "1", "name": "sha224sum", "url": "/docs/linux/man/1-sha224sum/", "title": "sha224sum(1)", "description": "sha224sum – compute and check SHA224 message digest"}
-{"id": 302047, "section": "1", "name": "sha256deep", "url": "/docs/linux/man/1-sha256deep/", "title": "sha256deep(1)", "description": "md5deep – Compute and compare MD5 message digests sha1deep – Compute and compare SHA-1 message digests sha256deep – Compute and compare SHA-256 message digests sha3deep – Compute and compare SHA-3-..."}
+{"id": 302047, "section": "1", "name": "sha256deep", "url": "/docs/linux/man/1-sha256deep/", "title": "sha256deep(1)", "description": "md5deep – Compute and compare MD5 message digests sha1deep – Compute and compare SHA-1 message digests sha256deep - Compute and compare SHA-256 message digests tigerdeep - Compute and compare Tiger message digests..."}
 {"id": 302048, "section": "1", "name": "sha256sum", "url": "/docs/linux/man/1-sha256sum/", "title": "sha256sum(1)", "description": "sha256sum – compute and check SHA256 message digest"}
 {"id": 302049, "section": "1", "name": "sha384sum", "url": "/docs/linux/man/1-sha384sum/", "title": "sha384sum(1)", "description": "sha384sum – compute and check SHA384 message digest"}
 {"id": 302050, "section": "1", "name": "sha3sum", "url": "/docs/linux/man/1-sha3sum/", "title": "sha3sum(1)", "description": ""}
@@ -11004,7 +11004,7 @@
 {"id": 302062, "section": "1", "name": "shift", "url": "/docs/linux/man/1-shift/", "title": "shift(1)", "description": "shift – shift positional parameters"}
 {"id": 302063, "section": "1", "name": "shigofumi", "url": "/docs/linux/man/1-shigofumi/", "title": "shigofumi(1)", "description": "shigofumi – ISDS client"}
 {"id": 302064, "section": "1", "name": "shlock", "url": "/docs/linux/man/1-shlock/", "title": "shlock(1)", "description": "shlock – Create lock files for use in shell scripts"}
-{"id": 302065, "section": "1", "name": "shmidcat", "url": "/docs/linux/man/1-shmidcat/", "title": "shmidcat(1)", "description": ""}
+{"id": 302065, "section": "1", "name": "shmidcat", "url": "/docs/linux/man/1-shmidcat/", "title": "shmidcat(1)", "description": "shmidcat – Copies stdin/file to a shared memory block for gtkwave(1)"}
 {"id": 302066, "section": "1", "name": "shopt", "url": "/docs/linux/man/1-shopt/", "title": "shopt(1)", "description": "bash, :, ., [, alias, bg, bind, break, builtin, caller, cd, command, compgen, complete, compopt, continue, declare, dirs, disown, echo, enable, eval, exec, exit, export, false, fc, fg, getopts, has..."}
 {"id": 302067, "section": "1", "name": "shorten", "url": "/docs/linux/man/1-shorten/", "title": "shorten(1)", "description": ""}
 {"id": 302068, "section": "1", "name": "shortrpm", "url": "/docs/linux/man/1-shortrpm/", "title": "shortrpm(1)", "description": "shortrpm – Short-circuit binary RPM package build"}
@@ -11019,31 +11019,31 @@
 {"id": 302077, "section": "1", "name": "showriff", "url": "/docs/linux/man/1-showriff/", "title": "showriff(1)", "description": "showriff – show structure of RIFF files (wav, avi, ...)"}
 {"id": 302078, "section": "1", "name": "shred", "url": "/docs/linux/man/1-shred/", "title": "shred(1)", "description": "shred – overwrite a file to hide its contents, and optionally delete it"}
 {"id": 302079, "section": "1", "name": "shrinkfile", "url": "/docs/linux/man/1-shrinkfile/", "title": "shrinkfile(1)", "description": "shrinkfile – Shrink files on line boundaries"}
-{"id": 302080, "section": "1", "name": "shtool-arx", "url": "/docs/linux/man/1-shtool-arx/", "title": "shtool-arx(1)", "description": "shtool arx – GNU shtool"}
-{"id": 302081, "section": "1", "name": "shtool-echo", "url": "/docs/linux/man/1-shtool-echo/", "title": "shtool-echo(1)", "description": "shtool echo – GNU shtool"}
-{"id": 302082, "section": "1", "name": "shtool-fixperm", "url": "/docs/linux/man/1-shtool-fixperm/", "title": "shtool-fixperm(1)", "description": "shtool fixperm – GNU shtool file permission fixing command"}
-{"id": 302083, "section": "1", "name": "shtool-mdate", "url": "/docs/linux/man/1-shtool-mdate/", "title": "shtool-mdate(1)", "description": "shtool mdate – GNU shtool pretty-print last modification time"}
-{"id": 302084, "section": "1", "name": "shtool-mkdir", "url": "/docs/linux/man/1-shtool-mkdir/", "title": "shtool-mkdir(1)", "description": "shtool mkdir – GNU shtool"}
-{"id": 302085, "section": "1", "name": "shtool-mkln", "url": "/docs/linux/man/1-shtool-mkln/", "title": "shtool-mkln(1)", "description": "shtool mkln – GNU shtool enhanced"}
-{"id": 302086, "section": "1", "name": "shtool-mkshadow", "url": "/docs/linux/man/1-shtool-mkshadow/", "title": "shtool-mkshadow(1)", "description": "shtool mkshadow – GNU shtool create shadow tree using symlinks"}
-{"id": 302087, "section": "1", "name": "shtool-move", "url": "/docs/linux/man/1-shtool-move/", "title": "shtool-move(1)", "description": "shtool move – GNU shtool enhanced"}
-{"id": 302088, "section": "1", "name": "shtool-path", "url": "/docs/linux/man/1-shtool-path/", "title": "shtool-path(1)", "description": "shtool path – GNU shtool command dealing with shell path variables"}
-{"id": 302089, "section": "1", "name": "shtool-platform", "url": "/docs/linux/man/1-shtool-platform/", "title": "shtool-platform(1)", "description": "shtool platform – GNU shtool Unix platform identification"}
-{"id": 302090, "section": "1", "name": "shtool-prop", "url": "/docs/linux/man/1-shtool-prop/", "title": "shtool-prop(1)", "description": "shtool prop – GNU shtool propeller processing indication"}
-{"id": 302091, "section": "1", "name": "shtool-rotate", "url": "/docs/linux/man/1-shtool-rotate/", "title": "shtool-rotate(1)", "description": "shtool rotate – GNU shtool log file rotation"}
-{"id": 302092, "section": "1", "name": "shtool-scpp", "url": "/docs/linux/man/1-shtool-scpp/", "title": "shtool-scpp(1)", "description": "shtool scpp – GNU shtool C source file pre-processor"}
-{"id": 302093, "section": "1", "name": "shtool-slo", "url": "/docs/linux/man/1-shtool-slo/", "title": "shtool-slo(1)", "description": "shtool slo – GNU shtool separate linker options by library class"}
-{"id": 302094, "section": "1", "name": "shtool-subst", "url": "/docs/linux/man/1-shtool-subst/", "title": "shtool-subst(1)", "description": "shtool subst – GNU shtool"}
-{"id": 302095, "section": "1", "name": "shtool-table", "url": "/docs/linux/man/1-shtool-table/", "title": "shtool-table(1)", "description": "shtool table – GNU shtool pretty-print a field-separated list"}
-{"id": 302096, "section": "1", "name": "shtool-tarball", "url": "/docs/linux/man/1-shtool-tarball/", "title": "shtool-tarball(1)", "description": "shtool tarball – GNU shtool command for rolling standardized tarballs"}
-{"id": 302097, "section": "1", "name": "shtool-version", "url": "/docs/linux/man/1-shtool-version/", "title": "shtool-version(1)", "description": "shtool version – GNU shtool maintain version information file"}
-{"id": 302098, "section": "1", "name": "shtool", "url": "/docs/linux/man/1-shtool/", "title": "shtool(1)", "description": "GNU shtool – The GNU Portable Shell Tool"}
+{"id": 302080, "section": "1", "name": "shtool-arx", "url": "/docs/linux/man/1-shtool-arx/", "title": "shtool-arx(1)", "description": "shtool-arx – GNU shtool ar(1) extensional command"}
+{"id": 302081, "section": "1", "name": "shtool-echo", "url": "/docs/linux/man/1-shtool-echo/", "title": "shtool-echo(1)", "description": "shtool-echo – GNU shtool echo(1) extensional command"}
+{"id": 302082, "section": "1", "name": "shtool-fixperm", "url": "/docs/linux/man/1-shtool-fixperm/", "title": "shtool-fixperm(1)", "description": "shtool-fixperm – GNU shtool file permission fixing command"}
+{"id": 302083, "section": "1", "name": "shtool-mdate", "url": "/docs/linux/man/1-shtool-mdate/", "title": "shtool-mdate(1)", "description": "shtool-mdate – GNU shtool pretty-print last modification time"}
+{"id": 302084, "section": "1", "name": "shtool-mkdir", "url": "/docs/linux/man/1-shtool-mkdir/", "title": "shtool-mkdir(1)", "description": "shtool-mkdir – GNU shtool mkdir(1) style command"}
+{"id": 302085, "section": "1", "name": "shtool-mkln", "url": "/docs/linux/man/1-shtool-mkln/", "title": "shtool-mkln(1)", "description": "shtool-mkln – GNU shtool enhanced ln(1) replacement"}
+{"id": 302086, "section": "1", "name": "shtool-mkshadow", "url": "/docs/linux/man/1-shtool-mkshadow/", "title": "shtool-mkshadow(1)", "description": "shtool-mkshadow – GNU shtool create shadow tree using symlinks"}
+{"id": 302087, "section": "1", "name": "shtool-move", "url": "/docs/linux/man/1-shtool-move/", "title": "shtool-move(1)", "description": "shtool-move – GNU shtool enhanced mv(1) replacement"}
+{"id": 302088, "section": "1", "name": "shtool-path", "url": "/docs/linux/man/1-shtool-path/", "title": "shtool-path(1)", "description": "shtool-path – GNU shtool command dealing with shell path variables"}
+{"id": 302089, "section": "1", "name": "shtool-platform", "url": "/docs/linux/man/1-shtool-platform/", "title": "shtool-platform(1)", "description": "shtool-platform – GNU shtool Unix platform identification"}
+{"id": 302090, "section": "1", "name": "shtool-prop", "url": "/docs/linux/man/1-shtool-prop/", "title": "shtool-prop(1)", "description": "shtool-prop – GNU shtool propeller processing indication"}
+{"id": 302091, "section": "1", "name": "shtool-rotate", "url": "/docs/linux/man/1-shtool-rotate/", "title": "shtool-rotate(1)", "description": "shtool-rotate – GNU shtool log file rotation"}
+{"id": 302092, "section": "1", "name": "shtool-scpp", "url": "/docs/linux/man/1-shtool-scpp/", "title": "shtool-scpp(1)", "description": "shtool-scpp – GNU shtool C source file pre-processor"}
+{"id": 302093, "section": "1", "name": "shtool-slo", "url": "/docs/linux/man/1-shtool-slo/", "title": "shtool-slo(1)", "description": "shtool-slo – GNU shtool separate linker options by library class"}
+{"id": 302094, "section": "1", "name": "shtool-subst", "url": "/docs/linux/man/1-shtool-subst/", "title": "shtool-subst(1)", "description": "shtool-subst – GNU shtool sed(1) substitution operations"}
+{"id": 302095, "section": "1", "name": "shtool-table", "url": "/docs/linux/man/1-shtool-table/", "title": "shtool-table(1)", "description": "shtool-table – GNU shtool pretty-print a field-separated list"}
+{"id": 302096, "section": "1", "name": "shtool-tarball", "url": "/docs/linux/man/1-shtool-tarball/", "title": "shtool-tarball(1)", "description": "shtool-tarball – GNU shtool command for rolling standardized tarballs"}
+{"id": 302097, "section": "1", "name": "shtool-version", "url": "/docs/linux/man/1-shtool-version/", "title": "shtool-version(1)", "description": "shtool-version – GNU shtool maintain version information file"}
+{"id": 302098, "section": "1", "name": "shtool", "url": "/docs/linux/man/1-shtool/", "title": "shtool(1)", "description": "shtool – The GNU Portable Shell Tool"}
 {"id": 302099, "section": "1", "name": "shtoolize", "url": "/docs/linux/man/1-shtoolize/", "title": "shtoolize(1)", "description": "shtoolize – Build individual GNU shtool scripts"}
 {"id": 302100, "section": "1", "name": "shuf", "url": "/docs/linux/man/1-shuf/", "title": "shuf(1)", "description": "shuf – generate random permutations"}
 {"id": 302101, "section": "1", "name": "shutter", "url": "/docs/linux/man/1-shutter/", "title": "shutter(1)", "description": "Shutter – Feature-rich Screenshot Tool"}
 {"id": 302102, "section": "1", "name": "siege-config", "url": "/docs/linux/man/1-siege-config/", "title": "siege-config(1)", "description": ""}
-{"id": 302103, "section": "1", "name": "siege", "url": "/docs/linux/man/1-siege/", "title": "siege(1)", "description": "siege is a HTTP/FTP load tester and benchmarking utility."}
-{"id": 302104, "section": "1", "name": "siege2csv", "url": "/docs/linux/man/1-siege2csv/", "title": "siege2csv(1)", "description": ""}
+{"id": 302103, "section": "1", "name": "siege", "url": "/docs/linux/man/1-siege/", "title": "siege(1)", "description": "siege – An HTTP/FTP load tester and benchmarking utility."}
+{"id": 302104, "section": "1", "name": "siege2csv", "url": "/docs/linux/man/1-siege2csv/", "title": "siege2csv(1)", "description": "bombardment – Run siege with an ever-increasing number of users"}
 {"id": 302105, "section": "1", "name": "sieve-dump", "url": "/docs/linux/man/1-sieve-dump/", "title": "sieve-dump(1)", "description": "sieve-dump – Pigeonhole's Sieve script binary dump tool"}
 {"id": 302106, "section": "1", "name": "sieve-filter", "url": "/docs/linux/man/1-sieve-filter/", "title": "sieve-filter(1)", "description": "sieve-filter – Pigeonhole's Sieve mailbox filter tool"}
 {"id": 302107, "section": "1", "name": "sieve-test", "url": "/docs/linux/man/1-sieve-test/", "title": "sieve-test(1)", "description": "sieve-test – Pigeonhole's Sieve script tester"}
@@ -11080,8 +11080,8 @@
 {"id": 302138, "section": "1", "name": "sivtest", "url": "/docs/linux/man/1-sivtest/", "title": "sivtest(1)", "description": "sivtest – interactive MANAGESIEVE test program"}
 {"id": 302139, "section": "1", "name": "size", "url": "/docs/linux/man/1-size/", "title": "size(1)", "description": "size – list section sizes and total size of binary files"}
 {"id": 302140, "section": "1", "name": "sjisconv", "url": "/docs/linux/man/1-sjisconv/", "title": "sjisconv(1)", "description": "sjisconv – convert a TeX document in SJIS encoding into `preprocessed' form."}
-{"id": 302141, "section": "1", "name": "sjislatex", "url": "/docs/linux/man/1-sjislatex/", "title": "sjislatex(1)", "description": "bg5latex – Use LaTeX directly on a Big5 encoded .tex file bg5pdflatex – Use pdfLaTeX directly on a Big5 encoded .tex file bg5+latex – Use LaTeX directly on a Big5+ encoded .tex file bg5+pdflatex – ..."}
-{"id": 302142, "section": "1", "name": "sjispdflatex", "url": "/docs/linux/man/1-sjispdflatex/", "title": "sjispdflatex(1)", "description": "bg5latex – Use LaTeX directly on a Big5 encoded .tex file bg5pdflatex – Use pdfLaTeX directly on a Big5 encoded .tex file bg5+latex – Use LaTeX directly on a Big5+ encoded .tex file bg5+pdflatex – ..."}
+{"id": 302141, "section": "1", "name": "sjislatex", "url": "/docs/linux/man/1-sjislatex/", "title": "sjislatex(1)", "description": "bg5latex – Use LaTeX directly on a Big5 encoded .tex file bg5pdflatex – Use pdfLaTeX directly on a Big5 encoded .tex file bg5+latex - Use LaTeX directly on a Big5+ encoded .tex file bg5+pdflatex - Use pdfLaTeX..."}
+{"id": 302142, "section": "1", "name": "sjispdflatex", "url": "/docs/linux/man/1-sjispdflatex/", "title": "sjispdflatex(1)", "description": "bg5latex – Use LaTeX directly on a Big5 encoded .tex file bg5pdflatex – Use pdfLaTeX directly on a Big5 encoded .tex file bg5+latex - Use LaTeX directly on a Big5+ encoded .tex file bg5+pdflatex - Use pdfLaTeX..."}
 {"id": 302143, "section": "1", "name": "skill", "url": "/docs/linux/man/1-skill/", "title": "skill(1)", "description": "skill, snice – send a signal or report process status"}
 {"id": 302144, "section": "1", "name": "skipfish", "url": "/docs/linux/man/1-skipfish/", "title": "skipfish(1)", "description": "skipfish – web application security scanner"}
 {"id": 302145, "section": "1", "name": "skopeo", "url": "/docs/linux/man/1-skopeo/", "title": "skopeo(1)", "description": "skopeo — Various operations with container images images and container image registries"}
@@ -13940,7 +13940,7 @@
 {"id": 305006, "section": "3", "name": "antlr3_type_tree_parser", "url": "/docs/linux/man/3-antlr3_type_tree_parser/", "title": "antlr3_type_tree_parser(3)", "description": "ANTLR3_BASE_RECOGNIZER – Base Recognizer Class Definition –"}
 {"id": 305007, "section": "1", "name": "sendxmpp", "url": "/docs/linux/man/1-sendxmpp/", "title": "sendxmpp(1)", "description": "sendxmpp – send xmpp messages from the commandline."}
 {"id": 305008, "section": "3", "name": "antlr3_uchar", "url": "/docs/linux/man/3-antlr3_uchar/", "title": "antlr3_uchar(3)", "description": "include/antlr3defs.h –"}
-{"id": 305009, "section": "1", "name": "shtool-install", "url": "/docs/linux/man/1-shtool-install/", "title": "shtool-install(1)", "description": "shtool install – GNU shtool"}
+{"id": 305009, "section": "1", "name": "shtool-install", "url": "/docs/linux/man/1-shtool-install/", "title": "shtool-install(1)", "description": "shtool-install – GNU shtool install(1) command"}
 {"id": 305010, "section": "3", "name": "antlr3_uint16", "url": "/docs/linux/man/3-antlr3_uint16/", "title": "antlr3_uint16(3)", "description": "include/antlr3defs.h –"}
 {"id": 305011, "section": "3", "name": "antlr3_uint32", "url": "/docs/linux/man/3-antlr3_uint32/", "title": "antlr3_uint32(3)", "description": "include/antlr3defs.h –"}
 {"id": 305012, "section": "3", "name": "antlr3_uint32_cast", "url": "/docs/linux/man/3-antlr3_uint32_cast/", "title": "antlr3_uint32_cast(3)", "description": "include/antlr3defs.h –"}

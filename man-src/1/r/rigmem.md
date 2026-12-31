@@ -8,74 +8,89 @@ url: "/docs/linux/man/1-rigmem/"
 description: "rigmem – backup and restore memory of radio transceivers and receivers"
 ---
 
-<p> rigmem &#8211; backup and restore memory of radio transceivers and receivers </p>
-<h2>SYNOPSIS</h2>
-<p> <code>rigmem</code> [<i>OPTION</i>]&#8230; [<i>COMMAND</i>]&#8230;</p>
-<h2>DESCRIPTION</h2>
-<p> Backup and restore memory of radio transceivers and receivers. <code>rigmem</code> accepts <i>commands</i> from the command line only. </p>
-<p> Keep in mind that <code>Hamlib</code> is BETA level software. While a lot of backend libraries lack complete rig support, the basic functions are usually well supported. The API may change without publicized notice, while an advancement of the minor version (e.g. 1.1.x to 1.2.x) indicates such a change. </p>
-<p> Please report bugs and provide feedback at the e-mail address given in the REPORTING BUGS section. Patches and code enhancements are also welcome.</p>
-<h2>OPTIONS</h2>
-<p> This program follows the usual GNU command line syntax, with long options starting with two dashes (`-&#8216;). </p>
-<p> Here is a summary of the supported options:</p>
-<dl>
-<dt><code>-m, --model=id</code></dt>
-<dd> Select radio model number. See model list (use &#8216;rigctl -l&#8217;).<br/>
- NB: <code>rigmem</code> (or third party software) will use rig model 1901 when using <code>rpc.rigd</code>.</dd>
-<dt><code>-r, --rig-file=device</code></dt>
-<dd> Use <i>device</i> as the file name of the port the radio is connected. Often a serial port, but could be a USB to serial adapter. Typically /dev/ttyS0, /dev/ttyS1, /dev/ttyUSB0, etc.</dd>
-<dt><code>-s, --serial-speed=baud</code></dt>
-<dd> Set serial speed to <i>baud</i> rate. Uses maximum serial speed from rig backend capabilities as the default.</dd>
-<dt><code>-c, --civaddr=id</code></dt>
-<dd> Use <i>id</i> as the CI-V address to communicate with the rig. Only useful for Icom rigs.<br/>
- NB: the <i>id</i> is in decimal notation, unless prefixed by <i>0x</i>, in which case it is hexadecimal.</dd>
-<dt><code>-C, --set-conf=parm=val[,parm=val]*</code></dt>
-<dd> Set config parameter. e.g. stop_bits=2<br/>
- Use -L option of <code>rigctl</code> for a list.</dd>
-<dt><code>-x, --xml</code></dt>
-<dd> Use XML format instead of CSV, if libxml2 is available.</dd>
-<dt><code>-v, --verbose</code></dt>
-<dd> Set verbose mode, cumulative (see DIAGNOSTICS below).</dd>
-<dt><code>-h, --help</code></dt>
-<dd> Show a summary of these options and exit.</dd>
-<dt><code>-V, --version</code></dt>
-<dd> Show version of <code>rigmem</code> and exit.</dd></dl>
-<p> <code>NOTE!</code> Some options may not be implemented by a given backend and will return an error. This is most likely to occur with the <i>--set-conf</i> option.</p>
-<h2>COMMANDS</h2>
-<p> Backup and restore are supported for basic CSV file and XML format where available. </p>
-<p> Please note that the backend for the radio to be controlled, or the radio itself may not support some commands. In that case, the operation will fail with a <code>Hamlib</code> error message. </p>
-<p> Here is a summary of the supported commands:</p>
-<dl>
-<dt><code>save</code></dt>
-<dd> Save all the content of memory in a CSV (or XML) file given as an argument to the command.</dd>
-<dt><code>load</code></dt>
-<dd> Load the content into all the memory from a CSV (or XML) file given as an argument to the command.</dd>
-<dt><code>save_parm</code></dt>
-<dd> Save all the parameters of the radio in a CSV (or XML) file given as an argument to the command.</dd>
-<dt><code>load_parm</code></dt>
-<dd> Load the parameters of the radio from a CSV (or XML) file given as an argument to the command.</dd>
-<dt><code>clear</code></dt>
-<dd> This is a very <code>DANGEROUS</code> command, as it will completely clear out everything you have programmed in the memory of your radio. <code>ALL DATA WILL BE LOST</code>. Use at your own risk!</dd></dl>
-<h2>DIAGNOSTICS</h2>
-<p> The <code>-v</code>, <code>--version</code> option allows different levels of diagnostics to be output to <code>stderr</code> and correspond to -v for BUG, -vv for ERR, -vvv for WARN, -vvvv for VERBOSE, or -vvvvv for TRACE. </p>
-<p> A given verbose level is useful for providing needed debugging information to the email address below. For example, TRACE output shows all of the values sent to and received from the radio which is very useful for radio backend library development and may be requested by the developers.</p>
-<h2>EXIT STATUS</h2>
-<p> <code>rigmem</code> exits with:<br/>
- 0 if all operations completed normally;<br/>
- 1 if there was an invalid command line option or argument;<br/>
- 2 if an error was returned by <code>Hamlib</code>.<br/>
- 3 the <code>Hamlib</code> backend has no memory support implemented and/or<br/>
-&nbsp;&nbsp;the rig has no memory access available.</p>
-<h2>BUGS</h2>
-<p> This empty section&#8230;</p>
-<h2>REPORTING BUGS</h2>
-<p> Report bugs to &lt;hamlib-developer [at] lists.sourceforge.net&gt;.<br/>
- We are already aware of the bug in the previous section :-)</p>
-<h2>AUTHOR</h2>
-<p> Written by Stephane Fillod and the Hamlib Group<br/>
- &lt;<a rel="nofollow" href="http://www.hamlib.org">http://www.hamlib.org</a>&gt;.</p>
-<h2>COPYRIGHT</h2>
-<p> Copyright &#169; 2000-2009 Stephane Fillod and the Hamlib Group.<br/>
- This is free software; see the source for copying conditions. There is NO warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.</p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-rigctl/">rigctl</a></code>(1), <code>hamlib</code>(3) </p>
+<p>rigmem – backup and restore memory of radio transceivers and receivers</p> <h2>SYNOPSIS</h2>
+<table> <tr> <td><code>rigmem</code></td> <td>[<b>-ahvVx</b>] [<b>-m</b> <i>id</i>] [<b>-r</b> <i>device</i>] [<b>-s</b> <i>baud</i>] [<b>-c</b> <i>id</i>] [<b>-C</b> <i>parm=val</i>] [<b>-p</b> <i>sep</i>] command [<i>file</i>]</td> </tr>
+</table><h2>DESCRIPTION</h2>
+<p>Backup and restore memory of radio transceivers and receivers. <b>rigmem</b> accepts <i>command</i>s from the command line only.</p>
+<p>Keep in mind that Hamlib is BETA level software. While a lot of backend libraries lack complete radio support, the basic functions are usually well supported.</p>
+<p>Please report bugs and provide feedback at the e-mail address given in the <b>BUGS</b> section below. Patches and code enhancements sent to the same address are welcome.</p> <h2>OPTIONS</h2>
+<p>This program follows the usual GNU command line syntax. Short options that take an argument may have the value follow immediately or be separated by a space. Long options starting with two dashes (‘-’) require an ‘=’ between the option and any argument.</p>
+<p>Here is a summary of the supported options:</p>
+<dl> 
+<dt><b>-m</b>, <b>--model</b>=<b><i>id</i></b></dt> 
+<dd>Select radio model number.</dd>
+<dd>See model list (use “rigctl -l”).</dd></dl>
+<dl> 
+<dt><b>-r</b>, <b>--rig-file</b>=<b><i>device</i></b></dt> 
+<dd>Use <i>device</i> as the file name of the port connected to the radio.</dd>
+<dd>Often a serial port, but could be a USB to serial adapter. Typically <i>/dev/ttyS0</i>, <i>/dev/ttyS1</i>, <i>/dev/ttyUSB0</i>, etc. on Linux, <i>COM1</i>, <i>COM2</i>, etc. on MS Windows. The BSD flavors and Mac OS/X have their own designations. See your system's documentation.</dd></dl>
+<dl> 
+<dt><b>-s</b>, <b>--serial-speed</b>=<b><i>baud</i></b></dt> 
+<dd>Set radio serial speed to <i>baud</i> rate.</dd>
+<dd>Uses maximum serial speed from radio backend capabilities as the default.</dd></dl>
+<dl> 
+<dt><b>-c</b>, <b>--civaddr</b>=<b><i>id</i></b></dt> 
+<dd>Use <i>id</i> as the CI-V address to communicate with the radio.</dd>
+<dd>Only useful for Icom and some Ten-Tec radios.</dd> 
+ 
+<dd><b>Note</b>: The <i>id</i> is in decimal notation, unless prefixed by <i>0x</i>, in which case it is hexadecimal.</dd></dl>
+<dl> 
+<dt><b>-C</b>, <b>--set-conf</b>=<b><i>parm=val</i></b>[<b><i>,parm=val</i></b>]</dt> 
+<dd>Set radio configuration parameter(s), e.g. <i>stop_bits=2</i>.</dd>
+<dd>Use the <b>-L</b> option of <b>rigctl</b> for a list of configuration parameters for a given model number.</dd></dl>
+<dl> 
+<dt><b>-p</b>, <b>--set-separator</b>=<b><i>sep</i></b></dt> 
+<dd>Set character as column separator instead of the CSV comma.</dd>
+<dd>Some common alternatives are the vertical bar (pipe), ‘|’, semicolon, ‘;’, and colon, ‘:’.</dd></dl>
+<dl> 
+<dt><b>-a</b>, <b>--all</b></dt> 
+<dd>Bypass mem_caps, apply to all fields of channel_t.</dd> 
+<dt><b>-x</b>, <b>--xml</b></dt> 
+<dd>Use XML format instead of CSV, if libxml2 is available.</dd> 
+<dt><b>-v</b>, <b>--verbose</b></dt> 
+<dd>Set verbose mode, cumulative (see <b>DIAGNOSTICS</b> below).</dd> 
+<dt><b>-h</b>, <b>--help</b></dt> 
+<dd>Show a summary of these options and exit.</dd> 
+<dt><b>-V</b>, <b>--version</b></dt> 
+<dd>Show version of <b>rigmem</b> and exit.</dd>
+</dl>
+<p><b>Note</b>: Some options may not be implemented by a given backend and will return an error. This is most likely to occur with the <b>--set-conf</b> option.</p> <h2>COMMANDS</h2>
+<p>Backup and restore are supported for basic CSV file and XML format where available.</p>
+<p>Please note that the backend for the radio to be controlled, or the radio itself may not support some commands. In that case, the operation will fail with a <b>Hamlib</b> error message.</p>
+<p>Here is a summary of the supported commands:</p>
+<dl> 
+<dt><b>save</b><i> file</i></dt> 
+<dd>Save all the content of memory in a CSV (or XML) file given as an argument to the command.</dd> 
+<dt><b>load</b><i> file</i></dt> 
+<dd>Load the content into all the memory from a CSV (or XML) file given as an argument to the command.</dd> 
+<dt><b>save_parm</b><i> file</i></dt> 
+<dd>Save all the parameters of the radio in a CSV (or XML) file given as an argument to the command.</dd> 
+<dt><b>load_parm</b><i> file</i></dt> 
+<dd>Load the parameters of the radio from a CSV (or XML) file given as an argument to the command.</dd> 
+<dt><b>clear</b></dt> 
+<dd>This is a very <b>DANGEROUS</b> command, as it will completely clear out everything you have programmed in the memory of your radio. <b>ALL DATA WILL BE LOST</b>. Use at your own risk!</dd>
+</dl> <h2>DIAGNOSTICS</h2>
+<p>The <b>-v</b>, <b>--verbose</b> option allows different levels of diagnostics to be output to <b>stderr</b> and correspond to -v for <b>BUG</b>, -vv for <b>ERR</b>, -vvv for <b>WARN</b>, -vvvv for <b>VERBOSE</b>, or -vvvvv for <b>TRACE</b>.</p>
+<p>A given verbose level is useful for providing needed debugging information to the email address below. For example, TRACE output shows all of the values sent to and received from the radio which is very useful for radio backend library development and may be requested by the developers.</p> <h2>EXIT STATUS</h2>
+<p><b>rigmem</b> exits with:</p>
+<dl> 
+<dt><b>0</b></dt> 
+<dd>if all operations completed normally;</dd> 
+<dt><b>1</b></dt> 
+<dd>if there was an invalid command line option or argument;</dd> 
+<dt><b>2</b></dt> 
+<dd>if an error was returned by <b>Hamlib</b>.</dd> 
+<dt><b>3</b></dt> 
+<dd>the <b>Hamlib</b> backend has no memory support implemented and/or the radio has no memory access available.</dd>
+</dl> <h2>BUGS</h2>
+<p>Report bugs to:</p>
+<dl> 
+ 
+<dd> <pre><a href="mailto:hamlib-developer@lists.sourceforge.net">
+Hamlib Developer mailing list</a></pre> </dd>
+</dl> <h2>COPYING</h2>
+<p>This file is part of Hamlib, a project to develop a library that simplifies radio, rotator, and amplifier control functions for developers of software primarily of interest to radio amateurs and those interested in radio communications.</p>
+<p>Copyright © 2003-2011 Stephane Fillod <br/> Copyright © 2007,2019-2020 Nate Bargmann</p>
+<p>This is free software; see the file COPYING for copying conditions. There is NO warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-rigctl/">rigctl</a></b>(1), <b>hamlib</b>(7)</p> <h2>COLOPHON</h2>
+<p>Links to the Hamlib Wiki, Git repository, release archives, and daily snapshot archives are available via <a href="http://www.hamlib.org">hamlib.org</a>.</p>

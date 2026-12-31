@@ -8,15 +8,10 @@ url: "/docs/linux/man/1-rpmmd2solv/"
 description: "rpmmd2solv – convert files in rpm-md format into a solv file"
 ---
 
-<p> rpmmd2solv &#8211; convert files in rpm-md format into a solv file </p>
-<h2>SYNOPSIS</h2>
-<p> <code>rpmmd2solv</code> [<i>OPTIONS</i>]</p>
-<h2>DESCRIPTION</h2>
-<p> The rpmmd2solv tool reads rpm-md xml data from stdin, and writes it as solv file to standard output. It understands the <code>primary</code>, <code>filelist</code>, <code>other</code>, and <code>susedata</code> format. </p>
-<p> <code>-X</code></p>
-<dl>
-<dd> Autoexpand SUSE pattern and product provides into packages.</dd></dl>
-<h2>SEE ALSO</h2>
-<p> <a href="/docs/linux/man/1-repomdxml2solv/">repomdxml2solv</a>(1), <a href="/docs/linux/man/1-mergesolv/">mergesolv</a>(1), <a href="/docs/linux/man/8-createrepo/">createrepo</a>(8)</p>
-<h2>AUTHOR</h2>
-<p> Michael Schroeder &lt;mls [at] suse.de&gt; </p>
+<p>rpmmd2solv – convert files in rpm-md format into a solv file</p> <h2>SYNOPSIS</h2>
+<pre><code>rpmmd2solv [OPTIONS]</code></pre><h2>DESCRIPTION</h2>
+<p>The rpmmd2solv tool reads rpm-md xml data from stdin, and writes it as solv file to standard output. It understands the <b>primary</b>, <b>filelist</b>, <b>other</b>, and <b>susedata</b> format.</p>
+<p><b>-X</b></p>
+<p>Autoexpand SUSE pattern and product provides into packages.</p> <h2>SEE ALSO</h2>
+<p><a href="/docs/linux/man/1-repomdxml2solv/">repomdxml2solv</a>(1), <a href="/docs/linux/man/1-mergesolv/">mergesolv</a>(1), <a href="/docs/linux/man/8-createrepo/">createrepo</a>(8)</p> <h2>AUTHOR</h2>
+<p>Michael Schroeder &lt;mls@suse.de&gt;</p>
