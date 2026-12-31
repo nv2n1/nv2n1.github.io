@@ -4,27 +4,20 @@ name: "check_lft_balance"
 section: "8"
 letter: "c"
 url: "/docs/linux/man/8-check_lft_balance/"
-description: "CHECK_LFT_BALANCE –"
+description: "check_lft_balance – check InfiniBand unicast forwarding tables balance"
 ---
 
-<p>CHECK_LFT_BALANCE &#8211;</p>
-<h2>Check Infiniband Unicast Forwarding Tables Balance</h2>
-<h3>Synopsis</h3>
-<p>check_lft_balance.sh [-hRv]</p>
-<h3>Description</h3>
-<p>check_lft_balance.sh is a script which checks for balancing in Infiniband unicast forwarding tables. It analyzes the output of <code>dump_lfts(8)</code> and <code><a href="/docs/linux/man/8-iblinkinfo/">iblinkinfo</a>(8)</code></p>
-<h3>Options</h3>
-<dl>
-<dt><code>-h</code></dt>
-<dd>show help</dd>
-<dt><code>-R</code></dt>
-<dd>Recalculate dump_lfts information, ie do not use the cached information. This option is slower but should be used if the diag tools have not been used for some time or if there are other reasons to believe that the fabric has changed.</dd>
-<dt><code>-v</code></dt>
-<dd>verbose output</dd></dl>
-<h3>See Also</h3>
-<p><code>dump_lfts(8)</code> <code><a href="/docs/linux/man/8-iblinkinfo/">iblinkinfo</a>(8)</code></p>
-<h3>Authors</h3>
-<dl>
-<dt><code>Albert Chu</code></dt>
-<dd>&lt; <i>chu11 [at] llnl.gov</i> &gt; </dd>
+<p>check_lft_balance - check InfiniBand unicast forwarding tables balance</p> <h2>SYNOPSIS</h2>
+<pre><code>check_lft_balance.sh [-hRv]</code></pre><h2>DESCRIPTION</h2>
+<p>check_lft_balance.sh is a script which checks for balancing in Infiniband unicast forwarding tables. It analyzes the output of <b>dump_lfts(8)</b> and <b><a href="/docs/linux/man/8-iblinkinfo/">iblinkinfo</a>(8)</b></p> <h2>OPTIONS</h2> <dl> 
+<dt><b><b>-h</b></b></dt> 
+<dd>show help</dd> 
+<dt><b><b>-R</b></b></dt> 
+<dd>Recalculate dump_lfts information, ie do not use the cached information. This option is slower but should be used if the diag tools have not been used for some time or if there are other reasons to believe that the fabric has changed.</dd> 
+<dt><b><b>-v</b></b></dt> 
+<dd>verbose output</dd>
+</dl><h2>SEE ALSO</h2>
+<p><b>dump_lfts(8)</b> <b><a href="/docs/linux/man/8-iblinkinfo/">iblinkinfo</a>(8)</b></p> <h2>AUTHORS</h2> <dl> 
+<dt><b>Albert Chu</b></dt> 
+<dd>&lt; &lt;chu11@llnl.gov&gt; &gt;</dd>
 </dl>
