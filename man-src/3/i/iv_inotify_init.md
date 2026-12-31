@@ -7,33 +7,28 @@ url: "/docs/linux/man/3-iv_inotify_init/"
 description: "IV_INOTIFY_INIT, iv_inotify_register, iv_inotify_unregister, IV_INOTIFY_WATCH_INIT, iv_inotify_watch_register, iv_inotify_watch_unregister – ivykis inotify(7) wrapper"
 ---
 
-<p>IV_INOTIFY_INIT, iv_inotify_register, iv_inotify_unregister, IV_INOTIFY_WATCH_INIT, iv_inotify_watch_register, iv_inotify_watch_unregister &#8211; ivykis <code><a href="/docs/linux/man/7-inotify/">inotify</a></code>(7) wrapper</p>
-<h2>Synopsis</h2>
-<pre><code>#include &lt;iv_inotify.h&gt;</code>
+<p>IV_INOTIFY_INIT, iv_inotify_register, iv_inotify_unregister, IV_INOTIFY_WATCH_INIT, iv_inotify_watch_register, iv_inotify_watch_unregister – ivykis <b><a href="/docs/linux/man/7-inotify/">inotify</a></b>(7) wrapper</p> <h2>SYNOPSIS</h2>
+<pre><code>#include &lt;iv_inotify.h&gt;
 struct iv_inotify {
-};</pre>
-<p><code>void IV_INOTIFY_INIT(struct iv_inotify *</code><i>inotify</i><code>);</code><br/>
- <code>int iv_inotify_register(struct iv_inotify *</code><i>inotify</i><code>);</code><br/>
- <code>void iv_inotify_unregister(struct iv_inotify *inotify</code><i>);</i> </p>
-<pre>struct iv_inotify_watch {
- struct iv_inotify *inotify;
- const char *pathname;
- uint32_t mask;
- void *cookie;
- void (*handler)(void *, struct inotify_event *);
-};</pre>
-<p><code>void IV_INOTIFY_WATCH_INIT(struct iv_inotify_watch *</code><i>watch</i><code>);</code><br/>
- <code>int iv_inotify_watch_register(struct iv_inotify_watch *</code><i>watch</i><code>);</code><br/>
- <code>int iv_inotify_watch_unregister(struct iv_inotify_watch *</code><i>watch</i><code>);</code> </p>
-<h2>Description</h2>
-<p>The <code>iv_inotify_register</code> function registers an <code>iv_inotify</code> instance with the <code>iv_inotify</code>(3) module. The <code>inotify</code> parameter is a pointer to the <code>iv_inotify</code> structure to be registered. </p>
-<p> The <code>iv_inotify_unregister</code> function unregisters an <code>iv_inotify</code> instance from the <code>iv_inotify</code>(3) module. The <code>inotify</code> parameter is a pointer to the <code>iv_inotify</code> structure to be unregistered. </p>
-<p> The <code>iv_inotify_watch_register</code> function adds a watch to the registered <code>iv_inotify</code> instance specified by the <code>-&gt;inotify</code> member. </p>
-<p> The <code>iv_inotify_watch_unregister</code> function removes a watch from the <code>iv_inotify</code> instance specified by the <code>-&gt;inotify</code> member. </p>
-<p> In the <code>iv_inotify_watch</code> structure used in these functions, the <code>-&gt;pathname</code> and <code>-&gt;mask</code> members correspond to the members of struct inotify_watch as described in <code><a href="/docs/linux/man/7-inotify/">inotify</a></code>(7). <code>-&gt;handler</code> is the event handler called when this watch triggers. The arguments to this handler function are the pointer stored in the <code>-&gt;cookie</code> member of the <code>iv_inotify_watch</code> structure and a pointer to an inotify_event structure as described in <code><a href="/docs/linux/man/7-inotify/">inotify</a></code>(7).</p>
-<h2>Return Value</h2>
-<p><code>iv_inotify_register</code> and <code>iv_inotify_watch_register</code> return zero on success. On error, -1 is returned, and errno is set appropriately.</p>
-<h2>Errors</h2>
-<p>iv_inotify will return errors returned by <code>inotify_init</code>(3) and <code>inotify_add_watch</code>(3).</p>
-<h2>See Also</h2>
-<p><code>ivykis</code>(3), <code><a href="/docs/linux/man/7-inotify/">inotify</a></code>(7), <code>inotify_init</code>(3), <code>inotify_add_watch</code>(3), <code>inotify_rm_watch</code>(3)</p>
+};
+void IV_INOTIFY_INIT(struct iv_inotify *inotify);
+int iv_inotify_register(struct iv_inotify *inotify);
+void iv_inotify_unregister(struct iv_inotify *inotify);
+struct iv_inotify_watch {
+        struct iv_inotify       *inotify;
+        const char              *pathname;
+        uint32_t                mask;
+        void                    *cookie;
+        void                    (*handler)(void *, struct inotify_event *);
+};
+void IV_INOTIFY_WATCH_INIT(struct iv_inotify_watch *watch);
+int iv_inotify_watch_register(struct iv_inotify_watch *watch);
+int iv_inotify_watch_unregister(struct iv_inotify_watch *watch);</code></pre><h2>DESCRIPTION</h2>
+<p>The <b>iv_inotify_register</b> function registers an <b>iv_inotify</b> instance with the <b><a href="/docs/linux/man/3-iv_inotify/">iv_inotify</a></b>(3) module. The <b>inotify</b> parameter is a pointer to the <b>iv_inotify</b> structure to be registered.</p>
+<p>The <b>iv_inotify_unregister</b> function unregisters an <b>iv_inotify</b> instance from the <b><a href="/docs/linux/man/3-iv_inotify/">iv_inotify</a></b>(3) module. The <b>inotify</b> parameter is a pointer to the <b>iv_inotify</b> structure to be unregistered.</p>
+<p>The <b>iv_inotify_watch_register</b> function adds a watch to the registered <b>iv_inotify</b> instance specified by the <b>-&gt;inotify</b> member.</p>
+<p>The <b>iv_inotify_watch_unregister</b> function removes a watch from the <b>iv_inotify</b> instance specified by the <b>-&gt;inotify</b> member.</p>
+<p>In the <b>iv_inotify_watch</b> structure used in these functions, the <b>-&gt;pathname</b> and <b>-&gt;mask</b> members correspond to the members of struct inotify_watch as described in <b><a href="/docs/linux/man/7-inotify/">inotify</a></b>(7). <b>-&gt;handler</b> is the event handler called when this watch triggers. The arguments to this handler function are the pointer stored in the <b>-&gt;cookie</b> member of the <b>iv_inotify_watch</b> structure and a pointer to an inotify_event structure as described in <b><a href="/docs/linux/man/7-inotify/">inotify</a></b>(7).</p> <h2>RETURN VALUE</h2>
+<p><b>iv_inotify_register</b> and <b>iv_inotify_watch_register</b> return zero on success. On error, -1 is returned, and errno is set appropriately.</p> <h2>ERRORS</h2>
+<p>iv_inotify will return errors returned by <b>inotify_init</b>(3) and <b>inotify_add_watch</b>(3).</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/3-ivykis/">ivykis</a></b>(3), <b><a href="/docs/linux/man/7-inotify/">inotify</a></b>(7), <b>inotify_init</b>(3), <b>inotify_add_watch</b>(3), <b>inotify_rm_watch</b>(3)</p>

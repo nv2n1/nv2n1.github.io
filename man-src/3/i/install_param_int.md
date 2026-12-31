@@ -8,11 +8,9 @@ url: "/docs/linux/man/3-install_param_int/"
 description: "install_param_int – Installs a timer routine with a customizable parameter. Allegro game programming library."
 ---
 
-<p> install_param_int &#8211; Installs a timer routine with a customizable parameter. Allegro game programming library.</p>
-<h2>SYNOPSIS</h2>
-<p> <code>#include &lt;<a href="file:/usr/include/allegro.h">allegro.h</a>&gt;</code> </p>
-<p> <code>int install_param_int(void (*proc)(void *), void *param, int speed);</code></p>
-<h2>DESCRIPTION</h2>
-<p> Like install_int(), but the callback routine will be passed a copy of the specified void pointer parameter. To disable the handler, use remove_param_int() instead of remove_int(). </p>
-<h2>SEE ALSO</h2>
-<p> <code>install_timer</code>(3), <code><a href="/docs/linux/man/3-remove_param_int/">remove_param_int</a></code>(3), <code>install_param_int_ex</code>(3), <code>install_int</code>(3) </p>
+<p>install_param_int – Installs a timer routine with a customizable parameter. Allegro game programming library.</p> <h2>SYNOPSIS</h2>
+<pre><code>#include &lt;allegro.h&gt;
+int install_param_int(void (*proc)(void *), void *param, int speed);</code></pre><h2>DESCRIPTION</h2>
+<p>Like install_int(), but the callback routine will be passed a copy of the specified void pointer parameter. To disable the handler, use remove_param_int() instead of remove_int().</p>
+ <h2>SEE ALSO</h2>
+<p><b>install_timer</b>(3alleg4), <b>remove_param_int</b>(3alleg4), <b>install_param_int_ex</b>(3alleg4), <b>install_int</b>(3alleg4)</p>

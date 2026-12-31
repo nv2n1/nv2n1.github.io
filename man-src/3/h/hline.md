@@ -8,12 +8,10 @@ url: "/docs/linux/man/3-hline/"
 description: "hline – Draws a horizontal line onto the bitmap. Allegro game programming library."
 ---
 
-<p> hline &#8211; Draws a horizontal line onto the bitmap. Allegro game programming library.</p>
-<h2>SYNOPSIS</h2>
-<p> <code>#include &lt;<a href="file:/usr/include/allegro.h">allegro.h</a>&gt;</code> </p>
-<p> <code>void hline(BITMAP *bmp, int x1, int y, int x2, int color);</code></p>
-<h2>DESCRIPTION</h2>
-<p> Draws a horizontal line onto the bitmap, from point (x1, y) to (x2, y). </p>
-<p> Note: hline() is implemented as an alias to another function. See ALLEGRO_NO_VHLINE_ALIAS in the `Differences between platforms&#8217; section for details. </p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/3-vline/">vline</a></code>(3), <code><a href="/docs/linux/man/3-line/">line</a></code>(3), <code><a href="/docs/linux/man/3-drawing_mode/">drawing_mode</a></code>(3), <code><a href="/docs/linux/man/3-makecol/">makecol</a></code>(3), <code><a href="/docs/linux/man/3-exsprite/">exsprite</a></code>(3) </p>
+<p>hline – Draws a horizontal line onto the bitmap. Allegro game programming library.</p> <h2>SYNOPSIS</h2>
+<pre><code>#include &lt;allegro.h&gt;
+void hline(BITMAP *bmp, int x1, int y, int x2, int color);</code></pre><h2>DESCRIPTION</h2>
+<p>Draws a horizontal line onto the bitmap, from point (x1, y) to (x2, y).</p>
+<p>Note: hline() is implemented as an alias to another function. See ALLEGRO_NO_VHLINE_ALIAS in the `Differences between platforms' section for details.</p>
+ <h2>SEE ALSO</h2>
+<p><b>vline</b>(3alleg4), <b>line</b>(3alleg4), <b>drawing_mode</b>(3alleg4), <b>makecol</b>(3alleg4), <b>exsprite</b>(3alleg4)</p>
