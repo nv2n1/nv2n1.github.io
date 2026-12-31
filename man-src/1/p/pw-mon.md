@@ -8,24 +8,19 @@ url: "/docs/linux/man/1-pw-mon/"
 description: "pw-mon – The PipeWire monitor"
 ---
 
-<p> pw-mon &#8211; The PipeWire monitor </p>
-<h2>SYNOPSIS</h2>
-<pre>
-<code>pw-mon</code> [<i>options</i>]
-</pre>
-<h2>DESCRIPTION</h2>
-<p> Monitor objects on the PipeWire instance.</p>
-<h2>OPTIONS</h2>
-<dl>
-<dt><code>-r | --remote=NAME</code></dt>
-<dd> The name the <i>remote</i> instance to monitor. If left unspecified, a connection is made to the default PipeWire instance.</dd>
-<dt><code>-h | --help</code></dt>
-<dd> Show help.</dd>
-<dt><code>--version</code></dt>
-<dd> Show version information.</dd>
-<dt><code>-N | --color=WHEN</code></dt>
-<dd> Whether to use color, one of &#8216;never&#8217;, &#8216;always&#8217;, or &#8216;auto&#8217;. The default is &#8216;auto&#8217;. <code>-N</code> is equivalent to <code>--color=never</code>.</dd></dl>
-<h2>AUTHORS</h2>
-<p> The PipeWire Developers &lt;<i><a rel="nofollow" href="https://gitlab.freedesktop.org/pipewire/pipewire/issues">https://gitlab.freedesktop.org/pipewire/pipewire/issues</a></i>&gt;; PipeWire is available from <i><a rel="nofollow" href="https://pipewire.org">https://pipewire.org</a></i></p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-pipewire/">pipewire</a>(1)</code>, </p>
+<p>pw-mon – The PipeWire monitor</p>
+ <h2>SYNOPSIS</h2>
+<pre><code>pw-mon [options]</code></pre><h2>DESCRIPTION</h2>
+<p>Monitor objects on the PipeWire instance.</p>
+ <h2>OPTIONS</h2>
+<p><b>-r | --remote=NAME</b></p>
+<p>The name the <i>remote</i> instance to monitor. If left unspecified, a connection is made to the default PipeWire instance.</p>
+<p><b>-h | --help</b></p>
+<p>Show help.</p>
+<p><b>--version</b></p>
+<p>Show version information.</p>
+<p><b>-N | --color=WHEN</b></p>
+<p>Whether to use color, one of 'never', 'always', or 'auto'. The default is 'auto'. <b>-N</b> is equivalent to <b>--color=never</b>.</p> <h2>AUTHORS</h2>
+<p>The PipeWire Developers &lt;https://gitlab.freedesktop.org/pipewire/pipewire/issues&gt;; PipeWire is available from &lt;https://pipewire.org&gt;</p>
+ <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-pipewire/">pipewire</a>(1)</b></p>

@@ -8,16 +8,13 @@ url: "/docs/linux/man/1-pto_merge/"
 description: "pto_merge – Merges two or more Hugin project files"
 ---
 
-<p> pto_merge &#8211; Merges two or more Hugin project files </p>
-<h2>SYNOPSIS</h2>
-<p> <code>pto_merge</code> [options] <i>input1.pto</i> <i>input2.pto</i> [&#8230;]</p>
-<h2>DESCRIPTION</h2>
-<p> <code>pto_merge</code> takes a list of .pto projects and joins them together into a single .pto project.</p>
-<h2>OPTIONS</h2>
-<dl>
-<dt><code>-o</code>, <code>--output=file.pto</code></dt>
-<dd> Output Hugin PTO file. Default: &lt;filename&gt;_merge.pto</dd>
-<dt><code>-h</code></dt>
-<dd> Shows help</dd></dl>
-<h2>AUTHORS</h2>
-<p> Thomas Modes </p>
+<p>pto_merge – Merges two or more Hugin project files</p> <h2>SYNOPSIS</h2>
+<pre><code>pto_merge [options] input1.pto input2.pto [...]</code></pre><h2>DESCRIPTION</h2>
+<p><b>pto_merge</b> takes a list of .pto projects and joins them together into a single .pto project.</p> <h2>OPTIONS</h2>
+<dl> 
+<dt><b>-o</b>, <b>--output=file.pto</b></dt> 
+<dd>Output Hugin PTO file. Default: &lt;filename&gt;_merge.pto</dd> 
+<dt><b>-h</b></dt> 
+<dd>Shows help</dd>
+</dl> <h2>AUTHORS</h2>
+<p>Thomas Modes</p>

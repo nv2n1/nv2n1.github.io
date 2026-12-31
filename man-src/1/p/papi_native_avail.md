@@ -5,70 +5,16 @@ name: "papi_native_avail"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-papi_native_avail/"
-description: "papi_native_avail - papi_native_avail utility. file native_avail.c"
+description: "papi_native_avail – provides detailed information for PAPI native events."
 ---
 
-papi_native_avail - papi_native_avail utility. 
-
- file native_avail.c 
-
-<h2 class="name">NAME</h2>
- 
-
- 
-
- papi_native_avail - provides detailed information for PAPI native events. 
-
-<h2>Synopsis</h2>
-
- 
-
-<h2>Description</h2>
-
- 
-
- papi_native_avail is a PAPI utility program that reports information about the native events available on the current platform. A native event is an event specific to a specific hardware platform. On many platforms, a specific native event may have a number of optional settings. In such cases, the native event and the valid settings are presented, rather than every possible combination of those settings. For each native event, a name, a description, and specific bit patterns are provided.
-
-<h2>Options</h2>
-
- 
-
-<dl>
-<dt>&bull;
-</dt><dd> --help, -h print this help message
-</dd><dt>&bull;
-</dt><dd> -d display detailed information about native events
-</dd><dt>&bull;
-</dt><dd> -e EVENTNAME display detailed information about named native event
-</dd><dt>&bull;
-</dt><dd> -i EVENTSTR include only event names that contain EVENTSTR
-</dd><dt>&bull;
-</dt><dd> -x EVENTSTR exclude any event names that contain EVENTSTR
-</dd><dt>&bull;
-</dt><dd> --noumasks suppress display of Unit Mask information</dd></dl>
- 
-
- 
-
- Processor-specific options 
-
-<dl>
-<dt>&bull;
-</dt><dd> --darr display events supporting Data Address Range Restriction
-</dd><dt>&bull;
-</dt><dd> --dear display Data Event Address Register events only
-</dd><dt>&bull;
-</dt><dd> --iarr display events supporting Instruction Address Range Restriction
-</dd><dt>&bull;
-</dt><dd> --iear display Instruction Event Address Register events only
-</dd><dt>&bull;
-</dt><dd> --opcm display events supporting OpCode Matching
-</dd><dt>&bull;
-</dt><dd> --nogroups suppress display of Event grouping information</dd></dl>
- 
-
-<h2>Bugs</h2>
-
- 
-
- There are no known bugs in this utility. If you find a bug, it should be reported to the PAPI Mailing List at ptools-perfapi [at] ptools.org.
+<p>papi_native_avail – papi_native_avail utility.</p>
+<p>file papi_native_avail.c</p> <h2>NAME</h2>
+<p>papi_native_avail - provides detailed information for PAPI native events.</p>  <h2>Description</h2>
+<p>papi_native_avail is a PAPI utility program that reports information about the native events available on the current platform. A native event is an event specific to a specific hardware platform. On many platforms, a specific native event may have a number of optional settings. In such cases, the native event and the valid settings are presented, rather than every possible combination of those settings. For each native event, a name, a description, and specific bit patterns are provided.</p> <h2>Options</h2>
+<ul> <li>--help, -h print this help message</li> <li>--check, -c attempts to add each event</li> <li>-sde FILE lists SDEs that are registered by the library or executable in FILE</li> <li>-e EVENTNAME display detailed information about named native event</li> <li>-i EVENTSTR include only event names that contain EVENTSTR</li> <li>-x EVENTSTR exclude any event names that contain EVENTSTR</li> <li>--noqual suppress display of event qualifiers (mask and flag) information  </li>
+</ul>
+<p>Processor-specific options</p>
+<ul> <li>--darr display events supporting Data Address Range Restriction</li> <li>--dear display Data Event Address Register events only</li> <li>--iarr display events supporting Instruction Address Range Restriction</li> <li>--iear display Instruction Event Address Register events only</li> <li>--opcm display events supporting OpCode Matching</li> <li>--nogroups suppress display of Event grouping information</li>
+</ul> <h2>Bugs</h2>
+<p>There are no known bugs in this utility. If you find a bug, it should be reported to the PAPI Mailing List at ptools-perfapi@icl.utk.edu.</p>

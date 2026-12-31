@@ -5,20 +5,8 @@ name: "pmempool-convert"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-pmempool-convert/"
-description: "pmempool-convert – Convert pool files from old layout versions to the newest one."
+description: "pmempool-convert – this is a wrapper around pmdk-convert tool. More information can be found in pmdk-convert(1) man page."
 ---
 
-<p> pmempool-convert &#8211; Convert pool files from old layout versions to the newest one.</p>
-<h2>SYNOPSIS</h2>
-<p> <code>pmempool convert</code> &lt;file&gt;</p>
-<h2>DESCRIPTION</h2>
-<p> The <code>pmempool</code> invoked with the <code>convert</code> command performs a conversion of the specified pool to the newest layout supported by this tool. Currently only <code>libpmemobj(3)</code> pools are supported. It is advised to have a backup of the pool before conversion. The conversion process is not fail-safe &#8211; power interruption may damage the pool.</p>
-<h2>EXAMPLES</h2>
-<dl>
-<dt>pmempool convert pool.obj</dt>
-<dd> # Updates pool.obj to the latest layout version.</dd>
-</dl>
-<h2>SEE ALSO</h2>
-<dd> <code><a href="/docs/linux/man/1-pmempool/">pmempool</a>(1) <a href="/docs/linux/man/1-pmempool-info/">pmempool-info</a>(1) libpmemobj(3)</code></dd>
-<h2>PMEMPOOL</h2>
-<p> Part of the <code><a href="/docs/linux/man/1-pmempool/">pmempool</a>(1)</code> suite. </p>
+<p><b>pmempool-convert</b> - this is a wrapper around pmdk-convert tool. More information can be found in <b>pmdk-convert</b>(1) man page.</p> <h2>NOTE</h2> <p>NOTICE: The <b>libpmemblk</b> and <b>libpmemlog</b> libraries are deprecated since PMDK 1.13.0 release.</p> <h2>SEE ALSO</h2>
+<p><b>pmdk-convert</b>(1), <b><a href="/docs/linux/man/1-pmempool/">pmempool</a></b>(1), <b>libpmemblk</b>(7), <b>libpmemlog</b>(7), <b>libpmemobj</b>(7), <b>libpmempool</b>(7) and <b>&lt;https://pmem.io&gt;</b></p>

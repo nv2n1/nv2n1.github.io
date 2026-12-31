@@ -5,99 +5,40 @@ name: "panelctl"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-panelctl/"
-description: "panelctl – manual page for panelctl (libavc1394) 0.1"
+description: "panelctl – remote control for set-top boxes"
 ---
 
-<p> panelctl &#8211; manual page for panelctl (libavc1394) 0.1</p>
-<h2>SYNOPSIS</h2>
-<p> <code>panelctl</code> [<i>OPTION</i>] <i>&lt;channel|command&gt;</i></p>
-<h2>DESCRIPTION</h2>
-<p> <code>panelctl</code> is a command line tool to send control commands via an IEEE1394 link to an AV/C Panel such as the Motorola Digital Consumer Terminal (DCT) series. Or for the non-techies: <code>panelctl</code> lets you remote control your digital cable box via a Firewire cable.</p>
-<h2>OPTIONS</h2>
-<dl>
-<dt><code>-d</code>, <code>--debug</code></dt>
-<dd> Display debug information</dd>
-<dt><code>-h</code>, <code>--help</code></dt>
-<dd> Display this help and exit</dd>
-<dt><code>-v</code>, <code>--version</code></dt>
-<dd> Output version information and exit</dd></dl>
-<h3>Channels:</h3>
-<dl>
-<dt><code>001 -- 999</code></dt>
-<dd> Tune directly to a specific channel</dd></dl>
-<h3>Commands:</h3>
-<dl>
-<dt><code>ok</code></dt>
-<dd> Select the highlighted item</dd>
-<dt><code>up</code></dt>
-<dd> Move up in the menu or guide</dd>
-<dt><code>down</code></dt>
-<dd> Move down in the menu or guide</dd>
-<dt><code>left</code></dt>
-<dd> Move left in the menu or guide</dd>
-<dt><code>right</code></dt>
-<dd> Move right in the menu or guide</dd>
-<dt><code>menu</code></dt>
-<dd> Enter or Exit the Main Menu</dd>
-<dt><code>lock</code></dt>
-<dd> Bring up Parental Control screen</dd>
-<dt><code>guide</code></dt>
-<dd> Bring up Listings By Time screen</dd>
-<dt><code>favorite</code></dt>
-<dd> Scan through just your favorite channels</dd>
-<dt><code>exit</code></dt>
-<dd> Return to live TV from the menu or guide</dd>
-<dt><code>enter</code></dt>
-<dd> Enter the digital Music menu</dd>
-<dt><code>channelup</code></dt>
-<dd> Change channel up</dd>
-<dt><code>channeldown</code></dt>
-<dd> Change channel down</dd>
-<dt><code>last</code></dt>
-<dd> Return to the previous menu or channel</dd>
-<dt><code>info</code></dt>
-<dd> See a description of the current show</dd>
-<dt><code>help</code></dt>
-<dd> See helpful information</dd>
-<dt><code>pageup</code></dt>
-<dd> Move up one page in the menu or guide</dd>
-<dt><code>pagedown</code></dt>
-<dd> Move down one page in the menu or guide</dd>
-<dt><code>power</code></dt>
-<dd> Toggle the device on or off</dd>
-<dt><code>volumeup</code></dt>
-<dd> Change volume up</dd>
-<dt><code>volumedown</code></dt>
-<dd> Change volume down</dd>
-<dt><code>mute</code></dt>
-<dd> Toggle sound on or off</dd>
-<dt><code>play</code></dt>
-<dd> Play DVR or On-Demand content</dd>
-<dt><code>stop</code></dt>
-<dd> Stop DVR or On-Demand content</dd>
-<dt><code>pause</code></dt>
-<dd> Pause DVR or On-Demand content</dd>
-<dt><code>record</code></dt>
-<dd> Record content on the DVR</dd>
-<dt><code>rewind</code></dt>
-<dd> Rewind DVR or On-Demand content</dd>
-<dt><code>fastforward</code></dt>
-<dd> Fast Forward DVR or On-Demand content</dd>
-<dt><code>soundoff</code></dt>
-<dd> Turn sound off</dd>
-<dt><code>soundon</code></dt>
-<dd> Turn sound on</dd>
-<dt><code>num0 -- num9</code></dt>
-<dd> Emulate a number key pressed</dd></dl>
-<h2>AUTHOR</h2>
-<dl>
-<dt>Written by Stacey Son, John Woodell, and Dan Dennedy.</dt>
+<p>panelctl – remote control for set-top boxes</p> <h2>SYNOPSIS</h2>
+<pre><code>panelctl [OPTION...] &lt;channel|command&gt;</code></pre><h2>DESCRIPTION</h2>
+<p>AV/C panelctl - change channels on, or issue commands to, a firewire AV device</p>
+<dl> 
+<dt><b>-c</b>, <b>--commands</b></dt> 
+<dd>Print command list (requires a dummy argument)</dd> 
+<dt><b>-d</b>, <b>--debug</b></dt> 
+<dd>Debug mode</dd> 
+<dt><b>-g</b>, <b>--guid</b>=<i>GUID</i></dt> 
+<dd>Specify GUID for the STB to control</dd>
 </dl>
-<h2>COPYRIGHT</h2>
-<dl>
-<dt>Copyright (C) 2004-2006</dt>
+<p><b>-n</b>, <b>--swversion</b>=<i>SW_VERSION</i> Specify sofware version of STB</p>
+<dl> 
+<dt><b>-s</b>, <b>--specid</b>=<i>SPEC_ID</i></dt> 
+<dd>Specify spec_id of STB to control</dd> 
+<dt><b>-v</b>, <b>--verbose</b></dt> 
+<dd>Produce verbose output</dd> 
+<dt>-?, <b>--help</b></dt> 
+<dd>Give this help list</dd> 
+<dt><b>--usage</b></dt> 
+<dd>Give a short usage message</dd> 
+<dt><b>-V</b>, <b>--version</b></dt> 
+<dd>Print program version</dd>
 </dl>
-<h2>SEE ALSO</h2>
-<dl>
-<dt><code>dvcont</code></dt>
+<p>Mandatory or optional arguments to long options are also mandatory or optional for any corresponding short options.</p>
+<p>This program is mostly useful for a firewire tuner or set-top box with an AV interface. Use it to issue a command (panelctl &lt;command&gt;) or to change channels on the tuner (panelctl &lt;channel&gt;). To get a list of legal commands, use the <b>--commands</b> switch.</p>
+<p>By default, panelctl will control the first Motorola STB on the firewire chain. This will only work with some Motorola STBs. To control any other STB, or to control multiple STBs, specify the GUID or both the spec_id and software version for the desired STB. This can be found out by running &quot;panelctl <b>-v</b> <b>-g</b> 1 1&quot;. Because there won't be a STV with GUID of 1, it will run through all possible devices and print the info for each one. Once the GUID, or the spec_id and sw_version of the desired device has been learned, it can be used in following commands, e.g. &quot;panelctl <b>-g</b> 0x123456 666&quot;. Generally, it will be a better approach to use guid, since this will be unique to each STB.</p>
+<p>By: Stacey D. Son, John Woodell, Dan Dennedy, and Jerry Fiddler Copyright (C) 2004-2009</p> <h2>SEE ALSO</h2>
+<p>The full documentation for <b>panelctl</b> is maintained as a Texinfo manual. If the <b>info</b> and <b>panelctl</b> programs are properly installed at your site, the command</p>
+<dl> 
+ 
+<dd><b>info panelctl</b></dd>
 </dl>
+<p>should give you access to the complete manual.</p>

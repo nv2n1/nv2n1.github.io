@@ -8,26 +8,21 @@ url: "/docs/linux/man/1-pdldoc/"
 description: "pdldoc – shell interface to PDL documentation"
 ---
 
-<p> pdldoc &#8211; shell interface to PDL documentation </p>
-<h2>SYNOPSIS</h2>
-<p> <code>pdldoc</code> &lt;text&gt;</p>
-<h2>DESCRIPTION</h2>
-<p> The aim of <code>pdldoc</code> is to provide the same functionality as the <tt>&quot;apropos&quot;</tt>, <tt>&quot;help&quot;</tt>, <tt>&quot;sig&quot;</tt>,</p>
-<h2>OPTIONS</h2>
-<dl>
-<dt><code>-h</code> help</dt>
-<dd> print documentation about a PDL function or module or show a PDL manual. This is the default option.</dd>
-<dt><code>-a</code> apropos</dt>
-<dd> Regex search PDL documentation database.</dd>
-<dt><code>-b</code> badinfo</dt>
-<dd> Information on the support for bad values provided by the function.</dd>
-<dt><code>-s</code> sig</dt>
-<dd> prints signature of PDL function.</dd>
-<dt><code>-u</code> usage</dt>
-<dd> Prints usage information for a PDL function.</dd>
-<dt>$PDL::Config{PDLDOC_IGNORE_AUTOLOADER}</dt>
-<dd> This PDL configuration variable may be set in the perldl.conf file to disable runtime search for documentation in PDL::AutoLoader files.</dd></dl>
-<h2>VERSION</h2>
-<p> This is pdldoc version 0.3.</p>
-<h2>AUTHOR</h2>
-<p> Doug Burke &lt;burke at ifa dot hawaii dot edu&gt;. Chris Marshall &lt;chm at cpan dot org&gt;. </p>
+<p>pdldoc – shell interface to PDL documentation</p> <h2>SYNOPSIS</h2>
+<pre><code>pdldoc &lt;text&gt;</code></pre><h2>DESCRIPTION</h2>
+<p>The aim of <b>pdldoc</b> is to provide the same functionality as the &quot;apropos&quot;, &quot;help&quot;, &quot;sig&quot;, &quot;badinfo&quot;, and &quot;usage&quot; commands available in the perldl shell. It searches for PDL::AutoLoader functions also.</p>
+<p>Think of it as the PDL equivalent of &quot;perldoc -f&quot;.</p> <h2>OPTIONS</h2>
+<dl> 
+<dt><b>-h</b> help</dt> 
+<dd>print documentation about a PDL function or module or show a PDL manual. This is the default option.</dd> 
+<dt><b>-a</b> apropos</dt> 
+<dd>Regex search PDL documentation database.</dd> 
+<dt><b>-b</b> badinfo</dt> 
+<dd>Information on the support for bad values provided by the function.</dd> 
+<dt><b>-s</b> sig</dt> 
+<dd>prints signature of PDL function.</dd> 
+<dt><b>-u</b> usage</dt> 
+<dd>Prints usage information for a PDL function.</dd>
+</dl> <h2>VERSION</h2>
+<p>This is pdldoc version 0.3.</p> <h2>AUTHOR</h2>
+<p>Doug Burke &lt;burke at ifa dot hawaii dot edu&gt;. Chris Marshall &lt;chm at cpan dot org&gt;.</p>
