@@ -4,133 +4,98 @@ name: "yadifad"
 section: "8"
 letter: "y"
 url: "/docs/linux/man/8-yadifad/"
-description: "yadifad – an authoritative Internet domain name server."
+description: "YADIFAD – an authoritative Internet domain name server."
 ---
 
-<p>yadifad &#8211; an authoritative Internet domain name server. </p>
-<h2>Synopsis</h2>
-<p>yadifad [<code>--config|-c</code><i> configfile</i>] [<code>--daemon|-d</code>] [<code>-u</code><i> uid</i>] [<code>-g</code><i> gid</i>] [<code>-V</code>] [<code>-h</code>] </p>
-<h2>Description</h2>
-<p>yadifad is a Domain Name System (DNS) server, part of the YADIFA distribution from EURid vzw/asbl. The latest version of YADIFA can be found on:<br/>
- <center> <code><a rel="nofollow" href="http://www.yadifa.eu/download">http://www.yadifa.eu/download</a></code></p>
-<p> yadifad<br/>
- reads the zone files from yadifad.conf, and starts up an authoritative name server.<br/>
- It listens to UDP and TCP DNS queries and returns answers from its own database. </p>
-<p> yadifad<br/>
- knows the main DNS protocols: </p>
-<dl>
-<dt><code>*</code></dt>
-<dd>AXFR </dd>
-<dt><code>*</code></dt>
-<dd>IXFR </dd>
-<dt><code>*</code></dt>
-<dd>DNSSEC </dd>
-<dt><code>*</code></dt>
-<dd>DNS Update </dd>
-<dt><code>*</code></dt>
-<dd>NOTIFY
-</dd></dl>
-<p> yadifad<br/>
- works only with 1 CLASS:</p>
-<pre><br/>
-<br/>
-Class Value Definition<br/>
-IN 1 (Internet class)<br/>
-<br/>
-yadifad supports following TYPES:<br/>
-<br/>
-Type Value Defining RFC<br/>
-<br/>
-A 1 1035<br/>
-AAAA 28 3596<br/>
-CNAME 5 1035<br/>
-DNSKEY 48 4034<br/>
-DS 43 4034<br/>
-HINFO 12 1035<br/>
-MX 15 1035<br/>
-NAPTR 35 3403<br/>
-NS 2 1035<br/>
-NSEC 47 4034<br/>
-NSEC3 50 5155<br/>
-NSEC3PARAM 51 5155<br/>
-PTR 12 1035<br/>
-RRSIG 46 4034<br/>
-SOA 6 1035<br/>
-SRV 33 2782<br/>
-SSHFP 44 4255<br/>
-TLSA 52 6698<br/>
-TXT 16 1035<br/>
-<br/>
-Other tyes and pseudo resource records: <br/>
-<br/>
-* 255 1035<br/>
-AXFR 252 1035<br/>
-IXFR 251 1035<br/>
-OPT 41 6891<br/>
-<br/>
-<br/></pre>
-<h2>Options</h2>
-<dl>
-<dt>[<code>--config|-c</code><i> configfile</i>]</dt>
-<dt>[<code>--daemon|-d</code>]</dt>
-<dt>[<code>--uid|-u</code><i> uid</i>]</dt>
-<dt>[<code>--gid|-g</code><i> gid</i>]</dt>
+<p>YADIFAD – an authoritative Internet domain name server.</p> <h2>SYNOPSIS</h2>
+<pre><code>yadifad [--config|-c configfile] [--daemon|-d] [-u uid] [-g gid] [-V] [-h]</code></pre><h2>DESCRIPTION</h2>
+<p>yadifad is a Domain Name System (DNS) server, part of the YADIFA distribution from EURid vzw/asbl. The latest version of YADIFA can be found on: <br/> <br/> <b>http://www.yadifa.eu/download</b> <br/> <br/>
+</p>
+
+<p>yadifad reads the zone files from yadifad.conf, and starts up an authoritative name server. It listens to UDP and TCP DNS queries and returns answers from its own database.</p>
+<p>yadifad knows the main DNS protocols:</p>
+<dl> 
+<dt><b>*</b></dt> 
+<dd>AXFR</dd> 
+<dt><b>*</b></dt> 
+<dd>IXFR</dd> 
+<dt><b>*</b></dt> 
+<dd>DNSSEC</dd> 
+<dt><b>*</b></dt> 
+<dd>DNS Update</dd> 
+<dt><b>*</b></dt> 
+<dd>NOTIFY</dd>
 </dl>
-<dl>
-<dt>[<code>-V</code>]</dt>
-<dt>[<code>--help|-h</code>]</dt>
+<p>yadifad works only with 1 CLASS:</p>
+
+<table> <tr> <td>Class </td> <td>Value </td> <td>Definition</td> </tr> <tr> <td></td> </tr> <tr> <td>IN</td> <td>1 </td> <td>Internet class</td> </tr>
+</table>
+<p>yadifad supports following TYPES:</p>
+
+<table> <tr> <td>Type </td> <td>Value </td> <td>Defining RFC</td> </tr> <tr> <td></td> </tr> <tr> <td>A </td> <td>1 </td> <td>1035</td> </tr> <tr> <td>AAAA </td> <td>28 </td> <td>3596</td> </tr> <tr> <td>CNAME </td> <td>5 </td> <td>1035</td> </tr> <tr> <td>DNSKEY </td> <td>48 </td> <td>4034</td> </tr> <tr> <td>DS </td> <td>43 </td> <td>4034</td> </tr> <tr> <td>HINFO </td> <td>12 </td> <td>1035</td> </tr> <tr> <td>MX </td> <td>15 </td> <td>1035</td> </tr> <tr> <td>NAPTR </td> <td>35 </td> <td>3403</td> </tr> <tr> <td>NS </td> <td>2 </td> <td>1035</td> </tr> <tr> <td>NSEC </td> <td>47 </td> <td>4034</td> </tr> <tr> <td>NSEC3 </td> <td>50 </td> <td>5155</td> </tr> <tr> <td>NSEC3PARAM </td> <td>51 </td> <td>5155</td> </tr> <tr> <td>PTR </td> <td>12 </td> <td>1035</td> </tr> <tr> <td>RRSIG </td> <td>46 </td> <td>4034</td> </tr> <tr> <td>SOA </td> <td>6 </td> <td>1035</td> </tr> <tr> <td>SRV </td> <td>33 </td> <td>2782</td> </tr> <tr> <td>SSHFP </td> <td>44 </td> <td>4255</td> </tr> <tr> <td>TXT </td> <td>16 </td> <td>1035</td> </tr>
+</table>
+<p>Other tyes and pseudo resource records:</p>
+
+<table> <tr> <td>Type </td> <td>Value </td> <td>Defining RFC</td> </tr> <tr> <td></td> </tr> <tr> <td>* </td> <td>255 </td> <td>1035</td> </tr> <tr> <td>AXFR </td> <td>252 </td> <td>1035</td> </tr> <tr> <td>IXFR </td> <td>251 </td> <td>1035</td> </tr> <tr> <td>OPT </td> <td>41 </td> <td>6891</td> </tr>
+</table> <h2>OPTIONS</h2>
+<dl> 
+<dt>[<b>--config|-c</b><i> configfile</i>]</dt> 
+<dd>Another config file will be used.</dd> 
+<dt>[<b>--daemon|-d</b>]</dt> 
+<dd>Starts the name server in daemon mode (default)</dd> 
+<dt>[<b>--uid|-u</b><i> uid</i>]</dt> 
+<dd>Starts the name server with the given uid.</dd> 
+<dt>[<b>--gid|-g</b><i> gid</i>]</dt> 
+<dd>Starts the name server with the given gid.</dd> 
+<dt>[<b>-V</b>]</dt> 
+<dd>Shows version information.</dd> 
+<dt>[<b>--help|-h</b>]</dt> 
+<dd>Shows a help text</dd>
+</dl> <h2>SIGNALS</h2>
+<dl> 
+<dt>SIGHUP</dt> 
+<dd>reloads the zone and key sections in the configuration file and reloads the zone file(s) with incremented serial number, and close all log files and reopens them.</dd> 
+<dt>SIGINT</dt> 
+<dd>shutdowns the server</dd> 
+<dt>SIGTERM</dt> 
+<dd>(see SIGINT)</dd>
+</dl> <h2>CONFIGURATION</h2>
+<p>The yadifad.conf itself is mandatory, but can be empty. No options is needed for using yadifad DNS name server.</p>
+<p>The yadifad configuration options can be found in yadifad.conf.5 man page. A complete description is provided in the YADIFA 3.0.9 Reference Manual (YM26).</p> <h2>FILES</h2>
+<dl> 
+<dt>yadifad.conf</dt> 
+<dd>The YADIFA configuration file.</dd> 
+<dt>yadifad</dt> 
+<dd>The name server binary.</dd> 
+<dt>yadifad.8</dt> 
+<dd>This man page.</dd> 
+<dt>yadifad.conf.5</dt> 
+<dd>Configuration man page for YADIFA.</dd>
+</dl> <h2>SEE ALSO</h2>
+<p><i><a href="/docs/linux/man/5-yadifad-conf/">yadifad.conf</a></i>(5)</p> <h2>REQUIREMENTS</h2>
+<dl> 
+<dt>OpenSSL</dt> 
+<dd>yadifad requires OpenSSL version 1.1.1 or later.</dd>
+</dl> <h2>CHANGES</h2>
+<p>Please check the README file from the source code.</p> <h2>VERSION</h2>
+<p>Version: 3.0.9 of 2026-03-24.</p> <h2>MAILING LISTS</h2>
+<p>There is a mailinglist for questions relating to any program in the yadifa package: <br/>
+</p>
+<dl> 
+<dt><b>*</b></dt> 
+<dd><b>yadifa-users@mailinglists.yadifa.eu</b> <br/> for submitting questions/answers.</dd> 
+<dt><b>*</b></dt> 
+<dd><b>http://www.yadifa.eu/mailing-list-users</b> <br/> for subscription requests.</dd>
 </dl>
-<h2>Signals</h2>
-<dl>
-<dt>SIGHUP</dt>
-<dd>reloads the zone and key sections in the configuration file and reloads the zone file(s) with incremented serial number, and close all log files and reopens them. </dd>
-<dt>SIGINT</dt>
-<dd>shuts down the server </dd>
-<dt>SIGTERM</dt>
-<dd>(see SIGINT)
-</dd></dl>
-<h2>Files</h2>
-<dl>
-<dt>yadifad.conf</dt>
-<dd>configuration file. </dd>
-<dt>yadifad</dt>
-<dt>yadifad.8</dt>
-<dt>yadifad.conf.5</dt>
+<p>If you would like to stay informed about new versions and official patches send a subscription request to via:</p>
+<dl> 
+<dt><b>*</b></dt> 
+<dd><b>http://www.yadifa.eu/mailing-list-announcements</b></dd>
 </dl>
-<h2>See Also</h2>
-<p> <i><a href="/docs/linux/man/5-yadifad-conf/">yadifad.conf</a></i>(5)</p>
-<h2>Requirements</h2>
-<dl>
-<dt>OpenSSL</dt>
-<dd></center> yadifad requires OpenSSL version 0.9.8 or later.</dd></dl>
-<h2>Changes</h2>
-<p>Please check the README file from the source code.</p>
-<h2>Version</h2>
-<p>Version: 2.2.3 of 2016-12-15.</p>
-<h2>Mailing Lists</h2>
-<p>There is a mailinglist for questions relating to any program in the yadifa package: </p>
-<dl>
-<dt><code>*</code></dt>
-<dd><code>yadifa-users [at] mailinglists.yadifa.eu</code><br/>
- for submitting questions/answers.</dd></dl>
-<dl>
-<dt><code>*</code></dt>
-<dd><code><a rel="nofollow" href="http://www.yadifa.eu/mailing-list-users">http://www.yadifa.eu/mailing-list-users</a></code><br/>
- for subscription requests.</dd></dl>
-<p> If you would like to stay informed about new versions and official patches send a subscription request to via:</p>
-<dl>
-<dt><code>*</code></dt>
-<dd><code><a rel="nofollow" href="http://www.yadifa.eu/mailing-list-announcements">http://www.yadifa.eu/mailing-list-announcements</a></code></dd></dl>
-<p> (this is a read-only list).</p>
-<h2>License And Copyright</h2>
-<dl>
-<dt>Copyright</dt>
-<dd>(C) 2011-2016, EURid vzw/asbl<br/>
- B-1831 Diegem, Belgium<br/>
- <code>info [at] yadifa.eu</code></dd></dl>
-<h2>Authors</h2>
-<p>Gery Van Emelen<br/>
- Email: <code>Gery.VanEmelen [at] EURid.eu</code><br/>
- Eric Diaz Fernandez<br/>
- Email: <code>Eric.DiazFernandez [at] EURid.eu</code> </p>
-<p> WWW: <code><a rel="nofollow" href="http://www.EURid.eu">http://www.EURid.eu</a></code></p>
+<p>(this is a read-only list).</p> <h2>LICENSE AND COPYRIGHT</h2>
+<dl> 
+<dt>Copyright</dt> 
+<dd>(C)2011-2025, EURid vzw/asbl <br/> B-1831 Diegem, Belgium <br/> <b>info@yadifa.eu</b></dd>
+</dl> <h2>AUTHORS</h2>
+<p>Gery Van Emelen <br/> Email: <b>Gery.VanEmelen@EURid.eu</b> <br/> Eric Diaz Fernandez <br/> Email: <b>Eric.DiazFernandez@EURid.eu</b></p>
+<p>WWW: <b>http://www.EURid.eu</b></p>

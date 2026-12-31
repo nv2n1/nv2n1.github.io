@@ -7,66 +7,64 @@ url: "/docs/linux/man/8-tuna/"
 description: "tuna – program for tuning running processes"
 ---
 
-<p>tuna &#8211; program for tuning running processes</p>
-<h2>Synopsis</h2>
-<p><code>tuna</code> [<i>OPTIONS</i>]</p>
-<h2>Description</h2>
-<p>This manual page explains the <code>tuna</code> program. The program can be used to change the attributes of application and kernel threads. <code>tuna</code> can operate on IRQs by name or number, and tasks or threads by process ID or command-line. CPUs and sets of CPUs can be specified by CPU or socket number. IRQ names and process command-lines can include wildcards. </p>
-<p> <code>tuna</code> can change scheduling policy, scheduler priority and processor affinity for processes and process threads. <code>tuna</code> can also change the processor affinity for interrupts. When <code>tuna</code> is invoked without any options it starts up in its graphical interface mode. This manual page explains only the command-line options for <code>tuna</code></p>
-<h2>Options</h2>
-<p><code>tuna</code> has both <i>action</i> options and <i>modifier</i> options. Modifier options must be specified on the command-line before the actions they are intended to modify. Any modifier option applies to following actions on the same command-line until it is over-ridden.</p>
-<dl>
-<dt><i>Actions</i></dt>
-<dt><code>-h</code>, <code>--help</code></dt>
-<dd>Print a list of options. <code>tuna</code> will exit after this action, ignoring the remainder of the command-line.</dd>
-<dt><code>-g</code>, <code>--gui</code></dt>
-<dd>Start the GUI. Actions that follow this on the command-line will be processed without waiting for the GUI to complete.</dd>
-<dt><code>-a</code>, <code>--config_file_apply=profilename</code></dt>
-<dd>Apply changes described in profile</dd>
-<dt><code>-l</code>, <code>--config_file_list</code></dt>
-<dd>List preloaded profiles</dd>
-<dt><code>-i</code>, <code>--isolate</code></dt>
-<dd>Move all threads away from CPU-LIST. Requires <code>-c</code> or <code>-S</code>.</dd>
-<dt><code>-I</code>, <code>--include</code></dt>
-<dd>Allow all threads to run on CPU-LIST. Requires <code>-c</code> or <code>-S</code>.</dd>
-<dt><code>-m</code>, <code>--move</code></dt>
-<dd>Move selected entities to CPU-LIST. Requires <code>-c</code> and either <code>-t</code> or <code>-q</code>.</dd>
-<dt><code>-p</code>, <code>--priority</code>=<i>[POLICY:]</i>RTPRIO</dt>
-<dd>Set thread scheduler tunables: POLICY and RTPRIO. POLICY is one of OTHER, FIFO, RR, or BATCH. If <code>-t</code> is not set, <code>-p</code> will act as a Modifier saving the sched tunables for future Actions, for example <code>-r</code>.</dd>
-<dt><code>-P</code>, <code>--show_threads</code></dt>
-<dd>Show thread list.</dd>
-<dt><code>-s</code>, <code>--save</code>=<i>FILENAME</i></dt>
-<dd>Save kthreads sched tunables to FILENAME.</dd>
-<dt><code>-r</code>, <code>--run</code>=<i>&quot;COMMAND&quot;</i></dt>
-<dd>Run the COMMAND. If arguments are passed, the entire command line must be provided inside &quot;quotes&quot;. Modifiers <code>-c</code> and <code>-p</code> can be used to set the affinity and scheduler tunables of the given COMMAND. The arg[0] (i.e. the command) will be set in THREAD-LIST. Likewise the <code>-t</code>, the COMMAND accepts the prefix <code>+</code> and <code>--</code> as wildcards in order to be appended or removed from THREAD-LIST, respectively.</dd>
-<dt><code>-v</code>, <code>--version</code></dt>
-<dd>Show version</dd>
-<dt><code>-W</code>, <code>--what_is</code></dt>
-<dd>Provides help about selected entities. Requires <code>-t</code>.</dd>
-<dt><code>-x</code>, <code>--spread</code></dt>
-<dd>Spread selected entities over CPU-LIST. Requires at least one of <code>-t</code> or <code>-q</code>. The specified threads and IRQs are each assigned to one cpu in CPU-LIST.</dd>
-<dt><i>Modifiers</i></dt>
-<dt><code>-c</code>, <code>--cpus</code>=<i>CPU-LIST</i></dt>
-<dd>CPU-LIST affected by commands. Requires a CPU number or a comma-separated list of CPU numbers.</dd>
-<dt><code>-C</code>, <code>--affect_children</code></dt>
-<dd>Operation will affect children threads.</dd>
-<dt><code>-f</code>, <code>--filter</code></dt>
-<dd>Disable display of selected CPUs in <code>--gui</code>. Requires <code>-cR.</dd>
-<dt>-G</code>, <code>--cgroup</code></dt>
-<dd>Display the processes with the type of cgroups they are in. Requires <code>-PR.</dd>
-<dt>-K</code>, <code>--no_kthreads</code></dt>
-<dd>Operations will not affect kernel threads.</dd>
-<dt><code>-q</code>, <code>--irqs</code>=<i>IRQ-LIST</i></dt>
-<dd>IRQ-LIST affected by commands. Requires an IRQ number or a comma-separated list of IRQ numbers.</dd>
-<dt><code>-S</code>, <code>--sockets</code>=<i>CPU-SOCKET-LIST</i></dt>
-<dd>CPU-SOCKET-LIST affected by commands. Requires a socket number or a comma-separated list of socket numbers.</dd>
-<dt><code>-t</code>, <code>--threads</code>=<i>THREAD-LIST</i></dt>
-<dd>THREAD-LIST affected by commands. Requires a thread number or thread name, or a comma-separated list of thread numbers and/or names. Thread names may contain wildcards. Be sure to quote or escape any wildcard specifications. If only <code>--</code> is passed as argument, the THREAD-LIST will be cleared.</dd>
-<dt><code>-U</code>, <code>--no_uthreads</code></dt>
-<dd>Operations will not affect user threads.</dd></dl>
-<h2>Usage Examples</h2>
+<p>tuna – program for tuning running processes</p> <h2>SYNOPSIS</h2>
+<pre><code>tuna [OPTIONS]</code></pre><h2>DESCRIPTION</h2>
+<p>This manual page explains the <b>tuna</b> program. The program can be used to change the attributes of application and kernel threads. <b>tuna</b> can operate on IRQs by name or number, and tasks or threads by process ID or command-line. CPUs and sets of CPUs can be specified by CPU or socket number. IRQ names and process command-lines can include wildcards.</p>
+<p><b>tuna</b> can change scheduling policy, scheduler priority and processor affinity for processes and process threads. <b>tuna</b> can also change the processor affinity for interrupts. When <b>tuna</b> is invoked without any options it starts up in its graphical interface mode. This manual page explains only the command-line options for <b>tuna</b></p> <h2>GLOBAL OPTIONS</h2>
+<dl> 
+<dt><b>-h</b>, <b>--help</b></dt> 
+<dd>Print a list of options. <b>tuna</b> will exit after this action, ignoring the remainder of the command-line.</dd> 
+<dt><b>-v</b>, <b>--version</b></dt> 
+<dd>Show version</dd> 
+<dt><b>-L</b>, <b>--logging</b>=<i>LOG-LEVEL</i></dt> 
+<dd>Log application details to file for given LOG-LEVEL</dd> 
+<dt><b>-D</b>, <b>--debug</b></dt> 
+<dd>Print DEBUG level logging details to console</dd>
+</dl> <h2>COMMANDS</h2>
+<dl> 
+<dt><b>tuna isolate</b></dt> 
+<dd>usage: tuna-cmd.py isolate [-h] (-c CPU-LIST | -S CPU-SOCKET-LIST | -N) <p>Move all allowed threads and IRQs away from CPU-LIST. Requires <b>-c</b>, <b>-S</b>, or <b>-N</b>.</p> <p>optional arguments: <br/> -h, --help show this help message and exit <br/> -c CPU-LIST, --cpus CPU-LIST <br/> CPU-LIST affected by commands <br/> -S CPU-SOCKET-LIST, --sockets CPU-SOCKET-LIST <br/> CPU-SOCKET-LIST affected by commands <br/> -N, --nohz_full CPUs in nohz_full kernel command line will be affected <br/> by operations</p> </dd> 
+<dt><b>tuna include</b></dt> 
+<dd>usage: tuna-cmd.py include [-h] (-c CPU-LIST | -S CPU-SOCKET-LIST | -N) <p>Allow all allowed threads and IRQs to run on CPU-LIST. Requires <b>-c</b>, <b>-S</b>, or <b>-N</b>.</p> <p>optional arguments: <br/> -h, --help show this help message and exit <br/> -c CPU-LIST, --cpus CPU-LIST <br/> CPU-LIST affected by commands <br/> -S CPU-SOCKET-LIST, --sockets CPU-SOCKET-LIST <br/> CPU-SOCKET-LIST affected by commands <br/> -N, --nohz_full CPUs in nohz_full kernel command line will be affected <br/> by operations</p> </dd> 
+<dt><b>tuna move</b></dt> 
+<dd>usage: tuna-cmd.py move [-h] (-c CPU-LIST | -S CPU-SOCKET-LIST | -N) <br/> [-t THREAD-LIST] [-q IRQ-LIST] <p>Move selected entities to CPU-LIST. Requires <b>-c</b>, <b>-S</b>, or <b>-N</b> and <b>-t</b> or <b>-q</b>.</p> <p>optional arguments: <br/> -h, --help show this help message and exit <br/> -c CPU-LIST, --cpus CPU-LIST <br/> CPU-LIST affected by commands <br/> -S CPU-SOCKET-LIST, --sockets CPU-SOCKET-LIST <br/> CPU-SOCKET-LIST affected by commands <br/> -N, --nohz_full CPUs in nohz_full kernel command line will be affected <br/> by operations <br/> -t THREAD-LIST, --threads THREAD-LIST <br/> THREAD-LIST affected by commands <br/> -q IRQ-LIST, --irqs IRQ-LIST <br/> IRQ-LIST affect by commands</p> </dd> 
+<dt><b>tuna spread</b></dt> 
+<dd>usage: tuna-cmd.py spread [-h] (-c CPU-LIST | -S CPU-SOCKET-LIST | -N) <br/> [-t THREAD-LIST] [-q IRQ-LIST] <p>Spread selected entities over CPU-LIST. The specified threads and IRQs are each assigned to one cpu in CPU-LIST. Requires <b>-c</b>, <b>-S</b>, or <b>-N</b> and <b>-t</b> or <b>-q</b>.</p>  <p>optional arguments: <br/> -h, --help show this help message and exit <br/> -c CPU-LIST, --cpus CPU-LIST <br/> CPU-LIST affected by commands <br/> -S CPU-SOCKET-LIST, --sockets CPU-SOCKET-LIST <br/> CPU-SOCKET-LIST affected by commands <br/> -N, --nohz_full CPUs in nohz_full kernel command line will be affected <br/> by operations <br/> -t THREAD-LIST, --threads THREAD-LIST <br/> THREAD-LIST affected by commands <br/> -q IRQ-LIST, --irqs IRQ-LIST <br/> IRQ-LIST affect by commands</p> </dd> 
+<dt><b>tuna priority</b></dt> 
+<dd>usage: tuna-cmd.py priority [-h] -t THREAD-LIST [-C] POLICY:RTPRIO <p>Set thread scheduler tunables: POLICY and RTPRIO. POLICY is one of OTHER, FIFO, RR, or BATCH. Provide POLICY, RTPRIO, or POLICY:RTPRIO separated by &quot;:&quot;. If only POLICY is set, the RT priority will default to 1 if the policy is RT, and 0 otherwise. If only RTPRIO is specified, policy will not be changed.</p> <p>positional arguments: <br/> POLICY:RTPRIO Set thread scheduler tunables: POLICY and RTPRIO</p> <p>optional arguments: <br/> -h, --help show this help message and exit <br/> -t THREAD-LIST, --threads THREAD-LIST <br/> THREAD-LIST affected by commands <br/> -C, --affect_children <br/> Operation will affect children threads</p> </dd> 
+<dt><b>tuna run</b></dt> 
+<dd>usage: tuna-cmd.py run [-h] [-c CPU-LIST | -S CPU-SOCKET-LIST | -N] <br/> [-p PRIORITY] [-b] <br/> COMMAND <p>Run the COMMAND. The entire command line must be provided inside &quot;quotes&quot;. Modifiers <b>-c</b>, <b>-S</b> and <b>-p</b> can be used to set the affinity and scheduler tunables of the given COMMAND.</p> <p>positional arguments: <br/> COMMAND fork a new process and run the &quot;COMMAND&quot;</p> <p>optional arguments: <br/> -h, --help show this help message and exit <br/> -c CPU-LIST, --cpus CPU-LIST <br/> CPU-LIST affected by commands <br/> -S CPU-SOCKET-LIST, --sockets CPU-SOCKET-LIST <br/> CPU-SOCKET-LIST affected by commands <br/> -N, --nohz_full CPUs in nohz_full kernel command line will be affected <br/> by operations <br/> -p PRIORITY, --priority PRIORITY <br/> Set thread scheduler tunables: POLICY and RTPRIO <br/> -b, --background Run command as background task</p>  </dd> 
+<dt><b>tuna save</b></dt> 
+<dd>usage: tuna-cmd.py save [-h] [-c CPU-LIST | -S CPU-SOCKET-LIST | -N] <br/> [-t THREAD-LIST] <br/> FILENAME <p>Save kthreads sched tunables to FILENAME</p> <p>positional arguments: <br/> FILENAME Save kthreads sched tunables to this file</p> <p>optional arguments: <br/> -h, --help show this help message and exit <br/> -c CPU-LIST, --cpus CPU-LIST <br/> CPU-LIST affected by commands <br/> -S CPU-SOCKET-LIST, --sockets CPU-SOCKET-LIST <br/> CPU-SOCKET-LIST affected by commands <br/> -N, --nohz_full CPUs in nohz_full kernel command line will be affected <br/> by operations <br/> -t THREAD-LIST, --threads THREAD-LIST <br/> THREAD-LIST affected by commands</p> </dd> 
+<dt><b>tuna apply</b></dt> 
+<dd>usage: tuna-cmd.py apply [-h] profilename <p>Apply changes described in profile</p> <p>positional arguments: <br/> profilename Apply changes described in this file</p> <p>optional arguments: <br/> -h, --help show this help message and exit</p>  </dd> 
+<dt><b>tuna show_threads</b></dt> 
+<dd>usage: tuna-cmd.py show_threads [-h] [-c CPU-LIST | -N | -S CPU-SOCKET-LIST] <br/> [-t THREAD-LIST | -q IRQ-LIST] [-U] [-K] [-C] <br/> [-G] <p>Show thread list</p> <p>optional arguments: <br/> -h, --help show this help message and exit <br/> -c CPU-LIST, --cpus CPU-LIST <br/> CPU-LIST affected by commands <br/> -N, --nohz_full CPUs in nohz_full kernel command line will be affected <br/> by operations <br/> -S CPU-SOCKET-LIST, --sockets CPU-SOCKET-LIST <br/> CPU-SOCKET-LIST affected by commands <br/> -t THREAD-LIST, --threads THREAD-LIST <br/> THREAD-LIST affected by commands <br/> -q IRQ-LIST, --irqs IRQ-LIST <br/> IRQ-LIST affect by commands <br/> -U, --no_uthreads Operations will not affect user threads <br/> -K, --no_kthreads Operations will not affect kernel threads <br/> -C, --affect_children <br/> Operation will affect children threads <br/> -G, --cgroups Display the processes with the type of cgroups they <br/> are in <br/> -z, --spaced Display spaced view for cgroups</p>  </dd> 
+<dt><b>tuna show_irqs</b></dt> 
+<dd>usage: tuna-cmd.py show_irqs [-h] [-c CPU-LIST | -N | -S CPU-SOCKET-LIST] <br/> [-q IRQ-LIST] <p>Show IRQ list</p> <p>optional arguments: <br/> -h, --help show this help message and exit <br/> -c CPU-LIST, --cpus CPU-LIST <br/> CPU-LIST affected by commands <br/> -N, --nohz_full CPUs in nohz_full kernel command line will be affected <br/> by operations <br/> -S CPU-SOCKET-LIST, --sockets CPU-SOCKET-LIST <br/> CPU-SOCKET-LIST affected by commands <br/> -q IRQ-LIST, --irqs IRQ-LIST <br/> IRQ-LIST affect by commands</p>  </dd> 
+<dt><b>tuna show_configs</b></dt> 
+<dd>usage: tuna-cmd.py show_configs [-h] <p>List preloaded profiles</p> <p>optional arguments: <br/> -h, --help show this help message and exit</p>  </dd> 
+<dt><b> tuna what_is</b></dt> 
+<dd>usage: tuna-cmd.py what_is [-h] THREAD-LIST <p>Provides help about selected entities</p> <p>positional arguments: <br/> THREAD-LIST THREAD-LIST affected by commands</p> <p>optional arguments: <br/> -h, --help show this help message and exit</p> </dd> 
+<dt><b> tuna gui</b></dt> 
+<dd>usage: tuna-cmd.py gui [-h] [-d] [-R MSEC] <br/> [-c CPU-LIST | -N | -S CPU-SOCKET-LIST] [-U] [-K] <p>Start the GUI</p> <p>optional arguments: <br/> -h, --help show this help message and exit <br/> -d, --disable_perf Explicitly disable usage of perf in GUI for process <br/> view <br/> -R MSEC, --refresh MSEC <br/> Refresh the GUI every MSEC milliseconds <br/> -c CPU-LIST, --cpus CPU-LIST <br/> CPU-LIST affected by commands <br/> -N, --nohz_full CPUs in nohz_full kernel command line will be affected <br/> by operations <br/> -S CPU-SOCKET-LIST, --sockets CPU-SOCKET-LIST <br/> CPU-SOCKET-LIST affected by commands <br/> -U, --no_uthreads Operations will not affect user threads <br/> -K, --no_kthreads Operations will not affect kernel threads</p> </dd>
+</dl>
+<dl> 
+<dt><i>Modifiers</i></dt> 
+
+</dl>
+<dl> 
+<dt><b>-c</b>, <b>--cpus</b>=<i>CPU-LIST</i></dt> 
+<dd>CPU-LIST affected by commands. Requires a CPU number, a range, or a comma-separated list of CPU numbers.</dd> 
+<dt><b>-S</b>, <b>--sockets</b>=<i>CPU-SOCKET-LIST</i></dt> 
+<dd>CPU-SOCKET-LIST affected by commands. Requires a socket number or a comma-separated list of socket numbers.</dd> 
+<dt><b>-t</b>, <b>--threads</b>=<i>THREAD-LIST</i></dt> 
+<dd>THREAD-LIST affected by commands. Requires a thread number or thread name, or a comma-separated list of thread numbers and/or names. Thread names may contain wildcards. Be sure to quote or escape any wildcard specifications.</dd>
+</dl> <h2>USAGE EXAMPLES</h2>
 <p>If for instance the Ethernet NICs have multiple queues for both receive and transmit, each with its own IRQ, the Ethernet IRQs can be associated with a CPU socket:</p>
-<dl>
-<dt><code>tuna -S 2 -i -q &#8216;eth*&#8217; -x</code></dt>
-<dd>Move everything off the CPUs in socket 2, then spread the IRQs for the Ethernet devices across those same CPUs. </dd>
+<dl> 
+<dt><b>tuna isolate -S 2</b></dt> 
+ 
+<dt><b>tuna spread -q 'eth*' -S 2</b></dt> 
+<dd> <p>Move everything off the CPUs in socket 2, then spread the IRQs for the Ethernet devices across those same CPUs.</p> </dd>
 </dl>
