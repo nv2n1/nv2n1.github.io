@@ -7,16 +7,11 @@ url: "/docs/linux/man/3-unicode_default_chset/"
 description: "unicode_default_chset, unicode_locale_chset – return the system character set name"
 ---
 
-<p>unicode_default_chset, unicode_locale_chset &#8211; return the system character set name</p>
-<h2>Synopsis</h2>
+<p>unicode_default_chset, unicode_locale_chset – return the system character set name</p> <h2>SYNOPSIS</h2>
 <pre><code>#include &lt;courier-unicode.h&gt;
 const char *unicode_default_chset(void);
-const char *unicode_locale_chset(void);</code></pre>
-<h2>Description</h2>
-<p><code>unicode_default_chset</code>() returns the name of the system environment character set (usually &#8220;nl_langinfo(CODESET)&#8221;, or from some suitable environment variable). <code>unicode_locale_chset</code>() returns the name of the current application locale&#8217;s character set.</p>
-<h2>See Also</h2>
-<p><code><a href="/docs/linux/man/7-courier-unicode/">courier-unicode</a></code>(7), <code><a href="/docs/linux/man/3-unicode_convert_tocase/">unicode_convert_tocase</a></code>(3).</p>
-<h2>Author</h2>
-<p><code>Sam Varshavchik</code></p>
-<dl>
-<dd>Author</dd></dl>
+const char *unicode_locale_chset(void);</code></pre><h2>DESCRIPTION</h2>
+<p><b>unicode_default_chset</b>() returns the name of the system environment character set (usually “nl_langinfo(CODESET)”, or from some suitable environment variable). <b>unicode_locale_chset</b>() returns the name of the current application locale's character set.</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/7-courier-unicode/">courier-unicode</a></b>(7), <b><a href="/docs/linux/man/3-unicode_convert_tocase/">unicode_convert_tocase</a></b>(3).</p> <h2>AUTHOR</h2>
+<p><b>Sam Varshavchik</b></p>
+<p>Author</p>

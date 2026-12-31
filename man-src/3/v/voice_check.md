@@ -7,14 +7,10 @@ url: "/docs/linux/man/3-voice_check/"
 description: "voice_check – Checks whether a voice is currently allocated. Allegro game programming library."
 ---
 
-<p>voice_check &#8211; Checks whether a voice is currently allocated. Allegro game programming library.</p>
-<h2>Synopsis</h2>
+<p>voice_check – Checks whether a voice is currently allocated. Allegro game programming library.</p> <h2>SYNOPSIS</h2>
 <pre><code>#include &lt;allegro.h&gt;
-</code></pre>
-<p> <code>SAMPLE *voice_check(int voice);</code></p>
-<h2>Description</h2>
-<p>Checks whether a voice is currently allocated.</p>
-<h2>Return Value</h2>
-<p>Returns a pointer to the sample that the voice is using, or NULL if the voice is inactive (ie. it has been deallocated, or the release_voice() function has been called and the sample has then finished playing). </p>
-<h2>See Also</h2>
-<p><code><a href="/docs/linux/man/3-allocate_voice/">allocate_voice</a></code>(3), <code>voice_start</code>(3), <code>voice_get_position</code>(3) </p>
+SAMPLE *voice_check(int voice);</code></pre><h2>DESCRIPTION</h2>
+<p>Checks whether a voice is currently allocated.</p> <h2>RETURN VALUE</h2>
+<p>Returns a pointer to the sample that the voice is using, or NULL if the voice is inactive (ie. it has been deallocated, or the release_voice() function has been called and the sample has then finished playing).</p>
+ <h2>SEE ALSO</h2>
+<p><b>allocate_voice</b>(3alleg4), <b>voice_start</b>(3alleg4), <b>voice_get_position</b>(3alleg4)</p>
