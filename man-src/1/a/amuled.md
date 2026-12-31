@@ -5,52 +5,45 @@ name: "amuled"
 section: "1"
 letter: "a"
 url: "/docs/linux/man/1-amuled/"
-description: "amuled – the all-platform eMule p2p client – daemonized version"
+description: "amuled – the all-platform eMule p2p client - daemonized version"
 ---
 
-<p> amuled &#8211; the all-platform eMule p2p client &#8211; daemonized version </p>
-<h2>SYNOPSIS</h2>
-<p> [<code>-c</code> <i>&lt;path&gt;</i>] _untranslated<code>[</code>-f<code>]</code> [<code>-p</code> <i>&lt;path&gt;</i>] _untranslated<code>[</code>-e<code>]</code> _untranslated<code>[</code>-o<code>]</code> _untranslated<code>[</code>-r<code>]</code> [<code>-w</code> <i>&lt;path&gt;</i>] _untranslated<code>[</code>-d<code>]</code> _untranslated<code>[</code>-i<code>]</code> [<code>-t</code> <i>&lt;num&gt;</i>] [<i>eD2k-link</i>] </p>
-<p> _untranslated<code>[</code>-v<code>]</code> </p>
-<p> _untranslated<code>[</code>-h<code>]</code></p>
-<h2>DESCRIPTION</h2>
-<dl>
-<dt><code>[ -c</code> <i>&lt;path&gt;</i>, <code>--config-dir</code>=<i>&lt;path&gt;</i> <code>]</code></dt>
-<dd> Read config from <i>&lt;path&gt;</i> instead of home</dd>
-<dd> Forks to background.</dd>
-<dt><code>[ -p</code> <i>&lt;path&gt;</i>, <code>--pid-file</code>=<i>&lt;path&gt;</i> <code>]</code></dt>
-<dd> After fork, create a pid-file in the <i>&lt;path&gt;</i>. <i>&lt;path&gt;</i> has to contain the filename.</dd>
-<dd> Configure EC (External Connections).</dd>
-<dd> Prints log messages to stdout.</dd>
-<dd> Resets config to default values.</dd>
-<dt><code>[ -w</code> <i>&lt;path&gt;</i>, <code>--use-amuleweb</code>=<i>&lt;path&gt;</i> <code>]</code></dt>
-<dd> Specify location of amuleweb binary to <i>&lt;path&gt;</i>.</dd>
-<dd> Does not handle fatal exception.</dd>
-<dd> Does not disable stdin.</dd>
-<dt><code>[ -t</code>, <code>--category</code>=<i>&lt;num&gt;</i> <code>]</code></dt>
-<dd> Set category for passed eD2k links to <i>&lt;num&gt;</i></dd>
-<dd> Displays the current version number.</dd>
-<dd> Prints a short usage description.</dd>
-<dt><code>[ eD2k-link ]</code></dt>
-<dd> Adds an eD2k-link to the core.</dd></dl>
-<p> The eD2k link to be added can be:</p>
-<dl>
-<dl>
-<dt>&bull;</dt>
-<dd> a file link (ed2k://|file|&#8230;), it will be added to the download queue;</dd>
-<dt>&bull;</dt>
-<dd> a server link (ed2k://|server|&#8230;), it will be added to the server list;</dd>
-<dt>&bull;</dt>
-<dd> a serverlist link, in which case all servers in the list will be added to the server list;</dd>
-<dt>&bull;</dt>
-<dd> a magnet link.</dd></dl>
+<p>amuled – the all-platform eMule p2p client - daemonized version</p> <h2>SYNOPSIS</h2>
+<p>amuled [-c &lt;path&gt;] [-f] [-p &lt;path&gt;] [-e] [-o] [-r] [--configure-autostart &lt;on|off&gt;] [-w &lt;path&gt;] [-d] [-i] [-t &lt;num&gt;] [eD2k-link]</p><p>amuled [-v]</p><p>amuled [-h]</p><h2>DESCRIPTION</h2>
+<dl> 
+<dt><b>[ -c</b> <i>&lt;path&gt;</i>, <b>--config-dir</b>=<i>&lt;path&gt;</i> <b>]</b></dt> 
+<dd>Read config from <i>&lt;path&gt;</i> instead of home</dd> 
+<dt><b>[ -f, <b>--full-daemon ]</b></b></dt> 
+<dd>Forks to background.</dd> 
+<dt><b>[ -p</b> <i>&lt;path&gt;</i>, <b>--pid-file</b>=<i>&lt;path&gt;</i> <b>]</b></dt> 
+<dd>After fork, create a pid-file in the <i>&lt;path&gt;</i>. <i>&lt;path&gt;</i> has to contain the filename.</dd> 
+<dt><b>[ -e, <b>--ec-config ]</b></b></dt> 
+<dd>Configure EC (External Connections).</dd> 
+<dt><b>[ -o, <b>--log-stdout ]</b></b></dt> 
+<dd>Prints log messages to stdout.</dd> 
+<dt><b>[ -r, <b>--reset-config ]</b></b></dt> 
+<dd>Resets config to default values.</dd> 
+<dt><b>[ --configure-autostart=<i>&lt;on|off&gt;</i> <b>]</b></b></dt> 
+<dd>Enable or disable starting amuled on user login, then exit. The OS-specific store is selected automatically: Windows registry Run key, macOS LaunchAgent, Linux XDG <i>.desktop</i> autostart entry.</dd> 
+<dt><b>[ -w</b> <i>&lt;path&gt;</i>, <b>--use-amuleweb</b>=<i>&lt;path&gt;</i> <b>]</b></dt> 
+<dd>Specify location of amuleweb binary to <i>&lt;path&gt;</i>.</dd> 
+<dt><b>[ -d, <b>--disable-fatal ]</b></b></dt> 
+<dd>Don't catch fatal exceptions and don't block exit on assertions. Useful for headless / supervised setups (systemd, watchdog scripts) where the otherwise-modal assertion dialog prevents auto-restart.</dd> 
+<dt><b>[ -i, <b>--enable-stdin ]</b></b></dt> 
+<dd>Does not disable stdin.</dd> 
+<dt><b>[ -t</b> <i>&lt;num&gt;</i>, <b>--category</b>=<i>&lt;num&gt;</i> <b>]</b></dt> 
+<dd>Set category for passed eD2k links to <i>&lt;num&gt;</i></dd> 
+<dt><b>[ -v, <b>--version ]</b></b></dt> 
+<dd>Displays the current version number.</dd> 
+<dt><b>[ -h, <b>--help ]</b></b></dt> 
+<dd>Prints a short usage description.</dd> 
+<dt><b>[ eD2k-link ]</b></dt> 
+<dd>Adds an eD2k-link to the core.</dd>
 </dl>
-<h2>FILES</h2>
-<p> ~/.aMule/*</p>
-<h2>REPORTING BUGS</h2>
-<p> Please report bugs either on our forum (<i><a rel="nofollow" href="http://forum.amule.org/">http://forum.amule.org/</a></i>), or in our bugtracker (<i><a href="http://bugs.amule.org/">http://bugs.amule.org/</a></i>). Please do not report bugs in e-mail, neither to our mailing list nor directly to any team member.</p>
-<h2>COPYRIGHT</h2>
-<p> aMule and all of its related utilities are distributed under the GNU General Public License.</p>
-<h2>SEE ALSO</h2>
-<h2>AUTHOR</h2>
-<p> This manpage was written by Vollstrecker &lt;amule [at] vollstreckernet.de&gt; </p>
+<p>The eD2k link to be added can be:</p> <ul> <li>a file link (ed2k://|file|...), it will be added to the download queue;</li> <li>a server link (ed2k://|server|...), it will be added to the server list;</li> <li>a serverlist link, in which case all servers in the list will be added to the server list;</li> <li>a magnet link.</li>
+</ul> <h2>FILES</h2>
+<p>~/.aMule/*</p> <h2>REPORTING BUGS</h2>
+<p>Please report bugs either on our forum (<i>https://github.com/amule-org/amule/discussions</i>), or in our bugtracker (<i>https://github.com/amule-org/amule/issues</i>). Please do not report bugs in e-mail, neither to our mailing list nor directly to any team member.</p> <h2>COPYRIGHT</h2>
+<p>aMule and all of its related utilities are distributed under the GNU General Public License.</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-alcc/">alcc</a>(1), <b><a href="/docs/linux/man/1-amule/">amule</a></b>(1), <b><a href="/docs/linux/man/1-amulecmd/">amulecmd</a></b>(1), <b><a href="/docs/linux/man/1-amulegui/">amulegui</a></b>(1), <b><a href="/docs/linux/man/1-amuleweb/">amuleweb</a></b>(1), <b><a href="/docs/linux/man/1-cas/">cas</a></b>(1), <b><a href="/docs/linux/man/1-ed2k/">ed2k</a></b>(1)</b></p> <h2>AUTHOR</h2>
+<p>This manpage was written by Vollstrecker &lt;amule@vollstreckernet.de&gt;</p>

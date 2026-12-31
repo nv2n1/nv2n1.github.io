@@ -206,22 +206,22 @@
 {"id": 291080, "section": "1", "name": "aa-enabled", "url": "/docs/linux/man/1-aa-enabled/", "title": "aa-enabled(1)", "description": "aa-enabled – test whether AppArmor is enabled"}
 {"id": 291081, "section": "1", "name": "aa-exec", "url": "/docs/linux/man/1-aa-exec/", "title": "aa-exec(1)", "description": "aa-exec – confine a program with the specified AppArmor profile"}
 {"id": 291082, "section": "1", "name": "aa-features-abi", "url": "/docs/linux/man/1-aa-features-abi/", "title": "aa-features-abi(1)", "description": "aa-features-abi – Extract, validate and manipulate AppArmor feature abis"}
-{"id": 291083, "section": "1", "name": "aa", "url": "/docs/linux/man/1-aa/", "title": "aa(1)", "description": "aa, autoarchive – simple backup utility"}
+{"id": 291083, "section": "1", "name": "aa", "url": "/docs/linux/man/1-aa/", "title": "aa(1)", "description": "aa – astronomical almanac - calculate planet and star positions"}
 {"id": 291084, "section": "1", "name": "aafire", "url": "/docs/linux/man/1-aafire/", "title": "aafire(1)", "description": "aafire, aainfo, aasavefont, aatest – aalib example programs"}
 {"id": 291108, "section": "1", "name": "aaxine", "url": "/docs/linux/man/1-aaxine/", "title": "aaxine(1)", "description": "aaxine – an ASCII art video player"}
 {"id": 291109, "section": "1", "name": "ab", "url": "/docs/linux/man/1-ab/", "title": "ab(1)", "description": "ab – Apache HTTP server benchmarking tool"}
 {"id": 291110, "section": "1", "name": "abc", "url": "/docs/linux/man/1-abc/", "title": "abc(1)", "description": "abc – sequential logic synthesis and formal verification"}
 {"id": 291111, "section": "1", "name": "abc2abc", "url": "/docs/linux/man/1-abc2abc/", "title": "abc2abc(1)", "description": "abc2abc – a simple abc checker/re-formatter/transposer"}
-{"id": 291112, "section": "1", "name": "abc2ly", "url": "/docs/linux/man/1-abc2ly/", "title": "abc2ly(1)", "description": "abc2ly – manual page for abc2ly (LilyPond) 2.12.2"}
+{"id": 291112, "section": "1", "name": "abc2ly", "url": "/docs/linux/man/1-abc2ly/", "title": "abc2ly(1)", "description": "abc2ly – manual page for abc2ly (LilyPond) 2.24.4"}
 {"id": 291113, "section": "1", "name": "abc2midi", "url": "/docs/linux/man/1-abc2midi/", "title": "abc2midi(1)", "description": "abc2midi – converts abc file to MIDI file(s)"}
-{"id": 291114, "section": "1", "name": "abcde", "url": "/docs/linux/man/1-abcde/", "title": "abcde(1)", "description": "abcde – Grab an entire CD and compress it to Ogg/Vorbis, MP3, FLAC, Ogg/Speex and/or MPP/MP+(Musepack) format."}
+{"id": 291114, "section": "1", "name": "abcde", "url": "/docs/linux/man/1-abcde/", "title": "abcde(1)", "description": "abcde – Grab an entire CD and compress it to Ogg/Vorbis, MP3, FLAC, Ogg/Speex, AAC, WavPack, Monkey's Audio (ape), MPP/MP+(Musepack), True Audio (tta), MP2 format and/or AIFF (Audio Interchange File Format)."}
 {"id": 291115, "section": "1", "name": "abduco", "url": "/docs/linux/man/1-abduco/", "title": "abduco(1)", "description": "abduco – terminal session manager"}
 {"id": 291116, "section": "1", "name": "abicompat", "url": "/docs/linux/man/1-abicompat/", "title": "abicompat(1)", "description": "abicompat – check ABI compatibility"}
 {"id": 291117, "section": "1", "name": "abidiff", "url": "/docs/linux/man/1-abidiff/", "title": "abidiff(1)", "description": "abidiff – compare ABIs of ELF files"}
 {"id": 291118, "section": "1", "name": "abidw", "url": "/docs/linux/man/1-abidw/", "title": "abidw(1)", "description": "abidw – serialize the ABI of an ELF file"}
 {"id": 291119, "section": "1", "name": "abilint", "url": "/docs/linux/man/1-abilint/", "title": "abilint(1)", "description": "abilint – validate an abigail ABI representation"}
 {"id": 291120, "section": "1", "name": "abipkgdiff", "url": "/docs/linux/man/1-abipkgdiff/", "title": "abipkgdiff(1)", "description": "abipkgdiff – compare ABIs of ELF files in software packages"}
-{"id": 291121, "section": "1", "name": "abiword", "url": "/docs/linux/man/1-abiword/", "title": "abiword(1)", "description": "abiword — flexible cross-platform word processor"}
+{"id": 291121, "section": "1", "name": "abiword", "url": "/docs/linux/man/1-abiword/", "title": "abiword(1)", "description": "abiword – flexible cross-platform word processor"}
 {"id": 291122, "section": "1", "name": "abook", "url": "/docs/linux/man/1-abook/", "title": "abook(1)", "description": "abook – text-based address book program"}
 {"id": 291123, "section": "1", "name": "abrt-action-analyze-backtrace", "url": "/docs/linux/man/1-abrt-action-analyze-backtrace/", "title": "abrt-action-analyze-backtrace(1)", "description": ""}
 {"id": 291124, "section": "1", "name": "abrt-action-analyze-c", "url": "/docs/linux/man/1-abrt-action-analyze-c/", "title": "abrt-action-analyze-c(1)", "description": ""}
@@ -302,7 +302,7 @@
 {"id": 291203, "section": "1", "name": "aecho", "url": "/docs/linux/man/1-aecho/", "title": "aecho(1)", "description": "aecho – send AppleTalk Echo Protocol packets to network hosts"}
 {"id": 291204, "section": "1", "name": "aespipe", "url": "/docs/linux/man/1-aespipe/", "title": "aespipe(1)", "description": "aespipe – AES encrypting or decrypting pipe"}
 {"id": 291205, "section": "1", "name": "afcat", "url": "/docs/linux/man/1-afcat/", "title": "afcat(1)", "description": "afcat – Output contents of an image file to stdout."}
-{"id": 291206, "section": "1", "name": "affcat", "url": "/docs/linux/man/1-affcat/", "title": "affcat(1)", "description": "afcat – Output contents of an image file to stdout."}
+{"id": 291206, "section": "1", "name": "affcat", "url": "/docs/linux/man/1-affcat/", "title": "affcat(1)", "description": "affcat – Output contents of an image file to stdout."}
 {"id": 291207, "section": "1", "name": "afile", "url": "/docs/linux/man/1-afile/", "title": "afile(1)", "description": "afile – display type and creator of Apple Macintosh files (netatalk format)"}
 {"id": 291208, "section": "1", "name": "afm2afm", "url": "/docs/linux/man/1-afm2afm/", "title": "afm2afm(1)", "description": "afm2afm – reencode an afm file"}
 {"id": 291209, "section": "1", "name": "afm2pl", "url": "/docs/linux/man/1-afm2pl/", "title": "afm2pl(1)", "description": "afm2pl – convert AFM font metrics to TeX pl font metrics"}
@@ -312,7 +312,7 @@
 {"id": 291213, "section": "1", "name": "afpcmd", "url": "/docs/linux/man/1-afpcmd/", "title": "afpcmd(1)", "description": "afpcmd – Transfer files over the networking using the Apple Filing Protocol (AFP)"}
 {"id": 291214, "section": "1", "name": "afpfsd", "url": "/docs/linux/man/1-afpfsd/", "title": "afpfsd(1)", "description": "afpfsd – Daemon to manage AFP sessions for the afpfs-ng FUSE client."}
 {"id": 291215, "section": "1", "name": "afpgetstatus", "url": "/docs/linux/man/1-afpgetstatus/", "title": "afpgetstatus(1)", "description": "afpgetstatus – Get simple status information from an AFP server without logging into it."}
-{"id": 291216, "section": "1", "name": "afppasswd", "url": "/docs/linux/man/1-afppasswd/", "title": "afppasswd(1)", "description": "afppasswd – netatalk password maintenance utility"}
+{"id": 291216, "section": "1", "name": "afppasswd", "url": "/docs/linux/man/1-afppasswd/", "title": "afppasswd(1)", "description": "afppasswd – AFP password maintenance utility"}
 {"id": 291217, "section": "1", "name": "afs5log", "url": "/docs/linux/man/1-afs5log/", "title": "afs5log(1)", "description": "afs5log – AFS token initializer"}
 {"id": 291218, "section": "1", "name": "afslog", "url": "/docs/linux/man/1-afslog/", "title": "afslog(1)", "description": "afslog – obtain AFS tokens"}
 {"id": 291219, "section": "1", "name": "agedu", "url": "/docs/linux/man/1-agedu/", "title": "agedu(1)", "description": "agedu – correlate disk usage with last-access times to identify large and disused data"}
@@ -320,7 +320,7 @@
 {"id": 291221, "section": "1", "name": "aggregate-ios", "url": "/docs/linux/man/1-aggregate-ios/", "title": "aggregate-ios(1)", "description": "aggregate-ios – optimise a concatenated set of cisco/IOS prefix filters to help make them nice and short."}
 {"id": 291222, "section": "1", "name": "aggregate", "url": "/docs/linux/man/1-aggregate/", "title": "aggregate(1)", "description": "aggregate – optimise a list of route prefixes to help make nice short filters"}
 {"id": 291223, "section": "1", "name": "agmrancid", "url": "/docs/linux/man/1-agmrancid/", "title": "agmrancid(1)", "description": "rancid – Cisco configuration filter"}
-{"id": 291224, "section": "1", "name": "agrep", "url": "/docs/linux/man/1-agrep/", "title": "agrep(1)", "description": "agrep – print lines approximately matching a pattern"}
+{"id": 291224, "section": "1", "name": "agrep", "url": "/docs/linux/man/1-agrep/", "title": "agrep(1)", "description": "agrep – search a file for a string or regular expression, with approximate matching capabilities"}
 {"id": 291225, "section": "1", "name": "aide", "url": "/docs/linux/man/1-aide/", "title": "aide(1)", "description": "aide – Advanced Intrusion Detection Environment"}
 {"id": 291226, "section": "1", "name": "airbase-ng", "url": "/docs/linux/man/1-airbase-ng/", "title": "airbase-ng(1)", "description": "airbase-ng – multi-purpose tool aimed at attacking clients as opposed to the Access Point (AP) itself"}
 {"id": 291227, "section": "1", "name": "aircrack-ng", "url": "/docs/linux/man/1-aircrack-ng/", "title": "aircrack-ng(1)", "description": "aircrack-ng – a 802.11 WEP / WPA-PSK key cracker"}
@@ -349,7 +349,7 @@
 {"id": 291250, "section": "1", "name": "alcc", "url": "/docs/linux/man/1-alcc/", "title": "alcc(1)", "description": "alcc – text based eD2k links calculator for aMule"}
 {"id": 291251, "section": "1", "name": "aldo", "url": "/docs/linux/man/1-aldo/", "title": "aldo(1)", "description": "aldo – A fully console morse code trainer written in ISO C++."}
 {"id": 291252, "section": "1", "name": "ale", "url": "/docs/linux/man/1-ale/", "title": "ale(1)", "description": "ale – a synthetic capture engine and renderer"}
-{"id": 291253, "section": "1", "name": "alembic", "url": "/docs/linux/man/1-alembic/", "title": "alembic(1)", "description": "alembic – manual page for alembic 0.8.7"}
+{"id": 291253, "section": "1", "name": "alembic", "url": "/docs/linux/man/1-alembic/", "title": "alembic(1)", "description": "alembic – lightweight database migration tool for usage with the SQLAlchemy"}
 {"id": 291254, "section": "1", "name": "aleph", "url": "/docs/linux/man/1-aleph/", "title": "aleph(1)", "description": "aleph – extended Unicode TeX"}
 {"id": 291255, "section": "1", "name": "alevt-cap", "url": "/docs/linux/man/1-alevt-cap/", "title": "alevt-cap(1)", "description": "alevt-cap – capture teletext windows."}
 {"id": 291256, "section": "1", "name": "alevt-date", "url": "/docs/linux/man/1-alevt-date/", "title": "alevt-date(1)", "description": "alevt-date – print out UTC date."}
@@ -386,12 +386,12 @@
 {"id": 291311, "section": "1", "name": "amqp-delete-queue", "url": "/docs/linux/man/1-amqp-delete-queue/", "title": "amqp-delete-queue(1)", "description": "amqp-delete-queue – Delete a queue from an AMQP server"}
 {"id": 291312, "section": "1", "name": "amqp-get", "url": "/docs/linux/man/1-amqp-get/", "title": "amqp-get(1)", "description": "amqp-get – Get a message from a queue on an AMQP server"}
 {"id": 291313, "section": "1", "name": "amqp-publish", "url": "/docs/linux/man/1-amqp-publish/", "title": "amqp-publish(1)", "description": "amqp-publish – Publish a message on an AMQP server"}
-{"id": 291314, "section": "1", "name": "amstex", "url": "/docs/linux/man/1-amstex/", "title": "amstex(1)", "description": "amstex – structured text formatting and typesetting"}
+{"id": 291314, "section": "1", "name": "amstex", "url": "/docs/linux/man/1-amstex/", "title": "amstex(1)", "description": "amstex – structured mathematical text formatting and typesetting"}
 {"id": 291315, "section": "1", "name": "amtterm", "url": "/docs/linux/man/1-amtterm/", "title": "amtterm(1)", "description": "amtterm – Intel AMT serial-over-lan (sol) client."}
 {"id": 291316, "section": "1", "name": "amttool", "url": "/docs/linux/man/1-amttool/", "title": "amttool(1)", "description": "amttool – remotely control Intel AMT managed machines."}
 {"id": 291317, "section": "1", "name": "amule", "url": "/docs/linux/man/1-amule/", "title": "amule(1)", "description": "amule – the all-platform eMule p2p client"}
 {"id": 291318, "section": "1", "name": "amulecmd", "url": "/docs/linux/man/1-amulecmd/", "title": "amulecmd(1)", "description": "amulecmd – Console-based program to control aMule"}
-{"id": 291319, "section": "1", "name": "amuled", "url": "/docs/linux/man/1-amuled/", "title": "amuled(1)", "description": "amuled – the all-platform eMule p2p client – daemonized version"}
+{"id": 291319, "section": "1", "name": "amuled", "url": "/docs/linux/man/1-amuled/", "title": "amuled(1)", "description": "amuled – the all-platform eMule p2p client - daemonized version"}
 {"id": 291320, "section": "1", "name": "amulegui", "url": "/docs/linux/man/1-amulegui/", "title": "amulegui(1)", "description": "amulegui – aMule control program with GUI"}
 {"id": 291321, "section": "1", "name": "amuleweb", "url": "/docs/linux/man/1-amuleweb/", "title": "amuleweb(1)", "description": "amuleweb – aMule web server"}
 {"id": 291322, "section": "1", "name": "and", "url": "/docs/linux/man/1-and/", "title": "and(1)", "description": ""}
@@ -417,7 +417,7 @@
 {"id": 291342, "section": "1", "name": "anxinfo", "url": "/docs/linux/man/1-anxinfo/", "title": "anxinfo(1)", "description": "anxinfo — Display information about annodexed media"}
 {"id": 291343, "section": "1", "name": "anxrip", "url": "/docs/linux/man/1-anxrip/", "title": "anxrip(1)", "description": "anxrip — Extract annotations and data tracks from annodexed media"}
 {"id": 291344, "section": "1", "name": "any2djvu", "url": "/docs/linux/man/1-any2djvu/", "title": "any2djvu(1)", "description": "any2djvu – Convert .ps/.ps.gz/.pdf to .djvu"}
-{"id": 291345, "section": "1", "name": "anyremote", "url": "/docs/linux/man/1-anyremote/", "title": "anyremote(1)", "description": ""}
+{"id": 291345, "section": "1", "name": "anyremote", "url": "/docs/linux/man/1-anyremote/", "title": "anyremote(1)", "description": "anyremote – control PC with Bluetooth/Wi-Fi cell phone"}
 {"id": 291346, "section": "1", "name": "anytermd", "url": "/docs/linux/man/1-anytermd/", "title": "anytermd(1)", "description": "anytermd – A terminal-emulating HTTP daemon"}
 {"id": 291347, "section": "1", "name": "anytopnm", "url": "/docs/linux/man/1-anytopnm/", "title": "anytopnm(1)", "description": "anytopnm – convert an arbitrary type of image file to PBM, PGM, or PPM"}
 {"id": 291348, "section": "1", "name": "aoss", "url": "/docs/linux/man/1-aoss/", "title": "aoss(1)", "description": "aoss – Wrapper script to facilitate use of the ALSA OSS compatibility library."}
@@ -427,7 +427,7 @@
 {"id": 291353, "section": "1", "name": "aplay", "url": "/docs/linux/man/1-aplay/", "title": "aplay(1)", "description": "arecord, aplay – command-line sound recorder and player for ALSA soundcard driver"}
 {"id": 291354, "section": "1", "name": "aplaymidi", "url": "/docs/linux/man/1-aplaymidi/", "title": "aplaymidi(1)", "description": "aplaymidi – play Standard MIDI Files"}
 {"id": 291355, "section": "1", "name": "apm_available", "url": "/docs/linux/man/1-apm_available/", "title": "apm_available(1)", "description": "apm_available – test whether APM subsystem is available"}
-{"id": 291356, "section": "1", "name": "apol", "url": "/docs/linux/man/1-apol/", "title": "apol(1)", "description": "apol – SELinux policy analysis tool"}
+{"id": 291356, "section": "1", "name": "apol", "url": "/docs/linux/man/1-apol/", "title": "apol(1)", "description": "apol – Graphical SELinux policy analysis tool"}
 {"id": 291357, "section": "1", "name": "apper", "url": "/docs/linux/man/1-apper/", "title": "apper(1)", "description": "apper – An application and package manager using PackageKit"}
 {"id": 291358, "section": "1", "name": "apple_cp", "url": "/docs/linux/man/1-apple_cp/", "title": "apple_cp(1)", "description": "apple_cp – Do an apple copy, copying file metadata and the resource fork as well"}
 {"id": 291359, "section": "1", "name": "apple_mv", "url": "/docs/linux/man/1-apple_mv/", "title": "apple_mv(1)", "description": "apple_mv – Do an apple move, moving metadata and the resource fork as well"}
