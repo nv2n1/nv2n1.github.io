@@ -5,158 +5,149 @@ name: "ncmpc"
 section: "1"
 letter: "n"
 url: "/docs/linux/man/1-ncmpc/"
-description: "ncmpc – curses Music Player Daemon (MPD) client."
+description: "ncmpc – ncmpc Documentation"
 ---
 
-<p> ncmpc &#8211; curses Music Player Daemon (MPD) client.</p>
-<h2>SYNOPSIS</h2>
-<p> <code>ncmpc</code> [options]</p>
-<h2>DESCRIPTION</h2>
-<p> ncmpc is a client for MPD, the Music Player Daemon. ncmpc connects to a MPD running on a machine on the local network. </p>
-<p> By default, ncmpc connects to localhost:6600. This can be changed either at compile-time, or by exporting the MPD_HOST and MPD_PORT environment variables, or by the command line options --host and --port. </p>
-<p> $ ncmpc --host=musicserver --port=44000 </p>
-<p> To use a password with mpd, set MPD_HOST to password [at] host or use the command line option --password. Values from the command line overrides values from the environment. </p>
-<p> Read more about MPD on <a rel="nofollow" href="http://www.musicpd.org">http://www.musicpd.org</a> </p>
-<h2>OPTIONS</h2>
-<dl>
-<dt><code>-?, --help</code></dt>
-<dd> Display help.</dd>
-<dt><code>-V, --version</code></dt>
-<dd> Display version information.</dd>
-<dt><code>-c, --colors</code></dt>
-<dd> Enable colors.</dd>
-<dt><code>-C, --no-colors</code></dt>
-<dd> Disable colors.</dd>
-<dt><code>-e, --exit</code></dt>
-<dd> Exit on connection errors. The default is to reconnect.</dd>
-<dt><code>-h, --host=HOSTNAME</code></dt>
-<dd> Specify MPD host.</dd>
-<dt><code>-p, --port=PORT</code></dt>
-<dd> Connect to server on PORT.</dd>
-<dt><code>-P, --password=PASSWORD</code></dt>
-<dd> Use password when connecting.</dd>
-<dt><code>-f, --config=FILE</code></dt>
-<dd> Read configuration from file.</dd>
-<dt><code>-k, --key-file=FILE</code></dt>
-<dd> Read key bindings from FILE.</dd>
-<dt><code>-P, --no-splash=FILE</code></dt>
-<dd> Disable the splash screen.</dd>
-<dt>Mandatory or optional arguments to long options are also mandatory or optional for any corresponding short options.</dt>
-</dl>
-<h2>CONFIGURATION</h2>
-<p> When ncmpc start it tries to read user setting from the ~/.ncmpc/config. If no user configuration is found ncmpc tries to load global settings from $SYSCONFDIR/ncmpc/config (the actual path is displayed on the help screen). An example configuration file (config.sample) should be provided with ncmpc. </p>
-<h3>Connection</h3>
-<dl>
-<dt><code>host = HOST</code></dt>
-<dd> Connect to mpd running on specified host</dd>
-<dt><code>port = PORT</code></dt>
-<dd> Connect to mpd on the specified port</dd>
-<dt><code>password = PASSWORD</code></dt>
-<dd> Connect to mpd using the specified password.</dd></dl>
-<h3>Interface</h3>
-<dl>
-<dt><code>enable-mouse = yes|no</code></dt>
-<dd> Enable mouse support (if enabled at compile time).</dd>
-<dt><code>screen-list = SCREEN1 SCREEN2&#8230;</code></dt>
-<dd> A list of screens to cycle through when using the previous/next screen commands. Valid choices, if enabled at compile time, are playlist, browse, artist, help, search, song, keydef, lyrics, and outputs.</dd>
-<dt><code>search-mode = MODE</code></dt>
-<dd> Default search mode for the search screen. The mode is an integer index, with 0 for title, 1 for artist, 2 for album, 3 for filename, and 4 for artist+title.</dd>
-<dt><code>auto-center = yes|no</code></dt>
-<dd> Enable/disable auto center mode. When auto center mode is enabled ncmpc centers the current track in the playlist window.</dd>
-<dt><code>scroll-offset = NUM</code></dt>
-<dd> Keep at least NUM lines above and below the cursor on list windows, if possible.</dd>
-<dt><code>find-show-last = yes|no</code></dt>
-<dd> Show the most recent query instead of a blank line for a find.</dd>
-<dt><code>find-wrap = yes|no</code></dt>
-<dd> Wrapped find mode.</dd>
-<dt><code>wrap-around = yes|no</code></dt>
-<dd> Wrapped cursor movement.</dd>
-<dt><code>bell-on-wrap = yes|no</code></dt>
-<dd> Ring bell when find wraps around.</dd>
-<dt><code>audible-bell = yes|no</code></dt>
-<dd> Sound audible bell on alerts.</dd>
-<dt><code>visible-bell = yes|no</code></dt>
-<dd> Visible bell on alerts.</dd>
-<dt><code>crossfade-time = CROSSFADE TIME</code></dt>
-<dd> Default crossfade time in seconds</dd>
-<dt><code>seek-time = NUM</code></dt>
-<dd> Seek forward/backward by NUM seconds.</dd>
-<dt><code>lyrics-timeout = NUM</code></dt>
-<dd> Quits downloading lyrics of a song after the timeout of NUM seconds is reached.</dd>
-<dt><code>jump-prefix-only = yes|no</code></dt>
-<dd> When using the jump command, search for the prefix of an entry. That means typing &quot;m&quot; will start to the first entry which begins with &quot;m&quot;.</dd></dl>
-<h3>Display</h3>
-<dl>
-<dt><code>welcome-screen-list = yes|no</code></dt>
-<dd> Show a list of the screens in the top line on startup.</dd>
-<dt><code>wide-cursor = yes|no</code></dt>
-<dd> Make the cursor as wide as the screen.</dd>
-<dt><code>hide-cursor = NUM</code></dt>
-<dd> Hide the playlist cursor after NUM seconds of inactivity.</dd>
-<dt><code>scroll = yes|no</code></dt>
-<dd> Scroll the title if it is too long for the screen.</dd>
-<dt><code>scroll-sep = STRING</code></dt>
-<dd> The separator to show at the end of the scrolling title.</dd>
-<dt><code>list-format = SONG FORMAT</code></dt>
-<dd> The format used to display songs in the main window.</dd>
-<dt><code>status-format = SONG FORMAT</code></dt>
-<dd> The format used to display songs on the status line.</dd>
-<dt><code>status-message-time = TIME</code></dt>
-<dd> The time, in seconds, for which status messages will be displayed.</dd>
-<dt><code>display-time = yes|no</code></dt>
-<dd> Display the time in the status bar when idle.</dd>
-<dt><code>timedisplay-type = elapsed/remaining</code></dt>
-<dd> Sets whether to display remaining or elapsed time in the status window. Default is elapsed.</dd>
-<dt><code>visible-bitrate = yes|no</code></dt>
-<dd> Show the bitrate in the status bar when playing a stream. <code></dd>
-<dt>set-xterm-title = yes|no</code></dt>
-<dd> Change the XTerm title (ncmpc will not restore the title).</dd>
-<dt><code>xterm-title-format = SONG FORMAT</code></dt>
-<dd> The format used to for the xterm title when ncmpc is playing.</dd></dl>
-<h3>Colors</h3>
-<dl>
-<dt><code>enable-colors = yes|no</code></dt>
-<dd> Enable/disable colors.</dd>
-<dt><code>color background = COLOR</code></dt>
-<dd> Set the background color. If the background color is assigned to the keyword <code>none</code>, ncmpc will not change the background color. Valid background colors are the base colors: black, red, green, yellow, blue, magenta, cyan and white.</dd>
-<dt><code>color title = TEXTCOLOR</code></dt>
-<dd> Set the text color for the title row. Possible text colors are the base colors plus grey, brightred, brightgreen, brightyellow, brightblue, brightmagenta, brightcyan and brightwhite.</dd>
-<dt><code>color title-bold = TEXTCOLOR</code></dt>
-<dd> Set the text color for the title row (the bold part).</dd>
-<dt><code>color line = TEXTCOLOR</code></dt>
-<dd> Set the color of the line on the second row.</dd>
-<dt><code>color line-flags = TEXTCOLOR</code></dt>
-<dd> Set the text color used to indicate mpd flags on the second row.</dd>
-<dt><code>color list = TEXTCOLOR</code></dt>
-<dd> Set the text color in the main area of ncmpc.</dd>
-<dt><code>color list-bold = TEXTCOLOR</code></dt>
-<dd> Set the bold text color in the main area of ncmpc.</dd>
-<dt><code>color progressbar = TEXTCOLOR</code></dt>
-<dd> Set the color of the progress indicator.</dd>
-<dt><code>color status-state = TEXTCOLOR</code></dt>
-<dd> Set the text color used to display mpd status in the status window.</dd>
-<dt><code>color status-song = TEXTCOLOR</code></dt>
-<dd> Set the text color used to display song names in the status window.</dd>
-<dt><code>color status-time = TEXTCOLOR</code></dt>
-<dd> Set the text color used to display time the status window.</dd>
-<dt><code>color alert = TEXTCOLOR</code></dt>
-<dd> Text color used to display alerts in the status window.</dd>
-<dt><code>colordef COLOR = R, G, B</code></dt>
-<dd> Redefine any of the base colors. The RGB values must be an integer value between 0 and 1000. <code>Note</code>: Only some terminals allow redefinitions of colors! </dd>
-</dl>
-<h2>KEYS</h2>
-<p> When ncmpc start it tries to read user key bindings from the ~/.ncmpc/keys file. If no user key bindings is found ncmpc tries to load global key bindings from $SYSCONFDIR/ncmpc/keys (the actual path is displayed on the help screen). </p>
-<p> You can view ncmpc&#8217;s key bindings by pressing &#8216;1&#8217; (help) when ncmpc is running. To edit key bindings use the key editor in ncmpc (press &#8216;K&#8217;).</p>
-<h2>SONG FORMAT</h2>
-<p> Format of song display for status and the list window. The metadata delimeters are: %name%, %artist%, %track%, %time%, %file%, %shortfile%. </p>
-<p> The [] operators is used to group output such that if no metadata delimeters are found or matched between &#8216;[&#8216; and &#8216;]&#8217;, then none of the characters between &#8216;[&#8216; and &#8216;]&#8217; are outputed. &#8216;&amp;&#8217; and &#8216;|&#8217; are logical operators for and and or. &#8216;#&#8217; is used to escape characters. </p>
-<p> Some useful examples for format are: </p>
-<p>&quot;%file%&quot;&nbsp; </p>
-<p> and </p>
-<p>&quot;[[%artist%&nbsp;&#8211;&nbsp;]%title%]|[%file]&quot;&nbsp;</p>
-<h2>BUGS</h2>
-<p> Report bugs on <a rel="nofollow" href="http://www.musicpd.org/mantis/">http://www.musicpd.org/mantis/</a></p>
-<h2>NOTE</h2>
-<p> Since MPD uses UTF-8, ncmpc needs to convert characters to the charset used by the local system. If you get character conversion errors when your running ncmpc you probably need to set up your locale. This is done by setting any of the LC_CTYPE, LANG or LC_ALL enviroment variables (LC_CTYPE only affects character handling). </p>
-<h2>SEE ALSO</h2>
-<p> <a href="/docs/linux/man/1-mpc/">mpc</a>(1), <a href="/docs/linux/man/1-mpd/">mpd</a>(1), <a href="/docs/linux/man/5-locale/">locale</a>(5), <a href="/docs/linux/man/7-locale/">locale</a>(7) </p>
+<p>ncmpc – ncmpc Documentation</p> <h2>DESCRIPTION</h2>
+<p>ncmpc is a command-line client for the Music Player Daemon &lt;http://www.musicpd.org/&gt; (MPD).</p>
+<p>By default, ncmpc connects to the local MPD instance. A different MPD instance can be selected using the command line options <b>--host</b> and <b>--port</b>, or by setting the environment variables <b>MPD_HOST</b> and <b>MPD_PORT</b>:</p> 
+<pre>ncmpc --host=musicserver --port=44000
+</pre>
+<p>You can connect to a &quot;local&quot; socket by setting the host to a file path (e.g. &quot;<b>/run/mpd/socket</b>&quot;). Abstract sockets can be used with a &quot;<b>@</b>&quot; prefix (e.g. &quot;<b>@mpd</b>&quot;).</p>
+<p>To use a password with MPD, set <b>MPD_HOST</b> to <b>password@host</b> or use the command line option <b>--password</b>. Values from the command line override values from the environment.</p> <h2>SYNOPSIS</h2>
+<pre><code>ncmpc [options]</code></pre><h2>OPTIONS</h2> <dl> 
+<dt><b>-?, --help</b></dt> 
+<dd>Display help.</dd>
+</dl><dl> 
+<dt><b>-V, --version</b></dt> 
+<dd>Display version information and build-time configuration.</dd>
+</dl><dl> 
+<dt><b>-c, --colors</b></dt> 
+<dd>Enable colors.</dd>
+</dl><dl> 
+<dt><b>-C, --no-colors</b></dt> 
+<dd>Disable colors.</dd>
+</dl><dl> 
+<dt><b>-m, --mouse</b></dt> 
+<dd>Enable mouse.</dd>
+</dl><dl> 
+<dt><b>--host=HOST</b></dt> 
+<dd>The MPD host to connect to.</dd>
+</dl><dl> 
+<dt><b>--port=PORT, -p PORT</b></dt> 
+<dd>The port to connect to.</dd>
+</dl><dl> 
+<dt><b>-P, --password=PASSWORD</b></dt> 
+<dd>Use password when connecting.</dd>
+</dl><dl> 
+<dt><b>-f, --config=FILE</b></dt> 
+<dd>Read configuration from file.</dd>
+</dl><dl> 
+<dt><b>-k, --key-file=FILE</b></dt> 
+<dd>Read key bindings from file.</dd>
+</dl><h2>CONFIGURATION</h2>
+<p>When ncmpc starts it tries to read the user's configuration file, <b>$XDG_CONFIG_HOME/ncmpc/config</b> (usually <b>~/.config/ncmpc/config</b>). If no user configuration file is found then ncmpc tries to load the global settings from <b>$SYSCONFDIR/ncmpc/config</b> (the actual path is displayed in the output of the <b>--version</b> option). An example configuration file (<b>config.sample</b>) is shipped with ncmpc.</p> <h3>Connection</h3>
+<p><b>host = HOST</b> - The MPD host to connect to.</p>
+<p><b>port = PORT</b> - The port to connect to.</p>
+<p><b>password = PASSWORD</b> - Use password when connecting.</p>
+<p><b>timeout = TIMEOUT</b> - Attempt to reconnect to mpd if a response to a command is not received within TIMEOUT seconds. Specifying a value in the configuration file overrides the &quot;<b>MPD_TIMEOUT</b>&quot; environment variable. If no timeout is specified in the configuration file or in the environment, the default is 5 seconds.</p> <h3>Interface</h3>
+<p><b>show-title-bar = yes|no</b> - &quot;no&quot; allows hiding the title bar.</p>
+<p><b>show-server-address = yes|no</b> - &quot;yes&quot; shows the server address in the title bar. This is disabled by default because most people use only one MPD instance.</p>
+<p><b>enable-mouse = yes|no</b> - Enable mouse support (if enabled at compile time).</p>
+<p><b>screen-list = SCREEN1 SCREEN2...</b> - A list of screens to cycle through when using the commands <b>screen-next</b> (bound to &quot;Tab&quot; by default) and <b>screen-prev</b> (&quot;Shift+Tab&quot;). Valid choices, if enabled at compile time, are:</p> <p><b>help</b>, <b>playlist</b>, <b>browse</b>, <b>library</b>, <b>search</b>, <b>lyrics</b>, <b>outputs</b>, <b>chat</b>, <b>song</b>, <b>keydef</b></p><p>The default is <b>playlist browser</b>, i.e. the &quot;Tab&quot; key cycles only between those two pages.</p>
+<p><b>library-page-tags = TAG1 TAG2 ...</b> - A list of tags to group the library page. The default is <b>artist album</b>.</p>
+<p><b>search-mode = MODE</b> - Default search mode for the search screen. MODE must be one of title, artist, album, filename, and artist+title, or an integer index (0 for title, 1 for artist etc.).</p>
+<p><b>auto-center = yes|no</b> - Enable/disable auto center mode. When auto center mode is enabled ncmpc centers the current track in the playlist window.</p>
+<p><b>scroll-offset = NUM</b> - Keep at least NUM lines above and below the cursor on list windows, if possible.</p>
+<p><b>find-show-last = yes|no</b> - Show the most recent query instead of a blank line for a find.</p>
+<p><b>find-wrap = yes|no</b> - Wrapped find mode.</p>
+<p><b>wrap-around = yes|no</b> - Wrapped cursor movement.</p>
+<p><b>bell-on-wrap = yes|no</b> - Ring bell when find wraps around.</p>
+<p><b>audible-bell = yes|no</b> - Sound audible bell on alerts.</p>
+<p><b>visible-bell = yes|no</b> - Visible bell on alerts.</p>
+<p><b>crossfade-time = CROSSFADE TIME</b> - Default crossfade time in seconds.</p>
+<p><b>seek-time = NUM</b> - Seek forward/backward by NUM seconds.</p>
+<p><b>lyrics-timeout = NUM</b> - Quits downloading lyrics of a song after the timeout of NUM seconds is reached, if NUM is greater than zero.</p>
+<p><b>jump-prefix-only = yes|no</b> - When using the jump command, search for the prefix of an entry. That means typing &quot;m&quot; will start to the first entry which begins with &quot;m&quot;.</p>
+<p><b>lyrics-autosave = yes|no</b> - Automatically save lyrics after receiving them.</p>
+<p><b>lyrics-show-plugin = yes|no</b> - Show the name of the plugin used to receive lyrics on the lyrics screen.</p>
+<p><b>text-editor = EDITOR</b> - The text editor used for editing lyrics.</p>
+<p><b>chat-prefix = PREFIX</b> - Prefix messages send with the chat screen with PREFIX. By default they are prefixed with the current user name enclosed by <b>&lt;</b> and <b>&gt;</b> and a space (i.e. &quot;&lt;name&gt; &quot;).</p>
+<p><b>second-column = yes|no</b> - Display song length in a second column.</p> <h3>Display</h3>
+<p><b>welcome-screen-list = yes|no</b> - Show a list of the screens in the top line.</p>
+<p><b>wide-cursor = yes|no</b> - Make the cursor as wide as the screen.</p>
+<p><b>hardware-cursor = yes|no</b> - Use the terminal's hardware cursor instead of inverse colors.</p>
+<p><b>hide-cursor = NUM</b> - Hide the playlist cursor after NUM seconds of inactivity.</p>
+<p><b>scroll = yes|no</b> - Scroll the title if it is too long for the screen.</p>
+<p><b>scroll-sep = STRING</b> - the separator to show at the end of the scrolling title.</p>
+<p><b>list-format = SONG FORMAT</b> - The format used to display songs in the main window.</p>
+<p><b>search-format = SONG FORMAT</b> - The format used to display songs in the search window. Default is to use list-format.</p>
+<p><b>status-format = SONG FORMAT</b> - The format used to display songs on the status line.</p>
+<p><b>status-message-time = TIME</b> - The time, in seconds, for which status messages will be displayed.</p>
+<p><b>display-time = yes|no</b> - Display the time in the status bar when idle.</p>
+<p><b>timedisplay-type = elapsed|remaining|none</b> - Sets whether to display remaining or elapsed time in the status window. Default is elapsed. <b>none</b> doesn't show the time at all.</p>
+<p><b>visible-bitrate = yes|no</b> - Show the bitrate in the status bar when playing a stream.</p>
+<p><b>set-xterm-title = yes|no</b> - Change the XTerm title (ncmpc will not restore the title).</p>
+<p><b>xterm-title-format = SONG FORMAT</b> - The format used to for the xterm title when ncmpc is playing.</p> <h3>Colors</h3>
+<p><b>enable-colors = yes|no</b> - Enable/disable colors. Defaults to <b>yes</b>.</p>
+<p>The colors used by <i>ncmpc</i> can be customized. The <b>color</b> directive can be used to change how a certain style looks. It can contain a text color and attributes. The following standard colors can be specified by name (official reference &lt;https://invisible-island.net/ncurses/man/curs_color.3x.html&gt;):</p> <p><b>black</b>, <b>red</b>, <b>green</b>, <b>yellow</b>, <b>blue</b>, <b>magenta</b>, <b>cyan</b>, <b>white</b></p><p>Example:</p> 
+<pre>color list = cyan
+</pre>
+<p>Modern terminals support up to 256 colors, but they are not standardized. You can select them by specifying the number. Example:</p> 
+<pre>color title = 42
+</pre>
+<p>The background color can be specified after the text color separated by a slash. You can omit the text color if you want to change only the background color:</p> 
+<pre>color title = white/blue
+color title = /blue
+</pre>
+<p>The color <b>none</b> uses the terminal's default color.</p>
+<p>Attributes can be used to modify the font appearance. The following attributes can be specified (official reference &lt;https://invisible-island.net/ncurses/man/curs_attr.3x.html&gt;), though many of them are not supported by prevalent terminals:</p> <p><b>standout</b>, <b>underline</b>, <b>reverse</b>, <b>blink</b>, <b>dim</b>, <b>bold</b></p><p>Example:</p> 
+<pre>color alert = red blink
+</pre>
+<p><b>color background = COLOR</b> - Set the default background color.</p>
+<p><b>color title = COLOR[,ATTRIBUTE]...</b> - Set the text color and attributes for the title row, which displays the page names.</p>
+<p><b>color title-bold = COLOR[,ATTRIBUTE]...</b> - Like <b>title</b>, but refers to emphasized parts of the title row, i.e. the hot keys for switching to a specific page.</p>
+<p><b>color line = COLOR</b> - Set the color of the line on the second row.</p>
+<p><b>color line-flags = COLOR[,ATTRIBUTE]...</b> - Set the text color used to indicate mpd flags on the second row.</p>
+<p><b>color list = COLOR[,ATTRIBUTE]...</b> - Set the text color in the main area of ncmpc.</p>
+<p><b>color list-bold = COLOR[,ATTRIBUTE]...</b> - Set the bold text color in the main area of ncmpc.</p>
+<p><b>color browser-directory = COLOR[,ATTRIBUTE]...</b> - Set the text color used to display directories in the browser window.</p>
+<p><b>color browser-playlist = COLOR[,ATTRIBUTE]...</b> - Set the text color used to display playlists in the browser window.</p>
+<p><b>color progressbar = COLOR[,ATTRIBUTE]...</b> - Set the color of the progress indicator.</p>
+<p><b>color progressbar-background = COLOR[,ATTRIBUTE]...</b> - Set the color of the progress indicator background.</p>
+<p><b>color status-state = COLOR[,ATTRIBUTE]...</b> - Set the text color used to display mpd status in the status window.</p>
+<p><b>color status-song = COLOR[,ATTRIBUTE]...</b> - Set the text color used to display song names in the status window.</p>
+<p><b>color status-time = COLOR[,ATTRIBUTE]...</b> - Set the text color used to display time the status window.</p>
+<p><b>color alert = COLOR[,ATTRIBUTE]...</b> - Set the text color used to display alerts in the status window.</p>
+<p><b>color input = COLOR[,ATTRIBUTE]...</b> - Set the text color of text input controls.</p>
+<p><b>colordef COLOR = R, G, B</b> - Redefine any of the base colors. The RGB values must be integer values between 0 and 1000. <i>Note</i>: Only some terminals allow redefinitions of colors!</p> <h2>KEYS</h2>
+<p>When ncmpc starts it tries to read user-defined key bindings from the <b>$XDG_CONFIG_HOME/ncmpc/keys</b> (usually <b>~/.config/ncmpc/keys</b>) file. If no user-defined key bindings are found then ncmpc tries to load the global key bindings from <b>$SYSCONFDIR/ncmpc/keys</b> (the actual path is displayed on the help screen).</p>
+<p>You can view ncmpc's key bindings by pressing '1' (help) when ncmpc is running. To edit key bindings press 'K' and use the key editor in ncmpc.</p> <h2>SONG FORMAT</h2>
+<p>Format of song display for status and the list window. The metadata delimiters are: <b>%artist%</b>, <b>%albumartist%</b>, <b>%composer%</b>, <b>%performer%</b>, <b>%title%</b>, <b>%album%</b>, <b>%shortalbum%</b>, <b>%track%</b>, <b>%disc</b>, <b>%genre%</b>, <b>%name%</b>, <b>%time%</b>, <b>%date%</b>, <b>%file%</b>, <b>%shortfile%</b>.</p>
+<p>The <b>[]</b> operators are used to group output such that if none of the metadata delimiters between <b>[</b> and <b>]</b> are matched, then none of the characters between <b>[</b> and <b>]</b> are output; literal text is always output. <b>&amp;</b> and <b>|</b> are logical operators for <i>and</i> and <i>or</i>. <b>#</b> is used to escape characters.</p>
+<p>Some useful examples for format are:</p> 
+<pre>&quot;%file%&quot;
+</pre>
+<p>and:</p> 
+<pre>&quot;[[%artist% - ]%title%]|%file%&quot;
+</pre>
+<p>Another one is:</p> 
+<pre>&quot;[%artist%|(artist n/a)] - [%title%|(title n/a)]&quot;
+</pre>
+<h2>TABLES</h2>
+<p>As an experimental feature, the queue can be displayed as a table. Beware, this feature is really experimental, and future versions may do incompatible changes.</p>
+<p>To configure this, add columns to the configuration file, e.g.:</p> 
+<pre>song-table-column = &quot;Artist&quot; &quot;%artist%|%name%|%file%&quot; min=20 fraction=2
+song-table-column = &quot;Title&quot; &quot;%title%&quot; min=20 fraction=2
+song-table-column = &quot;Album&quot; &quot;%album%&quot; min=10 fraction=1
+song-table-column = &quot;Time&quot; &quot;%time%&quot; min=8 fraction=0
+</pre>
+<p>Each column has a caption, a format string specifying what is being displayed, a minimum width (in terminal cells) and a fraction specifying how much of excess width will be assigned to this column.</p>
+<p>In the above example, the &quot;Time&quot; column will have a fixed width of 8 because <b>fraction=0</b>.</p> <h2>CHAT PROTOCOL</h2>
+<p>If ncmpc has been compiled with &quot;chat&quot; support, it uses the client-to-client protocol available in MPD 0.17 or higher to communicate with other clients. In order to receive messages it subscribes to the channel with the name &quot;chat&quot;, and displays any message sent there as-is. When the user enters a message, it is first with the prefix specified by the <b>chat-prefix</b> option (or the default prefix), and then sent to the &quot;chat&quot; channel for others to read.</p> <h2>BUGS</h2>
+<p>Report bugs on &lt;https://github.com/MusicPlayerDaemon/ncmpc/issues&gt;</p>
+<p>Note ---</p>
+<p>Since MPD uses UTF-8, ncmpc needs to convert characters to the charset used by the local system. If you get character conversion errors when your running ncmpc you probably need to set up your locale. This is done by setting any of the <b>LC_CTYPE</b>, <b>LANG</b> or <b>LC_ALL</b> environment variables (<b>LC_CTYPE</b> only affects character handling).</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-mpd/">mpd</a>(1)</b>, <b><a href="/docs/linux/man/1-mpc/">mpc</a>(1)</b>, <b><a href="/docs/linux/man/5-locale/">locale</a>(5)</b>, <b><a href="/docs/linux/man/7-locale/">locale</a>(7)</b></p> <h2>Author</h2>
+<p>Max Kellermann</p> <h2>Copyright</h2>
+<p>Copyright 2004-2021 The Music Player Daemon Project</p>

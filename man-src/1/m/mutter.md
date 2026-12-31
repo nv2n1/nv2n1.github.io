@@ -8,31 +8,23 @@ url: "/docs/linux/man/1-mutter/"
 description: "MUTTER – Clutter based compositing GTK2 Window Manager"
 ---
 
-<p> MUTTER &#8211; Clutter based compositing GTK2 Window Manager </p>
-<h2>SYNOPSIS</h2>
-<p> <code>mutter</code> [--display=<i>DISPLAY</i>] [--replace] [--sm-client-id=<i>ID</i>] [--sm-disable] [--sm-save-file=<i>FILENAME</i>] [--version] [--help] [[&#8211;] command [argument&#8230;]]</p>
-<h2>DESCRIPTION</h2>
-<p> This manual page documents briefly <code>mutter</code>. </p>
-<p> <code>mutter</code> is a minimal X window manager aimed at nontechnical users and is designed to integrate well with the GNOME desktop. <code>mutter</code> lacks some features that may be expected by traditional UNIX or other technical users; these users may want to investigate other available window managers for use with GNOME or standalone.</p>
-<h2>OPTIONS</h2>
-<dl>
-<dt><code>--display=DISPLAY</code></dt>
-<dd> Connect to X display <i>DISPLAY</i>.</dd>
-<dt><code>--replace</code></dt>
-<dd> a window manager which is running is replaced by <code>mutter</code>. Users are encouraged to change the GNOME window manager by running the new WM with the --replace or -replace option, and subsequently saving the session.</dd>
-<dt><code>--sm-client-id=ID</code></dt>
-<dd> Specify a session management <i>ID</i>.</dd>
-<dt><code>--sm-disable</code></dt>
-<dd> Disable the session management.</dd>
-<dt><code>--sm-save-file=FILENAME</code></dt>
-<dd> Load a session from <i>FILENAME</i>.</dd>
-<dt><code>--version</code></dt>
-<dd> Print the version number.</dd>
-<dt><code>-?, --help</code></dt>
-<dd> Show summary of options.</dd></dl>
-<h2>CONFIGURATION</h2>
-<p> <code>mutter</code> configuration can be found under <i>Preferences</i>-&gt;<i>Windows</i> and <i>Preferences</i>-&gt;<i>Keyboard Shortcuts</i> on the menu-panel. Advanced configuration can be achieved directly through gsettings.</p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-mutter-message/">mutter-message</a></code>(1)</p>
-<h2>AUTHOR</h2>
-<p> The original manual page was written by Thom May &lt;thom [at] debian.org&gt;. It was updated by Akira TAGOH &lt;tagoh [at] debian.org&gt; for the Debian GNU/Linux system (with permission to use by others), and then updated by Luke Morton and Philip O&#8217;Brien for inclusion in mutter. </p>
+<p>MUTTER – Clutter based compositing GTK2 Window Manager</p> <h2>SYNOPSIS</h2>
+<pre><code>mutter [--display=DISPLAY] [--sm-client-id=ID] [--sm-disable] [--sm-save-file=FILENAME] [--version] [--help] [[--] command [argument...]]</code></pre><h2>DESCRIPTION</h2>
+<p>This manual page documents briefly <b>mutter<i>.</i></b></p>
+<p><b>mutter</b> is a minimal X window manager aimed at nontechnical users and is designed to integrate well with the GNOME desktop. <b>mutter</b> lacks some features that may be expected by traditional UNIX or other technical users; these users may want to investigate other available window managers for use with GNOME or standalone.</p> <h2>OPTIONS</h2>
+<dl> 
+<dt><b>--display=DISPLAY</b></dt> 
+<dd>Connect to X display <i>DISPLAY</i>.</dd> 
+<dt><b>--sm-client-id=ID</b></dt> 
+<dd>Specify a session management <i>ID</i>.</dd> 
+<dt><b>--sm-disable</b></dt> 
+<dd>Disable the session management.</dd> 
+<dt><b>--sm-save-file=FILENAME</b></dt> 
+<dd>Load a session from <i>FILENAME</i>.</dd> 
+<dt><b>--version</b></dt> 
+<dd>Print the version number.</dd> 
+<dt><b>-?, --help</b></dt> 
+<dd>Show summary of options.</dd>
+</dl> <h2>CONFIGURATION</h2>
+<p><b>mutter</b> configuration can be found under <i>Preferences</i>-&gt;<i>Windows</i> and <i>Preferences</i>-&gt;<i>Keyboard Shortcuts</i> on the menu-panel. Advanced configuration can be achieved directly through gsettings.</p> <h2>AUTHOR</h2>
+<p>The original manual page was written by Thom May &lt;thom@debian.org&gt;. It was updated by Akira TAGOH &lt;tagoh@debian.org&gt; for the Debian GNU/Linux system (with permission to use by others), and then updated by Luke Morton and Philip O'Brien for inclusion in mutter.</p>

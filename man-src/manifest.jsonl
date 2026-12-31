@@ -7708,7 +7708,7 @@
 {"id": 298758, "section": "1", "name": "mysql-server", "url": "/docs/linux/man/1-mysql-server/", "title": "mysql-server(1)", "description": "mysql.server – MariaDB server startup script"}
 {"id": 298759, "section": "1", "name": "mysql_client_test", "url": "/docs/linux/man/1-mysql_client_test/", "title": "mysql_client_test(1)", "description": "mariadb-client-test – test client API (mariadb-client-test is now a symlink to mariadb-client-test) mariadb-client-test-embedded – test client API for embedded server (mariadb-client-test-embedded is now a symlink to..."}
 {"id": 298760, "section": "1", "name": "mysql_client_test_embedded", "url": "/docs/linux/man/1-mysql_client_test_embedded/", "title": "mysql_client_test_embedded(1)", "description": "mariadb-client-test – test client API (mariadb-client-test is now a symlink to mariadb-client-test) mariadb-client-test-embedded – test client API for embedded server (mariadb-client-test-embedded is now a symlink to..."}
-{"id": 298761, "section": "1", "name": "mysql_config", "url": "/docs/linux/man/1-mysql_config/", "title": "mysql_config(1)", "description": "mysql_config – get compile options for compiling clients"}
+{"id": 298761, "section": "1", "name": "mysql_config", "url": "/docs/linux/man/1-mysql_config/", "title": "mysql_config(1)", "description": "mariadb-dump – get compile options for compiling clients"}
 {"id": 298762, "section": "1", "name": "mysql_config_editor", "url": "/docs/linux/man/1-mysql_config_editor/", "title": "mysql_config_editor(1)", "description": "mysql_config_editor – configure authentication information for connecting to MySQL server"}
 {"id": 298763, "section": "1", "name": "mysql_convert_table_format", "url": "/docs/linux/man/1-mysql_convert_table_format/", "title": "mysql_convert_table_format(1)", "description": "mariadb-convert-table-format – convert tables to use a given storage engine (mariadb-convert-table-format is now a symlink to mariadb-convert-table-format)"}
 {"id": 298764, "section": "1", "name": "mysql_embedded", "url": "/docs/linux/man/1-mysql_embedded/", "title": "mysql_embedded(1)", "description": "mysql – the MySQL command-line client"}
@@ -7844,7 +7844,7 @@
 {"id": 298894, "section": "1", "name": "ncidmodules", "url": "/docs/linux/man/1-ncidmodules/", "title": "ncidmodules(1)", "description": "ncid-kpopup – Popup Caller ID using KDE"}
 {"id": 298895, "section": "1", "name": "ncidtools", "url": "/docs/linux/man/1-ncidtools/", "title": "ncidtools(1)", "description": "cidlog – view Caller ID log file"}
 {"id": 298896, "section": "1", "name": "ncks", "url": "/docs/linux/man/1-ncks/", "title": "ncks(1)", "description": "ncks – netCDF Kitchen Sink"}
-{"id": 298897, "section": "1", "name": "ncmpc", "url": "/docs/linux/man/1-ncmpc/", "title": "ncmpc(1)", "description": "ncmpc – curses Music Player Daemon (MPD) client."}
+{"id": 298897, "section": "1", "name": "ncmpc", "url": "/docs/linux/man/1-ncmpc/", "title": "ncmpc(1)", "description": "ncmpc – ncmpc Documentation"}
 {"id": 298898, "section": "1", "name": "ncmpcpp", "url": "/docs/linux/man/1-ncmpcpp/", "title": "ncmpcpp(1)", "description": "ncmpcpp – An ncurses Music Player Daemon (MPD) client."}
 {"id": 298899, "section": "1", "name": "nco", "url": "/docs/linux/man/1-nco/", "title": "nco(1)", "description": "NCO – netCDF Operators"}
 {"id": 298900, "section": "1", "name": "ncopy", "url": "/docs/linux/man/1-ncopy/", "title": "ncopy(1)", "description": "ncopy – NetWare file copy"}
@@ -7891,7 +7891,7 @@
 {"id": 298941, "section": "1", "name": "nearblack", "url": "/docs/linux/man/1-nearblack/", "title": "nearblack(1)", "description": "nearblack – Convert nearly black/white borders to black."}
 {"id": 298942, "section": "1", "name": "nearneighbor", "url": "/docs/linux/man/1-nearneighbor/", "title": "nearneighbor(1)", "description": "nearneighbor – \"Grid table data using a \"\"Nearest neighbor\"\" algorithm\""}
 {"id": 298943, "section": "1", "name": "neato", "url": "/docs/linux/man/1-neato/", "title": "neato(1)", "description": "dot – filter for drawing directed graphs neato – filter for drawing undirected graphs twopi - filter for radial layouts of graphs circo - filter for circular layout of graphs fdp - filter for drawing undirected graphs sfdp - filter for drawing large undirected graphs patchwork - filter for squarified tree maps osage - filter for array-based layouts"}
-{"id": 298944, "section": "1", "name": "needs-restarting", "url": "/docs/linux/man/1-needs-restarting/", "title": "needs-restarting(1)", "description": "needs-restarting – report running processes that have been updated"}
+{"id": 298944, "section": "1", "name": "needs-restarting", "url": "/docs/linux/man/1-needs-restarting/", "title": "needs-restarting(1)", "description": "needs-restarting – Report running processes which should be restarted"}
 {"id": 298945, "section": "1", "name": "nemiver", "url": "/docs/linux/man/1-nemiver/", "title": "nemiver(1)", "description": "nemiver – graphical debugger for GNOME"}
 {"id": 298946, "section": "1", "name": "nemo-connect-server", "url": "/docs/linux/man/1-nemo-connect-server/", "title": "nemo-connect-server(1)", "description": "nemo-connect-server – To Access a remote server"}
 {"id": 298947, "section": "1", "name": "nemo", "url": "/docs/linux/man/1-nemo/", "title": "nemo(1)", "description": "nemo – the Cinnamon File Manager"}
@@ -7904,7 +7904,7 @@
 {"id": 298954, "section": "1", "name": "nessus-mkcert-client", "url": "/docs/linux/man/1-nessus-mkcert-client/", "title": "nessus-mkcert-client(1)", "description": "nessus-mkcert-client – Creates a client certificate"}
 {"id": 298955, "section": "1", "name": "nessus-mkrand", "url": "/docs/linux/man/1-nessus-mkrand/", "title": "nessus-mkrand(1)", "description": "nessus-mkrand – Creates a file with random bytes"}
 {"id": 298956, "section": "1", "name": "nessus", "url": "/docs/linux/man/1-nessus/", "title": "nessus(1)", "description": "nessus – The client part of the Nessus Security Scanner"}
-{"id": 298957, "section": "1", "name": "net-server", "url": "/docs/linux/man/1-net-server/", "title": "net-server(1)", "description": ""}
+{"id": 298957, "section": "1", "name": "net-server", "url": "/docs/linux/man/1-net-server/", "title": "net-server(1)", "description": "net-server – Base Net::Server starting module"}
 {"id": 298958, "section": "1", "name": "net-snmp-config", "url": "/docs/linux/man/1-net-snmp-config/", "title": "net-snmp-config(1)", "description": "net-snmp-config – returns information about installed net-snmp libraries and binaries"}
 {"id": 298959, "section": "1", "name": "net-snmp-create-v3-user", "url": "/docs/linux/man/1-net-snmp-create-v3-user/", "title": "net-snmp-create-v3-user(1)", "description": "net-snmp-create-v3-user – create a SNMPv3 user in net-snmp configuration file"}
 {"id": 298960, "section": "1", "name": "netcdfperl", "url": "/docs/linux/man/1-netcdfperl/", "title": "netcdfperl(1)", "description": "netCDFPerl – perl extension for netCDF dataset access"}
@@ -7917,7 +7917,7 @@
 {"id": 298967, "section": "1", "name": "netmonitor", "url": "/docs/linux/man/1-netmonitor/", "title": "netmonitor(1)", "description": "netmonitor – Network Bandwidth Monitor"}
 {"id": 298968, "section": "1", "name": "netpbm", "url": "/docs/linux/man/1-netpbm/", "title": "netpbm(1)", "description": "netpbm – netpbm library overview"}
 {"id": 298969, "section": "1", "name": "netreport", "url": "/docs/linux/man/1-netreport/", "title": "netreport(1)", "description": "netreport – request notification of network interface changes"}
-{"id": 298970, "section": "1", "name": "netstat-nat", "url": "/docs/linux/man/1-netstat-nat/", "title": "netstat-nat(1)", "description": "netstat-nat – Show the natted connections on a linux iptable firewall"}
+{"id": 298970, "section": "1", "name": "netstat-nat", "url": "/docs/linux/man/1-netstat-nat/", "title": "netstat-nat(1)", "description": "netstat-nat – extract and filter NAT/firewall connection data"}
 {"id": 298971, "section": "1", "name": "netstiff", "url": "/docs/linux/man/1-netstiff/", "title": "netstiff(1)", "description": "netstiff – powerful and easy tool to check for Web and FTP updates"}
 {"id": 298972, "section": "1", "name": "nettee", "url": "/docs/linux/man/1-nettee/", "title": "nettee(1)", "description": ""}
 {"id": 298973, "section": "1", "name": "network-admin", "url": "/docs/linux/man/1-network-admin/", "title": "network-admin(1)", "description": "network-admin – Network Administration Tool"}
@@ -7972,14 +7972,14 @@
 {"id": 299022, "section": "1", "name": "ngmultidec", "url": "/docs/linux/man/1-ngmultidec/", "title": "ngmultidec(1)", "description": "ngmultidec – make ngpice sub-circuit for coupled transmission lines"}
 {"id": 299023, "section": "1", "name": "ngnutmeg", "url": "/docs/linux/man/1-ngnutmeg/", "title": "ngnutmeg(1)", "description": "ngnutmeg – ngspice post-processor"}
 {"id": 299024, "section": "1", "name": "ngsconvert", "url": "/docs/linux/man/1-ngsconvert/", "title": "ngsconvert(1)", "description": "sconvert – convert spice formats"}
-{"id": 299025, "section": "1", "name": "ngspice", "url": "/docs/linux/man/1-ngspice/", "title": "ngspice(1)", "description": "ngspice – circuit simulator derived from spice]3f5"}
+{"id": 299025, "section": "1", "name": "ngspice", "url": "/docs/linux/man/1-ngspice/", "title": "ngspice(1)", "description": "ngspice – circuit simulator derived from SPICE3f5"}
 {"id": 299026, "section": "1", "name": "nhlcc", "url": "/docs/linux/man/1-nhlcc/", "title": "nhlcc(1)", "description": "nhlcc – Command for compiling C code that uses the NCAR Graphics high-level utilities."}
 {"id": 299027, "section": "1", "name": "nhlf77", "url": "/docs/linux/man/1-nhlf77/", "title": "nhlf77(1)", "description": "nhlf77 – Command for compiling Fortran code that uses the NCAR Graphics high-level utilities."}
 {"id": 299028, "section": "1", "name": "nhlf90", "url": "/docs/linux/man/1-nhlf90/", "title": "nhlf90(1)", "description": "nhlf90 – Command for compiling Fortran code that uses the NCAR Graphics high-level utilities."}
 {"id": 299029, "section": "1", "name": "nice", "url": "/docs/linux/man/1-nice/", "title": "nice(1)", "description": "nice – run a program with modified scheduling priority"}
 {"id": 299030, "section": "1", "name": "nickle", "url": "/docs/linux/man/1-nickle/", "title": "nickle(1)", "description": "nickle – a desk calculator language"}
 {"id": 299031, "section": "1", "name": "nicotine-import-winconfig", "url": "/docs/linux/man/1-nicotine-import-winconfig/", "title": "nicotine-import-winconfig(1)", "description": "nicotine-import-winconfig is a script to convert SoulSeek Windows client configuration file to the Nicotine format."}
-{"id": 299032, "section": "1", "name": "nicotine", "url": "/docs/linux/man/1-nicotine/", "title": "nicotine(1)", "description": "nicotine is a graphical client for the SoulSeek peer-to-peer network."}
+{"id": 299032, "section": "1", "name": "nicotine", "url": "/docs/linux/man/1-nicotine/", "title": "nicotine(1)", "description": "nicotine – graphical client for the Soulseek peer-to-peer network"}
 {"id": 299033, "section": "1", "name": "nicq", "url": "/docs/linux/man/1-nicq/", "title": "nicq(1)", "description": "naim – console mode chat client"}
 {"id": 299034, "section": "1", "name": "night_batch", "url": "/docs/linux/man/1-night_batch/", "title": "night_batch(1)", "description": "night_batch – non-interactive snapshoting with CCD camera"}
 {"id": 299035, "section": "1", "name": "night_control", "url": "/docs/linux/man/1-night_control/", "title": "night_control(1)", "description": "night_batch – non-interactive snapshoting with CCD camera"}
@@ -8026,20 +8026,20 @@
 {"id": 299076, "section": "1", "name": "nmtui", "url": "/docs/linux/man/1-nmtui/", "title": "nmtui(1)", "description": "nmtui – Text User Interface for controlling NetworkManager"}
 {"id": 299077, "section": "1", "name": "nntpget", "url": "/docs/linux/man/1-nntpget/", "title": "nntpget(1)", "description": "nntpget – Get Usenet articles from a remote NNTP server"}
 {"id": 299078, "section": "1", "name": "nntptest", "url": "/docs/linux/man/1-nntptest/", "title": "nntptest(1)", "description": "nntptest – interactive NNTP test program"}
-{"id": 299079, "section": "1", "name": "node-gyp", "url": "/docs/linux/man/1-node-gyp/", "title": "node-gyp(1)", "description": "node-gyp — native addon build tool for node"}
+{"id": 299079, "section": "1", "name": "node-gyp", "url": "/docs/linux/man/1-node-gyp/", "title": "node-gyp(1)", "description": "node-gyp – native addon build tool for node"}
 {"id": 299080, "section": "1", "name": "node-supervisor", "url": "/docs/linux/man/1-node-supervisor/", "title": "node-supervisor(1)", "description": ""}
 {"id": 299081, "section": "1", "name": "node", "url": "/docs/linux/man/1-node/", "title": "node(1)", "description": "node – server-side JavaScript runtime"}
 {"id": 299082, "section": "1", "name": "nodeattr", "url": "/docs/linux/man/1-nodeattr/", "title": "nodeattr(1)", "description": "nodeattr – query genders file"}
 {"id": 299083, "section": "1", "name": "nodejs", "url": "/docs/linux/man/1-nodejs/", "title": "nodejs(1)", "description": "node – server-side JavaScript runtime"}
 {"id": 299084, "section": "1", "name": "nodeset", "url": "/docs/linux/man/1-nodeset/", "title": "nodeset(1)", "description": "nodeset – compute advanced nodeset operations"}
-{"id": 299085, "section": "1", "name": "nodeunit", "url": "/docs/linux/man/1-nodeunit/", "title": "nodeunit(1)", "description": "nodeunit — simple node.js unit testing tool"}
-{"id": 299086, "section": "1", "name": "nodeusers", "url": "/docs/linux/man/1-nodeusers/", "title": "nodeusers(1)", "description": "nodeusers – LinuxNode user information lookup program"}
+{"id": 299085, "section": "1", "name": "nodeunit", "url": "/docs/linux/man/1-nodeunit/", "title": "nodeunit(1)", "description": "nodeunit – simple node.js unit testing tool"}
+{"id": 299086, "section": "1", "name": "nodeusers", "url": "/docs/linux/man/1-nodeusers/", "title": "nodeusers(1)", "description": "nodeusers – URONode user information lookup program"}
 {"id": 299087, "section": "1", "name": "nohup", "url": "/docs/linux/man/1-nohup/", "title": "nohup(1)", "description": "nohup – run a command immune to hangups, with output to a non-tty"}
-{"id": 299088, "section": "1", "name": "nomacs", "url": "/docs/linux/man/1-nomacs/", "title": "nomacs(1)", "description": "nomacs – is a fast and small image viewer with the capability of synchronizing multiple instances"}
+{"id": 299088, "section": "1", "name": "nomacs", "url": "/docs/linux/man/1-nomacs/", "title": "nomacs(1)", "description": "nomacs – is a free, open source image viewer, which supports multiple platforms."}
 {"id": 299089, "section": "1", "name": "nomarch", "url": "/docs/linux/man/1-nomarch/", "title": "nomarch(1)", "description": "nomarch – extract `.arc' archives"}
 {"id": 299090, "section": "1", "name": "nona", "url": "/docs/linux/man/1-nona/", "title": "nona(1)", "description": "nona – Stitch a panorama image"}
 {"id": 299091, "section": "1", "name": "nop", "url": "/docs/linux/man/1-nop/", "title": "nop(1)", "description": "nop – pretty-print graph file"}
-{"id": 299092, "section": "1", "name": "nopaste", "url": "/docs/linux/man/1-nopaste/", "title": "nopaste(1)", "description": ""}
+{"id": 299092, "section": "1", "name": "nopaste", "url": "/docs/linux/man/1-nopaste/", "title": "nopaste(1)", "description": "App::Nopaste::Command – command-line utility for App::Nopaste"}
 {"id": 299093, "section": "1", "name": "nosetests-3-4", "url": "/docs/linux/man/1-nosetests-3-4/", "title": "nosetests-3-4(1)", "description": "nosetests – Nicer testing for Python"}
 {"id": 299094, "section": "1", "name": "nosetests", "url": "/docs/linux/man/1-nosetests/", "title": "nosetests(1)", "description": "nosetests – Nicer testing for Python"}
 {"id": 299095, "section": "1", "name": "notepad", "url": "/docs/linux/man/1-notepad/", "title": "notepad(1)", "description": "notepad – Wine text editor"}
