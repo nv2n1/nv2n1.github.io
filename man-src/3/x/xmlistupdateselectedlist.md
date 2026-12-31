@@ -4,19 +4,17 @@ name: "xmlistupdateselectedlist"
 section: "3"
 letter: "x"
 url: "/docs/linux/man/3-xmlistupdateselectedlist/"
-description: "XmListUpdateSelectedList — A List function that updates the XmNselectedItems resource"
+description: "XmListUpdateSelectedList – A List function that updates the XmNselectedItems resource \"XmListUpdateSelectedList\" \"List functions\" \"XmListUpdateSelectedList\""
 ---
 
-<p><code>XmListUpdateSelectedList</code> &#8212; A List function that updates the XmNselectedItems resource</p>
-<h2>Synopsis</h2>
-<pre>#include &lt;Xm/List.h&gt;
-<code>void XmListUpdateSelectedList</code>(
-<code>Widget widget</code>);</pre>
-<h2>Description</h2>
-<p><code>XmListUpdateSelectedList</code> frees the contents of the current <code>XmNselectedItems</code> list. The routine traverses the <code>XmNitems</code> list and adds each currently selected item to the <code>XmNselectedItems</code> list. For each selected item, there is a corresponding entry in the updated <code>XmNselectedItems</code> list.</p>
-<dl COMPACT>
-<dt><i>widget</i></dt>
-<dd>Specifies the ID of the List widget to update</dd></dl>
-<p> For a complete definition of List and its associated resources, see <code><a href="/docs/linux/man/3-xmlist/">XmList</a></code>(3).</p>
-<h2>Related</h2>
-<p><code><a href="/docs/linux/man/3-xmlist/">XmList</a></code>(3).</p>
+<p><b>XmListUpdateSelectedList</b> – A List function that updates the XmNselectedItems resource &quot;XmListUpdateSelectedList&quot; &quot;List functions&quot; &quot;XmListUpdateSelectedList&quot;</p> <h2>SYNOPSIS</h2>
+<pre><code>#include &lt;Xm/List.h&gt;
+void XmListUpdateSelectedList(
+Widget widget);</code></pre><h2>DESCRIPTION</h2>
+<p><b>XmListUpdateSelectedList</b> frees the contents of the current <b>XmNselectedItems</b> list. The routine traverses the <b>XmNitems</b> list and adds each currently selected item to the <b>XmNselectedItems</b> list. For each selected item, there is a corresponding entry in the updated <b>XmNselectedItems</b> list.</p>
+<dl> 
+<dt><i>widget</i></dt> 
+<dd>Specifies the ID of the List widget to update</dd>
+</dl>
+<p>For a complete definition of List and its associated resources, see <b><a href="/docs/linux/man/3-xmlist/">XmList</a></b>(3).</p> <h2>RELATED</h2>
+<p><b><a href="/docs/linux/man/3-xmlist/">XmList</a></b>(3).</p>

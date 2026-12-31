@@ -4,13 +4,10 @@ name: "xmstringtable"
 section: "3"
 letter: "x"
 url: "/docs/linux/man/3-xmstringtable/"
-description: "XmStringTable — Data type for an array of compound strings"
+description: "XmStringTable – Data type for an array of compound strings \"XmStringTable\" \"data types\" \"XmStringTable\""
 ---
 
-<p><code>XmStringTable</code> &#8212; Data type for an array of compound strings</p>
-<h2>Synopsis</h2>
-<pre>#include &lt;Xm/Xm.h&gt;</pre>
-<h2>Description</h2>
-<p><code>XmStringTable</code> is the data type for an array of compound strings (objects of type <code>XmString</code>).</p>
-<h2>Related</h2>
-<p><code><a href="/docs/linux/man/3-xmstring/">XmString</a></code>(3).</p>
+<p><b>XmStringTable</b> – Data type for an array of compound strings &quot;XmStringTable&quot; &quot;data types&quot; &quot;XmStringTable&quot;</p> <h2>SYNOPSIS</h2>
+<pre><code>#include &lt;Xm/Xm.h&gt;</code></pre><h2>DESCRIPTION</h2>
+<p><b>XmStringTable</b> is the data type for an array of compound strings (objects of type <b>XmString</b>).</p> <h2>RELATED</h2>
+<p><b><a href="/docs/linux/man/3-xmstring/">XmString</a></b>(3).</p>
