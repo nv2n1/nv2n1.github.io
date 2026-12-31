@@ -5,7 +5,7 @@ name: "condor_tail"
 section: "1"
 letter: "c"
 url: "/docs/linux/man/1-condor_tail/"
-description: "condor_tail – HTCondor Manual"
+description: "Display the last contents of a running job's standard output or file."
 ---
 
 <p>condor_tail – HTCondor Manual</p>

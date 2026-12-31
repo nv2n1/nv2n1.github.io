@@ -5,7 +5,7 @@ name: "condor_transfer_data"
 section: "1"
 letter: "c"
 url: "/docs/linux/man/1-condor_transfer_data/"
-description: "condor_transfer_data – HTCondor Manual"
+description: "Transfer spooled data for jobs submitted with the -spool option."
 ---
 
 <p>condor_transfer_data – HTCondor Manual</p>

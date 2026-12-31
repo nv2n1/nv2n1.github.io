@@ -5,7 +5,7 @@ name: "condor_router_q"
 section: "1"
 letter: "c"
 url: "/docs/linux/man/1-condor_router_q/"
-description: "condor_router_q – HTCondor Manual"
+description: "Display information about routed jobs in the queue"
 ---
 
 <p>condor_router_q – HTCondor Manual</p>

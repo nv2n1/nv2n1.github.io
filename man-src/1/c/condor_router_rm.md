@@ -5,7 +5,7 @@ name: "condor_router_rm"
 section: "1"
 letter: "c"
 url: "/docs/linux/man/1-condor_router_rm/"
-description: "condor_router_rm – HTCondor Manual"
+description: "Remove jobs being managed by the HTCondor Job Router"
 ---
 
 <p>condor_router_rm – HTCondor Manual</p>

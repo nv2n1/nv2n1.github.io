@@ -5,7 +5,7 @@ name: "condor_check_userlogs"
 section: "1"
 letter: "c"
 url: "/docs/linux/man/1-condor_check_userlogs/"
-description: "condor_check_userlogs – HTCondor Manual"
+description: "Check job event log files for errors"
 ---
 
 <p>condor_check_userlogs – HTCondor Manual</p>

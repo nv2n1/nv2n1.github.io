@@ -5,7 +5,7 @@ name: "condor_rm"
 section: "1"
 letter: "c"
 url: "/docs/linux/man/1-condor_rm/"
-description: "condor_rm – HTCondor Manual"
+description: "Withdraw job(s) from an Access Point."
 ---
 
 <p>condor_rm – HTCondor Manual</p>

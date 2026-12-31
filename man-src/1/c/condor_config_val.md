@@ -5,7 +5,7 @@ name: "condor_config_val"
 section: "1"
 letter: "c"
 url: "/docs/linux/man/1-condor_config_val/"
-description: "condor_config_val – HTCondor Manual"
+description: "Query or set a given HTCondor configuration variable"
 ---
 
 <p>condor_config_val – HTCondor Manual</p>

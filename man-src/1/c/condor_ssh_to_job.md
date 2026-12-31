@@ -5,7 +5,7 @@ name: "condor_ssh_to_job"
 section: "1"
 letter: "c"
 url: "/docs/linux/man/1-condor_ssh_to_job/"
-description: "condor_ssh_to_job – HTCondor Manual"
+description: "Create an SSH session to a running job."
 ---
 
 <p>condor_ssh_to_job – HTCondor Manual</p>

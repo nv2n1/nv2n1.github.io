@@ -5,7 +5,7 @@ name: "condor_dagman"
 section: "1"
 letter: "c"
 url: "/docs/linux/man/1-condor_dagman/"
-description: "condor_dagman – HTCondor Manual"
+description: "Node scheduler for automating HTCondor job workflows."
 ---
 
 <p>condor_dagman – HTCondor Manual</p>

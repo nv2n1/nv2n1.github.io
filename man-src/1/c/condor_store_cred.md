@@ -5,7 +5,7 @@ name: "condor_store_cred"
 section: "1"
 letter: "c"
 url: "/docs/linux/man/1-condor_store_cred/"
-description: "condor_store_cred – HTCondor Manual"
+description: "securely stash a credential"
 ---
 
 <p>condor_store_cred – HTCondor Manual</p>

@@ -5,7 +5,7 @@ name: "condor_sos"
 section: "1"
 letter: "c"
 url: "/docs/linux/man/1-condor_sos/"
-description: "condor_sos – HTCondor Manual"
+description: "Issue a command that will be serviced with a higher priority"
 ---
 
 <p>condor_sos – HTCondor Manual</p>

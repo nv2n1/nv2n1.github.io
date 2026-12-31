@@ -5,7 +5,7 @@ name: "condor_userlog"
 section: "1"
 letter: "c"
 url: "/docs/linux/man/1-condor_userlog/"
-description: "condor_userlog – HTCondor Manual"
+description: "Display and summarize job statistics from job log files."
 ---
 
 <p>condor_userlog – HTCondor Manual</p>

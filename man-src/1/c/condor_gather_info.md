@@ -5,7 +5,7 @@ name: "condor_gather_info"
 section: "1"
 letter: "c"
 url: "/docs/linux/man/1-condor_gather_info/"
-description: "condor_gather_info – HTCondor Manual"
+description: "Gather information about an HTCondor installation and a queued job"
 ---
 
 <p>condor_gather_info – HTCondor Manual</p>

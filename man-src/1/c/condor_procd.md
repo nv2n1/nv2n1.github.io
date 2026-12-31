@@ -5,7 +5,7 @@ name: "condor_procd"
 section: "1"
 letter: "c"
 url: "/docs/linux/man/1-condor_procd/"
-description: "condor_procd – HTCondor Manual"
+description: "Track and manage process families"
 ---
 
 <p>condor_procd – HTCondor Manual</p>

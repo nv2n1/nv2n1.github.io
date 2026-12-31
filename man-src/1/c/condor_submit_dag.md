@@ -5,7 +5,7 @@ name: "condor_submit_dag"
 section: "1"
 letter: "c"
 url: "/docs/linux/man/1-condor_submit_dag/"
-description: "condor_submit_dag – HTCondor Manual"
+description: "Place a node scheduler job with the local AP to manage job workflow described as a Direct Acyclic Graph (DAG)."
 ---
 
 <p>condor_submit_dag – HTCondor Manual</p>

@@ -5,7 +5,7 @@ name: "condor_chirp"
 section: "1"
 letter: "c"
 url: "/docs/linux/man/1-condor_chirp/"
-description: "condor_chirp – HTCondor Manual"
+description: "Access files or job ClassAd from an executing job"
 ---
 
 <p>condor_chirp – HTCondor Manual</p>

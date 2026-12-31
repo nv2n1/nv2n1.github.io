@@ -5,7 +5,7 @@ name: "condor_findhost"
 section: "1"
 letter: "c"
 url: "/docs/linux/man/1-condor_findhost/"
-description: "condor_findhost – HTCondor Manual"
+description: "find machine(s) in the pool that can be used with minimal impact on currently running HTCondor jobs and best meet any specified constraints"
 ---
 
 <p>condor_findhost – HTCondor Manual</p>

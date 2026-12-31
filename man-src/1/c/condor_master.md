@@ -5,7 +5,7 @@ name: "condor_master"
 section: "1"
 letter: "c"
 url: "/docs/linux/man/1-condor_master/"
-description: "condor_master – HTCondor Manual"
+description: "The master HTCondor Daemon"
 ---
 
 <p>condor_master – HTCondor Manual</p>

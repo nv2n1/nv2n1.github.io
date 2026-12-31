@@ -5,7 +5,7 @@ name: "condor_run"
 section: "1"
 letter: "c"
 url: "/docs/linux/man/1-condor_run/"
-description: "condor_run – HTCondor Manual"
+description: "Submit a shell command-line as an HTCondor job"
 ---
 
 <p>condor_run – HTCondor Manual</p>

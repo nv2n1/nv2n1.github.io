@@ -5,7 +5,7 @@ name: "condor_updates_stats"
 section: "1"
 letter: "c"
 url: "/docs/linux/man/1-condor_updates_stats/"
-description: "condor_updates_stats – HTCondor Manual"
+description: "Display output from condor_status"
 ---
 
 <p>condor_updates_stats – HTCondor Manual</p>

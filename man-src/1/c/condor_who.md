@@ -5,7 +5,7 @@ name: "condor_who"
 section: "1"
 letter: "c"
 url: "/docs/linux/man/1-condor_who/"
-description: "condor_who – HTCondor Manual"
+description: "Display information about owners of jobs and jobs running on an execute machine"
 ---
 
 <p>condor_who – HTCondor Manual</p>

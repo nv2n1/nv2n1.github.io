@@ -5,7 +5,7 @@ name: "condor_rmdir"
 section: "1"
 letter: "c"
 url: "/docs/linux/man/1-condor_rmdir/"
-description: "condor_rmdir – HTCondor Manual"
+description: "Windows-only no-fail deletion of directories"
 ---
 
 <p>condor_rmdir – HTCondor Manual</p>

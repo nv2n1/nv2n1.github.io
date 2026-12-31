@@ -5,7 +5,7 @@ name: "condor_vacate_job"
 section: "1"
 letter: "c"
 url: "/docs/linux/man/1-condor_vacate_job/"
-description: "condor_vacate_job – HTCondor Manual"
+description: "Stop running job(s) and relinquish resources back to the host machine(s) executing the job(s)."
 ---
 
 <p>condor_vacate_job – HTCondor Manual</p>

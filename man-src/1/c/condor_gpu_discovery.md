@@ -5,7 +5,7 @@ name: "condor_gpu_discovery"
 section: "1"
 letter: "c"
 url: "/docs/linux/man/1-condor_gpu_discovery/"
-description: "condor_gpu_discovery – HTCondor Manual"
+description: "Display detected GPU related information in ClassAd format."
 ---
 
 <p>condor_gpu_discovery – HTCondor Manual</p>

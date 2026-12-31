@@ -5,7 +5,7 @@ name: "condor_release"
 section: "1"
 letter: "c"
 url: "/docs/linux/man/1-condor_release/"
-description: "condor_release – HTCondor Manual"
+description: "Change held jobs back to idle."
 ---
 
 <p>condor_release – HTCondor Manual</p>

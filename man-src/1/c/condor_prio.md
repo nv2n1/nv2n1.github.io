@@ -5,7 +5,7 @@ name: "condor_prio"
 section: "1"
 letter: "c"
 url: "/docs/linux/man/1-condor_prio/"
-description: "condor_prio – HTCondor Manual"
+description: "Change priority of jobs in the HTCondor queue."
 ---
 
 <p>condor_prio – HTCondor Manual</p>

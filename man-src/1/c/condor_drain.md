@@ -5,7 +5,7 @@ name: "condor_drain"
 section: "1"
 letter: "c"
 url: "/docs/linux/man/1-condor_drain/"
-description: "condor_drain – HTCondor Manual"
+description: "Control draining of an execute machine"
 ---
 
 <p>condor_drain – HTCondor Manual</p>

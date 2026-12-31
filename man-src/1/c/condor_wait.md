@@ -5,7 +5,7 @@ name: "condor_wait"
 section: "1"
 letter: "c"
 url: "/docs/linux/man/1-condor_wait/"
-description: "condor_wait – HTCondor Manual"
+description: "Wait for HTCondor jobs to finish."
 ---
 
 <p>condor_wait – HTCondor Manual</p>

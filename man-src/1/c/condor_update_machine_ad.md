@@ -5,7 +5,7 @@ name: "condor_update_machine_ad"
 section: "1"
 letter: "c"
 url: "/docs/linux/man/1-condor_update_machine_ad/"
-description: "condor_update_machine_ad – HTCondor Manual"
+description: "update a machine ClassAd"
 ---
 
 <p>condor_update_machine_ad – HTCondor Manual</p>

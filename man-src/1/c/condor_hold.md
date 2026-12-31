@@ -5,7 +5,7 @@ name: "condor_hold"
 section: "1"
 letter: "c"
 url: "/docs/linux/man/1-condor_hold/"
-description: "condor_hold – HTCondor Manual"
+description: "Prevents existing job(s) from running in HTCondor."
 ---
 
 <p>condor_hold – HTCondor Manual</p>

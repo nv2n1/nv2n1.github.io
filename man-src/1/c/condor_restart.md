@@ -5,7 +5,7 @@ name: "condor_restart"
 section: "1"
 letter: "c"
 url: "/docs/linux/man/1-condor_restart/"
-description: "condor_restart – HTCondor Manual"
+description: "Restart a set of HTCondor daemons"
 ---
 
 <p>condor_restart – HTCondor Manual</p>

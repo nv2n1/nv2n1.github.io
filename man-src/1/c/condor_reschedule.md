@@ -5,7 +5,7 @@ name: "condor_reschedule"
 section: "1"
 letter: "c"
 url: "/docs/linux/man/1-condor_reschedule/"
-description: "condor_reschedule – HTCondor Manual"
+description: "Update scheduling information to the central manager"
 ---
 
 <p>condor_reschedule – HTCondor Manual</p>

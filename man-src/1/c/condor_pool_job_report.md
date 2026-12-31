@@ -5,7 +5,7 @@ name: "condor_pool_job_report"
 section: "1"
 letter: "c"
 url: "/docs/linux/man/1-condor_pool_job_report/"
-description: "condor_pool_job_report – HTCondor Manual"
+description: "generate report about all jobs that have run in the last 24 hours on all execute hosts"
 ---
 
 <p>condor_pool_job_report – HTCondor Manual</p>

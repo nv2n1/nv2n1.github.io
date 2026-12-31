@@ -5,7 +5,7 @@ name: "condor_ping"
 section: "1"
 letter: "c"
 url: "/docs/linux/man/1-condor_ping/"
-description: "condor_ping – HTCondor Manual"
+description: "Attempt a security negotiation to determine if it succeeds"
 ---
 
 <p>condor_ping – HTCondor Manual</p>

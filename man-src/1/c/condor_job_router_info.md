@@ -5,7 +5,7 @@ name: "condor_job_router_info"
 section: "1"
 letter: "c"
 url: "/docs/linux/man/1-condor_job_router_info/"
-description: "condor_job_router_info – HTCondor Manual"
+description: "Discover and display information related to job routing"
 ---
 
 <p>condor_job_router_info – HTCondor Manual</p>

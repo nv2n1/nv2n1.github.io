@@ -5,7 +5,7 @@ name: "condor_submit"
 section: "1"
 letter: "c"
 url: "/docs/linux/man/1-condor_submit/"
-description: "condor_submit – HTCondor Manual"
+description: "Queue jobs for execution under HTCondor"
 ---
 
 <p>condor_submit – HTCondor Manual</p>

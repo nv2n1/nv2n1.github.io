@@ -5,7 +5,7 @@ name: "condor_advertise"
 section: "1"
 letter: "c"
 url: "/docs/linux/man/1-condor_advertise/"
-description: "condor_advertise – HTCondor Manual"
+description: "Send a ClassAd to the condor_collector daemon"
 ---
 
 <p>condor_advertise – HTCondor Manual</p>

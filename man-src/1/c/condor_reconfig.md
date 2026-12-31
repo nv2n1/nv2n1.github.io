@@ -5,7 +5,7 @@ name: "condor_reconfig"
 section: "1"
 letter: "c"
 url: "/docs/linux/man/1-condor_reconfig/"
-description: "condor_reconfig – HTCondor Manual"
+description: "Reconfigure HTCondor daemons"
 ---
 
 <p>condor_reconfig – HTCondor Manual</p>

@@ -5,7 +5,7 @@ name: "condor_qsub"
 section: "1"
 letter: "c"
 url: "/docs/linux/man/1-condor_qsub/"
-description: "condor_qsub – HTCondor Manual"
+description: "Queue jobs that use PBS/SGE-style submission"
 ---
 
 <p>condor_qsub – HTCondor Manual</p>

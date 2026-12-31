@@ -5,7 +5,7 @@ name: "condor_history"
 section: "1"
 letter: "c"
 url: "/docs/linux/man/1-condor_history/"
-description: "condor_history – HTCondor Manual"
+description: "View historical ClassAds."
 ---
 
 <p>condor_history – HTCondor Manual</p>

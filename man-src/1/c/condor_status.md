@@ -5,7 +5,7 @@ name: "condor_status"
 section: "1"
 letter: "c"
 url: "/docs/linux/man/1-condor_status/"
-description: "condor_status – HTCondor Manual"
+description: "Display status of the HTCondor pool"
 ---
 
 <p>condor_status – HTCondor Manual</p>

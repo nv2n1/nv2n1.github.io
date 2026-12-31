@@ -5,7 +5,7 @@ name: "condor_userprio"
 section: "1"
 letter: "c"
 url: "/docs/linux/man/1-condor_userprio/"
-description: "condor_userprio – HTCondor Manual"
+description: "Manage submitter priorities."
 ---
 
 <p>condor_userprio – HTCondor Manual</p>

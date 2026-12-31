@@ -5,7 +5,7 @@ name: "condor_suspend"
 section: "1"
 letter: "c"
 url: "/docs/linux/man/1-condor_suspend/"
-description: "condor_suspend – HTCondor Manual"
+description: "Suspend running job(s) from HTCondor."
 ---
 
 <p>condor_suspend – HTCondor Manual</p>

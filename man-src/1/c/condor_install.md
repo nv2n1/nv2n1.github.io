@@ -5,7 +5,7 @@ name: "condor_install"
 section: "1"
 letter: "c"
 url: "/docs/linux/man/1-condor_install/"
-description: "condor_install – HTCondor Manual"
+description: "Configure or install HTCondor"
 ---
 
 <p>condor_install – HTCondor Manual</p>

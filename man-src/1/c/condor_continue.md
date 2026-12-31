@@ -5,7 +5,7 @@ name: "condor_continue"
 section: "1"
 letter: "c"
 url: "/docs/linux/man/1-condor_continue/"
-description: "condor_continue – HTCondor Manual"
+description: "Continue suspended jobs from HTCondor."
 ---
 
 <p>condor_continue – HTCondor Manual</p>

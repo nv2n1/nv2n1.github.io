@@ -5,7 +5,7 @@ name: "condor_power"
 section: "1"
 letter: "c"
 url: "/docs/linux/man/1-condor_power/"
-description: "condor_power – HTCondor Manual"
+description: "send packet intended to wake a machine from a low power state"
 ---
 
 <p>condor_power – HTCondor Manual</p>

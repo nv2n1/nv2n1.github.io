@@ -5,7 +5,7 @@ name: "condor_router_history"
 section: "1"
 letter: "c"
 url: "/docs/linux/man/1-condor_router_history/"
-description: "condor_router_history – HTCondor Manual"
+description: "Display the history for routed jobs"
 ---
 
 <p>condor_router_history – HTCondor Manual</p>

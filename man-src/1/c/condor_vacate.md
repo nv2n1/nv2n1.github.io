@@ -5,7 +5,7 @@ name: "condor_vacate"
 section: "1"
 letter: "c"
 url: "/docs/linux/man/1-condor_vacate/"
-description: "condor_vacate – HTCondor Manual"
+description: "Vacate jobs that are running on the specified hosts."
 ---
 
 <p>condor_vacate – HTCondor Manual</p>

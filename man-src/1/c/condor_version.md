@@ -5,7 +5,7 @@ name: "condor_version"
 section: "1"
 letter: "c"
 url: "/docs/linux/man/1-condor_version/"
-description: "condor_version – HTCondor Manual"
+description: "Display current HTCondor installation details."
 ---
 
 <p>condor_version – HTCondor Manual</p>

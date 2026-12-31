@@ -5,7 +5,7 @@ name: "condor_preen"
 section: "1"
 letter: "c"
 url: "/docs/linux/man/1-condor_preen/"
-description: "condor_preen – HTCondor Manual"
+description: "remove extraneous files from HTCondor directories"
 ---
 
 <p>condor_preen – HTCondor Manual</p>

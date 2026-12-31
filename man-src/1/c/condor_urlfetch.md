@@ -5,7 +5,7 @@ name: "condor_urlfetch"
 section: "1"
 letter: "c"
 url: "/docs/linux/man/1-condor_urlfetch/"
-description: "condor_urlfetch – HTCondor Manual"
+description: "fetch configuration given a URL"
 ---
 
 <p>condor_urlfetch – HTCondor Manual</p>

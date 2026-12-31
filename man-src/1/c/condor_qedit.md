@@ -5,7 +5,7 @@ name: "condor_qedit"
 section: "1"
 letter: "c"
 url: "/docs/linux/man/1-condor_qedit/"
-description: "condor_qedit – HTCondor Manual"
+description: "modify job attributes"
 ---
 
 <p>condor_qedit – HTCondor Manual</p>

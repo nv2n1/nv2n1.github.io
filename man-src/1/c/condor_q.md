@@ -5,7 +5,7 @@ name: "condor_q"
 section: "1"
 letter: "c"
 url: "/docs/linux/man/1-condor_q/"
-description: "condor_q – HTCondor Manual"
+description: "Display information about jobs in queue"
 ---
 
 <p>condor_q – HTCondor Manual</p>

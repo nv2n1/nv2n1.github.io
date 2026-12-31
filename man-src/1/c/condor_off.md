@@ -5,7 +5,7 @@ name: "condor_off"
 section: "1"
 letter: "c"
 url: "/docs/linux/man/1-condor_off/"
-description: "condor_off – HTCondor Manual"
+description: "Shutdown HTCondor daemons"
 ---
 
 <p>condor_off – HTCondor Manual</p>
