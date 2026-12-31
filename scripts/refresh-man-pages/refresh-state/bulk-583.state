@@ -1,4 +1,4 @@
-# bulk-583.state - 48 changed (48 updated, 0 added, 6312 lines)
+# bulk-583.state - 47 changed (47 updated, 0 added, 5806 lines)
 8:kcookiejar5
 8:kdb5_ldap_util
 8:kded5
@@ -14,7 +14,6 @@
 8:ledctl
 8:ledmon
 8:libvirtd
-8:lmtpd
 8:logcheck
 8:logtail
 8:logtail2

@@ -50976,7 +50976,7 @@
 {"id": 345875, "section": "8", "name": "lldptool-vdp", "url": "/docs/linux/man/8-lldptool-vdp/", "title": "lldptool-vdp(8)", "description": "vdp – Show / manipulate VDP TLV configuration"}
 {"id": 345876, "section": "8", "name": "lldptool", "url": "/docs/linux/man/8-lldptool/", "title": "lldptool(8)", "description": "lldptool – manage the LLDP settings and status of lldpad"}
 {"id": 345877, "section": "8", "name": "lmtp", "url": "/docs/linux/man/8-lmtp/", "title": "lmtp(8)", "description": "smtp, lmtp – Postfix SMTP+LMTP client"}
-{"id": 345878, "section": "8", "name": "lmtpd", "url": "/docs/linux/man/8-lmtpd/", "title": "lmtpd(8)", "description": "lmtpd – local mail transfer protocol daemon."}
+{"id": 345878, "section": "8", "name": "lmtpd", "url": "/docs/linux/man/8-lmtpd/", "title": "lmtpd(8)", "description": "lmtpd – LMTP server process"}
 {"id": 345879, "section": "8", "name": "lnstat", "url": "/docs/linux/man/8-lnstat/", "title": "lnstat(8)", "description": "lnstat – unified Linux network statistics"}
 {"id": 345880, "section": "8", "name": "load_policy", "url": "/docs/linux/man/8-load_policy/", "title": "load_policy(8)", "description": "load_policy – load a new SELinux policy into the kernel"}
 {"id": 345881, "section": "8", "name": "load_policy_selinux", "url": "/docs/linux/man/8-load_policy_selinux/", "title": "load_policy_selinux(8)", "description": "load_policy_selinux – Security Enhanced Linux Policy for the load_policy processes"}
