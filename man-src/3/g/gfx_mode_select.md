@@ -8,12 +8,12 @@ url: "/docs/linux/man/3-gfx_mode_select/"
 description: "gfx_mode_select – Displays the Allegro graphics mode selection dialog."
 ---
 
-<p> gfx_mode_select &#8211; Displays the Allegro graphics mode selection dialog.</p>
-<h2>SYNOPSIS</h2>
-<p> <code>#include &lt;<a href="file:/usr/include/allegro.h">allegro.h</a>&gt;</code> </p>
-<p> <code>int gfx_mode_select(int *card, int *w, int *h);</code></p>
-<h2>DESCRIPTION</h2>
-<p> Displays the Allegro graphics mode selection dialog, which allows the user to select a screen mode and graphics card. Stores the selection in the three variables, and returns zero if it was closed with the Cancel button or non-zero if it was OK&#8217;d. </p>
-<p> The initial values of card, w, h are not used. </p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/3-gfx_mode_select_ex/">gfx_mode_select_ex</a></code>(3), <code><a href="/docs/linux/man/3-gfx_mode_select_filter/">gfx_mode_select_filter</a></code>(3), <code><a href="/docs/linux/man/3-set_gfx_mode/">set_gfx_mode</a></code>(3), <code><a href="/docs/linux/man/3-gui_fg_color/">gui_fg_color</a></code>(3) </p>
+<p>gfx_mode_select – Displays the Allegro graphics mode selection dialog.</p> <h2>SYNOPSIS</h2>
+<pre><code>#include &lt;allegro.h&gt;
+int gfx_mode_select(int *card, int *w, int *h);</code></pre><h2>DESCRIPTION</h2>
+<p>Displays the Allegro graphics mode selection dialog, which allows the user to select a screen mode and graphics card.</p>
+<p>The initial values at the addresses provided by card, w, and h are used as the default selections in the dialog if they are found in the driver and mode lists. If they are not found then the initial selections will be the first in each list. If you wish to ensure that the initial selection is always the first entry, then initialize the data at the addresses passed to the function to the value of 0 or -1.</p>
+<p>If the dialog is OK'd, it stores the selections at the addresses passed to the function.</p> <h2>RETURN VALUE</h2>
+<p>See the gfx_mode_select_filter function for the return values.</p>
+ <h2>SEE ALSO</h2>
+<p><b>gfx_mode_select_ex</b>(3alleg4), <b>gfx_mode_select_filter</b>(3alleg4), <b>set_gfx_mode</b>(3alleg4), <b>gui_fg_color</b>(3alleg4)</p>

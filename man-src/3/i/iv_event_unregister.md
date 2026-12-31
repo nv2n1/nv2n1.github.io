@@ -8,26 +8,21 @@ url: "/docs/linux/man/3-iv_event_unregister/"
 description: "IV_EVENT_INIT, iv_event_register, iv_event_unregister, iv_event_post – manage ivykis objects for event notification"
 ---
 
-<p> IV_EVENT_INIT, iv_event_register, iv_event_unregister, iv_event_post &#8211; manage ivykis objects for event notification</p>
-<h2>SYNOPSIS</h2>
-<p> <code>#include &lt;iv_event.h&gt;</code> </p>
-<pre><code>
+<p>IV_EVENT_INIT, iv_event_register, iv_event_unregister, iv_event_post – manage ivykis objects for event notification</p> <h2>SYNOPSIS</h2>
+<pre><code>#include &lt;iv_event.h&gt;
 struct iv_event {
-    void *cookie;
-    void (*handler)(void *);
+        void            *cookie;
+        void            (*handler)(void *);
 };
-</code></pre>
-<p> <code>int IV_EVENT_INIT(struct iv_event *</code><i>this</i><code>);</code><br/>
- <code>int iv_event_register(struct iv_event *</code><i>this</i><code>);</code><br/>
- <code>void iv_event_unregister(struct iv_event *</code><i>this</i><code>);</code><br/>
- <code>void iv_event_post(struct iv_event *</code><i>this</i><code>);</code> </p>
-<h2>DESCRIPTION</h2>
-<p> <code>iv_event</code> provides a way for delivering events to <code>ivykis</code>(3) recipients across thread boundaries. </p>
-<p> The intended event recipient calls <code>IV_EVENT_INIT</code> on a <code>struct iv_event</code> object, fills in <code>-&gt;cookie</code> and <code>-&gt;handler,</code> and then calls <code>iv_event_register</code> on the object. </p>
-<p> To generate an event, call <code>iv_event_post</code> on the previously initialized <code>struct iv_event</code> object. This will cause the callback specified by <code>-&gt;handler</code> to be called in the thread that the <code>struct iv_event</code> object was registered in, with <code>-&gt;cookie</code> as its sole argument. </p>
-<p> To deinitialize a <code>struct iv_event</code> object, call <code>iv_event_unregister</code> from the same thread that <code>iv_event_register</code> was called from on that object. </p>
-<p> It is permitted to unregister a <code>struct iv_event</code> object from any ivykis callback function in the thread it was registered in, including from a callback function triggered by this object, and it is permitted to free the memory corresponding to an unregistered object from its own callback function. </p>
-<p> <code>iv_event_post</code> can be called from the same thread that <code>iv_event_register</code> was called from, or from a different thread within the same process, but can not be called from a different process, and can not be called from signal handlers. If you need this functionality, look at <code>iv_event_raw</code>(3). </p>
-<p> Internally, <code>iv_event</code> is implemented as a wrapper around <code>iv_event_raw</code>(3), and multiplexes multiple <code>struct iv_event</code> objects over per-thread <code>struct iv_event_raw</code> objects, to save file descriptors and kernel resources. </p>
-<h2>SEE ALSO</h2>
-<p> <code>ivykis</code>(3), <code>iv_event_raw</code>(3) </p>
+int IV_EVENT_INIT(struct iv_event *this);
+int iv_event_register(struct iv_event *this);
+void iv_event_unregister(struct iv_event *this);
+void iv_event_post(struct iv_event *this);</code></pre><h2>DESCRIPTION</h2>
+<p><b>iv_event</b> provides a way for delivering events to <b><a href="/docs/linux/man/3-ivykis/">ivykis</a></b>(3) recipients across thread boundaries.</p>
+<p>The intended event recipient calls <b>IV_EVENT_INIT</b> on a <b>struct iv_event</b> object, fills in <b>-&gt;cookie</b> and <b>-&gt;handler,</b> and then calls <b>iv_event_register</b> on the object.</p>
+<p>To generate an event, call <b>iv_event_post</b> on the previously initialized <b>struct iv_event</b> object. This will cause the callback specified by <b>-&gt;handler</b> to be called in the thread that the <b>struct iv_event</b> object was registered in, with <b>-&gt;cookie</b> as its sole argument.</p>
+<p>To deinitialize a <b>struct iv_event</b> object, call <b>iv_event_unregister</b> from the same thread that <b>iv_event_register</b> was called from on that object.</p>
+<p>It is permitted to unregister a <b>struct iv_event</b> object from any ivykis callback function in the thread it was registered in, including from a callback function triggered by this object, and it is permitted to free the memory corresponding to an unregistered object from its own callback function.</p>
+<p><b>iv_event_post</b> can be called from the same thread that <b>iv_event_register</b> was called from, or from a different thread within the same process, but can not be called from a different process, and can not be called from signal handlers. If you need this functionality, look at <b><a href="/docs/linux/man/3-iv_event_raw/">iv_event_raw</a></b>(3).</p>
+<p>Internally, <b>iv_event</b> is implemented as a wrapper around <b><a href="/docs/linux/man/3-iv_event_raw/">iv_event_raw</a></b>(3), and multiplexes multiple <b>struct iv_event</b> objects over per-thread <b>struct iv_event_raw</b> objects, to save file descriptors and kernel resources.</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/3-ivykis/">ivykis</a></b>(3), <b><a href="/docs/linux/man/3-iv_event_raw/">iv_event_raw</a></b>(3)</p>

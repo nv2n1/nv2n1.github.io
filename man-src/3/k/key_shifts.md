@@ -8,14 +8,12 @@ url: "/docs/linux/man/3-key_shifts/"
 description: "key_shifts – Bitmask containing the current state of modifier keys. Allegro game programming library."
 ---
 
-<p> key_shifts &#8211; Bitmask containing the current state of modifier keys. Allegro game programming library.</p>
-<h2>SYNOPSIS</h2>
-<p> <code>#include &lt;<a href="file:/usr/include/allegro.h">allegro.h</a>&gt;</code> </p>
-<p> <code>extern volatile int key_shifts;</code></p>
-<h2>DESCRIPTION</h2>
-<p> Bitmask containing the current state of shift/ctrl/alt, the special Windows keys, and the accent escape characters. Wherever possible this value will be updated asynchronously, but if keyboard_needs_poll() returns TRUE, you must manually call poll_keyboard() to update it with the current input state. This can contain any of the flags: </p>
-<pre>
-   KB_SHIFT_FLAG
+<p>key_shifts – Bitmask containing the current state of modifier keys. Allegro game programming library.</p> <h2>SYNOPSIS</h2>
+<pre><code>#include &lt;allegro.h&gt;
+extern volatile int key_shifts;</code></pre><h2>DESCRIPTION</h2>
+<p>Bitmask containing the current state of shift/ctrl/alt, the special Windows keys, and the accent escape characters. Wherever possible this value will be updated asynchronously, but if keyboard_needs_poll() returns TRUE, you must manually call poll_keyboard() to update it with the current input state. This can contain any of the flags:</p>
+
+<pre>   KB_SHIFT_FLAG
    KB_CTRL_FLAG
    KB_ALT_FLAG
    KB_LWIN_FLAG
@@ -29,17 +27,15 @@ description: "key_shifts – Bitmask containing the current state of modifier ke
    KB_ACCENT1_FLAG
    KB_ACCENT2_FLAG
    KB_ACCENT3_FLAG
-   KB_ACCENT4_FLAG
-</pre>
-<p> Example: </p>
-<pre><code>
-if (key[KEY_W]) {
-    if (key_shifts &amp; KB_SHIFT_FLAG) {
-        /* User is pressing shift + W. */
-    } else {
-        /* Hmmm... lower case W then. */
-    }
-}
-</code></pre>
-<h2>SEE ALSO</h2>
-<p> <code>install_keyboard</code>(3), <code><a href="/docs/linux/man/3-poll_keyboard/">poll_keyboard</a></code>(3), <code><a href="/docs/linux/man/3-key/">key</a></code>(3), <code><a href="/docs/linux/man/3-excamera/">excamera</a></code>(3), <code><a href="/docs/linux/man/3-exkeys/">exkeys</a></code>(3) </p>
+   KB_ACCENT4_FLAG</pre>
+<p>Example:</p>
+
+<pre>   if (key[KEY_W]) {
+      if (key_shifts &amp; KB_SHIFT_FLAG) {
+         /* User is pressing shift + W. */
+      } else {
+         /* Hmmm... lower case W then. */
+      }
+   }</pre>
+ <h2>SEE ALSO</h2>
+<p><b>install_keyboard</b>(3alleg4), <b>poll_keyboard</b>(3alleg4), <b>key</b>(3alleg4), <b>excamera</b>(3alleg4), <b>exkeys</b>(3alleg4)</p>

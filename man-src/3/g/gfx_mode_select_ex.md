@@ -8,12 +8,12 @@ url: "/docs/linux/man/3-gfx_mode_select_ex/"
 description: "gfx_mode_select_ex – Extended version of the graphics mode selection dialog. Allegro game programming library."
 ---
 
-<p> gfx_mode_select_ex &#8211; Extended version of the graphics mode selection dialog. Allegro game programming library.</p>
-<h2>SYNOPSIS</h2>
-<p> <code>#include &lt;<a href="file:/usr/include/allegro.h">allegro.h</a>&gt;</code> </p>
-<p> <code>int gfx_mode_select_ex(int *card, int *w, int *h, int *color_depth);</code></p>
-<h2>DESCRIPTION</h2>
-<p> Extended version of the graphics mode selection dialog, which allows the user to select the color depth as well as the resolution and hardware driver. </p>
-<p> This version of the function reads the initial values from the parameters when it activates so you can specify the default values. In fact, you should be sure not to pass in uninitialised values. </p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/3-gfx_mode_select/">gfx_mode_select</a></code>(3), <code><a href="/docs/linux/man/3-gfx_mode_select_filter/">gfx_mode_select_filter</a></code>(3), <code><a href="/docs/linux/man/3-set_color_depth/">set_color_depth</a></code>(3), <code><a href="/docs/linux/man/3-set_gfx_mode/">set_gfx_mode</a></code>(3), <code><a href="/docs/linux/man/3-gui_fg_color/">gui_fg_color</a></code>(3), <code><a href="/docs/linux/man/3-ex3d/">ex3d</a></code>(3), <code><a href="/docs/linux/man/3-exscn3d/">exscn3d</a></code>(3), <code><a href="/docs/linux/man/3-exswitch/">exswitch</a></code>(3), <code><a href="/docs/linux/man/3-exupdate/">exupdate</a></code>(3), <code><a href="/docs/linux/man/3-exzbuf/">exzbuf</a></code>(3) </p>
+<p>gfx_mode_select_ex – Extended version of the graphics mode selection dialog. Allegro game programming library.</p> <h2>SYNOPSIS</h2>
+<pre><code>#include &lt;allegro.h&gt;
+int gfx_mode_select_ex(int *card, int *w, int *h, int *color_depth);</code></pre><h2>DESCRIPTION</h2>
+<p>Extended version of the graphics mode selection dialog, which also allows the user to select the color depth.</p>
+<p>As with gfx_mode_select, the values stored at the addresses passed to the function will be used as suggestions for the initial selections in the dialog, defaulting to the first entry in each list if the values are not found. Initialize the data stored at the addresses passed to the function to the value of 0 or -1 if you want to ensure that the initial selection for each list will be the first entry.</p>
+<p>If the dialog is OK'd, it stores the selections at the addresses passed to the function.</p> <h2>RETURN VALUE</h2>
+<p>See the gfx_mode_select_filter function for the return values.</p>
+ <h2>SEE ALSO</h2>
+<p><b>gfx_mode_select</b>(3alleg4), <b>gfx_mode_select_filter</b>(3alleg4), <b>set_color_depth</b>(3alleg4), <b>set_gfx_mode</b>(3alleg4), <b>gui_fg_color</b>(3alleg4), <b>ex3d</b>(3alleg4), <b>exscn3d</b>(3alleg4), <b>exswitch</b>(3alleg4), <b>exupdate</b>(3alleg4), <b>exzbuf</b>(3alleg4)</p>

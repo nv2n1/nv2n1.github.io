@@ -8,17 +8,14 @@ url: "/docs/linux/man/3-iv_deinit/"
 description: "iv_init, iv_deinit, iv_inited – initialise and deinitialise ivykis"
 ---
 
-<p> iv_init, iv_deinit, iv_inited &#8211; initialise and deinitialise ivykis</p>
-<h2>SYNOPSIS</h2>
-<p> <code>#include &lt;iv.h&gt;</code> </p>
-<p> <code>void iv_init(void);</code><br/>
- <code>void iv_deinit(void);</code><br/>
- <code>int iv_inited(void);</code> </p>
-<h2>DESCRIPTION</h2>
-<p> <code>iv_init</code> initialises the current thread&#8217;s ivykis event loop. </p>
-<p> Each thread that wants to use ivykis must call <code>iv_init</code> before any other ivykis functions are called. </p>
-<p> The very first call to <code>iv_init</code> in a process must run to completion before other threads are allowed to call <code>iv_init,</code> but subsequent calls to <code>iv_init</code> can be done concurrently. </p>
-<p> <code>iv_deinit</code> frees all resources allocated by ivykis in this thread, and should be called before this thread exits. </p>
-<p> <code>iv_inited</code> returns true if <code>iv_init</code> has been called in this thread. After <code>iv_deinit</code> is called, it will return false.</p>
-<h2>SEE ALSO</h2>
-<p> <code>ivykis</code>(3), <code>iv_examples</code>(3) </p>
+<p>iv_init, iv_deinit, iv_inited – initialise and deinitialise ivykis</p> <h2>SYNOPSIS</h2>
+<pre><code>#include &lt;iv.h&gt;
+void iv_init(void);
+void iv_deinit(void);
+int iv_inited(void);</code></pre><h2>DESCRIPTION</h2>
+<p><b>iv_init</b> initialises the current thread's ivykis event loop.</p>
+<p>Each thread that wants to use ivykis must call <b>iv_init</b> before any other ivykis functions are called.</p>
+<p>The very first call to <b>iv_init</b> in a process must run to completion before other threads are allowed to call <b>iv_init,</b> but subsequent calls to <b>iv_init</b> can be done concurrently.</p>
+<p><b>iv_deinit</b> frees all resources allocated by ivykis in this thread, and should be called before this thread exits.</p>
+<p><b>iv_inited</b> returns true if <b>iv_init</b> has been called in this thread. After <b>iv_deinit</b> is called, it will return false.</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/3-ivykis/">ivykis</a></b>(3), <b><a href="/docs/linux/man/3-iv_examples/">iv_examples</a></b>(3)</p>
