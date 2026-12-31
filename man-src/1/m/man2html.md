@@ -8,88 +8,66 @@ url: "/docs/linux/man/1-man2html/"
 description: "man2html – format a manual page in html"
 ---
 
-<p> man2html &#8211; format a manual page in html </p>
-<h2>SYNOPSIS</h2>
-<p> man2html [options] [file]</p>
-<h2>DESCRIPTION</h2>
-<p> <code>man2html</code> converts a manual page as found in <i>file</i> (or stdin, in case no file argument, or the argument &quot;-&quot;, is given) from man-style nroff into html, and prints the result on stdout. It does support tbl but does not know about eqn. The exit status is 0. If something goes wrong, an error page is printed on stdout. </p>
-<p> This can be used as a stand-alone utility, but is mainly intended as an auxiliary, to enable users to browse their man pages using a html browser like <code><a href="/docs/linux/man/1-lynx/">lynx</a></code>(1), <code>xmosaic</code>(1) or <code>netscape</code>(1). </p>
-<p> The main part of <code>man2html</code> is the troff-to-html engine written by Richard Verhoeven (rcb5 [at] win.tue.nl). It adds hyperlinks for the following constructs: </p>
-<table>
-<tr VALIGN=top>
-<td>foo(3x)</td>
-<td>&quot;<a rel="nofollow" href="http://localhost/cgi-bin/man/man2html?3x+foo">http://localhost/cgi-bin/man/man2html?3x+foo</a>&quot;
-</td>
-</tr>
-<tr VALIGN=top>
-<td><a href="method://string">method://string</a></td>
-<td>&quot;<a href="method://string">method://string</a>&quot;
-</td>
-</tr>
-<tr VALIGN=top>
-<td><a rel="nofollow" href="http://www.host.name">www.host.name</a></td>
-<td>&quot;<a rel="nofollow" href="http://www.host.name">http://www.host.name</a>&quot;
-</td>
-</tr>
-<tr VALIGN=top>
-<td><a href="ftp://ftp.host.name">ftp.host.name</a></td>
-<td>&quot;<a href="ftp://ftp.host.name">ftp://ftp.host.name</a>&quot;
-</td>
-</tr>
-<tr VALIGN=top>
-<td>name [at] host</td>
-<td>&quot;mailto:name [at] host&quot;
-</td>
-</tr>
-<tr VALIGN=top>
-<td>&lt;string.h&gt;</td>
-<td>&quot;file:/usr/include/string.h&quot;
-</td>
-</tr>
+<p>man2html – format a manual page in html</p> <h2>SYNOPSIS</h2>
+<pre><code>man2html [options] [file]</code></pre><h2>DESCRIPTION</h2>
+<p><b>man2html</b> converts a manual page as found in <i>file</i> (or stdin, in case no file argument, or the argument &quot;-&quot;, is given) from man-style nroff into html, and prints the result on stdout. It does support tbl but does not know about eqn. The exit status is 0. If something goes wrong, an error page is printed on stdout.</p>
+<p>This can be used as a stand-alone utility, but is mainly intended as an auxiliary, to enable users to browse their man pages using a html browser like <b><a href="/docs/linux/man/1-lynx/">lynx</a></b>(1), <b>xmosaic</b>(1) or <b>netscape</b>(1).</p>
+<p>The main part of <b>man2html</b> is the troff-to-html engine written by Richard Verhoeven (rcb5@win.tue.nl). It adds hyperlinks for the following constructs:</p>
+
+<table> <tr> <td>foo(3x)</td> <td>&quot;http://localhost/cgi-bin/man/man2html?3x+foo&quot;</td> </tr> <tr> <td>method://string</td> <td>&quot;method://string&quot;</td> </tr> <tr> <td>www.host.name</td> <td>&quot;http://www.host.name&quot;</td> </tr> <tr> <td>ftp.host.name</td> <td>&quot;ftp://ftp.host.name&quot;</td> </tr> <tr> <td>name@host</td> <td>&quot;mailto:name@host&quot;</td> </tr> <tr> <td>&lt;string.h&gt;</td> <td>&quot;file:/usr/include/string.h&quot;</td> </tr>
 </table>
-<p> (The first of these can be tuned by options &#8211; see below.) No lookup is done &#8211; the links generated need not exist. Also an index with internal hyperlinks to the various sections is generated, so that it is easier to find one&#8217;s way in large man pages like <code><a href="/docs/linux/man/1-bash/">bash</a></code>(1). </p>
-<h2>OPTIONS</h2>
-<p> When reading from stdin, it is not always clear how to do .so expansion. The -D option allows a script to define the working directory. </p>
-<dl>
-<dt><code>-D pathname</code></dt>
-<dd> Strip the last two parts from the pathname, and do a <i>chdir</i>(<i>dir</i>) before starting the conversion.</dd></dl>
-<p> The -E option allows the easy generation of error messages from a cgi script. </p>
-<dl>
-<dt><code>-E string</code></dt>
-<dd> Output an error page containing the given error message.</dd></dl>
-<p> The general form of a hyperlink generated for a man page reference is</p>
-<dl>
-<dd> &lt;method:cgipath&gt;&lt;man2htmlpath&gt;&lt;separator&gt;&lt;manpage&gt;</dd></dl>
-<p> with a default as shown above. The parts of this hyperlink are set using the various options.</p>
-<dl>
-<dt><code>-h</code></dt>
-<dd> Set method:cgipath to <a rel="nofollow" href="http://localhost.">http://localhost.</a></dd>
-<dt><code>-H</code><i> host[.domain][:port]</i></dt>
-<dd> Set method:cgipath to http://<i>host.domain:port</i>.</dd>
-<dt><code>-l</code></dt>
-<dd> Set method:cgipath to lynxcgi:<i>/usr/lib</i>.</dd>
-<dt><code>-L</code><i> dir</i></dt>
-<dd> Set method:cgipath to lynxcgi:<i>dir</i>.</dd>
-<dt><code>-M</code><i> man2htmlpath</i></dt>
-<dd> Set the man2htmlpath to use. The default is <i>/cgi-bin/man/man2html</i>.</dd>
-<dt><code>-p</code></dt>
-<dd> Set separator to &#8216;/&#8217;.</dd>
-<dt><code>-q</code></dt>
-<dd> Set separator to &#8216;?&#8217;. This is the default.</dd>
-<dt><code>-r</code></dt>
-<dd> Use relative html paths, instead of cgi-bin paths.</dd></dl>
-<p> On a machine without running <code>httpd</code>, one can use <code>lynx</code> to browse the man pages, using the lynxcgi method. When some http daemon is running, lynx, or any other browser, can be used to browse the man pages, using the http method. The option -l (for `lynxcgi&#8217;) selects the former behaviour. With it, the default cgipath is <i>/usr/lib</i>. </p>
-<p> In general, a cgi script can be called by</p>
-<dl>
-<dd> &lt;path_to_script&gt;/&lt;more_path&gt;?&lt;query&gt;</dd></dl>
-<p> and the environment variables PATH_INFO and QUERY_STRING will be set to &lt;more_path&gt; and &lt;query&gt;, respectively. Since lynxcgi does not handle the PATH_INFO part, we generate hyperlinks with `?&#8217; as a separator by default. The option -p (for `path&#8217;) selects &#8216;/&#8217; as a separator, while the option -q (for `query&#8217;) selects &#8216;?&#8217; as a separator. </p>
-<p> The option -H <i>host</i> will specify the host to use (instead of <i>localhost</i>). A cgi script could use</p>
-<dl>
-<dd> man2html -H $SERVER_NAME</dd></dl>
-<p> if the variable SERVER_NAME is set. This would allow your machine to act as a server and export man pages. </p>
-<h2>BUGS</h2>
-<p> There are many heuristics. The output will not always be perfect. The lynxcgi method will not work if lynx was compiled without selecting support for it. There may be problems with security. </p>
-<h2>AUTHOR</h2>
-<p> Richard Verhoeven was the original author of <code>man2html</code>. Michael Hamilton and Andries Brouwer subsequently improved on it. Federico Lucifredi &lt;flucifredi [at] acm.org&gt; is the current maintainer. </p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-lynx/">lynx</a></code>(1), <code><a href="/docs/linux/man/1-man/">man</a></code>(1), <code><a href="/docs/linux/man/1-hman/">hman</a></code>(1) </p>
+<p>(The first of these can be tuned by options - see below.) No lookup is done - the links generated need not exist. Also an index with internal hyperlinks to the various sections is generated, so that it is easier to find one's way in large man pages like <b><a href="/docs/linux/man/1-bash/">bash</a></b>(1).</p>
+ <h2>OPTIONS</h2>
+<p>When reading from stdin, it is not always clear how to do .so expansion. The -D option allows a script to define the working directory.</p>
+<dl> 
+<dt><b>-D pathname</b></dt> 
+<dd>Strip the last two parts from the pathname, and do a <i>chdir</i>(<i>dir</i>) before starting the conversion.</dd>
+</dl>
+<p>The -E option allows the easy generation of error messages from a cgi script.</p>
+<dl> 
+<dt><b>-E string</b></dt> 
+<dd>Output an error page containing the given error message.</dd>
+</dl>
+<p>The general form of a hyperlink generated for a man page reference is</p>
+<dl> 
+ 
+<dd>&lt;method:cgipath&gt;&lt;man2htmlpath&gt;&lt;separator&gt;&lt;manpage&gt;</dd>
+</dl>
+<p>with a default as shown above. The parts of this hyperlink are set using the various options.</p>
+<dl> 
+<dt><b>-h</b></dt> 
+<dd>Set method:cgipath to http://localhost.</dd> 
+<dt><b>-H</b><i> host[.domain][:port]</i></dt> 
+<dd>Set method:cgipath to http://<i>host.domain:port</i>.</dd> 
+<dt><b>-l</b></dt> 
+<dd>Set method:cgipath to lynxcgi:<i>/usr/lib</i>.</dd> 
+<dt><b>-L</b><i> dir</i></dt> 
+<dd>Set method:cgipath to lynxcgi:<i>dir</i>.</dd> 
+<dt><b>-M</b><i> man2htmlpath</i></dt> 
+<dd>Set the man2htmlpath to use. The default is <i>/cgi-bin/man/man2html</i>.</dd> 
+<dt><b>-p</b></dt> 
+<dd>Set separator to '/'.</dd> 
+<dt><b>-q</b></dt> 
+<dd>Set separator to '?'. This is the default.</dd> 
+<dt><b>-r</b></dt> 
+<dd>Use relative html paths, instead of cgi-bin paths.</dd>
+</dl>
+<p>On a machine without running <b>httpd</b>, one can use <b>lynx</b> to browse the man pages, using the lynxcgi method. When some http daemon is running, lynx, or any other browser, can be used to browse the man pages, using the http method. The option -l (for `lynxcgi') selects the former behaviour. With it, the default cgipath is <i>/usr/lib</i>.</p>
+<p>In general, a cgi script can be called by</p>
+<dl> 
+ 
+<dd>&lt;path_to_script&gt;/&lt;more_path&gt;?&lt;query&gt;</dd>
+</dl>
+<p>and the environment variables PATH_INFO and QUERY_STRING will be set to &lt;more_path&gt; and &lt;query&gt;, respectively. Since lynxcgi does not handle the PATH_INFO part, we generate hyperlinks with `?' as a separator by default. The option -p (for `path') selects '/' as a separator, while the option -q (for `query') selects '?' as a separator.</p>
+<p>The option -H <i>host</i> will specify the host to use (instead of <i>localhost</i>). A cgi script could use</p>
+<dl> 
+ 
+<dd>man2html -H $SERVER_NAME</dd>
+</dl>
+<p>if the variable SERVER_NAME is set. This would allow your machine to act as a server and export man pages.</p>
+ <h2>BUGS</h2>
+<p>There are many heuristics. The output will not always be perfect. The lynxcgi method will not work if lynx was compiled without selecting support for it. There may be problems with security.</p>
+ <h2>AUTHOR</h2>
+<p>Richard Verhoeven was the original author of <b>man2html</b>. Michael Hamilton and Andries Brouwer subsequently improved on it. Federico Lucifredi &lt;flucifredi@acm.org&gt; is the current maintainer.</p>
+ <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-lynx/">lynx</a></b>(1), <b><a href="/docs/linux/man/1-man/">man</a></b>(1), <b><a href="/docs/linux/man/1-hman/">hman</a></b>(1)</p>

@@ -5,23 +5,38 @@ name: "markdown-calibre"
 section: "1"
 letter: "m"
 url: "/docs/linux/man/1-markdown-calibre/"
-description: "markdown-calibre – markdown tool for calibre"
+description: "markdown-calibre – convert Markdown text to XHTML/HTML"
 ---
 
-<p> <code> markdown-calibre </code>&#8211; markdown tool for calibre </p>
-<h2>USAGE</h2>
-<p> markdown-calibre INPUTFILE [options]</p>
-<h2>DESCRIPTION</h2>
-<h2>MAIN OPTIONS</h2>
-<dl>
-<dt><code>-h</code>, <code>--help</code></dt>
-<dd> show this help message and exit <code>-f</code> OUTPUT_FILE, <code>--file</code>=OUTPUT_FILE write output to OUTPUT_FILE</dd>
-<dt><code>-e</code> ENCODING, <code>--encoding</code>=ENCODING</dt>
-<dd> encoding for input and output files</dd>
-<dt><code>-q</code>, <code>--quiet</code></dt>
-<dd> suppress all messages <code>-v</code>, <code>--verbose</code> print info messages</dd>
-<dt><code>-s</code> SAFE_MODE, <code>--safe</code>=SAFE_MODE</dt>
-<dd> same mode (&#8216;replace&#8217;, &#8216;remove&#8217; or &#8216;escape&#8217; user&#8217;s HTML tag)</dd>
-<dt><code>--noisy</code></dt>
-<dd> print debug messages <code>-x</code> EXTENSION, <code>--extension</code>=EXTENSION load extension EXTENSION </dd>
-</dl>
+<p>markdown-calibre – convert Markdown text to XHTML/HTML</p> <h2>SYNOPSIS</h2>
+<p>markdown-calibre [options] [INPUTFILE]</p><pre><code>(STDIN is assumed if no INPUTFILE is given)</code></pre><h2>DESCRIPTION</h2>
+<p>A Python implementation of John Gruber's Markdown.</p>
+<dl> 
+ 
+<dd>https://python-markdown.github.io/</dd>
+</dl> <h2>OPTIONS</h2>
+<dl> 
+<dt><b>--version</b></dt> 
+<dd>show program's version number and exit</dd> 
+<dt><b>-h</b>, <b>--help</b></dt> 
+<dd>show this help message and exit</dd> 
+<dt><b>-f</b> <i>OUTPUT_FILE</i>, <b>--file</b>=<i>OUTPUT_FILE</i></dt> 
+<dd>Write output to <i>OUTPUT_FILE</i>. Defaults to STDOUT.</dd> 
+<dt><b>-e</b> <i>ENCODING</i>, <b>--encoding</b>=<i>ENCODING</i></dt> 
+<dd>Encoding for input and output files.</dd> 
+<dt><b>-o</b> <i>OUTPUT_FORMAT</i>, <b>--output_format</b>=<i>OUTPUT_FORMAT</i></dt> 
+<dd>Use output format 'xhtml' (default) or 'html'.</dd> 
+<dt><b>-n</b>, <b>--no_lazy_ol</b></dt> 
+<dd>Observe number of first item of ordered lists.</dd> 
+<dt><b>-x</b> <i>EXTENSION</i>, <b>--extension</b>=<i>EXTENSION</i></dt> 
+<dd>Load extension <i>EXTENSION</i>.</dd> 
+<dt><b>-c</b> <i>CONFIG_FILE</i>, <b>--extension_configs</b>=<i>CONFIG_FILE</i></dt> 
+<dd>Read extension configurations from <i>CONFIG_FILE</i>. <i>CONFIG_FILE</i> must be of JSON or YAML format. YAML format requires that a python YAML library be installed. The parsed JSON or YAML must result in a python dictionary which would be accepted by the 'extension_configs' keyword on the markdown.Markdown class. The extensions must also be loaded with the `--extension` option.</dd> 
+<dt><b>-q</b>, <b>--quiet</b></dt> 
+<dd>Suppress all warnings.</dd> 
+<dt><b>-v</b>, <b>--verbose</b></dt> 
+<dd>Print all warnings.</dd> 
+<dt><b>--noisy</b></dt> 
+<dd>Print debug messages.</dd>
+</dl> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-calibre/">calibre</a></b>(1)</p>

@@ -8,54 +8,14 @@ url: "/docs/linux/man/1-marked/"
 description: "marked – a javascript markdown parser"
 ---
 
-<p> marked &#8211; a javascript markdown parser</p>
-<h2>SYNOPSIS</h2>
-<p> <code>marked</code> [-o <i>&lt;output&gt;</i>] [-i <i>&lt;input&gt;</i>] [--help] [--tokens] [--pedantic] [--gfm] [--breaks] [--tables] [--sanitize] [--smart-lists] [--lang-prefix <i>&lt;prefix&gt;</i>] [--no-etc&#8230;] [--silent] [<i>filename</i>] </p>
-<h2>DESCRIPTION</h2>
-<p> <code>marked</code> is a full-featured javascript markdown parser, built for speed. It also includes multiple GFM features. </p>
-<h2>EXAMPLES</h2>
-<dl>
-<dt>cat in.md | marked &gt; out.html</dt>
-<dt>echo &quot;hello *world*&quot; | marked</dt>
-<dt>marked -o out.html in.md --gfm</dt>
-<dt>marked --output=&quot;hello world.html&quot; -i in.md --no-breaks</dt>
-</dl>
-<h2>OPTIONS</h2>
-<dl>
-<dt><code>-o, --output&nbsp;[</code><i>output</i>]</dt>
-<dd> Specify file output. If none is specified, write to stdout.</dd>
-<dt><code>-i, --input&nbsp;[</code><i>input</i>]</dt>
-<dd> Specify file input, otherwise use last argument as input file. If no input file is specified, read from stdin.</dd>
-<dt><code>-t, --tokens</code></dt>
-<dd> Output a token stream instead of html.</dd>
-<dt><code>--pedantic</code></dt>
-<dd> Conform to obscure parts of markdown.pl as much as possible. Don&#8217;t fix original markdown bugs.</dd>
-<dt><code>--gfm</code></dt>
-<dd> Enable github flavored markdown.</dd>
-<dt><code>--breaks</code></dt>
-<dd> Enable GFM line breaks. Only works with the gfm option.</dd>
-<dt><code>--tables</code></dt>
-<dd> Enable GFM tables. Only works with the gfm option.</dd>
-<dt><code>--sanitize</code></dt>
-<dd> Sanitize output. Ignore any HTML input.</dd>
-<dt><code>--smart-lists</code></dt>
-<dd> Use smarter list behavior than the original markdown.</dd>
-<dt><code>--lang-prefix&nbsp;[</code><i>prefix</i>]</dt>
-<dd> Set the prefix for code block classes.</dd>
-<dt><code>--no-sanitize, -no-etc&#8230;</code></dt>
-<dd> The inverse of any of the marked options above.</dd>
-<dt><code>--silent</code></dt>
-<dd> Silence error output.</dd>
-<dt><code>-h, --help</code></dt>
-<dd> Display help information. </dd>
-</dl>
-<h2>CONFIGURATION</h2>
-<p> For configuring and running programmatically. </p>
-<p> <code>Example</code> </p>
-<p>&nbsp;require(&#8216;marked&#8217;)(&#8216;*foo*&#8217;,&nbsp;{&nbsp;gfm: true&nbsp;}); </p>
-<h2>BUGS</h2>
-<p> Please report any bugs to <a rel="nofollow" href="https://github.com/chjj/marked.">https://github.com/chjj/marked.</a> </p>
-<h2>LICENSE</h2>
-<p> Copyright (c) 2011-2014, Christopher Jeffrey (MIT License). </p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-markdown/">markdown</a>(1),</code> <code>node.js(1)</code> </p>
+<p><b>marked</b> - a javascript markdown parser</p> <h2>SYNOPSIS</h2>
+<pre><code>marked [-o &lt;output file&gt;] [-i &lt;input file&gt;] [-s &lt;markdown string&gt;] [-c &lt;config file&gt;] [--help] [--version] [--tokens] [--no-clobber] [--pedantic] [--gfm] [--breaks] [--no-etc...] [--silent] [filename]</code></pre><h2>DESCRIPTION</h2>
+<p>marked is a full-featured javascript markdown parser, built for speed. <br/> It also includes multiple GFM features.</p> <h2>EXAMPLES</h2> <pre>cat in.md | marked &gt; out.html</pre> <pre>echo &quot;hello *world*&quot; | marked</pre> <pre>marked -o out.html -i in.md --gfm</pre> <pre>marked --output=&quot;hello world.html&quot; -i in.md --no-breaks</pre> <h2>OPTIONS</h2> <ul> <li>-o, --output [output file] <br/> Specify file output. If none is specified, write to stdout.</li> <li>-i, --input [input file] <br/> Specify file input, otherwise use last argument as input file. <br/> If no input file is specified, read from stdin.</li> <li>-s, --string [markdown string] <br/> Specify string input instead of a file.</li> <li>-c, --config [config file] <br/> Specify config file to use instead of the default <b>~/.marked.json</b> or <b>~/.marked.js</b> or <b>~/.marked/index.js</b>.</li> <li>-t, --tokens <br/> Output a token list instead of html.</li> <li>-n, --no-clobber <br/> Do not overwrite <b>output</b> if it exists.</li> <li>--pedantic <br/> Conform to obscure parts of markdown.pl as much as possible. <br/> Don't fix original markdown bugs.</li> <li>--gfm <br/> Enable github flavored markdown.</li> <li>--breaks <br/> Enable GFM line breaks. Only works with the gfm option.</li> <li>--no-breaks, -no-etc... <br/> The inverse of any of the marked options above.</li> <li>--silent <br/> Silence error output.</li> <li>-h, --help <br/> Display help information.  </li>
+</ul> <h2>CONFIGURATION</h2>
+<p>For configuring and running programmatically.</p>
+<p>Example</p> <pre>import { Marked } from 'marked';
+const marked = new Marked({ gfm: true });
+marked.parse('*foo*');</pre> <h2>BUGS</h2>
+<p>Please report any bugs to https://github.com/markedjs/marked</p> <h2>LICENSE</h2>
+<p>Copyright (c) 2018+, MarkedJS. (MIT License) <br/> Copyright (c) 2011-2018, Christopher Jeffrey. (MIT License)</p> <h2>SEE ALSO</h2>
+<p><a href="/docs/linux/man/1-markdown/">markdown</a>(1), <a href="/docs/linux/man/1-nodejs/">nodejs</a>(1)</p>
