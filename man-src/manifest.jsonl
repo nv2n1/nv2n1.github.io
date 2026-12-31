@@ -7108,7 +7108,7 @@
 {"id": 298156, "section": "1", "name": "mdconvert", "url": "/docs/linux/man/1-mdconvert/", "title": "mdconvert(1)", "description": "mdconvert – Maildir mailbox UID storage scheme converter"}
 {"id": 298157, "section": "1", "name": "mdel", "url": "/docs/linux/man/1-mdel/", "title": "mdel(1)", "description": "mdel – delete an MSDOS file"}
 {"id": 298158, "section": "1", "name": "mdeltree", "url": "/docs/linux/man/1-mdeltree/", "title": "mdeltree(1)", "description": "mdeltree – recursively delete an MSDOS directory and its contents"}
-{"id": 298159, "section": "1", "name": "mdiff", "url": "/docs/linux/man/1-mdiff/", "title": "mdiff(1)", "description": "mDiff – Calculates the difference between a pair of overlapping images"}
+{"id": 298159, "section": "1", "name": "mdiff", "url": "/docs/linux/man/1-mdiff/", "title": "mdiff(1)", "description": "mdiff – manual page for mdiff 1.2.2"}
 {"id": 298160, "section": "1", "name": "mdig", "url": "/docs/linux/man/1-mdig/", "title": "mdig(1)", "description": "mdig – DNS pipelined lookup utility"}
 {"id": 298161, "section": "1", "name": "mdir", "url": "/docs/linux/man/1-mdir/", "title": "mdir(1)", "description": "mdir – display an MSDOS directory"}
 {"id": 298162, "section": "1", "name": "mdm", "url": "/docs/linux/man/1-mdm/", "title": "mdm(1)", "description": "MDM – The MDM Display Manager"}
@@ -7156,12 +7156,12 @@
 {"id": 298204, "section": "1", "name": "memerror", "url": "/docs/linux/man/1-memerror/", "title": "memerror(1)", "description": ""}
 {"id": 298205, "section": "1", "name": "memexist", "url": "/docs/linux/man/1-memexist/", "title": "memexist(1)", "description": "memexist – libmemcached Documentation"}
 {"id": 298206, "section": "1", "name": "memflush", "url": "/docs/linux/man/1-memflush/", "title": "memflush(1)", "description": "memflush – libmemcached Documentation"}
-{"id": 298207, "section": "1", "name": "memparse", "url": "/docs/linux/man/1-memparse/", "title": "memparse(1)", "description": "xerces-c – xerces-c sample program"}
+{"id": 298207, "section": "1", "name": "memparse", "url": "/docs/linux/man/1-memparse/", "title": "memparse(1)", "description": "memparse – libmemcached Documentation"}
 {"id": 298208, "section": "1", "name": "memping", "url": "/docs/linux/man/1-memping/", "title": "memping(1)", "description": "memping – libmemcached Documentation"}
 {"id": 298209, "section": "1", "name": "memprobe", "url": "/docs/linux/man/1-memprobe/", "title": "memprobe(1)", "description": "memprobe – ROOT utility to examine memory usage"}
 {"id": 298210, "section": "1", "name": "memrm", "url": "/docs/linux/man/1-memrm/", "title": "memrm(1)", "description": "memrm – libmemcached Documentation"}
 {"id": 298211, "section": "1", "name": "memslap", "url": "/docs/linux/man/1-memslap/", "title": "memslap(1)", "description": "memslap – libmemcached Documentation"}
-{"id": 298212, "section": "1", "name": "memstat", "url": "/docs/linux/man/1-memstat/", "title": "memstat(1)", "description": "memstat – Identify what's using up virtual memory."}
+{"id": 298212, "section": "1", "name": "memstat", "url": "/docs/linux/man/1-memstat/", "title": "memstat(1)", "description": "memstat – libmemcached Documentation"}
 {"id": 298213, "section": "1", "name": "memstomp", "url": "/docs/linux/man/1-memstomp/", "title": "memstomp(1)", "description": "memstomp – detect function calls with overlapping memory regions"}
 {"id": 298214, "section": "1", "name": "memtouch", "url": "/docs/linux/man/1-memtouch/", "title": "memtouch(1)", "description": "memtouch – libmemcached Documentation"}
 {"id": 298215, "section": "1", "name": "memusage", "url": "/docs/linux/man/1-memusage/", "title": "memusage(1)", "description": "memusage – profile memory usage of a program"}
