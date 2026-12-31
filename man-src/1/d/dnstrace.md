@@ -5,26 +5,20 @@ name: "dnstrace"
 section: "1"
 letter: "d"
 url: "/docs/linux/man/1-dnstrace/"
-description: "dnstrace [OPTIONS] <TYPE> <DOMAIN-NAME> <ROOT-IP> [<ROOT-IP> …]"
+description: "dnstrace – dns lookup tool"
 ---
 
-<p> <code>dnstrace</code> [OPTIONS] &lt;TYPE&gt; &lt;DOMAIN-NAME&gt; &lt;ROOT-IP&gt; [&lt;ROOT-IP&gt; &#8230;] </p>
-<h2>DESCRIPTION</h2>
-<p> <code>dnstrace</code> is a useful debugging tool to search for all DNS servers that can affect the resolution of records of given &lt;TYPE&gt; under the give &lt;DOMAIN-NAME&gt; starting from the root name server &lt;ROOT-IP&gt;. <code>dnstrace</code> uses the standard DNS resolution algorithm but follows all possible paths in the algorithm. It prints all responses it receives from the DNS servers. It also prints warnings about slow servers, dead servers, misdelegated servers and misformatted packets. </p>
-<p>&nbsp;&nbsp;$&nbsp;dnstrace A google.com 127.0.0.1 | dnstrcesort </p>
-<p> One can use the <code>dnstracesort</code> in conjunction with the <code>dnstrace</code>. It produces more human friendly sorted output. </p>
-<h2>OPTIONS</h2>
-<dl>
-<dt><code>-h --help</code></dt>
-<dd>
-&nbsp;print this help</dd>
-<dt><code>-v --version</code></dt>
-<dd>
-&nbsp;print version information </dd>
-</dl>
-<h2>SEE</h2>
-<p> <a rel="nofollow" href="http://cr.yp.to/djbdns/debugging.html">http://cr.yp.to/djbdns/debugging.html</a> </p>
-<h2>BUGS</h2>
-<p> Report bugs to &lt;pj.pandit [at] yahoo.co.in&gt; </p>
-<h2>Manual Author</h2>
-<p> Prasad J Pandit </p>
+<p>dnstrace – dns lookup tool</p>
+ <h2>SYNOPSIS</h2>
+<pre><code>dnstrace t fqdn r</code></pre><h2>DESCRIPTION</h2>
+<p><b>dnstrace</b> searches for all DNS servers that can affect the resolution of records of type <i>t</i> under the domain name <i>fqdn</i>, starting from the root server <i>r</i>. You can list more than one root server.</p>
+<p><b>dnstrace</b> uses the standard DNS resolution algorithm, but follows all possible paths in the algorithm. It prints all responses it receives from DNS servers; it also prints warnings about slow servers, dead servers, misdelegated (``lame'') servers, and misformatted packets. <b>dnstrace</b> is similar in spirit to DOC and dnswalk but is much more effective than those tools at debugging resolution problems.</p>
+<p>In versions 1.03 and above: You can pipe <b>dnstrace</b> through <b>dnstracesort</b>(1) for human-friendly output. <b>dnstrace</b> can take a long time to run, so standard procedure is to save its output in a file:</p>
+<p> <br/> dnstrace any www.aol.com a.root-servers.net &gt; AOL &amp;</p>
+<p>Then you can run <b>dnstracesort</b>(1) to see the results so far:</p>
+<p> <br/> dnstracesort &lt; AOL | less</p>
+<p>The <b>dnstracesort</b>(1) output uses <i>ul</i> codes for boldface and underline; these codes are displayed properly by <b><a href="/docs/linux/man/1-less/">less</a></b>(1).</p>
+<p>Beware that, as of January 2001, <b>dnstrace</b> produces more than 5 megabytes of output for the complete trace of cr.yp.to starting from all the root servers. It ends up sending more than 6000 queries to more than 200 different servers.</p>
+ <h2>SEE ALSO</h2>
+<p><a href="/docs/linux/man/1-dnsip/">dnsip</a>(1), <a href="/docs/linux/man/1-dnsipq/">dnsipq</a>(1), dnsmx(1), <a href="/docs/linux/man/1-dnstxt/">dnstxt</a>(1), <a href="/docs/linux/man/1-dnsqr/">dnsqr</a>(1), <a href="/docs/linux/man/1-dnsq/">dnsq</a>(1), <a href="/docs/linux/man/1-dnsname/">dnsname</a>(1), <a href="/docs/linux/man/1-less/">less</a>(1), <a href="/docs/linux/man/1-tinydns-get/">tinydns-get</a>(1)</p>
+<p>http://cr.yp.to/djbdns.html</p>

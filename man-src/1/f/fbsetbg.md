@@ -8,87 +8,47 @@ url: "/docs/linux/man/1-fbsetbg/"
 description: "fbsetbg – Set a background wallpaper or pattern"
 ---
 
-<p> fbsetbg &#8211; Set a background wallpaper or pattern </p>
-<h2>SYNOPSIS</h2>
-<p> <code>fbsetbg</code> [<code>-uU</code> <i>wallpapersetter</i>] [<code>-fFcCtTaA</code>] <i>wallpaper</i> </p>
-<p> <code>fbsetbg</code> [<code>-uU</code> <i>wallpapersetter</i>] <code>-rR</code> <i>path</i> </p>
-<p> <code>fbsetbg</code> <code>-bB</code> <i>fbsetrootoptions&#8230;</i> </p>
-<p> <code>fbsetbg</code> [-<code>l</code>|<code>h</code>|<code>i</code>|<code>p</code>]</p>
-<h2>DESCRIPTION</h2>
-<p> <code><a href="/docs/linux/man/1-fbsetbg/">fbsetbg</a>(1)</code> is a wrapper that tries to find a suitable background-setting app and then tries to set the wallpaper using that app. You don&#8217;t have to configure fbsetbg. It just uses the first app it can find. </p>
-<p> Furthermore it supports remembering the last set wallpaper so you don&#8217;t have to edit the style or init-file to change the wallpaper. </p>
-<p> It aims to provide clear error messages in a window that make debugging problems easy.</p>
-<h2>OPTIONS</h2>
-<p> <code>-f</code> <i>file</i></p>
-<dl>
-<dd> Set fullscreen wallpaper.</dd></dl>
-<p> <code>-c</code> <i>file</i></p>
-<dl>
-<dd> Set centered wallpaper.</dd></dl>
-<p> <code>-t</code> <i>file</i></p>
-<dl>
-<dd> Set tiled wallpaper.</dd></dl>
-<p> <code>-a</code> <i>file</i></p>
-<dl>
-<dd> Set maximized wallpaper, preserving aspect (if your bgsetter doesn&#8217;t support this option fbsetbg falls back to <code>-f</code>).</dd></dl>
-<p> <code>-u</code> <i>wallpapersetter</i></p>
-<dl>
-<dd> Use specified wallpapersetter, use no argument to forget.</dd></dl>
-<p> <code>-b</code> <i>fbsetrootoptions</i></p>
-<dl>
-<dd> Forward the options to <code><a href="/docs/linux/man/1-fbsetroot/">fbsetroot</a>(1)</code>. These can be used to set a solid, pattern, or gradient background texture.</dd></dl>
-<p> <code>-r</code> <i>directory</i></p>
-<dl>
-<dd> Set random wallpaper from a directory.</dd></dl>
-<p> <code>-F</code>, <code>-C</code>, <code>-T</code>, <code>-A</code>, <code>-U</code>, <code>-B</code>, <code>-R</code></p>
-<dl>
-<dd> Same as the lowercase option but without remembering.</dd></dl>
-<p> <code>-l</code></p>
-<dl>
-<dd> Set previous wallpaper. Or, if the random feature was last used, set another random wallpaper from the same directory.</dd></dl>
-<p> <code>-i</code></p>
-<dl>
-<dd> Display useful information about best wallpapersetter found.</dd></dl>
-<p> <code>-p</code></p>
-<dl>
-<dd> Display some useful tips.</dd></dl>
-<p> <code>-h</code></p>
-<dl>
-<dd> Display a help message.</dd></dl>
-<h2>FILES</h2>
-<p> <code>~/.fluxbox/lastwallpaper</code></p>
-<dl>
-<dd> In this file the wallpaper you set will be stored, for the <code>-l</code> option.</dd></dl>
-<h2>ENVIRONMENT</h2>
-<p> <code>wpsetters</code></p>
-<dl>
-<dd> Wallpapersetters to use. This can be a space-delimited list of the applications to try, or just a single name.</dd></dl>
-<p> <code>DISPLAY</code></p>
-<dl>
-<dd> The display you want to set the wallpaper on.</dd></dl>
-<h2>EXAMPLES</h2>
-<p> To use <code><a href="/docs/linux/man/1-feh/">feh</a>(1)</code> as wallpapersetter and set <code>wallpapper.jpg</code> from the current directory as wallpaper. </p>
-<dl>
-<dd>
-<pre>
-$ wpsetters=feh fbsetbg wallpaper.jpg
-</pre>
-</dd></dl>
-<p> Recall the last set wallpaper on display <code>:0.0</code> with the stored options. </p>
-<dl>
-<dd>
-<pre>
-$ DISPLAY=:0.0 fbsetbg -l
-</pre>
-</dd></dl>
-<h2>BUGS</h2>
-<p> <code><a href="/docs/linux/man/1-fbsetbg/">fbsetbg</a>(1)</code> is not foolproof.</p>
-<h2>AUTHORS</h2>
-<p> The author of fbsetbg is Han Boetes &lt;han at fluxbox.org&gt; </p>
-<p> This manpage was converted to asciidoc format by Jim Ramsay &lt;i.am at jimramsay.com&gt; for fluxbox-1.1.2</p>
-<h2>SEE ALSO</h2>
-<p> <a href="/docs/linux/man/1-fluxbox/">fluxbox</a>(1) <a href="/docs/linux/man/1-fbsetroot/">fbsetroot</a>(1)</p>
-<h2>AUTHOR</h2>
-<p> <code>Jim Ramsay</code> &lt;i.am [at] jimramsay.com&gt;</p>
-<dl>
-<dd> Author.</dd></dl>
+<p>fbsetbg – Set a background wallpaper or pattern</p> <h2>SYNOPSIS</h2>
+<p>fbsetbg [-uU wallpapersetter] [-fFcCtTaA] wallpaper</p><p>fbsetbg [-uU wallpapersetter] -rR path</p><p>fbsetbg -bB fbsetrootoptions...</p><p>fbsetbg [-l|h|i|p]</p><h2>DESCRIPTION</h2>
+<p><b><a href="/docs/linux/man/1-fbsetbg/">fbsetbg</a>(1)</b> is a wrapper that tries to find a suitable background-setting app and then tries to set the wallpaper using that app. You don’t have to configure fbsetbg. It just uses the first app it can find.</p>
+<p>Furthermore it supports remembering the last set wallpaper so you don’t have to edit the style or init-file to change the wallpaper.</p>
+<p>It aims to provide clear error messages in a window that make debugging problems easy.</p> <h2>OPTIONS</h2>
+<p><b>-f</b> <i>file</i></p>
+<p>Set fullscreen wallpaper.</p>
+<p><b>-c</b> <i>file</i></p>
+<p>Set centered wallpaper.</p>
+<p><b>-t</b> <i>file</i></p>
+<p>Set tiled wallpaper.</p>
+<p><b>-a</b> <i>file</i></p>
+<p>Set maximized wallpaper, preserving aspect (if your bgsetter doesn’t support this option fbsetbg falls back to <b>-f</b>).</p>
+<p><b>-u</b> <i>wallpapersetter</i></p>
+<p>Use specified wallpapersetter, use no argument to forget.</p>
+<p><b>-b</b> <i>fbsetrootoptions</i></p>
+<p>Forward the options to <b><a href="/docs/linux/man/1-fbsetroot/">fbsetroot</a>(1)</b>. These can be used to set a solid, pattern, or gradient background texture.</p>
+<p><b>-r</b> <i>directory</i></p>
+<p>Set random wallpaper from a directory.</p>
+<p><b>-F</b>, <b>-C</b>, <b>-T</b>, <b>-A</b>, <b>-U</b>, <b>-B</b>, <b>-R</b></p>
+<p>Same as the lowercase option but without remembering.</p>
+<p><b>-l</b></p>
+<p>Set previous wallpaper. Or, if the random feature was last used, set another random wallpaper from the same directory.</p>
+<p><b>-i</b></p>
+<p>Display useful information about best wallpapersetter found.</p>
+<p><b>-p</b></p>
+<p>Display some useful tips.</p>
+<p><b>-h</b></p>
+<p>Display a help message.</p> <h2>FILES</h2>
+<p><b>~/.fluxbox/lastwallpaper</b></p>
+<p>In this file the wallpaper you set will be stored, for the <b>-l</b> option.</p> <h2>ENVIRONMENT</h2>
+<p><b>wpsetters</b></p>
+<p>Wallpapersetters to use. This can be a space-delimited list of the applications to try, or just a single name.</p>
+<p><b>DISPLAY</b></p>
+<p>The display you want to set the wallpaper on.</p> <h2>EXAMPLES</h2>
+<p>To use <b><a href="/docs/linux/man/1-feh/">feh</a>(1)</b> as wallpapersetter and set <b>wallpapper.jpg</b> from the current directory as wallpaper.</p>
+ <pre>$ wpsetters=feh fbsetbg wallpaper.jpg</pre> <p>Recall the last set wallpaper on display <b>:0.0</b> with the stored options.</p>
+ <pre>$ DISPLAY=:0.0 fbsetbg -l</pre> <h2>BUGS</h2>
+<p><b><a href="/docs/linux/man/1-fbsetbg/">fbsetbg</a>(1)</b> is not foolproof.</p> <h2>AUTHORS</h2>
+<p>The author of fbsetbg is Han Boetes &lt;han at fluxbox.org&gt;</p>
+<p>This manpage was converted to asciidoc format by Jim Ramsay &lt;i.am at jimramsay.com&gt; for fluxbox-1.1.2</p> <h2>SEE ALSO</h2>
+<p><a href="/docs/linux/man/1-fluxbox/">fluxbox</a>(1) <a href="/docs/linux/man/1-fbsetroot/">fbsetroot</a>(1)</p> <h2>AUTHOR</h2>
+<p><b>Jim Ramsay</b> &lt;i.am@jimramsay.com&gt;</p>
+<p>Author.</p>

@@ -5,136 +5,88 @@ name: "fontforge"
 section: "1"
 letter: "f"
 url: "/docs/linux/man/1-fontforge/"
-description: "fontforge – create and modify PostScript, TrueType and SVG fonts"
+description: "fontforge – create, modify, and view font files"
 ---
 
-<p> <code>fontforge -- create and modify PostScript, TrueType and SVG fonts</code></p>
-<h2>SYNOPSIS</h2>
-<p> <code>fontforge</code> [<code>-c</code> <i>string</i>] [<code>-cmap</code> <i>maptype</i>] [<code>-depth</code> <i>pixeld</i>] [<code>-display</code> <i>str</i>] [<code>-lang=ff</code>] [<code>-lang=py</code>] [<code>-last</code>] [<code>-library-status</code>] [<code>-help</code>] [<code>-keyboard</code> <i>ktype</i>] [<code>-new</code>] [<code>-nosplash</code>] [<code>-recover</code> <i>mode</i>] [<code>-script</code> <i>file</i>] [<code>-sync</code>] [<code>-usage</code>] [<code>-vc</code> <i>vclass</i>] [<code>-version</code>] <i>fontfile &#8230;</i></p>
-<h2>DESCRIPTION</h2>
-<p> The program <i>fontforge</i> allows you to create and modify font files, accepting input in the following formats (with associated file extensions appearing in parentheses):</p>
-<dl>
-<dt>Glyph Bitmap Distribution (.bdf)</dt>
-<dt>Macintosh resource fonts (.dfont, .bin, .hqx)</dt>
-<dt>OpenType (.otf)</dt>
-<dt><i>fontforge</i> spline font database (.sfd)</dt>
-<dt>POSTSCRIPT, which includes:</dt>
-<dl>
-<dl>
-<dt>ASCII format (.pfa)</dt>
-<dt>Binary format (.pfb)</dt>
-<dt>CID-keyed fonts, Adobe convention used primarily for Asian characters (.cid, .otf)</dt>
-<dt>POSTSCRIPT Type 0 (.ps)</dt>
-<dt>POSTSCRIPT Type 3 (.ps)</dt>
-</dl>
-</dl>
-<dt>Scaleable vector graphics fonts (.svg)</dt>
-<dt>TeX bitmap (.pk)</dt>
-<dt>TrueType (.ttf, .ttc)</dt>
-<dt>X11 bitmap (.pcf)</dt>
-</dl>
-<p> If the argument list contains a font file name (or several), <i>fontforge</i> opens a <code>fontview</code> window for each font displaying the characters of the that font. In the absence of options or arguments, the program opens a file-picker window, allowing you to browse your disk to find a font file, or create a new one. </p>
-<p> This manual page is intended only as a rudimentary overview; see the HTML Users Manual for more complete information.</p>
-<h2>OPTIONS</h2>
-<dl>
-<dt><code>-c</code><i> string</i></dt>
-<dd> Must be the first argument. Executes &quot;string&quot; as a set of scripting commands. Any additional arguments will be passed to the script.</dd>
-<dt><code>-cmap</code><i> maptype</i></dt>
-<dd> Employ the specified method to control 8-bit colormaps, where <i>maptype</i> assumes one of these three values:</dd>
-<dl>
-<dl>
-<dt><code>current</code></dt>
-<dd> Attempt to allocate colors in the current (shared) colormap. The program will likely not find everything it requires.</dd>
-<dt><code>copy</code></dt>
-<dd> Allocate what can be allocated, then copy the current colormap; it can thus make use of cells other programs are using.</dd>
-<dt><code>private</code></dt>
-<dd> Create a new colormap and fill it with the required colors.</dd></dl>
-</dl>
-<dt><code>-depth</code><i> pixeld</i></dt>
-<dd> Attempt to employ a visual that matches the specified pixel depth, <i>pixeld</i>.</dd>
-<dt><code>-display</code><i> str</i></dt>
-<dd> Employ the X display specified by the string <i>str</i> (for example: localhost:0).</dd>
-<dt><code>-help</code></dt>
-<dd> Display the usage description and start a web client displaying the online documentation.</dd>
-<dt><code>-keyboard</code><i> ktype</i></dt>
-<dd> Alter the displayed menus to employ modifier keys appropriate to the specified keyboard type, where <i>ktype</i> assumes one of the following four values:</dd>
-<dl>
-<dl>
-<dt><code>ibm</code></dt>
-<dd> IBM PC type keyboard.</dd>
-<dt><code>mac</code></dt>
-<dd> Apple Macintosh keyboard.</dd>
-<dt><code>sun</code></dt>
-<dd> Sun workstation keyboard.</dd>
-<dt><code>ppc</code></dt>
-<dd> Macintosh keyboard, but on a system running SuSe linux (the mappings differ from those used under MacOS X).</dd></dl>
-</dl>
-<dt><code>-last</code></dt>
-<dd> Opens whatever font you last edited with <i>fontforge.</i> If you specify <i>n</i> <code>-last</code> <i>fontforge</i> will open the last <i>n</i> fonts.</dd>
-<dt><code>-lang=ff</code></dt>
-<dd> Interpret the script with the fontforge interpreter.</dd>
-<dt><code>-lang=py</code></dt>
-<dd> Interpret the script with the python interpreter.</dd>
-<dt><code>-library-status</code></dt>
-<dd> Prints information about optional libraries.</dd>
-<dt><code>-new</code></dt>
-<dd> Create a new font with the ISO 8859-1 encoding (the international encoding standard for western Europe, and the standard for most X fonts).</dd>
-<dt><code>-nosplash</code></dt>
-<dd> Suppress display of the splash screen.</dd>
-<dt><code>-recover</code><i> mode</i></dt>
-<dd> Control the crash recovery mechanism (helpful if crash recovery causes problems), where <i>mode</i> takes on one of three allowed settings:</dd>
-<dl>
-<dl>
-<dt><code>auto</code></dt>
-<dd> perform automatic recovery (default) if the program crashed before saving changes.</dd>
-<dt><code>clean</code></dt>
-<dd> Delete recovery information.</dd>
-<dt><code>none</code></dt>
-<dd> Suppress crash recovery.</dd></dl>
-</dl>
-<dt><code>-script</code><i> file</i></dt>
-<dd> Execute the script named <i>file</i>. Does not open the X display. This must be the first argument passed to fontforge. Any other arguments are handled by the scriptfile itself. Any other command line arguments will be passed to the script. The program contains a command interpreter which allows access to most but not all of its interactive features. If a scriptfile is executable, and if its first line contains the string &quot;fontforge&quot;, then the argument <code>-script</code> may be omitted. This means that fontforge can be used as an interpreter.</dd>
-<dt><code>-sync</code></dt>
-<dd> Make X synchronous. Used primarily for debugging, this option slows X down.</dd>
-<dt><code>-usage</code></dt>
-<dd> Display the usage description.</dd>
-<dt><code>-vc vclass </code></dt>
-<dd> Attempt to use a visual that matches the class, <i>vclass</i>, specified as either the name of a visual class or an integer enumerating a visual class.</dd>
-<dt><code>-version</code></dt>
-<dd> Display the current version (a six digit string containing the date stamp of the source files).</dd></dl>
-<h2>ENVIRONMENT</h2>
-<p> If any of the following environment variables exist, they are used:</p>
-<dl>
-<dt><code>BROWSER</code></dt>
-<dd> Specifies the name of a browser program for examining documentation.</dd>
-<dt><code>AUTOTRACE</code></dt>
-<dd> Specifies the location of the autotrace program (usually FontForge can figure this out without help, but not always).</dd>
-<dt><code>MF</code></dt>
-<dd> Specifies the location of the metafont program.</dd>
-<dt><code>FONTFORGE_VERBOSE</code></dt>
-<dd> Turns on verbose mode in scripting. Each statement is printed as it is executed.</dd></dl>
-<h2>FILES</h2>
-<dl>
-<dt><code>~/.FontForge/autosave/</code></dt>
-<dd> crash recovery directory</dd>
-<dt><code>/usr/local/share/fontforge/*.ui</code></dt>
-<dd> translations for the user interface</dd>
-<dt><code>/usr/local/share/doc/fontforge/*.html</code></dt>
-<dd> optional location for online documentation.</dd>
-<dt><code>/usr/local/share/fontforge/*.cidmap</code></dt>
-<dd> &quot;encoding&quot; files for Adobe&#8217;s cid formats from <a rel="nofollow" href="http://fontforge.sourceforge.net/cidmaps.tgz">http://fontforge.sourceforge.net/cidmaps.tgz</a></dd></dl>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-sfddiff/">sfddiff</a></code>(1) </p>
-<p> The HTML version of the <i>fontforge</i> manual, available online at:</p>
-<dl>
-<dt><a rel="nofollow" href="http://fontforge.sourceforge.net/">http://fontforge.sourceforge.net/</a></dt>
-</dl>
-<h2>NOTE</h2>
-<p> <code>fontforge</code> used to be called <code>pfaedit.</code></p>
-<h2>AUTHOR</h2>
-<p> Copyright (C) 2000-2007 by George Williams (gww [at] silcom.com). Original manual page by Tom Harvey, subsequently modified by George Williams. Heavily rewritten and modified to use standard <i>-man</i> (5) macros by R.P.C. Rodgers (rodgers [at] nlm.nih.gov), 23 October 2002.</p>
-<h2>BUGS</h2>
-<p> Undoubtedly many, but unknown and ever changing. See</p>
-<dl>
-<dd> <a rel="nofollow" href="http://fontforge.sourceforge.net/#known-bugs">http://fontforge.sourceforge.net/#known-bugs</a> for a current list. </dd>
-</dl>
+<p>fontforge – create, modify, and view font files</p> <h2>SYNOPSIS</h2>
+<pre><code>fontforge [-allglyphs] [-c string] [-display str] [-lang=ff] [-lang=py] [-help] [-last] [-new] [-nosplash] [-quiet] [-recover mode] [-script file] [-skippyfile] [-skippyplug] [-sync] [-unique] [-usage] [-version] [fontfile ...]</code></pre><h2>DESCRIPTION</h2>
+<p><b>FontForge</b> will read PostScript (pfa, pfb, ps, cid), OpenType (otf), TrueType (ttf, ttc), Macintosh resource fonts (dfont, bin, hqx), Scaled Vector Graphics (svg), TeX bitmap (pk), Glyph Bitmap Distribution Format (bdf), and X11 bitmap (pcf) fonts. Font files may be compressed with gzip (for example, myfont.pcf.gz). <b>FontForge</b> will also read its own format: Spline Font Database (sfd) files.</p>
+<p>If the argument list contains a font file name (or several), <b>fontforge</b> opens a <b>fontview</b> window for each font displaying the characters of that font. In the absence of options or arguments, the program opens a file-picker window, allowing you to browse your disk to find a font file, or create a new one.</p>
+<p>This manual page is intended only as a rudimentary overview; see the HTML Users Manual for more complete information.</p>
+<p>If no <i>fontfiles</i> are specified, and neither is <b>-new</b>, and there is nothing to recover, then <b>FontForge</b> will produce an open font dialogue box.</p>
+<p>If a <i>scriptfile</i> is specified then <b>FontForge</b> will not open the X display, nor will it process any additional arguments. It will execute the <i>scriptfile</i> and give it any remaining arguments</p>
+<p>If the first argument is an executable filename, and that file's first line contains &quot;fontforge&quot;, then it will be treated as a <i>scriptfile</i>.</p> <h2>OPTIONS</h2>
+<dl> 
+<dt><b>-new</b></dt> 
+<dd>Creates a new font.</dd> 
+<dt><b>-last</b></dt> 
+<dd>Loads the last sfd file closed.</dd> 
+<dt><b>-recover none|auto|inquire|clean</b></dt> 
+<dd>Control error recovery. <b>none</b> suppresses crash revcovery. <b>auto</b> performs automatic recover if the program crashed before saving changes; this is the default. <b>inquire</b> asks what to do with auto-saved crash recovery files. <b>clean</b> deletes recovery information.</dd> 
+<dt><b>-allglyphs</b></dt> 
+<dd>Load all glyphs in the 'glyf' table. of a TrueType collection.</dd> 
+<dt><b>-nosplash</b></dt> 
+<dd>Suppress display of the splash screen.</dd> 
+<dt><b>-quiet</b></dt> 
+<dd>Don't print non-essential information to stderr.</dd> 
+<dt><b>-unique</b></dt> 
+<dd>If a copy of fontforge is already running, open all arguments in it and have this process exit.</dd> 
+<dt><b>-display <i>display-name</i></b></dt> 
+<dd>Employ the X display specified by the string <i>display-name</i> (for example: localhost:0).</dd> 
+<dt><b>-sync</b></dt> 
+<dd>Syncs the display, debugging.</dd> 
+<dt><b>-help</b></dt> 
+<dd>Displays a help message and exits.</dd> 
+<dt><b>-docs</b></dt> 
+<dd>Displays help file output and then invokes a browser using the <b>BROWSER</b> environment variable.</dd> 
+<dt><b>-version</b></dt> 
+<dd>Prints the version of fontforge and exits.</dd> 
+<dt><b>-lang</b>=py</dt> 
+<dd>Use Python for scripts (may precede <b>-script</b>).</dd> 
+<dt><b>-lang</b>=ff</dt> 
+<dd>Use fontforge's legacy scripting language.</dd> 
+<dt><b>-script <i>scriptfile</i></b></dt> 
+<dd>Executes <i>scriptfile</i>. Must be the first option (or follow <b>-lang</b>). All other arguments are passed to <i>scriptfile</i>. Execute the script named <i>file</i>. Does not open the X display. This must be the first argument passed to <b>FontForge</b>. Any other arguments are handled by the script file itself. Any other command line arguments will be passed to the script. The program contains a command interpreter, which allows access to most but not all of its interactive features. If a script file is executable, and if its first line contains the string &quot;fontforge&quot;, then the argument <b>-script</b> may be omitted. This means that <b>FontForge</b> can be used as an interpreter.</dd> 
+<dt><b>-dry <i>scriptfile</i></b></dt> 
+<dd>Syntax checks <i>scriptfile</i> (dry run). Must be the first option. All other arguments are passed to <i>scriptfile</i>. This option can only be used with fontforge's own scripting language, not with Python.</dd> 
+<dt><b>-c <i>script-string</i></b></dt> 
+<dd>Executes argument as scripting commands. Must be the first option. All other arguments are passed to the script.</dd> 
+<dt><b>-skippyfile</b></dt> 
+<dd>Do not execute Python init scripts when initializing.</dd> 
+<dt><b>-skippyplug</b></dt> 
+<dd>Do not load (enabled) Python plugins when initializing.</dd>
+</dl> <h2>EXAMPLE</h2>
+<p>Sample usage:</p>
+
+<p>fontforge myfont.ttf &amp;</p> <h2>ENVIRONMENT</h2>
+<dl> 
+<dt><b>BROWSER</b></dt> 
+<dd>Specifies the name of a browser program for examining online documentation.</dd> 
+<dt><b>AUTOTRACE</b></dt> 
+<dd>Specifies the location of the autotrace program. Usually FontForge can figure this out without help, but not always.</dd> 
+<dt><b>MF</b></dt> 
+<dd>Specifies the location of the <b>metafont</b> program.</dd> 
+<dt><b>FONTFORGE_VERBOSE</b></dt> 
+<dd>Turns on verbose mode in scripting. Each statement is printed as it is executed.</dd>
+</dl> <h2>FILES</h2>
+<dl> 
+<dt>~/.FontForge/autosave</dt> 
+<dd>Crash recovery directory.</dd> 
+<dt>/usr/share/fontforge/*.ui</dt> 
+<dd>Translations for user interfaces.</dd> 
+<dt>/usr/share/fontforge/doc/*.html</dt> 
+<dd>Optional location for online documentation.</dd> 
+<dt>/usr/share/fontforge/*.cidmap</dt> 
+<dd>&quot;Encoding&quot; files for Adobe's cid formats, from http://fontforge.sourceforge.net/cidmaps.tgz.</dd>
+</dl> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-sfddiff/">sfddiff</a></b>(1)</p>
+<p>The HTML version of the <b>FontForge</b> manual, available online at: http://fontforge.sourceforge.net/.</p> <h2>NOTE</h2>
+<p><b>FontForge</b> used to be called <b>PfaEdit</b>.</p> <h2>AUTHORS</h2>
+<p><b>FontForge</b> is Copyright © 2000–2014 by George Williams, and is currently maintained by the FontForge development team. See /usr/share/doc/fontforge/AUTHORS for a comprehensive list of contributors.</p> <h2>LICENSE</h2>
+<p>FontForge is licensed under GPLv3+: GNU GPL version 3 or later (http://gnu.org/licenses/gpl.html) with many parts covered by a BSD license (http://fontforge.org/license.html). Please read the LICENSE file included in the FontForge distribution for details, or see https://github.com/fontforge/fontforge/blob/master/LICENSE.</p>
+<p>FontForge is available as a whole under the terms of the GNU GPL (http://www.gnu.org/copyleft/gpl.html), version 3 or any later version. However, almost all of its parts are available under the &quot;revised BSD license&quot; (http://www.law.yi.org/~sfllaw/talks/bsd.pdf) because FontForge was mostly written by George Williams, using that license.</p>
+<p>The Revised BSD License is very permissive, and allows for code to be combined with other code under other licenses.</p>
+<p>There are many useful libraries available under copyleft libre licenses, such as the LGPL and GPL, which FontForge started to use in 2012.</p>
+<p>For example, Pango and Cairo are available under the LGPL.</p>
+<p>Some features added since 2012 are licensed by their individual developers under the GPLv3.</p> <h2>BUGS</h2>
+<p>See the FontForge Github Issue Tracker, at https://github.com/fontforge/fontforge/issues/.</p>

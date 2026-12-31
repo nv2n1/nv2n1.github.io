@@ -8,55 +8,36 @@ url: "/docs/linux/man/1-dnstcpbench/"
 description: "dnstcpbench – tool to perform TCP benchmarking of nameservers"
 ---
 
-<p> dnstcpbench &#8211; tool to perform TCP benchmarking of nameservers </p>
-<h2>SYNOPSIS</h2>
-<p> <i>dnstcpbench</i> [--help] [--file=filename] [--verbose] [--udp-first, -u] [--workers] [--timeout-msec] remote-ip-address [remote-port]</p>
-<h2>DESCRIPTION</h2>
-<p> dnstcpbench reads DNS queries (by default from standard input) and sends them out in parallel to a remote nameserver. By default TCP/IP is used, but optionally, UDP is tried first, which allows for the benchmarking of TCP/IP fallback. </p>
-<p> The input format is one query per line: qname single-space qtype. An example: <a rel="nofollow" href="http://www.powerdns.com">www.powerdns.com</a> ANY powerdns.com MX </p>
-<p> When benchmarking extended runs, it may be necessary to enable TIME_WAIT recycling, as TCP/IP port tuples may otherwise run out. On Linux this is performed by running: </p>
-<dl>
-<dd>
-<pre>
-# echo 1 &gt; /proc/sys/net/ipv4/tcp_tw_recycle
+<p>dnstcpbench – tool to perform TCP benchmarking of nameservers</p> <h2>SYNOPSIS</h2>
+<pre><code>dnstcpbench [OPTION]... REMOTE-ADDRESS [REMOTE-PORT]</code></pre><h2>DESCRIPTION</h2>
+<p><b>dnstcpbench</b> reads DNS queries (by default from standard input) and sends them out in parallel to a remote nameserver. By default TCP/IP is used, but optionally, UDP is tried first, which allows for the benchmarking of TCP/IP fallback.</p>
+<p>The program reports both mean and median numbers for queries per second and UDP and TCP latency. Each query only counts once, even if it is tried over UDP first. This effectively means that passing '-u' can lower query rates if many queries get shunted to TCP.</p>
+<p>The input format is one query per line: qname single-space qtype. An example:</p> 
+<pre>www.powerdns.com ANY
 </pre>
-</dd></dl>
-<p> The equivalent for IPv6 is not known.</p>
-<h2>OPTIONS</h2>
-<p> -f,&#8211;file</p>
-<dl>
-<dd> Filename from which to read queries. Defaults to standard input if unspecified.</dd></dl>
-<p> -h,&#8211;help</p>
-<dl>
-<dd> Provide a helpful message</dd></dl>
-<p> --timeout-msec</p>
-<dl>
-<dd> Number of milliseconds to wait for an answer</dd></dl>
-<p> --udp-first, -u</p>
-<dl>
-<dd> Attempt resolution via UDP first, only do TCP if truncated answer is received</dd></dl>
-<p> -v,&#8211;verbose</p>
-<dl>
-<dd> Be wordy on what the program is doing</dd></dl>
-<p> --workers</p>
-<dl>
-<dd> Number of parallel worker threads to use.</dd></dl>
-<p> Remote IP address can be IPv4 or IPv6. Remote port defaults to 53.</p>
-<h2>STATISTICAL OUTPUT</h2>
-<p> The program reports both mean and median numbers for queries per second and UDP and TCP latency. Each query only counts once, even if it is tried over UDP first. This effectively means that passing <i>-u</i> can lower query rates if many queries get shunted to TCP.</p>
-<h2>BUGS</h2>
-<p> Currently the timeout code does not actually perform non-blocking connects or writes. So a slow connect or slow writes will still cause low performance and delays. </p>
-<p> Median queries per second statistics are reported as 0 for sub-second runs.</p>
-<h2>AUTHOR</h2>
-<p> Written by PowerDNS.COM BV, bert hubert, &lt;m[blue]<code>bert.hubert [at] netherlabs.nl</code>m[][1]&gt;</p>
-<h2>RESOURCES</h2>
-<p> Website: m[blue]<code><a rel="nofollow" href="http://www.powerdns.com">http://www.powerdns.com</a></code>m[]</p>
-<h2>COPYING</h2>
-<p> Copyright &#169; 2013 PowerDNS.COM BV. Free use of this software is granted under the terms of the GNU General Public License (GPL) version 2.</p>
-<h2>NOTES</h2>
-<dl>
-<dt> 1.</dt>
-<dd> bert.hubert [at] netherlabs.nl</dd>
-<dl>
-<dd> mailto:bert.hubert [at] netherlabs.nl</dd></dl>
-</dl>
+<p>When benchmarking extended runs, it may be necessary to enable TIME_WAIT recycling, as TCP/IP port tuples may otherwise run out. On Linux this is performed by running:</p> 
+<pre>echo 1 &gt; /proc/sys/net/ipv4/tcp_tw_recycle
+</pre>
+<p>The equivalent for IPv6 is not known.</p> <h2>OPTIONS</h2> <dl> 
+<dt><b>REMOTE-ADDRESS</b></dt> 
+<dd>IPv4 or IPv6 to test against.</dd> 
+<dt><b>REMOTE-PORT</b></dt> 
+<dd>Port to test against, defaults to 53.</dd>
+</dl><dl> 
+<dt><b>-f</b><i> &lt;FILENAME&gt;,<b></b></i><b><b> --file</b></b><i><b> &lt;FILENAME&gt;</b></i></dt> 
+<dd><i>FILENAME</i> from which to read queries. Defaults to standard input if unspecified.</dd> 
+<dt><b>-h<i>,</i><b> --help</b></b></dt> 
+<dd>Provide a helpful message.</dd> 
+<dt><b>--timeout-msec</b><i> &lt;MSEC&gt;</i></dt> 
+<dd><i>MSEC</i> milliseconds to wait for an answer.</dd> 
+<dt><b>-u<i>,</i><b> --udp-first</b></b></dt> 
+<dd>Attempt resolution via UDP first, only do TCP if truncated answer is received.</dd> 
+<dt><b>-v<b>,</b><b> --verbose</b></b></dt> 
+<dd>Be wordy on what the program is doing.</dd> 
+<dt><b>--workers</b><i> &lt;NUM&gt;</i></dt> 
+<dd>Use <i>NUM</i> parallel worker threads.</dd>
+</dl><h2>BUGS</h2>
+<p>Currently the timeout code does not actually perform non-blocking connects or writes. So a slow connect or slow writes will still cause low performance and delays.</p>
+<p>Median queries per second statistics are reported as 0 for sub-second runs.</p> <h2>AUTHOR</h2>
+<p>PowerDNS.COM BV</p> <h2>COPYRIGHT</h2>
+<p>PowerDNS.COM BV</p>

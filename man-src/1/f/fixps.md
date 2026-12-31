@@ -8,44 +8,28 @@ url: "/docs/linux/man/1-fixps/"
 description: "fixps – sanitize PostScript files"
 ---
 
-<p> fixps &#8211; sanitize PostScript files </p>
-<h2>SYNOPSIS</h2>
-<p> <code>fixps</code> [<i>OPTIONS</i>] <i>FILE</i></p>
-<h2>DESCRIPTION</h2>
-<p> Try to fix common PostScript problems that break postprocessing.</p>
-<h2>OPTIONS</h2>
-<dl>
-<dt><code>-h</code>, <code>--help</code></dt>
-<dd> display this help and exit</dd>
-<dt><code>-v</code>, <code>--version</code></dt>
-<dd> display version information and exit</dd>
-<dt><code>-q</code>, <code>--quiet</code></dt>
-<dd> don&#8217;t print informational messages</dd>
-<dt><code>-o</code>, <code>--output</code>=<i>FILE</i></dt>
-<dd> save result in FILE. If FILE is `-&#8216;, send to stdout</dd>
-<dt><code>-f</code>, <code>--force</code></dt>
-<dd> force full rewrite by ghostscript</dd>
-<dt><code>-n</code>, <code>--no-fix</code></dt>
-<dd> don&#8217;t fix the FILE, but still honor `-o&#8217;</dd>
-<dt><code>-c</code>, <code>--check</code>, <code>--dry-run</code></dt>
-<dd> don&#8217;t perform any action</dd></dl>
-<h3>Fixes:</h3>
-<dl>
-<dd> &#8211; Remove junk before and after PostScript content &#8211; Use only Unix end of lines (</dd></dl>
-<p> )</p>
-<dl>
-<dd> &#8211; Remove empty lines &#8211; Fix Apple prologue (fixmacps) &#8211; Fix FrameMaker prologue (fixfmps) &#8211; Fix CorelDraw prologue (fixnt) &#8211; Fix Windows NT 3.5/4.0 prologue (fixnt) &#8211; Fix Windows 95 prologue &#8211; Ensure there is a `%%BeginSetup/%%EndSetup&#8217; section &#8211; Removes Canvas&#8217; extraneaous `%%EndDocument:&#8217; comments &#8211; Split too long lines</dd></dl>
-<p> If the FILE seems really in a bad state, ghostscript may be used to perform a full rewrite. The output might then be significantly bigger, but much safer.</p>
-<h2>AUTHOR</h2>
-<p> Written by Akim Demaille.</p>
-<h2>REPORTING BUGS</h2>
-<p> Report bugs to &lt;bug-a2ps [at] gnu.org&gt;</p>
-<h2>COPYRIGHT</h2>
-<p> Copyright &#169; 1998-2000 Akim Demaille, Miguel Santana<br/>
- This is free software; see the source for copying conditions. There is NO warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.</p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-a2ps/">a2ps</a></code>(1), <code><a href="/docs/linux/man/1-card/">card</a></code>(1), <code><a href="/docs/linux/man/1-fixps/">fixps</a></code>(1), <code><a href="/docs/linux/man/1-pdiff/">pdiff</a></code>(1), <code><a href="/docs/linux/man/1-psset/">psset</a></code>(1), <code><a href="/docs/linux/man/1-texi2dvi4a2ps/">texi2dvi4a2ps</a></code>(1). </p>
-<p> The full documentation for <code>fixps</code> is maintained as a Texinfo manual. If the <code>info</code> and <code>fixps</code> programs are properly installed at your site, the command</p>
-<dl>
-<dd> <code>info fixps</code></dd></dl>
-<p> should give you access to the complete manual. </p>
+<p>fixps – sanitize PostScript files</p> <h2>SYNOPSIS</h2>
+<pre><code>fixps [OPTIONS] FILE</code></pre><h2>DESCRIPTION</h2>
+<p>Try to fix common PostScript problems that break postprocessing.</p> <h2>OPTIONS</h2>
+<dl> 
+<dt><b>-h</b>, <b>--help</b></dt> 
+<dd>display this help and exit</dd> 
+<dt><b>-v</b>, <b>--version</b></dt> 
+<dd>display version information and exit</dd> 
+<dt><b>-q</b>, <b>--quiet</b></dt> 
+<dd>don't print informational messages</dd> 
+<dt><b>-o</b>, <b>--output</b>=<i>FILE</i></dt> 
+<dd>save result in FILE. If FILE is `-', send to stdout</dd> 
+<dt><b>-c</b>, <b>--check</b>, <b>--dry-run</b></dt> 
+<dd>don't perform any action</dd>
+</dl> <h2>AUTHOR</h2>
+<p>Written by Akim Demaille.</p> <h2>REPORTING BUGS</h2>
+<p>Report bugs to &lt;bug-a2ps@gnu.org&gt;</p> <h2>COPYRIGHT</h2>
+<p>Copyright © 1998-2000 Akim Demaille, Miguel Santana <br/> Copyright © 2023 Reuben Thomas <br/> This is free software; see the source for copying conditions. There is NO warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-a2ps/">a2ps</a></b>(1), <b><a href="/docs/linux/man/1-card/">card</a></b>(1), <b><a href="/docs/linux/man/1-fixps/">fixps</a></b>(1), <b><a href="/docs/linux/man/1-pdiff/">pdiff</a></b>(1).</p>
+<p>The full documentation for <b>fixps</b> is maintained as a Texinfo manual. If the <b>info</b> and <b>fixps</b> programs are properly installed at your site, the command</p>
+<dl> 
+ 
+<dd><b>info fixps</b></dd>
+</dl>
+<p>should give you access to the complete manual.</p>
