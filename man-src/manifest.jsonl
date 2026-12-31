@@ -17107,8 +17107,8 @@
 {"id": 308176, "section": "3", "name": "lock_function", "url": "/docs/linux/man/3-lock_function/", "title": "lock_function(3)", "description": "LOCK_FUNCTION – Locks the memory of a function used by a timer. Allegro game programming library."}
 {"id": 308177, "section": "3", "name": "lock_variable", "url": "/docs/linux/man/3-lock_variable/", "title": "lock_variable(3)", "description": "LOCK_VARIABLE – Locks the memory of a variable used by a timer. Allegro game programming library."}
 {"id": 308178, "section": "3", "name": "logimport", "url": "/docs/linux/man/3-logimport/", "title": "logimport(3)", "description": "LOGIMPORT – introduction to the library for importing data and creating a PCP archive"}
-{"id": 308179, "section": "3", "name": "lsame", "url": "/docs/linux/man/3-lsame/", "title": "lsame(3)", "description": "lsame.f –"}
-{"id": 308180, "section": "3", "name": "lsamen", "url": "/docs/linux/man/3-lsamen/", "title": "lsamen(3)", "description": "lsamen.f –"}
+{"id": 308179, "section": "3", "name": "lsame", "url": "/docs/linux/man/3-lsame/", "title": "lsame(3)", "description": "lsame – lsame: string comparison"}
+{"id": 308180, "section": "3", "name": "lsamen", "url": "/docs/linux/man/3-lsamen/", "title": "lsamen(3)", "description": "lsamen – lsamen: string comparison"}
 {"id": 308181, "section": "3", "name": "l_", "url": "/docs/linux/man/3-l_/", "title": "l_(3)", "description": "QuantLib::MixedScheme – Mixed (explicit/implicit) scheme for finite difference methods."}
 {"id": 308182, "section": "3", "name": "lagrange", "url": "/docs/linux/man/3-lagrange/", "title": "lagrange(3)", "description": "QuantLib::CubicInterpolation – Cubic interpolation between discrete points."}
 {"id": 308183, "section": "3", "name": "lastfixingquote", "url": "/docs/linux/man/3-lastfixingquote/", "title": "lastfixingquote(3)", "description": "ql/quotes/lastfixingquote.hpp – quote for the last fixing available for a given index"}
@@ -17292,23 +17292,23 @@
 {"id": 308361, "section": "3", "name": "marketmodelpathwisediscounter", "url": "/docs/linux/man/3-marketmodelpathwisediscounter/", "title": "marketmodelpathwisediscounter(3)", "description": "QuantLib::MarketModelPathwiseDiscounter –"}
 {"id": 308362, "section": "3", "name": "marketmodelpathwisemulticaplet", "url": "/docs/linux/man/3-marketmodelpathwisemulticaplet/", "title": "marketmodelpathwisemulticaplet(3)", "description": "QuantLib::MarketModelPathwiseMultiCaplet – market-model pathwise caplet"}
 {"id": 308363, "section": "3", "name": "marketmodelpathwisemultideflatedcap", "url": "/docs/linux/man/3-marketmodelpathwisemultideflatedcap/", "title": "marketmodelpathwisemultideflatedcap(3)", "description": "QuantLib::MarketModelPathwiseMultiDeflatedCap –"}
-{"id": 308364, "section": "3", "name": "mat_close", "url": "/docs/linux/man/3-mat_close/", "title": "mat_close(3)", "description": "Mat_Close – Closes an open MATLAB .mat file"}
-{"id": 308365, "section": "3", "name": "mat_createver", "url": "/docs/linux/man/3-mat_createver/", "title": "mat_createver(3)", "description": "Mat_CreateVer Mat_Create – Create a MATLAB .mat file"}
-{"id": 308366, "section": "3", "name": "mat_getfilename", "url": "/docs/linux/man/3-mat_getfilename/", "title": "mat_getfilename(3)", "description": "Mat_GetFilename – Returns the filename of a MATLAB .mat file given a MAT file structure"}
-{"id": 308367, "section": "3", "name": "mat_getlibraryversion", "url": "/docs/linux/man/3-mat_getlibraryversion/", "title": "mat_getlibraryversion(3)", "description": "Mat_GetLibraryVersion – Get the version of the matio library"}
-{"id": 308368, "section": "3", "name": "mat_getversion", "url": "/docs/linux/man/3-mat_getversion/", "title": "mat_getversion(3)", "description": "Mat_GetVersion – Returns the filename of a MATLAB .mat file given a MAT file structure"}
-{"id": 308369, "section": "3", "name": "mat_open", "url": "/docs/linux/man/3-mat_open/", "title": "mat_open(3)", "description": "Mat_Open – Open a MATLAB .mat file"}
-{"id": 308370, "section": "3", "name": "mat_rewind", "url": "/docs/linux/man/3-mat_rewind/", "title": "mat_rewind(3)", "description": "Mat_Rewind – Rewind an open .mat file to the beginning"}
-{"id": 308371, "section": "3", "name": "mat_varaddstructfield", "url": "/docs/linux/man/3-mat_varaddstructfield/", "title": "mat_varaddstructfield(3)", "description": "Mat_VarAddStructField – Add field to a structure array."}
+{"id": 308364, "section": "3", "name": "mat_close", "url": "/docs/linux/man/3-mat_close/", "title": "mat_close(3)", "description": "Mat_Close – Closes an open MATLAB MAT file."}
+{"id": 308365, "section": "3", "name": "mat_createver", "url": "/docs/linux/man/3-mat_createver/", "title": "mat_createver(3)", "description": "Mat_CreateVer, Mat_Create – Creates a MATLAB MAT file."}
+{"id": 308366, "section": "3", "name": "mat_getfilename", "url": "/docs/linux/man/3-mat_getfilename/", "title": "mat_getfilename(3)", "description": "Mat_GetFilename – Returns the filename of a MATLAB MAT file given a MAT file structure."}
+{"id": 308367, "section": "3", "name": "mat_getlibraryversion", "url": "/docs/linux/man/3-mat_getlibraryversion/", "title": "mat_getlibraryversion(3)", "description": "Mat_GetLibraryVersion – Gets the version of the matio library."}
+{"id": 308368, "section": "3", "name": "mat_getversion", "url": "/docs/linux/man/3-mat_getversion/", "title": "mat_getversion(3)", "description": "Mat_GetVersion – Returns the version of a MATLAB MAT file given a MAT file structure."}
+{"id": 308369, "section": "3", "name": "mat_open", "url": "/docs/linux/man/3-mat_open/", "title": "mat_open(3)", "description": "Mat_Open – Opens a MATLAB MAT file."}
+{"id": 308370, "section": "3", "name": "mat_rewind", "url": "/docs/linux/man/3-mat_rewind/", "title": "mat_rewind(3)", "description": "Mat_Rewind – Rewinds an open MAT file to the beginning."}
+{"id": 308371, "section": "3", "name": "mat_varaddstructfield", "url": "/docs/linux/man/3-mat_varaddstructfield/", "title": "mat_varaddstructfield(3)", "description": "Mat_VarAddStructField – Adds a field to a structure array."}
 {"id": 308372, "section": "3", "name": "mat_varcreate", "url": "/docs/linux/man/3-mat_varcreate/", "title": "mat_varcreate(3)", "description": "Mat_VarCreate – Creates a MAT variable structure."}
 {"id": 308373, "section": "3", "name": "mat_varcreatestruct", "url": "/docs/linux/man/3-mat_varcreatestruct/", "title": "mat_varcreatestruct(3)", "description": "Mat_VarCreateStruct – Creates a structure variable."}
-{"id": 308374, "section": "3", "name": "mat_varfree", "url": "/docs/linux/man/3-mat_varfree/", "title": "mat_varfree(3)", "description": "Mat_VarFree – Free a MAT variable structure"}
-{"id": 308375, "section": "3", "name": "mat_vargetnumberoffields", "url": "/docs/linux/man/3-mat_vargetnumberoffields/", "title": "mat_vargetnumberoffields(3)", "description": "Mat_VarGetNumberOfFields – Get the number of fields for a structure variable."}
+{"id": 308374, "section": "3", "name": "mat_varfree", "url": "/docs/linux/man/3-mat_varfree/", "title": "mat_varfree(3)", "description": "Mat_VarFree – Frees a MAT variable structure."}
+{"id": 308375, "section": "3", "name": "mat_vargetnumberoffields", "url": "/docs/linux/man/3-mat_vargetnumberoffields/", "title": "mat_vargetnumberoffields(3)", "description": "Mat_VarGetNumberOfFields – Gets the number of fields for a structure variable."}
 {"id": 308376, "section": "3", "name": "mat_vargetstructfieldnames", "url": "/docs/linux/man/3-mat_vargetstructfieldnames/", "title": "mat_vargetstructfieldnames(3)", "description": "Mat_VarGetStructFieldnames – Get the fieldnames of a structure variable."}
 {"id": 308377, "section": "3", "name": "mat_vargetstructs", "url": "/docs/linux/man/3-mat_vargetstructs/", "title": "mat_vargetstructs(3)", "description": "Mat_VarGetStructs – Index a structure variable using slices of each dimension"}
 {"id": 308378, "section": "3", "name": "mat_vargetstructslinear", "url": "/docs/linux/man/3-mat_vargetstructslinear/", "title": "mat_vargetstructslinear(3)", "description": "Mat_VarGetStructsLinear – Linearly index a structure variable"}
 {"id": 308379, "section": "3", "name": "mat_varread", "url": "/docs/linux/man/3-mat_varread/", "title": "mat_varread(3)", "description": "Mat_VarRead – Reads the information and data for a specific variable in a MATLAB MAT file."}
-{"id": 308380, "section": "3", "name": "mat_varreadinfo", "url": "/docs/linux/man/3-mat_varreadinfo/", "title": "mat_varreadinfo(3)", "description": "Mat_VarReadInfo – Read the information for a specific variable in a MATLAB MAT file."}
+{"id": 308380, "section": "3", "name": "mat_varreadinfo", "url": "/docs/linux/man/3-mat_varreadinfo/", "title": "mat_varreadinfo(3)", "description": "Mat_VarReadInfo – Reads the information for a specific variable in a MATLAB MAT file."}
 {"id": 308381, "section": "3", "name": "mat_varreadnext", "url": "/docs/linux/man/3-mat_varreadnext/", "title": "mat_varreadnext(3)", "description": "Mat_VarReadNext – Reads the information and data for the next variable in a MATLAB MAT file."}
 {"id": 308382, "section": "3", "name": "mat_varreadnextinfo", "url": "/docs/linux/man/3-mat_varreadnextinfo/", "title": "mat_varreadnextinfo(3)", "description": "Mat_VarReadNextInfo – Reads the information for the next variable in a MATLAB MAT file."}
 {"id": 308383, "section": "3", "name": "mat_varwrite", "url": "/docs/linux/man/3-mat_varwrite/", "title": "mat_varwrite(3)", "description": "Mat_VarWrite – Writes a MATLAB variable to a MATLAB MAT file."}
@@ -17591,7 +17591,7 @@
 {"id": 308661, "section": "3", "name": "pcpintro", "url": "/docs/linux/man/3-pcpintro/", "title": "pcpintro(3)", "description": "PCPIntro – introduction to the Performance Co-Pilot (PCP) libraries"}
 {"id": 308662, "section": "3", "name": "pkcs5_pbkdf2_hmac_sha1", "url": "/docs/linux/man/3-pkcs5_pbkdf2_hmac_sha1/", "title": "pkcs5_pbkdf2_hmac_sha1(3)", "description": "PKCS5_PBKDF2_HMAC, PKCS5_PBKDF2_HMAC_SHA1 – password based derivation routines with salt and iteration count"}
 {"id": 308663, "section": "3", "name": "pmapi", "url": "/docs/linux/man/3-pmapi/", "title": "pmapi(3)", "description": "PMAPI – introduction to the Performance Metrics Application Programming Interface"}
-{"id": 308664, "section": "3", "name": "pmda", "url": "/docs/linux/man/3-pmda/", "title": "pmda(3)", "description": "Please check the manual page PMDA(3)."}
+{"id": 308664, "section": "3", "name": "pmda", "url": "/docs/linux/man/3-pmda/", "title": "pmda(3)", "description": "PMDA – introduction to the Performance Metrics Domain Agent support library"}
 {"id": 308665, "section": "3", "name": "pmwebapi", "url": "/docs/linux/man/3-pmwebapi/", "title": "pmwebapi(3)", "description": "PMWEBAPI – introduction to the Performance Metrics Web Application Programming Interface"}
 {"id": 308666, "section": "3", "name": "polytype_atex", "url": "/docs/linux/man/3-polytype_atex/", "title": "polytype_atex(3)", "description": "POLYTYPE_ATEX – Polygon rendering mode type Allegro game programming library."}
 {"id": 308667, "section": "3", "name": "polytype_atex_lit", "url": "/docs/linux/man/3-polytype_atex_lit/", "title": "polytype_atex_lit(3)", "description": "POLYTYPE_ATEX_LIT, POLYTYPE_PTEX_LIT – Polygon rendering mode type Allegro game programming library."}
@@ -18947,7 +18947,7 @@
 {"id": 310085, "section": "3", "name": "sd_listen_fds_start", "url": "/docs/linux/man/3-sd_listen_fds_start/", "title": "sd_listen_fds_start(3)", "description": "sd_listen_fds, sd_listen_fds_with_names, SD_LISTEN_FDS_START – Check for file descriptors passed by the system manager"}
 {"id": 310086, "section": "3", "name": "sd_notice", "url": "/docs/linux/man/3-sd_notice/", "title": "sd_notice(3)", "description": "sd-daemon, SD_EMERG, SD_ALERT, SD_CRIT, SD_ERR, SD_WARNING, SD_NOTICE, SD_INFO, SD_DEBUG – APIs for new-style daemons"}
 {"id": 310087, "section": "3", "name": "sd_warning", "url": "/docs/linux/man/3-sd_warning/", "title": "sd_warning(3)", "description": "sd-daemon, SD_EMERG, SD_ALERT, SD_CRIT, SD_ERR, SD_WARNING, SD_NOTICE, SD_INFO, SD_DEBUG – APIs for new-style daemons"}
-{"id": 310088, "section": "3", "name": "second", "url": "/docs/linux/man/3-second/", "title": "second(3)", "description": ""}
+{"id": 310088, "section": "3", "name": "second", "url": "/docs/linux/man/3-second/", "title": "second(3)", "description": "second – second: wall clock timer"}
 {"id": 310089, "section": "3", "name": "seklibor", "url": "/docs/linux/man/3-seklibor/", "title": "seklibor(3)", "description": ""}
 {"id": 310090, "section": "3", "name": "sgbbrd", "url": "/docs/linux/man/3-sgbbrd/", "title": "sgbbrd(3)", "description": ""}
 {"id": 310091, "section": "3", "name": "sgbcon", "url": "/docs/linux/man/3-sgbcon/", "title": "sgbcon(3)", "description": ""}
@@ -19643,7 +19643,7 @@
 {"id": 310784, "section": "3", "name": "stulzengine", "url": "/docs/linux/man/3-stulzengine/", "title": "stulzengine(3)", "description": "QuantLib::StulzEngine – Pricing engine for 2D European Baskets."}
 {"id": 310785, "section": "3", "name": "superfundpayoff", "url": "/docs/linux/man/3-superfundpayoff/", "title": "superfundpayoff(3)", "description": "QuantLib::SuperFundPayoff – Binary supershare and superfund payoffs."}
 {"id": 310786, "section": "3", "name": "supersharepayoff", "url": "/docs/linux/man/3-supersharepayoff/", "title": "supersharepayoff(3)", "description": "QuantLib::SuperSharePayoff – Binary supershare payoff."}
-{"id": 310787, "section": "3", "name": "swap", "url": "/docs/linux/man/3-swap/", "title": "swap(3)", "description": "QuantLib::Swap – Interest rate swap."}
+{"id": 310787, "section": "3", "name": "swap", "url": "/docs/linux/man/3-swap/", "title": "swap(3)", "description": "swap – swap: x <=> y"}
 {"id": 310788, "section": "3", "name": "swapindex", "url": "/docs/linux/man/3-swapindex/", "title": "swapindex(3)", "description": "QuantLib::CmsCoupon – CMS coupon class."}
 {"id": 310789, "section": "3", "name": "swapratehelper", "url": "/docs/linux/man/3-swapratehelper/", "title": "swapratehelper(3)", "description": "QuantLib::SwapRateHelper – Rate helper for bootstrapping over swap rates."}
 {"id": 310790, "section": "3", "name": "swaption", "url": "/docs/linux/man/3-swaption/", "title": "swaption(3)", "description": "ql/instruments/swaption.hpp – Swaption class."}
@@ -33181,7 +33181,7 @@
 {"id": 326018, "section": "3", "name": "libsensors", "url": "/docs/linux/man/3-libsensors/", "title": "libsensors(3)", "description": "libsensors – publicly accessible functions provided by the sensors library"}
 {"id": 326019, "section": "3", "name": "libsolv-bindings", "url": "/docs/linux/man/3-libsolv-bindings/", "title": "libsolv-bindings(3)", "description": "libsolv-bindings – access libsolv from perl/python/ruby"}
 {"id": 326020, "section": "3", "name": "libsolv-constantids", "url": "/docs/linux/man/3-libsolv-constantids/", "title": "libsolv-constantids(3)", "description": "libsolv-constantids – fixed Ids for often used strings"}
-{"id": 326021, "section": "3", "name": "libsolv-history", "url": "/docs/linux/man/3-libsolv-history/", "title": "libsolv-history(3)", "description": ""}
+{"id": 326021, "section": "3", "name": "libsolv-history", "url": "/docs/linux/man/3-libsolv-history/", "title": "libsolv-history(3)", "description": "libsolv-history – how the libsolv library came into existence"}
 {"id": 326022, "section": "3", "name": "libsolv-pool", "url": "/docs/linux/man/3-libsolv-pool/", "title": "libsolv-pool(3)", "description": "libsolv-pool – Libsolv's pool object"}
 {"id": 326023, "section": "3", "name": "libsolv", "url": "/docs/linux/man/3-libsolv/", "title": "libsolv(3)", "description": "libsolv – package dependency solver library using a satisfiability algorithm"}
 {"id": 326024, "section": "3", "name": "libsox", "url": "/docs/linux/man/3-libsox/", "title": "libsox(3)", "description": "libsox – SoX, an audio file-format and effect library"}
@@ -33664,9 +33664,9 @@
 {"id": 326527, "section": "3", "name": "lsetfilecon_raw", "url": "/docs/linux/man/3-lsetfilecon_raw/", "title": "lsetfilecon_raw(3)", "description": "setfilecon, fsetfilecon, lsetfilecon – set SELinux security context of a file"}
 {"id": 326528, "section": "3", "name": "lsmpathpricer", "url": "/docs/linux/man/3-lsmpathpricer/", "title": "lsmpathpricer(3)", "description": "QuantLib::MCAmericanBasketEngine – least-square Monte Carlo engine"}
 {"id": 326529, "section": "3", "name": "lsp_", "url": "/docs/linux/man/3-lsp_/", "title": "lsp_(3)", "description": "QuantLib::LeastSquareFunction – Cost function for least-square problems."}
-{"id": 326530, "section": "3", "name": "lttng-ust-cyg-profile", "url": "/docs/linux/man/3-lttng-ust-cyg-profile/", "title": "lttng-ust-cyg-profile(3)", "description": "lttng-ust-cyg-profile — LTTng UST 2.x Function Tracing"}
-{"id": 326531, "section": "3", "name": "lttng-ust-dl", "url": "/docs/linux/man/3-lttng-ust-dl/", "title": "lttng-ust-dl(3)", "description": "lttng-ust-dl — LTTng UST 2.x Dynamic Linker Tracing"}
-{"id": 326532, "section": "3", "name": "lttng-ust", "url": "/docs/linux/man/3-lttng-ust/", "title": "lttng-ust(3)", "description": ""}
+{"id": 326530, "section": "3", "name": "lttng-ust-cyg-profile", "url": "/docs/linux/man/3-lttng-ust-cyg-profile/", "title": "lttng-ust-cyg-profile(3)", "description": "lttng-ust-cyg-profile – Function tracing (LTTng-UST helper)"}
+{"id": 326531, "section": "3", "name": "lttng-ust-dl", "url": "/docs/linux/man/3-lttng-ust-dl/", "title": "lttng-ust-dl(3)", "description": "lttng-ust-dl – Dynamic linker tracing (LTTng-UST helper)"}
+{"id": 326532, "section": "3", "name": "lttng-ust", "url": "/docs/linux/man/3-lttng-ust/", "title": "lttng-ust(3)", "description": "lttng-ust – LTTng user space tracing"}
 {"id": 326533, "section": "3", "name": "lutimes", "url": "/docs/linux/man/3-lutimes/", "title": "lutimes(3)", "description": "futimes, lutimes – change file timestamps"}
 {"id": 326534, "section": "3", "name": "lwres", "url": "/docs/linux/man/3-lwres/", "title": "lwres(3)", "description": "lwres – introduction to the lightweight resolver library"}
 {"id": 326535, "section": "3", "name": "lwres_addr_parse", "url": "/docs/linux/man/3-lwres_addr_parse/", "title": "lwres_addr_parse(3)", "description": "lwres_string_parse, lwres_addr_parse, lwres_getaddrsbyname, lwres_getnamebyaddr – lightweight resolver utility functions"}
@@ -34091,9 +34091,9 @@
 {"id": 326967, "section": "3", "name": "mlx5dv_wr_set_dc_addr", "url": "/docs/linux/man/3-mlx5dv_wr_set_dc_addr/", "title": "mlx5dv_wr_set_dc_addr(3)", "description": "mlx5dv_wr_set_dc_addr – Attach a DC info to the last work request"}
 {"id": 326968, "section": "3", "name": "mm", "url": "/docs/linux/man/3-mm/", "title": "mm(3)", "description": "OSSP mm – Shared Memory Allocation"}
 {"id": 326969, "section": "3", "name": "mmap64", "url": "/docs/linux/man/3-mmap64/", "title": "mmap64(3)", "description": "mmap, munmap – map or unmap files or devices into memory"}
-{"id": 326970, "section": "3", "name": "mmv_inc_value", "url": "/docs/linux/man/3-mmv_inc_value/", "title": "mmv_inc_value(3)", "description": "mmv_inc_value – update a value in a Memory Mapped Value file"}
+{"id": 326970, "section": "3", "name": "mmv_inc_value", "url": "/docs/linux/man/3-mmv_inc_value/", "title": "mmv_inc_value(3)", "description": "mmv_inc, mmv_inc_value, mmv_inc_atomvalue – update a value in a Memory Mapped Value file"}
 {"id": 326971, "section": "3", "name": "mmv_lookup_value_desc", "url": "/docs/linux/man/3-mmv_lookup_value_desc/", "title": "mmv_lookup_value_desc(3)", "description": "mmv_lookup_value_desc – find a value in the Memory Mapped Value file"}
-{"id": 326972, "section": "3", "name": "mmv_stats_init", "url": "/docs/linux/man/3-mmv_stats_init/", "title": "mmv_stats_init(3)", "description": "mmv_stats_init – create and initialize Memory Mapped Value file"}
+{"id": 326972, "section": "3", "name": "mmv_stats_init", "url": "/docs/linux/man/3-mmv_stats_init/", "title": "mmv_stats_init(3)", "description": "mmv_stats_init, mmv_stats2_init – create and initialize Memory Mapped Value file"}
 {"id": 326973, "section": "3", "name": "mode_e_driver_cntls", "url": "/docs/linux/man/3-mode_e_driver_cntls/", "title": "mode_e_driver_cntls(3)", "description": "Attributes and Cntls –"}
 {"id": 326974, "section": "3", "name": "mode_e_driver_errors", "url": "/docs/linux/man/3-mode_e_driver_errors/", "title": "mode_e_driver_errors(3)", "description": "Error Types –"}
 {"id": 326975, "section": "3", "name": "mode_e_driver_instance", "url": "/docs/linux/man/3-mode_e_driver_instance/", "title": "mode_e_driver_instance(3)", "description": "Opening/Closing –"}
@@ -35509,7 +35509,7 @@
 {"id": 328459, "section": "3", "name": "nominals", "url": "/docs/linux/man/3-nominals/", "title": "nominals(3)", "description": "QuantLib::CDO – collateralized debt obligation"}
 {"id": 328460, "section": "3", "name": "nonlinearfittingmethods", "url": "/docs/linux/man/3-nonlinearfittingmethods/", "title": "nonlinearfittingmethods(3)", "description": "ql/termstructures/yield/nonlinearfittingmethods.hpp – nonlinear methods to fit a bond discount function"}
 {"id": 328461, "section": "3", "name": "norm2", "url": "/docs/linux/man/3-norm2/", "title": "norm2(3)", "description": "QuantLib::SVD – Singular value decomposition."}
-{"id": 328463, "section": "3", "name": "normalize", "url": "/docs/linux/man/3-normalize/", "title": "normalize(3)", "description": "QuantLib::Period –"}
+{"id": 328463, "section": "3", "name": "normalize", "url": "/docs/linux/man/3-normalize/", "title": "normalize(3)", "description": "normalize – calculate the normalize product of two vectors"}
 {"id": 328464, "section": "3", "name": "normalize_vector", "url": "/docs/linux/man/3-normalize_vector/", "title": "normalize_vector(3)", "description": "normalize_vector, normalize_vector_f – Converts the vector to a unit vector. Allegro game programming library."}
 {"id": 328465, "section": "3", "name": "normalize_vector_f", "url": "/docs/linux/man/3-normalize_vector_f/", "title": "normalize_vector_f(3)", "description": "normalize_vector, normalize_vector_f – Converts the vector to a unit vector. Allegro game programming library."}
 {"id": 328466, "section": "3", "name": "notifier", "url": "/docs/linux/man/3-notifier/", "title": "notifier(3)", "description": "QuantLib::IndexManager – global repository for past index fixings"}
@@ -35624,11 +35624,11 @@
 {"id": 328576, "section": "3", "name": "numericcode", "url": "/docs/linux/man/3-numericcode/", "title": "numericcode(3)", "description": "QuantLib::Currency – Currency specification"}
 {"id": 328577, "section": "3", "name": "nutscan", "url": "/docs/linux/man/3-nutscan/", "title": "nutscan(3)", "description": "nutscan – Network UPS Tools (NUT) device discovery library"}
 {"id": 328578, "section": "3", "name": "nutscan_add_device_to_device", "url": "/docs/linux/man/3-nutscan_add_device_to_device/", "title": "nutscan_add_device_to_device(3)", "description": "nutscan_add_device_to_device – Concatenate two devices structure."}
-{"id": 328579, "section": "3", "name": "nutscan_add_option_to_device", "url": "/docs/linux/man/3-nutscan_add_option_to_device/", "title": "nutscan_add_option_to_device(3)", "description": "nutscan_add_option_to_device – Add option data to the specified device."}
+{"id": 328579, "section": "3", "name": "nutscan_add_option_to_device", "url": "/docs/linux/man/3-nutscan_add_option_to_device/", "title": "nutscan_add_option_to_device(3)", "description": "nutscan_add_option_to_device, nutscan_add_commented_option_to_device – Add option data to the specified device."}
 {"id": 328580, "section": "3", "name": "nutscan_cidr_to_ip", "url": "/docs/linux/man/3-nutscan_cidr_to_ip/", "title": "nutscan_cidr_to_ip(3)", "description": "nutscan_cidr_to_ip – Convert a CIDR IP to a range of IP address."}
 {"id": 328581, "section": "3", "name": "nutscan_display_parsable", "url": "/docs/linux/man/3-nutscan_display_parsable/", "title": "nutscan_display_parsable(3)", "description": "nutscan_display_parsable – Display the specified `nutscan_device_t` structure on stdout."}
 {"id": 328582, "section": "3", "name": "nutscan_display_ups_conf", "url": "/docs/linux/man/3-nutscan_display_ups_conf/", "title": "nutscan_display_ups_conf(3)", "description": "nutscan_display_ups_conf – Display the specified `nutscan_device_t` structure on stdout."}
-{"id": 328583, "section": "3", "name": "nutscan_free_device", "url": "/docs/linux/man/3-nutscan_free_device/", "title": "nutscan_free_device(3)", "description": "nutscan_free_device – Free a nutscan_device_t structure created by nutscan_new_device."}
+{"id": 328583, "section": "3", "name": "nutscan_free_device", "url": "/docs/linux/man/3-nutscan_free_device/", "title": "nutscan_free_device(3)", "description": "nutscan_free_device – Free a `nutscan_device_t` structure created by `nutscan_new_device`."}
 {"id": 328584, "section": "3", "name": "nutscan_get_serial_ports_list", "url": "/docs/linux/man/3-nutscan_get_serial_ports_list/", "title": "nutscan_get_serial_ports_list(3)", "description": "nutscan_get_serial_ports_list – Get a port list name from a range of port."}
 {"id": 328585, "section": "3", "name": "nutscan_new_device", "url": "/docs/linux/man/3-nutscan_new_device/", "title": "nutscan_new_device(3)", "description": "nutscan_new_device – Create a new nutscan_device_t structure."}
 {"id": 328586, "section": "3", "name": "nutscan_scan_avahi", "url": "/docs/linux/man/3-nutscan_scan_avahi/", "title": "nutscan_scan_avahi(3)", "description": "nutscan_scan_avahi – Scan network for NUT services via mDNS"}
@@ -35641,7 +35641,7 @@
 {"id": 328593, "section": "3", "name": "oath_authenticate_usersfile", "url": "/docs/linux/man/3-oath_authenticate_usersfile/", "title": "oath_authenticate_usersfile(3)", "description": "oath_authenticate_usersfile – API function"}
 {"id": 328594, "section": "3", "name": "oath_base32_decode", "url": "/docs/linux/man/3-oath_base32_decode/", "title": "oath_base32_decode(3)", "description": "oath_base32_decode – API function"}
 {"id": 328595, "section": "3", "name": "oath_base32_encode", "url": "/docs/linux/man/3-oath_base32_encode/", "title": "oath_base32_encode(3)", "description": "oath_base32_encode – API function"}
-{"id": 328596, "section": "3", "name": "oath_bin2hex", "url": "/docs/linux/man/3-oath_bin2hex/", "title": "oath_bin2hex(3)", "description": ""}
+{"id": 328596, "section": "3", "name": "oath_bin2hex", "url": "/docs/linux/man/3-oath_bin2hex/", "title": "oath_bin2hex(3)", "description": "oath_bin2hex – API function"}
 {"id": 328597, "section": "3", "name": "oath_check_version", "url": "/docs/linux/man/3-oath_check_version/", "title": "oath_check_version(3)", "description": "oath_check_version – API function"}
 {"id": 328598, "section": "3", "name": "oath_done", "url": "/docs/linux/man/3-oath_done/", "title": "oath_done(3)", "description": "oath_done – API function"}
 {"id": 328599, "section": "3", "name": "oath_hex2bin", "url": "/docs/linux/man/3-oath_hex2bin/", "title": "oath_hex2bin(3)", "description": "oath_hex2bin – API function"}
@@ -35693,23 +35693,23 @@
 {"id": 328762, "section": "3", "name": "optionfileload", "url": "/docs/linux/man/3-optionfileload/", "title": "optionfileload(3)", "description": "optionFileLoad – Load the locatable config files, in order"}
 {"id": 328763, "section": "3", "name": "optionfindnextvalue", "url": "/docs/linux/man/3-optionfindnextvalue/", "title": "optionfindnextvalue(3)", "description": "optionFindNextValue – find a hierarcicaly valued option instance"}
 {"id": 328764, "section": "3", "name": "optionfindvalue", "url": "/docs/linux/man/3-optionfindvalue/", "title": "optionfindvalue(3)", "description": "optionFindValue – find a hierarcicaly valued option instance"}
-{"id": 328765, "section": "3", "name": "optionfree", "url": "/docs/linux/man/3-optionfree/", "title": "optionfree(3)", "description": ""}
+{"id": 328765, "section": "3", "name": "optionfree", "url": "/docs/linux/man/3-optionfree/", "title": "optionfree(3)", "description": "optionFree – free allocated option processing memory"}
 {"id": 328766, "section": "3", "name": "optiongetvalue", "url": "/docs/linux/man/3-optiongetvalue/", "title": "optiongetvalue(3)", "description": "optionGetValue – get a specific value from a hierarcical list"}
-{"id": 328767, "section": "3", "name": "optionloadline", "url": "/docs/linux/man/3-optionloadline/", "title": "optionloadline(3)", "description": ""}
-{"id": 328768, "section": "3", "name": "optionmemberlist", "url": "/docs/linux/man/3-optionmemberlist/", "title": "optionmemberlist(3)", "description": ""}
+{"id": 328767, "section": "3", "name": "optionloadline", "url": "/docs/linux/man/3-optionloadline/", "title": "optionloadline(3)", "description": "optionLoadLine – process a string for an option name and value"}
+{"id": 328768, "section": "3", "name": "optionmemberlist", "url": "/docs/linux/man/3-optionmemberlist/", "title": "optionmemberlist(3)", "description": "optionMemberList – Get the list of members of a bit mask set"}
 {"id": 328769, "section": "3", "name": "optionnextvalue", "url": "/docs/linux/man/3-optionnextvalue/", "title": "optionnextvalue(3)", "description": "optionNextValue – get the next value from a hierarchical list"}
-{"id": 328770, "section": "3", "name": "optiononlyusage", "url": "/docs/linux/man/3-optiononlyusage/", "title": "optiononlyusage(3)", "description": ""}
+{"id": 328770, "section": "3", "name": "optiononlyusage", "url": "/docs/linux/man/3-optiononlyusage/", "title": "optiononlyusage(3)", "description": "optionOnlyUsage – Print usage text for just the options"}
 {"id": 328771, "section": "3", "name": "optionprocess", "url": "/docs/linux/man/3-optionprocess/", "title": "optionprocess(3)", "description": "optionProcess – this is the main option processing routine"}
 {"id": 328772, "section": "3", "name": "optionrestore", "url": "/docs/linux/man/3-optionrestore/", "title": "optionrestore(3)", "description": "optionRestore – restore option state from memory copy"}
 {"id": 328773, "section": "3", "name": "optionsavefile", "url": "/docs/linux/man/3-optionsavefile/", "title": "optionsavefile(3)", "description": "optionSaveFile – saves the option state to a file"}
-{"id": 328774, "section": "3", "name": "optionsavestate", "url": "/docs/linux/man/3-optionsavestate/", "title": "optionsavestate(3)", "description": ""}
+{"id": 328774, "section": "3", "name": "optionsavestate", "url": "/docs/linux/man/3-optionsavestate/", "title": "optionsavestate(3)", "description": "optionSaveState – saves the option state to memory"}
 {"id": 328775, "section": "3", "name": "optiontenors", "url": "/docs/linux/man/3-optiontenors/", "title": "optiontenors(3)", "description": "QuantLib::AbcdAtmVolCurve – Abcd-interpolated at-the-money (no-smile) volatility curve."}
 {"id": 328776, "section": "3", "name": "optiontenorsininterpolation", "url": "/docs/linux/man/3-optiontenorsininterpolation/", "title": "optiontenorsininterpolation(3)", "description": "QuantLib::AbcdAtmVolCurve – Abcd-interpolated at-the-money (no-smile) volatility curve."}
 {"id": 328777, "section": "3", "name": "optiontimes", "url": "/docs/linux/man/3-optiontimes/", "title": "optiontimes(3)", "description": "QuantLib::AbcdAtmVolCurve – Abcd-interpolated at-the-money (no-smile) volatility curve."}
 {"id": 328778, "section": "3", "name": "optiontype", "url": "/docs/linux/man/3-optiontype/", "title": "optiontype(3)", "description": "QuantLib::TypePayoff – Intermediate class for put/call payoffs."}
 {"id": 328779, "section": "3", "name": "optiontype_", "url": "/docs/linux/man/3-optiontype_/", "title": "optiontype_(3)", "description": "QuantLib::ImpliedStdDevQuote – quote for the implied standard deviation of an underlying"}
 {"id": 328780, "section": "3", "name": "optionunloadnested", "url": "/docs/linux/man/3-optionunloadnested/", "title": "optionunloadnested(3)", "description": "optionUnloadNested – Deallocate the memory for a nested value"}
-{"id": 328781, "section": "3", "name": "optionversion", "url": "/docs/linux/man/3-optionversion/", "title": "optionversion(3)", "description": ""}
+{"id": 328781, "section": "3", "name": "optionversion", "url": "/docs/linux/man/3-optionversion/", "title": "optionversion(3)", "description": "optionVersion – return the compiled AutoOpts version number"}
 {"id": 328782, "section": "3", "name": "option_", "url": "/docs/linux/man/3-option_/", "title": "option_(3)", "description": "QuantLib::ConvertibleBond – base class for convertible bonds"}
 {"id": 328783, "section": "3", "name": "optionlet", "url": "/docs/linux/man/3-optionlet/", "title": "optionlet(3)", "description": "QuantLib::CapFloor – Base class for cap-like instruments."}
 {"id": 328784, "section": "3", "name": "optionletfixingdates", "url": "/docs/linux/man/3-optionletfixingdates/", "title": "optionletfixingdates(3)", "description": "QuantLib::StrippedOptionlet –"}
@@ -36202,27 +36202,27 @@
 {"id": 329293, "section": "3", "name": "pmap_set", "url": "/docs/linux/man/3-pmap_set/", "title": "pmap_set(3)", "description": "rpc – library routines for remote procedure calls"}
 {"id": 329294, "section": "3", "name": "pmap_unset", "url": "/docs/linux/man/3-pmap_unset/", "title": "pmap_unset(3)", "description": "rpc – library routines for remote procedure calls"}
 {"id": 329295, "section": "3", "name": "pmdaattribute", "url": "/docs/linux/man/3-pmdaattribute/", "title": "pmdaattribute(3)", "description": "pmdaAttribute – informs a PMDA about client connection attributes"}
-{"id": 329296, "section": "3", "name": "pmdacachelookup", "url": "/docs/linux/man/3-pmdacachelookup/", "title": "pmdacachelookup(3)", "description": "pmdaCacheStore, pmdaCacheStoreKey, pmdaCacheLookup, pmdaCacheLookupName, pmdaCacheLookupKey, pmdaCacheOp, pmdaCachePurge, pmdaCacheResize – manage a cache of instance domain information for a PMDA"}
+{"id": 329296, "section": "3", "name": "pmdacachelookup", "url": "/docs/linux/man/3-pmdacachelookup/", "title": "pmdacachelookup(3)", "description": "pmdaCacheStore, pmdaCacheStoreKey, pmdaCacheLookup, pmdaCacheLookupName, pmdaCacheLookupKey, pmdaCacheOp, pmdaCachePurge, pmdaCachePurgeCallback, pmdaCacheResize – manage a cache of instance domain information for a PMDA"}
 {"id": 329297, "section": "3", "name": "pmdachildren", "url": "/docs/linux/man/3-pmdachildren/", "title": "pmdachildren(3)", "description": "pmdaChildren – translate a PMID to a set of dynamic performance metric names"}
 {"id": 329298, "section": "3", "name": "pmdaclosehelp", "url": "/docs/linux/man/3-pmdaclosehelp/", "title": "pmdaclosehelp(3)", "description": "pmdaOpenHelp, pmdaGetHelp, pmdaGetInDomHelp, pmdaCloseHelp – help text support for a PMDA"}
 {"id": 329299, "section": "3", "name": "pmdaconnect", "url": "/docs/linux/man/3-pmdaconnect/", "title": "pmdaconnect(3)", "description": "pmdaConnect – establish a connection between a daemon PMDA and PMCD"}
 {"id": 329300, "section": "3", "name": "pmdadso", "url": "/docs/linux/man/3-pmdadso/", "title": "pmdadso(3)", "description": "pmdaDSO – initialize the PMDA to run as a DSO"}
 {"id": 329301, "section": "3", "name": "pmdadaemon", "url": "/docs/linux/man/3-pmdadaemon/", "title": "pmdadaemon(3)", "description": "pmdaDaemon – initialize the PMDA to run as a daemon"}
 {"id": 329302, "section": "3", "name": "pmdadesc", "url": "/docs/linux/man/3-pmdadesc/", "title": "pmdadesc(3)", "description": "pmdaDesc – get the description of a metric from a PMDA"}
-{"id": 329303, "section": "3", "name": "pmdaeventaddhighresmissedrecord", "url": "/docs/linux/man/3-pmdaeventaddhighresmissedrecord/", "title": "pmdaeventaddhighresmissedrecord(3)", "description": "pmdaEventNewArray, pmdaEventResetArray, pmdaEventReleaseArray, pmdaEventAddRecord, pmdaEventAddMissedRecord, pmdaEventAddParam, pmdaEventGetAddr, pmdaEventNewHighResArray, pmdaEventResetHighResArra..."}
+{"id": 329303, "section": "3", "name": "pmdaeventaddhighresmissedrecord", "url": "/docs/linux/man/3-pmdaeventaddhighresmissedrecord/", "title": "pmdaeventaddhighresmissedrecord(3)", "description": "pmdaEventAddHighResMissedRecord – utilities for PMDAs to build packed arrays of event records"}
 {"id": 329304, "section": "3", "name": "pmdaeventclients", "url": "/docs/linux/man/3-pmdaeventclients/", "title": "pmdaeventclients(3)", "description": "pmdaEventNewClient, pmdaEventEndClient, pmdaEventClients – client context tracking interfaces for event queues"}
-{"id": 329305, "section": "3", "name": "pmdaeventnewactivequeue", "url": "/docs/linux/man/3-pmdaeventnewactivequeue/", "title": "pmdaeventnewactivequeue(3)", "description": "pmdaEventNewQueue, pmdaEventNewActiveQueue, pmdaEventQueueHandle, pmdaEventQueueAppend, pmdaEventQueueShutdown, pmdaEventQueueRecords, pmdaEventQueueClients, pmdaEventQueueCounter, pmdaEventQueueBy..."}
+{"id": 329305, "section": "3", "name": "pmdaeventnewactivequeue", "url": "/docs/linux/man/3-pmdaeventnewactivequeue/", "title": "pmdaeventnewactivequeue(3)", "description": "pmdaEventNewActiveQueue – utilities for PMDAs managing event queues"}
 {"id": 329306, "section": "3", "name": "pmdafetch", "url": "/docs/linux/man/3-pmdafetch/", "title": "pmdafetch(3)", "description": "pmdaFetch, pmdaSetFetchCallBack – fill a pmResult structure with the requested metric values"}
 {"id": 329307, "section": "3", "name": "pmdagetcontext", "url": "/docs/linux/man/3-pmdagetcontext/", "title": "pmdagetcontext(3)", "description": "pmdaMain, pmdaGetContext, pmdaSetResultCallBack, pmdaSetCheckCallBack, pmdaSetDoneCallBack, pmdaSetEndContextCallBack – generic PDU processing for a PMDA"}
 {"id": 329308, "section": "3", "name": "pmdagetopt", "url": "/docs/linux/man/3-pmdagetopt/", "title": "pmdagetopt(3)", "description": "pmdaGetOpt, pmdaGetOptions – get options from arguments, parsing generic PMDA options"}
-{"id": 329309, "section": "3", "name": "pmdainit", "url": "/docs/linux/man/3-pmdainit/", "title": "pmdainit(3)", "description": "pmdaInit, pmdaRehash, pmdaSetFlags – initialize a PMDA"}
+{"id": 329309, "section": "3", "name": "pmdainit", "url": "/docs/linux/man/3-pmdainit/", "title": "pmdainit(3)", "description": "pmdaInit, pmdaRehash, pmdaSetData, pmdaExtGetData, pmdaExtSetData, pmdaSetFlags, pmdaSetCommFlags, pmdaExtSetFlags – initialize a PMDA"}
 {"id": 329310, "section": "3", "name": "pmdainstance", "url": "/docs/linux/man/3-pmdainstance/", "title": "pmdainstance(3)", "description": "pmdaInstance – return instance descriptions for a PMDA"}
 {"id": 329311, "section": "3", "name": "pmdainterfacemoved", "url": "/docs/linux/man/3-pmdainterfacemoved/", "title": "pmdainterfacemoved(3)", "description": "pmdaInterfaceMoved – reset internal state of a pmdaInterface structure"}
 {"id": 329312, "section": "3", "name": "pmdaname", "url": "/docs/linux/man/3-pmdaname/", "title": "pmdaname(3)", "description": "pmdaName – translate a PMID to a set of dynamic performance metric names"}
 {"id": 329313, "section": "3", "name": "pmdaopenlog", "url": "/docs/linux/man/3-pmdaopenlog/", "title": "pmdaopenlog(3)", "description": "pmdaOpenLog – redirect stderr to a logfile"}
 {"id": 329314, "section": "3", "name": "pmdapmid", "url": "/docs/linux/man/3-pmdapmid/", "title": "pmdapmid(3)", "description": "pmdaPMID – translate a dynamic performance metric name into a PMID"}
 {"id": 329315, "section": "3", "name": "pmdaprofile", "url": "/docs/linux/man/3-pmdaprofile/", "title": "pmdaprofile(3)", "description": "pmdaProfile – update instance profile for PMDA in preparation for the next fetch from PMCD"}
-{"id": 329316, "section": "3", "name": "pmdarootconnect", "url": "/docs/linux/man/3-pmdarootconnect/", "title": "pmdarootconnect(3)", "description": "pmdaRootConnect, pmdaRootShutdown, pmdaRootContainerHostName, pmdaRootContainerProcessID, pmdaRootContainerCGroupName, pmdaRootProcessStart, pmdaRootProcessWait, pmdaRootProcessTerminate – privileg..."}
+{"id": 329316, "section": "3", "name": "pmdarootconnect", "url": "/docs/linux/man/3-pmdarootconnect/", "title": "pmdarootconnect(3)", "description": "pmdaRootConnect – privileged PCP collector services"}
 {"id": 329317, "section": "3", "name": "pmdastore", "url": "/docs/linux/man/3-pmdastore/", "title": "pmdastore(3)", "description": "pmdaStore – store a value into a metric for a PMDA"}
 {"id": 329318, "section": "3", "name": "pmdatext", "url": "/docs/linux/man/3-pmdatext/", "title": "pmdatext(3)", "description": "pmdaText – extract metric help text for a PMDA"}
 {"id": 329319, "section": "3", "name": "pmdatrace", "url": "/docs/linux/man/3-pmdatrace/", "title": "pmdatrace(3)", "description": "pmtracebegin, pmtraceend, pmtraceabort, pmtracepoint, pmtraceobs, pmtracecounter, pmtracestate, pmtraceerrstr – application-level performance instrumentation services"}
@@ -36242,10 +36242,10 @@
 {"id": 329333, "section": "3", "name": "pmistart", "url": "/docs/linux/man/3-pmistart/", "title": "pmistart(3)", "description": "pmiStart – establish a new LOGIMPORT context"}
 {"id": 329334, "section": "3", "name": "pmiusecontext", "url": "/docs/linux/man/3-pmiusecontext/", "title": "pmiusecontext(3)", "description": "pmiUseContext – change LOGIMPORT context"}
 {"id": 329335, "section": "3", "name": "pmiwrite", "url": "/docs/linux/man/3-pmiwrite/", "title": "pmiwrite(3)", "description": "pmiWrite, pmiWriteNow – flush data to a LOGIMPORT archive"}
-{"id": 329336, "section": "3", "name": "pmix_abort", "url": "/docs/linux/man/3-pmix_abort/", "title": "pmix_abort(3)", "description": ""}
+{"id": 329336, "section": "3", "name": "pmix_abort", "url": "/docs/linux/man/3-pmix_abort/", "title": "pmix_abort(3)", "description": "PMIx_Abort – Abort the specified processes"}
 {"id": 329337, "section": "3", "name": "pmix_commit", "url": "/docs/linux/man/3-pmix_commit/", "title": "pmix_commit(3)", "description": ""}
-{"id": 329338, "section": "3", "name": "pmix_finalize", "url": "/docs/linux/man/3-pmix_finalize/", "title": "pmix_finalize(3)", "description": ""}
-{"id": 329339, "section": "3", "name": "pmix_init", "url": "/docs/linux/man/3-pmix_init/", "title": "pmix_init(3)", "description": ""}
+{"id": 329338, "section": "3", "name": "pmix_finalize", "url": "/docs/linux/man/3-pmix_finalize/", "title": "pmix_finalize(3)", "description": "PMIx_Finalize – Finalize the PMIx Client"}
+{"id": 329339, "section": "3", "name": "pmix_init", "url": "/docs/linux/man/3-pmix_init/", "title": "pmix_init(3)", "description": "PMIx_Init – Initialize the PMIx Client"}
 {"id": 329340, "section": "3", "name": "pmix_initialized", "url": "/docs/linux/man/3-pmix_initialized/", "title": "pmix_initialized(3)", "description": ""}
 {"id": 329341, "section": "3", "name": "pmix_put", "url": "/docs/linux/man/3-pmix_put/", "title": "pmix_put(3)", "description": ""}
 {"id": 329343, "section": "3", "name": "poll_joystick", "url": "/docs/linux/man/3-poll_joystick/", "title": "poll_joystick(3)", "description": "poll_joystick – Polls the joystick. Allegro game programming library."}
@@ -36321,7 +36321,7 @@
 {"id": 329417, "section": "3", "name": "probabilityofatleastnevents", "url": "/docs/linux/man/3-probabilityofatleastnevents/", "title": "probabilityofatleastnevents(3)", "description": "QuantLib::LossDist – Probability formulas and algorithms."}
 {"id": 329418, "section": "3", "name": "probabilityofnevents", "url": "/docs/linux/man/3-probabilityofnevents/", "title": "probabilityofnevents(3)", "description": "QuantLib::LossDist – Probability formulas and algorithms."}
 {"id": 329419, "section": "3", "name": "probabilitytraits", "url": "/docs/linux/man/3-probabilitytraits/", "title": "probabilitytraits(3)", "description": "ql/termstructures/credit/probabilitytraits.hpp – default-probability bootstrap traits"}
-{"id": 329420, "section": "3", "name": "process", "url": "/docs/linux/man/3-process/", "title": "process(3)", "description": "QuantLib::GJRGARCHModel – GJR-GARCH model for the stochastic volatility of an asset."}
+{"id": 329420, "section": "3", "name": "process", "url": "/docs/linux/man/3-process/", "title": "process(3)", "description": "FBB::Process – Runs external programs"}
 {"id": 329421, "section": "3", "name": "process_", "url": "/docs/linux/man/3-process_/", "title": "process_(3)", "description": "QuantLib::LiborForwardModel – Libor forward model"}
 {"id": 329422, "section": "3", "name": "processes", "url": "/docs/linux/man/3-processes/", "title": "processes(3)", "description": "Stochastic processes –"}
 {"id": 329423, "section": "3", "name": "processes_", "url": "/docs/linux/man/3-processes_/", "title": "processes_(3)", "description": "QuantLib::MCBasketEngine – Pricing engine for basket options using Monte Carlo simulation."}
@@ -36742,7 +36742,7 @@
 {"id": 329842, "section": "3", "name": "recno", "url": "/docs/linux/man/3-recno/", "title": "recno(3)", "description": "recno – record number database access method"}
 {"id": 329843, "section": "3", "name": "recoveryrate", "url": "/docs/linux/man/3-recoveryrate/", "title": "recoveryrate(3)", "description": "QuantLib::DefaultEvent – Credit-default event."}
 {"id": 329845, "section": "3", "name": "rectfill", "url": "/docs/linux/man/3-rectfill/", "title": "rectfill(3)", "description": "rectfill – Draws a solid filled rectangle. Allegro game programming library."}
-{"id": 329846, "section": "3", "name": "recursive_key_scan", "url": "/docs/linux/man/3-recursive_key_scan/", "title": "recursive_key_scan(3)", "description": "recursive_key_scan – Apply a function to all keys in a keyring tree recursive_session_key_scan – Apply a function to all keys in the session keyring tree"}
+{"id": 329846, "section": "3", "name": "recursive_key_scan", "url": "/docs/linux/man/3-recursive_key_scan/", "title": "recursive_key_scan(3)", "description": "recursive_key_scan, recursive_session_key_scan – apply a function to all keys in a keyring tree"}
 {"id": 329847, "section": "3", "name": "redemption", "url": "/docs/linux/man/3-redemption/", "title": "redemption(3)", "description": "QuantLib::Bond – Base bond class."}
 {"id": 329848, "section": "3", "name": "redemptions", "url": "/docs/linux/man/3-redemptions/", "title": "redemptions(3)", "description": "QuantLib::Bond – Base bond class."}
 {"id": 329849, "section": "3", "name": "redemptions_", "url": "/docs/linux/man/3-redemptions_/", "title": "redemptions_(3)", "description": "QuantLib::Bond – Base bond class."}
@@ -36804,17 +36804,17 @@
 {"id": 329905, "section": "3", "name": "remainingnames", "url": "/docs/linux/man/3-remainingnames/", "title": "remainingnames(3)", "description": "QuantLib::Basket –"}
 {"id": 329906, "section": "3", "name": "remainingnotional", "url": "/docs/linux/man/3-remainingnotional/", "title": "remainingnotional(3)", "description": "QuantLib::Basket –"}
 {"id": 329907, "section": "3", "name": "remainingnotionals", "url": "/docs/linux/man/3-remainingnotionals/", "title": "remainingnotionals(3)", "description": "QuantLib::Basket –"}
-{"id": 329908, "section": "3", "name": "remctl", "url": "/docs/linux/man/3-remctl/", "title": "remctl(3)", "description": ""}
-{"id": 329909, "section": "3", "name": "remctl_close", "url": "/docs/linux/man/3-remctl_close/", "title": "remctl_close(3)", "description": ""}
-{"id": 329910, "section": "3", "name": "remctl_command", "url": "/docs/linux/man/3-remctl_command/", "title": "remctl_command(3)", "description": ""}
-{"id": 329911, "section": "3", "name": "remctl_error", "url": "/docs/linux/man/3-remctl_error/", "title": "remctl_error(3)", "description": ""}
-{"id": 329912, "section": "3", "name": "remctl_new", "url": "/docs/linux/man/3-remctl_new/", "title": "remctl_new(3)", "description": ""}
-{"id": 329913, "section": "3", "name": "remctl_noop", "url": "/docs/linux/man/3-remctl_noop/", "title": "remctl_noop(3)", "description": ""}
-{"id": 329914, "section": "3", "name": "remctl_open", "url": "/docs/linux/man/3-remctl_open/", "title": "remctl_open(3)", "description": ""}
-{"id": 329915, "section": "3", "name": "remctl_output", "url": "/docs/linux/man/3-remctl_output/", "title": "remctl_output(3)", "description": ""}
-{"id": 329916, "section": "3", "name": "remctl_set_ccache", "url": "/docs/linux/man/3-remctl_set_ccache/", "title": "remctl_set_ccache(3)", "description": ""}
-{"id": 329917, "section": "3", "name": "remctl_set_source_ip", "url": "/docs/linux/man/3-remctl_set_source_ip/", "title": "remctl_set_source_ip(3)", "description": ""}
-{"id": 329918, "section": "3", "name": "remctl_set_timeout", "url": "/docs/linux/man/3-remctl_set_timeout/", "title": "remctl_set_timeout(3)", "description": ""}
+{"id": 329908, "section": "3", "name": "remctl", "url": "/docs/linux/man/3-remctl/", "title": "remctl(3)", "description": "remctl, remctl_result_free – Simple remctl call to a remote server"}
+{"id": 329909, "section": "3", "name": "remctl_close", "url": "/docs/linux/man/3-remctl_close/", "title": "remctl_close(3)", "description": "remctl_close – Close a remctl connection and free the client object"}
+{"id": 329910, "section": "3", "name": "remctl_command", "url": "/docs/linux/man/3-remctl_command/", "title": "remctl_command(3)", "description": "remctl_command, remctl_commandv – Send a command to a remctl server"}
+{"id": 329911, "section": "3", "name": "remctl_error", "url": "/docs/linux/man/3-remctl_error/", "title": "remctl_error(3)", "description": "remctl_error – Retrieve the error from a failed remctl operation"}
+{"id": 329912, "section": "3", "name": "remctl_new", "url": "/docs/linux/man/3-remctl_new/", "title": "remctl_new(3)", "description": "remctl_new – Create a new remctl client"}
+{"id": 329913, "section": "3", "name": "remctl_noop", "url": "/docs/linux/man/3-remctl_noop/", "title": "remctl_noop(3)", "description": "remctl_noop – Send a NOOP message to a remctl server"}
+{"id": 329914, "section": "3", "name": "remctl_open", "url": "/docs/linux/man/3-remctl_open/", "title": "remctl_open(3)", "description": "remctl_open – Connect to a remote remctl server"}
+{"id": 329915, "section": "3", "name": "remctl_output", "url": "/docs/linux/man/3-remctl_output/", "title": "remctl_output(3)", "description": "remctl_output – Retrieve the results of a remctl command"}
+{"id": 329916, "section": "3", "name": "remctl_set_ccache", "url": "/docs/linux/man/3-remctl_set_ccache/", "title": "remctl_set_ccache(3)", "description": "remctl_set_ccache – Set credential cache for remctl client connections"}
+{"id": 329917, "section": "3", "name": "remctl_set_source_ip", "url": "/docs/linux/man/3-remctl_set_source_ip/", "title": "remctl_set_source_ip(3)", "description": "remctl_set_source_ip – Set source IP for remctl client connections"}
+{"id": 329918, "section": "3", "name": "remctl_set_timeout", "url": "/docs/linux/man/3-remctl_set_timeout/", "title": "remctl_set_timeout(3)", "description": "remctl_set_timeout – Set timeout for subsequent remctl client operations"}
 {"id": 329919, "section": "3", "name": "remove", "url": "/docs/linux/man/3-remove/", "title": "remove(3)", "description": "remove – remove a file or directory"}
 {"id": 329920, "section": "3", "name": "removeholiday", "url": "/docs/linux/man/3-removeholiday/", "title": "removeholiday(3)", "description": "QuantLib::Calendar – calendar class"}
 {"id": 329921, "section": "3", "name": "remove_display_switch_callback", "url": "/docs/linux/man/3-remove_display_switch_callback/", "title": "remove_display_switch_callback(3)", "description": "remove_display_switch_callback – Removes a switching notification callback. Allegro game programming library."}
@@ -41661,7 +41661,7 @@
 {"id": 336346, "section": "3", "name": "stdio", "url": "/docs/linux/man/3-stdio/", "title": "stdio(3)", "description": "stdio – standard input/output library functions"}
 {"id": 336347, "section": "3", "name": "stdio_ext", "url": "/docs/linux/man/3-stdio_ext/", "title": "stdio_ext(3)", "description": "__fbufsize, __flbf, __fpending, __fpurge, __freadable, __freading, __fsetlocking, __fwritable, __fwriting, _flushlbf – interfaces to stdio FILE structure"}
 {"id": 336348, "section": "3", "name": "stdout", "url": "/docs/linux/man/3-stdout/", "title": "stdout(3)", "description": "stdin, stdout, stderr – standard I/O streams"}
-{"id": 336349, "section": "3", "name": "step", "url": "/docs/linux/man/3-step/", "title": "step(3)", "description": "QuantLib::MixedScheme – Mixed (explicit/implicit) scheme for finite difference methods."}
+{"id": 336349, "section": "3", "name": "step", "url": "/docs/linux/man/3-step/", "title": "step(3)", "description": "step – generate a step function by comparing two values"}
 {"id": 336350, "section": "3", "name": "stepcondition_", "url": "/docs/linux/man/3-stepcondition_/", "title": "stepcondition_(3)", "description": "QuantLib::FDStepConditionEngine – Finite-differences pricing engine for American-style vanilla options."}
 {"id": 336351, "section": "3", "name": "stepsd", "url": "/docs/linux/man/3-stepsd/", "title": "stepsd(3)", "description": "QuantLib::MarketModelVolProcess –"}
 {"id": 336352, "section": "3", "name": "stepsize_", "url": "/docs/linux/man/3-stepsize_/", "title": "stepsize_(3)", "description": "QuantLib::IntegralCDOEngine – CDO base engine taking (possibly) small time steps."}
@@ -41711,8 +41711,8 @@
 {"id": 336421, "section": "3", "name": "strdup", "url": "/docs/linux/man/3-strdup/", "title": "strdup(3)", "description": "strdup – string duplicate"}
 {"id": 336422, "section": "3", "name": "strdupa", "url": "/docs/linux/man/3-strdupa/", "title": "strdupa(3)", "description": "strdupa – string duplicate using-alloca"}
 {"id": 336423, "section": "3", "name": "streaming-bson", "url": "/docs/linux/man/3-streaming-bson/", "title": "streaming-bson(3)", "description": "Streaming_BSON – None"}
-{"id": 336424, "section": "3", "name": "strequate", "url": "/docs/linux/man/3-strequate/", "title": "strequate(3)", "description": ""}
-{"id": 336425, "section": "3", "name": "streqvcmp", "url": "/docs/linux/man/3-streqvcmp/", "title": "streqvcmp(3)", "description": ""}
+{"id": 336424, "section": "3", "name": "strequate", "url": "/docs/linux/man/3-strequate/", "title": "strequate(3)", "description": "strequate – map a list of characters to the same value"}
+{"id": 336425, "section": "3", "name": "streqvcmp", "url": "/docs/linux/man/3-streqvcmp/", "title": "streqvcmp(3)", "description": "streqvcmp – compare two strings with an equivalence mapping"}
 {"id": 336426, "section": "3", "name": "streqvmap", "url": "/docs/linux/man/3-streqvmap/", "title": "streqvmap(3)", "description": "streqvmap – Set the character mappings for the streqv functions"}
 {"id": 336427, "section": "3", "name": "strerror", "url": "/docs/linux/man/3-strerror/", "title": "strerror(3)", "description": "strerror, strerrorname_np, strerrordesc_np, strerror_r, strerror_l – string error-string"}
 {"id": 336428, "section": "3", "name": "strerror_l", "url": "/docs/linux/man/3-strerror_l/", "title": "strerror_l(3)", "description": "strerror, strerrorname_np, strerrordesc_np, strerror_r, strerror_l – string error-string"}
@@ -41803,7 +41803,7 @@
 {"id": 336521, "section": "3", "name": "strtoull", "url": "/docs/linux/man/3-strtoull/", "title": "strtoull(3)", "description": "strtoul, strtoull, strtouq – string to unsigned long int"}
 {"id": 336522, "section": "3", "name": "strtoumax", "url": "/docs/linux/man/3-strtoumax/", "title": "strtoumax(3)", "description": "strtoimax, strtoumax – string to [u]intmax_t"}
 {"id": 336523, "section": "3", "name": "strtouq", "url": "/docs/linux/man/3-strtouq/", "title": "strtouq(3)", "description": "strtoul, strtoull, strtouq – string to unsigned long int"}
-{"id": 336524, "section": "3", "name": "strtransform", "url": "/docs/linux/man/3-strtransform/", "title": "strtransform(3)", "description": ""}
+{"id": 336524, "section": "3", "name": "strtransform", "url": "/docs/linux/man/3-strtransform/", "title": "strtransform(3)", "description": "strtransform – convert a string into its mapped-to value"}
 {"id": 336525, "section": "3", "name": "strtri-f", "url": "/docs/linux/man/3-strtri-f/", "title": "strtri-f(3)", "description": "strtri.f –"}
 {"id": 336527, "section": "3", "name": "strtrs-f", "url": "/docs/linux/man/3-strtrs-f/", "title": "strtrs-f(3)", "description": "strtrs.f –"}
 {"id": 336529, "section": "3", "name": "strttf-f", "url": "/docs/linux/man/3-strttf-f/", "title": "strttf-f(3)", "description": "strttf.f –"}

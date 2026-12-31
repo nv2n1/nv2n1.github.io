@@ -4,70 +4,18 @@ name: "normalize"
 section: "3"
 letter: "n"
 url: "/docs/linux/man/3-normalize/"
-description: "QuantLib::Period –"
+description: "normalize – calculate the normalize product of two vectors"
 ---
 
-<p>QuantLib::Period &#8211;</p>
-<h2>Synopsis</h2>
-<pre><code>
-#include &lt;ql/time/period.hpp&gt;</code></pre>
-<h3>Public Member Functions</h3>
-<pre><code>Period (Integer n, TimeUnit units)
-Period (Frequency f)
-Integer length () const
-TimeUnit units () const
-Frequency frequency () const
-Period &amp; operator+= (const Period &amp;)
-Period &amp; operator-= (const Period &amp;)
-Period &amp; operator/= (Integer)
-void normalize ()
-Related Functions
-(Note that these are not member functions.)
-Real years (const Period &amp;)
-Real months (const Period &amp;)
-Real weeks (const Period &amp;)
-Real days (const Period &amp;)
-template&lt;typename T &gt; Period operator* (T n, TimeUnit units)
-template&lt;typename T &gt; Period operator* (TimeUnit units, T n)
-Period operator- (const Period &amp;)
-Period operator* (Integer n, const Period &amp;)
-Period operator* (const Period &amp;, Integer n)
-Period operator/ (const Period &amp;, Integer n)
-Period operator+ (const Period &amp;, const Period &amp;)
-Period operator- (const Period &amp;, const Period &amp;)
-bool operator&lt; (const Period &amp;, const Period &amp;)
-bool operator== (const Period &amp;, const Period &amp;)
-bool operator!= (const Period &amp;, const Period &amp;)
-bool operator&gt; (const Period &amp;, const Period &amp;)
-bool operator&lt;= (const Period &amp;, const Period &amp;)
-bool operator&gt;= (const Period &amp;, const Period &amp;)
-std::ostream &amp; operator&lt;&lt; (std::ostream &amp;, const Period &amp;)</code></pre>
-<h2>Detailed Description</h2>
-<p>This class provides a <code>Period</code> (length + TimeUnit) class and implements a limited algebra. </p>
-<p> <code>Tests</code></p>
-<dl>
-<dd>self-consistency of algebra is checked.</dd></dl>
-<p> <code>Examples: </code> </p>
-<p> <code>BermudanSwaption.cpp</code>, <code>Bonds.cpp</code>, <code>CallableBonds.cpp</code>, <code>CDS.cpp</code>, <code>ConvertibleBonds.cpp</code>, <code>FittedBondCurve.cpp</code>, <code>Repo.cpp</code>, and <code>swapvaluation.cpp</code>.</p>
-<h2>Friends And Related Function Documentation</h2>
-<h3><code>Real</code> years (const <code>Period</code> &amp;) [related]</h3>
-<h3><code>Real</code> months (const <code>Period</code> &amp;) [related]</h3>
-<h3><code>Real</code> weeks (const <code>Period</code> &amp;) [related]</h3>
-<h3><code>Real</code> days (const <code>Period</code> &amp;) [related]</h3>
-<h3><code>Period</code> operator* (T n, <code>TimeUnit</code> units) [related]</h3>
-<h3><code>Period</code> operator* (<code>TimeUnit</code> units, T n) [related]</h3>
-<h3><code>Period</code> operator- (const <code>Period</code> &amp;) [related]</h3>
-<h3><code>Period</code> operator* (Integer n, const <code>Period</code> &amp;) [related]</h3>
-<h3><code>Period</code> operator* (const <code>Period</code> &amp;, Integer n) [related]</h3>
-<h3><code>Period</code> operator/ (const <code>Period</code> &amp;, Integer n) [related]</h3>
-<h3><code>Period</code> operator+ (const <code>Period</code> &amp;, const <code>Period</code> &amp;) [related]</h3>
-<h3><code>Period</code> operator- (const <code>Period</code> &amp;, const <code>Period</code> &amp;) [related]</h3>
-<h3>bool operator&lt; (const <code>Period</code> &amp;, const <code>Period</code> &amp;) [related]</h3>
-<h3>bool operator== (const <code>Period</code> &amp;, const <code>Period</code> &amp;) [related]</h3>
-<h3>bool operator!= (const <code>Period</code> &amp;, const <code>Period</code> &amp;) [related]</h3>
-<h3>bool operator&gt; (const <code>Period</code> &amp;, const <code>Period</code> &amp;) [related]</h3>
-<h3>bool operator&lt;= (const <code>Period</code> &amp;, const <code>Period</code> &amp;) [related]</h3>
-<h3>bool operator&gt;= (const <code>Period</code> &amp;, const <code>Period</code> &amp;) [related]</h3>
-<h3>std::ostream &amp; operator&lt;&lt; (std::ostream &amp;, const <code>Period</code> &amp;) [related]</h3>
-<h2>Author</h2>
-<p>Generated automatically by Doxygen for QuantLib from the source code.</p>
+<p>normalize – calculate the normalize product of two vectors</p> <h2>DECLARATION</h2>
+<p><b>genType normalize(genType </b><i>v</i><b>);</b></p>
+<p><b>genDType normalize(genDType </b><i>v</i><b>);</b></p> <h2>PARAMETERS</h2>
+<p><i>v</i></p>
+<p>Specifies the vector to normalize.</p> <h2>DESCRIPTION</h2>
+<p><b>normalize</b> returns a vector with the same direction as its parameter, <i>v</i>, but with length 1.</p> <h2>VERSION SUPPORT</h2>
+<table border="1" style="border-style: solid;"> <tr> <td><b></b></td> <td colspan="12" style="text-align: center;"><b></b><b>OpenGL Shading Language Version</b></td> </tr> <tr> <td><b></b><b>Function Name</b></td> <td style="text-align: center;"><b></b><b>1.10</b></td> <td style="text-align: center;"><b></b><b>1.20</b></td> <td style="text-align: center;"><b></b><b>1.30</b></td> <td style="text-align: center;"><b></b><b>1.40</b></td> <td style="text-align: center;"><b></b><b>1.50</b></td> <td style="text-align: center;"><b></b><b>3.30</b></td> <td style="text-align: center;"><b></b><b>4.00</b></td> <td style="text-align: center;"><b></b><b>4.10</b></td> <td style="text-align: center;"><b></b><b>4.20</b></td> <td style="text-align: center;"><b></b><b>4.30</b></td> <td style="text-align: center;"><b></b><b>4.40</b></td> <td style="text-align: center;"><b></b><b>4.50</b></td> </tr> <tr> <td>normalize (genType)</td> <td style="text-align: center;">✔</td> <td style="text-align: center;">✔</td> <td style="text-align: center;">✔</td> <td style="text-align: center;">✔</td> <td style="text-align: center;">✔</td> <td style="text-align: center;">✔</td> <td style="text-align: center;">✔</td> <td style="text-align: center;">✔</td> <td style="text-align: center;">✔</td> <td style="text-align: center;">✔</td> <td style="text-align: center;">✔</td> <td style="text-align: center;">✔</td> </tr> <tr> <td>normalize (genDType)</td> <td style="text-align: center;">-</td> <td style="text-align: center;">-</td> <td style="text-align: center;">-</td> <td style="text-align: center;">-</td> <td style="text-align: center;">-</td> <td style="text-align: center;">-</td> <td style="text-align: center;">✔</td> <td style="text-align: center;">✔</td> <td style="text-align: center;">✔</td> <td style="text-align: center;">✔</td> <td style="text-align: center;">✔</td> <td style="text-align: center;">✔</td> </tr>
+</table>
+ <h2>SEE ALSO</h2>
+<p><b>length</b>()</p> <h2>COPYRIGHT</h2>
+<p>Copyright © 2011-2014 Khronos Group. This material may be distributed subject to the terms and conditions set forth in the Open Publication License, v 1.0, 8 June 1999. <b>http://opencontent.org/openpub/</b>.</p> <h2>COPYRIGHT</h2>
+<p>Copyright © 2011-2014 Khronos Group</p>

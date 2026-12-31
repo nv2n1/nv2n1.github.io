@@ -4,73 +4,79 @@ name: "pmdainit"
 section: "3"
 letter: "p"
 url: "/docs/linux/man/3-pmdainit/"
-description: "pmdaInit, pmdaRehash, pmdaSetFlags – initialize a PMDA"
+description: "pmdaInit, pmdaRehash, pmdaSetData, pmdaExtGetData, pmdaExtSetData, pmdaSetFlags, pmdaSetCommFlags, pmdaExtSetFlags – initialize a PMDA"
 ---
 
-<p><code>pmdaInit</code>, <code>pmdaRehash</code>, <code>pmdaSetFlags</code> &#8211; initialize a PMDA</p>
-<h2>C Synopsis</h2>
-<p><code> #include &lt;pcp/pmapi.h&gt;<br/>
- #include &lt;pcp/impl.h&gt;<br/>
- #include &lt;pcp/pmda.h&gt; </p>
-<p> void pmdaInit(pmdaInterface *</code><i>dispatch</i>, pmdaIndom *<i>indoms</i>, int&nbsp;<i>nindoms</i>, pmdaMetric&nbsp;*<i>metrics</i>, int&nbsp;<i>nmetrics</i>); </p>
-<p> void pmdaRehash(pmdaExt *<i>pmda</i>, pmdaMetric&nbsp;*<i>metrics</i>, int&nbsp;<i>nmetrics</i>); </p>
-<p> void pmdaSetFlags(pmdaInterface *<i>dispatch</i>, int <i>flags</i>); </p>
-<p> cc &#8230; -lpcp_pmda -lpcp</p>
-<h2>Description</h2>
-<p><code>pmdaInit</code> initializes a PMDA so that it is ready to receive PDUs from <code><a href="/docs/linux/man/1-pmcd/">pmcd</a></code>(1). The function expects as arguments the instance domain table (<i>indoms</i>) and the metric description table (<i>metrics</i>) that are initialized by the PMDA. The arguments <i>nindoms</i> and <i>nmetrics</i> should be set to the number of instances and metrics in the tables, respectively. </p>
-<p> Much of the <code>pmdaInterface</code> structure can be automatically initialized with <code><a href="/docs/linux/man/3-pmdadaemon/">pmdaDaemon</a></code>(3), <code><a href="/docs/linux/man/3-pmdagetopt/">pmdaGetOpt</a></code>(3) and <code><a href="/docs/linux/man/3-pmdadso/">pmdaDSO</a></code>(3). <code>pmdaInit</code> completes the PMDA initialization phase with three operations. The first operation adds the domain and instance numbers to the instance and metric tables. Singular metrics (metrics without an instance domain) should have the instance domain <code>PM_INDOM_NULL</code> set in the <i>indom</i> field of the <code>pmDesc</code> structure (see <code><a href="/docs/linux/man/3-pmlookupdesc/">pmLookupDesc</a></code>(3)). Metrics with an instance domain should set this field to be the serial number of the instance domain in the <i>indoms</i> table. </p>
-<p> The instance domain table may be made empty by setting <i>indoms</i> to NULL and <i>nindoms</i> to 0. This allows the caller to provide custom Fetch and Instance callback functions. The metric table may be made empty by setting <i>metrics</i> to NULL and <i>nmetrics</i> to 0. This allows the caller to provide custom Fetch and Descriptor callback functions.</p>
-<h2>Example</h2>
-<p>For example, a PMDA has three metrics: A, B and C, and two instance domains X and Y, with two instances in each instance domain. The instance domain and metrics description tables could be defined as: </p>
-<pre><code>static pmdaInstid _X[] = {
-    {0, &quot;X1&quot;}, {1, &quot;X2&quot;}};
+<p><b>pmdaInit</b>, <b>pmdaRehash</b>, <b>pmdaSetData</b>, <b>pmdaExtGetData</b>, <b>pmdaExtSetData</b>, <b>pmdaSetFlags</b>, <b>pmdaSetCommFlags</b>, <b>pmdaExtSetFlags</b> - initialize a PMDA</p> <h2>C SYNOPSIS</h2>
+<p><b>#include &lt;pcp/pmapi.h&gt;</b> <br/> #include &lt;pcp/pmda.h&gt;</p>
+<p>void pmdaInit(pmdaInterface *<i>dispatch</i>, <br/> pmdaIndom *<i>indoms</i>, int <i>nindoms</i>, pmdaMetric *<i>metrics</i>, int <i>nmetrics</i>); <br/>
+</p>
+<p>void pmdaRehash(pmdaExt *<i>pmda</i>, <br/> pmdaMetric *<i>metrics</i>, int <i>nmetrics</i>); <br/>
+</p>
+<p>void pmdaSetFlags(pmdaInterface *<i>dispatch</i>, int <i>flags</i>); <br/> void pmdaSetCommFlags(pmdaInterface *<i>dispatch</i>, int <i>flags</i>); <br/> void pmdaExtSetFlags(pmdaExt *<i>pmda</i>, int <i>flags</i>); <br/> void pmdaSetData(pmdaInterface *<i>dispatch</i>, void *<i>data</i>); <br/> void pmdaExtSetData(pmdaExt *<i>pmda</i>, void *<i>data</i>); <br/> void *pmdaExtGetData(pmdaExt *<i>pmda</i>);</p>
+<p>cc ... -lpcp_pmda -lpcp</p> <h2>DESCRIPTION</h2>
+<p><b>pmdaInit</b> initializes a PMDA so that it is ready to receive PDUs from <b><a href="/docs/linux/man/1-pmcd/">pmcd</a></b>(1). The function expects as arguments the instance domain table (<i>indoms</i>) and the metric description table (<i>metrics</i>) that are initialized by the PMDA. The arguments <i>nindoms</i> and <i>nmetrics</i> should be set to the number of instances and metrics in the tables, respectively.</p>
+<p>Much of the <b>pmdaInterface</b> structure can be automatically initialized with <b><a href="/docs/linux/man/3-pmdadaemon/">pmdaDaemon</a></b>(3), <b><a href="/docs/linux/man/3-pmdagetopt/">pmdaGetOpt</a></b>(3) and <b><a href="/docs/linux/man/3-pmdadso/">pmdaDSO</a></b>(3). <b>pmdaInit</b> completes the PMDA initialization phase with three operations. The first operation adds the domain and instance numbers to the instance and metric tables. Singular metrics (metrics without an instance domain) should have the instance domain <b>PM_INDOM_NULL</b> set in the <i>indom</i> field of the <b>pmDesc</b> structure (see <b><a href="/docs/linux/man/3-pmlookupdesc/">pmLookupDesc</a></b>(3)). Metrics with an instance domain should set this field to be the serial number of the instance domain in the <i>indoms</i> table.</p>
+<p>The instance domain table may be made empty by setting <i>indoms</i> to NULL and <i>nindoms</i> to 0. This allows the caller to provide custom Fetch and Instance callback functions. The metric table may be made empty by setting <i>metrics</i> to NULL and <i>nmetrics</i> to 0. This allows the caller to provide custom Fetch and Descriptor callback functions.</p> <h2>EXAMPLE</h2>
+<p>For example, a PMDA has three metrics: A, B and C, and two instance domains X and Y, with two instances in each instance domain. The instance domain and metrics description tables could be defined as:</p>
+
+<pre>static pmdaInstid _X[] = {
+    { 0, &quot;X1&quot; }, { 1, &quot;X2&quot; }
+};
 static pmdaInstid _Y[] = {
-    {0, &quot;Y1&quot;}, {1, &quot;Y2&quot;}};
+    { 0, &quot;Y1&quot; }, { 1, &quot;Y2&quot; }
+};
 static pmdaIndom indomtab[] = {
 #define X_INDOM 0
-    {X_INDOM, 2, _X},
+    { X_INDOM, 2, _X },
 #define Y_INDOM 3
-    {Y_INDOM, 2, _Y}};
+    { Y_INDOM, 2, _Y }
+};
 static pmdaMetric metrictab[] = {
-    /* A */
-    {
-        (void *)0,
-        {PMDA_PMID(0, 0), PM_TYPE_U32, PM_INDOM_NULL, PM_SEM_INSTANT, {0, 0, 0, 0, 0, 0}},
-    },
-    /* B */
-    {
-        (void *)0,
-        {PMDA_PMID(0, 1), PM_TYPE_U32, X_INDOM, PM_SEM_INSTANT, {0, 0, 0, 0, 0, 0}},
-    },
-    /* C */
-    {
-        (void *)0,
-        {PMDA_PMID(0, 2), PM_TYPE_DOUBLE, Y_INDOM, PM_SEM_INSTANT, {0, 1, 0, 0, PM_TIME_SEC, 0}},
-    }};</code></pre>
-<p> The metric description table defines metric A with no instance domain, metric B with instance domain X and metric C with instance domain Y. Metric C has units of seconds, while the other metrics have no units (simple counters). <code>pmdaInit</code> will take these structures and assign the <code><a href="/docs/linux/man/3-pmda/">PMDA</a></code>(3) domain number to the <i>it_indom</i> field of each instance domain. This identifier also replaces the <i>indom</i> field of all metrics which have that instance domain, so that they are correctly associated. The second stage opens the help text file, if one was specified with the <code>-h</code> command line option (see <code><a href="/docs/linux/man/3-pmdagetopt/">pmdaGetOpt</a></code>(3)) or as a <i>helptext</i> argument to <code><a href="/docs/linux/man/3-pmdadso/">pmdaDSO</a></code>(3) or <code><a href="/docs/linux/man/3-pmdadaemon/">pmdaDaemon</a></code>(3). The final stage involves preparing the metric table lookup strategy.</p>
-<h2>Metric Lookup</h2>
-<p>When fetch and descriptor requests are made of the PMDA, each requested PMID must be mapped to a metric table entry. There are currently three strategies for performing this mapping &#8211; direct, linear and hashed. Each has its own set of tradeoffs and an appropriate strategy should be selected for each PMDA. </p>
-<p> If all of the metric PMID item numbers correspond to the position in the <i>metrics</i> table, then direct mapping is used. This is the most efficient of the lookup functions as it involves a direct array index (no additional memory is required nor any additional processing overhead). If the PMID numbering requirement is met by the PMDA, it is ideal. This strategy can be explicitly requested by calling <code>pmdaSetFlags</code>(<i>pmda</i>, <i>PMDA_FLAG_EXT_DIRECT</i>) before calling <code>pmdaInit</code>. In this case, if the direct mapping is not possible (e.g. due to an oversight on the part of the PMDA developer), a warning is logged and the linear strategy is used instead. </p>
-<p> The second strategy (linear search) is the default, when a direct mapping cannot be established. This provides greater flexibility in the PMID numbering scheme, as the PMDA item numbers do not have to be unique (hence, the PMID cluster numbers can be used more freely, which is often extremely convenient for the PMDA developer). However, lookup involves a linear walk from the start of the metric table until a matching PMID is found, for each requested PMID in a request. </p>
-<p> The third strategy (hash lookup) can be requested by calling <code>pmdaSetFlags</code>(<i>pmda</i>, <i>PMDA_FLAG_EXT_HASHED</i>) before calling <code>pmdaInit</code>. This strategy is most useful for PMDAs with large numbers of metrics (many hundreds, or thousands). Such PMDAs will almost always use the cluster numbering scheme, so the direct lookup scheme becomes inappropriate. They may also be prepared to sacrifice a small amount of additional memory for a hash table, mapping PMID to metric table offsets, to speed up lookups in their vast metric tables. </p>
-<p> This final strategy can also be used by PMDAs serving up dynamically numbered metrics. For this case, the <code>pmdaRehash</code> function should be used to replace the metric table when new metrics become available, or existing metrics are removed. The PMID hash mapping will be recomputed at the same time that the new metric table is installed.</p>
-<h2>Diagnostics</h2>
-<p><code>pmdaInit</code> will set <i>dispatch-&gt;status</i> to a value less than zero if there is an error that would prevent the <code><a href="/docs/linux/man/3-pmda/">PMDA</a></code>(3) from successfully running. <code><a href="/docs/linux/man/1-pmcd/">pmcd</a></code>(1) will terminate the connection to the <code><a href="/docs/linux/man/3-pmda/">PMDA</a></code>(3) if this occurs. </p>
-<p> <code>pmdaInit</code> may issue any of these messages:</p>
-<dl>
-<dt><code>PMDA interface version </code><i>interface</i><code> not supported</code></dt>
-<dd>The <i>interface</i> version is not supported by <code>pmdaInit</code>.</dd>
-<dt><code>Using pmdaFetch() but fetch call back not set</code></dt>
-<dd>The fetch callback, <code><a href="/docs/linux/man/3-pmdafetch/">pmdaFetch</a></code>(3), requires an additional callback to be provided using <code>pmdaSetFetchCallBack</code>(3).</dd>
-<dt><code>Illegal instance domain </code><i>inst</i><code> for metric </code><i>pmid</i></dt>
-<dd>The instance domain <i>inst</i> that was specified for metric <i>pmid</i> is not within the range of the instance domain table.</dd>
-<dt><code>No help text path specified</code></dt>
-<dd>The help text callback, <code><a href="/docs/linux/man/3-pmdatext/">pmdaText</a></code>(3), requires a help text file for the metrics to have been opened, however no path to the help text was specified as a command line option, or as an argument to <code><a href="/docs/linux/man/3-pmdadso/">pmdaDSO</a></code>(3) or <code><a href="/docs/linux/man/3-pmdadaemon/">pmdaDaemon</a></code>(3). This message is only a warning.</dd>
-<dt><code>Direct mapping for metrics disabled @ </code><i>num</i></dt>
-<dd>The unit numbers of the metrics did not correspond to the index in the metric description table. The direct mapping failed for metric number <i>num</i> in the <i>metrics</i> table. This is less efficient but is not fatal and the message is only a warning.</dd>
-<dt><code>Hashed mapping for metrics disabled @ </code><i>num</i></dt>
-<dd>A memory allocation failure occurred while building the hash table to index the metric description table. This is a non-fatal warning message &#8211; a fallback to linear searching will be automatically performed should this situation arise.</dd></dl>
-<h2>Caveat</h2>
-<p>The PMDA must be using <code>PMDA_INTERFACE_2 </code> or later, as specified in the call to <code><a href="/docs/linux/man/3-pmdadso/">pmdaDSO</a></code>(3) or <code><a href="/docs/linux/man/3-pmdadaemon/">pmdaDaemon</a></code>(3).</p>
-<h2>See Also</h2>
-<p><code><a href="/docs/linux/man/1-newhelp/">newhelp</a></code>(1), <code><a href="/docs/linux/man/1-pmcd/">pmcd</a></code>(1), <code><a href="/docs/linux/man/3-pmapi/">PMAPI</a></code>(3), <code><a href="/docs/linux/man/3-pmda/">PMDA</a></code>(3), <code><a href="/docs/linux/man/3-pmdadaemon/">pmdaDaemon</a></code>(3), <code><a href="/docs/linux/man/3-pmdadso/">pmdaDSO</a></code>(3), <code><a href="/docs/linux/man/3-pmdafetch/">pmdaFetch</a></code>(3), <code><a href="/docs/linux/man/3-pmdagetopt/">pmdaGetOpt</a></code>(3), <code><a href="/docs/linux/man/3-pmdatext/">pmdaText</a></code>(3) and <code><a href="/docs/linux/man/3-pmlookupdesc/">pmLookupDesc</a></code>(3). </p>
+/* A */
+    { (void *)0,
+      { PMDA_PMID(0,0), PM_TYPE_U32, PM_INDOM_NULL, PM_SEM_INSTANT,
+        { 0,0,0,0,0,0} }, },
+/* B */
+    { (void *)0,
+      { PMDA_PMID(0,1), PM_TYPE_U32, X_INDOM, PM_SEM_INSTANT,
+        { 0,0,0,0,0,0} }, },
+/* C */
+    { (void *)0,
+      { PMDA_PMID(0,2), PM_TYPE_DOUBLE, Y_INDOM, PM_SEM_INSTANT,
+        { 0,1,0,0,PM_TIME_SEC,0} }, }
+};
+</pre>
+<p>The metric description table defines metric A with no instance domain, metric B with instance domain X and metric C with instance domain Y. Metric C has units of seconds, while the other metrics have no units (simple counters). <b>pmdaInit</b> will take these structures and assign the <b><a href="/docs/linux/man/3-pmda/">PMDA</a></b>(3) domain number to the <i>it_indom</i> field of each instance domain. This identifier also replaces the <i>indom</i> field of all metrics which have that instance domain, so that they are correctly associated.</p>
+<p>The second stage opens the help text file, if one was specified with the <b>-h</b> command line option (see <b><a href="/docs/linux/man/3-pmdagetopt/">pmdaGetOpt</a></b>(3)) or as a <i>helptext</i> argument to <b><a href="/docs/linux/man/3-pmdadso/">pmdaDSO</a></b>(3) or <b><a href="/docs/linux/man/3-pmdadaemon/">pmdaDaemon</a></b>(3).</p>
+<p>The final stage involves preparing the metric table lookup strategy.</p> <h2>METRIC LOOKUP</h2>
+<p>When fetch and descriptor requests are made of the PMDA, each requested PMID must be mapped to a metric table entry. There are currently three strategies for performing this mapping - direct, linear and hashed. Each has its own set of tradeoffs and an appropriate strategy should be selected for each PMDA.</p>
+<p>If all of the metric PMID item numbers correspond to the position in the <i>metrics</i> table, then direct mapping is used. This is the most efficient of the lookup functions as it involves a direct array index (no additional memory is required nor any additional processing overhead). If the PMID numbering requirement is met by the PMDA, it is ideal. This strategy can be explicitly requested by calling <b>pmdaSetFlags</b>(<i>pmda</i>, <i>PMDA_EXT_FLAG_DIRECT</i>) before calling <b>pmdaInit</b>. In this case, if the direct mapping is not possible (e.g. due to an oversight on the part of the PMDA developer), a warning is logged and the linear strategy is used instead.</p>
+<p>The second strategy (linear search) is the default, when a direct mapping cannot be established. This provides greater flexibility in the PMID numbering scheme, as the PMDA item numbers do not have to be unique (hence, the PMID cluster numbers can be used more freely, which is often extremely convenient for the PMDA developer). However, lookup involves a linear walk from the start of the metric table until a matching PMID is found, for each requested PMID in a request.</p>
+<p>The third strategy (hash lookup) can be requested by calling <b>pmdaSetFlags</b>(<i>pmda</i>, <i>PMDA_EXT_FLAG_HASHED</i>) before calling <b>pmdaInit</b>. This strategy is most useful for PMDAs with large numbers of metrics (many hundreds, or thousands). Such PMDAs will almost always use the cluster numbering scheme, so the direct lookup scheme becomes inappropriate. They may also be prepared to sacrifice a small amount of additional memory for a hash table, mapping PMID to metric table offsets, to speed up lookups in their vast metric tables.</p>
+<p>This final strategy can also be used by PMDAs serving up dynamically numbered metrics. For this case, the <b>pmdaRehash</b> function should be used to replace the metric table when new metrics become available, or existing metrics are removed. The PMID hash mapping will be recomputed at the same time that the new metric table is installed.</p> <h2>METRIC CHANGES</h2>
+<p>It should be well understood by PMDA authors that metric metadata for individual metrics is fixed, and ideally would not ever change. In the situation where metadata is incorrect and is updated, such a change requires correction to logged metrics using <b><a href="/docs/linux/man/1-pmlogrewrite/">pmlogrewrite</a></b>(1), and as a result should be avoided whenever possible.</p>
+<p>However, a PMDA may become aware of new domain metrics at runtime, and in this case it is ideal to export them immediately (without any collector system restart). In this situation, the PMDA can inform all running PMAPI clients that may have already explored the metric namespace (for example, using <b><a href="/docs/linux/man/3-pmtraversepmns/">pmTraversePMNS</a></b>(3)) of the change to the metric namespace.</p>
+<p>This is achieved using <b>pmdaSetFlags</b>(<i>pmda</i>, <i>PMDA_EXT_NAMES_CHANGE</i>) which will result in the PMCD_NAMES_CHANGE state change notification being sent to each PMAPI client on next fetch. If the newly discovered metrics have label metadata associated, then the <i>PMDA_EXT_LABEL_CHANGE</i> flag may also be set, which will result in the PMCD_LABEL_CHANGE notification being sent as well.</p>
+<p><b>pmdaExtSetFlags</b> is equivalent to <b>pmdaSetFlags</b>, and is provided as a convenience interface in situations where the <b>pmdaExt</b> is more readily available than the <b>pmdaInterface</b> structure.</p> <h2>COMMUNICATION ATTRIBUTES</h2>
+<p>Agents that make use of authentication or container attributes should indicate this using the <b>pmdaSetCommFlags</b> interface. This indicates the need for these attributes to be communicated on the channel between the PMDA and <b>pmcd</b> or local context client. Valid flags are PMDA_FLAG_AUTHORIZE (for authentication related attributes) and PMDA_FLAG_CONTAINER (for container name related attributes).</p> <h2>PRIVATE DATA</h2>
+<p>A facility for associating private PMDA data with the <b>pmdaExt</b> structure is available. This allows a PMDA to associate an arbitrary (and typically not global) pointer with the <b>pmdaExt</b> such that it can be later obtained during callbacks. The interfaces for setting this pointer are <b>pmdaSetData</b> and <b>pmdaExtSetData</b>, and <b>pmdaExtGetData</b> for subsequently retrieving it.</p> <h2>CAVEAT</h2>
+<p>The PMDA must be using <b>PMDA_INTERFACE_2</b> or later, as specified in the call to <b><a href="/docs/linux/man/3-pmdadso/">pmdaDSO</a></b>(3) or <b><a href="/docs/linux/man/3-pmdadaemon/">pmdaDaemon</a></b>(3) to use <b>pmdaInit</b>.</p>
+<p>The PMDA must use <b>PMDA_INTERFACE_7</b> or later to issue state change notifications using <b>pmdaSetFlags</b> or <b>pmdaExtSetFlags</b>.</p> <h2>DIAGNOSTICS</h2>
+<p><b>pmdaInit</b> will set <i>dispatch-&gt;status</i> to a value less than zero if there is an error that would prevent the <b><a href="/docs/linux/man/3-pmda/">PMDA</a></b>(3) from successfully running. <b><a href="/docs/linux/man/1-pmcd/">pmcd</a></b>(1) will terminate the connection to the <b><a href="/docs/linux/man/3-pmda/">PMDA</a></b>(3) if this occurs.</p>
+<p><b>pmdaInit</b> may issue any of these messages:</p>
+<dl> 
+<dt><b>PMDA interface version </b><i>interface</i><b> not supported</b></dt> 
+<dd>The <i>interface</i> version is not supported by <b>pmdaInit</b>.</dd> 
+<dt><b>Using pmdaFetch() but fetch call back not set</b></dt> 
+<dd>The fetch callback, <b><a href="/docs/linux/man/3-pmdafetch/">pmdaFetch</a></b>(3), requires an additional callback to be provided using <b>pmdaSetFetchCallBack</b>(3).</dd> 
+<dt><b>Illegal instance domain </b><i>inst</i><b> for metric </b><i>pmid</i></dt> 
+<dd>The instance domain <i>inst</i> that was specified for metric <i>pmid</i> is not within the range of the instance domain table.</dd> 
+<dt><b>No help text path specified</b></dt> 
+<dd>The help text callback, <b><a href="/docs/linux/man/3-pmdatext/">pmdaText</a></b>(3), requires a help text file for the metrics to have been opened, however no path to the help text was specified as a command line option, or as an argument to <b><a href="/docs/linux/man/3-pmdadso/">pmdaDSO</a></b>(3) or <b><a href="/docs/linux/man/3-pmdadaemon/">pmdaDaemon</a></b>(3). This message is only a warning.</dd> 
+<dt><b>Direct mapping for metrics disabled @ </b><i>num</i></dt> 
+<dd>The unit numbers of the metrics did not correspond to the index in the metric description table. The direct mapping failed for metric number <i>num</i> in the <i>metrics</i> table. This is less efficient but is not fatal and the message is only a warning.</dd> 
+<dt><b>Hashed mapping for metrics disabled @ </b><i>num</i></dt> 
+<dd>A memory allocation failure occurred while building the hash table to index the metric description table. This is a non-fatal warning message - a fallback to linear searching will be automatically performed should this situation arise.</dd>
+</dl> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-newhelp/">newhelp</a></b>(1), <b><a href="/docs/linux/man/1-pmcd/">pmcd</a></b>(1), <b><a href="/docs/linux/man/1-pmlogrewrite/">pmlogrewrite</a></b>(1), <b><a href="/docs/linux/man/3-pmapi/">PMAPI</a></b>(3), <b><a href="/docs/linux/man/3-pmda/">PMDA</a></b>(3), <b><a href="/docs/linux/man/3-pmdadaemon/">pmdaDaemon</a></b>(3), <b><a href="/docs/linux/man/3-pmdadso/">pmdaDSO</a></b>(3), <b><a href="/docs/linux/man/3-pmdafetch/">pmdaFetch</a></b>(3), <b><a href="/docs/linux/man/3-pmdagetopt/">pmdaGetOpt</a></b>(3), <b><a href="/docs/linux/man/3-pmdatext/">pmdaText</a></b>(3), <b><a href="/docs/linux/man/3-pmlookupdesc/">pmLookupDesc</a></b>(3) and <b><a href="/docs/linux/man/3-pmtraversepmns/">pmTraversePMNS</a></b>(3).</p>
