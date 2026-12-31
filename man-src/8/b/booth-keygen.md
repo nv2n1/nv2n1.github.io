@@ -7,26 +7,16 @@ url: "/docs/linux/man/8-booth-keygen/"
 description: "booth-keygen – generate authentication key"
 ---
 
-<p>booth-keygen &#8211; generate authentication key</p>
-<h2>Synopsis</h2>
-<p><code>booth-keygen</code> [<i>-h</i>] [<i>auth-file</i>]</p>
-<h2>Description</h2>
-<p>This program generates an authentication key suitable for <i>booth</i> using <i>/dev/urandom</i> as source.</p>
-<h2>Parameters</h2>
+<p>booth-keygen – generate authentication key</p> <h2>SYNOPSIS</h2>
+<pre><code>booth-keygen [-h] [auth-file]</code></pre><h2>DESCRIPTION</h2>
+<p>This program generates an authentication key suitable for <i>booth</i> using <i>/dev/urandom</i> as source.</p> <h2>PARAMETERS</h2>
 <p><i>auth-file</i></p>
-<dl>
-<dd>The file to contain the generated key. Defaults to <i>/etc/booth/authkey</i>. Use absolute paths.</dd></dl>
-<h2>Options</h2>
-<p><code>-h</code>, <code>--help</code></p>
-<dl>
-<dd>Print usage.</dd></dl>
-<h2>Exit Status</h2>
-<p><code>0</code></p>
-<dl>
-<dd>Success.</dd></dl>
-<p> <code>!= 0</code></p>
-<dl>
-<dd>File already exists or some other error.</dd></dl>
-<h2>Copying</h2>
-<p>Copyright &#169; 2015 Dejan Muhamedagic &lt;dmuhamedagic [at] suse.com&gt; </p>
-<p> Free use of this software is granted under the terms of the GNU General Public License (GPL) as of version 2 (see COPYING file) or later.</p>
+<p>The file to contain the generated key. Defaults to <i>/etc/booth/authkey</i>. Use absolute paths.</p> <h2>OPTIONS</h2>
+<p><b>-h</b>, <b>--help</b></p>
+<p>Print usage.</p> <h2>EXIT STATUS</h2>
+<p><b>0</b></p>
+<p>Success.</p>
+<p><b>!= 0</b></p>
+<p>File already exists or some other error.</p> <h2>COPYING</h2>
+<p>Copyright © 2015 Dejan Muhamedagic <i></i> &lt;dmuhamedagic@suse.com&gt;</p>
+<p>Free use of this software is granted under the terms of the GNU General Public License (GPL) as of version 2 (see COPYING file) or later.</p>

@@ -4,29 +4,16 @@ name: "xconsortium"
 section: "7"
 letter: "x"
 url: "/docs/linux/man/7-xconsortium/"
-description: "XConsortium - X Consortium information"
+description: "XConsortium – X Consortium information"
 ---
 
-XConsortium - X Consortium information
-
-<h2>Synopsis</h2>
-
-Releases 6.0 through 6.3 of X Version 11 were brought to you by the X Consortium, Inc.
-
-<h2>Description</h2>
-
-The X Consortium was an independent, not-for-profit Delaware membership corporation. It was formed in 1993 as the successor to the MIT X Consortium. The purpose of the X Consortium was to foster the development, evolution, and maintenance of the X Window System, a comprehensive set of vendor-neutral, system-architecture neutral, network-transparent windowing and user interface standards. 
-
- The X Window System was created in the mid-1980s at the Massachusetts Institute of Technology. In 1988, MIT formed a member-funded consortium to provide the technical and administrative leadership necessary to support further development of the X Window System. In 1992, MIT and the membership decided it was in their best interests to move the consortium out of MIT and create an independent, stand-alone organization. All rights to the X Window System were assigned by MIT to X Consortium, Inc. on January 1, 1994. X Consortium, Inc. closed its doors on December 31, 1996. All rights to the X Window System have been assigned to the Open Software Foundation. 
-
- The X Consortium was financially self-supporting through membership fees. There are no license fees associated with the use of X Window System standards and code developed by the X Consortium. Membership in the X Consortium was open to any organization willing to execute a membership agreement. 
-
- The X Consortium was a highly participative body. Members were encouraged to actively cooperate with the staff and other members in the design and review of proposed specifications, and in the design, coding and testing of sample implementations of those specifications. 
-
- The X Consortium accomplished most of its work using electronic mail over the Internet, with individual mailing lists for working groups. Internet electronic mail connectivity was viewed as a requirement for useful participation in X Consortium activities. Meetings were held as necessary, often in conjunction with industry conferences and trade shows.
-
-<h2>Staff</h2>
-
+<p>XConsortium – X Consortium information</p> <h2>SYNOPSIS</h2>
+<pre><code>Releases 6.0 through 6.3 of X Version 11 were brought to you by the X Consortium, Inc.</code></pre><h2>DESCRIPTION</h2>
+<p>The X Consortium was an independent, not-for-profit Delaware membership corporation. It was formed in 1993 as the successor to the MIT X Consortium. The purpose of the X Consortium was to foster the development, evolution, and maintenance of the X Window System, a comprehensive set of vendor-neutral, system-architecture neutral, network-transparent windowing and user interface standards.</p>
+<p>The X Window System was created in the mid-1980s at the Massachusetts Institute of Technology. In 1988, MIT formed a member-funded consortium to provide the technical and administrative leadership necessary to support further development of the X Window System. In 1992, MIT and the membership decided it was in their best interests to move the consortium out of MIT and create an independent, stand-alone organization. All rights to the X Window System were assigned by MIT to X Consortium, Inc. on January 1, 1994. X Consortium, Inc. closed its doors on December 31, 1996. All rights to the X Window System have been assigned to the Open Software Foundation.</p>
+<p>The X Consortium was financially self-supporting through membership fees. There are no license fees associated with the use of X Window System standards and code developed by the X Consortium. Membership in the X Consortium was open to any organization willing to execute a membership agreement.</p>
+<p>The X Consortium was a highly participative body. Members were encouraged to actively cooperate with the staff and other members in the design and review of proposed specifications, and in the design, coding and testing of sample implementations of those specifications.</p>
+<p>The X Consortium accomplished most of its work using electronic mail over the Internet, with individual mailing lists for working groups. Internet electronic mail connectivity was viewed as a requirement for useful participation in X Consortium activities. Meetings were held as necessary, often in conjunction with industry conferences and trade shows.</p> <h2>STAFF</h2>
 <pre>President:
 Bob Scheifler
 Office Manager:
@@ -72,12 +59,10 @@ Technical Staff, Systems Administration:
 Mike Donati
 Amy Rich, emeritus
 Anne Salemme</pre>
+ <h2>BOARD OF DIRECTORS</h2>
+<p>The X Consortium's activities and affairs were managed under the direction and oversight of a Board of Directors, elected annually by the Members. The Board was responsible for reviewing the achievements of the Consortium, approving planned work, appointing a President and other officers of the Consortium, and setting membership dues. The last Directors were:</p>
 
-<h2>Board Of Directors</h2>
-
-The X Consortium's activities and affairs were managed under the direction and oversight of a Board of Directors, elected annually by the Members. The Board was responsible for reviewing the achievements of the Consortium, approving planned work, appointing a President and other officers of the Consortium, and setting membership dues. The last Directors were: 
-
- <pre>Robert W. Scheifler, President, X Consortium
+<pre>Robert W. Scheifler, President, X Consortium
 Dr. Forest Baskett, Senior VP of R&amp;D, Silicon Graphics Computer Systems
 Harold D. Blair, Apogee International Corp.
 Roger S. Gourd, Gourd &amp; Associates
@@ -85,15 +70,10 @@ Dr. Robin Hillyard, Chairman and Chief Technical Officer, Novasoft Systems
 Don McGovern, General Operations Manager and Executive Dir., Hewlett Packard
 Peter J. Shaw, Senior VP, NetManage
 Michael Tobias, President, Tech-Source, Inc.</pre>
-
-<h2>Address</h2>
-
-To reach the X Consortium public Wide World Web server, use the URL: <a rel="nofollow" HREF="http://www.x.org/">http://www.x.org/</a> 
-
- To reach the X Consortium public ftp machine, use anonymous ftp to: <a HREF="ftp://ftp.x.org">ftp.x.org</a>
-
-<h2>Full Members</h2>
-
+ <h2>ADDRESS</h2>
+<p>To reach the X Consortium public Wide World Web server, use the URL: http://www.x.org/</p>
+<p>To reach the X Consortium public ftp machine, use anonymous ftp to: ftp.x.org</p>
+ <h2>FULL MEMBERS</h2>
 <pre>Adobe Systems Inc.
 Cray Research, Inc.
 Digital Equipment Corp.
@@ -113,9 +93,7 @@ Silicon Graphics, Inc.
 Sony Corporation
 Sun Microsystems, Inc.
 Tektronix, Inc.</pre>
-
-<h2>Associate Members</h2>
-
+ <h2>ASSOCIATE MEMBERS</h2>
 <pre>Boundless Technologies
 Hummingbird Communications Ltd.
 Insignia Solutions, Ltd.
@@ -124,13 +102,9 @@ NetManage, Inc.
 Network Computing Devices
 VisiCom Laboratories, Inc.
 Walker Richer &amp; Quinn, Inc.</pre>
-
-<h2>End Users</h2>
-
+ <h2>END USERS</h2>
 <pre>Hughes Aircraft Company</pre>
-
-<h2>Affiliate Members</h2>
-
+ <h2>AFFILIATE MEMBERS</h2>
 <pre>ASTEC, Inc.
 BARCO Chromatics, Inc.
 CenterLine Software, Inc.

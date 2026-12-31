@@ -7,12 +7,12 @@ url: "/docs/linux/man/8-applydeltaiso/"
 description: "applydeltaiso – reconstruct an iso from the old iso and the deltaiso"
 ---
 
-<p>applydeltaiso &#8211; reconstruct an iso from the old iso and the deltaiso </p>
-<h2>Synopsis</h2>
-<p><code>applydeltaiso</code> <i>oldiso</i> <i>deltaiso</i> <i>newiso</i> </p>
-<h2>Description</h2>
-<p>applydeltaiso applies a deltaiso to <i>oldiso</i> to re-create <i>newiso</i>. When specifying <i>oldiso</i>, you can specify a device (such as /dev/dvd). </p>
-<h2>See Also</h2>
-<p><code><a href="/docs/linux/man/8-makedeltaiso/">makedeltaiso</a></code>(8) </p>
-<h2>Author</h2>
-<p>Michael Schroeder &lt;mls [at] suse.de&gt;</p>
+<p>applydeltaiso – reconstruct an iso from the old iso and the deltaiso</p>
+ <h2>SYNOPSIS</h2>
+<pre><code>applydeltaiso oldiso deltaiso newiso</code></pre><h2>DESCRIPTION</h2>
+<p>applydeltaiso applies a deltaiso to <i>oldiso</i> to re-create <i>newiso</i>.</p>
+<p>When specifying <i>oldiso</i>, you can specify a device (such as /dev/dvd).</p>
+ <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/8-makedeltaiso/">makedeltaiso</a></b>(8)</p>
+ <h2>AUTHOR</h2>
+<p>Michael Schroeder &lt;mls@suse.de&gt;</p>

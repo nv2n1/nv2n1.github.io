@@ -4,83 +4,147 @@ name: "task-sync"
 section: "5"
 letter: "t"
 url: "/docs/linux/man/5-task-sync/"
-description: "task-sync – A discussion and tutorial for the various"
+description: "task-sync – A discussion and tutorial for the various task(1) data synchronization capabilities."
 ---
 
-<p>task-sync &#8211; A discussion and tutorial for the various </p>
-<p><a href="/docs/linux/man/1-task/">task</a>(1) data synchronization capabilities. </p>
-<h2>Introduction</h2>
-<p>Taskwarrior has several sync options, external and internal. If you wish to sync your data, choose one method only; mixing methods is only going to lead to problems. Each of the methods discussed have their own strengths.</p>
-<h2>Alternatives</h2>
-<p>There are three alternatives for syncing data, which are: </p>
-<p> 1) Version control systems, such as git, hg, svn<br/>
- 2) File hosting systems, such as DropBox<br/>
- 3) Using the Taskserver and the &#8216;sync&#8217; command</p>
-<h2>Option 1: Version Control Systems</h2>
-<p>There are several good, distributed VCS systems (git, hg, &#8230;) and centralized VCS systems (svn &#8230;), and they function in a similar fashion for our purposes. </p>
-<p> Setup is straightforward. You place your .task directory under revision control. You then need to perform a regular commit/push/pull/update to make sure that the data is propagated when needed. You can even do this using shell scripts so that every task command is preceded by a &#8216;pull&#8217; and followed by a &#8216;push&#8217;. </p>
-<p> Strengths: </p>
-<p>&nbsp;&nbsp;&#8211; Good data transport mechanisms </p>
-<p>&nbsp;&nbsp;&#8211; Secure transport options </p>
-<p> Weaknesses: </p>
-<p>&nbsp;&nbsp;&#8211; You need proficiency with VCS tools </p>
-<p>&nbsp;&nbsp;&#8211; You will need to manually resolve conflicts frequently </p>
-<p>&nbsp;&nbsp;&#8211; You need to provide the mechanism for making sure copies are up to date</p>
-<h2>Option 2: File Hosting Services</h2>
-<p>There are many file hosting services, such as DropBox, Amazon S3, Google Drive, SkyDrive and more. This technique involves storing your .task directory in a shared directory under the control of the file hosting services. </p>
-<p> Syncing happens quickly, although it is possible to run into conflict situations when there is no network connectivity, and the tasks are modified in two separate locations. This is because the file hosting service knows only about files, and it has no idea how to merge tasks. Avoid this problem by never modifying the same task on two machines, without an intervening sync. </p>
-<p> Setup simply involves creating the directory and modifying your data.location configuration variable like this: </p>
-<p>&nbsp;$&nbsp;task config data.location&nbsp;/path/to/shared/directory </p>
-<p> Strengths: </p>
-<p>&nbsp;&nbsp;&#8211; Always secure </p>
-<p>&nbsp;&nbsp;&#8211; Good client support </p>
-<p>&nbsp;&nbsp;&#8211; Easy setup </p>
-<p>&nbsp;&nbsp;&#8211; Transparent use </p>
-<p> Weaknesses: </p>
-<p>&nbsp;&nbsp;&#8211; Tasks are not properly merged</p>
-<h2>Option 3: Taskserver</h2>
-<p>The Taskserver was designed for this purpose to be secure, fast and conflict free, allowing data interchange between assorted Taskwarrior clients, and tolerant of network connectivity problems. </p>
-<p> There is a &#8216;sync&#8217; command built in to Taskwarrior (provided the GnuTLS library is installed), and with a server account and client configuration, syncing is done on demand. </p>
-<p> Setup is a matter of creating an account on a Taskserver (see your Taskserver provider or operate your own &#8211; see <a rel="nofollow" href="http://taskwarrior.org/docs/server_setup.html)">http://taskwarrior.org/docs/server_setup.html)</a> </p>
-<p> Once you have an account, you&#8217;ll receive a certificate, key, and credentials. You&#8217;ll need to put the certificate and key somewhere like this: </p>
-<p>&nbsp;$&nbsp;cp&nbsp;&lt;name&gt;.cert.pem&nbsp;~/.task<br/>
-&nbsp;$&nbsp;cp&nbsp;&lt;name&gt;.key.pem&nbsp;~/.task </p>
-<p> Then you configure Taskwarrior, using the provided details: </p>
-<p>&nbsp;$&nbsp;task config taskd.certificate&nbsp;~/.task/&lt;name&gt;.cert.pem<br/>
-&nbsp;$&nbsp;task config taskd.key&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;~/.task/&lt;name&gt;.key.pem<br/>
-&nbsp;$&nbsp;task config taskd.credentials&nbsp;&lt;organization&gt;/&lt;name&gt;/&lt;UUID&gt;<br/>
-&nbsp;$&nbsp;task config taskd.server&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;server domain&gt;:&lt;port&gt; </p>
-<p> If you are using a private server, you are likely also using a self-signed certificate, which means you will need one of the following additional entries: </p>
-<p>&nbsp;$&nbsp;task config taskd.ca&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;~/.task/ca.cert.pem </p>
-<p> The CA (Certificate Authority) will be used to verify the server certificate. Alternatively, you can override the cert verification process using: </p>
-<p>&nbsp;$&nbsp;task config taskd.trust&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#8216;allow all&#8217; </p>
-<p> This is an insecure option that should be used with caution, because it directs Taskwarrior to trust any certificate. </p>
-<p> After setup, you run a one-time sync initialization, like this: </p>
-<p>&nbsp;$&nbsp;task sync initialize </p>
-<p> This will make sure your client and the server are properly in sync to begin with. From this point on, you never run the &#8216;initialize&#8217; command again, just go about your business, and when you want to sync, run this: </p>
-<p>&nbsp;$&nbsp;task sync </p>
-<p> You&#8217;ll see a summary of how many tasks were uploaded and downloaded. You can safely run the command as often as you like. When there are no changes to sync, nothing happens. If you do not have connectivity, your task changes accumulate so that when you next run &#8216;sync&#8217; with proper connectivity, the changes are properly handled, in the right order. </p>
-<p> Strengths: </p>
-<p>&nbsp;&nbsp;&#8211; Always secure </p>
-<p>&nbsp;&nbsp;&#8211; Minimal bandwidth </p>
-<p>&nbsp;&nbsp;&#8211; Tolerates connectivity outage </p>
-<p> Weaknesses: </p>
-<p>&nbsp;&nbsp;&#8211; You need to manage your own server, or gain access to a hosted server.</p>
-<h2>CREDITS &amp; COPYRIGHTS</h2>
-<p>Copyright (C) 2006 &#8211; 2016 P. Beckingham, F. Hernandez. </p>
-<p> Taskwarrior is distributed under the MIT license. See <a rel="nofollow" href="http://www.opensource.org/licenses/mit-license.php">http://www.opensource.org/licenses/mit-license.php</a> for more information.</p>
-<h2>See Also</h2>
-<p><code><a href="/docs/linux/man/1-task/">task</a>(1),</code> <code><a href="/docs/linux/man/5-taskrc/">taskrc</a>(5),</code> <code><a href="/docs/linux/man/5-task-color/">task-color</a>(5),</code> For more information regarding task, the following may be referenced:</p>
-<dl>
-<dt>The official site at</dt>
-<dd>&lt;<a rel="nofollow" href="http://taskwarrior.org">http://taskwarrior.org</a>&gt;</dd>
-<dt>The official code repository at</dt>
-<dd>&lt;<a rel="nofollow" href="https://git.tasktools.org/scm/tm/task.git">https://git.tasktools.org/scm/tm/task.git</a>&gt;</dd>
-<dt>You can contact the project by writing an email to</dt>
-<dd>&lt;support [at] taskwarrior.org&gt; </dd>
-<h2>Reporting Bugs</h2>
-<dl>
-<dt>Bugs in task may be reported to the issue-tracker at</dt>
-<dd>&lt;<a rel="nofollow" href="http://taskwarrior.org">http://taskwarrior.org</a>&gt; </dd>
-</dl>
+<p>task-sync – A discussion and tutorial for the various <b><a href="/docs/linux/man/1-task/">task</a></b>(1) data synchronization capabilities.</p>
+ <h2>INTRODUCTION</h2>
+<p>Taskwarrior can synchronize your tasks to a server. This has a few benefits: <br/> - Makes your tasks accessible from multiple systems, called &quot;replicas&quot;. <br/> - Provides a backup of your tasks. <br/> - Saves disk space.</p>
+<p>For example, you might want a replica of your tasks on your laptop and on your phone.</p>
+<p>NOTE: A side-effect of synchronization is that once changes have been synchronized, they cannot be undone. This means that each time synchronization is run, it is no longer possible to undo previous operations.</p>
+ <h2>MANAGING SYNCHRONIZATION</h2> <h3>Adding a Replica</h3>
+<p>To add a new replica, configure a new, empty replica identically to the existing replica, and run `task sync`.</p>
+ <h3>When to Synchronize</h3>
+<p>For synchronization to a server, a common solution is to run</p>
+
+<pre>    $ task sync</pre>
+<p>periodically, such as via <b><a href="/docs/linux/man/8-cron/">cron</a></b>(8)<b>.</b></p>
+ <h2>CONFIGURATION</h2>
+<p>Taskwarrior provides several options for synchronizing your tasks:</p>
+<p> <br/> - To a server specifically designed to handle Taskwarrior data. <br/> + To a cloud storage provider. Currently both AWS and GCP are supported. <br/> - To a local, on-disk file.</p>
+<p>For most of these, you will need an encryption secret used to encrypt and decrypt your tasks. This can be any secret string, and must match for all replicas sharing tasks.</p>
+
+<pre>    $ task config sync.encryption_secret &lt;encryption_secret&gt;</pre>
+<p>Tools such as <b><a href="/docs/linux/man/1-pwgen/">pwgen</a></b>(1) can generate suitable secret values.</p>
+ <h3>Sync Server</h3>
+<p>To synchronize your tasks to a sync server, you will need the following information from the server administrator:</p>
+<p> <br/> - The server's URL (such as &quot;https://tw.example.com/path&quot;) <br/> - A client ID (&quot;client_id&quot;) identifying your tasks</p>
+<p>Configure Taskwarrior with these details:</p>
+
+<pre>    $ task config sync.server.url               &lt;url&gt;
+    $ task config sync.server.client_id         &lt;client_id&gt;</pre>
+<p>Note that the URL must include the scheme, such as 'http://' or 'https://'.</p>
+<p> <br/> $ task config sync.server.origin &lt;origin&gt;</p>
+<p>Is a deprecated synonym for &quot;sync.server.url&quot;.</p>
+ <h3>Google Cloud Platform</h3>
+<p>To synchronize your tasks to GCP, use the GCP Console to create a new project, and within that project a new Cloud Storage bucket. The default settings for the bucket are adequate.</p>
+<p>Authenticate to the project with:</p>
+
+<pre>    $ gcloud config set project $PROJECT_NAME
+    $ gcloud auth application-default login</pre>
+<p>Then configure Taskwarrior with:</p>
+
+<pre>    $ task config sync.gcp.bucket               &lt;bucket-name&gt;</pre>
+<p>However you can bring your own service account credentials if your `application-default` is already being used by some other application</p>
+<p>To begin, navigate to the &quot;IAM and Admin&quot; section in the Navigation Menu, then select &quot;Roles.&quot;</p>
+<p>On the top menu bar within the &quot;Roles&quot; section, click &quot;CREATE ROLE.&quot; Provide an appropriate name and description for the new role.</p>
+<p>Add permissions to your new role using the filter &quot;Service:storage&quot; (not the &quot;Filter permissions by role&quot; input box). Select the following permissions:</p>
+<p> <br/> - storage.buckets.create <br/> - storage.buckets.get <br/> - storage.buckets.update <br/> - storage.objects.create <br/> - storage.objects.delete <br/> - storage.objects.get <br/> - storage.objects.list <br/> - storage.objects.update</p>
+<p>Create your new role.</p>
+<p>On the left sidebar, navigate to &quot;Service accounts.&quot;</p>
+<p>On the top menu bar within the &quot;Service accounts&quot; section, click &quot;CREATE SERVICE ACCOUNT.&quot; Provide an appropriate name and description for the new service account. Select the role you just created and complete the service account creation process.</p>
+<p>Now, in the Service Account dashboard, click into the new service account and select &quot;keys&quot; on the top menu bar. Click on &quot;ADD KEY&quot; to create and download a new key (a JSON key).</p>
+<p>Then configure Taskwarrior with:</p>
+
+<pre>    $ task config sync.gcp.bucket               &lt;bucket-name&gt;
+    $ task config sync.gcp.credential_path      &lt;absolute-path-to-downloaded-credentials&gt;</pre>
+ <h3>Amazon Web Services</h3>
+<p>To synchronize your tasks to AWS, select a region near you and use the AWS console to create a new S3 bucket. The default settings for the bucket are adequate. In particular, ensure that no lifecycle policies are enabled, as they may automatically delete or transition objects, potentially impacting data availability.</p>
+<p>You will also need an AWS IAM user with the following policy, where BUCKETNAME is the name of the bucket. The same user can be configured for multiple Taskwarrior clients.</p>
+
+<pre>    {
+        &quot;Version&quot;: &quot;2012-10-17&quot;,
+        &quot;Statement&quot;: [
+            {
+                &quot;Sid&quot;: &quot;TaskChampion&quot;,
+                &quot;Effect&quot;: &quot;Allow&quot;,
+                &quot;Action&quot;: [
+                    &quot;s3:PutObject&quot;,
+                    &quot;s3:GetObject&quot;,
+                    &quot;s3:ListBucket&quot;,
+                    &quot;s3:DeleteObject&quot;
+                ],
+                &quot;Resource&quot;: [
+                    &quot;arn:aws:s3:::BUCKETNAME&quot;,
+                    &quot;arn:aws:s3:::BUCKETNAME/*&quot;
+                ]
+            }
+        ]
+    }</pre>
+<p>To create such a user, create a new policy in the IAM console, select the JSON option in the policy editor, and paste the policy. Click &quot;Next&quot; and give the policy a name such as &quot;TaskwarriorSync&quot;. Next, create a new user, with a name of your choosing, select &quot;Attach Policies Directly&quot;, and then choose the newly-created policy.</p>
+<p>You will need access keys configured for the new user. Find the user in the user list, open the &quot;Security Credentials&quot; tab, then click &quot;Create access key&quot; and follow the steps.</p>
+<p>At this point, you can choose how to provide those credentials to Taskwarrior. The simplest is to include them in the Taskwarrior configuration:</p>
+
+<pre>    $ task config sync.aws.region              &lt;region&gt;
+    $ task config sync.aws.bucket              &lt;bucket-name&gt;
+    $ task config sync.aws.access_key_id       &lt;access-key-id&gt;
+    $ task config sync.aws.secret_access_key   &lt;secret-access-key&gt;</pre>
+<p>Alternatively, you can set up an AWS CLI profile, using a profile name of your choosing such as &quot;taskwarrior-creds&quot;:</p>
+
+<pre>    $ aws configure --profile taskwarrior-creds</pre>
+<p>Enter the access key ID and secret access key. The default region and format are not important. Then configure Taskwarrior with:</p>
+
+<pre>    $ task config sync.aws.region              &lt;region&gt;
+    $ task config sync.aws.bucket              &lt;bucket-name&gt;
+    $ task config sync.aws.profile             taskwarrior-creds</pre>
+<p>To use AWS's default credential sources, such as environment variables, the default profile, or an instance profile, set</p>
+
+<pre>    $ task config sync.aws.region              &lt;region&gt;
+    $ task config sync.aws.bucket              &lt;bucket-name&gt;
+    $ task config sync.aws.default_credentials true</pre>
+ <h3>Local Synchronization</h3>
+<p>In order to take advantage of synchronization's side effect of saving disk space without setting up a remote server, it is possible to sync tasks locally. To configure local sync:</p>
+
+<pre>    $ task config sync.local.server_dir /path/to/sync</pre>
+<p>The default configuration is to sync to a database in the task directory (&quot;data.location&quot;).</p>
+ <h2>RUNNING TASKCHAMPION-SYNC-SERVER</h2>
+<p>The TaskChampion sync server is an HTTP server supporting multiple users. Users are identified by a client ID, and users with different client IDs are entirely independent. Task data is encrypted by Taskwarrior, and the sync server never sees un-encrypted data.</p>
+<p>The server is developed in https://github.com/GothenburgBitFactory/taskchampion-sync-server.</p>
+ <h3>Adding a New User</h3>
+<p>To add a new user to the server, invent a new client ID with a tool like `uuidgen` or an online UUID generator. There is no need to configure the server for this new client ID: the sync server will automatically create a new user whenever presented with a new client ID. Supply the ID, along with the URL, to the user for inclusion in their Taskwarrior config. The user should invent their own &quot;encryption_secret&quot;.</p>
+ <h2>AVOIDING DUPLICATE RECURRING TASKS</h2>
+<p>If you run multiple clients that sync to the same server, you will need to run this command on your primary client (the one you use most often):</p>
+
+<pre>    $ task config recurrence on</pre>
+<p>And on the other clients, run:</p>
+
+<pre>    $ task config recurrence off</pre>
+<p>This protects you against the effects of a sync/duplication bug.</p>
+ <h2>ALTERNATIVE: FILE SHARING SERVICES</h2>
+<p>There are many file sharing services, such as DropBox, Amazon S3, Google Drive, SkyDrive and more. This technique involves storing your .task directory in a shared directory under the control of the file hosting services.</p>
+<p>Syncing happens quickly, although it is possible to run into conflict situations when there is no network connectivity, and the tasks are modified in two separate locations. This is because the file hosting service knows only about files, and it has no idea how to merge tasks. Avoid this problem by never modifying the same task on two machines, without an intervening sync.</p>
+<p>Setup simply involves creating the directory and modifying your data.location configuration variable like this:</p>
+
+<pre>    $ task config data.location /path/to/shared/directory</pre>
+<p>Strengths: <br/> - Good client support <br/> - Easy setup <br/> - Transparent use</p>
+<p>Weaknesses: <br/> - Tasks are not properly merged</p>
+
+ <h2>CREDITS &amp; COPYRIGHTS</h2>
+<p>Copyright (C) 2006 - 2021 T. Babej, P. Beckingham, F. Hernandez.</p>
+<p>Taskwarrior is distributed under the MIT license. See https://www.opensource.org/licenses/mit-license.php for more information.</p>
+ <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-task/">task</a>(1),</b> <b><a href="/docs/linux/man/5-taskrc/">taskrc</a>(5),</b> <b><a href="/docs/linux/man/5-task-color/">task-color</a>(5),</b></p>
+<p>For more information regarding Taskwarrior, see the following:</p>
+
+<dl> 
+<dt>The official site at</dt> 
+<dd>&lt;https://taskwarrior.org&gt;  </dd> 
+<dt>The official code repository at</dt> 
+<dd>&lt;https://github.com/GothenburgBitFactory/taskwarrior&gt;  </dd> 
+<dt>You can contact the project by emailing</dt> 
+<dd>&lt;support@GothenburgBitFactory.org&gt;  </dd>
+</dl> <h2>REPORTING BUGS</h2>
+<dl> 
+<dt>Bugs in Taskwarrior may be reported to the issue-tracker at</dt> 
+<dd>&lt;https://github.com/GothenburgBitFactory/taskwarrior/issues&gt;</dd>
 </dl>

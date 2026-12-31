@@ -4,131 +4,64 @@ name: "fi_provider"
 section: "7"
 letter: "f"
 url: "/docs/linux/man/7-fi_provider/"
-description: "fi_provider - Fabric Interface Providers"
+description: "fi_provider – Fabric Interface Providers"
 ---
 
-fi_provider - Fabric Interface Providers
-
-<h2>Overview</h2>
-
-Conceptually, a fabric provider may be viewed as a local hardware NIC driver, though a provider is not limited by this definition. The first component of libfabric is a general purpose framework that is capable of handling different types of fabric hardware. All fabric hardware devices and their software drivers are required to support this framework. Devices and the drivers that plug into the libfabric framework are referred to as fabric providers, or simply providers. 
-
- This distribution of libfabric contains the following providers (although more may be available via run-time plug-ins):
-
-<h3>Core providers</h3>
-
-GNI : A provider for the Aries interconnect in Cray XC(TM) systems utilizing the user-space Generic Networking Interface. See fi_gni(7) for more information. 
-
- PSM : High-speed InfiniBand networking from Intel. See <a HREF="/docs/linux/man/7-fi_psm/">fi_psm</a>(7) for more information. 
-
- Sockets : A general purpose provider that can be used on any network that supports TCP/UDP sockets. This provider is not intended to provide performance improvements over regular TCP/UDP sockets, but rather to allow developers to write, test, and debug application code even on platforms that do not have high-speed networking. See <a HREF="/docs/linux/man/7-fi_sockets/">fi_sockets</a>(7) for more information. 
-
- usNIC : Ultra low latency Ethernet networking over Cisco userspace VIC adapters. See fi_usnic(7) for more information. 
-
- Verbs : This provider uses the Linux Verbs API for network transport. Application performance is, obviously expected to be similar to that of the native Linux Verbs API. Analogous to the Sockets provider, the Verbs provider is intended to enable developers to write, test, and debug application code on platforms that only have Linux Verbs-based networking. See <a HREF="/docs/linux/man/7-fi_verbs/">fi_verbs</a>(7) for more information. 
-
- Blue Gene/Q : See fi_bgq(7) for more information.
-
-<h3>Utility providers</h3>
-
-RxM : The RxM provider (ofi_rxm) is an utility provider that supports RDM endpoints emulated over MSG endpoints of a core provider. See fi_rxm(7) for more information.
-
-<h2>Core Versus Utility Providers</h2>
-
-Core providers implement the libfabric interfaces directly over low-level hardware and software interfaces. They are designed to support a specific class of hardware, and may be limited to supporting a single NIC. Core providers often only support libfabric features and interfaces that map efficiently to their underlying hardware. 
-
- Utility providers are distinct from core providers in that they are not associated with specific classes of devices. They instead work with core providers to expand their features, and interact with core providers through libfabric interfaces internally. Utility providers are often used to support a specific endpoint type over a simpler endpoint type. For example, the RXD provider implements reliability over unreliable datagram endpoints. The utility providers will not layer over the sockets provider unless it is explicitly requested. 
-
- Utility providers show up as a component in the core provider's component list. See fi_fabric(3). Utility providers are enabled automatically for core providers that do not support the feature set requested by an application.
-
-<h2>Provider Requirements</h2>
-
-Libfabric provides a general framework for supporting multiple types of fabric objects and their related interfaces. Fabric providers have a large amount of flexibility in selecting which components they are able and willing to support, based on specific hardware constraints. Provider developers should refer to docs/provider for information on functionaliy supplied by the framework to assist in provider implementation. To assist in the development of applications, libfabric specifies the following requirements that must be met by any fabric provider, if requested by an application. 
-
- Note that the instantiation of a specific fabric object is subject to application configuration parameters and need not meet these requirements.
-<dl><dt>&bull;
-</dt><dd>A fabric provider must support at least one endpoint type.
-</dd><dt>&bull;
-</dt><dd>All endpoints must support the message queue data transfer interface (fi_ops_msg).
-</dd><dt>&bull;
-</dt><dd>An endpoint that advertises support for a specific endpoint capability must support the corresponding data transfer interface.
-</dd><dt>&bull;
-</dt><dd>FI_ATOMIC - fi_ops_atomic
-</dd><dt>&bull;
-</dt><dd>FI_RMA - fi_ops_rma
-</dd><dt>&bull;
-</dt><dd>FI_TAGGED - fi_ops_tagged
-</dd><dt>&bull;
-</dt><dd>Endpoints must support all transmit and receive operations for any data transfer interface that they support.
-</dd><dt>&bull;
-</dt><dd>Exception: If an operation is only usable for an operation that the provider does not support, and support for that operation is conveyed using some other mechanism, the operation may return
-</dd><dl><dl><dt>&bull;
-</dt><dd>FI_ENOSYS. For example, if the provider does not support injected data, it can set the attribute inject_size = 0, and fail all fi_inject operations.</dd></dl></dl><dt>&bull;
-</dt><dd>The framework supplies wrappers around the 'msg' operations that can be used. For example, the framework implements the sendv() msg operation by calling sendmsg(). Providers may reference the general operation, and supply on the sendmsg() implementation.
-</dd><dt>&bull;
-</dt><dd>Providers must set all operations to an implementation. Function pointers may not be left NULL or uninitialized. The framework supplies empty functions that return -FI_ENOSYS which can be used for this purpose.
-</dd><dt>&bull;
-</dt><dd>Endpoints must support the CM interface as follows:
-</dd><dt>&bull;
-</dt><dd>FI_EP_MSG endpoints must support all CM operations.
-</dd><dt>&bull;
-</dt><dd>FI_EP_DGRAM endpoints must support CM getname and setname.
-</dd><dt>&bull;
-</dt><dd>FI_EP_RDM endpoints must support CM getname and setname.
-</dd><dt>&bull;
-</dt><dd>Providers that support connectionless endpoints must support all AV operations (fi_ops_av).
-</dd><dt>&bull;
-</dt><dd>Providers that support memory registration, must support all MR operations (fi_ops_mr).
-</dd><dt>&bull;
-</dt><dd>Providers should support both completion queues and counters.
-</dd><dt>&bull;
-</dt><dd>If FI_RMA_EVENT is not supported, counter support is limited to local events only.
-</dd><dt>&bull;
-</dt><dd>Completion queues must support the FI_CQ_FORMAT_CONTEXT and FI_CQ_FORMAT_MSG.
-</dd><dt>&bull;
-</dt><dd>Providers that support FI_REMOTE_CQ_DATA shall support FI_CQ_FORMAT_DATA.
-</dd><dt>&bull;
-</dt><dd>Providers that support FI_TAGGED shall support FI_CQ_FORMAT_TAGGED.
-</dd><dt>&bull;
-</dt><dd>A provider is expected to be forward compatible, and must be able to be compiled against expanded fi_xxx_ops structures that define new functions added after the provider was written. Any unknown functions must be set to NULL.
-</dd><dt>&bull;
-</dt><dd>Providers shall document in their man page which features they support, and any missing requirements.</dd></dl>
+<p>fi_provider – Fabric Interface Providers</p> <h2>OVERVIEW</h2>
+<p>See fi_arch(7) for a brief description of how providers fit into the libfabric architecture.</p>
+<p>Conceptually, a fabric provider implements and maps the libfabric API over lower-level network software and/or hardware. Most application calls into the libfabric API go directly into a provider’s implementation of that API.</p>
+<p>Libfabric providers are grouped into different type: core, utility, hooking, and offload. These are describe in more detail below. The following diagram illustrates the architecture between the provider types.</p>
+<dl> 
  
-
- Future versions of libfabric will automatically enable a more complete set of features for providers that focus their implementation on a narrow subset of libfabric capabilities.
-
-<h2>Logging Interface</h2>
-
-Logging is performed using the FI_ERR, FI_LOG, and FI_DEBUG macros.
-
-<h3>Definitions</h3>
-
-<dl><dd><pre>#define FI_ERR(prov_name, subsystem, ...)
-#define FI_LOG(prov_name, prov, level, subsystem, ...)
-#define FI_DEBUG(prov_name, subsystem, ...)</pre></dd></dl>
-
-<h3>Arguments</h3>
-
-prov_name : String representing the provider name. 
-
- prov : Provider context structure. 
-
- level : Log level associated with log statement. 
-
- subsystem : Subsystem being logged from.
-
-<h3>Description</h3>
-
-FI_ERR : Always logged. 
-
- FI_LOG : Logged if the intended provider, log level, and subsystem parameters match the user supplied values. 
-
- FI_DEBUG : Logged if configured with the --enable-debug flag.
-
-<h2>See Also</h2>
-
-fi_gni(7), <a HREF="/docs/linux/man/7-fi_psm/">fi_psm</a>(7), <a HREF="/docs/linux/man/7-fi_sockets/">fi_sockets</a>(7), fi_usnic(7), <a HREF="/docs/linux/man/7-fi_verbs/">fi_verbs</a>(7), fi_bgq(7),
-
-<h2>Authors</h2>
-
-OpenFabrics.
+<dd> <pre>---------------------------- libfabric API ---------------------------- 
+  [core]   provider|&lt;- [hooking provider]
+[services]   API   |  --- libfabric API --- 
+                   |&lt;- [utility provider]
+                   |  ---------------- libfabric API ------------------ 
+                   |&lt;-  [core provider] &lt;-peer API-&gt; [offload provider]
+    </pre> </dd>
+</dl>
+<p>All providers plug into libfabric using an exported provider API. libfabric supports both internal providers, which ship with the library for user convenience, as well as external providers. External provider libraries must be in the library search path, end with the suffix “-fi”, and export the function fi_prov_ini().</p>
+<p>Once registered with the libfabric core, a provider will be reported to applications as part of the discovery process. Hooking and utility providers will intercept libfabric calls from the application to perform some task before calling through to the next provider. If there’s no need to intercept a specific API call, the application will call directly to the core provider. Where possible provider to provider communication is done using the libfabric APIs itself, including the use of provider specific extensions to reduce call overhead.</p>
+<p>libfabric defines a set of APIs that specifically target providers that may be used as peers. These APIs are oddly enough called peer APIs. Peer APIs are technically part of the external libfabric API, but are not designed for direct use by applications and are not considered stable for API backwards compatibility.</p> <h2>Core Providers</h2>
+<p>Core providers are stand-alone providers that usually target a specific class of networking devices. That is, a specific NIC, class of network hardware, or lower-level software interface. The core providers are usually what most application developers are concerned with. Core providers may only support libfabric features and interfaces that map efficiently to the underlying hardware or network protocols.</p>
+<p>The following core providers are built into libfabric by default, assuming all build pre-requisites are met. That is, necessary libraries are installed, operating system support is available, etc. This list is not exhaustive.</p>
+<dl> 
+<dt><i>CXI</i></dt> 
+<dd>Provider for Cray’s Slingshot network. See fi_cxi(7) for more information.</dd> 
+<dt><i>EFA</i></dt> 
+<dd>A provider for the Amazon EC2 Elastic Fabric Adapter (EFA) (https://aws.amazon.com/hpc/efa/), a custom-built OS bypass hardware interface for inter-instance communication on EC2. See fi_efa(7) for more information.</dd> 
+<dt><i>LPP</i></dt> 
+<dd>A provider runs on FabreX PCIe networks. See fi_lpp(7) for more information.</dd> 
+<dt><i>OPX</i></dt> 
+<dd>Supports Omni-Path networking from Cornelis Networks. See fi_opx(7) for more information.</dd> 
+<dt><i>PSM2</i></dt> 
+<dd>Older provider for Omni-Path networks. See fi_psm2(7) for more information.</dd> 
+<dt><i>PSM3</i></dt> 
+<dd>Provider for Ethernet networking from Intel. See fi_psm3(7) for more information.</dd> 
+<dt><i>SHM</i></dt> 
+<dd>A provider for intra-node communication using shared memory. See fi_shm(7) for more information.</dd> 
+<dt><i>TCP</i></dt> 
+<dd>A provider which runs over the TCP/IP protocol and is available on multiple operating systems. This provider enables develop of libfabric applications on most platforms. See fi_tcp(7) for more information.</dd> 
+<dt><i>UCX</i></dt> 
+<dd>A provider which runs over the UCX library which is currently supported by Infiniband fabrics from NVIDIA. See fi_ucx(7) for more information.</dd> 
+<dt><i>UDP</i></dt> 
+<dd>A provider which runs over the UDP/IP protocol and is available on multiple operating systems. This provider enables develop of libfabric applications on most platforms. See <a href="/docs/linux/man/7-fi_udp/">fi_udp</a>(7) for more information.</dd> 
+<dt><i>Verbs</i></dt> 
+<dd>This provider targets RDMA NICs for both Linux and Windows platforms. See <a href="/docs/linux/man/7-fi_verbs/">fi_verbs</a>(7) for more information.</dd>
+</dl> <h2>Utility Providers</h2>
+<p>Utility providers are named with a starting prefix of “ofi_”. Utility providers are distinct from core providers in that they are not associated with specific classes of devices. They instead work with core providers to expand their features and interact with core providers through libfabric interfaces internally. Utility providers are used to support a specific endpoint type over a simpler endpoint type.</p>
+<p>Utility providers show up as part of the return’s provider’s name. See fi_fabric(3). Utility providers are enabled automatically for core providers that do not support the feature set requested by an application.</p>
+<dl> 
+<dt><i>RxM</i></dt> 
+<dd>Implements RDM endpoint semantics over MSG endpoints. See fi_rxm(7) for more information.</dd> 
+<dt><i>RxD</i></dt> 
+<dd>Implements RDM endpoint semantis over DGRAM endpoints. See fi_rxd(7) for more information.</dd>
+</dl> <h2>Hooking Providers</h2>
+<p>Hooking providers are mostly used for debugging purposes. Since hooking providers are built and included in release versions of libfabric, they are always available and have no impact on performance unless enabled. Hooking providers can layer over all other providers and intercept, or hook, their calls in order to perform some dedicated task, such as gathering performance data on call paths or providing debug output.</p>
+<p>See fi_hook(7) for more information.</p> <h2>Offload Providers</h2>
+<p>Offload providers start with the naming prefix “off_”. An offload provider is meant to be paired with other core and/or utility providers. An offload provider is intended to accelerate specific types of communication, generally by taking advantage of network services that have been offloaded into hardware, though actual hardware offload support is not a requirement.</p> <h2>LINKx (LNX) provider (Technology Preview)</h2>
+<p>The LNX provider is designed to link two or more providers, allowing applications to seamlessly use multiple providers or NICs. This provider uses the libfabric peer infrastructure to aid in the use of the underlying providers. This version of the provider currently supports linking the libfabric shared memory provider for intra-node traffic and another provider for inter-node traffic. Future releases of the provider will allow linking any number of providers and provide the users with the ability to influence the way the providers are utilized for traffic load.</p>
+<p>See fi_lnx(7) for more information.</p> <h2>SEE ALSO</h2>
+<p><a href="/docs/linux/man/7-fabric/">fabric</a>(7) fi_provider(3)</p> <h2>AUTHORS</h2>
+<p>OpenFabrics.</p>
