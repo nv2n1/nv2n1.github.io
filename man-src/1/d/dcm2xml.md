@@ -8,86 +8,109 @@ url: "/docs/linux/man/1-dcm2xml/"
 description: "dcm2xml – Convert DICOM file and data set to XML"
 ---
 
-<p> dcm2xml &#8211; Convert DICOM file and data set to XML </p>
-<h2>SYNOPSIS</h2>
-<pre><code>
-dcm2xml[options] dcmfile - in[xmlfile - out]
-</code></pre>
-<h2>DESCRIPTION</h2>
-<p> The <code>dcm2xml</code> utility converts the contents of a DICOM file (file format or raw data set) to XML (Extensible Markup Language). The DTD (Document Type Definition) is described in the file <i>dcm2xml.dtd</i>. </p>
-<p> If <code>dcm2xml</code> reads a raw data set (DICOM data without a file format meta-header) it will attempt to guess the transfer syntax by examining the first few bytes of the file. It is not always possible to correctly guess the transfer syntax and it is better to convert a data set to a file format whenever possible (using the <code>dcmconv</code> utility). It is also possible to use the <i>-f</i> and <i>-t[ieb]</i> options to force <code>dcm2xml</code> to read a data set with a particular transfer syntax.</p>
-<h2>PARAMETERS</h2>
-<pre>
-dcmfile-in   DICOM input filename to be converted
-xmlfile-out  XML output filename (default: stdout)
-</pre>
-<h2>OPTIONS</h2>
-<h3>general options</h3>
-<p>&#8211; h&#8211; help<br/>
-        print this help text and exit&#8211; version<br/>
-            print version information and exit&#8211; arguments<br/>
-                print expanded command line arguments &#8211;<br/>
-    q&#8211; quiet<br/>
-        quiet mode,<br/>
-    print no warnings and errors &#8211; v&#8211; verbose<br/>
-                                       verbose mode,<br/>
-    print processing details &#8211; d&#8211; debug<br/>
-                                   debug mode,<br/>
-    print debug information &#8211; ll&#8211; log &#8211; level[l] evel:string<br/>
-                                                       constant(fatal, error, warn, info, debug, trace)<br/>
-         use level l for the logger<br/>
-  -lc  --log-config  [f]ilename: string<br/>
-         use config file f for the logger</p>
-<h3>input options</h3>
-<p>input file format:<br/>
-  +f   --read-file<br/>
-         read file format or data set (default)<br/>
-  +fo  --read-file-only<br/>
-         read file format only<br/>
-  -f   --read-dataset<br/>
-         read data set without file meta information<br/>
-input transfer syntax:<br/>
-  -t=  --read-xfer-auto<br/>
-         use TS recognition (default)<br/>
-  -td  --read-xfer-detect<br/>
-         ignore TS specified in the file meta header<br/>
-  -te  --read-xfer-little<br/>
-         read with explicit VR little endian TS<br/>
-  -tb  --read-xfer-big<br/>
-         read with explicit VR big endian TS<br/>
-  -ti  --read-xfer-implicit<br/>
-         read with implicit VR little endian TS<br/>
-long tag values:<br/>
-  +M   --load-all<br/>
-         load very long tag values (e.g. pixel data)<br/>
-  -M   --load-short<br/>
-         do not load very long values (default)<br/>
-  +R   --max-read-length  [k]bytes: integer (4..4194302, default: 4)<br/>
-         set threshold for long values to k kbytes</p>
-<h3>processing options</h3>
-<p>character set : +Cr&#8211; charset &#8211; require require declaration of extended charset(default) + Ca&#8211; charset &#8211; assume[c] harset : string constant(latin &#8211; 1 to &#8211; 5, cyrillic, arabic, greek, hebrew)<br/>
-assume charset c if no extended charset declared + Cc&#8211; charset &#8211; check &#8211; all check all data elements with string values(default<br/>
-                                                                                                                         : only PN, LO, LT, SH, ST and UT)</p>
-<h3>output options</h3>
-<pre><code>
-XML structure : +Xd-- add - dtd - reference add reference to document type definition(DTD) + Xe-- embed - dtd - content embed document type definition into XML document
-                +
-                Xf-- use - dtd - file[f] ilename : string use specified DTD file(only with + Xe)(default
-                                                                                                 : / usr / local / share / dcmtk / dcm2xml.dtd) +
-                                                   Xn-- use - xml - namespace add XML namespace declaration to root element DICOM data elements : +Wn-- write - element - name write name of the DICOM data elements(default) - Wn-- no - element - name do not write name of the DICOM data elements
-                                                                                                                                                  +
-                                                                                                                                                  Wb-- write - binary - data write binary data of OB
-    and OW elements(default
-                    : off, be careful with-- load - all) +
-            Eh-- encode - hex encode binary data as hex numbers(default) + Eb-- encode - base64 encode binary data as Base64(RFC 2045, MIME)
-</code></pre>
-<h2>NOTES</h2>
-<p> The basic structure of the XML output created from a DICOM image file looks like the following: </p>
-<pre>
-&lt;?xml version=&quot;1.0&quot; encoding=&quot;ISO-8859-1&quot;?&gt;
+<p>dcm2xml – Convert DICOM file and data set to XML</p>
+ <h2>SYNOPSIS</h2>
+<pre><code>dcm2xml [options] dcmfile-in [xmlfile-out]</code></pre><h2>DESCRIPTION</h2>
+<p>The <b>dcm2xml</b> utility converts the contents of a DICOM file (file format or raw data set) to XML (Extensible Markup Language). There are two output formats. The first one is specific to DCMTK with its DTD (Document Type Definition) described in the file <i>dcm2xml.dtd</i>. The second one refers to the 'Native DICOM Model' which is specified for the DICOM Application Hosting service found in DICOM part 19.</p>
+<p>If <b>dcm2xml</b> reads a raw data set (DICOM data without a file format meta-header) it will attempt to guess the transfer syntax by examining the first few bytes of the file. It is not always possible to correctly guess the transfer syntax and it is better to convert a data set to a file format whenever possible (using the <b>dcmconv</b> utility). It is also possible to use the <i>-f</i> and <i>-t[ieb]</i> options to force <b>dcm2xml</b> to read a data set with a particular transfer syntax.</p> <h2>PARAMETERS</h2>
+<pre>dcmfile-in   DICOM input filename to be converted (&quot;-&quot; for stdin)
+xmlfile-out  XML output filename (default: stdout)</pre> <h2>OPTIONS</h2> <h3>general options</h3>
+<pre>  -h    --help
+          print this help text and exit
+        --version
+          print version information and exit
+        --arguments
+          print expanded command line arguments
+  -q    --quiet
+          quiet mode, print no warnings and errors
+  -v    --verbose
+          verbose mode, print processing details
+  -d    --debug
+          debug mode, print debug information
+  -ll   --log-level  [l]evel: string constant
+          (fatal, error, warn, info, debug, trace)
+          use level l for the logger
+  -lc   --log-config  [f]ilename: string
+          use config file f for the logger</pre> <h3>input options</h3>
+<pre>input file format:
+  +f    --read-file
+          read file format or data set (default)
+  +fo   --read-file-only
+          read file format only
+  -f    --read-dataset
+          read data set without file meta information
+input transfer syntax:
+  -t=   --read-xfer-auto
+          use TS recognition (default)
+  -td   --read-xfer-detect
+          ignore TS specified in the file meta header
+  -te   --read-xfer-little
+          read with explicit VR little endian TS
+  -tb   --read-xfer-big
+          read with explicit VR big endian TS
+  -ti   --read-xfer-implicit
+          read with implicit VR little endian TS
+long tag values:
+  +M    --load-all
+          load very long tag values (e.g. pixel data)
+  -M    --load-short
+          do not load very long values (default)
+  +R    --max-read-length  [k]bytes: integer (4..4194302, default: 4)
+          set threshold for long values to k kbytes</pre> <h3>processing options</h3>
+<pre>specific character set:
+  +Cr   --charset-require
+          require declaration of extended charset (default)
+  +Ca   --charset-assume  [c]harset: string
+          assume charset c if no extended charset declared
+  +Cc   --charset-check-all
+          check all data elements with string values
+          (default: only PN, LO, LT, SH, ST, UC and UT)
+          # this option is only used for the extended check whether
+          # the Specific Character Set (0008,0005) attribute should be
+          # present, but not for the conversion of unaffected element
+          # values to UTF-8 (e.g. element values with a VR of CS)
+  +U8   --convert-to-utf8
+          convert all element values that are affected
+          by Specific Character Set (0008,0005) to UTF-8
+          # requires support from an underlying character encoding
+          # library (see output of --version on which one is available)</pre> <h3>output options</h3>
+<pre>general XML format:
+  -dtk  --dcmtk-format
+          output in DCMTK-specific format (default)
+  -nat  --native-format
+          output in Native DICOM Model format (part 19)
+  +Xn   --use-xml-namespace
+          add XML namespace declaration to root element
+DCMTK-specific format (not with --native-format):
+  +Xd   --add-dtd-reference
+          add reference to document type definition (DTD)
+  +Xe   --embed-dtd-content
+          embed document type definition into XML document
+  +Xf   --use-dtd-file  [f]ilename: string
+          use specified DTD file (only with +Xe)
+          (default: /usr/local/share/dcmtk-&lt;VERSION&gt;/dcm2xml.dtd)
+  +Wn   --write-element-name
+          write name of the DICOM data elements (default)
+  -Wn   --no-element-name
+          do not write name of the DICOM data elements
+  +Wb   --write-binary-data
+          write binary data of OB and OW elements
+          (default: off, be careful with --load-all)
+encoding of binary data:
+  +Eh   --encode-hex
+          encode binary data as hex numbers
+          (default for DCMTK-specific format)
+  +Eu   --encode-uuid
+          encode binary data as a UUID reference
+          (default for Native DICOM Model)
+  +Eb   --encode-base64
+          encode binary data as Base64 (RFC 2045, MIME)</pre> <h2>DCMTK Format</h2>
+<p>The basic structure of the DCMTK-specific XML output created from a DICOM file looks like the following:</p>
+
+<pre>&lt;?xml version=&quot;1.0&quot; encoding=&quot;ISO-8859-1&quot;?&gt;
 &lt;!DOCTYPE file-format SYSTEM &quot;dcm2xml.dtd&quot;&gt;
-&lt;file-format xmlns=&quot;<a rel="nofollow" href="http://dicom.offis.de/dcmtk">http://dicom.offis.de/dcmtk</a>&quot;&gt;
-  &lt;meta-header xfer=&quot;1.2.840.10008.1.2.1&quot; name=&quot;LittleEndianExplicit&quot;&gt;
+&lt;file-format xmlns=&quot;http://dicom.offis.de/dcmtk&quot;&gt;
+  &lt;meta-header xfer=&quot;1.2.840.10008.1.2.1&quot; name=&quot;Little Endian Explicit&quot;&gt;
     &lt;element tag=&quot;0002,0000&quot; vr=&quot;UL&quot; vm=&quot;1&quot; len=&quot;4&quot;
              name=&quot;MetaElementGroupLength&quot;&gt;
       166
@@ -98,7 +121,7 @@ XML structure : +Xd-- add - dtd - reference add reference to document type defin
       OFFIS_DCMTK_353
     &lt;/element&gt;
   &lt;/meta-header&gt;
-  &lt;data-set xfer=&quot;1.2.840.10008.1.2&quot; name=&quot;LittleEndianImplicit&quot;&gt;
+  &lt;data-set xfer=&quot;1.2.840.10008.1.2&quot; name=&quot;Little Endian Implicit&quot;&gt;
     &lt;element tag=&quot;0008,0005&quot; vr=&quot;CS&quot; vm=&quot;1&quot; len=&quot;10&quot;
              name=&quot;SpecificCharacterSet&quot;&gt;
       ISO_IR 100
@@ -108,7 +131,7 @@ XML structure : +Xd-- add - dtd - reference add reference to document type defin
       &lt;item card=&quot;3&quot;&gt;
         &lt;element tag=&quot;0028,3002&quot; vr=&quot;xs&quot; vm=&quot;3&quot; len=&quot;6&quot;
                  name=&quot;LUTDescriptor&quot;&gt;
-          256\0\8
+          256 8
         &lt;/element&gt;
         ...
       &lt;/item&gt;
@@ -119,41 +142,41 @@ XML structure : +Xd-- add - dtd - reference add reference to document type defin
              name=&quot;PixelData&quot; loaded=&quot;no&quot; binary=&quot;hidden&quot;&gt;
     &lt;/element&gt;
   &lt;/data-set&gt;
-&lt;/file-format&gt;
-</code></pre>
-<p> The &#8216;file-format&#8217; and &#8216;meta-header&#8217; tags are absent for DICOM data sets.  </p>
-<h3>Character Encoding</h3>
-<p> The XML encoding is determined automatically from the DICOM attribute (0008,0005) &#8216;Specific Character Set&#8217; (if present) using the following mapping: </p>
-<pre><code>ASCII &quot;ISO_IR 6&quot; =&gt; &quot;UTF-8&quot;
-UTF-8 &quot;ISO_IR 192&quot; =&gt; &quot;UTF-8&quot;
-ISO Latin 1 &quot;ISO_IR 100&quot; =&gt; &quot;ISO-8859-1&quot;
-ISO Latin 2 &quot;ISO_IR 101&quot; =&gt; &quot;ISO-8859-2&quot;
-ISO Latin 3 &quot;ISO_IR 109&quot; =&gt; &quot;ISO-8859-3&quot;
-ISO Latin 4 &quot;ISO_IR 110&quot; =&gt; &quot;ISO-8859-4&quot;
-ISO Latin 5 &quot;ISO_IR 148&quot; =&gt; &quot;ISO-8859-9&quot;
-Cyrillic &quot;ISO_IR 144&quot; =&gt; &quot;ISO-8859-5&quot;
-Arabic &quot;ISO_IR 127&quot; =&gt; &quot;ISO-8859-6&quot;
-Greek &quot;ISO_IR 126&quot; =&gt; &quot;ISO-8859-7&quot;
-Hebrew &quot;ISO_IR 138&quot; =&gt; &quot;ISO-8859-8&quot;
-</code></pre>
-<p> Multiple character sets are not supported (only the first attribute value is mapped in case of value multiplicity).  </p>
-<h3>XML Encoding</h3>
-<p> Attributes with very large value fields (e.g. pixel data) are not loaded by default. They can be identified by the additional attribute &#8216;loaded&#8217; with a value of &#8216;no&#8217; (see example above). The command line option <i>--load-all</i> forces to load all value fields including the very long ones. </p>
-<p> Furthermore, binary information of OB and OW attributes are not written to the XML output file by default. These elements can be identified by the additional attribute &#8216;binary&#8217; with a value of &#8216;hidden&#8217; (default is &#8216;no&#8217;). The command line option <i>--write-binary-data</i> causes also binary value fields to be printed (attribute value is &#8216;yes&#8217; or &#8216;base64&#8217;). But, be careful when using this option together with <i>--load-all</i> because of the large amounts of pixel data that might be printed to the output. </p>
-<p> Multiple values (i.e. where the DICOM value multiplicity is greater than 1) are separated by a backslash &#8216;\&#8216; (except for Base64 encoded data). The &#8216;len&#8217; attribute indicates the number of bytes for the particular value field as stored in the DICOM data set, i.e. it might deviate from the XML encoded value length e.g. because of non-significant padding that has been removed. If this attribute is missing in &#8216;sequence&#8217; or &#8216;item&#8217; start tags, the corresponding DICOM element has been stored with undefined length.  </p>
-<h2>LOGGING</h2>
-<p> The level of logging output of the various command line tools and underlying libraries can be specified by the user. By default, only errors and warnings are written to the standard error stream. Using option <i>--verbose</i> also informational messages like processing details are reported. Option <i>--debug</i> can be used to get more details on the internal activity, e.g. for debugging purposes. Other logging levels can be selected using option <i>--log-level</i>. In <i>--quiet</i> mode only fatal errors are reported. In such very severe error events, the application will usually terminate. For more details on the different logging levels, see documentation of module &#8216;oflog&#8217;. </p>
-<p> In case the logging output should be written to file (optionally with logfile rotation), to syslog (Unix) or the event log (Windows) option <i>--log-config</i> can be used. This configuration file also allows for directing only certain messages to a particular output stream and for filtering certain messages based on the module or application where they are generated. An example configuration file is provided in <i>&lt;etcdir&gt;/logger.cfg</i>).  </p>
-<h2>COMMAND LINE</h2>
-<p> All command line tools use the following notation for parameters: square brackets enclose optional values (0-1), three trailing dots indicate that multiple values are allowed (1-n), a combination of both means 0 to n values. </p>
-<p> Command line options are distinguished from parameters by a leading &#8216;+&#8216; or &#8216;-&#8216; sign, respectively. Usually, order and position of command line options are arbitrary (i.e. they can appear anywhere). However, if options are mutually exclusive the rightmost appearance is used. This behaviour conforms to the standard evaluation rules of common Unix shells. </p>
-<p> In addition, one or more command files can be specified using an &#8216;@&#8216; sign as a prefix to the filename (e.g. <i>@command.txt</i>). Such a command argument is replaced by the content of the corresponding text file (multiple whitespaces are treated as a single separator unless they appear between two quotation marks) prior to any further evaluation. Please note that a command file cannot contain another command file. This simple but effective approach allows to summarize common combinations of options/parameters and avoids longish and confusing command lines (an example is provided in file <i>&lt;datadir&gt;/dumppat.txt</i>).  </p>
-<h2>ENVIRONMENT</h2>
-<p> The <code>dcm2xml</code> utility will attempt to load DICOM data dictionaries specified in the <i>DCMDICTPATH</i> environment variable. By default, i.e. if the <i>DCMDICTPATH</i> environment variable is not set, the file <i>&lt;datadir&gt;/dicom.dic</i> will be loaded unless the dictionary is built into the application (default for Windows). </p>
-<p> The default behaviour should be preferred and the <i>DCMDICTPATH</i> environment variable only used when alternative data dictionaries are required. The <i>DCMDICTPATH</i> environment variable has the same format as the Unix shell <i>PATH</i> variable in that a colon (&#8216;:&#8216;) separates entries. On Windows systems, a semicolon (&#8216;;&#8216;) is used as a separator. The data dictionary code will attempt to load each file specified in the <i>DCMDICTPATH</i> environment variable. It is an error if no data dictionary can be loaded.  </p>
-<h2>FILES</h2>
-<p> <i>&lt;datadir&gt;/dcm2xml.dtd</i> &#8211; Document Type Definition (DTD) file  </p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-xml2dcm/">xml2dcm</a></code>(1), <code><a href="/docs/linux/man/1-dcmconv/">dcmconv</a></code>(1)  </p>
-<h2>COPYRIGHT</h2>
-<p> Copyright (C) 2002-2010 by OFFIS e.V., Escherweg 2, 26121 Oldenburg, Germany. </p>
+&lt;/file-format&gt;</pre>
+<p>The 'file-format' and 'meta-header' tags are absent for DICOM data sets.</p> <h3>XML Encoding</h3>
+<p>Attributes with very large value fields (e.g. pixel data) are not loaded by default. They can be identified by the additional attribute 'loaded' with a value of 'no' (see example above). The command line option <i>--load-all</i> forces to load all value fields including the very long ones.</p>
+<p>Furthermore, binary data of OB and OW attributes are not written to the XML output file by default. These elements can be identified by the additional attribute 'binary' with a value of 'hidden' (default is 'no'). The command line option <i>--write-binary-data</i> causes also binary value fields to be printed (attribute value is 'yes' or 'base64'). But, be careful when using this option together with <i>--load-all</i> because of the large amounts of pixel data that might be printed to the output. Please note that in this context element values with a VR of OD, OF, OL and OV are not regarded as 'binary data'.</p>
+<p>Multiple values (i.e. where the DICOM value multiplicity is greater than 1) are separated by a backslash '\' (except for Base64 encoded data). The 'len' attribute indicates the number of bytes for the particular value field as stored in the DICOM data set, i.e. it might deviate from the XML encoded value length e.g. because of non-significant padding that has been removed. If this attribute is missing in 'sequence' or 'item' start tags, the corresponding DICOM element has been stored with undefined length.</p> <h2>Native DICOM Model Format</h2>
+<p>The description of the Native DICOM Model format can be found in the DICOM standard, part 19 ('Application Hosting').</p> <h3>Bulk Data</h3>
+<p>Binary data, i.e. DICOM element values with Value Representations (VR) of OB or OW, as well as OD, OF, OL, OV and UN values are by default not written to the XML output because of their size. Instead, for each element, a new Universally Unique Identifier (UUID) is being generated and written as an attribute of a &lt;BulkData&gt; XML element. So far, there is no possibility to write an additional file to hold the binary data for each of the binary data chunks. This is not required by the standard, however, it might be useful for implementing an Application Hosting interface; thus this feature may be available in future versions of <b>dcm2xml</b>.</p>
+<p>In addition, Supplement 163 (Store Over the Web by Representational State Transfer Services) introduces a new &lt;InlineBinary&gt; XML element that allows for encoding binary data as Base64. Currently, the command line option <i>--encode-base64</i> enables this encoding for the following VRs: OB, OD, OF, OL, OV, OW and UN.</p> <h3>Known Issues</h3>
+<p>In addition to what is written in the above section on 'Bulk Data', there are further known issues with the current implementation of the Native DICOM Model format. For example, large element values with a VR other than OB, OD, OF, OL, OV, OW or UN are currently never written as bulk data, although it might be useful, e.g. for very long text elements (especially UT) or very long numeric fields (of various VRs).</p> <h2>NOTES</h2> <h3>Character Encoding</h3>
+<p>The XML character encoding is determined automatically from the DICOM attribute (0008,0005) 'Specific Character Set' using the following mapping:</p>
+
+<pre>ASCII         (ISO_IR 6)    =&gt;  &quot;UTF-8&quot;
+UTF-8         &quot;ISO_IR 192&quot;  =&gt;  &quot;UTF-8&quot;
+ISO Latin 1   &quot;ISO_IR 100&quot;  =&gt;  &quot;ISO-8859-1&quot;
+ISO Latin 2   &quot;ISO_IR 101&quot;  =&gt;  &quot;ISO-8859-2&quot;
+ISO Latin 3   &quot;ISO_IR 109&quot;  =&gt;  &quot;ISO-8859-3&quot;
+ISO Latin 4   &quot;ISO_IR 110&quot;  =&gt;  &quot;ISO-8859-4&quot;
+ISO Latin 5   &quot;ISO_IR 148&quot;  =&gt;  &quot;ISO-8859-9&quot;
+ISO Latin 9   &quot;ISO_IR 203&quot;  =&gt;  &quot;ISO-8859-15&quot;
+Cyrillic      &quot;ISO_IR 144&quot;  =&gt;  &quot;ISO-8859-5&quot;
+Arabic        &quot;ISO_IR 127&quot;  =&gt;  &quot;ISO-8859-6&quot;
+Greek         &quot;ISO_IR 126&quot;  =&gt;  &quot;ISO-8859-7&quot;
+Hebrew        &quot;ISO_IR 138&quot;  =&gt;  &quot;ISO-8859-8&quot;</pre>
+<p>If this DICOM attribute is missing in the input file, although needed, option <i>--charset-assume</i> can be used to specify an appropriate character set manually (using one of the DICOM defined terms). For reasons of backward compatibility with previous versions of this tool, the following terms are also supported and mapped automatically to the associated DICOM defined terms: latin-1, latin-2, latin-3, latin-4, latin-5, latin-9, cyrillic, arabic, greek, hebrew.</p>
+<p>Multiple character sets using code extension techniques are not supported. If needed, option <i>--convert-to-utf8</i> can be used to convert the DICOM file or data set to UTF-8 encoding prior to the conversion to XML format. This is also useful for DICOMDIR files where each directory record can have a different character set.</p>
+<p>If no mapping is defined and option <i>--convert-to-utf8</i> is not used, non-ASCII characters and those below #32 are stored as '&amp;#nnn;' where 'nnn' refers to the numeric character code. This might lead to invalid character entity references (such as '&amp;#27;' for ESC) and will cause most XML parsers to reject the document.</p> <h2>LOGGING</h2>
+<p>The level of logging output of the various command line tools and underlying libraries can be specified by the user. By default, only errors and warnings are written to the standard error stream. Using option <i>--verbose</i> also informational messages like processing details are reported. Option <i>--debug</i> can be used to get more details on the internal activity, e.g. for debugging purposes. Other logging levels can be selected using option <i>--log-level</i>. In <i>--quiet</i> mode only fatal errors are reported. In such very severe error events, the application will usually terminate. For more details on the different logging levels, see documentation of module 'oflog'.</p>
+<p>In case the logging output should be written to file (optionally with logfile rotation), to syslog (Unix) or the event log (Windows) option <i>--log-config</i> can be used. This configuration file also allows for directing only certain messages to a particular output stream and for filtering certain messages based on the module or application where they are generated. An example configuration file is provided in <i>&lt;etcdir&gt;/logger.cfg</i>.</p> <h2>COMMAND LINE</h2>
+<p>All command line tools use the following notation for parameters: square brackets enclose optional values (0-1), three trailing dots indicate that multiple values are allowed (1-n), a combination of both means 0 to n values.</p>
+<p>Command line options are distinguished from parameters by a leading '+' or '-' sign, respectively. Usually, order and position of command line options are arbitrary (i.e. they can appear anywhere). However, if options are mutually exclusive the rightmost appearance is used. This behavior conforms to the standard evaluation rules of common Unix shells.</p>
+<p>In addition, one or more command files can be specified using an '@' sign as a prefix to the filename (e.g. <i>@command.txt</i>). Such a command argument is replaced by the content of the corresponding text file (multiple whitespaces are treated as a single separator unless they appear between two quotation marks) prior to any further evaluation. Please note that a command file cannot contain another command file. This simple but effective approach allows one to summarize common combinations of options/parameters and avoids longish and confusing command lines (an example is provided in file <i>&lt;datadir&gt;/dumppat.txt</i>).</p> <h2>ENVIRONMENT</h2>
+<p>The <b>dcm2xml</b> utility will attempt to load DICOM data dictionaries specified in the <i>DCMDICTPATH</i> environment variable. By default, i.e. if the <i>DCMDICTPATH</i> environment variable is not set, the file <i>&lt;datadir&gt;/dicom.dic</i> will be loaded unless the dictionary is built into the application (default for Windows).</p>
+<p>The default behavior should be preferred and the <i>DCMDICTPATH</i> environment variable only used when alternative data dictionaries are required. The <i>DCMDICTPATH</i> environment variable has the same format as the Unix shell <i>PATH</i> variable in that a colon (':') separates entries. On Windows systems, a semicolon (';') is used as a separator. The data dictionary code will attempt to load each file specified in the <i>DCMDICTPATH</i> environment variable. It is an error if no data dictionary can be loaded.</p>
+<p>Depending on the command line options specified, the <b>dcm2xml</b> utility will attempt to load character set mapping tables. This happens when DCMTK was compiled with the oficonv library (which is the default) and the mapping tables are not built into the library (default when DCMTK uses shared libraries).</p>
+<p>The mapping table files are expected in DCMTK's <i>&lt;datadir&gt;</i>. The <i>DCMICONVPATH</i> environment variable can be used to specify a different location. If a different location is specified, those mapping tables also replace any built-in tables.</p> <h2>FILES</h2>
+<p><i>&lt;datadir&gt;/dcm2xml.dtd</i> - Document Type Definition (DTD) file</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-xml2dcm/">xml2dcm</a></b>(1), <b><a href="/docs/linux/man/1-dcmconv/">dcmconv</a></b>(1)</p> <h2>COPYRIGHT</h2>
+<p>Copyright (C) 2002-2025 by OFFIS e.V., Escherweg 2, 26121 Oldenburg, Germany.</p>

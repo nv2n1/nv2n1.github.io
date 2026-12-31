@@ -8,221 +8,317 @@ url: "/docs/linux/man/1-movescu/"
 description: "movescu – DICOM retrieve (C-MOVE) SCU"
 ---
 
-<p> movescu &#8211; DICOM retrieve (C-MOVE) SCU </p>
-<h2>SYNOPSIS</h2>
-<pre><code>
-movescu[options] peer port[dcmfile - in...]
-</code></pre>
-<h2>DESCRIPTION</h2>
-<p> The <code>movescu</code> application implements both an SCU for the Query/Retrieve Service Class and an SCP for the Storage Service Class. <code>movescu</code> supports retrieve functionality using the C-MOVE message. It sends query keys to an SCP and awaits responses. It will accept associations for the purpose of receiving images sent as a result of the C-MOVE request. The application can be used to test SCPs of the Query/Retrieve Service Class. The <code>movescu</code> application can initiate the transfer of images to a third party or can retrieve images to itself. Note that the use of the term &#8216;move&#8217; is a misnomer. The C-MOVE operation actually performs an image copy (no images will be deleted from the SCP).</p>
-<h2>PARAMETERS</h2>
-<pre>
-peer        hostname of DICOM peer
+<p>movescu – DICOM retrieve (C-MOVE) SCU</p>
+ <h2>SYNOPSIS</h2>
+<pre><code>movescu [options] peer port [dcmfile-in...]</code></pre><h2>DESCRIPTION</h2>
+<p>The <b>movescu</b> application implements both an SCU for the Query/Retrieve Service Class and an SCP for the Storage Service Class. <b>movescu</b> supports retrieve functionality using the C-MOVE message. It sends query keys to an SCP and awaits responses. It will accept associations for the purpose of receiving images sent as a result of the C-MOVE request. The application can be used to test SCPs of the Query/Retrieve Service Class. The <b>movescu</b> application can initiate the transfer of images to a third party or can retrieve images to itself. Note that the use of the term 'move' is a misnomer. The C-MOVE operation actually performs an image copy (no images will be deleted from the SCP).</p> <h2>PARAMETERS</h2>
+<pre>peer        hostname of DICOM peer
 port        tcp/ip port number of peer
-dcmfile-in  DICOM query file(s)
-</pre>
-<h2>OPTIONS</h2>
-<h3>general options</h3>
-<p>&#8211; h&#8211; help<br/>
-        print this help text and exit&#8211; version<br/>
-            print version information and exit&#8211; arguments<br/>
-                print expanded command line arguments &#8211;<br/>
-    q&#8211; quiet<br/>
-        quiet mode,<br/>
-    print no warnings and errors &#8211; v&#8211; verbose<br/>
-                                       verbose mode,<br/>
-    print processing details &#8211; d&#8211; debug<br/>
-                                   debug mode,<br/>
-    print debug information &#8211; ll&#8211; log &#8211; level[l] evel:string<br/>
-                                                       constant(fatal, error, warn, info, debug, trace)<br/>
-          use level l for the logger<br/>
-  -lc   --log-config  [f]ilename: string<br/>
-          use config file f for the logger</p>
-<h3>network options</h3>
-<p>override matching keys:<br/>
-  -k    --key  [k]ey: gggg,eeee=&#8221;str&#8221; or dictionary name=&#8221;str&#8221;<br/>
-          override matching key<br/>
-query information model:<br/>
-  -P    --patient<br/>
-          use patient root information model (default)<br/>
-  -S    --study<br/>
-          use study root information model<br/>
-  -O    --psonly<br/>
-          use patient/study only information model<br/>
-application entity titles:<br/>
-  -aet  --aetitle  [a]etitle: string<br/>
-          set my calling AE title (default: MOVESCU)<br/>
-  -aec  --call  [a]etitle: string<br/>
-          set called AE title of peer (default: ANY-SCP)<br/>
-  -aem  --move  [a]etitle: string<br/>
-          set move destination AE title (default: MOVESCU)<br/>
-preferred network transfer syntaxes (incoming associations):<br/>
-  +x=   --prefer-uncompr<br/>
-          prefer explicit VR local byte order (default)<br/>
-  +xe   --prefer-little<br/>
-          prefer explicit VR little endian TS<br/>
-  +xb   --prefer-big<br/>
-          prefer explicit VR big endian TS<br/>
-  +xs   --prefer-lossless<br/>
-          prefer default JPEG lossless TS<br/>
-  +xy   --prefer-jpeg8<br/>
-          prefer default JPEG lossy TS for 8 bit data<br/>
-  +xx   --prefer-jpeg12<br/>
-          prefer default JPEG lossy TS for 12 bit data<br/>
-  +xv   --prefer-j2k-lossless<br/>
-          prefer JPEG 2000 lossless TS<br/>
-  +xw   --prefer-j2k-lossy<br/>
-          prefer JPEG 2000 lossy TS<br/>
-  +xt   --prefer-jls-lossless<br/>
-          prefer JPEG-LS lossless TS<br/>
-  +xu   --prefer-jls-lossy<br/>
-          prefer JPEG-LS lossy TS<br/>
-  +xm   --prefer-mpeg2<br/>
-          prefer MPEG2 Main Profile @ Main Level TS<br/>
-  +xh   --prefer-mpeg2-high<br/>
-          prefer MPEG2 Main Profile @ High Level TS<br/>
-  +xr   --prefer-rle<br/>
-          prefer RLE lossless TS<br/>
-  +xd   --prefer-deflated<br/>
-          prefer deflated explicit VR little endian TS<br/>
-  +xi   --implicit<br/>
-          accept implicit VR little endian TS only<br/>
-  +xa   --accept-all<br/>
-          accept all supported transfer syntaxes<br/>
-proposed transmission transfer syntaxes (outgoing associations):<br/>
-  -x=   --propose-uncompr<br/>
-          propose all uncompressed TS, explicit VR<br/>
-          with local byte ordering first (default)<br/>
-  -xe   --propose-little<br/>
-          propose all uncompressed TS, explicit VR little endian first<br/>
-  -xb   --propose-big<br/>
-          propose all uncompressed TS, explicit VR big endian first<br/>
-  -xi   --propose-implicit<br/>
-          propose implicit VR little endian TS only<br/>
-network host access control (tcp wrapper):<br/>
-  -ac   --access-full<br/>
-          accept connections from any host (default)<br/>
-  +ac   --access-control<br/>
-          enforce host access control rules<br/>
-port for incoming network associations:<br/>
-        --no-port<br/>
-          no port for incoming associations (default)<br/>
-  +P    --port  [n]umber: integer<br/>
-          port number for incoming associations<br/>
-handling of illegal datasets following &#8216;pending&#8217; move responses:<br/>
-  -pi   --pending-ignore<br/>
-          assume no dataset present (default)<br/>
-  -pr   --pending-read<br/>
-          read and ignore dataset<br/>
-other network options:<br/>
-  -to   --timeout  [s]econds: integer (default: unlimited)<br/>
-          timeout for connection requests<br/>
-  -ta   --acse-timeout  [s]econds: integer (default: 30)<br/>
-          timeout for ACSE messages<br/>
-  -td   --dimse-timeout  [s]econds: integer (default: unlimited)<br/>
-          timeout for DIMSE messages<br/>
-  -pdu  --max-pdu  [n]umber of bytes: integer (4096..131072)<br/>
-          set max receive pdu to n bytes (default: 16384)<br/>
-  -dhl  --disable-host-lookup<br/>
-          disable hostname lookup<br/>
-        --repeat  [n]umber: integer<br/>
-          repeat n times<br/>
-        --abort<br/>
-          abort association instead of releasing it<br/>
-        --ignore<br/>
-          ignore store data, receive but do not store<br/>
-        --cancel  [n]umber: integer<br/>
-          cancel after n responses (default: never)<br/>
-  -up   --uid-padding<br/>
-          silently correct space-padded UIDs</p>
-<h3>output options</h3>
-<p>general:<br/>
-  -od   --output-directory  [d]irectory: string (default: &#8220;.&#8221;)<br/>
-          write received objects to existing directory d<br/>
-bit preserving mode:<br/>
-  -B    --normal<br/>
-          allow implicit format conversions (default)<br/>
-  +B    --bit-preserving<br/>
-          write data exactly as read<br/>
-output file format:<br/>
-  +F    --write-file<br/>
-          write file format (default)<br/>
-  -F    --write-dataset<br/>
-          write data set without file meta information<br/>
-output transfer syntax<br/>
-(not with --bit-preserving or compressed transmission):<br/>
-  +t=   --write-xfer-same<br/>
-          write with same TS as input (default)<br/>
-  +te   --write-xfer-little<br/>
-          write with explicit VR little endian TS<br/>
-  +tb   --write-xfer-big<br/>
-          write with explicit VR big endian TS<br/>
-  +ti   --write-xfer-implicit<br/>
-          write with implicit VR little endian TS<br/>
-  +td   --write-xfer-deflated<br/>
-          write with deflated explicit VR little endian TS<br/>
-post-1993 value representations (not with --bit-preserving):<br/>
-  +u    --enable-new-vr<br/>
-          enable support for new VRs (UN/UT) (default)<br/>
-  -u    --disable-new-vr<br/>
-          disable support for new VRs, convert to OB<br/>
-group length encoding (not with --bit-preserving):<br/>
-  +g=   --group-length-recalc<br/>
-          recalculate group lengths if present (default)<br/>
-  +g    --group-length-create<br/>
-          always write with group length elements<br/>
-  -g    --group-length-remove<br/>
-          always write without group length elements<br/>
-length encoding in sequences and items (not with --bit-preserving):<br/>
-  +e    --length-explicit<br/>
-          write with explicit lengths (default)<br/>
-  -e    --length-undefined<br/>
-          write with undefined lengths<br/>
-data set trailing padding<br/>
-(not with --write-dataset or --bit-preserving):<br/>
-  -p    --padding-off<br/>
-          no padding (default)<br/>
-  +p    --padding-create  [f]ile-pad [i]tem-pad: integer<br/>
-          align file on multiple of f bytes and items on<br/>
-          multiple of i bytes<br/>
-deflate compression level (only with --write-xfer-deflated/same):<br/>
-  +cl   --compression-level  [l]evel: integer (default: 6)<br/>
-          0=uncompressed, 1=fastest, 9=best compression</p>
-<h2>NOTES</h2>
-<p> Each file supplied on the command line will be sent to the SCP as part of a C-MOVE request. The query file must be a valid DICOM data set containing the dataset part of a C-MOVE-RQ message. The query file could, for instance, be created with the <code>dump2dcm</code> utility from a script like the following example: </p>
-<p>#request all images for the patient with ID = PAT001<br/>
-(0008, 0052) CS[PATIENT] #QueryRetrieveLevel(0010, 0020) LO[PAT001] #PatientID</p>
-<p> Individual attributes of each file sent can be modified or supplemented using the &#8216;-k key&#8217; option. For example the command: </p>
-<pre>
-movescu -k 0010,0020=PAT002 caesar 5678 patqry.dcm
-</pre>
-<p> will, when sent to the SCP caesar at TCP/IP port 5678, cause any PatientID attribute in patqry.dcm to have the value &#8216;PAT002&#8217;. If such an attribute is present it will be replaced, if absent it will be inserted. The <i>-k</i> option can be present more than once. The value part (after the &#8216;=&#8217;) may be absent causing the attribute to be sent with zero length. It is not possible to replace or insert attributes within sequences using the <i>-k</i> option. </p>
-<p> If no file is specified on the command line, the query must be specified completely with one or more &#8216;-k key&#8217; options. </p>
-<p> For all uses of <code>movescu</code>, the SCP must be configured to &#8216;know&#8217; about the AE title where the images are to be transmitted. This is required since the C-MOVE request only contains the AE Title of the target and the SCP must be able to convert this AE Title into TCP/IP address and port number in order to actually send the images over a separate association. </p>
-<p> The C-MOVE operation of the Query/Retrieve Service Class is able retrieve images or to initiate a copy of images to a third party.</p>
-<h3>Known Problems</h3>
-<p> <code>movescu</code> is intended to be used as a testing tool for DICOM software developers. The query keys file must be created by hand based upon the contents of the SCP. </p>
-<p> Even when using a third-party move it may be necessary to set the TCP/IP port number to a reasonable value (via the <i>--port</i> option). Per default, port number 104 is used which is a restricted port on many systems. <code>movescu</code> always tries to listen for incoming associations. </p>
-<p> The <code>movescu</code> application makes no attempt to prevent incorrect queries. In particular, the query keys of a C-MOVE request should only contain the QueryRetrieveLevel attribute and one or more of the so-called &#8216;unique key attributes&#8217; (PatientID, StudyInstanceUID, SeriesInstanceUID and SOPInstanceUID).</p>
-<h3>DICOM Conformance</h3>
-<h3>SCU Conformance</h3>
-<p> The <code>movescu</code> application supports the following SOP Classes as an SCU: </p>
-<pre>
-MOVEPatientRootQueryRetrieveInformationModel         1.2.840.10008.5.1.4.1.2.1.2
+dcmfile-in  DICOM query file(s)</pre> <h2>OPTIONS</h2> <h3>general options</h3>
+<pre>  -h    --help
+          print this help text and exit
+        --version
+          print version information and exit
+        --arguments
+          print expanded command line arguments
+  -q    --quiet
+          quiet mode, print no warnings and errors
+  -v    --verbose
+          verbose mode, print processing details
+  -d    --debug
+          debug mode, print debug information
+  -ll   --log-level  [l]evel: string constant
+          (fatal, error, warn, info, debug, trace)
+          use level l for the logger
+  -lc   --log-config  [f]ilename: string
+          use config file f for the logger</pre> <h3>network options</h3>
+<pre>IP protocol version:
+  -i4   --ipv4
+          use IPv4 only (default)
+  -i6   --ipv6
+          use IPv6 only
+  -i0   --ip-auto
+          use IPv6/IPv4 dual stack
+override matching keys:
+  -k    --key  [k]ey: gggg,eeee=&quot;str&quot; or dictionary name=&quot;str&quot;
+          override matching key
+query information model:
+  -P    --patient
+          use patient root information model (default)
+  -S    --study
+          use study root information model
+  -O    --psonly
+          use patient/study only information model
+application entity titles:
+  -aet  --aetitle  [a]etitle: string
+          set my calling AE title (default: MOVESCU)
+  -aec  --call  [a]etitle: string
+          set called AE title of peer (default: ANY-SCP)
+  -aem  --move  [a]etitle: string
+          set move destination AE title (default: MOVESCU)
+preferred network transfer syntaxes (incoming associations):
+  +x=   --prefer-uncompr
+          prefer explicit VR local byte order (default)
+  +xe   --prefer-little
+          prefer explicit VR little endian TS
+  +xb   --prefer-big
+          prefer explicit VR big endian TS
+  +xs   --prefer-lossless
+          prefer default JPEG lossless TS
+  +xy   --prefer-jpeg8
+          prefer default JPEG lossy TS for 8 bit data
+  +xx   --prefer-jpeg12
+          prefer default JPEG lossy TS for 12 bit data
+  +xv   --prefer-j2k-lossless
+          prefer JPEG 2000 lossless TS
+  +xw   --prefer-j2k-lossy
+          prefer JPEG 2000 lossy TS
+  +xt   --prefer-jls-lossless
+          prefer JPEG-LS lossless TS
+  +xu   --prefer-jls-lossy
+          prefer JPEG-LS lossy TS
+  +xm   --prefer-mpeg2
+          prefer MPEG2 Main Profile @ Main Level TS
+  +xh   --prefer-mpeg2-high
+          prefer MPEG2 Main Profile @ High Level TS
+  +xn   --prefer-mpeg4
+          prefer MPEG4 AVC/H.264 High Profile / Level 4.1 TS
+  +xl   --prefer-mpeg4-bd
+          prefer MPEG4 AVC/H.264 BD-compatible HP / Level 4.1 TS
+  +x2   --prefer-mpeg4-2-2d
+          prefer MPEG4 AVC/H.264 HP / Level 4.2 TS for 2D Videos
+  +x3   --prefer-mpeg4-2-3d
+          prefer MPEG4 AVC/H.264 HP / Level 4.2 TS for 3D Videos
+  +xo   --prefer-mpeg4-2-st
+          prefer MPEG4 AVC/H.264 Stereo HP / Level 4.2 TS
+  +x4   --prefer-hevc
+          prefer HEVC/H.265 Main Profile / Level 5.1 TS
+  +x5   --prefer-hevc10
+          prefer HEVC/H.265 Main Profile / Level 5.1 TS
+  +xr   --prefer-rle
+          prefer RLE lossless TS
+  +xd   --prefer-deflated
+          prefer deflated explicit VR little endian TS
+  +xi   --implicit
+          accept implicit VR little endian TS only
+  +xa   --accept-all
+          accept all supported transfer syntaxes
+proposed transmission transfer syntaxes (outgoing associations):
+  -x=   --propose-uncompr
+          propose all uncompressed TS, explicit VR
+          with local byte ordering first (default)
+  -xe   --propose-little
+          propose all uncompressed TS, explicit VR little endian first
+  -xb   --propose-big
+          propose all uncompressed TS, explicit VR big endian first
+  -xd   --propose-deflated
+          propose deflated explicit VR little endian TS
+          and all uncompressed transfer syntaxes
+  -xi   --propose-implicit
+          propose implicit VR little endian TS only
+network host access control (tcp wrapper):
+  -ac   --access-full
+          accept connections from any host (default)
+  +ac   --access-control
+          enforce host access control rules
+port for incoming network associations:
+        --no-port
+          no port for incoming associations (default)
+  +P    --port  [n]umber: integer
+          port number for incoming associations
+handling of illegal datasets following 'pending' move responses:
+  -pi   --pending-ignore
+          assume no dataset present (default)
+  -pr   --pending-read
+          read and ignore dataset
+other network options:
+  -to   --timeout  [s]econds: integer (default: unlimited)
+          timeout for connection requests
+  -ta   --acse-timeout  [s]econds: integer (default: 30)
+          timeout for ACSE messages
+  -td   --dimse-timeout  [s]econds: integer (default: unlimited)
+          timeout for DIMSE messages
+  -pdu  --max-pdu  [n]umber of bytes: integer (4096..131072)
+          set max receive pdu to n bytes (default: 16384)
+  -dhl  --disable-host-lookup
+          disable hostname lookup
+        --repeat  [n]umber: integer
+          repeat n times
+        --abort
+          abort association instead of releasing it
+        --ignore
+          ignore store data, receive but do not store
+        --cancel  [n]umber: integer
+          cancel after n responses (default: never)
+  -up   --uid-padding
+          silently correct space-padded UIDs</pre> <h3>transport layer security (TLS) options</h3>
+<pre>transport protocol stack:
+  -tls  --disable-tls
+          use normal TCP/IP connection (default)
+  +tls  --enable-tls  [p]rivate key file, [c]ertificate file: string
+          use authenticated secure TLS connection
+private key password (only with --enable-tls):
+  +ps   --std-passwd
+          prompt user to type password on stdin (default)
+  +pw   --use-passwd  [p]assword: string
+          use specified password
+  -pw   --null-passwd
+          use empty string as password
+key and certificate file format:
+  -pem  --pem-keys
+          read keys and certificates as PEM file (default)
+  -der  --der-keys
+          read keys and certificates as DER file
+certification authority:
+  +cf   --add-cert-file  [f]ilename: string
+          add certificate file to list of certificates
+  +cd   --add-cert-dir  [d]irectory: string
+          add certificates in d to list of certificates
+  +crl  --add-crl-file  [f]ilename: string
+          add certificate revocation list file
+          (implies --enable-crl-vfy)
+  +crv  --enable-crl-vfy
+          enable leaf CRL verification
+  +cra  --enable-crl-all
+          enable full chain CRL verification
+security profile:
+  +ph   --list-profiles
+          list supported TLS profiles and exit
+  +pg   --profile-8996
+          BCP 195 RFC 8996 TLS Profile (default)
+  +pm   --profile-8996-mod
+          Modified BCP 195 RFC 8996 TLS Profile
+          # only available if underlying TLS library supports
+          # all TLS features required for this profile
+  +py   --profile-bcp195-nd
+          Non-downgrading BCP 195 TLS Profile (retired)
+  +px   --profile-bcp195
+          BCP 195 TLS Profile (retired)
+  +pz   --profile-bcp195-ex
+          Extended BCP 195 TLS Profile (retired)
+  +pb   --profile-basic
+          Basic TLS Secure Transport Connection Profile (retired)
+          # only available if underlying TLS library supports 3DES
+  +pa   --profile-aes
+          AES TLS Secure Transport Connection Profile (retired)
+  +pn   --profile-null
+          Authenticated unencrypted communication
+          (retired, was used in IHE ATNA)
+ciphersuite:
+  +cc   --list-ciphers
+          list supported TLS ciphersuites and exit
+  +cs   --cipher  [c]iphersuite name: string
+          add ciphersuite to list of negotiated suites
+  +dp   --dhparam  [f]ilename: string
+          read DH parameters for DH/DSS ciphersuites
+server name indication:
+        --no-sni
+          do not use SNI (default)
+        --expect-sni  [s]erver name: string
+          expect requests for server name s
+pseudo random generator:
+  +rs   --seed  [f]ilename: string
+          seed random generator with contents of f
+  +ws   --write-seed
+          write back modified seed (only with --seed)
+  +wf   --write-seed-file  [f]ilename: string (only with --seed)
+          write modified seed to file f
+peer authentication:
+  -rc   --require-peer-cert
+          verify peer certificate, fail if absent (default)
+  -vc   --verify-peer-cert
+          verify peer certificate if present
+  -ic   --ignore-peer-cert
+          don't verify peer certificate</pre> <h3>output options</h3>
+<pre>general:
+  -od   --output-directory  [d]irectory: string (default: &quot;.&quot;)
+          write received objects to existing directory d
+bit preserving mode:
+  -B    --normal
+          allow implicit format conversions (default)
+  +B    --bit-preserving
+          write data exactly as read
+output file format:
+  +F    --write-file
+          write file format (default)
+  -F    --write-dataset
+          write data set without file meta information
+output transfer syntax
+(not with --bit-preserving or compressed transmission):
+  +t=   --write-xfer-same
+          write with same TS as input (default)
+  +te   --write-xfer-little
+          write with explicit VR little endian TS
+  +tb   --write-xfer-big
+          write with explicit VR big endian TS
+  +ti   --write-xfer-implicit
+          write with implicit VR little endian TS
+  +td   --write-xfer-deflated
+          write with deflated explicit VR little endian TS
+post-1993 value representations (not with --bit-preserving):
+  +u    --enable-new-vr
+          enable support for new VRs (UN/UT) (default)
+  -u    --disable-new-vr
+          disable support for new VRs, convert to OB
+group length encoding (not with --bit-preserving):
+  +g=   --group-length-recalc
+          recalculate group lengths if present (default)
+  +g    --group-length-create
+          always write with group length elements
+  -g    --group-length-remove
+          always write without group length elements
+length encoding in sequences and items (not with --bit-preserving):
+  +e    --length-explicit
+          write with explicit lengths (default)
+  -e    --length-undefined
+          write with undefined lengths
+data set trailing padding
+(not with --write-dataset or --bit-preserving):
+  -p    --padding-off
+          no padding (default)
+  +p    --padding-create  [f]ile-pad [i]tem-pad: integer
+          align file on multiple of f bytes and items on
+          multiple of i bytes
+deflate compression level
+(only with --propose-deflated or --write-xfer-deflated/same):
+  +cl   --compression-level  [l]evel: integer (default: 6)
+          0=uncompressed, 1=fastest, 9=best compression</pre> <h2>NOTES</h2>
+<p>Each file supplied on the command line will be sent to the SCP as part of a C-MOVE request. The query file must be a valid DICOM data set containing the dataset part of a C-MOVE-RQ message. The query file could, for instance, be created with the <b>dump2dcm</b> utility from a script like the following example:</p>
+
+<pre># request all images for the patient with ID=PAT001
+(0008,0052) CS [PATIENT]     # QueryRetrieveLevel
+(0010,0020) LO [PAT001]      # PatientID</pre>
+<p>Individual attributes of each file sent can be modified or supplemented using the <i>-k</i> (or <i>--key</i>) option. For example the command:</p>
+
+<pre>movescu -k 0010,0020=PAT002 caesar 5678 patqry.dcm</pre>
+<p>will, when sent to the SCP caesar at TCP/IP port 5678, cause any PatientID attribute in patqry.dcm to have the value 'PAT002'. If such an attribute is present it will be replaced, if absent it will be inserted. The <i>-k</i> option can be present more than once. The value part (after the '=') may be absent causing the attribute to be sent with zero length. It is not possible to replace or insert attributes within sequences using the <i>-k</i> option.</p>
+<p>If no file is specified on the command line, the query must be specified completely with one or more <i>-k</i> options. If multiple query files are provided, <b>movescu</b> will send multiple C-MOVE requests to the SCP.</p>
+<p>For all uses of <b>movescu</b>, the SCP must be configured to 'know' about the AE title where the images are to be transmitted. This is required since the C-MOVE request only contains the AE Title of the target and the SCP must be able to convert this AE Title into TCP/IP address and port number in order to actually send the images over a separate association.</p>
+<p>The C-MOVE operation of the Query/Retrieve Service Class is able retrieve images (when option <i>--port</i> is used) or to initiate a copy of images to a third party.</p> <h3>Known Problems</h3>
+<p><b>movescu</b> is intended to be used as a testing tool for DICOM software developers. The query keys file must be created by hand based upon the contents of the SCP.</p>
+<p>The <b>movescu</b> application makes no attempt to prevent incorrect queries. In particular, the query keys of a C-MOVE request should only contain the QueryRetrieveLevel attribute and one or more of the so-called 'unique key attributes' (PatientID, StudyInstanceUID, SeriesInstanceUID and SOPInstanceUID).</p>
+<p>In case the storage client does not end the connection while <b>movescu</b> is playing the role of the storage server (i. e. the <i>--port</i> is used) but the client instead expects <b>movescu</b> to close down the storage connection, <b>movescu</b> will wait infinitely. In that case <b>movescu</b> will neither close the association that was used to issue the C-MOVE request to the C-MOVE server.</p> <h3>DICOM Conformance</h3> <h3>SCU Conformance</h3>
+<p>The <b>movescu</b> application supports the following SOP Classes as an SCU:</p>
+
+<pre>MOVEPatientRootQueryRetrieveInformationModel         1.2.840.10008.5.1.4.1.2.1.2
 MOVEStudyRootQueryRetrieveInformationModel           1.2.840.10008.5.1.4.1.2.2.2
-MOVEPatientStudyOnlyQueryRetrieveInformationModel    1.2.840.10008.5.1.4.1.2.3.2
-</pre>
-<p> The <code>movescu</code> application will propose presentation contexts for one of the abovementioned supported SOP Classes depending on command line options (<i>-P</i>, <i>-S</i>, or <i>-O</i>). Each proposed presentation context will propose the transfer syntaxes: </p>
-<pre>
-LittleEndianImplicitTransferSyntax                   1.2.840.10008.1.2
+MOVEPatientStudyOnlyQueryRetrieveInformationModel    1.2.840.10008.5.1.4.1.2.3.2</pre>
+<p>The <b>movescu</b> application will propose presentation contexts for one of the abovementioned supported SOP Classes depending on the command line options (<i>-P</i>, <i>-S</i>, or <i>-O</i>). It will also propose the corresponding SOP Class from the following list, although it is not really used (this is a relict of the RSNA'93 demonstration):</p>
+
+<pre>FINDPatientRootQueryRetrieveInformationModel         1.2.840.10008.5.1.4.1.2.1.1
+FINDStudyRootQueryRetrieveInformationModel           1.2.840.10008.5.1.4.1.2.2.1
+FINDPatientStudyOnlyQueryRetrieveInformationModel    1.2.840.10008.5.1.4.1.2.3.1</pre>
+<p>For outgoing associations, the following transfer syntaxes are supported:</p>
+
+<pre>LittleEndianImplicitTransferSyntax                   1.2.840.10008.1.2
 LittleEndianExplicitTransferSyntax                   1.2.840.10008.1.2.1
-BigEndianExplicitTransferSyntax                      1.2.840.10008.1.2.2
-</pre>
-<p> This behaviour can be changed with the <i>--propose</i> options.</p>
-<h3>SCP Conformance</h3>
-<p> The <code>movescu</code> application supports the following SOP Classes as an SCP: </p>
-<pre>
-VerificationSOPClass                                 1.2.840.10008.1.1
+DeflatedExplicitVRLittleEndianTransferSyntax         1.2.840.10008.1.2.1.99 (*)
+BigEndianExplicitTransferSyntax                      1.2.840.10008.1.2.2</pre>
+<p>(*) if compiled with zlib support enabled (see <i>--version</i> output)</p>
+<p>Which transfer syntaxes are actually proposed in what order, can be specified with the <i>--propose</i> options.</p> <h3>SCP Conformance</h3>
+<p>The <b>movescu</b> application supports the following SOP Classes as an SCP:</p>
+
+<pre>VerificationSOPClass                                 1.2.840.10008.1.1
 RETIRED_StoredPrintStorage                           1.2.840.10008.5.1.1.27
 RETIRED_HardcopyGrayscaleImageStorage                1.2.840.10008.5.1.1.29
 RETIRED_HardcopyColorImageStorage                    1.2.840.10008.5.1.1.30
@@ -235,16 +331,19 @@ DigitalIntraOralXRayImageStorageForPresentation      1.2.840.10008.5.1.4.1.1.1.3
 DigitalIntraOralXRayImageStorageForProcessing        1.2.840.10008.5.1.4.1.1.1.3.1
 CTImageStorage                                       1.2.840.10008.5.1.4.1.1.2
 EnhancedCTImageStorage                               1.2.840.10008.5.1.4.1.1.2.1
+LegacyConvertedEnhancedCTImageStorage                1.2.840.10008.5.1.4.1.1.2.2
 RETIRED_UltrasoundMultiframeImageStorage             1.2.840.10008.5.1.4.1.1.3
 UltrasoundMultiframeImageStorage                     1.2.840.10008.5.1.4.1.1.3.1
 MRImageStorage                                       1.2.840.10008.5.1.4.1.1.4
 EnhancedMRImageStorage                               1.2.840.10008.5.1.4.1.1.4.1
 MRSpectroscopyStorage                                1.2.840.10008.5.1.4.1.1.4.2
 EnhancedMRColorImageStorage                          1.2.840.10008.5.1.4.1.1.4.3
+LegacyConvertedEnhancedMRImageStorage                1.2.840.10008.5.1.4.1.1.4.4
 RETIRED_NuclearMedicineImageStorage                  1.2.840.10008.5.1.4.1.1.5
 RETIRED_UltrasoundImageStorage                       1.2.840.10008.5.1.4.1.1.6
 UltrasoundImageStorage                               1.2.840.10008.5.1.4.1.1.6.1
 EnhancedUSVolumeStorage                              1.2.840.10008.5.1.4.1.1.6.2
+PhotoacousticImageStorage                            1.2.840.10008.5.1.4.1.1.6.3
 SecondaryCaptureImageStorage                         1.2.840.10008.5.1.4.1.1.7
 MultiframeSingleBitSecondaryCaptureImageStorage      1.2.840.10008.5.1.4.1.1.7.1
 MultiframeGrayscaleByteSecondaryCaptureImageStorage  1.2.840.10008.5.1.4.1.1.7.2
@@ -256,12 +355,21 @@ DRAFT_WaveformStorage                                1.2.840.10008.5.1.4.1.1.9.1
 TwelveLeadECGWaveformStorage                         1.2.840.10008.5.1.4.1.1.9.1.1
 GeneralECGWaveformStorage                            1.2.840.10008.5.1.4.1.1.9.1.2
 AmbulatoryECGWaveformStorage                         1.2.840.10008.5.1.4.1.1.9.1.3
+General32BitECGWaveformStorage                       1.2.840.10008.5.1.4.1.1.9.1.4
 HemodynamicWaveformStorage                           1.2.840.10008.5.1.4.1.1.9.2.1
 CardiacElectrophysiologyWaveformStorage              1.2.840.10008.5.1.4.1.1.9.3.1
 BasicVoiceAudioWaveformStorage                       1.2.840.10008.5.1.4.1.1.9.4.1
 GeneralAudioWaveformStorage                          1.2.840.10008.5.1.4.1.1.9.4.2
 ArterialPulseWaveformStorage                         1.2.840.10008.5.1.4.1.1.9.5.1
 RespiratoryWaveformStorage                           1.2.840.10008.5.1.4.1.1.9.6.1
+MultichannelRespiratoryWaveformStorage               1.2.840.10008.5.1.4.1.1.9.6.2
+RoutineScalpElectroencephalogramWaveformStorage      1.2.840.10008.5.1.4.1.1.9.7.1
+ElectromyogramWaveformStorage                        1.2.840.10008.5.1.4.1.1.9.7.2
+ElectrooculogramWaveformStorage                      1.2.840.10008.5.1.4.1.1.9.7.3
+SleepElectroencephalogramWaveformStorage             1.2.840.10008.5.1.4.1.1.9.7.4
+BodyPositionWaveformStorage                          1.2.840.10008.5.1.4.1.1.9.8.1
+WaveformPresentationStateStorage                     1.2.840.10008.5.1.4.1.1.9.100.1
+WaveformAcquisitionPresentationStateStorage          1.2.840.10008.5.1.4.1.1.9.100.2
 RETIRED_StandaloneModalityLUTStorage                 1.2.840.10008.5.1.4.1.1.10
 RETIRED_StandaloneVOILUTStorage                      1.2.840.10008.5.1.4.1.1.11
 GrayscaleSoftcopyPresentationStateStorage            1.2.840.10008.5.1.4.1.1.11.1
@@ -269,22 +377,39 @@ ColorSoftcopyPresentationStateStorage                1.2.840.10008.5.1.4.1.1.11.
 PseudoColorSoftcopyPresentationStateStorage          1.2.840.10008.5.1.4.1.1.11.3
 BlendingSoftcopyPresentationStateStorage             1.2.840.10008.5.1.4.1.1.11.4
 XAXRFGrayscaleSoftcopyPresentationStateStorage       1.2.840.10008.5.1.4.1.1.11.5
+GrayscalePlanarMPRVolumetricPresentationStateStorage 1.2.840.10008.5.1.4.1.1.11.6
+CompositingPlanarMPRVolumetricPresent.StateStorage   1.2.840.10008.5.1.4.1.1.11.7
+AdvancedBlendingPresentationStateStorage             1.2.840.10008.5.1.4.1.1.11.8
+VolumeRenderingVolumetricPresentationStateStorage    1.2.840.10008.5.1.4.1.1.11.9
+SegmentedVolumeRenderingVolumetricPres.StateStorage  1.2.840.10008.5.1.4.1.1.11.10
+MultipleVolumeRenderingVolumetricPres.StateStorage   1.2.840.10008.5.1.4.1.1.11.11
+VariableModalityLUTSoftcopyPresentationStateStorage  1.2.840.10008.5.1.4.1.1.11.12
 XRayAngiographicImageStorage                         1.2.840.10008.5.1.4.1.1.12.1
 EnhancedXAImageStorage                               1.2.840.10008.5.1.4.1.1.12.1.1
 XRayRadiofluoroscopicImageStorage                    1.2.840.10008.5.1.4.1.1.12.2
 EnhancedXRFImageStorage                              1.2.840.10008.5.1.4.1.1.12.2.1
+RETIRED_XRayAngiographicBiPlaneImageStorage          1.2.840.10008.5.1.4.1.1.12.3
 XRay3DAngiographicImageStorage                       1.2.840.10008.5.1.4.1.1.13.1.1
 XRay3DCraniofacialImageStorage                       1.2.840.10008.5.1.4.1.1.13.1.2
 BreastTomosynthesisImageStorage                      1.2.840.10008.5.1.4.1.1.13.1.3
-RETIRED_XRayAngiographicBiPlaneImageStorage          1.2.840.10008.5.1.4.1.1.12.3
+BreastProjectionXRayImageStorageForPresentation      1.2.840.10008.5.1.4.1.1.13.1.4
+BreastProjectionXRayImageStorageForProcessing        1.2.840.10008.5.1.4.1.1.13.1.5
+IntravascularOpt.Coh.Tom.ImageStorageForPresentation 1.2.840.10008.5.1.4.1.1.14.1
+IntravascularOpt.Coh.Tom.ImageStorageForProcessing   1.2.840.10008.5.1.4.1.1.14.2
 NuclearMedicineImageStorage                          1.2.840.10008.5.1.4.1.1.20
+ParametricMapStorage                                 1.2.840.10008.5.1.4.1.1.30
 RawDataStorage                                       1.2.840.10008.5.1.4.1.1.66
 SpatialRegistrationStorage                           1.2.840.10008.5.1.4.1.1.66.1
 SpatialFiducialsStorage                              1.2.840.10008.5.1.4.1.1.66.2
 DeformableSpatialRegistrationStorage                 1.2.840.10008.5.1.4.1.1.66.3
 SegmentationStorage                                  1.2.840.10008.5.1.4.1.1.66.4
 SurfaceSegmentationStorage                           1.2.840.10008.5.1.4.1.1.66.5
+TractographyResultsStorage                           1.2.840.10008.5.1.4.1.1.66.6
+LabelMapSegmentationStorage                          1.2.840.10008.5.1.4.1.1.66.7
+HeightMapSegmentationStorage                         1.2.840.10008.5.1.4.1.1.66.8
 RealWorldValueMappingStorage                         1.2.840.10008.5.1.4.1.1.67
+SurfaceScanMeshStorage                               1.2.840.10008.5.1.4.1.1.68.1
+SurfaceScanPointCloudStorage                         1.2.840.10008.5.1.4.1.1.68.2
 RETIRED_VLImageStorage                               1.2.840.10008.5.1.4.1.1.77.1
 VLEndoscopicImageStorage                             1.2.840.10008.5.1.4.1.1.77.1.1
 VideoEndoscopicImageStorage                          1.2.840.10008.5.1.4.1.1.77.1.1.1
@@ -297,8 +422,15 @@ OphthalmicPhotography8BitImageStorage                1.2.840.10008.5.1.4.1.1.77.
 OphthalmicPhotography16BitImageStorage               1.2.840.10008.5.1.4.1.1.77.1.5.2
 StereometricRelationshipStorage                      1.2.840.10008.5.1.4.1.1.77.1.5.3
 OphthalmicTomographyImageStorage                     1.2.840.10008.5.1.4.1.1.77.1.5.4
+WideFieldOphthalmicPhoto.Stereogr.Proj.ImageStorage  1.2.840.10008.5.1.4.1.1.77.1.5.5
+WideFieldOphthalmicPhotogr.3DCoordinatesImageStorage 1.2.840.10008.5.1.4.1.1.77.1.5.6
+OphthalmicOpticalCoherenceTomogr.EnFaceImageStorage  1.2.840.10008.5.1.4.1.1.77.1.5.7
+OphthalmicOpticalCoh.Tomogr.BscanVolumeAnalysisStor. 1.2.840.10008.5.1.4.1.1.77.1.5.8
 VLWholeSlideMicroscopyImageStorage                   1.2.840.10008.5.1.4.1.1.77.1.6
-RETIRED_VLMultiFrameImageStorage                     1.2.840.10008.5.1.4.1.1.77.2
+DermoscopicPhotographyImageStorage                   1.2.840.10008.5.1.4.1.1.77.1.7
+ConfocalMicroscopyImageStorage                       1.2.840.10008.5.1.4.1.1.77.1.8
+ConfocalMicroscopyTiledPyramidalImageStorage         1.2.840.10008.5.1.4.1.1.77.1.9
+RETIRED_VLMultiframeImageStorage                     1.2.840.10008.5.1.4.1.1.77.2
 LensometryMeasurementsStorage                        1.2.840.10008.5.1.4.1.1.78.1
 AutorefractionMeasurementsStorage                    1.2.840.10008.5.1.4.1.1.78.2
 KeratometryMeasurementsStorage                       1.2.840.10008.5.1.4.1.1.78.3
@@ -309,6 +441,8 @@ OphthalmicAxialMeasurementsStorage                   1.2.840.10008.5.1.4.1.1.78.
 IntraocularLensCalculationsStorage                   1.2.840.10008.5.1.4.1.1.78.8
 MacularGridThicknessAndVolumeReportStorage           1.2.840.10008.5.1.4.1.1.79.1
 OphthalmicVisualFieldStaticPerimetryMeasurementsSt.  1.2.840.10008.5.1.4.1.1.80.1
+OphthalmicThicknessMapStorage                        1.2.840.10008.5.1.4.1.1.81.1
+CornealTopographyMapStorage                          1.2.840.10008.5.1.4.1.1.82.1
 DRAFT_SRTextStorage                                  1.2.840.10008.5.1.4.1.1.88.1
 DRAFT_SRAudioStorage                                 1.2.840.10008.5.1.4.1.1.88.2
 DRAFT_SRDetailStorage                                1.2.840.10008.5.1.4.1.1.88.3
@@ -316,19 +450,37 @@ DRAFT_SRComprehensiveStorage                         1.2.840.10008.5.1.4.1.1.88.
 BasicTextSRStorage                                   1.2.840.10008.5.1.4.1.1.88.11
 EnhancedSRStorage                                    1.2.840.10008.5.1.4.1.1.88.22
 ComprehensiveSRStorage                               1.2.840.10008.5.1.4.1.1.88.33
+Comprehensive3DSRStorage                             1.2.840.10008.5.1.4.1.1.88.34
+ExtensibleSRStorage                                  1.2.840.10008.5.1.4.1.1.88.35
 ProcedureLogStorage                                  1.2.840.10008.5.1.4.1.1.88.40
 MammographyCADSRStorage                              1.2.840.10008.5.1.4.1.1.88.50
 KeyObjectSelectionDocumentStorage                    1.2.840.10008.5.1.4.1.1.88.59
 ChestCADSRStorage                                    1.2.840.10008.5.1.4.1.1.88.65
 XRayRadiationDoseSRStorage                           1.2.840.10008.5.1.4.1.1.88.67
+RadiopharmaceuticalRadiationDoseSRStorage            1.2.840.10008.5.1.4.1.1.88.68
 ColonCADSRStorage                                    1.2.840.10008.5.1.4.1.1.88.69
-ImplantationPlanSRDocumentStorage                    1.2.840.10008.5.1.4.1.1.88.70
+ImplantationPlanSRStorage                            1.2.840.10008.5.1.4.1.1.88.70
+AcquisitionContextSRStorage                          1.2.840.10008.5.1.4.1.1.88.71
+SimplifiedAdultEchoSRStorage                         1.2.840.10008.5.1.4.1.1.88.72
+PatientRadiationDoseSRStorage                        1.2.840.10008.5.1.4.1.1.88.73
+PlannedImagingAgentAdministrationSRStorage           1.2.840.10008.5.1.4.1.1.88.74
+PerformedImagingAgentAdministrationSRStorage         1.2.840.10008.5.1.4.1.1.88.75
+EnhancedXRayRadiationDoseSRStorage                   1.2.840.10008.5.1.4.1.1.88.76
+WaveformAnnotationSRStorage                          1.2.840.10008.5.1.4.1.1.88.77
+ContentAssessmentResultsStorage                      1.2.840.10008.5.1.4.1.1.90.1
+MicroscopyBulkSimpleAnnotationsStorage               1.2.840.10008.5.1.4.1.1.91.1
 EncapsulatedPDFStorage                               1.2.840.10008.5.1.4.1.1.104.1
 EncapsulatedCDAStorage                               1.2.840.10008.5.1.4.1.1.104.2
+EncapsulatedSTLStorage                               1.2.840.10008.5.1.4.1.1.104.3
+EncapsulatedOBJStorage                               1.2.840.10008.5.1.4.1.1.104.4
+EncapsulatedMTLStorage                               1.2.840.10008.5.1.4.1.1.104.5
 PositronEmissionTomographyImageStorage               1.2.840.10008.5.1.4.1.1.128
+LegacyConvertedEnhancedPETImageStorage               1.2.840.10008.5.1.4.1.1.128.1
 RETIRED_StandalonePETCurveStorage                    1.2.840.10008.5.1.4.1.1.129
 EnhancedPETImageStorage                              1.2.840.10008.5.1.4.1.1.130
 BasicStructuredDisplayStorage                        1.2.840.10008.5.1.4.1.1.131
+CTPerformedProcedureProtocolStorage                  1.2.840.10008.5.1.4.1.1.200.2
+XAPerformedProcedureProtocolStorage                  1.2.840.10008.5.1.4.1.1.200.8
 RTImageStorage                                       1.2.840.10008.5.1.4.1.1.481.1
 RTDoseStorage                                        1.2.840.10008.5.1.4.1.1.481.2
 RTStructureSetStorage                                1.2.840.10008.5.1.4.1.1.481.3
@@ -338,22 +490,48 @@ RTBrachyTreatmentRecordStorage                       1.2.840.10008.5.1.4.1.1.481
 RTTreatmentSummaryRecordStorage                      1.2.840.10008.5.1.4.1.1.481.7
 RTIonPlanStorage                                     1.2.840.10008.5.1.4.1.1.481.8
 RTIonBeamsTreatmentRecordStorage                     1.2.840.10008.5.1.4.1.1.481.9
+RTPhysicianIntentStorage                             1.2.840.10008.5.1.4.1.1.481.10
+RTSegmentAnnotationStorage                           1.2.840.10008.5.1.4.1.1.481.11
+RTRadiationSetStorage                                1.2.840.10008.5.1.4.1.1.481.12
+CArmPhotonElectronRadiationStorage                   1.2.840.10008.5.1.4.1.1.481.13
+TomotherapeuticRadiationStorage                      1.2.840.10008.5.1.4.1.1.481.14
+RoboticArmRadiationStorage                           1.2.840.10008.5.1.4.1.1.481.15
+RTRadiationRecordSetStorage                          1.2.840.10008.5.1.4.1.1.481.16
+RTRadiationSalvageRecordStorage                      1.2.840.10008.5.1.4.1.1.481.17
+TomotherapeuticRadiationRecordStorage                1.2.840.10008.5.1.4.1.1.481.18
+CArmPhotonElectronRadiationRecordStorage             1.2.840.10008.5.1.4.1.1.481.19
+RoboticRadiationRecordStorage                        1.2.840.10008.5.1.4.1.1.481.20
+RTRadiationSetDeliveryInstructionStorage             1.2.840.10008.5.1.4.1.1.481.21
+RTTreatmentPreparationStorage                        1.2.840.10008.5.1.4.1.1.481.22
+EnhancedRTImageStorage                               1.2.840.10008.5.1.4.1.1.481.23
+EnhancedContinuousRTImageStorage                     1.2.840.10008.5.1.4.1.1.481.24
+RTPatientPositionAcquisitionInstructionStorage       1.2.840.10008.5.1.4.1.1.481.25
+DICOS_CTImageStorage                                 1.2.840.10008.5.1.4.1.1.501.1
+DICOS_DigitalXRayImageStorageForPresentation         1.2.840.10008.5.1.4.1.1.501.2.1
+DICOS_DigitalXRayImageStorageForProcessing           1.2.840.10008.5.1.4.1.1.501.2.2
+DICOS_ThreatDetectionReportStorage                   1.2.840.10008.5.1.4.1.1.501.3
+DICOS_2DAITStorage                                   1.2.840.10008.5.1.4.1.1.501.4
+DICOS_3DAITStorage                                   1.2.840.10008.5.1.4.1.1.501.5
+DICOS_QuadrupoleResonanceStorage                     1.2.840.10008.5.1.4.1.1.501.6
+DICONDE_EddyCurrentImageStorage                      1.2.840.10008.5.1.4.1.1.601.1
+DICONDE_EddyCurrentMultiframeImageStorage            1.2.840.10008.5.1.4.1.1.601.2
+DICONDE_ThermographyImageStorage                     1.2.840.10008.5.1.4.1.1.601.3
+DICONDE_ThermographyMultiFrameImageStorage           1.2.840.10008.5.1.4.1.1.601.4
+DICONDE_UltrasoundWaveformStorage                    1.2.840.10008.5.1.4.1.1.601.5
 DRAFT_RTBeamsDeliveryInstructionStorage              1.2.840.10008.5.1.4.34.1
-GenericImplantTemplateStorage                        1.2.840.10008.5.1.4.43.1
-ImplantAssemblyTemplateStorage                       1.2.840.10008.5.1.4.44.1
-ImplantTemplateGroupStorage                          1.2.840.10008.5.1.4.45.1
-</pre>
-<p> The <code>movescu</code> application will accept presentation contexts for all of the abovementioned supported SOP Classes using any of the transfer syntaxes: </p>
-<pre>
-LittleEndianImplicitTransferSyntax                   1.2.840.10008.1.2
+RTBeamsDeliveryInstructionStorage                    1.2.840.10008.5.1.4.34.7
+RTBrachyApplicationSetupDeliveryInstructionStorage   1.2.840.10008.5.1.4.34.10</pre>
+<p>The <b>movescu</b> application will usually accept presentation contexts for all of the abovementioned supported SOP Classes using any of the following transfer syntaxes:</p>
+
+<pre>LittleEndianImplicitTransferSyntax                   1.2.840.10008.1.2
 LittleEndianExplicitTransferSyntax                   1.2.840.10008.1.2.1
-BigEndianExplicitTransferSyntax                      1.2.840.10008.1.2.2
-</pre>
-<p> When acting as an SCP, the <code>movescu</code> application will prefer transfer syntaxes having an explicit encoding over the default implicit transfer syntax. If <code>movescu</code> is running on big-endian hardware it will prefer BigEndianExplicit to LittleEndianExplicit transfer syntax (and vice versa). This behaviour can be changed with the <i>--prefer</i> options (see above). Using option <i>--accept-all</i> any of the following transfer syntaxes is supported: </p>
-<pre>
-LittleEndianImplicitTransferSyntax                   1.2.840.10008.1.2
+BigEndianExplicitTransferSyntax                      1.2.840.10008.1.2.2</pre>
+<p>When acting as an SCP, the <b>movescu</b> application will prefer transfer syntaxes having an explicit encoding over the default implicit transfer syntax. If <b>movescu</b> is running on big-endian hardware it will prefer BigEndianExplicit to LittleEndianExplicit transfer syntax (and vice versa). This behavior can be changed with the <i>--prefer</i> options (see above). Using option <i>--accept-all</i> any of the following transfer syntaxes is supported:</p>
+
+<pre>LittleEndianImplicitTransferSyntax                   1.2.840.10008.1.2
 LittleEndianExplicitTransferSyntax                   1.2.840.10008.1.2.1
-DeflatedExplicitVRLittleEndianTransferSyntax         1.2.840.10008.1.2.1.99
+EncapsulatedUncompressedExplicitVRLittleEndianTr.S.  1.2.840.10008.1.2.1.98
+DeflatedExplicitVRLittleEndianTransferSyntax         1.2.840.10008.1.2.1.99 (*)
 BigEndianExplicitTransferSyntax                      1.2.840.10008.1.2.2
 JPEGProcess1TransferSyntax                           1.2.840.10008.1.2.4.50
 JPEGProcess2_4TransferSyntax                         1.2.840.10008.1.2.4.51
@@ -363,29 +541,56 @@ JPEGLSLossyTransferSyntax                            1.2.840.10008.1.2.4.81
 JPEG2000LosslessOnlyTransferSyntax                   1.2.840.10008.1.2.4.90
 JPEG2000TransferSyntax                               1.2.840.10008.1.2.4.91
 MPEG2MainProfileAtMainLevelTransferSyntax            1.2.840.10008.1.2.4.100
+FragmentableMPEG2MainProfile/MainLevelTransferSyntax 1.2.840.10008.1.2.4.100.1
 MPEG2MainProfileAtHighLevelTransferSyntax            1.2.840.10008.1.2.4.101
+FragmentableMPEG2MainProfil/tHighLevelTransferSyntax 1.2.840.10008.1.2.4.101.1
+MPEG4HighProfileLevel4_1TransferSyntax               1.2.840.10008.1.2.4.102
+FragmentableMPEG4HighProfileLevel4_1TransferSyntax   1.2.840.10008.1.2.4.102.1
+MPEG4BDcompatibleHighProfileLevel4_1TransferSyntax   1.2.840.10008.1.2.4.103
+FragmentableMPEG4BDcompatibleHighProfileLevel4_1T.S. 1.2.840.10008.1.2.4.103.1
+MPEG4HighProfileLevel4_2_For2DVideoTransferSyntax    1.2.840.10008.1.2.4.104
+FragmentableMPEG4HighProfileLevel4_2_For2DVideoTr.S. 1.2.840.10008.1.2.4.104.1
+MPEG4HighProfileLevel4_2_For3DVideoTransferSyntax    1.2.840.10008.1.2.4.105
+FragmentableMPEG4HighProfileLevel4_2_For3DVideoTr.S. 1.2.840.10008.1.2.4.105.1
+MPEG4StereoHighProfileLevel4_2TransferSyntax         1.2.840.10008.1.2.4.106
+FragmentableMPEG4StereoHighProfileLevel4_2TransferS. 1.2.840.10008.1.2.4.106.1
+HEVCMainProfileLevel5_1TransferSyntax                1.2.840.10008.1.2.4.107
+HEVCMain10ProfileLevel5_1TransferSyntax              1.2.840.10008.1.2.4.108
+JPEGXLLosslesTransferSyntax                          1.2.840.10008.1.2.4.110
+JPEGXLJPEGRecompressionTransferSyntax                1.2.840.10008.1.2.4.111
+JPEGXLTransferSyntax                                 1.2.840.10008.1.2.4.112
+HighThroughputJPEG2000ImageCompressionLossless.Tr.S. 1.2.840.10008.1.2.4.201
+HighThroughputJPEG2000RPCLImageCompressionLoss.Tr.S. 1.2.840.10008.1.2.4.202
+HighThroughputJPEG2000ImageCompressionTransferSynta. 1.2.840.10008.1.2.4.203
 RLELosslessTransferSyntax                            1.2.840.10008.1.2.5
-</pre>
-<p> The <code>movescu</code> application does not support extended negotiation.</p>
-<h3>Access Control</h3>
-<p> When compiled on Unix platforms with TCP wrapper support, host-based access control can be enabled with the <i>--access-control</i> command line option. In this case the access control rules defined in the system&#8217;s host access control tables for <code>movescu</code> are enforced. The default locations of the host access control tables are <i>/etc/hosts.allow</i> and <i>/etc/hosts.deny</i>. Further details are described in <code><a href="/docs/linux/man/5-hosts_access/">hosts_access</a></code>(5).</p>
-<h2>EXAMPLES</h2>
-<pre><code>
-movescu-- patient-- port 9876 --move TEST_AE-- call ARCHIVE caesar 104 q.dcm
-</code></pre>
-<p> sends the attributes contained in the DICOM file &#8216;q.dcm&#8217; as part of a C-MOVE request to application entity ARCHIVE on the host caesar at port 104 using the Patient Root query model. <code>movescu</code> itself uses the default AE title MOVESCU. The C-MOVE request will specifiy that images should be transferred to the destination AE title TEST_AE (via the <i>--move</i> option). How the SCP interprets this request depends on its configuration. <code>movescu</code> will listen on part 9876 for incoming associations in order to receive the requested images from the SCP. </p>
-<p> Images can be copied to a third party by using a different destination AE title (e.g. <code>--move</code> ANOTHER_AE). Of course, the SCP must &#8216;know&#8217; this AE title and the destination must be acting as an SCP of the Storage Service Class (the <code>storescp</code> application can be used for this purpose).</p>
-<h2>LOGGING</h2>
-<p> The level of logging output of the various command line tools and underlying libraries can be specified by the user. By default, only errors and warnings are written to the standard error stream. Using option <i>--verbose</i> also informational messages like processing details are reported. Option <i>--debug</i> can be used to get more details on the internal activity, e.g. for debugging purposes. Other logging levels can be selected using option <i>--log-level</i>. In <i>--quiet</i> mode only fatal errors are reported. In such very severe error events, the application will usually terminate. For more details on the different logging levels, see documentation of module &#8216;oflog&#8217;. </p>
-<p> In case the logging output should be written to file (optionally with logfile rotation), to syslog (Unix) or the event log (Windows) option <i>--log-config</i> can be used. This configuration file also allows for directing only certain messages to a particular output stream and for filtering certain messages based on the module or application where they are generated. An example configuration file is provided in <i>&lt;etcdir&gt;/logger.cfg</i>).</p>
-<h2>COMMAND LINE</h2>
-<p> All command line tools use the following notation for parameters: square brackets enclose optional values (0-1), three trailing dots indicate that multiple values are allowed (1-n), a combination of both means 0 to n values. </p>
-<p> Command line options are distinguished from parameters by a leading &#8216;+&#8217; or &#8216;-&#8216; sign, respectively. Usually, order and position of command line options are arbitrary (i.e. they can appear anywhere). However, if options are mutually exclusive the rightmost appearance is used. This behaviour conforms to the standard evaluation rules of common Unix shells. </p>
-<p> In addition, one or more command files can be specified using an &#8216;@&#8217; sign as a prefix to the filename (e.g. <i>@command.txt</i>). Such a command argument is replaced by the content of the corresponding text file (multiple whitespaces are treated as a single separator unless they appear between two quotation marks) prior to any further evaluation. Please note that a command file cannot contain another command file. This simple but effective approach allows to summarize common combinations of options/parameters and avoids longish and confusing command lines (an example is provided in file <i>&lt;datadir&gt;/dumppat.txt</i>).</p>
-<h2>ENVIRONMENT</h2>
-<p> The <code>movescu</code> utility will attempt to load DICOM data dictionaries specified in the <i>DCMDICTPATH</i> environment variable. By default, i.e. if the <i>DCMDICTPATH</i> environment variable is not set, the file <i>&lt;datadir&gt;/dicom.dic</i> will be loaded unless the dictionary is built into the application (default for Windows). </p>
-<p> The default behaviour should be preferred and the <i>DCMDICTPATH</i> environment variable only used when alternative data dictionaries are required. The <i>DCMDICTPATH</i> environment variable has the same format as the Unix shell <i>PATH</i> variable in that a colon (&#8216;:&#8217;) separates entries. On Windows systems, a semicolon (&#8216;;&#8217;) is used as a separator. The data dictionary code will attempt to load each file specified in the <i>DCMDICTPATH</i> environment variable. It is an error if no data dictionary can be loaded.</p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-findscu/">findscu</a></code>(1), <code><a href="/docs/linux/man/1-dump2dcm/">dump2dcm</a></code>(1)</p>
-<h2>COPYRIGHT</h2>
-<p> Copyright (C) 1994-2010 by OFFIS e.V., Escherweg 2, 26121 Oldenburg, Germany. </p>
+DeflatedImageFrameCompressionTransferSyntax          1.2.840.10008.1.2.8.1</pre>
+<p>(*) if compiled with zlib support enabled (see <i>--version</i> output)</p>
+<p>The <b>movescu</b> application does not support extended negotiation.</p> <h3>Access Control</h3>
+<p>When compiled on Unix platforms with TCP wrapper support, host-based access control can be enabled with the <i>--access-control</i> command line option. In this case the access control rules defined in the system's host access control tables for <b>movescu</b> are enforced. The default locations of the host access control tables are <i>/etc/hosts.allow</i> and <i>/etc/hosts.deny</i>. Further details are described in <b><a href="/docs/linux/man/5-hosts_access/">hosts_access</a></b>(5).</p> <h2>EXAMPLES</h2>
+<pre>movescu --patient --port 9876 --move TEST_AE --call ARCHIVE caesar 104 q.dcm</pre>
+<p>sends the attributes contained in the DICOM file 'q.dcm' as part of a C-MOVE request to application entity ARCHIVE on the host caesar at port 104 using the Patient Root query model. <b>movescu</b> itself uses the default AE title MOVESCU. The C-MOVE request will specify that images should be transferred to the destination AE title TEST_AE (via the <i>--move</i> option). How the SCP interprets this request depends on its configuration. <b>movescu</b> will listen on part 9876 for incoming associations in order to receive the requested images from the SCP.</p>
+<p>Images can be copied to a third party by using a different destination AE title (e.g. <i>--move</i> ANOTHER_AE). Of course, the SCP must 'know' this AE title and the destination must be acting as an SCP of the Storage Service Class (the <b>storescp</b> application can be used for this purpose).</p> <h2>LOGGING</h2>
+<p>The level of logging output of the various command line tools and underlying libraries can be specified by the user. By default, only errors and warnings are written to the standard error stream. Using option <i>--verbose</i> also informational messages like processing details are reported. Option <i>--debug</i> can be used to get more details on the internal activity, e.g. for debugging purposes. Other logging levels can be selected using option <i>--log-level</i>. In <i>--quiet</i> mode only fatal errors are reported. In such very severe error events, the application will usually terminate. For more details on the different logging levels, see documentation of module 'oflog'.</p>
+<p>In case the logging output should be written to file (optionally with logfile rotation), to syslog (Unix) or the event log (Windows) option <i>--log-config</i> can be used. This configuration file also allows for directing only certain messages to a particular output stream and for filtering certain messages based on the module or application where they are generated. An example configuration file is provided in <i>&lt;etcdir&gt;/logger.cfg</i>.</p> <h2>COMMAND LINE</h2>
+<p>All command line tools use the following notation for parameters: square brackets enclose optional values (0-1), three trailing dots indicate that multiple values are allowed (1-n), a combination of both means 0 to n values.</p>
+<p>Command line options are distinguished from parameters by a leading '+' or '-' sign, respectively. Usually, order and position of command line options are arbitrary (i.e. they can appear anywhere). However, if options are mutually exclusive the rightmost appearance is used. This behavior conforms to the standard evaluation rules of common Unix shells.</p>
+<p>In addition, one or more command files can be specified using an '@' sign as a prefix to the filename (e.g. <i>@command.txt</i>). Such a command argument is replaced by the content of the corresponding text file (multiple whitespaces are treated as a single separator unless they appear between two quotation marks) prior to any further evaluation. Please note that a command file cannot contain another command file. This simple but effective approach allows one to summarize common combinations of options/parameters and avoids longish and confusing command lines (an example is provided in file <i>&lt;datadir&gt;/dumppat.txt</i>).</p> <h2>EXIT CODES</h2>
+<p>The <b>movescu</b> utility uses the following exit codes when terminating. This enables the user to check for the reason why the application terminated.</p> <h3>general</h3>
+<pre>EXITCODE_NO_ERROR                         0
+EXITCODE_COMMANDLINE_SYNTAX_ERROR         1
+EXITCODE_INSUFFICIENT_PRIVILEGES          2
+EXITCODE_SETUID_FAILED                    3</pre> <h3>output file errors</h3>
+<pre>EXITCODE_CANNOT_WRITE_OUTPUT_FILE        40
+EXITCODE_INVALID_OUTPUT_DIRECTORY        45</pre> <h3>network errors</h3>
+<pre>EXITCODE_CANNOT_INITIALIZE_NETWORK       60
+EXITCODE_CANNOT_NEGOTIATE_ASSOCIATION    61
+EXITCODE_CANNOT_CREATE_ASSOC_PARAMETERS  65
+EXITCODE_NO_PRESENTATION_CONTEXT         66
+EXITCODE_CANNOT_CLOSE_ASSOCIATION        67
+EXITCODE_CMOVE_WARNING                   68
+EXITCODE_CMOVE_ERROR                     69
+EXITCODE_CANNOT_CREATE_TLS_LAYER         70</pre> <h2>ENVIRONMENT</h2>
+<p>The <b>movescu</b> utility will attempt to load DICOM data dictionaries specified in the <i>DCMDICTPATH</i> environment variable. By default, i.e. if the <i>DCMDICTPATH</i> environment variable is not set, the file <i>&lt;datadir&gt;/dicom.dic</i> will be loaded unless the dictionary is built into the application (default for Windows).</p>
+<p>The default behavior should be preferred and the <i>DCMDICTPATH</i> environment variable only used when alternative data dictionaries are required. The <i>DCMDICTPATH</i> environment variable has the same format as the Unix shell <i>PATH</i> variable in that a colon (':') separates entries. On Windows systems, a semicolon (';') is used as a separator. The data dictionary code will attempt to load each file specified in the <i>DCMDICTPATH</i> environment variable. It is an error if no data dictionary can be loaded.</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-findscu/">findscu</a></b>(1), <b><a href="/docs/linux/man/1-storescp/">storescp</a></b>(1), <b><a href="/docs/linux/man/1-dump2dcm/">dump2dcm</a></b>(1)</p> <h2>COPYRIGHT</h2>
+<p>Copyright (C) 1994-2025 by OFFIS e.V., Escherweg 2, 26121 Oldenburg, Germany.</p>
