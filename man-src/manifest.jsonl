@@ -126,7 +126,7 @@
 {"id": 290999, "section": "1", "name": "jxrencapp", "url": "/docs/linux/man/1-jxrencapp/", "title": "jxrencapp(1)", "description": "JxrEncApp – JPEG XR Encoder Utility"}
 {"id": 291000, "section": "1", "name": "kratool", "url": "/docs/linux/man/1-kratool/", "title": "kratool(1)", "description": "KRATool – Command-Line utility used to export private keys from one or more KRA instances (generally legacy) into a KRA instance (generally modern); during the process of moving the keys, the KRATo..."}
 {"id": 291001, "section": "1", "name": "katedj", "url": "/docs/linux/man/1-katedj/", "title": "katedj(1)", "description": "KateDJ – edits and remixes Kate streams in Ogg"}
-{"id": 291002, "section": "1", "name": "labplot", "url": "/docs/linux/man/1-labplot/", "title": "labplot(1)", "description": "LabPlot – data plotting and function analysis tool for KDE"}
+{"id": 291002, "section": "1", "name": "labplot", "url": "/docs/linux/man/1-labplot/", "title": "labplot(1)", "description": "labplot – an application by KDE for interactive graphing and analysis of scientific data."}
 {"id": 291003, "section": "1", "name": "magick-config", "url": "/docs/linux/man/1-magick-config/", "title": "magick-config(1)", "description": "Magick-config – get information about the installed version of ImageMagick"}
 {"id": 291004, "section": "1", "name": "magickcore-config", "url": "/docs/linux/man/1-magickcore-config/", "title": "magickcore-config(1)", "description": "MagickCore-config – get information about the installed version of ImageMagick"}
 {"id": 291005, "section": "1", "name": "magickwand-config", "url": "/docs/linux/man/1-magickwand-config/", "title": "magickwand-config(1)", "description": "MagickWand-config – get information about the installed version of the Magick Wand"}
@@ -6349,7 +6349,7 @@
 {"id": 297393, "section": "1", "name": "kodi-j2meremote", "url": "/docs/linux/man/1-kodi-j2meremote/", "title": "kodi-j2meremote(1)", "description": "kodi-j2meremote – Java Bluetooth Phone Remote Control Client for Kodi"}
 {"id": 297394, "section": "1", "name": "kodi-ps3remote", "url": "/docs/linux/man/1-kodi-ps3remote/", "title": "kodi-ps3remote(1)", "description": "kodi-ps3remote – PS3 Blu-Ray Remote Control Client for Kodi"}
 {"id": 297395, "section": "1", "name": "kodi-send", "url": "/docs/linux/man/1-kodi-send/", "title": "kodi-send(1)", "description": "xbmc-send – program to send some action to Kodi"}
-{"id": 297396, "section": "1", "name": "kodi-standalone", "url": "/docs/linux/man/1-kodi-standalone/", "title": "kodi-standalone(1)", "description": ""}
+{"id": 297396, "section": "1", "name": "kodi-standalone", "url": "/docs/linux/man/1-kodi-standalone/", "title": "kodi-standalone(1)", "description": "kodi-standalone – Kodi standalone mode"}
 {"id": 297397, "section": "1", "name": "kodi-wiiremote", "url": "/docs/linux/man/1-kodi-wiiremote/", "title": "kodi-wiiremote(1)", "description": "kodi-wiiremote – Wiimote Remote Control Client for Kodi"}
 {"id": 297398, "section": "1", "name": "kodi-bin", "url": "/docs/linux/man/1-kodi-bin/", "title": "kodi-bin(1)", "description": "kodi.bin – Kodi main executable"}
 {"id": 297399, "section": "1", "name": "kodi", "url": "/docs/linux/man/1-kodi/", "title": "kodi(1)", "description": "kodi.bin – Kodi main executable"}
@@ -6375,7 +6375,7 @@
 {"id": 297419, "section": "1", "name": "krb5-config", "url": "/docs/linux/man/1-krb5-config/", "title": "krb5-config(1)", "description": "krb5-config – tool for linking against MIT Kerberos libraries"}
 {"id": 297420, "section": "1", "name": "krenew", "url": "/docs/linux/man/1-krenew/", "title": "krenew(1)", "description": "krenew – Renew a Kerberos ticket"}
 {"id": 297421, "section": "1", "name": "kross", "url": "/docs/linux/man/1-kross/", "title": "kross(1)", "description": "kross – KDE application to run kross scripts."}
-{"id": 297422, "section": "1", "name": "krusader", "url": "/docs/linux/man/1-krusader/", "title": "krusader(1)", "description": "krusader – advanced twin-panel file manager and FTP client for KDE"}
+{"id": 297422, "section": "1", "name": "krusader", "url": "/docs/linux/man/1-krusader/", "title": "krusader(1)", "description": "krusader – advanced twin-panel file manager and FTP client by KDE"}
 {"id": 297423, "section": "1", "name": "ksc", "url": "/docs/linux/man/1-ksc/", "title": "ksc(1)", "description": "ksc – Linux kernel module source checker"}
 {"id": 297424, "section": "1", "name": "ksflatten", "url": "/docs/linux/man/1-ksflatten/", "title": "ksflatten(1)", "description": "ksflatten — flatten a kickstart file"}
 {"id": 297425, "section": "1", "name": "ksh93", "url": "/docs/linux/man/1-ksh93/", "title": "ksh93(1)", "description": "ksh, rksh – KornShell, a standard/restricted command and programming language"}
@@ -6388,15 +6388,15 @@
 {"id": 297432, "section": "1", "name": "ksverdiff", "url": "/docs/linux/man/1-ksverdiff/", "title": "ksverdiff(1)", "description": "ksverdiff — display the differences in kickstart syntax"}
 {"id": 297433, "section": "1", "name": "kswitch", "url": "/docs/linux/man/1-kswitch/", "title": "kswitch(1)", "description": "kswitch – switch primary ticket cache"}
 {"id": 297434, "section": "1", "name": "ktoblzcheck", "url": "/docs/linux/man/1-ktoblzcheck/", "title": "ktoblzcheck(1)", "description": "ktoblzcheck – Check Account and BLZ (bank routing code)"}
-{"id": 297435, "section": "1", "name": "ktouch", "url": "/docs/linux/man/1-ktouch/", "title": "ktouch(1)", "description": "ktouch – a typing tutor for KDE"}
+{"id": 297435, "section": "1", "name": "ktouch", "url": "/docs/linux/man/1-ktouch/", "title": "ktouch(1)", "description": "ktouch – A typing tutor by KDE"}
 {"id": 297436, "section": "1", "name": "ktutil", "url": "/docs/linux/man/1-ktutil/", "title": "ktutil(1)", "description": "ktutil – Kerberos keytab file maintenance utility"}
 {"id": 297437, "section": "1", "name": "kuipc", "url": "/docs/linux/man/1-kuipc/", "title": "kuipc(1)", "description": "kuipc – the CERN KUIP compiler"}
 {"id": 297438, "section": "1", "name": "kupfer", "url": "/docs/linux/man/1-kupfer/", "title": "kupfer(1)", "description": "kupfer – Convenient command and access tool for applications and documents"}
 {"id": 297439, "section": "1", "name": "kvirc", "url": "/docs/linux/man/1-kvirc/", "title": "kvirc(1)", "description": "KVIrc – an Internet Relay Chat client."}
 {"id": 297440, "section": "1", "name": "kvm-ok", "url": "/docs/linux/man/1-kvm-ok/", "title": "kvm-ok(1)", "description": "kvm-ok – determine if this system is capable of running hardware accelerated KVM virtual machines (ie, possesses Virtualization Technology)"}
-{"id": 297441, "section": "1", "name": "kvm", "url": "/docs/linux/man/1-kvm/", "title": "kvm(1)", "description": "kvm – kvm-enabling wrapper for qemu-system-x86_64"}
+{"id": 297441, "section": "1", "name": "kvm", "url": "/docs/linux/man/1-kvm/", "title": "kvm(1)", "description": "qemu – QEMU User Documentation"}
 {"id": 297442, "section": "1", "name": "kvno", "url": "/docs/linux/man/1-kvno/", "title": "kvno(1)", "description": "kvno – print key version numbers of Kerberos principals"}
-{"id": 297443, "section": "1", "name": "kwalitee-metrics", "url": "/docs/linux/man/1-kwalitee-metrics/", "title": "kwalitee-metrics(1)", "description": ""}
+{"id": 297443, "section": "1", "name": "kwalitee-metrics", "url": "/docs/linux/man/1-kwalitee-metrics/", "title": "kwalitee-metrics(1)", "description": "kwalitee-metrics – list details of all kwalitee metrics installed on the system"}
 {"id": 297444, "section": "1", "name": "kwallet-query", "url": "/docs/linux/man/1-kwallet-query/", "title": "kwallet-query(1)", "description": "kwallet-query – KDE Wallet command-line manipulation tool"}
 {"id": 297445, "section": "1", "name": "kwalletaskpass", "url": "/docs/linux/man/1-kwalletaskpass/", "title": "kwalletaskpass(1)", "description": "kwalletaskpass – kwallet-based pass-phrase dialog for use with OpenSSH"}
 {"id": 297446, "section": "1", "name": "kwalletcli", "url": "/docs/linux/man/1-kwalletcli/", "title": "kwalletcli(1)", "description": "kwalletcli – command line interface to the KDE Wallet"}
@@ -6405,12 +6405,12 @@
 {"id": 297449, "section": "1", "name": "l2test", "url": "/docs/linux/man/1-l2test/", "title": "l2test(1)", "description": "l2test – L2CAP testing tool"}
 {"id": 297450, "section": "1", "name": "l3build", "url": "/docs/linux/man/1-l3build/", "title": "l3build(1)", "description": "l3build - Checking and building packages"}
 {"id": 297451, "section": "1", "name": "l4p-tmpl", "url": "/docs/linux/man/1-l4p-tmpl/", "title": "l4p-tmpl(1)", "description": "l4p-tmpl prints out the text of a template Log4perl configuration for starting a new Log4perl configuration file."}
-{"id": 297453, "section": "1", "name": "lacheck", "url": "/docs/linux/man/1-lacheck/", "title": "lacheck(1)", "description": "lacheck – A consistency checker for LaTeX documents."}
-{"id": 297454, "section": "1", "name": "lambda", "url": "/docs/linux/man/1-lambda/", "title": "lambda(1)", "description": "omega, iniomega, viromega – extended unicode TeX"}
+{"id": 297453, "section": "1", "name": "lacheck", "url": "/docs/linux/man/1-lacheck/", "title": "lacheck(1)", "description": "daligner – local alignment discovery between long nucleotide sequencing reads"}
+{"id": 297454, "section": "1", "name": "lambda", "url": "/docs/linux/man/1-lambda/", "title": "lambda(1)", "description": "lambda – the Local Aligner for Massive Biological DatA"}
 {"id": 297455, "section": "1", "name": "lame", "url": "/docs/linux/man/1-lame/", "title": "lame(1)", "description": "lame – create mp3 audio files"}
 {"id": 297456, "section": "1", "name": "lamed", "url": "/docs/linux/man/1-lamed/", "title": "lamed(1)", "description": "aleph – extended Unicode TeX"}
 {"id": 297457, "section": "1", "name": "laptop-detect", "url": "/docs/linux/man/1-laptop-detect/", "title": "laptop-detect(1)", "description": "laptop-detect – attempt to detect a laptop"}
-{"id": 297458, "section": "1", "name": "last", "url": "/docs/linux/man/1-last/", "title": "last(1)", "description": "last, lastb – show a listing of last logged in users"}
+{"id": 297458, "section": "1", "name": "last", "url": "/docs/linux/man/1-last/", "title": "last(1)", "description": "wtmpdb – display login, logout and reboot information"}
 {"id": 297459, "section": "1", "name": "lastb", "url": "/docs/linux/man/1-lastb/", "title": "lastb(1)", "description": "last, lastb – show a listing of last logged in users"}
 {"id": 297460, "section": "1", "name": "lastcomm", "url": "/docs/linux/man/1-lastcomm/", "title": "lastcomm(1)", "description": "lastcomm – print out information about previously executed commands."}
 {"id": 297461, "section": "1", "name": "latex-dev", "url": "/docs/linux/man/1-latex-dev/", "title": "latex-dev(1)", "description": "latex-dev, pdflatex-dev, xelatex-dev, lualatex-dev, dvilualatex-dev, platex-dev, uplatex-dev – release candidate LaTeX testing"}
@@ -6418,7 +6418,7 @@
 {"id": 297463, "section": "1", "name": "latex", "url": "/docs/linux/man/1-latex/", "title": "latex(1)", "description": "latex, pdflatex, xelatex, lualatex, dvilualatex, cslatex, pdfcslatex, platex, uplatex, lamed – structured text formatting and typesetting"}
 {"id": 297464, "section": "1", "name": "latex2html", "url": "/docs/linux/man/1-latex2html/", "title": "latex2html(1)", "description": "latex2html – translate LaTeX files to HTML (HyperText Markup Language)"}
 {"id": 297465, "section": "1", "name": "latex2man", "url": "/docs/linux/man/1-latex2man/", "title": "latex2man(1)", "description": "Latex2man is a tool to translate UNIX manual pages written with LaTeXinto a format understood by the UNIX man(1)-command. Alternatively HTML, TexInfo, or LaTeX code can be produced too. Output of parts of the text..."}
-{"id": 297466, "section": "1", "name": "latex2png", "url": "/docs/linux/man/1-latex2png/", "title": "latex2png(1)", "description": "latex2png – manual page for latex2png 1.1"}
+{"id": 297466, "section": "1", "name": "latex2png", "url": "/docs/linux/man/1-latex2png/", "title": "latex2png(1)", "description": "latex2png – Convert a LaTeX file to a PNG image"}
 {"id": 297467, "section": "1", "name": "latex2rtf", "url": "/docs/linux/man/1-latex2rtf/", "title": "latex2rtf(1)", "description": "latex2rtf – Convert a LaTeX file to an RTF file"}
 {"id": 297468, "section": "1", "name": "latexdiff-cvs", "url": "/docs/linux/man/1-latexdiff-cvs/", "title": "latexdiff-cvs(1)", "description": "latexdiff-vc – wrapper script that calls latexdiff for different versions of a file under version management (CVS, RCS or SVN)"}
 {"id": 297469, "section": "1", "name": "latexdiff-fast", "url": "/docs/linux/man/1-latexdiff-fast/", "title": "latexdiff-fast(1)", "description": "latexdiff – determine and markup differences between two latex files"}
@@ -6451,23 +6451,23 @@
 {"id": 297496, "section": "1", "name": "lbzless", "url": "/docs/linux/man/1-lbzless/", "title": "lbzless(1)", "description": "lbzless – file perusal filter for crt viewing of compressed text"}
 {"id": 297497, "section": "1", "name": "lbzmore", "url": "/docs/linux/man/1-lbzmore/", "title": "lbzmore(1)", "description": "lbzmore – file perusal filter for crt viewing of compressed text"}
 {"id": 297498, "section": "1", "name": "lc", "url": "/docs/linux/man/1-lc/", "title": "lc(1)", "description": "lc – Mono License Compiler"}
-{"id": 297499, "section": "1", "name": "lcdgps", "url": "/docs/linux/man/1-lcdgps/", "title": "lcdgps(1)", "description": "gps, xgps, xgpsspeed, cgps, lcdgps, gegps – test clients for gpsd"}
+{"id": 297499, "section": "1", "name": "lcdgps", "url": "/docs/linux/man/1-lcdgps/", "title": "lcdgps(1)", "description": "lcdgps – LCD client for gpsd"}
 {"id": 297500, "section": "1", "name": "lcf", "url": "/docs/linux/man/1-lcf/", "title": "lcf(1)", "description": "lcf – Determine which of the historical versions of a config is installed"}
 {"id": 297501, "section": "1", "name": "lcg-infosites", "url": "/docs/linux/man/1-lcg-infosites/", "title": "lcg-infosites(1)", "description": "lcg-infosites – list grid service information matching given criteria"}
 {"id": 297502, "section": "1", "name": "lchage", "url": "/docs/linux/man/1-lchage/", "title": "lchage(1)", "description": "lchage – Display or change user password policy"}
 {"id": 297503, "section": "1", "name": "lchfn", "url": "/docs/linux/man/1-lchfn/", "title": "lchfn(1)", "description": "lchfn – Change finger information"}
 {"id": 297504, "section": "1", "name": "lchsh", "url": "/docs/linux/man/1-lchsh/", "title": "lchsh(1)", "description": "lchsh – Change login shell"}
 {"id": 297505, "section": "1", "name": "lckdo", "url": "/docs/linux/man/1-lckdo/", "title": "lckdo(1)", "description": "lckdo – run a program with a lock held"}
-{"id": 297506, "section": "1", "name": "lcov", "url": "/docs/linux/man/1-lcov/", "title": "lcov(1)", "description": "lcov – a graphical GCOV front-end"}
+{"id": 297506, "section": "1", "name": "lcov", "url": "/docs/linux/man/1-lcov/", "title": "lcov(1)", "description": "lcov Capture and manipulate coverage data from lcov tracefiles or gcov"}
 {"id": 297507, "section": "1", "name": "ld-bfd", "url": "/docs/linux/man/1-ld-bfd/", "title": "ld-bfd(1)", "description": "ld – The GNU linker"}
 {"id": 297508, "section": "1", "name": "ld-gold", "url": "/docs/linux/man/1-ld-gold/", "title": "ld-gold(1)", "description": "gold – The GNU ELF linker"}
 {"id": 297509, "section": "1", "name": "ld-hugetlbfs", "url": "/docs/linux/man/1-ld-hugetlbfs/", "title": "ld-hugetlbfs(1)", "description": "ld.hugetlbfs – link a program for huge pages"}
 {"id": 297510, "section": "1", "name": "ld", "url": "/docs/linux/man/1-ld/", "title": "ld(1)", "description": "ld – The GNU linker"}
-{"id": 297511, "section": "1", "name": "ld86", "url": "/docs/linux/man/1-ld86/", "title": "ld86(1)", "description": "ld86 – Linker for"}
+{"id": 297511, "section": "1", "name": "ld86", "url": "/docs/linux/man/1-ld86/", "title": "ld86(1)", "description": "ld86 – Linker for as86(1)"}
 {"id": 297512, "section": "1", "name": "lda-desktop-entry-editor", "url": "/docs/linux/man/1-lda-desktop-entry-editor/", "title": "lda-desktop-entry-editor(1)", "description": "lda-desktop-entry-editor – A desktop entry editor for libdesktop-agnostic"}
 {"id": 297513, "section": "1", "name": "lda-schema-to-gconf", "url": "/docs/linux/man/1-lda-schema-to-gconf/", "title": "lda-schema-to-gconf(1)", "description": "lda-schema-to-gconf – A script which converts keyfile-based schemas into GConf schemas for libdesktop-agnostic."}
 {"id": 297514, "section": "1", "name": "ldap-agent", "url": "/docs/linux/man/1-ldap-agent/", "title": "ldap-agent(1)", "description": "ldap-agent – SNMP agent for Directory Server"}
-{"id": 297515, "section": "1", "name": "ldap2zone", "url": "/docs/linux/man/1-ldap2zone/", "title": "ldap2zone(1)", "description": "ldap2zone – Creates zone file from LDAP dnszone information"}
+{"id": 297515, "section": "1", "name": "ldap2zone", "url": "/docs/linux/man/1-ldap2zone/", "title": "ldap2zone(1)", "description": "ldap2zone – convert zones saved inside the LDAP to bind9 zone files"}
 {"id": 297516, "section": "1", "name": "ldapadd", "url": "/docs/linux/man/1-ldapadd/", "title": "ldapadd(1)", "description": "ldapmodify, ldapadd – LDAP modify entry and LDAP add entry tools"}
 {"id": 297517, "section": "1", "name": "ldapcompare", "url": "/docs/linux/man/1-ldapcompare/", "title": "ldapcompare(1)", "description": "ldapcompare – LDAP compare tool"}
 {"id": 297518, "section": "1", "name": "ldapdelete", "url": "/docs/linux/man/1-ldapdelete/", "title": "ldapdelete(1)", "description": "ldapdelete – LDAP delete entry tool"}
@@ -6568,21 +6568,21 @@
 {"id": 297613, "section": "1", "name": "libpng-config", "url": "/docs/linux/man/1-libpng-config/", "title": "libpng-config(1)", "description": "libpng16-config – get information about installed libpng library"}
 {"id": 297614, "section": "1", "name": "libpng16-config", "url": "/docs/linux/man/1-libpng16-config/", "title": "libpng16-config(1)", "description": "libpng16-config – get information about installed libpng library"}
 {"id": 297615, "section": "1", "name": "libquazip5-1", "url": "/docs/linux/man/1-libquazip5-1/", "title": "libquazip5-1(1)", "description": "quazip – C++/Qt wrapper for UNZIP/ZIP"}
-{"id": 297616, "section": "1", "name": "librecad", "url": "/docs/linux/man/1-librecad/", "title": "librecad(1)", "description": ""}
+{"id": 297616, "section": "1", "name": "librecad", "url": "/docs/linux/man/1-librecad/", "title": "librecad(1)", "description": "LIBRECAD – A professional CAD System."}
 {"id": 297617, "section": "1", "name": "libreoffice", "url": "/docs/linux/man/1-libreoffice/", "title": "libreoffice(1)", "description": "libreoffice – LibreOffice office suite"}
-{"id": 297618, "section": "1", "name": "libtool", "url": "/docs/linux/man/1-libtool/", "title": "libtool(1)", "description": "libtool – manual page for libtool 2.4.2"}
+{"id": 297618, "section": "1", "name": "libtool", "url": "/docs/linux/man/1-libtool/", "title": "libtool(1)", "description": "libtool – Provide generalized library-building support services"}
 {"id": 297619, "section": "1", "name": "libtoolize", "url": "/docs/linux/man/1-libtoolize/", "title": "libtoolize(1)", "description": "libtoolize – Prepare a package to use libtool"}
 {"id": 297620, "section": "1", "name": "libwacom-list-devices", "url": "/docs/linux/man/1-libwacom-list-devices/", "title": "libwacom-list-devices(1)", "description": "libwacom-list-devices – utility to list supported tablet devices"}
 {"id": 297621, "section": "1", "name": "libwacom-list-local-devices", "url": "/docs/linux/man/1-libwacom-list-local-devices/", "title": "libwacom-list-local-devices(1)", "description": "libwacom-list-local-devices – utility to list tablet devices"}
 {"id": 297622, "section": "1", "name": "licensecheck", "url": "/docs/linux/man/1-licensecheck/", "title": "licensecheck(1)", "description": "licensecheck – simple license checker for source files"}
-{"id": 297623, "section": "1", "name": "lid", "url": "/docs/linux/man/1-lid/", "title": "lid(1)", "description": "lid – Display user's groups or group's users"}
+{"id": 297623, "section": "1", "name": "lid", "url": "/docs/linux/man/1-lid/", "title": "lid(1)", "description": "lid – Query ID database and report results"}
 {"id": 297624, "section": "1", "name": "lightdm-set-defaults", "url": "/docs/linux/man/1-lightdm-set-defaults/", "title": "lightdm-set-defaults(1)", "description": "lightdm-set-defaults – sets configuration options for lightdm"}
 {"id": 297625, "section": "1", "name": "lightdm", "url": "/docs/linux/man/1-lightdm/", "title": "lightdm(1)", "description": "lightdm – a display manager"}
-{"id": 297626, "section": "1", "name": "lilymidi", "url": "/docs/linux/man/1-lilymidi/", "title": "lilymidi(1)", "description": "lilymidi – manual page for lilymidi 2.12.2"}
-{"id": 297627, "section": "1", "name": "lilypond-book", "url": "/docs/linux/man/1-lilypond-book/", "title": "lilypond-book(1)", "description": "lilypond-book – manual page for lilypond-book 2.12.2"}
-{"id": 297628, "section": "1", "name": "lilypond-invoke-editor", "url": "/docs/linux/man/1-lilypond-invoke-editor/", "title": "lilypond-invoke-editor(1)", "description": "lilypond-invoke-editor – manual page for lilypond-invoke-editor 2.12.2"}
-{"id": 297629, "section": "1", "name": "lilypond", "url": "/docs/linux/man/1-lilypond/", "title": "lilypond(1)", "description": "LilyPond – manual page for LilyPond 2.12.2"}
-{"id": 297630, "section": "1", "name": "lilysong", "url": "/docs/linux/man/1-lilysong/", "title": "lilysong(1)", "description": "lilysong – manual page for lilysong 2.12.2"}
+{"id": 297626, "section": "1", "name": "lilymidi", "url": "/docs/linux/man/1-lilymidi/", "title": "lilymidi(1)", "description": "lilymidi – manual page for lilymidi 2.24.4"}
+{"id": 297627, "section": "1", "name": "lilypond-book", "url": "/docs/linux/man/1-lilypond-book/", "title": "lilypond-book(1)", "description": "lilypond-book – manual page for lilypond-book 2.24.4"}
+{"id": 297628, "section": "1", "name": "lilypond-invoke-editor", "url": "/docs/linux/man/1-lilypond-invoke-editor/", "title": "lilypond-invoke-editor(1)", "description": "lilypond-invoke-editor – manual page for lilypond-invoke-editor (GNU LilyPond 2.24.4)"}
+{"id": 297629, "section": "1", "name": "lilypond", "url": "/docs/linux/man/1-lilypond/", "title": "lilypond(1)", "description": "LilyPond – manual page for LilyPond 2.24.4 (running Guile 3.0)"}
+{"id": 297630, "section": "1", "name": "lilysong", "url": "/docs/linux/man/1-lilysong/", "title": "lilysong(1)", "description": "lilysong – manual page for lilysong 2.24.4"}
 {"id": 297631, "section": "1", "name": "linefind", "url": "/docs/linux/man/1-linefind/", "title": "linefind(1)", "description": "linefind – Detect vertical features in images"}
 {"id": 297632, "section": "1", "name": "link-parser", "url": "/docs/linux/man/1-link-parser/", "title": "link-parser(1)", "description": "link-parser – parses natural language sentences"}
 {"id": 297633, "section": "1", "name": "link", "url": "/docs/linux/man/1-link/", "title": "link(1)", "description": "link – call the link function to create a link to a file"}

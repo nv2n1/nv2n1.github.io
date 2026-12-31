@@ -5,11 +5,8 @@ name: "kodi-standalone"
 section: "1"
 letter: "k"
 url: "/docs/linux/man/1-kodi-standalone/"
-description: "kodi-standalone - Kodi standalone mode"
+description: "kodi-standalone – Kodi standalone mode"
 ---
 
-kodi-standalone - Kodi standalone mode
-
-<h2>DESCRIPTION</h2>
-
- This script runs Kodi in standalone mode.
+<p>kodi-standalone – Kodi standalone mode</p> <h2>DESCRIPTION</h2>
+<p>This script runs Kodi in standalone mode.</p>
