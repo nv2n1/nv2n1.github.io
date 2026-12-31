@@ -4,69 +4,116 @@ name: "grass-pg"
 section: "1"
 letter: "g"
 url: "/docs/linux/man/1-grass-pg/"
-description: "grass-pg"
+description: "The driver name is 'pg'."
 ---
 
-<h2>PostgreSQL DATABASE DRIVER</h2>
-<p>PostgreSQL database driver enables GRASS to store vector attributes in PostgreSQL server.</p> <h2>Creating a PostgreSQL database</h2>
-<p>A new database is created with createdb, see the PostgreSQL manual for details.</p> <h2>Connecting GRASS to PostgreSQL</h2>
-<pre># example for connecting to a PostgreSQL server:
-db.connect driver=pg database=mydb
-db.login user=myname password=secret host=myserver.osgeo.org  # port=5432
-db.connect -p
-db.tables -p
-</pre> <h3>Username and password</h3>
-<p>From the PostgresQL manual:</p>
-<p>The file <i>.pgpass</i> in a user’s home directory can contain passwords to be used if the connection requires a password (and no password has been specified otherwise). On Microsoft Windows the file is named <i>%APPDATA%\postgresql\pgpass.conf</i> (where <i>%APPDATA%</i> refers to the Application Data subdirectory in the user’s profile). Alternatively, a password file can be specified using the connection parameter passfile or the environment variable PGPASSFILE. This file should contain lines of the following format: <br/>
-</p>
-<pre>hostname:port:database:username:password
-</pre> <h2>Supported SQL commands</h2>
-<p>All SQL commands supported by PostgreSQL. It’s not possible to use C-like escapes (with backslash like \n etc) within the SQL syntax.</p> <h2>Operators available in conditions</h2>
-<p>All SQL operators supported by PostgreSQL.</p> <h2>Adding an unique ID column</h2>
-<p>Import vector module require an unique ID column which can be generated as follows in a PostgreSQL table: <br/>
-</p>
-<pre>db.execute sql=&quot;ALTER TABLE mytable ADD ID integer&quot;
-db.execute sql=&quot;CREATE SEQUENCE mytable_seq&quot;
-db.execute sql=&quot;UPDATE mytable SET ID = nextval(’mytable_seq’)&quot;
-db.execute sql=&quot;DROP SEQUENCE mytable_seq&quot;
-</pre> <h2>Attribute import into PostgreSQL</h2>
-<p>CSV import into PostgreSQL: <br/>
-</p>
-<pre>\h copy
-COPY t1 FROM ’filename’ USING DELIMITERS ’,’;
-</pre> <h2>Geometry import from PostgreSQL table into GRASS</h2>
-<p><i>v.in.db</i> creates a new vector (points) map from a database table containing coordinates. See here for examples.</p> <h2>PostGIS: PostgreSQL with vector geometry</h2>
-<p>PostGIS: adds geographic object support to PostgreSQL.</p> <h3>Example: Import from PostGIS</h3>
-<p>In an existing PostGIS database, create the following table: <br/>
-</p>
-<pre>CREATE TABLE test
-(
- id serial NOT NULL,
- mytime timestamp DEFAULT now(),
- text varchar,
- wkb_geometry geometry,
- CONSTRAINT test_pkey PRIMARY KEY (id)
-) WITHOUT OIDS;
-# insert value
-INSERT INTO test (text, wkb_geometry)
- VALUES (’Name’,geometryFromText(’POLYGON((600000 200000,650000
- 200000,650000 250000,600000 250000,600000 200000))’,-1));
-# register geometry column
-select AddGeometryColumn (’postgis’, ’test’, ’geometry’, -1, ’GEOMETRY’, 2);
-</pre>
-<p>GRASS can import this PostGIS polygon map as follows: <br/>
-</p>
-<pre>v.in.ogr input=&quot;PG:host=localhost dbname=postgis user=neteler&quot; layer=test \
-         output=test type=boundary,centroid
-v.db.select test
-v.info -t test
-</pre> <h3>Geometry Converters</h3> <ul> <li>PostGIS with shp2pgsql: <br/> shp2pgsql -D lakespy2 lakespy2 test &gt; lakespy2.sql</li> <li>e00pg: E00 to PostGIS filter, see also <i>v.in.e00</i>.</li> <li>GDAL/OGR ogrinfo and ogr2ogr: GIS vector format converter and library, e.g. ArcInfo or SHAPE to PostGIS. <br/> ogr2ogr -f &quot;PostgreSQL&quot; shapefile ??</li>
-</ul> <h2>SEE ALSO</h2>
-<p><i></i> <i>db.connect,</i> <i>db.execute</i> <i></i></p>
-<p>Database management in GRASS <br/> Help pages for database modules <br/> SQL support in GRASS <br/>
-</p> <h2>REFERENCES</h2> <ul> <li>PostgreSQL web site</li> <li>pgAdmin graphical user interface</li> <li>GDAL/OGR PostgreSQL driver documentation</li>
-</ul> <h2>SOURCE CODE</h2>
-<p>Available at: PostgreSQL DATABASE DRIVER source code (history)</p>
-<p>Accessed: Tuesday Sep 08 11:54:02 2026</p>
-<p>Main index | Topics index | Keywords index | Graphical index | Full index</p>
-<p>© 2003-2026 GRASS Development Team, GRASS 8.5.0 Reference Manual</p>
+The driver name is 'pg'.
+
+<h2>Creating a PostgreSQL database</h2>
+
+ A new database is created with 'createdb', see the PostgreSQL manual for details.
+
+<h2>Connecting GRASS to PostgreSQL</h2>
+
+ 
+ # example for connecting to a PostgreSQL server: 
+ db.connect driver=pg database=&quot;host=myserver.itc.it,dbname=mydb&quot; 
+ db.login user=myname pass=secret 
+ db.connect -p 
+ db.tables -p 
+
+<h2>Supported SQL commands</h2>
+
+ All SQL commands supported by PostgreSQL.
+
+<h2>Operators available in conditions</h2>
+
+ All SQL operators supported by PostgreSQL.
+
+<h2>Adding an unique ID column</h2>
+
+ Import vector module require an unique ID column which can be generated as follows in a PostgreSQL table: 
+ echo &quot; 
+ 
+&nbsp;ALTER TABLE mytable ADD ID integer; 
+ 
+&nbsp;CREATE SEQUENCE mytable_seq; 
+ 
+&nbsp;UPDATE mytabe SET ID&nbsp;=&nbsp;nextval('mytable_seq'); 
+ 
+&nbsp;DROP SEQUENCE mytable_seq; 
+ dq | db.execute 
+
+<h2>Attribute Converters</h2>
+
+ CSV import into PostgreSQL: 
+ rsh copy 
+ COPY t1 FROM 'filename' USING DELIMITERS ','; 
+ pg2xbase: DBF to PostgreSQL converter. 
+
+<h2>PostGIS: PostgreSQL with vector geometry</h2>
+
+ PostGIS: adds geographic object support to PostgreSQL.
+
+<h3>Example: Import from PostGIS</h3>
+
+ In an existing PostGIS database, create the following table: 
+ CREATE TABLE test 
+ ( 
+ 
+&nbsp;id serial NOT NULL, 
+ 
+&nbsp;mytime timestamp DEFAULT now(), 
+ 
+&nbsp;text varchar, 
+ 
+&nbsp;wkb_geometry geometry, 
+ 
+&nbsp;CONSTRAINT test_pkey PRIMARY KEY&nbsp;(id) 
+ ) WITHOUT OIDS; 
+ 
+ # insert value 
+ INSERT INTO test (text, wkb_geometry) 
+ 
+&nbsp;VALUES&nbsp;('Name',geometryFromText('POLYGON((600000 200000,650000 
+ 
+&nbsp;200000,650000 250000,600000 250000,600000 200000))',-1)); 
+ 
+ # register the table with geometry 
+ select AddGeometryColumn ('postgis', 'test', 'geometry', -1, 'GEOMETRY', 2); 
+ GRASS can import this PostGIS polygon map as follows: 
+ v.in.ogr dsn=&quot;PG:host=localhost dbname=postgis user=neteler&quot; layer=test rs 
+ 
+&nbsp;&nbsp;&nbsp;output=test type=boundary,centroid 
+ v.db.select test 
+ v.info -t test 
+
+<h3>Geometry Converters</h3>
+
+<dl>
+<dl>
+<dd> PostGIS with shp2pgsql: 
+ shp2pgsql -D lakespy2 lakespy2 test &gt; lakespy2.sql 
+</dd><dd> e00pg: E00 to PostGIS filter, see also <i>v.in.e00</i>. 
+</dd><dd> GDAL/OGR ogrinfo and ogr2ogr: GIS vector format converter and library, e.g. ArcInfo or SHAPE to PostGIS. 
+ ogr2ogr -f &quot;PostgreSQL&quot; shapefile ?? 
+</dd></dl>
+</dl>
+
+<h2>SEE ALSO</h2>
+
+ <i> db.connect, db.execute, 
+ Database management in GRASS GIS, 
+ Help pages for database modules, 
+ SQL support in GRASS GIS </i> 
+ <i> PostgreSQL web site, 
+ pgAdmin graphical user interface 
+
+ Book: PostgreSQL: Introduction and Concepts by Bruce Momjian 
+ PostgreSQL Documentation 
+ PostgreSQL Technical Documentation 
+ GDAL/OGR PostgreSQL driver documentation 
+ MapServer Wiki </i> 
+
+ <i>Last changed: $Date: 2007-11-24 13:41:10 +0100 (Sat, 24 Nov 2007) $</i> 
+ Help Index

@@ -4832,12 +4832,12 @@
 {"id": 295860, "section": "1", "name": "grap2graph", "url": "/docs/linux/man/1-grap2graph/", "title": "grap2graph(1)", "description": "grap2graph – convert a grap diagram into a cropped image"}
 {"id": 295861, "section": "1", "name": "graphc", "url": "/docs/linux/man/1-graphc/", "title": "graphc(1)", "description": "graphc – Graphcap preprocessor for NCAR Graphics"}
 {"id": 295862, "section": "1", "name": "graphml2gv", "url": "/docs/linux/man/1-graphml2gv/", "title": "graphml2gv(1)", "description": "graphml2gv – GRAPHML-DOT converter"}
-{"id": 295863, "section": "1", "name": "grass-dbf", "url": "/docs/linux/man/1-grass-dbf/", "title": "grass-dbf(1)", "description": "grass-dbf"}
+{"id": 295863, "section": "1", "name": "grass-dbf", "url": "/docs/linux/man/1-grass-dbf/", "title": "grass-dbf(1)", "description": ""}
 {"id": 295864, "section": "1", "name": "grass-mesql", "url": "/docs/linux/man/1-grass-mesql/", "title": "grass-mesql(1)", "description": ""}
-{"id": 295865, "section": "1", "name": "grass-mysql", "url": "/docs/linux/man/1-grass-mysql/", "title": "grass-mysql(1)", "description": "grass-mysql"}
-{"id": 295866, "section": "1", "name": "grass-odbc", "url": "/docs/linux/man/1-grass-odbc/", "title": "grass-odbc(1)", "description": "grass-odbc"}
-{"id": 295867, "section": "1", "name": "grass-pg", "url": "/docs/linux/man/1-grass-pg/", "title": "grass-pg(1)", "description": "grass-pg"}
-{"id": 295868, "section": "1", "name": "grass-sqlite", "url": "/docs/linux/man/1-grass-sqlite/", "title": "grass-sqlite(1)", "description": "grass-sqlite"}
+{"id": 295865, "section": "1", "name": "grass-mysql", "url": "/docs/linux/man/1-grass-mysql/", "title": "grass-mysql(1)", "description": ""}
+{"id": 295866, "section": "1", "name": "grass-odbc", "url": "/docs/linux/man/1-grass-odbc/", "title": "grass-odbc(1)", "description": "Communication between GRASS and ODBC database for attribute management:"}
+{"id": 295867, "section": "1", "name": "grass-pg", "url": "/docs/linux/man/1-grass-pg/", "title": "grass-pg(1)", "description": ""}
+{"id": 295868, "section": "1", "name": "grass-sqlite", "url": "/docs/linux/man/1-grass-sqlite/", "title": "grass-sqlite(1)", "description": ""}
 {"id": 295869, "section": "1", "name": "grass6", "url": "/docs/linux/man/1-grass6/", "title": "grass6(1)", "description": "grass63 – The GRASS startup program"}
 {"id": 295870, "section": "1", "name": "gravfft", "url": "/docs/linux/man/1-gravfft/", "title": "gravfft(1)", "description": "gravfft – Compute gravitational attraction of 3-D surfaces in the wavenumber (or frequency) domain"}
 {"id": 295871, "section": "1", "name": "grconvert", "url": "/docs/linux/man/1-grconvert/", "title": "grconvert(1)", "description": "grconvert – convert Xmgr 4.0 files to Grace 5.x format"}
@@ -4913,7 +4913,7 @@
 {"id": 295941, "section": "1", "name": "grilo-test-ui-0-2", "url": "/docs/linux/man/1-grilo-test-ui-0-2/", "title": "grilo-test-ui-0-2(1)", "description": "grilo-test-ui – Grilo test UI"}
 {"id": 295942, "section": "1", "name": "grilo-test-ui-0-3", "url": "/docs/linux/man/1-grilo-test-ui-0-3/", "title": "grilo-test-ui-0-3(1)", "description": "grilo-test-ui – Grilo test UI"}
 {"id": 295943, "section": "1", "name": "grind", "url": "/docs/linux/man/1-grind/", "title": "grind(1)", "description": "grind – process WordNet lexicographer files"}
-{"id": 295944, "section": "1", "name": "grip", "url": "/docs/linux/man/1-grip/", "title": "grip(1)", "description": "grip – Preview GitHub Markdown files like Readme locally"}
+{"id": 295944, "section": "1", "name": "grip", "url": "/docs/linux/man/1-grip/", "title": "grip(1)", "description": "Grip – Grip is a cd-player and cd-ripper for the Gnome desktop."}
 {"id": 295945, "section": "1", "name": "grisbi", "url": "/docs/linux/man/1-grisbi/", "title": "grisbi(1)", "description": "grisbi – Personal finance tracking program based on GTK"}
 {"id": 295946, "section": "1", "name": "griv", "url": "/docs/linux/man/1-griv/", "title": "griv(1)", "description": "griv – Gtk RIVchat"}
 {"id": 295947, "section": "1", "name": "grive", "url": "/docs/linux/man/1-grive/", "title": "grive(1)", "description": "grive – Google Drive client for GNU/Linux"}
@@ -5056,7 +5056,7 @@
 {"id": 296095, "section": "1", "name": "gstack", "url": "/docs/linux/man/1-gstack/", "title": "gstack(1)", "description": "gstack – Print a stack trace of a running program"}
 {"id": 296096, "section": "1", "name": "gstat", "url": "/docs/linux/man/1-gstat/", "title": "gstat(1)", "description": "gstat – manual page for Ganglia Status Tool"}
 {"id": 296097, "section": "1", "name": "gsymcheck", "url": "/docs/linux/man/1-gsymcheck/", "title": "gsymcheck(1)", "description": "gsymcheck – gEDA/gaf Symbol Checker"}
-{"id": 296098, "section": "1", "name": "gt", "url": "/docs/linux/man/1-gt/", "title": "gt(1)", "description": "gt – The GenomeTools genome analysis system."}
+{"id": 296098, "section": "1", "name": "gt", "url": "/docs/linux/man/1-gt/", "title": "gt(1)", "description": "gt – version of TiMidity MIDI to WAVE converter and player"}
 {"id": 296100, "section": "1", "name": "gt5", "url": "/docs/linux/man/1-gt5/", "title": "gt5(1)", "description": "gt5 – a diff-capable 'du-browser'"}
 {"id": 296101, "section": "1", "name": "gtags-cscope", "url": "/docs/linux/man/1-gtags-cscope/", "title": "gtags-cscope(1)", "description": "gtags-cscope – interactively examine a C program"}
 {"id": 296102, "section": "1", "name": "gtags-parser", "url": "/docs/linux/man/1-gtags-parser/", "title": "gtags-parser(1)", "description": "gtags-parser – print cross reference list for gtags."}
