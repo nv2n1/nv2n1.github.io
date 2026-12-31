@@ -8,38 +8,34 @@ url: "/docs/linux/man/1-kasumi/"
 description: "kasumi – a personal dictionary manager for Anthy"
 ---
 
-<p> kasumi &#8211; a personal dictionary manager for Anthy</p>
-<h2>SYNOPSIS</h2>
-<dl>
-<dt> <code>kasumi</code> [<i>options</i>] </dt>
-</dl>
-<h2>DESCRIPTION</h2>
-<p> <code>kasumi</code> is a personal dictionary manager for Anthy. </p>
-<h2>OPTIONS</h2>
-<dl>
-<dt><code>-h</code> <code>--help</code></dt>
-<dd>Show summary of options </dd>
-<dt><code>-v</code> <code>--version</code></dt>
-<dd> Show Kasumi&#8217;s version and copyright information </dd>
-<dt><code>-m</code> <code>--manage</code></dt>
-<dd> Run Kasumi in Manage mode. You may abbreviate this option </dd>
-<dt><code>-a</code> <code>--add</code></dt>
-<dd> Run Kasumi in Add mode. </dd>
-<dt><code>-e</code> <code>--exclusive</code></dt>
-<dd> Run Kasumi in Exclusive mode. </dd>
-<dt><code>--sound val</code></dt>
-<dd> Set default sound entry (only in Add mode) </dd>
-<dt><code>--spelling val</code></dt>
-<dd> Set default spelling entry (only in Add mode) </dd>
-<dt><code>--wordclass val</code></dt>
-<dd> Set default word class entry (only in Add mode) </dd>
-<dt><code>-i</code> <code>--import</code></dt>
-<dd> Import selected text as a spelling </dd>
-<dt><code>-I</code> <code>--ignore</code></dt>
-<dd> Ignore selected text </dd>
-<dt><code>-E</code> <code>--eucjp</code></dt>
-<dd> Use EUC-JP encoding for dictionary </dd>
-</dl>
-<h2>AUTHOR</h2>
-<p> This manual page was written by Ikuya Awashiro &lt;ikuya [at] fruitsbasket.info&gt; for the Debian&amp;#8482; system (but may be used by others). Permission is granted to copy, distribute and/or modify this document under the terms of the GNU General Public License, Version 2 any later version published by the Free Software Foundation. </p>
-<p> On Debian systems, the complete text of the GNU General Public License can be found in /usr/share/common-licenses/GPL. </p>
+<p>kasumi – a personal dictionary manager for Anthy</p> <h2>SYNOPSIS</h2>
+<pre><code>kasumi [options]</code></pre><h2>DESCRIPTION</h2>
+<p><b>kasumi</b> is a personal dictionary manager for Anthy.</p>
+ <h2>OPTIONS</h2>
+<dl> 
+<dt><b>-h</b> <b>--help</b></dt> 
+<dd>Show summary of options  </dd> 
+<dt><b>-v</b> <b>--version</b></dt> 
+<dd>Show Kasumi's version and copyright information  </dd> 
+<dt><b>-m</b> <b>--manage</b></dt> 
+<dd>Run Kasumi in Manage mode. You may abbreviate this option  </dd> 
+<dt><b>-a</b> <b>--add</b></dt> 
+<dd>Run Kasumi in Add mode.  </dd> 
+<dt><b>-e</b> <b>--exclusive</b></dt> 
+<dd>Run Kasumi in Exclusive mode.  </dd> 
+<dt><b>--sound val</b></dt> 
+<dd>Set default sound entry (only in Add mode)  </dd> 
+<dt><b>--spelling val</b></dt> 
+<dd>Set default spelling entry (only in Add mode)  </dd> 
+<dt><b>--wordclass val</b></dt> 
+<dd>Set default word class entry (only in Add mode)  </dd> 
+<dt><b>-i</b> <b>--import</b></dt> 
+<dd>Import selected text as a spelling  </dd> 
+<dt><b>-I</b> <b>--ignore</b></dt> 
+<dd>Ignore selected text  </dd> 
+<dt><b>-E</b> <b>--eucjp</b></dt> 
+<dd>Use EUC-JP encoding for dictionary  </dd>
+</dl> <h2>AUTHOR</h2>
+<p>This manual page was written by Ikuya Awashiro &lt;ikuya@fruitsbasket.info&gt; for the Debian&amp;#8482; system (but may be used by others). Permission is granted to copy, distribute and/or modify this document under the terms of the GNU General Public License, Version 2 any later version published by the Free Software Foundation.</p>
+
+<p>On Debian systems, the complete text of the GNU General Public License can be found in /usr/share/common-licenses/GPL.</p>
