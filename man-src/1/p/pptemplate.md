@@ -8,33 +8,40 @@ url: "/docs/linux/man/1-pptemplate/"
 description: "pptemplate – script to generate Makefile.PL and PP file skeleton"
 ---
 
-<p> pptemplate &#8211; script to generate Makefile.PL and PP file skeleton </p>
-<h2>SYNOPSIS</h2>
-<pre>
-        # generate Makefile.PL and mymodule.pd in CWD
-        pptemplate PDL::MyModule;
+<p>pptemplate – script to generate Makefile.PL and PP file skeleton</p> <h2>SYNOPSIS</h2>
+<pre><code>  # generate Makefile.PL and mymodule.pd in PDL-MyModule
+  pptemplate PDL::MyModule;</code></pre><h2>DESCRIPTION</h2>
+<p>The <b>pptemplate</b> script is the easiest way to start a new module for PDL that contains PP code (see also PDL::PP). The usage is simply</p>
+
+<pre>  pptemplate modulename;
 </pre>
-<h2>DESCRIPTION</h2>
-<p> The <code>pptemplate</code> script is the easiest way to start a new module for PDL that contains PP code (see also PDL::PP). The usage is simply </p>
-<pre>
-  pptemplate modulename;
+<p>As a result pptemplate will generate the usual directory structure you would expect for a CPAN module: if you called &quot;pptemplate&quot; as</p>
+
+<pre>  pptemplate PDL::CleverAlgs::Mymod;
 </pre>
-<p> As a result pptemplate will generate a perl Makefile for the new module (<i>Makefile.PL</i>) that contains the minimal structure to generate a module from PP code and also a skeleton file for your new module. </p>
-<p> The file will be called <i>mymod.pd</i> if you called <tt>&quot;pptemplate&quot;</tt> as </p>
-<pre>
-  pptemplate PDL::CleverAlgs::Mymod;
+<p>Then you get the following files and directories:</p>
+
+<pre>  PDL-CleverAlgs-Mymod
+  |-- lib
+  |   |-- PDL
+  |       |-- CleverAlgs
+  |           |-- MyMod.pd
+  |-- t
+  |   |-- basic.t
+  |-- Makefile.PL
+  |   MANIFEST
+  |   MANIFEST.SKIP
+  |   .gitignore
 </pre>
-<p> I suppose you can work out the naming rule <tt>&quot;;)&quot;</tt>. If not resort to experimentation or the source code. </p>
-<p> <tt>&quot;pptemplate&quot;</tt> will refuse to overwrite existing files of the same name to avoid accidents. Move them out of the way if you really want to scrap them.</p>
-<h3>Options</h3>
-<p> Currently there is only the <tt>&quot;-i&quot;</tt> option which switches <tt>&quot;pptemplate&quot;</tt> into the so called <i>internal mode</i>. It should only be used when you are starting a new module within the main PDL tree that is supposed to be part of the PDL distribution and the normal PDL build process, e.g. </p>
-<pre><code>
-cd PDL / IO;
-mkdir Mpthree;
-cd Mpthree;
-pptemplate - i PDL::IO::Mpthree;
-</code></pre>
-<h2>BUGS</h2>
-<p> Maybe <tt>&quot;;)&quot;</tt>. Feedback and bug reports are welcome.</p>
-<h2>COPYRIGHT</h2>
-<p> Copyright (c) 2001, Christian Soeller. All Rights Reserved. This module is free software. It may be used, redistributed and/or modified under the same terms as PDL itself (see &lt;<a rel="nofollow" href="http://pdl.perl.org">http://pdl.perl.org</a>&gt;). </p>
+<p>Adapt <i>MyMod.pd</i> to your needs and then you can build and test the module as usual: From the directory <i>PDL-CleverAlgs-Mymod</i>:</p>
+
+<pre>   $ perl Makefile.pl   # To create a Makefile
+   $ make               # Build the module in blib
+   $ make test          # Run the tests
+   $ prove -vb          # ...or run the tests with prove
+</pre>
+<p>&quot;pptemplate&quot; will stop if the directory to be created already exists, to avoid accidents. Move it out of the way if you really want to scrap it.</p>
+<p>The files <i>MANIFEST</i>, <i>MANIFEST.SKIP</i> and <i>.gitignore</i> are for bookkeeping: They avoid that temporary files created by building the module end up in a git repository or a CPAN distribution.</p>
+<p>As of 2.096, the &quot;internal mode&quot; of this script has been removed, and it creates the files using the new &quot;deep mode&quot;. This is because the earlier practice of incorporating vast numbers of modules into the main PDL distribution has been rethought due to the problems it causes. Use this script to make it easy to create new CPAN-distributed PDL modules.</p> <h2>BUGS</h2>
+<p>Feedback and bug reports are welcome.</p> <h2>COPYRIGHT</h2>
+<p>Copyright (c) 2001, Christian Soeller. All Rights Reserved. This module is free software. It may be used, redistributed and/or modified under the same terms as PDL itself (see &lt;http://pdl.perl.org&gt;).</p>

@@ -5,37 +5,46 @@ name: "pmempool-rm"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-pmempool-rm/"
-description: "pmempool-rm – Remove (unlink) poolset files"
+description: "pmempool-rm – remove a persistent memory pool"
 ---
 
-<p> pmempool-rm &#8211; Remove (unlink) poolset files</p>
-<h2>SYNOPSIS</h2>
-<p> <code>pmempool rm</code> [&lt;options&gt;] &lt;file&gt;..</p>
-<h2>DESCRIPTION</h2>
-<p> The <code>pmempool</code> invoked with <code>rm</code> command removes (unlinks) all files specified in command line arguments. If the specified file is a poolset file all parts will be removed. All files are removed using the <code>unlink (3)</code> call. Without specifying the <code>-i|--interactive</code> option, the <code>rm</code> command prompts only before removing <i>write-protected</i> files. If specified file does not exist the <code>rm</code> command terminates with error code. The <code>-f|--force</code> command ignores non-existing files and never prompts before removing a file. See <code>EXAMPLES</code> section for example usage of the <code>rm</code> command.</p>
-<h3>Available options:</h3>
-<p> <code>-h, --help</code></p>
-<dl>
-<dd> Print help message.</dd></dl>
-<p> <code>-v, --verbose</code></p>
-<dl>
-<dd> Be verbose and print all removing files.</dd></dl>
-<p> <code>-s, --only-pools</code></p>
-<dl>
-<dd> Remove only pool files and do not remove poolset files.</dd></dl>
-<p> <code>-f, --force</code></p>
-<dl>
-<dd> Remove all specified files, ignore not existing files, never prompt.</dd></dl>
-<p> <code>-i, --interactive</code></p>
-<dl>
-<dd> Prompt before removing every single file.</dd></dl>
-<h2>EXAMPLES</h2>
-<dl>
-<dt>pmempool rm pool.obj pool.blk</dt>
-<dd> # Remove specified pool files</dd>
-<dt>pmempool rm -s pool.set</dt>
-<dd> # Remove all pool files from the pool.set, do not remove pool.set itself.</dd></dl>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-pmempool/">pmempool</a>(1) <a href="/docs/linux/man/1-pmempool-create/">pmempool-create</a>(1)</code></p>
-<h2>PMEMPOOL</h2>
-<p> Part of the <code><a href="/docs/linux/man/1-pmempool/">pmempool</a>(1)</code> suite. </p>
+<p><b>pmempool-rm</b> - remove a persistent memory pool</p> <h2>SYNOPSIS</h2>
+<dl> 
+ 
+<dd> <pre>$ pmempool rm [&lt;options&gt;] &lt;file&gt;..
+    </pre> </dd>
+</dl><h2>NOTE</h2> <p>NOTICE: The <b>libpmemblk</b> and <b>libpmemlog</b> libraries are deprecated since PMDK 1.13.0 release.</p> <h2>DESCRIPTION</h2>
+<p>The <b>pmempool rm</b> command removes each specified file. If the specified file is a pool set file, all pool files (single-file pool or part files) are removed. By default the <b>pmempool rm</b> does not remove pool set files. All pool files are removed using <b><a href="/docs/linux/man/3-unlink/">unlink</a></b>(3) call, except the pools created on <b>device dax</b> which are zeroed instead. If specified file does not exist the <b>pmempool rm</b> command terminates with an error code. By default it prompts before removing <i>write-protected</i> files. See <b>EXAMPLES</b> section for example usage of the <i>rm</i> command.</p> <h3>Available options:</h3>
+<p>-h, --help</p>
+<p>Print help message</p>
+<p>-v, --verbose</p>
+<p>Be verbose and print all removing files.</p>
+<p>-s, --only-pools</p>
+<p>Remove only pool files and do not remove pool set files (default behaviour).</p>
+<p>-a, --all</p>
+<p>Remove all pool set files.</p>
+<p>-l, --local</p>
+<p>Remove local pool set files.</p>
+<p>-f, --force</p>
+<p>Remove all specified files, ignore nonexistent files, never prompt.</p>
+<p>-i, --interactive</p>
+<p>Prompt before removing every single file.</p> <h2>EXAMPLE</h2>
+<dl> 
+ 
+<dd> <pre>$ pmempool rm pool.obj pool.blk
+    </pre> </dd>
+</dl>
+<p>Remove specified pool files.</p>
+<dl> 
+ 
+<dd> <pre>$ pmempool rm pool.set
+    </pre> </dd>
+</dl>
+<p>Remove all pool files from the “pool.set”, do not remove <i>pool.set</i> itself.</p>
+<dl> 
+ 
+<dd> <pre>$ pmempool rm -a pool.set
+    </pre> </dd>
+</dl>
+<p>Remove all pool files from the “pool.set”.</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-pmempool/">pmempool</a></b>(1), <b>libpmemblk</b>(7), <b>libpmemlog</b>(7), <b>libpmemobj</b>(7) and <b>&lt;https://pmem.io&gt;</b></p>

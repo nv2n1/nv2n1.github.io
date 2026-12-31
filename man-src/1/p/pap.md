@@ -8,47 +8,13 @@ url: "/docs/linux/man/1-pap/"
 description: "pap – client interface to remote printers using Printer Access Protocol"
 ---
 
-<p> pap &#8211; client interface to remote printers using Printer Access Protocol </p>
-<h2>SYNOPSIS</h2>
-<dl>
-<dt> <code>pap</code> [-A&nbsp;<i>address</i>] [-c] [-d] [-e] [-E] [-p&nbsp;<i>nbpname</i>] [-s&nbsp;<i>statusfile</i>] [-w] [-W] [<i>FILES</i>]</dt></dl>
-<h2>DESCRIPTION</h2>
-<p> <code>pap</code></p>
-<dd>is used to connect and send files to an AppleTalk connected printer using the Apple Printer Access Protocol (PAP). When <code>pap</code> starts execution, it tries to open a session with the printer using PAP, and then downloads the <i>files</i> to the printer. </dd>
-<p> If no <i>files</i> are given on the command line, <code>pap</code> begins reading from standard input. </p>
-<p> If no printer is specified on the command line, <code>pap</code> looks for a file called <code>.paprc</code> in the current working directory and reads it to obtain the <i>nbpname</i> of a printer. Blank lines and lines that begin with a `<code>#</code>&#8216; are ignored. <i>type</i> and <i>zone</i> default to <code>LaserWriter</code> and the zone of the local host, respectively. </p>
-<p> Note that <code>pap</code> is designed to be useful as a communication filter for sending <code>lpd</code>(8) spooled print jobs to AppleTalk connected printers. See <code><a href="/docs/linux/man/8-psf/">psf</a></code>(8) for hints on how to use it this way.</p>
-<h2>OPTIONS</h2>
-<p> <code>-A </code><i>address</i></p>
-<dl>
-<dd> Connect to the printer with Appletalk address <i>address</i> and do not consult the <code>.paprc</code> file to find a printer name. See <code><a href="/docs/linux/man/3-atalk_aton/">atalk_aton</a></code>(3) for the syntax of <i>address</i>.</dd></dl>
-<p> <code>-c</code></p>
-<dl>
-<dd> Take cuts. The PAP protocol specified a simple queuing procedure, such that the clients tell the printer how long they have been waiting to print. This option causes <code>pap</code> to lie about how long it has been waiting.</dd></dl>
-<p> <code>-d</code></p>
-<dl>
-<dd> Enable debug output.</dd></dl>
-<p> <code>-e</code></p>
-<dl>
-<dd> Send any message from the printer to stderr instead of stdout. <code><a href="/docs/linux/man/8-psf/">psf</a></code>(8) invokes <code>pap</code> with this option.</dd></dl>
-<p> <code>-E</code></p>
-<dl>
-<dd> Don&#8217;t wait for EOF from the printer. This option is useful for printers which don&#8217;t implement PAP correctly. In a correct implementation, the client side should wait for the printer to return EOF before closing the connection. Some clients don&#8217;t wait, and hence some printers have related bugs in their implementation.</dd></dl>
-<p> <code>-p</code> <i>nbpname</i></p>
-<dl>
-<dd> Connect to the printer named <i>nbpname</i> and do not consult the <code>.paprc</code> file to find a printer name. See <code><a href="/docs/linux/man/3-nbp_name/">nbp_name</a></code>(3) for the syntax of <i>nbpname</i>.</dd></dl>
-<p> <code>-s</code> <i>statusfile</i></p>
-<dl>
-<dd> Update the file called <i>statusfile</i> to contain the most recent status message from the printer. <code>pap</code> gets the status from the printer when it is waiting for the printer to process input. The <i>statusfile</i> will contain a single line terminated with a newline. This is useful when <code>pap</code> is invoked by <code><a href="/docs/linux/man/8-psf/">psf</a></code>(8) within <code>lpd</code>&#8216;s spool directory.</dd></dl>
-<p> <code>-w</code></p>
-<dl>
-<dd> Wait for the printer status to contain the word &quot;waiting&quot; before sending the job. This is to defeat printer-side spool available on HP IV and V printers.</dd></dl>
-<p> <code>-W</code></p>
-<dl>
-<dd> Wait for the printer status to contain the word &quot;idle&quot; before sending the job. This is to defeat printer-side spool available on HP IV and V printers.</dd></dl>
-<h2>FILES</h2>
-<p> <code>.paprc</code></p>
-<dl>
-<dd> file read to obtain printer name if not specified on command line</dd></dl>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/3-nbp_name/">nbp_name</a></code>(3), <code><a href="/docs/linux/man/3-atalk_aton/">atalk_aton</a></code>(3), <code>lpd</code>(8), <code><a href="/docs/linux/man/8-psf/">psf</a></code>(8). </p>
+<p>pap – client interface to remote printers using Printer Access Protocol</p> <h2>Synopsis</h2>
+<pre><code>pap [-A address] [-c] [-d] [-e] [-E] [-p nbpname] [-s statusfile] [-w] [-W] [files]</code></pre><h2>Description</h2>
+<p><b>pap</b> is used to connect and send files to an AppleTalk connected printer using the Apple Printer Access Protocol (PAP). When <b>pap</b> starts execution, it tries to open a session with the printer using PAP, and then downloads the <i>files</i> to the printer.</p>
+<p>If no <i>files</i> are given on the command line, <b>pap</b> begins reading from standard input.</p>
+<p>If no printer is specified on the command line, <b>pap</b> looks for a file called <i>.paprc</i> in the current working directory and reads it to obtain the <i>nbpname</i> of a printer. Blank lines and lines that begin with a `<i>#</i>’ are ignored. <i>type</i> and <i>zone</i> default to <i>LaserWriter</i> and the zone of the local host, respectively.</p>
+<p>Note that <b>pap</b> is designed to be useful as a communication filter for sending <b>lpd</b>(8) spooled print jobs to AppleTalk connected printers. See <b><a href="/docs/linux/man/8-psf/">psf</a></b>(8) for hints on how to use it this way.</p> <h2>Options</h2>
+<p><b>-A</b> <i>address</i></p> <p>Connect to the printer with Appletalk address <i>address</i> and do not consult the <i>.paprc</i> file to find a printer name. See <b><a href="/docs/linux/man/3-atalk_aton/">atalk_aton</a></b>(3) for the syntax of <i>address</i>.</p> <p><b>-c</b></p> <p>Take cuts. The PAP protocol specified a simple queuing procedure, such that the clients tell the printer how long they have been waiting to print. This option causes <b>pap</b> to lie about how long it has been waiting.</p> <p><b>-d</b></p> <p>Enable debug output.</p> <p><b>-e</b></p> <p>Send any message from the printer to stderr instead of stdout. <b><a href="/docs/linux/man/8-psf/">psf</a></b>(8) invokes <b>pap</b> with this option.</p> <p><b>-E</b></p> <p>Don’t wait for EOF from the printer. This option is useful for printers which don’t implement PAP correctly. In a correct implementation, the client side should wait for the printer to return EOF before closing the connection. Some clients don’t wait, and hence some printers have related bugs in their implementation.</p> <p><b>-p</b> <i>nbpname</i></p> <p>Connect to the printer named <i>nbpname</i> and do not consult the <i>.paprc</i> file to find a printer name. See <b><a href="/docs/linux/man/3-nbp_name/">nbp_name</a></b>(3) for the syntax of <i>nbpname</i>.</p> <p><b>-s</b> <i>statusfile</i></p> <p>Update the file called <i>statusfile</i> to contain the most recent status message from the printer. <b>pap</b> gets the status from the printer when it is waiting for the printer to process input. The <i>statusfile</i> will contain a single line terminated with a newline. This is useful when <b>pap</b> is invoked by <b><a href="/docs/linux/man/8-psf/">psf</a></b>(8) within <i>lpd</i>’s spool directory.</p> <p><b>-w</b></p> <p>Wait for the printer status to contain the word “waiting” before sending the job. This is to defeat printer-side spool available on HP IV and V printers.</p> <p><b>-W</b></p> <p>Wait for the printer status to contain the word “idle” before sending the job. This is to defeat printer-side spool available on HP IV and V printers.</p> <h2>Files</h2>
+<p><i>.paprc</i></p> <p>file read to obtain printer name if not specified on command line</p> <h2>See Also</h2>
+<p><a href="/docs/linux/man/3-nbp_name/">nbp_name</a>(3), <a href="/docs/linux/man/3-atalk_aton/">atalk_aton</a>(3), lpd(8), <a href="/docs/linux/man/8-psf/">psf</a>(8)</p> <h2>Author</h2>
+<p>Contributors to the Netatalk Project (https://netatalk.io/contributors)</p>

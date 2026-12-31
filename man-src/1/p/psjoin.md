@@ -5,18 +5,27 @@ name: "psjoin"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-psjoin/"
-description: "psjoin – psjoin"
+description: "psjoin"
 ---
 
-<p> psjoin &#8211; psjoin </p>
-<h2>SYNOPSIS</h2>
-<p> <code>psjoin</code> [ <i>options</i>&#8230; ] <i>filenames</i>&#8230;</p>
-<h2>DESCRIPTION</h2>
-<p> psjoin &#8211; concatenate PostScript files (version 0.3) by Tom Sato &lt;VEF00200 [at] nifty.ne.jp&gt;, <a rel="nofollow" href="http://member.nifty.ne.jp/tsato/">http://member.nifty.ne.jp/tsato/</a></p>
-<h3>Option:</h3>
-<dl>
-<dt> <code>-a</code>: align first page of each documents to odd page</dt>
-<dt> <code>-s</code>: try to close unclosed save operators</dt>
-<dt> <code>-p</code>: not strip prolog/trailer of the input files</dt>
-<dt> <code>-h</code>: display help </dt>
-</dl>
+<p>psjoin</p> <h2>SYNOPSIS</h2>
+<pre><code>psjoin [OPTION...] [FILE...]</code></pre><h2>DESCRIPTION</h2>
+<p>Concatenate PDF or PostScript documents to standard output.</p>
+
+<dl> 
+<dt><b>FILE</b></dt> 
+<dd>`-' or no FILE argument means standard input  </dd>
+</dl> <h2>OPTIONS</h2>
+<dl> 
+<dt><b>-e</b>, <b>--even</b></dt> 
+<dd>force each file to an even number of pages  </dd> 
+<dt><b>-s</b>, <b>--save</b></dt> 
+<dd>try to close unclosed save operators  </dd> 
+<dt><b>-n</b>, <b>--nostrip</b></dt> 
+<dd>do not strip prolog or trailer from input files  </dd> 
+<dt><b>-v</b>, <b>--version</b></dt> 
+<dd>show program's version number and exit  </dd>
+</dl> <h2>COMMENTS</h2>
+<p>The --save and --nostrip options only apply to PostScript files.</p>
+ <h2>AUTHOR</h2>
+<pre>Reuben Thomas &lt;rrt@sc3d.org&gt;</pre>

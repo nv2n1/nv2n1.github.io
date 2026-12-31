@@ -156,7 +156,7 @@
 {"id": 291030, "section": "1", "name": "pdltutorials", "url": "/docs/linux/man/1-pdltutorials/", "title": "pdltutorials(1)", "description": "PDL::Tutorials – A guide to PDL's tutorial documentation."}
 {"id": 291031, "section": "1", "name": "post", "url": "/docs/linux/man/1-post/", "title": "post(1)", "description": "lwp-request – Simple command line user agent"}
 {"id": 291032, "section": "1", "name": "ptbatchergui", "url": "/docs/linux/man/1-ptbatchergui/", "title": "ptbatchergui(1)", "description": "PTBatcherGUI – Hugin batch processor"}
-{"id": 291033, "section": "1", "name": "planimeter", "url": "/docs/linux/man/1-planimeter/", "title": "planimeter(1)", "description": "Planimeter — compute the area of geodesic polygons"}
+{"id": 291033, "section": "1", "name": "planimeter", "url": "/docs/linux/man/1-planimeter/", "title": "planimeter(1)", "description": "Planimeter – compute the area of geodesic polygons"}
 {"id": 291034, "section": "1", "name": "prettyprintcert", "url": "/docs/linux/man/1-prettyprintcert/", "title": "prettyprintcert(1)", "description": "PrettyPrintCert – print the contents of a certificate stored as ASCII base-64 encoded data to a readable format."}
 {"id": 291035, "section": "1", "name": "prettyprintcrl", "url": "/docs/linux/man/1-prettyprintcrl/", "title": "prettyprintcrl(1)", "description": "PrettyPrintCrl – reads a certificate revocation list (CRL) stored in an ASCII base-64 encoded file and outputs it in a readable format."}
 {"id": 291036, "section": "1", "name": "pythonnwssleighworker", "url": "/docs/linux/man/1-pythonnwssleighworker/", "title": "pythonnwssleighworker(1)", "description": "PythonNWSSleighWorker – Executes the Python NWS Sleigh Worker"}
@@ -8575,7 +8575,7 @@
 {"id": 299627, "section": "1", "name": "pack200-java-1-8-0-openjdk-1-8-0-65-3-b17-fc22-x86_64", "url": "/docs/linux/man/1-pack200-java-1-8-0-openjdk-1-8-0-65-3-b17-fc22-x86_64/", "title": "pack200-java-1-8-0-openjdk-1-8-0-65-3-b17-fc22-x86_64(1)", "description": "pack200 – Packages a JAR file into a compressed pack200 file for web deployment."}
 {"id": 299628, "section": "1", "name": "pack200-java-1", "url": "/docs/linux/man/1-pack200-java-1/", "title": "pack200-java-1(1)", "description": "pack200 – Packages a JAR file into a compressed pack200 file for web deployment."}
 {"id": 299629, "section": "1", "name": "pack200", "url": "/docs/linux/man/1-pack200/", "title": "pack200(1)", "description": "pack200 – Packages a JAR file into a compressed pack200 file for web deployment."}
-{"id": 299630, "section": "1", "name": "package-cleanup", "url": "/docs/linux/man/1-package-cleanup/", "title": "package-cleanup(1)", "description": "package-cleanup – clean up locally installed, duplicate, or orphaned packages"}
+{"id": 299630, "section": "1", "name": "package-cleanup", "url": "/docs/linux/man/1-package-cleanup/", "title": "package-cleanup(1)", "description": "package-cleanup – clean up locally installed, duplicate, or orphaned packages."}
 {"id": 299631, "section": "1", "name": "packetforge-ng", "url": "/docs/linux/man/1-packetforge-ng/", "title": "packetforge-ng(1)", "description": "packetforge-ng – forge packets: ARP, UDP, ICMP or custom packets."}
 {"id": 299632, "section": "1", "name": "packf", "url": "/docs/linux/man/1-packf/", "title": "packf(1)", "description": "packf – pack messages in nmh folder into a single file"}
 {"id": 299633, "section": "1", "name": "pacmd", "url": "/docs/linux/man/1-pacmd/", "title": "pacmd(1)", "description": "pacmd – Reconfigure a PulseAudio sound server during runtime"}
@@ -8671,7 +8671,7 @@
 {"id": 299723, "section": "1", "name": "pandoc-citeproc", "url": "/docs/linux/man/1-pandoc-citeproc/", "title": "pandoc-citeproc(1)", "description": ""}
 {"id": 299724, "section": "1", "name": "pandoc", "url": "/docs/linux/man/1-pandoc/", "title": "pandoc(1)", "description": "pandoc – general markup converter"}
 {"id": 299725, "section": "1", "name": "panel-test-applets", "url": "/docs/linux/man/1-panel-test-applets/", "title": "panel-test-applets(1)", "description": "panel-test-applets — display installed applets"}
-{"id": 299726, "section": "1", "name": "panelctl", "url": "/docs/linux/man/1-panelctl/", "title": "panelctl(1)", "description": "panelctl – manual page for panelctl (libavc1394) 0.1"}
+{"id": 299726, "section": "1", "name": "panelctl", "url": "/docs/linux/man/1-panelctl/", "title": "panelctl(1)", "description": "panelctl – remote control for set-top boxes"}
 {"id": 299727, "section": "1", "name": "pango-querymodules-32", "url": "/docs/linux/man/1-pango-querymodules-32/", "title": "pango-querymodules-32(1)", "description": "pango-querymodules – Module registration utility"}
 {"id": 299728, "section": "1", "name": "pango-querymodules-64", "url": "/docs/linux/man/1-pango-querymodules-64/", "title": "pango-querymodules-64(1)", "description": "pango-querymodules – Module registration utility"}
 {"id": 299729, "section": "1", "name": "pango-querymodules", "url": "/docs/linux/man/1-pango-querymodules/", "title": "pango-querymodules(1)", "description": "pango-querymodules – Module registration utility"}
@@ -8682,19 +8682,19 @@
 {"id": 299734, "section": "1", "name": "pap", "url": "/docs/linux/man/1-pap/", "title": "pap(1)", "description": "pap – client interface to remote printers using Printer Access Protocol"}
 {"id": 299735, "section": "1", "name": "paperconf", "url": "/docs/linux/man/1-paperconf/", "title": "paperconf(1)", "description": "paperconf – print paper configuration information"}
 {"id": 299736, "section": "1", "name": "paperkey", "url": "/docs/linux/man/1-paperkey/", "title": "paperkey(1)", "description": "paperkey – extract secret information out of OpenPGP secret keys"}
-{"id": 299737, "section": "1", "name": "papi_avail", "url": "/docs/linux/man/1-papi_avail/", "title": "papi_avail(1)", "description": ""}
-{"id": 299738, "section": "1", "name": "papi_clockres", "url": "/docs/linux/man/1-papi_clockres/", "title": "papi_clockres(1)", "description": ""}
-{"id": 299739, "section": "1", "name": "papi_command_line", "url": "/docs/linux/man/1-papi_command_line/", "title": "papi_command_line(1)", "description": ""}
-{"id": 299740, "section": "1", "name": "papi_component_avail", "url": "/docs/linux/man/1-papi_component_avail/", "title": "papi_component_avail(1)", "description": ""}
-{"id": 299741, "section": "1", "name": "papi_cost", "url": "/docs/linux/man/1-papi_cost/", "title": "papi_cost(1)", "description": ""}
-{"id": 299742, "section": "1", "name": "papi_decode", "url": "/docs/linux/man/1-papi_decode/", "title": "papi_decode(1)", "description": ""}
-{"id": 299743, "section": "1", "name": "papi_error_codes", "url": "/docs/linux/man/1-papi_error_codes/", "title": "papi_error_codes(1)", "description": ""}
-{"id": 299744, "section": "1", "name": "papi_event_chooser", "url": "/docs/linux/man/1-papi_event_chooser/", "title": "papi_event_chooser(1)", "description": ""}
-{"id": 299745, "section": "1", "name": "papi_mem_info", "url": "/docs/linux/man/1-papi_mem_info/", "title": "papi_mem_info(1)", "description": ""}
-{"id": 299746, "section": "1", "name": "papi_multiplex_cost", "url": "/docs/linux/man/1-papi_multiplex_cost/", "title": "papi_multiplex_cost(1)", "description": ""}
-{"id": 299747, "section": "1", "name": "papi_native_avail", "url": "/docs/linux/man/1-papi_native_avail/", "title": "papi_native_avail(1)", "description": ""}
-{"id": 299748, "section": "1", "name": "papi_version", "url": "/docs/linux/man/1-papi_version/", "title": "papi_version(1)", "description": ""}
-{"id": 299749, "section": "1", "name": "papi_xml_event_info", "url": "/docs/linux/man/1-papi_xml_event_info/", "title": "papi_xml_event_info(1)", "description": ""}
+{"id": 299737, "section": "1", "name": "papi_avail", "url": "/docs/linux/man/1-papi_avail/", "title": "papi_avail(1)", "description": "papi_avail – provides availability and detailed information for PAPI preset and user defined events."}
+{"id": 299738, "section": "1", "name": "papi_clockres", "url": "/docs/linux/man/1-papi_clockres/", "title": "papi_clockres(1)", "description": "papi_clockres – measures and reports clock latency and resolution for PAPI timers."}
+{"id": 299739, "section": "1", "name": "papi_command_line", "url": "/docs/linux/man/1-papi_command_line/", "title": "papi_command_line(1)", "description": "papi_command_line – executes PAPI preset or native events from the command line."}
+{"id": 299740, "section": "1", "name": "papi_component_avail", "url": "/docs/linux/man/1-papi_component_avail/", "title": "papi_component_avail(1)", "description": "papi_component_avail – provides detailed information on the PAPI components available on the system."}
+{"id": 299741, "section": "1", "name": "papi_cost", "url": "/docs/linux/man/1-papi_cost/", "title": "papi_cost(1)", "description": "papi_cost – computes execution time costs for basic PAPI operations."}
+{"id": 299742, "section": "1", "name": "papi_decode", "url": "/docs/linux/man/1-papi_decode/", "title": "papi_decode(1)", "description": "papi_decode – provides availability and detail information for PAPI preset events."}
+{"id": 299743, "section": "1", "name": "papi_error_codes", "url": "/docs/linux/man/1-papi_error_codes/", "title": "papi_error_codes(1)", "description": "papi_error_codes – lists all currently defined PAPI error codes."}
+{"id": 299744, "section": "1", "name": "papi_event_chooser", "url": "/docs/linux/man/1-papi_event_chooser/", "title": "papi_event_chooser(1)", "description": "papi_event_chooser – given a list of named events, lists other events that can be counted with them."}
+{"id": 299745, "section": "1", "name": "papi_mem_info", "url": "/docs/linux/man/1-papi_mem_info/", "title": "papi_mem_info(1)", "description": "papi_mem_info – provides information on the memory architecture of the current processor."}
+{"id": 299746, "section": "1", "name": "papi_multiplex_cost", "url": "/docs/linux/man/1-papi_multiplex_cost/", "title": "papi_multiplex_cost(1)", "description": "papi_multiplex_cost – computes execution time costs for basic PAPI operations on multiplexed EventSets."}
+{"id": 299747, "section": "1", "name": "papi_native_avail", "url": "/docs/linux/man/1-papi_native_avail/", "title": "papi_native_avail(1)", "description": "papi_native_avail – provides detailed information for PAPI native events."}
+{"id": 299748, "section": "1", "name": "papi_version", "url": "/docs/linux/man/1-papi_version/", "title": "papi_version(1)", "description": "papi_version – provides version information for papi."}
+{"id": 299749, "section": "1", "name": "papi_xml_event_info", "url": "/docs/linux/man/1-papi_xml_event_info/", "title": "papi_xml_event_info(1)", "description": "papi_xml_event_info – provides detailed information for PAPI events in XML format"}
 {"id": 299750, "section": "1", "name": "paplay", "url": "/docs/linux/man/1-paplay/", "title": "paplay(1)", "description": "pacat – Play back or record raw or encoded audio streams on a PulseAudio sound server"}
 {"id": 299751, "section": "1", "name": "paps", "url": "/docs/linux/man/1-paps/", "title": "paps(1)", "description": "paps – UTF-8 to PostScript converter using Pango"}
 {"id": 299752, "section": "1", "name": "papstatus", "url": "/docs/linux/man/1-papstatus/", "title": "papstatus(1)", "description": "pap – client interface to remote printers using Printer Access Protocol"}
@@ -8819,13 +8819,13 @@
 {"id": 299872, "section": "1", "name": "pdbimgtopam", "url": "/docs/linux/man/1-pdbimgtopam/", "title": "pdbimgtopam(1)", "description": "pdbimgtopam – convert a Palm Pilot Image Viewer PDB Image to a PAM image"}
 {"id": 299873, "section": "1", "name": "pdbtool", "url": "/docs/linux/man/1-pdbtool/", "title": "pdbtool(1)", "description": "pdbtool – An application to test and convert syslog-ng pattern database rules"}
 {"id": 299874, "section": "1", "name": "pdc_client", "url": "/docs/linux/man/1-pdc_client/", "title": "pdc_client(1)", "description": "pdc_client – work with a PDC instance"}
-{"id": 299875, "section": "1", "name": "pdcp", "url": "/docs/linux/man/1-pdcp/", "title": "pdcp(1)", "description": "pdcp – copy files to groups of hosts in parallel rpdcp – (reverse pdcp) copy files from a group of hosts in parallel"}
+{"id": 299875, "section": "1", "name": "pdcp", "url": "/docs/linux/man/1-pdcp/", "title": "pdcp(1)", "description": "pdcp – copy files to groups of hosts in parallel rpdcp - (reverse pdcp) copy files from a group of hosts in parallel"}
 {"id": 299876, "section": "1", "name": "pdf2dcm", "url": "/docs/linux/man/1-pdf2dcm/", "title": "pdf2dcm(1)", "description": "pdf2dcm – Encapsulate PDF file into DICOM file format"}
 {"id": 299877, "section": "1", "name": "pdf2djvu", "url": "/docs/linux/man/1-pdf2djvu/", "title": "pdf2djvu(1)", "description": "pdf2djvu – creates DjVu files from PDF files"}
 {"id": 299878, "section": "1", "name": "pdf2dsc", "url": "/docs/linux/man/1-pdf2dsc/", "title": "pdf2dsc(1)", "description": "pdf2dsc – generate a PostScript page list of a PDF document"}
 {"id": 299879, "section": "1", "name": "pdf2ps", "url": "/docs/linux/man/1-pdf2ps/", "title": "pdf2ps(1)", "description": "pdf2ps – Ghostscript PDF to PostScript translator"}
 {"id": 299880, "section": "1", "name": "pdfarranger", "url": "/docs/linux/man/1-pdfarranger/", "title": "pdfarranger(1)", "description": "PDF Arranger – Application for PDF Merging, Rearranging, Splitting, and Cropping"}
-{"id": 299881, "section": "1", "name": "pdfatfi", "url": "/docs/linux/man/1-pdfatfi/", "title": "pdfatfi(1)", "description": ""}
+{"id": 299881, "section": "1", "name": "pdfatfi", "url": "/docs/linux/man/1-pdfatfi/", "title": "pdfatfi(1)", "description": "pdfatfi – Help program for the LaTeX package attachfile2."}
 {"id": 299882, "section": "1", "name": "pdfattach", "url": "/docs/linux/man/1-pdfattach/", "title": "pdfattach(1)", "description": "pdfattach – Portable Document Format (PDF) document embedded file creator (version 3.03)"}
 {"id": 299883, "section": "1", "name": "pdfbook2", "url": "/docs/linux/man/1-pdfbook2/", "title": "pdfbook2(1)", "description": "pdfbook2 – transform pdf files into booklets for double-sided printing"}
 {"id": 299884, "section": "1", "name": "pdfclose", "url": "/docs/linux/man/1-pdfclose/", "title": "pdfclose(1)", "description": "pdfopen, pdfclose – open or close a PDF file viewer"}
@@ -8870,7 +8870,7 @@
 {"id": 299923, "section": "1", "name": "pdns-zone2ldap", "url": "/docs/linux/man/1-pdns-zone2ldap/", "title": "pdns-zone2ldap(1)", "description": "zone2ldap – convert zonefiles to ldif"}
 {"id": 299924, "section": "1", "name": "pdns_control", "url": "/docs/linux/man/1-pdns_control/", "title": "pdns_control(1)", "description": "pdns_control – Control the PowerDNS nameserver"}
 {"id": 299925, "section": "1", "name": "pdns_recursor", "url": "/docs/linux/man/1-pdns_recursor/", "title": "pdns_recursor(1)", "description": "pdns_recursor – high-performance, simple and secure recursing nameserver"}
-{"id": 299926, "section": "1", "name": "pdns_server", "url": "/docs/linux/man/1-pdns_server/", "title": "pdns_server(1)", "description": "pdns_server – The PowerDNS nameserver"}
+{"id": 299926, "section": "1", "name": "pdns_server", "url": "/docs/linux/man/1-pdns_server/", "title": "pdns_server(1)", "description": "pdns_server – The PowerDNS Authoritative Nameserver"}
 {"id": 299927, "section": "1", "name": "pdnssec", "url": "/docs/linux/man/1-pdnssec/", "title": "pdnssec(1)", "description": "pdnssec – PowerDNSSEC command and control"}
 {"id": 299928, "section": "1", "name": "pdsh", "url": "/docs/linux/man/1-pdsh/", "title": "pdsh(1)", "description": "pdsh – issue commands to groups of hosts in parallel"}
 {"id": 299929, "section": "1", "name": "pdvips", "url": "/docs/linux/man/1-pdvips/", "title": "pdvips(1)", "description": "dvips – convert a TeX DVI file to PostScript"}
@@ -8881,7 +8881,7 @@
 {"id": 299934, "section": "1", "name": "pee", "url": "/docs/linux/man/1-pee/", "title": "pee(1)", "description": "pee – tee standard input to pipes"}
 {"id": 299935, "section": "1", "name": "peekfd", "url": "/docs/linux/man/1-peekfd/", "title": "peekfd(1)", "description": "peekfd – peek at file descriptors of running processes"}
 {"id": 299936, "section": "1", "name": "peerstats", "url": "/docs/linux/man/1-peerstats/", "title": "peerstats(1)", "description": "peerStats — show cjdns peers"}
-{"id": 299937, "section": "1", "name": "peicon", "url": "/docs/linux/man/1-peicon/", "title": "peicon(1)", "description": "peicon — extract icon resources from PE files"}
+{"id": 299937, "section": "1", "name": "peicon", "url": "/docs/linux/man/1-peicon/", "title": "peicon(1)", "description": "peicon – extract icon resources from PE files"}
 {"id": 299938, "section": "1", "name": "pem2openpgp", "url": "/docs/linux/man/1-pem2openpgp/", "title": "pem2openpgp(1)", "description": "pem2openpgp – translate PEM-encoded RSA keys to OpenPGP certificates"}
 {"id": 299939, "section": "1", "name": "perf-annotate", "url": "/docs/linux/man/1-perf-annotate/", "title": "perf-annotate(1)", "description": "perf-annotate – Read perf.data (created by perf record) and display annotated code"}
 {"id": 299940, "section": "1", "name": "perf-archive", "url": "/docs/linux/man/1-perf-archive/", "title": "perf-archive(1)", "description": "perf-archive – Create archive with object files with build-ids found in perf.data file"}
@@ -9038,7 +9038,7 @@
 {"id": 300091, "section": "1", "name": "perldeprecation", "url": "/docs/linux/man/1-perldeprecation/", "title": "perldeprecation(1)", "description": "perldeprecation – list Perl deprecations"}
 {"id": 300092, "section": "1", "name": "perldgux", "url": "/docs/linux/man/1-perldgux/", "title": "perldgux(1)", "description": ""}
 {"id": 300093, "section": "1", "name": "perldiag", "url": "/docs/linux/man/1-perldiag/", "title": "perldiag(1)", "description": "perldiag – various Perl diagnostics"}
-{"id": 300094, "section": "1", "name": "perldl", "url": "/docs/linux/man/1-perldl/", "title": "perldl(1)", "description": "perldl – Simple shell for PDL (see also pdl2)"}
+{"id": 300094, "section": "1", "name": "perldl", "url": "/docs/linux/man/1-perldl/", "title": "perldl(1)", "description": "perldl – Simple shell for PDL"}
 {"id": 300095, "section": "1", "name": "perldoc", "url": "/docs/linux/man/1-perldoc/", "title": "perldoc(1)", "description": "perldoc – Look up Perl documentation in Pod format."}
 {"id": 300096, "section": "1", "name": "perldos", "url": "/docs/linux/man/1-perldos/", "title": "perldos(1)", "description": "perldos – Perl under DOS, W31, W95."}
 {"id": 300097, "section": "1", "name": "perldsc", "url": "/docs/linux/man/1-perldsc/", "title": "perldsc(1)", "description": "perldsc – Perl Data Structures Cookbook"}
@@ -9254,8 +9254,8 @@
 {"id": 300307, "section": "1", "name": "phpcompatinfo", "url": "/docs/linux/man/1-phpcompatinfo/", "title": "phpcompatinfo(1)", "description": "phpcompatinfo – PHP library that parse any data source to find out the minimum version and extensions required for it to run."}
 {"id": 300308, "section": "1", "name": "phpize", "url": "/docs/linux/man/1-phpize/", "title": "phpize(1)", "description": "phpize – prepare a PHP extension for compiling"}
 {"id": 300309, "section": "1", "name": "phpreflect", "url": "/docs/linux/man/1-phpreflect/", "title": "phpreflect(1)", "description": "phpreflect – Reverse-engineer classes, interfaces, functions, constants, namespaces and more"}
-{"id": 300310, "section": "1", "name": "physe", "url": "/docs/linux/man/1-physe/", "title": "physe(1)", "description": "pdftex – PDF output from TeX"}
-{"id": 300311, "section": "1", "name": "phyzzx", "url": "/docs/linux/man/1-phyzzx/", "title": "phyzzx(1)", "description": "pdftex – PDF output from TeX"}
+{"id": 300310, "section": "1", "name": "physe", "url": "/docs/linux/man/1-physe/", "title": "physe(1)", "description": "pdftex, pdfetex – PDF output from TeX"}
+{"id": 300311, "section": "1", "name": "phyzzx", "url": "/docs/linux/man/1-phyzzx/", "title": "phyzzx(1)", "description": "pdftex, pdfetex – PDF output from TeX"}
 {"id": 300312, "section": "1", "name": "pi1toppm", "url": "/docs/linux/man/1-pi1toppm/", "title": "pi1toppm(1)", "description": "pi1toppm – convert an Atari Degas .pi1 into a PPM image"}
 {"id": 300313, "section": "1", "name": "pi3topbm", "url": "/docs/linux/man/1-pi3topbm/", "title": "pi3topbm(1)", "description": "pi3topbm – convert an Atari Degas .pi3 file into a PBM image"}
 {"id": 300314, "section": "1", "name": "pia", "url": "/docs/linux/man/1-pia/", "title": "pia(1)", "description": "pia – play media files"}
@@ -9335,7 +9335,7 @@
 {"id": 300388, "section": "1", "name": "pkcs11_inspect", "url": "/docs/linux/man/1-pkcs11_inspect/", "title": "pkcs11_inspect(1)", "description": "pkcs11_inspect – print certificate contents"}
 {"id": 300389, "section": "1", "name": "pkcs11_listcerts", "url": "/docs/linux/man/1-pkcs11_listcerts/", "title": "pkcs11_listcerts(1)", "description": "pkcs11_listcerts – SmartCard PKCS#11 certificates listing"}
 {"id": 300390, "section": "1", "name": "pkcs11_setup", "url": "/docs/linux/man/1-pkcs11_setup/", "title": "pkcs11_setup(1)", "description": "pkcs11_setup – SmartCard PKCS#11 setup"}
-{"id": 300391, "section": "1", "name": "pkcs15-crypt", "url": "/docs/linux/man/1-pkcs15-crypt/", "title": "pkcs15-crypt(1)", "description": "pkcs15-crypt – perform crypto operations using pkcs15 smart card"}
+{"id": 300391, "section": "1", "name": "pkcs15-crypt", "url": "/docs/linux/man/1-pkcs15-crypt/", "title": "pkcs15-crypt(1)", "description": "pkcs15-crypt – perform crypto operations using PKCS#15 smart cards"}
 {"id": 300392, "section": "1", "name": "pkcs15-init", "url": "/docs/linux/man/1-pkcs15-init/", "title": "pkcs15-init(1)", "description": "pkcs15-init – smart card personalization utility"}
 {"id": 300393, "section": "1", "name": "pkcs15-tool", "url": "/docs/linux/man/1-pkcs15-tool/", "title": "pkcs15-tool(1)", "description": "pkcs15-tool – utility for manipulating PKCS #15 data structures on smart cards and similar security tokens"}
 {"id": 300394, "section": "1", "name": "pkcsconf", "url": "/docs/linux/man/1-pkcsconf/", "title": "pkcsconf(1)", "description": "pkcsconf – configuration utility for the pkcsslotd daemon"}
@@ -9382,7 +9382,7 @@
 {"id": 300435, "section": "1", "name": "platex", "url": "/docs/linux/man/1-platex/", "title": "platex(1)", "description": "latex, pdflatex, xelatex, lualatex, dvilualatex, cslatex, pdfcslatex, platex, uplatex, lamed – structured text formatting and typesetting"}
 {"id": 300436, "section": "1", "name": "playdv", "url": "/docs/linux/man/1-playdv/", "title": "playdv(1)", "description": "playdv – display digital video streams on screen"}
 {"id": 300437, "section": "1", "name": "pldd", "url": "/docs/linux/man/1-pldd/", "title": "pldd(1)", "description": "pldd – display dynamic shared objects linked into a process"}
-{"id": 300438, "section": "1", "name": "pldes", "url": "/docs/linux/man/1-pldes/", "title": "pldes(1)", "description": ""}
+{"id": 300438, "section": "1", "name": "pldes", "url": "/docs/linux/man/1-pldes/", "title": "pldes(1)", "description": "pl, pldes, plser, plmerge, plparse, pl2link – property list tools"}
 {"id": 300439, "section": "1", "name": "plex", "url": "/docs/linux/man/1-plex/", "title": "plex(1)", "description": ""}
 {"id": 300440, "section": "1", "name": "plink", "url": "/docs/linux/man/1-plink/", "title": "plink(1)", "description": "plink – PuTTY link, command line network connection tool"}
 {"id": 300441, "section": "1", "name": "plist", "url": "/docs/linux/man/1-plist/", "title": "plist(1)", "description": "plist – list contents of output files generated by AS"}
@@ -9496,12 +9496,12 @@
 {"id": 300549, "section": "1", "name": "pmdiff", "url": "/docs/linux/man/1-pmdiff/", "title": "pmdiff(1)", "description": "pmdiff – compares archives and report significant differences"}
 {"id": 300550, "section": "1", "name": "pmdumplog", "url": "/docs/linux/man/1-pmdumplog/", "title": "pmdumplog(1)", "description": "pmlogdump, pmdumplog – dump internal details of a performance metrics archive"}
 {"id": 300551, "section": "1", "name": "pmdumptext", "url": "/docs/linux/man/1-pmdumptext/", "title": "pmdumptext(1)", "description": "pmdumptext – dump performance metrics to an ASCII table"}
-{"id": 300552, "section": "1", "name": "pmempool-check", "url": "/docs/linux/man/1-pmempool-check/", "title": "pmempool-check(1)", "description": "pmempool-check – Check and repair Persistent Memory Pool"}
-{"id": 300553, "section": "1", "name": "pmempool-convert", "url": "/docs/linux/man/1-pmempool-convert/", "title": "pmempool-convert(1)", "description": "pmempool-convert – Convert pool files from old layout versions to the newest one."}
-{"id": 300554, "section": "1", "name": "pmempool-create", "url": "/docs/linux/man/1-pmempool-create/", "title": "pmempool-create(1)", "description": "pmempool-create – Create Persistent Memory Pool of specified type"}
-{"id": 300555, "section": "1", "name": "pmempool-dump", "url": "/docs/linux/man/1-pmempool-dump/", "title": "pmempool-dump(1)", "description": "pmempool-dump – Dump user data from specified pool"}
-{"id": 300556, "section": "1", "name": "pmempool-info", "url": "/docs/linux/man/1-pmempool-info/", "title": "pmempool-info(1)", "description": "pmempool-info – Print basic information about Persistent Memory Pool file"}
-{"id": 300557, "section": "1", "name": "pmempool-rm", "url": "/docs/linux/man/1-pmempool-rm/", "title": "pmempool-rm(1)", "description": "pmempool-rm – Remove (unlink) poolset files"}
+{"id": 300552, "section": "1", "name": "pmempool-check", "url": "/docs/linux/man/1-pmempool-check/", "title": "pmempool-check(1)", "description": "pmempool-check – check and repair persistent memory pool"}
+{"id": 300553, "section": "1", "name": "pmempool-convert", "url": "/docs/linux/man/1-pmempool-convert/", "title": "pmempool-convert(1)", "description": "pmempool-convert – this is a wrapper around pmdk-convert tool. More information can be found in pmdk-convert(1) man page."}
+{"id": 300554, "section": "1", "name": "pmempool-create", "url": "/docs/linux/man/1-pmempool-create/", "title": "pmempool-create(1)", "description": "pmempool-create – create a persistent memory pool"}
+{"id": 300555, "section": "1", "name": "pmempool-dump", "url": "/docs/linux/man/1-pmempool-dump/", "title": "pmempool-dump(1)", "description": "pmempool-dump – dump user data from persistent memory pool"}
+{"id": 300556, "section": "1", "name": "pmempool-info", "url": "/docs/linux/man/1-pmempool-info/", "title": "pmempool-info(1)", "description": "pmempool-info – show information about persistent memory pool"}
+{"id": 300557, "section": "1", "name": "pmempool-rm", "url": "/docs/linux/man/1-pmempool-rm/", "title": "pmempool-rm(1)", "description": "pmempool-rm – remove a persistent memory pool"}
 {"id": 300558, "section": "1", "name": "pmempool", "url": "/docs/linux/man/1-pmempool/", "title": "pmempool(1)", "description": "pmempool – Persistent Memory Pool Management Tool"}
 {"id": 300559, "section": "1", "name": "pmerr", "url": "/docs/linux/man/1-pmerr/", "title": "pmerr(1)", "description": "pmerr – translate Performance Co-Pilot error codes into error messages"}
 {"id": 300560, "section": "1", "name": "pmeth", "url": "/docs/linux/man/1-pmeth/", "title": "pmeth(1)", "description": "pmeth – show a Perl class's methods"}
@@ -9646,11 +9646,11 @@
 {"id": 300699, "section": "1", "name": "po2xliff", "url": "/docs/linux/man/1-po2xliff/", "title": "po2xliff(1)", "description": "po2xliff – Convert Gettext PO localization files to XLIFF localization files."}
 {"id": 300700, "section": "1", "name": "po2xml", "url": "/docs/linux/man/1-po2xml/", "title": "po2xml(1)", "description": "po2xml – Translates an DocBook XML file using a PO file"}
 {"id": 300701, "section": "1", "name": "po4a-build", "url": "/docs/linux/man/1-po4a-build/", "title": "po4a-build(1)", "description": "po4a-build – build translated documentation"}
-{"id": 300702, "section": "1", "name": "po4a-gettextize", "url": "/docs/linux/man/1-po4a-gettextize/", "title": "po4a-gettextize(1)", "description": ""}
-{"id": 300703, "section": "1", "name": "po4a-normalize", "url": "/docs/linux/man/1-po4a-normalize/", "title": "po4a-normalize(1)", "description": ""}
-{"id": 300704, "section": "1", "name": "po4a-translate", "url": "/docs/linux/man/1-po4a-translate/", "title": "po4a-translate(1)", "description": ""}
-{"id": 300705, "section": "1", "name": "po4a-updatepo", "url": "/docs/linux/man/1-po4a-updatepo/", "title": "po4a-updatepo(1)", "description": ""}
-{"id": 300706, "section": "1", "name": "po4a", "url": "/docs/linux/man/1-po4a/", "title": "po4a(1)", "description": "po4a – update both the po files and translated documents in one shot"}
+{"id": 300702, "section": "1", "name": "po4a-gettextize", "url": "/docs/linux/man/1-po4a-gettextize/", "title": "po4a-gettextize(1)", "description": "po4a-gettextize – convert an original file (and its translation) to a PO file"}
+{"id": 300703, "section": "1", "name": "po4a-normalize", "url": "/docs/linux/man/1-po4a-normalize/", "title": "po4a-normalize(1)", "description": "po4a-normalize – normalize a documentation file by parsing it in po4a, and writing it back"}
+{"id": 300704, "section": "1", "name": "po4a-translate", "url": "/docs/linux/man/1-po4a-translate/", "title": "po4a-translate(1)", "description": "po4a-translate – convert a PO file back to documentation format"}
+{"id": 300705, "section": "1", "name": "po4a-updatepo", "url": "/docs/linux/man/1-po4a-updatepo/", "title": "po4a-updatepo(1)", "description": "po4a-updatepo – update the translation (in PO format) of documentation"}
+{"id": 300706, "section": "1", "name": "po4a", "url": "/docs/linux/man/1-po4a/", "title": "po4a(1)", "description": "po4a – update both the PO files and translated documents in one shot"}
 {"id": 300707, "section": "1", "name": "po4aman-display-po", "url": "/docs/linux/man/1-po4aman-display-po/", "title": "po4aman-display-po(1)", "description": "po4aman-display-po – display a translated man page according to a PO"}
 {"id": 300708, "section": "1", "name": "po4apod-display-po", "url": "/docs/linux/man/1-po4apod-display-po/", "title": "po4apod-display-po(1)", "description": "po4apod-display-po – man display of a translated POD file according to a PO"}
 {"id": 300709, "section": "1", "name": "poclean", "url": "/docs/linux/man/1-poclean/", "title": "poclean(1)", "description": "poclean – Produces a clean file from an unclean file (Trados/Wordfast) by stripping out the tw4win indicators."}
@@ -9671,8 +9671,8 @@
 {"id": 300724, "section": "1", "name": "podebconf-report-po", "url": "/docs/linux/man/1-podebconf-report-po/", "title": "podebconf-report-po(1)", "description": "podebconf-report-po – send outdated debconf PO files to the last translators"}
 {"id": 300725, "section": "1", "name": "podebug", "url": "/docs/linux/man/1-podebug/", "title": "podebug(1)", "description": "podebug – Insert debug messages into XLIFF and Gettext PO localization files."}
 {"id": 300726, "section": "1", "name": "podgrep", "url": "/docs/linux/man/1-podgrep/", "title": "podgrep(1)", "description": "podgrep – grep in pod sections only"}
-{"id": 300727, "section": "1", "name": "podlint", "url": "/docs/linux/man/1-podlint/", "title": "podlint(1)", "description": ""}
-{"id": 300728, "section": "1", "name": "podofobox", "url": "/docs/linux/man/1-podofobox/", "title": "podofobox(1)", "description": "podofocolor – modify colors in a PDF file."}
+{"id": 300727, "section": "1", "name": "podlint", "url": "/docs/linux/man/1-podlint/", "title": "podlint(1)", "description": "podlint – check POD for correctness using Pod::POM"}
+{"id": 300728, "section": "1", "name": "podofobox", "url": "/docs/linux/man/1-podofobox/", "title": "podofobox(1)", "description": "podofobox – set the media, crop, bleed, trim, and art box on pages of a PDF file."}
 {"id": 300729, "section": "1", "name": "podofocountpages", "url": "/docs/linux/man/1-podofocountpages/", "title": "podofocountpages(1)", "description": "podofocountpages – count the number of pages in a pdf file"}
 {"id": 300730, "section": "1", "name": "podofocrop", "url": "/docs/linux/man/1-podofocrop/", "title": "podofocrop(1)", "description": "podofocrop – crop all pages"}
 {"id": 300731, "section": "1", "name": "podofoencrypt", "url": "/docs/linux/man/1-podofoencrypt/", "title": "podofoencrypt(1)", "description": "podofoencrypt – encrypt PDF files and set PDF security settings"}
@@ -9710,8 +9710,8 @@
 {"id": 300763, "section": "1", "name": "policytool-java-1-8-0-openjdk-1-8-0-31-5-b13-fc21-x86_64", "url": "/docs/linux/man/1-policytool-java-1-8-0-openjdk-1-8-0-31-5-b13-fc21-x86_64/", "title": "policytool-java-1-8-0-openjdk-1-8-0-31-5-b13-fc21-x86_64(1)", "description": "policytool – Reads and writes a plain text policy file based on user input through the utility GUI."}
 {"id": 300764, "section": "1", "name": "policytool-java-1-8-0-openjdk-1-8-0-65-3-b17-fc22-x86_64", "url": "/docs/linux/man/1-policytool-java-1-8-0-openjdk-1-8-0-65-3-b17-fc22-x86_64/", "title": "policytool-java-1-8-0-openjdk-1-8-0-65-3-b17-fc22-x86_64(1)", "description": "policytool – Reads and writes a plain text policy file based on user input through the utility GUI."}
 {"id": 300765, "section": "1", "name": "policytool-java-1", "url": "/docs/linux/man/1-policytool-java-1/", "title": "policytool-java-1(1)", "description": "policytool – PolicyTool Administration GUI Utility"}
-{"id": 300766, "section": "1", "name": "pom2", "url": "/docs/linux/man/1-pom2/", "title": "pom2(1)", "description": ""}
-{"id": 300767, "section": "1", "name": "pomdump", "url": "/docs/linux/man/1-pomdump/", "title": "pomdump(1)", "description": ""}
+{"id": 300766, "section": "1", "name": "pom2", "url": "/docs/linux/man/1-pom2/", "title": "pom2(1)", "description": "pom2 – convert POD to Text, HTML, etc., with Pod::POM"}
+{"id": 300767, "section": "1", "name": "pomdump", "url": "/docs/linux/man/1-pomdump/", "title": "pomdump(1)", "description": "pomdump – dump the POM parse tree for a POD document"}
 {"id": 300768, "section": "1", "name": "pomerge", "url": "/docs/linux/man/1-pomerge/", "title": "pomerge(1)", "description": "pomerge – Merges XLIFF and Gettext PO localization files."}
 {"id": 300769, "section": "1", "name": "pon", "url": "/docs/linux/man/1-pon/", "title": "pon(1)", "description": "pon, poff, plog – starts up, shuts down or lists the log of PPP connections"}
 {"id": 300770, "section": "1", "name": "pooltype", "url": "/docs/linux/man/1-pooltype/", "title": "pooltype(1)", "description": "pooltype – display a WEB pool file"}
@@ -9882,7 +9882,7 @@
 {"id": 300937, "section": "1", "name": "primorial", "url": "/docs/linux/man/1-primorial/", "title": "primorial(1)", "description": "primorial – calculate large primorials"}
 {"id": 300938, "section": "1", "name": "print", "url": "/docs/linux/man/1-print/", "title": "print(1)", "description": "run-mailcap, view, see, edit, compose, print – execute programs via entries in the mailcap file"}
 {"id": 300939, "section": "1", "name": "printafm", "url": "/docs/linux/man/1-printafm/", "title": "printafm(1)", "description": "printafm – Print the metrics from a Postscript font in AFM format using ghostscript"}
-{"id": 300940, "section": "1", "name": "printcbm", "url": "/docs/linux/man/1-printcbm/", "title": "printcbm(1)", "description": "printcbm – list a Commodore BASIC file"}
+{"id": 300940, "section": "1", "name": "printcbm", "url": "/docs/linux/man/1-printcbm/", "title": "printcbm(1)", "description": "printcbm – list a Commodore BASIC file (DEPRECATED)"}
 {"id": 300941, "section": "1", "name": "printenv", "url": "/docs/linux/man/1-printenv/", "title": "printenv(1)", "description": "printenv – print all or part of environment"}
 {"id": 300942, "section": "1", "name": "printerbanner", "url": "/docs/linux/man/1-printerbanner/", "title": "printerbanner(1)", "description": "printerbanner – print large banner on printer"}
 {"id": 300943, "section": "1", "name": "printf", "url": "/docs/linux/man/1-printf/", "title": "printf(1)", "description": "printf – format and print data"}
@@ -9900,7 +9900,7 @@
 {"id": 300955, "section": "1", "name": "profile2map", "url": "/docs/linux/man/1-profile2map/", "title": "profile2map(1)", "description": "profile2map – Fuse profiler output converter"}
 {"id": 300956, "section": "1", "name": "profiles", "url": "/docs/linux/man/1-profiles/", "title": "profiles(1)", "description": "profiles – A utility to report and change SIDs in registry files"}
 {"id": 300957, "section": "1", "name": "progress", "url": "/docs/linux/man/1-progress/", "title": "progress(1)", "description": "progress – Coreutils Progress Viewer"}
-{"id": 300958, "section": "1", "name": "proj", "url": "/docs/linux/man/1-proj/", "title": "proj(1)", "description": "proj – forward cartographic projection filter invproj – inverse cartographic projection filter"}
+{"id": 300958, "section": "1", "name": "proj", "url": "/docs/linux/man/1-proj/", "title": "proj(1)", "description": "proj – Cartographic projection filter"}
 {"id": 300959, "section": "1", "name": "project", "url": "/docs/linux/man/1-project/", "title": "project(1)", "description": "project – Project table data onto lines or great circles, generate tracks, or translate coordinates"}
 {"id": 300960, "section": "1", "name": "projectionintro", "url": "/docs/linux/man/1-projectionintro/", "title": "projectionintro(1)", "description": ""}
 {"id": 300961, "section": "1", "name": "prompter", "url": "/docs/linux/man/1-prompter/", "title": "prompter(1)", "description": "prompter – nmh's prompting editor front-end"}
@@ -9926,7 +9926,7 @@
 {"id": 300981, "section": "1", "name": "prrt-navigator-demo", "url": "/docs/linux/man/1-prrt-navigator-demo/", "title": "prrt-navigator-demo(1)", "description": "prrt-navigator-demo – Mobile robot navigation simulator"}
 {"id": 300982, "section": "1", "name": "prsync", "url": "/docs/linux/man/1-prsync/", "title": "prsync(1)", "description": "prsync — parallel process kill program"}
 {"id": 300983, "section": "1", "name": "prtstat", "url": "/docs/linux/man/1-prtstat/", "title": "prtstat(1)", "description": "prtstat – print statistics of a process"}
-{"id": 300984, "section": "1", "name": "prun", "url": "/docs/linux/man/1-prun/", "title": "prun(1)", "description": "prun – run program"}
+{"id": 300984, "section": "1", "name": "prun", "url": "/docs/linux/man/1-prun/", "title": "prun(1)", "description": "prun – launch an application"}
 {"id": 300985, "section": "1", "name": "prune", "url": "/docs/linux/man/1-prune/", "title": "prune(1)", "description": "prune – Prune directed graphs"}
 {"id": 300986, "section": "1", "name": "pruneemptydirs", "url": "/docs/linux/man/1-pruneemptydirs/", "title": "pruneemptydirs(1)", "description": "pruneemptydirs – Detects stale source directories in a CVS tree"}
 {"id": 300987, "section": "1", "name": "prwd", "url": "/docs/linux/man/1-prwd/", "title": "prwd(1)", "description": "prwd – universal shell prompt"}
@@ -9946,7 +9946,7 @@
 {"id": 301001, "section": "1", "name": "psbasemap", "url": "/docs/linux/man/1-psbasemap/", "title": "psbasemap(1)", "description": "psbasemap – Plot PostScript base maps"}
 {"id": 301002, "section": "1", "name": "psbbox", "url": "/docs/linux/man/1-psbbox/", "title": "psbbox(1)", "description": "psbbox.sh – Replace BoundingBox line in PostScript files by \"real\" BoundingBox"}
 {"id": 301003, "section": "1", "name": "psblack", "url": "/docs/linux/man/1-psblack/", "title": "psblack(1)", "description": "psblack – PostScript filter."}
-{"id": 301004, "section": "1", "name": "psbook", "url": "/docs/linux/man/1-psbook/", "title": "psbook(1)", "description": "psbook – rearrange pages in PostScript file into signatures"}
+{"id": 301004, "section": "1", "name": "psbook", "url": "/docs/linux/man/1-psbook/", "title": "psbook(1)", "description": "psbook"}
 {"id": 301005, "section": "1", "name": "psclip", "url": "/docs/linux/man/1-psclip/", "title": "psclip(1)", "description": "psclip – Initialize or terminate polygonal clip paths"}
 {"id": 301006, "section": "1", "name": "pscoast", "url": "/docs/linux/man/1-pscoast/", "title": "pscoast(1)", "description": "pscoast – Plot continents, shorelines, rivers, and borders on maps"}
 {"id": 301007, "section": "1", "name": "pscontour", "url": "/docs/linux/man/1-pscontour/", "title": "pscontour(1)", "description": "pscontour – Contour table data by direct triangulation [method]"}
@@ -9968,7 +9968,7 @@
 {"id": 301023, "section": "1", "name": "psicc", "url": "/docs/linux/man/1-psicc/", "title": "psicc(1)", "description": "psicc – little cms PostScript converter."}
 {"id": 301024, "section": "1", "name": "psidtopgm", "url": "/docs/linux/man/1-psidtopgm/", "title": "psidtopgm(1)", "description": "psidtopgm – convert PostScript \"image\" data to a PGM image"}
 {"id": 301025, "section": "1", "name": "psimage", "url": "/docs/linux/man/1-psimage/", "title": "psimage(1)", "description": "psimage – Place images or EPS files on maps"}
-{"id": 301026, "section": "1", "name": "psjoin", "url": "/docs/linux/man/1-psjoin/", "title": "psjoin(1)", "description": "psjoin – psjoin"}
+{"id": 301026, "section": "1", "name": "psjoin", "url": "/docs/linux/man/1-psjoin/", "title": "psjoin(1)", "description": "psjoin"}
 {"id": 301027, "section": "1", "name": "psk-crack", "url": "/docs/linux/man/1-psk-crack/", "title": "psk-crack(1)", "description": "psk-crack – Crack IKE Aggressive Mode Pre-Shared Keys"}
 {"id": 301028, "section": "1", "name": "pskctool", "url": "/docs/linux/man/1-pskctool/", "title": "pskctool(1)", "description": "pskctool – Portable Symmetric Key Container (PSKC) tool"}
 {"id": 301029, "section": "1", "name": "pslatex", "url": "/docs/linux/man/1-pslatex/", "title": "pslatex(1)", "description": "pslatex – utility to typeset LaTeX files using PostScript fonts"}
@@ -9980,24 +9980,24 @@
 {"id": 301035, "section": "1", "name": "psmeca", "url": "/docs/linux/man/1-psmeca/", "title": "psmeca(1)", "description": "psmeca – Plot focal mechanisms on maps"}
 {"id": 301036, "section": "1", "name": "psmegaplot", "url": "/docs/linux/man/1-psmegaplot/", "title": "psmegaplot(1)", "description": "psmegaplot – To create poster-size PostScript plots from page-size plot"}
 {"id": 301037, "section": "1", "name": "psmerge", "url": "/docs/linux/man/1-psmerge/", "title": "psmerge(1)", "description": "psmerge – filter to merge several PostScript files into one"}
-{"id": 301038, "section": "1", "name": "psnup", "url": "/docs/linux/man/1-psnup/", "title": "psnup(1)", "description": "psnup – multiple pages per sheet"}
+{"id": 301038, "section": "1", "name": "psnup", "url": "/docs/linux/man/1-psnup/", "title": "psnup(1)", "description": "psnup"}
 {"id": 301039, "section": "1", "name": "psorder", "url": "/docs/linux/man/1-psorder/", "title": "psorder(1)", "description": "psorder – PostScript pageorder filter"}
 {"id": 301040, "section": "1", "name": "pspell-config", "url": "/docs/linux/man/1-pspell-config/", "title": "pspell-config(1)", "description": "pspell-config – prints information about a libpspell installation"}
 {"id": 301041, "section": "1", "name": "psplit", "url": "/docs/linux/man/1-psplit/", "title": "psplit(1)", "description": ""}
 {"id": 301042, "section": "1", "name": "pspolar", "url": "/docs/linux/man/1-pspolar/", "title": "pspolar(1)", "description": "pspolar – Plot polarities on the inferior focal half-sphere on maps"}
 {"id": 301043, "section": "1", "name": "pspsvg", "url": "/docs/linux/man/1-pspsvg/", "title": "pspsvg(1)", "description": "pspsvg – convert PaintShop Pro® gradients (jgd, PspGradient) to the SVG format."}
 {"id": 301044, "section": "1", "name": "psql", "url": "/docs/linux/man/1-psql/", "title": "psql(1)", "description": "psql – PostgreSQL interactive terminal"}
-{"id": 301045, "section": "1", "name": "psresize", "url": "/docs/linux/man/1-psresize/", "title": "psresize(1)", "description": "psresize – rescales and centers a document for new output paper size"}
+{"id": 301045, "section": "1", "name": "psresize", "url": "/docs/linux/man/1-psresize/", "title": "psresize(1)", "description": "psresize"}
 {"id": 301046, "section": "1", "name": "psrose", "url": "/docs/linux/man/1-psrose/", "title": "psrose(1)", "description": "psrose – Plot a polar histogram (rose, sector, windrose diagrams)"}
 {"id": 301047, "section": "1", "name": "psscale", "url": "/docs/linux/man/1-psscale/", "title": "psscale(1)", "description": "psscale – Plot a gray or color scale-bar on maps"}
 {"id": 301048, "section": "1", "name": "pssegy", "url": "/docs/linux/man/1-pssegy/", "title": "pssegy(1)", "description": "pssegy – Plot a SEGY file on a map"}
 {"id": 301049, "section": "1", "name": "pssegyz", "url": "/docs/linux/man/1-pssegyz/", "title": "pssegyz(1)", "description": "pssegyz – Create imagemasked postscript from SEGY file"}
-{"id": 301050, "section": "1", "name": "psselect", "url": "/docs/linux/man/1-psselect/", "title": "psselect(1)", "description": "psselect – select pages from a PostScript file"}
+{"id": 301050, "section": "1", "name": "psselect", "url": "/docs/linux/man/1-psselect/", "title": "psselect(1)", "description": "psselect"}
 {"id": 301051, "section": "1", "name": "psset", "url": "/docs/linux/man/1-psset/", "title": "psset(1)", "description": "psset – insert page device request in PostScript files"}
 {"id": 301052, "section": "1", "name": "pssh", "url": "/docs/linux/man/1-pssh/", "title": "pssh(1)", "description": "pssh — parallel ssh program"}
 {"id": 301053, "section": "1", "name": "pssvg", "url": "/docs/linux/man/1-pssvg/", "title": "pssvg(1)", "description": "pssvg – convert Photoshop® gradients to SVG."}
-{"id": 301054, "section": "1", "name": "pst2dii", "url": "/docs/linux/man/1-pst2dii/", "title": "pst2dii(1)", "description": "pst2dii – extract email messages from a MS Outlook .pst file in DII load format"}
-{"id": 301055, "section": "1", "name": "pst2ldif", "url": "/docs/linux/man/1-pst2ldif/", "title": "pst2ldif(1)", "description": "pst2ldif – extract contacts from a MS Outlook .pst file in .ldif format"}
+{"id": 301054, "section": "1", "name": "pst2dii", "url": "/docs/linux/man/1-pst2dii/", "title": "pst2dii(1)", "description": "pst2dii – extract email messages from an MS Outlook .pst file in DII load format"}
+{"id": 301055, "section": "1", "name": "pst2ldif", "url": "/docs/linux/man/1-pst2ldif/", "title": "pst2ldif(1)", "description": "pst2ldif – extract contacts from an MS Outlook .pst file in .ldif format"}
 {"id": 301056, "section": "1", "name": "pstatus", "url": "/docs/linux/man/1-pstatus/", "title": "pstatus(1)", "description": "pstatus – show device status"}
 {"id": 301057, "section": "1", "name": "pstex2eps", "url": "/docs/linux/man/1-pstex2eps/", "title": "pstex2eps(1)", "description": "pstex2eps – Generate EPS file from PLplot pstex driver generated file"}
 {"id": 301058, "section": "1", "name": "pstext", "url": "/docs/linux/man/1-pstext/", "title": "pstext(1)", "description": "pstext – Plot or typeset text on maps"}
@@ -10005,7 +10005,7 @@
 {"id": 301060, "section": "1", "name": "pstoimg", "url": "/docs/linux/man/1-pstoimg/", "title": "pstoimg(1)", "description": "pstoimg – Convert a PostScript file to a bitmap image using Ghostscript and the Netpbm utilities"}
 {"id": 301061, "section": "1", "name": "pstopdf", "url": "/docs/linux/man/1-pstopdf/", "title": "pstopdf(1)", "description": "pstopdf – convert EPS to PDF"}
 {"id": 301062, "section": "1", "name": "pstopnm", "url": "/docs/linux/man/1-pstopnm/", "title": "pstopnm(1)", "description": "pstopnm – convert a PostScript file to a PNM image"}
-{"id": 301063, "section": "1", "name": "pstops", "url": "/docs/linux/man/1-pstops/", "title": "pstops(1)", "description": "pstops – shuffle pages in a PostScript file"}
+{"id": 301063, "section": "1", "name": "pstops", "url": "/docs/linux/man/1-pstops/", "title": "pstops(1)", "description": "pstops"}
 {"id": 301064, "section": "1", "name": "pstree", "url": "/docs/linux/man/1-pstree/", "title": "pstree(1)", "description": "pstree – display a tree of processes"}
 {"id": 301065, "section": "1", "name": "pstree-x11", "url": "/docs/linux/man/1-pstree-x11/", "title": "pstree-x11(1)", "description": "pstree – display a tree of processes"}
 {"id": 301066, "section": "1", "name": "pstruct", "url": "/docs/linux/man/1-pstruct/", "title": "pstruct(1)", "description": "c2ph, pstruct – Dump C structures as generated from \"cc -g -S\" stabs"}
@@ -10151,7 +10151,7 @@
 {"id": 301206, "section": "1", "name": "pytrademgen", "url": "/docs/linux/man/1-pytrademgen/", "title": "pytrademgen(1)", "description": "pytrademgen –"}
 {"id": 301207, "section": "1", "name": "pyvenv-3", "url": "/docs/linux/man/1-pyvenv-3/", "title": "pyvenv-3(1)", "description": "pyvenv-3.3 – create virtual python environments"}
 {"id": 301208, "section": "1", "name": "pzstd", "url": "/docs/linux/man/1-pzstd/", "title": "pzstd(1)", "description": "PZSTD – parallelized Zstandard compression, a la pigz"}
-{"id": 301209, "section": "1", "name": "qacct", "url": "/docs/linux/man/1-qacct/", "title": "qacct(1)", "description": "qacct – report and account for xxQS_NAMExx usage"}
+{"id": 301209, "section": "1", "name": "qacct", "url": "/docs/linux/man/1-qacct/", "title": "qacct(1)", "description": "qacct – report and account for Grid Engine usage"}
 {"id": 301210, "section": "1", "name": "qalter-torque", "url": "/docs/linux/man/1-qalter-torque/", "title": "qalter-torque(1)", "description": "qalter – alter pbs batch job"}
 {"id": 301211, "section": "1", "name": "qbittorrent-nox", "url": "/docs/linux/man/1-qbittorrent-nox/", "title": "qbittorrent-nox(1)", "description": "qBittorrent-nox – a command line Bittorrent client written in C++ / Qt"}
 {"id": 301212, "section": "1", "name": "qbittorrent", "url": "/docs/linux/man/1-qbittorrent/", "title": "qbittorrent(1)", "description": ""}
@@ -10159,7 +10159,7 @@
 {"id": 301214, "section": "1", "name": "qcatool-qt5", "url": "/docs/linux/man/1-qcatool-qt5/", "title": "qcatool-qt5(1)", "description": "qcatool – command line tool for the Qt Cryptographic Architecture"}
 {"id": 301215, "section": "1", "name": "qcatool2", "url": "/docs/linux/man/1-qcatool2/", "title": "qcatool2(1)", "description": "qcatool – command line tool for the Qt Cryptographic Architecture"}
 {"id": 301216, "section": "1", "name": "qchkpt", "url": "/docs/linux/man/1-qchkpt/", "title": "qchkpt(1)", "description": "qchkpt – checkpoint pbs batch jobs"}
-{"id": 301217, "section": "1", "name": "qconf", "url": "/docs/linux/man/1-qconf/", "title": "qconf(1)", "description": "qconf – xxQS_NAMExx Queue Configuration"}
+{"id": 301217, "section": "1", "name": "qconf", "url": "/docs/linux/man/1-qconf/", "title": "qconf(1)", "description": "qconf – Grid Engine Queue Configuration"}
 {"id": 301218, "section": "1", "name": "qdbus", "url": "/docs/linux/man/1-qdbus/", "title": "qdbus(1)", "description": "qdbus – a communication-interface for qt-based applications"}
 {"id": 301219, "section": "1", "name": "qdel-ge", "url": "/docs/linux/man/1-qdel-ge/", "title": "qdel-ge(1)", "description": "qdel – delete Grid Engine jobs from queues"}
 {"id": 301220, "section": "1", "name": "qdel-torque", "url": "/docs/linux/man/1-qdel-torque/", "title": "qdel-torque(1)", "description": "qdel – delete pbs batch job"}
@@ -10171,7 +10171,7 @@
 {"id": 301226, "section": "1", "name": "qemu-system-x86_64", "url": "/docs/linux/man/1-qemu-system-x86_64/", "title": "qemu-system-x86_64(1)", "description": "qemu-doc – QEMU version 4.2.0 User Documentation"}
 {"id": 301227, "section": "1", "name": "qemu-system", "url": "/docs/linux/man/1-qemu-system/", "title": "qemu-system(1)", "description": "qemu – QEMU User Documentation"}
 {"id": 301228, "section": "1", "name": "qemu", "url": "/docs/linux/man/1-qemu/", "title": "qemu(1)", "description": "qemu-doc – QEMU Emulator User Documentation"}
-{"id": 301229, "section": "1", "name": "qevent", "url": "/docs/linux/man/1-qevent/", "title": "qevent(1)", "description": "qevent – subscribe and respond to xxQS_NAMExx events"}
+{"id": 301229, "section": "1", "name": "qevent", "url": "/docs/linux/man/1-qevent/", "title": "qevent(1)", "description": "qevent – subscribe and respond to Grid Engine events"}
 {"id": 301230, "section": "1", "name": "qfaxreader", "url": "/docs/linux/man/1-qfaxreader/", "title": "qfaxreader(1)", "description": ""}
 {"id": 301231, "section": "1", "name": "qgis", "url": "/docs/linux/man/1-qgis/", "title": "qgis(1)", "description": "qgis – QGIS Geographic Information System"}
 {"id": 301232, "section": "1", "name": "qgpumode", "url": "/docs/linux/man/1-qgpumode/", "title": "qgpumode(1)", "description": "qgpumode – change GPU mode"}
@@ -10179,7 +10179,7 @@
 {"id": 301234, "section": "1", "name": "qhold-ge", "url": "/docs/linux/man/1-qhold-ge/", "title": "qhold-ge(1)", "description": "qhold – hold back Grid Engine jobs from execution"}
 {"id": 301235, "section": "1", "name": "qhold-torque", "url": "/docs/linux/man/1-qhold-torque/", "title": "qhold-torque(1)", "description": "qhold – hold pbs batch jobs"}
 {"id": 301236, "section": "1", "name": "qhold", "url": "/docs/linux/man/1-qhold/", "title": "qhold(1)", "description": "qhold – hold batch jobs"}
-{"id": 301237, "section": "1", "name": "qhost", "url": "/docs/linux/man/1-qhost/", "title": "qhost(1)", "description": "qhost – show the status of xxQS_NAMExx hosts, queues, jobs"}
+{"id": 301237, "section": "1", "name": "qhost", "url": "/docs/linux/man/1-qhost/", "title": "qhost(1)", "description": "qhost – show the status of Grid Engine hosts, queues, jobs"}
 {"id": 301238, "section": "1", "name": "qhull", "url": "/docs/linux/man/1-qhull/", "title": "qhull(1)", "description": ""}
 {"id": 301239, "section": "1", "name": "qjackctl", "url": "/docs/linux/man/1-qjackctl/", "title": "qjackctl(1)", "description": "qjackctl – User interface for controlling JACK (Jack Audio Connection Kit)"}
 {"id": 301240, "section": "1", "name": "qlandkartegt", "url": "/docs/linux/man/1-qlandkartegt/", "title": "qlandkartegt(1)", "description": "QLandkarteGT – GPS mapping (GeoTiff and vector) and GPSr management"}
@@ -10189,7 +10189,7 @@
 {"id": 301244, "section": "1", "name": "qmgr", "url": "/docs/linux/man/1-qmgr/", "title": "qmgr(1)", "description": "qmgr – pbs batch system manager"}
 {"id": 301245, "section": "1", "name": "qmi-network", "url": "/docs/linux/man/1-qmi-network/", "title": "qmi-network(1)", "description": "qmi-network – Simple network management of QMI devices"}
 {"id": 301246, "section": "1", "name": "qmicli", "url": "/docs/linux/man/1-qmicli/", "title": "qmicli(1)", "description": "qmicli – Control QMI devices"}
-{"id": 301247, "section": "1", "name": "qmod", "url": "/docs/linux/man/1-qmod/", "title": "qmod(1)", "description": "qmod – modify a xxQS_NAMExx queue and running job"}
+{"id": 301247, "section": "1", "name": "qmod", "url": "/docs/linux/man/1-qmod/", "title": "qmod(1)", "description": "qmod – modify a Grid Engine queue and running job"}
 {"id": 301248, "section": "1", "name": "qmon", "url": "/docs/linux/man/1-qmon/", "title": "qmon(1)", "description": "qmon – X-Windows OSF/Motif graphical user interface for xxQS_NAMExx"}
 {"id": 301249, "section": "1", "name": "qmove", "url": "/docs/linux/man/1-qmove/", "title": "qmove(1)", "description": "qmove – move batch jobs"}
 {"id": 301250, "section": "1", "name": "qmqp-sink", "url": "/docs/linux/man/1-qmqp-sink/", "title": "qmqp-sink(1)", "description": "qmqp-sink – parallelized QMQP test server"}
@@ -10201,8 +10201,8 @@
 {"id": 301256, "section": "1", "name": "qpdfview", "url": "/docs/linux/man/1-qpdfview/", "title": "qpdfview(1)", "description": "qpdfview – tabbed document viewer"}
 {"id": 301257, "section": "1", "name": "qperf", "url": "/docs/linux/man/1-qperf/", "title": "qperf(1)", "description": "qperf – Measure RDMA and IP performance"}
 {"id": 301258, "section": "1", "name": "qpidd", "url": "/docs/linux/man/1-qpidd/", "title": "qpidd(1)", "description": "qpidd – the Qpid AMQP Message Broker Daemon"}
-{"id": 301259, "section": "1", "name": "qping", "url": "/docs/linux/man/1-qping/", "title": "qping(1)", "description": "qping – check application status of xxQS_NAMExx daemons."}
-{"id": 301260, "section": "1", "name": "qquota", "url": "/docs/linux/man/1-qquota/", "title": "qquota(1)", "description": "qquota – shows current usage of xxQS_NAMExx resource quotas"}
+{"id": 301259, "section": "1", "name": "qping", "url": "/docs/linux/man/1-qping/", "title": "qping(1)", "description": "qping – check application status of Grid Engine daemons."}
+{"id": 301260, "section": "1", "name": "qquota", "url": "/docs/linux/man/1-qquota/", "title": "qquota(1)", "description": "qquota – shows current usage of Grid Engine resource quotas"}
 {"id": 301261, "section": "1", "name": "qr", "url": "/docs/linux/man/1-qr/", "title": "qr(1)", "description": "qr – script to create QR codes at the command line"}
 {"id": 301262, "section": "1", "name": "qrdel", "url": "/docs/linux/man/1-qrdel/", "title": "qrdel(1)", "description": "qrdel – delete xxQS_NAMExx Advance Reservations (AR)"}
 {"id": 301263, "section": "1", "name": "qrencode", "url": "/docs/linux/man/1-qrencode/", "title": "qrencode(1)", "description": "qrencode – Encode input data in a QR Code and save as a PNG or EPS image."}
