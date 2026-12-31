@@ -8,23 +8,9 @@ url: "/docs/linux/man/3-cfg_value_t/"
 description: "cfg_value_t – Data structure holding the value of a fundamental option value."
 ---
 
-<p> cfg_value_t &#8211; Data structure holding the value of a fundamental option value. </p>
-<h2>SYNOPSIS</h2>
-<p> #include &lt;confuse.h&gt; </p>
-<h3>Data Fields</h3>
-<p> long int <code>number</code><br/>
- <i>integer value </i><br/>
- double <code>fpnumber</code><br/>
- <i>floating point value </i><br/>
- <code>cfg_bool_t</code> <code>boolean</code><br/>
- <i>boolean value </i><br/>
- char * <code>string</code><br/>
- <i>string value </i><br/>
- <code>cfg_t</code> * <code>section</code><br/>
- <i>section value </i><br/>
- void * <code>ptr</code><br/>
- <i>user-defined value </i></p>
-<h2>Detailed Description</h2>
-<p> Data structure holding the value of a fundamental option value. </p>
-<h2>Author</h2>
-<p> Generated automatically by Doxygen for confuse from the source code. </p>
+<p>cfg_value_t – Data structure holding the value of a fundamental option value.</p>
+ <h2>SYNOPSIS</h2>
+<pre><code>#include &lt;confuse.h&gt;</code></pre><h3>Data Fields</h3><p>long int number integer value int8_t i8 8-bit signed integer value int16_t i16 16-bit signed integer value int32_t i32 32-bit signed integer value int64_t i64 64-bit signed integer value uint8_t u8 8-bit unsigned integer value uint16_t u16 16-bit unsigned integer value uint32_t u32 32-bit unsigned integer value uint64_t u64 64-bit unsigned integer value double fpnumber floating point value cfg_bool_t boolean boolean value char * string string value cfg_t * section section value void * ptr user-defined value</p><h2>Detailed Description</h2>
+<p>Data structure holding the value of a fundamental option value.</p>
+ <h2>Author</h2>
+<p>Generated automatically by Doxygen for libConfuse from the source code.</p>

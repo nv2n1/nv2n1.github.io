@@ -8,10 +8,51 @@ url: "/docs/linux/man/3-deprecated/"
 description: "deprecated – Deprecated List"
 ---
 
-<p> deprecated &#8211; Deprecated List </p>
-<dl>
-<dt><code>Global dmlite_any_new_long_array</code> (unsigned n, long *lv)</dt>
-<dd> Use dmlite_set_array instead.</dd>
-<dt><code>Global dmlite_any_new_string_array</code> (unsigned n, const char **strv)</dt>
-<dd> Use dmlite_set_array instead.</dd></dl>
-<hr>
+<p>deprecated – Deprecated List</p>
+
+<dl> 
+<dt><b>Global </b><b>cbi</b><b> (port, bit)</b></dt> 
+ 
+ 
+ 
+<dt><b>Global </b><b>enable_external_int</b><b> (mask)</b></dt> 
+ 
+ 
+ 
+<dt><b>Global </b><b>inb</b><b> (port)</b></dt> 
+ 
+ 
+ 
+<dt><b>Global </b><b>inp</b><b> (port)</b></dt> 
+ 
+ 
+ 
+<dt><b>Global </b><b>INTERRUPT</b><b> (signame)</b></dt> 
+ 
+ 
+ 
+<dt><b>Global </b><b>ISR_ALIAS</b><b> (vector, target_vector)</b></dt> 
+ 
+ 
+<dd>For new code, the use of <b>ISR(..., ISR_ALIASOF(...))</b> is recommended.  </dd> 
+<dt><b>Global </b><b>outb</b><b> (port, val)</b></dt> 
+ 
+ 
+ 
+<dt><b>Global </b><b>outp</b><b> (val, port)</b></dt> 
+ 
+ 
+ 
+<dt><b>Global </b><b>sbi</b><b> (port, bit)</b></dt> 
+ 
+ 
+ 
+<dt><b>Global </b><b>SIGNAL</b><b> (vector)</b></dt> 
+ 
+ 
+<dd>Do not use <b>SIGNAL()</b> in new code. Use <b>ISR()</b> instead.  </dd> 
+<dt><b>Global </b><b>timer_enable_int</b><b> (unsigned char ints)</b></dt> 
+ 
+ 
+
+</dl>

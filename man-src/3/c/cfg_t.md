@@ -5,35 +5,16 @@ name: "cfg_t"
 section: "3"
 letter: "c"
 url: "/docs/linux/man/3-cfg_t/"
-description: "cfg_t – Data structure holding information about a 'section'."
+description: "cfg_t – Data structure holding information about a \"section\"."
 ---
 
-<p> cfg_t &#8211; Data structure holding information about a &#8216;section&#8217;. </p>
-<h2>SYNOPSIS</h2>
-<p> #include &lt;confuse.h&gt; </p>
-<h3>Data Fields</h3>
-<p> cfg_flag_t <code>flags</code><br/>
- <i>Any flags passed to </i><code>cfg_init()</code>.<br/>
- char * <code>name</code><br/>
- <i>The name of this section, the root section returned from </i><code>cfg_init()</code> is always named &#8216;root&#8217;.<br/>
- <code>cfg_opt_t</code> * <code>opts</code><br/>
- <i>Array of options. </i><br/>
- char * <code>title</code><br/>
- <i>Optional title for this section, only set if CFGF_TITLE flag is set. </i><br/>
- char * <code>filename</code><br/>
- <i>Name of the file being parsed. </i><br/>
- int <code>line</code><br/>
- <i>Line number in the config file. </i><br/>
- <code>cfg_errfunc_t</code> <code>errfunc</code><br/>
- <i>This function (if set with cfg_set_error_function) is called for any error message. </i></p>
-<h2>Detailed Description</h2>
-<p> Data structure holding information about a &#8216;section&#8217;. </p>
-<p> Sections can be nested. A section has a list of options (strings, numbers, booleans or other sections) grouped together. </p>
-<p> <code>Examples: </code> </p>
-<p> <code>ftpconf.c</code>, <code>reread.c</code>, and <code>simple.c</code>.</p>
-<h2>Field Documentation</h2>
-<h3><code>cfg_errfunc_t</code> <code>cfg_t::errfunc</code></h3>
-<p> This function (if set with cfg_set_error_function) is called for any error message. </p>
-<p> Referenced by cfg_error(), cfg_init(), cfg_set_error_function(), and cfg_setopt(). </p>
-<h2>Author</h2>
-<p> Generated automatically by Doxygen for confuse from the source code. </p>
+<p>cfg_t – Data structure holding information about a &quot;section&quot;.</p>
+ <h2>SYNOPSIS</h2>
+<pre><code>#include &lt;confuse.h&gt;</code></pre><h3>Data Fields</h3><p>cfg_flag_t flags Any flags passed to cfg_init(). char * name The name of this section, the root section returned from cfg_init() is always named root". char * comment Optional annotation/comment. cfg_opt_t * opts Array of options. char * title Optional title for this section, only set if CFGF_TITLE flag is set. char * filename Name of the file being parsed. int line Line number in the config file. cfg_errfunc_t errfunc This function (if set with cfg_set_error_function) is called for any error message. cfg_searchpath_t * path Linked list of directories to search. cfg_print_filter_func_t pff Printing filter function. char * raw Verbatim body, set for CFGT_RAWSEC sections.</p><h2>Detailed Description</h2>
+<p>Data structure holding information about a &quot;section&quot;.</p>
+<p>Sections can be nested. A section has a list of options (strings, numbers, booleans or other sections) grouped together.</p>
+<p><b>Examples</b> <br/> <b>addsec.c</b>, <b>cli.c</b>, <b>deprecated.c</b>, <b>env.c</b>, <b>ftpconf.c</b>, <b>nested.c</b>, <b>parsebuf.c</b>, <b>reread.c</b>, and <b>simple.c</b>.</p> <h2>Field Documentation</h2> <h3><b>cfg_errfunc_t</b> cfg_t::errfunc</h3>
+<p>This function (if set with cfg_set_error_function) is called for any error message.</p>
+<p>Referenced by <b>cfg_addtsec()</b>, <b>cfg_error()</b>, <b>cfg_init()</b>, <b>cfg_set_error_function()</b>, and <b>cfg_setopt()</b>.</p>
+ <h2>Author</h2>
+<p>Generated automatically by Doxygen for libConfuse from the source code.</p>

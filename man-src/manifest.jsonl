@@ -12758,13 +12758,13 @@
 {"id": 303822, "section": "1", "name": "x86_64-linux-gnu-size", "url": "/docs/linux/man/1-x86_64-linux-gnu-size/", "title": "x86_64-linux-gnu-size(1)", "description": "size – list section sizes and total size of binary files"}
 {"id": 303823, "section": "1", "name": "x86_64-linux-gnu-strings", "url": "/docs/linux/man/1-x86_64-linux-gnu-strings/", "title": "x86_64-linux-gnu-strings(1)", "description": "strings – print the sequences of printable characters in files"}
 {"id": 303824, "section": "1", "name": "x86_64-linux-gnu-strip", "url": "/docs/linux/man/1-x86_64-linux-gnu-strip/", "title": "x86_64-linux-gnu-strip(1)", "description": "strip – discard symbols and other data from object files"}
-{"id": 303825, "section": "1", "name": "x86_64-w64-mingw32-addr2line", "url": "/docs/linux/man/1-x86_64-w64-mingw32-addr2line/", "title": "x86_64-w64-mingw32-addr2line(1)", "description": "addr2line – convert addresses into file names and line numbers."}
+{"id": 303825, "section": "1", "name": "x86_64-w64-mingw32-addr2line", "url": "/docs/linux/man/1-x86_64-w64-mingw32-addr2line/", "title": "x86_64-w64-mingw32-addr2line(1)", "description": "addr2line – convert addresses or symbol+offset into file names and line numbers"}
 {"id": 303826, "section": "1", "name": "x86_64-w64-mingw32-ar", "url": "/docs/linux/man/1-x86_64-w64-mingw32-ar/", "title": "x86_64-w64-mingw32-ar(1)", "description": "ar – create, modify, and extract from archives"}
 {"id": 303827, "section": "1", "name": "x86_64-w64-mingw32-as", "url": "/docs/linux/man/1-x86_64-w64-mingw32-as/", "title": "x86_64-w64-mingw32-as(1)", "description": "AS – the portable GNU assembler."}
 {"id": 303828, "section": "1", "name": "x86_64-w64-mingw32-cfilt", "url": "/docs/linux/man/1-x86_64-w64-mingw32-cfilt/", "title": "x86_64-w64-mingw32-cfilt(1)", "description": "c++filt – Demangle C++ and Java symbols."}
 {"id": 303829, "section": "1", "name": "x86_64-w64-mingw32-cpp", "url": "/docs/linux/man/1-x86_64-w64-mingw32-cpp/", "title": "x86_64-w64-mingw32-cpp(1)", "description": "cpp – The C Preprocessor"}
-{"id": 303830, "section": "1", "name": "x86_64-w64-mingw32-dlltool", "url": "/docs/linux/man/1-x86_64-w64-mingw32-dlltool/", "title": "x86_64-w64-mingw32-dlltool(1)", "description": "dlltool – Create files needed to build and use DLLs."}
-{"id": 303831, "section": "1", "name": "x86_64-w64-mingw32-elfedit", "url": "/docs/linux/man/1-x86_64-w64-mingw32-elfedit/", "title": "x86_64-w64-mingw32-elfedit(1)", "description": "elfedit – Update the ELF header of ELF files."}
+{"id": 303830, "section": "1", "name": "x86_64-w64-mingw32-dlltool", "url": "/docs/linux/man/1-x86_64-w64-mingw32-dlltool/", "title": "x86_64-w64-mingw32-dlltool(1)", "description": "dlltool – create files needed to build and use DLLs"}
+{"id": 303831, "section": "1", "name": "x86_64-w64-mingw32-elfedit", "url": "/docs/linux/man/1-x86_64-w64-mingw32-elfedit/", "title": "x86_64-w64-mingw32-elfedit(1)", "description": "elfedit – update ELF header and program property of ELF files"}
 {"id": 303832, "section": "1", "name": "x86_64-w64-mingw32-g", "url": "/docs/linux/man/1-x86_64-w64-mingw32-g/", "title": "x86_64-w64-mingw32-g(1)", "description": "gcc – GNU project C and C++ compiler"}
 {"id": 303833, "section": "1", "name": "x86_64-w64-mingw32-gcc", "url": "/docs/linux/man/1-x86_64-w64-mingw32-gcc/", "title": "x86_64-w64-mingw32-gcc(1)", "description": "gcc – GNU project C and C++ compiler"}
 {"id": 303834, "section": "1", "name": "x86_64-w64-mingw32-gcov", "url": "/docs/linux/man/1-x86_64-w64-mingw32-gcov/", "title": "x86_64-w64-mingw32-gcov(1)", "description": "gcov – coverage testing tool"}
@@ -12774,15 +12774,15 @@
 {"id": 303838, "section": "1", "name": "x86_64-w64-mingw32-nlmconv", "url": "/docs/linux/man/1-x86_64-w64-mingw32-nlmconv/", "title": "x86_64-w64-mingw32-nlmconv(1)", "description": "nlmconv – converts object code into an NLM."}
 {"id": 303839, "section": "1", "name": "x86_64-w64-mingw32-nm", "url": "/docs/linux/man/1-x86_64-w64-mingw32-nm/", "title": "x86_64-w64-mingw32-nm(1)", "description": "nm – list symbols from object files"}
 {"id": 303840, "section": "1", "name": "x86_64-w64-mingw32-objcopy", "url": "/docs/linux/man/1-x86_64-w64-mingw32-objcopy/", "title": "x86_64-w64-mingw32-objcopy(1)", "description": "objcopy – copy and translate object files"}
-{"id": 303841, "section": "1", "name": "x86_64-w64-mingw32-objdump", "url": "/docs/linux/man/1-x86_64-w64-mingw32-objdump/", "title": "x86_64-w64-mingw32-objdump(1)", "description": "objdump – display information from object files."}
+{"id": 303841, "section": "1", "name": "x86_64-w64-mingw32-objdump", "url": "/docs/linux/man/1-x86_64-w64-mingw32-objdump/", "title": "x86_64-w64-mingw32-objdump(1)", "description": "objdump – display information from object files"}
 {"id": 303842, "section": "1", "name": "x86_64-w64-mingw32-pkg-config", "url": "/docs/linux/man/1-x86_64-w64-mingw32-pkg-config/", "title": "x86_64-w64-mingw32-pkg-config(1)", "description": "pkg-config – Return metainformation about installed libraries"}
-{"id": 303843, "section": "1", "name": "x86_64-w64-mingw32-ranlib", "url": "/docs/linux/man/1-x86_64-w64-mingw32-ranlib/", "title": "x86_64-w64-mingw32-ranlib(1)", "description": "ranlib – generate index to archive."}
-{"id": 303844, "section": "1", "name": "x86_64-w64-mingw32-readelf", "url": "/docs/linux/man/1-x86_64-w64-mingw32-readelf/", "title": "x86_64-w64-mingw32-readelf(1)", "description": "readelf – Displays information about ELF files."}
-{"id": 303845, "section": "1", "name": "x86_64-w64-mingw32-size", "url": "/docs/linux/man/1-x86_64-w64-mingw32-size/", "title": "x86_64-w64-mingw32-size(1)", "description": "size – list section sizes and total size."}
-{"id": 303846, "section": "1", "name": "x86_64-w64-mingw32-strings", "url": "/docs/linux/man/1-x86_64-w64-mingw32-strings/", "title": "x86_64-w64-mingw32-strings(1)", "description": "strings – print the strings of printable characters in files."}
-{"id": 303847, "section": "1", "name": "x86_64-w64-mingw32-strip", "url": "/docs/linux/man/1-x86_64-w64-mingw32-strip/", "title": "x86_64-w64-mingw32-strip(1)", "description": "strip – Discard symbols from object files."}
-{"id": 303848, "section": "1", "name": "x86_64-w64-mingw32-windmc", "url": "/docs/linux/man/1-x86_64-w64-mingw32-windmc/", "title": "x86_64-w64-mingw32-windmc(1)", "description": "windmc – generates Windows message resources."}
-{"id": 303849, "section": "1", "name": "x86_64-w64-mingw32-windres", "url": "/docs/linux/man/1-x86_64-w64-mingw32-windres/", "title": "x86_64-w64-mingw32-windres(1)", "description": "windres – manipulate Windows resources."}
+{"id": 303843, "section": "1", "name": "x86_64-w64-mingw32-ranlib", "url": "/docs/linux/man/1-x86_64-w64-mingw32-ranlib/", "title": "x86_64-w64-mingw32-ranlib(1)", "description": "ranlib – generate an index to an archive"}
+{"id": 303844, "section": "1", "name": "x86_64-w64-mingw32-readelf", "url": "/docs/linux/man/1-x86_64-w64-mingw32-readelf/", "title": "x86_64-w64-mingw32-readelf(1)", "description": "readelf – display information about ELF files"}
+{"id": 303845, "section": "1", "name": "x86_64-w64-mingw32-size", "url": "/docs/linux/man/1-x86_64-w64-mingw32-size/", "title": "x86_64-w64-mingw32-size(1)", "description": "size – list section sizes and total size of binary files"}
+{"id": 303846, "section": "1", "name": "x86_64-w64-mingw32-strings", "url": "/docs/linux/man/1-x86_64-w64-mingw32-strings/", "title": "x86_64-w64-mingw32-strings(1)", "description": "strings – print the sequences of printable characters in files"}
+{"id": 303847, "section": "1", "name": "x86_64-w64-mingw32-strip", "url": "/docs/linux/man/1-x86_64-w64-mingw32-strip/", "title": "x86_64-w64-mingw32-strip(1)", "description": "strip – discard symbols and other data from object files"}
+{"id": 303848, "section": "1", "name": "x86_64-w64-mingw32-windmc", "url": "/docs/linux/man/1-x86_64-w64-mingw32-windmc/", "title": "x86_64-w64-mingw32-windmc(1)", "description": "windmc – generates Windows message resources"}
+{"id": 303849, "section": "1", "name": "x86_64-w64-mingw32-windres", "url": "/docs/linux/man/1-x86_64-w64-mingw32-windres/", "title": "x86_64-w64-mingw32-windres(1)", "description": "windres – manipulate Windows resources"}
 {"id": 303850, "section": "1", "name": "x_edit", "url": "/docs/linux/man/1-x_edit/", "title": "x_edit(1)", "description": "x_edit – convert between binary and ASCII crossover correction tables."}
 {"id": 303851, "section": "1", "name": "x_init", "url": "/docs/linux/man/1-x_init/", "title": "x_init(1)", "description": "x_init – Initialization of Cross-Over Data Bases."}
 {"id": 303852, "section": "1", "name": "x_list", "url": "/docs/linux/man/1-x_list/", "title": "x_list(1)", "description": "x_list – Extract Cross-Over Information from the Data Base."}
@@ -12808,7 +12808,7 @@
 {"id": 303872, "section": "1", "name": "xas", "url": "/docs/linux/man/1-xas/", "title": "xas(1)", "description": "xas – X-Chat aMule Statistics"}
 {"id": 303873, "section": "1", "name": "xaumix", "url": "/docs/linux/man/1-xaumix/", "title": "xaumix(1)", "description": "xaumix – aumix wrapper for X"}
 {"id": 303874, "section": "1", "name": "xauth", "url": "/docs/linux/man/1-xauth/", "title": "xauth(1)", "description": "xauth – X authority file utility"}
-{"id": 303875, "section": "1", "name": "xawtv-remote", "url": "/docs/linux/man/1-xawtv-remote/", "title": "xawtv-remote(1)", "description": "xawtv-remote, v4lctl — control video4linux devices"}
+{"id": 303875, "section": "1", "name": "xawtv-remote", "url": "/docs/linux/man/1-xawtv-remote/", "title": "xawtv-remote(1)", "description": "xawtv-remote, v4lctl – control video4linux devices"}
 {"id": 303876, "section": "1", "name": "xawtv", "url": "/docs/linux/man/1-xawtv/", "title": "xawtv(1)", "description": "xawtv – a X11 program for watching TV"}
 {"id": 303877, "section": "1", "name": "xbacklight", "url": "/docs/linux/man/1-xbacklight/", "title": "xbacklight(1)", "description": "xbacklight – adjust backlight brightness using RandR extension"}
 {"id": 303878, "section": "1", "name": "xbiff", "url": "/docs/linux/man/1-xbiff/", "title": "xbiff(1)", "description": "xbiff – mailbox flag for X"}
@@ -12972,9 +12972,9 @@
 {"id": 304036, "section": "1", "name": "xm", "url": "/docs/linux/man/1-xm/", "title": "xm(1)", "description": "xm – Xen management user interface"}
 {"id": 304037, "section": "1", "name": "xmag", "url": "/docs/linux/man/1-xmag/", "title": "xmag(1)", "description": "xmag – magnify parts of the screen"}
 {"id": 304038, "section": "1", "name": "xman", "url": "/docs/linux/man/1-xman/", "title": "xman(1)", "description": "xman – Manual page display program for the X Window System"}
-{"id": 304039, "section": "1", "name": "xmbind", "url": "/docs/linux/man/1-xmbind/", "title": "xmbind(1)", "description": "xmbind — Configures virtual key bindings"}
+{"id": 304039, "section": "1", "name": "xmbind", "url": "/docs/linux/man/1-xmbind/", "title": "xmbind(1)", "description": "xmbind – Configures virtual key bindings \"xmbind\""}
 {"id": 304040, "section": "1", "name": "xmessage", "url": "/docs/linux/man/1-xmessage/", "title": "xmessage(1)", "description": "xmessage – display a message or query in a window (X-based /bin/echo)"}
-{"id": 304041, "section": "1", "name": "xmgrace", "url": "/docs/linux/man/1-xmgrace/", "title": "xmgrace(1)", "description": "grace – command line interface xmgrace – full-featured GUI mode gracebat – batch mode – print and exit"}
+{"id": 304041, "section": "1", "name": "xmgrace", "url": "/docs/linux/man/1-xmgrace/", "title": "xmgrace(1)", "description": "grace – command line interface xmgrace – full-featured GUI mode gracebat - batch mode - print and exit"}
 {"id": 304042, "section": "1", "name": "xminicom", "url": "/docs/linux/man/1-xminicom/", "title": "xminicom(1)", "description": "xminicom – friendly serial communication program"}
 {"id": 304043, "section": "1", "name": "xmkmf", "url": "/docs/linux/man/1-xmkmf/", "title": "xmkmf(1)", "description": "xmkmf – create a Makefile from an Imakefile"}
 {"id": 304044, "section": "1", "name": "xml-resolver", "url": "/docs/linux/man/1-xml-resolver/", "title": "xml-resolver(1)", "description": "xml-resolver – A simple command-line resolver"}
@@ -12991,10 +12991,10 @@
 {"id": 304055, "section": "1", "name": "xml2po", "url": "/docs/linux/man/1-xml2po/", "title": "xml2po(1)", "description": "xml2po – program to create a PO-template file from a DocBook XML file and merge it back into a (translated) XML file"}
 {"id": 304056, "section": "1", "name": "xml2pot", "url": "/docs/linux/man/1-xml2pot/", "title": "xml2pot(1)", "description": "xml2pot – Creates a PO template file from a DocBook XML file."}
 {"id": 304057, "section": "1", "name": "xml_grep", "url": "/docs/linux/man/1-xml_grep/", "title": "xml_grep(1)", "description": "xml_grep – grep XML files looking for specific elements"}
-{"id": 304058, "section": "1", "name": "xml_merge", "url": "/docs/linux/man/1-xml_merge/", "title": "xml_merge(1)", "description": ""}
-{"id": 304059, "section": "1", "name": "xml_pp", "url": "/docs/linux/man/1-xml_pp/", "title": "xml_pp(1)", "description": ""}
-{"id": 304060, "section": "1", "name": "xml_spellcheck", "url": "/docs/linux/man/1-xml_spellcheck/", "title": "xml_spellcheck(1)", "description": ""}
-{"id": 304061, "section": "1", "name": "xml_split", "url": "/docs/linux/man/1-xml_split/", "title": "xml_split(1)", "description": ""}
+{"id": 304058, "section": "1", "name": "xml_merge", "url": "/docs/linux/man/1-xml_merge/", "title": "xml_merge(1)", "description": "xml_merge – \"xml_merge\" takes several xml files that have been split using \"xml_split\" and recreates a single file."}
+{"id": 304059, "section": "1", "name": "xml_pp", "url": "/docs/linux/man/1-xml_pp/", "title": "xml_pp(1)", "description": "xml_pp – xml pretty-printer"}
+{"id": 304060, "section": "1", "name": "xml_spellcheck", "url": "/docs/linux/man/1-xml_spellcheck/", "title": "xml_spellcheck(1)", "description": "xml_spellcheck – spellcheck XML files"}
+{"id": 304061, "section": "1", "name": "xml_split", "url": "/docs/linux/man/1-xml_split/", "title": "xml_split(1)", "description": "xml_split – \"xml_split\" takes a (presumably big) XML file and split it in several smaller files."}
 {"id": 304062, "section": "1", "name": "xml_to_db", "url": "/docs/linux/man/1-xml_to_db/", "title": "xml_to_db(1)", "description": "xml_to_db – convert a subset of XML into fsdb"}
 {"id": 304063, "section": "1", "name": "xmlcatalog", "url": "/docs/linux/man/1-xmlcatalog/", "title": "xmlcatalog(1)", "description": "xmlcatalog – Command line tool to parse and manipulate XML or SGML catalog files."}
 {"id": 304064, "section": "1", "name": "xmlcopyeditor", "url": "/docs/linux/man/1-xmlcopyeditor/", "title": "xmlcopyeditor(1)", "description": "xmlcopyeditor – fast, free, validating XML editor"}
@@ -13062,9 +13062,9 @@
 {"id": 304126, "section": "1", "name": "xsane", "url": "/docs/linux/man/1-xsane/", "title": "xsane(1)", "description": "xsane – scanner frontend for SANE"}
 {"id": 304127, "section": "1", "name": "xscreensaver-command", "url": "/docs/linux/man/1-xscreensaver-command/", "title": "xscreensaver-command(1)", "description": "xscreensaver-command – control a running xscreensaver process"}
 {"id": 304128, "section": "1", "name": "xscreensaver-demo", "url": "/docs/linux/man/1-xscreensaver-demo/", "title": "xscreensaver-demo(1)", "description": "xscreensaver-demo – interactively control the background xscreensaver daemon"}
-{"id": 304129, "section": "1", "name": "xscreensaver-getimage-file", "url": "/docs/linux/man/1-xscreensaver-getimage-file/", "title": "xscreensaver-getimage-file(1)", "description": "xscreensaver-getimage-file – put a randomly-selected image on the root window"}
-{"id": 304130, "section": "1", "name": "xscreensaver-getimage-video", "url": "/docs/linux/man/1-xscreensaver-getimage-video/", "title": "xscreensaver-getimage-video(1)", "description": "xscreensaver-getimage-video – put a video frame on the root window"}
-{"id": 304131, "section": "1", "name": "xscreensaver-getimage", "url": "/docs/linux/man/1-xscreensaver-getimage/", "title": "xscreensaver-getimage(1)", "description": "xscreensaver-getimage – put some randomly-selected image on the root window"}
+{"id": 304129, "section": "1", "name": "xscreensaver-getimage-file", "url": "/docs/linux/man/1-xscreensaver-getimage-file/", "title": "xscreensaver-getimage-file(1)", "description": "xscreensaver-getimage-file – select a random image file for use by screen savers"}
+{"id": 304130, "section": "1", "name": "xscreensaver-getimage-video", "url": "/docs/linux/man/1-xscreensaver-getimage-video/", "title": "xscreensaver-getimage-video(1)", "description": "xscreensaver-getimage-video – grab a video still frame for use by screen savers"}
+{"id": 304131, "section": "1", "name": "xscreensaver-getimage", "url": "/docs/linux/man/1-xscreensaver-getimage/", "title": "xscreensaver-getimage(1)", "description": "xscreensaver-getimage – loads a randomly-selected image onto an X11 Drawable for use by screen savers"}
 {"id": 304132, "section": "1", "name": "xscreensaver-text", "url": "/docs/linux/man/1-xscreensaver-text/", "title": "xscreensaver-text(1)", "description": "xscreensaver-text – prints some text to stdout, for use by screen savers."}
 {"id": 304133, "section": "1", "name": "xscreensaver", "url": "/docs/linux/man/1-xscreensaver/", "title": "xscreensaver(1)", "description": "xscreensaver – extensible screen saver and screen locking framework"}
 {"id": 304134, "section": "1", "name": "xsd", "url": "/docs/linux/man/1-xsd/", "title": "xsd(1)", "description": "xsd – Mono's utility for generating schema or class files"}
@@ -13155,20 +13155,20 @@
 {"id": 304219, "section": "1", "name": "yubico-piv-tool", "url": "/docs/linux/man/1-yubico-piv-tool/", "title": "yubico-piv-tool(1)", "description": "yubico-piv-tool – Yubico PIV tool"}
 {"id": 304220, "section": "1", "name": "yubikey-personalization-gui", "url": "/docs/linux/man/1-yubikey-personalization-gui/", "title": "yubikey-personalization-gui(1)", "description": "yubikey-personalization-gui – personalize YubiKey OTP tokens"}
 {"id": 304221, "section": "1", "name": "yum-aliases", "url": "/docs/linux/man/1-yum-aliases/", "title": "yum-aliases(1)", "description": "yum aliases plugin"}
-{"id": 304222, "section": "1", "name": "yum-builddep", "url": "/docs/linux/man/1-yum-builddep/", "title": "yum-builddep(1)", "description": "yum-builddep – install missing dependencies for building an RPM package"}
-{"id": 304223, "section": "1", "name": "yum-changelog", "url": "/docs/linux/man/1-yum-changelog/", "title": "yum-changelog(1)", "description": "yum-changelog"}
-{"id": 304224, "section": "1", "name": "yum-config-manager", "url": "/docs/linux/man/1-yum-config-manager/", "title": "yum-config-manager(1)", "description": "yum-config-manager – manage yum configuration options and yum repositories"}
-{"id": 304225, "section": "1", "name": "yum-debug-dump", "url": "/docs/linux/man/1-yum-debug-dump/", "title": "yum-debug-dump(1)", "description": "yum-debug-dump – write system RPM configuration to a debug-dump file"}
-{"id": 304226, "section": "1", "name": "yum-debug-restore", "url": "/docs/linux/man/1-yum-debug-restore/", "title": "yum-debug-restore(1)", "description": "yum-debug-restore – replay Yum transactions captured in a debug-dump file"}
+{"id": 304222, "section": "1", "name": "yum-builddep", "url": "/docs/linux/man/1-yum-builddep/", "title": "yum-builddep(1)", "description": "yum-builddep – redirecting to DNF builddep Plugin"}
+{"id": 304223, "section": "1", "name": "yum-changelog", "url": "/docs/linux/man/1-yum-changelog/", "title": "yum-changelog(1)", "description": "yum-changelog – redirecting to DNF changelog Plugin"}
+{"id": 304224, "section": "1", "name": "yum-config-manager", "url": "/docs/linux/man/1-yum-config-manager/", "title": "yum-config-manager(1)", "description": "yum-config-manager – redirecting to DNF config-manager Plugin"}
+{"id": 304225, "section": "1", "name": "yum-debug-dump", "url": "/docs/linux/man/1-yum-debug-dump/", "title": "yum-debug-dump(1)", "description": "yum-debug-dump – redirecting to DNF debug Plugin"}
+{"id": 304226, "section": "1", "name": "yum-debug-restore", "url": "/docs/linux/man/1-yum-debug-restore/", "title": "yum-debug-restore(1)", "description": "yum-debug-restore – redirecting to DNF debug Plugin"}
 {"id": 304227, "section": "1", "name": "yum-filter-data", "url": "/docs/linux/man/1-yum-filter-data/", "title": "yum-filter-data(1)", "description": "yum filter data plugin"}
 {"id": 304228, "section": "1", "name": "yum-fs-snapshot", "url": "/docs/linux/man/1-yum-fs-snapshot/", "title": "yum-fs-snapshot(1)", "description": "yum-fs-snapshot"}
-{"id": 304229, "section": "1", "name": "yum-groups-manager", "url": "/docs/linux/man/1-yum-groups-manager/", "title": "yum-groups-manager(1)", "description": "yum-groups-manager – create and edit yum's group metadata"}
+{"id": 304229, "section": "1", "name": "yum-groups-manager", "url": "/docs/linux/man/1-yum-groups-manager/", "title": "yum-groups-manager(1)", "description": "yum-groups-manager – redirecting to DNF groups-manager Plugin"}
 {"id": 304230, "section": "1", "name": "yum-list-data", "url": "/docs/linux/man/1-yum-list-data/", "title": "yum-list-data(1)", "description": "yum list data plugin"}
 {"id": 304231, "section": "1", "name": "yum-ovl", "url": "/docs/linux/man/1-yum-ovl/", "title": "yum-ovl(1)", "description": "yum-ovl – Performs an initial copy-up of yum(8) package database."}
-{"id": 304232, "section": "1", "name": "yum-utils", "url": "/docs/linux/man/1-yum-utils/", "title": "yum-utils(1)", "description": "yum-utils – tools for manipulating repositories and extended package management"}
+{"id": 304232, "section": "1", "name": "yum-utils", "url": "/docs/linux/man/1-yum-utils/", "title": "yum-utils(1)", "description": "yum-utils – classic YUM utilities implemented as CLI shims on top of DNF"}
 {"id": 304233, "section": "1", "name": "yum-verify", "url": "/docs/linux/man/1-yum-verify/", "title": "yum-verify(1)", "description": "yum verify plugin"}
 {"id": 304234, "section": "1", "name": "yum-versionlock", "url": "/docs/linux/man/1-yum-versionlock/", "title": "yum-versionlock(1)", "description": "yum-versionlock – Version lock rpm packages"}
-{"id": 304235, "section": "1", "name": "yumdownloader", "url": "/docs/linux/man/1-yumdownloader/", "title": "yumdownloader(1)", "description": "yumdownloader – download RPM packages from Yum repositories"}
+{"id": 304235, "section": "1", "name": "yumdownloader", "url": "/docs/linux/man/1-yumdownloader/", "title": "yumdownloader(1)", "description": "yumdownloader – redirecting to DNF download Plugin"}
 {"id": 304236, "section": "1", "name": "yuv2lav", "url": "/docs/linux/man/1-yuv2lav/", "title": "yuv2lav(1)", "description": "yuv2lav – encodes lavtool's raw YUV frame streams into MJPEG files"}
 {"id": 304237, "section": "1", "name": "yuvdenoise", "url": "/docs/linux/man/1-yuvdenoise/", "title": "yuvdenoise(1)", "description": "yuvdenoise – Motion-Compensating-YUV4MPEG2-frame-denoiser"}
 {"id": 304238, "section": "1", "name": "yuvfps", "url": "/docs/linux/man/1-yuvfps/", "title": "yuvfps(1)", "description": "yuvfps – Converts to a different frame rate"}
@@ -13234,7 +13234,7 @@
 {"id": 304298, "section": "1", "name": "znc", "url": "/docs/linux/man/1-znc/", "title": "znc(1)", "description": "znc – An advanced IRC bouncer"}
 {"id": 304299, "section": "1", "name": "znew", "url": "/docs/linux/man/1-znew/", "title": "znew(1)", "description": "znew – recompress .Z files to .gz files"}
 {"id": 304300, "section": "1", "name": "zone2ldap", "url": "/docs/linux/man/1-zone2ldap/", "title": "zone2ldap(1)", "description": ""}
-{"id": 304301, "section": "1", "name": "zone2sql", "url": "/docs/linux/man/1-zone2sql/", "title": "zone2sql(1)", "description": "zone2sql – Convert ISC Bind zones to SQL"}
+{"id": 304301, "section": "1", "name": "zone2sql", "url": "/docs/linux/man/1-zone2sql/", "title": "zone2sql(1)", "description": "zone2sql – convert BIND zones to SQL"}
 {"id": 304302, "section": "1", "name": "zone2sqlite", "url": "/docs/linux/man/1-zone2sqlite/", "title": "zone2sqlite(1)", "description": "zone2sqlite – Load BIND 9 zone file into SQLite database"}
 {"id": 304303, "section": "1", "name": "zonetab2pot", "url": "/docs/linux/man/1-zonetab2pot/", "title": "zonetab2pot(1)", "description": "zonetab2pot.py – Converts a timezone list to a PO file template."}
 {"id": 304304, "section": "1", "name": "zonetodb", "url": "/docs/linux/man/1-zonetodb/", "title": "zonetodb(1)", "description": "zonetodb – Generate a PostgreSQL table from a zone."}
@@ -13376,7 +13376,7 @@
 {"id": 304440, "section": "2", "name": "getdents", "url": "/docs/linux/man/2-getdents/", "title": "getdents(2)", "description": "getdents, getdents64 – get directory entries"}
 {"id": 304441, "section": "2", "name": "getdents64", "url": "/docs/linux/man/2-getdents64/", "title": "getdents64(2)", "description": "getdents, getdents64 – get directory entries"}
 {"id": 304442, "section": "2", "name": "getdomainname", "url": "/docs/linux/man/2-getdomainname/", "title": "getdomainname(2)", "description": "getdomainname, setdomainname – get/set NIS domain name"}
-{"id": 304443, "section": "2", "name": "getdtablesize", "url": "/docs/linux/man/2-getdtablesize/", "title": "getdtablesize(2)", "description": "getdtablesize – get file descriptor table size"}
+{"id": 304443, "section": "2", "name": "getdtablesize", "url": "/docs/linux/man/2-getdtablesize/", "title": "getdtablesize(2)", "description": "getdtablesize – get file descriptor limit"}
 {"id": 304444, "section": "2", "name": "getegid", "url": "/docs/linux/man/2-getegid/", "title": "getegid(2)", "description": "getgid, getegid – get group identity"}
 {"id": 304445, "section": "2", "name": "getegid32", "url": "/docs/linux/man/2-getegid32/", "title": "getegid32(2)", "description": "getgid, getegid – get group identity"}
 {"id": 304446, "section": "2", "name": "geteuid", "url": "/docs/linux/man/2-geteuid/", "title": "geteuid(2)", "description": "getuid, geteuid – get user identity"}
@@ -13685,7 +13685,7 @@
 {"id": 304749, "section": "2", "name": "signalfd4", "url": "/docs/linux/man/2-signalfd4/", "title": "signalfd4(2)", "description": "signalfd – create a file descriptor for accepting signals"}
 {"id": 304750, "section": "2", "name": "sigpending", "url": "/docs/linux/man/2-sigpending/", "title": "sigpending(2)", "description": "sigpending, rt_sigpending – examine pending signals"}
 {"id": 304751, "section": "2", "name": "sigprocmask", "url": "/docs/linux/man/2-sigprocmask/", "title": "sigprocmask(2)", "description": "sigprocmask, rt_sigprocmask – examine and change blocked signals"}
-{"id": 304752, "section": "2", "name": "sigqueue", "url": "/docs/linux/man/2-sigqueue/", "title": "sigqueue(2)", "description": "sigqueue – queue a signal and data to a process"}
+{"id": 304752, "section": "2", "name": "sigqueue", "url": "/docs/linux/man/2-sigqueue/", "title": "sigqueue(2)", "description": "sigqueue – queue a signal to a process (REALTIME)"}
 {"id": 304753, "section": "2", "name": "sigreturn", "url": "/docs/linux/man/2-sigreturn/", "title": "sigreturn(2)", "description": "sigreturn, rt_sigreturn – return from signal handler and cleanup stack frame"}
 {"id": 304754, "section": "2", "name": "sigsuspend", "url": "/docs/linux/man/2-sigsuspend/", "title": "sigsuspend(2)", "description": "sigsuspend, rt_sigsuspend – wait for a signal"}
 {"id": 304755, "section": "2", "name": "sigtimedwait", "url": "/docs/linux/man/2-sigtimedwait/", "title": "sigtimedwait(2)", "description": "sigwaitinfo, sigtimedwait, rt_sigtimedwait – synchronously wait for queued signals"}
@@ -24037,7 +24037,7 @@
 {"id": 315205, "section": "3", "name": "backwards", "url": "/docs/linux/man/3-backwards/", "title": "backwards(3)", "description": "QuantLib::MakeSchedule – helper class"}
 {"id": 315206, "section": "3", "name": "barcode", "url": "/docs/linux/man/3-barcode/", "title": "barcode(3)", "description": "barcode – a library to create and print bar codes"}
 {"id": 315207, "section": "3", "name": "baroneadesiwhaleyengine", "url": "/docs/linux/man/3-baroneadesiwhaleyengine/", "title": "baroneadesiwhaleyengine(3)", "description": "ql/pricingengines/vanilla/baroneadesiwhaleyengine.hpp – Barone-Adesi and Whaley approximation engine."}
-{"id": 315208, "section": "3", "name": "barrier", "url": "/docs/linux/man/3-barrier/", "title": "barrier(3)", "description": "QuantLib::BarrierOption::arguments – Arguments for barrier option calculation"}
+{"id": 315208, "section": "3", "name": "barrier", "url": "/docs/linux/man/3-barrier/", "title": "barrier(3)", "description": "barrier – synchronize execution of multiple shader invocations"}
 {"id": 315209, "section": "3", "name": "barriertype", "url": "/docs/linux/man/3-barriertype/", "title": "barriertype(3)", "description": "ql/instruments/barriertype.hpp – Barrier type."}
 {"id": 315210, "section": "3", "name": "barriertype_", "url": "/docs/linux/man/3-barriertype_/", "title": "barriertype_(3)", "description": "QuantLib::BarrierOption – Barrier option on a single asset."}
 {"id": 315211, "section": "3", "name": "barrier_", "url": "/docs/linux/man/3-barrier_/", "title": "barrier_(3)", "description": "QuantLib::BarrierOption – Barrier option on a single asset."}
@@ -24686,7 +24686,7 @@
 {"id": 315893, "section": "3", "name": "cexpl", "url": "/docs/linux/man/3-cexpl/", "title": "cexpl(3)", "description": "cexp, cexpf, cexpl – complex exponential function"}
 {"id": 315894, "section": "3", "name": "cfg_defvalue_t", "url": "/docs/linux/man/3-cfg_defvalue_t/", "title": "cfg_defvalue_t(3)", "description": "cfg_defvalue_t – Data structure holding the default value given by the initialization macros."}
 {"id": 315895, "section": "3", "name": "cfg_opt_t", "url": "/docs/linux/man/3-cfg_opt_t/", "title": "cfg_opt_t(3)", "description": "cfg_opt_t – Data structure holding information about an option."}
-{"id": 315896, "section": "3", "name": "cfg_t", "url": "/docs/linux/man/3-cfg_t/", "title": "cfg_t(3)", "description": "cfg_t – Data structure holding information about a 'section'."}
+{"id": 315896, "section": "3", "name": "cfg_t", "url": "/docs/linux/man/3-cfg_t/", "title": "cfg_t(3)", "description": "cfg_t – Data structure holding information about a \"section\"."}
 {"id": 315897, "section": "3", "name": "cfg_value_t", "url": "/docs/linux/man/3-cfg_value_t/", "title": "cfg_value_t(3)", "description": "cfg_value_t – Data structure holding the value of a fundamental option value."}
 {"id": 315898, "section": "3", "name": "cfgetispeed", "url": "/docs/linux/man/3-cfgetispeed/", "title": "cfgetispeed(3)", "description": "cfgetospeed, cfgetispeed, cfsetispeed, cfsetospeed, cfsetspeed – get and set line speed"}
 {"id": 315899, "section": "3", "name": "cfgetospeed", "url": "/docs/linux/man/3-cfgetospeed/", "title": "cfgetospeed(3)", "description": "cfgetospeed, cfgetispeed, cfsetispeed, cfsetospeed, cfsetspeed – get and set line speed"}
@@ -25547,13 +25547,13 @@
 {"id": 317129, "section": "3", "name": "crotg-f", "url": "/docs/linux/man/3-crotg-f/", "title": "crotg-f(3)", "description": "crotg.f –"}
 {"id": 317134, "section": "3", "name": "crypt", "url": "/docs/linux/man/3-crypt/", "title": "crypt(3)", "description": "crypt – string encoding function (CRYPT)"}
 {"id": 317136, "section": "3", "name": "crypt_checksalt", "url": "/docs/linux/man/3-crypt_checksalt/", "title": "crypt_checksalt(3)", "description": "crypt_checksalt – validate a crypt setting string"}
-{"id": 317137, "section": "3", "name": "crypt_gensalt", "url": "/docs/linux/man/3-crypt_gensalt/", "title": "crypt_gensalt(3)", "description": "crypt_gensalt , crypt_gensalt_rn , crypt_gensalt_ra – encode settings for passphrase hashing"}
-{"id": 317139, "section": "3", "name": "crypt_gensalt_ra", "url": "/docs/linux/man/3-crypt_gensalt_ra/", "title": "crypt_gensalt_ra(3)", "description": "crypt_gensalt , crypt_gensalt_rn , crypt_gensalt_ra – encode settings for passphrase hashing"}
-{"id": 317140, "section": "3", "name": "crypt_gensalt_rn", "url": "/docs/linux/man/3-crypt_gensalt_rn/", "title": "crypt_gensalt_rn(3)", "description": "crypt_gensalt , crypt_gensalt_rn , crypt_gensalt_ra – encode settings for passphrase hashing"}
+{"id": 317137, "section": "3", "name": "crypt_gensalt", "url": "/docs/linux/man/3-crypt_gensalt/", "title": "crypt_gensalt(3)", "description": "crypt_gensalt, crypt_gensalt_rn, crypt_gensalt_ra – encode settings for passphrase hashing"}
+{"id": 317139, "section": "3", "name": "crypt_gensalt_ra", "url": "/docs/linux/man/3-crypt_gensalt_ra/", "title": "crypt_gensalt_ra(3)", "description": "crypt_gensalt, crypt_gensalt_rn, crypt_gensalt_ra – encode settings for passphrase hashing"}
+{"id": 317140, "section": "3", "name": "crypt_gensalt_rn", "url": "/docs/linux/man/3-crypt_gensalt_rn/", "title": "crypt_gensalt_rn(3)", "description": "crypt_gensalt, crypt_gensalt_rn, crypt_gensalt_ra – encode settings for passphrase hashing"}
 {"id": 317142, "section": "3", "name": "crypt_preferred_method", "url": "/docs/linux/man/3-crypt_preferred_method/", "title": "crypt_preferred_method(3)", "description": "crypt_preferred_method – get the prefix of the preferred hash method"}
-{"id": 317143, "section": "3", "name": "crypt_r", "url": "/docs/linux/man/3-crypt_r/", "title": "crypt_r(3)", "description": "crypt , crypt_r , crypt_rn , crypt_ra – passphrase hashing"}
-{"id": 317145, "section": "3", "name": "crypt_ra", "url": "/docs/linux/man/3-crypt_ra/", "title": "crypt_ra(3)", "description": "crypt , crypt_r , crypt_rn , crypt_ra – passphrase hashing"}
-{"id": 317146, "section": "3", "name": "crypt_rn", "url": "/docs/linux/man/3-crypt_rn/", "title": "crypt_rn(3)", "description": "crypt , crypt_r , crypt_rn , crypt_ra – passphrase hashing"}
+{"id": 317143, "section": "3", "name": "crypt_r", "url": "/docs/linux/man/3-crypt_r/", "title": "crypt_r(3)", "description": "crypt, crypt_r, crypt_rn, crypt_ra – passphrase hashing"}
+{"id": 317145, "section": "3", "name": "crypt_ra", "url": "/docs/linux/man/3-crypt_ra/", "title": "crypt_ra(3)", "description": "crypt, crypt_r, crypt_rn, crypt_ra – passphrase hashing"}
+{"id": 317146, "section": "3", "name": "crypt_rn", "url": "/docs/linux/man/3-crypt_rn/", "title": "crypt_rn(3)", "description": "crypt, crypt_r, crypt_rn, crypt_ra – passphrase hashing"}
 {"id": 317148, "section": "3", "name": "cs_destroy", "url": "/docs/linux/man/3-cs_destroy/", "title": "cs_destroy(3)", "description": "cs_destroy – clean up and dealloc a parse tree"}
 {"id": 317149, "section": "3", "name": "cs_dump", "url": "/docs/linux/man/3-cs_dump/", "title": "cs_dump(3)", "description": "cs_dump – dump the cs parse tree"}
 {"id": 317151, "section": "3", "name": "cs_init", "url": "/docs/linux/man/3-cs_init/", "title": "cs_init(3)", "description": "cs_init – create and initialize a CS context"}
@@ -25844,7 +25844,7 @@
 {"id": 317857, "section": "3", "name": "date_", "url": "/docs/linux/man/3-date_/", "title": "date_(3)", "description": "QuantLib::Dividend – Predetermined cash flow."}
 {"id": 317861, "section": "3", "name": "dates", "url": "/docs/linux/man/3-dates/", "title": "dates(3)", "description": "QuantLib::Exercise – Base exercise class."}
 {"id": 317864, "section": "3", "name": "dates_", "url": "/docs/linux/man/3-dates_/", "title": "dates_(3)", "description": "QuantLib::Exercise – Base exercise class."}
-{"id": 317866, "section": "3", "name": "datetime", "url": "/docs/linux/man/3-datetime/", "title": "datetime(3)", "description": "Date and time calculations –"}
+{"id": 317866, "section": "3", "name": "datetime", "url": "/docs/linux/man/3-datetime/", "title": "datetime(3)", "description": "FBB::DateTime – Performs Date and Time Computations"}
 {"id": 317868, "section": "3", "name": "daxpy-f", "url": "/docs/linux/man/3-daxpy-f/", "title": "daxpy-f(3)", "description": "daxpy.f –"}
 {"id": 317872, "section": "3", "name": "daycount", "url": "/docs/linux/man/3-daycount/", "title": "daycount(3)", "description": "QuantLib::DayCounter – day counter class"}
 {"id": 317876, "section": "3", "name": "daycounter_", "url": "/docs/linux/man/3-daycounter_/", "title": "daycounter_(3)", "description": "QuantLib::FloatingRateCoupon – base floating-rate coupon class"}

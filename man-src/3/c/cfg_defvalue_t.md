@@ -8,21 +8,9 @@ url: "/docs/linux/man/3-cfg_defvalue_t/"
 description: "cfg_defvalue_t – Data structure holding the default value given by the initialization macros."
 ---
 
-<p> cfg_defvalue_t &#8211; Data structure holding the default value given by the initialization macros. </p>
-<h2>SYNOPSIS</h2>
-<p> #include &lt;confuse.h&gt; </p>
-<h3>Data Fields</h3>
-<p> long int <code>number</code><br/>
- <i>default integer value </i><br/>
- double <code>fpnumber</code><br/>
- <i>default floating point value </i><br/>
- <code>cfg_bool_t</code> <code>boolean</code><br/>
- <i>default boolean value </i><br/>
- char * <code>string</code><br/>
- <i>default string value </i><br/>
- char * <code>parsed</code><br/>
- <i>default value that is parsed by libConfuse, used for lists and functions </i></p>
-<h2>Detailed Description</h2>
-<p> Data structure holding the default value given by the initialization macros. </p>
-<h2>Author</h2>
-<p> Generated automatically by Doxygen for confuse from the source code. </p>
+<p>cfg_defvalue_t – Data structure holding the default value given by the initialization macros.</p>
+ <h2>SYNOPSIS</h2>
+<pre><code>#include &lt;confuse.h&gt;</code></pre><h3>Data Fields</h3><p>long int number default integer value double fpnumber default floating point value cfg_bool_t boolean default boolean value const char * string default string value char * parsed default value that is parsed by libConfuse, used for lists and functions</p><h2>Detailed Description</h2>
+<p>Data structure holding the default value given by the initialization macros.</p>
+ <h2>Author</h2>
+<p>Generated automatically by Doxygen for libConfuse from the source code.</p>

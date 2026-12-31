@@ -8,47 +8,38 @@ url: "/docs/linux/man/1-xscreensaver-text/"
 description: "xscreensaver-text – prints some text to stdout, for use by screen savers."
 ---
 
-<p> xscreensaver-text &#8211; prints some text to stdout, for use by screen savers. </p>
-<h2>SYNOPSIS</h2>
-<p> <code>xscreensaver-text</code> [--verbose] [--columns <i>N</i>] [--text <i>STRING</i>] [--file <i>PATH</i>] [--program <i>CMD</i>] [--url <i>URL</i>]</p>
-<h2>DESCRIPTION</h2>
-<p> The <i>xscreensaver-text</i> script prints out some text for use by various screensavers, according to the options set in the ~/.xscreensaver file. This may dump the contents of a file, run a program, or load a URL.</p>
-<h2>OPTIONS</h2>
-<p> <i>xscreensaver-text</i> accepts the following options:</p>
-<dl>
-<dt><code>--columns </code><i>N</i> or --cols <i>N</i></dt>
-<dd> Where to wrap lines; default 72 columns.</dd>
-<dt><code>--verbose </code>or -v</dt>
-<dd> Print diagnostics to stderr. Multiple <i>-v</i> switches increase the amount of output.</dd></dl>
-<p> Command line options may be used to override the settings in the ~/.xscreensaver file:</p>
-<dl>
-<dt><code>--string </code><i>STRING</i></dt>
-<dd> Print the given string. It may contain % escape sequences as per <code>strftime</code>(2).</dd>
-<dt><code>--file </code><i>PATH</i></dt>
-<dd> Print the contents of the given file. If --cols is specified, re-wrap the lines; otherwise, print them as-is.</dd>
-<dt><code>--program </code><i>CMD</i></dt>
-<dd> Run the given program and print its output. If --cols is specified, re-wrap the output.</dd>
-<dt><code>--url </code><i>HTTP-URL</i></dt>
-<dd> Download and print the contents of the HTTP document. If it contains HTML, RSS, or Atom, it will be converted to plain-text. </dd>
-<p> Note: this re-downloads the document every time it is run! It might be considered abusive for you to point this at a web server that you do not control!</dl>
-<h2>ENVIRONMENT</h2>
-<dl>
-<dt><code>HTTP_PROXY</code> or http_proxy</dt>
-<dd> to get the default HTTP proxy host and port.</dd></dl>
-<h2>BUGS</h2>
-<p> The RSS and Atom output is always ISO-8859-1, regardless of locale. </p>
-<p> URLs should be cached, use &quot;If-Modified-Since&quot;, and obey &quot;Expires&quot;.</p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-xscreensaver-demo/">xscreensaver-demo</a></code>(1), <code><a href="/docs/linux/man/1-xscreensaver/">xscreensaver</a></code>(1), <code>fortune</code>(1), <code>phosphor</code>(1), <code>apple2</code>(1), <code>starwars</code>(1), <code>fontglide</code>(1), <code>dadadodo</code>(1), <code>webcollage</code>(1),</p>
-<dl>
-<dd> <i><a rel="nofollow" href="http://www.livejournal.com/stats/latest-rss.bml,">http://www.livejournal.com/stats/latest-rss.bml,</a></i></dd>
-<dl>
-<dd> <i><a rel="nofollow" href="https://en.wikipedia.org/w/index.php?title=Special:NewPages">https://en.wikipedia.org/w/index.php?title=Special:NewPages</a>&amp;feed=rss,</i></dd>
-<dl>
-<dd> <code>driftnet</code>(1), <code>EtherPEG</code>, <code>EtherPeek</code></dd></dl>
+<p>xscreensaver-text – prints some text to stdout, for use by screen savers.</p> <h2>SYNOPSIS</h2>
+<pre><code>xscreensaver-text [--verbose] [--columns N] [--lines N] [--latin1] [--date] [--text STRING] [--file PATH] [--program CMD] [--url URL]</code></pre><h2>DESCRIPTION</h2>
+<p>The <i>xscreensaver-text</i> script prints out some text for use by various screensavers, according to the options set in the <i>~/.xscreensaver</i> file. This may dump the contents of a file, run a program, or load a URL. The text is reformatted and wrapped as appropriate.</p> <h2>OPTIONS</h2>
+<p><i>xscreensaver-text</i> accepts the following options:</p>
+<dl> 
+<dt><b>--verbose or --v</b></dt> 
+<dd>Print diagnostics to stderr. Multiple <i>-v</i> switches increase the amount of output.</dd> 
+<dt><b>--columns <i>N</i> or --cols <i>N</i></b></dt> 
+<dd>Where to wrap lines; default 72 columns.</dd> 
+<dt><b>--lines <i>N</i></b></dt> 
+<dd>Truncate output to at most this many lines. Default: unlimited.</dd> 
+<dt><b>--latin1</b></dt> 
+<dd>Convert any UTF-8 characters in the input to their closest Latin1 equivalent for output.</dd>
 </dl>
-</dl>
-<h2>COPYRIGHT</h2>
-<p> Copyright &#169; 2005 by Jamie Zawinski. Permission to use, copy, modify, distribute, and sell this software and its documentation for any purpose is hereby granted without fee, provided that the above copyright notice appear in all copies and that both that copyright notice and this permission notice appear in supporting documentation. No representations are made about the suitability of this software for any purpose. It is provided &quot;as is&quot; without express or implied warranty.</p>
-<h2>AUTHOR</h2>
-<p> Jamie Zawinski &lt;jwz [at] jwz.org&gt;, 20-Mar-2005. </p>
+<p>Command line options may be used to override the settings in the ~/.xscreensaver file:</p>
+<dl> 
+<dt><b>--date</b></dt> 
+<dd>Print the host name and current time.</dd> 
+<dt><b>--text <i>STRING</i></b></dt> 
+<dd>Print out the given text. It may contain % escape sequences as per <b>strftime</b>(2).</dd> 
+<dt><b>--file <i>PATH</i></b></dt> 
+<dd>Print the contents of the given file, re-formatting it as per the other options.</dd> 
+<dt><b>--program <i>CMD</i></b></dt> 
+<dd>Run the given program and print its output, re-formatting it as per the other options.</dd> 
+<dt><b>--url <i>URL</i></b></dt> 
+<dd>Download and print the contents of the web page. If it contains HTML, RSS, or Atom, it will be converted to plain-text. This re-downloads the document every time it is run.  </dd>
+</dl> <h2>ENVIRONMENT</h2>
+<dl> 
+<dt><b>HTTP_PROXY, HTTPS_PROXY, http_proxy, or https_proxy</b></dt> 
+<dd>to get the default proxy host and port.</dd>
+</dl> <h2>BUGS</h2>
+<p>URLs should be cached, use &quot;If-Modified-Since&quot;, and obey &quot;Expires&quot;.</p> <h2>SEE ALSO</h2>
+<p><b>xscreensaver-settings</b>(1), <b><a href="/docs/linux/man/1-xscreensaver/">xscreensaver</a></b>(1), <b>fortune</b>(1), <b>phosphor</b>(6x), <b>apple2</b>(6x), <b>starwars</b>(6x), <b>fontglide</b>(6x), <b>dadadodo</b>(1), <b>webcollage</b>(6x),</p> <h2>COPYRIGHT</h2>
+<p>Copyright © 2005-2021 by Jamie Zawinski. Permission to use, copy, modify, distribute, and sell this software and its documentation for any purpose is hereby granted without fee, provided that the above copyright notice appear in all copies and that both that copyright notice and this permission notice appear in supporting documentation. No representations are made about the suitability of this software for any purpose. It is provided &quot;as is&quot; without express or implied warranty.</p> <h2>AUTHOR</h2>
+<p>Jamie Zawinski &lt;jwz@jwz.org&gt;, 20-Mar-2005.</p>

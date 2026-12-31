@@ -8,108 +8,37 @@ url: "/docs/linux/man/1-yapet2csv/"
 description: "yapet2csv – convert YAPET file to CSV file"
 ---
 
-<p> yapet2csv &#8211; convert YAPET file to CSV file </p>
-<h2>SYNOPSIS</h2>
-<dl>
-<dt> <code>yapet2csv</code> [[<code>-c</code>] | [<code>-h</code>] | [<code>-V</code>]] [<code>-H</code>] [<code>-p</code>&nbsp;{<i>password</i>}] [<code>-q</code>] [<code>-s</code>&nbsp;{<i>separator</i>}] {<i>src</i>} {<i>dst</i>}</dt></dl>
-<h2>DESCRIPTION</h2>
-<dd>Convert a YAPET file to a CSV file. The source file specified by <i>src</i> will not be modified. </dd>
-<p> The resulting CSV file <i>dst</i> has the format as shown in Table 1, &#8220;CSV file format&#8221;. </p>
-<p> <code>Table 1. CSV file format</code> </p>
-<table BORDER WIDTH=100%>
-<tr VALIGN=top>
-<td ALIGN=center><code> Column # </code></td>
-<td><code> YAPET record field </code>
-</td>
-</tr>
-<tr VALIGN=top>
-<td ALIGN=center> 1 </td>
-<td> Record Name
-</td>
-</tr>
-<tr VALIGN=top>
-<td ALIGN=center> 2 </td>
-<td> Host Name
-</td>
-</tr>
-<tr VALIGN=top>
-<td ALIGN=center> 3 </td>
-<td> User Name
-</td>
-</tr>
-<tr VALIGN=top>
-<td ALIGN=center> 4 </td>
-<td> Password
-</td>
-</tr>
-<tr VALIGN=top>
-<td ALIGN=center> 5 </td>
-<td> Comment
-</td>
-</tr>
+<p>yapet2csv – convert YAPET file to CSV file</p> <h2>SYNOPSIS</h2>
+<pre><code>yapet2csv [[-c] [-h] [-V]] | [[-H] | [-p password] | [-q] [-s separator]] src dst</code></pre><h2>DESCRIPTION</h2>
+<p>Convert a YAPET file to a CSV file. The source file specified by <i>src</i> will not be modified.</p>
+<p>The resulting CSV file <i>dst</i> has the following format:</p>
+<table border="1" style="border-style: solid;"> <tr> <td style="vertical-align: top;">Column #</td> <td style="vertical-align: top;">YAPET record field</td> </tr> <tr> <td style="vertical-align: top;">1</td> <td style="vertical-align: top;">Record Name</td> </tr> <tr> <td style="vertical-align: top;">2</td> <td style="vertical-align: top;">Host Name</td> </tr> <tr> <td style="vertical-align: top;">3</td> <td style="vertical-align: top;">User Name</td> </tr> <tr> <td style="vertical-align: top;">4</td> <td style="vertical-align: top;">Password</td> </tr> <tr> <td style="vertical-align: top;">5</td> <td style="vertical-align: top;">Comment</td> </tr>
 </table>
-<h2>OPTIONS</h2>
-<p> <code>-h</code></p>
-<dl>
-<dd> Show help.</dd></dl>
-<p> <code>-c</code></p>
-<dl>
-<dd> Show copyright.</dd></dl>
-<p> <code>-V</code></p>
-<dl>
-<dd> Show version.</dd></dl>
-<p> <code>-H</code></p>
-<dl>
-<dd> Add header line to CSV file.</dd></dl>
-<p> <code>-p</code></p>
-<dl>
-<dd> Use the master password <i>password</i> provided to decrypt <i>src</i>. The use of this option is not recommended for security reasons. </dd>
-<p> By default, <code>yapet2csv</code> prompts for the master password.</dl>
-<p> <code>-q</code></p>
-<dl>
-<dd> Do not produce verbose output, except for error messages. By default, <code>yapet2csv</code> will print a period for each converted password record to stdout.</dd></dl>
-<h2>OPERANDS</h2>
-<p> <i>src</i></p>
-<dl>
-<dd> Source YAPET pathname which will be converted to CSV and stored in <i>dst</i>. If the file path does not end in .pet, <code>yapet2csv</code> will append .pet to the operand.</dd></dl>
-<p> <i>dst</i></p>
-<dl>
-<dd> Pathname where the converted YAPET file will be stored. The file must not exist prior to invoking <code>yapet2csv</code>. Refer to Table 1, &#8220;CSV file format&#8221; for the format of the resulting CSV file <i>dst</i>.</dd></dl>
-<h2>EXAMPLES</h2>
-<p> <code>Example 1. Prompt for Master Password</code> </p>
-<p> Convert the YAPET file /tmp/foo.pet to a CSV file /tmp/bar.csv. Master password used to decrypt foo.pet will be prompted for: </p>
-<dl>
-<dd>
-<pre>
-        $ yapet2csv /tmp/foo.pet /tmp/bar.csv
-</pre>
-</dd></dl>
-<p> <code>Example 2. Provide Master Password on command line</code> </p>
-<p> Convert the YAPET file /tmp/foo2.pet to a CSV file /tmp/bar2.csv. Master password <code>secret</code> used to decrypt foo2.pet is provided on command line: </p>
-<dl>
-<dd>
-<pre>
-        $ yapet2csv -p secret /tmp/foo2.pet /tmp/bar2.csv
-</pre>
-</dd></dl>
-<h2>EXIT STATUS</h2>
-<p> 0</p>
-<dl>
-<dd> Successful completion.</dd></dl>
-<p> 1</p>
-<dl>
-<dd> Error while parsing command line arguments.</dd></dl>
-<p> 2</p>
-<dl>
-<dd> File <i>dst</i> already exists.</dd></dl>
-<p> 3</p>
-<dl>
-<dd> An error occurred.</dd></dl>
-<h2>BUGS</h2>
-<p> Please report bugs to m[blue]<code><a rel="nofollow" href="http://bugs.guengel.ch/">http://bugs.guengel.ch/</a></code>m[].</p>
-<h2>AUTHOR</h2>
-<p> Rafael Ostertag rafi [at] guengel.ch</p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-yapet/">yapet</a></code>(1), <code><a href="/docs/linux/man/1-csv2yapet/">csv2yapet</a></code>(1)</p>
-<h2>COPYRIGHT</h2>
-<p> Copyright &#169; 2008, 2009, 2010, 2011, 2013, 2014 Rafael Ostertag &lt;rafi [at] guengel.ch&gt; </p>
+ <h2>OPTIONS</h2>
+<p><b>-h</b></p>
+<p>Show help.</p>
+<p><b>-c</b></p>
+<p>Show copyright.</p>
+<p><b>-V</b></p>
+<p>Show version.</p>
+<p><b>-H</b></p>
+<p>Add header line to CSV file.</p>
+<p><b>-p</b></p>
+<p>Use the master password <i>password</i> provided to decrypt <i>src</i>. The use of this option is not recommended for security reasons. By default, <b>yapet2csv</b> prompts for the master password.</p>
+<p><b>-q</b></p>
+<p>Do not produce verbose output, except for error messages. By default, <b>yapet2csv</b> will print a period for each converted password record to stdout.</p>
+<p><i>src</i></p>
+<p>Source YAPET fiel name which will be converted to CSV and stored in <i>dst</i>. If the file path does not end in <i>.pet</i>, <b>yapet2csv</b> will append <i>.pet</i> to the operand.</p>
+<p><i>dst</i></p>
+<p>Pathname where the converted YAPET file will be stored. The file must not exist prior to invoking <b>yapet2csv</b>.</p> <h2>EXIT STATUS</h2>
+<p><b>0</b></p>
+<p>Successful completion.</p>
+<p><b>1</b></p>
+<p>Error while parsing command line arguments.</p>
+<p><b>2</b></p>
+<p>File <i>dst</i> already exists.</p>
+<p><b>3</b></p>
+<p>An error occurred.</p> <h2>BUGS</h2>
+<p>Please report bugs to <i></i> &lt;https://github.com/RafaelOstertag/yapet/issues&gt;.</p> <h2>AUTHORS</h2>
+<p>Rafael Ostertag <i></i> &lt;rafi@guengel.ch&gt;.</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-yapet/">yapet</a></b>(1), <b><a href="/docs/linux/man/1-csv2yapet/">csv2yapet</a></b>(1)</p>

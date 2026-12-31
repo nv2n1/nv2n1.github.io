@@ -8,38 +8,21 @@ url: "/docs/linux/man/1-ykgenerate/"
 description: "ykgenerate – construct and encrypt an OTP from given data"
 ---
 
-<p> ykgenerate &#8211; construct and encrypt an OTP from given data </p>
-<h2>SYNOPSIS</h2>
-<p> <code>ykgenerate</code> <i>AESKEY</i> <i>YK_INTERNALNAME</i> <i>YK_COUNTER</i> <i>YK_LOW</i> <i>YK_HIGH</i> <i>YK_USE</i></p>
-<h2>DESCRIPTION</h2>
-<p> Generate OTPs by encrypting given values under the given encryption key.</p>
-<h2>OPTIONS</h2>
-<p> <code>AESKEY</code></p>
-<dl>
-<dd> The 16-character AES-128 key to use in hex.</dd></dl>
-<p> <code>YK_INTERNALNAME</code></p>
-<dl>
-<dd> Hex encoded internal identity (48 bit).</dd></dl>
-<p> <code>YK_COUNTER</code></p>
-<dl>
-<dd> Hex encoded counter (16 bit).</dd></dl>
-<p> <code>YK_LOW</code></p>
-<dl>
-<dd> Hex encoded timestamp low (16 bit).</dd></dl>
-<p> <code>YK_HIGH</code></p>
-<dl>
-<dd> Hex encoded timestamp high (8bit).</dd></dl>
-<p> <code>YK_USE</code></p>
-<dl>
-<dd> Hex encoded use (8 bit).</dd></dl>
-<h2>EXAMPLES</h2>
-<p> Typical usage of the tool is as follows. </p>
-<dl>
-<dd>
-<pre>
-ykgenerate ecde18dbe76fbd0c33330f1c354871db 8792ebfe26cc 0013 c0a8 00 10
-</pre>
-</dd></dl>
-<p> Use <a href="/docs/linux/man/1-ykparse/">ykparse</a>(1) to decode the resulting OTP.</p>
-<h2>SEE ALSO</h2>
-<p> YubiKeys can be obtained from Yubico: <a rel="nofollow" href="http://www.yubico.com/">http://www.yubico.com/</a> </p>
+<p>ykgenerate – construct and encrypt an OTP from given data</p> <h2>SYNOPSIS</h2>
+<pre><code>ykgenerate AESKEY YK_INTERNALNAME YK_COUNTER YK_LOW YK_HIGH YK_USE</code></pre><h2>DESCRIPTION</h2>
+<p>Generate OTPs by encrypting given values under the given encryption key.</p> <h2>OPTIONS</h2>
+<p><b>AESKEY</b></p>
+<p>The 16-character AES-128 key to use in hex.</p>
+<p><b>YK_INTERNALNAME</b></p>
+<p>Hex encoded internal identity (48 bit).</p>
+<p><b>YK_COUNTER</b></p>
+<p>Hex encoded counter (16 bit).</p>
+<p><b>YK_LOW</b></p>
+<p>Hex encoded timestamp low (16 bit).</p>
+<p><b>YK_HIGH</b></p>
+<p>Hex encoded timestamp high (8bit).</p>
+<p><b>YK_USE</b></p>
+<p>Hex encoded use (8 bit).</p> <h2>EXAMPLES</h2>
+<p>Typical usage of the tool is as follows.</p>
+ <pre>ykgenerate ecde18dbe76fbd0c33330f1c354871db 8792ebfe26cc 0013 c0a8 00 10</pre> <p>Use <a href="/docs/linux/man/1-ykparse/">ykparse</a>(1) to decode the resulting OTP.</p> <h2>SEE ALSO</h2>
+<p>YubiKeys can be obtained from Yubico: http://www.yubico.com/</p>

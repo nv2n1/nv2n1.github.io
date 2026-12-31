@@ -8,54 +8,34 @@ url: "/docs/linux/man/1-xpstojpeg/"
 description: "xpstojpeg – XPS to JPEG converter"
 ---
 
-<p> xpstojpeg &#8211; XPS to JPEG converter </p>
-<h2>SYNOPSIS</h2>
-<dl>
-<dt> <code>xpstojpeg</code> [<i>OPTION</i>&#8230;] FILE [<i>OUTPUT FILE</i>]</dt></dl>
-<h2>DESCRIPTION</h2>
-<p> <code>xpstojpeg</code></p>
-<dd>converts XPS documents to JPEG format. <code>xpstojpeg</code> reads the XPS file, <i>FILE</i>, and writes a JPEG file per page with the page number and file type appended to <i>OUTPUT FILE</i>. If <i>OUTPUT FILE</i> is not specified &quot;page&quot; will be used.</dd>
-<h2>OPTIONS</h2>
-<p> <code>-?</code>, <code>--help</code></p>
-<dl>
-<dd> Show help options.</dd></dl>
-<p> <code>-d</code> <i>DOCUMENT</i>, <code>--document</code>=<i>DOCUMENT</i></p>
-<dl>
-<dd> The document inside the XPS file to convert. By default, the first document of the XPS file is used.</dd></dl>
-<p> <code>-f</code> <i>PAGE</i>, <code>--first</code>=<i>PAGE</i></p>
-<dl>
-<dd> The first page to convert.</dd></dl>
-<p> <code>-l</code> <i>PAGE</i>, <code>--last</code>=<i>PAGE</i></p>
-<dl>
-<dd> The last page to convert.</dd></dl>
-<p> <code>-o</code>, <code>--odd</code></p>
-<dl>
-<dd> Convert only odd pages.</dd></dl>
-<p> <code>-e</code>, <code>--even</code></p>
-<dl>
-<dd> Convert only even pages.</dd></dl>
-<p> <code>-r</code> <i>RESOLUTION</i>, <code>--resolution</code>=<i>RESOLUTION</i></p>
-<dl>
-<dd> Horizontal and vertical resolution in PPI (Pixels Per Inch). The default is 150 PPI.</dd></dl>
-<p> <code>--rx</code>=<i>RESOLUTION</i></p>
-<dl>
-<dd> Horizontal resolution in PPI (Pixels Per Inch). The default is 150 PPI.</dd></dl>
-<p> <code>--ry</code>=<i>RESOLUTION</i></p>
-<dl>
-<dd> Vertical resolution in PPI (Pixels Per Inch). The default is 150 PPI.</dd></dl>
-<p> <code>-x</code> <i>X</i>, <code>--crop-x</code>=<i>X</i></p>
-<dl>
-<dd> The x-coordinate of the crop area top left corner.</dd></dl>
-<p> <code>-y</code> <i>Y</i>, <code>--crop-y</code>=<i>Y</i></p>
-<dl>
-<dd> The y-coordinate of the crop area top left corner.</dd></dl>
-<p> <code>-w</code> <i>WIDTH</i>, <code>--crop-width</code>=<i>WIDTH</i></p>
-<dl>
-<dd> The width of crop area.</dd></dl>
-<p> <code>-h</code> <i>HEIGHT</i>, <code>--crop-height</code>=<i>HEIGHT</i></p>
-<dl>
-<dd> The height of crop area.</dd></dl>
-<h2>BUGS</h2>
-<p> Please send bug reports to m[blue]<code><a rel="nofollow" href="https://bugzilla.gnome.org/enter_bug.cgi?product=libgxps">https://bugzilla.gnome.org/enter_bug.cgi?product=libgxps</a></code>m[].</p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-xpstopng/">xpstopng</a></code>(1) <code><a href="/docs/linux/man/1-xpstopdf/">xpstopdf</a></code>(1) <code><a href="/docs/linux/man/1-xpstops/">xpstops</a></code>(1) <code><a href="/docs/linux/man/1-xpstosvg/">xpstosvg</a></code>(1) </p>
+<p>xpstojpeg – XPS to JPEG converter</p> <h2>SYNOPSIS</h2>
+<pre><code>xpstojpeg [OPTION...] FILE [OUTPUT FILE]</code></pre><h2>DESCRIPTION</h2>
+<p><b>xpstojpeg</b> converts XPS documents to JPEG format. <b>xpstojpeg</b> reads the XPS file, <i>FILE</i>, and writes a JPEG file per page with the page number and file type appended to <i>OUTPUT FILE</i>. If <i>OUTPUT FILE</i> is not specified &quot;page&quot; will be used.</p> <h2>OPTIONS</h2>
+<p><b>-?</b>, <b>--help</b></p>
+<p>Show help options.</p>
+<p><b>-d</b> <i>DOCUMENT</i>, <b>--document</b>=<i>DOCUMENT</i></p>
+<p>The document inside the XPS file to convert. By default, the first document of the XPS file is used.</p>
+<p><b>-f</b> <i>PAGE</i>, <b>--first</b>=<i>PAGE</i></p>
+<p>The first page to convert.</p>
+<p><b>-l</b> <i>PAGE</i>, <b>--last</b>=<i>PAGE</i></p>
+<p>The last page to convert.</p>
+<p><b>-o</b>, <b>--odd</b></p>
+<p>Convert only odd pages.</p>
+<p><b>-e</b>, <b>--even</b></p>
+<p>Convert only even pages.</p>
+<p><b>-r</b> <i>RESOLUTION</i>, <b>--resolution</b>=<i>RESOLUTION</i></p>
+<p>Horizontal and vertical resolution in PPI (Pixels Per Inch). The default is 150 PPI.</p>
+<p><b>--rx</b>=<i>RESOLUTION</i></p>
+<p>Horizontal resolution in PPI (Pixels Per Inch). The default is 150 PPI.</p>
+<p><b>--ry</b>=<i>RESOLUTION</i></p>
+<p>Vertical resolution in PPI (Pixels Per Inch). The default is 150 PPI.</p>
+<p><b>-x</b> <i>X</i>, <b>--crop-x</b>=<i>X</i></p>
+<p>The x-coordinate of the crop area top left corner.</p>
+<p><b>-y</b> <i>Y</i>, <b>--crop-y</b>=<i>Y</i></p>
+<p>The y-coordinate of the crop area top left corner.</p>
+<p><b>-w</b> <i>WIDTH</i>, <b>--crop-width</b>=<i>WIDTH</i></p>
+<p>The width of crop area.</p>
+<p><b>-h</b> <i>HEIGHT</i>, <b>--crop-height</b>=<i>HEIGHT</i></p>
+<p>The height of crop area.</p> <h2>BUGS</h2>
+<p>Please send bug reports to <b>https://bugzilla.gnome.org/enter_bug.cgi?product=libgxps</b>.</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-xpstopng/">xpstopng</a></b>(1) <b><a href="/docs/linux/man/1-xpstopdf/">xpstopdf</a></b>(1) <b><a href="/docs/linux/man/1-xpstops/">xpstops</a></b>(1) <b><a href="/docs/linux/man/1-xpstosvg/">xpstosvg</a></b>(1)</p>
