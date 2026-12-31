@@ -5,7 +5,7 @@ name: "installsieve"
 section: "1"
 letter: "i"
 url: "/docs/linux/man/1-installsieve/"
-description: "installsieve – Cyrus IMAP documentation"
+description: "installsieve – user utility for managing sieve scripts"
 ---
 
 <p>installsieve – Cyrus IMAP documentation</p>

@@ -5714,7 +5714,7 @@
 {"id": 296757, "section": "1", "name": "inb", "url": "/docs/linux/man/1-inb/", "title": "inb(1)", "description": ""}
 {"id": 296758, "section": "1", "name": "inc", "url": "/docs/linux/man/1-inc/", "title": "inc(1)", "description": "inc – incorporate new mail to an nmh folder"}
 {"id": 296759, "section": "1", "name": "include_server", "url": "/docs/linux/man/1-include_server/", "title": "include_server(1)", "description": "include_server.py – conservative approximation of include dependencies for C/C++"}
-{"id": 296760, "section": "1", "name": "includeres", "url": "/docs/linux/man/1-includeres/", "title": "includeres(1)", "description": "includeres"}
+{"id": 296760, "section": "1", "name": "includeres", "url": "/docs/linux/man/1-includeres/", "title": "includeres(1)", "description": "includeres – filter to include resources in a PostScript document"}
 {"id": 296761, "section": "1", "name": "incm", "url": "/docs/linux/man/1-incm/", "title": "incm(1)", "description": "incm – Incorporating new mails for Mew"}
 {"id": 296762, "section": "1", "name": "incrontab", "url": "/docs/linux/man/1-incrontab/", "title": "incrontab(1)", "description": "incrontab – table manipulator for inotify cron (incron)"}
 {"id": 296763, "section": "1", "name": "indent", "url": "/docs/linux/man/1-indent/", "title": "indent(1)", "description": "indent – changes the appearance of a C program by inserting or deleting whitespace."}
@@ -5766,7 +5766,7 @@
 {"id": 296809, "section": "1", "name": "install-tl", "url": "/docs/linux/man/1-install-tl/", "title": "install-tl(1)", "description": "install-tl – TeX Live cross-platform installer"}
 {"id": 296810, "section": "1", "name": "install", "url": "/docs/linux/man/1-install/", "title": "install(1)", "description": "install – copy files and set attributes"}
 {"id": 296811, "section": "1", "name": "installcheck", "url": "/docs/linux/man/1-installcheck/", "title": "installcheck(1)", "description": "installcheck – find out which packages cannot be installed"}
-{"id": 296812, "section": "1", "name": "installsieve", "url": "/docs/linux/man/1-installsieve/", "title": "installsieve(1)", "description": "installsieve – Cyrus IMAP documentation"}
+{"id": 296812, "section": "1", "name": "installsieve", "url": "/docs/linux/man/1-installsieve/", "title": "installsieve(1)", "description": "installsieve – user utility for managing sieve scripts"}
 {"id": 296813, "section": "1", "name": "instant-clean", "url": "/docs/linux/man/1-instant-clean/", "title": "instant-clean(1)", "description": "instant-clean – Clean up the Instant cache"}
 {"id": 296814, "section": "1", "name": "instant-showcache", "url": "/docs/linux/man/1-instant-showcache/", "title": "instant-showcache(1)", "description": "instant-showcache – prints modules found in Instant cache"}
 {"id": 296815, "section": "1", "name": "instmodsh", "url": "/docs/linux/man/1-instmodsh/", "title": "instmodsh(1)", "description": "instmodsh – A shell to examine installed modules"}
@@ -6403,7 +6403,7 @@
 {"id": 297447, "section": "1", "name": "kwalletcli_getpin", "url": "/docs/linux/man/1-kwalletcli_getpin/", "title": "kwalletcli_getpin(1)", "description": "kwalletcli_getpin – command line interface to pinentry"}
 {"id": 297448, "section": "1", "name": "l2ping", "url": "/docs/linux/man/1-l2ping/", "title": "l2ping(1)", "description": "l2ping – Send L2CAP echo request and receive answer"}
 {"id": 297449, "section": "1", "name": "l2test", "url": "/docs/linux/man/1-l2test/", "title": "l2test(1)", "description": "l2test – L2CAP testing tool"}
-{"id": 297450, "section": "1", "name": "l3build", "url": "/docs/linux/man/1-l3build/", "title": "l3build(1)", "description": "l3build"}
+{"id": 297450, "section": "1", "name": "l3build", "url": "/docs/linux/man/1-l3build/", "title": "l3build(1)", "description": "l3build - Checking and building packages"}
 {"id": 297451, "section": "1", "name": "l4p-tmpl", "url": "/docs/linux/man/1-l4p-tmpl/", "title": "l4p-tmpl(1)", "description": "l4p-tmpl prints out the text of a template Log4perl configuration for starting a new Log4perl configuration file."}
 {"id": 297453, "section": "1", "name": "lacheck", "url": "/docs/linux/man/1-lacheck/", "title": "lacheck(1)", "description": "lacheck – A consistency checker for LaTeX documents."}
 {"id": 297454, "section": "1", "name": "lambda", "url": "/docs/linux/man/1-lambda/", "title": "lambda(1)", "description": "omega, iniomega, viromega – extended unicode TeX"}

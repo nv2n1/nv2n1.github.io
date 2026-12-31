@@ -5,7 +5,7 @@ name: "includeres"
 section: "1"
 letter: "i"
 url: "/docs/linux/man/1-includeres/"
-description: "includeres"
+description: "includeres – filter to include resources in a PostScript document"
 ---
 
 <p>includeres</p> <h2>SYNOPSIS</h2>

@@ -5,7 +5,7 @@ name: "l3build"
 section: "1"
 letter: "l"
 url: "/docs/linux/man/1-l3build/"
-description: "l3build"
+description: "l3build - Checking and building packages"
 ---
 
 <p>l3build</p>
