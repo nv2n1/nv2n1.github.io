@@ -4,293 +4,87 @@ name: "wmshell"
 section: "3"
 letter: "w"
 url: "/docs/linux/man/3-wmshell/"
-description: "WMShell – window-manager shell widget from the X toolkit"
+description: "WMShell – The WMShell widget class \"WMShell\" \"widget class\" \"WMShell\""
 ---
 
-<p>WMShell &#8211; window-manager shell widget from the X toolkit</p>
-<h2>Synopsis</h2>
-<p><code>#include &lt;<a href="file:/usr/include/X11/Shell.h">X11/Shell.h</a>&gt;</code></p>
-<h2>Description</h2>
-<p>WMShell is a widget which is defined in the X Toolkit. We document its existence here for completeness. Please refer to the X Window System documentation for the real information regarding this widget.</p>
-<h2>X Resources</h2>
-<table>
-<tr VALIGN=top>
-<td>Name</td>
-<td>Class</td>
-<td>Type</td>
-<td>Default</td>
-<td>Access
-</td>
-</tr>
-<tr VALIGN=top>
-<td COLSPAN=5>
-<hr>
-</td>
-</tr>
-<tr VALIGN=top>
-<td>XtNtitle</td>
-<td>XtCTitle</td>
-<td>String</td>
-<td>(null)</td>
-<td>CSG
-</td>
-</tr>
-<tr VALIGN=top>
-<td>XtNtitleEncoding</td>
-<td>XtCTitleEncoding</td>
-<td>Atom</td>
-<td>NULL</td>
-<td>CSG
-</td>
-</tr>
-<tr VALIGN=top>
-<td>XtNwmTimeout</td>
-<td>XtCWmTimeout</td>
-<td>Int</td>
-<td>5000</td>
-<td>CSG
-</td>
-</tr>
-<tr VALIGN=top>
-<td>XtNwaitforwm</td>
-<td>XtCWaitforwm</td>
-<td>Boolean</td>
-<td>NULL</td>
-<td>CSG
-</td>
-</tr>
-<tr VALIGN=top>
-<td>XtNtransient</td>
-<td>XtCTransient</td>
-<td>Boolean</td>
-<td>NULL</td>
-<td>CSG
-</td>
-</tr>
-<tr VALIGN=top>
-<td>XtNbaseWidth</td>
-<td>XtCBaseWidth</td>
-<td>Int</td>
-<td>135884268</td>
-<td>CSG
-</td>
-</tr>
-<tr VALIGN=top>
-<td>XtNbaseHeight</td>
-<td>XtCBaseHeight</td>
-<td>Int</td>
-<td>135884268</td>
-<td>CSG
-</td>
-</tr>
-<tr VALIGN=top>
-<td>XtNwinGravity</td>
-<td>XtCWinGravity</td>
-<td>Gravity</td>
-<td>NULL</td>
-<td>CSG
-</td>
-</tr>
-<tr VALIGN=top>
-<td>XtNminWidth</td>
-<td>XtCMinWidth</td>
-<td>Int</td>
-<td>135884268</td>
-<td>CSG
-</td>
-</tr>
-<tr VALIGN=top>
-<td>XtNminHeight</td>
-<td>XtCMinHeight</td>
-<td>Int</td>
-<td>135884268</td>
-<td>CSG
-</td>
-</tr>
-<tr VALIGN=top>
-<td>XtNmaxWidth</td>
-<td>XtCMaxWidth</td>
-<td>Int</td>
-<td>135884268</td>
-<td>CSG
-</td>
-</tr>
-<tr VALIGN=top>
-<td>XtNmaxHeight</td>
-<td>XtCMaxHeight</td>
-<td>Int</td>
-<td>135884268</td>
-<td>CSG
-</td>
-</tr>
-<tr VALIGN=top>
-<td>XtNwidthInc</td>
-<td>XtCWidthInc</td>
-<td>Int</td>
-<td>135884268</td>
-<td>CSG
-</td>
-</tr>
-<tr VALIGN=top>
-<td>XtNheightInc</td>
-<td>XtCHeightInc</td>
-<td>Int</td>
-<td>135884268</td>
-<td>CSG
-</td>
-</tr>
-<tr VALIGN=top>
-<td>XtNminAspectX</td>
-<td>XtCMinAspectX</td>
-<td>Int</td>
-<td>135884268</td>
-<td>CSG
-</td>
-</tr>
-<tr VALIGN=top>
-<td>XtNminAspectY</td>
-<td>XtCMinAspectY</td>
-<td>Int</td>
-<td>135884268</td>
-<td>CSG
-</td>
-</tr>
-<tr VALIGN=top>
-<td>XtNmaxAspectX</td>
-<td>XtCMaxAspectX</td>
-<td>Int</td>
-<td>135884268</td>
-<td>CSG
-</td>
-</tr>
-<tr VALIGN=top>
-<td>XtNmaxAspectY</td>
-<td>XtCMaxAspectY</td>
-<td>Int</td>
-<td>135884268</td>
-<td>CSG
-</td>
-</tr>
-<tr VALIGN=top>
-<td>XtNinput</td>
-<td>XtCInput</td>
-<td>Bool</td>
-<td>NULL</td>
-<td>CSG
-</td>
-</tr>
-<tr VALIGN=top>
-<td>XtNinitialState</td>
-<td>XtCInitialState</td>
-<td>InitialState</td>
-<td>NULL</td>
-<td>CSG
-</td>
-</tr>
-<tr VALIGN=top>
-<td>XtNiconPixmap</td>
-<td>XtCIconPixmap</td>
-<td>Bitmap</td>
-<td>NULL</td>
-<td>CSG
-</td>
-</tr>
-<tr VALIGN=top>
-<td>XtNiconWindow</td>
-<td>XtCIconWindow</td>
-<td>Window</td>
-<td>NULL</td>
-<td>CSG
-</td>
-</tr>
-<tr VALIGN=top>
-<td>XtNiconX</td>
-<td>XtCIconX</td>
-<td>Int</td>
-<td>135884268</td>
-<td>CSG
-</td>
-</tr>
-<tr VALIGN=top>
-<td>XtNiconY</td>
-<td>XtCIconY</td>
-<td>Int</td>
-<td>135884268</td>
-<td>CSG
-</td>
-</tr>
-<tr VALIGN=top>
-<td>XtNiconMask</td>
-<td>XtCIconMask</td>
-<td>Bitmap</td>
-<td>NULL</td>
-<td>CSG
-</td>
-</tr>
-<tr VALIGN=top>
-<td>XtNwindowGroup</td>
-<td>XtCWindowGroup</td>
-<td>Window</td>
-<td>NULL</td>
-<td>CSG
-</td>
-</tr>
-<tr VALIGN=top>
-<td>XtNclientLeader</td>
-<td>XtCClientLeader</td>
-<td>Widget</td>
-<td>NULL</td>
-<td>CSG
-</td>
-</tr>
-<tr VALIGN=top>
-<td>XtNwindowRole</td>
-<td>XtCWindowRole</td>
-<td>String</td>
-<td>(null)</td>
-<td>CSG
-</td>
-</tr>
-<tr VALIGN=top>
-<td>XtNurgency</td>
-<td>XtCUrgency</td>
-<td>Boolean</td>
-<td>NULL</td>
-<td>CSG
-</td>
-</tr>
+<p><b>WMShell</b> – The WMShell widget class &quot;WMShell&quot; &quot;widget class&quot; &quot;WMShell&quot;</p> <h2>SYNOPSIS</h2>
+<pre><code>#include &lt;Xm/Xm.h&gt;
+#include &lt;X11/Shell.h&gt;</code></pre><h2>DESCRIPTION</h2>
+<p>WMShell is a top-level widget that encapsulates the interaction with the window manager.</p> <h3>Classes</h3>
+<p>WMShell inherits behavior and resources from the <b>Core</b>, <b>Composite</b>, and <b>Shell</b> classes.</p>
+<p>The class pointer is <b>wmShellWidgetClass</b>.</p>
+<p>The class name is <b>WMShell</b>.</p> <h3>New Resources</h3>
+<p>The following table defines a set of widget resources used by the programmer to specify data. The programmer can also set the resource values for the inherited classes to set attributes for this widget. To reference a resource by name or by class in a <b>.Xdefaults</b> file, remove the <b>XmN</b> or <b>XmC</b> prefix and use the remaining letters. To specify one of the defined values for a resource in a <b>.Xdefaults</b> file, remove the <b>Xm</b> prefix and use the remaining letters (in either lowercase or uppercase, but include any underscores between words). The codes in the access column indicate if the given resource can be set at creation time (C), set by using <b>XtSetValues</b> (S), retrieved by using <b>XtGetValues</b> (G), or is not applicable (N/A).</p>
+
+<table style="border-style: solid;"> <tr> <td colspan="5" style="text-align: center;"><b>WMShell Resource Set</b></td> </tr> <tr> <td style="border-right-style: solid;"><b>Name</b></td> <td style="border-right-style: solid;"><b>Class</b></td> <td style="border-right-style: solid;"><b>Type</b></td> <td style="border-right-style: solid;"><b>Default</b></td> <td><b>Access</b></td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNbaseHeight</td> <td style="border-right-style: solid;">XmCBaseHeight</td> <td style="border-right-style: solid;">int</td> <td style="border-right-style: solid;">XtUnspecifiedShellInt</td> <td>CSG</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNbaseWidth</td> <td style="border-right-style: solid;">XmCBaseWidth</td> <td style="border-right-style: solid;">int</td> <td style="border-right-style: solid;">XtUnspecifiedShellInt</td> <td>CSG</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNheightInc</td> <td style="border-right-style: solid;">XmCHeightInc</td> <td style="border-right-style: solid;">int</td> <td style="border-right-style: solid;">XtUnspecifiedShellInt</td> <td>CSG</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNiconMask</td> <td style="border-right-style: solid;">XmCIconMask</td> <td style="border-right-style: solid;">Pixmap</td> <td style="border-right-style: solid;">NULL</td> <td>CSG</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNiconPixmap</td> <td style="border-right-style: solid;">XmCIconPixmap</td> <td style="border-right-style: solid;">Pixmap</td> <td style="border-right-style: solid;">NULL</td> <td>CSG</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNiconWindow</td> <td style="border-right-style: solid;">XmCIconWindow</td> <td style="border-right-style: solid;">Window</td> <td style="border-right-style: solid;">NULL</td> <td>CSG</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNiconX</td> <td style="border-right-style: solid;">XmCIconX</td> <td style="border-right-style: solid;">int</td> <td style="border-right-style: solid;">XtUnspecifiedShellInt</td> <td>CSG</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNiconY</td> <td style="border-right-style: solid;">XmCIconY</td> <td style="border-right-style: solid;">int</td> <td style="border-right-style: solid;">XtUnspecifiedShellInt</td> <td>CSG</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNinitialState</td> <td style="border-right-style: solid;">XmCInitialState</td> <td style="border-right-style: solid;">int</td> <td style="border-right-style: solid;">NormalState</td> <td>CSG</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNinput</td> <td style="border-right-style: solid;">XmCInput</td> <td style="border-right-style: solid;">Boolean</td> <td style="border-right-style: solid;">False</td> <td>CSG</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNmaxAspectX</td> <td style="border-right-style: solid;">XmCMaxAspectX</td> <td style="border-right-style: solid;">int</td> <td style="border-right-style: solid;">XtUnspecifiedShellInt</td> <td>CSG</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNmaxAspectY</td> <td style="border-right-style: solid;">XmCMaxAspectY</td> <td style="border-right-style: solid;">int</td> <td style="border-right-style: solid;">XtUnspecifiedShellInt</td> <td>CSG</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNmaxHeight</td> <td style="border-right-style: solid;">XmCMaxHeight</td> <td style="border-right-style: solid;">int</td> <td style="border-right-style: solid;">XtUnspecifiedShellInt</td> <td>CSG</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNmaxWidth</td> <td style="border-right-style: solid;">XmCMaxWidth</td> <td style="border-right-style: solid;">int</td> <td style="border-right-style: solid;">XtUnspecifiedShellInt</td> <td>CSG</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNminAspectX</td> <td style="border-right-style: solid;">XmCMinAspectX</td> <td style="border-right-style: solid;">int</td> <td style="border-right-style: solid;">XtUnspecifiedShellInt</td> <td>CSG</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNminAspectY</td> <td style="border-right-style: solid;">XmCMinAspectY</td> <td style="border-right-style: solid;">int</td> <td style="border-right-style: solid;">XtUnspecifiedShellInt</td> <td>CSG</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNminHeight</td> <td style="border-right-style: solid;">XmCMinHeight</td> <td style="border-right-style: solid;">int</td> <td style="border-right-style: solid;">XtUnspecifiedShellInt</td> <td>CSG</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNminWidth</td> <td style="border-right-style: solid;">XmCMinWidth</td> <td style="border-right-style: solid;">int</td> <td style="border-right-style: solid;">XtUnspecifiedShellInt</td> <td>CSG</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNtitle</td> <td style="border-right-style: solid;">XmCTitle</td> <td style="border-right-style: solid;">String</td> <td style="border-right-style: solid;">dynamic</td> <td>CSG</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNtitleEncoding</td> <td style="border-right-style: solid;">XmCTitleEncoding</td> <td style="border-right-style: solid;">Atom</td> <td style="border-right-style: solid;">dynamic</td> <td>CSG</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNtransient</td> <td style="border-right-style: solid;">XmCTransient</td> <td style="border-right-style: solid;">Boolean</td> <td style="border-right-style: solid;">False</td> <td>CSG</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNwaitForWm</td> <td style="border-right-style: solid;">XmCWaitForWm</td> <td style="border-right-style: solid;">Boolean</td> <td style="border-right-style: solid;">True</td> <td>CSG</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNwidthInc</td> <td style="border-right-style: solid;">XmCWidthInc</td> <td style="border-right-style: solid;">int</td> <td style="border-right-style: solid;">XtUnspecifiedShellInt</td> <td>CSG</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNwindowGroup</td> <td style="border-right-style: solid;">XmCWindowGroup</td> <td style="border-right-style: solid;">Window</td> <td style="border-right-style: solid;">dynamic</td> <td>CSG</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNwinGravity</td> <td style="border-right-style: solid;">XmCWinGravity</td> <td style="border-right-style: solid;">int</td> <td style="border-right-style: solid;">dynamic</td> <td>CSG</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNwmTimeout</td> <td style="border-right-style: solid;">XmCWmTimeout</td> <td style="border-right-style: solid;">int</td> <td style="border-right-style: solid;">5000 ms</td> <td>CSG</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr>
 </table>
-<p> <code>XtNtitle</code> </p>
-<p> <code>XtNtitleEncoding</code> </p>
-<p> <code>XtNwmTimeout</code> </p>
-<p> <code>XtNwaitforwm</code> </p>
-<p> <code>XtNtransient</code> </p>
-<p> <code>XtNbaseWidth</code> </p>
-<p> <code>XtNbaseHeight</code> </p>
-<p> <code>XtNwinGravity</code> </p>
-<p> <code>XtNminWidth</code> </p>
-<p> <code>XtNminHeight</code> </p>
-<p> <code>XtNmaxWidth</code> </p>
-<p> <code>XtNmaxHeight</code> </p>
-<p> <code>XtNwidthInc</code> </p>
-<p> <code>XtNheightInc</code> </p>
-<p> <code>XtNminAspectX</code> </p>
-<p> <code>XtNminAspectY</code> </p>
-<p> <code>XtNmaxAspectX</code> </p>
-<p> <code>XtNmaxAspectY</code> </p>
-<p> <code>XtNinput</code> </p>
-<p> <code>XtNinitialState</code> </p>
-<p> <code>XtNiconPixmap</code> </p>
-<p> <code>XtNiconWindow</code> </p>
-<p> <code>XtNiconX</code> </p>
-<p> <code>XtNiconY</code> </p>
-<p> <code>XtNiconMask</code> </p>
-<p> <code>XtNwindowGroup</code> </p>
-<p> <code>XtNclientLeader</code> </p>
-<p> <code>XtNwindowRole</code> </p>
-<p> <code>XtNurgency</code> </p>
-<h2>Class Hierarchy</h2>
-<p><code><a href="/docs/linux/man/3-object/">Object</a></code>(3) <code><a href="/docs/linux/man/3-rect/">Rect</a></code>(3) <code><a href="/docs/linux/man/3-unnamedobj/">UnNamedObj</a></code>(3) <code><a href="/docs/linux/man/3-core/">Core</a></code>(3) <code><a href="/docs/linux/man/3-composite/">Composite</a></code>(3) <code><a href="/docs/linux/man/3-shell/">Shell</a></code>(3) <code><a href="/docs/linux/man/3-wmshell/">WMShell</a></code>(3)</p>
-<h2>Callbacks</h2>
-<h2>Convenience Functions</h2>
-<h2>See Also</h2>
+<dl> 
+<dt><b>XmNbaseHeight</b></dt> 
+<dd>Specifies the base for a progression of preferred heights for the window manager to use in sizing the widget. The preferred heights are <b>XmNbaseHeight</b> plus integral multiples of <b>XmNheightInc</b>, with a minimum of <b>XmNminHeight</b> and a maximum of <b>XmNmaxHeight</b>. If an initial value is not supplied for <b>XmNbaseHeight</b> but is supplied for <b>XmNbaseWidth</b>, the value of <b>XmNbaseHeight</b> is set to 0 (zero) when the widget is realized.</dd> 
+<dt><b>XmNbaseWidth</b></dt> 
+<dd>Specifies the base for a progression of preferred widths for the window manager to use in sizing the widget. The preferred widths are <b>XmNbaseWidth</b> plus integral multiples of <b>XmNwidthInc</b>, with a minimum of <b>XmNminWidth</b> and a maximum of <b>XmNmaxWidth</b>. If an initial value is not supplied for <b>XmNbaseWidth</b> but is supplied for <b>XmNbaseHeight</b>, the value of <b>XmNbaseWidth</b> is set to 0 (zero) when the widget is realized.</dd> 
+<dt><b>XmNheightInc</b></dt> 
+<dd>Specifies the increment for a progression of preferred heights for the window manager to use in sizing the widget. The preferred heights are <b>XmNbaseHeight</b> plus integral multiples of <b>XmNheightInc</b>, with a minimum of <b>XmNminHeight</b> and a maximum of <b>XmNmaxHeight</b>. If an initial value is not supplied for <b>XmNheightInc</b> but is supplied for <b>XmNwidthInc</b>, the value of <b>XmNheightInc</b> is set to 1 when the widget is realized.</dd> 
+<dt><b>XmNiconMask</b></dt> 
+<dd>Specifies a bitmap that could be used by the window manager to clip the <b>XmNiconPixmap</b> bitmap to make the icon nonrectangular.</dd> 
+<dt><b>XmNiconPixmap</b></dt> 
+<dd>Specifies a bitmap that could be used by the window manager as the application's icon.</dd> 
+<dt><b>XmNiconWindow</b></dt> 
+<dd>Specifies the ID of a window that could be used by the window manager as the application's icon.</dd> 
+<dt><b>XmNiconX</b></dt> 
+<dd>Specifies a suitable place to put the application's icon; this is a hint to the window manager in root window coordinates. Because the window manager controls icon placement policy, this resource may be ignored.</dd> 
+<dt><b>XmNiconY</b></dt> 
+<dd>Specifies a suitable place to put the application's icon; this is a hint to the window manager in root window coordinates. Because the window manager controls icon placement policy, this resource may be ignored.</dd> 
+<dt><b>XmNinitialState</b></dt> 
+<dd>Specifies the state the application wants the widget instance to start in. It must be one of the constants <b>NormalState</b> or <b>IconicState</b>.</dd> 
+<dt><b>XmNinput</b></dt> 
+<dd>Specifies the application's input model for this widget and its descendants. The meaning of a True or False value for this resource depends on the presence or absence of a WM_TAKE_FOCUS atom in the WM_PROTOCOLS property: <table style="border-style: solid;"> <tr> <td style="border-right-style: solid;"><b>Input Model</b></td> <td style="border-right-style: solid;"><b>XmNinput</b></td> <td><b>WM_TAKE_FOCUS</b></td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">No input</td> <td style="border-right-style: solid;">False</td> <td>Absent</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">Passive</td> <td style="border-right-style: solid;">True</td> <td>Absent</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">Locally active</td> <td style="border-right-style: solid;">True</td> <td>Present</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">Globally active</td> <td style="border-right-style: solid;">False</td> <td>Present</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> </table> </dd> 
+ 
+<dd>For more information on input models, see the X Consortium Standard <i>Inter-Client Communication Conventions Manual</i> (ICCCM).</dd> 
+<dt><b>XmNmaxAspectX</b></dt> 
+<dd>Specifies the numerator of the maximum aspect ratio (X/Y) that the application wants the widget instance to have.</dd> 
+<dt><b>XmNmaxAspectY</b></dt> 
+<dd>Specifies the denominator of the maximum aspect ratio (X/Y) that the application wants the widget instance to have.</dd> 
+<dt><b>XmNmaxHeight</b></dt> 
+<dd>Specifies the maximum height that the application wants the widget instance to have.</dd> 
+<dt><b>XmNmaxWidth</b></dt> 
+<dd>Specifies the maximum width that the application wants the widget instance to have.</dd> 
+<dt><b>XmNminAspectX</b></dt> 
+<dd>Specifies the numerator of the minimum aspect ratio (X/Y) that the application wants the widget instance to have.</dd> 
+<dt><b>XmNminAspectY</b></dt> 
+<dd>Specifies the denominator of the minimum aspect ratio (X/Y) that the application wants the widget instance to have.</dd> 
+<dt><b>XmNminHeight</b></dt> 
+<dd>Specifies the minimum height that the application wants the widget instance to have.</dd> 
+<dt><b>XmNminWidth</b></dt> 
+<dd>Specifies the minimum width that the application wants the widget instance to have.</dd> 
+<dt><b>XmNtitle</b></dt> 
+<dd>Specifies the application name to be displayed by the window manager. The default is the icon name, if specified; otherwise, it is the name of the application. When <b>XtGetValues</b> is called on this resource, the returned value is a pointer to the actual resource value and should not be freed.</dd> 
+<dt><b>XmNtitleEncoding</b></dt> 
+<dd>Specifies a property type that represents the encoding of the <b>XmNtitle</b> string. If a language procedure has been set, the default is None; otherwise, the default is <b>XA_STRING</b>. When the widget is realized, if the value is None, the corresponding name is assumed to be in the current locale. The name is passed to <b>XmbTextListToTextProperty</b> with an encoding style of <b>XStdICCTextStyle</b>. The resulting encoding is <b>STRING</b> if the name is fully convertible to <b>STRING</b>; otherwise it is <b>COMPOUND_TEXT</b>. The values of the encoding resources are not changed; they remain None.</dd> 
+<dt><b>XmNtransient</b></dt> 
+<dd>Specifies a Boolean value that is True if the widget instance is transient, typically a popup on behalf of another widget. The window manager may treat a transient widget's window differently from other windows. For example, a window manager may not iconify a transient window separately from its associated application. Applications and users should not normally alter this resource.</dd> 
+<dt><b>XmNwaitForWm</b></dt> 
+<dd>When True, specifies that the Intrinsics waits the length of time given by the <b>XmNwmTimeout</b> resource for the window manager to respond to certain actions before assuming that there is no window manager present. This resource is altered by the Intrinsics as it receives, or fails to receive, responses from the window manager.</dd> 
+<dt><b>XmNwidthInc</b></dt> 
+<dd>Specifies the base for a progression of preferred widths for the window manager to use in sizing the widget. The preferred widths are <b>XmNbaseWidth</b> plus integral multiples of <b>XmNwidthInc</b>, with a minimum of <b>XmNminWidth</b> and a maximum of <b>XmNmaxWidth</b>. If an initial value is not supplied for <b>XmNwidthInc</b> but is supplied for <b>XmNheightInc</b>, the value of <b>XmNwidthInc</b> is set to 1 when the widget is realized.</dd> 
+<dt><b>XmNwindowGroup</b></dt> 
+<dd>Specifies the ID of a window with which this widget instance is associated. By convention, this window is the &quot;leader&quot; of a group of windows. A window manager may treat all windows in a group in some way; for example, it may always move or iconify them together.</dd> 
+ 
+<dd>If no initial value is specified, the value is set to the window of the first realized ancestor widget in the parent hierarchy when the widget is realized. If a value of <b>XtUnspecifiedWindowGroup</b> is specified, no window group is set.</dd> 
+<dt><b>XmNwinGravity</b></dt> 
+<dd>Specifies the window gravity for use by the window manager in positioning the widget. If no initial value is specified, the value is set when the widget is realized. If <b>XmNgeometry</b> is not NULL, <b>XmNwinGravity</b> is set to the window gravity returned by <b>XWMGeometry</b>. Otherwise, <b>XmNwinGravity</b> is set to <b>NorthWestGravity</b>.</dd> 
+<dt><b>XmNwmTimeout</b></dt> 
+<dd>Specifies the length of time that the Intrinsics waits for the window manager to respond to certain actions before assuming that there is no window manager present. The value is in milliseconds and must not be negative.</dd>
+</dl> <h3>Inherited Resources</h3>
+<p>WMShell inherits behavior and resources from the superclasses described in the following tables. For a complete description of each resource, refer to the reference page for that superclass.</p>
+
+<table style="border-style: solid;"> <tr> <td colspan="5" style="text-align: center;"><b>Shell Resource Set</b></td> </tr> <tr> <td style="border-right-style: solid;"><b>Name</b></td> <td style="border-right-style: solid;"><b>Class</b></td> <td style="border-right-style: solid;"><b>Type</b></td> <td style="border-right-style: solid;"><b>Default</b></td> <td><b>Access</b></td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNallowShellResize</td> <td style="border-right-style: solid;">XmCAllowShellResize</td> <td style="border-right-style: solid;">Boolean</td> <td style="border-right-style: solid;">False</td> <td>CG</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNcreatePopupChildProc</td> <td style="border-right-style: solid;">XmCCreatePopupChildProc</td> <td style="border-right-style: solid;">XtCreatePopupChildProc</td> <td style="border-right-style: solid;">NULL</td> <td>CSG</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNgeometry</td> <td style="border-right-style: solid;">XmCGeometry</td> <td style="border-right-style: solid;">String</td> <td style="border-right-style: solid;">NULL</td> <td>CSG</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNoverrideRedirect</td> <td style="border-right-style: solid;">XmCOverrideRedirect</td> <td style="border-right-style: solid;">Boolean</td> <td style="border-right-style: solid;">False</td> <td>CSG</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNpopdownCallback</td> <td style="border-right-style: solid;">XmCCallback</td> <td style="border-right-style: solid;">XtCallbackList</td> <td style="border-right-style: solid;">NULL</td> <td>C</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNpopupCallback</td> <td style="border-right-style: solid;">XmCCallback</td> <td style="border-right-style: solid;">XtCallbackList</td> <td style="border-right-style: solid;">NULL</td> <td>C</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNsaveUnder</td> <td style="border-right-style: solid;">XmCSaveUnder</td> <td style="border-right-style: solid;">Boolean</td> <td style="border-right-style: solid;">False</td> <td>CSG</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNvisual</td> <td style="border-right-style: solid;">XmCVisual</td> <td style="border-right-style: solid;">Visual *</td> <td style="border-right-style: solid;">CopyFromParent</td> <td>CSG</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr>
+</table>
+
+<table style="border-style: solid;"> <tr> <td colspan="5" style="text-align: center;"><b>Composite Resource Set</b></td> </tr> <tr> <td style="border-right-style: solid;"><b>Name</b></td> <td style="border-right-style: solid;"><b>Class</b></td> <td style="border-right-style: solid;"><b>Type</b></td> <td style="border-right-style: solid;"><b>Default</b></td> <td><b>Access</b></td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNchildren</td> <td style="border-right-style: solid;">XmCReadOnly</td> <td style="border-right-style: solid;">WidgetList</td> <td style="border-right-style: solid;">NULL</td> <td>G</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNinsertPosition</td> <td style="border-right-style: solid;">XmCInsertPosition</td> <td style="border-right-style: solid;">XtOrderProc</td> <td style="border-right-style: solid;">NULL</td> <td>CSG</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNnumChildren</td> <td style="border-right-style: solid;">XmCReadOnly</td> <td style="border-right-style: solid;">Cardinal</td> <td style="border-right-style: solid;">0</td> <td>G</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr>
+</table>
+
+<table style="border-style: solid;"> <tr> <td colspan="5" style="text-align: center;"><b>Core Resource Set</b></td> </tr> <tr> <td style="border-right-style: solid;"><b>Name</b></td> <td style="border-right-style: solid;"><b>Class</b></td> <td style="border-right-style: solid;"><b>Type</b></td> <td style="border-right-style: solid;"><b>Default</b></td> <td><b>Access</b></td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNaccelerators</td> <td style="border-right-style: solid;">XmCAccelerators</td> <td style="border-right-style: solid;">XtAccelerators</td> <td style="border-right-style: solid;">dynamic</td> <td>CSG</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNancestorSensitive</td> <td style="border-right-style: solid;">XmCSensitive</td> <td style="border-right-style: solid;">Boolean</td> <td style="border-right-style: solid;">dynamic</td> <td>G</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNbackground</td> <td style="border-right-style: solid;">XmCBackground</td> <td style="border-right-style: solid;">Pixel</td> <td style="border-right-style: solid;">dynamic</td> <td>CSG</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNbackgroundPixmap</td> <td style="border-right-style: solid;">XmCPixmap</td> <td style="border-right-style: solid;">Pixmap</td> <td style="border-right-style: solid;">XmUNSPECIFIED_PIXMAP</td> <td>CSG</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNborderColor</td> <td style="border-right-style: solid;">XmCBorderColor</td> <td style="border-right-style: solid;">Pixel</td> <td style="border-right-style: solid;">XtDefaultForeground</td> <td>CSG</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNborderPixmap</td> <td style="border-right-style: solid;">XmCPixmap</td> <td style="border-right-style: solid;">Pixmap</td> <td style="border-right-style: solid;">XmUNSPECIFIED_PIXMAP</td> <td>CSG</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNborderWidth</td> <td style="border-right-style: solid;">XmCBorderWidth</td> <td style="border-right-style: solid;">Dimension</td> <td style="border-right-style: solid;">0</td> <td>CSG</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNcolormap</td> <td style="border-right-style: solid;">XmCColormap</td> <td style="border-right-style: solid;">Colormap</td> <td style="border-right-style: solid;">dynamic</td> <td>CG</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNdepth</td> <td style="border-right-style: solid;">XmCDepth</td> <td style="border-right-style: solid;">int</td> <td style="border-right-style: solid;">dynamic</td> <td>CG</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNdestroyCallback</td> <td style="border-right-style: solid;">XmCCallback</td> <td style="border-right-style: solid;">XtCallbackList</td> <td style="border-right-style: solid;">NULL</td> <td>C</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNheight</td> <td style="border-right-style: solid;">XmCHeight</td> <td style="border-right-style: solid;">Dimension</td> <td style="border-right-style: solid;">dynamic</td> <td>CSG</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNinitialResourcesPersistent</td> <td style="border-right-style: solid;">XmCInitialResourcesPersistent</td> <td style="border-right-style: solid;">Boolean</td> <td style="border-right-style: solid;">True</td> <td>C</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNmappedWhenManaged</td> <td style="border-right-style: solid;">XmCMappedWhenManaged</td> <td style="border-right-style: solid;">Boolean</td> <td style="border-right-style: solid;">True</td> <td>CSG</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNscreen</td> <td style="border-right-style: solid;">XmCScreen</td> <td style="border-right-style: solid;">Screen *</td> <td style="border-right-style: solid;">dynamic</td> <td>CG</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNsensitive</td> <td style="border-right-style: solid;">XmCSensitive</td> <td style="border-right-style: solid;">Boolean</td> <td style="border-right-style: solid;">True</td> <td>CSG</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNtranslations</td> <td style="border-right-style: solid;">XmCTranslations</td> <td style="border-right-style: solid;">XtTranslations</td> <td style="border-right-style: solid;">dynamic</td> <td>CSG</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNwidth</td> <td style="border-right-style: solid;">XmCWidth</td> <td style="border-right-style: solid;">Dimension</td> <td style="border-right-style: solid;">dynamic</td> <td>CSG</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNx</td> <td style="border-right-style: solid;">XmCPosition</td> <td style="border-right-style: solid;">Position</td> <td style="border-right-style: solid;">0</td> <td>CSG</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNy</td> <td style="border-right-style: solid;">XmCPosition</td> <td style="border-right-style: solid;">Position</td> <td style="border-right-style: solid;">0</td> <td>CSG</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr>
+</table> <h3>Translations</h3>
+<p>There are no translations for WMShell.</p> <h2>RELATED</h2>
+<p><b><a href="/docs/linux/man/3-composite/">Composite</a></b>(3), <b><a href="/docs/linux/man/3-core/">Core</a></b>(3), and <b><a href="/docs/linux/man/3-shell/">Shell</a></b>(3).</p>

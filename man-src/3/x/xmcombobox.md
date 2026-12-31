@@ -4,1823 +4,237 @@ name: "xmcombobox"
 section: "3"
 letter: "x"
 url: "/docs/linux/man/3-xmcombobox/"
-description: "XmComboBox — The ComboBox widget class"
+description: "XmComboBox – The ComboBox widget class \"XmComboBox\" \"widget class\" \"ComboBox\""
 ---
 
-<p><code>XmComboBox</code> &#8212; The ComboBox widget class</p>
-<h2>Synopsis</h2>
-<pre>#include &lt;Xm/ComboBox.h&gt;</pre>
-<h2>Description</h2>
-<p><code>XmComboBox</code> combines the capabilities of a single-line TextField widget and a List widget. It allows users to perform opoerations like typing and pasting information, and it also provides a list of possible choices that the user can select from to complete the TextField entry field. The list can either be displayed at all times or can be dropped down by the user. When the list portion of the ComboBox is hidden, users are given a visual cue (a downward-pointing arrow) next to the TextField field. The position of the arrow relative to the TextField field depends on the <code>XmNlayoutDirection</code> resource of the widget. This version of the ComboBox is called the &quot;drop-down&quot; ComboBox. Drop-down ComboBoxes are useful when screen space is limited, or when users will complete the text entry field more often by typing text than by selecting the entry field text from the list. The user can access the drop-down ComboBox in either one of two ways:</p>
-<dl COMPACT>
-<dt> &bull;</dt>
-<dd>By clicking and releasing <code>&lt;Btn1&gt;</code> on the downward-pointing arrow, which pops the list up, and the list stays up. A later selection of an item in the list will cause the item to appear in the text entry field, and the list will unpost itself.</dd>
-<dt> &bull;</dt>
-<dd>By pressing <code>&lt;Btn1&gt;</code> on the downward-pointing arrow, dragging it to a list item, and then releasing it there, which selects that item. The list disappears, and the selected item appears in the text entry field.</dd></dl>
-<p> The application provides an array of strings that fill the list. At creation time, string items can be passed to the ComboBox via an arglist. Each string becomes an item in the list, with the first string becoming the item in position 1, the second string becoming the item in position 2, and so on. The size of the list is set by specifying the number of items that are visible in the list (<code>XmNvisibleItemCount</code>). If the number of items in the list exceeds the number of items that are visible, a vertical scroll bar will automatically appear that allows the user to scroll through a large number of items. </p>
-<p> ComboBox creates two child widgets: a TextField widget for entering text and a ScrolledWindow containing a List for the list of items. The name of the items list itself is <code>List</code>, and the name of the TextField is <code>Text</code>. The application or user can specify resource values for these widgets in a resource file, and the application can use <code>XtNameToWidget</code> (specifying <code>&quot;*List&quot;</code> for the items list or <code>&quot;*Text&quot;</code> for the TextField widget) to obtain the widget IDs of the descendant widgets. At creation time, ComboBox passes appropriate resource values in the creation arglist, including <code>XmNitems</code>, to the items list. Note that the result of providing the <code>XmNdestroyCallback</code> resource in the creation <i>arglist</i> is unspecified. The application should use the <code>XtAddCallback</code> function to add callbacks to the appropriate widget (TextField or List) after creating it. </p>
-<p> ComboBox forces the following resource values on its List child:</p>
-<dl COMPACT>
-<dt> &bull;</dt>
-<dd>If <code>XmNcomboBoxType</code> is <code>XmCOMBO_BOX</code>, <code>XmNtraversalOn</code> is forced to False.</dd>
-<dt> &bull;</dt>
-<dd><code>XmNhighlightThickness</code> is forced to 2 in a drop-down ComboBox and to 0 in other types of ComboBoxes.</dd>
-<dt> &bull;</dt>
-<dd><code>XmNborderWidth</code> is forced to 0.</dd>
-<dt> &bull;</dt>
-<dd><code>XmNnavigationType</code> is forced to <code>XmNONE</code>.</dd>
-<dt> &bull;</dt>
-<dd><code>XmNselectionPolicy</code> is forced to <code>XmBROWSE_SELECT</code>.</dd>
-<dt> &bull;</dt>
-<dd><code>XmNlistSizePolicy</code> is forced to <code>XmVARIABLE</code>.</dd>
-<dt> &bull;</dt>
-<dd><code>XmNspacing</code> is forced to 0.</dd>
-<dt> &bull;</dt>
-<dd><code>XmNvisualPolicy</code> is forced to <code>XmVARIABLE</code>.</dd>
-<dt> &bull;</dt>
-<dd><code>XmNselectedPositions</code> is forced to NULL.</dd>
-<dt> &bull;</dt>
-<dd><code>XmNselectedPositionsCount</code> is forced to 0.</dd></dl>
-<p> When <code>XmNcomboBoxType</code> is <code>XmDROP_DOWN_LIST</code>, ComboBox forces the following resource values on its TextField child:</p>
-<dl COMPACT>
-<dt> &bull;</dt>
-<dd><code>XmNeditable</code> is forced to False.</dd>
-<dt> &bull;</dt>
-<dd><code>XmNcursorPositionVisible</code> is forced to False.</dd>
-<dt> &bull;</dt>
-<dd><code>XmNshadowThickness</code> is forced to 0.</dd></dl>
-<p> By contrast, when <code>XmNcomboBoxType</code> is <code>XmCOMBO_BOX</code> or <code>XmDROP_DOWN_COMBO_BOX</code>, ComboBox forces the following resource values on its TextField child:</p>
-<dl COMPACT>
-<dt> &bull;</dt>
-<dd><code>XmNeditable</code> is forced to True.</dd>
-<dt> &bull;</dt>
-<dd><code>XmNcursorPositionVisible</code> is forced to True.</dd>
-<dt> &bull;</dt>
-<dd><code>XmNeditMode</code> is forced to <code>XmSINGLE_LINE_EDIT</code>.</dd></dl>
-<p> ComboBox always forces the values of the following resources on the TextField:</p>
-<dl COMPACT>
-<dt> &bull;</dt>
-<dd><code>XmNnavigationType</code> is forced to <code>XmNONE</code>.</dd>
-<dt> &bull;</dt>
-<dd><code>XmNhighlightThickness</code> is forced to 0.</dd>
-<dt> &bull;</dt>
-<dd><code>XmNborderWidth</code> is forced to 0.</dd></dl>
-<p> ComboBox allows a single item to be selected in two ways: by selecting the desired item from the List or by entering text into the TextField. ComboBox does not automatically select a list item if the user types that string into the TextField. It selects the item when the user presses <code>KActivate</code> or moves the focus. ComboBox supports the Browse Select selection model of List (see the <code>XmList</code> reference page for a description of this model), so selections are mutually exclusive. Selecting an item from the list causes that item to be displayed in the TextField portion of the ComboBox. If an application sets the <code>XmNvalue</code> resource of TextField, that string is shown in the TextField. If the application has not provided any list items, or if there is no current selection, the TextField is empty. </p>
-<p> The TextField in the ComboBox widget can be either editable or noneditable, depending on the value of the <code>XmNcomboBoxType</code> resource. </p>
-<p> If the TextField is editable, the user can type into it. When the user presses the Return key, the ComboBox will compare the typed entry to the items in the List. If there is an exact match, then the matched List item is selected. If the application wishes to validate the entered text (for example, to ensure that the typed selection is a valid one), it can do so by setting <code>XmNmodifyVerifyCallback</code> on the TextField widget. </p>
-<p> If the TextField is noneditable, typing text may invoke a matching algorithm that will attempt to match the entered text with items in the list. The specific matching algorithm applied, which may be none, is determined by the value of the <code>XmNmatchBehavior</code> resource in ComboBox, which can be either <code>XmNONE</code> or <code>XmQUICK_NAVIGATE</code>. A value of <code>XmNONE</code> indicates that no matching algorithm will occur. A value of <code>XmQUICK_NAVIGATE</code> indicates that when the List widget has focus, one-character navigation is supported. In this algorithm, if the typed character is the initial character of some item in the List, this algorithm causes that item to be navigated to and selected, and the item is displayed in the TextField. Subsequently typing the same character will cycle among the items with the same first character. </p>
-<p> Regardless of the selection mechanism used (either selected directly from the List or typed into the TextField), when an item in the List is selected, that item is highlighted in the List. In addition, the selected item is displayed in the TextField of the ComboBox. If the user performs an action that would move focus away from ComboBox, or selects a List item, the <code>XmNselectionCallback</code> callbacks are invoked to notify the application of the current contents of the TextField (or choice). The application then takes whatever action is required based on those contents (or choice). </p>
-<p> ComboBox uses the <code>XmQTspecifyRenderTable</code> trait and holds the <code>XmQTaccessTextual</code> trait.</p>
-<h3>Classes</h3>
-<p><code>XmComboBox</code> inherits behavior, resources, and traits from <code>Core</code>, <code>Composite</code>, and <code>XmManager</code> classes. </p>
-<p> The class pointer is <code>xmComboBoxWidgetClass</code>. </p>
-<p> The class name is <code>XmComboBox</code>.</p>
-<h3>New Resources</h3>
-<p>The following table defines a set of widget resources used by the programmer to specify data. The programmer can also set the resource values for the inherited classes to set attributes for this widget. To reference a resource by name or by class in a <code>.Xdefaults</code> file, remove the <code>XmN</code> or <code>XmC</code> prefix and use the remaining letters. To specify one of the defined values for a resource in a <code>.Xdefaults</code> file, remove the <code>Xm</code> prefix and use the remaining letters (in either lowercase or uppercase, but include any underscores between words). The codes in the access column indicate if the given resource can be at creation time (C), set by using <code>XtSetValues</code> (S), retrieved by using <code>XtGetValues</code> (G), or is not applicable (N/A). </p>
-<table BORDER>
-<tr>
-<td>
-<table>
-<tr VALIGN=top>
-<td ALIGN=center COLSPAN=5><code>XmComboBox Resource Set</code>
-</td>
-</tr>
-<tr VALIGN=top>
-<td><code>Name</code></td>
-<td><code>Class</code></td>
-<td><code>Type</code></td>
-<td><code>Default</code></td>
-<td><code>Access</code>
-</td>
-</tr>
-<tr VALIGN=top>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-</tr>
-<tr VALIGN=top>
-<td>XmNarrowSize</td>
-<td>XmCArrowSize</td>
-<td>Dimension</td>
-<td>dynamic</td>
-<td>CSG
-</td>
-</tr>
-<tr VALIGN=top>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-</tr>
-<tr VALIGN=top>
-<td>XmNarrowSpacing</td>
-<td>XmCArrowSpacing</td>
-<td>Dimension</td>
-<td>dynamic</td>
-<td>CSG
-</td>
-</tr>
-<tr VALIGN=top>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-</tr>
-<tr VALIGN=top>
-<td>XmNcolumns</td>
-<td>XmCColumn</td>
-<td>short</td>
-<td>dynamic</td>
-<td>CSG
-</td>
-</tr>
-<tr VALIGN=top>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-</tr>
-<tr VALIGN=top>
-<td>XmNcomboBoxType</td>
-<td>XmCComboBoxType</td>
-<td>unsigned char</td>
-<td>XmCOMBO_BOX</td>
-<td>CG
-</td>
-</tr>
-<tr VALIGN=top>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-</tr>
-<tr VALIGN=top>
-<td>XmNfontList</td>
-<td>XmCFontList</td>
-<td>XmFontList</td>
-<td>NULL</td>
-<td>CSG
-</td>
-</tr>
-<tr VALIGN=top>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-</tr>
-<tr VALIGN=top>
-<td>XmNhighlightThickness</td>
-<td>XmCHighlightThickness</td>
-<td>Dimension</td>
-<td>2</td>
-<td>CSG
-</td>
-</tr>
-<tr VALIGN=top>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-</tr>
-<tr VALIGN=top>
-<td>XmNitemCount</td>
-<td>XmCItemCount</td>
-<td>int</td>
-<td>dynamic</td>
-<td>CSG
-</td>
-</tr>
-<tr VALIGN=top>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-</tr>
-<tr VALIGN=top>
-<td>XmNitems</td>
-<td>XmCItems</td>
-<td>XmStringTable</td>
-<td>dynamic</td>
-<td>CSG
-</td>
-</tr>
-<tr VALIGN=top>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-</tr>
-<tr VALIGN=top>
-<td>XmNlist</td>
-<td>XmCList</td>
-<td>Widget</td>
-<td>dynamic</td>
-<td>G
-</td>
-</tr>
-<tr VALIGN=top>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-</tr>
-<tr VALIGN=top>
-<td>XmNmarginHeight</td>
-<td>XmCMarginHeight</td>
-<td>Dimension</td>
-<td>2</td>
-<td>CSG
-</td>
-</tr>
-<tr VALIGN=top>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-</tr>
-<tr VALIGN=top>
-<td>XmNmarginWidth</td>
-<td>XmCMarginWidth</td>
-<td>Dimension</td>
-<td>2</td>
-<td>CSG
-</td>
-</tr>
-<tr VALIGN=top>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-</tr>
-<tr VALIGN=top>
-<td>XmNmatchBehavior</td>
-<td>XmCMatchBehavior</td>
-<td>unsigned char</td>
-<td>dynamic</td>
-<td>CSG
-</td>
-</tr>
-<tr VALIGN=top>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-</tr>
-<tr VALIGN=top>
-<td>XmNpositionMode</td>
-<td>XmCPositionMode</td>
-<td>XtEnum</td>
-<td>XmZERO_BASED</td>
-<td>CG
-</td>
-</tr>
-<tr VALIGN=top>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-</tr>
-<tr VALIGN=top>
-<td>XmNrenderTable</td>
-<td>XmCRenderTable</td>
-<td>XmRenderTable</td>
-<td>dynamic</td>
-<td>CSG
-</td>
-</tr>
-<tr VALIGN=top>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-</tr>
-<tr VALIGN=top>
-<td>XmNselectedItem</td>
-<td>XmCSelectedItem</td>
-<td>XmString</td>
-<td>NULL</td>
-<td>CSG
-</td>
-</tr>
-<tr VALIGN=top>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-</tr>
-<tr VALIGN=top>
-<td>XmNselectedPosition</td>
-<td>XmCSelectedPosition</td>
-<td>int</td>
-<td>dynamic</td>
-<td>CSG
-</td>
-</tr>
-<tr VALIGN=top>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-</tr>
-<tr VALIGN=top>
-<td>XmNselectionCallback</td>
-<td>XmCCallback</td>
-<td>XmCallbackList</td>
-<td>NULL</td>
-<td>C
-</td>
-</tr>
-<tr VALIGN=top>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-</tr>
-<tr VALIGN=top>
-<td>XmtextField</td>
-<td>XmCTextField</td>
-<td>Widget</td>
-<td>dynamic</td>
-<td>G
-</td>
-</tr>
-<tr VALIGN=top>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-</tr>
-<tr VALIGN=top>
-<td>XmNvisibleItemCount</td>
-<td>XmCVisibleItemCount</td>
-<td>int</td>
-<td>10</td>
-<td>CSG
-</td>
-</tr>
-<tr VALIGN=top>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-</tr>
+<p><b>XmComboBox</b> – The ComboBox widget class &quot;XmComboBox&quot; &quot;widget class&quot; &quot;ComboBox&quot;</p> <h2>SYNOPSIS</h2>
+<pre><code>#include &lt;Xm/ComboBox.h&gt;</code></pre><h2>DESCRIPTION</h2>
+<p><b>XmComboBox</b> combines the capabilities of a single-line TextField widget and a List widget. It allows users to perform opoerations like typing and pasting information, and it also provides a list of possible choices that the user can select from to complete the TextField entry field. The list can either be displayed at all times or can be dropped down by the user. When the list portion of the ComboBox is hidden, users are given a visual cue (a downward-pointing arrow) next to the TextField field. The position of the arrow relative to the TextField field depends on the <b>XmNlayoutDirection</b> resource of the widget. This version of the ComboBox is called the &quot;drop-down&quot; ComboBox. Drop-down ComboBoxes are useful when screen space is limited, or when users will complete the text entry field more often by typing text than by selecting the entry field text from the list. The user can access the drop-down ComboBox in either one of two ways:</p>
+<dl> 
+<dt> •</dt> 
+<dd>By clicking and releasing <b>&lt;Btn1&gt;</b> on the downward-pointing arrow, which pops the list up, and the list stays up. A later selection of an item in the list will cause the item to appear in the text entry field, and the list will unpost itself.</dd> 
+<dt> •</dt> 
+<dd>By pressing <b>&lt;Btn1&gt;</b> on the downward-pointing arrow, dragging it to a list item, and then releasing it there, which selects that item. The list disappears, and the selected item appears in the text entry field.</dd>
+</dl>
+<p>The application provides an array of strings that fill the list. At creation time, string items can be passed to the ComboBox via an arglist. Each string becomes an item in the list, with the first string becoming the item in position 1, the second string becoming the item in position 2, and so on. The size of the list is set by specifying the number of items that are visible in the list (<b>XmNvisibleItemCount</b>). If the number of items in the list exceeds the number of items that are visible, a vertical scroll bar will automatically appear that allows the user to scroll through a large number of items.</p>
+<p>ComboBox creates two child widgets: a TextField widget for entering text and a ScrolledWindow containing a List for the list of items. The name of the items list itself is <b>List</b>, and the name of the TextField is <b>Text</b>. The application or user can specify resource values for these widgets in a resource file, and the application can use <b>XtNameToWidget</b> (specifying <b>&quot;*List&quot;</b> for the items list or <b>&quot;*Text&quot;</b> for the TextField widget) to obtain the widget IDs of the descendant widgets. At creation time, ComboBox passes appropriate resource values in the creation arglist, including <b>XmNitems</b>, to the items list. Note that the result of providing the <b>XmNdestroyCallback</b> resource in the creation <i>arglist</i> is unspecified. The application should use the <b>XtAddCallback</b> function to add callbacks to the appropriate widget (TextField or List) after creating it.</p>
+<p>ComboBox forces the following resource values on its List child:</p>
+<dl> 
+<dt> •</dt> 
+<dd>If <b>XmNcomboBoxType</b> is <b>XmCOMBO_BOX</b>, <b>XmNtraversalOn</b> is forced to False.</dd> 
+<dt> •</dt> 
+<dd><b>XmNhighlightThickness</b> is forced to 2 in a drop-down ComboBox and to 0 in other types of ComboBoxes.</dd> 
+<dt> •</dt> 
+<dd><b>XmNborderWidth</b> is forced to 0.</dd> 
+<dt> •</dt> 
+<dd><b>XmNnavigationType</b> is forced to <b>XmNONE</b>.</dd> 
+<dt> •</dt> 
+<dd><b>XmNselectionPolicy</b> is forced to <b>XmBROWSE_SELECT</b>.</dd> 
+<dt> •</dt> 
+<dd><b>XmNlistSizePolicy</b> is forced to <b>XmVARIABLE</b>.</dd> 
+<dt> •</dt> 
+<dd><b>XmNspacing</b> is forced to 0.</dd> 
+<dt> •</dt> 
+<dd><b>XmNvisualPolicy</b> is forced to <b>XmVARIABLE</b>.</dd> 
+<dt> •</dt> 
+<dd><b>XmNselectedPositions</b> is forced to NULL.</dd> 
+<dt> •</dt> 
+<dd><b>XmNselectedPositionsCount</b> is forced to 0.</dd>
+</dl>
+<p>When <b>XmNcomboBoxType</b> is <b>XmDROP_DOWN_LIST</b>, ComboBox forces the following resource values on its TextField child:</p>
+<dl> 
+<dt> •</dt> 
+<dd><b>XmNeditable</b> is forced to False.</dd> 
+<dt> •</dt> 
+<dd><b>XmNcursorPositionVisible</b> is forced to False.</dd> 
+<dt> •</dt> 
+<dd><b>XmNshadowThickness</b> is forced to 0.</dd>
+</dl>
+<p>By contrast, when <b>XmNcomboBoxType</b> is <b>XmCOMBO_BOX</b> or <b>XmDROP_DOWN_COMBO_BOX</b>, ComboBox forces the following resource values on its TextField child:</p>
+<dl> 
+<dt> •</dt> 
+<dd><b>XmNeditable</b> is forced to True.</dd> 
+<dt> •</dt> 
+<dd><b>XmNcursorPositionVisible</b> is forced to True.</dd> 
+<dt> •</dt> 
+<dd><b>XmNeditMode</b> is forced to <b>XmSINGLE_LINE_EDIT</b>.</dd>
+</dl>
+<p>ComboBox always forces the values of the following resources on the TextField:</p>
+<dl> 
+<dt> •</dt> 
+<dd><b>XmNnavigationType</b> is forced to <b>XmNONE</b>.</dd> 
+<dt> •</dt> 
+<dd><b>XmNhighlightThickness</b> is forced to 0.</dd> 
+<dt> •</dt> 
+<dd><b>XmNborderWidth</b> is forced to 0.</dd>
+</dl>
+<p>ComboBox allows a single item to be selected in two ways: by selecting the desired item from the List or by entering text into the TextField. ComboBox does not automatically select a list item if the user types that string into the TextField. It selects the item when the user presses <b>KActivate</b> or moves the focus. ComboBox supports the Browse Select selection model of List (see the <b>XmList</b> reference page for a description of this model), so selections are mutually exclusive. Selecting an item from the list causes that item to be displayed in the TextField portion of the ComboBox. If an application sets the <b>XmNvalue</b> resource of TextField, that string is shown in the TextField. If the application has not provided any list items, or if there is no current selection, the TextField is empty.</p>
+<p>The TextField in the ComboBox widget can be either editable or noneditable, depending on the value of the <b>XmNcomboBoxType</b> resource.</p>
+<p>If the TextField is editable, the user can type into it. When the user presses the Return key, the ComboBox will compare the typed entry to the items in the List. If there is an exact match, then the matched List item is selected. If the application wishes to validate the entered text (for example, to ensure that the typed selection is a valid one), it can do so by setting <b>XmNmodifyVerifyCallback</b> on the TextField widget.</p>
+<p>If the TextField is noneditable, typing text may invoke a matching algorithm that will attempt to match the entered text with items in the list. The specific matching algorithm applied, which may be none, is determined by the value of the <b>XmNmatchBehavior</b> resource in ComboBox, which can be either <b>XmNONE</b> or <b>XmQUICK_NAVIGATE</b>. A value of <b>XmNONE</b> indicates that no matching algorithm will occur. A value of <b>XmQUICK_NAVIGATE</b> indicates that when the List widget has focus, one-character navigation is supported. In this algorithm, if the typed character is the initial character of some item in the List, this algorithm causes that item to be navigated to and selected, and the item is displayed in the TextField. Subsequently typing the same character will cycle among the items with the same first character.</p>
+<p>Regardless of the selection mechanism used (either selected directly from the List or typed into the TextField), when an item in the List is selected, that item is highlighted in the List. In addition, the selected item is displayed in the TextField of the ComboBox. If the user performs an action that would move focus away from ComboBox, or selects a List item, the <b>XmNselectionCallback</b> callbacks are invoked to notify the application of the current contents of the TextField (or choice). The application then takes whatever action is required based on those contents (or choice).</p>
+<p>ComboBox uses the <b>XmQTspecifyRenderTable</b> trait and holds the <b>XmQTaccessTextual</b> trait.</p> <h3>Classes</h3>
+<p><b>XmComboBox</b> inherits behavior, resources, and traits from <b>Core</b>, <b>Composite</b>, and <b>XmManager</b> classes.</p>
+<p>The class pointer is <b>xmComboBoxWidgetClass</b>.</p>
+<p>The class name is <b>XmComboBox</b>.</p> <h3>New Resources</h3>
+<p>The following table defines a set of widget resources used by the programmer to specify data. The programmer can also set the resource values for the inherited classes to set attributes for this widget. To reference a resource by name or by class in a <b>.Xdefaults</b> file, remove the <b>XmN</b> or <b>XmC</b> prefix and use the remaining letters. To specify one of the defined values for a resource in a <b>.Xdefaults</b> file, remove the <b>Xm</b> prefix and use the remaining letters (in either lowercase or uppercase, but include any underscores between words). The codes in the access column indicate if the given resource can be at creation time (C), set by using <b>XtSetValues</b> (S), retrieved by using <b>XtGetValues</b> (G), or is not applicable (N/A).</p>
+<table style="border-style: solid;"> <tr> <td colspan="5" style="text-align: center;"><b>XmComboBox Resource Set</b></td> </tr> <tr> <td style="border-right-style: solid;"><b>Name</b></td> <td style="border-right-style: solid;"><b>Class</b></td> <td style="border-right-style: solid;"><b>Type</b></td> <td style="border-right-style: solid;"><b>Default</b></td> <td><b>Access</b></td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNarrowSize</td> <td style="border-right-style: solid;">XmCArrowSize</td> <td style="border-right-style: solid;">Dimension</td> <td style="border-right-style: solid;">dynamic</td> <td>CSG</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNarrowSpacing</td> <td style="border-right-style: solid;">XmCArrowSpacing</td> <td style="border-right-style: solid;">Dimension</td> <td style="border-right-style: solid;">dynamic</td> <td>CSG</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNcolumns</td> <td style="border-right-style: solid;">XmCColumn</td> <td style="border-right-style: solid;">short</td> <td style="border-right-style: solid;">dynamic</td> <td>CSG</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNcomboBoxType</td> <td style="border-right-style: solid;">XmCComboBoxType</td> <td style="border-right-style: solid;">unsigned char</td> <td style="border-right-style: solid;">XmCOMBO_BOX</td> <td>CG</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNfontList</td> <td style="border-right-style: solid;">XmCFontList</td> <td style="border-right-style: solid;">XmFontList</td> <td style="border-right-style: solid;">NULL</td> <td>CSG</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNhighlightThickness</td> <td style="border-right-style: solid;">XmCHighlightThickness</td> <td style="border-right-style: solid;">Dimension</td> <td style="border-right-style: solid;">2</td> <td>CSG</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNitemCount</td> <td style="border-right-style: solid;">XmCItemCount</td> <td style="border-right-style: solid;">int</td> <td style="border-right-style: solid;">dynamic</td> <td>CSG</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNitems</td> <td style="border-right-style: solid;">XmCItems</td> <td style="border-right-style: solid;">XmStringTable</td> <td style="border-right-style: solid;">dynamic</td> <td>CSG</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNlist</td> <td style="border-right-style: solid;">XmCList</td> <td style="border-right-style: solid;">Widget</td> <td style="border-right-style: solid;">dynamic</td> <td>G</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNmarginHeight</td> <td style="border-right-style: solid;">XmCMarginHeight</td> <td style="border-right-style: solid;">Dimension</td> <td style="border-right-style: solid;">2</td> <td>CSG</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNmarginWidth</td> <td style="border-right-style: solid;">XmCMarginWidth</td> <td style="border-right-style: solid;">Dimension</td> <td style="border-right-style: solid;">2</td> <td>CSG</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNmatchBehavior</td> <td style="border-right-style: solid;">XmCMatchBehavior</td> <td style="border-right-style: solid;">unsigned char</td> <td style="border-right-style: solid;">dynamic</td> <td>CSG</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNpositionMode</td> <td style="border-right-style: solid;">XmCPositionMode</td> <td style="border-right-style: solid;">XtEnum</td> <td style="border-right-style: solid;">XmZERO_BASED</td> <td>CG</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNrenderTable</td> <td style="border-right-style: solid;">XmCRenderTable</td> <td style="border-right-style: solid;">XmRenderTable</td> <td style="border-right-style: solid;">dynamic</td> <td>CSG</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNselectedItem</td> <td style="border-right-style: solid;">XmCSelectedItem</td> <td style="border-right-style: solid;">XmString</td> <td style="border-right-style: solid;">NULL</td> <td>CSG</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNselectedPosition</td> <td style="border-right-style: solid;">XmCSelectedPosition</td> <td style="border-right-style: solid;">int</td> <td style="border-right-style: solid;">dynamic</td> <td>CSG</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNselectionCallback</td> <td style="border-right-style: solid;">XmCCallback</td> <td style="border-right-style: solid;">XmCallbackList</td> <td style="border-right-style: solid;">NULL</td> <td>C</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmtextField</td> <td style="border-right-style: solid;">XmCTextField</td> <td style="border-right-style: solid;">Widget</td> <td style="border-right-style: solid;">dynamic</td> <td>G</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNvisibleItemCount</td> <td style="border-right-style: solid;">XmCVisibleItemCount</td> <td style="border-right-style: solid;">int</td> <td style="border-right-style: solid;">10</td> <td>CSG</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr>
 </table>
-</table>
-<dl COMPACT>
-<dt><code>XmNarrowSize</code></dt>
-<dd>Specifies the width of the arrow. The default size depends on the size of the text, as well as the size of the ComboBox.</dd>
-<dt><code>XmNarrowSpacing</code></dt>
-<dd>Specifies the space between the text and arrow visual in pixels. The default value is obtained from the <code>XmNmarginWidth</code> resource.</dd>
-<dt><code>XmNcolumns</code></dt>
-<dd>Specifies the number of columns in the text field. If unset, the text field&#8217;s value is used. Refer to the <code>XmTextField</code> man page for more detailed information.</dd>
-<dt><code>XmNcomboBoxType</code></dt>
+<dl> 
+<dt><b>XmNarrowSize</b></dt> 
+<dd>Specifies the width of the arrow. The default size depends on the size of the text, as well as the size of the ComboBox.</dd> 
+<dt><b>XmNarrowSpacing</b></dt> 
+<dd>Specifies the space between the text and arrow visual in pixels. The default value is obtained from the <b>XmNmarginWidth</b> resource.</dd> 
+<dt><b>XmNcolumns</b></dt> 
+<dd>Specifies the number of columns in the text field. If unset, the text field's value is used. Refer to the <b>XmTextField</b> man page for more detailed information.</dd> 
+<dt><b>XmNcomboBoxType</b></dt> 
 <dd>Specifies the type of ComboBox to be created. This can be one of the following:</dd>
-<dl COMPACT>
-<dl COMPACT>
-<dt><code>XmCOMBO_BOX</code></dt>
-<dd>Generates a ComboBox where the list is always displayed, and the text entry field is editable.</dd>
-<dt><code>XmDROP_DOWN_COMBO_BOX</code></dt>
-<dd>Generates a ComboBox where the list is hidden unless specifically requested, and the text entry field is editable.</dd>
-<dt><code>XmDROP_DOWN_LIST</code></dt>
-<dd>Generates a ComboBox where the list is hidden unless specifically requested, and the text entry field is noneditable.</dd></dl>
-</dl>
-<dt><code>XmNfontList</code></dt>
-<dd>Specifies the fontlist associated with <code>XmComboBox</code>. The fontlist is an obsolete construct, and has been superseded by the render table. It is included for compatibility with earlier versions of Motif, and for applications that do not easily support render tables. The default fontlist is derived from the default render table, and if both a fontlist and a render table are specified, the render table takes precedence.</dd>
-<dt><code>XmNhighlightThickness</code></dt>
-<dd>Specifies the thickness of the highlighting rectangle.</dd>
-<dt><code>XmNitemCount</code></dt>
-<dd>Specifies the number of items in the list. If unset, the lists&#8217;s value is used. Refer to the <code>XmList</code> man page for more detailed information.</dd>
-<dt><code>XmNitems</code></dt>
-<dd>Specifies the items in the list. If unset, the lists&#8217;s value is used. Refer to the <code>XmList</code> man page for more detailed information.</dd>
-<dt><code>XmNlist</code></dt>
-<dd>The list widget.</dd>
-<dt><code>XmNmarginWidth</code></dt>
-<dd>Specifies the horizontal spacing between the child widgets and the boundary of the ComboBox.</dd>
-<dt><code>XmNmarginHeight</code></dt>
-<dd>Specifies the vertical spacing between the child widgets and the boundary of the ComboBox.</dd>
-<dt><code>XmNmatchBehavior</code></dt>
-<dd>Defines the matching algorithm applied to match the text typed by the user in the TextField field with items in the list. The current values are <code>XmNONE</code> and <code>XmQUICK_NAVIGATE</code>, as follows:</dd>
-<dl COMPACT>
-<dl COMPACT>
-<dt><code>XmNONE</code></dt>
-<dd>Indicates that there is no assigned matching algorithm.</dd>
-<dt><code>XmQUICK_NAVIGATE</code></dt>
-<dd>Is only valid for noneditable ComboBoxes (<code>XmNcomboBoxType</code> resource value <code>XmDROP_DOWN_LIST</code>). This algorithm supports 1-character navigation when the List widget has focus. If the typed character is the initial character of some item in the List, this algorithm causes that item to be navigated to and selected. Subsequently typing the same character will cycle among the items with the same first character.</dd></dl>
-</dl>
-<dt><code>XmNpositionMode</code></dt>
-<dd>Specifies how the value of the <code>XmNselectedPosition</code> resource and the <code>item_position</code> field of the callback structure are to be interpreted. Note that the convenience functions <code>XmComboBoxDeletePos</code> and <code>XmComboBoxAddItem</code> are not affected by this resource, and (like <code>XmList</code>) always use 1-based positions. Valid values for this resource are:</dd>
-<dl COMPACT>
-<dl COMPACT>
-<dt><code>XmZERO_BASED</code></dt>
-<dd>(DtComboBox compatibility mode: default) <code>XmNselectedPosition</code> is in <code>[0,itemcount-1]</code>. The <code>item_position</code> in the <code>XmComboBoxCallbackStruct</code> is 0 if the first element in the list was selected. Note that 0 is also returned if no element in the list was selected (that is, a new item was entered in the text field).</dd>
-<dt><code>XmONE_BASED</code></dt>
-<dd>(Motif mode) Both the resource value and the callback fields are 1-based. This is consistent with other Motif widgets.</dd></dl>
-</dl>
-<dt><code>XmNrenderTable</code></dt>
-<dd>Specifies the render table associated with ComboBox. This render table is used in both the TextField field and the List in the ComboBox. This is used in conjunction with the <code>XmNvisibleItemCount</code> resource of the List to determine the height of the ComboBox widget.</dd>
-<dd>If this value is NULL at initialization, and if the widget parent is <code>XmBulletinBoard</code> or its subclasses, <code>VendorShell</code> or its subclasses, or <code>XmMenuShell</code>, then the widget parent provides the default render table associated with the widget. If both a render table and a fontlist are specified, the render table will take precedence.</dd>
-<dt><code>XmNselectedItem</code></dt>
-<dd>Specifies a compound string that represents the current selection of the ComboBox. The selected item is the content of the ComboBox text entry field.</dd>
-<dt><code>XmNselectedPosition</code></dt>
-<dd>If the selection in the ComboBox is an item in the list, this is the index of the selected item in the list. If no item in the list is selected, this is 0.</dd>
-<dt><code>XmNselectionCallback</code></dt>
-<dd>Specifies the list of callbacks called when an item is selected. The reason field in the <code>XmComboBoxCallbackStruct</code> is <code>XmCR_SELECT</code>.</dd>
-<dt><code>XmNtextField</code></dt>
-<dd>The text field widget.</dd>
-<dt><code>XmNvisibleItemCount</code></dt>
-<dd>Specifies the number of visible items in the list. This will override any value specified for the list. Refer to the <code>XmList</code> man page for more detailed information.</dd></dl>
-<h3>Inherited Resources</h3>
-<p>ComboBox inherits behavior and resources from superclasses described in the following tables. For a complete description of each resource, refer to the reference page for that superclass. </p>
-<table BORDER>
-<tr>
-<td>
-<table>
-<tr VALIGN=top>
-<td ALIGN=center COLSPAN=5><code>XmManager Resource Set</code>
-</td>
-</tr>
-<tr VALIGN=top>
-<td><code>Name</code></td>
-<td><code>Class</code></td>
-<td><code>Type</code></td>
-<td><code>Default</code></td>
-<td><code>Access</code>
-</td>
-</tr>
-<tr VALIGN=top>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-</tr>
-<tr VALIGN=top>
-<td>XmNbottomShadowColor</td>
-<td>XmCBottomShadowColor</td>
-<td>Pixel</td>
-<td>dynamic</td>
-<td>CSG
-</td>
-</tr>
-<tr VALIGN=top>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-</tr>
-<tr VALIGN=top>
-<td>XmNbottomShadowPixmap</td>
-<td>XmCBottomShadowPixmap</td>
-<td>Pixmap</td>
-<td>XmUNSPECIFIED_PIXMAP</td>
-<td>CSG
-</td>
-</tr>
-<tr VALIGN=top>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-</tr>
-<tr VALIGN=top>
-<td>XmNforeground</td>
-<td>XmCForeground</td>
-<td>Pixel</td>
-<td>dynamic</td>
-<td>CSG
-</td>
-</tr>
-<tr VALIGN=top>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-</tr>
-<tr VALIGN=top>
-<td>XmNhelpCallback</td>
-<td>XmCCallback</td>
-<td>XtCallbackList</td>
-<td>NULL</td>
-<td>C
-</td>
-</tr>
-<tr VALIGN=top>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-</tr>
-<tr VALIGN=top>
-<td>XmNhighlightColor</td>
-<td>XmCHighlightColor</td>
-<td>Pixel</td>
-<td>dynamic</td>
-<td>CSG
-</td>
-</tr>
-<tr VALIGN=top>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-</tr>
-<tr VALIGN=top>
-<td>XmNhighlightPixmap</td>
-<td>XmCHighlightPixmap</td>
-<td>Pixmap</td>
-<td>dynamic</td>
-<td>CSG
-</td>
-</tr>
-<tr VALIGN=top>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-</tr>
-<tr VALIGN=top>
-<td>XmNinitialFocus</td>
-<td>XmCInitialFocus</td>
-<td>Widget</td>
-<td>NULL</td>
-<td>CSG
-</td>
-</tr>
-<tr VALIGN=top>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-</tr>
-<tr VALIGN=top>
-<td>XmNlayoutDirection</td>
-<td>XmCLayoutDirection</td>
-<td>XmDirection</td>
-<td>dynamic</td>
-<td>CG
-</td>
-</tr>
-<tr VALIGN=top>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-</tr>
-<tr VALIGN=top>
-<td>XmNnavigationType</td>
-<td>XmCNavigationType</td>
-<td>XmNavigationType</td>
-<td>XmSTICKY_TAG_GROUP</td>
-<td>CSG
-</td>
-</tr>
-<tr VALIGN=top>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-</tr>
-<tr VALIGN=top>
-<td>XmNpopupHandlerCallback</td>
-<td>XmCCallback</td>
-<td>XtCallbackList</td>
-<td>NULL</td>
-<td>C
-</td>
-</tr>
-<tr VALIGN=top>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-</tr>
-<tr VALIGN=top>
-<td>XmNshadowThickness</td>
-<td>XmCShadowThickness</td>
-<td>Dimension</td>
-<td>2</td>
-<td>CSG
-</td>
-</tr>
-<tr VALIGN=top>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-</tr>
-<tr VALIGN=top>
-<td>XmNstringDirection</td>
-<td>XmCStringDirection</td>
-<td>XmStringDirection</td>
-<td>dynamic</td>
-<td>CG
-</td>
-</tr>
-<tr VALIGN=top>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-</tr>
-<tr VALIGN=top>
-<td>XmNtopShadowColor</td>
-<td>XmCTopShadowColor</td>
-<td>Pixel</td>
-<td>dynamic</td>
-<td>CSG
-</td>
-</tr>
-<tr VALIGN=top>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-</tr>
-<tr VALIGN=top>
-<td>XmNtopShadowPixmap</td>
-<td>XmCTopShadowPixmap</td>
-<td>Pixmap</td>
-<td>dynamic</td>
-<td>CSG
-</td>
-</tr>
-<tr VALIGN=top>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-</tr>
-<tr VALIGN=top>
-<td>XmNtraversalOn</td>
-<td>XmCTraversalOn</td>
-<td>Boolean</td>
-<td>True</td>
-<td>CSG
-</td>
-</tr>
-<tr VALIGN=top>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-</tr>
-<tr VALIGN=top>
-<td>XmNunitType</td>
-<td>XmCUnitType</td>
-<td>unsigned char</td>
-<td>dynamic</td>
-<td>CSG
-</td>
-</tr>
-<tr VALIGN=top>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-</tr>
-<tr VALIGN=top>
-<td>XmNuserData</td>
-<td>XmCUserData</td>
-<td>XtPointer</td>
-<td>NULL</td>
-<td>CSG
-</td>
-</tr>
-<tr VALIGN=top>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-</tr>
+</dl> <dl> 
+<dt><b>XmCOMBO_BOX</b></dt> 
+<dd>Generates a ComboBox where the list is always displayed, and the text entry field is editable.</dd> 
+<dt><b>XmDROP_DOWN_COMBO_BOX</b></dt> 
+<dd>Generates a ComboBox where the list is hidden unless specifically requested, and the text entry field is editable.</dd> 
+<dt><b>XmDROP_DOWN_LIST</b></dt> 
+<dd>Generates a ComboBox where the list is hidden unless specifically requested, and the text entry field is noneditable.</dd>
+</dl> <dl> 
+<dt><b>XmNfontList</b></dt> 
+<dd>Specifies the fontlist associated with <b>XmComboBox</b>. The fontlist is an obsolete construct, and has been superseded by the render table. It is included for compatibility with earlier versions of Motif, and for applications that do not easily support render tables. The default fontlist is derived from the default render table, and if both a fontlist and a render table are specified, the render table takes precedence.</dd> 
+<dt><b>XmNhighlightThickness</b></dt> 
+<dd>Specifies the thickness of the highlighting rectangle.</dd> 
+<dt><b>XmNitemCount</b></dt> 
+<dd>Specifies the number of items in the list. If unset, the lists's value is used. Refer to the <b>XmList</b> man page for more detailed information.</dd> 
+<dt><b>XmNitems</b></dt> 
+<dd>Specifies the items in the list. If unset, the lists's value is used. Refer to the <b>XmList</b> man page for more detailed information.</dd> 
+<dt><b>XmNlist</b></dt> 
+<dd>The list widget.</dd> 
+<dt><b>XmNmarginWidth</b></dt> 
+<dd>Specifies the horizontal spacing between the child widgets and the boundary of the ComboBox.</dd> 
+<dt><b>XmNmarginHeight</b></dt> 
+<dd>Specifies the vertical spacing between the child widgets and the boundary of the ComboBox.</dd> 
+<dt><b>XmNmatchBehavior</b></dt> 
+<dd>Defines the matching algorithm applied to match the text typed by the user in the TextField field with items in the list. The current values are <b>XmNONE</b> and <b>XmQUICK_NAVIGATE</b>, as follows:</dd>
+</dl> <dl> 
+<dt><b>XmNONE</b></dt> 
+<dd>Indicates that there is no assigned matching algorithm.</dd> 
+<dt><b>XmQUICK_NAVIGATE</b></dt> 
+<dd>Is only valid for noneditable ComboBoxes (<b>XmNcomboBoxType</b> resource value <b>XmDROP_DOWN_LIST</b>). This algorithm supports 1-character navigation when the List widget has focus. If the typed character is the initial character of some item in the List, this algorithm causes that item to be navigated to and selected. Subsequently typing the same character will cycle among the items with the same first character.</dd>
+</dl> <dl> 
+<dt><b>XmNpositionMode</b></dt> 
+<dd>Specifies how the value of the <b>XmNselectedPosition</b> resource and the <b>item_position</b> field of the callback structure are to be interpreted. Note that the convenience functions <b>XmComboBoxDeletePos</b> and <b>XmComboBoxAddItem</b> are not affected by this resource, and (like <b>XmList</b>) always use 1-based positions. Valid values for this resource are:</dd>
+</dl> <dl> 
+<dt><b>XmZERO_BASED</b></dt> 
+<dd>(DtComboBox compatibility mode: default) <b>XmNselectedPosition</b> is in <b>[0,itemcount-1]</b>. The <b>item_position</b> in the <b>XmComboBoxCallbackStruct</b> is 0 if the first element in the list was selected. Note that 0 is also returned if no element in the list was selected (that is, a new item was entered in the text field).</dd> 
+<dt><b>XmONE_BASED</b></dt> 
+<dd>(Motif mode) Both the resource value and the callback fields are 1-based. This is consistent with other Motif widgets.</dd>
+</dl> <dl> 
+<dt><b>XmNrenderTable</b></dt> 
+<dd>Specifies the render table associated with ComboBox. This render table is used in both the TextField field and the List in the ComboBox. This is used in conjunction with the <b>XmNvisibleItemCount</b> resource of the List to determine the height of the ComboBox widget.</dd> 
+ 
+<dd>If this value is NULL at initialization, and if the widget parent is <b>XmBulletinBoard</b> or its subclasses, <b>VendorShell</b> or its subclasses, or <b>XmMenuShell</b>, then the widget parent provides the default render table associated with the widget. If both a render table and a fontlist are specified, the render table will take precedence.</dd> 
+<dt><b>XmNselectedItem</b></dt> 
+<dd>Specifies a compound string that represents the current selection of the ComboBox. The selected item is the content of the ComboBox text entry field.</dd> 
+<dt><b>XmNselectedPosition</b></dt> 
+<dd>If the selection in the ComboBox is an item in the list, this is the index of the selected item in the list. If no item in the list is selected, this is 0.</dd> 
+<dt><b>XmNselectionCallback</b></dt> 
+<dd>Specifies the list of callbacks called when an item is selected. The reason field in the <b>XmComboBoxCallbackStruct</b> is <b>XmCR_SELECT</b>.</dd> 
+<dt><b>XmNtextField</b></dt> 
+<dd>The text field widget.</dd> 
+<dt><b>XmNvisibleItemCount</b></dt> 
+<dd>Specifies the number of visible items in the list. This will override any value specified for the list. Refer to the <b>XmList</b> man page for more detailed information.</dd>
+</dl> <h3>Inherited Resources</h3>
+<p>ComboBox inherits behavior and resources from superclasses described in the following tables. For a complete description of each resource, refer to the reference page for that superclass.</p>
+<table style="border-style: solid;"> <tr> <td colspan="5" style="text-align: center;"><b>XmManager Resource Set</b></td> </tr> <tr> <td style="border-right-style: solid;"><b>Name</b></td> <td style="border-right-style: solid;"><b>Class</b></td> <td style="border-right-style: solid;"><b>Type</b></td> <td style="border-right-style: solid;"><b>Default</b></td> <td><b>Access</b></td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNbottomShadowColor</td> <td style="border-right-style: solid;">XmCBottomShadowColor</td> <td style="border-right-style: solid;">Pixel</td> <td style="border-right-style: solid;">dynamic</td> <td>CSG</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNbottomShadowPixmap</td> <td style="border-right-style: solid;">XmCBottomShadowPixmap</td> <td style="border-right-style: solid;">Pixmap</td> <td style="border-right-style: solid;">XmUNSPECIFIED_PIXMAP</td> <td>CSG</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNforeground</td> <td style="border-right-style: solid;">XmCForeground</td> <td style="border-right-style: solid;">Pixel</td> <td style="border-right-style: solid;">dynamic</td> <td>CSG</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNhelpCallback</td> <td style="border-right-style: solid;">XmCCallback</td> <td style="border-right-style: solid;">XtCallbackList</td> <td style="border-right-style: solid;">NULL</td> <td>C</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNhighlightColor</td> <td style="border-right-style: solid;">XmCHighlightColor</td> <td style="border-right-style: solid;">Pixel</td> <td style="border-right-style: solid;">dynamic</td> <td>CSG</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNhighlightPixmap</td> <td style="border-right-style: solid;">XmCHighlightPixmap</td> <td style="border-right-style: solid;">Pixmap</td> <td style="border-right-style: solid;">dynamic</td> <td>CSG</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNinitialFocus</td> <td style="border-right-style: solid;">XmCInitialFocus</td> <td style="border-right-style: solid;">Widget</td> <td style="border-right-style: solid;">NULL</td> <td>CSG</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNlayoutDirection</td> <td style="border-right-style: solid;">XmCLayoutDirection</td> <td style="border-right-style: solid;">XmDirection</td> <td style="border-right-style: solid;">dynamic</td> <td>CG</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNnavigationType</td> <td style="border-right-style: solid;">XmCNavigationType</td> <td style="border-right-style: solid;">XmNavigationType</td> <td style="border-right-style: solid;">XmSTICKY_TAG_GROUP</td> <td>CSG</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNpopupHandlerCallback</td> <td style="border-right-style: solid;">XmCCallback</td> <td style="border-right-style: solid;">XtCallbackList</td> <td style="border-right-style: solid;">NULL</td> <td>C</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNshadowThickness</td> <td style="border-right-style: solid;">XmCShadowThickness</td> <td style="border-right-style: solid;">Dimension</td> <td style="border-right-style: solid;">2</td> <td>CSG</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNstringDirection</td> <td style="border-right-style: solid;">XmCStringDirection</td> <td style="border-right-style: solid;">XmStringDirection</td> <td style="border-right-style: solid;">dynamic</td> <td>CG</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNtopShadowColor</td> <td style="border-right-style: solid;">XmCTopShadowColor</td> <td style="border-right-style: solid;">Pixel</td> <td style="border-right-style: solid;">dynamic</td> <td>CSG</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNtopShadowPixmap</td> <td style="border-right-style: solid;">XmCTopShadowPixmap</td> <td style="border-right-style: solid;">Pixmap</td> <td style="border-right-style: solid;">dynamic</td> <td>CSG</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNtraversalOn</td> <td style="border-right-style: solid;">XmCTraversalOn</td> <td style="border-right-style: solid;">Boolean</td> <td style="border-right-style: solid;">True</td> <td>CSG</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNunitType</td> <td style="border-right-style: solid;">XmCUnitType</td> <td style="border-right-style: solid;">unsigned char</td> <td style="border-right-style: solid;">dynamic</td> <td>CSG</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNuserData</td> <td style="border-right-style: solid;">XmCUserData</td> <td style="border-right-style: solid;">XtPointer</td> <td style="border-right-style: solid;">NULL</td> <td>CSG</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr>
 </table>
+<table style="border-style: solid;"> <tr> <td colspan="5" style="text-align: center;"><b>Composite Resource Set</b></td> </tr> <tr> <td style="border-right-style: solid;"><b>Name</b></td> <td style="border-right-style: solid;"><b>Class</b></td> <td style="border-right-style: solid;"><b>Type</b></td> <td style="border-right-style: solid;"><b>Default</b></td> <td><b>Access</b></td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNchildren</td> <td style="border-right-style: solid;">XmCReadOnly</td> <td style="border-right-style: solid;">WidgetList</td> <td style="border-right-style: solid;">NULL</td> <td>G</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNinsertPosition</td> <td style="border-right-style: solid;">XmCInsertPosition</td> <td style="border-right-style: solid;">XtOrderProc</td> <td style="border-right-style: solid;">NULL</td> <td>CSG</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNnumChildren</td> <td style="border-right-style: solid;">XmCReadOnly</td> <td style="border-right-style: solid;">Cardinal</td> <td style="border-right-style: solid;">0</td> <td>G</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr>
 </table>
-<table BORDER>
-<tr>
-<td>
-<table>
-<tr VALIGN=top>
-<td ALIGN=center COLSPAN=5><code>Composite Resource Set</code>
-</td>
-</tr>
-<tr VALIGN=top>
-<td><code>Name</code></td>
-<td><code>Class</code></td>
-<td><code>Type</code></td>
-<td><code>Default</code></td>
-<td><code>Access</code>
-</td>
-</tr>
-<tr VALIGN=top>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-</tr>
-<tr VALIGN=top>
-<td>XmNchildren</td>
-<td>XmCReadOnly</td>
-<td>WidgetList</td>
-<td>NULL</td>
-<td>G
-</td>
-</tr>
-<tr VALIGN=top>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-</tr>
-<tr VALIGN=top>
-<td>XmNinsertPosition</td>
-<td>XmCInsertPosition</td>
-<td>XtOrderProc</td>
-<td>NULL</td>
-<td>CSG
-</td>
-</tr>
-<tr VALIGN=top>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-</tr>
-<tr VALIGN=top>
-<td>XmNnumChildren</td>
-<td>XmCReadOnly</td>
-<td>Cardinal</td>
-<td>0</td>
-<td>G
-</td>
-</tr>
-<tr VALIGN=top>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-</tr>
-</table>
-</table>
-<table BORDER>
-<tr>
-<td>
-<table>
-<tr VALIGN=top>
-<td ALIGN=center COLSPAN=5><code>Core Resource Set</code>
-</td>
-</tr>
-<tr VALIGN=top>
-<td><code>Name</code></td>
-<td><code>Class</code></td>
-<td><code>Type</code></td>
-<td><code>Default</code></td>
-<td><code>Access</code>
-</td>
-</tr>
-<tr VALIGN=top>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-</tr>
-<tr VALIGN=top>
-<td>XmNaccelerators</td>
-<td>XmCAccelerators</td>
-<td>XtAccelerators</td>
-<td>dynamic</td>
-<td>CSG
-</td>
-</tr>
-<tr VALIGN=top>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-</tr>
-<tr VALIGN=top>
-<td>XmNancestorSensitive</td>
-<td>XmCSensitive</td>
-<td>Boolean</td>
-<td>dynamic</td>
-<td>G
-</td>
-</tr>
-<tr VALIGN=top>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-</tr>
-<tr VALIGN=top>
-<td>XmNbackground</td>
-<td>XmCBackground</td>
-<td>Pixel</td>
-<td>dynamic</td>
-<td>CSG
-</td>
-</tr>
-<tr VALIGN=top>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-</tr>
-<tr VALIGN=top>
-<td>XmNbackgroundPixmap</td>
-<td>XmCPixmap</td>
-<td>Pixmap</td>
-<td>XmUNSPECIFIED_PIXMAP</td>
-<td>CSG
-</td>
-</tr>
-<tr VALIGN=top>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-</tr>
-<tr VALIGN=top>
-<td>XmNborderColor</td>
-<td>XmCBorderColor</td>
-<td>Pixel</td>
-<td>XtDefaultForeground</td>
-<td>CSG
-</td>
-</tr>
-<tr VALIGN=top>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-</tr>
-<tr VALIGN=top>
-<td>XmNborderPixmap</td>
-<td>XmCPixmap</td>
-<td>Pixmap</td>
-<td>XmUNSPECIFIED_PIXMAP</td>
-<td>CSG
-</td>
-</tr>
-<tr VALIGN=top>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-</tr>
-<tr VALIGN=top>
-<td>XmNborderWidth</td>
-<td>XmCBorderWidth</td>
-<td>Dimension</td>
-<td>0</td>
-<td>CSG
-</td>
-</tr>
-<tr VALIGN=top>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-</tr>
-<tr VALIGN=top>
-<td>XmNcolormap</td>
-<td>XmCColormap</td>
-<td>Colormap</td>
-<td>dynamic</td>
-<td>CG
-</td>
-</tr>
-<tr VALIGN=top>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-</tr>
-<tr VALIGN=top>
-<td>XmNdepth</td>
-<td>XmCDepth</td>
-<td>int</td>
-<td>dynamic</td>
-<td>CG
-</td>
-</tr>
-<tr VALIGN=top>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-</tr>
-<tr VALIGN=top>
-<td>XmNdestroyCallback</td>
-<td>XmCCallback</td>
-<td>XtCallbackList</td>
-<td>NULL</td>
-<td>C
-</td>
-</tr>
-<tr VALIGN=top>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-</tr>
-<tr VALIGN=top>
-<td>XmNheight</td>
-<td>XmCHeight</td>
-<td>Dimension</td>
-<td>dynamic</td>
-<td>CSG
-</td>
-</tr>
-<tr VALIGN=top>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-</tr>
-<tr VALIGN=top>
-<td>XmNinitialResourcesPersistent</td>
-<td>XmCInitialResourcesPersistent</td>
-<td>Boolean</td>
-<td>True</td>
-<td>C
-</td>
-</tr>
-<tr VALIGN=top>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-</tr>
-<tr VALIGN=top>
-<td>XmNmappedWhenManaged</td>
-<td>XmCMappedWhenManaged</td>
-<td>Boolean</td>
-<td>True</td>
-<td>CSG
-</td>
-</tr>
-<tr VALIGN=top>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-</tr>
-<tr VALIGN=top>
-<td>XmNscreen</td>
-<td>XmCScreen</td>
-<td>Screen *</td>
-<td>dynamic</td>
-<td>CG
-</td>
-</tr>
-<tr VALIGN=top>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-</tr>
-<tr VALIGN=top>
-<td>XmNsensitive</td>
-<td>XmCSensitive</td>
-<td>Boolean</td>
-<td>True</td>
-<td>CSG
-</td>
-</tr>
-<tr VALIGN=top>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-</tr>
-<tr VALIGN=top>
-<td>XmNtranslations</td>
-<td>XmCTranslations</td>
-<td>XtTranslations</td>
-<td>dynamic</td>
-<td>CSG
-</td>
-</tr>
-<tr VALIGN=top>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-</tr>
-<tr VALIGN=top>
-<td>XmNwidth</td>
-<td>XmCWidth</td>
-<td>Dimension</td>
-<td>dynamic</td>
-<td>CSG
-</td>
-</tr>
-<tr VALIGN=top>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-</tr>
-<tr VALIGN=top>
-<td>XmNx</td>
-<td>XmCPosition</td>
-<td>Position</td>
-<td>0</td>
-<td>CSG
-</td>
-</tr>
-<tr VALIGN=top>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-</tr>
-<tr VALIGN=top>
-<td>XmNy</td>
-<td>XmCPosition</td>
-<td>Position</td>
-<td>0</td>
-<td>CSG
-</td>
-</tr>
-<tr VALIGN=top>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-</tr>
-</table>
-</table>
-<h3>Callback Information</h3>
-<p>A pointer to the following structure is passed to each callback. The callback structure is defined as follows: </p>
+<table style="border-style: solid;"> <tr> <td colspan="5" style="text-align: center;"><b>Core Resource Set</b></td> </tr> <tr> <td style="border-right-style: solid;"><b>Name</b></td> <td style="border-right-style: solid;"><b>Class</b></td> <td style="border-right-style: solid;"><b>Type</b></td> <td style="border-right-style: solid;"><b>Default</b></td> <td><b>Access</b></td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNaccelerators</td> <td style="border-right-style: solid;">XmCAccelerators</td> <td style="border-right-style: solid;">XtAccelerators</td> <td style="border-right-style: solid;">dynamic</td> <td>CSG</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNancestorSensitive</td> <td style="border-right-style: solid;">XmCSensitive</td> <td style="border-right-style: solid;">Boolean</td> <td style="border-right-style: solid;">dynamic</td> <td>G</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNbackground</td> <td style="border-right-style: solid;">XmCBackground</td> <td style="border-right-style: solid;">Pixel</td> <td style="border-right-style: solid;">dynamic</td> <td>CSG</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNbackgroundPixmap</td> <td style="border-right-style: solid;">XmCPixmap</td> <td style="border-right-style: solid;">Pixmap</td> <td style="border-right-style: solid;">XmUNSPECIFIED_PIXMAP</td> <td>CSG</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNborderColor</td> <td style="border-right-style: solid;">XmCBorderColor</td> <td style="border-right-style: solid;">Pixel</td> <td style="border-right-style: solid;">XtDefaultForeground</td> <td>CSG</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNborderPixmap</td> <td style="border-right-style: solid;">XmCPixmap</td> <td style="border-right-style: solid;">Pixmap</td> <td style="border-right-style: solid;">XmUNSPECIFIED_PIXMAP</td> <td>CSG</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNborderWidth</td> <td style="border-right-style: solid;">XmCBorderWidth</td> <td style="border-right-style: solid;">Dimension</td> <td style="border-right-style: solid;">0</td> <td>CSG</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNcolormap</td> <td style="border-right-style: solid;">XmCColormap</td> <td style="border-right-style: solid;">Colormap</td> <td style="border-right-style: solid;">dynamic</td> <td>CG</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNdepth</td> <td style="border-right-style: solid;">XmCDepth</td> <td style="border-right-style: solid;">int</td> <td style="border-right-style: solid;">dynamic</td> <td>CG</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNdestroyCallback</td> <td style="border-right-style: solid;">XmCCallback</td> <td style="border-right-style: solid;">XtCallbackList</td> <td style="border-right-style: solid;">NULL</td> <td>C</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNheight</td> <td style="border-right-style: solid;">XmCHeight</td> <td style="border-right-style: solid;">Dimension</td> <td style="border-right-style: solid;">dynamic</td> <td>CSG</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNinitialResourcesPersistent</td> <td style="border-right-style: solid;">XmCInitialResourcesPersistent</td> <td style="border-right-style: solid;">Boolean</td> <td style="border-right-style: solid;">True</td> <td>C</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNmappedWhenManaged</td> <td style="border-right-style: solid;">XmCMappedWhenManaged</td> <td style="border-right-style: solid;">Boolean</td> <td style="border-right-style: solid;">True</td> <td>CSG</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNscreen</td> <td style="border-right-style: solid;">XmCScreen</td> <td style="border-right-style: solid;">Screen *</td> <td style="border-right-style: solid;">dynamic</td> <td>CG</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNsensitive</td> <td style="border-right-style: solid;">XmCSensitive</td> <td style="border-right-style: solid;">Boolean</td> <td style="border-right-style: solid;">True</td> <td>CSG</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNtranslations</td> <td style="border-right-style: solid;">XmCTranslations</td> <td style="border-right-style: solid;">XtTranslations</td> <td style="border-right-style: solid;">dynamic</td> <td>CSG</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNwidth</td> <td style="border-right-style: solid;">XmCWidth</td> <td style="border-right-style: solid;">Dimension</td> <td style="border-right-style: solid;">dynamic</td> <td>CSG</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNx</td> <td style="border-right-style: solid;">XmCPosition</td> <td style="border-right-style: solid;">Position</td> <td style="border-right-style: solid;">0</td> <td>CSG</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNy</td> <td style="border-right-style: solid;">XmCPosition</td> <td style="border-right-style: solid;">Position</td> <td style="border-right-style: solid;">0</td> <td>CSG</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr>
+</table> <h3>Callback Information</h3>
+<p>A pointer to the following structure is passed to each callback. The callback structure is defined as follows:</p>
+
 <pre>typedef struct
 {
- int <i>reason</i>;
- XEvent *<i>event</i>;
- XmString <i>item_or_text</i>;
- int <i>item_position</i>;
+        int <i>reason</i>;
+        XEvent *<i>event</i>;
+        XmString <i>item_or_text</i>;
+        int <i>item_position</i>;
 } XmComboBoxCallbackStruct;</pre>
-<dl COMPACT>
-<dt><i>reason</i></dt>
-<dd>Indicates why the callback was invoked.</dd>
-<dt><i>event</i></dt>
-<dd>Points to the <code>XEvent</code> that triggered the callback. It can be NULL.</dd>
-<dt><i>item_or_text</i></dt>
-<dd>The contents of the text field at the time the event caused the callback. The <i>item_or_text</i> parameter points to a temporary storage space that is reused after the callback is finished. If an application needs to save the item, it should copy <i>item_or_text</i> into its own data space.</dd>
-<dt><i>item_position</i></dt>
-<dd>The position of item in the list&#8217;s <code>XmNitems</code> 1-based array. If this is 0, it means that the <i>item_or_text</i> was not selected from the List.</dd></dl>
-<h3>Translations</h3>
-<p>The ComboBox translations are listed below. </p>
-<p> The following key names are listed in the X standard key event translation table syntax. This format is the one used by Motif to specify the widget actions corresponding to a given key. A brief overview of the format is provided under <code><a href="/docs/linux/man/3-virtualbindings/">VirtualBindings</a></code>(3). For a complete description of the format, please refer to the X Toolkit Instrinsics Documentation. </p>
-<dl COMPACT>
-<dd><code>Note: </dd>
-<p> The KPageUp and KPageDown translations do not take effect unless the List</code> child widget is posted.</dl>
-<dl COMPACT>
-<dt><code>&lt;Btn1Down&gt;</code>:</dt>
-<dd>CBArmAndDropDownList()</dd>
-<dt><code>&lt;Btn1Up&gt;</code>:</dt>
-<dd>CBDisarm()</dd></dl>
-<p> The following lists the List translations in the drop-down list. When ComboBox <code>XmNcomboBoxType</code> is <code>XmDROP_DOWN_LIST</code>, <code>&lt;osfActivate&gt;</code>, <code>&lt;osfCancel&gt;</code>, and <code>Return</code> are overriden by ComboBox actions.</p>
-<dl COMPACT>
-<dt><code>:c</code> &lt;Key&gt;<code>&lt;osfDown&gt;</code>:</dt>
-<dd>CBDropDownList()</dd>
-<dt><code>:c</code> &lt;Key&gt;<code>&lt;osfUp&gt;</code>:</dt>
-<dd>CBDropDownList()</dd>
-<dt><code>:</code>&lt;Key&gt;<code>&lt;osfCancel&gt;</code>:</dt>
-<dd>CBCancel()</dd>
-<dt><code>:</code>&lt;Key&gt;<code>&lt;osfActivate&gt;</code>:</dt>
+<dl> 
+<dt><i>reason</i></dt> 
+<dd>Indicates why the callback was invoked.</dd> 
+<dt><i>event</i></dt> 
+<dd>Points to the <b>XEvent</b> that triggered the callback. It can be NULL.</dd> 
+<dt><i>item_or_text</i></dt> 
+<dd>The contents of the text field at the time the event caused the callback. The <i>item_or_text</i> parameter points to a temporary storage space that is reused after the callback is finished. If an application needs to save the item, it should copy <i>item_or_text</i> into its own data space.</dd> 
+<dt><i>item_position</i></dt> 
+<dd>The position of item in the list's <b>XmNitems</b> 1-based array. If this is 0, it means that the <i>item_or_text</i> was not selected from the List.</dd>
+</dl> <h3>Translations</h3>
+<p>The ComboBox translations are listed below.</p>
+<p>The following key names are listed in the X standard key event translation table syntax. This format is the one used by Motif to specify the widget actions corresponding to a given key. A brief overview of the format is provided under <b><a href="/docs/linux/man/3-virtualbindings/">VirtualBindings</a></b>(3). For a complete description of the format, please refer to the X Toolkit Instrinsics Documentation.</p>
+
+<p><b>Note:</b></p><p>The KPageUp and KPageDown translations do not take effect unless the <b>List</b> child widget is posted.</p> <dl> 
+<dt><b>&lt;Btn1Down&gt;</b>:</dt> 
+<dd>CBArmAndDropDownList()</dd> 
+<dt><b>&lt;Btn1Up&gt;</b>:</dt> 
+<dd>CBDisarm()</dd>
+</dl>
+<p>The following lists the List translations in the drop-down list. When ComboBox <b>XmNcomboBoxType</b> is <b>XmDROP_DOWN_LIST</b>, <b>&lt;osfActivate&gt;</b>, <b>&lt;osfCancel&gt;</b>, and <b>Return</b> are overridden by ComboBox actions.</p>
+<dl> 
+<dt><b>:c</b> &lt;Key&gt;<b>&lt;osfDown&gt;</b>:</dt> 
+<dd>CBDropDownList()</dd> 
+<dt><b>:c</b> &lt;Key&gt;<b>&lt;osfUp&gt;</b>:</dt> 
+<dd>CBDropDownList()</dd> 
+<dt><b>:</b>&lt;Key&gt;<b>&lt;osfCancel&gt;</b>:</dt> 
+<dd>CBCancel()</dd> 
+<dt><b>:</b>&lt;Key&gt;<b>&lt;osfActivate&gt;</b>:</dt> 
+<dd>CBActivate()</dd> 
+<dt><b>∼s ∼m ∼a</b>&lt;Key&gt;<b>Return</b>:</dt> 
 <dd>CBActivate()</dd>
-<dt><code>&asymp;s &asymp;m &asymp;a</code>&lt;Key&gt;<code>Return</code>:</dt>
-<dd>CBActivate()</dd></dl>
-<h3>Accelerators</h3>
+</dl> <h3>Accelerators</h3>
 <p>The following accelerators are added to ComboBox and its children. The accelerators may not directly correspond to a translation table. If the translation is not listed below, it may depend on the context of the event.</p>
-<dl COMPACT>
-<dt><code>:c</code> &lt;Key&gt;<code>&lt;osfUp&gt;</code>:</dt>
-<dd>CBDropDownList()</dd>
-<dt><code>:</code>&lt;Key&gt;<code>&lt;osfUp&gt;</code>:</dt>
-<dd>CBListAction(<code>Up</code>)</dd>
-<dt><code>:c</code> &lt;Key&gt;<code>&lt;osfDown&gt;</code>:</dt>
-<dd>CBDropDownList()</dd>
-<dt><code>:</code>&lt;Key&gt;<code>&lt;osfDown&gt;</code>:</dt>
-<dd>CBListAction(<code>Down</code>)</dd>
-<dt><code>:c</code> &lt;Key&gt;<code>&lt;osfBeginLine&gt;</code>:</dt>
-<dd>CBListAction(<code>ListBeginData</code>)</dd>
-<dt><code>:c</code> &lt;Key&gt;<code>&lt;osfEndLine&gt;</code>:</dt>
-<dd>CBListAction(<code>ListEndData</code>)</dd>
-<dt><code>:</code>&lt;Key&gt;<code>&lt;osfPageUp&gt;</code>:</dt>
-<dd>CBListAction(<code>ListPrevPage</code>)</dd>
-<dt><code>:</code>&lt;Key&gt;<code>&lt;osfPageDown&gt;</code>:</dt>
-<dd>CBListAction(<code>ListNextPage</code>)</dd></dl>
-<p> A drop-down ComboBox also adds accelerators to its List child. Aside from the accelerators that are already listed in this section, those accelerators are the default TextField key translations.</p>
-<h3>Action Routines</h3>
-<p>The <code>XmComboBox</code> action routines are as follows:</p>
-<dl COMPACT>
-<dt>CBActivate():</dt>
-<dd>Calls the <code>XmNselectionCallback</code> callbacks. If the <code>XmNcomboBoxType</code> is <code>XmDROP_DOWN_COMBO_BOX</code> or <code>XmDROP_DOWN_LIST</code>, it unposts the list. If the parent is a manager, passes the event to the parent.</dd>
-<dt>CBArmAndDropDownList():</dt>
-<dd>If the pointer is within the down arrow, draws the shadow of the arrow in the selected state, and then posts the list.</dd>
-<dt>CBCancel():</dt>
-<dd>If the <code>XmNcomboBoxType</code> is <code>XmDROP_DOWN_COMBO_BOX</code> or <code>XmDROP_DOWN_LIST</code>, pops down the list. If the parent is a manager, passes the event to the parent.</dd>
-<dt>CBDisarm():</dt>
-<dd>Redraws the arrow in an unselected state.</dd>
-<dt>CBDropDownList():</dt>
-<dd>If <code>XmNcomboBoxType</code> is <code>XmDROP_DOWN</code> or <code>XmDROP_DOWN_LIST</code>, and list is not displayed, posts the list. If list is displayed, it unposts the list.</dd>
-<dt>CBListAction(<code>ListBeginData</code>):</dt>
-<dd>Moves the location cursor to the first item in the list. In Normal Mode, this also deselects any current selection, selects the first item in the list, and calls the <code>XmNbrowseSelectionCallback</code> selection callback.</dd>
-<dt>CBListAction(<code>ListEndData</code>):</dt>
-<dd>Moves the location cursor to the last item in the list. In Normal Mode, this also deselects any current selection, selects the last item in the list, and calls the <code>XmNbrowseSelectionCallback</code> selection callback.</dd>
-<dt>CBListAction(<code>ListPrevPage</code>):</dt>
-<dd>Scrolls the list to the previous page, moving the location cursor to a new item. This action also selects the new item, deselects any current selection, and calls the <code>XmNbrowseSelectionCallback</code> callbacks. If the ComboBox is not a drop-down type, then this action does nothing.</dd>
-<dt>CBListAction(<code>ListNextPage</code>):</dt>
-<dd>Scrolls the list to the next page, moving the location cursor to a new item. This action also selects the new item, deselects any current selection, and calls the <code>XmNbrowseSelectionCallback</code> callbacks. If the ComboBox is not a drop-down type, then this action does nothing.</dd>
-<dt>CBListAction(<code>Up</code>):</dt>
-<dd>Moves the location cursor to the previous item in the list. This action also selects the previous item, deselects any current selection, and calls the <code>XmNbrowseSelectionCallback</code> callbacks. Note that, unlike the List <code>ListPrevItem</code> action, this action wraps around.</dd>
-<dt>CBListAction(<code>Down</code>):</dt>
-<dd>Moves the location cursor to the next item in the list. This action also selects the next item, deselects any current selection, and calls the <code>XmNbrowseSelectionCallback</code> callbacks. Note that, unlike the List <code>ListNextItem</code> action, this action wraps around.</dd></dl>
-<h3>Virtual Bindings</h3>
-<p>The bindings for virtual keys are vendor specific. For information about bindings for virtual buttons and keys, see <code><a href="/docs/linux/man/3-virtualbindings/">VirtualBindings</a></code>(3).</p>
-<h2>Errors/Warnings</h2>
-<p>The toolkit will display a warning if the application tries to set the value of <code>XmNlist</code> or the <code>XmNtextField</code> resource, which are read-only (marked G in the resource table).</p>
-<h2>Related</h2>
-<p><code><a href="/docs/linux/man/3-composite/">Composite</a></code>(3), <code><a href="/docs/linux/man/3-core/">Core</a></code>(3), <code><a href="/docs/linux/man/3-xmcreatecombobox/">XmCreateComboBox</a></code>(3), <code><a href="/docs/linux/man/3-xmlist/">XmList</a></code>(3), <code><a href="/docs/linux/man/3-xmmanager/">XmManager</a></code>(3), <code><a href="/docs/linux/man/3-xmtextfield/">XmTextField</a></code>(3), <code><a href="/docs/linux/man/3-xmvacreatecombobox/">XmVaCreateComboBox</a></code>(3), and <code><a href="/docs/linux/man/3-xmvacreatemanagedcombobox/">XmVaCreateManagedComboBox</a></code>(3).</p>
+<dl> 
+<dt><b>:c</b> &lt;Key&gt;<b>&lt;osfUp&gt;</b>:</dt> 
+<dd>CBDropDownList()</dd> 
+<dt><b>:</b>&lt;Key&gt;<b>&lt;osfUp&gt;</b>:</dt> 
+<dd>CBListAction(<b>Up</b>)</dd> 
+<dt><b>:c</b> &lt;Key&gt;<b>&lt;osfDown&gt;</b>:</dt> 
+<dd>CBDropDownList()</dd> 
+<dt><b>:</b>&lt;Key&gt;<b>&lt;osfDown&gt;</b>:</dt> 
+<dd>CBListAction(<b>Down</b>)</dd> 
+<dt><b>:c</b> &lt;Key&gt;<b>&lt;osfBeginLine&gt;</b>:</dt> 
+<dd>CBListAction(<b>ListBeginData</b>)</dd> 
+<dt><b>:c</b> &lt;Key&gt;<b>&lt;osfEndLine&gt;</b>:</dt> 
+<dd>CBListAction(<b>ListEndData</b>)</dd> 
+<dt><b>:</b>&lt;Key&gt;<b>&lt;osfPageUp&gt;</b>:</dt> 
+<dd>CBListAction(<b>ListPrevPage</b>)</dd> 
+<dt><b>:</b>&lt;Key&gt;<b>&lt;osfPageDown&gt;</b>:</dt> 
+<dd>CBListAction(<b>ListNextPage</b>)</dd>
+</dl>
+<p>A drop-down ComboBox also adds accelerators to its List child. Aside from the accelerators that are already listed in this section, those accelerators are the default TextField key translations.</p> <h3>Action Routines</h3>
+<p>The <b>XmComboBox</b> action routines are as follows:</p>
+<dl> 
+<dt>CBActivate():</dt> 
+<dd>Calls the <b>XmNselectionCallback</b> callbacks. If the <b>XmNcomboBoxType</b> is <b>XmDROP_DOWN_COMBO_BOX</b> or <b>XmDROP_DOWN_LIST</b>, it unposts the list. If the parent is a manager, passes the event to the parent.</dd> 
+<dt>CBArmAndDropDownList():</dt> 
+<dd>If the pointer is within the down arrow, draws the shadow of the arrow in the selected state, and then posts the list.</dd> 
+<dt>CBCancel():</dt> 
+<dd>If the <b>XmNcomboBoxType</b> is <b>XmDROP_DOWN_COMBO_BOX</b> or <b>XmDROP_DOWN_LIST</b>, pops down the list. If the parent is a manager, passes the event to the parent.</dd> 
+<dt>CBDisarm():</dt> 
+<dd>Redraws the arrow in an unselected state.</dd> 
+<dt>CBDropDownList():</dt> 
+<dd>If <b>XmNcomboBoxType</b> is <b>XmDROP_DOWN</b> or <b>XmDROP_DOWN_LIST</b>, and list is not displayed, posts the list. If list is displayed, it unposts the list.</dd> 
+<dt>CBListAction(<b>ListBeginData</b>):</dt> 
+<dd>Moves the location cursor to the first item in the list. In Normal Mode, this also deselects any current selection, selects the first item in the list, and calls the <b>XmNbrowseSelectionCallback</b> selection callback.</dd> 
+<dt>CBListAction(<b>ListEndData</b>):</dt> 
+<dd>Moves the location cursor to the last item in the list. In Normal Mode, this also deselects any current selection, selects the last item in the list, and calls the <b>XmNbrowseSelectionCallback</b> selection callback.</dd> 
+<dt>CBListAction(<b>ListPrevPage</b>):</dt> 
+<dd>Scrolls the list to the previous page, moving the location cursor to a new item. This action also selects the new item, deselects any current selection, and calls the <b>XmNbrowseSelectionCallback</b> callbacks. If the ComboBox is not a drop-down type, then this action does nothing.</dd> 
+<dt>CBListAction(<b>ListNextPage</b>):</dt> 
+<dd>Scrolls the list to the next page, moving the location cursor to a new item. This action also selects the new item, deselects any current selection, and calls the <b>XmNbrowseSelectionCallback</b> callbacks. If the ComboBox is not a drop-down type, then this action does nothing.</dd> 
+<dt>CBListAction(<b>Up</b>):</dt> 
+<dd>Moves the location cursor to the previous item in the list. This action also selects the previous item, deselects any current selection, and calls the <b>XmNbrowseSelectionCallback</b> callbacks. Note that, unlike the List <b>ListPrevItem</b> action, this action wraps around.</dd> 
+<dt>CBListAction(<b>Down</b>):</dt> 
+<dd>Moves the location cursor to the next item in the list. This action also selects the next item, deselects any current selection, and calls the <b>XmNbrowseSelectionCallback</b> callbacks. Note that, unlike the List <b>ListNextItem</b> action, this action wraps around.</dd>
+</dl> <h3>Virtual Bindings</h3>
+<p>The bindings for virtual keys are vendor specific. For information about bindings for virtual buttons and keys, see <b><a href="/docs/linux/man/3-virtualbindings/">VirtualBindings</a></b>(3).</p> <h2>ERRORS/WARNINGS</h2>
+<p>The toolkit will display a warning if the application tries to set the value of <b>XmNlist</b> or the <b>XmNtextField</b> resource, which are read-only (marked G in the resource table).</p> <h2>RELATED</h2>
+<p><b><a href="/docs/linux/man/3-composite/">Composite</a></b>(3), <b><a href="/docs/linux/man/3-core/">Core</a></b>(3), <b><a href="/docs/linux/man/3-xmcreatecombobox/">XmCreateComboBox</a></b>(3), <b><a href="/docs/linux/man/3-xmlist/">XmList</a></b>(3), <b><a href="/docs/linux/man/3-xmmanager/">XmManager</a></b>(3), <b><a href="/docs/linux/man/3-xmtextfield/">XmTextField</a></b>(3), <b><a href="/docs/linux/man/3-xmvacreatecombobox/">XmVaCreateComboBox</a></b>(3), and <b><a href="/docs/linux/man/3-xmvacreatemanagedcombobox/">XmVaCreateManagedComboBox</a></b>(3).</p>

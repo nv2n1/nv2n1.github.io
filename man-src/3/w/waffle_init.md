@@ -7,78 +7,65 @@ url: "/docs/linux/man/3-waffle_init/"
 description: "waffle_init – Initialize waffle's per-process global state"
 ---
 
-<p>waffle_init &#8211; Initialize waffle&#8217;s per-process global state</p>
-<h2>Synopsis</h2>
+<p>waffle_init – Initialize waffle's per-process global state</p> <h2>SYNOPSIS</h2>
 <pre><code>#include &lt;waffle.h&gt;
-bool waffle_init(const int32_t attrib_list[]);</code></pre>
-<h2>Description</h2>
-<p><code>waffle_init()</code></p>
-<dd>initializes the per-process global state of the waffle library with the attributes specified in <i>attrib_list</i>. The set of attributes is documented below. <i>attrib_list</i> consists of a zero-terminated sequence of name/value pairs. </dd>
-<p> Most waffle functions emit an error if called when waffle is unitialized. The small set of functions that can be successfully called before initialization are explicitly documented as such. </p>
-<p> If a call to <code>waffle_init()</code> fails, no global state is initialized and the caller may safely attempt to call <code>waffle_init()</code> again. If waffle has already been initialized by a successful call to <code>waffle_init()</code>, then calling <code>waffle_init()</code> again emits the error <code>WAFFLE_ERROR_ALREADY_INITIALIZED</code>.</p>
-<h2>Attributes</h2>
-<p><code>WAFFLE_PLATFORM</code></p>
-<dl>
-<dd>This attribute is required. Possible values are: <code>WAFFLE_PLATFORM_ANDROID</code></dd>
-<dl>
-<dd>[Android] Use EGL on Android.</dd></dl>
-<p> <code>WAFFLE_PLATFORM_GBM</code></p>
-<dl>
-<dd>[Linux] Use EGL with GBM, the &quot;Generic Buffer Manager&quot; provided by libgbm. This platform is capable of OpenGL rendering without a display manager.</dd></dl>
-<p> <code>WAFFLE_PLATFORM_CGL</code></p>
-<dl>
-<dd>[MacOS] Use CGL to create the <code><a href="/docs/linux/man/3-waffle_config/">waffle_config</a></code>(3) and <code><a href="/docs/linux/man/3-waffle_context/">waffle_context</a></code>(3). Use Cocoa to create the <code><a href="/docs/linux/man/3-waffle_window/">waffle_window</a></code>(3).</dd></dl>
-<p> <code>WAFFLE_PLATFORM_GLX</code></p>
-<dl>
-<dd>[Linux only, MacOS not yet supported]</dd></dl>
-<p> <code>WAFFLE_PLATFORM_WAYLAND</code></p>
-<dl>
-<dd>[Linux] Use EGL with the Wayland display server.</dd></dl>
-<p> <code>WAFFLE_PLATFORM_WGL</code></p>
-<dl>
-<dd>[Windows] Use WGL on Windows.</dd></dl>
-<p> <code>WAFFLE_PLATFORM_X11_EGL</code></p>
-<dl>
-<dd>[Linux] Use EGL with the X11 display server.</dd></dl>
-<h2>Return Value</h2>
-<p>Functions whose return type is <code>bool</code> return true on success and false on failure. Functions whose return type is a pointer return <code>NULL</code> on failure. Use <code><a href="/docs/linux/man/3-waffle_error_get_info/">waffle_error_get_info</a></code>(3) to get information about any errors.</p>
-<h2>Errors</h2>
-<p>See <code><a href="/docs/linux/man/3-waffle_error/">waffle_error</a></code>(3) for the complete list of waffle&#8217;s error codes. </p>
-<p> Listed are the errors specific to <code>waffle_init()</code>. </p>
-<p> <code>WAFFLE_ERROR_ALREADY_INITIALIZED</code></p>
-<dl>
-<dd>Waffle has already been initialized with a successfull call to <code>waffle_init()</code>.</dd></dl>
-<p> <code>WAFFLE_ERROR_BAD_ATTRIBUTE</code></p>
-<dl>
-<dd>An item in <i>attrib_list</i> is unrecognized or has an invalid value, or a required attribute is missing.</dd></dl>
-<p> <code>WAFFLE_ERROR_BUILT_WITHOUT_SUPPORT</code></p>
-<dl>
-<dd>Waffle was built without support for the requested attribute.</dd></dl>
-<h2>Example</h2>
-<p>Initialize waffle for X11/EGL. </p>
-<pre><code>#include &lt;waffle.h&gt;
+bool waffle_init(const int32_t attrib_list[]);</code></pre><h2>DESCRIPTION</h2>
+<p><b>waffle_init()</b> initializes the per-process global state of the waffle library with the attributes specified in <i>attrib_list</i>. The set of attributes is documented below. <i>attrib_list</i> consists of a zero-terminated sequence of name/value pairs.</p>
+<p>Most waffle functions emit an error if called when waffle is unitialized. The small set of functions that can be successfully called before initialization are explicitly documented as such.</p>
+<p>If a call to <b>waffle_init()</b> fails, no global state is initialized and the caller may safely attempt to call <b>waffle_init()</b> again. If waffle has already been initialized by a successful call to <b>waffle_init()</b> one has to call <b>waffle_teardown()</b> to clear the global state. Otherwise calling <b>waffle_init()</b> again emits the error <b>WAFFLE_ERROR_ALREADY_INITIALIZED</b>.</p> <h2>ATTRIBUTES</h2>
+<p><b>WAFFLE_PLATFORM</b></p>
+<p>This attribute is required. Possible values are:</p><p><b>WAFFLE_PLATFORM_ANDROID</b></p>
+<p>[Android] Use EGL on Android.</p>
+<p><b>WAFFLE_PLATFORM_GBM</b></p>
+<p>[Linux] Use EGL with GBM, the &quot;Generic Buffer Manager&quot; provided by libgbm. This platform is capable of OpenGL rendering without a display manager.</p>
+<p><b>WAFFLE_PLATFORM_CGL</b></p>
+<p>[MacOS] Use CGL to create the <b><a href="/docs/linux/man/3-waffle_config/">waffle_config</a></b>(3) and <b><a href="/docs/linux/man/3-waffle_context/">waffle_context</a></b>(3). Use Cocoa to create the <b><a href="/docs/linux/man/3-waffle_window/">waffle_window</a></b>(3).</p>
+<p><b>WAFFLE_PLATFORM_GLX</b></p>
+<p>[Linux only, MacOS not yet supported]</p>
+<p><b>WAFFLE_PLATFORM_SURFACELESS_EGL</b></p>
+<p>[Linux] Use EGL's &quot;surfaceless&quot; platform, <b>EGL_MESA_platform_surfaceless</b>[1].</p>
+<p><b>WAFFLE_PLATFORM_WAYLAND</b></p>
+<p>[Linux] Use EGL with the Wayland display server.</p>
+<p><b>WAFFLE_PLATFORM_WGL</b></p>
+<p>[Windows] Use WGL on Windows.</p>
+<p><b>WAFFLE_PLATFORM_X11_EGL</b></p>
+<p>[Linux] Use EGL with the X11 display server.</p>
+ <h2>RETURN VALUE</h2>
+<p>Functions whose return type is <b>bool</b> return true on success and false on failure. Functions whose return type is a pointer return <b>NULL</b> on failure. Use <b><a href="/docs/linux/man/3-waffle_error_get_info/">waffle_error_get_info</a></b>(3) to get information about any errors.</p> <h2>ERRORS</h2>
+<p>See <b><a href="/docs/linux/man/3-waffle_error/">waffle_error</a></b>(3) for the complete list of waffle's error codes.</p>
+<p>Listed are the errors specific to <b>waffle_init()</b>.</p>
+<p><b>WAFFLE_ERROR_ALREADY_INITIALIZED</b></p>
+<p>Waffle has already been initialized with a successful call to <b>waffle_init()</b>.</p>
+<p><b>WAFFLE_ERROR_BAD_ATTRIBUTE</b></p>
+<p>An item in <i>attrib_list</i> is unrecognized or has an invalid value, or a required attribute is missing.</p>
+<p><b>WAFFLE_ERROR_BUILT_WITHOUT_SUPPORT</b></p>
+<p>Waffle was built without support for the requested attribute.</p> <h2>EXAMPLE</h2>
+<p>Initialize waffle for X11/EGL.</p>
+ <pre>#include &lt;waffle.h&gt;
 static const int32_t init_attrib_list[] = {
-    WAFFLE_PLATFORM,
-    WAFFLE_PLATFORM_X11_EGL,
+    WAFFLE_PLATFORM, WAFFLE_PLATFORM_X11_EGL,
     0,
 };
-int main()
+int
+main()
 {
     bool ok = waffle_init(init_attrib_list);
     if (ok)
         return EXIT_SUCCESS;
     else
         return EXIT_FAILURE;
-}</code></pre>
-<h2>Issues</h2>
-<p>Please report bugs or and feature requests to m[blue]<code><a rel="nofollow" href="https://github.com/waffle-gl/waffle/issues">https://github.com/waffle-gl/waffle/issues</a></code>m[].</p>
-<h2>See Also</h2>
-<p><code><a href="/docs/linux/man/7-waffle/">waffle</a></code>(7)</p>
-<h2>Author</h2>
-<p><code>Chad Versace</code> &lt;chad.versace [at] linux.intel.com&gt;</p>
-<dl>
-<dd>Maintainer</dd></dl>
-<h2>Copyright</h2>
-<p>Copyright &#169; 2013 Intel </p>
-<p> This manual page is licensed under the Creative Commons Attribution-ShareAlike 3.0 United States License (CC BY-SA 3.0). To view a copy of this license, visit m[blue]<code><a rel="nofollow" href="http://creativecommons.org.license/by-sa/3.0/us">http://creativecommons.org.license/by-sa/3.0/us</a></code>m[].</p>
+}
+    </pre> <h2>ISSUES</h2>
+<p>Please report bugs or and feature requests to <b>https://gitlab.freedesktop.org/mesa/waffle/issues</b>.</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/7-waffle/">waffle</a></b>(7)</p> <h2>AUTHOR</h2>
+<p><b>Chad Versace</b> &lt;chad.versace@linux.intel.com&gt;</p>
+<p>Former maintainer</p> <h2>COPYRIGHT</h2>
+<p>Copyright © 2013 Intel <br/>
+</p>
+<p>This manual page is licensed under the Creative Commons Attribution-ShareAlike 3.0 United States License (CC BY-SA 3.0). To view a copy of this license, visit <b>http://creativecommons.org.license/by-sa/3.0/us</b>.</p>
+ <h2>NOTES</h2>
+<dl> 
+<dt> 1.</dt> 
+<dd>EGL_MESA_platform_surfaceless</dd>
 </dl>
+<p>https://www.khronos.org/registry/egl/extensions/MESA/EGL_MESA_platform_surfaceless.txt</p>
