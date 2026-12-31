@@ -4,25 +4,15 @@ name: "zzip_rewind"
 section: "3"
 letter: "z"
 url: "/docs/linux/man/3-zzip_rewind/"
-description: "zzip_rewind - ..."
+description: "zzip_rewind – rewind."
 ---
 
-zzip_rewind - ...
-
-<h2>Synopsis</h2>
-
+<p>zzip_rewind – rewind.</p> <h2>SYNOPSIS</h2>
 <pre><code>#include &lt;zzip/lib.h&gt;
-int zzip_rewind((ZZIP_FILE * fp));</code></pre>
+int
+zzip_rewind(ZZIP_FILE* fp)</code></pre><h2>DESCRIPTION</h2><p> The <i>zzip_rewind</i> function will rewind a real/zipped file.</p>
+<p> <br/> It seeks to the beginning of this file's data in the zip, or the beginning of the file for a stat'fd.</p>
 
-<h2>Description</h2>
+ <h2>AUTHOR</h2><p> Guido Draheim &lt;guidod@gmx.de&gt; Tomi Ollila &lt;Tomi.Ollila@iki.fi&gt;</p>
 
-(missing description)
-
-<h2>Author</h2>
-
-<dl><dd>&bull;
-</dd><dd>Guido Draheim &lt;guidod [at] gmx.de&gt; Tomi Ollila &lt;Tomi.Ollila [at] iki.fi&gt;</dd></dl>
-
-<h2>Copyright</h2>
-
-Copyright (c) 1999,2000,2001,2002,2003 Guido Draheim All rights reserved, use under the restrictions of the Lesser GNU General Public License or alternatively the restrictions of the Mozilla Public License 1.1
+ <h2>COPYRIGHT</h2><p> Copyright (c) Guido Draheim, use under copyleft (LGPL,MPL)</p>

@@ -45899,7 +45899,7 @@
 {"id": 340653, "section": "3", "name": "zpptri", "url": "/docs/linux/man/3-zpptri/", "title": "zpptri(3)", "description": "zpptri.f –"}
 {"id": 340654, "section": "3", "name": "zpptrs-f", "url": "/docs/linux/man/3-zpptrs-f/", "title": "zpptrs-f(3)", "description": "zpptrs.f –"}
 {"id": 340655, "section": "3", "name": "zpptrs", "url": "/docs/linux/man/3-zpptrs/", "title": "zpptrs(3)", "description": "zpptrs.f –"}
-{"id": 340656, "section": "3", "name": "zproxy", "url": "/docs/linux/man/3-zproxy/", "title": "zproxy(3)", "description": "zproxy – run a steerable proxy in the background"}
+{"id": 340656, "section": "3", "name": "zproxy", "url": "/docs/linux/man/3-zproxy/", "title": "zproxy(3)", "description": "zproxy – Class for run a steerable proxy in the background"}
 {"id": 340657, "section": "3", "name": "zproxy_v2", "url": "/docs/linux/man/3-zproxy_v2/", "title": "zproxy_v2(3)", "description": "zproxy_v2 – run a steerable proxy in the background (deprecated)"}
 {"id": 340658, "section": "3", "name": "zpstf2-f", "url": "/docs/linux/man/3-zpstf2-f/", "title": "zpstf2-f(3)", "description": "zpstf2.f –"}
 {"id": 340659, "section": "3", "name": "zpstf2", "url": "/docs/linux/man/3-zpstf2/", "title": "zpstf2(3)", "description": "zpstf2.f –"}
@@ -45921,14 +45921,14 @@
 {"id": 340675, "section": "3", "name": "zpttrs", "url": "/docs/linux/man/3-zpttrs/", "title": "zpttrs(3)", "description": "zpttrs.f –"}
 {"id": 340676, "section": "3", "name": "zptts2-f", "url": "/docs/linux/man/3-zptts2-f/", "title": "zptts2-f(3)", "description": "zptts2.f –"}
 {"id": 340677, "section": "3", "name": "zptts2", "url": "/docs/linux/man/3-zptts2/", "title": "zptts2(3)", "description": "zptts2.f –"}
-{"id": 340678, "section": "3", "name": "zrex", "url": "/docs/linux/man/3-zrex/", "title": "zrex(3)", "description": "zrex – work with regular expressions"}
+{"id": 340678, "section": "3", "name": "zrex", "url": "/docs/linux/man/3-zrex/", "title": "zrex(3)", "description": "zrex – Class for work with regular expressions"}
 {"id": 340679, "section": "3", "name": "zrot-f", "url": "/docs/linux/man/3-zrot-f/", "title": "zrot-f(3)", "description": "zrot.f –"}
 {"id": 340680, "section": "3", "name": "zrot", "url": "/docs/linux/man/3-zrot/", "title": "zrot(3)", "description": "zrot.f –"}
 {"id": 340681, "section": "3", "name": "zrotg-f", "url": "/docs/linux/man/3-zrotg-f/", "title": "zrotg-f(3)", "description": "zrotg.f –"}
 {"id": 340682, "section": "3", "name": "zrotg", "url": "/docs/linux/man/3-zrotg/", "title": "zrotg(3)", "description": "zrotg.f –"}
 {"id": 340683, "section": "3", "name": "zscal-f", "url": "/docs/linux/man/3-zscal-f/", "title": "zscal-f(3)", "description": "zscal.f –"}
 {"id": 340684, "section": "3", "name": "zscal", "url": "/docs/linux/man/3-zscal/", "title": "zscal(3)", "description": "zscal.f –"}
-{"id": 340685, "section": "3", "name": "zsock", "url": "/docs/linux/man/3-zsock/", "title": "zsock(3)", "description": "zsock – high-level socket API that hides libzmq contexts and sockets"}
+{"id": 340685, "section": "3", "name": "zsock", "url": "/docs/linux/man/3-zsock/", "title": "zsock(3)", "description": "zsock – Class for high-level socket API that hides libzmq contexts and sockets"}
 {"id": 340686, "section": "3", "name": "zsock_option", "url": "/docs/linux/man/3-zsock_option/", "title": "zsock_option(3)", "description": "zsock_option – get/set 0MQ socket options"}
 {"id": 340687, "section": "3", "name": "zsocket", "url": "/docs/linux/man/3-zsocket/", "title": "zsocket(3)", "description": "zsocket – working with 0MQ sockets (deprecated)"}
 {"id": 340688, "section": "3", "name": "zsockopt", "url": "/docs/linux/man/3-zsockopt/", "title": "zsockopt(3)", "description": "zsockopt – get/set 0MQ socket options (deprecated)"}
@@ -45960,7 +45960,7 @@
 {"id": 340714, "section": "3", "name": "zstemr", "url": "/docs/linux/man/3-zstemr/", "title": "zstemr(3)", "description": "zstemr.f –"}
 {"id": 340715, "section": "3", "name": "zsteqr-f", "url": "/docs/linux/man/3-zsteqr-f/", "title": "zsteqr-f(3)", "description": "zsteqr.f –"}
 {"id": 340716, "section": "3", "name": "zsteqr", "url": "/docs/linux/man/3-zsteqr/", "title": "zsteqr(3)", "description": "zsteqr.f –"}
-{"id": 340717, "section": "3", "name": "zstr", "url": "/docs/linux/man/3-zstr/", "title": "zstr(3)", "description": "zstr – sending and receiving strings"}
+{"id": 340717, "section": "3", "name": "zstr", "url": "/docs/linux/man/3-zstr/", "title": "zstr(3)", "description": "zstr – Class for sending and receiving strings"}
 {"id": 340718, "section": "3", "name": "zswap-f", "url": "/docs/linux/man/3-zswap-f/", "title": "zswap-f(3)", "description": "zswap.f –"}
 {"id": 340719, "section": "3", "name": "zswap", "url": "/docs/linux/man/3-zswap/", "title": "zswap(3)", "description": "zswap.f –"}
 {"id": 340720, "section": "3", "name": "zsycon-f", "url": "/docs/linux/man/3-zsycon-f/", "title": "zsycon-f(3)", "description": "zsycon.f –"}
@@ -45984,7 +45984,7 @@
 {"id": 340738, "section": "3", "name": "zsyrfsx", "url": "/docs/linux/man/3-zsyrfsx/", "title": "zsyrfsx(3)", "description": "zsyrfsx.f –"}
 {"id": 340739, "section": "3", "name": "zsyrk-f", "url": "/docs/linux/man/3-zsyrk-f/", "title": "zsyrk-f(3)", "description": "zsyrk.f –"}
 {"id": 340740, "section": "3", "name": "zsyrk", "url": "/docs/linux/man/3-zsyrk/", "title": "zsyrk(3)", "description": "zsyrk.f –"}
-{"id": 340741, "section": "3", "name": "zsys", "url": "/docs/linux/man/3-zsys/", "title": "zsys(3)", "description": "zsys – system-level methods"}
+{"id": 340741, "section": "3", "name": "zsys", "url": "/docs/linux/man/3-zsys/", "title": "zsys(3)", "description": "zsys – Class for system-level methods"}
 {"id": 340742, "section": "3", "name": "zsysv-f", "url": "/docs/linux/man/3-zsysv-f/", "title": "zsysv-f(3)", "description": "zsysv.f –"}
 {"id": 340743, "section": "3", "name": "zsysv", "url": "/docs/linux/man/3-zsysv/", "title": "zsysv(3)", "description": "zsysv.f –"}
 {"id": 340744, "section": "3", "name": "zsysv_rook", "url": "/docs/linux/man/3-zsysv_rook/", "title": "zsysv_rook(3)", "description": "zsysv_rook.f –"}
@@ -46170,23 +46170,23 @@
 {"id": 340924, "section": "3", "name": "zupgtr", "url": "/docs/linux/man/3-zupgtr/", "title": "zupgtr(3)", "description": "zupgtr.f –"}
 {"id": 340925, "section": "3", "name": "zupmtr-f", "url": "/docs/linux/man/3-zupmtr-f/", "title": "zupmtr-f(3)", "description": "zupmtr.f –"}
 {"id": 340926, "section": "3", "name": "zupmtr", "url": "/docs/linux/man/3-zupmtr/", "title": "zupmtr(3)", "description": "zupmtr.f –"}
-{"id": 340927, "section": "3", "name": "zuuid", "url": "/docs/linux/man/3-zuuid/", "title": "zuuid(3)", "description": "zuuid – UUID support class"}
-{"id": 340928, "section": "3", "name": "zzip_close", "url": "/docs/linux/man/3-zzip_close/", "title": "zzip_close(3)", "description": ""}
-{"id": 340929, "section": "3", "name": "zzip_closedir", "url": "/docs/linux/man/3-zzip_closedir/", "title": "zzip_closedir(3)", "description": ""}
-{"id": 340930, "section": "3", "name": "zzip_compr_str", "url": "/docs/linux/man/3-zzip_compr_str/", "title": "zzip_compr_str(3)", "description": ""}
-{"id": 340931, "section": "3", "name": "zzip_dir_alloc", "url": "/docs/linux/man/3-zzip_dir_alloc/", "title": "zzip_dir_alloc(3)", "description": "zzip_dir_alloc_ext_io, zzip_dir_alloc – ..."}
-{"id": 340932, "section": "3", "name": "zzip_dir_alloc_ext_io", "url": "/docs/linux/man/3-zzip_dir_alloc_ext_io/", "title": "zzip_dir_alloc_ext_io(3)", "description": "zzip_dir_alloc_ext_io, zzip_dir_alloc – ..."}
-{"id": 340933, "section": "3", "name": "zzip_dir_close", "url": "/docs/linux/man/3-zzip_dir_close/", "title": "zzip_dir_close(3)", "description": "zzip_dir_free, zzip_dir_close – ..."}
-{"id": 340934, "section": "3", "name": "zzip_dir_fdopen", "url": "/docs/linux/man/3-zzip_dir_fdopen/", "title": "zzip_dir_fdopen(3)", "description": "zzip_dir_fdopen, zzip_dir_fdopen_ext_io – ..."}
-{"id": 340935, "section": "3", "name": "zzip_dir_fdopen_ext_io", "url": "/docs/linux/man/3-zzip_dir_fdopen_ext_io/", "title": "zzip_dir_fdopen_ext_io(3)", "description": "zzip_dir_fdopen, zzip_dir_fdopen_ext_io – ..."}
-{"id": 340936, "section": "3", "name": "zzip_dir_free", "url": "/docs/linux/man/3-zzip_dir_free/", "title": "zzip_dir_free(3)", "description": "zzip_dir_free, zzip_dir_close – ..."}
-{"id": 340937, "section": "3", "name": "zzip_dir_open", "url": "/docs/linux/man/3-zzip_dir_open/", "title": "zzip_dir_open(3)", "description": "zzip_dir_open, zzip_dir_open_ext_io, zzip_dir_read – ..."}
-{"id": 340938, "section": "3", "name": "zzip_dir_open_ext_io", "url": "/docs/linux/man/3-zzip_dir_open_ext_io/", "title": "zzip_dir_open_ext_io(3)", "description": "zzip_dir_open, zzip_dir_open_ext_io, zzip_dir_read – ..."}
-{"id": 340939, "section": "3", "name": "zzip_dir_read", "url": "/docs/linux/man/3-zzip_dir_read/", "title": "zzip_dir_read(3)", "description": "zzip_dir_open, zzip_dir_open_ext_io, zzip_dir_read – ..."}
-{"id": 340940, "section": "3", "name": "zzip_dir_real", "url": "/docs/linux/man/3-zzip_dir_real/", "title": "zzip_dir_real(3)", "description": "zzip_file_real, zzip_dir_real, zzip_realdir, zzip_realfd – ..."}
-{"id": 340941, "section": "3", "name": "zzip_dir_stat", "url": "/docs/linux/man/3-zzip_dir_stat/", "title": "zzip_dir_stat(3)", "description": "zzip_dir_stat, zzip_file_stat, zzip_fstat – ..."}
-{"id": 340942, "section": "3", "name": "zzip_dirfd", "url": "/docs/linux/man/3-zzip_dirfd/", "title": "zzip_dirfd(3)", "description": "zzip_dirhandle, zzip_dirfd – ..."}
-{"id": 340943, "section": "3", "name": "zzip_dirhandle", "url": "/docs/linux/man/3-zzip_dirhandle/", "title": "zzip_dirhandle(3)", "description": "zzip_dirhandle, zzip_dirfd – ..."}
+{"id": 340927, "section": "3", "name": "zuuid", "url": "/docs/linux/man/3-zuuid/", "title": "zuuid(3)", "description": "zuuid – Class for UUID support class"}
+{"id": 340928, "section": "3", "name": "zzip_close", "url": "/docs/linux/man/3-zzip_close/", "title": "zzip_close(3)", "description": "zzip_fclose, zzip_close – end usage."}
+{"id": 340929, "section": "3", "name": "zzip_closedir", "url": "/docs/linux/man/3-zzip_closedir/", "title": "zzip_closedir(3)", "description": "zzip_closedir – stop usage."}
+{"id": 340930, "section": "3", "name": "zzip_compr_str", "url": "/docs/linux/man/3-zzip_compr_str/", "title": "zzip_compr_str(3)", "description": "zzip_compr_str – compr name."}
+{"id": 340931, "section": "3", "name": "zzip_dir_alloc", "url": "/docs/linux/man/3-zzip_dir_alloc/", "title": "zzip_dir_alloc(3)", "description": "zzip_dir_alloc_ext_io, zzip_dir_alloc – start usage."}
+{"id": 340932, "section": "3", "name": "zzip_dir_alloc_ext_io", "url": "/docs/linux/man/3-zzip_dir_alloc_ext_io/", "title": "zzip_dir_alloc_ext_io(3)", "description": "zzip_dir_alloc_ext_io, zzip_dir_alloc – start usage."}
+{"id": 340933, "section": "3", "name": "zzip_dir_close", "url": "/docs/linux/man/3-zzip_dir_close/", "title": "zzip_dir_close(3)", "description": "zzip_dir_free, zzip_dir_close –"}
+{"id": 340934, "section": "3", "name": "zzip_dir_fdopen", "url": "/docs/linux/man/3-zzip_dir_fdopen/", "title": "zzip_dir_fdopen(3)", "description": "zzip_dir_fdopen, zzip_dir_fdopen_ext_io – fd reopen."}
+{"id": 340935, "section": "3", "name": "zzip_dir_fdopen_ext_io", "url": "/docs/linux/man/3-zzip_dir_fdopen_ext_io/", "title": "zzip_dir_fdopen_ext_io(3)", "description": "zzip_dir_fdopen, zzip_dir_fdopen_ext_io – fd reopen."}
+{"id": 340936, "section": "3", "name": "zzip_dir_free", "url": "/docs/linux/man/3-zzip_dir_free/", "title": "zzip_dir_free(3)", "description": "zzip_dir_free, zzip_dir_close –"}
+{"id": 340937, "section": "3", "name": "zzip_dir_open", "url": "/docs/linux/man/3-zzip_dir_open/", "title": "zzip_dir_open(3)", "description": "zzip_dir_open, zzip_dir_open_ext_io, zzip_dir_read – open zip-archive."}
+{"id": 340938, "section": "3", "name": "zzip_dir_open_ext_io", "url": "/docs/linux/man/3-zzip_dir_open_ext_io/", "title": "zzip_dir_open_ext_io(3)", "description": "zzip_dir_open, zzip_dir_open_ext_io, zzip_dir_read – open zip-archive."}
+{"id": 340939, "section": "3", "name": "zzip_dir_read", "url": "/docs/linux/man/3-zzip_dir_read/", "title": "zzip_dir_read(3)", "description": "zzip_dir_open, zzip_dir_open_ext_io, zzip_dir_read – open zip-archive."}
+{"id": 340940, "section": "3", "name": "zzip_dir_real", "url": "/docs/linux/man/3-zzip_dir_real/", "title": "zzip_dir_real(3)", "description": "zzip_file_real, zzip_dir_real, zzip_realdir, zzip_realfd – check real or zipped file."}
+{"id": 340941, "section": "3", "name": "zzip_dir_stat", "url": "/docs/linux/man/3-zzip_dir_stat/", "title": "zzip_dir_stat(3)", "description": "zzip_dir_stat, zzip_file_stat, zzip_fstat – get meta infornation on a zipped element."}
+{"id": 340942, "section": "3", "name": "zzip_dirfd", "url": "/docs/linux/man/3-zzip_dirfd/", "title": "zzip_dirfd(3)", "description": "zzip_dirhandle, zzip_dirfd – get handle."}
+{"id": 340943, "section": "3", "name": "zzip_dirhandle", "url": "/docs/linux/man/3-zzip_dirhandle/", "title": "zzip_dirhandle(3)", "description": "zzip_dirhandle, zzip_dirfd – get handle."}
 {"id": 340944, "section": "3", "name": "zzip_disk_buffer", "url": "/docs/linux/man/3-zzip_disk_buffer/", "title": "zzip_disk_buffer(3)", "description": "zzip_disk_mmap, zzip_disk_init, zzip_disk_new, zzip_disk_munmap, zzip_disk_open, zzip_disk_buffer, zzip_disk_close – turn a filehandle into a mmapped zip disk archive handle"}
 {"id": 340945, "section": "3", "name": "zzip_disk_close", "url": "/docs/linux/man/3-zzip_disk_close/", "title": "zzip_disk_close(3)", "description": "zzip_disk_mmap, zzip_disk_init, zzip_disk_new, zzip_disk_munmap, zzip_disk_open, zzip_disk_buffer, zzip_disk_close – turn a filehandle into a mmapped zip disk archive handle"}
 {"id": 340946, "section": "3", "name": "zzip_disk_entry_fopen", "url": "/docs/linux/man/3-zzip_disk_entry_fopen/", "title": "zzip_disk_entry_fopen(3)", "description": "zzip_disk_fopen, zzip_disk_entry_fopen, zzip_disk_fread, zzip_disk_fclose, zzip_disk_feof – openening a file part wrapped within a (mmapped) zip archive"}
@@ -46220,43 +46220,43 @@
 {"id": 340974, "section": "3", "name": "zzip_entry_fread_file_header", "url": "/docs/linux/man/3-zzip_entry_fread_file_header/", "title": "zzip_entry_fread_file_header(3)", "description": "zzip_entry_data_offset, zzip_entry_fread_file_header, zzip_entry_strdup_name – helper functions for (fseeko) zip access api"}
 {"id": 340975, "section": "3", "name": "zzip_entry_free", "url": "/docs/linux/man/3-zzip_entry_free/", "title": "zzip_entry_free(3)", "description": "zzip_entry_findfile, zzip_entry_findfirst, zzip_entry_findnext, zzip_entry_free, zzip_entry_findmatch – search for files in the (fseeko) zip central directory"}
 {"id": 340976, "section": "3", "name": "zzip_entry_strdup_name", "url": "/docs/linux/man/3-zzip_entry_strdup_name/", "title": "zzip_entry_strdup_name(3)", "description": "zzip_entry_data_offset, zzip_entry_fread_file_header, zzip_entry_strdup_name – helper functions for (fseeko) zip access api"}
-{"id": 340977, "section": "3", "name": "zzip_errno", "url": "/docs/linux/man/3-zzip_errno/", "title": "zzip_errno(3)", "description": ""}
-{"id": 340978, "section": "3", "name": "zzip_error", "url": "/docs/linux/man/3-zzip_error/", "title": "zzip_error(3)", "description": "zzip_error, zzip_seterror – ..."}
-{"id": 340979, "section": "3", "name": "zzip_fclose", "url": "/docs/linux/man/3-zzip_fclose/", "title": "zzip_fclose(3)", "description": ""}
-{"id": 340980, "section": "3", "name": "zzip_file_close", "url": "/docs/linux/man/3-zzip_file_close/", "title": "zzip_file_close(3)", "description": ""}
-{"id": 340981, "section": "3", "name": "zzip_file_open", "url": "/docs/linux/man/3-zzip_file_open/", "title": "zzip_file_open(3)", "description": ""}
-{"id": 340982, "section": "3", "name": "zzip_file_read", "url": "/docs/linux/man/3-zzip_file_read/", "title": "zzip_file_read(3)", "description": ""}
-{"id": 340983, "section": "3", "name": "zzip_file_real", "url": "/docs/linux/man/3-zzip_file_real/", "title": "zzip_file_real(3)", "description": "zzip_file_real, zzip_dir_real, zzip_realdir, zzip_realfd – ..."}
-{"id": 340984, "section": "3", "name": "zzip_file_stat", "url": "/docs/linux/man/3-zzip_file_stat/", "title": "zzip_file_stat(3)", "description": "zzip_dir_stat, zzip_file_stat, zzip_fstat – ..."}
-{"id": 340985, "section": "3", "name": "zzip_fopen", "url": "/docs/linux/man/3-zzip_fopen/", "title": "zzip_fopen(3)", "description": "zzip_fopen, zzip_freopen –"}
-{"id": 340986, "section": "3", "name": "zzip_fread", "url": "/docs/linux/man/3-zzip_fread/", "title": "zzip_fread(3)", "description": ""}
-{"id": 340987, "section": "3", "name": "zzip_freopen", "url": "/docs/linux/man/3-zzip_freopen/", "title": "zzip_freopen(3)", "description": "zzip_fopen, zzip_freopen –"}
-{"id": 340988, "section": "3", "name": "zzip_fstat", "url": "/docs/linux/man/3-zzip_fstat/", "title": "zzip_fstat(3)", "description": "zzip_dir_stat, zzip_file_stat, zzip_fstat – ..."}
-{"id": 340989, "section": "3", "name": "zzip_get_default_io", "url": "/docs/linux/man/3-zzip_get_default_io/", "title": "zzip_get_default_io(3)", "description": "zzip_init_io, zzip_get_default_io – ..."}
-{"id": 340990, "section": "3", "name": "zzip_inflate_init", "url": "/docs/linux/man/3-zzip_inflate_init/", "title": "zzip_inflate_init(3)", "description": ""}
-{"id": 340991, "section": "3", "name": "zzip_init_io", "url": "/docs/linux/man/3-zzip_init_io/", "title": "zzip_init_io(3)", "description": "zzip_init_io, zzip_get_default_io – ..."}
-{"id": 340992, "section": "3", "name": "zzip_open", "url": "/docs/linux/man/3-zzip_open/", "title": "zzip_open(3)", "description": "zzip_open, zzip_open_ext_io, zzip_open_shared_io – ..."}
-{"id": 340993, "section": "3", "name": "zzip_open_ext_io", "url": "/docs/linux/man/3-zzip_open_ext_io/", "title": "zzip_open_ext_io(3)", "description": "zzip_open, zzip_open_ext_io, zzip_open_shared_io – ..."}
-{"id": 340994, "section": "3", "name": "zzip_open_shared_io", "url": "/docs/linux/man/3-zzip_open_shared_io/", "title": "zzip_open_shared_io(3)", "description": "zzip_open, zzip_open_ext_io, zzip_open_shared_io – ..."}
-{"id": 340995, "section": "3", "name": "zzip_opendir", "url": "/docs/linux/man/3-zzip_opendir/", "title": "zzip_opendir(3)", "description": "zzip_opendir, zzip_opendir_ext_io – ..."}
-{"id": 340996, "section": "3", "name": "zzip_opendir_ext_io", "url": "/docs/linux/man/3-zzip_opendir_ext_io/", "title": "zzip_opendir_ext_io(3)", "description": "zzip_opendir, zzip_opendir_ext_io – ..."}
-{"id": 340997, "section": "3", "name": "zzip_read", "url": "/docs/linux/man/3-zzip_read/", "title": "zzip_read(3)", "description": ""}
-{"id": 340998, "section": "3", "name": "zzip_readdir", "url": "/docs/linux/man/3-zzip_readdir/", "title": "zzip_readdir(3)", "description": ""}
-{"id": 340999, "section": "3", "name": "zzip_realdir", "url": "/docs/linux/man/3-zzip_realdir/", "title": "zzip_realdir(3)", "description": "zzip_file_real, zzip_dir_real, zzip_realdir, zzip_realfd – ..."}
-{"id": 341000, "section": "3", "name": "zzip_realfd", "url": "/docs/linux/man/3-zzip_realfd/", "title": "zzip_realfd(3)", "description": "zzip_file_real, zzip_dir_real, zzip_realdir, zzip_realfd – ..."}
-{"id": 341001, "section": "3", "name": "zzip_rewind", "url": "/docs/linux/man/3-zzip_rewind/", "title": "zzip_rewind(3)", "description": ""}
-{"id": 341002, "section": "3", "name": "zzip_rewinddir", "url": "/docs/linux/man/3-zzip_rewinddir/", "title": "zzip_rewinddir(3)", "description": "zzip_rewinddir, zzip_telldir, zzip_seekdir, zzip_telldir32, zzip_seekdir32 –"}
-{"id": 341003, "section": "3", "name": "zzip_seek", "url": "/docs/linux/man/3-zzip_seek/", "title": "zzip_seek(3)", "description": "zzip_seek, zzip_seek32 – ..."}
-{"id": 341004, "section": "3", "name": "zzip_seek32", "url": "/docs/linux/man/3-zzip_seek32/", "title": "zzip_seek32(3)", "description": "zzip_seek, zzip_seek32 – ..."}
-{"id": 341005, "section": "3", "name": "zzip_seekdir", "url": "/docs/linux/man/3-zzip_seekdir/", "title": "zzip_seekdir(3)", "description": "zzip_rewinddir, zzip_telldir, zzip_seekdir, zzip_telldir32, zzip_seekdir32 –"}
-{"id": 341006, "section": "3", "name": "zzip_seekdir32", "url": "/docs/linux/man/3-zzip_seekdir32/", "title": "zzip_seekdir32(3)", "description": "zzip_rewinddir, zzip_telldir, zzip_seekdir, zzip_telldir32, zzip_seekdir32 –"}
-{"id": 341007, "section": "3", "name": "zzip_seterror", "url": "/docs/linux/man/3-zzip_seterror/", "title": "zzip_seterror(3)", "description": "zzip_error, zzip_seterror – ..."}
+{"id": 340977, "section": "3", "name": "zzip_errno", "url": "/docs/linux/man/3-zzip_errno/", "title": "zzip_errno(3)", "description": "zzip_errno – ..."}
+{"id": 340978, "section": "3", "name": "zzip_error", "url": "/docs/linux/man/3-zzip_error/", "title": "zzip_error(3)", "description": "zzip_error, zzip_seterror – get errror status."}
+{"id": 340979, "section": "3", "name": "zzip_fclose", "url": "/docs/linux/man/3-zzip_fclose/", "title": "zzip_fclose(3)", "description": "zzip_fclose, zzip_close – end usage."}
+{"id": 340980, "section": "3", "name": "zzip_file_close", "url": "/docs/linux/man/3-zzip_file_close/", "title": "zzip_file_close(3)", "description": "zzip_file_close – end usage."}
+{"id": 340981, "section": "3", "name": "zzip_file_open", "url": "/docs/linux/man/3-zzip_file_open/", "title": "zzip_file_open(3)", "description": "zzip_file_open – start usage."}
+{"id": 340982, "section": "3", "name": "zzip_file_read", "url": "/docs/linux/man/3-zzip_file_read/", "title": "zzip_file_read(3)", "description": "zzip_file_read – read data."}
+{"id": 340983, "section": "3", "name": "zzip_file_real", "url": "/docs/linux/man/3-zzip_file_real/", "title": "zzip_file_real(3)", "description": "zzip_file_real, zzip_dir_real, zzip_realdir, zzip_realfd – check real or zipped file."}
+{"id": 340984, "section": "3", "name": "zzip_file_stat", "url": "/docs/linux/man/3-zzip_file_stat/", "title": "zzip_file_stat(3)", "description": "zzip_dir_stat, zzip_file_stat, zzip_fstat – get meta infornation on a zipped element."}
+{"id": 340985, "section": "3", "name": "zzip_fopen", "url": "/docs/linux/man/3-zzip_fopen/", "title": "zzip_fopen(3)", "description": "zzip_fopen, zzip_freopen – start usage."}
+{"id": 340986, "section": "3", "name": "zzip_fread", "url": "/docs/linux/man/3-zzip_fread/", "title": "zzip_fread(3)", "description": "zzip_read, zzip_fread – read data."}
+{"id": 340987, "section": "3", "name": "zzip_freopen", "url": "/docs/linux/man/3-zzip_freopen/", "title": "zzip_freopen(3)", "description": "zzip_fopen, zzip_freopen – start usage."}
+{"id": 340988, "section": "3", "name": "zzip_fstat", "url": "/docs/linux/man/3-zzip_fstat/", "title": "zzip_fstat(3)", "description": "zzip_dir_stat, zzip_file_stat, zzip_fstat – get meta infornation on a zipped element."}
+{"id": 340989, "section": "3", "name": "zzip_get_default_io", "url": "/docs/linux/man/3-zzip_get_default_io/", "title": "zzip_get_default_io(3)", "description": "zzip_init_io, zzip_get_default_io – init plugin struct."}
+{"id": 340990, "section": "3", "name": "zzip_inflate_init", "url": "/docs/linux/man/3-zzip_inflate_init/", "title": "zzip_inflate_init(3)", "description": "zzip_inflate_init – internal."}
+{"id": 340991, "section": "3", "name": "zzip_init_io", "url": "/docs/linux/man/3-zzip_init_io/", "title": "zzip_init_io(3)", "description": "zzip_init_io, zzip_get_default_io – init plugin struct."}
+{"id": 340992, "section": "3", "name": "zzip_open", "url": "/docs/linux/man/3-zzip_open/", "title": "zzip_open(3)", "description": "zzip_open, zzip_open_ext_io, zzip_open_shared_io – start usage."}
+{"id": 340993, "section": "3", "name": "zzip_open_ext_io", "url": "/docs/linux/man/3-zzip_open_ext_io/", "title": "zzip_open_ext_io(3)", "description": "zzip_open, zzip_open_ext_io, zzip_open_shared_io – start usage."}
+{"id": 340994, "section": "3", "name": "zzip_open_shared_io", "url": "/docs/linux/man/3-zzip_open_shared_io/", "title": "zzip_open_shared_io(3)", "description": "zzip_open, zzip_open_ext_io, zzip_open_shared_io – start usage."}
+{"id": 340995, "section": "3", "name": "zzip_opendir", "url": "/docs/linux/man/3-zzip_opendir/", "title": "zzip_opendir(3)", "description": "zzip_opendir, zzip_opendir_ext_io – start usage."}
+{"id": 340996, "section": "3", "name": "zzip_opendir_ext_io", "url": "/docs/linux/man/3-zzip_opendir_ext_io/", "title": "zzip_opendir_ext_io(3)", "description": "zzip_opendir, zzip_opendir_ext_io – start usage."}
+{"id": 340997, "section": "3", "name": "zzip_read", "url": "/docs/linux/man/3-zzip_read/", "title": "zzip_read(3)", "description": "zzip_read, zzip_fread – read data."}
+{"id": 340998, "section": "3", "name": "zzip_readdir", "url": "/docs/linux/man/3-zzip_readdir/", "title": "zzip_readdir(3)", "description": "zzip_readdir – read dir."}
+{"id": 340999, "section": "3", "name": "zzip_realdir", "url": "/docs/linux/man/3-zzip_realdir/", "title": "zzip_realdir(3)", "description": "zzip_file_real, zzip_dir_real, zzip_realdir, zzip_realfd – check real or zipped file."}
+{"id": 341000, "section": "3", "name": "zzip_realfd", "url": "/docs/linux/man/3-zzip_realfd/", "title": "zzip_realfd(3)", "description": "zzip_file_real, zzip_dir_real, zzip_realdir, zzip_realfd – check real or zipped file."}
+{"id": 341001, "section": "3", "name": "zzip_rewind", "url": "/docs/linux/man/3-zzip_rewind/", "title": "zzip_rewind(3)", "description": "zzip_rewind – rewind."}
+{"id": 341002, "section": "3", "name": "zzip_rewinddir", "url": "/docs/linux/man/3-zzip_rewinddir/", "title": "zzip_rewinddir(3)", "description": "zzip_rewinddir, zzip_telldir, zzip_seekdir, zzip_telldir32, zzip_seekdir32 – rewind."}
+{"id": 341003, "section": "3", "name": "zzip_seek", "url": "/docs/linux/man/3-zzip_seek/", "title": "zzip_seek(3)", "description": "zzip_seek, zzip_seek32 – seek."}
+{"id": 341004, "section": "3", "name": "zzip_seek32", "url": "/docs/linux/man/3-zzip_seek32/", "title": "zzip_seek32(3)", "description": "zzip_seek, zzip_seek32 – seek."}
+{"id": 341005, "section": "3", "name": "zzip_seekdir", "url": "/docs/linux/man/3-zzip_seekdir/", "title": "zzip_seekdir(3)", "description": "zzip_rewinddir, zzip_telldir, zzip_seekdir, zzip_telldir32, zzip_seekdir32 – rewind."}
+{"id": 341006, "section": "3", "name": "zzip_seekdir32", "url": "/docs/linux/man/3-zzip_seekdir32/", "title": "zzip_seekdir32(3)", "description": "zzip_rewinddir, zzip_telldir, zzip_seekdir, zzip_telldir32, zzip_seekdir32 – rewind."}
+{"id": 341007, "section": "3", "name": "zzip_seterror", "url": "/docs/linux/man/3-zzip_seterror/", "title": "zzip_seterror(3)", "description": "zzip_error, zzip_seterror – get errror status."}
 {"id": 341008, "section": "3", "name": "zzip_strerror", "url": "/docs/linux/man/3-zzip_strerror/", "title": "zzip_strerror(3)", "description": "zzip_strerror, zzip_strerror_of – ..."}
 {"id": 341009, "section": "3", "name": "zzip_strerror_of", "url": "/docs/linux/man/3-zzip_strerror_of/", "title": "zzip_strerror_of(3)", "description": "zzip_strerror, zzip_strerror_of – ..."}
-{"id": 341010, "section": "3", "name": "zzip_tell", "url": "/docs/linux/man/3-zzip_tell/", "title": "zzip_tell(3)", "description": "zzip_tell, zzip_tell32 – ..."}
-{"id": 341011, "section": "3", "name": "zzip_tell32", "url": "/docs/linux/man/3-zzip_tell32/", "title": "zzip_tell32(3)", "description": "zzip_tell, zzip_tell32 – ..."}
-{"id": 341012, "section": "3", "name": "zzip_telldir", "url": "/docs/linux/man/3-zzip_telldir/", "title": "zzip_telldir(3)", "description": "zzip_rewinddir, zzip_telldir, zzip_seekdir, zzip_telldir32, zzip_seekdir32 –"}
-{"id": 341013, "section": "3", "name": "zzip_telldir32", "url": "/docs/linux/man/3-zzip_telldir32/", "title": "zzip_telldir32(3)", "description": "zzip_rewinddir, zzip_telldir, zzip_seekdir, zzip_telldir32, zzip_seekdir32 –"}
+{"id": 341010, "section": "3", "name": "zzip_tell", "url": "/docs/linux/man/3-zzip_tell/", "title": "zzip_tell(3)", "description": "zzip_tell, zzip_tell32 – tell."}
+{"id": 341011, "section": "3", "name": "zzip_tell32", "url": "/docs/linux/man/3-zzip_tell32/", "title": "zzip_tell32(3)", "description": "zzip_tell, zzip_tell32 – tell."}
+{"id": 341012, "section": "3", "name": "zzip_telldir", "url": "/docs/linux/man/3-zzip_telldir/", "title": "zzip_telldir(3)", "description": "zzip_rewinddir, zzip_telldir, zzip_seekdir, zzip_telldir32, zzip_seekdir32 – rewind."}
+{"id": 341013, "section": "3", "name": "zzip_telldir32", "url": "/docs/linux/man/3-zzip_telldir32/", "title": "zzip_telldir32(3)", "description": "zzip_rewinddir, zzip_telldir, zzip_seekdir, zzip_telldir32, zzip_seekdir32 – rewind."}
 {"id": 341014, "section": "4", "name": "acecad", "url": "/docs/linux/man/4-acecad/", "title": "acecad(4)", "description": "acecad – Acecad Flair input driver"}
 {"id": 341015, "section": "4", "name": "aiptek", "url": "/docs/linux/man/4-aiptek/", "title": "aiptek(4)", "description": "aiptek – Aiptek USB Digital Tablet Input Driver for Linux"}
 {"id": 341016, "section": "4", "name": "amdgpu", "url": "/docs/linux/man/4-amdgpu/", "title": "amdgpu(4)", "description": "amdgpu – AMD RADEON GPU video driver"}
@@ -46482,7 +46482,7 @@
 {"id": 341236, "section": "5", "name": "ax25d", "url": "/docs/linux/man/5-ax25d/", "title": "ax25d(5)", "description": "ax25d.conf – ax25d configuration file."}
 {"id": 341237, "section": "5", "name": "ax25ipd", "url": "/docs/linux/man/5-ax25ipd/", "title": "ax25ipd(5)", "description": "ax25ipd.conf – Control the operation of ax25ipd."}
 {"id": 341238, "section": "5", "name": "ax25mond", "url": "/docs/linux/man/5-ax25mond/", "title": "ax25mond(5)", "description": "ax25mond.conf – Specify the sockets which ax25mond will provide."}
-{"id": 341239, "section": "5", "name": "axports", "url": "/docs/linux/man/5-axports/", "title": "axports(5)", "description": "axports – AX.25 port configuration file."}
+{"id": 341239, "section": "5", "name": "axports", "url": "/docs/linux/man/5-axports/", "title": "axports(5)", "description": "/etc/ax25/axports – AX.25 port configuration file."}
 {"id": 341240, "section": "5", "name": "axspawn", "url": "/docs/linux/man/5-axspawn/", "title": "axspawn(5)", "description": "axspawn.conf – Control the operation of axspawn."}
 {"id": 341241, "section": "5", "name": "backup-d", "url": "/docs/linux/man/5-backup-d/", "title": "backup-d(5)", "description": "BACKUP.D – Action configuration files for backupninja(1)."}
 {"id": 341242, "section": "5", "name": "backupninja-conf", "url": "/docs/linux/man/5-backupninja-conf/", "title": "backupninja-conf(5)", "description": "BACKUPNINJA.CONF – Configuration file(s) for backupninja (1)."}
@@ -46684,7 +46684,7 @@
 {"id": 341438, "section": "5", "name": "displays", "url": "/docs/linux/man/5-displays/", "title": "displays(5)", "description": "displays – Display Configuration File"}
 {"id": 341439, "section": "5", "name": "distrib-pats", "url": "/docs/linux/man/5-distrib-pats/", "title": "distrib-pats(5)", "description": "distrib.pats – Default values for the Distribution: header"}
 {"id": 341440, "section": "5", "name": "distrib", "url": "/docs/linux/man/5-distrib/", "title": "distrib(5)", "description": "distrib.pats – Default values for the Distribution: header"}
-{"id": 341441, "section": "5", "name": "distributions", "url": "/docs/linux/man/5-distributions/", "title": "distributions(5)", "description": "distributions – Recommended values for the Distribution: header"}
+{"id": 341441, "section": "5", "name": "distributions", "url": "/docs/linux/man/5-distributions/", "title": "distributions(5)", "description": "distributions – Recommended values for the Distribution header field"}
 {"id": 341442, "section": "5", "name": "dlm-conf", "url": "/docs/linux/man/5-dlm-conf/", "title": "dlm-conf(5)", "description": "dlm.conf – dlm_controld configuration file"}
 {"id": 341443, "section": "5", "name": "dlys", "url": "/docs/linux/man/5-dlys/", "title": "dlys(5)", "description": "dlys – format of .dlys files read by the SCALD simulator and timing verifier"}
 {"id": 341444, "section": "5", "name": "dnf-conf", "url": "/docs/linux/man/5-dnf-conf/", "title": "dnf-conf(5)", "description": "dnf.conf – DNF Configuration Reference"}
@@ -46757,8 +46757,8 @@
 {"id": 341511, "section": "5", "name": "firewalld-service", "url": "/docs/linux/man/5-firewalld-service/", "title": "firewalld-service(5)", "description": "firewalld.service – firewalld service configuration files"}
 {"id": 341512, "section": "5", "name": "firewalld-zone", "url": "/docs/linux/man/5-firewalld-zone/", "title": "firewalld-zone(5)", "description": "firewalld.zone – firewalld zone configuration files"}
 {"id": 341513, "section": "5", "name": "firewalld-zones", "url": "/docs/linux/man/5-firewalld-zones/", "title": "firewalld-zones(5)", "description": "firewalld.zones – firewalld zones"}
-{"id": 341514, "section": "5", "name": "flatpak-flatpakref", "url": "/docs/linux/man/5-flatpak-flatpakref/", "title": "flatpak-flatpakref(5)", "description": "flatpak-flatpakref – Reference to a remote for an application or runtime"}
-{"id": 341515, "section": "5", "name": "flatpak-flatpakrepo", "url": "/docs/linux/man/5-flatpak-flatpakrepo/", "title": "flatpak-flatpakrepo(5)", "description": "flatpak-flatpakrepo – Reference to a remote"}
+{"id": 341514, "section": "5", "name": "flatpak-flatpakref", "url": "/docs/linux/man/5-flatpak-flatpakref/", "title": "flatpak-flatpakref(5)", "description": "flatpakref – Reference to a remote for an application or runtime"}
+{"id": 341515, "section": "5", "name": "flatpak-flatpakrepo", "url": "/docs/linux/man/5-flatpak-flatpakrepo/", "title": "flatpak-flatpakrepo(5)", "description": "flatpakrepo – Reference to a remote"}
 {"id": 341516, "section": "5", "name": "flatpak-installation", "url": "/docs/linux/man/5-flatpak-installation/", "title": "flatpak-installation(5)", "description": "flatpak-installation – Configuration for an installation location"}
 {"id": 341517, "section": "5", "name": "flatpak-metadata", "url": "/docs/linux/man/5-flatpak-metadata/", "title": "flatpak-metadata(5)", "description": "flatpak-metadata – Information about an application or runtime"}
 {"id": 341518, "section": "5", "name": "flatpak-remote", "url": "/docs/linux/man/5-flatpak-remote/", "title": "flatpak-remote(5)", "description": "flatpak-remote – Configuration for a remote"}
@@ -46854,7 +46854,7 @@
 {"id": 341608, "section": "5", "name": "hesiod", "url": "/docs/linux/man/5-hesiod/", "title": "hesiod(5)", "description": "hesiod.conf – Configuration file for the Hesiod library"}
 {"id": 341609, "section": "5", "name": "hgignore", "url": "/docs/linux/man/5-hgignore/", "title": "hgignore(5)", "description": "hgignore – syntax for Mercurial ignore files"}
 {"id": 341610, "section": "5", "name": "hgrc", "url": "/docs/linux/man/5-hgrc/", "title": "hgrc(5)", "description": "hgrc – configuration files for Mercurial"}
-{"id": 341611, "section": "5", "name": "history", "url": "/docs/linux/man/5-history/", "title": "history(5)", "description": ""}
+{"id": 341611, "section": "5", "name": "history", "url": "/docs/linux/man/5-history/", "title": "history(5)", "description": "history – Record of current and recently expired Usenet articles"}
 {"id": 341612, "section": "5", "name": "hitch-conf", "url": "/docs/linux/man/5-hitch-conf/", "title": "hitch-conf(5)", "description": ""}
 {"id": 341613, "section": "5", "name": "host-conf", "url": "/docs/linux/man/5-host-conf/", "title": "host-conf(5)", "description": "host.conf – resolver configuration file"}
 {"id": 341614, "section": "5", "name": "host", "url": "/docs/linux/man/5-host/", "title": "host(5)", "description": "host.conf – resolver configuration file"}
@@ -47008,7 +47008,7 @@
 {"id": 341763, "section": "5", "name": "lircd-conf", "url": "/docs/linux/man/5-lircd-conf/", "title": "lircd-conf(5)", "description": "lircd.conf – lirc main configuration file"}
 {"id": 341764, "section": "5", "name": "lj4_font", "url": "/docs/linux/man/5-lj4_font/", "title": "lj4_font(5)", "description": "lj4_font – groff fonts for use with devlj4"}
 {"id": 341765, "section": "5", "name": "lmhosts", "url": "/docs/linux/man/5-lmhosts/", "title": "lmhosts(5)", "description": "lmhosts – The Samba NetBIOS hosts file"}
-{"id": 341766, "section": "5", "name": "load_parameters", "url": "/docs/linux/man/5-load_parameters/", "title": "load_parameters(5)", "description": "load_parameters – xxQS_NAMExx default load parameters"}
+{"id": 341766, "section": "5", "name": "load_parameters", "url": "/docs/linux/man/5-load_parameters/", "title": "load_parameters(5)", "description": "load_parameters – Grid Engine default load parameters"}
 {"id": 341767, "section": "5", "name": "loader-conf", "url": "/docs/linux/man/5-loader-conf/", "title": "loader-conf(5)", "description": "loader.conf – Configuration file for systemd-boot"}
 {"id": 341768, "section": "5", "name": "local", "url": "/docs/linux/man/5-local/", "title": "local(5)", "description": "local.users – The SELinux local users configuration file"}
 {"id": 341769, "section": "5", "name": "local-users", "url": "/docs/linux/man/5-local-users/", "title": "local-users(5)", "description": "local.users – The SELinux local users configuration file"}
@@ -47072,15 +47072,15 @@
 {"id": 341827, "section": "5", "name": "megarc", "url": "/docs/linux/man/5-megarc/", "title": "megarc(5)", "description": "megarc – Configuration file for megatools"}
 {"id": 341828, "section": "5", "name": "memcache_table", "url": "/docs/linux/man/5-memcache_table/", "title": "memcache_table(5)", "description": "memcache_table – Postfix memcache client configuration"}
 {"id": 341829, "section": "5", "name": "mgl", "url": "/docs/linux/man/5-mgl/", "title": "mgl(5)", "description": "MGL – MathGL script."}
-{"id": 341830, "section": "5", "name": "mh-alias", "url": "/docs/linux/man/5-mh-alias/", "title": "mh-alias(5)", "description": "mh-alias – format of nmh alias files"}
+{"id": 341830, "section": "5", "name": "mh-alias", "url": "/docs/linux/man/5-mh-alias/", "title": "mh-alias(5)", "description": "mh-alias – format of nmh email-address alias files"}
 {"id": 341831, "section": "5", "name": "mh-draft", "url": "/docs/linux/man/5-mh-draft/", "title": "mh-draft(5)", "description": "mh-draft – draft folder facility for nmh message system"}
-{"id": 341832, "section": "5", "name": "mh-folders", "url": "/docs/linux/man/5-mh-folders/", "title": "mh-folders(5)", "description": "mh-folders – specification of storage format used by nmh message system"}
-{"id": 341833, "section": "5", "name": "mh-format", "url": "/docs/linux/man/5-mh-format/", "title": "mh-format(5)", "description": "mh-format – format file for nmh message system"}
+{"id": 341832, "section": "5", "name": "mh-folders", "url": "/docs/linux/man/5-mh-folders/", "title": "mh-folders(5)", "description": "mh-folders – storage format used by nmh message system"}
+{"id": 341833, "section": "5", "name": "mh-format", "url": "/docs/linux/man/5-mh-format/", "title": "mh-format(5)", "description": "mh-format – formatting language for nmh message system"}
 {"id": 341834, "section": "5", "name": "mh-mail", "url": "/docs/linux/man/5-mh-mail/", "title": "mh-mail(5)", "description": "mh-mail – message format for nmh message system"}
-{"id": 341835, "section": "5", "name": "mh-profile", "url": "/docs/linux/man/5-mh-profile/", "title": "mh-profile(5)", "description": "mh-profile – user profile customization for nmh message handler"}
+{"id": 341835, "section": "5", "name": "mh-profile", "url": "/docs/linux/man/5-mh-profile/", "title": "mh-profile(5)", "description": "mh-profile, mh_profile – user customization for nmh message handler"}
 {"id": 341836, "section": "5", "name": "mh-sequence", "url": "/docs/linux/man/5-mh-sequence/", "title": "mh-sequence(5)", "description": "mh-sequence – sequence specification for nmh message system"}
 {"id": 341837, "section": "5", "name": "mh-tailor", "url": "/docs/linux/man/5-mh-tailor/", "title": "mh-tailor(5)", "description": "mh-tailor, mts.conf – mail transport configuration for nmh message handler"}
-{"id": 341838, "section": "5", "name": "mh_profile", "url": "/docs/linux/man/5-mh_profile/", "title": "mh_profile(5)", "description": "mh-profile – user profile customization for nmh message handler"}
+{"id": 341838, "section": "5", "name": "mh_profile", "url": "/docs/linux/man/5-mh_profile/", "title": "mh_profile(5)", "description": "mh-profile, mh_profile – user customization for nmh message handler"}
 {"id": 341839, "section": "5", "name": "mib2c-conf", "url": "/docs/linux/man/5-mib2c-conf/", "title": "mib2c-conf(5)", "description": ""}
 {"id": 341840, "section": "5", "name": "mib2c", "url": "/docs/linux/man/5-mib2c/", "title": "mib2c(5)", "description": ""}
 {"id": 341841, "section": "5", "name": "mime-convs", "url": "/docs/linux/man/5-mime-convs/", "title": "mime-convs(5)", "description": "mime.convs – mime type conversion file for cups (deprecated)"}
@@ -47300,9 +47300,9 @@
 {"id": 342056, "section": "5", "name": "plotnetcfg-json", "url": "/docs/linux/man/5-plotnetcfg-json/", "title": "plotnetcfg-json(5)", "description": "plotnetcfg – json output format"}
 {"id": 342057, "section": "5", "name": "plowshare-conf", "url": "/docs/linux/man/5-plowshare-conf/", "title": "plowshare-conf(5)", "description": "plowshare.conf – Configuration file for Plowshare"}
 {"id": 342058, "section": "5", "name": "pmieconf", "url": "/docs/linux/man/5-pmieconf/", "title": "pmieconf(5)", "description": "pmieconf – generalized pmie rules and customizations"}
-{"id": 342059, "section": "5", "name": "pmns", "url": "/docs/linux/man/5-pmns/", "title": "pmns(5)", "description": "pmns – the performance metrics name space"}
+{"id": 342059, "section": "5", "name": "pmns", "url": "/docs/linux/man/5-pmns/", "title": "pmns(5)", "description": "PMNS – the performance metrics name space"}
 {"id": 342060, "section": "5", "name": "pmrep-conf", "url": "/docs/linux/man/5-pmrep-conf/", "title": "pmrep-conf(5)", "description": "pmrep.conf – pmrep configuration file"}
-{"id": 342061, "section": "5", "name": "pmview", "url": "/docs/linux/man/5-pmview/", "title": "pmview(5)", "description": "pmview – configuration file format for performance"}
+{"id": 342061, "section": "5", "name": "pmview", "url": "/docs/linux/man/5-pmview/", "title": "pmview(5)", "description": "pmview – configuration file format for performance views"}
 {"id": 342062, "section": "5", "name": "png", "url": "/docs/linux/man/5-png/", "title": "png(5)", "description": "png – Portable Network Graphics (PNG) format"}
 {"id": 342063, "section": "5", "name": "png12", "url": "/docs/linux/man/5-png12/", "title": "png12(5)", "description": ""}
 {"id": 342064, "section": "5", "name": "pnm", "url": "/docs/linux/man/5-pnm/", "title": "pnm(5)", "description": "pnm – Netpbm superformat"}
@@ -47405,7 +47405,7 @@
 {"id": 342161, "section": "5", "name": "regulatory", "url": "/docs/linux/man/5-regulatory/", "title": "regulatory(5)", "description": "regulatory.bin – The Linux wireless regulatory database"}
 {"id": 342162, "section": "5", "name": "releasers-conf", "url": "/docs/linux/man/5-releasers-conf/", "title": "releasers-conf(5)", "description": "releasers.conf – Config file defining release targets where builds can be published."}
 {"id": 342163, "section": "5", "name": "relocated", "url": "/docs/linux/man/5-relocated/", "title": "relocated(5)", "description": "relocated – Postfix relocated table format"}
-{"id": 342164, "section": "5", "name": "remote_startup", "url": "/docs/linux/man/5-remote_startup/", "title": "remote_startup(5)", "description": "remote_startup – the xxQS_NAMExx remote startup mechanism"}
+{"id": 342164, "section": "5", "name": "remote_startup", "url": "/docs/linux/man/5-remote_startup/", "title": "remote_startup(5)", "description": "remote_startup – the Grid Engine remote startup mechanism"}
 {"id": 342165, "section": "5", "name": "removable_context", "url": "/docs/linux/man/5-removable_context/", "title": "removable_context(5)", "description": "removable_context – The SELinux removable devices context configuration file"}
 {"id": 342166, "section": "5", "name": "repertoiremap", "url": "/docs/linux/man/5-repertoiremap/", "title": "repertoiremap(5)", "description": "repertoiremap – map symbolic character names to Unicode code points"}
 {"id": 342167, "section": "5", "name": "report", "url": "/docs/linux/man/5-report/", "title": "report(5)", "description": "report.conf – Configuration file for report."}
@@ -47586,7 +47586,7 @@
 {"id": 342345, "section": "5", "name": "selabel_db", "url": "/docs/linux/man/5-selabel_db/", "title": "selabel_db(5)", "description": "selabel_db – userspace SELinux labeling interface and configuration file format for the RDBMS objects context backend"}
 {"id": 342346, "section": "5", "name": "selabel_file", "url": "/docs/linux/man/5-selabel_file/", "title": "selabel_file(5)", "description": "selabel_file – userspace SELinux labeling interface and configuration file format for the file contexts backend"}
 {"id": 342347, "section": "5", "name": "selabel_media", "url": "/docs/linux/man/5-selabel_media/", "title": "selabel_media(5)", "description": "selabel_media – userspace SELinux labeling interface and configuration file format for the media contexts backend"}
-{"id": 342348, "section": "5", "name": "selabel_x", "url": "/docs/linux/man/5-selabel_x/", "title": "selabel_x(5)", "description": "selabel_x – userspace SELinux labeling interface and configuration file format for the X Window System contexts backend. This backend is also used to determine the default context for labeling remo..."}
+{"id": 342348, "section": "5", "name": "selabel_x", "url": "/docs/linux/man/5-selabel_x/", "title": "selabel_x(5)", "description": "selabel_x – userspace SELinux labeling interface and configuration file format for the X Window System contexts backend. This backend is also used to determine the default context for labeling remotely connected X..."}
 {"id": 342349, "section": "5", "name": "selinux_config", "url": "/docs/linux/man/5-selinux_config/", "title": "selinux_config(5)", "description": "config – The SELinux sub-system configuration file."}
 {"id": 342350, "section": "5", "name": "semanage-conf", "url": "/docs/linux/man/5-semanage-conf/", "title": "semanage-conf(5)", "description": "semanage.conf – global configuration file for the SELinux Management library"}
 {"id": 342351, "section": "5", "name": "semanage", "url": "/docs/linux/man/5-semanage/", "title": "semanage(5)", "description": "semanage.conf – global configuration file for the SELinux Management library"}
@@ -47605,33 +47605,33 @@
 {"id": 342364, "section": "5", "name": "seusers", "url": "/docs/linux/man/5-seusers/", "title": "seusers(5)", "description": "seusers – The SELinux GNU/Linux user to SELinux user mapping configuration file"}
 {"id": 342365, "section": "5", "name": "sge_access_list", "url": "/docs/linux/man/5-sge_access_list/", "title": "sge_access_list(5)", "description": "access_list – Grid Engine access list file format"}
 {"id": 342366, "section": "5", "name": "sge_accounting", "url": "/docs/linux/man/5-sge_accounting/", "title": "sge_accounting(5)", "description": "accounting – Grid Engine accounting file format"}
-{"id": 342367, "section": "5", "name": "sge_aliases", "url": "/docs/linux/man/5-sge_aliases/", "title": "sge_aliases(5)", "description": "xxqs_name_sxx_aliases – xxQS_NAMExx path aliases file format"}
+{"id": 342367, "section": "5", "name": "sge_aliases", "url": "/docs/linux/man/5-sge_aliases/", "title": "sge_aliases(5)", "description": "sge_aliases – Grid Engine path aliases file format"}
 {"id": 342368, "section": "5", "name": "sge_bootstrap", "url": "/docs/linux/man/5-sge_bootstrap/", "title": "sge_bootstrap(5)", "description": "bootstrap – Grid Engine bootstrap file"}
 {"id": 342369, "section": "5", "name": "sge_calendar_conf", "url": "/docs/linux/man/5-sge_calendar_conf/", "title": "sge_calendar_conf(5)", "description": "calendar_conf – Grid Engine calendar configuration file format"}
 {"id": 342370, "section": "5", "name": "sge_checkpoint", "url": "/docs/linux/man/5-sge_checkpoint/", "title": "sge_checkpoint(5)", "description": "checkpoint – Grid Engine checkpointing environment configuration file format"}
-{"id": 342371, "section": "5", "name": "sge_ckpt", "url": "/docs/linux/man/5-sge_ckpt/", "title": "sge_ckpt(5)", "description": "xxqs_name_sxx_ckpt – the xxQS_NAMExx checkpointing mechanism and checkpointing support"}
+{"id": 342371, "section": "5", "name": "sge_ckpt", "url": "/docs/linux/man/5-sge_ckpt/", "title": "sge_ckpt(5)", "description": "sge_ckpt – the Grid Engine checkpointing mechanism and checkpointing support"}
 {"id": 342372, "section": "5", "name": "sge_complex", "url": "/docs/linux/man/5-sge_complex/", "title": "sge_complex(5)", "description": "complex – Grid Engine complexes configuration file format"}
-{"id": 342373, "section": "5", "name": "sge_conf", "url": "/docs/linux/man/5-sge_conf/", "title": "sge_conf(5)", "description": "xxqs_name_sxx_conf – xxQS_NAMExx configuration files"}
+{"id": 342373, "section": "5", "name": "sge_conf", "url": "/docs/linux/man/5-sge_conf/", "title": "sge_conf(5)", "description": "sge_conf – Grid Engine configuration files"}
 {"id": 342374, "section": "5", "name": "sge_host_aliases", "url": "/docs/linux/man/5-sge_host_aliases/", "title": "sge_host_aliases(5)", "description": "host_aliases – Grid Engine host aliases file format"}
 {"id": 342375, "section": "5", "name": "sge_host_conf", "url": "/docs/linux/man/5-sge_host_conf/", "title": "sge_host_conf(5)", "description": "host_conf – Grid Engine execution host configuration file format"}
 {"id": 342376, "section": "5", "name": "sge_hostgroup", "url": "/docs/linux/man/5-sge_hostgroup/", "title": "sge_hostgroup(5)", "description": "hostgroup – host group entry file format"}
-{"id": 342377, "section": "5", "name": "sge_pe", "url": "/docs/linux/man/5-sge_pe/", "title": "sge_pe(5)", "description": "xxqs_name_sxx_pe – xxQS_NAMExx parallel environment configuration file format"}
-{"id": 342378, "section": "5", "name": "sge_priority", "url": "/docs/linux/man/5-sge_priority/", "title": "sge_priority(5)", "description": "sge_priority – xxQS_NAMExx job priorities"}
+{"id": 342377, "section": "5", "name": "sge_pe", "url": "/docs/linux/man/5-sge_pe/", "title": "sge_pe(5)", "description": "sge_pe – Grid Engine parallel environment configuration file format"}
+{"id": 342378, "section": "5", "name": "sge_priority", "url": "/docs/linux/man/5-sge_priority/", "title": "sge_priority(5)", "description": "sge_priority – Grid Engine job priorities"}
 {"id": 342379, "section": "5", "name": "sge_project", "url": "/docs/linux/man/5-sge_project/", "title": "sge_project(5)", "description": "project – Grid Engine project entry file format"}
-{"id": 342380, "section": "5", "name": "sge_qstat", "url": "/docs/linux/man/5-sge_qstat/", "title": "sge_qstat(5)", "description": ""}
-{"id": 342381, "section": "5", "name": "sge_qtask", "url": "/docs/linux/man/5-sge_qtask/", "title": "sge_qtask(5)", "description": ""}
+{"id": 342380, "section": "5", "name": "sge_qstat", "url": "/docs/linux/man/5-sge_qstat/", "title": "sge_qstat(5)", "description": "sge_qstat – Grid Engine default qstat file format"}
+{"id": 342381, "section": "5", "name": "sge_qtask", "url": "/docs/linux/man/5-sge_qtask/", "title": "sge_qtask(5)", "description": "qtask – file format of the qtask file."}
 {"id": 342382, "section": "5", "name": "sge_queue_conf", "url": "/docs/linux/man/5-sge_queue_conf/", "title": "sge_queue_conf(5)", "description": "queue_conf – Grid Engine queue configuration file format"}
 {"id": 342383, "section": "5", "name": "sge_reporting", "url": "/docs/linux/man/5-sge_reporting/", "title": "sge_reporting(5)", "description": "reporting – Grid Engine reporting file format"}
-{"id": 342384, "section": "5", "name": "sge_request", "url": "/docs/linux/man/5-sge_request/", "title": "sge_request(5)", "description": "xxqs_name_sxx_request – xxQS_NAMExx default request definition file format"}
-{"id": 342385, "section": "5", "name": "sge_resource_quota", "url": "/docs/linux/man/5-sge_resource_quota/", "title": "sge_resource_quota(5)", "description": "xxqs_name_sxx_resource_quota – xxQS_NAMExx resource quota file format"}
+{"id": 342384, "section": "5", "name": "sge_request", "url": "/docs/linux/man/5-sge_request/", "title": "sge_request(5)", "description": "sge_request – Grid Engine default request definition file format"}
+{"id": 342385, "section": "5", "name": "sge_resource_quota", "url": "/docs/linux/man/5-sge_resource_quota/", "title": "sge_resource_quota(5)", "description": "sge_resource_quota – Grid Engine resource quota file format"}
 {"id": 342386, "section": "5", "name": "sge_sched_conf", "url": "/docs/linux/man/5-sge_sched_conf/", "title": "sge_sched_conf(5)", "description": "sched_conf – Grid Engine default scheduler configuration file"}
-{"id": 342387, "section": "5", "name": "sge_schedule", "url": "/docs/linux/man/5-sge_schedule/", "title": "sge_schedule(5)", "description": "sge_schedule – format of the xxQS_NAMExx schedule file"}
+{"id": 342387, "section": "5", "name": "sge_schedule", "url": "/docs/linux/man/5-sge_schedule/", "title": "sge_schedule(5)", "description": "sge_schedule – format of the Grid Engine schedule file"}
 {"id": 342388, "section": "5", "name": "sge_share_tree", "url": "/docs/linux/man/5-sge_share_tree/", "title": "sge_share_tree(5)", "description": "share_tree – Grid Engine share tree file format"}
-{"id": 342389, "section": "5", "name": "sge_status", "url": "/docs/linux/man/5-sge_status/", "title": "sge_status(5)", "description": "sge_status – xxQS_NAMExx job status values"}
-{"id": 342390, "section": "5", "name": "sge_types", "url": "/docs/linux/man/5-sge_types/", "title": "sge_types(5)", "description": "sge_types – xxQS_NAMExx type descriptions"}
+{"id": 342389, "section": "5", "name": "sge_status", "url": "/docs/linux/man/5-sge_status/", "title": "sge_status(5)", "description": "sge_status – Grid Engine job status values"}
+{"id": 342390, "section": "5", "name": "sge_types", "url": "/docs/linux/man/5-sge_types/", "title": "sge_types(5)", "description": "sge_types – Grid Engine type descriptions"}
 {"id": 342391, "section": "5", "name": "sge_user", "url": "/docs/linux/man/5-sge_user/", "title": "sge_user(5)", "description": "user – Grid Engine user entry file format"}
 {"id": 342392, "section": "5", "name": "sge_usermapping", "url": "/docs/linux/man/5-sge_usermapping/", "title": "sge_usermapping(5)", "description": "usermapping – user mapping entry file format"}
-{"id": 342393, "section": "5", "name": "sgepasswd", "url": "/docs/linux/man/5-sgepasswd/", "title": "sgepasswd(5)", "description": ""}
+{"id": 342393, "section": "5", "name": "sgepasswd", "url": "/docs/linux/man/5-sgepasswd/", "title": "sgepasswd(5)", "description": "sgepasswd – Grid Engine password file format"}
 {"id": 342394, "section": "5", "name": "shadow", "url": "/docs/linux/man/5-shadow/", "title": "shadow(5)", "description": "shadow – shadowed password file"}
 {"id": 342395, "section": "5", "name": "share_tree", "url": "/docs/linux/man/5-share_tree/", "title": "share_tree(5)", "description": "share_tree – xxQS_NAMExx share tree file format"}
 {"id": 342396, "section": "5", "name": "shells", "url": "/docs/linux/man/5-shells/", "title": "shells(5)", "description": "shells – pathnames of valid login shells"}

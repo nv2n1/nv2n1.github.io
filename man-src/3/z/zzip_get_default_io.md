@@ -4,18 +4,18 @@ name: "zzip_get_default_io"
 section: "3"
 letter: "z"
 url: "/docs/linux/man/3-zzip_get_default_io/"
-description: "zzip_init_io, zzip_get_default_io – ..."
+description: "zzip_init_io, zzip_get_default_io – init plugin struct."
 ---
 
-<p>zzip_init_io, zzip_get_default_io &#8211; &#8230;</p>
-<h2>Synopsis</h2>
+<p>zzip_init_io, zzip_get_default_io – init plugin struct.</p> <h2>SYNOPSIS</h2>
 <pre><code>#include &lt;zzip/lib.h&gt;
-int zzip_init_io((zzip_plugin_io_handlers_t io, int flags));
-zzip_plugin_io_t zzip_get_default_io((void));</code></pre>
-<h2>Description</h2>
-<dd>The <code>zzip_get_default_io</code> function returns a zzip_plugin_io_t handle to static defaults wrapping the posix io file functions for actual file access. The returned structure is shared by all threads in the system.</dd>
-<h2>Author</h2>
-<dl>
-<dd>&bull; Guido Draheim &lt;guidod [at] gmx.de&gt; Mike Nordell &lt;tamlin- [at] -algonet-se&gt;</dd></dl>
-<h2>Copyright</h2>
-<p>Copyright (c) 2002,2003 Guido Draheim All rights reserved, use under the restrictions of the Lesser GNU General Public License or alternatively the restrictions of the Mozilla Public License 1.1</p>
+int
+zzip_init_io(zzip_plugin_io_handlers_t io, int flags)
+zzip_plugin_io_t
+zzip_get_default_io(void)</code></pre><h2>DESCRIPTION</h2><p> The <i>zzip_init_io</i> function initializes the users handler struct to default values being the posix io functions in default configured environments.</p>
+<p> <br/> Note that the target io_handlers_t structure should be static or atleast it should be kept during the lifetime of zzip operations.</p>
+<p> <br/> The <i>zzip_get_default_io</i> function returns a zzip_plugin_io_t handle to static defaults wrapping the posix io file functions for actual file access. The returned structure is shared by all threads in the system.</p>
+
+ <h2>AUTHOR</h2><p> 	Guido Draheim &lt;guidod@gmx.de&gt; Mike Nordell &lt;tamlin-@-algonet-se&gt;</p>
+
+ <h2>COPYRIGHT</h2><p> Copyright (c) Guido Draheim, use under copyleft (LGPL,MPL)</p>

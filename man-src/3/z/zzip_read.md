@@ -4,26 +4,18 @@ name: "zzip_read"
 section: "3"
 letter: "z"
 url: "/docs/linux/man/3-zzip_read/"
-description: "zzip_read, zzip_fread - ..."
+description: "zzip_read, zzip_fread – read data."
 ---
 
-zzip_read, zzip_fread - ...
-
-<h2>Synopsis</h2>
-
+<p>zzip_read, zzip_fread – read data.</p> <h2>SYNOPSIS</h2>
 <pre><code>#include &lt;zzip/lib.h&gt;
-zzip_ssize_t zzip_read((ZZIP_FILE * fp, void *buf, zzip_size_t len));
-zzip_size_t zzip_fread((void *ptr, zzip_size_t size, zzip_size_t nmemb, ZZIP_FILE *file));</code></pre>
+zzip_ssize_t
+zzip_read(ZZIP_FILE* fp, void* buf, zzip_size_t len)
+zzip_size_t
+zzip_fread(void* ptr, zzip_size_t size, zzip_size_t nmemb, ZZIP_FILE* file)</code></pre><h2>DESCRIPTION</h2><p> The <i>zzip_read</i> function will <a href="/docs/linux/man/2-read/">read</a>(2) data from a real/zipped file.</p>
+<p> <br/> The <i>zzip_read</i> function is the replacement for <i><a href="/docs/linux/man/2-read/">read</a>(2)</i> will fill the given buffer with bytes from the opened file. It will return the number of bytes read, so if the EOF is encountered you will be prompted with the number of bytes actually read.</p>
+<p> <br/> If the file-handle is wrapping a stat'able file then it will actually just perform a normal <i><a href="/docs/linux/man/2-read/">read</a>(2)</i>-call, otherwise <i>zzip_file_read</i> is called to decompress the data stream and any error is mapped to <i><a href="/docs/linux/man/3-errno/">errno</a>(3)</i>.</p>
 
-<h2>Description</h2>
+ <h2>AUTHOR</h2><p> Guido Draheim &lt;guidod@gmx.de&gt; Tomi Ollila &lt;Tomi.Ollila@iki.fi&gt;</p>
 
-(missing description)
-
-<h2>Author</h2>
-
-<dl><dd>&bull;
-</dd><dd>Guido Draheim &lt;guidod [at] gmx.de&gt; Tomi Ollila &lt;Tomi.Ollila [at] iki.fi&gt;</dd></dl>
-
-<h2>Copyright</h2>
-
-Copyright (c) 1999,2000,2001,2002,2003 Guido Draheim All rights reserved, use under the restrictions of the Lesser GNU General Public License or alternatively the restrictions of the Mozilla Public License 1.1
+ <h2>COPYRIGHT</h2><p> Copyright (c) Guido Draheim, use under copyleft (LGPL,MPL)</p>
