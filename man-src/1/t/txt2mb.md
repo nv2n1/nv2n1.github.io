@@ -8,11 +8,7 @@ url: "/docs/linux/man/1-txt2mb/"
 description: "mb2txt, txt2mb – fcitx table related tools"
 ---
 
-<p> mb2txt, txt2mb &#8211; fcitx table related tools </p>
-<h2>SYNOPSIS</h2>
-<p> <code>mb2txt </code><i>&lt;mbfile&gt;</i> </p>
-<p> <code>txt2mb </code><i>&lt;txtfile&gt;</i></p>
-<h2>DESCRIPTION</h2>
-<p> <code>mb2txt</code> and <code>txt2mb</code> are tools for transform table file between binary format and text format. fcitx can only use binary format. All output of <code>mb2txt</code> and <code>txt2mb</code> will be stdout.</p>
-<h2>SEE ALSO</h2>
-<p> Please see the homepage at <code><a rel="nofollow" href="https://fcitx-im.org/">https://fcitx-im.org/</a></code> </p>
+<p>mb2txt, txt2mb – fcitx table related tools</p> <h2>SYNOPSIS</h2>
+<p>mb2txt &lt;mbfile&gt;</p><p>txt2mb &lt;txtfile&gt;</p><h2>DESCRIPTION</h2>
+<p><b>mb2txt</b> and <b>txt2mb</b> are tools for transform table file between binary format and text format. fcitx can only use binary format. All output of <b>mb2txt</b> and <b>txt2mb</b> will be stdout.</p> <h2>SEE ALSO</h2>
+<p>Please see the homepage at <b>https://fcitx-im.org/</b></p>
