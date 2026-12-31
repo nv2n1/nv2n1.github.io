@@ -7,23 +7,10 @@ url: "/docs/linux/man/3-cmpiargs/"
 description: "CMPIArgs – CMPIArgs class implementation"
 ---
 
-<p>CMPIArgs &#8211; CMPIArgs class implementation</p>
-<h2>Synopsis</h2>
-<h3>Public Attributes</h3>
-<p>int <code>void * hdl</code><br/>
- Opaque pointer to class instance data.<br/>
- <code>CMPIArgsFT</code> * <code>ft</code><br/>
- <i>Pointer to the Args Function Table. </i></p>
-<h2>Methods</h2>
-<p><code>CMPIStatus</code> <code>release</code> (<code>CMPIArgs</code> *args) </p>
-<p> <code>CMPIArgs</code> * <code>clone</code> (<code>CMPIArgs</code> *args, <code>CMPIStatus</code> *rc) </p>
-<p> <code>CMPIStatus</code> <code>addArg</code> (<code>CMPIArgs</code> *args, char *name, <code>CMPIValue</code> *value, <code>CMPIType</code> type) </p>
-<p> <code>CMPIData</code> <code>getArg</code> (<code>CMPIArgs</code> *args, char *name, <code>CMPIStatus</code> *rc) </p>
-<p> <code>CMPIData</code> <code>getArgAt</code> (<code>CMPIArgs</code> *args, unsigned int index, <code>CMPIString</code> **name, <code>CMPIStatus</code> *rc) </p>
-<p> unsigned int <code>getArgCount</code> (<code>CMPIArgs</code> *args, <code>CMPIStatus</code> *rc) </p>
-<h2>Description</h2>
-<p>Native CMPIArgs implementation. </p>
-<p> This is the native CMPIArgs implementation as used for remote providers. It reflects the well-defined interface of a regular CMPIArgs object, however, it works independently from the management broker. </p>
-<p> It is part of a native broker implementation that simulates CMPI data types rather than interacting with the entities in a full-grown CIMOM.</p>
-<h2>See Also</h2>
-<p>Common Manageability Programming Interface (CMPI) &#8211; OpenGroup</p>
+<p>CMPIArgs – CMPIArgs class implementation</p> <h2>SYNOPSIS</h2>
+<h3>Public Attributes</h3><p>int void * hdl Opaque pointer to class instance data. CMPIArgsFT * ft Pointer to the Args Function Table.</p><h2>METHODS</h2><p><b>CMPIStatus</b> <b>release</b> (<b>CMPIArgs</b> *args) <br/> <b>CMPIArgs</b> * <b>clone</b> (<b>CMPIArgs</b> *args, <b>CMPIStatus</b> *rc) <br/> <b>CMPIStatus</b> <b>addArg</b> (<b>CMPIArgs</b> *args, char *name, <b>CMPIValue</b> *value, <b>CMPIType</b> type) <br/> <b>CMPIData</b> <b>getArg</b> (<b>CMPIArgs</b> *args, char *name, <b>CMPIStatus</b> *rc) <br/> <b>CMPIData</b> <b>getArgAt</b> (<b>CMPIArgs</b> *args, unsigned int index, <b>CMPIString</b> **name, <b>CMPIStatus</b> *rc) <br/> unsigned int <b>getArgCount</b> (<b>CMPIArgs</b> *args, <b>CMPIStatus</b> *rc) <br/> <br/>
+</p> <h2>DESCRIPTION</h2>
+<p>Native CMPIArgs implementation.</p>
+<p>This is the native CMPIArgs implementation as used for remote providers. It reflects the well-defined interface of a regular CMPIArgs object, however, it works independently from the management broker.</p>
+<p>It is part of a native broker implementation that simulates CMPI data types rather than interacting with the entities in a full-grown CIMOM.</p> <h2>SEE ALSO</h2>
+<p>Common Manageability Programming Interface (CMPI) - OpenGroup</p>

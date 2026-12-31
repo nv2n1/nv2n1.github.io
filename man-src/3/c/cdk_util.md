@@ -8,199 +8,205 @@ url: "/docs/linux/man/3-cdk_util/"
 description: "cdk_util – Cdk utility functions"
 ---
 
-<p> cdk_util &#8211; Cdk utility functions</p>
-<h2>SYNOPSIS</h2>
-<p> <code>cc</code> [ <i>flag</i> &#8230; ] <i>file</i> &#8230; <code>-lcdk</code> [ <i>library</i> &#8230; ] </p>
-<p> #include &lt;cdk.h&gt; </p>
-<pre><code>
-int CDKgetDirectoryContents(
-    const char *directory,
-    char ***list);
-int CDKreadFile(
-    const char *filename,
-    char ***info);
-void alignxy(
-    WINDOW *window,
-    int *xpos,
-    int *ypos,
-    int boxWidth,
-    int boxHeight);
-chtype *char2Chtype(
-    const char *string,
-    int *length,
-    int *align);
-EDisplayType char2DisplayType(
-    const char *string);
-int checkForLink(
-    const char *line,
-    char *filename);
-char *chtype2String(
-    const chtype *string);
-void deleteCursesWindow(
-    WINDOW *window);
-void eraseCursesWindow(
-    WINDOW *window);
-int getListIndex(
-    CDKSCREEN *screen,
-    const char *title,
-    CDK_CONST char **list,
-    int listSize,
-    boolean numbers);
-char *getString(
-    CDKSCREEN *screen,
-    const char *title,
-    const char *label,
-    const char *init);
-int justifyString(
-    int fieldWidth,
-    int mesglen,
-    int justify);
-int mode2Filetype(
-    mode_t fileMode);
-void moveCursesWindow(
-    WINDOW *window,
-    int xdiff,
-    int ydiff);
-int popupDialog(
-    CDKSCREEN *screen,
-    CDK_CONST char **mesg,
-    int mesgCount,
-    CDK_CONST char **buttons,
-    int buttonCount);
-void popupLabel(
-    CDKSCREEN *win,
-    CDK_CONST char **mesg,
-    int count);
-void popupLabelAttrib(
-    CDKSCREEN *win,
-    CDK_CONST char **mesg,
-    int count,
-    chtype attribute);
-char *selectFile(
-    CDKSCREEN *screen,
-    const char *title);
-int setWidgetDimension(
-    int parentDim,
-    int proposedDim,
-    int adjustment);
-void stripWhiteSpace(
-    EStripType stripType,
-    char *string);
-int viewFile(
-    CDKSCREEN *screen,
-    const char *title,
-    const char *filename,
-    CDK_CONST char **buttons,
-    int buttonCount);
-int viewInfo(
-    CDKSCREEN *screen,
-    const char *title,
-    CDK_CONST char **info,
-    int size,
-    CDK_CONST char **buttons,
-    int buttonCount,
-    boolean interpret);
-</code></pre>
+<p>cdk_util – <i>Cdk</i> utility functions</p> <h2>SYNOPSIS</h2>
+<p>cc [ flag ... ] file ... -lcdk [ library ... ]</p><pre><code>#include &lt;cdk.h&gt;</code></pre><dl> 
+<dt><b>int CDKchdir (</b></dt> 
+<dd> <pre><b>const char *</b><i>directory</i><b>);</b></pre> </dd> 
+<dt><b>int CDKgetDirectoryContents (</b></dt> 
+<dd> <pre><b>const char *</b><i>directory</i><b>,</b>
+<b>char ***</b><i>list</i><b>);</b></pre> </dd> 
+<dt><b>int CDKopenFile (</b></dt> 
+<dd> <pre><b>const char *</b><i>filename</i><b>,</b>
+<b>char *</b><i>mode</i><b>);</b></pre> </dd> 
+<dt><b>int CDKreadFile (</b></dt> 
+<dd> <pre><b>const char *</b><i>filename</i><b>,</b>
+<b>char ***</b><i>info</i><b>);</b></pre> </dd> 
+<dt><b>void alignxy (</b></dt> 
+<dd> <pre><b>WINDOW *</b><i>window</i><b>,</b>
+<b>int *</b><i>xpos</i><b>,</b>
+<b>int *</b><i>ypos</i><b>,</b>
+<b>int </b><i>boxWidth</i><b>,</b>
+<b>int </b><i>boxHeight</i><b>);</b></pre> </dd> 
+<dt><b>chtype *char2Chtype (</b></dt> 
+<dd> <pre><b>const char *</b><i>string</i><b>,</b>
+<b>int *</b><i>length</i><b>,</b>
+<b>int *</b><i>align</i><b>);</b></pre> </dd> 
+<dt><b>EDisplayType char2DisplayType (</b></dt> 
+<dd> <pre><b>const char *</b><i>string</i><b>);</b></pre> </dd> 
+<dt><b>int checkForLink (</b></dt> 
+<dd> <pre><b>const char *</b><i>line</i><b>,</b>
+<b>char *</b><i>filename</i><b>);</b></pre> </dd> 
+<dt><b>char *chtype2String (</b></dt> 
+<dd> <pre><b>const chtype *</b><i>string</i><b>);</b></pre> </dd> 
+<dt><b>void deleteCursesWindow (</b></dt> 
+<dd> <pre><b>WINDOW *</b><i>window</i><b>);</b></pre> </dd> 
+<dt><b>void enableCursesMarkup (</b></dt> 
+<dd> <pre><b>boolean</b><i>flag</i><b>);</b></pre> </dd> 
+<dt><b>void eraseCursesWindow (</b></dt> 
+<dd> <pre><b>WINDOW *</b><i>window</i><b>);</b></pre> </dd> 
+<dt><b>int getListIndex (</b></dt> 
+<dd> <pre><b>CDKSCREEN *</b><i>screen</i><b>,</b>
+<b>const char *</b><i>title</i><b>,</b>
+<b>CDK_CONST char **</b><i>list</i><b>,</b>
+<b>int </b><i>listSize</i><b>,</b>
+<b>boolean </b><i>numbers</i><b>);</b></pre> </dd> 
+<dt><b>char *getString (</b></dt> 
+<dd> <pre><b>CDKSCREEN *</b><i>screen</i><b>,</b>
+<b>const char *</b><i>title</i><b>,</b>
+<b>const char *</b><i>label</i><b>,</b>
+<b>const char *</b><i>init</i><b>);</b></pre> </dd> 
+<dt><b>int justifyString (</b></dt> 
+<dd> <pre><b>int </b><i>fieldWidth</i><b>,</b>
+<b>int </b><i>mesglen</i><b>,</b>
+<b>int </b><i>justify</i><b>);</b></pre> </dd> 
+<dt><b>int mode2Filetype (</b></dt> 
+<dd> <pre><b>mode_t </b><i>fileMode</i><b>);</b></pre> </dd> 
+<dt><b>void moveCursesWindow (</b></dt> 
+<dd> <pre><b>WINDOW *</b><i>window</i><b>,</b>
+<b>int </b><i>xdiff</i><b>,</b>
+<b>int </b><i>ydiff</i><b>);</b></pre> </dd> 
+<dt><b>int popupDialog (</b></dt> 
+<dd> <pre><b>CDKSCREEN *</b><i>screen</i><b>,</b>
+<b>CDK_CONST char **</b><i>mesg</i><b>,</b>
+<b>int </b><i>mesgCount</i><b>,</b>
+<b>CDK_CONST char **</b><i>buttons</i><b>,</b>
+<b>int </b><i>buttonCount</i><b>);</b></pre> </dd> 
+<dt><b>void popupLabel (</b></dt> 
+<dd> <pre><b>CDKSCREEN *</b><i>win</i><b>,</b>
+<b>CDK_CONST char **</b><i>mesg</i><b>,</b>
+<b>int </b><i>count</i><b>);</b></pre> </dd> 
+<dt><b>void popupLabelAttrib (</b></dt> 
+<dd> <pre><b>CDKSCREEN *</b><i>win</i><b>,</b>
+<b>CDK_CONST char **</b><i>mesg</i><b>,</b>
+<b>int </b><i>count</i><b>,</b>
+<b>chtype </b><i>attribute</i><b>);</b></pre> </dd> 
+<dt><b>char *selectFile (</b></dt> 
+<dd> <pre><b>CDKSCREEN *</b><i>screen</i><b>,</b>
+<b>const char *</b><i>title</i><b>);</b></pre> </dd> 
+<dt><b>int setWidgetDimension (</b></dt> 
+<dd> <pre><b>int </b><i>parentDim</i><b>,</b>
+<b>int </b><i>proposedDim</i><b>,</b>
+<b>int </b><i>adjustment</i><b>);</b></pre> </dd> 
+<dt><b>void stripWhiteSpace (</b></dt> 
+<dd> <pre><b>EStripType </b><i>stripType</i><b>,</b>
+<b>char *</b><i>string</i><b>);</b></pre> </dd> 
+<dt><b>int viewFile (</b></dt> 
+<dd> <pre><b>CDKSCREEN *</b><i>screen</i><b>,</b>
+<b>const char *</b><i>title</i><b>,</b>
+<b>const char *</b><i>filename</i><b>,</b>
+<b>CDK_CONST char **</b><i>buttons</i><b>,</b>
+<b>int </b><i>buttonCount</i><b>);</b></pre> </dd> 
+<dt><b>int viewInfo (</b></dt> 
+<dd> <pre><b>CDKSCREEN *</b><i>screen</i><b>,</b>
+<b>const char *</b><i>title</i><b>,</b>
+<b>CDK_CONST char **</b><i>info</i><b>,</b>
+<b>int </b><i>size</i><b>,</b>
+<b>CDK_CONST char **</b><i>buttons</i><b>,</b>
+<b>int </b><i>buttonCount</i><b>,</b>
+<b>boolean </b><i>interpret</i><b>);</b></pre> </dd>
+</dl><h2>DESCRIPTION</h2>
+<p>These are utility functions that one may use to initialize, build or customize widgets.</p> <h2>AVAILABLE FUNCTIONS</h2>
+<dl> 
+<dt><b>CDKchdir</b></dt> 
+<dd>Change working directory to the given path, possibly expanding tilde (~) and wildcards (*). It returns zero on success.</dd> 
+<dt><b>CDKgetDirectoryContents</b></dt> 
+<dd>opens and reads the contents of the given directory, filling the array <b>list</b> with the sorted contents of the directory. If the directory cannot be opened then it returns a value of -1.</dd> 
+<dt><b>CDKopenFile</b></dt> 
+<dd>Open the file, possibly expanding tilde (~) and wildcards (*). It returns a <b>FILE</b> pointer.</dd> 
+<dt><b>CDKreadFile</b></dt> 
+<dd>Read the file <i>filename</i>, load the contents into a dynamically allocated array, storing its address via <i>info</i>. It returns the number of lines read if the file could be opened, -1 otherwise.</dd> 
+<dt><b>alignxy</b></dt> 
+<dd>Aligns a box on the given <i>window</i> with the height and width given. See cdk_position (3) for the interpretation of the <i>xpos</i>, <i>ypos</i>, <i>boxWidth</i> and <i>boxHeight</i>, parameters.</dd> 
+<dt><b>char2Chtype</b></dt> 
+<dd>Translate a character <i>string</i> with embedded HTML-like format markers (e.g., “&lt;/X/Y&gt;Blah Blah”) to a null-terminated array of chtype's.</dd>
+</dl> <ul> <li>The length of the array is stored via the <i>length</i> parameter.</li> <li>The <b>align</b> parameter contains justification information (LEFT, CENTER, RIGHT).</li>
+</ul>
+<dl> 
+ 
+<dd>The caller is responsible for freeing the result.</dd>
+<dd>See <b><a href="/docs/linux/man/3-cdk_display/">cdk_display</a></b>(3) for details on formatting.</dd></dl>
+<dl> 
+<dt><b>char2DisplayType</b></dt> 
+<dd>Lookup the given name in <i>string</i> and return the equivalent display type. See also <b><a href="/docs/linux/man/3-cdk_display/">cdk_display</a></b>(3).</dd> 
+<dt><b>checkForLink</b></dt> 
+<dd>Check if the given <i>line</i> is of the form</dd>
 </dl>
-<h2>DESCRIPTION</h2>
-<p> These are utility functions that one may use to initialize, build or customize widgets.</p>
-<h2>AVAILABLE FUNCTIONS</h2>
-<dl>
-<dt><code>CDKgetDirectoryContents</code></dt>
-<dd> opens and reads the contents of the given directory, filling the array <code>list</code> with the sorted contents of the directory. If the directory cannot be opened then it returns a value of -1.</dd>
-<dt><code>CDKreadFile</code></dt>
-<dd> Read the file <i>filename</i>, load the contents into a dynamically allocated array, storing its address via <i>info</i>. It returns the number of lines read if the file could be opened, -1 otherwise.</dd>
-<dt><code>alignxy</code></dt>
-<dd> Aligns a box on the given <i>window</i> with the height and width given. See cdk_position (3) for the interpretation of the <i>xpos</i>, <i>ypos</i>, <i>boxWidth</i> and <i>boxHeight</i>, parameters.</dd>
-<dt><code>char2Chtype</code></dt>
-<dd> Translate a character <i>string</i> with embedded format markers (e.g., &quot;&lt;/X/Y&gt;Blah Blah&quot;) to a null-terminated array of chtype&#8217;s. The length of the array is stored via the <i>length</i> parameter. The <code>align</code> parameter contains justification information (LEFT, CENTER, RIGHT). The caller is responsible for freeing the result.</dd>
-<dt><code>char2DisplayType</code></dt>
-<dd> Lookup the given name in <i>string</i> and return the equivalent display type. See also cdk_display (3).</dd>
-<dt><code>checkForLink</code></dt>
-<dd> Check if the given <i>line</i> is of the form</dd>
-<dl>
-<dd> &lt;F=<i>filename</i>&gt;</dd></dl>
-<dd> If so, extract the filename from the line, storing it in the <i>filename</i> buffer (which must hold at least CDK_PATHMAX characters). Return nonzero if a filename is extracted.</dd>
-<dt><code>chtype2String</code></dt>
-<dd> Extract the characters and formatting information from a null-terminated array of chtype&#8217;s <i>string</i>. A dynamically allocated string is returned.</dd>
-<dt><code>deleteCursesWindow</code></dt>
-<dd> Safely delete a given window, i.e., first check if the <i>window</i> parameter is nonnull.</dd>
-<dt><code>eraseCursesWindow</code></dt>
-<dd> Safely erase a given window, i.e., first check if the <i>window</i> parameter is nonnull.</dd>
-<dt><code>getListIndex</code></dt>
-<dd> Display a scrollable list of strings in a dialog, allow the user to select one. Return the index in the list of the value selected. The <i>list</i> parameter contains the strings to display; there are <i>listSize</i> strings in the list. If <i>numbers</i> is true, the displayed list items will be numbered.</dd>
-<dt><code>getString</code></dt>
-<dd> pops up an entry widget with a title supplied by the value of the <code>title</code> parameter, a label supplied by the <code>label</code> parameter, and an initial value supplied by the <code>initialValue</code> parameter. It returns a pointer to the value typed in or NULL if the widget was exited early.</dd>
-<dt><code>justifyString</code></dt>
-<dd> Given a string length <i>mesglen</i>, the available field width <i>fieldWidth</i> and a justification type <i>justify</i>, return the number of characters by which to shift the string.</dd>
-<dt><code>mode2Filetype</code></dt>
-<dd> Given a file protection mode <i>fileMode</i>, return ignoring the file-type bits, i.e., ignoring the corresponding permissions data.</dd>
-<dt><code>moveCursesWindow</code></dt>
-<dd> Move a given <i>window</i> by the amounts in <i>xdiff</i> and <i>ydiff</i>.</dd>
-<dt><code>popupDialog</code></dt>
-<dd> creates a quick pop-up dialog box. Pass in the message in the <code>mesg</code> parameter, the size of the message in the <code>mesgCount</code> parameter, the button labels in the <code>buttons</code> parameter and the number of buttons in the <code>buttonCount</code> parameter. The dialog box will be centered on the screen.</dd>
-<dt><code>popupLabel</code></dt>
-<dd> creates a quick pop-up label widget. The message and the size of the message are passed in via the <code>mesg</code> and <code>count</code> parameters respectively. The label widget waits until the user hits a character and is centered on the screen.</dd>
-<dt><code>popupLabelAttrib</code></dt>
-<dd> Display a simple dialog with a list of <i>count</i> message strings <i>mesg</i>. Use the given <i>attribute</i> for the background of the dialog.</dd>
-<dt><code>selectFile</code></dt>
-<dd> Display a file-selection dialog. Return the selected filename, or null if none is selected. The caller should free the return-value.</dd>
-<dt><code>setWidgetDimension</code></dt>
-<dd> This is a helper function used to set the height/width of a widget:</dd>
-<dl>
-<dl>
-<dt>&#8211;</dt>
-<dd> If the proposed dimension <i>proposedDim</i> is FULL or zero, the return value will be <i>parentDim</i>.</dd>
-<dt>&#8211;</dt>
-<dd> If the proposed dimension <i>proposedDim</i> is positive,</dd>
-<dl>
-<dl>
-<dt>&#8211;</dt>
-<dd> and it is larger than <i>parentDim</i>, return <i>proposedDim</i>,</dd>
-<dt>&#8211;</dt>
-<dd> otherwise return <i>proposedDim</i> plus <i>adjustment</i>.</dd></dl>
+<p>&lt;F=<i>filename</i>&gt;</p>
+<dl> 
+ 
+<dd>If so, extract the filename from the line, storing it in the <i>filename</i> buffer (which must hold at least CDK_PATHMAX characters). Return nonzero if a filename is extracted.</dd>
 </dl>
-<dt>&#8211;</dt>
-<dd> If the proposed dimension <i>proposedDim</i> is negative, the return value will be <i>parentDim</i> plus <i>proposedDim</i>.</dd>
-<dt>&#8211;</dt>
-<dd> Otherwise, the return value will be <i>proposedDim</i>.</dd></dl>
+<dl> 
+<dt><b>chtype2String</b></dt> 
+<dd>Extract the characters and formatting information from a null-terminated array of chtype's <i>string</i>. A dynamically allocated string is returned.</dd>
+<dd>See <b><a href="/docs/linux/man/3-cdk_display/">cdk_display</a></b>(3) for details on Cdk's formatting.</dd> 
+ 
+<dd>In addition, this function supports a feature needed to represent multi-line title strings returned by <b>getCdkTitle</b> (see <b><a href="/docs/linux/man/3-cdk_objs/">cdk_objs</a></b>(3)). Each newline separating lines in the title is represented by “&lt;#10&gt;” to allow Cdk to display the string in a text field.</dd></dl>
+<dl> 
+<dt><b>deleteCursesWindow</b></dt> 
+<dd>Safely delete a given window, i.e., first check if the <i>window</i> parameter is nonnull.</dd> 
+<dt><b>enableCursesMarkup</b></dt> 
+<dd>Normally Cdk checks for HTML-like markup in character strings which it translates to curses strings with <b>char2Chtype</b>. Use this function to disable the feature temporarily.</dd> 
+<dt><b>eraseCursesWindow</b></dt> 
+<dd>Safely erase a given window, i.e., first check if the <i>window</i> parameter is nonnull.</dd> 
+<dt><b>getListIndex</b></dt> 
+<dd>Display a scrollable list of strings in a dialog, allow the user to select one. Return the index in the list of the value selected.</dd>
+</dl> <ul> <li>The <i>list</i> parameter contains the strings to display; there are <i>listSize</i> strings in the list.</li> <li>If <i>numbers</i> is true, the displayed list items will be numbered.</li>
+</ul> <dl> 
+<dt><b>getString</b></dt> 
+<dd>pops up an entry widget with</dd>
+</dl> <ul> <li>a title supplied by the value of the <b>title</b> parameter,</li> <li>a label supplied by the <b>label</b> parameter, and</li> <li>an initial value supplied by the <b>initialValue</b> parameter.</li>
+</ul> <dl> 
+ 
+<dd>It returns a pointer to the value typed in or NULL if the widget was exited early.</dd>
 </dl>
-<dt><code>stripWhiteSpace</code></dt>
-<dd> Strip whitespace from the front and/or back of the given <i>string</i>. The <i>stripType</i> parameter controls the type of stripping done: vFRONT, vBACK or vBOTH.</dd>
-<dt><code>viewFile</code></dt>
-<dd> Read the file specified by <i>filename</i> and display it in a CDKVIEWER window. The <i>title</i>, <i>buttons</i> and <i>buttonCount</i> are applied to the CDKVIEWER window. The viewer shows the contents of the file supplied by the <code>filename</code> value. The buttons on the file viewer are supplied by the <code>buttons</code> parameter. It returns the index of the button selected, or -1 if the file does not exist or if the widget was exited early.</dd></dl>
-<p> <center></p>
-<table BORDER>
-<tr VALIGN=top>
-<td><code>Strip_Type</code></td>
-<td>Result
-</td>
-</tr>
-<tr VALIGN=top>
-<td COLSPAN=2>
-<hr>
-<hr>
-</td>
-</tr>
-<tr VALIGN=top>
-<td>vFRONT</td>
-<td> This tells the function to remove all of the white space from the front of the given string.
-</td>
-</tr>
-<tr VALIGN=top>
-<td>vBACK</td>
-<td> This tells the function to remove all of the white space from the back of the given string.
-</td>
-</tr>
-<tr VALIGN=top>
-<td>vBOTH</td>
-<td> This tells the function to remove all of the white space from both the front and the back of the given string.
-</td>
-</tr>
+<dl> 
+<dt><b>justifyString</b></dt> 
+<dd>Given a string length <i>mesglen</i>, the available field width <i>fieldWidth</i> and a justification type <i>justify</i>, return the number of characters by which to shift the string.</dd> 
+<dt><b>mode2Filetype</b></dt> 
+<dd>Given a file protection mode <i>fileMode</i>, return ignoring the file-type bits, i.e., ignoring the corresponding permissions data.</dd> 
+<dt><b>moveCursesWindow</b></dt> 
+<dd>Move a given <i>window</i> by the amounts in <i>xdiff</i> and <i>ydiff</i>.</dd> 
+<dt><b>popupDialog</b></dt> 
+<dd>creates a quick pop-up dialog box. Pass in</dd>
+</dl> <ul> <li>the message in the <b>mesg</b> parameter,</li> <li>the size of the message in the <b>mesgCount</b> parameter,</li> <li>the button labels in the <b>buttons</b> parameter and</li> <li>the number of buttons in the <b>buttonCount</b> parameter.</li>
+</ul> <dl> 
+ 
+<dd>The dialog box will be centered on the screen.</dd>
+</dl>
+<dl> 
+<dt><b>popupLabel</b></dt> 
+<dd>creates a quick pop-up label widget.</dd>
+<dd>The message and the size of the message are passed in via the <b>mesg</b> and <b>count</b> parameters respectively.</dd> 
+ 
+<dd>The label widget waits until the user hits a character and is centered on the screen.</dd></dl>
+<dl> 
+<dt><b>popupLabelAttrib</b></dt> 
+<dd>Display a simple dialog with a list of <i>count</i> message strings <i>mesg</i>. Use the given <i>attribute</i> for the background of the dialog.</dd> 
+<dt><b>selectFile</b></dt> 
+<dd>Display a file-selection dialog. Return the selected filename, or null if none is selected. The caller should free the return-value.</dd> 
+<dt><b>setWidgetDimension</b></dt> 
+<dd>This is a helper function used to set the height/width of a widget:</dd>
+</dl> <ul> <li>If the proposed dimension <i>proposedDim</i> is FULL or zero, the return value will be <i>parentDim</i>.</li> <li>If the proposed dimension <i>proposedDim</i> is positive,</li>
+</ul> <ul> <li>and it is larger than <i>parentDim</i>, return <i>proposedDim</i>,</li> <li>otherwise return <i>proposedDim</i> plus <i>adjustment</i>.</li>
+</ul> <ul> <li>If the proposed dimension <i>proposedDim</i> is negative, the return value will be <i>parentDim</i> plus <i>proposedDim</i>.</li> <li>Otherwise, the return value will be <i>proposedDim</i>.</li>
+</ul> <dl> 
+<dt><b>stripWhiteSpace</b></dt> 
+<dd>Strip whitespace from the front and/or back of the given <i>string</i>.</dd>
+<dd>The <i>stripType</i> parameter controls the type of stripping done: vFRONT, vBACK or vBOTH.</dd></dl>
+<dl> 
+<dt><b>viewFile</b></dt> 
+<dd>Read the file specified by <i>filename</i> and display it in a CDKVIEWER window. The <i>title</i>, <i>buttons</i> and <i>buttonCount</i> are applied to the CDKVIEWER window.</dd>
+</dl> <ul> <li>The viewer shows the contents of the file supplied by the <b>filename</b> value.</li> <li>The buttons on the file viewer are supplied by the <b>buttons</b> parameter.</li>
+</ul> <dl> 
+ 
+<dd>It returns the index of the button selected, or -1 if the file does not exist or if the widget was exited early.</dd>
+</dl>
+
+<table border="1" style="border-style: solid;"> <tr style="border-bottom-style: double;"> <td><b>Strip_Type</b></td> <td>Result</td> </tr> <tr> <td>vFRONT</td> <td>This tells the function to remove all of the white space from the front of the given string.</td> </tr> <tr> <td>vBACK</td> <td>This tells the function to remove all of the white space from the back of the given string.</td> </tr> <tr> <td>vBOTH</td> <td>This tells the function to remove all of the white space from both the front and the back of the given string.</td> </tr>
 </table>
-<p></center></p>
-<dl>
-<dt><code>viewInfo</code></dt>
-<dd> Display the list of strings in <i>info</i> in a CDKVIEWER window. The number of strings is given by <i>size</i>. The <i>title</i>, <i>buttons</i> and <i>buttonCount</i> are applied to the CDKVIEWER window.</dd></dl>
-<h2>SEE ALSO</h2>
-<p> cdk_dialog (3), cdk_display (3), cdk_position (3), cdk_misc (3). </p>
+<dl> 
+<dt><b>viewInfo</b></dt> 
+<dd>Display the list of strings in <i>info</i> in a CDKVIEWER window. The number of strings is given by <i>size</i>. The <i>title</i>, <i>buttons</i> and <i>buttonCount</i> are applied to the CDKVIEWER window.</dd>
+</dl> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/3-cdk_dialog/">cdk_dialog</a></b>(3), <b><a href="/docs/linux/man/3-cdk_display/">cdk_display</a></b>(3), <b><a href="/docs/linux/man/3-cdk_misc/">cdk_misc</a></b>(3), <b><a href="/docs/linux/man/3-cdk_objs/">cdk_objs</a></b>(3), <b><a href="/docs/linux/man/3-cdk_position/">cdk_position</a></b>(3).</p>
