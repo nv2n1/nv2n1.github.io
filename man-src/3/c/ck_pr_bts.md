@@ -5,18 +5,25 @@ name: "ck_pr_bts"
 section: "3"
 letter: "c"
 url: "/docs/linux/man/3-ck_pr_bts/"
-description: "ck_pr_bts_ptr ck_pr_bts_uint ck_pr_bts_int ck_pr_bts_64 ck_pr_bts_32 ck_pr_bts_16 – atomic bit test-and-set operations"
+description: "ck_pr_bts_ptr, ck_pr_bts_uint, ck_pr_bts_int, ck_pr_bts_64, ck_pr_bts_32, ck_pr_bts_16 – atomic bit test-and-set operations"
 ---
 
-<p> <code>ck_pr_bts_ptr</code> <code>ck_pr_bts_uint</code> <code>ck_pr_bts_int</code> <code>ck_pr_bts_64</code> <code>ck_pr_bts_32</code> <code>ck_pr_bts_16</code> &#8211; atomic bit test-and-set operations</p>
-<h2>LIBRARY</h2>
-<p> Concurrency Kit (libck, -lck)</p>
-<h2>SYNOPSIS</h2>
-<p> In ck_pr.h Ft bool Fn ck_pr_bts_ptr void *target unsigned int bit_index Ft bool Fn ck_pr_bts_uint uint *target unsigned int bit_index Ft bool Fn ck_pr_bts_int int *target unsigned int bit_index Ft bool Fn ck_pr_bts_64 uint64_t *target unsigned int bit_index Ft bool Fn ck_pr_bts_32 uint32_t *target unsigned int bit_index Ft bool Fn ck_pr_bts_16 uint16_t *target unsigned int bit_index</p>
-<h2>DESCRIPTION</h2>
-<p> The Fn ck_pr_bts 3 family of functions atomically fetch the value of the bit in Fa target at index Fa bit_index and set that bit to 1.</p>
-<h2>RETURN VALUES</h2>
-<p> This family of functions returns the original value of the bit at offset Fa bit_index that is in the value pointed to by Fa target .</p>
-<h2>SEE ALSO</h2>
-<p> ck_pr_fence_load3, ck_pr_fence_load_depends3, ck_pr_fence_store3, ck_pr_fence_memory3, ck_pr_load3, ck_pr_store3, ck_pr_fas3, ck_pr_faa3, ck_pr_inc3, ck_pr_dec3, ck_pr_neg3, ck_pr_not3, ck_pr_sub3, ck_pr_and3, ck_pr_or3, ck_pr_xor3, ck_pr_add3, ck_pr_btc3, ck_pr_btr3, ck_pr_cas3 </p>
-<p> Additional information available at <a rel="nofollow" href="http://concurrencykit.org/">http://concurrencykit.org/</a> </p>
+<p><code>ck_pr_bts_ptr</code>, <code>ck_pr_bts_uint</code>, <code>ck_pr_bts_int</code>, <code>ck_pr_bts_64</code>, <code>ck_pr_bts_32</code>, <code>ck_pr_bts_16</code> – atomic bit test-and-set operations</p> <h2>LIBRARY</h2>
+<p>Concurrency Kit (libck, -lck)</p> <h2>SYNOPSIS</h2>
+<pre><code>#include &lt;ck_pr.h&gt;
+bool
+ck_pr_bts_ptr(void *target, unsigned int bit_index);
+bool
+ck_pr_bts_uint(uint *target, unsigned int bit_index);
+bool
+ck_pr_bts_int(int *target, unsigned int bit_index);
+bool
+ck_pr_bts_64(uint64_t *target, unsigned int bit_index);
+bool
+ck_pr_bts_32(uint32_t *target, unsigned int bit_index);
+bool
+ck_pr_bts_16(uint16_t *target, unsigned int bit_index);</code></pre><h2>DESCRIPTION</h2>
+<p>The <code>ck_pr_bts</code>(<var>3</var>) family of functions atomically fetch the value of the bit in <var>target</var> at index <var>bit_index</var> and set that bit to 1.</p> <h2>RETURN VALUES</h2>
+<p>This family of functions returns the original value of the bit at offset <var>bit_index</var> that is in the value pointed to by <var>target</var>.</p> <h2>SEE ALSO</h2>
+<p><a href="/docs/linux/man/3-ck_pr_fence_load/">ck_pr_fence_load</a>(3), <a href="/docs/linux/man/3-ck_pr_fence_load_depends/">ck_pr_fence_load_depends</a>(3), <a href="/docs/linux/man/3-ck_pr_fence_store/">ck_pr_fence_store</a>(3), <a href="/docs/linux/man/3-ck_pr_fence_memory/">ck_pr_fence_memory</a>(3), <a href="/docs/linux/man/3-ck_pr_load/">ck_pr_load</a>(3), <a href="/docs/linux/man/3-ck_pr_store/">ck_pr_store</a>(3), <a href="/docs/linux/man/3-ck_pr_fas/">ck_pr_fas</a>(3), <a href="/docs/linux/man/3-ck_pr_faa/">ck_pr_faa</a>(3), <a href="/docs/linux/man/3-ck_pr_inc/">ck_pr_inc</a>(3), <a href="/docs/linux/man/3-ck_pr_dec/">ck_pr_dec</a>(3), <a href="/docs/linux/man/3-ck_pr_neg/">ck_pr_neg</a>(3), <a href="/docs/linux/man/3-ck_pr_not/">ck_pr_not</a>(3), <a href="/docs/linux/man/3-ck_pr_sub/">ck_pr_sub</a>(3), <a href="/docs/linux/man/3-ck_pr_and/">ck_pr_and</a>(3), <a href="/docs/linux/man/3-ck_pr_or/">ck_pr_or</a>(3), <a href="/docs/linux/man/3-ck_pr_xor/">ck_pr_xor</a>(3), <a href="/docs/linux/man/3-ck_pr_add/">ck_pr_add</a>(3), <a href="/docs/linux/man/3-ck_pr_btc/">ck_pr_btc</a>(3), <a href="/docs/linux/man/3-ck_pr_btr/">ck_pr_btr</a>(3), <a href="/docs/linux/man/3-ck_pr_cas/">ck_pr_cas</a>(3)</p>
+<p>Additional information available at http://concurrencykit.org/</p>

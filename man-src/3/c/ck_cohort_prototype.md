@@ -7,20 +7,12 @@ url: "/docs/linux/man/3-ck_cohort_prototype/"
 description: "CK_COHORT_PROTOTYPE – define cohort type with specified lock types"
 ---
 
-<p><code>CK_COHORT_PROTOTYPE</code> &#8211; define cohort type with specified lock types</p>
-<h2>Library</h2>
-<p>Concurrency Kit (libck, -lck)</p>
-<h2>Synopsis</h2>
-<p>In ck_cohort.h Fn CK_COHORT_PROTOTYPE COHORT_NAME cohort_name TYPE global_lock_method LOCK_FXN global_unlock_method LOCK_FXN local_lock_method LOCK_FXN local_unlock_method</p>
-<h2>Description</h2>
-<p>The ck_cohort.h header file does not define any cohort types. Instead, the user must use the CK_COHORT_PROTOTYPE or CK_COHORT_TRYLOCK_PROTOTYPE3 macros to define any types they want to use. They must use CK_COHORT_TRYLOCK_PROTOTYPE if they want their cohort type to support trylock operations. The CK_COHORT_PROTOTYPE macro takes the following arguments: </p>
-<p> Fa cohort_name : An identifier used for this cohort type. This will have to be passed to each of the other CK_COHORT macros.<br/>
- Fa global_lock_method : The method that should be called to acquire the global lock<br/>
- Fa global_unlock_method : The method that should be called to relinquish the global lock<br/>
- Fa local_lock_method : The method that should be called to acquire the local lock<br/>
- Fa local_unlock_method : The method that should be called to relinquish the local lock </p>
-<p> Instances of the defined cohort type can be declared as: </p>
-<p>&nbsp;CK_COHORT_INSTANCE(cohort_name)&nbsp;cohort;</p>
-<h2>See Also</h2>
-<p>ck_cohort3, CK_COHORT_TRYLOCK_PROTOTYPE3, CK_COHORT_INSTANCE3, CK_COHORT_INITIALIZER3, CK_COHORT_INIT3, CK_COHORT_LOCK3, CK_COHORT_UNLOCK3, CK_COHORT_LOCKED3, CK_COHORT_TRYLOCK3, </p>
-<p> Additional information available at <a rel="nofollow" href="http://concurrencykit.org/">http://concurrencykit.org/</a></p>
+<p><code>CK_COHORT_PROTOTYPE</code> – define cohort type with specified lock types</p> <h2>LIBRARY</h2>
+<p>Concurrency Kit (libck, -lck)</p> <h2>SYNOPSIS</h2>
+<pre><code>#include &lt;ck_cohort.h&gt;
+CK_COHORT_PROTOTYPE(COHORT_NAME cohort_name, TYPE global_lock_method, LOCK_FXN global_unlock_method, LOCK_FXN local_lock_method, LOCK_FXN local_unlock_method);</code></pre><h2>DESCRIPTION</h2>
+<p>The ck_cohort.h header file does not define any cohort types. Instead, the user must use the CK_COHORT_PROTOTYPE or <a href="/docs/linux/man/3-ck_cohort_trylock_prototype/">CK_COHORT_TRYLOCK_PROTOTYPE</a>(3) macros to define any types they want to use. They must use CK_COHORT_TRYLOCK_PROTOTYPE if they want their cohort type to support trylock operations. The CK_COHORT_PROTOTYPE macro takes the following arguments:</p>
+<p><var>cohort_name</var> : An identifier used for this cohort type. This will have to be passed to each of the other CK_COHORT macros. <br/> <var>global_lock_method</var> : The method that should be called to acquire the global lock <br/> <var>global_unlock_method</var> : The method that should be called to relinquish the global lock <br/> <var>local_lock_method</var> : The method that should be called to acquire the local lock <br/> <var>local_unlock_method</var> : The method that should be called to relinquish the local lock</p>
+<p>Instances of the defined cohort type can be declared as: <br/> CK_COHORT_INSTANCE(cohort_name) cohort;</p> <h2>SEE ALSO</h2>
+<p><a href="/docs/linux/man/3-ck_cohort/">ck_cohort</a>(3), <a href="/docs/linux/man/3-ck_cohort_trylock_prototype/">CK_COHORT_TRYLOCK_PROTOTYPE</a>(3), <a href="/docs/linux/man/3-ck_cohort_instance/">CK_COHORT_INSTANCE</a>(3), CK_COHORT_INITIALIZER(3), <a href="/docs/linux/man/3-ck_cohort_init/">CK_COHORT_INIT</a>(3), <a href="/docs/linux/man/3-ck_cohort_lock/">CK_COHORT_LOCK</a>(3), <a href="/docs/linux/man/3-ck_cohort_unlock/">CK_COHORT_UNLOCK</a>(3), CK_COHORT_LOCKED(3), <a href="/docs/linux/man/3-ck_cohort_trylock/">CK_COHORT_TRYLOCK</a>(3),</p>
+<p>Additional information available at http://concurrencykit.org/</p>

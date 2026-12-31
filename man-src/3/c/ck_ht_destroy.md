@@ -8,19 +8,16 @@ url: "/docs/linux/man/3-ck_ht_destroy/"
 description: "ck_ht_destroy – immediately destroy a hash table"
 ---
 
-<p> <code>ck_ht_destroy</code> &#8211; immediately destroy a hash table</p>
-<h2>LIBRARY</h2>
-<p> Concurrency Kit (libck, -lck)</p>
-<h2>SYNOPSIS</h2>
-<p> In ck_ht.h Ft void Fn ck_ht_destroy ck_ht_t *ht</p>
-<h2>DESCRIPTION</h2>
-<p> The Fn ck_ht_destroy function will request that the underlying allocator, as specified by the ck_ht_init3 function, immediately destroy the object pointed to by the Fa ht argument. </p>
-<p> The user must guarantee that no threads are accessing the object pointed to by Fa ht when Fn ck_ht_destroy is called.</p>
-<h2>RETURN VALUES</h2>
-<p> Fn ck_ht_destroy has no return value.</p>
-<h2>ERRORS</h2>
+<p><code>ck_ht_destroy</code> – immediately destroy a hash table</p> <h2>LIBRARY</h2>
+<p>Concurrency Kit (libck, -lck)</p> <h2>SYNOPSIS</h2>
+<pre><code>#include &lt;ck_ht.h&gt;
+void
+ck_ht_destroy(ck_ht_t *ht);</code></pre><h2>DESCRIPTION</h2>
+<p>The <code>ck_ht_destroy</code>() function will request that the underlying allocator, as specified by the <a href="/docs/linux/man/3-ck_ht_init/">ck_ht_init</a>(3) function, immediately destroy the object pointed to by the <var>ht</var> argument.</p>
+<p>The user must guarantee that no threads are accessing the object pointed to by <var>ht</var> when <code>ck_ht_destroy</code>() is called.</p> <h2>RETURN VALUES</h2>
+<p><code>ck_ht_destroy</code>() has no return value.</p> <h2>ERRORS</h2>
+<p>This function is guaranteed not to fail.</p>
 <dl>
-<p> This function is guaranteed not to fail.</dl>
-<h2>SEE ALSO</h2>
-<p> ck_ht_stat3, ck_ht_init3, ck_ht_hash3, ck_ht_hash_direct3, ck_ht_set_spmc3, ck_ht_put_spmc3, ck_ht_gc3, ck_ht_get_spmc3, ck_ht_grow_spmc3, ck_ht_remove_spmc3, ck_ht_reset_spmc3, ck_ht_reset_size_spmc3, ck_ht_count3, ck_ht_entry_empty3, ck_ht_entry_key_set3, ck_ht_entry_key_set_direct3, ck_ht_entry_key3, ck_ht_entry_key_length3, ck_ht_entry_value3, ck_ht_entry_set3, ck_ht_entry_set_direct3, ck_ht_entry_key_direct3, ck_ht_entry_value_direct3, ck_ht_iterator_init3, ck_ht_next3 </p>
-<p> Additional information available at <a rel="nofollow" href="http://concurrencykit.org/">http://concurrencykit.org/</a> </p>
+</dl> <h2>SEE ALSO</h2>
+<p><a href="/docs/linux/man/3-ck_ht_stat/">ck_ht_stat</a>(3), <a href="/docs/linux/man/3-ck_ht_init/">ck_ht_init</a>(3), <a href="/docs/linux/man/3-ck_ht_hash/">ck_ht_hash</a>(3), <a href="/docs/linux/man/3-ck_ht_hash_direct/">ck_ht_hash_direct</a>(3), <a href="/docs/linux/man/3-ck_ht_set_spmc/">ck_ht_set_spmc</a>(3), <a href="/docs/linux/man/3-ck_ht_put_spmc/">ck_ht_put_spmc</a>(3), <a href="/docs/linux/man/3-ck_ht_gc/">ck_ht_gc</a>(3), <a href="/docs/linux/man/3-ck_ht_get_spmc/">ck_ht_get_spmc</a>(3), <a href="/docs/linux/man/3-ck_ht_grow_spmc/">ck_ht_grow_spmc</a>(3), <a href="/docs/linux/man/3-ck_ht_remove_spmc/">ck_ht_remove_spmc</a>(3), <a href="/docs/linux/man/3-ck_ht_reset_spmc/">ck_ht_reset_spmc</a>(3), <a href="/docs/linux/man/3-ck_ht_reset_size_spmc/">ck_ht_reset_size_spmc</a>(3), <a href="/docs/linux/man/3-ck_ht_count/">ck_ht_count</a>(3), <a href="/docs/linux/man/3-ck_ht_entry_empty/">ck_ht_entry_empty</a>(3), <a href="/docs/linux/man/3-ck_ht_entry_key_set/">ck_ht_entry_key_set</a>(3), <a href="/docs/linux/man/3-ck_ht_entry_key_set_direct/">ck_ht_entry_key_set_direct</a>(3), <a href="/docs/linux/man/3-ck_ht_entry_key/">ck_ht_entry_key</a>(3), <a href="/docs/linux/man/3-ck_ht_entry_key_length/">ck_ht_entry_key_length</a>(3), <a href="/docs/linux/man/3-ck_ht_entry_value/">ck_ht_entry_value</a>(3), <a href="/docs/linux/man/3-ck_ht_entry_set/">ck_ht_entry_set</a>(3), <a href="/docs/linux/man/3-ck_ht_entry_set_direct/">ck_ht_entry_set_direct</a>(3), <a href="/docs/linux/man/3-ck_ht_entry_key_direct/">ck_ht_entry_key_direct</a>(3), <a href="/docs/linux/man/3-ck_ht_entry_value_direct/">ck_ht_entry_value_direct</a>(3), <a href="/docs/linux/man/3-ck_ht_iterator_init/">ck_ht_iterator_init</a>(3), <a href="/docs/linux/man/3-ck_ht_next/">ck_ht_next</a>(3)</p>
+<p>Additional information available at http://concurrencykit.org/</p>

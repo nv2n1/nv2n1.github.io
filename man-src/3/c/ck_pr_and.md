@@ -5,18 +5,29 @@ name: "ck_pr_and"
 section: "3"
 letter: "c"
 url: "/docs/linux/man/3-ck_pr_and/"
-description: "ck_pr_and_ptr ck_pr_and_char ck_pr_and_uint ck_pr_and_int ck_pr_and_64 ck_pr_and_32 ck_pr_and_16 ck_pr_and_8 – atomic bitwise-and operations"
+description: "ck_pr_and_ptr, ck_pr_and_char, ck_pr_and_uint, ck_pr_and_int, ck_pr_and_64, ck_pr_and_32, ck_pr_and_16, ck_pr_and_8 – atomic bitwise-and operations"
 ---
 
-<p> <code>ck_pr_and_ptr</code> <code>ck_pr_and_char</code> <code>ck_pr_and_uint</code> <code>ck_pr_and_int</code> <code>ck_pr_and_64</code> <code>ck_pr_and_32</code> <code>ck_pr_and_16</code> <code>ck_pr_and_8</code> &#8211; atomic bitwise-and operations</p>
-<h2>LIBRARY</h2>
-<p> Concurrency Kit (libck, -lck)</p>
-<h2>SYNOPSIS</h2>
-<p> In ck_pr.h Ft void Fn ck_pr_and_ptr void *target uintptr_t delta Ft void Fn ck_pr_and_char char *target char delta Ft void Fn ck_pr_and_uint unsigned int *target unsigned int delta Ft void Fn ck_pr_and_int int *target int delta Ft void Fn ck_pr_and_64 uint64_t *target uint64_t delta Ft void Fn ck_pr_and_32 uint32_t *target uint32_t delta Ft void Fn ck_pr_and_16 uint16_t *target uint16_t delta Ft void Fn ck_pr_and_8 uint8_t *target uint8_t delta</p>
-<h2>DESCRIPTION</h2>
-<p> The Fn ck_pr_and 3 family of functions atomically compute and store the result of a bitwise-and of the value pointed to by Fa target and Fa delta into the value pointed to by Fa target .</p>
-<h2>RETURN VALUES</h2>
-<p> This family of functions does not have a return value.</p>
-<h2>SEE ALSO</h2>
-<p> ck_pr_fence_load3, ck_pr_fence_load_depends3, ck_pr_fence_store3, ck_pr_fence_memory3, ck_pr_load3, ck_pr_store3, ck_pr_fas3, ck_pr_faa3, ck_pr_inc3, ck_pr_dec3, ck_pr_neg3, ck_pr_not3, ck_pr_add3, ck_pr_sub3, ck_pr_or3, ck_pr_xor3, ck_pr_cas3, ck_pr_btc3, ck_pr_bts3, ck_pr_btr3 </p>
-<p> Additional information available at <a rel="nofollow" href="http://concurrencykit.org/">http://concurrencykit.org/</a> </p>
+<p><code>ck_pr_and_ptr</code>, <code>ck_pr_and_char</code>, <code>ck_pr_and_uint</code>, <code>ck_pr_and_int</code>, <code>ck_pr_and_64</code>, <code>ck_pr_and_32</code>, <code>ck_pr_and_16</code>, <code>ck_pr_and_8</code> – atomic bitwise-and operations</p> <h2>LIBRARY</h2>
+<p>Concurrency Kit (libck, -lck)</p> <h2>SYNOPSIS</h2>
+<pre><code>#include &lt;ck_pr.h&gt;
+void
+ck_pr_and_ptr(void *target, uintptr_t delta);
+void
+ck_pr_and_char(char *target, char delta);
+void
+ck_pr_and_uint(unsigned int *target, unsigned int delta);
+void
+ck_pr_and_int(int *target, int delta);
+void
+ck_pr_and_64(uint64_t *target, uint64_t delta);
+void
+ck_pr_and_32(uint32_t *target, uint32_t delta);
+void
+ck_pr_and_16(uint16_t *target, uint16_t delta);
+void
+ck_pr_and_8(uint8_t *target, uint8_t delta);</code></pre><h2>DESCRIPTION</h2>
+<p>The <code>ck_pr_and</code>(<var>3</var>) family of functions atomically compute and store the result of a bitwise-and of the value pointed to by <var>target</var> and <var>delta</var> into the value pointed to by <var>target</var>.</p> <h2>RETURN VALUES</h2>
+<p>This family of functions does not have a return value.</p> <h2>SEE ALSO</h2>
+<p><a href="/docs/linux/man/3-ck_pr_fence_load/">ck_pr_fence_load</a>(3), <a href="/docs/linux/man/3-ck_pr_fence_load_depends/">ck_pr_fence_load_depends</a>(3), <a href="/docs/linux/man/3-ck_pr_fence_store/">ck_pr_fence_store</a>(3), <a href="/docs/linux/man/3-ck_pr_fence_memory/">ck_pr_fence_memory</a>(3), <a href="/docs/linux/man/3-ck_pr_load/">ck_pr_load</a>(3), <a href="/docs/linux/man/3-ck_pr_store/">ck_pr_store</a>(3), <a href="/docs/linux/man/3-ck_pr_fas/">ck_pr_fas</a>(3), <a href="/docs/linux/man/3-ck_pr_faa/">ck_pr_faa</a>(3), <a href="/docs/linux/man/3-ck_pr_inc/">ck_pr_inc</a>(3), <a href="/docs/linux/man/3-ck_pr_dec/">ck_pr_dec</a>(3), <a href="/docs/linux/man/3-ck_pr_neg/">ck_pr_neg</a>(3), <a href="/docs/linux/man/3-ck_pr_not/">ck_pr_not</a>(3), <a href="/docs/linux/man/3-ck_pr_add/">ck_pr_add</a>(3), <a href="/docs/linux/man/3-ck_pr_sub/">ck_pr_sub</a>(3), <a href="/docs/linux/man/3-ck_pr_or/">ck_pr_or</a>(3), <a href="/docs/linux/man/3-ck_pr_xor/">ck_pr_xor</a>(3), <a href="/docs/linux/man/3-ck_pr_cas/">ck_pr_cas</a>(3), <a href="/docs/linux/man/3-ck_pr_btc/">ck_pr_btc</a>(3), <a href="/docs/linux/man/3-ck_pr_bts/">ck_pr_bts</a>(3), <a href="/docs/linux/man/3-ck_pr_btr/">ck_pr_btr</a>(3)</p>
+<p>Additional information available at http://concurrencykit.org/</p>
