@@ -8,29 +8,21 @@ url: "/docs/linux/man/1-guilt-rm/"
 description: "guilt-rm – Remove a file from the git tree and guilt"
 ---
 
-<p> guilt-rm &#8211; Remove a file from the git tree and guilt </p>
-<h2>SYNOPSIS</h2>
-<p> <i>guilt-rm</i> &lt;file&gt;&#8230;</p>
-<h2>DESCRIPTION</h2>
-<p> Removes the files specified from git using git-rm</p>
-<h2>OPTIONS</h2>
-<p> &lt;files&gt;</p>
-<dl>
-<dd> Files to add</dd></dl>
-<h2>AUTHOR</h2>
-<p> Written by Josef &quot;Jeff&quot; Sipek &lt;m[blue]<code>jeffpc [at] josefsipek.net</code>m[][1]&gt;</p>
-<h2>DOCUMENTATION</h2>
-<p> Documentation by Brandon Philips &lt;m[blue]<code>brandon [at] ifup.org</code>m[][2]&gt;</p>
-<h2>GUILT</h2>
-<p> Part of the linkguilt:guilt[7] suite (Generated for Guilt v0.33)</p>
-<h2>NOTES</h2>
-<dl>
-<dt> 1.</dt>
-<dd> jeffpc [at] josefsipek.net</dd>
-<dl>
-<dd> mailto:jeffpc [at] josefsipek.net</dd></dl>
-<dt> 2.</dt>
-<dd> brandon [at] ifup.org</dd>
-<dl>
-<dd> mailto:brandon [at] ifup.org</dd></dl>
+<p>guilt-rm – Remove a file from the git tree and guilt</p> <h2>SYNOPSIS</h2>
+<pre><code>guilt rm &lt;file&gt;...</code></pre><h2>DESCRIPTION</h2>
+<p>Removes the files specified from git using <a href="/docs/linux/man/1-git-rm/">git-rm</a>(1).</p> <h2>OPTIONS</h2>
+<p>&lt;files&gt;</p>
+<p>Files to add</p> <h2>AUTHOR</h2>
+<p>Written by Josef &quot;Jeff&quot; Sipek &lt;<b>jeffpc@josefsipek.net</b>[1]&gt;</p> <h2>DOCUMENTATION</h2>
+<p>Documentation by Brandon Philips &lt;<b>brandon@ifup.org</b>[2]&gt;</p> <h2>GUILT</h2>
+<p>Part of the <b><a href="/docs/linux/man/7-guilt/">guilt</a></b>(7) suite (Generated for Guilt v0.36)</p> <h2>NOTES</h2>
+<dl> 
+<dt> 1.</dt> 
+<dd>jeffpc@josefsipek.net</dd>
 </dl>
+<p>mailto:jeffpc@josefsipek.net</p>
+<dl> 
+<dt> 2.</dt> 
+<dd>brandon@ifup.org</dd>
+</dl>
+<p>mailto:brandon@ifup.org</p>

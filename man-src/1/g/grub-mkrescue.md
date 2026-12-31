@@ -8,75 +8,80 @@ url: "/docs/linux/man/1-grub-mkrescue/"
 description: "grub-mkrescue – make a GRUB rescue image"
 ---
 
-<p> grub-mkrescue &#8211; make a GRUB rescue image </p>
-<h2>SYNOPSIS</h2>
-<p> <code>grub-mkrescue</code> [<i>OPTION</i>&#8230;] [<i>OPTION</i>] <i>SOURCE</i>&#8230;</p>
-<h2>DESCRIPTION</h2>
-<p> Make GRUB CD-ROM, disk, pendrive and floppy bootable image.</p>
-<dl>
-<dt><code>--compress</code>=<i>no</i>|xz|gz|lzo</dt>
-<dd> compress GRUB files [optional]</dd>
-<dt><code>--dtb</code>=<i>FILE</i></dt>
-<dd> embed a specific DTB</dd>
-<dt><code>-d</code>, <code>--directory</code>=<i>DIR</i></dt>
-<dd> use images and modules under DIR [default=/usr/lib/grub/&lt;platform&gt;]</dd>
-<dt><code>--disable-shim-lock</code></dt>
-<dd> disable shim_lock verifier</dd>
-<dt><code>--fonts</code>=<i>FONTS</i></dt>
-<dd> install FONTS [default=unicode]</dd>
-<dt><code>--install-modules</code>=<i>MODULES</i></dt>
-<dd> install only MODULES and their dependencies [default=all]</dd>
-<dt><code>-k</code>, <code>--pubkey</code>=<i>FILE</i></dt>
-<dd> embed FILE as public key for signature checking</dd>
-<dt><code>--locale-directory</code>=<i>DIR</i> use translations under DIR</dt>
-<dd> [default=/usr/share/locale]</dd>
-<dt><code>--locales</code>=<i>LOCALES</i></dt>
-<dd> install only LOCALES [default=all]</dd>
-<dt><code>--modules</code>=<i>MODULES</i></dt>
-<dd> pre-load specified modules MODULES</dd>
-<dt><code>--sbat</code>=<i>FILE</i></dt>
-<dd> SBAT metadata</dd>
-<dt><code>--themes</code>=<i>THEMES</i></dt>
-<dd> install THEMES [default=starfield]</dd>
-<dt><code>-v</code>, <code>--verbose</code></dt>
-<dd> print verbose messages.</dd>
-<dt><code>--arcs-boot</code></dt>
-<dd> enable ARCS (big-endian mips machines, mostly SGI) boot. Disables HFS+, APM, sparc64 and boot as disk image for i386-pc</dd>
-<dt><code>--core-compress</code>=<i>xz</i>|none|auto</dt>
-<dd> choose the compression to use for core image</dd>
-<dt><code>--label-bgcolor</code>=<i>COLOR</i></dt>
-<dd> use COLOR for label background</dd>
-<dt><code>--label-color</code>=<i>COLOR</i></dt>
-<dd> use COLOR for label</dd>
-<dt><code>--label-font</code>=<i>FILE</i></dt>
-<dd> use FILE as font for label</dd>
-<dt><code>-o</code>, <code>--output</code>=<i>FILE</i></dt>
-<dd> save output in FILE [required]</dd>
-<dt><code>--product-name</code>=<i>STRING</i></dt>
-<dd> use STRING as product name</dd>
-<dt><code>--product-version</code>=<i>STRING</i></dt>
-<dd> use STRING as product version</dd>
-<dt><code>--rom-directory</code>=<i>DIR</i></dt>
-<dd> save ROM images in DIR [optional]</dd>
-<dt><code>--sparc-boot</code></dt>
-<dd> enable sparc boot. Disables HFS+, APM, ARCS and boot as disk image for i386-pc</dd>
-<dt><code>--xorriso</code>=<i>FILE</i></dt>
-<dd> use FILE as xorriso [optional]</dd>
-<dt>-?, <code>--help</code></dt>
-<dd> give this help list</dd>
-<dt><code>--usage</code></dt>
-<dd> give a short usage message</dd>
-<dt><code>-V</code>, <code>--version</code></dt>
-<dd> print program version</dd></dl>
-<p> Mandatory or optional arguments to long options are also mandatory or optional for any corresponding short options. </p>
-<p> Generates a bootable CD/USB/floppy image. Arguments other than options to this program are passed to xorriso, and indicate source files, source directories, or any of the mkisofs options listed by the output of `xorriso <code>-as</code> mkisofs <code>-help</code>&#8216;. </p>
-<p> Option <code>&#8212;</code> switches to native xorriso command mode. </p>
-<p> Mail xorriso support requests to &lt;bug-xorriso [at] gnu.org&gt;.</p>
-<h2>REPORTING BUGS</h2>
-<p> Report bugs to &lt;bug-grub [at] gnu.org&gt;.</p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-grub-mkimage/">grub-mkimage</a></code>(1) </p>
-<p> The full documentation for <code>grub-mkrescue</code> is maintained as a Texinfo manual. If the <code>info</code> and <code>grub-mkrescue</code> programs are properly installed at your site, the command</p>
-<dl>
-<dd> <code>info grub-mkrescue</code></dd></dl>
-<p> should give you access to the complete manual. </p>
+<p>grub-mkrescue – make a GRUB rescue image</p> <h2>SYNOPSIS</h2>
+<pre><code>grub-mkrescue [OPTION...] [OPTION] SOURCE...</code></pre><h2>DESCRIPTION</h2>
+<p>Make GRUB CD-ROM, disk, pendrive and floppy bootable image.</p>
+<dl> 
+<dt><b>--appended-signature-size</b>=<i>SIZE</i></dt> 
+<dd>Add a note segment reserving SIZE bytes for an appended signature</dd> 
+<dt><b>--compress</b>=<i>no</i>|xz|gz|lzo</dt> 
+<dd>compress GRUB files [optional]</dd> 
+<dt><b>--disable-cli</b></dt> 
+<dd>disabled command line interface access</dd> 
+<dt><b>--disable-shim-lock</b></dt> 
+<dd>disable shim_lock verifier</dd> 
+<dt><b>--dtb</b>=<i>FILE</i></dt> 
+<dd>embed a specific DTB</dd> 
+<dt><b>-d</b>, <b>--directory</b>=<i>DIR</i></dt> 
+<dd>use images and modules under DIR [default=/usr/lib/grub/&lt;platform&gt;]</dd> 
+<dt><b>--fonts</b>=<i>FONTS</i></dt> 
+<dd>install FONTS [default=unicode]</dd> 
+<dt><b>--install-modules</b>=<i>MODULES</i></dt> 
+<dd>install only MODULES and their dependencies [default=all]</dd> 
+<dt><b>-k</b>, <b>--pubkey</b>=<i>FILE</i></dt> 
+<dd>embed FILE as public key for signature checking</dd> 
+<dt><b>--locale-directory</b>=<i>DIR</i> use translations under DIR</dt> 
+<dd>[default=/usr/share/locale]</dd> 
+<dt><b>--locales</b>=<i>LOCALES</i></dt> 
+<dd>install only LOCALES [default=all]</dd> 
+<dt><b>--modules</b>=<i>MODULES</i></dt> 
+<dd>pre-load specified modules MODULES</dd> 
+<dt><b>--sbat</b>=<i>FILE</i></dt> 
+<dd>SBAT metadata</dd> 
+<dt><b>--themes</b>=<i>THEMES</i></dt> 
+<dd>install THEMES [default=starfield]</dd> 
+<dt><b>-v</b>, <b>--verbose</b></dt> 
+<dd>print verbose messages.</dd> 
+<dt><b>-x</b>, <b>--x509key</b>=<i>FILE</i></dt> 
+<dd>embed FILE as an x509 certificate for appended signature checking</dd> 
+<dt><b>--arcs-boot</b></dt> 
+<dd>enable ARCS (big-endian mips machines, mostly SGI) boot. Disables HFS+, APM, sparc64 and boot as disk image for i386-pc</dd> 
+<dt><b>--core-compress</b>=<i>xz</i>|none|auto</dt> 
+<dd>choose the compression to use for core image</dd> 
+<dt><b>--label-bgcolor</b>=<i>COLOR</i></dt> 
+<dd>use COLOR for label background</dd> 
+<dt><b>--label-color</b>=<i>COLOR</i></dt> 
+<dd>use COLOR for label</dd> 
+<dt><b>--label-font</b>=<i>FILE</i></dt> 
+<dd>use FILE as font for label</dd> 
+<dt><b>-o</b>, <b>--output</b>=<i>FILE</i></dt> 
+<dd>save output in FILE [required]</dd> 
+<dt><b>--product-name</b>=<i>STRING</i></dt> 
+<dd>use STRING as product name</dd> 
+<dt><b>--product-version</b>=<i>STRING</i></dt> 
+<dd>use STRING as product version</dd> 
+<dt><b>--rom-directory</b>=<i>DIR</i></dt> 
+<dd>save ROM images in DIR [optional]</dd> 
+<dt><b>--sparc-boot</b></dt> 
+<dd>enable sparc boot. Disables HFS+, APM, ARCS and boot as disk image for i386-pc</dd> 
+<dt><b>--xorriso</b>=<i>FILE</i></dt> 
+<dd>use FILE as xorriso [optional]</dd> 
+<dt>-?, <b>--help</b></dt> 
+<dd>give this help list</dd> 
+<dt><b>--usage</b></dt> 
+<dd>give a short usage message</dd> 
+<dt><b>-V</b>, <b>--version</b></dt> 
+<dd>print program version</dd>
+</dl>
+<p>Mandatory or optional arguments to long options are also mandatory or optional for any corresponding short options.</p>
+<p>Generates a bootable CD/USB/floppy image. Arguments other than options to this program are passed to xorriso, and indicate source files, source directories, or any of the mkisofs options listed by the output of `xorriso <b>-as</b> mkisofs <b>-help</b>'.</p>
+<p>Option <b>--</b> switches to native xorriso command mode.</p>
+<p>Mail xorriso support requests to &lt;bug-xorriso@gnu.org&gt;.</p> <h2>REPORTING BUGS</h2>
+<p>Report bugs to &lt;bug-grub@gnu.org&gt;.</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-grub-mkimage/">grub-mkimage</a></b>(1)</p>
+<p>The full documentation for <b>grub-mkrescue</b> is maintained as a Texinfo manual. If the <b>info</b> and <b>grub-mkrescue</b> programs are properly installed at your site, the command</p>
+<dl> 
+ 
+<dd><b>info grub-mkrescue</b></dd>
+</dl>
+<p>should give you access to the complete manual.</p>

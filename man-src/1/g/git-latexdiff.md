@@ -5,23 +5,15 @@ name: "git-latexdiff"
 section: "1"
 letter: "g"
 url: "/docs/linux/man/1-git-latexdiff/"
-description: "git-latexdiff - Call latexdiff on two Git revisions of a file"
+description: "git-latexdiff – Call latexdiff on two Git revisions of a file"
 ---
 
-git-latexdiff - Call latexdiff on two Git revisions of a file 
-
-<h2>OPTIONS</h2>
-
- 
-
-<dl>
-<dd> <pre><code>
-Usage: git latexdiff [options] OLD [NEW]
+<p>git-latexdiff – Call latexdiff on two Git revisions of a file</p> <h2>OPTIONS</h2> <pre>Usage: git latexdiff [options] OLD [NEW]
        git latexdiff [options] OLD --
        git latexdiff [options] -- OLD
 Call latexdiff on two Git revisions of a file.
 OLD and NEW are Git revision identifiers. NEW defaults to HEAD.
-If "--" is used for NEW, then diff against the working directory.
+If &quot;--&quot; is used for NEW, then diff against the working directory.
 Options:
     --help                this help message
     --help-examples       show examples of usage
@@ -68,7 +60,7 @@ Options:
     --latexopt            pass additional options to latex (e.g. -shell-escape)
     -o &lt;file&gt;, --output &lt;file&gt;
                           copy resulting PDF into &lt;file&gt; (usually ending with .pdf)
-                          Implies "--cleanup all"
+                          Implies &quot;--cleanup all&quot;
     --tmpdirprefix        where temporary directory will be created (default: /tmp).
                             Relative path will use repository root as a base
     --verbose, -v         give more verbose output
@@ -78,6 +70,8 @@ Options:
     --filter &lt;cmd&gt;        run &lt;cmd&gt; after latexdiff and before compilation
                              (e.g. to fix up latexdiff output)
     --ln-untracked        symlink uncommited files from the working directory
+    --ln-untracked-dir &lt;dir&gt;
+                          symlink subdirectory of uncommited files (relative to the main .tex file)
     --version             show git-latexdiff version.
     --subtree             checkout the tree at and below the main file
                              (enabled by default, disable with --whole-tree)
@@ -89,17 +83,13 @@ Options:
     --latexpand OPT       pass option OPT to latexpand. Use multiple times like
                           --latexpand OPT1 --latexpand OPT2 to pass multiple options.
     --latexdiff-flatten   use --flatten from latexdiff instead of latexpand
-Unrecognized options are passed unmodified to latexdiff.
-Examples:
-Diff the previous revision with the latest commit:
-    git latexdiff HEAD^
-Diff the latest commit with the working tree:
-    git latexdiff HEAD --
-Diff latest commit with branch master:
-    git latexdiff master HEAD
-Pass --type=CHANGEBAR to latexdiff to get changebars in the margins
-instead of red+trike/blue+underline diff:
-    git latexdiff --type=CHANGEBAR HEAD^
-Use a specific latexdiff configuration file:
-    git latexdiff --config /path/to/file HEAD^
-</code></pre></dd></dl>
+    --early-exit-if-equal if two files are identical latexdiff will not be called and git-latexdiff exits gracefully.
+                          This option works only if latexpand is used
+Unrecognized options are passed unmodified to latexdiff.</pre> <h2>EXAMPLES</h2>
+<p>Diff the previous revision with the latest commit:</p>
+ <pre>git latexdiff HEAD^</pre> <p>Diff the latest commit with the working tree:</p>
+ <pre>git latexdiff HEAD --</pre> <p>Diff latest commit with branch master:</p>
+ <pre>git latexdiff master HEAD</pre> <p>Pass --type=CHANGEBAR to latexdiff to get changebars in the margins instead of red+trike/blue+underline diff:</p>
+ <pre>git latexdiff --type=CHANGEBAR HEAD^</pre> <p>Use a specific latexdiff configuration file:</p>
+ <pre>git latexdiff --config /path/to/file HEAD^</pre> <p>Add a \makeatletter statement to hopefuly fix some LaTeX compilation errors involving commands containing an @ character:</p>
+ <pre>git latexdiff --latexpand --makeatletter HEAD^</pre>
