@@ -206,7 +206,7 @@
 {"id": 291080, "section": "1", "name": "aa-enabled", "url": "/docs/linux/man/1-aa-enabled/", "title": "aa-enabled(1)", "description": "aa-enabled – test whether AppArmor is enabled"}
 {"id": 291081, "section": "1", "name": "aa-exec", "url": "/docs/linux/man/1-aa-exec/", "title": "aa-exec(1)", "description": "aa-exec – confine a program with the specified AppArmor profile"}
 {"id": 291082, "section": "1", "name": "aa-features-abi", "url": "/docs/linux/man/1-aa-features-abi/", "title": "aa-features-abi(1)", "description": "aa-features-abi – Extract, validate and manipulate AppArmor feature abis"}
-{"id": 291083, "section": "1", "name": "aa", "url": "/docs/linux/man/1-aa/", "title": "aa(1)", "description": "aa – astronomical almanac - calculate planet and star positions"}
+{"id": 291083, "section": "1", "name": "aa", "url": "/docs/linux/man/1-aa/", "title": "aa(1)", "description": "aa, autoarchive – simple backup utility"}
 {"id": 291084, "section": "1", "name": "aafire", "url": "/docs/linux/man/1-aafire/", "title": "aafire(1)", "description": "aafire, aainfo, aasavefont, aatest – aalib example programs"}
 {"id": 291108, "section": "1", "name": "aaxine", "url": "/docs/linux/man/1-aaxine/", "title": "aaxine(1)", "description": "aaxine – an ASCII art video player"}
 {"id": 291109, "section": "1", "name": "ab", "url": "/docs/linux/man/1-ab/", "title": "ab(1)", "description": "ab – Apache HTTP server benchmarking tool"}
