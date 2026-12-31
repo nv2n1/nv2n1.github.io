@@ -8,36 +8,29 @@ url: "/docs/linux/man/1-h5diff/"
 description: "h5diff – Compares two HDF5 files and reports the differences."
 ---
 
-<p> h5diff &#8211; Compares two HDF5 files and reports the differences.</p>
-<h2>SYNOPSIS</h2>
-<p> h5diff file1 file2 [OPTIONS] [object1 [object2 ] ]</p>
-<h2>DESCRIPTION</h2>
-<p> h5diff is a command line tool that compares two HDF5 files, file1 and file2, and reports the differences between them. </p>
-<p> Optionally, h5diff will compare two objects within these files. If only one object, object1, is specified, h5diff will compare object1 in file1 with object1 in file2. In two objects, object1 and object2, are specified, h5diff will compare object1 in file1 with object2 in file2. These objects must be HDF5 datasets. </p>
-<p> object1 and object2 must be expressed as absolute paths from the respective file&#8217;s root group. </p>
-<p> Additional information, with several sample cases, can be found in the document H5diff Examples.</p>
-<h2>OPTIONS</h2>
-<dl>
-<dt><code>file1 file2</code></dt>
-<dd> The HDF5 files to be compared.</dd>
-<dt><code>-h</code></dt>
-<dd> Print all differences.</dd>
-<dt><code>-r</code></dt>
-<dd> Print only the names of objects that differ; do not print the differences. These objects may be HDF5 datasets, groups, or named datatypes.</dd>
-<dt><code>-n count</code></dt>
-<dd> Print difference up to count differences, then stop. count must be a positive integer.</dd>
-<dt><code>-d delta</code></dt>
-<dd> Print only differences that are greater than the limit delta. delta must be a positive number. The comparison criterion is whether the absolute value of the difference of two corresponding values is greater than delta (e.g., |a-b| &gt; delta, where a is a value in file1 and b is a value in file2).</dd>
-<dt><code>-p relative</code></dt>
-<dd> Print only differences that are greater than a relative error. relative must be a positive number. The comparison criterion is whether the absolute value of the difference 1 and the ratio of two corresponding values is greater than relative (e.g., |1-(b/a)| &gt; relative where a is a value in file1 and b is a value in file2).</dd>
-<dt><code>object1 object2</code></dt>
-<dd> Specific object(s) within the files to be compared.</dd></dl>
-<h2>EXAMPLES</h2>
-<p> The following h5diff call compares the object /a/b in file1 with the object /a/c in file2:<br/>
-&nbsp;h5diff file1 file2&nbsp;/a/b&nbsp;/a/c&nbsp; </p>
-<p> This h5diff call compares the object /a/b in file1 with the same object in file2:<br/>
-&nbsp;h5diff file1 file2&nbsp;/a/b&nbsp; </p>
-<p> And this h5diff call compares all objects in both files:<br/>
-&nbsp;h5diff file1 file2</p>
-<h2>SEE ALSO</h2>
-<p> <i><a href="/docs/linux/man/1-h5dump/">h5dump</a></i>(1), <i><a href="/docs/linux/man/1-h5ls/">h5ls</a></i>(1), <i><a href="/docs/linux/man/1-h5repart/">h5repart</a></i>(1), <i><a href="/docs/linux/man/1-h5import/">h5import</a></i>(1), <i><a href="/docs/linux/man/1-gif2h5/">gif2h5</a></i>(1), <i><a href="/docs/linux/man/1-h52gif/">h52gif</a></i>(1), <i>h5perf</i>(1) </p>
+<p>h5diff – Compares two HDF5 files and reports the differences.</p> <h2>SYNOPSIS</h2>
+<pre><code>h5diff file1 file2 [OPTIONS] [object1 [object2 ] ]</code></pre><h2>DESCRIPTION</h2>
+<p>h5diff is a command line tool that compares two HDF5 files, file1 and file2, and reports the differences between them.</p>
+<p>Optionally, h5diff will compare two objects within these files. If only one object, object1, is specified, h5diff will compare object1 in file1 with object1 in file2. In two objects, object1 and object2, are specified, h5diff will compare object1 in file1 with object2 in file2. These objects must be HDF5 datasets.</p>
+<p>object1 and object2 must be expressed as absolute paths from the respective file's root group.</p>
+<p>Additional information, with several sample cases, can be found in the document H5diff Examples.</p> <h2>OPTIONS</h2>
+<dl> 
+<dt><b>file1 file2</b></dt> 
+<dd>The HDF5 files to be compared.</dd> 
+<dt><b>-h</b></dt> 
+<dd>Print all differences.</dd> 
+<dt><b>-r</b></dt> 
+<dd>Print only the names of objects that differ; do not print the differences. These objects may be HDF5 datasets, groups, or named datatypes.</dd> 
+<dt><b>-n count</b></dt> 
+<dd>Print difference up to count differences, then stop. count must be a positive integer.</dd> 
+<dt><b>-d delta</b></dt> 
+<dd>Print only differences that are greater than the limit delta. delta must be a positive number. The comparison criterion is whether the absolute value of the difference of two corresponding values is greater than delta (e.g., |a-b| &gt; delta, where a is a value in file1 and b is a value in file2).</dd> 
+<dt><b>-p relative</b></dt> 
+<dd>Print only differences that are greater than a relative error. relative must be a positive number. The comparison criterion is whether the absolute value of the difference 1 and the ratio of two corresponding values is greater than relative (e.g., |1-(b/a)| &gt; relative where a is a value in file1 and b is a value in file2).</dd> 
+<dt><b>object1 object2</b></dt> 
+<dd>Specific object(s) within the files to be compared.</dd>
+</dl> <h2>EXAMPLES</h2>
+<p>The following h5diff call compares the object /a/b in file1 with the object /a/c in file2: <br/> h5diff file1 file2 /a/b /a/c</p>
+<p>This h5diff call compares the object /a/b in file1 with the same object in file2: <br/> h5diff file1 file2 /a/b</p>
+<p>And this h5diff call compares all objects in both files: <br/> h5diff file1 file2</p> <h2>SEE ALSO</h2>
+<p><i><a href="/docs/linux/man/1-h5dump/">h5dump</a></i>(1), <i><a href="/docs/linux/man/1-h5ls/">h5ls</a></i>(1), <i><a href="/docs/linux/man/1-h5repart/">h5repart</a></i>(1), <i><a href="/docs/linux/man/1-h5import/">h5import</a></i>(1), <i><a href="/docs/linux/man/1-gif2h5/">gif2h5</a></i>(1), <i><a href="/docs/linux/man/1-h52gif/">h52gif</a></i>(1), <i>h5perf</i>(1)</p>

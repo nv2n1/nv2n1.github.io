@@ -5,37 +5,12 @@ name: "gtk-update-icon-cache"
 section: "1"
 letter: "g"
 url: "/docs/linux/man/1-gtk-update-icon-cache/"
-description: "gtk-update-icon-cache – Icon theme caching utility"
+description: "gtk4-update-icon-cache – Icon theme caching utility"
 ---
 
-<p> gtk-update-icon-cache &#8211; Icon theme caching utility </p>
-<h2>SYNOPSIS</h2>
-<dl>
-<dt> <code>gtk-update-icon-cache</code> [--force] [--ignore-theme-index] [--index-only | --include-image-data] [--source&nbsp;<i>NAME</i>] [--quiet] [--validate] <i>PATH</i></dt></dl>
-<h2>DESCRIPTION</h2>
-<p> <code>gtk-update-icon-cache</code></p>
-<dd>creates mmapable cache files for icon themes. </dd>
-<p> It expects to be given the <i>PATH</i> to a icon theme directory containing an index.theme, e.g. /usr/share/icons/hicolor, and writes a icon-theme.cache containing cached information about the icons in the directory tree below the given directory. </p>
-<p> GTK+ can use the cache files created by <code>gtk-update-icon-cache</code> to avoid a lot of system call and disk seek overhead when the application starts. Since the format of the cache files allows them to be mmaped shared between multiple applications, the overall memory consumption is reduced as well.</p>
-<h2>OPTIONS</h2>
-<p> --force, -f</p>
-<dl>
-<dd> Overwrite an existing cache file even if it appears to be uptodate.</dd></dl>
-<p> --ignore-theme-index, -t</p>
-<dl>
-<dd> Don&#8217;t check for the existence of index.theme in the icon theme directory. Without this option, <code>gtk-update-icon-cache</code> refuses to create an icon cache in a directory which does not appear to be the toplevel directory of an icon theme.</dd></dl>
-<p> --index-only, -i</p>
-<dl>
-<dd> Don&#8217;t include image data in the cache.</dd></dl>
-<p> --include-image-data</p>
-<dl>
-<dd> Include image data in the cache.</dd></dl>
-<p> --source, -c</p>
-<dl>
-<dd> Output a C header file declaring a constant <i>NAME</i> with the contents of the icon cache.</dd></dl>
-<p> --quiet, -q</p>
-<dl>
-<dd> Turn off verbose output.</dd></dl>
-<p> --validate, -v</p>
-<dl>
-<dd> Validate existing icon cache.</dd></dl>
+<p>gtk4-update-icon-cache - Icon theme caching utility</p> <h2>SYNOPSIS</h2>
+<pre><code>gtk4-update-icon-cache [OPTIONS...] &lt;PATH&gt;</code></pre><h2>DESCRIPTION</h2>
+<p><b>gtk4-update-icon-cache</b> creates <b><a href="/docs/linux/man/2-mmap/">mmap</a>(2)</b>-able cache files for icon themes.</p>
+<p>It expects to be given the <b>PATH</b> to an icon theme directory containing an <b>index.theme</b>, e.g. <b>/usr/share/icons/hicolor</b>, and writes a <b>icon-theme.cache</b> containing cached information about the icons in the directory tree below the given directory.</p>
+<p>GTK can use the cache files created by <b>gtk4-update-icon-cache</b> to avoid a lot of system call and disk seek overhead when the application starts. Since the format of the cache files allows them to be shared across multiple processes, for instance using the POSIX <b><a href="/docs/linux/man/2-mmap/">mmap</a>(2)</b> system call, the overall memory consumption is reduced as well.</p> <h2>OPTIONS</h2>
+<p><b>-f, --force</b></p> <p>Overwrite an existing cache file even if it appears to be up-to-date.</p><p><b>-t, --ignore-theme-index</b></p> <p>Don't check for the existence of <b>index.theme</b> in the icon theme directory. Without this option, <b>gtk4-update-icon-cache</b> refuses to create an icon cache in a directory which does not appear to be the toplevel directory of an icon theme.</p><p><b>-i, --index-only</b></p> <p>Don't include image data in the cache.</p><p><b>--include-image-data</b></p> <p>Include image data in the cache.</p><p><b>-c, --source &lt;NAME&gt;</b></p> <p>Output a C header file declaring a constant <b>NAME</b> with the contents of the icon cache.</p><p><b>-q, --quiet</b></p> <p>Turn off verbose output.</p><p><b>-v, --validate</b></p> <p>Validate existing icon cache.</p>

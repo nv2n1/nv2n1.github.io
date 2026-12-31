@@ -8,245 +8,203 @@ url: "/docs/linux/man/1-ibdiagnet/"
 description: "ibdiagnet – IB diagnostic net"
 ---
 
-<p> ibdiagnet &#8211; IB diagnostic net </p>
-<h2>SYNOPSYS</h2>
-<p> ibdiagnet [-c &lt;count&gt;] [-v] [-r] [-vlr] [-u] [-o &lt;out-dir&gt;]<br/>
-&nbsp;&nbsp;[-t&nbsp;&lt;topo-file&gt;]&nbsp;[-s&nbsp;&lt;sys-name&gt;]&nbsp;[-i&nbsp;&lt;dev-index&gt;]&nbsp;[-p&nbsp;&lt;port-num&gt;]&nbsp;[-wt]<br/>
-&nbsp;&nbsp;[-pm]&nbsp;[-pc]&nbsp;[-P&nbsp;&lt;&lt;PM&gt;=&lt;Value&gt;&gt;]<br/>
-&nbsp;&nbsp;[-lw&nbsp;&lt;1x|4x|12x&gt;]&nbsp;[-ls&nbsp;&lt;2.5|5|10&gt;]<br/>
-&nbsp;&nbsp;[-skip&nbsp;&lt;ibdiag_check/s&gt;]&nbsp;[-load_db&nbsp;&lt;db_file&gt;]</p>
-<h2>DESCRIPTION</h2>
-<p> ibdiagnet scans the fabric using directed route packets and extracts all the available information regarding its connectivity and devices. It then produces the following files in the output directory (which defined by the -o option (see below)).</p>
-<h2>FILES</h2>
-<dl>
-<dt><i>ibdiagnet.log</i> &#8211;</dt>
-<dd> A dump of all the application reports generate according to the provided flags</dd>
-<dt><i>ibdiagnet.lst</i> &#8211;</dt>
-<dd> List of all the nodes, ports and links in the fabric</dd>
-<dt><i>ibdiagnet.fdbs</i> &#8211;</dt>
-<dd> A dump of the unicast forwarding tables of the fabric switches</dd>
-<dt><i>ibdiagnet.mcfdbs</i> &#8211;</dt>
-<dd> A dump of the multicast forwarding tables of the fabric switches</dd>
-<dt><i>ibdiagnet.masks</i> &#8211;</dt>
-<dd> In case of duplicate port/node Guids, these file include the map between masked Guid and real Guids</dd>
-<dt><i>ibdiagnet.sm</i> &#8211;</dt>
-<dd> List of all the SM (state and priority) in the fabric</dd>
-<dt><i>ibdiagnet.pm</i> &#8211;</dt>
-<dd> A dump of the pm Counters values, of the fabric links</dd>
-<dt><i>ibdiagnet.pkey</i> &#8211;</dt>
-<dd> A dump of the the existing partitions and their member host ports</dd>
-<dt><i>ibdiagnet.mcgs</i> &#8211;</dt>
-<dd> A dump of the multicast groups, their properties and member host ports</dd>
-<dt><i>ibdiagnet.psl</i> &#8211;</dt>
-<dd> A dump of the path record SL of each possible source node guid and DLID pairs. Created only if -vlr option is provided</dd>
-<dt><i>ibdiagnet.slvl</i> &#8211;</dt>
-<dd> A dump of the SL2VL Tables from all the switches. Created only if -vlr option is provided</dd>
-<dt><i>ibdiagnet.db</i> &#8211;</dt>
-<dd> A dump of the internal subnet database. This file can be loaded in later runs using the -load_db option</dd></dl>
-<p> In addition to generating the files above, the discovery phase also checks for duplicate node/port GUIDs in the IB fabric. If such an error is detected, it is displayed on the standard output. After the discovery phase is completed, directed route packets are sent multiple times (according to the -c option) to detect possible problematic paths on which packets may be lost. Such paths are explored, and a report of the suspected bad links is displayed on the standard output. </p>
-<p> After scanning the fabric, if the -r option is provided, a full report of the fabric qualities is displayed. This report includes:</p>
-<dl>
-<dt>&bull;</dt>
-<dd> <code>SM</code><code> report</code></dd>
-<dt>&bull;</dt>
-<dd> <code>Number of nodes and systems</code></dd>
-<dt>&bull;</dt>
-<dd> <code>Hop-count information</code></dd>
-<dl>
-<dl>
-<dt> maximal hop-count, an example path, and a hop-count histogram</dt>
-</dl>
-</dl>
-<dl>
-</dl>
-<dt>&bull;</dt>
-<dd> <code>All CA-to-CA paths traced</code></dd>
-<dt>&bull;</dt>
-<dd> <code>Credit loop report</code></dd>
-<dt>&bull;</dt>
-<dd> <code>mgid-mlid-HCAs multicast group and report</code></dd>
-<dt>&bull;</dt>
-<dd> <code>Partitions report</code></dd>
-<dt>&bull;</dt>
-<dd> <code>IPoIB report</code></dd></dl>
-<p> Note: In case the IB fabric includes only one CA, then CA-to-CA paths are not reported. Furthermore, if a topology file is provided, ibdiagnet uses the names defined in it for the output reports.</p>
-<h2>OPTIONS</h2>
-<dl>
-<dt><code>-c &lt;count</code>&gt; :</dt>
-<dl>
-<dl>
-<dt> Min number of packets to be sent across each link (default = 10)</dt>
-</dl>
-</dl>
-<dl>
-</dl>
-<dt><code>-v</code> :</dt>
-<dl>
-<dl>
-<dt> Enable verbose mode</dt>
-</dl>
-</dl>
-<dl>
-</dl>
-<dt><code>-r</code> :</dt>
-<dl>
-<dl>
-<dt> Provides a report of the fabric qualities</dt>
-</dl>
-</dl>
-<dl>
-</dl>
-<dt><code>-u</code> :</dt>
-<dl>
-<dl>
-<dt> Credit loop check based on UpDown rules</dt>
-</dl>
-</dl>
-<dl>
-</dl>
-<dt><code>-t &lt;topo-file</code>&gt; :</dt>
-<dl>
-<dl>
-<dt> Specifies the topology file name</dt>
-</dl>
-</dl>
-<dl>
-</dl>
-<dt><code>-s &lt;sys-name</code>&gt; :</dt>
-<dl>
-<dl>
-<dt> Specifies the local system name. Meaningful only if a topology file is specified</dt>
-</dl>
-</dl>
-<dl>
-</dl>
-<dt><code>-i &lt;dev-index</code>&gt; :</dt>
-<dl>
-<dl>
-<dt> Specifies the index of the device of the port used to connect to the IB fabric (in case of multiple devices on the local system)</dt>
-</dl>
-</dl>
-<dl>
-</dl>
-<dt><code>-p &lt;port-num</code>&gt; :</dt>
-<dl>
-<dl>
-<dt> Specifies the local device&#8217;s port num used to connect to the IB fabric</dt>
-</dl>
-</dl>
-<dl>
-</dl>
-<dt><code>-o &lt;out-dir</code>&gt; :</dt>
-<dl>
-<dl>
-<dt> Specifies the directory where the output files will be placed (default = /var/cache/ibutils)</dt>
-</dl>
-</dl>
-<dl>
-</dl>
-<dt><code>-lw &lt;1x|4x|12x</code>&gt; :</dt>
-<dl>
-<dl>
-<dt> Specifies the expected link width</dt>
-</dl>
-</dl>
-<dl>
-</dl>
-<dt><code>-ls &lt;2.5|5|10</code>&gt; :</dt>
-<dl>
-<dl>
-<dt> Specifies the expected link speed</dt>
-</dl>
-</dl>
-<dl>
-</dl>
-<dt><code>-pm</code> :</dt>
-<dl>
-<dl>
-<dt> Dump all the fabric links, pm Counters into ibdiagnet.pm</dt>
-</dl>
-</dl>
-<dl>
-</dl>
-<dt><code>-pc</code> :</dt>
-<dl>
-<dl>
-<dt> Reset all the fabric links pmCounters</dt>
-</dl>
-</dl>
-<dl>
-</dl>
-<dt><code>-P</code> &lt;PM=&lt;Trash&gt;&gt; :</dt>
-<dl>
-<dl>
-<dt> If any of the provided pm is greater then its provided value, print it to screen</dt>
-</dl>
-</dl>
-<dl>
-</dl>
-<dt><code>-skip &lt;skip-option(s)</code>&gt; :</dt>
-<dl>
-<dl>
-<dt> Skip the executions of the selected checks. Skip options (one or more can be specified) : dup_guids zero_guids pm logical_state part ipoib all</dt>
-</dl>
-</dl>
-<dl>
-</dl>
-<dt><code>-wt</code> &lt;file-name&gt;&gt; :</dt>
-<dl>
-<dl>
-<dt> Write out the discovered topology into the given file. This flag is useful if you later want to check for changes from the current state of the fabric. A directory named ibdiag_ibnl is also created by this option, and holds the IBNL files required to load this topology. To use these files you will need to set the environment variable named IBDM_IBNL_PATH to that directory. The directory is located in /var/cache/ibutils or in the output directory provided by the -o flag.</dt>
-</dl>
-</dl>
-<dl>
-</dl>
-<dt><code>-load_db</code> &lt;file-name&gt;&gt; :</dt>
-<dl>
-<dl>
-<dt> Load subnet data from the given .db file, and skip subnet discovery stage. Note: Some of the checks require actual subnet discovery, and therefore would not run when load_db is specified. These checks are : Duplicated/zero guids, link state, SMs status.</dt>
-</dl>
-</dl>
-<dl>
-</dl>
-<dt><code>-vlr</code> :</dt>
-<dl>
-<dl>
-<dt> VL based Routing &#8211; provide this option to create the paths SL file (psl), SL2VL file (slvl) and use them in credit loops check (if -r option is provided).</dt>
-<dd> NOTE: Since number of paths is N^2 extracting the PSL file may take some time.</dd></dl>
-</dl>
-<dl>
-</dl>
-<dt><code>-h|--help</code> :</dt>
-<dl>
-<dl>
-<dt> Prints the help page information</dt>
-</dl>
-</dl>
-<dl>
-</dl>
-<dt><code>-V|--version</code> :</dt>
-<dl>
-<dl>
-<dt> Prints the version of the tool</dt>
-</dl>
-</dl>
-<dl>
-</dl>
-<dt><code>--vars</code> :</dt>
-<dl>
-<dl>
-<dt> Prints the tool&#8217;s environment variables and their values</dt>
-</dl>
-</dl>
-<dl>
-</dl>
-</dl>
-<h2>ERROR CODES</h2>
-<dl>
-<dt>1 &#8211; Failed to fully discover the fabric</dt>
-<dt>2 &#8211; Failed to parse command line options</dt>
-<dt>3 &#8211; Failed to intract with IB fabric</dt>
-<dt>4 &#8211; Failed to use local device or local port</dt>
-<dt>5 &#8211; Failed to use Topology File</dt>
-<dt>6 &#8211; Failed to load requierd Package</dt>
+<p>ibdiagnet – IB diagnostic net</p> <h2>SYNOPSYS</h2>
+<p>ibdiagnet [-c &lt;count&gt;] [-v] [-r] [-vlr] [-u] [-o &lt;out-dir&gt;] <br/> [-t &lt;topo-file&gt;] [-s &lt;sys-name&gt;] [-i &lt;dev-index&gt;] [-p &lt;port-num&gt;] [-wt] <br/> [-pm] [-pc] [-P &lt;&lt;PM&gt;=&lt;Value&gt;&gt;] <br/> [-lw &lt;1x|4x|12x&gt;] [-ls &lt;2.5|5|10&gt;] <br/> [-skip &lt;ibdiag_check/s&gt;] [-load_db &lt;db_file&gt;]</p> <h2>DESCRIPTION</h2>
+<p>ibdiagnet scans the fabric using directed route packets and extracts all the available information regarding its connectivity and devices. It then produces the following files in the output directory (which defined by the -o option (see below)).</p> <h2>FILES</h2>
+<dl> 
+<dt><i>ibdiagnet.log</i> -</dt> 
+<dd>A dump of all the application reports generate according to the provided flags</dd> 
+<dt><i>ibdiagnet.lst</i> -</dt> 
+<dd>List of all the nodes, ports and links in the fabric</dd> 
+<dt><i>ibdiagnet.fdbs</i> -</dt> 
+<dd>A dump of the unicast forwarding tables of the fabric switches</dd> 
+<dt><i>ibdiagnet.mcfdbs</i> -</dt> 
+<dd>A dump of the multicast forwarding tables of the fabric switches</dd> 
+<dt><i>ibdiagnet.masks</i> -</dt> 
+<dd>In case of duplicate port/node Guids, these file include the map between masked Guid and real Guids</dd> 
+<dt><i>ibdiagnet.sm</i> -</dt> 
+<dd>List of all the SM (state and priority) in the fabric</dd> 
+<dt><i>ibdiagnet.pm</i> -</dt> 
+<dd>A dump of the pm Counters values, of the fabric links</dd> 
+<dt><i>ibdiagnet.pkey</i> -</dt> 
+<dd>A dump of the the existing partitions and their member host ports</dd> 
+<dt><i>ibdiagnet.mcgs</i> -</dt> 
+<dd>A dump of the multicast groups, their properties and member host ports</dd> 
+<dt><i>ibdiagnet.psl</i> -</dt> 
+<dd>A dump of the path record SL of each possible source node guid and DLID pairs. Created only if -vlr option is provided</dd> 
+<dt><i>ibdiagnet.slvl</i> -</dt> 
+<dd>A dump of the SL2VL Tables from all the switches. Created only if -vlr option is provided</dd> 
+<dt><i>ibdiagnet.db</i> -</dt> 
+<dd>A dump of the internal subnet database. This file can be loaded in later runs using the -load_db option</dd>
+</dl>
+<p>In addition to generating the files above, the discovery phase also checks for duplicate node/port GUIDs in the IB fabric. If such an error is detected, it is displayed on the standard output. After the discovery phase is completed, directed route packets are sent multiple times (according to the -c option) to detect possible problematic paths on which packets may be lost. Such paths are explored, and a report of the suspected bad links is displayed on the standard output.</p>
+<p>After scanning the fabric, if the -r option is provided, a full report of the fabric qualities is displayed. This report includes:</p>
+<ul> <li><b>SM report</b></li> <li><b>Number of nodes and systems</b></li> <li><b>Hop-count information</b></li>
+</ul> <dl> 
+<dt> maximal hop-count, an example path, and a hop-count histogram</dt> 
+
+</dl> 
+<ul> <li><b>All CA-to-CA paths traced</b></li> <li><b>Credit loop report</b></li> <li><b>mgid-mlid-HCAs multicast group and report</b></li> <li><b>Partitions report</b></li> <li><b>IPoIB report</b></li>
+</ul>
+<p>Note: In case the IB fabric includes only one CA, then CA-to-CA paths are not reported. Furthermore, if a topology file is provided, ibdiagnet uses the names defined in it for the output reports.</p> <h2>OPTIONS</h2>
+<dl> 
+<dt><b>-c &lt;count</b>&gt; :</dt> 
+
+</dl> <dl> 
+<dt> Min number of packets to be sent across each link (default = 10)</dt> 
+
+</dl> 
+<dl> 
+<dt><b>-v</b> :</dt> 
+
+</dl> <dl> 
+<dt> Enable verbose mode</dt> 
+
+</dl> 
+<dl> 
+<dt><b>-r</b> :</dt> 
+
+</dl> <dl> 
+<dt> Provides a report of the fabric qualities</dt> 
+
+</dl> 
+<dl> 
+<dt><b>-u</b> :</dt> 
+
+</dl> <dl> 
+<dt> Credit loop check based on UpDown rules</dt> 
+
+</dl> 
+<dl> 
+<dt><b>-t &lt;topo-file</b>&gt; :</dt> 
+
+</dl> <dl> 
+<dt> Specifies the topology file name</dt> 
+
+</dl> 
+<dl> 
+<dt><b>-s &lt;sys-name</b>&gt; :</dt> 
+
+</dl> <dl> 
+<dt> Specifies the local system name. Meaningful only if a topology file is specified</dt> 
+
+</dl> 
+<dl> 
+<dt><b>-i &lt;dev-index</b>&gt; :</dt> 
+
+</dl> <dl> 
+<dt> Specifies the index of the device of the port used to connect to the IB fabric (in case of multiple devices on the local system)</dt> 
+
+</dl> 
+<dl> 
+<dt><b>-p &lt;port-num</b>&gt; :</dt> 
+
+</dl> <dl> 
+<dt> Specifies the local device's port num used to connect to the IB fabric</dt> 
+
+</dl> 
+<dl> 
+<dt><b>-o &lt;out-dir</b>&gt; :</dt> 
+
+</dl> <dl> 
+<dt> Specifies the directory where the output files will be placed (default = /var/cache/ibutils)</dt> 
+
+</dl> 
+<dl> 
+<dt><b>-lw &lt;1x|4x|12x</b>&gt; :</dt> 
+
+</dl> <dl> 
+<dt> Specifies the expected link width</dt> 
+
+</dl> 
+<dl> 
+<dt><b>-ls &lt;2.5|5|10</b>&gt; :</dt> 
+
+</dl> <dl> 
+<dt> Specifies the expected link speed</dt> 
+
+</dl> 
+<dl> 
+<dt><b>-pm</b> :</dt> 
+
+</dl> <dl> 
+<dt> Dump all the fabric links, pm Counters into ibdiagnet.pm</dt> 
+
+</dl> 
+<dl> 
+<dt><b>-pc</b> :</dt> 
+
+</dl> <dl> 
+<dt> Reset all the fabric links pmCounters</dt> 
+
+</dl> 
+<dl> 
+<dt><b>-P</b> &lt;PM=&lt;Trash&gt;&gt; :</dt> 
+
+</dl> <dl> 
+<dt> If any of the provided pm is greater then its provided value, print it to screen</dt> 
+
+</dl> 
+<dl> 
+<dt><b>-skip &lt;skip-option(s)</b>&gt; :</dt> 
+
+</dl> <dl> 
+<dt> Skip the executions of the selected checks. Skip options (one or more can be specified) : dup_guids zero_guids pm logical_state part ipoib all</dt> 
+
+</dl> 
+<dl> 
+<dt><b>-wt</b> &lt;file-name&gt;&gt; :</dt> 
+
+</dl> <dl> 
+<dt> Write out the discovered topology into the given file. This flag is useful if you later want to check for changes from the current state of the fabric. A directory named ibdiag_ibnl is also created by this option, and holds the IBNL files required to load this topology. To use these files you will need to set the environment variable named IBDM_IBNL_PATH to that directory. The directory is located in /var/cache/ibutils or in the output directory provided by the -o flag.</dt> 
+
+</dl> 
+<dl> 
+<dt><b>-load_db</b> &lt;file-name&gt;&gt; :</dt> 
+
+</dl> <dl> 
+<dt> Load subnet data from the given .db file, and skip subnet discovery stage. Note: Some of the checks require actual subnet discovery, and therefore would not run when load_db is specified. These checks are : Duplicated/zero guids, link state, SMs status.</dt> 
+
+</dl> 
+<dl> 
+<dt><b>-vlr</b> :</dt> 
+
+</dl> <dl> 
+<dt> VL based Routing - provide this option to create the paths SL file (psl), SL2VL file (slvl) and use them in credit loops check (if -r option is provided).</dt> 
+<dd>NOTE: Since number of paths is N^2 extracting the PSL file may take some time.</dd>
+</dl> 
+<dl> 
+<dt><b>-h|--help</b> :</dt> 
+
+</dl> <dl> 
+<dt> Prints the help page information</dt> 
+
+</dl> 
+<dl> 
+<dt><b>-V|--version</b> :</dt> 
+
+</dl> <dl> 
+<dt> Prints the version of the tool</dt> 
+
+</dl> 
+<dl> 
+<dt><b>--vars</b> :</dt> 
+
+</dl> <dl> 
+<dt> Prints the tool's environment variables and their values</dt> 
+
+</dl>  <h2>ERROR CODES</h2>
+<dl> 
+<dt>1 - Failed to fully discover the fabric</dt> 
+ 
+<dt>2 - Failed to parse command line options</dt> 
+ 
+<dt>3 - Failed to intract with IB fabric</dt> 
+ 
+<dt>4 - Failed to use local device or local port</dt> 
+ 
+<dt>5 - Failed to use Topology File</dt> 
+ 
+<dt>6 - Failed to load requierd Package</dt> 
+
 </dl>
