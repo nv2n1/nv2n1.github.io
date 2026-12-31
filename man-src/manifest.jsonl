@@ -46380,7 +46380,7 @@
 {"id": 341134, "section": "5", "name": "dockerfile-latest", "url": "/docs/linux/man/5-dockerfile-latest/", "title": "dockerfile-latest(5)", "description": "Dockerfile – automate the steps of creating a Docker image"}
 {"id": 341135, "section": "5", "name": "dockerfile", "url": "/docs/linux/man/5-dockerfile/", "title": "dockerfile(5)", "description": "Dockerfile – automate the steps of creating a Docker image"}
 {"id": 341136, "section": "5", "name": "fontdatabase", "url": "/docs/linux/man/5-fontdatabase/", "title": "fontdatabase(5)", "description": "FontDataBase – database of fonts accessible to t1lib."}
-{"id": 341137, "section": "5", "name": "meta", "url": "/docs/linux/man/5-meta/", "title": "meta(5)", "description": ""}
+{"id": 341137, "section": "5", "name": "meta", "url": "/docs/linux/man/5-meta/", "title": "meta(5)", "description": "META – [File that specifies metainformation of OCaml packages]"}
 {"id": 341138, "section": "5", "name": "networkmanager-conf", "url": "/docs/linux/man/5-networkmanager-conf/", "title": "networkmanager-conf(5)", "description": "NetworkManager.conf – NetworkManager configuration file"}
 {"id": 341139, "section": "5", "name": "networkmanager", "url": "/docs/linux/man/5-networkmanager/", "title": "networkmanager(5)", "description": "NetworkManager.conf – NetworkManager configuration file"}
 {"id": 341140, "section": "5", "name": "traits", "url": "/docs/linux/man/5-traits/", "title": "traits(5)", "description": "Traits – Lists the traits used by the Motif Toolkit. \"Traits\""}
@@ -46543,7 +46543,7 @@
 {"id": 341297, "section": "5", "name": "cert9", "url": "/docs/linux/man/5-cert9/", "title": "cert9(5)", "description": ""}
 {"id": 341298, "section": "5", "name": "certmonger-conf", "url": "/docs/linux/man/5-certmonger-conf/", "title": "certmonger-conf(5)", "description": "certmonger.conf – configuration file for certmonger"}
 {"id": 341299, "section": "5", "name": "cgconfig-conf", "url": "/docs/linux/man/5-cgconfig-conf/", "title": "cgconfig-conf(5)", "description": "cgconfig.conf – libcgroup configuration file"}
-{"id": 341300, "section": "5", "name": "cgitrc", "url": "/docs/linux/man/5-cgitrc/", "title": "cgitrc(5)", "description": ""}
+{"id": 341300, "section": "5", "name": "cgitrc", "url": "/docs/linux/man/5-cgitrc/", "title": "cgitrc(5)", "description": "cgitrc – runtime configuration for cgit"}
 {"id": 341301, "section": "5", "name": "cgred-conf", "url": "/docs/linux/man/5-cgred-conf/", "title": "cgred-conf(5)", "description": "cgred.conf – libcgroup configuration file"}
 {"id": 341302, "section": "5", "name": "cgrules-conf", "url": "/docs/linux/man/5-cgrules-conf/", "title": "cgrules-conf(5)", "description": "cgrules.conf – libcgroup configuration file"}
 {"id": 341303, "section": "5", "name": "charmap", "url": "/docs/linux/man/5-charmap/", "title": "charmap(5)", "description": "charmap – character set description file"}
@@ -46786,7 +46786,7 @@
 {"id": 341540, "section": "5", "name": "freshclam", "url": "/docs/linux/man/5-freshclam/", "title": "freshclam(5)", "description": "freshclam.conf – Configuration file for Clam AntiVirus database update tool"}
 {"id": 341541, "section": "5", "name": "fs", "url": "/docs/linux/man/5-fs/", "title": "fs(5)", "description": "filesystems – Linux filesystem types: ext, ext2, ext3, ext4, hpfs, iso9660, JFS, minix, msdos, ncpfs nfs, ntfs, proc, Reiserfs, smb, sysv, umsdos, vfat, XFS, xiafs"}
 {"id": 341542, "section": "5", "name": "fstab", "url": "/docs/linux/man/5-fstab/", "title": "fstab(5)", "description": "fstab – static information about the filesystems"}
-{"id": 341543, "section": "5", "name": "fsvs-options", "url": "/docs/linux/man/5-fsvs-options/", "title": "fsvs-options(5)", "description": "Further options for FSVS. – FSVS understands some other options, that modify its behaviour."}
+{"id": 341543, "section": "5", "name": "fsvs-options", "url": "/docs/linux/man/5-fsvs-options/", "title": "fsvs-options(5)", "description": "Further options for FSVS. –"}
 {"id": 341544, "section": "5", "name": "ftpusers", "url": "/docs/linux/man/5-ftpusers/", "title": "ftpusers(5)", "description": "ftpusers – list of users that may not log in via the FTP daemon"}
 {"id": 341545, "section": "5", "name": "fusesmb", "url": "/docs/linux/man/5-fusesmb/", "title": "fusesmb(5)", "description": "fusesmb.conf – the configuration file for fusesmb"}
 {"id": 341546, "section": "5", "name": "fzdefaults", "url": "/docs/linux/man/5-fzdefaults/", "title": "fzdefaults(5)", "description": "fzdefaults.xml – Default options for FileZilla"}
@@ -46870,7 +46870,7 @@
 {"id": 341624, "section": "5", "name": "hosts_access", "url": "/docs/linux/man/5-hosts_access/", "title": "hosts_access(5)", "description": "hosts_access – format of host access control files"}
 {"id": 341625, "section": "5", "name": "hosts_options", "url": "/docs/linux/man/5-hosts_options/", "title": "hosts_options(5)", "description": "hosts_options – host access control language extensions"}
 {"id": 341626, "section": "5", "name": "html2psrc", "url": "/docs/linux/man/5-html2psrc/", "title": "html2psrc(5)", "description": "html2psrc – configuration file format for html2ps(1)"}
-{"id": 341627, "section": "5", "name": "html2textrc", "url": "/docs/linux/man/5-html2textrc/", "title": "html2textrc(5)", "description": "html2textrc – formatting properties file for"}
+{"id": 341627, "section": "5", "name": "html2textrc", "url": "/docs/linux/man/5-html2textrc/", "title": "html2textrc(5)", "description": "html2textrc – formatting properties file for html2text(1)"}
 {"id": 341628, "section": "5", "name": "hwclock", "url": "/docs/linux/man/5-hwclock/", "title": "hwclock(5)", "description": "hwclock – settings that affect the behaviour of the hwclock init script"}
 {"id": 341629, "section": "5", "name": "ibus-conf", "url": "/docs/linux/man/5-ibus-conf/", "title": "ibus-conf(5)", "description": "ibus.conf – X input preload/configuration file for ibus"}
 {"id": 341630, "section": "5", "name": "ibus", "url": "/docs/linux/man/5-ibus/", "title": "ibus(5)", "description": "IBUS – dconf database file for IBus"}
@@ -46890,7 +46890,7 @@
 {"id": 341644, "section": "5", "name": "incron-conf", "url": "/docs/linux/man/5-incron-conf/", "title": "incron-conf(5)", "description": "/etc/incron.conf – main config file for inotify cron (incron)"}
 {"id": 341645, "section": "5", "name": "incron", "url": "/docs/linux/man/5-incron/", "title": "incron(5)", "description": "/etc/incron.conf – main config file for inotify cron (incron)"}
 {"id": 341646, "section": "5", "name": "incrontab", "url": "/docs/linux/man/5-incrontab/", "title": "incrontab(5)", "description": "incrontab – tables for driving inotify cron (incron)"}
-{"id": 341647, "section": "5", "name": "info", "url": "/docs/linux/man/5-info/", "title": "info(5)", "description": ""}
+{"id": 341647, "section": "5", "name": "info", "url": "/docs/linux/man/5-info/", "title": "info(5)", "description": "info – readable online documentation"}
 {"id": 341648, "section": "5", "name": "init-d-script", "url": "/docs/linux/man/5-init-d-script/", "title": "init-d-script(5)", "description": "init-d-script – interpreter for short and simple init.d scripts"}
 {"id": 341649, "section": "5", "name": "init", "url": "/docs/linux/man/5-init/", "title": "init(5)", "description": "init – Upstart init daemon job configuration"}
 {"id": 341650, "section": "5", "name": "initramfs-conf", "url": "/docs/linux/man/5-initramfs-conf/", "title": "initramfs-conf(5)", "description": "initramfs.conf – configuration file for mkinitramfs"}
@@ -46980,7 +46980,7 @@
 {"id": 341735, "section": "5", "name": "krb5-conf", "url": "/docs/linux/man/5-krb5-conf/", "title": "krb5-conf(5)", "description": "krb5.conf – Kerberos configuration file"}
 {"id": 341736, "section": "5", "name": "ksysguarddrc", "url": "/docs/linux/man/5-ksysguarddrc/", "title": "ksysguarddrc(5)", "description": ""}
 {"id": 341737, "section": "5", "name": "l2tp-secrets", "url": "/docs/linux/man/5-l2tp-secrets/", "title": "l2tp-secrets(5)", "description": "l2tp-secrets – L2TPD secrets file"}
-{"id": 341738, "section": "5", "name": "lcovrc", "url": "/docs/linux/man/5-lcovrc/", "title": "lcovrc(5)", "description": "lcovrc – lcov configuration file"}
+{"id": 341738, "section": "5", "name": "lcovrc", "url": "/docs/linux/man/5-lcovrc/", "title": "lcovrc(5)", "description": "lcovrc – lcovrc documentation"}
 {"id": 341739, "section": "5", "name": "ldap-conf", "url": "/docs/linux/man/5-ldap-conf/", "title": "ldap-conf(5)", "description": "ldap.conf, .ldaprc – LDAP configuration file/environment variables"}
 {"id": 341740, "section": "5", "name": "ldap", "url": "/docs/linux/man/5-ldap/", "title": "ldap(5)", "description": "ldap.conf, .ldaprc – LDAP configuration file/environment variables"}
 {"id": 341741, "section": "5", "name": "ldap_table", "url": "/docs/linux/man/5-ldap_table/", "title": "ldap_table(5)", "description": "ldap_table – Postfix LDAP client configuration"}
@@ -47049,7 +47049,7 @@
 {"id": 341804, "section": "5", "name": "mailto", "url": "/docs/linux/man/5-mailto/", "title": "mailto(5)", "description": ""}
 {"id": 341805, "section": "5", "name": "mailx-conf", "url": "/docs/linux/man/5-mailx-conf/", "title": "mailx-conf(5)", "description": ""}
 {"id": 341806, "section": "5", "name": "mailx_event-conf", "url": "/docs/linux/man/5-mailx_event-conf/", "title": "mailx_event-conf(5)", "description": ""}
-{"id": 341807, "section": "5", "name": "mairixrc", "url": "/docs/linux/man/5-mairixrc/", "title": "mairixrc(5)", "description": "mairixrc – configuration file for"}
+{"id": 341807, "section": "5", "name": "mairixrc", "url": "/docs/linux/man/5-mairixrc/", "title": "mairixrc(5)", "description": "mairixrc – configuration file for mairix(1)"}
 {"id": 341808, "section": "5", "name": "makedumpfile-conf", "url": "/docs/linux/man/5-makedumpfile-conf/", "title": "makedumpfile-conf(5)", "description": "makedumpfile.conf – The filter configuration file for makedumpfile(8)."}
 {"id": 341809, "section": "5", "name": "makedumpfile", "url": "/docs/linux/man/5-makedumpfile/", "title": "makedumpfile(5)", "description": "makedumpfile.conf – The filter configuration file for makedumpfile(8)."}
 {"id": 341810, "section": "5", "name": "man", "url": "/docs/linux/man/5-man/", "title": "man(5)", "description": "man.config – configuration data for man"}
@@ -47262,7 +47262,7 @@
 {"id": 342018, "section": "5", "name": "pam_afs_session", "url": "/docs/linux/man/5-pam_afs_session/", "title": "pam_afs_session(5)", "description": "pam_afs_session – AFS PAG and token PAM module"}
 {"id": 342019, "section": "5", "name": "pam_env-conf", "url": "/docs/linux/man/5-pam_env-conf/", "title": "pam_env-conf(5)", "description": "pam_env.conf, environment – the environment variables config files"}
 {"id": 342020, "section": "5", "name": "pam_env", "url": "/docs/linux/man/5-pam_env/", "title": "pam_env(5)", "description": "pam_env.conf – the environment variables config file"}
-{"id": 342021, "section": "5", "name": "pam_krb5", "url": "/docs/linux/man/5-pam_krb5/", "title": "pam_krb5(5)", "description": "pam_krb5 – Kerberos 5 authentication"}
+{"id": 342021, "section": "5", "name": "pam_krb5", "url": "/docs/linux/man/5-pam_krb5/", "title": "pam_krb5(5)", "description": "pam_krb5 – Kerberos PAM module"}
 {"id": 342022, "section": "5", "name": "pam_ldap", "url": "/docs/linux/man/5-pam_ldap/", "title": "pam_ldap(5)", "description": "pam_ldap – LDAP pluggable authentication module"}
 {"id": 342023, "section": "5", "name": "pam_mount-conf", "url": "/docs/linux/man/5-pam_mount-conf/", "title": "pam_mount-conf(5)", "description": "pam_mount.conf – Description of the pam_mount configuration file"}
 {"id": 342024, "section": "5", "name": "pam_winbind-conf", "url": "/docs/linux/man/5-pam_winbind-conf/", "title": "pam_winbind-conf(5)", "description": "pam_winbind.conf – Configuration file of PAM module for Winbind"}
@@ -47322,7 +47322,7 @@
 {"id": 342078, "section": "5", "name": "pptpd-conf", "url": "/docs/linux/man/5-pptpd-conf/", "title": "pptpd-conf(5)", "description": "pptpd.conf – PPTP VPN daemon configuration"}
 {"id": 342079, "section": "5", "name": "prelink-conf", "url": "/docs/linux/man/5-prelink-conf/", "title": "prelink-conf(5)", "description": "prelink – prelink ELF shared libraries and binaries to speed up startup time"}
 {"id": 342080, "section": "5", "name": "prelink", "url": "/docs/linux/man/5-prelink/", "title": "prelink(5)", "description": "prelink – prelink ELF shared libraries and binaries to speed up startup time"}
-{"id": 342081, "section": "5", "name": "prerex", "url": "/docs/linux/man/5-prerex/", "title": "prerex(5)", "description": "prerex_format — a format for prerequisite-chart descriptions"}
+{"id": 342081, "section": "5", "name": "prerex", "url": "/docs/linux/man/5-prerex/", "title": "prerex(5)", "description": "prerex_format – a format for prerequisite-chart descriptions"}
 {"id": 342082, "section": "5", "name": "print_event-conf", "url": "/docs/linux/man/5-print_event-conf/", "title": "print_event-conf(5)", "description": ""}
 {"id": 342083, "section": "5", "name": "printers-conf", "url": "/docs/linux/man/5-printers-conf/", "title": "printers-conf(5)", "description": "printers.conf – printer configuration file for cups"}
 {"id": 342084, "section": "5", "name": "printers", "url": "/docs/linux/man/5-printers/", "title": "printers(5)", "description": ""}
