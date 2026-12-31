@@ -4,257 +4,214 @@ name: "variables"
 section: "1"
 letter: "v"
 url: "/docs/linux/man/1-variables/"
-description: "variables(1) Linux manual page"
+description: "variables"
 ---
 
 <h2>GRASS variables and environment variables</h2>
-<p> There are two types of variables:</p>
-<dl>
-<dl>
-<dd> shell environment variables,</dd>
-<dd> GRASS gisenv variables.</dd></dl>
-</dl>
-<p> There are a number of shell environment variable groups:</p>
-<dl>
-<dl>
-<dd> PNG driver</dd>
-<dd> PS driver (PostScript)</dd>
-<dd> variables for direct rendering</dd>
-<dd> variables for internal use</dd></dl>
-</dl>
-<p> Any setting which needs to be modifiable by a GRASS program (e.g. MONITOR) has to be a GRASS <i>gisenv</i> variable.</p>
-<h2>GRASS-related Files</h2>
-<p> GRASS maintains some settings in a number of files on the system. They are detailed below.</p>
-<h2>Setting environment variables</h2>
-<p> Setting environment variables depends on the shell being used: </p>
-<p>&nbsp;&nbsp;Bash:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;export VARIABLE=value </p>
-<p>or </p>
-<p>&nbsp;&nbsp;Csh:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;setenv VARIABLE value </p>
-<p>or </p>
-<p>&nbsp;&nbsp;Cmd.exe&nbsp;(Windows): set VARIABLE=value</p>
-<h2>Setting environment variables permanently</h2>
-<dl>
-<dl>
-<dd> To get personal BASH shell definitions (aliases, color listing option, &#8230;) into GRASS, store them in:<br/>
- $HOME/.grass.bashrc</dd>
-<dd> To get personal CSH shell definitions (aliases, color listing option, &#8230;) into GRASS, store them in:<br/>
- $HOME/.grass.cshrc</dd></dl>
-</dl>
-<h2>Setting GRASS variables</h2>
-<p> Use &quot;g.gisenv&quot; within GRASS. This permanently predefines GRASS variables in the .grassrc6 file. </p>
-<p> Usage: </p>
-<p> g.gisenv set=&quot;VARIABLE=VALUE&quot; </p>
-<p> It looks unusual with two equals signs, but g.gisenv serves dual duty for getting and setting GRASS variables. </p>
-<p> If the user just specifies a variable name, it defaults to &quot;get&quot; mode. For example: </p>
-<p> GRASS ~&gt; g.gisenv GRASS_GUI<br/>
- text </p>
-<h2>List of selected (GRASS related) environment variables</h2>
-<p> [ To be set from the terminal shell or startup scripts ] </p>
-<p> GISBASE </p>
-<p>&nbsp;&nbsp;directory where GRASS lives. This is set automatically by the startup script. </p>
-<p> GISRC </p>
-<p>&nbsp;&nbsp;name of .grassrc6 file. GISRCRC defines the system wide value while in a GRASS session. </p>
-<p> GRASS_ADDON_PATH<br/>
- [grass startup script] </p>
-<p>&nbsp;&nbsp;allows to specify additional paths to local GRASS modules extra to standard distribution. </p>
-<p> GRASS_ADDON_ETC<br/>
- [libgis, g.findetc] </p>
-<p>&nbsp;&nbsp;specify paths where support files&nbsp;(etc/)&nbsp;may be found external to standard distribution. </p>
-<p> GRASS_BATCH_JOB </p>
-<p>&nbsp;&nbsp;defines the name&nbsp;(path)&nbsp;of a shell script to be processed as batch job. </p>
-<p> GRASS_ERROR_MAIL </p>
-<p>&nbsp;&nbsp;set to any value to send user mail on an error or warning that&nbsp; happens while stderr is being redirected. </p>
-<p> GRASS_GNUPLOT<br/>
- [i.spectral] </p>
-<p>&nbsp;&nbsp;program to use for plotting&nbsp;&quot;gnuplot&quot;&nbsp;data </p>
-<p> GRASS_GUI </p>
-<p>&nbsp;&nbsp;either&nbsp;&quot;text&quot;&nbsp;or&nbsp;&quot;tcltk&quot;&nbsp;to define non-/graphical startup. Can also specify the name of the GUI to use, e.g. &quot;gis.m&quot;, &quot;d.m&quot; or dqwxpython&quot; (<i>wx name subject to change</i>). Also exists as a GRASS gisenv variable (see below). If this shell variable exists at GRASS startup, it will determine the GUI used. If it is not defined startup will default to the last GUI used. </p>
-<p> GRASS_FONT_CAP<br/>
- [g.mkfontcap, d.font, display drivers] </p>
-<p>&nbsp;&nbsp;Specifies an alternative location&nbsp;(to&nbsp;$GISBASE/etc/fontcap)&nbsp;for&nbsp; the font configuration file. </p>
-<p> GRASS_HEIGHT<br/>
- [d.mon] </p>
-<p>&nbsp;&nbsp;defines the height of GRASS monitor, see also GRASS_WIDTH </p>
-<p> GRASS_HTML_BROWSER<br/>
- [init.sh, d.m, gis.m] </p>
-<p>&nbsp;&nbsp;defines name of HTML browser.&nbsp;&nbsp;For most platforms this should be an executable in your PATH, or the full path to an executable.<br/>
- Mac OS X runs applications differently from the CLI. Therefore, GRASS_HTML_BROWSER should be the application&#8217;s signature, which is a domain-like name, just reversed. ie: com.apple.Safari. To find an application&#8217;s signature, type the following in a Terminal (fill in the path to the application you are interested in, for example: /Applications/Safari.app):<br/>
- <i>grep -A 1 &quot;CFBundleIdentifier&quot;</i> <i>/path/to/application.app</i><i>/Contents/Info.plist</i><br/>
- The signature is the following the , without the bracketing tags. </p>
-<p> GRASS_INT_ZLIB<br/>
- [libgis] </p>
-<p>&nbsp;&nbsp;If the environment variable GRASS_INT_ZLIB exists, new compressed rasters will be compressed using zlib instead of RLE compression. Such rasters will have a &quot;compressed&quot; value of 2 in the cellhd file.<br/>
- Obviously, decompression is controlled by the raster&#8217;s &quot;compressed&quot; value, not the environment variable. </p>
-<p> GRASS_MESSAGE_FORMAT<br/>
- [various modules]<br/>
- Maybe set to either &quot;standard&quot; or &quot;gui&quot; (normally GRASS takes care) </p>
-<p> GRASS_MOUSE_BUTTON<br/>
- [various modules] </p>
-<p>&nbsp;&nbsp;swaps mouse buttons for two-button or left-handed mice. Its value has three digits 1, 2, and 3, which represent default left, middle, and right buttons respectively. Setting to &quot;132&quot; will swap middle and right buttons. Note that this variable should be set before a display driver is initialized (e.g., d.mon x0). </p>
-<p> GRASS_PAGER<br/>
- [various modules]<br/>
- Maybe set to either &quot;less&quot; or &quot;more&quot; </p>
-<p> GRASS_PERL<br/>
- [Used during install process for generating man pages] </p>
-<p>&nbsp;&nbsp;set perl with path </p>
-<p> GRASS_RND_SEED </p>
-<p>&nbsp;&nbsp;set random seed for r.mapcalc rand()&nbsp;function </p>
-<p> GRASS_SH<br/>
- [shell scripts on Windows]<br/>
- Path to bourne shell interpreter used to run shell scripts </p>
-<p> GRASS_TCLSH<br/>
- [nviz] </p>
-<p>&nbsp;&nbsp;set tclsh shell name to override&nbsp;&#8216;tclsh&#8217; </p>
-<p> GRASS_XTERM<br/>
- lib/init/grass-xterm-wrapper<br/>
- lib/init/grass-xterm-mac </p>
-<p>&nbsp;&nbsp;set to any value&nbsp;(e.g. rxvt, aterm, gnome-terminal, konsole)&nbsp;to substitute &#8216;x-terminal-emulator&#8217; or &#8216;xterm&#8217;. The Mac OS X app startup defaults to an internal &#8216;$GISBASE/etc/grass-xterm-mac&#8217;, which emulates the necessary xterm functionality in Terminal.app. </p>
-<p> GRASS_UI_TERM </p>
-<p>&nbsp;&nbsp;set to any value to use the terminal based parser </p>
-<p> GRASS_VERSION </p>
-<p>&nbsp;&nbsp;reports the current version number&nbsp;(used by R-stats interface etc); </p>
-<p>&nbsp;&nbsp;should not be changed by user </p>
-<p> GRASS_WIDTH<br/>
- [d.mon] </p>
-<p>&nbsp;&nbsp;defines the width of GRASS monitor, see also GRASS_HEIGHT </p>
-<p> GRASS_WISH<br/>
- [d.m, nviz] </p>
-<p>&nbsp;&nbsp;set wish shell name to override&nbsp;&#8216;wish&#8217; </p>
-<p> GRASS_NO_GLX_PBUFFERS<br/>
- [nviz] </p>
-<p>&nbsp;&nbsp;set to any value to disable the use of Pbuffers </p>
-<p> GRASS_NO_GLX_PIXMAPS<br/>
- [nviz] </p>
-<p>&nbsp;&nbsp;set to any value to disable the use of GLX Pixmaps</p>
-<h3>List of selected GRASS PNG driver environment variables</h3>
-<p> [ These variables control the function of the PNG Driver. ] </p>
-<p> GRASS_PNGFILE </p>
-<p>&nbsp;&nbsp;name of PNG output file. If it ends with&nbsp;&quot;.ppm&quot;&nbsp;a PPM file will be created. </p>
-<p> GRASS_WIDTH </p>
-<p>&nbsp;&nbsp;defines the width of GRASS monitor, see also GRASS_HEIGHT </p>
-<p> GRASS_HEIGHT </p>
-<p>&nbsp;&nbsp;defines the height of GRASS monitor, see also GRASS_WIDTH </p>
-<p> GRASS_BACKGROUNDCOLOR </p>
-<p>&nbsp;&nbsp;defines the background color of the image created by the PNG driver </p>
-<p> GRASS_TRANSPARENT </p>
-<p>&nbsp;&nbsp;if&nbsp;&quot;TRUE&quot;, the image created by the PNG driver will have a transparent background </p>
-<p> GRASS_PNG_COMPRESSION </p>
-<p>&nbsp;&nbsp;compression level of PNG files&nbsp;(0&nbsp;=&nbsp;none, 1&nbsp;=&nbsp;fastest, 9&nbsp;=&nbsp;best) </p>
-<p> GRASS_TRUECOLOR </p>
-<p>&nbsp;&nbsp;if&nbsp;&quot;TRUE&quot;, the PNG driver generates a true-color image </p>
-<p> GRASS_PNG_AUTO_WRITE </p>
-<p>&nbsp;&nbsp;tells the PNG driver to write the image to a file whenever a client disconnects, rather than waiting until you stop the monitor </p>
-<p> GRASS_PNG_READ </p>
-<p>&nbsp;&nbsp;if&nbsp;&quot;TRUE&quot;, the PNG driver will initialize the image from the contents of $GRASS_PNGFILE </p>
-<p> GRASS_PNG_MAPPED </p>
-<p>&nbsp;&nbsp;if&nbsp;&quot;TRUE&quot;, the PNG driver will map&nbsp;$GRASS_PNGFILE as its framebuffer, rather than using memory; this only works with BMP files</p>
-<h3>List of selected GRASS PS driver environment variables</h3>
-<p> [ These variables control the function of the PS Driver. ] </p>
-<p> GRASS_PSFILE </p>
-<p>&nbsp;&nbsp;name of output file. If it ends with&nbsp;&quot;.eps&quot;&nbsp;an EPS file will be created. </p>
-<p> GRASS_PAPER </p>
-<p>&nbsp;&nbsp;sets the screen dimensions and margins to fit a standard paper size, see also GRASS_WIDTH, GRASS_HEIGHT. </p>
-<p> GRASS_WIDTH </p>
-<p>&nbsp;&nbsp;defines the width of the screen, see also GRASS_HEIGHT </p>
-<p> GRASS_HEIGHT </p>
-<p>&nbsp;&nbsp;defines the height of the screen, see also GRASS_WIDTH </p>
-<p> GRASS_TRUECOLOR </p>
-<p>&nbsp;&nbsp;if&nbsp;&quot;TRUE&quot;, the PS driver generates color output, otherwise monochrome. </p>
-<p> GRASS_LANDSCAPE </p>
-<p>&nbsp;&nbsp;if&nbsp;&quot;TRUE&quot;, the screen is rotated 90 degrees counter-clockwise so that a &quot;landscape&quot; screen fits better on dqportrait&quot; paper. </p>
-<p> GRASS_PS_HEADER </p>
-<p>&nbsp;&nbsp;if&nbsp;&quot;FALSE&quot;, the output is appended to any existing file, and no prolog or setup sections are generated. </p>
-<p> GRASS_PS_TRAILER </p>
-<p>&nbsp;&nbsp;if&nbsp;&quot;FALSE&quot;, no trailer section is generated.</p>
-<h3>List of selected GRASS environment variables for direct rendering</h3>
-<p> [ In addition to those which are understood by the PNG Driver, the following variables affect direct rendering. ] </p>
-<p> GRASS_RENDER_IMMEDIATE </p>
-<p>&nbsp;&nbsp;tells the raster library to use its built-in PNG/PS driver rather than connecting to an external monitor process using sockets. If GRASS_RENDER_IMMEDIATE=TRUE is set, there is no need to run dqd.mon start=PNG&quot; </p>
-<p> GRASS_FONT </p>
-<p>&nbsp;&nbsp;specifies the font as either the name of a font from $GISBASE/etc/fontcap (or alternative fontcap file specifed by GRASS_FONT_CAP), or alternatively the full path to a FreeType font file. </p>
-<p> GRASS_ENCODING </p>
-<p>&nbsp;&nbsp;the encoding to be assumed for text which is drawn using a freetype font; may be any encoding know to &quot;iconv&quot;.</p>
-<h3>List of selected internal GRASS environment variables</h3>
-<p> [ These variables are intended <code>for internal use only</code> by the GRASS software to facilitate communiction between the GIS engine, GRASS scripts, and the GUI. The user should not set these in a GRASS session. They are meant to be set locally for specific commands. ] </p>
-<p> GRASS_OVERWRITE<br/>
- [all modules] </p>
-<p>&nbsp;&nbsp;toggles map overwrite.</p>
-<dl>
-<dl>
-<dd>
-&nbsp;0 &#8211; maps are protected&nbsp;(default),</dd>
-<dd>
-&nbsp;1 &#8211; maps with identical names will be overwritten.</dd></dl>
-</dl>
-<p> This variable is automatically created by g.parser so that the dq&#8211;overwrite&quot; option will be inherited by dependant modules as the script runs. Setting either the GRASS_OVERWRITE environment variable or the OVERWRITE gisenv variable detailed below will cause maps with identical names to be overwritten. </p>
-<p> GRASS_VERBOSE<br/>
- [all modules] </p>
-<p>&nbsp;&nbsp;toggles verbosity level</p>
-<dl>
-<dl>
-<dd>
-&nbsp;0 &#8211; only errors and warnings are printed</dd>
-<dd>
-&nbsp;1 &#8211; progress messages are printed&nbsp;(percent complete)</dd>
-<dd>
-&nbsp;2 &#8211; all module messages are printed</dd>
-<dd>
-&nbsp;3 &#8211; additional verbose messages are printed</dd></dl>
-</dl>
-<p> This variable is automatically created by <i>g.parser</i> so that the &quot;&#8211;verbose&quot; or &quot;&#8211;quiet&quot; flags will be inherited by dependant modules as the script runs. </p>
-<p> GRASS_REGION<br/>
- [libgis] </p>
-<p>&nbsp;&nbsp;Override region settings, separate parameters with a&nbsp;&quot;;&quot;. Format is the same as in the WIND region settings file. Otherwise use is the same as WIND_OVERRIDE. </p>
-<p> WIND_OVERRIDE<br/>
- [libgis] </p>
-<p>&nbsp;&nbsp; It causes programs to use the specified named region (created with e.g. &quot;g.region save=&#8230;&quot;) to be used as the current region, instead of the region from the WIND file.<br/>
- This allows programs such as gis.m to run external commands on an alternate region without having to modify the WIND file then change it back afterwards. </p>
-<h2>List of selected GRASS gisenv variables</h2>
-<p> [ Use g.gisenv to get/set/unset/change them ] </p>
-<p> DEBUG<br/>
- [entire GRASS] </p>
-<p>&nbsp;&nbsp;sets level of debug message output&nbsp;(0: no debug messages)<br/>
- g.gisenv set=DEBUG=0 </p>
-<p> DM_FORM_MODE<br/>
- [d.m] </p>
-<p>&nbsp;&nbsp;sets default form mode&nbsp;(txt or gui)<br/>
- g.gisenv set=DM_FORM_MODE=txt </p>
-<p> GISDBASE </p>
-<p>&nbsp;&nbsp;initial database </p>
-<p> GIS_LOCK </p>
-<p>&nbsp;&nbsp;lock ID to prevent parallel GRASS use, </p>
-<p>&nbsp;&nbsp;process id of the start-up shell script </p>
-<p> GRASS_DB_ENCODING<br/>
- [d.what.vect/forms library] </p>
-<p>&nbsp;&nbsp;encoding of query form&nbsp;(utf-8, ascii, iso8859-1, koi8-r) </p>
-<p> GRASS_GUI </p>
-<p>&nbsp;&nbsp;either&nbsp;&quot;text&quot;&nbsp;or&nbsp;&quot;tcltk&quot;&nbsp;to define non-/graphical startup. Can also specify the name of the GUI to use, e.g. &quot;gis.m&quot;, &quot;d.m&quot; or dqwxpython&quot; (<i>wx name subject to change</i>). Can also exist as a GRASS startup shell variable. The gisenv setting defines what GUI GRASS will use the next time it starts. </p>
-<p> LOCATION </p>
-<p>&nbsp;full path to location directory </p>
-<p> LOCATION_NAME </p>
-<p>&nbsp;initial location name </p>
-<p> MAPSET </p>
-<p>&nbsp;&nbsp;initial mapset </p>
-<p> OVERWRITE<br/>
- [all modules] </p>
-<p>&nbsp;&nbsp;toggles map overwrite. </p>
-<p>&nbsp;With 0 maps are protected&nbsp;(default),&nbsp; </p>
-<p>&nbsp;With 1 maps with identical names will be overwritten. </p>
-<p>&nbsp;&nbsp;Example: g.gisenv set=&quot;OVERWRITE=0&quot; </p>
-<p>&nbsp;&nbsp;You can force an overwrite for an individual command by adding&nbsp;&quot;&#8211;o&quot;&nbsp;to the command:&nbsp; </p>
-<p>&nbsp;&nbsp;r.in.gdal --o output=existing_map &#8230; </p>
-<h2>GRASS-related Files</h2>
-<p> $HOME/.grassrc6 </p>
-<p>&nbsp;&nbsp;stores the GRASS variables&nbsp;(but not environment variables) </p>
-<p> $HOME/.grasslogin6 </p>
-<p>stores the DBMI passwords in this hidden file Only the file owner can access this file. </p>
-<p> $HOME/GIS_ERROR_LOG </p>
-<p>&nbsp;&nbsp;If this file exists then all GRASS error and warning messages are&nbsp; logged here. Applies to current user. To generate the file, use: </p>
-<p>touch&nbsp;$HOME/GIS_ERROR_LOG </p>
-<p> $GISBASE/GIS_ERROR_LOG </p>
-<p>&nbsp;&nbsp;If this file exists then all GRASS error and warning messages are&nbsp; logged here. Applies to all users. (proper write permissions must be in place) </p>
-<p> <i>Note:</i> Error and warning messages encountered while using the GUI menus are not logged.</p>
-<h3>SEE ALSO</h3>
-<p> <i> g.gisenv, g.parser </i> </p>
-<p> <i>Last changed: $Date: 2008-04-15 19:10:05 +0200 (Tue, 15 Apr 2008) $</i> </p>
-<p> Help Index </p>
+<p>A variable in scripting is a symbolic name that holds data which can be used and modified during script execution. Variables allow scripts to store and manipulate values dynamically, making them more flexible and reusable. In GRASS, there are two types of variables:</p> <ul> <li>shell environment variables,</li> <li>GRASS gisenv variables.</li>
+</ul><p>There are a number of <i>shell</i> environment variable groups:</p><ul> <li>variables for rendering</li> <li>variables for internal use</li>
+</ul><p><i>Note:</i> Any setting which needs to be modifiable by a GRASS module (e.g. MONITOR by <i>d.mon</i>) has to be a GRASS gisenv variable.</p><h2>Setting shell environment variables</h2>
+<p>Setting shell environment variables depends on the shell being used: <br/> Bash: <br/>
+</p>
+<pre>export VARIABLE=value
+</pre>
+<p>Csh: <br/>
+</p>
+<pre>setenv VARIABLE value
+</pre>
+<p>Cmd.exe (Windows): <br/>
+</p>
+<pre>set VARIABLE=value
+</pre>
+<p>To set up shell environment variables permanently:</p> <ul> <li>To get personal BASH shell definitions (aliases, color listing option, ...) into GRASS, store them in: <br/> $HOME/.grass8/bashrc</li> <li>To get personal CSH shell definitions (aliases, color listing option, ...) into GRASS, store them in: <br/> $HOME/.grass8/cshrc</li>
+</ul> <h2>Setting GRASS gisenv variables</h2>
+<p>Use <i>g.gisenv</i> within GRASS. This permanently predefines GRASS variables in the $HOME/.grass8/rc file (Linux, Mac, BSD, ...) or in the %APPDATA%\Roaming\GRASS8\rc file (Windows) after the current GRASS session is closed. <br/> Usage: <br/>
+</p>
+<pre>g.gisenv set=&quot;VARIABLE=VALUE&quot;
+</pre>
+<p>It looks unusual with two equals signs, but <i>g.gisenv</i> serves dual duty for getting and setting GRASS variables.</p>
+<p>If the user just specifies a variable name, it defaults to <b>get</b> mode. For example: <br/>
+</p>
+<pre>g.gisenv MAPSET
+PERMANENT
+</pre> <h2>List of selected (GRASS related) shell environment variables</h2>
+<p>[ To be set from the terminal shell or startup scripts ]</p>
+<dl> 
+<dt>GISBASE</dt> 
+<dd>directory where GRASS lives. This is set automatically by the startup script.</dd> 
+<dt>GISRC</dt> 
+<dd>name of $HOME/.grass8/rc file. Defines the system wide value when starting a GRASS session. Within a GRASS session, a temporary copy of this file will be used.</dd> 
+<dt>GRASS_ADDON_PATH</dt> 
+<dd>[grass startup script, g.extension] <br/> specifies additional path(s) containing local and/or custom GRASS modules extra to the standard distribution.</dd> 
+<dt>GRASS_ADDON_BASE</dt> 
+<dd>[grass startup script] <br/> allows specifying additional GISBASE for local GRASS modules (normally installed as GRASS Addons by g.extension module) extra to standard distribution. The default on GNU/Linux is $HOME/.grass8/addons, on MS Windows %APPDATA%\Roaming\GRASS8\addons.</dd> 
+<dt>GRASS_ADDON_ETC</dt> 
+<dd>[libgis, g.findetc] <br/> specify paths where support files (etc/) may be found external to standard distribution.</dd> 
+<dt>GRASS_COMPATIBILITY_TEST</dt> 
+<dd>[libgis] <br/> By default it is not possible to run C modules with a libgis that has a different GIS_H_VERSION, the compatibility test will exit with a fatal error. Setting this variable to 0 (zero) with GRASS_COMPATIBILITY_TEST=0 allows the test to be passed with a warning.</dd> 
+<dt>GRASS_COMPRESSOR</dt> 
+<dd>[libraster] <br/> the compression method for new raster maps can be set with the environment variable GRASS_COMPRESSOR. Supported methods are RLE, ZLIB, LZ4, BZIP2, and ZSTD. The default is ZSTD if available, otherwise ZLIB, which can be changed with e.g. GRASS_COMPRESSOR=ZSTD, granted that GRASS has been compiled with the requested compressor. Compressors that are always available are RLE, ZLIB, and LZ4. The compressors BZIP2 and ZSTD must be enabled when configuring GRASS for compilation.</dd> 
+<dt>GRASS_CONFIG_DIR</dt> 
+<dd>[grass startup script] <br/> specifies root path for GRASS configuration directory. If not specified, the default placement of the configuration directory is used: $HOME on GNU/Linux, $HOME/Library on Mac OS X, and %APPDATA% on MS Windows.</dd> 
+<dt>GRASS_DB_ENCODING</dt> 
+<dd>[various modules, wxGUI] <br/> encoding for vector attribute data (utf-8, ascii, iso8859-1, koi8-r)</dd> 
+<dt>GIS_ERROR_LOG</dt> 
+<dd>If set, GIS_ERROR_LOG should be the absolute path to the log file (a relative path will be interpreted relative to the process’ cwd, not the cwd at the point the user set the variable). If not set, $HOME/GIS_ERROR_LOG is used instead. The file will only be used if it already exists.</dd> 
+<dt>GRASS_ERROR_MAIL</dt> 
+<dd>set to any value to send user mail on an error or warning that happens while stderr is being redirected.</dd> 
+<dt>GRASS_FONT</dt> 
+<dd>[display drivers] <br/> specifies the font as either the name of a font from $GISBASE/etc/fontcap (or alternative fontcap file specified by GRASS_FONT_CAP), or alternatively the full path to a FreeType font file.</dd> 
+<dt>GRASS_ENCODING</dt> 
+<dd>[display drivers] <br/> the encoding to be assumed for text which is drawn using a freetype font; may be any encoding know to <i>iconv</i>.</dd> 
+<dt>GRASS_FONT_CAP</dt> 
+<dd>[g.mkfontcap, d.font, display drivers] <br/> specifies an alternative location (to $GISBASE/etc/fontcap) for the font configuration file.</dd> 
+<dt>GRASS_FULL_OPTION_NAMES</dt> 
+<dd>[parser] <br/> Generates a warning if GRASS_FULL_OPTION_NAMES is set (to anything) and a found string is not an exact match for the given string.</dd> 
+<dt>GRASS_GUI</dt> 
+<dd>either text (text user interface), gtext (text user interface with GUI welcome screen), or gui (graphical user interface) to define non-/graphical startup. Can also specify the name of the GUI to use, e.g. wxpython (<i>wxGUI</i>). Also exists as a GRASS gisenv variable (see below). If this shell variable exists at GRASS startup, it will determine the GUI used. If it is not defined startup will default to the last GUI used.</dd> 
+<dt>GRASS_HTML_BROWSER</dt> 
+<dd>[init.sh, wxgui] <br/> defines name of HTML browser. For most platforms this should be an executable in your PATH, or the full path to an executable. <br/> Mac OS X runs applications differently from the CLI. Therefore, GRASS_HTML_BROWSER should be the application’s signature, which is a domain-like name, just reversed, i.e. com.apple.Safari. To find an application’s signature, type the following in a Terminal (fill in the path to the application you are interested in, for example: /Applications/Safari.app): <br/>     grep -A 1 &quot;CFBundleIdentifier&quot; <i>/path/to/application.app</i>/Contents/Info.plist <br/>   The signature is the &lt;string&gt; following the &lt;key&gt;, without the bracketing &lt;string&gt; tags.</dd> 
+<dt>GRASS_INT_ZLIB</dt> 
+<dd>[libraster] <br/> if the environment variable GRASS_INT_ZLIB exists and has the value 0, new compressed <i>integer</i> (CELL type) raster maps will be compressed using RLE compression. <br/> If the variable doesn’t exist, or the value is non-zero, zlib compression will be used instead. Such rasters will have a compressed value of 2 in the cellhd file. <br/> Obviously, decompression is controlled by the raster’s compressed value, not the environment variable.</dd> 
+<dt>GRASS_ZLIB_LEVEL</dt> 
+<dd>[libgis] <br/> if the environment variable GRASS_ZLIB_LEVEL exists and its value can be parsed as an integer, it determines the compression level used when new compressed raster maps are compressed using zlib compression. This applies to all raster map types (CELL, FCELL, DCELL). <br/> Valid zlib compression levels are -1 to 9. The GRASS_ZLIB_LEVEL=-1 corresponds to the zlib default value (equivalent to GRASS_ZLIB_LEVEL=6). Often GRASS_ZLIB_LEVEL=1 gives the best compromise between speed and compression. <br/> If the variable doesn’t exist, or the value cannot be parsed as an integer, zlib’s default compression level 6 will be used.</dd> 
+<dt>GRASS_MESSAGE_FORMAT</dt> 
+<dd>[various modules, wxGUI] <br/> it may be set to either</dd>
+</dl> <ul> <li>standard - sets percentage output and message formatting style to standard formatting,</li> <li>gui - sets percentage output and message formatting style to GUI formatting,</li> <li>silent - disables percentage output and error messages,</li> <li>plain - sets percentage output and message formatting style to ASCII output without rewinding control characters.</li>
+</ul> <dl> 
+<dt>GRASS_MOUSE_BUTTON</dt> 
+<dd>[various modules] <br/> swaps mouse buttons for two-button or left-handed mice. Its value has three digits 1, 2, and 3, which represent default left, middle, and right buttons respectively. Setting to 132 will swap middle and right buttons. Note that this variable should be set before a display driver is initialized (e.g., d.mon x0).</dd> 
+<dt>GRASS_PAGER</dt> 
+<dd>[various modules] <br/> it may be set to either less, more, or cat.</dd> 
+<dt>GRASS_PERL</dt> 
+<dd>[used during install process for generating man pages] <br/> set Perl with path.</dd> 
+<dt>GRASS_PROXY</dt> 
+<dd>[used during addon install/reinstall process for generating man pages (download commit from GitHub API server and remote modules.xml file)] <br/> set the proxy with: GRASS_PROXY=&quot;http=&lt;value&gt;,ftp=&lt;value&gt;&quot;.</dd> 
+<dt>GRASS_SKIP_MAPSET_OWNER_CHECK</dt> 
+<dd>By default it is not possible to work with MAPSETs that are not owned by current user. Setting this variable to any non-empty value allows the check to be skipped.</dd> 
+<dt>GRASS_SH</dt> 
+<dd>[shell scripts on Windows] <br/> path to bourne shell interpreter used to run shell scripts.</dd> 
+<dt>GRASS_SIGSEGV_ON_ERROR</dt> 
+<dd>Raise SIGSEGV if an error occurs] <br/> This variable can be set for debugging purpose. The call of G_fatal_error() will end in a segmentation violation. GDB can be used to trace the source of the error.</dd> 
+<dt>GRASS_PYTHON</dt> 
+<dd>[wxGUI, Python Ctypes] <br/> set to override Python executable. <br/> On Mac OS X this should be the pythonw executable for the wxGUI to work.</dd> 
+<dt>GRASS_VECTOR_LOWMEM</dt> 
+<dd>[vectorlib] <br/> If the environment variable GRASS_VECTOR_LOWMEM exists, memory consumption will be reduced when building vector topology support structures. Recommended for creating large vectors.</dd> 
+<dt>GRASS_VECTOR_OGR</dt> 
+<dd>[vectorlib, v.external.out] <br/> If the environment variable GRASS_VECTOR_OGR exists and vector output format defined by <i>v.external.out</i> is PostgreSQL, vector data is written by OGR data provider even the native PostGIS data provider is available.</dd> 
+<dt>GRASS_VECTOR_EXTERNAL_IMMEDIATE</dt> 
+<dd>[vectorlib, v.external.out] <br/> If the environment variable GRASS_VECTOR_EXTERNAL_IMMEDIATE exists and vector output format defined by <i>v.external.out</i> is non-native, vector features are written to output external datasource immediately. By default, the vector library writes output data to a temporary vector map in native format and when closing the map, the features are transferred to output external datasource. Note: if output vector format is topological PostGIS format, then the vector library writes features immediately to output database (in this case GRASS_VECTOR_EXTERNAL_IMMEDIATE is ignored).</dd> 
+<dt>GRASS_VECTOR_EXTERNAL_IGNORE</dt> 
+<dd>[vectorlib] <br/> If the environment variable GRASS_VECTOR_EXTERNAL_IGNORE exists, output vector format defined by <i>v.external.out</i> is ignored. The format is always native.</dd> 
+<dt>GRASS_VECTOR_TEMPORARY</dt> 
+<dd>[vectorlib] <br/> If the environment variable GRASS_VECTOR_TEMPORARY exists, GRASS vector library will operate on temporary vector maps. New vector maps will be created in temporary directory (see GRASS_VECTOR_TMPDIR_MAPSET variable), existing vector maps will be read (if found) also from this directory. It may be set to either:</dd>
+</dl> <ul> <li>keep - the temporary vector map is not deleted when closing the map.</li> <li>move - the temporary vector map is moved to the current mapset when closing the map.</li> <li>delete - the temporary vector map is deleted when closing the map.</li>
+</ul><p>Default value is keep. Note that temporary vector maps are not visible to the user via <i>g.list</i> or <i>wxGUI</i>. They are used internally by the GRASS modules and deleted automatically when GRASS session is quited.</p><dl> 
+<dt>GRASS_VECTOR_TMPDIR_MAPSET</dt> 
+<dd>[vectorlib] <br/> By default GRASS temporary directory is located in $LOCATION/$MAPSET/.tmp/$HOSTNAME. If GRASS_VECTOR_TMPDIR_MAPSET is set to ’0’, the temporary directory is located in TMPDIR (environmental variable defined by the user or GRASS initialization script if not given). <br/> Important note: This variable is currently used only in vector library. In other words the variable is ignored by raster or raster3d library.</dd> 
+<dt>GRASS_VECTOR_TOPO_DEBUG</dt> 
+<dd>[vectorlib, v.generalize] <br/> If the environment variable GRASS_VECTOR_TOPO_DEBUG exists, <i>v.generalize</i> runs in extremely slow debug mode.</dd> 
+<dt>GRASS_WXBUNDLED</dt> 
+<dd>[wxGUI] <br/> set to tell wxGUI that a bundled wxPython will be used. <br/> When set, the wxGUI will not check the wxPython version, as this function is incompatible with a bundled wxPython. It is up to the packager to make sure that a compatible wxPython version is bundled.</dd> 
+<dt>GRASS_WXVERSION</dt> 
+<dd>[wxGUI] <br/> set to tell wxGUI which version of wxPython to use. <br/> When set, the wxGUI will select the given wxPython version. It’s useful when multiple versions of wxPython are installed and the user wants to run wxGUI with non-default wxPython version.</dd> 
+<dt>GRASS_XTERM</dt> 
+<dd>[lib/init/grass-xterm-wrapper, lib/init/grass-xterm-mac] <br/> set to any value (e.g. rxvt, aterm, gnome-terminal, konsole) to substitute ’x-terminal-emulator’ or ’xterm’. The Mac OS X app startup defaults to an internal ’$GISBASE/etc/grass-xterm-mac’, which emulates the necessary xterm functionality in Terminal.app.</dd> 
+<dt>GRASS_UI_TERM</dt> 
+<dd>set to any value to use the terminal based parser.</dd> 
+<dt>GRASS_VERSION</dt> 
+<dd>reports the current version number (used by R-stats interface etc); should not be changed by user.</dd> 
+<dt>GRASS_NO_GLX_PBUFFERS</dt> 
+<dd>[nviz] <br/> set to any value to disable the use of GLX Pbuffers.</dd> 
+<dt>GRASS_NO_GLX_PIXMAPS</dt> 
+<dd>[nviz] <br/> Set to any value to disable the use of GLX Pixmaps.</dd> 
+<dt>OMP_NUM_THREADS</dt> 
+<dd>[OpenMP] <br/> If OpenMP support is enabled this limits the number of threads. The default is set to the number of CPUs on the system. Setting to ’1’ effectively disables parallel processing.</dd> 
+<dt>TMPDIR, TEMP, TMP</dt> 
+<dd>[Various GRASS commands and wxGUI] <br/> The default wxGUI temporary directory is chosen from a platform-dependent list, but the user can control the selection of this directory by setting one of the TMPDIR, TEMP or TMP environment variables Hence the wxGUI uses $TMPDIR if it is set, then $TEMP, otherwise /tmp.</dd>
+</dl> <h3>List of selected GRASS environment variables for rendering</h3>
+<p>[ In addition to those which are understood by specific <i>GRASS display</i> <i>drivers</i>, the following variables affect rendering. ]</p>
+<dl> 
+<dt>GRASS_RENDER_IMMEDIATE</dt> 
+<dd>tells the display library which driver to use; possible values: <i>cairo</i>, <i>png</i>, <i>ps</i>, <i>html</i> or <i>default</i>. <br/> Default display driver is <i>cairo</i> (if available) otherwise <i>png</i>.</dd> 
+<dt>GRASS_RENDER_WIDTH</dt> 
+<dd>defines the width of output image (default is 640).</dd> 
+<dt>GRASS_RENDER_HEIGHT</dt> 
+<dd>defines the height of output image (default is 480).</dd> 
+<dt>GRASS_RENDER_FILE</dt> 
+<dd>the name of the resulting image file.</dd> 
+<dt>GRASS_RENDER_FRAME</dt> 
+<dd>contains 4 coordinates, <i>top,bottom,left,right</i> (pixel values) with respect to the top left corner of the output image, defining the initial frame.</dd> 
+<dt>GRASS_RENDER_LINE_WIDTH</dt> 
+<dd>defines default line width.</dd> 
+<dt>GRASS_RENDER_TEXT_SIZE</dt> 
+<dd>defines default text size.</dd> 
+<dt>GRASS_RENDER_COMMAND</dt> 
+<dd>external command called by display library to render data (see example in <i>display</i> <i>drivers</i> page for details). <br/> Currently only Python scripts are supported. For specific driver-related variables see:</dd>
+</dl> <ul> <li><i>Cairo display driver</i></li> <li><i>PNG display driver</i></li> <li><i>PS (Postscript) display driver</i></li> <li><i>HTML display driver</i></li>
+</ul> <h3>List of selected internal GRASS environment variables</h3>
+<p>[ These variables are intended <b>for internal use only</b> by the GRASS software to facilitate communication between the GIS engine, GRASS scripts, and the GUI. The user should not set these in a GRASS session. They are meant to be set locally for specific commands. ]</p>
+<dl> 
+<dt>GRASS_OVERWRITE</dt> 
+<dd>[all modules] <br/> toggles map overwrite.</dd>
+</dl> <ul> <li>0 - maps are protected (default),</li> <li>1 - maps with identical names will be overwritten.</li>
+</ul><p>This variable is automatically created by <i>g.parser</i> so that the --overwrite option will be inherited by dependent modules as the script runs. Setting either the GRASS_OVERWRITE environment variable or the OVERWRITE gisenv variable detailed below will cause maps with identical names to be overwritten.</p><dl> 
+<dt>GRASS_VERBOSE</dt> 
+<dd>[all modules] <br/> toggles verbosity level</dd>
+</dl> <ul> <li>-1 - complete silence (also errors and warnings are discarded)</li> <li>0 - only errors and warnings are printed</li> <li>1 - progress and important messages are printed (percent complete)</li> <li>2 - all module messages are printed</li> <li>3 - additional verbose messages are printed</li>
+</ul><p>This variable is automatically created by <i>g.parser</i> so that the --verbose or --quiet flags will be inherited by dependent modules as the script runs.</p><dl> 
+<dt>GRASS_REGION</dt> 
+<dd>[libgis] <br/> override region settings, separate parameters with a &quot;;&quot;. Format is the same as in the WIND region settings file. Otherwise use is the same as WIND_OVERRIDE.</dd> 
+<dt>WIND_OVERRIDE</dt> 
+<dd>[libgis] <br/> it causes programs to use the specified named region (created with e.g. g.region save=...) to be used as the current region, instead of the region from the WIND file. <br/> This allows programs such as the GUI to run external commands on an alternate region without having to modify the WIND file then change it back afterwards.</dd> 
+<dt>GRASS_MASK</dt> 
+<dd>[libgis] <br/> use the raster map specified by name as mask, instead of a raster called MASK in the current mapset.</dd>
+</dl> <h2>List of selected GRASS gisenv variables</h2>
+<p>[ Use <i>g.gisenv</i> to get/set/unset/change them ]</p>
+<dl> 
+<dt>DEBUG</dt> 
+<dd>[entire GRASS] <br/> sets level of debug message output (0: no debug messages) <br/> <pre>g.gisenv set=DEBUG=0
+    </pre> </dd> 
+<dt>WX_DEBUG</dt> 
+<dd>[wxGUI] <br/> sets level of debug message output for <i>wxGUI</i> (0: no debug messages, 1-5 debug levels)</dd> 
+<dt>GISDBASE</dt> 
+<dd>initial database</dd> 
+<dt>GIS_LOCK</dt> 
+<dd>lock ID to prevent parallel GRASS use, <br/> process id of the start-up shell script</dd> 
+<dt>GUI</dt> 
+<dd>See GRASS_GUI environmental variable for details.</dd> 
+<dt>LOCATION</dt> 
+<dd>full path to project (previously called location) directory</dd> 
+<dt>LOCATION_NAME</dt> 
+<dd>initial project name</dd> 
+<dt>MAPSET</dt> 
+<dd>initial mapset</dd> 
+<dt>MEMORYMB</dt> 
+<dd>[entire GRASS with focus on raster related data processing] <br/> sets the maximum memory to be used (in MB), i.e. the cache size for raster rows <br/> <pre># set to 6 GB (default: 300 MB)
+g.gisenv set=&quot;MEMORYMB=6000&quot;
+    </pre> </dd> 
+<dt>NPROCS</dt> 
+<dd>sets the number of threads for parallel computing <br/> <pre># set to use 12 threads (default: 1)
+g.gisenv set=&quot;NPROCS=12&quot;
+    </pre> </dd> 
+<dt>OVERWRITE</dt> 
+<dd>[all modules] <br/> toggles map overwrite.</dd>
+</dl> <ul> <li>0 - maps are protected (default),</li> <li>1 - maps with identical names will be overwritten.</li>
+</ul><p>This variable is automatically created by <i>g.parser</i> so that the --overwrite option will be inherited by dependent modules as the script runs. Setting either the GRASS_OVERWRITE environment variable or the OVERWRITE gisenv variable detailed below will cause maps with identical names to be overwritten.</p><h2>GRASS-related Files</h2>
+<dl> 
+<dt>$HOME/.grass8/rc</dt> 
+<dd>stores the GRASS gisenv variables (not shell environment variables)</dd> 
+<dt>$HOME/.grass8/bashrc</dt> 
+<dd>stores the shell environment variables (Bash only)</dd> 
+<dt>$HOME/.grass8/env.bat</dt> 
+<dd>stores the shell environment variables (MS Windows only)</dd> 
+<dt>$HOME/.grass8/login</dt> 
+<dd>stores the DBMI passwords in this hidden file. Only the file owner can access this file.</dd> 
+<dt>$HOME/GIS_ERROR_LOG</dt> 
+<dd>if this file exists then all GRASS error and warning messages are logged here. Applies to current user. To generate the file, use: touch $HOME/GIS_ERROR_LOG <br/> See also GIS_ERROR_LOG variable. Note: On MS Windows the files are stored in %APPDATA%.</dd>
+</dl> <h2>SEE ALSO</h2>
+<p><i></i> <i>g.gisenv,</i> <i>g.parser</i> <i></i></p> <h2>SOURCE CODE</h2>
+<p>Available at: GRASS variables and environment variables source code (history)</p>
+<p>Accessed: Tuesday Sep 08 11:53:42 2026</p>
+<p>Main index | Topics index | Keywords index | Graphical index | Full index</p>
+<p>© 2003-2026 GRASS Development Team, GRASS 8.5.0 Reference Manual</p>

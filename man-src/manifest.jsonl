@@ -12036,7 +12036,7 @@
 {"id": 303095, "section": "1", "name": "uhd_usrp_probe", "url": "/docs/linux/man/1-uhd_usrp_probe/", "title": "uhd_usrp_probe(1)", "description": "uhd_usrp_probe – USRP Hardware Driver Peripheral Report Utility"}
 {"id": 303096, "section": "1", "name": "uid_wrapper", "url": "/docs/linux/man/1-uid_wrapper/", "title": "uid_wrapper(1)", "description": "uid_wrapper – A wrapper to fake privilege separation"}
 {"id": 303097, "section": "1", "name": "uil", "url": "/docs/linux/man/1-uil/", "title": "uil(1)", "description": "uil – The user interface language compiler \"user interface language\" \"user interface language\" \"compiler\" \"uil\" \"uil\" \"compiler\""}
-{"id": 303098, "section": "1", "name": "uim-xim", "url": "/docs/linux/man/1-uim-xim/", "title": "uim-xim(1)", "description": "uim-xim – XIM interface to UIM"}
+{"id": 303098, "section": "1", "name": "uim-xim", "url": "/docs/linux/man/1-uim-xim/", "title": "uim-xim(1)", "description": "uim-xim – XIM interface to uim"}
 {"id": 303099, "section": "1", "name": "ukwm", "url": "/docs/linux/man/1-ukwm/", "title": "ukwm(1)", "description": "Ukwm – Clutter based compositing GTK2 Window Manager"}
 {"id": 303100, "section": "1", "name": "ul", "url": "/docs/linux/man/1-ul/", "title": "ul(1)", "description": "ul – do underlining"}
 {"id": 303101, "section": "1", "name": "ulimit", "url": "/docs/linux/man/1-ulimit/", "title": "ulimit(1)", "description": "ulimit – set or report file size limit"}
@@ -12050,7 +12050,7 @@
 {"id": 303109, "section": "1", "name": "unar", "url": "/docs/linux/man/1-unar/", "title": "unar(1)", "description": "unar – extract archive file contents"}
 {"id": 303110, "section": "1", "name": "unarj", "url": "/docs/linux/man/1-unarj/", "title": "unarj(1)", "description": "unarj – Unarchive ARJ files"}
 {"id": 303111, "section": "1", "name": "unbin", "url": "/docs/linux/man/1-unbin/", "title": "unbin(1)", "description": "megatron, unhex, unbin, unsingle, hqx2bin, single2bin, macbinary – Macintosh file format transformer"}
-{"id": 303112, "section": "1", "name": "unbound-host", "url": "/docs/linux/man/1-unbound-host/", "title": "unbound-host(1)", "description": "unbound-host – unbound DNS lookup utility"}
+{"id": 303112, "section": "1", "name": "unbound-host", "url": "/docs/linux/man/1-unbound-host/", "title": "unbound-host(1)", "description": "unbound-host – Unbound 1.25.1 DNS lookup utility."}
 {"id": 303113, "section": "1", "name": "unbound-streamtcp", "url": "/docs/linux/man/1-unbound-streamtcp/", "title": "unbound-streamtcp(1)", "description": "unbound-streamtcp – unbound DNS lookup utility"}
 {"id": 303114, "section": "1", "name": "unbuffer", "url": "/docs/linux/man/1-unbuffer/", "title": "unbuffer(1)", "description": "unbuffer – unbuffer output"}
 {"id": 303115, "section": "1", "name": "uncompress", "url": "/docs/linux/man/1-uncompress/", "title": "uncompress(1)", "description": "uncompress – expand compressed data"}
@@ -12062,12 +12062,12 @@
 {"id": 303121, "section": "1", "name": "unicharset_extractor", "url": "/docs/linux/man/1-unicharset_extractor/", "title": "unicharset_extractor(1)", "description": "unicharset_extractor – Reads box or plain text files to extract the unicharset."}
 {"id": 303122, "section": "1", "name": "unicode_start", "url": "/docs/linux/man/1-unicode_start/", "title": "unicode_start(1)", "description": "unicode_start – put keyboard and console in unicode mode"}
 {"id": 303123, "section": "1", "name": "unicode_stop", "url": "/docs/linux/man/1-unicode_stop/", "title": "unicode_stop(1)", "description": "unicode_stop – revert keyboard and console from unicode mode"}
-{"id": 303124, "section": "1", "name": "uniconv", "url": "/docs/linux/man/1-uniconv/", "title": "uniconv(1)", "description": "uniconv – convert Netatalk volume encoding"}
+{"id": 303124, "section": "1", "name": "uniconv", "url": "/docs/linux/man/1-uniconv/", "title": "uniconv(1)", "description": "uniconv – convert text to native formats through Unicode"}
 {"id": 303125, "section": "1", "name": "unify", "url": "/docs/linux/man/1-unify/", "title": "unify(1)", "description": "unify – manual page for unify 1.2.2"}
 {"id": 303126, "section": "1", "name": "uniq", "url": "/docs/linux/man/1-uniq/", "title": "uniq(1)", "description": "uniq – report or omit repeated lines"}
 {"id": 303127, "section": "1", "name": "unison-2", "url": "/docs/linux/man/1-unison-2/", "title": "unison-2(1)", "description": "unison-2.40.102 – a file-synchronization tool for Unix and Windows"}
 {"id": 303128, "section": "1", "name": "unitdiff", "url": "/docs/linux/man/1-unitdiff/", "title": "unitdiff(1)", "description": "unitdiff – Describe differences in the interface of a FPC unit."}
-{"id": 303129, "section": "1", "name": "units", "url": "/docs/linux/man/1-units/", "title": "units(1)", "description": "units — unit conversion and calculation program"}
+{"id": 303129, "section": "1", "name": "units", "url": "/docs/linux/man/1-units/", "title": "units(1)", "description": "units – unit conversion and calculation program"}
 {"id": 303130, "section": "1", "name": "unix2dos", "url": "/docs/linux/man/1-unix2dos/", "title": "unix2dos(1)", "description": "dos2unix – DOS/Mac to Unix and vice versa text file format converter"}
 {"id": 303131, "section": "1", "name": "unix2mac", "url": "/docs/linux/man/1-unix2mac/", "title": "unix2mac(1)", "description": "dos2unix – DOS/Mac to Unix and vice versa text file format converter"}
 {"id": 303132, "section": "1", "name": "unlink", "url": "/docs/linux/man/1-unlink/", "title": "unlink(1)", "description": "unlink – call the unlink function to remove the specified file"}
@@ -12127,11 +12127,11 @@
 {"id": 303186, "section": "1", "name": "uptex", "url": "/docs/linux/man/1-uptex/", "title": "uptex(1)", "description": "ptex, uptex, eptex, euptex – Japanese \"Publishing TeX\""}
 {"id": 303187, "section": "1", "name": "uptftopl", "url": "/docs/linux/man/1-uptftopl/", "title": "uptftopl(1)", "description": "ptftopl, uptftopl – Convert Japanese pTeX font metric (JFM) files to propery list"}
 {"id": 303188, "section": "1", "name": "uptime", "url": "/docs/linux/man/1-uptime/", "title": "uptime(1)", "description": "uptime – Tell how long the system has been running."}
-{"id": 303189, "section": "1", "name": "urifind", "url": "/docs/linux/man/1-urifind/", "title": "urifind(1)", "description": ""}
+{"id": 303189, "section": "1", "name": "urifind", "url": "/docs/linux/man/1-urifind/", "title": "urifind(1)", "description": "urifind – find URIs in a document and dump them to STDOUT."}
 {"id": 303190, "section": "1", "name": "url_handler", "url": "/docs/linux/man/1-url_handler/", "title": "url_handler(1)", "description": "urlview – URL extractor/launcher"}
 {"id": 303191, "section": "1", "name": "url_handler-sh", "url": "/docs/linux/man/1-url_handler-sh/", "title": "url_handler-sh(1)", "description": "urlview – URL extractor/launcher"}
 {"id": 303192, "section": "1", "name": "urlencode", "url": "/docs/linux/man/1-urlencode/", "title": "urlencode(1)", "description": "urlencode – convert strings to or from URL-encoded form"}
-{"id": 303193, "section": "1", "name": "urlview", "url": "/docs/linux/man/1-urlview/", "title": "urlview(1)", "description": "urlview – URL extractor/launcher"}
+{"id": 303193, "section": "1", "name": "urlview", "url": "/docs/linux/man/1-urlview/", "title": "urlview(1)", "description": "urlview – extract URLs, launch associated program"}
 {"id": 303194, "section": "1", "name": "urxvt-background", "url": "/docs/linux/man/1-urxvt-background/", "title": "urxvt-background(1)", "description": "background – manage terminal background"}
 {"id": 303195, "section": "1", "name": "urxvt-bell-command", "url": "/docs/linux/man/1-urxvt-bell-command/", "title": "urxvt-bell-command(1)", "description": "bell-command – execute a command when the bell rings"}
 {"id": 303196, "section": "1", "name": "urxvt-block-graphics-to-ascii", "url": "/docs/linux/man/1-urxvt-block-graphics-to-ascii/", "title": "urxvt-block-graphics-to-ascii(1)", "description": "block-graphics-to-ascii – map block graphics to ascii characters"}
@@ -12247,7 +12247,7 @@
 {"id": 303306, "section": "1", "name": "usbguard", "url": "/docs/linux/man/1-usbguard/", "title": "usbguard(1)", "description": "usbguard – USBGuard command-line interface"}
 {"id": 303307, "section": "1", "name": "usbmuxd", "url": "/docs/linux/man/1-usbmuxd/", "title": "usbmuxd(1)", "description": "usbmuxd – Expose a socket to multiplex connections from and to iOS devices."}
 {"id": 303308, "section": "1", "name": "usbredirserver", "url": "/docs/linux/man/1-usbredirserver/", "title": "usbredirserver(1)", "description": "usbredirserver – exporting an USB device for use from another (virtual) machine"}
-{"id": 303309, "section": "1", "name": "use-devel-checklib", "url": "/docs/linux/man/1-use-devel-checklib/", "title": "use-devel-checklib(1)", "description": ""}
+{"id": 303309, "section": "1", "name": "use-devel-checklib", "url": "/docs/linux/man/1-use-devel-checklib/", "title": "use-devel-checklib(1)", "description": "use-devel-checklib – (DEPRECATED)a script to package Devel::CheckLib with your code."}
 {"id": 303310, "section": "1", "name": "userinfo", "url": "/docs/linux/man/1-userinfo/", "title": "userinfo(1)", "description": "userinfo – A graphical equivilient to chfn."}
 {"id": 303311, "section": "1", "name": "usermount", "url": "/docs/linux/man/1-usermount/", "title": "usermount(1)", "description": "usermount – A graphical tool to mount, unmount and format filesystems."}
 {"id": 303312, "section": "1", "name": "userpasswd", "url": "/docs/linux/man/1-userpasswd/", "title": "userpasswd(1)", "description": "userpasswd – A graphical tool to allow users to change their passwords."}
@@ -12258,12 +12258,12 @@
 {"id": 303317, "section": "1", "name": "usrp2_card_burner", "url": "/docs/linux/man/1-usrp2_card_burner/", "title": "usrp2_card_burner(1)", "description": "usrp2_card_burner – USRP N-Series FPGA/Firmware Burner"}
 {"id": 303318, "section": "1", "name": "usrp_n2xx_simple_net_burner", "url": "/docs/linux/man/1-usrp_n2xx_simple_net_burner/", "title": "usrp_n2xx_simple_net_burner(1)", "description": "usrp_n2xx_simple_net_burner – USRP N-Series FPGA/Firmware Burner"}
 {"id": 303319, "section": "1", "name": "ustr-import", "url": "/docs/linux/man/1-ustr-import/", "title": "ustr-import(1)", "description": "ustr-import – ustr string library import tool"}
-{"id": 303320, "section": "1", "name": "utf8mex", "url": "/docs/linux/man/1-utf8mex/", "title": "utf8mex(1)", "description": "pdftex – PDF output from TeX"}
+{"id": 303320, "section": "1", "name": "utf8mex", "url": "/docs/linux/man/1-utf8mex/", "title": "utf8mex(1)", "description": "pdftex, pdfetex – PDF output from TeX"}
 {"id": 303321, "section": "1", "name": "utf8trans", "url": "/docs/linux/man/1-utf8trans/", "title": "utf8trans(1)", "description": "utf8trans – Transliterate UTF-8 characters according to a table"}
 {"id": 303322, "section": "1", "name": "utmpdump", "url": "/docs/linux/man/1-utmpdump/", "title": "utmpdump(1)", "description": "utmpdump – dump UTMP and WTMP files in raw format"}
 {"id": 303323, "section": "1", "name": "uucp", "url": "/docs/linux/man/1-uucp/", "title": "uucp(1)", "description": "uucp – system-to-system copy"}
 {"id": 303324, "section": "1", "name": "uuid-config", "url": "/docs/linux/man/1-uuid-config/", "title": "uuid-config(1)", "description": "uuid-config – OSSP uuid API build utility"}
-{"id": 303325, "section": "1", "name": "uuid", "url": "/docs/linux/man/1-uuid/", "title": "uuid(1)", "description": "uuid – Universally Unique Identifier Command-Line Tool"}
+{"id": 303325, "section": "1", "name": "uuid", "url": "/docs/linux/man/1-uuid/", "title": "uuid(1)", "description": "uuid – generate, convert, and decode Universally Unique IDentifiers"}
 {"id": 303326, "section": "1", "name": "uuidgen", "url": "/docs/linux/man/1-uuidgen/", "title": "uuidgen(1)", "description": "uuidgen – create a new UUID value"}
 {"id": 303327, "section": "1", "name": "uuidparse", "url": "/docs/linux/man/1-uuidparse/", "title": "uuidparse(1)", "description": "uuidparse – a utility to parse unique identifiers"}
 {"id": 303328, "section": "1", "name": "uuname", "url": "/docs/linux/man/1-uuname/", "title": "uuname(1)", "description": "uuname – List the names of the known remote UUCP sites."}
@@ -12288,7 +12288,7 @@
 {"id": 303347, "section": "1", "name": "vanessa_logger_sample", "url": "/docs/linux/man/1-vanessa_logger_sample/", "title": "vanessa_logger_sample(1)", "description": "vanessa_logger_sample – demonstrate some of the functionality of libvanessa"}
 {"id": 303348, "section": "1", "name": "vanessa_socket_pipe", "url": "/docs/linux/man/1-vanessa_socket_pipe/", "title": "vanessa_socket_pipe(1)", "description": "vanessa_socket_pipe – Trivial TCP/IP pipe based on libvanessa_socket"}
 {"id": 303349, "section": "1", "name": "vapigen-0-26", "url": "/docs/linux/man/1-vapigen-0-26/", "title": "vapigen-0-26(1)", "description": "vapigen – generate a Vala API"}
-{"id": 303350, "section": "1", "name": "variables", "url": "/docs/linux/man/1-variables/", "title": "variables(1)", "description": ""}
+{"id": 303350, "section": "1", "name": "variables", "url": "/docs/linux/man/1-variables/", "title": "variables(1)", "description": "variables"}
 {"id": 303351, "section": "1", "name": "varnishadm", "url": "/docs/linux/man/1-varnishadm/", "title": "varnishadm(1)", "description": "varnishadm – Control a running Varnish instance"}
 {"id": 303352, "section": "1", "name": "varnishd", "url": "/docs/linux/man/1-varnishd/", "title": "varnishd(1)", "description": "varnishd – HTTP accelerator daemon"}
 {"id": 303353, "section": "1", "name": "varnishhist", "url": "/docs/linux/man/1-varnishhist/", "title": "varnishhist(1)", "description": "varnishhist – Varnish request histogram"}
@@ -12326,7 +12326,7 @@
 {"id": 303388, "section": "1", "name": "vdr", "url": "/docs/linux/man/1-vdr/", "title": "vdr(1)", "description": "vdr – the Video Disk Recorder"}
 {"id": 303389, "section": "1", "name": "vdsclient", "url": "/docs/linux/man/1-vdsclient/", "title": "vdsclient(1)", "description": "vdsClient – VDSM's command line interface"}
 {"id": 303390, "section": "1", "name": "vdsm-tool", "url": "/docs/linux/man/1-vdsm-tool/", "title": "vdsm-tool(1)", "description": "vdsm-tool – Virtual Desktops and Servers Manager Tool"}
-{"id": 303391, "section": "1", "name": "vectorintro", "url": "/docs/linux/man/1-vectorintro/", "title": "vectorintro(1)", "description": ""}
+{"id": 303391, "section": "1", "name": "vectorintro", "url": "/docs/linux/man/1-vectorintro/", "title": "vectorintro(1)", "description": "vectorintro"}
 {"id": 303392, "section": "1", "name": "verify_blkparse", "url": "/docs/linux/man/1-verify_blkparse/", "title": "verify_blkparse(1)", "description": "verify_blkparse – verifies an output file produced by blkparse"}
 {"id": 303393, "section": "1", "name": "verifytree", "url": "/docs/linux/man/1-verifytree/", "title": "verifytree(1)", "description": "verifytree – verify that a local yum repository is consistent"}
 {"id": 303394, "section": "1", "name": "vermin", "url": "/docs/linux/man/1-vermin/", "title": "vermin(1)", "description": "vermin – Parses and processes Verilog HDL files"}

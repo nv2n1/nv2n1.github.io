@@ -8,46 +8,42 @@ url: "/docs/linux/man/1-unrtf/"
 description: "UnRTF – converts document in RTF format to other formats"
 ---
 
-<p> UnRTF &#8211; converts document in RTF format to other formats</p>
-<h2>SYNOPSIS</h2>
-<p> <code>unrtf [</code><i>options</i><code>] [</code><i>file&#8230;</i><code>]</code> </p>
-<p> Options: <code>[--nopict]</code> <code>[--noremap]</code> <code>[-P config_search_path]</code> <code>[--html]</code> <code>[--text]</code> <code>[--vt]</code> <code>[--rtf]</code> <code>[--latex]</code> <code>[--help]</code> <code>[--verbose]</code> <code>[--quiet]</code> <code>[--version]</code> <code>[-t tags_file]</code> </p>
-<h2>DESCRIPTION</h2>
-<p> The program <code>unrtf</code> is a converter from Rich Text Format (RTF) to a growing number of document formats. At present it supports Hypertext Markup Language (HTML), plain text, text with VT100 codes, LaTeX, and RTF itself. It is possible to produce troff files with macro calls; an example configuration for troff and the mm macro package is provided. All output formats except HTML are &quot;alpha&quot; i.e. limited and development has just begun. However with HTML, the program supports tables, fonts, hyperlinks, and paragraph alignment. Font support includes face and size changes, as well as typical attributes such as italic, bold, underlining, strikethrough, smallcaps, allcaps, expand, compress and both foreground and background colors. Images are always stored to separate files in the current directory, or they can be ignored. </p>
-<p> Starting with version 0.21.0, all control of unrtf output is through runtime configuration files. This makes it easy for users to fine-tune the output, and/or define new output formats. The configuration files can be read from the distributed ones, or from user files, searched for in the <i>config_search_path .</i> Note that the order of the -P and output arguments is important. The search path must be set before any argument that will load a configuration file if that file is not in the standard place. </p>
-<p> Code page conversion is performed with the iconv(3) package.</p>
-<h2>OPTIONS</h2>
-<dl>
-<dt>--nopict</dt>
-<dd> disables the automatic storing of embedded pictures to the current directory.</dd>
-<dt>--noremap</dt>
-<dd> disables charset conversion (currently only works for 8-bit charsets).</dd>
-<dt>--html</dt>
-<dd> selects HTML output (default).</dd>
-<dt>--rtf</dt>
-<dd> selects RTF output. The resulting output will often be much smaller than the input.</dd>
-<dt>--text</dt>
-<dd> selects plain ASCII text output.</dd>
-<dt>--vt</dt>
-<dd> selects text output with VT100 escape codes.</dd>
-<dt>--latex</dt>
-<dd> selects output of a LaTeX document.</dd>
-<dt>--verbose</dt>
-<dd> prints additional information.</dd>
-<dt>--quiet</dt>
-<dd> suppress output of leading comments</dd>
-<dt>--version</dt>
-<dd> prints the program version.</dd>
-<dt>-t tags_file</dt>
-<dd> specifies the tags output configuration file to be used. The command &quot;unrtf -t html&quot; is functionally identical to &quot;unrtf --html&quot;. The configuration files are a simple format. To change the behaviour of unrtf, a local copy of a system configuration file can be be made and edited. The most complete configuration file and hence the best starting point is /usr/share/unrtf/html.conf.</dd>
-<dt>-P config_search_path</dt>
-<dd> specifies the directories in which the configuration file for the specified format will be sought. The path can be provided as a single directory or a list of colon separated directories. The default is /usr/share/unrtf where distributed output configuration files are installed.</dd></dl>
-<h2>FILES</h2>
-<dl>
-<dt>/usr/share/unrtf/*.conf</dt>
-<dd> &#8211; run time output configuration files.</dd>
-<dt>/usr/share/unrtf/SYMBOL.charmap</dt>
-<dd> &#8211; UTF encoding of the SYMBOL font used in many RTF files. Unfortunately the iconv package does not include font encodings. The format is identical to iconv code page files.</dd></dl>
-<h2>WEBSITE</h2>
-<h2>NOTES</h2>
-<p> Report bugs in the program to <a rel="nofollow" href="http://savannah.gnu.org/projects/unrtf/">http://savannah.gnu.org/projects/unrtf/</a> </p>
+<p>UnRTF – converts document in RTF format to other formats</p> <h2>SYNOPSIS</h2>
+<p>unrtf [options] [file...]</p><p>Options: [--nopict] [--noremap] [-P config_search_path] [--html] [--text] [--vt] [--rtf] [--latex] [--help] [--verbose] [--quiet] [--version] [-t tags_file]</p><h2>DESCRIPTION</h2>
+<p>The program <b>unrtf</b> is a converter from Rich Text Format (RTF) to a growing number of document formats. At present it supports Hypertext Markup Language (HTML), plain text, text with VT100 codes, LaTeX, and RTF itself. It is possible to produce troff files with macro calls; an example configuration for troff and the mm macro package is provided. All output formats except HTML are &quot;alpha&quot; i.e. limited and development has just begun. However with HTML, the program supports tables, fonts, hyperlinks, and paragraph alignment. Font support includes face and size changes, as well as typical attributes such as italic, bold, underlining, strikethrough, smallcaps, allcaps, expand, compress and both foreground and background colors. Images are always stored to separate files in the current directory, or they can be ignored.</p>
+<p>Starting with version 0.21.0, all control of unrtf output is through runtime configuration files. This makes it easy for users to fine-tune the output, and/or define new output formats. The configuration files can be read from the distributed ones, or from user files, searched for in the <i>config_search_path .</i> Note that the order of the -P and output arguments is important. The search path must be set before any argument that will load a configuration file if that file is not in the standard place.</p>
+<p>Code page conversion is performed with the <a href="/docs/linux/man/3-iconv/">iconv</a>(3) package.</p> <h2>OPTIONS</h2>
+<dl> 
+<dt>--nopict</dt> 
+<dd>disables the automatic storing of embedded pictures to the current directory.</dd> 
+<dt>--noremap</dt> 
+<dd>disables charset conversion (currently only works for 8-bit charsets).</dd> 
+<dt>--html</dt> 
+<dd>selects HTML output (default).</dd> 
+<dt>--rtf</dt> 
+<dd>selects RTF output. The resulting output will often be much smaller than the input.</dd> 
+<dt>--text</dt> 
+<dd>selects plain ASCII text output.</dd> 
+<dt>--vt</dt> 
+<dd>selects text output with VT100 escape codes.</dd> 
+<dt>--latex</dt> 
+<dd>selects output of a LaTeX document.</dd> 
+<dt>--verbose</dt> 
+<dd>prints additional information.</dd> 
+<dt>--quiet</dt> 
+<dd>suppress output of leading comments</dd> 
+<dt>--version</dt> 
+<dd>prints the program version.</dd> 
+<dt>-t tags_file</dt> 
+<dd>specifies the tags output configuration file to be used. The command &quot;unrtf -t html&quot; is functionally identical to &quot;unrtf --html&quot;. The configuration files are a simple format. To change the behaviour of unrtf, a local copy of a system configuration file can be be made and edited. The most complete configuration file and hence the best starting point is /usr/share/unrtf/html.conf.</dd> 
+<dt>-P config_search_path</dt> 
+<dd>specifies the directories in which the configuration file for the specified format will be sought. The path can be provided as a single directory or a list of colon separated directories. The default is /usr/share/unrtf where distributed output configuration files are installed.</dd>
+</dl> <h2>FILES</h2>
+<dl> 
+<dt>/usr/share/unrtf/*.conf</dt> 
+<dd>– run time output configuration files.</dd> 
+<dt>/usr/share/unrtf/SYMBOL.charmap</dt> 
+<dd>– UTF encoding of the SYMBOL font used in many RTF files. Unfortunately the iconv package does not include font encodings. The format is identical to iconv code page files.</dd>
+</dl> <h2>WEBSITE</h2>
+<p><a href="http://www.gnu.org/software/unrtf/unrtf.html">http://www.gnu.org/software/unrtf/unrtf.html</a></p> <h2>NOTES</h2>
+<p>Report bugs in the program to http://savannah.gnu.org/projects/unrtf/</p>
