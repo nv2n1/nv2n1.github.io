@@ -7,24 +7,39 @@ url: "/docs/linux/man/8-setvtrgb/"
 description: "setvtrgb – set the virtual terminal RGB colors"
 ---
 
-<p>setvtrgb &#8211; set the virtual terminal RGB colors</p>
-<h2>Synopsis</h2>
-<p><code>setvtrgb</code> [<i>options</i>] <i>vga|FILE|-</i></p>
-<h2>Description</h2>
-<p>The <i>setvtrgb</i> command takes a single argument, either the string <code>vga</code> , or a path to a file containing the red, green, and blue colors to be used by the Linux virtual terminals. If you use the <code>FILE</code> parameter, <code>FILE</code> should be exactly 3 lines of 16 comma-separated decimal values for RED, GREEN, and BLUE. To seed a valid <code>FILE</code> :</p>
-<dl>
-<dd><code>cat /sys/module/vt/parameters/default_{red,grn,blu} &gt; FILE</code></dd></dl>
-<p> And then edit the values in <code>FILE</code> </p>
-<h2>Options</h2>
-<dl>
-<dt><code>-C</code>, <code>--console</code>=<i>DEV</i></dt>
-<dd>the console device to be used;</dd>
-<dt><code>-h</code>, <code>--help</code></dt>
-<dd>Prints usage message and exits.</dd>
-<dt><code>-V</code>, <code>--version</code></dt>
-<dd>Prints version number and exists. </dd>
-</dl>
-<h2>Author</h2>
+<p>setvtrgb – set the virtual terminal RGB colors</p> <h2>SYNOPSIS</h2>
+<pre><code>setvtrgb [options] vga|FILE|-</code></pre><h2>DESCRIPTION</h2>
+<p>The <i>setvtrgb</i> command takes a single argument, either the string <b>vga</b> , or a path to a file containing the colors to be used by the Linux virtual terminals.</p>
+<p>You can choose to write the colors in decimal or hexadecimal format, it will be detected on runtime.</p>
+<p>Decimal <b>FILE</b> format should be exactly 3 lines of 16 comma-separated decimal values for RED, GREEN, and BLUE.</p>
+<p>To seed a valid <b>FILE</b> :</p>
+<p><b>cat /sys/module/vt/parameters/default_{red,grn,blu} &gt; FILE</b></p>
+<p>And then edit the values in <b>FILE</b></p>
+<p>Hexadecimal <b>FILE</b> format should be exactly 16 lines of hex triplets for RED, GREEN and BLUE, prefixed with a number sign (#). For example:</p> <pre><b>#000000</b>
+<b>#AA0000</b>
+<b>#00AA00</b>
+<b>#AA5500</b>
+<b>#0000AA</b>
+<b>#AA00AA</b>
+<b>#00AAAA</b>
+<b>#AAAAAA</b>
+<b>#555555</b>
+<b>#FF5555</b>
+<b>#55FF55</b>
+<b>#FFFF55</b>
+<b>#5555FF</b>
+<b>#FF55FF</b>
+<b>#55FFFF</b>
+<b>#FFFFFF</b></pre> 
+ <h2>OPTIONS</h2>
+<dl> 
+<dt><b>-C</b>, <b>--console</b>=<i>DEV</i></dt> 
+<dd>the console device to be used.</dd> 
+<dt><b>-h</b>, <b>--help</b></dt> 
+<dd>Prints usage message and exits.</dd> 
+<dt><b>-V</b>, <b>--version</b></dt> 
+<dd>Prints version number and exists.  </dd>
+</dl> <h2>AUTHORS</h2>
 <p>The utility is written by Alexey Gladkov, Seth Forshee, Dustin Kirkland.</p>
-<h2>Documentation</h2>
+ <h2>DOCUMENTATION</h2>
 <p>Documentation by Dustin Kirkland.</p>

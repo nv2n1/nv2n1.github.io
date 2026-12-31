@@ -50484,22 +50484,22 @@
 {"id": 345383, "section": "8", "name": "ibcacheedit", "url": "/docs/linux/man/8-ibcacheedit/", "title": "ibcacheedit(8)", "description": "ibcacheedit – edit an ibnetdiscover cache"}
 {"id": 345384, "section": "8", "name": "ibccconfig", "url": "/docs/linux/man/8-ibccconfig/", "title": "ibccconfig(8)", "description": "IBCCCONFIG – configure congestion control settings"}
 {"id": 345385, "section": "8", "name": "ibccquery", "url": "/docs/linux/man/8-ibccquery/", "title": "ibccquery(8)", "description": "IBCCQUERY – query congestion control settings/info"}
-{"id": 345386, "section": "8", "name": "ibfindnodesusing", "url": "/docs/linux/man/8-ibfindnodesusing/", "title": "ibfindnodesusing(8)", "description": "IBFINDNODESUSING –"}
+{"id": 345386, "section": "8", "name": "ibfindnodesusing", "url": "/docs/linux/man/8-ibfindnodesusing/", "title": "ibfindnodesusing(8)", "description": "ibfindnodesusing – find a list of end nodes which are routed through the specified switch and port"}
 {"id": 345387, "section": "8", "name": "ibhosts", "url": "/docs/linux/man/8-ibhosts/", "title": "ibhosts(8)", "description": "IBHOSTS – show InfiniBand host nodes in topology"}
-{"id": 345388, "section": "8", "name": "ibidsverify", "url": "/docs/linux/man/8-ibidsverify/", "title": "ibidsverify(8)", "description": "IBIDSVERIFY –"}
+{"id": 345388, "section": "8", "name": "ibidsverify", "url": "/docs/linux/man/8-ibidsverify/", "title": "ibidsverify(8)", "description": "ibidsverify – validate IB identifiers in subnet and report errors"}
 {"id": 345389, "section": "8", "name": "iblinkinfo", "url": "/docs/linux/man/8-iblinkinfo/", "title": "iblinkinfo(8)", "description": "IBLINKINFO – report link info for all links in the fabric"}
 {"id": 345390, "section": "8", "name": "ibnetdiscover", "url": "/docs/linux/man/8-ibnetdiscover/", "title": "ibnetdiscover(8)", "description": "IBNETDISCOVER – discover InfiniBand topology"}
 {"id": 345391, "section": "8", "name": "ibnodes", "url": "/docs/linux/man/8-ibnodes/", "title": "ibnodes(8)", "description": "IBNODES – show InfiniBand nodes in topology"}
 {"id": 345392, "section": "8", "name": "ibping", "url": "/docs/linux/man/8-ibping/", "title": "ibping(8)", "description": "IBPING – ping an InfiniBand address"}
 {"id": 345393, "section": "8", "name": "ibportstate", "url": "/docs/linux/man/8-ibportstate/", "title": "ibportstate(8)", "description": "IBPORTSTATE – handle port (physical) state and link speed of an InfiniBand port"}
 {"id": 345394, "section": "8", "name": "ibqueryerrors", "url": "/docs/linux/man/8-ibqueryerrors/", "title": "ibqueryerrors(8)", "description": "IBQUERYERRORS – query and report IB port counters"}
-{"id": 345395, "section": "8", "name": "ibroute", "url": "/docs/linux/man/8-ibroute/", "title": "ibroute(8)", "description": "IBROUTE –"}
+{"id": 345395, "section": "8", "name": "ibroute", "url": "/docs/linux/man/8-ibroute/", "title": "ibroute(8)", "description": "ibroute – query InfiniBand switch forwarding tables"}
 {"id": 345396, "section": "8", "name": "ibrouters", "url": "/docs/linux/man/8-ibrouters/", "title": "ibrouters(8)", "description": "IBROUTERS – show InfiniBand router nodes in topology"}
-{"id": 345397, "section": "8", "name": "ibstat", "url": "/docs/linux/man/8-ibstat/", "title": "ibstat(8)", "description": "IBSTAT –"}
-{"id": 345398, "section": "8", "name": "ibstatus", "url": "/docs/linux/man/8-ibstatus/", "title": "ibstatus(8)", "description": "IBSTATUS –"}
+{"id": 345397, "section": "8", "name": "ibstat", "url": "/docs/linux/man/8-ibstat/", "title": "ibstat(8)", "description": "ibstat – query basic status of InfiniBand device(s)"}
+{"id": 345398, "section": "8", "name": "ibstatus", "url": "/docs/linux/man/8-ibstatus/", "title": "ibstatus(8)", "description": "ibstatus – query basic status of InfiniBand device(s)"}
 {"id": 345399, "section": "8", "name": "ibswitches", "url": "/docs/linux/man/8-ibswitches/", "title": "ibswitches(8)", "description": "IBSWITCHES – show InfiniBand switch nodes in topology"}
-{"id": 345400, "section": "8", "name": "ibsysstat", "url": "/docs/linux/man/8-ibsysstat/", "title": "ibsysstat(8)", "description": "IBSYSSTAT –"}
-{"id": 345401, "section": "8", "name": "ibtracert", "url": "/docs/linux/man/8-ibtracert/", "title": "ibtracert(8)", "description": "IBTRACERT –"}
+{"id": 345400, "section": "8", "name": "ibsysstat", "url": "/docs/linux/man/8-ibsysstat/", "title": "ibsysstat(8)", "description": "ibsysstat – system status on an InfiniBand address"}
+{"id": 345401, "section": "8", "name": "ibtracert", "url": "/docs/linux/man/8-ibtracert/", "title": "ibtracert(8)", "description": "ibtracert – trace InfiniBand path"}
 {"id": 345402, "section": "8", "name": "iceauth_selinux", "url": "/docs/linux/man/8-iceauth_selinux/", "title": "iceauth_selinux(8)", "description": "iceauth_selinux – Security Enhanced Linux Policy for the iceauth processes"}
 {"id": 345403, "section": "8", "name": "icecast_selinux", "url": "/docs/linux/man/8-icecast_selinux/", "title": "icecast_selinux(8)", "description": "icecast_selinux – Security Enhanced Linux Policy for the icecast processes"}
 {"id": 345404, "section": "8", "name": "icmd", "url": "/docs/linux/man/8-icmd/", "title": "icmd(8)", "description": "ipmiutil_cmd – a tool to send specific IPMI commands via the command line."}
@@ -50567,7 +50567,7 @@
 {"id": 345466, "section": "8", "name": "incrond", "url": "/docs/linux/man/8-incrond/", "title": "incrond(8)", "description": "incrond – inotify cron (incron) daemon"}
 {"id": 345467, "section": "8", "name": "inetd_child_selinux", "url": "/docs/linux/man/8-inetd_child_selinux/", "title": "inetd_child_selinux(8)", "description": "inetd_child_selinux – Security Enhanced Linux Policy for the inetd_child processes"}
 {"id": 345468, "section": "8", "name": "inetd_selinux", "url": "/docs/linux/man/8-inetd_selinux/", "title": "inetd_selinux(8)", "description": "inetd_selinux – Security Enhanced Linux Policy for the inetd processes"}
-{"id": 345469, "section": "8", "name": "infiniband-diags", "url": "/docs/linux/man/8-infiniband-diags/", "title": "infiniband-diags(8)", "description": "INFINIBAND-DIAGS –"}
+{"id": 345469, "section": "8", "name": "infiniband-diags", "url": "/docs/linux/man/8-infiniband-diags/", "title": "infiniband-diags(8)", "description": "infiniband-diags – Diagnostics for InfiniBand Fabrics"}
 {"id": 345470, "section": "8", "name": "init-checkconf", "url": "/docs/linux/man/8-init-checkconf/", "title": "init-checkconf(8)", "description": "init-checkconf – manual page for init-checkconf"}
 {"id": 345471, "section": "8", "name": "init", "url": "/docs/linux/man/8-init/", "title": "init(8)", "description": "init – Upstart process management daemon"}
 {"id": 345472, "section": "8", "name": "init_selinux", "url": "/docs/linux/man/8-init_selinux/", "title": "init_selinux(8)", "description": "init_selinux – Security Enhanced Linux Policy for the init processes"}
@@ -50582,11 +50582,11 @@
 {"id": 345481, "section": "8", "name": "innd_selinux", "url": "/docs/linux/man/8-innd_selinux/", "title": "innd_selinux(8)", "description": "innd_selinux – Security Enhanced Linux Policy for the innd processes"}
 {"id": 345482, "section": "8", "name": "inndf", "url": "/docs/linux/man/8-inndf/", "title": "inndf(8)", "description": "inndf – Report free disk, inodes, and overview information"}
 {"id": 345483, "section": "8", "name": "innfeed", "url": "/docs/linux/man/8-innfeed/", "title": "innfeed(8)", "description": "innfeed, imapfeed – Multi-host, multi-connection, streaming NNTP feeder"}
-{"id": 345484, "section": "8", "name": "innreport", "url": "/docs/linux/man/8-innreport/", "title": "innreport(8)", "description": ""}
-{"id": 345485, "section": "8", "name": "innstat", "url": "/docs/linux/man/8-innstat/", "title": "innstat(8)", "description": "innstat – print snapshot of INN system"}
+{"id": 345484, "section": "8", "name": "innreport", "url": "/docs/linux/man/8-innreport/", "title": "innreport(8)", "description": "innreport – Summarize INN log files"}
+{"id": 345485, "section": "8", "name": "innstat", "url": "/docs/linux/man/8-innstat/", "title": "innstat(8)", "description": "innstat – Print snapshot of INN system"}
 {"id": 345486, "section": "8", "name": "innupgrade", "url": "/docs/linux/man/8-innupgrade/", "title": "innupgrade(8)", "description": "innupgrade – Upgrade INN configuration files"}
 {"id": 345487, "section": "8", "name": "innwatch", "url": "/docs/linux/man/8-innwatch/", "title": "innwatch(8)", "description": "innwatch – Monitor the state of INN and the system"}
-{"id": 345488, "section": "8", "name": "innxbatch", "url": "/docs/linux/man/8-innxbatch/", "title": "innxbatch(8)", "description": "innxbatch – send xbatched Usenet articles to a remote NNTP server"}
+{"id": 345488, "section": "8", "name": "innxbatch", "url": "/docs/linux/man/8-innxbatch/", "title": "innxbatch(8)", "description": "innxbatch, sendxbatches – Send xbatched Usenet articles to a remote NNTP server"}
 {"id": 345489, "section": "8", "name": "innxmit", "url": "/docs/linux/man/8-innxmit/", "title": "innxmit(8)", "description": "innxmit – Send Usenet articles to a remote NNTP server"}
 {"id": 345490, "section": "8", "name": "insmod", "url": "/docs/linux/man/8-insmod/", "title": "insmod(8)", "description": "insmod – Simple program to insert a module into the Linux Kernel"}
 {"id": 345491, "section": "8", "name": "insmod_selinux", "url": "/docs/linux/man/8-insmod_selinux/", "title": "insmod_selinux(8)", "description": "insmod_selinux – Security Enhanced Linux Policy for the insmod processes"}
@@ -50660,7 +50660,7 @@
 {"id": 345559, "section": "8", "name": "ipactl", "url": "/docs/linux/man/8-ipactl/", "title": "ipactl(8)", "description": "ipactl – IPA Server Control Interface"}
 {"id": 345560, "section": "8", "name": "ipicmg", "url": "/docs/linux/man/8-ipicmg/", "title": "ipicmg(8)", "description": "ipmiutil_picmg – send specific PICMG extended IPMI commands"}
 {"id": 345561, "section": "8", "name": "ipmaddr", "url": "/docs/linux/man/8-ipmaddr/", "title": "ipmaddr(8)", "description": "ipmaddr – adds, changes, deletes, and displays multicast addresses"}
-{"id": 345562, "section": "8", "name": "ipmi-chassis-config", "url": "/docs/linux/man/8-ipmi-chassis-config/", "title": "ipmi-chassis-config(8)", "description": "ipmi-chassis-config – configure chassis fields"}
+{"id": 345562, "section": "8", "name": "ipmi-chassis-config", "url": "/docs/linux/man/8-ipmi-chassis-config/", "title": "ipmi-chassis-config(8)", "description": "ipmi-config – configure IPMI values"}
 {"id": 345563, "section": "8", "name": "ipmi-chassis", "url": "/docs/linux/man/8-ipmi-chassis/", "title": "ipmi-chassis(8)", "description": "ipmi-chassis – IPMI chassis management utility"}
 {"id": 345564, "section": "8", "name": "ipmi-console", "url": "/docs/linux/man/8-ipmi-console/", "title": "ipmi-console(8)", "description": "ipmiconsole – IPMI console utility"}
 {"id": 345565, "section": "8", "name": "ipmi-dcmi", "url": "/docs/linux/man/8-ipmi-dcmi/", "title": "ipmi-dcmi(8)", "description": "ipmi-dcmi – IPMI DCMI utility"}
@@ -50668,13 +50668,13 @@
 {"id": 345567, "section": "8", "name": "ipmi-fru", "url": "/docs/linux/man/8-ipmi-fru/", "title": "ipmi-fru(8)", "description": "ipmi-fru – display FRU information"}
 {"id": 345568, "section": "8", "name": "ipmi-locate", "url": "/docs/linux/man/8-ipmi-locate/", "title": "ipmi-locate(8)", "description": "IPMI – IPMI probing utility"}
 {"id": 345569, "section": "8", "name": "ipmi-oem", "url": "/docs/linux/man/8-ipmi-oem/", "title": "ipmi-oem(8)", "description": "ipmi-oem – IPMI OEM utility"}
-{"id": 345570, "section": "8", "name": "ipmi-pef-config", "url": "/docs/linux/man/8-ipmi-pef-config/", "title": "ipmi-pef-config(8)", "description": "ipmi-pef-config – configure PEF values"}
+{"id": 345570, "section": "8", "name": "ipmi-pef-config", "url": "/docs/linux/man/8-ipmi-pef-config/", "title": "ipmi-pef-config(8)", "description": "ipmi-config – configure IPMI values"}
 {"id": 345571, "section": "8", "name": "ipmi-pet", "url": "/docs/linux/man/8-ipmi-pet/", "title": "ipmi-pet(8)", "description": "IPMI – IPMI Platform Event Trap Interpreter"}
-{"id": 345572, "section": "8", "name": "ipmi-ping", "url": "/docs/linux/man/8-ipmi-ping/", "title": "ipmi-ping(8)", "description": "ipmiping – send IPMI Get Authentication Capabilitiy request to network hosts"}
+{"id": 345572, "section": "8", "name": "ipmi-ping", "url": "/docs/linux/man/8-ipmi-ping/", "title": "ipmi-ping(8)", "description": "ipmiping – send IPMI Get Authentication Capability request to network hosts"}
 {"id": 345573, "section": "8", "name": "ipmi-power", "url": "/docs/linux/man/8-ipmi-power/", "title": "ipmi-power(8)", "description": "ipmipower – IPMI power control utility"}
 {"id": 345574, "section": "8", "name": "ipmi-raw", "url": "/docs/linux/man/8-ipmi-raw/", "title": "ipmi-raw(8)", "description": "ipmi-raw – execute IPMI commands by hex values"}
 {"id": 345575, "section": "8", "name": "ipmi-sel", "url": "/docs/linux/man/8-ipmi-sel/", "title": "ipmi-sel(8)", "description": "ipmi-sel – display SEL entries"}
-{"id": 345576, "section": "8", "name": "ipmi-sensors-config", "url": "/docs/linux/man/8-ipmi-sensors-config/", "title": "ipmi-sensors-config(8)", "description": "ipmi-sensors-config – configure sensors"}
+{"id": 345576, "section": "8", "name": "ipmi-sensors-config", "url": "/docs/linux/man/8-ipmi-sensors-config/", "title": "ipmi-sensors-config(8)", "description": "ipmi-config – configure IPMI values"}
 {"id": 345577, "section": "8", "name": "ipmi-sensors", "url": "/docs/linux/man/8-ipmi-sensors/", "title": "ipmi-sensors(8)", "description": "ipmi-sensors – display IPMI sensor information"}
 {"id": 345578, "section": "8", "name": "ipmi_port", "url": "/docs/linux/man/8-ipmi_port/", "title": "ipmi_port(8)", "description": "ipmi_port – a daemon to bind RMCP port 623 to prevent portmap from using it"}
 {"id": 345579, "section": "8", "name": "ipmiconsole", "url": "/docs/linux/man/8-ipmiconsole/", "title": "ipmiconsole(8)", "description": "ipmiconsole – IPMI console utility"}
@@ -50684,7 +50684,7 @@
 {"id": 345583, "section": "8", "name": "ipmievd_selinux", "url": "/docs/linux/man/8-ipmievd_selinux/", "title": "ipmievd_selinux(8)", "description": "ipmievd_selinux – Security Enhanced Linux Policy for the ipmievd processes"}
 {"id": 345584, "section": "8", "name": "ipmilan", "url": "/docs/linux/man/8-ipmilan/", "title": "ipmilan(8)", "description": "ipmilan – IPMI LAN to System Interface Converter"}
 {"id": 345585, "section": "8", "name": "ipmimonitoring", "url": "/docs/linux/man/8-ipmimonitoring/", "title": "ipmimonitoring(8)", "description": "ipmi-sensors – display IPMI sensor information"}
-{"id": 345586, "section": "8", "name": "ipmiping", "url": "/docs/linux/man/8-ipmiping/", "title": "ipmiping(8)", "description": "ipmiping – send IPMI Get Authentication Capabilitiy request to network hosts"}
+{"id": 345586, "section": "8", "name": "ipmiping", "url": "/docs/linux/man/8-ipmiping/", "title": "ipmiping(8)", "description": "ipmiping – send IPMI Get Authentication Capability request to network hosts"}
 {"id": 345587, "section": "8", "name": "ipmipower", "url": "/docs/linux/man/8-ipmipower/", "title": "ipmipower(8)", "description": "ipmipower – IPMI power control utility"}
 {"id": 345588, "section": "8", "name": "ipmiseld", "url": "/docs/linux/man/8-ipmiseld/", "title": "ipmiseld(8)", "description": "ipmiseld – IPMI SEL logging daemon"}
 {"id": 345589, "section": "8", "name": "ipmiutil", "url": "/docs/linux/man/8-ipmiutil/", "title": "ipmiutil(8)", "description": "ipmiutil – a meta-command to invoke various IPMI functions."}
@@ -51385,7 +51385,7 @@
 {"id": 346284, "section": "8", "name": "nilfs_cleanerd", "url": "/docs/linux/man/8-nilfs_cleanerd/", "title": "nilfs_cleanerd(8)", "description": "nilfs_cleanerd – NILFS2 garbage collector"}
 {"id": 346285, "section": "8", "name": "ninfod", "url": "/docs/linux/man/8-ninfod/", "title": "ninfod(8)", "description": "ninfod – Respond to IPv6 Node Information Queries"}
 {"id": 346286, "section": "8", "name": "ninfod_selinux", "url": "/docs/linux/man/8-ninfod_selinux/", "title": "ninfod_selinux(8)", "description": "ninfod_selinux – Security Enhanced Linux Policy for the ninfod processes"}
-{"id": 346287, "section": "8", "name": "ninpaths", "url": "/docs/linux/man/8-ninpaths/", "title": "ninpaths(8)", "description": "ninpaths – Report Usenet Path: statistics (new inpaths)"}
+{"id": 346287, "section": "8", "name": "ninpaths", "url": "/docs/linux/man/8-ninpaths/", "title": "ninpaths(8)", "description": "ninpaths – Report Usenet Path header field statistics (new inpaths)"}
 {"id": 346288, "section": "8", "name": "nis_selinux", "url": "/docs/linux/man/8-nis_selinux/", "title": "nis_selinux(8)", "description": "ypbind_selinux – Security Enhanced Linux Policy for the ypbind processes"}
 {"id": 346289, "section": "8", "name": "nl-classid-lookup", "url": "/docs/linux/man/8-nl-classid-lookup/", "title": "nl-classid-lookup(8)", "description": "nl-classid-lookup – Lookup classid definitions"}
 {"id": 346290, "section": "8", "name": "nl-pktloc-lookup", "url": "/docs/linux/man/8-nl-pktloc-lookup/", "title": "nl-pktloc-lookup(8)", "description": "nl-pktloc-lookup – Lookup packet location definitions"}
@@ -51643,8 +51643,8 @@
 {"id": 346542, "section": "8", "name": "ospf6d", "url": "/docs/linux/man/8-ospf6d/", "title": "ospf6d(8)", "description": "ospf6d – an OSPFv3 routing engine for use with Quagga routing software."}
 {"id": 346543, "section": "8", "name": "ospfd", "url": "/docs/linux/man/8-ospfd/", "title": "ospfd(8)", "description": "ospfd – an OSPFv2 routing engine for use with Quagga routing software."}
 {"id": 346544, "section": "8", "name": "ovdb_init", "url": "/docs/linux/man/8-ovdb_init/", "title": "ovdb_init(8)", "description": "ovdb_init – Prepare ovdb database for use"}
-{"id": 346545, "section": "8", "name": "ovdb_monitor", "url": "/docs/linux/man/8-ovdb_monitor/", "title": "ovdb_monitor(8)", "description": ""}
-{"id": 346546, "section": "8", "name": "ovdb_server", "url": "/docs/linux/man/8-ovdb_server/", "title": "ovdb_server(8)", "description": ""}
+{"id": 346545, "section": "8", "name": "ovdb_monitor", "url": "/docs/linux/man/8-ovdb_monitor/", "title": "ovdb_monitor(8)", "description": "ovdb_monitor – Database maintenance"}
+{"id": 346546, "section": "8", "name": "ovdb_server", "url": "/docs/linux/man/8-ovdb_server/", "title": "ovdb_server(8)", "description": "ovdb_server – Overview helper server for nnrpd"}
 {"id": 346547, "section": "8", "name": "ovdb_stat", "url": "/docs/linux/man/8-ovdb_stat/", "title": "ovdb_stat(8)", "description": "ovdb_stat – Display information from the ovdb database"}
 {"id": 346548, "section": "8", "name": "overchan", "url": "/docs/linux/man/8-overchan/", "title": "overchan(8)", "description": "overchan – Batch update the INN overview database"}
 {"id": 346549, "section": "8", "name": "ovirt-hosted-engine-setup", "url": "/docs/linux/man/8-ovirt-hosted-engine-setup/", "title": "ovirt-hosted-engine-setup(8)", "description": "ovirt-hosted-engine-setup – Tool for deploying hosted engine VM"}
@@ -51778,7 +51778,7 @@
 {"id": 346678, "section": "8", "name": "pcscd", "url": "/docs/linux/man/8-pcscd/", "title": "pcscd(8)", "description": "pcscd – PC/SC Smart Card Daemon"}
 {"id": 346679, "section": "8", "name": "pcscd_selinux", "url": "/docs/linux/man/8-pcscd_selinux/", "title": "pcscd_selinux(8)", "description": "pcscd_selinux – Security Enhanced Linux Policy for the pcscd processes"}
 {"id": 346680, "section": "8", "name": "pdbedit", "url": "/docs/linux/man/8-pdbedit/", "title": "pdbedit(8)", "description": "pdbedit – manage the SAM database (Database of Samba Users)"}
-{"id": 346681, "section": "8", "name": "pef-config", "url": "/docs/linux/man/8-pef-config/", "title": "pef-config(8)", "description": "ipmi-pef-config – configure PEF values"}
+{"id": 346681, "section": "8", "name": "pef-config", "url": "/docs/linux/man/8-pef-config/", "title": "pef-config(8)", "description": "ipmi-config – configure IPMI values"}
 {"id": 346682, "section": "8", "name": "pegasus_openlmi_account_selinux", "url": "/docs/linux/man/8-pegasus_openlmi_account_selinux/", "title": "pegasus_openlmi_account_selinux(8)", "description": "pegasus_openlmi_account_selinux – Security Enhanced Linux Policy for the pegasus_openlmi_account processes"}
 {"id": 346683, "section": "8", "name": "pegasus_openlmi_admin_selinux", "url": "/docs/linux/man/8-pegasus_openlmi_admin_selinux/", "title": "pegasus_openlmi_admin_selinux(8)", "description": "pegasus_openlmi_admin_selinux – Security Enhanced Linux Policy for the pegasus_openlmi_admin processes"}
 {"id": 346684, "section": "8", "name": "pegasus_openlmi_logicalfile_selinux", "url": "/docs/linux/man/8-pegasus_openlmi_logicalfile_selinux/", "title": "pegasus_openlmi_logicalfile_selinux(8)", "description": "pegasus_openlmi_logicalfile_selinux – Security Enhanced Linux Policy for the pegasus_openlmi_logicalfile processes"}
@@ -51788,7 +51788,7 @@
 {"id": 346688, "section": "8", "name": "pegasus_openlmi_unconfined_selinux", "url": "/docs/linux/man/8-pegasus_openlmi_unconfined_selinux/", "title": "pegasus_openlmi_unconfined_selinux(8)", "description": "pegasus_openlmi_unconfined_selinux – Security Enhanced Linux Policy for the pegasus_openlmi_unconfined processes"}
 {"id": 346689, "section": "8", "name": "pegasus_selinux", "url": "/docs/linux/man/8-pegasus_selinux/", "title": "pegasus_selinux(8)", "description": "pegasus_selinux – Security Enhanced Linux Policy for the pegasus processes"}
 {"id": 346690, "section": "8", "name": "perfdhcp", "url": "/docs/linux/man/8-perfdhcp/", "title": "perfdhcp(8)", "description": "perfdhcp – DHCP benchmarking tool"}
-{"id": 346691, "section": "8", "name": "perfquery", "url": "/docs/linux/man/8-perfquery/", "title": "perfquery(8)", "description": "PERFQUERY –"}
+{"id": 346691, "section": "8", "name": "perfquery", "url": "/docs/linux/man/8-perfquery/", "title": "perfquery(8)", "description": "perfquery – query InfiniBand port counters on a single port"}
 {"id": 346692, "section": "8", "name": "perl-nocem", "url": "/docs/linux/man/8-perl-nocem/", "title": "perl-nocem(8)", "description": "perl-nocem – A NoCeM-on-spool implementation for INN 2.x"}
 {"id": 346693, "section": "8", "name": "pesign_selinux", "url": "/docs/linux/man/8-pesign_selinux/", "title": "pesign_selinux(8)", "description": "pesign_selinux – Security Enhanced Linux Policy for the pesign processes"}
 {"id": 346694, "section": "8", "name": "pethtool", "url": "/docs/linux/man/8-pethtool/", "title": "pethtool(8)", "description": ""}
@@ -51872,7 +51872,7 @@
 {"id": 346772, "section": "8", "name": "portmap_helper_selinux", "url": "/docs/linux/man/8-portmap_helper_selinux/", "title": "portmap_helper_selinux(8)", "description": "portmap_helper_selinux – Security Enhanced Linux Policy for the portmap_helper processes"}
 {"id": 346773, "section": "8", "name": "portmap_selinux", "url": "/docs/linux/man/8-portmap_selinux/", "title": "portmap_selinux(8)", "description": "portmap_selinux – Security Enhanced Linux Policy for the portmap processes"}
 {"id": 346774, "section": "8", "name": "portreserve_selinux", "url": "/docs/linux/man/8-portreserve_selinux/", "title": "portreserve_selinux(8)", "description": "portreserve_selinux – Security Enhanced Linux Policy for the portreserve processes"}
-{"id": 346775, "section": "8", "name": "post", "url": "/docs/linux/man/8-post/", "title": "post(8)", "description": "post – deliver a message"}
+{"id": 346775, "section": "8", "name": "post", "url": "/docs/linux/man/8-post/", "title": "post(8)", "description": "post – deliver an nmh message"}
 {"id": 346776, "section": "8", "name": "postfix-add-filter", "url": "/docs/linux/man/8-postfix-add-filter/", "title": "postfix-add-filter(8)", "description": "postfix-add-filter – add filter service to Postfix master.cf"}
 {"id": 346777, "section": "8", "name": "postfix-add-policy", "url": "/docs/linux/man/8-postfix-add-policy/", "title": "postfix-add-policy(8)", "description": "postfix-add-policy – add policy service to Postfix master.cf"}
 {"id": 346778, "section": "8", "name": "postfix_bounce_selinux", "url": "/docs/linux/man/8-postfix_bounce_selinux/", "title": "postfix_bounce_selinux(8)", "description": "postfix_bounce_selinux – Security Enhanced Linux Policy for the postfix_bounce processes"}
@@ -52351,7 +52351,7 @@
 {"id": 347251, "section": "8", "name": "sanlk_resetd_selinux", "url": "/docs/linux/man/8-sanlk_resetd_selinux/", "title": "sanlk_resetd_selinux(8)", "description": "sanlk_resetd_selinux – Security Enhanced Linux Policy for the sanlk_resetd processes"}
 {"id": 347252, "section": "8", "name": "sanlock", "url": "/docs/linux/man/8-sanlock/", "title": "sanlock(8)", "description": "sanlock – shared storage lock manager"}
 {"id": 347253, "section": "8", "name": "sanlock_selinux", "url": "/docs/linux/man/8-sanlock_selinux/", "title": "sanlock_selinux(8)", "description": "sanlock_selinux – Security Enhanced Linux Policy for the sanlock processes"}
-{"id": 347254, "section": "8", "name": "saquery", "url": "/docs/linux/man/8-saquery/", "title": "saquery(8)", "description": "SAQUERY –"}
+{"id": 347254, "section": "8", "name": "saquery", "url": "/docs/linux/man/8-saquery/", "title": "saquery(8)", "description": "saquery – query InfiniBand subnet administration attributes"}
 {"id": 347255, "section": "8", "name": "sas_disk_blink", "url": "/docs/linux/man/8-sas_disk_blink/", "title": "sas_disk_blink(8)", "description": "sas_disk_blink – blink the LED on a SAS disk"}
 {"id": 347256, "section": "8", "name": "saslauthd", "url": "/docs/linux/man/8-saslauthd/", "title": "saslauthd(8)", "description": "saslauthd – sasl authentication server"}
 {"id": 347257, "section": "8", "name": "saslauthd_selinux", "url": "/docs/linux/man/8-saslauthd_selinux/", "title": "saslauthd_selinux(8)", "description": "saslauthd_selinux – Security Enhanced Linux Policy for the saslauthd processes"}
@@ -52396,7 +52396,7 @@
 {"id": 347296, "section": "8", "name": "select-default-ispell", "url": "/docs/linux/man/8-select-default-ispell/", "title": "select-default-ispell(8)", "description": "select-default-ispell"}
 {"id": 347297, "section": "8", "name": "select-default-wordlist", "url": "/docs/linux/man/8-select-default-wordlist/", "title": "select-default-wordlist(8)", "description": "select-default-wordlist"}
 {"id": 347298, "section": "8", "name": "selinux-polgengui", "url": "/docs/linux/man/8-selinux-polgengui/", "title": "selinux-polgengui(8)", "description": "selinux-polgengui – SELinux Policy Generation Tool"}
-{"id": 347299, "section": "8", "name": "selinux", "url": "/docs/linux/man/8-selinux/", "title": "selinux(8)", "description": "SELinux – NSA Security-Enhanced Linux (SELinux)"}
+{"id": 347299, "section": "8", "name": "selinux", "url": "/docs/linux/man/8-selinux/", "title": "selinux(8)", "description": "SELinux – Security-Enhanced Linux (SELinux)"}
 {"id": 347300, "section": "8", "name": "selinux_munin_plugin_selinux", "url": "/docs/linux/man/8-selinux_munin_plugin_selinux/", "title": "selinux_munin_plugin_selinux(8)", "description": "selinux_munin_plugin_selinux – Security Enhanced Linux Policy for the selinux_munin_plugin processes"}
 {"id": 347301, "section": "8", "name": "selinux_selinux", "url": "/docs/linux/man/8-selinux_selinux/", "title": "selinux_selinux(8)", "description": "selinux_selinux – Security Enhanced Linux Policy for the selinux processes"}
 {"id": 347302, "section": "8", "name": "selinuxconlist", "url": "/docs/linux/man/8-selinuxconlist/", "title": "selinuxconlist(8)", "description": "selinuxconlist – list all SELinux context reachable for user"}
@@ -52423,10 +52423,10 @@
 {"id": 347323, "section": "8", "name": "semodule_link", "url": "/docs/linux/man/8-semodule_link/", "title": "semodule_link(8)", "description": "semodule_link – Link SELinux policy module packages together"}
 {"id": 347324, "section": "8", "name": "semodule_package", "url": "/docs/linux/man/8-semodule_package/", "title": "semodule_package(8)", "description": "semodule_package – Create a SELinux policy module package."}
 {"id": 347325, "section": "8", "name": "semodule_unpackage", "url": "/docs/linux/man/8-semodule_unpackage/", "title": "semodule_unpackage(8)", "description": "semodule_unpackage – Extract policy module and file context file from an SELinux policy module unpackage."}
-{"id": 347326, "section": "8", "name": "send-nntp", "url": "/docs/linux/man/8-send-nntp/", "title": "send-nntp(8)", "description": "send-nntp, send-ihave – send Usenet articles to remote site"}
+{"id": 347326, "section": "8", "name": "send-nntp", "url": "/docs/linux/man/8-send-nntp/", "title": "send-nntp(8)", "description": "send-uucp – Send Usenet articles via UUCP"}
 {"id": 347327, "section": "8", "name": "send-uucp", "url": "/docs/linux/man/8-send-uucp/", "title": "send-uucp(8)", "description": "send-uucp – Send Usenet articles via UUCP"}
 {"id": 347328, "section": "8", "name": "sendfax", "url": "/docs/linux/man/8-sendfax/", "title": "sendfax(8)", "description": "sendfax – send group 3 fax files (G3 files) with a class 2 faxmodem"}
-{"id": 347329, "section": "8", "name": "sendinpaths", "url": "/docs/linux/man/8-sendinpaths/", "title": "sendinpaths(8)", "description": "sendinpaths – Send Usenet Path: statistics via e-mail"}
+{"id": 347329, "section": "8", "name": "sendinpaths", "url": "/docs/linux/man/8-sendinpaths/", "title": "sendinpaths(8)", "description": "sendinpaths – Send Usenet Path header field statistics via e-mail"}
 {"id": 347330, "section": "8", "name": "sendmail-opensmtpd", "url": "/docs/linux/man/8-sendmail-opensmtpd/", "title": "sendmail-opensmtpd(8)", "description": "sendmail – a mail enqueuer for smtpd(8)"}
 {"id": 347331, "section": "8", "name": "sendmail-sendmail", "url": "/docs/linux/man/8-sendmail-sendmail/", "title": "sendmail-sendmail(8)", "description": "sendmail – an electronic mail transport agent"}
 {"id": 347332, "section": "8", "name": "sendmail_selinux", "url": "/docs/linux/man/8-sendmail_selinux/", "title": "sendmail_selinux(8)", "description": "sendmail_selinux – Security Enhanced Linux Policy for the sendmail processes"}
@@ -52540,9 +52540,9 @@
 {"id": 347440, "section": "8", "name": "sg_write_same", "url": "/docs/linux/man/8-sg_write_same/", "title": "sg_write_same(8)", "description": "sg_write_same – send SCSI WRITE SAME command"}
 {"id": 347441, "section": "8", "name": "sg_xcopy", "url": "/docs/linux/man/8-sg_xcopy/", "title": "sg_xcopy(8)", "description": "sg_xcopy – copy data to and from files and devices using SCSI EXTENDED COPY (XCOPY)"}
 {"id": 347442, "section": "8", "name": "sgdisk", "url": "/docs/linux/man/8-sgdisk/", "title": "sgdisk(8)", "description": "sgdisk – Command-line GUID partition table (GPT) manipulator for Linux and Unix"}
-{"id": 347443, "section": "8", "name": "sge_ca", "url": "/docs/linux/man/8-sge_ca/", "title": "sge_ca(8)", "description": "util/sgeCA/sge_ca – xxQS_NAMExx CSP Support control command"}
+{"id": 347443, "section": "8", "name": "sge_ca", "url": "/docs/linux/man/8-sge_ca/", "title": "sge_ca(8)", "description": "util/sgeCA/sge_ca – Grid Engine CSP Support control command"}
 {"id": 347444, "section": "8", "name": "sge_coshepherd", "url": "/docs/linux/man/8-sge_coshepherd/", "title": "sge_coshepherd(8)", "description": "xxqs_name_sxx_coshepherd – xxQS_NAMExx single job-controlling agent"}
-{"id": 347445, "section": "8", "name": "sge_dl", "url": "/docs/linux/man/8-sge_dl/", "title": "sge_dl(8)", "description": "dl – setting xxQS_NAME_Sxx debug tracing information"}
+{"id": 347445, "section": "8", "name": "sge_dl", "url": "/docs/linux/man/8-sge_dl/", "title": "sge_dl(8)", "description": "dl – setting SGE debug tracing information"}
 {"id": 347446, "section": "8", "name": "sge_execd", "url": "/docs/linux/man/8-sge_execd/", "title": "sge_execd(8)", "description": "xxqs_name_sxx_execd, xxqs_name_sxx_loadsensor – xxQS_NAMExx job execution agent and load sensor interface"}
 {"id": 347447, "section": "8", "name": "sge_execd_selinux", "url": "/docs/linux/man/8-sge_execd_selinux/", "title": "sge_execd_selinux(8)", "description": "sge_execd_selinux – Security Enhanced Linux Policy for the sge_execd processes"}
 {"id": 347448, "section": "8", "name": "sge_job_selinux", "url": "/docs/linux/man/8-sge_job_selinux/", "title": "sge_job_selinux(8)", "description": "sge_job_selinux – Security Enhanced Linux Policy for the sge_job processes"}
@@ -52601,7 +52601,7 @@
 {"id": 347501, "section": "8", "name": "sln", "url": "/docs/linux/man/8-sln/", "title": "sln(8)", "description": "sln – create symbolic links"}
 {"id": 347502, "section": "8", "name": "slpd_selinux", "url": "/docs/linux/man/8-slpd_selinux/", "title": "slpd_selinux(8)", "description": "slpd_selinux – Security Enhanced Linux Policy for the slpd processes"}
 {"id": 347503, "section": "8", "name": "sm-notify", "url": "/docs/linux/man/8-sm-notify/", "title": "sm-notify(8)", "description": "sm-notify – send reboot notifications to NFS peers"}
-{"id": 347504, "section": "8", "name": "sm", "url": "/docs/linux/man/8-sm/", "title": "sm(8)", "description": "sm – Jabber IM session manager"}
+{"id": 347504, "section": "8", "name": "sm", "url": "/docs/linux/man/8-sm/", "title": "sm(8)", "description": "sm – Command-line interface to the INN storage manager"}
 {"id": 347505, "section": "8", "name": "smart", "url": "/docs/linux/man/8-smart/", "title": "smart(8)", "description": "smart – The Smart Package Manager"}
 {"id": 347506, "section": "8", "name": "smartctl", "url": "/docs/linux/man/8-smartctl/", "title": "smartctl(8)", "description": "smartctl – Control and Monitor Utility for SMART Disks"}
 {"id": 347507, "section": "8", "name": "smartd", "url": "/docs/linux/man/8-smartd/", "title": "smartd(8)", "description": "smartd – SMART Disk Monitoring Daemon"}
@@ -52631,7 +52631,7 @@
 {"id": 347531, "section": "8", "name": "smcinit", "url": "/docs/linux/man/8-smcinit/", "title": "smcinit(8)", "description": "smcinit – initialize the SMSC IrDA controler on various laptops"}
 {"id": 347532, "section": "8", "name": "smdiag", "url": "/docs/linux/man/8-smdiag/", "title": "smdiag(8)", "description": "smdiag – Linux soundcard packet radio modem driver diagnostics utility"}
 {"id": 347533, "section": "8", "name": "smem", "url": "/docs/linux/man/8-smem/", "title": "smem(8)", "description": "smem – Report memory usage with shared memory divided proportionally."}
-{"id": 347534, "section": "8", "name": "sminfo", "url": "/docs/linux/man/8-sminfo/", "title": "sminfo(8)", "description": "SMINFO –"}
+{"id": 347534, "section": "8", "name": "sminfo", "url": "/docs/linux/man/8-sminfo/", "title": "sminfo(8)", "description": "sminfo – query InfiniBand SMInfo attribute"}
 {"id": 347535, "section": "8", "name": "smmapd", "url": "/docs/linux/man/8-smmapd/", "title": "smmapd(8)", "description": "SMMAPD – Sendmail socket map daemon"}
 {"id": 347536, "section": "8", "name": "smmixer", "url": "/docs/linux/man/8-smmixer/", "title": "smmixer(8)", "description": "smmixer – get/set Linux soundcard packet radio modem driver mixer"}
 {"id": 347537, "section": "8", "name": "smokeping_cgi_script_selinux", "url": "/docs/linux/man/8-smokeping_cgi_script_selinux/", "title": "smokeping_cgi_script_selinux(8)", "description": "smokeping_cgi_script_selinux – Security Enhanced Linux Policy for the smokeping_cgi_script processes"}
@@ -52647,7 +52647,7 @@
 {"id": 347547, "section": "8", "name": "smp_discover_list", "url": "/docs/linux/man/8-smp_discover_list/", "title": "smp_discover_list(8)", "description": "smp_discover_list – invoke DISCOVER LIST SMP function"}
 {"id": 347548, "section": "8", "name": "smp_ena_dis_zoning", "url": "/docs/linux/man/8-smp_ena_dis_zoning/", "title": "smp_ena_dis_zoning(8)", "description": "smp_ena_dis_zoning – invoke ENABLE DISABLE ZONING SMP function"}
 {"id": 347549, "section": "8", "name": "smp_phy_control", "url": "/docs/linux/man/8-smp_phy_control/", "title": "smp_phy_control(8)", "description": "smp_phy_control – invoke PHY CONTROL SMP function"}
-{"id": 347550, "section": "8", "name": "smp_phy_test", "url": "/docs/linux/man/8-smp_phy_test/", "title": "smp_phy_test(8)", "description": "smp_phy_test – invoke PHY TEST FUNTION SMP function"}
+{"id": 347550, "section": "8", "name": "smp_phy_test", "url": "/docs/linux/man/8-smp_phy_test/", "title": "smp_phy_test(8)", "description": "smp_phy_test – invoke PHY TEST FUNCTION SMP function"}
 {"id": 347551, "section": "8", "name": "smp_read_gpio", "url": "/docs/linux/man/8-smp_read_gpio/", "title": "smp_read_gpio(8)", "description": "smp_read_gpio – invoke READ GPIO REGISTER (ENHANCED) SMP function"}
 {"id": 347552, "section": "8", "name": "smp_rep_broadcast", "url": "/docs/linux/man/8-smp_rep_broadcast/", "title": "smp_rep_broadcast(8)", "description": "smp_rep_broadcast – invoke REPORT BROADCAST SMP function"}
 {"id": 347553, "section": "8", "name": "smp_rep_exp_route_tbl", "url": "/docs/linux/man/8-smp_rep_exp_route_tbl/", "title": "smp_rep_exp_route_tbl(8)", "description": "smp_rep_exp_route_tbl – invoke REPORT EXPANDER ROUTE TABLE LIST SMP function"}
@@ -52667,8 +52667,8 @@
 {"id": 347567, "section": "8", "name": "smp_zone_lock", "url": "/docs/linux/man/8-smp_zone_lock/", "title": "smp_zone_lock(8)", "description": "smp_zone_lock – invoke ZONE LOCK SMP function"}
 {"id": 347568, "section": "8", "name": "smp_zone_unlock", "url": "/docs/linux/man/8-smp_zone_unlock/", "title": "smp_zone_unlock(8)", "description": "smp_zone_unlock – invoke ZONE UNLOCK SMP function"}
 {"id": 347569, "section": "8", "name": "smp_zoned_broadcast", "url": "/docs/linux/man/8-smp_zoned_broadcast/", "title": "smp_zoned_broadcast(8)", "description": "smp_zoned_broadcast – invoke ZONED BROADCAST SMP function"}
-{"id": 347570, "section": "8", "name": "smpdump", "url": "/docs/linux/man/8-smpdump/", "title": "smpdump(8)", "description": "SMPDUMP –"}
-{"id": 347571, "section": "8", "name": "smpquery", "url": "/docs/linux/man/8-smpquery/", "title": "smpquery(8)", "description": "SMPQUERY –"}
+{"id": 347570, "section": "8", "name": "smpdump", "url": "/docs/linux/man/8-smpdump/", "title": "smpdump(8)", "description": "smpdump – dump InfiniBand subnet management attributes"}
+{"id": 347571, "section": "8", "name": "smpquery", "url": "/docs/linux/man/8-smpquery/", "title": "smpquery(8)", "description": "smpquery – query InfiniBand subnet management attributes"}
 {"id": 347572, "section": "8", "name": "smrsh", "url": "/docs/linux/man/8-smrsh/", "title": "smrsh(8)", "description": "smrsh – restricted shell for sendmail"}
 {"id": 347573, "section": "8", "name": "smsd_selinux", "url": "/docs/linux/man/8-smsd_selinux/", "title": "smsd_selinux(8)", "description": "smsd_selinux – Security Enhanced Linux Policy for the smsd processes"}
 {"id": 347574, "section": "8", "name": "smtp", "url": "/docs/linux/man/8-smtp/", "title": "smtp(8)", "description": "smtp, lmtp – Postfix SMTP+LMTP client"}
@@ -53120,10 +53120,10 @@
 {"id": 348028, "section": "8", "name": "tcnetstat", "url": "/docs/linux/man/8-tcnetstat/", "title": "tcnetstat(8)", "description": ""}
 {"id": 348029, "section": "8", "name": "tcp_call", "url": "/docs/linux/man/8-tcp_call/", "title": "tcp_call(8)", "description": "ax25_call, netrom_call, rose_call, tcp_call – make an AX.25, NET/ROM, ROSE or TCP connection"}
 {"id": 348030, "section": "8", "name": "tcpcryptd", "url": "/docs/linux/man/8-tcpcryptd/", "title": "tcpcryptd(8)", "description": ""}
-{"id": 348031, "section": "8", "name": "tcpd", "url": "/docs/linux/man/8-tcpd/", "title": "tcpd(8)", "description": ""}
+{"id": 348031, "section": "8", "name": "tcpd", "url": "/docs/linux/man/8-tcpd/", "title": "tcpd(8)", "description": "tcpd – access control facility for internet services"}
 {"id": 348032, "section": "8", "name": "tcpd_selinux", "url": "/docs/linux/man/8-tcpd_selinux/", "title": "tcpd_selinux(8)", "description": "tcpd_selinux – Security Enhanced Linux Policy for the tcpd processes"}
-{"id": 348033, "section": "8", "name": "tcpdchk", "url": "/docs/linux/man/8-tcpdchk/", "title": "tcpdchk(8)", "description": ""}
-{"id": 348034, "section": "8", "name": "tcpdmatch", "url": "/docs/linux/man/8-tcpdmatch/", "title": "tcpdmatch(8)", "description": ""}
+{"id": 348033, "section": "8", "name": "tcpdchk", "url": "/docs/linux/man/8-tcpdchk/", "title": "tcpdchk(8)", "description": "tcpdchk – tcp wrapper configuration checker"}
+{"id": 348034, "section": "8", "name": "tcpdmatch", "url": "/docs/linux/man/8-tcpdmatch/", "title": "tcpdmatch(8)", "description": "tcpdmatch – tcp wrapper oracle"}
 {"id": 348035, "section": "8", "name": "tcpdump", "url": "/docs/linux/man/8-tcpdump/", "title": "tcpdump(8)", "description": "tcpdump – dump traffic on a network"}
 {"id": 348036, "section": "8", "name": "tcpick", "url": "/docs/linux/man/8-tcpick/", "title": "tcpick(8)", "description": "tcpick – tcp stream sniffer and connection tracker"}
 {"id": 348037, "section": "8", "name": "tcpkill", "url": "/docs/linux/man/8-tcpkill/", "title": "tcpkill(8)", "description": "tcpkill – kill TCP connections on a LAN"}
@@ -53136,7 +53136,7 @@
 {"id": 348044, "section": "8", "name": "tdbdump", "url": "/docs/linux/man/8-tdbdump/", "title": "tdbdump(8)", "description": "tdbdump – tool for printing the contents of a TDB file"}
 {"id": 348045, "section": "8", "name": "tdbrestore", "url": "/docs/linux/man/8-tdbrestore/", "title": "tdbrestore(8)", "description": "tdbrestore – tool for creating a TDB file out of a tdbdump output"}
 {"id": 348046, "section": "8", "name": "tdbtool", "url": "/docs/linux/man/8-tdbtool/", "title": "tdbtool(8)", "description": "tdbtool – manipulate the contents TDB files"}
-{"id": 348047, "section": "8", "name": "tdx-util", "url": "/docs/linux/man/8-tdx-util/", "title": "tdx-util(8)", "description": "tdx-util – Tradindexed overview manipulation utility"}
+{"id": 348047, "section": "8", "name": "tdx-util", "url": "/docs/linux/man/8-tdx-util/", "title": "tdx-util(8)", "description": "tdx-util – Overview manipulation utility for tradindexed"}
 {"id": 348048, "section": "8", "name": "teamd", "url": "/docs/linux/man/8-teamd/", "title": "teamd(8)", "description": "teamd — team network device control daemon"}
 {"id": 348049, "section": "8", "name": "teamdctl", "url": "/docs/linux/man/8-teamdctl/", "title": "teamdctl(8)", "description": "teamdctl — team daemon control tool"}
 {"id": 348050, "section": "8", "name": "teamnl", "url": "/docs/linux/man/8-teamnl/", "title": "teamnl(8)", "description": "teamnl — team network device Netlink interface tool"}
@@ -53441,7 +53441,7 @@
 {"id": 348349, "section": "8", "name": "vdpa", "url": "/docs/linux/man/8-vdpa/", "title": "vdpa(8)", "description": "vdpa – vdpa management tool"}
 {"id": 348350, "section": "8", "name": "vdptool", "url": "/docs/linux/man/8-vdptool/", "title": "vdptool(8)", "description": "vdptool – manage the VSI associations and status of lldpad"}
 {"id": 348351, "section": "8", "name": "vdsmd", "url": "/docs/linux/man/8-vdsmd/", "title": "vdsmd(8)", "description": "vdsmd – Virtual Desktops and Servers Manager @ENGINENAME@ host agent"}
-{"id": 348352, "section": "8", "name": "vendstat", "url": "/docs/linux/man/8-vendstat/", "title": "vendstat(8)", "description": "VENDSTAT –"}
+{"id": 348352, "section": "8", "name": "vendstat", "url": "/docs/linux/man/8-vendstat/", "title": "vendstat(8)", "description": "vendstat – query InfiniBand vendor specific functions"}
 {"id": 348353, "section": "8", "name": "verify-db-pl", "url": "/docs/linux/man/8-verify-db-pl/", "title": "verify-db-pl(8)", "description": "verify-db.pl – Directory Server perl script for verifying the database."}
 {"id": 348354, "section": "8", "name": "verify", "url": "/docs/linux/man/8-verify/", "title": "verify(8)", "description": "verify – Postfix address verification server"}
 {"id": 348355, "section": "8", "name": "verify_krb5_conf", "url": "/docs/linux/man/8-verify_krb5_conf/", "title": "verify_krb5_conf(8)", "description": "verify_krb5_conf – checks krb5.conf for obvious errors"}
@@ -53593,7 +53593,7 @@
 {"id": 348501, "section": "8", "name": "wpa_priv", "url": "/docs/linux/man/8-wpa_priv/", "title": "wpa_priv(8)", "description": "wpa_priv – wpa_supplicant privilege separation helper"}
 {"id": 348502, "section": "8", "name": "wpa_selinux", "url": "/docs/linux/man/8-wpa_selinux/", "title": "wpa_selinux(8)", "description": "wpa_selinux – Security Enhanced Linux Policy for the wpa processes"}
 {"id": 348503, "section": "8", "name": "wpa_supplicant", "url": "/docs/linux/man/8-wpa_supplicant/", "title": "wpa_supplicant(8)", "description": "wpa_supplicant – Wi-Fi Protected Access client and IEEE 802.1X supplicant"}
-{"id": 348504, "section": "8", "name": "writelog", "url": "/docs/linux/man/8-writelog/", "title": "writelog(8)", "description": "writelog – add a entry to an INN log file."}
+{"id": 348504, "section": "8", "name": "writelog", "url": "/docs/linux/man/8-writelog/", "title": "writelog(8)", "description": "writelog – Write or mail a log entry"}
 {"id": 348505, "section": "8", "name": "x86_64", "url": "/docs/linux/man/8-x86_64/", "title": "x86_64(8)", "description": "setarch – change reported architecture in new program environment and/or set personality flags"}
 {"id": 348506, "section": "8", "name": "x86_energy_perf_policy", "url": "/docs/linux/man/8-x86_energy_perf_policy/", "title": "x86_energy_perf_policy(8)", "description": "x86_energy_perf_policy – read or write MSR_IA32_ENERGY_PERF_BIAS"}
 {"id": 348507, "section": "8", "name": "xauth_selinux", "url": "/docs/linux/man/8-xauth_selinux/", "title": "xauth_selinux(8)", "description": "xauth_selinux – Security Enhanced Linux Policy for the xauth processes"}
