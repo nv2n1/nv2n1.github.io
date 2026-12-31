@@ -8,26 +8,15 @@ url: "/docs/linux/man/1-gnome-keyring-3/"
 description: "gnome-keyring – The gnome-keyring commandline tool"
 ---
 
-<p> gnome-keyring &#8211; The gnome-keyring commandline tool </p>
-<h2>SYNOPSIS</h2>
-<dl>
-<dt> <code>gnome-keyring import </code><code>FILE</code></dt>
-<dt> <code>gnome-keyring certificate-exception</code></dt>
-<dt> <code>gnome-keyring version</code></dt></dl>
-<h2>DESCRIPTION</h2>
-<dd>The <code>gnome-keyring</code> tool can be used to interact with gnome-keyring-daemon.</dd>
-<h2>COMMANDS</h2>
-<p> The following commands can be used: </p>
-<p> <code>import </code><code>FILE</code></p>
-<dl>
-<dd> Import keys or certificates from a PKCS file.</dd></dl>
-<p> <code>certificate-exception</code></p>
-<dl>
-<dd> Not implemented.</dd></dl>
-<p> <code>version</code></p>
-<dl>
-<dd> Print the version number and exit.</dd></dl>
-<h2>BUGS</h2>
-<p> Please send bug reports to either the distribution bug tracker or the upstream bug tracker at m[blue]<code><a rel="nofollow" href="https://bugzilla.gnome.org/enter_bug.cgi?product=gnome-keyring">https://bugzilla.gnome.org/enter_bug.cgi?product=gnome-keyring</a></code>m[]</p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-secret-tool/">secret-tool</a></code>(1), <code><a href="/docs/linux/man/1-seahorse/">seahorse</a></code>(1), <code><a href="/docs/linux/man/1-gnome-keyring-daemon/">gnome-keyring-daemon</a></code>(1) </p>
+<p>gnome-keyring – The gnome-keyring commandline tool</p> <h2>SYNOPSIS</h2>
+<p>gnome-keyring import FILE</p><p>gnome-keyring certificate-exception</p><p>gnome-keyring version</p><h2>DESCRIPTION</h2>
+<p>The <b>gnome-keyring</b> tool can be used to interact with gnome-keyring-daemon.</p> <h2>COMMANDS</h2>
+<p>The following commands can be used:</p>
+<p><b>import </b><b>FILE</b></p>
+<p>Import keys or certificates from a PKCS file.</p>
+<p><b>certificate-exception</b></p>
+<p>Not implemented.</p>
+<p><b>version</b></p>
+<p>Print the version number and exit.</p> <h2>BUGS</h2>
+<p>Please send bug reports to either the distribution bug tracker or the upstream bug tracker at <b>https://gitlab.gnome.org/GNOME/gnome-keyring/-/issues/</b></p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-secret-tool/">secret-tool</a></b>(1), <b><a href="/docs/linux/man/1-seahorse/">seahorse</a></b>(1), <b><a href="/docs/linux/man/1-gnome-keyring-daemon/">gnome-keyring-daemon</a></b>(1)</p>

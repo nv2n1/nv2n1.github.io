@@ -8,18 +8,7 @@ url: "/docs/linux/man/1-gobby/"
 description: "gobby – a collaborative text editor"
 ---
 
-<p> <code>gobby</code> &#8211; a collaborative text editor </p>
-<h2>SYNOPSIS</h2>
-<p> <code>gobby</code> [<i>options</i>] [<i>file(s)</i>]</p>
-<h2>DESCRIPTION</h2>
-<p> <code>gobby</code> is an editor which allows to edit text documents and source files collaboratively over a network. Changes to the documents are syncronised instantly to the other clients. </p>
-<h2>OPTIONS</h2>
-<dl>
-<dt><code>-j</code>, <code>--join</code>=<i>HOST</i>:<i>PORT</i></dt>
-<dd> Joins the obby session on the specified host.</dd>
-<dt><code>-n</code>, <code>--new-instance</code></dt>
-<dd> Forces a new instance of Gobby to be created.</dd>
-<dt><code>file(s)</code></dt>
-<dd> Files passed on the command line will be opened within Gobby. If there is already a Gobby instance running they will be opened therein, otherwise a new hosted session will be created automatically.</dd></dl>
-<h2>AUTHOR</h2>
-<p> <code>gobby</code> was written by the 0x539 dev group &lt;crew [at] 0x539.de&gt;. </p>
+<p><b>gobby</b> - a collaborative text editor</p> <h2>SYNOPSIS</h2>
+<pre><code>gobby [options] [file(s)]</code></pre><h2>DESCRIPTION</h2>
+<p><b>gobby</b> is an editor which allows one to edit text documents and source files collaboratively over a network. Changes to the documents are synchronised instantly to the other clients.</p> <h2>AUTHOR</h2>
+<p><b>gobby</b> was written by the 0x539 dev group &lt;crew@0x539.de&gt;.</p>
