@@ -20773,7 +20773,7 @@
 {"id": 311914, "section": "3", "name": "version", "url": "/docs/linux/man/3-version/", "title": "version(3)", "description": "version – Perl extension for Version Objects"}
 {"id": 311915, "section": "3", "name": "virtualbindings", "url": "/docs/linux/man/3-virtualbindings/", "title": "virtualbindings(3)", "description": "VirtualBindings – Bindings for virtual mouse and key events \"VirtualBindings\" \"default bindings\" \"VirtualBindings\""}
 {"id": 311916, "section": "3", "name": "visualofccc", "url": "/docs/linux/man/3-visualofccc/", "title": "visualofccc(3)", "description": "DisplayOfCCC, VisualOfCCC, ScreenNumberOfCCC, ScreenWhitePointOfCCC, ClientWhitePointOfCCC – Color Conversion Context macros"}
-{"id": 311917, "section": "3", "name": "volpack", "url": "/docs/linux/man/3-volpack/", "title": "volpack(3)", "description": ""}
+{"id": 311917, "section": "3", "name": "volpack", "url": "/docs/linux/man/3-volpack/", "title": "volpack(3)", "description": "VolPack – introduction to VolPack, a library for volume rendering"}
 {"id": 311918, "section": "3", "name": "volatility", "url": "/docs/linux/man/3-volatility/", "title": "volatility(3)", "description": "ql/utilities/dataformatters.hpp – output manipulators"}
 {"id": 311919, "section": "3", "name": "volatilityfunction", "url": "/docs/linux/man/3-volatilityfunction/", "title": "volatilityfunction(3)", "description": "QuantLib::SingleAssetOption – Black-Scholes-Merton option."}
 {"id": 311920, "section": "3", "name": "volatilitytermstructure", "url": "/docs/linux/man/3-volatilitytermstructure/", "title": "volatilitytermstructure(3)", "description": "QuantLib::VolatilityTermStructure – Volatility term structure."}
@@ -20992,8 +20992,8 @@
 {"id": 312139, "section": "3", "name": "xdrawstring16", "url": "/docs/linux/man/3-xdrawstring16/", "title": "xdrawstring16(3)", "description": "XDrawString, XDrawString16 – draw text characters"}
 {"id": 312140, "section": "3", "name": "xdrawtext", "url": "/docs/linux/man/3-xdrawtext/", "title": "xdrawtext(3)", "description": "XDrawText, XDrawText16, XTextItem, XTextItem16 – draw polytext text and text drawing structures"}
 {"id": 312141, "section": "3", "name": "xdrawtext16", "url": "/docs/linux/man/3-xdrawtext16/", "title": "xdrawtext16(3)", "description": "XDrawText, XDrawText16, XTextItem, XTextItem16 – draw polytext text and text drawing structures"}
-{"id": 312142, "section": "3", "name": "xerbla", "url": "/docs/linux/man/3-xerbla/", "title": "xerbla(3)", "description": "xerbla.f –"}
-{"id": 312143, "section": "3", "name": "xerbla_array", "url": "/docs/linux/man/3-xerbla_array/", "title": "xerbla_array(3)", "description": "xerbla_array.f –"}
+{"id": 312142, "section": "3", "name": "xerbla", "url": "/docs/linux/man/3-xerbla/", "title": "xerbla(3)", "description": "xerbla – xerbla: error reporting"}
+{"id": 312143, "section": "3", "name": "xerbla_array", "url": "/docs/linux/man/3-xerbla_array/", "title": "xerbla_array(3)", "description": "xerbla_array – xerbla_array: error reporting, callable from C"}
 {"id": 312144, "section": "3", "name": "xemptyregion", "url": "/docs/linux/man/3-xemptyregion/", "title": "xemptyregion(3)", "description": "XEmptyRegion, XEqualRegion, XPointInRegion, XRectInRegion – determine if regions are empty or equal"}
 {"id": 312145, "section": "3", "name": "xenableaccesscontrol", "url": "/docs/linux/man/3-xenableaccesscontrol/", "title": "xenableaccesscontrol(3)", "description": "XAddHost, XAddHosts, XListHosts, XRemoveHost, XRemoveHosts, XSetAccessControl, XEnableAccessControl, XDisableAccessControl, XHostAddress, XServerInterpretedAddress – control host access and host control structure"}
 {"id": 312146, "section": "3", "name": "xequalregion", "url": "/docs/linux/man/3-xequalregion/", "title": "xequalregion(3)", "description": "XEmptyRegion, XEqualRegion, XPointInRegion, XRectInRegion – determine if regions are empty or equal"}
@@ -42028,7 +42028,7 @@
 {"id": 336762, "section": "3", "name": "transformgrid", "url": "/docs/linux/man/3-transformgrid/", "title": "transformgrid(3)", "description": "QuantLib::SampledCurve – This class contains a sampled curve."}
 {"id": 336764, "section": "3", "name": "transformedgridarray", "url": "/docs/linux/man/3-transformedgridarray/", "title": "transformedgridarray(3)", "description": "QuantLib::TransformedGrid – transformed grid"}
 {"id": 336765, "section": "3", "name": "transformedgrid_", "url": "/docs/linux/man/3-transformedgrid_/", "title": "transformedgrid_(3)", "description": "QuantLib::TransformedGrid – transformed grid"}
-{"id": 336766, "section": "3", "name": "transpose", "url": "/docs/linux/man/3-transpose/", "title": "transpose(3)", "description": "QuantLib::Matrix – Matrix used in linear algebra."}
+{"id": 336766, "section": "3", "name": "transpose", "url": "/docs/linux/man/3-transpose/", "title": "transpose(3)", "description": "transpose – calculate the transpose of a matrix"}
 {"id": 336767, "section": "3", "name": "transpose_font", "url": "/docs/linux/man/3-transpose_font/", "title": "transpose_font(3)", "description": "transpose_font – Transposes all characters in a font. Allegro game programming library."}
 {"id": 336769, "section": "3", "name": "travelccm-library", "url": "/docs/linux/man/3-travelccm-library/", "title": "travelccm-library(3)", "description": "travelccm-library –"}
 {"id": 336771, "section": "3", "name": "tree1_", "url": "/docs/linux/man/3-tree1_/", "title": "tree1_(3)", "description": "QuantLib::TreeLattice2D – Two-dimensional tree-based lattice."}
@@ -42263,19 +42263,19 @@
 {"id": 337006, "section": "3", "name": "upperlimit_", "url": "/docs/linux/man/3-upperlimit_/", "title": "upperlimit_(3)", "description": "QuantLib::NumericHaganPricer – CMS-coupon pricer."}
 {"id": 337007, "section": "3", "name": "upscli_add_host_cert", "url": "/docs/linux/man/3-upscli_add_host_cert/", "title": "upscli_add_host_cert(3)", "description": "upscli_add_host_cert – Register a security rule for an host."}
 {"id": 337008, "section": "3", "name": "upscli_cleanup", "url": "/docs/linux/man/3-upscli_cleanup/", "title": "upscli_cleanup(3)", "description": "upscli_cleanup – Clean-up upsclient module after usage."}
-{"id": 337009, "section": "3", "name": "upscli_connect", "url": "/docs/linux/man/3-upscli_connect/", "title": "upscli_connect(3)", "description": "upscli_connect – Open a connection to a NUT upsd"}
-{"id": 337010, "section": "3", "name": "upscli_disconnect", "url": "/docs/linux/man/3-upscli_disconnect/", "title": "upscli_disconnect(3)", "description": "upscli_disconnect – disconnect from a UPS server"}
+{"id": 337009, "section": "3", "name": "upscli_connect", "url": "/docs/linux/man/3-upscli_connect/", "title": "upscli_connect(3)", "description": "upscli_connect, upscli_tryconnect – Open a connection to a NUT upsd data server"}
+{"id": 337010, "section": "3", "name": "upscli_disconnect", "url": "/docs/linux/man/3-upscli_disconnect/", "title": "upscli_disconnect(3)", "description": "upscli_disconnect – Disconnect from a UPS server"}
 {"id": 337011, "section": "3", "name": "upscli_fd", "url": "/docs/linux/man/3-upscli_fd/", "title": "upscli_fd(3)", "description": "upscli_fd – Get file descriptor for connection"}
-{"id": 337012, "section": "3", "name": "upscli_get", "url": "/docs/linux/man/3-upscli_get/", "title": "upscli_get(3)", "description": "upscli_get – retrieve data from a UPS"}
+{"id": 337012, "section": "3", "name": "upscli_get", "url": "/docs/linux/man/3-upscli_get/", "title": "upscli_get(3)", "description": "upscli_get – Retrieve data from an UPS"}
 {"id": 337013, "section": "3", "name": "upscli_init", "url": "/docs/linux/man/3-upscli_init/", "title": "upscli_init(3)", "description": "upscli_init – Initialize upsclient module specifying security properties."}
-{"id": 337014, "section": "3", "name": "upscli_list_next", "url": "/docs/linux/man/3-upscli_list_next/", "title": "upscli_list_next(3)", "description": "upscli_list_next – retrieve list items from a UPS"}
-{"id": 337015, "section": "3", "name": "upscli_list_start", "url": "/docs/linux/man/3-upscli_list_start/", "title": "upscli_list_start(3)", "description": "upscli_list_start – begin multi-item retrieval from a UPS"}
-{"id": 337016, "section": "3", "name": "upscli_readline", "url": "/docs/linux/man/3-upscli_readline/", "title": "upscli_readline(3)", "description": "upscli_readline – read a single response from a UPS"}
-{"id": 337017, "section": "3", "name": "upscli_sendline", "url": "/docs/linux/man/3-upscli_sendline/", "title": "upscli_sendline(3)", "description": "upscli_sendline – send a single command to a UPS"}
-{"id": 337018, "section": "3", "name": "upscli_splitaddr", "url": "/docs/linux/man/3-upscli_splitaddr/", "title": "upscli_splitaddr(3)", "description": "upscli_splitaddr – split a listening address into its components"}
-{"id": 337019, "section": "3", "name": "upscli_splitname", "url": "/docs/linux/man/3-upscli_splitname/", "title": "upscli_splitname(3)", "description": "upscli_splitname – split a UPS definition into its components"}
+{"id": 337014, "section": "3", "name": "upscli_list_next", "url": "/docs/linux/man/3-upscli_list_next/", "title": "upscli_list_next(3)", "description": "upscli_list_next – Retrieve list items from a UPS"}
+{"id": 337015, "section": "3", "name": "upscli_list_start", "url": "/docs/linux/man/3-upscli_list_start/", "title": "upscli_list_start(3)", "description": "upscli_list_start – Begin multi-item retrieval from a UPS"}
+{"id": 337016, "section": "3", "name": "upscli_readline", "url": "/docs/linux/man/3-upscli_readline/", "title": "upscli_readline(3)", "description": "upscli_readline, upscli_readline_timeout – Read a single response from a UPS"}
+{"id": 337017, "section": "3", "name": "upscli_sendline", "url": "/docs/linux/man/3-upscli_sendline/", "title": "upscli_sendline(3)", "description": "upscli_sendline, upscli_sendline_timeout – Send a single command to a UPS"}
+{"id": 337018, "section": "3", "name": "upscli_splitaddr", "url": "/docs/linux/man/3-upscli_splitaddr/", "title": "upscli_splitaddr(3)", "description": "upscli_splitaddr – Split a listening address into its components"}
+{"id": 337019, "section": "3", "name": "upscli_splitname", "url": "/docs/linux/man/3-upscli_splitname/", "title": "upscli_splitname(3)", "description": "upscli_splitname – Split a UPS definition into its components"}
 {"id": 337020, "section": "3", "name": "upscli_ssl", "url": "/docs/linux/man/3-upscli_ssl/", "title": "upscli_ssl(3)", "description": "upscli_ssl – Check SSL mode for current connection"}
-{"id": 337021, "section": "3", "name": "upscli_strerror", "url": "/docs/linux/man/3-upscli_strerror/", "title": "upscli_strerror(3)", "description": "upscli_strerror – return string describing error condition"}
+{"id": 337021, "section": "3", "name": "upscli_strerror", "url": "/docs/linux/man/3-upscli_strerror/", "title": "upscli_strerror(3)", "description": "upscli_strerror – Return a string describing error condition"}
 {"id": 337022, "section": "3", "name": "upscli_upserror", "url": "/docs/linux/man/3-upscli_upserror/", "title": "upscli_upserror(3)", "description": "upscli_upserror – Get current error number for connection"}
 {"id": 337023, "section": "3", "name": "upsclient", "url": "/docs/linux/man/3-upsclient/", "title": "upsclient(3)", "description": "upsclient – Network UPS Tools client access library"}
 {"id": 337024, "section": "3", "name": "ureadkey", "url": "/docs/linux/man/3-ureadkey/", "title": "ureadkey(3)", "description": "ureadkey – Returns the next unicode character from the keyboard buffer. Allegro game programming library."}
@@ -42699,16 +42699,16 @@
 {"id": 337449, "section": "3", "name": "withtype", "url": "/docs/linux/man/3-withtype/", "title": "withtype(3)", "description": ""}
 {"id": 337450, "section": "3", "name": "withuppertriggers", "url": "/docs/linux/man/3-withuppertriggers/", "title": "withuppertriggers(3)", "description": "QuantLib::RangeAccrualLeg – helper class building a sequence of range-accrual floating-rate coupons"}
 {"id": 337451, "section": "3", "name": "withzeropayments", "url": "/docs/linux/man/3-withzeropayments/", "title": "withzeropayments(3)", "description": ""}
-{"id": 337452, "section": "3", "name": "wl_argument", "url": "/docs/linux/man/3-wl_argument/", "title": "wl_argument(3)", "description": "wl_argument –"}
-{"id": 337453, "section": "3", "name": "wl_array", "url": "/docs/linux/man/3-wl_array/", "title": "wl_array(3)", "description": ""}
+{"id": 337452, "section": "3", "name": "wl_argument", "url": "/docs/linux/man/3-wl_argument/", "title": "wl_argument(3)", "description": "wl_argument"}
+{"id": 337453, "section": "3", "name": "wl_array", "url": "/docs/linux/man/3-wl_array/", "title": "wl_array(3)", "description": "wl_array"}
 {"id": 337454, "section": "3", "name": "wl_buffer", "url": "/docs/linux/man/3-wl_buffer/", "title": "wl_buffer(3)", "description": ""}
-{"id": 337455, "section": "3", "name": "wl_client", "url": "/docs/linux/man/3-wl_client/", "title": "wl_client(3)", "description": "wl_client –"}
+{"id": 337455, "section": "3", "name": "wl_client", "url": "/docs/linux/man/3-wl_client/", "title": "wl_client(3)", "description": "wl_client"}
 {"id": 337456, "section": "3", "name": "wl_client_create", "url": "/docs/linux/man/3-wl_client_create/", "title": "wl_client_create(3)", "description": "wl_display –"}
 {"id": 337457, "section": "3", "name": "wl_client_flush", "url": "/docs/linux/man/3-wl_client_flush/", "title": "wl_client_flush(3)", "description": "wl_client –"}
 {"id": 337458, "section": "3", "name": "wl_client_get_credentials", "url": "/docs/linux/man/3-wl_client_get_credentials/", "title": "wl_client_get_credentials(3)", "description": "wl_client –"}
 {"id": 337459, "section": "3", "name": "wl_client_get_display", "url": "/docs/linux/man/3-wl_client_get_display/", "title": "wl_client_get_display(3)", "description": "wl_client –"}
 {"id": 337460, "section": "3", "name": "wl_client_get_object", "url": "/docs/linux/man/3-wl_client_get_object/", "title": "wl_client_get_object(3)", "description": "wl_client –"}
-{"id": 337461, "section": "3", "name": "wl_display", "url": "/docs/linux/man/3-wl_display/", "title": "wl_display(3)", "description": "wl_display –"}
+{"id": 337461, "section": "3", "name": "wl_display", "url": "/docs/linux/man/3-wl_display/", "title": "wl_display(3)", "description": "wl_display – Represents a connection to the compositor and acts as a proxy to the wl_display singleton object."}
 {"id": 337462, "section": "3", "name": "wl_display_add_shm_format", "url": "/docs/linux/man/3-wl_display_add_shm_format/", "title": "wl_display_add_shm_format(3)", "description": "wl_display –"}
 {"id": 337463, "section": "3", "name": "wl_display_add_socket", "url": "/docs/linux/man/3-wl_display_add_socket/", "title": "wl_display_add_socket(3)", "description": "wl_display – Represents a connection to the compositor and acts as a proxy to the wl_display singleton object."}
 {"id": 337464, "section": "3", "name": "wl_display_cancel_read", "url": "/docs/linux/man/3-wl_display_cancel_read/", "title": "wl_display_cancel_read(3)", "description": "wl_display –"}
@@ -42733,15 +42733,15 @@
 {"id": 337483, "section": "3", "name": "wl_display_read_events", "url": "/docs/linux/man/3-wl_display_read_events/", "title": "wl_display_read_events(3)", "description": "wl_display –"}
 {"id": 337484, "section": "3", "name": "wl_display_roundtrip", "url": "/docs/linux/man/3-wl_display_roundtrip/", "title": "wl_display_roundtrip(3)", "description": "wl_display –"}
 {"id": 337485, "section": "3", "name": "wl_display_roundtrip_queue", "url": "/docs/linux/man/3-wl_display_roundtrip_queue/", "title": "wl_display_roundtrip_queue(3)", "description": "wl_event_queue – A queue for wl_proxy object events."}
-{"id": 337486, "section": "3", "name": "wl_event_queue", "url": "/docs/linux/man/3-wl_event_queue/", "title": "wl_event_queue(3)", "description": "wl_event_queue –"}
+{"id": 337486, "section": "3", "name": "wl_event_queue", "url": "/docs/linux/man/3-wl_event_queue/", "title": "wl_event_queue(3)", "description": "wl_event_queue – A queue for wl_proxy object events."}
 {"id": 337487, "section": "3", "name": "wl_event_queue_destroy", "url": "/docs/linux/man/3-wl_event_queue_destroy/", "title": "wl_event_queue_destroy(3)", "description": "wl_event_queue –"}
-{"id": 337488, "section": "3", "name": "wl_global", "url": "/docs/linux/man/3-wl_global/", "title": "wl_global(3)", "description": ""}
-{"id": 337489, "section": "3", "name": "wl_interface", "url": "/docs/linux/man/3-wl_interface/", "title": "wl_interface(3)", "description": ""}
-{"id": 337490, "section": "3", "name": "wl_list", "url": "/docs/linux/man/3-wl_list/", "title": "wl_list(3)", "description": ""}
-{"id": 337491, "section": "3", "name": "wl_listener", "url": "/docs/linux/man/3-wl_listener/", "title": "wl_listener(3)", "description": "wl_listener –"}
-{"id": 337492, "section": "3", "name": "wl_message", "url": "/docs/linux/man/3-wl_message/", "title": "wl_message(3)", "description": ""}
-{"id": 337493, "section": "3", "name": "wl_object", "url": "/docs/linux/man/3-wl_object/", "title": "wl_object(3)", "description": ""}
-{"id": 337494, "section": "3", "name": "wl_proxy", "url": "/docs/linux/man/3-wl_proxy/", "title": "wl_proxy(3)", "description": "wl_proxy –"}
+{"id": 337488, "section": "3", "name": "wl_global", "url": "/docs/linux/man/3-wl_global/", "title": "wl_global(3)", "description": "wl_global"}
+{"id": 337489, "section": "3", "name": "wl_interface", "url": "/docs/linux/man/3-wl_interface/", "title": "wl_interface(3)", "description": "wl_interface"}
+{"id": 337490, "section": "3", "name": "wl_list", "url": "/docs/linux/man/3-wl_list/", "title": "wl_list(3)", "description": "wl_list – Doubly-linked list."}
+{"id": 337491, "section": "3", "name": "wl_listener", "url": "/docs/linux/man/3-wl_listener/", "title": "wl_listener(3)", "description": "wl_listener – A single listener for Wayland signals."}
+{"id": 337492, "section": "3", "name": "wl_message", "url": "/docs/linux/man/3-wl_message/", "title": "wl_message(3)", "description": "wl_message"}
+{"id": 337493, "section": "3", "name": "wl_object", "url": "/docs/linux/man/3-wl_object/", "title": "wl_object(3)", "description": "wl_object – A protocol object."}
+{"id": 337494, "section": "3", "name": "wl_proxy", "url": "/docs/linux/man/3-wl_proxy/", "title": "wl_proxy(3)", "description": "wl_proxy – Represents a protocol object on the client side."}
 {"id": 337495, "section": "3", "name": "wl_proxy_add_dispatcher", "url": "/docs/linux/man/3-wl_proxy_add_dispatcher/", "title": "wl_proxy_add_dispatcher(3)", "description": "wl_proxy –"}
 {"id": 337496, "section": "3", "name": "wl_proxy_add_listener", "url": "/docs/linux/man/3-wl_proxy_add_listener/", "title": "wl_proxy_add_listener(3)", "description": "wl_proxy –"}
 {"id": 337497, "section": "3", "name": "wl_proxy_create", "url": "/docs/linux/man/3-wl_proxy_create/", "title": "wl_proxy_create(3)", "description": "wl_proxy –"}
@@ -42756,19 +42756,19 @@
 {"id": 337506, "section": "3", "name": "wl_proxy_marshal_constructor", "url": "/docs/linux/man/3-wl_proxy_marshal_constructor/", "title": "wl_proxy_marshal_constructor(3)", "description": "wl_proxy –"}
 {"id": 337507, "section": "3", "name": "wl_proxy_set_queue", "url": "/docs/linux/man/3-wl_proxy_set_queue/", "title": "wl_proxy_set_queue(3)", "description": "wl_proxy –"}
 {"id": 337508, "section": "3", "name": "wl_proxy_set_user_data", "url": "/docs/linux/man/3-wl_proxy_set_user_data/", "title": "wl_proxy_set_user_data(3)", "description": "wl_proxy –"}
-{"id": 337509, "section": "3", "name": "wl_resource", "url": "/docs/linux/man/3-wl_resource/", "title": "wl_resource(3)", "description": ""}
-{"id": 337510, "section": "3", "name": "wl_shm_buffer", "url": "/docs/linux/man/3-wl_shm_buffer/", "title": "wl_shm_buffer(3)", "description": "wl_shm_buffer –"}
+{"id": 337509, "section": "3", "name": "wl_resource", "url": "/docs/linux/man/3-wl_resource/", "title": "wl_resource(3)", "description": "wl_resource"}
+{"id": 337510, "section": "3", "name": "wl_shm_buffer", "url": "/docs/linux/man/3-wl_shm_buffer/", "title": "wl_shm_buffer(3)", "description": "wl_shm_buffer – A SHM buffer."}
 {"id": 337511, "section": "3", "name": "wl_shm_buffer_begin_access", "url": "/docs/linux/man/3-wl_shm_buffer_begin_access/", "title": "wl_shm_buffer_begin_access(3)", "description": "wl_shm_buffer –"}
 {"id": 337512, "section": "3", "name": "wl_shm_buffer_end_access", "url": "/docs/linux/man/3-wl_shm_buffer_end_access/", "title": "wl_shm_buffer_end_access(3)", "description": "wl_shm_buffer –"}
 {"id": 337513, "section": "3", "name": "wl_shm_buffer_get_data", "url": "/docs/linux/man/3-wl_shm_buffer_get_data/", "title": "wl_shm_buffer_get_data(3)", "description": "wl_shm_buffer –"}
-{"id": 337514, "section": "3", "name": "wl_shm_pool", "url": "/docs/linux/man/3-wl_shm_pool/", "title": "wl_shm_pool(3)", "description": ""}
-{"id": 337515, "section": "3", "name": "wl_shm_sigbus_data", "url": "/docs/linux/man/3-wl_shm_sigbus_data/", "title": "wl_shm_sigbus_data(3)", "description": ""}
-{"id": 337516, "section": "3", "name": "wl_signal", "url": "/docs/linux/man/3-wl_signal/", "title": "wl_signal(3)", "description": "wl_signal –"}
+{"id": 337514, "section": "3", "name": "wl_shm_pool", "url": "/docs/linux/man/3-wl_shm_pool/", "title": "wl_shm_pool(3)", "description": "wl_shm_pool"}
+{"id": 337515, "section": "3", "name": "wl_shm_sigbus_data", "url": "/docs/linux/man/3-wl_shm_sigbus_data/", "title": "wl_shm_sigbus_data(3)", "description": "wl_shm_sigbus_data"}
+{"id": 337516, "section": "3", "name": "wl_signal", "url": "/docs/linux/man/3-wl_signal/", "title": "wl_signal(3)", "description": "wl_signal – A source of a type of observable event."}
 {"id": 337517, "section": "3", "name": "wl_signal_add", "url": "/docs/linux/man/3-wl_signal_add/", "title": "wl_signal_add(3)", "description": "wl_signal –"}
 {"id": 337518, "section": "3", "name": "wl_signal_emit", "url": "/docs/linux/man/3-wl_signal_emit/", "title": "wl_signal_emit(3)", "description": "wl_signal –"}
 {"id": 337519, "section": "3", "name": "wl_signal_get", "url": "/docs/linux/man/3-wl_signal_get/", "title": "wl_signal_get(3)", "description": "wl_signal –"}
 {"id": 337520, "section": "3", "name": "wl_signal_init", "url": "/docs/linux/man/3-wl_signal_init/", "title": "wl_signal_init(3)", "description": "wl_signal –"}
-{"id": 337521, "section": "3", "name": "wl_socket", "url": "/docs/linux/man/3-wl_socket/", "title": "wl_socket(3)", "description": ""}
+{"id": 337521, "section": "3", "name": "wl_socket", "url": "/docs/linux/man/3-wl_socket/", "title": "wl_socket(3)", "description": "wl_socket"}
 {"id": 337522, "section": "3", "name": "wmemchr", "url": "/docs/linux/man/3-wmemchr/", "title": "wmemchr(3)", "description": "wmemchr – search a wide character in a wide-character array"}
 {"id": 337523, "section": "3", "name": "wmemcmp", "url": "/docs/linux/man/3-wmemcmp/", "title": "wmemcmp(3)", "description": "wmemcmp – compare two arrays of wide-characters"}
 {"id": 337524, "section": "3", "name": "wmemcpy", "url": "/docs/linux/man/3-wmemcpy/", "title": "wmemcpy(3)", "description": "wmemcpy – copy an array of wide-characters"}
@@ -46260,7 +46260,7 @@
 {"id": 341014, "section": "4", "name": "acecad", "url": "/docs/linux/man/4-acecad/", "title": "acecad(4)", "description": "acecad – Acecad Flair input driver"}
 {"id": 341015, "section": "4", "name": "aiptek", "url": "/docs/linux/man/4-aiptek/", "title": "aiptek(4)", "description": "aiptek – Aiptek USB Digital Tablet Input Driver for Linux"}
 {"id": 341016, "section": "4", "name": "amdgpu", "url": "/docs/linux/man/4-amdgpu/", "title": "amdgpu(4)", "description": "amdgpu – AMD RADEON GPU video driver"}
-{"id": 341017, "section": "4", "name": "apm", "url": "/docs/linux/man/4-apm/", "title": "apm(4)", "description": "apm – Alliance ProMotion video driver"}
+{"id": 341017, "section": "4", "name": "apm", "url": "/docs/linux/man/4-apm/", "title": "apm(4)", "description": "apm – APM BIOS interface"}
 {"id": 341018, "section": "4", "name": "atalk", "url": "/docs/linux/man/4-atalk/", "title": "atalk(4)", "description": "atalk – AppleTalk protocol family"}
 {"id": 341019, "section": "4", "name": "ati", "url": "/docs/linux/man/4-ati/", "title": "ati(4)", "description": "ati – ATI video driver"}
 {"id": 341020, "section": "4", "name": "atmsigd-conf", "url": "/docs/linux/man/4-atmsigd-conf/", "title": "atmsigd-conf(4)", "description": "atmsigd.conf – configuration file for the ATM signaling demon"}
@@ -46281,7 +46281,7 @@
 {"id": 341035, "section": "4", "name": "exa", "url": "/docs/linux/man/4-exa/", "title": "exa(4)", "description": "exa – new 2D acceleration architecture for X.Org"}
 {"id": 341036, "section": "4", "name": "fbdev", "url": "/docs/linux/man/4-fbdev/", "title": "fbdev(4)", "description": "fbdev – video driver for framebuffer device"}
 {"id": 341037, "section": "4", "name": "fbdevhw", "url": "/docs/linux/man/4-fbdevhw/", "title": "fbdevhw(4)", "description": "fbdevhw – os-specific submodule for framebuffer device access"}
-{"id": 341038, "section": "4", "name": "fd", "url": "/docs/linux/man/4-fd/", "title": "fd(4)", "description": "fd – floppy disk device"}
+{"id": 341038, "section": "4", "name": "fd", "url": "/docs/linux/man/4-fd/", "title": "fd(4)", "description": "fd, stdin, stdout, stderr – file descriptor files"}
 {"id": 341039, "section": "4", "name": "fifo", "url": "/docs/linux/man/4-fifo/", "title": "fifo(4)", "description": "fifo – first-in first-out special file, named pipe"}
 {"id": 341040, "section": "4", "name": "fpit", "url": "/docs/linux/man/4-fpit/", "title": "fpit(4)", "description": "fpit – Fujitsu Stylistic input driver"}
 {"id": 341041, "section": "4", "name": "full", "url": "/docs/linux/man/4-full/", "title": "full(4)", "description": "full – always full device"}
@@ -46322,7 +46322,7 @@
 {"id": 341076, "section": "4", "name": "mousedrv", "url": "/docs/linux/man/4-mousedrv/", "title": "mousedrv(4)", "description": "mouse – Xorg mouse input driver"}
 {"id": 341077, "section": "4", "name": "msr", "url": "/docs/linux/man/4-msr/", "title": "msr(4)", "description": "msr – x86 CPU MSR access device"}
 {"id": 341078, "section": "4", "name": "mutouch", "url": "/docs/linux/man/4-mutouch/", "title": "mutouch(4)", "description": "mutouch – Microtouch input driver"}
-{"id": 341079, "section": "4", "name": "mwmrc", "url": "/docs/linux/man/4-mwmrc/", "title": "mwmrc(4)", "description": "mwmrc — the Motif Window Manager Resource Description File"}
+{"id": 341079, "section": "4", "name": "mwmrc", "url": "/docs/linux/man/4-mwmrc/", "title": "mwmrc(4)", "description": "mwmrc – the Motif Window Manager Resource Description File"}
 {"id": 341080, "section": "4", "name": "neomagic", "url": "/docs/linux/man/4-neomagic/", "title": "neomagic(4)", "description": "neomagic – Neomagic video driver"}
 {"id": 341081, "section": "4", "name": "netrom", "url": "/docs/linux/man/4-netrom/", "title": "netrom(4)", "description": "AF_NETROM – NET/ROM amateur packet radio protocol family"}
 {"id": 341082, "section": "4", "name": "nouveau", "url": "/docs/linux/man/4-nouveau/", "title": "nouveau(4)", "description": "nouveau – NVIDIA video driver"}
@@ -46346,13 +46346,13 @@
 {"id": 341100, "section": "4", "name": "savage", "url": "/docs/linux/man/4-savage/", "title": "savage(4)", "description": "savage – S3 Savage video driver"}
 {"id": 341101, "section": "4", "name": "sd", "url": "/docs/linux/man/4-sd/", "title": "sd(4)", "description": "sd – driver for SCSI disk drives"}
 {"id": 341102, "section": "4", "name": "siliconmotion", "url": "/docs/linux/man/4-siliconmotion/", "title": "siliconmotion(4)", "description": "siliconmotion – Silicon Motion video driver"}
-{"id": 341103, "section": "4", "name": "sis", "url": "/docs/linux/man/4-sis/", "title": "sis(4)", "description": "sis – SiS and XGI video driver"}
+{"id": 341103, "section": "4", "name": "sis", "url": "/docs/linux/man/4-sis/", "title": "sis(4)", "description": "sis – SiS 900, SiS 7016 and NS DP83815/DP83816 Fast Ethernet device driver"}
 {"id": 341104, "section": "4", "name": "sisusb", "url": "/docs/linux/man/4-sisusb/", "title": "sisusb(4)", "description": "sisusb – SiS USB video driver"}
 {"id": 341105, "section": "4", "name": "sk98lin", "url": "/docs/linux/man/4-sk98lin/", "title": "sk98lin(4)", "description": "sk98lin – Marvell/SysKonnect Gigabit Ethernet driver v6.21"}
 {"id": 341106, "section": "4", "name": "smartpqi", "url": "/docs/linux/man/4-smartpqi/", "title": "smartpqi(4)", "description": "smartpqi – Microchip Smart Storage SCSI driver"}
 {"id": 341107, "section": "4", "name": "st", "url": "/docs/linux/man/4-st/", "title": "st(4)", "description": "st – SCSI tape device"}
 {"id": 341108, "section": "4", "name": "synaptics", "url": "/docs/linux/man/4-synaptics/", "title": "synaptics(4)", "description": "synaptics – touchpad input driver"}
-{"id": 341109, "section": "4", "name": "tdfx", "url": "/docs/linux/man/4-tdfx/", "title": "tdfx(4)", "description": "tdfx – 3Dfx video driver"}
+{"id": 341109, "section": "4", "name": "tdfx", "url": "/docs/linux/man/4-tdfx/", "title": "tdfx(4)", "description": "tdfx – Voodoo Graphics and VoodooII Memory Access GLIDE device driver"}
 {"id": 341110, "section": "4", "name": "trident", "url": "/docs/linux/man/4-trident/", "title": "trident(4)", "description": "trident – Trident video driver"}
 {"id": 341111, "section": "4", "name": "tty", "url": "/docs/linux/man/4-tty/", "title": "tty(4)", "description": "tty – controlling terminal"}
 {"id": 341112, "section": "4", "name": "ttyi", "url": "/docs/linux/man/4-ttyi/", "title": "ttyi(4)", "description": "ttyI – ISDN character devices with modem emulator"}
@@ -46677,9 +46677,9 @@
 {"id": 341431, "section": "5", "name": "dictionary", "url": "/docs/linux/man/5-dictionary/", "title": "dictionary(5)", "description": "dictionary – RADIUS dictionary file"}
 {"id": 341432, "section": "5", "name": "dir_colors", "url": "/docs/linux/man/5-dir_colors/", "title": "dir_colors(5)", "description": "dir_colors – configuration file for dircolors(1)"}
 {"id": 341433, "section": "5", "name": "directfbrc", "url": "/docs/linux/man/5-directfbrc/", "title": "directfbrc(5)", "description": "directfbrc – DirectFB configuration file"}
-{"id": 341434, "section": "5", "name": "dirfile-encoding", "url": "/docs/linux/man/5-dirfile-encoding/", "title": "dirfile-encoding(5)", "description": "dirfile-encoding — dirfile database encoding schemes"}
-{"id": 341435, "section": "5", "name": "dirfile-format", "url": "/docs/linux/man/5-dirfile-format/", "title": "dirfile-format(5)", "description": "dirfile-format — the dirfile database format specification file"}
-{"id": 341436, "section": "5", "name": "dirfile", "url": "/docs/linux/man/5-dirfile/", "title": "dirfile(5)", "description": "dirfile — a filesystem based database format for time-ordered binary data"}
+{"id": 341434, "section": "5", "name": "dirfile-encoding", "url": "/docs/linux/man/5-dirfile-encoding/", "title": "dirfile-encoding(5)", "description": "dirfile-encoding – dirfile database encoding schemes"}
+{"id": 341435, "section": "5", "name": "dirfile-format", "url": "/docs/linux/man/5-dirfile-format/", "title": "dirfile-format(5)", "description": "dirfile-format – the dirfile database format specification file"}
+{"id": 341436, "section": "5", "name": "dirfile", "url": "/docs/linux/man/5-dirfile/", "title": "dirfile(5)", "description": "dirfile – a filesystem-based database format for time-ordered binary data"}
 {"id": 341437, "section": "5", "name": "disklist", "url": "/docs/linux/man/5-disklist/", "title": "disklist(5)", "description": "disklist – List of partitions to back up for Amanda"}
 {"id": 341438, "section": "5", "name": "displays", "url": "/docs/linux/man/5-displays/", "title": "displays(5)", "description": "displays – Display Configuration File"}
 {"id": 341439, "section": "5", "name": "distrib-pats", "url": "/docs/linux/man/5-distrib-pats/", "title": "distrib-pats(5)", "description": "distrib.pats – Default values for the Distribution: header"}
@@ -46762,10 +46762,10 @@
 {"id": 341516, "section": "5", "name": "flatpak-installation", "url": "/docs/linux/man/5-flatpak-installation/", "title": "flatpak-installation(5)", "description": "flatpak-installation – Configuration for an installation location"}
 {"id": 341517, "section": "5", "name": "flatpak-metadata", "url": "/docs/linux/man/5-flatpak-metadata/", "title": "flatpak-metadata(5)", "description": "flatpak-metadata – Information about an application or runtime"}
 {"id": 341518, "section": "5", "name": "flatpak-remote", "url": "/docs/linux/man/5-flatpak-remote/", "title": "flatpak-remote(5)", "description": "flatpak-remote – Configuration for a remote"}
-{"id": 341519, "section": "5", "name": "fluxbox-apps", "url": "/docs/linux/man/5-fluxbox-apps/", "title": "fluxbox-apps(5)", "description": "fluxbox-apps – per-window attribute configuration for"}
-{"id": 341520, "section": "5", "name": "fluxbox-keys", "url": "/docs/linux/man/5-fluxbox-keys/", "title": "fluxbox-keys(5)", "description": "fluxbox-keys – keyboard shortcuts configuration for"}
-{"id": 341521, "section": "5", "name": "fluxbox-menu", "url": "/docs/linux/man/5-fluxbox-menu/", "title": "fluxbox-menu(5)", "description": "fluxbox-menu –"}
-{"id": 341522, "section": "5", "name": "fluxbox-style", "url": "/docs/linux/man/5-fluxbox-style/", "title": "fluxbox-style(5)", "description": "fluxbox-style – A comprehensive look at styles/themes for"}
+{"id": 341519, "section": "5", "name": "fluxbox-apps", "url": "/docs/linux/man/5-fluxbox-apps/", "title": "fluxbox-apps(5)", "description": "fluxbox-apps – per-window attribute configuration for fluxbox(1)"}
+{"id": 341520, "section": "5", "name": "fluxbox-keys", "url": "/docs/linux/man/5-fluxbox-keys/", "title": "fluxbox-keys(5)", "description": "fluxbox-keys – keyboard shortcuts configuration for fluxbox(1)"}
+{"id": 341521, "section": "5", "name": "fluxbox-menu", "url": "/docs/linux/man/5-fluxbox-menu/", "title": "fluxbox-menu(5)", "description": "fluxbox-menu – fluxbox(1) menu syntax"}
+{"id": 341522, "section": "5", "name": "fluxbox-style", "url": "/docs/linux/man/5-fluxbox-style/", "title": "fluxbox-style(5)", "description": "fluxbox-style – A comprehensive look at styles/themes for fluxbox(1)."}
 {"id": 341523, "section": "5", "name": "fmtutil-cnf", "url": "/docs/linux/man/5-fmtutil-cnf/", "title": "fmtutil-cnf(5)", "description": "fmtutil.cnf – configuration file for fmtutil"}
 {"id": 341524, "section": "5", "name": "fmtutil", "url": "/docs/linux/man/5-fmtutil/", "title": "fmtutil(5)", "description": "fmtutil.cnf – configuration file for fmtutil"}
 {"id": 341525, "section": "5", "name": "fontcap", "url": "/docs/linux/man/5-fontcap/", "title": "fontcap(5)", "description": ""}
@@ -46826,7 +46826,7 @@
 {"id": 341580, "section": "5", "name": "gogoc-conf", "url": "/docs/linux/man/5-gogoc-conf/", "title": "gogoc-conf(5)", "description": "gogoc.conf – gogoCLIENT Configuration File"}
 {"id": 341581, "section": "5", "name": "gpg_keys-conf", "url": "/docs/linux/man/5-gpg_keys-conf/", "title": "gpg_keys-conf(5)", "description": ""}
 {"id": 341582, "section": "5", "name": "gpg_keys", "url": "/docs/linux/man/5-gpg_keys/", "title": "gpg_keys(5)", "description": ""}
-{"id": 341583, "section": "5", "name": "gpsd_json", "url": "/docs/linux/man/5-gpsd_json/", "title": "gpsd_json(5)", "description": "gpsd_json – gpsd request/response protol"}
+{"id": 341583, "section": "5", "name": "gpsd_json", "url": "/docs/linux/man/5-gpsd_json/", "title": "gpsd_json(5)", "description": "gpsd_json – gpsd request/response protocol"}
 {"id": 341584, "section": "5", "name": "graphcap", "url": "/docs/linux/man/5-graphcap/", "title": "graphcap(5)", "description": "graphcap – A list of supported NCAR Graphics device definition files for use with the CGM interpreters ctrans and ictrans."}
 {"id": 341585, "section": "5", "name": "greylist-conf", "url": "/docs/linux/man/5-greylist-conf/", "title": "greylist-conf(5)", "description": "greylist.conf – milter-greylist configuration file"}
 {"id": 341586, "section": "5", "name": "greylist", "url": "/docs/linux/man/5-greylist/", "title": "greylist(5)", "description": "greylist.conf – milter-greylist configuration file"}
@@ -46949,7 +46949,7 @@
 {"id": 341703, "section": "5", "name": "jail-conf", "url": "/docs/linux/man/5-jail-conf/", "title": "jail-conf(5)", "description": "jail.conf – configuration for the fail2ban server"}
 {"id": 341704, "section": "5", "name": "java_event-conf", "url": "/docs/linux/man/5-java_event-conf/", "title": "java_event-conf(5)", "description": "java_event.conf – configuration file for libreport."}
 {"id": 341705, "section": "5", "name": "jfbterm", "url": "/docs/linux/man/5-jfbterm/", "title": "jfbterm(5)", "description": "jfbterm.conf – configuration file for"}
-{"id": 341706, "section": "5", "name": "jng", "url": "/docs/linux/man/5-jng/", "title": "jng(5)", "description": ""}
+{"id": 341706, "section": "5", "name": "jng", "url": "/docs/linux/man/5-jng/", "title": "jng(5)", "description": "jng – JPEG Network Graphics (JNG) sub-format"}
 {"id": 341707, "section": "5", "name": "journal-remote-conf-d", "url": "/docs/linux/man/5-journal-remote-conf-d/", "title": "journal-remote-conf-d(5)", "description": "journal-remote.conf, journal-remote.conf.d – Journal remote service configuration files"}
 {"id": 341708, "section": "5", "name": "journal-remote-conf", "url": "/docs/linux/man/5-journal-remote-conf/", "title": "journal-remote-conf(5)", "description": "journal-remote.conf, journal-remote.conf.d – Journal remote service configuration files"}
 {"id": 341709, "section": "5", "name": "journald-conf-d", "url": "/docs/linux/man/5-journald-conf-d/", "title": "journald-conf-d(5)", "description": "journald.conf, journald.conf.d, journald [at] .conf – Journal service configuration files"}
@@ -46979,7 +46979,7 @@
 {"id": 341734, "section": "5", "name": "krb-equiv", "url": "/docs/linux/man/5-krb-equiv/", "title": "krb-equiv(5)", "description": "/etc/krb.equiv – Kerberos equivalences"}
 {"id": 341735, "section": "5", "name": "krb5-conf", "url": "/docs/linux/man/5-krb5-conf/", "title": "krb5-conf(5)", "description": "krb5.conf – Kerberos configuration file"}
 {"id": 341736, "section": "5", "name": "ksysguarddrc", "url": "/docs/linux/man/5-ksysguarddrc/", "title": "ksysguarddrc(5)", "description": ""}
-{"id": 341737, "section": "5", "name": "l2tp-secrets", "url": "/docs/linux/man/5-l2tp-secrets/", "title": "l2tp-secrets(5)", "description": ""}
+{"id": 341737, "section": "5", "name": "l2tp-secrets", "url": "/docs/linux/man/5-l2tp-secrets/", "title": "l2tp-secrets(5)", "description": "l2tp-secrets – L2TPD secrets file"}
 {"id": 341738, "section": "5", "name": "lcovrc", "url": "/docs/linux/man/5-lcovrc/", "title": "lcovrc(5)", "description": "lcovrc – lcov configuration file"}
 {"id": 341739, "section": "5", "name": "ldap-conf", "url": "/docs/linux/man/5-ldap-conf/", "title": "ldap-conf(5)", "description": "ldap.conf, .ldaprc – LDAP configuration file/environment variables"}
 {"id": 341740, "section": "5", "name": "ldap", "url": "/docs/linux/man/5-ldap/", "title": "ldap(5)", "description": "ldap.conf, .ldaprc – LDAP configuration file/environment variables"}
@@ -47100,7 +47100,7 @@
 {"id": 341855, "section": "5", "name": "mlocate", "url": "/docs/linux/man/5-mlocate/", "title": "mlocate(5)", "description": "mlocate.db – a mlocate database"}
 {"id": 341856, "section": "5", "name": "mmdf", "url": "/docs/linux/man/5-mmdf/", "title": "mmdf(5)", "description": "mmdf – Multi-channel Memorandum Distribution Facility mailbox format"}
 {"id": 341857, "section": "5", "name": "mmv", "url": "/docs/linux/man/5-mmv/", "title": "mmv(5)", "description": "mmv – Memory Mapped Values for Performance Co-Pilot"}
-{"id": 341858, "section": "5", "name": "mng", "url": "/docs/linux/man/5-mng/", "title": "mng(5)", "description": ""}
+{"id": 341858, "section": "5", "name": "mng", "url": "/docs/linux/man/5-mng/", "title": "mng(5)", "description": "mng – Multiple-image Network Graphics (MNG) format"}
 {"id": 341859, "section": "5", "name": "moderators", "url": "/docs/linux/man/5-moderators/", "title": "moderators(5)", "description": "moderators – Submission addresses for moderated groups"}
 {"id": 341860, "section": "5", "name": "modprobe-d", "url": "/docs/linux/man/5-modprobe-d/", "title": "modprobe-d(5)", "description": "modprobe.d – Configuration directory for modprobe"}
 {"id": 341861, "section": "5", "name": "modprobe", "url": "/docs/linux/man/5-modprobe/", "title": "modprobe(5)", "description": "modprobe.d – Configuration directory for modprobe"}
@@ -47147,7 +47147,7 @@
 {"id": 341902, "section": "5", "name": "ncidmodules", "url": "/docs/linux/man/5-ncidmodules/", "title": "ncidmodules(5)", "description": "ncidmodules.conf – ncid module configuration file"}
 {"id": 341903, "section": "5", "name": "ncidrotate", "url": "/docs/linux/man/5-ncidrotate/", "title": "ncidrotate(5)", "description": "ncidrotate.conf – ncidrotate configuration file"}
 {"id": 341904, "section": "5", "name": "ncidsip", "url": "/docs/linux/man/5-ncidsip/", "title": "ncidsip(5)", "description": "ncidsip.conf – ncidsip configuration file"}
-{"id": 341905, "section": "5", "name": "net", "url": "/docs/linux/man/5-net/", "title": "net(5)", "description": ""}
+{"id": 341905, "section": "5", "name": "net", "url": "/docs/linux/man/5-net/", "title": "net(5)", "description": "net – format of .net files read/written by Magic's netlist editor"}
 {"id": 341906, "section": "5", "name": "netatalk", "url": "/docs/linux/man/5-netatalk/", "title": "netatalk(5)", "description": "netatalk.conf – Configuration file used by"}
 {"id": 341907, "section": "5", "name": "netchange", "url": "/docs/linux/man/5-netchange/", "title": "netchange(5)", "description": "netchange – format of netchange files read by irsim."}
 {"id": 341908, "section": "5", "name": "netconfig", "url": "/docs/linux/man/5-netconfig/", "title": "netconfig(5)", "description": "netconfig – network configuration data base"}

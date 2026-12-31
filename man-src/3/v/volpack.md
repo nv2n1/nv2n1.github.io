@@ -4,190 +4,39 @@ name: "volpack"
 section: "3"
 letter: "v"
 url: "/docs/linux/man/3-volpack/"
-description: "VolPack - introduction to VolPack, a library for volume rendering"
+description: "VolPack – introduction to VolPack, a library for volume rendering"
 ---
 
-VolPack - introduction to VolPack, a library for volume rendering
-<h2>Synopsis</h2>#include &lt;<a HREF="file:/usr/include/volpack.h">volpack.h</a>&gt; 
-
- cc file.c -lvolpack -lm
-<h2>Description</h2>VolPack is a portable software library for volume rendering. It is based on a new family of fast volume rendering algorithms (see Philippe Lacroute and Marc Levoy, Fast Volume Rendering Using a Shear-Warp Factorization of the Viewing Transformation, Proc. SIGGRAPH '94, in <i>Computer Graphics</i>, Annual Conference Series, 1994, pp. 451-458). For a tutorial introduction to the library see the <i>VolPack User's Guide.</i> 
-
- The following list includes all of the functions in the library grouped by general function, along with the corresponding man pages.
-<h3>Rendering Contexts</h3>vpCreateContext<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><a HREF="/docs/linux/man/3-vpcreatecontext/">vpCreateContext</a>(3)
- 
- vpDestroyContext<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><a HREF="/docs/linux/man/3-vpcreatecontext/">vpCreateContext</a>(3)
- 
-
-<h3>Volumes</h3>vpSetVolumeSize<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><a HREF="/docs/linux/man/3-vpsetvolumesize/">vpSetVolumeSize</a>(3)
- 
- vpSetVoxelSize<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><a HREF="/docs/linux/man/3-vpsetvoxelsize/">vpSetVoxelSize</a>(3)
- 
- vpSetVoxelField<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><a HREF="/docs/linux/man/3-vpsetvoxelfield/">vpSetVoxelField</a>(3)
- 
- vpFieldOffset<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><a HREF="/docs/linux/man/3-vpsetvoxelfield/">vpSetVoxelField</a>(3)
- 
- vpSetRawVoxels<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><a HREF="/docs/linux/man/3-vpsetrawvoxels/">vpSetRawVoxels</a>(3)
- 
- vpVolumeNormals<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><a HREF="/docs/linux/man/3-vpvolumenormals/">vpVolumeNormals</a>(3)
- 
- vpScanlineNormals<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><a HREF="/docs/linux/man/3-vpscanlinenormals/">vpScanlineNormals</a>(3)
- 
- vpNormalIndex<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><a HREF="/docs/linux/man/3-vpnormalindex/">vpNormalIndex</a>(3)
- 
- vpNormal<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><a HREF="/docs/linux/man/3-vpnormalindex/">vpNormalIndex</a>(3)
-
-<h3>Classified Volumes</h3>vpSetClassifierTable<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><a HREF="/docs/linux/man/3-vpsetclassifiertable/">vpSetClassifierTable</a>(3)
- 
- vpClassifyVolume<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><a HREF="/docs/linux/man/3-vpclassifyvolume/">vpClassifyVolume</a>(3)
- 
- vpDestroyClassifiedVolume<tt>&nbsp;&nbsp;&nbsp;&nbsp;</tt><a HREF="/docs/linux/man/3-vpclassifyvolume/">vpClassifyVolume</a>(3)
- 
- vpClassifyScalars<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><a HREF="/docs/linux/man/3-vpclassifyscalars/">vpClassifyScalars</a>(3)
- 
- vpClassifyScanline<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><a HREF="/docs/linux/man/3-vpclassifyscanline/">vpClassifyScanline</a>(3)
-
-<h3>Min-Max Octrees</h3>vpCreateMinMaxOctree<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><a HREF="/docs/linux/man/3-vpcreateminmaxoctree/">vpCreateMinMaxOctree</a>(3)
- 
- vpMinMaxOctreeThreshold<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><a HREF="/docs/linux/man/3-vpcreateminmaxoctree/">vpCreateMinMaxOctree</a>(3)
- 
- vpDestroyMinMaxOctree<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><a HREF="/docs/linux/man/3-vpcreateminmaxoctree/">vpCreateMinMaxOctree</a>(3)
- 
- vpOctreeMask<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><a HREF="/docs/linux/man/3-vpoctreemask/">vpOctreeMask</a>(3)
-
-<h3>View Transformations</h3>vpCurrentMatrix<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><a HREF="/docs/linux/man/3-vpcurrentmatrix/">vpCurrentMatrix</a>(3)
- 
- vpIdentityMatrix<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><a HREF="/docs/linux/man/3-vpidentitymatrix/">vpIdentityMatrix</a>(3)
- 
- vpTranslate<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><a HREF="/docs/linux/man/3-vptranslate/">vpTranslate</a>(3)
- 
- vpRotate<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><a HREF="/docs/linux/man/3-vprotate/">vpRotate</a>(3)
- 
- vpScale<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><a HREF="/docs/linux/man/3-vpscale/">vpScale</a>(3)
- 
- vpMultMatrix<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><a HREF="/docs/linux/man/3-vpmultmatrix/">vpMultMatrix</a>(3)
- 
- vpSetMatrix<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><a HREF="/docs/linux/man/3-vpsetmatrix/">vpSetMatrix</a>(3)
- 
- vpWindow<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><a HREF="/docs/linux/man/3-vpwindow/">vpWindow</a>(3)
- 
- vpWindowPHIGS<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><a HREF="/docs/linux/man/3-vpwindowphigs/">vpWindowPHIGS</a>(3)
-
-<h3>Shading and Lighting</h3>vpSetLookupShader<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><a HREF="/docs/linux/man/3-vpsetlookupshader/">vpSetLookupShader</a>(3)
- 
- vpSetShadowLookupShader<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><a HREF="/docs/linux/man/3-vpsetshadowlookupshader/">vpSetShadowLookupShader</a>(3)
- 
- vpSetLight<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><a HREF="/docs/linux/man/3-vpsetlight/">vpSetLight</a>(3)
- 
- vpSetMaterial<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><a HREF="/docs/linux/man/3-vpsetmaterial/">vpSetMaterial</a>(3)
- 
- vpShadeTable<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><a HREF="/docs/linux/man/3-vpshadetable/">vpShadeTable</a>(3)
- 
- vpSetDepthCueing<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><a HREF="/docs/linux/man/3-vpsetdepthcueing/">vpSetDepthCueing</a>(3)
-
-<h3>Rendering</h3>vpSetImage<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><a HREF="/docs/linux/man/3-vpsetimage/">vpSetImage</a>(3)
- 
- vpRenderClassifiedVolume<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><a HREF="/docs/linux/man/3-vprenderrawvolume/">vpRenderRawVolume</a>(3)
- 
- vpRenderRawVolume<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><a HREF="/docs/linux/man/3-vprenderrawvolume/">vpRenderRawVolume</a>(3)
-
-<h3>State Variables</h3>vpEnable<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><a HREF="/docs/linux/man/3-vpenable/">vpEnable</a>(3)
- 
- vpSeti<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><a HREF="/docs/linux/man/3-vpseti/">vpSeti</a>(3)
- 
- vpSetd<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><a HREF="/docs/linux/man/3-vpseti/">vpSeti</a>(3)
- 
- vpGeti<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><a HREF="/docs/linux/man/3-vpgeti/">vpGeti</a>(3)
- 
- vpGetd<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><a HREF="/docs/linux/man/3-vpgeti/">vpGeti</a>(3)
- 
- vpGetp<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><a HREF="/docs/linux/man/3-vpgeti/">vpGeti</a>(3)
- 
- vpGetMatrix<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><a HREF="/docs/linux/man/3-vpgetmatrix/">vpGetMatrix</a>(3)
- 
- vpGetMaterial<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>vpGetvpSetMaterial(3)
- 
- vpGetLight<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>vpGetvpSetLight(3)
- 
- vpSetCallback<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><a HREF="/docs/linux/man/3-vpsetcallback/">vpSetCallback</a>(3)
- 
- vpSetClientData<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><a HREF="/docs/linux/man/3-vpsetclientdata/">vpSetClientData</a>(3)
-
-<h3>File I/O</h3>vpLoadClassifiedVolume<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><a HREF="/docs/linux/man/3-vploadrawvolume/">vpLoadRawVolume</a>(3)
- 
- vpLoadMinMaxOctree<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><a HREF="/docs/linux/man/3-vploadrawvolume/">vpLoadRawVolume</a>(3)
- 
- vpLoadRawVolume<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><a HREF="/docs/linux/man/3-vploadrawvolume/">vpLoadRawVolume</a>(3)
- 
- vpLoadContext<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><a HREF="/docs/linux/man/3-vploadrawvolume/">vpLoadRawVolume</a>(3)
- 
- vpStoreClassifiedVolume<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><a HREF="/docs/linux/man/3-vpstorerawvolume/">vpStoreRawVolume</a>(3)
- 
- vpStoreMinMaxOctree<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><a HREF="/docs/linux/man/3-vpstorerawvolume/">vpStoreRawVolume</a>(3)
- 
- vpStoreRawVolume<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><a HREF="/docs/linux/man/3-vpstorerawvolume/">vpStoreRawVolume</a>(3)
- 
- vpStoreContext<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><a HREF="/docs/linux/man/3-vpstorerawvolume/">vpStoreRawVolume</a>(3)
-
-<h3>Utility Functions</h3>vpRamp<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><a HREF="/docs/linux/man/3-vpramp/">vpRamp</a>(3)
- 
- vpExtract<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><a HREF="/docs/linux/man/3-vpextract/">vpExtract</a>(3)
- 
- vpTranspose<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><a HREF="/docs/linux/man/3-vptranspose/">vpTranspose</a>(3)
- 
- vpResample<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><a HREF="/docs/linux/man/3-vpresample/">vpResample</a>(3)
- 
- vpSetFilter<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><a HREF="/docs/linux/man/3-vpsetfilter/">vpSetFilter</a>(3)
- 
- vpBoxFilter<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><a HREF="/docs/linux/man/3-vpboxfilter/">vpBoxFilter</a>(3)
- 
- vpLinearFilter<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><a HREF="/docs/linux/man/3-vpboxfilter/">vpBoxFilter</a>(3)
- 
- vpBicubicFilter<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><a HREF="/docs/linux/man/3-vpboxfilter/">vpBoxFilter</a>(3)
- 
- vpGaussianFilter<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><a HREF="/docs/linux/man/3-vpboxfilter/">vpBoxFilter</a>(3)
- 
- vpIdentity3<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><a HREF="/docs/linux/man/3-linearalgebra/">LinearAlgebra</a>(3)
- 
- vpIdentity4<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><a HREF="/docs/linux/man/3-linearalgebra/">LinearAlgebra</a>(3)
- 
- vpSetVector3<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><a HREF="/docs/linux/man/3-linearalgebra/">LinearAlgebra</a>(3)
- 
- vpSetVector4<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><a HREF="/docs/linux/man/3-linearalgebra/">LinearAlgebra</a>(3)
- 
- vpNormalize3<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><a HREF="/docs/linux/man/3-linearalgebra/">LinearAlgebra</a>(3)
- 
- vpMatrixVectorMult4<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><a HREF="/docs/linux/man/3-linearalgebra/">LinearAlgebra</a>(3)
- 
- vpMatrixMult4<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><a HREF="/docs/linux/man/3-linearalgebra/">LinearAlgebra</a>(3)
- 
- vpCrossProduct<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><a HREF="/docs/linux/man/3-linearalgebra/">LinearAlgebra</a>(3)
- 
- vpSolveSystem4<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><a HREF="/docs/linux/man/3-linearalgebra/">LinearAlgebra</a>(3)
-
-<h3>Error Handling</h3>vpGetError<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><a HREF="/docs/linux/man/3-vpgeterror/">vpGetError</a>(3)
- 
- vpGetErrorString<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><a HREF="/docs/linux/man/3-vpgeterror/">vpGetError</a>(3)
-
-<h3>Debugging</h3>vpSetDebug<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><a HREF="/docs/linux/man/3-vpsetdebug/">vpSetDebug</a>(3)
- 
- vpTracePixel<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><a HREF="/docs/linux/man/3-vptracepixel/">vpTracePixel</a>(3)
- 
- vpGetImage<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>vpGetvpSetImage(3)
- 
- vpBruteForceRender<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><a HREF="/docs/linux/man/3-vpbruteforcerender/">vpBruteForceRender</a>(3)
-
-<h2>Data Types</h2>The following data types are declared in the VolPack header file (volpack.h):
-<dl COMPACT><dt>vpContext
-</dt><dd>An opaque handle for a rendering context. A context contains all of the information required to render a volume, including classification and shading parameters, the view transformation, a description of the format of the volume data, and private data structures used by the rendering routines.
-</dd><dt>vpResult
-</dt><dd>A result code. Most of the library routines return the code VP_OK upon successful completion, or an error code if the library call fails.
-</dd><dt>vpVector3
-</dt><dd>A three-element linear array of double-precision elements (double[3]).
-</dd><dt>vpVector4
-</dt><dd>A four-element linear array of double-precisions elements (double[4]).
-</dd><dt>vpMatrix3
-</dt><dd>A three-by-three array of double-precision elements (double[3][3]).
-</dd><dt>vpMatrix4
-</dt><dd>A four-by-four array of double-precision elements (double[4][4]).</dd></dl><h2>Availability</h2>Source code and documentation for VolPack are available free via the World Wide Web (<a rel="nofollow" HREF="http://www-graphics.stanford.edu/software/volpack)">http://www-graphics.stanford.edu/software/volpack)</a> or by anonymous ftp (<a HREF="ftp://graphics.stanford.edu/pub/volpack">ftp://graphics.stanford.edu/pub/volpack</a>).
-<h2>See Also</h2><i>VolPack User's Guide</i>
+<p>VolPack – introduction to VolPack, a library for volume rendering</p> <h2>SYNOPSIS</h2>
+<pre><code>#include &lt;volpack.h&gt;</code></pre><p>cc file.c -lvolpack -lm</p><h2>DESCRIPTION</h2>
+<p>VolPack is a portable software library for volume rendering. It is based on a new family of fast volume rendering algorithms (see Philippe Lacroute and Marc Levoy, Fast Volume Rendering Using a Shear-Warp Factorization of the Viewing Transformation, Proc. SIGGRAPH '94, in <i>Computer Graphics</i>, Annual Conference Series, 1994, pp. 451-458). For a tutorial introduction to the library see the <i>VolPack User's Guide.</i></p>
+<p>The following list includes all of the functions in the library grouped by general function, along with the corresponding man pages.</p> <h3>Rendering Contexts</h3>
+<p>vpCreateContext	<a href="/docs/linux/man/3-vpcreatecontext/">vpCreateContext</a>(3) <br/> vpDestroyContext	<a href="/docs/linux/man/3-vpcreatecontext/">vpCreateContext</a>(3)</p> <h3>Volumes</h3>
+<p>vpSetVolumeSize	<a href="/docs/linux/man/3-vpsetvolumesize/">vpSetVolumeSize</a>(3) <br/> vpSetVoxelSize	<a href="/docs/linux/man/3-vpsetvoxelsize/">vpSetVoxelSize</a>(3) <br/> vpSetVoxelField	<a href="/docs/linux/man/3-vpsetvoxelfield/">vpSetVoxelField</a>(3) <br/> vpFieldOffset	<a href="/docs/linux/man/3-vpsetvoxelfield/">vpSetVoxelField</a>(3) <br/> vpSetRawVoxels	<a href="/docs/linux/man/3-vpsetrawvoxels/">vpSetRawVoxels</a>(3) <br/> vpVolumeNormals	<a href="/docs/linux/man/3-vpvolumenormals/">vpVolumeNormals</a>(3) <br/> vpScanlineNormals	<a href="/docs/linux/man/3-vpscanlinenormals/">vpScanlineNormals</a>(3) <br/> vpNormalIndex	<a href="/docs/linux/man/3-vpnormalindex/">vpNormalIndex</a>(3) <br/> vpNormal	<a href="/docs/linux/man/3-vpnormalindex/">vpNormalIndex</a>(3)</p> <h3>Classified Volumes</h3>
+<p>vpSetClassifierTable	<a href="/docs/linux/man/3-vpsetclassifiertable/">vpSetClassifierTable</a>(3) <br/> vpClassifyVolume	<a href="/docs/linux/man/3-vpclassifyvolume/">vpClassifyVolume</a>(3) <br/> vpDestroyClassifiedVolume	<a href="/docs/linux/man/3-vpclassifyvolume/">vpClassifyVolume</a>(3) <br/> vpClassifyScalars	<a href="/docs/linux/man/3-vpclassifyscalars/">vpClassifyScalars</a>(3) <br/> vpClassifyScanline	<a href="/docs/linux/man/3-vpclassifyscanline/">vpClassifyScanline</a>(3)</p> <h3>Min-Max Octrees</h3>
+<p>vpCreateMinMaxOctree	<a href="/docs/linux/man/3-vpcreateminmaxoctree/">vpCreateMinMaxOctree</a>(3) <br/> vpMinMaxOctreeThreshold	<a href="/docs/linux/man/3-vpcreateminmaxoctree/">vpCreateMinMaxOctree</a>(3) <br/> vpDestroyMinMaxOctree	<a href="/docs/linux/man/3-vpcreateminmaxoctree/">vpCreateMinMaxOctree</a>(3) <br/> vpOctreeMask	<a href="/docs/linux/man/3-vpoctreemask/">vpOctreeMask</a>(3)</p> <h3>View Transformations</h3>
+<p>vpCurrentMatrix	<a href="/docs/linux/man/3-vpcurrentmatrix/">vpCurrentMatrix</a>(3) <br/> vpIdentityMatrix	<a href="/docs/linux/man/3-vpidentitymatrix/">vpIdentityMatrix</a>(3) <br/> vpTranslate	<a href="/docs/linux/man/3-vptranslate/">vpTranslate</a>(3) <br/> vpRotate	<a href="/docs/linux/man/3-vprotate/">vpRotate</a>(3) <br/> vpScale	<a href="/docs/linux/man/3-vpscale/">vpScale</a>(3) <br/> vpMultMatrix	<a href="/docs/linux/man/3-vpmultmatrix/">vpMultMatrix</a>(3) <br/> vpSetMatrix	<a href="/docs/linux/man/3-vpsetmatrix/">vpSetMatrix</a>(3) <br/> vpWindow	<a href="/docs/linux/man/3-vpwindow/">vpWindow</a>(3) <br/> vpWindowPHIGS	<a href="/docs/linux/man/3-vpwindowphigs/">vpWindowPHIGS</a>(3)</p> <h3>Shading and Lighting</h3>
+<p>vpSetLookupShader	<a href="/docs/linux/man/3-vpsetlookupshader/">vpSetLookupShader</a>(3) <br/> vpSetShadowLookupShader	<a href="/docs/linux/man/3-vpsetshadowlookupshader/">vpSetShadowLookupShader</a>(3) <br/> vpSetLight	<a href="/docs/linux/man/3-vpsetlight/">vpSetLight</a>(3) <br/> vpSetMaterial	<a href="/docs/linux/man/3-vpsetmaterial/">vpSetMaterial</a>(3) <br/> vpShadeTable	<a href="/docs/linux/man/3-vpshadetable/">vpShadeTable</a>(3) <br/> vpSetDepthCueing	<a href="/docs/linux/man/3-vpsetdepthcueing/">vpSetDepthCueing</a>(3)</p> <h3>Rendering</h3>
+<p>vpSetImage	<a href="/docs/linux/man/3-vpsetimage/">vpSetImage</a>(3) <br/> vpRenderClassifiedVolume	<a href="/docs/linux/man/3-vprenderrawvolume/">vpRenderRawVolume</a>(3) <br/> vpRenderRawVolume	<a href="/docs/linux/man/3-vprenderrawvolume/">vpRenderRawVolume</a>(3)</p> <h3>State Variables</h3>
+<p>vpEnable	<a href="/docs/linux/man/3-vpenable/">vpEnable</a>(3) <br/> vpSeti	<a href="/docs/linux/man/3-vpseti/">vpSeti</a>(3) <br/> vpSetd	<a href="/docs/linux/man/3-vpseti/">vpSeti</a>(3) <br/> vpGeti	<a href="/docs/linux/man/3-vpgeti/">vpGeti</a>(3) <br/> vpGetd	<a href="/docs/linux/man/3-vpgeti/">vpGeti</a>(3) <br/> vpGetp	<a href="/docs/linux/man/3-vpgeti/">vpGeti</a>(3) <br/> vpGetMatrix	<a href="/docs/linux/man/3-vpgetmatrix/">vpGetMatrix</a>(3) <br/> vpGetMaterial	vpGetvpSetMaterial(3) <br/> vpGetLight	vpGetvpSetLight(3) <br/> vpSetCallback	<a href="/docs/linux/man/3-vpsetcallback/">vpSetCallback</a>(3) <br/> vpSetClientData	<a href="/docs/linux/man/3-vpsetclientdata/">vpSetClientData</a>(3)</p> <h3>File I/O</h3>
+<p>vpLoadClassifiedVolume	<a href="/docs/linux/man/3-vploadrawvolume/">vpLoadRawVolume</a>(3) <br/> vpLoadMinMaxOctree	<a href="/docs/linux/man/3-vploadrawvolume/">vpLoadRawVolume</a>(3) <br/> vpLoadRawVolume	<a href="/docs/linux/man/3-vploadrawvolume/">vpLoadRawVolume</a>(3) <br/> vpLoadContext	<a href="/docs/linux/man/3-vploadrawvolume/">vpLoadRawVolume</a>(3) <br/> vpStoreClassifiedVolume	<a href="/docs/linux/man/3-vpstorerawvolume/">vpStoreRawVolume</a>(3) <br/> vpStoreMinMaxOctree	<a href="/docs/linux/man/3-vpstorerawvolume/">vpStoreRawVolume</a>(3) <br/> vpStoreRawVolume	<a href="/docs/linux/man/3-vpstorerawvolume/">vpStoreRawVolume</a>(3) <br/> vpStoreContext	<a href="/docs/linux/man/3-vpstorerawvolume/">vpStoreRawVolume</a>(3)</p> <h3>Utility Functions</h3>
+<p>vpRamp	<a href="/docs/linux/man/3-vpramp/">vpRamp</a>(3) <br/> vpExtract	<a href="/docs/linux/man/3-vpextract/">vpExtract</a>(3) <br/> vpTranspose	<a href="/docs/linux/man/3-vptranspose/">vpTranspose</a>(3) <br/> vpResample	<a href="/docs/linux/man/3-vpresample/">vpResample</a>(3) <br/> vpSetFilter	<a href="/docs/linux/man/3-vpsetfilter/">vpSetFilter</a>(3) <br/> vpBoxFilter	<a href="/docs/linux/man/3-vpboxfilter/">vpBoxFilter</a>(3) <br/> vpLinearFilter	<a href="/docs/linux/man/3-vpboxfilter/">vpBoxFilter</a>(3) <br/> vpBicubicFilter	<a href="/docs/linux/man/3-vpboxfilter/">vpBoxFilter</a>(3) <br/> vpGaussianFilter	<a href="/docs/linux/man/3-vpboxfilter/">vpBoxFilter</a>(3) <br/> vpIdentity3	<a href="/docs/linux/man/3-linearalgebra/">LinearAlgebra</a>(3) <br/> vpIdentity4	<a href="/docs/linux/man/3-linearalgebra/">LinearAlgebra</a>(3) <br/> vpSetVector3	<a href="/docs/linux/man/3-linearalgebra/">LinearAlgebra</a>(3) <br/> vpSetVector4	<a href="/docs/linux/man/3-linearalgebra/">LinearAlgebra</a>(3) <br/> vpNormalize3	<a href="/docs/linux/man/3-linearalgebra/">LinearAlgebra</a>(3) <br/> vpMatrixVectorMult4	<a href="/docs/linux/man/3-linearalgebra/">LinearAlgebra</a>(3) <br/> vpMatrixMult4	<a href="/docs/linux/man/3-linearalgebra/">LinearAlgebra</a>(3) <br/> vpCrossProduct	<a href="/docs/linux/man/3-linearalgebra/">LinearAlgebra</a>(3) <br/> vpSolveSystem4	<a href="/docs/linux/man/3-linearalgebra/">LinearAlgebra</a>(3)</p> <h3>Error Handling</h3>
+<p>vpGetError	<a href="/docs/linux/man/3-vpgeterror/">vpGetError</a>(3) <br/> vpGetErrorString	<a href="/docs/linux/man/3-vpgeterror/">vpGetError</a>(3)</p> <h3>Debugging</h3>
+<p>vpSetDebug	<a href="/docs/linux/man/3-vpsetdebug/">vpSetDebug</a>(3) <br/> vpTracePixel	<a href="/docs/linux/man/3-vptracepixel/">vpTracePixel</a>(3) <br/> vpGetImage	vpGetvpSetImage(3) <br/> vpBruteForceRender	<a href="/docs/linux/man/3-vpbruteforcerender/">vpBruteForceRender</a>(3)</p> <h2>DATA TYPES</h2>
+<p>The following data types are declared in the VolPack header file (volpack.h):</p>
+<dl> 
+<dt>vpContext</dt> 
+<dd>An opaque handle for a rendering context. A context contains all of the information required to render a volume, including classification and shading parameters, the view transformation, a description of the format of the volume data, and private data structures used by the rendering routines.</dd> 
+<dt>vpResult</dt> 
+<dd>A result code. Most of the library routines return the code VP_OK upon successful completion, or an error code if the library call fails.</dd> 
+<dt>vpVector3</dt> 
+<dd>A three-element linear array of double-precision elements (double[3]).</dd> 
+<dt>vpVector4</dt> 
+<dd>A four-element linear array of double-precisions elements (double[4]).</dd> 
+<dt>vpMatrix3</dt> 
+<dd>A three-by-three array of double-precision elements (double[3][3]).</dd> 
+<dt>vpMatrix4</dt> 
+<dd>A four-by-four array of double-precision elements (double[4][4]).</dd>
+</dl> <h2>AVAILABILITY</h2>
+<p>Source code and documentation for VolPack are available free via the World Wide Web (http://www-graphics.stanford.edu/software/volpack) or by anonymous ftp (ftp://graphics.stanford.edu/pub/volpack).</p> <h2>SEE ALSO</h2>
+<p><i>VolPack User's Guide</i></p>

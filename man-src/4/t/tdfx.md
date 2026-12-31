@@ -4,43 +4,32 @@ name: "tdfx"
 section: "4"
 letter: "t"
 url: "/docs/linux/man/4-tdfx/"
-description: "tdfx – 3Dfx video driver"
+description: "tdfx – Voodoo Graphics and VoodooII Memory Access GLIDE device driver"
 ---
 
-<p>tdfx &#8211; 3Dfx video driver</p>
-<h2>Synopsis</h2>
-<pre><code>Section &#34;Device&#34;</code>
-<code> Identifier &#34;</code><i>devname</i><code>&#34;</code>
-<code> Driver &#34;tdfx&#34;</code>
-&nbsp;&nbsp;...
-<code>EndSection</code></pre>
-<h2>Description</h2>
-<p><code>tdfx </code> is an Xorg driver for 3Dfx video cards.</p>
-<h2>Supported Hardware</h2>
-<p>The <code>tdfx</code> driver supports Voodoo Banshee, Voodoo3, Voodoo4 and Voodoo5 cards.</p>
-<h2>Configuration Details</h2>
-<p>Please refer to <a href="/docs/linux/man/5-xorg-conf/">xorg.conf</a>(5) for general configuration details. This section only covers configuration details specific to this driver. </p>
-<p> The following driver <code>Options</code> are supported:</p>
-<dl>
-<dt><code>Option &#34;NoAccel&#34; &#34;</code><i>boolean</i><code>&#34;</code></dt>
-<dd>Disable or enable acceleration. Default: acceleration is enabled.</dd>
-<dt><code>Option &#34;SWCursor&#34; &#34;</code><i>boolean</i><code>&#34;</code></dt>
-<dd>Disable or enable software cursor. Default: software cursor is disable and a hardware cursor is used for configurations where the hardware cursor is available.</dd>
-<dt><code>Option &#34;DRI&#34; &#34;</code><i>boolean</i><code>&#34;</code></dt>
-<dd>Disable or enable DRI support. By default, DRI is on.</dd>
-<dt><code>Option &#34;TexturedVideo&#34; &#34;</code><i>boolean</i><code>&#34;</code></dt>
-<dd>This has XvImage support use the texture engine rather than the video overlay.</dd>
-<dt><code>Option &#34;VideoKey&#34; &#34;</code><i>integer</i><code>&#34;</code></dt>
-<dd>This sets the default pixel value for the YUV video overlay key. Default: undefined.</dd>
-<dt><code>Option &#34;UsePIO&#34; &#34;</code><i>boolean</i><code>&#34;</code></dt>
-<dd>Force the use of Programmed IO instead of Memory Mapped IO. Default: off.</dd></dl>
-<p> The following additional <code>Options</code> are supported:</p>
-<dl>
-<dt><code>Option &#34;ShowCache&#34; &#34;</code><i>boolean</i><code>&#34;</code></dt>
-<dd>Enable or disable viewing offscreen cache memory. A development debug option. Default: off.</dd></dl>
-<h2>Files</h2>
-<p>tdfx_drv.o</p>
-<h2>See Also</h2>
-<p><a href="/docs/linux/man/1-xorg/">Xorg</a>(1), <a href="/docs/linux/man/5-xorg-conf/">xorg.conf</a>(5), <a href="/docs/linux/man/1-xserver/">Xserver</a>(1), <a href="/docs/linux/man/7-x/">X</a>(7)</p>
-<h2>Authors</h2>
-<p>Authors include: &#8230;</p>
+<p><code>tdfx</code> – Voodoo Graphics and VoodooII Memory Access GLIDE device driver</p> <h2>SYNOPSIS</h2>
+<pre><code>device tdfx
+device tdfx_linux</code></pre><h2>DESCRIPTION</h2>
+<p>This driver creates an entry in /dev that allows programs (mostly <i>GLIDE-based software</i>) to access the device memory of the Voodoo Graphics and VoodooII 3D accelerators created by <i>3Dfx, Inc</i>. This provides an interface for applications based on the <i>GLIDE API</i> or that simply use the API provided by the linux /dev/3dfx device to use the video device.</p>
+<p>Supports all cards based on the following chipsets:</p>
+
+<ul> <li><i>3Dfx Voodoo Graphics</i></li> <li><i>3Dfx Voodoo II</i></li>
+</ul>
+<p>Specifically, the following cards should work:</p>
+
+<ul> <li><i>Diamond Multimedia Monster 3D</i></li> <li><i>Diamond Multimedia Monster 3D II</i></li>
+</ul>
+<p>Note that this driver does not currently have support for the Voodoo Banshee, Voodoo3, Voodoo5, or Voodoo6 based cards. It also does not currently support the Voodoo Rush. It also does not yet handle the SLI feature of the Voodoo II boards. You can only use each of them separately.</p>
+<p>By including <code>tdfx_linux</code>, you can enable the linux ioctl code for this driver, where the only supported applications currently reside.</p> <h2>FILES</h2>
+<dl> 
+<dt>/dev/3dfx</dt> 
+<dd>Symlinked to default <i>3dfx</i> board</dd> 
+<dt>/dev/3dfx*</dt> 
+<dd><i>Character Device</i> programming interface  </dd> 
+<dt>/dev/voodoo</dt> 
+<dd>Mirrors of above interfaces</dd> 
+<dt>/dev/voodoo*</dt> 
+<dd>(Some apps use /dev/voodoo)</dd>
+</dl> <h2>HISTORY</h2>
+<p>The <code>tdfx</code> driver appeared in FreeBSD 5.0, and was originally developed for Linux kernel 2.0.x, later written for 2.2.x and 2.4.x.</p> <h2>AUTHORS</h2>
+<p>The driver was developed by Coleman Kane &lt;<a href="mailto:cokane@micro.ti.com">cokane@micro.ti.com</a>&gt; after the linux version of this driver by Darryll Straus, John Taylor, Jens Axboe, Carlo Wood &lt;<a href="mailto:carlo@alinoe.com">carlo@alinoe.com</a>&gt; and Joseph Kain &lt;<a href="mailto:joseph@3dfx.com">joseph@3dfx.com</a>&gt; to be directly compatible with it and support the many GLIDE based games available for Linux and UNIX.</p>

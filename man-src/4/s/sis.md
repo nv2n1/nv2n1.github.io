@@ -4,140 +4,57 @@ name: "sis"
 section: "4"
 letter: "s"
 url: "/docs/linux/man/4-sis/"
-description: "sis – SiS and XGI video driver"
+description: "sis – SiS 900, SiS 7016 and NS DP83815/DP83816 Fast Ethernet device driver"
 ---
 
-<p>sis &#8211; SiS and XGI video driver</p>
-<h2>Synopsis</h2>
-<pre><code>Section &#34;Device&#34;</code>
-<code> Identifier &#34;</code><i>devname</i><code>&#34;</code>
-<code> Driver &#34;sis&#34;</code>
-&nbsp;&nbsp;...
-<code>EndSection</code></pre>
-<h2>Description</h2>
-<p><code>sis</code> is an Xorg driver for SiS (Silicon Integrated Systems) and XGI video chips. The driver is accelerated and provides support for colordepths of 8, 16 and 24 bpp. XVideo, Render and other extensions are supported as well.</p>
-<h2>Supported Hardware</h2>
-<p>The <code>sis</code> driver supports PCI, AGP and PCIe video cards based on the following chipsets: </p>
-<p> <code>SiS5597/5598</code> <code>SiS530/620</code> <code>SiS6326/AGP/DVD</code> <code>SiS300/305</code> <code>SiS540</code> <code>SiS630/730</code> <code>SiS315/E/H/PRO</code> <code>SiS550/551/552</code> <code>SiS650/651/661/741</code> <code>SiS330 (Xabre)</code> <code>SiS760/761</code> <code>XGI Volari V3/V5/V8</code> <code>XGI Volari Z7</code> </p>
-<p> In the following text, the following terms are used: </p>
-<p> <code>old series</code> for SiS5597/5598, 530/620 and 6326/AGP/DVD </p>
-<p> <code>300 series</code> for SiS300/305, 540 and 630/730 </p>
-<p> <code>315/330/340 series</code> for SiS315, 55x, 330, 661/741/76x (plus M, FX, MX, GX variants thereof), 340 and all XGI chips.</p>
-<h2>Configuration Details</h2>
-<p>Please refer to <a href="/docs/linux/man/5-xorg-conf/">xorg.conf</a>(5) for general configuration details. This section only covers configuration details specific to this driver. </p>
-<p> Detailed information on all supported options can be obtained at <a rel="nofollow" href="http://www.winischhofer.eu/linuxsisvga.shtml">http://www.winischhofer.eu/linuxsisvga.shtml</a> </p>
-<p> This manpage only covers a subset of the supported options. </p>
-<p> <i>1. For all supported chipsets</i> </p>
-<p> The following driver <code>options</code> are supported on all chipsets:</p>
-<dl>
-<dt><code>Option &#34;NoAccel&#34; &#34;</code><i>boolean</i><code>&#34;</code></dt>
-<dd>Disable or enable 2D acceleration. Default: acceleration is enabled.</dd>
-<dt><code>Option &#34;HWCursor&#34; &#34;</code><i>boolean</i><code>&#34;</code></dt>
-<dd>Enable or disable the HW cursor. Default: HWCursor is on.</dd>
-<dt><code>Option &#34;SWCursor&#34; &#34;</code><i>boolean</i><code>&#34;</code></dt>
-<dd>The opposite of HWCursor. Default: SWCursor is off.</dd>
-<dt><code>Option &#34;Rotate&#34; &#34;</code><i>string</i><code>&#34;</code></dt>
-<dd>Rotate the display clockwise (&quot;CW&quot;) or counter-clockwise (&quot;CCW&quot;). This mode is unaccelerated. Using this option disables XVideo and the Resize and Rotate extension (RandR). Rotation and reflection (see below) are mutually exclusive. Default: no rotation.</dd>
-<dt><code>Option &#34;Reflect&#34; &#34;</code><i>string</i><code>&#34;</code></dt>
-<dd>Reflect (mirror) the display horizontally (&quot;X&quot;), vertically (&quot;Y&quot;) or both (&quot;XY&quot;). This mode is unaccelerated. Using this option disables XVideo and the Resize and Rotate extension (RandR). Rotation (see above) and reflection are mutually exclusive. Default: no reflection.</dd>
-<dt><code>Option &#34;CRT1Gamma&#34; &#34;</code><i>boolean</i><code>&#34;</code></dt>
-<dd>Enable or disable gamma correction. (On the 300 and 315/330/340 series, this option only affects CRT1 output). Default: Gamma correction is enabled.</dd></dl>
-<p> <i>2. Old series specific information</i> </p>
-<p> The driver will auto-detect the amount of video memory present for all these chips, but in the case of the 6326, it will limit the memory size to 4MB. This is because the 6326&#8217;s 2D engine can only address 4MB. The remaining memory seems to be intended for 3D texture data, since only the 3D engine can address RAM above 4MB. However, you can override this limitation using the <code>&#34;VideoRAM&#34;</code> option in the Device section if your board has more than 4MB and you need to use it. However, 2D acceleration, XVideo and the HWCursor will be disabled in this case. </p>
-<p> For the 6326, the driver has two built-in modes for high resolutions which you should use instead of the default ones. These are named <code>&#34;SIS1280x1024-75&#34;</code> and <code>&#34;SIS1600x1200-60&#34;</code> and they will be added to the list of default modes. To use these modes, just place them in your Screen section. Example: </p>
-<p> <code>Modes &#34;SIS1600x1200-60&#34; &#34;SIS1280x1024x75&#34; &#34;1024&#215;768&#34; &#8230;</code> </p>
-<p> Of these modes, 1280&#215;1024 is only available at 8, 15 and 16bpp. 1600&#215;1200 is available at 8bpp only. </p>
-<p> TV support for the 6326 </p>
-<p> TV output is supported for the 6326. The driver will auto detect a connected TV and in this case add the following display modes to the list of available display modes: &quot;PAL800x600&quot;, &quot;PAL800x600U&quot;, &quot;PAL720x540&quot;, &quot;PAL640x480&quot;, &quot;NTSC640x480&quot;, &quot;NTSC640x480U&quot; and &quot;NTSC640x400&quot;. Use these modes like the hi-res modes described above. </p>
-<p> The following driver <code>Options</code> are supported on the old series:</p>
-<dl>
-<dt><code>Option &#34;TurboQueue&#34; &#34;</code><i>boolean</i><code>&#34;</code></dt>
-<dd>Enable or disable TurboQueue mode. Default: off for SIS530/620, on for the others</dd>
-<dt><code>Option &#34;FastVram&#34; &#34;</code><i>boolean</i><code>&#34;</code></dt>
-<dd>Enable or disable FastVram mode. Enabling this sets the video RAM timing to one cycle per read operation instead of two cycles. Disabling this will set two cycles for read and write operations. Leaving this option out uses the default, which varies depending on the chipset.</dd>
-<dt><code>Option &#34;NoHostBus&#34; &#34;</code><i>boolean</i><code>&#34;</code></dt>
-<dd>(SiS5597/5598 only). Disable CPU-to-VGA host bus support. This speeds up CPU to video RAM transfers. Default: Host bus is enabled.</dd>
-<dt><code>Option &#34;NoXVideo&#34; &#34;</code><i>boolean</i><code>&#34;</code></dt>
-<dd>Disable XV (XVideo) extension support. Default: XVideo is on.</dd>
-<dt><code>Option &#34;NoYV12&#34; &#34;</code><i>boolean</i><code>&#34;</code></dt>
-<dd>Disable YV12 Xv support. This might me required due to hardware bugs in some chipsets. Disabling YV12 support forces Xv-aware applications to use YUV2 or XShm for video output. Default: YV12 support is on.</dd>
-<dt><code>Option &#34;TVStandard&#34; &#34;</code><i>string</i><code>&#34;</code></dt>
-<dd>(6326 only) Valid parameters are <code>PAL</code> or <code>NTSC.</code> The default is set by a jumper on the card.</dd>
-<dt><code>Option &#34;TVXPosOffset&#34; &#34;</code><i>integer</i><code>&#34;</code></dt>
-<dd>(6326 only) This option allows tuning the horizontal position of the image for TV output. The range is from -16 to 16. Default: 0</dd>
-<dt><code>Option &#34;TVYPosOffset&#34; &#34;</code><i>integer</i><code>&#34;</code></dt>
-<dd>(6326 only) This option allows tuning the vertical position of the image for TV output. The range is from -16 to 16. Default: 0</dd>
-<dt><code>Option &#34;SIS6326TVEnableYFilter&#34; &#34;</code><i>boolean</i><code>&#34;</code></dt>
-<dd>(6326 only) This option allows enabling/disabling the Y (chroma) filter for TV output.</dd>
-<dt><code>Option &#34;SIS6326TVAntiFlicker&#34; &#34;</code><i>string</i><code>&#34;</code></dt>
-<dd>(6326 only) This option allow enabling/disabling the anti flicker facility for TV output. Possible parameters are <code>OFF, LOW, MED, HIGH</code> or <code>ADAPTIVE.</code> By experience, <code>ADAPTIVE</code> yields the best results, hence it is the default.</dd></dl>
-<p> <i>2. 300 and 315/330/340 series specific information</i> </p>
-<p> The 300 and 315/330/340 series, except the XGI Z7, feature two CRT controllers and very often come with a video bridge for controlling LCD and TV output. Hereinafter, the term <code>CRT1</code> refers to the VGA output of the chip, and <code>CRT2</code> refers to either LCD, TV or secondary VGA. Due to timing reasons, only one CRT2 output can be active at the same time. But this limitation does not apply to using CRT1 and CRT2 at the same time which makes it possible to run the driver in dual head mode. </p>
-<p> The driver supports the following video bridges: </p>
-<p> <code>SiS301</code> <code>SiS301B(-DH)</code> <code>SiS301C</code> <code>SiS301LV</code> <code>SiS302(E)LV</code> </p>
-<p> Instead of a video bridge, some machines have a third party <code>LVDS</code> transmitter to control LCD panels, and/or a <code>Chrontel 7005</code> or <code>7019</code> for TV output. All these are supported as well. </p>
-<p> About TV output </p>
-<p> The driver fully supports standard (PAL, NTSC, PAL-N, PAL-M) S-video or composite output as well as high definition TV (HDTV) output via YPbPr plugs. For more information on HDTV, please consult the author&#8217;s website. </p>
-<p> As regards S-video and CVBS output, the SiS301 and the Chrontel 7005 only support resolutions up to 800&#215;600. All others support resolutions up to 1024&#215;768. However, due to a hardware bug, Xvideo might be distorted on SiS video bridges if running NTSC or PAL-M at 1024&#215;768. </p>
-<p> About XVideo support </p>
-<p> XVideo is supported on all chipsets of both families (except the XGI Volari Z7 which lacks hardware support for video overlays). However, there are some differences in hardware features which cause limitations. The 300 series as well as the SiS55x, M650, 651, 661FX, M661FX, M661MX, 741, 741GX, M741, 76x, M76x support two video overlays. The SiS315/H/PRO, 650/740, 330, 340 and the XGI Volari V3, V5 and V8 chips support only one such overlay. On chips with two overlays, one overlay is used for CRT1, the other for CRT2. On the other chipsets, the option <code>&#34;XvOnCRT2&#34;</code> can be used to select the desired output device (CRT1 or CRT2). </p>
-<p> About Merged Framebuffer support </p>
-<p> Merged framebuffer mode is similar to dual head/Xinerama mode (for using two output devices of one card at the same time), but has a few advantages which make me recommend it strongly over Xinerama. Please see <a rel="nofollow" href="http://www.winischhofer.eu/linuxsisvga.shtml">http://www.winischhofer.eu/linuxsisvga.shtml</a> for detailed information. </p>
-<p> About dual-head support </p>
-<p> Dual head mode with or without Xinerama is fully supported, be it with one card driving two outputs, be it two cards. Note that colordepth 8 is not supported in dual head mode if run on one card with two outputs. </p>
-<p> The following driver <code>Options</code> are supported on the 300 and 315/330/340 series:</p>
-<dl>
-<dt><code>Option &#34;NoXVideo&#34; &#34;</code><i>boolean</i><code>&#34;</code></dt>
-<dd>Disable XV (XVideo) extension support. Default: XVideo is on.</dd>
-<dt><code>Option &#34;XvOnCRT2&#34; &#34;</code><i>boolean</i><code>&#34;</code></dt>
-<dd>On chipsets with only one video overlay, this option can used to bind the overlay to CRT1 ( if a monitor is detected and if this option is either unset or set to <code>false</code> ) or CRT2 ( if a CRT2 device is detected or forced, and if this option is set to <code>true</code> ). If either only CRT1 or CRT2 is detected, the driver decides automatically. In Merged Framebuffer mode, this option is ignored. Default: overlay is used on CRT1</dd>
-<dt><code>Option &#34;ForceCRT1&#34; &#34;</code><i>boolean</i><code>&#34;</code></dt>
-<dd>Force CRT1 to be on of off. If a monitor is connected, it will be detected during server start. However, some old monitors are not detected correctly. In such cases, you may set this option to <code>on</code> in order to make the driver initialize CRT1 anyway. If this option is set to <code>off</code> , the driver will switch off CRT1. Default: auto-detect</dd>
-<dt><code>Option &#34;ForceCRT2Type&#34; &#34;</code><i>string</i><code>&#34;</code></dt>
-<dd>Force display type to one of: <code>NONE</code> , <code>TV</code> , <code>SVIDEO</code> , <code>COMPOSITE</code> , <code>SVIDEO+COMPOSITE</code> , <code>SCART</code> , <code>LCD</code> , <code>VGA</code> ; <code>NONE</code> will disable CRT2. The SVIDEO, COMPOSITE, SVIDEO+COMPOSITE and SCART parameters are for SiS video bridges only and can be used to force the driver to use a specific TV output connector (if present). For further parameters, see the author&#8217;s website. Default: auto detect.</dd>
-<dt><code>Option &#34;CRT2Gamma&#34; &#34;</code><i>boolean</i><code>&#34;</code></dt>
-<dd>Enable or disable gamma correction for CRT2. Only supported for SiS video bridges. Default: Gamma correction for CRT2 is on.</dd>
-<dt><code>Option &#34;TVStandard&#34; &#34;</code><i>string</i><code>&#34;</code></dt>
-<dd>Force the TV standard to either <code>PAL</code> or <code>NTSC.</code> On some machines with 630, 730 and the 315/330/340 series, <code>PALM</code> , <code>PALN</code> and <code>NTSCJ</code> are supported as well. Default: BIOS setting.</dd>
-<dt><code>Option &#34;TVXPosOffset&#34; &#34;</code><i>integer</i><code>&#34;</code></dt>
-<dd>This option allows tuning the horizontal position of the image for TV output. The range is from -32 to 32. Not supported on the Chrontel 7019. Default: 0</dd>
-<dt><code>Option &#34;TVYPosOffset&#34; &#34;</code><i>integer</i><code>&#34;</code></dt>
-<dd>This option allows tuning the vertical position of the image for TV output. The range is from -32 to 32. Not supported on the Chrontel 7019. Default: 0</dd>
-<dt><code>Option &#34;SISTVXScale&#34; &#34;</code><i>integer</i><code>&#34;</code></dt>
-<dd>This option selects the horizontal zooming level for TV output. The range is from -16 to 16. Only supported on SiS video bridges. Default: 0</dd>
-<dt><code>Option &#34;SISTVYScale&#34; &#34;</code><i>integer</i><code>&#34;</code></dt>
-<dd>This option selects the vertical zooming level for TV output in the following modes: 640&#215;480, 800&#215;600. On the 315/330/340 series, also 720&#215;480, 720&#215;576 and 768&#215;576. The range is from -4 to 3. Only supported on SiS video bridges. Default: 0</dd>
-<dt><code>Option &#34;CHTVOverscan&#34; &#34;</code><i>boolean</i><code>&#34;</code></dt>
-<dd>On machines with a Chrontel TV encoder, this can be used to force the TV mode to overscan or underscan. <code>on</code> means overscan, <code>off</code> means underscan. Default: BIOS setting.</dd>
-<dt><code>Option &#34;CHTVSuperOverscan&#34; &#34;</code><i>boolean</i><code>&#34;</code></dt>
-<dd>On machines with a Chrontel 7005 TV encoder, this option enables a super-overscan mode. This is only supported if the TV standard is PAL. Super overscan will produce an image on the TV which is larger than the viewable area.</dd></dl>
-<p> The driver supports many more options. Please see <a rel="nofollow" href="http://www.winischhofer.eu/linuxsisvga.shtml">http://www.winischhofer.eu/linuxsisvga.shtml</a> for more information. </p>
-<p> <i>3. 300 series specific information</i> </p>
-<p> DRI is supported on the 300 series only. On Linux, prior to kernel 2.6.3, DRI requires the kernel&#8217;s SiS framebuffer driver ( <code>sisfb</code> ). The SiS DRM kernel driver as well as the SiS DRI client driver are required in any case. </p>
-<p> Sisfb, if installed and running, takes care of memory management for texture data. In order to prevent the X Server and sisfb from overwriting each other&#8217;s data, sisfb reserves an amount of video memory for the X driver. This amount can either be selected using sisfb&#8217;s mem parameter, or auto-selected depending on the amount of total video RAM available. </p>
-<p> Sisfb can be used for memory management only, or as a complete framebuffer driver. If you start sisfb with a valid mode (ie you gain a graphical console), the X driver can communicate with sisfb and doesn&#8217;t require any manual configuration for finding out about the video memory it is allowed to use. </p>
-<p> However, if you are running a 2.4 series Linux kernel and use sisfb for video memory management only, ie you started sisfb with mode=none and still have a text mode console, there is no communication between sisfb and the X driver. For this purpose, the</p>
-<dl>
-<dt><code>Option &#34;MaxXFBMem&#34; &#34;</code><i>integer</i><code>&#34;</code></dt>
+<p><code>sis</code> – SiS 900, SiS 7016 and NS DP83815/DP83816 Fast Ethernet device driver</p> <h2>SYNOPSIS</h2>
+<p>To compile this driver into the kernel, place the following lines in your kernel configuration file:</p><p>device miibus device sis</p><p>Alternatively, to load the driver as a module at boot time, place the following line in <a href="/docs/linux/man/5-loader-conf/">loader.conf</a>(5):</p><pre><code>if_sis_load="YES"</code></pre><h2>DESCRIPTION</h2>
+<p>The <code>sis</code> driver provides support for PCI Ethernet adapters and embedded controllers based on the Silicon Integrated Systems SiS 900 and SiS 7016 Fast Ethernet controller chips.</p>
+<p>This driver also supports adapters based on the National Semiconductor DP83815 (MacPhyter) and DP83816 PCI Ethernet controller chip.</p>
+<p>The SiS 900 is a 100Mbps Ethernet MAC and MII-compliant transceiver in a single package. It uses a bus master DMA and a scatter/gather descriptor scheme. The SiS 7016 is similar to the SiS 900 except that it has no internal PHY, requiring instead an external transceiver to be attached to its MII interface. The SiS 900 and SiS 7016 both have a 128-bit multicast hash filter and a single perfect filter entry for the station address.</p>
+<p>The NS DP83815 is also a 100Mbps Ethernet MAC with integrated PHY. The NatSemi chip and the SiS 900 share many of the same features and a fairly similar programming interface, hence both chips are supported by the same driver.</p>
+<p>The <code>sis</code> driver supports the following media types:</p>
+<dl> 
+<dt>autoselect</dt> 
+<dd>Enable autoselection of the media type and options. The user can manually override the autoselected mode by adding media options to rc.conf(5).</dd> 
+<dt>10baseT/UTP</dt> 
+<dd>Set 10Mbps operation. The <a href="/docs/linux/man/8-ifconfig/">ifconfig</a>(8) <code>mediaopt</code> option can also be used to select either ‘full-duplex’ or ‘half-duplex’ modes.</dd> 
+<dt>100baseTX</dt> 
+<dd>Set 100Mbps (Fast Ethernet) operation. The <a href="/docs/linux/man/8-ifconfig/">ifconfig</a>(8) <code>mediaopt</code> option can also be used to select either ‘full-duplex’ or ‘half-duplex’ modes.</dd>
 </dl>
-<p> exists. This option must be set to the same value as given to sisfb through its &quot;mem&quot; parameter, ie the amount of memory to use for X in kilobytes. </p>
-<p> If you started sisfb without the mem argument, sisfb will reserve</p>
-<dl>
-<dt>12288KB if more than 16MB of total video RAM is available,</dt>
-<dt>8192KB if between 12 and 16MB of video RAM is available,</dt>
-<dt>4096KB in all other cases.</dt>
+<p>The <code>sis</code> driver supports the following media options:</p>
+<dl> 
+<dt>full-duplex</dt> 
+<dd>Force full duplex operation.</dd> 
+<dt>half-duplex</dt> 
+<dd>Force half duplex operation.</dd>
 </dl>
-<p> If you intend to use DRI on an integrated chipset (540, 630, 730), I recommend setting the total video memory in the BIOS setup utility to 64MB. </p>
-<p> PLEASE NOTE: As of Linux 2.6.3 and under *BSD, sisfb is not required for memory management. Hence, this option is mandatory on such systems not running sisfb to decide how much memory X should reserve for DRI. If the option is omitted, DRI will have no memory assigned, and all DRI applications will quit with errors like &quot;failed to allocate Z-buffer&quot; or the like.</p>
-<dl>
-<dt><code>Option &#34;DRI&#34; &#34;</code><i>boolean</i><code>&#34;</code></dt>
-<dd>This option allows enabling or disabling DRI. By default, DRI is on.</dd>
-<dt><code>Option &#34;AGPSize&#34; &#34;</code><i>integer</i><code>&#34;</code></dt>
-<dd>This option allows selecting the amount of AGP memory to be used for DRI. The amount is to be specified in megabyte, the default is 8.</dd></dl>
-<h2>Known Bugs</h2>
-<p>none.</p>
-<h2>See Also</h2>
-<p><a href="/docs/linux/man/1-xorg/">Xorg</a>(1), <a href="/docs/linux/man/5-xorg-conf/">xorg.conf</a>(5), <a href="/docs/linux/man/1-xserver/">Xserver</a>(1), <a href="/docs/linux/man/7-x/">X</a>(7) </p>
-<p> <code><a rel="nofollow" href="http://www.winischhofer.eu/linuxsisvga.shtml">http://www.winischhofer.eu/linuxsisvga.shtml</a></code> for more information and updates</p>
-<h2>Authors</h2>
-<p>Author: Thomas Winischhofer. Formerly based on code by Alan Hourihane, Mike Chapman, Juanjo Santamarta, Mitani Hiroshi, David Thomas, Sung-Ching Lin, Ademar Reis.</p>
+<p>For more information on configuring this device, see <a href="/docs/linux/man/8-ifconfig/">ifconfig</a>(8).</p> <h2>HARDWARE</h2>
+<p>The <code>sis</code> driver supports Silicon Integrated Systems SiS 900 and SiS 7016 based Fast Ethernet adapters and embedded controllers, as well as Fast Ethernet adapters based on the National Semiconductor DP83815 (MacPhyter) and DP83816 chips. Supported adapters include:</p>
+
+<ul> <li>@Nifty FNECHARD IFC USUP-TX</li> <li>MELCO LGY-PCI-TXC</li> <li>Netgear FA311-TX (DP83815)</li> <li>Netgear FA312-TX (DP83815)</li> <li>SiS 630, 635, and 735 motherboard chipsets</li> <li>Soekris Engineering net45xx, net48xx, lan1621, and lan1641</li>
+</ul> <h2>SYSCTL VARIABLES</h2>
+<p>The following variable is available as both <a href="/docs/linux/man/8-sysctl/">sysctl</a>(8) variable and loader(8) tunable:</p>
+<dl> 
+<dt><var>dev.sis.%unit.manual_pad</var></dt> 
+<dd>This variable controls how to pad short frames for DP83815/DP83816 controllers on the specified device. DP83815/DP83816 controllers are known to pad 0xFF for short frames which is violation of RFC 1042. Set this variable to a non-zero value to let driver manually pad each short frame with zeros at the cost of extra CPU cycles. The default value is 0 to let hardware perform automatic padding.</dd>
+</dl> <h2>DIAGNOSTICS</h2>
+<dl> 
+<dt>sis%d: couldn't map ports/memory</dt> 
+<dd>A fatal initialization error has occurred.</dd> 
+<dt>sis%d: couldn't map interrupt</dt> 
+<dd>A fatal initialization error has occurred.</dd> 
+<dt>sis%d: watchdog timeout</dt> 
+<dd>The device has stopped responding to the network, or there is a problem with the network connection (e.g. a cable fault).</dd> 
+<dt>sis%d: no memory for rx list</dt> 
+<dd>The driver failed to allocate an mbuf for the receiver ring.</dd> 
+<dt>sis%d: no memory for tx list</dt> 
+<dd>The driver failed to allocate an mbuf for the transmitter ring when allocating a pad buffer or collapsing an mbuf chain into a cluster.</dd> 
+<dt>sis%d: chip is in D3 power state -- setting to D0</dt> 
+<dd>This message applies only to adapters which support power management. Some operating systems place the controller in low power mode when shutting down, and some PCI BIOSes fail to bring the chip out of this state before configuring it. The controller loses all of its PCI configuration in the D3 state, so if the BIOS does not set it back to full power mode in time, it will not be able to configure it correctly. The driver tries to detect this condition and bring the adapter back to the D0 (full power) state, but this may not be enough to return the driver to a fully operational condition. If you see this message at boot time and the driver fails to attach the device as a network interface, you will have to perform a warm boot to have the device properly configured. <p>Note that this condition only occurs when warm booting from another operating system. If you power down your system prior to booting FreeBSD, the card should be configured correctly.</p> </dd>
+</dl> <h2>SEE ALSO</h2>
+<p>altq(4), arp(4), miibus(4), netintro(4), ng_ether(4), polling(4), vlan(4), <a href="/docs/linux/man/8-ifconfig/">ifconfig</a>(8)</p>
+<p><cite>SiS 900 and SiS 7016 datasheets, <a href="http://www.sis.com.tw">http://www.sis.com.tw</a>.</cite></p>
+<p><cite>NatSemi DP83815 datasheet, <a href="http://www.national.com">http://www.national.com</a>.</cite></p> <h2>HISTORY</h2>
+<p>The <code>sis</code> device driver first appeared in FreeBSD 3.0.</p> <h2>AUTHORS</h2>
+<p>The <code>sis</code> driver was written by Bill Paul &lt;<a href="mailto:wpaul@ee.columbia.edu">wpaul@ee.columbia.edu</a>&gt;.</p>

@@ -5,51 +5,36 @@ name: "xerbla"
 section: "3"
 letter: "x"
 url: "/docs/linux/man/3-xerbla/"
-description: "xerbla.f –"
+description: "xerbla – xerbla: error reporting"
 ---
 
-<p> xerbla.f &#8211; </p>
-<h2>SYNOPSIS</h2>
-<h3>Functions/Subroutines</h3>
-<p> subroutine <code>xerbla</code> (SRNAME, INFO)<br/>
- <i></i><code>XERBLA</code></p>
-<h2>Function/Subroutine Documentation</h2>
-<h3>subroutine xerbla (character*(*)SRNAME, integerINFO)</h3>
-<p> <code>XERBLA</code> </p>
-<p> <code>Purpose: </code></p>
-<dl>
-<dd>
-<pre>
- XERBLA  is an error handler for the LAPACK routines.
- It is called by an LAPACK routine if an input parameter has an
- invalid value.  A message is printed and execution stops.
- Installers may consider modifying the STOP statement in order to
- call system-specific exception-handling facilities.
-</pre>
-<p>&nbsp;</dd></dl>
-<p> <code>Parameters:</code></p>
-<dl>
-<dd> <i>SRNAME</i> </dd>
-<pre>
-          SRNAME is CHARACTER*(*)
-          The name of the routine which called XERBLA.
-</pre>
-<p> <i>INFO</i> </p>
-<pre>
-          INFO is INTEGER
-          The position of the invalid parameter in the parameter list
-          of the calling routine.
-</pre>
-<p>&nbsp;</dl>
-<p> <code>Author:</code></p>
-<dl>
-<dd> Univ. of Tennessee </dd>
-<p> Univ. of California Berkeley </p>
-<p> Univ. of Colorado Denver </p>
-<p> NAG Ltd.</dl>
-<p> <code>Date:</code></p>
-<dl>
-<dd> November 2011</dd></dl>
-<p> Definition at line 71 of file SRC/xerbla.f.</p>
-<h2>Author</h2>
-<p> Generated automatically by Doxygen for LAPACK from the source code. </p>
+<p>xerbla – xerbla: error reporting</p> <h2>SYNOPSIS</h2>
+<h3>Functions</h3><p>subroutine xerbla (srname, info) XERBLA</p> <h2>Function Documentation</h2> <h3>subroutine xerbla (character*(*) srname, integer info)</h3>
+<p><b>XERBLA</b></p>
+<p><b>Purpose:</b></p> 
+
+<pre>!&gt;
+!&gt; XERBLA  is an error handler for the LAPACK routines.
+!&gt; It is called by an LAPACK routine if an input parameter has an
+!&gt; invalid value.  A message is printed and execution stops.
+!&gt;
+!&gt; Installers may consider modifying the STOP statement in order to
+!&gt; call system-specific exception-handling facilities.
+!&gt; </pre> <p><b>Parameters</b></p>
+<p><i>SRNAME</i></p>
+<pre>!&gt;          SRNAME is CHARACTER*(*)
+!&gt;          The name of the routine which called XERBLA.
+!&gt; </pre>
+<p><i>INFO</i></p>
+
+<pre>!&gt;          INFO is INTEGER
+!&gt;          The position of the invalid parameter in the parameter list
+!&gt;          of the calling routine.
+!&gt; </pre> <p><b>Author</b></p>
+<p>Univ. of Tennessee</p>
+<p>Univ. of California Berkeley</p>
+
+<p>Univ. of Colorado Denver</p>
+
+<p>NAG Ltd.</p> <h2>Author</h2>
+<p>Generated automatically by Doxygen for LAPACK from the source code.</p>
