@@ -1765,7 +1765,7 @@
 {"id": 292772, "section": "1", "name": "dash", "url": "/docs/linux/man/1-dash/", "title": "dash(1)", "description": "dash – command interpreter (shell)"}
 {"id": 292773, "section": "1", "name": "dat2gmt", "url": "/docs/linux/man/1-dat2gmt/", "title": "dat2gmt(1)", "description": "dat2gmt – Convert an ASCII file to a binary gmt file"}
 {"id": 292774, "section": "1", "name": "data2inc", "url": "/docs/linux/man/1-data2inc/", "title": "data2inc(1)", "description": "data2inc – Free Pascal binary to pascal include file converter."}
-{"id": 292775, "section": "1", "name": "databaseintro", "url": "/docs/linux/man/1-databaseintro/", "title": "databaseintro(1)", "description": "databaseintro"}
+{"id": 292775, "section": "1", "name": "databaseintro", "url": "/docs/linux/man/1-databaseintro/", "title": "databaseintro(1)", "description": ""}
 {"id": 292776, "section": "1", "name": "datacopy", "url": "/docs/linux/man/1-datacopy/", "title": "datacopy(1)", "description": "datacopy – move table data between two servers"}
 {"id": 292777, "section": "1", "name": "datefudge", "url": "/docs/linux/man/1-datefudge/", "title": "datefudge(1)", "description": "datefudge – pretend the system time is different"}
 {"id": 292778, "section": "1", "name": "dave", "url": "/docs/linux/man/1-dave/", "title": "dave(1)", "description": "dave – DAV Explorer"}
@@ -1865,7 +1865,7 @@
 {"id": 292872, "section": "1", "name": "dbscan", "url": "/docs/linux/man/1-dbscan/", "title": "dbscan(1)", "description": "dbscan – scans a Directory Server database index file and dumps the contents"}
 {"id": 292873, "section": "1", "name": "dbsessmgr", "url": "/docs/linux/man/1-dbsessmgr/", "title": "dbsessmgr(1)", "description": "dbsessmgr – session state database manager"}
 {"id": 292874, "section": "1", "name": "dbsort", "url": "/docs/linux/man/1-dbsort/", "title": "dbsort(1)", "description": "dbsort – sort rows based on the the specified columns"}
-{"id": 292875, "section": "1", "name": "dbstats", "url": "/docs/linux/man/1-dbstats/", "title": "dbstats(1)", "description": "dazzdb – manage nucleotide sequencing read data for the Dazzler assembler"}
+{"id": 292875, "section": "1", "name": "dbstats", "url": "/docs/linux/man/1-dbstats/", "title": "dbstats(1)", "description": ""}
 {"id": 292876, "section": "1", "name": "dbus-binding-tool", "url": "/docs/linux/man/1-dbus-binding-tool/", "title": "dbus-binding-tool(1)", "description": "dbus-binding-tool – C language dbus-glib bindings generation utility."}
 {"id": 292877, "section": "1", "name": "dbus-cleanup-sockets", "url": "/docs/linux/man/1-dbus-cleanup-sockets/", "title": "dbus-cleanup-sockets(1)", "description": "dbus-cleanup-sockets – clean up leftover sockets in a directory"}
 {"id": 292878, "section": "1", "name": "dbus-daemon", "url": "/docs/linux/man/1-dbus-daemon/", "title": "dbus-daemon(1)", "description": "dbus-daemon – Message bus daemon"}
