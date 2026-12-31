@@ -4,49 +4,41 @@ name: "eurephiadm-fwprofiles"
 section: "7"
 letter: "e"
 url: "/docs/linux/man/7-eurephiadm-fwprofiles/"
-description: "eurephiadm fwprofiles – Configuring eurephia firewall profiles"
+description: "eurephiadm-fwprofiles – Configuring eurephia firewall profiles"
 ---
 
-<p>eurephiadm fwprofiles &#8211; Configuring eurephia firewall profiles</p>
-<h2>Synopsis</h2>
-<p><code>eurephiadm fwprofiles</code> \-\-list|\-l [\-v|\-\-verbose] [\-a|\-\-accessprofile &lt;acc. ID&gt;] [\-f|\-\-fw-destination &lt;name&gt;] [\-i|\-\-uid &lt;user ID&gt;] [\-n|\-\-username &lt;username&gt;] [\-c|\-\-certid &lt;cert ID&gt;] [\-e|\-\-email &lt;e-mail address&gt;] [\-d|\-\-digest &lt;certificate SHA1 digest&gt;]<br/>
- <code>eurephiadm fwprofiles</code> \-\-add|\-A [\-d|\-\-description &lt;Description&gt;] [\-f|\-\-fw-destination &lt;name&gt;]<br/>
- <code>eurephiadm fwprofiles</code> \-\-delete|\-D [\-a|\-\-accessprofile &lt;acc. ID&gt;] [\-f|\-\-fw-destination &lt;name&gt;]</p>
-<h2>Description</h2>
-<p>The eurephia plug-in can take advantage of the OS firewall to give a fine grained access control of each OpenVPN client. The preconfigured firewall chains available to eurephia needs to be defined using this eurephiadm command. When the firewall profiles are defined here, they can be assigned to the different user accesses you have enabled.</p>
-<h2>Modes</h2>
+<p>eurephiadm-fwprofiles – Configuring eurephia firewall profiles</p> <h2>SYNOPSIS</h2>
+<p>eurephiadm fwprofiles --list|-l [-v|--verbose] [-a|--accessprofile &lt;acc. ID&gt;] [-f|--fw-destination &lt;name&gt;] [-i|--uid &lt;user ID&gt;] [-n|--username &lt;username&gt;] [-c|--certid &lt;cert ID&gt;] [-e|--email &lt;e-mail address&gt;] [-d|--digest &lt;certificate SHA1 digest&gt;] eurephiadm fwprofiles --add|-A [-d|--description &lt;Description&gt;] [-f|--fw-destination &lt;name&gt;] eurephiadm fwprofiles --delete|-D [-a|--accessprofile &lt;acc. ID&gt;] [-f|--fw-destination &lt;name&gt;]</p><h2>DESCRIPTION</h2>
+<p>The eurephia plug-in can take advantage of the OS firewall to give a fine grained access control of each OpenVPN client. The preconfigured firewall chains available to eurephia needs to be defined using this eurephiadm command. When the firewall profiles are defined here, they can be assigned to the different user accesses you have enabled.</p> <h2>MODES</h2>
 <p>Available modes for the fwprofiles command are:</p>
-<dl>
-<dt><code>-A | --add</code></dt>
-<dd>[-d|&#8211;description &lt;Description&gt;] [-f|&#8211;fw-destination &lt;name&gt;]<br/>
- Add a new firewall profile. Both <code>--description</code> and <code>--fw-destination</code> are required. The <code>--description</code> is just to give a human readable description of the firewall profile name and is only used in the different reports available in <code>eurephiadm</code>.</dd>
-<dt><code>-D | --delete</code></dt>
-<dd>[-a|&#8211;accessprofile &lt;acc. ID&gt;] [-f|&#8211;fw-destination &lt;name&gt;]<br/>
- Delete a firewall profile. Either <code>--accessprofile</code> or <code>--fw-destination</code> must be provided.</dd>
-<dt><code>-l | --list</code></dt>
-<dd>[-v|&#8211;verbose] [-a|&#8211;accessprofile &lt;acc. ID&gt;] [-f|&#8211;fw-destination &lt;name&gt;] [-i|&#8211;uid &lt;user ID&gt;] [-n|&#8211;username &lt;username&gt;] [-c|&#8211;certid &lt;cert ID&gt;] [-e|&#8211;email &lt;e-mail address&gt;] [-d|&#8211;digest &lt;certificate SHA1 digest&gt;]<br/>
- List available firewall profiles. Without any arguments, a simple overview over all registered firewall profiles. If the <code>--verbose</code> argument is given, the list will be more comprehensive.</dd>
-<dd>The rest of the arguments are filters which is used to reduce the length of the list. Multiple filters may be added, but they will only work as additional &quot;AND&quot; argument in the query.</dd>
-<dt><code>-h | --help</code></dt>
-<dd>&lt;mode&gt; Show a help screen. Without any arguments, all modes are listed. Providing a mode will show more information about the chosen mode.</dd></dl>
-<h2>Filters</h2>
-<p>These filters are used by the <code>--list</code> mode.</p>
-<dl>
-<dt><code>-a</code> | <code>--accessprofile</code> &lt;id&gt;</dt>
-<dd>Numeric ID defining the access profile ID.</dd>
-<dt><code>-f</code> | <code>--fw-destination</code> &lt;name&gt;</dt>
-<dd>The firewall reference for the chain used by the OS when filtering the OpenVPN client traffic.</dd>
-<dt><code>-i</code> | <code>--uid</code> &lt;user id&gt;</dt>
-<dd>Numeric user ID</dd>
-<dt><code>-n</code> | <code>--username</code> &lt;username&gt;</dt>
-<dd>User name</dd>
-<dt><code>-c</code> | <code>--certid</code> &lt;certid&gt;</dt>
-<dd>Numeric reference to a certificate</dd>
-<dt><code>-e</code> | <code>--email</code> &lt;email addr&gt;</dt>
-<dd>e-mail address in certificates</dd>
-<dt><code>-d</code> | <code>--digest</code> &lt;SHA1 digest&gt;</dt>
-<dd>Certificate SHA1 digest</dd></dl>
-<h2>See Also</h2>
-<p><code><a href="/docs/linux/man/7-eurephiadm/">eurephiadm</a></code>(7), <code><a href="/docs/linux/man/7-eurephiadm-usercerts/">eurephiadm-usercerts</a></code>(7)</p>
-<h2>Author</h2>
-<p>Copyright (C) 2008-2010 David Sommerseth &lt;dazo [at] users.sourceforge.net&gt;</p>
+<dl> 
+<dt><b>-A | --add</b></dt> 
+<dd>[-d|--description &lt;Description&gt;] [-f|--fw-destination &lt;name&gt;] <br/> Add a new firewall profile. Both <b>--description</b> and <b>--fw-destination</b> are required. The <b>--description</b> is just to give a human readable description of the firewall profile name and is only used in the different reports available in <b>eurephiadm</b>.</dd> 
+<dt><b>-D | --delete</b></dt> 
+<dd>[-a|--accessprofile &lt;acc. ID&gt;] [-f|--fw-destination &lt;name&gt;] <br/> Delete a firewall profile. Either <b>--accessprofile</b> or <b>--fw-destination</b> must be provided.</dd> 
+<dt><b>-l | --list</b></dt> 
+<dd>[-v|--verbose] [-a|--accessprofile &lt;acc. ID&gt;] [-f|--fw-destination &lt;name&gt;] [-i|--uid &lt;user ID&gt;] [-n|--username &lt;username&gt;] [-c|--certid &lt;cert ID&gt;] [-e|--email &lt;e-mail address&gt;] [-d|--digest &lt;certificate SHA1 digest&gt;] <br/> List available firewall profiles. Without any arguments, a simple overview over all registered firewall profiles. If the <b>--verbose</b> argument is given, the list will be more comprehensive.</dd>
+<dd>The rest of the arguments are filters which is used to reduce the length of the list. Multiple filters may be added, but they will only work as additional &quot;AND&quot; argument in the query.</dd></dl>
+<dl> 
+<dt><b>-h | --help</b></dt> 
+<dd>&lt;mode&gt; Show a help screen. Without any arguments, all modes are listed. Providing a mode will show more information about the chosen mode.</dd>
+</dl> <h2>FILTERS</h2>
+<p>These filters are used by the <b>--list</b> mode.</p>
+<dl> 
+<dt><b>-a</b> | <b>--accessprofile</b> &lt;id&gt;</dt> 
+<dd>Numeric ID defining the access profile ID.</dd> 
+<dt><b>-f</b> | <b>--fw-destination</b> &lt;name&gt;</dt> 
+<dd>The firewall reference for the chain used by the OS when filtering the OpenVPN client traffic.</dd> 
+<dt><b>-i</b> | <b>--uid</b> &lt;user id&gt;</dt> 
+<dd>Numeric user ID</dd> 
+<dt><b>-n</b> | <b>--username</b> &lt;username&gt;</dt> 
+<dd>User name</dd> 
+<dt><b>-c</b> | <b>--certid</b> &lt;certid&gt;</dt> 
+<dd>Numeric reference to a certificate</dd> 
+<dt><b>-e</b> | <b>--email</b> &lt;email addr&gt;</dt> 
+<dd>e-mail address in certificates</dd> 
+<dt><b>-d</b> | <b>--digest</b> &lt;SHA1 digest&gt;</dt> 
+<dd>Certificate SHA1 digest</dd>
+</dl> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/7-eurephiadm/">eurephiadm</a></b>(7), <b><a href="/docs/linux/man/7-eurephiadm-usercerts/">eurephiadm-usercerts</a></b>(7)</p> <h2>AUTHOR</h2>
+<p>Copyright (C) 2008-2012 David Sommerseth &lt;dazo@users.sourceforge.net&gt;</p>

@@ -7,39 +7,39 @@ url: "/docs/linux/man/8-bacula-sd/"
 description: "bacula-sd – Bacula's Storage Daemon"
 ---
 
-<p><code>bacula-sd</code> &#8211; Bacula&#8217;s Storage Daemon</p>
-<h2>Synopsis</h2>
-<p><code>bacula-sd</code> [<i>options</i>]</p>
-<h2>Description</h2>
-<p>This manual page documents briefly the <code>bacula-sd</code> command.<br/>
- Bacula&#8217;s Storage Daemon acts as the interface between the Bacula network backup system and a tape drive/autochanger or filesystem where the backups will be stored.</p>
-<h2>Options</h2>
-<dl>
-<dt><code>-c&nbsp;</code><i>file</i></dt>
-<dd>Specify the configuration file to use.</dd>
-<dt><code>-d&nbsp;</code><i>nn</i></dt>
-<dd>Set debug level to <i>nn</i>.</dd>
-<dt><code>-dt</code></dt>
-<dd>Print timestamp in debug output.</dd>
-<dt><code>-f</code></dt>
-<dd>Run in foreground (for debugging).</dd>
-<dt><code>-g&nbsp;</code><i>group</i></dt>
-<dd>Set the group/gid to run as.</dd>
-<dt><code>-p</code></dt>
-<dd>Proceed in spite of I/O errors</dd>
-<dt><code>-m</code></dt>
-<dd>Print kaboom output (for debugging)</dd>
-<dt><code>-s</code></dt>
-<dd>No signals (for debugging).</dd>
-<dt><code>-t</code></dt>
-<dd>Test the configuration file and report errors.</dd>
-<dt><code>-u&nbsp;</code><i>user</i></dt>
-<dd>Set the username/uid to run as.</dd>
-<dt><code>-v</code></dt>
-<dd>Set verbose mode.</dd>
-<dt><code>-?</code></dt>
-<dd>Show version and usage of program.</dd></dl>
-<h2>See Also</h2>
-<p><code><a href="/docs/linux/man/8-bacula-dir/">bacula-dir</a></code>(8), <code><a href="/docs/linux/man/8-bacula-fd/">bacula-fd</a></code>(8).</p>
-<h2>Author</h2>
-<p>This manual page was written by Jose Luis Tallon &lt;jltallon [at] adv-solutions.net&gt;.</p>
+<p><b>bacula-sd</b> - Bacula's Storage Daemon</p> <h2>SYNOPSIS</h2>
+<pre><code>bacula-sd [options]</code></pre><h2>DESCRIPTION</h2>
+<p>This manual page documents briefly the <b>bacula-sd</b> command. <br/> Bacula's Storage Daemon acts as the interface between the Bacula network backup system and a tape drive/autochanger or filesystem where the backups will be stored.</p> <h2>OPTIONS</h2>
+<dl> 
+<dt><b>-c </b><i>file</i></dt> 
+<dd>Specify the configuration file to use.</dd> 
+<dt><b>-d </b><i>nn</i></dt> 
+<dd>Set debug level to <i>nn</i>.</dd> 
+<dt><b>-dt</b></dt> 
+<dd>Print timestamp in debug output.</dd> 
+<dt><b>-T</b></dt> 
+<dd>Send debug messages to the trace file.</dd> 
+<dt><b>-f</b></dt> 
+<dd>Run in foreground (for debugging).</dd> 
+<dt><b>-g </b><i>group</i></dt> 
+<dd>Set the group/gid to run as.</dd> 
+<dt><b>-P</b></dt> 
+<dd>Do not create a PID file.</dd> 
+<dt><b>-p</b></dt> 
+<dd>Proceed in spite of I/O errors</dd> 
+<dt><b>-m</b></dt> 
+<dd>Print kaboom output (for debugging)</dd> 
+<dt><b>-s</b></dt> 
+<dd>No signals (for debugging).</dd> 
+<dt><b>-t</b></dt> 
+<dd>Test the configuration file and report errors.</dd> 
+<dt><b>-u </b><i>user</i></dt> 
+<dd>Set the username/uid to run as.</dd> 
+<dt><b>-v</b></dt> 
+<dd>Set verbose mode.</dd> 
+<dt><b>-?</b></dt> 
+<dd>Show version and usage of program.</dd>
+</dl> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/8-bacula-dir/">bacula-dir</a></b>(8), <b><a href="/docs/linux/man/8-bacula-fd/">bacula-fd</a></b>(8).</p> <h2>AUTHOR</h2>
+<p>This manual page was written by Jose Luis Tallon &lt;jltallon@adv-solutions.net&gt;.</p> <h2>COPYRIGHT</h2>
+<p>This man page document is released under the BSD 2-Clause license.</p>

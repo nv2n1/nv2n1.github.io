@@ -47389,7 +47389,7 @@
 {"id": 342145, "section": "5", "name": "razor-agent-conf", "url": "/docs/linux/man/5-razor-agent-conf/", "title": "razor-agent-conf(5)", "description": "\"razor-agent.conf\" – Configuration file for Razor Agents"}
 {"id": 342146, "section": "5", "name": "razor-agent", "url": "/docs/linux/man/5-razor-agent/", "title": "razor-agent(5)", "description": "\"razor-agent.conf\" – Configuration file for Razor Agents"}
 {"id": 342147, "section": "5", "name": "razor-agents", "url": "/docs/linux/man/5-razor-agents/", "title": "razor-agents(5)", "description": "Razor-Agents – Collection of files for checking, reporting, and revoking spam"}
-{"id": 342148, "section": "5", "name": "razor-whitelist", "url": "/docs/linux/man/5-razor-whitelist/", "title": "razor-whitelist(5)", "description": ""}
+{"id": 342148, "section": "5", "name": "razor-whitelist", "url": "/docs/linux/man/5-razor-whitelist/", "title": "razor-whitelist(5)", "description": "\"razor-whitelist\" – Format for Vipul's Razor Whitelist"}
 {"id": 342149, "section": "5", "name": "rcs", "url": "/docs/linux/man/5-rcs/", "title": "rcs(5)", "description": "rcS – variables that affect the behavior of boot scripts"}
 {"id": 342150, "section": "5", "name": "rcsfile", "url": "/docs/linux/man/5-rcsfile/", "title": "rcsfile(5)", "description": "rcsfile – RCS file format"}
 {"id": 342151, "section": "5", "name": "reader-conf", "url": "/docs/linux/man/5-reader-conf/", "title": "reader-conf(5)", "description": "reader.conf – configuration file for pcscd readers' drivers"}
@@ -47892,8 +47892,8 @@
 {"id": 342651, "section": "5", "name": "targets", "url": "/docs/linux/man/5-targets/", "title": "targets(5)", "description": "targets – configuration file for iSCSI targets"}
 {"id": 342652, "section": "5", "name": "tarsnap-conf", "url": "/docs/linux/man/5-tarsnap-conf/", "title": "tarsnap-conf(5)", "description": "tarsnap.conf – configuration file for tarsnap(1)"}
 {"id": 342653, "section": "5", "name": "task-color", "url": "/docs/linux/man/5-task-color/", "title": "task-color(5)", "description": "task-color – A color tutorial for the Taskwarrior command line todo manager."}
-{"id": 342654, "section": "5", "name": "task-sync", "url": "/docs/linux/man/5-task-sync/", "title": "task-sync(5)", "description": "task-sync – A discussion and tutorial for the various"}
-{"id": 342655, "section": "5", "name": "taskrc", "url": "/docs/linux/man/5-taskrc/", "title": "taskrc(5)", "description": "taskrc – Configuration details for the"}
+{"id": 342654, "section": "5", "name": "task-sync", "url": "/docs/linux/man/5-task-sync/", "title": "task-sync(5)", "description": "task-sync – A discussion and tutorial for the various task(1) data synchronization capabilities."}
+{"id": 342655, "section": "5", "name": "taskrc", "url": "/docs/linux/man/5-taskrc/", "title": "taskrc(5)", "description": "taskrc – Configuration details for the task(1) command"}
 {"id": 342656, "section": "5", "name": "tayga-conf", "url": "/docs/linux/man/5-tayga-conf/", "title": "tayga-conf(5)", "description": "tayga.conf – configuration file of the TAYGA stateless NAT64 daemon"}
 {"id": 342657, "section": "5", "name": "tcp_table", "url": "/docs/linux/man/5-tcp_table/", "title": "tcp_table(5)", "description": "tcp_table – Postfix client/server table lookup protocol"}
 {"id": 342658, "section": "5", "name": "tcsd-conf", "url": "/docs/linux/man/5-tcsd-conf/", "title": "tcsd-conf(5)", "description": "tcsd.conf – configuration file for the trousers TCS daemon."}
@@ -48051,7 +48051,7 @@
 {"id": 342810, "section": "5", "name": "wvdial-conf", "url": "/docs/linux/man/5-wvdial-conf/", "title": "wvdial-conf(5)", "description": "wvdial.conf – wvdial configuration file"}
 {"id": 342811, "section": "5", "name": "wvdial", "url": "/docs/linux/man/5-wvdial/", "title": "wvdial(5)", "description": "wvdial.conf – wvdial configuration file"}
 {"id": 342812, "section": "5", "name": "x_contexts", "url": "/docs/linux/man/5-x_contexts/", "title": "x_contexts(5)", "description": "selabel_x – userspace SELinux labeling interface and configuration file format for the X Window System contexts backend. This backend is also used to determine the default context for labeling remotely connected X..."}
-{"id": 342813, "section": "5", "name": "xawtvrc", "url": "/docs/linux/man/5-xawtvrc/", "title": "xawtvrc(5)", "description": "xawtvrc — TV apps config file"}
+{"id": 342813, "section": "5", "name": "xawtvrc", "url": "/docs/linux/man/5-xawtvrc/", "title": "xawtvrc(5)", "description": "xawtvrc – TV apps config file"}
 {"id": 342814, "section": "5", "name": "xend-config", "url": "/docs/linux/man/5-xend-config/", "title": "xend-config(5)", "description": "xend-config.sxp – Xen daemon configuration file"}
 {"id": 342815, "section": "5", "name": "xferlog", "url": "/docs/linux/man/5-xferlog/", "title": "xferlog(5)", "description": "xferlog – ProFTPD server logfile"}
 {"id": 342816, "section": "5", "name": "xforms", "url": "/docs/linux/man/5-xforms/", "title": "xforms(5)", "description": "xforms – A GUI Toolkit for X Window Systems"}
@@ -48074,7 +48074,7 @@
 {"id": 342833, "section": "5", "name": "yadifa-rc", "url": "/docs/linux/man/5-yadifa-rc/", "title": "yadifa-rc(5)", "description": "yadifa.rc is the configuration file for yadifa(8)."}
 {"id": 342834, "section": "5", "name": "yadifad-conf", "url": "/docs/linux/man/5-yadifad-conf/", "title": "yadifad-conf(5)", "description": "yadifad.conf – configuration file for yadifad(8)."}
 {"id": 342835, "section": "5", "name": "yapet_colors", "url": "/docs/linux/man/5-yapet_colors/", "title": "yapet_colors(5)", "description": "yapet_colors – format of YAPET color configuration"}
-{"id": 342836, "section": "5", "name": "yapet_config", "url": "/docs/linux/man/5-yapet_config/", "title": "yapet_config(5)", "description": "yapet_config – format of YAPET configuration file"}
+{"id": 342836, "section": "5", "name": "yapet_config", "url": "/docs/linux/man/5-yapet_config/", "title": "yapet_config(5)", "description": "yapet_config – format of a YAPET configuration file"}
 {"id": 342837, "section": "5", "name": "yaws-conf", "url": "/docs/linux/man/5-yaws-conf/", "title": "yaws-conf(5)", "description": "/etc/yaws/yaws.conf – Configuration file for the Yaws web server"}
 {"id": 342838, "section": "5", "name": "yaws_api", "url": "/docs/linux/man/5-yaws_api/", "title": "yaws_api(5)", "description": "yaws_api – api available to yaws web server programmers"}
 {"id": 342839, "section": "5", "name": "yp-conf", "url": "/docs/linux/man/5-yp-conf/", "title": "yp-conf(5)", "description": "yp.conf – NIS binding configuration file"}
@@ -48259,10 +48259,10 @@
 {"id": 343018, "section": "7", "name": "values", "url": "/docs/linux/man/7-values/", "title": "values(7)", "description": "values – compute a set of rows"}
 {"id": 343019, "section": "7", "name": "with", "url": "/docs/linux/man/7-with/", "title": "with(7)", "description": "SELECT, TABLE, WITH – retrieve rows from a table or view"}
 {"id": 343020, "section": "7", "name": "x", "url": "/docs/linux/man/7-x/", "title": "x(7)", "description": "X – a portable, network-transparent window system"}
-{"id": 343021, "section": "7", "name": "xconsortium", "url": "/docs/linux/man/7-xconsortium/", "title": "xconsortium(7)", "description": ""}
-{"id": 343022, "section": "7", "name": "xorgfoundation", "url": "/docs/linux/man/7-xorgfoundation/", "title": "xorgfoundation(7)", "description": ""}
-{"id": 343023, "section": "7", "name": "xprojectteam", "url": "/docs/linux/man/7-xprojectteam/", "title": "xprojectteam(7)", "description": ""}
-{"id": 343024, "section": "7", "name": "xstandards", "url": "/docs/linux/man/7-xstandards/", "title": "xstandards(7)", "description": ""}
+{"id": 343021, "section": "7", "name": "xconsortium", "url": "/docs/linux/man/7-xconsortium/", "title": "xconsortium(7)", "description": "XConsortium – X Consortium information"}
+{"id": 343022, "section": "7", "name": "xorgfoundation", "url": "/docs/linux/man/7-xorgfoundation/", "title": "xorgfoundation(7)", "description": "XOrgFoundation – X.Org Foundation information"}
+{"id": 343023, "section": "7", "name": "xprojectteam", "url": "/docs/linux/man/7-xprojectteam/", "title": "xprojectteam(7)", "description": "X.Org, XProjectTeam – X.Org Group information"}
+{"id": 343024, "section": "7", "name": "xstandards", "url": "/docs/linux/man/7-xstandards/", "title": "xstandards(7)", "description": "XStandards – X Window System Standards and Specifications"}
 {"id": 343025, "section": "7", "name": "xsecurity", "url": "/docs/linux/man/7-xsecurity/", "title": "xsecurity(7)", "description": "Xsecurity – X display access control"}
 {"id": 343027, "section": "7", "name": "abrt-bugzilla", "url": "/docs/linux/man/7-abrt-bugzilla/", "title": "abrt-bugzilla(7)", "description": ""}
 {"id": 343028, "section": "7", "name": "abrt-filetransfer", "url": "/docs/linux/man/7-abrt-filetransfer/", "title": "abrt-filetransfer(7)", "description": ""}
@@ -48288,7 +48288,7 @@
 {"id": 343075, "section": "7", "name": "amanda-scripts", "url": "/docs/linux/man/7-amanda-scripts/", "title": "amanda-scripts(7)", "description": "amanda-scripts – Configuring and using the Script API"}
 {"id": 343076, "section": "7", "name": "amanda-taperscan", "url": "/docs/linux/man/7-amanda-taperscan/", "title": "amanda-taperscan(7)", "description": "amanda-taperscan – Amanda Taperscan Algorithms"}
 {"id": 343077, "section": "7", "name": "amora", "url": "/docs/linux/man/7-amora/", "title": "amora(7)", "description": "amorad – Amora (A Remote Mobile Assistant) daemon"}
-{"id": 343078, "section": "7", "name": "amt-howto", "url": "/docs/linux/man/7-amt-howto/", "title": "amt-howto(7)", "description": ""}
+{"id": 343078, "section": "7", "name": "amt-howto", "url": "/docs/linux/man/7-amt-howto/", "title": "amt-howto(7)", "description": "amt-howto – Intel AMT with linux mini howto"}
 {"id": 343080, "section": "7", "name": "apparmor", "url": "/docs/linux/man/7-apparmor/", "title": "apparmor(7)", "description": "AppArmor – kernel enhancement to confine programs to a limited set of resources."}
 {"id": 343081, "section": "7", "name": "apparmor_xattrs", "url": "/docs/linux/man/7-apparmor_xattrs/", "title": "apparmor_xattrs(7)", "description": "apparmor_xattrs – AppArmor profile xattr(7) matching"}
 {"id": 343082, "section": "7", "name": "apt-patterns", "url": "/docs/linux/man/7-apt-patterns/", "title": "apt-patterns(7)", "description": "apt-patterns – Syntax and semantics of apt search patterns"}
@@ -48374,7 +48374,7 @@
 {"id": 343200, "section": "7", "name": "ddp", "url": "/docs/linux/man/7-ddp/", "title": "ddp(7)", "description": "ddp – Linux AppleTalk protocol implementation"}
 {"id": 343202, "section": "7", "name": "deb-version", "url": "/docs/linux/man/7-deb-version/", "title": "deb-version(7)", "description": "deb-version – Debian package version number format"}
 {"id": 343203, "section": "7", "name": "debconf-devel", "url": "/docs/linux/man/7-debconf-devel/", "title": "debconf-devel(7)", "description": "debconf – developers guide"}
-{"id": 343204, "section": "7", "name": "debconf", "url": "/docs/linux/man/7-debconf/", "title": "debconf(7)", "description": "debconf – Debian package configuration system"}
+{"id": 343204, "section": "7", "name": "debconf", "url": "/docs/linux/man/7-debconf/", "title": "debconf(7)", "description": "debconf – run a debconf-using program"}
 {"id": 343205, "section": "7", "name": "debhelper-obsolete-compat", "url": "/docs/linux/man/7-debhelper-obsolete-compat/", "title": "debhelper-obsolete-compat(7)", "description": "debhelper-obsolete-compat – List of no longer supported compat levels"}
 {"id": 343206, "section": "7", "name": "debhelper", "url": "/docs/linux/man/7-debhelper/", "title": "debhelper(7)", "description": "debhelper – the debhelper tool suite"}
 {"id": 343207, "section": "7", "name": "debuginfod-client-config", "url": "/docs/linux/man/7-debuginfod-client-config/", "title": "debuginfod-client-config(7)", "description": "debuginfod-client-config – debuginfod client environment variables, cache control files and etc."}
@@ -48408,30 +48408,30 @@
 {"id": 343267, "section": "7", "name": "epoll", "url": "/docs/linux/man/7-epoll/", "title": "epoll(7)", "description": "epoll – I/O event notification facility"}
 {"id": 343268, "section": "7", "name": "euca2ools", "url": "/docs/linux/man/7-euca2ools/", "title": "euca2ools(7)", "description": "euca2ools – eucalyptus command line client tools"}
 {"id": 343269, "section": "7", "name": "eurephia-auth", "url": "/docs/linux/man/7-eurephia-auth/", "title": "eurephia-auth(7)", "description": "eurephia-auth – The eurephia OpenVPN authentication plug-in"}
-{"id": 343270, "section": "7", "name": "eurephia-variables", "url": "/docs/linux/man/7-eurephia-variables/", "title": "eurephia-variables(7)", "description": "Overview over all eurephia configuration variables. These variables are stored in the database and can be modified by the eurephiadm config command."}
+{"id": 343270, "section": "7", "name": "eurephia-variables", "url": "/docs/linux/man/7-eurephia-variables/", "title": "eurephia-variables(7)", "description": "eurephia-variables – eurephia configuration variables"}
 {"id": 343271, "section": "7", "name": "eurephia_init", "url": "/docs/linux/man/7-eurephia_init/", "title": "eurephia_init(7)", "description": "eurephia_init – Initialisation utility for the eurephia OpenVPN plug-in."}
 {"id": 343272, "section": "7", "name": "eurephia_saltdecode", "url": "/docs/linux/man/7-eurephia_saltdecode/", "title": "eurephia_saltdecode(7)", "description": "eurephia_saltdecode – Debug utility for eurephia"}
-{"id": 343273, "section": "7", "name": "eurephiadm-adminaccess", "url": "/docs/linux/man/7-eurephiadm-adminaccess/", "title": "eurephiadm-adminaccess(7)", "description": "eurephiadm adminaccess – Access control for eurephia administration features"}
-{"id": 343274, "section": "7", "name": "eurephiadm-attempts", "url": "/docs/linux/man/7-eurephiadm-attempts/", "title": "eurephiadm-attempts(7)", "description": "eurephiadm attempts – Manage the attempts log in eurephia"}
-{"id": 343275, "section": "7", "name": "eurephiadm-blacklist", "url": "/docs/linux/man/7-eurephiadm-blacklist/", "title": "eurephiadm-blacklist(7)", "description": "eurephiadm blacklist – Manage the eurephia blacklist"}
-{"id": 343276, "section": "7", "name": "eurephiadm-certs", "url": "/docs/linux/man/7-eurephiadm-certs/", "title": "eurephiadm-certs(7)", "description": "eurephiadm certs – Certificate management for eurephia"}
-{"id": 343277, "section": "7", "name": "eurephiadm-config", "url": "/docs/linux/man/7-eurephiadm-config/", "title": "eurephiadm-config(7)", "description": "eurephiadm config – Show and modify eurephia configuration settings"}
-{"id": 343278, "section": "7", "name": "eurephiadm-fwprofiles", "url": "/docs/linux/man/7-eurephiadm-fwprofiles/", "title": "eurephiadm-fwprofiles(7)", "description": "eurephiadm fwprofiles – Configuring eurephia firewall profiles"}
-{"id": 343279, "section": "7", "name": "eurephiadm-lastlog", "url": "/docs/linux/man/7-eurephiadm-lastlog/", "title": "eurephiadm-lastlog(7)", "description": "eurephiadm lastlog – View the eurephia lastlog"}
-{"id": 343280, "section": "7", "name": "eurephiadm-usercerts", "url": "/docs/linux/man/7-eurephiadm-usercerts/", "title": "eurephiadm-usercerts(7)", "description": "eurephiadm usercerts – Managing user accounts and certificate relations"}
-{"id": 343281, "section": "7", "name": "eurephiadm-users", "url": "/docs/linux/man/7-eurephiadm-users/", "title": "eurephiadm-users(7)", "description": "eurephiadm users – User management module"}
+{"id": 343273, "section": "7", "name": "eurephiadm-adminaccess", "url": "/docs/linux/man/7-eurephiadm-adminaccess/", "title": "eurephiadm-adminaccess(7)", "description": "eurephiadm-adminaccess – Access control for eurephia administration features"}
+{"id": 343274, "section": "7", "name": "eurephiadm-attempts", "url": "/docs/linux/man/7-eurephiadm-attempts/", "title": "eurephiadm-attempts(7)", "description": "eurephiadm-attempts – Manage the attempts log in eurephia"}
+{"id": 343275, "section": "7", "name": "eurephiadm-blacklist", "url": "/docs/linux/man/7-eurephiadm-blacklist/", "title": "eurephiadm-blacklist(7)", "description": "eurephiadm-blacklist – Manage the eurephia blacklist"}
+{"id": 343276, "section": "7", "name": "eurephiadm-certs", "url": "/docs/linux/man/7-eurephiadm-certs/", "title": "eurephiadm-certs(7)", "description": "eurephiadm-certs – Certificate management for eurephia"}
+{"id": 343277, "section": "7", "name": "eurephiadm-config", "url": "/docs/linux/man/7-eurephiadm-config/", "title": "eurephiadm-config(7)", "description": "eurephiadm-config – Show and modify eurephia configuration settings"}
+{"id": 343278, "section": "7", "name": "eurephiadm-fwprofiles", "url": "/docs/linux/man/7-eurephiadm-fwprofiles/", "title": "eurephiadm-fwprofiles(7)", "description": "eurephiadm-fwprofiles – Configuring eurephia firewall profiles"}
+{"id": 343279, "section": "7", "name": "eurephiadm-lastlog", "url": "/docs/linux/man/7-eurephiadm-lastlog/", "title": "eurephiadm-lastlog(7)", "description": "eurephiadm-lastlog – View the eurephia lastlog"}
+{"id": 343280, "section": "7", "name": "eurephiadm-usercerts", "url": "/docs/linux/man/7-eurephiadm-usercerts/", "title": "eurephiadm-usercerts(7)", "description": "eurephiadm-usercerts – Managing user accounts and certificate relations"}
+{"id": 343281, "section": "7", "name": "eurephiadm-users", "url": "/docs/linux/man/7-eurephiadm-users/", "title": "eurephiadm-users(7)", "description": "eurephiadm-users – User management module"}
 {"id": 343282, "section": "7", "name": "eurephiadm", "url": "/docs/linux/man/7-eurephiadm/", "title": "eurephiadm(7)", "description": "eurephiadm – eurephia administration utility"}
-{"id": 343285, "section": "7", "name": "fabric", "url": "/docs/linux/man/7-fabric/", "title": "fabric(7)", "description": ""}
+{"id": 343285, "section": "7", "name": "fabric", "url": "/docs/linux/man/7-fabric/", "title": "fabric(7)", "description": "fabric – Fabric Interface Library"}
 {"id": 343286, "section": "7", "name": "fabtests", "url": "/docs/linux/man/7-fabtests/", "title": "fabtests(7)", "description": ""}
 {"id": 343287, "section": "7", "name": "fanotify", "url": "/docs/linux/man/7-fanotify/", "title": "fanotify(7)", "description": "fanotify – monitoring filesystem events"}
 {"id": 343288, "section": "7", "name": "feature_test_macros", "url": "/docs/linux/man/7-feature_test_macros/", "title": "feature_test_macros(7)", "description": "feature_test_macros – feature test macros"}
 {"id": 343289, "section": "7", "name": "fedfs", "url": "/docs/linux/man/7-fedfs/", "title": "fedfs(7)", "description": "fedfs – The Linux Federated File System implementation"}
-{"id": 343291, "section": "7", "name": "fi_direct", "url": "/docs/linux/man/7-fi_direct/", "title": "fi_direct(7)", "description": ""}
-{"id": 343292, "section": "7", "name": "fi_provider", "url": "/docs/linux/man/7-fi_provider/", "title": "fi_provider(7)", "description": ""}
+{"id": 343291, "section": "7", "name": "fi_direct", "url": "/docs/linux/man/7-fi_direct/", "title": "fi_direct(7)", "description": "fi_direct – Direct fabric provider access"}
+{"id": 343292, "section": "7", "name": "fi_provider", "url": "/docs/linux/man/7-fi_provider/", "title": "fi_provider(7)", "description": "fi_provider – Fabric Interface Providers"}
 {"id": 343293, "section": "7", "name": "fi_psm", "url": "/docs/linux/man/7-fi_psm/", "title": "fi_psm(7)", "description": ""}
-{"id": 343294, "section": "7", "name": "fi_sockets", "url": "/docs/linux/man/7-fi_sockets/", "title": "fi_sockets(7)", "description": ""}
-{"id": 343295, "section": "7", "name": "fi_udp", "url": "/docs/linux/man/7-fi_udp/", "title": "fi_udp(7)", "description": ""}
-{"id": 343296, "section": "7", "name": "fi_verbs", "url": "/docs/linux/man/7-fi_verbs/", "title": "fi_verbs(7)", "description": ""}
+{"id": 343294, "section": "7", "name": "fi_sockets", "url": "/docs/linux/man/7-fi_sockets/", "title": "fi_sockets(7)", "description": "fi_sockets – The Sockets Fabric Provider"}
+{"id": 343295, "section": "7", "name": "fi_udp", "url": "/docs/linux/man/7-fi_udp/", "title": "fi_udp(7)", "description": "fi_udp – The UDP Fabric Provider"}
+{"id": 343296, "section": "7", "name": "fi_verbs", "url": "/docs/linux/man/7-fi_verbs/", "title": "fi_verbs(7)", "description": "fi_verbs – The Verbs Fabric Provider"}
 {"id": 343297, "section": "7", "name": "fifo", "url": "/docs/linux/man/7-fifo/", "title": "fifo(7)", "description": "fifo – first-in first-out special file, named pipe"}
 {"id": 343298, "section": "7", "name": "file-event", "url": "/docs/linux/man/7-file-event/", "title": "file-event(7)", "description": "file – event signalling that a file has changed"}
 {"id": 343299, "section": "7", "name": "file-hierarchy", "url": "/docs/linux/man/7-file-hierarchy/", "title": "file-hierarchy(7)", "description": "file-hierarchy – systemd file system hierarchy requirements"}
@@ -48442,10 +48442,10 @@
 {"id": 343304, "section": "7", "name": "frysk", "url": "/docs/linux/man/7-frysk/", "title": "frysk(7)", "description": "frysk – The Frysk Debugging, Tracing, and Monitoring Tool Suite"}
 {"id": 343305, "section": "7", "name": "ftm", "url": "/docs/linux/man/7-ftm/", "title": "ftm(7)", "description": "feature_test_macros – feature test macros"}
 {"id": 343306, "section": "7", "name": "futex", "url": "/docs/linux/man/7-futex/", "title": "futex(7)", "description": "futex – fast user-space locking"}
-{"id": 343307, "section": "7", "name": "gammu-smsd-dbi", "url": "/docs/linux/man/7-gammu-smsd-dbi/", "title": "gammu-smsd-dbi(7)", "description": ""}
+{"id": 343307, "section": "7", "name": "gammu-smsd-dbi", "url": "/docs/linux/man/7-gammu-smsd-dbi/", "title": "gammu-smsd-dbi(7)", "description": "gammu-smsd-dbi – gammu-smsd(1) backend using DBI abstraction layer to use any supported database as a message storage"}
 {"id": 343308, "section": "7", "name": "gammu-smsd-files", "url": "/docs/linux/man/7-gammu-smsd-files/", "title": "gammu-smsd-files(7)", "description": "gammu-smsd-files – gammu-smsd(1) backend using filesystem as a message storage"}
-{"id": 343309, "section": "7", "name": "gammu-smsd-mysql", "url": "/docs/linux/man/7-gammu-smsd-mysql/", "title": "gammu-smsd-mysql(7)", "description": ""}
-{"id": 343310, "section": "7", "name": "gammu-smsd-pgsql", "url": "/docs/linux/man/7-gammu-smsd-pgsql/", "title": "gammu-smsd-pgsql(7)", "description": ""}
+{"id": 343309, "section": "7", "name": "gammu-smsd-mysql", "url": "/docs/linux/man/7-gammu-smsd-mysql/", "title": "gammu-smsd-mysql(7)", "description": "gammu-smsd-mysql – gammu-smsd(1) backend using MySQL database server as a message storage"}
+{"id": 343310, "section": "7", "name": "gammu-smsd-pgsql", "url": "/docs/linux/man/7-gammu-smsd-pgsql/", "title": "gammu-smsd-pgsql(7)", "description": "gammu-smsd-pgsql – gammu-smsd(1) backend using PostgreSQL database server as a message storage"}
 {"id": 343311, "section": "7", "name": "gammu-smsd-tables", "url": "/docs/linux/man/7-gammu-smsd-tables/", "title": "gammu-smsd-tables(7)", "description": "gammu-smsd-tables – description of tables for database backends of gammu-smsd(1)"}
 {"id": 343312, "section": "7", "name": "ggz", "url": "/docs/linux/man/7-ggz/", "title": "ggz(7)", "description": "ggz – The GGZ Gaming Zone"}
 {"id": 343313, "section": "7", "name": "gitcli", "url": "/docs/linux/man/7-gitcli/", "title": "gitcli(7)", "description": "gitcli – Git command-line interface and conventions"}
@@ -48491,15 +48491,15 @@
 {"id": 343354, "section": "7", "name": "gtk-options", "url": "/docs/linux/man/7-gtk-options/", "title": "gtk-options(7)", "description": "gtk-options – Standard Command Line Options for GTK Programs"}
 {"id": 343355, "section": "7", "name": "guilt", "url": "/docs/linux/man/7-guilt/", "title": "guilt(7)", "description": "guilt – quilt on top of git"}
 {"id": 343356, "section": "7", "name": "gvfs", "url": "/docs/linux/man/7-gvfs/", "title": "gvfs(7)", "description": "gvfs – GIO virtual file system"}
-{"id": 343357, "section": "7", "name": "hfsplus", "url": "/docs/linux/man/7-hfsplus/", "title": "hfsplus(7)", "description": "hfsplus — a set of tools to access HFS+ file systems"}
+{"id": 343357, "section": "7", "name": "hfsplus", "url": "/docs/linux/man/7-hfsplus/", "title": "hfsplus(7)", "description": "hfsplus – a set of tools to access HFS+ file systems"}
 {"id": 343358, "section": "7", "name": "hier", "url": "/docs/linux/man/7-hier/", "title": "hier(7)", "description": "hier – description of the filesystem hierarchy"}
 {"id": 343359, "section": "7", "name": "hostname", "url": "/docs/linux/man/7-hostname/", "title": "hostname(7)", "description": "hostname – hostname resolution description"}
 {"id": 343360, "section": "7", "name": "hwdb", "url": "/docs/linux/man/7-hwdb/", "title": "hwdb(7)", "description": "hwdb – Hardware Database"}
 {"id": 343361, "section": "7", "name": "hwloc", "url": "/docs/linux/man/7-hwloc/", "title": "hwloc(7)", "description": "hwloc – General information about hwloc (\"hardware locality\")."}
-{"id": 343362, "section": "7", "name": "ibacm", "url": "/docs/linux/man/7-ibacm/", "title": "ibacm(7)", "description": ""}
-{"id": 343363, "section": "7", "name": "ibacm_prov", "url": "/docs/linux/man/7-ibacm_prov/", "title": "ibacm_prov(7)", "description": ""}
+{"id": 343362, "section": "7", "name": "ibacm", "url": "/docs/linux/man/7-ibacm/", "title": "ibacm(7)", "description": "ibacm – InfiniBand communication management assistant"}
+{"id": 343363, "section": "7", "name": "ibacm_prov", "url": "/docs/linux/man/7-ibacm_prov/", "title": "ibacm_prov(7)", "description": "ibacm_prov – InfiniBand communication management assistant provider interface"}
 {"id": 343364, "section": "7", "name": "ibus-emoji", "url": "/docs/linux/man/7-ibus-emoji/", "title": "ibus-emoji(7)", "description": "ibus-emoji – Call the IBus emoji utility by IBus Emojier"}
-{"id": 343365, "section": "7", "name": "icecream", "url": "/docs/linux/man/7-icecream/", "title": "icecream(7)", "description": "Icecream – A distributed compile system"}
+{"id": 343365, "section": "7", "name": "icecream", "url": "/docs/linux/man/7-icecream/", "title": "icecream(7)", "description": "icecream – A distributed compile system"}
 {"id": 343366, "section": "7", "name": "icmp", "url": "/docs/linux/man/7-icmp/", "title": "icmp(7)", "description": "icmp – Linux IPv4 ICMP kernel module."}
 {"id": 343367, "section": "7", "name": "initramfs-tools", "url": "/docs/linux/man/7-initramfs-tools/", "title": "initramfs-tools(7)", "description": "initramfs-tools – an introduction to writing scripts for mkinitramfs"}
 {"id": 343368, "section": "7", "name": "inode", "url": "/docs/linux/man/7-inode/", "title": "inode(7)", "description": "inode – file inode information"}
@@ -48614,8 +48614,8 @@
 {"id": 343481, "section": "7", "name": "megatools", "url": "/docs/linux/man/7-megatools/", "title": "megatools(7)", "description": "megatools – Mega.co.nz command line tools"}
 {"id": 343482, "section": "7", "name": "mh-chart", "url": "/docs/linux/man/7-mh-chart/", "title": "mh-chart(7)", "description": "mh-chart – chart of all nmh commands and their options"}
 {"id": 343483, "section": "7", "name": "mh-mime", "url": "/docs/linux/man/7-mh-mime/", "title": "mh-mime(7)", "description": "mh-mime – overview of nmh MIME message composition and display"}
-{"id": 343484, "section": "7", "name": "mimedefang-notify", "url": "/docs/linux/man/7-mimedefang-notify/", "title": "mimedefang-notify(7)", "description": "mimedefang-notify – Conventions used by"}
-{"id": 343485, "section": "7", "name": "mimedefang-protocol", "url": "/docs/linux/man/7-mimedefang-protocol/", "title": "mimedefang-protocol(7)", "description": "mimedefang-protocol – Conventions used by"}
+{"id": 343484, "section": "7", "name": "mimedefang-notify", "url": "/docs/linux/man/7-mimedefang-notify/", "title": "mimedefang-notify(7)", "description": "mimedefang-notify – Conventions used by mimedefang-multiplexor(8) to notify an external program of state changes."}
+{"id": 343485, "section": "7", "name": "mimedefang-protocol", "url": "/docs/linux/man/7-mimedefang-protocol/", "title": "mimedefang-protocol(7)", "description": "mimedefang-protocol – Conventions used by mimedefang(8) to communicate with filter programs."}
 {"id": 343486, "section": "7", "name": "mipv6", "url": "/docs/linux/man/7-mipv6/", "title": "mipv6(7)", "description": "mipv6 – Linux Mobile IPv6 protocol extensions"}
 {"id": 343487, "section": "7", "name": "missing", "url": "/docs/linux/man/7-missing/", "title": "missing(7)", "description": "missing – missing manual pages"}
 {"id": 343488, "section": "7", "name": "mkd-extensions", "url": "/docs/linux/man/7-mkd-extensions/", "title": "mkd-extensions(7)", "description": "mkd-extensions – Extensions to the Markdown text formatting syntax"}
@@ -48660,7 +48660,7 @@
 {"id": 343529, "section": "7", "name": "nptl", "url": "/docs/linux/man/7-nptl/", "title": "nptl(7)", "description": "nptl – Native POSIX Threads Library"}
 {"id": 343530, "section": "7", "name": "nsdb-parameters", "url": "/docs/linux/man/7-nsdb-parameters/", "title": "nsdb-parameters(7)", "description": "nsdb-parameters – NSDB connection parameters"}
 {"id": 343531, "section": "7", "name": "numa", "url": "/docs/linux/man/7-numa/", "title": "numa(7)", "description": "numa – overview of Non-Uniform Memory Architecture"}
-{"id": 343532, "section": "7", "name": "o2cb", "url": "/docs/linux/man/7-o2cb/", "title": "o2cb(7)", "description": "o2cb – Default cluster stack for the OCFS2 file system."}
+{"id": 343532, "section": "7", "name": "o2cb", "url": "/docs/linux/man/7-o2cb/", "title": "o2cb(7)", "description": "o2cb – Default cluster stack of the OCFS2 file system."}
 {"id": 343533, "section": "7", "name": "ocf_heartbeat_aoetarget", "url": "/docs/linux/man/7-ocf_heartbeat_aoetarget/", "title": "ocf_heartbeat_aoetarget(7)", "description": "ocf_heartbeat_AoEtarget – Manages ATA-over-Ethernet (AoE) target exports"}
 {"id": 343534, "section": "7", "name": "ocf_heartbeat_audiblealarm", "url": "/docs/linux/man/7-ocf_heartbeat_audiblealarm/", "title": "ocf_heartbeat_audiblealarm(7)", "description": "ocf_heartbeat_AudibleAlarm – Emits audible beeps at a configurable interval"}
 {"id": 343535, "section": "7", "name": "ocf_heartbeat_ctdb", "url": "/docs/linux/man/7-ocf_heartbeat_ctdb/", "title": "ocf_heartbeat_ctdb(7)", "description": "ocf_heartbeat_CTDB – CTDB Resource Agent"}
@@ -48745,7 +48745,7 @@
 {"id": 343614, "section": "7", "name": "ocf_pacemaker_clustermon", "url": "/docs/linux/man/7-ocf_pacemaker_clustermon/", "title": "ocf_pacemaker_clustermon(7)", "description": "ocf_pacemaker_ClusterMon – Runs crm_mon in the background, recording the cluster status to an HTML file"}
 {"id": 343615, "section": "7", "name": "ocf_pacemaker_dummy", "url": "/docs/linux/man/7-ocf_pacemaker_dummy/", "title": "ocf_pacemaker_dummy(7)", "description": "ocf_pacemaker_Dummy – Example stateless resource agent"}
 {"id": 343616, "section": "7", "name": "ocf_pacemaker_healthcpu", "url": "/docs/linux/man/7-ocf_pacemaker_healthcpu/", "title": "ocf_pacemaker_healthcpu(7)", "description": "ocf_pacemaker_HealthCPU – System health CPU usage"}
-{"id": 343617, "section": "7", "name": "ocf_pacemaker_healthsmart", "url": "/docs/linux/man/7-ocf_pacemaker_healthsmart/", "title": "ocf_pacemaker_healthsmart(7)", "description": ""}
+{"id": 343617, "section": "7", "name": "ocf_pacemaker_healthsmart", "url": "/docs/linux/man/7-ocf_pacemaker_healthsmart/", "title": "ocf_pacemaker_healthsmart(7)", "description": "ocf_pacemaker_HealthSMART – SMART health status"}
 {"id": 343618, "section": "7", "name": "ocf_pacemaker_stateful", "url": "/docs/linux/man/7-ocf_pacemaker_stateful/", "title": "ocf_pacemaker_stateful(7)", "description": "ocf_pacemaker_Stateful – Example stateful resource agent"}
 {"id": 343619, "section": "7", "name": "ocf_pacemaker_sysinfo", "url": "/docs/linux/man/7-ocf_pacemaker_sysinfo/", "title": "ocf_pacemaker_sysinfo(7)", "description": "ocf_pacemaker_SysInfo – SysInfo resource agent"}
 {"id": 343620, "section": "7", "name": "ocf_pacemaker_systemhealth", "url": "/docs/linux/man/7-ocf_pacemaker_systemhealth/", "title": "ocf_pacemaker_systemhealth(7)", "description": "ocf_pacemaker_SystemHealth – SystemHealth resource agent"}
@@ -48757,7 +48757,7 @@
 {"id": 343626, "section": "7", "name": "opencryptoki", "url": "/docs/linux/man/7-opencryptoki/", "title": "opencryptoki(7)", "description": "openCryptoki – A PKCS#11 implementation."}
 {"id": 343627, "section": "7", "name": "opendnssec", "url": "/docs/linux/man/7-opendnssec/", "title": "opendnssec(7)", "description": "OpenDNSSEC – making DNSSEC easy for DNS administrators"}
 {"id": 343628, "section": "7", "name": "openhpi", "url": "/docs/linux/man/7-openhpi/", "title": "openhpi(7)", "description": "openhpi – an implementation of the SA Forum's Hardware Platform Interface"}
-{"id": 343629, "section": "7", "name": "openipmi_conparms", "url": "/docs/linux/man/7-openipmi_conparms/", "title": "openipmi_conparms(7)", "description": "openipmi_cmdparms – Connection parameters for OpenIPMI"}
+{"id": 343629, "section": "7", "name": "openipmi_conparms", "url": "/docs/linux/man/7-openipmi_conparms/", "title": "openipmi_conparms(7)", "description": "openipmi_cmdparms – Connection parmeters for OpenIPMI"}
 {"id": 343630, "section": "7", "name": "operator", "url": "/docs/linux/man/7-operator/", "title": "operator(7)", "description": "operator – C operator precedence and order of evaluation"}
 {"id": 343631, "section": "7", "name": "org-debian-apt", "url": "/docs/linux/man/7-org-debian-apt/", "title": "org-debian-apt(7)", "description": "org.debian.apt – the main interface of aptdaemon"}
 {"id": 343632, "section": "7", "name": "org-debian-apt-transaction", "url": "/docs/linux/man/7-org-debian-apt-transaction/", "title": "org-debian-apt-transaction(7)", "description": "org.debian.apt.transaction – the main interface of an aptdaemon transaction"}
@@ -48860,7 +48860,7 @@
 {"id": 343742, "section": "7", "name": "sd-daemon", "url": "/docs/linux/man/7-sd-daemon/", "title": "sd-daemon(7)", "description": "sd-daemon – Reference implementation of APIs for new-style daemons"}
 {"id": 343743, "section": "7", "name": "sd-login", "url": "/docs/linux/man/7-sd-login/", "title": "sd-login(7)", "description": "sd-login – APIs for tracking logins"}
 {"id": 343744, "section": "7", "name": "sd-readahead", "url": "/docs/linux/man/7-sd-readahead/", "title": "sd-readahead(7)", "description": "sd-readahead – Reference implementation of APIs for controlling boot-time read-ahead"}
-{"id": 343745, "section": "7", "name": "security", "url": "/docs/linux/man/7-security/", "title": "security(7)", "description": "Xsecurity – X display access control"}
+{"id": 343745, "section": "7", "name": "security", "url": "/docs/linux/man/7-security/", "title": "security(7)", "description": "security – introduction to security under FreeBSD"}
 {"id": 343748, "section": "7", "name": "sem_overview", "url": "/docs/linux/man/7-sem_overview/", "title": "sem_overview(7)", "description": "sem_overview – overview of POSIX semaphores"}
 {"id": 343749, "section": "7", "name": "semver", "url": "/docs/linux/man/7-semver/", "title": "semver(7)", "description": "semver – The semantic versioner for npm"}
 {"id": 343750, "section": "7", "name": "session-end", "url": "/docs/linux/man/7-session-end/", "title": "session-end(7)", "description": "session-end – event signalling session shutdown"}
@@ -48918,7 +48918,7 @@
 {"id": 343812, "section": "7", "name": "tuned-profiles-compat", "url": "/docs/linux/man/7-tuned-profiles-compat/", "title": "tuned-profiles-compat(7)", "description": "tuned-profiles-compat – description of profiles provided for backward compatibility"}
 {"id": 343813, "section": "7", "name": "tuned-profiles-oracle", "url": "/docs/linux/man/7-tuned-profiles-oracle/", "title": "tuned-profiles-oracle(7)", "description": "tuned-profiles-oracle – description of profiles provided for the Oracle"}
 {"id": 343814, "section": "7", "name": "tuned-profiles-origin-node", "url": "/docs/linux/man/7-tuned-profiles-origin-node/", "title": "tuned-profiles-origin-node(7)", "description": "tuned-profiles-origin-node – description of profiles provided for OpenShift"}
-{"id": 343815, "section": "7", "name": "tuned-profiles", "url": "/docs/linux/man/7-tuned-profiles/", "title": "tuned-profiles(7)", "description": "tuned-profiles – description of basic tuned profiles"}
+{"id": 343815, "section": "7", "name": "tuned-profiles", "url": "/docs/linux/man/7-tuned-profiles/", "title": "tuned-profiles(7)", "description": "tuned-profiles – description of basic TuneD profiles"}
 {"id": 343816, "section": "7", "name": "udev", "url": "/docs/linux/man/7-udev/", "title": "udev(7)", "description": "udev – Dynamic device management"}
 {"id": 343817, "section": "7", "name": "udisks", "url": "/docs/linux/man/7-udisks/", "title": "udisks(7)", "description": "udisks – Storage Management"}
 {"id": 343818, "section": "7", "name": "udp", "url": "/docs/linux/man/7-udp/", "title": "udp(7)", "description": "udp – User Datagram Protocol for IPv4"}
@@ -49048,7 +49048,7 @@
 {"id": 343947, "section": "8", "name": "aide_selinux", "url": "/docs/linux/man/8-aide_selinux/", "title": "aide_selinux(8)", "description": "aide_selinux – Security Enhanced Linux Policy for the aide processes"}
 {"id": 343948, "section": "8", "name": "airbase-ng", "url": "/docs/linux/man/8-airbase-ng/", "title": "airbase-ng(8)", "description": "airbase-ng – multi-purpose tool aimed at attacking clients as opposed to the Access Point (AP) itself"}
 {"id": 343949, "section": "8", "name": "aireplay-ng", "url": "/docs/linux/man/8-aireplay-ng/", "title": "aireplay-ng(8)", "description": "aireplay-ng – inject packets into a wireless network to generate traffic"}
-{"id": 343950, "section": "8", "name": "airmon-ng", "url": "/docs/linux/man/8-airmon-ng/", "title": "airmon-ng(8)", "description": "airmon-ng – bash script designed to turn wireless cards into monitor mode."}
+{"id": 343950, "section": "8", "name": "airmon-ng", "url": "/docs/linux/man/8-airmon-ng/", "title": "airmon-ng(8)", "description": "airmon-ng – POSIX sh script designed to turn wireless cards into monitor mode."}
 {"id": 343951, "section": "8", "name": "airodump-ng-oui-update", "url": "/docs/linux/man/8-airodump-ng-oui-update/", "title": "airodump-ng-oui-update(8)", "description": "airodump-ng-oui-updater – IEEE oui list updater for airodump-ng"}
 {"id": 343952, "section": "8", "name": "airodump-ng", "url": "/docs/linux/man/8-airodump-ng/", "title": "airodump-ng(8)", "description": "airodump-ng – a wireless packet capture tool for aircrack-ng"}
 {"id": 343953, "section": "8", "name": "airserv-ng", "url": "/docs/linux/man/8-airserv-ng/", "title": "airserv-ng(8)", "description": "airserv-ng – a wireless card server"}
@@ -49193,7 +49193,7 @@
 {"id": 344092, "section": "8", "name": "asterisk_selinux", "url": "/docs/linux/man/8-asterisk_selinux/", "title": "asterisk_selinux(8)", "description": "asterisk_selinux – Security Enhanced Linux Policy for the asterisk processes"}
 {"id": 344093, "section": "8", "name": "astgenkey", "url": "/docs/linux/man/8-astgenkey/", "title": "astgenkey(8)", "description": "astgenkey — generates keys for for Asterisk IAX2 RSA authentication"}
 {"id": 344094, "section": "8", "name": "astraceroute", "url": "/docs/linux/man/8-astraceroute/", "title": "astraceroute(8)", "description": "astraceroute – autonomous system trace route utility"}
-{"id": 344095, "section": "8", "name": "atalkd", "url": "/docs/linux/man/8-atalkd/", "title": "atalkd(8)", "description": "atalkd – AppleTalk RTMP, NBP, ZIP, and AEP manager"}
+{"id": 344095, "section": "8", "name": "atalkd", "url": "/docs/linux/man/8-atalkd/", "title": "atalkd(8)", "description": "atalkd – userland AppleTalk network manager daemon"}
 {"id": 344096, "section": "8", "name": "atd", "url": "/docs/linux/man/8-atd/", "title": "atd(8)", "description": "atd – run jobs queued for later execution"}
 {"id": 344097, "section": "8", "name": "ath_info", "url": "/docs/linux/man/8-ath_info/", "title": "ath_info(8)", "description": "ath_info – print module version info, write some eeprom fields"}
 {"id": 344098, "section": "8", "name": "atmaddr", "url": "/docs/linux/man/8-atmaddr/", "title": "atmaddr(8)", "description": "atmaddr – list and maintain local ATM addresses"}
