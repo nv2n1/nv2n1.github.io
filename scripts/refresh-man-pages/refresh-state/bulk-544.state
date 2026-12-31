@@ -1,4 +1,4 @@
-# bulk-544.state - 49 changed (49 updated, 0 added, 7547 lines)
+# bulk-544.state - 48 changed (48 updated, 0 added, 6776 lines)
 1:dvgrab
 1:dvigif
 1:dvipng
@@ -45,6 +45,5 @@
 1:exempi
 1:exfalso
 1:exiftran
-1:exiv2
 1:extconv
 1:extract_a52

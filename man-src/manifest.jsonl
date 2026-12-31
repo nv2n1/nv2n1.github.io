@@ -3155,7 +3155,7 @@
 {"id": 294165, "section": "1", "name": "exiftool", "url": "/docs/linux/man/1-exiftool/", "title": "exiftool(1)", "description": "exiftool – Read and write meta information in files"}
 {"id": 294166, "section": "1", "name": "exiftran", "url": "/docs/linux/man/1-exiftran/", "title": "exiftran(1)", "description": "exiftran – transform digital camera jpeg images"}
 {"id": 294167, "section": "1", "name": "exit", "url": "/docs/linux/man/1-exit/", "title": "exit(1)", "description": "exit – cause the shell to exit"}
-{"id": 294168, "section": "1", "name": "exiv2", "url": "/docs/linux/man/1-exiv2/", "title": "exiv2(1)", "description": "The Exiv2 manpage is available online."}
+{"id": 294168, "section": "1", "name": "exiv2", "url": "/docs/linux/man/1-exiv2/", "title": "exiv2(1)", "description": "exiv2 – Image metadata manipulation tool"}
 {"id": 294169, "section": "1", "name": "exo-csource", "url": "/docs/linux/man/1-exo-csource/", "title": "exo-csource(1)", "description": "exo-csource – C code generation utility for arbitrary data"}
 {"id": 294170, "section": "1", "name": "exo-desktop-item-edit", "url": "/docs/linux/man/1-exo-desktop-item-edit/", "title": "exo-desktop-item-edit(1)", "description": "exo-desktop-item-edit – Edit freedesktop.org .desktop files"}
 {"id": 294171, "section": "1", "name": "exo-open", "url": "/docs/linux/man/1-exo-open/", "title": "exo-open(1)", "description": "exo-open – Open URLs and launch preferred applications"}
