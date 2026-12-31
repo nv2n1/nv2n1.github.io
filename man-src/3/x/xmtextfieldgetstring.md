@@ -4,21 +4,18 @@ name: "xmtextfieldgetstring"
 section: "3"
 letter: "x"
 url: "/docs/linux/man/3-xmtextfieldgetstring/"
-description: "XmTextFieldGetString — A TextField function that accesses the string value"
+description: "XmTextFieldGetString – A TextField function that accesses the string value \"XmTextFieldGetString\" \"TextField functions\" \"XmTextFieldGetString\""
 ---
 
-<p><code>XmTextFieldGetString</code> &#8212; A TextField function that accesses the string value</p>
-<h2>Synopsis</h2>
-<pre>#include &lt;Xm/TextF.h&gt;
-<code>char * XmTextFieldGetString</code>(
-<code>Widget widget</code>);</pre>
-<h2>Description</h2>
-<p><code>XmTextFieldGetString</code> accesses the string value of the TextField widget. The application is responsible for freeing the storage associated with the string by calling <code>XtFree</code>.</p>
-<dl COMPACT>
-<dt><i>widget</i></dt>
-<dd>Specifies the TextField widget ID</dd></dl>
-<p> For a complete definition of TextField and its associated resources, see <code><a href="/docs/linux/man/3-xmtextfield/">XmTextField</a></code>(3).</p>
-<h2>Return</h2>
-<p>Returns a character pointer to the string value of the TextField widget. This returned value is a copy of the value of the <code>XmNvalue</code> resource. Returns an empty string if the length of the TextField widget&#8217;s string is 0 (zero).</p>
-<h2>Related</h2>
-<p><code><a href="/docs/linux/man/3-xmtextfield/">XmTextField</a></code>(3) and <code><a href="/docs/linux/man/3-xmtextfieldgetstringwcs/">XmTextFieldGetStringWcs</a></code>(3).</p>
+<p><b>XmTextFieldGetString</b> – A TextField function that accesses the string value &quot;XmTextFieldGetString&quot; &quot;TextField functions&quot; &quot;XmTextFieldGetString&quot;</p> <h2>SYNOPSIS</h2>
+<pre><code>#include &lt;Xm/TextF.h&gt;
+char * XmTextFieldGetString(
+Widget widget);</code></pre><h2>DESCRIPTION</h2>
+<p><b>XmTextFieldGetString</b> accesses the string value of the TextField widget. The application is responsible for freeing the storage associated with the string by calling <b>XtFree</b>.</p>
+<dl> 
+<dt><i>widget</i></dt> 
+<dd>Specifies the TextField widget ID</dd>
+</dl>
+<p>For a complete definition of TextField and its associated resources, see <b><a href="/docs/linux/man/3-xmtextfield/">XmTextField</a></b>(3).</p> <h2>RETURN</h2>
+<p>Returns a character pointer to the string value of the TextField widget. This returned value is a copy of the value of the <b>XmNvalue</b> resource. Returns an empty string if the length of the TextField widget's string is 0 (zero).</p> <h2>RELATED</h2>
+<p><b><a href="/docs/linux/man/3-xmtextfield/">XmTextField</a></b>(3) and <b><a href="/docs/linux/man/3-xmtextfieldgetstringwcs/">XmTextFieldGetStringWcs</a></b>(3).</p>

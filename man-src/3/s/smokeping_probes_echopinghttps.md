@@ -4,20 +4,19 @@ name: "smokeping_probes_echopinghttps"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-smokeping_probes_echopinghttps/"
-description: "Smokeping::probes::EchoPingHttps - an echoping (1) probe for SmokePing"
+description: "Smokeping::probes::EchoPingHttps – an echoping(1) probe for SmokePing"
 ---
 
-Smokeping::probes::EchoPingHttps - an 
-
-<a HREF="/docs/linux/man/1-echoping/">echoping</a>(1) probe for SmokePing
-<h2>Overview</h2>Measures HTTPS (HTTP over SSL) roundtrip times (web servers and caches) for SmokePing.
-<h2>Synopsis</h2><pre> *** Probes ***
+<p>Smokeping::probes::EchoPingHttps – an <a href="/docs/linux/man/1-echoping/">echoping</a>(1) probe for SmokePing</p> <h2>OVERVIEW</h2>
+<p>Measures HTTPS (HTTP over SSL) roundtrip times (web servers and caches) for SmokePing.</p> <h2>SYNOPSIS</h2>
+<pre><code> *** Probes ***
  +EchoPingHttps
  binary = /usr/bin/echoping
  forks = 5
  offset = 50%
  step = 300
  # The following variables can be overridden in each target section
+ /^influx_.+/ = influx_location = In the basement
  accept_redirects = yes
  extraopts = -some-letter-the-author-did-not-think-of
  ignore_cache = yes
@@ -38,6 +37,7 @@ Smokeping::probes::EchoPingHttps - an
  + mytarget
  # probe = EchoPingHttps # if the default probe is something else
  host = my.host
+ /^influx_.+/ = influx_location = In the basement
  accept_redirects = yes
  extraopts = -some-letter-the-author-did-not-think-of
  ignore_cache = yes
@@ -50,64 +50,50 @@ Smokeping::probes::EchoPingHttps - an
  timeout = 20
  tos = 0xa0
  url = /
- waittime = 1</pre><h2>Description</h2>As <i>EchoPingHttp</i>(3pm), but SSL-enabled.
-<h2>Variables</h2>Supported probe-specific variables:
-<dl COMPACT><dt>binary
-</dt><dd>The location of your echoping binary. 
- Default value: /usr/bin/echoping
-</dd><dt>forks
-</dt><dd>Run this many concurrent processes at maximum 
- Example value: 5 
- Default value: 5
-</dd><dt>offset
-</dt><dd>If you run many probes concurrently you may want to prevent them from hitting your network all at the same time. Using the probe-specific offset parameter you can change the point in time when each probe will be run. Offset is specified in % of total interval, or alternatively as 'random', and the offset from the 'General' section is used if nothing is specified here. Note that this does NOT influence the rrds itself, it is just a matter of when data acqusition is initiated. (This variable is only applicable if the variable 'concurrentprobes' is set in the 'General' section.) 
- Example value: 50%
-</dd><dt>step
-</dt><dd>Duration of the base interval that this probe should use, if different from the one specified in the 'Database' section. Note that the step in the RRD files is fixed when they are originally generated, and if you change the step parameter afterwards, you'll have to delete the old RRD files or somehow convert them. (This variable is only applicable if the variable 'concurrentprobes' is set in the 'General' section.) 
- Example value: 300</dd></dl>
- 
-
- Supported target-specific variables:
-<dl COMPACT><dt>accept_redirects
-</dt><dd>The <i><a HREF="/docs/linux/man/1-echoping/">echoping</a></i>(1) ``-R'' option: Accept HTTP  status codes 3xx (redirections) as normal responses instead of treating them as errors. Note that this option is only available starting with Echoping 6. 
- Enabled if the value is anything other than 'no' or '0'. 
- Example value: yes
-</dd><dt>extraopts
-</dt><dd>Any extra options specified here will be passed unmodified to <i><a HREF="/docs/linux/man/1-echoping/">echoping</a></i>(1). 
- Example value: -some-letter-the-author-did-not-think-of
-</dd><dt>ignore_cache
-</dt><dd>The <i><a HREF="/docs/linux/man/1-echoping/">echoping</a></i>(1) ``-A'' option: force the proxy to ignore the cache. Enabled if the value is anything other than 'no' or '0'. 
- Example value: yes
-</dd><dt>ipversion
-</dt><dd>The IP protocol used. Possible values are ``4'' and ``6''. Passed to <i><a HREF="/docs/linux/man/1-echoping/">echoping</a></i>(1) as the ``-4'' or ``-6'' options. 
- Example value: 4
-</dd><dt>pings
-</dt><dd>How many pings should be sent to each target, if different from the global value specified in the Database section. Note that the number of pings in the RRD files is fixed when they are originally generated, and if you change this parameter afterwards, you'll have to delete the old RRD files or somehow convert them. 
- Example value: 5
-</dd><dt>port
-</dt><dd>The TCP port to use. 
- Example value: 80
-</dd><dt>priority
-</dt><dd>The ``-p'' <i><a HREF="/docs/linux/man/1-echoping/">echoping</a></i>(1) option. 
- Example value: 6
-</dd><dt>prot
-</dt><dd>Example value: 3443 
- Default value: 443
-</dd><dt>revalidate_data
-</dt><dd>The <i><a HREF="/docs/linux/man/1-echoping/">echoping</a></i>(1) ``-a'' option: force the proxy to revalidate data with original server. Enabled if the value is anything other than 'no' or '0'. 
- Example value: no
-</dd><dt>timeout
-</dt><dd>The ``-t'' <i><a HREF="/docs/linux/man/1-echoping/">echoping</a></i>(1) option. 
- Example value: 20 
- Default value: 10
-</dd><dt>tos
-</dt><dd>The ``-P'' <i><a HREF="/docs/linux/man/1-echoping/">echoping</a></i>(1) option. 
- Example value: 0xa0
-</dd><dt>url
-</dt><dd>The URL to be requested from the web server or cache. Can be either relative (/...) for web servers or absolute (<a rel="nofollow" HREF="http://...)">http://...)</a> for caches. 
- Default value: /
-</dd><dt>waittime
-</dt><dd>The ``-w'' <i><a HREF="/docs/linux/man/1-echoping/">echoping</a></i>(1) option. 
- Example value: 1</dd></dl><h2>Authors</h2>Niko Tyni &lt;ntyni [at] iki.fi&gt;
-<h2>Notes</h2>You should consider setting a lower value for the <tt>&quot;pings&quot;</tt> variable than the default 20, as repetitive URL fetching may be quite heavy on the server.
-<h2>See Also</h2>Smokeping::probes::EchoPingHttp
+ waittime = 1</code></pre><h2>DESCRIPTION</h2>
+<p>As <b>EchoPingHttp</b>(3pm), but SSL-enabled.</p> <h2>VARIABLES</h2>
+<p>Supported probe-specific variables:</p>
+<dl> 
+<dt>binary</dt> 
+<dd>The location of your echoping binary. <p>Default value: /usr/bin/echoping</p> </dd> 
+<dt>forks</dt> 
+<dd>Run this many concurrent processes at maximum <p>Example value: 5</p> <p>Default value: 5</p> </dd> 
+<dt>offset</dt> 
+<dd>If you run many probes concurrently you may want to prevent them from hitting your network all at the same time. Using the probe-specific offset parameter you can change the point in time when each probe will be run. Offset is specified in % of total interval, or alternatively as 'random', and the offset from the 'General' section is used if nothing is specified here. Note that this does NOT influence the rrds itself, it is just a matter of when data acquisition is initiated. (This variable is only applicable if the variable 'concurrentprobes' is set in the 'General' section.) <p>Example value: 50%</p> </dd> 
+<dt>step</dt> 
+<dd>Duration of the base interval that this probe should use, if different from the one specified in the 'Database' section. Note that the step in the RRD files is fixed when they are originally generated, and if you change the step parameter afterwards, you'll have to delete the old RRD files or somehow convert them. (This variable is only applicable if the variable 'concurrentprobes' is set in the 'General' section.) <p>Example value: 300</p> </dd>
+</dl>
+<p>Supported target-specific variables:</p>
+<dl> 
+<dt>/^influx_.+/</dt> 
+<dd>This is a tag that will be sent to influxdb and has no impact on the probe measurement. The tag name will be sent without the &quot;influx_&quot; prefix, which will be replaced with &quot;tag_&quot; instead. Tags can be used for filtering. <p>Example value: influx_location = In the basement</p> </dd> 
+<dt>accept_redirects</dt> 
+<dd>The <b><a href="/docs/linux/man/1-echoping/">echoping</a></b>(1) &quot;-R&quot; option: Accept HTTP status codes 3xx (redirections) as normal responses instead of treating them as errors. Note that this option is only available starting with Echoping 6. <p>Enabled if the value is anything other than 'no' or '0'.</p> <p>Example value: yes</p> </dd> 
+<dt>extraopts</dt> 
+<dd>Any extra options specified here will be passed unmodified to <b><a href="/docs/linux/man/1-echoping/">echoping</a></b>(1). <p>Example value: -some-letter-the-author-did-not-think-of</p> </dd> 
+<dt>ignore_cache</dt> 
+<dd>The <b><a href="/docs/linux/man/1-echoping/">echoping</a></b>(1) &quot;-A&quot; option: force the proxy to ignore the cache. Enabled if the value is anything other than 'no' or '0'. <p>Example value: yes</p> </dd> 
+<dt>ipversion</dt> 
+<dd>The IP protocol used. Possible values are &quot;4&quot; and &quot;6&quot;. Passed to <b><a href="/docs/linux/man/1-echoping/">echoping</a></b>(1) as the &quot;-4&quot; or &quot;-6&quot; options. <p>Example value: 4</p> </dd> 
+<dt>pings</dt> 
+<dd>How many pings should be sent to each target, if different from the global value specified in the Database section. Note that the number of pings in the RRD files is fixed when they are originally generated, and if you change this parameter afterwards, you'll have to delete the old RRD files or somehow convert them. <p>Example value: 5</p> </dd> 
+<dt>port</dt> 
+<dd>The TCP port to use. <p>Example value: 80</p> </dd> 
+<dt>priority</dt> 
+<dd>The &quot;-p&quot; <b><a href="/docs/linux/man/1-echoping/">echoping</a></b>(1) option. <p>Example value: 6</p> </dd> 
+<dt>prot</dt> 
+<dd>Example value: 3443 <p>Default value: 443</p> </dd> 
+<dt>revalidate_data</dt> 
+<dd>The <b><a href="/docs/linux/man/1-echoping/">echoping</a></b>(1) &quot;-a&quot; option: force the proxy to revalidate data with original server. Enabled if the value is anything other than 'no' or '0'. <p>Example value: no</p> </dd> 
+<dt>timeout</dt> 
+<dd>The &quot;-t&quot; <b><a href="/docs/linux/man/1-echoping/">echoping</a></b>(1) option. <p>Example value: 20</p> <p>Default value: 10</p> </dd> 
+<dt>tos</dt> 
+<dd>The &quot;-P&quot; <b><a href="/docs/linux/man/1-echoping/">echoping</a></b>(1) option. <p>Example value: 0xa0</p> </dd> 
+<dt>url</dt> 
+<dd>The URL to be requested from the web server or cache. Can be either relative (/...) for web servers or absolute (http://...) for caches. <p>Default value: /</p> </dd> 
+<dt>waittime</dt> 
+<dd>The &quot;-w&quot; <b><a href="/docs/linux/man/1-echoping/">echoping</a></b>(1) option. <p>Example value: 1</p> </dd>
+</dl> <h2>AUTHORS</h2>
+<p>Niko Tyni &lt;ntyni@iki.fi&gt;</p> <h2>NOTES</h2>
+<p>You should consider setting a lower value for the &quot;pings&quot; variable than the default 20, as repetitive URL fetching may be quite heavy on the server.</p> <h2>SEE ALSO</h2>
+<p>Smokeping::probes::EchoPingHttp</p>
