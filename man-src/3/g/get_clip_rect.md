@@ -8,11 +8,9 @@ url: "/docs/linux/man/3-get_clip_rect/"
 description: "get_clip_rect – Returns the clipping rectangle of a bitmap. Allegro game programming library."
 ---
 
-<p> get_clip_rect &#8211; Returns the clipping rectangle of a bitmap. Allegro game programming library.</p>
-<h2>SYNOPSIS</h2>
-<p> <code>#include &lt;<a href="file:/usr/include/allegro.h">allegro.h</a>&gt;</code> </p>
-<p> <code>void get_clip_rect(BITMAP *bitmap, int *x1, int *y1, int *x2, int *y2);</code></p>
-<h2>DESCRIPTION</h2>
-<p> Returns the clipping rectangle for the specified bitmap. </p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/3-set_clip_rect/">set_clip_rect</a></code>(3), <code><a href="/docs/linux/man/3-add_clip_rect/">add_clip_rect</a></code>(3), <code><a href="/docs/linux/man/3-set_clip_state/">set_clip_state</a></code>(3), <code><a href="/docs/linux/man/3-get_clip_state/">get_clip_state</a></code>(3) </p>
+<p>get_clip_rect – Returns the clipping rectangle of a bitmap. Allegro game programming library.</p> <h2>SYNOPSIS</h2>
+<pre><code>#include &lt;allegro.h&gt;
+void get_clip_rect(BITMAP *bitmap, int *x1, int *y1, int *x2, int *y2);</code></pre><h2>DESCRIPTION</h2>
+<p>Returns the clipping rectangle for the specified bitmap.</p>
+ <h2>SEE ALSO</h2>
+<p><b>set_clip_rect</b>(3alleg4), <b>add_clip_rect</b>(3alleg4), <b>set_clip_state</b>(3alleg4), <b>get_clip_state</b>(3alleg4)</p>

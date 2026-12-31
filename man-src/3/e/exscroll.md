@@ -8,11 +8,8 @@ url: "/docs/linux/man/3-exscroll/"
 description: "exscroll – Mode-X hardware scrolling and split screens. Allegro game programming library."
 ---
 
-<p> exscroll &#8211; Mode-X hardware scrolling and split screens. Allegro game programming library.</p>
-<h2>SYNOPSIS</h2>
-<p> <code>#include &lt;<a href="file:/usr/include/allegro.h">allegro.h</a>&gt;</code> </p>
-<p> <code>Example exscroll</code></p>
-<h2>DESCRIPTION</h2>
-<p> This program demonstrates how to use hardware scrolling. The scrolling should work on anything that supports virtual screens larger than the physical screen. </p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/3-bitmap/">BITMAP</a></code>(3), <code><a href="/docs/linux/man/3-end_of_main/">END_OF_MAIN</a></code>(3), <code><a href="/docs/linux/man/3-rgb/">RGB</a></code>(3), <code><a href="/docs/linux/man/3-screen_h/">SCREEN_H</a></code>(3), <code><a href="/docs/linux/man/3-screen_w/">SCREEN_W</a></code>(3), <code><a href="/docs/linux/man/3-acquire_bitmap/">acquire_bitmap</a></code>(3), <code>allegro_init</code>(3), <code><a href="/docs/linux/man/3-allegro_message/">allegro_message</a></code>(3), <code><a href="/docs/linux/man/3-clear_keybuf/">clear_keybuf</a></code>(3), <code><a href="/docs/linux/man/3-create_sub_bitmap/">create_sub_bitmap</a></code>(3), <code><a href="/docs/linux/man/3-desktop_palette/">desktop_palette</a></code>(3), <code><a href="/docs/linux/man/3-destroy_bitmap/">destroy_bitmap</a></code>(3), <code>install_keyboard</code>(3), <code><a href="/docs/linux/man/3-keypressed/">keypressed</a></code>(3), <code><a href="/docs/linux/man/3-rectfill/">rectfill</a></code>(3), <code><a href="/docs/linux/man/3-release_bitmap/">release_bitmap</a></code>(3), <code><a href="/docs/linux/man/3-screen/">screen</a></code>(3), <code><a href="/docs/linux/man/3-scroll_screen/">scroll_screen</a></code>(3), <code><a href="/docs/linux/man/3-set_color/">set_color</a></code>(3), <code><a href="/docs/linux/man/3-set_gfx_mode/">set_gfx_mode</a></code>(3), <code><a href="/docs/linux/man/3-set_palette/">set_palette</a></code>(3), <code><a href="/docs/linux/man/3-vline/">vline</a></code>(3) </p>
+<p>exscroll – Mode-X hardware scrolling and split screens. Allegro game programming library.</p> <h2>SYNOPSIS</h2>
+<pre><code>#include &lt;allegro.h&gt;</code></pre><p>Example exscroll</p><h2>DESCRIPTION</h2>
+<p>This program demonstrates how to use hardware scrolling. The scrolling should work on anything that supports virtual screens larger than the physical screen.</p>
+ <h2>SEE ALSO</h2>
+<p><b>BITMAP</b>(3alleg4), <b>END_OF_MAIN</b>(3alleg4), <b>RGB</b>(3alleg4), <b>SCREEN_H</b>(3alleg4), <b>SCREEN_W</b>(3alleg4), <b>acquire_bitmap</b>(3alleg4), <b>allegro_init</b>(3alleg4), <b>allegro_message</b>(3alleg4), <b>clear_keybuf</b>(3alleg4), <b>create_sub_bitmap</b>(3alleg4), <b>desktop_palette</b>(3alleg4), <b>destroy_bitmap</b>(3alleg4), <b>install_keyboard</b>(3alleg4), <b>keypressed</b>(3alleg4), <b>rectfill</b>(3alleg4), <b>release_bitmap</b>(3alleg4), <b>rest</b>(3alleg4), <b>screen</b>(3alleg4), <b>scroll_screen</b>(3alleg4), <b>set_color</b>(3alleg4), <b>set_gfx_mode</b>(3alleg4), <b>set_palette</b>(3alleg4), <b>vline</b>(3alleg4)</p>
