@@ -5,225 +5,93 @@ name: "nfcapd"
 section: "1"
 letter: "n"
 url: "/docs/linux/man/1-nfcapd/"
-description: "nfcapd – netflow capture daemon"
+description: "nfcapd – flow collector for netflow version v1, v5/v7 v9 and ipfix"
 ---
 
-<p> nfcapd &#8211; netflow capture daemon</p>
-<h2>SYNOPSIS</h2>
-<dl>
-<dt> <code>nfcapd [options]</code></dt></dl>
-<h2>DESCRIPTION</h2>
-<p> <code>nfcapd</code></p>
-<dd>is the netflow capture daemon of the nfdump tools. It reads netflow data from the network and stores it into files. The output file is automatically rotated and renamed every n minutes &#8211; typically 5 min &#8211; according the timestamp YYYYMMddhhmm of the interval e.g. nfcapd.201107110845 contains the data from July 11th 2011 08:45 onward. </dd>
-<p> Netflow version v1, v5, v7 and v9 and IPFIX are transparently supported. </p>
-<p> Extensions: nfcapd supports a large number of v9 tags. In order to optimise disk space and performance, v9 tags are grouped into a number of extensions which may or may not be stored into the data file. Therefore the v9 templates configured on the exporter may be tuned according the collector. Only those tags common to both are stored into the data files. </p>
-<p> Sampling: By default, the sampling rate is set to 1 (unsampled) or to any given value specified by the -s cmd line option. If sampling information is found in the netflow stream, it overwrites the default value. Sampling is automatically recognised when announced in v9 option templates (tags #34, #35 or #48, #49, #50 ) or in the unofficial v5 header hack. Note: Not all platforms (or IOS/JunOS versions) support exporting sampling information in netflow data, even if sampling is configured. The number of bytes/packets in each netflow record is automatically multiplied by the sampling rate. The total number of flows is not changed as this is not accurate enough. (Small flows versus large flows) If the default sampling rate given by -s is negative, this will hard overwrite any device specific announced sampling rates. </p>
-<p> NSEL/ASA Support: nfcapd can be compiled with NSEL/ASA support included. See notes on NSEL/ASA </p>
-<p> NEL (NAT Event logging): nfcapd can be compiled with CISCO NEL support included. See notes on NEL. </p>
-<h2>OPTIONS</h2>
-<dl>
-<dt><code>-p </code><i>portnum</i></dt>
-<dd> Specifies the port number to listen. Default port is 9995</dd>
-<dt><code>-b </code><i>bindhost</i></dt>
-<dd> Specifies the hostname/IPv4/IPv6 address to bind for listening. This can be an IP address or a hostname, resolving to an IP address attached to an interface. Defaults to any available IPv4 interface, if not specified.</dd>
-<dt><code>-4</code></dt>
-<dd> Forces nfcapd to listen on IPv4 addresses only. Can be used together with -b if a hostname has an IPv4 and IPv6 address record.</dd>
-<dt><code>-6</code></dt>
-<dd> Forces nfcapd to listen on IPv6 addresses only. Can be used together with -b if a hostname has an IPv4 and IPv6 address record. Depending on the socket implementation -6 also accepts IPv4 data.</dd>
-<dt><code>-J </code><i>MulticastGroup</i></dt>
-<dd> Join the specified IPv4 or IPv6 multicast group for listening.</dd>
-<dt><code>-R </code><i>host[/port}</i></dt>
-<dd> Enable packet repeater. Send all incoming packets to another <i>host</i> and <i>port</i>. <i>host</i> is either a valid IPv4/IPv6 address, or a valid symbolic hostname, which resolves to a IPv6 or IPv4 address. <i>port</i> may be ommited and defaults to port 9995. Note: Due to IPv4/IPv6 accepted addresses the port separator is &#8216;/&#8217;.</dd>
-<dt><code>-I </code><i>IdentString ( capital letter i )</i></dt>
-<dd> Specifies an ident string, which describes the source e.g. the name of the router. This string is put into the stat record to identify the source. Default is &#8216;none&#8217;. This is for compatibility with nfdump 1.5.x and used to specify a single netflow source. See <i>-n</dd>
-<dt></i><code>-l </code><i>base_directory ( letter ell )</i></dt>
-<dd> Specifies the base directory to store the output files. If a sub hierarchy is specified with -S the final directory is concatenated to <i>base_directory/sub_hierarchy</i>. This is for compatibility with nfdump 1.5.x and used to specify a single netflow source. See <i>-n</dd>
-<dt></i><code>-n </code><i>&lt;Ident,IP,base_directory&gt;</i></dt>
-<dd> Configures a netflow source named <i>Ident</i> and identified by source IP address <i>IP</i>. The base directory for the flow files is <i>base_directory</i>. If a sub hierarchy is specified with -S the final directory is concatenated to <i>base_directory/sub_hierarchy. Multiple netflow sources can be specified. All data is sent to the same port specified by -p</i>. Note: You must not mix -n option with -I and -l. Use either syntax.</dd>
-<dt><code>-f </code><i>&lt;pcap_file&gt;</i></dt>
-<dd> Read netflow packets from a give <i>pcap_file</i> instead of the network. This requires nfcapd to be compiled with the pcap option and is intended for debugging only.</dd>
-<dt><code>-s </code><i>&lt;rate&gt;</i></dt>
-<dd> Apply default sampling rate <i>rate</i> to all netflow records, unless the sampling rate is announced by the exporting device. In that case the announced sampling rate is applied. If &lt;rate&gt; is negative, this will hard overwrite any device specific announced sampling rates.</dd>
-<dt><code>-S </code><i>&lt;num&gt;</i></dt>
-<dd> Allows to specify an additional directory sub hierarchy to store the data files. The default is 0, no sub hierarchy, which means the files go directly in the base directory (-l). The base directory (-l) is concatenated with the specified sub hierarchy format to form the final data directory. The following hierarchies are defined:</dd>
-<dl>
-<dd>
-&nbsp;0 default&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;no hierarchy levels </dd>
-<p>&nbsp;1&nbsp;%Y/%m/%d&nbsp;&nbsp;&nbsp;&nbsp;year/month/day </p>
-<p>&nbsp;2&nbsp;%Y/%m/%d/%H year/month/day/hour </p>
-<p>&nbsp;3&nbsp;%Y/%W/%u&nbsp;&nbsp;&nbsp;&nbsp;year/week_of_year/day_of_week </p>
-<p>&nbsp;4&nbsp;%Y/%W/%u/%H year/week_of_year/day_of_week/hour </p>
-<p>&nbsp;5&nbsp;%Y/%j&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;year/day-of-year </p>
-<p>&nbsp;6&nbsp;%Y/%j/%H&nbsp;&nbsp;&nbsp;&nbsp;year/day-of-year/hour </p>
-<p>&nbsp;7&nbsp;%Y-%m-%d&nbsp;&nbsp;&nbsp;&nbsp;year-month-day </p>
-<p>&nbsp;8&nbsp;%Y-%m-%d/%H year-month-day/hour</dl>
-<dt><code>-T </code><i>&lt;extension list&gt;</i></dt>
-<dd> Specifies the list of extensions, to be stored in the netflow file. Regardless of the extension list, the following netflow data is stored per record: first, last, fwd status, tcp flags, proto, (src)tos, src port, dst port, src ipaddr, dst ipaddr, in(packets), in(bytes). In addition nfcapd recognises the extensions as described below. Some are valid for v5/v7/v9, but most of them make only sense for v9. Any specified extensions which do not exist in the input netflow records are ignored.</dd>
-<dt>
-&nbsp;&nbsp;&nbsp;Extensions:</dt>
-<dl>
-<dd> v5/v7/v9/IPFIX extensions: </dd>
-<p>&nbsp;1 input/output interface SNMP numbers. </p>
-<p>&nbsp;2 src/dst AS numbers. </p>
-<p>&nbsp;3 src/dst mask,&nbsp;(dst)TOS, direction. </p>
-<p>&nbsp;4 line Next hop IP addr line </p>
-<p>&nbsp;5 line BGP next hop IP addr line </p>
-<p>&nbsp;6 src/dst vlan id labels </p>
-<p>&nbsp;7 counter output packets </p>
-<p>&nbsp;8 counter output bytes </p>
-<p>&nbsp;9 counter aggregated flows </p>
-<p> 10 in_src/out_dst MAC address </p>
-<p> 11 in_dst/out_src MAC address </p>
-<p> 12 MPLS labels 1-10 </p>
-<p> 13 Exporting router IPv4/IPv6 address </p>
-<p> 14 Exporting router ID </p>
-<p> 15 BGP adjacent prev/next AS </p>
-<p> 16 time stamp flow received by the collector </p>
-<p> NSEL/ASA/NAT extensions </p>
-<p> 26 NSEL ASA event, xtended event, ICMP type/code </p>
-<p> 27 NSEL/NAT xlate ports </p>
-<p> 28 NSEL/NAT xlate IPv4/IPv6 addr </p>
-<p> 29 NSEL ASA ACL ingress/egress acl ID </p>
-<p> 30 NSEL ASA username </p>
-<p> NEL/NAT extensions </p>
-<p> 31 NAT event, ingress egress vrfid </p>
-<p> 32 NAT Block port allocation &#8211; block start, end step and size </p>
-<p> nprobe extensions </p>
-<p> 64 nprobe client/server/application latency&quot;}, </p>
-<p> <code>IMPORTANT: </code> By default only extension 1 and 2 are selected Extensions can be added/deleted by specifying a &#8216;,&#8217; separated list of extension ids. Each id may be prepended by an optional sign +/- to add or remove a given id from the extension list. Shortcuts: The string &#8216;all&#8217; means all extensions. The strings<br/>
-&nbsp;&#8216;nsel&#8217;&nbsp;and&nbsp;&#8216;nel&#8217;&nbsp;enable all NSEL or NEL extensions respectively. </p>
-<p> Examples: </p>
-<p> -T all Enables all possible extensions. </p>
-<p> -T +3,+4 Adds extensions 3 and 4 to the defaults 1 and 2. </p>
-<p> -T all,-8,-9 Set all extensions but 8 and 9 </p>
-<p> -T -1,4 Removes default extension 1 and adds extension 4 </p>
-<p> -T nsel Enables all required ASA?NSEL extensions </p>
-<p> -T nel Enables all required nell extensions </p>
-<p> Note: Only those tags in common with the exporting device and enabled extensions at the collector side are stored into the data files. A detailed list which v9 tags are mapped into which extensions is given in the section <code>NOTES</code></dl>
-<dt><code>-t </code><i>interval</i></dt>
-<dd> Specifies the time interval in seconds to rotate files. The default value is 300s ( 5min ).</dd>
-<dt><code>-w</code></dt>
-<dd> Align file rotation with next n minute ( specified by -t ) interval. Example: If interval is 5 min, sync at 0,5,10&#8230; wall clock minutes Default: no alignment.</dd>
-<dt><code>-x </code><i>cmd</i></dt>
-<dd> Run command <i>cmd</i> at the end of every interval, when a new file becomes available. The following command expansion is available:</dd>
-<dl>
-<dd> %f<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Replaced by the file name e.g nfcapd.200907110845 inluding any</dd>
-<p>&nbsp;&nbsp;sub hierarchy.&nbsp;(&nbsp;2009/07/11/nfcapd.200907110845&nbsp;) </p>
-<p> %d<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Replaced by the directory where the file is located.</p>
-<p> %t<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Replaced by the time ISO format e.g. 200907110845.</p>
-<p> %u<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Replaced by the UNIX time format.</p>
-<p> %i<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Replaced ident string given by -I
-</dl>
-<dt><code>-X</code></dt>
-<dd> Collect and embed extended statistics. Currently a port and bpp histogram is embeded. Mostly experimental for now</dd>
-<dt><code>-e </code></dt>
-<dd> Auto expire files at every cycle. <i>max lifetime</i> and <i>max filesize</i> are defined using <a href="/docs/linux/man/1-nfexpire/">nfexpire</a>(1)</dd>
-<dt><code>-P </code><i>pidfile</i></dt>
-<dd> Specify name of pidfile. Default is no pidfile.</dd>
-<dt><code>-D</code></dt>
-<dd> Daemon mode: fork to background and detach from terminal. Nfcapd terminates on signal TERM, INT and HUP.</dd>
-<dt><code>-u </code><i>userid</i></dt>
-<dd> Change to the user <i>userid</i> as soon as possible. Only root is allowed to use this option.</dd>
-<dt><code>-g </code><i>groupid</i></dt>
-<dd> Change to the group <i>groupid</i> as soon as possible. Only root is allowed use this option.</dd>
-<dt><code>-B </code><i>bufflen</i></dt>
-<dd> Specifies the socket input buffer length in bytes. For high volume traffic ( near GB traffic ) it is recommended to set this value as high as possible ( typically &gt; 100k ), otherwise you risk to lose packets. The default is OS ( and kernel ) dependent.</dd>
-<dt><code>-E</code></dt>
-<dd> Print netflow records in nfdump raw format to stdout. This option is for debugging purpose only, to see how incoming netflow data is processed and stored.</dd>
-<dt><code>-j</code></dt>
-<dd> Compress flows. Use bz2 compression in output file. Note: not recommended while collecting</dd>
-<dt><code>-z</code></dt>
-<dd> Compress flows. Use fast LZO1X-1 compression in output file.</dd>
-<dt><code>-V</code></dt>
-<dd> Print nfcapd version and exit.</dd>
-<dt><code>-h</code></dt>
-<dd> Print help text to stdout with all options and exit.</dd></dl>
-<h2>RETURN VALUE</h2>
-<p> Returns 0 on success, or 255 if initialization failed.</p>
-<h2>LOGGING</h2>
-<p> nfcapd logs to syslog with SYSLOG_FACILITY LOG_DAEMON For normal operation level &#8216;warning&#8217; should be fine. More information is reported at level &#8216;info&#8217; and &#8216;debug&#8217;. </p>
-<p> A small statistic about the collected flows, as well as errors are reported at the end of every interval to syslog with level &#8216;info&#8217;.</p>
-<h2>EXAMPLES</h2>
-<p> All flows are sent to port 9995 from all exporters and stored into a single file. All known v9 tags are taken.</p>
-<dl>
-<dd> <code>nfcapd -z -w -D -T all -l /netflow/spool/allflows -I any -S 2 -P /var/run/nfcapd.allflows.pid</code></dd></dl>
-<p> All flows from 2 different exporters are sent to port 8877 and stored in separate directory trees. All known v9 tags are taken. Input buffer size is set to 128000 bytes</p>
-<dl>
-<dd> <code>nfcapd -z -w -D -T all -p 8877 -n upstream,192.168.1.1,/netflow/spool/upstream -n peer,192.168.2.1,/netflow/spool/peer -S 2 -B 128000</code></dd></dl>
-<p> Only accept from from a single exporter and only extension 3,4 and 5 are accepted. Run a given command when files are rotated and automatically expire flows:</p>
-<dl>
-<dd> <code>nfcapd -w -D -T 3,4,5 -n upstream,192.168.1.1,/netflow/spool/upstream -p 23456 -B 128000 -s 100 -x &#8216;/path/command -r %d/%f&#8217; -P /var/run/nfcapd/nfcapd.pid -e</code></dd></dl>
-<h2>NOTES</h2>
-<p> Multiple netflow sources: </p>
-<p> Netflow data may be sent from different exporters to a single nfcapd process. Use the -n option to separate each netflow source to a different data directory. For compatibility with nfdump 1.5.x, old style -l/-I options are still valid. In that case all flows from all sources are stored in a single file. For high volume netflow streams, it is still recommended to have a single nfcapd process per netflow source. </p>
-<p> The current v9 implementation of nfdump supports the following v9 elements: fields:</p>
-<dl>
-<dd>
-<p> <code>v9 element</code> <code>v9 ID</code> <code>Extension</code> </p>
-<p> NF9_LAST_SWITCHED 21 default </p>
-<p> NF9_FIRST_SWITCHED 22 default </p>
-<p> NF9_IN_BYTES 1 default </p>
-<p> NF9_IN_PACKETS 2 default </p>
-<p> NF9_IN_PROTOCOL 4 default </p>
-<p> NF9_SRC_TOS 5 default </p>
-<p> NF9_TCP_FLAGS 6 default </p>
-<p> NF9_FORWARDING_STATUS 89 default </p>
-<p> NF9_IPV4_SRC_ADDR 8 default </p>
-<p> NF9_IPV4_DST_ADDR 12 default </p>
-<p> NF9_IPV6_SRC_ADDR 27 default </p>
-<p> NF9_IPV6_DST_ADDR 28 default </p>
-<p> NF9_L4_SRC_PORT 7 default </p>
-<p> NF9_L4_DST_PORT 11 default </p>
-<p> NF9_ICMP_TYPE 32 default </p>
-<p> NF9_INPUT_SNMP 10 1 </p>
-<p> NF9_OUTPUT_SNMP 14 1 </p>
-<p> NF9_SRC_AS 16 2 </p>
-<p> NF9_DST_AS 17 2 </p>
-<p> NF9_DST_TOS 55 3 </p>
-<p> NF9_DIRECTION 61 3 </p>
-<p> NF9_SRC_MASK 9 3 </p>
-<p> NF9_DST_MASK 13 3 </p>
-<p> NF9_IPV6_SRC_MASK 29 3 </p>
-<p> NF9_IPV6_DST_MASK 30 3 </p>
-<p> NF9_V4_NEXT_HOP 15 4 </p>
-<p> NF9_V6_NEXT_HOP 62 4 </p>
-<p> NF9_BGP_V4_NEXT_HOP 18 5 </p>
-<p> NF9_BPG_V6_NEXT_HOP 63 5 </p>
-<p> NF9_SRC_VLAN 58 6 </p>
-<p> NF9_DST_VLAN 59 6 </p>
-<p> NF9_OUT_PKTS 24 7 </p>
-<p> NF9_OUT_BYTES 23 8 </p>
-<p> NF9_FLOWS_AGGR 3 9 </p>
-<p> NF9_IN_SRC_MAC 56 10 </p>
-<p> NF9_OUT_DST_MAC 57 10 </p>
-<p> NF9_IN_DST_MAC 80 11 </p>
-<p> NF9_OUT_SRC_MAC 81 11 </p>
-<p> NF9_MPLS_LABEL_1 70 12 </p>
-<p> NF9_MPLS_LABEL_2 71 12 </p>
-<p> NF9_MPLS_LABEL_3 72 12 </p>
-<p> NF9_MPLS_LABEL_4 73 12 </p>
-<p> NF9_MPLS_LABEL_5 74 12 </p>
-<p> NF9_MPLS_LABEL_6 75 12 </p>
-<p> NF9_MPLS_LABEL_7 76 12 </p>
-<p> NF9_MPLS_LABEL_8 77 12 </p>
-<p> NF9_MPLS_LABEL_9 78 12 </p>
-<p> NF9_MPLS_LABEL_10 79 12 </p>
-<p> NF9_SAMPLING_INTERVAL 34 Sampling </p>
-<p> NF9_SAMPLING_ALGORITHM 35 Sampling </p>
-<p> NF9_FLOW_SAMPLER_ID 48 Sampling </p>
-<p> FLOW_SAMPLER_MODE 49 Sampling </p>
-<p> NF9_FLOW_SAMPLER_RANDOM_INTERVAL 50 Sampling </p>
-<p> IP addr of exporting router 13 </p>
-<p> NF9_ENGINE_TYPE 38 14 </p>
-<p> NF9_ENGINE_ID 39 14 </p>
-<p> NF9_BGP_ADJ_NEXT_AS 128 15<tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt></p>
-<p> NF9_BGP_ADJ_PREV_AS 129 15 </p>
-<p> collector received timestamp 16</dd></dl>
-<p> 32 and 64 bit are supported for all counters. 32it AS numbers are supported. </p>
-<p> IPFIX support is experimental. Due to lack of implementation of sampling in many IPFIX exporters, sampling for IPFIX is not yet supported. </p>
-<p> The format of the data files is netflow version independent. </p>
-<p> Socket buffer: Setting the socket buffer size is system dependent. When starting up, nfcapd returns the number of bytes the buffer was actually set. This is done by reading back the buffer size and may differ from what you requested.</p>
-<h2>SEE ALSO</h2>
-<p> <a href="/docs/linux/man/1-nfdump/">nfdump</a>(1), <a href="/docs/linux/man/1-nfprofile/">nfprofile</a>(1), <a href="/docs/linux/man/1-nfreplay/">nfreplay</a>(1)</p>
-<h2>BUGS</h2>
-<p> No software without bugs! Please report any bugs back to me. </p>
+<p><code>nfcapd</code> – flow collector for netflow version v1, v5/v7 v9 and ipfix</p> <h2>SYNOPSIS</h2>
+<table> <tr> <td><code>nfcapd</code></td> <td><code>-w</code> <var>flowdir</var> [<code>-C</code> <var>config</var>] [<code>-z=&lt;compress&gt;</code>] [<code>-D</code>] [<code>-u</code> <var>userid</var>] [<code>-g</code> <var>groupid</var>] [<code>-S</code> <var>num</var>] [<code>-t</code> <var>interval</var>] [<code>-P</code> <var>pidfile</var>] [<code>-p</code> <var>port</var>] [<code>-d</code> <var>device</var>] [<code>-I</code> <var>ident</var>] [<code>-b</code> <var>bindhost</var>] [<code>-f</code> <var>flowfile</var>] [<code>-4</code>] [<code>-6</code>] [<code>-J</code> <var>mcastgroup</var>] [<code>-R</code> <var>repeater</var>] [<code>-A</code>] [<code>-B</code> <var>buffsize</var>] [<code>-n</code> <var>sourceparam</var>] [<code>-M</code> <var>multiflowdir</var>] [<code>-s</code> <var>rate</var>] [<code>-i</code> <var>metricrate</var>] [<code>-m</code> <var>metricpath</var>] [<code>-e</code>] [<code>-x</code> <var>command</var>] [<code>-X</code> <var>extensionList</var>] [<code>-W</code> <var>workers</var>] [<code>-E</code>] [<code>-v</code>] [<code>-V</code>]</td> </tr>
+</table><h2>DESCRIPTION</h2>
+<p><code>nfcapd</code> reads netflow data from the network and stores the records into binary formatted files. It accepts netflow v1, v5/v7, v9 and ipfix transparently. It is mostly compatible with a lot of other flow implementations such as cflow, jflow, pflow and accepts a wide range of exporters including CISCO Flexible Netflow (FNF), ASA firewalls and NAT devices for event logging. It has also support for a wide range of different vendors and their implementation of netflow, such as Juniper, VMware, PaloAlto devices and yaf. Sflow is a different technology. <code>nfcapd</code> supports a large number of netflow v9 and ipfix elements according to the IANA assignments.</p>
+<p>If you want to collect sflow data, please have a look at <var>sfcapd</var> which is also part of the nfdump tools.</p>
+<p><code>nfcapd</code> also accepts pre-processed records from its companion collector nfpcapd. <code>nfcapd</code> safes the flows in an output file, which is automatically rotated at a given interval - typically every 5min. These rotated output files are stored in the <var>flowdir</var> directory and are organized by timestamps. The output files are named according to the time interval in the following format: nfcapd.YYYYMMddhhmm e.g. nfcapd.202207110845 which contains flow data from July 11th 2022 08:45 onwards. If the rotation interval is set to a time, smaller then 60s, the naming extends to seconds e.g. nfcapd.20220711084510.</p>
+<p><code>nfcapd</code> can run in auto-expire mode <code>-e</code> , which automatically expires old flow files, at the end of every rotation interval. <var><a href="/docs/linux/man/1-nfexpire/">nfexpire</a>(1)</var> explains in more details how to setup flow expiration.</p>
+<p><code>nfcapd</code> can run any given command <code>-x</code> or shell script at the end of each rotation interval.</p>
+<p><code>nfcapd</code> can send universal flow metric information about the collected flow data (flow summary) to a UNIX socket. Programs, such as <var>nfinflux</var> or <var>nfexporter</var> may be used to send the metric information to an InfluxDB or to a Prometheus monitoring system.</p>
+<p>The options are as follows:</p>
+<dl> 
+<dt><code>-w</code> <var>flowdir</var></dt> 
+<dd>Set the flow directory to store the output files. If a sub hierarchy is specified with <code>-S</code> the final directory is concatenated to flowdir/subdir.</dd> 
+<dt><code>-C</code> <var>config</var></dt> 
+<dd>Reads additional configuration parameters from <var>config</var> file. <code>nfcapd</code> tries to read the config file from the install default path <var>$prefix/etc/</var> which may be overwritten by the environment variable <var>NFCONF</var> , which again is overwritten by this option <code>-C.</code> If <code>-C</code> <var>none</var> is specified, then no config file is read, even if found in the search path.</dd> 
+<dt><code>-p</code> <var>portnum</var></dt> 
+<dd>Set the port number to listen. Default port is 9995</dd> 
+<dt><code>-d</code> <var>interface</var></dt> 
+<dd>Reads flow data from an erspan encoded datalink. All traffic sent to this <var>interface</var> is interpreted as flow data stream.</dd> 
+<dt><code>-b</code> <var>bindhost</var></dt> 
+<dd>Specifies the hostname/IPv4/IPv6 address to bind for listening. This can be an IP address or a hostname, resolving to a local IP address.</dd> 
+<dt><code>-4</code></dt> 
+<dd>Forces <code>nfcapd</code> to listen on IPv4 addresses only. Can be used together with -b if a hostname has IPv4 and IPv6 addresses.</dd> 
+<dt><code>-6</code></dt> 
+<dd>Forces <code>nfcapd</code> to listen on IPv6 addresses only. Can be used together with -b if a hostname has IPv4 and IPv6 addresses.</dd> 
+<dt><code>-J</code> <var>mcastgroup</var></dt> 
+<dd>Join the specified IPv4 or IPv6 multicast group for listening.</dd> 
+<dt><code>-R</code> <var>host[/port]</var></dt> 
+<dd>Enables the packet repeater. All incoming packets are sent additionally to another <var>host</var> and <var>port</var>. <var>host</var> is either a valid IPv4/IPv6 address, or a symbolic hostname, which resolves to a valid IP address. <var>port</var> may be omitted and defaults to 9995. Note: As IPv4/IPv6 are accepted the host/port separator is '/'. Up to 8 additional repeaters my be defined. Use this method to daisy chain collectors.</dd> 
+<dt><code>-A</code></dt> 
+<dd>Sets source address spoofing mode for the repeater. The source address of the repeated packages is set to the original IP address. This needs <code>nfcapd</code> to be started with root privileges. Please note, that source spoofing may be blocked by firewalls or routers in your network.</dd> 
+<dt><code>-I</code> <var>ident</var></dt> 
+<dd>Sets <var>ident</var> as identification string for the current source. This string is written into the output file to identify the source. Default is 'none'. If you have multiple sources, see option <code>-n</code> below.</dd> 
+<dt><code>-n</code> <var>ident,IP,flowdir</var></dt> 
+<dd>Configures a netflow source identified by the string <var>ident, IP flowdir</var> If you have multiple sources per collector, add multiple <code>-n</code> options. All exporters send the flows to the same port <code>-p</code>. Do not mix single source configuration <code>-I</code> with multiple <code>-n</code> options.</dd> 
+<dt><code>-M</code> <var>flowdir</var></dt> 
+<dd>Set the flow directory for dynamic allocated exporters. New exporters are dynamically added when sending data. All exporters send netflow data to the same port and IP. For each dynamically added source, a new sub directory is created under <var>flowdir</var> with the name of the IP address of the exporter. All '.' and ':&quot; in IP addresses are replaced be '-'.</dd> 
+<dt><code>-D</code></dt> 
+<dd>Set daemon mode: fork to background and detach from terminal. <code>nfcapd</code> terminates on signal TERM, INT or HUP.</dd> 
+<dt><code>-P</code> <var>pidfile</var></dt> 
+<dd>Writes the running process ID into <var>pidfilw</var>. Use this option to integrate <code>nfcapd</code> in start/stop files.</dd> 
+<dt><code>-u</code> <var>userid</var></dt> 
+<dd>Drop privileges of running process to user <var>userid</var>. <code>nfcapd</code> needs to be started as user root.</dd> 
+<dt><code>-g</code> <var>groupid</var></dt> 
+<dd>Drop privileges of running process to group <var>groupid</var>. <code>nfcapd</code> needs to be started as user root.</dd> 
+<dt><code>-B</code> <var>bufflen</var></dt> 
+<dd>Sets the network socket input buffer to <var>bufflen</var> bytes. For high volume traffic it is recommended to raise this value to typically &gt; 100k, otherwise you risk to lose packets. The default is OS (and kernel) dependent.</dd> 
+<dt><code>-S</code> <var>num</var></dt> 
+<dd>Adds an additional directory sub hierarchy to store the data files. The default is 0, no sub hierarchy, which means all files go directly into <var>flowdir</var>. The <var>flowdir</var> is concatenated with the specified sub hierarchy format to create the final data directory. The following hierarchies are defined: <ul> <li>0 default no hierarchy levels</li> <li>1 %Y/%m/%d year/month/day</li> <li>2 %Y/%m/%d/%H year/month/day/hour</li> <li>3 %Y/%W/%u year/week_of_year/day_of_week</li> <li>4 %Y/%W/%u/%H year/week_of_year/day_of_week/hour</li> <li>5 %Y/%j year/day-of-year</li> <li>6 %Y/%j/%H year/day-of-year/hour</li> <li>7 %Y-%m-%d year-month-day</li> <li>8 %Y-%m-%d/%H year-month-day/hour</li> </ul> </dd> 
+<dt><code>-t</code> <var>interval</var></dt> 
+<dd>Sets the time interval in seconds to rotate files. The default value is 300s ( 5min ). The smallest available interval is 2s.</dd> 
+<dt><code>-s</code> <var>rate</var></dt> 
+<dd>Apply sampling rate <var>rate</var> to all netflow records, unless the sampling rate is announced by the exporting device. In that case the announced sampling rate is applied. If <var>rate</var> is negative, this will hard overwrite any device specific announced sampling rates. The sampling rate is used to multiply the number of packets and bytes in a record. Please note, this may vary from other volume counters such as SNMP etc.</dd> 
+<dt><code>-z=lzo</code></dt> 
+<dd>Compress flow files with LZO1X-1 compression. Fastest compression.</dd> 
+<dt><code>-z=bz2</code></dt> 
+<dd>Compress flow files with bz2 compression. Slow but most efficient. It is not recommended to use bz2 in a real time capturing.</dd> 
+<dt><code>-z=lz4[:level]</code></dt> 
+<dd>Compress flow files with LZ4 compression. Fast and efficient. Optional level should be between 1..10 Changing the level results in smaller files but uses up more time to compress. Levels &gt; 5 may need more workers. See -W.</dd> 
+<dt><code>-z=zstd[:level]</code></dt> 
+<dd>Compress flow files with ZSTD compression. Fast and efficient. Optional level should be between 1..10 Changing the level results in smaller files but uses up more time to compress. Levels &gt; 5 may need more workers. See -W.</dd> 
+<dt><code>-W</code> <var>num</var></dt> 
+<dd>Sets the number of workers to compress flows. Defaults to 4. Must not be greater than the number of cores online. Useful for higher levels of compression for lz4 or zstd and large amount of flows per second.</dd> 
+<dt><code>-e</code></dt> 
+<dd>Sets auto-expire mode. At the end of every rotate interval <code>-t</code> <code>nfcapd</code> runs an expire cycle to delete files according to max lifetime and max filesize as defined by <a href="/docs/linux/man/1-nfexpire/">nfexpire</a>(1)</dd> 
+<dt><code>-x</code> <var>command</var></dt> 
+<dd>At the end of every <code>-t</code> interval and after the file rotate has completed, <code>nfcapd</code> runs the command <var>command</var>. The string for <var>command</var> may contain the following place holders, which are expanded before running: <ul> <li>%f File name of new data file including any sub hierarchy.</li> <li>%d Top <var>flowdir</var>. The full path of the new file is: %d/%f</li> <li>%t Time slot string in ISO format e.g. 201107110845.</li> <li>%u Time slot string in UNIX time format.</li> <li>%i Identification string <var>ident</var> string supplied by <code>-I</code></li> </ul> </dd> 
+<dt><code>-X</code> <var>extensionList</var></dt> 
+<dd><var>extensionList</var> is a ',' separated list of extensions to be stored by <code>nfcapd</code>. The numbers correspond to the extension list in nfxV3.h. By default extensions are added dynamically to store all data sent by the exporter. If <var>extensionList</var> is given, only those elements matching the extension are processed and stored. Usually this option is not needed, unless for specific requirements.</dd> 
+<dt><code>-m</code> <var>metricpath</var></dt> 
+<dd>Enables the flow metric exporter. Flow metric information is sent to the UNIX socket <var>metricpath</var> at the rate specified by <code>-i</code> This option may by used to export flow metric information to other systems such as InfluxDB or Prometheus. Please note: The flow metric does not include the full record. Only the flow statistics is sent.</dd> 
+<dt><code>-i</code> <var>metricrate</var></dt> 
+<dd>Sets the interval for the flow metric exporter. This interval may be different from the file rotation interval <var>t</var> and is therefore independent from file rotation.</dd> 
+<dt><code>-v</code></dt> 
+<dd>Increase verbose level by 1. The verbose level may be increased for debugging purpose up to 3.</dd> 
+<dt><code>-E</code></dt> 
+<dd>Equal to -v -v -v. Print netflow records in block format to stdout. Please note, that not all elements are printed, which are available in the flow record. To inspect all elements, use <var>nfdump</var> <code>-o</code> <var>raw</var> This option is for debugging purpose only, to verify if incoming netflow data is processed correctly.</dd> 
+<dt><code>-V</code></dt> 
+<dd>Print <code>nfcapd</code> version and exit.</dd> 
+<dt><code>-h</code></dt> 
+<dd>Print help text on stdout with all options and exit.</dd>
+</dl> <h2>RETURN VALUES</h2>
+<p><code>nfcapd</code> returns 0 on success and 255 if initialization failed.</p> <h2>SEE ALSO</h2>
+<p>https://www.iana.org/assignments/ipfix/ipfix.xhtml</p>
+<p>https://www.cisco.com/en/US/technologies/tk648/tk362/technologies_white_paper09186a00800a3db9.html</p>
+<p><a href="/docs/linux/man/1-nfdump/">nfdump</a>(1) nfpcapd(1) <a href="/docs/linux/man/1-sfcapd/">sfcapd</a>(1)</p> <h2>BUGS</h2>
+<p>No software without bugs! Please report any bugs back to me.</p>

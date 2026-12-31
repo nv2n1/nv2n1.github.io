@@ -8,41 +8,41 @@ url: "/docs/linux/man/1-opensc-tool/"
 description: "opensc-tool – generic smart card utility"
 ---
 
-<p> opensc-tool &#8211; generic smart card utility </p>
-<h2>SYNOPSIS</h2>
-<p> <code>opensc-tool</code> [OPTIONS]</p>
-<h2>DESCRIPTION</h2>
-<p> The <code>opensc-tool</code> utility can be used from the command line to perform miscellaneous smart card operations such as getting the card ATR or sending arbitrary APDU commands to a card.</p>
-<h2>OPTIONS</h2>
-<p> <code>--atr, -a</code></p>
-<dl>
-<dd> Print the Answer To Reset (ATR) of the card, output is in hex byte format</dd></dl>
-<p> <code>--serial</code></p>
-<dl>
-<dd> Print the card serial number (normally the ICCSN), output is in hex byte format</dd></dl>
-<p> <code>--send-apdu</code> apdu, <code>-s</code> apdu</p>
-<dl>
-<dd> Sends an arbitrary APDU to the card in the format AA:BB:CC:DD:EE:FF&#8230;</dd></dl>
-<p> <code>--list-files, -f</code></p>
-<dl>
-<dd> Recursively lists all files stored on card</dd></dl>
-<p> <code>--list-readers, -l</code></p>
-<dl>
-<dd> Lists all configured readers</dd></dl>
-<p> <code>--list-drivers, -D</code></p>
-<dl>
-<dd> Lists all installed card drivers</dd></dl>
-<p> <code>--list-rdrivers, -R</code></p>
-<dl>
-<dd> Lists all installed reader drivers</dd></dl>
-<p> <code>--reader</code> num, <code>-r</code> num</p>
-<dl>
-<dd> Use the given reader number. The default is 0, the first reader in the system.</dd></dl>
-<p> <code>--card-driver</code> driver, <code>-c</code> driver</p>
-<dl>
-<dd> Use the given card driver. The default is auto-detected.</dd></dl>
-<p> <code>--verbose, -v</code></p>
-<dl>
-<dd> Causes <code>opensc-tool</code> to be more verbose. Specify this flag several times to enable debug output in the opensc library.</dd></dl>
-<h2>SEE ALSO</h2>
-<p> opensc(7), <a href="/docs/linux/man/1-opensc-explorer/">opensc-explorer</a>(1) </p>
+<p>opensc-tool – generic smart card utility</p> <h2>SYNOPSIS</h2>
+<pre><code>opensc-tool [OPTIONS]</code></pre><h2>DESCRIPTION</h2>
+<p>The <b>opensc-tool</b> utility can be used from the command line to perform miscellaneous smart card operations such as getting the card ATR or sending arbitrary APDU commands to a card.</p> <h2>OPTIONS</h2>
+<p><b>--version</b></p>
+<p>Print the OpenSC package release version.</p>
+<p><b>--atr</b>, <b>-a</b></p>
+<p>Print the Answer To Reset (ATR) of the card. Output is in hex byte format</p>
+<p><b>--card-driver</b> <i>driver</i>, <b>-c</b> <i>driver</i></p>
+<p>Use the given card driver. The default is to auto-detect the correct card driver. The literal value ? lists all available card drivers.</p>
+<p><b>--list-algorithms</b>,</p>
+<p>Lists algorithms supported by card</p>
+<p><b>--info</b>, <b>-i</b></p>
+<p>Print information about OpenSC, such as version and enabled components.</p>
+<p><b>--list-drivers</b>, <b>-D</b></p>
+<p>List all installed card drivers.</p>
+<p><b>--list-files</b>, <b>-f</b></p>
+<p>Recursively list all files stored on card.</p>
+<p><b>--list-readers</b>, <b>-l</b></p>
+<p>List all configured readers.</p>
+<p><b>--name</b>, <b>-n</b></p>
+<p>Print the name of the inserted card (driver).</p>
+<p><b>--get-conf-entry</b> <i>conf</i>, <b>-G</b> <i>conf</i></p>
+<p>Get configuration key, format: section:name:key</p>
+<p><b>--set-conf-entry</b> <i>conf</i>, <b>-S</b> <i>conf</i></p>
+<p>Set configuration key, format: section:name:key:value</p>
+<p><b>--reader</b> <i>arg</i>, <b>-r</b> <i>arg</i></p>
+<p>Number of the reader to use. By default, the first reader with a present card is used. If <i>arg</i> is an ATR, the reader with a matching card will be chosen.</p>
+<p><b>--reset</b> [<i>type</i>],</p>
+<p>Resets the card in reader. The default reset type is cold, but warm reset is also possible.</p>
+<p><b>--send-apdu</b> <i>apdu</i>, <b>-s</b> <i>apdu</i></p>
+<p>Sends an arbitrary APDU to the card in the format AA:BB:CC:DD:EE:FF.... Use this option multiple times to send more than one APDU.</p><p>The built-in card drivers may send additional APDUs for detection and initialization. To avoid this behavior, you may additionally specify <b>--card-driver</b> default.</p> <p><b>--serial</b></p>
+<p>Print the card serial number (normally the ICCSN). Output is in hex byte format</p>
+<p><b>--verbose</b>, <b>-v</b></p>
+<p>Causes <b>opensc-tool</b> to be more verbose. Specify this flag several times to enable debug output in the opensc library.</p>
+<p><b>--wait</b>, <b>-w</b></p>
+<p>Wait for a card to be inserted.</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-opensc-explorer/">opensc-explorer</a></b>(1)</p> <h2>AUTHORS</h2>
+<p><b>opensc-tool</b> was written by Juha Yrjölä &lt;juha.yrjola@iki.fi&gt;.</p>

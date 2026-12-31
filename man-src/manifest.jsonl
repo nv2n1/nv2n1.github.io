@@ -7685,7 +7685,7 @@
 {"id": 298735, "section": "1", "name": "mwaw2raw", "url": "/docs/linux/man/1-mwaw2raw/", "title": "mwaw2raw(1)", "description": "mwaw2raw – debug the conversion library"}
 {"id": 298736, "section": "1", "name": "mwaw2svg", "url": "/docs/linux/man/1-mwaw2svg/", "title": "mwaw2svg(1)", "description": "mwaw2svg – convert Mac drawing into SVG"}
 {"id": 298737, "section": "1", "name": "mwaw2text", "url": "/docs/linux/man/1-mwaw2text/", "title": "mwaw2text(1)", "description": "mwaw2text – convert Mac text document into plain text"}
-{"id": 298738, "section": "1", "name": "mwm", "url": "/docs/linux/man/1-mwm/", "title": "mwm(1)", "description": "mwm — The Motif Window Manager"}
+{"id": 298738, "section": "1", "name": "mwm", "url": "/docs/linux/man/1-mwm/", "title": "mwm(1)", "description": "mwm – The Motif Window Manager"}
 {"id": 298739, "section": "1", "name": "mx-create-image-cache", "url": "/docs/linux/man/1-mx-create-image-cache/", "title": "mx-create-image-cache(1)", "description": "mx-create-image-cache — program to make a cache of a directory"}
 {"id": 298740, "section": "1", "name": "mxmldoc", "url": "/docs/linux/man/1-mxmldoc/", "title": "mxmldoc(1)", "description": "mxmldoc – mini-xml documentation generator"}
 {"id": 298741, "section": "1", "name": "mxtar", "url": "/docs/linux/man/1-mxtar/", "title": "mxtar(1)", "description": "mxtar – Wrapper for using GNU tar directly from a floppy disk"}
@@ -7706,8 +7706,8 @@
 {"id": 298756, "section": "1", "name": "myproxy-store", "url": "/docs/linux/man/1-myproxy-store/", "title": "myproxy-store(1)", "description": "myproxy-store – store end-entity credential for later retrieval"}
 {"id": 298757, "section": "1", "name": "mysql", "url": "/docs/linux/man/1-mysql/", "title": "mysql(1)", "description": "mariadb – the MariaDB command-line tool (mysql is now a symlink to mariadb)"}
 {"id": 298758, "section": "1", "name": "mysql-server", "url": "/docs/linux/man/1-mysql-server/", "title": "mysql-server(1)", "description": "mysql.server – MariaDB server startup script"}
-{"id": 298759, "section": "1", "name": "mysql_client_test", "url": "/docs/linux/man/1-mysql_client_test/", "title": "mysql_client_test(1)", "description": "mysql_client_test – test client API mysql_client_test_embedded – test client API for embedded server"}
-{"id": 298760, "section": "1", "name": "mysql_client_test_embedded", "url": "/docs/linux/man/1-mysql_client_test_embedded/", "title": "mysql_client_test_embedded(1)", "description": "mysql_client_test – test client API mysql_client_test_embedded – test client API for embedded server"}
+{"id": 298759, "section": "1", "name": "mysql_client_test", "url": "/docs/linux/man/1-mysql_client_test/", "title": "mysql_client_test(1)", "description": "mariadb-client-test – test client API (mariadb-client-test is now a symlink to mariadb-client-test) mariadb-client-test-embedded – test client API for embedded server (mariadb-client-test-embedded is now a symlink to..."}
+{"id": 298760, "section": "1", "name": "mysql_client_test_embedded", "url": "/docs/linux/man/1-mysql_client_test_embedded/", "title": "mysql_client_test_embedded(1)", "description": "mariadb-client-test – test client API (mariadb-client-test is now a symlink to mariadb-client-test) mariadb-client-test-embedded – test client API for embedded server (mariadb-client-test-embedded is now a symlink to..."}
 {"id": 298761, "section": "1", "name": "mysql_config", "url": "/docs/linux/man/1-mysql_config/", "title": "mysql_config(1)", "description": "mysql_config – get compile options for compiling clients"}
 {"id": 298762, "section": "1", "name": "mysql_config_editor", "url": "/docs/linux/man/1-mysql_config_editor/", "title": "mysql_config_editor(1)", "description": "mysql_config_editor – configure authentication information for connecting to MySQL server"}
 {"id": 298763, "section": "1", "name": "mysql_convert_table_format", "url": "/docs/linux/man/1-mysql_convert_table_format/", "title": "mysql_convert_table_format(1)", "description": "mariadb-convert-table-format – convert tables to use a given storage engine (mariadb-convert-table-format is now a symlink to mariadb-convert-table-format)"}
@@ -7715,13 +7715,13 @@
 {"id": 298765, "section": "1", "name": "mysql_find_rows", "url": "/docs/linux/man/1-mysql_find_rows/", "title": "mysql_find_rows(1)", "description": "mariadb-find-rows – extract SQL statements from files (mariadb-find-rows is now a symlink to mariadb-find-rows)"}
 {"id": 298766, "section": "1", "name": "mysql_fix_extensions", "url": "/docs/linux/man/1-mysql_fix_extensions/", "title": "mysql_fix_extensions(1)", "description": "mariadb-fix-extensions – normalize table file name extensions (mariadb-fix-extensions is now a symlink to mariadb-fix-extensions)"}
 {"id": 298767, "section": "1", "name": "mysql_fix_privilege_tables", "url": "/docs/linux/man/1-mysql_fix_privilege_tables/", "title": "mysql_fix_privilege_tables(1)", "description": "mysql_fix_privilege_tables – upgrade MySQL system tables"}
-{"id": 298768, "section": "1", "name": "mysql_install_db", "url": "/docs/linux/man/1-mysql_install_db/", "title": "mysql_install_db(1)", "description": "mysql_install_db – initialize MySQL data directory"}
+{"id": 298768, "section": "1", "name": "mysql_install_db", "url": "/docs/linux/man/1-mysql_install_db/", "title": "mysql_install_db(1)", "description": "mariadb-install-db – initialize MariaDB data directory (mariadb-install-db is now a symlink to mariadb-install-db)"}
 {"id": 298769, "section": "1", "name": "mysql_plugin", "url": "/docs/linux/man/1-mysql_plugin/", "title": "mysql_plugin(1)", "description": "mariadb-plugin – configure MariaDB server plugins (mariadb-plugin is now a symlink to mariadb-plugin)"}
 {"id": 298770, "section": "1", "name": "mysql_secure_installation", "url": "/docs/linux/man/1-mysql_secure_installation/", "title": "mysql_secure_installation(1)", "description": "mariadb-secure-installation – improve MariaDB installation security (mariadb-secure-installation is now a symlink to mariadb-secure-installation)"}
 {"id": 298771, "section": "1", "name": "mysql_setpermission", "url": "/docs/linux/man/1-mysql_setpermission/", "title": "mysql_setpermission(1)", "description": "mariadb-setpermission – interactively set permissions in grant tables (mariadb-setpermission is now a symlink to mariadb-setpermission)"}
 {"id": 298772, "section": "1", "name": "mysql_ssl_rsa_setup", "url": "/docs/linux/man/1-mysql_ssl_rsa_setup/", "title": "mysql_ssl_rsa_setup(1)", "description": "mysql_ssl_rsa_setup – create SSL/RSA files"}
 {"id": 298773, "section": "1", "name": "mysql_tzinfo_to_sql", "url": "/docs/linux/man/1-mysql_tzinfo_to_sql/", "title": "mysql_tzinfo_to_sql(1)", "description": "mariadb-tzinfo-to-sql – load the time zone tables (mariadb-tzinfo-to-sql is now a symlink to mariadb-tzinfo-to-sql)"}
-{"id": 298774, "section": "1", "name": "mysql_upgrade", "url": "/docs/linux/man/1-mysql_upgrade/", "title": "mysql_upgrade(1)", "description": "mysql_upgrade – check and upgrade MySQL tables"}
+{"id": 298774, "section": "1", "name": "mysql_upgrade", "url": "/docs/linux/man/1-mysql_upgrade/", "title": "mysql_upgrade(1)", "description": "mariadb-upgrade – check tables for MariaDB upgrade (mariadb-upgrade is now a symlink to mariadb-upgrade)"}
 {"id": 298775, "section": "1", "name": "mysql_waitpid", "url": "/docs/linux/man/1-mysql_waitpid/", "title": "mysql_waitpid(1)", "description": "mariadb-waitpid – kill process and wait for its termination (mariadb-waitpid is now a symlink to mariadb-waitpid)"}
 {"id": 298776, "section": "1", "name": "mysql_zap", "url": "/docs/linux/man/1-mysql_zap/", "title": "mysql_zap(1)", "description": "mysql_zap – kill processes that match a pattern"}
 {"id": 298777, "section": "1", "name": "mysqlaccess", "url": "/docs/linux/man/1-mysqlaccess/", "title": "mysqlaccess(1)", "description": "mariadb-access – client for checking access privileges (mariadb-access is now a symlink to mariadb-access)"}
@@ -7732,8 +7732,8 @@
 {"id": 298782, "section": "1", "name": "mysqlbinlog", "url": "/docs/linux/man/1-mysqlbinlog/", "title": "mysqlbinlog(1)", "description": "mariadb-binlog – utility for processing binary log files (mariadb-binlog is now a symlink to mariadb-binlog)"}
 {"id": 298783, "section": "1", "name": "mysqlbug", "url": "/docs/linux/man/1-mysqlbug/", "title": "mysqlbug(1)", "description": "mysqlbug – generate bug report"}
 {"id": 298784, "section": "1", "name": "mysqlcheck", "url": "/docs/linux/man/1-mysqlcheck/", "title": "mysqlcheck(1)", "description": "mariadb-check – a table maintenance program (mariadb-check is now a symlink to mariadb-check)"}
-{"id": 298785, "section": "1", "name": "mysqld_multi", "url": "/docs/linux/man/1-mysqld_multi/", "title": "mysqld_multi(1)", "description": "mysqld_multi – manage multiple MySQL servers"}
-{"id": 298786, "section": "1", "name": "mysqld_safe", "url": "/docs/linux/man/1-mysqld_safe/", "title": "mysqld_safe(1)", "description": "mysqld_safe – MySQL server startup script"}
+{"id": 298785, "section": "1", "name": "mysqld_multi", "url": "/docs/linux/man/1-mysqld_multi/", "title": "mysqld_multi(1)", "description": "mariadbd-multi – manage multiple MariaDB servers (mariadbd-multi is now a symlink to mariadbd-multi)"}
+{"id": 298786, "section": "1", "name": "mysqld_safe", "url": "/docs/linux/man/1-mysqld_safe/", "title": "mysqld_safe(1)", "description": "mariadbd-safe – MariaDB server startup script (mariadbd-safe is now a symlink to mariadbd-safe)"}
 {"id": 298787, "section": "1", "name": "mysqldbcompare", "url": "/docs/linux/man/1-mysqldbcompare/", "title": "mysqldbcompare(1)", "description": "mysqldbcompare – Compare Two Databases and Identify Differences"}
 {"id": 298788, "section": "1", "name": "mysqldbcopy", "url": "/docs/linux/man/1-mysqldbcopy/", "title": "mysqldbcopy(1)", "description": "mysqldbcopy – Copy Database Objects Between Servers"}
 {"id": 298789, "section": "1", "name": "mysqldbexport", "url": "/docs/linux/man/1-mysqldbexport/", "title": "mysqldbexport(1)", "description": "mysqldbexport – Export Object Definitions or Data from a Database"}
@@ -7760,15 +7760,15 @@
 {"id": 298810, "section": "1", "name": "mysqlserverinfo", "url": "/docs/linux/man/1-mysqlserverinfo/", "title": "mysqlserverinfo(1)", "description": "mysqlserverinfo – Display Common Diagnostic Information from a Server"}
 {"id": 298811, "section": "1", "name": "mysqlshow", "url": "/docs/linux/man/1-mysqlshow/", "title": "mysqlshow(1)", "description": "mariadb-show – display database, table, and column information (mariadb-show is now a symlink to mariadb-show)"}
 {"id": 298812, "section": "1", "name": "mysqlslap", "url": "/docs/linux/man/1-mysqlslap/", "title": "mysqlslap(1)", "description": "mariadb-slap – load emulation client (mariadb-slap is now a symlink to mariadb-slap)"}
-{"id": 298813, "section": "1", "name": "mysqltest", "url": "/docs/linux/man/1-mysqltest/", "title": "mysqltest(1)", "description": "mysqltest – program to run test cases mysqltest_embedded – program to run embedded test cases"}
-{"id": 298814, "section": "1", "name": "mysqltest_embedded", "url": "/docs/linux/man/1-mysqltest_embedded/", "title": "mysqltest_embedded(1)", "description": "mysqltest – program to run test cases mysqltest_embedded – program to run embedded test cases"}
+{"id": 298813, "section": "1", "name": "mysqltest", "url": "/docs/linux/man/1-mysqltest/", "title": "mysqltest(1)", "description": "mariadb-test – program to run test cases (mariadb-test is now a symlink to mariadb-test) mariadb-test-embedded – program to run embedded test cases"}
+{"id": 298814, "section": "1", "name": "mysqltest_embedded", "url": "/docs/linux/man/1-mysqltest_embedded/", "title": "mysqltest_embedded(1)", "description": "mariadb-test – program to run test cases (mariadb-test is now a symlink to mariadb-test) mariadb-test-embedded – program to run embedded test cases"}
 {"id": 298815, "section": "1", "name": "mysqluc", "url": "/docs/linux/man/1-mysqluc/", "title": "mysqluc(1)", "description": "mysqluc – Command line client for running MySQL Utilities"}
 {"id": 298816, "section": "1", "name": "mysqluserclone", "url": "/docs/linux/man/1-mysqluserclone/", "title": "mysqluserclone(1)", "description": "mysqluserclone – Clone Existing User to Create New User"}
 {"id": 298817, "section": "1", "name": "mysqueak", "url": "/docs/linux/man/1-mysqueak/", "title": "mysqueak(1)", "description": "mysqueak – desktop frontend to Squeak"}
 {"id": 298818, "section": "1", "name": "mytop", "url": "/docs/linux/man/1-mytop/", "title": "mytop(1)", "description": "mytop – display MariaDB server performance info like 'top'"}
 {"id": 298819, "section": "1", "name": "mzip", "url": "/docs/linux/man/1-mzip/", "title": "mzip(1)", "description": "mzip – change protection mode and eject disk on Zip/Jaz drive"}
-{"id": 298820, "section": "1", "name": "nacl-sha256", "url": "/docs/linux/man/1-nacl-sha256/", "title": "nacl-sha256(1)", "description": "nacl-sha256 — program to calculate the sha256 hash"}
-{"id": 298821, "section": "1", "name": "nacl-sha512", "url": "/docs/linux/man/1-nacl-sha512/", "title": "nacl-sha512(1)", "description": "nacl-sha512 — program to calculate the sha512 hash"}
+{"id": 298820, "section": "1", "name": "nacl-sha256", "url": "/docs/linux/man/1-nacl-sha256/", "title": "nacl-sha256(1)", "description": "nacl-sha256 – program to calculate the sha256 hash"}
+{"id": 298821, "section": "1", "name": "nacl-sha512", "url": "/docs/linux/man/1-nacl-sha512/", "title": "nacl-sha512(1)", "description": "nacl-sha512 – program to calculate the sha512 hash"}
 {"id": 298822, "section": "1", "name": "nad2nad", "url": "/docs/linux/man/1-nad2nad/", "title": "nad2nad(1)", "description": "nad2nad – North American Datum conversion filter"}
 {"id": 298823, "section": "1", "name": "nagi", "url": "/docs/linux/man/1-nagi/", "title": "nagi(1)", "description": "nagi – Sierra Online ™ AGI game interpreter"}
 {"id": 298824, "section": "1", "name": "naim", "url": "/docs/linux/man/1-naim/", "title": "naim(1)", "description": "naim – console mode chat client"}
@@ -7798,10 +7798,10 @@
 {"id": 298848, "section": "1", "name": "nbackup", "url": "/docs/linux/man/1-nbackup/", "title": "nbackup(1)", "description": "nbackup – Physical backup manager for Firebird"}
 {"id": 298849, "section": "1", "name": "nbd-server", "url": "/docs/linux/man/1-nbd-server/", "title": "nbd-server(1)", "description": "nbd-server – serve a file as a block device to other computers running the GNU/Linux(tm) or GNU/Hurd Operating System"}
 {"id": 298850, "section": "1", "name": "nbd-trdump", "url": "/docs/linux/man/1-nbd-trdump/", "title": "nbd-trdump(1)", "description": "nbd-trdump – translate an nbd transaction log into human readable form"}
-{"id": 298851, "section": "1", "name": "nbp", "url": "/docs/linux/man/1-nbp/", "title": "nbp(1)", "description": "nbp, nbplkup, nbprgstr, nbpunrgstr – access NBP database"}
-{"id": 298852, "section": "1", "name": "nbplkup", "url": "/docs/linux/man/1-nbplkup/", "title": "nbplkup(1)", "description": "nbp, nbplkup, nbprgstr, nbpunrgstr – access NBP database"}
-{"id": 298853, "section": "1", "name": "nbprgstr", "url": "/docs/linux/man/1-nbprgstr/", "title": "nbprgstr(1)", "description": "nbp, nbplkup, nbprgstr, nbpunrgstr – access NBP database"}
-{"id": 298854, "section": "1", "name": "nbpunrgstr", "url": "/docs/linux/man/1-nbpunrgstr/", "title": "nbpunrgstr(1)", "description": "nbp, nbplkup, nbprgstr, nbpunrgstr – access NBP database"}
+{"id": 298851, "section": "1", "name": "nbp", "url": "/docs/linux/man/1-nbp/", "title": "nbp(1)", "description": "nbplkup – look up registered AppleTalk entities on the network"}
+{"id": 298852, "section": "1", "name": "nbplkup", "url": "/docs/linux/man/1-nbplkup/", "title": "nbplkup(1)", "description": "nbplkup – look up registered AppleTalk entities on the network"}
+{"id": 298853, "section": "1", "name": "nbprgstr", "url": "/docs/linux/man/1-nbprgstr/", "title": "nbprgstr(1)", "description": "nbprgstr, nbpunrgstr – manage AppleTalk entry registration on the network"}
+{"id": 298854, "section": "1", "name": "nbpunrgstr", "url": "/docs/linux/man/1-nbpunrgstr/", "title": "nbpunrgstr(1)", "description": "nbprgstr, nbpunrgstr – manage AppleTalk entry registration on the network"}
 {"id": 298855, "section": "1", "name": "nc-openbsd", "url": "/docs/linux/man/1-nc-openbsd/", "title": "nc-openbsd(1)", "description": "nc – arbitrary TCP and UDP connections and listens"}
 {"id": 298856, "section": "1", "name": "nc", "url": "/docs/linux/man/1-nc/", "title": "nc(1)", "description": "nc – arbitrary TCP and UDP connections and listens"}
 {"id": 298857, "section": "1", "name": "nc2xy", "url": "/docs/linux/man/1-nc2xy/", "title": "nc2xy(1)", "description": "nc2xy – Converting netCDF column file(s) to ASCII xy data"}
@@ -7886,7 +7886,7 @@
 {"id": 298936, "section": "1", "name": "ndctl", "url": "/docs/linux/man/1-ndctl/", "title": "ndctl(1)", "description": "ndctl – Manage \"libnvdimm\" subsystem devices (Non-volatile Memory)"}
 {"id": 298937, "section": "1", "name": "ndiff", "url": "/docs/linux/man/1-ndiff/", "title": "ndiff(1)", "description": "ndiff – Utility to compare the results of Nmap scans"}
 {"id": 298938, "section": "1", "name": "ndisasm", "url": "/docs/linux/man/1-ndisasm/", "title": "ndisasm(1)", "description": "ndisasm – the Netwide Disassembler, an 80x86 binary file disassembler"}
-{"id": 298939, "section": "1", "name": "ndmetis", "url": "/docs/linux/man/1-ndmetis/", "title": "ndmetis(1)", "description": "ndmetis – Computes a fill-reducing ordering of the vertices of the graph using multilevel nested dissection."}
+{"id": 298939, "section": "1", "name": "ndmetis", "url": "/docs/linux/man/1-ndmetis/", "title": "ndmetis(1)", "description": "ndmetis – manual page for ndmetis 5.1.0"}
 {"id": 298940, "section": "1", "name": "ndrdump", "url": "/docs/linux/man/1-ndrdump/", "title": "ndrdump(1)", "description": "ndrdump – DCE/RPC Packet Parser and Dumper"}
 {"id": 298941, "section": "1", "name": "nearblack", "url": "/docs/linux/man/1-nearblack/", "title": "nearblack(1)", "description": "nearblack – Convert nearly black/white borders to black."}
 {"id": 298942, "section": "1", "name": "nearneighbor", "url": "/docs/linux/man/1-nearneighbor/", "title": "nearneighbor(1)", "description": "nearneighbor – \"Grid table data using a \"\"Nearest neighbor\"\" algorithm\""}
@@ -7936,13 +7936,13 @@
 {"id": 298986, "section": "1", "name": "newuidmap", "url": "/docs/linux/man/1-newuidmap/", "title": "newuidmap(1)", "description": "newuidmap – set the uid mapping of a user namespace"}
 {"id": 298987, "section": "1", "name": "next", "url": "/docs/linux/man/1-next/", "title": "next(1)", "description": "next – show the next nmh message"}
 {"id": 298988, "section": "1", "name": "nf", "url": "/docs/linux/man/1-nf/", "title": "nf(1)", "description": "col1 .. col9, NF – awk and print a column (based on the name of the program, 1-9)"}
-{"id": 298989, "section": "1", "name": "nfanon", "url": "/docs/linux/man/1-nfanon/", "title": "nfanon(1)", "description": "nfanon – netflow anonymisation"}
-{"id": 298990, "section": "1", "name": "nfcapd", "url": "/docs/linux/man/1-nfcapd/", "title": "nfcapd(1)", "description": "nfcapd – netflow capture daemon"}
-{"id": 298991, "section": "1", "name": "nfdump", "url": "/docs/linux/man/1-nfdump/", "title": "nfdump(1)", "description": "nfdump – netflow display and analyze program"}
-{"id": 298992, "section": "1", "name": "nfexpire", "url": "/docs/linux/man/1-nfexpire/", "title": "nfexpire(1)", "description": "nfexpire – data expiry program"}
+{"id": 298989, "section": "1", "name": "nfanon", "url": "/docs/linux/man/1-nfanon/", "title": "nfanon(1)", "description": "nfanon – anonymize the IP addresses"}
+{"id": 298990, "section": "1", "name": "nfcapd", "url": "/docs/linux/man/1-nfcapd/", "title": "nfcapd(1)", "description": "nfcapd – flow collector for netflow version v1, v5/v7 v9 and ipfix"}
+{"id": 298991, "section": "1", "name": "nfdump", "url": "/docs/linux/man/1-nfdump/", "title": "nfdump(1)", "description": "nfdump – flow display and analysis program"}
+{"id": 298992, "section": "1", "name": "nfexpire", "url": "/docs/linux/man/1-nfexpire/", "title": "nfexpire(1)", "description": "nfexpire – manage expiration of flow files based on time or volume."}
 {"id": 298993, "section": "1", "name": "nforenum", "url": "/docs/linux/man/1-nforenum/", "title": "nforenum(1)", "description": "NFORenum – A tool for checking NFO code for errors, and for beautifying that code"}
 {"id": 298994, "section": "1", "name": "nfprofile", "url": "/docs/linux/man/1-nfprofile/", "title": "nfprofile(1)", "description": "nfprofile – netflow profiler"}
-{"id": 298995, "section": "1", "name": "nfreplay", "url": "/docs/linux/man/1-nfreplay/", "title": "nfreplay(1)", "description": "nfreplay – netflow replay program"}
+{"id": 298995, "section": "1", "name": "nfreplay", "url": "/docs/linux/man/1-nfreplay/", "title": "nfreplay(1)", "description": "nfreplay – replay binary flow files as netflow version v5 or v9 to a remote host"}
 {"id": 298996, "section": "1", "name": "nfs4_getfacl", "url": "/docs/linux/man/1-nfs4_getfacl/", "title": "nfs4_getfacl(1)", "description": "nfs4_getfacl – get NFSv4 file/directory access control lists"}
 {"id": 298997, "section": "1", "name": "nfs4_setfacl", "url": "/docs/linux/man/1-nfs4_setfacl/", "title": "nfs4_setfacl(1)", "description": "nfs4_setfacl, nfs4_editfacl – manipulate NFSv4 file/directory access control lists"}
 {"id": 298998, "section": "1", "name": "nfsiostat-sysstat", "url": "/docs/linux/man/1-nfsiostat-sysstat/", "title": "nfsiostat-sysstat(1)", "description": "nfsiostat-sysstat (the nfsiostat command from the sysstat package) – Report input/output statistics for network filesystems (NFS)."}
@@ -8143,18 +8143,18 @@
 {"id": 299193, "section": "1", "name": "nurbs-config", "url": "/docs/linux/man/1-nurbs-config/", "title": "nurbs-config(1)", "description": "nurbs++-config – script to get information about the installed version of nurbs++"}
 {"id": 299194, "section": "1", "name": "nutcpc", "url": "/docs/linux/man/1-nutcpc/", "title": "nutcpc(1)", "description": "nutcpc – NuFW console-mode client for GNU/Linux and BSD systems"}
 {"id": 299195, "section": "1", "name": "nuxwdog", "url": "/docs/linux/man/1-nuxwdog/", "title": "nuxwdog(1)", "description": "nuxwdog – Provides a simple watchdog process that can be used to start, stop, monitor, or reconfigure a server process."}
-{"id": 299196, "section": "1", "name": "nvassemble", "url": "/docs/linux/man/1-nvassemble/", "title": "nvassemble(1)", "description": ""}
+{"id": 299196, "section": "1", "name": "nvassemble", "url": "/docs/linux/man/1-nvassemble/", "title": "nvassemble(1)", "description": "nvassemble – Create cubemap DDS files from multiple images."}
 {"id": 299197, "section": "1", "name": "nvclock", "url": "/docs/linux/man/1-nvclock/", "title": "nvclock(1)", "description": "nvclock – Overclock your nVidia graphics adapter."}
-{"id": 299198, "section": "1", "name": "nvcompress", "url": "/docs/linux/man/1-nvcompress/", "title": "nvcompress(1)", "description": "NVIDIA – manual page for NVIDIA Texture Tools 2.0 – Copyright NVIDIA Corporation 2007"}
-{"id": 299199, "section": "1", "name": "nvddsinfo", "url": "/docs/linux/man/1-nvddsinfo/", "title": "nvddsinfo(1)", "description": ""}
-{"id": 299200, "section": "1", "name": "nvdecompress", "url": "/docs/linux/man/1-nvdecompress/", "title": "nvdecompress(1)", "description": ""}
+{"id": 299198, "section": "1", "name": "nvcompress", "url": "/docs/linux/man/1-nvcompress/", "title": "nvcompress(1)", "description": "nvcompress – Compresses the given image and produces a DDS file."}
+{"id": 299199, "section": "1", "name": "nvddsinfo", "url": "/docs/linux/man/1-nvddsinfo/", "title": "nvddsinfo(1)", "description": "nvddsinfo – Outputs information about the given DDS file."}
+{"id": 299200, "section": "1", "name": "nvdecompress", "url": "/docs/linux/man/1-nvdecompress/", "title": "nvdecompress(1)", "description": "nvdecompress – Decompresses the given DDS file."}
 {"id": 299201, "section": "1", "name": "nvidia-cuda-mps-control", "url": "/docs/linux/man/1-nvidia-cuda-mps-control/", "title": "nvidia-cuda-mps-control(1)", "description": "nvidia-cuda-mps-control – NVIDIA CUDA Multi Process Service management program"}
 {"id": 299202, "section": "1", "name": "nvidia-persistenced", "url": "/docs/linux/man/1-nvidia-persistenced/", "title": "nvidia-persistenced(1)", "description": "nvidia-persistenced – A daemon to maintain persistent software state in the NVIDIA driver."}
 {"id": 299203, "section": "1", "name": "nvidia-settings", "url": "/docs/linux/man/1-nvidia-settings/", "title": "nvidia-settings(1)", "description": "nvidia-settings – configure the NVIDIA graphics driver"}
 {"id": 299204, "section": "1", "name": "nvidia-smi", "url": "/docs/linux/man/1-nvidia-smi/", "title": "nvidia-smi(1)", "description": "nvidia-smi – NVIDIA System Management Interface program"}
 {"id": 299205, "section": "1", "name": "nvidia-xconfig", "url": "/docs/linux/man/1-nvidia-xconfig/", "title": "nvidia-xconfig(1)", "description": "nvidia-xconfig – manipulate X configuration files for the NVIDIA driver"}
 {"id": 299206, "section": "1", "name": "nvim", "url": "/docs/linux/man/1-nvim/", "title": "nvim(1)", "description": "nvim – edit text"}
-{"id": 299207, "section": "1", "name": "nvimgdiff", "url": "/docs/linux/man/1-nvimgdiff/", "title": "nvimgdiff(1)", "description": "NVIDIA – manual page for NVIDIA Texture Tools – Copyright NVIDIA Corporation 2007"}
+{"id": 299207, "section": "1", "name": "nvimgdiff", "url": "/docs/linux/man/1-nvimgdiff/", "title": "nvimgdiff(1)", "description": "nvimgdiff – Creates a diff for the two provided images"}
 {"id": 299208, "section": "1", "name": "nviz", "url": "/docs/linux/man/1-nviz/", "title": "nviz(1)", "description": "nviz – nviz – Visualization and animation tool for GRASS data"}
 {"id": 299209, "section": "1", "name": "nvlc", "url": "/docs/linux/man/1-nvlc/", "title": "nvlc(1)", "description": "vlc, qvlc, svlc, nvlc, rvlc, cvlc – the VLC media player"}
 {"id": 299210, "section": "1", "name": "nvme-admin-passthru", "url": "/docs/linux/man/1-nvme-admin-passthru/", "title": "nvme-admin-passthru(1)", "description": "nvme-admin-passthru – Submit an arbitrary admin command, return results"}
@@ -8196,7 +8196,7 @@
 {"id": 299246, "section": "1", "name": "nvme-write-zeroes", "url": "/docs/linux/man/1-nvme-write-zeroes/", "title": "nvme-write-zeroes(1)", "description": "nvme-write-zeroes – Send an NVMe write zeroes command, return results"}
 {"id": 299247, "section": "1", "name": "nvme-write", "url": "/docs/linux/man/1-nvme-write/", "title": "nvme-write(1)", "description": "nvme-write – Send an NVMe write command, provide results"}
 {"id": 299248, "section": "1", "name": "nvme", "url": "/docs/linux/man/1-nvme/", "title": "nvme(1)", "description": "nvme – the NVMe storage command line interface utility (nvme-cli)"}
-{"id": 299249, "section": "1", "name": "nvzoom", "url": "/docs/linux/man/1-nvzoom/", "title": "nvzoom(1)", "description": "NVIDIA – manual page for NVIDIA Texture Tools – Copyright NVIDIA Corporation 2007"}
+{"id": 299249, "section": "1", "name": "nvzoom", "url": "/docs/linux/man/1-nvzoom/", "title": "nvzoom(1)", "description": "nvzoom – Scales the given image."}
 {"id": 299250, "section": "1", "name": "nwauth", "url": "/docs/linux/man/1-nwauth/", "title": "nwauth(1)", "description": "nwauth – Verify username/password"}
 {"id": 299251, "section": "1", "name": "nwbols", "url": "/docs/linux/man/1-nwbols/", "title": "nwbols(1)", "description": "nwbols – List NetWare Bindery Objects"}
 {"id": 299252, "section": "1", "name": "nwboprops", "url": "/docs/linux/man/1-nwboprops/", "title": "nwboprops(1)", "description": "nwboprops – List properies of a NetWare Bindery Object"}
@@ -8222,16 +8222,16 @@
 {"id": 299272, "section": "1", "name": "nxtrc", "url": "/docs/linux/man/1-nxtrc/", "title": "nxtrc(1)", "description": "nxtrc – a program to interact with LEGO NXT via BlueTooth"}
 {"id": 299273, "section": "1", "name": "nxtvepg", "url": "/docs/linux/man/1-nxtvepg/", "title": "nxtvepg(1)", "description": "nxtvepg – Receiving, Browsing and Analyzing Nextview EPG data"}
 {"id": 299274, "section": "1", "name": "nxtvepgd", "url": "/docs/linux/man/1-nxtvepgd/", "title": "nxtvepgd(1)", "description": "nxtvepg – Receiving, Browsing and Analyzing Nextview EPG data"}
-{"id": 299275, "section": "1", "name": "nytprofcalls", "url": "/docs/linux/man/1-nytprofcalls/", "title": "nytprofcalls(1)", "description": ""}
-{"id": 299276, "section": "1", "name": "nytprofcg", "url": "/docs/linux/man/1-nytprofcg/", "title": "nytprofcg(1)", "description": ""}
+{"id": 299275, "section": "1", "name": "nytprofcalls", "url": "/docs/linux/man/1-nytprofcalls/", "title": "nytprofcalls(1)", "description": "nytprofcalls – experimental"}
+{"id": 299276, "section": "1", "name": "nytprofcg", "url": "/docs/linux/man/1-nytprofcg/", "title": "nytprofcg(1)", "description": "nytprofcg – Convert an NYTProf profile into Callgrind format"}
 {"id": 299277, "section": "1", "name": "nytprofcsv", "url": "/docs/linux/man/1-nytprofcsv/", "title": "nytprofcsv(1)", "description": "nytprofcsv – (DEPRECATED) Devel::NYTProf::Reader CSV format implementation"}
 {"id": 299278, "section": "1", "name": "nytprofhtml", "url": "/docs/linux/man/1-nytprofhtml/", "title": "nytprofhtml(1)", "description": "nytprofhtml – Generate reports from Devel::NYTProf data"}
-{"id": 299279, "section": "1", "name": "nytprofmerge", "url": "/docs/linux/man/1-nytprofmerge/", "title": "nytprofmerge(1)", "description": ""}
+{"id": 299279, "section": "1", "name": "nytprofmerge", "url": "/docs/linux/man/1-nytprofmerge/", "title": "nytprofmerge(1)", "description": "nytprofmerge – Reads multiple NYTProf profiles and outputs a merged one"}
 {"id": 299280, "section": "1", "name": "nytprofpf", "url": "/docs/linux/man/1-nytprofpf/", "title": "nytprofpf(1)", "description": ""}
 {"id": 299281, "section": "1", "name": "nyxmms2", "url": "/docs/linux/man/1-nyxmms2/", "title": "nyxmms2(1)", "description": "nycli – New Korving CLI"}
 {"id": 299282, "section": "1", "name": "olschema2ldif", "url": "/docs/linux/man/1-olschema2ldif/", "title": "olschema2ldif(1)", "description": "oLschema2ldif – Converts LDAP schema's to LDB-compatible LDIF"}
 {"id": 299283, "section": "1", "name": "oathtool", "url": "/docs/linux/man/1-oathtool/", "title": "oathtool(1)", "description": "oathtool – OATH one-time password tool"}
-{"id": 299284, "section": "1", "name": "obabel", "url": "/docs/linux/man/1-obabel/", "title": "obabel(1)", "description": "babel , obabel – a converter for chemistry and molecular modeling data files"}
+{"id": 299284, "section": "1", "name": "obabel", "url": "/docs/linux/man/1-obabel/", "title": "obabel(1)", "description": "obabel – a converter for chemistry and molecular modeling data files"}
 {"id": 299285, "section": "1", "name": "obchiral", "url": "/docs/linux/man/1-obchiral/", "title": "obchiral(1)", "description": "obchiral – print molecular chirality information"}
 {"id": 299286, "section": "1", "name": "obconformer", "url": "/docs/linux/man/1-obconformer/", "title": "obconformer(1)", "description": "obconformer – generate conformer coordinates"}
 {"id": 299287, "section": "1", "name": "obenergy", "url": "/docs/linux/man/1-obenergy/", "title": "obenergy(1)", "description": "obenergy – calculate the energy for a molecule"}
@@ -8253,7 +8253,7 @@
 {"id": 299303, "section": "1", "name": "obrotate", "url": "/docs/linux/man/1-obrotate/", "title": "obrotate(1)", "description": "obrotate – batch-rotate dihedral angles matching SMARTS patterns"}
 {"id": 299304, "section": "1", "name": "observations2map", "url": "/docs/linux/man/1-observations2map/", "title": "observations2map(1)", "description": "observations2map – Transforms a set of pairs <pose,observation> into metric maps."}
 {"id": 299305, "section": "1", "name": "obspectrophore", "url": "/docs/linux/man/1-obspectrophore/", "title": "obspectrophore(1)", "description": "obspectrophore – SPECTROPHORE calculator"}
-{"id": 299306, "section": "1", "name": "obxprop", "url": "/docs/linux/man/1-obxprop/", "title": "obxprop(1)", "description": "openbox — A minimalistic, highly configurable, next generation window manager with extensive standards support."}
+{"id": 299306, "section": "1", "name": "obxprop", "url": "/docs/linux/man/1-obxprop/", "title": "obxprop(1)", "description": "openbox – A minimalistic, highly configurable, next generation window manager with extensive standards support."}
 {"id": 299307, "section": "1", "name": "ocaml", "url": "/docs/linux/man/1-ocaml/", "title": "ocaml(1)", "description": "ocaml – The OCaml interactive toplevel"}
 {"id": 299308, "section": "1", "name": "ocamlbuild", "url": "/docs/linux/man/1-ocamlbuild/", "title": "ocamlbuild(1)", "description": "ocamlbuild – The OCaml project compilation tool"}
 {"id": 299309, "section": "1", "name": "ocamlc-opt", "url": "/docs/linux/man/1-ocamlc-opt/", "title": "ocamlc-opt(1)", "description": "ocamlc – The OCaml bytecode compiler"}
@@ -8328,12 +8328,12 @@
 {"id": 299378, "section": "1", "name": "odvips", "url": "/docs/linux/man/1-odvips/", "title": "odvips(1)", "description": "dvips – convert a TeX DVI file to PostScript"}
 {"id": 299379, "section": "1", "name": "odvitype", "url": "/docs/linux/man/1-odvitype/", "title": "odvitype(1)", "description": "dvitype, odvitype – translate a dvi file for humans"}
 {"id": 299380, "section": "1", "name": "offlineimap", "url": "/docs/linux/man/1-offlineimap/", "title": "offlineimap(1)", "description": "offlineimap – Synchronize mailboxes and Maildirs both ways or one either way."}
-{"id": 299381, "section": "1", "name": "ofl", "url": "/docs/linux/man/1-ofl/", "title": "ofl(1)", "description": "ofl — open file lister"}
+{"id": 299381, "section": "1", "name": "ofl", "url": "/docs/linux/man/1-ofl/", "title": "ofl(1)", "description": "ofl – open file lister"}
 {"id": 299382, "section": "1", "name": "ofm2opl", "url": "/docs/linux/man/1-ofm2opl/", "title": "ofm2opl(1)", "description": "ofm2opl – convert Omega and TeX font-metric files to property-list files"}
 {"id": 299383, "section": "1", "name": "ofxconnect", "url": "/docs/linux/man/1-ofxconnect/", "title": "ofxconnect(1)", "description": "ofxconnect – Create a statement request file"}
 {"id": 299384, "section": "1", "name": "ofxdump", "url": "/docs/linux/man/1-ofxdump/", "title": "ofxdump(1)", "description": "ofxdump – Dump content of OFX files as human-readable text"}
 {"id": 299385, "section": "1", "name": "ogg123", "url": "/docs/linux/man/1-ogg123/", "title": "ogg123(1)", "description": "ogg123 – plays Ogg, and FLAC files"}
-{"id": 299386, "section": "1", "name": "oggcat", "url": "/docs/linux/man/1-oggcat/", "title": "oggcat(1)", "description": "oggCat – concatenates two ogg video files (.ogv, .ogg or oga)"}
+{"id": 299386, "section": "1", "name": "oggcat", "url": "/docs/linux/man/1-oggcat/", "title": "oggcat(1)", "description": "oggCat – concatenates two or more ogg files"}
 {"id": 299387, "section": "1", "name": "oggcut", "url": "/docs/linux/man/1-oggcut/", "title": "oggcut(1)", "description": "oggCut – extracts parts of an ogg file (.ogv, .ogg and .oga)"}
 {"id": 299388, "section": "1", "name": "oggjoin", "url": "/docs/linux/man/1-oggjoin/", "title": "oggjoin(1)", "description": "oggJOIN – multiplexes ogg streams (.ogv, .ogg or oga)"}
 {"id": 299389, "section": "1", "name": "oggresize", "url": "/docs/linux/man/1-oggresize/", "title": "oggresize(1)", "description": "oggResize – resizes ogg files in multiple ways"}
@@ -8344,24 +8344,24 @@
 {"id": 299394, "section": "1", "name": "oggdec", "url": "/docs/linux/man/1-oggdec/", "title": "oggdec(1)", "description": "oggdec – simple decoder, Ogg Vorbis file to PCM audio file (Wave or RAW)."}
 {"id": 299395, "section": "1", "name": "oggenc", "url": "/docs/linux/man/1-oggenc/", "title": "oggenc(1)", "description": "oggenc – encode audio into the Ogg Vorbis format"}
 {"id": 299396, "section": "1", "name": "ogginfo", "url": "/docs/linux/man/1-ogginfo/", "title": "ogginfo(1)", "description": "ogginfo – gives information about Ogg files, and does extensive validity checking"}
-{"id": 299397, "section": "1", "name": "oggz-chop", "url": "/docs/linux/man/1-oggz-chop/", "title": "oggz-chop(1)", "description": "oggz-chop — Extract the part of an Ogg file between given start and/or end times."}
-{"id": 299398, "section": "1", "name": "oggz-codecs", "url": "/docs/linux/man/1-oggz-codecs/", "title": "oggz-codecs(1)", "description": "oggz-codecs — List codecs in one or more Ogg files and their bitstreams."}
-{"id": 299399, "section": "1", "name": "oggz-comment", "url": "/docs/linux/man/1-oggz-comment/", "title": "oggz-comment(1)", "description": "oggz-comment — List or edit comments in an Ogg file."}
-{"id": 299400, "section": "1", "name": "oggz-diff", "url": "/docs/linux/man/1-oggz-diff/", "title": "oggz-diff(1)", "description": "oggz-diff — Hexdump the packets of two Ogg files and output differences"}
-{"id": 299401, "section": "1", "name": "oggz-dump", "url": "/docs/linux/man/1-oggz-dump/", "title": "oggz-dump(1)", "description": "oggz-dump — Hexdump packets of an Ogg file, or revert an Ogg file from such a hexdump"}
-{"id": 299402, "section": "1", "name": "oggz-info", "url": "/docs/linux/man/1-oggz-info/", "title": "oggz-info(1)", "description": "oggz-info — Display information about one or more Ogg files and their bitstreams."}
-{"id": 299403, "section": "1", "name": "oggz-known-codecs", "url": "/docs/linux/man/1-oggz-known-codecs/", "title": "oggz-known-codecs(1)", "description": "oggz-known-codecs — List codecs known by this version of Oggz"}
-{"id": 299404, "section": "1", "name": "oggz-merge", "url": "/docs/linux/man/1-oggz-merge/", "title": "oggz-merge(1)", "description": "oggz-merge — Merge Ogg files together, interleaving pages in order of presentation time."}
-{"id": 299405, "section": "1", "name": "oggz-rip", "url": "/docs/linux/man/1-oggz-rip/", "title": "oggz-rip(1)", "description": "oggz-rip — Extract one or more logical bitstreams from an Ogg file."}
-{"id": 299406, "section": "1", "name": "oggz-scan", "url": "/docs/linux/man/1-oggz-scan/", "title": "oggz-scan(1)", "description": "oggz-scan — Scan an Ogg file and output characteristic landmarks"}
-{"id": 299407, "section": "1", "name": "oggz-sort", "url": "/docs/linux/man/1-oggz-sort/", "title": "oggz-sort(1)", "description": "oggz-sort — Sort the pages of an Ogg file in order of presentation time."}
-{"id": 299408, "section": "1", "name": "oggz-validate", "url": "/docs/linux/man/1-oggz-validate/", "title": "oggz-validate(1)", "description": "oggz-validate — Validate the Ogg framing of one or more files"}
-{"id": 299409, "section": "1", "name": "oggz", "url": "/docs/linux/man/1-oggz/", "title": "oggz(1)", "description": "oggz — inspect and manipulate Ogg multimedia files"}
+{"id": 299397, "section": "1", "name": "oggz-chop", "url": "/docs/linux/man/1-oggz-chop/", "title": "oggz-chop(1)", "description": "oggz-chop – Extract the part of an Ogg file between given start and/or end times."}
+{"id": 299398, "section": "1", "name": "oggz-codecs", "url": "/docs/linux/man/1-oggz-codecs/", "title": "oggz-codecs(1)", "description": "oggz-codecs – List codecs in one or more Ogg files and their bitstreams."}
+{"id": 299399, "section": "1", "name": "oggz-comment", "url": "/docs/linux/man/1-oggz-comment/", "title": "oggz-comment(1)", "description": "oggz-comment – List or edit comments in an Ogg file."}
+{"id": 299400, "section": "1", "name": "oggz-diff", "url": "/docs/linux/man/1-oggz-diff/", "title": "oggz-diff(1)", "description": "oggz-diff – Hexdump the packets of two Ogg files and output differences"}
+{"id": 299401, "section": "1", "name": "oggz-dump", "url": "/docs/linux/man/1-oggz-dump/", "title": "oggz-dump(1)", "description": "oggz-dump – Hexdump packets of an Ogg file, or revert an Ogg file from such a hexdump"}
+{"id": 299402, "section": "1", "name": "oggz-info", "url": "/docs/linux/man/1-oggz-info/", "title": "oggz-info(1)", "description": "oggz-info – Display information about one or more Ogg files and their bitstreams."}
+{"id": 299403, "section": "1", "name": "oggz-known-codecs", "url": "/docs/linux/man/1-oggz-known-codecs/", "title": "oggz-known-codecs(1)", "description": "oggz-known-codecs – List codecs known by this version of Oggz"}
+{"id": 299404, "section": "1", "name": "oggz-merge", "url": "/docs/linux/man/1-oggz-merge/", "title": "oggz-merge(1)", "description": "oggz-merge – Merge Ogg files together, interleaving pages in order of presentation time."}
+{"id": 299405, "section": "1", "name": "oggz-rip", "url": "/docs/linux/man/1-oggz-rip/", "title": "oggz-rip(1)", "description": "oggz-rip – Extract one or more logical bitstreams from an Ogg file."}
+{"id": 299406, "section": "1", "name": "oggz-scan", "url": "/docs/linux/man/1-oggz-scan/", "title": "oggz-scan(1)", "description": "oggz-scan – Scan an Ogg file and output characteristic landmarks"}
+{"id": 299407, "section": "1", "name": "oggz-sort", "url": "/docs/linux/man/1-oggz-sort/", "title": "oggz-sort(1)", "description": "oggz-sort – Sort the pages of an Ogg file in order of presentation time."}
+{"id": 299408, "section": "1", "name": "oggz-validate", "url": "/docs/linux/man/1-oggz-validate/", "title": "oggz-validate(1)", "description": "oggz-validate – Validate the Ogg framing of one or more files"}
+{"id": 299409, "section": "1", "name": "oggz", "url": "/docs/linux/man/1-oggz/", "title": "oggz(1)", "description": "oggz – inspect and manipulate Ogg multimedia files"}
 {"id": 299410, "section": "1", "name": "ogmcat", "url": "/docs/linux/man/1-ogmcat/", "title": "ogmcat(1)", "description": "ogmcat – Concatenate several OGG/OGM files into one big OGG/OGM file"}
 {"id": 299411, "section": "1", "name": "ogmdemux", "url": "/docs/linux/man/1-ogmdemux/", "title": "ogmdemux(1)", "description": "ogmdemux – Extract streams from OGG/OGM files into separate files"}
 {"id": 299412, "section": "1", "name": "ogminfo", "url": "/docs/linux/man/1-ogminfo/", "title": "ogminfo(1)", "description": "ogminfo – Print information about streams in OGG/OGM files"}
 {"id": 299413, "section": "1", "name": "ogmmerge", "url": "/docs/linux/man/1-ogmmerge/", "title": "ogmmerge(1)", "description": "ogmmerge – Merge multimedia streams into an OGG/OGM file"}
-{"id": 299414, "section": "1", "name": "ogmsplit", "url": "/docs/linux/man/1-ogmsplit/", "title": "ogmsplit(1)", "description": "ogmsplit – Split OGG/OGM files into sevaral smaller OGG/OGM files"}
+{"id": 299414, "section": "1", "name": "ogmsplit", "url": "/docs/linux/man/1-ogmsplit/", "title": "ogmsplit(1)", "description": "ogmsplit – Split OGG/OGM files into several smaller OGG/OGM files"}
 {"id": 299415, "section": "1", "name": "ogonkify", "url": "/docs/linux/man/1-ogonkify/", "title": "ogonkify(1)", "description": "ogonkify – international support for PostScript"}
 {"id": 299416, "section": "1", "name": "ogr2ogr", "url": "/docs/linux/man/1-ogr2ogr/", "title": "ogr2ogr(1)", "description": "ogr2ogr – Converts simple features data between file formats."}
 {"id": 299417, "section": "1", "name": "ogr_utilities", "url": "/docs/linux/man/1-ogr_utilities/", "title": "ogr_utilities(1)", "description": "ogr_utilities – OGR Utility Programs The following utilities are distributed as part of the OGR Simple Features toolkit:"}
@@ -8415,7 +8415,7 @@
 {"id": 299465, "section": "1", "name": "opagetvf_env", "url": "/docs/linux/man/1-opagetvf_env/", "title": "opagetvf_env(1)", "description": ""}
 {"id": 299466, "section": "1", "name": "opahfirev", "url": "/docs/linux/man/1-opahfirev/", "title": "opahfirev(1)", "description": "opahfirev"}
 {"id": 299467, "section": "1", "name": "opainfo", "url": "/docs/linux/man/1-opainfo/", "title": "opainfo(1)", "description": "opainfo"}
-{"id": 299468, "section": "1", "name": "opalcc", "url": "/docs/linux/man/1-opalcc/", "title": "opalcc(1)", "description": "opalcc — Open PAL C wrapper compiler"}
+{"id": 299468, "section": "1", "name": "opalcc", "url": "/docs/linux/man/1-opalcc/", "title": "opalcc(1)", "description": "opal_wrapper – Back-end Open MPI wrapper command"}
 {"id": 299469, "section": "1", "name": "opal_wrapper", "url": "/docs/linux/man/1-opal_wrapper/", "title": "opal_wrapper(1)", "description": "opal_wrapper – Back-end Open MPI wrapper command"}
 {"id": 299470, "section": "1", "name": "opalc", "url": "/docs/linux/man/1-opalc/", "title": "opalc(1)", "description": "opal_wrapper – Back-end Open MPI wrapper command"}
 {"id": 299472, "section": "1", "name": "opannotate", "url": "/docs/linux/man/1-opannotate/", "title": "opannotate(1)", "description": "opannotate – produce source or assembly annotated with profile data"}
@@ -8437,8 +8437,8 @@
 {"id": 299488, "section": "1", "name": "openbox-gnome-session", "url": "/docs/linux/man/1-openbox-gnome-session/", "title": "openbox-gnome-session(1)", "description": "openbox-gnome-session — Run a GNOME session with Openbox as the window manager"}
 {"id": 299489, "section": "1", "name": "openbox-kde-session", "url": "/docs/linux/man/1-openbox-kde-session/", "title": "openbox-kde-session(1)", "description": "openbox-kde-session — Run a KDE session with Openbox as the window manager"}
 {"id": 299490, "section": "1", "name": "openbox-lxde", "url": "/docs/linux/man/1-openbox-lxde/", "title": "openbox-lxde(1)", "description": "openbox-lxde – wrapper to run openbox for LXDE"}
-{"id": 299491, "section": "1", "name": "openbox-session", "url": "/docs/linux/man/1-openbox-session/", "title": "openbox-session(1)", "description": "openbox-session — Runs an Openbox session without any session manager."}
-{"id": 299492, "section": "1", "name": "openbox", "url": "/docs/linux/man/1-openbox/", "title": "openbox(1)", "description": "openbox — A minimalistic, highly configurable, next generation window manager with extensive standards support."}
+{"id": 299491, "section": "1", "name": "openbox-session", "url": "/docs/linux/man/1-openbox-session/", "title": "openbox-session(1)", "description": "openbox-session – Runs an Openbox session without any session manager."}
+{"id": 299492, "section": "1", "name": "openbox", "url": "/docs/linux/man/1-openbox/", "title": "openbox(1)", "description": "openbox – A minimalistic, highly configurable, next generation window manager with extensive standards support."}
 {"id": 299493, "section": "1", "name": "opencc", "url": "/docs/linux/man/1-opencc/", "title": "opencc(1)", "description": "opencc – simplified-traditional chinese conversion tool"}
 {"id": 299494, "section": "1", "name": "opencc_dict", "url": "/docs/linux/man/1-opencc_dict/", "title": "opencc_dict(1)", "description": "opencc_dict – open chinese convert dictionary tool"}
 {"id": 299495, "section": "1", "name": "openct-tool", "url": "/docs/linux/man/1-openct-tool/", "title": "openct-tool(1)", "description": "openct-tool – OpenCT smart card utility"}
@@ -8508,7 +8508,7 @@
 {"id": 299560, "section": "1", "name": "osgmlnorm", "url": "/docs/linux/man/1-osgmlnorm/", "title": "osgmlnorm(1)", "description": "osgmlnorm – An SGML/XML document normalizer"}
 {"id": 299561, "section": "1", "name": "oshcc", "url": "/docs/linux/man/1-oshcc/", "title": "oshcc(1)", "description": "oshcc — Open SHMEM C wrapper compiler"}
 {"id": 299562, "section": "1", "name": "oshfort", "url": "/docs/linux/man/1-oshfort/", "title": "oshfort(1)", "description": "oshfort — Open SHMEM Fortran wrapper compiler"}
-{"id": 299563, "section": "1", "name": "oshmem_info", "url": "/docs/linux/man/1-oshmem_info/", "title": "oshmem_info(1)", "description": "oshmem_info – Display information about the Open MPI installation"}
+{"id": 299563, "section": "1", "name": "oshmem_info", "url": "/docs/linux/man/1-oshmem_info/", "title": "oshmem_info(1)", "description": "oshmem_info – Display information about the OpenSHMEM installation"}
 {"id": 299564, "section": "1", "name": "oshrun", "url": "/docs/linux/man/1-oshrun/", "title": "oshrun(1)", "description": "orterun, mpirun, mpiexec – Execute serial and parallel jobs in Open MPI. oshrun, shmemrun – Execute serial and parallel jobs in Open SHMEM."}
 {"id": 299565, "section": "1", "name": "osinfo-db-export", "url": "/docs/linux/man/1-osinfo-db-export/", "title": "osinfo-db-export(1)", "description": "osinfo-db-export – Export to a osinfo database archive"}
 {"id": 299566, "section": "1", "name": "osinfo-db-import", "url": "/docs/linux/man/1-osinfo-db-import/", "title": "osinfo-db-import(1)", "description": "osinfo-db-import – Import an osinfo database archive"}

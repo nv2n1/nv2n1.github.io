@@ -5,53 +5,47 @@ name: "nfreplay"
 section: "1"
 letter: "n"
 url: "/docs/linux/man/1-nfreplay/"
-description: "nfreplay – netflow replay program"
+description: "nfreplay – replay binary flow files as netflow version v5 or v9 to a remote host"
 ---
 
-<p> nfreplay &#8211; netflow replay program</p>
-<h2>SYNOPSIS</h2>
-<dl>
-<dt> <code>nfreplay [options] [filter]</code></dt></dl>
-<h2>DESCRIPTION</h2>
-<p> <code>nfreplay</code></p>
-<dd>is the netflow replay program of the nfdump tool set. It reads data from files stored by nfcapd and sents the netflow data to a host or a multicat group. The filter syntax is equivalent to nfdump. If a filter is supplied, only the matching flows are sent. See the <a href="/docs/linux/man/1-nfdump/">nfdump</a>(1) man page for a detailed description of the filter syntax. All records are sent as netflow version 5. </dd>
-<h2>OPTIONS</h2>
-<dl>
-<dt><code>-H </code><i>remotehost</i></dt>
-<dd> Send all flows to this remote host. Accepts a symbolic name or a IPv4/IPv6 IP address. Defaults to IPv4 localhost 127.0.0.1.</dd>
-<dt><code>-j </code><i>mcastgroup</i></dt>
-<dd> Join this multicast group and send all flows to this group host. Accepts a symbolic name or multicast IPv4/IPv6 IP address.</dd>
-<dt><code>-p </code><i>port</i></dt>
-<dd> Send all flows to this port on the remote side. Default is 9995.</dd>
-<dt><code>-4</code></dt>
-<dd> Forces nfreplay to send flows to a IPv4 address only. Can be used together with -i if the remote host has an IPv4 and IPv6 address record.</dd>
-<dt><code>-6</code></dt>
-<dd> Forces nfreplay to send flows to a IPv6 address only. Can be used together with -i if the remote host has an IPv4 and IPv6 address record.</dd>
-<dt><code>-v </code><i>num</i></dt>
-<dd> Send flows as netflow version <i>num</i>. <code>5</code> and <code>9</code> are supported. The default is sending the flows as netflow version 5. In version 5 mode, IPv6 flows, are skipped and 64bit counters are truncated to 32bit.</dd>
-<dt><code>-d </code><i>usec</i></dt>
-<dd> Delay each record by <i>usec</i> mirco seconds, to avoid overrun on the remote side. Default is 10.</dd>
-<dt><code>-b </code><i>buffersize</i></dt>
-<dd> Set send buffer size in bytes. Useful for large data to transfer. Default is system dependent.</dd>
-<dt><code>-r </code><i>inputfile</i></dt>
-<dd> Read input data from <i>inputfile</i>. Default is read from stdin.</dd>
-<dt><code>-t </code><i>timewin</i></dt>
-<dd> Send only flows, which fall in the time window <i>timewin</i>, where <i>timewin</i> is YYYY/MM/dd.hh:mm:ss[-YYYY/MM/dd.hh:mm:ss]. Any parts of the time spec may be omitted e.g YYYY/MM/dd expands to YYYY/MM/dd.00:00:00-YYYY/MM/dd.23:59:59 and sends all flow from a given day.</dd>
-<dt><code>-c </code><i>num</i></dt>
-<dd> Limit number of records to send to the first <i>num</i> flows.</dd>
-<dt><code>-V</code></dt>
-<dd> Print nfreplay version and exit.</dd>
-<dt><code>-h</code></dt>
-<dd> Print help text on stdout with all options and exit.</dd></dl>
-<h2>RETURN VALUE</h2>
-<p> Returns</p>
-<dl>
-<dd>
-<p> 0 No error. </p>
-<p> 255 Initialization failed. </p>
-<p> 254 Error in filter syntax. </p>
-<p> 250 Internal error.</dd></dl>
-<h2>NOTES</h2>
-<h2>SEE ALSO</h2>
-<p> <a href="/docs/linux/man/1-nfcapd/">nfcapd</a>(1), <a href="/docs/linux/man/1-nfdump/">nfdump</a>(1), <a href="/docs/linux/man/1-nfprofile/">nfprofile</a>(1)</p>
-<h2>BUGS</h2>
+<p><code>nfreplay</code> – replay binary flow files as netflow version v5 or v9 to a remote host</p> <h2>SYNOPSIS</h2>
+<table> <tr> <td><code>nfreplay</code></td> <td><code>-r</code> <var>flowfile</var> <code>-H</code> <var>remotehost</var> <code>-p</code> <var>port</var> [<code>-S</code> <var>Sourceaddr</var>] [<code>-j</code> <var>mcastgroup</var>] [<code>-4</code>] [<code>-6</code>] [<code>-v</code> <var>version</var>] [<code>-d</code> <var>usec</var>] [<code>-b</code> <var>buffsize</var>] [<code>-z</code> <var>num</var>] [<code>-c</code> <var>num</var>] [<code>-v</code>] [<code>-H</code>] [<var>filter</var>]</td> </tr>
+</table><h2>DESCRIPTION</h2>
+<p><code>nfreplay</code> reads binary flow files stored by any nfdump collector and sents the flow records to a remote host or a multicast group.</p>
+<p><code>nfreplay</code> sends the data as netflow v5 or v9 to the remote location.</p>
+<p><code>nfreplay</code> accepts a filter to limit the flows to be sent. The filter syntax is equivalent to nfdump.</p>
+<p>The options are as follows:</p>
+<dl> 
+<dt><code>-r</code> <var>flowfile</var></dt> 
+<dd>Read input data from <var>flowfile.</var></dd> 
+<dt><code>-H</code> <var>remotehost</var></dt> 
+<dd>Send all flows to this remote host. Accepts a symbolic name or a IPv4/IPv6 IP address.</dd> 
+<dt><code>-j</code> <var>mcastgroup</var></dt> 
+<dd>Join this multicast group and send all flows to this group host. Accepts a symbolic name or multicast IPv4/IPv6 IP address.</dd> 
+<dt><code>-p</code> <var>port</var></dt> 
+<dd>Send all flows to this port on the remote side. Default is 9995.</dd> 
+<dt><code>-S</code> <var>Sourceaddr</var></dt> 
+<dd>Use the specified source IP address to send the flows</dd> 
+<dt><code>-4</code></dt> 
+<dd>Forces <code>nfreplay</code> to send flows to a IPv4 address only. Can be used if the remote host has an IPv4 and IPv6 address record.</dd> 
+<dt><code>-6</code></dt> 
+<dd>Forces <code>nfreplay</code> to send flows to a IPv6 address only. Can be used if the remote host has an IPv4 and IPv6 address record.</dd> 
+<dt><code>-v</code> <var>version</var></dt> 
+<dd>Send flows as netflow version <var>version</var>. Version V5 and v9 are supported. In v5 mode, all additional elements to a stadard v5 record are skipped and 64bit counters are truncated to 32bit. The default is v9.</dd> 
+<dt><code>-u</code> <var>usec</var></dt> 
+<dd>Delay each record by <var>usec</var> mirco seconds, to avoid overrun on the remote host. Default is 10usec.</dd> 
+<dt><code>-B</code> <var>buffsize</var></dt> 
+<dd>Set send buffer to <var>buffsize</var> size in bytes. Useful to buffer larger data transfers.</dd> 
+<dt><code>-z</code> <var>num</var></dt> 
+<dd>Flows are sent with their &quot;real distribution&quot; acrross time (with a speed coefficient) <ul> <li><code>-z</code> 1 : 5 minutes of records will be sent in 5 minutes. <code>-</code> z 20 : 5 minutes of record will be sent in 5/20 = 0.25 minutes.</li> </ul> </dd> 
+<dt><code>-c</code> <var>num</var></dt> 
+<dd>Limit number of records to send to the first <var>num</var> flows.</dd> 
+<dt><code>-V</code></dt> 
+<dd>Print <code>nfreplay</code> version and exit.</dd> 
+<dt><code>-h</code></dt> 
+<dd>Print help text on stdout with all options and exit.</dd>
+</dl> <h2>RETURN VALUES</h2>
+<p><code>nfreplay</code> returns</p>
+<ul> <li>255 Initialization failed.</li> <li>254 Error in filter syntax.</li> <li>250 Internal error.</li>
+</ul> <h2>SEE ALSO</h2>
+<p><a href="/docs/linux/man/1-nfdump/">nfdump</a>(1) <a href="/docs/linux/man/1-nfcapd/">nfcapd</a>(1)</p>
