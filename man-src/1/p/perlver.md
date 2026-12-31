@@ -5,15 +5,11 @@ name: "perlver"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-perlver/"
-description: "perlver - The Perl Minimum Version Analyzer"
+description: "perlver – The Perl Minimum Version Analyzer"
 ---
 
-perlver - The Perl Minimum Version Analyzer 
-
-<h2>SYNOPSIS</h2>
-
- <pre><code>
-  adam@red:~$ perlver Perl-MinimumVersion
+<p>perlver – The Perl Minimum Version Analyzer</p> <h2>SYNOPSIS</h2>
+<pre><code>  adam@red:~$ perlver Perl-MinimumVersion
   Found directory '.'
   Searching for Perl files... found 3 file(s)
   Scanning lib/Perl/MinimumVersion.pm... done
@@ -27,45 +23,18 @@ perlver - The Perl Minimum Version Analyzer
     | t/02_main.t                | ~        | ~      | n/a      |
       ---------------------------------------------------------
   Minimum version of Perl required: ...
-  adam@red:~$
-</code></pre>
-
-<h2>DESCRIPTION</h2>
-
- <tt>&quot;perlver&quot;</tt> is a console script created to provide convenient access to the functionality provided by Perl::MinimumVersion. 
-
- --blame option shows code which requires this version of perl 
-
- The synopsis above pretty much covers all you need to know at this point.
-
-<h2>TO DO</h2>
-
- - Add PPI::Cache integration 
-
- - Add PPI::Metrics integration (once it exists) 
-
- - Add some sort of parseable output
-
-<h2>SUPPORT</h2>
-
- All bugs should be filed via the bug tracker at 
-
- &lt;<a rel="nofollow" HREF="http://rt.cpan.org/NoAuth/ReportBug.html?Queue=Perl-MinimumVersion">http://rt.cpan.org/NoAuth/ReportBug.html?Queue=Perl-MinimumVersion</a>&gt; 
-
- For other issues, or commercial enhancement and support, contact the author
-
-<h2>AUTHORS</h2>
-
- Adam Kennedy &lt;adamk [at] cpan.org&gt;
-
-<h2>SEE ALSO</h2>
-
- PPI, Perl::MinimumVersion
-
-<h2>COPYRIGHT</h2>
-
- Copyright 2005 - 2012 Adam Kennedy. 
-
- This program is free software; you can redistribute it and/or modify it under the same terms as Perl itself. 
-
- The full text of the license can be found in the LICENSE file included with this module.
+  adam@red:~$</code></pre><h2>DESCRIPTION</h2>
+<p>&quot;perlver&quot; is a console script created to provide convenient access to the functionality provided by Perl::MinimumVersion.</p>
+<p>--blame option shows code which requires this version of perl</p>
+<p>The synopsis above pretty much covers all you need to know at this point.</p> <h2>TO DO</h2>
+<p>- Add PPI::Cache integration</p>
+<p>- Add PPI::Metrics integration (once it exists)</p>
+<p>- Add some sort of parseable output</p> <h2>SUPPORT</h2>
+<p>All bugs should be filed via the bug tracker at</p>
+<p>&lt;http://rt.cpan.org/NoAuth/ReportBug.html?Queue=Perl-MinimumVersion&gt;</p>
+<p>For other issues, or commercial enhancement and support, contact the author</p> <h2>AUTHORS</h2>
+<p>Adam Kennedy &lt;adamk@cpan.org&gt;</p> <h2>SEE ALSO</h2>
+<p>PPI, Perl::MinimumVersion</p> <h2>COPYRIGHT</h2>
+<p>Copyright 2005 - 2012 Adam Kennedy.</p>
+<p>This program is free software; you can redistribute it and/or modify it under the same terms as Perl itself.</p>
+<p>The full text of the license can be found in the LICENSE file included with this module.</p>
