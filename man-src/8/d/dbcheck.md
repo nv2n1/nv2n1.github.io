@@ -7,120 +7,51 @@ url: "/docs/linux/man/8-dbcheck/"
 description: "dbcheck – Bacula's Catalog Database Check/Clean program"
 ---
 
-<p>&nbsp;dbcheck &#8211; Bacula&#8217;s Catalog Database Check/Clean program</p>
-<h2>Synopsis</h2>
-<p><code>dbcheck</code> [<i>options</i>] <i>working-directory</i> <i>bacula-database</i> <i>user</i> <i>password</i> [<i>dbhost</i>] [<i>dbport</i>]</p>
-<h2>Description</h2>
-<p>This manual page documents briefly the <code>dbcheck</code> command. </p>
-<p> dbcheck will not repair your database if it is broken. Please see your vendor&#8217;s instructions for fixing broken database. </p>
-<p> dbcheck is a simple program that will search for logical inconsistencies in the Bacula tables in your database, and optionally fix them. It is a database maintenance routine, in the sense that it can detect and remove unused rows, but it is not a database repair routine. To repair a database, see the tools furnished by the database vendor. Normally dbcheck should never need to be run, but if Bacula has crashed or you have a lot of Clients, Pools, or Jobs that you have removed, it could be useful.</p>
-<h2>Options</h2>
+<p> dbcheck – Bacula's Catalog Database Check/Clean program</p> <h2>SYNOPSIS</h2>
+<pre><code>dbcheck [options] working-directory bacula-database user password [dbhost] [dbport]</code></pre><h2>DESCRIPTION</h2>
+<p>This manual page documents briefly the <b>dbcheck</b> command.</p>
+<p>dbcheck will not repair your database if it is broken. Please see your vendor's instructions for fixing broken database.</p>
+<p>dbcheck is a simple program that will search for logical inconsistencies in the Bacula tables in your database, and optionally fix them. It is a database maintenance routine, in the sense that it can detect and remove unused rows, but it is not a database repair routine. To repair a database, see the tools furnished by the database vendor. Normally dbcheck should never need to be run, but if Bacula has crashed or you have a lot of Clients, Pools, or Jobs that you have removed, it could be useful.</p> <h2>OPTIONS</h2>
 <p>A summary of options is included below.</p>
-<dl>
-<dt><code>-?</code></dt>
-<dd>Show version and usage of program.</dd>
-<dt><code>-b</code></dt>
-<dd>If specified, dbcheck will run in batch mode, and it will proceed to examine and fix (if -f is set) all programmed inconsistency checks. By default, dbcheck will enter interactive mode (see below).</dd>
-<dt><code>-C&nbsp;</code><i>catalog</i></dt>
-<dd>catalog name in the director conf file.</dd>
-<dt><code>-c&nbsp;</code><i>config</i></dt>
-<dd>If the -c option is given with the Director&#8217;s conf file, there is no need to enter any of the command line arguments, in particular the working directory as dbcheck will read them from the file.</dd>
-<dt><code>-B</code></dt>
-<dd>print catalog configuration and exit.</dd>
-<dt><code>-d&nbsp;</code><i>nn</i></dt>
-<dd>set debug level to <i>nn</i>.</dd>
-<dt><code>-dt</code></dt>
-<dd>print timestamp in debug output.</dd>
-<dt><code>-f</code></dt>
-<dd>If specified, dbcheck will repair (fix) the inconsistencies it finds. Otherwise, it will report only.</dd>
-<dt><code>-v</code></dt>
-<dd>Set verbose mode.</dd></dl>
-<h2>Interactive Mode</h2>
-<p>In interactive mode dbcheck will prompt with the following: </p>
-<p> Hello, this is the database check/correct program. Please select the function you want to perform.<br/>
-&nbsp;&nbsp;1)&nbsp;Toggle modify database flag<br/>
-&nbsp;&nbsp;2)&nbsp;Toggle verbose flag<br/>
-&nbsp;&nbsp;3)&nbsp;Repair bad Filename records<br/>
-&nbsp;&nbsp;4)&nbsp;Repair bad Path records<br/>
-&nbsp;&nbsp;5)&nbsp;Eliminate duplicate Filename records<br/>
-&nbsp;&nbsp;6)&nbsp;Eliminate duplicate Path records<br/>
-&nbsp;&nbsp;7)&nbsp;Eliminate orphaned Jobmedia records<br/>
-&nbsp;&nbsp;8)&nbsp;Eliminate orphaned File records<br/>
-&nbsp;&nbsp;9)&nbsp;Eliminate orphaned Path records<br/>
-&nbsp;10)&nbsp;Eliminate orphaned Filename records<br/>
-&nbsp;11)&nbsp;Eliminate orphaned FileSet records<br/>
-&nbsp;12)&nbsp;Eliminate orphaned Client records<br/>
-&nbsp;13)&nbsp;Eliminate orphaned Job records<br/>
-&nbsp;14)&nbsp;Eliminate all Admin records<br/>
-&nbsp;15)&nbsp;Eliminate all Restore records<br/>
-&nbsp;16)&nbsp;All&nbsp;(3-15)<br/>
-&nbsp;17)&nbsp;Quit Select function number: </p>
-<p> By entering 1 or 2, you can toggle the modify database flag (-f option) and the verbose flag (-v). It can be helpful and reassuring to turn off the modify database flag, then select one or more of the consistency checks (items 3 through 9) to see what will be done, then toggle the modify flag on and re-run the check. </p>
-<p> The inconsistencies examined are the following: </p>
-<p> Duplicate filename records. This can happen if you accidentally run two<br/>
-copies of Bacula at the same time, and they are both adding filenames<br/>
-simultaneously.&nbsp;&nbsp;It is a rare occurrence, but will create an<br/>
-inconsistent database.&nbsp;&nbsp;If this is the case, you will receive error<br/>
-messages during Jobs warning of duplicate database records.&nbsp;&nbsp;If you are<br/>
-not getting these error messages, there is no reason to run this check. </p>
-<p> Repair bad Filename records. This checks and corrects filenames that have<br/>
-a trailing slash.&nbsp;&nbsp;They should not. </p>
-<p> Repair bad Path records. This checks and corrects path names that do not<br/>
-have a trailing slash.&nbsp;&nbsp;They should. </p>
-<p> Duplicate path records. This can happen if you accidentally run two copies<br/>
-of Bacula at the same time, and they are both adding filenames<br/>
-simultaneously.&nbsp;&nbsp;It is a rare occurrence, but will create an<br/>
-inconsistent database.&nbsp;&nbsp;See the item above for why this occurs and how<br/>
-you know it is happening. </p>
-<p> Orphaned JobMedia records. This happens when a Job record is deleted<br/>
-(perhaps by a user issued SQL statement), but the corresponding JobMedia<br/>
-record&nbsp;(one for each Volume used in the Job)&nbsp;was not deleted.&nbsp;&nbsp;Normally,<br/>
-this should not happen, and even if it does, these records generally do<br/>
-not take much space in your database.&nbsp;&nbsp;However, by running this check,<br/>
-you can eliminate any such orphans. </p>
-<p> Orphaned File records. This happens when a Job record is deleted (perhaps<br/>
-by a user issued SQL statement), but the corresponding File record&nbsp;(one<br/>
-for each Volume used in the Job)&nbsp;was not deleted.&nbsp;&nbsp;Note, searching for<br/>
-these records can be very time consuming&nbsp;(i.e.&nbsp;&nbsp;it may take hours)&nbsp;for a<br/>
-large database.&nbsp;&nbsp;Normally this should not happen as Bacula takes care to<br/>
-prevent it.&nbsp;&nbsp;Just the same, this check can remove any orphaned File<br/>
-records.&nbsp;&nbsp;It is recommended that you run this once a year since orphaned<br/>
-File records can take a large amount of space in your database.&nbsp;&nbsp;You<br/>
-might want to ensure that you have indexes on JobId, FilenameId, and<br/>
-PathId for the File table in your catalog before running this command. </p>
-<p> Orphaned Path records. This condition happens any time a directory is<br/>
-deleted from your system and all associated Job records have been<br/>
-purged.&nbsp;&nbsp;During standard purging&nbsp;(or pruning)&nbsp;of Job records, Bacula<br/>
-does not check for orphaned Path records.&nbsp;&nbsp;As a consequence, over a<br/>
-period of time, old unused Path records will tend to accumulate and use<br/>
-space in your database.&nbsp;&nbsp;This check will eliminate them.&nbsp;&nbsp;It is<br/>
-recommended that you run this check at least once a year. </p>
-<p> Orphaned Filename records. This condition happens any time a file is<br/>
-deleted from your system and all associated Job records have been<br/>
-purged.&nbsp;&nbsp;This can happen quite frequently as there are quite a large<br/>
-number of files that are created and then deleted.&nbsp;&nbsp;In addition, if you<br/>
-do a system update or delete an entire directory, there can be a very<br/>
-large number of Filename records that remain in the catalog but are no<br/>
-longer used. </p>
-<p>During standard purging&nbsp;(or pruning)&nbsp;of Job records, Bacula does not<br/>
-check for orphaned Filename records.&nbsp;&nbsp;As a consequence, over a period of<br/>
-time, old unused Filename records will accumulate and use space in your<br/>
-database.&nbsp;&nbsp;This check will eliminate them.&nbsp;&nbsp;It is strongly recommended<br/>
-that you run this check at least once a year, and for large database<br/>
-(more than 200 Megabytes), it is probably better to run this once every<br/>
-6 months. </p>
-<p> Orphaned Client records. These records can remain in the database long<br/>
-after you have removed a client. </p>
-<p> Orphaned Job records. If no client is defined for a job or you do not run<br/>
-a job for a long time, you can accumulate old job records.&nbsp;&nbsp;This option<br/>
-allow you to remove jobs that are not attached to any client&nbsp;(and thus<br/>
-useless). </p>
-<p> All Admin records. This command will remove all Admin records,<br/>
-regardless of their age. </p>
-<p> All Restore records. This command will remove all Restore records,<br/>
-regardless of their age. </p>
-<p> By the way, I personally run dbcheck only where I have messed up my database due to a bug in developing Bacula code, so normally you should never need to run dbcheck inspite of the recommendations given above, which are given so that users don&#8217;t waste their time running dbcheck too often.</p>
-<h2>See Also</h2>
-<p><code>bls</code>(1), <code>bextract</code>(1).</p>
-<h2>Author</h2>
-<p>This manual page was written by Jose Luis Tallon &lt;jltallon [at] adv-solutions.net&gt;.</p>
+<dl> 
+<dt><b>-?</b></dt> 
+<dd>Show version and usage of program.</dd> 
+<dt><b>-b</b></dt> 
+<dd>If specified, dbcheck will run in batch mode, and it will proceed to examine and fix (if -f is set) all programmed inconsistency checks. By default, dbcheck will enter interactive mode (see below).</dd> 
+<dt><b>-C </b><i>catalog</i></dt> 
+<dd>catalog name in the director conf file.</dd> 
+<dt><b>-c </b><i>config</i></dt> 
+<dd>If the -c option is given with the Director's conf file, there is no need to enter any of the command line arguments, in particular the working directory as dbcheck will read them from the file.</dd> 
+<dt><b>-B</b></dt> 
+<dd>print catalog configuration and exit.</dd> 
+<dt><b>-d </b><i>nn</i></dt> 
+<dd>set debug level to <i>nn</i>.</dd> 
+<dt><b>-dt</b></dt> 
+<dd>print timestamp in debug output.</dd> 
+<dt><b>-f</b></dt> 
+<dd>If specified, dbcheck will repair (fix) the inconsistencies it finds. Otherwise, it will report only.</dd> 
+<dt><b>-v</b></dt> 
+<dd>Set verbose mode.</dd>
+</dl> <h2>INTERACTIVE MODE</h2>
+<p>In interactive mode dbcheck will prompt with the following:</p>
+<p>Hello, this is the database check/correct program. Please select the function you want to perform. <br/> 1) Toggle modify database flag <br/> 2) Toggle verbose flag <br/> 3) Repair bad Filename records <br/> 4) Repair bad Path records <br/> 5) Eliminate duplicate Filename records <br/> 6) Eliminate duplicate Path records <br/> 7) Eliminate orphaned Jobmedia records <br/> 8) Eliminate orphaned File records <br/> 9) Eliminate orphaned Path records <br/> 10) Eliminate orphaned Filename records <br/> 11) Eliminate orphaned FileSet records <br/> 12) Eliminate orphaned Client records <br/> 13) Eliminate orphaned Job records <br/> 14) Eliminate all Admin records <br/> 15) Eliminate all Restore records <br/> 16) All (3-15) <br/> 17) Quit Select function number:</p>
+<p>By entering 1 or 2, you can toggle the modify database flag (-f option) and the verbose flag (-v). It can be helpful and reassuring to turn off the modify database flag, then select one or more of the consistency checks (items 3 through 9) to see what will be done, then toggle the modify flag on and re-run the check.</p>
+<p>The inconsistencies examined are the following:</p>
+<p>Duplicate filename records. This can happen if you accidentally run two <br/> copies of Bacula at the same time, and they are both adding filenames <br/> simultaneously. It is a rare occurrence, but will create an <br/> inconsistent database. If this is the case, you will receive error <br/> messages during Jobs warning of duplicate database records. If you are <br/> not getting these error messages, there is no reason to run this check.</p>
+<p>Repair bad Filename records. This checks and corrects filenames that have <br/> a trailing slash. They should not.</p>
+<p>Repair bad Path records. This checks and corrects path names that do not <br/> have a trailing slash. They should.</p>
+<p>Duplicate path records. This can happen if you accidentally run two copies <br/> of Bacula at the same time, and they are both adding filenames <br/> simultaneously. It is a rare occurrence, but will create an <br/> inconsistent database. See the item above for why this occurs and how <br/> you know it is happening.</p>
+<p>Orphaned JobMedia records. This happens when a Job record is deleted <br/> (perhaps by a user issued SQL statement), but the corresponding JobMedia <br/> record (one for each Volume used in the Job) was not deleted. Normally, <br/> this should not happen, and even if it does, these records generally do <br/> not take much space in your database. However, by running this check, <br/> you can eliminate any such orphans.</p>
+<p>Orphaned File records. This happens when a Job record is deleted (perhaps <br/> by a user issued SQL statement), but the corresponding File record (one <br/> for each Volume used in the Job) was not deleted. Note, searching for <br/> these records can be very time consuming (i.e. it may take hours) for a <br/> large database. Normally this should not happen as Bacula takes care to <br/> prevent it. Just the same, this check can remove any orphaned File <br/> records. It is recommended that you run this once a year since orphaned <br/> File records can take a large amount of space in your database. You <br/> might want to ensure that you have indexes on JobId, FilenameId, and <br/> PathId for the File table in your catalog before running this command.</p>
+<p>Orphaned Path records. This condition happens any time a directory is <br/> deleted from your system and all associated Job records have been <br/> purged. During standard purging (or pruning) of Job records, Bacula <br/> does not check for orphaned Path records. As a consequence, over a <br/> period of time, old unused Path records will tend to accumulate and use <br/> space in your database. This check will eliminate them. It is <br/> recommended that you run this check at least once a year.</p>
+<p>Orphaned Filename records. This condition happens any time a file is <br/> deleted from your system and all associated Job records have been <br/> purged. This can happen quite frequently as there are quite a large <br/> number of files that are created and then deleted. In addition, if you <br/> do a system update or delete an entire directory, there can be a very <br/> large number of Filename records that remain in the catalog but are no <br/> longer used.</p>
+<p> <br/> During standard purging (or pruning) of Job records, Bacula does not <br/> check for orphaned Filename records. As a consequence, over a period of <br/> time, old unused Filename records will accumulate and use space in your <br/> database. This check will eliminate them. It is strongly recommended <br/> that you run this check at least once a year, and for large database <br/> (more than 200 Megabytes), it is probably better to run this once every <br/> 6 months.</p>
+<p>Orphaned Client records. These records can remain in the database long <br/> after you have removed a client.</p>
+<p>Orphaned Job records. If no client is defined for a job or you do not run <br/> a job for a long time, you can accumulate old job records. This option <br/> allow you to remove jobs that are not attached to any client (and thus <br/> useless).</p>
+<p>All Admin records. This command will remove all Admin records, <br/> regardless of their age.</p>
+<p>All Restore records. This command will remove all Restore records, <br/> regardless of their age.</p>
+<p>By the way, I personally run dbcheck only where I have messed up my database due to a bug in developing Bacula code, so normally you should never need to run dbcheck inspite of the recommendations given above, which are given so that users don't waste their time running dbcheck too often.</p>
+ <h2>SEE ALSO</h2>
+<p><b>bls</b>(1), <b>bextract</b>(1).</p> <h2>AUTHOR</h2>
+<p>This manual page was written by Jose Luis Tallon &lt;jltallon@adv-solutions.net&gt;.</p> <h2>COPYRIGHT</h2>
+<p>This man page document is released under the BSD 2-Clause license.</p>

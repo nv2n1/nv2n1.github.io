@@ -7,36 +7,37 @@ url: "/docs/linux/man/8-intltoolize/"
 description: "intltoolize – copy intltool related files to software package"
 ---
 
-<p>intltoolize &#8211; copy intltool related files to software package</p>
-<h2>Synopsis</h2>
-<p><code>intltoolize</code> [<i>option</i>]&#8230; </p>
-<h2>Description</h2>
-<p>This prepares a package to use intltool by linking or copying various files needed by intltool into place for use when building. Note that you must change your working directory to the top level directory of the package before running <code>intltoolize.</code> </p>
-<h2>Options</h2>
-<dl>
-<dt><code>--automake</code></dt>
-<dd>Work silently and assume that <i>automake</i> is being used in software.</dd>
-<dt><code>-c</code></dt>
-<dt><code>--copy</code></dt>
-<dd>Copy files rather than creating symbolic links to them.</dd>
-<dt><code>--debug</code></dt>
-<dd>Enable verbose shell tracing.</dd>
-<dt><code>-n</code></dt>
-<dt><code>--dry-run</code></dt>
-<dd>Print commands only, instead of executing them.</dd>
-<dt><code>-f</code></dt>
-<dt><code>--force</code></dt>
-<dd>Replace existing files if they exist.</dd>
-<dt><code>--help</code></dt>
-<dd>Show usage and basic help information.</dd>
-<dt><code>--version</code></dt>
-<dd>Show version information. </dd>
-</dl>
-<h2>Reporting Bugs</h2>
-<p>Report bugs to <a rel="nofollow" href="http://bugs.launchpad.net/intltool">http://bugs.launchpad.net/intltool</a></p>
-<h2>Author</h2>
-<p>Darin Adler &lt;darin [at] bentspoon.com&gt;<br/>
- Kenneth Christiansen &lt;kenneth [at] gnu.org&gt;<br/>
- Maciej Stachowiak &lt;mjs [at] eazel.com&gt;</p>
-<h2>See Also</h2>
-<p><code><a href="/docs/linux/man/8-intltool-prepare/">intltool-prepare</a></code>(8), <code><a href="/docs/linux/man/8-intltool-extract/">intltool-extract</a></code>(8), <code><a href="/docs/linux/man/8-intltool-merge/">intltool-merge</a></code>(8), <code><a href="/docs/linux/man/8-intltool-update/">intltool-update</a></code>(8) </p>
+<p>intltoolize – copy intltool related files to software package</p>
+ <h2>SYNOPSIS</h2>
+<pre><code>intltoolize [option]...</code></pre><h2>DESCRIPTION</h2>
+<p>This prepares a package to use intltool by linking or copying various files needed by intltool into place for use when building. Note that you must change your working directory to the top level directory of the package before running <b>intltoolize.</b></p>
+
+ <h2>OPTIONS</h2>
+<dl> 
+<dt><b>--automake</b></dt> 
+<dd>Work silently and assume that <i>automake</i> is being used in software.</dd> 
+<dt><b>-c</b></dt> 
+ 
+<dt><b>--copy</b></dt> 
+<dd>Copy files rather than creating symbolic links to them.</dd> 
+<dt><b>--debug</b></dt> 
+<dd>Enable verbose shell tracing.</dd> 
+<dt><b>-n</b></dt> 
+ 
+<dt><b>--dry-run</b></dt> 
+<dd>Print commands only, instead of executing them.</dd> 
+<dt><b>-f</b></dt> 
+ 
+<dt><b>--force</b></dt> 
+<dd>Replace existing files if they exist.</dd> 
+<dt><b>--help</b></dt> 
+<dd>Show usage and basic help information.</dd> 
+<dt><b>--version</b></dt> 
+<dd>Show version information.   </dd>
+</dl> <h2>REPORTING BUGS</h2>
+<p>Report bugs to http://bugs.launchpad.net/intltool</p>
+ <h2>AUTHOR</h2>
+<p>Darin Adler &lt;darin@bentspoon.com&gt; <br/> Kenneth Christiansen &lt;kenneth@gnu.org&gt; <br/> Maciej Stachowiak &lt;mjs@eazel.com&gt;</p>
+
+ <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/8-intltool-prepare/">intltool-prepare</a></b>(8), <b><a href="/docs/linux/man/8-intltool-extract/">intltool-extract</a></b>(8), <b><a href="/docs/linux/man/8-intltool-merge/">intltool-merge</a></b>(8), <b><a href="/docs/linux/man/8-intltool-update/">intltool-update</a></b>(8)</p>

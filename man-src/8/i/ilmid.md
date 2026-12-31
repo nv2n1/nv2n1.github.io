@@ -4,31 +4,10 @@ name: "ilmid"
 section: "8"
 letter: "i"
 url: "/docs/linux/man/8-ilmid/"
-description: "ilmid – Integrated Local Management Interface Daemon"
+description: "linux-atm – preliminary manpage aread awrite enitune ilmid saaldump sonetdiag ttcp_atm zntune"
 ---
 
-<p>ilmid &#8211; Integrated Local Management Interface Daemon</p>
-<h2>Synopsis</h2>
-<p><code>ilmid</code> [ <code>-b</code> ] [ <code>-d</code> ] [ <code>-v</code> ] [ <code>-l&nbsp;</code><i>logfile</i> ] [ <code>-x</code> ] [ <code>-q&nbsp;</code><i>qos</i> ] [ <code>-i&nbsp;</code><i>local_ip</i> ] [ <code>-u&nbsp;</code><i>uni</i> ] &lt;interface&gt;</p>
-<h2>Parameters</h2>
-<dl>
-<dt><code>-b</code></dt>
-<dd>Puts the process in the background.</dd>
-<dt><code>-d</code></dt>
-<dd>Turn on debugging output.</dd>
-<dt><code>-v</code></dt>
-<dd>Verbose.</dd>
-<dt><code>-l&nbsp;</code><i>logfile</i></dt>
-<dd>Set the location of the log file.</dd>
-<dt><code>-x</code></dt>
-<dd>No var bindings?</dd>
-<dt><code>-q&nbsp;</code><i>qos</i></dt>
-<dd>Set the qos parameters to use on the ilmi VC.</dd>
-<dt><code>-i&nbsp;</code><i>local_ip</i></dt>
-<dd>the address that should be used by the switch for network management.</dd>
-<dt><code>-u&nbsp;</code><i>uni</i></dt>
-<dd>uni version. This can be 3.0, 3.1 or 4.0.</dd></dl>
-<h2>Description</h2>
-<p>ilmid implements SNMP on an ATM PVC. It is used to negotiate operating parameters with a switch.</p>
-<h2>See Also</h2>
-<p><code><a href="/docs/linux/man/8-atmsigd/">atmsigd</a></code>(8) </p>
+<p>linux-atm – preliminary manpage aread awrite enitune ilmid saaldump sonetdiag ttcp_atm zntune</p> <h2>DOCUMENTATION</h2>
+<p>atm-tools is a package containing the basic tools that are needed for setting up, monitoring, and tuning ATM networks. All available documentation can be found in /usr/share/doc/atm-tools in Debian systems, and on the Web on: http://linux-atm.sourceforge.net.</p> <h2>BUGS</h2>
+<p>Many. Be prepared to debug.</p> <h2>AUTHOR</h2>
+<p>This manpage was written by Marc Haber for linux-atm packaging in Debian/GNU Operating System.</p>

@@ -4,93 +4,75 @@ name: "etterfilter"
 section: "8"
 letter: "e"
 url: "/docs/linux/man/8-etterfilter/"
-description: "etterfilter NG-0.7.3 – Filter compiler for ettercap content filtering engine"
+description: "etterfilter – Filter compiler for ettercap content filtering engine"
 ---
 
-<p><code>etterfilter NG-0.7.3 -- Filter compiler for ettercap content filtering engine</code> </p>
-<h2>Synopsis</h2>
-<p><code>etterfilter</code> [<i>OPTIONS</i>] <i>FILE</i> </p>
-<h2>Description</h2>
+<p>etterfilter – Filter compiler for ettercap content filtering engine</p>
+ <h2>SYNOPSIS</h2>
+<pre><code>etterfilter [OPTIONS] FILE</code></pre><h2>DESCRIPTION</h2>
 <p>The etterfilter utility is used to compile source filter files into binary filter files that can be interpreted by the JIT interpreter in the <a href="/docs/linux/man/8-ettercap/">ettercap</a>(8) filter engine. You have to compile your filter scripts in order to use them in ettercap. All syntax/parse errors will be checked at compile time, so you will be sure to produce a correct binary filter for ettercap.</p>
-<dl>
-<dt><code>GENERAL OPTIONS</code></dt>
-<dt><code>-o</code>, <code>--output &lt;FILE&gt;</code></dt>
-<dd>you can specify the output file for a source filter file. By default the output is filter.ef.</dd>
-<dt><code>-t</code>, <code>--test &lt;FILE&gt;</code></dt>
-<dd>you can analyze a compiled filter file with this option. etterfilter will print in a human readable form all the instructions contained in it. It is a sort of &quot;disassembler&quot; for binary filter files.</dd>
-<dt><code>-d</code>, <code>--debug</code></dt>
-<dd>prints some debug messages during the compilation. Use it more than once to increase the debug level ( etterfilter -ddd &#8230; ).<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</dd>
-<dt><code>-w</code>, <code>--suppress-warnings</code></dt>
-<dd>Don&#8217;t exit on warnings. With this option the compiler will compile the script even if it contains warnings.<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</dd>
-<dt><code>STANDARD OPTIONS</code></dt>
-<dt><code>-v</code>, <code>--version</code></dt>
-<dd>Print the version and exit.</dd>
-<dt><code>-h</code>, <code>--help</code></dt>
-<dd>prints the help screen with a short summary of the available options.</dd>
-<dt><code>SCRIPTS SYNTAX</code></dt>
-<dd>A script is a compound of instructions. It is executed sequentially and you can make branches with the &#8216;if&#8217; statements. &#8216;if&#8217; and &#8216;if/else&#8217; statements are the only supported. No loops are implemented. The syntax is almost like C code except that you have to put &#8216;if&#8217; blocks into graph parentheses &#8216;{&#8216; &#8216;}&#8217;, even if they contain only one instruction. NOTE: you have to put a space between the &#8216;if&#8217; and the &#8216;(&#8216;. You must not put the space between the function name and the &#8216;(&#8216;.  The conditions for an &#8216;if&#8217; statement can be either functions or comparisons. Two or more conditions can be linked together with logical operators like OR &#8216;||&#8217; and AND &#8216;&amp;&amp;&#8217;. </dd>
-<pre><code>Example:
-ip.ttl += 5;
-</code></pre>
-<p> Pay attention to the operator precedence. You cannot use parentheses to group conditions, so be careful with the order. An AND at the beginning of a conditions block will exclude all the other tests if it is evaluated as false. The parsing is left-to-right, when an operator is found: if it is an AND and the previous condition is false, all the statement is evaluated as false; if it is an OR the parsing goes on even if the condition is false.  the former condition will match all udp or http traffic. The latter is wrong, because if the packet is not tcp, the whole condition block will be evaluated as false. If you want to make complex conditions, the best way is to split them into nested &#8216;if&#8217; blocks. Every instruction in a block must end with a semicolon &#8216;;&#8217;. Comparisons are implemented with the &#8216;==&#8217; operator and can be used to compare numbers, strings or ip addresses. An ip address MUST be enclosed within two single quotes (eg. &#8216;192.168.0.7&#8217;). You can also use the &#8216;less than&#8217; (&#8216;&lt;&#8216;), &#8216;greater than&#8217; (&#8216;&gt;&#8217;), &#8216;less or equal&#8217; (&#8216;&lt;=&#8217;) and &#8216;greater or equal&#8217; (&#8216;&gt;=&#8217;) operators. The lvalue of a comparison must be an offset (see later) Example:</p>
-<p>ip.ttl += 5;<br/>
- Assignments are implemented with the &#8216;=&#8217; operator and the lvalue can be an offset (see later). The rvalue can be a string, an integer or a hexadecimal value.  You can also use the &#8216;inc&#8217; and &#8216;dec&#8217; operations on the packet fields. The operators used are &#8216;+=&#8217; and &#8216;-=&#8217;. The rvalue can be an integer or a hexadecimal value. </p>
-<pre><code>Example:
-ip.ttl += 5;
-</code></pre>
-<dt><code>OFFSET DEFINITION</code></dt>
-<dd>An offset is identified by a virtual pointer. In short words, an offset is a pointer to the packet buffer. The virtual pointer is a tuple &lt;L, O, S&gt;, where L is the iso/osi level, O is the offset in that level and S is the size of the virtual pointer. You can make algebraic operations on a virtual pointer and the result is still an offset. Specifying &#8216;vp + n&#8217; will result in a new virtual pointer &lt;L, O+n, S&gt;. And this is perfectly legal, we have changed the internal offset of that level. Virtual pointers are in the form &#8216;name.field.subfield&#8217;. For example &#8216;ip.ttl&#8217; is the virtual pointer for the Time To Live field in the IP header of a packet. It will be translated as &lt;L=3, O=9, S=1&gt;. Indeed it is the 9th byte of level 3 and its size is 1 byte. &#8216;ip.ttl + 1&#8217; is the same as &#8216;ip.proto&#8217; since the 10th byte of the IP header is the protocol encapsulated in the IP packet. The list of all supported virtual pointers is in the file etterfilter.tbl. You can add your own virtual pointers by adding a new table or modifying the existing ones. Refer to the comments at the beginning of the file for the syntax of etterfilter.tbl file.</dd>
-<dt><code>SCRIPTS FUNCTIONS</code></dt>
-<dt><code>search(</code><i>where</i>, <i>what</i>)</dt>
-<dd>this function searches the string &#8216;what&#8217; in the buffer &#8216;where&#8217;. The buffer can be either DATA.data or DECODED.data. The former is the payload at layer DATA (ontop TCP or UDP) as it is transmitted on the wire, the latter is the payload decoded/decrypted by dissectors.<br/>
- So, if you want to search in an SSH connection, it is better to use &#8216;DECODED.data&#8217; since &#8216;data&#8217; will be encrypted.<br/>
- The string &#8216;what&#8217; can be binary. You have to escape it. example:<br/>
- search(DATA.data, &quot;ABC&quot;)</dd>
-<dt><code>regex(</code><i>where</i>, <i>regex</i>)</dt>
-<dd>this function will return true if the &#8216;regex&#8217; has matched the buffer &#8216;where&#8217;. The considerations about &#8216;DECODED.data&#8217; and &#8216;DATA.data&#8217; mentioned for the function &#8216;search&#8217; are the same for the regex function. NOTE: regex can be used only against a string buffer. example:<br/>
- regex(DECODED.data, &quot;.*login.*&quot;)</dd>
-<dt><code>pcre_regex(</code><i>where</i>, <i>pcre_regex</i> &#8230; )</dt>
-<dd>this function will evaluate a perl compatible regular expression. You can match against both DATA and DECODED, but if your expression modifies the buffer, it makes sense to operate only on DATA. The function accepts 2 or 3 parameters depending on the operation you want. The two parameter form is used only to match a pattern. The three parameter form means that you want to make a substitution. In both cases, the second parameter is the search string.<br/>
- You can use $n in the replacement string. These placeholders are referred to the groups created in the search string. (e.g. pcre_regex(DATA.data, &quot;^var1=([:digit:]*)&amp;var2=([:digit:]*)&quot;, &quot;var1=$2&amp;var2=$1&quot;) will swap the value of var1 and var2).<br/>
- NOTE: The pcre support is optional in ettercap and will be enabled only if you have the libpcre installed. The compiler will warn you if you try to compile a filter that contains pcre expressions but you don&#8217;t have libpcre. Use the -w option to suppress the warning. example:<br/>
- pcre_regex(DATA.data, &quot;.*foo$&quot;)<br/>
- pcre_regex(DATA.data, &quot;([^ ]*) bar ([^ ]*)&quot;, &quot;foo $1 $2&quot;)</dd>
-<dt><code>replace(</code><i>what</i>, <i>with</i>)</dt>
-<dd>this function replaces the string &#8216;what&#8217; with the string &#8216;with&#8217;. They can be binary string and must be escaped. The replacement is always performed in DATA.data since is the only payload which gets forwarded. The &#8216;DECODED.data&#8217; buffer is used only internally and never reaches the wire. example:<br/>
- replace(&quot;ethercap&quot;, &quot;ettercap&quot;)</dd>
-<dt><code>inject(</code><i>what</i>)</dt>
-<dd>this function injects the content of the file &#8216;what&#8217; after the packet being processed. It always injects in DATA.data. You can use it to replace the entire packet with a fake one using the drop() function right before the inject() command. In that case the filtering engine will drop the current packet and inject the fake one. example:<br/>
- inject(&quot;./fake_packet&quot;)</dd>
-<dt><code>log(</code><i>what</i>, <i>where</i>)</dt>
-<dd>this function dumps in the file &#8216;where&#8217; the buffer &#8216;what&#8217;. No information is stored about the packet, only the payload is dumped. So you will see the stream in the file. If you want to log packets in a more enhanced mode, you need to use the ettercap -L option and analyze it with <a href="/docs/linux/man/8-etterlog/">etterlog</a>(8).<br/>
- The file &#8216;where&#8217; must be writable to the user EC_UID (see etter.conf(5)). example:<br/>
- log(DECODED.data, &quot;/tmp/interesting.log&quot;)</dd>
-<dt><code>msg(</code><i>message</i>)</dt>
-<dd>this function displays a message to the user in the User Messages window. It is useful to let the user know whether a particular filter has been successful or not. example:<br/>
- msg(&quot;Packet filtered successfully&quot;)</dd>
-<dt><code>drop()</code></dt>
-<dd>this function marks the packet &quot;to be dropped&quot;. The packet will not be forwarded to the real destination. example:<br/>
- drop()</dd>
-<dt><code>kill()</code></dt>
-<dd>this function kills the connection that owns the matched packet. If it is a TCP connection, a RST is sent to both sides of the connection. If it is an UDP connection, an ICMP PORT UNREACHABLE is sent to the source of the packet. example:<br/>
- kill()</dd>
-<dt><code>exec(</code><i>command</i>)</dt>
-<dd>this function executes a shell command. You have to provide the full path to the command since it is executed without any environment. There is no way to determine if the command was successful or not. Furthermore, it is executed asynchronously since it is forked by the main process. example:<br/>
- exec(&quot;/bin/cat /tmp/foo &gt;&gt; /tmp/bar&quot;)</dd>
-<dt><code>exit()</code></dt>
-<dd>this function causes the filter engine to stop executing the code. It is useful to stop the execution of the script on some circumstance checked by an &#8216;if&#8217; statement. example:<br/>
- exit() </dd>
-<h2>Examples</h2>
+
+<dl> 
+<dt><b>GENERAL OPTIONS</b></dt> 
+ 
+<dt><b>-o</b>, <b>--output &lt;FILE&gt;</b></dt> 
+<dd>you can specify the output file for a source filter file. By default the output is filter.ef.  </dd> 
+<dt><b>-t</b>, <b>--test &lt;FILE&gt;</b></dt> 
+<dd>you can analyze a compiled filter file with this option. etterfilter will print in a human readable form all the instructions contained in it. It is a sort of &quot;disassembler&quot; for binary filter files.  </dd> 
+<dt><b>-d</b>, <b>--debug</b></dt> 
+<dd>prints some debug messages during the compilation. Use it more than once to increase the debug level ( etterfilter -ddd ... ).  </dd> 
+<dt><b>-w</b>, <b>--suppress-warnings</b></dt> 
+<dd>Don't exit on warnings. With this option the compiler will compile the script even if it contains warnings.  </dd> 
+<dt><b>STANDARD OPTIONS</b></dt> 
+ 
+<dt><b>-v</b>, <b>--version</b></dt> 
+<dd>Print the version and exit.  </dd> 
+<dt><b>-h</b>, <b>--help</b></dt> 
+<dd>prints the help screen with a short summary of the available options.    </dd> 
+<dt><b>SCRIPTS SYNTAX</b></dt> 
+<dd>A script is a compound of instructions. It is executed sequentially and you can make branches with the 'if' statements. 'if' and 'if/else' statements are the only supported. No loops are implemented. The syntax is almost like C code except that you have to put 'if' blocks into graph parentheses '{' '}', even if they contain only one instruction. <p>NOTE: you have to put a space between the 'if' and the '('. You must not put the space between the function name and the '('.</p> <p>Example: <br/> if (conditions) { } <br/> func(args...);</p>  <p>The conditions for an 'if' statement can be either functions or comparisons. Two or more conditions can be linked together with logical operators like OR '||' and AND '&amp;&amp;'.</p> <p>Example: <br/> if (tcp.src == 21 &amp;&amp; search(DATA.data, &quot;ettercap&quot;)) { <br/> }</p> <p>Pay attention to the operator precedence. You cannot use parentheses to group conditions, so be careful with the order. An AND at the beginning of a conditions block will exclude all the other tests if it is evaluated as false. The parsing is left-to-right, when an operator is found: if it is an AND and the previous condition is false, all the statement is evaluated as false; if it is an OR the parsing goes on even if the condition is false.</p> <p>Example: <br/> if (ip.proto == UDP || ip.proto == TCP &amp;&amp; tcp.src == 80) { <br/> }</p> <p>if (ip.proto == TCP &amp;&amp; tcp.src == 80 || ip.proto == UDP) { <br/> }</p> <p>the former condition will match all udp or http traffic. The latter is wrong, because if the packet is not tcp, the whole condition block will be evaluated as false. If you want to make complex conditions, the best way is to split them into nested 'if' blocks.</p> <p>Since etterfilter support both IP address families, you should care whether you use 'ip.proto' which is specific for the IPv4 address family or it's IPv6 couterpart 'ipv6.nh'. Especially for the L4 protocol matching using 'ip.proto' and/or 'ipv6.nh', you should be careful if you're really acting on the right protocol. This should be enforced using the L3 protocol identifier 'eth.proto'.</p> <p>Example: <br/> if (eth.proto == IP &amp;&amp; ip.proto == TCP &amp;&amp; tcp.dst == 80 || tcp.src == 80) { <br/> }</p> <p>if (eth.proto == IP6 &amp;&amp; ipv6.nh == TCP &amp;&amp; tcp.dst == 80 || tcp.src == 80) { <br/> }</p> <p>if (tcp.dst == 80 || tcp.src == 80) { <br/> }</p> <p>The first example correctly matches http traffic only on IPv4 while the second would match http traffic only on IPv6. The thrid example matches http regardless it's IP address familiy.</p>  <p>Every instruction in a block must end with a semicolon ';'.</p> <p>Comparisons are implemented with the '==' operator and can be used to compare numbers, strings or ip addresses. An ip address MUST be enclosed within two single quotes (eg. '192.168.0.7' or '2001:db8::2'). You can also use the 'less than' ('&lt;'), 'greater than' ('&gt;'), 'less or equal' ('&lt;=') and 'greater or equal' ('&gt;=') operators. The lvalue of a comparison must be an offset (see later)</p> <p>Example: <br/> if (DATA.data + 20 == &quot;ettercap&quot; &amp;&amp; ip.ttl &gt; 16) { <br/> }</p> <p>Assignments are implemented with the '=' operator and the lvalue can be an offset (see later). The rvalue can be a string, an integer or a hexadecimal value.</p> <p>Example: <br/> ip.ttl = 0xff; <br/> DATA.data + 7 = &quot;ettercap NG&quot;;</p> <p>You can also use the 'inc' and 'dec' operations on the packet fields. The operators used are '+=' and '-='. The rvalue can be an integer or a hexadecimal value.</p> <p>Example: <br/> ip.ttl += 5;</p> <p>More examples can be found in the etter.filter.examples file.</p>  </dd> 
+<dt><b>OFFSET DEFINITION</b></dt> 
+<dd>An offset is identified by a virtual pointer. In short words, an offset is a pointer to the packet buffer. The virtual pointer is a tuple &lt;L, O, S&gt;, where L is the iso/osi level, O is the offset in that level and S is the size of the virtual pointer. You can make algebraic operations on a virtual pointer and the result is still an offset. Specifying 'vp + n' will result in a new virtual pointer &lt;L, O+n, S&gt;. And this is perfectly legal, we have changed the internal offset of that level. <p>Virtual pointers are in the form 'name.field.subfield'. For example 'ip.ttl' is the virtual pointer for the Time To Live field in the IP header of a packet. It will be translated as &lt;L=3, O=9, S=1&gt;. Indeed it is the 9th byte of level 3 and its size is 1 byte. 'ip.ttl + 1' is the same as 'ip.proto' since the 10th byte of the IP header is the protocol encapsulated in the IP packet. Note that since etterfilter also supports processing of IPv6, the above mentioned only applies for IPv4 packets while counterpart in IPv6 would be 'ipv6.nh'.</p> <p>The list of all supported virtual pointers is in the file etterfilter.tbl. You can add your own virtual pointers by adding a new table or modifying the existing ones. Refer to the comments at the beginning of the file for the syntax of etterfilter.tbl file.</p>   </dd> 
+<dt><b>SCRIPTS FUNCTIONS</b></dt> 
+ 
+<dt><b>search(<i>where</i>, <i>what</i>)</b></dt> 
+<dd>this function searches the string 'what' in the buffer 'where'. The buffer can be either DATA.data or DECODED.data. The former is the payload at layer DATA (ontop TCP or UDP) as it is transmitted on the wire, the latter is the payload decoded/decrypted by dissectors. <br/> So, if you want to search in an SSH connection, it is better to use 'DECODED.data' since 'data' will be encrypted. <br/> The string 'what' can be binary. You have to escape it. <p>example: <br/> search(DATA.data, &quot;\x41\x42\x43&quot;)</p>   </dd> 
+<dt><b>regex(<i>where</i>, <i>regex</i>)</b></dt> 
+<dd>this function will return true if the 'regex' has matched the buffer 'where'. The considerations about 'DECODED.data' and 'DATA.data' mentioned for the function 'search' are the same for the regex function. <p>NOTE: regex can be used only against a string buffer.</p> <p>example: <br/> regex(DECODED.data, &quot;.*login.*&quot;)</p>   </dd> 
+<dt><b>pcre_regex(<i>where</i>, <i>pcre_regex</i> ... )</b></dt> 
+<dd>this function will evaluate a perl compatible regular expression. You can match against both DATA and DECODED, but if your expression modifies the buffer, it makes sense to operate only on DATA. The function accepts 2 or 3 parameters depending on the operation you want. The two parameter form is used only to match a pattern. The three parameter form means that you want to make a substitution. In both cases, the second parameter is the search string. <br/> You can use $n in the replacement string. These placeholders are referred to the groups created in the search string. (e.g. pcre_regex(DATA.data, &quot;^var1=([:digit:]*)&amp;var2=([:digit:]*)&quot;, &quot;var1=$2&amp;var2=$1&quot;) will swap the value of var1 and var2). <br/> NOTE: The pcre support is optional in ettercap and will be enabled only if you have the libpcre installed. The compiler will warn you if you try to compile a filter that contains pcre expressions but you don't have libpcre. Use the -w option to suppress the warning. <p>example: <br/> pcre_regex(DATA.data, &quot;.*foo$&quot;) <br/> pcre_regex(DATA.data, &quot;([^ ]*) bar ([^ ]*)&quot;, &quot;foo $1 $2&quot;)</p>   </dd> 
+<dt><b>replace(<i>what</i>, <i>with</i>)</b></dt> 
+<dd>this function replaces the string 'what' with the string 'with'. They can be binary string and must be escaped. The replacement is always performed in DATA.data since is the only payload which gets forwarded. The 'DECODED.data' buffer is used only internally and never reaches the wire. <p>example: <br/> replace(&quot;ethercap&quot;, &quot;ettercap&quot;) <br/> replace(&quot;\x00\x00\xa2&quot;, &quot;\x00\x01\xa2&quot;)</p>   </dd> 
+<dt><b>inject(<i>what</i>)</b></dt> 
+<dd>this function injects the content of the file 'what' after the packet being processed. It always injects in DATA.data. You can use it to replace the entire packet with a fake one using the drop() function right before the inject() command. In that case the filtering engine will drop the current packet and inject the fake one. Also you can also use log() function to capture payload of a packet and use it as 'what' file to send it with inject() function. <p>example: <br/> inject(&quot;./fake_packet&quot;)</p>   </dd> 
+<dt><b>log(<i>what</i>, <i>where</i>)</b></dt> 
+<dd>this function dumps in the file 'where' the buffer 'what'. No information is stored about the packet, only the payload is dumped. So you will see the stream in the file. If you want to log packets in a more enhanced mode, you need to use the ettercap -L option and analyze it with <a href="/docs/linux/man/8-etterlog/">etterlog</a>(8). <br/> The file 'where' must be writable to the user EC_UID (see etter.conf(5)). <p>example: <br/> log(DECODED.data, &quot;/tmp/interesting.log&quot;)</p>   </dd> 
+<dt><b>msg(<i>message</i>)</b></dt> 
+<dd>this function displays a message to the user in the User Messages window. It is useful to let the user know whether a particular filter has been successful or not. <p>example: <br/> msg(&quot;Packet filtered successfully&quot;)</p>   </dd> 
+<dt><b>drop()</b></dt> 
+<dd>this function marks the packet &quot;to be dropped&quot;. The packet will not be forwarded to the real destination. <p>example: <br/> drop()</p>   </dd> 
+<dt><b>kill()</b></dt> 
+<dd>this function kills the connection that owns the matched packet. If it is a TCP connection, a RST is sent to both sides of the connection. If it is an UDP connection, an ICMP PORT UNREACHABLE is sent to the source of the packet. <p>example: <br/> kill()</p>   </dd> 
+<dt><b>exec(<i>command</i>)</b></dt> 
+<dd>this function executes a shell command. You have to provide the full path to the command since it is executed without any environment. There is no way to determine if the command was successful or not. Furthermore, it is executed asynchronously since it is forked by the main process. <p>example: <br/> exec(&quot;/bin/cat /tmp/foo &gt;&gt; /tmp/bar&quot;)</p>    </dd> 
+<dt><b>execinject(<i>command</i>)</b></dt> 
+<dd>this function operates similar to the <b>inject</b> function except that it uses the output of a shell command to inject data rather than the contents of a file. It always injects in DATA.data. You can use it to replace the entire packet with a fake one using the drop() function right before the execinject() command. In that case the filtering engine will drop the current packet and inject the fake one.  <p>example: <br/> execinject(&quot;/bin/cat /tmp/foo&quot;)</p>   </dd> 
+<dt><b>execreplace(<i>command</i>)</b></dt> 
+<dd>this function operates similar to the <b>replace</b> function except that it uses the output of a shell command to replace entire data rather than the contents of a file. Another difference, is that orinal packet content is pass to the shell command in stdin. It always injects in DATA.data. You can use it to replace the entire packet with a fake one depending on the original one.  <p>example: <br/> execreplace(&quot;tr A-Z a-z&quot;)</p>   </dd> 
+<dt><b>random(<i>where</i>, <i>offset</i>, <i>length</i>)</b></dt> 
+<dd>this function randomizes <b>length</b> bytes at the buffer <b>where</b>. If <b>length</b> exceeds the available buffer of <b>where</b>, the <b>length</b> is automatically truncated. With <b>offset</b>, the start of random bytes can be moved forward within the buffer <b>where</b>. <b>where</b> can be <i>DATA.data</i> or <i>DECODED.data</i> or any other virtual pointer like <i>ip.src</i> or <i>tcp.dst</i>. <p>example: <br/> random(DATA.data, 0, 16) <br/> random(ipv6.src, 8, 8)</p> <p>The first example, replaces first 16 bytes of the payload (data) with random bytes. <br/> The second example, replaces the host portion (last 64 bit) of the IPv6 source address with random bytes while the IPv6 network part is kept intact.</p> </dd> 
+<dt><b>exit()</b></dt> 
+<dd>this function causes the filter engine to stop executing the code. It is useful to stop the execution of the script on some circumstance checked by an 'if' statement. <p>example: <br/> exit()</p>    </dd>
+</dl> <h2>EXAMPLES</h2>
 <p>Here are some examples of using etterfilter.</p>
-<dl>
-<dt><code>etterfilter filter.ecf -o filter.ef</code></dt>
-<dd>Compiles the source filter.ecf into a binary filter.ef </dd>
-<h2>Authors</h2>
-<p>Alberto Ornaghi (ALoR) &lt;alor [at] users.sf.net&gt;<br/>
- Marco Valleri (NaGA) &lt;naga [at] antifork.org&gt;</p>
-<h2>See Also</h2>
-<p><i>etter.filter.examples</i><br/>
- <i><a href="/docs/linux/man/8-ettercap/">ettercap</a>(8)</i> <i><a href="/docs/linux/man/8-etterlog/">etterlog</a>(8)</i> <i>etter.conf(5)</i> <i><a href="/docs/linux/man/8-ettercap_curses/">ettercap_curses</a>(8)</i> <i><a href="/docs/linux/man/8-ettercap_plugins/">ettercap_plugins</a>(8)</i> </p>
-</dl></dl>
+<dl> 
+<dt><b>etterfilter filter.ecf -o filter.ef</b></dt> 
+<dd> <p>Compiles the source filter.ecf into a binary filter.ef</p>    </dd>
+</dl> <h2>ORIGINAL AUTHORS</h2>
+<p>Alberto Ornaghi (ALoR) &lt;alor@users.sf.net&gt; <br/> Marco Valleri (NaGA) &lt;naga@antifork.org&gt;</p> <h2>PROJECT STEWARDS</h2>
+<p>Emilio Escobar (exfil) &lt;eescobar@gmail.com&gt; <br/> Eric Milam (Brav0Hax) &lt;jbrav.hax@gmail.com&gt;</p> <h2>OFFICIAL DEVELOPERS</h2>
+<p>Mike Ryan (justfalter) &lt;falter@gmail.com&gt; <br/> Gianfranco Costamagna (LocutusOfBorg) &lt;costamagnagianfranco@yahoo.it&gt; <br/> Antonio Collarino (sniper) &lt;anto.collarino@gmail.com&gt; <br/> Ryan Linn &lt;sussuro@happypacket.net&gt; <br/> Jacob Baines &lt;baines.jacob@gmail.com&gt;</p> <h2>CONTRIBUTORS</h2>
+<p>Dhiru Kholia (kholia) &lt;dhiru@openwall.com&gt; <br/> Alexander Koeppe (koeppea) &lt;format_c@online.de&gt; <br/> Martin Bos (PureHate) &lt;purehate@backtrack.com&gt; <br/> Enrique Sanchez <br/> Gisle Vanem &lt;giva@bgnett.no&gt; <br/> Johannes Bauer &lt;JohannesBauer@gmx.de&gt; <br/> Daten (Bryan Schneiders) &lt;daten@dnetc.org&gt;</p>
+
+ <h2>SEE ALSO</h2>
+<p><i>etter.filter.examples</i> <br/> <i><a href="/docs/linux/man/8-ettercap/">ettercap</a>(8)</i> <i><a href="/docs/linux/man/8-etterlog/">etterlog</a>(8)</i> <i>etter.conf(5)</i> <i><a href="/docs/linux/man/8-ettercap_curses/">ettercap_curses</a>(8)</i> <i><a href="/docs/linux/man/8-ettercap_plugins/">ettercap_plugins</a>(8)</i> <i>ettercap-pkexec(8)</i></p>
