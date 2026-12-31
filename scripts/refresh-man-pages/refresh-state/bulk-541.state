@@ -1,11 +1,10 @@
-# bulk-541.state - 49 changed (49 updated, 0 added, 13343 lines)
+# bulk-541.state - 47 changed (47 updated, 0 added, 12822 lines)
 1:cefspdflatex
 1:cervisia
 1:cfv
 1:cgcc
 1:cgps
 1:chafa
-1:chainsaw
 1:chartex
 1:check-bios-nx
 1:check-language-support
@@ -45,6 +44,5 @@
 1:collectl
 1:collectl2pcp
 1:colmux
-1:colorize
 1:compface
 1:compton

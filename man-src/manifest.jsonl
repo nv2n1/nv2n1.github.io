@@ -1225,7 +1225,7 @@
 {"id": 292232, "section": "1", "name": "chacl", "url": "/docs/linux/man/1-chacl/", "title": "chacl(1)", "description": "chacl – change the access control list of a file or directory"}
 {"id": 292233, "section": "1", "name": "chafa", "url": "/docs/linux/man/1-chafa/", "title": "chafa(1)", "description": "chafa – Character art facsimile generator"}
 {"id": 292234, "section": "1", "name": "chage", "url": "/docs/linux/man/1-chage/", "title": "chage(1)", "description": "chage – change user password expiry information"}
-{"id": 292235, "section": "1", "name": "chainsaw", "url": "/docs/linux/man/1-chainsaw/", "title": "chainsaw(1)", "description": "chainsaw – Cut a gene tree based on a reconciliation"}
+{"id": 292235, "section": "1", "name": "chainsaw", "url": "/docs/linux/man/1-chainsaw/", "title": "chainsaw(1)", "description": "chainsaw – GUI based log viewer"}
 {"id": 292236, "section": "1", "name": "changestool", "url": "/docs/linux/man/1-changestool/", "title": "changestool(1)", "description": "changestool – verify, dump, modify, create or fix Debian .changes files"}
 {"id": 292237, "section": "1", "name": "chardet", "url": "/docs/linux/man/1-chardet/", "title": "chardet(1)", "description": "chardet – universal character encoding detector"}
 {"id": 292238, "section": "1", "name": "chardet3", "url": "/docs/linux/man/1-chardet3/", "title": "chardet3(1)", "description": "chardet3 – universal character encoding detector"}
@@ -1429,7 +1429,7 @@
 {"id": 292436, "section": "1", "name": "collectl2pcp", "url": "/docs/linux/man/1-collectl2pcp/", "title": "collectl2pcp(1)", "description": "collectl2pcp – import collectl data to a PCP archive"}
 {"id": 292437, "section": "1", "name": "colmux", "url": "/docs/linux/man/1-colmux/", "title": "colmux(1)", "description": "colmux – multiplex communications to multiple systems running collectl from a single system"}
 {"id": 292438, "section": "1", "name": "colordiff", "url": "/docs/linux/man/1-colordiff/", "title": "colordiff(1)", "description": "colordiff – a tool to colorize diff output"}
-{"id": 292439, "section": "1", "name": "colorize", "url": "/docs/linux/man/1-colorize/", "title": "colorize(1)", "description": "colorize – colorize text on terminal with ANSI escape sequences"}
+{"id": 292439, "section": "1", "name": "colorize", "url": "/docs/linux/man/1-colorize/", "title": "colorize(1)", "description": "colorize – A robust log colorizer"}
 {"id": 292440, "section": "1", "name": "colormgr", "url": "/docs/linux/man/1-colormgr/", "title": "colormgr(1)", "description": "colormgr – Color Manager Testing Tool"}
 {"id": 292441, "section": "1", "name": "colrm", "url": "/docs/linux/man/1-colrm/", "title": "colrm(1)", "description": "colrm – remove columns from a file"}
 {"id": 292442, "section": "1", "name": "column", "url": "/docs/linux/man/1-column/", "title": "column(1)", "description": "column – columnate lists"}
