@@ -1061,8 +1061,8 @@
 {"id": 292068, "section": "1", "name": "calendar", "url": "/docs/linux/man/1-calendar/", "title": "calendar(1)", "description": "calendar – reminder service"}
 {"id": 292069, "section": "1", "name": "calfjackhost", "url": "/docs/linux/man/1-calfjackhost/", "title": "calfjackhost(1)", "description": "calfjackhost – JACK wrapper for Calf plugins"}
 {"id": 292070, "section": "1", "name": "calibrate_lens_gui", "url": "/docs/linux/man/1-calibrate_lens_gui/", "title": "calibrate_lens_gui(1)", "description": "calibrate_lens_gui – Lens distortion calibration by straight line feature identification"}
-{"id": 292071, "section": "1", "name": "calibre-debug", "url": "/docs/linux/man/1-calibre-debug/", "title": "calibre-debug(1)", "description": "calibre-debug – calibre-debug"}
-{"id": 292072, "section": "1", "name": "calibre", "url": "/docs/linux/man/1-calibre/", "title": "calibre(1)", "description": "calibre – calibre"}
+{"id": 292071, "section": "1", "name": "calibre-debug", "url": "/docs/linux/man/1-calibre-debug/", "title": "calibre-debug(1)", "description": "calibre-debug – run an embedded python interpreter for debug purposes"}
+{"id": 292072, "section": "1", "name": "calibre", "url": "/docs/linux/man/1-calibre/", "title": "calibre(1)", "description": "calibre – launch Calibre Graphical User Interface"}
 {"id": 292073, "section": "1", "name": "caller", "url": "/docs/linux/man/1-caller/", "title": "caller(1)", "description": "bash, :, ., [, alias, bg, bind, break, builtin, caller, cd, command, compgen, complete, compopt, continue, declare, dirs, disown, echo, enable, eval, exec, exit, export, false, fc, fg, getopts, has..."}
 {"id": 292074, "section": "1", "name": "callgrind_annotate", "url": "/docs/linux/man/1-callgrind_annotate/", "title": "callgrind_annotate(1)", "description": "callgrind_annotate – post-processing tool for the Callgrind"}
 {"id": 292075, "section": "1", "name": "callgrind_control", "url": "/docs/linux/man/1-callgrind_control/", "title": "callgrind_control(1)", "description": "callgrind_control – observe and control programs being run by Callgrind"}
