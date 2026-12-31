@@ -5,67 +5,39 @@ name: "curator"
 section: "1"
 letter: "c"
 url: "/docs/linux/man/1-curator/"
-description: "curator – manual page for curator, version 3.0.3"
+description: "curator – Elasticsearch time-series index manager"
 ---
 
-<p> curator &#8211; manual page for curator, version 3.0.3</p>
-<h2>SYNOPSIS</h2>
-<p> <code>curator</code> [<i>OPTIONS</i>] <i>COMMAND </i>[<i>ARGS</i>]&#8230;</p>
-<h2>DESCRIPTION</h2>
-<p> Curator for Elasticsearch indices.</p>
-<dl>
-<dt>See <a rel="nofollow" href="http://elastic.co/guide/en/elasticsearch/client/curator/current">http://elastic.co/guide/en/elasticsearch/client/curator/current</a></dt>
-</dl>
-<h2>OPTIONS</h2>
-<dl>
-<dt><code>--host</code> TEXT</dt>
-<dd> Elasticsearch host.</dd>
-<dt><code>--url_prefix</code> TEXT</dt>
-<dd> Elasticsearch http url prefix.</dd>
-<dt><code>--port</code> INTEGER</dt>
-<dd> Elasticsearch port.</dd>
-<dt><code>--use_ssl</code></dt>
-<dd> Connect to Elasticsearch through SSL.</dd>
-<dt><code>--http_auth</code> TEXT</dt>
-<dd> Use Basic Authentication ex: user:pass</dd>
-<dt><code>--timeout</code> INTEGER</dt>
-<dd> Connection timeout in seconds.</dd>
-<dt><code>--master-only</code></dt>
-<dd> Only operate on elected master node.</dd>
-<dt><code>--dry-run</code></dt>
-<dd> Do not perform any changes.</dd>
-<dt><code>--debug</code></dt>
-<dd> Debug mode</dd>
-<dt><code>--loglevel</code> TEXT</dt>
-<dd> Log level</dd>
-<dt><code>--logfile</code> TEXT</dt>
-<dd> log file</dd>
-<dt><code>--logformat</code> TEXT</dt>
-<dd> Log output format [default|logstash].</dd>
-<dt><code>--version</code></dt>
-<dd> Show the version and exit.</dd>
-<dt><code>--help</code></dt>
-<dd> Show this message and exit.</dd></dl>
-<h2>COMMANDS</h2>
-<dl>
-<dt>alias</dt>
-<dd> Index Aliasing</dd>
-<dt>allocation</dt>
-<dd> Index Allocation</dd>
-<dt>bloom</dt>
-<dd> Disable bloom filter cache</dd>
-<dt>close</dt>
-<dd> Close indices</dd>
-<dt>delete</dt>
-<dd> Delete indices or snapshots</dd>
-<dt>open</dt>
-<dd> Open indices</dd>
-<dt>optimize</dt>
-<dd> Optimize Indices</dd>
-<dt>replicas</dt>
-<dd> Replica Count Per-shard</dd>
-<dt>show</dt>
-<dd> Show indices or snapshots</dd>
-<dt>snapshot</dt>
-<dd> Take snapshots of indices (Backup) </dd>
-</dl>
+<p><b>curator</b> - Elasticsearch time-series index manager</p>
+ <h2>SYNOPSIS</h2>
+<pre><code>curator [--config CONFIG.YML] [--dry-run] ACTION_FILE.YML</code></pre><h2>DESCRIPTION</h2>
+<p><b>curator</b> helps manage Elasticsearch time-series indices. It provides an easy way to perform index administration tasks, such as managing aliases, optimizing indices, changing the replica count and modifying index allocation using routing tags.</p>
+ <h2>OPTIONS</h2>
+<dl> 
+<dt><b>-h</b>, <b>--help</b></dt> 
+<dd>show program usage and exit</dd> 
+<dt><b>-v</b>, <b>--version</b></dt> 
+<dd>show program's version number and exit</dd> 
+<dt><b>--config</b> PATH</dt> 
+<dd>Path to configuration file. Default: ~/.curator/curator.yml</dd> 
+<dt><b>--dry-run</b></dt> 
+<dd>Do not perform any changes. <p>ACTION_FILE is a YAML curator action file. For more information on action files, consult <b>/usr/share/doc/elasticsearch-curator/reference.txt.gz</b>.</p>  </dd>
+</dl> <h2>EXIT CODES</h2>
+<p>Exit codes will indicate success or failure.</p>
+
+<dl> 
+<dt>0</dt> 
+<dd>Success</dd> 
+<dt>1</dt> 
+<dd>Failure</dd> 
+<dt>-1</dt> 
+<dd>An exception was raised that does not result in an exit code of 1  </dd>
+</dl> <h2>SEE ALSO</h2>
+<p><b>es_repo_mgr</b>(1)<b></b>, <b>curator_cli</b>(1)</p>
+<p>Additional documentation for <b>curator</b> can be found at the project's wiki at https://github.com/elasticsearch/curator/wiki and (on Debian systems) under <b>/usr/share/doc/elasticsearch-curator/reference.txt.gz</b>.</p>
+ <h2>AUTHOR</h2>
+<p><b>curator</b> was originally written by Aaron Mildenstein &lt;aaron@mildensteins.com&gt;. It is currently maintained by Elasticsearch &lt;http://www.elasticsearch.org/&gt;.</p>
+<p>This manual page was written by Apollon Oikonomopoulos &lt;apoikos@debian.org&gt; for the Debian project (but may be used by others).</p>
+ <h2>LICENSE</h2>
+<p>This software is released under the Apache License, Version 2.0. See /usr/share/doc/elasticsearch-curator/copyright for more details.</p>
+<p>Copyright 2011-2016 Elasticsearch and contributors.</p>

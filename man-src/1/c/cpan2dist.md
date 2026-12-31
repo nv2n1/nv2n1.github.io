@@ -5,42 +5,43 @@ name: "cpan2dist"
 section: "1"
 letter: "c"
 url: "/docs/linux/man/1-cpan2dist/"
-description: "cpan2dist - The CPANPLUS distribution creator"
+description: "cpan2dist – The CPANPLUS distribution creator"
 ---
 
-cpan2dist - The CPANPLUS distribution creator 
+<p>cpan2dist – The CPANPLUS distribution creator</p> <h2>DESCRIPTION</h2>
+<p>This script will create distributions of &quot;CPAN&quot; modules of the format you specify, including its prerequisites. These packages can then be installed using the corresponding package manager for the format.</p>
+<p>Note, you can also do this interactively from the default shell, &quot;CPANPLUS::Shell::Default&quot;. See the &quot;CPANPLUS::Dist&quot; documentation, as well as the documentation of your format of choice for any format specific documentation.</p> <h2>USAGE</h2>
+<pre> Usage: cpan2dist [--format FMT] [OPTS] Mod::Name [Mod::Name, ...]
+        cpan2dist [--format FMT] [OPTS] --modulelist /tmp/mods.list
+        cpan2dist [--format FMT] [OPTS] --archive /tmp/dist [/tmp/dist2]
+    Will create a distribution of type FMT of the modules
+    specified on the command line, and all their prerequisites.
+    Can also create a distribution of type FMT from a local
+    archive and all of its prerequisites.
+</pre>
+<p>Options:</p>
 
-<h2>DESCRIPTION</h2>
-
- This script will create distributions of <tt>&quot;CPAN&quot;</tt> modules of the format you specify, including its prerequisites. These packages can then be installed using the corresponding package manager for the format. 
-
- Note, you can also do this interactively from the default shell, <tt>&quot;CPANPLUS::Shell::Default&quot;</tt>. See the <tt>&quot;CPANPLUS::Dist&quot;</tt> documentation, as well as the documentation of your format of choice for any format specific documentation.
-
-<h2>USAGE</h2>
-
- <pre><code>
-Usage : cpan2dist[--format FMT][OPTS] Mod::Name[Mod::Name, ...] cpan2dist[--format FMT][OPTS]-- modulelist / tmp / mods.list cpan2dist[--format FMT][OPTS]-- archive / tmp / dist[/ tmp / dist2] Will create a distribution of type FMT of the modules specified on the command line, and all their prerequisites.Can also create a distribution of type FMT from a local
-                                                                                                                                                                                                                                                                                              archive and all of its prerequisites.
-</code></pre> 
-
- Options: 
-
- 
-## #take no argument : --help Show this help message-- install Install this package(and any prerequisites you built)
-                           after building it.--skiptest Skip tests.Can be negated using --noskiptest
-                       -- force Force operation.Can be negated using --noforce
-                       -- verbose Be verbose.Can be negated using --noverbose
-                       -- keepsource Keep sources after building distribution.Can be
-                       negated by-- nokeepsource.May not be supported
-                       by all formats
-                       -- makefile Prefer Makefile.PL over Build.PL.Can be negated
-                       using --nomakefile.Defaults to your config setting
-                       -- buildprereq Build packages of any prerequisites,
-    even if they are
-        already uptodate on the local system.Can be negated
-        using --nobuildprereq.Defaults to false.--archive Indicate that all modules listed are actually archives
-        -- flushcache Update CPANPLUS' cache before commencing any operation --defaults Instruct ExtUtils::MakeMaker and Module::Build to use
-        default answers during 'perl Makefile.PL' or 'perl Build.PL' calls where possible --edit - metafile Edit the distributions metafile(s) before the distribution
+<pre>    ### take no argument:
+    --help          Show this help message
+    --install       Install this package (and any prerequisites you built)
+                    after building it.
+    --skiptest      Skip tests. Can be negated using --noskiptest
+    --force         Force operation. Can be negated using --noforce
+    --verbose       Be verbose. Can be negated using --noverbose
+    --keepsource    Keep sources after building distribution. Can be
+                    negated by --nokeepsource. May not be supported
+                    by all formats
+    --makefile      Prefer Makefile.PL over Build.PL. Can be negated
+                    using --nomakefile. Defaults to your config setting
+    --buildprereq   Build packages of any prerequisites, even if they are
+                    already uptodate on the local system. Can be negated
+                    using --nobuildprereq. Defaults to false.
+    --archive       Indicate that all modules listed are actually archives
+    --flushcache    Update CPANPLUS' cache before commencing any operation
+    --defaults      Instruct ExtUtils::MakeMaker and Module::Build to use
+                    default answers during 'perl Makefile.PL' or 'perl
+                    Build.PL' calls where possible
+    --edit-metafile Edit the distributions metafile(s) before the distribution
                     is built. Requires a configured editor.
     ### take argument:
     --format      Installer format to use (defaults to config setting)
@@ -63,7 +64,7 @@ Usage : cpan2dist[--format FMT][OPTS] Mod::Name[Mod::Name, ...] cpan2dist[--form
                   May be given multiple times.
     --logfile     File to log all output to. By default, all output goes
                   to the console.
-    --timeout     The allowed time for buliding a distribution before
+    --timeout     The allowed time for building a distribution before
                   aborting. This is useful to terminate any build that
                   hang or happen to be interactive despite being told not
                   to be. Defaults to 300 seconds. To turn off, you can
@@ -81,51 +82,53 @@ Usage : cpan2dist[--format FMT][OPTS] Mod::Name[Mod::Name, ...] cpan2dist[--form
     ### builtin lists
     --default-banlist    Use our builtin banlist. Works just like --ban
                          and --banlist, but with pre-set lists. See the
-                         "Builtin Lists" section for details.
+                         &quot;Builtin Lists&quot; section for details.
     --default-ignorelist Use our builtin ignorelist. Works just like
                          --ignore and --ignorelist but with pre-set lists.
-                         See the "Builtin Lists" section for details.
- 
+                         See the &quot;Builtin Lists&quot; section for details.
+</pre>
+<p>Examples:</p>
 
- Examples: 
+<pre>    ### build a debian package of DBI and its prerequisites,
+    ### don't bother running tests
+    cpan2dist --format CPANPLUS::Dist::Deb --buildprereq --skiptest DBI
+    ### build a debian package of DBI and its prerequisites and install them
+    cpan2dist --format CPANPLUS::Dist::Deb --buildprereq --install DBI
+    ### Build a package, whose format is determined by your config, of
+    ### the local tarball, reloading cpanplus' indices first and using
+    ### the tarballs Makefile.PL if it has one.
+    cpan2dist --makefile --flushcache --archive /path/to/Cwd-1.0.tgz
+    ### build a package from Net::FTP, but don't build any packages or
+    ### dependencies whose name match 'Foo', 'Bar' or any of the
+    ### patterns mentioned in /tmp/ban
+    cpan2dist --ban Foo --ban Bar --banlist /tmp/ban Net::FTP
+    ### build a package from Net::FTP, but ignore its listed dependency
+    ### on IO::Socket, as it's shipped per default with the OS we're on
+    cpan2dist --ignore IO::Socket Net::FTP
+    ### building all modules listed, plus their prerequisites
+    cpan2dist --ignorelist /tmp/modules.ignore --banlist /tmp/modules.ban
+      --modulelist /tmp/modules.list --buildprereq --flushcache
+      --makefile --defaults
+    ### pass arbitrary options to the format's prepare()/create() routine
+    cpan2dist --dist-opts deb_version=3 --dist-opts prefix=corp
+</pre> <h2>Built-In Filter Lists</h2>
+<p>Some modules you'd rather not package. Some because they are part of core-perl and you don't want a new package. Some because they won't build on your system. Some because your package manager of choice already packages them for you.</p>
+<p>There may be a myriad of reasons. You can use the &quot;--ignore&quot; and &quot;--ban&quot; options for this, but we provide some built-in lists that catch common cases. You can use these built-in lists if you like, or supply your own if need be.</p> <h3>Built-In Ignore List</h3>
+<p>You can use this list of regexes to ignore modules matching to be listed as prerequisites of a package. Particularly useful if they are bundled with core-perl anyway and they have known issues building.</p>
+<p>Toggle it by supplying the &quot;--default-ignorelist&quot; option.</p>
 
- <pre><code>
-## #build a debian package of DBI and its prerequisites,
-    ## #don't bother running tests cpan2dist-- format CPANPLUS::Dist::Deb-- buildprereq-- skiptest DBI## #build a debian package of DBI and its prerequisites and install them
-        cpan2dist-- format CPANPLUS::Dist::Deb-- buildprereq-- install DBI## #Build a package,
-    whose format is determined by your config, of## #the local tarball, reloading cpanplus' indices first and using ## #the tarballs Makefile.PL if it has one.cpan2dist-- makefile-- flushcache-- archive / path / to / Cwd - 1.0.tgz## #build a package from Net::FTP, but don't build any packages or ## #dependencies whose name match 'Foo', 'Bar' or any of the## #patterns mentioned in / tmp / ban cpan2dist-- ban Foo-- ban Bar-- banlist / tmp / ban Net::FTP## #build a package from Net::FTP, but ignore its listed dependency## #on IO::Socket, as it 's shipped per default with the OS we' re on cpan2dist-- ignore IO::Socket Net::FTP## #building all modules listed, plus their prerequisites cpan2dist-- ignorelist / tmp / modules.ignore-- banlist / tmp / modules.ban-- modulelist / tmp / modules.list-- buildprereq-- flushcache-- makefile-- defaults## #pass arbitrary options to the format's prepare()/create() routine cpan2dist-- dist - opts deb_version = 3 --dist - opts prefix = corp
-</code></pre>
-
-<h2>Built-In Filter Lists</h2>
-
- Some modules you'd rather not package. Some because they are part of core-perl and you don't want a new package. Some because they won't build on your system. Some because your package manager of choice already packages them for you. 
-
- There may be a myriad of reasons. You can use the <tt>&quot;--ignore&quot;</tt> and <tt>&quot;--ban&quot;</tt> options for this, but we provide some built-in lists that catch common cases. You can use these built-in lists if you like, or supply your own if need be.
-
-<h3>Built-In Ignore List</h3>
-
- You can use this list of regexes to ignore modules matching to be listed as prerequisites of a package. Particularly useful if they are bundled with core-perl anyway and they have known issues building. 
-
- Toggle it by supplying the <tt>&quot;--default-ignorelist&quot;</tt> option. 
-
- <pre>
-    ^IO$                    # Provided with core anyway
+<pre>    ^IO$                    # Provided with core anyway
     ^Cwd$                   # Provided with core anyway
     ^File::Spec             # Provided with core anyway
     ^Config$                # Perl's own config, not shipped separately
     ^ExtUtils::MakeMaker$   # Shipped with perl, recent versions
                             # have bug 14721 (see rt.cpan.org)
     ^ExtUtils::Install$     # Part of of EU::MM, same reason
-</pre>
+</pre> <h3>Built-In Ban list</h3>
+<p>You can use this list of regexes to disable building of these modules altogether.</p>
+<p>Toggle it by supplying the &quot;--default-banlist&quot; option.</p>
 
-<h3>Built-In Ban list</h3>
-
- You can use this list of regexes to disable building of these modules altogether. 
-
- Toggle it by supplying the <tt>&quot;--default-banlist&quot;</tt> option. 
-
- <pre>
-    ^GD$                # Needs c libraries
+<pre>    ^GD$                # Needs c libraries
     ^Berk.*DB           # DB packages require specific options &amp; linking
     ^DBD::              # DBD drivers require database files/headers
     ^XML::              # XML modules usually require expat libraries
@@ -135,22 +138,9 @@ Usage : cpan2dist[--format FMT][OPTS] Mod::Name[Mod::Name, ...] cpan2dist[--form
     Mail::ClamAV        # Needs ClamAV C Libraries
     ^Verilog            # Needs Verilog C Libraries
     ^Authen::PAM$       # Needs PAM C libraries &amp; Headers
-</pre>
-
-<h2>SEE ALSO</h2>
-
- CPANPLUS::Dist, CPANPLUS::Module, CPANPLUS::Shell::Default, <tt>&quot;cpanp&quot;</tt>
-
-<h2>BUG REPORTS</h2>
-
- Please report bugs or other issues to &lt;bug-cpanplus [at] rt.cpan.org&lt;gt&gt;.
-
-<h2>AUTHOR</h2>
-
- This module by Jos Boumans &lt;kane [at] cpan.org&gt;.
-
-<h2>COPYRIGHT</h2>
-
- The CPAN++ interface (of which this module is a part of) is copyright (c) 2001 - 2007, Jos Boumans &lt;kane [at] cpan.org&gt;. All rights reserved. 
-
- This library is free software; you may redistribute and/or modify it under the same terms as Perl itself.
+</pre> <h2>SEE ALSO</h2>
+<p>CPANPLUS::Dist, CPANPLUS::Module, CPANPLUS::Shell::Default, &quot;cpanp&quot;</p> <h2>BUG REPORTS</h2>
+<p>Please report bugs or other issues to &lt;bug-cpanplus@rt.cpan.org&lt;gt&gt;.</p> <h2>AUTHOR</h2>
+<p>This module by Jos Boumans &lt;kane@cpan.org&gt;.</p> <h2>COPYRIGHT</h2>
+<p>The CPAN++ interface (of which this module is a part of) is copyright (c) 2001 - 2007, Jos Boumans &lt;kane@cpan.org&gt;. All rights reserved.</p>
+<p>This library is free software; you may redistribute and/or modify it under the same terms as Perl itself.</p>

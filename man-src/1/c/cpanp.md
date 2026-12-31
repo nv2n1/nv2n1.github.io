@@ -8,45 +8,35 @@ url: "/docs/linux/man/1-cpanp/"
 description: "cpanp – The CPANPLUS launcher"
 ---
 
-<p> cpanp &#8211; The CPANPLUS launcher </p>
-<h2>SYNOPSIS</h2>
-<p> <code>cpanp</code> </p>
-<p> <code>cpanp</code> [-]<code>a</code> [&nbsp;&#8211;[<code>no</code>-]<i>option</i>&#8230;&nbsp;] &nbsp;<i>author</i>&#8230;&nbsp; </p>
-<p> <code>cpanp</code> [-]<code>mfitulrcz</code> [&nbsp;&#8211;[<code>no</code>-]<i>option</i>&#8230;&nbsp;] &nbsp;<i>module</i>&#8230;&nbsp; </p>
-<p> <code>cpanp</code> [-]<code>d</code> [&nbsp;&#8211;[<code>no</code>-]<i>option</i>&#8230;&nbsp;] [&nbsp;&#8212;<code>fetchdir</code>=&#8230;&nbsp;] &nbsp;<i>module</i>&#8230;&nbsp; </p>
-<p> <code>cpanp</code> [-]<code>xb</code> [&nbsp;&#8211;[<code>no</code>-]<i>option</i>&#8230;&nbsp;] </p>
-<p> <code>cpanp</code> [-]<code>o</code> [&nbsp;&#8211;[<code>no</code>-]<i>option</i>&#8230;&nbsp;] [&nbsp;<i>module</i>&#8230;&nbsp;]</p>
-<h2>DESCRIPTION</h2>
-<p> This script launches the <code>CPANPLUS</code> utility to perform various operations from the command line. If it&#8217;s invoked without arguments, an interactive shell is executed by default. </p>
-<p> Optionally, it can take a single-letter switch and one or more argument, to perform the associated action on each arguments. A summary of the available commands is listed below; <tt>&quot;cpanp -h&quot;</tt> provides a detailed list. </p>
-<pre><code>
-h #help information
-    v #version information
-        a AUTHOR... #search by
-        author(s)
-m MODULE... #search by module(s)
-f MODULE... #list all releases of a module
-    i MODULE... #install module(s)
-t MODULE... #test module(s)
-u MODULE... #uninstall module(s)
-d MODULE... #download module(s)
-l MODULE... #display detailed information about module(s)
-r MODULE... #display README files of module(s)
-    c MODULE ...        # check for module report(s)
-    from cpan - testers
-                    z MODULE... #extract module(s) and
-        open command prompt in it
-        x #reload CPAN indices
-        o[MODULE...] #list installed module(s) that aren't up to date
+<p>cpanp – The CPANPLUS launcher</p> <h2>SYNOPSIS</h2>
+<p>cpanp</p><p>cpanp [-]a [ --[no-]option... ] author...</p><p>cpanp [-]mfitulrcz [ --[no-]option... ] module...</p><p>cpanp [-]d [ --[no-]option... ] [ --fetchdir=... ] module...</p><p>cpanp [-]xb [ --[no-]option... ]</p><p>cpanp [-]o [ --[no-]option... ] [ module... ]</p><h2>DESCRIPTION</h2>
+<p>This script launches the <b>CPANPLUS</b> utility to perform various operations from the command line. If it's invoked without arguments, an interactive shell is executed by default.</p>
+<p>Optionally, it can take a single-letter switch and one or more arguments, to perform the associated action on each argument. A summary of the available commands is listed below; &quot;cpanp -h&quot; provides a detailed list.</p>
+
+<pre>    h                   # help information
+    v                   # version information
+    a AUTHOR ...        # search by author(s)
+    m MODULE ...        # search by module(s)
+    f MODULE ...        # list all releases of a module
+    i MODULE ...        # install module(s)
+    t MODULE ...        # test module(s)
+    u MODULE ...        # uninstall module(s)
+    d MODULE ...        # download module(s)
+    l MODULE ...        # display detailed information about module(s)
+    r MODULE ...        # display README files of module(s)
+    c MODULE ...        # check for module report(s) from cpan-testers
+    z MODULE ...        # extract module(s) and open command prompt in it
+    x                   # reload CPAN indices
+    o [ MODULE ... ]    # list installed module(s) that aren't up to date
     b                   # write a bundle file for your configuration
-</code></pre>
-<p> Each command may be followed by one or more <i>options</i>. If preceded by <tt>&quot;no&quot;</tt>, the corresponding option will be set to <tt>0</tt>, otherwise it&#8217;s set to <tt>1</tt>. </p>
-<p> Example: To skip a module&#8217;s tests, </p>
-<pre>
-    cpanp -i --skiptest MODULE ...
 </pre>
-<p> Valid options for most commands are <tt>&quot;cpantest&quot;</tt>, <tt>&quot;debug&quot;</tt>, <tt>&quot;flush&quot;</tt>, <tt>&quot;force&quot;</tt>, <tt>&quot;prereqs&quot;</tt>, <tt>&quot;storable&quot;</tt>, <tt>&quot;verbose&quot;</tt>, <tt>&quot;md5&quot;</tt>, <tt>&quot;signature&quot;</tt>, and <tt>&quot;skiptest&quot;</tt>; the &#8216;d&#8217; command also accepts <tt>&quot;fetchdir&quot;</tt>. Please consult CPANPLUS::Configure for an explanation to their meanings. </p>
-<p> Example: To download a module&#8217;s tarball to the current directory, </p>
-<pre>
-    cpanp -d --fetchdir=. MODULE ...
+<p>Each command may be followed by one or more <i>options</i>. If preceded by &quot;no&quot;, the corresponding option will be set to 0, otherwise it's set to 1.</p>
+<p>Example: To skip a module's tests,</p>
+
+<pre>    cpanp -i --skiptest MODULE ...
+</pre>
+<p>Valid options for most commands are &quot;cpantest&quot;, &quot;debug&quot;, &quot;flush&quot;, &quot;force&quot;, &quot;prereqs&quot;, &quot;storable&quot;, &quot;verbose&quot;, &quot;md5&quot;, &quot;signature&quot;, and &quot;skiptest&quot;; the 'd' command also accepts &quot;fetchdir&quot;. Please consult CPANPLUS::Configure for an explanation to their meanings.</p>
+<p>Example: To download a module's tarball to the current directory,</p>
+
+<pre>    cpanp -d --fetchdir=. MODULE ...
 </pre>
