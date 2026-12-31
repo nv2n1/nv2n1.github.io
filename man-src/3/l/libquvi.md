@@ -5,68 +5,32 @@ name: "libquvi"
 section: "3"
 letter: "l"
 url: "/docs/linux/man/3-libquvi/"
-description: "libquvi - Overview of query media library"
+description: "libquvi – Overview of the library"
 ---
 
-libquvi - Overview of query media library 
-
-<h2>DESCRIPTION</h2>
-
- libquvi is a cross-platform library for parsing flash media stream URLs with C API. The term ``quvi'' is a shorthand for ``query video''.
-
-<h3>API documentation</h3>
-
- &lt;<a rel="nofollow" HREF="http://quvi.sourceforge.net/doc/">http://quvi.sourceforge.net/doc/</a>&gt;
-
-<h3>Motivation</h3>
-
- libquvi originates from the idea of allowing users to view the videos without having to install or use flash. It is a ``workaround'', not an ``alternative'' to flash. 
-
- See also: 
-&nbsp;&lt;<a rel="nofollow" HREF="http://en.wikipedia.org/wiki/Adobe_Flash#Performance">http://en.wikipedia.org/wiki/Adobe_Flash#Performance</a>&gt; 
-&nbsp;&lt;<a rel="nofollow" HREF="http://en.wikipedia.org/wiki/Adobe_Flash#Flash_client_security">http://en.wikipedia.org/wiki/Adobe_Flash#Flash_client_security</a>&gt; 
-&nbsp;&lt;<a rel="nofollow" HREF="http://en.wikipedia.org/wiki/Adobe_Flash#Alternatives_to_Flash">http://en.wikipedia.org/wiki/Adobe_Flash#Alternatives_to_Flash</a>&gt;
-
-<h2>ENVIRONMENT</h2>
-
-<h3>LIBQUVI_SCRIPTSDIR</h3>
-
- Path to the libquvi-scripts directory. This overrides the libquvi default search paths for the scripts. See also the tutorial in the ``API documentation''.
-
-<h3>LIBQUVI_SHOW_SCANDIR</h3>
-
- If set, libquvi prints the lua script search paths to the stderr.
-
-<h3>LIBQUVI_SHOW_SCRIPT</h3>
-
- If set, the lua scripts found by libquvi are printed to the stderr.
-
-<h2>WWW</h2>
-
- <pre>
- Home  : &lt;<a rel="nofollow" HREF="http://quvi.sourceforge.net">http://quvi.sourceforge.net</a>&gt;
- gitweb: &lt;<a rel="nofollow" HREF="http://repo.or.cz/w/libquvi.git">http://repo.or.cz/w/libquvi.git</a>&gt;
-</pre>
-
-<h2>LICENSE</h2>
-
- libquvi is free software, licensed under the LGPLv2.1+. The lua scripts that libquvi uses are considered as programs and using the lua scripts is <i>linking</i>.
-
-<h2>SEE ALSO</h2>
-
- <tt>&quot;<a HREF="/docs/linux/man/7-libquvi-scripts/">libquvi-scripts</a>(7)&quot;</tt>, <tt><a HREF="/docs/linux/man/1-quvi/">quvi</a>(1)</tt>
-
-<h2>AUTHOR</h2>
-
- Toni Gundogdu &lt;legatvs at sign gmail com&gt; 
-
- Thanks to all those who have contributed to the project by sending patches, reporting bugs and writing feedback. You know who you are. 
-
-
-
-<dt><a HREF="#lbAF">ENVIRONMENT</a>
-</dt><dt><a HREF="#lbAJ">WWW</a>
-</dt><dt><a HREF="#lbAK">LICENSE</a>
-</dt><dt><a HREF="#lbAL">SEE ALSO</a>
-</dt><dt><a HREF="#lbAM">AUTHOR</a>
-</dt></dl>
+<p>libquvi – Overview of the library</p> <h2>DESCRIPTION</h2>
+<p>libquvi is a cross-platform library with C API for parsing adobe flash media properties. &quot;quvi&quot; is an acronym for &quot;query video&quot;.</p> <h2>ENVIRONMENT</h2>
+<p>LIBQUVI_EXCLUSIVE_SCRIPTS_DIR</p>
+<p>When defined, the library will <b>only</b> use those scripts found at the directories specified by the LIBQUVI_SCRIPTS_DIR.</p>
+<p><br/>
+<b>Note</b>
+<br/>
+Useful, for example, when the current set of the scripts at $top_srcdir/share/ (of libquvi-scripts) are being tested by the testsuite of the libquvi-scripts. The library would, otherwise, include the scripts from the libquvi-scripts instance built with the library and likely interfere with the tests.</p> <p>LIBQUVI_SCRIPTS_DIR</p>
+<p>The library will additionally look in the colon-separated list of directories specified by the LIBQUVI_SCRIPTS_DIR environment variable.</p>
+<p>LIBQUVI_SCRIPTS_VERBOSE</p>
+<p>When defined, enables the output from any libquvi scripts using the debug facility (<i>quvi/debug</i> module).</p>
+<p>LIBQUVI_SHOW_DIR</p>
+<p>When defined, the library will output the paths of the searched directories to the stderr.</p>
+<p>LIBQUVI_SHOW_SCRIPT</p>
+<p>When defined, the library will output the file names of the found scripts to stderr. The output will also indicate whether the script was accepted by the library.</p>
+<p>Proxy</p>
+<p>libquvi uses <b><a href="/docs/linux/man/3-libcurl/">libcurl</a></b>(3). See the libcurl documentation (C API and/or <b><a href="/docs/linux/man/1-curl/">curl</a></b>(1)) for a complete list of the supported proxy environment variables.</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/7-libquvi-scripts/">libquvi-scripts</a></b>(7), <b><a href="/docs/linux/man/1-quvi/">quvi</a></b>(1), <b>quvi-object</b>(7), <b><a href="/docs/linux/man/7-quvi-modules/">quvi-modules</a></b>(7), <b><a href="/docs/linux/man/7-quvi-modules-3rdparty/">quvi-modules-3rdparty</a></b>(7)</p> <h2>FURTHER RESOURCES</h2>
+<p>Home</p> <p>http://quvi.sourceforge.net/</p> <p>Development code</p> <p>git://repo.or.cz/libquvi.git</p> <p>gitweb</p> <p>http://repo.or.cz/w/libquvi.git</p> <p>C API reference</p>
+<p>The latest C API reference documentation may be viewed online at http://quvi.sourceforge.net/r/api/0.9/.</p>
+<p>GLib</p> <p>http://developer.gnome.org/glib/stable/glib-Base64-Encoding.html</p> <p>libcurl</p> <p>http://curl.haxx.se/libcurl/c/curl_easy_setopt.html#CURLOPTUSERAGENT http://curl.haxx.se/libcurl/c/curl_easy_setopt.html#CURLOPTCOOKIE</p> <p>libgcrypt reference manual</p> <p>http://www.gnupg.org/documentation/manuals/gcrypt/</p> <h2>AUTHORS</h2>
+<p>Toni Gundogdu &lt;legatvs@gmail.com&gt;</p>
+<p>Author.</p> <h2>REPORTING BUGS</h2>
+<p>Report bugs to the quvi-devel mailing list &lt;quvi-devel@lists.sourceforge.net&gt; where the development and the maintenance is primarily done. You do not have to be subscribed to the list to send a message there.</p> <h2>LICENSE</h2>
+<p>libquvi is Free Software licensed under the GNU Affero GPLv3+</p> <h2>LIBQUVI</h2>
+<p>Part of the <b><a href="/docs/linux/man/3-libquvi/">libquvi</a></b>(3) suite</p>

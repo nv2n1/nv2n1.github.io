@@ -4,77 +4,132 @@ name: "result"
 section: "3"
 letter: "r"
 url: "/docs/linux/man/3-result/"
-description: "QuantLib::Instrument – Abstract instrument class."
+description: "Result – Result values."
 ---
 
-<p>QuantLib::Instrument &#8211; Abstract instrument class. </p>
-<h2>Synopsis</h2>
-<pre><code>void calculate () const
-virtual void setupExpired () const
-virtual void performCalculations () const
-Protected Attributes</code></pre>
-<p> Inherits <code>QuantLib::LazyObject</code>. Inherited by <code>Bond</code>, <code>CapFloor</code>, <code>CDO</code>, <code>CdsOption</code>, <code>Commodity</code>, <code>CompositeInstrument</code>, <code>CreditDefaultSwap</code>, <code>Forward</code>, <code>InflationSwap</code>, <code>NthToDefault</code>, <code>Option</code>, <code>PathMultiAssetOption</code>, <code>RiskyAssetSwap</code>, <code>Stock</code>, <code>Swap</code>, <code>SyntheticCDO</code>, <code>VarianceOption</code>, and <code>VarianceSwap</code>.</p>
-<h3>Public Member Functions</h3>
-<p>virtual void <code>setupArguments</code> (PricingEngine::arguments *) const </p>
-<p> virtual void <code>fetchResults</code> (const PricingEngine::results *) const<br/>
- <code>Inspectors</code> </p>
-<p> <code>Real</code> <code>NPV</code> () const<br/>
- <i>returns the net present value of the instrument. </i><br/>
- <code>Real</code> <code>errorEstimate</code> () const<br/>
- <i>returns the error estimate on the NPV when available. </i><br/>
- template&lt;typename T &gt; T <code>result</code> (const std::string &amp;tag) const<br/>
- <i>returns any additional result returned by the pricing engine. </i><br/>
- const std::map&lt; std::string, boost::any &gt; &amp; <code>additionalResults</code> () const<br/>
- <i>returns all additional result returned by the pricing engine. </i><br/>
- virtual bool <code>isExpired</code> () const =0<br/>
- <i>returns whether the instrument is still tradable. </i> <code>Modifiers</code><br/>
- void calculate () const</p>
-<p>virtual void setupExpired () const</p>
-<p>virtual void performCalculations () const</p>
-<p>Protected Attributes <code>Calculations</code> </p>
-<pre><code>void calculate () const
-virtual void setupExpired () const
-virtual void performCalculations () const
-Protected Attributes</code></pre>
-<p> boost::shared_ptr&lt; <code>PricingEngine</code> &gt; <code>engine_</code><br/>
- <code>Results</code><br/>
- The value of this attribute and any other that derived classes might declare must be set during calculation.<br/>
- <code>Real</code> <code>NPV_</code> </p>
-<p> <code>Real</code> <code>errorEstimate_</code> </p>
-<p> std::map&lt; std::string, boost::any &gt; <code>additionalResults_</code></p>
-<h2>Detailed Description</h2>
-<p>Abstract instrument class. </p>
-<p> This class is purely abstract and defines the interface of concrete instruments which will be derived from this one. </p>
-<p> <code>Tests</code></p>
-<dl>
-<dd>observability of class instances is checked.</dd></dl>
-<h2>Member Function Documentation</h2>
-<h3>void setPricingEngine (const boost::shared_ptr&lt; <code>PricingEngine</code> &gt; &amp; e)</h3>
-<p>set the pricing engine to be used. </p>
-<p> <code>Warning</code></p>
-<dl>
-<dd>calling this method will have no effects in case the <code>performCalculation</code> method was overridden in a derived class.</dd></dl>
-<h3>void setupArguments (PricingEngine::arguments *) const [virtual]</h3>
-<p>When a derived argument structure is defined for an instrument, this method should be overridden to fill it. This is mandatory in case a pricing engine is used. </p>
-<p> Reimplemented in <code>CallableBond</code>, <code>CallableFixedRateBond</code>, <code>EnergyCommodity</code>, <code>SyntheticCDO</code>, <code>DividendBarrierOption</code>, <code>PathMultiAssetOption</code>, <code>VarianceOption</code>, <code>ContinuousAveragingAsianOption</code>, <code>DiscreteAveragingAsianOption</code>, <code>AssetSwap</code>, <code>BarrierOption</code>, <code>Bond</code>, <code>CapFloor</code>, <code>CliquetOption</code>, <code>CreditDefaultSwap</code>, <code>DividendVanillaOption</code>, <code>ForwardVanillaOption</code>, <code>HimalayaOption</code>, <code>ContinuousFloatingLookbackOption</code>, <code>ContinuousFixedLookbackOption</code>, <code>MultiAssetOption</code>, <code>PagodaOption</code>, <code>Swap</code>, <code>Swaption</code>, <code>VanillaSwap</code>, <code>VarianceSwap</code>, and <code>Option</code>.</p>
-<h3>void fetchResults (const PricingEngine::results * r) const [virtual]</h3>
-<p>When a derived result structure is defined for an instrument, this method should be overridden to read from it. This is mandatory in case a pricing engine is used. </p>
-<p> Reimplemented in <code>EnergyCommodity</code>, <code>SyntheticCDO</code>, <code>AssetSwap</code>, <code>Bond</code>, <code>CreditDefaultSwap</code>, <code>ForwardVanillaOption</code>, <code>MultiAssetOption</code>, <code>OneAssetOption</code>, <code>QuantoBarrierOption</code>, <code>QuantoForwardVanillaOption</code>, <code>QuantoVanillaOption</code>, <code>Swap</code>, <code>VanillaSwap</code>, and <code>VarianceSwap</code>.</p>
-<h3>void calculate () const [protected, virtual]</h3>
-<p>This method performs all needed calculations by calling the <i></i><code>performCalculations</code> method. </p>
-<p> <code>Warning</code></p>
-<dl>
-<dd>Objects cache the results of the previous calculation. Such results will be returned upon later invocations of <i></i><code>calculate</code>. When the results depend on arguments which could change between invocations, the lazy object must register itself as observer of such objects for the calculations to be performed again when they change.</dd></dl>
-<p> <code>Warning</code></p>
-<dl>
-<dd>Should this method be redefined in derived classes, <code>LazyObject::calculate()</code> should be called in the overriding method.</dd></dl>
-<p> Reimplemented from <code>LazyObject</code>.</p>
-<h3>void setupExpired () const [protected, virtual]</h3>
-<p>This method must leave the instrument in a consistent state when the expiration condition is met. </p>
-<p> Reimplemented in <code>PathMultiAssetOption</code>, <code>Bond</code>, <code>CreditDefaultSwap</code>, <code>MultiAssetOption</code>, <code>OneAssetOption</code>, <code>Swap</code>, <code>VarianceSwap</code>, and <code>YearOnYearInflationSwap</code>.</p>
-<h3>void performCalculations () const [protected, virtual]</h3>
-<p>In case a pricing engine is <code>not</code> used, this method must be overridden to perform the actual calculations and set any needed results. In case a pricing engine is used, the default implementation can be used. </p>
-<p> Implements <code>LazyObject</code>. </p>
-<p> Reimplemented in <code>EnergyBasisSwap</code>, <code>EnergyFuture</code>, <code>EnergyVanillaSwap</code>, <code>ConvertibleBond</code>, <code>CompositeInstrument</code>, <code>FixedRateBondForward</code>, <code>Forward</code>, <code>Stock</code>, <code>YearOnYearInflationSwap</code>, and <code>ZeroCouponInflationSwap</code>.</p>
-<h2>Author</h2>
-<p>Generated automatically by Doxygen for QuantLib from the source code.</p>
+<p>Result – Result values.</p> <h2>Module</h2>
+<p>Module Result</p> <h2>Documentation</h2>
+<p>Module <b>Result</b> <br/> : <b>sig end</b></p>
+
+<p>Result values.</p>
+<p>Result values handle computation results and errors in an explicit and declarative manner without resorting to exceptions.</p>
+
+<p><b>Since</b> 4.08</p>
+
+ <h3>Results</h3>
+<p><i>type</i> <b>('a, 'e)</b> <i>t</i> = <b>('a, 'e) result</b> = <br/> | Ok <b>of</b> <b>'a</b> <br/> | Error <b>of</b> <b>'e</b></p>
+
+<p>The type for result values. Either a value <b>Ok v</b> or an error <b>Error e</b> .</p>
+
+<p><i>val ok</i> : <b>'a -&gt; ('a, 'e) result</b></p>
+
+<p><b>ok v</b> is <b>Ok v</b> .</p>
+
+<p><i>val error</i> : <b>'e -&gt; ('a, 'e) result</b></p>
+
+<p><b>error e</b> is <b>Error e</b> .</p>
+
+<p><i>val value</i> : <b>('a, 'e) result -&gt; default:'a -&gt; 'a</b></p>
+
+<p><b>value r ~default</b> is <b>v</b> if <b>r</b> is <b>Ok v</b> and <b>default</b> otherwise.</p>
+
+<p><i>val get_ok</i> : <b>('a, 'e) result -&gt; 'a</b></p>
+
+<p><b>get_ok r</b> is <b>v</b> if <b>r</b> is <b>Ok v</b> and raise otherwise.</p>
+
+<p><b>Raises Invalid_argument</b> if <b>r</b> is <b>Error _</b> .</p>
+
+<p><i>val get_ok'</i> : <b>('a, string) result -&gt; 'a</b></p>
+
+<p><b>get_ok'</b> is like <b>Result.get_ok</b> but in case of error uses the error message for raising <b>Invalid_argument</b> .</p>
+
+<p><b>Since</b> 5.4</p>
+
+<p><i>val get_error</i> : <b>('a, 'e) result -&gt; 'e</b></p>
+
+<p><b>get_error r</b> is <b>e</b> if <b>r</b> is <b>Error e</b> and raise otherwise.</p>
+
+<p><b>Raises Invalid_argument</b> if <b>r</b> is <b>Ok _</b> .</p>
+
+<p><i>val error_to_failure</i> : <b>('a, string) result -&gt; 'a</b></p>
+
+<p><b>error_to_failure r</b> is <b>v</b> if <b>r</b> is <b>Ok v</b> and raises <b>Failure e</b> if <b>r</b> is <b>Error e</b> .</p>
+
+<p><b>Since</b> 5.4</p>
+
+<p><i>val bind</i> : <b>('a, 'e) result -&gt;</b> <b>('a -&gt; ('b, 'e) result) -&gt; ('b, 'e) result</b></p>
+
+<p><b>bind r f</b> is <b>f v</b> if <b>r</b> is <b>Ok v</b> and <b>r</b> if <b>r</b> is <b>Error _</b> .</p>
+
+<p><i>val join</i> : <b>(('a, 'e) result, 'e) result -&gt; ('a, 'e) result</b></p>
+
+<p><b>join rr</b> is <b>r</b> if <b>rr</b> is <b>Ok r</b> and <b>rr</b> if <b>rr</b> is <b>Error _</b> .</p>
+
+<p><i>val map</i> : <b>('a -&gt; 'b) -&gt; ('a, 'e) result -&gt; ('b, 'e) result</b></p>
+
+<p><b>map f r</b> is <b>Ok (f v)</b> if <b>r</b> is <b>Ok v</b> and <b>r</b> if <b>r</b> is <b>Error _</b> .</p>
+
+<p><i>val product</i> : <b>('a, 'e) result -&gt;</b> <b>('b, 'e) result -&gt; ('a * 'b, 'e) result</b></p>
+
+<p><b>product r0 r1</b> is <b>Ok (v0, v1)</b> if <b>r0</b> is <b>Ok v0</b> and <b>r1</b> is <b>Ok v2</b> and otherwise returns the error of <b>r0</b> , if any, or the error of <b>r1</b> .</p>
+
+<p><b>Since</b> 5.4</p>
+
+<p><i>val map_error</i> : <b>('e -&gt; 'f) -&gt; ('a, 'e) result -&gt; ('a, 'f) result</b></p>
+
+<p><b>map_error f r</b> is <b>Error (f e)</b> if <b>r</b> is <b>Error e</b> and <b>r</b> if <b>r</b> is <b>Ok _</b> .</p>
+
+<p><i>val fold</i> : <b>ok:('a -&gt; 'c) -&gt; error:('e -&gt; 'c) -&gt; ('a, 'e) result -&gt; 'c</b></p>
+
+<p><b>fold ~ok ~error r</b> is <b>ok v</b> if <b>r</b> is <b>Ok v</b> and <b>error e</b> if <b>r</b> is <b>Error e</b> .</p>
+
+<p><i>val retract</i> : <b>('a, 'a) result -&gt; 'a</b></p>
+
+<p><b>retract r</b> is <b>v</b> if <b>r</b> is <b>Ok v</b> or <b>Error v</b> .</p>
+
+<p><b>Since</b> 5.4</p>
+
+<p><i>val iter</i> : <b>('a -&gt; unit) -&gt; ('a, 'e) result -&gt; unit</b></p>
+
+<p><b>iter f r</b> is <b>f v</b> if <b>r</b> is <b>Ok v</b> and <b>()</b> otherwise.</p>
+
+<p><i>val iter_error</i> : <b>('e -&gt; unit) -&gt; ('a, 'e) result -&gt; unit</b></p>
+
+<p><b>iter_error f r</b> is <b>f e</b> if <b>r</b> is <b>Error e</b> and <b>()</b> otherwise.</p>
+
+ <h3>Predicates and comparisons</h3>
+<p><i>val is_ok</i> : <b>('a, 'e) result -&gt; bool</b></p>
+
+<p><b>is_ok r</b> is <b>true</b> if and only if <b>r</b> is <b>Ok _</b> .</p>
+
+<p><i>val is_error</i> : <b>('a, 'e) result -&gt; bool</b></p>
+
+<p><b>is_error r</b> is <b>true</b> if and only if <b>r</b> is <b>Error _</b> .</p>
+
+<p><i>val equal</i> : <b>ok:('a -&gt; 'a -&gt; bool) -&gt;</b> <b>error:('e -&gt; 'e -&gt; bool) -&gt;</b> <b>('a, 'e) result -&gt; ('a, 'e) result -&gt; bool</b></p>
+
+<p><b>equal ~ok ~error r0 r1</b> tests equality of <b>r0</b> and <b>r1</b> using <b>ok</b> and <b>error</b> to respectively compare values wrapped by <b>Ok _</b> and <b>Error _</b> .</p>
+
+<p><i>val compare</i> : <b>ok:('a -&gt; 'a -&gt; int) -&gt;</b> <b>error:('e -&gt; 'e -&gt; int) -&gt;</b> <b>('a, 'e) result -&gt; ('a, 'e) result -&gt; int</b></p>
+
+<p><b>compare ~ok ~error r0 r1</b> totally orders <b>r0</b> and <b>r1</b> using <b>ok</b> and <b>error</b> to respectively compare values wrapped by <b>Ok _</b> and <b>Error _</b> . <b>Ok _</b> values are smaller than <b>Error _</b> values.</p>
+
+ <h3>Converting</h3>
+<p><i>val to_option</i> : <b>('a, 'e) result -&gt; 'a option</b></p>
+
+<p><b>to_option r</b> is <b>r</b> as an option, mapping <b>Ok v</b> to <b>Some v</b> and <b>Error _</b> to <b>None</b> .</p>
+
+<p><i>val to_list</i> : <b>('a, 'e) result -&gt; 'a list</b></p>
+
+<p><b>to_list r</b> is <b>[v]</b> if <b>r</b> is <b>Ok v</b> and <b>[]</b> otherwise.</p>
+
+<p><i>val to_seq</i> : <b>('a, 'e) result -&gt; 'a Seq.t</b></p>
+
+<p><b>to_seq r</b> is <b>r</b> as a sequence. <b>Ok v</b> is the singleton sequence containing <b>v</b> and <b>Error _</b> is the empty sequence.</p>
+
+ <h3>Syntax</h3>
+<p><i>module Syntax :</i> <b>sig end</b></p>
+
+<p>Binding operators.</p>
+
+<p><b>Since</b> 5.4</p>

@@ -4,30 +4,41 @@ name: "results"
 section: "3"
 letter: "r"
 url: "/docs/linux/man/3-results/"
-description: "QuantLib::ForwardVanillaOption – Forward version of a vanilla option"
+description: "insertinit, insertsort, get_results, set_results, save_median, save_minimum – the lmbench results subsystem"
 ---
 
-<p>QuantLib::ForwardVanillaOption &#8211; Forward version of a vanilla option </p>
-<h2>Synopsis</h2>
-<pre><code>
-#include &lt;ql/instruments/forwardvanillaoption.hpp&gt;</code></pre>
-<p> Inherits <code>QuantLib::OneAssetOption</code>. Inherited by <code>QuantoForwardVanillaOption</code>.</p>
-<h3>Public Types</h3>
-<p>typedef <code>ForwardOptionArguments</code>&lt; <code>OneAssetOption::arguments</code> &gt; <code>arguments</code> </p>
-<p> typedef <code>OneAssetOption::results</code> <code>results</code></p>
-<h3>Public Member Functions</h3>
-<p><code>ForwardVanillaOption</code> (<code>Real</code> moneyness, const <code>Date</code> &amp;resetDate, const boost::shared_ptr&lt; <code>StrikedTypePayoff</code> &gt; &amp;payoff, const boost::shared_ptr&lt; <code>Exercise</code> &gt; &amp;exercise) </p>
-<p> void <code>setupArguments</code> (PricingEngine::arguments *) const </p>
-<p> void <code>fetchResults</code> (const PricingEngine::results *) const</p>
-<h2>Detailed Description</h2>
-<p>Forward version of a vanilla option</p>
-<h2>Member Function Documentation</h2>
-<h3>void setupArguments (PricingEngine::arguments *) const [virtual]</h3>
-<p>When a derived argument structure is defined for an instrument, this method should be overridden to fill it. This is mandatory in case a pricing engine is used. </p>
-<p> Reimplemented from <code>Option</code>.</p>
-<h3>void fetchResults (const PricingEngine::results * r) const [virtual]</h3>
-<p>When a derived result structure is defined for an instrument, this method should be overridden to read from it. This is mandatory in case a pricing engine is used. </p>
-<p> Reimplemented from <code>OneAssetOption</code>. </p>
-<p> Reimplemented in <code>QuantoForwardVanillaOption</code>.</p>
-<h2>Author</h2>
-<p>Generated automatically by Doxygen for QuantLib from the source code.</p>
+<p>insertinit, insertsort, get_results, set_results, save_median, save_minimum 	- the lmbench results subsystem</p> <h2>SYNOPSIS</h2>
+<pre><code>#include ``lmbench.h''
+#define TRIES 11
+typedef struct { uint64 u, n } value_t;
+typedef struct { int N; value_t v[TRIES]; } result_t;
+int sizeof_result(int N)
+void insertinit(result_t *r)
+void insertsort(uint64 u, uint64 n, result_t *r)
+result_t* get_results()
+void set_results(result_t *r)
+void save_median()
+void save_minimum()</code></pre><h2>DESCRIPTION</h2>
+<p>These routines provide some simple data management functionality. In most cases, you will not need these routines.</p>
+<p>The current timing results can be accessed using the routines in timing(3). The current timing results may be modified using <b>save_median</b> and <b>save_minimum</b>.</p>
+<dl> 
+<dt><b>int		sizeof_result(int N)</b></dt> 
+<dd>returns the number of bytes to allocate for a result_t which contains <i>N</i> results.</dd> 
+<dt><b>void	insertinit(result_t *r)</b></dt> 
+<dd>initializes the results array.</dd> 
+<dt><b>void	insertsort(uint64 u, uint64 n, result_t *r)</b></dt> 
+<dd>insert <i>u</i> and <i>n</i> into <i>r</i>. Results are sorted in decreasing order by <i>u/n</i>.</dd> 
+<dt><b>void	get_results(result_t *r)</b></dt> 
+<dd>get a copy of the current results.</dd> 
+<dt><b>void	set_results(result_t *r)</b></dt> 
+<dd>save a copy <i>r</i> as the current results.</dd> 
+<dt><b>void	save_median()</b></dt> 
+<dd>sets the timing results to the median of the current results.</dd> 
+<dt><b>void	save_minimum()</b></dt> 
+<dd>sets the timing restuls to the minimum of the current results.</dd>
+</dl>
+<p>Results are sorted in ascending order, so the minimum value is at <b>TRIES-1</b> and the maximum value is at <b>0</b>.</p> <h2>FUTURES</h2>
+<p>Development of <i>lmbench</i> is continuing.</p> <h2>SEE ALSO</h2>
+<p>lmbench(8), lmbench(3), reporting(3), <a href="/docs/linux/man/3-results/">results</a>(3)</p> <h2>AUTHOR</h2>
+<p>Carl Staelin and Larry McVoy</p>
+<p>Comments, suggestions, and bug reports are always welcome.</p>

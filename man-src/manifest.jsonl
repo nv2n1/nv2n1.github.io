@@ -19029,7 +19029,7 @@
 {"id": 310167, "section": "3", "name": "sggrqf", "url": "/docs/linux/man/3-sggrqf/", "title": "sggrqf(3)", "description": "sggrqf.f –"}
 {"id": 310168, "section": "3", "name": "sggsvd", "url": "/docs/linux/man/3-sggsvd/", "title": "sggsvd(3)", "description": "sggsvd.f –"}
 {"id": 310169, "section": "3", "name": "sggsvp", "url": "/docs/linux/man/3-sggsvp/", "title": "sggsvp(3)", "description": "sggsvp.f –"}
-{"id": 310170, "section": "3", "name": "sgiextensions", "url": "/docs/linux/man/3-sgiextensions/", "title": "sgiextensions(3)", "description": "SGI –"}
+{"id": 310170, "section": "3", "name": "sgiextensions", "url": "/docs/linux/man/3-sgiextensions/", "title": "sgiextensions(3)", "description": "SGIextensions – SGI"}
 {"id": 310171, "section": "3", "name": "sgsvj0", "url": "/docs/linux/man/3-sgsvj0/", "title": "sgsvj0(3)", "description": "sgsvj0.f –"}
 {"id": 310172, "section": "3", "name": "sgsvj1", "url": "/docs/linux/man/3-sgsvj1/", "title": "sgsvj1(3)", "description": "sgsvj1.f –"}
 {"id": 310173, "section": "3", "name": "sgtcon", "url": "/docs/linux/man/3-sgtcon/", "title": "sgtcon(3)", "description": "sgtcon.f –"}
@@ -20754,7 +20754,7 @@
 {"id": 311895, "section": "3", "name": "upperboundengine", "url": "/docs/linux/man/3-upperboundengine/", "title": "upperboundengine(3)", "description": "QuantLib::UpperBoundEngine – Market-model engine for upper-bound estimation."}
 {"id": 311896, "section": "3", "name": "usdliborswapisdafixam", "url": "/docs/linux/man/3-usdliborswapisdafixam/", "title": "usdliborswapisdafixam(3)", "description": "QuantLib::UsdLiborSwapIsdaFixAm – UsdLiborSwapIsdaFixAm index base class"}
 {"id": 311897, "section": "3", "name": "usdliborswapisdafixpm", "url": "/docs/linux/man/3-usdliborswapisdafixpm/", "title": "usdliborswapisdafixpm(3)", "description": "QuantLib::UsdLiborSwapIsdaFixPm – UsdLiborSwapIsdaFixPm index base class"}
-{"id": 311898, "section": "3", "name": "v", "url": "/docs/linux/man/3-v/", "title": "v(3)", "description": "QuantLib::SVD – Singular value decomposition."}
+{"id": 311898, "section": "3", "name": "v", "url": "/docs/linux/man/3-v/", "title": "v(3)", "description": "V – Print version of the specified module(s)."}
 {"id": 311899, "section": "3", "name": "v3d", "url": "/docs/linux/man/3-v3d/", "title": "v3d(3)", "description": "V3D – Fixed point vertex structure used by 3d functions. Allegro game programming library."}
 {"id": 311900, "section": "3", "name": "v3d_f", "url": "/docs/linux/man/3-v3d_f/", "title": "v3d_f(3)", "description": "V3D_f – Floating point vertex structure used by 3d functions. Allegro game programming library."}
 {"id": 311901, "section": "3", "name": "virtual_h", "url": "/docs/linux/man/3-virtual_h/", "title": "virtual_h(3)", "description": "VIRTUAL_W, VIRTUAL_H – Global define to obtain the virtual size of the screen. Allegro game programming library."}
@@ -21127,7 +21127,7 @@
 {"id": 312275, "section": "3", "name": "xgetwmsizehints", "url": "/docs/linux/man/3-xgetwmsizehints/", "title": "xgetwmsizehints(3)", "description": "XAllocSizeHints, XSetWMNormalHints, XGetWMNormalHints, XSetWMSizeHints, XGetWMSizeHints, XSizeHints – allocate size hints structure and set or read a window's WM_NORMAL_HINTS property"}
 {"id": 312276, "section": "3", "name": "xgetwindowattributes", "url": "/docs/linux/man/3-xgetwindowattributes/", "title": "xgetwindowattributes(3)", "description": "XGetWindowAttributes, XGetGeometry, XWindowAttributes – get current window attribute or geometry and current window attributes structure"}
 {"id": 312277, "section": "3", "name": "xgetwindowproperty", "url": "/docs/linux/man/3-xgetwindowproperty/", "title": "xgetwindowproperty(3)", "description": "XGetWindowProperty, XListProperties, XChangeProperty, XRotateWindowProperties, XDeleteProperty – obtain and change window properties"}
-{"id": 312278, "section": "3", "name": "xgetxcbconnection", "url": "/docs/linux/man/3-xgetxcbconnection/", "title": "xgetxcbconnection(3)", "description": ""}
+{"id": 312278, "section": "3", "name": "xgetxcbconnection", "url": "/docs/linux/man/3-xgetxcbconnection/", "title": "xgetxcbconnection(3)", "description": "XGetXCBConnection – get the XCB connection for an Xlib Display"}
 {"id": 312279, "section": "3", "name": "xgrabbutton", "url": "/docs/linux/man/3-xgrabbutton/", "title": "xgrabbutton(3)", "description": "XGrabButton, XUngrabButton – grab pointer buttons"}
 {"id": 312280, "section": "3", "name": "xgrabdevice", "url": "/docs/linux/man/3-xgrabdevice/", "title": "xgrabdevice(3)", "description": "XGrabDevice, XUngrabDevice – grab/release the specified extension device"}
 {"id": 312281, "section": "3", "name": "xgrabdevicebutton", "url": "/docs/linux/man/3-xgrabdevicebutton/", "title": "xgrabdevicebutton(3)", "description": "XGrabDeviceButton, XUngrabDeviceButton – grab/ungrab extension input device buttons"}
@@ -21352,7 +21352,7 @@
 {"id": 312500, "section": "3", "name": "xsetdevicemodifiermapping", "url": "/docs/linux/man/3-xsetdevicemodifiermapping/", "title": "xsetdevicemodifiermapping(3)", "description": "XGetDeviceModifierMapping, XSetDeviceModifierMapping – query or change device modifier mappings"}
 {"id": 312501, "section": "3", "name": "xsetdevicevaluators", "url": "/docs/linux/man/3-xsetdevicevaluators/", "title": "xsetdevicevaluators(3)", "description": "XSetDeviceValuators – initialize the valuators on an extension input device"}
 {"id": 312502, "section": "3", "name": "xseterrorhandler", "url": "/docs/linux/man/3-xseterrorhandler/", "title": "xseterrorhandler(3)", "description": "XSetErrorHandler, XGetErrorText, XDisplayName, XSetIOErrorHandler, XSetIOErrorExitHandler, XGetErrorDatabaseText – default error handlers"}
-{"id": 312503, "section": "3", "name": "xseteventqueueowner", "url": "/docs/linux/man/3-xseteventqueueowner/", "title": "xseteventqueueowner(3)", "description": ""}
+{"id": 312503, "section": "3", "name": "xseteventqueueowner", "url": "/docs/linux/man/3-xseteventqueueowner/", "title": "xseteventqueueowner(3)", "description": "XSetEventQueueOwner – set event queue owner on a shared Xlib/XCB connection"}
 {"id": 312504, "section": "3", "name": "xsetfillrule", "url": "/docs/linux/man/3-xsetfillrule/", "title": "xsetfillrule(3)", "description": "XSetFillStyle, XSetFillRule – GC convenience routines"}
 {"id": 312505, "section": "3", "name": "xsetfillstyle", "url": "/docs/linux/man/3-xsetfillstyle/", "title": "xsetfillstyle(3)", "description": "XSetFillStyle, XSetFillRule – GC convenience routines"}
 {"id": 312506, "section": "3", "name": "xsetfont", "url": "/docs/linux/man/3-xsetfont/", "title": "xsetfont(3)", "description": "XSetFont – GC convenience routines"}
@@ -33085,7 +33085,7 @@
 {"id": 325921, "section": "3", "name": "lgd", "url": "/docs/linux/man/3-lgd/", "title": "lgd(3)", "description": "QuantLib::Basket –"}
 {"id": 325922, "section": "3", "name": "lgetfilecon", "url": "/docs/linux/man/3-lgetfilecon/", "title": "lgetfilecon(3)", "description": "getfilecon, fgetfilecon, lgetfilecon – get SELinux security context of a file"}
 {"id": 325923, "section": "3", "name": "lgetfilecon_raw", "url": "/docs/linux/man/3-lgetfilecon_raw/", "title": "lgetfilecon_raw(3)", "description": "getfilecon, fgetfilecon, lgetfilecon – get SELinux security context of a file"}
-{"id": 325924, "section": "3", "name": "libqgpsmm", "url": "/docs/linux/man/3-libqgpsmm/", "title": "libqgpsmm(3)", "description": "libgpsmm, libQgpsmm – C++ and QT class wrapper for the GPS daemon"}
+{"id": 325924, "section": "3", "name": "libqgpsmm", "url": "/docs/linux/man/3-libqgpsmm/", "title": "libqgpsmm(3)", "description": "libgpsmm, libQgpsm – C++ and QT class wrappers for the GPS daemon"}
 {"id": 325925, "section": "3", "name": "libauth", "url": "/docs/linux/man/3-libauth/", "title": "libauth(3)", "description": "libauth – routines for writing nnrpd resolvers and authenticators"}
 {"id": 325926, "section": "3", "name": "libavcodec", "url": "/docs/linux/man/3-libavcodec/", "title": "libavcodec(3)", "description": "libavcodec – media streams decoding and encoding library"}
 {"id": 325927, "section": "3", "name": "libavdevice", "url": "/docs/linux/man/3-libavdevice/", "title": "libavdevice(3)", "description": "libavdevice – multimedia device handling library"}
@@ -33123,17 +33123,17 @@
 {"id": 325959, "section": "3", "name": "libieee1284", "url": "/docs/linux/man/3-libieee1284/", "title": "libieee1284(3)", "description": "libieee1284 – IEEE1284 communications library"}
 {"id": 325960, "section": "3", "name": "libinn", "url": "/docs/linux/man/3-libinn/", "title": "libinn(3)", "description": ""}
 {"id": 325961, "section": "3", "name": "libinnhist", "url": "/docs/linux/man/3-libinnhist/", "title": "libinnhist(3)", "description": "his – routines for managing INN history"}
-{"id": 325962, "section": "3", "name": "libiperf", "url": "/docs/linux/man/3-libiperf/", "title": "libiperf(3)", "description": ""}
+{"id": 325962, "section": "3", "name": "libiperf", "url": "/docs/linux/man/3-libiperf/", "title": "libiperf(3)", "description": "libiperf – API for iperf3 network throughput tester"}
 {"id": 325963, "section": "3", "name": "libipmiconsole", "url": "/docs/linux/man/3-libipmiconsole/", "title": "libipmiconsole(3)", "description": "libipmiconsole – IPMI SOL library"}
 {"id": 325964, "section": "3", "name": "libipmidetect", "url": "/docs/linux/man/3-libipmidetect/", "title": "libipmidetect(3)", "description": "libipmidetect – a library of functions to determine if a node is detected or undetected"}
 {"id": 325965, "section": "3", "name": "libipmimonitoring", "url": "/docs/linux/man/3-libipmimonitoring/", "title": "libipmimonitoring(3)", "description": "libipmimonitoring – a library for IPMI system event and sensor monitoring"}
 {"id": 325966, "section": "3", "name": "libipq", "url": "/docs/linux/man/3-libipq/", "title": "libipq(3)", "description": "libipq — iptables userspace packet queuing library."}
-{"id": 325967, "section": "3", "name": "liblldp_clif-vdp22", "url": "/docs/linux/man/3-liblldp_clif-vdp22/", "title": "liblldp_clif-vdp22(3)", "description": "clif_vsi,clif_vsievt,clif_vsiwait – Manipulate VDP IEEE 802.1 Ratified Standard Assocications"}
-{"id": 325968, "section": "3", "name": "libmagic", "url": "/docs/linux/man/3-libmagic/", "title": "libmagic(3)", "description": "magic_open magic_close magic_error magic_descriptor magic_buffer magic_setflags magic_check magic_compile magic_load – Magic number recognition library"}
+{"id": 325967, "section": "3", "name": "liblldp_clif-vdp22", "url": "/docs/linux/man/3-liblldp_clif-vdp22/", "title": "liblldp_clif-vdp22(3)", "description": "clif_vsi,clif_vsievt,clif_vsiwait – Manipulate VDP IEEE 802.1 Ratified Standard Associations"}
+{"id": 325968, "section": "3", "name": "libmagic", "url": "/docs/linux/man/3-libmagic/", "title": "libmagic(3)", "description": "libmagic – Magic number recognition library"}
 {"id": 325969, "section": "3", "name": "libmaketmpfile", "url": "/docs/linux/man/3-libmaketmpfile/", "title": "libmaketmpfile(3)", "description": "pm_make_tmpfile() – create a temporary named file"}
 {"id": 325970, "section": "3", "name": "libmaketmpfilefd", "url": "/docs/linux/man/3-libmaketmpfilefd/", "title": "libmaketmpfilefd(3)", "description": "pm_make_tmpfile_fd() – create a temporary named file"}
 {"id": 325971, "section": "3", "name": "libmapiadmin", "url": "/docs/linux/man/3-libmapiadmin/", "title": "libmapiadmin(3)", "description": "libmapiadmin/libmapiadmin.h –"}
-{"id": 325972, "section": "3", "name": "libmaxminddb", "url": "/docs/linux/man/3-libmaxminddb/", "title": "libmaxminddb(3)", "description": ""}
+{"id": 325972, "section": "3", "name": "libmaxminddb", "url": "/docs/linux/man/3-libmaxminddb/", "title": "libmaxminddb(3)", "description": "libmaxminddb – a library for working with MaxMind DB files"}
 {"id": 325973, "section": "3", "name": "libmemcached", "url": "/docs/linux/man/3-libmemcached/", "title": "libmemcached(3)", "description": "libmemcached – C/C++ Client Library for memcached"}
 {"id": 325974, "section": "3", "name": "libmemcached_check_configuration", "url": "/docs/linux/man/3-libmemcached_check_configuration/", "title": "libmemcached_check_configuration(3)", "description": "libmemcached_check_configuration – libmemcached Documentation"}
 {"id": 325975, "section": "3", "name": "libmemcached_configuration", "url": "/docs/linux/man/3-libmemcached_configuration/", "title": "libmemcached_configuration(3)", "description": "libmemcached_configuration – libmemcached Documentation"}
@@ -33172,7 +33172,7 @@
 {"id": 326009, "section": "3", "name": "libpnm", "url": "/docs/linux/man/3-libpnm/", "title": "libpnm(3)", "description": "libpnm – libnetpbm functions to read and write PNM image files"}
 {"id": 326010, "section": "3", "name": "libpowerman", "url": "/docs/linux/man/3-libpowerman/", "title": "libpowerman(3)", "description": "libpowerman – PowerMan Client API"}
 {"id": 326011, "section": "3", "name": "libppm", "url": "/docs/linux/man/3-libppm/", "title": "libppm(3)", "description": "libppm – functions for PPM programs"}
-{"id": 326012, "section": "3", "name": "libquvi", "url": "/docs/linux/man/3-libquvi/", "title": "libquvi(3)", "description": ""}
+{"id": 326012, "section": "3", "name": "libquvi", "url": "/docs/linux/man/3-libquvi/", "title": "libquvi(3)", "description": "libquvi – Overview of the library"}
 {"id": 326013, "section": "3", "name": "libraptor", "url": "/docs/linux/man/3-libraptor/", "title": "libraptor(3)", "description": "libraptor – Raptor RDF parser and serializer library"}
 {"id": 326014, "section": "3", "name": "libraptor2", "url": "/docs/linux/man/3-libraptor2/", "title": "libraptor2(3)", "description": "libraptor2 – Raptor RDF syntax library 2.0"}
 {"id": 326015, "section": "3", "name": "librasqal", "url": "/docs/linux/man/3-librasqal/", "title": "librasqal(3)", "description": "librasqal – Rasqal RDF query library"}
@@ -33184,8 +33184,8 @@
 {"id": 326021, "section": "3", "name": "libsolv-history", "url": "/docs/linux/man/3-libsolv-history/", "title": "libsolv-history(3)", "description": "libsolv-history – how the libsolv library came into existence"}
 {"id": 326022, "section": "3", "name": "libsolv-pool", "url": "/docs/linux/man/3-libsolv-pool/", "title": "libsolv-pool(3)", "description": "libsolv-pool – Libsolv's pool object"}
 {"id": 326023, "section": "3", "name": "libsolv", "url": "/docs/linux/man/3-libsolv/", "title": "libsolv(3)", "description": "libsolv – package dependency solver library using a satisfiability algorithm"}
-{"id": 326024, "section": "3", "name": "libsox", "url": "/docs/linux/man/3-libsox/", "title": "libsox(3)", "description": "libsox – SoX, an audio file-format and effect library"}
-{"id": 326025, "section": "3", "name": "libspectrum", "url": "/docs/linux/man/3-libspectrum/", "title": "libspectrum(3)", "description": ""}
+{"id": 326024, "section": "3", "name": "libsox", "url": "/docs/linux/man/3-libsox/", "title": "libsox(3)", "description": "libsox_ng, another audio file format and effect library"}
+{"id": 326025, "section": "3", "name": "libspectrum", "url": "/docs/linux/man/3-libspectrum/", "title": "libspectrum(3)", "description": "libspectrum – Sinclair ZX Spectrum support library"}
 {"id": 326026, "section": "3", "name": "libssh2_agent_connect", "url": "/docs/linux/man/3-libssh2_agent_connect/", "title": "libssh2_agent_connect(3)", "description": "libssh2_agent_connect – connect to an ssh-agent"}
 {"id": 326027, "section": "3", "name": "ldns_dane_create_tlsa_owner", "url": "/docs/linux/man/3-ldns_dane_create_tlsa_owner/", "title": "ldns_dane_create_tlsa_owner(3)", "description": "ldns_dane_create_tlsa_rr, ldns_dane_create_tlsa_owner, ldns_dane_cert2rdf, ldns_dane_select_certificate – TLSA RR creation functions"}
 {"id": 326028, "section": "3", "name": "ldns_dane_create_tlsa_rr", "url": "/docs/linux/man/3-ldns_dane_create_tlsa_rr/", "title": "ldns_dane_create_tlsa_rr(3)", "description": "ldns_dane_create_tlsa_rr, ldns_dane_create_tlsa_owner, ldns_dane_cert2rdf, ldns_dane_select_certificate – TLSA RR creation functions"}
@@ -33996,7 +33996,7 @@
 {"id": 326872, "section": "3", "name": "min_", "url": "/docs/linux/man/3-min_/", "title": "min_(3)", "description": "QuantLib::IncrementalStatistics – Statistics tool based on incremental accumulation."}
 {"id": 326873, "section": "3", "name": "minimize", "url": "/docs/linux/man/3-minimize/", "title": "minimize(3)", "description": "QuantLib::ConjugateGradient – Multi-dimensional Conjugate Gradient class."}
 {"id": 326874, "section": "3", "name": "minimumcostvalue", "url": "/docs/linux/man/3-minimumcostvalue/", "title": "minimumcostvalue(3)", "description": "QuantLib::FittedBondDiscountCurve::FittingMethod – Base fitting method used to construct a fitted bond discount curve."}
-{"id": 326875, "section": "3", "name": "miniupnpc", "url": "/docs/linux/man/3-miniupnpc/", "title": "miniupnpc(3)", "description": ""}
+{"id": 326875, "section": "3", "name": "miniupnpc", "url": "/docs/linux/man/3-miniupnpc/", "title": "miniupnpc(3)", "description": "miniupnpc – UPnP client library"}
 {"id": 326876, "section": "3", "name": "minmax", "url": "/docs/linux/man/3-minmax/", "title": "minmax(3)", "description": "QuantLib::ContinuousFloatingLookbackOption::arguments – Arguments for continuous floating lookback option calculation"}
 {"id": 326877, "section": "3", "name": "minmax_", "url": "/docs/linux/man/3-minmax_/", "title": "minmax_(3)", "description": "QuantLib::ContinuousFloatingLookbackOption – Continuous-floating lookback option."}
 {"id": 326878, "section": "3", "name": "minor", "url": "/docs/linux/man/3-minor/", "title": "minor(3)", "description": "makedev, major, minor – manage a device number"}
@@ -34384,8 +34384,8 @@
 {"id": 327271, "section": "3", "name": "mouse_y_focus", "url": "/docs/linux/man/3-mouse_y_focus/", "title": "mouse_y_focus(3)", "description": "mouse_sprite, mouse_x_focus, mouse_y_focus – Global variable with the mouse sprite and focus point. Allegro game programming library."}
 {"id": 327272, "section": "3", "name": "mouse_z", "url": "/docs/linux/man/3-mouse_z/", "title": "mouse_z(3)", "description": "mouse_x, mouse_y, mouse_z, mouse_w, mouse_b, mouse_pos – Global variable with the mouse position/button state. Allegro game programming library."}
 {"id": 327273, "section": "3", "name": "moving_", "url": "/docs/linux/man/3-moving_/", "title": "moving_(3)", "description": "QuantLib::TermStructure – Basic term-structure functionality."}
-{"id": 327274, "section": "3", "name": "mpath_persistent_reserve_in", "url": "/docs/linux/man/3-mpath_persistent_reserve_in/", "title": "mpath_persistent_reserve_in(3)", "description": "mpath_persistent_reserve_in"}
-{"id": 327275, "section": "3", "name": "mpath_persistent_reserve_out", "url": "/docs/linux/man/3-mpath_persistent_reserve_out/", "title": "mpath_persistent_reserve_out(3)", "description": "mpath_persistent_reserve_out"}
+{"id": 327274, "section": "3", "name": "mpath_persistent_reserve_in", "url": "/docs/linux/man/3-mpath_persistent_reserve_in/", "title": "mpath_persistent_reserve_in(3)", "description": "mpath_persistent_reserve_in – send PRIN command to DM device"}
+{"id": 327275, "section": "3", "name": "mpath_persistent_reserve_out", "url": "/docs/linux/man/3-mpath_persistent_reserve_out/", "title": "mpath_persistent_reserve_out(3)", "description": "mpath_persistent_reserve_out – send PROUT command to DM device"}
 {"id": 327276, "section": "3", "name": "mpool", "url": "/docs/linux/man/3-mpool/", "title": "mpool(3)", "description": "mpool – shared memory buffer pool"}
 {"id": 327277, "section": "3", "name": "mprobe", "url": "/docs/linux/man/3-mprobe/", "title": "mprobe(3)", "description": "mcheck, mcheck_check_all, mcheck_pedantic, mprobe – heap consistency checking"}
 {"id": 327278, "section": "3", "name": "mq_close", "url": "/docs/linux/man/3-mq_close/", "title": "mq_close(3)", "description": "mq_close – close a message queue descriptor"}
@@ -35855,7 +35855,7 @@
 {"id": 328928, "section": "3", "name": "pathsize", "url": "/docs/linux/man/3-pathsize/", "title": "pathsize(3)", "description": "QuantLib::MultiPath – Correlated multiple asset paths."}
 {"id": 328929, "section": "3", "name": "path_generator_type", "url": "/docs/linux/man/3-path_generator_type/", "title": "path_generator_type(3)", "description": "QuantLib::MCPathBasketEngine – Pricing engine for path dependent basket options using Monte Carlo simulation."}
 {"id": 328930, "section": "3", "name": "path_pricer_type", "url": "/docs/linux/man/3-path_pricer_type/", "title": "path_pricer_type(3)", "description": "QuantLib::MCPathBasketEngine – Pricing engine for path dependent basket options using Monte Carlo simulation."}
-{"id": 328931, "section": "3", "name": "path_to_handle", "url": "/docs/linux/man/3-path_to_handle/", "title": "path_to_handle(3)", "description": "path_to_handle, path_to_fshandle, fd_to_handle, handle_to_fshandle, open_by_handle, readlink_by_handle, attr_multi_by_handle, attr_list_by_handle, fssetdm_by_handle, free_handle, getparents_by_hand..."}
+{"id": 328931, "section": "3", "name": "path_to_handle", "url": "/docs/linux/man/3-path_to_handle/", "title": "path_to_handle(3)", "description": "path_to_handle – file handle operations"}
 {"id": 328932, "section": "3", "name": "path_type", "url": "/docs/linux/man/3-path_type/", "title": "path_type(3)", "description": ""}
 {"id": 328933, "section": "3", "name": "pathconf", "url": "/docs/linux/man/3-pathconf/", "title": "pathconf(3)", "description": "fpathconf, pathconf – get configuration values for files"}
 {"id": 328935, "section": "3", "name": "pathplan", "url": "/docs/linux/man/3-pathplan/", "title": "pathplan(3)", "description": "libpathplan – finds and smooths shortest paths"}
@@ -36866,10 +36866,10 @@
 {"id": 329968, "section": "3", "name": "rest", "url": "/docs/linux/man/3-rest/", "title": "rest(3)", "description": "rest – Waits a specified number of milliseconds or yields CPU. Allegro game programming library."}
 {"id": 329969, "section": "3", "name": "rest_callback", "url": "/docs/linux/man/3-rest_callback/", "title": "rest_callback(3)", "description": "rest_callback – Like rest(), but calls the callback during the wait. Allegro game programming library."}
 {"id": 329970, "section": "3", "name": "restructuring", "url": "/docs/linux/man/3-restructuring/", "title": "restructuring(3)", "description": "QuantLib::DefaultEvent – Credit-default event."}
-{"id": 329971, "section": "3", "name": "result", "url": "/docs/linux/man/3-result/", "title": "result(3)", "description": "QuantLib::Instrument – Abstract instrument class."}
+{"id": 329971, "section": "3", "name": "result", "url": "/docs/linux/man/3-result/", "title": "result(3)", "description": "Result – Result values."}
 {"id": 329972, "section": "3", "name": "result_", "url": "/docs/linux/man/3-result_/", "title": "result_(3)", "description": "QuantLib::ForwardSwapQuote – Quote for a forward starting swap."}
 {"id": 329973, "section": "3", "name": "result_type", "url": "/docs/linux/man/3-result_type/", "title": "result_type(3)", "description": "QuantLib::Interpolation – base class for 1-D interpolations."}
-{"id": 329974, "section": "3", "name": "results", "url": "/docs/linux/man/3-results/", "title": "results(3)", "description": "QuantLib::ForwardVanillaOption – Forward version of a vanilla option"}
+{"id": 329974, "section": "3", "name": "results", "url": "/docs/linux/man/3-results/", "title": "results(3)", "description": "insertinit, insertsort, get_results, set_results, save_median, save_minimum – the lmbench results subsystem"}
 {"id": 329975, "section": "3", "name": "results_", "url": "/docs/linux/man/3-results_/", "title": "results_(3)", "description": "QuantLib::GenericSequenceStatistics – Statistics analysis of N-dimensional (sequence) data."}
 {"id": 329976, "section": "3", "name": "retrace_count", "url": "/docs/linux/man/3-retrace_count/", "title": "retrace_count(3)", "description": "retrace_count – Retrace count simulator. Allegro game programming library."}
 {"id": 329977, "section": "3", "name": "return_type", "url": "/docs/linux/man/3-return_type/", "title": "return_type(3)", "description": "QuantLib::MultiCubicSpline – N-dimensional cubic spline interpolation between discrete points."}
@@ -37836,7 +37836,7 @@
 {"id": 330964, "section": "3", "name": "sepol_genbools", "url": "/docs/linux/man/3-sepol_genbools/", "title": "sepol_genbools(3)", "description": "sepol_genbools – Rewrite a binary policy with different boolean settings"}
 {"id": 330965, "section": "3", "name": "sepol_genusers", "url": "/docs/linux/man/3-sepol_genusers/", "title": "sepol_genusers(3)", "description": "sepol_genusers – Generate a new binary policy image with a customized user configuration"}
 {"id": 330966, "section": "3", "name": "sequencestatistics", "url": "/docs/linux/man/3-sequencestatistics/", "title": "sequencestatistics(3)", "description": "ql/math/statistics/sequencestatistics.hpp – Statistics tools for sequence (vector, list, array) samples."}
-{"id": 330967, "section": "3", "name": "serd", "url": "/docs/linux/man/3-serd/", "title": "serd(3)", "description": "Serd –"}
+{"id": 330967, "section": "3", "name": "serd", "url": "/docs/linux/man/3-serd/", "title": "serd(3)", "description": "serd – A lightweight RDF syntax library"}
 {"id": 330968, "section": "3", "name": "serialnumber", "url": "/docs/linux/man/3-serialnumber/", "title": "serialnumber(3)", "description": "QuantLib::Date – Concrete date class."}
 {"id": 330969, "section": "3", "name": "setbaserate", "url": "/docs/linux/man/3-setbaserate/", "title": "setbaserate(3)", "description": "QuantLib::InflationTermStructure – Interface for inflation term structures."}
 {"id": 330970, "section": "3", "name": "setbasisofcurve", "url": "/docs/linux/man/3-setbasisofcurve/", "title": "setbasisofcurve(3)", "description": "QuantLib::CommodityCurve – Commodity term structure."}
@@ -38072,7 +38072,7 @@
 {"id": 331280, "section": "3", "name": "sgttrs-f", "url": "/docs/linux/man/3-sgttrs-f/", "title": "sgttrs-f(3)", "description": "sgttrs.f –"}
 {"id": 331282, "section": "3", "name": "sgtts2-f", "url": "/docs/linux/man/3-sgtts2-f/", "title": "sgtts2-f(3)", "description": "sgtts2.f –"}
 {"id": 331283, "section": "3", "name": "sgtts2-2", "url": "/docs/linux/man/3-sgtts2-2/", "title": "sgtts2-2(3)", "description": "sgtts2.f –"}
-{"id": 331284, "section": "3", "name": "shadow", "url": "/docs/linux/man/3-shadow/", "title": "shadow(3)", "description": "shadow, getspnam – encrypted password file routines"}
+{"id": 331284, "section": "3", "name": "shadow", "url": "/docs/linux/man/3-shadow/", "title": "shadow(3)", "description": "vpSetShadowLookupShader – specify shading lookup tables for rendering shadows"}
 {"id": 331285, "section": "3", "name": "shgeqz-f", "url": "/docs/linux/man/3-shgeqz-f/", "title": "shgeqz-f(3)", "description": "shgeqz.f –"}
 {"id": 331287, "section": "3", "name": "shiftgrid", "url": "/docs/linux/man/3-shiftgrid/", "title": "shiftgrid(3)", "description": "QuantLib::SampledCurve – This class contains a sampled curve."}
 {"id": 331288, "section": "3", "name": "shm_open", "url": "/docs/linux/man/3-shm_open/", "title": "shm_open(3)", "description": "shm_open, shm_unlink – create/open or unlink POSIX shared memory objects"}
@@ -41873,7 +41873,7 @@
 {"id": 336600, "section": "3", "name": "sysv_signal", "url": "/docs/linux/man/3-sysv_signal/", "title": "sysv_signal(3)", "description": "sysv_signal – signal handling with System V semantics"}
 {"id": 336602, "section": "3", "name": "table_type", "url": "/docs/linux/man/3-table_type/", "title": "table_type(3)", "description": "QuantLib::ConvergenceStatistics – statistics class with convergence table"}
 {"id": 336603, "section": "3", "name": "tailq", "url": "/docs/linux/man/3-tailq/", "title": "tailq(3)", "description": "TAILQ_CONCAT, TAILQ_EMPTY, TAILQ_ENTRY, TAILQ_FIRST, TAILQ_FOREACH, TAILQ_FOREACH_REVERSE, TAILQ_HEAD, TAILQ_HEAD_INITIALIZER, TAILQ_INIT, TAILQ_INSERT_AFTER, TAILQ_INSERT_BEFORE, TAILQ_INSERT_HEAD, TAILQ_INSERT_TAIL, TAILQ_LAST, TAILQ_NEXT, TAILQ_PREV, TAILQ_REMOVE – implementation of a doubly linked tail queue"}
-{"id": 336604, "section": "3", "name": "talloc", "url": "/docs/linux/man/3-talloc/", "title": "talloc(3)", "description": "The talloc API – talloc is a hierarchical, reference counted memory pool system with destructors."}
+{"id": 336604, "section": "3", "name": "talloc", "url": "/docs/linux/man/3-talloc/", "title": "talloc(3)", "description": "talloc – hierarchical reference counted memory pool system with destructors"}
 {"id": 336605, "section": "3", "name": "talloc_array", "url": "/docs/linux/man/3-talloc_array/", "title": "talloc_array(3)", "description": "The talloc array functions – Talloc contains some handy helpers for handling Arrays conveniently."}
 {"id": 336606, "section": "3", "name": "talloc_debug", "url": "/docs/linux/man/3-talloc_debug/", "title": "talloc_debug(3)", "description": "The talloc debugging support functions –"}
 {"id": 336607, "section": "3", "name": "talloc_ref", "url": "/docs/linux/man/3-talloc_ref/", "title": "talloc_ref(3)", "description": "The talloc reference function. –"}
@@ -42040,7 +42040,7 @@
 {"id": 336777, "section": "3", "name": "triangle3d_f", "url": "/docs/linux/man/3-triangle3d_f/", "title": "triangle3d_f(3)", "description": "triangle3d, triangle3d_f – Draws a 3d triangle onto the specified bitmap. Allegro game programming library."}
 {"id": 336778, "section": "3", "name": "triangulationcurrency", "url": "/docs/linux/man/3-triangulationcurrency/", "title": "triangulationcurrency(3)", "description": "QuantLib::Currency – Currency specification"}
 {"id": 336779, "section": "3", "name": "triangulationunitofmeasure", "url": "/docs/linux/man/3-triangulationunitofmeasure/", "title": "triangulationunitofmeasure(3)", "description": "QuantLib::UnitOfMeasure – Unit of measure specification"}
-{"id": 336781, "section": "3", "name": "trigger", "url": "/docs/linux/man/3-trigger/", "title": "trigger(3)", "description": "QuantLib::SoftCallability – callability leaving to the holder the possibility to convert"}
+{"id": 336781, "section": "3", "name": "trigger", "url": "/docs/linux/man/3-trigger/", "title": "trigger(3)", "description": "Trigger – trigger multiple devices"}
 {"id": 336782, "section": "3", "name": "triggered", "url": "/docs/linux/man/3-triggered/", "title": "triggered(3)", "description": "QuantLib::BarrierOption::engine – Barrier-option engine base class"}
 {"id": 336783, "section": "3", "name": "trunc", "url": "/docs/linux/man/3-trunc/", "title": "trunc(3)", "description": "trunc, truncf, truncl – round to integer, toward zero"}
 {"id": 336784, "section": "3", "name": "truncf", "url": "/docs/linux/man/3-truncf/", "title": "truncf(3)", "description": "trunc, truncf, truncl – round to integer, toward zero"}
@@ -42614,7 +42614,7 @@
 {"id": 337364, "section": "3", "name": "wind_utf8ucs2_length", "url": "/docs/linux/man/3-wind_utf8ucs2_length/", "title": "wind_utf8ucs2_length(3)", "description": "Heimdal wind library –"}
 {"id": 337365, "section": "3", "name": "wind_utf8ucs4", "url": "/docs/linux/man/3-wind_utf8ucs4/", "title": "wind_utf8ucs4(3)", "description": "Heimdal wind library –"}
 {"id": 337366, "section": "3", "name": "wind_utf8ucs4_length", "url": "/docs/linux/man/3-wind_utf8ucs4_length/", "title": "wind_utf8ucs4_length(3)", "description": "Heimdal wind library –"}
-{"id": 337367, "section": "3", "name": "wiredtiger", "url": "/docs/linux/man/3-wiredtiger/", "title": "wiredtiger(3)", "description": "WiredTiger – Getting Started with the API WiredTiger applications will generally use the following classes to access and manage data:"}
+{"id": 337367, "section": "3", "name": "wiredtiger", "url": "/docs/linux/man/3-wiredtiger/", "title": "wiredtiger(3)", "description": "WiredTigerGetting Started with the API – WiredTiger applications will generally use the following classes to access and manage data:"}
 {"id": 337368, "section": "3", "name": "withantitheticvariate", "url": "/docs/linux/man/3-withantitheticvariate/", "title": "withantitheticvariate(3)", "description": "QuantLib::MakeMCPathBasketEngine – Monte Carlo Path Basket engine factory."}
 {"id": 337369, "section": "3", "name": "withatmspread", "url": "/docs/linux/man/3-withatmspread/", "title": "withatmspread(3)", "description": ""}
 {"id": 337370, "section": "3", "name": "withbasissystem", "url": "/docs/linux/man/3-withbasissystem/", "title": "withbasissystem(3)", "description": "QuantLib::MakeMCAmericanEngine – Monte Carlo American engine factory."}
