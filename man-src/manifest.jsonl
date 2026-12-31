@@ -49491,7 +49491,7 @@
 {"id": 344390, "section": "8", "name": "cgroupfs-umount", "url": "/docs/linux/man/8-cgroupfs-umount/", "title": "cgroupfs-umount(8)", "description": "cgroupfs-mount, cgroupfs-umount – set up cgroupfs mount hierarchies"}
 {"id": 344391, "section": "8", "name": "cgrulesengd", "url": "/docs/linux/man/8-cgrulesengd/", "title": "cgrulesengd(8)", "description": "cgrulesengd – control group rules daemon"}
 {"id": 344392, "section": "8", "name": "chat", "url": "/docs/linux/man/8-chat/", "title": "chat(8)", "description": "chat – Automated conversational script with a modem"}
-{"id": 344393, "section": "8", "name": "chcat", "url": "/docs/linux/man/8-chcat/", "title": "chcat(8)", "description": "chcat – change file SELinux security category"}
+{"id": 344393, "section": "8", "name": "chcat", "url": "/docs/linux/man/8-chcat/", "title": "chcat(8)", "description": "chcat – change SELinux security categories of files/users"}
 {"id": 344394, "section": "8", "name": "chcp", "url": "/docs/linux/man/8-chcp/", "title": "chcp(8)", "description": "chcp – change mode of NILFS2 checkpoints"}
 {"id": 344395, "section": "8", "name": "chcpu", "url": "/docs/linux/man/8-chcpu/", "title": "chcpu(8)", "description": "chcpu – configure CPUs"}
 {"id": 344396, "section": "8", "name": "check_forensic", "url": "/docs/linux/man/8-check_forensic/", "title": "check_forensic(8)", "description": "check_forensic – tool to extract mod_log_forensic output from apache log files"}
@@ -49643,7 +49643,7 @@
 {"id": 344542, "section": "8", "name": "crda", "url": "/docs/linux/man/8-crda/", "title": "crda(8)", "description": "crda – send to the kernel a wireless regulatory domain for a given ISO / IEC 3166 alpha2"}
 {"id": 344543, "section": "8", "name": "create-cracklib-dict", "url": "/docs/linux/man/8-create-cracklib-dict/", "title": "create-cracklib-dict(8)", "description": "create-cracklib-dict – Check passwords using libcrack2"}
 {"id": 344544, "section": "8", "name": "createrepo", "url": "/docs/linux/man/8-createrepo/", "title": "createrepo(8)", "description": "createrepo – Create repomd (xml-rpm-metadata) repository"}
-{"id": 344545, "section": "8", "name": "createrepo_c", "url": "/docs/linux/man/8-createrepo_c/", "title": "createrepo_c(8)", "description": ""}
+{"id": 344545, "section": "8", "name": "createrepo_c", "url": "/docs/linux/man/8-createrepo_c/", "title": "createrepo_c(8)", "description": "createrepo_c – Create rpm-md format (xml-rpm-metadata) repository"}
 {"id": 344546, "section": "8", "name": "criu", "url": "/docs/linux/man/8-criu/", "title": "criu(8)", "description": "criu – checkpoint/restore in userspace"}
 {"id": 344547, "section": "8", "name": "crlhelper", "url": "/docs/linux/man/8-crlhelper/", "title": "crlhelper(8)", "description": "crlhelper – Helper program used to store-and-forward CRLs"}
 {"id": 344548, "section": "8", "name": "crm_attribute", "url": "/docs/linux/man/8-crm_attribute/", "title": "crm_attribute(8)", "description": "Pacemaker – Part of the Pacemaker cluster resource manager"}
@@ -49715,7 +49715,7 @@
 {"id": 344614, "section": "8", "name": "cyr_expire", "url": "/docs/linux/man/8-cyr_expire/", "title": "cyr_expire(8)", "description": "cyr_expire – expire messages and duplicate delivery database entries"}
 {"id": 344615, "section": "8", "name": "cyr_synclog", "url": "/docs/linux/man/8-cyr_synclog/", "title": "cyr_synclog(8)", "description": "cyr_synclog – add entries to the replication log"}
 {"id": 344616, "section": "8", "name": "cyrfetchnews", "url": "/docs/linux/man/8-cyrfetchnews/", "title": "cyrfetchnews(8)", "description": "cyrfetchnews – retrieve new articles from peer and feed to Cyrus"}
-{"id": 344617, "section": "8", "name": "cyrus-master", "url": "/docs/linux/man/8-cyrus-master/", "title": "cyrus-master(8)", "description": "cyrus-master – cyrus-master Cyrus process"}
+{"id": 344617, "section": "8", "name": "cyrus-master", "url": "/docs/linux/man/8-cyrus-master/", "title": "cyrus-master(8)", "description": "master – Cyrus IMAP documentation"}
 {"id": 344618, "section": "8", "name": "cyrus_selinux", "url": "/docs/linux/man/8-cyrus_selinux/", "title": "cyrus_selinux(8)", "description": "cyrus_selinux – Security Enhanced Linux Policy for the cyrus processes"}
 {"id": 344619, "section": "8", "name": "cytune", "url": "/docs/linux/man/8-cytune/", "title": "cytune(8)", "description": "cytune – tune driver parameters for Cyclades-Z multiport serial card"}
 {"id": 344620, "section": "8", "name": "dahdi_cfg", "url": "/docs/linux/man/8-dahdi_cfg/", "title": "dahdi_cfg(8)", "description": "dahdi_cfg – configures DAHDI kernel modules from /etc/dahdi/system.conf"}
@@ -49917,7 +49917,7 @@
 {"id": 344816, "section": "8", "name": "dspam_selinux", "url": "/docs/linux/man/8-dspam_selinux/", "title": "dspam_selinux(8)", "description": "dspam_selinux – Security Enhanced Linux Policy for the dspam processes"}
 {"id": 344817, "section": "8", "name": "duende", "url": "/docs/linux/man/8-duende/", "title": "duende(8)", "description": "duende – run a child process as a daemon"}
 {"id": 344818, "section": "8", "name": "dummy-ups", "url": "/docs/linux/man/8-dummy-ups/", "title": "dummy-ups(8)", "description": "dummy-ups – Driver for multi-purpose UPS emulation or relay"}
-{"id": 344819, "section": "8", "name": "dump-acct", "url": "/docs/linux/man/8-dump-acct/", "title": "dump-acct(8)", "description": "dump-acct – print an acct/pacct file in human-readable format"}
+{"id": 344819, "section": "8", "name": "dump-acct", "url": "/docs/linux/man/8-dump-acct/", "title": "dump-acct(8)", "description": "dump-acct – print an acct file in human-readable format."}
 {"id": 344820, "section": "8", "name": "dump-utmp", "url": "/docs/linux/man/8-dump-utmp/", "title": "dump-utmp(8)", "description": "dump-utmp – print an utmp file in human-readable format."}
 {"id": 344821, "section": "8", "name": "dump-f2fs", "url": "/docs/linux/man/8-dump-f2fs/", "title": "dump-f2fs(8)", "description": "dump.f2fs – retrieve directory and file entries from an F2FS-formated image"}
 {"id": 344822, "section": "8", "name": "dump", "url": "/docs/linux/man/8-dump/", "title": "dump(8)", "description": "dump – ext2/3/4 filesystem backup"}
@@ -49949,7 +49949,7 @@
 {"id": 344848, "section": "8", "name": "edg-mkgridmap", "url": "/docs/linux/man/8-edg-mkgridmap/", "title": "edg-mkgridmap(8)", "description": "edg-mkgridmap – a tool to build the grid-mapfile"}
 {"id": 344849, "section": "8", "name": "edquota", "url": "/docs/linux/man/8-edquota/", "title": "edquota(8)", "description": "edquota – edit user quotas"}
 {"id": 344850, "section": "8", "name": "efibootdump", "url": "/docs/linux/man/8-efibootdump/", "title": "efibootdump(8)", "description": "efibootdump – dump a boot entries from a variable or a file"}
-{"id": 344851, "section": "8", "name": "efibootmgr", "url": "/docs/linux/man/8-efibootmgr/", "title": "efibootmgr(8)", "description": "efibootmgr – manipulate the UEFI Boot Manager"}
+{"id": 344851, "section": "8", "name": "efibootmgr", "url": "/docs/linux/man/8-efibootmgr/", "title": "efibootmgr(8)", "description": "efibootmgr – change the UEFI Boot Manager configuration"}
 {"id": 344852, "section": "8", "name": "elogd", "url": "/docs/linux/man/8-elogd/", "title": "elogd(8)", "description": "elogd – web server program for Electronic Logbook ELOG"}
 {"id": 344853, "section": "8", "name": "entropyd_selinux", "url": "/docs/linux/man/8-entropyd_selinux/", "title": "entropyd_selinux(8)", "description": "entropyd_selinux – Security Enhanced Linux Policy for the entropyd processes"}
 {"id": 344854, "section": "8", "name": "epylog", "url": "/docs/linux/man/8-epylog/", "title": "epylog(8)", "description": "epylog – Syslog new log notifier and parser."}
@@ -49963,11 +49963,11 @@
 {"id": 344862, "section": "8", "name": "etckeeper", "url": "/docs/linux/man/8-etckeeper/", "title": "etckeeper(8)", "description": "etckeeper – store /etc in git, mercurial, bazaar, or darcs"}
 {"id": 344863, "section": "8", "name": "ether-wake", "url": "/docs/linux/man/8-ether-wake/", "title": "ether-wake(8)", "description": "ether-wake – A tool to send a Wake-On-LAN \"Magic Packet\""}
 {"id": 344864, "section": "8", "name": "ethtool", "url": "/docs/linux/man/8-ethtool/", "title": "ethtool(8)", "description": "ethtool – query or control network driver and hardware settings"}
-{"id": 344865, "section": "8", "name": "ettercap", "url": "/docs/linux/man/8-ettercap/", "title": "ettercap(8)", "description": "ettercap NG-0.7.3 – A multipurpose sniffer/content filter for man in the middle attacks"}
-{"id": 344866, "section": "8", "name": "ettercap_curses", "url": "/docs/linux/man/8-ettercap_curses/", "title": "ettercap_curses(8)", "description": "ettercap NG-0.7.3 – Man page for the Ncurses GUI."}
-{"id": 344867, "section": "8", "name": "ettercap_plugins", "url": "/docs/linux/man/8-ettercap_plugins/", "title": "ettercap_plugins(8)", "description": "ettercap-plugins NG-0.7.3 – A collection of plugins for ettercap"}
-{"id": 344868, "section": "8", "name": "etterfilter", "url": "/docs/linux/man/8-etterfilter/", "title": "etterfilter(8)", "description": "etterfilter NG-0.7.3 – Filter compiler for ettercap content filtering engine"}
-{"id": 344869, "section": "8", "name": "etterlog", "url": "/docs/linux/man/8-etterlog/", "title": "etterlog(8)", "description": "etterlog NG-0.7.3 – Log analyzer for ettercap log files"}
+{"id": 344865, "section": "8", "name": "ettercap", "url": "/docs/linux/man/8-ettercap/", "title": "ettercap(8)", "description": "ettercap – multipurpose sniffer/content filter for man in the middle attacks"}
+{"id": 344866, "section": "8", "name": "ettercap_curses", "url": "/docs/linux/man/8-ettercap_curses/", "title": "ettercap_curses(8)", "description": "ettercap – Man page for the Ncurses GUI."}
+{"id": 344867, "section": "8", "name": "ettercap_plugins", "url": "/docs/linux/man/8-ettercap_plugins/", "title": "ettercap_plugins(8)", "description": "ettercap-plugins – A collection of plugins for ettercap"}
+{"id": 344868, "section": "8", "name": "etterfilter", "url": "/docs/linux/man/8-etterfilter/", "title": "etterfilter(8)", "description": "etterfilter – Filter compiler for ettercap content filtering engine"}
+{"id": 344869, "section": "8", "name": "etterlog", "url": "/docs/linux/man/8-etterlog/", "title": "etterlog(8)", "description": "etterlog – Log analyzer for ettercap log files"}
 {"id": 344870, "section": "8", "name": "eventlogadm", "url": "/docs/linux/man/8-eventlogadm/", "title": "eventlogadm(8)", "description": "eventlogadm – push records into the Samba event log store"}
 {"id": 344871, "section": "8", "name": "eventlogd_selinux", "url": "/docs/linux/man/8-eventlogd_selinux/", "title": "eventlogd_selinux(8)", "description": "eventlogd_selinux – Security Enhanced Linux Policy for the eventlogd processes"}
 {"id": 344872, "section": "8", "name": "everups", "url": "/docs/linux/man/8-everups/", "title": "everups(8)", "description": "everups – Driver for Ever UPS models"}
@@ -49991,7 +49991,7 @@
 {"id": 344890, "section": "8", "name": "extlookup2hiera", "url": "/docs/linux/man/8-extlookup2hiera/", "title": "extlookup2hiera(8)", "description": "extlookup2hiera Converter for extlookup CSV files into Hiera JSON and YAML files"}
 {"id": 344891, "section": "8", "name": "ez-ipupdate", "url": "/docs/linux/man/8-ez-ipupdate/", "title": "ez-ipupdate(8)", "description": "ez-ipupdate – dynamic DNS client"}
 {"id": 344892, "section": "8", "name": "f2fscrypt", "url": "/docs/linux/man/8-f2fscrypt/", "title": "f2fscrypt(8)", "description": "f2fscrypt – f2fs filesystem encryption utility"}
-{"id": 344893, "section": "8", "name": "facter", "url": "/docs/linux/man/8-facter/", "title": "facter(8)", "description": "facter – Gather system information"}
+{"id": 344893, "section": "8", "name": "facter", "url": "/docs/linux/man/8-facter/", "title": "facter(8)", "description": "facter – collect and display facts about the current system"}
 {"id": 344894, "section": "8", "name": "fail2ban_client_selinux", "url": "/docs/linux/man/8-fail2ban_client_selinux/", "title": "fail2ban_client_selinux(8)", "description": "fail2ban_client_selinux – Security Enhanced Linux Policy for the fail2ban_client processes"}
 {"id": 344895, "section": "8", "name": "fail2ban_selinux", "url": "/docs/linux/man/8-fail2ban_selinux/", "title": "fail2ban_selinux(8)", "description": "fail2ban_selinux – Security Enhanced Linux Policy for the fail2ban processes"}
 {"id": 344896, "section": "8", "name": "faillock", "url": "/docs/linux/man/8-faillock/", "title": "faillock(8)", "description": "faillock – Tool for displaying and modifying the authentication failure record files"}
@@ -50001,7 +50001,7 @@
 {"id": 344900, "section": "8", "name": "fanctl", "url": "/docs/linux/man/8-fanctl/", "title": "fanctl(8)", "description": "fanctl – fan bridge administration"}
 {"id": 344901, "section": "8", "name": "fatlabel", "url": "/docs/linux/man/8-fatlabel/", "title": "fatlabel(8)", "description": "fatlabel – set or get MS-DOS filesystem label or volume ID"}
 {"id": 344902, "section": "8", "name": "faxq-helper", "url": "/docs/linux/man/8-faxq-helper/", "title": "faxq-helper(8)", "description": "faxq-helper – privileged helper process to access the fax queue"}
-{"id": 344903, "section": "8", "name": "faxrunqd", "url": "/docs/linux/man/8-faxrunqd/", "title": "faxrunqd(8)", "description": "faxrunqd – daemon to send fax jobs queued by"}
+{"id": 344903, "section": "8", "name": "faxrunqd", "url": "/docs/linux/man/8-faxrunqd/", "title": "faxrunqd(8)", "description": "faxrunqd – daemon to send fax jobs queued by faxspool(1)"}
 {"id": 344904, "section": "8", "name": "fbset", "url": "/docs/linux/man/8-fbset/", "title": "fbset(8)", "description": "fbset – show and modify frame buffer device settings"}
 {"id": 344905, "section": "8", "name": "fcgistarter", "url": "/docs/linux/man/8-fcgistarter/", "title": "fcgistarter(8)", "description": "fcgistarter – Start a FastCGI program"}
 {"id": 344906, "section": "8", "name": "fcnsq", "url": "/docs/linux/man/8-fcnsq/", "title": "fcnsq(8)", "description": "fcnsq – Fibre Channel Name Server Query Tool"}
@@ -50056,21 +50056,21 @@
 {"id": 344955, "section": "8", "name": "fence_eps", "url": "/docs/linux/man/8-fence_eps/", "title": "fence_eps(8)", "description": "fence_eps – Fence agent for ePowerSwitch"}
 {"id": 344956, "section": "8", "name": "fence_hpblade", "url": "/docs/linux/man/8-fence_hpblade/", "title": "fence_hpblade(8)", "description": "fence_hpblade – Fence agent for HP BladeSystem"}
 {"id": 344957, "section": "8", "name": "fence_ibmblade", "url": "/docs/linux/man/8-fence_ibmblade/", "title": "fence_ibmblade(8)", "description": "fence_ibmblade – Fence agent for IBM BladeCenter over SNMP"}
-{"id": 344958, "section": "8", "name": "fence_idrac", "url": "/docs/linux/man/8-fence_idrac/", "title": "fence_idrac(8)", "description": "fence_idrac – Fence agent for IPMI fence_ilo3 – Fence agent for HP iLO3 (symlink) fence_ilo4 – Fence agent for HP iLO4 (symlink) fence_imm – Fence agent for IBM Integrated Management Module (symlin..."}
+{"id": 344958, "section": "8", "name": "fence_idrac", "url": "/docs/linux/man/8-fence_idrac/", "title": "fence_idrac(8)", "description": "fence_ipmilan – Fence agent for IPMI"}
 {"id": 344959, "section": "8", "name": "fence_ifmib", "url": "/docs/linux/man/8-fence_ifmib/", "title": "fence_ifmib(8)", "description": "fence_ifmib – Fence agent for IF MIB"}
 {"id": 344960, "section": "8", "name": "fence_ilo", "url": "/docs/linux/man/8-fence_ilo/", "title": "fence_ilo(8)", "description": "fence_ilo – Fence agent for HP iLO fence_ilo2 – Fence agent for HP iLO2 (symlink)"}
 {"id": 344961, "section": "8", "name": "fence_ilo2", "url": "/docs/linux/man/8-fence_ilo2/", "title": "fence_ilo2(8)", "description": "fence_ilo2 – Fence agent for HP iLO fence_ilo2 – Fence agent for HP iLO2 (symlink)"}
-{"id": 344962, "section": "8", "name": "fence_ilo3", "url": "/docs/linux/man/8-fence_ilo3/", "title": "fence_ilo3(8)", "description": "fence_ilo3 – Fence agent for IPMI fence_ilo3 – Fence agent for HP iLO3 (symlink) fence_ilo4 – Fence agent for HP iLO4 (symlink) fence_imm – Fence agent for IBM Integrated Management Module (symlink..."}
-{"id": 344963, "section": "8", "name": "fence_ilo3_ssh", "url": "/docs/linux/man/8-fence_ilo3_ssh/", "title": "fence_ilo3_ssh(8)", "description": "fence_ilo3_ssh – Fence agent for HP iLO over SSH fence_ilo3_ssh – Fence agent for HP iLO3 over SSH (symlink) fence_ilo4_ssh – Fence agent for HP iLO4 over SSH (symlink)"}
-{"id": 344964, "section": "8", "name": "fence_ilo4", "url": "/docs/linux/man/8-fence_ilo4/", "title": "fence_ilo4(8)", "description": "fence_ilo4 – Fence agent for IPMI fence_ilo3 – Fence agent for HP iLO3 (symlink) fence_ilo4 – Fence agent for HP iLO4 (symlink) fence_imm – Fence agent for IBM Integrated Management Module (symlink..."}
-{"id": 344965, "section": "8", "name": "fence_ilo4_ssh", "url": "/docs/linux/man/8-fence_ilo4_ssh/", "title": "fence_ilo4_ssh(8)", "description": "fence_ilo4_ssh – Fence agent for HP iLO over SSH fence_ilo3_ssh – Fence agent for HP iLO3 over SSH (symlink) fence_ilo4_ssh – Fence agent for HP iLO4 over SSH (symlink)"}
+{"id": 344962, "section": "8", "name": "fence_ilo3", "url": "/docs/linux/man/8-fence_ilo3/", "title": "fence_ilo3(8)", "description": "fence_ipmilan – Fence agent for IPMI"}
+{"id": 344963, "section": "8", "name": "fence_ilo3_ssh", "url": "/docs/linux/man/8-fence_ilo3_ssh/", "title": "fence_ilo3_ssh(8)", "description": "fence_ilo_ssh – Fence agent for HP iLO over SSH"}
+{"id": 344964, "section": "8", "name": "fence_ilo4", "url": "/docs/linux/man/8-fence_ilo4/", "title": "fence_ilo4(8)", "description": "fence_ipmilan – Fence agent for IPMI"}
+{"id": 344965, "section": "8", "name": "fence_ilo4_ssh", "url": "/docs/linux/man/8-fence_ilo4_ssh/", "title": "fence_ilo4_ssh(8)", "description": "fence_ilo_ssh – Fence agent for HP iLO over SSH"}
 {"id": 344966, "section": "8", "name": "fence_ilo_moonshot", "url": "/docs/linux/man/8-fence_ilo_moonshot/", "title": "fence_ilo_moonshot(8)", "description": "fence_ilo_moonshot – Fence agent for HP Moonshot iLO"}
 {"id": 344967, "section": "8", "name": "fence_ilo_mp", "url": "/docs/linux/man/8-fence_ilo_mp/", "title": "fence_ilo_mp(8)", "description": "fence_ilo_mp – Fence agent for HP iLO MP"}
-{"id": 344968, "section": "8", "name": "fence_ilo_ssh", "url": "/docs/linux/man/8-fence_ilo_ssh/", "title": "fence_ilo_ssh(8)", "description": "fence_ilo_ssh – Fence agent for HP iLO over SSH fence_ilo3_ssh – Fence agent for HP iLO3 over SSH (symlink) fence_ilo4_ssh – Fence agent for HP iLO4 over SSH (symlink)"}
-{"id": 344969, "section": "8", "name": "fence_imm", "url": "/docs/linux/man/8-fence_imm/", "title": "fence_imm(8)", "description": "fence_imm – Fence agent for IPMI fence_ilo3 – Fence agent for HP iLO3 (symlink) fence_ilo4 – Fence agent for HP iLO4 (symlink) fence_imm – Fence agent for IBM Integrated Management Module (symlink)..."}
+{"id": 344968, "section": "8", "name": "fence_ilo_ssh", "url": "/docs/linux/man/8-fence_ilo_ssh/", "title": "fence_ilo_ssh(8)", "description": "fence_ilo_ssh – Fence agent for HP iLO over SSH"}
+{"id": 344969, "section": "8", "name": "fence_imm", "url": "/docs/linux/man/8-fence_imm/", "title": "fence_imm(8)", "description": "fence_ipmilan – Fence agent for IPMI"}
 {"id": 344970, "section": "8", "name": "fence_intelmodular", "url": "/docs/linux/man/8-fence_intelmodular/", "title": "fence_intelmodular(8)", "description": "fence_intelmodular – Fence agent for Intel Modular"}
 {"id": 344971, "section": "8", "name": "fence_ipdu", "url": "/docs/linux/man/8-fence_ipdu/", "title": "fence_ipdu(8)", "description": "fence_ipdu – Fence agent for iPDU over SNMP"}
-{"id": 344972, "section": "8", "name": "fence_ipmilan", "url": "/docs/linux/man/8-fence_ipmilan/", "title": "fence_ipmilan(8)", "description": "fence_ipmilan – Fence agent for IPMI fence_ilo3 – Fence agent for HP iLO3 (symlink) fence_ilo4 – Fence agent for HP iLO4 (symlink) fence_imm – Fence agent for IBM Integrated Management Module (syml..."}
+{"id": 344972, "section": "8", "name": "fence_ipmilan", "url": "/docs/linux/man/8-fence_ipmilan/", "title": "fence_ipmilan(8)", "description": "fence_ipmilan – Fence agent for IPMI"}
 {"id": 344973, "section": "8", "name": "fence_kdump", "url": "/docs/linux/man/8-fence_kdump/", "title": "fence_kdump(8)", "description": "fence_kdump – fencing agent for use with kdump crash recovery service"}
 {"id": 344974, "section": "8", "name": "fence_kdump_send", "url": "/docs/linux/man/8-fence_kdump_send/", "title": "fence_kdump_send(8)", "description": "fence_kdump_send – send kdump acknowlegement message to cluster nodes"}
 {"id": 344975, "section": "8", "name": "fence_ldom", "url": "/docs/linux/man/8-fence_ldom/", "title": "fence_ldom(8)", "description": "fence_ldom – Fence agent for Sun LDOM"}
@@ -50132,7 +50132,7 @@
 {"id": 345031, "section": "8", "name": "foomatic-addpjloptions", "url": "/docs/linux/man/8-foomatic-addpjloptions/", "title": "foomatic-addpjloptions(8)", "description": "foomatic-addpjloptions – Format PJL option information the for foomatic database"}
 {"id": 345032, "section": "8", "name": "foomatic-getpjloptions", "url": "/docs/linux/man/8-foomatic-getpjloptions/", "title": "foomatic-getpjloptions(8)", "description": "foomatic-getpjloptions – <put a short description here>"}
 {"id": 345033, "section": "8", "name": "foomatic-kitload", "url": "/docs/linux/man/8-foomatic-kitload/", "title": "foomatic-kitload(8)", "description": "foomatic-kitload – installs a data kit into the foomatic database."}
-{"id": 345034, "section": "8", "name": "foomatic-preferred-driver", "url": "/docs/linux/man/8-foomatic-preferred-driver/", "title": "foomatic-preferred-driver(8)", "description": "foomatic-preferred-driver – set default drivers in Foomatic database"}
+{"id": 345034, "section": "8", "name": "foomatic-preferred-driver", "url": "/docs/linux/man/8-foomatic-preferred-driver/", "title": "foomatic-preferred-driver(8)", "description": "foomatic-preferred-driver – <put a short description here>"}
 {"id": 345035, "section": "8", "name": "foremost", "url": "/docs/linux/man/8-foremost/", "title": "foremost(8)", "description": "foremost – Recover files using their headers, footers, and data structures"}
 {"id": 345036, "section": "8", "name": "fpga_load", "url": "/docs/linux/man/8-fpga_load/", "title": "fpga_load(8)", "description": "fpga_load – Xorcom Astribank (xpp) firmware tool"}
 {"id": 345037, "section": "8", "name": "fping", "url": "/docs/linux/man/8-fping/", "title": "fping(8)", "description": "fping – send ICMP ECHO_REQUEST packets to network hosts"}
@@ -50177,7 +50177,7 @@
 {"id": 345076, "section": "8", "name": "fstrim", "url": "/docs/linux/man/8-fstrim/", "title": "fstrim(8)", "description": "fstrim – discard unused blocks on a mounted filesystem"}
 {"id": 345077, "section": "8", "name": "fsystest", "url": "/docs/linux/man/8-fsystest/", "title": "fsystest(8)", "description": "fsystest – run Frysk's system testsuite"}
 {"id": 345078, "section": "8", "name": "ftail", "url": "/docs/linux/man/8-ftail/", "title": "ftail(8)", "description": "ftail – runs Frysk's dogtail testsuite"}
-{"id": 345079, "section": "8", "name": "ftpd_selinux", "url": "/docs/linux/man/8-ftpd_selinux/", "title": "ftpd_selinux(8)", "description": "ftpd_selinux – Security Enhanced Linux Policy for the ftpd processes"}
+{"id": 345079, "section": "8", "name": "ftpd_selinux", "url": "/docs/linux/man/8-ftpd_selinux/", "title": "ftpd_selinux(8)", "description": "ftpd_selinux – Security-Enhanced Linux policy for ftp daemons."}
 {"id": 345080, "section": "8", "name": "ftpdctl", "url": "/docs/linux/man/8-ftpdctl/", "title": "ftpdctl(8)", "description": "ftpdctl – ProFTPD control program"}
 {"id": 345081, "section": "8", "name": "ftpdctl_selinux", "url": "/docs/linux/man/8-ftpdctl_selinux/", "title": "ftpdctl_selinux(8)", "description": "ftpdctl_selinux – Security Enhanced Linux Policy for the ftpdctl processes"}
 {"id": 345082, "section": "8", "name": "ftpscrub", "url": "/docs/linux/man/8-ftpscrub/", "title": "ftpscrub(8)", "description": "ftpscrub – scrub the proftpd scoreboard file of stale entries"}
@@ -50233,9 +50233,9 @@
 {"id": 345132, "section": "8", "name": "gensprep", "url": "/docs/linux/man/8-gensprep/", "title": "gensprep(8)", "description": "gensprep – compile StringPrep data from files filtered by filterRFC3454.pl"}
 {"id": 345133, "section": "8", "name": "genuca", "url": "/docs/linux/man/8-genuca/", "title": "genuca(8)", "description": "genuca – create the UCA data table"}
 {"id": 345134, "section": "8", "name": "geoclue_selinux", "url": "/docs/linux/man/8-geoclue_selinux/", "title": "geoclue_selinux(8)", "description": "geoclue_selinux – Security Enhanced Linux Policy for the geoclue processes"}
-{"id": 345135, "section": "8", "name": "geographiclib-get-geoids", "url": "/docs/linux/man/8-geographiclib-get-geoids/", "title": "geographiclib-get-geoids(8)", "description": "geographiclib-get-geoids — a GeographicLib administrative tool"}
-{"id": 345136, "section": "8", "name": "geographiclib-get-gravity", "url": "/docs/linux/man/8-geographiclib-get-gravity/", "title": "geographiclib-get-gravity(8)", "description": "geographiclib-get-gravity — a GeographicLib administrative tool"}
-{"id": 345137, "section": "8", "name": "geographiclib-get-magnetic", "url": "/docs/linux/man/8-geographiclib-get-magnetic/", "title": "geographiclib-get-magnetic(8)", "description": "geographiclib-get-magnetic — a GeographicLib administrative tool"}
+{"id": 345135, "section": "8", "name": "geographiclib-get-geoids", "url": "/docs/linux/man/8-geographiclib-get-geoids/", "title": "geographiclib-get-geoids(8)", "description": "geographiclib-get-geoids – a GeographicLib administrative tool"}
+{"id": 345136, "section": "8", "name": "geographiclib-get-gravity", "url": "/docs/linux/man/8-geographiclib-get-gravity/", "title": "geographiclib-get-gravity(8)", "description": "geographiclib-get-gravity – a GeographicLib administrative tool"}
+{"id": 345137, "section": "8", "name": "geographiclib-get-magnetic", "url": "/docs/linux/man/8-geographiclib-get-magnetic/", "title": "geographiclib-get-magnetic(8)", "description": "geographiclib-get-magnetic – a GeographicLib administrative tool"}
 {"id": 345138, "section": "8", "name": "geostore", "url": "/docs/linux/man/8-geostore/", "title": "geostore(8)", "description": "geostore – geo cluster attribute manager"}
 {"id": 345139, "section": "8", "name": "getc_putc", "url": "/docs/linux/man/8-getc_putc/", "title": "getc_putc(8)", "description": "getc_putc – program to test hard drive performance."}
 {"id": 345140, "section": "8", "name": "getcap", "url": "/docs/linux/man/8-getcap/", "title": "getcap(8)", "description": "getcap – examine file capabilities"}
@@ -50249,7 +50249,7 @@
 {"id": 345148, "section": "8", "name": "gfs2_convert", "url": "/docs/linux/man/8-gfs2_convert/", "title": "gfs2_convert(8)", "description": "gfs2_convert – Convert a GFS1 filesystem to GFS2"}
 {"id": 345149, "section": "8", "name": "gfs2_edit", "url": "/docs/linux/man/8-gfs2_edit/", "title": "gfs2_edit(8)", "description": "gfs2_edit – Display, print or edit GFS2 or GFS internal structures."}
 {"id": 345150, "section": "8", "name": "gfs2_grow", "url": "/docs/linux/man/8-gfs2_grow/", "title": "gfs2_grow(8)", "description": "gfs2_grow – Expand a GFS2 filesystem"}
-{"id": 345151, "section": "8", "name": "gfs2_jadd", "url": "/docs/linux/man/8-gfs2_jadd/", "title": "gfs2_jadd(8)", "description": "gfs2_jadd – Add journals to a GFS2 filesystem"}
+{"id": 345151, "section": "8", "name": "gfs2_jadd", "url": "/docs/linux/man/8-gfs2_jadd/", "title": "gfs2_jadd(8)", "description": "gfs2_jadd – Add journals to a gfs2 filesystem"}
 {"id": 345152, "section": "8", "name": "gfs2_quota", "url": "/docs/linux/man/8-gfs2_quota/", "title": "gfs2_quota(8)", "description": "gfs2_quota – Manipulate GFS2 disk quotas"}
 {"id": 345153, "section": "8", "name": "gfs2_tool", "url": "/docs/linux/man/8-gfs2_tool/", "title": "gfs2_tool(8)", "description": "gfs2_tool – interface to gfs2 ioctl/sysfs calls"}
 {"id": 345154, "section": "8", "name": "gfs_control", "url": "/docs/linux/man/8-gfs_control/", "title": "gfs_control(8)", "description": "gfs_control – a utility for the gfs_controld daemon"}
@@ -50262,7 +50262,7 @@
 {"id": 345161, "section": "8", "name": "gfs_selinux", "url": "/docs/linux/man/8-gfs_selinux/", "title": "gfs_selinux(8)", "description": "gfs_selinux – Security Enhanced Linux Policy for the gfs processes"}
 {"id": 345162, "section": "8", "name": "gfs_tool", "url": "/docs/linux/man/8-gfs_tool/", "title": "gfs_tool(8)", "description": "gfs_tool – interface to gfs ioctl calls"}
 {"id": 345163, "section": "8", "name": "git_script_selinux", "url": "/docs/linux/man/8-git_script_selinux/", "title": "git_script_selinux(8)", "description": "git_script_selinux – Security Enhanced Linux Policy for the git_script processes"}
-{"id": 345164, "section": "8", "name": "git_selinux", "url": "/docs/linux/man/8-git_selinux/", "title": "git_selinux(8)", "description": ""}
+{"id": 345164, "section": "8", "name": "git_selinux", "url": "/docs/linux/man/8-git_selinux/", "title": "git_selinux(8)", "description": "git_selinux – Security Enhanced Linux Policy for the Git daemon."}
 {"id": 345165, "section": "8", "name": "git_session_selinux", "url": "/docs/linux/man/8-git_session_selinux/", "title": "git_session_selinux(8)", "description": "git_session_selinux – Security Enhanced Linux Policy for the git_session processes"}
 {"id": 345166, "section": "8", "name": "git_shell_selinux", "url": "/docs/linux/man/8-git_shell_selinux/", "title": "git_shell_selinux(8)", "description": "git_shell_u – git_shell user role – Security Enhanced Linux Policy"}
 {"id": 345167, "section": "8", "name": "git_system_selinux", "url": "/docs/linux/man/8-git_system_selinux/", "title": "git_system_selinux(8)", "description": "git_system_selinux – Security Enhanced Linux Policy for the git_system processes"}
@@ -50452,7 +50452,7 @@
 {"id": 345351, "section": "8", "name": "httpd_php_selinux", "url": "/docs/linux/man/8-httpd_php_selinux/", "title": "httpd_php_selinux(8)", "description": "httpd_php_selinux – Security Enhanced Linux Policy for the httpd_php processes"}
 {"id": 345352, "section": "8", "name": "httpd_prewikka_script_selinux", "url": "/docs/linux/man/8-httpd_prewikka_script_selinux/", "title": "httpd_prewikka_script_selinux(8)", "description": "httpd_prewikka_script_selinux – Security Enhanced Linux Policy for the httpd_prewikka_script processes"}
 {"id": 345353, "section": "8", "name": "httpd_rotatelogs_selinux", "url": "/docs/linux/man/8-httpd_rotatelogs_selinux/", "title": "httpd_rotatelogs_selinux(8)", "description": "httpd_rotatelogs_selinux – Security Enhanced Linux Policy for the httpd_rotatelogs processes"}
-{"id": 345354, "section": "8", "name": "httpd_selinux", "url": "/docs/linux/man/8-httpd_selinux/", "title": "httpd_selinux(8)", "description": "httpd_selinux – Security Enhanced Linux Policy for the httpd processes"}
+{"id": 345354, "section": "8", "name": "httpd_selinux", "url": "/docs/linux/man/8-httpd_selinux/", "title": "httpd_selinux(8)", "description": "httpd_selinux – Security Enhanced Linux Policy for the httpd daemon"}
 {"id": 345355, "section": "8", "name": "httpd_smokeping_cgi_script_selinux", "url": "/docs/linux/man/8-httpd_smokeping_cgi_script_selinux/", "title": "httpd_smokeping_cgi_script_selinux(8)", "description": "httpd_smokeping_cgi_script_selinux – Security Enhanced Linux Policy for the httpd_smokeping_cgi_script processes"}
 {"id": 345356, "section": "8", "name": "httpd_squid_script_selinux", "url": "/docs/linux/man/8-httpd_squid_script_selinux/", "title": "httpd_squid_script_selinux(8)", "description": "httpd_squid_script_selinux – Security Enhanced Linux Policy for the httpd_squid_script processes"}
 {"id": 345357, "section": "8", "name": "httpd_suexec_selinux", "url": "/docs/linux/man/8-httpd_suexec_selinux/", "title": "httpd_suexec_selinux(8)", "description": "httpd_suexec_selinux – Security Enhanced Linux Policy for the httpd_suexec processes"}
@@ -50520,7 +50520,7 @@
 {"id": 345419, "section": "8", "name": "idmap_rfc2307", "url": "/docs/linux/man/8-idmap_rfc2307/", "title": "idmap_rfc2307(8)", "description": "idmap_rfc2307 – Samba's idmap_rfc2307 Backend for Winbind"}
 {"id": 345420, "section": "8", "name": "idmap_rid", "url": "/docs/linux/man/8-idmap_rid/", "title": "idmap_rid(8)", "description": "idmap_rid – Samba's idmap_rid Backend for Winbind"}
 {"id": 345421, "section": "8", "name": "idmap_script", "url": "/docs/linux/man/8-idmap_script/", "title": "idmap_script(8)", "description": "idmap_script – Samba's idmap_script Backend for Winbind"}
-{"id": 345422, "section": "8", "name": "idmap_sss", "url": "/docs/linux/man/8-idmap_sss/", "title": "idmap_sss(8)", "description": "idmap_sss – SSSSD's idmap_sss Backend for Winbind"}
+{"id": 345422, "section": "8", "name": "idmap_sss", "url": "/docs/linux/man/8-idmap_sss/", "title": "idmap_sss(8)", "description": "idmap_sss – SSSD's idmap_sss Backend for Winbind"}
 {"id": 345423, "section": "8", "name": "idmap_tdb", "url": "/docs/linux/man/8-idmap_tdb/", "title": "idmap_tdb(8)", "description": "idmap_tdb – Samba's idmap_tdb Backend for Winbind"}
 {"id": 345424, "section": "8", "name": "idmap_tdb2", "url": "/docs/linux/man/8-idmap_tdb2/", "title": "idmap_tdb2(8)", "description": "idmap_tdb2 – Samba's idmap_tdb2 Backend for Winbind"}
 {"id": 345425, "section": "8", "name": "idmapd", "url": "/docs/linux/man/8-idmapd/", "title": "idmapd(8)", "description": "rpc.idmapd – NFSv4 ID <-> Name Mapper"}
@@ -50538,7 +50538,7 @@
 {"id": 345437, "section": "8", "name": "ifpps", "url": "/docs/linux/man/8-ifpps/", "title": "ifpps(8)", "description": "ifpps – top-like networking and system statistics"}
 {"id": 345438, "section": "8", "name": "ifquery", "url": "/docs/linux/man/8-ifquery/", "title": "ifquery(8)", "description": "ifup – bring a network interface up"}
 {"id": 345439, "section": "8", "name": "ifrename", "url": "/docs/linux/man/8-ifrename/", "title": "ifrename(8)", "description": "ifrename – rename network interfaces based on various static criteria"}
-{"id": 345440, "section": "8", "name": "ifru", "url": "/docs/linux/man/8-ifru/", "title": "ifru(8)", "description": "ipmiutil_fru – show Field Replacable Unit configuration data"}
+{"id": 345440, "section": "8", "name": "ifru", "url": "/docs/linux/man/8-ifru/", "title": "ifru(8)", "description": "ipmiutil_fru – show Field Replaceable Unit configuration data"}
 {"id": 345441, "section": "8", "name": "ifstat", "url": "/docs/linux/man/8-ifstat/", "title": "ifstat(8)", "description": "ifstat – handy utility to read network interface statistics"}
 {"id": 345442, "section": "8", "name": "iftop", "url": "/docs/linux/man/8-iftop/", "title": "iftop(8)", "description": "iftop – display bandwidth usage on an interface by host"}
 {"id": 345443, "section": "8", "name": "ifup", "url": "/docs/linux/man/8-ifup/", "title": "ifup(8)", "description": "ifup – bring a network interface up"}
@@ -50547,9 +50547,9 @@
 {"id": 345446, "section": "8", "name": "ihealth", "url": "/docs/linux/man/8-ihealth/", "title": "ihealth(8)", "description": "ipmiutil_health- show IPMI health"}
 {"id": 345447, "section": "8", "name": "ihpm", "url": "/docs/linux/man/8-ihpm/", "title": "ihpm(8)", "description": "ipmiutil_hpm – PICMG HPM.1 Upgrade Agent"}
 {"id": 345448, "section": "8", "name": "iipsrv", "url": "/docs/linux/man/8-iipsrv/", "title": "iipsrv(8)", "description": "IIPSRV – IIPImage Image Server"}
-{"id": 345449, "section": "8", "name": "ikiwiki-mass-rebuild", "url": "/docs/linux/man/8-ikiwiki-mass-rebuild/", "title": "ikiwiki-mass-rebuild(8)", "description": ""}
+{"id": 345449, "section": "8", "name": "ikiwiki-mass-rebuild", "url": "/docs/linux/man/8-ikiwiki-mass-rebuild/", "title": "ikiwiki-mass-rebuild(8)", "description": "ikiwiki-mass-rebuild – rebuild all ikiwiki wikis on a system"}
 {"id": 345450, "section": "8", "name": "ilan", "url": "/docs/linux/man/8-ilan/", "title": "ilan(8)", "description": "ipmiutil_lan – show and configure IPMI LAN parameters, users, and set up a PEF rule to send BMC LAN Alerts for OS Critical Stop log events"}
-{"id": 345451, "section": "8", "name": "ilmid", "url": "/docs/linux/man/8-ilmid/", "title": "ilmid(8)", "description": "ilmid – Integrated Local Management Interface Daemon"}
+{"id": 345451, "section": "8", "name": "ilmid", "url": "/docs/linux/man/8-ilmid/", "title": "ilmid(8)", "description": "linux-atm – preliminary manpage aread awrite enitune ilmid saaldump sonetdiag ttcp_atm zntune"}
 {"id": 345452, "section": "8", "name": "im-config", "url": "/docs/linux/man/8-im-config/", "title": "im-config(8)", "description": "im-config – set up input method framework configuration"}
 {"id": 345453, "section": "8", "name": "imgbase", "url": "/docs/linux/man/8-imgbase/", "title": "imgbase(8)", "description": "imgbase – tool to manage writeable filesystems on read-only base images"}
 {"id": 345454, "section": "8", "name": "imon", "url": "/docs/linux/man/8-imon/", "title": "imon(8)", "description": "imon – watch ISDN activities"}
@@ -50758,7 +50758,7 @@
 {"id": 345657, "section": "8", "name": "iptstate", "url": "/docs/linux/man/8-iptstate/", "title": "iptstate(8)", "description": ""}
 {"id": 345658, "section": "8", "name": "iptunnel", "url": "/docs/linux/man/8-iptunnel/", "title": "iptunnel(8)", "description": "iptunnel – Create and manage IP tunnels"}
 {"id": 345659, "section": "8", "name": "ipurge", "url": "/docs/linux/man/8-ipurge/", "title": "ipurge(8)", "description": "ipurge – delete mail from IMAP mailbox or partition based on age or size"}
-{"id": 345660, "section": "8", "name": "ipv6calc", "url": "/docs/linux/man/8-ipv6calc/", "title": "ipv6calc(8)", "description": "ipv6calc – format and calculate IPv6/IPv4/MAC"}
+{"id": 345660, "section": "8", "name": "ipv6calc", "url": "/docs/linux/man/8-ipv6calc/", "title": "ipv6calc(8)", "description": "ipv6calc – format, calculate, show information, filter IPv6/IPv4/MAC addresses"}
 {"id": 345661, "section": "8", "name": "ipv6loganon", "url": "/docs/linux/man/8-ipv6loganon/", "title": "ipv6loganon(8)", "description": "ipv6loganon – HTTP server log file anonymizer"}
 {"id": 345662, "section": "8", "name": "ipv6logconv", "url": "/docs/linux/man/8-ipv6logconv/", "title": "ipv6logconv(8)", "description": "ipv6logconv – HTTP server log file converter for statistics"}
 {"id": 345663, "section": "8", "name": "ipv6logstats", "url": "/docs/linux/man/8-ipv6logstats/", "title": "ipv6logstats(8)", "description": "ipv6logstats – Takes http log data from stdin and print a statistics table on output"}

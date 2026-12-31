@@ -7,54 +7,47 @@ url: "/docs/linux/man/8-ipv6logconv/"
 description: "ipv6logconv – HTTP server log file converter for statistics"
 ---
 
-<p>ipv6logconv &#8211; HTTP server log file converter for statistics</p>
-<h2>Synopsis</h2>
-<p>cat /var/log/httpd/access_log | <code>ipv6logconv</code> [<i>OPTIONS</i>]</p>
-<h2>Description</h2>
-<p>This program converts IPv4/IPv6 addresses in HTTP server log files </p>
-<p> The converted output can be used to create statistics with analog </p>
-<p> Takes data from stdin, proceed it to stdout</p>
-<h2>Options</h2>
+<p>ipv6logconv – HTTP server log file converter for statistics</p> <h2>SYNOPSIS</h2>
+<pre><code>cat /var/log/httpd/access_log | ipv6logconv [OPTIONS]</code></pre><h2>DESCRIPTION</h2>
+<p>This program converts IPv4/IPv6 addresses in HTTP server log files</p>
+<p>The converted output can be used to create statistics with analog</p>
+<p>Takes data from stdin, proceed it to stdout</p> <h2>OPTIONS</h2>
 <p>General options:</p>
-<dl>
-<dt><code>[-d|--debug </code><i>DEBUGVALUE</i><code>]</code></dt>
-<dd>debug value (bitwise like) can also be set by IPV6CALC_DEBUG environment value</dd>
-<dt><code>[-v|--version [-v [-v]]]</code></dt>
-<dd>version information (2 optional detail levels)</dd>
-<dt><code>[-v|--version -h]</code></dt>
-<dd>explanation of feature tokens</dd>
-<dt><code>[-V|--verbose]</code></dt>
-<dd>be more verbose</dd>
-<dt><code>[-h|--help|-?]</code></dt>
-<dd>this online help</dd></dl>
-<p> Performance options:</p>
-<dl>
-<dt><code>[-n|--nocache]</code></dt>
-<dd>disable caching</dd>
-<dt><code>[-c|--cachelimit </code><i>VALUE</i><code>]</code></dt>
-<dd>set cache limit; default: <code>20</code>, maximum: <code>200</code>.</dd></dl>
-<p> Output options:</p>
-<dl>
-<dt><code>[--out </code><i>OUTPUTTYPE</i><code>]</code></dt>
+<dl> 
+<dt><b>[-d|--debug </b><i>DEBUGVALUE</i><b>]</b></dt> 
+<dd>debug value (bitwise like) can also be set by IPV6CALC_DEBUG environment value</dd> 
+<dt><b>[-v|--version [-v [-v]]]</b></dt> 
+<dd>version information (2 optional detail levels)</dd> 
+<dt><b>[-v|--version -h]</b></dt> 
+<dd>explanation of feature tokens</dd> 
+<dt><b>[-V|--verbose]</b></dt> 
+<dd>be more verbose</dd> 
+<dt><b>[-h|--help|-?]</b></dt> 
+<dd>this online help</dd>
+</dl>
+<p>Performance options:</p>
+<dl> 
+<dt><b>[-n|--nocache]</b></dt> 
+<dd>disable caching</dd> 
+<dt><b>[-c|--cachelimit </b><i>VALUE</i><b>]</b></dt> 
+<dd>set cache limit; default: <b>20</b>, maximum: <b>200</b>.</dd>
+</dl>
+<p>Output options:</p>
+<dl> 
+<dt><b>[--out </b><i>OUTPUTTYPE</i><b>]</b></dt> 
 <dd>Specify output type:</dd>
-<dl>
-<dl>
-<dt><code>addrtype</code></dt>
-<dd>Address type</dd>
-<dt><code>ouitype</code></dt>
-<dd>OUI (IEEE) type</dd>
-<dt><code>ipv6addrtype</code></dt>
-<dd>IPv6 address type</dd>
-<dt><code>any</code></dt>
-<dd>any type</dd></dl>
-</dl>
-</dl>
-<h2>See Also</h2>
-<p><a href="/docs/linux/man/8-ipv6calc/">ipv6calc</a>(8)</p>
-<h2>Reporting Bugs</h2>
-<p>Report bugs to &lt;ipv6calc [at] lists.deepspace6.net&gt; or to the authors. </p>
-<p> Homepage: <a rel="nofollow" href="http://www.deepspace6.net/projects/ipv6calc.html">http://www.deepspace6.net/projects/ipv6calc.html</a></p>
-<h2>License</h2>
-<p>GPLv2</p>
-<h2>Authors</h2>
-<p>Peter Bieringer &lt;pb [at] bieringer.de&gt;</p>
+</dl> <dl> 
+<dt><b>addrtype</b></dt> 
+<dd>Address type</dd> 
+<dt><b>ouitype</b></dt> 
+<dd>OUI (IEEE) type</dd> 
+<dt><b>ipv6addrtype</b></dt> 
+<dd>IPv6 address type</dd> 
+<dt><b>any</b></dt> 
+<dd>any type</dd>
+</dl> <h2>SEE ALSO</h2>
+<p><a href="/docs/linux/man/8-ipv6calc/">ipv6calc</a>(8)</p> <h2>REPORTING BUGS</h2>
+<p>Report bugs via GitHub: <a href="https://github.com/pbiering/ipv6calc/issues"> <br/> https://github.com/pbiering/ipv6calc/issues</a></p>
+<p>Homepage: <a href="http://www.deepspace6.net/projects/ipv6calc.html">http://www.deepspace6.net/projects/ipv6calc.html</a></p> <h2>LICENSE</h2>
+<p>GPLv2</p> <h2>AUTHORS</h2>
+<p>Peter Bieringer &lt;pb@bieringer.de&gt;</p>

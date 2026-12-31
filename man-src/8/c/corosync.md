@@ -7,24 +7,20 @@ url: "/docs/linux/man/8-corosync/"
 description: "corosync – The Corosync Cluster Engine."
 ---
 
-<p>corosync &#8211; The Corosync Cluster Engine.</p>
-<h2>Synopsis</h2>
-<p><code>corosync [-f] [-p] [-r] [-v]</code></p>
-<h2>Description</h2>
-<p><code>corosync</code> Corosync provides clustering infracture such as membership, messaging and quorum.</p>
-<h2>Options</h2>
-<dl>
-<dt><code>-f</code></dt>
-<dd>Start application in foreground.</dd>
-<dt><code>-p</code></dt>
-<dd>Do not set process priority.</dd>
-<dt><code>-r</code></dt>
-<dd>Set round robin realtime scheduling (default).</dd>
-<dt><code>-t</code></dt>
-<dd>Test configuration and then exit.</dd>
-<dt><code>-v</code></dt>
-<dd>Display version and SVN revision of Corosync and exit.</dd></dl>
-<h2>See Also</h2>
-<p><code><a href="/docs/linux/man/8-corosync_overview/">corosync_overview</a></code>(8), <code><a href="/docs/linux/man/5-corosync-conf/">corosync.conf</a></code>(5), <code><a href="/docs/linux/man/8-cpg_overview/">cpg_overview</a></code>(8), <code><a href="/docs/linux/man/8-votequorum_overview/">votequorum_overview</a></code>(8), <code><a href="/docs/linux/man/8-sam_overview/">sam_overview</a></code>(8), <code><a href="/docs/linux/man/8-cmap_overview/">cmap_overview</a></code>(8), <code><a href="/docs/linux/man/8-quorum_overview/">quorum_overview</a></code>(8)</p>
-<h2>Author</h2>
+<p>corosync – The Corosync Cluster Engine.</p> <h2>SYNOPSIS</h2>
+<pre><code>corosync [-c config_file] [-f] [-t] [-v]</code></pre><h2>DESCRIPTION</h2>
+<p><b>corosync</b> Corosync provides clustering infrastructure such as membership, messaging and quorum.</p> <h2>OPTIONS</h2>
+<dl> 
+<dt><b>-c</b></dt> 
+<dd>This specifies the fully qualified path to the corosync configuration file. Also used as a base directory for uidgid files. <p>The default is /etc/corosync/corosync.conf.</p> </dd> 
+<dt><b>-l</b></dt> 
+<dd>This specifies the fully qualified path to the corosync pid lock file. <p>The default is /var/run/corosync.pid.</p> <p>WARNING: This option is not intended for running multiple Corosync instances. Use it only if you know what you are doing.</p> </dd> 
+<dt><b>-f</b></dt> 
+<dd>Start application in foreground.</dd> 
+<dt><b>-t</b></dt> 
+<dd>Test configuration and then exit.</dd> 
+<dt><b>-v</b></dt> 
+<dd>Display version, git revision, compiled features and available crypto and compression models and exit.  </dd>
+</dl> <h2>SEE ALSO</h2>
+<p><b>corosync_overview</b>(7), <b><a href="/docs/linux/man/5-corosync-conf/">corosync.conf</a></b>(5), <b>cpg_overview</b>(3), <b>votequorum_overview</b>(3), <b>sam_overview</b>(3), <b>cmap_overview</b>(3), <b>quorum_overview</b>(3)</p> <h2>AUTHOR</h2>
 <p>Angus Salkeld</p>

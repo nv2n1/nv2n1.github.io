@@ -4,29 +4,32 @@ name: "gfs2_jadd"
 section: "8"
 letter: "g"
 url: "/docs/linux/man/8-gfs2_jadd/"
-description: "gfs2_jadd – Add journals to a GFS2 filesystem"
+description: "gfs2_jadd – Add journals to a gfs2 filesystem"
 ---
 
-<p>gfs2_jadd &#8211; Add journals to a GFS2 filesystem</p>
-<h2>Synopsis</h2>
-<p><code>gfs2_jadd</code> [<i>OPTION</i>]&#8230; &lt;<i>DEVICE</i>|<i>MOINTPOINT</i>&gt;&#8230; </p>
-<h2>Description</h2>
-<p><i>gfs2_jadd</i> is used to add journals (and a few other per-node files) to a GFS2 filesystem. When this operation is complete, the journal index is updated so that machines mounting the filesystem at a later date will see the newly created journals in addition to the journals already there. Machines which are already running in the cluster are unaffected. You may only run <i>gfs2_jadd</i> on a mounted filesystem, addition of journals to unmounted filesystems is not supported. You only need to run <i>gfs2_jadd</i> on one node in the cluster. All the other nodes will see the expansion has occurred when required. You must be superuser to execute <i>gfs2_jadd</i>. The <i>gfs2_jadd</i> tool tries to prevent you from corrupting your filesystem by checking as many of the likely problems as it can. When growing a filesystem, only the last step of updating the journal index affects the currently mounted filesystem and so failure part way through the expansion process should leave your filesystem in its original state. </p>
-<h2>Options</h2>
-<dl>
-<dt><code>-c MegaBytes</code></dt>
-<dd>Initial size of each journal&#8217;s quota change file</dd>
-<dt><code>-D</code></dt>
-<dd>Print out debugging information about the filesystem layout.</dd>
-<dt><code>-h</code></dt>
-<dd>Prints out a short usage message and exits.</dd>
-<dt><code>-J size</code></dt>
-<dd>The size of the new journals in megabytes. The defaults to 32MB (the minimum size allowed is 8MB). If you want to add journals of different sizes to the filesystem, you&#8217;ll need to run gfs2_jadd once for each different size of journal.</dd>
-<dt><code>-j num</code></dt>
-<dd>The number of new journals to add.</dd>
-<dt><code>-q</code></dt>
-<dd>Be quiet. Don&#8217;t print anything.</dd>
-<dt><code>-V</code></dt>
-<dd>Version. Print version information, then exit.</dd></dl>
-<h2>See Also</h2>
-<p><a href="/docs/linux/man/8-mkfs-gfs2/">mkfs.gfs2</a>(8) <a href="/docs/linux/man/8-gfs2_grow/">gfs2_grow</a>(8) </p>
+<p>gfs2_jadd – Add journals to a gfs2 filesystem</p>
+ <h2>SYNOPSIS</h2>
+<pre><code>gfs2_jadd [options] &lt;device|mountpoint&gt; ...</code></pre><h2>DESCRIPTION</h2>
+<p><b>gfs2_jadd</b> is used to add journals (and a few other per-node files) to a gfs2 filesystem. When this operation is complete, the journal index is updated so that machines mounting the filesystem will see the newly created journals in addition to the existing journals. Machines which are already running in the cluster are unaffected.</p>
+<p><b>gfs2_jadd</b> must be run on a mounted filesystem. Adding journals to unmounted filesystems is not supported. <b>gfs2_jadd</b> need only be run on one node in the cluster; the added journals will be visible across the cluster.</p>
+<p><b>gfs2_jadd</b> must be run as root. <b>gfs2_jadd</b> only updates the journal index at the end of the process if no error conditions are encountered, otherwise the filesystem is left in its original state.</p>
+ <h2>OPTIONS</h2>
+<dl> 
+<dt><b>-c</b> <i>megabytes</i></dt> 
+<dd>Initial size of each journal's quota change file</dd> 
+<dt><b>-D</b></dt> 
+<dd>Print out debugging information about the filesystem layout.</dd> 
+<dt><b>-h</b></dt> 
+<dd>Prints out a short usage message and exits.</dd> 
+<dt><b>-J</b> <i>size</i></dt> 
+<dd>The size of the new journals in megabytes. The defaults to 32MB (the minimum size allowed is 8MB). If journals of different sizes are required, <b>gfs2_jadd</b> will need to be run once for each different size of journal.</dd> 
+<dt><b>-j</b> <i>number</i></dt> 
+<dd>The number of new journals to add.</dd> 
+<dt><b>-q</b></dt> 
+<dd>Be quiet. Don't print anything.</dd> 
+<dt><b>-V</b></dt> 
+<dd>Version. Print version information, then exit.  </dd>
+</dl> <h2>NOTES</h2>
+<p>The journals added by <b>gfs2_jadd</b> are not guaranteed to be laid out contiguously as they are with <b><a href="/docs/linux/man/8-mkfs-gfs2/">mkfs.gfs2</a>(8)</b>. Therefore it may be beneficial to performance to create the filesystem with the required number of journals instead of adding journals later.</p>
+ <h2>SEE ALSO</h2>
+<p><a href="/docs/linux/man/8-mkfs-gfs2/">mkfs.gfs2</a>(8) <a href="/docs/linux/man/8-gfs2_grow/">gfs2_grow</a>(8)</p>

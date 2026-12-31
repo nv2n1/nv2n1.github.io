@@ -7,19 +7,23 @@ url: "/docs/linux/man/8-gpsdctl/"
 description: "gpsdctl – tool for sending commands to gpsd over its control socket"
 ---
 
-<p>gpsdctl &#8211; tool for sending commands to gpsd over its control socket</p>
-<h2>Synopsis</h2>
-<dl>
-<dt> <code>gpdsctl</code> <i>action</i> <i>device</i></dt></dl>
-<h2>Description</h2>
-<dd>This is a tool for sending an instance of gpsd commands over its control socket to add or remove devices from the daemon&#8217;s device list. It is not intended to be called by users, but rather by the Linux hotplug system and similar facilities. </dd>
-<p> The action argument may be &quot;add&quot; or &quot;remove&quot;. If no daemon instance is running when an add is requested, this program will launch one. </p>
-<p> The &quot;device&quot; argument should be the pathname of a device. A device on the list will be opened to read sensor data whenever a client requests a watch. </p>
-<p> Two environment variables are interpreted. <code>GPSD_SOCKET</code> sets the location of the control socket. It defaults to /var/run/gpsd.sock if the effective user ID of this program is root, /tmp/gpsd.sock otherwise. </p>
-<p> <code>GPSD_OPTIONS</code> may be a list of options to be passed to gpsd when this tool launches it. It defaults to an empty string.</p>
-<h2>Return Values</h2>
-<p>1 if the action was unknown or the write to the control socket failed, 0 otherwise</p>
-<h2>See Also</h2>
-<p><code><a href="/docs/linux/man/8-gpsd/">gpsd</a></code>(8), <code><a href="/docs/linux/man/1-gpsctl/">gpsctl</a></code>(1), <code><a href="/docs/linux/man/1-gps/">gps</a></code>(1), <code><a href="/docs/linux/man/3-libgps/">libgps</a></code>(3), <code><a href="/docs/linux/man/3-libgpsd/">libgpsd</a></code>(3), <code><a href="/docs/linux/man/1-gpsprof/">gpsprof</a></code>(1), <code><a href="/docs/linux/man/1-gpsfake/">gpsfake</a></code>(1).</p>
-<h2>Author</h2>
-<p>Eric S. Raymond &lt;esr [at] thyrsus.com&gt;.</p>
+<p>gpsdctl – tool for sending commands to gpsd over its control socket</p> <h2>SYNOPSIS</h2>
+<pre><code>gpsdctl action device</code></pre><h2>OPTIONS</h2>
+<p><b>action</b></p>
+<p>may be <i>add</i> or <i>remove</i>. If no daemon instance is running when an <i>add</i> is requested, this program will launch one.</p>
+<p><b>device</b></p>
+<p>argument should be the pathname of a device. The device will be opened by <b>gpsd</b> to read sensor data.</p> <h2>DESCRIPTION</h2>
+<p>This is a tool for sending an instance of <b>gpsd</b> commands over its control socket to add or remove devices from the daemon’s device list. It is not intended to be called by users, but rather by the Linux hotplug system and similar facilities.</p> <h2>ENVIRONMENT</h2>
+<p>Two environment variables are interpreted.</p>
+<p><b>GPSD_SOCKET</b></p>
+<p>sets the location of the control socket. If the effective user ID of this program is root then it usually defaults to <i>/run/gpsd.sock</i>, although some systems may use the deprecated <i>/var/run/gpsd.sock</i> instead. Non-root users will use <i>/tmp/gpsd.sock</i>.</p>
+<p><b>GPSD_OPTIONS</b></p>
+<p>may be a list of options to be passed to gpsd when this tool launches it. It defaults to an empty string.</p> <h2>RETURN VALUES</h2>
+<p><b>0</b></p>
+<p>on success.</p>
+<p><b>1</b></p>
+<p>if the action was unknown or the write to the control socket failed,</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/8-gpsd/">gpsd</a></b>(8), <b><a href="/docs/linux/man/1-gpsctl/">gpsctl</a></b>(1), <b><a href="/docs/linux/man/1-gps/">gps</a></b>(1), <b><a href="/docs/linux/man/3-libgps/">libgps</a></b>(3), <b><a href="/docs/linux/man/3-libgpsmm/">libgpsmm</a></b>(3), <b><a href="/docs/linux/man/1-gpsprof/">gpsprof</a></b>(1), <b><a href="/docs/linux/man/1-gpsfake/">gpsfake</a></b>(1).</p> <h2>RESOURCES</h2>
+<p><b>Project web site:</b> <i></i> &lt;https://gpsd.io/&gt;</p> <h2>COPYING</h2>
+<p>This file is Copyright 2013 by the GPSD project <br/> SPDX-License-Identifier: BSD-2-clause</p> <h2>AUTHOR</h2>
+<p>Eric S. Raymond</p>
