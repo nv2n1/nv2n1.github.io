@@ -4,18 +4,16 @@ name: "xmrendertablefree"
 section: "3"
 letter: "x"
 url: "/docs/linux/man/3-xmrendertablefree/"
-description: "XmRenderTableFree — A render table function that recovers memory"
+description: "XmRenderTableFree – A render table function that recovers memory \"XmRenderTableFree\""
 ---
 
-<p><code>XmRenderTableFree</code> &#8212; A render table function that recovers memory</p>
-<h2>Synopsis</h2>
-<pre>#include &lt;Xm/Xm.h&gt;
-<code>void XmRenderTableFree</code>(
-<code>XmRenderTable table</code>);</pre>
-<h2>Description</h2>
-<p><code>XmRenderTableFree</code> frees the memory associated with the specified render <i>table</i>.</p>
-<dl COMPACT>
-<dt><i>table</i></dt>
-<dd>Specifies the table to be freed.</dd></dl>
-<h2>Related</h2>
-<p><code><a href="/docs/linux/man/3-xmrendition/">XmRendition</a></code>(3).</p>
+<p><b>XmRenderTableFree</b> – A render table function that recovers memory &quot;XmRenderTableFree&quot;</p> <h2>SYNOPSIS</h2>
+<pre><code>#include &lt;Xm/Xm.h&gt;
+void XmRenderTableFree(
+XmRenderTable table);</code></pre><h2>DESCRIPTION</h2>
+<p><b>XmRenderTableFree</b> frees the memory associated with the specified render <i>table</i>.</p>
+<dl> 
+<dt><i>table</i></dt> 
+<dd>Specifies the table to be freed.</dd>
+</dl> <h2>RELATED</h2>
+<p><b><a href="/docs/linux/man/3-xmrendition/">XmRendition</a></b>(3).</p>

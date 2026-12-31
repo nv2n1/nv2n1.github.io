@@ -4,1496 +4,204 @@ name: "xmlabelgadget"
 section: "3"
 letter: "x"
 url: "/docs/linux/man/3-xmlabelgadget/"
-description: "XmLabelGadget — The LabelGadget widget class"
+description: "XmLabelGadget – The LabelGadget widget class \"XmLabelGadget\" \"widget class\" \"LabelGadget\""
 ---
 
-<p><code>XmLabelGadget</code> &#8212; The LabelGadget widget class</p>
-<h2>Synopsis</h2>
-<pre>#include &lt;Xm/LabelG.h&gt;</pre>
-<h2>Description</h2>
-<p>LabelGadget is an instantiable widget and is also used as a superclass for other button gadgets, such as PushButtonGadget and ToggleButtonGadget. </p>
-<p> LabelGadget can contain either text or a pixmap. LabelGadget text is a compound string. Refer to the <i>Motif Programmer&#8217;s</i> Guide for more information on compound strings. The text can be multilingual, multiline, and/or multifont. When a LabelGadget is insensitive, its text is stippled, or the user-supplied insensitive pixmap is displayed. </p>
-<p> LabelGadget supports both accelerators and mnemonics primarily for use in LabelGadget subclass widgets that are contained in menus. Mnemonics are available in a menu system when the button is visible. Accelerators in a menu system are accessible even when the button is not visible. The LabelGadget displays the mnemonic by underlining the first matching character in the text string. The accelerator is displayed as a text string adjacent to the label text or pixmap, depending on the layout direction. </p>
-<p> LabelGadget consists of many margin fields surrounding the text or pixmap. These margin fields are resources that may be set by the user, but LabelGadget subclasses and Manager parents also modify some of these fields. They tend to modify the <code>XmNmarginLeft</code>, <code>XmNmarginRight</code>, <code>XmNmarginTop</code>, and <code>XmNmarginBottom</code> resources and leave the <code>XmNmarginWidth</code> and <code>XmNmarginHeight</code> resources as set by the application. </p>
-<p> LabelGadget takes into account <code>XmNshadowThickness</code> in determining its layout but does not draw the shadow. That is, if <code>XmNshadowThickness</code> is greater than 0 (zero), LabelGadget leaves space for the shadow, but the shadow does not appear. </p>
-<p> In a LabelGadget, <code>XmNtraversalOn</code> and <code>XmNhighlightOnEnter</code> are forced to False inside Popup menu panes, Pulldown menu panes, and OptionMenus. Otherwise these resources default to False. </p>
-<p> LabelGadget uses the <code>XmQTmenuSystem</code> and <code>XmQTspecifyRenderTable</code> traits, and holds the <code>XmQTaccessTextual</code>, <code>XmQTcareParentVisual</code>, <code>XmQTmenuSavvy</code>, and <code>XmQTtransfer</code> traits.</p>
-<h3>Data Transfer Behavior</h3>
-<p>LabelGadget and it subclasses, except when used in a menu system, support dragging of the label contents from the LabelGadget. However, the label contents are draggable only if the <code>XmNenableUnselectableDrag</code> resource of <code>XmDisplay</code> is set to True. </p>
-<p> As a source of data, LabelGadget and its subclasses support the following targets and associated conversions of data to these targets:</p>
-<dl COMPACT>
-<dt><i>locale</i></dt>
-<dd>If the <i>locale</i> target matches the widget&#8217;s locale, the widget transfers <code>XmNlabelString</code> in the encoding of the locale. This target is supported only when <code>XmNlabelType</code> is <code>XmSTRING</code> or <code>XmPIXMAP_AND_STRING</code>.</dd>
-<dt><code>COMPOUND_TEXT</code></dt>
-<dd>The widget transfers <code>XmNlabelString</code> as type <code>COMPOUND_TEXT</code>. This target is supported only when <code>XmNlabelType</code> is <code>XmSTRING</code> or <code>XmPIXMAP_AND_STRING.</dd>
-<dt>UTF8_STRING</code></dt>
-<dd>The widget transfers <code>XmNlabelString</code> as type <code>UTF8_STRING</code>. This target is supported only when <code>XmNlabelType</code> is <code>XmSTRING</code> of <code>XmPIXMAP_AND_STRING</code>.</dd>
-<dt><code>PIXMAP</code></dt>
-<dd>The widget transfers <code>XmNlabelPixmap</code> as type <code>DRAWABLE</code>. This target is supported when <code>XmNlabelType</code> is <code>XmPIXMAP</code> or <code>XmPIXMAP_AND_STRING</code>.</dd>
-<dt><code>STRING</code></dt>
-<dd>The widget transfers <code>XmNlabelString</code> as type <code>STRING</code>. This target is supported when <code>XmNlabelType</code> is <code>XmSTRING</code> or <code>XmPIXMAP_AND_STRING</code>.</dd>
-<dt><code>TEXT</code></dt>
-<dd>If <code>XmNlabelString</code> is fully convertible to the encoding of the locale, the widget transfers <code>XmNlabelString</code> in the encoding of the locale. Otherwise, the widget transfers <code>XmNlabelString</code> as type <code>COMPOUND_TEXT</code>. This target is supported when <code>XmNlabelType</code> is <code>XmSTRING</code> or <code>XmPIXMAP_AND_STRING</code>.</dd>
-<dt><code>_MOTIF_CLIPBOARD_TARGETS</code></dt>
-<dd>The widget transfers, as type <code>ATOM</code>, a list of the targets it supports for the <code>CLIPBOARD</code> selection. When <code>XmNlabelType</code> is <code>XmSTRING</code> or <code>XmPIXMAP_AND_STRING</code>, these include the following targets:</dd>
-<dl COMPACT>
-<dl COMPACT>
-<dt> &bull;</dt>
-<dd><code>_MOTIF_COMPOUND_STRING</code></dd>
-<dt> &bull;</dt>
-<dd><code>COMPOUND_TEXT</code></dd>
-<dt> &bull;</dt>
-<dd><code>UTF8_STRING</code></dd>
-<dt> &bull;</dt>
-<dd>The encoding of the locale, if <code>XmNlabelString</code> is fully convertible to the encoding of the locale</dd>
-<dt> &bull;</dt>
-<dd><code>STRING</code>, if <code>XmNlabelString</code> is fully convertible to <code>STRING</code></dd></dl>
+<p><b>XmLabelGadget</b> – The LabelGadget widget class &quot;XmLabelGadget&quot; &quot;widget class&quot; &quot;LabelGadget&quot;</p> <h2>SYNOPSIS</h2>
+<pre><code>#include &lt;Xm/LabelG.h&gt;</code></pre><h2>DESCRIPTION</h2>
+<p>LabelGadget is an instantiable widget and is also used as a superclass for other button gadgets, such as PushButtonGadget and ToggleButtonGadget.</p>
+<p>LabelGadget can contain either text or a pixmap. LabelGadget text is a compound string. Refer to the <i>Motif Programmer's</i> Guide for more information on compound strings. The text can be multilingual, multiline, and/or multifont. When a LabelGadget is insensitive, its text is stippled, or the user-supplied insensitive pixmap is displayed.</p>
+<p>LabelGadget supports both accelerators and mnemonics primarily for use in LabelGadget subclass widgets that are contained in menus. Mnemonics are available in a menu system when the button is visible. Accelerators in a menu system are accessible even when the button is not visible. The LabelGadget displays the mnemonic by underlining the first matching character in the text string. The accelerator is displayed as a text string adjacent to the label text or pixmap, depending on the layout direction.</p>
+<p>LabelGadget consists of many margin fields surrounding the text or pixmap. These margin fields are resources that may be set by the user, but LabelGadget subclasses and Manager parents also modify some of these fields. They tend to modify the <b>XmNmarginLeft</b>, <b>XmNmarginRight</b>, <b>XmNmarginTop</b>, and <b>XmNmarginBottom</b> resources and leave the <b>XmNmarginWidth</b> and <b>XmNmarginHeight</b> resources as set by the application.</p>
+<p>LabelGadget takes into account <b>XmNshadowThickness</b> in determining its layout but does not draw the shadow. That is, if <b>XmNshadowThickness</b> is greater than 0 (zero), LabelGadget leaves space for the shadow, but the shadow does not appear.</p>
+<p>In a LabelGadget, <b>XmNtraversalOn</b> and <b>XmNhighlightOnEnter</b> are forced to False inside Popup menu panes, Pulldown menu panes, and OptionMenus. Otherwise these resources default to False.</p>
+<p>LabelGadget uses the <b>XmQTmenuSystem</b> and <b>XmQTspecifyRenderTable</b> traits, and holds the <b>XmQTaccessTextual</b>, <b>XmQTcareParentVisual</b>, <b>XmQTmenuSavvy</b>, and <b>XmQTtransfer</b> traits.</p> <h3>Data Transfer Behavior</h3>
+<p>LabelGadget and it subclasses, except when used in a menu system, support dragging of the label contents from the LabelGadget. However, the label contents are draggable only if the <b>XmNenableUnselectableDrag</b> resource of <b>XmDisplay</b> is set to True.</p>
+<p>As a source of data, LabelGadget and its subclasses support the following targets and associated conversions of data to these targets:</p>
+<dl> 
+<dt><i>locale</i></dt> 
+<dd>If the <i>locale</i> target matches the widget's locale, the widget transfers <b>XmNlabelString</b> in the encoding of the locale. This target is supported only when <b>XmNlabelType</b> is <b>XmSTRING</b> or <b>XmPIXMAP_AND_STRING</b>.</dd> 
+<dt><b>COMPOUND_TEXT</b></dt> 
+<dd>The widget transfers <b>XmNlabelString</b> as type <b>COMPOUND_TEXT</b>. This target is supported only when <b>XmNlabelType</b> is <b>XmSTRING</b> or <b>XmPIXMAP_AND_STRING.</b></dd> 
+<dt><b>UTF8_STRING</b></dt> 
+<dd>The widget transfers <b>XmNlabelString</b> as type <b>UTF8_STRING</b>. This target is supported only when <b>XmNlabelType</b> is <b>XmSTRING</b> of <b>XmPIXMAP_AND_STRING</b>.</dd> 
+<dt><b>PIXMAP</b></dt> 
+<dd>The widget transfers <b>XmNlabelPixmap</b> as type <b>DRAWABLE</b>. This target is supported when <b>XmNlabelType</b> is <b>XmPIXMAP</b> or <b>XmPIXMAP_AND_STRING</b>.</dd> 
+<dt><b>STRING</b></dt> 
+<dd>The widget transfers <b>XmNlabelString</b> as type <b>STRING</b>. This target is supported when <b>XmNlabelType</b> is <b>XmSTRING</b> or <b>XmPIXMAP_AND_STRING</b>.</dd> 
+<dt><b>TEXT</b></dt> 
+<dd>If <b>XmNlabelString</b> is fully convertible to the encoding of the locale, the widget transfers <b>XmNlabelString</b> in the encoding of the locale. Otherwise, the widget transfers <b>XmNlabelString</b> as type <b>COMPOUND_TEXT</b>. This target is supported when <b>XmNlabelType</b> is <b>XmSTRING</b> or <b>XmPIXMAP_AND_STRING</b>.</dd> 
+<dt><b>_MOTIF_CLIPBOARD_TARGETS</b></dt> 
+<dd>The widget transfers, as type <b>ATOM</b>, a list of the targets it supports for the <b>CLIPBOARD</b> selection. When <b>XmNlabelType</b> is <b>XmSTRING</b> or <b>XmPIXMAP_AND_STRING</b>, these include the following targets:</dd>
+</dl> <dl> 
+<dt> •</dt> 
+<dd><b>_MOTIF_COMPOUND_STRING</b></dd> 
+<dt> •</dt> 
+<dd><b>COMPOUND_TEXT</b></dd> 
+<dt> •</dt> 
+<dd><b>UTF8_STRING</b></dd> 
+<dt> •</dt> 
+<dd>The encoding of the locale, if <b>XmNlabelString</b> is fully convertible to the encoding of the locale</dd> 
+<dt> •</dt> 
+<dd><b>STRING</b>, if <b>XmNlabelString</b> is fully convertible to <b>STRING</b></dd>
+</dl> <dl> 
+ 
+<dd>When <b>XmNlabelType</b> is <b>XmPIXMAP</b> or <b>XmPIXMAP_AND_STRING</b>, the targets include <b>PIXMAP</b>.</dd> 
+<dt><b>_MOTIF_COMPOUND_STRING</b></dt> 
+<dd>The widget transfers <b>XmNlabelString</b> as a compound string in Byte Stream format. This target is supported when <b>XmNlabelType</b> is <b>XmSTRING</b> or <b>XmPIXMAP_AND_STRING</b>.</dd> 
+<dt><b>_MOTIF_EXPORT_TARGETS</b></dt> 
+<dd>The widget transfers, as type <b>ATOM</b>, a list of the targets to be used as the value of the DragContext's <b>XmNexportTargets</b> in a drag-and-drop transfer. When <b>XmNlabelType</b> is <b>XmSTRING</b> or <b>XmPIXMAP_AND_STRING</b>, these include <b>_MOTIF_COMPOUND_STRING</b>, <b>COMPOUND_TEXT</b>, <b>UTF8_STRING</b>, the encoding of the locale, <b>STRING</b>, <b>TEXT</b>, <b>BACKGROUND</b>, and <b>FOREGROUND</b>. When <b>XmNlabelType</b> is <b>XmPIXMAP</b> or <b>XmPIXMAP_AND_STRING</b>, these include <b>PIXMAP</b>, <b>BACKGROUND</b>, and <b>FOREGROUND</b>.</dd>
 </dl>
-<dd>When <code>XmNlabelType</code> is <code>XmPIXMAP</code> or <code>XmPIXMAP_AND_STRING</code>, the targets include <code>PIXMAP</code>.</dd>
-<dt><code>_MOTIF_COMPOUND_STRING</code></dt>
-<dd>The widget transfers <code>XmNlabelString</code> as a compound string in Byte Stream format. This target is supported when <code>XmNlabelType</code> is <code>XmSTRING</code> or <code>XmPIXMAP_AND_STRING</code>.</dd>
-<dt><code>_MOTIF_EXPORT_TARGETS</code></dt>
-<dd>The widget transfers, as type <code>ATOM</code>, a list of the targets to be used as the value of the DragContext&#8217;s <code>XmNexportTargets</code> in a drag-and-drop transfer. When <code>XmNlabelType</code> is <code>XmSTRING</code> or <code>XmPIXMAP_AND_STRING</code>, these include <code>_MOTIF_COMPOUND_STRING</code>, <code>COMPOUND_TEXT</code>, <code>UTF8_STRING</code>, the encoding of the locale, <code>STRING</code>, <code>TEXT</code>, <code>BACKGROUND</code>, and <code>FOREGROUND</code>. When <code>XmNlabelType</code> is <code>XmPIXMAP</code> or <code>XmPIXMAP_AND_STRING</code>, these include <code>PIXMAP</code>, <code>BACKGROUND</code>, and <code>FOREGROUND</code>.</dd></dl>
-<p> As a source of data, LabelGadget also supports the following standard Motif targets:</p>
-<dl COMPACT>
-<dt><code>BACKGROUND</code></dt>
-<dd>The widget transfers the parent&#8217;s <code>XmNbackground</code> as type <code>PIXEL</code>.</dd>
-<dt><code>CLASS</code></dt>
-<dd>The widget finds the first shell in the widget hierarchy that has a <code>WM_CLASS</code> property and transfers the contents as text in the current locale.</dd>
-<dt><code>CLIENT_WINDOW</code></dt>
-<dd>The widget finds the first shell in the widget hierarchy and transfers its window as type <code>WINDOW</code>.</dd>
-<dt><code>COLORMAP</code></dt>
-<dd>The widget transfers the parent&#8217;s <code>XmNcolormap</code> as type <code>COLORMAP</code>.</dd>
-<dt><code>FOREGROUND</code></dt>
-<dd>The widget transfers the parent&#8217;s <code>XmNforeground</code> as type <code>PIXEL</code>.</dd>
-<dt><code>NAME</code></dt>
-<dd>The widget finds the first shell in the widget hierarchy that has a <code>WM_NAME</code> property and transfers the contents as text in the current locale.</dd>
-<dt><code>TARGETS</code></dt>
-<dd>The widget transfers, as type <code>ATOM</code>, a list of the targets it supports. These include the standard targets in this list. When <code>XmNlabelType</code> is <code>XmSTRING</code> or <code>XmPIXMAP_AND_STRING</code>, these also include <code>_MOTIF_COMPOUND_STRING</code>, <code>COMPOUND_TEXT</code>, <code>UTF8_STRING</code>, the encoding of the locale, <code>STRING</code>, and <code>TEXT</code>. When <code>XmNlabelType</code> is <code>XmPIXMAP</code> or <code>XmPIXMAP_AND_STRING</code>, these also include <code>PIXMAP</code>.</dd>
-<dt><code>TIMESTAMP</code></dt>
-<dd>The widget transfers the timestamp used to acquire the selection as type <code>INTEGER</code>.</dd>
-<dt><code>_MOTIF_RENDER_TABLE</code></dt>
-<dd>The widget transfers <code>XmNrenderTable</code> if it exists, or else the default text render table, as type <code>STRING</code>.</dd>
-<dt><code>_MOTIF_ENCODING_REGISTRY</code></dt>
-<dd>The widget transfers its encoding registry as type <code>STRING</code>. The value is a list of NULL separated items in the form of tag encoding pairs. This target symbolizes the transfer target for the Motif Segment Encoding Registry. Widgets and applications can use this Registry to register text encoding formats for specified render table tags. Applications access this Registry by calling <code>XmRegisterSegmentEncoding</code> and <code>XmMapSegmentEncoding</code>.</dd></dl>
-<h3>Classes</h3>
-<p>LabelGadget inherits behavior, resources, and traits from <code>Object</code>, <code>RectObj</code> and <code>XmGadget</code>. </p>
-<p> The class pointer is <code>xmLabelGadgetClass</code>. </p>
-<p> The class name is <code>XmLabelGadget</code>.</p>
-<h3>New Resources</h3>
-<p>The following table defines a set of widget resources used by the programmer to specify data. The programmer can also set the resource values for the inherited classes to set attributes for this widget. To reference a resource by name or by class in a <code>.Xdefaults</code> file, remove the <code>XmN</code> or <code>XmC</code> prefix and use the remaining letters. To specify one of the defined values for a resource in a <code>.Xdefaults</code> file, remove the <code>Xm</code> prefix and use the remaining letters (in either lowercase or uppercase, but include any underscores between words). The codes in the access column indicate if the given resource can be set at creation time (C), set by using <code>XtSetValues</code> (S), retrieved by using <code>XtGetValues</code> (G), or is not applicable (N/A). </p>
-<table BORDER>
-<tr>
-<td>
-<table>
-<tr VALIGN=top>
-<td ALIGN=center COLSPAN=5><code>XmLabelGadget Resource Set</code>
-</td>
-</tr>
-<tr VALIGN=top>
-<td><code>Name</code></td>
-<td><code>Class</code></td>
-<td><code>Type</code></td>
-<td><code>Default</code></td>
-<td><code>Access</code>
-</td>
-</tr>
-<tr VALIGN=top>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-</tr>
-<tr VALIGN=top>
-<td>XmNaccelerator</td>
-<td>XmCAccelerator</td>
-<td>String</td>
-<td>NULL</td>
-<td>CSG
-</td>
-</tr>
-<tr VALIGN=top>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-</tr>
-<tr VALIGN=top>
-<td>XmNacceleratorText</td>
-<td>XmCAcceleratorText</td>
-<td>XmString</td>
-<td>NULL</td>
-<td>CSG
-</td>
-</tr>
-<tr VALIGN=top>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-</tr>
-<tr VALIGN=top>
-<td>XmNalignment</td>
-<td>XmCAlignment</td>
-<td>unsigned char</td>
-<td>dynamic</td>
-<td>CSG
-</td>
-</tr>
-<tr VALIGN=top>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-</tr>
-<tr VALIGN=top>
-<td>XmNfontList</td>
-<td>XmCFontList</td>
-<td>XmFontList</td>
-<td>dynamic</td>
-<td>CSG
-</td>
-</tr>
-<tr VALIGN=top>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-</tr>
-<tr VALIGN=top>
-<td>XmNlabelInsensitivePixmap</td>
-<td>XmCLabelInsensitivePixmap</td>
-<td>Pixmap</td>
-<td>XmUNSPECIFIED_PIXMAP</td>
-<td>CSG
-</td>
-</tr>
-<tr VALIGN=top>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-</tr>
-<tr VALIGN=top>
-<td>XmNlabelPixmap</td>
-<td>XmCLabelPixmap</td>
-<td>Pixmap</td>
-<td>XmUNSPECIFIED_PIXMAP</td>
-<td>CSG
-</td>
-</tr>
-<tr VALIGN=top>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-</tr>
-<tr VALIGN=top>
-<td>XmNlabelString</td>
-<td>XmCXmString</td>
-<td>XmString</td>
-<td>dynamic</td>
-<td>CSG
-</td>
-</tr>
-<tr VALIGN=top>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-</tr>
-<tr VALIGN=top>
-<td>XmNlabelType</td>
-<td>XmCLabelType</td>
-<td>unsigned char</td>
-<td>XmSTRING</td>
-<td>CSG
-</td>
-</tr>
-<tr VALIGN=top>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-</tr>
-<tr VALIGN=top>
-<td>XmNmarginBottom</td>
-<td>XmCMarginBottom</td>
-<td>Dimension</td>
-<td>0</td>
-<td>CSG
-</td>
-</tr>
-<tr VALIGN=top>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-</tr>
-<tr VALIGN=top>
-<td>XmNmarginHeight</td>
-<td>XmCMarginHeight</td>
-<td>Dimension</td>
-<td>2</td>
-<td>CSG
-</td>
-</tr>
-<tr VALIGN=top>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-</tr>
-<tr VALIGN=top>
-<td>XmNmarginLeft</td>
-<td>XmCMarginLeft</td>
-<td>Dimension</td>
-<td>0</td>
-<td>CSG
-</td>
-</tr>
-<tr VALIGN=top>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-</tr>
-<tr VALIGN=top>
-<td>XmNmarginRight</td>
-<td>XmCMarginRight</td>
-<td>Dimension</td>
-<td>0</td>
-<td>CSG
-</td>
-</tr>
-<tr VALIGN=top>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-</tr>
-<tr VALIGN=top>
-<td>XmNmarginTop</td>
-<td>XmCMarginTop</td>
-<td>Dimension</td>
-<td>0</td>
-<td>CSG
-</td>
-</tr>
-<tr VALIGN=top>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-</tr>
-<tr VALIGN=top>
-<td>XmNmarginWidth</td>
-<td>XmCMarginWidth</td>
-<td>Dimension</td>
-<td>2</td>
-<td>CSG
-</td>
-</tr>
-<tr VALIGN=top>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-</tr>
-<tr VALIGN=top>
-<td>XmNmnemonic</td>
-<td>XmCMnemonic</td>
-<td>KeySym</td>
-<td>NULL</td>
-<td>CSG
-</td>
-</tr>
-<tr VALIGN=top>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-</tr>
-<tr VALIGN=top>
-<td>XmNmnemonicCharSet</td>
-<td>XmCMnemonicCharSet</td>
-<td>String</td>
-<td>dynamic</td>
-<td>CSG
-</td>
-</tr>
-<tr VALIGN=top>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-</tr>
-<tr VALIGN=top>
-<td>XmNpixmapPlacement</td>
-<td>XmCPixmapPlacement</td>
-<td>unsigned int</td>
-<td>XmPIXMAP_LEFT</td>
-<td>CSG
-</td>
-</tr>
-<tr VALIGN=top>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-</tr>
-<tr VALIGN=top>
-<td>XmNpixmapTextPadding</td>
-<td>XmCSpace</td>
-<td>Dimension</td>
-<td>2</td>
-<td>CSG
-</td>
-</tr>
-<tr VALIGN=top>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-</tr>
-<tr VALIGN=top>
-<td>XmNrecomputeSize</td>
-<td>XmCRecomputeSize</td>
-<td>Boolean</td>
-<td>True</td>
-<td>CSG
-</td>
-</tr>
-<tr VALIGN=top>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-</tr>
-<tr VALIGN=top>
-<td>XmNrenderTable</td>
-<td>XmCRenderTable</td>
-<td>XmRenderTable</td>
-<td>dynamic</td>
-<td>CSG
-</td>
-</tr>
-<tr VALIGN=top>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-</tr>
-<tr VALIGN=top>
-<td>XmNstringDirection</td>
-<td>XmCStringDirection</td>
-<td>XmStringDirection</td>
-<td>dynamic</td>
-<td>CSG
-</td>
-</tr>
-<tr VALIGN=top>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-</tr>
+<p>As a source of data, LabelGadget also supports the following standard Motif targets:</p>
+<dl> 
+<dt><b>BACKGROUND</b></dt> 
+<dd>The widget transfers the parent's <b>XmNbackground</b> as type <b>PIXEL</b>.</dd> 
+<dt><b>CLASS</b></dt> 
+<dd>The widget finds the first shell in the widget hierarchy that has a <b>WM_CLASS</b> property and transfers the contents as text in the current locale.</dd> 
+<dt><b>CLIENT_WINDOW</b></dt> 
+<dd>The widget finds the first shell in the widget hierarchy and transfers its window as type <b>WINDOW</b>.</dd> 
+<dt><b>COLORMAP</b></dt> 
+<dd>The widget transfers the parent's <b>XmNcolormap</b> as type <b>COLORMAP</b>.</dd> 
+<dt><b>FOREGROUND</b></dt> 
+<dd>The widget transfers the parent's <b>XmNforeground</b> as type <b>PIXEL</b>.</dd> 
+<dt><b>NAME</b></dt> 
+<dd>The widget finds the first shell in the widget hierarchy that has a <b>WM_NAME</b> property and transfers the contents as text in the current locale.</dd> 
+<dt><b>TARGETS</b></dt> 
+<dd>The widget transfers, as type <b>ATOM</b>, a list of the targets it supports. These include the standard targets in this list. When <b>XmNlabelType</b> is <b>XmSTRING</b> or <b>XmPIXMAP_AND_STRING</b>, these also include <b>_MOTIF_COMPOUND_STRING</b>, <b>COMPOUND_TEXT</b>, <b>UTF8_STRING</b>, the encoding of the locale, <b>STRING</b>, and <b>TEXT</b>. When <b>XmNlabelType</b> is <b>XmPIXMAP</b> or <b>XmPIXMAP_AND_STRING</b>, these also include <b>PIXMAP</b>.</dd> 
+<dt><b>TIMESTAMP</b></dt> 
+<dd>The widget transfers the timestamp used to acquire the selection as type <b>INTEGER</b>.</dd> 
+<dt><b>_MOTIF_RENDER_TABLE</b></dt> 
+<dd>The widget transfers <b>XmNrenderTable</b> if it exists, or else the default text render table, as type <b>STRING</b>.</dd> 
+<dt><b>_MOTIF_ENCODING_REGISTRY</b></dt> 
+<dd>The widget transfers its encoding registry as type <b>STRING</b>. The value is a list of NULL separated items in the form of tag encoding pairs. This target symbolizes the transfer target for the Motif Segment Encoding Registry. Widgets and applications can use this Registry to register text encoding formats for specified render table tags. Applications access this Registry by calling <b>XmRegisterSegmentEncoding</b> and <b>XmMapSegmentEncoding</b>.</dd>
+</dl> <h3>Classes</h3>
+<p>LabelGadget inherits behavior, resources, and traits from <b>Object</b>, <b>RectObj</b> and <b>XmGadget</b>.</p>
+<p>The class pointer is <b>xmLabelGadgetClass</b>.</p>
+<p>The class name is <b>XmLabelGadget</b>.</p> <h3>New Resources</h3>
+<p>The following table defines a set of widget resources used by the programmer to specify data. The programmer can also set the resource values for the inherited classes to set attributes for this widget. To reference a resource by name or by class in a <b>.Xdefaults</b> file, remove the <b>XmN</b> or <b>XmC</b> prefix and use the remaining letters. To specify one of the defined values for a resource in a <b>.Xdefaults</b> file, remove the <b>Xm</b> prefix and use the remaining letters (in either lowercase or uppercase, but include any underscores between words). The codes in the access column indicate if the given resource can be set at creation time (C), set by using <b>XtSetValues</b> (S), retrieved by using <b>XtGetValues</b> (G), or is not applicable (N/A).</p>
+
+<table style="border-style: solid;"> <tr> <td colspan="5" style="text-align: center;"><b>XmLabelGadget Resource Set</b></td> </tr> <tr> <td style="border-right-style: solid;"><b>Name</b></td> <td style="border-right-style: solid;"><b>Class</b></td> <td style="border-right-style: solid;"><b>Type</b></td> <td style="border-right-style: solid;"><b>Default</b></td> <td><b>Access</b></td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNaccelerator</td> <td style="border-right-style: solid;">XmCAccelerator</td> <td style="border-right-style: solid;">String</td> <td style="border-right-style: solid;">NULL</td> <td>CSG</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNacceleratorText</td> <td style="border-right-style: solid;">XmCAcceleratorText</td> <td style="border-right-style: solid;">XmString</td> <td style="border-right-style: solid;">NULL</td> <td>CSG</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNalignment</td> <td style="border-right-style: solid;">XmCAlignment</td> <td style="border-right-style: solid;">unsigned char</td> <td style="border-right-style: solid;">dynamic</td> <td>CSG</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNfontList</td> <td style="border-right-style: solid;">XmCFontList</td> <td style="border-right-style: solid;">XmFontList</td> <td style="border-right-style: solid;">dynamic</td> <td>CSG</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNlabelInsensitivePixmap</td> <td style="border-right-style: solid;">XmCLabelInsensitivePixmap</td> <td style="border-right-style: solid;">Pixmap</td> <td style="border-right-style: solid;">XmUNSPECIFIED_PIXMAP</td> <td>CSG</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNlabelPixmap</td> <td style="border-right-style: solid;">XmCLabelPixmap</td> <td style="border-right-style: solid;">Pixmap</td> <td style="border-right-style: solid;">XmUNSPECIFIED_PIXMAP</td> <td>CSG</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNlabelString</td> <td style="border-right-style: solid;">XmCXmString</td> <td style="border-right-style: solid;">XmString</td> <td style="border-right-style: solid;">dynamic</td> <td>CSG</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNlabelType</td> <td style="border-right-style: solid;">XmCLabelType</td> <td style="border-right-style: solid;">unsigned char</td> <td style="border-right-style: solid;">XmSTRING</td> <td>CSG</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNmarginBottom</td> <td style="border-right-style: solid;">XmCMarginBottom</td> <td style="border-right-style: solid;">Dimension</td> <td style="border-right-style: solid;">0</td> <td>CSG</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNmarginHeight</td> <td style="border-right-style: solid;">XmCMarginHeight</td> <td style="border-right-style: solid;">Dimension</td> <td style="border-right-style: solid;">2</td> <td>CSG</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNmarginLeft</td> <td style="border-right-style: solid;">XmCMarginLeft</td> <td style="border-right-style: solid;">Dimension</td> <td style="border-right-style: solid;">0</td> <td>CSG</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNmarginRight</td> <td style="border-right-style: solid;">XmCMarginRight</td> <td style="border-right-style: solid;">Dimension</td> <td style="border-right-style: solid;">0</td> <td>CSG</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNmarginTop</td> <td style="border-right-style: solid;">XmCMarginTop</td> <td style="border-right-style: solid;">Dimension</td> <td style="border-right-style: solid;">0</td> <td>CSG</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNmarginWidth</td> <td style="border-right-style: solid;">XmCMarginWidth</td> <td style="border-right-style: solid;">Dimension</td> <td style="border-right-style: solid;">2</td> <td>CSG</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNmnemonic</td> <td style="border-right-style: solid;">XmCMnemonic</td> <td style="border-right-style: solid;">KeySym</td> <td style="border-right-style: solid;">NULL</td> <td>CSG</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNmnemonicCharSet</td> <td style="border-right-style: solid;">XmCMnemonicCharSet</td> <td style="border-right-style: solid;">String</td> <td style="border-right-style: solid;">dynamic</td> <td>CSG</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNpixmapPlacement</td> <td style="border-right-style: solid;">XmCPixmapPlacement</td> <td style="border-right-style: solid;">unsigned int</td> <td style="border-right-style: solid;">XmPIXMAP_LEFT</td> <td>CSG</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNpixmapTextPadding</td> <td style="border-right-style: solid;">XmCSpace</td> <td style="border-right-style: solid;">Dimension</td> <td style="border-right-style: solid;">2</td> <td>CSG</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNrecomputeSize</td> <td style="border-right-style: solid;">XmCRecomputeSize</td> <td style="border-right-style: solid;">Boolean</td> <td style="border-right-style: solid;">True</td> <td>CSG</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNrenderTable</td> <td style="border-right-style: solid;">XmCRenderTable</td> <td style="border-right-style: solid;">XmRenderTable</td> <td style="border-right-style: solid;">dynamic</td> <td>CSG</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNstringDirection</td> <td style="border-right-style: solid;">XmCStringDirection</td> <td style="border-right-style: solid;">XmStringDirection</td> <td style="border-right-style: solid;">dynamic</td> <td>CSG</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr>
 </table>
-</table>
-<dl COMPACT>
-<dt><code>XmNaccelerator</code></dt>
-<dd>Sets the accelerator on a button widget in a menu, which activates a visible or invisible, but managed, button from the keyboard. This resource is a string that describes a set of modifiers and the key that may be used to select the button. The format of this string is identical to that used by the translations manager, with the exception that only a single event may be specified and only <code>KeyPress</code> events are allowed.</dd>
-<dd>Accelerators for buttons are supported only for PushButtonGadgets and ToggleButtonGadgets in Pulldown and Popup menus.</dd>
-<dt><code>XmNacceleratorText</code></dt>
-<dd>Specifies the text displayed for the accelerator. The text is displayed adjacent to the label string or pixmap. The direction of its layout depends on the <code>XmNlayoutDirection</code> resource of the widget. Accelerator text for buttons is displayed only for PushButtonGadgets and ToggleButtonGadgets in Pulldown and Popup Menus.</dd>
-<dt><code>XmNalignment</code></dt>
+<dl> 
+<dt><b>XmNaccelerator</b></dt> 
+<dd>Sets the accelerator on a button widget in a menu, which activates a visible or invisible, but managed, button from the keyboard. This resource is a string that describes a set of modifiers and the key that may be used to select the button. The format of this string is identical to that used by the translations manager, with the exception that only a single event may be specified and only <b>KeyPress</b> events are allowed.</dd> 
+ 
+<dd>Accelerators for buttons are supported only for PushButtonGadgets and ToggleButtonGadgets in Pulldown and Popup menus.</dd> 
+<dt><b>XmNacceleratorText</b></dt> 
+<dd>Specifies the text displayed for the accelerator. The text is displayed adjacent to the label string or pixmap. The direction of its layout depends on the <b>XmNlayoutDirection</b> resource of the widget. Accelerator text for buttons is displayed only for PushButtonGadgets and ToggleButtonGadgets in Pulldown and Popup Menus.</dd> 
+<dt><b>XmNalignment</b></dt> 
 <dd>Specifies the label alignment for text or pixmap.</dd>
-<dl COMPACT>
-<dl COMPACT>
-<dt><code>XmALIGNMENT_BEGINNING</code> (left alignment)</dt>
-<dd>Causes the left sides of the lines of text to be vertically aligned with the left edge of the gadget. For a pixmap, its left side is vertically aligned with the left edge of the gadget.</dd>
-<dt><code>XmALIGNMENT_CENTER</code> (center alignment)</dt>
-<dd>Causes the centers of the lines of text to be vertically aligned in the center of the gadget. For a pixmap, its center is vertically aligned with the center of the gadget.</dd>
-<dt><code>XmALIGNMENT_END</code> (right alignment)</dt>
-<dd>Causes the right sides of the lines of text to be vertically aligned with the right edge of the gadget. For a pixmap, its right side is vertically aligned with the right edge of the gadget.</dd></dl>
-</dl>
-<dd>The preceding descriptions for text are correct when <code>XmNlayoutDirection</code> is <code>XmLEFT_TO_RIGHT</code>. When that resource is <code>XmRIGHT_TO_LEFT</code>, the descriptions for <code>XmALIGNMENT_BEGINNING</code> and <code>XmALIGNMENT_END</code> are switched.</dd>
-<dd>If the parent is a RowColumn whose <code>XmNisAligned</code> resource is True, <code>XmNalignment</code> is forced to the same value as the RowColumn&#8217;s <code>XmNentryAlignment</code> if the RowColumn&#8217;s <code>XmNrowColumnType</code> is <code>XmWORK_AREA</code> or if the gadget is a subclass of <code>XmLabelGadget</code>. Otherwise, the default is <code>XmALIGNMENT_CENTER</code>.</dd>
-<dt><code>XmNfontList</code></dt>
-<dd>Specifies the font of the text used in the gadget. <code>XmNfontList</code> is obsolete and exists for compatibility with previous releases. You should now use <code>XmNrenderTable</code> instead of <code>XmNfontList</code>. If both are specified, the render table will take precedence. If <code>XmNfontList</code> is NULL at initialization, the parent hierarchy of the widget is searched for an ancestor that is a subclass of the <code>XmBulletinBoard</code>, <code>VendorShell</code>, or <code>XmMenuShell</code> widget class. If such an ancestor is found, the font list is initialized to the <code>XmNbuttonFontList</code> (for button gadget subclasses) or <code>XmNlabelFontList</code> of the ancestor widget. If no such ancestor is found, the default is implementation dependent. Refer to <code><a href="/docs/linux/man/3-xmfontlist/">XmFontList</a></code>(3) for more information on the creation and structure of a font list.</dd>
-<dt><code>XmNlabelInsensitivePixmap</code></dt>
-<dd>Specifies a pixmap used as the button face if <code>XmNlabelType</code> is <code>XmPIXMAP</code> or <code>XmPIXMAP_AND_STRING</code> and the button is insensitive. The default value, <code>XmUNSPECIFIED_PIXMAP</code>, displays an empty label.</dd>
-<dt><code>XmNlabelPixmap</code></dt>
-<dd>Specifies the pixmap when <code>XmNlabelType</code> is <code>XmPIXMAP</code> or <code>XmPIXMAP_AND_STRING</code>. The default value, <code>XmUNSPECIFIED_PIXMAP</code>, displays an empty label.</dd>
-<dt><code>XmNlabelString</code></dt>
-<dd>Specifies the compound string when <code>XmNlabelType</code> is <code>XmSTRING</code> or <code>XmPIXMAP_AND_STRING</code>. If the value of this resource is NULL, it is initialized to name of the gadget converted to a compound string. Refer to <code><a href="/docs/linux/man/3-xmstring/">XmString</a></code>(3) for more information on the creation and the structure of compound strings.</dd>
-<dt><code>XmNlabelType</code></dt>
+</dl> <dl> 
+<dt><b>XmALIGNMENT_BEGINNING</b> (left alignment)</dt> 
+<dd>Causes the left sides of the lines of text to be vertically aligned with the left edge of the gadget. For a pixmap, its left side is vertically aligned with the left edge of the gadget.</dd> 
+<dt><b>XmALIGNMENT_CENTER</b> (center alignment)</dt> 
+<dd>Causes the centers of the lines of text to be vertically aligned in the center of the gadget. For a pixmap, its center is vertically aligned with the center of the gadget.</dd> 
+<dt><b>XmALIGNMENT_END</b> (right alignment)</dt> 
+<dd>Causes the right sides of the lines of text to be vertically aligned with the right edge of the gadget. For a pixmap, its right side is vertically aligned with the right edge of the gadget.</dd>
+</dl> <dl> 
+ 
+<dd>The preceding descriptions for text are correct when <b>XmNlayoutDirection</b> is <b>XmLEFT_TO_RIGHT</b>. When that resource is <b>XmRIGHT_TO_LEFT</b>, the descriptions for <b>XmALIGNMENT_BEGINNING</b> and <b>XmALIGNMENT_END</b> are switched.</dd> 
+ 
+<dd>If the parent is a RowColumn whose <b>XmNisAligned</b> resource is True, <b>XmNalignment</b> is forced to the same value as the RowColumn's <b>XmNentryAlignment</b> if the RowColumn's <b>XmNrowColumnType</b> is <b>XmWORK_AREA</b> or if the gadget is a subclass of <b>XmLabelGadget</b>. Otherwise, the default is <b>XmALIGNMENT_CENTER</b>.</dd> 
+<dt><b>XmNfontList</b></dt> 
+<dd>Specifies the font of the text used in the gadget. <b>XmNfontList</b> is obsolete and exists for compatibility with previous releases. You should now use <b>XmNrenderTable</b> instead of <b>XmNfontList</b>. If both are specified, the render table will take precedence. If <b>XmNfontList</b> is NULL at initialization, the parent hierarchy of the widget is searched for an ancestor that is a subclass of the <b>XmBulletinBoard</b>, <b>VendorShell</b>, or <b>XmMenuShell</b> widget class. If such an ancestor is found, the font list is initialized to the <b>XmNbuttonFontList</b> (for button gadget subclasses) or <b>XmNlabelFontList</b> of the ancestor widget. If no such ancestor is found, the default is implementation dependent. Refer to <b><a href="/docs/linux/man/3-xmfontlist/">XmFontList</a></b>(3) for more information on the creation and structure of a font list.</dd> 
+<dt><b>XmNlabelInsensitivePixmap</b></dt> 
+<dd>Specifies a pixmap used as the button face if <b>XmNlabelType</b> is <b>XmPIXMAP</b> or <b>XmPIXMAP_AND_STRING</b> and the button is insensitive. The default value, <b>XmUNSPECIFIED_PIXMAP</b>, displays an empty label.</dd> 
+<dt><b>XmNlabelPixmap</b></dt> 
+<dd>Specifies the pixmap when <b>XmNlabelType</b> is <b>XmPIXMAP</b> or <b>XmPIXMAP_AND_STRING</b>. The default value, <b>XmUNSPECIFIED_PIXMAP</b>, displays an empty label.</dd> 
+<dt><b>XmNlabelString</b></dt> 
+<dd>Specifies the compound string when <b>XmNlabelType</b> is <b>XmSTRING</b> or <b>XmPIXMAP_AND_STRING</b>. If the value of this resource is NULL, it is initialized to name of the gadget converted to a compound string. Refer to <b><a href="/docs/linux/man/3-xmstring/">XmString</a></b>(3) for more information on the creation and the structure of compound strings.</dd> 
+<dt><b>XmNlabelType</b></dt> 
 <dd>Specifies the label type.</dd>
-<dl COMPACT>
-<dl COMPACT>
-<dt><code>XmSTRING</code></dt>
-<dd>Text displays <code>XmNlabelString</code></dd>
-<dt><code>XmPIXMAP</code></dt>
-<dd>Icon data in pixmap displays <code>XmNlabelPixmap</code> or <code>XmNlabelInsensitivePixmap</code> <code>XmPIXMAP_AND_STRING</code> Icon data in pixmap displays <code>XmNlabelPixmap</code> or <code>XmNlabelInsensitivePixmap</code> and text displays <code>XmNlabelString</code></dd></dl>
-</dl>
-<dt><code>XmNmarginBottom</code></dt>
-<dd>Specifies the amount of spacing between the bottom of the label text and the top of the bottom margin specified by <code>XmNmarginHeight</code>. This may be modified by LabelGadget&#8217;s subclasses. For example, CascadeButtonGadget may increase this field to make room for the cascade pixmap.</dd>
-<dt><code>XmNmarginHeight</code></dt>
-<dd>Specifies an equal amount of spacing above the margin defined by <code>XmNmarginTop</code> and below the margin defined by <code>XmNmarginBottom</code>. <code>XmNmarginHeight</code> specifies the amount of spacing between the top edge of the margin set by <code>XmNmarginTop</code> and the bottom edge of the top shadow, and the amount of spacing between the bottom edge of the margin specified by <code>XmNmarginBottom</code> and the top edge of the bottom shadow.</dd>
-<dt><code>XmNmarginLeft</code></dt>
-<dd>Specifies the amount of spacing between the left edge of the label text and the right side of the left margin (specified by <code>XmNmarginWidth</code>). This may be modified by LabelGadget&#8217;s subclasses. For example, ToggleButtonGadget may increase this field to make room for the toggle indicator and for spacing between the indicator and label. Whether this actually applies to the left or right side of the label depends on the value of <code>XmNlayoutDirection</code>.</dd>
-<dt><code>XmNmarginRight</code></dt>
-<dd>Specifies the amount of spacing between the right edge of the label text and the left side of the right margin (specified by <code>XmNmarginWidth</code>). This may be modified by LabelGadget&#8217;s subclasses. For example, CascadeButtonGadget may increase this field to make room for the cascade pixmap. Whether this actually applies to the left or right side of the label depends on the value of <code>XmNlayoutDirection</code>.</dd>
-<dt><code>XmNmarginTop</code></dt>
-<dd>Specifies the amount of spacing between the top of the label text and the bottom of the top margin specified by <code>XmNmarginHeight</code>. This may be modified by LabelGadget&#8217;s subclasses. For example, CascadeButtonGadget may increase this field to make room for the cascade pixmap.</dd>
-<dt><code>XmNmarginWidth</code></dt>
-<dd>Specifies an equal amount of spacing to the left of the margin defined by <code>XmNmarginLeft</code> and to the right of the margin defined by <code>XmNmarginRight</code>. <code>XmNmarginWidth</code> specifies the amount of spacing between the left edge of the margin set by <code>XmNmarginLeft</code> and the right edge of the left shadow, and the amount of spacing between the right edge of the margin specified by <code>XmNmarginRight</code> and the left edge of the right shadow.</dd>
-<dt><code>XmNmnemonic</code></dt>
-<dd>Provides the user with an alternate means of activating a button. A button in a MenuBar, a Popup menu pane, or a Pulldown menu pane can have a mnemonic.</dd>
-<dd>This resource contains a keysym as listed in the X11 keysym table. The first character in the label string that exactly matches the mnemonic in the character set specified in <code>XmNmnemonicCharSet</code> is underlined when the button is displayed.</dd>
-<dd>When a mnemonic has been specified, the user activates the button by pressing the mnemonic key while the button is visible. If the button is a CascadeButtonGadget in a MenuBar and the MenuBar does not have the focus, the user must use the <code>MAlt</code> modifier while pressing the mnemonic. The user can activate the button by pressing either the shifted or the unshifted mnemonic key.</dd>
-<dt><code>XmNmnemonicCharSet</code></dt>
-<dd>Specifies the character set of the mnemonic for the label. The default is <code>XmFONTLIST_DEFAULT_TAG</code>.</dd>
-<dt><code>XmNpixmapPlacement</code></dt>
-<dd>The location of the pixmap with respect to the text label. This resource can take one of the following values: <code>XmPIXMAP_TOP</code>, <code>XmPIXMAP_BOTTOM</code>, <code>XmPIXMAP_LEFT</code>, and <code>XmPIXMAP_RIGHT</code>. A type converter has been registered that converts the following strings: &quot;top&quot;, &quot;bottom&quot;, &quot;left&quot;, and &quot;right&quot;.</dd>
-<dt><code>XmNpixmapTextPadding</code></dt>
-<dd>The amount of space to be left between the pixmap and the label string.</dd>
-<dt><code>XmNrecomputeSize</code></dt>
-<dd>Specifies a Boolean value that indicates whether the gadget shrinks or expands to accommodate its contents (label string or pixmap) as a result of an <code>XtSetValues</code> resource value that would change the size of the gadget. If True, the gadget shrinks or expands to exactly fit the label string or pixmap. If False, the gadget never attempts to change size on its own.</dd>
-<dt><code>XmNrenderTable</code></dt>
-<dd>Specifies the render table associated with the <code>labelString</code>. If this value is NULL at initialization, Label searches its parent hierarchy for an ancestor that holds the <code>XmQTspecifyRenderTable</code> trait. If such an ancestor is found, Label initializes <code>XmNrenderTable</code> to the <code>XmLABEL_RENDER_TABLE</code> value of the ancestor widget. Similarly, button subclasses of Label initialize <code>XmNrenderTable</code> to the <code>XmBUTTON_RENDER_TABLE</code> value of the ancestor widget. (Note that all current subclasses of Label are button subclasses.) If no such ancestor is found, the default is implementation dependent. If a font list and a render table are both specified, the render table will take precedence. Refer to <code><a href="/docs/linux/man/3-xmrendertable/">XmRenderTable</a></code>(3) for more information on the creation and structure of a render table.</dd>
-<dt><code>XmNstringDirection</code></dt>
-<dd>Is a synthetic resource for setting <code>XmNlayoutDirection</code>. The values for this resource are <code>XmSTRING_DIRECTION_L_TO_R</code> and <code>XmSTRING_DIRECTION_R_TO_L</code>. Refer to the <code>XmNlayoutDirection</code> resource description. The <code>XmNstringDirection</code> resource is obsoleted by <code>XmNlayoutDirection</code>, but is kept here for backward compatibility.</dd></dl>
-<h3>Inherited Resources</h3>
-<p>LabelGadget inherits behavior and resources from the superclasses described in the following tables. For a complete description of each resource, refer to the reference page for that superclass. </p>
-<table BORDER>
-<tr>
-<td>
-<table>
-<tr VALIGN=top>
-<td ALIGN=center COLSPAN=5><code>XmGadget Resource Set</code>
-</td>
-</tr>
-<tr VALIGN=top>
-<td><code>Name</code></td>
-<td><code>Class</code></td>
-<td><code>Type</code></td>
-<td><code>Default</code></td>
-<td><code>Access</code>
-</td>
-</tr>
-<tr VALIGN=top>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-</tr>
-<tr VALIGN=top>
-<td>XmNbackground</td>
-<td>XmCBackground</td>
-<td>Pixel</td>
-<td>dynamic</td>
-<td>CSG
-</td>
-</tr>
-<tr VALIGN=top>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-</tr>
-<tr VALIGN=top>
-<td>XmNbackgroundPixmap</td>
-<td>XmCPixmap</td>
-<td>Pixmap</td>
-<td>XmUNSPECIFIED_PIXMAP</td>
-<td>CSG
-</td>
-</tr>
-<tr VALIGN=top>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-</tr>
-<tr VALIGN=top>
-<td>XmNbottomShadowColor</td>
-<td>XmCBottomShadowColor</td>
-<td>Pixel</td>
-<td>dynamic</td>
-<td>CSG
-</td>
-</tr>
-<tr VALIGN=top>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-</tr>
-<tr VALIGN=top>
-<td>XmNbottomShadowPixmap</td>
-<td>XmCBottomShadowPixmap</td>
-<td>Pixmap</td>
-<td>dynamic</td>
-<td>CSG
-</td>
-</tr>
-<tr VALIGN=top>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-</tr>
-<tr VALIGN=top>
-<td>XmNhelpCallback</td>
-<td>XmCCallback</td>
-<td>XtCallbackList</td>
-<td>NULL</td>
-<td>C
-</td>
-</tr>
-<tr VALIGN=top>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-</tr>
-<tr VALIGN=top>
-<td>XmNforeground</td>
-<td>XmCForeground</td>
-<td>Pixel</td>
-<td>dynamic</td>
-<td>CSG
-</td>
-</tr>
-<tr VALIGN=top>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-</tr>
-<tr VALIGN=top>
-<td>XmNhighlightColor</td>
-<td>XmCHighlightColor</td>
-<td>Pixel</td>
-<td>dynamic</td>
-<td>CSG
-</td>
-</tr>
-<tr VALIGN=top>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-</tr>
-<tr VALIGN=top>
-<td>XmNhighlightOnEnter</td>
-<td>XmCHighlightOnEnter</td>
-<td>Boolean</td>
-<td>False</td>
-<td>CSG
-</td>
-</tr>
-<tr VALIGN=top>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-</tr>
-<tr VALIGN=top>
-<td>XmNhighlightPixmap</td>
-<td>XmCHighlightPixmap</td>
-<td>Pixmap</td>
-<td>dynamic</td>
-<td>CSG
-</td>
-</tr>
-<tr VALIGN=top>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-</tr>
-<tr VALIGN=top>
-<td>XmNhighlightThickness</td>
-<td>XmCHighlightThickness</td>
-<td>Dimension</td>
-<td>0</td>
-<td>CSG
-</td>
-</tr>
-<tr VALIGN=top>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-</tr>
-<tr VALIGN=top>
-<td>XmNlayoutDirection</td>
-<td>XmNCLayoutDirection</td>
-<td>XmDirection</td>
-<td>dynamic</td>
-<td>CG
-</td>
-</tr>
-<tr VALIGN=top>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-</tr>
-<tr VALIGN=top>
-<td>XmNnavigationType</td>
-<td>XmCNavigationType</td>
-<td>XmNavigationType</td>
-<td>XmNONE</td>
-<td>CSG
-</td>
-</tr>
-<tr VALIGN=top>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-</tr>
-<tr VALIGN=top>
-<td>XmNshadowThickness</td>
-<td>XmCShadowThickness</td>
-<td>Dimension</td>
-<td>0</td>
-<td>CSG
-</td>
-</tr>
-<tr VALIGN=top>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-</tr>
-<tr VALIGN=top>
-<td>XmNtopShadowColor</td>
-<td>XmCTopShadowColor</td>
-<td>Pixel</td>
-<td>dynamic</td>
-<td>CSG
-</td>
-</tr>
-<tr VALIGN=top>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-</tr>
-<tr VALIGN=top>
-<td>XmNtopShadowPixmap</td>
-<td>XmCTopShadowPixmap</td>
-<td>Pixmap</td>
-<td>dynamic</td>
-<td>CSG
-</td>
-</tr>
-<tr VALIGN=top>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-</tr>
-<tr VALIGN=top>
-<td>XmNtraversalOn</td>
-<td>XmCTraversalOn</td>
-<td>Boolean</td>
-<td>False</td>
-<td>CSG
-</td>
-</tr>
-<tr VALIGN=top>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-</tr>
-<tr VALIGN=top>
-<td>XmNunitType</td>
-<td>XmCUnitType</td>
-<td>unsigned char</td>
-<td>dynamic</td>
-<td>CSG
-</td>
-</tr>
-<tr VALIGN=top>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-</tr>
-<tr VALIGN=top>
-<td>XmNuserData</td>
-<td>XmCUserData</td>
-<td>XtPointer</td>
-<td>NULL</td>
-<td>CSG
-</td>
-</tr>
-<tr VALIGN=top>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-</tr>
+</dl> <dl> 
+<dt><b>XmSTRING</b></dt> 
+<dd>Text displays <b>XmNlabelString</b></dd> 
+<dt><b>XmPIXMAP</b></dt> 
+<dd>Icon data in pixmap displays <b>XmNlabelPixmap</b> or <b>XmNlabelInsensitivePixmap</b> <b>XmPIXMAP_AND_STRING</b> Icon data in pixmap displays <b>XmNlabelPixmap</b> or <b>XmNlabelInsensitivePixmap</b> and text displays <b>XmNlabelString</b></dd>
+</dl> <dl> 
+<dt><b>XmNmarginBottom</b></dt> 
+<dd>Specifies the amount of spacing between the bottom of the label text and the top of the bottom margin specified by <b>XmNmarginHeight</b>. This may be modified by LabelGadget's subclasses. For example, CascadeButtonGadget may increase this field to make room for the cascade pixmap.</dd> 
+<dt><b>XmNmarginHeight</b></dt> 
+<dd>Specifies an equal amount of spacing above the margin defined by <b>XmNmarginTop</b> and below the margin defined by <b>XmNmarginBottom</b>. <b>XmNmarginHeight</b> specifies the amount of spacing between the top edge of the margin set by <b>XmNmarginTop</b> and the bottom edge of the top shadow, and the amount of spacing between the bottom edge of the margin specified by <b>XmNmarginBottom</b> and the top edge of the bottom shadow.</dd> 
+<dt><b>XmNmarginLeft</b></dt> 
+<dd>Specifies the amount of spacing between the left edge of the label text and the right side of the left margin (specified by <b>XmNmarginWidth</b>). This may be modified by LabelGadget's subclasses. For example, ToggleButtonGadget may increase this field to make room for the toggle indicator and for spacing between the indicator and label. Whether this actually applies to the left or right side of the label depends on the value of <b>XmNlayoutDirection</b>.</dd> 
+<dt><b>XmNmarginRight</b></dt> 
+<dd>Specifies the amount of spacing between the right edge of the label text and the left side of the right margin (specified by <b>XmNmarginWidth</b>). This may be modified by LabelGadget's subclasses. For example, CascadeButtonGadget may increase this field to make room for the cascade pixmap. Whether this actually applies to the left or right side of the label depends on the value of <b>XmNlayoutDirection</b>.</dd> 
+<dt><b>XmNmarginTop</b></dt> 
+<dd>Specifies the amount of spacing between the top of the label text and the bottom of the top margin specified by <b>XmNmarginHeight</b>. This may be modified by LabelGadget's subclasses. For example, CascadeButtonGadget may increase this field to make room for the cascade pixmap.</dd> 
+<dt><b>XmNmarginWidth</b></dt> 
+<dd>Specifies an equal amount of spacing to the left of the margin defined by <b>XmNmarginLeft</b> and to the right of the margin defined by <b>XmNmarginRight</b>. <b>XmNmarginWidth</b> specifies the amount of spacing between the left edge of the margin set by <b>XmNmarginLeft</b> and the right edge of the left shadow, and the amount of spacing between the right edge of the margin specified by <b>XmNmarginRight</b> and the left edge of the right shadow.</dd> 
+<dt><b>XmNmnemonic</b></dt> 
+<dd>Provides the user with an alternate means of activating a button. A button in a MenuBar, a Popup menu pane, or a Pulldown menu pane can have a mnemonic.</dd> 
+ 
+<dd>This resource contains a keysym as listed in the X11 keysym table. The first character in the label string that exactly matches the mnemonic in the character set specified in <b>XmNmnemonicCharSet</b> is underlined when the button is displayed.</dd> 
+ 
+<dd>When a mnemonic has been specified, the user activates the button by pressing the mnemonic key while the button is visible. If the button is a CascadeButtonGadget in a MenuBar and the MenuBar does not have the focus, the user must use the <b>MAlt</b> modifier while pressing the mnemonic. The user can activate the button by pressing either the shifted or the unshifted mnemonic key.</dd> 
+<dt><b>XmNmnemonicCharSet</b></dt> 
+<dd>Specifies the character set of the mnemonic for the label. The default is <b>XmFONTLIST_DEFAULT_TAG</b>.</dd> 
+<dt><b>XmNpixmapPlacement</b></dt> 
+<dd>The location of the pixmap with respect to the text label. This resource can take one of the following values: <b>XmPIXMAP_TOP</b>, <b>XmPIXMAP_BOTTOM</b>, <b>XmPIXMAP_LEFT</b>, and <b>XmPIXMAP_RIGHT</b>. A type converter has been registered that converts the following strings: &quot;top&quot;, &quot;bottom&quot;, &quot;left&quot;, and &quot;right&quot;.</dd> 
+<dt><b>XmNpixmapTextPadding</b></dt> 
+<dd>The amount of space to be left between the pixmap and the label string.</dd> 
+<dt><b>XmNrecomputeSize</b></dt> 
+<dd>Specifies a Boolean value that indicates whether the gadget shrinks or expands to accommodate its contents (label string or pixmap) as a result of an <b>XtSetValues</b> resource value that would change the size of the gadget. If True, the gadget shrinks or expands to exactly fit the label string or pixmap. If False, the gadget never attempts to change size on its own.</dd> 
+<dt><b>XmNrenderTable</b></dt> 
+<dd>Specifies the render table associated with the <b>labelString</b>. If this value is NULL at initialization, Label searches its parent hierarchy for an ancestor that holds the <b>XmQTspecifyRenderTable</b> trait. If such an ancestor is found, Label initializes <b>XmNrenderTable</b> to the <b>XmLABEL_RENDER_TABLE</b> value of the ancestor widget. Similarly, button subclasses of Label initialize <b>XmNrenderTable</b> to the <b>XmBUTTON_RENDER_TABLE</b> value of the ancestor widget. (Note that all current subclasses of Label are button subclasses.) If no such ancestor is found, the default is implementation dependent. If a font list and a render table are both specified, the render table will take precedence. Refer to <b><a href="/docs/linux/man/3-xmrendertable/">XmRenderTable</a></b>(3) for more information on the creation and structure of a render table.</dd> 
+<dt><b>XmNstringDirection</b></dt> 
+<dd>Is a synthetic resource for setting <b>XmNlayoutDirection</b>. The values for this resource are <b>XmSTRING_DIRECTION_L_TO_R</b> and <b>XmSTRING_DIRECTION_R_TO_L</b>. Refer to the <b>XmNlayoutDirection</b> resource description. The <b>XmNstringDirection</b> resource is obsoleted by <b>XmNlayoutDirection</b>, but is kept here for backward compatibility.</dd>
+</dl> <h3>Inherited Resources</h3>
+<p>LabelGadget inherits behavior and resources from the superclasses described in the following tables. For a complete description of each resource, refer to the reference page for that superclass.</p>
+
+<table style="border-style: solid;"> <tr> <td colspan="5" style="text-align: center;"><b>XmGadget Resource Set</b></td> </tr> <tr> <td style="border-right-style: solid;"><b>Name</b></td> <td style="border-right-style: solid;"><b>Class</b></td> <td style="border-right-style: solid;"><b>Type</b></td> <td style="border-right-style: solid;"><b>Default</b></td> <td><b>Access</b></td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNbackground</td> <td style="border-right-style: solid;">XmCBackground</td> <td style="border-right-style: solid;">Pixel</td> <td style="border-right-style: solid;">dynamic</td> <td>CSG</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNbackgroundPixmap</td> <td style="border-right-style: solid;">XmCPixmap</td> <td style="border-right-style: solid;">Pixmap</td> <td style="border-right-style: solid;">XmUNSPECIFIED_PIXMAP</td> <td>CSG</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNbottomShadowColor</td> <td style="border-right-style: solid;">XmCBottomShadowColor</td> <td style="border-right-style: solid;">Pixel</td> <td style="border-right-style: solid;">dynamic</td> <td>CSG</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNbottomShadowPixmap</td> <td style="border-right-style: solid;">XmCBottomShadowPixmap</td> <td style="border-right-style: solid;">Pixmap</td> <td style="border-right-style: solid;">dynamic</td> <td>CSG</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNhelpCallback</td> <td style="border-right-style: solid;">XmCCallback</td> <td style="border-right-style: solid;">XtCallbackList</td> <td style="border-right-style: solid;">NULL</td> <td>C</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNforeground</td> <td style="border-right-style: solid;">XmCForeground</td> <td style="border-right-style: solid;">Pixel</td> <td style="border-right-style: solid;">dynamic</td> <td>CSG</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNhighlightColor</td> <td style="border-right-style: solid;">XmCHighlightColor</td> <td style="border-right-style: solid;">Pixel</td> <td style="border-right-style: solid;">dynamic</td> <td>CSG</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNhighlightOnEnter</td> <td style="border-right-style: solid;">XmCHighlightOnEnter</td> <td style="border-right-style: solid;">Boolean</td> <td style="border-right-style: solid;">False</td> <td>CSG</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNhighlightPixmap</td> <td style="border-right-style: solid;">XmCHighlightPixmap</td> <td style="border-right-style: solid;">Pixmap</td> <td style="border-right-style: solid;">dynamic</td> <td>CSG</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNhighlightThickness</td> <td style="border-right-style: solid;">XmCHighlightThickness</td> <td style="border-right-style: solid;">Dimension</td> <td style="border-right-style: solid;">0</td> <td>CSG</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNlayoutDirection</td> <td style="border-right-style: solid;">XmNCLayoutDirection</td> <td style="border-right-style: solid;">XmDirection</td> <td style="border-right-style: solid;">dynamic</td> <td>CG</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNnavigationType</td> <td style="border-right-style: solid;">XmCNavigationType</td> <td style="border-right-style: solid;">XmNavigationType</td> <td style="border-right-style: solid;">XmNONE</td> <td>CSG</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNshadowThickness</td> <td style="border-right-style: solid;">XmCShadowThickness</td> <td style="border-right-style: solid;">Dimension</td> <td style="border-right-style: solid;">0</td> <td>CSG</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNtopShadowColor</td> <td style="border-right-style: solid;">XmCTopShadowColor</td> <td style="border-right-style: solid;">Pixel</td> <td style="border-right-style: solid;">dynamic</td> <td>CSG</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNtopShadowPixmap</td> <td style="border-right-style: solid;">XmCTopShadowPixmap</td> <td style="border-right-style: solid;">Pixmap</td> <td style="border-right-style: solid;">dynamic</td> <td>CSG</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNtraversalOn</td> <td style="border-right-style: solid;">XmCTraversalOn</td> <td style="border-right-style: solid;">Boolean</td> <td style="border-right-style: solid;">False</td> <td>CSG</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNunitType</td> <td style="border-right-style: solid;">XmCUnitType</td> <td style="border-right-style: solid;">unsigned char</td> <td style="border-right-style: solid;">dynamic</td> <td>CSG</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNuserData</td> <td style="border-right-style: solid;">XmCUserData</td> <td style="border-right-style: solid;">XtPointer</td> <td style="border-right-style: solid;">NULL</td> <td>CSG</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr>
 </table>
+
+<table style="border-style: solid;"> <tr> <td colspan="5" style="text-align: center;"><b>RectObj Resource Set</b></td> </tr> <tr> <td style="border-right-style: solid;"><b>Name</b></td> <td style="border-right-style: solid;"><b>Class</b></td> <td style="border-right-style: solid;"><b>Type</b></td> <td style="border-right-style: solid;"><b>Default</b></td> <td><b>Access</b></td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNancestorSensitive</td> <td style="border-right-style: solid;">XmCSensitive</td> <td style="border-right-style: solid;">Boolean</td> <td style="border-right-style: solid;">dynamic</td> <td>G</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNborderWidth</td> <td style="border-right-style: solid;">XmCBorderWidth</td> <td style="border-right-style: solid;">Dimension</td> <td style="border-right-style: solid;">0</td> <td>N/A</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNheight</td> <td style="border-right-style: solid;">XmCHeight</td> <td style="border-right-style: solid;">Dimension</td> <td style="border-right-style: solid;">dynamic</td> <td>CSG</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNsensitive</td> <td style="border-right-style: solid;">XmCSensitive</td> <td style="border-right-style: solid;">Boolean</td> <td style="border-right-style: solid;">True</td> <td>CSG</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNwidth</td> <td style="border-right-style: solid;">XmCWidth</td> <td style="border-right-style: solid;">Dimension</td> <td style="border-right-style: solid;">dynamic</td> <td>CSG</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNx</td> <td style="border-right-style: solid;">XmCPosition</td> <td style="border-right-style: solid;">Position</td> <td style="border-right-style: solid;">0</td> <td>CSG</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNy</td> <td style="border-right-style: solid;">XmCPosition</td> <td style="border-right-style: solid;">Position</td> <td style="border-right-style: solid;">0</td> <td>CSG</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr>
 </table>
-<table BORDER>
-<tr>
-<td>
-<table>
-<tr VALIGN=top>
-<td ALIGN=center COLSPAN=5><code>RectObj Resource Set</code>
-</td>
-</tr>
-<tr VALIGN=top>
-<td><code>Name</code></td>
-<td><code>Class</code></td>
-<td><code>Type</code></td>
-<td><code>Default</code></td>
-<td><code>Access</code>
-</td>
-</tr>
-<tr VALIGN=top>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-</tr>
-<tr VALIGN=top>
-<td>XmNancestorSensitive</td>
-<td>XmCSensitive</td>
-<td>Boolean</td>
-<td>dynamic</td>
-<td>G
-</td>
-</tr>
-<tr VALIGN=top>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-</tr>
-<tr VALIGN=top>
-<td>XmNborderWidth</td>
-<td>XmCBorderWidth</td>
-<td>Dimension</td>
-<td>0</td>
-<td>N/A
-</td>
-</tr>
-<tr VALIGN=top>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-</tr>
-<tr VALIGN=top>
-<td>XmNheight</td>
-<td>XmCHeight</td>
-<td>Dimension</td>
-<td>dynamic</td>
-<td>CSG
-</td>
-</tr>
-<tr VALIGN=top>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-</tr>
-<tr VALIGN=top>
-<td>XmNsensitive</td>
-<td>XmCSensitive</td>
-<td>Boolean</td>
-<td>True</td>
-<td>CSG
-</td>
-</tr>
-<tr VALIGN=top>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-</tr>
-<tr VALIGN=top>
-<td>XmNwidth</td>
-<td>XmCWidth</td>
-<td>Dimension</td>
-<td>dynamic</td>
-<td>CSG
-</td>
-</tr>
-<tr VALIGN=top>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-</tr>
-<tr VALIGN=top>
-<td>XmNx</td>
-<td>XmCPosition</td>
-<td>Position</td>
-<td>0</td>
-<td>CSG
-</td>
-</tr>
-<tr VALIGN=top>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-</tr>
-<tr VALIGN=top>
-<td>XmNy</td>
-<td>XmCPosition</td>
-<td>Position</td>
-<td>0</td>
-<td>CSG
-</td>
-</tr>
-<tr VALIGN=top>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-</tr>
-</table>
-</table>
-<table BORDER>
-<tr>
-<td>
-<table>
-<tr VALIGN=top>
-<td ALIGN=center COLSPAN=5><code>Object Resource Set</code>
-</td>
-</tr>
-<tr VALIGN=top>
-<td><code>Name</code></td>
-<td><code>Class</code></td>
-<td><code>Type</code></td>
-<td><code>Default</code></td>
-<td><code>Access</code>
-</td>
-</tr>
-<tr VALIGN=top>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-</tr>
-<tr VALIGN=top>
-<td>XmNdestroyCallback</td>
-<td>XmCCallback</td>
-<td>XtCallbackList</td>
-<td>NULL</td>
-<td>C
-</td>
-</tr>
-<tr VALIGN=top>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-<td>
-<hr>
-</td>
-</tr>
-</table>
-</table>
-<h3>Behavior</h3>
+
+<table style="border-style: solid;"> <tr> <td colspan="5" style="text-align: center;"><b>Object Resource Set</b></td> </tr> <tr> <td style="border-right-style: solid;"><b>Name</b></td> <td style="border-right-style: solid;"><b>Class</b></td> <td style="border-right-style: solid;"><b>Type</b></td> <td style="border-right-style: solid;"><b>Default</b></td> <td><b>Access</b></td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr> <tr> <td style="border-right-style: solid;">XmNdestroyCallback</td> <td style="border-right-style: solid;">XmCCallback</td> <td style="border-right-style: solid;">XtCallbackList</td> <td style="border-right-style: solid;">NULL</td> <td>C</td> </tr> <tr> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td style="border-right-style: solid;"></td> <td></td> </tr>
+</table> <h3>Behavior</h3>
 <p>XmLabelGadget includes behavior from XmGadget. Additional XmLabelGadget behavior is described in the following list:</p>
-<dl COMPACT>
-<dt><code>&lt;Btn2Down&gt;</code>:</dt>
-<dd>Drags the contents of a LabelGadget, identified when <code>BTransfer</code> is pressed. This action is undefined for LabelGadgets used in a menu system.</dd>
-<dt><code>&lt;Key&gt;</code><code>&lt;osfHelp&gt;</code>:</dt>
-<dd>In a Popup or Pulldown MenuPane, unposts all menus in the menu hierarchy and, when the shell&#8217;s keyboard focus policy is <code>XmEXPLICIT</code>, restores keyboard focus to the widget that had the focus before the menu system was entered. Calls the callbacks for <code>XmNhelpCallback</code> if any exist. If there are no help callbacks for this widget, this action calls the help callbacks for the nearest ancestor that has them.</dd>
-<dt><code>&lt;key&gt;</code><code>&lt;osfCancel&gt;</code>:</dt>
-<dd>In a MenuBar, disarms the CascadeButton and the menu and, when the shell&#8217;s keyboard focus policy is <code>XmEXPLICIT</code>, restores keyboard focus to the widget that had the focus before the menu was entered.</dd>
-<dd>In a toplevel Pulldown MenuPane from a MenuBar, unposts the menu, disarms the MenuBar CascadeButton and the MenuBar, and, when the shell&#8217;s keyboard focus policy is <code>XmEXPLICIT</code>, restores keyboard focus to the widget that had the focus before the MenuBar was entered. In other Pulldown MenuPanes, unposts the menu.</dd>
-<dd>In a Popup MenuPane, unposts the menu and, when the shell&#8217;s keyboard focus policy is <code>XmEXPLICIT</code>, restores keyboard focus to the widget from which the menu was posted.</dd>
-<dt><code>&lt;Key&gt;</code><code>&lt;osfDown&gt;</code>:</dt>
-<dd>If the current menu item has a submenu and is in a MenuBar, then this action posts the submenu, disarms the current menu item, and arms the submenu&#8217;s first traversable menu item.</dd>
-<dd>If the current menu item is in a MenuPane, then this action disarms the current menu item and arms the item below it. This action wraps within the MenuPane. The direction of the wrapping depends on the <code>XmNlayoutDirection</code> resource.</dd>
-<dt><code>&lt;Key&gt;</code><code>&lt;osfLeft&gt;</code>:</dt>
-<dd>When the current menu item is in a MenuBar, then this action disarms the current item and arms the MenuBar item to the left. This action wraps within the MenuBar.</dd>
-<dd>In MenuPanes, if the current menu item is not at the left edge of a MenuPane, this action disarms the current item and arms the item to its left. If the current menu item is at the left edge of a submenu attached to a MenuBar item, then this action unposts the submenu and traverses to the MenuBar item to the left, wrapping if necessary. If that MenuBar item has a submenu, it posts the submenu and arms the first traversable item in the submenu. If the current menu item is at the left edge of a submenu not directly attached to a MenuBar item, then this action unposts the current submenu only.</dd>
-<dd>In Popup or Torn-off MenuPanes, when the current menu item is at the left edge, this action wraps within the MenuPane. If the current menu item is at the left edge of the MenuPane and not in the top row, this action wraps to the rightmost menu item in the row above. If the current menu item is in the upper, leftmost corner, this action wraps to the tear-off control, if present, or else it wraps to the bottom, rightmost menu item in the MenuPane. The preceding description applies when the <code>XmNlayoutDirection</code> horizontal direction is <code>XmLEFT_TO_RIGHT</code>. If the <code>XmNlayoutDirection</code> horizontal direction is <code>XmRIGHT_TO_LEFT</code>, then the following applies.</dd>
-<dd>If the current menu item is in a MenuBar, then this action disarms the current item and arms the MenuBar item to the left. This action wraps within the MenuBar.</dd>
-<dd>In MenuPanes, if the current menu item is a CascadeButton, then this action posts its associated submenu. If the current menu item is not a CascadeButton and is not at the left edge of a MenuPane, this action disarms the current item and arms the item to its left, wrapping if necessary. If the current menu item is not a CascadeButton and is at the left edge of a submenu that is a descendent of a MenuBar, then this action unposts all submenus and traverses to the MenuBar item to the left. If that MenuBar item has a submenu, it posts the submenu and arms the submenu&#8217;s first traversable item.</dd>
-<dd>In Popup or Torn-off menus, if the current menu item is not a CascadeButton and is at the left edge of a row (except the bottom row), this action wraps to the rightmost menu item in the row below. If the current menu item is not a CascadeButton and is in the bottom, leftmost corner of a Popup or Pulldown MenuPane, this action wraps to the tear-off control, if present, or else it wraps to the top, rightmost menu item of the MenuPane.</dd>
-<dt><code>&lt;Key&gt;</code><code>&lt;osfRight&gt;</code>:</dt>
-<dd>If the current menu item is in a MenuBar, then this action disarms the current item and arms the MenuBar item to the right. This action wraps within the MenuBar.</dd>
-<dd>In MenuPanes, if the current menu item is a CascadeButton, then this action posts its associated submenu. If the current menu item is not a CascadeButton and is not at the right edge of a MenuPane, this action disarms the current item and arms the item to its right, wrapping if necessary. If the current menu item is not a CascadeButton and is at the right edge of a submenu that is a descendent of a MenuBar, then this action unposts all submenus and traverses to the MenuBar item to the right. If that MenuBar item has a submenu, it posts the submenu and arms the submenu&#8217;s first traversable item.</dd>
-<dd>In Popup or Torn-off menus, if the current menu item is not a CascadeButton and is at the right edge of a row (except the bottom row), this action wraps to the leftmost menu item in the row below. If the current menu item is not a CascadeButton and is in the bottom, rightmost corner of a Popup or Pulldown MenuPane, this action wraps to the tear-off control, if present, or else it wraps to the top, leftmost menu item of the MenuPane. The preceding description applies when the <code>XmNlayoutDirection</code> horizontal direction is <code>XmLEFT_TO_RIGHT</code>. If the <code>XmNlayoutDirection</code> horizontal direction is <code>XmRIGHT_TO_LEFT</code>, then the following applies.</dd>
-<dd>When the current menu item is in a MenuBar, then this action disarms the current item and arms the MenuBar item to the right. This action wraps within the MenuBar.</dd>
-<dd>In MenuPanes, if the current menu item is not at the right edge of a MenuPane, this action disarms the current item and arms the item to its right. If the current menu item is at the right edge of a submenu attached to a MenuBar item, then this action unposts the submenu and traverses to the MenuBar item to the right, wrapping if necessary. If that MenuBar item has a submenu, it posts the submenu and arms the first traversable item in the submenu. If the current menu item is at the right edge of a submenu not directly attached to a MenuBar item, then this action unposts the current submenu only.</dd>
-<dd>In Popup or Torn-off MenuPanes, when the current menu item is at the right edge, this action wraps within the MenuPane. If the current menu item is at the right edge of the MenuPane and not in the top row, this action wraps to the leftmost menu item in the row above. If the current menu item is in the upper, rightmost corner, this action wraps to the tear-off control, if present, or else it wraps to the bottom, leftmost menu item in the MenuPane.</dd>
-<dt><code>&lt;Key&gt;</code><code>&lt;osfUp&gt;</code>:</dt>
-<dd>When the current menu item is in a MenuPane, then this action disarms the current menu item and arms the item above it. This action wraps within the MenuPane. The direction of the wrapping depends on the <code>XmNlayoutDirection</code> resource.</dd></dl>
-<h3>Virtual Bindings</h3>
-<p>The bindings for virtual keys are vendor specific. For information about bindings for virtual buttons and keys, see <code><a href="/docs/linux/man/3-virtualbindings/">VirtualBindings</a></code>(3).</p>
-<h2>Related</h2>
-<p><code><a href="/docs/linux/man/3-object/">Object</a></code>(3), <code><a href="/docs/linux/man/3-rectobj/">RectObj</a></code>(3), <code><a href="/docs/linux/man/3-xmcreatelabelgadget/">XmCreateLabelGadget</a></code>(3), <code><a href="/docs/linux/man/3-xmvacreatelabelgadget/">XmVaCreateLabelGadget</a></code>(3), <code><a href="/docs/linux/man/3-xmvacreatemanagedlabelgadget/">XmVaCreateManagedLabelGadget</a></code>(3), <code><a href="/docs/linux/man/3-xmfontlistcreate/">XmFontListCreate</a></code>(3), <code><a href="/docs/linux/man/3-xmstringcreate/">XmStringCreate</a></code>(3), <code><a href="/docs/linux/man/3-xmstringcreateltor/">XmStringCreateLtoR</a></code>(3), and <code><a href="/docs/linux/man/3-xmgadget/">XmGadget</a></code>(3).</p>
+<dl> 
+<dt><b>&lt;Btn2Down&gt;</b>:</dt> 
+<dd>Drags the contents of a LabelGadget, identified when <b>BTransfer</b> is pressed. This action is undefined for LabelGadgets used in a menu system.</dd> 
+<dt><b>&lt;Key&gt;</b><b>&lt;osfHelp&gt;</b>:</dt> 
+<dd>In a Popup or Pulldown MenuPane, unposts all menus in the menu hierarchy and, when the shell's keyboard focus policy is <b>XmEXPLICIT</b>, restores keyboard focus to the widget that had the focus before the menu system was entered. Calls the callbacks for <b>XmNhelpCallback</b> if any exist. If there are no help callbacks for this widget, this action calls the help callbacks for the nearest ancestor that has them.</dd> 
+<dt><b>&lt;key&gt;</b><b>&lt;osfCancel&gt;</b>:</dt> 
+<dd>In a MenuBar, disarms the CascadeButton and the menu and, when the shell's keyboard focus policy is <b>XmEXPLICIT</b>, restores keyboard focus to the widget that had the focus before the menu was entered.</dd> 
+ 
+<dd>In a toplevel Pulldown MenuPane from a MenuBar, unposts the menu, disarms the MenuBar CascadeButton and the MenuBar, and, when the shell's keyboard focus policy is <b>XmEXPLICIT</b>, restores keyboard focus to the widget that had the focus before the MenuBar was entered. In other Pulldown MenuPanes, unposts the menu.</dd> 
+ 
+<dd>In a Popup MenuPane, unposts the menu and, when the shell's keyboard focus policy is <b>XmEXPLICIT</b>, restores keyboard focus to the widget from which the menu was posted.</dd> 
+<dt><b>&lt;Key&gt;</b><b>&lt;osfDown&gt;</b>:</dt> 
+<dd>If the current menu item has a submenu and is in a MenuBar, then this action posts the submenu, disarms the current menu item, and arms the submenu's first traversable menu item.</dd> 
+ 
+<dd>If the current menu item is in a MenuPane, then this action disarms the current menu item and arms the item below it. This action wraps within the MenuPane. The direction of the wrapping depends on the <b>XmNlayoutDirection</b> resource.</dd> 
+<dt><b>&lt;Key&gt;</b><b>&lt;osfLeft&gt;</b>:</dt> 
+<dd>When the current menu item is in a MenuBar, then this action disarms the current item and arms the MenuBar item to the left. This action wraps within the MenuBar.</dd> 
+ 
+<dd>In MenuPanes, if the current menu item is not at the left edge of a MenuPane, this action disarms the current item and arms the item to its left. If the current menu item is at the left edge of a submenu attached to a MenuBar item, then this action unposts the submenu and traverses to the MenuBar item to the left, wrapping if necessary. If that MenuBar item has a submenu, it posts the submenu and arms the first traversable item in the submenu. If the current menu item is at the left edge of a submenu not directly attached to a MenuBar item, then this action unposts the current submenu only.</dd> 
+ 
+<dd>In Popup or Torn-off MenuPanes, when the current menu item is at the left edge, this action wraps within the MenuPane. If the current menu item is at the left edge of the MenuPane and not in the top row, this action wraps to the rightmost menu item in the row above. If the current menu item is in the upper, leftmost corner, this action wraps to the tear-off control, if present, or else it wraps to the bottom, rightmost menu item in the MenuPane. The preceding description applies when the <b>XmNlayoutDirection</b> horizontal direction is <b>XmLEFT_TO_RIGHT</b>. If the <b>XmNlayoutDirection</b> horizontal direction is <b>XmRIGHT_TO_LEFT</b>, then the following applies.</dd> 
+ 
+<dd>If the current menu item is in a MenuBar, then this action disarms the current item and arms the MenuBar item to the left. This action wraps within the MenuBar.</dd> 
+ 
+<dd>In MenuPanes, if the current menu item is a CascadeButton, then this action posts its associated submenu. If the current menu item is not a CascadeButton and is not at the left edge of a MenuPane, this action disarms the current item and arms the item to its left, wrapping if necessary. If the current menu item is not a CascadeButton and is at the left edge of a submenu that is a descendent of a MenuBar, then this action unposts all submenus and traverses to the MenuBar item to the left. If that MenuBar item has a submenu, it posts the submenu and arms the submenu's first traversable item.</dd> 
+ 
+<dd>In Popup or Torn-off menus, if the current menu item is not a CascadeButton and is at the left edge of a row (except the bottom row), this action wraps to the rightmost menu item in the row below. If the current menu item is not a CascadeButton and is in the bottom, leftmost corner of a Popup or Pulldown MenuPane, this action wraps to the tear-off control, if present, or else it wraps to the top, rightmost menu item of the MenuPane.</dd> 
+<dt><b>&lt;Key&gt;</b><b>&lt;osfRight&gt;</b>:</dt> 
+<dd>If the current menu item is in a MenuBar, then this action disarms the current item and arms the MenuBar item to the right. This action wraps within the MenuBar.</dd> 
+ 
+<dd>In MenuPanes, if the current menu item is a CascadeButton, then this action posts its associated submenu. If the current menu item is not a CascadeButton and is not at the right edge of a MenuPane, this action disarms the current item and arms the item to its right, wrapping if necessary. If the current menu item is not a CascadeButton and is at the right edge of a submenu that is a descendent of a MenuBar, then this action unposts all submenus and traverses to the MenuBar item to the right. If that MenuBar item has a submenu, it posts the submenu and arms the submenu's first traversable item.</dd> 
+ 
+<dd>In Popup or Torn-off menus, if the current menu item is not a CascadeButton and is at the right edge of a row (except the bottom row), this action wraps to the leftmost menu item in the row below. If the current menu item is not a CascadeButton and is in the bottom, rightmost corner of a Popup or Pulldown MenuPane, this action wraps to the tear-off control, if present, or else it wraps to the top, leftmost menu item of the MenuPane. The preceding description applies when the <b>XmNlayoutDirection</b> horizontal direction is <b>XmLEFT_TO_RIGHT</b>. If the <b>XmNlayoutDirection</b> horizontal direction is <b>XmRIGHT_TO_LEFT</b>, then the following applies.</dd> 
+ 
+<dd>When the current menu item is in a MenuBar, then this action disarms the current item and arms the MenuBar item to the right. This action wraps within the MenuBar.</dd> 
+ 
+<dd>In MenuPanes, if the current menu item is not at the right edge of a MenuPane, this action disarms the current item and arms the item to its right. If the current menu item is at the right edge of a submenu attached to a MenuBar item, then this action unposts the submenu and traverses to the MenuBar item to the right, wrapping if necessary. If that MenuBar item has a submenu, it posts the submenu and arms the first traversable item in the submenu. If the current menu item is at the right edge of a submenu not directly attached to a MenuBar item, then this action unposts the current submenu only.</dd> 
+ 
+<dd>In Popup or Torn-off MenuPanes, when the current menu item is at the right edge, this action wraps within the MenuPane. If the current menu item is at the right edge of the MenuPane and not in the top row, this action wraps to the leftmost menu item in the row above. If the current menu item is in the upper, rightmost corner, this action wraps to the tear-off control, if present, or else it wraps to the bottom, leftmost menu item in the MenuPane.</dd> 
+<dt><b>&lt;Key&gt;</b><b>&lt;osfUp&gt;</b>:</dt> 
+<dd>When the current menu item is in a MenuPane, then this action disarms the current menu item and arms the item above it. This action wraps within the MenuPane. The direction of the wrapping depends on the <b>XmNlayoutDirection</b> resource.</dd>
+</dl> <h3>Virtual Bindings</h3>
+<p>The bindings for virtual keys are vendor specific. For information about bindings for virtual buttons and keys, see <b><a href="/docs/linux/man/3-virtualbindings/">VirtualBindings</a></b>(3).</p> <h2>RELATED</h2>
+<p><b><a href="/docs/linux/man/3-object/">Object</a></b>(3), <b><a href="/docs/linux/man/3-rectobj/">RectObj</a></b>(3), <b><a href="/docs/linux/man/3-xmcreatelabelgadget/">XmCreateLabelGadget</a></b>(3), <b><a href="/docs/linux/man/3-xmvacreatelabelgadget/">XmVaCreateLabelGadget</a></b>(3), <b><a href="/docs/linux/man/3-xmvacreatemanagedlabelgadget/">XmVaCreateManagedLabelGadget</a></b>(3), <b><a href="/docs/linux/man/3-xmfontlistcreate/">XmFontListCreate</a></b>(3), <b><a href="/docs/linux/man/3-xmstringcreate/">XmStringCreate</a></b>(3), <b><a href="/docs/linux/man/3-xmstringcreateltor/">XmStringCreateLtoR</a></b>(3), and <b><a href="/docs/linux/man/3-xmgadget/">XmGadget</a></b>(3).</p>

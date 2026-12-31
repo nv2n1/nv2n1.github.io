@@ -4,58 +4,54 @@ name: "xmnotebookgetpageinfo"
 section: "3"
 letter: "x"
 url: "/docs/linux/man/3-xmnotebookgetpageinfo/"
-description: "XmNotebookGetPageInfo — A Notebook function that returns page information"
+description: "XmNotebookGetPageInfo – A Notebook function that returns page information \"XmNotebookGetPageInfo\" \"Notebook functions\" \"XmNotebookGetPageInfo\""
 ---
 
-<p><code>XmNotebookGetPageInfo</code> &#8212; A Notebook function that returns page information</p>
-<h2>Synopsis</h2>
-<pre>#include &lt;Xm/Notebook.h&gt;
-<code>XmNotebookPageStatus XmNotebookGetPageInfo</code>(
-<code>Widget notebook</code>,
-<code>int page_number</code>,
-<code>XmNotebookPageInfo *page_info</code>);</pre>
-<h2>Description</h2>
-<p><code>XmNotebookGetPageInfo</code> returns status information for the specified Notebook page.</p>
-<dl COMPACT>
-<dt><i>notebook</i></dt>
-<dd>Specifies the Notebook widget.</dd>
-<dt><i>page_number</i></dt>
-<dd>Specifies the page number to be queried.</dd>
-<dt><i>page_info</i></dt>
-<dd>Points to the structure containing the page information. The structure has the following form:</dd></dl>
+<p><b>XmNotebookGetPageInfo</b> – A Notebook function that returns page information &quot;XmNotebookGetPageInfo&quot; &quot;Notebook functions&quot; &quot;XmNotebookGetPageInfo&quot;</p> <h2>SYNOPSIS</h2>
+<pre><code>#include &lt;Xm/Notebook.h&gt;
+XmNotebookPageStatus XmNotebookGetPageInfo(
+Widget notebook,
+int page_number,
+XmNotebookPageInfo *page_info);</code></pre><h2>DESCRIPTION</h2>
+<p><b>XmNotebookGetPageInfo</b> returns status information for the specified Notebook page.</p>
+<dl> 
+<dt><i>notebook</i></dt> 
+<dd>Specifies the Notebook widget.</dd> 
+<dt><i>page_number</i></dt> 
+<dd>Specifies the page number to be queried.</dd> 
+<dt><i>page_info</i></dt> 
+<dd>Points to the structure containing the page information. The structure has the following form:</dd>
+</dl>
+
 <pre>typedef struct
 {
- int <i>page_number</i>;
- Widget <i>page_widget</i>;
- Widget <i>status_area_widget</i>;
- Widget <i>major_tab_widget</i>;
- Widget <i>minor_tab_widget</i>;
+        int     <i>page_number</i>;
+        Widget  <i>page_widget</i>;
+        Widget  <i>status_area_widget</i>;
+        Widget  <i>major_tab_widget</i>;
+        Widget  <i>minor_tab_widget</i>;
 } XmNotebookPageInfo;
-(<code>void</code>)</pre>
-<dl COMPACT>
-<dl COMPACT>
-<dt><i>page_number</i></dt>
-<dd>Specifies the <i>page_number</i> passed to the function.</dd>
-<dt><i>page_widget</i></dt>
-<dd>Specifies a child widget of the Notebook with a <code>XmNchildType</code> of <code>XmPAGE</code> and a <code>XmNpageNumber</code> equal to <i>page_number</i> if one exists; otherwise set to NULL.</dd>
-<dt><i>status_area_widget</i></dt>
-<dd>Specifies a child widget of the Notebook with a <code>XmNchildType</code> of <code>XmSTATUS_AREA</code> and a <code>XmNpageNumber</code> equal to <i>page_number</i> if one exists; otherwise set to NULL.</dd>
-<dt><i>major_tab_widget</i></dt>
-<dd>Specifies a child widget of the Notebook with a <code>XmNchildType</code> of <code>XmMAJOR_TAB</code> and the nearest <code>XmNpageNumber</code> equal to or less than <i>page_number</i> if one exists; otherwise set to NULL.</dd>
-<dt><i>minor_tab_widget</i></dt>
-<dd>Specifies a child widget of the Notebook with a <code>XmNchildType</code> of <code>XmMINOR_TAB</code> and the nearest <code>XmNpageNumber</code> equal to or less than <i>page_number</i> if one exists; otherwise set to NULL.</dd></dl>
-</dl>
-<p> For a complete definition of Notebook and its associated resources, see <code><a href="/docs/linux/man/3-xmnotebook/">XmNotebook</a></code>(3).</p>
-<h2>Return</h2>
+<b></b>(<b>void</b>)</pre> <dl> 
+<dt><i>page_number</i></dt> 
+<dd>Specifies the <i>page_number</i> passed to the function.</dd> 
+<dt><i>page_widget</i></dt> 
+<dd>Specifies a child widget of the Notebook with a <b>XmNchildType</b> of <b>XmPAGE</b> and a <b>XmNpageNumber</b> equal to <i>page_number</i> if one exists; otherwise set to NULL.</dd> 
+<dt><i>status_area_widget</i></dt> 
+<dd>Specifies a child widget of the Notebook with a <b>XmNchildType</b> of <b>XmSTATUS_AREA</b> and a <b>XmNpageNumber</b> equal to <i>page_number</i> if one exists; otherwise set to NULL.</dd> 
+<dt><i>major_tab_widget</i></dt> 
+<dd>Specifies a child widget of the Notebook with a <b>XmNchildType</b> of <b>XmMAJOR_TAB</b> and the nearest <b>XmNpageNumber</b> equal to or less than <i>page_number</i> if one exists; otherwise set to NULL.</dd> 
+<dt><i>minor_tab_widget</i></dt> 
+<dd>Specifies a child widget of the Notebook with a <b>XmNchildType</b> of <b>XmMINOR_TAB</b> and the nearest <b>XmNpageNumber</b> equal to or less than <i>page_number</i> if one exists; otherwise set to NULL.</dd>
+</dl> <p>For a complete definition of Notebook and its associated resources, see <b><a href="/docs/linux/man/3-xmnotebook/">XmNotebook</a></b>(3).</p> <h2>RETURN</h2>
 <p>Returns one of the following page status values:</p>
-<dl COMPACT>
-<dt><code>XmPAGE_FOUND</code></dt>
-<dd>The specified page was found.</dd>
-<dt><code>XmPAGE_INVALID</code></dt>
-<dd>The specified page number is out of the page number range.</dd>
-<dt><code>XmPAGE_EMPTY</code></dt>
-<dd>The specified page does not have a page widget.</dd>
-<dt><code>XmPAGE_DUPLICATED</code></dt>
-<dd>There is more than one page widget with the specified page number. The more recently managed page widget is used for the page information structure.</dd></dl>
-<h2>Related</h2>
-<p><code><a href="/docs/linux/man/3-xmnotebook/">XmNotebook</a></code>(3).</p>
+<dl> 
+<dt><b>XmPAGE_FOUND</b></dt> 
+<dd>The specified page was found.</dd> 
+<dt><b>XmPAGE_INVALID</b></dt> 
+<dd>The specified page number is out of the page number range.</dd> 
+<dt><b>XmPAGE_EMPTY</b></dt> 
+<dd>The specified page does not have a page widget.</dd> 
+<dt><b>XmPAGE_DUPLICATED</b></dt> 
+<dd>There is more than one page widget with the specified page number. The more recently managed page widget is used for the page information structure.</dd>
+</dl> <h2>RELATED</h2>
+<p><b><a href="/docs/linux/man/3-xmnotebook/">XmNotebook</a></b>(3).</p>

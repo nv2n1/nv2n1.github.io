@@ -4,14 +4,11 @@ name: "xmreptypeinstalltearoffmodelconverter"
 section: "3"
 letter: "x"
 url: "/docs/linux/man/3-xmreptypeinstalltearoffmodelconverter/"
-description: "XmRepTypeInstallTearOffModelConverter — A representation type manager function that installs the resource converter for XmNtearOffModel."
+description: "XmRepTypeInstallTearOffModelConverter – A representation type manager function that installs the resource converter for XmNtearOffModel. \"XmRepTypeInstallTearOff\\%ModelConverter\" \"representation type manager..."
 ---
 
-<p><code>XmRepTypeInstallTearOffModelConverter</code> &#8212; A representation type manager function that installs the resource converter for XmNtearOffModel.</p>
-<h2>Synopsis</h2>
-<pre>#include &lt;Xm/RepType.h&gt;
-<code>void XmRepTypeInstallTearOffModelConverter</code>(<code>void</code>)</pre>
-<h2>Description</h2>
-<p><code>XmRepTypeInstallTearOffModelConverter</code> installs the resource converter that allows values for the <code>XmNtearOffModel</code> resource to be specified in resource default files.</p>
-<h2>Related</h2>
-<p><code><a href="/docs/linux/man/3-xmrowcolumn/">XmRowColumn</a></code>(3).</p>
+<p><b>XmRepTypeInstallTearOffModelConverter</b> – A representation type manager function that installs the resource converter for XmNtearOffModel. &quot;XmRepTypeInstallTearOff\%ModelConverter&quot; &quot;representation type manager functions&quot; &quot;XmRepTypeInstallTearOff\%ModelConverter&quot;</p> <h2>SYNOPSIS</h2>
+<pre><code>#include &lt;Xm/RepType.h&gt;
+void XmRepTypeInstallTearOffModelConverter(void)</code></pre><h2>DESCRIPTION</h2>
+<p><b>XmRepTypeInstallTearOffModelConverter</b> installs the resource converter that allows values for the <b>XmNtearOffModel</b> resource to be specified in resource default files.</p> <h2>RELATED</h2>
+<p><b><a href="/docs/linux/man/3-xmrowcolumn/">XmRowColumn</a></b>(3).</p>
