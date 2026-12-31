@@ -8,334 +8,284 @@ url: "/docs/linux/man/1-renrot/"
 description: "renrot – rename and rotate images according EXIF data"
 ---
 
-<p> renrot &#8211; rename and rotate images according EXIF data </p>
-<h2>SYNOPSIS</h2>
-<p> renrot [OPTIONS] [[<code>&#8212;</code>] FILE1 FILE2 &#8230;]</p>
-<h2>DESCRIPTION</h2>
-<p> <code>Renrot</code> is intended to work with a set of files containing EXIF data and can do two things to them &#8212; rename and rotate. A set of files can be given either explicitly or using the <code>--extension</code> option, which select the files with the given suffix. <code>Renrot</code> operates on files in current working directory, unless given the <code>--work-directory</code> option, which changes this default. </p>
-<p> <code>Renrot</code> renames input files using a flexible name template (which, among others, uses DateTimeOriginal and FileModifyDate EXIF tags, if they exist, otherwise names the file according to the current timestamp). Further, <code>renrot</code> can aggregate files according to the shooting time period or to a given template. </p>
-<p> Additionally, it rotates files and their thumbnails, as per Orientation EXIF tag. If that tag is absent, the program allows to set rotation parameters using <code>--rotate-angle</code> and <code>--rotate-thumb</code> command line options. This is currently implemented only for JPEG format. </p>
-<p> The program can also place commentaries into the following locations: </p>
-<dl>
-<dd> &#8211; Commentary tag from file (see <code>--comment-file</code> option) </dd>
-<p> &#8211; UserComment tag from configuration variable (see &#8220;TAGS&#8221; section)</dl>
-<p> Personal details may be specified via XMP tags defined in a configuration file, see &#8220;TAGS&#8221; section. </p>
-<p> In addition, <code>renrot</code> can aggregate all files in different directories, according to a given date/time pattern template, set with <code>--aggr-template</code>.</p>
-<h2>OPTIONS</h2>
-<dl>
-<dt><code>-c</code> or <code>--config-file</code> <i></i><i>FILE</i><i></i></dt>
-<dd> Path to the configuration file.</dd>
-<dt><code>-d</code> or <code>--work-directory</code> <i></i><i>DIR</i><i></i></dt>
-<dd> Define the working directory.</dd>
-<dt><code>--exclude</code> <i></i><i>FILE</i><i></i></dt>
-<dd> Specify files to exclude. Wildcards are not allowed. If a set of files is given, there must be as many occurrences of this option as there are files in the set.</dd>
-<dt><code>--sub-fileset</code> <i></i><i>FILE</i><i></i></dt>
-<dd> Get names of files to operate upon from <i></i><i>FILE</i><i></i>. The file must contain a file name per line. This option is useful when you need to process only a set of X from Y files in the directory. If specified, the rest of files given in the command line is ignored.</dd>
-<dt><code>-e</code> or <code>--extension</code> <i></i><i>EXTENSION</i><i></i></dt>
-<dd> Process the files with given <i></i><i>EXTENSION</i><i></i> (JPG, jpeg, CRW, crw, etc). Depending on the operating system, the extension search might or might not be case-sensitive.</dd>
-<dt><code>--mtime</code>, <code>--no-mtime</code></dt>
-<dd> Defines whether to set the file&#8217;s mtime, using DateTimeOriginal tag value. Use <code>--no-mtime</code> to set it to current time stamp after processing.</dd>
-<dt><code>--no-renrot</code> or <code>--nochg</code></dt>
-<dd> Do not rename, rotate, tag and mtime images. It saves files from any changes while allows to do aggregation, contact sheet generation e.t.c.</dd>
-<dt><code>--use-color</code>, <code>--no-use-color</code></dt>
-<dd> Colorize output. This does NOT work under Windows.</dd>
-<dt><code>--dry-run</code></dt>
-<dd> Do not do anything, only print would have been done.</dd>
-<dt><code>-g</code> or <code>--generate-thumb</code></dt>
-<dd> Generation and writing ThumbnailImage tag. The original value of the ThumbnailImage tag remains intact. To rewrite it you need to delete it first (look exiftool examples).</dd>
-<dt><code>--use-ipc</code>, <code>--no-use-ipc</code></dt>
-<dd> Rotate thumbnails using pipe, rather than files. This does NOT work under Windows.</dd>
-<dt><code>-v</code></dt>
-<dd> Increase debugging level by 1. Debugging levels from 1 to 4 are internal levels, the levels from 5 till 9 are equivalent to levels 1-5 levels ExifTool with the maximum verbosity for <code>renrot</code>.</dd>
-<dt><code>-?</code> or <code>--help</code></dt>
-<dd> Display short usage summary and exit.</dd>
-<dt><code>--version</code></dt>
-<dd> Output version information and exit.</dd></dl>
-<h2><code>AGGREGATION</code></h2>
-<dl>
-<dt><code>--aggr-mode</code> <i></i><i>MODE</i><i></i></dt>
-<dd> Run aggregation process in given <i></i><i>MODE</i><i></i>. Possible values are: none, delta or template.</dd>
-<dt><code>--aggr-delta</code> <i></i><i>NUMBER</i><i></i></dt>
-<dd> Aggregation time delta, in seconds. Files with DateTimeOriginal and ones of the previous file delta, greater than <code>--aggr-delta</code> are placed in the directories, with the names are constructed by concatenating the value of the <code>--aggr-directory</code> option and the directory name counter.</dd>
-<dt><code>--aggr-directory</code> <i></i><i>DIR</i><i></i></dt>
-<dd> Aggregation directory name prefix (default is <i>Images</i>), have to be on the same file system (or on the file system which supports symbolic links in case of virtual aggregation), relative to the current working directory or an absolute path.</dd>
-<dt><code>-a</code> or <code>--aggr-template</code> <i></i><i>TEMPLATE</i><i></i></dt>
-<dd> File name template to use for file aggregation. Images are aggregated by date/time patterns. You may use combination of %d, %H, %M, %m, %S, %Y, and %y meta-characters. The template can also be defined in the configuration file (see Aggregation Template variable). The default is <i></i>%Y<i>%m%d</i>. For the detailed description, refer to <code>--name-template</code> option. For practical uses, see &#8220;TEMPLATE EXAMPLES&#8221; section.</dd>
-<dt><code>--aggr-virtual</code>, <code>--no-aggr-virtual</code></dt>
-<dd> Defines virtualization for existent aggregation modes. The main effect of <code>--aggr-virtual</code> is that any files to be aggregated remain untouched in their places, and relative symbolic links pointing to them are stored in the directory tree created. Use <code>--no-aggr-virtual</code> to prevent virtualization.</dd></dl>
-<h2><code>CONTACT SHEET GENERATOR</code></h2>
-<dl>
-<dt><code>--contact-sheet</code>, <code>--no-contact-sheet</code> or <code>--cs</code>, <code>--no-cs</code></dt>
-<dd> Create the contact sheet. Currently it works with ThumbnailImage EXIFs and the files defined as thumbnails (see the option <code>--contact-sheet-thm</code>, below)</dd>
-<dt><code>--contact-sheet-file</code> or <code>--cs-file</code> <i></i><i>FILE</i><i></i></dt>
-<dd> Base file name for montage files.</dd>
-<dt><code>--contact-sheet-dir</code> or <code>--cs-dir</code> <i></i><i>DIR</i><i></i></dt>
-<dd> Temporary directory for montage (created in the begining and deleted at the end of the process)</dd>
-<dt><code>--contact-sheet-thm</code> or <code>--cs-thm</code></dt>
-<dd> Files for the montage are already thumbnails</dd></dl>
-<p> Options bellow are native ImageMagic montage options look ImageMagick documentation for montage options: <i>montage --help</i> and <i><a rel="nofollow" href="http://www.imagemagick.org/">http://www.imagemagick.org/</a></i> </p>
-<p> Note please, for <i></i><i>COLOR</i><i></i> use RGB triplets only like <i>000</i> for the <i>black</i> or <i>F00</i> for the <i>red</i>.</p>
-<dl>
-<dt><code>--contact-sheet-tile</code> or <code>--cs-tile</code> <i></i><i>GEOMETRY</i><i></i></dt>
-<dd> Tile MxN (IM: -tile)</dd>
-<dt><code>--contact-sheet-title</code> or <code>--cs-title</code> <i></i><i>STRING</i><i></i></dt>
-<dd> Set the title of the contact sheet (IM: -title).</dd>
-<dt><code>--contact-sheet-bg</code> or <code>--cs-bg</code> <i></i><i>COLOR</i><i></i></dt>
-<dd> Background color (IM: -background).</dd>
-<dt><code>--contact-sheet-bd</code> or <code>--cs-bd</code> <i></i><i>COLOR</i><i></i></dt>
-<dd> Border color (IM: -bordercolor).</dd>
-<dt><code>--contact-sheet-mt</code> or <code>--cs-mt</code> <i></i><i>COLOR</i><i></i></dt>
-<dd> Frame color (IM: -mattecolor).</dd>
-<dt><code>--contact-sheet-fn</code> or <code>--cs-fn</code> <i></i><i>STRING</i><i></i></dt>
-<dd> Render text with this font (IM: -font).</dd>
-<dt><code>--contact-sheet-fl</code> or <code>--cs-fl</code> <i></i><i>COLOR</i><i></i></dt>
-<dd> Color to fill the text (IM: -fill).</dd>
-<dt><code>--contact-sheet-lb</code> or <code>--cs-lb</code> <i></i><i>STRING</i><i></i></dt>
-<dd> Assign a label to an image (IM: -label).</dd>
-<dt><code>--contact-sheet-fr</code> or <code>--cs-fr</code> <i></i><i>GEOMETRY</i><i></i></dt>
-<dd> Surround image with an ornamental border in N pixels (IM: -frame).</dd>
-<dt><code>--contact-sheet-pntsz</code> or <code>--cs-pntsz</code> <i></i><i>NUMBER</i><i></i></dt>
-<dd> Font point size (IM: -pointsize).</dd>
-<dt><code>--contact-sheet-shadow</code> or <code>--cs-shadow</code></dt>
-<dd> Set the shadow beneath a tile to simulate depth (IM: -shadow).</dd>
-<dt><code>--contact-sheet-thm-fl</code> or <code>--cs-thm-fl</code> <i></i><i>COLOR</i><i></i></dt>
-<dd> Color to fill the text in generated thumbnail.</dd>
-<dt><code>--contact-sheet-thm-fn</code> or <code>--cs-thm-fn</code> <i></i><i>STRING</i><i></i></dt>
-<dd> Render the generated thumbnail text with this font (IM: -font).</dd>
-<dt><code>--contact-sheet-thm-grfr</code> or <code>--cs-thm-grfr</code> <i></i><i>COLOR</i><i></i></dt>
-<dd> Generated thumbnail background gradient COLOR-from</dd>
-<dt><code>--contact-sheet-thm-grto</code> or <code>--cs-thm-grto</code> <i></i><i>COLOR</i><i></i></dt>
-<dd> Generated thumbnail background gradient COLOR-to</dd>
-<dt><code>--contact-sheet-thm-text</code> or <code>--cs-thm-text</code> <i></i><i>STRING</i><i></i></dt>
-<dd> Generated thumbnail text</dd>
-<dt><code>--contact-sheet-rank</code> or <code>--cs-rank</code></dt>
-<dd> Run ranking process according to the ranks defined with <code>--contact-sheet-rank-file</code> The result is the colored frames of the thumbnails of contact sheets.</dd>
-<dt><code>--contact-sheet-rank-file</code> or <code>--cs-rank-file</code></dt>
-<dd> Path to the file with ranks. Its format is a &#8220;file rankcolor&#8221; per line. Filename separated from the color by space or tabulation.</dd>
-<dl>
-<dl>
-<dd> 01.file.jpg red </dd>
-<p> 02.JPG CornflowerBlue </p>
-<p> 03.jpg aquamarine </p>
-<p> 04.file.JPG green</dl>
+<p>renrot – rename and rotate images according EXIF data</p> <h2>SYNOPSIS</h2>
+<pre><code>renrot [OPTIONS] [[--] FILE1 FILE2 ...]</code></pre><h2>DESCRIPTION</h2>
+<p><b>Renrot</b> is intended to work with a set of files containing EXIF data and can do two things to them -- rename and rotate. A set of files can be given either explicitly or using the <b>--extension</b> option, which select the files with the given suffix. <b>Renrot</b> operates on files in current working directory, unless given the <b>--work-directory</b> option, which changes this default.</p>
+<p><b>Renrot</b> renames input files using a flexible name template (which, among others, uses DateTimeOriginal and FileModifyDate EXIF tags, if they exist, otherwise names the file according to the current timestamp). Further, <b>renrot</b> can aggregate files according to the shooting time period or to a given template.</p>
+<p>Additionally, it rotates files and their thumbnails, as per Orientation EXIF tag. If that tag is absent, the program allows to set rotation parameters using <b>--rotate-angle</b> and <b>--rotate-thumb</b> command line options. This is currently implemented only for JPEG format.</p>
+<p>The program can also place commentaries into the following locations:</p>
+
+<p>- Commentary tag from file (see <b>--comment-file</b> option)</p><p>- UserComment tag from configuration variable (see &quot;TAGS&quot; section)</p> <p>Personal details may be specified via XMP tags defined in a configuration file, see &quot;TAGS&quot; section.</p>
+<p>In addition, <b>renrot</b> can aggregate all files in different directories, according to a given date/time pattern template, set with <b>--aggr-template</b>.</p> <h2>OPTIONS</h2>
+<dl> 
+<dt><b>-c</b> or <b>--config-file</b> <i>FILE</i></dt> 
+<dd>Path to the configuration file.</dd> 
+<dt><b>-d</b> or <b>--work-directory</b> <i>DIR</i></dt> 
+<dd>Define the working directory.</dd> 
+<dt><b>--exclude</b> <i>FILE</i></dt> 
+<dd>Specify files to exclude. Wildcards are not allowed. If a set of files is given, there must be as many occurrences of this option as there are files in the set.</dd> 
+<dt><b>--sub-fileset</b> <i>FILE</i></dt> 
+<dd>Get names of files to operate upon from <i>FILE</i>. The file must contain a file name per line. This option is useful when you need to process only a set of X from Y files in the directory. If specified, the rest of files given in the command line is ignored.</dd> 
+<dt><b>-e</b> or <b>--extension</b> <i>EXTENSION</i></dt> 
+<dd>Process the files with given <i>EXTENSION</i> (JPG, jpeg, CRW, crw, etc). Depending on the operating system, the extension search might or might not be case-sensitive.</dd> 
+<dt><b>--mtime</b>, <b>--no-mtime</b></dt> 
+<dd>Defines whether to set the file's mtime, using DateTimeOriginal tag value. Use <b>--no-mtime</b> to set it to current time stamp after processing.</dd> 
+<dt><b>--no-renrot</b> or <b>--nochg</b></dt> 
+<dd>Do not rename, rotate, tag and mtime images. It saves files from any changes while allows to do aggregation, contact sheet generation e.t.c.</dd> 
+<dt><b>--use-color</b>, <b>--no-use-color</b></dt> 
+<dd>Colorize output. This does NOT work under Windows.</dd> 
+<dt><b>--dry-run</b></dt> 
+<dd>Do not do anything, only print would have been done.</dd> 
+<dt><b>-g</b> or <b>--generate-thumb</b></dt> 
+<dd>Generation and writing ThumbnailImage tag. The original value of the ThumbnailImage tag remains intact. To rewrite it you need to delete it first (look exiftool examples).</dd> 
+<dt><b>--use-ipc</b>, <b>--no-use-ipc</b></dt> 
+<dd>Rotate thumbnails using pipe, rather than files. This does NOT work under Windows.</dd> 
+<dt><b>-v</b></dt> 
+<dd>Increase debugging level by 1. Debugging levels from 1 to 4 are internal levels, the levels from 5 till 9 are equivalent to levels 1-5 levels ExifTool with the maximum verbosity for <b>renrot</b>.</dd> 
+<dt><b>-?</b> or <b>--help</b></dt> 
+<dd>Display short usage summary and exit.</dd> 
+<dt><b>--version</b></dt> 
+<dd>Output version information and exit.</dd>
+</dl> <h2><b>AGGREGATION</b></h2>
+<dl> 
+<dt><b>--aggr-mode</b> <i>MODE</i></dt> 
+<dd>Run aggregation process in given <i>MODE</i>. Possible values are: none, delta or template.</dd> 
+<dt><b>--aggr-delta</b> <i>NUMBER</i></dt> 
+<dd>Aggregation time delta, in seconds. Files with DateTimeOriginal and ones of the previous file delta, greater than <b>--aggr-delta</b> are placed in the directories, with the names are constructed by concatenating the value of the <b>--aggr-directory</b> option and the directory name counter.</dd> 
+<dt><b>--aggr-directory</b> <i>DIR</i></dt> 
+<dd>Aggregation directory name prefix (default is <i>Images</i>), have to be on the same file system (or on the file system which supports symbolic links in case of virtual aggregation), relative to the current working directory or an absolute path.</dd> 
+<dt><b>-a</b> or <b>--aggr-template</b> <i>TEMPLATE</i></dt> 
+<dd>File name template to use for file aggregation. Images are aggregated by date/time patterns. You may use combination of <b>%d</b><b></b>, <b></b><b>%H</b><b></b>, <b></b><b>%M</b><b></b>, <b></b><b>%m</b><b></b>, <b></b><b>%S</b><b></b>, <b></b><b>%Y</b><b></b>, and <b></b><b>%y</b><b></b> meta-characters. The template can also be defined in the configuration file (see Aggregation Template variable). The default is <i></i><i>%Y</i><i>%m%d</i>. For the detailed description, refer to <b>--name-template</b> option. For practical uses, see &quot;TEMPLATE EXAMPLES&quot; section.</dd> 
+<dt><b>--aggr-virtual</b>, <b>--no-aggr-virtual</b></dt> 
+<dd>Defines virtualization for existent aggregation modes. The main effect of <b>--aggr-virtual</b> is that any files to be aggregated remain untouched in their places, and relative symbolic links pointing to them are stored in the directory tree created. Use <b>--no-aggr-virtual</b> to prevent virtualization.</dd>
+</dl> <h2><b>CONTACT SHEET GENERATOR</b></h2>
+<dl> 
+<dt><b>--contact-sheet</b>, <b>--no-contact-sheet</b> or <b>--cs</b>, <b>--no-cs</b></dt> 
+<dd>Create the contact sheet. Currently it works with ThumbnailImage EXIFs and the files defined as thumbnails (see the option <b>--contact-sheet-thm</b>, below)</dd> 
+<dt><b>--contact-sheet-file</b> or <b>--cs-file</b> <i>FILE</i></dt> 
+<dd>Base file name for montage files.</dd> 
+<dt><b>--contact-sheet-dir</b> or <b>--cs-dir</b> <i>DIR</i></dt> 
+<dd>Temporary directory for montage (created in the begining and deleted at the end of the process)</dd> 
+<dt><b>--contact-sheet-thm</b> or <b>--cs-thm</b></dt> 
+<dd>Files for the montage are already thumbnails</dd>
 </dl>
-<dl>
-<dd>
-<p> Only the files found in the file will be ranked.</dd></dl>
+<p>Options bellow are native ImageMagic montage options look ImageMagick documentation for montage options: <i>montage --help</i> and <i>http://www.imagemagick.org/</i></p>
+<p>Note please, for <i>COLOR</i> use RGB triplets only like <i>000</i> for the <i>black</i> or <i>F00</i> for the <i>red</i>.</p>
+<dl> 
+<dt><b>--contact-sheet-tile</b> or <b>--cs-tile</b> <i>GEOMETRY</i></dt> 
+<dd>Tile MxN (IM: -tile)</dd> 
+<dt><b>--contact-sheet-title</b> or <b>--cs-title</b> <i>STRING</i></dt> 
+<dd>Set the title of the contact sheet (IM: -title).</dd> 
+<dt><b>--contact-sheet-bg</b> or <b>--cs-bg</b> <i>COLOR</i></dt> 
+<dd>Background color (IM: -background).</dd> 
+<dt><b>--contact-sheet-bd</b> or <b>--cs-bd</b> <i>COLOR</i></dt> 
+<dd>Border color (IM: -bordercolor).</dd> 
+<dt><b>--contact-sheet-mt</b> or <b>--cs-mt</b> <i>COLOR</i></dt> 
+<dd>Frame color (IM: -mattecolor).</dd> 
+<dt><b>--contact-sheet-fn</b> or <b>--cs-fn</b> <i>STRING</i></dt> 
+<dd>Render text with this font (IM: -font).</dd> 
+<dt><b>--contact-sheet-fl</b> or <b>--cs-fl</b> <i>COLOR</i></dt> 
+<dd>Color to fill the text (IM: -fill).</dd> 
+<dt><b>--contact-sheet-lb</b> or <b>--cs-lb</b> <i>STRING</i></dt> 
+<dd>Assign a label to an image (IM: -label).</dd> 
+<dt><b>--contact-sheet-fr</b> or <b>--cs-fr</b> <i>GEOMETRY</i></dt> 
+<dd>Surround image with an ornamental border in N pixels (IM: -frame).</dd> 
+<dt><b>--contact-sheet-pntsz</b> or <b>--cs-pntsz</b> <i>NUMBER</i></dt> 
+<dd>Font point size (IM: -pointsize).</dd> 
+<dt><b>--contact-sheet-shadow</b> or <b>--cs-shadow</b></dt> 
+<dd>Set the shadow beneath a tile to simulate depth (IM: -shadow).</dd> 
+<dt><b>--contact-sheet-thm-fl</b> or <b>--cs-thm-fl</b> <i>COLOR</i></dt> 
+<dd>Color to fill the text in generated thumbnail.</dd> 
+<dt><b>--contact-sheet-thm-fn</b> or <b>--cs-thm-fn</b> <i>STRING</i></dt> 
+<dd>Render the generated thumbnail text with this font (IM: -font).</dd> 
+<dt><b>--contact-sheet-thm-grfr</b> or <b>--cs-thm-grfr</b> <i>COLOR</i></dt> 
+<dd>Generated thumbnail background gradient COLOR-from</dd> 
+<dt><b>--contact-sheet-thm-grto</b> or <b>--cs-thm-grto</b> <i>COLOR</i></dt> 
+<dd>Generated thumbnail background gradient COLOR-to</dd> 
+<dt><b>--contact-sheet-thm-text</b> or <b>--cs-thm-text</b> <i>STRING</i></dt> 
+<dd>Generated thumbnail text</dd> 
+<dt><b>--contact-sheet-rank</b> or <b>--cs-rank</b></dt> 
+<dd>Run ranking process according to the ranks defined with <b>--contact-sheet-rank-file</b> The result is the colored frames of the thumbnails of contact sheets.</dd> 
+<dt><b>--contact-sheet-rank-file</b> or <b>--cs-rank-file</b></dt> 
+<dd>Path to the file with ranks. Its format is a &quot;file rankcolor&quot; per line. Filename separated from the color by space or tabulation.</dd>
+</dl> 
+<p>01.file.jpg red</p><p>02.JPG CornflowerBlue</p>
+<p>03.jpg aquamarine</p>
+<p>04.file.JPG green</p> <p>Only the files found in the file will be ranked.</p> <h2><b>KEYWORDIZER</b></h2>
+<dl> 
+<dt><b>--keywords</b>, <b>--no-keywords</b></dt> 
+<dd>Whether to fill Keywords tag. Default is to not. Be careful, since with this option enabled, the existing keywords are rewriten. The keywords are taken from <i>.keywords</i> file or file specified with option <b>--keywords-file</b>.</dd> 
+<dt><b>-k</b> or <b>--keywords-file</b> <i>FILE</i></dt> 
+<dd>Path to the file with keywords. Its format is a keyword per line. The CR and LF symbols are removed. Empty (only whitespace) lines are ignored. Any leading and trailing whitespace is removed. For example, the line &quot; _Test_ CRLF&quot; is read as &quot;_Test_&quot;.</dd> 
+<dt><b>--keywords-replace</b>, <b>--no-keywords-replace</b></dt> 
+<dd>Replace existing Keywords tag list rather than add new values to it. Default is not to replace.</dd>
+</dl> <h2><b>RENAMING</b></h2>
+<dl> 
+<dt><b>-n</b> or <b>--name-template</b> <i>TEMPLATE</i></dt> 
+<dd>A template to use for creating new file names while renaming. It can also be defined in the configuration file (variable Name Template). The default is <i>%Y</i><i>%m%d%H%M%S</i>. For practical uses, see &quot;TEMPLATE EXAMPLES&quot; section. <p>Interpreted sequences are:</p> </dd>
+</dl> 
+<p><b>%%</b>	a literal %</p><p><b>%#</b>	a literal #</p>
+<p><b>%C</b><b></b>	Numeric part of the original file name. Implemented for the sake of cameras, that do not supply FileNumber EXIF tag (currently all makes, except <i>Canon</i>). Such cameras generate file names starting with letters and ended with digits. No other symbols are allowed in file names, except &quot;-&quot;, &quot;.&quot; and &quot;_&quot;.</p>
+<p><b>%c</b><b></b>	Ordinal number of file in the processed file set (see also <b>--counter-fixed-field</b> option).</p>
+<p><b>%d</b><b></b>	Day of month (01-31).</p>
+<p><b>%E</b><b></b>	The value of ExposureTime tag, if defined.</p>
+<p><b>%e</b><b></b>	Old file extension</p>
+<p><b>%F</b><b></b>	The value of FNumber tag, if defined.</p>
+<p><b>%H</b><b></b>	Hour (00-23).</p>
+<p><b>%I</b><b></b>	The value of ISO tag, if defined.</p>
+<p><b>%i</b><b></b>	FileNumber tag if exists (otherwise, it is replaced by string &quot;NA&quot;).</p>
+<p><b>%M</b><b></b>	Minute (00-59).</p>
+<p><b>%m</b><b></b>	Month (01-12).</p>
+<p><b>%n</b><b></b>	Previous filename (the one before <b>renrot</b> started processing).</p>
+<p><b>%O</b><b></b>	Base part of the original filename (see <b></b><b>%o</b><b></b>). In other words, the first part from the beginning to the last dot character.</p>
+<p><b>%o</b><b></b>	The name file had before it was processed by <b>renrot</b> for the first time. If the file was processed only once, the tag RenRotFileNameOriginal is set to the original file name.</p>
+<p><b>%S</b><b></b>	Second (00-59)</p>
+<p><b>%W</b><b></b>	The value of WhiteBalance tag, if defined.</p>
+<p><b>%Y</b><b></b>	Year with the century (1900, 1901, and so on)</p>
+<p><b>%y</b><b></b>	Year without a century (00..99)</p>
+<p>You can use value of any EXIF tag to be included as name part. To do that you need to embrace tag name with sign <b>&quot;#&quot;</b>, while building name template (see &quot;TEMPLATE EXAMPLES&quot;).</p>
+<p>Be careful, since any binary EXIF (like ThumbnaiImage) can produce totally unexpected results.</p> 
+<dl> 
+<dt><b>--no-rename</b></dt> 
+<dd>Do not rename files (default is to rename them to YYYYmmddHHMMSS.ext)</dd> 
+<dt><b>--counter-fixed-field</b>, <b>--no-counter-fixed-field</b></dt> 
+<dd>Set fixed length for file counter, used in file name templates (see <b>%c</b><b></b>). It is enabled by default. Use <b>--no-counter-fixed-field</b> to undo its effect.</dd> 
+<dt><b>--counter-start</b> <i>NUMBER</i></dt> 
+<dd>Initial value for the file counter (default is <i>1</i>)</dd> 
+<dt><b>--counter-step</b> <i>NUMBER</i></dt> 
+<dd>Step to increment file counter with (default is <i>1</i>)</dd>
+</dl> <h2><b>ROTATING</b></h2>
+<dl> 
+<dt><b>-r</b> or <b>--rotate-angle</b> <i>ANGLE</i></dt> 
+<dd>Define the angle to rotate files and thumbnails. Allowed values for <i>ANGLE</i> are 90, 180 or 270. It is useful for files not having Orientation tag.</dd> 
+<dt><b>--rotate-thumb</b> <i>ANGLE</i></dt> 
+<dd>Rotate only thumbnails. Allowed values for <i>ANGLE</i> are 90, 180 or 270 degrees. Use if the files which were already rotated, but their thumbnails were not.</dd> 
+<dt><b>--only-orientation</b></dt> 
+<dd>Rotate by changing the value of Orientation tag, no real rotation will be made. The sequence of values to rotate an image from normal (0 degrees) by 90 degrees clockwise is: 0 -&gt; 90 -&gt; 180 -&gt; 270 -&gt; 0. It means. set Orientation tag to 90cw after the first rotation, and increase that value by 90 each time the rotation is applied. For 270cw the rotation algorithm uses the reverted sequence. Rotation by 180cw triggers values in two pairs: 0 &lt;-&gt; 180 and 90 &lt;-&gt; 270. This option cannot be applied to mirror values of Orientation tag.</dd> 
+<dt><b>--trim</b>, <b>--no-trim</b></dt> 
+<dd>Pass the &quot;-trim&quot; option to <b><a href="/docs/linux/man/1-jpegtran/">jpegtran</a></b>(1), to trim if needed. By default, trimming is enabled. Use <b>--no-trim</b> to disable it.</dd> 
+<dt><b>--no-rotate</b></dt> 
+<dd>Do not rotate images (default is to rotate according to EXIF data).</dd>
+</dl> <h2><b>TAG WRITER</b></h2>
+<dl> 
+<dt><b>--comment-file</b> <i>FILE</i></dt> 
+<dd>File with commentaries. It is a low priority alias to <i>TagFile = Comment: FILE</i>.</dd> 
+<dt><b>--user-comment</b> <i>STRING</i></dt> 
+<dd>A low priority alias to <i>--tag UserComment: STRING</i></dd> 
+<dt><b>-t</b> or <b>--tag</b> <i>TAG</i></dt> 
+<dd>See the section &quot;TAGS&quot;, for the detailed description</dd> 
+<dt><b>--no-tags</b></dt> 
+<dd>No user's defined tags will be written.</dd>
+</dl> <h2><b>TEMPLATE EXAMPLES</b></h2>
+<p>The name template &quot;01.%c.%Y%m%d%H%M%S.%i.shtr-%E.f-%F.wb-%W.iso-%I&quot; (where <i>F</i> stays for FNumber, <i>E</i> for ExposureTime, <i>I</i> for ISO and <i>W</i> for WhiteBalance) can produce the following names:</p>
+
+<p>01.0021.20030414103656.NA.shtr-1by40.f-2.8.wb-Auto.iso-160.jpg</p><p>01.0024.20040131230857.100-0078.shtr-1by320.f-2.8.wb-Auto.iso-50.jpg</p>
+<p>01.0022.20000820222108.NA.jpg</p> <p>The name template &quot;01.%c.%Y%m%d%H%M%S.%i.shtr-#ExposureTime#.f-#FNumber#.wb-#WhiteBalance#.iso-#ISO#&quot; can produce the following names:</p>
+
+<p>01.0021.20030414103656.NA.shtr-1_40.f-2.8.wb-Auto.iso-160.jpg</p><p>01.0024.20040131230857.100-0078.shtr-1_320.f-2.8.wb-Auto.iso-50.jpg</p>
+<p>01.0022.20000820222108.NA.jpg</p> <p>The aggregation template &quot;%Y%m%d&quot; produces the following aggregation:</p>
+<p>these three files</p>
+
+<p>01.11.20030414103656.NA.jpg</p><p>01.12.20030414103813.NA.jpg</p>
+<p>01.13.20030414103959.NA.jpg</p> <p>will be stored in the directory <i>20030414</i>, and</p>
+
+<p>01.14.20040131130857.100-0078.jpg</p><p>01.15.20040131131857.100-0079.jpg</p>
+<p>01.16.20040131133019.100-0080.jpg</p> <p>will be stored in the directory <i>20040131</i>.</p> <h2>CONFIG</h2>
+<p>A configuration file can be used to set some variables. <b>Renrot</b> looks for its configuration file, named <i>renrot.conf</i>, in system configuration directories <i>/etc/renrot</i> and <i>/usr/local/etc/renrot</i>, and in subdirectory <i>.renrot</i>. of the current user home directory. An alternate configuration file can also be explicitly given using the <b>--config-file</b> option.</p>
+<p>The configuration file consists of a set of case-insensive keywords and their values separated by equal sign. Each such keyword/value pair occupies a separate line. Boolean variables can have one of the following values: 0, No, False, Off, Disable for false, and 1, Yes, True, On, Enable for true.</p>
+<p>The variables defined for use in the configuration file are, for example:</p>
+<dl> 
+<dt><b>mtime</b></dt> 
+<dd>Set to &quot;Yes&quot; for synchronize mtime with tags, otherwise set it to &quot;No&quot;.</dd> 
+<dt><b>name template</b></dt> 
+<dd>File name template (see <b>--name-template</b>, for the description).</dd> 
+<dt><b>trim</b></dt> 
+<dd>Set to &quot;Yes&quot; to trim rotated images when using <b><a href="/docs/linux/man/1-jpegtran/">jpegtran</a></b>(1).</dd> 
+<dt><b>aggregation mode</b></dt> 
+<dd>Aggregation mode, possible values are: none, delta or template.</dd> 
+<dt><b>aggregation template</b></dt> 
+<dd>Aggregation template, which defines the file aggregation (see <b>--aggr-template</b>, for the description).</dd> 
+<dt><b>aggregation virtual</b></dt> 
+<dd>Defines virtualization for the existing aggregation modes (see the <b>--aggr-virtual</b> option).</dd> 
+<dt><b>Tag</b>, <b>TagFile</b></dt> 
+<dd>Refer to the section &quot;TAGS&quot;, for the detailed description</dd> 
+<dt><b>include</b></dt> 
+<dd>Include the named file.</dd>
+</dl> <h2>TAGS</h2>
+<p>A <i>TAG</i> is defined by the following combination: <i>TagName [Group]: 'value'</i>. The defined tags are selected to be set and writen to the EXIF tree using the command line option <b>--tag</b> and/or configuration file options <b>Tag</b>.</p>
+<p>The syntax of the command line option <b>--tag</b> is:</p>
+
+<p><b>--tag</b> <i>TagName [Group]: 'value'</i></p>
+<p>The syntax of the configuration file option <b>Tag</b>:</p>
+
+<p><b>Tag</b> = <i>TagName [Group]: 'value'</i></p>
+<p>The parameters <i>TagName</i> and <i>Group</i> are passed to ExifTool as is. The name of the group must be enclosed in square brackets. Its <i>value</i> (after the semicolon) can be enclosed in single quotes.</p>
+<p>The TagFile keyword allows to set multi-line tags from a file. Its syntax is:</p>
+
+<p><b>TagFile</b> = <i>TagName [Group]:</i> <i>FILE</i></p>
+<p>The following table summarizes the tags that can be used with the <b>--tag</b> option and <b>Tag</b> keyword:</p>
+<dl> 
+<dt><b>Copyright</b></dt> 
+<dd>Copyright notes.</dd> 
+<dt><b>Comment</b></dt> 
+<dd>General comment.</dd> 
+<dt><b>UserComment</b></dt> 
+<dd>Anything you would like to put as a comment.</dd> 
+<dt><b>CreatorContactInfoCiAdrCity</b></dt> 
+<dd>A city tag.</dd> 
+<dt><b>CreatorContactInfoCiAdrCtry</b></dt> 
+<dd>A country tag.</dd> 
+<dt><b>CreatorContactInfoCiAdrExtadr</b></dt> 
+<dd>Extended address (usually includes street and apartment number).</dd> 
+<dt><b>CreatorContactInfoCiAdrPcode</b></dt> 
+<dd>Zip code.</dd> 
+<dt><b>CreatorContactInfoCiAdrRegion</b></dt> 
+<dd>Region.</dd> 
+<dt><b>CreatorContactInfoCiEmailWork</b></dt> 
+<dd>Email.</dd> 
+<dt><b>CreatorContactInfoCiTelWork</b></dt> 
+<dd>Phone number.</dd> 
+<dt><b>CreatorContactInfoCiUrlWork</b></dt> 
+<dd>URL.</dd>
 </dl>
-<h2><code>KEYWORDIZER</code></h2>
-<dl>
-<dt><code>--keywords</code>, <code>--no-keywords</code></dt>
-<dd> Whether to fill Keywords tag. Default is to not. Be careful, since with this option enabled, the existing keywords are rewriten. The keywords are taken from <i>.keywords</i> file or file specified with option <code>--keywords-file</code>.</dd>
-<dt><code>-k</code> or <code>--keywords-file</code> <i></i><i>FILE</i><i></i></dt>
-<dd> Path to the file with keywords. Its format is a keyword per line. The CR and LF symbols are removed. Empty (only whitespace) lines are ignored. Any leading and trailing whitespace is removed. For example, the line <tt>&quot; _Test_ CRLF&quot;</tt> is read as <tt>&quot;_Test_&quot;</tt>.</dd>
-<dt><code>--keywords-replace</code>, <code>--no-keywords-replace</code></dt>
-<dd> Replace existing Keywords tag list rather than add new values to it. Default is not to replace.</dd></dl>
-<h2><code>RENAMING</code></h2>
-<dl>
-<dt><code>-n</code> or <code>--name-template</code> <i></i><i>TEMPLATE</i><i></i></dt>
-<dd> A template to use for creating new file names while renaming. It can also be defined in the configuration file (variable Name Template). The default is <i></i>%Y<i>%m%d%H%M%S</i>. For practical uses, see &#8220;TEMPLATE EXAMPLES&#8221; section. </dd>
-<p> Interpreted sequences are:</p>
-<dl>
-<dl>
-<dd> <code>%%</code><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>a literal %</dd>
-<p> <code>%#</code><tt>&nbsp;&nbsp;&nbsp;</tt>a literal #</p>
-<p> %C<tt>&nbsp;&nbsp;&nbsp;</tt>Numeric part of the original file name. Implemented for the sake<br/>
- of cameras, that do not supply FileNumber EXIF tag (currently all makes, except <i>Canon</i>). Such cameras generate file names starting with letters and ended with digits. No other symbols are allowed in file names, except <tt>&quot;-&quot;</tt>, <tt>&quot;.&quot;</tt> and <tt>&quot;_&quot;</tt>. </p>
-<p> %c<tt>&nbsp;&nbsp;&nbsp;</tt>Ordinal number of file in the processed file set (see also<br/>
- <code>--counter-fixed-field</code> option). </p>
-<p> %d<tt>&nbsp;&nbsp;&nbsp;</tt>Day of month (01-31).</p>
-<p> %E<tt>&nbsp;&nbsp;&nbsp;</tt>The value of ExposureTime tag, if defined.</p>
-<p> %e<tt>&nbsp;&nbsp;&nbsp;</tt>Old file extension</p>
-<p> %F<tt>&nbsp;&nbsp;&nbsp;</tt>The value of FNumber tag, if defined.</p>
-<p> %H<tt>&nbsp;&nbsp;&nbsp;</tt>Hour (00-23).</p>
-<p> %I<tt>&nbsp;&nbsp;&nbsp;</tt>The value of ISO tag, if defined.</p>
-<p> %i<tt>&nbsp;&nbsp;&nbsp;</tt>FileNumber tag if exists (otherwise, it is replaced by string<br/>
- <tt>&quot;NA&quot;</tt>). </p>
-<p> %M<tt>&nbsp;&nbsp;&nbsp;</tt>Minute (00-59).</p>
-<p> %m<tt>&nbsp;&nbsp;&nbsp;</tt>Month (01-12).</p>
-<p> %n<tt>&nbsp;&nbsp;&nbsp;</tt>Previous filename (the one before <code>renrot</code> started processing).</p>
-<p> %O<tt>&nbsp;&nbsp;&nbsp;</tt>Base part of the original filename (see %o). In other words, the<br/>
- first part from the beginning to the last dot character. </p>
-<p> %o<tt>&nbsp;&nbsp;&nbsp;</tt>The name file had before it was processed by <code>renrot</code> for the first<br/>
- time. If the file was processed only once, the tag RenRotFileNameOriginal is set to the original file name. </p>
-<p> %S<tt>&nbsp;&nbsp;&nbsp;</tt>Second (00-59)</p>
-<p> %W<tt>&nbsp;&nbsp;&nbsp;</tt>The value of WhiteBalance tag, if defined.</p>
-<p> %Y<tt>&nbsp;&nbsp;&nbsp;</tt>Year with the century (1900, 1901, and so on)</p>
-<p> %y<tt>&nbsp;&nbsp;&nbsp;</tt>Year without a century (00..99)</p>
-<p> You can use value of any EXIF tag to be included as name part. To do that you need to embrace tag name with sign <code>&#8220;#&#8221;</code>, while building name template (see &#8220;TEMPLATE EXAMPLES&#8221;). </p>
-<p> Be careful, since any binary EXIF (like ThumbnaiImage) can produce totally unexpected results.</dl>
-</dl>
-<dl>
-</dl>
-<dt><code>--no-rename</code></dt>
-<dd> Do not rename files (default is to rename them to YYYYmmddHHMMSS.ext)</dd>
-<dt><code>--counter-fixed-field</code>, <code>--no-counter-fixed-field</code></dt>
-<dd> Set fixed length for file counter, used in file name templates (see %c). It is enabled by default. Use <code>--no-counter-fixed-field</code> to undo its effect.</dd>
-<dt><code>--counter-start</code> <i></i><i>NUMBER</i><i></i></dt>
-<dd> Initial value for the file counter (default is <i>1</i>)</dd>
-<dt><code>--counter-step</code> <i></i><i>NUMBER</i><i></i></dt>
-<dd> Step to increment file counter with (default is <i>1</i>)</dd></dl>
-<h2><code>ROTATING</code></h2>
-<dl>
-<dt><code>-r</code> or <code>--rotate-angle</code> <i></i><i>ANGLE</i><i></i></dt>
-<dd> Define the angle to rotate files and thumbnails. Allowed values for <i></i><i>ANGLE</i><i></i> are 90, 180 or 270. It is useful for files not having Orientation tag.</dd>
-<dt><code>--rotate-thumb</code> <i></i><i>ANGLE</i><i></i></dt>
-<dd> Rotate only thumbnails. Allowed values for <i></i><i>ANGLE</i><i></i> are 90, 180 or 270 degrees. Use if the files which were already rotated, but their thumbnails were not.</dd>
-<dt><code>--only-orientation</code></dt>
-<dd> Rotate by changing the value of Orientation tag, no real rotation will be made. The sequence of values to rotate an image from normal (0 degrees) by 90 degrees clockwise is: 0 -&gt; 90 -&gt; 180 -&gt; 270 -&gt; 0. It means. set Orientation tag to 90cw after the first rotation, and increase that value by 90 each time the rotation is applied. For 270cw the rotation algorithm uses the reverted sequence. Rotation by 180cw triggers values in two pairs: 0 &lt;-&gt; 180 and 90 &lt;-&gt; 270. This option cannot be applied to mirror values of Orientation tag.</dd>
-<dt><code>--trim</code>, <code>--no-trim</code></dt>
-<dd> Pass the <tt>&quot;-trim&quot;</tt> option to <i><a href="/docs/linux/man/1-jpegtran/">jpegtran</a></i>(1), to trim if needed. By default, trimming is enabled. Use <code>--no-trim</code> to disable it.</dd>
-<dt><code>--no-rotate</code></dt>
-<dd> Do not rotate images (default is to rotate according to EXIF data).</dd></dl>
-<h2><code>TAG WRITER</code></h2>
-<dl>
-<dt><code>--comment-file</code> <i></i><i>FILE</i><i></i></dt>
-<dd> File with commentaries. It is a low priority alias to <i>TagFile = Comment: </i><i>FILE</i><i></i>.</dd>
-<dt><code>--user-comment</code> <i></i><i>STRING</i><i></i></dt>
-<dd> A low priority alias to <i>--tag UserComment: </i><i>STRING</i><i></i></dd>
-<dt><code>-t</code> or <code>--tag</code> <i></i><i>TAG</i><i></i></dt>
-<dd> See the section &#8220;TAGS&#8221;, for the detailed description</dd>
-<dt><code>--no-tags</code></dt>
-<dd> No user&#8217;s defined tags will be written.</dd></dl>
-<h2><code>TEMPLATE EXAMPLES</code></h2>
-<p> The name template <tt>&quot;01.%c.%Y%m%d%H%M%S.%i.shtr-%E.f-%F.wb-%W.iso-%I&quot;</tt> (where <i>F</i> stays for FNumber, <i>E</i> for ExposureTime, <i>I</i> for ISO and <i>W</i> for WhiteBalance) can produce the following names: </p>
-<dl>
-<dd> 01.0021.20030414103656.NA.shtr-1by40.f-2.8.wb-Auto.iso-160.jpg </dd>
-<p> 01.0024.20040131230857.100-0078.shtr-1by320.f-2.8.wb-Auto.iso-50.jpg </p>
-<p> 01.0022.20000820222108.NA.jpg</dl>
-<p> The name template <tt>&quot;01.%c.%Y%m%d%H%M%S.%i.shtr-#ExposureTime#.f-#FNumber#.wb-#WhiteBalance#.iso-#ISO#&quot;</tt> can produce the following names: </p>
-<dl>
-<dd> 01.0021.20030414103656.NA.shtr-1_40.f-2.8.wb-Auto.iso-160.jpg </dd>
-<p> 01.0024.20040131230857.100-0078.shtr-1_320.f-2.8.wb-Auto.iso-50.jpg </p>
-<p> 01.0022.20000820222108.NA.jpg</dl>
-<p> The aggregation template <tt>&quot;%Y%m%d&quot;</tt> produces the following aggregation: </p>
-<p> these three files </p>
-<dl>
-<dd> 01.11.20030414103656.NA.jpg </dd>
-<p> 01.12.20030414103813.NA.jpg </p>
-<p> 01.13.20030414103959.NA.jpg</dl>
-<p> will be stored in the directory <i>20030414</i>, and </p>
-<dl>
-<dd> 01.14.20040131130857.100-0078.jpg </dd>
-<p> 01.15.20040131131857.100-0079.jpg </p>
-<p> 01.16.20040131133019.100-0080.jpg</dl>
-<p> will be stored in the directory <i>20040131</i>.</p>
-<h2>CONFIG</h2>
-<p> A configuration file can be used to set some variables. <code>Renrot</code> looks for its configuration file, named <i>renrot.conf</i>, in system configuration directories <i>/etc/renrot</i> and <i>/usr/local/etc/renrot</i>, and in subdirectory <i>.renrot</i>. of the current user home directory. An alternate configuration file can also be explicitly given using the <code>--config-file</code> option. </p>
-<p> The configuration file consists of a set of case-insensive keywords and their values separated by equal sign. Each such keyword/value pair occupies a separate line. Boolean variables can have one of the following values: 0, No, False, Off, Disable for false, and 1, Yes, True, On, Enable for true. </p>
-<p> The variables defined for use in the configuration file are, for example:</p>
-<dl>
-<dt><code>mtime</code></dt>
-<dd> Set to <tt>&quot;Yes&quot;</tt> for synchronize mtime with tags, otherwise set it to <tt>&quot;No&quot;</tt>.</dd>
-<dt><code>name template</code></dt>
-<dd> File name template (see <code>--name-template</code>, for the description).</dd>
-<dt><code>trim</code></dt>
-<dd> Set to <tt>&quot;Yes&quot;</tt> to trim rotated images when using <i><a href="/docs/linux/man/1-jpegtran/">jpegtran</a></i>(1).</dd>
-<dt><code>aggregation mode</code></dt>
-<dd> Aggregation mode, possible values are: none, delta or template.</dd>
-<dt><code>aggregation template</code></dt>
-<dd> Aggregation template, which defines the file aggregation (see <code>--aggr-template</code>, for the description).</dd>
-<dt><code>aggregation virtual</code></dt>
-<dd> Defines virtualization for the existing aggregation modes (see the <code>--aggr-virtual</code> option).</dd>
-<dt><code>Tag</code>, <code>TagFile</code></dt>
-<dd> Refer to the section &#8220;TAGS&#8221;, for the detailed description</dd>
-<dt><code>include</code></dt>
-<dd> Include the named file.</dd></dl>
-<h2>TAGS</h2>
-<p> A <i></i><i>TAG</i><i></i> is defined by the following combination: <i>TagName [Group]: &#8216;value&#8217;</i>. The defined tags are selected to be set and writen to the EXIF tree using the command line option <code>--tag</code> and/or configuration file options <code>Tag</code>. </p>
-<p> The syntax of the command line option <code>--tag</code> is: </p>
-<dl>
-<dd> <code>--tag</code> <i>TagName [Group]: &#8216;value&#8217;</i></dd></dl>
-<p> The syntax of the configuration file option <code>Tag</code>: </p>
-<dl>
-<dd> <code>Tag</code> = <i>TagName [Group]: &#8216;value&#8217;</i></dd></dl>
-<p> The parameters <i>TagName</i> and <i>Group</i> are passed to ExifTool as is. The name of the group must be enclosed in square brackets. Its <i>value</i> (after the semicolon) can be enclosed in single quotes. </p>
-<p> The TagFile keyword allows to set multi-line tags from a file. Its syntax is: </p>
-<dl>
-<dd> <code>TagFile</code> = <i>TagName [Group]:</i> <i></i><i>FILE</i><i></i></dd></dl>
-<p> The following table summarizes the tags that can be used with the <code>--tag</code> option and <code>Tag</code> keyword:</p>
-<dl>
-<dt><code>Copyright</code></dt>
-<dd> Copyright notes.</dd>
-<dt><code>Comment</code></dt>
-<dd> General comment.</dd>
-<dt><code>UserComment</code></dt>
-<dd> Anything you would like to put as a comment.</dd>
-<dt><code>CreatorContactInfoCiAdrCity</code></dt>
-<dd> A city tag.</dd>
-<dt><code>CreatorContactInfoCiAdrCtry</code></dt>
-<dd> A country tag.</dd>
-<dt><code>CreatorContactInfoCiAdrExtadr</code></dt>
-<dd> Extended address (usually includes street and apartment number).</dd>
-<dt><code>CreatorContactInfoCiAdrPcode</code></dt>
-<dd> Zip code.</dd>
-<dt><code>CreatorContactInfoCiAdrRegion</code></dt>
-<dd> Region.</dd>
-<dt><code>CreatorContactInfoCiEmailWork</code></dt>
-<dd> Email.</dd>
-<dt><code>CreatorContactInfoCiTelWork</code></dt>
-<dd> Phone number.</dd>
-<dt><code>CreatorContactInfoCiUrlWork</code></dt>
-<dd> URL.</dd></dl>
-<p> Additionally, you can add any known tag here, using <code>Tag</code> or <code>TagFile</code> options as described above.</p>
-<h2>FILES</h2>
-<dl>
-<dt>&bull;</dt>
-<dd> The main configuration file <code>renrot.conf</code> is searched in the following locations (in the order of their appearance):</dd>
-<dl>
-<dl>
-<dt><code>~/.renrot/</code></dt>
-<dd> directory under user&#8217;s home place</dd>
-<dt><code>/usr/local/etc/renrot/</code></dt>
-<dd> system directory</dd>
-<dt><code>/etc/renrot/</code></dt>
-<dd> system directory</dd></dl>
-</dl>
-<dl>
-<dd>
-<p> Take into consideration, the files which are found will be loaded and parsed in the order when user&#8217;s configuration has maximal priority.</dd></dl>
-<dt>&bull;</dt>
-<dd> Other configuration files with additional options could be included into main file:</dd>
-<dl>
-<dl>
-<dt><code>colors.conf</code></dt>
-<dd> colors setup for different output facilities</dd>
-<dt><code>tags.conf</code></dt>
-<dd> different tags setup</dd></dl>
-</dl>
-<dl>
-</dl>
-<dt>&bull;</dt>
-<dd> The following files could be placed locally in the working directory:</dd>
-<dl>
-<dl>
-<dt><code>.keywords</code></dt>
-<dd> file with keywords (see <code>--keywords-file</code>)</dd>
-<dt><code>.rank</code></dt>
-<dd> file with ranks (see <code>--contact-sheet-rank-file</code>)</dd></dl>
-</dl>
-<dl>
-</dl>
-</dl>
-<h2>BUGS</h2>
-<p> If you found some bug or have some nice propositions, you are welcome. Additionally, please, read the section RESTRICTIONS in file README.</p>
-<dl>
-<dt>1.</dt>
-<dd> It seems that on FreeBSD 6, Perl versions 5.8.x exhibits a bug that causes <code>renrot</code> to crash. The overal amount of memory for the perl process increasing up to the user datasize limit (in FreeBSD default is 512M). </dd>
-<p> It seems to be a bug in perl&#8217;s own malloc implementation. The bug should not occur in any perl which uses the system malloc (unless the system malloc has the same bug). </p>
-<p> <code>renrot</code> aborts with the error message:</p>
-<dl>
-<dl>
-<dd> Out of memory during &#8220;large&#8221; request for XXXX bytes &#8230;</dd></dl>
-</dl>
-<dl>
-<dd>
-<p> This, however, does not happen with Perl v.5.6.x</dd></dl>
-<dt>2.</dt>
-<dd> Some versions of ImageMagick render contact sheets incorrectly. it seems it is the question to ImageMagick.</dd></dl>
-<h2>AUTHORS</h2>
-<p> Copyright 2005-2012, Zeus Panchenko, Andy Shevchenko. </p>
-<p> This program is free software; you can redistribute it and/or modify it under the same terms as Perl itself.</p>
-<h2>SEE ALSO</h2>
-<p> <i>Image::ExifTool</i>(3pm), <i><a href="/docs/linux/man/1-exiftool/">exiftool</a></i>(1), <i><a href="/docs/linux/man/1-jpegtran/">jpegtran</a></i>(1), <i>Image::Magick</i>(3pm) </p>
+<p>Additionally, you can add any known tag here, using <b>Tag</b> or <b>TagFile</b> options as described above.</p> <h2>FILES</h2>
+<dl> 
+<dt>•</dt> 
+<dd>The main configuration file <b>renrot.conf</b> is searched in the following locations (in the order of their appearance):</dd>
+</dl> <dl> 
+<dt><b>~/.renrot/</b></dt> 
+<dd>directory under user's home place</dd> 
+<dt><b>/usr/local/etc/renrot/</b></dt> 
+<dd>system directory</dd> 
+<dt><b>/etc/renrot/</b></dt> 
+<dd>system directory</dd>
+</dl> <p>Take into consideration, the files which are found will be loaded and parsed in the order when user's configuration has maximal priority.</p> <dl> 
+<dt>•</dt> 
+<dd>Other configuration files with additional options could be included into main file:</dd>
+</dl> <dl> 
+<dt><b>colors.conf</b></dt> 
+<dd>colors setup for different output facilities</dd> 
+<dt><b>tags.conf</b></dt> 
+<dd>different tags setup</dd>
+</dl> 
+<dl> 
+<dt>•</dt> 
+<dd>The following files could be placed locally in the working directory:</dd>
+</dl> <dl> 
+<dt><b>.keywords</b></dt> 
+<dd>file with keywords (see <b>--keywords-file</b>)</dd> 
+<dt><b>.rank</b></dt> 
+<dd>file with ranks (see <b>--contact-sheet-rank-file</b>)</dd>
+</dl>  <h2>BUGS</h2>
+<p>If you found some bug or have some nice propositions, you are welcome. Additionally, please, read the section RESTRICTIONS in file README.</p>
+<dl> 
+<dt>1.</dt> 
+<dd>It seems that on FreeBSD 6, Perl versions 5.8.x exhibits a bug that causes <b>renrot</b> to crash. The overal amount of memory for the perl process increasing up to the user datasize limit (in FreeBSD default is 512M). <p>It seems to be a bug in perl's own malloc implementation. The bug should not occur in any perl which uses the system malloc (unless the system malloc has the same bug).</p> <p><b>renrot</b> aborts with the error message:</p> </dd>
+</dl> 
+<p>Out of memory during &quot;large&quot; request for XXXX bytes ...</p> <p>This, however, does not happen with Perl v.5.6.x</p> <dl> 
+<dt>2.</dt> 
+<dd>Some versions of ImageMagick render contact sheets incorrectly. it seems it is the question to ImageMagick.</dd>
+</dl> <h2>AUTHORS</h2>
+<p>Copyright 2005-2012, Zeus Panchenko, Andy Shevchenko.</p>
+<p>This program is free software; you can redistribute it and/or modify it under the same terms as Perl itself.</p> <h2>SEE ALSO</h2>
+<p><b>Image::ExifTool</b>(3pm), <b><a href="/docs/linux/man/1-exiftool/">exiftool</a></b>(1), <b><a href="/docs/linux/man/1-jpegtran/">jpegtran</a></b>(1), <b>Image::Magick</b>(3pm)</p>

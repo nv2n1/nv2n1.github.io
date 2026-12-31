@@ -4,63 +4,71 @@ name: "rasterintro"
 section: "1"
 letter: "r"
 url: "/docs/linux/man/1-rasterintro/"
-description: "rasterintro(1) Linux manual page"
+description: "rasterintro"
 ---
 
-<h2>Raster data processing in GRASS GIS</h2>
-<h3>Raster maps in general</h3>
-<p> The geographic boundaries of the raster map are described by the north, south, east, and west fields. These values describe the lines which bound the map at its edges. These lines do NOT pass through the center of the grid cells at the edge of the map, but along the edge of the map itself. </p>
-<p> As a general rule in GRASS:</p>
-<dl>
-<dt><code>1</code></dt>
-<dd>
-&nbsp;Raster output maps have their bounds and resolution equal to those of the current region.</dd>
-<dt><code>2</code></dt>
-<dd>
-&nbsp;Raster input maps are automatically cropped/padded and rescaled (using nearest-neighbour resampling) to match the current region.</dd>
-<dt><code>3</code></dt>
-<dd>
-&nbsp;Raster input maps are automatically masked if a raster map named MASK exists.</dd></dl>
-<p> There are a few exceptions to this: r.in.* programs read the data cell-for-cell, with no resampling. When reading non-georeferenced data, the imported map will usually have its lower-left corner at (0,0) in the location&#8217;s coordinate system; the user needs to use r.region to &quot;place&quot; the imported map. </p>
-<p> Some programs which need to perform specific types of resampling (e.g. r.resamp.rst) read the input maps at their original resolution then do the resampling themselves. </p>
-<p> r.proj has to deal with two regions (source and destination) simultaneously; both will have an impact upon the final result.</p>
-<h3>Raster import and export</h3>
-<p> The module r.in.gdal offers a common interface for many different raster formats. Additionally, it also offers options such as on-the-fly location creation or extension of the default region to match the extent of the imported raster map. For special cases, other import modules are available. Always the full map is imported. </p>
-<p> For importing scanned maps, the user will need to create a x,y-location, scan the map in the desired resolution and save it into an appropriate raster format (e.g. tiff, jpeg, png, pbm) and then use r.in.gdal to import it. Based on reference points the scanned map can be recified to obtain geocoded data. </p>
-<p> Raster maps are exported with r.out.gdal into common formats. Also r.out.bin, r.out.vtk and other export modules are available.</p>
-<h3>Metadata</h3>
-<p> The r.info module displays general information about a map such as region extent, data range, data type, creation history, and other metadata. Metadata such as map title, units, vertical datum etc. can be updated with r.support. Timestamps are managed with r.timestamp. Region extent and resolution are mangaged with r.region.</p>
-<h3>Raster map operations</h3>
-<p> GRASS raster map processing is always performed in the current region settings (see g.region), i.e. the current region extent and current raster resolution is used. If the resolution differs from that of the input raster map(s), on-the-fly resampling is performed (nearest neighbor resampling). If this is not desired, the input map(s) has/have to be resampled beforehand with one of the dedicated modules. </p>
-<p> If a raster map named &quot;MASK&quot; exists, most GRASS raster modules will operate only on data falling inside the masked area, and treat any data falling outside of the mask as if its value were NULL. The mask is only applied when <i>reading</i> an existing GRASS raster map, for example when used in a module as an input map. (see r.mask)</p>
-<h3>Raster map statistics</h3>
-<p> A couple of commands are available to calculate local statistics (r.neighbors), and global statistics (r.surf.area, r.sum). Profiles and transects can be generated (r.profile, r.transect) as well as histograms (d.histogram) and polar diagrams (d.polar). Univariate statistics (r.univar) and reports are also available (r.report,&lt;a href=&quot;r.stats.html&quot;&gt;r.stats, r.volume).</p>
-<h3>Raster map algebra and aggregation</h3>
-<p> The r.mapcalc command provides raster map algebra methods. The r.resamp.stats command resamples raster map layers using various aggregation methods, the r.average command aggregates one map based on a second map. r.resamp.interp resamples raster map layers using interpolation.</p>
-<h3>Raster map resampling and interpolation methods</h3>
-<p> GRASS offers various raster resampling and interpolation methods:</p>
-<dl>
-<dl>
-<dd>
-&nbsp;Resampling with nearest neighbor, bilinear, and bicubic method (r.resamp.interp)</dd>
-<dd>
-&nbsp;Inverse distance weighted average&nbsp;(IDW)&nbsp;interpolation (r.surf.idw2)</dd>
-<dd>
-&nbsp;Regularized spline with tension&nbsp;(RST)&nbsp;interpolation 2D (r.resamp.rst)</dd>
-<dd>
-&nbsp;Bilinear interpolation&nbsp;(r.bilinear)</dd>
-<dd>
-&nbsp;Interpolating from contour lines&nbsp;(r.contour)</dd></dl>
+<h2>Raster data processing in GRASS</h2> <h3>Raster maps in general</h3>
+<p>A &quot;raster map&quot; is a data layer consisting of a gridded array of cells. It has a certain number of rows and columns, with a data point (or null value indicator) in each cell. These may exist as a 2D grid or as a 3D cube made up of many smaller cubes, i.e. a stack of 2D grids.</p>
+<p>The geographic boundaries of the raster map are described by the north, south, east, and west fields. These values describe the lines which bound the map at its edges. These lines do NOT pass through the center of the grid cells at the edge of the map, but along the edge of the map itself. i.e. the geographic extent of the map is described by the outer bounds of all cells within the map.</p>
+<p>As a general rule in GRASS:</p>
+<dl> 
+<dt><b>1</b></dt> 
+<dd>Raster output maps have their bounds and resolution equal to those of the current computational region.</dd> 
+<dt><b>2</b></dt> 
+<dd>Raster input maps are automatically cropped/padded and rescaled (using nearest-neighbour resampling) to match the current region.</dd> 
+<dt><b>3</b></dt> 
+<dd>Processing NULL (no data) values produces NULL values.</dd> 
+<dt><b>4</b></dt> 
+<dd>Input raster maps are automatically masked if a raster mask is active, The mask is managed by the r.mask tool, and it is represented by a raster map called MASK by default. Unless specified otherwise, the raster mask is only applied when <i>reading</i> raster maps which typically results in NULL values in the output for areas outside of the mask.</dd>
 </dl>
-<h3>Hydrologic modeling toolbox</h3>
-<p> Watershed modeling related modules are r.basins.fill, r.water.outlet, r.watershed, and r.terraflow. Water flow related modules are r.carve, r.drain, r.fill.dir, r.fillnulls, r.flow, and r.topidx. Flooding can be simulated with r.lake. Hydrologic simulation model are available as r.sim.sediment, r.sim.water, and r.topmodel.</p>
-<h3>Raster format</h3>
-<p> Raster data can be stored in GRASS as a 2D integer grid, 2D floating point grid (single or double precision), or as a 3D floating point grid (single or double precision). The internal raster format is architecture independent and portable between 32bit and 64bit machines. Internally, the integer format is called CELL, single precision floating point is called FCELL, double precision floating point is DCELL, and 3D raster is called GRID3D. The choice of the integer or floating point data depends on the application. </p>
-<p> GRASS distinguishes NULL and zero. When working with NULL data, it is important to know that operations on NULL cells lead to NULL cells.</p>
-<h3>See also</h3>
-<dl>
-<dl>
-<dd> Introduction to GRASS vector map processing</dd>
-<dd> Introduction to GRASS 3D raster map (voxel) processing</dd></dl>
+<p>There are a few exceptions to this: r.in.* programs read the data cell-for-cell, with no resampling. When reading non-georeferenced data, the imported map will usually have its lower-left corner at (0,0) in the project’s coordinate system; the user needs to use r.region to &quot;place&quot; the imported map.</p>
+<p>Some programs which need to perform specific types of resampling (e.g. r.resamp.rst) read the input maps at their original resolution then do the resampling themselves.</p>
+<p>r.proj has to deal with two regions (source and destination) simultaneously; both will have an impact upon the final result.</p> <h3>Raster import and export</h3>
+<p>The module r.in.gdal offers a common interface for many different raster formats. Additionally, it also offers options such as on-the-fly project creation or extension of the default region to match the extent of the imported raster map. For special cases, other import modules are available. The full map is always imported.</p>
+<p>For importing scanned maps, the user will need to create a x,y-project, scan the map in the desired resolution and save it into an appropriate raster format (e.g. tiff, jpeg, png, pbm) and then use r.in.gdal to import it. Based on reference points the scanned map can be recified to obtain geocoded data.</p>
+<p>Raster maps are exported with r.out.gdal into common formats. Also r.out.bin, r.out.vtk, r.out.ascii and other export modules are available. They export the data according to the current region settings. If those differ from the original map, the map is resampled on the fly (nearest neighbor algorithm). In other words, the output will have as many rows and columns as the current region. To export maps with various grid spacings (e.g, 500x500 or 200x500), you can just change the region resolution with g.region and then export the map. The resampling is done with nearest neighbor algorithm in this case. If you want some other form of resampling, first change the region, then explicitly resample the map with e.g. r.resamp.interp or r.resamp.stats, then export the resampled map.</p>
+<p>GRASS raster map exchange between different projects with the same CRS can be done in a lossless way using the r.pack and r.unpack modules.</p> <h3>Metadata</h3>
+<p>The r.info module displays general information about a map such as region extent, data range, data type, creation history, and other metadata. Metadata such as map title, units, vertical datum etc. can be updated with r.support. Timestamps are managed with r.timestamp. Region extent and resolution are managed with r.region.</p> <h3>Raster map operations</h3> <h3>Resampling methods and interpolation methods</h3>
+<p>GRASS raster map processing is always performed in the current region settings (see g.region), i.e. the current region extent and current raster resolution is used. If the resolution differs from that of the input raster map(s), on-the-fly resampling is performed (nearest neighbor resampling). If this is not desired, the input map(s) has/have to be resampled beforehand with one of the dedicated modules.</p>
+<p>The built-in nearest-neighbour resampling of raster data calculates the centre of each region cell, and takes the value of the raster cell in which that point falls.</p>
+<p>If the point falls exactly upon a grid line, the exact result will be determined by the direction of any rounding error. One consequence of this is that downsampling by a factor which is an even integer will always sample exactly on the boundary between cells, meaning that the result is ill-defined.</p>
+<p>The following modules are available for reinterpolation of &quot;filled&quot; raster maps (continuous data) to a different resolution:</p> <ul> <li>r.resample uses the built-in resampling, so it should produce identical results as the on-the-fly resampling done via the raster import modules.</li> <li>r.resamp.interp Resampling with nearest neighbor, bilinear, and bicubic method: <b>method=nearest</b> uses the same algorithm as r.resample, but not the same code, so it may not produce identical results in cases which are decided by the rounding of floating-point numbers. <br/> For r.resamp.interp <b>method=bilinear</b> and <b>method=bicubic</b>, the raster values are treated as samples at each raster cell’s centre, defining a piecewise-continuous surface. The resulting raster values are obtained by sampling the surface at each region cell’s centre. As the algorithm only interpolates, and doesn’t extrapolate, a margin of 0.5 (for bilinear) or 1.5 (for bicubic) cells is lost from the extent of the original raster. Any samples taken within this margin will be null.</li> <li>r.resamp.rst Regularized Spline with Tension (RST) interpolation 2D: Behaves similarly, i.e. it computes a surface assuming that the values are samples at each raster cell’s centre, and samples the surface at each region cell’s centre.</li> <li>r.resamp.bspline Bicubic or bilinear spline interpolation with Tykhonov regularization.</li> <li>For r.resamp.stats without <b>-w</b>, the value of each region cell is the chosen aggregate of the values from all of the raster cells whose centres fall within the bounds of the region cell. <br/> With <b>-w</b>, the samples are weighted according to the proportion of the raster cell which falls within the bounds of the region cell, so the result is normally unaffected by rounding error (a minuscule difference in the position of the boundary results in the addition or subtraction of a sample weighted by a minuscule factor; also, The min and max aggregates can’t use weights, so <b>-w</b> has no effect for those).</li> <li>r.fillnulls for Regularized Spline with Tension (RST) interpolation 2D for hole filling (e.g., SRTM DEM)</li>
+</ul> <p>Furthermore, there are modules available for reinterpolation of &quot;sparse&quot; (scattered points or lines) maps:</p> <ul> <li>Inverse distance weighted average (IDW) interpolation (r.surf.idw)</li> <li>Interpolating from contour lines (r.contour)</li> <li>Various vector modules for interpolation</li>
+</ul><p>For Lidar and similar data, r.in.pdal and r.in.xyz support loading and binning of ungridded x,y,z ASCII data into a new raster map. The user may choose from a variety of statistical methods in creating the new raster map.</p><p>Otherwise, for interpolation of scattered data, use the <i>v.surf.*</i> set of modules.</p> <h3>Raster masks</h3>
+<p>If a raster map named &quot;MASK&quot; exists, most GRASS raster modules will operate only on data falling inside the masked area, and treat any data falling outside of the mask as if its value were NULL. The mask is only applied when <i>reading</i> an existing GRASS raster map, for example when used in a module as an input map. While the mask raster map can be managed directly, the r.mask tool is a more convenient way to create and manage masks.</p>
+<p>Alternatively, GRASS_MASK environment variable can be used to specify the raster map which will be used as a mask.</p>
+<p>The mask is read as an integer map. If the mask raster is actually a floating-point map, the values will be converted to integers using the map’s quantisation rules (this defaults to round-to-nearest, but can be changed with r.quant).</p>
+<p>(see r.mask)</p> <h3>Raster map statistics</h3>
+<p>A couple of commands are available to calculate local statistics (r.neighbors), and global statistics (r.statistics, r.surf.area). Profiles and transects can be generated (d.profile, r.profile, r.transect) as well as histograms (d.histogram) and polar diagrams (d.polar). Univariate statistics (r.univar) and reports are also available (r.report, r.stats, r.volume). Since r.univar may be slow for extended statistics these can be calculated using r.stats.quantile. Without a zones input raster, the r.quantile module will be significantly more efficient for calculating percentiles with large maps. For calculating univariate statistics from a raster map based on vector polygon map and upload statistics to new attribute columns, see v.rast.stats. Category or object oriented statistics can be computed with r.statistics. For floating-point cover map support for this, see the alternative r.stats.zonal. For quantile calculations with support for floating-point cover maps, see the alternative r.stats.quantile.</p> <h3>Raster map algebra and aggregation</h3>
+<p>The r.mapcalc command provides raster map algebra methods. The r.resamp.stats command resamples raster map layers using various aggregation methods, the r.statistics command aggregates one map based on a second map. r.resamp.interp resamples raster map layers using interpolation.</p> <h3>Regression analysis</h3>
+<p>Both linear (r.regression.line) and multiple regression (r.regression.multi) are supported.</p> <h3>Hydrologic modeling toolbox</h3>
+<p>Watershed modeling related modules are r.basins.fill, r.water.outlet, r.watershed, and r.terraflow. Water flow related modules are r.carve, r.drain, r.fill.dir, r.fillnulls, r.flow, and r.topidx. Flooding can be simulated with r.lake. Hydrologic simulation model are available as r.sim.sediment, r.sim.water, and r.topmodel.</p> <h3>Raster format</h3>
+<p>In GRASS, raster data can be stored as 2D or 3D grids.</p> <h3>2D raster maps</h3>
+<p>2D rasters support three data types (for technical details, please refer to the Wiki article GRASS raster semantics):</p> <ul> <li>32bit signed integer (CELL),</li> <li>single-precision floating-point (FCELL), and</li> <li>double-precision floating-point (DCELL).</li>
+</ul><p>In most GRASS resources, 2D raster maps are usually called &quot;raster&quot; maps.</p><h3>3D raster maps</h3>
+<p>The 3D raster map type is usually called &quot;3D raster&quot; but other names like &quot;RASTER3D&quot;, &quot;voxel&quot;, &quot;volume&quot;, &quot;GRID3D&quot; or &quot;3d cell&quot; are yet common. 3D rasters support only single- and double-precision floating-point. 3D raster’s single-precision data type is most often called &quot;float&quot;, and the double-precision one &quot;double&quot;.</p> <h3>No-data management and data portability</h3>
+<p>GRASS distinguishes NULL and zero. When working with NULL data, it is important to know that operations on NULL cells lead to NULL cells.</p>
+<p>The GRASS raster format is architecture independent and portable between 32bit and 64bit machines.</p> <h3>Raster compression</h3>
+<p>All GRASS raster map types are by default ZSTD compressed if available, otherwise ZLIB compressed. Through the environment variable GRASS_COMPRESSOR the compression method can be set to RLE, ZLIB, LZ4, BZIP2, or ZSTD.</p>
+<p>Important: the NULL file compression can be turned off with export GRASS_COMPRESS_NULLS=0. Raster maps with NULL file compression can only be opened with GRASS 7.2.0 or later. NULL file compression for a particular raster map can be managed with <b>r.null -z</b>.</p>
+<p>Integer (CELL type) raster maps can be compressed with RLE if the environment variable GRASS_COMPRESSOR exists and is set to RLE. However, this is not recommended.</p>
+<p>Floating point (FCELL, DCELL) raster maps never use RLE compression; they are either compressed with ZLIB, LZ4, BZIP2, ZSTD or are uncompressed.</p>
+<dl> 
+<dt>RLE</dt> 
+<dd><b>DEPRECATED</b> Run-Length Encoding, poor compression ratio but fast. It is kept for backwards compatibility to read raster maps created with GRASS 6. It is only used for raster maps of type CELL. FCELL and DCELL maps are never and have never been compressed with RLE.</dd> 
+<dt>ZLIB</dt> 
+<dd>ZLIB’s deflate is the default compression method for all raster maps, if ZSTD is not available. GRASS 8 uses by default 1 as ZLIB compression level which is the best compromise between speed and compression ratio, also when compared to other available compression methods. Valid levels are in the range [1, 9] and can be set with the environment variable GRASS_ZLIB_LEVEL.</dd> 
+<dt>LZ4</dt> 
+<dd>LZ4 is a very fast compression method, about as fast as no compression. Decompression is also very fast. The compression ratio is generally higher than for RLE but worse than for ZLIB. LZ4 is recommended if disk space is not a limiting factor.</dd> 
+<dt>BZIP2</dt> 
+<dd>BZIP2 can provide compression ratios much higher than the other methods, but only for large raster maps (&gt; 10000 columns). For large raster maps, disk space consumption can be reduced by 30 - 50% when using BZIP2 instead of ZLIB’s deflate. BZIP2 is the slowest compression and decompression method. However, if reading from / writing to a storage device is the limiting factor, BZIP2 compression can speed up raster map processing. Be aware that for smaller raster maps, BZIP2 compression ratio can be worse than other compression methods.</dd> 
+<dt>ZSTD</dt> 
+<dd>ZSTD (Zstandard) provides compression ratios higher than ZLIB but lower than BZIP2 (for large data). ZSTD compresses up to 4x faster than ZLIB, and usually decompresses 6x faster than ZLIB. ZSTD is the default compression method if available.</dd>
 </dl>
-<p> raster index &#8211; full index </p>
+<p>In the internal cellhd file, the value for &quot;compressed&quot; is 1 for RLE, 2 for ZLIB, 3 for LZ4,4 for BZIP2, and 5 for ZSTD.</p>
+<p>Obviously, decompression is controlled by the raster map’s compression, not the environment variable.</p> <h3>See also</h3> <ul> <li>Introduction into 3D raster data (voxel) processing</li> <li>Introduction into vector data processing</li> <li>Introduction into image processing</li> <li>Introduction into temporal data processing</li> <li>Database management</li> <li>Projections and spatial transformations</li>
+</ul> <h2>SOURCE CODE</h2>
+<p>Available at: Raster data processing in GRASS source code (history)</p>
+<p>Accessed: Friday May 08 10:38:23 2026</p>
+<p>Main index | Raster index | Topics index | Keywords index | Graphical index | Full index</p>
+<p>© 2003-2026 GRASS Development Team, GRASS 8.5.0 Reference Manual</p>

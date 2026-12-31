@@ -10311,8 +10311,8 @@
 {"id": 301367, "section": "1", "name": "rasqlinsert", "url": "/docs/linux/man/1-rasqlinsert/", "title": "rasqlinsert(1)", "description": "rasqlinsert – write argus(8) data into mysql database tables."}
 {"id": 301368, "section": "1", "name": "rasqltimeindex", "url": "/docs/linux/man/1-rasqltimeindex/", "title": "rasqltimeindex(1)", "description": "rasqltimeindex – read argus(8) data from mysql database."}
 {"id": 301369, "section": "1", "name": "rassplit", "url": "/docs/linux/man/1-rassplit/", "title": "rassplit(1)", "description": ""}
-{"id": 301370, "section": "1", "name": "raster3dintro", "url": "/docs/linux/man/1-raster3dintro/", "title": "raster3dintro(1)", "description": ""}
-{"id": 301371, "section": "1", "name": "rasterintro", "url": "/docs/linux/man/1-rasterintro/", "title": "rasterintro(1)", "description": ""}
+{"id": 301370, "section": "1", "name": "raster3dintro", "url": "/docs/linux/man/1-raster3dintro/", "title": "raster3dintro(1)", "description": "raster3dintro"}
+{"id": 301371, "section": "1", "name": "rasterintro", "url": "/docs/linux/man/1-rasterintro/", "title": "rasterintro(1)", "description": "rasterintro"}
 {"id": 301372, "section": "1", "name": "rastream", "url": "/docs/linux/man/1-rastream/", "title": "rastream(1)", "description": "rastream – stream block processor for argus(8) data."}
 {"id": 301373, "section": "1", "name": "rastrip", "url": "/docs/linux/man/1-rastrip/", "title": "rastrip(1)", "description": "rastrip – strip argus(8) data file."}
 {"id": 301374, "section": "1", "name": "rasttopnm", "url": "/docs/linux/man/1-rasttopnm/", "title": "rasttopnm(1)", "description": "rasttopnm – convert a Sun rasterfile to a PNM image"}
@@ -10332,7 +10332,7 @@
 {"id": 301388, "section": "1", "name": "razor-revoke", "url": "/docs/linux/man/1-razor-revoke/", "title": "razor-revoke(1)", "description": "\"razor-revoke\" – Razor Revoking Agent"}
 {"id": 301389, "section": "1", "name": "rbash", "url": "/docs/linux/man/1-rbash/", "title": "rbash(1)", "description": "rbash – restricted bash, see bash(1)"}
 {"id": 301390, "section": "1", "name": "rbldns-data", "url": "/docs/linux/man/1-rbldns-data/", "title": "rbldns-data(1)", "description": "rbldns-data"}
-{"id": 301391, "section": "1", "name": "rbox", "url": "/docs/linux/man/1-rbox/", "title": "rbox(1)", "description": ""}
+{"id": 301391, "section": "1", "name": "rbox", "url": "/docs/linux/man/1-rbox/", "title": "rbox(1)", "description": "rbox – generate point distributions for qhull"}
 {"id": 301392, "section": "1", "name": "rbpf-slam", "url": "/docs/linux/man/1-rbpf-slam/", "title": "rbpf-slam(1)", "description": "rbpf-slam – Robot map building with Rao-Blackwellized Particle Filters"}
 {"id": 301393, "section": "1", "name": "rc", "url": "/docs/linux/man/1-rc/", "title": "rc(1)", "description": "rc, cd, eval, exec, exit, flag, rfork, shift, wait, whatis, ., ~ – command language"}
 {"id": 301394, "section": "1", "name": "rc2po", "url": "/docs/linux/man/1-rc2po/", "title": "rc2po(1)", "description": "rc2po – Convert Windows RC files to Gettext PO localization files."}
@@ -10367,7 +10367,7 @@
 {"id": 301423, "section": "1", "name": "rdiff-backup", "url": "/docs/linux/man/1-rdiff-backup/", "title": "rdiff-backup(1)", "description": "rdiff-backup – local/remote mirror and incremental backup"}
 {"id": 301424, "section": "1", "name": "rdiff", "url": "/docs/linux/man/1-rdiff/", "title": "rdiff(1)", "description": "rdiff – compute and apply signature-based file differences"}
 {"id": 301425, "section": "1", "name": "rdiffdir", "url": "/docs/linux/man/1-rdiffdir/", "title": "rdiffdir(1)", "description": "rdiffdir – compute and apply signatures and diffs to directories"}
-{"id": 301426, "section": "1", "name": "rdiscount", "url": "/docs/linux/man/1-rdiscount/", "title": "rdiscount(1)", "description": "rdiscount — humane markup to HTML conversion tool"}
+{"id": 301426, "section": "1", "name": "rdiscount", "url": "/docs/linux/man/1-rdiscount/", "title": "rdiscount(1)", "description": "rdiscount – humane markup to HTML conversion tool"}
 {"id": 301427, "section": "1", "name": "rdist", "url": "/docs/linux/man/1-rdist/", "title": "rdist(1)", "description": "rdist – remote file distribution client program"}
 {"id": 301428, "section": "1", "name": "rdjpgcom", "url": "/docs/linux/man/1-rdjpgcom/", "title": "rdjpgcom(1)", "description": "rdjpgcom – display text comments from a JPEG file"}
 {"id": 301429, "section": "1", "name": "rdma_client", "url": "/docs/linux/man/1-rdma_client/", "title": "rdma_client(1)", "description": "rdma_client – simple RDMA CM connection and ping-pong test."}
@@ -10380,7 +10380,7 @@
 {"id": 301436, "section": "1", "name": "rdoc2-7", "url": "/docs/linux/man/1-rdoc2-7/", "title": "rdoc2-7(1)", "description": "rdoc2.7 – Generate documentation from Ruby script files"}
 {"id": 301437, "section": "1", "name": "rdoc3-0", "url": "/docs/linux/man/1-rdoc3-0/", "title": "rdoc3-0(1)", "description": "rdoc3.0 – Generate documentation from Ruby script files"}
 {"id": 301438, "section": "1", "name": "rdx", "url": "/docs/linux/man/1-rdx/", "title": "rdx(1)", "description": "rdx – load and execute an RDOFF object"}
-{"id": 301439, "section": "1", "name": "re2c", "url": "/docs/linux/man/1-re2c/", "title": "re2c(1)", "description": "re2c – convert regular expressions to C/C++"}
+{"id": 301439, "section": "1", "name": "re2c", "url": "/docs/linux/man/1-re2c/", "title": "re2c(1)", "description": "re2c – generate fast lexical analyzers for C/C++"}
 {"id": 301440, "section": "1", "name": "read", "url": "/docs/linux/man/1-read/", "title": "read(1)", "description": "read – read from standard input into shell variables"}
 {"id": 301441, "section": "1", "name": "readpybase", "url": "/docs/linux/man/1-readpybase/", "title": "readpybase(1)", "description": "createPYMB, readPYBase, readPYMB, mb2org, scel2org – fcitx Pinyin related tools"}
 {"id": 301442, "section": "1", "name": "readpymb", "url": "/docs/linux/man/1-readpymb/", "title": "readpymb(1)", "description": "createPYMB, readPYBase, readPYMB, mb2org, scel2org – fcitx Pinyin related tools"}
@@ -10398,11 +10398,11 @@
 {"id": 301454, "section": "1", "name": "rearj", "url": "/docs/linux/man/1-rearj/", "title": "rearj(1)", "description": "rearj – Converts other archive formats to .arj files"}
 {"id": 301455, "section": "1", "name": "reaver", "url": "/docs/linux/man/1-reaver/", "title": "reaver(1)", "description": "Reaver – WPS Cracker"}
 {"id": 301456, "section": "1", "name": "rebuild-jar-repository", "url": "/docs/linux/man/1-rebuild-jar-repository/", "title": "rebuild-jar-repository(1)", "description": "rebuild-jar-repository – rebuild a JAR repository"}
-{"id": 301457, "section": "1", "name": "rec_control", "url": "/docs/linux/man/1-rec_control/", "title": "rec_control(1)", "description": "rec_control – control pdns_recursor"}
+{"id": 301457, "section": "1", "name": "rec_control", "url": "/docs/linux/man/1-rec_control/", "title": "rec_control(1)", "description": "rec_control – Command line tool to control a running Recursor"}
 {"id": 301458, "section": "1", "name": "recode-sr-latin", "url": "/docs/linux/man/1-recode-sr-latin/", "title": "recode-sr-latin(1)", "description": "recode-sr-latin – convert Serbian text from Cyrillic to Latin script"}
-{"id": 301459, "section": "1", "name": "recode", "url": "/docs/linux/man/1-recode/", "title": "recode(1)", "description": "recode – manual page for recode 3.6"}
+{"id": 301459, "section": "1", "name": "recode", "url": "/docs/linux/man/1-recode/", "title": "recode(1)", "description": "recode – converts files between character sets"}
 {"id": 301460, "section": "1", "name": "record", "url": "/docs/linux/man/1-record/", "title": "record(1)", "description": "record – records *.wav files"}
-{"id": 301461, "section": "1", "name": "recordmydesktop", "url": "/docs/linux/man/1-recordmydesktop/", "title": "recordmydesktop(1)", "description": "recordMyDesktop – record desktop sessions to an Ogg-Theora-Vorbis file."}
+{"id": 301461, "section": "1", "name": "recordmydesktop", "url": "/docs/linux/man/1-recordmydesktop/", "title": "recordmydesktop(1)", "description": "recordMyDesktop – record desktop sessions to an Ogg Theora video file with Vorbis audio"}
 {"id": 301462, "section": "1", "name": "recountdiff", "url": "/docs/linux/man/1-recountdiff/", "title": "recountdiff(1)", "description": "recountdiff – recompute patch counts and offsets"}
 {"id": 301463, "section": "1", "name": "red", "url": "/docs/linux/man/1-red/", "title": "red(1)", "description": "ed – line-oriented text editor"}
 {"id": 301464, "section": "1", "name": "rediff", "url": "/docs/linux/man/1-rediff/", "title": "rediff(1)", "description": "rediff, editdiff – fix offsets and counts of a hand-edited diff"}
@@ -10410,7 +10410,7 @@
 {"id": 301466, "section": "1", "name": "redis-check-aof", "url": "/docs/linux/man/1-redis-check-aof/", "title": "redis-check-aof(1)", "description": "redis-check-aof – Check integrity of a Redis .AOF file"}
 {"id": 301467, "section": "1", "name": "redis-check-rdb", "url": "/docs/linux/man/1-redis-check-rdb/", "title": "redis-check-rdb(1)", "description": "redis-check-rdb – Check integrity of Redis dumped database file"}
 {"id": 301468, "section": "1", "name": "redis-cli", "url": "/docs/linux/man/1-redis-cli/", "title": "redis-cli(1)", "description": "redis-cli – Command-line client to redis-server"}
-{"id": 301469, "section": "1", "name": "redis-server", "url": "/docs/linux/man/1-redis-server/", "title": "redis-server(1)", "description": "redis-server, redis-sentinel – Redis server"}
+{"id": 301469, "section": "1", "name": "redis-server", "url": "/docs/linux/man/1-redis-server/", "title": "redis-server(1)", "description": "redis-server – Persistent key-value database"}
 {"id": 301470, "section": "1", "name": "redland-config", "url": "/docs/linux/man/1-redland-config/", "title": "redland-config(1)", "description": "redland-config – script to get information about the installed version of Redland"}
 {"id": 301471, "section": "1", "name": "redland-db-upgrade", "url": "/docs/linux/man/1-redland-db-upgrade/", "title": "redland-db-upgrade(1)", "description": "redland-db-upgrade – upgrade older Redland databases to 0.9.12 format"}
 {"id": 301472, "section": "1", "name": "redshift", "url": "/docs/linux/man/1-redshift/", "title": "redshift(1)", "description": "redshift – set color temperature of display according to time of day"}
@@ -10436,7 +10436,7 @@
 {"id": 301492, "section": "1", "name": "remote-viewer", "url": "/docs/linux/man/1-remote-viewer/", "title": "remote-viewer(1)", "description": "remote-viewer – a simple remote desktop client"}
 {"id": 301493, "section": "1", "name": "removing-npm", "url": "/docs/linux/man/1-removing-npm/", "title": "removing-npm(1)", "description": "npm-removal – Cleaning the Slate"}
 {"id": 301494, "section": "1", "name": "remunge", "url": "/docs/linux/man/1-remunge/", "title": "remunge(1)", "description": "remunge – MUNGE credential benchmark"}
-{"id": 301495, "section": "1", "name": "rename", "url": "/docs/linux/man/1-rename/", "title": "rename(1)", "description": "rename – rename files"}
+{"id": 301495, "section": "1", "name": "rename", "url": "/docs/linux/man/1-rename/", "title": "rename(1)", "description": "file-rename – renames multiple files"}
 {"id": 301496, "section": "1", "name": "rename-ul", "url": "/docs/linux/man/1-rename-ul/", "title": "rename-ul(1)", "description": "rename – rename files"}
 {"id": 301497, "section": "1", "name": "rendercheck", "url": "/docs/linux/man/1-rendercheck/", "title": "rendercheck(1)", "description": "rendercheck – simple tests of the X Render extension."}
 {"id": 301498, "section": "1", "name": "renice", "url": "/docs/linux/man/1-renice/", "title": "renice(1)", "description": "renice – set nice values of running processes"}
@@ -10476,7 +10476,7 @@
 {"id": 301533, "section": "1", "name": "reprepro", "url": "/docs/linux/man/1-reprepro/", "title": "reprepro(1)", "description": "reprepro – produce, manage and sync a local repository of Debian packages"}
 {"id": 301534, "section": "1", "name": "repstopdf", "url": "/docs/linux/man/1-repstopdf/", "title": "repstopdf(1)", "description": "epstopdf, repstopdf – convert an EPS file to PDF"}
 {"id": 301535, "section": "1", "name": "reptyr", "url": "/docs/linux/man/1-reptyr/", "title": "reptyr(1)", "description": "reptyr – Reparent a running program to a new terminal"}
-{"id": 301536, "section": "1", "name": "reseq", "url": "/docs/linux/man/1-reseq/", "title": "reseq(1)", "description": "reseq – manual page for reseq 1.0.0"}
+{"id": 301536, "section": "1", "name": "reseq", "url": "/docs/linux/man/1-reseq/", "title": "reseq(1)", "description": "reseq – Reverse the translations made by teseq."}
 {"id": 301537, "section": "1", "name": "reset", "url": "/docs/linux/man/1-reset/", "title": "reset(1)", "description": "tset, reset – terminal initialization"}
 {"id": 301538, "section": "1", "name": "resgen", "url": "/docs/linux/man/1-resgen/", "title": "resgen(1)", "description": "resgen, resgen2 – Mono/CLI Resource Generator"}
 {"id": 301539, "section": "1", "name": "resize-part-image", "url": "/docs/linux/man/1-resize-part-image/", "title": "resize-part-image(1)", "description": "resize-part-image – resize a partition image"}
@@ -10498,7 +10498,7 @@
 {"id": 301555, "section": "1", "name": "rev", "url": "/docs/linux/man/1-rev/", "title": "rev(1)", "description": "rev – reverse lines characterwise"}
 {"id": 301556, "section": "1", "name": "revpath", "url": "/docs/linux/man/1-revpath/", "title": "revpath(1)", "description": "revpath – generate a relative path that can be used to undo a change-directory"}
 {"id": 301557, "section": "1", "name": "rexec", "url": "/docs/linux/man/1-rexec/", "title": "rexec(1)", "description": "rexec — remote execution client for an exec server"}
-{"id": 301558, "section": "1", "name": "rfcdiff", "url": "/docs/linux/man/1-rfcdiff/", "title": "rfcdiff(1)", "description": "rfcdiff [options] file1 file2"}
+{"id": 301558, "section": "1", "name": "rfcdiff", "url": "/docs/linux/man/1-rfcdiff/", "title": "rfcdiff(1)", "description": "rfcdiff – compare RFCs or Internet Drafts or any other text files"}
 {"id": 301559, "section": "1", "name": "rfcomm", "url": "/docs/linux/man/1-rfcomm/", "title": "rfcomm(1)", "description": "rfcomm – RFCOMM configuration utility"}
 {"id": 301560, "section": "1", "name": "rgb2pct", "url": "/docs/linux/man/1-rgb2pct/", "title": "rgb2pct(1)", "description": "rgb2pct – Convert a 24bit RGB image to 8bit paletted."}
 {"id": 301561, "section": "1", "name": "rgb2ycbcr", "url": "/docs/linux/man/1-rgb2ycbcr/", "title": "rgb2ycbcr(1)", "description": "rgb2ycbcr – convert non-YCbCr TIFF images to a YCbCr TIFF image"}
@@ -10578,7 +10578,7 @@
 {"id": 301635, "section": "1", "name": "rmiregistry-java-1-8-0-openjdk-1-8-0-31-5-b13-fc21-x86_64", "url": "/docs/linux/man/1-rmiregistry-java-1-8-0-openjdk-1-8-0-31-5-b13-fc21-x86_64/", "title": "rmiregistry-java-1-8-0-openjdk-1-8-0-31-5-b13-fc21-x86_64(1)", "description": "rmiregistry – Starts a remote object registry on the specified port on the current host."}
 {"id": 301636, "section": "1", "name": "rmiregistry-java-1-8-0-openjdk-1-8-0-65-3-b17-fc22-x86_64", "url": "/docs/linux/man/1-rmiregistry-java-1-8-0-openjdk-1-8-0-65-3-b17-fc22-x86_64/", "title": "rmiregistry-java-1-8-0-openjdk-1-8-0-65-3-b17-fc22-x86_64(1)", "description": "rmiregistry – Starts a remote object registry on the specified port on the current host."}
 {"id": 301637, "section": "1", "name": "rmiregistry-java-1", "url": "/docs/linux/man/1-rmiregistry-java-1/", "title": "rmiregistry-java-1(1)", "description": "rmiregistry – Starts a remote object registry on the specified port on the current host."}
-{"id": 301638, "section": "1", "name": "rmiregistry", "url": "/docs/linux/man/1-rmiregistry/", "title": "rmiregistry(1)", "description": "rmiregistry – Starts a remote object registry on the specified port on the current host."}
+{"id": 301638, "section": "1", "name": "rmiregistry", "url": "/docs/linux/man/1-rmiregistry/", "title": "rmiregistry(1)", "description": "rmiregistry – create and start a remote object registry on the specified port on the current host"}
 {"id": 301639, "section": "1", "name": "rmkdepend", "url": "/docs/linux/man/1-rmkdepend/", "title": "rmkdepend(1)", "description": "rmkdepend – create dependencies in makefiles (ROOT Version)"}
 {"id": 301640, "section": "1", "name": "rmm", "url": "/docs/linux/man/1-rmm/", "title": "rmm(1)", "description": "rmm – remove nmh messages"}
 {"id": 301641, "section": "1", "name": "rmol-config", "url": "/docs/linux/man/1-rmol-config/", "title": "rmol-config(1)", "description": "rmol-config –"}

@@ -8,29 +8,25 @@ url: "/docs/linux/man/1-redland-config/"
 description: "redland-config – script to get information about the installed version of Redland"
 ---
 
-<p> redland-config &#8211; script to get information about the installed version of Redland </p>
-<h2>SYNOPSIS</h2>
-<p> <code>redland-config</code> [--cflags] [--help] [--libs] [--libtool-libs] [--prefix<i>[=DIR]</i>] [--private-libs] [--version-decimal] [--version]</p>
-<h2>DESCRIPTION</h2>
-<p> <i>redland-config</i> is a tool that is used to determine the compile and linker flags that should be used to compile and link programs that use the Redland RDF library.</p>
-<h2>OPTIONS</h2>
-<p> <i>redland-config</i> accepts the following options:</p>
-<dl>
-<dt><code>--version</code></dt>
-<dd> Print the currently installed version of redland on the standard output.</dd>
-<dt><code>--version-decimal</code></dt>
-<dd> Print the currently installed version of redland as a decimal integer.</dd>
-<dt><code>--libs</code></dt>
-<dd> Print the linker flags that are necessary to link a redland program. This excludes linker arguments used to build the librdf shared library.</dd>
-<dt><code>--libtool-libs</code></dt>
-<dd> Print the flags that are necessary to link a redland program with libtool.</dd>
-<dt><code>--private-libs</code></dt>
-<dd> Print the linker flags that are necessary to build the librdf shared library. This option is not usually needed because the librdf shared library has already been dynamically linked against these libs.</dd>
-<dt><code>--cflags</code></dt>
-<dd> Print the compiler flags that are necessary to compile a redland program.</dd>
-<dt><code>--prefix=PREFIX</code></dt>
-<dd> If specified, use PREFIX instead of the installation prefix that redland was built with when computing the output for the --cflags and --libs options. This option must be specified before any --libs or --cflags options.</dd></dl>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/3-redland/">redland</a></code>(3),</p>
-<h2>AUTHOR</h2>
-<p> Dave Beckett &#8211; <a rel="nofollow" href="http://www.dajobe.org/">http://www.dajobe.org/</a> </p>
+<p>redland-config – script to get information about the installed version of Redland</p> <h2>SYNOPSIS</h2>
+<pre><code>redland-config [--cflags] [--help] [--libs] [--libtool-libs] [--prefix[=DIR]] [--private-libs] [--version-decimal] [--version]</code></pre><h2>DESCRIPTION</h2>
+<p><i>redland-config</i> is a tool that is used to determine the compile and linker flags that should be used to compile and link programs that use the Redland RDF library.</p> <h2>OPTIONS</h2>
+<p><i>redland-config</i> accepts the following options:</p>
+<dl> 
+<dt><b>--version</b></dt> 
+<dd>Print the currently installed version of redland on the standard output.</dd> 
+<dt><b>--version-decimal</b></dt> 
+<dd>Print the currently installed version of redland as a decimal integer.</dd> 
+<dt><b>--libs</b></dt> 
+<dd>Print the linker flags that are necessary to link a redland program. This excludes linker arguments used to build the librdf shared library.</dd> 
+<dt><b>--libtool-libs</b></dt> 
+<dd>Print the flags that are necessary to link a redland program with libtool.</dd> 
+<dt><b>--private-libs</b></dt> 
+<dd>Print the linker flags that are necessary to build the librdf shared library. This option is not usually needed because the librdf shared library has already been dynamically linked against these libs.</dd> 
+<dt><b>--cflags</b></dt> 
+<dd>Print the compiler flags that are necessary to compile a redland program.</dd> 
+<dt><b>--prefix=PREFIX</b></dt> 
+<dd>If specified, use PREFIX instead of the installation prefix that redland was built with when computing the output for the --cflags and --libs options. This option must be specified before any --libs or --cflags options.</dd>
+</dl> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/3-redland/">redland</a></b>(3),</p> <h2>AUTHOR</h2>
+<p>Dave Beckett - <a href="http://www.dajobe.org/">http://www.dajobe.org/</a></p>
