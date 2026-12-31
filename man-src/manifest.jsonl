@@ -5566,7 +5566,7 @@
 {"id": 296609, "section": "1", "name": "icat", "url": "/docs/linux/man/1-icat/", "title": "icat(1)", "description": "icat – Output the contents of a file based on its inode number."}
 {"id": 296610, "section": "1", "name": "icc2ps", "url": "/docs/linux/man/1-icc2ps/", "title": "icc2ps(1)", "description": "icc2ps – little cms PostScript converter."}
 {"id": 296611, "section": "1", "name": "icclink", "url": "/docs/linux/man/1-icclink/", "title": "icclink(1)", "description": "icclink – little cms device link generator."}
-{"id": 296612, "section": "1", "name": "ice-gdb", "url": "/docs/linux/man/1-ice-gdb/", "title": "ice-gdb(1)", "description": "ice-gdb – JTAG ICE frontend for avr-gdb ice-insight – JTAG ICE frontend for avr-insight"}
+{"id": 296612, "section": "1", "name": "ice-gdb", "url": "/docs/linux/man/1-ice-gdb/", "title": "ice-gdb(1)", "description": "ice-gdb – JTAG ICE frontend for avr-gdb ice-insight - JTAG ICE frontend for avr-insight"}
 {"id": 296613, "section": "1", "name": "ice-insight", "url": "/docs/linux/man/1-ice-insight/", "title": "ice-insight(1)", "description": "ice-gdb – JTAG ICE frontend for avr-gdb ice-insight – JTAG ICE frontend for avr-insight"}
 {"id": 296614, "section": "1", "name": "iceauth", "url": "/docs/linux/man/1-iceauth/", "title": "iceauth(1)", "description": "iceauth – ICE authority file utility"}
 {"id": 296615, "section": "1", "name": "icebox", "url": "/docs/linux/man/1-icebox/", "title": "icebox(1)", "description": "icebox – The IceBox C++ service daemon."}
@@ -5574,7 +5574,7 @@
 {"id": 296617, "section": "1", "name": "iceboxnet", "url": "/docs/linux/man/1-iceboxnet/", "title": "iceboxnet(1)", "description": "iceboxnet.exe – CLI implementation of icebox"}
 {"id": 296618, "section": "1", "name": "iceca", "url": "/docs/linux/man/1-iceca/", "title": "iceca(1)", "description": ""}
 {"id": 296619, "section": "1", "name": "icecast", "url": "/docs/linux/man/1-icecast/", "title": "icecast(1)", "description": "icecast – an MP3/Ogg Vorbis broadcast streaming media server"}
-{"id": 296620, "section": "1", "name": "icecc-scheduler", "url": "/docs/linux/man/1-icecc-scheduler/", "title": "icecc-scheduler(1)", "description": "scheduler – Icecream scheduler"}
+{"id": 296620, "section": "1", "name": "icecc-scheduler", "url": "/docs/linux/man/1-icecc-scheduler/", "title": "icecc-scheduler(1)", "description": "icecc-scheduler – Icecream scheduler"}
 {"id": 296621, "section": "1", "name": "iceccd", "url": "/docs/linux/man/1-iceccd/", "title": "iceccd(1)", "description": "iceccd – Icecream daemon"}
 {"id": 296622, "section": "1", "name": "icedax", "url": "/docs/linux/man/1-icedax/", "title": "icedax(1)", "description": "icedax – a sampling utility that dumps CD audio data into wav sound files"}
 {"id": 296623, "section": "1", "name": "icedtea-web-plugin", "url": "/docs/linux/man/1-icedtea-web-plugin/", "title": "icedtea-web-plugin(1)", "description": "icedtea-web-plugin – allow to run java applets in your favorite browser"}
@@ -5612,7 +5612,7 @@
 {"id": 296655, "section": "1", "name": "identify-im6", "url": "/docs/linux/man/1-identify-im6/", "title": "identify-im6(1)", "description": "identify – describes the format and characteristics of one or more image files."}
 {"id": 296656, "section": "1", "name": "identify-im6-q16", "url": "/docs/linux/man/1-identify-im6-q16/", "title": "identify-im6-q16(1)", "description": "identify – describes the format and characteristics of one or more image files."}
 {"id": 296657, "section": "1", "name": "identify", "url": "/docs/linux/man/1-identify/", "title": "identify(1)", "description": "identify – describes the format and characteristics of one or more image files."}
-{"id": 296658, "section": "1", "name": "idevice_id", "url": "/docs/linux/man/1-idevice_id/", "title": "idevice_id(1)", "description": "idevice_id – Prints device name or a list of attached devices."}
+{"id": 296658, "section": "1", "name": "idevice_id", "url": "/docs/linux/man/1-idevice_id/", "title": "idevice_id(1)", "description": "idevice_id – List attached devices or print device name of given device."}
 {"id": 296659, "section": "1", "name": "idevicebackup", "url": "/docs/linux/man/1-idevicebackup/", "title": "idevicebackup(1)", "description": "idevicebackup – Create or restore backup for devices."}
 {"id": 296660, "section": "1", "name": "idevicebackup2", "url": "/docs/linux/man/1-idevicebackup2/", "title": "idevicebackup2(1)", "description": "idevicebackup2 – Create or restore backups for devices running iOS 4 or later."}
 {"id": 296661, "section": "1", "name": "idevicecrashreport", "url": "/docs/linux/man/1-idevicecrashreport/", "title": "idevicecrashreport(1)", "description": "idevicecrashreport – Retrieve crash reports from a device."}
@@ -5621,11 +5621,11 @@
 {"id": 296664, "section": "1", "name": "idevicedebugserverproxy", "url": "/docs/linux/man/1-idevicedebugserverproxy/", "title": "idevicedebugserverproxy(1)", "description": "idevicedebugserverproxy – Remote debugging proxy."}
 {"id": 296665, "section": "1", "name": "idevicediagnostics", "url": "/docs/linux/man/1-idevicediagnostics/", "title": "idevicediagnostics(1)", "description": "idevicediagnostics – Interact with the diagnostics interface of a device."}
 {"id": 296666, "section": "1", "name": "ideviceenterrecovery", "url": "/docs/linux/man/1-ideviceenterrecovery/", "title": "ideviceenterrecovery(1)", "description": "ideviceenterrecovery – Make a device enter recovery mode."}
-{"id": 296667, "section": "1", "name": "ideviceimagemounter", "url": "/docs/linux/man/1-ideviceimagemounter/", "title": "ideviceimagemounter(1)", "description": "ideviceimagemounter – Mount disk images on the device."}
+{"id": 296667, "section": "1", "name": "ideviceimagemounter", "url": "/docs/linux/man/1-ideviceimagemounter/", "title": "ideviceimagemounter(1)", "description": "ideviceimagemounter – Mount, list, or unmount a disk image on the device."}
 {"id": 296668, "section": "1", "name": "ideviceinfo", "url": "/docs/linux/man/1-ideviceinfo/", "title": "ideviceinfo(1)", "description": "ideviceinfo – Show information about the first connected device."}
 {"id": 296669, "section": "1", "name": "ideviceinstaller", "url": "/docs/linux/man/1-ideviceinstaller/", "title": "ideviceinstaller(1)", "description": "ideviceinstaller – Manage iDevice apps"}
 {"id": 296670, "section": "1", "name": "idevicename", "url": "/docs/linux/man/1-idevicename/", "title": "idevicename(1)", "description": "idevicename – Display the device name or set it to NAME if specified."}
-{"id": 296671, "section": "1", "name": "idevicepair", "url": "/docs/linux/man/1-idevicepair/", "title": "idevicepair(1)", "description": "idevicepair – Manage pairings with devices and this host."}
+{"id": 296671, "section": "1", "name": "idevicepair", "url": "/docs/linux/man/1-idevicepair/", "title": "idevicepair(1)", "description": "idevicepair – Manage host pairings with devices and usbmuxd."}
 {"id": 296672, "section": "1", "name": "ideviceprovision", "url": "/docs/linux/man/1-ideviceprovision/", "title": "ideviceprovision(1)", "description": "ideviceprovision – Manage provisioning profiles on a device."}
 {"id": 296673, "section": "1", "name": "idevicescreenshot", "url": "/docs/linux/man/1-idevicescreenshot/", "title": "idevicescreenshot(1)", "description": "idevicescreenshot – Gets a screenshot from the connected device."}
 {"id": 296674, "section": "1", "name": "idevicesyslog", "url": "/docs/linux/man/1-idevicesyslog/", "title": "idevicesyslog(1)", "description": "idevicesyslog – Relay syslog of a connected device."}
@@ -5659,11 +5659,11 @@
 {"id": 296702, "section": "1", "name": "ijsgutenprint-5-2", "url": "/docs/linux/man/1-ijsgutenprint-5-2/", "title": "ijsgutenprint-5-2(1)", "description": "ijsgutenprint – Ghostscript driver for Gutenprint"}
 {"id": 296703, "section": "1", "name": "ijsgutenprint", "url": "/docs/linux/man/1-ijsgutenprint/", "title": "ijsgutenprint(1)", "description": "ijsgutenprint – Ghostscript driver for Gutenprint"}
 {"id": 296704, "section": "1", "name": "ike-scan", "url": "/docs/linux/man/1-ike-scan/", "title": "ike-scan(1)", "description": "ike-scan – Discover and fingerprint IKE hosts (IPsec VPN servers)"}
-{"id": 296705, "section": "1", "name": "ikiwiki-calendar", "url": "/docs/linux/man/1-ikiwiki-calendar/", "title": "ikiwiki-calendar(1)", "description": ""}
-{"id": 296706, "section": "1", "name": "ikiwiki-makerepo", "url": "/docs/linux/man/1-ikiwiki-makerepo/", "title": "ikiwiki-makerepo(1)", "description": ""}
-{"id": 296707, "section": "1", "name": "ikiwiki-transition", "url": "/docs/linux/man/1-ikiwiki-transition/", "title": "ikiwiki-transition(1)", "description": ""}
-{"id": 296708, "section": "1", "name": "ikiwiki-update-wikilist", "url": "/docs/linux/man/1-ikiwiki-update-wikilist/", "title": "ikiwiki-update-wikilist(1)", "description": ""}
-{"id": 296709, "section": "1", "name": "ikiwiki", "url": "/docs/linux/man/1-ikiwiki/", "title": "ikiwiki(1)", "description": ""}
+{"id": 296705, "section": "1", "name": "ikiwiki-calendar", "url": "/docs/linux/man/1-ikiwiki-calendar/", "title": "ikiwiki-calendar(1)", "description": "ikiwiki-calendar – create calendar archive pages"}
+{"id": 296706, "section": "1", "name": "ikiwiki-makerepo", "url": "/docs/linux/man/1-ikiwiki-makerepo/", "title": "ikiwiki-makerepo(1)", "description": "ikiwiki-makerepo – check an ikiwiki srcdir into revision control"}
+{"id": 296707, "section": "1", "name": "ikiwiki-transition", "url": "/docs/linux/man/1-ikiwiki-transition/", "title": "ikiwiki-transition(1)", "description": "ikiwiki-transition – transition ikiwiki pages to new syntaxes, etc"}
+{"id": 296708, "section": "1", "name": "ikiwiki-update-wikilist", "url": "/docs/linux/man/1-ikiwiki-update-wikilist/", "title": "ikiwiki-update-wikilist(1)", "description": "ikiwiki-update-wikilist – add or remove user from /etc/ikiwiki/wikilist"}
+{"id": 296709, "section": "1", "name": "ikiwiki", "url": "/docs/linux/man/1-ikiwiki/", "title": "ikiwiki(1)", "description": "ikiwiki – a wiki compiler"}
 {"id": 296710, "section": "1", "name": "ilasm", "url": "/docs/linux/man/1-ilasm/", "title": "ilasm(1)", "description": "ilasm, ilasm2 – Mono IL assembler"}
 {"id": 296711, "section": "1", "name": "ilbmtoppm", "url": "/docs/linux/man/1-ilbmtoppm/", "title": "ilbmtoppm(1)", "description": "ilbmtoppm – convert an ILBM file into a PPM image"}
 {"id": 296712, "section": "1", "name": "ils", "url": "/docs/linux/man/1-ils/", "title": "ils(1)", "description": "ils – List inode information"}
@@ -5719,7 +5719,7 @@
 {"id": 296762, "section": "1", "name": "incrontab", "url": "/docs/linux/man/1-incrontab/", "title": "incrontab(1)", "description": "incrontab – table manipulator for inotify cron (incron)"}
 {"id": 296763, "section": "1", "name": "indent", "url": "/docs/linux/man/1-indent/", "title": "indent(1)", "description": "indent – changes the appearance of a C program by inserting or deleting whitespace."}
 {"id": 296764, "section": "1", "name": "indexdump", "url": "/docs/linux/man/1-indexdump/", "title": "indexdump(1)", "description": ""}
-{"id": 296765, "section": "1", "name": "indexmaker", "url": "/docs/linux/man/1-indexmaker/", "title": "indexmaker(1)", "description": "indexmaker – Creates index files for mrtg web sites (mrtg-2.17.4)"}
+{"id": 296765, "section": "1", "name": "indexmaker", "url": "/docs/linux/man/1-indexmaker/", "title": "indexmaker(1)", "description": "indexmaker – Creates index files for mrtg web sites (mrtg-2.17.10)"}
 {"id": 296766, "section": "1", "name": "indxbib", "url": "/docs/linux/man/1-indxbib/", "title": "indxbib(1)", "description": "indxbib – make inverted index of bibliographic databases"}
 {"id": 296767, "section": "1", "name": "inetutils-dnsdomainname", "url": "/docs/linux/man/1-inetutils-dnsdomainname/", "title": "inetutils-dnsdomainname(1)", "description": "dnsdomainname – show DNS domain name"}
 {"id": 296768, "section": "1", "name": "inetutils-hostname", "url": "/docs/linux/man/1-inetutils-hostname/", "title": "inetutils-hostname(1)", "description": "hostname – show or set the system host name"}
@@ -5880,16 +5880,16 @@
 {"id": 296923, "section": "1", "name": "ircat", "url": "/docs/linux/man/1-ircat/", "title": "ircat(1)", "description": "ircat – print strings when pressing buttons"}
 {"id": 296924, "section": "1", "name": "ireminder", "url": "/docs/linux/man/1-ireminder/", "title": "ireminder(1)", "description": "ireminder – Prayer time reminder"}
 {"id": 296925, "section": "1", "name": "irexec", "url": "/docs/linux/man/1-irexec/", "title": "irexec(1)", "description": "irexec – run programs with one button press"}
-{"id": 296926, "section": "1", "name": "irpty", "url": "/docs/linux/man/1-irpty/", "title": "irpty(1)", "description": "irpty – pseudo tty driver"}
+{"id": 296926, "section": "1", "name": "irpty", "url": "/docs/linux/man/1-irpty/", "title": "irpty(1)", "description": "irpty – Pseudo tty driver."}
 {"id": 296927, "section": "1", "name": "irqbalance-ui", "url": "/docs/linux/man/1-irqbalance-ui/", "title": "irqbalance-ui(1)", "description": "irqbalance-ui – user interface for irqbalance"}
 {"id": 296928, "section": "1", "name": "irqbalance", "url": "/docs/linux/man/1-irqbalance/", "title": "irqbalance(1)", "description": "irqbalance – distribute hardware interrupts across processors on a multiprocessor system"}
-{"id": 296929, "section": "1", "name": "irrecord", "url": "/docs/linux/man/1-irrecord/", "title": "irrecord(1)", "description": "irrecord – application for recording IR-codes for usage with LIRC"}
+{"id": 296929, "section": "1", "name": "irrecord", "url": "/docs/linux/man/1-irrecord/", "title": "irrecord(1)", "description": "irrecord – IR-codes recording tool for usage with LIRC"}
 {"id": 296930, "section": "1", "name": "irsend", "url": "/docs/linux/man/1-irsend/", "title": "irsend(1)", "description": "irsend – basic LIRC program to send infra-red commands"}
 {"id": 296931, "section": "1", "name": "irsim", "url": "/docs/linux/man/1-irsim/", "title": "irsim(1)", "description": "irsim – An event-driven logic-level simulator for MOS circuits"}
-{"id": 296932, "section": "1", "name": "irsimreceive", "url": "/docs/linux/man/1-irsimreceive/", "title": "irsimreceive(1)", "description": "irsimreceive- decode IR durations data."}
-{"id": 296933, "section": "1", "name": "irsimsend", "url": "/docs/linux/man/1-irsimsend/", "title": "irsimsend(1)", "description": "irsimsend- send simulated IR data."}
+{"id": 296932, "section": "1", "name": "irsimreceive", "url": "/docs/linux/man/1-irsimreceive/", "title": "irsimreceive(1)", "description": "irsimreceive – Decode IR durations data."}
+{"id": 296933, "section": "1", "name": "irsimsend", "url": "/docs/linux/man/1-irsimsend/", "title": "irsimsend(1)", "description": "irsimsend – Send simulated IR data."}
 {"id": 296934, "section": "1", "name": "irssi", "url": "/docs/linux/man/1-irssi/", "title": "irssi(1)", "description": "Irssi – a modular IRC client for UNIX"}
-{"id": 296935, "section": "1", "name": "irtestcase", "url": "/docs/linux/man/1-irtestcase/", "title": "irtestcase(1)", "description": "irtestcase – create or check decoding testcases."}
+{"id": 296935, "section": "1", "name": "irtestcase", "url": "/docs/linux/man/1-irtestcase/", "title": "irtestcase(1)", "description": "irtestcase – Create or check decoding testcases."}
 {"id": 296936, "section": "1", "name": "irunner", "url": "/docs/linux/man/1-irunner/", "title": "irunner(1)", "description": "irunner – interactive runner interface"}
 {"id": 296937, "section": "1", "name": "irxevent", "url": "/docs/linux/man/1-irxevent/", "title": "irxevent(1)", "description": "irxevent – infrared X-event sender"}
 {"id": 296938, "section": "1", "name": "isc-config", "url": "/docs/linux/man/1-isc-config/", "title": "isc-config(1)", "description": "isc-config.sh – Get information about the installed version of ISC BIND"}
@@ -5912,7 +5912,7 @@
 {"id": 296955, "section": "1", "name": "isovfy", "url": "/docs/linux/man/1-isovfy/", "title": "isovfy(1)", "description": "devdump, isoinfo, isovfy, isodump – Utility programs for dumping and verifying iso9660 images."}
 {"id": 296956, "section": "1", "name": "ispell-wrapper", "url": "/docs/linux/man/1-ispell-wrapper/", "title": "ispell-wrapper(1)", "description": "ispell-wrapper – smart wrapper for ispell"}
 {"id": 296957, "section": "1", "name": "isql-fb", "url": "/docs/linux/man/1-isql-fb/", "title": "isql-fb(1)", "description": "isql — Firebird Interactive SQL shell"}
-{"id": 296958, "section": "1", "name": "isql", "url": "/docs/linux/man/1-isql/", "title": "isql(1)", "description": "isql, iusql – unixODBC command-line interactive SQL tool"}
+{"id": 296958, "section": "1", "name": "isql", "url": "/docs/linux/man/1-isql/", "title": "isql(1)", "description": "isql, iusql – unixODBC interactive SQL command-line tools"}
 {"id": 296959, "section": "1", "name": "istanbul", "url": "/docs/linux/man/1-istanbul/", "title": "istanbul(1)", "description": "istanbul – a desktop session recorder"}
 {"id": 296960, "section": "1", "name": "istat", "url": "/docs/linux/man/1-istat/", "title": "istat(1)", "description": "istat – Display details of a meta-data structure (i.e. inode)"}
 {"id": 296961, "section": "1", "name": "isutf8", "url": "/docs/linux/man/1-isutf8/", "title": "isutf8(1)", "description": "isutf8 – check whether files are valid UTF-8"}
@@ -5922,7 +5922,7 @@
 {"id": 296965, "section": "1", "name": "itpp-config", "url": "/docs/linux/man/1-itpp-config/", "title": "itpp-config(1)", "description": "itpp-config – script to get information about intalled IT++ library prefix, compiler flags and its version"}
 {"id": 296966, "section": "1", "name": "itstool", "url": "/docs/linux/man/1-itstool/", "title": "itstool(1)", "description": "itstool – convert between XML and PO using ITS"}
 {"id": 296967, "section": "1", "name": "itweb-settings", "url": "/docs/linux/man/1-itweb-settings/", "title": "itweb-settings(1)", "description": "itweb-settings – view and modify settings for javaws and the browser plugin"}
-{"id": 296968, "section": "1", "name": "iusql", "url": "/docs/linux/man/1-iusql/", "title": "iusql(1)", "description": "isql, iusql – unixODBC command-line interactive SQL tool"}
+{"id": 296968, "section": "1", "name": "iusql", "url": "/docs/linux/man/1-iusql/", "title": "iusql(1)", "description": "isql, iusql – unixODBC interactive SQL command-line tools"}
 {"id": 296969, "section": "1", "name": "iverilog-vpi", "url": "/docs/linux/man/1-iverilog-vpi/", "title": "iverilog-vpi(1)", "description": "iverilog-vpi – Compile front end for VPI modules"}
 {"id": 296970, "section": "1", "name": "iverilog", "url": "/docs/linux/man/1-iverilog/", "title": "iverilog(1)", "description": "iverilog – Icarus Verilog compiler"}
 {"id": 296971, "section": "1", "name": "ivstools", "url": "/docs/linux/man/1-ivstools/", "title": "ivstools(1)", "description": "ivstools – extract IVs from a pcap file or merges several .ivs files into one"}
@@ -5934,7 +5934,7 @@
 {"id": 296977, "section": "1", "name": "jack_freewheel", "url": "/docs/linux/man/1-jack_freewheel/", "title": "jack_freewheel(1)", "description": "jack_freewheel – JACK toolkit client to control freewheeling mode"}
 {"id": 296978, "section": "1", "name": "jack_iodelay", "url": "/docs/linux/man/1-jack_iodelay/", "title": "jack_iodelay(1)", "description": "jack_iodelay – JACK toolkit client to measure roundtrip latency"}
 {"id": 296979, "section": "1", "name": "jack_load", "url": "/docs/linux/man/1-jack_load/", "title": "jack_load(1)", "description": "jack_load – JACK toolkit client for loading in-process clients"}
-{"id": 296980, "section": "1", "name": "jack_lsp", "url": "/docs/linux/man/1-jack_lsp/", "title": "jack_lsp(1)", "description": "jack_lsp – JACK toolkit client to list informtion on ports"}
+{"id": 296980, "section": "1", "name": "jack_lsp", "url": "/docs/linux/man/1-jack_lsp/", "title": "jack_lsp(1)", "description": "jack_lsp – JACK toolkit client to list information on ports"}
 {"id": 296981, "section": "1", "name": "jack_metro", "url": "/docs/linux/man/1-jack_metro/", "title": "jack_metro(1)", "description": "jack_metro – JACK toolkit metronome"}
 {"id": 296982, "section": "1", "name": "jack_monitor_client", "url": "/docs/linux/man/1-jack_monitor_client/", "title": "jack_monitor_client(1)", "description": "jack_monitor_client – The JACK Audio Connection Kit example client"}
 {"id": 296983, "section": "1", "name": "jack_netsource", "url": "/docs/linux/man/1-jack_netsource/", "title": "jack_netsource(1)", "description": "jack_netsource – Netjack Master client for one slave"}
@@ -6403,8 +6403,8 @@
 {"id": 297447, "section": "1", "name": "kwalletcli_getpin", "url": "/docs/linux/man/1-kwalletcli_getpin/", "title": "kwalletcli_getpin(1)", "description": "kwalletcli_getpin – command line interface to pinentry"}
 {"id": 297448, "section": "1", "name": "l2ping", "url": "/docs/linux/man/1-l2ping/", "title": "l2ping(1)", "description": "l2ping – Send L2CAP echo request and receive answer"}
 {"id": 297449, "section": "1", "name": "l2test", "url": "/docs/linux/man/1-l2test/", "title": "l2test(1)", "description": "l2test – L2CAP testing tool"}
-{"id": 297450, "section": "1", "name": "l3build", "url": "/docs/linux/man/1-l3build/", "title": "l3build(1)", "description": ""}
-{"id": 297451, "section": "1", "name": "l4p-tmpl", "url": "/docs/linux/man/1-l4p-tmpl/", "title": "l4p-tmpl(1)", "description": ""}
+{"id": 297450, "section": "1", "name": "l3build", "url": "/docs/linux/man/1-l3build/", "title": "l3build(1)", "description": "l3build - Checking and building packages"}
+{"id": 297451, "section": "1", "name": "l4p-tmpl", "url": "/docs/linux/man/1-l4p-tmpl/", "title": "l4p-tmpl(1)", "description": "l4p-tmpl prints out the text of a template Log4perl configuration for starting a new Log4perl configuration file."}
 {"id": 297453, "section": "1", "name": "lacheck", "url": "/docs/linux/man/1-lacheck/", "title": "lacheck(1)", "description": "lacheck – A consistency checker for LaTeX documents."}
 {"id": 297454, "section": "1", "name": "lambda", "url": "/docs/linux/man/1-lambda/", "title": "lambda(1)", "description": "omega, iniomega, viromega – extended unicode TeX"}
 {"id": 297455, "section": "1", "name": "lame", "url": "/docs/linux/man/1-lame/", "title": "lame(1)", "description": "lame – create mp3 audio files"}
@@ -6598,7 +6598,7 @@
 {"id": 297643, "section": "1", "name": "linux-version", "url": "/docs/linux/man/1-linux-version/", "title": "linux-version(1)", "description": "linux-version – operate on Linux kernel version strings"}
 {"id": 297644, "section": "1", "name": "linux32", "url": "/docs/linux/man/1-linux32/", "title": "linux32(1)", "description": "setarch – change reported architecture in new program environment and/or set personality flags"}
 {"id": 297645, "section": "1", "name": "linux64", "url": "/docs/linux/man/1-linux64/", "title": "linux64(1)", "description": "setarch – change reported architecture in new program environment and/or set personality flags"}
-{"id": 297646, "section": "1", "name": "lirc-lsplugins", "url": "/docs/linux/man/1-lirc-lsplugins/", "title": "lirc-lsplugins(1)", "description": "lirc-lsplugins – print dynamic modules info"}
+{"id": 297646, "section": "1", "name": "lirc-lsplugins", "url": "/docs/linux/man/1-lirc-lsplugins/", "title": "lirc-lsplugins(1)", "description": "lirc-lsplugins – Print dynamic modules info"}
 {"id": 297647, "section": "1", "name": "lirc-lsremotes", "url": "/docs/linux/man/1-lirc-lsremotes/", "title": "lirc-lsremotes(1)", "description": "lirc-lsremotes – parse lirc configuration files."}
 {"id": 297648, "section": "1", "name": "lircrcd", "url": "/docs/linux/man/1-lircrcd/", "title": "lircrcd(1)", "description": "lircrcd – daemon to handle consistent .lircrc state among client applications"}
 {"id": 297649, "section": "1", "name": "lispmtopgm", "url": "/docs/linux/man/1-lispmtopgm/", "title": "lispmtopgm(1)", "description": "lispmtopgm – convert a Lisp Machine bitmap file to PGM"}

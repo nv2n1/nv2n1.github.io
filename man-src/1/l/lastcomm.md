@@ -8,67 +8,48 @@ url: "/docs/linux/man/1-lastcomm/"
 description: "lastcomm – print out information about previously executed commands."
 ---
 
-<p> lastcomm &#8211; print out information about previously executed commands.</p>
-<h2>SYNOPSIS</h2>
-<dl>
-<dt><code>lastcomm</code></dt>
-<dd> [ <i>command-name &#8230;</i> ]<br/>
- [ <i>user-name &#8230;</i> ]<br/>
- [ <i>terminal-name &#8230;</i> ]<br/>
- [ OPTION &#8230; ]</dd></dl>
-<h2>DESCRIPTION</h2>
-<p> <code>lastcomm</code> prints out information about previously executed commands. If no arguments are specified, <code>lastcomm </code> will print info about all of the commands in <i>acct</i> (the record file). If called with one or more of <i>command-name,</i> <i>user-name, </i> or <i>terminal-name,</i> only records containing those items will be displayed. For example, to find out which users used command `a.out&#8217; and which users were logged into `tty0&#8242;, type: <center> lastcomm a.out tty0<br/>
- </center> </p>
-<p> This will print any entry for which `a.out&#8217; or `tty0&#8242; matches in any of the record&#8217;s fields (command, name, or terminal). If you want to find only items that match *all* of the arguments on the command line, you must use the &#8216;-strict-match&#8217; option. For example, to list all of the executions of command <i>a.out</i> by user <i>root</i> on terminal <i>tty0,</i> type: <center> lastcomm --strict-match --command a.out --user root --tty tty0<br/>
- </center> </p>
-<p> The order of the arguments is not important. </p>
-<p> For each entry the following information is printed:<br/>
-+&nbsp;command name of the process<br/>
-+&nbsp;flags, as recorded by the system accounting routines:<br/>
-&nbsp;&nbsp;S &#8212; command executed by super-user<br/>
-&nbsp;&nbsp;F &#8212; command executed after a fork but without a following exec<br/>
-&nbsp;&nbsp;C &#8212; command run in PDP-11 compatibility mode&nbsp;(VAX only)<br/>
-&nbsp;&nbsp;D &#8212; command terminated with the generation of a core file<br/>
-&nbsp;&nbsp;X &#8212; command was terminated with the signal SIGTERM<br/>
-+&nbsp;the name of the user who ran the process<br/>
-+&nbsp;time the process started</p>
-<h2>OPTIONS</h2>
-<dl>
-<dt><code>--strict-match</code></dt>
-<dd> Print only entries that match *all* of the arguments on the command line.</dd>
-<dt><code>--print-controls </code></dt>
-<dd> Print control characters.</dd>
-<dt><code>--user</code><i> name</i></dt>
-<dd> List records for user with <i>name.</i> This is useful if you&#8217;re trying to match a username that happens to be the same as a command (e.g., <i>ed</i> ).</dd>
-<dt><code>--command</code><i> name</i></dt>
-<dd> List records for command <i>name.</i></dd>
-<dt><code>--tty</code><i> name</i></dt>
-<dd> List records for tty <i>name.</i></dd>
-<dt><code>--forwards</code></dt>
-<dd> Read file forwards instead of backwards. This avoids trying to seek on the file and can be used to read from a pipe. This must be specified prior to any <code>-f</code> arguments.</dd>
-<dt><code>-f</code><i> filename, </i><code>--file</code><i> filename</i></dt>
-<dd> Read from the file <i>filename </i> instead of <i>acct.</i> A filename of &quot;-&quot; will result in reading from stdin. This must either be the first <code>-f</code> option, or <code>--forwards</code> must precede all <code>-f</code> options.</dd>
-<dt><code>--ahz</code><i> hz</i></dt>
-<dd> Use this flag to tell the program what <code>AHZ</code> should be (in hertz). This option is useful if you are trying to view an <i>acct</i> file created on another machine which has the same byte order and file format as your current machine, but has a different value for <code>AHZ.</code></dd>
-<dt><code>-p, --show-paging</code></dt>
-<dd> Print paging statistics.</dd>
-<dt><code>--pid</code></dt>
-<dd> Show PID and PPID of the process if acct version 3 format is supported by kernel.</dd>
-<dt><code>--debug</code></dt>
-<dd> Print verbose internal information.</dd>
-<dt><code>-V, --version</code></dt>
-<dd> Print the version number of <code>lastcomm.</code></dd>
-<dt><code>-h, --help</code></dt>
-<dd> Prints the usage string and default locations of system files to standard output and exits. </dd>
-</dl>
-<h2>FILES</h2>
-<p> <i>acct</i></p>
-<dl>
-<dd> The system wide process accounting file. See <code><a href="/docs/linux/man/5-acct/">acct</a></code>(5) (or <code>pacct</code>(5)) for further details. <i>/var/log/account</i></dd>
-<dl>
-<dd> This directory contains pacct files which contain the binary process accounting data as written by the kernel.</dd></dl>
-</dl>
-<h2>AUTHOR</h2>
-<p> The GNU accounting utilities were written by Noel Cragg &lt;noel [at] gnu.ai.mit.edu&gt;. The man page was adapted from the accounting texinfo page by Susan Kleinmann &lt;sgk [at] sgk.tiac.net&gt;.</p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-last/">last</a></code>(1), <code><a href="/docs/linux/man/5-acct/">acct</a></code>(5) </p>
+<p>lastcomm – print out information about previously executed commands.</p> <h2>SYNOPSIS</h2>
+<dl> 
+<dt><b>lastcomm</b></dt> 
+<dd>[ <i>command-name ...</i> ] <br/> [ <i>user-name ...</i> ] <br/> [ <i>terminal-name ...</i> ] <br/> [ OPTION ... ]</dd>
+</dl><h2>DESCRIPTION</h2>
+<p><b>lastcomm</b> prints out information about previously executed commands. If no arguments are specified, <b>lastcomm</b> will print info about all of the commands in <i>acct</i> (the record file). If called with one or more of <i>command-name,</i> <i>user-name,</i> or <i>terminal-name,</i> only records containing those items will be displayed. For example, to find out which users used command `a.out' and which users were logged into `tty0', type: <br/> lastcomm a.out tty0 <br/> <br/>
+</p>
+<p>This will print any entry for which `a.out' or `tty0' matches in any of the record's fields (command, name, or terminal). If you want to find only items that match *all* of the arguments on the command line, you must use the '-strict-match' option. For example, to list all of the executions of command <i>a.out</i> by user <i>root</i> on terminal <i>tty0,</i> type: <br/> lastcomm --strict-match --command a.out --user root --tty tty0 <br/> <br/>
+</p>
+<p>The order of the arguments is not important.</p>
+<p>For each entry the following information is printed: <br/> + command name of the process <br/> + flags, as recorded by the system accounting routines: <br/> S -- command executed by super-user <br/> F -- command executed after a fork but without a following exec <br/> C -- command run in PDP-11 compatibility mode (VAX only) <br/> D -- command terminated with the generation of a core file <br/> X -- command was terminated with the signal SIGTERM <br/> + the name of the user who ran the process <br/> + time the process started</p> <h2>OPTIONS</h2>
+<dl> 
+<dt><b>--strict-match</b></dt> 
+<dd>Print only entries that match *all* of the arguments on the command line.</dd> 
+<dt><b>--print-controls</b></dt> 
+<dd>Print control characters.</dd> 
+<dt><b>--user</b><i> name</i></dt> 
+<dd>List records for user with <i>name.</i> This is useful if you're trying to match a username that happens to be the same as a command (e.g., <i>ed</i> ).</dd> 
+<dt><b>--command</b><i> name</i></dt> 
+<dd>List records for command <i>name.</i></dd> 
+<dt><b>--tty</b><i> name</i></dt> 
+<dd>List records for tty <i>name.</i></dd> 
+<dt><b>--forwards</b></dt> 
+<dd>Read file forwards instead of backwards. This avoids trying to seek on the file and can be used to read from a pipe. This must be specified prior to any <b>-f</b> arguments.</dd> 
+<dt><b>-f</b><i> filename, </i><b>--file</b><i> filename</i></dt> 
+<dd>Read from the file <i>filename</i> instead of <i>acct.</i> A filename of &quot;-&quot; will result in reading from stdin. This must either be the first <b>-f</b> option, or <b>--forwards</b> must precede all <b>-f</b> options.</dd> 
+<dt><b>--ahz</b><i> hz</i></dt> 
+<dd>Use this flag to tell the program what <b>AHZ</b> should be (in hertz). This option is useful if you are trying to view an <i>acct</i> file created on another machine which has the same byte order and file format as your current machine, but has a different value for <b>AHZ.</b></dd> 
+<dt><b>-p, --show-paging</b></dt> 
+<dd>Print paging statistics.</dd> 
+<dt><b>--pid</b></dt> 
+<dd>Show PID and PPID of the process if acct version 3 format is supported by kernel.</dd> 
+<dt><b>--pid</b></dt> 
+<dd>Add pid of the process and pid of the process parent to the output (pid is the last but one and parent pid the last column). These values are shown only when they are generated by acct function (depends on the version of kernel)</dd> 
+<dt><b>--debug</b></dt> 
+<dd>Print verbose internal information.</dd> 
+<dt><b>-V, --version</b></dt> 
+<dd>Print the version number of <b>lastcomm.</b></dd> 
+<dt><b>-h, --help</b></dt> 
+<dd>Prints the usage string and default locations of system files to standard output and exits.  </dd>
+</dl> <h2>FILES</h2>
+<p><i>acct</i></p>
+<p>The system wide process accounting file. See <b><a href="/docs/linux/man/5-acct/">acct</a></b>(5) (or <b>pacct</b>(5)) for further details.</p><p><i>/var/log/account</i></p><p>This directory contains pacct files which contain the binary process accounting data as written by the kernel.</p> <h2>AUTHOR</h2>
+<p>The GNU accounting utilities were written by Noel Cragg &lt;noel@gnu.ai.mit.edu&gt;. The man page was adapted from the accounting texinfo page by Susan Kleinmann &lt;sgk@sgk.tiac.net&gt;.</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-last/">last</a></b>(1), <b><a href="/docs/linux/man/5-acct/">acct</a></b>(5)</p>

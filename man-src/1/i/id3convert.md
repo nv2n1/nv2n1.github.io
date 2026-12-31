@@ -8,27 +8,23 @@ url: "/docs/linux/man/1-id3convert/"
 description: "id3convert – Converts between id3v1 and id3v2 tags of an mp3 file."
 ---
 
-<p> id3convert &#8211; Converts between id3v1 and id3v2 tags of an mp3 file.</p>
-<h2>SYNOPSIS</h2>
-<p> <code>id3convert</code> [ <i>OPTION</i> ] [ <i>FILE</i> ] </p>
-<h2>DESCRIPTION</h2>
-<p> <code>Id3convert</code> converts between id3v1 and id3v2 tags of an mp3 file. Id3convert will render both types of tag by default. Only the last tag type indicated in the option list will be used. Non-rendered tags will remain unchanged in the original file. Id3convert will also parse and convert Lyrics3 v2.0 frames, but will not render them. </p>
-<h2>OPTIONS</h2>
-<dl>
-<dt><code>-1, --v1tag</code></dt>
-<dd> Render only the id3v1 tag</dd>
-<dt><code>-2, --v2tag</code></dt>
-<dd> Render only the id3v2 tag</dd>
-<dt><code>-s, --strip</code></dt>
-<dd> Strip, rather than render, the tags</dd>
-<dt><code>-p, --padding</code></dt>
-<dd> Use padding in the tag</dd>
-<dt><code>-h, --help</code></dt>
-<dd> Display help and exit</dd>
-<dt><code>-v, --version</code></dt>
-<dd> Display version information and exit </dd>
-</dl>
-<h2>SEE ALSO</h2>
-<p> <a href="/docs/linux/man/1-id3tag/">id3tag</a>(1), <a href="/docs/linux/man/1-id3info/">id3info</a>(1), <a href="/docs/linux/man/1-id3v2/">id3v2</a>(1)</p>
-<h2>AUTHOR</h2>
-<p> <code>id3lib</code> was originally designed and implemented by Dirk Mahoney and is maintained by Scott Thomas Haug &lt;sth2 [at] cs.wustl.edu&gt;. Manual page written for Debian GNU/Linux by Robert Woodcock &lt;rcw [at] debian.org&gt;. </p>
+<p>id3convert – Converts between id3v1 and id3v2 tags of an mp3 file.</p> <h2>SYNOPSIS</h2>
+<pre><code>id3convert [ OPTION ] [ FILE ]</code></pre><h2>DESCRIPTION</h2>
+<p><b>Id3convert</b> converts between id3v1 and id3v2 tags of an mp3 file. Id3convert will render both types of tag by default. Only the last tag type indicated in the option list will be used. Non-rendered tags will remain unchanged in the original file. Id3convert will also parse and convert Lyrics3 v2.0 frames, but will not render them.</p>
+ <h2>OPTIONS</h2>
+<dl> 
+<dt><b>-1, --v1tag</b></dt> 
+<dd>Render only the id3v1 tag</dd> 
+<dt><b>-2, --v2tag</b></dt> 
+<dd>Render only the id3v2 tag</dd> 
+<dt><b>-s, --strip</b></dt> 
+<dd>Strip, rather than render, the tags</dd> 
+<dt><b>-p, --padding</b></dt> 
+<dd>Use padding in the tag</dd> 
+<dt><b>-h, --help</b></dt> 
+<dd>Display help and exit</dd> 
+<dt><b>-v, --version</b></dt> 
+<dd>Display version information and exit  </dd>
+</dl> <h2>SEE ALSO</h2>
+<p><a href="/docs/linux/man/1-id3tag/">id3tag</a>(1), <a href="/docs/linux/man/1-id3info/">id3info</a>(1), <a href="/docs/linux/man/1-id3v2/">id3v2</a>(1)</p> <h2>AUTHOR</h2>
+<p><b>id3lib</b> was originally designed and implemented by Dirk Mahoney and is maintained by Scott Thomas Haug &lt;sth2@cs.wustl.edu&gt;. Manual page written for Debian GNU/Linux by Robert Woodcock &lt;rcw@debian.org&gt;.</p>

@@ -8,35 +8,26 @@ url: "/docs/linux/man/1-katedec/"
 description: "katedec – decodes Kate streams to a textual description"
 ---
 
-<p> katedec &#8211; decodes Kate streams to a textual description</p>
-<h2>SYNOPSIS</h2>
-<p> <code>katedec</code> <code>[-hVv]</code> <code>[-o </code><i>outfile</i><code>]</code> <code>[-t </code><i>type</i><code>]</code> [ infile ] </p>
-<h2>DESCRIPTION</h2>
-<p> <code>katedec</code> decodes Kate streams to libkate&#8217;s custom description language. </p>
-<h2>OPTIONS</h2>
-<dl>
-<dt><code>-h</code></dt>
-<dd> Show command line help.</dd>
-<dt><code>-V</code></dt>
-<dd> Show version information.</dd>
-<dt><code>-v</code></dt>
-<dd> Increase verbosity.</dd>
-<dt><code>-o</code> outfile</dt>
-<dd> Write the output description file to the given file name (writes to stdout if not specified). It is possible to write to multiple files (eg, if the input contains several Kate streams) by passing printf style formatting tags in the filename. Formatting tags are strings starting with a &#8216;%&#8217; character, followed by the tag itself. Known tags are:<br/>
-&nbsp;&nbsp;%&nbsp;&nbsp;&nbsp;&nbsp;replaced by a verbatim&nbsp;%&nbsp;character<br/>
-&nbsp;&nbsp;l&nbsp;&nbsp;&nbsp;&nbsp;replaced by the stream language<br/>
-&nbsp;&nbsp;c&nbsp;&nbsp;&nbsp;&nbsp;replaced by the stream category<br/>
-&nbsp;&nbsp;s&nbsp;&nbsp;&nbsp;&nbsp;replaced by the stream serial number, in hexadecimal format<br/>
-&nbsp;&nbsp;i&nbsp;&nbsp;&nbsp;&nbsp;replaced by the index of the stream in the input file, starting from 0 </dd>
-<dt><code>-t</code> type</dt>
-<dd> Set the output format type:<br/>
-&nbsp;kate: Kate description format<br/>
-&nbsp;srt: SubRip format&nbsp;(non text information will be lost) </dd>
-</dl>
-<h2>EXAMPLES</h2>
-<p> Decodes a Kate stream to a textual description: </p>
-<p>&nbsp;katedec -o output.kate input.ogg </p>
-<p> Decodes several multiplexed Kate streams to SubRip files: </p>
-<p>&nbsp;katedec -t srt -o output.%l.kate input.ogg </p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-kateenc/">kateenc</a></code>(1), <code><a href="/docs/linux/man/1-katalyzer/">katalyzer</a></code>(1) </p>
+<p>katedec – decodes Kate streams to a textual description</p>
+ <h2>SYNOPSIS</h2>
+<pre><code>katedec [-hVv] [-o outfile] [-t type] [ infile ]</code></pre><h2>DESCRIPTION</h2>
+<p><b>katedec</b> decodes Kate streams to libkate's custom description language.</p>
+ <h2>OPTIONS</h2>
+<dl> 
+<dt><b>-h</b></dt> 
+<dd>Show command line help.</dd> 
+<dt><b>-V</b></dt> 
+<dd>Show version information.</dd> 
+<dt><b>-v</b></dt> 
+<dd>Increase verbosity.</dd> 
+<dt><b>-o</b> outfile</dt> 
+<dd>Write the output description file to the given file name (writes to stdout if not specified). It is possible to write to multiple files (eg, if the input contains several Kate streams) by passing printf style formatting tags in the filename. Formatting tags are strings starting with a '%' character, followed by the tag itself. Known tags are: <br/> % replaced by a verbatim % character <br/> l replaced by the stream language <br/> c replaced by the stream category <br/> s replaced by the stream serial number, in hexadecimal format <br/> i replaced by the index of the stream in the input file, starting from 0  </dd> 
+<dt><b>-t</b> type</dt> 
+<dd>Set the output format type: <br/> kate: Kate description format <br/> srt: SubRip format (non text information will be lost)  </dd>
+</dl> <h2>EXAMPLES</h2>
+<p>Decodes a Kate stream to a textual description:</p>
+<p> <br/> katedec -o output.kate input.ogg</p>
+<p>Decodes several multiplexed Kate streams to SubRip files:</p>
+<p> <br/> katedec -t srt -o output.%l.kate input.ogg</p>
+ <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-kateenc/">kateenc</a></b>(1), <b><a href="/docs/linux/man/1-katalyzer/">katalyzer</a></b>(1)</p>

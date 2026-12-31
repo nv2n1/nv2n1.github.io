@@ -8,44 +8,50 @@ url: "/docs/linux/man/1-kcdirtest/"
 description: "kcdirtest – command line interface to test the directory hash database"
 ---
 
-<p> kcdirtest &#8211; command line interface to test the directory hash database</p>
-<h2>DESCRIPTION</h2>
-<p> The command `<code>kcdirtest</code>&#8216; is a utility for facility test and performance test of the directory hash database. This command is used in the following format. `<i>path</i>&#8216; specifies the path of a database file. `<i>rnum</i>&#8216; specifies the number of iterations. </p>
-<dl>
-<dd>
- <code>kcdirtest order </code>[<code>-th </code><i>num</i>][<code>-rnd</code>][<code>-set</code>|<code>-get</code>|<code>-getw</code>|<code>-rem</code>|<code>-etc</code>][<code>-tran</code>][<code>-oat</code>|<code>-onl</code>|<code>-onl</code>|<code>-otl</code>|<code>-onr</code>][<code>-tc</code>][<code>-lv</code>]<i>path</i><i>rnum</i></dd>
-<dl>
-<dd> Performs in-order tests.</dd></dl>
-<p> <code>kcdirtest queue </code>[<code>-th </code><i>num</i>][<code>-it </code><i>num</i>][<code>-rnd</code>][<code>-oat</code>|<code>-onl</code>|<code>-onl</code>|<code>-otl</code>|<code>-onr</code>][<code>-tc</code>][<code>-lv</code>]<i>path</i><i>rnum</i></p>
-<dl>
-<dd> Performs queuing operations.</dd></dl>
-<p> <code>kcdirtest wicked </code>[<code>-th </code><i>num</i>][<code>-it </code><i>num</i>][<code>-oat</code>|<code>-onl</code>|<code>-onl</code>|<code>-otl</code>|<code>-onr</code>][<code>-tc</code>][<code>-lv</code>]<i>path</i><i>rnum</i></p>
-<dl>
-<dd> Performs mixed operations selected at random.</dd></dl>
-<p> <code>kcdirtest tran </code>[<code>-th </code><i>num</i>][<code>-it </code><i>num</i>][<code>-hard</code>][<code>-oat</code>|<code>-onl</code>|<code>-onl</code>|<code>-otl</code>|<code>-onr</code>][<code>-tc</code>][<code>-lv</code>]<i>path</i><i>rnum</i></p>
-<dl>
-<dd> Performs test of transaction.</dd></dl>
-</dl>
-<p> Options feature the following. </p>
-<dl>
-<dd> <code>-th </code><i>num</i> : specifies the number of worker threads.<br/>
- <code>-rnd</code> : performs random test.<br/>
- <code>-set</code> : performs setting operation only.<br/>
- <code>-get</code> : performs getting operation only.<br/>
- <code>-getw</code> : performs getting with a buffer operation only.<br/>
- <code>-rem</code> : performs removing operation only.<br/>
- <code>-etc</code> : performs miscellaneous operations.<br/>
- <code>-tran</code> : performs transaction.<br/>
- <code>-oat</code> : opens the database with the auto transaction option.<br/>
- <code>-oas</code> : opens the database with the auto synchronization option.<br/>
- <code>-onl</code> : opens the database with the no locking option.<br/>
- <code>-otl</code> : opens the database with the try locking option.<br/>
- <code>-onr</code> : opens the database with the no auto repair option.<br/>
- <code>-tc</code> : tunes the database with the compression option.<br/>
- <code>-lv</code> : reports all errors.<br/>
- <code>-it </code><i>num</i> : specifies the number of repetition.<br/>
- <code>-hard</code> : performs physical synchronization.
-</dd></dl>
-<p> This command returns 0 on success, another on failure. </p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-kcdirmgr/">kcdirmgr</a></code>(1) </p>
+<p>kcdirtest – command line interface to test the directory hash database</p>
+ <h2>DESCRIPTION</h2>
+<p>The command `<b>kcdirtest</b>' is a utility for facility test and performance test of the directory hash database. This command is used in the following format. `<i>path</i>' specifies the path of a database file. `<i>rnum</i>' specifies the number of iterations.</p>
+
+<p><br/>
+<b>kcdirtest order </b>[<b>-th </b><i>num</i><b></b>]<b> </b>[<b>-rnd</b>]<b> </b>[<b>-set</b>|<b>-get</b>|<b>-getw</b>|<b>-rem</b>|<b>-etc</b>]<b> </b>[<b>-tran</b>]<b> </b>[<b>-oat</b>|<b>-onl</b>|<b>-onl</b>|<b>-otl</b>|<b>-onr</b>]<b> </b>[<b>-tc</b>]<b> </b>[<b>-lv</b>]<b> </b><i>path</i><b> </b><i>rnum</i><b></b></p><p>Performs in-order tests.</p><p><br/>
+<b>kcdirtest queue </b>[<b>-th </b><i>num</i><b></b>]<b> </b>[<b>-it </b><i>num</i><b></b>]<b> </b>[<b>-rnd</b>]<b> </b>[<b>-oat</b>|<b>-onl</b>|<b>-onl</b>|<b>-otl</b>|<b>-onr</b>]<b> </b>[<b>-tc</b>]<b> </b>[<b>-lv</b>]<b> </b><i>path</i><b> </b><i>rnum</i><b></b></p><p>Performs queuing operations.</p><p><br/>
+<b>kcdirtest wicked </b>[<b>-th </b><i>num</i><b></b>]<b> </b>[<b>-it </b><i>num</i><b></b>]<b> </b>[<b>-oat</b>|<b>-onl</b>|<b>-onl</b>|<b>-otl</b>|<b>-onr</b>]<b> </b>[<b>-tc</b>]<b> </b>[<b>-lv</b>]<b> </b><i>path</i><b> </b><i>rnum</i><b></b></p><p>Performs mixed operations selected at random.</p><p><br/>
+<b>kcdirtest tran </b>[<b>-th </b><i>num</i><b></b>]<b> </b>[<b>-it </b><i>num</i><b></b>]<b> </b>[<b>-hard</b>]<b> </b>[<b>-oat</b>|<b>-onl</b>|<b>-onl</b>|<b>-otl</b>|<b>-onr</b>]<b> </b>[<b>-tc</b>]<b> </b>[<b>-lv</b>]<b> </b><i>path</i><b> </b><i>rnum</i><b></b></p><p>Performs test of transaction.</p> <p>Options feature the following.</p>
+
+<p><b>-th </b><i>num</i> : specifies the number of worker threads.
+<br/>
+<b>-rnd</b> : performs random test.
+<br/>
+<b>-set</b> : performs setting operation only.
+<br/>
+<b>-get</b> : performs getting operation only.
+<br/>
+<b>-getw</b> : performs getting with a buffer operation only.
+<br/>
+<b>-rem</b> : performs removing operation only.
+<br/>
+<b>-etc</b> : performs miscellaneous operations.
+<br/>
+<b>-tran</b> : performs transaction.
+<br/>
+<b>-oat</b> : opens the database with the auto transaction option.
+<br/>
+<b>-oas</b> : opens the database with the auto synchronization option.
+<br/>
+<b>-onl</b> : opens the database with the no locking option.
+<br/>
+<b>-otl</b> : opens the database with the try locking option.
+<br/>
+<b>-onr</b> : opens the database with the no auto repair option.
+<br/>
+<b>-tc</b> : tunes the database with the compression option.
+<br/>
+<b>-lv</b> : reports all errors.
+<br/>
+<b>-it </b><i>num</i> : specifies the number of repetition.
+<br/>
+<b>-hard</b> : performs physical synchronization.
+</p>
+<p>This command returns 0 on success, another on failure.</p>
+ <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-kcdirmgr/">kcdirmgr</a></b>(1)</p>

@@ -5,33 +5,28 @@ name: "idevice_id"
 section: "1"
 letter: "i"
 url: "/docs/linux/man/1-idevice_id/"
-description: "idevice_id – Prints device name or a list of attached devices."
+description: "idevice_id – List attached devices or print device name of given device."
 ---
 
-<p> idevice_id &#8211; Prints device name or a list of attached devices.</p>
-<h2>SYNOPSIS</h2>
-<p> <code>idevice_id</code> [OPTIONS] [UDID] </p>
-<h2>DESCRIPTION</h2>
-<p> Prints device name or a list of attached devices. The UDID is a 40-digit hexadecimal number of the device for which the name should be retrieved. </p>
-<h2>OPTIONS</h2>
-<dl>
-<dt><code>-l, --list</code></dt>
-<dd> list UDID of all attached devices</dd>
-<dt><code>-d, --debug</code></dt>
-<dd> enable communication debugging.</dd>
-<dt><code>-h, --help</code></dt>
-<dd> prints usage information.</dd>
-</dl>
-<h2>AUTHORS</h2>
-<p>&nbsp;Zach C. </p>
-<p>&nbsp;Jonathan Beck </p>
-<p>&nbsp;Matt Colyer </p>
-<p>&nbsp;Martin Aumueller </p>
-<p>&nbsp;Christophe Fergeau </p>
-<p>&nbsp;Martin S. </p>
-<p>&nbsp;Paul Sladen </p>
-<p>&nbsp;Patrick Walton </p>
-<p>&nbsp;Zoltan Balaton </p>
-<p>&nbsp;Nikias Bassen </p>
-<p>&nbsp;Todd Zullinger </p>
-<p> Man page written to conform with Debian by Julien Lavergne. </p>
+<p>idevice_id – List attached devices or print device name of given device.</p> <h2>SYNOPSIS</h2>
+<pre><code>idevice_id [OPTIONS] [UDID]</code></pre><h2>DESCRIPTION</h2>
+<p><b>idevice_id</b> prints a list of attached devices. If a UDID is given, the name of the connected device with that UDID will be retrieved.</p>
+<p>Without any options, <b>idevice_id</b> will list all available devices, USB and network. The output can be further controlled with the following OPTIONS.</p>
+ <h2>OPTIONS</h2>
+<dl> 
+<dt><b>-l, --list</b></dt> 
+<dd>List UDIDs of all devices attached via USB.</dd> 
+<dt><b>-n, --network</b></dt> 
+<dd>List UDIDs of all devices available via network.</dd> 
+<dt><b>-d, --debug</b></dt> 
+<dd>Enable communication debugging.</dd> 
+<dt><b>-h, --help</b></dt> 
+<dd>Prints usage information.</dd> 
+<dt><b>-v, --version</b></dt> 
+<dd>Prints version information.</dd>
+</dl> <h2>AUTHOR</h2>
+<p>Nikias Bassen</p>
+<p>Man page written to conform with Debian by Julien Lavergne.</p>
+ <h2>ON THE WEB</h2>
+<p>https://libimobiledevice.org</p>
+<p>https://github.com/libimobiledevice/libimobiledevice</p>
