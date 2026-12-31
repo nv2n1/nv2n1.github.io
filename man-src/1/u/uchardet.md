@@ -5,18 +5,12 @@ name: "uchardet"
 section: "1"
 letter: "u"
 url: "/docs/linux/man/1-uchardet/"
-description: "uchardet – universalchardet (Universal Charset Detector)"
+description: "uchardet – Universal Charset Detector"
 ---
 
-<p> uchardet &#8211; universalchardet (Universal Charset Detector)</p>
-<h2>DESCRIPTION</h2>
-<p> uchardet Command Line Tool</p>
-<h3>Usage:</h3>
-<dl>
-<dd>uchardet [<code>Options</code>] [<code>File</code>]&#8230;</dd>
-<dt> <code>-v</code></dt>
-<dd>Print version and build information.</dd>
-<dt> <code>-h</code></dt>
-<dd>Print help text.</dd>
-</dl>
-<dd>uchardet Command Line Tool </dd>
+<p>uchardet – Universal Charset Detector</p> <h2>DESCRIPTION</h2>
+<p>uchardet CLI is an encoding detector utility, which takes one or several files in unknown character encoding without any additional information, and attempts to determine the encoding of the texts. Returned encoding names are iconv-compatible.</p> <h3>Usage:</h3>
+<p>uchardet [<b>Options</b>] [<b>File</b>]...</p>
+<p><b>-v</b> Print version and build information.</p>
+<p><b>-h</b> Print help text.</p>
+<p>uchardet Command Line Interface</p>
