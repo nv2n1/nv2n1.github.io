@@ -168,7 +168,7 @@
 {"id": 291042, "section": "1", "name": "rhumbsolve", "url": "/docs/linux/man/1-rhumbsolve/", "title": "rhumbsolve(1)", "description": "RhumbSolve – perform rhumb line calculations"}
 {"id": 291043, "section": "1", "name": "rscript", "url": "/docs/linux/man/1-rscript/", "title": "rscript(1)", "description": "Rscript – front end for scripting with R"}
 {"id": 291044, "section": "1", "name": "runsimtest", "url": "/docs/linux/man/1-runsimtest/", "title": "runsimtest(1)", "description": "RunSimTest – Run a test over the IB management simulator"}
-{"id": 291045, "section": "1", "name": "soapsh", "url": "/docs/linux/man/1-soapsh/", "title": "soapsh(1)", "description": ""}
+{"id": 291045, "section": "1", "name": "soapsh", "url": "/docs/linux/man/1-soapsh/", "title": "soapsh(1)", "description": "SOAPsh – Interactive shell for SOAP calls"}
 {"id": 291046, "section": "1", "name": "soapsh-pl", "url": "/docs/linux/man/1-soapsh-pl/", "title": "soapsh-pl(1)", "description": ""}
 {"id": 291047, "section": "1", "name": "sceneviewer3d", "url": "/docs/linux/man/1-sceneviewer3d/", "title": "sceneviewer3d(1)", "description": "SceneViewer3D – 3D robotic scenes viewer"}
 {"id": 291048, "section": "1", "name": "scidavis", "url": "/docs/linux/man/1-scidavis/", "title": "scidavis(1)", "description": "scidavis – Scientific Data Analysis and Visualization"}
@@ -10998,7 +10998,7 @@
 {"id": 302056, "section": "1", "name": "shasum", "url": "/docs/linux/man/1-shasum/", "title": "shasum(1)", "description": "shasum – Print or Check SHA Checksums"}
 {"id": 302057, "section": "1", "name": "shell-quote", "url": "/docs/linux/man/1-shell-quote/", "title": "shell-quote(1)", "description": "shell-quote – quote arguments for safe use, unmodified in a shell command"}
 {"id": 302058, "section": "1", "name": "shell", "url": "/docs/linux/man/1-shell/", "title": "shell(1)", "description": "shell – Print the message of the day and launch a shell"}
-{"id": 302059, "section": "1", "name": "shellcheck", "url": "/docs/linux/man/1-shellcheck/", "title": "shellcheck(1)", "description": ""}
+{"id": 302059, "section": "1", "name": "shellcheck", "url": "/docs/linux/man/1-shellcheck/", "title": "shellcheck(1)", "description": "shellcheck – Shell script analysis tool"}
 {"id": 302060, "section": "1", "name": "shellinaboxd", "url": "/docs/linux/man/1-shellinaboxd/", "title": "shellinaboxd(1)", "description": "shellinaboxd – publish command line shell through AJAX interface"}
 {"id": 302061, "section": "1", "name": "shiboken", "url": "/docs/linux/man/1-shiboken/", "title": "shiboken(1)", "description": "shiboken – CPython bindings generator for C++ libraries"}
 {"id": 302062, "section": "1", "name": "shift", "url": "/docs/linux/man/1-shift/", "title": "shift(1)", "description": "shift – shift positional parameters"}
@@ -11075,7 +11075,7 @@
 {"id": 302133, "section": "1", "name": "single2bin", "url": "/docs/linux/man/1-single2bin/", "title": "single2bin(1)", "description": "megatron, unhex, unbin, unsingle, hqx2bin, single2bin, macbinary – Macintosh file format transformer"}
 {"id": 302134, "section": "1", "name": "sipdialer", "url": "/docs/linux/man/1-sipdialer/", "title": "sipdialer(1)", "description": "sipdialer – initiate phone call (click-to-call)"}
 {"id": 302135, "section": "1", "name": "sirtopnm", "url": "/docs/linux/man/1-sirtopnm/", "title": "sirtopnm(1)", "description": "sirtopnm – convert a Solitaire file to PNM"}
-{"id": 302136, "section": "1", "name": "sispmctl", "url": "/docs/linux/man/1-sispmctl/", "title": "sispmctl(1)", "description": "sispmctl – Gembird Silver Shield PM ConTroL program"}
+{"id": 302136, "section": "1", "name": "sispmctl", "url": "/docs/linux/man/1-sispmctl/", "title": "sispmctl(1)", "description": "sispmctl – manage EnerGenie and Gembird USB controlled power strips"}
 {"id": 302137, "section": "1", "name": "sitepods", "url": "/docs/linux/man/1-sitepods/", "title": "sitepods(1)", "description": "sitepods – print out the paths to the modules that this site added"}
 {"id": 302138, "section": "1", "name": "sivtest", "url": "/docs/linux/man/1-sivtest/", "title": "sivtest(1)", "description": "sivtest – interactive MANAGESIEVE test program"}
 {"id": 302139, "section": "1", "name": "size", "url": "/docs/linux/man/1-size/", "title": "size(1)", "description": "size – list section sizes and total size of binary files"}
@@ -11084,14 +11084,14 @@
 {"id": 302142, "section": "1", "name": "sjispdflatex", "url": "/docs/linux/man/1-sjispdflatex/", "title": "sjispdflatex(1)", "description": "bg5latex – Use LaTeX directly on a Big5 encoded .tex file bg5pdflatex – Use pdfLaTeX directly on a Big5 encoded .tex file bg5+latex - Use LaTeX directly on a Big5+ encoded .tex file bg5+pdflatex - Use pdfLaTeX..."}
 {"id": 302143, "section": "1", "name": "skill", "url": "/docs/linux/man/1-skill/", "title": "skill(1)", "description": "skill, snice – send a signal or report process status"}
 {"id": 302144, "section": "1", "name": "skipfish", "url": "/docs/linux/man/1-skipfish/", "title": "skipfish(1)", "description": "skipfish – web application security scanner"}
-{"id": 302145, "section": "1", "name": "skopeo", "url": "/docs/linux/man/1-skopeo/", "title": "skopeo(1)", "description": "skopeo — Various operations with container images images and container image registries"}
+{"id": 302145, "section": "1", "name": "skopeo", "url": "/docs/linux/man/1-skopeo/", "title": "skopeo(1)", "description": "skopeo – Command line utility used to interact with local and remote container images and container image registries"}
 {"id": 302146, "section": "1", "name": "sky2xy", "url": "/docs/linux/man/1-sky2xy/", "title": "sky2xy(1)", "description": "sky2xy – Compute X Y from RA Dec using WCS in FITS and IRAF image files"}
 {"id": 302147, "section": "1", "name": "skycoor", "url": "/docs/linux/man/1-skycoor/", "title": "skycoor(1)", "description": "skycoor – Convert coordinates"}
 {"id": 302148, "section": "1", "name": "sl", "url": "/docs/linux/man/1-sl/", "title": "sl(1)", "description": "sl – cure your bad habit of mistyping"}
 {"id": 302149, "section": "1", "name": "slabtop", "url": "/docs/linux/man/1-slabtop/", "title": "slabtop(1)", "description": "slabtop – display kernel slab cache information in real time"}
 {"id": 302150, "section": "1", "name": "sldtoppm", "url": "/docs/linux/man/1-sldtoppm/", "title": "sldtoppm(1)", "description": "sldtoppm – convert an AutoCAD slide file to a PPM image"}
 {"id": 302151, "section": "1", "name": "sleep", "url": "/docs/linux/man/1-sleep/", "title": "sleep(1)", "description": "sleep – delay for a specified amount of time"}
-{"id": 302152, "section": "1", "name": "sleepenh", "url": "/docs/linux/man/1-sleepenh/", "title": "sleepenh(1)", "description": "sleepenh – an enhanced sleep program."}
+{"id": 302152, "section": "1", "name": "sleepenh", "url": "/docs/linux/man/1-sleepenh/", "title": "sleepenh(1)", "description": "sleepenh – an enhanced sleep program"}
 {"id": 302153, "section": "1", "name": "slice2cpp", "url": "/docs/linux/man/1-slice2cpp/", "title": "slice2cpp(1)", "description": "slice2cpp – The Slice to C++ compiler."}
 {"id": 302154, "section": "1", "name": "slice2cs", "url": "/docs/linux/man/1-slice2cs/", "title": "slice2cs(1)", "description": "slice2cs – translate Slice to Ice for C#"}
 {"id": 302155, "section": "1", "name": "slice2docbook", "url": "/docs/linux/man/1-slice2docbook/", "title": "slice2docbook(1)", "description": "slice2docbook – translate Slice to DocBook"}
@@ -11113,8 +11113,8 @@
 {"id": 302171, "section": "1", "name": "slptool", "url": "/docs/linux/man/1-slptool/", "title": "slptool(1)", "description": "slptool – SLP command line tool"}
 {"id": 302172, "section": "1", "name": "slrn", "url": "/docs/linux/man/1-slrn/", "title": "slrn(1)", "description": "slrn – An easy to use NNTP / spool based newsreader."}
 {"id": 302173, "section": "1", "name": "slrnpull", "url": "/docs/linux/man/1-slrnpull/", "title": "slrnpull(1)", "description": "slrnpull – Pull a small newsfeed for offline reading."}
-{"id": 302174, "section": "1", "name": "slsh", "url": "/docs/linux/man/1-slsh/", "title": "slsh(1)", "description": "slsh – Interpreter for S-Lang scripts"}
-{"id": 302175, "section": "1", "name": "sm", "url": "/docs/linux/man/1-sm/", "title": "sm(1)", "description": "sm – Command-line interface to the INN storage manager"}
+{"id": 302174, "section": "1", "name": "slsh", "url": "/docs/linux/man/1-slsh/", "title": "slsh(1)", "description": "slsh – interperter for S-Lang scripts"}
+{"id": 302175, "section": "1", "name": "sm", "url": "/docs/linux/man/1-sm/", "title": "sm(1)", "description": "sm – Displays a short text fullscreen"}
 {"id": 302176, "section": "1", "name": "smaclient", "url": "/docs/linux/man/1-smaclient/", "title": "smaclient(1)", "description": "smaclient – tool for accessing z/VM System Management functions"}
 {"id": 302177, "section": "1", "name": "smbcacls", "url": "/docs/linux/man/1-smbcacls/", "title": "smbcacls(1)", "description": "smbcacls – Set or get ACLs on an NT file or directory names"}
 {"id": 302178, "section": "1", "name": "smbclient", "url": "/docs/linux/man/1-smbclient/", "title": "smbclient(1)", "description": "smbclient – ftp-like client to access SMB/CIFS resources on servers"}
@@ -11151,7 +11151,7 @@
 {"id": 302209, "section": "1", "name": "sn", "url": "/docs/linux/man/1-sn/", "title": "sn(1)", "description": "sn – Digitally sign/verify/compare strongnames on CLR assemblies."}
 {"id": 302210, "section": "1", "name": "snap2tzx", "url": "/docs/linux/man/1-snap2tzx/", "title": "snap2tzx(1)", "description": "snap2tzx – Convert ZX Spectrum snapshot to .tzx tape images"}
 {"id": 302211, "section": "1", "name": "snapconv", "url": "/docs/linux/man/1-snapconv/", "title": "snapconv(1)", "description": "snapconv – Sinclair ZX Spectrum snapshot converter"}
-{"id": 302212, "section": "1", "name": "snapraid", "url": "/docs/linux/man/1-snapraid/", "title": "snapraid(1)", "description": "snapraid – SnapRAID Backup For Disk Arrays"}
+{"id": 302212, "section": "1", "name": "snapraid", "url": "/docs/linux/man/1-snapraid/", "title": "snapraid(1)", "description": "snapraid – SnapRAID Backup for Disk Arrays"}
 {"id": 302213, "section": "1", "name": "sndfile-cmp", "url": "/docs/linux/man/1-sndfile-cmp/", "title": "sndfile-cmp(1)", "description": "sndfile-cmp – compare two audio files"}
 {"id": 302214, "section": "1", "name": "sndfile-concat", "url": "/docs/linux/man/1-sndfile-concat/", "title": "sndfile-concat(1)", "description": "sndfile-concat – concatenate audio data from two or more audio files"}
 {"id": 302215, "section": "1", "name": "sndfile-convert", "url": "/docs/linux/man/1-sndfile-convert/", "title": "sndfile-convert(1)", "description": "sndfile-convert – convert sound files from one format to another"}
@@ -11197,12 +11197,12 @@
 {"id": 302255, "section": "1", "name": "software-properties-gtk", "url": "/docs/linux/man/1-software-properties-gtk/", "title": "software-properties-gtk(1)", "description": "software-properties-gtk – Software Sources List editor"}
 {"id": 302256, "section": "1", "name": "soldumper", "url": "/docs/linux/man/1-soldumper/", "title": "soldumper(1)", "description": ""}
 {"id": 302257, "section": "1", "name": "solterm", "url": "/docs/linux/man/1-solterm/", "title": "solterm(1)", "description": "solterm – An IPMI Serial over LAN program"}
-{"id": 302258, "section": "1", "name": "sord_validate", "url": "/docs/linux/man/1-sord_validate/", "title": "sord_validate(1)", "description": "sord_validate – Validate RDF data"}
-{"id": 302259, "section": "1", "name": "sordi", "url": "/docs/linux/man/1-sordi/", "title": "sordi(1)", "description": "sordi – Load and re-serialise RDF data"}
+{"id": 302258, "section": "1", "name": "sord_validate", "url": "/docs/linux/man/1-sord_validate/", "title": "sord_validate(1)", "description": "sord_validate – validate RDF data"}
+{"id": 302259, "section": "1", "name": "sordi", "url": "/docs/linux/man/1-sordi/", "title": "sordi(1)", "description": "sordi – load and rewrite RDF data"}
 {"id": 302260, "section": "1", "name": "sort-dctrl", "url": "/docs/linux/man/1-sort-dctrl/", "title": "sort-dctrl(1)", "description": "sort-dctrl – sort Debian control files"}
 {"id": 302261, "section": "1", "name": "sorter", "url": "/docs/linux/man/1-sorter/", "title": "sorter(1)", "description": "sorter – Sort files in an image into categories based on file type"}
 {"id": 302262, "section": "1", "name": "sortm", "url": "/docs/linux/man/1-sortm/", "title": "sortm(1)", "description": "sortm – sort nmh messages"}
-{"id": 302263, "section": "1", "name": "sosreport", "url": "/docs/linux/man/1-sosreport/", "title": "sosreport(1)", "description": "sosreport – Collect and package diagnostic and support data"}
+{"id": 302263, "section": "1", "name": "sosreport", "url": "/docs/linux/man/1-sosreport/", "title": "sosreport(1)", "description": "sos_report – Collect and package diagnostic and support data"}
 {"id": 302264, "section": "1", "name": "sotruss", "url": "/docs/linux/man/1-sotruss/", "title": "sotruss(1)", "description": "sotruss – trace shared library calls through PLT"}
 {"id": 302265, "section": "1", "name": "sound-juicer", "url": "/docs/linux/man/1-sound-juicer/", "title": "sound-juicer(1)", "description": "sound-juicer – GNOME-desktop CD ripper and player using GStreamer"}
 {"id": 302266, "section": "1", "name": "source-highlight-settings", "url": "/docs/linux/man/1-source-highlight-settings/", "title": "source-highlight-settings(1)", "description": "Source-highlight-settings – utility that can be used to write a configuration file for GNU Source-highlight (and its library)"}
@@ -11241,7 +11241,7 @@
 {"id": 302299, "section": "1", "name": "sphinx-build", "url": "/docs/linux/man/1-sphinx-build/", "title": "sphinx-build(1)", "description": "sphinx-build – Sphinx documentation generator tool"}
 {"id": 302300, "section": "1", "name": "sphinx-quickstart", "url": "/docs/linux/man/1-sphinx-quickstart/", "title": "sphinx-quickstart(1)", "description": "sphinx-quickstart – Sphinx documentation template generator"}
 {"id": 302301, "section": "1", "name": "sphtriangulate", "url": "/docs/linux/man/1-sphtriangulate/", "title": "sphtriangulate(1)", "description": "sphtriangulate – Delaunay or Voronoi construction of spherical lon,lat data"}
-{"id": 302302, "section": "1", "name": "spice-client", "url": "/docs/linux/man/1-spice-client/", "title": "spice-client(1)", "description": ""}
+{"id": 302302, "section": "1", "name": "spice-client", "url": "/docs/linux/man/1-spice-client/", "title": "spice-client(1)", "description": "Spice-GTK – a client-side library to access remote SPICE displays"}
 {"id": 302303, "section": "1", "name": "spice-vdagent", "url": "/docs/linux/man/1-spice-vdagent/", "title": "spice-vdagent(1)", "description": "spice-vdagent – Spice guest agent X11 session agent"}
 {"id": 302304, "section": "1", "name": "spice-vdagentd", "url": "/docs/linux/man/1-spice-vdagentd/", "title": "spice-vdagentd(1)", "description": "spice-vdagentd – Spice guest agent daemon"}
 {"id": 302305, "section": "1", "name": "spix", "url": "/docs/linux/man/1-spix/", "title": "spix(1)", "description": "spix – Compile a .tex file, executing commands that are set inside the file itself."}

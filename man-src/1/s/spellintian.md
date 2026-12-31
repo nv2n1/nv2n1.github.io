@@ -8,23 +8,18 @@ url: "/docs/linux/man/1-spellintian/"
 description: "spellintian – simple spellchecker based on Lintian's data files"
 ---
 
-<p> spellintian &#8211; simple spellchecker based on Lintian&#8217;s data files </p>
-<h2>SYNOPSIS</h2>
-<p> <code>spellintian</code> [<code>--picky</code>] [<i>text-file</i>&#8230;]</p>
-<h2>DESCRIPTION</h2>
-<p> The <code>spellintian</code> command parses one or more text files for spelling mistakes. It uses the same spellcheck algorithm and data set as <code>lintian</code>. </p>
-<p> If no file is specified on the command line, this command expects its input on stdin.</p>
-<h2>OPTIONS</h2>
-<dl>
-<dt><code>--picky</code></dt>
-<dd> Also use the &#8220;picky&#8221; data set on top of the regular spelling data set. The &#8220;picky&#8221; data set also includes a lot of capitalization related rules (like spelling &#8220;Debian&#8221; with an uppercase &#8220;D&#8221;). </dd>
-<p> Note however that these checks can have false positives. As an example, consider the following those uses of Python &#8220;the python binary&#8221; (e.g. /usr/bin/python) and &#8220;the Python language&#8221;. The <code>--picky</code> option will unconditionally flag the use of &#8220;python&#8221; in the first case as bad despite being correct.</p>
-<dt><code>-h</code>, <code>--help</code></dt>
-<dd> Display usage information and exit.</dd>
-<dt><code>--version</code></dt>
-<dd> Print a version banner and exit.</dd></dl>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-lintian/">lintian</a></code>(1)</p>
-<h2>AUTHORS</h2>
-<p> Niels Thykier &lt;niels [at] thykier.net&gt; (wrote the manpage) </p>
-<p> Jakub Wilk &lt;jwilk [at] jwilk.net&gt; (wrote the program) </p>
+<p>spellintian – simple spellchecker based on Lintian's data files</p> <h2>SYNOPSIS</h2>
+<pre><code>spellintian [--picky] [text-file...]</code></pre><h2>DESCRIPTION</h2>
+<p>The <b>spellintian</b> command parses one or more text files for spelling mistakes. It uses the same spellcheck algorithm and data set as <b>lintian</b>.</p>
+<p>If no file is specified on the command line, this command expects its input on stdin.</p> <h2>OPTIONS</h2>
+<dl> 
+<dt><b>--picky</b></dt> 
+<dd>Also use the &quot;picky&quot; data set on top of the regular spelling data set. The &quot;picky&quot; data set also includes a lot of capitalization related rules (like spelling &quot;Debian&quot; with an uppercase &quot;D&quot;). <p>Note however that these checks can have false positives. As an example, consider the following those uses of Python &quot;the python binary&quot; (e.g. /usr/bin/python) and &quot;the Python language&quot;. The <b>--picky</b> option will unconditionally flag the use of &quot;python&quot; in the first case as bad despite being correct.</p> </dd> 
+<dt><b>-h</b>, <b>--help</b></dt> 
+<dd>Display usage information and exit.</dd> 
+<dt><b>--version</b></dt> 
+<dd>Print a version banner and exit.</dd>
+</dl> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-lintian/">lintian</a></b>(1)</p> <h2>AUTHORS</h2>
+<p>Niels Thykier &lt;niels@thykier.net&gt; (wrote the manpage)</p>
+<p>Jakub Wilk &lt;jwilk@jwilk.net&gt; (wrote the program)</p>
