@@ -8,18 +8,28 @@ url: "/docs/linux/man/1-sndfile-play/"
 description: "sndfile-play – play a sound file"
 ---
 
-<p> sndfile-play &#8211; play a sound file</p>
-<h2>SYNOPSIS</h2>
-<p> <code>sndfile-play</code> file</p>
-<h2>DESCRIPTION</h2>
-<p> sndfile-play plays the specified sound file using : </p>
-<pre>
-ALSA on Linux
-/dev/dsp on systems supporting OSS (including Linux)
-/dev/audio on Sun Solaris
-CoreAudio on Apple MacOSX
-waveOut on Microsoft Win32
-</pre>
-<p> sndfile-play uses libsndfile (<a rel="nofollow" href="http://www.mega-nerd.com/libsndfile/)">http://www.mega-nerd.com/libsndfile/)</a> to read the file.</p>
-<h2>AUTHOR</h2>
-<p> This manual page was originally written by Joshua Haberman &lt;joshua [at] debian.org&gt;, for the Debian GNU/Linux system (but may be used by others). Further additions have been made by Erik de Castro Lopo &lt;erikd [at] mega-nerd.com&gt;. </p>
+<p><code>sndfile-play</code> – play a sound file</p> <h2>SYNOPSIS</h2>
+<table> <tr> <td><code>sndfile-play</code></td> <td><var>file ...</var></td> </tr>
+</table><h2>DESCRIPTION</h2>
+<p><code>sndfile-play</code> plays one or more sound files on various operating systems using standard audio output APIs. The following table summarizes which audio API is used where:</p>
+
+<dl> 
+<dt>Linux</dt> 
+<dd>ALSA or OSS</dd> 
+<dt>OpenBSD</dt> 
+<dd>sndio</dd> 
+<dt>FreeBSD</dt> 
+<dd>/dev/dsp (OSS)</dd> 
+<dt>NetBSD</dt> 
+<dd>/dev/audio</dd> 
+<dt>Solaris</dt> 
+<dd>/dev/audio</dd> 
+<dt>MacOSX 10.6</dt> 
+<dd>CoreAudio</dd> 
+<dt>MacOSX 10.7</dt> 
+<dd>AudioToolbox</dd> 
+<dt>Win32</dt> 
+<dd>waveOut</dd>
+</dl> <h2>SEE ALSO</h2>
+<p><a href="http://libsndfile.github.io/libsndfile/">http://libsndfile.github.io/libsndfile/</a></p> <h2>AUTHORS</h2>
+<p>Erik de Castro Lopo &lt;<a href="mailto:erikd@mega-nerd.com">erikd@mega-nerd.com</a>&gt;</p>

@@ -8,48 +8,48 @@ url: "/docs/linux/man/1-tchmttest/"
 description: "tchmttest – test cases of the hash database API"
 ---
 
-<p> tchmttest &#8211; test cases of the hash database API</p>
-<h2>DESCRIPTION</h2>
-<p> The command `<code>tchmttest</code>&#8216; is a utility for facility test under multi-thread situation. This command is used in the following format. `<i>path</i>&#8216; specifies the path of a database file. `<i>tnum</i>&#8216; specifies the number of running threads. `<i>rnum</i>&#8216; specifies the number of iterations. `<i>bnum</i>&#8216; specifies the number of buckets. `<i>apow</i>&#8216; specifies the power of the alignment. `<i>fpow</i>&#8216; specifies the power of the free block pool. </p>
-<dl>
-<dd>
- <code>tchmttest write </code>[<code>-tl</code>][<code>-td</code>|<code>-tb</code>|<code>-tt</code>|<code>-tx</code>][<code>-rc </code><i>num</i>][<code>-xm </code><i>num</i>][<code>-df </code><i>num</i>][<code>-nl</code>|<code>-nb</code>][<code>-as</code>][<code>-rnd</code>]<i>path</i><i>tnum</i><i>rnum</i>[<i>bnum</i>[<i>apow</i>[<i>fpow</i>]]]</dd>
-<dl>
-<dd> Store records with keys of 8 bytes. They change as `00000001&#8242;, `00000002&#8217;&#8230;</dd></dl>
-<p> <code>tchmttest read </code>[<code>-rc </code><i>num</i>][<code>-xm </code><i>num</i>][<code>-df </code><i>num</i>][<code>-nl</code>|<code>-nb</code>][<code>-wb</code>][<code>-rnd</code>]<i>path</i><i>tnum</i></p>
-<dl>
-<dd> Retrieve all records of the database above.</dd></dl>
-<p> <code>tchmttest remove </code>[<code>-rc </code><i>num</i>][<code>-xm </code><i>num</i>][<code>-df </code><i>num</i>][<code>-nl</code>|<code>-nb</code>][<code>-rnd</code>]<i>path</i><i>tnum</i></p>
-<dl>
-<dd> Remove all records of the database above.</dd></dl>
-<p> <code>tchmttest wicked </code>[<code>-tl</code>][<code>-td</code>|<code>-tb</code>|<code>-tt</code>|<code>-tx</code>][<code>-nl</code>|<code>-nb</code>][<code>-nc</code>]<i>path</i><i>tnum</i><i>rnum</i></p>
-<dl>
-<dd> Perform updating operations selected at random.</dd></dl>
-<p> <code>tchmttest typical </code>[<code>-tl</code>][<code>-td</code>|<code>-tb</code>|<code>-tt</code>|<code>-tx</code>][<code>-rc </code><i>num</i>][<code>-xm </code><i>num</i>][<code>-df </code><i>num</i>][<code>-nl</code>|<code>-nb</code>][<code>-nc</code>][<code>-rr </code><i>num</i>]<i>path</i><i>tnum</i><i>rnum</i>[<i>bnum</i>[<i>apow</i>[<i>fpow</i>]]</p>
-<dl>
-<dd> Perform typical operations selected at random.</dd></dl>
-<p> <code>tchmttest race </code>[<code>-tl</code>][<code>-td</code>|<code>-tb</code>|<code>-tt</code>|<code>-tx</code>][<code>-xm </code><i>num</i>][<code>-df </code><i>num</i>][<code>-nl</code>|<code>-nb</code>]<i>path</i><i>tnum</i><i>rnum</i>[<i>bnum</i>[<i>apow</i>[<i>fpow</i>]]</p>
-<dl>
-<dd> Perform race condition test.</dd></dl>
-</dl>
-<p> Options feature the following. </p>
-<dl>
-<dd> <code>-tl</code> : enable the option `HDBTLARGE&#8217;.<br/>
- <code>-td</code> : enable the option `HDBTDEFLATE&#8217;.<br/>
- <code>-tb</code> : enable the option `HDBTBZIP&#8217;.<br/>
- <code>-tt</code> : enable the option `HDBTTCBS&#8217;.<br/>
- <code>-tx</code> : enable the option `HDBTEXCODEC&#8217;.<br/>
- <code>-rc </code><i>num</i> : specify the number of cached records.<br/>
- <code>-xm </code><i>num</i> : specify the size of the extra mapped memory.<br/>
- <code>-df </code><i>num</i> : specify the unit step number of auto defragmentation.<br/>
- <code>-nl</code> : enable the option `HDBNOLCK&#8217;.<br/>
- <code>-nb</code> : enable the option `HDBLCKNB&#8217;.<br/>
- <code>-as</code> : use the function `tchdbputasync&#8217; instead of `tchdbput&#8217;.<br/>
- <code>-rnd</code> : select keys at random.<br/>
- <code>-wb</code> : use the function `tchdbget3&#8242; instead of `tchdbget&#8217;.<br/>
- <code>-nc</code> : omit the comparison test.<br/>
- <code>-rr </code><i>num</i> : specify the ratio of reading operation by percentage.
-</dd></dl>
-<p> This command returns 0 on success, another on failure. </p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-tchtest/">tchtest</a></code>(1), <code><a href="/docs/linux/man/1-tchmgr/">tchmgr</a></code>(1), <code><a href="/docs/linux/man/3-tchdb/">tchdb</a></code>(3), <code><a href="/docs/linux/man/3-tokyocabinet/">tokyocabinet</a></code>(3) </p>
+<p>tchmttest – test cases of the hash database API</p>
+ <h2>DESCRIPTION</h2>
+<p>The command `<b>tchmttest</b>' is a utility for facility test under multi-thread situation. This command is used in the following format. `<i>path</i>' specifies the path of a database file. `<i>tnum</i>' specifies the number of running threads. `<i>rnum</i>' specifies the number of iterations. `<i>bnum</i>' specifies the number of buckets. `<i>apow</i>' specifies the power of the alignment. `<i>fpow</i>' specifies the power of the free block pool.</p>
+
+<p><br/>
+<b>tchmttest write </b>[<b>-tl</b>]<b> </b>[<b>-td</b>|<b>-tb</b>|<b>-tt</b>|<b>-tx</b>]<b> </b>[<b>-rc </b><i>num</i><b></b>]<b> </b>[<b>-xm </b><i>num</i><b></b>]<b> </b>[<b>-df </b><i>num</i><b></b>]<b> </b>[<b>-nl</b>|<b>-nb</b>]<b> </b>[<b>-as</b>]<b> </b>[<b>-rnd</b>]<b> </b><i>path</i><b> </b><i>tnum</i><b> </b><i>rnum</i><b> </b>[<b></b><i>bnum</i><b> </b>[<b></b><i>apow</i><b> </b>[<b></b><i>fpow</i><b></b>]<b></b>]<b></b>]<b></b></p><p>Store records with keys of 8 bytes. They change as `00000001', `00000002'...</p><p><br/>
+<b>tchmttest read </b>[<b>-rc </b><i>num</i><b></b>]<b> </b>[<b>-xm </b><i>num</i><b></b>]<b> </b>[<b>-df </b><i>num</i><b></b>]<b> </b>[<b>-nl</b>|<b>-nb</b>]<b> </b>[<b>-wb</b>]<b> </b>[<b>-rnd</b>]<b> </b><i>path</i><b> </b><i>tnum</i><b></b></p><p>Retrieve all records of the database above.</p><p><br/>
+<b>tchmttest remove </b>[<b>-rc </b><i>num</i><b></b>]<b> </b>[<b>-xm </b><i>num</i><b></b>]<b> </b>[<b>-df </b><i>num</i><b></b>]<b> </b>[<b>-nl</b>|<b>-nb</b>]<b> </b>[<b>-rnd</b>]<b> </b><i>path</i><b> </b><i>tnum</i><b></b></p><p>Remove all records of the database above.</p><p><br/>
+<b>tchmttest wicked </b>[<b>-tl</b>]<b> </b>[<b>-td</b>|<b>-tb</b>|<b>-tt</b>|<b>-tx</b>]<b> </b>[<b>-nl</b>|<b>-nb</b>]<b> </b>[<b>-nc</b>]<b> </b><i>path</i><b> </b><i>tnum</i><b> </b><i>rnum</i><b></b></p><p>Perform updating operations selected at random.</p><p><br/>
+<b>tchmttest typical </b>[<b>-tl</b>]<b> </b>[<b>-td</b>|<b>-tb</b>|<b>-tt</b>|<b>-tx</b>]<b> </b>[<b>-rc </b><i>num</i><b></b>]<b> </b>[<b>-xm </b><i>num</i><b></b>]<b> </b>[<b>-df </b><i>num</i><b></b>]<b> </b>[<b>-nl</b>|<b>-nb</b>]<b> </b>[<b>-nc</b>]<b> </b>[<b>-rr </b><i>num</i><b></b>]<b> </b><i>path</i><b> </b><i>tnum</i><b> </b><i>rnum</i><b> </b>[<b></b><i>bnum</i><b> </b>[<b></b><i>apow</i><b> </b>[<b></b><i>fpow</i><b></b>]<b></b>]<b></b></p><p>Perform typical operations selected at random.</p><p><br/>
+<b>tchmttest race </b>[<b>-tl</b>]<b> </b>[<b>-td</b>|<b>-tb</b>|<b>-tt</b>|<b>-tx</b>]<b> </b>[<b>-xm </b><i>num</i><b></b>]<b> </b>[<b>-df </b><i>num</i><b></b>]<b> </b>[<b>-nl</b>|<b>-nb</b>]<b> </b><i>path</i><b> </b><i>tnum</i><b> </b><i>rnum</i><b> </b>[<b></b><i>bnum</i><b> </b>[<b></b><i>apow</i><b> </b>[<b></b><i>fpow</i><b></b>]<b></b>]<b></b></p><p>Perform race condition test.</p> <p>Options feature the following.</p>
+
+<p><b>-tl</b> : enable the option `HDBTLARGE'.
+<br/>
+<b>-td</b> : enable the option `HDBTDEFLATE'.
+<br/>
+<b>-tb</b> : enable the option `HDBTBZIP'.
+<br/>
+<b>-tt</b> : enable the option `HDBTTCBS'.
+<br/>
+<b>-tx</b> : enable the option `HDBTEXCODEC'.
+<br/>
+<b>-rc </b><i>num</i> : specify the number of cached records.
+<br/>
+<b>-xm </b><i>num</i> : specify the size of the extra mapped memory.
+<br/>
+<b>-df </b><i>num</i> : specify the unit step number of auto defragmentation.
+<br/>
+<b>-nl</b> : enable the option `HDBNOLCK'.
+<br/>
+<b>-nb</b> : enable the option `HDBLCKNB'.
+<br/>
+<b>-as</b> : use the function `tchdbputasync' instead of `tchdbput'.
+<br/>
+<b>-rnd</b> : select keys at random.
+<br/>
+<b>-wb</b> : use the function `tchdbget3' instead of `tchdbget'.
+<br/>
+<b>-nc</b> : omit the comparison test.
+<br/>
+<b>-rr </b><i>num</i> : specify the ratio of reading operation by percentage.
+</p>
+<p>This command returns 0 on success, another on failure.</p>
+ <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-tchtest/">tchtest</a></b>(1), <b><a href="/docs/linux/man/1-tchmgr/">tchmgr</a></b>(1), <b><a href="/docs/linux/man/3-tchdb/">tchdb</a></b>(3), <b><a href="/docs/linux/man/3-tokyocabinet/">tokyocabinet</a></b>(3)</p>

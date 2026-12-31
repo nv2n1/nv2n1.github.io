@@ -5,55 +5,42 @@ name: "tiffset"
 section: "1"
 letter: "t"
 url: "/docs/linux/man/1-tiffset/"
-description: "tiffset – set a field in a TIFF header"
+description: "tiffset – set or unset a field in a TIFF header"
 ---
 
-<p> tiffset &#8211; set a field in a TIFF header</p>
-<h2>SYNOPSIS</h2>
-<p> <code>tiffset</code> [ <i>options</i> ] <i>filename.tif</i></p>
-<h2>DESCRIPTION</h2>
-<p> <i>Tiffset</i> sets the value of a TIFF header to a specified value.</p>
-<h2>OPTIONS</h2>
-<dl>
-<dt><code>-d</code><i> dirnumber</i></dt>
-<dd> change the current directory (starting at 0).</dd>
-<dt><code>-s</code><i> tagnumber</i> [<i> count</i> ]<i> value &#8230;</i></dt>
-<dd> Set the value of the named tag to the value or values specified.</dd>
-<dt><code>-sd</code><i> diroffset</i></dt>
-<dd> change the current directory by offset.</dd>
-<dt><code>-sf</code><i> tagnumber filename</i></dt>
-<dd> Set the value of the tag to the contents of filename. This option is supported for ASCII tags only.</dd></dl>
-<h2>EXAMPLES</h2>
-<p> The following example sets the image description tag (270) of a.tif to the contents of the file descrip:</p>
-<dl>
-<dd>
-<pre>
-tiffset -sf 270 descrip a.tif
+<p>tiffset – set or unset a field in a TIFF header</p> <h2>SYNOPSIS</h2>
+<pre><code>tiffset [ options ] filename.tif</code></pre><h2>DESCRIPTION</h2>
+<p><b>tiffset</b> sets the value of a TIFF header to a specified value or removes an existing setting.</p> <h2>OPTIONS</h2> <dl> 
+<dt><b>-d dirnumber</b></dt> 
+<dd>Change the current directory (starting at 0).</dd>
+</dl><dl> 
+<dt><b>-s tagnumber [ count ] value …</b></dt> 
+<dd>Set the value of the named tag to the value or values specified.</dd>
+</dl><dl> 
+<dt><b>-sd diroffset</b></dt> 
+<dd>Change the current directory by offset.</dd>
+</dl><dl> 
+<dt><b>-sf tagnumber filename</b></dt> 
+<dd>Set the value of the tag to the contents of filename. This option is supported for ASCII tags only.</dd>
+</dl><dl> 
+<dt><b>-u tagnumber</b></dt> 
+<dd>Unset the tag.</dd>
+</dl><h2>EXAMPLES</h2>
+<p>The following example sets the image description tag (270) of <b>a.tif</b> to the contents of the file <b>descrip</b>:</p> 
+<pre>tiffset -sf 270 descrip a.tif
 </pre>
-</dd></dl>
-<p> The following example sets the artist tag (315) of a.tif to the string &#8220;Anonymous&#8221;:</p>
-<dl>
-<dd>
-<pre>
-tiffset -s 315 Anonymous a.tif
+<p>The following example sets the artist tag (315) of <b>a.tif</b> to the string <b>Anonymous</b>:</p> 
+<pre>tiffset -s 315 Anonymous a.tif
 </pre>
-</dd></dl>
-<p> This example sets the resolution of the file a.tif to 300 dpi:</p>
-<dl>
-<dd>
-<pre>
-tiffset -s 296 2 a.tif
+<p>This example sets the resolution of the file <b>a.tif</b> to 300 dpi:</p> 
+<pre>tiffset -s 296 2 a.tif
 tiffset -s 282 300.0 a.tif
 tiffset -s 283 300.0 a.tif
 </pre>
-</dd></dl>
-<p> Set the photometric interpretation of the third page of a.tif to min-is-black (ie. inverts it):</p>
-<dl>
-<dd>
-<pre>
-tiffset -d 2 -s 262 1 a.tif
+<p>Set the photometric interpretation of the third page of <b>a.tif</b> to min-is-black (ie. inverts it):</p> 
+<pre>tiffset -d 2 -s 262 1 a.tif
 </pre>
-</dd></dl>
 <h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-tiffdump/">tiffdump</a></code>(1), <code><a href="/docs/linux/man/1-tiffinfo/">tiffinfo</a></code>(1), <code><a href="/docs/linux/man/1-tiffcp/">tiffcp</a></code>(1), <code>libtiff</code>(3TIFF) </p>
-<p> Libtiff library home page: <code><a rel="nofollow" href="http://www.remotesensing.org/libtiff/">http://www.remotesensing.org/libtiff/</a></code> </p>
+<p>tiffdump (1), tiffinfo (1), tiffcp (1), libtiff (3tiff)</p> <h2>Author</h2>
+<p>LibTIFF contributors</p> <h2>Copyright</h2>
+<p>1988-2025, LibTIFF contributors</p>

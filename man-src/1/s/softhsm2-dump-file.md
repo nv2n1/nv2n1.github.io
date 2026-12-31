@@ -8,15 +8,12 @@ url: "/docs/linux/man/1-softhsm2-dump-file/"
 description: "softhsm2-dump-file – SoftHSM object file dump"
 ---
 
-<p> softhsm2-dump-file &#8211; SoftHSM object file dump</p>
-<h2>SYNOPSIS</h2>
-<p> <code>softhsm2-dump-file</code> <i>path</i></p>
-<h2>DESCRIPTION</h2>
-<p> <code>softhsm2-dump-file</code> is a tool that can dump SoftHSM v2 object file for debugging purposes. </p>
-<h2>OPTIONS</h2>
-<dl>
-<dt><i>path</i></dt>
-<dd> The SoftHSM v2 object file that is going to be dumped.</dd>
-<dt><code>--help</code>, <code>-h</code></dt>
-<dd> Show the help information. </dd>
+<p>softhsm2-dump-file – SoftHSM object file dump</p> <h2>SYNOPSIS</h2>
+<pre><code>softhsm2-dump-file path</code></pre><h2>DESCRIPTION</h2>
+<p><b>softhsm2-dump-file</b> is a tool that can dump SoftHSM v2 object file for debugging purposes.</p> <h2>OPTIONS</h2>
+<dl> 
+<dt><b><i>path</i></b></dt> 
+<dd>The SoftHSM v2 object file that is going to be dumped.</dd> 
+<dt><b>--help, <b>-h</b></b></dt> 
+<dd>Show the help information.</dd>
 </dl>

@@ -8,62 +8,61 @@ url: "/docs/linux/man/1-tchmgr/"
 description: "tchmgr – the command line utility of the hash database API"
 ---
 
-<p> tchmgr &#8211; the command line utility of the hash database API</p>
-<h2>DESCRIPTION</h2>
-<p> The command `<code>tchmgr</code>&#8216; is a utility for test and debugging of the hash database API and its applications. `<i>path</i>&#8216; specifies the path of a database file. `<i>bnum</i>&#8216; specifies the number of buckets. `<i>apow</i>&#8216; specifies the power of the alignment. `<i>fpow</i>&#8216; specifies the power of the free block pool. `<i>key</i>&#8216; specifies the key of a record. `<i>value</i>&#8216; specifies the value of a record. `<i>file</i>&#8216; specifies the input file. </p>
-<dl>
-<dd>
- <code>tchmgr create </code>[<code>-tl</code>][<code>-td</code>|<code>-tb</code>|<code>-tt</code>|<code>-tx</code>]<i>path</i>[<i>bnum</i>[<i>apow</i>[<i>fpow</i>]]]</dd>
-<dl>
-<dd> Create a database file.</dd></dl>
-<p> <code>tchmgr inform </code>[<code>-nl</code>|<code>-nb</code>]<i>path</i></p>
-<dl>
-<dd> Print miscellaneous information to the standard output.</dd></dl>
-<p> <code>tchmgr put </code>[<code>-nl</code>|<code>-nb</code>][<code>-sx</code>][<code>-dk</code>|<code>-dc</code>|<code>-dai</code>|<code>-dad</code>]<i>path</i><i>key</i><i>value</i></p>
-<dl>
-<dd> Store a record.</dd></dl>
-<p> <code>tchmgr out </code>[<code>-nl</code>|<code>-nb</code>][<code>-sx</code>]<i>path</i><i>key</i></p>
-<dl>
-<dd> Remove a record.</dd></dl>
-<p> <code>tchmgr get </code>[<code>-nl</code>|<code>-nb</code>][<code>-sx</code>][<code>-px</code>][<code>-pz</code>]<i>path</i><i>key</i></p>
-<dl>
-<dd> Print the value of a record.</dd></dl>
-<p> <code>tchmgr list </code>[<code>-nl</code>|<code>-nb</code>][<code>-m </code><i>num</i>][<code>-pv</code>][<code>-px</code>][<code>-fm </code><i>str</i>]<i>path</i></p>
-<dl>
-<dd> Print keys of all records, separated by line feeds.</dd></dl>
-<p> <code>tchmgr optimize </code>[<code>-tl</code>][<code>-td</code>|<code>-tb</code>|<code>-tt</code>|<code>-tx</code>][<code>-tz</code>][<code>-nl</code>|<code>-nb</code>][<code>-df</code>]<i>path</i>[<i>bnum</i>[<i>apow</i>[<i>fpow</i>]]]</p>
-<dl>
-<dd> Optimize a database file.</dd></dl>
-<p> <code>tchmgr importtsv </code>[<code>-nl</code>|<code>-nb</code>][<code>-sc</code>]<i>path</i>[<i>file</i>]</p>
-<dl>
-<dd> Store records of TSV in each line of a file.</dd></dl>
-<p> <code>tchmgr version</code></p>
-<dl>
-<dd> Print the version information of Tokyo Cabinet.</dd></dl>
-</dl>
-<p> Options feature the following. </p>
-<dl>
-<dd> <code>-tl</code> : enable the option `HDBTLARGE&#8217;.<br/>
- <code>-td</code> : enable the option `HDBTDEFLATE&#8217;.<br/>
- <code>-tb</code> : enable the option `HDBTBZIP&#8217;.<br/>
- <code>-tt</code> : enable the option `HDBTTCBS&#8217;.<br/>
- <code>-tx</code> : enable the option `HDBTEXCODEC&#8217;.<br/>
- <code>-nl</code> : enable the option `HDBNOLCK&#8217;.<br/>
- <code>-nb</code> : enable the option `HDBLCKNB&#8217;.<br/>
- <code>-sx</code> : the input data is evaluated as a hexadecimal data string.<br/>
- <code>-dk</code> : use the function `tchdbputkeep&#8217; instead of `tchdbput&#8217;.<br/>
- <code>-dc</code> : use the function `tchdbputcat&#8217; instead of `tchdbput&#8217;.<br/>
- <code>-dai</code> : use the function `tchdbaddint&#8217; instead of `tchdbput&#8217;.<br/>
- <code>-dad</code> : use the function `tchdbadddouble&#8217; instead of `tchdbput&#8217;.<br/>
- <code>-px</code> : the output data is converted into a hexadecimal data string.<br/>
- <code>-pz</code> : do not append line feed at the end of the output.<br/>
- <code>-m </code><i>num</i> : specify the maximum number of the output.<br/>
- <code>-pv</code> : print values of records also.<br/>
- <code>-fm </code><i>str</i> : specify the prefix of keys.<br/>
- <code>-tz</code> : enable the option `UINT8_MAX&#8217;.<br/>
- <code>-df</code> : perform defragmentation only.<br/>
- <code>-sc</code> : normalize keys as lower cases.
-</dd></dl>
-<p> This command returns 0 on success, another on failure. </p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-tchtest/">tchtest</a></code>(1), <code><a href="/docs/linux/man/1-tchmttest/">tchmttest</a></code>(1), <code><a href="/docs/linux/man/3-tchdb/">tchdb</a></code>(3), <code><a href="/docs/linux/man/3-tokyocabinet/">tokyocabinet</a></code>(3) </p>
+<p>tchmgr – the command line utility of the hash database API</p>
+ <h2>DESCRIPTION</h2>
+<p>The command `<b>tchmgr</b>' is a utility for test and debugging of the hash database API and its applications. `<i>path</i>' specifies the path of a database file. `<i>bnum</i>' specifies the number of buckets. `<i>apow</i>' specifies the power of the alignment. `<i>fpow</i>' specifies the power of the free block pool. `<i>key</i>' specifies the key of a record. `<i>value</i>' specifies the value of a record. `<i>file</i>' specifies the input file.</p>
+
+<p><br/>
+<b>tchmgr create </b>[<b>-tl</b>]<b> </b>[<b>-td</b>|<b>-tb</b>|<b>-tt</b>|<b>-tx</b>]<b> </b><i>path</i><b> </b>[<b></b><i>bnum</i><b> </b>[<b></b><i>apow</i><b> </b>[<b></b><i>fpow</i><b></b>]<b></b>]<b></b>]<b></b></p><p>Create a database file.</p><p><br/>
+<b>tchmgr inform </b>[<b>-nl</b>|<b>-nb</b>]<b> </b><i>path</i><b></b></p><p>Print miscellaneous information to the standard output.</p><p><br/>
+<b>tchmgr put </b>[<b>-nl</b>|<b>-nb</b>]<b> </b>[<b>-sx</b>]<b> </b>[<b>-dk</b>|<b>-dc</b>|<b>-dai</b>|<b>-dad</b>]<b> </b><i>path</i><b> </b><i>key</i><b> </b><i>value</i><b></b></p><p>Store a record.</p><p><br/>
+<b>tchmgr out </b>[<b>-nl</b>|<b>-nb</b>]<b> </b>[<b>-sx</b>]<b> </b><i>path</i><b> </b><i>key</i><b></b></p><p>Remove a record.</p><p><br/>
+<b>tchmgr get </b>[<b>-nl</b>|<b>-nb</b>]<b> </b>[<b>-sx</b>]<b> </b>[<b>-px</b>]<b> </b>[<b>-pz</b>]<b> </b><i>path</i><b> </b><i>key</i><b></b></p><p>Print the value of a record.</p><p><br/>
+<b>tchmgr list </b>[<b>-nl</b>|<b>-nb</b>]<b> </b>[<b>-m </b><i>num</i><b></b>]<b> </b>[<b>-pv</b>]<b> </b>[<b>-px</b>]<b> </b>[<b>-fm </b><i>str</i><b></b>]<b> </b><i>path</i><b></b></p><p>Print keys of all records, separated by line feeds.</p><p><br/>
+<b>tchmgr optimize </b>[<b>-tl</b>]<b> </b>[<b>-td</b>|<b>-tb</b>|<b>-tt</b>|<b>-tx</b>]<b> </b>[<b>-tz</b>]<b> </b>[<b>-nl</b>|<b>-nb</b>]<b> </b>[<b>-df</b>]<b> </b><i>path</i><b> </b>[<b></b><i>bnum</i><b> </b>[<b></b><i>apow</i><b> </b>[<b></b><i>fpow</i><b></b>]<b></b>]<b></b>]<b></b></p><p>Optimize a database file.</p><p><br/>
+<b>tchmgr importtsv </b>[<b>-nl</b>|<b>-nb</b>]<b> </b>[<b>-sc</b>]<b> </b><i>path</i><b> </b>[<b></b><i>file</i><b></b>]<b></b></p><p>Store records of TSV in each line of a file.</p><p><br/>
+<b>tchmgr version</b></p><p>Print the version information of Tokyo Cabinet.</p> <p>Options feature the following.</p>
+
+<p><b>-tl</b> : enable the option `HDBTLARGE'.
+<br/>
+<b>-td</b> : enable the option `HDBTDEFLATE'.
+<br/>
+<b>-tb</b> : enable the option `HDBTBZIP'.
+<br/>
+<b>-tt</b> : enable the option `HDBTTCBS'.
+<br/>
+<b>-tx</b> : enable the option `HDBTEXCODEC'.
+<br/>
+<b>-nl</b> : enable the option `HDBNOLCK'.
+<br/>
+<b>-nb</b> : enable the option `HDBLCKNB'.
+<br/>
+<b>-sx</b> : the input data is evaluated as a hexadecimal data string.
+<br/>
+<b>-dk</b> : use the function `tchdbputkeep' instead of `tchdbput'.
+<br/>
+<b>-dc</b> : use the function `tchdbputcat' instead of `tchdbput'.
+<br/>
+<b>-dai</b> : use the function `tchdbaddint' instead of `tchdbput'.
+<br/>
+<b>-dad</b> : use the function `tchdbadddouble' instead of `tchdbput'.
+<br/>
+<b>-px</b> : the output data is converted into a hexadecimal data string.
+<br/>
+<b>-pz</b> : do not append line feed at the end of the output.
+<br/>
+<b>-m </b><i>num</i> : specify the maximum number of the output.
+<br/>
+<b>-pv</b> : print values of records also.
+<br/>
+<b>-fm </b><i>str</i> : specify the prefix of keys.
+<br/>
+<b>-tz</b> : enable the option `UINT8_MAX'.
+<br/>
+<b>-df</b> : perform defragmentation only.
+<br/>
+<b>-sc</b> : normalize keys as lower cases.
+</p>
+<p>This command returns 0 on success, another on failure.</p>
+ <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-tchtest/">tchtest</a></b>(1), <b><a href="/docs/linux/man/1-tchmttest/">tchmttest</a></b>(1), <b><a href="/docs/linux/man/3-tchdb/">tchdb</a></b>(3), <b><a href="/docs/linux/man/3-tokyocabinet/">tokyocabinet</a></b>(3)</p>

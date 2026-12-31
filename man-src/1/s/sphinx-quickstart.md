@@ -8,15 +8,96 @@ url: "/docs/linux/man/1-sphinx-quickstart/"
 description: "sphinx-quickstart – Sphinx documentation template generator"
 ---
 
-<p> sphinx-quickstart &#8211; Sphinx documentation template generator</p>
-<h2>SYNOPSIS</h2>
-<p> <code>sphinx-quickstart</code></p>
-<h2>DESCRIPTION</h2>
-<p> <code>sphinx-quickstart</code> is an interactive tool that asks some questions about your project and then generates a complete documentation directory and sample Makefile to be used with <i><a href="/docs/linux/man/1-sphinx-build/">sphinx-build</a>(1)</i>.</p>
-<h2>SEE ALSO</h2>
-<p> <i><a href="/docs/linux/man/1-sphinx-build/">sphinx-build</a>(1)</i></p>
-<h2>AUTHOR</h2>
-<p> Georg Brandl &lt;<i>georg [at] python.org</i>&gt;, Armin Ronacher &lt;<i>armin.ronacher [at] active-4.com</i>&gt; et al. </p>
-<p> This manual page was initially written by Mikhail Gusarov &lt;<i>dottedmag [at] dottedmag.net</i>&gt;, for the Debian project.</p>
-<h2>COPYRIGHT</h2>
-<p> 2007-2014, Georg Brandl and the Sphinx team </p>
+<p>sphinx-quickstart – Sphinx documentation template generator</p> <h2>SYNOPSIS</h2>
+<pre><code>sphinx-quickstart</code></pre><h2>DESCRIPTION</h2>
+<p><b>sphinx-quickstart</b> is an interactive tool that asks some questions about your project and then generates a complete documentation directory and sample Makefile to be used with <b><a href="/docs/linux/man/1-sphinx-build/">sphinx-build</a>(1)</b>.</p> <h2>OPTIONS</h2> <dl> 
+<dt><b>-q, --quiet</b></dt> 
+<dd>Quiet mode that skips the interactive wizard for specifying options. This option requires <i>-p</i>, <i>-a</i> and <i>-v</i> options.</dd>
+</dl><dl> 
+<dt><b>-h, --help, --version</b></dt> 
+<dd>Display usage summary or Sphinx version.</dd>
+</dl><p>Structure Options</p> <dl> 
+<dt><b>--sep</b></dt> 
+<dd>If specified, separate source and build directories.</dd>
+</dl><dl> 
+<dt><b>--no-sep</b></dt> 
+<dd>If specified, create build directory under source directory.</dd>
+</dl><dl> 
+<dt><b>--dot=DOT</b></dt> 
+<dd>Inside the root directory, two more directories will be created; &quot;_templates&quot; for custom HTML templates and &quot;_static&quot; for custom stylesheets and other static files. You can enter another prefix (such as &quot;.&quot;) to replace the underscore.</dd>
+</dl><p>Project Basic Options</p> <dl> 
+<dt><b>-p PROJECT, --project=PROJECT</b></dt> 
+<dd>Project name will be set. (see <b>project</b>).</dd>
+</dl><dl> 
+<dt><b>-a AUTHOR, --author=AUTHOR</b></dt> 
+<dd>Author names. (see <b>copyright</b>).</dd>
+</dl><dl> 
+<dt><b>-v VERSION</b></dt> 
+<dd>Version of project. (see <b>version</b>).</dd>
+</dl><dl> 
+<dt><b>-r RELEASE, --release=RELEASE</b></dt> 
+<dd>Release of project. (see <b>release</b>).</dd>
+</dl><dl> 
+<dt><b>-l LANGUAGE, --language=LANGUAGE</b></dt> 
+<dd>Document language. (see <b>language</b>).</dd>
+</dl><dl> 
+<dt><b>--suffix=SUFFIX</b></dt> 
+<dd>Source file suffix. (see <b>source_suffix</b>).</dd>
+</dl><dl> 
+<dt><b>--master=MASTER</b></dt> 
+<dd>Master document name. (see <b>root_doc</b>).</dd>
+</dl><p>Extension Options</p> <dl> 
+<dt><b>--ext-autodoc</b></dt> 
+<dd>Enable <b>sphinx.ext.autodoc</b> extension.</dd>
+</dl><dl> 
+<dt><b>--ext-doctest</b></dt> 
+<dd>Enable <i>sphinx.ext.doctest</i> extension.</dd>
+</dl><dl> 
+<dt><b>--ext-intersphinx</b></dt> 
+<dd>Enable <i>sphinx.ext.intersphinx</i> extension.</dd>
+</dl><dl> 
+<dt><b>--ext-todo</b></dt> 
+<dd>Enable <i>sphinx.ext.todo</i> extension.</dd>
+</dl><dl> 
+<dt><b>--ext-coverage</b></dt> 
+<dd>Enable <i>sphinx.ext.coverage</i> extension.</dd>
+</dl><dl> 
+<dt><b>--ext-imgmath</b></dt> 
+<dd>Enable <i>sphinx.ext.imgmath</i> extension.</dd>
+</dl><dl> 
+<dt><b>--ext-mathjax</b></dt> 
+<dd>Enable <i>sphinx.ext.mathjax</i> extension.</dd>
+</dl><dl> 
+<dt><b>--ext-ifconfig</b></dt> 
+<dd>Enable <i>sphinx.ext.ifconfig</i> extension.</dd>
+</dl><dl> 
+<dt><b>--ext-viewcode</b></dt> 
+<dd>Enable <i>sphinx.ext.viewcode</i> extension.</dd>
+</dl><dl> 
+<dt><b>--ext-githubpages</b></dt> 
+<dd>Enable <i>sphinx.ext.githubpages</i> extension.</dd>
+</dl><dl> 
+<dt><b>--extensions=EXTENSIONS</b></dt> 
+<dd>Enable arbitrary extensions.</dd>
+</dl><p>Makefile and Batchfile Creation Options</p> <dl> 
+<dt><b>--use-make-mode (-m), --no-use-make-mode (-M)</b></dt> 
+<dd><b>Makefile/make.bat</b> uses (or doesn't use) make-mode. Default is <b>use</b>, which generates a more concise <b>Makefile/make.bat</b>. <p>Changed in version 1.5: make-mode is default.</p>  <p>Changed in version 7.3: Support for disabling the make-mode will be removed in Sphinx 8.</p>  <p>Removed in version 8.0: The <b>--no-use-make-mode</b> option. The <b>--use-make-mode</b> now has no effect.</p>  </dd>
+</dl><dl> 
+<dt><b>--makefile, --no-makefile</b></dt> 
+<dd>Create (or not create) makefile.</dd>
+</dl><dl> 
+<dt><b>--batchfile, --no-batchfile</b></dt> 
+<dd>Create (or not create) batchfile</dd>
+</dl><p>Project templating</p>
+<p>Added in version 1.5: Project templating options for sphinx-quickstart</p>
+ <dl> 
+<dt><b>-t, --templatedir=TEMPLATEDIR</b></dt> 
+<dd>Template directory for template files. You can modify the templates of sphinx project files generated by quickstart. Following Jinja2 template files are allowed:</dd>
+</dl> <ul> <li><b>root_doc.rst.jinja</b></li> <li><b>conf.py.jinja</b></li> <li><b>Makefile.jinja</b></li> <li><b>Makefile.new.jinja</b></li> <li><b>make.bat.jinja</b></li> <li><b>make.bat.new.jinja</b></li>
+</ul>
+<p>In detail, please refer the system template files Sphinx provides. (<b>sphinx/templates/quickstart</b>)</p><dl> 
+<dt><b>-d NAME=VALUE</b></dt> 
+<dd>Define a template variable</dd>
+</dl><h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-sphinx-build/">sphinx-build</a>(1)</b></p> <h2>Copyright</h2>
+<p>2007-2026, the Sphinx developers</p>
