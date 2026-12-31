@@ -13027,10 +13027,10 @@
 {"id": 304091, "section": "1", "name": "xnightview", "url": "/docs/linux/man/1-xnightview/", "title": "xnightview(1)", "description": "xnightview – interactive control center for camera."}
 {"id": 304092, "section": "1", "name": "xorg-x11-fonts-update-dirs", "url": "/docs/linux/man/1-xorg-x11-fonts-update-dirs/", "title": "xorg-x11-fonts-update-dirs(1)", "description": "xorg-x11-fonts-update-dirs – update X11 font directories"}
 {"id": 304093, "section": "1", "name": "xournal", "url": "/docs/linux/man/1-xournal/", "title": "xournal(1)", "description": "xournal – GTK+ Application for note taking"}
-{"id": 304094, "section": "1", "name": "xpath", "url": "/docs/linux/man/1-xpath/", "title": "xpath(1)", "description": "XML::XPath – a set of modules for parsing and evaluating XPath statements"}
+{"id": 304094, "section": "1", "name": "xpath", "url": "/docs/linux/man/1-xpath/", "title": "xpath(1)", "description": "xpath – a script to query XPath statements in XML documents."}
 {"id": 304095, "section": "1", "name": "xpbs", "url": "/docs/linux/man/1-xpbs/", "title": "xpbs(1)", "description": "xpbs – GUI front end to PBS commands"}
 {"id": 304096, "section": "1", "name": "xpbsmon", "url": "/docs/linux/man/1-xpbsmon/", "title": "xpbsmon(1)", "description": "xpbsmon – GUI for displaying, monitoring the nodes/execution hosts under PBS"}
-{"id": 304097, "section": "1", "name": "xpdf", "url": "/docs/linux/man/1-xpdf/", "title": "xpdf(1)", "description": "xpdf – Portable Document Format (PDF) file viewer for X (version 3.04)"}
+{"id": 304097, "section": "1", "name": "xpdf", "url": "/docs/linux/man/1-xpdf/", "title": "xpdf(1)", "description": "xpdf – Portable Document Format (PDF) file viewer for X (xpopple)"}
 {"id": 304098, "section": "1", "name": "xpdtest", "url": "/docs/linux/man/1-xpdtest/", "title": "xpdtest(1)", "description": "xpdtest – xproofd test utility"}
 {"id": 304099, "section": "1", "name": "xplanet", "url": "/docs/linux/man/1-xplanet/", "title": "xplanet(1)", "description": "xplanet – render an image of a planet into an X window or file"}
 {"id": 304100, "section": "1", "name": "xpmtoppm", "url": "/docs/linux/man/1-xpmtoppm/", "title": "xpmtoppm(1)", "description": "xpmtoppm – convert an X11 pixmap to a PPM image"}
@@ -13061,7 +13061,7 @@
 {"id": 304125, "section": "1", "name": "xrootdfs", "url": "/docs/linux/man/1-xrootdfs/", "title": "xrootdfs(1)", "description": "xrootdfs – xrootd FUSE file system daemon"}
 {"id": 304126, "section": "1", "name": "xsane", "url": "/docs/linux/man/1-xsane/", "title": "xsane(1)", "description": "xsane – scanner frontend for SANE"}
 {"id": 304127, "section": "1", "name": "xscreensaver-command", "url": "/docs/linux/man/1-xscreensaver-command/", "title": "xscreensaver-command(1)", "description": "xscreensaver-command – control a running xscreensaver process"}
-{"id": 304128, "section": "1", "name": "xscreensaver-demo", "url": "/docs/linux/man/1-xscreensaver-demo/", "title": "xscreensaver-demo(1)", "description": "xscreensaver-demo – interactively control the background xscreensaver daemon"}
+{"id": 304128, "section": "1", "name": "xscreensaver-demo", "url": "/docs/linux/man/1-xscreensaver-demo/", "title": "xscreensaver-demo(1)", "description": "xscreensaver-settings – configure and control the xscreensaver daemon"}
 {"id": 304129, "section": "1", "name": "xscreensaver-getimage-file", "url": "/docs/linux/man/1-xscreensaver-getimage-file/", "title": "xscreensaver-getimage-file(1)", "description": "xscreensaver-getimage-file – select a random image file for use by screen savers"}
 {"id": 304130, "section": "1", "name": "xscreensaver-getimage-video", "url": "/docs/linux/man/1-xscreensaver-getimage-video/", "title": "xscreensaver-getimage-video(1)", "description": "xscreensaver-getimage-video – grab a video still frame for use by screen savers"}
 {"id": 304131, "section": "1", "name": "xscreensaver-getimage", "url": "/docs/linux/man/1-xscreensaver-getimage/", "title": "xscreensaver-getimage(1)", "description": "xscreensaver-getimage – loads a randomly-selected image onto an X11 Drawable for use by screen savers"}
@@ -13069,13 +13069,13 @@
 {"id": 304133, "section": "1", "name": "xscreensaver", "url": "/docs/linux/man/1-xscreensaver/", "title": "xscreensaver(1)", "description": "xscreensaver – extensible screen saver and screen locking framework"}
 {"id": 304134, "section": "1", "name": "xsd", "url": "/docs/linux/man/1-xsd/", "title": "xsd(1)", "description": "xsd – Mono's utility for generating schema or class files"}
 {"id": 304135, "section": "1", "name": "xsdcxx", "url": "/docs/linux/man/1-xsdcxx/", "title": "xsdcxx(1)", "description": "xsdcxx – W3C XML Schema to C++ Compiler"}
-{"id": 304136, "section": "1", "name": "xsensors", "url": "/docs/linux/man/1-xsensors/", "title": "xsensors(1)", "description": ""}
+{"id": 304136, "section": "1", "name": "xsensors", "url": "/docs/linux/man/1-xsensors/", "title": "xsensors(1)", "description": "xsensors – display hardware sensor information as a graphical read-out."}
 {"id": 304137, "section": "1", "name": "xset", "url": "/docs/linux/man/1-xset/", "title": "xset(1)", "description": "xset – user preference utility for X"}
 {"id": 304138, "section": "1", "name": "xsetmode", "url": "/docs/linux/man/1-xsetmode/", "title": "xsetmode(1)", "description": "xsetmode – set the mode for an X Input device"}
 {"id": 304139, "section": "1", "name": "xsetpointer", "url": "/docs/linux/man/1-xsetpointer/", "title": "xsetpointer(1)", "description": "xsetpointer – set an X Input device as the main pointer"}
 {"id": 304140, "section": "1", "name": "xsetroot", "url": "/docs/linux/man/1-xsetroot/", "title": "xsetroot(1)", "description": "xsetroot – root window parameter setting utility for X"}
 {"id": 304141, "section": "1", "name": "xsetwacom", "url": "/docs/linux/man/1-xsetwacom/", "title": "xsetwacom(1)", "description": "xsetwacom – commandline utility to query and modify wacom driver settings."}
-{"id": 304142, "section": "1", "name": "xslate", "url": "/docs/linux/man/1-xslate/", "title": "xslate(1)", "description": ""}
+{"id": 304142, "section": "1", "name": "xslate", "url": "/docs/linux/man/1-xslate/", "title": "xslate(1)", "description": "xslate – Process Xslate Templates"}
 {"id": 304143, "section": "1", "name": "xsltproc", "url": "/docs/linux/man/1-xsltproc/", "title": "xsltproc(1)", "description": "xsltproc – command line XSLT processor"}
 {"id": 304144, "section": "1", "name": "xsm", "url": "/docs/linux/man/1-xsm/", "title": "xsm(1)", "description": "xsm – X Session Manager"}
 {"id": 304145, "section": "1", "name": "xsp", "url": "/docs/linux/man/1-xsp/", "title": "xsp(1)", "description": "XSP – Mono ASP.NET Web Server (xsp and xsp2)"}
@@ -13093,7 +13093,7 @@
 {"id": 304157, "section": "1", "name": "xvkbd", "url": "/docs/linux/man/1-xvkbd/", "title": "xvkbd(1)", "description": "xvkbd – virtual keyboard for X window system"}
 {"id": 304158, "section": "1", "name": "xvminitoppm", "url": "/docs/linux/man/1-xvminitoppm/", "title": "xvminitoppm(1)", "description": "xvminitoppm – convert an XV \"thumbnail\" picture to PPM"}
 {"id": 304159, "section": "1", "name": "xvnc4viewer", "url": "/docs/linux/man/1-xvnc4viewer/", "title": "xvnc4viewer(1)", "description": "vncviewer – VNC viewer for X"}
-{"id": 304160, "section": "1", "name": "xvncviewer", "url": "/docs/linux/man/1-xvncviewer/", "title": "xvncviewer(1)", "description": "vncviewer – VNC viewer for X"}
+{"id": 304160, "section": "1", "name": "xvncviewer", "url": "/docs/linux/man/1-xvncviewer/", "title": "xvncviewer(1)", "description": "vncviewer – an X viewer client for VNC"}
 {"id": 304161, "section": "1", "name": "xvpictoppm", "url": "/docs/linux/man/1-xvpictoppm/", "title": "xvpictoppm(1)", "description": "xvpictoppm – converts XV 'thumbnail' files to standard PPM format"}
 {"id": 304162, "section": "1", "name": "xwd", "url": "/docs/linux/man/1-xwd/", "title": "xwd(1)", "description": "xwd – dump an image of an X window"}
 {"id": 304163, "section": "1", "name": "xwdtopnm", "url": "/docs/linux/man/1-xwdtopnm/", "title": "xwdtopnm(1)", "description": "xwdtopnm – convert an X11 or X10 window dump file to a PNM image"}
@@ -13122,19 +13122,19 @@
 {"id": 304186, "section": "1", "name": "yac2ncid", "url": "/docs/linux/man/1-yac2ncid/", "title": "yac2ncid(1)", "description": "yac2ncid – YAC server to NCID server gateway"}
 {"id": 304187, "section": "1", "name": "yacc", "url": "/docs/linux/man/1-yacc/", "title": "yacc(1)", "description": "yacc – yet another compiler compiler (DEVELOPMENT)"}
 {"id": 304188, "section": "1", "name": "yacg", "url": "/docs/linux/man/1-yacg/", "title": "yacg(1)", "description": "yacg – Yet Another Configuration Generator"}
-{"id": 304189, "section": "1", "name": "yad", "url": "/docs/linux/man/1-yad/", "title": "yad(1)", "description": "yad – display GTK+ dialogs in shell scripts"}
+{"id": 304189, "section": "1", "name": "yad", "url": "/docs/linux/man/1-yad/", "title": "yad(1)", "description": "yad – display GTK+ dialogs from shell scripts or command-line"}
 {"id": 304190, "section": "1", "name": "yaml_to_db", "url": "/docs/linux/man/1-yaml_to_db/", "title": "yaml_to_db(1)", "description": "yaml_to_db – convert a subset of YAML into fsdb"}
 {"id": 304191, "section": "1", "name": "yapet", "url": "/docs/linux/man/1-yapet/", "title": "yapet(1)", "description": "yapet – text based password manager"}
 {"id": 304192, "section": "1", "name": "yapet2csv", "url": "/docs/linux/man/1-yapet2csv/", "title": "yapet2csv(1)", "description": "yapet2csv – convert YAPET file to CSV file"}
-{"id": 304193, "section": "1", "name": "yapp", "url": "/docs/linux/man/1-yapp/", "title": "yapp(1)", "description": ""}
+{"id": 304193, "section": "1", "name": "yapp", "url": "/docs/linux/man/1-yapp/", "title": "yapp(1)", "description": "yapp – A perl frontend to the Parse::Yapp module"}
 {"id": 304194, "section": "1", "name": "yaps", "url": "/docs/linux/man/1-yaps/", "title": "yaps(1)", "description": "YAPS – converts an abc file to a PostScript file"}
 {"id": 304195, "section": "1", "name": "yara", "url": "/docs/linux/man/1-yara/", "title": "yara(1)", "description": "yara – find files matching patterns and rules written in a special-purpose language."}
 {"id": 304196, "section": "1", "name": "yarac", "url": "/docs/linux/man/1-yarac/", "title": "yarac(1)", "description": "yarac – compile rules to yara"}
-{"id": 304197, "section": "1", "name": "yarnpkg", "url": "/docs/linux/man/1-yarnpkg/", "title": "yarnpkg(1)", "description": "yarnpkg – Fast, reliable and secure npm alternative"}
+{"id": 304197, "section": "1", "name": "yarnpkg", "url": "/docs/linux/man/1-yarnpkg/", "title": "yarnpkg(1)", "description": "yarn – Yarn: Fast, reliable, and secure dependency management"}
 {"id": 304198, "section": "1", "name": "yasm", "url": "/docs/linux/man/1-yasm/", "title": "yasm(1)", "description": "yasm – The Yasm Modular Assembler"}
 {"id": 304199, "section": "1", "name": "yaws", "url": "/docs/linux/man/1-yaws/", "title": "yaws(1)", "description": "yaws – yet another webserver"}
 {"id": 304200, "section": "1", "name": "ybmtopbm", "url": "/docs/linux/man/1-ybmtopbm/", "title": "ybmtopbm(1)", "description": "ybmtopbm – convert a Bennet Yee \"face\" file to PBM"}
-{"id": 304201, "section": "1", "name": "yelp", "url": "/docs/linux/man/1-yelp/", "title": "yelp(1)", "description": ""}
+{"id": 304201, "section": "1", "name": "yelp", "url": "/docs/linux/man/1-yelp/", "title": "yelp(1)", "description": "yelp – browse system documentation"}
 {"id": 304202, "section": "1", "name": "yes", "url": "/docs/linux/man/1-yes/", "title": "yes(1)", "description": "yes – output a string repeatedly until killed"}
 {"id": 304203, "section": "1", "name": "ykchalresp", "url": "/docs/linux/man/1-ykchalresp/", "title": "ykchalresp(1)", "description": "ykchalresp – Perform challenge-response operation with YubiKey"}
 {"id": 304204, "section": "1", "name": "ykclient", "url": "/docs/linux/man/1-ykclient/", "title": "ykclient(1)", "description": "ykclient – YubiCloud One-Time-Password Validation Client"}
@@ -13152,7 +13152,7 @@
 {"id": 304216, "section": "1", "name": "ypmatch", "url": "/docs/linux/man/1-ypmatch/", "title": "ypmatch(1)", "description": "ypmatch – print the values of one or more keys from a NIS map"}
 {"id": 304217, "section": "1", "name": "yppasswd", "url": "/docs/linux/man/1-yppasswd/", "title": "yppasswd(1)", "description": "yppasswd, ypchfn, ypchsh – change your password in the NIS database"}
 {"id": 304218, "section": "1", "name": "ypwhich", "url": "/docs/linux/man/1-ypwhich/", "title": "ypwhich(1)", "description": "ypwhich – return name of NIS server or map master"}
-{"id": 304219, "section": "1", "name": "yubico-piv-tool", "url": "/docs/linux/man/1-yubico-piv-tool/", "title": "yubico-piv-tool(1)", "description": "yubico-piv-tool – Yubico PIV tool"}
+{"id": 304219, "section": "1", "name": "yubico-piv-tool", "url": "/docs/linux/man/1-yubico-piv-tool/", "title": "yubico-piv-tool(1)", "description": "yubico-piv-tool – Tool for managing Personal Identity Verification credentials on Yubikeys"}
 {"id": 304220, "section": "1", "name": "yubikey-personalization-gui", "url": "/docs/linux/man/1-yubikey-personalization-gui/", "title": "yubikey-personalization-gui(1)", "description": "yubikey-personalization-gui – personalize YubiKey OTP tokens"}
 {"id": 304221, "section": "1", "name": "yum-aliases", "url": "/docs/linux/man/1-yum-aliases/", "title": "yum-aliases(1)", "description": "yum aliases plugin"}
 {"id": 304222, "section": "1", "name": "yum-builddep", "url": "/docs/linux/man/1-yum-builddep/", "title": "yum-builddep(1)", "description": "yum-builddep – redirecting to DNF builddep Plugin"}
@@ -13197,7 +13197,7 @@
 {"id": 304261, "section": "1", "name": "zarafa-stats", "url": "/docs/linux/man/1-zarafa-stats/", "title": "zarafa-stats(1)", "description": "zarafa-stats – Dump zarafa statistics tables."}
 {"id": 304262, "section": "1", "name": "zarafa", "url": "/docs/linux/man/1-zarafa/", "title": "zarafa(1)", "description": "zarafa – Zarafa server overview."}
 {"id": 304263, "section": "1", "name": "zathura", "url": "/docs/linux/man/1-zathura/", "title": "zathura(1)", "description": "zathura – a document viewer"}
-{"id": 304264, "section": "1", "name": "zbackup", "url": "/docs/linux/man/1-zbackup/", "title": "zbackup(1)", "description": ""}
+{"id": 304264, "section": "1", "name": "zbackup", "url": "/docs/linux/man/1-zbackup/", "title": "zbackup(1)", "description": "zbackup – versatile deduplicating backup tool"}
 {"id": 304265, "section": "1", "name": "zbarcam", "url": "/docs/linux/man/1-zbarcam/", "title": "zbarcam(1)", "description": "zbarcam – scan and decode bar codes from a video device"}
 {"id": 304266, "section": "1", "name": "zbarimg", "url": "/docs/linux/man/1-zbarimg/", "title": "zbarimg(1)", "description": "zbarimg – scan and decode bar codes from image file(s)"}
 {"id": 304267, "section": "1", "name": "zblacklist", "url": "/docs/linux/man/1-zblacklist/", "title": "zblacklist(1)", "description": "zblacklist – zmap IP blacklist tool"}
@@ -13208,7 +13208,7 @@
 {"id": 304272, "section": "1", "name": "zeisstopnm", "url": "/docs/linux/man/1-zeisstopnm/", "title": "zeisstopnm(1)", "description": "zeisstopnm – convert a Zeiss confocal file to PNM"}
 {"id": 304273, "section": "1", "name": "zeitgeist-daemon", "url": "/docs/linux/man/1-zeitgeist-daemon/", "title": "zeitgeist-daemon(1)", "description": "zeitgeist-daemon – D-Bus interface providing a log of activities"}
 {"id": 304274, "section": "1", "name": "zeitgeist-datahub", "url": "/docs/linux/man/1-zeitgeist-datahub/", "title": "zeitgeist-datahub(1)", "description": "zeitgeist-datahub – passive loggers for Zeitgeist"}
-{"id": 304275, "section": "1", "name": "zenity", "url": "/docs/linux/man/1-zenity/", "title": "zenity(1)", "description": "zenity – display GTK+ dialogs"}
+{"id": 304275, "section": "1", "name": "zenity", "url": "/docs/linux/man/1-zenity/", "title": "zenity(1)", "description": "zenity – manual page for zenity 4.2.2"}
 {"id": 304276, "section": "1", "name": "zenmap", "url": "/docs/linux/man/1-zenmap/", "title": "zenmap(1)", "description": "zenmap – Graphical Nmap frontend and results viewer"}
 {"id": 304277, "section": "1", "name": "zfgrep", "url": "/docs/linux/man/1-zfgrep/", "title": "zfgrep(1)", "description": "zgrep – search possibly compressed files for a regular expression"}
 {"id": 304278, "section": "1", "name": "zforce", "url": "/docs/linux/man/1-zforce/", "title": "zforce(1)", "description": "zforce – force a '.gz' extension on all gzip files"}

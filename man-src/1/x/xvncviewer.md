@@ -5,82 +5,142 @@ name: "xvncviewer"
 section: "1"
 letter: "x"
 url: "/docs/linux/man/1-xvncviewer/"
-description: "vncviewer – VNC viewer for X"
+description: "vncviewer – an X viewer client for VNC"
 ---
 
-<p> vncviewer &#8211; VNC viewer for X </p>
-<h2>SYNOPSIS</h2>
-<p> <code>vncviewer</code> [<i>options</i>] [<i>host</i>][:<i>display#</i>]<br/>
- <code>vncviewer</code> [<i>options</i>] <code>-listen</code> [<i>port</i>]</p>
-<h2>DESCRIPTION</h2>
-<p> <code>vncviewer</code> is a viewer (client) for Virtual Network Computing. This manual page documents version 4 for the X window system. </p>
-<p> If you run the viewer with no arguments it will prompt you for a VNC server to connect to. Alternatively, specify the VNC server as an argument, e.g.: </p>
-<dl>
-<dd> vncviewer snoopy:2</dd></dl>
-<p> where &#8216;snoopy&#8217; is the name of the machine, and &#8216;2&#8217; is the display number of the VNC server on that machine. Either the machine name or display number can be omitted. So for example &quot;:1&quot; means display number 1 on the same machine, and &quot;snoopy&quot; means &quot;snoopy:0&quot; i.e. display 0 on machine &quot;snoopy&quot;. </p>
-<p> If the VNC server is successfully contacted, you will be prompted for a password to authenticate you. If the password is correct, a window will appear showing the desktop of the VNC server. </p>
-<h2>AUTOMATIC PROTOCOL SELECTION</h2>
-<p> The viewer tests the speed of the connection to the server and chooses the encoding and pixel format (colour level) appropriately. This makes it much easier to use than previous versions where the user had to specify arcane command line arguments. </p>
-<p> The viewer normally starts out assuming the link is slow, using a low colour level and using the encoding with the best compression. If it turns out that the link is fast enough it switches to full-colour mode and will use an encoding which compresses less but is faster to generate, thus improving the interactive feel. Automatic selection can be turned off by setting the <code>AutoSelect</code> parameter to false, or from the options dialog. </p>
-<h2>POPUP MENU</h2>
-<p> The viewer has a popup menu containing entries which perform various actions. It is usually brought up by pressing F8, but this can be configured with the MenuKey parameter. Actions which the popup menu can perform include:</p>
-<dl>
-<dl>
-<dt>*</dt>
-<dd> switching in and out of full-screen mode</dd>
-<dt>*</dt>
-<dd> quitting the viewer</dd>
-<dt>*</dt>
-<dd> generating key events, e.g. sending ctrl-alt-del</dd>
-<dt>*</dt>
-<dd> accessing the options dialog and various other dialogs</dd></dl>
-</dl>
-<p> By default, key presses in the popup menu get sent to the VNC server and dismiss the popup. So to get an F8 through to the VNC server simply press it twice. </p>
-<h2>FULL SCREEN MODE</h2>
-<p> A full-screen mode is supported. This is particularly useful when connecting to a remote screen which is the same size as your local one. If the remote screen is bigger, you can scroll by bumping the mouse against the edge of the screen. </p>
-<p> Unfortunately this mode doesn&#8217;t work completely with all window managers, since it breaks the X window management conventions. </p>
-<h2>OPTIONS (PARAMETERS)</h2>
-<p> You can get a list of parameters by giving <code>-h</code> as a command-line option to vncviewer. Parameters can be turned on with &#8211;<i>param</i> or off with &#8211;<i>param</i>=0. Parameters which take a value can be specified as &#8211;<i>param</i> <i>value</i>. Other valid forms are <i>param</i><code>=</code><i>value</i> &#8211;<i>param</i>=<i>value</i> &#8212;<i>param</i>=<i>value</i>. Parameter names are case-insensitive. </p>
-<p> Many of the parameters can also be set graphically via the options dialog box. This can be accessed from the popup menu or from the &quot;Connection details&quot; dialog box. </p>
-<dl>
-<dt><code>-display </code><i>Xdisplay</i></dt>
-<dd> Specifies the X display on which the VNC viewer window should appear. </dd>
-<dt><code>-geometry </code><i>geometry</i></dt>
-<dd> Standard X position and sizing specification. </dd>
-<dt><code>-listen </code><i>[port]</i></dt>
-<dd> Causes vncviewer to listen on the given port (default 5500) for reverse connections from a VNC server. WinVNC supports reverse connections initiated using the &#8216;Add New Client&#8217; menu option or the &#8216;-connect&#8217; command-line option. Xvnc supports reverse connections with a helper program called <code>vncconfig.</code> </dd>
-<dt><code>-XDialog</code></dt>
-<dd> Popup an X dialog when asking for server, username and password. Default is to not popup when vncviewer is start from command line. </dd>
-<dt><code>-passwd </code><i>password-file</i></dt>
-<dd> If you are on a filesystem which gives you access to the password file used by the server, you can specify it here to avoid typing it in. It will usually be &quot;~/.vnc/passwd&quot;. </dd>
-<dt><code>-Shared</code></dt>
-<dd> When you make a connection to a VNC server, all other existing connections are normally closed. This option requests that they be left open, allowing you to share the desktop with someone already using it. </dd>
-<dt><code>-ViewOnly</code></dt>
-<dd> Specifies that no keyboard or mouse events should be sent to the server. Useful if you want to view a desktop without interfering; often needs to be combined with <code>-Shared.</code> </dd>
-<dt><code>-FullScreen</code></dt>
-<dd> Start in full-screen mode. </dd>
-<dt><code>-AutoSelect</code></dt>
-<dd> Use automatic selection of encoding and pixel format (default is on). Normally the viewer tests the speed of the connection to the server and chooses the encoding and pixel format appropriately. Turn it off with <code>-AutoSelect=0</code>. </dd>
-<dt><code>-FullColour, -FullColor</code></dt>
-<dd> Tells the VNC server to send full-colour pixels in the best format for this display. By default a low colour mode is used until AutoSelect decides the link is fast enough. However if the server&#8217;s native pixel format is colourmapped (as opposed to truecolour) then the server&#8217;s format is used by default. </dd>
-<dt><code>-LowColourLevel </code><i>level</i></dt>
-<dd> Selects the reduced colour level to use on slow links. <i>level</i> can range from 0 to 2, 0 meaning 8 colours, 1 meaning 64 colours (the default), 2 meaning 256 colours. </dd>
-<dt><code>-PreferredEncoding </code><i>encoding</i></dt>
-<dd> This option specifies the preferred encoding to use from one of &quot;ZRLE&quot;, &quot;hextile&quot; or &quot;raw&quot;. </dd>
-<dt><code>-UseLocalCursor</code></dt>
-<dd> Render the mouse cursor locally if the server supports it (default is on). This can make the interactive performance feel much better over slow links. </dd>
-<dt><code>-WMDecorationWidth </code><i>w</i>, -WMDecorationHeight <i>h</i></dt>
-<dd> The total width and height taken up by window manager decorations. This is used to calculate the maximum size of the VNC viewer window. Default is width 6, height 24. </dd>
-<dt><code>-log </code><i>logname</i>:<i>dest</i>:<i>level</i></dt>
-<dd> Configures the debug log settings. <i>dest</i> can currently be <code>stderr</code> or <code>stdout</code>, and <i>level</i> is between 0 and 100, 100 meaning most verbose output. <i>logname</i> is usually <code>*</code> meaning all, but you can target a specific source file if you know the name of its &quot;LogWriter&quot;. Default is <code>*:stderr:30</code>. </dd>
-<dt><code>-MenuKey </code><i>keysym-name</i></dt>
-<dd> This option specifies the key which brings up the popup menu. The key is specified as an X11 keysym name (these can be obtained by removing the XK_ prefix from the entries in &quot;/usr/include/X11/keysymdef.h&quot;). Default is F8. </dd>
-<dt><code>-via</code> <i>gateway</i></dt>
-<dd> Automatically create encrypted TCP tunnel to the <i>gateway</i> machine before connection, connect to the <i>host</i> through that tunnel (TightVNC-specific). By default, this option invokes SSH local port forwarding, assuming that SSH client binary can be accessed as /usr/bin/ssh. Note that when using the <code>-via</code> option, the host machine name should be specified as known to the gateway machine, e.g. &quot;localhost&quot; denotes the <i>gateway</i>, not the machine where vncviewer was launched. The environment variable <i>VNC_VIA_CMD</i> can override the default tunnel command of <code>/usr/bin/ssh -f -L&nbsp;&quot;$L&quot;:&quot;$H&quot;:&quot;$R&quot;&nbsp;&quot;$G&quot;&nbsp;sleep 20</code>. The tunnel command is executed with the environment variables <i>L</i>, <i>H</i>, <i>R</i>, and <i>G</i> taken the values of the local port number, the remote host, the port number on the remote host, and the gateway machine respectively. </dd>
-</dl>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-xvnc/">Xvnc</a></code>(1), <code><a href="/docs/linux/man/1-vncpasswd/">vncpasswd</a></code>(1), <code><a href="/docs/linux/man/1-vncconfig/">vncconfig</a></code>(1), <code><a href="/docs/linux/man/1-vncserver/">vncserver</a></code>(1)<br/>
- <a rel="nofollow" href="http://www.realvnc.com">http://www.realvnc.com</a> </p>
-<h2>AUTHOR</h2>
-<p> Tristan Richardson, RealVNC Ltd. </p>
-<p> VNC was originally developed by the RealVNC team while at Olivetti Research Ltd / AT&amp;T Laboratories Cambridge. It is now being maintained by RealVNC Ltd. See <a rel="nofollow" href="http://www.realvnc.com">http://www.realvnc.com</a> for details. </p>
+<p>vncviewer – an X viewer client for VNC</p> <h2>SYNOPSIS</h2>
+<pre><code>vncviewer [options] [host][:display]
+vncviewer [options] [host][::port]
+vncviewer [options] -listen [display]
+vncviewer -help</code></pre><h2>DESCRIPTION</h2>
+<p><b>vncviewer</b> is an Xt-based client application for the VNC (Virtual Network Computing) system. It can connect to any VNC-compatible server such as <b>Xvnc</b> or WinVNC, allowing you to control desktop environment of a different machine.</p>
+<p>You can use F8 to display a pop-up utility menu. Press F8 twice to pass single F8 to the remote side.</p> <h2>OPTIONS</h2>
+<dl> 
+<dt><b>-help</b></dt> 
+<dd>Prints a short usage notice to stderr.</dd> 
+<dt><b>-listen</b></dt> 
+<dd>Make the viewer listen on port 5500+<i>display</i> for reverse connections from a server. WinVNC supports reverse connections using the &quot;Add New Client&quot; menu option, or the -connect command line option. <b>Xvnc</b> requires the use of the helper program <b>vncconnect</b>.</dd> 
+<dt><b>-via</b> <i>gateway</i></dt> 
+<dd>Automatically create encrypted TCP tunnel to the <i>gateway</i> machine before connection, connect to the <i>host</i> through that tunnel (TightVNC-specific). By default, this option invokes SSH local port forwarding, assuming that SSH client binary can be accessed as /usr/bin/ssh. Note that when using the <b>-via</b> option, the host machine name should be specified as known to the gateway machine, e.g. &quot;localhost&quot; denotes the <i>gateway</i>, not the machine where vncviewer was launched. See the ENVIRONMENT section below for the information on configuring the <b>-via</b> option.</dd> 
+<dt><b>-shared</b></dt> 
+<dd>When connecting, specify that a shared connection is requested. In TightVNC, this is the default mode, allowing you to share the desktop with other clients already using it.</dd> 
+<dt><b>-noshared</b></dt> 
+<dd>When connecting, specify that the session may not be shared. This would either disconnect other connected clients or refuse your connection, depending on the server configuration.</dd> 
+<dt><b>-viewonly</b></dt> 
+<dd>Disable transfer of mouse and keyboard events from the client to the server.</dd> 
+<dt><b>-fullscreen</b></dt> 
+<dd>Start in full-screen mode. Please be aware that operating in full-screen mode may confuse X window managers. Typically, such conflicts cause incorrect handling of input focus or make the viewer window disappear mysteriously. See the grabKeyboard setting in the RESOURCES section below for a method to solve input focus problem.</dd> 
+<dt><b>-noraiseonbeep</b></dt> 
+<dd>By default, the viewer shows and raises its window on remote beep (bell) event. This option disables such behaviour (TightVNC-specific).</dd> 
+<dt><b>-passwd</b> <i>passwd-file</i></dt> 
+<dd>File from which to get the password (as generated by the <b><a href="/docs/linux/man/1-vncpasswd/">vncpasswd</a></b>(1) program). This option affects only the standard VNC authentication.</dd> 
+<dt><b>-encodings</b> <i>encoding-list</i></dt> 
+<dd>TightVNC supports several different compression methods to encode screen updates; this option specifies a set of them to use in order of preference. Encodings are specified separated with spaces, and must thus be enclosed in quotes if more than one is specified. Available encodings, in default order for a remote connection, are &quot;copyrect tight hextile zlib corre rre raw&quot;. For a local connection (to the same machine), the default order to try is &quot;raw copyrect tight hextile zlib corre rre&quot;. Raw encoding is always assumed as a last option if no other encoding can be used for some reason. For more information on encodings, see the section ENCODINGS below.</dd> 
+<dt><b>-bgr233</b></dt> 
+<dd>Always use the BGR233 format to encode pixel data. This reduces network traffic, but colors may be represented inaccurately. The bgr233 format is an 8-bit &quot;true color&quot; format, with 2 bits blue, 3 bits green, and 3 bits red.</dd> 
+<dt><b>-owncmap</b></dt> 
+<dd>Try to use a PseudoColor visual and a private colormap. This allows the VNC server to control the colormap.</dd> 
+<dt><b>-truecolour</b>, <b>-truecolor</b></dt> 
+<dd>Try to use a TrueColor visual.</dd> 
+<dt><b>-depth</b> <i>depth</i></dt> 
+<dd>On an X server which supports multiple TrueColor visuals of different depths, attempt to use the specified one (in bits per pixel); if successful, this depth will be requested from the VNC server.</dd> 
+<dt><b>-compresslevel </b><i>level</i></dt> 
+<dd>Use specified compression <i>level</i> (0..9) for &quot;tight&quot; and &quot;zlib&quot; encodings (TightVNC-specific). Level 1 uses minimum of CPU time and achieves weak compression ratios, while level 9 offers best compression but is slow in terms of CPU time consumption on the server side. Use high levels with very slow network connections, and low levels when working over high-speed LANs. It's not recommended to use compression level 0, reasonable choices start from the level 1.</dd> 
+<dt><b>-quality </b><i>level</i></dt> 
+<dd>Use the specified JPEG quality <i>level</i> (0..9) for the &quot;tight&quot; encoding (TightVNC-specific). Quality level 0 denotes bad image quality but very impressive compression ratios, while level 9 offers very good image quality at lower compression ratios. Note that the &quot;tight&quot; encoder uses JPEG to encode only those screen areas that look suitable for lossy compression, so quality level 0 does not always mean unacceptable image quality.</dd> 
+<dt><b>-nojpeg</b></dt> 
+<dd>Disable lossy JPEG compression in Tight encoding (TightVNC-specific). Disabling JPEG compression is not a good idea in typical cases, as that makes the Tight encoder less efficient. You might want to use this option if it's absolutely necessary to achieve perfect image quality (see also the <b>-quality</b> option).</dd> 
+<dt><b>-nocursorshape</b></dt> 
+<dd>Disable cursor shape updates, protocol extensions used to handle remote cursor movements locally on the client side (TightVNC-specific). Using cursor shape updates decreases delays with remote cursor movements, and can improve bandwidth usage dramatically.</dd> 
+<dt><b>-x11cursor</b></dt> 
+<dd>Use a real X11 cursor with X-style cursor shape updates, instead of drawing the remote cursor on the framebuffer. This option also disables the dot cursor, and disables cursor position updates in non-fullscreen mode.</dd> 
+<dt><b>-autopass</b></dt> 
+<dd>Read a plain-text password from stdin. This option affects only the standard VNC authentication.</dd>
+</dl> <h2>ENCODINGS</h2>
+<p>The server supplies information in whatever format is desired by the client, in order to make the client as easy as possible to implement. If the client represents itself as able to use multiple formats, the server will choose one.</p>
+<p><i>Pixel format</i> refers to the representation of an individual pixel. The most common formats are 24 and 16 bit &quot;true-color&quot; values, and 8-bit &quot;color map&quot; representations, where an arbitrary map converts the color number to RGB values.</p>
+<p><i>Encoding</i> refers to how a rectangle of pixels are sent (all pixel information in VNC is sent as rectangles). All rectangles come with a header giving the location and size of the rectangle and an encoding type used by the data which follows. These types are listed below.</p>
+<dl> 
+<dt><b>Raw</b></dt> 
+<dd>The raw encoding simply sends width*height pixel values. All clients are required to support this encoding type. Raw is also the fastest when the server and viewer are on the same machine, as the connection speed is essentially infinite and raw encoding minimizes processing time.</dd> 
+<dt><b>CopyRect</b></dt> 
+<dd>The Copy Rectangle encoding is efficient when something is being moved; the only data sent is the location of a rectangle from which data should be copied to the current location. Copyrect could also be used to efficiently transmit a repeated pattern.</dd> 
+<dt><b>RRE</b></dt> 
+<dd>The Rise-and-Run-length-Encoding is basically a 2D version of run-length encoding (RLE). In this encoding, a sequence of identical pixels are compressed to a single value and repeat count. In VNC, this is implemented with a background color, and then specifications of an arbitrary number of subrectangles and color for each. This is an efficient encoding for large blocks of constant color.</dd> 
+<dt><b>CoRRE</b></dt> 
+<dd>This is a minor variation on RRE, using a maximum of 255x255 pixel rectangles. This allows for single-byte values to be used, reducing packet size. This is in general more efficient, because the savings from sending 1-byte values generally outweighs the losses from the (relatively rare) cases where very large regions are painted the same color.</dd> 
+<dt><b>Hextile</b></dt> 
+<dd>Here, rectangles are split up in to 16x16 tiles, which are sent in a predetermined order. The data within the tiles is sent either raw or as a variant on RRE. Hextile encoding is usually the best choice for using in high-speed network environments (e.g. Ethernet local-area networks).</dd> 
+<dt><b>Zlib</b></dt> 
+<dd>Zlib is a very simple encoding that uses zlib library to compress raw pixel data. This encoding achieves good compression, but consumes a lot of CPU time. Support for this encoding is provided for compatibility with VNC servers that might not understand Tight encoding which is more efficient than Zlib in nearly all real-life situations.</dd> 
+<dt><b>Tight</b></dt> 
+<dd>Like Zlib encoding, Tight encoding uses zlib library to compress the pixel data, but it pre-processes data to maximize compression ratios, and to minimize CPU usage on compression. Also, JPEG compression may be used to encode color-rich screen areas (see the description of -quality and -nojpeg options above). Tight encoding is usually the best choice for low-bandwidth network environments (e.g. slow modem connections).</dd>
+</dl> <h2>RESOURCES</h2>
+<p>X resources that <b>vncviewer</b> knows about, aside from the normal Xt resources, are as follows:</p>
+<dl> 
+<dt><b>shareDesktop</b></dt> 
+<dd>Equivalent of <b>-shared</b>/<b>-noshared</b> options. Default true.</dd> 
+<dt><b>viewOnly</b></dt> 
+<dd>Equivalent of <b>-viewonly</b> option. Default false.</dd> 
+<dt><b>fullScreen</b></dt> 
+<dd>Equivalent of <b>-fullscreen</b> option. Default false.</dd> 
+<dt><b>grabKeyboard</b></dt> 
+<dd>Grab keyboard in full-screen mode. This can help to solve problems with losing keyboard focus. Default false.</dd> 
+<dt><b>raiseOnBeep</b></dt> 
+<dd>Equivalent of <b>-noraiseonbeep</b> option, when set to false. Default true.</dd> 
+<dt><b>passwordFile</b></dt> 
+<dd>Equivalent of <b>-passwd</b> option.</dd> 
+<dt><b>passwordDialog</b></dt> 
+<dd>Whether to use a dialog box to get the password (true) or get it from the tty (false). Irrelevant if <b>passwordFile</b> is set. Default false.</dd> 
+<dt><b>encodings</b></dt> 
+<dd>Equivalent of <b>-encodings</b> option.</dd> 
+<dt><b>compressLevel</b></dt> 
+<dd>Equivalent of <b>-compresslevel</b> option (TightVNC-specific).</dd> 
+<dt><b>qualityLevel</b></dt> 
+<dd>Equivalent of <b>-quality</b> option (TightVNC-specific).</dd> 
+<dt><b>enableJPEG</b></dt> 
+<dd>Equivalent of <b>-nojpeg</b> option, when set to false. Default true.</dd> 
+<dt><b>useRemoteCursor</b></dt> 
+<dd>Equivalent of <b>-nocursorshape</b> option, when set to false (TightVNC-specific). Default true.</dd> 
+<dt><b>useBGR233</b></dt> 
+<dd>Equivalent of <b>-bgr233</b> option. Default false.</dd> 
+<dt><b>nColours</b></dt> 
+<dd>When using BGR233, try to allocate this many &quot;exact&quot; colors from the BGR233 color cube. When using a shared colormap, setting this resource lower leaves more colors for other X clients. Irrelevant when using truecolor. Default is 256 (i.e. all of them).</dd> 
+<dt><b>useSharedColours</b></dt> 
+<dd>If the number of &quot;exact&quot; BGR233 colors successfully allocated is less than 256 then the rest are filled in using the &quot;nearest&quot; colors available. This resource says whether to only use the &quot;exact&quot; BGR233 colors for this purpose, or whether to use other clients' &quot;shared&quot; colors as well. Default true (i.e. use other clients' colors).</dd> 
+<dt><b>forceOwnCmap</b></dt> 
+<dd>Equivalent of <b>-owncmap</b> option. Default false.</dd> 
+<dt><b>forceTrueColour</b></dt> 
+<dd>Equivalent of <b>-truecolour</b> option. Default false.</dd> 
+<dt><b>requestedDepth</b></dt> 
+<dd>Equivalent of <b>-depth</b> option.</dd> 
+<dt><b>useSharedMemory</b></dt> 
+<dd>Use MIT shared memory extension if on the same machine as the X server. Default true.</dd> 
+<dt><b>wmDecorationWidth, wmDecorationHeight</b></dt> 
+<dd>The total width and height taken up by window manager decorations. This is used to calculate the maximum size of the VNC viewer window. Default is width 4, height 24.</dd> 
+<dt><b>bumpScrollTime, bumpScrollPixels</b></dt> 
+<dd>When in full screen mode and the VNC desktop is bigger than the X display, scrolling happens whenever the mouse hits the edge of the screen. The maximum speed of scrolling is bumpScrollPixels pixels every bumpScrollTime milliseconds. The actual speed of scrolling will be slower than this, of course, depending on how fast your machine is. Default 20 pixels every 25 milliseconds.</dd> 
+<dt><b>popupButtonCount</b></dt> 
+<dd>The number of buttons in the popup window. See the README file for more information on how to customize the buttons.</dd> 
+<dt><b>debug</b></dt> 
+<dd>For debugging. Default false.</dd> 
+<dt><b>rawDelay, copyRectDelay</b></dt> 
+<dd>For debugging, see the README file for details. Default 0 (off).</dd>
+</dl> <h2>ENVIRONMENT</h2>
+<p>When started with the <b>-via</b> option, vncviewer reads the <b>VNC_VIA_CMD</b> environment variable, expands patterns beginning with the &quot;%&quot; character, and executes result as a command assuming that it would create TCP tunnel that should be used for VNC connection. If not set, this environment variable defaults to &quot;/usr/bin/ssh -f -L %L:%H:%R %G sleep 20&quot;.</p>
+<p>The following patterns are recognized in the <b>VNC_VIA_CMD</b> (note that all the patterns %G, %H, %L and %R must be present in the command template):</p>
+<dl> 
+<dt><b>%%</b></dt> 
+<dd>A literal &quot;%&quot;;</dd> 
+<dt><b>%G</b></dt> 
+<dd>gateway host name;</dd> 
+<dt><b>%H</b></dt> 
+<dd>remote VNC host name, as known to the gateway;</dd> 
+<dt><b>%L</b></dt> 
+<dd>local TCP port number;</dd> 
+<dt><b>%R</b></dt> 
+<dd>remote TCP port number.</dd>
+</dl> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-vncserver/">vncserver</a></b>(1), <b><a href="/docs/linux/man/1-xvnc/">Xvnc</a></b>(1), <b><a href="/docs/linux/man/1-vncpasswd/">vncpasswd</a></b>(1), <b>vncconnect</b>(1), <b><a href="/docs/linux/man/1-ssh/">ssh</a></b>(1)</p> <h2>AUTHORS</h2>
+<p>Original VNC was developed in AT&amp;T Laboratories Cambridge. TightVNC additions were implemented by Constantin Kaplinsky. Many other people participated in development, testing and support.</p>
+<p><b>Man page authors:</b> <br/> Marcus Brinkmann &lt;Marcus.Brinkmann@ruhr-uni-bochum.de&gt;, <br/> Terran Melconian &lt;terran@consistent.org&gt;, <br/> Tim Waugh &lt;twaugh@redhat.com&gt;, <br/> Constantin Kaplinsky &lt;const@tightvnc.com&gt;</p>

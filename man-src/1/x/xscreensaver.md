@@ -8,413 +8,281 @@ url: "/docs/linux/man/1-xscreensaver/"
 description: "xscreensaver – extensible screen saver and screen locking framework"
 ---
 
-<p> xscreensaver &#8211; extensible screen saver and screen locking framework </p>
-<h2>SYNOPSIS</h2>
-<p> <code>xscreensaver</code> [-display <i>host:display.screen</i>] [-verbose] [-no-splash] [-no-capture-stderr] [-log <i>filename</i>]</p>
-<h2>DESCRIPTION</h2>
-<p> The <i>xscreensaver</i> program waits until the keyboard and mouse have been idle for a period, and then runs a graphics demo chosen at random. It turns off as soon as there is any mouse or keyboard activity. </p>
-<p> This program can lock your terminal in order to prevent others from using it, though its default mode of operation is merely to display pretty pictures on your screen when it is not in use. </p>
-<p> It also provides configuration and control of your monitor&#8217;s power-saving features.</p>
-<h2>GETTING STARTED</h2>
-<p> For the impatient, try this: </p>
-<pre>
-xscreensaver &amp;
-xscreensaver-demo
-</pre>
-<p> The <code><a href="/docs/linux/man/1-xscreensaver-demo/">xscreensaver-demo</a></code>(1) program pops up a dialog box that lets you configure the screen saver, and experiment with the various display modes. </p>
-<p> <code>Note that xscreensaver has a client-server model:</code> the <i>xscreensaver</i> program is a daemon that runs in the background; it is controlled by the foreground <code><a href="/docs/linux/man/1-xscreensaver-demo/">xscreensaver-demo</a></code>(1) and <code><a href="/docs/linux/man/1-xscreensaver-command/">xscreensaver-command</a></code>(1) programs.</p>
-<h2>CONFIGURATION</h2>
-<p> The easiest way to configure <i>xscreensaver</i> is to simply run the <code><a href="/docs/linux/man/1-xscreensaver-demo/">xscreensaver-demo</a></code>(1) program, and change the settings through the GUI. The rest of this manual page describes lower level ways of changing settings. </p>
-<p> I&#8217;ll repeat that because it&#8217;s important: </p>
-<dl>
-<dd> The easy way to configure xscreensaver is to run the <code><a href="/docs/linux/man/1-xscreensaver-demo/">xscreensaver-demo</a></code>(1) program. You shouldn&#8217;t need to know any of the stuff described in <i>this</i> manual unless you are trying to do something tricky, like customize xscreensaver for site-wide use or something.</dd></dl>
-<p> Options to <i>xscreensaver</i> are stored in one of two places: in a <i>.xscreensaver</i> file in your home directory; or in the X resource database. If the <i>.xscreensaver</i> file exists, it overrides any settings in the resource database. </p>
-<p> The syntax of the <i>.xscreensaver</i> file is similar to that of the <i>.Xdefaults</i> file; for example, to set the <i>timeout</i> parameter in the <i>.xscreensaver</i> file, you would write the following: </p>
-<pre>
-timeout: 5
-</pre>
-<p> whereas, in the <i>.Xdefaults</i> file, you would write </p>
-<pre>
-xscreensaver.timeout: 5
-</pre>
-<p> If you change a setting in the <i>.xscreensaver</i> file while xscreensaver is already running, it will notice this, and reload the file. (The file will be reloaded the next time the screen saver needs to take some action, such as blanking or unblanking the screen, or picking a new graphics mode.) </p>
-<p> If you change a setting in your X resource database, or if you want xscreensaver to notice your changes immediately instead of the next time it wakes up, then you will need to reload your <i>.Xdefaults</i> file, and then tell the running xscreensaver process to restart itself, like so: </p>
-<pre>
-xrdb &lt; ~/.Xdefaults
-xscreensaver-command -restart
-</pre>
-<p> If you want to set the system-wide defaults, then make your edits to the xscreensaver app-defaults file, which should have been installed when xscreensaver itself was installed. The app-defaults file will usually be named /usr/lib/X11/app-defaults/XScreenSaver, but different systems might keep it in a different place (for example, /usr/openwin/lib/app-defaults/XScreenSaver on Solaris). </p>
-<p> When settings are changed in the Preferences dialog box (see above) the current settings will be written to the <i>.xscreensaver</i> file. (The <i>.Xdefaults</i> file and the app-defaults file will never be written by xscreensaver itself.)</p>
-<h2>COMMAND-LINE OPTIONS</h2>
-<p> <i>xscreensaver</i> also accepts a few command-line options, mostly for use when debugging: for normal operation, you should configure things via the <i>~/.xscreensaver</i> file.</p>
-<dl>
-<dt><code>-display </code><i>host:display.screen</i></dt>
-<dd> The X display to use. For displays with multiple screens, XScreenSaver will manage all screens on the display simultaniously.</dd>
-<dt><code>-verbose</code></dt>
-<dd> Same as setting the <i>verbose</i> resource to <i>true</i>: print diagnostics on stderr and on the xscreensaver window.</dd>
-<dt><code>-no-capture-stderr</code></dt>
-<dd> Do not redirect the stdout and stderr streams to the xscreensaver window itself. If xscreensaver is crashing, you might need to do this in order to see the error message.</dd>
-<dt><code>-log </code><i>filename</i></dt>
-<dd> This is exactly the same as redirecting stdout and stderr to the given file (for append). This is useful when reporting bugs.</dd></dl>
-<h2>HOW IT WORKS</h2>
-<p> When it is time to activate the screensaver, a full-screen black window is created on each screen of the display. Each window is created in such a way that, to any subsequently-created programs, it will appear to be a &quot;virtual root&quot; window. Because of this, any program which draws on the root window (and which understands virtual roots) can be used as a screensaver. The various graphics demos are, in fact, just standalone programs that know how to draw on the provided window. </p>
-<p> When the user becomes active again, the screensaver windows are unmapped, and the running subprocesses are killed by sending them <code>SIGTERM</code>. This is also how the subprocesses are killed when the screensaver decides that it&#8217;s time to run a different demo: the old one is killed and a new one is launched. </p>
-<p> You can control a running screensaver process by using the <code><a href="/docs/linux/man/1-xscreensaver-command/">xscreensaver-command</a></code>(1) program (which see).</p>
-<h2>POWER MANAGEMENT</h2>
-<p> Modern X servers contain support to power down the monitor after an idle period. If the monitor has powered down, then <i>xscreensaver</i> will notice this (after a few minutes), and will not waste CPU by drawing graphics demos on a black screen. An attempt will also be made to explicitly power the monitor back up as soon as user activity is detected. </p>
-<p> The <i>~/.xscreensaver</i> file controls the configuration of your display&#8217;s power management settings: if you have used <code><a href="/docs/linux/man/1-xset/">xset</a></code>(1) to change your power management settings, then xscreensaver will override those changes with the values specified in <i>~/.xscreensaver</i> (or with its built-in defaults, if there is no <i>~/.xscreensaver</i> file yet). </p>
-<p> To change your power management settings, run <code><a href="/docs/linux/man/1-xscreensaver-demo/">xscreensaver-demo</a></code>(1) and change the various timeouts through the user interface. Alternatively, you can edit the <i>~/.xscreensaver</i> file directly. </p>
-<p> If the power management section is grayed out in the <code><a href="/docs/linux/man/1-xscreensaver-demo/">xscreensaver-demo</a></code>(1) window, then that means that your X server does not support the XDPMS extension, and so control over the monitor&#8217;s power state is not available. </p>
-<p> If you&#8217;re using a laptop, don&#8217;t be surprised if changing the DPMS settings has no effect: many laptops have monitor power-saving behavior built in at a very low level that is invisible to Unix and X. On such systems, you can typically adjust the power-saving delays only by changing settings in the BIOS in some hardware-specific way. </p>
-<p> If DPMS seems not to be working with XFree86, make sure the &quot;DPMS&quot; option is set in your <i>/etc/X11/XF86Config</i> file. See the <code>XF86Config</code>(5) manual for details.</p>
-<h2>USING GNOME OR UNITY</h2>
-<p> For the better part of a decade, GNOME shipped xscreensaver as-is, and everything just worked out of the box. In 2005, however, they decided to re-invent the wheel and ship their own replacement for the <i>xscreensaver</i> daemon called &quot;<i>gnome-screensaver</i>&quot;, rather than improving xscreensaver and contributing their changes back. As a result, the &quot;<i>gnome-screensaver</i>&quot; program is insecure, bug-ridden, and missing many features of xscreensaver. You shouldn&#8217;t use it. </p>
-<p> To replace gnome-screensaver with xscreensaver:</p>
-<dl>
-<dl>
-<dt><code>1: Fully uninstall the gnome-screensaver package.</code></dt>
-<dd>
-<pre>
-sudo apt-get remove gnome-screensaver
-</pre>
-<p> or possibly </p>
-<pre>
-sudo dpkg -P gnome-screensaver
-</pre>
-</dd><dt><code>2: Launch xscreensaver at login.</code></dt>
-<dd> Select &quot;<i>Startup Applications</i>&quot; from the menu (or manually launch &quot;<i>gnome-session-properties</i>&quot;) and add &quot;<i>xscreensaver</i>&quot;. </dd>
-<p> Do this as your normal user account, not as root. (This should go without saying, because you should never, ever, ever be logged in to the graphical desktop as user &quot;root&quot;.)</p>
-<dt><code>3: Make GNOME&#8217;s &quot;Lock Screen&quot; use xscreensaver.</code></dt>
-<dd>
-<pre>
-sudo ln -sf /usr/bin/xscreensaver-command \
-            /usr/bin/gnome-screensaver-command
-</pre>
-<p> That doesn&#8217;t work under Unity, though. Apparently it has its own built-in screen locker which is not gnome-screensaver, and cannot be removed, and yet still manages to be bug-addled and insecure. Keep reinventing that wheel, guys! (If you have figured out how to replace Unity&#8217;s locking &quot;feature&quot; with xscreensaver, let me know.)</p>
-</dd><dt><code>4: Turn off Unity&#8217;s built-in blanking.</code></dt>
-<dd> Open &quot;<i>System Settings / Brightness &amp; Lock</i>&quot;;<br/>
- Un-check &quot;<i>Start Automatically</i>&quot;;<br/>
- Set <i>&quot;Turn screen off when inactive for&quot;</i> to <i>&quot;Never&quot;.</i></dd></dl>
-</dl>
-<h2>USING KDE</h2>
-<p> Like GNOME, KDE also decided to invent their own screen saver framework from scratch instead of simply using xscreensaver. To replace the KDE screen saver with xscreensaver, do the following:</p>
-<dl>
-<dl>
-<dt><code>1: Turn off KDE&#8217;s screen saver.</code></dt>
-<dd> Open the &quot;<i>Control Center</i>&quot; and select the &quot;<i>Appearance &amp; Themes / Screensaver</i>&quot; page. Un-check &quot;<i>Start Automatically</i>&quot;. </dd>
-<p> Or possibly: Open &quot;<i>System Settings</i>&quot; and select &quot;<i>Screen Locking</i>&quot;. Un-check &quot;<i>Lock Screen Automatically</i>&quot;.</p>
-<dt><code>2: Find your Autostart directory.</code></dt>
-<dd> Open the &quot;<i>System Administration / Paths</i>&quot; page, and see what your &quot;Autostart path&quot; is set to: it will probably be something like <i>~/.kde/Autostart/</i> or <i>~/.config/autostart/</i> </dd>
-<p> If that doesn&#8217;t work, then try this: </p>
-<p> Open &quot;<i>System Settings / Startup/Shutdown / Autostart</i>&quot;, and then add &quot;<i>/usr/bin/xscreensaver</i>&quot;. </p>
-<p> If you are lucky, that will create a <i>xscreensaver.desktop&quot;</i> file for you in <i>~/.config/autostart/</i> or <i>~/.kde/Autostart/</i>.</p>
-<dt><code>3: Make xscreensaver be an Autostart program.</code></dt>
-<dd> If it does not already exist, create a file in your autostart directory called <i>xscreensaver.desktop</i> that contains the following six lines: </dd>
-<pre>
-[Desktop Entry]
-Exec=xscreensaver
-Name=XScreenSaver
-Type=Application
-StartupNotify=false
-X-KDE-StartupNotify=false
-</pre>
-<dt><code>4: Make the various &quot;lock session&quot; buttons call xscreensaver.</code></dt>
-<dd> The file you want to replace next has moved around over the years. It might be called <i>/usr/libexec/kde4/kscreenlocker</i>, or it might be called &quot;<i>kdesktop_lock</i>&quot; or &quot;<i>krunner_lock</i>&quot; or &quot;<i>kscreenlocker_greet</i>&quot;, and it might be in <i>/usr/lib/kde4/libexec/</i> or in <i>/usr/kde/3.5/bin/</i> or even in <i>/usr/bin/</i>, depending on the distro and phase of the moon. Replace the contents of that file with these two lines: </dd>
-<pre>
-#!/bin/sh
-xscreensaver-command -lock
-</pre>
-<p> Make sure the file is executable (chmod a+x).</dl>
-</dl>
-<p> Now use xscreensaver normally, controlling it via the usual <code><a href="/docs/linux/man/1-xscreensaver-demo/">xscreensaver-demo</a></code>(1) and <code><a href="/docs/linux/man/1-xscreensaver-command/">xscreensaver-command</a></code>(1) mechanisms.</p>
-<h2>USING SYSTEMD</h2>
-<p> If the above didn&#8217;t do it, and your system has <code><a href="/docs/linux/man/1-systemd/">systemd</a></code>(1), then give this a try:</p>
-<dl>
-<dt><code>1: Create a service.</code></dt>
-<dd> Create the file <i>~/.config/systemd/user/xscreensaver.service</i> containing: </dd>
-<pre><code>
-[Unit] Description = XScreenSaver
-    [Service] ExecStart = / usr / bin / xscreensaver[Install] WantedBy = default.target
-</code></pre>
-<dt><code>2. Enable it.</code></dt>
-<dd>
-<pre>
-systemctl --user enable xscreensaver
-</pre>
-<p> Then restart X11.</dd></dl>
-<h2>USING UPSTART</h2>
-<p> If it&#8217;s still not working, but on your distro, that newfangled <code><a href="/docs/linux/man/1-systemd/">systemd</a></code>(1) nonsense has already fallen out of favor? Then maybe this will work: launch the <i>&quot;Startup Applications&quot;</i> applet, click <i>&quot;Add&quot;</i>, enter these lines, then restart X11: </p>
-<pre>
-Name: XScreenSaver
-Command: xscreensaver
-Comment: xscreensaver
-</pre>
-<h2>USING GDM</h2>
-<p> You can run <i>xscreensaver</i> from your <code>gdm</code>(1) session, so that the screensaver will run even when nobody is logged in on the console. To do this, run <code>gdmconfig</code>(1). </p>
-<p> On the <i>General</i> page set the <i>Local Greeter</i> to <i>Standard Greeter</i>. </p>
-<p> On the <i>Background</i> page, type the command <code>&quot;xscreensaver -nosplash&quot;</code> into the <i>Background Program</i> field. That will cause gdm to run xscreensaver while nobody is logged in, and kill it as soon as someone does log in. (The user will then be responsible for starting xscreensaver on their own, if they want.) </p>
-<p> If that doesn&#8217;t work, you can edit the config file directly. Edit <i>/etc/X11/gdm/gdm.conf</i> to include: </p>
-<pre>
-Greeter=/usr/bin/gdmlogin
-BackgroundProgram=xscreensaver -nosplash
-RunBackgroundProgramAlways=true
-</pre>
-<p> In this situation, the <i>xscreensaver</i> process will probably be running as user <i>gdm</i> instead of <i>root</i>. You can configure the settings for this nobody-logged-in state (timeouts, DPMS, etc.) by editing the <i>~gdm/.xscreensaver</i> file. </p>
-<p> It is safe to run <i>xscreensaver</i> as root (as <i>xdm</i> or <i>gdm</i> may do). If run as root, <i>xscreensaver</i> changes its effective user and group ids to something safe (like <i>&quot;nobody&quot;</i>) before connecting to the X server or launching user-specified programs. </p>
-<p> An unfortunate side effect of this (important) security precaution is that it may conflict with cookie-based authentication. </p>
-<p> If you get &quot;connection refused&quot; errors when running <i>xscreensaver</i> from <i>gdm</i>, then this probably means that you have <code><a href="/docs/linux/man/1-xauth/">xauth</a></code>(1) or some other security mechanism turned on. For information on the X server&#8217;s access control mechanisms, see the man pages for <code>X</code>(1), <code>Xsecurity</code>(1), <code><a href="/docs/linux/man/1-xauth/">xauth</a></code>(1), and <code><a href="/docs/linux/man/1-xhost/">xhost</a></code>(1).</p>
-<h2>BUGS</h2>
-<p> Bugs? There are no bugs. Ok, well, maybe. If you find one, please let me know. <a rel="nofollow" href="https://www.jwz.org/xscreensaver/bugs.html">https://www.jwz.org/xscreensaver/bugs.html</a> explains how to construct the most useful bug reports. </p>
-<dl>
-<dt><code>Locking and root logins</code></dt>
-<dd> In order for it to be safe for xscreensaver to be launched by <i>xdm</i>, certain precautions had to be taken, among them that xscreensaver never runs as <i>root</i>. In particular, if it is launched as root (as <i>xdm</i> is likely to do), xscreensaver will disavow its privileges, and switch itself to a safe user id (such as <i>nobody</i>). </dd>
-<p> An implication of this is that if you log in as <i>root</i> on the console, xscreensaver will refuse to lock the screen (because it can&#8217;t tell the difference between <i>root</i> being logged in on the console, and a normal user being logged in on the console but xscreensaver having been launched by the <code><a href="/docs/linux/man/1-xdm/">xdm</a></code>(1) <i>Xsetup</i> file). </p>
-<p> The solution to this is simple: you shouldn&#8217;t be logging in on the console as <i>root</i> in the first place! (What, are you crazy or something?) </p>
-<p> Proper Unix hygiene dictates that you should log in as yourself, and <code><a href="/docs/linux/man/1-su/">su</a></code>(1) to <i>root</i> as necessary. People who spend their day logged in as <i>root</i> are just begging for disaster.</p>
-<dt><code>XAUTH and XDM</code></dt>
-<dd> For xscreensaver to work when launched by <code><a href="/docs/linux/man/1-xdm/">xdm</a></code>(1) or <code>gdm</code>(1), programs running on the local machine as user <i>&quot;nobody&quot;</i> must be able to connect to the X server. This means that if you want to run xscreensaver on the console while nobody is logged in, you may need to disable cookie-based access control (and allow all users who can log in to the local machine to connect to the display). </dd>
-<p> You should be sure that this is an acceptable thing to do in your environment before doing it. See the &quot;<i>Using GDM</i>&quot; section, above, for more details.</p>
-<dt><code>Passwords</code></dt>
-<dd> If you get an error message at startup like &quot;couldn&#8217;t get password of <i>user</i>&quot; then this probably means that you&#8217;re on a system in which the <code><a href="/docs/linux/man/3-getpwent/">getpwent</a></code>(3) library routine can only be effectively used by root. If this is the case, then <i>xscreensaver</i> must be installed as setuid to root in order for locking to work. Care has been taken to make this a safe thing to do. </dd>
-<p> It also may mean that your system uses shadow passwords instead of the standard <code><a href="/docs/linux/man/3-getpwent/">getpwent</a></code>(3) interface; in that case, you may need to change some options with <i>configure</i> and recompile. </p>
-<p> If you change your password after xscreensaver has been launched, it will continue using your old password to unlock the screen until xscreensaver is restarted. On some systems, it may accept <i>both</i> your old and new passwords. So, after you change your password, you&#8217;ll have to do </p>
-<pre>
-xscreensaver-command -restart
-</pre>
-<p> to make <i>xscreensaver</i> notice.</p>
-<dt><code>PAM Passwords</code></dt>
-<dd> If your system uses PAM (Pluggable Authentication Modules), then in order for xscreensaver to use PAM properly, PAM must be told about xscreensaver. The xscreensaver installation process should update the PAM data (on Linux, by creating the file <i>/etc/pam.d/xscreensaver</i> for you, and on Solaris, by telling you what lines to add to the <i>/etc/pam.conf</i> file). </dd>
-<p> If the PAM configuration files do not know about xscreensaver, then you <i>might</i> be in a situation where xscreensaver will refuse to ever unlock the screen. </p>
-<p> This is a design flaw in PAM (there is no way for a client to tell the difference between PAM responding &quot;I have never heard of your module&quot;, and responding, &quot;you typed the wrong password&quot;). As far as I can tell, there is no way for xscreensaver to automatically work around this, or detect the problem in advance, so if you have PAM, make sure it is configured correctly!</p>
-<dt><code>Machine Load</code></dt>
-<dd> Although this program &quot;nices&quot; the subprocesses that it starts, graphics-intensive subprograms can still overload the machine by causing the X server process itself (which is not &quot;niced&quot;) to consume many cycles. Care has been taken in all the modules shipped with xscreensaver to sleep periodically, and not run full tilt, so as not to cause appreciable load. </dd>
-<p> However, if you are running the OpenGL-based screen savers on a machine that does not have a video card with 3D acceleration, they <i>will</i> make your machine slow, despite <code><a href="/docs/linux/man/1-nice/">nice</a></code>(1). </p>
-<p> Your options are: don&#8217;t use the OpenGL display modes; or, collect the spare change hidden under the cushions of your couch, and use it to buy a video card manufactured after 1998. (It doesn&#8217;t even need to be <i>fast</i> 3D hardware: the problem will be fixed if there is any 3D hardware <i>at all.</i>)</p>
-<dt><code>Magic Backdoor Keystrokes</code></dt>
-<dd> The XFree86 X server and the Linux kernel both trap certain magic keystrokes before X11 client programs ever see them. If you care about keeping your screen locked, this is a big problem.</dd>
-<dl>
-<dl>
-<dt><code>Ctrl+Alt+Backspace</code></dt>
-<dd> This keystroke kills the X server, and on some systems, leaves you at a text console. If the user launched X11 manually, that text console will still be logged in. To disable this keystroke globally and permanently, you need to set the <code>DontZap</code> flag in your <i>xorg.conf</i> or <i>XF86Config</i> or <i>XF86Config-4</i> file, depending which is in use on your system. See <code>XF86Config</code>(5) for details.</dd>
-<dt><code>Ctrl-Alt-F1, Ctrl-Alt-F2, etc.</code></dt>
-<dd> These keystrokes will switch to a different virtual console, while leaving the console that X11 is running on locked. If you left a shell logged in on another virtual console, it is unprotected. So don&#8217;t leave yourself logged in on other consoles. You can disable VT switching globally and permanently by setting <code>DontVTSwitch</code> in your <i>xorg.conf</i>, but that might make your system harder to use, since VT switching is an actual useful feature. </dd>
-<p> There is no way to disable VT switching only when the screen is locked. It&#8217;s all or nothing.</p>
-<dt><code>Ctrl-Alt-KP_Multiply</code></dt>
-<dd> This keystroke kills any X11 app that holds a lock, so typing this will kill xscreensaver and unlock the screen. This so-called &quot;feature&quot; showed up in the X server in 2008, and as of 2011, some vendors are shipping it turned on by default. How nice. You can disable it by turning off <code>AllowClosedownGrabs</code> in <i>xorg.conf</i>.</dd>
-<dt><code>Alt-SysRq-F</code></dt>
-<dd> This is the Linux kernel &quot;OOM-killer&quot; keystroke. It shoots down random long-running programs of its choosing, and so might might target and kill xscreensaver, and there&#8217;s no way for xscreensaver to protect itself from that. You can disable it globally with: </dd>
-<pre>
-echo 176 &gt; /proc/sys/kernel/sysrq
-</pre>
-</dl>
-</dl>
-<p> There&#8217;s little that I can do to make the screen locker be secure so long as the kernel and X11 developers are <i>actively</i> working against security like this. The strength of the lock on your front door doesn&#8217;t matter much so long as someone else in the house insists on leaving a key under the welcome mat.</p>
-<dt><code>Dangerous Backdoor Server Extensions</code></dt>
-<dd> Many distros enable by default several X11 server extensions that can be used to bypass grabs, and thus snoop on you while you&#8217;re typing your password. These extensions are nominally for debugging and automation, but they are also security-circumventing keystroke loggers. If your server is configured to load the <code>RECORD, XTRAP</code> or <code>XTEST</code> extensions, you absolutely should disable those, 100% of the time. Look for them in <i>xorg.conf</i> or whatever it is called.</dd></dl>
-<h2>X RESOURCES</h2>
-<p> These are the X resources use by the <i>xscreensaver</i> program. You probably won&#8217;t need to change these manually (that&#8217;s what the <code><a href="/docs/linux/man/1-xscreensaver-demo/">xscreensaver-demo</a></code>(1) program is for).</p>
-<dl>
-<dt><code>timeout</code> (class <code>Time</code>)</dt>
-<dd> The screensaver will activate (blank the screen) after the keyboard and mouse have been idle for this many minutes. Default 10 minutes.</dd>
-<dt><code>cycle</code> (class <code>Time</code>)</dt>
-<dd> After the screensaver has been running for this many minutes, the currently running graphics-hack sub-process will be killed (with <code>SIGTERM</code>), and a new one started. If this is 0, then the graphics hack will never be changed: only one demo will run until the screensaver is deactivated by user activity. Default 10 minutes. </dd>
-<p> The running saver will be restarted every <i>cycle</i> minutes even when <i>mode</i> is <i>one</i>, since some savers tend to converge on a steady state.</p>
-<dt><code>lock</code> (class <code>Boolean</code>)</dt>
-<dd> Enable locking: before the screensaver will turn off, it will require you to type the password of the logged-in user (really, the person who ran xscreensaver), or the root password. (<code>Note:</code> this doesn&#8217;t work if the screensaver is launched by <code><a href="/docs/linux/man/1-xdm/">xdm</a></code>(1) because it can&#8217;t know the user-id of the logged-in user. See the &quot;<i>Using <a href="/docs/linux/man/1-xdm/">XDM</a>(1)</i>&quot; section, below.</dd>
-<dt><code>lockTimeout</code> (class <code>Time</code>)</dt>
-<dd> If locking is enabled, this controls the length of the &quot;grace period&quot; between when the screensaver activates, and when the screen becomes locked. For example, if this is 5, and <i>-timeout</i> is 10, then after 10 minutes, the screen would blank. If there was user activity at 12 minutes, no password would be required to un-blank the screen. But, if there was user activity at 15 minutes or later (that is, <i>-lock-timeout</i> minutes after activation) then a password would be required. The default is 0, meaning that if locking is enabled, then a password will be required as soon as the screen blanks.</dd>
-<dt><code>passwdTimeout</code> (class <code>Time</code>)</dt>
-<dd> If the screen is locked, then this is how many seconds the password dialog box should be left on the screen before giving up (default 30 seconds). This should not be too large: the X server is grabbed for the duration that the password dialog box is up (for security purposes) and leaving the server grabbed for too long can cause problems.</dd>
-<dt><code>dpmsEnabled</code> (class <code>Boolean</code>)</dt>
-<dd> Whether power management is enabled.</dd>
-<dt><code>dpmsStandby</code> (class <code>Time</code>)</dt>
-<dd> If power management is enabled, how long until the monitor goes solid black.</dd>
-<dt><code>dpmsSuspend</code> (class <code>Time</code>)</dt>
-<dd> If power management is enabled, how long until the monitor goes into power-saving mode.</dd>
-<dt><code>dpmsOff</code> (class <code>Time</code>)</dt>
-<dd> If power management is enabled, how long until the monitor powers down completely. Note that these settings will have no effect unless both the X server and the display hardware support power management; not all do. See the <i>Power Management</i> section, below, for more information.</dd>
-<dt><code>dpmsQuickOff</code> (class <code>Boolean</code>)</dt>
-<dd> If <i>mode</i> is <i>blank</i> and this is true, then the screen will be powered down immediately upon blanking, regardless of other power-management settings.</dd>
-<dt><code>visualID</code> (class <code>VisualID</code>)</dt>
-<dd> This is an historical artifacts left over from when 8-bit displays were still common. You should probably ignore this. </dd>
-<p> Specify which X visual to use by default. (Note carefully that this resource is called <code>visualID</code>, not merely <code>visual</code>; if you set the <code>visual</code> resource instead, things will malfunction in obscure ways for obscure reasons.) </p>
-<p> Legal values for the <code>VisualID</code> resource are:</p>
-<dl>
-<dl>
-<dt><code>default</code></dt>
-<dd> Use the screen&#8217;s default visual (the visual of the root window). This is the default.</dd>
-<dt><code>best</code></dt>
-<dd> Use the visual which supports the most colors. Note, however, that the visual with the most colors might be a TrueColor visual, which does not support colormap animation. Some programs have more interesting behavior when run on PseudoColor visuals than on TrueColor.</dd>
-<dt><code>mono</code></dt>
-<dd> Use a monochrome visual, if there is one.</dd>
-<dt><code>gray</code></dt>
-<dd> Use a grayscale or staticgray visual, if there is one and it has more than one plane (that is, it&#8217;s not monochrome).</dd>
-<dt><code>color</code></dt>
-<dd> Use the best of the color visuals, if there are any.</dd>
-<dt><code>GL</code></dt>
-<dd> Use the visual that is best for OpenGL programs. (OpenGL programs have somewhat different requirements than other X programs.)</dd>
-<dt><i>class</i></dt>
-<dd> where <i>class</i> is one of <code>StaticGray</code>, <code>StaticColor</code>, <code>TrueColor</code>, <code>GrayScale</code>, <code>PseudoColor</code>, or <code>DirectColor</code>. Selects the deepest visual of the given class.</dd>
-<dt><i>number</i></dt>
-<dd> where <i>number</i> (decimal or hex) is interpreted as a visual id number, as reported by the <code><a href="/docs/linux/man/1-xdpyinfo/">xdpyinfo</a></code>(1) program; in this way you can have finer control over exactly which visual gets used, for example, to select a shallower one than would otherwise have been chosen. </dd>
-</dl>
-</dl>
-<dl>
-<dd> Note that this option specifies only the <i>default</i> visual that will be used: the visual used may be overridden on a program-by-program basis. See the description of the <code>programs</code> resource, below.</dd></dl>
-<dt><code>installColormap</code> (class <code>Boolean</code>)</dt>
-<dd> On PseudoColor (8-bit) displays, install a private colormap while the screensaver is active, so that the graphics hacks can get as many colors as possible. This is the default. (This only applies when the screen&#8217;s default visual is being used, since non-default visuals get their own colormaps automatically.) This can also be overridden on a per-hack basis: see the discussion of the <code>default-n</code> name in the section about the <code>programs</code> resource. </dd>
-<p> This does nothing if you have a TrueColor (16-bit or deeper) display. (Which, in this century, you do.)</p>
-<dt><code>verbose</code> (class <code>Boolean</code>)</dt>
-<dd> Whether to print diagnostics. Default false.</dd>
-<dt><code>timestamp</code> (class <code>Boolean</code>)</dt>
-<dd> Whether to print the time of day along with any other diagnostic messages. Default true.</dd>
-<dt><code>splash</code> (class <code>Boolean</code>)</dt>
-<dd> Whether to display a splash screen at startup. Default true.</dd>
-<dt><code>splashDuration</code> (class <code>Time</code>)</dt>
-<dd> How long the splash screen should remain visible; default 5 seconds.</dd>
-<dt><code>helpURL</code> (class <code>URL</code>)</dt>
-<dd> The splash screen has a <i>Help</i> button on it. When you press it, it will display the web page indicated here in your web browser.</dd>
-<dt><code>loadURL</code> (class <code>LoadURL</code>)</dt>
-<dd> This is the shell command used to load a URL into your web browser. The default setting will load it into Mozilla/Netscape if it is already running, otherwise, will launch a new browser looking at the <i>helpURL</i>.</dd>
-<dt><code>demoCommand</code> (class <code>DemoCommand</code>)</dt>
-<dd> This is the shell command run when the <i>Demo</i> button on the splash window is pressed. It defaults to <code><a href="/docs/linux/man/1-xscreensaver-demo/">xscreensaver-demo</a></code>(1).</dd>
-<dt><code>prefsCommand</code> (class <code>PrefsCommand</code>)</dt>
-<dd> This is the shell command run when the <i>Prefs</i> button on the splash window is pressed. It defaults to <i>xscreensaver-demo -prefs</i>.</dd>
-<dt><code>newLoginCommand</code> (class <code>NewLoginCommand</code>)</dt>
-<dd> If set, this is the shell command that is run when the &quot;New Login&quot; button is pressed on the unlock dialog box, in order to create a new desktop session without logging out the user who has locked the screen. Typically this will be some variant of <code><a href="/docs/linux/man/1-gdmflexiserver/">gdmflexiserver</a></code>(1), <code>kdmctl</code>(1), <code>lxdm</code>(1) or <code><a href="/docs/linux/man/1-dm-tool/">dm-tool</a></code>(1).</dd>
-<dt><code>nice</code> (class <code>Nice</code>)</dt>
-<dd> The sub-processes created by <i>xscreensaver</i> will be &quot;niced&quot; to this level, so that they are given lower priority than other processes on the system, and don&#8217;t increase the load unnecessarily. The default is 10. (Higher numbers mean lower priority; see <code><a href="/docs/linux/man/1-nice/">nice</a></code>(1) for details.)</dd>
-<dt><code>fade</code> (class <code>Boolean</code>)</dt>
-<dd> If this is true, then when the screensaver activates, the current contents of the screen will fade to black instead of simply winking out. This only works on certain systems. A fade will also be done when switching graphics hacks (when the <i>cycle</i> timer expires). Default: true.</dd>
-<dt><code>unfade</code> (class <code>Boolean</code>)</dt>
-<dd> If this is true, then when the screensaver deactivates, the original contents of the screen will fade in from black instead of appearing immediately. This only works on certain systems, and if <i>fade</i> is true as well. Default false.</dd>
-<dt><code>fadeSeconds</code> (class <code>Time</code>)</dt>
-<dd> If <i>fade</i> is true, this is how long the fade will be in seconds (default 3 seconds).</dd>
-<dt><code>fadeTicks</code> (class <code>Integer</code>)</dt>
-<dd> If <i>fade</i> is true, this is how many times a second the colormap will be changed to effect a fade. Higher numbers yield smoother fades, but may make the fades take longer than the specified <i>fadeSeconds</i> if your server isn&#8217;t fast enough to keep up. Default 20.</dd>
-<dt><code>captureStderr</code> (class <code>Boolean</code>)</dt>
-<dd> Whether <i>xscreensaver</i> should redirect its stdout and stderr streams to the window itself. Since its nature is to take over the screen, you would not normally see error messages generated by xscreensaver or the sub-programs it runs; this resource will cause the output of all relevant programs to be drawn on the screensaver window itself, as well as being written to the controlling terminal of the screensaver driver process. Default true.</dd>
-<dt><code>ignoreUninstalledPrograms</code> (class <code>Boolean</code>)</dt>
-<dd> There may be programs in the list that are not installed on the system, yet are marked as &quot;enabled&quot;. If this preference is true, then such programs will simply be ignored. If false, then a warning will be printed if an attempt is made to run the nonexistent program. Also, the <code><a href="/docs/linux/man/1-xscreensaver-demo/">xscreensaver-demo</a></code>(1) program will suppress the non-existent programs from the list if this is true. Default: false.</dd>
-<dt><code>authWarningSlack</code> (class <code>Integer</code>)</dt>
-<dd> If <i>all</i> failed unlock attempts (incorrect password entered) were made within this period of time, the usual dialog that warns about such attempts after a successful login will be suppressed. The assumption is that incorrect passwords entered within a few seconds of a correct one are user error, rather than hostile action. Default 20 seconds.</dd>
-<dt><code>GetViewPortIsFullOfLies</code> (class <code>Boolean</code>)</dt>
-<dd> Set this to true if the xscreensaver window doesn&#8217;t cover the whole screen. This works around a longstanding XFree86 bug #421. See the xscreensaver FAQ for details.</dd>
-<dt><code>font</code> (class <code>Font</code>)</dt>
-<dd> The font used for the stdout/stderr text, if <code>captureStderr</code> is true. Default <code>*-medium-r-*-140-*-m-*</code> (a 14 point fixed-width font).</dd>
-<dt><code>mode</code> (class <code>Mode</code>)</dt>
-<dd> Controls the behavior of xscreensaver. Legal values are:</dd>
-<dl>
-<dl>
-<dt><code>random</code></dt>
-<dd> When blanking the screen, select a random display mode from among those that are enabled and applicable. This is the default.</dd>
-<dt><code>random-same</code></dt>
-<dd> Like <i>random</i>, but if there are multiple screens, each screen will run the <i>same</i> random display mode, instead of each screen running a different one.</dd>
-<dt><code>one</code></dt>
-<dd> When blanking the screen, only ever use one particular display mode (the one indicated by the <i>selected</i> setting).</dd>
-<dt><code>blank</code></dt>
-<dd> When blanking the screen, just go black: don&#8217;t run any graphics hacks.</dd>
-<dt><code>off</code></dt>
-<dd> Don&#8217;t ever blank the screen, and don&#8217;t ever allow the monitor to power down. </dd>
-</dl>
-</dl>
-<dt><code>selected</code> (class <code>Integer</code>)</dt>
-<dd> When <i>mode</i> is set to <i>one</i>, this is the one, indicated by its index in the <i>programs</i> list. You&#8217;re crazy if you count them and set this number by hand: let <code><a href="/docs/linux/man/1-xscreensaver-demo/">xscreensaver-demo</a></code>(1) do it for you!</dd>
-<dt><code>programs</code> (class <code>Programs</code>)</dt>
-<dd> The graphics hacks which <i>xscreensaver</i> runs when the user is idle. The value of this resource is a multi-line string, one <i>sh</i>-syntax command per line. Each line must contain exactly one command: no semicolons, no ampersands. </dd>
-<p> When the screensaver starts up, one of these is selected (according to the <code>mode</code> setting), and run. After the <i>cycle</i> period expires, it is killed, and another is selected and run. </p>
-<p> If a line begins with a dash (-) then that particular program is disabled: it won&#8217;t be selected at random (though you can still select it explicitly using the <code><a href="/docs/linux/man/1-xscreensaver-demo/">xscreensaver-demo</a></code>(1) program). </p>
-<p> If all programs are disabled, then the screen will just be made blank, as when <i>mode</i> is set to <i>blank</i>. </p>
-<p> To disable a program, you must mark it as disabled with a dash instead of removing it from the list. This is because the system-wide (app-defaults) and per-user (.xscreensaver) settings are merged together, and if a user just <i>deletes</i> an entry from their programs list, but that entry still exists in the system-wide list, then it will come back. However, if the user <i>disables</i> it, then their setting takes precedence. </p>
-<p> If the display has multiple screens, then a different program will be run for each screen. (All screens are blanked and unblanked simultaneously.) </p>
-<p> Note that you must escape the newlines; here is an example of how you might set this in your <i>~/.xscreensaver</i> file: </p>
-<dl>
-<dd>
-<pre>
-programs:  \
-       qix -root                          
-\
-       ico -r -faces -sleep 1 -obj ico    
-\
-       xdaliclock -builtin2 -root         
-\
-       xv -root -rmode 5 image.gif -quit  
-</pre>
-</dd></dl>
-<dl>
-<dd> Make sure your <code>$PATH</code> environment variable is set up correctly <i>before</i> xscreensaver is launched, or it won&#8217;t be able to find the programs listed in the <i>programs</i> resource. </dd>
-<p> To use a program as a screensaver, two things are required: that that program draw on the root window (or be able to be configured to draw on the root window); and that that program understand &quot;virtual root&quot; windows, as used by virtual window managers such as <code>tvtwm</code>(1). (Generally, this is accomplished by just including the <i>&quot;vroot.h&quot;</i> header file in the program&#8217;s source.) </p>
-<p> <code>Visuals:</code> </p>
-<p> Because xscreensaver was created back when dinosaurs roamed the earth, it still contains support for some things you&#8217;ve probably never seen, such as 1-bit monochrome monitors, grayscale monitors, and monitors capable of displaying only 8-bit colormapped images. </p>
-<p> If there are some programs that you want to run only when using a color display, and others that you want to run only when using a monochrome display, you can specify that like this: </p>
-<pre>
-       mono:   mono-program  -root        
-\
-       color:  color-program -root        
-\
-</pre>
-</dl>
-<dl>
-<dd> More generally, you can specify the kind of visual that should be used for the window on which the program will be drawing. For example, if one program works best if it has a colormap, but another works best if it has a 24-bit visual, both can be accommodated: </dd>
-<pre>
-       PseudoColor: cmap-program  -root   
-\
-       TrueColor:   24bit-program -root   
-\
-</pre>
-</dl>
-<dl>
-<dd> In addition to the symbolic visual names described above (in the discussion of the <i>visualID</i> resource) one other visual name is supported in the <i>programs</i> list:</dd>
-<dl>
-<dl>
-<dt><code>default-n</code></dt>
-<dd> This is like <code>default</code>, but also requests the use of the default colormap, instead of a private colormap. (That is, it behaves as if the <i>-no-install</i> command-line option was specified, but only for this particular hack.) This is provided because some third-party programs that draw on the root window (notably: <code><a href="/docs/linux/man/1-xv/">xv</a></code>(1), and <code>xearth</code>(1)) make assumptions about the visual and colormap of the root window: assumptions which xscreensaver can violate. </dd>
-</dl>
-</dl>
-<p> If you specify a particular visual for a program, and that visual does not exist on the screen, then that program will not be chosen to run. This means that on displays with multiple screens of different depths, you can arrange for appropriate hacks to be run on each. For example, if one screen is color and the other is monochrome, hacks that look good in mono can be run on one, and hacks that only look good in color will show up on the other.</dl>
-</dl>
-<p> You shouldn&#8217;t ever need to change the following resources: </p>
-<dl>
-<dt><code>pointerPollTime</code> (class <code>Time</code>)</dt>
-<dd> When server extensions are not in use, this controls how frequently <i>xscreensaver</i> checks to see if the mouse position or buttons have changed. Default 5 seconds.</dd>
-<dt><code>pointerHysteresis</code> (class <code>Integer</code>)</dt>
-<dd> If the mouse moves less than this-many pixels in a second, ignore it (do not consider that to be &quot;activity&quot;). This is so that the screen doesn&#8217;t un-blank (or fail to blank) just because you bumped the desk. Default: 10 pixels.</dd>
-<dt><code>windowCreationTimeout</code> (class <code>Time</code>)</dt>
-<dd> When server extensions are not in use, this controls the delay between when windows are created and when <i>xscreensaver</i> selects events on them. Default 30 seconds.</dd>
-<dt><code>initialDelay</code> (class <code>Time</code>)</dt>
-<dd> When server extensions are not in use, <i>xscreensaver</i> will wait this many seconds before selecting events on existing windows, under the assumption that <i>xscreensaver</i> is started during your login procedure, and the window state may be in flux. Default 0. (This used to default to 30, but that was back in the days when slow machines and X terminals were more common&#8230;)</dd>
-<dt><code>procInterrupts</code> (class <code>Boolean</code>)</dt>
-<dd> This resource controls whether the <code>/proc/interrupts</code> file should be consulted to decide whether the user is idle. This is the default if <i>xscreensaver</i> has been compiled on a system which supports this mechanism (i.e., Linux systems). </dd>
-<p> The benefit to doing this is that <i>xscreensaver</i> can note that the user is active even when the X console is not the active one: if the user is typing in another virtual console, xscreensaver will notice that and will fail to activate. For example, if you&#8217;re playing Quake in VGA-mode, xscreensaver won&#8217;t wake up in the middle of your game and start competing for CPU. </p>
-<p> The drawback to doing this is that perhaps you <i>really do</i> want idleness on the X console to cause the X display to lock, even if there is activity on other virtual consoles. If you want that, then set this option to False. (Or just lock the X console manually.) </p>
-<p> The default value for this resource is True, on systems where it works.</p>
-<dt><code>overlayStderr</code> (class <code>Boolean</code>)</dt>
-<dd> If <code>captureStderr</code> is True, and your server supports &quot;overlay&quot; visuals, then the text will be written into one of the higher layers instead of into the same layer as the running screenhack. Set this to False to disable that (though you shouldn&#8217;t need to).</dd>
-<dt><code>overlayTextForeground</code> (class <code>Foreground</code>)</dt>
-<dd> The foreground color used for the stdout/stderr text, if <code>captureStderr</code> is true. Default: Yellow.</dd>
-<dt><code>overlayTextBackground</code> (class <code>Background</code>)</dt>
-<dd> The background color used for the stdout/stderr text, if <code>captureStderr</code> is true. Default: Black.</dd>
-<dt><code>bourneShell</code> (class <code>BourneShell</code>)</dt>
-<dd> The pathname of the shell that <i>xscreensaver</i> uses to start subprocesses. This must be whatever your local variant of <code>/bin/sh</code> is: in particular, it must not be <code>csh</code>.</dd></dl>
-<h2>ENVIRONMENT</h2>
-<dl>
-<dt><code>DISPLAY</code></dt>
-<dd> to get the default host and display number, and to inform the sub-programs of the screen on which to draw.</dd>
-<dt><code>XSCREENSAVER_WINDOW</code></dt>
-<dd> Passed to sub-programs to indicate the ID of the window on which they should draw. This is necessary on Xinerama/RANDR systems where multiple physical monitors share a single X11 &quot;Screen&quot;.</dd>
-<dt><code>PATH</code></dt>
-<dd> to find the sub-programs to run.</dd>
-<dt><code>HOME</code></dt>
-<dd> for the directory in which to read the <i>.xscreensaver</i> file.</dd>
-<dt><code>XENVIRONMENT</code></dt>
-<dd> to get the name of a resource file that overrides the global resources stored in the RESOURCE_MANAGER property.</dd></dl>
-<h2>UPGRADES</h2>
-<p> The latest version of xscreensaver, an online version of this manual, and a FAQ can always be found at <a rel="nofollow" href="https://www.jwz.org/xscreensaver/">https://www.jwz.org/xscreensaver/</a></p>
-<h2>SEE ALSO</h2>
-<p> <code>X</code>(1), <code>Xsecurity</code>(1), <code><a href="/docs/linux/man/1-xauth/">xauth</a></code>(1), <code><a href="/docs/linux/man/1-xdm/">xdm</a></code>(1), <code>gdm</code>(1), <code><a href="/docs/linux/man/1-xhost/">xhost</a></code>(1), <code><a href="/docs/linux/man/1-xscreensaver-demo/">xscreensaver-demo</a></code>(1), <code><a href="/docs/linux/man/1-xscreensaver-command/">xscreensaver-command</a></code>(1), <code>xscreensaver-gl-helper</code>(1), <code><a href="/docs/linux/man/1-xscreensaver-getimage/">xscreensaver-getimage</a></code>(1), <code><a href="/docs/linux/man/1-xscreensaver-text/">xscreensaver-text</a></code>(1).</p>
-<h2>COPYRIGHT</h2>
-<p> Copyright &#169; 1991-2018 by Jamie Zawinski. Permission to use, copy, modify, distribute, and sell this software and its documentation for any purpose is hereby granted without fee, provided that the above copyright notice appear in all copies and that both that copyright notice and this permission notice appear in supporting documentation. No representations are made about the suitability of this software for any purpose. It is provided &quot;as is&quot; without express or implied warranty.</p>
-<h2>AUTHOR</h2>
-<p> Jamie Zawinski &lt;jwz [at] jwz.org&gt;. Written in late 1991; version 1.0 posted to comp.sources.x on 17-Aug-1992. </p>
-<p> Please let me know if you find any bugs or make any improvements. </p>
-<p> And a huge thank you to the hundreds of people who have contributed, in large ways and small, to the xscreensaver collection over the past two decades! </p>
+<p>xscreensaver – extensible screen saver and screen locking framework</p> <h2>SYNOPSIS</h2>
+<pre><code>xscreensaver [--display host:display.screen] [--verbose] [--version] [--no-splash] [--log filename]</code></pre><h2>DESCRIPTION</h2>
+<p>XScreenSaver waits until the user is idle, and then runs graphics demos chosen at random. It can also lock your screen, and provides configuration and control of display power management.</p>
+<p>XScreenSaver is also available on macOS, iOS and Android.</p> <h2>GETTING STARTED</h2>
+<p>XScreenSaver is a daemon that runs in the background. You configure it with the <b>xscreensaver-settings</b>(1) program.</p>
+<pre>	xscreensaver &amp;
+	xscreensaver-settings
+
+</pre> <h2>HOW IT WORKS</h2>
+<p>When it is time to activate the screensaver, a full-screen black window is created that covers each monitor. A sub-process is launched for each one running a graphics demo, pointed at the appropriate window. Because of this, any program which can draw on a provided window can be used as a screensaver. The various graphics demos are, in fact, just standalone programs that do that.</p>
+<p>When the user becomes active again, the screensaver windows are unmapped, and the running subprocesses are killed.</p>
+<p>The display modes are run at a low process priority, and spend most of their time sleeping/idle by default, so they should not consume significant system resources.</p> <h2>COMMAND-LINE OPTIONS</h2>
+<dl> 
+<dt><b>--display<i> </i><i>host:display.screen</i><i></i></b></dt> 
+<dd>The X display to use. For displays with multiple screens, XScreenSaver will manage all screens on the display simultaneously.</dd> 
+<dt><b>--verbose</b></dt> 
+<dd>Print diagnostics to stderr.</dd> 
+<dt><b>--version<i></i></b></dt> 
+<dd>Print the version number and exit.</dd> 
+<dt><b>--log<i> </i><i>filename</i><i></i></b></dt> 
+<dd>Append all diagnostic output to the given file. This also implies <i>--verbose</i>. Use this when reporting bugs.</dd> 
+<dt><b>--no-splash</b></dt> 
+<dd>Don't display the splash screen at startup.</dd>
+</dl> <h2>POWER MANAGEMENT</h2>
+<p>The <b>xscreensaver-settings</b>(1) program is where you configure if and when your monitor should power off. It saves the settings in your <i>~/.xscreensaver</i> file. Do not use <b><a href="/docs/linux/man/1-xset/">xset</a></b>(1) to manually change the power management settings, that won't work.</p>
+<p>When the monitor is powered down, the display hacks will stop running (though it may take a minute or two for XScreenSaver to notice).</p> <h2>LAPTOP LIDS</h2>
+<p>If your system uses <b><a href="/docs/linux/man/1-systemd/">systemd</a></b>(1) or <b>elogind</b>(8), then closing the lid of your laptop will cause the screen to lock immediately.</p>
+<p>If not, then the screen might not lock until a few seconds <i>after</i> you re-open the lid. Which is less than ideal. So if you do not have <b><a href="/docs/linux/man/1-systemd/">systemd</a></b>(1), you might want to get in the habit of manually locking your screen <i>before</i> closing the lid (<i>xscreensaver-command --lock</i>).</p> <h2>PLAYING VIDEOS</h2>
+<p>Likewise, if you have <b><a href="/docs/linux/man/1-systemd/">systemd</a></b>(1) or <b>elogind</b>(8), then all of the popular video players and web browsers will prevent XScreenSaver from blanking the screen while video is playing.</p>
+<p>Both of these features require that <b>xscreensaver-systemd</b>(6) be able connect to D-Bus.</p> <h2>INSTALLATION</h2>
+<p>Each desktop environment has its own system for launching long-running daemons like XScreenSaver, and since many of them come bundled with their own (buggy, insecure, inferior) screen-locking frameworks, it is also necessary to disable those other frameworks before XScreenSaver can work.</p> <h3>INSTALLING XSCREENSAVER ON GNOME OR UNITY</h3>
+<p>For many years, GNOME included XScreenSaver as-is, and everything just worked. Not any more!</p> <dl> 
+<dt><b>1: Fully uninstall the other screen saver packages:</b></dt> 
+<dd> <pre>	sudo apt remove gnome-screensaver
+	sudo apt remove mate-screensaver
+	sudo apt remove cinnamon-screensaver
+	sudo apt remove light-locker
+or
+	sudo rpm -e gnome-screensaver
+	sudo rpm -e mate-screensaver
+	sudo rpm -e cinnamon-screensaver
+	sudo rpm -e light-locker
+
+    </pre> Be careful that it doesn't try to uninstall all of GNOME.</dd> 
+<dt><b>2: Turn off GNOME's built-in blanking.</b></dt> 
+<dd>Set all of the following settings to &quot;<i>Never</i>&quot; or &quot;<i>Off</i>&quot;, as these are all controlled by <b>xscreensaver-settings</b>(1) now: <p>&quot;<i>Settings / Privacy / Screen Lock / Blank Screen Delay</i>&quot; <br/> &quot;<i>Settings / Privacy / Screen Lock / Automatic Screen Lock</i>&quot; <br/> &quot;<i>Settings / Power / Blank Screen</i>&quot; <br/> &quot;<i>Settings / Power / Automatic Suspend</i>&quot;</p> </dd> 
+<dt><b>3: Launch XScreenSaver at login.</b></dt> 
+<dd>Launch &quot;<i>Tweaks</i>&quot;, select &quot;<i>Startup Applications</i>&quot;, click the plus sign, and select &quot;<i>XScreenSaver</i>&quot; (not &quot;<i>XScreenSaver Settings</i>&quot;) from the (very long) menu. <p>Or, see the &quot;<i>LAUNCHING XSCREENSAVER FROM SYSTEMD</i>&quot; section below. That works too.</p> </dd> 
+<dt><b>4: Make GNOME's &quot;Lock&quot; icon use XScreenSaver.</b></dt> 
+<dd>This used to work, but no longer does with GNOME 3.38. If you figure it out, let me know! This still works for Cinnamon 4.8 and MATE 1.24: <pre>	sudo ln -sf /usr/bin/xscreensaver-command \
+	       /usr/bin/gnome-screensaver-command
+	sudo ln -sf /usr/bin/xscreensaver-command \
+	    /usr/bin/cinnamon-screensaver-command
+	sudo ln -sf /usr/bin/xscreensaver-command \
+	        /usr/bin/mate-screensaver-command
+	sudo ln -sf /usr/bin/xscreensaver-command \
+	       /usr/bin/xfce4-screensaver-command
+	sudo ln -sf /usr/bin/xscreensaver-command \
+	            /usr/bin/light-locker-command
+
+    </pre> This change will get blown away when you upgrade.</dd>
+</dl> <h3>INSTALLING XSCREENSAVER ON KDE</h3>
+<p>Like GNOME, KDE also decided to re-invent the wheel. To replace the KDE screen saver with XScreenSaver, do the following:</p> <dl> 
+<dt><b>1: Turn off KDE's built-in blanking.</b></dt> 
+<dd>In <i>System Settings</i>, un-check the following items, as these are controlled by <b>xscreensaver-settings</b>(1) now: <p>&quot;<i>Workspace Behavior / Screen Locking / Lock automatically</i>&quot; <br/> &quot;<i>Workspace Behavior / Screen Locking / After waking from sleep</i>&quot; <br/> &quot;<i>Workspace Behavior / Screen Locking / Keyboard shortcut</i>&quot; <br/> &quot;<i>Hardware / Power Management / Screen Energy Saving</i>&quot; <br/> &quot;<i>Hardware / Power Management / Suspend session</i>&quot; <br/> &quot;<i>Hardware / Power Management / Laptop lid closed&quot; = Do Nothing</i></p> <p>If there are multiple tabs, you may need to change these settings on all three of them: &quot;On AC power&quot;, &quot;Battery&quot; and &quot;Low Battery&quot;.</p> </dd> 
+<dt><b>2: Launch XScreenSaver at login.</b></dt> 
+<dd>Copy the file <i>/usr/share/applications/xscreensaver.desktop</i> into the directory <i>~/.config/autostart/</i></dd> 
+<dt><b>3: Make KDE's &quot;Lock&quot; icon use XScreenSaver.</b></dt> 
+<dd>Find the &quot;<i>kscreenlocker_greet</i>&quot; program. It might be in &quot;<i>/usr/lib/*/libexec/</i>&quot;, or it might be somewhere else. Delete that file and replace it with a file containing these two lines. Make it executable (chmod a+x). <pre>	#!/bin/sh
+	xscreensaver-command --lock &amp;
+
+    </pre> This change will get blown away when you upgrade.</dd> 
+<dt><b>4: Turn off KDE's built-in locking on suspend, even harder.</b></dt> 
+<dd>Even after disabling KDE's screen locking, above, it is <i>possible</i> that KDE will still use its built-in locker when you close your laptop's lid. If that is happening, double-check the settings above, but if those are correct, try the following. First, ensure you are running KDE 5.21 or newer. Next, enable <i>&quot;systemd user sessions&quot;</i> for KDE so that you can edit the parameters for <i>ksmserver:</i> <pre>	kwriteconfig5 --file startkderc --group General \
+	  --key systemdBoot true
+
+    </pre> Log out and back in. <p>Next, edit the <i>plasma-ksmserver</i> service to change how <i>ksmserver</i> is launched:</p> <pre>	systemctl edit --user plasma-ksmserver.service
+
+    </pre> Replace the contents of the file that lets you edit with this: <pre>	[Service]
+	ExecStart=
+	ExecStart=/usr/bin/ksmserver --no-lockscreen
+
+    </pre> Then log out and back in <i>again</i>.</dd>
+</dl> <h3>LAUNCHING XSCREENSAVER FROM LXDE</h3>
+<p>Add the line <i>@xscreensaver</i> to <i>/etc/xdg/lxsession/LXDE/autostart</i> or <i>/etc/xdg/lxsession/LXDE-pi/autostart</i>.</p> <h3>LAUNCHING XSCREENSAVER FROM SYSTEMD</h3>
+<p>If you are not using GNOME, KDE or LXDE, the way to launch XScreenSaver at login is probably <b><a href="/docs/linux/man/1-systemd/">systemd</a></b>(1).</p>
+<p>Copy the file <i>/usr/share/xscreensaver/xscreensaver.service</i> into the directory <i>~/.config/systemd/user/</i>. Create that directory first if it doesn't exist. Then enable it with:</p>
+<pre>	systemctl --user enable xscreensaver
+
+</pre> <h3>LAUNCHING XSCREENAVER FROM UPSTART</h3>
+<p>If you are not using GNOME, KDE or LXDE, and your system uses <b>upstart</b>(7) instead of <b><a href="/docs/linux/man/1-systemd/">systemd</a></b>(1), launch the <i>&quot;Startup Applications&quot;</i> applet, click <i>&quot;Add&quot;</i>, and enter these lines:</p>
+<pre>	Name: XScreenSaver
+	Command: xscreensaver
+	Comment: XScreenSaver
+
+</pre> <h3>LAPTOP LIDS WITHOUT SYSTEMD</h3>
+<p>BSD systems or other systems without <b><a href="/docs/linux/man/1-systemd/">systemd</a></b>(1) or <b>elogind</b>(8) might have luck by adding &quot;<i>xscreensaver-command --suspend</i>&quot; to some appropriate spot in <i>/etc/acpi/events/anything</i> or in <i>/etc/acpi/handler.sh</i>, if those files exist.</p> <h3>LAUNCHING XSCREENSAVER FROM GDM</h3>
+<p>You can run <i>xscreensaver</i> from your <b>gdm</b>(1) session, so that the screensaver will run even when nobody is logged in on the console. To do this, run <b>gdmconfig</b>(1).</p>
+<p>On the <i>General</i> page set the <i>Local Greeter</i> to <i>Standard Greeter</i>.</p>
+<p>On the <i>Background</i> page, type the command <i>&quot;xscreensaver --no-splash&quot;</i> into the <i>Background Program</i> field. That will cause gdm to run XScreenSaver while nobody is logged in, and kill it as soon as someone does log in. (The user will then be responsible for starting XScreenSaver on their own, if they want.)</p>
+<p>If that doesn't work, you can edit the config file directly. Edit <i>/etc/X11/gdm/gdm.conf</i> to include:</p>
+<pre>	Greeter=/usr/bin/gdmlogin
+	BackgroundProgram=xscreensaver --no-splash
+	RunBackgroundProgramAlways=true
+
+</pre><p>In this situation, the <i>xscreensaver</i> process will be running as user <i>gdm</i>. You can configure the settings for this nobody-logged-in state (timeouts, DPMS, etc.) by editing the <i>~gdm/.xscreensaver</i> file.</p><p>If you get &quot;connection refused&quot; errors when running <i>xscreensaver</i> from <i>gdm</i>, then this probably means that you are having <b><a href="/docs/linux/man/1-xauth/">xauth</a></b>(1) problems. For information on the X server's access control mechanisms, see the man pages for <b>X</b>(1), <b>Xsecurity</b>(1), <b><a href="/docs/linux/man/1-xauth/">xauth</a></b>(1), and <b><a href="/docs/linux/man/1-xhost/">xhost</a></b>(1).</p>
+<p>There might be a way to accomplish this with other display managers. It's a mystery!</p> <h2>THE WAYLAND PROBLEM</h2>
+<p>Wayland is a completely different window system that is intended to replace X11. After 14+ years of trying, some Linux distros have finally begun enabling it by default. Most deployments of it also include XWayland, which is a compatibility layer that allows <i>some</i> X11 programs to continue to work within a Wayland environment.</p>
+<p>Unfortunately, XScreenSaver is not one of those programs.</p>
+<p>If your system is running XWayland, XScreenSaver will malfunction in two ways:</p> <dl> 
+<dt><b>1:</b> It will be unable to detect user activity in non-X11 programs.</dt> 
+<dd> <p>This means that while a native Wayland program is selected, XScreenSaver will think that you are idle, and may blank the screen prematurely.</p> </dd> 
+<dt><b>2:</b> It will be unable to lock the screen.</dt> 
+<dd> <p>This is because X11 grabs don't work properly under XWayland, so there is no way for XScreenSaver to prevent the user from switching away from the screen locker to another application.</p> </dd>
+</dl> <p>In short, for XScreenSaver to work properly, you will need to switch off Wayland and use the X Window System like in the &quot;good old days&quot;.</p> <h3>TO DISABLE WAYLAND UNDER GNOME</h3>
+<p>The login screen should have a gear-icon menu that lets you change the session type from &quot;GNOME&quot; (the Wayland session) to &quot;GNOME on Xorg&quot; (the X11 session).</p>
+<p>Alternately, edit <i>/etc/gdm/custom.conf</i> and make sure it includes this line:</p>
+<pre>	WaylandEnable=false</pre> <h3>TO DISABLE WAYLAND UNDER KDE</h3>
+<p>The login screen should have a menu that lets you change the session type to &quot;Plasma (X11)&quot;.</p>
+<p>Alternately, edit <i>/etc/sddm.conf</i> and change the <i>SessionDir</i> line under the <i>[Wayland]</i> section to say:</p>
+<pre>	SessionDir=/dev/null</pre> <h2>SECURITY CONCERNS</h2>
+<p>XScreenSaver has a decades-long track record of securely locking your screen. However, there are many things that can go wrong. X11 is a very old system, and has a number of design flaws that make it susceptible to foot-shooting.</p> <h3>MAGIC BACKDOOR KEYSTROKES</h3>
+<p>The Xorg and XFree86 X servers, as well as the Linux kernel, both trap certain magic keystrokes before X11 client programs ever see them. If you care about keeping your screen locked, this is a big problem.</p>
+<dl> 
+<dt><b>Ctrl+Alt+Backspace</b></dt> 
+<dd>This keystroke kills the X server, and on some systems, leaves you at a text console. If the user launched X11 manually, that text console will still be logged in. To disable this keystroke globally and permanently, you need to set the <b>DontZap</b> flag in your <b><a href="/docs/linux/man/5-xorg-conf/">xorg.conf</a></b>(5) or <b>XF86Config</b>(5) file.</dd> 
+<dt><b>Ctrl-Alt-F1, Ctrl-Alt-F2, etc.</b></dt> 
+<dd>These keystrokes will switch to a different virtual console, while leaving the console that X11 is running on locked. If you left a shell logged in on another virtual console, it is unprotected. So don't leave yourself logged in on other consoles. You can disable VT switching globally and permanently by setting <b>DontVTSwitch</b> in your <b><a href="/docs/linux/man/5-xorg-conf/">xorg.conf</a></b>(5), but that might make your system harder to use, since VT switching is an actual useful feature. <p>There is no way to disable VT switching only when the screen is locked. It's all or nothing.</p> </dd> 
+<dt><b>Ctrl-Alt-KP_Multiply</b></dt> 
+<dd>This keystroke kills any X11 app that holds a lock, so typing this will kill XScreenSaver and unlock the screen. You can disable it by turning off <b>AllowClosedownGrabs</b> in <b><a href="/docs/linux/man/5-xorg-conf/">xorg.conf</a></b>(5).</dd> 
+<dt><b>Alt-SysRq-F</b></dt> 
+<dd>This is the Linux kernel &quot;OOM-killer&quot; keystroke. It shoots down random long-running programs of its choosing, and so might target and kill XScreenSaver. You can disable this keystroke globally with: <pre>	echo 176 &gt; /proc/sys/kernel/sysrq
+
+    </pre> There's little that I can do to make the screen locker be secure so long as the kernel and X11 developers are <i>actively</i> working against security like this. The strength of the lock on your front door doesn't matter much so long as someone else in the house insists on leaving a key under the welcome mat.</dd>
+</dl> <h3>THE OOM-KILLER</h3>
+<p>Even if you have disabled the <b>Alt-SysRq-F</b> OOM-killer keystroke, the OOM-killer might still decide to assassinate XScreenSaver at random, which will unlock your screen. If the <b>xscreensaver-auth</b>(6) program is installed setuid, it attempts to tell the OOM-killer to leave the XScreenSaver daemon alone, but that may or may not work.</p>
+<p>You would think that the OOM-killer would pick the process using the most memory, but most of the time it seems to pick the process that would be most comically inconvenient, such as your screen locker, or <b><a href="/docs/linux/man/8-crond/">crond</a></b>(8). You can disable the OOM-killer entirely with:</p>
+<pre>	echo 2 &gt; /proc/sys/vm/overcommit_memory
+	echo vm.overcommit_memory = 2 &gt;&gt; /etc/sysctl.conf
+
+</pre><p>In addition to the kernel's OOM-killer, <b><a href="/docs/linux/man/1-systemd/">systemd</a></b>(1) has its own. The included <i>xscreensaver.service</i> file attempts to evade it, but you may want to just turn it off anyway:</p><pre>	sudo systemctl disable --now systemd-oomd
+	sudo systemctl mask systemd-oomd
+
+</pre> <h3>X SERVER ACCESS IS GAME OVER</h3>
+<p>X11's security model is all-or-nothing. If a program can connect to your X server at all, either locally or over the network, it can log all of your keystrokes, simulate keystrokes, launch arbitrary programs, and change the settings of other programs. Assume that anything that can connect to your X server can execute arbitrary code as the logged-in user. See <b>Xsecurity</b>(1) and <b><a href="/docs/linux/man/1-xauth/">xauth</a></b>(1).</p> <h3>PAM PASSWORDS</h3>
+<p>If your system uses PAM (Pluggable Authentication Modules), then PAM must be configured for XScreenSaver. If it is not, then you <i>might</i> be in a situation where you can't unlock. Probably the file you need is <i>/etc/pam.d/xscreensaver</i>.</p> <h3>DON'T LOG IN AS ROOT</h3>
+<p>Never log in as root. Log in as a normal user and use <b><a href="/docs/linux/man/1-sudo/">sudo</a></b>(1) as necessary. If you are logged in as root, XScreenSaver will not lock your screen or run display modes, for numerous good and proper reasons.</p> <h2>MULTI-USER OR SITE-WIDE CONFIGURATION</h2>
+<p>For a single user, the proper way to configure XScreenSaver is to simply run the <b>xscreensaver-settings</b>(1) program, and change the settings through the GUI. Changes are written to the <i>~/.xscreensaver</i> file.</p>
+<p>If you want to set the system-wide defaults, then make your edits to <i>/etc/X11/app-defaults/XScreenSaver</i> instead. The two files have similar (but not identical) syntax.</p>
+<p>You can also make changes via the X Resource Database and <b><a href="/docs/linux/man/1-xrdb/">xrdb</a></b>(1), but that can be very confusing and is not really recommended.</p>
+<p>Options in <i>~/.xscreensaver</i> override any settings in the resource database or app-defaults file.</p>
+<p>If you change a setting in the <i>.xscreensaver</i> file while XScreenSaver is already running, it will notice this, and reload the file as needed. But if you change a setting in the X Resource Database, you will need to restart XScreenSaver for those changes to take effect:</p>
+<pre>	xrdb &lt; ~/.Xdefaults
+	xscreensaver-command --restart
+
+</pre> <h2>X RESOURCES</h2>
+<p>These are the X resources use by XScreenSaver program. You probably won't need to change these manually: that's what the <b>xscreensaver-settings</b>(1) program is for.</p>
+<dl> 
+<dt><b>timeout<i> (class </i><b>Time</b><i>)</i></b></dt> 
+<dd>The screensaver will activate (blank the screen) after the keyboard and mouse have been idle for this many minutes. Default 10 minutes.</dd> 
+<dt><b>cycle<i> (class </i><b>Time</b><i>)</i></b></dt> 
+<dd>After the screensaver has been running for this many minutes, the currently running graphics-hack sub-process will be killed (with <b>SIGTERM</b>), and a new one started. If this is 0, then the graphics hack will never be changed: only one demo will run until the screensaver is deactivated by user activity. Default 10 minutes. <p>If there are multiple screens, the savers are staggered slightly so that while they all change every <i>cycle</i> minutes, they don't all change at the same time.</p> </dd> 
+<dt><b>lock<i> (class </i><b>Boolean</b><i>)</i></b></dt> 
+<dd>Enable locking: before the screensaver will turn off, it will require you to type the password of the logged-in user.</dd> 
+<dt><b>lockTimeout<i> (class </i><b>Time</b><i>)</i></b></dt> 
+<dd>If locking is enabled, this controls the length of the &quot;grace period&quot; between when the screensaver activates, and when the screen becomes locked. For example, if this is 5, and <i>timeout</i> is 10, then after 10 minutes, the screen would blank. If there was user activity at 12 minutes, no password would be required to un-blank the screen. But, if there was user activity at 15 minutes or later (that is, <i>lockTimeout</i> minutes after activation) then a password would be required. The default is 0, meaning that if locking is enabled, then a password will be required as soon as the screen blanks.</dd> 
+<dt><b>passwdTimeout<i> (class </i><b>Time</b><i>)</i></b></dt> 
+<dd>If the screen is locked, then this is how many seconds the password dialog box should be left on the screen before giving up (default 30 seconds). A few seconds are added each time you type a character.</dd> 
+<dt><b>dpmsEnabled<i> (class </i><b>Boolean</b><i>)</i></b></dt> 
+<dd>Whether power management is enabled.</dd> 
+<dt><b>dpmsStandby<i> (class </i><b>Time</b><i>)</i></b></dt> 
+<dd>If power management is enabled, how long until the monitor goes solid black.</dd> 
+<dt><b>dpmsSuspend<i> (class </i><b>Time</b><i>)</i></b></dt> 
+<dd>If power management is enabled, how long until the monitor goes into power-saving mode.</dd> 
+<dt><b>dpmsOff<i> (class </i><b>Time</b><i>)</i></b></dt> 
+<dd>If power management is enabled, how long until the monitor powers down completely. Note that these settings will have no effect unless both the X server and the display hardware support power management; not all do. See the <i>Power Management</i> section, below, for more information.</dd> 
+<dt><b>dpmsQuickOff<i> (class </i><b>Boolean</b><i>)</i></b></dt> 
+<dd>If <i>mode</i> is <i>blank</i> and this is true, then the screen will be powered down immediately upon blanking, regardless of other power-management settings.</dd> 
+<dt><b>verbose<i> (class </i><b>Boolean</b><i>)</i></b></dt> 
+<dd>Whether to print diagnostics. Default false.</dd> 
+<dt><b>splash<i> (class </i><b>Boolean</b><i>)</i></b></dt> 
+<dd>Whether to display a splash screen at startup. Default true.</dd> 
+<dt><b>splashDuration<i> (class </i><b>Time</b><i>)</i></b></dt> 
+<dd>How long the splash screen should remain visible; default 5 seconds.</dd> 
+<dt><b>helpURL<i> (class </i><b>URL</b><i>)</i></b></dt> 
+<dd>The splash screen has a <i>Help</i> button on it. When you press it, it will display the web page indicated here in your web browser.</dd> 
+<dt><b>loadURL<i> (class </i><b>LoadURL</b><i>)</i></b></dt> 
+<dd>This is the shell command used to load a URL into your web browser.</dd> 
+<dt><b>demoCommand<i> (class </i><b>DemoCommand</b><i>)</i></b></dt> 
+<dd>This is the shell command run when the <i>Demo</i> button on the splash window is pressed. It defaults to <b>xscreensaver-settings</b>(1).</dd> 
+<dt><b>newLoginCommand<i> (class </i><b>NewLoginCommand</b><i>)</i></b></dt> 
+<dd>If set, this is the shell command that is run when the &quot;New Login&quot; button is pressed on the unlock dialog box, in order to create a new desktop session without logging out the user who has locked the screen. Typically this will be some variant of <b><a href="/docs/linux/man/1-gdmflexiserver/">gdmflexiserver</a></b>(1), <b>kdmctl</b>(1), <b>lxdm</b>(1) or <b><a href="/docs/linux/man/1-dm-tool/">dm-tool</a></b>(1).</dd> 
+<dt><b>nice<i> (class </i><b>Nice</b><i>)</i></b></dt> 
+<dd>The sub-processes launched by XScreenSaver will be &quot;niced&quot; to this level, so that they are given lower priority than other processes on the system, and don't increase the load unnecessarily. The default is 10. (Higher numbers mean lower priority; see <b><a href="/docs/linux/man/1-nice/">nice</a></b>(1) for details.)</dd> 
+<dt><b>fade<i> (class </i><b>Boolean</b><i>)</i></b></dt> 
+<dd>If this is true, then when the screensaver activates, the desktop will fade to black instead of simply winking out. Default: true.</dd> 
+<dt><b>unfade<i> (class </i><b>Boolean</b><i>)</i></b></dt> 
+<dd>If this is true, then when the screensaver deactivates, desktop will fade back ininstead of appearing immediately. This is only done if <i>fade</i> is true as well. Default: true.</dd> 
+<dt><b>fadeSeconds<i> (class </i><b>Time</b><i>)</i></b></dt> 
+<dd>If <i>fade</i> is true, this is how long the fade will be in seconds. Default 3 seconds.</dd> 
+<dt><b>ignoreUninstalledPrograms<i> (class </i><b>Boolean</b><i>)</i></b></dt> 
+<dd>There may be programs in the list that are not installed on the system, yet are marked as &quot;enabled&quot;. If this preference is true, then such programs will simply be ignored. If false, then a warning will be printed if an attempt is made to run the nonexistent program. Also, the <b>xscreensaver-settings</b>(1) program will suppress the non-existent programs from the list if this is true. Default: false.</dd> 
+<dt><b>authWarningSlack<i> (class </i><b>Integer</b><i>)</i></b></dt> 
+<dd>After you successfully unlock the screen, a dialog may pop up informing you of previous failed login attempts. If all of those login attemps were within this amount of time, they are ignored. The assumption is that incorrect passwords entered within a few seconds of a correct one are user error, rather than hostile action. Default 20 seconds.</dd> 
+<dt><b>mode<i> (class </i><b>Mode</b><i>)</i></b></dt> 
+<dd>Controls the screen-saving behavior. Valid values are:</dd>
+</dl> <dl> 
+<dt><b>random</b></dt> 
+<dd>When blanking the screen, select a random display mode from among those that are enabled and applicable. This is the default.</dd> 
+<dt><b>random-same</b></dt> 
+<dd>Like <i>random</i>, but if there are multiple screens, each screen will run the <i>same</i> random display mode, instead of each screen running a different one.</dd> 
+<dt><b>one</b></dt> 
+<dd>When blanking the screen, only ever use one particular display mode (the one indicated by the <i>selected</i> setting).</dd> 
+<dt><b>blank</b></dt> 
+<dd>When blanking the screen, just go black: don't run any graphics hacks.</dd> 
+<dt><b>off</b></dt> 
+<dd>Don't ever blank the screen, and don't ever allow the monitor to power down.</dd>
+</dl> <dl> 
+<dt><b>selected<i> (class </i><b>Integer</b><i>)</i></b></dt> 
+<dd>When <i>mode</i> is set to <i>one</i>, this is the one, indicated by its index in the <i>programs</i> list. You're crazy if you count them and set this number by hand: let <b>xscreensaver-settings</b>(1) do it for you!</dd> 
+<dt><b>programs<i> (class </i><b>Programs</b><i>)</i></b></dt> 
+<dd>The graphics hacks which XScreenSaver runs when the user is idle. The value of this resource is a multi-line string, one <i>sh</i>-syntax command per line. Each line must contain exactly one command: no semicolons, no ampersands. <p>When the screensaver starts up, one of these is selected (according to the <b>mode</b> setting), and run. After the <i>cycle</i> period expires, it is killed, and another is selected and run.</p> <p>If a line begins with a dash (-) then that particular program is disabled: it won't be selected at random (though you can still select it explicitly using the <b>xscreensaver-settings</b>(1) program).</p> <p>If all programs are disabled, then the screen will just be made blank, as when <i>mode</i> is set to <i>blank</i>.</p> <p>To disable a program, you must mark it as disabled with a dash instead of removing it from the list. This is because the system-wide (app-defaults) and per-user (.xscreensaver) settings are merged together, and if a user just <i>deletes</i> an entry from their programs list, but that entry still exists in the system-wide list, then it will come back. However, if the user <i>disables</i> it, then their setting takes precedence.</p> <p>The default XScreenSaver hacks directory (typically <i>/usr/libexec/xscreensaver/</i>) is prepended to <b>$PATH</b> before searching for these programs.</p> <p>To use a program as a screensaver, it must be able to render onto the window provided to it in the <b>$XSCREENSAVER_WINDOW</b> environment variable. If it creates and maps its own window instead, it won't work. It must render onto the provided window.</p> <p><b>Visuals:</b></p> <p>Because XScreenSaver was created back when dinosaurs roamed the earth, it still contains support for some things you've probably never seen, such as 1-bit monochrome monitors, grayscale monitors, and monitors capable of displaying only 8-bit colormapped images.</p> <p>If there are some programs that you want to run only when using a color display, and others that you want to run only when using a monochrome display, you can specify that like this:</p> <pre>	mono:   mono-program  -root        \n\
+	color:  color-program -root        \n\
+
+    </pre> More generally, you can specify the kind of visual that should be used for the window on which the program will be drawing. For example, if one program works best if it has a colormap, but another works best if it has a 24-bit visual, both can be accommodated: <pre>	PseudoColor: cmap-program  -root   \n\
+	TrueColor:   24bit-program -root   \n\
+
+    </pre> In addition to the symbolic visual names described above (in the discussion of the <i>visualID</i> resource) one other visual name is supported in the <i>programs</i> list:</dd>
+</dl> <dl> 
+<dt><b>default-n</b></dt> 
+<dd>This is like <b>default</b>, but also requests the use of the default colormap, instead of a private colormap.</dd>
+</dl> <p>If you specify a particular visual for a program, and that visual does not exist on the screen, then that program will not be chosen to run. This means that on displays with multiple screens of different depths, you can arrange for appropriate hacks to be run on each. For example, if one screen is color and the other is monochrome, hacks that look good in mono can be run on one, and hacks that only look good in color will show up on the other. <br/>
+</p>
+<dl> 
+<dt><b>visualID<b> (class </b><b>VisualID</b><b>)</b></b></dt> 
+<dd>This is an historical artifact left over from when 8-bit displays were still common. You should probably ignore this. <p>Specify which X visual to use by default. (Note carefully that this resource is called <b>visualID</b>, not merely <b>visual</b>; if you set the <b>visual</b> resource instead, things will malfunction in obscure ways for obscure reasons.)</p> <p>Valid values for the <b>VisualID</b> resource are:</p> </dd>
+</dl> <dl> 
+<dt><b>default</b></dt> 
+<dd>Use the screen's default visual (the visual of the root window). This is the default.</dd> 
+<dt><b>best</b></dt> 
+<dd>Use the visual which supports the most colors. Note, however, that the visual with the most colors might be a TrueColor visual, which does not support colormap animation. Some programs have more interesting behavior when run on PseudoColor visuals than on TrueColor.</dd> 
+<dt><b>mono</b></dt> 
+<dd>Use a monochrome visual, if there is one.</dd> 
+<dt><b>gray</b></dt> 
+<dd>Use a grayscale or staticgray visual, if there is one and it has more than one plane (that is, it's not monochrome).</dd> 
+<dt><b>color</b></dt> 
+<dd>Use the best of the color visuals, if there are any.</dd> 
+<dt><b>GL</b></dt> 
+<dd>Use the visual that is best for OpenGL programs. (OpenGL programs have somewhat different requirements than other X programs.)</dd> 
+<dt><i>class</i></dt> 
+<dd>where <i>class</i> is one of <b>StaticGray</b>, <b>StaticColor</b>, <b>TrueColor</b>, <b>GrayScale</b>, <b>PseudoColor</b>, or <b>DirectColor</b>. Selects the deepest visual of the given class.</dd> 
+<dt><i>N</i></dt> 
+<dd>where <i>number</i> (decimal or hex) is interpreted as a visual id number, as reported by the <b><a href="/docs/linux/man/1-xdpyinfo/">xdpyinfo</a></b>(1) program; in this way you can have finer control over exactly which visual gets used, for example, to select a shallower one than would otherwise have been chosen.</dd>
+</dl> <p>Note that this option specifies only the <i>default</i> visual that will be used: the visual used may be overridden on a program-by-program basis. See the description of the <b>programs</b> resource, above.</p> <dl> 
+<dt><b>installColormap<b> (class </b><b>Boolean</b><b>)</b></b></dt> 
+<dd>This is an historical artifact left over from when 8-bit displays were still common. On PseudoColor (8-bit) displays, install a private colormap while the screensaver is active, so that the graphics hacks can get as many colors as possible. This is the default. (This only applies when the screen's default visual is being used, since non-default visuals get their own colormaps automatically.) This can also be overridden on a per-hack basis: see the discussion of the <b>default-n</b> name in the section about the <b>programs</b> resource. <p>This does nothing if you have a TrueColor (16-bit or deeper) display. (Which, in this century, you do.)</p> </dd> 
+<dt><b>pointerHysteresis<b> (class </b><b>Integer</b><b>)</b></b></dt> 
+<dd>If the mouse moves less than this-many pixels in a second, ignore it (do not consider that to be &quot;activity&quot;). This is so that the screen doesn't un-blank (or fail to blank) just because you bumped the desk. Default: 10 pixels. <p>A single pixel of motion will still cause the monitor to power back on, but not un-blank. This is because the X11 server itself unfortunately handles power-management-related activity detection rather than XScreenSaver.</p> </dd>
+</dl> <h2>BUGS</h2>
+<p>https://www.jwz.org/xscreensaver/bugs.html explains how to write the most useful bug reports. If you find a bug, please let me know!</p> <h2>ENVIRONMENT</h2>
+<dl> 
+<dt><b>DISPLAY</b></dt> 
+<dd>to get the default host and display number, and to inform the sub-programs of the screen on which to draw.</dd> 
+<dt><b>XSCREENSAVER_WINDOW</b></dt> 
+<dd>Passed to sub-programs to indicate the ID of the window on which they should draw.</dd> 
+<dt><b>PATH</b></dt> 
+<dd>to find the sub-programs to run, including the display modes.</dd> 
+<dt><b>HOME</b></dt> 
+<dd>for the directory in which to read the <i>.xscreensaver</i> file.</dd> 
+<dt><b>XENVIRONMENT</b></dt> 
+<dd>to get the name of a resource file that overrides the global resources stored in the RESOURCE_MANAGER property.</dd>
+</dl> <h2>UPGRADES</h2>
+<p>The latest version of XScreenSaver, an online version of this manual, and a FAQ can always be found at https://www.jwz.org/xscreensaver/</p> <h2>SEE ALSO</h2>
+<p><b>X</b>(1), <b>Xsecurity</b>(1), <b><a href="/docs/linux/man/1-xauth/">xauth</a></b>(1), <b><a href="/docs/linux/man/1-xdm/">xdm</a></b>(1), <b>gdm</b>(1), <b><a href="/docs/linux/man/1-xhost/">xhost</a></b>(1), <b><a href="/docs/linux/man/1-systemd/">systemd</a></b>(1), <b>elogind</b>(8), <b>xscreensaver-settings</b>(1), <b><a href="/docs/linux/man/1-xscreensaver-command/">xscreensaver-command</a></b>(1), <b>xscreensaver-systemd</b>(6), <b>xscreensaver-gl-helper</b>(6), <b>xscreensaver-getimage</b>(6), <b>xscreensaver-text</b>(6).</p> <h2>COPYRIGHT</h2>
+<p>Copyright © 1991-2022 by Jamie Zawinski. Permission to use, copy, modify, distribute, and sell this software and its documentation for any purpose is hereby granted without fee, provided that the above copyright notice appear in all copies and that both that copyright notice and this permission notice appear in supporting documentation. No representations are made about the suitability of this software for any purpose. It is provided &quot;as is&quot; without express or implied warranty.</p> <h2>AUTHOR</h2>
+<p>Jamie Zawinski &lt;jwz@jwz.org&gt;</p>
+<p>Please let me know if you find any bugs or make any improvements.</p>
+<p>And a huge thank you to the hundreds of people who have contributed, in large ways and small, to the XScreenSaver collection over the past three decades!</p>
