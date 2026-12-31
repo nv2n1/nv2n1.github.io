@@ -1,10 +1,9 @@
-# bulk-534.state - 182 changed (182 updated, 0 added, 22473 lines)
+# bulk-534.state - 181 changed (181 updated, 0 added, 21005 lines)
 8:cache_repair
 8:cache_restore
 8:cache_writeback
 8:callback
 8:certmonger
-8:certmonger-dogtag-ipa-renew-agent-submit
 8:certmonger-dogtag-submit
 8:certmonger-ipa-submit
 8:certmonger-local-submit

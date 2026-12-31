@@ -8,102 +8,73 @@ description: "dogtag-ipa-renew-agent-submit"
 ---
 
 <p>dogtag-ipa-renew-agent-submit</p>
- <h2>SYNOPSIS</h2>
-<pre><code>dogtag-ipa-renew-agent-submit [options] [csrfile]</code></pre><h2>DESCRIPTION</h2>
-<p><i>dogtag-ipa-renew-agent-submit</i> is the helper which <i>certmonger</i> uses to make certificate renewal requests to Dogtag instances running on IPA servers. It is not normally run interactively, but it can be for troubleshooting purposes.</p>
-<p>The preferred option is to request a renewal of an already-issued certificate, using its serial number, which can be read from a PEM-formatted certificate provided in the <i>CERTMONGER_CERTIFICATE</i> environment variable, or via the <b>-s</b> or <b>-D</b> option on the command line. If no serial number is provided, then the client will attempt to obtain a new certificate by submitting a signing request to the CA.</p>
-<p>The signing request which is to be submitted should either be in a file whose name is given as an argument, or fed into <i>dogtag-ipa-renew-agent-submit</i> via stdin.</p>
-<p><b>certmonger</b> does not yet support retrieving trust information from Dogtag CAs.</p>
- <h2>OPTIONS</h2>
-<dl> 
-<dt><b>-E</b> <i>EE-URL</i>, <b>--ee-url</b>=<i>EE-URL</i></dt> 
-<dd>The top-level URL for the end-entity interface provided by the CA. In IPA installations, this is typically <i>http://</i><b>SERVER</b><i>:</i><b>EEPORT</b><i>/ca/ee/ca</i>. If no URL is specified, the <i>host</i> named in the <i>[global]</i> section in the <i>/etc/ipa/default.conf</i> file is used as the value of <b>SERVER</b>, and the value of <b>EEPORT</b> will be inferred based on the value of the <i>dogtag_version</i> in the <i>[global]</i> section in the <i>/etc/ipa/default.conf</i> file: if <i>dogtag_version</i> is set to <i>10</i> or more, <b>EEPORT</b> will be set to 8080. Otherwise it will be 9180.</dd> 
-<dt><b>-A</b> <i>AGENT-URL</i>, <b>--agent-url</b>=<i>AGENT-URL</i></dt> 
-<dd>The top-level URL for the agent interface provided by the CA. In IPA installations, this is typically <i>https://</i><b>SERVER</b><i>:</i><b>AGENTPORT</b><i>/ca/agent/ca</i>. If no URL is specified, the <i>host</i> named in the <i>[global]</i> section in the <i>/etc/ipa/default.conf</i> file is used as the value of <b>SERVER</b>, and the value of <b>AGENTPORT</b> will be inferred based on the value of the <i>dogtag_version</i> in the <i>[global]</i> section in the <i>/etc/ipa/default.conf</i> file: if <i>dogtag_version</i> is set to <i>10</i> or more, <b>AGENTPORT</b> will be set to 8443. Otherwise it will be 9443.</dd> 
-<dt><b>-i</b> <i>FILE</i><b>, </b><b>--cafile</b>=<i>PATH</i></dt> 
-<dd>The location of a file containing a copy of the CA's certificate, against which the CA server's certificate will be verified. The default is <b>/etc/ipa/ca.crt</b>.</dd> 
-<dt><b>-C</b> <i>DIR</i>, <b>--capath</b>=<i>DIR</i></dt> 
-<dd>The location of a directory containing a copy of the CA's certificate, against which the CA server's certificate will be verified.</dd> 
-<dt><b>-d</b> <i>DIR</i>, --dbdir=<i>DIR</i></dt> 
-<dd>The NSS database that contains credentials to authenticate to the CA.</dd> 
-<dt><b>-n</b> <i>NAME</i>, --nickname=<i>NAME</i></dt> 
-<dd>The nickname of the certificate used for authentication.</dd> 
-<dt><b>-c</b> <i>FILENAME</i>, --certfile=<i>FILENAME</i></dt> 
-<dd>The certificate in PEM format used for authentication.</dd> 
-<dt><b>-k</b> <i>FILENAME</i>, --keyfile=<i>FILENAME</i></dt> 
-<dd>The private key for the certificate in PEM format used for authentication. It may be encrypted.</dd> 
-<dt><b>-p</b> <i>FILENAME</i>, --sslpinfile=<i>FILENAME</i></dt> 
-<dd>A file that contains the pin for the private key file or NSS database.</dd> 
-<dt><b>-P</b> <i>STRING</i>, --sslpin=<i>STRING</i></dt> 
-<dd>The pin for the private key file or NSS database.</dd> 
-<dt><b>-s</b> <i>NUMBER</i>, <b>--hex-serial</b>=<i>NUMBER</i><b></b></dt> 
-<dd>The serial number of an already-issued certificate for which the client should attempt to obtain a new certificate, in hexidecimal form, if one can not be read from the <i>CERTMONGER_CERTIFICATE</i> environment variable.</dd> 
-<dt><b>-D</b> <i>NUMBER</i>, <b>--serial</b>=<i>NUMBER</i><b></b></dt> 
-<dd>The serial number of an already-issued certificate for which the client should attempt to obtain a new certificate, in decimal form, if one can not be read from the <i>CERTMONGER_CERTIFICATE</i> environment variable.</dd> 
-<dt><b>-S</b> <i>STATE-VALUE</i>, <b>--state</b>=<i>STATE-VALUE</i></dt> 
-<dd>A cookie value provided by a previous instance of this helper, if the helper is being asked to continue a multi-step enrollment process. If the <i>CERTMONGER_COOKIE</i> environment variable is set, its value is used.</dd> 
-<dt><b>-T</b> <i>NAME</i>, <b>--profile</b>=<i>NAME</i></dt> 
-<dd>The name of the type of certificate which the client should request from the CA if it is not renewing a certificate (per the <b>-s</b> option above). If the <i>CERTMONGER_CA_PROFILE</i> environment variable is set, its value is used. Otherwise, the default value is <b>caServerCert</b>.</dd> 
-<dt><b>-t</b>, <b>--profile-list</b></dt> 
-<dd>Instead of attempting to obtain a new certificate, query the server for a list of the enabled enrollment profiles.</dd> 
-<dt><b>-O</b> <i>param=value</i>, <b>--approval-option</b>=<i>param=value</i></dt> 
-<dd>An additional parameter to pass to the server when approving the signing request using the agent's credentials. By default, any server-supplied default settings are applied. This option can be used either to override a server-supplied default setting, or to supply one which would otherwise have not been used.</dd> 
-<dt><b>-N</b>, <b>--force-new</b></dt> 
-<dd>Even if an already-issued certificate is available in the <i>CERTMONGER_CERTIFICATE</i> environment variable, or a serial number has been provided, don't attempt to renew a certificate using its serial number. Instead, attempt to obtain a new certificate using the signing request. The default behavior is to request a renewal if possible.</dd> 
-<dt><b>-R</b>, <b>--force-renew</b></dt> 
-<dd>Negates the effect of the <b>-N</b> flag.</dd> 
-<dt><b>-o</b> <i>param=value</i>, <b>--submit-option</b>=<i>param=value</i></dt> 
-<dd>When initially submitting a request to the CA, add the specified parameter and value along with any request parameters which would otherwise be sent. This option is not typically used.</dd> 
-<dt><b>-a</b>, <b>--agent-submit</b></dt> 
-<dd>Use agent credentials, specified using some combination of the <b>-d</b>, <b>-n</b>, <b>-c</b>, and <b>-k</b> flags, to authenticate to the CA when initially submitting a request to the CA or retrieving the list of enabled enrollment profiles. This is typically required when the enrollment profile being used uses <i>AgentCertAuth</i>-based authentication, and requires that the URL specified using the <b>-E</b> flag be an HTTPS URL, or when the URL specified using the <b>-E</b> flag is an HTTPS URL.</dd> 
-<dt><b>-u username</b>, <b>--uid</b>=<i>username</i></dt> 
-<dd>When initially submitting a request to the CA, supply the specified value as a user name. This is typically required when the enrollment profile being used uses <i>UidPwdDirAuth</i>-based or <i>NISAuth</i>-based authentication..TP <b>-U</b> <i>userdn</i>, <b>--upn</b>=<i>userdn</i> When initially submitting a request to the CA, supply the specified value as the DN (distinguished name) of the user's entry in a directory server which the CA is configured to use for checking the user's password. This is typically required when the enrollment profile being used uses <i>UdnPwdDirAuth</i>-based authentication.</dd> 
-<dt><b>-W</b> <i>PASSWORD</i>, <b>--userpwd</b>=<i>PASSWORD</i></dt> 
-<dd>When initially submitting a request to the CA, supply the specified value as the password for the user whose name is specified with the <b>-u</b> option, or whose DN is specified with the <b>-U</b> option. This is typically only required when the enrollment profile being used uses <i>UidPwdDirAuth</i>-based, <i>UserPwdDirAuth</i>-based, or <i>NISAuth</i>-based authentication. If the URL specified using the <b>-E</b> flag is not an HTTPS URL, this value will not be encrypted.</dd> 
-<dt><b>-w</b> <i>FILE</i>, <b>--userpwdfile</b>=<i>FILE</i></dt> 
-<dd>When initially submitting a request to the CA, read from the specified file a password to supply for the user whose name is specified with the <b>-u</b> option, or whose DN is specified with the <b>-U</b> option. This is typically only required when the enrollment profile being used uses <i>UidPwdDirAuth</i>-based, <i>UserPwdDirAuth</i>-based, or <i>NISAuth</i>-based authentication. If the URL specified using the <b>-E</b> flag is not an HTTPS URL, this value will not be encrypted.</dd> 
-<dt><b>-Y</b> <i>PIN</i>, <b>--userpin</b>=<i>PIN</i></dt> 
-<dd>When initially submitting a request to the CA, supply the specified value as the PIN for the user whose name is specified with the <b>-u</b> option, or whose DN is specified with the <b>-U</b> option. This is typically only required when the enrollment profile being used uses <i>UidPwdPinDirAuth</i>-based authentication. If the URL specified using the <b>-E</b> flag is not an HTTPS URL, this value will not be encrypted. <b>-y</b> <i>FILE</i>, <b>--userpinfile</b>=<i>FILE</i> When initially submitting a request to the CA, read from the specified file a PIN to supply for the user whose name is specified with the <b>-u</b> option, or whose DN is specified with the <b>-U</b> option. This is typically only required when the enrollment profile being used uses <i>UidPwdPinDirAuth</i>-based authentication. If the URL specified using the <b>-E</b> flag is not an HTTPS URL, this value will not be encrypted.</dd> 
-<dt><b>-v</b>, <b>--verbose</b></dt> 
-<dd>Increases the logging level. Use twice for more logging. This option is mainly useful for troubleshooting.</dd>
-</dl> <h2>AGENT KEY AND CERTIFICATE OPTIONS</h2>
-<p>Options that provide the location for the private key and public certificate which the client should use to authenticate to the CA's agent interface. The values to use depend on which cryptography library your copy of libcurl was linked with.</p>
-<dl> 
-<dt>The location of the certificate used for authentication to the CA needs to be provided in either a combination of PEM files using --certfile and --keyfile or an NSS database using--dbdir and --nickname. The default for --cafile is <i>/etc/ipa/ca.crt</i>.</dt> 
- 
-<dt><b>-d</b> <i>dbdir</i>, <b>--dbdir</b>=<i>dbdir</i></dt> 
-<dd>Use an NSS database in the specified directory for this certificate and key. Only valid with -n.</dd> 
-<dt><b>-n</b> <i>NAME</i>, <b>--nickname</b>=<i>NAME</i></dt> 
-<dd>Use the NSS key with this nickname. Only valid with -d.</dd> 
-<dt><b>-c</b> <i>FILE</i>, <b>--certfile</b>=<i>FILE</i></dt> 
-<dd>The PEM file that contains the public certificate. Only valid with -k.</dd> 
-<dt><b>-k</b> <i>FILE</i>, <b>--keyfile</b>=<i>FILE</i></dt> 
-<dd>The PEM file that contains the private certificate. Only valid with -c.</dd> 
-<dt><b>-p</b> <i>FILE</i>, <b>--sslpinfile</b>=<i>FILE</i></dt> 
-<dd>The name of a file which contains a PIN/password which will be needed in order to make use of the agent credentials.</dd> 
-<dt><b>-P</b> <i>PIN</i>, <b>--sslpin</b>=<i>PIN</i></dt> 
-<dd>The name of a file which contains a PIN/password which will be needed in order to make use of the agent credentials.</dd>
-</dl> <h2>EXIT STATUS</h2>
-<dl> 
-<dt>0</dt> 
-<dd>if the certificate was issued. The certificate will be printed.</dd> 
-<dt>1</dt> 
-<dd>if the CA is still thinking. A cookie (state) value will be printed.</dd> 
-<dt>2</dt> 
-<dd>if the CA rejected the request. An error message may be printed.</dd> 
-<dt>3</dt> 
-<dd>if the CA was unreachable. An error message may be printed.</dd> 
-<dt>4</dt> 
-<dd>if critical configuration information is missing. An error message may be printed.</dd> 
-<dt>5</dt> 
-<dd>if the CA is still thinking. A suggested poll delay (specified in seconds) and a cookie (state) value will be printed.</dd> 
-<dt>17</dt> 
-<dd>if the CA indicates that the client needs to attempt enrollment using a new key pair.  </dd>
-</dl> <h2>FILES</h2>
-<dl> 
-<dt><i>/etc/ipa/default.conf</i></dt> 
-<dd>is the IPA client configuration file. This file is consulted to determine the URL for the Dogtag server's end-entity and agent interfaces if they are not supplied as arguments.  </dd>
-</dl> <h2>BUGS</h2>
-<p>Please file tickets for any that you find at https://fedorahosted.org/certmonger/</p>
- <h2>SEE ALSO</h2>
-<p><b><a href="/docs/linux/man/8-certmonger/">certmonger</a></b>(8) <b><a href="/docs/linux/man/1-getcert/">getcert</a></b>(1) <b><a href="/docs/linux/man/1-getcert-add-ca/">getcert-add-ca</a></b>(1) <b><a href="/docs/linux/man/1-getcert-add-scep-ca/">getcert-add-scep-ca</a></b>(1) <b><a href="/docs/linux/man/1-getcert-list-cas/">getcert-list-cas</a></b>(1) <b><a href="/docs/linux/man/1-getcert-list/">getcert-list</a></b>(1) <b><a href="/docs/linux/man/1-getcert-modify-ca/">getcert-modify-ca</a></b>(1) <b><a href="/docs/linux/man/1-getcert-refresh-ca/">getcert-refresh-ca</a></b>(1) <b><a href="/docs/linux/man/1-getcert-refresh/">getcert-refresh</a></b>(1) <b>getcert-rekey</b>(1) <b><a href="/docs/linux/man/1-getcert-remove-ca/">getcert-remove-ca</a></b>(1) <b><a href="/docs/linux/man/1-getcert-resubmit/">getcert-resubmit</a></b>(1) <b><a href="/docs/linux/man/1-getcert-start-tracking/">getcert-start-tracking</a></b>(1) <b><a href="/docs/linux/man/1-getcert-status/">getcert-status</a></b>(1) <b><a href="/docs/linux/man/1-getcert-stop-tracking/">getcert-stop-tracking</a></b>(1) <b><a href="/docs/linux/man/8-certmonger-certmaster-submit/">certmonger-certmaster-submit</a></b>(8) <b><a href="/docs/linux/man/8-certmonger-dogtag-submit/">certmonger-dogtag-submit</a></b>(8) <b><a href="/docs/linux/man/8-certmonger-ipa-submit/">certmonger-ipa-submit</a></b>(8) <b><a href="/docs/linux/man/8-certmonger-local-submit/">certmonger-local-submit</a></b>(8) <b><a href="/docs/linux/man/8-certmonger-scep-submit/">certmonger-scep-submit</a></b>(8) <b><a href="/docs/linux/man/8-certmonger_selinux/">certmonger_selinux</a></b>(8)</p>
+<h2>Synopsis</h2>
+<p>dogtag-ipa-renew-agent-submit -E EE-URL -A AGENT-URL [-d dbdir] [-n nickname] [-i cainfo] [-C capath] [-c certfile] [-k keyfile] [-p pinfile] [-P pin] [-s serial (hex)] [-D serial (decimal)] [-S state] [-T profile] [-O param=value] [-v] [csrfile] </p>
+<h2>Description</h2>
+<p><i>dogtag-ipa-renew-agent-submit</i> is the helper which <i>certmonger</i> uses to make certificate renewal requests to Dogtag instances running on IPA servers. It is not normally run interactively, but it can be for troubleshooting purposes. The preferred option is to request a renewal of an already-issued certificate, using its serial number, which can be read from a PEM-formatted certificate provided in the <i>CERTMONGER_CERTIFICATE</i> environment variable, or via the <code>-s</code> or <code>-D</code> option on the command line. If no serial number is provided, then the client will attempt to obtain a new certificate by submitting a signing request to the CA. The signing request which is to be submitted should either be in a file whose name is given as an argument, or fed into <i>dogtag-ipa-renew-agent-submit</i> via stdin. <code>certmonger</code> does not yet support retrieving trust information from Dogtag CAs. </p>
+<h2>Options</h2>
+<dl>
+<dt><code>-E</code> EE-URL</dt>
+<dd>The top-level URL for the end-entity interface provided by the CA. In IPA installations, this is typically <i>http://</i><code>SERVER</code>:<code>EEPORT</code>/ca/ee/ca. If no URL is specified, the <i>host</i> named in the <i>[global]</i> section in the <i>/etc/ipa/default.conf</i> file is used as the value of <code>SERVER</code>, and the value of <code>EEPORT</code> will be inferred based on the value of the <i>dogtag_version</i> in the <i>[global]</i> section in the <i>/etc/ipa/default.conf</i> file: if <i>dogtag_version</i> is set to <i>10</i> or more, <code>EEPORT</code> will be set to 8080. Otherwise it will be 9180.</dd>
+<dt><code>-A</code> AGENT-URL</dt>
+<dd>The top-level URL for the agent interface provided by the CA. In IPA installations, this is typically <i>https://</i><code>SERVER</code>:<code>AGENTPORT</code>/ca/agent/ca. If no URL is specified, the <i>host</i> named in the <i>[global]</i> section in the <i>/etc/ipa/default.conf</i> file is used as the value of <code>SERVER</code>, and the value of <code>AGENTPORT</code> will be inferred based on the value of the <i>dogtag_version</i> in the <i>[global]</i> section in the <i>/etc/ipa/default.conf</i> file: if <i>dogtag_version</i> is set to <i>10</i> or more, <code>AGENTPORT</code> will be set to 8443. Otherwise it will be 9443.</dd>
+<dt><code>-d</code> dbdir <code>-n</code> nickname <code>-c</code> certfile <code>-k</code> keyfile</dt>
+<dd>The location of the key and certificate which the client should use to authenticate to the CA&#8217;s agent interface. Exactly which values are meaningful depend on which cryptography library your copy of libcurl was linked with. </dd>
+<p> If none of these options are specified, and none of the <code>-p</code>, <code>-P</code>, <code>-i</code>, nor <code>-C</code> options are specified, then this set of defaults is used:<br/>
+&nbsp;<code>-i</code>&nbsp;<i>/etc/ipa/ca.crt</i><br/>
+&nbsp;<code>-d</code>&nbsp;<i>/etc/httpd/alias</i><br/>
+&nbsp;<code>-n</code>&nbsp;<i>ipaCert</i><br/>
+&nbsp;<code>-p</code>&nbsp;<i>/etc/httpd/alias/pwdfile.txt</i></p>
+<dt><code>-p</code> pinfile</dt>
+<dd>The name of a file which contains a PIN/password which will be needed in order to make use of the agent credentials. </dd>
+<p> If this option is not specified, and none of the <code>-d</code>, <code>-n</code>, <code>-c</code>, <code>-k</code>, <code>-P</code>, <code>-i</code>, nor <code>-C</code> options are specified, then this set of defaults is used:<br/>
+&nbsp;<code>-i</code>&nbsp;<i>/etc/ipa/ca.crt</i><br/>
+&nbsp;<code>-d</code>&nbsp;<i>/etc/httpd/alias</i><br/>
+&nbsp;<code>-n</code>&nbsp;<i>ipaCert</i><br/>
+&nbsp;<code>-p</code>&nbsp;<i>/etc/httpd/alias/pwdfile.txt</i></p>
+<dt><code>-i</code> cainfo <code>-C</code> capath</dt>
+<dd>The location of a file containing a copy of the CA&#8217;s certificate, against which the CA server&#8217;s certificate will be verified, or a directory containing, among other things, such a file. </dd>
+<p> If these options are not specified, and none of the <code>-d</code>, <code>-n</code>, <code>-c</code>, <code>-k</code>, <code>-p</code>, nor <code>-P</code> options are specified, then this set of defaults is used:<br/>
+&nbsp;<code>-i</code>&nbsp;<i>/etc/ipa/ca.crt</i><br/>
+&nbsp;<code>-d</code>&nbsp;<i>/etc/httpd/alias</i><br/>
+&nbsp;<code>-n</code>&nbsp;<i>ipaCert</i><br/>
+&nbsp;<code>-p</code>&nbsp;<i>/etc/httpd/alias/pwdfile.txt</i></p>
+<dt><code>-s</code> serial</dt>
+<dd>The serial number of an already-issued certificate for which the client should attempt to obtain a new certificate, in hexadecimal form, if one can not be read from the <i>CERTMONGER_CERTIFICATE</i> environment variable.</dd>
+<dt><code>-D</code> serial</dt>
+<dd>The serial number of an already-issued certificate for which the client should attempt to obtain a new certificate, in decimal form, if one can not be read from the <i>CERTMONGER_CERTIFICATE</i> environment variable.</dd>
+<dt><code>-S</code> state</dt>
+<dd>A cookie value provided by a previous instance of this helper, if the helper is being asked to continue a multi-step enrollment process. If the <i>CERTMONGER_COOKIE</i> environment variable is set, its value is used.</dd>
+<dt><code>-T</code> profile/template</dt>
+<dd>The name of the type of certificate which the client should request from the CA if it is not renewing a certificate (per the <code>-s</code> option above). If the <i>CERTMONGER_CA_PROFILE</i> environment variable is set, its value is used. Otherwise, the default value is <code>caServerCert</code>.</dd>
+<dt><code>-O</code> param=value</dt>
+<dd>An additional parameter to pass to the server when approving the signing request using the agent&#8217;s credentials. By default, any server-supplied default settings are applied. This option can be used either to override a server-supplied default setting, or to supply one which would otherwise have not been used.</dd>
+<dt><code>-v</code></dt>
+<dd>Increases the logging level. Use twice for more logging. This option is mainly useful for troubleshooting. </dd>
+</dl>
+<h2>Exit Status</h2>
+<dl>
+<dt>0</dt>
+<dd>if the certificate was issued. The certificate will be printed.</dd>
+<dt>1</dt>
+<dd>if the CA is still thinking. A cookie (state) value will be printed.</dd>
+<dt>2</dt>
+<dd>if the CA rejected the request. An error message may be printed.</dd>
+<dt>3</dt>
+<dd>if the CA was unreachable. An error message may be printed.</dd>
+<dt>4</dt>
+<dd>if critical configuration information is missing. An error message may be printed.</dd>
+<dt>5</dt>
+<dd>if the CA is still thinking. A suggested poll delay (specified in seconds) and a cookie (state) value will be printed.</dd>
+<dt>17</dt>
+<dd>if the CA indicates that the client needs to attempt enrollment using a new key pair. </dd>
+</dl>
+<h2>Files</h2>
+<dl>
+<dt><i>/etc/ipa/default.conf</i></dt>
+<dd>is the IPA client configuration file. This file is consulted to determine the URL for the Dogtag server&#8217;s end-entity and agent interfaces if they are not supplied as arguments. </dd>
+</dl>
+<h2>Bugs</h2>
+<p>Please file tickets for any that you find at <a rel="nofollow" href="https://fedorahosted.org/certmonger/">https://fedorahosted.org/certmonger/</a> </p>
+<h2>See Also</h2>
+<p><code><a href="/docs/linux/man/8-certmonger/">certmonger</a></code>(8) <code><a href="/docs/linux/man/1-getcert/">getcert</a></code>(1) <code><a href="/docs/linux/man/1-getcert-add-ca/">getcert-add-ca</a></code>(1) <code><a href="/docs/linux/man/1-getcert-add-scep-ca/">getcert-add-scep-ca</a></code>(1) <code><a href="/docs/linux/man/1-getcert-list-cas/">getcert-list-cas</a></code>(1) <code><a href="/docs/linux/man/1-getcert-list/">getcert-list</a></code>(1) <code><a href="/docs/linux/man/1-getcert-modify-ca/">getcert-modify-ca</a></code>(1) <code><a href="/docs/linux/man/1-getcert-refresh-ca/">getcert-refresh-ca</a></code>(1) <code><a href="/docs/linux/man/1-getcert-remove-ca/">getcert-remove-ca</a></code>(1) <code><a href="/docs/linux/man/1-getcert-resubmit/">getcert-resubmit</a></code>(1) <code><a href="/docs/linux/man/1-getcert-start-tracking/">getcert-start-tracking</a></code>(1) <code><a href="/docs/linux/man/1-getcert-status/">getcert-status</a></code>(1) <code><a href="/docs/linux/man/1-getcert-stop-tracking/">getcert-stop-tracking</a></code>(1) <code><a href="/docs/linux/man/8-certmonger-certmaster-submit/">certmonger-certmaster-submit</a></code>(8) <code><a href="/docs/linux/man/8-certmonger-dogtag-submit/">certmonger-dogtag-submit</a></code>(8) <code><a href="/docs/linux/man/8-certmonger-ipa-submit/">certmonger-ipa-submit</a></code>(8) <code><a href="/docs/linux/man/8-certmonger-local-submit/">certmonger-local-submit</a></code>(8) <code><a href="/docs/linux/man/8-certmonger-scep-submit/">certmonger-scep-submit</a></code>(8) <code><a href="/docs/linux/man/8-certmonger_selinux/">certmonger_selinux</a></code>(8) </p>
