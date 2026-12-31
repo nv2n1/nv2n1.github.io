@@ -1,4 +1,4 @@
-# bulk-551.state - 49 changed (49 updated, 0 added, 14871 lines)
+# bulk-551.state - 44 changed (44 updated, 0 added, 12964 lines)
 1:hp-toolbox
 1:hp-wificonfig
 1:hspell
@@ -9,9 +9,7 @@
 1:htmldoc
 1:htsfile
 1:htsserver
-1:http
 1:httping
-1:https
 1:httrack
 1:hub
 1:hugin
@@ -27,7 +25,6 @@
 1:icebox
 1:icegridnode
 1:icegridregistry
-1:icewm
 1:id3v2
 1:ideviceinstaller
 1:idn
@@ -37,9 +34,7 @@
 1:ifuse
 1:ike-scan
 1:im-launch
-1:imageryintro
 1:imapfilter
-1:imcat
 1:imgsize
 1:implantisomd5
 1:import-ferm

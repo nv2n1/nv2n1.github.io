@@ -5440,11 +5440,11 @@
 {"id": 296483, "section": "1", "name": "htsfile", "url": "/docs/linux/man/1-htsfile/", "title": "htsfile(1)", "description": "htsfile – identify high-throughput sequencing data files"}
 {"id": 296484, "section": "1", "name": "htsserver", "url": "/docs/linux/man/1-htsserver/", "title": "htsserver(1)", "description": "htsserver – offline browser server : copy websites to a local directory"}
 {"id": 296485, "section": "1", "name": "htstat", "url": "/docs/linux/man/1-htstat/", "title": "htstat(1)", "description": "htstat – returns statistics on the document and word databases, much like the -s option to htdig or htmerge."}
-{"id": 296486, "section": "1", "name": "http", "url": "/docs/linux/man/1-http/", "title": "http(1)", "description": "http"}
+{"id": 296486, "section": "1", "name": "http", "url": "/docs/linux/man/1-http/", "title": "http(1)", "description": "httpie – CLI, cURL-like tool for humans"}
 {"id": 296487, "section": "1", "name": "httpcfg", "url": "/docs/linux/man/1-httpcfg/", "title": "httpcfg(1)", "description": "httpcfg – Mono Certificate Management for HttpListener"}
 {"id": 296488, "section": "1", "name": "httping", "url": "/docs/linux/man/1-httping/", "title": "httping(1)", "description": "httping – measure the latency and throughput of a webserver"}
 {"id": 296489, "section": "1", "name": "httpry", "url": "/docs/linux/man/1-httpry/", "title": "httpry(1)", "description": "httpry – HTTP logging and information retrieval tool"}
-{"id": 296490, "section": "1", "name": "https", "url": "/docs/linux/man/1-https/", "title": "https(1)", "description": "https"}
+{"id": 296490, "section": "1", "name": "https", "url": "/docs/linux/man/1-https/", "title": "https(1)", "description": "httpie – CLI, cURL-like tool for humans"}
 {"id": 296491, "section": "1", "name": "httrack", "url": "/docs/linux/man/1-httrack/", "title": "httrack(1)", "description": "httrack – offline browser : copy websites to a local directory"}
 {"id": 296492, "section": "1", "name": "httxt2dbm", "url": "/docs/linux/man/1-httxt2dbm/", "title": "httxt2dbm(1)", "description": "httxt2dbm – Generate dbm files for use with RewriteMap"}
 {"id": 296493, "section": "1", "name": "hub", "url": "/docs/linux/man/1-hub/", "title": "hub(1)", "description": "hub – make git easier with GitHub"}
@@ -5588,7 +5588,7 @@
 {"id": 296631, "section": "1", "name": "icepatch2server", "url": "/docs/linux/man/1-icepatch2server/", "title": "icepatch2server(1)", "description": "icepatch2server – The IcePatch2 server."}
 {"id": 296632, "section": "1", "name": "icestormadmin", "url": "/docs/linux/man/1-icestormadmin/", "title": "icestormadmin(1)", "description": "icestormadmin – The IceStorm administration tool."}
 {"id": 296633, "section": "1", "name": "icestormmigrate", "url": "/docs/linux/man/1-icestormmigrate/", "title": "icestormmigrate(1)", "description": "icestormmigrate – Utility for migration of IceStorm database."}
-{"id": 296634, "section": "1", "name": "icewm", "url": "/docs/linux/man/1-icewm/", "title": "icewm(1)", "description": "icewm [OPTIONS]"}
+{"id": 296634, "section": "1", "name": "icewm", "url": "/docs/linux/man/1-icewm/", "title": "icewm(1)", "description": "icewm – lightweight X11 window manager"}
 {"id": 296635, "section": "1", "name": "icns2png", "url": "/docs/linux/man/1-icns2png/", "title": "icns2png(1)", "description": "icns2png – convert Mac OS icns files to png images"}
 {"id": 296636, "section": "1", "name": "ico", "url": "/docs/linux/man/1-ico/", "title": "ico(1)", "description": "ico – animate an icosahedron or other polyhedron"}
 {"id": 296637, "section": "1", "name": "icontainer2icns", "url": "/docs/linux/man/1-icontainer2icns/", "title": "icontainer2icns(1)", "description": "icontainer2icns – extract icns files from icontainers"}
@@ -5671,12 +5671,12 @@
 {"id": 296714, "section": "1", "name": "im-launch", "url": "/docs/linux/man/1-im-launch/", "title": "im-launch(1)", "description": "im-launch – launch input method and execute session program"}
 {"id": 296715, "section": "1", "name": "im", "url": "/docs/linux/man/1-im/", "title": "im(1)", "description": "im – run Instance Messenger, the Tkinter twisted.words client"}
 {"id": 296716, "section": "1", "name": "imageinfo", "url": "/docs/linux/man/1-imageinfo/", "title": "imageinfo(1)", "description": "imageinfo – display selected image information"}
-{"id": 296717, "section": "1", "name": "imageryintro", "url": "/docs/linux/man/1-imageryintro/", "title": "imageryintro(1)", "description": "imageryintro"}
+{"id": 296717, "section": "1", "name": "imageryintro", "url": "/docs/linux/man/1-imageryintro/", "title": "imageryintro(1)", "description": ""}
 {"id": 296718, "section": "1", "name": "imagetops", "url": "/docs/linux/man/1-imagetops/", "title": "imagetops(1)", "description": "imagetops – generic image to ps filter"}
 {"id": 296719, "section": "1", "name": "imake", "url": "/docs/linux/man/1-imake/", "title": "imake(1)", "description": "imake – C preprocessor interface to the make utility"}
 {"id": 296720, "section": "1", "name": "imapfilter", "url": "/docs/linux/man/1-imapfilter/", "title": "imapfilter(1)", "description": "imapfilter – mail filter"}
 {"id": 296721, "section": "1", "name": "imapsync", "url": "/docs/linux/man/1-imapsync/", "title": "imapsync(1)", "description": ""}
-{"id": 296722, "section": "1", "name": "imcat", "url": "/docs/linux/man/1-imcat/", "title": "imcat(1)", "description": "imcat – display mail/news message"}
+{"id": 296722, "section": "1", "name": "imcat", "url": "/docs/linux/man/1-imcat/", "title": "imcat(1)", "description": "imcat – List catalog stars in FITS and IRAF image files"}
 {"id": 296723, "section": "1", "name": "img2dcm", "url": "/docs/linux/man/1-img2dcm/", "title": "img2dcm(1)", "description": "img2dcm – Convert standard image formats into DICOM format"}
 {"id": 296724, "section": "1", "name": "img2google", "url": "/docs/linux/man/1-img2google/", "title": "img2google(1)", "description": "img2google – Create Google Earth KML overlay tiles from bathymetry Mercator img grid"}
 {"id": 296725, "section": "1", "name": "img2grd", "url": "/docs/linux/man/1-img2grd/", "title": "img2grd(1)", "description": "img2grd – Extract subset of img file in Mercator or Geographic format"}
