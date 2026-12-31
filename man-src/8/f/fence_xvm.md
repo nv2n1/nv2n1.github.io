@@ -4,126 +4,96 @@ name: "fence_xvm"
 section: "8"
 letter: "f"
 url: "/docs/linux/man/8-fence_xvm/"
-description: "fence_virt – Fencing agent for virtual machines using VM Channel"
+description: "fence_virt – Fence agent for virtual machines"
 ---
 
-<p>fence_virt &#8211; Fencing agent for virtual machines using VM Channel </p>
-<p> fence_xvm &#8211; Fencing agent for virtual machines using multicast</p>
-<h2>Description</h2>
-<p>fence_virt and fence_xvm are an I/O Fencing agents which can be used with virtual machines. Fence_xvm is backward compatible with fence_xvmd. Fence_virt and fence_xvm talk to fence_virtd, which supports multiple backend plugins, including:<br/>
-&nbsp;&#8211; libvirt for single-node operation<br/>
-&nbsp;&#8211; Cluster Checkpoints when using Linux-cluster release 3.0.0 or later<br/>
-&nbsp;&#8211; libvirt-qpid for multi-node, non-cluster operation For compatibility, fence_xvm may talk to fence_xvmd from linux-cluster release 2 or later. fence_virt and fence_xvm accept options on the command line as well as from stdin. The fencing daemon sends parameters through stdin when it execs the agent. The agent may be run by itself with command line options, which is useful for testing or turning on or off virtual machines from scripts. </p>
-<h2>General Parameters</h2>
-<p><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt></p>
-<dl>
-<dt><code>-d</code></dt>
-<dd>Increment (command line) debug level <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt></dd>
-<dt><code>-H</code></dt>
-<dd>Virtual machine (domain UUID or name) to fence </dd>
-<dt><code>-o</code></dt>
-<dd>Fencing action (null, off, on, reboot, status, monitor, list, or metadata) (Default Value: reboot). See the FENCING ACTIONS section. </dd>
-<dt><code>-t</code></dt>
-<dd>Fencing timeout (in seconds) (Default Value: 30) </dd>
-<dt><code>-w</code></dt>
-<dd>Fencing delay (in seconds). The fence agent will wait the specified number of seconds before attempting a fencing operation. (Default Value: 0) </dd>
+<p>fence_virt – Fence agent for virtual machines</p> <h2>DESCRIPTION</h2>
+<p>fence_virt is a Power Fencing agent which can be used with virtual machines.</p>
+<p>NOTE: reboot-action does not power on nodes that are powered off.</p>
+<p>The fence agent accepts options on the command line as well as from stdin. Fenced sends parameters through stdin when it execs the agent. The agent can be run by itself with command line options. This is useful for testing and for turning outlets on or off from scripts.</p>
+<p>Vendor URL: https://libvirt.org</p> <h2>PARAMETERS</h2>
+
+<dl> 
+<dt><b>-d</b></dt> 
+<dd>Specify (stdin) or increment (command line) debug level 	</dd> 
+<dt><b>-D</b></dt> 
+<dd>Serial device (default=/dev/ttyS1) (Default Value: /dev/ttyS1) 	</dd> 
+<dt><b>-P</b></dt> 
+<dd>Serial Parameters (default=115200,8N1) (Default Value: 115200,8N1) 	</dd> 
+<dt><b>-A</b></dt> 
+<dd>VM Channel IP address (default=10.0.2.179) (Default Value: 10.0.2.179) </dd> 
+<dt><b>-p</b></dt> 
+<dd>TCP, Multicast, VMChannel, or VM socket port (default=1229) (Default Value: 1229) 	</dd> 
+<dt><b>-n</b></dt> 
+<dd>Virtual Machine (domain name) to fence This parameter is always required. </dd> 
+<dt><b>-o</b></dt> 
+<dd>Fencing action (null, off, on, [reboot], status, list, list-status, monitor, validate-all, metadata) (Default Value: reboot) 	</dd> 
+<dt><b>-t</b></dt> 
+<dd>Fencing timeout (in seconds; default=30) (Default Value: 30) 	</dd> 
+<dt><b>-T</b></dt> 
+<dd>IP address to connect to in TCP mode (default=127.0.0.1 / ::1) (Default Value: 127.0.0.1) 	</dd> 
+<dt><b>-S</b></dt> 
+<dd>vm socket CID to connect to in vsock mode (Default Value: 2) 	</dd> 
+<dt><b>-C</b></dt> 
+<dd>Authentication (none, sha1, [sha256], sha512) (Default Value: sha256) </dd> 
+<dt><b>-c</b></dt> 
+<dd>Packet hash strength (none, sha1, [sha256], sha512) (Default Value: sha256) 	</dd> 
+<dt><b>-k</b></dt> 
+<dd>Shared key file (default=/etc/cluster/fence_xvm.key) (Default Value: /etc/cluster/fence_xvm.key) 	</dd> 
+<dt><b>-w</b></dt> 
+<dd>Fencing delay (in seconds; default=0) (Default Value: 0) 	  </dd>
+</dl> <h2>ACTIONS</h2>
+
+<dl> 
+<dt><b>null </b></dt> 
+<dd>The operational behavior of this is not known. 	</dd> 
+<dt><b>on </b></dt> 
+<dd>Power on machine. 	</dd> 
+<dt><b>off </b></dt> 
+<dd>Power off machine. 	</dd> 
+<dt><b>reboot </b></dt> 
+<dd>Reboot machine. 	</dd> 
+<dt><b>metadata </b></dt> 
+<dd>Display the XML metadata describing this resource. 	</dd> 
+<dt><b>status </b></dt> 
+<dd>This returns the status of the plug/virtual machine. 	</dd> 
+<dt><b>monitor </b></dt> 
+<dd>Check the health of fence device 	</dd> 
+<dt><b>list </b></dt> 
+<dd>List available plugs with aliases/virtual machines if there is support for more then one device. Returns N/A otherwise. 	</dd> 
+<dt><b>list-status </b></dt> 
+<dd>List available plugs with aliases/virtual machines and their power state if it can be obtained without additional commands. 	</dd> 
+<dt><b>validate-all </b></dt> 
+<dd>Validate if all required parameters are entered.  </dd>
+</dl> <h2>STDIN PARAMETERS</h2>
+
+<dl> 
+<dt><b>debug</b></dt> 
+<dd>Specify (stdin) or increment (command line) debug level 	</dd> 
+<dt><b>serial_device</b></dt> 
+<dd>Serial device (default=/dev/ttyS1) (Default Value: /dev/ttyS1) 	</dd> 
+<dt><b>serial_params</b></dt> 
+<dd>Serial Parameters (default=115200,8N1) (Default Value: 115200,8N1) 	</dd> 
+<dt><b>channel_address</b></dt> 
+<dd>VM Channel IP address (default=10.0.2.179) (Default Value: 10.0.2.179) </dd> 
+<dt><b>ipport</b></dt> 
+<dd>TCP, Multicast, VMChannel, or VM socket port (default=1229) (Default Value: 1229) 	</dd> 
+<dt><b>plug</b></dt> 
+<dd>Virtual Machine (domain name) to fence This parameter is always required. Obsoletes: port 	 	</dd> 
+<dt><b>action</b></dt> 
+<dd>Fencing action (null, off, on, [reboot], status, list, list-status, monitor, validate-all, metadata) (Default Value: reboot) 	</dd> 
+<dt><b>timeout</b></dt> 
+<dd>Fencing timeout (in seconds; default=30) (Default Value: 30) 	</dd> 
+<dt><b>ipaddr</b></dt> 
+<dd>IP address to connect to in TCP mode (default=127.0.0.1 / ::1) (Default Value: 127.0.0.1) 	</dd> 
+<dt><b>vsock</b></dt> 
+<dd>vm socket CID to connect to in vsock mode (Default Value: 2) 	</dd> 
+<dt><b>auth</b></dt> 
+<dd>Authentication (none, sha1, [sha256], sha512) (Default Value: sha256) </dd> 
+<dt><b>hash</b></dt> 
+<dd>Packet hash strength (none, sha1, [sha256], sha512) (Default Value: sha256) 	</dd> 
+<dt><b>key_file</b></dt> 
+<dd>Shared key file (default=/etc/cluster/fence_xvm.key) (Default Value: /etc/cluster/fence_xvm.key) 	</dd> 
+<dt><b>delay</b></dt> 
+<dd>Fencing delay (in seconds; default=0) (Default Value: 0) 	</dd>
 </dl>
-<h2>Multicast Parameters</h2>
-<p>These parameters are used only when using fence_virt in multicast mode (e.g. by running fence_xvm). </p>
-<dl>
-<dt><code>-i</code></dt>
-<dd>IP Family (auto, ipv4, ipv6) (Default Value: auto) <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt></dd>
-<dt><code>-a</code></dt>
-<dd>Multicast address (Default Values: 225.0.0.12 / ff02::3:1) <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt></dd>
-<dt><code>-p</code></dt>
-<dd>IP port (Default Value: 1229) <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt></dd>
-<dt><code>-T</code></dt>
-<dd>Multicast time-to-live (in hops) (Default Value: 2) <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt></dd>
-<dt><code>-r</code></dt>
-<dd>Multicast retransmit time (in 1/10sec) (Default Value: 20) <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt></dd>
-<dt><code>-C</code></dt>
-<dd>Authentication (none, sha1, sha256, sha512) (Default Value: sha256) <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt></dd>
-<dt><code>-c</code></dt>
-<dd>Packet hash strength (none, sha1, sha256, sha512) (Default Value: sha256) <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt></dd>
-<dt><code>-k</code></dt>
-<dd>Shared key file (Default Value: /etc/cluster/fence_xvm.key) </dd>
-<dt><code>-u</code></dt>
-<dd>Specify if using fence_virt with older fence_xvmd installations which are using UUIDs. Fence_virtd ignores this parameter. </dd>
-</dl>
-<h2>Serial/Vmchannel Parameters</h2>
-<p>These parameters are used only when using fence_virt in serial mode (e.g. by running fence_virt). </p>
-<dl>
-<dt><code>-D</code></dt>
-<dd>Serial device (fence_virt mode). On the host, the serial device must be mapped in each domain&#8217;s configuration file. See <a href="/docs/linux/man/5-fence_virt-conf/">fence_virt.conf</a>(5) for more information. Specifying a serial device causes fence_virt to use serial mode (as opposed to VMChannel mode). </dd>
-<dt><code>-P</code></dt>
-<dd>Serial parameters. (Default Value: 115200,8N1) </dd>
-<dt><code>-A</code></dt>
-<dd>VMChannel IP address (Default Value: 10.0.2.179) </dd>
-<dt><code>-p</code></dt>
-<dd>VMChannel IP port (Default Value: 1229) </dd>
-</dl>
-<h2>General Stdin Parameters</h2>
-<p>These parameters are passed to fence_virt via standard input if no command line options are present. They are presented to fence_virt in the form: </p>
-<p>&nbsp;&nbsp;name=value <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt></p>
-<dl>
-<dt><code>debug</code></dt>
-<dd>Specify debugging level </dd>
-<dt><code>port</code></dt>
-<dd>Virtual machine (domain UUID or name) to fence </dd>
-<dt><code>action</code></dt>
-<dd>Fencing action (null, off, on, reboot, status, monitor, list, or metadata) (Default Value: reboot). See the FENCING ACTIONS section. <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt></dd>
-<dt><code>timeout</code></dt>
-<dd>Fencing timeout (in seconds) (Default Value: 30) </dd>
-</dl>
-<h2>Multicast Stdin Parameters</h2>
-<dl>
-<dt><code>ip_family</code></dt>
-<dd>IP Family ([auto], ipv4, ipv6) (Default Value: auto) <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt></dd>
-<dt><code>multicast_address</code></dt>
-<dd>Multicast address (Defaults: 225.0.0.12 / ff02::3:1) <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt></dd>
-<dt><code>port</code></dt>
-<dd>IP port (Default Value: 1229) <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt></dd>
-<dt><code>multicast_ttl</code></dt>
-<dd>Multicast time-to-live (in hops) (Default Value: 2) <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt></dd>
-<dt><code>retrans</code></dt>
-<dd>Multicast retransmit time (in 1/10sec) (Default Value: 20) <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt></dd>
-<dt><code>auth</code></dt>
-<dd>Authentication (none, sha1, sha256, sha512) (Default Value: sha256) <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt></dd>
-<dt><code>hash</code></dt>
-<dd>Packet hash strength (none, sha1, sha256, sha512) (Default Value: sha256) <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt></dd>
-<dt><code>key_file</code></dt>
-<dd>Shared key file (Default Value: /etc/cluster/fence_xvm.key) </dd>
-<dt><code>use_uuid</code></dt>
-<dd>Specify if using fence_virt with older fence_xvmd installations which are using UUIDs. Fence_virtd ignores this parameter. </dd>
-</dl>
-<h2>Serial/Vmchannel Stdin Parameters</h2>
-<dl>
-<dt><code>serial_device</code></dt>
-<dd>Serial device. On the host, the serial device must be mapped in each domain&#8217;s configuration file. See <a href="/docs/linux/man/5-fence_virt-conf/">fence_virt.conf</a>(5) for more information. If specified, causes fence_virt to operate in serial mode (not specifying causes fence_virt to operate in VM Channel mode). </dd>
-<dt><code>serial_params</code></dt>
-<dd>Serial parameters. Default=115200,8N1. </dd>
-<dt><code>channel_ip</code></dt>
-<dd>Channel IP. Default=10.0.2.179 </dd>
-<dt><code>ipport</code></dt>
-<dd>Channel port. Default=1229 </dd>
-</dl>
-<h2>Fencing Actions</h2>
-<p><tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt></p>
-<dl>
-<dt><code>off </code></dt>
-<dd>&nbsp;Destroy or turn off virtual machine. <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt></dd>
-<dt><code>reboot </code></dt>
-<dd>Reboot virtual machine; i.e. restart the virtual machine on the same host where it is currently running. <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt></dd>
-<dt><code>on </code></dt>
-<dd>Turn on a virtual machine. Note: Turning on a virtual machine only works with some fence_virt backends. </dd>
-<dt><code>status </code></dt>
-<dd>Check whether a virtual machine is running or not. </dd>
-<dt><code>monitor </code></dt>
-<dd>Check the health of fence_virtd&#8217;s backend plugin. </dd>
-<dt><code>list </code></dt>
-<dd>List virtual machines which may be fenced by fence_virtd (not supported on all backends). </dd>
-<dt><code>metadata </code></dt>
-<dd>Print XML metadata to standard output. </dd>
-</dl>
-<h2>See Also</h2>
-<p><a href="/docs/linux/man/8-fence_virtd/">fence_virtd</a>(8), fence(8), fence_virtd.conf(5) </p>

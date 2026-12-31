@@ -50048,7 +50048,7 @@
 {"id": 344947, "section": "8", "name": "fence_cisco_ucs", "url": "/docs/linux/man/8-fence_cisco_ucs/", "title": "fence_cisco_ucs(8)", "description": "fence_cisco_ucs – Fence agent for Cisco UCS"}
 {"id": 344948, "section": "8", "name": "fence_compute", "url": "/docs/linux/man/8-fence_compute/", "title": "fence_compute(8)", "description": "fence_compute – Fence agent for the automatic resurrection of OpenStack compute instances"}
 {"id": 344949, "section": "8", "name": "fence_cpint", "url": "/docs/linux/man/8-fence_cpint/", "title": "fence_cpint(8)", "description": "fence_cpint – I/O Fencing agent for GFS on s390 and zSeries VM clusters"}
-{"id": 344950, "section": "8", "name": "fence_drac", "url": "/docs/linux/man/8-fence_drac/", "title": "fence_drac(8)", "description": "fence_drac – fencing agent for Dell Remote Access Card"}
+{"id": 344950, "section": "8", "name": "fence_drac", "url": "/docs/linux/man/8-fence_drac/", "title": "fence_drac(8)", "description": "fence_drac – Power Fencing agent for Dell DRAC IV"}
 {"id": 344951, "section": "8", "name": "fence_drac5", "url": "/docs/linux/man/8-fence_drac5/", "title": "fence_drac5(8)", "description": "fence_drac5 – Fence agent for Dell DRAC CMC/5"}
 {"id": 344952, "section": "8", "name": "fence_eaton_snmp", "url": "/docs/linux/man/8-fence_eaton_snmp/", "title": "fence_eaton_snmp(8)", "description": "fence_eaton_snmp – Fence agent for Eaton over SNMP"}
 {"id": 344953, "section": "8", "name": "fence_egenera", "url": "/docs/linux/man/8-fence_egenera/", "title": "fence_egenera(8)", "description": "fence_egenera – I/O Fencing agent for the Egenera BladeFrame"}
@@ -50058,8 +50058,8 @@
 {"id": 344957, "section": "8", "name": "fence_ibmblade", "url": "/docs/linux/man/8-fence_ibmblade/", "title": "fence_ibmblade(8)", "description": "fence_ibmblade – Fence agent for IBM BladeCenter over SNMP"}
 {"id": 344958, "section": "8", "name": "fence_idrac", "url": "/docs/linux/man/8-fence_idrac/", "title": "fence_idrac(8)", "description": "fence_ipmilan – Fence agent for IPMI"}
 {"id": 344959, "section": "8", "name": "fence_ifmib", "url": "/docs/linux/man/8-fence_ifmib/", "title": "fence_ifmib(8)", "description": "fence_ifmib – Fence agent for IF MIB"}
-{"id": 344960, "section": "8", "name": "fence_ilo", "url": "/docs/linux/man/8-fence_ilo/", "title": "fence_ilo(8)", "description": "fence_ilo – Fence agent for HP iLO fence_ilo2 – Fence agent for HP iLO2 (symlink)"}
-{"id": 344961, "section": "8", "name": "fence_ilo2", "url": "/docs/linux/man/8-fence_ilo2/", "title": "fence_ilo2(8)", "description": "fence_ilo2 – Fence agent for HP iLO fence_ilo2 – Fence agent for HP iLO2 (symlink)"}
+{"id": 344960, "section": "8", "name": "fence_ilo", "url": "/docs/linux/man/8-fence_ilo/", "title": "fence_ilo(8)", "description": "fence_ilo – Fence agent for HP iLO"}
+{"id": 344961, "section": "8", "name": "fence_ilo2", "url": "/docs/linux/man/8-fence_ilo2/", "title": "fence_ilo2(8)", "description": "fence_ilo – Fence agent for HP iLO"}
 {"id": 344962, "section": "8", "name": "fence_ilo3", "url": "/docs/linux/man/8-fence_ilo3/", "title": "fence_ilo3(8)", "description": "fence_ipmilan – Fence agent for IPMI"}
 {"id": 344963, "section": "8", "name": "fence_ilo3_ssh", "url": "/docs/linux/man/8-fence_ilo3_ssh/", "title": "fence_ilo3_ssh(8)", "description": "fence_ilo_ssh – Fence agent for HP iLO over SSH"}
 {"id": 344964, "section": "8", "name": "fence_ilo4", "url": "/docs/linux/man/8-fence_ilo4/", "title": "fence_ilo4(8)", "description": "fence_ipmilan – Fence agent for IPMI"}
@@ -50082,21 +50082,21 @@
 {"id": 344981, "section": "8", "name": "fence_rackswitch", "url": "/docs/linux/man/8-fence_rackswitch/", "title": "fence_rackswitch(8)", "description": "fence_rackswitch – I/O Fencing agent for RackSaver RackSwitch"}
 {"id": 344982, "section": "8", "name": "fence_rhevm", "url": "/docs/linux/man/8-fence_rhevm/", "title": "fence_rhevm(8)", "description": "fence_rhevm – Fence agent for RHEV-M REST API"}
 {"id": 344983, "section": "8", "name": "fence_rsa", "url": "/docs/linux/man/8-fence_rsa/", "title": "fence_rsa(8)", "description": "fence_rsa – Fence agent for IBM RSA"}
-{"id": 344984, "section": "8", "name": "fence_rsb", "url": "/docs/linux/man/8-fence_rsb/", "title": "fence_rsb(8)", "description": "fence_rsb – I/O Fencing agent for Fujitsu-Siemens RSB"}
+{"id": 344984, "section": "8", "name": "fence_rsb", "url": "/docs/linux/man/8-fence_rsb/", "title": "fence_rsb(8)", "description": "fence_rsb – Power Fencing agent for Fujitsu-Siemens RSB"}
 {"id": 344985, "section": "8", "name": "fence_sanbox2", "url": "/docs/linux/man/8-fence_sanbox2/", "title": "fence_sanbox2(8)", "description": "fence_sanbox2 – Fence agent for QLogic SANBox2 FC switches"}
 {"id": 344986, "section": "8", "name": "fence_sanlock", "url": "/docs/linux/man/8-fence_sanlock/", "title": "fence_sanlock(8)", "description": "fence_sanlock – fence agent using watchdog and shared storage leases"}
 {"id": 344987, "section": "8", "name": "fence_sanlockd", "url": "/docs/linux/man/8-fence_sanlockd/", "title": "fence_sanlockd(8)", "description": "fence_sanlockd – daemon for fence_sanlock agent"}
 {"id": 344988, "section": "8", "name": "fence_scsi", "url": "/docs/linux/man/8-fence_scsi/", "title": "fence_scsi(8)", "description": "fence_scsi – Fence agent for SCSI persistent reservation"}
 {"id": 344989, "section": "8", "name": "fence_tool", "url": "/docs/linux/man/8-fence_tool/", "title": "fence_tool(8)", "description": "fence_tool – a utility for the fenced daemon"}
 {"id": 344990, "section": "8", "name": "fence_virsh", "url": "/docs/linux/man/8-fence_virsh/", "title": "fence_virsh(8)", "description": "fence_virsh – Fence agent for virsh"}
-{"id": 344991, "section": "8", "name": "fence_virt", "url": "/docs/linux/man/8-fence_virt/", "title": "fence_virt(8)", "description": "fence_virt – Fencing agent for virtual machines using VM Channel"}
+{"id": 344991, "section": "8", "name": "fence_virt", "url": "/docs/linux/man/8-fence_virt/", "title": "fence_virt(8)", "description": "fence_virt – Fence agent for virtual machines"}
 {"id": 344992, "section": "8", "name": "fence_virtd", "url": "/docs/linux/man/8-fence_virtd/", "title": "fence_virtd(8)", "description": "fence_virtd – Fencing host for virtual machines"}
 {"id": 344993, "section": "8", "name": "fence_vixel", "url": "/docs/linux/man/8-fence_vixel/", "title": "fence_vixel(8)", "description": "fence_vixel – I/O Fencing agent for Vixel FC switches"}
 {"id": 344994, "section": "8", "name": "fence_vmware", "url": "/docs/linux/man/8-fence_vmware/", "title": "fence_vmware(8)", "description": "fence_vmware – Fence agent for VMWare"}
 {"id": 344995, "section": "8", "name": "fence_vmware_soap", "url": "/docs/linux/man/8-fence_vmware_soap/", "title": "fence_vmware_soap(8)", "description": "fence_vmware_soap – Fence agent for VMWare over SOAP API"}
 {"id": 344996, "section": "8", "name": "fence_wti", "url": "/docs/linux/man/8-fence_wti/", "title": "fence_wti(8)", "description": "fence_wti – Fence agent for WTI"}
 {"id": 344997, "section": "8", "name": "fence_xcat", "url": "/docs/linux/man/8-fence_xcat/", "title": "fence_xcat(8)", "description": "fence_xcat – I/O Fencing agent for xcat environments"}
-{"id": 344998, "section": "8", "name": "fence_xvm", "url": "/docs/linux/man/8-fence_xvm/", "title": "fence_xvm(8)", "description": "fence_virt – Fencing agent for virtual machines using VM Channel"}
+{"id": 344998, "section": "8", "name": "fence_xvm", "url": "/docs/linux/man/8-fence_xvm/", "title": "fence_xvm(8)", "description": "fence_virt – Fence agent for virtual machines"}
 {"id": 344999, "section": "8", "name": "fence_xvmd", "url": "/docs/linux/man/8-fence_xvmd/", "title": "fence_xvmd(8)", "description": "fence_xvmd – Libvirt-based, general purpose fencing host for virtual machines."}
 {"id": 345000, "section": "8", "name": "fence_zvm", "url": "/docs/linux/man/8-fence_zvm/", "title": "fence_zvm(8)", "description": "fence_zvm – I/O Fencing agent for GFS on s390 and zSeries VM clusters"}
 {"id": 345001, "section": "8", "name": "fenced", "url": "/docs/linux/man/8-fenced/", "title": "fenced(8)", "description": "fenced – the I/O Fencing daemon"}
