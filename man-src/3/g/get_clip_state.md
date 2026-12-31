@@ -8,11 +8,9 @@ url: "/docs/linux/man/3-get_clip_state/"
 description: "get_clip_state – Tells if clipping is on for a bitmap. Allegro game programming library."
 ---
 
-<p> get_clip_state &#8211; Tells if clipping is on for a bitmap. Allegro game programming library.</p>
-<h2>SYNOPSIS</h2>
-<p> <code>#include &lt;<a href="file:/usr/include/allegro.h">allegro.h</a>&gt;</code> </p>
-<p> <code>int get_clip_state(BITMAP *bitmap)</code></p>
-<h2>DESCRIPTION</h2>
-<p> Returns non-zero if clipping is turned on for the specified bitmap and zero otherwise. </p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/3-set_clip_rect/">set_clip_rect</a></code>(3), <code><a href="/docs/linux/man/3-get_clip_rect/">get_clip_rect</a></code>(3), <code><a href="/docs/linux/man/3-add_clip_rect/">add_clip_rect</a></code>(3), <code><a href="/docs/linux/man/3-set_clip_state/">set_clip_state</a></code>(3) </p>
+<p>get_clip_state – Tells if clipping is on for a bitmap. Allegro game programming library.</p> <h2>SYNOPSIS</h2>
+<pre><code>#include &lt;allegro.h&gt;
+int get_clip_state(BITMAP *bitmap)</code></pre><h2>DESCRIPTION</h2>
+<p>Returns non-zero if clipping is turned on for the specified bitmap and zero otherwise.</p>
+ <h2>SEE ALSO</h2>
+<p><b>set_clip_rect</b>(3alleg4), <b>get_clip_rect</b>(3alleg4), <b>add_clip_rect</b>(3alleg4), <b>set_clip_state</b>(3alleg4)</p>

@@ -5,14 +5,11 @@ name: "exfont"
 section: "3"
 letter: "e"
 url: "/docs/linux/man/3-exfont/"
-description: "exfont – Allegro game programming library."
+description: "exfont – Loading and manipulating fonts. Allegro game programming library."
 ---
 
-<p> exfont &#8211; Allegro game programming library.</p>
-<h2>SYNOPSIS</h2>
-<p> <code>#include &lt;<a href="file:/usr/include/allegro.h">allegro.h</a>&gt;</code> </p>
-<p> <code>Example exfont</code></p>
-<h2>DESCRIPTION</h2>
-<p> This is a very simple program showing how to load and manipulate fonts. </p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/3-end_of_main/">END_OF_MAIN</a></code>(3), <code><a href="/docs/linux/man/3-font/">FONT</a></code>(3), <code><a href="/docs/linux/man/3-screen_h/">SCREEN_H</a></code>(3), <code><a href="/docs/linux/man/3-screen_w/">SCREEN_W</a></code>(3), <code>acquire_screen</code>(3), <code><a href="/docs/linux/man/3-allegro_error/">allegro_error</a></code>(3), <code>allegro_init</code>(3), <code><a href="/docs/linux/man/3-allegro_message/">allegro_message</a></code>(3), <code>clear_to_color</code>(3), <code><a href="/docs/linux/man/3-desktop_palette/">desktop_palette</a></code>(3), <code><a href="/docs/linux/man/3-destroy_font/">destroy_font</a></code>(3), <code><a href="/docs/linux/man/3-extract_font_range/">extract_font_range</a></code>(3), <code><a href="/docs/linux/man/3-font/">font</a></code>(3), <code>install_keyboard</code>(3), <code><a href="/docs/linux/man/3-key/">key</a></code>(3), <code><a href="/docs/linux/man/3-load_font/">load_font</a></code>(3), <code><a href="/docs/linux/man/3-makecol/">makecol</a></code>(3), <code><a href="/docs/linux/man/3-merge_fonts/">merge_fonts</a></code>(3), <code><a href="/docs/linux/man/3-readkey/">readkey</a></code>(3), <code>release_screen</code>(3), <code><a href="/docs/linux/man/3-screen/">screen</a></code>(3), <code><a href="/docs/linux/man/3-set_gfx_mode/">set_gfx_mode</a></code>(3), <code><a href="/docs/linux/man/3-set_palette/">set_palette</a></code>(3), <code><a href="/docs/linux/man/3-textout_centre_ex/">textout_centre_ex</a></code>(3) </p>
+<p>exfont – Loading and manipulating fonts. Allegro game programming library.</p> <h2>SYNOPSIS</h2>
+<pre><code>#include &lt;allegro.h&gt;</code></pre><p>Example exfont</p><h2>DESCRIPTION</h2>
+<p>This is a very simple program showing how to load and manipulate fonts.</p>
+ <h2>SEE ALSO</h2>
+<p><b>END_OF_MAIN</b>(3alleg4), <b>FONT</b>(3alleg4), <b>SCREEN_H</b>(3alleg4), <b>SCREEN_W</b>(3alleg4), <b>acquire_screen</b>(3alleg4), <b>allegro_error</b>(3alleg4), <b>allegro_init</b>(3alleg4), <b>allegro_message</b>(3alleg4), <b>clear_to_color</b>(3alleg4), <b>desktop_palette</b>(3alleg4), <b>destroy_font</b>(3alleg4), <b>extract_font_range</b>(3alleg4), <b>font</b>(3alleg4), <b>install_keyboard</b>(3alleg4), <b>key</b>(3alleg4), <b>load_font</b>(3alleg4), <b>makecol</b>(3alleg4), <b>merge_fonts</b>(3alleg4), <b>readkey</b>(3alleg4), <b>release_screen</b>(3alleg4), <b>screen</b>(3alleg4), <b>set_gfx_mode</b>(3alleg4), <b>set_palette</b>(3alleg4), <b>textout_centre_ex</b>(3alleg4)</p>

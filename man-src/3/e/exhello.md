@@ -8,11 +8,8 @@ url: "/docs/linux/man/3-exhello/"
 description: "exhello – Simple graphical \"hello world\" program. Allegro game programming library."
 ---
 
-<p> exhello &#8211; Simple graphical &quot;hello world&quot; program. Allegro game programming library.</p>
-<h2>SYNOPSIS</h2>
-<p> <code>#include &lt;<a href="file:/usr/include/allegro.h">allegro.h</a>&gt;</code> </p>
-<p> <code>Example exhello</code></p>
-<h2>DESCRIPTION</h2>
-<p> This is a very simple program showing how to get into graphics mode and draw text onto the screen. </p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/3-end_of_main/">END_OF_MAIN</a></code>(3), <code><a href="/docs/linux/man/3-screen_h/">SCREEN_H</a></code>(3), <code><a href="/docs/linux/man/3-screen_w/">SCREEN_W</a></code>(3), <code>acquire_screen</code>(3), <code><a href="/docs/linux/man/3-allegro_error/">allegro_error</a></code>(3), <code>allegro_init</code>(3), <code><a href="/docs/linux/man/3-allegro_message/">allegro_message</a></code>(3), <code>clear_to_color</code>(3), <code><a href="/docs/linux/man/3-desktop_palette/">desktop_palette</a></code>(3), <code><a href="/docs/linux/man/3-font/">font</a></code>(3), <code>install_keyboard</code>(3), <code><a href="/docs/linux/man/3-key/">key</a></code>(3), <code><a href="/docs/linux/man/3-makecol/">makecol</a></code>(3), <code><a href="/docs/linux/man/3-readkey/">readkey</a></code>(3), <code>release_screen</code>(3), <code><a href="/docs/linux/man/3-screen/">screen</a></code>(3), <code><a href="/docs/linux/man/3-set_gfx_mode/">set_gfx_mode</a></code>(3), <code><a href="/docs/linux/man/3-set_palette/">set_palette</a></code>(3), <code><a href="/docs/linux/man/3-textout_centre_ex/">textout_centre_ex</a></code>(3) </p>
+<p>exhello – Simple graphical &quot;hello world&quot; program. Allegro game programming library.</p> <h2>SYNOPSIS</h2>
+<pre><code>#include &lt;allegro.h&gt;</code></pre><p>Example exhello</p><h2>DESCRIPTION</h2>
+<p>This is a very simple program showing how to get into graphics mode and draw text onto the screen.</p>
+ <h2>SEE ALSO</h2>
+<p><b>END_OF_MAIN</b>(3alleg4), <b>SCREEN_H</b>(3alleg4), <b>SCREEN_W</b>(3alleg4), <b>acquire_screen</b>(3alleg4), <b>allegro_error</b>(3alleg4), <b>allegro_init</b>(3alleg4), <b>allegro_message</b>(3alleg4), <b>clear_to_color</b>(3alleg4), <b>desktop_palette</b>(3alleg4), <b>font</b>(3alleg4), <b>install_keyboard</b>(3alleg4), <b>key</b>(3alleg4), <b>makecol</b>(3alleg4), <b>readkey</b>(3alleg4), <b>release_screen</b>(3alleg4), <b>screen</b>(3alleg4), <b>set_gfx_mode</b>(3alleg4), <b>set_palette</b>(3alleg4), <b>textout_centre_ex</b>(3alleg4)</p>
