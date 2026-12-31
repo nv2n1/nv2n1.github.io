@@ -5115,7 +5115,7 @@
 {"id": 296158, "section": "1", "name": "gtscompare", "url": "/docs/linux/man/1-gtscompare/", "title": "gtscompare(1)", "description": "gtscompare – compare two GTS files."}
 {"id": 296159, "section": "1", "name": "gtstemplate", "url": "/docs/linux/man/1-gtstemplate/", "title": "gtstemplate(1)", "description": "gtstemplate – generates of a template used to create new object classes."}
 {"id": 296160, "section": "1", "name": "gtypist", "url": "/docs/linux/man/1-gtypist/", "title": "gtypist(1)", "description": "gtypist – a typing tutor with lessons for different keyboards and languages"}
-{"id": 296161, "section": "1", "name": "guake", "url": "/docs/linux/man/1-guake/", "title": "guake(1)", "description": "guake – A drop-down terminal for GNOME environment [image: computer with guake terminal] [image]"}
+{"id": 296161, "section": "1", "name": "guake", "url": "/docs/linux/man/1-guake/", "title": "guake(1)", "description": "guake — A drop-down terminal for GNOME environment."}
 {"id": 296162, "section": "1", "name": "guards", "url": "/docs/linux/man/1-guards/", "title": "guards(1)", "description": "guards – select from a list of files guarded by conditions"}
 {"id": 296163, "section": "1", "name": "gucharmap", "url": "/docs/linux/man/1-gucharmap/", "title": "gucharmap(1)", "description": "gucharmap – Unicode character picker and font browser"}
 {"id": 296164, "section": "1", "name": "guestfish", "url": "/docs/linux/man/1-guestfish/", "title": "guestfish(1)", "description": "guestfish – the guest filesystem shell"}
@@ -5289,7 +5289,7 @@
 {"id": 296332, "section": "1", "name": "helcor", "url": "/docs/linux/man/1-helcor/", "title": "helcor(1)", "description": "helcor – Heliocentric correction of CCD output data file(s)"}
 {"id": 296333, "section": "1", "name": "help", "url": "/docs/linux/man/1-help/", "title": "help(1)", "description": "bash, :, ., [, alias, bg, bind, break, builtin, caller, cd, command, compgen, complete, compopt, continue, declare, dirs, disown, echo, enable, eval, exec, exit, export, false, fc, fg, getopts, has..."}
 {"id": 296334, "section": "1", "name": "help2man", "url": "/docs/linux/man/1-help2man/", "title": "help2man(1)", "description": "help2man – generate a simple manual page"}
-{"id": 296335, "section": "1", "name": "helptext", "url": "/docs/linux/man/1-helptext/", "title": "helptext(1)", "description": "helptext"}
+{"id": 296335, "section": "1", "name": "helptext", "url": "/docs/linux/man/1-helptext/", "title": "helptext(1)", "description": ""}
 {"id": 296336, "section": "1", "name": "helpztags", "url": "/docs/linux/man/1-helpztags/", "title": "helpztags(1)", "description": "helpztags – generate the help tags file for directory"}
 {"id": 296337, "section": "1", "name": "hercules", "url": "/docs/linux/man/1-hercules/", "title": "hercules(1)", "description": "hercules – System/370, ESA/390 and z/Architecture Emulator"}
 {"id": 296338, "section": "1", "name": "hesinfo", "url": "/docs/linux/man/1-hesinfo/", "title": "hesinfo(1)", "description": "hesinfo – find out what is stored in the Hesiod database"}

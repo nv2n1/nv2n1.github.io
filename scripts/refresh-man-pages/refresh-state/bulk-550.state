@@ -1,9 +1,8 @@
-# bulk-550.state - 49 changed (49 updated, 0 added, 29184 lines)
+# bulk-550.state - 47 changed (47 updated, 0 added, 27035 lines)
 1:gtk4-query-settings
 1:gtkterm
 1:gtranslator
 1:gtypist
-1:guake
 1:gucharmap
 1:guestfish
 1:guestfs-building
@@ -29,7 +28,6 @@
 1:halibut
 1:hardening-check
 1:help2man
-1:helptext
 1:herculesstudio
 1:hesinfo
 1:hexchat
