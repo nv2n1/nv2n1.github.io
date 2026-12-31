@@ -8,9 +8,8 @@ url: "/docs/linux/man/1-cinnamon-launcher/"
 description: "cinnamon-launcher – Start or restart a cinnamon session"
 ---
 
-<p> cinnamon-launcher &#8211; Start or restart a cinnamon session</p>
-<h2>SYNOPSIS</h2>
-<h2>DESCRIPTION</h2>
-<p> <code>cinnamon-launcher</code> runs the graphical user interface allowing to start or restart a session of cinnamon desktop.</p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-cinnamon/">cinnamon</a></code>(1) </p>
+<p>cinnamon-launcher – Start or restart a cinnamon session</p> <h2>SYNOPSIS</h2>
+<table> <tr> <td><code>cinnamon-launcher</code></td> <td></td> </tr>
+</table><h2>DESCRIPTION</h2>
+<p><b>cinnamon-launcher</b> runs the graphical user interface allowing to start or restart a session of cinnamon desktop.</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-cinnamon/">cinnamon</a></b>(1)</p>

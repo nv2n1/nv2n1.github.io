@@ -5,65 +5,35 @@ name: "cervisia"
 section: "1"
 letter: "c"
 url: "/docs/linux/man/1-cervisia/"
-description: "Cervisia – Graphical CVS frontend"
+description: "cervisia – A CVS frontend by KDE"
 ---
 
-<p> Cervisia &#8211; Graphical CVS frontend</p>
-<h2>SYNOPSIS</h2>
-<p> <code>cervisia</code><br/>
-&nbsp;&nbsp;&nbsp;[&nbsp;<code>--display</code>&nbsp;<i>display</i>&nbsp;]<br/>
-&nbsp;&nbsp;&nbsp;[&nbsp;<code>--caption</code>&nbsp;<i>caption</i>&nbsp;]<br/>
-&nbsp;&nbsp;&nbsp;[&nbsp;<code>--icon</code>&nbsp;<i>icon</i>&nbsp;]<br/>
-&nbsp;&nbsp;&nbsp;[&nbsp;<code>--miniicon</code>&nbsp;<i>miniicon</i>&nbsp;]<br/>
-&nbsp;&nbsp;&nbsp;[&nbsp;<code>--config</code>&nbsp;<i>filename</i>&nbsp;]<br/>
-&nbsp;&nbsp;&nbsp;[&nbsp;<code>--dcopserver</code>&nbsp;<i>server</i>&nbsp;]<br/>
-&nbsp;&nbsp;&nbsp;[&nbsp;<code>--nocrashhandler</code>&nbsp;]<br/>
-&nbsp;&nbsp;&nbsp;[&nbsp;<code>--waitforwm</code>&nbsp;]<br/>
-&nbsp;&nbsp;&nbsp;[&nbsp;<code>--style</code>&nbsp;<i>style</i>&nbsp;]<br/>
-&nbsp;&nbsp;&nbsp;[&nbsp;<code>--geometry</code>&nbsp;<i>geometry</i>&nbsp;]<br/>
-&nbsp;&nbsp;&nbsp;[&nbsp;<code>--resolve</code>&nbsp;<i>filename</i>&nbsp;]<br/>
-&nbsp;&nbsp;&nbsp;[&nbsp;<code>--log</code>&nbsp;<i>filename</i>&nbsp;]<br/>
-&nbsp;&nbsp;&nbsp;[&nbsp;<code>--annotate</code>&nbsp;<i>filename</i>&nbsp;]<br/>
-&nbsp;&nbsp;&nbsp;[&nbsp;<i>directory</i>&nbsp;]</p>
-<h2>DESCRIPTION</h2>
-<p> Cervisia is a graphical user interface for the Concurrent Versions System. It is based on the KDE libraries and therefore shares their Look&#8217;n&#8217;Feel, configuration and help system.</p>
-<h2>OPTIONS</h2>
-<p> Cervisia accepts the following options:</p>
-<dl>
-<dt><i>directory</i></dt>
-<dd> Tells Cervisia to open the sandbox in <i>directory</i> at startup</dd>
-<dt><code>--resolve</code> <i>filename</i></dt>
-<dd> Shows a resolve dialog for the given file</dd>
-<dt><code>--log</code> <i>filename</i></dt>
-<dd> Shows a log dialog for the given file</dd>
-<dt><code>--annotate</code> <i>filename</i></dt>
-<dd> Shows a annotation dialog for the given file</dd>
-<dt><code>--caption</code> <i>caption</i></dt>
-<dd> Sets the caption, i. e. what is shown in the title bar</dd>
-<dt><code>--icon</code> <i>icon</i></dt>
-<dd> Sets the program&#8217;s icon (used by window managers and panels)</dd>
-<dt><code>--miniicon</code> <i>miniicon</i></dt>
-<dd> Sets the program&#8217;s mini icon (used by window managers and panels)</dd>
-<dt><code>--config</code> <i>filename</i></dt>
-<dd> Uses the given file for the configuration</dd>
-<dt><code>--dcopserver</code> <i>server</i></dt>
-<dd> Sets the dcopserver the program should use</dd>
-<dt><code>--nocrashhandler</code></dt>
-<dd> Disables the crash handler. Use this to get core dumps</dd>
-<dt><code>--waitforwm</code></dt>
-<dd> Waits for a WM_NET compatible windowmanager</dd>
-<dt><code>--style</code> <i>style</i></dt>
-<dd> Sets the application GUI style</dd>
-<dt><code>--geometry</code> <i>geometry</i></dt>
-<dd> Sets the geometry of the main window</dd></dl>
-<h2>FILES</h2>
-<p> <i>_KDECONFDIR_/cervisiarc</i> &#8211; global configuration file </p>
-<p> <i>$HOME/.kde/share/config/cervisiarc</i> &#8211; user-specific configuration file</p>
-<h2>SEE ALSO</h2>
-<p> <i>_KDEHTMLDIR_/en/cervisia/index.html</i> </p>
-<p> <i><a href="/docs/linux/man/1-cvs/">cvs</a></i>(1) </p>
-<p> <i><a rel="nofollow" href="http://cervisia.kde.org/">http://cervisia.kde.org/</a></i></p>
-<h2>AUTHOR</h2>
-<p> Cervisia was originally developed by Bernd Gehrmann and is now maintained by Christian Loose &lt;christian.loose [at] kdemail.net&gt;.</p>
-<h2>REPORTING BUGS</h2>
-<p> Report bugs at <a rel="nofollow" href="http://bugs.kde.org.">http://bugs.kde.org.</a> </p>
+<p>cervisia – A CVS frontend by KDE</p> <h2>SYNOPSIS</h2>
+<pre><code>cervisia [--resolve file] [--log file] [--annotate file] [directory]</code></pre><h2>DESCRIPTION</h2>
+<p>Cervisia is a user friendly version control system front-end. The aim is to support CVS and other version control system programs in a unified interface, featuring conflict resolution, difference and history viewers, status for the working copy files, and support for most version control functions.</p> <h2>OPTIONS</h2>
+<p><b>--resolve</b></p>
+<p>Show resolve dialog for the given file.</p>
+<p><b>--log</b></p>
+<p>Show log dialog for the given file.</p>
+<p><b>--annotate</b> <i>file</i></p>
+<p>Show annotation dialog for the given file.</p>
+<p><b></b><i>directory</i></p>
+<p>The sandbox to be loaded.</p> <h2>SEE ALSO</h2>
+<p>More detailed user documentation is available from <b>help:/cervisia</b>[1] (either enter this URL into Konqueror, or run <b></b><b>khelpcenter</b><b></b> <b></b><b></b><i>help:/cervisia</i>).</p>
+<p>kf5options(7)</p>
+<p>qt5options(7)</p>
+<p><a href="/docs/linux/man/1-cvs/">cvs</a>(1)</p>
+<p>There is also further information available at the <b>Cervisia Page</b>[2]</p> <h2>AUTHORS</h2>
+<p>To list the authors of Cervisia use <b></b><b>cervisia</b><b> </b><b></b><b>--author</b> in a terminal.</p> <h2>AUTHOR</h2>
+<p><b>Burkhard Lück</b> &lt;lueck@hube-lueck.de&gt;</p>
+<p>Author.</p> <h2>NOTES</h2>
+<dl> 
+<dt> 1.</dt> 
+<dd>help:/cervisia</dd>
+</dl>
+<p>help:/cervisia</p>
+<dl> 
+<dt> 2.</dt> 
+<dd>Cervisia Page</dd>
+</dl>
+<p>https://www.kde.org/applications/development/cervisia/</p>

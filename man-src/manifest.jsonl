@@ -1184,7 +1184,7 @@
 {"id": 292191, "section": "1", "name": "cefpdflatex", "url": "/docs/linux/man/1-cefpdflatex/", "title": "cefpdflatex(1)", "description": "bg5latex – Use LaTeX directly on a Big5 encoded .tex file bg5pdflatex – Use pdfLaTeX directly on a Big5 encoded .tex file bg5+latex - Use LaTeX directly on a Big5+ encoded .tex file bg5+pdflatex - Use pdfLaTeX..."}
 {"id": 292192, "section": "1", "name": "cefsconv", "url": "/docs/linux/man/1-cefsconv/", "title": "cefsconv(1)", "description": "cefsconv – convert a TeX document in SJIS encoding containing CEF macros into `preprocessed' form."}
 {"id": 292193, "section": "1", "name": "cefslatex", "url": "/docs/linux/man/1-cefslatex/", "title": "cefslatex(1)", "description": "bg5latex – Use LaTeX directly on a Big5 encoded .tex file bg5pdflatex – Use pdfLaTeX directly on a Big5 encoded .tex file bg5+latex - Use LaTeX directly on a Big5+ encoded .tex file bg5+pdflatex - Use pdfLaTeX..."}
-{"id": 292194, "section": "1", "name": "cefspdflatex", "url": "/docs/linux/man/1-cefspdflatex/", "title": "cefspdflatex(1)", "description": "bg5latex – Use LaTeX directly on a Big5 encoded .tex file bg5pdflatex – Use pdfLaTeX directly on a Big5 encoded .tex file bg5+latex – Use LaTeX directly on a Big5+ encoded .tex file bg5+pdflatex – ..."}
+{"id": 292194, "section": "1", "name": "cefspdflatex", "url": "/docs/linux/man/1-cefspdflatex/", "title": "cefspdflatex(1)", "description": "bg5latex – Use LaTeX directly on a Big5 encoded .tex file bg5pdflatex – Use pdfLaTeX directly on a Big5 encoded .tex file bg5+latex - Use LaTeX directly on a Big5+ encoded .tex file bg5+pdflatex - Use pdfLaTeX..."}
 {"id": 292195, "section": "1", "name": "celeste_standalone", "url": "/docs/linux/man/1-celeste_standalone/", "title": "celeste_standalone(1)", "description": "celeste_standalone – Cloud identification"}
 {"id": 292196, "section": "1", "name": "centerim", "url": "/docs/linux/man/1-centerim/", "title": "centerim(1)", "description": "centerim – a text mode based IM client for Linux, *BSD, Sun Solaris, MacOS X and possibly, other Unices. ICQ2000, Yahoo!, AIM TOC, IRC, MSN, Gadu-Gadu and Jabber protocols are now supported. Intern..."}
 {"id": 292197, "section": "1", "name": "centerim5", "url": "/docs/linux/man/1-centerim5/", "title": "centerim5(1)", "description": "centerim5 – a text-mode IM client for Linux, *BSD, Solaris and other Unices that uses libpurple as a communication backend."}
@@ -1199,12 +1199,12 @@
 {"id": 292206, "section": "1", "name": "certmgr", "url": "/docs/linux/man/1-certmgr/", "title": "certmgr(1)", "description": "certmgr – Mono Certificate Manager (CLI version)"}
 {"id": 292207, "section": "1", "name": "certutil", "url": "/docs/linux/man/1-certutil/", "title": "certutil(1)", "description": "certutil – Manage keys and certificate in both NSS databases and other NSS tokens"}
 {"id": 292208, "section": "1", "name": "certwatch", "url": "/docs/linux/man/1-certwatch/", "title": "certwatch(1)", "description": "certwatch – generate SSL certificate expiry warnings"}
-{"id": 292209, "section": "1", "name": "cervisia", "url": "/docs/linux/man/1-cervisia/", "title": "cervisia(1)", "description": "Cervisia – Graphical CVS frontend"}
+{"id": 292209, "section": "1", "name": "cervisia", "url": "/docs/linux/man/1-cervisia/", "title": "cervisia(1)", "description": "cervisia – A CVS frontend by KDE"}
 {"id": 292210, "section": "1", "name": "cfftot1", "url": "/docs/linux/man/1-cfftot1/", "title": "cfftot1(1)", "description": "cfftot1 – convert PostScript font from CFF to Type 1"}
 {"id": 292211, "section": "1", "name": "cfgmaint", "url": "/docs/linux/man/1-cfgmaint/", "title": "cfgmaint(1)", "description": ""}
 {"id": 292212, "section": "1", "name": "cfgmaker", "url": "/docs/linux/man/1-cfgmaker/", "title": "cfgmaker(1)", "description": "cfgmaker – Creates mrtg.cfg files (for mrtg-2.17.10)"}
 {"id": 292213, "section": "1", "name": "cftp", "url": "/docs/linux/man/1-cftp/", "title": "cftp(1)", "description": "cftp – Conch command-line SFTP client"}
-{"id": 292214, "section": "1", "name": "cfv", "url": "/docs/linux/man/1-cfv/", "title": "cfv(1)", "description": "cfv – Verify file consistency with .sfv, .csv, .crc, .md5, md5sum, sha1sum, .torrent, par, or par2 files"}
+{"id": 292214, "section": "1", "name": "cfv", "url": "/docs/linux/man/1-cfv/", "title": "cfv(1)", "description": "cfv – Verify file consistency with .sfv, .csv, .crc, .md5, md5sum, sha1sum, sha224sum, sha256sum, sha384sum, sha512sum, .torrent, par, or par2 files"}
 {"id": 292215, "section": "1", "name": "cg_annotate", "url": "/docs/linux/man/1-cg_annotate/", "title": "cg_annotate(1)", "description": "cg_annotate – post-processing tool for Cachegrind"}
 {"id": 292216, "section": "1", "name": "cg_diff", "url": "/docs/linux/man/1-cg_diff/", "title": "cg_diff(1)", "description": "cg_diff – (deprecated) diffs two Cachegrind output files"}
 {"id": 292217, "section": "1", "name": "cg_merge", "url": "/docs/linux/man/1-cg_merge/", "title": "cg_merge(1)", "description": "cg_merge – (deprecated) merges multiple Cachegrind output files into one"}
@@ -1218,14 +1218,14 @@
 {"id": 292225, "section": "1", "name": "cgget", "url": "/docs/linux/man/1-cgget/", "title": "cgget(1)", "description": "cgget – print parameter(s) of given group(s)"}
 {"id": 292226, "section": "1", "name": "cgi_to_db", "url": "/docs/linux/man/1-cgi_to_db/", "title": "cgi_to_db(1)", "description": "cgi_to_db – convert stored CGI files (from CGI.pm) to fsdb"}
 {"id": 292227, "section": "1", "name": "cgm2ncgm", "url": "/docs/linux/man/1-cgm2ncgm/", "title": "cgm2ncgm(1)", "description": "cgm2ncgm ncgm2cgm – filter NCAR CGM to/from vanilla CGM"}
-{"id": 292228, "section": "1", "name": "cgps", "url": "/docs/linux/man/1-cgps/", "title": "cgps(1)", "description": "gps, xgps, xgpsspeed, cgps, lcdgps, gegps – test clients for gpsd"}
+{"id": 292228, "section": "1", "name": "cgps", "url": "/docs/linux/man/1-cgps/", "title": "cgps(1)", "description": "cgps – curses terminal client for gpsd"}
 {"id": 292229, "section": "1", "name": "cgpxlogger", "url": "/docs/linux/man/1-cgpxlogger/", "title": "cgpxlogger(1)", "description": "gps, xgps, xgpsspeed, cgps, lcdgps, cgpxlogger – test clients for gpsd"}
 {"id": 292230, "section": "1", "name": "cgset", "url": "/docs/linux/man/1-cgset/", "title": "cgset(1)", "description": "cgset – set the parameters of given cgroup(s)"}
 {"id": 292231, "section": "1", "name": "cgsnapshot", "url": "/docs/linux/man/1-cgsnapshot/", "title": "cgsnapshot(1)", "description": "cgsnapshot – generate the configuration file for given controllers"}
 {"id": 292232, "section": "1", "name": "chacl", "url": "/docs/linux/man/1-chacl/", "title": "chacl(1)", "description": "chacl – change the access control list of a file or directory"}
 {"id": 292233, "section": "1", "name": "chafa", "url": "/docs/linux/man/1-chafa/", "title": "chafa(1)", "description": "chafa – Character art facsimile generator"}
 {"id": 292234, "section": "1", "name": "chage", "url": "/docs/linux/man/1-chage/", "title": "chage(1)", "description": "chage – change user password expiry information"}
-{"id": 292235, "section": "1", "name": "chainsaw", "url": "/docs/linux/man/1-chainsaw/", "title": "chainsaw(1)", "description": "chainsaw – GUI based log viewer"}
+{"id": 292235, "section": "1", "name": "chainsaw", "url": "/docs/linux/man/1-chainsaw/", "title": "chainsaw(1)", "description": "chainsaw – Cut a gene tree based on a reconciliation"}
 {"id": 292236, "section": "1", "name": "changestool", "url": "/docs/linux/man/1-changestool/", "title": "changestool(1)", "description": "changestool – verify, dump, modify, create or fix Debian .changes files"}
 {"id": 292237, "section": "1", "name": "chardet", "url": "/docs/linux/man/1-chardet/", "title": "chardet(1)", "description": "chardet – universal character encoding detector"}
 {"id": 292238, "section": "1", "name": "chardet3", "url": "/docs/linux/man/1-chardet3/", "title": "chardet3(1)", "description": "chardet3 – universal character encoding detector"}
@@ -1245,7 +1245,7 @@
 {"id": 292252, "section": "1", "name": "check_updates", "url": "/docs/linux/man/1-check_updates/", "title": "check_updates(1)", "description": ""}
 {"id": 292253, "section": "1", "name": "checkbashisms", "url": "/docs/linux/man/1-checkbashisms/", "title": "checkbashisms(1)", "description": "checkbashisms – check for bashisms in /bin/sh scripts"}
 {"id": 292254, "section": "1", "name": "checkdigits-pl", "url": "/docs/linux/man/1-checkdigits-pl/", "title": "checkdigits-pl(1)", "description": ""}
-{"id": 292255, "section": "1", "name": "checkisomd5", "url": "/docs/linux/man/1-checkisomd5/", "title": "checkisomd5(1)", "description": "checkisomd5 — check an MD5 checksum implanted by implantisomd5"}
+{"id": 292255, "section": "1", "name": "checkisomd5", "url": "/docs/linux/man/1-checkisomd5/", "title": "checkisomd5(1)", "description": "checkisomd5 – check an MD5 checksum implanted by implantisomd5"}
 {"id": 292256, "section": "1", "name": "checkmk", "url": "/docs/linux/man/1-checkmk/", "title": "checkmk(1)", "description": "checkmk – Awk script for generating C unit tests for use with the Check unit testing framework."}
 {"id": 292257, "section": "1", "name": "checkpto", "url": "/docs/linux/man/1-checkpto/", "title": "checkpto(1)", "description": "checkpto – Helper program for Hugin's assistant"}
 {"id": 292258, "section": "1", "name": "cheese", "url": "/docs/linux/man/1-cheese/", "title": "cheese(1)", "description": "cheese – tool to take pictures and videos from your webcam"}
@@ -1330,14 +1330,14 @@
 {"id": 292337, "section": "1", "name": "clang-9", "url": "/docs/linux/man/1-clang-9/", "title": "clang-9(1)", "description": "clang – the Clang C, C++, and Objective-C compiler"}
 {"id": 292338, "section": "1", "name": "clang-format-10", "url": "/docs/linux/man/1-clang-format-10/", "title": "clang-format-10(1)", "description": "clang-format – manual page for clang-format 10"}
 {"id": 292339, "section": "1", "name": "clang-format-diff-10", "url": "/docs/linux/man/1-clang-format-diff-10/", "title": "clang-format-diff-10(1)", "description": "clang-format-diff.py – manual page for clang-format-diff.py 10"}
-{"id": 292340, "section": "1", "name": "clang-format-diff", "url": "/docs/linux/man/1-clang-format-diff/", "title": "clang-format-diff(1)", "description": "clang-format-diff.py – manual page for clang-format-diff.py 10"}
-{"id": 292341, "section": "1", "name": "clang-format", "url": "/docs/linux/man/1-clang-format/", "title": "clang-format(1)", "description": "clang-format – manual page for clang-format 10"}
+{"id": 292340, "section": "1", "name": "clang-format-diff", "url": "/docs/linux/man/1-clang-format-diff/", "title": "clang-format-diff(1)", "description": "clang-format-diff.py – manual page for clang-format-diff.py 22"}
+{"id": 292341, "section": "1", "name": "clang-format", "url": "/docs/linux/man/1-clang-format/", "title": "clang-format(1)", "description": "clang-format – manual page for clang-format 22"}
 {"id": 292342, "section": "1", "name": "clang-tblgen-14", "url": "/docs/linux/man/1-clang-tblgen-14/", "title": "clang-tblgen-14(1)", "description": "clang-tblgen – Description to C++ Code for Clang"}
 {"id": 292343, "section": "1", "name": "clang", "url": "/docs/linux/man/1-clang/", "title": "clang(1)", "description": "clang – the Clang C, C++, and Objective-C compiler"}
 {"id": 292344, "section": "1", "name": "clangd-10", "url": "/docs/linux/man/1-clangd-10/", "title": "clangd-10(1)", "description": "clangd – manual page for clangd 10"}
 {"id": 292345, "section": "1", "name": "clangd-14", "url": "/docs/linux/man/1-clangd-14/", "title": "clangd-14(1)", "description": "clangd – manual page for clangd 14"}
-{"id": 292346, "section": "1", "name": "clangd", "url": "/docs/linux/man/1-clangd/", "title": "clangd(1)", "description": "clangd – manual page for clangd 14"}
-{"id": 292347, "section": "1", "name": "claws-mail", "url": "/docs/linux/man/1-claws-mail/", "title": "claws-mail(1)", "description": "Claws Mail – a GTK+ based fast email and news client"}
+{"id": 292346, "section": "1", "name": "clangd", "url": "/docs/linux/man/1-clangd/", "title": "clangd(1)", "description": "clangd – manual page for clangd 22"}
+{"id": 292347, "section": "1", "name": "claws-mail", "url": "/docs/linux/man/1-claws-mail/", "title": "claws-mail(1)", "description": "claws-mail – a GTK based fast email and news client"}
 {"id": 292348, "section": "1", "name": "clc-clbuild", "url": "/docs/linux/man/1-clc-clbuild/", "title": "clc-clbuild(1)", "description": "clc-clbuild – clc enabled clbuild wrapper"}
 {"id": 292349, "section": "1", "name": "clc-lisp", "url": "/docs/linux/man/1-clc-lisp/", "title": "clc-lisp(1)", "description": "clc-clbuild – invoke lisp with clbuild active"}
 {"id": 292350, "section": "1", "name": "clc-register-user-package", "url": "/docs/linux/man/1-clc-register-user-package/", "title": "clc-register-user-package(1)", "description": "clc-(un)register-user-package – registers a user asdf system"}
@@ -1357,8 +1357,8 @@
 {"id": 292364, "section": "1", "name": "clipfilter", "url": "/docs/linux/man/1-clipfilter/", "title": "clipfilter(1)", "description": "clipfilter – Run various conversions for your clipboard data."}
 {"id": 292365, "section": "1", "name": "clipit", "url": "/docs/linux/man/1-clipit/", "title": "clipit(1)", "description": "ClipIt – Lightweight GTK+ Clipboard Manager"}
 {"id": 292366, "section": "1", "name": "clipjoin", "url": "/docs/linux/man/1-clipjoin/", "title": "clipjoin(1)", "description": "clipjoin – Remove superfluous spaces from the clipboard."}
-{"id": 292367, "section": "1", "name": "clisp", "url": "/docs/linux/man/1-clisp/", "title": "clisp(1)", "description": "clisp – ANSI Common Lisp compiler, interpreter and debugger."}
-{"id": 292368, "section": "1", "name": "cloc", "url": "/docs/linux/man/1-cloc/", "title": "cloc(1)", "description": "cloc – Count, and compute differences of, lines of source code and comments."}
+{"id": 292367, "section": "1", "name": "clisp", "url": "/docs/linux/man/1-clisp/", "title": "clisp(1)", "description": "clisp – ANSI[38] Common Lisp[1] compiler, interpreter and debugger."}
+{"id": 292368, "section": "1", "name": "cloc", "url": "/docs/linux/man/1-cloc/", "title": "cloc(1)", "description": "cloc – Count, or compute differences of, lines of source code and comments."}
 {"id": 292369, "section": "1", "name": "clogin", "url": "/docs/linux/man/1-clogin/", "title": "clogin(1)", "description": "clogin – Cisco login script"}
 {"id": 292370, "section": "1", "name": "cloud-publish-image", "url": "/docs/linux/man/1-cloud-publish-image/", "title": "cloud-publish-image(1)", "description": "cloud-publish-image – publish a cloud image"}
 {"id": 292371, "section": "1", "name": "cloud-publish-tarball", "url": "/docs/linux/man/1-cloud-publish-tarball/", "title": "cloud-publish-tarball(1)", "description": "cloud-publish-tarball – publish a cloud archive"}
@@ -1386,7 +1386,7 @@
 {"id": 292393, "section": "1", "name": "cluster", "url": "/docs/linux/man/1-cluster/", "title": "cluster(1)", "description": "cluster – find clusters in a graph and augment the graph with this information."}
 {"id": 292394, "section": "1", "name": "clusterdb", "url": "/docs/linux/man/1-clusterdb/", "title": "clusterdb(1)", "description": "clusterdb – cluster a PostgreSQL database"}
 {"id": 292395, "section": "1", "name": "clutter-scan-immodules", "url": "/docs/linux/man/1-clutter-scan-immodules/", "title": "clutter-scan-immodules(1)", "description": "clutter-scan-immodules — program to scan immodules and generate configuration files"}
-{"id": 292396, "section": "1", "name": "cmake-gui", "url": "/docs/linux/man/1-cmake-gui/", "title": "cmake-gui(1)", "description": "cmake-gui - CMake GUI. USAGE cmake - gui[options] cmake - gui[options]<path - to - source> cmake - gui[options]<path - to - existing - build> DESCRIPTION The \"cmake-gui\" executable is the CMake GUI..."}
+{"id": 292396, "section": "1", "name": "cmake-gui", "url": "/docs/linux/man/1-cmake-gui/", "title": "cmake-gui(1)", "description": "cmake-gui – CMake GUI Command-Line Reference"}
 {"id": 292397, "section": "1", "name": "cmake", "url": "/docs/linux/man/1-cmake/", "title": "cmake(1)", "description": "cmake – CMake Command-Line Reference"}
 {"id": 292398, "section": "1", "name": "cmake3-gui", "url": "/docs/linux/man/1-cmake3-gui/", "title": "cmake3-gui(1)", "description": "cmake-gui – CMake GUI Command-Line Reference"}
 {"id": 292399, "section": "1", "name": "cmake3", "url": "/docs/linux/man/1-cmake3/", "title": "cmake3(1)", "description": "cmake – CMake Command-Line Reference"}
@@ -1429,7 +1429,7 @@
 {"id": 292436, "section": "1", "name": "collectl2pcp", "url": "/docs/linux/man/1-collectl2pcp/", "title": "collectl2pcp(1)", "description": "collectl2pcp – import collectl data to a PCP archive"}
 {"id": 292437, "section": "1", "name": "colmux", "url": "/docs/linux/man/1-colmux/", "title": "colmux(1)", "description": "colmux – multiplex communications to multiple systems running collectl from a single system"}
 {"id": 292438, "section": "1", "name": "colordiff", "url": "/docs/linux/man/1-colordiff/", "title": "colordiff(1)", "description": "colordiff – a tool to colorize diff output"}
-{"id": 292439, "section": "1", "name": "colorize", "url": "/docs/linux/man/1-colorize/", "title": "colorize(1)", "description": "colorize – A robust log colorizer"}
+{"id": 292439, "section": "1", "name": "colorize", "url": "/docs/linux/man/1-colorize/", "title": "colorize(1)", "description": "colorize – colorize text on terminal with ANSI escape sequences"}
 {"id": 292440, "section": "1", "name": "colormgr", "url": "/docs/linux/man/1-colormgr/", "title": "colormgr(1)", "description": "colormgr – Color Manager Testing Tool"}
 {"id": 292441, "section": "1", "name": "colrm", "url": "/docs/linux/man/1-colrm/", "title": "colrm(1)", "description": "colrm – remove columns from a file"}
 {"id": 292442, "section": "1", "name": "column", "url": "/docs/linux/man/1-column/", "title": "column(1)", "description": "column – columnate lists"}
