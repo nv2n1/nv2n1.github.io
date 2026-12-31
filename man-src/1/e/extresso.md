@@ -8,40 +8,31 @@ url: "/docs/linux/man/1-extresso/"
 description: "extresso – wrapper for wrestool and icotool"
 ---
 
-<p> extresso &#8211; wrapper for wrestool and icotool </p>
-<h2>SYNOPSIS</h2>
-<p> <code>extresso</code> [<i>OPTIONS</i>]&#8230; [<i>FILE</i>]&#8230;</p>
-<h2>DESCRIPTION</h2>
-<p> This manual page documents briefly the <code>extresso</code> command. This manual page was written for the Debian GNU distribution because the original program does not have a manual page. </p>
-<p> Extresso reads resource scripts, and uses wrestool to extract the listed resources and icotool to convert them (if necessary).</p>
-<h2>OPTIONS</h2>
-<p> These programs follow the usual GNU command line syntax, with long options starting with two dashes (`-&#8216;).</p>
-<dl>
-<dt><code>-o,</code>--output=DIR</dt>
-<dd> Where to place extracted files (default `.&#8217;).</dd>
-<dt><code>--format=FORMAT</code></dt>
-<dd> Extraction format of icon resources, passed to icotool.</dd>
-<dt><code>-b,</code>--base=DIR</dt>
-<dd> Base directory of local files in scripts. (This will be appended to &#8220;file&#8221; lines in the scripts.)</dd>
-<dt><code>-i,</code>--interactive</dt>
-<dd> Prompt before extraction.</dd>
-<dt><code>-v,</code>--verbose</dt>
-<dd> Explain what is being done.</dd>
-<dt><code>--help</code></dt>
-<dd> Display a help message and exit.</dd>
-<dt><code>--version</code></dt>
-<dd> Output version information and exit.</dd></dl>
-<h2>EXAMPLES</h2>
-<p> Extract all resources from shell32.dll using the resource script &#8220;win98_shell32&#8221;, assuming it is available in &#8220;/windows/windows/system/shell32.dll&#8221;, and placing output in &#8220;out/&#8221;: </p>
-<p>&nbsp;&nbsp;$&nbsp;extresso ../data/resscripts/win98_shell32 --base=/windows/windows --output=out/<br/>
-&nbsp;&nbsp;$&nbsp;find out/&nbsp;-type f | wc -l<br/>
-&nbsp;&nbsp;339<br/>
-&nbsp;&nbsp;$</p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-genresscript/">genresscript</a></code>(1), <code><a href="/docs/linux/man/1-icotool/">icotool</a></code>(1), <code><a href="/docs/linux/man/1-wrestool/">wrestool</a></code>(1).</p>
-<h2>AUTHOR</h2>
-<p> This manual page was written by Colin Watson &lt;cjwatson [at] debian.org&gt; and Oskar Liljeblad &lt;oskar [at] osk.mine.nu&gt;.</p>
-<h2>COPYRIGHT</h2>
-<p> Copyright &#169; 2001 Colin Watson </p>
-<p> Copyright &#169; 2001 Oskar Liljeblad </p>
-<p> This is free software; see the source for copying conditions. There is NO warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. </p>
+<p>extresso – wrapper for wrestool and icotool</p> <h2>SYNOPSIS</h2>
+<pre><code>extresso [OPTIONS]... [FILE]...</code></pre><h2>DESCRIPTION</h2>
+<p>This manual page documents briefly the <b>extresso</b> command. This manual page was written for the Debian GNU distribution because the original program does not have a manual page.</p>
+<p>Extresso reads resource scripts, and uses wrestool to extract the listed resources and icotool to convert them (if necessary).</p> <h2>OPTIONS</h2>
+<p>These programs follow the usual GNU command line syntax, with long options starting with two dashes (`-').</p>
+<dl> 
+<dt><b>-o,</b>--output=DIR</dt> 
+<dd>Where to place extracted files (default `.').</dd> 
+<dt><b>--format=FORMAT</b></dt> 
+<dd>Extraction format of icon resources, passed to icotool.</dd> 
+<dt><b>-b,</b>--base=DIR</dt> 
+<dd>Base directory of local files in scripts. (This will be appended to ``file'' lines in the scripts.)</dd> 
+<dt><b>-i,</b>--interactive</dt> 
+<dd>Prompt before extraction.</dd> 
+<dt><b>-v,</b>--verbose</dt> 
+<dd>Explain what is being done.</dd> 
+<dt><b>--help</b></dt> 
+<dd>Display a help message and exit.</dd> 
+<dt><b>--version</b></dt> 
+<dd>Output version information and exit.</dd>
+</dl> <h2>EXAMPLES</h2>
+<p>Extract all resources from shell32.dll using the resource script ``win98_shell32'', assuming it is available in ``/windows/windows/system/shell32.dll'', and placing output in ``out/'':</p>
+<p> <br/> $ extresso ../data/resscripts/win98_shell32 --base=/windows/windows --output=out/ <br/> $ find out/ -type f | wc -l <br/> 339 <br/> $</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-genresscript/">genresscript</a></b>(1), <b><a href="/docs/linux/man/1-icotool/">icotool</a></b>(1), <b><a href="/docs/linux/man/1-wrestool/">wrestool</a></b>(1).</p> <h2>AUTHOR</h2>
+<p>This manual page was written by Colin Watson &lt;cjwatson@debian.org&gt; and Oskar Liljeblad &lt;oskar@osk.mine.nu&gt;.</p> <h2>COPYRIGHT</h2>
+<p>Copyright © 2001 Colin Watson</p>
+<p>Copyright © 2001 Oskar Liljeblad</p>
+<p>This is free software; see the source for copying conditions. There is NO warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.</p>

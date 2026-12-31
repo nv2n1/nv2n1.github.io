@@ -2123,9 +2123,9 @@
 {"id": 293130, "section": "1", "name": "disdvi", "url": "/docs/linux/man/1-disdvi/", "title": "disdvi(1)", "description": "disdvi – `disassemble' a (p)TeX or XeTeX DVI file"}
 {"id": 293131, "section": "1", "name": "disktype", "url": "/docs/linux/man/1-disktype/", "title": "disktype(1)", "description": "disktype – disk format detector"}
 {"id": 293132, "section": "1", "name": "dislocate", "url": "/docs/linux/man/1-dislocate/", "title": "dislocate(1)", "description": "dislocate – disconnect and reconnect processes"}
-{"id": 293133, "section": "1", "name": "dislocker-file", "url": "/docs/linux/man/1-dislocker-file/", "title": "dislocker-file(1)", "description": "Dislocker file – Read BitLocker encrypted volumes under Linux, OSX and FreeBSD."}
-{"id": 293134, "section": "1", "name": "dislocker-find", "url": "/docs/linux/man/1-dislocker-find/", "title": "dislocker-find(1)", "description": "Dislocker find – Find BitLocker-encrypted volumes."}
-{"id": 293135, "section": "1", "name": "dislocker-fuse", "url": "/docs/linux/man/1-dislocker-fuse/", "title": "dislocker-fuse(1)", "description": "Dislocker fuse – Read/write BitLocker encrypted volumes under Linux, OSX and FreeBSD."}
+{"id": 293133, "section": "1", "name": "dislocker-file", "url": "/docs/linux/man/1-dislocker-file/", "title": "dislocker-file(1)", "description": "Dislocker-file – Read BitLocker encrypted volumes under Linux, OSX and FreeBSD."}
+{"id": 293134, "section": "1", "name": "dislocker-find", "url": "/docs/linux/man/1-dislocker-find/", "title": "dislocker-find(1)", "description": "Dislocker-find – Find BitLocker-encrypted volumes."}
+{"id": 293135, "section": "1", "name": "dislocker-fuse", "url": "/docs/linux/man/1-dislocker-fuse/", "title": "dislocker-fuse(1)", "description": "Dislocker-fuse – Read/write BitLocker encrypted volumes under Linux, OSX and FreeBSD."}
 {"id": 293136, "section": "1", "name": "disown", "url": "/docs/linux/man/1-disown/", "title": "disown(1)", "description": "bash, :, ., [, alias, bg, bind, break, builtin, caller, cd, command, compgen, complete, compopt, continue, declare, dirs, disown, echo, enable, eval, exec, exit, export, false, fc, fg, getopts, has..."}
 {"id": 293137, "section": "1", "name": "disper", "url": "/docs/linux/man/1-disper/", "title": "disper(1)", "description": "disper – on-the-fly display switcher"}
 {"id": 293138, "section": "1", "name": "display-im6", "url": "/docs/linux/man/1-display-im6/", "title": "display-im6(1)", "description": "display – displays an image or image sequence on any X server."}
@@ -2172,20 +2172,20 @@
 {"id": 293179, "section": "1", "name": "dmxtodmx", "url": "/docs/linux/man/1-dmxtodmx/", "title": "dmxtodmx(1)", "description": "dmxtodmx – dmx configuration file parser and printer"}
 {"id": 293180, "section": "1", "name": "dnsdist", "url": "/docs/linux/man/1-dnsdist/", "title": "dnsdist(1)", "description": "dnsdist – tool to balance DNS queries over downstream servers"}
 {"id": 293181, "section": "1", "name": "dnsdomainname", "url": "/docs/linux/man/1-dnsdomainname/", "title": "dnsdomainname(1)", "description": "hostname – show or set the system's host name domainname – show or set the system's NIS/YP domain name ypdomainname – show or set the system's NIS/YP domain name nisdomainname – show or set the sys..."}
-{"id": 293182, "section": "1", "name": "dnsfilter", "url": "/docs/linux/man/1-dnsfilter/", "title": "dnsfilter(1)", "description": ""}
+{"id": 293182, "section": "1", "name": "dnsfilter", "url": "/docs/linux/man/1-dnsfilter/", "title": "dnsfilter(1)", "description": "dnsfilter – reverse-resolves IP addresses, converting them to host names."}
 {"id": 293183, "section": "1", "name": "dnsget", "url": "/docs/linux/man/1-dnsget/", "title": "dnsget(1)", "description": "dnsget – DNS lookup utility"}
-{"id": 293184, "section": "1", "name": "dnsip", "url": "/docs/linux/man/1-dnsip/", "title": "dnsip(1)", "description": ""}
-{"id": 293185, "section": "1", "name": "dnsipq", "url": "/docs/linux/man/1-dnsipq/", "title": "dnsipq(1)", "description": ""}
-{"id": 293186, "section": "1", "name": "dnsname", "url": "/docs/linux/man/1-dnsname/", "title": "dnsname(1)", "description": ""}
+{"id": 293184, "section": "1", "name": "dnsip", "url": "/docs/linux/man/1-dnsip/", "title": "dnsip(1)", "description": "dnsip – lookup IP addresses"}
+{"id": 293185, "section": "1", "name": "dnsipq", "url": "/docs/linux/man/1-dnsipq/", "title": "dnsipq(1)", "description": "dnsipq – dns lookup tool"}
+{"id": 293186, "section": "1", "name": "dnsname", "url": "/docs/linux/man/1-dnsname/", "title": "dnsname(1)", "description": "dnsname – does a reverse lookup for the IP address"}
 {"id": 293187, "section": "1", "name": "dnsperf", "url": "/docs/linux/man/1-dnsperf/", "title": "dnsperf(1)", "description": "dnsperf – test the performance of a DNS server"}
-{"id": 293188, "section": "1", "name": "dnsq", "url": "/docs/linux/man/1-dnsq/", "title": "dnsq(1)", "description": ""}
-{"id": 293189, "section": "1", "name": "dnsqr", "url": "/docs/linux/man/1-dnsqr/", "title": "dnsqr(1)", "description": ""}
+{"id": 293188, "section": "1", "name": "dnsq", "url": "/docs/linux/man/1-dnsq/", "title": "dnsq(1)", "description": "dnsq – sends a non-recursive DNS query to DNS server"}
+{"id": 293189, "section": "1", "name": "dnsqr", "url": "/docs/linux/man/1-dnsqr/", "title": "dnsqr(1)", "description": "dnsqr – asks for records of type t under the domain name fqdn"}
 {"id": 293190, "section": "1", "name": "dnsreplay", "url": "/docs/linux/man/1-dnsreplay/", "title": "dnsreplay(1)", "description": "dnsreplay – A PowerDNS nameserver debugging tool"}
 {"id": 293191, "section": "1", "name": "dnsscope", "url": "/docs/linux/man/1-dnsscope/", "title": "dnsscope(1)", "description": "dnsscope – A PowerDNS nameserver debugging tool"}
 {"id": 293192, "section": "1", "name": "dnssort", "url": "/docs/linux/man/1-dnssort/", "title": "dnssort(1)", "description": "dnssort – sort DNS hostnames"}
 {"id": 293193, "section": "1", "name": "dnstcpbench", "url": "/docs/linux/man/1-dnstcpbench/", "title": "dnstcpbench(1)", "description": "dnstcpbench – tool to perform TCP benchmarking of nameservers"}
-{"id": 293194, "section": "1", "name": "dnstrace", "url": "/docs/linux/man/1-dnstrace/", "title": "dnstrace(1)", "description": ""}
-{"id": 293195, "section": "1", "name": "dnstxt", "url": "/docs/linux/man/1-dnstxt/", "title": "dnstxt(1)", "description": ""}
+{"id": 293194, "section": "1", "name": "dnstrace", "url": "/docs/linux/man/1-dnstrace/", "title": "dnstrace(1)", "description": "dnstrace – dns lookup tool"}
+{"id": 293195, "section": "1", "name": "dnstxt", "url": "/docs/linux/man/1-dnstxt/", "title": "dnstxt(1)", "description": "dnstxt – prints the TXT record of fqdn"}
 {"id": 293196, "section": "1", "name": "dnswasher", "url": "/docs/linux/man/1-dnswasher/", "title": "dnswasher(1)", "description": "dnswasher – A PowerDNS nameserver debugging tool"}
 {"id": 293197, "section": "1", "name": "doc2odt", "url": "/docs/linux/man/1-doc2odt/", "title": "doc2odt(1)", "description": "unoconv – convert any document from and to any LibreOffice supported format"}
 {"id": 293198, "section": "1", "name": "doc2pdf", "url": "/docs/linux/man/1-doc2pdf/", "title": "doc2pdf(1)", "description": "unoconv – convert any document from and to any LibreOffice supported format"}
@@ -2437,7 +2437,7 @@
 {"id": 293444, "section": "1", "name": "docker", "url": "/docs/linux/man/1-docker/", "title": "docker(1)", "description": "docker – Docker image and container command line interface"}
 {"id": 293445, "section": "1", "name": "domainname", "url": "/docs/linux/man/1-domainname/", "title": "domainname(1)", "description": "hostname – show or set the system's host name domainname – show or set the system's NIS/YP domain name ypdomainname – show or set the system's NIS/YP domain name nisdomainname – show or set the sys..."}
 {"id": 293446, "section": "1", "name": "dos2unix", "url": "/docs/linux/man/1-dos2unix/", "title": "dos2unix(1)", "description": "dos2unix – DOS/Mac to Unix and vice versa text file format converter"}
-{"id": 293447, "section": "1", "name": "dosepsbin", "url": "/docs/linux/man/1-dosepsbin/", "title": "dosepsbin(1)", "description": "dosepsbin — Extract PS/WMF/TIFF sections from DOS EPS binary files"}
+{"id": 293447, "section": "1", "name": "dosepsbin", "url": "/docs/linux/man/1-dosepsbin/", "title": "dosepsbin(1)", "description": "dosepsbin – Extract PS/WMF/TIFF sections from DOS EPS binary files"}
 {"id": 293448, "section": "1", "name": "dot", "url": "/docs/linux/man/1-dot/", "title": "dot(1)", "description": "dot – filter for drawing directed graphs neato - filter for drawing undirected graphs twopi - filter for radial layouts of graphs circo - filter for circular layout of graphs fdp - filter for drawing undirected graphs sfdp - filter for drawing large undirected graphs patchwork - filter for squarified tree maps osage - filter for array-based layouts"}
 {"id": 293449, "section": "1", "name": "dot2gxl", "url": "/docs/linux/man/1-dot2gxl/", "title": "dot2gxl(1)", "description": "gxl2gv,gv2gxl – GXL-GV converters"}
 {"id": 293450, "section": "1", "name": "dotlock-mailutils", "url": "/docs/linux/man/1-dotlock-mailutils/", "title": "dotlock-mailutils(1)", "description": "dotlock.mailutils – lock mail spool files."}
@@ -2755,7 +2755,7 @@
 {"id": 293762, "section": "1", "name": "epiphany", "url": "/docs/linux/man/1-epiphany/", "title": "epiphany(1)", "description": "epiphany – simple to use web browser for GNOME"}
 {"id": 293763, "section": "1", "name": "eplain", "url": "/docs/linux/man/1-eplain/", "title": "eplain(1)", "description": "eplain – expanded plain TeX"}
 {"id": 293764, "section": "1", "name": "eps2eps", "url": "/docs/linux/man/1-eps2eps/", "title": "eps2eps(1)", "description": "ps2ps, eps2eps – Ghostscript PostScript \"distiller\""}
-{"id": 293765, "section": "1", "name": "epsffit", "url": "/docs/linux/man/1-epsffit/", "title": "epsffit(1)", "description": "epsffit – fit encapsulated PostScript file (EPSF) into constrained size"}
+{"id": 293765, "section": "1", "name": "epsffit", "url": "/docs/linux/man/1-epsffit/", "title": "epsffit(1)", "description": "epsffit"}
 {"id": 293766, "section": "1", "name": "epstool", "url": "/docs/linux/man/1-epstool/", "title": "epstool(1)", "description": "epstool – Edit preview images and fix bounding boxes in EPS files."}
 {"id": 293767, "section": "1", "name": "epstopdf", "url": "/docs/linux/man/1-epstopdf/", "title": "epstopdf(1)", "description": "epstopdf, repstopdf – convert an EPS file to PDF"}
 {"id": 293768, "section": "1", "name": "eptex", "url": "/docs/linux/man/1-eptex/", "title": "eptex(1)", "description": "ptex, uptex, eptex, euptex – Japanese \"Publishing TeX\""}
@@ -3180,8 +3180,8 @@
 {"id": 294190, "section": "1", "name": "export", "url": "/docs/linux/man/1-export/", "title": "export(1)", "description": "export – set the export attribute for variables"}
 {"id": 294191, "section": "1", "name": "expr", "url": "/docs/linux/man/1-expr/", "title": "expr(1)", "description": "expr – evaluate expressions"}
 {"id": 294192, "section": "1", "name": "expresso", "url": "/docs/linux/man/1-expresso/", "title": "expresso(1)", "description": "expresso – A JavaScript TDD framework written for Node.js"}
-{"id": 294193, "section": "1", "name": "ext2sim", "url": "/docs/linux/man/1-ext2sim/", "title": "ext2sim(1)", "description": "ext2sim – convert hierarchical"}
-{"id": 294194, "section": "1", "name": "ext2spice", "url": "/docs/linux/man/1-ext2spice/", "title": "ext2spice(1)", "description": "ext2spice – convert hierarchical"}
+{"id": 294193, "section": "1", "name": "ext2sim", "url": "/docs/linux/man/1-ext2sim/", "title": "ext2sim(1)", "description": "ext2sim – convert hierarchical ext(5) extracted-circuit files to flat sim(5) files"}
+{"id": 294194, "section": "1", "name": "ext2spice", "url": "/docs/linux/man/1-ext2spice/", "title": "ext2spice(1)", "description": "ext2spice – convert hierarchical ext(5) extracted-circuit files to flat spice files"}
 {"id": 294195, "section": "1", "name": "extcheck-java-1-6-0-openjdk", "url": "/docs/linux/man/1-extcheck-java-1-6-0-openjdk/", "title": "extcheck-java-1-6-0-openjdk(1)", "description": "extcheck – A utility to detect jar conflicts"}
 {"id": 294196, "section": "1", "name": "extcheck-java-1-7-0-openjdk-1-7-0-131-2-6-9-0-el7_3-x86_64", "url": "/docs/linux/man/1-extcheck-java-1-7-0-openjdk-1-7-0-131-2-6-9-0-el7_3-x86_64/", "title": "extcheck-java-1-7-0-openjdk-1-7-0-131-2-6-9-0-el7_3-x86_64(1)", "description": "extcheck – A utility to detect jar conflicts"}
 {"id": 294197, "section": "1", "name": "extcheck-java-1-8-0-openjdk-1-8-0-121-0-b13-el7_3-x86_64-debug", "url": "/docs/linux/man/1-extcheck-java-1-8-0-openjdk-1-8-0-121-0-b13-el7_3-x86_64-debug/", "title": "extcheck-java-1-8-0-openjdk-1-8-0-121-0-b13-el7_3-x86_64-debug(1)", "description": "extcheck – Detects version conflicts between a target Java Archive (JAR) file and currently installed extension JAR files."}
@@ -3199,7 +3199,7 @@
 {"id": 294209, "section": "1", "name": "extract_vba", "url": "/docs/linux/man/1-extract_vba/", "title": "extract_vba(1)", "description": "extract_vba – A utility to extract a VBA project from an Excel 2007+ xlsm file."}
 {"id": 294210, "section": "1", "name": "extractbb", "url": "/docs/linux/man/1-extractbb/", "title": "extractbb(1)", "description": "extractbb, ebb – extract bounding box information from graphics files"}
 {"id": 294211, "section": "1", "name": "extractrc", "url": "/docs/linux/man/1-extractrc/", "title": "extractrc(1)", "description": "extractrc – Extract message strings from UI and GUI-RC files"}
-{"id": 294212, "section": "1", "name": "extractres", "url": "/docs/linux/man/1-extractres/", "title": "extractres(1)", "description": "extractres – filter to extract resources from a PostScript document"}
+{"id": 294212, "section": "1", "name": "extractres", "url": "/docs/linux/man/1-extractres/", "title": "extractres(1)", "description": "extractres"}
 {"id": 294213, "section": "1", "name": "extresso", "url": "/docs/linux/man/1-extresso/", "title": "extresso(1)", "description": "extresso – wrapper for wrestool and icotool"}
 {"id": 294214, "section": "1", "name": "eyed3", "url": "/docs/linux/man/1-eyed3/", "title": "eyed3(1)", "description": "eyeD3 – displays and manipulates id3-tags on mp3 files"}
 {"id": 294215, "section": "1", "name": "eyuvtoppm", "url": "/docs/linux/man/1-eyuvtoppm/", "title": "eyuvtoppm(1)", "description": "eyuvtoppm – convert a Berkeley YUV file to a PPM file"}
@@ -3249,17 +3249,17 @@
 {"id": 294260, "section": "1", "name": "fax2ps", "url": "/docs/linux/man/1-fax2ps/", "title": "fax2ps(1)", "description": "fax2ps – convert a TIFF facsimile to compressed PostScript™"}
 {"id": 294261, "section": "1", "name": "fax2tiff", "url": "/docs/linux/man/1-fax2tiff/", "title": "fax2tiff(1)", "description": "fax2tiff – create a TIFF Class F fax file from raw fax data"}
 {"id": 294262, "section": "1", "name": "faxformat", "url": "/docs/linux/man/1-faxformat/", "title": "faxformat(1)", "description": "This page, part of the Netpbm user's guide(1), describes FAX formats in relation to Netpbm facilities."}
-{"id": 294263, "section": "1", "name": "faxq", "url": "/docs/linux/man/1-faxq/", "title": "faxq(1)", "description": "faxq – display fax jobs queued by"}
-{"id": 294264, "section": "1", "name": "faxrm", "url": "/docs/linux/man/1-faxrm/", "title": "faxrm(1)", "description": "faxrm – remove fax jobs queued by"}
-{"id": 294265, "section": "1", "name": "faxrunq", "url": "/docs/linux/man/1-faxrunq/", "title": "faxrunq(1)", "description": "faxrunq – send fax jobs queued by"}
-{"id": 294266, "section": "1", "name": "faxspool", "url": "/docs/linux/man/1-faxspool/", "title": "faxspool(1)", "description": "faxspool – queue and convert files for faxing with"}
+{"id": 294263, "section": "1", "name": "faxq", "url": "/docs/linux/man/1-faxq/", "title": "faxq(1)", "description": "faxq – display fax jobs queued by faxspool(1)"}
+{"id": 294264, "section": "1", "name": "faxrm", "url": "/docs/linux/man/1-faxrm/", "title": "faxrm(1)", "description": "faxrm – remove fax jobs queued by faxspool(1)"}
+{"id": 294265, "section": "1", "name": "faxrunq", "url": "/docs/linux/man/1-faxrunq/", "title": "faxrunq(1)", "description": "faxrunq – send fax jobs queued by faxspool(1)"}
+{"id": 294266, "section": "1", "name": "faxspool", "url": "/docs/linux/man/1-faxspool/", "title": "faxspool(1)", "description": "faxspool – queue and convert files for faxing with sendfax(8)"}
 {"id": 294267, "section": "1", "name": "fb-gnash", "url": "/docs/linux/man/1-fb-gnash/", "title": "fb-gnash(1)", "description": ""}
 {"id": 294268, "section": "1", "name": "fbgs", "url": "/docs/linux/man/1-fbgs/", "title": "fbgs(1)", "description": "fbgs – Poor man's PostScript/pdf viewer for the linux framebuffer console. # #"}
 {"id": 294269, "section": "1", "name": "fbi", "url": "/docs/linux/man/1-fbi/", "title": "fbi(1)", "description": "fbi – Linux framebuffer imageviewer # #"}
 {"id": 294270, "section": "1", "name": "fbpanel", "url": "/docs/linux/man/1-fbpanel/", "title": "fbpanel(1)", "description": "fbpanel – a NETWM compliant lightweight GTK2-based panel for UNIX desktop."}
 {"id": 294271, "section": "1", "name": "fbrun", "url": "/docs/linux/man/1-fbrun/", "title": "fbrun(1)", "description": "fbrun – display run dialog window"}
 {"id": 294272, "section": "1", "name": "fbsetbg", "url": "/docs/linux/man/1-fbsetbg/", "title": "fbsetbg(1)", "description": "fbsetbg – Set a background wallpaper or pattern"}
-{"id": 294273, "section": "1", "name": "fbsetroot", "url": "/docs/linux/man/1-fbsetroot/", "title": "fbsetroot(1)", "description": "fbsetroot – a simple background utility used by the"}
+{"id": 294273, "section": "1", "name": "fbsetroot", "url": "/docs/linux/man/1-fbsetroot/", "title": "fbsetroot(1)", "description": "fbsetroot – a simple background utility used by the fluxbox(1) window manager, originally written for and by the original blackbox(1) window manager."}
 {"id": 294274, "section": "1", "name": "fbstat", "url": "/docs/linux/man/1-fbstat/", "title": "fbstat(1)", "description": "fbstat – analyze firebird database"}
 {"id": 294275, "section": "1", "name": "fbsvcmgr", "url": "/docs/linux/man/1-fbsvcmgr/", "title": "fbsvcmgr(1)", "description": "fbsvcmgr – access services API of Firebird"}
 {"id": 294276, "section": "1", "name": "fbterm", "url": "/docs/linux/man/1-fbterm/", "title": "fbterm(1)", "description": "FbTerm – a fast Frame Buffer based TERMinal emulator for linux"}
@@ -3278,12 +3278,12 @@
 {"id": 294289, "section": "1", "name": "fcat", "url": "/docs/linux/man/1-fcat/", "title": "fcat(1)", "description": "fcat – Output the contents of a file based on its name."}
 {"id": 294290, "section": "1", "name": "fcatch", "url": "/docs/linux/man/1-fcatch/", "title": "fcatch(1)", "description": "fcatch – print a stack back-trace of a program as it crashes"}
 {"id": 294291, "section": "1", "name": "fcitx-remote", "url": "/docs/linux/man/1-fcitx-remote/", "title": "fcitx-remote(1)", "description": "fcitx-remote – Tool for control fcitx state via console"}
-{"id": 294292, "section": "1", "name": "fcitx", "url": "/docs/linux/man/1-fcitx/", "title": "fcitx(1)", "description": "fcitx – Free Chinese Input Toy of X – a Chinese IME for XIM"}
+{"id": 294292, "section": "1", "name": "fcitx", "url": "/docs/linux/man/1-fcitx/", "title": "fcitx(1)", "description": "fcitx – Free Chinese Input Toy of X - a Chinese IME for XIM"}
 {"id": 294293, "section": "1", "name": "fcore", "url": "/docs/linux/man/1-fcore/", "title": "fcore(1)", "description": "fcore – extract a core file from a process"}
 {"id": 294294, "section": "1", "name": "fcron-update-crontabs", "url": "/docs/linux/man/1-fcron-update-crontabs/", "title": "fcron-update-crontabs(1)", "description": "fcron-update-crontabs – refreshes all fcron crontabs"}
 {"id": 294295, "section": "1", "name": "fcrondyn", "url": "/docs/linux/man/1-fcrondyn/", "title": "fcrondyn(1)", "description": ""}
 {"id": 294296, "section": "1", "name": "fcrontab", "url": "/docs/linux/man/1-fcrontab/", "title": "fcrontab(1)", "description": "fcrontab – manipulate per-user fcrontab files"}
-{"id": 294297, "section": "1", "name": "fd0ssh", "url": "/docs/linux/man/1-fd0ssh/", "title": "fd0ssh(1)", "description": "fd0ssh — pipe for password-over-stdin support to ssh"}
+{"id": 294297, "section": "1", "name": "fd0ssh", "url": "/docs/linux/man/1-fd0ssh/", "title": "fd0ssh(1)", "description": "fd0ssh – pipe for password-over-stdin support to ssh"}
 {"id": 294298, "section": "1", "name": "fd2pascal", "url": "/docs/linux/man/1-fd2pascal/", "title": "fd2pascal(1)", "description": "fd2pascal – Free Pascal forms description to pascal program converter"}
 {"id": 294299, "section": "1", "name": "fd2ps", "url": "/docs/linux/man/1-fd2ps/", "title": "fd2ps(1)", "description": "fd2ps – Translates fdesign output to PostScript"}
 {"id": 294300, "section": "1", "name": "fdebugdump", "url": "/docs/linux/man/1-fdebugdump/", "title": "fdebugdump(1)", "description": "fdebugdump – dumps a hierarchy of the debug info dies"}
@@ -3352,9 +3352,9 @@
 {"id": 294363, "section": "1", "name": "fh2svg", "url": "/docs/linux/man/1-fh2svg/", "title": "fh2svg(1)", "description": "Usage: – convert FreeHand document into SVG"}
 {"id": 294364, "section": "1", "name": "fh2text", "url": "/docs/linux/man/1-fh2text/", "title": "fh2text(1)", "description": "Usage: – convert FreeHand document into plain text"}
 {"id": 294365, "section": "1", "name": "fhpd", "url": "/docs/linux/man/1-fhpd/", "title": "fhpd(1)", "description": "fhpd – a command line debugger"}
-{"id": 294366, "section": "1", "name": "fi_info", "url": "/docs/linux/man/1-fi_info/", "title": "fi_info(1)", "description": ""}
-{"id": 294367, "section": "1", "name": "fi_pingpong", "url": "/docs/linux/man/1-fi_pingpong/", "title": "fi_pingpong(1)", "description": ""}
-{"id": 294368, "section": "1", "name": "fi_strerror", "url": "/docs/linux/man/1-fi_strerror/", "title": "fi_strerror(1)", "description": ""}
+{"id": 294366, "section": "1", "name": "fi_info", "url": "/docs/linux/man/1-fi_info/", "title": "fi_info(1)", "description": "fi_info – Simple utility to query for fabric interfaces"}
+{"id": 294367, "section": "1", "name": "fi_pingpong", "url": "/docs/linux/man/1-fi_pingpong/", "title": "fi_pingpong(1)", "description": "fi_pingpong – Quick and simple pingpong test for libfabric"}
+{"id": 294368, "section": "1", "name": "fi_strerror", "url": "/docs/linux/man/1-fi_strerror/", "title": "fi_strerror(1)", "description": "fi_strerror – display libfabric error strings"}
 {"id": 294369, "section": "1", "name": "fiascotopnm", "url": "/docs/linux/man/1-fiascotopnm/", "title": "fiascotopnm(1)", "description": "fiascotopnm – Convert compressed FIASCO image to PGM, or PPM"}
 {"id": 294370, "section": "1", "name": "fido", "url": "/docs/linux/man/1-fido/", "title": "fido(1)", "description": "fido is a realish-time log watchdog and alert daemon."}
 {"id": 294371, "section": "1", "name": "fig2dev", "url": "/docs/linux/man/1-fig2dev/", "title": "fig2dev(1)", "description": "fig2dev – translates Fig code to various graphics languages"}
@@ -3381,7 +3381,7 @@
 {"id": 294392, "section": "1", "name": "findhyph", "url": "/docs/linux/man/1-findhyph/", "title": "findhyph(1)", "description": "findhyph – find words hyphenated by TeX in a document"}
 {"id": 294393, "section": "1", "name": "findorule", "url": "/docs/linux/man/1-findorule/", "title": "findorule(1)", "description": ""}
 {"id": 294394, "section": "1", "name": "findproxyfile", "url": "/docs/linux/man/1-findproxyfile/", "title": "findproxyfile(1)", "description": "findproxyfile – returns full path to GSI Proxy file"}
-{"id": 294395, "section": "1", "name": "findrule", "url": "/docs/linux/man/1-findrule/", "title": "findrule(1)", "description": ""}
+{"id": 294395, "section": "1", "name": "findrule", "url": "/docs/linux/man/1-findrule/", "title": "findrule(1)", "description": "findrule – command line wrapper to File::Find::Rule"}
 {"id": 294396, "section": "1", "name": "findscu", "url": "/docs/linux/man/1-findscu/", "title": "findscu(1)", "description": "findscu – DICOM query (C-FIND) SCU"}
 {"id": 294397, "section": "1", "name": "findsmb", "url": "/docs/linux/man/1-findsmb/", "title": "findsmb(1)", "description": "findsmb – list info about machines that respond to SMB name queries on a subnet"}
 {"id": 294398, "section": "1", "name": "finger", "url": "/docs/linux/man/1-finger/", "title": "finger(1)", "description": "finger – user information lookup program"}
@@ -3427,10 +3427,10 @@
 {"id": 294439, "section": "1", "name": "fixwwps", "url": "/docs/linux/man/1-fixwwps/", "title": "fixwwps(1)", "description": "fixwwps – filter to fix Windows Write documents so PSUtils work"}
 {"id": 294440, "section": "1", "name": "flac", "url": "/docs/linux/man/1-flac/", "title": "flac(1)", "description": "flac – Free Lossless Audio Codec"}
 {"id": 294441, "section": "1", "name": "flagpoll", "url": "/docs/linux/man/1-flagpoll/", "title": "flagpoll(1)", "description": "flagpoll – manual page for flagpoll 0.9.1"}
-{"id": 294442, "section": "1", "name": "flam3-animate", "url": "/docs/linux/man/1-flam3-animate/", "title": "flam3-animate(1)", "description": "flam3-animate flam3-render flam3-genome flam3-convert – render and animate FLAM3s and manipulate their genomes"}
-{"id": 294443, "section": "1", "name": "flam3-convert", "url": "/docs/linux/man/1-flam3-convert/", "title": "flam3-convert(1)", "description": "flam3-animate flam3-render flam3-genome flam3-convert – render and animate FLAM3s and manipulate their genomes"}
-{"id": 294444, "section": "1", "name": "flam3-genome", "url": "/docs/linux/man/1-flam3-genome/", "title": "flam3-genome(1)", "description": "flam3-animate flam3-render flam3-genome flam3-convert – render and animate FLAM3s and manipulate their genomes"}
-{"id": 294445, "section": "1", "name": "flam3-render", "url": "/docs/linux/man/1-flam3-render/", "title": "flam3-render(1)", "description": "flam3-animate flam3-render flam3-genome flam3-convert – render and animate FLAM3s and manipulate their genomes"}
+{"id": 294442, "section": "1", "name": "flam3-animate", "url": "/docs/linux/man/1-flam3-animate/", "title": "flam3-animate(1)", "description": "flam3-animate – render and animate FLAM3s and manipulate their genomes flam3-render - render and animate FLAM3s and manipulate their genomes flam3-genome - render and animate FLAM3s and manipulate their genomes..."}
+{"id": 294443, "section": "1", "name": "flam3-convert", "url": "/docs/linux/man/1-flam3-convert/", "title": "flam3-convert(1)", "description": "flam3-animate – render and animate FLAM3s and manipulate their genomes flam3-render – render and animate FLAM3s and manipulate their genomes flam3-genome - render and animate FLAM3s and manipulate their genomes..."}
+{"id": 294444, "section": "1", "name": "flam3-genome", "url": "/docs/linux/man/1-flam3-genome/", "title": "flam3-genome(1)", "description": "flam3-animate – render and animate FLAM3s and manipulate their genomes flam3-render – render and animate FLAM3s and manipulate their genomes flam3-genome - render and animate FLAM3s and manipulate their genomes..."}
+{"id": 294445, "section": "1", "name": "flam3-render", "url": "/docs/linux/man/1-flam3-render/", "title": "flam3-render(1)", "description": "flam3-animate – render and animate FLAM3s and manipulate their genomes flam3-render – render and animate FLAM3s and manipulate their genomes flam3-genome - render and animate FLAM3s and manipulate their genomes..."}
 {"id": 294446, "section": "1", "name": "flamerobin", "url": "/docs/linux/man/1-flamerobin/", "title": "flamerobin(1)", "description": "flamerobin – management and data manipulation tool for the Firebird DBMS"}
 {"id": 294447, "section": "1", "name": "flasm", "url": "/docs/linux/man/1-flasm/", "title": "flasm(1)", "description": "flasm – A swf bytecode assembler/disassembler"}
 {"id": 294448, "section": "1", "name": "flatbat", "url": "/docs/linux/man/1-flatbat/", "title": "flatbat(1)", "description": "flatbat – CCD flat-frame correction"}
@@ -3526,7 +3526,7 @@
 {"id": 294539, "section": "1", "name": "flumotion-admin", "url": "/docs/linux/man/1-flumotion-admin/", "title": "flumotion-admin(1)", "description": "flumotion-admin – streaming media server administration GUI"}
 {"id": 294540, "section": "1", "name": "flumotion-manager", "url": "/docs/linux/man/1-flumotion-manager/", "title": "flumotion-manager(1)", "description": "flumotion-manager – streaming media server central management"}
 {"id": 294541, "section": "1", "name": "flumotion-worker", "url": "/docs/linux/man/1-flumotion-worker/", "title": "flumotion-worker(1)", "description": "flumotion-worker – streaming media server worker"}
-{"id": 294542, "section": "1", "name": "fluxbox-remote", "url": "/docs/linux/man/1-fluxbox-remote/", "title": "fluxbox-remote(1)", "description": "fluxbox-remote – command line access to key commands for"}
+{"id": 294542, "section": "1", "name": "fluxbox-remote", "url": "/docs/linux/man/1-fluxbox-remote/", "title": "fluxbox-remote(1)", "description": "fluxbox-remote – command line access to key commands for fluxbox(1)"}
 {"id": 294543, "section": "1", "name": "fluxbox", "url": "/docs/linux/man/1-fluxbox/", "title": "fluxbox(1)", "description": "fluxbox – A lightweight window manager for the X Windowing System"}
 {"id": 294544, "section": "1", "name": "fluxstyle", "url": "/docs/linux/man/1-fluxstyle/", "title": "fluxstyle(1)", "description": "fluxstyle – A comprehensive look at styles/themes for"}
 {"id": 294545, "section": "1", "name": "fm", "url": "/docs/linux/man/1-fm/", "title": "fm(1)", "description": "fm – control frequency, volume, mute/unmute of FM radio card"}
@@ -3548,7 +3548,7 @@
 {"id": 294561, "section": "1", "name": "folders", "url": "/docs/linux/man/1-folders/", "title": "folders(1)", "description": "folder, folders – set/list current nmh folder/message"}
 {"id": 294562, "section": "1", "name": "font2c", "url": "/docs/linux/man/1-font2c/", "title": "font2c(1)", "description": "font2c – Write PostScript Type 0 or Type 1 font as C code"}
 {"id": 294563, "section": "1", "name": "fontc", "url": "/docs/linux/man/1-fontc/", "title": "fontc(1)", "description": "fontc – Fontcap preprocessor for NCAR Graphics"}
-{"id": 294564, "section": "1", "name": "fontforge", "url": "/docs/linux/man/1-fontforge/", "title": "fontforge(1)", "description": "fontforge – create and modify PostScript, TrueType and SVG fonts"}
+{"id": 294564, "section": "1", "name": "fontforge", "url": "/docs/linux/man/1-fontforge/", "title": "fontforge(1)", "description": "fontforge – create, modify, and view font files"}
 {"id": 294565, "section": "1", "name": "fontimage", "url": "/docs/linux/man/1-fontimage/", "title": "fontimage(1)", "description": "fontimage – produce a font thumbnail image"}
 {"id": 294566, "section": "1", "name": "fontinst", "url": "/docs/linux/man/1-fontinst/", "title": "fontinst(1)", "description": "fontinst – utility to run TeX as fontinst"}
 {"id": 294567, "section": "1", "name": "fontlint", "url": "/docs/linux/man/1-fontlint/", "title": "fontlint(1)", "description": "fontlint – check a font"}

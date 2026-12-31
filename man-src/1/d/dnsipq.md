@@ -5,26 +5,14 @@ name: "dnsipq"
 section: "1"
 letter: "d"
 url: "/docs/linux/man/1-dnsipq/"
-description: "dnsipq [ OPTIONS ] <domain-name> [<domain-name> …]"
+description: "dnsipq – dns lookup tool"
 ---
 
-<dl>
-<dt><code>dnsipq</code> [<code>OPTIONS</code>] &lt;domain-name&gt; [&lt;domain-name&gt; &#8230;]</dt>
-</dl>
-<h2>DESCRIPTION</h2>
-<p> <code>dnsipq</code> accepts a list of fully qualified domain names, resolves each of them and prints a record of the form: </p>
-<p>&nbsp;&lt;domain-name&gt;&nbsp;&lt;ip-address&gt; </p>
-<p> for each domain name. </p>
-<h2>OPTIONS</h2>
-<dl>
-<dt><code>-h --help</code></dt>
-<dd>
-&nbsp;print this help</dd>
-<dt><code>-v --version</code></dt>
-<dd>
-&nbsp;print version information </dd>
-</dl>
-<h2>BUGS</h2>
-<p> Report bugs to &lt;pj.pandit [at] yahoo.co.in&gt; </p>
-<h2>Manual Author</h2>
-<p> Prasad J Pandit </p>
+<p>dnsipq – dns lookup tool</p>
+ <h2>SYNOPSIS</h2>
+<pre><code>dnsipq [ udn ]</code></pre><h2>DESCRIPTION</h2>
+<p><b>dnsipq</b> feeds the name <i>udn</i> through <b>qualification</b>(5). It prints the fully qualified domain name and IP addresses on a single line. If the fully qualified domain name does not exist, <b>dnsipq</b> prints no addresses. You can list several <i>udn</i>s; <b>dnsipq</b> prints each result on a separate line.</p>
+<p>Normally <b>dnsipq</b> exits 0. If <b>dnsipq</b> encounters a temporary problem that prevents it from determining the list of IP addresses, it prints an error message and exits 111.</p>
+ <h2>SEE ALSO</h2>
+<p>qualification(5), <a href="/docs/linux/man/1-dnsip/">dnsip</a>(1), <a href="/docs/linux/man/1-dnsname/">dnsname</a>(1), dnsmx(1), <a href="/docs/linux/man/1-dnstxt/">dnstxt</a>(1), <a href="/docs/linux/man/1-dnsqr/">dnsqr</a>(1), <a href="/docs/linux/man/1-dnsq/">dnsq</a>(1), <a href="/docs/linux/man/1-dnstrace/">dnstrace</a>(1)</p>
+<p>http://cr.yp.to/djbdns.html</p>

@@ -5,217 +5,99 @@ name: "fi_pingpong"
 section: "1"
 letter: "f"
 url: "/docs/linux/man/1-fi_pingpong/"
-description: "fi_pingpong - Quick and simple pingpong test for libfabric"
+description: "fi_pingpong – Quick and simple pingpong test for libfabric"
 ---
 
-fi_pingpong - Quick and simple pingpong test for libfabric 
-
-<h2>SYNOPSIS</h2>
-
-<dl>
-<dd> <pre><code>
-&amp;nbsp;
-fi_pingpong &amp;nbsp;
-[OPTIONS] &amp; nbsp;
-&amp;nbsp;
-&amp;nbsp;
-&amp;nbsp;
-&amp;nbsp;
-&amp;nbsp;
-&amp;nbsp;
-&amp;nbsp;
-&amp;nbsp;
-&amp;nbsp;
-&amp;nbsp;
-&amp;nbsp;
-&amp;nbsp;
-&amp;nbsp;
-&amp;nbsp;
-&amp;nbsp;
-&amp;nbsp;
-&amp;nbsp;
-&amp;nbsp;
-&amp;nbsp;
-&amp;nbsp;
-&amp;nbsp;
-start server
-    &amp;nbsp;
-fi_pingpong &amp;nbsp;
-[OPTIONS] &amp; nbsp;
-&lt;server address&gt; &amp;nbsp;
-&amp;nbsp;
-&amp;nbsp;
-&amp;nbsp;
-&amp;nbsp;
-connect to server
-</code></pre></dd></dl>
-
-<h2>DESCRIPTION</h2>
-
+<p>fi_pingpong – Quick and simple pingpong test for libfabric</p> <h2>SYNOPSIS</h2>
+<dl> 
  
-
- fi_pingpong is a pingpong test for the core feature of the libfabric library: transmitting data between two processes. fi_pingpong also displays aggregated statistics after each test run, and can additionally verify data integrity upon receipt. 
-
- By default, the datagram (FI_EP_DGRAM) endpoint is used for the test, unless otherwise specified via -e.
-
-<h2>HOW TO RUN TESTS</h2>
-
+<dd> <pre> fi_pingpong [OPTIONS]                      start server
+ fi_pingpong [OPTIONS] &lt;server address&gt;     connect to server
+    </pre> </dd>
+</dl><h2>DESCRIPTION</h2>
+<p>fi_pingpong is a pingpong test for the core feature of the libfabric library: transmitting data between two processes. fi_pingpong also displays aggregated statistics after each test run, and can additionally verify data integrity upon receipt.</p>
+<p>By default, the datagram (FI_EP_DGRAM) endpoint is used for the test, unless otherwise specified via -e.</p> <h2>HOW TO RUN TESTS</h2>
+<p>Two copies of the program must be launched: first, one copy must be launched as the server. Second, another copy is launched with the address of the server.</p>
+<p>As a client-server test, each have the following usage model:</p> <h3>Start the server</h3>
+<dl> 
  
-
- Two copies of the program must be launched: first, one copy must be launched as the server. Second, another copy is launched with the address of the server. 
-
- As a client-server test, each have the following usage model:
-
-<h3>Start the server</h3>
-
-<dl>
-<dd> <pre>
-server$&nbsp;fi_pingpong
-</pre></dd></dl>
-
-<h3>Start the client</h3>
-
-<dl>
-<dd> <pre>
-client$&nbsp;fi_pingpong&nbsp;&lt;server address&gt;
-</pre></dd></dl>
-
-<h2>OPTIONS</h2>
-
+<dd> <pre>server$ fi_pingpong
+    </pre> </dd>
+</dl> <h3>Start the client</h3>
+<dl> 
  
-
- The server and client must be able to communicate properly for the fi_pingpong utility to function. If any of the -e, -I, -S, or -p options are used, then they must be specified on the invocation for both the server and the client process. If the -d option is specified on the server, then the client will select the appropriate domain if no hint is provided on the client side. If the -d option is specified on the client, then it must also be specified on the server. If both the server and client specify the -d option and the given domains cannot communicate, then the application will fail.
-
-<h3>Control Messaging</h3>
-
- 
-
- -B &lt;src_port&gt; : The non-default source port number of the control socket. If this is not provided then the server will bind to port 47592 by default and the client will allow the port to be selected automatically. 
-
- -P &lt;dest_port&gt; : The non-default destination port number of the control socket. If this is not provided then the client will connect to 47592 by default. The server ignores this option.
-
-<h3>Fabric Filtering</h3>
-
- 
-
- -p &lt;provider_name&gt; : The name of the underlying fabric provider (e.g., sockets, psm, usnic, etc.). If a provider is not specified via the -p switch, the test will pick one from the list of available providers (as returned by fi_getinfo(3)). 
-
- -e &lt;endpoint&gt; : The type of endpoint to be used for data messaging between the two processes. Supported values are dgram, rdm, and msg. For more information on endpoint types, see fi_endpoint(3). 
-
- -d &lt;domain&gt; : The name of the specific domain to be used.
-
-<h3>Test Options</h3>
-
- 
-
- -I &lt;iter&gt; : The number of iterations of the test will run. 
-
- -S &lt;msg_size&gt; : The specific size of the message in bytes the test will use or 'all' to run all the default sizes. 
-
- -c : Activate data integrity checks at the receiver (note: this will degrade performance).
-
-<h3>Utility</h3>
-
- 
-
- -v : Activate output debugging (warning: highly verbose) 
-
- -h : Displays help output for the pingpong test.
-
-<h2>USAGE EXAMPLES</h2>
-
-<h3>A simple example</h3>
-
-<h3>Server: fi_pingpong -p&nbsp;&lt;provider_name&gt;</h3>
-
- 
-
- server$&nbsp;fi_pingpong -p sockets
-
-<h3>Client: fi_pingpong -p&nbsp;&lt;provider_name&gt;&nbsp;&lt;server_addr&gt;</h3>
-
- 
-
- client$&nbsp;fi_pingpong -p sockets 192.168.0.123
-
-<h3>An example with various options</h3>
-
-<h3>Server:</h3>
-
- 
-
- server$&nbsp;fi_pingpong -p usnic -I 1000 -S 1024
-
-<h3>Client:</h3>
-
- 
-
- client$&nbsp;fi_pingpong -p usnic -I 1000 -S 1024 192.168.0.123 
-
- Specifically, this will run a pingpong test with:
-<dl>
-<dt>&bull;
-</dt><dd> usNIC provider
-</dd><dt>&bull;
-</dt><dd> 1000 iterations
-</dd><dt>&bull;
-</dt><dd> 1024 bytes message size
-</dd><dt>&bull;
-</dt><dd> server node as 192.168.0.123</dd></dl>
-
-<h3>A longer test</h3>
-
-<h3>Server:</h3>
-
- 
-
- server$&nbsp;fi_pingpong -p usnic -I 10000 -S all
-
-<h3>Client:</h3>
-
- 
-
- client$&nbsp;fi_pingpong -p usnic -I 10000 -S all 192.168.0.123
-
-<h2>DEFAULTS</h2>
-
- 
-
- There is no default provider; if a provider is not specified via the -p switch, the test will pick one from the list of available providers (as returned by fi_getinfo(3)). 
-
- If no endpoint type is specified, 'dgram' is used. 
-
- The default tested sizes are: 64, 256, 1024, 4096, 65536, and 1048576. The test will only test sizes that are within the selected endpoints maximum message size boundary.
-
-<h2>OUTPUT</h2>
-
- 
-
- Each test generates data messages which are accounted for. Specifically, the displayed statistics at the end are :
-<dl>
-<dt>&bull;
-</dt><dd> bytes : number of bytes per message sent
-</dd><dt>&bull;
-</dt><dd> #sent : number of messages (ping) sent from the client to the server
-</dd><dt>&bull;
-</dt><dd> #ack : number of replies (pong) of the server received by the client
-</dd><dt>&bull;
-</dt><dd> total : amount of memory exchanged between the processes
-</dd><dt>&bull;
-</dt><dd> time : duration of this single test
-</dd><dt>&bull;
-</dt><dd> MB/sec : throughput computed from total and time
-</dd><dt>&bull;
-</dt><dd> usec/xfer : average time for transferring a message outbound (ping or pong) in microseconds
-</dd><dt>&bull;
-</dt><dd> Mxfers/sec : average amount of transfers of message outbound per second</dd></dl>
-
-<h2>SEE ALSO</h2>
-
- 
-
- fi_getinfo(3), fi_endpoint(3) <a HREF="/docs/linux/man/7-fabric/">fabric</a>(7),
-
-<h2>AUTHORS</h2>
-
- OpenFabrics.
+<dd> <pre>client$ fi_pingpong &lt;server address&gt;
+    </pre> </dd>
+</dl> <h2>OPTIONS</h2>
+<p>The server and client must be able to communicate properly for the fi_pingpong utility to function. If any of the -e, -I, -S, or -p options are used, then they must be specified on the invocation for both the server and the client process. If the -d option is specified on the server, then the client will select the appropriate domain if no hint is provided on the client side. If the -d option is specified on the client, then it must also be specified on the server. If both the server and client specify the -d option and the given domains cannot communicate, then the application will fail.</p> <h3>Control Messaging</h3>
+<dl> 
+<dt><i>-B &lt;src_port&gt;</i></dt> 
+<dd>The non-default source port number of the control socket. If this is not provided then the server will bind to port 47592 by default and the client will allow the port to be selected automatically.</dd> 
+<dt><i>-P &lt;dest_port&gt;</i></dt> 
+<dd>The non-default destination port number of the control socket. If this is not provided then the client will connect to 47592 by default. The server ignores this option.</dd>
+</dl> <h3>Fabric Filtering</h3>
+<dl> 
+<dt><i>-p &lt;provider_name&gt;</i></dt> 
+<dd>The name of the underlying fabric provider (e.g., sockets, psm3, usnic, etc.). If a provider is not specified via the -p switch, the test will pick one from the list of available providers (as returned by fi_getinfo(3)).</dd> 
+<dt><i>-e &lt;endpoint&gt;</i></dt> 
+<dd>The type of endpoint to be used for data messaging between the two processes. Supported values are dgram, rdm, and msg. For more information on endpoint types, see fi_endpoint(3).</dd> 
+<dt><i>-d &lt;domain&gt;</i></dt> 
+<dd>The name of the specific domain to be used.</dd> 
+<dt><i>-s &lt;source address&gt;</i></dt> 
+<dd>Address to corresponding domain. Required in multi-adapter environment.</dd>
+</dl> <h3>Test Options</h3>
+<dl> 
+<dt><i>-I &lt;iter&gt;</i></dt> 
+<dd>The number of iterations of the test will run.</dd> 
+<dt><i>-S &lt;msg_size&gt;</i></dt> 
+<dd>The specific size of the message in bytes the test will use or `all' to run all the default sizes.</dd> 
+<dt><i>-c</i></dt> 
+<dd>Activate data integrity checks at the receiver (note: this will degrade performance).</dd>
+</dl> <h3>Utility</h3>
+<dl> 
+<dt><i>-v</i></dt> 
+<dd>Activate output debugging (warning: highly verbose)</dd> 
+<dt><i>-h</i></dt> 
+<dd>Displays help output for the pingpong test.</dd>
+</dl> <h2>USAGE EXAMPLES</h2> <h3>A simple example</h3> <h3>Server: fi_pingpong -p &lt;provider_name&gt;</h3>
+<p>server$ fi_pingpong -p sockets</p> <h3>Client: fi_pingpong -p &lt;provider_name&gt; &lt;server_addr&gt;</h3>
+<p>client$ fi_pingpong -p sockets 192.168.0.123</p> <h3>An example with various options</h3> <h3>Server:</h3>
+<p>server$ fi_pingpong -p usnic -I 1000 -S 1024</p> <h3>Client:</h3>
+<p>client$ fi_pingpong -p usnic -I 1000 -S 1024 192.168.0.123</p>
+<p>Specifically, this will run a pingpong test with:</p>
+<dl> 
+<dt>•</dt> 
+<dd>usNIC provider</dd> 
+<dt>•</dt> 
+<dd>1000 iterations</dd> 
+<dt>•</dt> 
+<dd>1024 bytes message size</dd> 
+<dt>•</dt> 
+<dd>server node as 192.168.0.123</dd>
+</dl> <h3>A longer test</h3> <h3>Server:</h3>
+<p>server$ fi_pingpong -p usnic -I 10000 -S all</p> <h3>Client:</h3>
+<p>client$ fi_pingpong -p usnic -I 10000 -S all 192.168.0.123</p> <h2>DEFAULTS</h2>
+<p>There is no default provider; if a provider is not specified via the -p switch, the test will pick one from the list of available providers (as returned by fi_getinfo(3)).</p>
+<p>If no endpoint type is specified, `dgram' is used.</p>
+<p>The default tested sizes are: 64, 256, 1024, 4096, 65536, and 1048576. The test will only test sizes that are within the selected endpoints maximum message size boundary.</p> <h2>OUTPUT</h2>
+<p>Each test generates data messages which are accounted for. Specifically, the displayed statistics at the end are :</p>
+<dl> 
+<dt>•</dt> 
+<dd><i>bytes</i> : number of bytes per message sent</dd> 
+<dt>•</dt> 
+<dd><i>#sent</i> : number of messages (ping) sent from the client to the server</dd> 
+<dt>•</dt> 
+<dd><i>#ack</i> : number of replies (pong) of the server received by the client</dd> 
+<dt>•</dt> 
+<dd><i>total</i> : amount of memory exchanged between the processes</dd> 
+<dt>•</dt> 
+<dd><i>time</i> : duration of this single test</dd> 
+<dt>•</dt> 
+<dd><i>MB/sec</i> : throughput computed from <i>total</i> and <i>time</i></dd> 
+<dt>•</dt> 
+<dd><i>usec/xfer</i> : average time for transferring a message outbound (ping or pong) in microseconds</dd> 
+<dt>•</dt> 
+<dd><i>Mxfers/sec</i> : average amount of transfers of message outbound per second</dd>
+</dl> <h2>SEE ALSO</h2>
+<p>fi_getinfo(3), fi_endpoint(3) <a href="/docs/linux/man/7-fabric/">fabric</a>(7),</p> <h2>AUTHORS</h2>
+<p>OpenFabrics.</p>
