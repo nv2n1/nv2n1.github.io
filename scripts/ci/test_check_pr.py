@@ -190,6 +190,29 @@ class CheckPrBlogTests(unittest.TestCase):
             self.assertIn("does not match filename slug", joined)
             self.assertIn("em dash", joined)
 
+    def test_catches_inline_on_this_page_toc_but_allows_prose(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            now = datetime(2026, 12, 25, 0, 0, tzinfo=timezone.utc)
+            header = (
+                '---\ntitle: "TOC Test"\ndate: 2026-12-20 00:30:00 +0000\n'
+                'categories: [linux]\ncanonical: /toc-test/\nurl: /toc-test/\n---\n\n'
+            )
+            for idx, body in enumerate([
+                "**On this page:** [A](#a) · [B](#b)\n",
+                "On this page: [A](#a)\n",
+            ]):
+                rel = "content/posts/2026-12-20-toc-test.md"
+                _write(os.path.join(tmp, rel), header + body)
+                errs = check_pr.check_blog_posts(tmp, [("A", rel)], now_utc=now)
+                self.assertTrue(
+                    any("On this page:" in e for e in errs),
+                    f"case {idx}: expected inline TOC error, got {errs}",
+                )
+
+            rel = "content/posts/2026-12-20-toc-test.md"
+            _write(os.path.join(tmp, rel), header + "You can view recent queries on this page.\n")
+            self.assertEqual(check_pr.check_blog_posts(tmp, [("A", rel)], now_utc=now), [])
+
     def test_three_dot_diff_ignores_diverged_main_commits(self):
         with tempfile.TemporaryDirectory() as tmp:
             _init_repo(tmp)
