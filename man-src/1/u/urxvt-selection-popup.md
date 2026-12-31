@@ -5,23 +5,17 @@ name: "urxvt-selection-popup"
 section: "1"
 letter: "u"
 url: "/docs/linux/man/1-urxvt-selection-popup/"
-description: "selection-popup (enabled by default)"
+description: "selection-popup – selection management pop-up"
 ---
 
-selection-popup (enabled by default) 
+<p>selection-popup – selection management pop-up</p> <h2>DESCRIPTION</h2>
+<p>Binds a popup menu to Ctrl-Button3 that lets you paste the X selections and either modify or use the internal selection text in various ways (such as uri unescaping, perl evaluation, web-browser starting etc.), depending on content.</p>
+<p>Other extensions can extend this popup menu by pushing a code reference onto &quot;@{ $term-&gt;{selection_popup_hook} }&quot;, which gets called whenever the popup is being displayed.</p>
+<p>Its sole argument is the popup menu, which can be modified. The selection is in $_, which can be used to decide whether to add something or not. It should either return nothing or a string and a code reference. The string will be used as button text and the code reference will be called when the button gets activated and should transform $_.</p>
+<p>The following will add an entry &quot;a to b&quot; that transforms all &quot;a&quot;s in the selection to &quot;b&quot;s, but only if the selection currently contains any &quot;a&quot;s:</p>
 
-<h2>DESCRIPTION</h2>
-
- Binds a popup menu to Ctrl-Button3 that lets you paste the X selections and either modify or use the internal selection text in various ways (such as uri unescaping, perl evaluation, web-browser starting etc.), depending on content. 
-
- Other extensions can extend this popup menu by pushing a code reference onto <tt>&quot;@{ $term-&gt;{selection_popup_hook} }&quot;</tt>, which gets called whenever the popup is being displayed. 
-
- Its sole argument is the popup menu, which can be modified. The selection is in <tt>$_</tt>, which can be used to decide whether to add something or not. It should either return nothing or a string and a code reference. The string will be used as button text and the code reference will be called when the button gets activated and should transform <tt>$_</tt>. 
-
- The following will add an entry <tt>&quot;a to b&quot;</tt> that transforms all <tt>&quot;a&quot;</tt>s in the selection to <tt>&quot;b&quot;</tt>s, but only if the selection currently contains any <tt>&quot;a&quot;</tt>s: 
-
- <pre><code>
-push @{$self-&gt;{term} {selection_popup_hook}}, sub{
-                                                  / a / ? ("a to b" = &gt; sub{s / a / b / g}
-                                                           : ()};
-</code></pre>
+<pre>   push @{ $self-&gt;{term}{selection_popup_hook} }, sub {
+      /a/ ? (&quot;a to b&quot; =&gt; sub { s/a/b/g }
+          : ()
+   };
+</pre>

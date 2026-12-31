@@ -5,15 +5,13 @@ name: "stg-id"
 section: "1"
 letter: "s"
 url: "/docs/linux/man/1-stg-id/"
-description: "stg-id – Print the git hash value of a StGit reference"
+description: "stg-id – Print git hash of a StGit revision"
 ---
 
-<p> stg-id &#8211; Print the git hash value of a StGit reference </p>
-<h2>SYNOPSIS</h2>
-<pre><code>
-stg id[options][--][&lt;id&gt;]
-</code></pre>
-<h2>DESCRIPTION</h2>
-<p> Print the SHA1 value of a Git id (defaulting to HEAD). In addition to the standard Git id&#8217;s like heads and tags, this command also accepts <i>[&lt;branch&gt;:]&lt;patch&gt;</i> for the id of a patch, <i>[&lt;branch&gt;:]{base}</i> for the base of the stack and <i>[&lt;branch&gt;:]{public}</i> for the public branch corresponding to the stack (see the <i>publish</i> command for details). If no branch is specified, it defaults to the current one. The bottom of a patch is accessible with the <i>[&lt;branch&gt;:]&lt;patch&gt;^</i> format.</p>
-<h2>STGIT</h2>
-<p> Part of the StGit suite &#8211; see <code><a href="/docs/linux/man/1-stg/">stg</a></code>(1) </p>
+<p>stg-id – Print git hash of a StGit revision</p> <h2>SYNOPSIS</h2>
+<pre><code>stg id [OPTIONS] [revision]</code></pre><h2>DESCRIPTION</h2>
+<p>Print the hash (object id) of a StGit revision.</p>
+<p>In addition to standard Git revision specifiers (revspecs), patches may be of a stack. If no branch is specified, the current branch is used by default. The parent of a patch may be specified with <i>[&lt;branch&gt;:]&lt;patch&gt;^</i>.</p> <h2>OPTIONS</h2>
+<p>-b &lt;branch&gt;, --branch=&lt;branch&gt;</p>
+<p>Use &lt;branch&gt; instead of current branch</p> <h2>STGIT</h2>
+<p>Part of the StGit suite - see <b><a href="/docs/linux/man/1-stg/">stg</a></b>(1)</p>

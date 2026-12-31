@@ -5,27 +5,21 @@ name: "stg-pop"
 section: "1"
 letter: "s"
 url: "/docs/linux/man/1-stg-pop/"
-description: "stg-pop – Pop one or more patches from the stack"
+description: "stg-pop – Pop (unapply) one or more applied patches"
 ---
 
-<p> stg-pop &#8211; Pop one or more patches from the stack </p>
-<h2>SYNOPSIS</h2>
-<pre><code>
-stg pop[options][--][&lt;patch1&gt;][&lt;patch2&gt;][&lt;patch3&gt;..&lt;patch4&gt;]
-</code></pre>
-<h2>DESCRIPTION</h2>
-<p> Pop the topmost patch or a range of patches from the stack. The command fails if there are conflicts or local changes (and --keep was not specified). </p>
-<p> A series of pop and push operations are performed so that only the patches passed on the command line are popped from the stack. Some of the push operations may fail because of conflicts (&quot;stg undo&quot; would revert the last push operation).</p>
-<h2>OPTIONS</h2>
-<p> -a, --all</p>
-<dl>
-<dd> Pop all the applied patches.</dd></dl>
-<p> -n NUMBER, --number NUMBER</p>
-<dl>
-<dd> Pop the specified number of patches. </dd>
-<p> With a negative number, pop all but that many patches.</dl>
-<p> -k, --keep</p>
-<dl>
-<dd> Keep the local changes.</dd></dl>
-<h2>STGIT</h2>
-<p> Part of the StGit suite &#8211; see <code><a href="/docs/linux/man/1-stg/">stg</a></code>(1) </p>
+<p>stg-pop – Pop (unapply) one or more applied patches</p> <h2>SYNOPSIS</h2>
+<pre><code>stg pop [OPTIONS] [patch]...
+stg pop [OPTIONS] --all
+stg pop [OPTIONS] -n &lt;number&gt;</code></pre><h2>DESCRIPTION</h2>
+<p>Pop (unapply) one or more applied patches.</p>
+<p>By default, the topmost applied patch is popped.</p>
+<p>If ranges of patches are specified, pop and push operations are performed such that only the patches specified on the command line are unapplied at the end of the operation. It is possible for some of these intermediate push operations to fail due to conflicts if patches are popped out of last-pushed first-popped order.</p> <h2>OPTIONS</h2>
+<p>-a, --all</p>
+<p>Pop all applied patches</p>
+<p>-n &lt;number&gt;, --number=&lt;number&gt;</p>
+<p>Pop the specified &lt;number&gt; of patches.</p><p>A negative number indicates to pop all but that number of patches</p> <p>-s, --spill</p>
+<p>Keep patches' modifications in index and worktree after popping</p>
+<p>-k, --keep</p>
+<p>Keep the local changes</p> <h2>STGIT</h2>
+<p>Part of the StGit suite - see <b><a href="/docs/linux/man/1-stg/">stg</a></b>(1)</p>

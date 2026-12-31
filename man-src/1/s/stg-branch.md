@@ -8,63 +8,43 @@ url: "/docs/linux/man/1-stg-branch/"
 description: "stg-branch – Branch operations: switch, list, create, rename, delete, ..."
 ---
 
-<p> stg-branch &#8211; Branch operations: switch, list, create, rename, delete, &#8230; </p>
-<h2>SYNOPSIS</h2>
-<pre><code>
-stg branch
-    stg branch[--merge][--]&lt;branch&gt;
-        stg branch-- list
-            stg branch-- create[--]&lt;new - branch&gt;[&lt;committish&gt;] stg branch-- clone[--][&lt;new - branch&gt;] stg branch-- rename[--]&lt;old - name&gt;&lt;new - name&gt;
-                stg branch-- protect[--][&lt;branch&gt;] stg branch-- unprotect[--][&lt;branch&gt;] stg branch-- delete[--force][--]&lt;branch&gt;
-                    stg branch-- cleanup[--force][--][&lt;branch&gt;] stg branch-- description = &lt;description&gt;[--][&lt;branch&gt;]
-</code></pre>
-<h2>DESCRIPTION</h2>
-<p> Create, clone, switch between, rename, or delete development branches within a git repository. </p>
-<p> <i>stg branch</i></p>
-<dl>
-<dd> Display the name of the current branch.</dd></dl>
-<p> <i>stg branch</i> &lt;branch&gt;</p>
-<dl>
-<dd> Switch to the given branch.</dd></dl>
-<h2>OPTIONS</h2>
-<p> -l, --list</p>
-<dl>
-<dd> List each branch in the current repository, followed by its branch description (if any). The current branch is prefixed with <i>&gt;</i>. Branches that have been initialized for StGit (with <code><a href="/docs/linux/man/1-stg-init/">stg-init</a></code>(1)) are prefixed with <i>s</i>. Protected branches are prefixed with <i>p</i>.</dd></dl>
-<p> -c, --create</p>
-<dl>
-<dd> Create (and switch to) a new branch. The new branch is already initialized as an StGit patch stack, so you do not have to run <code><a href="/docs/linux/man/1-stg-init/">stg-init</a></code>(1) manually. If you give a committish argument, the new branch is based there; otherwise, it is based at the current HEAD. </dd>
-<p> StGit will try to detect the branch off of which the new branch is forked, as well as the remote repository from which that parent branch is taken (if any), so that running <code><a href="/docs/linux/man/1-stg-pull/">stg-pull</a></code>(1) will automatically pull new commits from the correct branch. It will warn if it cannot guess the parent branch (e.g. if you do not specify a branch name as committish).</dl>
-<p> --clone</p>
-<dl>
-<dd> Clone the current branch, under the name &lt;new-branch&gt; if specified, or using the current branch&#8217;s name plus a timestamp. </dd>
-<p> The description of the new branch is set to tell it is a clone of the current branch. The parent information of the new branch is copied from the current branch.</dl>
-<p> -r, --rename</p>
-<dl>
-<dd> Rename an existing branch.</dd></dl>
-<p> -p, --protect</p>
-<dl>
-<dd> Prevent StGit from modifying a branch &#8212; either the current one, or one named on the command line.</dd></dl>
-<p> -u, --unprotect</p>
-<dl>
-<dd> Allow StGit to modify a branch &#8212; either the current one, or one named on the command line. This undoes the effect of an earlier <i>stg branch --protect</i> command.</dd></dl>
-<p> --delete</p>
-<dl>
-<dd> Delete the named branch. If there are any patches left in the branch, StGit will refuse to delete it unless you give the <i>--force</i> flag. </dd>
-<p> A protected branch cannot be deleted; it must be unprotected first (see <i>--unprotect</i> above). </p>
-<p> If you delete the current branch, you are switched to the &quot;master&quot; branch, if it exists.</dl>
-<p> --cleanup</p>
-<dl>
-<dd> Remove the StGit information for the current or given branch. If there are patches left in the branch, StGit refuses the operation unless <i>--force</i> is given. </dd>
-<p> A protected branch cannot be cleaned up; it must be unprotected first (see <i>--unprotect</i> above). </p>
-<p> A cleaned up branch can be re-initialised using the <i>stg init</i> command.</dl>
-<p> -d DESCRIPTION, --description DESCRIPTION</p>
-<dl>
-<dd> Set the branch description.</dd></dl>
-<p> --merge</p>
-<dl>
-<dd> Merge work tree changes into the other branch.</dd></dl>
-<p> --force</p>
-<dl>
-<dd> Force a delete when the series is not empty.</dd></dl>
-<h2>STGIT</h2>
-<p> Part of the StGit suite &#8211; see <code><a href="/docs/linux/man/1-stg/">stg</a></code>(1) </p>
+<p>stg-branch – Branch operations: switch, list, create, rename, delete, ...</p> <h2>SYNOPSIS</h2>
+<pre><code>stg branch
+stg branch [--merge] &lt;branch&gt;
+stg branch {--list,-l}
+stg branch {--create,-c} &lt;new-branch&gt; [committish]
+stg branch {--clone,-C} [new-branch]
+stg branch {--rename,-r} [old-name] &lt;new-name&gt;
+stg branch {--protect,-p} [branch]
+stg branch {--unprotect,-u} [branch]
+stg branch {--delete,-D} [--force] [branch]
+stg branch --cleanup [--force] [branch]
+stg branch {--describe,-d} &lt;description&gt; [branch]</code></pre><h2>DESCRIPTION</h2>
+<p>Create, clone, switch, rename, or delete StGit-enabled branches.</p>
+<p>With no arguments, the current branch is printed to stdout.</p>
+<p>With a single argument, switch to the named branch.</p>
+<p>StGit supports specifying a branch using the <b>@{-&lt;n&gt;}</b> syntax supported by git, including <b>-</b> as a synonym for <b>@{-1}</b>. Thus <b>stg branch -</b> may be used to switch to the last checked-out HEAD. Note that <b>@{-&lt;n&gt;}</b> refers to the &lt;n&gt;th last HEAD, which is not necessarily a local branch. Using an <b>@{-&lt;n&gt;}</b> value that refers to anything but a local branch will result in an error.</p> <h2>COMMANDS</h2>
+<p>--list</p>
+<p>List each branch in the current repository along with its description, if any. The current branch is prefixed with <i>&gt;</i>. Branches initialized with StGit stacks are prefixed with <i>s</i>. Protected branches are prefixed with <i>p</i>.</p>
+<p>--create</p>
+<p>Create and switch to a new branch. The new branch is initialized as a StGit patch stack. The new branch will be based on the current HEAD, by default, unless an optional committish provided for the base.</p><p>StGit attempts to detect the branch from which the new branch forked, as well as the remote repository of that parent branch such that <b><a href="/docs/linux/man/1-stg-pull/">stg-pull</a></b>(1) will pull from the correct remote branch. A warning will be printed if the parent branch cannot be determined.</p> <p>--clone</p>
+<p>Clone the current branch as &lt;new-branch&gt;, if specified, or using the current branch name with a timestamp.</p><p>The description of the new branch will indicate it is a clone of the current branch. The parent information of the new branch is copied from the current branch.</p> <p>--rename</p>
+<p>Rename an existing branch</p>
+<p>--protect</p>
+<p>Prevent StGit from modifying a branch</p>
+<p>--unprotect</p>
+<p>Allow StGit to modify a previously protected branch</p>
+<p>--delete</p>
+<p>Delete a branch.</p><p>The branch will not be deleted if there are any patches remaining unless the <i>--force</i> option is provided.</p>
+<p>If the current branch is selected for deletion, its parent branch must be configured and the worktree must be clean. The parent branch will be checked-out after the current branch is deleted.</p>
+<p>A protected branch may not be deleted; it must be unprotected first.</p> <p>--cleanup</p>
+<p>Remove StGit patch stack from branch. The operation will be refused if any patches remain, unless the <i>--force</i> option is provided.</p><p>A protected branch will not be cleaned up; it must be unprotected first.</p>
+<p>A cleaned up branch may be reinitialized using <b><a href="/docs/linux/man/1-stg-init/">stg-init</a></b>(1).</p> <p>--describe</p>
+<p>Set the branch description</p> <h2>OPTIONS</h2>
+<p>--merge</p>
+<p>Merge work tree changes into the other branch</p> <h3>--DELETE OPTIONS</h3>
+<p>--force</p>
+<p>Force deletion even if branch has patches</p> <h3>--CLEANUP OPTIONS</h3>
+<p>--force</p>
+<p>Force clean up even if branch has patches</p> <h2>STGIT</h2>
+<p>Part of the StGit suite - see <b><a href="/docs/linux/man/1-stg/">stg</a></b>(1)</p>

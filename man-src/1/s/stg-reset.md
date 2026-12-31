@@ -8,17 +8,11 @@ url: "/docs/linux/man/1-stg-reset/"
 description: "stg-reset – Reset the patch stack to an earlier state"
 ---
 
-<p> stg-reset &#8211; Reset the patch stack to an earlier state </p>
-<h2>SYNOPSIS</h2>
-<pre><code>
-stg reset[options][--][&lt;state&gt;[&lt;patchnames&gt;]]
-</code></pre>
-<h2>DESCRIPTION</h2>
-<p> Reset the patch stack to an earlier state. If no state is specified, reset only the changes in the worktree. </p>
-<p> The state is specified with a commit id from a stack log; &quot;stg log&quot; lets you view this log, and &quot;stg reset&quot; lets you reset to any state you see in the log. If one or more patch names are given, reset only those patches, and leave the rest alone.</p>
-<h2>OPTIONS</h2>
-<p> --hard</p>
-<dl>
-<dd> Discard changes in your index/worktree.</dd></dl>
-<h2>STGIT</h2>
-<p> Part of the StGit suite &#8211; see <code><a href="/docs/linux/man/1-stg/">stg</a></code>(1) </p>
+<p>stg-reset – Reset the patch stack to an earlier state</p> <h2>SYNOPSIS</h2>
+<pre><code>stg reset [--hard] [&lt;committish&gt; [&lt;patchname&gt;...]]
+stg reset --hard</code></pre><h2>DESCRIPTION</h2>
+<p>Reset the patch stack to an earlier state. If no state is specified, reset only the changes in the worktree.</p>
+<p>The state is specified with a commit id from the stack log, which may be viewed with <b><a href="/docs/linux/man/1-stg-log/">stg-log</a></b>(1). Patch name arguments may optionally be provided to limit which patches are reset.</p> <h2>OPTIONS</h2>
+<p>--hard</p>
+<p>Discard changes in the index and worktree</p> <h2>STGIT</h2>
+<p>Part of the StGit suite - see <b><a href="/docs/linux/man/1-stg/">stg</a></b>(1)</p>

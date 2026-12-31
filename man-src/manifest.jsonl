@@ -10656,7 +10656,7 @@
 {"id": 301713, "section": "1", "name": "rrddump", "url": "/docs/linux/man/1-rrddump/", "title": "rrddump(1)", "description": "rrddump – dump the contents of an RRD to XML format"}
 {"id": 301714, "section": "1", "name": "rrdfetch", "url": "/docs/linux/man/1-rrdfetch/", "title": "rrdfetch(1)", "description": "rrdfetch – Fetch data from an RRD."}
 {"id": 301715, "section": "1", "name": "rrdfirst", "url": "/docs/linux/man/1-rrdfirst/", "title": "rrdfirst(1)", "description": "rrdfirst – Return the date of the first data sample in an RRA within an RRD"}
-{"id": 301716, "section": "1", "name": "rrdflushcached", "url": "/docs/linux/man/1-rrdflushcached/", "title": "rrdflushcached(1)", "description": "rrdflushcached – Flush the values for a spcific RRD file from memory."}
+{"id": 301716, "section": "1", "name": "rrdflushcached", "url": "/docs/linux/man/1-rrdflushcached/", "title": "rrdflushcached(1)", "description": "rrdflushcached – Flush the values for a specific RRD file from memory."}
 {"id": 301717, "section": "1", "name": "rrdgraph", "url": "/docs/linux/man/1-rrdgraph/", "title": "rrdgraph(1)", "description": "rrdgraph – Round Robin Database tool graphing functions"}
 {"id": 301718, "section": "1", "name": "rrdgraph_data", "url": "/docs/linux/man/1-rrdgraph_data/", "title": "rrdgraph_data(1)", "description": "rrdgraph_data – preparing data for graphing in rrdtool graph"}
 {"id": 301719, "section": "1", "name": "rrdgraph_examples", "url": "/docs/linux/man/1-rrdgraph_examples/", "title": "rrdgraph_examples(1)", "description": "rrdgraph_examples – Examples for rrdtool graph"}
@@ -10669,10 +10669,10 @@
 {"id": 301726, "section": "1", "name": "rrdlua", "url": "/docs/linux/man/1-rrdlua/", "title": "rrdlua(1)", "description": "RRDLua – Lua binding for RRDTool"}
 {"id": 301727, "section": "1", "name": "rrdresize", "url": "/docs/linux/man/1-rrdresize/", "title": "rrdresize(1)", "description": "rrdresize – alters the size of an RRA and creates a new .rrd file"}
 {"id": 301728, "section": "1", "name": "rrdrestore", "url": "/docs/linux/man/1-rrdrestore/", "title": "rrdrestore(1)", "description": "rrdrestore – Restore the contents of an RRD from its XML dump format"}
-{"id": 301729, "section": "1", "name": "rrdthreads", "url": "/docs/linux/man/1-rrdthreads/", "title": "rrdthreads(1)", "description": ""}
+{"id": 301729, "section": "1", "name": "rrdthreads", "url": "/docs/linux/man/1-rrdthreads/", "title": "rrdthreads(1)", "description": "rrdthreads – Provisions for linking the RRD library to use in multi-threaded programs"}
 {"id": 301730, "section": "1", "name": "rrdtool", "url": "/docs/linux/man/1-rrdtool/", "title": "rrdtool(1)", "description": "rrdtool – Round Robin Database Tool"}
 {"id": 301731, "section": "1", "name": "rrdtune", "url": "/docs/linux/man/1-rrdtune/", "title": "rrdtune(1)", "description": "rrdtune – Modify some basic properties of a Round Robin Database"}
-{"id": 301732, "section": "1", "name": "rrdtutorial", "url": "/docs/linux/man/1-rrdtutorial/", "title": "rrdtutorial(1)", "description": ""}
+{"id": 301732, "section": "1", "name": "rrdtutorial", "url": "/docs/linux/man/1-rrdtutorial/", "title": "rrdtutorial(1)", "description": "rrdtutorial – Alex van den Bogaerdt's RRDtool tutorial"}
 {"id": 301733, "section": "1", "name": "rrdupdate", "url": "/docs/linux/man/1-rrdupdate/", "title": "rrdupdate(1)", "description": "rrdupdate – Store a new set of values into the RRD"}
 {"id": 301734, "section": "1", "name": "rrdxport", "url": "/docs/linux/man/1-rrdxport/", "title": "rrdxport(1)", "description": "rrdxport – Export data in XML format based on data from one or several RRD"}
 {"id": 301735, "section": "1", "name": "rredtool", "url": "/docs/linux/man/1-rredtool/", "title": "rredtool(1)", "description": "rredtool – merge or apply a very restricted subset of ed patches"}
@@ -10962,15 +10962,15 @@
 {"id": 302020, "section": "1", "name": "sfxload", "url": "/docs/linux/man/1-sfxload/", "title": "sfxload(1)", "description": "sfxload, asfxload – load a SoundFont file on the Emux WaveTable"}
 {"id": 302021, "section": "1", "name": "sfz2pat", "url": "/docs/linux/man/1-sfz2pat/", "title": "sfz2pat(1)", "description": "sz2pat – convert sample files into extended GUS patches"}
 {"id": 302022, "section": "1", "name": "sg", "url": "/docs/linux/man/1-sg/", "title": "sg(1)", "description": "newgrp – log in to a new group"}
-{"id": 302023, "section": "1", "name": "sge-enable-disable", "url": "/docs/linux/man/1-sge-enable-disable/", "title": "sge-enable-disable(1)", "description": "sge-disable-submits, sge-enable-submits – Prevent/allow xxQS_NAMExx job submission by non-privileged users"}
+{"id": 302023, "section": "1", "name": "sge-enable-disable", "url": "/docs/linux/man/1-sge-enable-disable/", "title": "sge-enable-disable(1)", "description": "sge-disable-submits, sge-enable-submits – Prevent/allow Grid Engine job submission by non-privileged users"}
 {"id": 302024, "section": "1", "name": "sge-node-selection", "url": "/docs/linux/man/1-sge-node-selection/", "title": "sge-node-selection(1)", "description": "busy-nodes, idle-nodes, dead-nodes, nodes-in-job, qselect-node-list – List xxQS_NAMExx node names by various criteria"}
 {"id": 302025, "section": "1", "name": "sge_ckpt", "url": "/docs/linux/man/1-sge_ckpt/", "title": "sge_ckpt(1)", "description": "Grid Engine Checkpointing – the Grid Engine checkpointing mechanism and checkpointing support"}
-{"id": 302026, "section": "1", "name": "sge_intro", "url": "/docs/linux/man/1-sge_intro/", "title": "sge_intro(1)", "description": ""}
+{"id": 302026, "section": "1", "name": "sge_intro", "url": "/docs/linux/man/1-sge_intro/", "title": "sge_intro(1)", "description": "sge_intro – Grid Engine, a facility for executing jobs on remote machines"}
 {"id": 302027, "section": "1", "name": "sge_share_mon", "url": "/docs/linux/man/1-sge_share_mon/", "title": "sge_share_mon(1)", "description": "sge_share_mon – print xxQS_NAMExx live share tree"}
 {"id": 302028, "section": "1", "name": "sge_types", "url": "/docs/linux/man/1-sge_types/", "title": "sge_types(1)", "description": "sge_types – Grid Engine type descriptions"}
 {"id": 302029, "section": "1", "name": "sge_work", "url": "/docs/linux/man/1-sge_work/", "title": "sge_work(1)", "description": "work – do some work for testing purposes"}
 {"id": 302030, "section": "1", "name": "sgen", "url": "/docs/linux/man/1-sgen/", "title": "sgen(1)", "description": "sgen – Mono XML Serializer GENerator"}
-{"id": 302031, "section": "1", "name": "sgepasswd", "url": "/docs/linux/man/1-sgepasswd/", "title": "sgepasswd(1)", "description": "sgepasswd – Modify the xxQS_NAMExx password file of xxQS_NAMExx"}
+{"id": 302031, "section": "1", "name": "sgepasswd", "url": "/docs/linux/man/1-sgepasswd/", "title": "sgepasswd(1)", "description": "sgepasswd – Modify the Grid Engine password file of Grid Engine"}
 {"id": 302032, "section": "1", "name": "sgfilter", "url": "/docs/linux/man/1-sgfilter/", "title": "sgfilter(1)", "description": "sgfilter – scan something for viruses/spams over sagator's filterd() service"}
 {"id": 302033, "section": "1", "name": "sgitopnm", "url": "/docs/linux/man/1-sgitopnm/", "title": "sgitopnm(1)", "description": "sgitopnm – convert a SGI image file to PNM"}
 {"id": 302034, "section": "1", "name": "sgml2xml-isoent", "url": "/docs/linux/man/1-sgml2xml-isoent/", "title": "sgml2xml-isoent(1)", "description": "sgml2xml-isoent – Convert SGML to XML with support for ISO entities"}
@@ -11076,7 +11076,7 @@
 {"id": 302134, "section": "1", "name": "sipdialer", "url": "/docs/linux/man/1-sipdialer/", "title": "sipdialer(1)", "description": "sipdialer – initiate phone call (click-to-call)"}
 {"id": 302135, "section": "1", "name": "sirtopnm", "url": "/docs/linux/man/1-sirtopnm/", "title": "sirtopnm(1)", "description": "sirtopnm – convert a Solitaire file to PNM"}
 {"id": 302136, "section": "1", "name": "sispmctl", "url": "/docs/linux/man/1-sispmctl/", "title": "sispmctl(1)", "description": "sispmctl – Gembird Silver Shield PM ConTroL program"}
-{"id": 302137, "section": "1", "name": "sitepods", "url": "/docs/linux/man/1-sitepods/", "title": "sitepods(1)", "description": ""}
+{"id": 302137, "section": "1", "name": "sitepods", "url": "/docs/linux/man/1-sitepods/", "title": "sitepods(1)", "description": "sitepods – print out the paths to the modules that this site added"}
 {"id": 302138, "section": "1", "name": "sivtest", "url": "/docs/linux/man/1-sivtest/", "title": "sivtest(1)", "description": "sivtest – interactive MANAGESIEVE test program"}
 {"id": 302139, "section": "1", "name": "size", "url": "/docs/linux/man/1-size/", "title": "size(1)", "description": "size – list section sizes and total size of binary files"}
 {"id": 302140, "section": "1", "name": "sjisconv", "url": "/docs/linux/man/1-sjisconv/", "title": "sjisconv(1)", "description": "sjisconv – convert a TeX document in SJIS encoding into `preprocessed' form."}
@@ -11333,53 +11333,53 @@
 {"id": 302391, "section": "1", "name": "stdair-config", "url": "/docs/linux/man/1-stdair-config/", "title": "stdair-config(1)", "description": "stdair-config – Configuration Script for the C++ Standard Airline IT Object Library"}
 {"id": 302392, "section": "1", "name": "stdair", "url": "/docs/linux/man/1-stdair/", "title": "stdair(1)", "description": "stdair – C++ Standard Airline IT Object Library"}
 {"id": 302393, "section": "1", "name": "stdbuf", "url": "/docs/linux/man/1-stdbuf/", "title": "stdbuf(1)", "description": "stdbuf – Run COMMAND, with modified buffering operations for its standard streams."}
-{"id": 302394, "section": "1", "name": "stdpods", "url": "/docs/linux/man/1-stdpods/", "title": "stdpods(1)", "description": ""}
+{"id": 302394, "section": "1", "name": "stdpods", "url": "/docs/linux/man/1-stdpods/", "title": "stdpods(1)", "description": "stdpods – print out the paths to the modules that came with Perl"}
 {"id": 302395, "section": "1", "name": "stellarium", "url": "/docs/linux/man/1-stellarium/", "title": "stellarium(1)", "description": "stellarium – A real-time realistic planetarium"}
 {"id": 302396, "section": "1", "name": "stem", "url": "/docs/linux/man/1-stem/", "title": "stem(1)", "description": "stem – Stem Documentation"}
 {"id": 302397, "section": "1", "name": "stereo-calib-gui", "url": "/docs/linux/man/1-stereo-calib-gui/", "title": "stereo-calib-gui(1)", "description": "stereo-calib-gui – GUI program to calibrate stereo pairs with a checker-board"}
 {"id": 302398, "section": "1", "name": "stest", "url": "/docs/linux/man/1-stest/", "title": "stest(1)", "description": "stest – filter a list of files by properties"}
 {"id": 302399, "section": "1", "name": "stg-branch", "url": "/docs/linux/man/1-stg-branch/", "title": "stg-branch(1)", "description": "stg-branch – Branch operations: switch, list, create, rename, delete, ..."}
-{"id": 302400, "section": "1", "name": "stg-clean", "url": "/docs/linux/man/1-stg-clean/", "title": "stg-clean(1)", "description": "stg-clean – Delete the empty patches in the series"}
+{"id": 302400, "section": "1", "name": "stg-clean", "url": "/docs/linux/man/1-stg-clean/", "title": "stg-clean(1)", "description": "stg-clean – Delete empty patches from the series"}
 {"id": 302401, "section": "1", "name": "stg-clone", "url": "/docs/linux/man/1-stg-clone/", "title": "stg-clone(1)", "description": "stg-clone – Make a local clone of a remote repository"}
-{"id": 302402, "section": "1", "name": "stg-commit", "url": "/docs/linux/man/1-stg-commit/", "title": "stg-commit(1)", "description": "stg-commit – Permanently store the applied patches into the stack base"}
+{"id": 302402, "section": "1", "name": "stg-commit", "url": "/docs/linux/man/1-stg-commit/", "title": "stg-commit(1)", "description": "stg-commit – Finalize patches to the stack base"}
 {"id": 302403, "section": "1", "name": "stg-delete", "url": "/docs/linux/man/1-stg-delete/", "title": "stg-delete(1)", "description": "stg-delete – Delete patches"}
-{"id": 302404, "section": "1", "name": "stg-diff", "url": "/docs/linux/man/1-stg-diff/", "title": "stg-diff(1)", "description": "stg-diff – Show the tree diff"}
-{"id": 302405, "section": "1", "name": "stg-edit", "url": "/docs/linux/man/1-stg-edit/", "title": "stg-edit(1)", "description": "stg-edit – Edit a patch description or diff"}
+{"id": 302404, "section": "1", "name": "stg-diff", "url": "/docs/linux/man/1-stg-diff/", "title": "stg-diff(1)", "description": "stg-diff – Show a diff"}
+{"id": 302405, "section": "1", "name": "stg-edit", "url": "/docs/linux/man/1-stg-edit/", "title": "stg-edit(1)", "description": "stg-edit – Edit a patch"}
 {"id": 302406, "section": "1", "name": "stg-export", "url": "/docs/linux/man/1-stg-export/", "title": "stg-export(1)", "description": "stg-export – Export patches to a directory"}
-{"id": 302407, "section": "1", "name": "stg-files", "url": "/docs/linux/man/1-stg-files/", "title": "stg-files(1)", "description": "stg-files – Show the files modified by a patch (or the current patch)"}
+{"id": 302407, "section": "1", "name": "stg-files", "url": "/docs/linux/man/1-stg-files/", "title": "stg-files(1)", "description": "stg-files – Show files modified by a patch"}
 {"id": 302408, "section": "1", "name": "stg-float", "url": "/docs/linux/man/1-stg-float/", "title": "stg-float(1)", "description": "stg-float – Push patches to the top, even if applied"}
-{"id": 302409, "section": "1", "name": "stg-fold", "url": "/docs/linux/man/1-stg-fold/", "title": "stg-fold(1)", "description": "stg-fold – Integrate a GNU diff patch into the current patch"}
-{"id": 302410, "section": "1", "name": "stg-goto", "url": "/docs/linux/man/1-stg-goto/", "title": "stg-goto(1)", "description": "stg-goto – Push or pop patches to the given one"}
-{"id": 302411, "section": "1", "name": "stg-hide", "url": "/docs/linux/man/1-stg-hide/", "title": "stg-hide(1)", "description": "stg-hide – Hide a patch in the series"}
-{"id": 302412, "section": "1", "name": "stg-id", "url": "/docs/linux/man/1-stg-id/", "title": "stg-id(1)", "description": "stg-id – Print the git hash value of a StGit reference"}
-{"id": 302413, "section": "1", "name": "stg-import", "url": "/docs/linux/man/1-stg-import/", "title": "stg-import(1)", "description": "stg-import – Import a GNU diff file as a new patch"}
-{"id": 302414, "section": "1", "name": "stg-init", "url": "/docs/linux/man/1-stg-init/", "title": "stg-init(1)", "description": "stg-init – Initialise the current branch for use with StGIT"}
-{"id": 302415, "section": "1", "name": "stg-log", "url": "/docs/linux/man/1-stg-log/", "title": "stg-log(1)", "description": "stg-log – Display the patch changelog"}
+{"id": 302409, "section": "1", "name": "stg-fold", "url": "/docs/linux/man/1-stg-fold/", "title": "stg-fold(1)", "description": "stg-fold – Fold diff file into the current patch"}
+{"id": 302410, "section": "1", "name": "stg-goto", "url": "/docs/linux/man/1-stg-goto/", "title": "stg-goto(1)", "description": "stg-goto – Go to patch by pushing or popping as necessary"}
+{"id": 302411, "section": "1", "name": "stg-hide", "url": "/docs/linux/man/1-stg-hide/", "title": "stg-hide(1)", "description": "stg-hide – Hide patches in the series"}
+{"id": 302412, "section": "1", "name": "stg-id", "url": "/docs/linux/man/1-stg-id/", "title": "stg-id(1)", "description": "stg-id – Print git hash of a StGit revision"}
+{"id": 302413, "section": "1", "name": "stg-import", "url": "/docs/linux/man/1-stg-import/", "title": "stg-import(1)", "description": "stg-import – Import patches to stack"}
+{"id": 302414, "section": "1", "name": "stg-init", "url": "/docs/linux/man/1-stg-init/", "title": "stg-init(1)", "description": "stg-init – Initialize a StGit stack on a branch"}
+{"id": 302415, "section": "1", "name": "stg-log", "url": "/docs/linux/man/1-stg-log/", "title": "stg-log(1)", "description": "stg-log – Display or optionally clear the stack changelog"}
 {"id": 302416, "section": "1", "name": "stg-mail", "url": "/docs/linux/man/1-stg-mail/", "title": "stg-mail(1)", "description": "stg-mail – Send a patch or series of patches by e-mail"}
-{"id": 302417, "section": "1", "name": "stg-new", "url": "/docs/linux/man/1-stg-new/", "title": "stg-new(1)", "description": "stg-new – Create a new, empty patch"}
+{"id": 302417, "section": "1", "name": "stg-new", "url": "/docs/linux/man/1-stg-new/", "title": "stg-new(1)", "description": "stg-new – Create a new patch at top of the stack"}
 {"id": 302418, "section": "1", "name": "stg-next", "url": "/docs/linux/man/1-stg-next/", "title": "stg-next(1)", "description": "stg-next – Print the name of the next patch"}
-{"id": 302419, "section": "1", "name": "stg-patches", "url": "/docs/linux/man/1-stg-patches/", "title": "stg-patches(1)", "description": "stg-patches – Show the applied patches modifying a file"}
-{"id": 302420, "section": "1", "name": "stg-pick", "url": "/docs/linux/man/1-stg-pick/", "title": "stg-pick(1)", "description": "stg-pick – Import a patch from a different branch or a commit object"}
-{"id": 302421, "section": "1", "name": "stg-pop", "url": "/docs/linux/man/1-stg-pop/", "title": "stg-pop(1)", "description": "stg-pop – Pop one or more patches from the stack"}
+{"id": 302419, "section": "1", "name": "stg-patches", "url": "/docs/linux/man/1-stg-patches/", "title": "stg-patches(1)", "description": "stg-patches – Show patches that modify files"}
+{"id": 302420, "section": "1", "name": "stg-pick", "url": "/docs/linux/man/1-stg-pick/", "title": "stg-pick(1)", "description": "stg-pick – Import a patch from another branch or a commit object"}
+{"id": 302421, "section": "1", "name": "stg-pop", "url": "/docs/linux/man/1-stg-pop/", "title": "stg-pop(1)", "description": "stg-pop – Pop (unapply) one or more applied patches"}
 {"id": 302422, "section": "1", "name": "stg-prev", "url": "/docs/linux/man/1-stg-prev/", "title": "stg-prev(1)", "description": "stg-prev – Print the name of the previous patch"}
 {"id": 302423, "section": "1", "name": "stg-publish", "url": "/docs/linux/man/1-stg-publish/", "title": "stg-publish(1)", "description": "stg-publish – Push the stack changes to a merge-friendly branch"}
 {"id": 302424, "section": "1", "name": "stg-pull", "url": "/docs/linux/man/1-stg-pull/", "title": "stg-pull(1)", "description": "stg-pull – Pull changes from a remote repository"}
-{"id": 302425, "section": "1", "name": "stg-push", "url": "/docs/linux/man/1-stg-push/", "title": "stg-push(1)", "description": "stg-push – Push one or more patches onto the stack"}
+{"id": 302425, "section": "1", "name": "stg-push", "url": "/docs/linux/man/1-stg-push/", "title": "stg-push(1)", "description": "stg-push – Push (apply) one or more unapplied patches"}
 {"id": 302426, "section": "1", "name": "stg-rebase", "url": "/docs/linux/man/1-stg-rebase/", "title": "stg-rebase(1)", "description": "stg-rebase – Move the stack base to another point in history"}
 {"id": 302427, "section": "1", "name": "stg-redo", "url": "/docs/linux/man/1-stg-redo/", "title": "stg-redo(1)", "description": "stg-redo – Undo the last undo operation"}
-{"id": 302428, "section": "1", "name": "stg-refresh", "url": "/docs/linux/man/1-stg-refresh/", "title": "stg-refresh(1)", "description": "stg-refresh – Generate a new commit for the current patch"}
+{"id": 302428, "section": "1", "name": "stg-refresh", "url": "/docs/linux/man/1-stg-refresh/", "title": "stg-refresh(1)", "description": "stg-refresh – Incorporate worktree changes into current patch"}
 {"id": 302429, "section": "1", "name": "stg-rename", "url": "/docs/linux/man/1-stg-rename/", "title": "stg-rename(1)", "description": "stg-rename – Rename a patch"}
-{"id": 302430, "section": "1", "name": "stg-repair", "url": "/docs/linux/man/1-stg-repair/", "title": "stg-repair(1)", "description": "stg-repair – Fix StGit metadata if branch was modified with git commands"}
+{"id": 302430, "section": "1", "name": "stg-repair", "url": "/docs/linux/man/1-stg-repair/", "title": "stg-repair(1)", "description": "stg-repair – Repair stack after branch is modified with git commands"}
 {"id": 302431, "section": "1", "name": "stg-reset", "url": "/docs/linux/man/1-stg-reset/", "title": "stg-reset(1)", "description": "stg-reset – Reset the patch stack to an earlier state"}
-{"id": 302432, "section": "1", "name": "stg-series", "url": "/docs/linux/man/1-stg-series/", "title": "stg-series(1)", "description": "stg-series – Print the patch series"}
-{"id": 302433, "section": "1", "name": "stg-show", "url": "/docs/linux/man/1-stg-show/", "title": "stg-show(1)", "description": "stg-show – Show the commit corresponding to a patch"}
-{"id": 302434, "section": "1", "name": "stg-sink", "url": "/docs/linux/man/1-stg-sink/", "title": "stg-sink(1)", "description": "stg-sink – Send patches deeper down the stack"}
+{"id": 302432, "section": "1", "name": "stg-series", "url": "/docs/linux/man/1-stg-series/", "title": "stg-series(1)", "description": "stg-series – Display the patch series"}
+{"id": 302433, "section": "1", "name": "stg-show", "url": "/docs/linux/man/1-stg-show/", "title": "stg-show(1)", "description": "stg-show – Show patch commits"}
+{"id": 302434, "section": "1", "name": "stg-sink", "url": "/docs/linux/man/1-stg-sink/", "title": "stg-sink(1)", "description": "stg-sink – Move patches deeper in the stack"}
 {"id": 302435, "section": "1", "name": "stg-squash", "url": "/docs/linux/man/1-stg-squash/", "title": "stg-squash(1)", "description": "stg-squash – Squash two or more patches into one"}
-{"id": 302436, "section": "1", "name": "stg-sync", "url": "/docs/linux/man/1-stg-sync/", "title": "stg-sync(1)", "description": "stg-sync – Synchronise patches with a branch or a series"}
+{"id": 302436, "section": "1", "name": "stg-sync", "url": "/docs/linux/man/1-stg-sync/", "title": "stg-sync(1)", "description": "stg-sync – Synchronize patches with a branch or a series"}
 {"id": 302437, "section": "1", "name": "stg-top", "url": "/docs/linux/man/1-stg-top/", "title": "stg-top(1)", "description": "stg-top – Print the name of the top patch"}
-{"id": 302438, "section": "1", "name": "stg-uncommit", "url": "/docs/linux/man/1-stg-uncommit/", "title": "stg-uncommit(1)", "description": "stg-uncommit – Turn regular git commits into StGit patches"}
-{"id": 302439, "section": "1", "name": "stg-undo", "url": "/docs/linux/man/1-stg-undo/", "title": "stg-undo(1)", "description": "stg-undo – Undo the last operation"}
-{"id": 302440, "section": "1", "name": "stg-unhide", "url": "/docs/linux/man/1-stg-unhide/", "title": "stg-unhide(1)", "description": "stg-unhide – Unhide a hidden patch"}
+{"id": 302438, "section": "1", "name": "stg-uncommit", "url": "/docs/linux/man/1-stg-uncommit/", "title": "stg-uncommit(1)", "description": "stg-uncommit – Convert regular Git commits into StGit patches"}
+{"id": 302439, "section": "1", "name": "stg-undo", "url": "/docs/linux/man/1-stg-undo/", "title": "stg-undo(1)", "description": "stg-undo – Undo the last command"}
+{"id": 302440, "section": "1", "name": "stg-unhide", "url": "/docs/linux/man/1-stg-unhide/", "title": "stg-unhide(1)", "description": "stg-unhide – Unhide hidden patches"}
 {"id": 302441, "section": "1", "name": "stg", "url": "/docs/linux/man/1-stg/", "title": "stg(1)", "description": "stg – Manage stacks of patches using the Git content tracker"}
 {"id": 302442, "section": "1", "name": "stl2gts", "url": "/docs/linux/man/1-stl2gts/", "title": "stl2gts(1)", "description": "stl2gts – convert an STL file to GTS format."}
 {"id": 302443, "section": "1", "name": "stoken-gui", "url": "/docs/linux/man/1-stoken-gui/", "title": "stoken-gui(1)", "description": "stoken-gui – GTK+ software token"}
@@ -11426,9 +11426,9 @@
 {"id": 302484, "section": "1", "name": "stty", "url": "/docs/linux/man/1-stty/", "title": "stty(1)", "description": "stty – change and print terminal line settings"}
 {"id": 302485, "section": "1", "name": "stubmaker", "url": "/docs/linux/man/1-stubmaker/", "title": "stubmaker(1)", "description": ""}
 {"id": 302486, "section": "1", "name": "stubmaker-pl", "url": "/docs/linux/man/1-stubmaker-pl/", "title": "stubmaker-pl(1)", "description": ""}
-{"id": 302487, "section": "1", "name": "sty2dtx", "url": "/docs/linux/man/1-sty2dtx/", "title": "sty2dtx(1)", "description": "sty2dtx — Converts a LaTeX .sty file to a documented .dtx file"}
+{"id": 302487, "section": "1", "name": "sty2dtx", "url": "/docs/linux/man/1-sty2dtx/", "title": "sty2dtx(1)", "description": "sty2dtx – Converts a LaTeX .sty file to a documented .dtx file"}
 {"id": 302488, "section": "1", "name": "su", "url": "/docs/linux/man/1-su/", "title": "su(1)", "description": "su – run a command with substitute user and group ID"}
-{"id": 302489, "section": "1", "name": "sua2", "url": "/docs/linux/man/1-sua2/", "title": "sua2(1)", "description": "Find USNO-A2.0 Catalog stars in a square on the sky"}
+{"id": 302489, "section": "1", "name": "sua2", "url": "/docs/linux/man/1-sua2/", "title": "sua2(1)", "description": "sua2 – Find USNO-A2.0 Catalog stars in a square on the sky"}
 {"id": 302490, "section": "1", "name": "submit", "url": "/docs/linux/man/1-submit/", "title": "submit(1)", "description": "qsub, qsh, qlogin, qrsh, qalter, qresub – submit jobs to xxQS_NAMExx"}
 {"id": 302491, "section": "1", "name": "subnetcalc", "url": "/docs/linux/man/1-subnetcalc/", "title": "subnetcalc(1)", "description": "subnetcalc – IPv4/IPv6 Subnet Calculator"}
 {"id": 302492, "section": "1", "name": "subtitles", "url": "/docs/linux/man/1-subtitles/", "title": "subtitles(1)", "description": "subtitles – display subtitles within xawtv."}
@@ -11448,7 +11448,7 @@
 {"id": 302506, "section": "1", "name": "supybot", "url": "/docs/linux/man/1-supybot/", "title": "supybot(1)", "description": "supybot – A robust and user friendly Python IRC bot"}
 {"id": 302507, "section": "1", "name": "surface", "url": "/docs/linux/man/1-surface/", "title": "surface(1)", "description": "surface – Grid table data using adjustable tension continuous curvature splines"}
 {"id": 302508, "section": "1", "name": "suricata", "url": "/docs/linux/man/1-suricata/", "title": "suricata(1)", "description": "suricata – Suricata"}
-{"id": 302509, "section": "1", "name": "susa2", "url": "/docs/linux/man/1-susa2/", "title": "susa2(1)", "description": "Find USNO-SA2.0 Catalog stars in a square on the sky"}
+{"id": 302509, "section": "1", "name": "susa2", "url": "/docs/linux/man/1-susa2/", "title": "susa2(1)", "description": "susa2 – Find USNO-SA2.0 Catalog stars in a square on the sky"}
 {"id": 302510, "section": "1", "name": "suspend", "url": "/docs/linux/man/1-suspend/", "title": "suspend(1)", "description": "bash, :, ., [, alias, bg, bind, break, builtin, caller, cd, command, compgen, complete, compopt, continue, declare, dirs, disown, echo, enable, eval, exec, exit, export, false, fc, fg, getopts, has..."}
 {"id": 302511, "section": "1", "name": "svdrpsend", "url": "/docs/linux/man/1-svdrpsend/", "title": "svdrpsend(1)", "description": "svdrpsend – sends commands to VDR"}
 {"id": 302512, "section": "1", "name": "svgakeymap", "url": "/docs/linux/man/1-svgakeymap/", "title": "svgakeymap(1)", "description": "svgakeymap – generates keymaps for svgalib"}
@@ -11652,14 +11652,14 @@
 {"id": 302710, "section": "1", "name": "texconfig-sys", "url": "/docs/linux/man/1-texconfig-sys/", "title": "texconfig-sys(1)", "description": "texconfig – configures teTeX or TeX Live"}
 {"id": 302711, "section": "1", "name": "texconfig", "url": "/docs/linux/man/1-texconfig/", "title": "texconfig(1)", "description": "texconfig – configures teTeX or TeX Live"}
 {"id": 302712, "section": "1", "name": "texdiff", "url": "/docs/linux/man/1-texdiff/", "title": "texdiff(1)", "description": "texdiff – Compares two (La)TeX documents to create a merged version showing changes, similar to that of 'Change Tracking' in some word processors."}
-{"id": 302713, "section": "1", "name": "texdirflatten", "url": "/docs/linux/man/1-texdirflatten/", "title": "texdirflatten(1)", "description": "texdirflatten – Collects all components of a (La)TeX file in a single output directory — i.e., flattens its hierarchy."}
+{"id": 302713, "section": "1", "name": "texdirflatten", "url": "/docs/linux/man/1-texdirflatten/", "title": "texdirflatten(1)", "description": "texdirflatten – Collects all components of a (La)TeX file in a single output directory -- i.e., flattens its hierarchy."}
 {"id": 302714, "section": "1", "name": "texdoc", "url": "/docs/linux/man/1-texdoc/", "title": "texdoc(1)", "description": "texdoc – find & view documentation in TeX Live"}
 {"id": 302715, "section": "1", "name": "texdoctk", "url": "/docs/linux/man/1-texdoctk/", "title": "texdoctk(1)", "description": "texdoctk – GUI for easier access of TeX package and program documentations"}
 {"id": 302716, "section": "1", "name": "texexec", "url": "/docs/linux/man/1-texexec/", "title": "texexec(1)", "description": "texexec – TeXExec"}
 {"id": 302717, "section": "1", "name": "texexpand", "url": "/docs/linux/man/1-texexpand/", "title": "texexpand(1)", "description": "texexpand – expand \\input and \\include statements in a TeX file"}
 {"id": 302718, "section": "1", "name": "texfind", "url": "/docs/linux/man/1-texfind/", "title": "texfind(1)", "description": "texfind – graphical tool to search for text in TeX input files"}
 {"id": 302719, "section": "1", "name": "texfont", "url": "/docs/linux/man/1-texfont/", "title": "texfont(1)", "description": "texfont – font installation tool for ConTeXt"}
-{"id": 302720, "section": "1", "name": "texfot", "url": "/docs/linux/man/1-texfot/", "title": "texfot(1)", "description": ""}
+{"id": 302720, "section": "1", "name": "texfot", "url": "/docs/linux/man/1-texfot/", "title": "texfot(1)", "description": "texfot – run TeX, filtering online transcript for interesting messages"}
 {"id": 302721, "section": "1", "name": "texhash", "url": "/docs/linux/man/1-texhash/", "title": "texhash(1)", "description": "mktexlsr – create ls-R databases"}
 {"id": 302722, "section": "1", "name": "texi2any", "url": "/docs/linux/man/1-texi2any/", "title": "texi2any(1)", "description": "texi2any – translate Texinfo documents"}
 {"id": 302723, "section": "1", "name": "texi2dvi", "url": "/docs/linux/man/1-texi2dvi/", "title": "texi2dvi(1)", "description": "texi2dvi – convert Texinfo documents to DVI or PDF"}
@@ -11668,7 +11668,7 @@
 {"id": 302726, "section": "1", "name": "texi2pdf", "url": "/docs/linux/man/1-texi2pdf/", "title": "texi2pdf(1)", "description": "texi2dvi – convert Texinfo documents to DVI or PDF"}
 {"id": 302727, "section": "1", "name": "texindex", "url": "/docs/linux/man/1-texindex/", "title": "texindex(1)", "description": "texindex – sort Texinfo index files"}
 {"id": 302728, "section": "1", "name": "texlinks", "url": "/docs/linux/man/1-texlinks/", "title": "texlinks(1)", "description": "texlinks – maintain symbolic links from format to engine"}
-{"id": 302729, "section": "1", "name": "texlogfilter", "url": "/docs/linux/man/1-texlogfilter/", "title": "texlogfilter(1)", "description": ""}
+{"id": 302729, "section": "1", "name": "texlogfilter", "url": "/docs/linux/man/1-texlogfilter/", "title": "texlogfilter(1)", "description": "texlogfilter"}
 {"id": 302730, "section": "1", "name": "texlogsieve", "url": "/docs/linux/man/1-texlogsieve/", "title": "texlogsieve(1)", "description": "texlogsieve – filter and summarize LaTeX log files"}
 {"id": 302731, "section": "1", "name": "texlua", "url": "/docs/linux/man/1-texlua/", "title": "texlua(1)", "description": "luatex, dviluatex, luahbtex, luajittex, texlua, texluac – An extended version of TeX using Lua as an embedded scripting language"}
 {"id": 302732, "section": "1", "name": "texluac", "url": "/docs/linux/man/1-texluac/", "title": "texluac(1)", "description": "luatex, dviluatex, luahbtex, luajittex, texlua, texluac – An extended version of TeX using Lua as an embedded scripting language"}
@@ -11719,7 +11719,7 @@
 {"id": 302778, "section": "1", "name": "tificc2", "url": "/docs/linux/man/1-tificc2/", "title": "tificc2(1)", "description": "tifficc – little cms ICC profile applier for TIFF."}
 {"id": 302779, "section": "1", "name": "tig", "url": "/docs/linux/man/1-tig/", "title": "tig(1)", "description": "tig – text-mode interface for Git"}
 {"id": 302780, "section": "1", "name": "tigerdeep", "url": "/docs/linux/man/1-tigerdeep/", "title": "tigerdeep(1)", "description": "md5deep – Compute and compare MD5 message digests sha1deep – Compute and compare SHA-1 message digests sha256deep – Compute and compare SHA-256 message digests sha3deep – Compute and compare SHA-3-..."}
-{"id": 302781, "section": "1", "name": "tiki2po", "url": "/docs/linux/man/1-tiki2po/", "title": "tiki2po(1)", "description": "tiki2po – Convert TikiWiki's language.php files to GetText PO files."}
+{"id": 302781, "section": "1", "name": "tiki2po", "url": "/docs/linux/man/1-tiki2po/", "title": "tiki2po(1)", "description": "tiki2po – Convert TikiWiki's language.php files to Gettext PO localization files."}
 {"id": 302782, "section": "1", "name": "tikztosvg", "url": "/docs/linux/man/1-tikztosvg/", "title": "tikztosvg(1)", "description": "tikztosvg – Render TikZ diagrams to SVG."}
 {"id": 302783, "section": "1", "name": "tilestache-clean", "url": "/docs/linux/man/1-tilestache-clean/", "title": "tilestache-clean(1)", "description": "tilestache-clean – clean tiles from a TileStache cache"}
 {"id": 302784, "section": "1", "name": "tilestache-render", "url": "/docs/linux/man/1-tilestache-render/", "title": "tilestache-render(1)", "description": "tilestache-render – render tiles from tilestache"}
@@ -12132,18 +12132,18 @@
 {"id": 303191, "section": "1", "name": "url_handler-sh", "url": "/docs/linux/man/1-url_handler-sh/", "title": "url_handler-sh(1)", "description": "urlview – URL extractor/launcher"}
 {"id": 303192, "section": "1", "name": "urlencode", "url": "/docs/linux/man/1-urlencode/", "title": "urlencode(1)", "description": "urlencode – convert strings to or from URL-encoded form"}
 {"id": 303193, "section": "1", "name": "urlview", "url": "/docs/linux/man/1-urlview/", "title": "urlview(1)", "description": "urlview – URL extractor/launcher"}
-{"id": 303194, "section": "1", "name": "urxvt-background", "url": "/docs/linux/man/1-urxvt-background/", "title": "urxvt-background(1)", "description": ""}
-{"id": 303195, "section": "1", "name": "urxvt-bell-command", "url": "/docs/linux/man/1-urxvt-bell-command/", "title": "urxvt-bell-command(1)", "description": ""}
-{"id": 303196, "section": "1", "name": "urxvt-block-graphics-to-ascii", "url": "/docs/linux/man/1-urxvt-block-graphics-to-ascii/", "title": "urxvt-block-graphics-to-ascii(1)", "description": ""}
-{"id": 303197, "section": "1", "name": "urxvt-clipboard-osc", "url": "/docs/linux/man/1-urxvt-clipboard-osc/", "title": "urxvt-clipboard-osc(1)", "description": ""}
-{"id": 303198, "section": "1", "name": "urxvt-confirm-paste", "url": "/docs/linux/man/1-urxvt-confirm-paste/", "title": "urxvt-confirm-paste(1)", "description": ""}
-{"id": 303199, "section": "1", "name": "urxvt-digital-clock", "url": "/docs/linux/man/1-urxvt-digital-clock/", "title": "urxvt-digital-clock(1)", "description": ""}
+{"id": 303194, "section": "1", "name": "urxvt-background", "url": "/docs/linux/man/1-urxvt-background/", "title": "urxvt-background(1)", "description": "background – manage terminal background"}
+{"id": 303195, "section": "1", "name": "urxvt-bell-command", "url": "/docs/linux/man/1-urxvt-bell-command/", "title": "urxvt-bell-command(1)", "description": "bell-command – execute a command when the bell rings"}
+{"id": 303196, "section": "1", "name": "urxvt-block-graphics-to-ascii", "url": "/docs/linux/man/1-urxvt-block-graphics-to-ascii/", "title": "urxvt-block-graphics-to-ascii(1)", "description": "block-graphics-to-ascii – map block graphics to ascii characters"}
+{"id": 303197, "section": "1", "name": "urxvt-clipboard-osc", "url": "/docs/linux/man/1-urxvt-clipboard-osc/", "title": "urxvt-clipboard-osc(1)", "description": "clipboard-osc – implement the clipboard operating system command sequence"}
+{"id": 303198, "section": "1", "name": "urxvt-confirm-paste", "url": "/docs/linux/man/1-urxvt-confirm-paste/", "title": "urxvt-confirm-paste(1)", "description": "confirm-paste – ask for confirmation before pasting control characters"}
+{"id": 303199, "section": "1", "name": "urxvt-digital-clock", "url": "/docs/linux/man/1-urxvt-digital-clock/", "title": "urxvt-digital-clock(1)", "description": "digital-clock – display a digital clock overlay"}
 {"id": 303200, "section": "1", "name": "urxvt-eval", "url": "/docs/linux/man/1-urxvt-eval/", "title": "urxvt-eval(1)", "description": "eval – evaluate arbitrary perl code using actions"}
-{"id": 303201, "section": "1", "name": "urxvt-example-refresh-hooks", "url": "/docs/linux/man/1-urxvt-example-refresh-hooks/", "title": "urxvt-example-refresh-hooks(1)", "description": ""}
-{"id": 303202, "section": "1", "name": "urxvt-extensions", "url": "/docs/linux/man/1-urxvt-extensions/", "title": "urxvt-extensions(1)", "description": ""}
-{"id": 303203, "section": "1", "name": "urxvt-keysym-list", "url": "/docs/linux/man/1-urxvt-keysym-list/", "title": "urxvt-keysym-list(1)", "description": ""}
-{"id": 303204, "section": "1", "name": "urxvt-kuake", "url": "/docs/linux/man/1-urxvt-kuake/", "title": "urxvt-kuake(1)", "description": ""}
-{"id": 303205, "section": "1", "name": "urxvt-matcher", "url": "/docs/linux/man/1-urxvt-matcher/", "title": "urxvt-matcher(1)", "description": ""}
+{"id": 303201, "section": "1", "name": "urxvt-example-refresh-hooks", "url": "/docs/linux/man/1-urxvt-example-refresh-hooks/", "title": "urxvt-example-refresh-hooks(1)", "description": "example-refresh-hooks – example of how to use refresh hooks"}
+{"id": 303202, "section": "1", "name": "urxvt-extensions", "url": "/docs/linux/man/1-urxvt-extensions/", "title": "urxvt-extensions(1)", "description": "urxvt-extensions – briefly list urxvt perl extensions"}
+{"id": 303203, "section": "1", "name": "urxvt-keysym-list", "url": "/docs/linux/man/1-urxvt-keysym-list/", "title": "urxvt-keysym-list(1)", "description": "keysym-list – implement the \"list\" keysym expansion."}
+{"id": 303204, "section": "1", "name": "urxvt-kuake", "url": "/docs/linux/man/1-urxvt-kuake/", "title": "urxvt-kuake(1)", "description": "kuake – kuake-like hotkey terminal"}
+{"id": 303205, "section": "1", "name": "urxvt-matcher", "url": "/docs/linux/man/1-urxvt-matcher/", "title": "urxvt-matcher(1)", "description": "matcher – match strings in terminal output and change their rendition"}
 {"id": 303206, "section": "1", "name": "urxvt-ml-background", "url": "/docs/linux/man/1-urxvt-ml-background/", "title": "urxvt-ml-background(1)", "description": ""}
 {"id": 303207, "section": "1", "name": "urxvt-ml-bell-command", "url": "/docs/linux/man/1-urxvt-ml-bell-command/", "title": "urxvt-ml-bell-command(1)", "description": ""}
 {"id": 303208, "section": "1", "name": "urxvt-ml-block-graphics-to-ascii", "url": "/docs/linux/man/1-urxvt-ml-block-graphics-to-ascii/", "title": "urxvt-ml-block-graphics-to-ascii(1)", "description": ""}
@@ -12171,19 +12171,19 @@
 {"id": 303230, "section": "1", "name": "urxvt-ml", "url": "/docs/linux/man/1-urxvt-ml/", "title": "urxvt-ml(1)", "description": "rxvt-unicode (ouR XVT, unicode) – (a VT102 emulator for the X window system)"}
 {"id": 303231, "section": "1", "name": "urxvt-mlc", "url": "/docs/linux/man/1-urxvt-mlc/", "title": "urxvt-mlc(1)", "description": "urxvt-mlc – control the urxvt-mld daemon"}
 {"id": 303232, "section": "1", "name": "urxvt-mld", "url": "/docs/linux/man/1-urxvt-mld/", "title": "urxvt-mld(1)", "description": "urxvt-mld – urxvt-ml terminal daemon"}
-{"id": 303233, "section": "1", "name": "urxvt-option-popup", "url": "/docs/linux/man/1-urxvt-option-popup/", "title": "urxvt-option-popup(1)", "description": ""}
-{"id": 303234, "section": "1", "name": "urxvt-overlay-osc", "url": "/docs/linux/man/1-urxvt-overlay-osc/", "title": "urxvt-overlay-osc(1)", "description": ""}
-{"id": 303235, "section": "1", "name": "urxvt-readline", "url": "/docs/linux/man/1-urxvt-readline/", "title": "urxvt-readline(1)", "description": ""}
-{"id": 303236, "section": "1", "name": "urxvt-remote-clipboard", "url": "/docs/linux/man/1-urxvt-remote-clipboard/", "title": "urxvt-remote-clipboard(1)", "description": ""}
-{"id": 303237, "section": "1", "name": "urxvt-searchable-scrollback", "url": "/docs/linux/man/1-urxvt-searchable-scrollback/", "title": "urxvt-searchable-scrollback(1)", "description": ""}
-{"id": 303238, "section": "1", "name": "urxvt-selection-autotransform", "url": "/docs/linux/man/1-urxvt-selection-autotransform/", "title": "urxvt-selection-autotransform(1)", "description": ""}
-{"id": 303239, "section": "1", "name": "urxvt-selection-pastebin", "url": "/docs/linux/man/1-urxvt-selection-pastebin/", "title": "urxvt-selection-pastebin(1)", "description": ""}
-{"id": 303240, "section": "1", "name": "urxvt-selection-popup", "url": "/docs/linux/man/1-urxvt-selection-popup/", "title": "urxvt-selection-popup(1)", "description": ""}
-{"id": 303241, "section": "1", "name": "urxvt-selection-to-clipboard", "url": "/docs/linux/man/1-urxvt-selection-to-clipboard/", "title": "urxvt-selection-to-clipboard(1)", "description": ""}
-{"id": 303242, "section": "1", "name": "urxvt-selection", "url": "/docs/linux/man/1-urxvt-selection/", "title": "urxvt-selection(1)", "description": ""}
+{"id": 303233, "section": "1", "name": "urxvt-option-popup", "url": "/docs/linux/man/1-urxvt-option-popup/", "title": "urxvt-option-popup(1)", "description": "option-popup – option menu"}
+{"id": 303234, "section": "1", "name": "urxvt-overlay-osc", "url": "/docs/linux/man/1-urxvt-overlay-osc/", "title": "urxvt-overlay-osc(1)", "description": "overlay-osc – implement OSC to manage overlays"}
+{"id": 303235, "section": "1", "name": "urxvt-readline", "url": "/docs/linux/man/1-urxvt-readline/", "title": "urxvt-readline(1)", "description": "readline – improve readline editing"}
+{"id": 303236, "section": "1", "name": "urxvt-remote-clipboard", "url": "/docs/linux/man/1-urxvt-remote-clipboard/", "title": "urxvt-remote-clipboard(1)", "description": "remote-clipboard – manage a shared and possibly remote clipboard"}
+{"id": 303237, "section": "1", "name": "urxvt-searchable-scrollback", "url": "/docs/linux/man/1-urxvt-searchable-scrollback/", "title": "urxvt-searchable-scrollback(1)", "description": "searchable-scrollback – incremental scrollback search"}
+{"id": 303238, "section": "1", "name": "urxvt-selection-autotransform", "url": "/docs/linux/man/1-urxvt-selection-autotransform/", "title": "urxvt-selection-autotransform(1)", "description": "selection-autotransform – automatically transform select text"}
+{"id": 303239, "section": "1", "name": "urxvt-selection-pastebin", "url": "/docs/linux/man/1-urxvt-selection-pastebin/", "title": "urxvt-selection-pastebin(1)", "description": "selection-pastebin – automatic pastebin upload"}
+{"id": 303240, "section": "1", "name": "urxvt-selection-popup", "url": "/docs/linux/man/1-urxvt-selection-popup/", "title": "urxvt-selection-popup(1)", "description": "selection-popup – selection management pop-up"}
+{"id": 303241, "section": "1", "name": "urxvt-selection-to-clipboard", "url": "/docs/linux/man/1-urxvt-selection-to-clipboard/", "title": "urxvt-selection-to-clipboard(1)", "description": "selection-to-clipboard – copy the selection to the clipboard each time a selection is made"}
+{"id": 303242, "section": "1", "name": "urxvt-selection", "url": "/docs/linux/man/1-urxvt-selection/", "title": "urxvt-selection(1)", "description": "selection – more intelligent selection"}
 {"id": 303243, "section": "1", "name": "urxvt-tabbed", "url": "/docs/linux/man/1-urxvt-tabbed/", "title": "urxvt-tabbed(1)", "description": "tabbed – tabbed interface to urxvt"}
-{"id": 303244, "section": "1", "name": "urxvt-xim-onthespot", "url": "/docs/linux/man/1-urxvt-xim-onthespot/", "title": "urxvt-xim-onthespot(1)", "description": ""}
-{"id": 303245, "section": "1", "name": "urxvt", "url": "/docs/linux/man/1-urxvt/", "title": "urxvt(1)", "description": "rxvt-unicode (ouR XVT, unicode) – (a VT102 emulator for the X window system)"}
+{"id": 303244, "section": "1", "name": "urxvt-xim-onthespot", "url": "/docs/linux/man/1-urxvt-xim-onthespot/", "title": "urxvt-xim-onthespot(1)", "description": "xim-onthespot – implement XIM \"on-the-spot\" behaviour"}
+{"id": 303245, "section": "1", "name": "urxvt", "url": "/docs/linux/man/1-urxvt/", "title": "urxvt(1)", "description": "rxvt-unicode – (ouR XVT, unicode), a VT102 emulator for the X window system"}
 {"id": 303246, "section": "1", "name": "urxvt256c-background", "url": "/docs/linux/man/1-urxvt256c-background/", "title": "urxvt256c-background(1)", "description": ""}
 {"id": 303247, "section": "1", "name": "urxvt256c-bell-command", "url": "/docs/linux/man/1-urxvt256c-bell-command/", "title": "urxvt256c-bell-command(1)", "description": ""}
 {"id": 303248, "section": "1", "name": "urxvt256c-block-graphics-to-ascii", "url": "/docs/linux/man/1-urxvt256c-block-graphics-to-ascii/", "title": "urxvt256c-block-graphics-to-ascii(1)", "description": ""}
@@ -12461,7 +12461,7 @@
 {"id": 303524, "section": "1", "name": "wc", "url": "/docs/linux/man/1-wc/", "title": "wc(1)", "description": "wc – print newline, word, and byte counts for each file"}
 {"id": 303525, "section": "1", "name": "wcmgr", "url": "/docs/linux/man/1-wcmgr/", "title": "wcmgr(1)", "description": "wcmgr – Webalizer (DNS) Cache file Manager"}
 {"id": 303526, "section": "1", "name": "wcshead", "url": "/docs/linux/man/1-wcshead/", "title": "wcshead(1)", "description": "wcshead – Print WCS part of FITS or IRAF image header"}
-{"id": 303527, "section": "1", "name": "wcstools", "url": "/docs/linux/man/1-wcstools/", "title": "wcstools(1)", "description": ""}
+{"id": 303527, "section": "1", "name": "wcstools", "url": "/docs/linux/man/1-wcstools/", "title": "wcstools(1)", "description": "wcstools – Programs to access image world coordinate systems and catalogs"}
 {"id": 303528, "section": "1", "name": "wcsware", "url": "/docs/linux/man/1-wcsware/", "title": "wcsware(1)", "description": "wcsware – Extract WCS keywords for an image"}
 {"id": 303529, "section": "1", "name": "wdiff", "url": "/docs/linux/man/1-wdiff/", "title": "wdiff(1)", "description": "wdiff – display word differences between text files"}
 {"id": 303530, "section": "1", "name": "wdiff2", "url": "/docs/linux/man/1-wdiff2/", "title": "wdiff2(1)", "description": "wdiff – manual page for wdiff 1.2.2"}

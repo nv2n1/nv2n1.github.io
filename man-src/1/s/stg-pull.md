@@ -8,20 +8,16 @@ url: "/docs/linux/man/1-stg-pull/"
 description: "stg-pull – Pull changes from a remote repository"
 ---
 
-<p> stg-pull &#8211; Pull changes from a remote repository </p>
-<h2>SYNOPSIS</h2>
-<pre><code>
-stg pull[options][--][&lt;repository&gt;]
-</code></pre>
-<h2>DESCRIPTION</h2>
-<p> Pull the latest changes from the given remote repository (defaulting to branch.&lt;name&gt;.remote, or <i>origin</i> if not set). This command works by popping all the patches from the stack, pulling the changes in the parent repository, setting the base of the stack to the latest parent HEAD and pushing the patches back (unless <i>--nopush</i> is specified). The <i>push</i> operation can fail if there are conflicts. They need to be resolved and the patch pushed again. </p>
-<p> Check the <i>git fetch</i> documentation for the &lt;repository&gt; format.</p>
-<h2>OPTIONS</h2>
-<p> -n, --nopush</p>
-<dl>
-<dd> Do not push the patches back after pulling.</dd></dl>
-<p> -m, --merged</p>
-<dl>
-<dd> Check for patches merged upstream.</dd></dl>
-<h2>STGIT</h2>
-<p> Part of the StGit suite &#8211; see <code><a href="/docs/linux/man/1-stg/">stg</a></code>(1) </p>
+<p>stg-pull – Pull changes from a remote repository</p> <h2>SYNOPSIS</h2>
+<pre><code>stg pull [OPTIONS] [repository]</code></pre><h2>DESCRIPTION</h2>
+<p>Pull the latest changes from a remote repository.</p>
+<p>The remote repository may be specified on the command line, but defaults to branch.&lt;name&gt;.remote from the git configuration, or &quot;origin&quot; if not configured.</p>
+<p>This command works by popping all currently applied patches from the stack, pulling the changes from the remote repository, updating the stack base to the new remote HEAD, and finally pushing all formerly applied patches back onto the stack. Merge conflicts may occur during the final push step. Those conflicts need to be resolved manually.</p>
+<p>See <b><a href="/docs/linux/man/1-git-fetch/">git-fetch</a></b>(1) for the format of remote repository argument.</p> <h2>OPTIONS</h2>
+<p>-n, --nopush</p>
+<p>Do not push back patches after pulling</p>
+<p>-m, --merged</p>
+<p>Check for patches that may have been merged upstream.</p><p>When pushing-back patches, each patch is checked to see if its changes already exist in the just-pulled upstream changes. If a patch’s changes have already been merged upstream, the patch will still exist in the stack, but become empty after the pull operation.</p> <p>--conflicts[=&lt;policy&gt;]</p>
+<p>Either &quot;allow&quot; or &quot;disallow&quot; pushing a patch with conflicts.</p><p>Using <b>--conflicts=allow</b> (or just <b>--conflicts</b>) allows pushing a patch that may result in unresolved merge conflicts. The patch will be pushed and files with conflicts will be left with conflict markers to be resolved manually; or the operation undone with <b>stg undo --hard</b>. This is the default behavior and also corresponds to the &quot;stgit.push.allow-conflicts&quot; variable being set to &quot;true&quot;.</p>
+<p>Using <b>--conflicts=disallow</b> disallows pushing any patch that would result in merge conflicts. The operation will stop on the last patch that can be pushed without conflicts. This behavior can be configured by setting &quot;stgit.push.allow-conflicts&quot; to &quot;false&quot;.</p> <h2>STGIT</h2>
+<p>Part of the StGit suite - see <b><a href="/docs/linux/man/1-stg/">stg</a></b>(1)</p>

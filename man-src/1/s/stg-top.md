@@ -8,16 +8,10 @@ url: "/docs/linux/man/1-stg-top/"
 description: "stg-top – Print the name of the top patch"
 ---
 
-<p> stg-top &#8211; Print the name of the top patch </p>
-<h2>SYNOPSIS</h2>
-<pre>
-<i>stg</i> top
-</pre>
-<h2>DESCRIPTION</h2>
-<p> Print the name of the current (topmost) patch.</p>
-<h2>OPTIONS</h2>
-<p> -b BRANCH, --branch BRANCH</p>
-<dl>
-<dd> Use BRANCH instead of the default branch.</dd></dl>
-<h2>STGIT</h2>
-<p> Part of the StGit suite &#8211; see <code><a href="/docs/linux/man/1-stg/">stg</a></code>(1) </p>
+<p>stg-top – Print the name of the top patch</p> <h2>SYNOPSIS</h2>
+<pre><code>stg top [OPTIONS]</code></pre><h2>DESCRIPTION</h2>
+<p>Print the name of the top patch.</p>
+<p>The topmost patch is the currently applied patch. An error message will be printed if no patches are applied.</p> <h2>OPTIONS</h2>
+<p>-b &lt;branch&gt;, --branch=&lt;branch&gt;</p>
+<p>Use &lt;branch&gt; instead of current branch</p> <h2>STGIT</h2>
+<p>Part of the StGit suite - see <b><a href="/docs/linux/man/1-stg/">stg</a></b>(1)</p>

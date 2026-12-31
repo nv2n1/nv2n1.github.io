@@ -5,35 +5,25 @@ name: "stg-log"
 section: "1"
 letter: "s"
 url: "/docs/linux/man/1-stg-log/"
-description: "stg-log – Display the patch changelog"
+description: "stg-log – Display or optionally clear the stack changelog"
 ---
 
-<p> stg-log &#8211; Display the patch changelog </p>
-<h2>SYNOPSIS</h2>
-<pre><code>
-stg log[options][--][&lt;patches&gt;]
-</code></pre>
-<h2>DESCRIPTION</h2>
-<p> List the history of the patch stack: the stack log. If one or more patch names are given, limit the list to the log entries that touch the named patches. </p>
-<p> &quot;stg undo&quot; and &quot;stg redo&quot; let you step back and forth in the patch stack. &quot;stg reset&quot; lets you go directly to any state.</p>
-<h2>OPTIONS</h2>
-<p> -b BRANCH, --branch BRANCH</p>
-<dl>
-<dd> Use BRANCH instead of the default one.</dd></dl>
-<p> -d, --diff</p>
-<dl>
-<dd> Show the refresh diffs.</dd></dl>
-<p> -n NUMBER, --number NUMBER</p>
-<dl>
-<dd> Limit the output to NUMBER commits.</dd></dl>
-<p> -f, --full</p>
-<dl>
-<dd> Show the full commit ids.</dd></dl>
-<p> -g, --graphical</p>
-<dl>
-<dd> Run gitk instead of printing.</dd></dl>
-<p> --clear</p>
-<dl>
-<dd> Clear the log history.</dd></dl>
-<h2>STGIT</h2>
-<p> Part of the StGit suite &#8211; see <code><a href="/docs/linux/man/1-stg/">stg</a></code>(1) </p>
+<p>stg-log – Display or optionally clear the stack changelog</p> <h2>SYNOPSIS</h2>
+<pre><code>stg log [OPTIONS] [--] [patch]...
+stg log --clear</code></pre><h2>DESCRIPTION</h2>
+<p>Show the history of changes to the stack. If one or more patch names are given, only the changes affecting those patches are shown.</p>
+<p>The <b><a href="/docs/linux/man/1-stg-undo/">stg-undo</a></b>(1) and <b><a href="/docs/linux/man/1-stg-redo/">stg-redo</a></b>(1) commands may be used to step back and forth through historical stack states. The <b><a href="/docs/linux/man/1-stg-reset/">stg-reset</a></b>(1) command may be used to reset the stack directly to a historic state.</p>
+<p>The <i>--clear</i> option may be used to delete the stack’s change history. Undo and redo are unavailable on a stack without change history. Clearing the stack state history cannot be undone.</p> <h2>OPTIONS</h2>
+<p>-b &lt;branch&gt;, --branch=&lt;branch&gt;</p>
+<p>Use &lt;branch&gt; instead of current branch</p>
+<p>-d, --diff</p>
+<p>Show stack state diffs</p>
+<p>-n &lt;n&gt;, --number=&lt;n&gt;</p>
+<p>Limit output to &lt;n&gt; commits</p>
+<p>-f, --full</p>
+<p>Show using full commit log format</p>
+<p>-g, --graphical</p>
+<p>Run gitk instead of printing to stdout</p>
+<p>--clear</p>
+<p>Clear the stack history</p> <h2>STGIT</h2>
+<p>Part of the StGit suite - see <b><a href="/docs/linux/man/1-stg/">stg</a></b>(1)</p>
