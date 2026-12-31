@@ -8,21 +8,15 @@ url: "/docs/linux/man/1-lxqt-panel/"
 description: "lxqt-panel – Desktop panel for LXQt: The Lightweight Qt Desktop Environment"
 ---
 
-<p> lxqt-panel &#8211; Desktop panel for <code>LXQt</code>: The Lightweight Qt Desktop Environment</p>
-<h2>SYNOPSIS</h2>
-<p> <code>lxqt-panel</code> </p>
-<h2>DESCRIPTION</h2>
-<p> This module adds a panel, with optional plugins, to the desktop.</p>
-<h2>BEHAVIOR</h2>
-<p> The panel can be run independently of <code>LXQt</code>, autostarted at logon, and have multiple instances. A horizontal bottom panel shows by default on the desktop, but the alignment, size, autohide, transparency (requires compositor), and other attributes are user configurable. </p>
-<p> The panel is comprised of plugins which provide a visual widget; like the menu, clock, or volume. They can be added or removed in the panel Widget settings. </p>
-<p> Several plugins are loaded by default; the desktop menu and windows workspaces are also managed here.</p>
-<h2>CONFIGURATIONS</h2>
-<p> Right-click over any plugin to reach the panel Configure settings option, or that of each respective plugin.</p>
-<h2>REPORTING BUGS</h2>
-<p> Report bugs to <a rel="nofollow" href="https://github.com/LXDE/LXQt/issues">https://github.com/LXDE/LXQt/issues</a></p>
-<h2>SEE ALSO</h2>
-<p> <code>startlxqt.1</code> LXQt session initialization and launch script (e.g. in <code>.xinitrc</code>) </p>
-<p> <code>lxqt-session.1</code> LXQt <i>overview</i> and complete session environment </p>
-<p> <code>lxqt-config-session.1</code> LXQt default and autostart applications settings, plus environment settings </p>
-<p> <code>lxqt-config.1</code> LXQt settings Configuration Center interface </p>
+<p>lxqt-panel – Desktop panel for <b>LXQt</b>: The Lightweight Qt Desktop Environment</p> <h2>SYNOPSIS</h2>
+<pre><code>lxqt-panel [OPTION]</code></pre><h2>OPTIONS</h2>
+<p>-h, --help Displays help on commandline options. <br/> --help-all Displays help, including generic Qt options. <br/> -v, --version Displays version information. <br/> -c, --config, --configfile &lt;file&gt; Use specific configuration file.</p> <h2>DESCRIPTION</h2>
+<p>This module adds one or more panel(s) with optional plugins to the desktop.</p> <h2>BEHAVIOR</h2>
+<p>Under LXQt the panel module is started automatically and by default a horizontal bottom panel is created on the desktop, containing several plugins: fancymenu, desktopswitch, quicklaunch, taskbar, statusnotifier, tray, mount, volume, worldclock, showdesktop.</p>
+<p>The panel can be run independently of <b>LXQt</b>, autostarted at logon.</p> <h2>CONFIGURATION</h2>
+<p>Position, alignment, size, autohide, transparency (requires compositor), and other attributes are configurable by right click.</p>
+<p>The panel is comprised of plugins which provide a visual widget. They can be added, moved or removed in the panel widget settings and by right click menu on the widget itself.</p> <h2>REPORTING BUGS</h2>
+<p>Report bugs to https://github.com/lxqt/lxqt-panel/issues</p> <h2>SEE ALSO</h2>
+<p><b>lxqt-session.1</b> General LXQt overview</p>
+<p><b>lxqt-config-session.1</b> Session Settings</p>
+<p><b>lxqt-config.1</b> LXQt Configuration Center</p>

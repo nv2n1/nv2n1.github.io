@@ -5,89 +5,56 @@ name: "locate"
 section: "1"
 letter: "l"
 url: "/docs/linux/man/1-locate/"
-description: "locate – find files by name"
+description: "plocate – find files by name, quickly"
 ---
 
-<p> locate &#8211; find files by name</p>
-<h2>SYNOPSIS</h2>
-<p> <code>locate</code> [<i>OPTION</i>]&#8230; <i>PATTERN</i>&#8230; </p>
-<h2>DESCRIPTION</h2>
-<p> <code>locate</code> reads one or more databases prepared by <code><a href="/docs/linux/man/8-updatedb/">updatedb</a></code>(8) and writes file names matching at least one of the <i>PATTERN</i>s to standard output, one per line. </p>
-<p> If <code>--regex</code> is not specified, <i>PATTERN</i>s can contain globbing characters. If any <i>PATTERN</i> contains no globbing characters, <code>locate</code> behaves as if the pattern were <code>*</code><i>PATTERN</i><code>*</code>. </p>
-<p> By default, <code>locate</code> does not check whether files found in database still exist (but it does require all parent directories to exist if the database was built with <code>--require-visibility no</code>). <code>locate</code> can never report files created after the most recent update of the relevant database. </p>
-<h2>EXIT STATUS</h2>
-<p> <code>locate</code> exits with status 0 if any match was found or if <code>locate</code> was invoked with one of the <code>--limit 0</code>, <code>--help</code>, <code>--statistics</code> or <code>--version</code> options. If no match was found or a fatal error was encountered, <code>locate</code> exits with status 1. </p>
-<p> Errors encountered while reading a database are not fatal, search continues in other specified databases, if any. </p>
-<h2>OPTIONS</h2>
-<dl>
-<dt><code>-A</code>, <code>--all</code></dt>
-<dd> Print only entries that match all <i>PATTERN</i>s instead of requiring only one of them to match. </dd>
-<dt><code>-b</code>, <code>--basename</code></dt>
-<dd> Match only the base name against the specified patterns. This is the opposite of <code>--wholename</code>. </dd>
-<dt><code>-c</code>, <code>--count</code></dt>
-<dd> Instead of writing file names on standard output, write the number of matching entries only. </dd>
-<dt><code>-d, --database</code> <i>DBPATH</i></dt>
-<dd> Replace the default database with <i>DBPATH</i>. <i>DBPATH</i> is a <code>:</code>-separated list of database file names. If more than one <code>--database</code> option is specified, the resulting path is a concatenation of the separate paths. </dd>
-<p> An empty database file name is replaced by the default database. A database file name <code>--</code> refers to the standard input. Note that a database can be read from the standard input only once. </p>
-<dt><code>-e</code>, <code>--existing</code></dt>
-<dd> Print only entries that refer to files existing at the time <code>locate</code> is run. </dd>
-<dt><code>-L</code>, <code>--follow</code></dt>
-<dd> When checking whether files exist (if the <code>--existing</code> option is specified), follow trailing symbolic links. This causes broken symbolic links to be omitted from the output. </dd>
-<p> This is the default behavior. The opposite can be specified using <code>--nofollow</code>. </p>
-<dt><code>-h</code>, <code>--help</code></dt>
-<dd> Write a summary of the available options to standard output and exit successfully. </dd>
-<dt><code>-i</code>, <code>--ignore-case</code></dt>
-<dd> Ignore case distinctions when matching patterns. </dd>
-<dt><code>-p</code>, <code>--ignore-spaces</code></dt>
-<dd> Ignore punctuation and spaces when matching patterns. </dd>
-<dt><code>-t</code>, <code>--transliterate</code></dt>
-<dd> Ignore accents using iconv transliteration when matching patterns. </dd>
-<dt><code>-l</code>, <code>--limit</code>, <code>-n</code> <i>LIMIT</i></dt>
-<dd> Exit successfully after finding <i>LIMIT</i> entries. If the <code>--count</code> option is specified, the resulting count is also limited to <i>LIMIT</i>. </dd>
-<dt><code>-m</code>, <code>--mmap</code></dt>
-<dd> Ignored, for compatibility with BSD and GNU <code>locate</code>. </dd>
-<dt><code>-P</code>, <code>--nofollow</code>, <code>-H</code></dt>
-<dd> When checking whether files exist (if the <code>--existing</code> option is specified), do not follow trailing symbolic links. This causes broken symbolic links to be reported like other files. </dd>
-<p> This is the opposite of <code>--follow</code>. </p>
-<dt><code>-0</code>, <code>--null</code></dt>
-<dd> Separate the entries on output using the ASCII NUL character instead of writing each entry on a separate line. This option is designed for interoperability with the <code>--null</code> option of GNU <code><a href="/docs/linux/man/1-xargs/">xargs</a></code>(1). </dd>
-<dt><code>-S</code>, <code>--statistics</code></dt>
-<dd> Write statistics about each read database to standard output instead of searching for files and exit successfully. </dd>
-<dt><code>-q</code>, <code>--quiet</code></dt>
-<dd> Write no messages about errors encountered while reading and processing databases. </dd>
-<dt><code>-r</code>, <code>--regexp</code> <i>REGEXP</i></dt>
-<dd> Search for a basic regexp <i>REGEXP</i>. No <i>PATTERN</i>s are allowed if this option is used, but this option can be specified multiple times. </dd>
-<dt><code>--regex</code></dt>
-<dd> Interpret all <i>PATTERN</i>s as extended regexps. </dd>
-<dt><code>-s</code>, <code>--stdio</code></dt>
-<dd> Ignored, for compatibility with BSD and GNU <code>locate</code>. </dd>
-<dt><code>-V</code>, <code>--version</code></dt>
-<dd> Write information about the version and license of <code>locate</code> on standard output and exit successfully. </dd>
-<dt><code>-w</code>, <code>--wholename</code></dt>
-<dd> Match only the whole path name against the specified patterns. </dd>
-<p> This is the default behavior. The opposite can be specified using <code>--basename</code>. </p>
-</dl>
-<h2>EXAMPLES</h2>
-<p> To search for a file named exactly <i>NAME</i> (not <code>*</code><i>NAME</i><code>*</code>), use</p>
-<dl>
-<dd> <code>locate -b</code> <code>&#8216;\</code><i>NAME</i><code>&#8216;</code></dd></dl>
-<p> Because <code>\</code> is a globbing character, this disables the implicit replacement of <i>NAME</i> by <code>*</code><i>NAME</i><code>*</code>. </p>
-<h2>FILES</h2>
-<dl>
-<dt><code>/var/lib/mlocate/mlocate.db</code></dt>
-<dd> The database searched by default. </dd>
-</dl>
-<h2>ENVIRONMENT</h2>
-<dl>
-<dt><code>LOCATE_PATH</code></dt>
-<dd> Path to additional databases, added after the default database or the databases specified using the <code>--database</code> option. </dd>
-</dl>
-<h2>NOTES</h2>
-<p> The order in which the requested databases are processed is unspecified, which allows <code>locate</code> to reorder the database path for security reasons. </p>
-<p> <code>locate</code> attempts to be compatible to <code>slocate</code> (without the options used for creating databases) and GNU <code>locate</code>, in that order. This is the reason for the impractical default <code>--follow</code> option and for the confusing set of <code>--regex</code> and <code>--regexp</code> options. </p>
-<p> The short spelling of the <code>-r</code> option is incompatible to GNU <code>locate</code>, where it corresponds to the <code>--regex</code> option. Use the long option names to avoid confusion. </p>
-<p> The <code>LOCATE_PATH</code> environment variable replaces the default database in BSD and GNU <code>locate</code>, but it is added to other databases in this implementation and <code>slocate</code>. </p>
-<h2>AUTHOR</h2>
-<p> Miloslav Trmac &lt;mitr [at] redhat.com&gt; </p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/8-updatedb/">updatedb</a></code>(8), <code><a href="/docs/linux/man/1-iconv/">iconv</a></code>(1), </p>
+<p>plocate – find files by name, quickly</p>
+ <h2>SYNOPSIS</h2>
+<pre><code>plocate [OPTION]... PATTERN...</code></pre><h2>DESCRIPTION</h2>
+<p><b>plocate</b> finds all files on the system matching the given pattern (or all of the patterns if multiple are given). It does this by means of an index made by <b><a href="/docs/linux/man/8-updatedb/">updatedb</a></b>(8) or (less commonly) converted from another index by <b>plocate-build</b>(8).</p>
+<p>plocate is largely argument-compatible with <b><a href="/docs/linux/man/1-mlocate/">mlocate</a></b>(1), but is significantly faster. In particular, it rarely needs to scan through its entire database, unless the pattern is very short (less than three bytes) or you want to search for a regular expression. It does not try to maintain compatibility with BSD locate, or non-UTF-8 filenames and locales. Most I/O is done asynchronously, but the results are synchronized so that output comes in the same order every time.</p>
+<p>When multiple patterns are given, <b>plocate</b> will search for files that match <i>all</i> of them. This is the main incompatibility with <b><a href="/docs/linux/man/1-mlocate/">mlocate</a></b>(1), which searches for files that match one or more patterns, unless the -A option is given.</p>
+<p>By default, patterns are taken to be substrings to search for. If at least one non-escaped globbing metacharacter (*, ? or []) is given, that pattern is instead taken to be a glob pattern (which means it needs to start and end in * for a substring match). If <b>--regexp</b> is given, patterns are instead taken to be (non-anchored) POSIX basic regular expressions, and if <b>--regex</b> is given, patterns are taken to be POSIX extended regular expressions. All of this matches <b><a href="/docs/linux/man/1-mlocate/">mlocate</a></b>(1) behavior.</p>
+<p>Like <b><a href="/docs/linux/man/1-mlocate/">mlocate</a></b>(1), <b>plocate</b> shows all files visible to the calling user (by virtue of having read and execute permissions on all parent directories), and none that are not, by means of running with the setgid bit set to access the index (which is built as root), but by testing visibility as the calling user.</p>
+ <h2>EXIT STATUS</h2>
+<p><b>plocate</b> exits with 0 to indicate that a match was found or that <b>--help</b> or <b>--version</b> were passed. Otherwise, <b>plocate</b> exits with status code 1, indicating that an error occurred or that no matches were found.</p>
+ <h2>OPTIONS</h2>
+<dl> 
+<dt><b>-A</b>, <b>--all</b></dt> 
+<dd>Ignored for compatibility with <b><a href="/docs/linux/man/1-mlocate/">mlocate</a></b>(1).  </dd> 
+<dt><b>-b</b>, <b>--basename</b></dt> 
+<dd>Match only against the file name portion of the path name, ie., the directory names will be excluded from the match (but still printed). This does not speed up the search, but can suppress uninteresting matches.  </dd> 
+<dt><b>-c</b>, <b>--count</b></dt> 
+<dd>Do not print each match. Instead, count them, and print out a total number at the end.  </dd> 
+<dt><b>-d</b>, <b>--database</b> <i>DBPATH</i></dt> 
+<dd>Find matches in the given database, instead of <b>/var/lib/plocate/plocate.db</b>. This argument can be given multiple times, to search multiple databases. It is also possible to give multiple databases in one argument, separated by <b>:</b>. (Any character, including : and \, can be escaped by prepending a \.)  </dd> 
+<dt><b>-e</b>, <b>--existing</b></dt> 
+<dd>Print only entries that refer to files existing at the time <b>locate</b> is run. Note that unlike <b><a href="/docs/linux/man/1-mlocate/">mlocate</a></b>(1), symlinks are not followed by default (and indeed, there is no option to change this).  </dd> 
+<dt><b>-i</b>, <b>--ignore-case</b></dt> 
+<dd>Do a case-insensitive match as given by the current locale (default is case-sensitive, byte-by-byte match). Note that <b>plocate</b> does not support the full range of Unicode case folding rules; in particular, searching for <i>ß</i> will not give you matches on <i>ss</i> even in a German locale. Also note that this option will be somewhat slower than a case-sensitive match, since it needs to generate more candidates for searching the index.  </dd> 
+<dt><b>-p</b>, <b>--ignore-spaces</b></dt> 
+<dd>Ignore punctuation and spaces when matching patterns.  </dd> 
+<dt><b>-l</b>, <b>--limit</b> <i>LIMIT</i></dt> 
+<dd>Stop searching after <i>LIMIT</i> matches have been found. If <b>--count</b> is given, the number printed out will be at most <i>LIMIT</i>.  </dd> 
+<dt><b>-N</b>, <b>--literal</b></dt> 
+<dd>Print entry names without quoting. Normally, <b>plocate</b> will escape special characters in filenames, so that they are safe for consumption by typical shells (similar to the GNU coreutils <i>shell-escape-always</i> quoting style), unless printing to a pipe, but this options will turn off such quoting.  </dd> 
+<dt><b>-0</b>, <b>--null</b></dt> 
+<dd>Instead of writing a newline after every match, write a NUL (ASCII 0). This is useful for creating unambiguous output when it is to be processed by other tools (like <b><a href="/docs/linux/man/1-xargs/">xargs</a></b>(1)), as filenames are allowed to contain embedded newlines.  </dd> 
+<dt><b>-r</b>, <b>--regexp</b></dt> 
+<dd>Patterns are taken to be POSIX basic regular expressions. See <b><a href="/docs/linux/man/7-regex/">regex</a></b>(7) for more information. Note that this forces a linear scan through the entire database, which is slow.  </dd> 
+<dt><b>--regex</b></dt> 
+<dd>Like <b>--regexp</b>, but patterns are instead taken to be POSIX <i>extended</i> regular expressions.  </dd> 
+<dt><b>-w</b>, <b>--wholename</b></dt> 
+<dd>Match against the entire path name. This is the default, so unless <b>-b</b> is given first (see above), it will not do anything. This option thus exists only as compatibility with <b><a href="/docs/linux/man/1-mlocate/">mlocate</a></b>(1).  </dd> 
+<dt><b>--help</b></dt> 
+<dd>Print out usage information, then exit successfully.  </dd> 
+<dt><b>--version</b></dt> 
+<dd>Print out version information, then exit successfully.  </dd>
+</dl> <h2>ENVIRONMENT</h2>
+<dl> 
+<dt><b>LOCATE_PATH</b></dt> 
+<dd>If given, appended after the list of <b>--database</b> paths (whether an explicit is given or the default is used). Colon-delimiting and character escaping follows the same rules as for <b>--database</b>.  </dd>
+</dl> <h2>AUTHOR</h2>
+<p>Steinar H. Gunderson &lt;steinar+plocate@gunderson.no&gt;</p>
+ <h2>SEE ALSO</h2>
+<p><b>plocate-build</b>(8), <b><a href="/docs/linux/man/1-mlocate/">mlocate</a></b>(1), <b><a href="/docs/linux/man/8-updatedb/">updatedb</a></b>(8)</p>
