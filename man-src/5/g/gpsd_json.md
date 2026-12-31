@@ -4,1932 +4,406 @@ name: "gpsd_json"
 section: "5"
 letter: "g"
 url: "/docs/linux/man/5-gpsd_json/"
-description: "gpsd_json – gpsd request/response protol"
+description: "gpsd_json – gpsd request/response protocol"
 ---
 
-<p>gpsd_json &#8211; gpsd request/response protol</p>
-<h2>Overview</h2>
-<p>gpsd is a service daemon that can be used to monitor GPSes, DGPS receivers, Marine AIS broadcasts, and various other location-related and kinematic sensors. </p>
-<p> Clients may communicate with gpsd via textual requests and responses over a socket. It is a bad idea for applications to speak the protocol directly: rather, they should use the libgps client library (for C; bindings also exist for other languages) and take appropriate care to conditionalize their code on the major and minor protocol version symbols. </p>
-<p> The GPSD protocol is built on top of JSON, JavaScript Object Notation. GPSD&#8217;s use of JSON is restricted in some ways that make parsing it in fixed-extent languages (such as C) easier. </p>
-<p> A request line is introduced by &quot;?&quot; and may include multiple commands. Commands begin with a command identifier, followed either by a terminating &#8216;;&#8217; or by an equal sign &quot;=&quot; and a JSON object treated as an argument. Any &#8216;;&#8217; or newline indication (either LF or CR-LF) after the end of a command is ignored. All request lines must be composed of US-ASCII characters and may be no more than 80 characters in length, exclusive of the trailing newline. </p>
-<p> Responses are JSON objects all of which have a &quot;class&quot; attribute the value of which is either the name of the invoking command. There are reports (including but not limited to as &quot;TPV&quot;, &quot;SKY&quot;, &quot;DEVICE&quot;, and &quot;ERROR&quot;) which are not direct responses to commands. </p>
-<p> The order of JSON attributes within a response object is never significant, and you may specify attributes in commands in any order. Responses never contain the special JSON value null; instead, attributes with empty or undefined values are omitted. The length limit for responses and reports is 1536 characters, including trailing newline; longer responses will be truncated, so client code must be prepared for the possibility of invalid JSON fragments. </p>
-<p> In JSON reports, if an attribute is present only if the parent attribute is present or has a particular range, then the parent attribute is emitted first. </p>
-<p> There is one constraint on the order in which attributes will be omitted. If an optional attribute is present only when a parent attribute has a specified value or range of values, the parent attribute will be emitted first to make parsing easier. </p>
-<p> The next subsection section documents the core GPSD protocol. Extensions are documented in the following subsections. The extensions may not be supported in your gpsd instance if it has been compiled with a restricted feature set.</p>
-<h2>Core Socket Protocol</h2>
-<p>Here are the core-protocol responses: </p>
-<p> TPV</p>
-<dl>
-<dd>A TPV object is a time-position-velocity report. The &quot;class&quot; and &quot;mode&quot; fields will reliably be present. The &quot;mode&quot; field will be emitted before optional fields that may be absent when there is no fix. Error estimates will be emitted after the fix components they&#8217;re associated with. Others may be reported or not depending on the fix quality. </dd>
-<p> <code>Table 1. TPV object</code> </p>
-<table BORDER>
-<tr VALIGN=top>
-<td><code> Name </code></td>
-<td><code> Always? </code></td>
-<td><code> Type </code></td>
-<td><code> Description </code>
-</td>
-</tr>
-<tr VALIGN=top>
-<td> class </td>
-<td> Yes </td>
-<td> string </td>
-<td> Fixed: &quot;TPV&quot;
-</td>
-</tr>
-<tr VALIGN=top>
-<td> tag </td>
-<td> No </td>
-<td> string </td>
-<td> Type tag associated with this GPS sentence; from an NMEA <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>device this is just the NMEA sentence type.
-</td>
-</tr>
-<tr VALIGN=top>
-<td> device </td>
-<td> No </td>
-<td> string </td>
-<td> Name of originating device.
-</td>
-</tr>
-<tr VALIGN=top>
-<td> mode </td>
-<td> Yes </td>
-<td> numeric </td>
-<td> NMEA mode: %d, 0=no mode value yet seen, 1=no fix, 2=2D, 3=3D.
-</td>
-</tr>
-<tr VALIGN=top>
-<td> time </td>
-<td> No </td>
-<td> string </td>
-<td> Time/date stamp in ISO8601 format, UTC. May have a <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>fractional part of up to .001sec precision. May be absent if mode 
-<p>&nbsp;&nbsp;is not 2 or 3.
-</td>
-</tr>
-<tr VALIGN=top>
-<td> ept </td>
-<td> No </td>
-<td> numeric </td>
-<td> Estimated timestamp error (%f, seconds, 95% confidence).<br/>
-&nbsp;&nbsp;Present if time is present.
-</td>
-</tr>
-<tr VALIGN=top>
-<td> lat </td>
-<td> No </td>
-<td> numeric </td>
-<td> Latitude in degrees: +/- signifies North/South. Present<br/>
-&nbsp;&nbsp;when mode is 2 or 3.
-</td>
-</tr>
-<tr VALIGN=top>
-<td> lon </td>
-<td> No </td>
-<td> numeric </td>
-<td> Longitude in degrees: +/- signifies East/West. Present<br/>
-&nbsp;&nbsp;when mode is 2 or 3.
-</td>
-</tr>
-<tr VALIGN=top>
-<td> alt </td>
-<td> No </td>
-<td> numeric </td>
-<td> Altitude in meters. Present if mode is 3.
-</td>
-</tr>
-<tr VALIGN=top>
-<td> epx </td>
-<td> No </td>
-<td> numeric </td>
-<td> Longitude error estimate in meters, 95% confidence. Present<br/>
-&nbsp;&nbsp;if mode is 2 or 3 and DOPs can be calculated from the satellite&nbsp;<br/>
-&nbsp;&nbsp;view.
-</td>
-</tr>
-<tr VALIGN=top>
-<td> epy </td>
-<td> No </td>
-<td> numeric </td>
-<td> Latitude error estimate in meters, 95% confidence. Present<br/>
-&nbsp;&nbsp;if mode is 2 or 3 and DOPs can be calculated from the satellite&nbsp;<br/>
-&nbsp;&nbsp;view.
-</td>
-</tr>
-<tr VALIGN=top>
-<td> epv </td>
-<td> No </td>
-<td> numeric </td>
-<td> Estimated vertical error in meters, 95% confidence. Present<br/>
-&nbsp;&nbsp;if mode is 3 and DOPs can be calculated from the satellite&nbsp;<br/>
-&nbsp;&nbsp;view.
-</td>
-</tr>
-<tr VALIGN=top>
-<td> track </td>
-<td> No </td>
-<td> numeric </td>
-<td> Course over ground, degrees from true north.
-</td>
-</tr>
-<tr VALIGN=top>
-<td> speed </td>
-<td> No </td>
-<td> numeric </td>
-<td> Speed over ground, meters per second.
-</td>
-</tr>
-<tr VALIGN=top>
-<td> climb </td>
-<td> No </td>
-<td> numeric </td>
-<td> Climb (positive) or sink (negative) rate, meters per <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>second.</p>
-</td>
-</tr>
-<tr VALIGN=top>
-<td> epd </td>
-<td> No </td>
-<td> numeric </td>
-<td> Direction error estimate in degrees, 95% confidence.
-</td>
-</tr>
-<tr VALIGN=top>
-<td> eps </td>
-<td> No </td>
-<td> numeric </td>
-<td> Speed error estinmate in meters/sec, 95% confidence.
-</td>
-</tr>
-<tr VALIGN=top>
-<td> epc </td>
-<td> No </td>
-<td> numeric </td>
-<td> Climb/sink error estimate in meters/sec, 95% confidence.
-</td>
-</tr>
+<p>gpsd_json – gpsd request/response protocol</p> <h2>OVERVIEW</h2>
+<p><b>gpsd</b> is a service daemon that can be used to monitor GPSes, DGPS receivers, Marine AIS broadcasts, and various other location-related and kinematic sensors.</p>
+<p>Clients may communicate with <b>gpsd</b> via textual requests and responses over a socket. It is a bad idea for applications to speak the protocol directly: rather, they should use the <b>libgps</b> client library (for C; bindings also exist for other languages) and take appropriate care to check in their code for the expected major and minor protocol versions.</p>
+<p>The GPSD protocol is built on top of JSON, JavaScript Object Notation, as specified in [RFC-7159]: The JavaScript Object Notation (JSON) Data Interchange Format. Similar to ECMA 404.</p>
+<p>GPSD’s use of JSON is restricted in some ways that make parsing it in fixed-extent languages (such as C) easier.</p>
+<p>A request line is introduced by &quot;?&quot; and may include multiple commands. Commands begin with a command identifier, followed either by a terminating ';' or by an equal sign &quot;=&quot; and a JSON object treated as an argument. Any ';' or newline indication (either LF or CR-LF) after the end of a command is ignored. All request lines must be composed of US-ASCII characters and may be no more than 80 characters in length, exclusive of the trailing newline.</p>
+<p>Responses are single JSON objects that have a &quot;class&quot; attribute the value of which is the object type . Object types include, but are not limited to: &quot;TPV&quot;, &quot;SKY&quot;, &quot;DEVICE&quot;, and &quot;ERROR&quot;. Objects are sent both in response to commands, and periodically as gpsd sends reports. Each object is terminated by a carriage return and a new line (CR-NL).</p>
+<p>The order of JSON attributes within a response object is never significant, and you may specify command attributes in any order. Responses never contain the special JSON value null; instead, attributes with empty or undefined values are omitted. The length limit for responses and reports is currently 10240 characters, including the trailing CR-NL. Longer responses will be truncated, so client code must be prepared for the possibility of invalid JSON fragments.</p>
+<p>The default maximum message length is set by GPS_JSON_RESPONSE_MAX in <b>include/gpsd_json.h</b>. at compile time.</p>
+<p>In JSON reports, if an attribute is present only if the parent attribute is present or has a particular range, then the parent attribute is emitted first.</p>
+<p>There is one constraint on the order in which attributes will be omitted. If an optional attribute is present only when a parent attribute has a specified value or range of values, the parent attribute will be emitted first to make parsing easier.</p>
+<p>The next subsection section documents the core GPSD protocol. Extensions are documented in the following subsections. The extensions may not be supported in your <b>gpsd</b> instance if it has been compiled with a restricted feature set.</p>
+<p>The protocol was designed and documented by Eric S. Raymond.</p> <h2>CORE PROTOCOL RESPONSES</h2>
+<p>Here are the core-protocol responses.</p> <h3>TPV</h3>
+<p>A TPV object is a time-position-velocity report. The &quot;class&quot; and &quot;mode&quot; fields will reliably be present. When &quot;mode&quot; is 0 (Unknown) there is likely no usable data in the sentence. The remaining fields are optional, their presence depends on what data the GNSS receiver has sent, and what <b>gpsd</b> may calculate from that data.</p>
+<p>A TPV object will usually be sent at least once for every measurement epoch as determined by the &quot;time&quot; field. Unless the receiver has a solid fix, and knows the current leap second, the time may be random.</p>
+<p>Multiple TPV objects are often sent per epoch. When the receiver dribbles data to <b>gpsd</b>, then <b>gpsd</b> has no choice but to dribble it to the client in multiple TPV messages.</p>
+<p>The optional &quot;status&quot; field (aka fix type), is a modifier (adjective) to mode. It is not a replacement for, or superset of, the &quot;mode&quot; field. It is almost, but not quite, the same as the NMEA 4.x xxGGA GPS Quality Indicator Values. Many GNSS receivers do not supply it. Those that do interpret the specification in various incompatible ways. To save space in the output, and avoid confusion, the JSON never includes status values of 0 or 1.</p>
+<p>All error estimates (epc, epd, epe, eph, ept, epv, epx, epy) are guessed to be 95% confidence, may also be 50%, one sigma, or two sigma confidence. Many GNSS receivers do not specify a confidence level. None specify how the value is calculated. Use error estimates with caution, and only as relative &quot;goodness&quot; indicators. If the GPS reports a value to <b>gpsd</b>, then <b>gpsd</b> will report that value. Otherwise <b>gpsd</b> will try to compute the value from the skyview.</p>
+<p>See the file <b>include/gps.h</b>, especially <b>struct gps_data_t</b>, for expanded notes on the items and values in the TPV message.</p>
+<p><b>Table 1. TPV object</b></p>
+<table border="1" style="border-style: solid;"> <tr> <td style="vertical-align: top;">Name</td> <td style="vertical-align: top;">Always?</td> <td style="vertical-align: top;">Type</td> <td style="vertical-align: top;">Description</td> </tr> <tr> <td style="vertical-align: top;">class</td> <td style="vertical-align: top;">Yes</td> <td style="vertical-align: top;">string</td> <td style="vertical-align: top;">Fixed: &quot;TPV&quot;</td> </tr> <tr> <td style="vertical-align: top;">device</td> <td style="vertical-align: top;">No</td> <td style="vertical-align: top;">string</td> <td style="vertical-align: top;">Name of the originating device.</td> </tr> <tr> <td style="vertical-align: top;">mode</td> <td style="vertical-align: top;">Yes</td> <td style="vertical-align: top;">numeric</td> <td style="vertical-align: top;">NMEA mode: 0=unknown, 1=no fix, 2=2D, 3=3D.</td> </tr> <tr> <td style="vertical-align: top;">alt</td> <td style="vertical-align: top;">No</td> <td style="vertical-align: top;">numeric</td> <td style="vertical-align: top;">Deprecated. Undefined. Use altHAE or altMSL.</td> </tr> <tr> <td style="vertical-align: top;">altHAE</td> <td style="vertical-align: top;">No</td> <td style="vertical-align: top;">numeric</td> <td style="vertical-align: top;">Altitude, height above ellipsoid, in meters. Probably WGS84.</td> </tr> <tr> <td style="vertical-align: top;">altMSL</td> <td style="vertical-align: top;">No</td> <td style="vertical-align: top;">numeric</td> <td style="vertical-align: top;">MSL Altitude in meters. The geoid used is rarely specified and is often inaccurate. See the comments below on geoidSep. altMSL is altHAE minus geoidSep.</td> </tr> <tr> <td style="vertical-align: top;">ant</td> <td style="vertical-align: top;">No</td> <td style="vertical-align: top;">numeric</td> <td style="vertical-align: top;">Antenna Status: 2=Short, 3=Open.</td> </tr> <tr> <td style="vertical-align: top;">antPwr</td> <td style="vertical-align: top;">No</td> <td style="vertical-align: top;">numeric</td> <td style="vertical-align: top;">Antenna Power Status: 0=Unknwon, 1=Power off, 2=Power on,</td> </tr> <tr> <td style="vertical-align: top;">climb</td> <td style="vertical-align: top;">No</td> <td style="vertical-align: top;">numeric</td> <td style="vertical-align: top;">Climb (positive) or sink (negative) rate, meters per second.</td> </tr> <tr> <td style="vertical-align: top;">clockbias</td> <td style="vertical-align: top;">No</td> <td style="vertical-align: top;">numeric</td> <td style="vertical-align: top;">Offset of local GNSS clock relative to UTC, in ns. AKA Clock Offset. Sometimes given as Part Per Billion (ppb) which is the same as ns.</td> </tr> <tr> <td style="vertical-align: top;">clockdrift</td> <td style="vertical-align: top;">No</td> <td style="vertical-align: top;">numeric</td> <td style="vertical-align: top;">The rate at which the local clock is drifting. In ns/s.</td> </tr> <tr> <td style="vertical-align: top;">datum</td> <td style="vertical-align: top;">No</td> <td style="vertical-align: top;">string</td> <td style="vertical-align: top;">Current datum. Hopefully WGS84.</td> </tr> <tr> <td style="vertical-align: top;">depth</td> <td style="vertical-align: top;">No</td> <td style="vertical-align: top;">numeric</td> <td style="vertical-align: top;">Depth in meters. Probably depth below the keel...</td> </tr> <tr> <td style="vertical-align: top;">dgpsAge</td> <td style="vertical-align: top;">No</td> <td style="vertical-align: top;">numeric</td> <td style="vertical-align: top;">Age of DGPS data. In seconds</td> </tr> <tr> <td style="vertical-align: top;">dgpsSta</td> <td style="vertical-align: top;">No</td> <td style="vertical-align: top;">numeric</td> <td style="vertical-align: top;">Station of DGPS data.</td> </tr> <tr> <td style="vertical-align: top;">ecefx</td> <td style="vertical-align: top;">No</td> <td style="vertical-align: top;">numeric</td> <td style="vertical-align: top;">ECEF X position in meters.</td> </tr> <tr> <td style="vertical-align: top;">ecefy</td> <td style="vertical-align: top;">No</td> <td style="vertical-align: top;">numeric</td> <td style="vertical-align: top;">ECEF Y position in meters.</td> </tr> <tr> <td style="vertical-align: top;">ecefz</td> <td style="vertical-align: top;">No</td> <td style="vertical-align: top;">numeric</td> <td style="vertical-align: top;">ECEF Z position in meters.</td> </tr> <tr> <td style="vertical-align: top;">ecefpAcc</td> <td style="vertical-align: top;">No</td> <td style="vertical-align: top;">numeric</td> <td style="vertical-align: top;">ECEF position error in meters. Certainty unknown.</td> </tr> <tr> <td style="vertical-align: top;">ecefvx</td> <td style="vertical-align: top;">No</td> <td style="vertical-align: top;">numeric</td> <td style="vertical-align: top;">ECEF X velocity in meters per second.</td> </tr> <tr> <td style="vertical-align: top;">ecefvy</td> <td style="vertical-align: top;">No</td> <td style="vertical-align: top;">numeric</td> <td style="vertical-align: top;">ECEF Y velocity in meters per second.</td> </tr> <tr> <td style="vertical-align: top;">ecefvz</td> <td style="vertical-align: top;">No</td> <td style="vertical-align: top;">numeric</td> <td style="vertical-align: top;">ECEF Z velocity in meters per second.</td> </tr> <tr> <td style="vertical-align: top;">ecefvAcc</td> <td style="vertical-align: top;">No</td> <td style="vertical-align: top;">numeric</td> <td style="vertical-align: top;">ECEF velocity error in meters per second. Certainty unknown.</td> </tr> <tr> <td style="vertical-align: top;">epc</td> <td style="vertical-align: top;">No</td> <td style="vertical-align: top;">numeric</td> <td style="vertical-align: top;">Estimated climb error in meters per second. Certainty unknown.</td> </tr> <tr> <td style="vertical-align: top;">epd</td> <td style="vertical-align: top;">No</td> <td style="vertical-align: top;">numeric</td> <td style="vertical-align: top;">Estimated track (direction) error in degrees. Certainty unknown.</td> </tr> <tr> <td style="vertical-align: top;">eph</td> <td style="vertical-align: top;">No</td> <td style="vertical-align: top;">numeric</td> <td style="vertical-align: top;">Estimated horizontal Position (2D) Error in meters. Also known as Estimated Position Error (epe). Certainty unknown.</td> </tr> <tr> <td style="vertical-align: top;">eps</td> <td style="vertical-align: top;">No</td> <td style="vertical-align: top;">numeric</td> <td style="vertical-align: top;">Estimated speed error in meters per second. Certainty unknown.</td> </tr> <tr> <td style="vertical-align: top;">ept</td> <td style="vertical-align: top;">No</td> <td style="vertical-align: top;">numeric</td> <td style="vertical-align: top;">Estimated time stamp error in seconds. Certainty unknown.</td> </tr> <tr> <td style="vertical-align: top;">epx</td> <td style="vertical-align: top;">No</td> <td style="vertical-align: top;">numeric</td> <td style="vertical-align: top;">Longitude error estimate in meters. Certainty unknown.</td> </tr> <tr> <td style="vertical-align: top;">epy</td> <td style="vertical-align: top;">No</td> <td style="vertical-align: top;">numeric</td> <td style="vertical-align: top;">Latitude error estimate in meters. Certainty unknown.</td> </tr> <tr> <td style="vertical-align: top;">epv</td> <td style="vertical-align: top;">No</td> <td style="vertical-align: top;">numeric</td> <td style="vertical-align: top;">Estimated vertical error in meters. Certainty unknown.</td> </tr> <tr> <td style="vertical-align: top;">geoidSep</td> <td style="vertical-align: top;">No</td> <td style="vertical-align: top;">numeric</td> <td style="vertical-align: top;">Geoid separation is the difference between the WGS84 reference ellipsoid and the geoid (Mean Sea Level) in meters. Almost no GNSS receiver specifies how they compute their geoid. <b>gpsd</b> interpolates the geoid from a 5x5 degree table of EGM2008 values when the receiver does not supply a geoid separation. The <b>gpsd</b> computed geoidSep is usually within one meter of the &quot;true&quot; value, but can be off as much as 12 meters.</td> </tr> <tr> <td style="vertical-align: top;">jam</td> <td style="vertical-align: top;">No</td> <td style="vertical-align: top;">numeric</td> <td style="vertical-align: top;">Jamming Indicator 0 (no jamming) to 255 (severe jamming). -1 means unset.</td> </tr> <tr> <td style="vertical-align: top;">lat</td> <td style="vertical-align: top;">No</td> <td style="vertical-align: top;">numeric</td> <td style="vertical-align: top;">Latitude in degrees: +/- signifies North/South.</td> </tr> <tr> <td style="vertical-align: top;">leapseconds</td> <td style="vertical-align: top;">No</td> <td style="vertical-align: top;">integer</td> <td style="vertical-align: top;">Current leap seconds.</td> </tr> <tr> <td style="vertical-align: top;">lon</td> <td style="vertical-align: top;">No</td> <td style="vertical-align: top;">numeric</td> <td style="vertical-align: top;">Longitude in degrees: +/- signifies East/West.</td> </tr> <tr> <td style="vertical-align: top;">magtrack</td> <td style="vertical-align: top;">No</td> <td style="vertical-align: top;">numeric</td> <td style="vertical-align: top;">Course over ground, degrees magnetic.</td> </tr> <tr> <td style="vertical-align: top;">magvar</td> <td style="vertical-align: top;">No</td> <td style="vertical-align: top;">numeric</td> <td style="vertical-align: top;">Magnetic variation, degrees. Also known as the magnetic declination (the direction of the horizontal component of the magnetic field measured clockwise from north) in degrees, Positive is West variation. Negative is East variation.</td> </tr> <tr> <td style="vertical-align: top;">relD</td> <td style="vertical-align: top;">No</td> <td style="vertical-align: top;">numeric</td> <td style="vertical-align: top;">Down component of relative position vector in meters.</td> </tr> <tr> <td style="vertical-align: top;">relE</td> <td style="vertical-align: top;">No</td> <td style="vertical-align: top;">numeric</td> <td style="vertical-align: top;">East component of relative position vector in meters.</td> </tr> <tr> <td style="vertical-align: top;">relN</td> <td style="vertical-align: top;">No</td> <td style="vertical-align: top;">numeric</td> <td style="vertical-align: top;">North component of relative position vector in meters.</td> </tr> <tr> <td style="vertical-align: top;">sep</td> <td style="vertical-align: top;">No</td> <td style="vertical-align: top;">numeric</td> <td style="vertical-align: top;">Estimated Spherical (3D) Position Error in meters. Guessed to be 95% confidence, but many GNSS receivers do not specify, so certainty unknown.</td> </tr> <tr> <td style="vertical-align: top;">speed</td> <td style="vertical-align: top;">No</td> <td style="vertical-align: top;">numeric</td> <td style="vertical-align: top;">Speed over ground, meters per second.</td> </tr> <tr> <td style="vertical-align: top;">status</td> <td style="vertical-align: top;">No</td> <td style="vertical-align: top;">numeric</td> <td style="vertical-align: top;">GPS fix status: 0=Unknown, 1=Normal, 2=DGPS, 3=RTK Fixed, 4=RTK Floating, 5=DR, 6=GNSSDR, 7=Time (surveyed), 8=Simulated, 9=P(Y)</td> </tr> <tr> <td style="vertical-align: top;">temp</td> <td style="vertical-align: top;">No</td> <td style="vertical-align: top;">numeric</td> <td style="vertical-align: top;">Receiver temperature in degrees Celsius.</td> </tr> <tr> <td style="vertical-align: top;">time</td> <td style="vertical-align: top;">No</td> <td style="vertical-align: top;">string</td> <td style="vertical-align: top;">Time/date stamp in ISO8601 format, UTC. May have a fractional part of up to .001sec precision. May be absent if the mode is not 2D or 3D. May be present, but invalid, if there is no fix. Verify 3 consecutive 3D fixes before believing it is UTC. Even then it may be off by several seconds until the current leap seconds is known.</td> </tr> <tr> <td style="vertical-align: top;">track</td> <td style="vertical-align: top;">No</td> <td style="vertical-align: top;">numeric</td> <td style="vertical-align: top;">Course over ground, degrees from true north.</td> </tr> <tr> <td style="vertical-align: top;">velD</td> <td style="vertical-align: top;">No</td> <td style="vertical-align: top;">numeric</td> <td style="vertical-align: top;">Down velocity component in meters.</td> </tr> <tr> <td style="vertical-align: top;">velE</td> <td style="vertical-align: top;">No</td> <td style="vertical-align: top;">numeric</td> <td style="vertical-align: top;">East velocity component in meters.</td> </tr> <tr> <td style="vertical-align: top;">velN</td> <td style="vertical-align: top;">No</td> <td style="vertical-align: top;">numeric</td> <td style="vertical-align: top;">North velocity component in meters.</td> </tr> <tr> <td style="vertical-align: top;">wanglem</td> <td style="vertical-align: top;">No</td> <td style="vertical-align: top;">numeric</td> <td style="vertical-align: top;">Wind angle magnetic in degrees.</td> </tr> <tr> <td style="vertical-align: top;">wangler</td> <td style="vertical-align: top;">No</td> <td style="vertical-align: top;">numeric</td> <td style="vertical-align: top;">Wind angle relative in degrees.</td> </tr> <tr> <td style="vertical-align: top;">wanglet</td> <td style="vertical-align: top;">No</td> <td style="vertical-align: top;">numeric</td> <td style="vertical-align: top;">Wind angle true in degrees.</td> </tr> <tr> <td style="vertical-align: top;">wspeedr</td> <td style="vertical-align: top;">No</td> <td style="vertical-align: top;">numeric</td> <td style="vertical-align: top;">Wind speed relative in meters per second.</td> </tr> <tr> <td style="vertical-align: top;">wspeedt</td> <td style="vertical-align: top;">No</td> <td style="vertical-align: top;">numeric</td> <td style="vertical-align: top;">Wind speed true in meters per second.</td> </tr> <tr> <td style="vertical-align: top;">wtemp</td> <td style="vertical-align: top;">No</td> <td style="vertical-align: top;">numeric</td> <td style="vertical-align: top;">Water temperature in degrees Celsius.</td> </tr>
 </table>
-<p> When the C client library parses a response of this kind, it will assert validity bits in the top-level set member for each field actually received; see gps.h for bitmask names and values. </p>
-<p> Here&#8217;s an example: </p>
-<dl>
-<dd>
-<pre>{&quot;class&quot;:&quot;TPV&quot;,&quot;tag&quot;:&quot;MID2&quot;,&quot;device&quot;:&quot;/dev/pts/1&quot;,
- &quot;time&quot;:&quot;2005-06-08T10:34:48.283Z&quot;,&quot;ept&quot;:0.005,
- &quot;lat&quot;:46.498293369,&quot;lon&quot;:7.567411672,&quot;alt&quot;:1343.127,
- &quot;eph&quot;:36.000,&quot;epv&quot;:32.321,
- &quot;track&quot;:10.3788,&quot;speed&quot;:0.091,&quot;climb&quot;:-0.085,&quot;mode&quot;:3}</pre>
-</dd></dl>
-</dl>
-<p> SKY</p>
-<dl>
-<dd>A SKY object reports a sky view of the GPS satellite positions. If there is no GPS device available, or no skyview has been reported yet, only the &quot;class&quot; field will reliably be present. </dd>
-<p> <code>Table 2. SKY object</code> </p>
-<table BORDER>
-<tr VALIGN=top>
-<td><code> Name </code></td>
-<td><code> Always? </code></td>
-<td><code> Type </code></td>
-<td><code> Description </code>
-</td>
-</tr>
-<tr VALIGN=top>
-<td> class </td>
-<td> Yes </td>
-<td> string </td>
-<td> Fixed: &quot;SKY&quot;
-</td>
-</tr>
-<tr VALIGN=top>
-<td> tag </td>
-<td> No </td>
-<td> string </td>
-<td> Type tag associated with this GPS sentence; from an NMEA <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>device this is just the NMEA sentence type.
-</td>
-</tr>
-<tr VALIGN=top>
-<td> device </td>
-<td> No </td>
-<td> string </td>
-<td> Name of originating device
-</td>
-</tr>
-<tr VALIGN=top>
-<td> time </td>
-<td> No </td>
-<td> numeric </td>
-<td> Time/date stamp in ISO8601 format, UTC. May have a <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>fractional part of up to .001sec precision.
-</td>
-</tr>
-<tr VALIGN=top>
-<td> xdop </td>
-<td> No </td>
-<td> numeric </td>
-<td> Longitudinal dilution of precision, a dimensionless <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>factor which should be multiplied by a base UERE to get an<br/>
- <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>error estimate.
-</td>
-</tr>
-<tr VALIGN=top>
-<td> ydop </td>
-<td> No </td>
-<td> numeric </td>
-<td> Latitudinal dilution of precision, a dimensionless <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>factor which should be multiplied by a base UERE to get an<br/>
- <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>error estimate.
-</td>
-</tr>
-<tr VALIGN=top>
-<td> vdop </td>
-<td> No </td>
-<td> numeric </td>
-<td> Altitude dilution of precision, a dimensionless <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>factor which should be multiplied by a base UERE to get an<br/>
- <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>error estimate.
-</td>
-</tr>
-<tr VALIGN=top>
-<td> tdop </td>
-<td> No </td>
-<td> numeric </td>
-<td> Time dilution of precision, a dimensionless <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>factor which should be multiplied by a base UERE to get an<br/>
- <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>error estimate.
-</td>
-</tr>
-<tr VALIGN=top>
-<td> hdop </td>
-<td> No </td>
-<td> numeric </td>
-<td> Horizontal dilution of precision, a dimensionless <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>factor which should be multiplied by a base UERE to get a<br/>
- <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>circular error estimate.
-</td>
-</tr>
-<tr VALIGN=top>
-<td> pdop </td>
-<td> No </td>
-<td> numeric </td>
-<td> Spherical dilution of precision, a dimensionless <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>factor which should be multiplied by a base UERE to get an<br/>
- <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>error estimate.
-</td>
-</tr>
-<tr VALIGN=top>
-<td> gdop </td>
-<td> No </td>
-<td> numeric </td>
-<td> Hyperspherical dilution of precision, a dimensionless <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>factor which should be multiplied by a base UERE to get an<br/>
- <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>error estimate.
-</td>
-</tr>
-<tr VALIGN=top>
-<td> satellites </td>
-<td> Yes </td>
-<td> list </td>
-<td> List of satellite objects in skyview
-</td>
-</tr>
-</table>
-<p> Many devices compute dilution of precision factors but do not include them in their reports. Many that do report DOPs report only HDOP, two-dimensional circular error. gpsd always passes through whatever the device actually reports, then attempts to fill in other DOPs by calculating the appropriate determinants in a covariance matrix based on the satellite view. DOPs may be missing if some of these determinants are singular. It can even happen that the device reports an error estimate in meters when the corresponding DOP is unavailable; some devices use more sophisticated error modeling than the covariance calculation. </p>
-<p> The satellite list objects have the following elements: </p>
-<p> <code>Table 3. Satellite object</code> </p>
-<table BORDER>
-<tr VALIGN=top>
-<td><code> Name </code></td>
-<td><code> Always? </code></td>
-<td><code> Type </code></td>
-<td><code> Description </code>
-</td>
-</tr>
-<tr VALIGN=top>
-<td> PRN </td>
-<td> Yes </td>
-<td> numeric </td>
-<td> PRN ID of the satellite. 1-63 are GNSS satellites, <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>64-96 are GLONASS satellites, 100-164 are SBAS satellites
-</td>
-</tr>
-<tr VALIGN=top>
-<td> az </td>
-<td> Yes </td>
-<td> numeric </td>
-<td> Azimuth, degrees from true north.
-</td>
-</tr>
-<tr VALIGN=top>
-<td> el </td>
-<td> Yes </td>
-<td> numeric </td>
-<td> Elevation in degrees.
-</td>
-</tr>
-<tr VALIGN=top>
-<td> ss </td>
-<td> Yes </td>
-<td> numeric </td>
-<td> Signal strength in dB.
-</td>
-</tr>
-<tr VALIGN=top>
-<td> used </td>
-<td> Yes </td>
-<td> boolean </td>
-<td> Used in current solution? (SBAS/WAAS/EGNOS satellites <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>may be flagged used if the solution has corrections from them,<br/>
- <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>but not all drivers make this information available.)
-</td>
-</tr>
-</table>
-<p> Note that satellite objects do not have a &quot;class&quot; field, as they are never shipped outside of a SKY object. </p>
-<p> When the C client library parses a SKY response, it will assert the SATELLITE_SET bit in the top-level set member. </p>
-<p> Here&#8217;s an example: </p>
-<dl>
-<dd>
-<pre>{&quot;class&quot;:&quot;SKY&quot;,&quot;tag&quot;:&quot;MID2&quot;,&quot;device&quot;:&quot;/dev/pts/1&quot;,
- &quot;time&quot;:&quot;2005-07-08T11:28:07.114Z&quot;,
- &quot;xdop&quot;:1.55,&quot;hdop&quot;:1.24,&quot;pdop&quot;:1.99,
- &quot;satellites&quot;:[
- {&quot;PRN&quot;:23,&quot;el&quot;:6,&quot;az&quot;:84,&quot;ss&quot;:0,&quot;used&quot;:false},
- {&quot;PRN&quot;:28,&quot;el&quot;:7,&quot;az&quot;:160,&quot;ss&quot;:0,&quot;used&quot;:false},
- {&quot;PRN&quot;:8,&quot;el&quot;:66,&quot;az&quot;:189,&quot;ss&quot;:44,&quot;used&quot;:true},
- {&quot;PRN&quot;:29,&quot;el&quot;:13,&quot;az&quot;:273,&quot;ss&quot;:0,&quot;used&quot;:false},
- {&quot;PRN&quot;:10,&quot;el&quot;:51,&quot;az&quot;:304,&quot;ss&quot;:29,&quot;used&quot;:true},
- {&quot;PRN&quot;:4,&quot;el&quot;:15,&quot;az&quot;:199,&quot;ss&quot;:36,&quot;used&quot;:true},
- {&quot;PRN&quot;:2,&quot;el&quot;:34,&quot;az&quot;:241,&quot;ss&quot;:43,&quot;used&quot;:true},
- {&quot;PRN&quot;:27,&quot;el&quot;:71,&quot;az&quot;:76,&quot;ss&quot;:43,&quot;used&quot;:true}]}</pre>
-</dd></dl>
-</dl>
-<p> GST</p>
-<dl>
-<dd>A GST object is a pseudorange noise report. </dd>
-<p> <code>Table 4. GST object</code> </p>
-<table BORDER>
-<tr VALIGN=top>
-<td><code> Name </code></td>
-<td><code> Always? </code></td>
-<td><code> Type </code></td>
-<td><code> Description </code>
-</td>
-</tr>
-<tr VALIGN=top>
-<td> class </td>
-<td> Yes </td>
-<td> string </td>
-<td> Fixed: &quot;GST&quot;
-</td>
-</tr>
-<tr VALIGN=top>
-<td> tag </td>
-<td> No </td>
-<td> string </td>
-<td> Type tag associated with this GPS sentence; from an NMEA device this is just the NMEA sentence type.
-</td>
-</tr>
-<tr VALIGN=top>
-<td> device </td>
-<td> No </td>
-<td> string </td>
-<td> Name of originating device
-</td>
-</tr>
-<tr VALIGN=top>
-<td> time </td>
-<td> No </td>
-<td> numeric </td>
-<td> Seconds since the Unix epoch, UTC. May have a fractional part of up to .001sec precision.
-</td>
-</tr>
-<tr VALIGN=top>
-<td> rms </td>
-<td> No </td>
-<td> numeric </td>
-<td> Value of the standard deviation of the range inputs to the navigation process (range inputs include pseudoranges and DGPS corrections).
-</td>
-</tr>
-<tr VALIGN=top>
-<td> major </td>
-<td> No </td>
-<td> numeric </td>
-<td> Standard deviation of semi-major axis of error ellipse, in meters.
-</td>
-</tr>
-<tr VALIGN=top>
-<td> minor </td>
-<td> No </td>
-<td> numeric </td>
-<td> Standard deviation of semi-minor axis of error ellipse, in meters.
-</td>
-</tr>
-<tr VALIGN=top>
-<td> orient </td>
-<td> No </td>
-<td> numeric </td>
-<td> Orientation of semi-major axis of error ellipse, in degrees from true north.
-</td>
-</tr>
-<tr VALIGN=top>
-<td> lat </td>
-<td> No </td>
-<td> numeric </td>
-<td> Standard deviation of latitude error, in meters.
-</td>
-</tr>
-<tr VALIGN=top>
-<td> lon </td>
-<td> No </td>
-<td> numeric </td>
-<td> Standard deviation of longitude error, in meters.
-</td>
-</tr>
-<tr VALIGN=top>
-<td> alt </td>
-<td> No </td>
-<td> numeric </td>
-<td> Standard deviation of altitude error, in meters.
-</td>
-</tr>
-</table>
-<p> Here&#8217;s an example: </p>
-<dl>
-<dd>
-<pre>{&quot;class&quot;:&quot;GST&quot;,&quot;tag&quot;:&quot;GST&quot;,&quot;device&quot;:&quot;/dev/ttyUSB0&quot;,
- &quot;time&quot;:&quot;2010-12-07T10:23:07.096Z&quot;,&quot;rms&quot;:2.440,
- &quot;major&quot;:1.660,&quot;minor&quot;:1.120,&quot;orient&quot;:68.989,
- &quot;lat&quot;:1.600,&quot;lon&quot;:1.200,&quot;alt&quot;:2.520}</pre>
-</dd></dl>
-</dl>
-<p> ATT</p>
-<dl>
-<dd>An ATT object is a vehicle-attitude report. It is returned by digital-compass and gyroscope sensors; depending on device, it may include: heading, pitch, roll, yaw, gyroscope, and magnetic-field readings. Because such sensors are often bundled as part of marine-navigation systems, the ATT response may also include water depth. </dd>
-<p> The &quot;class&quot;, &quot;mode&quot;, and &quot;tag&quot; fields will reliably be present. Others may be reported or not depending on the specific device type. </p>
-<p> <code>Table 5. ATT object</code> </p>
-<table BORDER>
-<tr VALIGN=top>
-<td><code> Name </code></td>
-<td><code> Always? </code></td>
-<td><code> Type </code></td>
-<td><code> Description </code>
-</td>
-</tr>
-<tr VALIGN=top>
-<td> class </td>
-<td> Yes </td>
-<td> string </td>
-<td> Fixed: &quot;ATT&quot;
-</td>
-</tr>
-<tr VALIGN=top>
-<td> tag </td>
-<td> Yes </td>
-<td> string </td>
-<td> Type tag associated with this GPS sentence; from an NMEA <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>device this is just the NMEA sentence type.
-</td>
-</tr>
-<tr VALIGN=top>
-<td> device </td>
-<td> Yes </td>
-<td> string </td>
-<td> Name of originating device
-</td>
-</tr>
-<tr VALIGN=top>
-<td> time </td>
-<td> Yes </td>
-<td> numeric </td>
-<td> Seconds since the Unix epoch, UTC. May have a <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>fractional part of up to .001sec precision.
-</td>
-</tr>
-<tr VALIGN=top>
-<td> heading </td>
-<td> No </td>
-<td> numeric </td>
-<td> Heading, degrees from true north.
-</td>
-</tr>
-<tr VALIGN=top>
-<td> mag_st </td>
-<td> No </td>
-<td> string </td>
-<td> Magnetometer status.
-</td>
-</tr>
-<tr VALIGN=top>
-<td> pitch </td>
-<td> No </td>
-<td> numeric </td>
-<td> Pitch in degrees.
-</td>
-</tr>
-<tr VALIGN=top>
-<td> pitch_st </td>
-<td> No </td>
-<td> string </td>
-<td> Pitch sensor status.
-</td>
-</tr>
-<tr VALIGN=top>
-<td> yaw </td>
-<td> No </td>
-<td> numeric </td>
-<td> Yaw in degrees
-</td>
-</tr>
-<tr VALIGN=top>
-<td> yaw_st </td>
-<td> No </td>
-<td> string </td>
-<td> Yaw sensor status.
-</td>
-</tr>
-<tr VALIGN=top>
-<td> roll </td>
-<td> No </td>
-<td> numeric </td>
-<td> Roll in degrees.
-</td>
-</tr>
-<tr VALIGN=top>
-<td> roll_st </td>
-<td> No </td>
-<td> string </td>
-<td> Roll sensor status.
-</td>
-</tr>
-<tr VALIGN=top>
-<td> dip </td>
-<td> No </td>
-<td> numeric </td>
-<td> Local magnetic inclination, degrees, positive when the magnetic field points downward (into the Earth).
-</td>
-</tr>
-<tr VALIGN=top>
-<td> mag_len </td>
-<td> No </td>
-<td> numeric </td>
-<td> Scalar magnetic field strength.
-</td>
-</tr>
-<tr VALIGN=top>
-<td> mag_x </td>
-<td> No </td>
-<td> numeric </td>
-<td> X component of magnetic field strength.
-</td>
-</tr>
-<tr VALIGN=top>
-<td> mag_y </td>
-<td> No </td>
-<td> numeric </td>
-<td> Y component of magnetic field strength.
-</td>
-</tr>
-<tr VALIGN=top>
-<td> mag_z </td>
-<td> No </td>
-<td> numeric </td>
-<td> Z component of magnetic field strength.
-</td>
-</tr>
-<tr VALIGN=top>
-<td> acc_len </td>
-<td> No </td>
-<td> numeric </td>
-<td> Scalar acceleration.
-</td>
-</tr>
-<tr VALIGN=top>
-<td> acc_x </td>
-<td> No </td>
-<td> numeric </td>
-<td> X component of acceleration.
-</td>
-</tr>
-<tr VALIGN=top>
-<td> acc_y </td>
-<td> No </td>
-<td> numeric </td>
-<td> Y component of acceleration.
-</td>
-</tr>
-<tr VALIGN=top>
-<td> acc_z </td>
-<td> No </td>
-<td> numeric </td>
-<td> Z component of acceleration.
-</td>
-</tr>
-<tr VALIGN=top>
-<td> gyro_x </td>
-<td> No </td>
-<td> numeric </td>
-<td> X component of acceleration.
-</td>
-</tr>
-<tr VALIGN=top>
-<td> gyro_y </td>
-<td> No </td>
-<td> numeric </td>
-<td> Y component of acceleration.
-</td>
-</tr>
-<tr VALIGN=top>
-<td> depth </td>
-<td> No </td>
-<td> numeric </td>
-<td> Water depth in meters.
-</td>
-</tr>
-<tr VALIGN=top>
-<td> temperature </td>
-<td> No </td>
-<td> numeric </td>
-<td> Temperature at sensor, degrees centigrade.
-</td>
-</tr>
-</table>
-<p> The heading, pitch, and roll status codes (if present) vary by device. For the TNT Revolution digital compasses, they are coded as follows: </p>
-<p> <code>Table 6. Device flags</code> </p>
-<table BORDER>
-<tr VALIGN=top>
-<td><code> Code </code></td>
-<td><code> Description </code>
-</td>
-</tr>
-<tr VALIGN=top>
-<td> C </td>
-<td> magnetometer calibration alarm
-</td>
-</tr>
-<tr VALIGN=top>
-<td> L </td>
-<td> low alarm
-</td>
-</tr>
-<tr VALIGN=top>
-<td> M </td>
-<td> low warning
-</td>
-</tr>
-<tr VALIGN=top>
-<td> N </td>
-<td> normal
-</td>
-</tr>
-<tr VALIGN=top>
-<td> O </td>
-<td> high warning
-</td>
-</tr>
-<tr VALIGN=top>
-<td> P </td>
-<td> high alarm
-</td>
-</tr>
-<tr VALIGN=top>
-<td> V </td>
-<td> magnetometer voltage level alarm
-</td>
-</tr>
-</table>
-<p> When the C client library parses a response of this kind, it will assert ATT_IS. </p>
-<p> Here&#8217;s an example: </p>
-<dl>
-<dd>
-<pre>{&quot;class&quot;:&quot;ATT&quot;,&quot;tag&quot;:&quot;PTNTHTM&quot;,&quot;time&quot;:1270938096.843,
- &quot;heading&quot;:14223.00,&quot;mag_st&quot;:&quot;N&quot;,
- &quot;pitch&quot;:169.00,&quot;pitch_st&quot;:&quot;N&quot;, &quot;roll&quot;:-43.00,&quot;roll_st&quot;:&quot;N&quot;,
- &quot;dip&quot;:13641.000,&quot;mag_x&quot;:2454.000}</pre>
-</dd></dl>
-</dl>
-<p> And here are the commands: </p>
-<p> ?VERSION;</p>
-<dl>
-<dd>Returns an object with the following attributes: </dd>
-<p> <code>Table 7. VERSION object</code> </p>
-<table BORDER>
-<tr VALIGN=top>
-<td><code> Name </code></td>
-<td><code> Always? </code></td>
-<td><code> Type </code></td>
-<td><code> Description </code>
-</td>
-</tr>
-<tr VALIGN=top>
-<td> class </td>
-<td> Yes </td>
-<td> string </td>
-<td> Fixed: &quot;VERSION&quot;
-</td>
-</tr>
-<tr VALIGN=top>
-<td> release </td>
-<td> Yes </td>
-<td> string </td>
-<td> Public release level
-</td>
-</tr>
-<tr VALIGN=top>
-<td> rev </td>
-<td> Yes </td>
-<td> string </td>
-<td> Internal revision-control level.
-</td>
-</tr>
-<tr VALIGN=top>
-<td> proto_major </td>
-<td> Yes </td>
-<td> numeric </td>
-<td> API major revision level.
-</td>
-</tr>
-<tr VALIGN=top>
-<td> proto_minor </td>
-<td> Yes </td>
-<td> numeric </td>
-<td> API minor revision level.
-</td>
-</tr>
-<tr VALIGN=top>
-<td> remote </td>
-<td> No </td>
-<td> string </td>
-<td> URL of the remote daemon reporting this version. If<br/>
-&nbsp;&nbsp;empty, this is the version of the local daemon.
-</td>
-</tr>
-</table>
-<p> The daemon ships a VERSION response to each client when the client first connects to it. </p>
-<p> When the C client library parses a response of this kind, it will assert the VERSION_SET bit in the top-level set member. </p>
-<p> Here&#8217;s an example: </p>
-<dl>
-<dd>
-<pre>{&quot;class&quot;:&quot;VERSION&quot;,&quot;version&quot;:&quot;2.40dev&quot;,
- &quot;rev&quot;:&quot;06f62e14eae9886cde907dae61c124c53eb1101f&quot;,
- &quot;proto_major&quot;:3,&quot;proto_minor&quot;:1
-}</pre>
-</dd></dl>
-</dl>
-<p> ?DEVICES;</p>
-<dl>
-<dd>Returns a device list object with the following elements: </dd>
-<p> <code>Table 8. DEVICES object</code> </p>
-<table BORDER>
-<tr VALIGN=top>
-<td><code> Name </code></td>
-<td><code> Always? </code></td>
-<td><code> Type </code></td>
-<td><code> Description </code>
-</td>
-</tr>
-<tr VALIGN=top>
-<td> class </td>
-<td> Yes </td>
-<td> string </td>
-<td> Fixed: &quot;DEVICES&quot;
-</td>
-</tr>
-<tr VALIGN=top>
-<td> devices </td>
-<td> Yes </td>
-<td> list </td>
-<td> List of device descriptions
-</td>
-</tr>
-<tr VALIGN=top>
-<td> remote </td>
-<td> No </td>
-<td> string </td>
-<td> URL of the remote daemon reporting the device set. If<br/>
-&nbsp;&nbsp;empty, this is a DEVICES response from the local daemon.
-</td>
-</tr>
-</table>
-<p> When the C client library parses a response of this kind, it will assert the DEVICELIST_SET bit in the top-level set member. </p>
-<p> Here&#8217;s an example: </p>
-<dl>
-<dd>
-<pre>{&quot;class&quot;=&quot;DEVICES&quot;,&quot;devices&quot;:[
- {&quot;class&quot;:&quot;DEVICE&quot;,&quot;path&quot;:&quot;/dev/pts/1&quot;,&quot;flags&quot;:1,&quot;driver&quot;:&quot;SiRF binary&quot;},
- {&quot;class&quot;:&quot;DEVICE&quot;,&quot;path&quot;:&quot;/dev/pts/3&quot;,&quot;flags&quot;:4,&quot;driver&quot;:&quot;AIVDM&quot;}]}</pre>
-</dd></dl>
-<p> The daemon occasionally ships a bare DEVICE object to the client (that is, one not inside a DEVICES wrapper). The data content of these objects will be described later as a response to the ?DEVICE command.</dl>
-<p> ?WATCH;</p>
-<dl>
-<dd>This command sets watcher mode. It also sets or elicits a report of per-subscriber policy and the raw bit. An argument WATCH object changes the subscriber&#8217;s policy. The response describes the subscriber&#8217;s policy. The response will also include a DEVICES object. </dd>
-<p> A WATCH object has the following elements: </p>
-<p> <code>Table 9. WATCH object</code> </p>
-<table BORDER>
-<tr VALIGN=top>
-<td><code> Name </code></td>
-<td><code> Always? </code></td>
-<td><code> Type </code></td>
-<td><code> Description </code>
-</td>
-</tr>
-<tr VALIGN=top>
-<td> class </td>
-<td> Yes </td>
-<td> string </td>
-<td> Fixed: &quot;WATCH&quot;
-</td>
-</tr>
-<tr VALIGN=top>
-<td> enable </td>
-<td> No </td>
-<td> boolean </td>
-<td> Enable (true) or disable (false) watcher mode. Default <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>is true.
-</td>
-</tr>
-<tr VALIGN=top>
-<td> json </td>
-<td> No </td>
-<td> boolean </td>
-<td> Enable (true) or disable (false) dumping of JSON reports. <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Default is false.
-</td>
-</tr>
-<tr VALIGN=top>
-<td> nmea </td>
-<td> No </td>
-<td> boolean </td>
-<td> Enable (true) or disable (false) dumping of binary <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>packets as pseudo-NMEA. Default<br/>
- <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>is false.
-</td>
-</tr>
-<tr VALIGN=top>
-<td> raw </td>
-<td> No </td>
-<td> integer </td>
-<td> Controls &#8216;raw&#8217; mode. When this attribute is set to 1 <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>for a channel, gpsd reports the<br/>
- <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>unprocessed NMEA or AIVDM data stream from whatever device is attached.<br/>
- <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>Binary GPS packets are hex-dumped. RTCM2 and RTCM3
-<p>&nbsp;&nbsp;packets are not dumped in raw mode. When this attribute is set to <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>2 for a channel that processes binary data,<br/>
- <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>gpsd reports the received data verbatim<br/>
- <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>without hex-dumping.</p>
-</td>
-</tr>
-<tr VALIGN=top>
-<td> scaled </td>
-<td> No </td>
-<td> boolean </td>
-<td> If true, apply scaling divisors to output before <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>dumping; default is false.
-</td>
-</tr>
-<tr VALIGN=top>
-<td> split24 </td>
-<td> No </td>
-<td> boolean </td>
-<td> If true, aggregate AIS type24 sentence parts. If false,<br/>
-&nbsp;&nbsp;report each part as a separate JSON object, leaving the<br/>
-&nbsp;&nbsp;client to match MMSIs and aggregate.&nbsp;&nbsp;Default is<br/>
-&nbsp;&nbsp;false. Applies only to AIS reports.
-</td>
-</tr>
-<tr VALIGN=top>
-<td> pps </td>
-<td> No </td>
-<td> boolean </td>
-<td> If true, emit a PPS bar when the device issues<br/>
-&nbsp;&nbsp;1PPS.&nbsp;&nbsp;Intended to be used with the&nbsp;&quot;nmea&quot;&nbsp;and&nbsp;&quot;raw&quot;&nbsp;modes.<br/>
-&nbsp;&nbsp;Default is false.&nbsp;<code>Note: this is an<br/>
-&nbsp;&nbsp;unstable experimental feature which may change or be removed<br/>
-&nbsp;&nbsp;without notice.</code>
-</td>
-</tr>
-<tr VALIGN=top>
-<td> device </td>
-<td> No </td>
-<td> string </td>
-<td> If present, enable watching only of the specified device <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>rather than all devices. Useful with raw and NMEA modes<br/>
- <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>in which device responses aren&#8217;t tagged. Has no effect when<br/>
- <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>used with enable:false.
-</td>
-</tr>
-<tr VALIGN=top>
-<td> remote </td>
-<td> No </td>
-<td> string </td>
-<td> URL of the remote daemon reporting the watch set. If<br/>
-&nbsp;&nbsp;empty, this is a WATCH response from the local daemon.
-</td>
-</tr>
-</table>
-<p> There is an additional boolean &quot;timing&quot; attribute which is undocumented because that portion of the interface is considered unstable and for developer use only. </p>
-<p> In watcher mode, GPS reports are dumped as TPV and SKY responses. AIS, Subframe and RTCM reporting is described in the next section. </p>
-<p> When the C client library parses a response of this kind, it will assert the POLICY_SET bit in the top-level set member. </p>
-<p> Here&#8217;s an example: </p>
-<dl>
-<dd>
-<pre>{&quot;class&quot;:&quot;WATCH&quot;, &quot;raw&quot;:1,&quot;scaled&quot;:true}</pre>
-</dd></dl>
-</dl>
-<p> ?POLL;</p>
-<dl>
-<dd>The POLL command requests data from the last-seen fixes on all active GPS devices. Devices must previously have been activated by ?WATCH to be pollable. </dd>
-<p> Polling can lead to possibly surprising results when it is used on a device such as an NMEA GPS for which a complete fix has to be accumulated from several sentences. If you poll while those sentences are being emitted, the response will contain the last complete fix data and may be as much as one cycle time (typically 1 second) stale. </p>
-<p> The POLL response will contain a timestamped list of TPV objects describing cached data, and a timestamped list of SKY objects describing satellite configuration. If a device has not seen fixes, it will be reported with a mode field of zero. </p>
-<p> <code>Table 10. POLL object</code> </p>
-<table BORDER>
-<tr VALIGN=top>
-<td><code> Name </code></td>
-<td><code> Always? </code></td>
-<td><code> Type </code></td>
-<td><code> Description </code>
-</td>
-</tr>
-<tr VALIGN=top>
-<td> class </td>
-<td> Yes </td>
-<td> string </td>
-<td> Fixed: &quot;POLL&quot;
-</td>
-</tr>
-<tr VALIGN=top>
-<td> time </td>
-<td> Yes </td>
-<td> Numeric </td>
-<td> Timestamp in ISO 8601 format. May have a <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>fractional part of up to .001sec precision.
-</td>
-</tr>
-<tr VALIGN=top>
-<td> active </td>
-<td> Yes </td>
-<td> Numeric </td>
-<td> Count of active devices.
-</td>
-</tr>
-<tr VALIGN=top>
-<td> fixes </td>
-<td> Yes </td>
-<td> JSON array </td>
-<td> Comma-separated list of TPV objects.
-</td>
-</tr>
-<tr VALIGN=top>
-<td> skyviews </td>
-<td> Yes </td>
-<td> JSON array </td>
-<td> Comma-separated list of SKY objects.
-</td>
-</tr>
-</table>
-<p> Here&#8217;s an example of a POLL response: </p>
-<dl>
-<dd>
-<pre>{&quot;class&quot;:&quot;POLL&quot;,&quot;time&quot;:&quot;2010-06-04T10:31:00.289Z&quot;,&quot;active&quot;:1,
- &quot;tpv&quot;:[{&quot;class&quot;:&quot;TPV&quot;,&quot;tag&quot;:&quot;MID41&quot;,&quot;device&quot;:&quot;/dev/ttyUSB0&quot;,
- &quot;time&quot;:&quot;2010-09-08T13:33:06.095Z&quot;,
- &quot;ept&quot;:0.005,&quot;lat&quot;:40.035093060,
- &quot;lon&quot;:-75.519748733,&quot;track&quot;:99.4319,&quot;speed&quot;:0.123,&quot;mode&quot;:2}],
- &quot;sky&quot;:[{&quot;class&quot;:&quot;SKY&quot;,&quot;tag&quot;:&quot;MID41&quot;,&quot;device&quot;:&quot;/dev/ttyUSB0&quot;,
- &quot;time&quot;:1270517264.240,&quot;hdop&quot;:9.20,
- &quot;satellites&quot;:[{&quot;PRN&quot;:16,&quot;el&quot;:55,&quot;az&quot;:42,&quot;ss&quot;:36,&quot;used&quot;:true},
- {&quot;PRN&quot;:19,&quot;el&quot;:25,&quot;az&quot;:177,&quot;ss&quot;:0,&quot;used&quot;:false},
- {&quot;PRN&quot;:7,&quot;el&quot;:13,&quot;az&quot;:295,&quot;ss&quot;:0,&quot;used&quot;:false},
- {&quot;PRN&quot;:6,&quot;el&quot;:56,&quot;az&quot;:135,&quot;ss&quot;:32,&quot;used&quot;:true},
- {&quot;PRN&quot;:13,&quot;el&quot;:47,&quot;az&quot;:304,&quot;ss&quot;:0,&quot;used&quot;:false},
- {&quot;PRN&quot;:23,&quot;el&quot;:66,&quot;az&quot;:259,&quot;ss&quot;:0,&quot;used&quot;:false},
- {&quot;PRN&quot;:20,&quot;el&quot;:7,&quot;az&quot;:226,&quot;ss&quot;:0,&quot;used&quot;:false},
- {&quot;PRN&quot;:3,&quot;el&quot;:52,&quot;az&quot;:163,&quot;ss&quot;:32,&quot;used&quot;:true},
- {&quot;PRN&quot;:31,&quot;el&quot;:16,&quot;az&quot;:102,&quot;ss&quot;:0,&quot;used&quot;:false}
-]}]}</pre>
-</dd></dl>
-<dl>
-<dd> <code>Note</code> <br/>
- Client software should not assume the field inventory of the POLL response is fixed for all time. As gpsd collects and caches more data from more sensor types, those data are likely to find their way into this response. </dd>
-</dl>
-</dl>
-<p> PPS</p>
-<dl>
-<dd>This message is emitted each time the daemon sees a PPS (Pulse Per Second) strobe from a device. </dd>
-<p> A PPS object has the following elements: </p>
-<p> <code>Table 11. PPS object</code> </p>
-<table BORDER>
-<tr VALIGN=top>
-<td><code> Name </code></td>
-<td><code> Always? </code></td>
-<td><code> Type </code></td>
-<td><code> Description </code>
-</td>
-</tr>
-<tr VALIGN=top>
-<td> class </td>
-<td> Yes </td>
-<td> string </td>
-<td> Fixed: &quot;PPS&quot;
-</td>
-</tr>
-<tr VALIGN=top>
-<td> device </td>
-<td> Yes </td>
-<td> string </td>
-<td> Name of originating device
-</td>
-</tr>
-<tr VALIGN=top>
-<td> real_sec </td>
-<td> Yes </td>
-<td> numeric </td>
-<td> seconds from the realtime clock
-</td>
-</tr>
-<tr VALIGN=top>
-<td> real_nsec </td>
-<td> Yes </td>
-<td> numeric </td>
-<td> nanoseconds from the realtime clock
-</td>
-</tr>
-<tr VALIGN=top>
-<td> clock_sec </td>
-<td> Yes </td>
-<td> numeric </td>
-<td> seconds from the system clock
-</td>
-</tr>
-<tr VALIGN=top>
-<td> clock_nsec </td>
-<td> Yes </td>
-<td> numeric </td>
-<td> nanoseconds from the system clock
-</td>
-</tr>
-</table>
-<p> This message is emitted once per second to watchers of a device emitting PPS, and is intended to report the drift between the start of the GPS second and seconds as reported by the system clock (which may be NTP-corrected). </p>
-<p> The message contains second/microsecond pairs for two clocks; the realtime clock without NTP correction (the result of clock_gettime(CLOCK_REALTIME), but only to microsecond precision) and the ordinary system clock (which may be NTP corrected). </p>
-<p> There are various sources of error in the reported clock times. For PPS delivered via a real serial-line strobe, serial-interrupt latency plus processing time to the timer call should be bounded above by about 10 microseconds; USB-to-serial control-line emulation is known to add jitter of about 50 microseconds. (Both figures are for GPSD running in non-realtime mode on an x86 with a gigahertz clock and are estimates based on measured latency in other applications) </p>
-<p> Here&#8217;s an example: </p>
-<dl>
-<dd>
-<pre>{&quot;class&quot;:&quot;PPS&quot;,&quot;device&quot;:&quot;/dev/ttyUSB0&quot;,
- &quot;real_sec&quot;:1330212592, &quot;real_nsec&quot;:343182,
- &quot;clock_sec&quot;:1330212592,&quot;clock_nsec&quot;:343184}</pre>
-</dd></dl>
-</dl>
-<p> ?DEVICE</p>
-<dl>
-<dd>This command reports (when followed by &#8216;;&#8217;) the state of a device, or sets (when followed by &#8216;=&#8217; and a DEVICE object) device-specific control bits, notably the device&#8217;s speed and serial mode and the native-mode bit. The parameter-setting form will be rejected if more than one client is attached to the channel. </dd>
-<p> Pay attention to the response, because it is possible for this command to fail if the GPS does not support a speed-switching command or only supports some combinations of serial modes. In case of failure, the daemon and GPS will continue to communicate at the old speed. </p>
-<p> Use the parameter-setting form with caution. On USB and Bluetooth GPSes it is also possible for serial mode setting to fail either because the serial adaptor chip does not support non-8N1 modes or because the device firmware does not properly synchronize the serial adaptor chip with the UART on the GPS chipset when the speed changes. These failures can hang your device, possibly requiring a GPS power cycle or (in extreme cases) physically disconnecting the NVRAM backup battery. </p>
-<p> A DEVICE object has the following elements: </p>
-<p> <code>Table 12. CONFIGCHAN object</code> </p>
-<table BORDER>
-<tr VALIGN=top>
-<td><code> Name </code></td>
-<td><code> Always? </code></td>
-<td><code> Type </code></td>
-<td><code> Description </code>
-</td>
-</tr>
-<tr VALIGN=top>
-<td> class </td>
-<td> Yes </td>
-<td> string </td>
-<td> Fixed: &quot;DEVICE&quot;
-</td>
-</tr>
-<tr VALIGN=top>
-<td> path </td>
-<td> No </td>
-<td> string </td>
-<td> Name the device for which the control bits are <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>being reported, or for which they are to be applied. This
-<p>&nbsp;&nbsp;attribute may be omitted only when there is exactly one<br/>
-&nbsp;&nbsp;subscribed channel.
-</td>
-</tr>
-<tr VALIGN=top>
-<td> activated </td>
-<td> No </td>
-<td> string </td>
-<td> Time the device was activated as an ISO8601<br/>
-&nbsp;&nbsp;timestamp. If the device is inactive this attribute is<br/>
-&nbsp;&nbsp;absent.
-</td>
-</tr>
-<tr VALIGN=top>
-<td> flags </td>
-<td> No </td>
-<td> integer </td>
-<td> Bit vector of property flags. Currently defined flags are:<br/>
-&nbsp;&nbsp;describe packet types seen so far&nbsp;(GPS, RTCM2, RTCM3, <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>AIS). Won&#8217;t be reported if empty, e.g. before<br/>
- <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>gpsd has seen identifiable packets<br/>
- <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>from the device.</p>
-</td>
-</tr>
-<tr VALIGN=top>
-<td> driver </td>
-<td> No </td>
-<td> string </td>
-<td> GPSD&#8217;s name for the device driver type. Won&#8217;t be reported before <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>gpsd has seen identifiable packets<br/>
- <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>from the device.
-</td>
-</tr>
-<tr VALIGN=top>
-<td> subtype </td>
-<td> When the daemon sees a delayed response to a probe for <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>subtype or firmware-version information.
- </td>
-<td> string </td>
-<td> Whatever version information the device returned.
-</td>
-</tr>
-<tr VALIGN=top>
-<td> bps </td>
-<td> No </td>
-<td> integer </td>
-<td> Device speed in bits per second.
-</td>
-</tr>
-<tr VALIGN=top>
-<td> parity </td>
-<td> Yes </td>
-<td> string </td>
-<td> N, O or E for no parity, odd, or even.
-</td>
-</tr>
-<tr VALIGN=top>
-<td> stopbits </td>
-<td> Yes </td>
-<td> string </td>
-<td> Stop bits (1 or 2).
-</td>
-</tr>
-<tr VALIGN=top>
-<td> native </td>
-<td> No </td>
-<td> integer </td>
-<td> 0 means NMEA mode and 1 means <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>alternate mode (binary if it has one, for SiRF and Evermore chipsets<br/>
- <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>in particular). Attempting to set this mode on a non-GPS<br/>
- <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>device will yield an error.
-</td>
-</tr>
-<tr VALIGN=top>
-<td> cycle </td>
-<td> No </td>
-<td> real </td>
-<td> Device cycle time in seconds.
-</td>
-</tr>
-<tr VALIGN=top>
-<td> mincycle </td>
-<td> No </td>
-<td> real </td>
-<td> Device minimum cycle time in seconds. Reported from <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>?CONFIGDEV when (and only when) the rate is switchable. It is<br/>
- <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>read-only and not settable.
-</td>
-</tr>
-</table>
-<p> The serial parameters will be omitted in a response describing a TCP/IP source such as an Ntrip, DGPSIP, or AIS feed. </p>
-<p> The contents of the flags field should be interpreted as follows: </p>
-<p> <code>Table 13. Device flags</code> </p>
-<table BORDER>
-<tr VALIGN=top>
-<td><code> C #define </code></td>
-<td><code> Value </code></td>
-<td><code> Description </code>
-</td>
-</tr>
-<tr VALIGN=top>
-<td> SEEN_GPS </td>
-<td> 0x01 </td>
-<td> GPS data has been seen on this device
-</td>
-</tr>
-<tr VALIGN=top>
-<td> SEEN_RTCM2 </td>
-<td> 0x02 </td>
-<td> RTCM2 data has been seen on this device
-</td>
-</tr>
-<tr VALIGN=top>
-<td> SEEN_RTCM3 </td>
-<td> 0x04 </td>
-<td> RTCM3 data has been seen on this device
-</td>
-</tr>
-<tr VALIGN=top>
-<td> SEEN_AIS </td>
-<td> 0x08 </td>
-<td> AIS data has been seen on this device
-</td>
-</tr>
-</table>
-<p> When the C client library parses a response of this kind, it will assert the DEVICE_SET bit in the top-level set member. </p>
-<p> Here&#8217;s an example: </p>
-<dl>
-<dd>
-<pre>{&quot;class&quot;:&quot;DEVICE&quot;,&quot;bps&quot;:4800,&quot;parity&quot;:&quot;N&quot;,&quot;stopbits&quot;:1,&quot;native&quot;:0}</pre>
-</dd></dl>
-</dl>
-<p> When a client is in watcher mode, the daemon will ship it DEVICE notifications when a device is added to the pool or deactivated. </p>
-<p> When the C client library parses a response of this kind, it will assert the DEVICE_SET bit in the top-level set member. </p>
-<p> Here&#8217;s an example: </p>
-<dl>
-<dd>
-<pre>{&quot;class&quot;:&quot;DEVICE&quot;,&quot;path&quot;:&quot;/dev/pts1&quot;,&quot;activated&quot;:0}</pre>
-</dd></dl>
-<p> The daemon may ship an error object in response to a syntactically invalid command line or unknown command. It has the following elements: </p>
-<p> <code>Table 14. ERROR notification object</code> </p>
-<table BORDER>
-<tr VALIGN=top>
-<td><code> Name </code></td>
-<td><code> Always? </code></td>
-<td><code> Type </code></td>
-<td><code> Description </code>
-</td>
-</tr>
-<tr VALIGN=top>
-<td> class </td>
-<td> Yes </td>
-<td> string </td>
-<td> Fixed: &quot;ERROR&quot;
-</td>
-</tr>
-<tr VALIGN=top>
-<td> message </td>
-<td> Yes </td>
-<td> string </td>
-<td> Textual error message
-</td>
-</tr>
-</table>
-<p> Here&#8217;s an example: </p>
-<dl>
-<dd>
-<pre>{&quot;class&quot;:&quot;ERROR&quot;,&quot;message&quot;:&quot;Unrecognized request '?FOO'&quot;}</pre>
-</dd></dl>
-<p> When the C client library parses a response of this kind, it will assert the ERR_SET bit in the top-level set member.</p>
-<h2>Rtcm2</h2>
-<p>RTCM-104 is a family of serial protocols used for broadcasting pseudorange corrections from differential-GPS reference stations. Many GPS receivers can accept these corrections to improve their reporting accuracy. </p>
-<p> RTCM-104 comes in two major and incompatible flavors, 2.x and 3.x. Each major flavor has minor (compatible) revisions. </p>
-<p> The applicable standard for RTCM Version 2.x is RTCM Recommended Standards for Differential NAVSTAR GPS Service RTCM Paper 194-93/SC 104-STD. For RTCM 3.1 it is RTCM Paper 177-2006-SC104-STD. Ordering instructions for both standards are accessible from the website of the m[blue]<code>Radio Technical Commission for Maritime Services</code>m[][1] under &quot;Publications&quot;.</p>
-<h3>Rtcm Wire Transmissions</h3>
-<p>Differential-GPS correction stations consist of a GPS reference receiver coupled to a low frequency (LF) transmitter. The GPS reference receiver is a survey-grade GPS that does GPS carrier tracking and can work out its own position to a few millimeters. It generates range and range-rate corrections and encodes them into RTCM104. It ships the RTCM104 to the LF transmitter over serial rs-232 signal at 100 baud or 200 baud depending on the requirements of the transmitter. </p>
-<p> The LF transmitter broadcasts the approximately 300khz radio signal that differential-GPS radio receivers pick up. Transmitters that are meant to have a higher range will need to transmit at the slower rate. The higher the data rate the harder it will be for the remote radio receiver to receive with a good signal-to-noise ration. (Higher data rate signals can&#8217;t be averaged over as long a time frame, hence they appear noisier.)</p>
-<h3>Rtcm Wire Formats</h3>
-<p>An RTCM 2.x message consists of a sequence of up to 33 30-bit words. The 24 most significant bits of each word are data and the six least significant bits are parity. The parity algorithm used is the same ISGPS-2000 as that used on GPS satellite downlinks. Each RTCM 2.x message consists of two header words followed by zero or more data words, depending upon message type. </p>
-<p> An RTCM 3.x message begins with a fixed leader byte 0xD3. That is followed by six bits of version information and 10 bits of payload length information. Following that is the payload; following the payload is a 3-byte checksum of the payload using the Qualcomm CRC-24Q algorithm.</p>
-<h3>Rtcm2 Json Format</h3>
-<p>Each RTCM2 message is dumped as a single JSON object per message, with the message fields as attributes of that object. Arrays of satellite, station, and constellation statistics become arrays of JSON sub-objects. Each sentence will normally also have a &quot;device&quot; field containing the pathname of the originating device. </p>
-<p> All attributes other than the device field are mandatory. Header attributes are emitted before others. </p>
-<p>  <code>Header portion</code></p>
-<dl>
-<dd><code>Table 15. SKY object</code> </dd>
-<table BORDER>
-<tr VALIGN=top>
-<td><code> Name </code></td>
-<td><code> Type </code></td>
-<td><code> 
-<p> Description </code>
-</td>
-</tr>
-<tr VALIGN=top>
-<td> class </td>
-<td> string </td>
-<td>
-<p> Fixed: &quot;RTCM2&quot;.
-</td>
-</tr>
-<tr VALIGN=top>
-<td> type </td>
-<td> integer </td>
-<td>
-<p> Message type (1-9).
-</td>
-</tr>
-<tr VALIGN=top>
-<td> station_id </td>
-<td> integer </td>
-<td>
-<p> The id of the GPS reference receiver. The LF transmitters also have (different) id numbers.
-</td>
-</tr>
-<tr VALIGN=top>
-<td> zcount </td>
-<td> real </td>
-<td>
-<p> The reference time of the corrections in the message in seconds within the current hour. Note that it is in GPS time, which is some seconds ahead of UTC (see the U.S. Naval Observatory&#8217;s m[blue]<code>table of leap second corrections</code>m[][2]).
-</td>
-</tr>
-<tr VALIGN=top>
-<td> seqnum </td>
-<td> integer </td>
-<td>
-<p> Sequence number. Only 3 bits wide, wraps after 7.
-</td>
-</tr>
-<tr VALIGN=top>
-<td> length </td>
-<td> integer </td>
-<td>
-<p> The number of words after the header that comprise the message.
-</td>
-</tr>
-<tr VALIGN=top>
-<td> station_health </td>
-<td> integer </td>
-<td>
-<p> Station transmission status. Indicates the health of the beacon as a reference source. Any nonzero value means the satellite is probably transmitting bad data and should not be used in a fix. 6 means the transmission is unmonitored. 7 means the station is not working properly. Other values are defined by the beacon operator.
-</td>
-</tr>
-</table>
-<p>  </p>
-<p> &lt;message type&gt; is one of </p>
-<p> 1</p>
-<dl>
-<dd>full corrections &#8211; one message containing corrections for all GPS satellites in view. This is not common.</dd></dl>
-<p> 3</p>
-<dl>
-<dd>reference station parameters &#8211; the position of the reference station GPS antenna.</dd></dl>
-<p> 4</p>
-<dl>
-<dd>datum &#8212; the datum to which the DGPS data is referred.</dd></dl>
-<p> 5</p>
-<dl>
-<dd>constellation health &#8212; information about the satellites the beacon can see.</dd></dl>
-<p> 6</p>
-<dl>
-<dd>null message &#8212; just a filler.</dd></dl>
-<p> 7</p>
-<dl>
-<dd>radio beacon almanac &#8212; information about this or other beacons.</dd></dl>
-<p> 9</p>
-<dl>
-<dd>subset corrections &#8212; a message containing corrections for only a subset of the GPS satellites in view.</dd></dl>
-<p> 16</p>
-<dl>
-<dd>special message &#8212; a text message from the beacon operator.</dd></dl>
-<p> 31</p>
-<dl>
-<dd>GLONASS subset corrections &#8212; a message containing corrections for a set of the GLONASS satellites in view.</dd></dl>
-</dl>
-<p>  <code>Type 1 and 9: Correction data</code></p>
-<dl>
-<dd>One or more satellite objects follow the header for type 1 or type 9 messages. Here is the format: </dd>
-<p> <code>Table 16. Satellite object</code> </p>
-<table BORDER>
-<tr VALIGN=top>
-<td><code> Name </code></td>
-<td><code> Type </code></td>
-<td><code> 
-<p> Description </code>
-</td>
-</tr>
-<tr VALIGN=top>
-<td> ident </td>
-<td> integer </td>
-<td>
-<p> The PRN number of the satellite for which this is correction data.
-</td>
-</tr>
-<tr VALIGN=top>
-<td> udre </td>
-<td> integer </td>
-<td>
-<p> User Differential Range Error (0-3). See the table following for values.
-</td>
-</tr>
-<tr VALIGN=top>
-<td> iod </td>
-<td> integer </td>
-<td>
-<p> Issue Of Data, matching the IOD for the current ephemeris of this satellite, as transmitted by the satellite. The IOD is a unique tag that identifies the ephemeris; the GPS using the DGPS correction and the DGPS generating the data must use the same orbital positions for the satellite.
-</td>
-</tr>
-<tr VALIGN=top>
-<td> prc </td>
-<td> real </td>
-<td>
-<p> The pseudorange error in meters for this satellite as measured by the beacon reference receiver at the epoch indicated by the z_count in the parent record.
-</td>
-</tr>
-<tr VALIGN=top>
-<td> rrc </td>
-<td> real </td>
-<td>
-<p> The rate of change of pseudorange error in meters/sec for this satellite as measured by the beacon reference receiver at the epoch indicated by the z_count field in the parent record. This is used to calculate pseudorange errors at other epochs, if required by the GPS receiver.
-</td>
-</tr>
-</table>
-<p>  </p>
-<p> User Differential Range Error values are as follows: </p>
-<p> <code>Table 17. UDRE values</code> </p>
-<table BORDER>
-<tr VALIGN=top>
-<td> 0 </td>
-<td> 1-sigma error<tt>&nbsp;&nbsp;&nbsp;</tt>&lt;= 1m</p>
-</td>
-</tr>
-<tr VALIGN=top>
-<td> 1 </td>
-<td> 1-sigma error<tt>&nbsp;&nbsp;&nbsp;</tt>&lt;= 4m</p>
-</td>
-</tr>
-<tr VALIGN=top>
-<td> 2 </td>
-<td> 1-sigma error<tt>&nbsp;&nbsp;&nbsp;</tt>&lt;= 8m</p>
-</td>
-</tr>
-<tr VALIGN=top>
-<td> 3 </td>
-<td> 1-sigma error<tt>&nbsp;&nbsp;&nbsp;</tt>&gt; 8m</p>
-</td>
-</tr>
-</table>
-<p>  </p>
-<p> Here&#8217;s an example: </p>
-<dl>
 
-<pre>{&quot;class&quot;:&quot;RTCM2&quot;,&quot;type&quot;:1,
- &quot;station_id&quot;:688,&quot;zcount&quot;:843.0,&quot;seqnum&quot;:5,&quot;length&quot;:19,&quot;station_health&quot;:6,
- &quot;satellites&quot;:[
- {&quot;ident&quot;:10,&quot;udre&quot;:0,&quot;iod&quot;:46,&quot;prc&quot;:-2.400,&quot;rrc&quot;:0.000},
- {&quot;ident&quot;:13,&quot;udre&quot;:0,&quot;iod&quot;:94,&quot;prc&quot;:-4.420,&quot;rrc&quot;:0.000},
- {&quot;ident&quot;:7,&quot;udre&quot;:0,&quot;iod&quot;:22,&quot;prc&quot;:-5.160,&quot;rrc&quot;:0.002},
- {&quot;ident&quot;:2,&quot;udre&quot;:0,&quot;iod&quot;:34,&quot;prc&quot;:-6.480,&quot;rrc&quot;:0.000},
- {&quot;ident&quot;:4,&quot;udre&quot;:0,&quot;iod&quot;:47,&quot;prc&quot;:-8.860,&quot;rrc&quot;:0.000},
- {&quot;ident&quot;:8,&quot;udre&quot;:0,&quot;iod&quot;:76,&quot;prc&quot;:-7.980,&quot;rrc&quot;:0.002},
- {&quot;ident&quot;:5,&quot;udre&quot;:0,&quot;iod&quot;:99,&quot;prc&quot;:-8.260,&quot;rrc&quot;:0.002},
- {&quot;ident&quot;:23,&quot;udre&quot;:0,&quot;iod&quot;:81,&quot;prc&quot;:-8.060,&quot;rrc&quot;:0.000},
- {&quot;ident&quot;:16,&quot;udre&quot;:0,&quot;iod&quot;:70,&quot;prc&quot;:-11.740,&quot;rrc&quot;:0.000},
- {&quot;ident&quot;:30,&quot;udre&quot;:0,&quot;iod&quot;:4,&quot;prc&quot;:-18.960,&quot;rrc&quot;:-0.006},
- {&quot;ident&quot;:29,&quot;udre&quot;:0,&quot;iod&quot;:101,&quot;prc&quot;:-24.960,&quot;rrc&quot;:-0.002}
-]}</pre>
-</dl>
-</dl>
-<p>  <code>Type 3: Reference Station Parameters</code></p>
-<dl>
-<dd>Here are the payload members of a type 3 (Reference Station Parameters) message: </dd>
-<p> <code>Table 18. Reference Station Parameters</code> </p>
-<table BORDER>
-<tr VALIGN=top>
-<td><code> Name </code></td>
-<td><code> Type </code></td>
-<td><code> 
-<p> Description </code>
-</td>
-</tr>
-<tr VALIGN=top>
-<td> x </td>
-<td> real </td>
-<td>
-<p> ECEF X coordinate.
-</td>
-</tr>
-<tr VALIGN=top>
-<td> y </td>
-<td> real </td>
-<td>
-<p> ECEF Y coordinate.
-</td>
-</tr>
-<tr VALIGN=top>
-<td> z </td>
-<td> real </td>
-<td>
-<p> ECEF Z coordinate.
-</td>
-</tr>
+<p>When the C client library parses a response of this kind, it will <br/> assert validity bits in the top-level set member for each field received; see gps.h for bitmask names and values.</p>
+<p>Invalid or unknown floating-point values will be set to NAN. Always check floating point values with isfinite() before use. isnan() is not sufficient.</p>
+<p>Here’s an example TPV sentence:</p>
+ <pre>{&quot;class&quot;:&quot;TPV&quot;,&quot;device&quot;:&quot;/dev/pts/1&quot;,
+    &quot;time&quot;:&quot;2005-06-08T10:34:48.283Z&quot;,&quot;ept&quot;:0.005,
+    &quot;lat&quot;:46.498293369,&quot;lon&quot;:7.567411672,&quot;alt&quot;:1343.127,
+    &quot;eph&quot;:36.000,&quot;epv&quot;:32.321,
+    &quot;track&quot;:10.3788,&quot;speed&quot;:0.091,&quot;climb&quot;:-0.085,&quot;mode&quot;:3}</pre> <h3>SKY</h3>
+<p>A SKY object reports a sky view of the GPS satellite positions. If there is no GPS device available, or no skyview has been reported yet, only the &quot;class&quot; field will reliably be present.</p>
+<p><b>Table 2. SKY object</b></p>
+<table border="1" style="border-style: solid;"> <tr> <td style="vertical-align: top;"><b>Name</b></td> <td style="vertical-align: top;"><b>Always?</b></td> <td style="vertical-align: top;"><b>Type</b></td> <td style="vertical-align: top;"><b>Description</b></td> </tr> <tr> <td style="vertical-align: top;">class</td> <td style="vertical-align: top;">Yes</td> <td style="vertical-align: top;">string</td> <td style="vertical-align: top;">Fixed: &quot;SKY&quot;</td> </tr> <tr> <td style="vertical-align: top;">device</td> <td style="vertical-align: top;">No</td> <td style="vertical-align: top;">string</td> <td style="vertical-align: top;">Name of originating device</td> </tr> <tr> <td style="vertical-align: top;">nSat</td> <td style="vertical-align: top;">No</td> <td style="vertical-align: top;">numeric</td> <td style="vertical-align: top;">Number of satellite objects in &quot;satellites&quot; array.</td> </tr> <tr> <td style="vertical-align: top;">gdop</td> <td style="vertical-align: top;">No</td> <td style="vertical-align: top;">numeric</td> <td style="vertical-align: top;">Geometric (hyperspherical) dilution of precision, a combination of PDOP and TDOP. A dimensionless factor which should be multiplied by a base UERE to get an error estimate.</td> </tr> <tr> <td style="vertical-align: top;">hdop</td> <td style="vertical-align: top;">No</td> <td style="vertical-align: top;">numeric</td> <td style="vertical-align: top;">Horizontal dilution of precision, a dimensionless factor which should be multiplied by a base UERE to get a circular error estimate.</td> </tr> <tr> <td style="vertical-align: top;">pdop</td> <td style="vertical-align: top;">No</td> <td style="vertical-align: top;">numeric</td> <td style="vertical-align: top;">Position (spherical/3D) dilution of precision, a dimensionless factor which should be multiplied by a base UERE to get an error estimate.</td> </tr> <tr> <td style="vertical-align: top;">pr</td> <td style="vertical-align: top;">No</td> <td style="vertical-align: top;">numeric</td> <td style="vertical-align: top;">Pseudorange, in meters.</td> </tr> <tr> <td style="vertical-align: top;">prRate</td> <td style="vertical-align: top;">No</td> <td style="vertical-align: top;">numeric</td> <td style="vertical-align: top;">Pseudorange Rate of Change, in meters / second.</td> </tr> <tr> <td style="vertical-align: top;">prRes</td> <td style="vertical-align: top;">No</td> <td style="vertical-align: top;">numeric</td> <td style="vertical-align: top;">Pseudorange residue, in meters.</td> </tr> <tr> <td style="vertical-align: top;">qual</td> <td style="vertical-align: top;">No</td> <td style="vertical-align: top;">numeric</td> <td style="vertical-align: top;">Quality Indicator 0=no signal 1=searching signal 2=signal acquired 3=signal detected but unusable 4=code locked and time synchronized 5, 6, 7=code and carrier locked and time synchronized</td> </tr> <tr> <td style="vertical-align: top;">satellites</td> <td style="vertical-align: top;">No</td> <td style="vertical-align: top;">list</td> <td style="vertical-align: top;">List of satellite objects in skyview</td> </tr> <tr> <td style="vertical-align: top;">tdop</td> <td style="vertical-align: top;">No</td> <td style="vertical-align: top;">numeric</td> <td style="vertical-align: top;">Time dilution of precision, a dimensionless factor which should be multiplied by a base UERE to get an error estimate.</td> </tr> <tr> <td style="vertical-align: top;">time</td> <td style="vertical-align: top;">No</td> <td style="vertical-align: top;">string</td> <td style="vertical-align: top;">Time/date stamp in ISO8601 format, UTC. May have a fractional part of up to .001sec precision.</td> </tr> <tr> <td style="vertical-align: top;">uSat</td> <td style="vertical-align: top;">No</td> <td style="vertical-align: top;">numeric</td> <td style="vertical-align: top;">Number of satellites used in navigation solution.</td> </tr> <tr> <td style="vertical-align: top;">vdop</td> <td style="vertical-align: top;">No</td> <td style="vertical-align: top;">numeric</td> <td style="vertical-align: top;">Vertical (altitude) dilution of precision, a dimensionless factor which should be multiplied by a base UERE to get an error estimate.</td> </tr> <tr> <td style="vertical-align: top;">xdop</td> <td style="vertical-align: top;">No</td> <td style="vertical-align: top;">numeric</td> <td style="vertical-align: top;">Longitudinal dilution of precision, a dimensionless factor which should be multiplied by a base UERE to get an error estimate. A.k.a. Northing DOP.</td> </tr> <tr> <td style="vertical-align: top;">ydop</td> <td style="vertical-align: top;">No</td> <td style="vertical-align: top;">numeric</td> <td style="vertical-align: top;">Latitudinal dilution of precision, a dimensionless factor which should be multiplied by a base UERE to get an error estimate. A.k.a. Easting DOP.</td> </tr>
 </table>
-<p>  </p>
-<p> The coordinates are the position of the station, in meters to two decimal places, in Earth Centred Earth Fixed coordinates. These are usually referred to the WGS84 reference frame, but may be referred to NAD83 in the US (essentially identical to WGS84 for all except geodesists), or to some other reference frame in other parts of the world. </p>
-<p> An invalid reference message is represented by a type 3 header without payload fields. </p>
-<p> Here&#8217;s an example: </p>
-<dl>
 
-<pre>{&quot;class&quot;:&quot;RTCM2&quot;,&quot;type&quot;:3,
- &quot;station_id&quot;:652,&quot;zcount&quot;:1657.2,&quot;seqnum&quot;:2,&quot;length&quot;:4,&quot;station_health&quot;:6,
- &quot;x&quot;:3878620.92,&quot;y&quot;:670281.40,&quot;z&quot;:5002093.59
-}</pre>
-</dl>
-</dl>
-<p>  <code>Type 4: Datum</code></p>
-<dl>
-<dd>Here are the payload members of a type 4 (Datum) message: </dd>
-<p> <code>Table 19. Datum</code> </p>
-<table BORDER>
-<tr VALIGN=top>
-<td><code> Name </code></td>
-<td><code> Type </code></td>
-<td><code> 
-<p> Description </code>
-</td>
-</tr>
-<tr VALIGN=top>
-<td> dgnss_type </td>
-<td> string </td>
-<td>
-<p> Either &quot;GPS&quot;, &quot;GLONASS&quot;, &quot;GALILEO&quot;, or &quot;UNKNOWN&quot;.
-</td>
-</tr>
-<tr VALIGN=top>
-<td> dat </td>
-<td> integer </td>
-<td>
-<p> 0 or 1 and indicates the sense of the offset shift given by dx, dy, dz. dat = 0 means that the station coordinates (in the reference message) are referred to a local datum and that adding dx, dy, dz to that position will render it in GNSS coordinates (WGS84 for GPS). If dat = 1 then the ref station position is in GNSS coordinates and adding dx, dy, dz will give it referred to the local datum.
-</td>
-</tr>
-<tr VALIGN=top>
-<td> datum_name </td>
-<td> string </td>
-<td>
-<p> A standard name for the datum.
-</td>
-</tr>
-<tr VALIGN=top>
-<td> dx </td>
-<td> real </td>
-<td>
-<p> X offset.
-</td>
-</tr>
-<tr VALIGN=top>
-<td> dy </td>
-<td> real </td>
-<td>
-<p> Y offset.
-</td>
-</tr>
-<tr VALIGN=top>
-<td> dz </td>
-<td> real </td>
-<td>
-<p> Z offset.
-</td>
-</tr>
+<p>Many devices compute dilution of precision factors but do not include <br/> them in their reports. Many that do report DOPs report only HDOP, two-dimensional circular error. <b>gpsd</b> always passes through whatever the device reports, then attempts to fill in other DOPs by calculating the appropriate determinants in a covariance matrix based on the satellite view. DOPs may be missing if some of these determinants are singular. It can even happen that the device reports an error estimate in meters when the corresponding DOP is unavailable; some devices use more sophisticated error modeling than the covariance calculation.</p>
+<p>The satellite list objects have the following elements:</p>
+<p><b>Table 3. Satellite object</b></p>
+<table border="1" style="border-style: solid;"> <tr> <td style="vertical-align: top;"><b>Name</b></td> <td style="vertical-align: top;"><b>Always?</b></td> <td style="vertical-align: top;"><b>Type</b></td> <td style="vertical-align: top;"><b>Description</b></td> </tr> <tr> <td style="vertical-align: top;">PRN</td> <td style="vertical-align: top;">Yes</td> <td style="vertical-align: top;">numeric</td> <td style="vertical-align: top;">PRN ID of the satellite. See &quot;PRN, GNSS ID, SV ID, AND SIG ID&quot;</td> </tr> <tr> <td style="vertical-align: top;">az</td> <td style="vertical-align: top;">No</td> <td style="vertical-align: top;">numeric</td> <td style="vertical-align: top;">Azimuth, degrees from true north.</td> </tr> <tr> <td style="vertical-align: top;">el</td> <td style="vertical-align: top;">No</td> <td style="vertical-align: top;">numeric</td> <td style="vertical-align: top;">Elevation in degrees.</td> </tr> <tr> <td style="vertical-align: top;">freqid</td> <td style="vertical-align: top;">No</td> <td style="vertical-align: top;">numeric</td> <td style="vertical-align: top;">For GLONASS satellites only: the frequency ID of the signal. As defined by u-blox, range 0 to 13. The freqid is the frequency slot plus 7.</td> </tr> <tr> <td style="vertical-align: top;">gnssid</td> <td style="vertical-align: top;">No</td> <td style="vertical-align: top;">numeric</td> <td style="vertical-align: top;">The GNSS ID. See &quot;PRN, GNSS ID, SV ID, AND SIG ID&quot;</td> </tr> <tr> <td style="vertical-align: top;">health</td> <td style="vertical-align: top;">No</td> <td style="vertical-align: top;">numeric</td> <td style="vertical-align: top;">The health of this satellite. 0 is unknown, 1 is OK, and 2 is unhealthy.</td> </tr> <tr> <td style="vertical-align: top;">ss</td> <td style="vertical-align: top;">No</td> <td style="vertical-align: top;">numeric</td> <td style="vertical-align: top;">Signal to Noise ratio in dBHz.</td> </tr> <tr> <td style="vertical-align: top;">sigid</td> <td style="vertical-align: top;">No</td> <td style="vertical-align: top;">numeric</td> <td style="vertical-align: top;">The signal ID of this signal. See &quot;PRN, GNSS ID, SV ID, AND SIG ID&quot; u-blox, not NMEA. See u-blox doc for details.</td> </tr> <tr> <td style="vertical-align: top;">svid</td> <td style="vertical-align: top;">No</td> <td style="vertical-align: top;">numeric</td> <td style="vertical-align: top;">The satellite ID (PRN) within its constellation. See &quot;&lt;&lt;PRNs&gt;&quot;</td> </tr> <tr> <td style="vertical-align: top;">used</td> <td style="vertical-align: top;">Yes</td> <td style="vertical-align: top;">boolean</td> <td style="vertical-align: top;">Used in current solution? (SBAS/WAAS/EGNOS satellites may be flagged used if the solution has corrections from them, but not all drivers make this information available.)</td> </tr>
 </table>
-<p>  </p>
-<p> &lt;dx&gt; &lt;dy&gt; &lt;dz&gt; are offsets to convert from local datum to GNSS datum or vice versa. These fields are optional. </p>
-<p> An invalid datum message is represented by a type 4 header without payload fields.</dl>
-<p>  <code>Type 5: Constellation Health</code></p>
-<dl>
-<dd>One or more of these follow the header for type 5 messages &#8212; one for each satellite. </dd>
-<p> Here is the format: </p>
-<p> <code>Table 20. Constellation health</code> </p>
-<table BORDER>
-<tr VALIGN=top>
-<td><code> Name </code></td>
-<td><code> Type </code></td>
-<td><code> 
-<p> Description </code>
-</td>
-</tr>
-<tr VALIGN=top>
-<td> ident </td>
-<td> integer </td>
-<td>
-<p> The PRN number of the satellite.
-</td>
-</tr>
-<tr VALIGN=top>
-<td> iodl </td>
-<td> bool </td>
-<td>
-<p> True indicates that this information relates to the satellite information in an accompanying type 1 or type 9 message.
-</td>
-</tr>
-<tr VALIGN=top>
-<td> health </td>
-<td> integer </td>
-<td> 0 indicates that the satellite is healthy. Any other value <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt>indicates a problem (coding is not known)..PP</p>
-</td>
-</tr>
-<tr VALIGN=top>
-<td> snr </td>
-<td> integer </td>
-<td>
-<p> The carrier/noise ratio of the received signal in the range 25 to 55 dB(Hz).
-</td>
-</tr>
-<tr VALIGN=top>
-<td> health_en </td>
-<td> bool </td>
-<td>
-<p> If set to True it indicates that the satellite is healthy even if the satellite navigation data says it is unhealthy.
-</td>
-</tr>
-<tr VALIGN=top>
-<td> new_data </td>
-<td> bool </td>
-<td> True indicates that the IOD for this satellite will<br/>
-&nbsp;&nbsp;soon be updated in type 1 or 9 messages..PP
-</td>
-</tr>
-<tr VALIGN=top>
-<td> los_warning </td>
-<td> bool </td>
-<td>
-<p> Line-of-sight warning. True indicates that the satellite will shortly go unhealthy.
-</td>
-</tr>
-<tr VALIGN=top>
-<td> tou </td>
-<td> integer </td>
-<td>
-<p> Healthy time remaining in seconds.
-</td>
-</tr>
-</table>
-<p>  </p>
-</dl>
-<p>  <code>Type 6: Null</code></p>
-<dl>
-<dd>This just indicates a null message. There are no payload fields.</dd></dl>
-<p>  <code>Unknown message</code></p>
-<dl>
-<dd>This format is used to dump message words in hexadecimal when the message type field doesn&#8217;t match any of the known ones. </dd>
-<p> Here is the format: </p>
-<p> <code>Table 21. Unknown Message</code> </p>
-<table BORDER>
-<tr VALIGN=top>
-<td><code> Name </code></td>
-<td><code> Type </code></td>
-<td><code> 
-<p> Description </code>
-</td>
-</tr>
-<tr VALIGN=top>
-<td> data </td>
-<td> list </td>
-<td>
-<p> A list of strings.
-</td>
-</tr>
-</table>
-<p>  </p>
-<p> Each string in the array is a hex literal representing 30 bits of information, after parity checks and inversion. The high two bits should be ignored.</dl>
-<p>  <code>Type 7: Radio Beacon Almanac</code></p>
-<dl>
-<dd>Here is the format: </dd>
-<p> <code>Table 22. Contellation health</code> </p>
-<table BORDER>
-<tr VALIGN=top>
-<td><code> Name </code></td>
-<td><code> Type </code></td>
-<td><code> 
-<p> Description </code>
-</td>
-</tr>
-<tr VALIGN=top>
-<td> lat </td>
-<td> real </td>
-<td>
-<p> Latitude in degrees, of the LF transmitter antenna for the station for which this is an almanac. North is positive.
-</td>
-</tr>
-<tr VALIGN=top>
-<td> lon </td>
-<td> real </td>
-<td>
-<p> Longitude in degrees, of the LF transmitter antenna for the station for which this is an almanac. East is positive.
-</td>
-</tr>
-<tr VALIGN=top>
-<td> range </td>
-<td> integer </td>
-<td> Published range of the station in km..PP
-</td>
-</tr>
-<tr VALIGN=top>
-<td> frequency </td>
-<td> real </td>
-<td>
-<p> Station broadcast frequency in kHz.
-</td>
-</tr>
-<tr VALIGN=top>
-<td> health </td>
-<td> integer </td>
-<td>
-<p> &lt;health&gt; is the health of the station for which this is an almanac. If it is non-zero, the station is issuing suspect data and should not be used for fixes. The ITU and RTCM104 standards differ about the mode detailed interpretation of the &lt;health&gt; field and even about its bit width.
-</td>
-</tr>
-<tr VALIGN=top>
-<td> station_id </td>
-<td> integer </td>
-<td>
-<p> The id of the transmitter. This is not the same as the reference id in the header, the latter being the id of the reference receiver.
-</td>
-</tr>
-<tr VALIGN=top>
-<td> bitrate </td>
-<td> integer </td>
-<td>
-<p> The transmitted bitrate.
-</td>
-</tr>
-</table>
-<p>  </p>
-<p> Here&#8217;s an example: </p>
-<dl>
 
-<pre>{&quot;class&quot;:&quot;RTCM2&quot;,&quot;type&quot;:9,&quot;station_id&quot;:268,&quot;zcount&quot;:252.6,
- &quot;seqnum&quot;:4,&quot;length&quot;:5,&quot;station_health&quot;:0,
- &quot;satellites&quot;:[
- {&quot;ident&quot;:13,&quot;udre&quot;:0,&quot;iod&quot;:3,&quot;prc&quot;:-25.940,&quot;rrc&quot;:0.066},
- {&quot;ident&quot;:2,&quot;udre&quot;:0,&quot;iod&quot;:73,&quot;prc&quot;:0.920,&quot;rrc&quot;:-0.080},
- {&quot;ident&quot;:8,&quot;udre&quot;:0,&quot;iod&quot;:22,&quot;prc&quot;:23.820,&quot;rrc&quot;:0.014}
-]}</pre>
-</dl>
-</dl>
-<p>  <code>Type 13: GPS Time of Week</code></p>
-<dl>
-<dd>Here are the payload members of a type 13 (Groumf Tramitter Parameters) message: </dd>
-<p> <code>Table 23. Grund Transmitter Parameters</code> </p>
-<table BORDER>
-<tr VALIGN=top>
-<td><code> Name </code></td>
-<td><code> Type </code></td>
-<td><code> 
-<p> Description </code>
-</td>
-</tr>
-<tr VALIGN=top>
-<td> status </td>
-<td> bool </td>
-<td>
-<p> If True, signals user to expect a type 16 explanatory message associated with this station. Probably indicates some sort of unusual event.
-</td>
-</tr>
-<tr VALIGN=top>
-<td> rangeflag </td>
-<td> bool </td>
-<td>
-<p> If True, indicates that the estimated range is different from that found in the Type 7 message (which contains the beacon&#8217;s listed range). Generally indicates a range reduction due to causes such as poor ionospheric conditions or reduced transmission power.
-</td>
-</tr>
-<tr VALIGN=top>
-<td> lat </td>
-<td> real </td>
-<td>
-<p> Degrees latitude, signed. Positive is N, negative is S.
-</td>
-</tr>
-<tr VALIGN=top>
-<td> lon </td>
-<td> real </td>
-<td>
-<p> Degrees longitude, signed. Positive is E, negative is W.
-</td>
-</tr>
-<tr VALIGN=top>
-<td> range </td>
-<td> integer </td>
-<td>
-<p> Transmission range in km (1-1024).
-</td>
-</tr>
+<p>Note that satellite objects do not have a &quot;class&quot; field, as they are <br/> never shipped outside of a SKY object.</p>
+<p>When the C client library parses a SKY response, it will assert the SATELLITE_SET bit in the top-level set member.</p>
+<p>Here’s an example:</p>
+ <pre>{&quot;class&quot;:&quot;SKY&quot;,&quot;device&quot;:&quot;/dev/pts/1&quot;,
+    &quot;time&quot;:&quot;2005-07-08T11:28:07.114Z&quot;,
+    &quot;xdop&quot;:1.55,&quot;hdop&quot;:1.24,&quot;pdop&quot;:1.99,
+    &quot;satellites&quot;:[
+        {&quot;PRN&quot;:23,&quot;el&quot;:6,&quot;az&quot;:84,&quot;ss&quot;:0,&quot;used&quot;:false},
+        {&quot;PRN&quot;:28,&quot;el&quot;:7,&quot;az&quot;:160,&quot;ss&quot;:0,&quot;used&quot;:false},
+        {&quot;PRN&quot;:8,&quot;el&quot;:66,&quot;az&quot;:189,&quot;ss&quot;:44,&quot;used&quot;:true},
+        {&quot;PRN&quot;:29,&quot;el&quot;:13,&quot;az&quot;:273,&quot;ss&quot;:0,&quot;used&quot;:false},
+        {&quot;PRN&quot;:10,&quot;el&quot;:51,&quot;az&quot;:304,&quot;ss&quot;:29,&quot;used&quot;:true},
+        {&quot;PRN&quot;:4,&quot;el&quot;:15,&quot;az&quot;:199,&quot;ss&quot;:36,&quot;used&quot;:true},
+        {&quot;PRN&quot;:2,&quot;el&quot;:34,&quot;az&quot;:241,&quot;ss&quot;:43,&quot;used&quot;:true},
+        {&quot;PRN&quot;:27,&quot;el&quot;:71,&quot;az&quot;:76,&quot;ss&quot;:43,&quot;used&quot;:true}]}</pre> <h3>GST</h3>
+<p>A GST object is a pseudorange noise report.</p>
+<p><b>Table 4. GST object</b></p>
+<table border="1" style="border-style: solid;"> <tr> <td style="vertical-align: top;"><b>Name</b></td> <td style="vertical-align: top;"><b>Always?</b></td> <td style="vertical-align: top;"><b>Type</b></td> <td style="vertical-align: top;"><b>Description</b></td> </tr> <tr> <td style="vertical-align: top;">class</td> <td style="vertical-align: top;">Yes</td> <td style="vertical-align: top;">string</td> <td style="vertical-align: top;">Fixed: &quot;GST&quot;</td> </tr> <tr> <td style="vertical-align: top;">device</td> <td style="vertical-align: top;">No</td> <td style="vertical-align: top;">string</td> <td style="vertical-align: top;">Name of originating device</td> </tr> <tr> <td style="vertical-align: top;">time</td> <td style="vertical-align: top;">No</td> <td style="vertical-align: top;">string</td> <td style="vertical-align: top;">Time/date stamp in ISO8601 format, UTC. May have a fractional part of up to .001sec precision.</td> </tr> <tr> <td style="vertical-align: top;">rms</td> <td style="vertical-align: top;">No</td> <td style="vertical-align: top;">numeric</td> <td style="vertical-align: top;">Value of the standard deviation of the range inputs to the navigation process (range inputs include pseudoranges and DGPS corrections).</td> </tr> <tr> <td style="vertical-align: top;">major</td> <td style="vertical-align: top;">No</td> <td style="vertical-align: top;">numeric</td> <td style="vertical-align: top;">Standard deviation of semi-major axis of error ellipse, in meters.</td> </tr> <tr> <td style="vertical-align: top;">minor</td> <td style="vertical-align: top;">No</td> <td style="vertical-align: top;">numeric</td> <td style="vertical-align: top;">Standard deviation of semi-minor axis of error ellipse, in meters.</td> </tr> <tr> <td style="vertical-align: top;">orient</td> <td style="vertical-align: top;">No</td> <td style="vertical-align: top;">numeric</td> <td style="vertical-align: top;">Orientation of semi-major axis of error ellipse, in degrees from true north.</td> </tr> <tr> <td style="vertical-align: top;">alt</td> <td style="vertical-align: top;">No</td> <td style="vertical-align: top;">numeric</td> <td style="vertical-align: top;">Standard deviation of altitude error, in meters.</td> </tr> <tr> <td style="vertical-align: top;">lat</td> <td style="vertical-align: top;">No</td> <td style="vertical-align: top;">numeric</td> <td style="vertical-align: top;">Standard deviation of latitude error, in meters.</td> </tr> <tr> <td style="vertical-align: top;">lon</td> <td style="vertical-align: top;">No</td> <td style="vertical-align: top;">numeric</td> <td style="vertical-align: top;">Standard deviation of longitude error, in meters.</td> </tr> <tr> <td style="vertical-align: top;">ve</td> <td style="vertical-align: top;">No</td> <td style="vertical-align: top;">numeric</td> <td style="vertical-align: top;">Standard deviation of East velocity error, in meters / second.</td> </tr> <tr> <td style="vertical-align: top;">vn</td> <td style="vertical-align: top;">No</td> <td style="vertical-align: top;">numeric</td> <td style="vertical-align: top;">Standard deviation of North velocity error, in meters / second.</td> </tr> <tr> <td style="vertical-align: top;">vu</td> <td style="vertical-align: top;">No</td> <td style="vertical-align: top;">numeric</td> <td style="vertical-align: top;">Standard deviation of Up velocity error, in meters / second.</td> </tr>
 </table>
-<p>  </p>
-<p> This message type replaces message type 3 (Reference Station Parameters) in RTCM 2.3.</dl>
-<p>  <code>Type 14: GPS Time of Week</code></p>
-<dl>
-<dd>Here are the payload members of a type 14 (GPS Time of Week) message: </dd>
-<p> <code>Table 24. Reference Station Parameters</code> </p>
-<table BORDER>
-<tr VALIGN=top>
-<td><code> Name </code></td>
-<td><code> Type </code></td>
-<td><code> 
-<p> Description </code>
-</td>
-</tr>
-<tr VALIGN=top>
-<td> week </td>
-<td> integer </td>
-<td>
-<p> GPS week (0-123).
-</td>
-</tr>
-<tr VALIGN=top>
-<td> hour </td>
-<td> integer </td>
-<td>
-<p> Hour of week (0-167).
-</td>
-</tr>
-<tr VALIGN=top>
-<td> leapsecs </td>
-<td> integer </td>
-<td>
-<p> Leap Seconds (0-63).
-</td>
-</tr>
-</table>
-<p>  </p>
-<p> Here&#8217;s an example: </p>
-<dl>
 
-<pre>{&quot;class&quot;:&quot;RTCM2&quot;,&quot;type&quot;:14,&quot;station_id&quot;:652,&quot;zcount&quot;:1657.2,
- &quot;seqnum&quot;:3,&quot;length&quot;:1,&quot;station_health&quot;:6,&quot;week&quot;:601,&quot;hour&quot;:109,
- &quot;leapsecs&quot;:15}</pre>
-</dl>
-</dl>
-<p>  <code>Type 16: Special Message</code></p>
-<dl>
-<dd><code>Table 25. Special Message</code> </dd>
-<table BORDER>
-<tr VALIGN=top>
-<td><code> Name </code></td>
-<td><code> Type </code></td>
-<td><code> 
-<p> Description </code>
-</td>
-</tr>
-<tr VALIGN=top>
-<td> message </td>
-<td> string </td>
-<td>
-<p> A text message sent by the beacon operator.
-</td>
-</tr>
+<p>Here’s an example:</p>
+ <pre>{&quot;class&quot;:&quot;GST&quot;,&quot;device&quot;:&quot;/dev/ttyUSB0&quot;,
+        &quot;time&quot;:&quot;2010-12-07T10:23:07.096Z&quot;,&quot;rms&quot;:2.440,
+        &quot;major&quot;:1.660,&quot;minor&quot;:1.120,&quot;orient&quot;:68.989,
+        &quot;lat&quot;:1.600,&quot;lon&quot;:1.200,&quot;alt&quot;:2.520}</pre> <h3>ATT</h3>
+<p>An ATT object is a vehicle-attitude report. It is returned by digital-compass and gyroscope sensors; depending on device, it may include: heading, pitch, roll, yaw, gyroscope, and magnetic-field readings. Because such sensors are often bundled as part of marine-navigation systems, the ATT response may also include water depth.</p>
+<p>The &quot;class&quot; and &quot;mode&quot; fields will reliably be present. Others may be reported or not depending on the specific device type.</p>
+<p>The ATT object is synchronous to the GNSS epoch. Some devices report attitude information with arbitrary, even out of order, time scales. <b>gpsd</b> reports those in an IMU object. The ATT and IMU objects have the same fields, but IMU objects are output as soon as possible. Some devices output both types with arbitrary interleaving.</p>
+<p><b>Table 5. ATT object</b></p>
+<table border="1" style="border-style: solid;"> <tr> <td style="vertical-align: top;"><b>Name</b></td> <td style="vertical-align: top;"><b>Always?</b></td> <td style="vertical-align: top;"><b>Type</b></td> <td style="vertical-align: top;"><b>Description</b></td> </tr> <tr> <td style="vertical-align: top;">class</td> <td style="vertical-align: top;">Yes</td> <td style="vertical-align: top;">string</td> <td style="vertical-align: top;">Fixed: &quot;ATT&quot;</td> </tr> <tr> <td style="vertical-align: top;">device</td> <td style="vertical-align: top;">Yes</td> <td style="vertical-align: top;">string</td> <td style="vertical-align: top;">Name of originating device</td> </tr> <tr> <td style="vertical-align: top;">time</td> <td style="vertical-align: top;">No</td> <td style="vertical-align: top;">string</td> <td style="vertical-align: top;">Time/date stamp in ISO8601 format, UTC. May have a fractional part of up to .001sec precision.</td> </tr> <tr> <td style="vertical-align: top;">timeTag</td> <td style="vertical-align: top;">No</td> <td style="vertical-align: top;">string</td> <td style="vertical-align: top;">Arbitrary time tag of measurement.</td> </tr> <tr> <td style="vertical-align: top;">heading</td> <td style="vertical-align: top;">No</td> <td style="vertical-align: top;">numeric</td> <td style="vertical-align: top;">Heading, degrees from true north.</td> </tr> <tr> <td style="vertical-align: top;">mag_st</td> <td style="vertical-align: top;">No</td> <td style="vertical-align: top;">string</td> <td style="vertical-align: top;">Magnetometer status.</td> </tr> <tr> <td style="vertical-align: top;">mheading</td> <td style="vertical-align: top;">No</td> <td style="vertical-align: top;">numeric</td> <td style="vertical-align: top;">Heading, degrees from magnetic north.</td> </tr> <tr> <td style="vertical-align: top;">pitch</td> <td style="vertical-align: top;">No</td> <td style="vertical-align: top;">numeric</td> <td style="vertical-align: top;">Pitch in degrees.</td> </tr> <tr> <td style="vertical-align: top;">pitch_st</td> <td style="vertical-align: top;">No</td> <td style="vertical-align: top;">string</td> <td style="vertical-align: top;">Pitch sensor status.</td> </tr> <tr> <td style="vertical-align: top;">rot</td> <td style="vertical-align: top;">No</td> <td style="vertical-align: top;">numeric</td> <td style="vertical-align: top;">Rate of Turn in dgrees per minute.</td> </tr> <tr> <td style="vertical-align: top;">yaw</td> <td style="vertical-align: top;">No</td> <td style="vertical-align: top;">numeric</td> <td style="vertical-align: top;">Yaw in degrees</td> </tr> <tr> <td style="vertical-align: top;">yaw_st</td> <td style="vertical-align: top;">No</td> <td style="vertical-align: top;">string</td> <td style="vertical-align: top;">Yaw sensor status.</td> </tr> <tr> <td style="vertical-align: top;">roll</td> <td style="vertical-align: top;">No</td> <td style="vertical-align: top;">numeric</td> <td style="vertical-align: top;">Roll in degrees.</td> </tr> <tr> <td style="vertical-align: top;">roll_st</td> <td style="vertical-align: top;">No</td> <td style="vertical-align: top;">string</td> <td style="vertical-align: top;">Roll sensor status.</td> </tr> <tr> <td style="vertical-align: top;">dip</td> <td style="vertical-align: top;">No</td> <td style="vertical-align: top;">numeric</td> <td style="vertical-align: top;">Local magnetic inclination, degrees, positive when the magnetic field points downward (into the Earth).</td> </tr> <tr> <td style="vertical-align: top;">mag_len</td> <td style="vertical-align: top;">No</td> <td style="vertical-align: top;">numeric</td> <td style="vertical-align: top;">Scalar magnetic field strength.</td> </tr> <tr> <td style="vertical-align: top;">mag_x</td> <td style="vertical-align: top;">No</td> <td style="vertical-align: top;">numeric</td> <td style="vertical-align: top;">X component of magnetic field strength.</td> </tr> <tr> <td style="vertical-align: top;">mag_y</td> <td style="vertical-align: top;">No</td> <td style="vertical-align: top;">numeric</td> <td style="vertical-align: top;">Y component of magnetic field strength.</td> </tr> <tr> <td style="vertical-align: top;">mag_z</td> <td style="vertical-align: top;">No</td> <td style="vertical-align: top;">numeric</td> <td style="vertical-align: top;">Z component of magnetic field strength.</td> </tr> <tr> <td style="vertical-align: top;">acc_len</td> <td style="vertical-align: top;">No</td> <td style="vertical-align: top;">numeric</td> <td style="vertical-align: top;">Scalar acceleration.</td> </tr> <tr> <td style="vertical-align: top;">acc_x</td> <td style="vertical-align: top;">No</td> <td style="vertical-align: top;">numeric</td> <td style="vertical-align: top;">X component of acceleration (m/s^2).</td> </tr> <tr> <td style="vertical-align: top;">acc_y</td> <td style="vertical-align: top;">No</td> <td style="vertical-align: top;">numeric</td> <td style="vertical-align: top;">Y component of acceleration (m/s^2).</td> </tr> <tr> <td style="vertical-align: top;">acc_z</td> <td style="vertical-align: top;">No</td> <td style="vertical-align: top;">numeric</td> <td style="vertical-align: top;">Z component of acceleration (m/s^2).</td> </tr> <tr> <td style="vertical-align: top;">gyro_x</td> <td style="vertical-align: top;">No</td> <td style="vertical-align: top;">numeric</td> <td style="vertical-align: top;">X component of angular rate (deg/s)</td> </tr> <tr> <td style="vertical-align: top;">gyro_y</td> <td style="vertical-align: top;">No</td> <td style="vertical-align: top;">numeric</td> <td style="vertical-align: top;">Y component of angular rate (deg/s)</td> </tr> <tr> <td style="vertical-align: top;">gyro_z</td> <td style="vertical-align: top;">No</td> <td style="vertical-align: top;">numeric</td> <td style="vertical-align: top;">Z component of angular rate (deg/s)</td> </tr> <tr> <td style="vertical-align: top;">depth</td> <td style="vertical-align: top;">No</td> <td style="vertical-align: top;">numeric</td> <td style="vertical-align: top;">Water depth in meters.</td> </tr> <tr> <td style="vertical-align: top;">temp</td> <td style="vertical-align: top;">No</td> <td style="vertical-align: top;">numeric</td> <td style="vertical-align: top;">Temperature at the sensor, degrees centigrade.</td> </tr>
 </table>
-<p>  </p>
-</dl>
-<p>  <code>Type 31: Correction data</code></p>
-<dl>
-<dd>One or more GLONASS satellite objects follow the header for type 1 or type 9 messages. Here is the format: </dd>
-<p> <code>Table 26. Satellite object</code> </p>
-<table BORDER>
-<tr VALIGN=top>
-<td><code> Name </code></td>
-<td><code> Type </code></td>
-<td><code> 
-<p> Description </code>
-</td>
-</tr>
-<tr VALIGN=top>
-<td> ident </td>
-<td> integer </td>
-<td>
-<p> The PRN number of the satellite for which this is correction data.
-</td>
-</tr>
-<tr VALIGN=top>
-<td> udre </td>
-<td> integer </td>
-<td>
-<p> User Differential Range Error (0-3). See the table following for values.
-</td>
-</tr>
-<tr VALIGN=top>
-<td> change </td>
-<td> boolean </td>
-<td>
-<p> Change-of-ephemeris bit.
-</td>
-</tr>
-<tr VALIGN=top>
-<td> tod </td>
-<td> uinteger </td>
-<td>
-<p> Count of 30-second periods since the top of the hour.
-</td>
-</tr>
-<tr VALIGN=top>
-<td> prc </td>
-<td> real </td>
-<td>
-<p> The pseudorange error in meters for this satellite as measured by the beacon reference receiver at the epoch indicated by the z_count in the parent record.
-</td>
-</tr>
-<tr VALIGN=top>
-<td> rrc </td>
-<td> real </td>
-<td>
-<p> The rate of change of pseudorange error in meters/sec for this satellite as measured by the beacon reference receiver at the epoch indicated by the z_count field in the parent record. This is used to calculate pseudorange errors at other epochs, if required by the GPS receiver.
-</td>
-</tr>
-</table>
-<p>  </p>
-<p> Here&#8217;s an example: </p>
-<dl>
 
-<pre>{&quot;class&quot;:&quot;RTCM2&quot;,&quot;type&quot;:31,&quot;station_id&quot;:652,&quot;zcount&quot;:1642.2,
- &quot;seqnum&quot;:0,&quot;length&quot;:14,&quot;station_health&quot;:6,
- &quot;satellites&quot;:[
- {&quot;ident&quot;:5,&quot;udre&quot;:0,&quot;change&quot;:false,&quot;tod&quot;:0,&quot;prc&quot;:132.360,&quot;rrc&quot;:0.000},
- {&quot;ident&quot;:15,&quot;udre&quot;:0,&quot;change&quot;:false,&quot;tod&quot;:0,&quot;prc&quot;:134.840,&quot;rrc&quot;:0.002},
- {&quot;ident&quot;:14,&quot;udre&quot;:0,&quot;change&quot;:false,&quot;tod&quot;:0,&quot;prc&quot;:141.520,&quot;rrc&quot;:0.000},
- {&quot;ident&quot;:6,&quot;udre&quot;:0,&quot;change&quot;:false,&quot;tod&quot;:0,&quot;prc&quot;:127.000,&quot;rrc&quot;:0.000},
- {&quot;ident&quot;:21,&quot;udre&quot;:0,&quot;change&quot;:false,&quot;tod&quot;:0,&quot;prc&quot;:128.780,&quot;rrc&quot;:0.000},
- {&quot;ident&quot;:22,&quot;udre&quot;:0,&quot;change&quot;:false,&quot;tod&quot;:0,&quot;prc&quot;:125.260,&quot;rrc&quot;:0.002},
- {&quot;ident&quot;:20,&quot;udre&quot;:0,&quot;change&quot;:false,&quot;tod&quot;:0,&quot;prc&quot;:117.280,&quot;rrc&quot;:-0.004},
- {&quot;ident&quot;:16,&quot;udre&quot;:0,&quot;change&quot;:false,&quot;tod&quot;:17,&quot;prc&quot;:113.460,&quot;rrc&quot;:0.018}
-]}</pre>
-</dl>
-</dl>
-<h2>Rtcm3 Dump Format</h2>
-<p>The support for RTCM104v3 dumping is incomplete and buggy. Do not attempt to use it for production! Anyone interested in it should read the source code.</p>
-<h2>Ais Dump Formats</h2>
-<p>AIS support is an extension. It may not be present if your instance of gpsd has been built with a restricted feature set. </p>
-<p> AIS packets are dumped as JSON objects with class &quot;AIS&quot;. Each AIS report object contains a &quot;type&quot; field giving the AIS message type and a &quot;scaled&quot; field telling whether the remainder of the fields are dumped in scaled or unscaled form. (These will be emitted before any type-specific fields.) It will also contain a &quot;device&quot; field naming the data source. Other fields have names and types as specified in the AIVDM/AIVDO Protocol Decoding document on the GPSD project website; each message field table may be directly interpreted as a specification for the members of the corresponding JSON object type. </p>
-<p> By default, certain scaling and conversion operations are performed for JSON output. Latitudes and longitudes are scaled to decimal degrees rather than the native AIS unit of 1/10000th of a minute of arc. Ship (but not air) speeds are scaled to knots rather than tenth-of-knot units. Rate of turn may appear as &quot;nan&quot; if is unavailable, or as one of the strings &quot;fastright&quot; or &quot;fastleft&quot; if it is out of the AIS encoding range; otherwise it is quadratically mapped back to the turn sensor number in degrees per minute. Vessel draughts are converted to decimal meters rather than native AIS decimeters. Various other scaling conversions are described in &quot;AIVDM/AIVDO Protocol Decoding&quot;.</p>
-<h2>Subframe Dump Formats</h2>
-<p>Subframe support is always compiled into gpsd but many GPSes do not output subframe data or the gpsd driver may not support subframes. </p>
-<p> Subframe packets are dumped as JSON objects with class &quot;SUBFRAME&quot;. Each subframe report object contains a &quot;frame&quot; field giving the subframe number, a &quot;tSV&quot; field for the transmitting satellite number, a &quot;TOW17&quot; field containing the 17 MSBs of the start of the next 12-second message and a &quot;scaled&quot; field telling whether the remainder of the fields are dumped in scaled or unscaled form. It will also contain a &quot;device&quot; field naming the data source. Each SUBFRAME object will have a sub-object specific to that subframe page type. Those sub-object fields have names and types similar to those specified in the IS-GPS-200E document; each message field table may be directly interpreted as a specification for the members of the corresponding JSON object type.</p>
-<h2>See Also</h2>
-<p><code><a href="/docs/linux/man/8-gpsd/">gpsd</a></code>(8), <code><a href="/docs/linux/man/3-libgps/">libgps</a></code>(3),</p>
-<h2>Author</h2>
-<p>The protocol was designed and documented by Eric S. Raymond.</p>
-<h2>Notes</h2>
-<dl>
-<dt> 1.</dt>
-<dd>Radio Technical Commission for Maritime Services</dd>
-<dl>
-<dd><a rel="nofollow" href="http://www.rtcm.org/">http://www.rtcm.org/</a></dd></dl>
-<dt> 2.</dt>
-<dd>table of leap second corrections</dd>
-<dl>
-<dd><a href="ftp://maia.usno.navy.mil/ser7/tai-utc.dat">ftp://maia.usno.navy.mil/ser7/tai-utc.dat</a></dd></dl>
-</dl>
+<p>The heading, pitch, and roll status codes (if present) vary by device. <br/> For the TNT Revolution digital compasses, they are coded as follows:</p>
+<p><b>Table 6. Device flags</b></p>
+<table border="1" style="border-style: solid;"> <tr> <td style="vertical-align: top;"><b>Code</b></td> <td style="vertical-align: top;"><b>Description</b></td> </tr> <tr> <td style="vertical-align: top;">C</td> <td style="vertical-align: top;">magnetometer calibration alarm</td> </tr> <tr> <td style="vertical-align: top;">L</td> <td style="vertical-align: top;">low alarm</td> </tr> <tr> <td style="vertical-align: top;">M</td> <td style="vertical-align: top;">low warning</td> </tr> <tr> <td style="vertical-align: top;">N</td> <td style="vertical-align: top;">normal</td> </tr> <tr> <td style="vertical-align: top;">O</td> <td style="vertical-align: top;">high warning</td> </tr> <tr> <td style="vertical-align: top;">P</td> <td style="vertical-align: top;">high alarm</td> </tr> <tr> <td style="vertical-align: top;">V</td> <td style="vertical-align: top;">magnetometer voltage level alarm</td> </tr>
+</table>
+
+<p>When the C client library parses a response of this kind, it will <br/> assert ATT_IS.</p>
+<p>Here’s an example:</p>
+ <pre>{&quot;class&quot;:&quot;ATT&quot;,&quot;time&quot;:1270938096.843,
+    &quot;heading&quot;:14223.00,&quot;mag_st&quot;:&quot;N&quot;,
+    &quot;pitch&quot;:169.00,&quot;pitch_st&quot;:&quot;N&quot;, &quot;roll&quot;:-43.00,&quot;roll_st&quot;:&quot;N&quot;,
+    &quot;dip&quot;:13641.000,&quot;mag_x&quot;:2454.000}</pre> <h3>IMU</h3>
+<p>The IMU object is asynchronous to the GNSS epoch. It is reported with arbitrary, even out of order, time scales.</p>
+<p>The ATT and IMU objects have the same fields, but IMU objects are output as soon as possible.</p>
+<p>Seee the ATT onject description for field details.</p> <h3>TOFF</h3>
+<p>This message is emitted on each cycle and reports the offset between the host’s clock time and the GPS time at top of the second (actually, when the first data for the reporting cycle is received).</p>
+<p>This message exactly mirrors the PPS message.</p>
+<p>The TOFF message reports the GPS time as derived from the GPS serial data stream. The PPS message reports the GPS time as derived from the GPS PPS pulse.</p>
+<p>A TOFF object has the following elements:</p>
+<p><b>Table 7. TOFF object</b></p>
+<table border="1" style="border-style: solid;"> <tr> <td style="vertical-align: top;"><b>Name</b></td> <td style="vertical-align: top;"><b>Always?</b></td> <td style="vertical-align: top;"><b>Type</b></td> <td style="vertical-align: top;"><b>Description</b></td> </tr> <tr> <td style="vertical-align: top;">class</td> <td style="vertical-align: top;">Yes</td> <td style="vertical-align: top;">string</td> <td style="vertical-align: top;">Fixed: &quot;TOFF&quot;</td> </tr> <tr> <td style="vertical-align: top;">device</td> <td style="vertical-align: top;">Yes</td> <td style="vertical-align: top;">string</td> <td style="vertical-align: top;">Name of the originating device</td> </tr> <tr> <td style="vertical-align: top;">real_sec</td> <td style="vertical-align: top;">Yes</td> <td style="vertical-align: top;">numeric</td> <td style="vertical-align: top;">seconds from the GPS clock</td> </tr> <tr> <td style="vertical-align: top;">real_nsec</td> <td style="vertical-align: top;">Yes</td> <td style="vertical-align: top;">numeric</td> <td style="vertical-align: top;">nanoseconds from the GPS clock</td> </tr> <tr> <td style="vertical-align: top;">clock_sec</td> <td style="vertical-align: top;">Yes</td> <td style="vertical-align: top;">numeric</td> <td style="vertical-align: top;">seconds from the system clock</td> </tr> <tr> <td style="vertical-align: top;">clock_nsec</td> <td style="vertical-align: top;">Yes</td> <td style="vertical-align: top;">numeric</td> <td style="vertical-align: top;">nanoseconds from the system clock</td> </tr>
+</table>
+
+<p>This message is emitted once per second to watchers of a device and is <br/> intended to report the timestamps of the in-band report of the GPS and seconds as reported by the system clock (which may be NTP-corrected) when the first valid time stamp of the reporting cycle was seen.</p>
+<p>The message contains two second/nanosecond pairs: real_sec and real_nsec contain the time the GPS thinks it was at the start of the current cycle; clock_sec and clock_nsec contain the time the system clock thinks it was on receipt of the first timing message of the cycle. real_nsec is always to nanosecond precision. clock_nsec is nanosecond precision on most systems.</p>
+<p>Here’s an example:</p>
+ <pre>{&quot;class&quot;:&quot;TOFF&quot;,&quot;device&quot;:&quot;/dev/ttyUSB0&quot;,
+     &quot;real_sec&quot;:1330212592, &quot;real_nsec&quot;:343182,
+     &quot;clock_sec&quot;:1330212592,&quot;clock_nsec&quot;:343184,
+     &quot;precision&quot;:-2}</pre> <h3>PPS</h3>
+<p>This message is emitted each time the daemon sees a valid PPS (Pulse Per Second) strobe from a device.</p>
+<p>This message exactly mirrors the TOFF message.</p>
+<p>The TOFF message reports the GPS time as derived from the GPS serial data stream. The PPS message reports the GPS time as derived from the GPS PPS pulse.</p>
+<p>There are various sources of error in the reported clock times. The speed of the serial connection between the GPS and the system adds a delay to the start of cycle detection. An even bigger error is added by the variable computation time inside the GPS. Taken together the time derived from the start of the GPS cycle can have offsets of 10 milliseconds to 700 milliseconds and combined jitter and wander of 100 to 300 milliseconds.</p>
+<p>See the NTP documentation for their definition of precision.</p>
+<p>A PPS object has the following elements:</p>
+<p><b>Table 8. PPS object</b></p>
+<table border="1" style="border-style: solid;"> <tr> <td style="vertical-align: top;"><b>Name</b></td> <td style="vertical-align: top;"><b>Always?</b></td> <td style="vertical-align: top;"><b>Type</b></td> <td style="vertical-align: top;"><b>Description</b></td> </tr> <tr> <td style="vertical-align: top;">class</td> <td style="vertical-align: top;">Yes</td> <td style="vertical-align: top;">string</td> <td style="vertical-align: top;">Fixed: &quot;PPS&quot;</td> </tr> <tr> <td style="vertical-align: top;">device</td> <td style="vertical-align: top;">Yes</td> <td style="vertical-align: top;">string</td> <td style="vertical-align: top;">Name of the originating device</td> </tr> <tr> <td style="vertical-align: top;">real_sec</td> <td style="vertical-align: top;">Yes</td> <td style="vertical-align: top;">numeric</td> <td style="vertical-align: top;">seconds from the PPS source</td> </tr> <tr> <td style="vertical-align: top;">real_nsec</td> <td style="vertical-align: top;">Yes</td> <td style="vertical-align: top;">numeric</td> <td style="vertical-align: top;">nanoseconds from the PPS source</td> </tr> <tr> <td style="vertical-align: top;">clock_sec</td> <td style="vertical-align: top;">Yes</td> <td style="vertical-align: top;">numeric</td> <td style="vertical-align: top;">seconds from the system clock</td> </tr> <tr> <td style="vertical-align: top;">clock_nsec</td> <td style="vertical-align: top;">Yes</td> <td style="vertical-align: top;">numeric</td> <td style="vertical-align: top;">nanoseconds from the system clock</td> </tr> <tr> <td style="vertical-align: top;">precision</td> <td style="vertical-align: top;">Yes</td> <td style="vertical-align: top;">numeric</td> <td style="vertical-align: top;">NTP style estimate of PPS precision</td> </tr> <tr> <td style="vertical-align: top;">shm</td> <td style="vertical-align: top;">Yes</td> <td style="vertical-align: top;">string</td> <td style="vertical-align: top;">shm key of this PPS</td> </tr> <tr> <td style="vertical-align: top;">qErr</td> <td style="vertical-align: top;">No</td> <td style="vertical-align: top;">numeric</td> <td style="vertical-align: top;">Quantization error of the PPS, in picoseconds. Sometimes called the &quot;sawtooth&quot; error.</td> </tr>
+</table>
+
+<p>This message is emitted once per second to watchers of a device <br/> emitting PPS, and reports the time of the start of the GPS second (when the 1PPS arrives) and seconds as reported by the system clock (which may be NTP-corrected) at that moment.</p>
+<p>The message contains two second/nanosecond pairs: real_sec and real_nsec contain the time the GPS thinks it was at the PPS edge; clock_sec and clock_nsec contain the time the system clock thinks it was at the PPS edge. real_nsec is always to nanosecond precision. clock_nsec is nanosecond precision on most systems.</p>
+<p>There are various sources of error in the reported clock times. For PPS delivered via a real serial-line strobe, serial-interrupt latency plus processing time to the timer call should be bounded above by about 10 microseconds; that can be reduced to less than 1 microsecond if your kernel supports [RFC-2783]. USB1.1-to-serial control-line emulation is limited to about 1 millisecond. seconds.</p>
+<p>Here’s an example:</p>
+ <pre>{&quot;class&quot;:&quot;PPS&quot;,&quot;device&quot;:&quot;/dev/ttyUSB0&quot;,
+     &quot;real_sec&quot;:1330212592, &quot;real_nsec&quot;:343182,
+     &quot;clock_sec&quot;:1330212592,&quot;clock_nsec&quot;:343184,
+     &quot;precision&quot;:-3}</pre> <h3>OSC</h3>
+<p>This message reports the status of a GPS-disciplined oscillator (GPSDO). The GPS PPS output (which has excellent long-term stability) is typically used to discipline a local oscillator with much better short-term stability (such as a rubidium atomic clock).</p>
+<p>An OSC object has the following elements:</p>
+<p><b>Table 9. OSC object</b></p>
+<table border="1" style="border-style: solid;"> <tr> <td style="vertical-align: top;"><b>Name</b></td> <td style="vertical-align: top;"><b>Always?</b></td> <td style="vertical-align: top;"><b>Type</b></td> <td style="vertical-align: top;"><b>Description</b></td> </tr> <tr> <td style="vertical-align: top;">class</td> <td style="vertical-align: top;">Yes</td> <td style="vertical-align: top;">string</td> <td style="vertical-align: top;">Fixed: &quot;OSC&quot;</td> </tr> <tr> <td style="vertical-align: top;">device</td> <td style="vertical-align: top;">Yes</td> <td style="vertical-align: top;">string</td> <td style="vertical-align: top;">Name of the originating device.</td> </tr> <tr> <td style="vertical-align: top;">running</td> <td style="vertical-align: top;">Yes</td> <td style="vertical-align: top;">boolean</td> <td style="vertical-align: top;">If true, the oscillator is currently running. Oscillators may require warm-up time at the start of the day.</td> </tr> <tr> <td style="vertical-align: top;">reference</td> <td style="vertical-align: top;">Yes</td> <td style="vertical-align: top;">boolean</td> <td style="vertical-align: top;">If true, the oscillator is receiving a GPS PPS signal.</td> </tr> <tr> <td style="vertical-align: top;">disciplined</td> <td style="vertical-align: top;">Yes</td> <td style="vertical-align: top;">boolean</td> <td style="vertical-align: top;">If true, the GPS PPS signal is sufficiently stable and is being used to discipline the local oscillator.</td> </tr> <tr> <td style="vertical-align: top;">delta</td> <td style="vertical-align: top;">Yes</td> <td style="vertical-align: top;">numeric</td> <td style="vertical-align: top;">The time difference (in nanoseconds) between the GPS-disciplined oscillator PPS output pulse and the most recent GPS PPS input pulse.</td> </tr>
+</table>
+
+<p>Here’s an example:</p>
+ <pre>{&quot;class&quot;:&quot;OSC&quot;,&quot;running&quot;:true,&quot;device&quot;:&quot;/dev/ttyUSB0&quot;,
+    &quot;reference&quot;:true,&quot;disciplined&quot;:true,&quot;delta&quot;:67}</pre> <h2>CORE PROTOCOL COMMANDS</h2>
+<p>And here are the commands you can send to <b>gpsd</b>.</p> <h3>?VERSION;</h3>
+<p>Returns an object with the following attributes:</p>
+<p><b>Table 10. VERSION object</b></p>
+<table border="1" style="border-style: solid;"> <tr> <td style="vertical-align: top;"><b>Name</b></td> <td style="vertical-align: top;"><b>Always?</b></td> <td style="vertical-align: top;"><b>Type</b></td> <td style="vertical-align: top;"><b>Description</b></td> </tr> <tr> <td style="vertical-align: top;">class</td> <td style="vertical-align: top;">Yes</td> <td style="vertical-align: top;">string</td> <td style="vertical-align: top;">Fixed: &quot;VERSION&quot;</td> </tr> <tr> <td style="vertical-align: top;">release</td> <td style="vertical-align: top;">Yes</td> <td style="vertical-align: top;">string</td> <td style="vertical-align: top;">Public release level</td> </tr> <tr> <td style="vertical-align: top;">rev</td> <td style="vertical-align: top;">Yes</td> <td style="vertical-align: top;">string</td> <td style="vertical-align: top;">Internal revision-control level.</td> </tr> <tr> <td style="vertical-align: top;">proto_major</td> <td style="vertical-align: top;">Yes</td> <td style="vertical-align: top;">numeric</td> <td style="vertical-align: top;">API major revision level.</td> </tr> <tr> <td style="vertical-align: top;">proto_minor</td> <td style="vertical-align: top;">Yes</td> <td style="vertical-align: top;">numeric</td> <td style="vertical-align: top;">API minor revision level.</td> </tr> <tr> <td style="vertical-align: top;">remote</td> <td style="vertical-align: top;">No</td> <td style="vertical-align: top;">string</td> <td style="vertical-align: top;">URL of the remote daemon reporting this version. If empty, this is the version of the local daemon.</td> </tr>
+</table>
+
+<p>The daemon ships a VERSION response to each client when the client <br/> first connects to it.</p>
+<p>When the C client library parses a response of this kind, it will assert the VERSION_SET bit in the top-level set member.</p>
+<p>Here’s an example:</p>
+ <pre>{&quot;class&quot;:&quot;VERSION&quot;,&quot;version&quot;:&quot;2.40dev&quot;,
+    &quot;rev&quot;:&quot;06f62e14eae9886cde907dae61c124c53eb1101f&quot;,
+    &quot;proto_major&quot;:3,&quot;proto_minor&quot;:1
+}</pre> <h3>?DEVICES;</h3>
+<p>Returns a device list object with the following elements:</p>
+<p><b>Table 11. DEVICES object</b></p>
+<table border="1" style="border-style: solid;"> <tr> <td style="vertical-align: top;"><b>Name</b></td> <td style="vertical-align: top;"><b>Always?</b></td> <td style="vertical-align: top;"><b>Type</b></td> <td style="vertical-align: top;"><b>Description</b></td> </tr> <tr> <td style="vertical-align: top;">class</td> <td style="vertical-align: top;">Yes</td> <td style="vertical-align: top;">string</td> <td style="vertical-align: top;">Fixed: &quot;DEVICES&quot;</td> </tr> <tr> <td style="vertical-align: top;">devices</td> <td style="vertical-align: top;">Yes</td> <td style="vertical-align: top;">list</td> <td style="vertical-align: top;">List of device descriptions</td> </tr> <tr> <td style="vertical-align: top;">remote</td> <td style="vertical-align: top;">No</td> <td style="vertical-align: top;">string</td> <td style="vertical-align: top;">URL of the remote daemon reporting the device set. If empty, this is a DEVICES response from the local daemon.</td> </tr>
+</table>
+
+<p>When the C client library parses a response of this kind, it will <br/> assert the DEVICELIST_SET bit in the top-level set member.</p>
+<p>Here’s an example:</p>
+ <pre>{&quot;class&quot;=&quot;DEVICES&quot;,&quot;devices&quot;:[
+    {&quot;class&quot;:&quot;DEVICE&quot;,&quot;path&quot;:&quot;/dev/pts/1&quot;,&quot;flags&quot;:1,&quot;driver&quot;:&quot;SiRF binary&quot;},
+    {&quot;class&quot;:&quot;DEVICE&quot;,&quot;path&quot;:&quot;/dev/pts/3&quot;,&quot;flags&quot;:4,&quot;driver&quot;:&quot;AIVDM&quot;}]}</pre> <p>The daemon occasionally ships a bare DEVICE object to the client (that is, one not inside a DEVICES wrapper). The data content of these objects will be described later as a response to the ?DEVICE command.</p> <h3>?WATCH;</h3>
+<p>This command sets watcher mode. It also sets or elicits a report of per-subscriber policy and the raw bit. An argument WATCH object changes the subscriber’s policy. The response describes the subscriber’s policy. The response will also include a DEVICES object.</p>
+<p>A WATCH object has the following elements:</p>
+<p><b>Table 12. WATCH object</b></p>
+<table border="1" style="border-style: solid;"> <tr> <td style="vertical-align: top;"><b>Name</b></td> <td style="vertical-align: top;"><b>Always?</b></td> <td style="vertical-align: top;"><b>Type</b></td> <td style="vertical-align: top;"><b>Description</b></td> </tr> <tr> <td style="vertical-align: top;">class</td> <td style="vertical-align: top;">Yes</td> <td style="vertical-align: top;">string</td> <td style="vertical-align: top;">Fixed: &quot;WATCH&quot;</td> </tr> <tr> <td style="vertical-align: top;">enable</td> <td style="vertical-align: top;">No</td> <td style="vertical-align: top;">boolean</td> <td style="vertical-align: top;">Enable (true) or disable (false) watcher mode. Default is true.</td> </tr> <tr> <td style="vertical-align: top;">json</td> <td style="vertical-align: top;">No</td> <td style="vertical-align: top;">boolean</td> <td style="vertical-align: top;">Enable (true) or disable (false) dumping of JSON reports. Default is false.</td> </tr> <tr> <td style="vertical-align: top;">nmea</td> <td style="vertical-align: top;">No</td> <td style="vertical-align: top;">boolean</td> <td style="vertical-align: top;">Enable (true) or disable (false) dumping of binary packets as pseudo-NMEA. Default is false.</td> </tr> <tr> <td style="vertical-align: top;">raw</td> <td style="vertical-align: top;">No</td> <td style="vertical-align: top;">integer</td> <td style="vertical-align: top;">Controls 'raw' mode. When this attribute is set to 1 for a channel, <b>gpsd</b> reports the unprocessed NMEA or AIVDM data stream from whatever device is attached. Binary GPS packets are hex-dumped. RTCM2 and RTCM3 packets are not dumped in raw mode. When this attribute is set to 2 for a channel that processes binary data, <b>gpsd</b> reports the received data verbatim without hex-dumping.</td> </tr> <tr> <td style="vertical-align: top;">scaled</td> <td style="vertical-align: top;">No</td> <td style="vertical-align: top;">boolean</td> <td style="vertical-align: top;">If true, apply scaling divisors to output before dumping; default is false.</td> </tr> <tr> <td style="vertical-align: top;">split24</td> <td style="vertical-align: top;">No</td> <td style="vertical-align: top;">boolean</td> <td style="vertical-align: top;">If true, aggregate AIS type24 sentence parts. If false, report each part as a separate JSON object, leaving the client to match MMSIs and aggregate. Default is false. Applies only to AIS reports.</td> </tr> <tr> <td style="vertical-align: top;">pps</td> <td style="vertical-align: top;">No</td> <td style="vertical-align: top;">boolean</td> <td style="vertical-align: top;">If true, emit the TOFF JSON message on each cycle and a PPS JSON message when the device issues 1PPS. Default is false.</td> </tr> <tr> <td style="vertical-align: top;">device</td> <td style="vertical-align: top;">No</td> <td style="vertical-align: top;">string</td> <td style="vertical-align: top;">If present, enable watching only of the specified device rather than all devices. Useful with raw and NMEA modes in which device responses aren’t tagged. Has no effect when used with enable:false.</td> </tr> <tr> <td style="vertical-align: top;">remote</td> <td style="vertical-align: top;">No</td> <td style="vertical-align: top;">string</td> <td style="vertical-align: top;">URL of the remote daemon reporting the watch set. If empty, this is a WATCH response from the local daemon.</td> </tr>
+</table>
+
+<p>There is an additional boolean &quot;timing&quot; attribute which is <br/> undocumented because that portion of the interface is considered unstable and for developer use only.</p>
+<p>In watcher mode, GPS reports are dumped as TPV and SKY responses. AIS, Subframe and RTCM reporting is described in the next section.</p>
+<p>When the C client library parses a response of this kind, it will assert the POLICY_SET bit in the top-level set member.</p>
+<p>Here’s an example:</p>
+ <pre>{&quot;class&quot;:&quot;WATCH&quot;, &quot;raw&quot;:1,&quot;scaled&quot;:true}</pre> <h3>?POLL;</h3>
+<p>The POLL command requests data from the last-seen fixes on all active GPS devices. Devices must previously have been activated by ?WATCH to be pollable.</p>
+<p>Polling can lead to possibly surprising results when it is used on a device such as an NMEA GPS for which a complete fix has to be accumulated from several sentences. If you poll while those sentences are being emitted, the response will contain only the fix data collected so far in the current epoch. It may be as much as one cycle time (typically 1 second) stale.</p>
+<p>The POLL response will contain a timestamped list of TPV objects describing cached data, and a timestamped list of SKY objects describing satellite configuration. If a device has not seen fixes, it will be reported with a mode field of zero.</p>
+<p><b>Table 13. POLL object</b></p>
+<table border="1" style="border-style: solid;"> <tr> <td style="vertical-align: top;"><b>Name</b></td> <td style="vertical-align: top;"><b>Always?</b></td> <td style="vertical-align: top;"><b>Type</b></td> <td style="vertical-align: top;"><b>Description</b></td> </tr> <tr> <td style="vertical-align: top;">class</td> <td style="vertical-align: top;">Yes</td> <td style="vertical-align: top;">string</td> <td style="vertical-align: top;">Fixed: &quot;POLL&quot;</td> </tr> <tr> <td style="vertical-align: top;">time</td> <td style="vertical-align: top;">Yes</td> <td style="vertical-align: top;">Numeric</td> <td style="vertical-align: top;">Timestamp in ISO 8601 format. May have a fractional part of up to .001sec precision.</td> </tr> <tr> <td style="vertical-align: top;">active</td> <td style="vertical-align: top;">Yes</td> <td style="vertical-align: top;">Numeric</td> <td style="vertical-align: top;">Count of active devices.</td> </tr> <tr> <td style="vertical-align: top;">tpv</td> <td style="vertical-align: top;">Yes</td> <td style="vertical-align: top;">JSON array</td> <td style="vertical-align: top;">Comma-separated list of TPV objects.</td> </tr> <tr> <td style="vertical-align: top;">sky</td> <td style="vertical-align: top;">Yes</td> <td style="vertical-align: top;">JSON array</td> <td style="vertical-align: top;">Comma-separated list of SKY objects.</td> </tr>
+</table>
+
+<p>Here’s an example of a POLL response:</p>
+ <pre>{&quot;class&quot;:&quot;POLL&quot;,&quot;time&quot;:&quot;2010-06-04T10:31:00.289Z&quot;,&quot;active&quot;:1,
+    &quot;tpv&quot;:[{&quot;class&quot;:&quot;TPV&quot;,&quot;device&quot;:&quot;/dev/ttyUSB0&quot;,
+            &quot;time&quot;:&quot;2010-09-08T13:33:06.095Z&quot;,
+            &quot;ept&quot;:0.005,&quot;lat&quot;:40.035093060,
+            &quot;lon&quot;:-75.519748733,&quot;track&quot;:99.4319,&quot;speed&quot;:0.123,&quot;mode&quot;:2}],
+    &quot;sky&quot;:[{&quot;class&quot;:&quot;SKY&quot;,&quot;device&quot;:&quot;/dev/ttyUSB0&quot;,
+            &quot;time&quot;:1270517264.240,&quot;hdop&quot;:9.20,
+            &quot;satellites&quot;:[{&quot;PRN&quot;:16,&quot;el&quot;:55,&quot;az&quot;:42,&quot;ss&quot;:36,&quot;used&quot;:true},
+                          {&quot;PRN&quot;:19,&quot;el&quot;:25,&quot;az&quot;:177,&quot;ss&quot;:0,&quot;used&quot;:false},
+                          {&quot;PRN&quot;:7,&quot;el&quot;:13,&quot;az&quot;:295,&quot;ss&quot;:0,&quot;used&quot;:false},
+                          {&quot;PRN&quot;:6,&quot;el&quot;:56,&quot;az&quot;:135,&quot;ss&quot;:32,&quot;used&quot;:true},
+                          {&quot;PRN&quot;:13,&quot;el&quot;:47,&quot;az&quot;:304,&quot;ss&quot;:0,&quot;used&quot;:false},
+                          {&quot;PRN&quot;:23,&quot;el&quot;:66,&quot;az&quot;:259,&quot;ss&quot;:0,&quot;used&quot;:false},
+                          {&quot;PRN&quot;:20,&quot;el&quot;:7,&quot;az&quot;:226,&quot;ss&quot;:0,&quot;used&quot;:false},
+                          {&quot;PRN&quot;:3,&quot;el&quot;:52,&quot;az&quot;:163,&quot;ss&quot;:32,&quot;used&quot;:true},
+                          {&quot;PRN&quot;:31,&quot;el&quot;:16,&quot;az&quot;:102,&quot;ss&quot;:0,&quot;used&quot;:false}
+]}]}</pre> 
+<p><br/>
+<b>Note</b></p><p>Client software should not assume the field inventory of the POLL <br/> response is fixed for all time. As <b>gpsd</b> collects and caches more data from more sensor types, those data are likely to find their way into this response.</p>
+ <h3>?DEVICE; ?DEVICE=</h3>
+<p>This command reports (when followed by ';') the state of a device, or sets (when followed by '=' and a DEVICE object) device-specific control bits, notably the device’s speed and serial mode and the native-mode bit. The parameter-setting form will be rejected if more than one client is attached to the channel and a device path is not specified.</p>
+<p>Pay attention to the response, because it is possible for this command to fail if the GPS does not support a command or only supports some combinations of modes. In case of failure, the daemon and GPS will continue to communicate at the old speed.</p>
+<p>Use the parameter-setting form with caution. On USB and Bluetooth GPSes it is also possible for serial mode setting to fail either because the serial adaptor chip does not support non-8N1 modes or because the device firmware does not properly synchronize the serial adaptor chip with the UART on the GPS chipset when the speed changes. These failures can hang your device, possibly requiring a GPS power cycle or (in extreme cases) physically disconnecting the NVRAM backup battery.</p>
+<p>A DEVICE object has the following elements:</p>
+<p><b>Table 14. DEVICE object</b></p>
+<table border="1" style="border-style: solid;"> <tr> <td style="vertical-align: top;"><b>Name</b></td> <td style="vertical-align: top;"><b>Always?</b></td> <td style="vertical-align: top;"><b>Type</b></td> <td style="vertical-align: top;"><b>Description</b></td> </tr> <tr> <td style="vertical-align: top;">class</td> <td style="vertical-align: top;">Yes</td> <td style="vertical-align: top;">string</td> <td style="vertical-align: top;">Fixed: &quot;DEVICE&quot;</td> </tr> <tr> <td style="vertical-align: top;">activated</td> <td style="vertical-align: top;">No</td> <td style="vertical-align: top;">string</td> <td style="vertical-align: top;">Time the device was activated as an ISO8601 time stamp. If the device is inactive this attribute is absent.</td> </tr> <tr> <td style="vertical-align: top;">bps</td> <td style="vertical-align: top;">No</td> <td style="vertical-align: top;">integer</td> <td style="vertical-align: top;">Device speed in bits per second.</td> </tr> <tr> <td style="vertical-align: top;">cycle</td> <td style="vertical-align: top;">No</td> <td style="vertical-align: top;">real</td> <td style="vertical-align: top;">Device cycle time in seconds.</td> </tr> <tr> <td style="vertical-align: top;">driver</td> <td style="vertical-align: top;">No</td> <td style="vertical-align: top;">string</td> <td style="vertical-align: top;">GPSD’s name for the device driver type. Won’t be reported before <b>gpsd</b> has seen identifiable packets from the device.</td> </tr> <tr> <td style="vertical-align: top;">flags</td> <td style="vertical-align: top;">No</td> <td style="vertical-align: top;">integer</td> <td style="vertical-align: top;">Bit vector of property flags. Currently defined flags are: describe packet types seen so far (GPS, RTCM2, RTCM3, AIS). Won’t be reported if empty, e.g. before <b>gpsd</b> has seen identifiable packets from the device.</td> </tr> <tr> <td style="vertical-align: top;">hexdata</td> <td style="vertical-align: top;">No</td> <td style="vertical-align: top;">string</td> <td style="vertical-align: top;">Data, in bare hexadecimal, to send to the GNSS receiver.</td> </tr> <tr> <td style="vertical-align: top;">mincycle</td> <td style="vertical-align: top;">No</td> <td style="vertical-align: top;">real</td> <td style="vertical-align: top;">Device minimum cycle time in seconds. Reported from ?DEVICE when (and only when) the rate is switchable. It is read-only and not settable.</td> </tr> <tr> <td style="vertical-align: top;">native</td> <td style="vertical-align: top;">No</td> <td style="vertical-align: top;">integer</td> <td style="vertical-align: top;">0 means NMEA mode and 1 means alternate mode (binary if it has one, for SiRF and Evermore chipsets in particular). Attempting to set this mode on a non-GPS device will yield an error.</td> </tr> <tr> <td style="vertical-align: top;">parity</td> <td style="vertical-align: top;">No</td> <td style="vertical-align: top;">string</td> <td style="vertical-align: top;">N, O or E for no parity, odd, or even.</td> </tr> <tr> <td style="vertical-align: top;">path</td> <td style="vertical-align: top;">No</td> <td style="vertical-align: top;">string</td> <td style="vertical-align: top;">Name the device for which the control bits are being reported, or for which they are to be applied. This attribute may be omitted only when there is exactly one subscribed channel.</td> </tr> <tr> <td style="vertical-align: top;">readonly</td> <td style="vertical-align: top;">No</td> <td style="vertical-align: top;">boolean</td> <td style="vertical-align: top;">True if device is read-only.</td> </tr> <tr> <td style="vertical-align: top;">sernum</td> <td style="vertical-align: top;">No</td> <td style="vertical-align: top;">string</td> <td style="vertical-align: top;">Hardware serial number (if the device driver returns that value).</td> </tr> <tr> <td style="vertical-align: top;">stopbits</td> <td style="vertical-align: top;">Yes</td> <td style="vertical-align: top;">integer</td> <td style="vertical-align: top;">Stop bits (1 or 2).</td> </tr> <tr> <td style="vertical-align: top;">subtype</td> <td style="vertical-align: top;">No</td> <td style="vertical-align: top;">string</td> <td style="vertical-align: top;">Whatever version information the device driver returned.</td> </tr> <tr> <td style="vertical-align: top;">subtype1</td> <td style="vertical-align: top;">No</td> <td style="vertical-align: top;">string</td> <td style="vertical-align: top;">More version information the device driver returned.</td> </tr>
+</table>
+
+<p>The serial parameters will (bps, parity, stopbits) be omitted in a <br/> response describing a TCP/IP source such as an Ntrip, DGPSIP, or AIS feed; on a serial device they will always be present.</p>
+<p>The contents of the flags field should be interpreted as follows:</p>
+<p><b>Table 15. Device flags</b></p>
+<table border="1" style="border-style: solid;"> <tr> <td style="vertical-align: top;"><b>C #define</b></td> <td style="vertical-align: top;"><b>Value</b></td> <td style="vertical-align: top;"><b>Description</b></td> </tr> <tr> <td style="vertical-align: top;">SEEN_GPS</td> <td style="vertical-align: top;">0x01</td> <td style="vertical-align: top;">GPS data has been seen on this device</td> </tr> <tr> <td style="vertical-align: top;">SEEN_RTCM2</td> <td style="vertical-align: top;">0x02</td> <td style="vertical-align: top;">RTCM2 data has been seen on this device</td> </tr> <tr> <td style="vertical-align: top;">SEEN_RTCM3</td> <td style="vertical-align: top;">0x04</td> <td style="vertical-align: top;">RTCM3 data has been seen on this device</td> </tr> <tr> <td style="vertical-align: top;">SEEN_AIS</td> <td style="vertical-align: top;">0x08</td> <td style="vertical-align: top;">AIS data has been seen on this device</td> </tr>
+</table>
+
+<p>When the C client library parses a response of this kind, it will <br/> assert the DEVICE_SET bit in the top-level set member.</p>
+<p>Here’s an example:</p>
+ <pre>{&quot;class&quot;:&quot;DEVICE&quot;,&quot;bps&quot;:4800,&quot;parity&quot;:&quot;N&quot;,&quot;stopbits&quot;:1,&quot;native&quot;:0}</pre> <p>When a client is in watcher mode, the daemon will ship it DEVICE notifications when a device is added to the pool or deactivated.</p>
+<p>When the C client library parses a response of this kind, it will assert the DEVICE_SET bit in the top-level set member.</p> <h3>Examples</h3>
+<p>A notice of a deactivated device:</p>
+ <pre>{&quot;class&quot;:&quot;DEVICE&quot;,&quot;path&quot;:&quot;/dev/pts1&quot;,&quot;activated&quot;:0}</pre> <p>A send a u-blox receiver at /dev/ttyUSB2 a request for a UBX-MON-VER message:</p>
+ <pre>?DEVICE={&quot;path&quot;:&quot;/dev/ttyUSB2&quot;,&quot;hexdata&quot;:&quot;b5620a0400000e34&quot;}</pre> <p>The <i>gpsd</i> daemon will respond with an ACK on success:</p>
+ <pre>{&quot;class&quot;:&quot;ACK&quot;}</pre> <h3>ERROR</h3>
+<p>The daemon may ship an error object in response to a syntactically invalid command line or unknown command. It has the following elements:</p>
+<p><b>Table 16. ERROR notification object</b></p>
+<table border="1" style="border-style: solid;"> <tr> <td style="vertical-align: top;"><b>Name</b></td> <td style="vertical-align: top;"><b>Always?</b></td> <td style="vertical-align: top;"><b>Type</b></td> <td style="vertical-align: top;"><b>Description</b></td> </tr> <tr> <td style="vertical-align: top;">class</td> <td style="vertical-align: top;">Yes</td> <td style="vertical-align: top;">string</td> <td style="vertical-align: top;">Fixed: &quot;ERROR&quot;</td> </tr> <tr> <td style="vertical-align: top;">message</td> <td style="vertical-align: top;">Yes</td> <td style="vertical-align: top;">string</td> <td style="vertical-align: top;">Textual error message</td> </tr>
+</table>
+
+<p>Here’s an example:</p>
+ <pre>{&quot;class&quot;:&quot;ERROR&quot;,&quot;message&quot;:&quot;Unrecognized request '?FOO'&quot;}</pre> <p>When the C client library parses a response of this kind, it will assert the ERR_SET bit in the top-level set member.</p> <h2>RTCM2</h2>
+<p>RTCM-104 is a family of serial protocols used for broadcasting pseudorange corrections from differential-GPS reference stations. Many GPS receivers can accept these corrections to improve their reporting accuracy.</p>
+<p>RTCM-104 comes in two major and incompatible flavors, 2.x and 3.x. Each major flavor has minor (compatible) revisions.</p>
+<p>The applicable standard for RTCM Version 2.x is RTCM Recommended Standards for Differential NAVSTAR GPS Service RTCM Paper 194-93/SC 104-STD. For RTCM 3.1 it is RTCM Paper 177-2006-SC104-STD. Ordering instructions for both standards are accessible from the website of the <i>Radio Technical Commission for Maritime Services</i> &lt;https://www.rtcm.org/&gt; under &quot;Publications&quot;.</p> <h3>RTCM WIRE TRANSMISSIONS</h3>
+<p>Differential-GPS correction stations consist of a GPS reference receiver coupled to a low frequency (LF) transmitter. The GPS reference receiver is a survey-grade GPS that does GPS carrier tracking and can work out its position to a few millimeters. It generates range and range-rate corrections and encodes them into RTCM104. It ships the RTCM104 to the LF transmitter over serial rs-232 signal at 100 baud or 200 baud depending on the requirements of the transmitter.</p>
+<p>The LF transmitter broadcasts the approximately 300khz radio signal that differential-GPS radio receivers pick up. Transmitters that are meant to have a higher range will need to transmit at a slower rate. The higher the data rate the harder it will be for the remote radio receiver to receive with a good signal-to-noise ration. (Higher data rate signals can’t be averaged over as long a time frame, hence they appear noisier.)</p> <h3>RTCM WIRE FORMATS</h3>
+<p>An RTCM 2.x message consists of a sequence of up to 33 30-bit words. The 24 most significant bits of each word are data and the six least significant bits are parity. The parity algorithm used is the same ISGPS-2000 as that used on GPS satellite downlinks. Each RTCM 2.x message consists of two header words followed by zero or more data words, depending upon the message type.</p>
+<p>An RTCM 3.x message begins with a fixed leader byte 0xD3. That is followed by six bits of version information and 10 bits of payload length information. Following that is the payload; following the payload is a 3-byte checksum of the payload using the Qualcomm CRC-24Q algorithm.</p> <h3>RTCM2 JSON FORMAT</h3>
+<p>Each RTCM2 message is dumped as a single JSON object per message, with the message fields as attributes of that object. Arrays of satellite, station, and constellation statistics become arrays of JSON sub-objects. Each sentence will normally also have a &quot;device&quot; field containing the pathname of the originating device.</p>
+<p>All attributes other than the device field are mandatory. Header attributes are emitted before others.</p> <h3>Header portion</h3>
+<p><b>Table 17. SKY object</b></p>
+<table border="1" style="border-style: solid;"> <tr> <td style="vertical-align: top;"><b>Name</b></td> <td style="vertical-align: top;"><b>Type</b></td> <td style="vertical-align: top;"><b>Description</b></td> </tr> <tr> <td style="vertical-align: top;">class</td> <td style="vertical-align: top;">string</td> <td style="vertical-align: top;">Fixed: &quot;RTCM2&quot;.</td> </tr> <tr> <td style="vertical-align: top;">type</td> <td style="vertical-align: top;">integer</td> <td style="vertical-align: top;">Message type (1-9).</td> </tr> <tr> <td style="vertical-align: top;">station_id</td> <td style="vertical-align: top;">integer</td> <td style="vertical-align: top;">The id of the GPS reference receiver. The LF transmitters also have (different) id numbers.</td> </tr> <tr> <td style="vertical-align: top;">zcount</td> <td style="vertical-align: top;">real</td> <td style="vertical-align: top;">The reference time of the corrections in the message in seconds within the current hour. Note that it is in GPS time, which is some seconds ahead of UTC (see the U.S. Naval Observatory’s [UTC-TAU] table of leap second corrections).</td> </tr> <tr> <td style="vertical-align: top;">seqnum</td> <td style="vertical-align: top;">integer</td> <td style="vertical-align: top;">Sequence number. Only 3 bits wide, wraps after 7.</td> </tr> <tr> <td style="vertical-align: top;">length</td> <td style="vertical-align: top;">integer</td> <td style="vertical-align: top;">The number of words after the header that comprise the message.</td> </tr> <tr> <td style="vertical-align: top;">station_health</td> <td style="vertical-align: top;">integer</td> <td style="vertical-align: top;">Station transmission status. Indicates the health of the beacon as a reference source. Any nonzero value means the satellite is probably transmitting bad data and should not be used in a fix. 6 means the transmission is unmonitored. 7 means the station is not working properly. Other values are defined by the beacon operator.</td> </tr>
+</table>
+
+<p>&lt;message type&gt; is one of</p>
+<p>1</p>
+<p>full corrections — one message containing corrections for all GPS satellites in view. This is not common.</p>
+<p>3</p>
+<p>reference station parameters — the position of the reference station GPS antenna.</p>
+<p>4</p>
+<p>datum — the datum to which the DGPS data is referred.</p>
+<p>5</p>
+<p>constellation health — information about the satellites the beacon can see.</p>
+<p>6</p>
+<p>null message — just a filler.</p>
+<p>7</p>
+<p>radio beacon almanac — information about this or other beacons.</p>
+<p>9</p>
+<p>subset corrections — a message containing corrections for only a subset of the GPS satellites in view.</p>
+<p>16</p>
+<p>special message — a text message from the beacon operator.</p>
+<p>31</p>
+<p>GLONASS subset corrections — a message containing corrections for a set of the GLONASS satellites in view.</p> <h3>Type 1 and 9: Correction data</h3>
+<p>One or more satellite objects follow the header for type 1 or type 9 messages. Here is the format:</p>
+<p><b>Table 18. Satellite object</b></p>
+<table border="1" style="border-style: solid;"> <tr> <td style="vertical-align: top;"><b>Name</b></td> <td style="vertical-align: top;"><b>Type</b></td> <td style="vertical-align: top;"><b>Description</b></td> </tr> <tr> <td style="vertical-align: top;">ident</td> <td style="vertical-align: top;">integer</td> <td style="vertical-align: top;">The PRN number of the satellite for which this is correction data. See &quot;&lt;&lt;PRNs&gt;&quot;</td> </tr> <tr> <td style="vertical-align: top;">udre</td> <td style="vertical-align: top;">integer</td> <td style="vertical-align: top;">User Differential Range Error (0-3). See the table following for values.</td> </tr> <tr> <td style="vertical-align: top;">iod</td> <td style="vertical-align: top;">integer</td> <td style="vertical-align: top;">Issue Of Data, matching the IOD for the current ephemeris of this satellite, as transmitted by the satellite. The IOD is a unique tag that identifies the ephemeris; the GPS using the DGPS correction and the DGPS generating the data must use the same orbital positions for the satellite.</td> </tr> <tr> <td style="vertical-align: top;">prc</td> <td style="vertical-align: top;">real</td> <td style="vertical-align: top;">The pseudorange error in meters for this satellite as measured by the beacon reference receiver at the epoch indicated by the z_count in the parent record.</td> </tr> <tr> <td style="vertical-align: top;">rrc</td> <td style="vertical-align: top;">real</td> <td style="vertical-align: top;">The rate of change of pseudorange error in meters/sec for this satellite as measured by the beacon reference receiver at the epoch indicated by the z_count field in the parent record. This is used to calculate pseudorange errors at other epochs, if required by the GPS receiver.</td> </tr>
+</table>
+
+<p>User Differential Range Error values are as follows:</p>
+<p><b>Table 19. UDRE values</b></p>
+<table border="1" style="border-style: solid;"> <tr> <td style="vertical-align: top;">0</td> <td style="vertical-align: top;">1-sigma error ⇐ 1 m</td> </tr> <tr> <td style="vertical-align: top;">1</td> <td style="vertical-align: top;">1-sigma error ⇐ 4 m</td> </tr> <tr> <td style="vertical-align: top;">2</td> <td style="vertical-align: top;">1-sigma error ⇐ 8 m</td> </tr> <tr> <td style="vertical-align: top;">3</td> <td style="vertical-align: top;">1-sigma error &gt; 8 m</td> </tr>
+</table>
+
+<p>Here’s an example:</p>
+ <pre>{&quot;class&quot;:&quot;RTCM2&quot;,&quot;type&quot;:1,
+    &quot;station_id&quot;:688,&quot;zcount&quot;:843.0,&quot;seqnum&quot;:5,&quot;length&quot;:19,&quot;station_health&quot;:6,
+    &quot;satellites&quot;:[
+        {&quot;ident&quot;:10,&quot;udre&quot;:0,&quot;iod&quot;:46,&quot;prc&quot;:-2.400,&quot;rrc&quot;:0.000},
+        {&quot;ident&quot;:13,&quot;udre&quot;:0,&quot;iod&quot;:94,&quot;prc&quot;:-4.420,&quot;rrc&quot;:0.000},
+        {&quot;ident&quot;:7,&quot;udre&quot;:0,&quot;iod&quot;:22,&quot;prc&quot;:-5.160,&quot;rrc&quot;:0.002},
+        {&quot;ident&quot;:2,&quot;udre&quot;:0,&quot;iod&quot;:34,&quot;prc&quot;:-6.480,&quot;rrc&quot;:0.000},
+        {&quot;ident&quot;:4,&quot;udre&quot;:0,&quot;iod&quot;:47,&quot;prc&quot;:-8.860,&quot;rrc&quot;:0.000},
+        {&quot;ident&quot;:8,&quot;udre&quot;:0,&quot;iod&quot;:76,&quot;prc&quot;:-7.980,&quot;rrc&quot;:0.002},
+        {&quot;ident&quot;:5,&quot;udre&quot;:0,&quot;iod&quot;:99,&quot;prc&quot;:-8.260,&quot;rrc&quot;:0.002},
+        {&quot;ident&quot;:23,&quot;udre&quot;:0,&quot;iod&quot;:81,&quot;prc&quot;:-8.060,&quot;rrc&quot;:0.000},
+        {&quot;ident&quot;:16,&quot;udre&quot;:0,&quot;iod&quot;:70,&quot;prc&quot;:-11.740,&quot;rrc&quot;:0.000},
+        {&quot;ident&quot;:30,&quot;udre&quot;:0,&quot;iod&quot;:4,&quot;prc&quot;:-18.960,&quot;rrc&quot;:-0.006},
+        {&quot;ident&quot;:29,&quot;udre&quot;:0,&quot;iod&quot;:101,&quot;prc&quot;:-24.960,&quot;rrc&quot;:-0.002}
+]}</pre> <h3>Type 3: Reference Station Parameters</h3>
+<p>Here are the payload members of a type 3 (Reference Station Parameters) message:</p>
+<p><b>Table 20. Reference Station Parameters</b></p>
+<table border="1" style="border-style: solid;"> <tr> <td style="vertical-align: top;"><b>Name</b></td> <td style="vertical-align: top;"><b>Type</b></td> <td style="vertical-align: top;"><b>Description</b></td> </tr> <tr> <td style="vertical-align: top;">x</td> <td style="vertical-align: top;">real</td> <td style="vertical-align: top;">ECEF X coordinate.</td> </tr> <tr> <td style="vertical-align: top;">y</td> <td style="vertical-align: top;">real</td> <td style="vertical-align: top;">ECEF Y coordinate.</td> </tr> <tr> <td style="vertical-align: top;">z</td> <td style="vertical-align: top;">real</td> <td style="vertical-align: top;">ECEF Z coordinate.</td> </tr>
+</table>
+
+<p>The coordinates are the position of the station, in meters to two <br/> decimal places, in Earth Centred Earth Fixed coordinates. These are usually referred to the WGS84 reference frame, but may be referred to NAD83 in the US (essentially identical to WGS84 for all except geodesists), or some other reference frame in other parts of the world.</p>
+<p>An invalid reference message is represented by a type 3 header without payload fields.</p>
+<p>Here’s an example:</p>
+ <pre>{&quot;class&quot;:&quot;RTCM2&quot;,&quot;type&quot;:3,
+    &quot;station_id&quot;:652,&quot;zcount&quot;:1657.2,&quot;seqnum&quot;:2,&quot;length&quot;:4,&quot;station_health&quot;:6,
+    &quot;x&quot;:3878620.92,&quot;y&quot;:670281.40,&quot;z&quot;:5002093.59
+}</pre> <h3>Type 4: Datum</h3>
+<p>Here are the payload members of a type 4 (Datum) message:</p>
+<p><b>Table 21. Datum</b></p>
+<table border="1" style="border-style: solid;"> <tr> <td style="vertical-align: top;"><b>Name</b></td> <td style="vertical-align: top;"><b>Type</b></td> <td style="vertical-align: top;"><b>Description</b></td> </tr> <tr> <td style="vertical-align: top;">dgnss_type</td> <td style="vertical-align: top;">string</td> <td style="vertical-align: top;">Either &quot;GPS&quot;, &quot;GLONASS&quot;, &quot;GALILEO&quot;, or &quot;UNKNOWN&quot;.</td> </tr> <tr> <td style="vertical-align: top;">dat</td> <td style="vertical-align: top;">integer</td> <td style="vertical-align: top;">0 or 1 and indicates the sense of the offset shift given by dx, dy, dz. dat = 0 means that the station coordinates (in the reference message) are referred to a local datum and that adding dx, dy, dz to that position will render it in GNSS coordinates (WGS84 for GPS). If dat = 1 then the ref station position is in GNSS coordinates and adding dx, dy, dz will give it referred to the local datum.</td> </tr> <tr> <td style="vertical-align: top;">datum_name</td> <td style="vertical-align: top;">string</td> <td style="vertical-align: top;">A standard name for the datum.</td> </tr> <tr> <td style="vertical-align: top;">dx</td> <td style="vertical-align: top;">real</td> <td style="vertical-align: top;">X offset.</td> </tr> <tr> <td style="vertical-align: top;">dy</td> <td style="vertical-align: top;">real</td> <td style="vertical-align: top;">Y offset.</td> </tr> <tr> <td style="vertical-align: top;">dz</td> <td style="vertical-align: top;">real</td> <td style="vertical-align: top;">Z offset.</td> </tr>
+</table>
+
+<p>&lt;dx&gt; &lt;dy&gt; &lt;dz&gt; are offsets to convert from local datum to GNSS datum or <br/> vice versa. These fields are optional.</p>
+<p>An invalid datum message is represented by a type 4 header without payload fields.</p> <h3>Type 5: Constellation Health</h3>
+<p>One or more of these follow the header for type 5 messages — one for each satellite.</p>
+<p>Here is the format:</p>
+<p><b>Table 22. Constellation health</b></p>
+<table border="1" style="border-style: solid;"> <tr> <td style="vertical-align: top;"><b>Name</b></td> <td style="vertical-align: top;"><b>Type</b></td> <td style="vertical-align: top;"><b>Description</b></td> </tr> <tr> <td style="vertical-align: top;">ident</td> <td style="vertical-align: top;">integer</td> <td style="vertical-align: top;">The PRN number of the satellite. See &quot;&lt;&lt;PRNs&gt;&quot;</td> </tr> <tr> <td style="vertical-align: top;">iodl</td> <td style="vertical-align: top;">bool</td> <td style="vertical-align: top;">True indicates that this information relates to the satellite information in an accompanying type 1 or type 9 message.</td> </tr> <tr> <td style="vertical-align: top;">health</td> <td style="vertical-align: top;">integer</td> <td style="vertical-align: top;">0 indicates that the satellite is healthy. Any other value indicates a problem (coding is not known).</td> </tr> <tr> <td style="vertical-align: top;">snr</td> <td style="vertical-align: top;">integer</td> <td style="vertical-align: top;">The carrier/noise ratio of the received signal in the range 25 to 55 dB(Hz).</td> </tr> <tr> <td style="vertical-align: top;">health_en</td> <td style="vertical-align: top;">bool</td> <td style="vertical-align: top;">If set to True it indicates that the satellite is healthy even if the satellite navigation data says it is unhealthy.</td> </tr> <tr> <td style="vertical-align: top;">new_data</td> <td style="vertical-align: top;">bool</td> <td style="vertical-align: top;">True indicates that the IOD for this satellite will soon be updated in type 1 or 9 messages.</td> </tr> <tr> <td style="vertical-align: top;">los_warning</td> <td style="vertical-align: top;">bool</td> <td style="vertical-align: top;">Line-of-sight warning. True indicates that the satellite will shortly go unhealthy.</td> </tr> <tr> <td style="vertical-align: top;">tou</td> <td style="vertical-align: top;">integer</td> <td style="vertical-align: top;">Healthy time remaining in seconds.</td> </tr>
+</table>
+ <h3>Type 6: Null</h3>
+<p>This just indicates a null message. There are no payload fields.</p> <h3>Unknown message</h3>
+<p>This format is used to dump message words in hexadecimal when the message type field doesn’t match any of the known ones.</p>
+<p>Here is the format:</p>
+<p><b>Table 23. Unknown Message</b></p>
+<table border="1" style="border-style: solid;"> <tr> <td style="vertical-align: top;"><b>Name</b></td> <td style="vertical-align: top;"><b>Type</b></td> <td style="vertical-align: top;"><b>Description</b></td> </tr> <tr> <td style="vertical-align: top;">data</td> <td style="vertical-align: top;">list</td> <td style="vertical-align: top;">A list of strings.</td> </tr>
+</table>
+
+<p>Each string in the array is a hex literal representing 30 bits of <br/> information, after parity checks and inversion. The high two bits should be ignored.</p> <h3>Type 7: Radio Beacon Almanac</h3>
+<p>Here is the format:</p>
+<p><b>Table 24. Constellation health</b></p>
+<table border="1" style="border-style: solid;"> <tr> <td style="vertical-align: top;"><b>Name</b></td> <td style="vertical-align: top;"><b>Type</b></td> <td style="vertical-align: top;"><b>Description</b></td> </tr> <tr> <td style="vertical-align: top;">lat</td> <td style="vertical-align: top;">real</td> <td style="vertical-align: top;">Latitude in degrees, of the LF transmitter antenna for the station for which this is an almanac. North is positive.</td> </tr> <tr> <td style="vertical-align: top;">lon</td> <td style="vertical-align: top;">real</td> <td style="vertical-align: top;">Longitude in degrees, of the LF transmitter antenna for the station for which this is an almanac. East is positive.</td> </tr> <tr> <td style="vertical-align: top;">range</td> <td style="vertical-align: top;">integer</td> <td style="vertical-align: top;">Published range of the station in km.</td> </tr> <tr> <td style="vertical-align: top;">frequency</td> <td style="vertical-align: top;">real</td> <td style="vertical-align: top;">Station broadcast frequency in kHz.</td> </tr> <tr> <td style="vertical-align: top;">health</td> <td style="vertical-align: top;">integer</td> <td style="vertical-align: top;">&lt;health&gt; is the health of the station for which this is an almanac. If it is non-zero, the station is issuing suspect data and should not be used for fixes. The ITU and RTCM104 standards differ about the mode detailed interpretation of the &lt;health&gt; field and even about its bit width.</td> </tr> <tr> <td style="vertical-align: top;">station_id</td> <td style="vertical-align: top;">integer</td> <td style="vertical-align: top;">The id of the transmitter. This is not the same as the reference id in the header, the latter being the id of the reference receiver.</td> </tr> <tr> <td style="vertical-align: top;">bitrate</td> <td style="vertical-align: top;">integer</td> <td style="vertical-align: top;">The transmitted bitrate.</td> </tr>
+</table>
+
+<p>Here’s an example:</p>
+ <pre>{&quot;class&quot;:&quot;RTCM2&quot;,&quot;type&quot;:9,&quot;station_id&quot;:268,&quot;zcount&quot;:252.6,
+        &quot;seqnum&quot;:4,&quot;length&quot;:5,&quot;station_health&quot;:0,
+        &quot;satellites&quot;:[
+            {&quot;ident&quot;:13,&quot;udre&quot;:0,&quot;iod&quot;:3,&quot;prc&quot;:-25.940,&quot;rrc&quot;:0.066},
+            {&quot;ident&quot;:2,&quot;udre&quot;:0,&quot;iod&quot;:73,&quot;prc&quot;:0.920,&quot;rrc&quot;:-0.080},
+            {&quot;ident&quot;:8,&quot;udre&quot;:0,&quot;iod&quot;:22,&quot;prc&quot;:23.820,&quot;rrc&quot;:0.014}
+]}</pre> <h3>Type 13: GPS Time of Week</h3>
+<p>Here are the payload members of a type 13 (Groumf Tramitter Parameters) message:</p>
+<p><b>Table 25. Ground Transmitter Parameters</b></p>
+<table border="1" style="border-style: solid;"> <tr> <td style="vertical-align: top;"><b>Name</b></td> <td style="vertical-align: top;"><b>Type</b></td> <td style="vertical-align: top;"><b>Description</b></td> </tr> <tr> <td style="vertical-align: top;">lat</td> <td style="vertical-align: top;">real</td> <td style="vertical-align: top;">Degrees latitude, signed. Positive is N, negative is S.</td> </tr> <tr> <td style="vertical-align: top;">lon</td> <td style="vertical-align: top;">real</td> <td style="vertical-align: top;">Degrees longitude, signed. Positive is E, negative is W.</td> </tr> <tr> <td style="vertical-align: top;">range</td> <td style="vertical-align: top;">integer</td> <td style="vertical-align: top;">Transmission range in km (1-1024).</td> </tr> <tr> <td style="vertical-align: top;">rangeflag</td> <td style="vertical-align: top;">bool</td> <td style="vertical-align: top;">If True, indicates that the estimated range is different from that found in the type 7 message (which contains the beacon’s listed range). Generally indicates a range reduction due to causes such as poor ionospheric conditions or reduced transmission power.</td> </tr> <tr> <td style="vertical-align: top;">status</td> <td style="vertical-align: top;">bool</td> <td style="vertical-align: top;">If True, signals user to expect a type 16 explanatory message associated with this station. Probably indicates some sort of unusual event.</td> </tr>
+</table>
+
+<p>This message type replaces message type 3 (Reference Station Parameters) <br/> in RTCM 2.3.</p> <h3>Type 14: GPS Time of Week</h3>
+<p>Here are the payload members of a type 14 (GPS Time of Week) message:</p>
+<p><b>Table 26. Reference Station Parameters</b></p>
+<table border="1" style="border-style: solid;"> <tr> <td style="vertical-align: top;"><b>Name</b></td> <td style="vertical-align: top;"><b>Type</b></td> <td style="vertical-align: top;"><b>Description</b></td> </tr> <tr> <td style="vertical-align: top;">hour</td> <td style="vertical-align: top;">integer</td> <td style="vertical-align: top;">Hour of week (0-167).</td> </tr> <tr> <td style="vertical-align: top;">leapsecs</td> <td style="vertical-align: top;">integer</td> <td style="vertical-align: top;">Leap Seconds (0-63).</td> </tr> <tr> <td style="vertical-align: top;">week</td> <td style="vertical-align: top;">integer</td> <td style="vertical-align: top;">GPS week (0-123).</td> </tr>
+</table>
+
+<p>Here’s an example:</p>
+ <pre>{&quot;class&quot;:&quot;RTCM2&quot;,&quot;type&quot;:14,&quot;station_id&quot;:652,&quot;zcount&quot;:1657.2,
+        &quot;seqnum&quot;:3,&quot;length&quot;:1,&quot;station_health&quot;:6,&quot;week&quot;:601,&quot;hour&quot;:109,
+        &quot;leapsecs&quot;:15}</pre> <h3>Type 16: Special Message</h3>
+<p><b>Table 27. Special Message</b></p>
+<table border="1" style="border-style: solid;"> <tr> <td style="vertical-align: top;"><b>Name</b></td> <td style="vertical-align: top;"><b>Type</b></td> <td style="vertical-align: top;"><b>Description</b></td> </tr> <tr> <td style="vertical-align: top;">message</td> <td style="vertical-align: top;">string</td> <td style="vertical-align: top;">A text message sent by the beacon operator.</td> </tr>
+</table>
+ <h3>Type 31: Correction data</h3>
+<p>One or more GLONASS satellite objects follow the header for type 1 or <br/> type 9 messages. Here is the format:</p>
+<p><b>Table 28. Satellite object</b></p>
+<table border="1" style="border-style: solid;"> <tr> <td style="vertical-align: top;"><b>Name</b></td> <td style="vertical-align: top;"><b>Type</b></td> <td style="vertical-align: top;"><b>Description</b></td> </tr> <tr> <td style="vertical-align: top;">ident</td> <td style="vertical-align: top;">integer</td> <td style="vertical-align: top;">The PRN number of the satellite for which this is correction data. See &quot;PRN, GNSS ID, SV ID, AND SIG ID&quot;</td> </tr> <tr> <td style="vertical-align: top;">udre</td> <td style="vertical-align: top;">integer</td> <td style="vertical-align: top;">User Differential Range Error (0-3). See the table following for values.</td> </tr> <tr> <td style="vertical-align: top;">change</td> <td style="vertical-align: top;">boolean</td> <td style="vertical-align: top;">Change-of-ephemeris bit.</td> </tr> <tr> <td style="vertical-align: top;">tod</td> <td style="vertical-align: top;">uinteger</td> <td style="vertical-align: top;">Count of 30-second periods since the top of the hour.</td> </tr> <tr> <td style="vertical-align: top;">prc</td> <td style="vertical-align: top;">real</td> <td style="vertical-align: top;">The pseudorange error in meters for this satellite as measured by the beacon reference receiver at the epoch indicated by the z_count in the parent record.</td> </tr> <tr> <td style="vertical-align: top;">rrc</td> <td style="vertical-align: top;">real</td> <td style="vertical-align: top;">The rate of change of pseudorange error in meters/sec for this satellite as measured by the beacon reference receiver at the epoch indicated by the z_count field in the parent record. This is used to calculate pseudorange errors at other epochs, if required by the GPS receiver.</td> </tr>
+</table>
+
+<p>Here’s an example:</p>
+ <pre>{&quot;class&quot;:&quot;RTCM2&quot;,&quot;type&quot;:31,&quot;station_id&quot;:652,&quot;zcount&quot;:1642.2,
+    &quot;seqnum&quot;:0,&quot;length&quot;:14,&quot;station_health&quot;:6,
+    &quot;satellites&quot;:[
+        {&quot;ident&quot;:5,&quot;udre&quot;:0,&quot;change&quot;:false,&quot;tod&quot;:0,&quot;prc&quot;:132.360,&quot;rrc&quot;:0.000},
+        {&quot;ident&quot;:15,&quot;udre&quot;:0,&quot;change&quot;:false,&quot;tod&quot;:0,&quot;prc&quot;:134.840,&quot;rrc&quot;:0.002},
+        {&quot;ident&quot;:14,&quot;udre&quot;:0,&quot;change&quot;:false,&quot;tod&quot;:0,&quot;prc&quot;:141.520,&quot;rrc&quot;:0.000},
+        {&quot;ident&quot;:6,&quot;udre&quot;:0,&quot;change&quot;:false,&quot;tod&quot;:0,&quot;prc&quot;:127.000,&quot;rrc&quot;:0.000},
+        {&quot;ident&quot;:21,&quot;udre&quot;:0,&quot;change&quot;:false,&quot;tod&quot;:0,&quot;prc&quot;:128.780,&quot;rrc&quot;:0.000},
+        {&quot;ident&quot;:22,&quot;udre&quot;:0,&quot;change&quot;:false,&quot;tod&quot;:0,&quot;prc&quot;:125.260,&quot;rrc&quot;:0.002},
+        {&quot;ident&quot;:20,&quot;udre&quot;:0,&quot;change&quot;:false,&quot;tod&quot;:0,&quot;prc&quot;:117.280,&quot;rrc&quot;:-0.004},
+        {&quot;ident&quot;:16,&quot;udre&quot;:0,&quot;change&quot;:false,&quot;tod&quot;:17,&quot;prc&quot;:113.460,&quot;rrc&quot;:0.018}
+]}</pre> <h2>RTCM3 DUMP FORMAT</h2>
+<p>The support for RTCM104v3 dumping is incomplete and buggy. Do not attempt to use it for production! Anyone interested in it should read the source code.</p> <h2>AIS DUMP FORMATS</h2>
+<p>AIS support is an extension. It may not be present if your instance of <b>gpsd</b> has been built with a restricted feature set.</p>
+<p>AIS packets are dumped as JSON objects with class &quot;AIS&quot;. Each AIS report object contains a &quot;type&quot; field giving the AIS message type and a &quot;scaled&quot; field telling whether the remainder of the fields are dumped in scaled or unscaled form. (These will be emitted before any type-specific fields.) It will also contain a &quot;device&quot; field naming the data source. Other fields have names and types as specified in the AIVDM/AIVDO Protocol Decoding document on the GPSD project website; each message field table may be directly interpreted as a specification for the members of the corresponding JSON object type.</p>
+<p>By default, certain scaling and conversion operations are performed for JSON output. Latitudes and longitudes are scaled to decimal degrees rather than the native AIS unit of 1/10000th of a minute of arc. Ship (but not air) speeds are scaled to knots rather than tenth-of-knot units. Rate of turn may appear as &quot;nan&quot; if is unavailable, or as one of the strings &quot;fastright&quot; or &quot;fastleft&quot; if it is out of the AIS encoding range; otherwise it is quadratically mapped back to the turn sensor number in degrees per minute. Vessel draughts are converted to decimal meters rather than native AIS decimeters. Various other scaling conversions are described in &quot;AIVDM/AIVDO Protocol Decoding&quot;.</p> <h2>SUBFRAME DUMP FORMATS</h2>
+<p>Subframe support is always compiled into <b>gpsd</b> but many GPSes do not output subframe data or the <b>gpsd</b> driver may not support subframes.</p>
+<p>Subframe packets are dumped as JSON objects with class &quot;SUBFRAME&quot;. Each subframe report object contains a &quot;frame&quot; field giving the subframe number, a &quot;tSV&quot; field for the transmitting satellite number, a &quot;TOW17&quot; field containing the 17 MSBs of the start of the next 12-second message and a &quot;scaled&quot; field telling whether the remainder of the fields are dumped in scaled or unscaled form. It will also contain a &quot;device&quot; field naming the data source. Each SUBFRAME object will have a sub-object specific to that subframe page type. Those sub-object fields have names and types similar to those specified in the IS-GPS-200 document; each message field table may be directly interpreted as a specification for the members of the corresponding JSON object type.</p>
+<p><b>Table 29. SUBFRAME object</b></p>
+<table border="1" style="border-style: solid;"> <tr> <td style="vertical-align: top;">Name</td> <td style="vertical-align: top;">Always?</td> <td style="vertical-align: top;">Type</td> <td style="vertical-align: top;">Description</td> </tr> <tr> <td style="vertical-align: top;">class</td> <td style="vertical-align: top;">Yes</td> <td style="vertical-align: top;">string</td> <td style="vertical-align: top;">Fixed: &quot;SUBFRAME&quot;</td> </tr> <tr> <td style="vertical-align: top;">device</td> <td style="vertical-align: top;">Yes</td> <td style="vertical-align: top;">string</td> <td style="vertical-align: top;">Name of the originating device.</td> </tr> <tr> <td style="vertical-align: top;">frame</td> <td style="vertical-align: top;">No</td> <td style="vertical-align: top;">integer</td> <td style="vertical-align: top;">Frame number</td> </tr> <tr> <td style="vertical-align: top;">gnssId</td> <td style="vertical-align: top;">Yes</td> <td style="vertical-align: top;">integer</td> <td style="vertical-align: top;">Constellation of transmitting satellite</td> </tr> <tr> <td style="vertical-align: top;">scaled</td> <td style="vertical-align: top;">Yes</td> <td style="vertical-align: top;">boolean</td> <td style="vertical-align: top;">True is values scaled</td> </tr> <tr> <td style="vertical-align: top;">tSV</td> <td style="vertical-align: top;">Yes</td> <td style="vertical-align: top;">integer</td> <td style="vertical-align: top;">ID of transmitting satellite (Not PRN)</td> </tr> <tr> <td style="vertical-align: top;">TOW17</td> <td style="vertical-align: top;">No</td> <td style="vertical-align: top;">integer</td> <td style="vertical-align: top;">Type 17 bits of the next GPS Time Of Week</td> </tr>
+</table>
+ <h2>PRN, GNSS ID, SV ID, AND SIG ID</h2>
+<p>This JSON refers to individual satellites by PRN, and by the combinarion <br/> of GNSS id and SV id.</p>
+<p>Beware. What most people think of as the PRN is not the PRN that each constellation (GPS, GLONASS, BeiDou, etc.) uses in its documentation.</p>
+<p>Each constellation numbers its PRNs starting from 1. GPS reserves all PRNs up to 1023. What most users think of as the PRN is what NMEA calls a PRN, which is not the native, standardized, PRN. NMEA PRNs started out as the GPS PRNs, but when other constellations became available, GNSS receiver vendors overloaded that NMEA field. Without standardizing, or coordinating, between themselves. Some receivers use different PRN mappings depending on runtime configuration. Don’t expect any specificity in an NMEA PRN, there is no consensus meaning.</p>
+<p>To leave this mess behind, receiver vendors now refer to each satellite by its constellation (GPS, GLONASS, etc.), and its PRN (starting at 1) within that constellation.</p>
+<p><b>gpsd</b> refers to each constellation by its gnssid, and each satellite within that constellation by its native PRN (svid). Of course there is no standardization, or consensus, on these ids, so <b>gpsd</b> decided on its own. These are loosely based on the u-blox usage:</p>
+<p><b>Table 30. gnssid and svid table</b></p>
+<table border="1" style="border-style: solid;"> <tr> <td style="vertical-align: top;"><b>Constellation</b></td> <td style="vertical-align: top;"><b>Abr</b></td> <td style="vertical-align: top;"><b>gnssid</b></td> <td style="vertical-align: top;"><b>svid (native PRN)</b></td> </tr> <tr> <td style="vertical-align: top;">BeiDou</td> <td style="vertical-align: top;">BD</td> <td style="vertical-align: top;">3</td> <td style="vertical-align: top;">1-37</td> </tr> <tr> <td style="vertical-align: top;">Galileo</td> <td style="vertical-align: top;">GA</td> <td style="vertical-align: top;">2</td> <td style="vertical-align: top;">1-36</td> </tr> <tr> <td style="vertical-align: top;">GLONASS</td> <td style="vertical-align: top;">GL</td> <td style="vertical-align: top;">6</td> <td style="vertical-align: top;">1-32, 255</td> </tr> <tr> <td style="vertical-align: top;">GPS</td> <td style="vertical-align: top;">GP</td> <td style="vertical-align: top;">0</td> <td style="vertical-align: top;">1-32</td> </tr> <tr> <td style="vertical-align: top;">IMES</td> <td style="vertical-align: top;">IM</td> <td style="vertical-align: top;">4</td> <td style="vertical-align: top;">1-10</td> </tr> <tr> <td style="vertical-align: top;">NavIC (IRNSS)</td> <td style="vertical-align: top;">IR</td> <td style="vertical-align: top;">7</td> <td style="vertical-align: top;">1-11</td> </tr> <tr> <td style="vertical-align: top;">QZSS</td> <td style="vertical-align: top;">QZ</td> <td style="vertical-align: top;">5</td> <td style="vertical-align: top;">1-7</td> </tr> <tr> <td style="vertical-align: top;">SBAS</td> <td style="vertical-align: top;">SB</td> <td style="vertical-align: top;">1</td> <td style="vertical-align: top;">120-158</td> </tr>
+</table>
+
+<p>Of course the story does not end there. Modern satellites transmit on <br/> more than one band (L1, L2, L5, etc.) and using more than one signal modulation (C/a, CM, CL. P, etc.). So a GPS satellellite (gnssid = 0), with a native PRN of 3 (svid = 3) may transmitting on L2 and L5 using several modulations. Each of those may be reported individually by your receiver, by Gisnal ID (sigid) with it own data on Health, SNR, Used, etc.</p>
+<p>If you have a multi band receiver, and really want to understand its sigids, then prepare to spend a lot of quality time with their documentation. As new receivers appear, with new bands and modulations, it is impossible to keep up. Here is a table of some sigids known to <b>gpsd</b>:</p>
+<p><b>Table 31. sigid table</b></p>
+<table border="1" style="border-style: solid;"> <tr> <td style="vertical-align: top;"><b>Constellation</b></td> <td style="vertical-align: top;"><b>sigid</b></td> <td style="vertical-align: top;"><b>signal name</b></td> </tr> <tr> <td style="vertical-align: top;">BeiDou</td> <td style="vertical-align: top;">0</td> <td style="vertical-align: top;">B1I D1</td> </tr> <tr> <td style="vertical-align: top;"></td> <td style="vertical-align: top;">1</td> <td style="vertical-align: top;">B1I D2</td> </tr> <tr> <td style="vertical-align: top;"></td> <td style="vertical-align: top;">2</td> <td style="vertical-align: top;">B2I D1</td> </tr> <tr> <td style="vertical-align: top;"></td> <td style="vertical-align: top;">3</td> <td style="vertical-align: top;">B2I D2</td> </tr> <tr> <td style="vertical-align: top;"></td> <td style="vertical-align: top;">7</td> <td style="vertical-align: top;">B2a</td> </tr> <tr> <td style="vertical-align: top;">Galileo</td> <td style="vertical-align: top;">0</td> <td style="vertical-align: top;">E1 C</td> </tr> <tr> <td style="vertical-align: top;"></td> <td style="vertical-align: top;">1</td> <td style="vertical-align: top;">E1 B</td> </tr> <tr> <td style="vertical-align: top;"></td> <td style="vertical-align: top;">3</td> <td style="vertical-align: top;">E5 aI</td> </tr> <tr> <td style="vertical-align: top;"></td> <td style="vertical-align: top;">4</td> <td style="vertical-align: top;">E5 aQ</td> </tr> <tr> <td style="vertical-align: top;"></td> <td style="vertical-align: top;">5</td> <td style="vertical-align: top;">E5 bl</td> </tr> <tr> <td style="vertical-align: top;"></td> <td style="vertical-align: top;">6</td> <td style="vertical-align: top;">E5 bQ</td> </tr> <tr> <td style="vertical-align: top;">GLONASS</td> <td style="vertical-align: top;">0</td> <td style="vertical-align: top;">L1 OF</td> </tr> <tr> <td style="vertical-align: top;"></td> <td style="vertical-align: top;">2</td> <td style="vertical-align: top;">L2 OF</td> </tr> <tr> <td style="vertical-align: top;">GPS</td> <td style="vertical-align: top;">0</td> <td style="vertical-align: top;">L1C/A</td> </tr> <tr> <td style="vertical-align: top;"></td> <td style="vertical-align: top;">3</td> <td style="vertical-align: top;">L2 CL</td> </tr> <tr> <td style="vertical-align: top;"></td> <td style="vertical-align: top;">4</td> <td style="vertical-align: top;">L2 CM</td> </tr> <tr> <td style="vertical-align: top;"></td> <td style="vertical-align: top;">6</td> <td style="vertical-align: top;">L5 I</td> </tr> <tr> <td style="vertical-align: top;"></td> <td style="vertical-align: top;">7</td> <td style="vertical-align: top;">L5 Q</td> </tr> <tr> <td style="vertical-align: top;">IRNSS</td> <td style="vertical-align: top;">??</td> <td style="vertical-align: top;"></td> </tr> <tr> <td style="vertical-align: top;">QZSS</td> <td style="vertical-align: top;">0</td> <td style="vertical-align: top;">L1C/A</td> </tr> <tr> <td style="vertical-align: top;"></td> <td style="vertical-align: top;">4</td> <td style="vertical-align: top;">L2 CM</td> </tr> <tr> <td style="vertical-align: top;"></td> <td style="vertical-align: top;">5</td> <td style="vertical-align: top;">L2 CL</td> </tr> <tr> <td style="vertical-align: top;">SBAS</td> <td style="vertical-align: top;">0</td> <td style="vertical-align: top;">L1C/A</td> </tr> <tr> <td style="vertical-align: top;"></td> <td style="vertical-align: top;">?</td> <td style="vertical-align: top;">L5I</td> </tr>
+</table>
+ <h2>READING</h2>
+<p>Reading the raw JSON can be tedious. You can pretty print, and <br/> colorize, your JSON with [jq] to make reading easier. Using <b>jq</b> to pretty print a JSON file can be as simple as:</p>
+ <pre>$ jq .  GPSD.json</pre> <p>To grab 10 seconds of live <b>gpsd</b> JSON, and pretty print it:</p>
+ <pre>$ gpspipe -w -x 10 | jq .</pre> <p>If you only want to see the TPV messages:</p>
+ <pre>$ gpspipe -w -x 10 | fgrep TPV | jq .</pre> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/8-gpsd/">gpsd</a></b>(8), <b><a href="/docs/linux/man/3-libgps/">libgps</a></b>(3), <b><a href="/docs/linux/man/3-libgpsmm/">libgpsmm</a></b>(3), <b><a href="/docs/linux/man/1-jq/">jq</a></b>(1)</p> <h2>RESOURCES</h2>
+<p><b>Project web site:</b> <i></i> &lt;https://gpsd.io/&gt;</p>
+<p> <br/> [RFC 2783]: <i></i> &lt;https://datatracker.ietf.org/doc/html/rfc2783&gt; <br/> Pulse-Per-Second API for UNIX-like Operating Systems</p>
+<p> <br/> [RFC 7159]: <i></i> &lt;https://datatracker.ietf.org/doc/html/rfc7159&gt; <br/> The JavaScript Object Notation (JSON) Data Interchange Format</p>
+<p> <br/> [jq]: <i></i> &lt;https://github.com/stedolan/jq&gt;</p>
+<p>: <i></i> &lt;https://maia.usno.navy.mil/ser7/tai-utc.dat&gt; USNO table of <br/> UTC to TAI corrections.</p> <h2>COPYING</h2>
+<p>This file is Copyright by the GPSD project <br/> SPDX-License-Identifier: BSD-2-clause</p> <h2>AUTHOR</h2>
+<p>Eric S. Raymond</p>

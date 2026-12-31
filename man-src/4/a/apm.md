@@ -4,62 +4,32 @@ name: "apm"
 section: "4"
 letter: "a"
 url: "/docs/linux/man/4-apm/"
-description: "apm – Alliance ProMotion video driver"
+description: "apm – APM BIOS interface"
 ---
 
-<p>apm &#8211; Alliance ProMotion video driver</p>
-<h2>Synopsis</h2>
-<pre><code>Section N'34'DeviceN'34'</code>
-<code> Identifier N'34'</code><i>devname</i><code>N'34'</code>
-<code> Driver N'34'apmN'34'</code>
-&nbsp;&nbsp;...
-<code>EndSection</code></pre>
-<h2>Description</h2>
-<p><code>apm </code> is an Xorg driver for Alliance ProMotion video cards. The driver is accelerated for supported hardware/depth combination. It supports framebuffer depths of 8, 15, 16, 24 and 32 bits. For 6420, 6422, AT24, AT3D and AT25, all depths are fully accelerated except 24 bpp for which only screen to screen copy and rectangle filling is accelerated.</p>
-<h2>Supported Hardware</h2>
-<p>The <code>apm</code> driver supports PCI and ISA video cards on the following Alliance ProMotion chipsets</p>
-<dl>
-<dt><code>ProMotion 6420</code></dt>
-<dt><code>ProMotion 6422</code></dt>
-<dt><code>AT24</code></dt>
-<dt><code>AT3D</code></dt>
-<dt><code>AT25</code></dt>
-</dl>
-<h2>Configuration Details</h2>
-<p>Please refer to <a href="/docs/linux/man/5-xorg-conf/">xorg.conf</a>(5) for general configuration details. This section only covers configuration details specific to this driver. </p>
-<p> The driver auto-detects the chipset type, but the following <code>ChipSet</code> names may optionally be specified in the config file <code>N&#8217;34&#8217;DeviceN&#8217;34&#8217;</code> section, and will override the auto-detection: </p>
-<dl>
-<dd>&quot;6422&quot;, &quot;at24&quot;, &quot;at3d&quot;. </dd>
-<p> The AT25 is Chipset &quot;at3d&quot; and the 6420 is 6422. </p>
-<p> The driver will auto-detect the amount of video memory present for all chips. The actual amount of video memory can also be specified with a <code>VideoRam</code> entry in the config file <code>N&#8217;34&#8217;DeviceN&#8217;34&#8217;</code> section. </p>
-<p> The following driver <code>Options</code> are supported:</p>
-<dl>
-<dt><code>Option N&#8217;34&#8217;HWCursorN&#8217;34&#8217; N&#8217;34&#8217;</code><i>boolean</i><code>N&#8217;34&#8217;</code></dt>
-<dd>Enable or disable the hardware cursor. Default: on.</dd>
-<dt><code>Option N&#8217;34&#8217;NoAccelN&#8217;34&#8217; N&#8217;34&#8217;</code><i>boolean</i><code>N&#8217;34&#8217;</code></dt>
-<dd>Disable or enable acceleration. Default: acceleration is enabled.</dd>
-<dt><code>Option N&#8217;34&#8217;NoLinearN&#8217;34&#8217; N&#8217;34&#8217;</code><i>boolean</i><code>N&#8217;34&#8217;</code></dt>
-<dd>Disable or enable use of linear frame buffer. Default: on. Note: it may or may not work. Tell me if you need it.</dd>
-<dt><code>Option N&#8217;34&#8217;PciRetryN&#8217;34&#8217; N&#8217;34&#8217;</code><i>boolean</i><code>N&#8217;34&#8217;</code></dt>
-<dd>Enable or disable PCI retries. Default: off.</dd>
-<dt><code>Option N&#8217;34&#8217;Remap_DPMS_OnN&#8217;34&#8217; N&#8217;34&#8217;</code><i>string</i><code>N&#8217;34&#8217;</code></dt>
-<dt><code>Option N&#8217;34&#8217;Remap_DPMS_StandbyN&#8217;34&#8217; N&#8217;34&#8217;</code><i>string</i><code>N&#8217;34&#8217;</code></dt>
-<dt><code>Option N&#8217;34&#8217;Remap_DPMS_SuspendN&#8217;34&#8217; N&#8217;34&#8217;</code><i>string</i><code>N&#8217;34&#8217;</code></dt>
-<dt><code>Option N&#8217;34&#8217;Remap_DPMS_OffN&#8217;34&#8217; N&#8217;34&#8217;</code><i>string</i><code>N&#8217;34&#8217;</code></dt>
-<dd>Remaps the corresponding DPMS events. I&#8217;ve found that my Hercules 128/3D swaps Off and Suspend events. You can correct that with </dd>
-<pre><dl><dl><dd><code>Option N'34'Remap_DPMS_SuspendN'34' N'34'OffN'34'</code>
-<code>Option N'34'Remap_DPMS_OffN'34' N'34'SuspendN'34'</code>
-</dd></dl></pre>
-<p>in the <code>Device</code> section of the config file.</p>
-<dl>
-<dt><code>Option N&#8217;34&#8217;SWCursorN&#8217;34&#8217; N&#8217;34&#8217;</code><i>boolean</i><code>N&#8217;34&#8217;</code></dt>
-<dd>Force the software cursor. Default: off.</dd>
-<dt><code>Option N&#8217;34&#8217;ShadowFBN&#8217;34&#8217; N&#8217;34&#8217;</code><i>boolean</i><code>N&#8217;34&#8217;</code></dt>
-<dd>Enable or disable use of the shadow framebuffer layer. Default: off.</dd></dl>
-</dl>
-</dl>
-</dl>
-<h2>See Also</h2>
-<p><a href="/docs/linux/man/1-xorg/">Xorg</a>(1), <a href="/docs/linux/man/5-xorg-conf/">xorg.conf</a>(5), <a href="/docs/linux/man/1-xserver/">Xserver</a>(1), <a href="/docs/linux/man/7-x/">X</a>(7)</p>
-<h2>Authors</h2>
-<p>Authors include: &#8230;</p>
+<p><code>apm</code> – APM BIOS interface</p> <h2>SYNOPSIS</h2>
+<pre><code>device apm</code></pre><h2>DEPRECATION NOTICE</h2>
+<p>This driver is scheduled for removal prior to the release of FreeBSD 13.0.</p> <h2>DESCRIPTION</h2>
+<p><code>apm</code> is an interface to the Intel / Microsoft APM (Advanced Power Management) BIOS on laptop PCs.</p>
+<p><code>apm</code> provides the following power management functions.</p>
+<ol> <li>When the system wakes up from suspended mode, <code>apm</code> adjusts the system clock to RTC.</li> <li>When the system wakes up from suspended mode, <code>apm</code> passes a message to syslogd(8) comprising of system wakeup time and elapsed time during suspended mode.</li> <li><code>apm</code> slows CPU clock when there are no system activities (runnable processes, interrupts, etc.). This function is available only on systems whose APM supports CPU idling.</li> <li><code>apm</code> exports an application interface as a character device. Applications can control APM, or retrieve APM status information via this interface. <code>apm</code> exports the following interfaces. These symbols are defined in <code>&lt;machine/apm_bios.h&gt;</code>. <dl> 
+<dt><b>APMIO_SUSPEND</b></dt> 
+<dd>Suspend system.</dd> 
+<dt><b>APMIO_GET</b></dt> 
+<dd>Get power management information.</dd> 
+<dt><b>APMIO_ENABLE</b></dt> <dd style="width: auto;"> </dd> 
+<dt><b>APMIO_DISABLE</b></dt> 
+<dd>Enable / Disable power management.</dd> 
+<dt><b>APMIO_HALTCPU</b></dt> <dd style="width: auto;"> </dd> 
+<dt><b>APMIO_NOTHALTCPU</b></dt> 
+<dd>Control execution of HLT in the kernel context switch routine.</dd> 
+<dt><b>APMIO_GETPWSTATUS</b></dt> 
+<dd>Get per battery information. <p>Some APM implementations execute the HLT (Halt CPU until an interrupt occurs) instruction in the “<i>Idle CPU</i>” call, while others do not. Thus enabling this may result in redundant HLT executions because “<i>Idle CPU</i>” is called from the kernel context switch routine that inherently executes HLT. This may reduce peak system performance.</p> <p>Also the system hangs up if HLT instruction is disabled in the kernel context switch routine, and if the APM implementation of the machine does not execute HLT in “<i>Idle CPU</i>”. On some implementations that do not support CPU clock slowdown, APM might not execute HLT. <code>apm</code> disables <b>APMIO_NOTHALTCPU</b> operation on such machines.</p> <p>The current version of <code>apm</code> does not call “<i>Idle CPU</i>” from the kernel context switch routine if clock slowdown is not supported, and it executes HLT instruction by default. Therefore, there is no need to use these two operations in most cases.</p> </dd> </dl> <p>These interfaces are used by apm(8).</p> </li> <li><code>apm</code> polls APM events and handles the following events. <table> <tr> <td><b>Name</b></td> <td><b>Action</b></td> <td><b>Description</b></td> </tr> <tr> <td><code>PMEV_STANDBYREQ</code></td> <td>suspend system</td> <td>standby request</td> </tr> <tr> <td><code>PMEV_SUSPENDREQ</code></td> <td>suspend system</td> <td>suspend request</td> </tr> <tr> <td><code>PMEV_USERSUSPENDREQ</code></td> <td>suspend system</td> <td>user suspend request</td> </tr> <tr> <td><code>PMEV_CRITSUSPEND</code></td> <td>suspend system</td> <td>critical suspend request</td> </tr> <tr> <td><code>PMEV_NORMRESUME</code></td> <td>resume system</td> <td>normal resume</td> </tr> <tr> <td><code>PMEV_CRITRESUME</code></td> <td>resume system</td> <td>critical resume</td> </tr> <tr> <td><code>PMEV_STANDBYRESUME</code></td> <td>resume system</td> <td>standby resume</td> </tr> <tr> <td><code>PMEV_BATTERYLOW</code></td> <td>notify message</td> <td>battery low</td> </tr> <tr> <td><code>PMEV_UPDATETIME</code></td> <td>adjust clock</td> <td>update time</td> </tr> </table> </li>
+</ol> <h2>SEE ALSO</h2>
+<p>apm(8), zzz(8)</p> <h2>AUTHORS</h2>
+<p>Tatsumi Hosokawa &lt;<a href="mailto:hosokawa@jp.FreeBSD.org">hosokawa@jp.FreeBSD.org</a>&gt;</p> <h2>BUGS</h2>
+<p>WARNING! Many, if not most, of the implementations of APM-bios in laptops today are buggy. You may be putting your LCD-display and batteries at a risk by using this interface. (The reason this is not a problem for MS-Windows is that they use the real-mode interface.) If you see any weird behavior from your system with this code in use, unplug the power and batteries ASAP, if not immediately, and disable this code.</p>
+<p>We are very interested in getting this code working, so please send your observations of any anomalous behavior to us.</p>
+<p>When <code>apm</code> is active, calling the BIOS setup routine by using hot-keys, may cause serious trouble when resuming the system. BIOS setup programs should be called during bootstrap, or from DOS.</p>
+<p>Some APM implementations cannot handle events such as pushing the power button or closing the cover. On such implementations, the system <var>must</var> be suspended <var>only</var> by using apm(8) or zzz(8).</p>
+<p>Disk spin-down, LCD backlight control, and power on demand have not been supported on the current version.</p>
