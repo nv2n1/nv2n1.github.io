@@ -8,16 +8,14 @@ url: "/docs/linux/man/1-sbsiglist/"
 description: "sbsiglist – Create EFI_SIGNATURE_LIST signature databases"
 ---
 
-<p> sbsiglist &#8211; Create EFI_SIGNATURE_LIST signature databases </p>
-<h2>SYNOPSIS</h2>
-<p> <code>sbsiglist</code> [<i>options</i>] <i>--owner &lt;guid&gt; --type &lt;type&gt; &lt;sig-file&gt;</i></p>
-<h2>DESCRIPTION</h2>
-<p> Create an EFI_SIGNATURE_LIST from a signature file Options:</p>
-<dl>
-<dt><code>--owner</code> &lt;guid&gt;</dt>
-<dd> Signature owner GUID</dd>
-<dt><code>--type</code> &lt;type&gt;</dt>
-<dd> Signature type. One of: x509 sha256</dd>
-<dt><code>--output</code> &lt;file&gt;</dt>
-<dd> write signed data to &lt;file&gt; (default &lt;sig-file&gt;.siglist) </dd>
+<p>sbsiglist – Create EFI_SIGNATURE_LIST signature databases</p> <h2>SYNOPSIS</h2>
+<pre><code>sbsiglist [options] --owner &lt;guid&gt; --type &lt;type&gt; &lt;sig-file&gt;</code></pre><h2>DESCRIPTION</h2>
+<p>Create an EFI_SIGNATURE_LIST from a signature file Options:</p>
+<dl> 
+<dt><b>--owner</b> &lt;guid&gt;</dt> 
+<dd>Signature owner GUID</dd> 
+<dt><b>--type</b> &lt;type&gt;</dt> 
+<dd>Signature type. One of: x509 sha256</dd> 
+<dt><b>--output</b> &lt;file&gt;</dt> 
+<dd>write signed data to &lt;file&gt; (default &lt;sig-file&gt;.siglist)</dd>
 </dl>

@@ -5,54 +5,39 @@ name: "siege"
 section: "1"
 letter: "s"
 url: "/docs/linux/man/1-siege/"
-description: "siege is a HTTP/FTP load tester and benchmarking utility."
+description: "siege – An HTTP/FTP load tester and benchmarking utility."
 ---
 
-<p> siege is a HTTP/FTP load tester and benchmarking utility. </p>
-<h2>SYNOPSIS</h2>
-<pre><code>
-siege[options] siege[options]&lt;URL&gt;
-        siege[options] - g&lt;URL&gt; siege[options] - f urls.txt
-</code></pre>
-<h2>DESCRIPTION</h2>
-<p> <tt>siege</tt> is a multi-threaded HTTP/FTP load tester and benchmarking utility. It supports most of the features detailed in RFCs 2616 (HTTP) and 959 (FTP). Properties can be set at both from the command line and in a configuration file. When the same propertie is set in both locations, the command line takes precedent. </p>
-<p> The default configuration file is <tt>$HOME</tt>/.siege/siege.conf If you don&#8217;t have a <tt>$HOME</tt>/.siege directory and a siege.conf and cookies.txt file, siege will generate a new config directory when it runs. You can generate your configu directory with the following command: siege.config</p>
-<h2>OPTIONS</h2>
-<h3>Option Syntax</h3>
-<p> <tt>siege</tt> supports long and short options. Short options look like this:<br/>
-&nbsp;-c 25<br/>
-&nbsp;-c25 </p>
-<p> Long options look like this:<br/>
-&nbsp;&#8211;concurrent=25</p>
-<h3>Option Values</h3>
-<dl>
-<dt><code>-V</code>, <code>--version</code></dt>
-<dd> Displays the <tt>siege</tt> release version and copyright information.</dd>
-<dt><code>-h</code>, <code>--help</code></dt>
-<dd> Prints a help message describing <tt>siege</tt>&#8216;s command-line options.</dd>
-<dt><code>-C</code>, <code>--config</code></dt>
-<dd> Prints a detailed summary of all the currently configured options, most of which are sent in <tt>$HOME</tt>/.siege/siege.conf</dd>
-<dt><code>-v</code>, <code>--vebose</code></dt>
-<dd> This directive puts <tt>siege</tt> into verbose mode which is actually a default setting. This command-line option is useful when the config file is set to &#8216;verbose = false&#8217; since it will allow you to override that. </dd>
-<p> By default <tt>siege</tt>&#8216;s verbose output is displayed in a color-coded style.<br/>
-&nbsp;&nbsp;*&nbsp;HTTP&nbsp;2xx is coded blue<br/>
-&nbsp;&nbsp;*&nbsp;HTTP&nbsp;3xx is coded cyan<br/>
-&nbsp;&nbsp;*&nbsp;HTTP&nbsp;4xx is coded magenta<br/>
-&nbsp;&nbsp;*&nbsp;HTTP&nbsp;5xx is coded red<br/>
-&nbsp;&nbsp;*&nbsp;HTTP&nbsp;cached is coded black </p>
-<p> NOTE: You can turn off color in siege.conf like this: &#8216;color = off&#8217;</p>
-<dt><code>-q</code>, <code>--quiet</code></dt>
-<dd> This directive silences <tt>siege</tt>. It is mostly used for scripting and is often used in conjunction with -g/&#8211;get. You can detect the success or failure of the run with its exit code. </dd>
-<p>  siege --quiet -g www.joedog.org<br/>
-  if [ $? -eq 0 ] ;<br/>
-  then<br/>
-      echo &#8220;Success&#8221; else echo &#8220;Failure&#8221; fi</p>
-<dt><code>-g </code><code>URL</code>, <code>--get=URL</code></dt>
-<dd> This option allows you to request a URL and watch the header transaction. There is a corresponding config file directive that allows you to set the request method for these requests: gmethod = HEAD|GET </dd>
-<pre>
-  $ siege -g &quot;<a rel="nofollow" href="https://www.joedog.org/">https://www.joedog.org/</a>&quot;
+<p>siege – An HTTP/FTP load tester and benchmarking utility.</p> <h2>SYNOPSIS</h2>
+<pre><code>  siege [options]
+  siege [options] &lt;URL&gt;
+  siege [options] -g &lt;URL&gt;
+  siege [options] -f urls.txt</code></pre><h2>DESCRIPTION</h2>
+<p>siege is a multi-threaded HTTP/FTP load tester and benchmarking utility. It supports most of the features detailed in RFCs 2616 (HTTP) and 959 (FTP). Properties can be set both from the command line and in a configuration file. When the same property is set in both locations, the command line takes precedence.</p>
+<p>The default configuration file is $HOME/.siege/siege.conf If you don't have a $HOME/.siege directory and a siege.conf and cookies.txt file, siege will generate a new config directory when it runs. You can generate your config directory with the following command: siege.config</p> <h2>OPTIONS</h2> <h3>Option Syntax</h3>
+<p>siege supports long and short options. Short options look like this: <br/> -c 25 <br/> -c25</p>
+<p>Long options look like this: <br/> --concurrent=25</p> <h3>Option Values</h3>
+<dl> 
+<dt><b>-V</b>, <b>--version</b></dt> 
+<dd>Displays the siege release version and copyright information.</dd> 
+<dt><b>-h</b>, <b>--help</b></dt> 
+<dd>Prints a help message describing siege's command-line options.</dd> 
+<dt><b>-C</b>, <b>--config</b></dt> 
+<dd>Prints a detailed summary of all the currently configured options, most of which are sent in $HOME/.siege/siege.conf</dd> 
+<dt><b>-v</b>, <b>--verbose</b></dt> 
+<dd>This directive puts siege into verbose mode which is actually a default setting. This command-line option is useful when the config file is set to 'verbose = false' since it will allow you to override that. <p>By default siege's verbose output is displayed in a color-coded style. <br/> * HTTP 2xx is coded blue <br/> * HTTP 3xx is coded cyan <br/> * HTTP 4xx is coded magenta <br/> * HTTP 5xx is coded red <br/> * HTTP cached is coded black</p> <p>NOTE: You can turn off color in siege.conf like this: 'color = off'</p> </dd> 
+<dt><b>-q</b>, <b>--quiet</b></dt> 
+<dd>This directive silences siege. It is mostly used for scripting and is often used in conjunction with -g/--get. You can detect the success or failure of the run with its exit code.  <pre>  siege --quiet -g www.joedog.org
+  if [ $? -eq 0 ] ; then
+    echo &quot;Success&quot;
+  else
+    echo &quot;Failure&quot;
+  fi
+    </pre> </dd> 
+<dt><b>-g URL</b>, <b>--get=URL</b></dt> 
+<dd>This option allows you to request a URL and watch the header transaction. There is a corresponding config file directive that allows you to set the request method for these requests: gmethod = HEAD|GET  <pre>  $ siege -g &quot;https://www.joedog.org/&quot;
   HEAD / HTTP/1.0
-  Host: <a rel="nofollow" href="http://www.joedog.org">www.joedog.org</a>
+  Host: www.joedog.org
   Accept: */*
   User-Agent: Mozilla/5.0 (unknown-x86_64-linux-gnu) Siege/4.0.0-beta5
   Connection: close
@@ -66,136 +51,152 @@ siege[options] siege[options]&lt;URL&gt;
   Expires: Tue, 09 Feb 2016 18:18:44 GMT
   Vary: Accept-Encoding,Cookie
   CF-RAY: 27219407eeff084a-IAD
-</pre>
-<p> NOTE: It&#8217;s best practice to quote the URL when it&#8217;s passed to <tt>siege</tt> from the the command-line.</p>
-<dt><code>-c </code><code>NUM</code>, <code>--concurrent=NUM</code></dt>
-<dd> This option allows you to set the concurrent number of users. The total number of users is technically limited to your computer&#8217;s resources. </dd>
-<p> You should not configure more users than your web server is configured to handle. For example, the default apache configuration is capped at 255 threads. If you run siege with -c 1024, then 769 siege users are left waiting for an apache handler. </p>
-<p> For this reason, the default siege configuration is capped at 255 users. You can increase that number inside siege.conf but if you make a mess, then please don&#8217;t complain to us.</p>
-<dt><code>-r </code><code>NUM</code>, <code>--reps=NUM|once</code></dt>
-<dd> This option tells each siege user how times it should run. The value should generally be a number greater than zero but it may be the keyword &#8216;once&#8217;. </dd>
-<p> If --reps=3 then each siege user will run three times before it exits. However, if --reps=once, then each user will run through the urls.txt file exactly one time. </p>
-<p> For more information about the urls.txt file, see option -f &lt;file&gt;, --file=&lt;file&gt;</p>
-<dt><code>-t NUMm</code>, <code>--time=NUMm</code></dt>
-<dd> This option is similar to --reps but instead of specifying the number of times each user should run, it specifies the amount of time each should run. </dd>
-<p> The value format is &#8220;NUMm&#8221;, where &#8220;NUM&#8221; is an amount of time and the &#8220;m&#8221; modifier is either S, M, or H for seconds, minutes and hours. To run <tt>siege</tt> for an hour, you could select any one of the following combinations: -t3600S, -t60M, -t1H. The modifier is not case sensitive, but it does require no space between the number and itself.</p>
-<dt><code>-d </code><code>NUM</code>, <code>--delay=NUM</code></dt>
-<dd> This option instructs <tt>siege</tt> how long to delay between each page request. The value NUM represents the number of seconds between each one. This number can be a decimal value. In fact the default is half a second (--delay=0.5). </dd>
-<p> The time between delay requests is NOT applied toward the transaction time. If two 0.1 second transactions have a 2 second delay between them, their average transaction time is run is 0.1 seconds. It is applied toward the total elapsed time. In this scenario, the elapsed time would be 2.2 seconds. </p>
-<p> NOTE: when the parser is enabled (see: -p/&#8211;parser), there is no delay between the page and its elements, i.e., style sheets, javascripts, etc. The delay is only between page requests.</p>
-<dt><code>-b</code>, <code>--benchmark</code></dt>
-<dd> This directive tells siege to go into benchmark mode. This means there is no delay between iterations.</dd>
-<dt><code>-i</code>, <code>--internet</code></dt>
-<dd> This option sets siege into what we call internet mode. It makes requests from the urls.txt file (see: -f &lt;file&gt; / --file=&lt;file&gt;) in random order.</dd>
-<dt><code>-f </code><code>FILE</code>, <code>--file=FILE</code></dt>
-<dd> This option tells siege to work with a list of urls inside a text file. The URLs are listed one per line. Unlike URLs that are passed as a command-line argument, the URLs in this file should not be quoted. </dd>
-<p> <tt>siege</tt>&#8216;s urls.txt parser supports comments and variables.</p>
-<dt><code>-R </code><code>FILE</code>, <code>--rc=FILE</code></dt>
-<dd> This directive allows you to set an alternative resource file. By default, the siegerc file is <tt>$HOME</tt>/.siege/siege.conf With this directive, you can override the default and use an alternative file.</dd>
-<dt><code>-L </code><code>FILE</code>, <code>--log=FILE</code></dt>
-<dd> The default log file is <tt>$prefix</tt>/var/log/siege.log. This directive allows you to specify and alternative file for logging.</dd>
-<dt><code>-m &quot;string&quot;</code>, <code>--mark=&quot;string&quot;</code></dt>
-<dd> This option allows you to log a message to the log file before your stats are written there. It is generally used to identify the proceding run. You could, for example, mark the file with your command-line parameters so it&#8217;s understood what configuration generated the following data.</dd>
-<dt><code>-H &quot;header: value&quot;</code>, <code>--header=&quot;Header: value&quot;</code></dt>
-<dd> This options allows you to set a custom header in the request. Generally speaking, this request will override an existing header. The Cookie header is a special case. If you set -H &#8220;Cookie: value&#8221; then siege will send that cookie in addition to the other ones.</dd>
-<dt><code>-A &quot;string&quot;</code>, <code>--agent=&quot;string&quot;</code></dt>
-<dd> This option allows you to override the default user-agent with a custom one. </dd>
-<pre>
-  siege --agent=&quot;JoeDog Jr. in da hizzle&quot;
-</pre>
-<p> Will set this header: </p>
-<pre>
-  User-agent: JoeDog Jr. in da hizzle
-</pre>
-<p> Alternatively, you could set the User-agent with the -H/&#8211;header option above.</p>
-<dt><code>-T &quot;text&quot;</code>, <code>--content-type=&quot;text&quot;</code></dt>
-<dd> This is another set header shortcut. You use this option to override the default Content-type request header.</dd></dl>
-<h2>URL FORMAT</h2>
-<p> <tt>siege</tt> supports RFC 1738 URL formats but it takes pains to implement commonly used shortcuts for your convenience. In addition to RFC 1738 formats, siege introduces its own URL format to indicate protocol method. </p>
-<p> An RFC 1738 URL looks like this:<br/>
-&nbsp;&nbsp;&lt;scheme&gt;://&lt;username&gt;:&lt;password&gt;@&lt;hostname&gt;:&lt;port&gt;/&lt;path&gt;;&lt;params&gt;?&lt;query&gt;#&lt;frag&gt; </p>
-<p> A <tt>siege</tt> URL with a method idicator looks like this:<br/>
-&nbsp;&nbsp;&lt;scheme&gt;://&lt;username&gt;:&lt;password&gt;@&lt;hostname&gt;:&lt;port&gt;/&lt;path&gt;&nbsp;POST&nbsp;&lt;query&gt; </p>
-<p> You can also post the contents of a file using the redirect character like this:<br/>
-&nbsp;&nbsp;&lt;scheme&gt;://&lt;username&gt;:&lt;password&gt;@&lt;hostname&gt;:&lt;port&gt;/&lt;path&gt;&nbsp;POST&nbsp;&lt;/home/jeff/haha.txt </p>
-<p> Here&#8217;s two examples with the <tt>siege</tt> method indicator:<br/>
-&nbsp;&nbsp;<a rel="nofollow" href="http://www.joedog.org/">http://www.joedog.org/</a>&nbsp;POST&nbsp;haha=papa&amp;dada=mama<br/>
-&nbsp;&nbsp;<a href="ftp://ftp.armstrong.com/">ftp://ftp.armstrong.com/</a>&nbsp;PUT&nbsp;&lt;/home/jdfulmer/etc/tests/bbc.jpg </p>
-<p> NOTE: If you set URLs with method indicators at the command-line, then you MUST quote the thing or your shell will treat it like three separate arguments. If the URL is in a urls.txt file, then you shouldn&#8217;t quote it. </p>
-<p> As mentioned above, <tt>siege</tt> goes to great lengths to allow commonly used shortcuts that you&#8217;re used to from most browser implementations. It treats many parts of the 1738 URL as optional. In this example, the parts in brackets are optional:<br/>
-&nbsp;&nbsp;[<a href="scheme://]">scheme://]</a>&nbsp;host.domain.xxx&nbsp;[:port]&nbsp;[/path/file] </p>
-<p> When <tt>siege</tt> receives a host name it builds the URL with default assumptions. <a rel="nofollow" href="http://www.joedog.org">www.joedog.org</a> becomes <a href="http://www.joedog.org:80/">http://www.joedog.org:80/</a></p>
-<h2>URLS.txt FILE</h2>
-<p> From the section called Option Syntax above we learn that <tt>siege</tt> can take a URL as an argument. <tt>siege</tt> -c -r2 <a rel="nofollow" href="http://www.joedog.org">www.joedog.org</a> will request the JoeDog index page twice. But what if you want to hit large portions of the site? <tt>siege</tt> will allow you to fill a file with URLs so that it can run through list. </p>
-<p> The format for the file is one URL per line:<br/>
-&nbsp;&nbsp;<a rel="nofollow" href="https://www.joedog.org/">https://www.joedog.org/</a><br/>
-&nbsp;&nbsp;<a rel="nofollow" href="https://www.joedog.org/haha/">https://www.joedog.org/haha/</a><br/>
-&nbsp;&nbsp;<a rel="nofollow" href="https://www.joedog.org/haha/">https://www.joedog.org/haha/</a>&nbsp;POST&nbsp;homer=simpson&amp;marge=doestoo </p>
-<p> The file also supports UNIX-style commenting:<br/>
-&nbsp;&nbsp;#&nbsp;Comment looks like this<br/>
-&nbsp;&nbsp;<a rel="nofollow" href="https://www.joedog.org/">https://www.joedog.org/</a><br/>
-&nbsp;&nbsp;<a rel="nofollow" href="https://www.joedog.org/haha/">https://www.joedog.org/haha/</a><br/>
-&nbsp;&nbsp;<a rel="nofollow" href="https://www.joedog.org/haha/">https://www.joedog.org/haha/</a>&nbsp;POST&nbsp;homer=simpson&amp;marge=doestoo </p>
-<p> It supports shell-style variable declaration and references. This is convenient if you want to run the same test on two different tiers or two different shemes: </p>
-<pre>
-  SCHEME=https
+    </pre> <p>NOTE: It's a best practice to quote the URL when it's passed to siege from the the command-line.</p> </dd> 
+<dt><b>-p URL</b>, <b>--print=URL</b></dt> 
+<dd>This option is similar to -g / --get but it PRINTS the page it received from the server.  <pre>  $ siege -p http://www.joedog.org/
+  GET / HTTP/1.0
+  Host: www.joedog.org
+  Accept: */*
+  User-Agent: Mozilla/5.0 (unknown-x86_64-linux-gnu) Siege/4.0.3rc1
+  Connection: close
+  HTTP/1.1 301 Moved Permanently
+  Date: Wed, 19 Oct 2016 16:58:13 GMT
+  Content-Type: text/html; charset=iso-8859-1
+  Location: https://www.joedog.org/
+  Server: cloudflare-nginx
+  Connection: close
+  &lt;!DOCTYPE HTML PUBLIC &quot;-//IETF//DTD HTML 2.0//EN&quot;&gt;
+  &lt;html&gt;&lt;head&gt;
+  &lt;title&gt;301 Moved Permanently&lt;/title&gt;
+  &lt;/head&gt;&lt;body&gt;
+  &lt;h1&gt;Moved Permanently&lt;/h1&gt;
+  &lt;p&gt;The document has moved &lt;a href=&quot;https://www.joedog.org/&quot;&gt;here&lt;/a&gt;.&lt;/p&gt;
+  &lt;hr&gt;
+  &lt;address&gt;Apache/2.2.31 (Amazon) Server at www.joedog.org Port 80&lt;/address&gt;
+  &lt;/body&gt;&lt;/html&gt;
+    </pre> </dd> 
+<dt><b>-c NUM</b>, <b>--concurrent=NUM</b></dt> 
+<dd>This option allows you to set the concurrent number of users. The total number of users is technically limited to your computer's resources. <p>You should not configure more users than your web server is configured to handle. For example, the default apache configuration is capped at 255 threads. If you run siege with -c 1024, then 769 siege users are left waiting for an apache handler.</p> <p>For this reason, the default siege configuration is capped at 255 users. You can increase that number inside siege.conf but if you make a mess, then please don't complain to us.</p> </dd> 
+<dt><b>-r NUM</b>, <b>--reps=NUM|once</b></dt> 
+<dd>This option tells each siege user how many times it should run. The value should generally be a number greater than zero but it may be the keyword 'once'. <p>If --reps=3 then each siege user will run three times before it exits. However, if --reps=once, then each user will run through the urls.txt file exactly one time.</p> <p>For more information about the urls.txt file, see option -f &lt;file&gt;, --file=&lt;file&gt;</p> </dd> 
+<dt><b>-t NUMm</b>, <b>--time=NUMm</b></dt> 
+<dd>This option is similar to --reps but instead of specifying the number of times each user should run, it specifies the amount of time each should run. <p>The value format is &quot;NUMm&quot;, where &quot;NUM&quot; is an amount of time and the &quot;m&quot; modifier is either S, M, or H for seconds, minutes and hours. To run siege for an hour, you could select any one of the following combinations: -t3600S, -t60M, -t1H. The modifier is not case sensitive, but it does require no space between the number and itself.</p> </dd> 
+<dt><b>-d NUM</b>, <b>--delay=NUM</b></dt> 
+<dd>This option instructs siege how long to delay between each page request. The value NUM represents the number of seconds between each one. This number can be a decimal value. In fact the default is half a second (--delay=0.5). <p>The time between delay requests is NOT applied toward the transaction time. If two 0.1 second transactions have a 2 second delay between them, their average transaction time is 0.1 seconds. It is applied toward the total elapsed time. In this scenario, the elapsed time would be 2.2 seconds.</p> <p>NOTE: when the parser is enabled (see: -p/--parser), there is no delay between the page and its elements, i.e., style sheets, javascripts, etc. The delay is only between page requests.</p> </dd> 
+<dt><b>-b</b>, <b>--benchmark</b></dt> 
+<dd>This directive tells siege to go into benchmark mode. This means there is no delay between iterations.</dd> 
+<dt><b>-i</b>, <b>--internet</b></dt> 
+<dd>This option sets siege into what we call internet mode. It makes requests from the urls.txt file (see: -f &lt;file&gt; / --file=&lt;file&gt;) in random order.</dd> 
+<dt><b>-f FILE</b>, <b>--file=FILE</b></dt> 
+<dd>This option tells siege to work with a list of urls inside a text file. The URLs are listed one per line. Unlike URLs that are passed as a command-line argument, the URLs in this file should not be quoted. <p>siege's urls.txt parser supports comments and variables. Since siege uses the dollar sign ($) as a prefix for scalar variables, you should escape any variable you want to send to the server:</p>  <pre>  https://$(HOST)/siege/jsoner.php POST {&quot;price&quot;: &quot;\$10 per mile&quot;}
+    </pre> </dd> 
+<dt><b>-R FILE</b>, <b>--rc=FILE</b></dt> 
+<dd>This directive allows you to set an alternative resource file. By default, the siegerc file is $HOME/.siege/siege.conf With this directive, you can override the default and use an alternative file.</dd> 
+<dt><b>-L FILE</b>, <b>--log=FILE</b></dt> 
+<dd>The default log file is $prefix/var/log/siege.log. This directive allows you to specify an alternative file for logging.</dd> 
+<dt><b>-m &quot;string&quot;</b>, <b>--mark=&quot;string&quot;</b></dt> 
+<dd>This option allows you to log a message to the log file before your stats are written there. It is generally used to identify the proceeding run. You could, for example, mark the file with your command-line parameters so it's understood what configuration generated the following data.</dd> 
+<dt><b>-H &quot;header: value&quot;</b>, <b>--header=&quot;Header: value&quot;</b></dt> 
+<dd>This options allows you to set a custom header in the request. Generally speaking, this header will override an existing header. The Cookie header is a special case. If you set -H &quot;Cookie: value&quot; then siege will send that cookie in addition to the other ones.</dd> 
+<dt><b>-A &quot;string&quot;</b>, <b>--agent=&quot;string&quot;</b></dt> 
+<dd>This option allows you to override the default user-agent with a custom one.  <pre>  siege --agent=&quot;JoeDog Jr. in da hizzle&quot;
+    </pre> <p>Will set this header:</p>  <pre>  User-agent: JoeDog Jr. in da hizzle
+    </pre> <p>Alternatively, you could set the User-agent with the -H/--header option above.</p> </dd> 
+<dt><b>-T &quot;text&quot;</b>, <b>--content-type=&quot;text&quot;</b></dt> 
+<dd>This is another set header shortcut. You use this option to override the default Content-type request header.</dd> 
+<dt><b>--no-parser</b></dt> 
+<dd>Turn off the HTML parser. When siege downloads a page, it parses it for additional page elements such as style-sheets, javascript and images. It will make additional requests for any elements it finds. With this option enabled, siege will stop after it pulls down the main page.</dd> 
+<dt><b>--no-follow</b></dt> 
+<dd>This directive instructs siege not to follow 3xx redirects.</dd>
+</dl> <h2>URL FORMAT</h2>
+<p>siege supports RFC 1738 URL formats but it takes pains to implement commonly used shortcuts for your convenience. In addition to RFC 1738 formats, siege introduces its own URL format to indicate protocol method.</p>
+<p>An RFC 1738 URL looks like this: <br/> &lt;scheme&gt;://&lt;username&gt;:&lt;password&gt;@&lt;hostname&gt;:&lt;port&gt;/&lt;path&gt;;&lt;params&gt;?&lt;query&gt;#&lt;frag&gt;</p>
+<p>A siege URL with a method indicator looks like this: <br/> &lt;scheme&gt;://&lt;username&gt;:&lt;password&gt;@&lt;hostname&gt;:&lt;port&gt;/&lt;path&gt; POST &lt;query&gt;</p>
+<p>You can also post the contents of a file using the redirect character like this: <br/> &lt;scheme&gt;://&lt;username&gt;:&lt;password&gt;@&lt;hostname&gt;:&lt;port&gt;/&lt;path&gt; POST &lt;/home/jeff/haha.txt</p>
+<p>Here are two examples with the siege method indicator: <br/> http://www.joedog.org/ POST haha=papa&amp;dada=mama <br/> ftp://ftp.armstrong.com/ PUT &lt;/home/jdfulmer/etc/tests/bbc.jpg</p>
+<p>NOTE: If you set URLs with method indicators at the command-line, then you MUST quote the thing or your shell will treat it like three separate arguments. If the URL is in a urls.txt file, then you shouldn't quote it.</p>
+<p>As mentioned above, siege goes to great lengths to allow commonly used shortcuts that you're used to from most browser implementations. It treats many parts of the 1738 URL as optional. In this example, the parts in brackets are optional: <br/> [scheme://] host.domain.xxx [:port] [/path/file]</p>
+<p>When siege receives a host name it builds the URL with default assumptions. www.joedog.org becomes http://www.joedog.org:80/</p> <h2>URLS.txt FILE</h2>
+<p>From the section called Option Syntax above we learn that siege can take a URL as an argument. siege -c -r2 www.joedog.org will request the JoeDog index page twice. But what if you want to hit large portions of the site? siege will allow you to fill a file with URLs so that it can run through list.</p>
+<p>The format for the file is one URL per line: <br/> https://www.joedog.org/ <br/> https://www.joedog.org/haha/ <br/> https://www.joedog.org/haha/ POST homer=simpson&amp;marge=doestoo</p>
+<p>The file also supports UNIX-style commenting: <br/> # Comment looks like this <br/> https://www.joedog.org/ <br/> https://www.joedog.org/haha/ <br/> https://www.joedog.org/haha/ POST homer=simpson&amp;marge=doestoo</p>
+<p>It supports shell-style variable declaration and references. This is convenient if you want to run the same test on two different tiers or two different schemes:</p>
+
+<pre>  SCHEME=https
   HOST=bart.joedog.org
   $(SCHEME)://$(HOST)/
   $(SCHEME)://$(HOST)/haha/
   $(SCHEME)://$(HOST)/haha/ POST homer=simpson&amp;marge=doestoo
 </pre>
-<p> You can tell siege about this file with the -f/&#8211;file option:<br/>
-&nbsp;&nbsp;siege -c1 -r50 -f&nbsp;/home/jeff/urls.txt</p>
-<h2>PERFORMANCE STATISTICS</h2>
-<p> When its run is complete, siege will gather performance data from all its clients and summarize them after the run. (You can also choose to log these numbers). The command-line output is modeled after Lincoln Stein&#8217;s torture.pl script: </p>
-<pre><code>
-Transactions : 2000 hits
-        Availability : 100.00 %
-    Elapsed time : 58.57 secs
-        Data transferred : 5.75 MB
-            Response time : 0.25 secs
-                Transaction rate : 34.15 trans /
-    sec
-        Throughput : 0.10 MB /
-    sec
-        Concurrency : 8.45 Successful transactions : 2000 Failed transactions : 0 Longest transaction : 4.62 Shortest transaction : 0.00 Transactions
-            This number represents the total number of HTTP requests.In this example,
-    we ran 25 simulated users[-c25] and each ran ten times
-                                                [-r10]
-                                                    .Twenty -
-                                            five times ten equals 250 so why is the transaction
-                                                total 2000
-    ? That's because siege counts every request. This run  included a META redirect,
-    a 301 redirect and the page it requested
-            contained several elements that were also downloaded.Availability
-                This is the percentage of socket connections successfully handled
-                    by the server.It is the result of socket
-                    failures(including
-                                 timeouts) divided by the sum of all connection attempts.This
-        number does not include 400 and
-        500 level server errors which are
-        recorded in "Failed transactions" described below.Elapsed time
-        The duration of the entire siege test.This is measured from the
-        time the user invokes siege until the last simulated user
-        completes its transactions.Shown above,
-    the test took 14.67 seconds to complete.Data transferred
-    The sum of data transferred to every siege simulated user.It
-    includes the header information as well as content.Because it
-    includes header information,
-    the number reported by siege will
-    be larger then the number reported by the server.In internet
-    mode,
-    which hits random URLs in a configuration file, this number is expected to vary from run to run.Response time The average time it took to respond to each simulated user's requests. Transaction rate The average number of transactions the server was able to handle per second, in a nutshell : it is the count of all transactions divided by elapsed time.Throughput The average number of bytes transferred every second from the server to all the simulated users.Concurrency This is the average number of simultaneous connections.The metric is calculated like this : the sum of all transaction times divided by elapsed time(how long siege ran) Successful transactions The number of times the server responded with a return code &lt; 400. Failed transactions The number of times the socket transactions failed which includes socket timeouts.Longest transaction The greatest amount of time that any single transaction took, out of all transactions.Shortest transaction The smallest amount of time that any single transaction took, out of all transactions.
-</code></pre>
-<h2>AUTHOR</h2>
-<p> <tt>Jeffrey Fulmer, et al.</tt> &lt;jeff [at] joedog.org&gt; is the primary author of <tt>siege</tt>. Numerous people throughout the globe also contributed to this program. Their contributions are noted in the source code ChangeLog</p>
-<h2>COPYRIGHT</h2>
-<p> Copyright <tt></tt> by <tt>Jeffrey Fulmer, et al.</tt> &lt;jeff [at] joedog.org&gt; </p>
-<p> This program is free software; you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation; either version 2 of the License, or (at your option) any later version. </p>
-<p> This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details. </p>
-<p> You should have received a copy of the GNU General Public License along with this program; if not, write to the Free Software Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.</p>
-<h2>AVAILABILITY</h2>
-<p> The most recent released version of <tt>siege</tt> is available by HTTP download:<br/>
-&nbsp;&nbsp;<a rel="nofollow" href="http://download.joedog.org/pub/siege">http://download.joedog.org/pub/siege</a></p>
-<h2>SEE ALSO</h2>
-<p> <i><a href="/docs/linux/man/1-siege-config/">siege.config</a></i>(1) <i><a href="/docs/linux/man/1-bombardment/">bombardment</a></i>(1) <i><a href="/docs/linux/man/1-siege2csv/">siege2csv</a></i>(1) </p>
+<p>You can tell siege about this file with the -f/--file option: <br/> siege -c1 -r50 -f /home/jeff/urls.txt</p> <h2>PERFORMANCE STATISTICS</h2>
+<p>When its run is complete, siege will gather performance data from all its clients and summarize them after the run. (You can also choose to log these numbers). The command-line output is modeled after Lincoln Stein's torture.pl script:</p>
+
+<pre>  Transactions:                   2000 hits
+  Availability:                 100.00 %
+  Elapsed time:                  58.57 secs
+  Data transferred:               5.75 MB
+  Response time:                  0.25 secs
+  Transaction rate:              34.15 trans/sec
+  Throughput:                     0.10 MB/sec
+  Concurrency:                    8.45
+  Successful transactions:        2000
+  Failed transactions:               0
+  Longest transaction:            4.62
+  Shortest transaction:           0.00
+  Transactions
+      This number represents the total number of HTTP requests. In this
+      example, we ran 25 simulated users [-c25] and each ran ten times
+      [-r10]. Twenty-five times ten equals 250 so why is the transaction 
+      total 2000? That's because siege counts every request. This run 
+      included a META redirect, a 301 redirect and the page it requested 
+      contained several elements that were also downloaded.
+  Availability
+      This is the percentage of socket connections successfully handled 
+      by the server. It is the result of socket failures (including 
+      timeouts) divided by the sum of all connection attempts. This 
+      number does not include 400 and 500 level server errors which are
+      recorded in &quot;Failed transactions&quot; described below.  
+  Elapsed time
+      The duration of the entire siege test. This is measured from the 
+      time the user invokes siege until the last simulated user 
+      completes its transactions. Shown above, the test took 58.57 
+      seconds to complete.
+  Data transferred
+      The sum of data transferred to every siege simulated user. It 
+      includes the header information as well as content. Because it
+      includes header information, the number reported by siege will 
+      be larger then the number reported by the server. In internet 
+      mode, which hits random URLs in a configuration file, this 
+      number is expected to vary from run to run.
+  Response time
+      The average time it took to respond to each simulated user's requests.
+  Transaction rate
+      The average number of transactions the server was able to handle
+      per second, in a nutshell: it is the count of all transactions 
+      divided by elapsed time.
+  Throughput
+      The average number of bytes transferred every second from the 
+      server to all the simulated users.
+  Concurrency
+      This is the average number of simultaneous connections. The metric
+      is calculated like this: the sum of all transaction times divided
+      by elapsed time (how long siege ran) 
+  Successful transactions
+      The number of times the server responded with a return code &lt; 400.
+  Failed transactions
+      The number of times the socket transactions failed which includes 
+      socket timeouts.
+  Longest transaction
+      The greatest amount of time that any single transaction took, out 
+      of all transactions.
+  Shortest transaction
+      The smallest amount of time that any single transaction took, out
+      of all transactions.
+</pre> <h2>AUTHOR</h2>
+<p>Jeffrey Fulmer, et al. &lt;jeff@joedog.org&gt; is the primary author of siege. Numerous people throughout the globe also contributed to this program. Their contributions are noted in the source code ChangeLog</p> <h2>COPYRIGHT</h2>
+<p>Copyright  by Jeffrey Fulmer, et al. &lt;jeff@joedog.org&gt;</p>
+<p>This program is free software; you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation; either version 2 of the License, or (at your option) any later version.</p>
+<p>This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details.</p>
+<p>You should have received a copy of the GNU General Public License along with this program; if not, write to the Free Software Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.</p> <h2>AVAILABILITY</h2>
+<p>The most recent released version of siege is available by HTTP download: <br/> http://download.joedog.org/pub/siege</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-siege-config/">siege.config</a></b>(1) <b><a href="/docs/linux/man/1-bombardment/">bombardment</a></b>(1) <b><a href="/docs/linux/man/1-siege2csv/">siege2csv</a></b>(1)</p>

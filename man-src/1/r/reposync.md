@@ -5,76 +5,51 @@ name: "reposync"
 section: "1"
 letter: "r"
 url: "/docs/linux/man/1-reposync/"
-description: "reposync – synchronize yum repositories to a local directory"
+description: "reposync – redirecting to DNF reposync Plugin"
 ---
 
-<p> reposync &#8211; synchronize yum repositories to a local directory</p>
-<h2>SYNOPSIS</h2>
-<p> <code>reposync</code> [options]</p>
-<h2>DESCRIPTION</h2>
-<p> <code>reposync</code> is used to synchronize a remote yum repository to a local directory, using yum to retrieve the packages.</p>
-<h2>OPTIONS</h2>
-<dl>
-<dt><code>-h, --help</code></dt>
-<dd> Display a help message, and then quit.</dd>
-<dt><code>-c CONFIG, --config=CONFIG</code></dt>
-<dd> Config file to use (defaults to /etc/yum.conf).</dd>
-<dt><code>-a ARCH, --arch=ARCH</code></dt>
-<dd> Act as if running the specified arch (default: current arch, note: does not override $releasever. x86_64 is a superset for i*86.).</dd>
-<dt><code>--source</code></dt>
-<dd> Also download .src.rpm files.</dd>
-<dt><code>-r REPOID, --repoid=REPOID</code></dt>
-<dd> Specify repo ids to query, can be specified multiple times (default is all enabled).</dd>
-<dt><code>-e CACHEDIR, --cachedir CACHEDIR</code></dt>
-<dd> Directory in which to store metadata.</dd>
-<dt><code>-t, --tempcache</code></dt>
-<dd> Use a temp dir for storing/accessing yum-cache.</dd>
-<dt><code>-d, --delete</code></dt>
-<dd> Delete local packages no longer present in repository.</dd>
-<dt><code>-p DESTDIR, --download_path=DESTDIR</code></dt>
-<dd> Path to download packages to: defaults to current directory.</dd>
-<dt><code>--norepopath</code></dt>
-<dd> Don&#8217;t add the reponame to the download path. Can only be used when syncing a single repository (default is to add the reponame).</dd>
-<dt><code>-g, --gpgcheck</code></dt>
-<dd> Remove packages that fail GPG signature checking after downloading. exit status is &#8216;1&#8217; if at least one package was removed.</dd>
-<dt><code>-u, --urls</code></dt>
-<dd> Just list urls of what would be downloaded, don&#8217;t download.</dd>
-<dt><code>-l, --plugins</code></dt>
-<dd> Enable yum plugin support.</dd>
-<dt><code>-m, --downloadcomps</code></dt>
-<dd> Also download comps.xml.</dd>
-<dt><code>--download-metadata</code></dt>
-<dd> Download all the non-default metadata.</dd>
-<dt><code>-n, --newest-only</code></dt>
-<dd> Download only newest packages per-repo.</dd>
-<dt><code>-q, --quiet</code></dt>
-<dd> Output as little information as possible.</dd></dl>
-<h2>EXAMPLES</h2>
-<dl>
-<dt>Sync all packages from the &#8216;updates&#8217; repo to the current directory:</dt>
-<dd> <code> reposync --repoid=updates</code></dd>
-<dt>Sync only the newest packages from the &#8216;updates&#8217; repo to the current directory:</dt>
-<dd> <code> reposync -n --repoid=updates</code></dd>
-<dt>Sync packages from the &#8216;updates&#8217; and &#8216;extras&#8217; repos to the current directory:</dt>
-<dd> <code> reposync --repoid=updates --repoid=extras</code></dd>
-<dt>Sync all packages from the &#8216;updates&#8217; repo to the <code>repos</code> directory:</dt>
-<dd> <code> reposync -p repos --repoid=updates</code></dd>
-<dt>Sync all packages from the &#8216;updates&#8217; repo to the <code>repos</code> directory excluding x86_64 arch. Edit <i>/etc/yum.conf</i> adding option <code>exclude=*.x86_64</code>. Then:</dt>
-<dd> <code>reposync -p repos --repoid=updates</code></dd></dl>
-<h2>FILES</h2>
-<p> <code>reposync</code> uses the yum libraries for retrieving information and packages. If no configuration file is specified, the default yum configuration will be used. </p>
-<pre>
-/etc/yum.conf
-/etc/yum/repos.d/
-</pre>
-<h2>SEE ALSO</h2>
-<pre>
-<i>yum.conf (5)</i>
-<a rel="nofollow" href="http://yum.baseurl.org/">http://yum.baseurl.org/</a>
-</pre>
-<h2>AUTHORS</h2>
-<pre>
-See the Authors file included with this program.
-</pre>
-<h2>BUGS</h2>
-<p> There are of course no bugs, but should you find any, you should first consult the FAQ section on <a rel="nofollow" href="http://yum.baseurl.org/wiki/Faq">http://yum.baseurl.org/wiki/Faq</a> and if unsuccessful in finding a resolution contact the mailing list: yum-devel [at] lists.baseurl.org. To file a bug use <a rel="nofollow" href="http://bugzilla.redhat.com">http://bugzilla.redhat.com</a> for Fedora/RHEL/Centos related bugs and <a rel="nofollow" href="http://yum.baseurl.org/report">http://yum.baseurl.org/report</a> for all other bugs. </p>
+<p>reposync – redirecting to DNF reposync Plugin</p>
+<p>Synchronize packages of a remote DNF repository to a local directory.</p> <h2>SYNOPSIS</h2>
+<pre><code>dnf reposync [options]</code></pre><h2>DESCRIPTION</h2>
+<p><i>reposync</i> makes local copies of remote repositories. Packages that are already present in the local directory are not downloaded again.</p> <h2>OPTIONS</h2>
+<p>All general DNF options are accepted. Namely, the <b>--repoid</b> option can be used to specify the repositories to synchronize. See <i>Options</i> in <b><a href="/docs/linux/man/8-dnf/">dnf</a>(8)</b> for details.</p> <dl> 
+<dt><b><b>-a &lt;architecture&gt;, --arch=&lt;architecture&gt;</b></b></dt> 
+<dd>Download only packages of given architectures (default is all architectures). Can be used multiple times.</dd> 
+<dt><b><b>--delete</b></b></dt> 
+<dd>Delete local packages no longer present in repository.</dd> 
+<dt><b><b>--download-metadata</b></b></dt> 
+<dd>Download all repository metadata. Downloaded copy is instantly usable as a repository, no need to run createrepo_c on it. When the option is used with <i>–newest-only</i>, only latest packages will be downloaded, but metadata will still contain older packages. It might be useful to update metadata using <i>createrepo_c –update</i> to remove the packages with missing RPM files from metadata. Otherwise, DNF ends with an error due to the missing files whenever it tries to download older packages.</dd> 
+<dt><b><b>-g, --gpgcheck</b></b></dt> 
+<dd>Remove packages that fail GPG signature checking after downloading. Exit code is <b>1</b> if at least one package was removed. Note that for repositories with <b>gpgcheck=0</b> set in their configuration the GPG signature is not checked even with this option used.</dd> 
+<dt><b><b>-m, --downloadcomps</b></b></dt> 
+<dd>Also download and uncompress comps.xml. Consider using <b>--download-metadata</b> option which will download all available repository metadata.</dd> 
+<dt><b><b>--metadata-path</b></b></dt> 
+<dd>Root path under which the downloaded metadata are stored. It defaults to <b>--download-path</b> value if not given.</dd> 
+<dt><b><b>-n, --newest-only</b></b></dt> 
+<dd>Download only newest packages per-repo.</dd> 
+<dt><b><b>--norepopath</b></b></dt> 
+<dd>Don’t add the reponame to the download path. Can only be used when syncing a single repository (default is to add the reponame).</dd> 
+<dt><b><b>-p &lt;download-path&gt;, --download-path=&lt;download-path&gt;</b></b></dt> 
+<dd>Root path under which the downloaded repositories are stored, relative to the current working directory. Defaults to the current working directory. Every downloaded repository has a subdirectory named after its ID under this path.</dd> 
+<dt><b><b>--safe-write-path</b></b></dt> 
+<dd>Specify the filesystem path prefix under which the reposync is allowed to write. If not specified it defaults to download path of the repository. Useful for repositories that use relative locations of packages out of repository directory (e.g. “../packages_store/foo.rpm”). Use with care, any file under the <b>safe-write-path</b> can be overwritten. Can be only used when syncing a single repository.</dd> 
+<dt><b><b>--remote-time</b></b></dt> 
+<dd>Try to set the timestamps of the downloaded files to those on the remote side.</dd> 
+<dt><b><b>--source</b></b></dt> 
+<dd>Download only source packages.</dd> 
+<dt><b><b>-u, --urls</b></b></dt> 
+<dd>Just print urls of what would be downloaded, don’t download.</dd>
+</dl><h2>EXAMPLES</h2> <dl> 
+<dt><b><b>dnf reposync --repoid=the_repo</b></b></dt> 
+<dd>Synchronize all packages from the repository with id “the_repo”. The synchronized copy is saved in “the_repo” subdirectory of the current working directory.</dd> 
+<dt><b><b>dnf reposync -p /my/repos/path --repoid=the_repo</b></b></dt> 
+<dd>Synchronize all packages from the repository with id “the_repo”. In this case files are saved in “/my/repos/path/the_repo” directory.</dd> 
+<dt><b><b>dnf reposync --repoid=the_repo --download-metadata</b></b></dt> 
+<dd>Synchronize all packages and metadata from “the_repo” repository.</dd>
+</dl><p>Repository synchronized with <b>--download-metadata</b> option can be directly used in DNF for example by using <b>--repofrompath</b> option:</p>
+<p><b>dnf --repofrompath=syncedrepo,the_repo --repoid=syncedrepo list --available</b></p> <h2>SEE ALSO</h2> <dl> 
+<dt>•</dt> 
+<dd><b><a href="/docs/linux/man/8-dnf/">dnf</a>(8)</b>, DNF Command Reference</dd>
+</dl><h2>Author</h2>
+<p>See AUTHORS in your Core DNF Plugins distribution</p> <h2>Copyright</h2>
+<p>2014, Red Hat, Licensed under GPLv2+</p>

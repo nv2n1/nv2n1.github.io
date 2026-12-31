@@ -8,116 +8,67 @@ url: "/docs/linux/man/1-runscript/"
 description: "runscript – script interpreter for minicom"
 ---
 
-<p> runscript - script interpreter for minicom  </p>
-<h2>SYNOPSIS</h2>
-<p> <code>runscript</code> scriptname [logfile [homedir]]  </p>
-<h2>DESCRIPTION</h2>
-<p> <code>runscript</code> is a simple script interpreter that can be called from within the minicom communications program to automate tasks like logging in to a Unix system or your favorite BBS.  </p>
-<h2>INVOCATION</h2>
-<p> The program expects a script name and optionally a filename and the user&#8217;s home directory as arguments, and it expects that it&#8217;s input and output are connected to the &quot;remote end&quot;, the system you are connecting to. All messages from <code>runscript</code> meant for the local screen are directed to the <code>stderr</code> output. All this is automatically taken care of if you run it from <code>minicom</code>. The logfile and home directory parameters are only used to tell the log command the name of the logfile and where to write it. If the homedir is omitted, runscript uses the directory found in the $HOME environment variable. If also the logfile name is omitted, the log commands are ignored.  </p>
-<h2>KEYWORDS</h2>
-<dl>
-<dt>Runscript recognizes the following commands:</dt>
-<dd> <p> <br/>
- </p>
- </dd>
-<dl>
-<dd> <pre><code>expect send goto gosub return !
-exit print set inc dec if
-timeout verbose sleep break call log
-</code></pre>
- </dd></dl>
-</dl>
-<h2>OVERVIEW OF KEYWORDS</h2>
-<dl>
-<dt><code>send &lt;string&gt;</code></dt>
-<dd> <p> &lt;string&gt; is sent to the modem. It is followed by a &#8216;\r&#8217;. &lt;string&gt; can be: <br/>
-&nbsp;&nbsp;- regular text, e.g.&nbsp;&#8216;send hello&#8217; <br/>
-&nbsp;&nbsp;- text enclosed in quotes, e.g.&nbsp;&#8216;send&nbsp;&quot;hello world&quot;&#8216; </p>
- </dd>
-<dt><br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Within&nbsp;&lt;string&gt;&nbsp;the following sequences are recognized:</dt>
-<dd> <p> <br/>
-&nbsp;\n - newline <br/>
-&nbsp;\r - carriage return <br/>
-&nbsp;\a - bell <br/>
-&nbsp;\b - backspace <br/>
-&nbsp;\c - don&#8217;t send the default&nbsp;&#8216;\r&#8217;. <br/>
-&nbsp;\f - formfeed <br/>
-&nbsp;\^&nbsp;- the&nbsp;^&nbsp;character <br/>
-&nbsp;\o - send character&nbsp;<code>o</code>&nbsp;(<code>o</code>&nbsp;is an octal number) </p>
-<p> <br/>
- Control characters can be used in the string with the ^ prefix (^A to ^Z, ^[, ^, ^], ^^ and ^_). If you need to send the ^ character, you must prefix it with the \ escape character. <br/>
- Also $(environment_variable) can be used, for example $(TERM). Minicom passes three special environment variables: $(LOGIN), which is the username, $(PASS), which is the password, as defined in the proper entry of the dialing directory, and $(TERMLIN) which is the number of actual terminal lines on your screen (that is, the statusline excluded). </p>
- </dd>
-<dt><code>print &lt;string&gt;</code></dt>
-<dd> <p> Prints &lt;string&gt; to the local screen. Default followed by &#8216;\r\n&#8217;. See the description of &#8216;send&#8217; above. </p>
- </dd>
-<dt><code>label:</code></dt>
-<dd> <p> Declares a label (with the name &#8216;label&#8217;) to use with goto or gosub. </p>
- </dd>
-<dt><code>goto &lt;label&gt;</code></dt>
-<dd> <p> Jump to another place in the program. </p>
- </dd>
-<dt><code>gosub &lt;label&gt;</code></dt>
-<dd> <p> Jumps to another place in the program. When the statement &#8216;return&#8217; is encountered, control returns to the statement after the gosub. Gosub&#8217;s can be nested. </p>
- </dd>
-<dt><code>return</code></dt>
-<dd> <p> Return from a gosub. </p>
- </dd>
-<dt><code>! &lt;command&gt;</code></dt>
-<dd> <p> Runs a shell for you in which &#8216;command&#8217; is executed. On return, the variable &#8216;$?&#8216; is set to the exit status of this command, so you can subsequently test it using &#8216;if&#8217;. </p>
- </dd>
-<dt><code>exit [value]</code></dt>
-<dd> <p> Exit from &quot;runscript&quot; with an optional exit status. (default 1) </p>
- </dd>
-<dt><code>set &lt;variable&gt; &lt;value&gt;</code></dt>
-<dd> <p> Sets the value of &lt;variable&gt; (which is a single letter a-z) to the value &lt;value&gt;. If &lt;variable&gt; does not exist, it will be created. &lt;value&gt; can be a integer value or another variable. </p>
- </dd>
-<dt><code>inc &lt;variable&gt;</code></dt>
-<dd> <p> Increments the value of &lt;variable&gt; by one. </p>
- </dd>
-<dt><code>dec &lt;variable&gt;</code></dt>
-<dd> <p> Decrements the value of &lt;variable&gt; by one. </p>
- </dd>
-<dt><code>if &lt;value&gt; &lt;operator&gt; &lt;value&gt; &lt;statement&gt;</code></dt>
-<dd> <p> Conditional execution of &lt;statement&gt;. &lt;operator&gt; can be &lt;, &gt;, != or =. Eg, &#8216;if a &gt; 3 goto exitlabel&#8217;. </p>
- </dd>
-<dt><code>timeout &lt;value&gt;</code></dt>
-<dd> <p> Sets the global timeout. By default, &#8216;runscript&#8217; will exit after 120 seconds. This can be changed with this command. Warning: this command acts differently within an &#8216;expect&#8217; statement, but more about that later. </p>
- </dd>
-<dt><code>verbose &lt;on|off&gt;</code></dt>
-<dd> <p> By default, this is &#8216;on&#8217;. That means that anything that is being read from the modem by &#8216;runscript&#8217;, gets echoed to the screen. This is so that you can see what &#8216;runscript&#8217; is doing. </p>
- </dd>
-<dt><code>sleep &lt;value&gt;</code></dt>
-<dd> <p> Suspend execution for &lt;value&gt; seconds. </p>
- </dd>
-<dt><code>expect</code></dt>
-<dd> <pre><code>  expect {
-    pattern [statement]
-    pattern [statement]
+<p>runscript – script interpreter for minicom</p> <h2>SYNOPSIS</h2>
+<pre><code>runscript scriptname [logfile [homedir]]</code></pre><h2>DESCRIPTION</h2>
+<p><b>runscript</b> is a simple script interpreter that can be called from within the minicom communications program to automate tasks like logging in to a Unix system or your favorite BBS.</p> <h2>INVOCATION</h2>
+<p>The program expects a script name and optionally a filename and the user's home directory as arguments, and it expects that it's input and output are connected to the &quot;remote end&quot;, the system you are connecting to. All messages from <b>runscript</b> meant for the local screen are directed to the <b>stderr</b> output. All this is automatically taken care of if you run it from <b>minicom</b>. The logfile and home directory parameters are only used to tell the log command the name of the logfile and where to write it. If the homedir is omitted, runscript uses the directory found in the $HOME environment variable. If also the logfile name is omitted, the log commands are ignored.</p> <h2>KEYWORDS</h2>
+<dl> 
+<dt>Runscript recognizes the following commands:</dt> 
+<dd></dd>
+</dl> <pre>expect   send     goto     gosub    return   !&lt;   !
+exit     print    set      inc      dec      if   timeout
+verbose  sleep    break    call     log
+</pre> <h2>OVERVIEW OF KEYWORDS</h2>
+<dl> 
+<dt><b>send &lt;string&gt;</b></dt> 
+<dd>&lt;string&gt; is sent to the modem. It is followed by a '\r'. &lt;string&gt; can be: <br/> - regular text, e.g. 'send hello' <br/> - text enclosed in quotes, e.g. 'send &quot;hello world&quot;'</dd> 
+<dt> <br/> Within &lt;string&gt; the following sequences are recognized:</dt> 
+<dd>\n - newline <br/> \r - carriage return <br/> \a - bell <br/> \b - backspace <br/> \c - don't send the default '\r'. <br/> \f - formfeed <br/> \^ - the ^ character <br/> \o - send character <b>o</b> (<b>o</b> is an octal number) <p>Control characters can be used in the string with the ^ prefix (^A to ^Z, ^[, ^ ^], ^^ and ^_). If you need to send the ^ character, you must prefix it with the \ escape character. <br/> Octal characters are either four-digit or delimited by a non-digit character, e.g. the null character may be sent with \0000 and 'send 1234' is equivalent to 'send \0061234'. <br/> Also $(environment_variable) can be used, for example $(TERM). Minicom passes three special environment variables: $(LOGIN), which is the username, $(PASS), which is the password, as defined in the proper entry of the dialing directory, and $(TERMLIN) which is the number of actual terminal lines on your screen (that is, the statusline excluded).</p> </dd> 
+<dt><b>print &lt;string&gt;</b></dt> 
+<dd>Prints &lt;string&gt; to the local screen. Default followed by '\r\n'. See the description of 'send' above.</dd> 
+<dt><b>label:</b></dt> 
+<dd>Declares a label (with the name 'label') to use with goto or gosub.</dd> 
+<dt><b>goto &lt;label&gt;</b></dt> 
+<dd>Jump to another place in the program.</dd> 
+<dt><b>gosub &lt;label&gt;</b></dt> 
+<dd>Jumps to another place in the program. When the statement 'return' is encountered, control returns to the statement after the gosub. Gosub's can be nested.</dd> 
+<dt><b>return</b></dt> 
+<dd>Return from a gosub.</dd> 
+<dt><b>! &lt;command&gt;</b></dt> 
+<dd>Runs a shell for you in which 'command' is executed. On return, the variable '$?' is set to the exit status of this command, so you can subsequently test it using 'if'.</dd> 
+<dt><b>!&lt; &lt;command&gt;</b></dt> 
+<dd>Runs a shell for you in which 'command' is executed. The stdout output of the command execution will be sent to the modem. On return, the variable '$?' is set to the exit status of this command, so you can subsequently test it using 'if'.</dd> 
+<dt><b>exit [value]</b></dt> 
+<dd>Exit from &quot;runscript&quot; with an optional exit status. (default 1)</dd> 
+<dt><b>set &lt;variable&gt; &lt;value&gt;</b></dt> 
+<dd>Sets the value of &lt;variable&gt; (which is a single letter a-z) to the value &lt;value&gt;. If &lt;variable&gt; does not exist, it will be created. &lt;value&gt; can be a integer value or another variable.</dd> 
+<dt><b>inc &lt;variable&gt;</b></dt> 
+<dd>Increments the value of &lt;variable&gt; by one.</dd> 
+<dt><b>dec &lt;variable&gt;</b></dt> 
+<dd>Decrements the value of &lt;variable&gt; by one.</dd> 
+<dt><b>if &lt;value&gt; &lt;operator&gt; &lt;value&gt; &lt;statement&gt;</b></dt> 
+<dd>Conditional execution of &lt;statement&gt;. &lt;operator&gt; can be &lt;, &gt;, != or =. Eg, 'if a &gt; 3 goto exitlabel'.</dd> 
+<dt><b>timeout &lt;value&gt;</b></dt> 
+<dd>Sets the global timeout. By default, 'runscript' will exit after 120 seconds. This can be changed with this command. Warning: this command acts differently within an 'expect' statement, but more about that later.</dd> 
+<dt><b>verbose &lt;on|off&gt;</b></dt> 
+<dd>By default, this is 'on'. That means that anything that is being read from the modem by 'runscript', gets echoed to the screen. This is so that you can see what 'runscript' is doing.</dd> 
+<dt><b>sleep &lt;value&gt;</b></dt> 
+<dd>Suspend execution for &lt;value&gt; seconds.</dd> 
+<dt><b>expect</b></dt> 
+<dd> <pre>  expect {
+    pattern  [statement]
+    pattern  [statement]
     [timeout &lt;value&gt; [statement] ]
     ....
-  }
-</code></pre>
-<p> The most important command of all. Expect keeps reading from the input until it reads a pattern that matches one of the specified ones. If expect encounters an optional statement after that pattern, it will execute it. Otherwise the default is to just break out of the expect. &#8216;pattern&#8217; is a string, just as in &#8216;send&#8217; (see above). Normally, expect will timeout in 60 seconds and just exit, but this can be changed with the timeout command. </p>
- </dd>
-<dt><code>break</code></dt>
-<dd> <p> Break out of an &#8216;expect&#8217; statement. This is normally only useful as argument to &#8216;timeout&#8217; within an expect, because the default action of timeout is to exit immediately. </p>
- </dd>
-<dt><code>call &lt;scriptname&gt;</code></dt>
-<dd> <p> Transfers control to another scriptfile. When that scriptfile finishes without errors, the original script will continue. </p>
- </dd>
-<dt><code>log &lt;text&gt;</code></dt>
-<dd> <p> Write text to the logfile. </p>
- </dd></dl>
-<h2>NOTES</h2>
-<p> If you want to make your script to exit minicom (for example when you use minicom to dial up your ISP, and then start a PPP or SLIP session from a script), try the command &quot;! killall -9 minicom&quot; as the last script command. The -9 option should prevent minicom from hanging up the line and resetting the modem before exiting. <br/>
- <br/>
- Well, I don&#8217;t think this is enough information to make you an experienced &#8216;programmer&#8217; in &#8216;runscript&#8217;, but together with the examples it shouldn&#8217;t be too hard to write some useful script files. Things will be easier if you have experience with BASIC. The <code>minicom</code> source code comes together with two example scripts, <code>scriptdemo</code> and <code>unixlogin</code>. Especially the last one is a good base to build on for your own scripts.  </p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-minicom/">minicom</a></code>(1)  </p>
-<h2>BUGS</h2>
-<p> Runscript should be built in to minicom.  </p>
-<h2>AUTHOR</h2>
-<p> Miquel van Smoorenburg, &lt;miquels [at] drinkel.ow.org&gt; Jukka Lahtinen, &lt;walker [at] netsonic.fi&gt; </p>
+  }</pre> The most important command of all. Expect keeps reading from the input until it reads a pattern that matches one of the specified ones. If expect encounters an optional statement after that pattern, it will execute it. Otherwise the default is to just break out of the expect. 'pattern' is a string, just as in 'send' (see above). Normally, expect will timeout in 60 seconds and just exit, but this can be changed with the timeout command.</dd> 
+<dt><b>break</b></dt> 
+<dd>Break out of an 'expect' statement. This is normally only useful as argument to 'timeout' within an expect, because the default action of timeout is to exit immediately.</dd> 
+<dt><b>call &lt;scriptname&gt;</b></dt> 
+<dd>Transfers control to another script file. When that script file finishes without errors, the original script will continue.</dd> 
+<dt><b>log &lt;text&gt;</b></dt> 
+<dd>Write text to the logfile.</dd>
+</dl> <h2>NOTES</h2>
+<p>If you want to make your script to exit minicom (for example when you use minicom to dial up your ISP, and then start a PPP or SLIP session from a script), try the command &quot;! killall -9 minicom&quot; as the last script command. The -9 option should prevent minicom from hanging up the line and resetting the modem before exiting. <br/> Well, I don't think this is enough information to make you an experienced 'programmer' in 'runscript', but together with the examples it shouldn't be too hard to write some useful script files. Things will be easier if you have experience with BASIC. The <b>minicom</b> source code comes together with two example scripts, <b>scriptdemo</b> and <b>unixlogin</b>. Especially the last one is a good base to build on for your own scripts.</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-minicom/">minicom</a></b>(1)</p> <h2>BUGS</h2>
+<p>Runscript should be built in to minicom.</p> <h2>AUTHOR</h2>
+<p>Miquel van Smoorenburg, &lt;miquels@drinkel.ow.org&gt; Jukka Lahtinen, &lt;walker@netsonic.fi&gt;</p>
