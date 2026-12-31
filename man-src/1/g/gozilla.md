@@ -5,83 +5,65 @@ name: "gozilla"
 section: "1"
 letter: "g"
 url: "/docs/linux/man/1-gozilla/"
-description: "gozilla – force mozilla to display specified source file."
+description: "gozilla – force firefox to display specified part of a source file"
 ---
 
-<p> gozilla &#8211; force mozilla to display specified source file.</p>
-<h2>SYNOPSIS</h2>
-<p> <code>gozilla</code> [-b browser][-p][+no] file<br/>
- <code>gozilla</code> [-b browser][-p] -d name </p>
-<h2>DESCRIPTION</h2>
-<p> <code>Gozilla</code> force mozilla to display specified source file as a hypertext. <code>Gozilla</code> can be used with other browsers like firefox and epiphany. </p>
-<p> In advance of using this command, you must execute <code><a href="/docs/linux/man/1-gtags/">gtags</a></code>(1) and <code><a href="/docs/linux/man/1-htags/">htags</a></code>(1) at the root directory of the source tree to make tag files. Then you can execute gozilla at anywhere in the source tree. </p>
-<p> First form:<br/>
- You can specify source file and the line number optionally. </p>
-<p> Second form:<br/>
- You can specify definition name directly. Definition name must exist in &#8216;GTAGS&#8217; tag file. </p>
-<p> Some browsers require you to load it before executing <code>gozilla</code>. Whether or not <code>gozilla</code> waits for exiting of browser depends on browser.</p>
-<h2>OPTIONS</h2>
-<p> The following options are available:</p>
-<dl>
-<dt><code>+no</code></dt>
-<dd> line number. It must be a line on which function definition or function reference is exist. If you execute <code><a href="/docs/linux/man/1-htags/">htags</a></code>(1) with <code>-l</code> option, you can specify any line.</dd>
-<dt><code>-b</code> <i>browser</i></dt>
-<dd> browser to use. By default, it is assumed <code>mozilla</code>.</dd>
-<dt><code>-d</code> <i>name</i></dt>
-<dd> print function.</dd>
-<dt><code>--help</code></dt>
-<dd> Show help.</dd>
-<dt><code>-p</code></dt>
-<dd> just print generated target URL.</dd>
-<dt><i>file</i></dt>
-<dd> path of source file or alias name.</dd>
-<dt><code>-q</code>, <code>--quiet</code></dt>
-<dd> Quiet mode.</dd>
-<dt><code>-v</code>, <code>--verbose</code></dt>
-<dd> Verbose mode.</dd>
-<dt><code>--version</code></dt>
-<dd> Show version number.</dd></dl>
-<h2>FILES</h2>
-<dl>
-<dt>&#8216;HTML/&#8217;</dt>
-<dd> hypertext of source tree.</dd>
-<dt>&#8216;GTAGS/&#8217;</dt>
-<dd> tags file for function definitions.</dd>
-<dt>&#8216;$HOME/.gozillarc&#8217;</dt>
-<dd> alias file. Please read source code for the detail.</dd></dl>
-<h2>ENVIRONMENT</h2>
-<dl>
-<dt><code>GTAGSROOT</code></dt>
-<dd> The directory which is the root of source tree.</dd>
-<dt><code>GTAGSDBPATH</code></dt>
-<dd> The directory on which gtags database exist. This value is ignored when <code>GTAGSROOT</code> is not defined.</dd>
-<dt><code>BROWSER</code></dt>
-<dd> browser to use. By default, it is assumed mozilla.</dd></dl>
-<h2>EXAMPLES</h2>
-<pre>
-        $ gtags
-        $ htags
-        $ global -x main
-        main              82 ctags.c          main(argc, argv)
-        $ mozilla &amp;
-        $ gozilla +82 ctags.c
-        $ firefox &amp;
-        $ gozilla -b firefox +82 ctags.c
-        $ setenv BROWSER 'epiphany --new-tab'
-        $ epiphany &amp;
-        $ gozilla +82 ctags.c
-</pre>
-<h2>DIAGNOSTICS</h2>
-<p> <code>Gozilla</code> exits with a non 0 value if an error occurred, 0 otherwise.</p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-global/">global</a></code>(1), <code><a href="/docs/linux/man/1-gtags/">gtags</a></code>(1), <code><a href="/docs/linux/man/1-htags/">htags</a></code>(1), <code><a href="/docs/linux/man/1-firefox/">firefox</a></code>(1), <code><a href="/docs/linux/man/1-epiphany/">epiphany</a></code>(1), <code>mozilla</code>(1). </p>
-<p> GNU GLOBAL source code tag system<br/>
- (<a rel="nofollow" href="http://www.gnu.org/software/global/">http://www.gnu.org/software/global/</a>).</p>
-<h2>NOTES</h2>
-<p> <code>Gozilla</code> means &#8216;Global for mozilla&#8217;.</p>
-<h2>BUGS</h2>
-<p> <code>Gozilla</code> can treat not only source file but also normal file, directory, HTML file and even URL, because it is omnivorous.</p>
-<h2>AUTHORS</h2>
-<p> Tama Communications Corporation.</p>
-<h2>HISTORY</h2>
-<p> The <code>gozilla</code> command appeared in FreeBSD 2.2.2 but did not installed by default. </p>
+<p>gozilla – force firefox to display specified part of a source file</p> <h2>SYNOPSIS</h2>
+<pre><code>gozilla [-b browser][-p][+no] file
+gozilla [-b browser][-p] -d name</code></pre><h2>DESCRIPTION</h2>
+<p><b>Gozilla</b> forces firefox to display specified part of a source file. <b>Gozilla</b> can be used with other browsers like chrome.</p>
+<p>In advance of using this command, you must execute <b><a href="/docs/linux/man/1-gtags/">gtags</a></b>(1) and <b><a href="/docs/linux/man/1-htags/">htags</a></b>(1) at the root directory of the project to make tag files. Then you can execute this command anywhere in the project.</p>
+<p>First form: <br/> You can specify a source file and optional line number. This syntax is similar to <b><a href="/docs/linux/man/1-vi/">vi</a></b>(1) and <b><a href="/docs/linux/man/1-emacs/">emacs</a></b>(1).</p>
+<p>Second form: <br/> You can specify a definition name directly. The definition name should exist in ´GTAGS´. This option requires ´HTML/MAP´ generated by <b><a href="/docs/linux/man/1-htags/">htags</a></b>(1).</p>
+<p>Some browsers require you to load it before executing <b>gozilla</b>.</p> <h2>OPTIONS</h2>
+<p>The following options are available:</p>
+<dl> 
+<dt><b>+no</b></dt> 
+<dd>Line number.</dd> 
+<dt><b>-b</b> <i>browser</i></dt> 
+<dd>Browser to use. By default, it is assumed <b>firefox</b>.</dd> 
+<dt><b>-d</b> <i>name</i></dt> 
+<dd>Print definitions.</dd> 
+<dt><b>--help</b></dt> 
+<dd>Show help.</dd> 
+<dt><b>-p</b></dt> 
+<dd>Just print a generated URL instead of displaying it.</dd> 
+<dt><i>file</i></dt> 
+<dd>File name or alias name.</dd> 
+<dt><b>-q</b>, <b>--quiet</b></dt> 
+<dd>Quiet mode.</dd> 
+<dt><b>-v</b>, <b>--verbose</b></dt> 
+<dd>Verbose mode.</dd> 
+<dt><b>--version</b></dt> 
+<dd>Show version number.</dd>
+</dl> <h2>FILES</h2>
+<dl> 
+<dt>´GTAGS´</dt> 
+<dd>Tag file for definitions.</dd> 
+<dt>´HTML/´</dt> 
+<dd>Hypertext of source code.</dd> 
+<dt>´HTML/MAP´</dt> 
+<dd>Mapping file for converting tag name into the path of tag list.</dd> 
+<dt>´gtags.conf´, ´$HOME/.globalrc´</dt> 
+<dd>Configuration data for GNU Global. See <b>gtags.conf</b>(5).</dd>
+</dl> <h2>ENVIRONMENT</h2>
+<dl> 
+<dt><b>BROWSER</b></dt> 
+<dd>Browser to use. By default, it is assumed <b>firefox</b>. If you want to load the default browser in OSX, you may set this variable to <b>osx-default</b>.</dd> 
+<dt><b>GTAGSDBPATH</b></dt> 
+<dd>The directory in which the tag files exist. This value is ignored when <b>GTAGSROOT</b> is not defined.</dd> 
+<dt><b>GTAGSROOT</b></dt> 
+<dd>The root directory of the project.</dd>
+</dl> <h2>EXAMPLES</h2>
+<pre>$ gtags
+$ htags
+$ global -x main
+main              82 ctags.c          main(argc, argv)
+$ gozilla +82 ctags.c
+$ gozilla -d main</pre>
+<pre>$ gozilla -b lynx +82 ctags.c</pre> <h2>DIAGNOSTICS</h2>
+<p><b>Gozilla</b> exits with a non-0 value if an error occurred, 0 otherwise.</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-global/">global</a></b>(1), <b><a href="/docs/linux/man/1-gtags/">gtags</a></b>(1), <b><a href="/docs/linux/man/1-htags/">htags</a></b>(1), <b><a href="/docs/linux/man/1-epiphany/">epiphany</a></b>(1), <b><a href="/docs/linux/man/1-firefox/">firefox</a></b>(1), <b>gtags.conf</b>(5).</p>
+<p>GNU Global source code tag system <br/> (http://www.gnu.org/software/global/).</p> <h2>AUTHORS</h2>
+<p>Shigio YAMAGUCHI.</p> <h2>HISTORY</h2>
+<p>The <b>gozilla</b> command appeared in FreeBSD 2.2.2 but was not installed by default.</p>

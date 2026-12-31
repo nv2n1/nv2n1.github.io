@@ -8,25 +8,22 @@ url: "/docs/linux/man/1-gjots2html/"
 description: "gjots2html – Convert a gjotsfile to HTML (on stdout)"
 ---
 
-<p> gjots2html &#8211; Convert a gjotsfile to HTML (on <code>stdout</code>)</p>
-<h2>SYNOPSIS</h2>
-<p> <code>gjots2html</code> { <code>-lc</code> ] [ <code>-t</code><i> title</i> ] [ <code>-i</code><i> level</i> } [ <i>gjotsfile</i> ]</p>
-<h2>DESCRIPTION</h2>
-<p> <code>gjots2html</code> converts a gjotsfile into HTML with a table of contents. Presently up to 8 levels of table of contents subject tree are supported. <code>gjotsfile</code> uses <code><a href="/docs/linux/man/1-m4/">m4</a></code>(1) and <code><a href="/docs/linux/man/1-awk/">awk</a></code>(1)</p>
-<h2>OPTIONS</h2>
-<dl>
-<dt><code>-l</code></dt>
-<dd> adds <i>&lt;HR&gt; </i> lines after each section.</dd>
-<dt><code>-c</code></dt>
-<dd> adds a link to the TABLE OF CONTENTS after each section.</dd>
-<dt><code>-t</code><i> title</i></dt>
-<dd> adds a title to the page</dd>
-<dt><code>-i</code><i> level</i></dt>
-<dd> Creates the table of contents down to that level of heading. The default is to include all headings.</dd></dl>
-<h2>AUTHOR</h2>
-<p> Written by Bob Hepple &lt;bhepple [at] freeshell.org&gt; <a rel="nofollow" href="http://bhepple.freeshell.org/gjots">http://bhepple.freeshell.org/gjots</a></p>
-<h2>COPYRIGHT</h2>
-<p> Copyright (c) 2002-2008 Robert Hepple<br/>
- This is free software; see the source for copying condi­ tions. There is NO warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.</p>
-<h2>SEE ALSO</h2>
-<p> <code>gjots</code>(1), <code><a href="/docs/linux/man/1-gjots2docbook/">gjots2docbook</a></code>(1), <code><a href="/docs/linux/man/1-docbook2gjots/">docbook2gjots</a></code>(1), <code>gjots2html.py</code>(1) </p>
+<p>gjots2html – Convert a gjotsfile to HTML (on <b>stdout</b>)</p> <h2>SYNOPSIS</h2>
+<pre><code>gjots2html { -lc ] [ -t title ] [ -i level } [ gjotsfile ]</code></pre><h2>DESCRIPTION</h2>
+<p><b>gjots2html</b> converts a gjotsfile into HTML with a table of contents.</p>
+<p>Presently up to 8 levels of table of contents subject tree are supported.</p>
+<p><b>gjotsfile</b> uses <b><a href="/docs/linux/man/1-m4/">m4</a></b>(1) and <b><a href="/docs/linux/man/1-awk/">awk</a></b>(1)</p> <h2>OPTIONS</h2>
+<dl> 
+<dt><b>-l</b></dt> 
+<dd>adds <i>&lt;HR&gt;</i> lines after each section.</dd> 
+<dt><b>-c</b></dt> 
+<dd>adds a link to the TABLE OF CONTENTS after each section.</dd> 
+<dt><b>-t</b><i> title</i></dt> 
+<dd>adds a title to the page</dd> 
+<dt><b>-i</b><i> level</i></dt> 
+<dd>Creates the table of contents down to that level of heading. The default is to include all headings.</dd>
+</dl> <h2>AUTHOR</h2>
+<p>Written by Bob Hepple &lt;bhepple@freeshell.org&gt;</p>
+<p>http://bhepple.freeshell.org/gjots</p> <h2>COPYRIGHT</h2>
+<p>Copyright (c) 2002-2011 Robert Hepple <br/> This is free software; see the source for copying conditions. There is NO warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.</p> <h2>SEE ALSO</h2>
+<p><b>gjots</b>(1), <b><a href="/docs/linux/man/1-gjots2docbook/">gjots2docbook</a></b>(1), <b><a href="/docs/linux/man/1-docbook2gjots/">docbook2gjots</a></b>(1), <b>gjots2html.py</b>(1)</p>

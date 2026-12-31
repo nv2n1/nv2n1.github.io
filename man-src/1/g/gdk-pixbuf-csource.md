@@ -8,63 +8,11 @@ url: "/docs/linux/man/1-gdk-pixbuf-csource/"
 description: "gdk-pixbuf-csource – C code generation utility for GdkPixbuf images"
 ---
 
-<p> gdk-pixbuf-csource &#8211; C code generation utility for GdkPixbuf images </p>
-<h2>SYNOPSIS</h2>
-<dl>
-<dt> <code>gdk-pixbuf-csource</code> [OPTION&#8230;] [IMAGE]</dt>
-<dt> <code>gdk-pixbuf-csource</code> [OPTION&#8230;] --build-list [[NAME]&nbsp;[IMAGE]&#8230;]</dt></dl>
-<h2>DESCRIPTION</h2>
-<p> <code>gdk-pixbuf-csource</code></p>
-<dd>is a small utility that generates C code containing images, useful for compiling images directly into programs. </dd>
-<p> <code>gdk-pixbuf-csource</code> either takes as input one image file name to generate code for, or, using the <code>--build-list</code> option, a list of (<i>name</i>, <i>image</i>) pairs to generate code for a list of images into named variables.</p>
-<h2>OPTIONS</h2>
-<p> <code>--stream</code></p>
-<dl>
-<dd> Generate pixbuf data stream (a single string containing a serialized GdkPixdata structure in network byte order).</dd></dl>
-<p> <code>--struct</code></p>
-<dl>
-<dd> Generate GdkPixdata structure (needs the GdkPixdata structure definition from gdk-pixdata.h).</dd></dl>
-<p> <code>--macros</code></p>
-<dl>
-<dd> Generate *_ROWSTRIDE, *_WIDTH, *_HEIGHT, *_BYTES_PER_PIXEL and *_RLE_PIXEL_DATA or *_PIXEL_DATA macro definitions for the image.</dd></dl>
-<p> <code>--rle</code></p>
-<dl>
-<dd> Enables run-length encoding for the generated pixel data (default).</dd></dl>
-<p> <code>--raw</code></p>
-<dl>
-<dd> Disables run-length encoding for the generated pixel data.</dd></dl>
-<p> <code>--extern</code></p>
-<dl>
-<dd> Generate extern symbols.</dd></dl>
-<p> <code>--static</code></p>
-<dl>
-<dd> Generate static symbols (default).</dd></dl>
-<p> <code>--decoder</code></p>
-<dl>
-<dd> Provide a *_RUN_LENGTH_DECODE(image_buf, rle_data, size, bpp) macro definition to decode run-length encoded image data.</dd></dl>
-<p> <code>--name=identifier</code></p>
-<dl>
-<dd> Specifies the identifier name (prefix) for the generated variables or macros (useful only if <code>--build-list</code> was not specified).</dd></dl>
-<p> <code>--build-list</code></p>
-<dl>
-<dd> Enables (<i>name</i>, <i>image</i>) pair parsing mode.</dd></dl>
-<p> <code>-h</code>, <code>--help</code></p>
-<dl>
-<dd> Print brief help and exit.</dd></dl>
-<p> <code>-v</code>, <code>--version</code></p>
-<dl>
-<dd> Print version and exit.</dd></dl>
-<p> <code>--g-fatal-warnings</code></p>
-<dl>
-<dd> Make warnings fatal (causes the program to abort).</dd></dl>
-<h2>SEE ALSO</h2>
-<p> The GdkPixbuf documentation, shipped with the Gtk+ distribution, available from m[blue]<code><a rel="nofollow" href="http://www.gtk.org">www.gtk.org</a></code>m[][1].</p>
-<h2>BUGS</h2>
-<p> The runlength encoder gets out of sync with the pixel boundaries, since it includes the rowstride padding in the encoded stream. Furthermore, it generates pixbufs with suboptimal rowstride in some cases.</p>
-<h2>NOTES</h2>
-<dl>
-<dt> 1.</dt>
-<dd> <a rel="nofollow" href="http://www.gtk.org">www.gtk.org</a></dd>
-<dl>
-<dd> <a rel="nofollow" href="http://www.gtk.org">http://www.gtk.org</a></dd></dl>
-</dl>
+<p>gdk-pixbuf-csource - C code generation utility for GdkPixbuf images</p> <h2>SYNOPSIS</h2>
+<pre><code>gdk-pixbuf-csource [OPTIONS...] &lt;IMAGE&gt;</code></pre><h2>DESCRIPTION</h2>
+<p><b>gdk-pixbuf-csource</b> is a small utility that generates C code containing images, useful for compiling images directly into programs.</p>
+<p><b>gdk-pixbuf-csource</b> either takes as input one image file name to generate code for, or, using the <b>--build-list</b> option, a list of (<b>name</b>, <b>image</b>) pairs to generate code for a list of images into named variables.</p>
+<p>This tool is mostly meant to be used for backward compatibility. Newly written applications and libraries should use GResource to embed image assets in their binary.</p> <h2>OPTIONS</h2>
+<p><b>--stream</b></p> <p>Generate pixbuf data stream: a single string containing a serialized <b>GdkPixdata</b> structure in network byte order.</p><p><b>--struct</b></p> <p>Generate <b>GdkPixdata</b> structure; your code needs the <b>GdkPixdata</b> structure definition from <b>gdk-pixdata.h</b>.</p><p><b>--macros</b></p> <p>Generate <b>*_ROWSTRIDE</b>, <b>*_WIDTH</b>, <b>*_HEIGHT</b>, <b>*_BYTES_PER_PIXEL</b> and <b>*_RLE_PIXEL_DATA</b> or <b>*_PIXEL_DATA</b> macro definitions for the image.</p><p><b>--rle</b></p> <p>Enables run-length encoding for the generated pixel data (default).</p><p><b>--raw</b></p> <p>Disables run-length encoding for the generated pixel data.</p><p><b>--extern</b></p> <p>Generate extern symbols.</p><p><b>--static</b></p> <p>Generate static symbols (default).</p><p><b>--decoder</b></p> <p>Provide a <b>*_RUN_LENGTH_DECODE(image_buf, rle_data, size, bpp)</b> macro definition to decode run-length encoded image data.</p><p><b>--name=identifier</b></p> <p>Specifies the identifier name (prefix) for the generated variables or macros (useful only if <b>--build-list</b> was not specified).</p><p><b>--build-list</b></p> <p>Enables (<b>name</b>, <b>image</b>) pair parsing mode.</p><p><b>-h, --help</b></p> <p>Prints a brief help and exit.</p><p><b>-v, --version</b></p> <p>Prints the tool version and exit.</p><p><b>--g-fatal-warnings</b></p> <p>Makes warnings fatal, and causes the program to abort.</p><h2>SEE ALSO</h2>
+<p>The <b>GdkPixbuf</b> documentation, shipped by gdk-pixbuf, and also available online on docs.gtk.org &lt;https://docs.gtk.org/gdk-pixbuf/&gt;.</p> <h2>BUGS</h2>
+<p>The runlength encoder gets out of sync with the pixel boundaries, since it includes the rowstride padding in the encoded stream. Furthermore, it generates pixbufs with suboptimal rowstride in some cases.</p>

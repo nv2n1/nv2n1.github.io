@@ -8,129 +8,88 @@ url: "/docs/linux/man/1-globusrun/"
 description: "globusrun – Execute and manage jobs via GRAM"
 ---
 
-<p> globusrun &#8211; Execute and manage jobs via GRAM </p>
-<h2>SYNOPSIS</h2>
-<p> <code>globusrun</code> [-help | -usage | -version -versions ] </p>
-<p> <code>globusrun</code> [-p | -parse] { -f <i>FILENAME</i> | -file <i>FILENAME</i> | <i>RSL</i> } </p>
-<p> <code>globusrun</code> [OPTIONS] {-r <i>RESOURCE</i>| -resource <i>RESOURCE</i>} { -a | -authenticate-only } </p>
-<p> <code>globusrun</code> [OPTIONS] {-r <i>RESOURCE</i>| -resource <i>RESOURCE</i>} { -j | -jobmanager-version } </p>
-<p> <code>globusrun</code> [OPTIONS] {-k | -kill } <i>JOBID</i> </p>
-<p> <code>globusrun</code> [OPTIONS] [ -full-proxy | -D ] { -y | -refresh-proxy } <i>JOBID</i> </p>
-<p> <code>globusrun</code> [OPTIONS] -status <i>JOBID</i> </p>
-<p> <code>globusrun</code> [OPTIONS] { -r <i>RESOURCE</i> | -resource <i>RESOURCE</i> } { -f <i>FILENAME</i> | -file <i>FILENAME</i> | <i>RSL</i>}</p>
-<h2>DESCRIPTION</h2>
-<p> The <code>globusrun</code> program for submits and manages jobs run on a local or remote job host. The jobs are controlled by the <code>globus-job-manager</code> program which interfaces with a local resource manager that schedules and executes the job. </p>
-<p> The <code>globusrun</code> program can be run in a number of different modes chosen by command-line options. </p>
-<p> When <i>-help</i>, <i>-usage</i>, <i>-version</i>, or <i>-versions</i> command-line options are used, <code>globusrun</code> will print out diagnostic information and then exit. </p>
-<p> When the <i>-p</i> or <i>-parse</i> command-line option is present, <code>globusrun</code> will verify the syntax of the RSL specification and then terminate. If the syntax is valid, <code>globusrun</code> will print out the string RSL Parsed Successfully&#8230; and exit with a zero exit code; otherwise, it will print an error message and terminate with a non-zero exit code. </p>
-<p> When the <i>-a</i> or <i>-authenticate-only</i> command-line option is present, <code>globusrun</code> will verify that the service named by <i>RESOURCE</i> exists and the client&#8217;s credentials are granted permission to access that service. If authentication is successful, <code>globusrun</code> will display the string GRAM Authentication test successful and exit with a zero exit code; otherwise it will print an explanation of the problem and will with a non-zero exit code. </p>
-<p> When the <i>-j</i> or <i>-jobmanager-version</i> command-line option is present, <code>globusrun</code> will attempt to determine the software version that the service named by <i>RESOURCE</i> is running. If successful, it will display both the Toolkit version and the Job Manager package version and exit with a zero exit code; otherwise, it will print an explanation of the problem and exit with a non-zero exit code. </p>
-<p> When the <i>-k</i> or <i>-kill</i> command-line option is present, <code>globusrun</code> will attempt to terminate the job named by <i>JOB_ID</i>. If successful, <code>globusrun</code> will exit with zero; otherwise it will display an explanation of the problem and exit with a non-zero exit code. </p>
-<p> When the <i>-y</i> or <i>-refresh-proxy</i> command-line option is present, <code>globusrun</code> will attempt to delegate a new X.509 proxy to the job manager which is managing the job named by <i>JOBID</i>. If successful, <code>globusrun</code> will exit with zero; otherwise it will display an explanation of the problem and exit with a non-zero exit code. This behavior can be modified by the <i>-full-proxy</i> or <i>-D</i> command-line options to enable full proxy delegation. The default is limited proxy delegation. </p>
-<p> When the <i>-status</i> command-line option is present, <code>globusrun</code> will attempt to determine the current state of the job. If successful, the state will be printed to standard output and <code>globusrun</code> will exit with a zero exit code; otherwise, a description of the error will be displayed and it will exit with a non-zero exit code. </p>
-<p> Otherwise, <code>globusrun</code> will submit the job to a GRAM service. By default, <code>globusrun</code> waits until the job has terminated or failed before exiting, displaying information about job state changes and at exit time, the job exit code if it is provided by the GRAM service. </p>
-<p> The <code>globusrun</code> program can also function as a <code>GASS</code> file server to allow the <code>globus-job-manager</code> program to stage files to and from the machine on which <code>globusrun</code> is executed to the GRAM service node. This behavior is controlled by the <i>-s</i>, <i>-o</i>, and <i>-w</i> command-line options. </p>
-<p> Jobs submitted by <code>globusrun</code> can be monitored interactively or detached. To have <code>globusrun</code> detach from the GRAM service after submitting the job, use the <i>-b</i> or <i>-F</i> command-line options.</p>
-<h2>OPTIONS</h2>
-<p> <code>-help</code></p>
-<dl>
-<dd> Display a help message to standard error and exit.</dd></dl>
-<p> <code>-usage</code></p>
-<dl>
-<dd> Display a one-line usage summary to standard error and exit.</dd></dl>
-<p> <code>-version</code></p>
-<dl>
-<dd> Display the software version of <code>globusrun</code> to standard error and exit.</dd></dl>
-<p> <code>-versions</code></p>
-<dl>
-<dd> Display the software version of all modules used by <code>globusrun</code> (including DiRT information) to standard error and then exit.</dd></dl>
-<p> <code>-p, -parse</code></p>
-<dl>
-<dd> Do a parse check on the job specification and print diagnostics. If a parse error occurs, <code>globusrun</code> exits with a non-zero exit code.</dd></dl>
-<p> <code>-f FILENAME, -file FILENAME</code></p>
-<dl>
-<dd> Read job specification from the file named by <i>FILENAME</i></dd></dl>
-<p> <code>-n, -no-interrupt</code></p>
-<dl>
-<dd> Disable handling of the SIGINT signal, so that the interrupt character (typically Control-C causes <code>globusrun</code> to terminate without canceling the job.</dd></dl>
-<p> <code>-r RESOURCE</code></p>
-<dl>
-<dd> Submit the request to the resource specified by <i>RESOURCE</i>. A resource may be specified in the following ways: </dd>
-<dl>
-<dd> &bull; <i>HOST</i></dd></dl>
-<dl>
-<dd> &bull; <i>HOST</i>:<i>PORT</i></dd></dl>
-<dl>
-<dd> &bull; <i>HOST</i>:<i>PORT</i>/<i>SERVICE</i></dd></dl>
-<dl>
-<dd> &bull; <i>HOST</i>/<i>SERVICE</i></dd></dl>
-<dl>
-<dd> &bull; <i>HOST</i>:/<i>SERVICE</i></dd></dl>
-<dl>
-<dd> &bull; <i>HOST</i>::<i>SUBJECT</i></dd></dl>
-<dl>
-<dd> &bull; <i>HOST</i>:<i>PORT</i>:<i>SUBJECT</i></dd></dl>
-<dl>
-<dd> &bull; <i>HOST</i>/<i>SERVICE</i>:<i>SUBJECT</i></dd></dl>
-<dl>
-<dd> &bull; <i>HOST</i>:/<i>SERVICE</i>:<i>SUBJECT</i></dd></dl>
-<dl>
-<dd> &bull; <i>HOST</i>:<i>PORT</i>/<i>SERVICE</i>:<i>SUBJECT</i> If any of <i>PORT</i>, <i>SERVICE</i>, or <i>SUBJECT</i> is omitted, the defaults of 2811, jobmanager, and host@<i>HOST</i> are used respectively.</dd></dl>
-</dl>
-<p> <code>-j, -jobmanager-version</code></p>
-<dl>
-<dd> Print the software version being run by the service running at <i>RESOURCE</i>.</dd></dl>
-<p> <code>-k </code><i>JOBID</i><code>, -kill </code><i>JOBID</i></p>
-<dl>
-<dd> Kill the job named by <i>JOBID</i>.</dd></dl>
-<p> <code>-D, -full-proxy</code></p>
-<dl>
-<dd> Delegate a full impersonation proxy to the service. By default, a limited proxy is delegated when needed.</dd></dl>
-<p> <code>-y, -refresh-proxy</code>: Delegate a new proxy to the service processing JOBID. </p>
-<p> <code>-status</code></p>
-<dl>
-<dd> Display the current status of the job named by JOBID.</dd></dl>
-<p> <code>-q, -quiet</code></p>
-<dl>
-<dd> Do not display job state change or exit code information.</dd></dl>
-<p> <code>-o, -output-enable</code></p>
-<dl>
-<dd> Start a GASS server within the <code>globusrun</code> application that allows access to its standard output and standard error streams only. Also, augment the <i>RSL</i> with a definition of the GLOBUSRUN_GASS_URL RSL substitution and add stdout and stderr clauses which redirect the output and error streams of the job to the output and error streams of the interactive <code>globusrun</code> command. If this is specified, then <code>globusrun</code> acts as though the <i>-q</i> were also specified.</dd></dl>
-<p> <code>-s, -server</code></p>
-<dl>
-<dd> Start a GASS server within the <code>globusrun</code> application that allows access to its standard output and standard error streams for writing and any file local the the <code>globusrun</code> invocation for reading. Also, augment the <i>RSL</i> with a definition of the GLOBUSRUN_GASS_URL RSL substitution and add stdout and stderr clauses which redirect the output and error streams of the job to the output and error streams of the interactive <code>globusrun</code> command. If this is specified, then <code>globusrun</code> acts as though the <i>-q</i> were also specified.</dd></dl>
-<p> <code>-w, -write-allow</code></p>
-<dl>
-<dd> Start a GASS server within the <code>globusrun</code> application that allows access to its standard output and standard error streams for writing and any file local the the <code>globusrun</code> invocation for reading or writing. Also, augment the <i>RSL</i> with a definition of the GLOBUSRUN_GASS_URL RSL substitution and add stdout and stderr clauses which redirect the output and error streams of the job to the output and error streams of the interactive <code>globusrun</code> command. If this is specified, then <code>globusrun</code> acts as though the <i>-q</i> were also specified.</dd></dl>
-<p> <code>-b, -batch</code></p>
-<dl>
-<dd> Terminate after submitting the job to the GRAM service. The GASS-related options can be used to stage input files, but standard output, standard error, and file staging after the job completes will not be processed. The <code>globusrun</code> program will exit after the job hits any of the following states: </dd>
-<dl>
-<dd> &bull; PENDING</dd></dl>
-<dl>
-<dd> &bull; ACTIVE</dd></dl>
-<dl>
-<dd> &bull; FAILED</dd></dl>
-<dl>
-<dd> &bull; DONE</dd></dl>
-</dl>
-<p> <code>-F, -fast-batch</code></p>
-<dl>
-<dd> Terminate after submitting the job to the GRAM service. The <code>globusrun</code> program will exit after it receives a reply from the service. The <i>JOBID</i> will be displayed to standard output before terminating so that the job can be checked with the <i>-status</i> command-line option or modified by the <i>-refresh-proxy</i> or <i>-kill</i> command-line options.</dd></dl>
-<p> <code>-d, -dryrun</code></p>
-<dl>
-<dd> Submit the job with the dryrun attribute set to true. When this is done, the job manager will prepare to start the job but start short of submitting it to the service. This can be used to detect problems with the <i>RSL</i>.</dd></dl>
-<h2>ENVIRONMENT</h2>
-<p> The following variables affect the execution of <code>globusrun</code> </p>
-<p> <code>X509_USER_PROXY</code></p>
-<dl>
-<dd> Path to proxy credential.</dd></dl>
-<p> <code>X509_CERT_DIR</code></p>
-<dl>
-<dd> Path to trusted certificate directory.</dd></dl>
-<h2>BUGS</h2>
-<p> The <code>globusrun</code> program assumes any failure to contact the job means the job has terminated. In fact, this may be due to the <code>globus-job-manager</code> program exiting after all jobs it is managing have reached the DONE or FAILED states. In order to reliably detect job termination, the two_phase RSL attribute should be used.</p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-globus-job-submit/">globus-job-submit</a></code>(1), <code><a href="/docs/linux/man/1-globus-job-run/">globus-job-run</a></code>(1), <code><a href="/docs/linux/man/1-globus-job-clean/">globus-job-clean</a></code>(1), <code><a href="/docs/linux/man/1-globus-job-get-output/">globus-job-get-output</a></code>(1), <code><a href="/docs/linux/man/1-globus-job-cancel/">globus-job-cancel</a></code>(1)</p>
-<h2>AUTHOR</h2>
-<p> Copyright &#169; 1999-2014 University of Chicago </p>
+<p>globusrun – Execute and manage jobs via GRAM</p> <h2>SYNOPSIS</h2>
+<p>globusrun [-help | -usage | -version -versions ]</p><p>globusrun [-p | -parse] { -f FILENAME | -file FILENAME | RSL }</p><p>globusrun [OPTIONS] {-r RESOURCE| -resource RESOURCE} { -a | -authenticate-only }</p><p>globusrun [OPTIONS] {-r RESOURCE| -resource RESOURCE} { -j | -jobmanager-version }</p><p>globusrun [OPTIONS] {-k | -kill } JOBID</p><p>globusrun [OPTIONS] [ -full-proxy | -D ] { -y | -refresh-proxy } JOBID</p><p>globusrun [OPTIONS] -status JOBID</p><p>globusrun [OPTIONS] { -r RESOURCE | -resource RESOURCE } { -f FILENAME | -file FILENAME | RSL}</p><h2>DESCRIPTION</h2>
+<p>The <b>globusrun</b> program for submits and manages jobs run on a local or remote job host. The jobs are controlled by the <b>globus-job-manager</b> program which interfaces with a local resource manager that schedules and executes the job.</p>
+<p>The <b>globusrun</b> program can be run in a number of different modes chosen by command-line options.</p>
+<p>When <i>-help</i>, <i>-usage</i>, <i>-version</i>, or <i>-versions</i> command-line options are used, <b>globusrun</b> will print out diagnostic information and then exit.</p>
+<p>When the <i>-p</i> or <i>-parse</i> command-line option is present, <b>globusrun</b> will verify the syntax of the RSL specification and then terminate. If the syntax is valid, <b>globusrun</b> will print out the string RSL Parsed Successfully... and exit with a zero exit code; otherwise, it will print an error message and terminate with a non-zero exit code.</p>
+<p>When the <i>-a</i> or <i>-authenticate-only</i> command-line option is present, <b>globusrun</b> will verify that the service named by <i>RESOURCE</i> exists and the client’s credentials are granted permission to access that service. If authentication is successful, <b>globusrun</b> will display the string GRAM Authentication test successful and exit with a zero exit code; otherwise it will print an explanation of the problem and will with a non-zero exit code.</p>
+<p>When the <i>-j</i> or <i>-jobmanager-version</i> command-line option is present, <b>globusrun</b> will attempt to determine the software version that the service named by <i>RESOURCE</i> is running. If successful, it will display both the Toolkit version and the Job Manager package version and exit with a zero exit code; otherwise, it will print an explanation of the problem and exit with a non-zero exit code.</p>
+<p>When the <i>-k</i> or <i>-kill</i> command-line option is present, <b>globusrun</b> will attempt to terminate the job named by <i>JOB_ID</i>. If successful, <b>globusrun</b> will exit with zero; otherwise it will display an explanation of the problem and exit with a non-zero exit code.</p>
+<p>When the <i>-y</i> or <i>-refresh-proxy</i> command-line option is present, <b>globusrun</b> will attempt to delegate a new X.509 proxy to the job manager which is managing the job named by <i>JOBID</i>. If successful, <b>globusrun</b> will exit with zero; otherwise it will display an explanation of the problem and exit with a non-zero exit code. This behavior can be modified by the <i>-full-proxy</i> or <i>-D</i> command-line options to enable full proxy delegation. The default is limited proxy delegation.</p>
+<p>When the <i>-status</i> command-line option is present, <b>globusrun</b> will attempt to determine the current state of the job. If successful, the state will be printed to standard output and <b>globusrun</b> will exit with a zero exit code; otherwise, a description of the error will be displayed and it will exit with a non-zero exit code.</p>
+<p>Otherwise, <b>globusrun</b> will submit the job to a GRAM service. By default, <b>globusrun</b> waits until the job has terminated or failed before exiting, displaying information about job state changes and at exit time, the job exit code if it is provided by the GRAM service.</p>
+<p>The <b>globusrun</b> program can also function as a <b>GASS</b> file server to allow the <b>globus-job-manager</b> program to stage files to and from the machine on which <b>globusrun</b> is executed to the GRAM service node. This behavior is controlled by the <i>-s</i>, <i>-o</i>, and <i>-w</i> command-line options.</p>
+<p>Jobs submitted by <b>globusrun</b> can be monitored interactively or detached. To have <b>globusrun</b> detach from the GRAM service after submitting the job, use the <i>-b</i> or <i>-F</i> command-line options.</p> <h2>OPTIONS</h2>
+<p><b>-help</b></p>
+<p>Display a help message to standard error and exit.</p>
+<p><b>-usage</b></p>
+<p>Display a one-line usage summary to standard error and exit.</p>
+<p><b>-version</b></p>
+<p>Display the software version of <b>globusrun</b> to standard error and exit.</p>
+<p><b>-versions</b></p>
+<p>Display the software version of all modules used by <b>globusrun</b> (including DiRT information) to standard error and then exit.</p>
+<p><b>-p, -parse</b></p>
+<p>Do a parse check on the job specification and print diagnostics. If a parse error occurs, <b>globusrun</b> exits with a non-zero exit code.</p>
+<p><b>-f FILENAME, -file FILENAME</b></p>
+<p>Read job specification from the file named by <i>FILENAME</i></p>
+<p><b>-n, -no-interrupt</b></p>
+<p>Disable handling of the SIGINT signal, so that the interrupt character (typically Control-C causes <b>globusrun</b> to terminate without canceling the job.</p>
+<p><b>-r RESOURCE</b></p>
+<p>Submit the request to the resource specified by <i>RESOURCE</i>. A resource may be specified in the following ways:</p>
+<p>•<i>HOST</i></p>
+
+<p>•<i>HOST</i>:<i>PORT</i></p>
+
+<p>•<i>HOST</i>:<i>PORT</i>/<i>SERVICE</i></p>
+
+<p>•<i>HOST</i>/<i>SERVICE</i></p>
+
+<p>•<i>HOST</i>:/<i>SERVICE</i></p>
+
+<p>•<i>HOST</i>::<i>SUBJECT</i></p>
+
+<p>•<i>HOST</i>:<i>PORT</i>:<i>SUBJECT</i></p>
+
+<p>•<i>HOST</i>/<i>SERVICE</i>:<i>SUBJECT</i></p>
+
+<p>•<i>HOST</i>:/<i>SERVICE</i>:<i>SUBJECT</i></p>
+
+<p>•<i>HOST</i>:<i>PORT</i>/<i>SERVICE</i>:<i>SUBJECT</i> If any of <i>PORT</i>, <i>SERVICE</i>, or <i>SUBJECT</i> is omitted, the defaults of 2811, jobmanager, and host@<i>HOST</i> are used respectively.</p> <p><b>-j, -jobmanager-version</b></p>
+<p>Print the software version being run by the service running at <i>RESOURCE</i>.</p>
+<p><b>-k </b><b></b><i>JOBID</i><b>, -kill </b><b></b><i>JOBID</i></p>
+<p>Kill the job named by <i>JOBID</i>.</p>
+<p><b>-D, -full-proxy</b></p>
+<p>Delegate a full impersonation proxy to the service. By default, a limited proxy is delegated when needed.</p>
+<p><b>-y, -refresh-proxy</b>: Delegate a new proxy to the service processing JOBID.</p>
+<p><b>-status</b></p>
+<p>Display the current status of the job named by JOBID.</p>
+<p><b>-q, -quiet</b></p>
+<p>Do not display job state change or exit code information.</p>
+<p><b>-o, -output-enable</b></p>
+<p>Start a GASS server within the <b>globusrun</b> application that allows access to its standard output and standard error streams only. Also, augment the <i>RSL</i> with a definition of the GLOBUSRUN_GASS_URL RSL substitution and add stdout and stderr clauses which redirect the output and error streams of the job to the output and error streams of the interactive <b>globusrun</b> command. If this is specified, then <b>globusrun</b> acts as though the <i>-q</i> were also specified.</p>
+<p><b>-s, -server</b></p>
+<p>Start a GASS server within the <b>globusrun</b> application that allows access to its standard output and standard error streams for writing and any file local the the <b>globusrun</b> invocation for reading. Also, augment the <i>RSL</i> with a definition of the GLOBUSRUN_GASS_URL RSL substitution and add stdout and stderr clauses which redirect the output and error streams of the job to the output and error streams of the interactive <b>globusrun</b> command. If this is specified, then <b>globusrun</b> acts as though the <i>-q</i> were also specified.</p>
+<p><b>-w, -write-allow</b></p>
+<p>Start a GASS server within the <b>globusrun</b> application that allows access to its standard output and standard error streams for writing and any file local the the <b>globusrun</b> invocation for reading or writing. Also, augment the <i>RSL</i> with a definition of the GLOBUSRUN_GASS_URL RSL substitution and add stdout and stderr clauses which redirect the output and error streams of the job to the output and error streams of the interactive <b>globusrun</b> command. If this is specified, then <b>globusrun</b> acts as though the <i>-q</i> were also specified.</p>
+<p><b>-b, -batch</b></p>
+<p>Terminate after submitting the job to the GRAM service. The GASS-related options can be used to stage input files, but standard output, standard error, and file staging after the job completes will not be processed. The <b>globusrun</b> program will exit after the job hits any of the following states:</p>
+<p>•PENDING</p>
+
+<p>•ACTIVE</p>
+
+<p>•FAILED</p>
+
+<p>•DONE</p> <p><b>-F, -fast-batch</b></p>
+<p>Terminate after submitting the job to the GRAM service. The <b>globusrun</b> program will exit after it receives a reply from the service. The <i>JOBID</i> will be displayed to standard output before terminating so that the job can be checked with the <i>-status</i> command-line option or modified by the <i>-refresh-proxy</i> or <i>-kill</i> command-line options.</p>
+<p><b>-d, -dryrun</b></p>
+<p>Submit the job with the dryrun attribute set to true. When this is done, the job manager will prepare to start the job but start short of submitting it to the service. This can be used to detect problems with the <i>RSL</i>.</p> <h2>ENVIRONMENT</h2>
+<p>The following variables affect the execution of <b>globusrun</b></p>
+<p><b>X509_USER_PROXY</b></p>
+<p>Path to proxy credential.</p>
+<p><b>X509_CERT_DIR</b></p>
+<p>Path to trusted certificate directory.</p> <h2>BUGS</h2>
+<p>The <b>globusrun</b> program assumes any failure to contact the job means the job has terminated. In fact, this may be due to the <b>globus-job-manager</b> program exiting after all jobs it is managing have reached the DONE or FAILED states. In order to reliably detect job termination, the two_phase RSL attribute should be used.</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-globus-job-submit/">globus-job-submit</a></b>(1), <b><a href="/docs/linux/man/1-globus-job-run/">globus-job-run</a></b>(1), <b><a href="/docs/linux/man/1-globus-job-clean/">globus-job-clean</a></b>(1), <b><a href="/docs/linux/man/1-globus-job-get-output/">globus-job-get-output</a></b>(1), <b><a href="/docs/linux/man/1-globus-job-cancel/">globus-job-cancel</a></b>(1)</p> <h2>AUTHOR</h2>
+<p>Copyright © 1999-2014 University of Chicago</p>

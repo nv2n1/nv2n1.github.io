@@ -8,26 +8,22 @@ url: "/docs/linux/man/1-funhead/"
 description: "funhead – display a header in a Funtools file"
 ---
 
-<p> <code>funhead -- display a header in a Funtools file</code></p>
-<h2>SYNOPSIS</h2>
-<p> funhead [-a] [-s] [-t] [-L] &lt;iname&gt; [oname ename]</p>
-<h2>OPTIONS</h2>
-<pre>
-  -a    # display all extension headers
+<p>funhead – display a header in a Funtools file</p> <h2>SYNOPSIS</h2>
+<pre><code>funhead [-a] [-s] [-t] [-L] &lt;iname&gt; [oname ename]</code></pre><h2>OPTIONS</h2>
+<pre>  -a    # display all extension headers
   -s    # display 79 chars instead of 80 before the new-line
   -t    # prepend data type char to each line of output
   -L    # output in rdb/starbase list format
-</pre>
-<h2>DESCRIPTION</h2>
-<p> <code>funhead</code> displays the FITS header parameters in the specified FITS Extension. </p>
-<p> The first argument to the program specifies the Funtools input file to display. If &#8220;stdin&#8221; is specified, data are read from the standard input. Funtools Bracket Notation is used to specify particular FITS extension to process. Normally, the full 80 characters of each header card is output, followed by a new-line. </p>
-<p> If the <code>-a</code> switch is specified, the header from each FITS extensions in the file is displayed. Note, however, that the <code>-a</code> switch does not work with FITS files input via stdin. We hope to remove this restriction in a future release. </p>
-<p> If the <code>-s</code> switch is specified, only 79 characters are output before the new-line. This helps the display on 80 character terminals. </p>
-<p> If the <code>-t</code> switch is specified, the data type of the parameter is output as a one character prefix, followed by 77 characters of the param. The parameter data types are defined as: FUN_PAR_UNKNOWN (&#8216;u&#8217;), FUN_PAR_COMMENT (&#8216;c&#8217;), FUN_PAR_LOGICAL (&#8216;l&#8217;), FUN_PAR_INTEGER (&#8216;i&#8217;), FUN_PAR_STRING (&#8216;s&#8217;), FUN_PAR_REAL (&#8216;r&#8217;), FUN_PAR_COMPLEX (&#8216;x&#8217;). </p>
-<p> If the <code>-L</code> (rdb table) switch is used, the output will conform to starbase/rdb data base list format. </p>
-<p> For example to display the EVENTS extension (binary table): </p>
-<pre><code>
-  [sh] funhead "foo.fits[EVENTS]"
+</pre> <h2>DESCRIPTION</h2>
+<p><b>funhead</b> displays the FITS header parameters in the specified FITS Extension.</p>
+<p>The first argument to the program specifies the Funtools input file to display. If &quot;stdin&quot; is specified, data are read from the standard input. Funtools Bracket Notation is used to specify particular FITS extension to process. Normally, the full 80 characters of each header card is output, followed by a new-line.</p>
+<p>If the <b>-a</b> switch is specified, the header from each FITS extensions in the file is displayed. Note, however, that the <b>-a</b> switch does not work with FITS files input via stdin. We hope to remove this restriction in a future release.</p>
+<p>If the <b>-s</b> switch is specified, only 79 characters are output before the new-line. This helps the display on 80 character terminals.</p>
+<p>If the <b>-t</b> switch is specified, the data type of the parameter is output as a one character prefix, followed by 77 characters of the param. The parameter data types are defined as: FUN_PAR_UNKNOWN ('u'), FUN_PAR_COMMENT ('c'), FUN_PAR_LOGICAL ('l'), FUN_PAR_INTEGER ('i'), FUN_PAR_STRING ('s'), FUN_PAR_REAL ('r'), FUN_PAR_COMPLEX ('x').</p>
+<p>If the <b>-L</b> (rdb table) switch is used, the output will conform to starbase/rdb data base list format.</p>
+<p>For example to display the EVENTS extension (binary table):</p>
+
+<pre>  [sh] funhead &quot;foo.fits[EVENTS]&quot;
   XTENSION= 'BINTABLE'            /  FITS 3D BINARY TABLE                      
   BITPIX  =                    8  /  Binary data                               
   NAXIS   =                    2  /  Table is a matrix                         
@@ -44,10 +40,10 @@ description: "funhead – display a header in a Funtools file"
   TFORM2  = '1I      '            /  Data type for field                       
     etc. ...
   END
-</code></pre>
-<p> To display the third header: </p>
-<pre><code>
-  [sh] funhead "foo.fits[3]"
+</pre>
+<p>To display the third header:</p>
+
+<pre>  [sh] funhead &quot;foo.fits[3]&quot;
   XTENSION= 'BINTABLE'            /  FITS 3D BINARY TABLE                      
   BITPIX  =                    8  /  Binary data                               
   NAXIS   =                    2  /  Table is a matrix                         
@@ -61,10 +57,10 @@ description: "funhead – display a header in a Funtools file"
   TFORM1  = '1D      '            /  Data type for field                       
     etc. ...
   END
-</code></pre>
-<p> To display the primary header (i.e., extension 0): </p>
-<pre>
-  sh&gt; funhead &quot;coma.fits[0]&quot;
+</pre>
+<p>To display the primary header (i.e., extension 0):</p>
+
+<pre>  sh&gt; funhead &quot;coma.fits[0]&quot;
   SIMPLE  =                    T /STANDARD FITS FORMAT                         
   BITPIX  =                   16 /2-BYTE TWOS-COMPL INTEGER                    
   NAXIS   =                    2 /NUMBER OF AXES                               
@@ -73,16 +69,13 @@ description: "funhead – display a header in a Funtools file"
   DATATYPE= 'INTEGER*2'          /SHORT INTEGER                                
   END
 </pre>
-<p> The funhead program also can edit (i.e. add, delete, or modify) or display individual headers parameters. Edit mode is signalled by the presence of two additional command-line arguments: output file and edit command file, in that order. Edit mode acts as a filter: the output file will contain the entire input FITS file, including other extensions. The edit command file can be &#8220;stdin&#8221;, in which case edit command are read from the standard input. </p>
-<p> The edit command file contains parameter comments (having &#8216;#&#8217; in the first column) and delete and assignment(modify or add) operations. A delete operation is specified by preceding the parameter name with a minus sign &#8220;-&#8221;. A display operation (very useful in interactive sessions, i.e., where the edit commands are taken from stdin) is specified by preceding the parameter name with a question mark &#8220;?&#8221;. In either case, a parameter value need not be specified. An assignment operation is specified in the same two ways that a parameter is specified in a text header (but without the comment character that precedes header params), i.e.:</p>
-<dl>
-<dt>*</dt>
-<dd> FITS-style comments have an equal sign &#8220;=&#8221; between the keyword and value and an optional slash &#8220;/&#8221; to signify a comment. The strict FITS rules on column positions are not enforced.</dd>
-<dt>*</dt>
-<dd> Free-form comments can have an optional colon separator between the keyword and value. In the absence of quote, all tokens after the keyword are part of the value, i.e. no comment is allowed.</dd></dl>
-<p> For example, the following interactive session checks for the existence of parameters, adds new parameters, modifies them, and modifies and deletes existing parameters: </p>
-<pre>
-  sh$ ./funhead snr.ev foo.fits -
+<p>The funhead program also can edit (i.e. add, delete, or modify) or display individual headers parameters. Edit mode is signalled by the presence of two additional command-line arguments: output file and edit command file, in that order. Edit mode acts as a filter: the output file will contain the entire input FITS file, including other extensions. The edit command file can be &quot;stdin&quot;, in which case edit command are read from the standard input.</p>
+<p>The edit command file contains parameter comments (having '#' in the first column) and delete and assignment(modify or add) operations. A delete operation is specified by preceding the parameter name with a minus sign &quot;-&quot;. A display operation (very useful in interactive sessions, i.e., where the edit commands are taken from stdin) is specified by preceding the parameter name with a question mark &quot;?&quot;. In either case, a parameter value need not be specified. An assignment operation is specified in the same two ways that a parameter is specified in a text header (but without the comment character that precedes header params), i.e.:</p>
+<ul> <li>FITS-style comments have an equal sign &quot;=&quot; between the keyword and value and an optional slash &quot;/&quot; to signify a comment. The strict FITS rules on column positions are not enforced.</li> <li>Free-form comments can have an optional colon separator between the keyword and value. In the absence of quote, all tokens after the keyword are part of the value, i.e. no comment is allowed.</li>
+</ul>
+<p>For example, the following interactive session checks for the existence of parameters, adds new parameters, modifies them, and modifies and deletes existing parameters:</p>
+
+<pre>  sh$ ./funhead snr.ev foo.fits -
   # look for FOO1
   ? FOO1
   WARNING: FOO1 not found
@@ -103,6 +96,5 @@ description: "funhead – display a header in a Funtools file"
   # exit
   ^D
 </pre>
-<p> See Column-based Text Files for more information about header parameter format.</p>
-<h2>SEE ALSO</h2>
-<p> See funtools(n) for a list of Funtools help pages </p>
+<p>See Column-based Text Files for more information about header parameter format.</p> <h2>SEE ALSO</h2>
+<p>See funtools(7) for a list of Funtools help pages</p>

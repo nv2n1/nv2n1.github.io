@@ -5,43 +5,45 @@ name: "gfls"
 section: "1"
 letter: "g"
 url: "/docs/linux/man/1-gfls/"
-description: "gfls – manual page for gfls (glusterfs-coreutils) 0.2.0"
+description: "gfls – list contents of Gfarm directory"
 ---
 
-<p> gfls &#8211; manual page for gfls (glusterfs-coreutils) 0.2.0</p>
-<h2>SYNOPSIS</h2>
-<p> <code>gfls</code> [<i>OPTION</i>]&#8230; <i>URL</i></p>
-<h2>DESCRIPTION</h2>
-<p> list directory contents</p>
-<dl>
-<dt><code>-a</code>, <code>--all</code></dt>
-<dd> do not ignore entries starting with .</dd>
-<dt><code>-h</code>, <code>--human-readable</code></dt>
-<dd> with <code>-l</code>, print sizes in human readable format (e.g., 1K 234M 2G)</dd>
-<dt><code>-l</code></dt>
-<dd> use a long listing format</dd>
-<dt><code>-R</code>, <code>--recursive</code></dt>
-<dd> list subdirectories recursively</dd>
-<dt><code>-p</code>, <code>--port</code>=<i>PORT</i></dt>
-<dd> specify the port on which to connect</dd>
-<dt><code>--help</code></dt>
-<dd> display this help and exit</dd>
-<dt><code>--version</code></dt>
-<dd> output version information and exit</dd></dl>
-<h2>EXAMPLES</h2>
-<dl>
-<dd> gfls <a href="glfs://localhost/groot/directory">glfs://localhost/groot/directory</a></dd>
-<dd> List the contents of /directory on the Gluster volume root on host localhost.</dd>
-<dd> gfls -l <a href="glfs://localhost/groot/directory">glfs://localhost/groot/directory</a></dd>
-<dd> List the contents of /directory on the Gluster volume root on host localhost using the long listing format.</dd>
-<dd> gfls -Rl <a href="glfs://localhost/groot/directory">glfs://localhost/groot/directory</a></dd>
-<dd> Recursively list the contents of /directory on the Gluster volume groot on host localhost using the long listing format.</dd>
-<dd> gfcli (localhost/groot)&gt; ls /</dd>
-<dd> List the contents of the root of the connected Gluster volume.</dd></dl>
-<h2>AUTHOR</h2>
-<p> Written by Craig Cabrey.</p>
-<h2>COPYRIGHT</h2>
-<p> Copyright &#169; 2015 Facebook, Inc. License GPLv3: GNU GPL version 3 &lt;<a rel="nofollow" href="http://www.gnu.org/licenses/gpl-3.0.en.html">http://www.gnu.org/licenses/gpl-3.0.en.html</a>&gt;.<br/>
- This is free software: you are free to change and redistribute it. There is NO WARRANTY, to the extent permitted by law.</p>
-<h2>SEE ALSO</h2>
-<p> <a href="/docs/linux/man/1-gfcli/">gfcli</a>(1) </p>
+<p>gfls – list contents of Gfarm directory</p> <h2>SYNOPSIS</h2>
+<pre><code>gfls [options] [path...]</code></pre><h2>DESCRIPTION</h2>
+<p>List information of files or contents of directories specified by <i>path</i>.</p> <h2>OPTIONS</h2>
+<p><b>-a</b></p>
+<p>Do not hide entries starting with ``.''.</p>
+<p><b>-A</b></p>
+<p>Do not list ``.'' and ``..''.</p>
+<p><b>-C</b></p>
+<p>Multi-column output. This is the default output format.</p>
+<p><b>-D</b></p>
+<p>Display dirset name of the directory quota feature.</p>
+<p><b>-d</b></p>
+<p>List directory entries instead of the contents.</p>
+<p><b>-e</b></p>
+<p>Display effective permissions for a file.</p>
+<p><b>-E</b> <i>seconds</i></p>
+<p>Specifies seconds to hold attribute cache. If 0 is specified, attributes won't be cached.</p>
+<p><b>-F</b></p>
+<p>Append indicator (one of */=@|) to entries.</p>
+<p><b>-h</b></p>
+<p>Display numbers in human readable format by adding a prefix multiplier symbol like &quot;M&quot; (mega). Since this option uses powers of 1024, &quot;M&quot; means 1,048,576.</p>
+<p><b>-i</b></p>
+<p>Display inode number.</p>
+<p><b>-l</b></p>
+<p>List in long format, including mode, owner, group, size in bytes, time of last modification for each file.</p>
+<p><b>-r</b></p>
+<p>Reverse the order while sorting.</p>
+<p><b>-R</b></p>
+<p>Recursively lists subdirectories encountered.</p>
+<p><b>-S</b></p>
+<p>Sort by file size.</p>
+<p><b>-t</b></p>
+<p>Sort by time stamp instead of by name.</p>
+<p><b>-T</b></p>
+<p>With the <b>-l</b> option, show complete date format.</p>
+<p><b>-1</b></p>
+<p>Prints one entry per line of output.</p>
+<p><b>-?</b></p>
+<p>displays a list of command options.</p>
