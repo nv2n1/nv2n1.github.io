@@ -8,1122 +8,1187 @@ url: "/docs/linux/man/1-git-annex/"
 description: "git-annex – manage files with git, without checking their contents in"
 ---
 
-<p> git-annex - manage files with git, without checking their contents in </p>
-<h2>SYNOPSIS</h2>
-<p> git annex command [params ...] </p>
-<h2>DESCRIPTION</h2>
-<p> git-annex allows managing files with git, without checking the file contents into git. While that may seem paradoxical, it is useful when dealing with files larger than git can currently easily handle, whether due to limitations in memory, checksumming time, or disk space. </p>
-<p> Even without file content tracking, being able to manage files with git, move files around and delete files with versioned directory trees, and use branches and distributed clones, are all very handy reasons to use git. And annexed files can co-exist in the same git repository with regularly versioned files, which is convenient for maintaining documents, Makefiles, etc that are associated with annexed files but that benefit from full revision control. </p>
-<p> When a file is annexed, its content is moved into a key-value store, and a symlink is made that points to the content. These symlinks are checked into git and versioned like regular files. You can move them around, delete them, and so on. Pushing to another git repository will make git-annex there aware of the annexed file, and it can be used to retrieve its content from the key-value store. </p>
-<h2>EXAMPLES</h2>
-<p> <br/>
-&nbsp;#&nbsp;git annex get video/hackity_hack_and_kaxxt.mov <br/>
-&nbsp;get video/_why_hackity_hack_and_kaxxt.mov&nbsp;(not available) <br/>
-I was unable to access these remotes: server <br/>
-Try making some of these repositories available: <br/>
-<code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</code>5863d8c0-d9a9-11df-adb2-af51e6559a49&nbsp;&nbsp;-- my home file server<br/>
- <br/>
-&nbsp;<code>&nbsp;&nbsp;&nbsp;&nbsp;</code>58d84e8a-d9ae-11df-a1aa-ab9aa8c00826&nbsp;&nbsp;-- portable USB drive<br/>
- <br/>
-&nbsp;<code>&nbsp;&nbsp;&nbsp;&nbsp;</code>ca20064c-dbb5-11df-b2fe-002170d25c55&nbsp;&nbsp;-- backup SATA drive<br/>
- <br/>
-&nbsp;failed <br/>
-&nbsp;#&nbsp;sudo mount&nbsp;/media/usb <br/>
-&nbsp;#&nbsp;git remote add usbdrive&nbsp;/media/usb <br/>
-&nbsp;#&nbsp;git annex get video/hackity_hack_and_kaxxt.mov <br/>
-&nbsp;get video/hackity_hack_and_kaxxt.mov&nbsp;(from usbdrive...)&nbsp;ok <br/>
-&nbsp; <br/>
-&nbsp;#&nbsp;git annex add iso <br/>
-&nbsp;add iso/Debian_5.0.iso ok <br/>
-&nbsp; <br/>
-&nbsp;#&nbsp;git annex drop iso/Debian_4.0.iso <br/>
-&nbsp;drop iso/Debian_4.0.iso ok <br/>
-&nbsp; <br/>
-&nbsp;#&nbsp;git annex move iso --to=usbdrive <br/>
-&nbsp;move iso/Debian_5.0.iso&nbsp;(moving to usbdrive...)&nbsp;ok </p>
-<h2>COMMONLY USED COMMANDS</h2>
-<p> Like many git commands, git-annex can be passed a path that is either a file or a directory. In the latter case it acts on all relevant files in the directory. When no path is specified, most git-annex commands default to acting on all relevant files in the current directory (and subdirectories). </p>
-<dl>
-<dt><code>add [path ...]</code></dt>
-<dd> <p> Adds files in the path to the annex. Files that are already checked into git, or that git has been configured to ignore will be silently skipped. (Use <code>--force</code> to add ignored files.) Dotfiles are skipped unless explicitly listed. </p>
- </dd>
-
-<dt><code>get [path ...]</code></dt>
-<dd> <p> Makes the content of annexed files available in this repository. This will involve copying them from another repository, or downloading them, or transferring them from some kind of key-value store. </p>
- </dd>
-<dd> <p> Normally git-annex will choose which repository to copy the content from, but you can override this using the <code>--from</code> option. </p>
- </dd>
-
-<dt><code>drop [path ...]</code></dt>
-<dd> <p> Drops the content of annexed files from this repository. </p>
- </dd>
-<dd> <p> git-annex will refuse to drop content if it cannot verify it is safe to do so. This can be overridden with the <code>--force</code> switch. </p>
- </dd>
-<dd> <p> To drop content from a remote, specify <code>--from</code>. </p>
- </dd>
-
-<dt><code>move [path ...]</code></dt>
-<dd> <p> When used with the <code>--from</code> option, moves the content of annexed files from the specified repository to the current one. </p>
- </dd>
-<dd> <p> When used with the <code>--to</code> option, moves the content of annexed files from the current repository to the specified one. </p>
- </dd>
-
-<dt><code>copy [path ...]</code></dt>
-<dd> <p> When used with the <code>--from</code> option, copies the content of annexed files from the specified repository to the current one. </p>
- </dd>
-<dd> <p> When used with the <code>--to</code> option, copies the content of annexed files from the current repository to the specified one. </p>
- </dd>
-<dd> <p> To avoid contacting the remote to check if it has every file when copying --to the repository, specify <code>--fast</code> </p>
- </dd>
-<dd> <p> To force checking the remote for every file when copying --from the repository, specify <code>--force</code>. </p>
- </dd>
-
-<dt><code>status [path ...]</code></dt>
-<dd> <p> Similar to <code>git status --short</code>, displays the status of the files in the working tree. Shows files that are not checked into git, files that have been deleted, and files that have been modified. Particularly useful in direct mode. </p>
- </dd>
-
-<dt><code>unlock [path ...]</code></dt>
-<dd> <p> Normally, the content of annexed files is protected from being changed. Unlocking an annexed file allows it to be modified. This replaces the symlink for each specified file with a copy of the file&#8217;s content. You can then modify it and <code>git annex add</code> (or <code>git commit</code>) to inject it back into the annex. </p>
- </dd>
-
-<dt><code>edit [path ...]</code></dt>
-<dd> <p> This is an alias for the unlock command. May be easier to remember, if you think of this as allowing you to edit an annexed file. </p>
- </dd>
-
-<dt><code>lock [path ...]</code></dt>
-<dd> <p> Use this to undo an unlock command if you don&#8217;t want to modify the files, or have made modifications you want to discard. </p>
- </dd>
-
-<dt><code>sync [remote ...]</code></dt>
-<dd> <p> Use this command when you want to synchronize the local repository with one or more of its remotes. You can specify the remotes to sync with; the default is to sync with all remotes. Or specify <code>--fast</code> to sync with the remotes with the lowest annex-cost value. </p>
- </dd>
-<dd> <p> The sync process involves first committing all local changes, then fetching and merging the <code>synced/master</code> and the <code>git-annex</code> branch from the remote repositories, and finally pushing the changes back to those branches on the remote repositories. You can use standard git commands to do each of those steps by hand, or if you don&#8217;t want to worry about the details, you can use sync. </p>
- </dd>
-<dd> <p> Merge conflicts are automatically handled by sync. When two conflicting versions of a file have been committed, both will be added to the tree, under different filenames. For example, file &quot;foo&quot; would be replaced with &quot;foo.somekey&quot; and &quot;foo.otherkey&quot;. </p>
- </dd>
-<dd> <p> Note that syncing with a remote will not update the remote&#8217;s working tree with changes made to the local repository. However, those changes are pushed to the remote, so they can be merged into its working tree by running &quot;git annex sync&quot; on the remote. </p>
- </dd>
-<dd> <p> With the <code>--content</code> option, the contents of annexed files in the work tree will also be uploaded and downloaded from remotes. By default, this tries to get each annexed file that the local repository does not yet have, and then copies each file to every remote that it is syncing with. This behavior can be overridden by configuring the preferred content of a repository. See see PREFERRED CONTENT below. </p>
- </dd>
-
-<dt><code>merge</code></dt>
-<dd> <p> This performs the same merging that is done by the sync command, but without pushing or pulling any data. </p>
- </dd>
-<dd> <p> One way to use this is to put <code>git annex merge</code> into a repository&#8217;s post-receive hook. Then any syncs to the repository will update its working copy automatically. </p>
- </dd>
-
-<dt><code>mirror [path ...]</code></dt>
-<dd> <p> This causes a destination repository to mirror a source repository. </p>
- </dd>
-<dd> <p> To use the local repository as the source repository, specify mirror <code>--to</code> remote. </p>
- </dd>
-<dd> <p> To use a remote as the source repository, specify mirror <code>--from</code> remote. </p>
- </dd>
-<dd> <p> Each specified file in the source repository is mirrored to the destination repository. If a file&#8217;s content is present in the source repository, it is copied to the destination repository. If a file&#8217;s content is not present in the source repository, it will be dropped from the destination repository when the numcopies setting allows. </p>
- </dd>
-<dd> <p> Note that mirror does not sync the git repository, but only the file contents. </p>
- </dd>
-<dd> <p> Also, --all may be specified to mirror all objects stored in the git annex, not only objects used by currently existing files. However, this bypasses checking the .gitattributes annex.numcopies setting when dropping files. </p>
- </dd>
-
-<dt><code>addurl [url ...]</code></dt>
-<dd> <p> Downloads each url to its own file, which is added to the annex. </p>
- </dd>
-<dd> <p> To avoid immediately downloading the url, specify <code>--fast</code>. </p>
- </dd>
-<dd> <p> To avoid storing the size of the url&#8217;s content, and accept whatever is there at a future point, specify <code>--relaxed</code>. (Implies <code>--fast</code>.) </p>
- </dd>
-<dd> <p> Normally the filename is based on the full url, so will look like &quot;<a rel="nofollow" href="http://www.example.com_dir_subdir_bigfile">www.example.com_dir_subdir_bigfile</a>&quot;. For a shorter filename, specify <code>--pathdepth=N</code>. For example, <code>--pathdepth=1</code> will use &quot;dir/subdir/bigfile&quot;, while <code>--pathdepth=3</code> will use &quot;bigfile&quot;. It can also be negative; <code>--pathdepth=-2</code> will use the last two parts of the url. </p>
- </dd>
-<dd> <p> Or, to directly specify what file the url is added to, specify <code>--file</code>. This changes the behavior; now all the specified urls are recorded as alternate locations from which the file can be downloaded. In this mode, addurl can be used both to add new files, or to add urls to existing files. </p>
- </dd>
-<dd> <p> When quvi is installed, urls are automatically tested to see if they point to a video hosting site, and the video is downloaded instead. </p>
- </dd>
-
-<dt><code>rmurl file url</code></dt>
-<dd> <p> Record that the file is no longer available at the url. </p>
- </dd>
-
-<dt><code>import [path ...]</code></dt>
-<dd> <p> Moves files from somewhere outside the git working copy, and adds them to the annex. Individual files to import can be specified. If a directory is specified, the entire directory is imported. </p>
- </dd>
-<dd> <p> <br/>
-&nbsp;git annex import&nbsp;/media/camera/DCIM/* </p>
- </dd>
-<dd> <p> By default, importing two files with the same contents from two different locations will result in both files being added to the repository. (With all checksumming backends, including the default SHA256E, only one copy of the data will be stored.) </p>
- </dd>
-<dd> <p> To not delete files from the import location, use the <code>--duplicate</code> option. This could allow importing the same files repeatedly to different locations in a repository. More likely, it could be used to import the same files to a number of different branches or separate git repositories. </p>
- </dd>
-<dd> <p> To only import files whose content has not been seen before by git-annex, use the <code>--deduplicate</code> option. Duplicate files will be deleted from the import location. </p>
- </dd>
-<dd> <p> To only import files whose content has not been seen before by git-annex, but avoid deleting duplicate files, use the <code>--skip-duplicates</code> option. </p>
- </dd>
-<dd> <p> The <code>--clean-duplicates</code> option does not import any new files, but any files found in the import location that are duplicates of content in the annex are deleted. </p>
- </dd>
-<dd> <p> (Note that using <code>--deduplicate</code> or <code>--clean-duplicates</code> with the WORM backend does not look at file content, but filename and mtime.) </p>
- </dd>
-
-<dt><code>importfeed [url ...]</code></dt>
-<dd> <p> Imports the contents of podcast feeds. Only downloads files whose urls have not already been added to the repository before, so you can delete, rename, etc the resulting files and repeated runs won&#8217;t duplicate them. (Use <code>--force</code> to force downloading urls it&#8217;s seen before.) </p>
- </dd>
-<dd> <p> Use <code>--template</code> to control where the files are stored. The default template is &#8216;${feedtitle}/${itemtitle}${extension}&#8216; (Other available variables: feedauthor, itemauthor, itemsummary, itemdescription, itemrights, itemid) </p>
- </dd>
-<dd> <p> The <code>--relaxed</code> and <code>--fast</code> options behave the same as they do in addurl. </p>
- </dd>
-<dd> <p> When quvi is installed, links in the feed are tested to see if they are on a video hosting site, and the video is downloaded. This allows importing eg, youtube playlists. </p>
- </dd>
-
-<dt><code>watch</code></dt>
-<dd> <p> Watches for changes to files in the current directory and its subdirectories, and takes care of automatically adding new files, as well as dealing with deleted, copied, and moved files. With this running as a daemon in the background, you no longer need to manually run git commands when manipulating your files. </p>
- </dd>
-<dd> <p> By default, all files in the directory will be added to the repository. (Including dotfiles.) To block some files from being added, use <code>.gitignore</code> files. </p>
- </dd>
-<dd> <p> By default, all files that are added are added to the annex, the same as when you run <code>git annex add</code>. If you configure annex.largefiles, files that it does not match will instead be added with <code>git add</code>. </p>
- </dd>
-<dd> <p> To not daemonize, run with <code>--foreground</code> ; to stop a running daemon, run with <code>--stop</code>. </p>
- </dd>
-
-<dt><code>assistant</code></dt>
-<dd> <p> Like watch, but also automatically syncs changes to other remotes. Typically started at boot, or when you log in. </p>
- </dd>
-<dd> <p> With the <code>--autostart</code> option, the assistant is started in any repositories it has created. These are listed in <code>~/.config/git-annex/autostart</code>. </p>
- </dd>
-
-<dt><code>webapp</code></dt>
-<dd> <p> Opens a web app, that allows easy setup of a git-annex repository, and control of the git-annex assistant. </p>
- </dd>
-<dd> <p> By default, the webapp can only be accessed from localhost, and running it opens a browser window. </p>
- </dd>
-<dd> <p> With the <code>--listen=address[:port]</code> option, the webapp can be made to listen for connections on the specified address. This disables running a local web browser, and outputs the url you can use to open the webapp from a remote computer. Note that this does not yet use HTTPS for security, so use with caution! </p>
- </dd>
-</dl>
-<h2>REPOSITORY SETUP COMMANDS</h2>
-<dl>
-<dt><code>init [description]</code></dt>
-
-<dd> <p> Until a repository (or one of its remotes) has been initialized, git-annex will refuse to operate on it, to avoid accidentally using it in a repository that was not intended to have an annex. </p>
- </dd>
-<dd> <p> It&#8217;s useful, but not mandatory, to initialize each new clone of a repository with its own description. If you don&#8217;t provide one, one will be generated using the username, hostname and the path. </p>
- </dd>
-
-<dt><code>describe repository description</code></dt>
-<dd> <p> Changes the description of a repository. </p>
- </dd>
-<dd> <p> The repository to describe can be specified by git remote name or by uuid. To change the description of the current repository, use &quot;here&quot;. </p>
- </dd>
-
-<dt><code>initremote name [param=value ...]</code></dt>
-<dd> <p> Creates a new special remote, and adds it to <code>.git/config</code>. </p>
- </dd>
-<dd> <p> The remote&#8217;s configuration is specified by the parameters. Different types of special remotes need different configuration values. The command will prompt for parameters as needed. </p>
- </dd>
-<dd> <p> All special remotes support encryption. You can either specify <code>encryption=none</code> to disable encryption, or specify <code>encryption=hybrid keyid=$keyid ...</code> to specify a GPG key id (or an email address associated with a key). </p>
- </dd>
-<dd> <p> There are actually three schemes that can be used for management of the encryption keys. When using the encryption=hybrid scheme, additional GPG keys can be given access to the encrypted special remote easily (without re-encrypting everything). When using encryption=shared, a shared key is generated and stored in the git repository, allowing anyone who can clone the git repository to access it. Finally, when using encryption=pubkey, content in the special remote is directly encrypted to the specified GPG keys, and additional ones cannot easily be given access. </p>
- </dd>
-<dd> <p> Note that with encryption enabled, a cryptographic key is created. This requires sufficient entropy. If initremote seems to hang or take a long time while generating the key, you may want to Ctrl-c it and re-run with <code>--fast</code>, which causes it to use a lower-quality source of randomness. </p>
- </dd>
-<dd> <p> Example Amazon S3 remote: </p>
- </dd>
-<dd> <p> <br/>
-&nbsp;git annex initremote mys3 type=S3 encryption=hybrid keyid=me [at] example.com datacenter=EU </p>
- </dd>
-
-<dt><code>enableremote name [param=value ...]</code></dt>
-<dd> <p> Enables use of an existing special remote in the current repository, which may be a different repository than the one in which it was originally created with the initremote command. </p>
- </dd>
-<dd> <p> The name of the remote is the same name used when originally creating that remote with &quot;initremote&quot;. Run &quot;git annex enableremote&quot; with no parameters to get a list of special remote names. </p>
- </dd>
-<dd> <p> Some special remotes may need parameters to be specified every time. For example, the directory special remote requires a directory= parameter. </p>
- </dd>
-<dd> <p> This command can also be used to modify the configuration of an existing special remote, by specifying new values for parameters that were originally set when using initremote. (However, some settings such as the as the encryption scheme cannot be changed once a special remote has been created.) </p>
- </dd>
-<dd> <p> The GPG keys that an encrypted special remote is encrypted with can be changed using the keyid+= and keyid-= parameters. These respectively add and remove keys from the list. However, note that removing a key does NOT necessarily prevent the key&#8217;s owner from accessing data in the encrypted special remote (which is by design impossible, short of deleting the remote). </p>
- </dd>
-<dd> <p> One use-case of keyid-= is to replace a revoked key with a new key: </p>
- </dd>
-<dd> <p> <br/>
-&nbsp;git annex enableremote mys3 keyid-=revokedkey keyid+=newkey </p>
- </dd>
-<dd> <p> Also, note that for encrypted special remotes using plain public-key encryption (encryption=pubkey), adding or removing a key has NO effect on files that have already been copied to the remote. Hence using keyid+= and keyid-= with such remotes should be used with care, and make little sense except in cases like the revoked key example above. </p>
- </dd>
-
-<dt><code>numcopies [N]</code></dt>
-<dd> <p> Tells git-annex how many copies it should preserve of files, over all repositories. The default is 1. </p>
- </dd>
-<dd> <p> Run without a number to get the current value. </p>
- </dd>
-<dd> <p> When git-annex is asked to drop a file, it first verifies that the required number of copies can be satisfied amoung all the other repositories that have a copy of the file. </p>
- </dd>
-<dd> <p> This can be overridden on a per-file basis by the annex.numcopies setting in .gitattributes files. </p>
- </dd>
-
-<dt><code>trust [repository ...]</code></dt>
-<dd> <p> Records that a repository is trusted to not unexpectedly lose content. Use with care. </p>
- </dd>
-<dd> <p> To trust the current repository, use &quot;here&quot;. </p>
- </dd>
-
-<dt><code>untrust [repository ...]</code></dt>
-<dd> <p> Records that a repository is not trusted and could lose content at any time. </p>
- </dd>
-
-<dt><code>semitrust [repository ...]</code></dt>
-<dd> <p> Returns a repository to the default semi trusted state. </p>
- </dd>
-
-<dt><code>dead [repository ...]</code></dt>
-<dd> <p> Indicates that the repository has been irretrievably lost. (To undo, use semitrust.) </p>
- </dd>
-
-<dt><code>group repository groupname</code></dt>
-<dd> <p> Adds a repository to a group, such as &quot;archival&quot;, &quot;enduser&quot;, or &quot;transfer&quot;. The groupname must be a single word. </p>
- </dd>
-
-<dt><code>ungroup repository groupname</code></dt>
-<dd> <p> Removes a repository from a group. </p>
- </dd>
-
-<dt><code>wanted repository [expression]</code></dt>
-<dd> <p> When run with an expression, configures the content that is preferred to be held in the archive. See PREFERRED CONTENT below. </p>
- </dd>
-<dd> <p> For example: </p>
- </dd>
-<dd> <p> <br/>
-&nbsp;git annex wanted .&nbsp;&quot;include=*.mp3 or include=*.ogg&quot; </p>
- </dd>
-<dd> <p> Without an expression, displays the current preferred content setting of the repository. </p>
- </dd>
-
-<dt><code>schedule repository [expression]</code></dt>
-<dd> <p> When run with an expression, configures scheduled jobs to run at a particular time. This can be used to make the assistant periodically run incremental fscks. See SCHEDULED JOBS below. </p>
- </dd>
-
-<dt><code>vicfg</code></dt>
-<dd> <p> Opens EDITOR on a temp file containing most of the above configuration settings, and when it exits, stores any changes made back to the git-annex branch. </p>
- </dd>
-
-<dt><code>direct</code></dt>
-<dd> <p> Switches a repository to use direct mode, where rather than symlinks to files, the files are directly present in the repository. </p>
- </dd>
-<dd> <p> As part of the switch to direct mode, any changed files will be committed. </p>
- </dd>
-<dd> <p> Note that git commands that operate on the work tree are often unsafe to use in direct mode repositories, and can result in data loss or other bad behavior. </p>
- </dd>
-
-<dt><code>indirect</code></dt>
-<dd> <p> Switches a repository back from direct mode to the default, indirect mode. </p>
- </dd>
-<dd> <p> As part of the switch from direct mode, any changed files will be committed. </p>
- </dd>
-</dl>
-<h2>REPOSITORY MAINTENANCE COMMANDS</h2>
-<dl>
-<dt><code>fsck [path ...]</code></dt>
-
-<dd> <p> With no parameters, this command checks the whole annex for consistency, and warns about or fixes any problems found. This is a good compliment to <code>git fsck</code>. </p>
- </dd>
-<dd> <p> With parameters, only the specified files are checked. </p>
- </dd>
-<dd> <p> To check a remote to fsck, specify <code>--from</code>. </p>
- </dd>
-<dd> <p> To avoid expensive checksum calculations (and expensive transfers when fscking a remote), specify <code>--fast</code>. </p>
- </dd>
-<dd> <p> To start a new incremental fsck, use the <code>--incremental</code> option. Then the next time you fsck, you can instead use the <code>--more</code> option to skip over files that have already been checked, and continue where it left off. </p>
- </dd>
-<dd> <p> The <code>--incremental-schedule</code> option makes a new incremental fsck be started a configurable time after the last incremental fsck was started. Once the current incremental fsck has completely finished, it causes a new one to start. </p>
- </dd>
-<dd> <p> Maybe you&#8217;d like to run a fsck for 5 hours at night, picking up each night where it left off. You&#8217;d like this to continue until all files have been fscked. And once it&#8217;s done, you&#8217;d like a new fsck pass to start, but no more often than once a month. Then put this in a nightly cron job: </p>
- </dd>
-<dd> <p> <br/>
-&nbsp;git annex fsck --incremental-schedule 30d --time-limit 5h </p>
- </dd>
-<dd> <p> To verify data integrity only while disregarding required number of copies, use <code>--numcopies=1</code>. </p>
- </dd>
-
-<dt><code>unused</code></dt>
-<dd> <p> Checks the annex for data that does not correspond to any files present in any tag or branch, and prints a numbered list of the data. </p>
- </dd>
-<dd> <p> To only show unused temp and bad files, specify <code>--fast</code>. </p>
- </dd>
-<dd> <p> To check for annexed data on a remote, specify <code>--from</code>. </p>
- </dd>
-<dd> <p> After running this command, you can use the <code>--unused</code> option to operate on all the unused data that was found. For example, to move all unused data to origin: </p>
- </dd>
-<dd> <p> <br/>
-&nbsp;git annex unused;&nbsp;git annex move --unused --to origin </p>
- </dd>
-
-<dt><code>dropunused [number|range ...]</code></dt>
-<dd> <p> Drops the data corresponding to the numbers, as listed by the last <code>git annex unused</code> </p>
- </dd>
-<dd> <p> You can also specify ranges of numbers, such as &quot;1-1000&quot;. Or, specify &quot;all&quot; to drop all unused data. </p>
- </dd>
-<dd> <p> To drop the data from a remote, specify <code>--from.</code> </p>
- </dd>
-
-<dt><code>addunused [number|range ...]</code></dt>
-<dd> <p> Adds back files for the content corresponding to the numbers or ranges, as listed by the last <code>git annex unused</code>. The files will have names starting with &quot;unused.&quot; </p>
- </dd>
-
-<dt><code>fix [path ...]</code></dt>
-<dd> <p> Fixes up symlinks that have become broken to again point to annexed content. This is useful to run if you have been moving the symlinks around, but is done automatically when committing a change with git too. </p>
- </dd>
-
-<dt><code>upgrade</code></dt>
-<dd> <p> Upgrades the repository to current layout. </p>
- </dd>
-
-<dt><code>forget</code></dt>
-<dd> <p> Causes the git-annex branch to be rewritten, throwing away historical data about past locations of files. The resulting branch will use less space, but <code>git annex log</code> will not be able to show where files used to be located. </p>
- </dd>
-<dd> <p> To also prune references to repositories that have been marked as dead, specify <code>--drop-dead</code>. </p>
- </dd>
-<dd> <p> When this rewritten branch is merged into other clones of the repository, <code>git-annex</code> will automatically perform the same rewriting to their local <code>git-annex</code> branches. So the forgetfulness will automatically propagate out from its starting point until all repositories running git-annex have forgotten their old history. (You may need to force git to push the branch to any git repositories not running git-annex.) </p>
- </dd>
-
-<dt><code>repair</code></dt>
-<dd> <p> This can repair many of the problems with git repositories that <code>git fsck</code> detects, but does not itself fix. It&#8217;s useful if a repository has become badly damaged. One way this can happen is if a repository used by git-annex is on a removable drive that gets unplugged at the wrong time. </p>
- </dd>
-<dd> <p> This command can actually be used inside git repositories that do not use git-annex at all; when used in a repository using git-annex, it does additional repairs of the git-annex branch. </p>
- </dd>
-<dd> <p> It works by deleting any corrupt objects from the git repository, and retrieving all missing objects it can from the remotes of the repository. </p>
- </dd>
-<dd> <p> If that is not sufficient to fully recover the repository, it can also reset branches back to commits before the corruption happened, delete branches that are no longer available due to the lost data, and remove any missing files from the index. It will only do this if run with the <code>--force</code> option, since that rewrites history and throws out missing data. Note that the <code>--force</code> option never touches tags, even if they are no longer usable due to missing data. </p>
- </dd>
-<dd> <p> After running this command, you will probably want to run <code>git fsck</code> to verify it fixed the repository. Note that fsck may still complain about objects referenced by the reflog, or the stash, if they were unable to be recovered. This command does not try to clean up either the reflog or the stash. </p>
- </dd>
-<dd> <p> It is also a good idea to run <code>git annex fsck --fast</code> after this command, to make sure that the git-annex branch reflects reality. </p>
- </dd>
-</dl>
-<h2>QUERY COMMANDS</h2>
-<dl>
-<dt><code>find [path ...]</code></dt>
-
-<dd> <p> Outputs a list of annexed files in the specified path. With no path, finds files in the current directory and its subdirectories. </p>
- </dd>
-<dd> <p> By default, only lists annexed files whose content is currently present. This can be changed by specifying matching options. To list all annexed files, present or not, specify <code>--include &quot;*&quot;</code>. To list all annexed files whose content is not present, specify <code>--not --in=here</code> </p>
- </dd>
-<dd> <p> To output filenames terminated with nulls, for use with xargs -0, specify <code>--print0</code>. Or, a custom output formatting can be specified using <code>--format</code>. The default output format is the same as <code>--format=&#8216;${file}\n&#8217;</code> </p>
- </dd>
-<dd> <p> These variables are available for use in formats: file, key, backend, bytesize, humansize, keyname, hashdirlower, hashdirmixed, mtime. </p>
- </dd>
-
-<dt><code>whereis [path ...]</code></dt>
-<dd> <p> Displays a information about where the contents of files are located. </p>
- </dd>
-
-<dt><code>list [path ...]</code></dt>
-<dd> <p> Displays a table of remotes that contain the contents of the specified files. This is similar to whereis but a more compact display. Only configured remotes are shown by default; specify --allrepos to list all repositories. </p>
- </dd>
-
-<dt><code>log [path ...]</code></dt>
-<dd> <p> Displays the location log for the specified file or files, showing each repository they were added to (&quot;+&quot;) and removed from (&quot;-&quot;). </p>
- </dd>
-<dd> <p> To limit how far back to search for location log changes, the options <code>--since</code>, <code>--after</code>, <code>--until</code>, <code>--before</code>, and <code>--max-count</code> can be specified. They are passed through to git log. For example, <code>--since &quot;1 month ago&quot;</code> </p>
- </dd>
-<dd> <p> To generate output suitable for the gource visualization program, specify <code>--gource</code>. </p>
- </dd>
-
-<dt><code>info [directory ...]</code></dt>
-<dd> <p> Displays some statistics and other information, including how much data is in the annex and a list of all known repositories. </p>
- </dd>
-<dd> <p> To only show the data that can be gathered quickly, use <code>--fast</code>. </p>
- </dd>
-<dd> <p> When a directory is specified, shows a differently formatted info display for that directory. In this mode, all of the matching options can be used to filter the files that will be included in the information. </p>
- </dd>
-<dd> <p> For example, suppose you want to run &quot;git annex get .&quot;, but would first like to see how much disk space that will use. Then run: </p>
- </dd>
-<dd> <p> <br/>
-&nbsp;git annex info --fast . --not --in here </p>
- </dd>
-
-<dt><code>version</code></dt>
-<dd> <p> Shows the version of git-annex, as well as repository version information. </p>
- </dd>
-
-<dt><code>map</code></dt>
-<dd> <p> Helps you keep track of your repositories, and the connections between them, by going out and looking at all the ones it can get to, and generating a Graphviz file displaying it all. If the <code>dot</code> command is available, it is used to display the file to your screen (using x11 backend). (To disable this display, specify <code>--fast</code>) </p>
- </dd>
-<dd> <p> This command only connects to hosts that the host it&#8217;s run on can directly connect to. It does not try to tunnel through intermediate hosts. So it might not show all connections between the repositories in the network. </p>
- </dd>
-<dd> <p> Also, if connecting to a host requires a password, you might have to enter it several times as the map is being built. </p>
- </dd>
-<dd> <p> Note that this subcommand can be used to graph any git repository; it is not limited to git-annex repositories. </p>
- </dd>
-</dl>
-<h2>METADATA COMMANDS</h2>
-<dl>
-<dt><code>metadata [path ...] [-s field=value -s field+=value -s field-=value ...]</code></dt>
-
-<dd> <p> Each file can have any number of metadata fields attached to it, which each in turn have any number of values. This sets metadata for the specified file or files, or if run without any values, shows the current metadata. </p>
- </dd>
-<dd> <p> To set a field&#8217;s value, removing any old value(s), use -s field=value. </p>
- </dd>
-<dd> <p> To add an additional value, use -s field+=value. </p>
- </dd>
-<dd> <p> To remove a value, use -s field-=value. </p>
- </dd>
-<dd> <p> To set a tag, use -t tag, and use -u tag to remove a tag. </p>
- </dd>
-<dd> <p> For example, to set some tags on a file and also its author: </p>
- </dd>
-<dd> <p> <br/>
-&nbsp;git annex metadata annexscreencast.ogv -t video -t screencast -s author+=Alice </p>
- </dd>
-
-<dt><code>view [field=value ...] [tag ...]</code></dt>
-<dd> <p> Uses metadata to build a view branch of the files in the current branch, and checks out the view branch. Only files in the current branch whose metadata matches all the specified field values and tags will be shown in the view. </p>
- </dd>
-<dd> <p> Multiple values for a metadata field can be specified, either by using a glob (<code>field=&quot;*&quot;</code>) or by listing each wanted value. The resulting view will put files in subdirectories according to the value of their fields. </p>
- </dd>
-<dd> <p> Once within a view, you can make additional directories, and copy or move files into them. When you commit, the metadata will be updated to correspond to your changes. </p>
- </dd>
-
-<dt><code>vpop [N]</code></dt>
-<dd> <p> Switches from the currently active view back to the previous view. Or, from the first view back to original branch. </p>
- </dd>
-<dd> <p> The optional number tells how many views to pop. </p>
- </dd>
-
-<dt><code>vfilter [field=value ...] [tag ...]</code></dt>
-<dd> <p> Filters the current view to only the files that have the specified values and tags. </p>
- </dd>
-
-<dt><code>vadd [field=glob ...]</code></dt>
-<dd> <p> Changes the current view, adding an additional level of directories to categorize the files. </p>
- </dd>
-<dd> <p> For example, when the view is by author/tag, <code>vadd year=*</code> will change it to year/author/tag. </p>
- </dd>
-<dd> <p> So will <code>vadd year=2014 year=2013</code>, but limiting the years in view to only those two. </p>
- </dd>
-
-<dt><code>vcycle</code></dt>
-<dd> <p> When a view involves nested subdirectories, this cycles the order. </p>
- </dd>
-<dd> <p> For example, when the view is by year/author/tag, <code>vcycle</code> will switch it to author/tag/year. </p>
- </dd>
-</dl>
-<h2>UTILITY COMMANDS</h2>
-<dl>
-<dt><code>migrate [path ...]</code></dt>
-
-<dd> <p> Changes the specified annexed files to use the default key-value backend (or the one specified with <code>--backend</code>). Only files whose content is currently available are migrated. </p>
- </dd>
-<dd> <p> Note that the content is also still available using the old key after migration. Use <code>git annex unused</code> to find and remove the old key. </p>
- </dd>
-<dd> <p> Normally, nothing will be done to files already using the new backend. However, if a backend changes the information it uses to construct a key, this can also be used to migrate files to use the new key format. </p>
- </dd>
-
-<dt><code>reinject src dest</code></dt>
-<dd> <p> Moves the src file into the annex as the content of the dest file. This can be useful if you have obtained the content of a file from elsewhere and want to put it in the local annex. </p>
- </dd>
-<dd> <p> Automatically runs fsck on dest to check that the expected content was provided. </p>
- </dd>
-<dd> <p> Example: </p>
- </dd>
-<dd> <p> <br/>
-&nbsp;git annex reinject&nbsp;/tmp/foo.iso foo.iso </p>
- </dd>
-
-<dt><code>unannex [path ...]</code></dt>
-<dd> <p> Use this to undo an accidental <code>git annex add</code> command. It puts the file back how it was before the add. </p>
- </dd>
-<dd> <p> Note that for safety, the content of the file remains in the annex, until you use <code>git annex unused</code> and <code>git annex dropunused</code>. </p>
- </dd>
-<dd> <p> This is not the command you should use if you intentionally annexed a file and don&#8217;t want its contents any more. In that case you should use <code>git annex drop</code> instead, and you can also <code>git rm</code> the file. </p>
- </dd>
-<dd> <p> Normally this does a slow copy of the file. In <code>--fast</code> mode, it instead makes a hard link from the file to the content in the annex. But use --fast mode with caution, because editing the file will change the content in the annex. </p>
- </dd>
-
-<dt><code>uninit</code></dt>
-<dd> <p> Use this to stop using git annex. It will unannex every file in the repository, and remove all of git-annex&#8217;s other data, leaving you with a git repository plus the previously annexed files. </p>
- </dd>
-</dl>
-<h2>PLUMBING COMMANDS</h2>
-<dl>
-<dt><code>pre-commit [path ...]</code></dt>
-
-<dd> <p> This is meant to be called from git&#8217;s pre-commit hook. <code>git annex init</code> automatically creates a pre-commit hook using this. </p>
- </dd>
-<dd> <p> Fixes up symlinks that are staged as part of a commit, to ensure they point to annexed content. Also handles injecting changes to unlocked files into the annex. When in a view, updates metadata to reflect changes made to files in the view. </p>
- </dd>
-
-<dt><code>lookupkey [file ...]</code></dt>
-<dd> <p> This plumbing-level command looks up the key used for a file in the index. The key is output to stdout. If there is no key (because the file is not present in the index, or is not a git-annex managed file), nothing is output, and it exits nonzero. </p>
- </dd>
-
-<dt><code>examinekey [key ...]</code></dt>
-<dd> <p> This plumbing-level command is given a key, and prints information that can be determined purely by looking at the key. </p>
- </dd>
-<dd> <p> To specify what information to print, use <code>--format</code>. Or use <code>--json</code> to get all available information in JSON format. </p>
- </dd>
-<dd> <p> The same variables can be used in the format string as can be used in the format string of git annex find (except there is no file option here). </p>
- </dd>
-<dd> <p> For example, the location a key&#8217;s value is stored (in indirect mode) can be looked up by running: </p>
- </dd>
-<dd> <p> <br/>
-&nbsp;git annex examinekey --format=&#8216;.git/annex/objects/${hashdirmixed}${key}/${key}&#8216; </p>
- </dd>
-
-<dt><code>fromkey key file</code></dt>
-<dd> <p> This plumbing-level command can be used to manually set up a file in the git repository to link to a specified key. </p>
- </dd>
-
-<dt><code>dropkey [key ...]</code></dt>
-<dd> <p> This plumbing-level command drops the annexed data for the specified keys from this repository. </p>
- </dd>
-<dd> <p> This can be used to drop content for arbitrary keys, which do not need to have a file in the git repository pointing at them. </p>
- </dd>
-
-<dt><code>transferkey</code></dt>
-<dd> <p> This plumbing-level command is used to request a single key be transferred. Either the --from or the --to option can be used to specify the remote to use. A --file option can be used to hint at the file associated with the key. </p>
- </dd>
-
-<dt><code>transferkeys</code></dt>
-<dd> <p> This plumbing-level command is used by the assistant to transfer data. It is fed instructions about the keys to transfer using an internal stdio protocol, which is intentionally not documented (as it may change at any time). </p>
- </dd>
-
-<dt><code>rekey [file key ...]</code></dt>
-<dd> <p> This plumbing-level command is similar to migrate, but you specify both the file, and the new key to use for it. </p>
- </dd>
-<dd> <p> With <code>--force</code>, even files whose content is not currently available will be rekeyed. Use with caution. </p>
- </dd>
-
-<dt><code>test</code></dt>
-<dd> <p> This runs git-annex&#8217;s built-in test suite. </p>
- </dd>
-<dd> <p> There are several parameters, provided by Haskell&#8217;s tasty test framework. </p>
- </dd>
-
-<dt><code>xmppgit</code></dt>
-<dd> <p> This command is used internally to perform git pulls over XMPP. </p>
- </dd>
-</dl>
-<h2>OPTIONS</h2>
-<dl>
-<dt><code>--force</code></dt>
-
-<dd> <p> Force unsafe actions, such as dropping a file&#8217;s content when no other source of it can be verified to still exist, or adding ignored files. Use with care. </p>
- </dd>
-
-<dt><code>--fast</code></dt>
-<dd> <p> Enable less expensive, but also less thorough versions of some commands. What is avoided depends on the command. </p>
- </dd>
-
-<dt><code>--auto</code></dt>
-<dd> <p> Enable automatic mode. Commands that get, drop, or move file contents will only do so when needed to help satisfy the setting of numcopies, and preferred content configuration. </p>
- </dd>
-
-<dt><code>--all</code></dt>
-<dd> <p> Operate on all data that has been stored in the git annex, including old versions of files. This is the default behavior when running git-annex in a bare repository; in a non-bare repository the normal behavior is to only operate on specified files in the working tree. </p>
- </dd>
-
-<dt><code>--unused</code></dt>
-<dd> <p> Operate on all data that has been determined to be unused by a previous run of <code>git-annex unused</code>. </p>
- </dd>
-
-<dt><code>--key=key</code></dt>
-<dd> <p> Operate on only the specified key. </p>
- </dd>
-
-<dt><code>--quiet</code></dt>
-<dd> <p> Avoid the default verbose display of what is done; only show errors and progress displays. </p>
- </dd>
-
-<dt><code>--verbose</code></dt>
-<dd> <p> Enable verbose display. </p>
- </dd>
-
-<dt><code>--json</code></dt>
-<dd> <p> Rather than the normal output, generate JSON. This is intended to be parsed by programs that use git-annex. Each line of output is a JSON object. Note that JSON output is only usable with some git-annex commands, like info, find, and whereis. </p>
- </dd>
-
-<dt><code>--debug</code></dt>
-<dd> <p> Show debug messages. </p>
- </dd>
-
-<dt><code>--no-debug</code></dt>
-<dd> <p> Disable debug messages. </p>
- </dd>
-
-<dt><code>--from=repository</code></dt>
-<dd> <p> Specifies a repository that content will be retrieved from, or that should otherwise be acted on. </p>
- </dd>
-<dd> <p> It should be specified using the name of a configured remote. </p>
- </dd>
-
-<dt><code>--to=repository</code></dt>
-<dd> <p> Specifies a repository that content will be sent to. </p>
- </dd>
-<dd> <p> It should be specified using the name of a configured remote. </p>
- </dd>
-
-<dt><code>--numcopies=n</code></dt>
-<dd> <p> Overrides the numcopies setting, forcing git-annex to ensure the specified number of copies exist. </p>
- </dd>
-<dd> <p> Note that setting numcopies to 0 is very unsafe. </p>
- </dd>
-
-<dt><code>--time-limit=time</code></dt>
-<dd> <p> Limits how long a git-annex command runs. The time can be something like &quot;5h&quot;, or &quot;30m&quot; or even &quot;45s&quot; or &quot;10d&quot;. </p>
- </dd>
-<dd> <p> Note that git-annex may continue running a little past the specified time limit, in order to finish processing a file. </p>
- </dd>
-<dd> <p> Also, note that if the time limit prevents git-annex from doing all it was asked to, it will exit with a special code, 101. </p>
- </dd>
-
-<dt><code>--trust=repository</code></dt>
-
-<dt><code>--semitrust=repository</code></dt>
-
-<dt><code>--untrust=repository</code></dt>
-<dd> <p> Overrides trust settings for a repository. May be specified more than once. </p>
- </dd>
-<dd> <p> The repository should be specified using the name of a configured remote, or the UUID or description of a repository. </p>
- </dd>
-
-<dt><code>--trust-glacier-inventory</code></dt>
-<dd> <p> Amazon Glacier inventories take hours to retrieve, and may not represent the current state of a repository. So git-annex does not trust that files that the inventory claims are in Glacier are really there. This switch can be used to allow it to trust the inventory. </p>
- </dd>
-<dd> <p> Be careful using this, especially if you or someone else might have recently removed a file from Glacier. If you try to drop the only other copy of the file, and this switch is enabled, you could lose data! </p>
- </dd>
-
-<dt><code>--backend=name</code></dt>
-<dd> <p> Specifies which key-value backend to use. This can be used when adding a file to the annex, or migrating a file. Once files are in the annex, their backend is known and this option is not necessary. </p>
- </dd>
-
-<dt><code>--format=value</code></dt>
-<dd> <p> Specifies a custom output format. The value is a format string, in which &#8216;${var}&#8216; is expanded to the value of a variable. To right-justify a variable with whitespace, use &#8216;${var;width}&#8216; ; to left-justify a variable, use &#8216;${var;-width}&#8216;; to escape unusual characters in a variable, use &#8216;${escaped_var}&#8216; </p>
- </dd>
-<dd> <p> Also, &#8216;\n&#8217; is a newline, &#8216;\000&#8217; is a NULL, etc. </p>
- </dd>
-
-<dt><code>--user-agent=value</code></dt>
-<dd> <p> Overrides the User-Agent to use when downloading files from the web. </p>
- </dd>
-
-<dt><code>-c name=value</code></dt>
-<dd> <p> Overrides git configuration settings. May be specified multiple times. </p>
- </dd>
-</dl>
-<h2>MATCHING OPTIONS</h2>
-<p> These options can all be specified multiple times, and can be combined to limit which files git-annex acts on. </p>
-<p> Arbitrarily complicated expressions can be built using these options. For example: </p>
-<p> <br/>
-&nbsp;--exclude&nbsp;&#8216;*.mp3&#8217;&nbsp;--and --not -(&nbsp;--in=usbdrive --or --in=archive -) </p>
-<p> The above example prevents git-annex from working on mp3 files whose file contents are present at either of two repositories. </p>
-<dl>
-<dt><code>--exclude=glob</code></dt>
-<dd> <p> Skips files matching the glob pattern. The glob is matched relative to the current directory. For example: </p>
- </dd>
-<dd> <p> <br/>
-&nbsp;--exclude=&#8216;*.mp3&#8217;&nbsp;--exclude=&#8216;subdir/*&#8216; </p>
- </dd>
-<dd> <p> Note that this will not match anything when using --all or --unused. </p>
- </dd>
-
-<dt><code>--include=glob</code></dt>
-<dd> <p> Skips files not matching the glob pattern. (Same as <code>--not --exclude</code>.) For example, to include only mp3 and ogg files: </p>
- </dd>
-<dd> <p> <br/>
-&nbsp;--include=&#8216;*.mp3&#8217;&nbsp;--or --include=&#8216;*.ogg&#8217; </p>
- </dd>
-<dd> <p> Note that this will not skip anything when using --all or --unused. </p>
- </dd>
-
-<dt><code>--in=repository</code></dt>
-<dd> <p> Matches only files that git-annex believes have their contents present in a repository. Note that it does not check the repository to verify that it still has the content. </p>
- </dd>
-<dd> <p> The repository should be specified using the name of a configured remote, or the UUID or description of a repository. For the current repository, use <code>--in=here</code> </p>
- </dd>
-
-<dt><code>--in=repository@{date}</code></dt>
-<dd> <p> Matches files currently in the work tree whose content was present in the repository on the given date. </p>
- </dd>
-<dd> <p> The date is specified in the same syntax documented in <a href="/docs/linux/man/7-gitrevisions/">gitrevisions</a>(7). Note that this uses the reflog, so dates far in the past cannot be queried. </p>
- </dd>
-<dd> <p> For example, you might need to run <code>git annex drop .</code> to temporarily free up disk space. The next day, you can get back the files you dropped using <code>git annex get . --in=here@{yesterday}</code> </p>
- </dd>
-
-<dt><code>--copies=number</code></dt>
-<dd> <p> Matches only files that git-annex believes to have the specified number of copies, or more. Note that it does not check remotes to verify that the copies still exist. </p>
- </dd>
-
-<dt><code>--copies=trustlevel:number</code></dt>
-<dd> <p> Matches only files that git-annex believes have the specified number of copies, on remotes with the specified trust level. For example, <code>--copies=trusted:2</code> </p>
- </dd>
-<dd> <p> To match any trust level at or higher than a given level, use &#8216;trustlevel+&#8216;. For example, <code>--copies=semitrusted+:2</code> </p>
- </dd>
-
-<dt><code>--copies=groupname:number</code></dt>
-<dd> <p> Matches only files that git-annex believes have the specified number of copies, on remotes in the specified group. For example, <code>--copies=archive:2</code> </p>
- </dd>
-
-<dt><code>--lackingcopies=number</code></dt>
-<dd> <p> Matches only files that git-annex believes need the specified number or more additional copies to be made in order to satisfy their numcopies settings. </p>
- </dd>
-
-<dt><code>--approxlackingcopies=number</code></dt>
-<dd> <p> Like lackingcopies, but does not look at .gitattributes annex.numcopies settings. This makes it significantly faster. </p>
- </dd>
-
-<dt><code>--inbackend=name</code></dt>
-<dd> <p> Matches only files whose content is stored using the specified key-value backend. </p>
- </dd>
-
-<dt><code>--inallgroup=groupname</code></dt>
-<dd> <p> Matches only files that git-annex believes are present in all repositories in the specified group. </p>
- </dd>
-
-<dt><code>--smallerthan=size</code></dt>
-
-<dt><code>--largerthan=size</code></dt>
-<dd> <p> Matches only files whose content is smaller than, or larger than the specified size. </p>
- </dd>
-<dd> <p> The size can be specified with any commonly used units, for example, &quot;0.5 gb&quot; or &quot;100 KiloBytes&quot; </p>
- </dd>
-
-<dt><code>--metadata field=value</code></dt>
-<dd> <p> Matches only files that have a metadata field attached with the specified value. </p>
- </dd>
-
-<dt><code>--want-get</code></dt>
-<dd> <p> Matches files that the preferred content settings for the repository make it want to get. Note that this will match even files that are already present, unless limited with e.g., <code>--not --in .</code> </p>
- </dd>
-<dd> <p> Note that this will not match anything when using --all or --unused. </p>
- </dd>
-
-<dt><code>--want-drop</code></dt>
-<dd> <p> Matches files that the preferred content settings for the repository make it want to drop. Note that this will match even files that have already been dropped, unless limited with e.g., <code>--in .</code> </p>
- </dd>
-<dd> <p> Note that this will not match anything when using --all or --unused. </p>
- </dd>
-
-<dt><code>--not</code></dt>
-<dd> <p> Inverts the next matching option. For example, to only act on files with less than 3 copies, use <code>--not --copies=3</code> </p>
- </dd>
-
-<dt><code>--and</code></dt>
-<dd> <p> Requires that both the previous and the next matching option matches. The default. </p>
- </dd>
-
-<dt><code>--or</code></dt>
-<dd> <p> Requires that either the previous, or the next matching option matches. </p>
- </dd>
-
-<dt><code>-(</code></dt>
-<dd> <p> Opens a group of matching options. </p>
- </dd>
-
-<dt><code>-)</code></dt>
-<dd> <p> Closes a group of matching options. </p>
- </dd>
-</dl>
-<h2>PREFERRED CONTENT</h2>
-<p> Each repository has a preferred content setting, which specifies content that the repository wants to have present. These settings can be configured using <code>git annex vicfg</code> or <code>git annex wanted</code>. They are used by the <code>--auto</code> option, and by the git-annex assistant. </p>
-<p> The preferred content settings are similar, but not identical to the matching options specified above, just without the dashes. For example: </p>
-<p> <br/>
-&nbsp;exclude=archive/*&nbsp;and&nbsp;(include=*.mp3 or smallerthan=1mb) </p>
-<p> The main differences are that <code>exclude=</code> and <code>include=</code> always match relative to the top of the git repository, and that there is no equivilant to <code>--in</code>. </p>
-<p> When a repository is in one of the standard predefined groups, like &quot;backup&quot; and &quot;client&quot;, setting its preferred content to &quot;standard&quot; will use a built-in preferred content expression developed for that group. </p>
-<h2>SCHEDULED JOBS</h2>
-<p> The git-annex assistant daemon can be configured to run scheduled jobs. This is similar to cron and anacron (and you can use them if you prefer), but has the advantage of being integrated into git-annex, and so being able to e.g., fsck a repository on a removable drive when the drive gets connected. </p>
-<p> The scheduled jobs can be configured using <code>git annex vicfg</code> or <code>git annex schedule</code>. </p>
-<p> These actions are available: &quot;fsck self&quot;, &quot;fsck UUID&quot; (where UUID is the UUID of a remote to fsck). After the action comes the duration to allow the action to run, and finally the schedule of when to run it. </p>
-<p> To schedule multiple jobs, separate them with &quot;; &quot;. </p>
-<p> Some examples: </p>
-<p> <br/>
-&nbsp;fsck self 30m every day at any time <br/>
-&nbsp;fsck self 1h every month at 3 AM <br/>
-&nbsp;fsck self 1h on day 1 of every month at any time <br/>
-&nbsp;fsck self 1h every week divisible by 2 at any time </p>
-<h2>CONFIGURATION VIA .git/config</h2>
-<p> Like other git commands, git-annex is configured via <code>.git/config</code>. Here are all the supported configuration settings. </p>
-<dl>
-<dt><code>annex.uuid</code></dt>
-<dd> <p> A unique UUID for this repository (automatically set). </p>
- </dd>
-
-<dt><code>annex.backends</code></dt>
-<dd> <p> Space-separated list of names of the key-value backends to use. The first listed is used to store new files by default. </p>
- </dd>
-
-<dt><code>annex.diskreserve</code></dt>
-<dd> <p> Amount of disk space to reserve. Disk space is checked when transferring content to avoid running out, and additional free space can be reserved via this option, to make space for more important content (such as git commit logs). Can be specified with any commonly used units, for example, &quot;0.5 gb&quot;, &quot;500M&quot;, or &quot;100 KiloBytes&quot; </p>
- </dd>
-<dd> <p> The default reserve is 1 megabyte. </p>
- </dd>
-
-<dt><code>annex.largefiles</code></dt>
-<dd> <p> Allows configuring which files <code>git annex add</code> and the assistant consider to be large enough to need to be added to the annex. By default, all files are added to the annex. </p>
- </dd>
-<dd> <p> The value is a preferred content expression. See PREFERRED CONTENT for details. </p>
- </dd>
-<dd> <p> Example: </p>
- </dd>
-<dd> <p> <br/>
-&nbsp;annex.largefiles&nbsp;=&nbsp;largerthan=100kb and not&nbsp;(include=*.c or include=*.h) </p>
- </dd>
-
-<dt><code>annex.numcopies</code></dt>
-<dd> <p> This is a deprecated setting. You should instead use the <code>git annex numcopies</code> command to configure how many copies of files are kept acros all repositories. </p>
- </dd>
-<dd> <p> This config setting is only looked at when <code>git annex numcopies</code> has never been configured. </p>
- </dd>
-<dd> <p> Note that setting numcopies to 0 is very unsafe. </p>
- </dd>
-
-<dt><code>annex.queuesize</code></dt>
-<dd> <p> git-annex builds a queue of git commands, in order to combine similar commands for speed. By default the size of the queue is limited to 10240 commands; this can be used to change the size. If you have plenty of memory and are working with very large numbers of files, increasing the queue size can speed it up. </p>
- </dd>
-
-<dt><code>annex.bloomcapacity</code></dt>
-<dd> <p> The <code>git annex unused</code> command uses a bloom filter to determine what data is no longer used. The default bloom filter is sized to handle up to 500000 keys. If your repository is larger than that, you can adjust this to avoid <code>git annex unused</code> not noticing some unused data files. Increasing this will make <code>git-annex unused</code> consume more memory; run <code>git annex info</code> for memory usage numbers. </p>
- </dd>
-
-<dt><code>annex.bloomaccuracy</code></dt>
-<dd> <p> Adjusts the accuracy of the bloom filter used by <code>git annex unused</code>. The default accuracy is 1000 -- 1 unused file out of 1000 will be missed by <code>git annex unused</code>. Increasing the accuracy will make <code>git annex unused</code> consume more memory; run <code>git annex info</code> for memory usage numbers. </p>
- </dd>
-
-<dt><code>annex.sshcaching</code></dt>
-<dd> <p> By default, git-annex caches ssh connections using ssh&#8217;s ControlMaster and ControlPersist settings (if built using a new enough ssh). To disable this, set to <code>false</code>. </p>
- </dd>
-
-<dt><code>annex.alwayscommit</code></dt>
-<dd> <p> By default, git-annex automatically commits data to the git-annex branch after each command is run. To disable these commits, set to <code>false</code>. Then data will only be committed when running <code>git annex merge</code> (or by automatic merges) or <code>git annex sync</code>. </p>
- </dd>
-
-<dt><code>annex.delayadd</code></dt>
-<dd> <p> Makes the watch and assistant commands delay for the specified number of seconds before adding a newly created file to the annex. Normally this is not needed, because they already wait for all writers of the file to close it. On Mac OSX, when not using direct mode this defaults to 1 second, to work around a bad interaction with software there. </p>
- </dd>
-
-<dt><code>annex.expireunused</code></dt>
-<dd> <p> Controls what the assistant does about unused file contents that are stored in the repository. </p>
- </dd>
-<dd> <p> The default is <code>false</code>, which causes all old and unused file contents to be retained, unless the assistant is able to move them to some other repository (such as a backup repository). </p>
- </dd>
-<dd> <p> Can be set to a time specification, like &quot;7d&quot; or &quot;1m&quot;, and then file contents that have been known to be unused for a week or a month will be deleted. </p>
- </dd>
-
-<dt><code>annex.fscknudge</code></dt>
-<dd> <p> When set to false, prevents the webapp from reminding you when using repositories that lack consistency checks. </p>
- </dd>
-
-<dt><code>annex.autoupgrade</code></dt>
-<dd> <p> When set to ask (the default), the webapp will check for new versions and prompt if they should be upgraded to. When set to true, automatically upgrades without prompting (on some supported platforms). When set to false, disables any upgrade checking. </p>
- </dd>
-<dd> <p> Note that upgrade checking is only done when git-annex is installed from one of the prebuilt images from its website. This does not bypass e.g., a Linux distribution&#8217;s own upgrade handling code. </p>
- </dd>
-<dd> <p> This setting also controls whether to restart the git-annex assistant when the git-annex binary is detected to have changed. That is useful no matter how you installed git-annex. </p>
- </dd>
-
-<dt><code>annex.autocommit</code></dt>
-<dd> <p> Set to false to prevent the git-annex assistant from automatically committing changes to files in the repository. </p>
- </dd>
-
-<dt><code>annex.debug</code></dt>
-<dd> <p> Set to true to enable debug logging by default. </p>
- </dd>
-
-<dt><code>annex.version</code></dt>
-<dd> <p> Automatically maintained, and used to automate upgrades between versions. </p>
- </dd>
-
-<dt><code>annex.direct</code></dt>
-<dd> <p> Set to true when the repository is in direct mode. Should not be set manually; use the &quot;git annex direct&quot; and &quot;git annex indirect&quot; commands instead. </p>
- </dd>
-
-<dt><code>annex.crippledfilesystem</code></dt>
-<dd> <p> Set to true if the repository is on a crippled filesystem, such as FAT, which does not support symbolic links, or hard links, or unix permissions. This is automatically probed by &quot;git annex init&quot;. </p>
- </dd>
-
-<dt><code>remote.&lt;name&gt;.annex-cost</code></dt>
-<dd> <p> When determining which repository to transfer annexed files from or to, ones with lower costs are preferred. The default cost is 100 for local repositories, and 200 for remote repositories. </p>
- </dd>
-
-<dt><code>remote.&lt;name&gt;.annex-cost-command</code></dt>
-<dd> <p> If set, the command is run, and the number it outputs is used as the cost. This allows varying the cost based on e.g., the current network. The cost-command can be any shell command line. </p>
- </dd>
-
-<dt><code>remote.&lt;name&gt;.annex-start-command</code></dt>
-<dd> <p> A command to run when git-annex begins to use the remote. This can be used to, for example, mount the directory containing the remote. </p>
- </dd>
-<dd> <p> The command may be run repeatedly when multiple git-annex processes are running concurrently. </p>
- </dd>
-
-<dt><code>remote.&lt;name&gt;.annex-stop-command</code></dt>
-<dd> <p> A command to run when git-annex is done using the remote. </p>
- </dd>
-<dd> <p> The command will only be run once *all* running git-annex processes are finished using the remote. </p>
- </dd>
-
-<dt><code>remote.&lt;name&gt;.annex-ignore</code></dt>
-<dd> <p> If set to <code>true</code>, prevents git-annex from storing file contents on this remote by default. (You can still request it be used by the <code>--from</code> and <code>--to</code> options.) </p>
- </dd>
-<dd> <p> This is, for example, useful if the remote is located somewhere without git-annex-shell. (For example, if it&#8217;s on GitHub). Or, it could be used if the network connection between two repositories is too slow to be used normally. </p>
- </dd>
-<dd> <p> This does not prevent git-annex sync (or the git-annex assistant) from syncing the git repository to the remote. </p>
- </dd>
-
-<dt><code>remote.&lt;name&gt;.annex-sync</code></dt>
-<dd> <p> If set to <code>false</code>, prevents git-annex sync (and the git-annex assistant) from syncing with this remote. </p>
- </dd>
-
-<dt><code>remote.&lt;name&gt;.annex-readonly</code></dt>
-<dd> <p> If set to <code>true</code>, prevents git-annex from making changes to a remote. This both prevents git-annex sync from pushing changes, and prevents storing or removing files from read-only remote. </p>
- </dd>
-
-<dt><code>remote.&lt;name&gt;.annexUrl</code></dt>
-<dd> <p> Can be used to specify a different url than the regular <code>remote.&lt;name&gt;.url</code> for git-annex to use when talking with the remote. Similar to the <code>pushUrl</code> used by git-push. </p>
- </dd>
-
-<dt><code>remote.&lt;name&gt;.annex-uuid</code></dt>
-<dd> <p> git-annex caches UUIDs of remote repositories here. </p>
- </dd>
-
-<dt><code>remote.&lt;name&gt;.annex-trustlevel</code></dt>
-<dd> <p> Configures a local trust level for the remote. This overrides the value configured by the trust and untrust commands. The value can be any of &quot;trusted&quot;, &quot;semitrusted&quot; or &quot;untrusted&quot;. </p>
- </dd>
-
-<dt><code>remote.&lt;name&gt;.annex-availability</code></dt>
-<dd> <p> Can be used to tell git-annex whether a remote is LocallyAvailable or GloballyAvailable. Normally, git-annex determines this automatically. </p>
- </dd>
-
-<dt><code>remote.&lt;name&gt;.annex-bare</code></dt>
-<dd> <p> Can be used to tell git-annex if a remote is a bare repository or not. Normally, git-annex determines this automatically. </p>
- </dd>
-
-<dt><code>remote.&lt;name&gt;.annex-ssh-options</code></dt>
-<dd> <p> Options to use when using ssh to talk to this remote. </p>
- </dd>
-
-<dt><code>remote.&lt;name&gt;.annex-rsync-options</code></dt>
-<dd> <p> Options to use when using rsync to or from this remote. For example, to force ipv6, and limit the bandwidth to 100Kbyte/s, set it to <code>-6 --bwlimit 100</code> </p>
- </dd>
-
-<dt><code>remote.&lt;name&gt;.annex-rsync-upload-options</code></dt>
-<dd> <p> Options to use when using rsync to upload a file to a remote. </p>
- </dd>
-<dd> <p> These options are passed after other applicable rsync options, so can be used to override them. For example, to limit upload bandwidth to 10Kbye/s, set <code>--bwlimit 10</code>. </p>
- </dd>
-
-<dt><code>remote.&lt;name&gt;.annex-rsync-download-options</code></dt>
-<dd> <p> Options to use when using rsync to download a file from a remote. </p>
- </dd>
-<dd> <p> These options are passed after other applicable rsync options, so can be used to override them. </p>
- </dd>
-
-<dt><code>remote.&lt;name&gt;.annex-rsync-transport</code></dt>
-<dd> <p> The remote shell to use to connect to the rsync remote. Possible values are <code>ssh</code> (the default) and <code>rsh</code>, together with their arguments, for instance <code>ssh -p 2222 -c blowfish</code>; Note that the remote hostname should not appear there, see <a href="/docs/linux/man/1-rsync/">rsync</a>(1) for details. When the transport used is <code>ssh</code>, connections are automatically cached unless <code>annex.sshcaching</code> is unset. </p>
- </dd>
-
-<dt><code>remote.&lt;name&gt;.annex-bup-split-options</code></dt>
-<dd> <p> Options to pass to bup split when storing content in this remote. For example, to limit the bandwidth to 100Kbyte/s, set it to <code>--bwlimit 100k</code> (There is no corresponding option for bup join.) </p>
- </dd>
-
-<dt><code>remote.&lt;name&gt;.annex-gnupg-options</code></dt>
-<dd> <p> Options to pass to GnuPG for symmetric encryption. For instance, to use the AES cipher with a 256 bits key and disable compression, set it to <code>--cipher-algo AES256 --compress-algo none</code>. (These options take precedence over the default GnuPG configuration, which is otherwise used.) </p>
- </dd>
-
-<dt><code>annex.ssh-options</code>, <code>annex.rsync-options</code>,</dt>
-<dd> <p> <code>annex.rsync-upload-options</code>, <code>annex.rsync-download-options</code>, <code>annex.bup-split-options</code>, <code>annex.gnupg-options</code> </p>
- </dd>
-<dd> <p> Default options to use if a remote does not have more specific options as described above. </p>
- </dd>
-
-<dt><code>annex.web-options</code></dt>
-<dd> <p> Options to use when using wget or curl to download a file from the web. (wget is always used in preference to curl if available.) For example, to force ipv4 only, set it to &quot;-4&quot; </p>
- </dd>
-
-<dt><code>annex.quvi-options</code></dt>
-<dd> <p> Options to pass to quvi when using it to find the url to download for a video. </p>
- </dd>
-
-<dt><code>annex.http-headers</code></dt>
-<dd> <p> HTTP headers to send when downloading from the web. Multiple lines of this option can be set, one per header. </p>
- </dd>
-
-<dt><code>annex.http-headers-command</code></dt>
-<dd> <p> If set, the command is run and each line of its output is used as a HTTP header. This overrides annex.http-headers. </p>
- </dd>
-
-<dt><code>annex.web-download-command</code></dt>
-<dd> <p> Use to specify a command to run to download a file from the web. (The default is to use wget or curl.) </p>
- </dd>
-<dd> <p> In the command line, %url is replaced with the url to download, and %file is replaced with the file that it should be saved to. </p>
- </dd>
-
-<dt><code>annex.secure-erase-command</code></dt>
-<dd> <p> This can be set to a command that should be run whenever git-annex removes the content of a file from the repository. </p>
- </dd>
-<dd> <p> In the command line, %file is replaced with the file that should be erased. </p>
- </dd>
-<dd> <p> For example, to use the wipe command, set it to <code>wipe -f %file</code> </p>
- </dd>
-
-<dt><code>remote.&lt;name&gt;.rsyncurl</code></dt>
-<dd> <p> Used by rsync special remotes, this configures the location of the rsync repository to use. Normally this is automatically set up by <code>git annex initremote</code>, but you can change it if needed. </p>
- </dd>
-
-<dt><code>remote.&lt;name&gt;.buprepo</code></dt>
-<dd> <p> Used by bup special remotes, this configures the location of the bup repository to use. Normally this is automatically set up by <code>git annex initremote</code>, but you can change it if needed. </p>
- </dd>
-
-<dt><code>remote.&lt;name&gt;.directory</code></dt>
-<dd> <p> Used by directory special remotes, this configures the location of the directory where annexed files are stored for this remote. Normally this is automatically set up by <code>git annex initremote</code>, but you can change it if needed. </p>
- </dd>
-
-<dt><code>remote.&lt;name&gt;.s3</code></dt>
-<dd> <p> Used to identify Amazon S3 special remotes. Normally this is automatically set up by <code>git annex initremote</code>. </p>
- </dd>
-
-<dt><code>remote.&lt;name&gt;.glacier</code></dt>
-<dd> <p> Used to identify Amazon Glacier special remotes. Normally this is automatically set up by <code>git annex initremote</code>. </p>
- </dd>
-
-<dt><code>remote.&lt;name&gt;.webdav</code></dt>
-<dd> <p> Used to identify webdav special remotes. Normally this is automatically set up by <code>git annex initremote</code>. </p>
- </dd>
-
-<dt><code>remote.&lt;name&gt;.tahoe</code></dt>
-<dd> <p> Used to identify tahoe special remotes. Points to the configuration directory for tahoe. </p>
- </dd>
-
-<dt><code>remote.&lt;name&gt;.annex-xmppaddress</code></dt>
-<dd> <p> Used to identify the XMPP address of a Jabber buddy. Normally this is set up by the git-annex assistant when pairing over XMPP. </p>
- </dd>
-
-<dt><code>remote.&lt;name&gt;.gcrypt</code></dt>
-<dd> <p> Used to identify gcrypt special remotes. Normally this is automatically set up by <code>git annex initremote</code>. </p>
- </dd>
-<dd> <p> It is set to &quot;true&quot; if this is a gcrypt remote. If the gcrypt remote is accessible over ssh and has git-annex-shell available to manage it, it&#8217;s set to &quot;shell&quot;. </p>
- </dd>
-
-<dt><code>remote.&lt;name&gt;.hooktype</code>, <code>remote.&lt;name&gt;.externaltype</code></dt>
-<dd> <p> Used by hook special remotes and external special remotes to record the type of the remote. </p>
- </dd>
-</dl>
-<h2>CONFIGURATION VIA .gitattributes</h2>
-<p> The key-value backend used when adding a new file to the annex can be configured on a per-file-type basis via <code>.gitattributes</code> files. In the file, the <code>annex.backend</code> attribute can be set to the name of the backend to use. For example, this here&#8217;s how to use the WORM backend by default, but the SHA256E backend for ogg files: </p>
-<p> <br/>
-&nbsp;*&nbsp;annex.backend=WORM <br/>
-&nbsp;*.ogg annex.backend=SHA256E </p>
-<p> The numcopies setting can also be configured on a per-file-type basis via the <code>annex.numcopies</code> attribute in <code>.gitattributes</code> files. This overrides other numcopies settings. For example, this makes two copies be needed for wav files and 3 copies for flac files: </p>
-<p> <br/>
-&nbsp;*.wav annex.numcopies=2 <br/>
-&nbsp;*.flac annex.numcopies=3 </p>
-<p> Note that setting numcopies to 0 is very unsafe. </p>
-<p> These settings are honored by git-annex whenever it&#8217;s operating on a matching file. However, when using --all, --unused, or --key to specify keys to operate on, git-annex is operating on keys and not files, so will not honor the settings from .gitattributes. </p>
-<p> Also note that when using views, only the toplevel .gitattributes file is preserved in the view, so other settings in other files won&#8217;t have any efffect. </p>
-<h2>FILES</h2>
-<p> These files are used by git-annex: </p>
-<p> <code>.git/annex/objects/</code> in your git repository contains the annexed file contents that are currently available. Annexed files in your git repository symlink to that content. </p>
-<p> <code>.git/annex/</code> in your git repository contains other run-time information used by git-annex. </p>
-<p> <code>~/.config/git-annex/autostart</code> is a list of git repositories to start the git-annex assistant in. </p>
-<h2>SEE ALSO</h2>
-<p> Most of git-annex&#8217;s documentation is available on its web site, &lt;<a rel="nofollow" href="http://git-annex.branchable.com/">http://git-annex.branchable.com/</a>&gt; </p>
-<p> If git-annex is installed from a package, a copy of its documentation should be included, in, for example, <code>/usr/share/doc/git-annex/</code>. </p>
-<h2>AUTHOR</h2>
-<p> Joey Hess &lt;joey [at] kitenet.net&gt; </p>
-<p> &lt;<a rel="nofollow" href="http://git-annex.branchable.com/">http://git-annex.branchable.com/</a>&gt; </p>
+<p>git-annex – manage files with git, without checking their contents in</p> <h2>SYNOPSIS</h2>
+<pre><code>git annex command [params ...]</code></pre><h2>DESCRIPTION</h2>
+<p>git-annex allows managing files with git, without checking the file contents into git. While that may seem paradoxical, it is useful when dealing with files larger than git can currently easily handle, whether due to limitations in memory, checksumming time, or disk space.</p>
+<p>Even without file content tracking, being able to manage files with git, move files around and delete files with versioned directory trees, and use branches and distributed clones, are all very handy reasons to use git. And annexed files can co-exist in the same git repository with regularly versioned files, which is convenient for maintaining documents, Makefiles, etc that are associated with annexed files but that benefit from full revision control.</p>
+<p>When a file is annexed, its content is moved into a key-value store, and a symlink is made that points to the content. These symlinks are checked into git and versioned like regular files. You can move them around, delete them, and so on. Pushing to another git repository will make git-annex there aware of the annexed file, and it can be used to retrieve its content from the key-value store.</p> <h2>EXAMPLES</h2><p> # git annex get video/hackity_hack_and_kaxxt.mov <br/> get video/hackity_hack_and_kaxxt.mov (not available) <br/> I was unable to access these remotes: server <br/> Try making some of these repositories available: <br/> 5863d8c0-d9a9-11df-adb2-af51e6559a49 -- my home file server <br/> 58d84e8a-d9ae-11df-a1aa-ab9aa8c00826 -- portable USB drive <br/> ca20064c-dbb5-11df-b2fe-002170d25c55 -- backup SATA drive <br/> failed <br/> # sudo mount /media/usb <br/> # git remote add usbdrive /media/usb <br/> # git annex get video/hackity_hack_and_kaxxt.mov <br/> get video/hackity_hack_and_kaxxt.mov (from usbdrive...) ok</p>
+<p> <br/> # git annex add iso <br/> add iso/Debian_5.0.iso ok</p>
+<p> <br/> # git annex drop iso/Debian_4.0.iso <br/> drop iso/Debian_4.0.iso ok</p>
+<p> <br/> # git annex move iso --to=usbdrive <br/> move iso/Debian_5.0.iso (moving to usbdrive...) ok</p> <h2>COMMONLY USED COMMANDS</h2>
+<dl> 
+<dt><b>help</b></dt> 
+ 
+ 
+<dd>Display built-in help.</dd> 
+ 
+<dd>For help on a specific command, use <b>git annex help command</b></dd> 
+<dt><b>add [path ...]</b></dt> 
+<dd>Adds files to the annex.</dd> 
+ 
+<dd>See git-annex-add(1) for details.</dd> 
+<dt><b>get [path ...]</b></dt> 
+<dd>Makes the content of annexed files available in this repository.</dd> 
+ 
+<dd>See git-annex-get(1) for details.</dd> 
+<dt><b>drop [path ...]</b></dt> 
+<dd>Drops the content of annexed files from this repository.</dd> 
+ 
+<dd>See git-annex-drop(1) for details.</dd> 
+<dt><b>move [path ...] [--from=remote|--to=remote]</b></dt> 
+<dd>Moves the content of files from or to another remote.</dd> 
+ 
+<dd>See git-annex-move(1) for details.</dd> 
+<dt><b>copy [path ...] [--from=remote|--to=remote]</b></dt> 
+<dd>Copies the content of files from or to another remote.</dd> 
+ 
+<dd>See git-annex-copy(1) for details.</dd> 
+<dt><b>status [path ...]</b></dt> 
+<dd>Show the working tree status. (deprecated)</dd> 
+ 
+<dd>See git-annex-status(1) for details.</dd> 
+<dt><b>unlock [path ...]</b></dt> 
+<dd>Unlock annexed files for modification.</dd> 
+ 
+<dd>See git-annex-unlock(1) for details.</dd> 
+<dt><b>edit [path ...]</b></dt> 
+<dd>This is an alias for the unlock command. May be easier to remember, if you think of this as allowing you to edit an annexed file.</dd> 
+<dt><b>lock [path ...]</b></dt> 
+<dd>Use this to undo an unlock command if you don't want to modify the files, or have made modifications you want to discard.</dd> 
+ 
+<dd>See git-annex-lock(1) for details.</dd> 
+<dt><b>pull [remote ...]</b></dt> 
+<dd>Pull content from remotes.</dd> 
+ 
+<dd>See git-annex-pull(1) for details.</dd> 
+<dt><b>push [remote ...]</b></dt> 
+<dd>Push content to remotes.</dd> 
+ 
+<dd>See git-annex-push(1) for details.</dd> 
+<dt><b>sync [remote ...]</b></dt> 
+<dd>Synchronize local repository with remotes.</dd> 
+ 
+<dd>See git-annex-sync(1) for details.</dd> 
+<dt><b>assist [remote ...]</b></dt> 
+<dd>Add files and sync changes with remotes.</dd> 
+ 
+<dd>See git-annex-assist(1) for details.</dd> 
+<dt><b>satisfy [remote ...]</b></dt> 
+<dd>Satisfy preferred content settings by transferring and dropping content.</dd> 
+ 
+<dd>See git-annex-satisfy(1) for details.</dd> 
+<dt><b>mirror [path ...] [--to=remote|--from=remote]</b></dt> 
+<dd>Mirror content of files to/from another repository.</dd> 
+ 
+<dd>See git-annex-mirror(1) for details.</dd> 
+<dt><b>addurl [url ...]</b></dt> 
+<dd>Downloads each url to its own file, which is added to the annex.</dd> 
+ 
+<dd>See git-annex-addurl(1) for details.</dd> 
+<dt><b>rmurl file url</b></dt> 
+<dd>Record that the file is no longer available at the url.</dd> 
+ 
+<dd>See git-annex-rmurl(1) for details.</dd> 
+<dt><b>import --from remote branch[:subdir] | [path ...]</b></dt> 
+<dd>Add a tree of files to the repository.</dd> 
+ 
+<dd>See git-annex-import(1) for details.</dd> 
+<dt><b>importfeed [url ...]</b></dt> 
+<dd>Imports the contents of podcast feeds into the annex.</dd> 
+ 
+<dd>See git-annex-importfeed(1) for details.</dd> 
+<dt><b>export treeish --to remote</b></dt> 
+<dd>Export content to a remote.</dd> 
+ 
+<dd>See git-annex-export(1) for details.</dd> 
+<dt><b>undo [filename|directory] ...</b></dt> 
+<dd>Undo last change to a file or directory.</dd> 
+ 
+<dd>See git-annex-undo(1) for details.</dd> 
+<dt><b>addcomputed</b></dt> 
+<dd>Adds computed files to the repository.</dd> 
+ 
+<dd>See git-annex-addcomputed(1) for details.</dd> 
+<dt><b>recompute</b></dt> 
+<dd>Recomputes computed files.</dd> 
+ 
+<dd>See git-annex-recompute(1) for details.</dd> 
+<dt><b>findcomputed</b></dt> 
+<dd>Lists computed files.</dd> 
+ 
+<dd>See git-annex-findcomputed(1) for details.</dd> 
+<dt><b>multicast</b></dt> 
+<dd>Multicast file distribution.</dd> 
+ 
+<dd>See git-annex-multicast(1) for details.</dd> 
+<dt><b>watch</b></dt> 
+<dd>Daemon to watch for changes and autocommit.</dd> 
+ 
+<dd>See git-annex-watch(1) for details.</dd> 
+<dt><b>assistant</b></dt> 
+<dd>Daemon to automatically sync changes.</dd> 
+ 
+<dd>See git-annex-assistant(1) for details.</dd> 
+<dt><b>webapp</b></dt> 
+<dd>Opens a web app, that allows easy setup of a git-annex repository, and control of the git-annex assistant. If the assistant is not already running, it will be started.</dd> 
+ 
+<dd>See git-annex-webapp(1) for details.</dd> 
+<dt><b>p2phttp</b></dt> 
+<dd>Allows a git-annex repository to be accessed over HTTP using git-annex p2p protocol.</dd> 
+ 
+<dd>See git-annex-p2phttp(1) for details.</dd> 
+<dt><b>remotedaemon</b></dt> 
+<dd>Persistant communication with remotes.</dd> 
+ 
+<dd>See git-annex-remotedaemon(1) for details.</dd>
+</dl> <h2>REPOSITORY SETUP COMMANDS</h2>
+<dl> 
+<dt><b>init [description]</b></dt> 
+ 
+ 
+<dd>Until a repository (or one of its remotes) has been initialized, git-annex will refuse to operate on it, to avoid accidentally using it in a repository that was not intended to have an annex.</dd> 
+ 
+<dd>See git-annex-init(1) for details.</dd> 
+<dt><b>describe repository description</b></dt> 
+<dd>Changes the description of a repository.</dd> 
+ 
+<dd>See git-annex-describe(1) for details.</dd> 
+<dt><b>initremote name type=value [param=value ...]</b></dt> 
+<dd>Creates a new special remote, and adds it to <b>.git/config</b>.</dd> 
+ 
+<dd>See git-annex-initremote(1) for details.</dd> 
+<dt><b>enableremote name [param=value ...]</b></dt> 
+<dd>Enables use of an existing special remote in the current repository.</dd> 
+ 
+<dd>See git-annex-enableremote(1) for details.</dd> 
+<dt><b>configremote name [param=value ...]</b></dt> 
+<dd>Changes configuration of an existing special remote.</dd> 
+ 
+<dd>See git-annex-configremote(1) for details.</dd> 
+<dt><b>renameremote</b></dt> 
+<dd>Renames a special remote.</dd> 
+ 
+<dd>See git-annex-renameremote(1) for details.</dd> 
+<dt><b>enable-tor</b></dt> 
+<dd>Sets up tor hidden service.</dd> 
+ 
+<dd>See git-annex-enable-tor(1) for details.</dd> 
+<dt><b>numcopies [N]</b></dt> 
+<dd>Configure desired number of copies.</dd> 
+ 
+<dd>See git-annex-numcopies(1) for details.</dd> 
+<dt><b>mincopies [N]</b></dt> 
+<dd>Configure minimum number of copies.</dd> 
+ 
+<dd>See git-annex-mincopies(1) for details.</dd> 
+<dt><b>trust [repository ...]</b></dt> 
+<dd>Records that a repository is trusted to not unexpectedly lose content. Use with care.</dd> 
+ 
+<dd>See git-annex-trust(1) for details.</dd> 
+<dt><b>untrust [repository ...]</b></dt> 
+<dd>Records that a repository is not trusted and could lose content at any time.</dd> 
+ 
+<dd>See git-annex-untrust(1) for details.</dd> 
+<dt><b>semitrust [repository ...]</b></dt> 
+<dd>Returns a repository to the default semi trusted state.</dd> 
+ 
+<dd>See git-annex-semitrust(1) for details.</dd> 
+<dt><b>group repository groupname</b></dt> 
+<dd>Add a repository to a group.</dd> 
+ 
+<dd>See git-annex-group(1) for details.</dd> 
+<dt><b>ungroup repository groupname</b></dt> 
+<dd>Removes a repository from a group.</dd> 
+ 
+<dd>See git-annex-ungroup(1) for details.</dd> 
+<dt><b>wanted repository [expression]</b></dt> 
+<dd>Get or set preferred content expression.</dd> 
+ 
+<dd>See git-annex-wanted(1) for details.</dd> 
+<dt><b>groupwanted groupname [expression]</b></dt> 
+<dd>Get or set groupwanted expression.</dd> 
+ 
+<dd>See git-annex-groupwanted(1) for details.</dd> 
+<dt><b>required repository [expression]</b></dt> 
+<dd>Get or set required content expression.</dd> 
+ 
+<dd>See git-annex-required(1) for details.</dd> 
+<dt><b>maxsize repository [size]</b></dt> 
+<dd>Get or set maximum size of repository.</dd> 
+<dt><b>initcluster</b></dt> 
+<dd>Initializes a new cluster.</dd> 
+ 
+<dd>See git-annex-initcluster(1) for details.</dd> 
+<dt><b>updatecluster</b></dt> 
+<dd>Update records of cluster nodes.</dd> 
+ 
+<dd>See git-annex-updatecluster(1) for details.</dd> 
+<dt><b>extendcluster</b></dt> 
+<dd>Adds an additional gateway to a cluster.</dd> 
+ 
+<dd>See git-annex-extendcluster(1) for details.</dd> 
+<dt><b>updateproxy</b></dt> 
+<dd>Update records with proxy configuration.</dd> 
+ 
+<dd>See git-annex-updateproxy(1) for details.</dd> 
+<dt><b>schedule repository [expression]</b></dt> 
+<dd>Get or set scheduled jobs.</dd> 
+ 
+<dd>See git-annex-schedule(1) for details.</dd> 
+<dt><b>config</b></dt> 
+<dd>Get and set other configuration stored in git-annex branch.</dd> 
+ 
+<dd>See git-annex-config(1) for details.</dd> 
+<dt><b>vicfg</b></dt> 
+<dd>Opens EDITOR on a temp file containing most of the above configuration settings, as well as a few others, and when it exits, stores any changes made back to the git-annex branch.</dd> 
+ 
+<dd>See git-annex-vicfg(1) for details.</dd> 
+<dt><b>adjust</b></dt> 
+<dd>Switches a repository to use an adjusted branch, which can automatically unlock all files, etc.</dd> 
+ 
+<dd>See git-annex-adjust(1) for details.</dd> 
+<dt><b>direct</b></dt> 
+<dd>Switches a repository to use direct mode. (deprecated)</dd> 
+ 
+<dd>See git-annex-direct(1) for details.</dd> 
+<dt><b>indirect</b></dt> 
+<dd>Switches a repository to use indirect mode. (deprecated)</dd> 
+ 
+<dd>See git-annex-indirect(1) for details.</dd>
+</dl> <h2>REPOSITORY MAINTENANCE COMMANDS</h2>
+<dl> 
+<dt><b>fsck [path ...]</b></dt> 
+ 
+ 
+<dd>Checks the annex consistency, and warns about or fixes any problems found. This is a good complement to <b>git fsck</b>.</dd> 
+ 
+<dd>See git-annex-fsck(1) for details.</dd> 
+<dt><b>expire [repository:]time ...</b></dt> 
+<dd>Expires repositories that have not recently performed an activity (such as a fsck).</dd> 
+ 
+<dd>See git-annex-expire(1) for details.</dd> 
+<dt><b>unused</b></dt> 
+<dd>Checks the annex for data that does not correspond to any files present in any tag or branch, and prints a numbered list of the data.</dd> 
+ 
+<dd>See git-annex-unused(1) for details.</dd> 
+<dt><b>dropunused [number|range ...]</b></dt> 
+<dd>Drops the data corresponding to the numbers, as listed by the last <b>git annex unused</b></dd> 
+ 
+<dd>See git-annex-dropunused(1) for details.</dd> 
+<dt><b>addunused [number|range ...]</b></dt> 
+<dd>Adds back files for the content corresponding to the numbers or ranges, as listed by the last <b>git annex unused</b>.</dd> 
+ 
+<dd>See git-annex-addunused(1) for details.</dd> 
+<dt><b>fix [path ...]</b></dt> 
+<dd>Fixes up symlinks that have become broken to again point to annexed content.</dd> 
+ 
+<dd>See git-annex-fix(1) for details.</dd> 
+<dt><b>merge</b></dt> 
+<dd>Automatically merge changes from remotes.</dd> 
+ 
+<dd>See git-annex-merge(1) for details.</dd> 
+<dt><b>upgrade</b></dt> 
+<dd>Upgrades the repository.</dd> 
+ 
+<dd>See git-annex-upgrade(1) for details.</dd> 
+<dt><b>dead [repository ...] [--key key]</b></dt> 
+<dd>Indicates that a repository or a single key has been irretrievably lost.</dd> 
+ 
+<dd>See git-annex-dead(1) for details.</dd> 
+<dt><b>forget</b></dt> 
+<dd>Causes the git-annex branch to be rewritten, throwing away historical data about past locations of files.</dd> 
+ 
+<dd>See git-annex-forget(1) for details.</dd> 
+<dt><b>filter-branch</b></dt> 
+<dd>Produces a filtered version of the git-annex branch.</dd> 
+ 
+<dd>See git-annex-filter-branch(1) for details.</dd> 
+<dt><b>repair</b></dt> 
+<dd>This can repair many of the problems with git repositories that <b>git fsck</b> detects, but does not itself fix. It's useful if a repository has become badly damaged. One way this can happen is if a repository used by git-annex is on a removable drive that gets unplugged at the wrong time.</dd> 
+ 
+<dd>See git-annex-repair(1) for details.</dd> 
+<dt><b>p2p</b></dt> 
+<dd>Configure peer-2-Peer links between repositories.</dd> 
+ 
+<dd>See git-annex-p2p(1) for details.</dd>
+</dl> <h2>QUERY COMMANDS</h2>
+<dl> 
+<dt><b>find [path ...]</b></dt> 
+ 
+ 
+<dd>Outputs a list of annexed files in the specified path. With no path, finds files in the current directory and its subdirectories.</dd> 
+ 
+<dd>See git-annex-find(1) for details.</dd> 
+<dt><b>whereis [path ...]</b></dt> 
+<dd>Displays information about where the contents of files are located.</dd> 
+ 
+<dd>See git-annex-whereis(1) for details.</dd> 
+<dt><b>list [path ...]</b></dt> 
+<dd>Displays a table of remotes that contain the contents of the specified files. This is similar to whereis but a more compact display.</dd> 
+ 
+<dd>See git-annex-list(1) for details.</dd> 
+<dt><b>whereused</b></dt> 
+<dd>Finds what files use or used a key.</dd> 
+<dt><b>log [path ...]</b></dt> 
+<dd>Displays the location log for the specified file or files, showing each repository they were added to (&quot;+&quot;) and removed from (&quot;-&quot;).</dd> 
+ 
+<dd>See git-annex-log(1) for details.</dd> 
+<dt><b>oldkeys [path ...]</b></dt> 
+<dd>List keys used for old versions of files.</dd> 
+ 
+<dd>See git-annex-oldkeys(1) for details.</dd> 
+<dt><b>info [directory|file|remote|uuid ...]</b></dt> 
+<dd>Displays statistics and other information for the specified item, which can be a directory, or a file, or a remote, or the uuid of a repository.</dd> 
+ 
+<dd>When no item is specified, displays statistics and information for the repository as a whole.</dd> 
+ 
+<dd>See git-annex-info(1) for details.</dd> 
+<dt><b>version</b></dt> 
+<dd>Shows the version of git-annex, as well as repository version information.</dd> 
+ 
+<dd>See git-annex-version(1) for details.</dd> 
+<dt><b>map</b></dt> 
+<dd>Generate map of repositories.</dd> 
+ 
+<dd>See git-annex-map(1) for details.</dd> 
+<dt><b>inprogress</b></dt> 
+<dd>Access files while they're being downloaded.</dd> 
+ 
+<dd>See git-annex-inprogress(1) for details.</dd> 
+<dt><b>findkeys</b></dt> 
+<dd>Similar to <b>git-annex find</b>, but operating on keys.</dd> 
+ 
+<dd>See git-annex-findkeys(1) for details.</dd>
+</dl> <h2>METADATA COMMANDS</h2>
+<dl> 
+<dt><b>metadata [path ...]</b></dt> 
+ 
+ 
+<dd>The content of an annexed file can have any number of metadata fields attached to it to describe it. Each metadata field can in turn have any number of values.</dd> 
+ 
+<dd>This command can be used to set metadata, or show the currently set metadata.</dd> 
+ 
+<dd>See git-annex-metadata(1) for details.</dd> 
+<dt><b>view [tag ...] [field=value ...] [field=glob ...] [?tag ...] [field?=glob] [!tag ...] [field!=value ...]</b></dt> 
+<dd>Uses metadata to build a view branch of the files in the current branch, and checks out the view branch. Only files in the current branch whose metadata matches all the specified field values and tags will be shown in the view.</dd> 
+ 
+<dd>See git-annex-view(1) for details.</dd> 
+<dt><b>vpop [N]</b></dt> 
+<dd>Switches from the currently active view back to the previous view. Or, from the first view back to original branch.</dd> 
+ 
+<dd>See git-annex-vpop(1) for details.</dd> 
+<dt><b>vfilter [tag ...] [field=value ...] [!tag ...] [field!=value ...]</b></dt> 
+<dd>Filters the current view to only the files that have the specified field values and tags.</dd> 
+ 
+<dd>See git-annex-vfilter(1) for details.</dd> 
+<dt><b>vadd [field=glob ...] [field=value ...] [tag ...]</b></dt> 
+<dd>Changes the current view, adding an additional level of directories to categorize the files.</dd> 
+ 
+<dd>See git-annex-vfilter(1) for details.</dd> 
+<dt><b>vcycle</b></dt> 
+<dd>When a view involves nested subdirectories, this cycles the order.</dd> 
+ 
+<dd>See git-annex-vcycle(1) for details.</dd>
+</dl> <h2>UTILITY COMMANDS</h2>
+<dl> 
+<dt><b>migrate [path ...]</b></dt> 
+ 
+ 
+<dd>Changes the specified annexed files to use a different key-value backend.</dd> 
+ 
+<dd>See git-annex-migrate(1) for details.</dd> 
+<dt><b>reinject src dest</b></dt> 
+<dd>Moves the src file into the annex as the content of the dest file. This can be useful if you have obtained the content of a file from elsewhere and want to put it in the local annex.</dd> 
+ 
+<dd>See git-annex-reinject(1) for details.</dd> 
+<dt><b>unannex [path ...]</b></dt> 
+<dd>Use this to undo an accidental <b>git annex add</b> command. It puts the file back how it was before the add.</dd> 
+ 
+<dd>See git-annex-unannex(1) for details.</dd> 
+<dt><b>uninit</b></dt> 
+<dd>De-initialize git-annex and clean out repository.</dd> 
+ 
+<dd>See git-annex-uninit(1) for details.</dd> 
+<dt><b>reinit uuid|description</b></dt> 
+<dd>Initialize repository, reusing old UUID.</dd> 
+ 
+<dd>See git-annex-reinit(1) for details.</dd>
+</dl> <h2>PLUMBING COMMANDS</h2>
+<dl> 
+<dt><b>pre-commit [path ...]</b></dt> 
+ 
+ 
+<dd>This is meant to be called from git's pre-commit hook. <b>git annex init</b> automatically creates a pre-commit hook using this.</dd> 
+ 
+<dd>See git-annex-pre-commit(1) for details.</dd> 
+<dt><b>post-receive</b></dt> 
+<dd>This is meant to be called from git's post-receive hook. <b>git annex init</b> automatically creates a post-receive hook using this.</dd> 
+ 
+<dd>See git-annex-post-receive(1) for details.</dd> 
+<dt><b>lookupkey [file ...]</b></dt> 
+<dd>Looks up key used for file.</dd> 
+ 
+<dd>See git-annex-lookupkey(1) for details.</dd> 
+<dt><b>calckey [file ...]</b></dt> 
+<dd>Calculates the key that would be used to refer to a file.</dd> 
+ 
+<dd>See git-annex-calckey(1) for details.</dd> 
+<dt><b>contentlocation [key ..]</b></dt> 
+<dd>Looks up location of annexed content for a key.</dd> 
+ 
+<dd>See git-annex-contentlocation(1) for details.</dd> 
+<dt><b>examinekey [key ...]</b></dt> 
+<dd>Print information that can be determined purely by looking at the key.</dd> 
+ 
+<dd>See git-annex-examinekey(1) for details.</dd> 
+<dt><b>matchexpression</b></dt> 
+<dd>Checks if a preferred content expression matches provided data.</dd> 
+ 
+<dd>See git-annex-matchexpression(1) for details.</dd> 
+<dt><b>fromkey [key file]</b></dt> 
+<dd>Manually set up a file in the git repository to link to a specified key.</dd> 
+ 
+<dd>See git-annex-fromkey(1) for details.</dd> 
+<dt><b>registerurl [key url]</b></dt> 
+<dd>Registers an url for a key.</dd> 
+ 
+<dd>See git-annex-registerurl(1) for details.</dd> 
+<dt><b>unregisterurl [key url]</b></dt> 
+<dd>Unregisters an url for a key.</dd> 
+ 
+<dd>See git-annex-unregisterurl(1) for details.</dd> 
+<dt><b>reregisterurl [key url]</b></dt> 
+<dd>Updates url registration information.</dd> 
+ 
+<dd>See git-annex-reregisterurl(1) for details.</dd> 
+<dt><b>setkey key file</b></dt> 
+<dd>Moves a file into the annex as the content of a key.</dd> 
+ 
+<dd>See git-annex-setkey(1) for details.</dd> 
+<dt><b>dropkey [key ...]</b></dt> 
+<dd>Drops annexed content for specified keys.</dd> 
+ 
+<dd>See git-annex-dropkey(1) for details.</dd> 
+<dt><b>transferkey key [--from=remote|--to=remote]</b></dt> 
+<dd>Transfers a key from or to a remote.</dd> 
+ 
+<dd>See git-annex-transferkey(1) for details.</dd> 
+<dt><b>transferrer</b></dt> 
+<dd>Used internally by git-annex to transfer content.</dd> 
+ 
+<dd>See git-annex-transferrer(1) for details.</dd> 
+<dt><b>transferkeys</b></dt> 
+<dd>Used internally by old versions of the assistant.</dd> 
+ 
+<dd>See git-annex-transferkey(1) for details.</dd> 
+<dt><b>setpresentkey key uuid [1|0]</b></dt> 
+<dd>This plumbing-level command changes git-annex's records about whether the specified key's content is present in a remote with the specified uuid.</dd> 
+ 
+<dd>See git-annex-setpresentkey(1) for details.</dd> 
+<dt><b>readpresentkey key uuid</b></dt> 
+<dd>Read records of where key is present.</dd> 
+ 
+<dd>See git-annex-readpresentkey(1) for details.</dd> 
+<dt><b>checkpresentkey key remote</b></dt> 
+<dd>Check if key is present in remote.</dd> 
+ 
+<dd>See git-annex-checkpresentkey(1) for details.</dd> 
+<dt><b>rekey [file key ...]</b></dt> 
+<dd>Change keys used for files.</dd> 
+ 
+<dd>See git-annex-rekey(1) for details.</dd> 
+<dt><b>resolvemerge</b></dt> 
+<dd>Resolves a conflicted merge, by adding both conflicting versions of the file to the tree, using variants of their filename. This is done automatically when using <b>git annex sync</b> or <b>git-annex pull</b> or <b>git annex merge</b>.</dd> 
+ 
+<dd>See git-annex-resolvemerge(1) for details.</dd> 
+<dt><b>diffdriver</b></dt> 
+<dd>This can be used to make <b>git diff</b> diff the content of annexed files.</dd> 
+ 
+<dd>See git-annex-diffdriver(1) for details.</dd> 
+<dt><b>smudge</b></dt> 
+<dd>This command lets git-annex be used as a git filter driver, allowing annexed files in the git repository to be unlocked regular files instead of symlinks.</dd> 
+ 
+<dd>See git-annex-smudge(1) for details.</dd> 
+<dt><b>filter-process</b></dt> 
+<dd>An alternative implementation of a git filter driver, that is faster in some situations and slower in others than <b>git-annex smudge</b>.</dd> 
+ 
+<dd>See git-annex-filter-process(1) for details.</dd> 
+<dt><b>restage</b></dt> 
+<dd>Restages unlocked files in the git index.</dd> 
+ 
+<dd>See git-annex-restage(1) for details.</dd> 
+<dt><b>findref [ref]</b></dt> 
+<dd>Lists files in a git ref. (deprecated)</dd> 
+ 
+<dd>See git-annex-findref(1) for details.</dd> 
+<dt><b>proxy -- git cmd [options]</b></dt> 
+<dd>Bypass direct mode guard. (deprecated)</dd> 
+ 
+<dd>See git-annex-proxy(1) for details.</dd>
+</dl> <h2>TESTING COMMANDS</h2>
+<dl> 
+<dt><b>test</b></dt> 
+ 
+ 
+<dd>This runs git-annex's built-in test suite.</dd> 
+ 
+<dd>See git-annex-test(1) for details.</dd> 
+<dt><b>testremote remote</b></dt> 
+<dd>This tests a remote by generating some random objects and sending them to the remote, then redownloading them, removing them from the remote, etc.</dd> 
+ 
+<dd>It's safe to run in an existing repository (the repository contents are not altered), although it may perform expensive data transfers.</dd> 
+ 
+<dd>See git-annex-testremote(1) for details.</dd> 
+<dt><b>sim</b></dt> 
+<dd>This simulates a network of git-annex repositories. It can be used to test a configuration before using it in the real world.</dd> 
+ 
+<dd>See git-annex-sim(1) for details.</dd> 
+<dt><b>fuzztest</b></dt> 
+<dd>Generates random changes to files in the current repository, for use in testing the assistant.</dd> 
+ 
+<dd>See git-annex-fuzztest(1) for details.</dd> 
+<dt><b>benchmark</b></dt> 
+<dd>This runs git-annex's built-in benchmarks, if it was built with benchmarking support.</dd> 
+ 
+<dd>See git-annex-benchmark(1) for details.</dd>
+</dl> <h2>ADDON COMMANDS</h2>
+<p>In addition to all the commands listed above, more commands can be added to git-annex by dropping commands named like &quot;git-annex-foo&quot; into a directory in the PATH.</p> <h2>CONFIGURATION</h2>
+<p>Like other git commands, git-annex is configured via <b>.git/config</b>. These settings, as well as relevant git config settings, are the ones git-annex uses.</p>
+<p>(Some of these settings can also be set, across all clones of the repository, using git-annex-config. See its man page for a list.)</p>
+<dl> 
+<dt><b>annex.uuid</b></dt> 
+<dd>A unique UUID for this repository (automatically set).</dd> 
+<dt><b>annex.backend</b></dt> 
+<dd>Name of the default key-value backend to use when adding new files to the repository. See git-annex-backends(1) for information about available backends.</dd> 
+ 
+<dd>This is overridden by annex annex.backend configuration in the .gitattributes files, and by the --backend option.</dd> 
+ 
+<dd>(This used to be named <b>annex.backends</b>, and that will still be used if set.)</dd> 
+<dt><b>annex.securehashesonly</b></dt> 
+<dd>Set to true to indicate that the repository should only use cryptographically secure hashes (SHA2, SHA3) and not insecure hashes (MD5, SHA1) for content.</dd> 
+ 
+<dd>When this is set, the contents of files using cryptographically insecure hashes will not be allowed to be added to the repository.</dd> 
+ 
+<dd>Also, <b>git-annex fsck</b> will complain about any files present in the repository that use insecure hashes. And, <b>git-annex import --no-content</b> will refuse to import files from special remotes using insecure hashes.</dd> 
+ 
+<dd>To configure the behavior in new clones of the repository, this can be set using git-annex-config.</dd> 
+<dt><b>annex.maxextensionlength</b></dt> 
+<dd>Maximum length, in bytes, of what is considered a filename extension. This is used when adding a file to a backend that preserves filename extensions, and also when generating a view branch.</dd> 
+ 
+<dd>The default length is 4, which allows extensions like &quot;jpeg&quot;. The dot before the extension is not counted part of its length.</dd> 
+<dt><b>annex.maxextensions</b></dt> 
+<dd>Maximum number of filename extensions to preserve when using a backend that preserves filename extensions, and also when generating a view branch.</dd> 
+ 
+<dd>The default is 2, which allows for compound extensions like &quot;.tar.gz&quot;. When set to 1, it will only preserve the last extension, eg &quot;.gz&quot;.</dd> 
+<dt><b>annex.diskreserve</b></dt> 
+<dd>Amount of disk space to reserve. Disk space is checked when transferring annexed content to avoid running out, and additional free space can be reserved via this option, to make space for other data (such as git commit logs). Can be specified with any commonly used units, for example, &quot;0.5 gb&quot;, &quot;500M&quot;, or &quot;100 KiloBytes&quot;</dd> 
+ 
+<dd>The default reserve is 100 megabytes.</dd> 
+<dt><b>annex.fullybalancedthreshhold</b></dt> 
+<dd>Configures the percent full a repository must be in order for the &quot;fullybalanced&quot; preferred content expression to consider it to be full. The default is 90.</dd> 
+<dt><b>annex.skipunknown</b></dt> 
+<dd>Set to true to make commands like &quot;git-annex get&quot; silently skip over items that are listed in the command line, but are not checked into git.</dd> 
+ 
+<dd>Set to false to make it an error for commands like &quot;git-annex get&quot; to be asked to operate on files that are not checked into git. (This is the default in recent versions of git-annex.)</dd> 
+ 
+<dd>Note that, when annex.skipunknown is false, a command like &quot;git-annex get .&quot; will fail if no files in the current directory are checked into git. Commands like &quot;git-annex get foo/&quot; will fail if no files in the directory are checked into git, but if at least one file is, it will ignore other files that are not. This is all the same as the behavior of &quot;git-ls files --error-unmatch&quot;.</dd> 
+ 
+<dd>Also note that git-annex skips files that are checked into git, but are not annexed files; this setting does not affect that.</dd> 
+<dt><b>annex.largefiles</b></dt> 
+<dd>Used to configure which files are large enough to be added to the annex. It is an expression that matches the large files, eg &quot;<b>include=*.mp3 or largerthan=500kb</b>&quot; See git-annex-matching-expression(1) for details on the syntax.</dd> 
+ 
+<dd>Overrides any annex.largefiles attributes in <b>.gitattributes</b> files.</dd> 
+ 
+<dd>To configure a default annex.largefiles for all clones of the repository, this can be set in git-annex-config(1).</dd> 
+ 
+<dd>This configures the behavior of both git-annex and git when adding files to the repository. By default, <b>git-annex add</b> adds all files to the annex (except dotfiles and files in dotdirs), and <b>git add</b> adds files to git (unless they were added to the annex previously). When annex.largefiles is configured, both <b>git annex add</b> and <b>git add</b> will add matching large files to the annex, and the other files to git.</dd> 
+ 
+<dd>Other git-annex commands also honor annex.largefiles, including <b>git annex import</b>, <b>git annex addurl</b>, <b>git annex importfeed</b>, <b>git-annex assist</b>, and the <b>git-annex assistant</b>.</dd> 
+<dt><b>annex.dotfiles</b></dt> 
+<dd>Normally, dotfiles and files inside dotdirs are assumed to be configuration files like .gitignore, whose content should always be part of the git repository, so they will not be added to the annex. Setting annex.dotfiles to true makes these files be added to the annex the same as any other file.</dd> 
+ 
+<dd>To annex only some dotfiles, set this and configure annex.largefiles to match the ones you want. For example, to match only dotfiles ending in &quot;.big&quot;</dd> 
+ 
+<dd>git config annex.largefiles &quot;(include=.*.big or include=*/.*.big) or (exclude=.* and exclude=*/.*)&quot; <br/> git config annex.dotfiles true</dd> 
+ 
+<dd>To configure a default annex.dotfiles for all clones of the repository, this can be set in git-annex-config(1).</dd> 
+<dt><b>annex.gitaddtoannex</b></dt> 
+<dd>Setting this to false will prevent <b>git add</b> from adding files to the annex, despite the annex.largefiles configuration.</dd> 
+<dt><b>annex.addsmallfiles</b></dt> 
+<dd>Controls whether small files (files not matching annex.largefiles, or dotfiles) should be checked into git by <b>git annex add</b>. Defaults to true; set to false to instead make small files be skipped.</dd> 
+<dt><b>annex.addunlocked</b></dt> 
+<dd>Commands like <b>git-annex add</b> default to adding files to the repository in locked form. This can make them add the files in unlocked form, the same as if git-annex-unlock(1) were run on the files.</dd> 
+ 
+<dd>This can be set to &quot;true&quot; to add everything unlocked, or it can be a more complicated expression that matches files by name, size, or content. See git-annex-matching-expression(1) for details.</dd> 
+ 
+<dd>To configure a default annex.addunlocked for all clones of the repository, this can be set in git-annex-config(1).</dd> 
+ 
+<dd>Using <b>git add</b> always adds files in unlocked form and it is not affected by this setting. The assistant defaults to adding all files unlocked, unless <b>annex.assistant.allowunlocked</b> is set.</dd> 
+ 
+<dd>When a repository has core.symlinks set to false, or has an adjusted unlocked branch checked out, this setting is ignored, and files are always added to the repository in unlocked form.</dd> 
+<dt><b>annex.assistant.allowunlocked</b></dt> 
+<dd>The <b>git-annex assistant</b> defaults to adding all files unlocked, so that files can be modified without the user needing to do anything to unlock them.</dd> 
+ 
+<dd>If this is set to <b>true</b> then it will instead use the <b>annex.addunlocked</b> configuration to decide which files to add unlocked.</dd> 
+<dt><b>annex.numcopies</b></dt> 
+<dd>This is a deprecated setting. You should instead use the <b>git annex numcopies</b> command to configure how many copies of files are kept across all repositories, or the annex.numcopies .gitattributes setting.</dd> 
+ 
+<dd>This config setting is only looked at when <b>git annex numcopies</b> has never been configured, and when there's no annex.numcopies setting in the .gitattributes file.</dd> 
+<dt><b>annex.genmetadata</b></dt> 
+<dd>Set this to <b>true</b> to make git-annex automatically generate some metadata when adding files to the repository.</dd> 
+ 
+<dd>In particular, it stores year, month, and day metadata, from the file's modification date.</dd> 
+ 
+<dd>When importfeed is used, it stores additional metadata from the feed, such as the author, title, etc.</dd> 
+<dt><b>annex.used-refspec</b></dt> 
+<dd>This controls which refs <b>git-annex unused</b> considers to be used. See REFSPEC FORMAT in git-annex-unused(1) for details.</dd> 
+<dt><b>annex.jobs</b></dt> 
+<dd>Configure the number of concurrent jobs to run. Default is 1.</dd> 
+ 
+<dd>Only git-annex commands that support the --jobs option will use this.</dd> 
+ 
+<dd>Setting this to &quot;cpus&quot; will run one job per CPU core.</dd> 
+ 
+<dd>When the <b>--batch</b> option is used, this configuration is ignored.</dd> 
+<dt><b>annex.adjustedbranchrefresh</b></dt> 
+<dd>When git-annex-adjust(1) is used to set up an adjusted branch that needs to be refreshed after getting or dropping files, this config controls how frequently the branch is refreshed.</dd> 
+ 
+<dd>Refreshing the branch takes some time, so doing it after every file can be too slow. (It also can generate a lot of dangling git objects.) The default value is 0 (or false), which does not refresh the branch. Setting 1 (or true) will refresh only once, after git-annex has made other changes. Setting 2 refreshes after every file, 3 after every other file, and so on; setting 100 refreshes after every 99 files.</dd> 
+ 
+<dd>(If git-annex gets faster in the future, refresh rates will increase proportional to the speed improvements.)</dd> 
+<dt><b>annex.queuesize</b></dt> 
+<dd>git-annex builds a queue of git commands, in order to combine similar commands for speed. By default the size of the queue is limited to 10240 commands; this can be used to change the size. If you have plenty of memory and are working with very large numbers of files, increasing the queue size can speed it up.</dd> 
+<dt><b>annex.bloomcapacity</b></dt> 
+<dd>The <b>git annex unused</b> and <b>git annex sync --content</b> commands use a bloom filter to determine what files are present in eg, the work tree. The default bloom filter is sized to handle up to 500000 files. If your repository is larger than that, you should increase this value. Larger values will make <b>git-annex unused</b> and <b>git annex sync --content</b> consume more memory; run <b>git annex info</b> for memory usage numbers.</dd> 
+<dt><b>annex.bloomaccuracy</b></dt> 
+<dd>Adjusts the accuracy of the bloom filter used by <b>git annex unused</b> and <b>git annex sync --content</b>. The default accuracy is 10000000 -- 1 unused file out of 10000000 will be missed by <b>git annex unused</b>. Increasing the accuracy will make <b>git annex unused</b> consume more memory; run <b>git annex info</b> for memory usage numbers.</dd> 
+<dt><b>annex.sshcaching</b></dt> 
+<dd>By default, git-annex caches ssh connections using ssh's ControlMaster and ControlPersist settings (if built using a new enough ssh). To disable this, set to <b>false</b>.</dd> 
+<dt><b>annex.adviceNoSshCaching</b></dt> 
+<dd>When git-annex is unable to use ssh connection caching, or has been configured not to, and concurrency is enabled, it will warn that this might result in multiple ssh processes prompting for passwords at the same time. To disable that warning, eg if you have configured ssh connection caching yourself, or have ssh agent caching passwords, set this to <b>false</b>.</dd> 
+<dt><b>annex.alwayscommit</b></dt> 
+<dd>By default, git-annex automatically commits data to the git-annex branch after each command is run. If you have a series of commands that you want to make a single commit, you can run the commands with <b>-c annex.alwayscommit=false</b>. You can later commit the data by running <b>git annex merge</b> (or by automatic merges) or <b>git annex sync</b>.</dd> 
+<dt><b>annex.commitmessage</b></dt> 
+<dd>When git-annex updates the git-annex branch, it usually makes up its own commit message (eg &quot;update&quot;), since users rarely look at or care about changes to that branch. If you do care, you can specify this setting by running commands with <b>-c annex.commitmessage=whatever</b></dd> 
+ 
+<dd>This works well in combination with annex.alwayscommit=false, to gather up a set of changes and commit them with a message you specify.</dd> 
+<dt><b>annex.commitmessage-command</b></dt> 
+<dd>This command is run and its output is used as the commit message to the git-annex branch.</dd> 
+ 
+<dd>Alternatively, a hook script can be installed in <b>.git/hooks/commitmessage-annex</b></dd> 
+<dt><b>annex.post-update-command</b></dt> 
+<dd>This command is run after git-annex updates the git-annex branch.</dd> 
+ 
+<dd>When publishing a git-annex repository by http, this can be used to run <b>git update-server-info</b></dd> 
+ 
+<dd>Alternatively, a hook script can be installed in <b>.git/hooks/post-update-annex</b></dd> 
+<dt><b>annex.pre-commit-command</b></dt> 
+<dd>This command is run whenever a commit is made to the HEAD branch of the git repository, either by git commit, or by git-annex.</dd> 
+ 
+<dd>Alternatively, a hook script can be installed in <b>.git/hooks/pre-commit-annex</b></dd> 
+<dt><b>annex.pre-init-command</b></dt> 
+<dd>This command is run before the repository is initialized, either by <b>git-annex init</b>, or automatic initialization. It can configure the repository in any way needed. If it exits nonzero, the repository initialization will fail.</dd> 
+ 
+<dd>Alternatively, a hook script can be installed in <b>.git/hooks/pre-init-annex</b></dd> 
+<dt><b>annex.alwayscompact</b></dt> 
+<dd>By default, git-annex compacts data it records in the git-annex branch. Setting this to false avoids doing that compaction in some cases, which can speed up operations that populate the git-annex branch with a lot of data. However, when used with operations that overwrite old values in the git-annex branch, that may cause the git-annex branch to use more disk space, and so slow down reading data from it.</dd> 
+ 
+<dd>An example of a command that can be sped up by using <b>-c annex.alwayscompact=false</b> is <b>git-annex registerurl --batch</b>, when adding a large number of urls to the same key.</dd> 
+ 
+<dd>This option was first supported by git-annex version 10.20220724. It is not entirely safe to set this option in a repository that may also be used by an older version of git-annex at the same time as a version that supports this option.</dd> 
+<dt><b>annex.allowsign</b></dt> 
+<dd>By default git-annex avoids gpg signing commits that it makes when they're not the purpose of a command, but only a side effect. That default avoids lots of gpg password prompts when commit.gpgSign is set. A command like <b>git annex sync</b> or <b>git annex merge</b> will gpg sign its commit, but a command like <b>git annex get</b>, that updates the git-annex branch, will not. The assistant also avoids signing commits.</dd> 
+ 
+<dd>Setting annex.allowsign to true lets all commits be signed, as controlled by commit.gpgSign and other git configuration.</dd> 
+<dt><b>annex.merge-annex-branches</b></dt> 
+<dd>By default, git-annex branches that have been pulled from remotes are automatically merged into the local git-annex branch, so that git-annex has the most up-to-date possible knowledge.</dd> 
+ 
+<dd>To avoid that merging, set this to &quot;false&quot;.</dd> 
+ 
+<dd>This can be useful particularly when you don't have write permission to the repository. While git-annex is mostly able to work in a read-only repository with unmerged git-annex branches, some things do not work, and when it does work it will be slower due to needing to look at each of the unmerged branches.</dd> 
+<dt><b>annex.private</b></dt> 
+<dd>When this is set to true, no information about the repository will be recorded in the git-annex branch.</dd> 
+ 
+<dd>For example, to make a repository without any mention of it ever appearing in the git-annex branch:</dd> 
+ 
+<dd>git init myprivate <br/> cd myprivaterepo <br/> git config annex.private true <br/> git annex init</dd> 
+<dt><b>annex.hardlink</b></dt> 
+<dd>Set this to <b>true</b> to make file contents be hard linked between the repository and its remotes when possible, instead of a more expensive copy.</dd> 
+ 
+<dd>Use with caution -- This can invalidate numcopies counting, since with hard links, fewer copies of a file can exist. So, it is a good idea to mark a repository using this setting as untrusted.</dd> 
+ 
+<dd>When a repository is set up using <b>git clone --shared</b>, git-annex init will automatically set annex.hardlink and mark the repository as untrusted.</dd> 
+ 
+<dd>When <b>annex.thin</b> is also set, setting <b>annex.hardlink</b> has no effect.</dd> 
+<dt><b>annex.thin</b></dt> 
+<dd>Set this to <b>true</b> to make unlocked files be a hard link to their content in the annex, rather than a second copy. This can save considerable disk space, but when a modification is made to a file, you will lose the local (and possibly only) copy of the old version. Any other, locked files in the repository that pointed to that content will get broken as well (<b>git-annex fsck</b> will detect and clean up after that). So, enable this with care.</dd> 
+ 
+<dd>After setting (or unsetting) this, you should run <b>git annex fix</b> to fix up the annexed files in the work tree to be hard links (or copies).</dd> 
+ 
+<dd>Note that this has no effect when the filesystem does not support hard links. And when multiple files in the work tree have the same content, only one of them gets hard linked to the annex.</dd> 
+<dt><b>annex.supportunlocked</b></dt> 
+<dd>By default git-annex supports unlocked files as well as locked files, so this defaults to true. If set to false, git-annex will only support locked files. That will avoid doing the work needed to support unlocked files.</dd> 
+ 
+<dd>Note that setting this to false does not prevent a repository from having unlocked files added to it, and in that case the content of the files will not be accessible until they are locked.</dd> 
+ 
+<dd>After changing this config, you need to re-run <b>git-annex init</b> for it to take effect.</dd> 
+<dt><b>annex.url</b></dt> 
+<dd>When a remote has a http url, the first time git-annex uses the remote it will check if it can download its <b>.git/config</b> file. If it is able to, and the file has this config set to an &quot;annex+http&quot; or &quot;annex+https&quot; url, that url will be copied into <b>remote.&lt;name&gt;.annexUrl</b>.</dd> 
+<dt><b>annex.resolvemerge</b></dt> 
+<dd>Set to false to prevent merge conflicts in the checked out branch being automatically resolved by the <b>git-annex assitant</b>, <b>git-annex assist</b>, <b>git-annex sync</b>, <b>git-annex pull</b>, <b>git-annex merge</b>, and the git-annex post-receive hook.</dd> 
+ 
+<dd>To configure the behavior in all clones of the repository, this can be set in git-annex-config(1).</dd> 
+<dt><b>annex.synccontent</b></dt> 
+<dd>Set to true to make <b>git-annex sync</b> default to transferring annexed content.</dd> 
+ 
+<dd>Set to false to prevent <b>git-annex assist</b>, <b>git-annex pull</b> and <b>git-annex push</b> from transferring annexed content.</dd> 
+ 
+<dd>To configure the behavior in all clones of the repository, this can be set in git-annex-config(1).</dd> 
+<dt><b>annex.synconlyannex</b></dt> 
+<dd>Set to true to make <b>git-annex assist</b>, <b>git-annex sync</b>, <b>git-annex pull</b>, and <b>git-annex push</b> default to only operating on the git-annex branch and annexed content.</dd> 
+ 
+<dd>To configure the behavior in all clones of the repository, this can be set in git-annex-config(1).</dd> 
+<dt><b>annex.syncmigrations</b></dt> 
+<dd>Set to false to prevent <b>git-annex sync</b> and <b>git-annex pull</b> from scanning for migrations and updating the local repository for those migrations.</dd> 
+<dt><b>annex.viewunsetdirectory</b></dt> 
+<dd>This configures the name of a directory that is used in a view to contain files that do not have metadata set. The default name for the directory is <b>&quot;_&quot;</b>. See git-annex-view(1) for details.</dd> 
+<dt><b>annex.debug</b></dt> 
+<dd>Set to true to enable debug logging by default.</dd> 
+<dt><b>annex.debugfilter</b></dt> 
+<dd>Set to configure which debug messages to display (when debug message display has been enabled by annex.debug or --debug). The value is one or more module names, separated by commas.</dd> 
+<dt><b>annex.version</b></dt> 
+<dd>The current version of the git-annex repository. This is maintained by git-annex and should never be manually changed.</dd> 
+<dt><b>annex.autoupgraderepository</b></dt> 
+<dd>When an old git-annex repository version is no longer supported, git-annex will normally automatically upgrade the repository to the new version. It may also sometimes upgrade from an old repository version that is still supported but that is not as good as a later version.</dd> 
+ 
+<dd>If this is set to false, git-annex won't automatically upgrade the repository. If the repository version is not supported, git-annex will instead exit with an error message. If it is still supported, git-annex will continue to work.</dd> 
+ 
+<dd>You can run <b>git annex upgrade</b> yourself when you are ready to upgrade the repository.</dd> 
+<dt><b>annex.crippledfilesystem</b></dt> 
+<dd>Set to true if the repository is on a crippled filesystem, such as FAT, which does not support symbolic links, or hard links, or unix permissions. This is automatically probed by &quot;git annex init&quot;.</dd> 
+<dt><b>annex.pidlock</b></dt> 
+<dd>Normally, git-annex uses fine-grained lock files to allow multiple processes to run concurrently without getting in each others' way. That works great, unless you are using git-annex on a filesystem that does not support POSIX fcntl locks. This is sometimes the case when using NFS or Lustre filesystems.</dd> 
+ 
+<dd>To support such situations, you can set annex.pidlock to true, and it will fall back to a single top-level pid file lock.</dd> 
+ 
+<dd>Although, often, you'd really be better off fixing your networked filesystem configuration to support POSIX locks.. And, some networked filesystems are so inconsistent that one node can't reliably tell when the other node is holding a pid lock. Caveat emptor.</dd> 
+<dt><b>annex.pidlocktimeout</b></dt> 
+<dd>git-annex will wait up to this many seconds for the pid lock file to go away, and will then abort if it cannot continue. Default: 300</dd> 
+ 
+<dd>When using pid lock files, it's possible for a stale lock file to get left behind by previous run of git-annex that crashed or was interrupted. This is mostly avoided, but can occur especially when using a network file system. This timeout prevents git-annex waiting forever in such a situation.</dd> 
+<dt><b>annex.dbdir</b></dt> 
+<dd>The directory where git-annex should store its sqlite databases. The default location is inside <b>.git/annex/</b>.</dd> 
+ 
+<dd>Certian filesystems, such as cifs, may not support locking operations that sqlite needs, and setting this to a directory on another filesystem can work around such a problem.</dd> 
+ 
+<dd>This can safely be set to the same directory in the configuration of multiple repositories; each repository will use a subdirectory for its sqlite database.</dd> 
+<dt><b>annex.cachecreds</b></dt> 
+<dd>When &quot;true&quot; (the default), git-annex will cache credentials used to access special remotes in files in .git/annex/creds/ that only you can read. To disable that caching, set to &quot;false&quot;, and credentials will only be read from the environment, or if they have been embedded in encrypted form in the git repository, will be extracted and decrypted each time git-annex needs to access the remote.</dd> 
+<dt><b>annex.secure-erase-command</b></dt> 
+<dd>This can be set to a command that should be run whenever git-annex removes the content of a file from the repository.</dd> 
+ 
+<dd>In the command line, %file is replaced with the file that should be erased.</dd> 
+ 
+<dd>For example, to use the wipe command, set it to <b>wipe -f %file</b>.</dd> 
+ 
+<dd>Alternatively to setting the git config, a hook script can be installed in <b>.git/hooks/secure-erase-annex</b>. The hook is passed the file to be erased as its only parameter.</dd> 
+<dt><b>annex.freezecontent-command</b>, <b>annex.thawcontent-command</b></dt> 
+<dd>Usually the write permission bits are unset to protect annexed objects from being modified or deleted. Freezecontent is run after git-annex has removed (or attempted to remove) the write bit, and can be used to prevent writing in some other way. Thawcontent should undo its effect, and is run before git-annex restores the write bit.</dd> 
+ 
+<dd>In the command line, %path is replaced with the file or directory to operate on.</dd> 
+ 
+<dd>(When annex.crippledfilesystem is set, git-annex will not try to remove/restore the write bit, but it will still run freezecontent and thawcontent.)</dd> 
+ 
+<dd>Alternatively to setting the git config, hook scripts can be installed in <b>.git/hooks/freezecontent-annex</b> and <b>.git/hooks/thawcontent-annex</b>. The hook is passed the file or directory to operate on as its only parameter.</dd> 
+<dt><b>annex.tune.objecthash1</b>, <b>annex.tune.objecthashlower</b>, <b>annex.tune.branchhash1</b></dt> 
+<dd>These can be passed to <b>git annex init</b> to tune the repository. They cannot be safely changed in a running repository and should never be set in global git configuration. For details, see &lt;https://git-annex.branchable.com/tuning/&gt;.</dd> 
+<dt><b>annex.cluster.&lt;name&gt;</b></dt> 
+<dd>This is set to make the repository be a gateway to a cluster. The value is the cluster UUID. Note that cluster UUIDs are not the same as repository UUIDs, and a repository UUID cannot be used here.</dd> 
+ 
+<dd>Usually this is set up by running git-annex-initcluster or git-annex-extendcluster.</dd>
+</dl> <h2>CONFIGURATION OF REMOTES</h2>
+<p>Remotes are configured using these settings in <b>.git/config</b>.</p>
+<dl> 
+<dt><b>remote.&lt;name&gt;.annex-cost</b></dt> 
+<dd>When determining which repository to transfer annexed files from or to, ones with lower costs are preferred. The default cost is 100 for local repositories, and 200 for remote repositories.</dd> 
+<dt><b>remote.&lt;name&gt;.annex-cost-command</b></dt> 
+<dd>If set, the command is run, and the number it outputs is used as the cost. This allows varying the cost based on e.g., the current network.</dd> 
+<dt><b>remote.&lt;name&gt;.annex-start-command</b></dt> 
+<dd>A command to run when git-annex begins to use the remote. This can be used to, for example, mount the directory containing the remote.</dd> 
+ 
+<dd>The command may be run repeatedly when multiple git-annex processes are running concurrently.</dd> 
+<dt><b>remote.&lt;name&gt;.annex-stop-command</b></dt> 
+<dd>A command to run when git-annex is done using the remote.</dd> 
+ 
+<dd>The command will only be run once *all* running git-annex processes are finished using the remote.</dd> 
+<dt><b>remote.&lt;name&gt;.annex-shell</b></dt> 
+<dd>Specify an alternative git-annex-shell executable on the remote instead of looking for &quot;git-annex-shell&quot; on the PATH.</dd> 
+ 
+<dd>This is useful if the git-annex-shell program is outside the PATH or has a non-standard name.</dd> 
+<dt><b>remote.&lt;name&gt;.annex-ignore</b></dt> 
+<dd>If set to <b>true</b>, prevents git-annex from storing or retrieving annexed file contents on this remote by default. (You can still request it be used with the <b>--from</b> and <b>--to</b> options.)</dd> 
+ 
+<dd>This is, for example, useful if the remote is located somewhere without git-annex-shell. (For example, if it's on GitHub). Or, it could be used if the network connection between two repositories is too slow to be used normally.</dd> 
+ 
+<dd>This does not prevent <b>git-annex sync</b>, <b>git-annex pull</b>, <b>git-annex push</b>, <b>git-annex assist</b> or the <b>git-annex assistant</b> from operating on the git repository. It only affects annexed content.</dd> 
+<dt><b>remote.&lt;name&gt;.annex-ignore-command</b></dt> 
+<dd>If set, the command is run, and if it exits nonzero, that's the same as setting annex-ignore to true. This allows controlling behavior based on e.g., the current network.</dd> 
+<dt><b>remote.&lt;name&gt;.annex-sync</b></dt> 
+<dd>If set to <b>false</b>, prevents <b>git-annex sync</b> (and <b>git-annex pull</b>, <b>git-annex push</b>, <b>git-annex assist</b>, and the <b>git-annex assistant</b>) from operating on this remote by default.</dd> 
+<dt><b>remote.&lt;name&gt;.annex-sync-command</b></dt> 
+<dd>If set, the command is run, and if it exits nonzero, that's the same as setting annex-sync to false. This allows controlling behavior based on e.g., the current network.</dd> 
+<dt><b>remote.&lt;name&gt;.annex-pull</b></dt> 
+<dd>If set to <b>false</b>, prevents <b>git-annex pull</b>, <b>git-annex sync</b>, <b>git-annex assist</b> and the <b>git-annex assistant</b> from ever pulling (or fetching) from the remote.</dd> 
+<dt><b>remote.&lt;name&gt;.annex-push</b></dt> 
+<dd>If set to <b>false</b>, prevents <b>git-annex push</b>, <b>git-annex sync</b>, <b>git-annex assist</b> and the <b>git-annex assistant</b> from ever pushing to the remote.</dd> 
+<dt><b>remote.&lt;name&gt;.annex-readonly</b></dt> 
+<dd>If set to <b>true</b>, prevents git-annex from making changes to a remote. This prevents <b>git-annex sync</b> and <b>git-annex assist</b> from pushing changes to a git repository. And it prevents storing or removing files from read-only remote.</dd> 
+<dt><b>remote.&lt;name&gt;.annex-verify</b>, <b>annex.verify</b></dt> 
+<dd>By default, git-annex will verify the checksums of objects downloaded from remotes. If you trust a remote and don't want the overhead of these checksums, you can set this to <b>false</b>.</dd> 
+ 
+<dd>Note that even when this is set to <b>false</b>, git-annex does verification in some edge cases, where it's likely the case than an object was downloaded incorrectly, or when needed for security.</dd> 
+<dt><b>remote.&lt;name&gt;.annex-fastcopy</b>, <b>annex.fastcopy</b></dt> 
+<dd>Set to &quot;true&quot; to optimize copying files to/from a remote.</dd> 
+ 
+<dd>Setting this allows <b>cp</b> to use the <b>copy_file_range</b> system call. (When the <b>cp</b> command supports it.) The benefit depends on the filesystem. For example, on NFS, this can allow a server-side copy to be done. On ext4, this avoids some memory transfer overhead, but the file still needs to be copied. There is no benefit on btrfs, since git-annex does the equivilantly fast CoW reflinking on btrfs by default.</dd> 
+ 
+<dd>This will do little to improve copy speed when git-annex needs to read the copied file in order to verify it. So for maximum speed, as well as setting this option, set <b>remote.&lt;name&gt;.annex-verify</b> or <b>annex.verify</b> to false.</dd> 
+ 
+<dd>Currently, setting this prevents resuming interrupted copies where they left off. An interrupted copy will be re-run from the beginning.</dd> 
+<dt><b>remote.&lt;name&gt;.annex-tracking-branch</b></dt> 
+<dd>This is for use with special remotes that support exports and imports.</dd> 
+ 
+<dd>When set to eg, &quot;master&quot;, this tells git-annex that you want the special remote to track that branch.</dd> 
+ 
+<dd>When set to eg, &quot;master:subdir&quot;, the special remote tracks only the subdirectory of that branch.</dd> 
+ 
+<dd>Setting this enables some other commands to work with these special remotes: <b>git-annex pull</b> will import changes from the remote and merge them into the annex-tracking-branch. And <b>git-annex push</b> will export changes to the remote. Higher-level commands <b>git-annex sync --content</b> and <b>git-annex assist</b> both import and export.</dd> 
+<dt><b>remote.&lt;name&gt;.annex-export-tracking</b></dt> 
+<dd>Deprecated name for <b>remote.&lt;name&gt;.annex-tracking-branch</b>. Will still be used if it's configured and <b>remote.&lt;name&gt;.annex-tracking-branch</b> is not.</dd> 
+<dt><b>remote.&lt;name&gt;.annexUrl</b></dt> 
+<dd>Can be used to specify a different url than the regular <b>remote.&lt;name&gt;.url</b> for git-annex to use for accessing the remote. Similar to the <b>pushUrl</b> used by git-push.</dd> 
+ 
+<dd>When this is set to an annex+http or annex+https url, that url is used for git-annex operations only, and the <b>remote.&lt;name&gt;.url</b> is used for git operations. This allows using git-annex-p2phttp to serve a git-annex repository over http.</dd> 
+ 
+<dd>When this and the <b>remote.&lt;name&gt;.url</b> contain the same hostname, and this is an annex+http(s) url, and that is also a http(s) url, git-annex assumes that the same username and password can be used for both urls. When password caching is configured, this allows you to only be prompted once for a password when using both git and git-annex. See <a href="/docs/linux/man/7-gitcredentials/">gitcredentials</a>(7) for how to set up password caching.</dd> 
+<dt><b>url.&lt;base&gt;.annexInsteadOf</b></dt> 
+<dd>This works similarly to git's <b>url.&lt;base&gt;.pushInsteadOf</b>, rewriting a remote url that starts with the value of this config to instead start with <b>&lt;base&gt;</b>.</dd> 
+ 
+<dd>The rewritten url is used by git-annex for accessing the remote, and works the same as <b>remote.&lt;name&gt;.annexUrl</b>, including supporting annex+http urls.</dd> 
+ 
+<dd>Note that git-annex also supports git's <b>url.&lt;base&gt;.insteadOf</b> configuration. When both are set, the remote's url is first rewritten by insteadOf, and that rewritten url can then be further rewritten using annexInsteadOf.</dd> 
+<dt><b>remote.&lt;name&gt;.annex-uuid</b></dt> 
+<dd>git-annex caches UUIDs of remote repositories here.</dd> 
+<dt><b>remote.&lt;name&gt;.annex-config-uuid</b></dt> 
+<dd>Used for some special remotes, points to a different special remote configuration to use.</dd> 
+<dt><b>remote.&lt;name&gt;.annex-retry</b>, <b>annex.retry</b></dt> 
+<dd>Number of times a transfer that fails can be retried. (default 0)</dd> 
+<dt><b>remote.&lt;name&gt;.annex-forward-retry</b>, <b>annex.forward-retry</b></dt> 
+<dd>If a transfer made some forward progress before failing, this allows it to be retried even when <b>annex.retry</b> does not. The value is the maximum number of times to do that. (default 5)</dd> 
+ 
+<dd>When both <b>annex.retry</b> and this are set, the maximum number of retries is the larger of the two.</dd> 
+<dt><b>remote.&lt;name&gt;.annex-retry-delay</b>, <b>annex.retry-delay</b></dt> 
+<dd>Number of seconds to delay before the first retry of a transfer. When making multiple retries of the same transfer, the delay doubles after each retry. (default 1)</dd> 
+<dt><b>remote.&lt;name&gt;.annex-bwlimit</b>, <b>annex.bwlimit</b></dt> 
+<dd>This can be used to limit how much bandwidth is used for a transfer from or to a remote.</dd> 
+ 
+<dd>For example, to limit transfers to 1 mebibyte per second: <b>git config annex.bwlimit &quot;1MiB&quot;</b></dd> 
+ 
+<dd>This will work with many remotes, including git remotes, but not for remotes where the transfer is run by a separate program than git-annex.</dd> 
+<dt><b>remote.&lt;name&gt;.annex-bwlimit-download</b>, <b>annex.bwlimit-download</b></dt> 
+<dd>Limit bandwith for downloads from a remote.</dd> 
+ 
+<dd>Overrides <b>remote.&lt;name&gt;.annex-bwlimit</b> and <b>annex.bwlimit</b></dd> 
+<dt><b>remote.&lt;name&gt;.annex-bwlimit-upload</b>, <b>annex.bwlimit-upload</b></dt> 
+<dd>Limit bandwith for uploads to a remote.</dd> 
+ 
+<dd>Overrides <b>remote.&lt;name&gt;.annex-bwlimit</b> and <b>annex.bwlimit</b></dd> 
+<dt><b>remote.&lt;name&gt;.annex-stalldetection</b>, <b>annex.stalldetection</b></dt> 
+<dd>Configuring this lets stalled or too-slow transfers be detected, and dealt with, so rather than getting stuck, git-annex will cancel the stalled operation. The transfer will be considered to have failed, so settings like annex.retry will control what it does next.</dd> 
+ 
+<dd>The default is to automatically detect when transfers that have probably stalled, and suggest configuring this, but not cancel the stalled operations. For this to work, a remote needs to update its progress consistently. Remotes that do not will not have automatic stall detection done. And it may take a while for git-annex to decide a remote is really stalled when using automatic stall detection, since it needs to be conservative about what looks like a stall.</dd> 
+ 
+<dd>Set to &quot;false&quot; to avoid all attempts at stall detection.</dd> 
+ 
+<dd>To detect and cancel stalled transfers, set this to a value in the form &quot;$amount/$timeperiod&quot; which specifies how much data git-annex should expect to see flowing, minimum, over a given period of time.</dd> 
+ 
+<dd>For example, to detect outright stalls where no data has been transferred after 30 seconds: <b>git config annex.stalldetection &quot;1KB/30s&quot;</b></dd> 
+ 
+<dd>Or, if you have a remote on a USB drive that is normally capable of several megabytes per second, but has bad sectors where it gets stuck for a long time, you could use: <b>git config remote.usbdrive.annex-stalldetection &quot;1MB/1m&quot;</b></dd> 
+ 
+<dd>Some remotes don't report transfer progress, and stalls cannot be detected when using those.</dd> 
+ 
+<dd>Some remotes only report transfer progress occasionally, eg after each chunk. To avoid false timeouts in such a situation, if the first progress update takes longer to arrive than the configured time period, the stall detection will be automically adjusted to use a longer time period. For example, if the first progress update comes after 10 minutes, but annex.stalldetection is &quot;1MB/1m&quot;, it will be treated as eg &quot;30MB/30m&quot;.</dd> 
+ 
+<dd>Configuring stall detection can make git-annex use more resources. To be able to cancel stalls, git-annex has to run transfers in separate processes (one per concurrent job). So it may need to open more connections to a remote than usual, or the communication with those processes may make it a bit slower.</dd> 
+<dt><b>remote.&lt;name&gt;.annex-stalldetection-download</b>, <b>annex.stalldetection-download</b></dt> 
+<dd>Stall detection for downloads from a remote.</dd> 
+ 
+<dd>For example, if a remote is often fast, but sometimes is very slow, and there is another remote that is consistently medium speed and that contains the same data, this could be set to treat the fast remote as stalled when it's slow. Then a command like <b>git-annex get</b> will fall back to downloading from the medium speed remote.</dd> 
+ 
+<dd>Overrides <b>remote.&lt;name&gt;.annex-stalldetection</b>, <b>annex.stalldetection</b></dd> 
+<dt><b>remote.&lt;name&gt;.annex-stalldetection-upload</b>, <b>annex.stalldetection-upload</b></dt> 
+<dd>Stall detection for uploads to a remote.</dd> 
+ 
+<dd>Overrides <b>remote.&lt;name&gt;.annex-stalldetection</b>, <b>annex.stalldetection</b></dd> 
+<dt><b>remote.&lt;name&gt;.annex-checkuuid</b></dt> 
+<dd>This only affects remotes that have their url pointing to a directory on the same system. git-annex normally checks the uuid of such remotes each time it's run, which lets it transparently deal with different drives being mounted to the location at different times.</dd> 
+ 
+<dd>Setting annex-checkuuid to false will prevent it from checking the uuid at startup (although the uuid is still verified before making any changes to the remote repository). This may be useful to set to prevent unnecessary spin-up or automounting of a drive.</dd> 
+<dt><b>remote.&lt;name&gt;.annex-trustlevel</b></dt> 
+<dd>Configures a local trust level for the remote. This overrides the value configured by the trust and untrust commands. The value can be any of &quot;trusted&quot;, &quot;semitrusted&quot; or &quot;untrusted&quot;.</dd> 
+<dt><b>remote.&lt;name&gt;.annex-speculate-present</b></dt> 
+<dd>Set to &quot;true&quot; to make git-annex speculate that this remote may contain the content of any file, even though its normal location tracking does not indicate that it does. This will cause git-annex to try to get all file contents from the remote. Can be useful in setting up a caching remote.</dd> 
+<dt><b>remote.&lt;name&gt;.annex-proxy</b></dt> 
+<dd>Set to &quot;true&quot; to make the local repository able to act as a proxy to this remote. The remote can be a git-annex repository or a special remote.</dd> 
+ 
+<dd>After configuring this, run [[git-annex-updateproxy](1) to store the new configuration in the git-annex branch.</dd> 
+<dt><b>remote.&lt;name&gt;.annex-proxied-by</b></dt> 
+<dd>Usually this is used internally, when git-annex sets up proxied remotes, and will not need to be configured. The value is the UUID of the git-annex repository that proxies access to this remote.</dd> 
+<dt><b>remote.&lt;name&gt;.annex-cluster-node</b></dt> 
+<dd>Set to the name of a cluster to make this remote be part of the cluster. Names of multiple clusters can be separated by whitespace to make a remote be part of more than one cluster.</dd> 
+ 
+<dd>After configuring this, run [[git-annex-updatecluster](1) to store the new configuration in the git-annex branch.</dd> 
+<dt><b>remote.&lt;name&gt;.annex-cluster-gateway</b></dt> 
+<dd>Set to the UUID of a cluster that this remote serves as a gateway for. Multiple UUIDs can be listed, separated by whitespace. When the local repository is also a gateway for that cluster, it will proxy for the nodes of the remote gateway.</dd> 
+ 
+<dd>Usually this is set up by running git-annex-extendcluster.</dd> 
+<dt><b>remote.&lt;name&gt;.annex-private</b></dt> 
+<dd>When this is set to true, no information about the remote will be recorded in the git-annex branch. This is mostly useful for special remotes, and is set when using git-annex-initremote(1) with the <b>--private</b> option.</dd> 
+<dt><b>remote.&lt;name&gt;.annex-max-git-bundles</b>, <b>annex.max-git-bundles</b></dt> 
+<dd>When using git-remote-annex to store a git repository in a special remote, this configures how many separate git bundle objects to store in the special remote before re-uploading a single git bundle that contains the entire git repository.</dd> 
+ 
+<dd>The default is 100, which aims to avoid often needing to often re-upload, while preventing a clone or fetch needing to download too many objects. Set to 0 to disable re-uploading.</dd> 
+<dt><b>remote.&lt;name&gt;.annex-allow-encrypted-gitrepo</b></dt> 
+<dd>Setting this to true allows using git-remote-annex to push the git repository to an encrypted special remote.</dd> 
+ 
+<dd>That is not allowed by default, because it is impossible to git clone from an encrypted special remote, since it needs encryption keys stored in the remote. So take care that, if you set this, you don't rely on the encrypted special remote being the only copy of your git repository.</dd> 
+<dt><b>remote.&lt;name&gt;.annex-bare</b></dt> 
+<dd>Can be used to tell git-annex if a remote is a bare repository or not. Normally, git-annex determines this automatically.</dd> 
+<dt><b>remote.&lt;name&gt;.annex-availability</b></dt> 
+<dd>This configuration setting is no longer used.</dd> 
+<dt><b>remote.&lt;name&gt;.annex-ssh-options</b></dt> 
+<dd>Options to use when using ssh to talk to this remote.</dd> 
+<dt><b>remote.&lt;name&gt;.annex-rsync-options</b></dt> 
+<dd>Options to use when using rsync to or from this remote. For example, to force IPv6, and limit the bandwidth to 100Kbyte/s, set it to <b>-6 --bwlimit 100</b></dd> 
+ 
+<dd>Note that git-annex-shell has a whitelist of allowed rsync options, and others will not be be passed to the remote rsync. So using some options may break the communication between the local and remote rsyncs.</dd> 
+<dt><b>remote.&lt;name&gt;.annex-rsync-upload-options</b></dt> 
+<dd>Options to use when using rsync to upload a file to a remote.</dd> 
+ 
+<dd>These options are passed after other applicable rsync options, so can be used to override them. For example, to limit upload bandwidth to 10Kbyte/s, set <b>--bwlimit 10</b>.</dd> 
+<dt><b>remote.&lt;name&gt;.annex-rsync-download-options</b></dt> 
+<dd>Options to use when using rsync to download a file from a remote.</dd> 
+ 
+<dd>These options are passed after other applicable rsync options, so can be used to override them.</dd> 
+<dt><b>remote.&lt;name&gt;.annex-rsync-transport</b></dt> 
+<dd>The remote shell to use to connect to the rsync remote. Possible values are <b>ssh</b> (the default) and <b>rsh</b>, together with their arguments, for instance <b>ssh -p 2222 -c blowfish</b>; Note that the remote hostname should not appear there, see <a href="/docs/linux/man/1-rsync/">rsync</a>(1) for details. When the transport used is <b>ssh</b>, connections are automatically cached unless <b>annex.sshcaching</b> is unset.</dd> 
+<dt><b>remote.&lt;name&gt;.annex-bup-split-options</b></dt> 
+<dd>Options to pass to bup split when storing content in this remote. For example, to limit the bandwidth to 100Kbyte/s, set it to <b>--bwlimit 100k</b> (There is no corresponding option for bup join.)</dd> 
+<dt><b>remote.&lt;name&gt;.annex-gnupg-options</b></dt> 
+<dd>Options to pass to GnuPG when it's encrypting data. For instance, to use the AES cipher with a 256 bits key and disable compression, set it to <b>--cipher-algo AES256 --compress-algo none</b>. (These options take precedence over the default GnuPG configuration, which is otherwise used.)</dd> 
+<dt><b>remote.&lt;name&gt;.annex-gnupg-decrypt-options</b></dt> 
+<dd>Options to pass to GnuPG when it's decrypting data. (These options take precedence over the default GnuPG configuration, which is otherwise used.)</dd> 
+<dt><b>remote.&lt;name&gt;.annex-shared-sop-command</b></dt> 
+<dd>Use this command, which is an implementation of the Stateless OpenPGP command line interface, rather than GnuPG for encrypting and decrypting data. This is only used when a special remote is configured with encryption=shared.</dd> 
+ 
+<dd>For example, to use Sequoia PGP's sqop command, set this to &quot;sqop&quot;.</dd> 
+<dt><b>remote.&lt;name&gt;.annex-shared-sop-profile</b></dt> 
+<dd>When encrypting with a Stateless OpenPGP command, this can be used to specify the profile to use, such as &quot;rfc4880&quot;.</dd> 
+ 
+<dd>For a list of available profiles, run eg &quot;sqop list-profiles encrypt&quot;</dd> 
+ 
+<dd>sqop list-profiles encrypt</dd> 
+<dt><b>annex.ssh-options</b>, <b>annex.rsync-options</b>,</dt> 
+<dd><b>annex.rsync-upload-options</b>, <b>annex.rsync-download-options</b>, <b>annex.bup-split-options</b>, <b>annex.gnupg-options</b>, <b>annex.gnupg-decrypt-options</b>, <b>annex.shared-sop-command</b>, <b>annex.shared-sop-profile</b></dd> 
+ 
+<dd>Default options to use if a remote does not have more specific options as described above.</dd> 
+<dt><b>remote.&lt;name&gt;.annex-rsyncurl</b></dt> 
+<dd>Used by rsync special remotes, this configures the location of the rsync repository to use. Normally this is automatically set up by <b>git annex initremote</b>, but you can change it if needed.</dd> 
+<dt><b>remote.&lt;name&gt;.annex-buprepo</b></dt> 
+<dd>Used by bup special remotes, this configures the location of the bup repository to use. Normally this is automatically set up by <b>git annex initremote</b>, but you can change it if needed.</dd> 
+<dt><b>remote.&lt;name&gt;.annex-borgrepo</b></dt> 
+<dd>Used by borg special remotes, this configures the location of the borg repository to use. Normally this is automatically set up by <b>git annex initremote</b>, but you can change it if needed.</dd> 
+<dt><b>remote.&lt;name&gt;.annex-compute</b></dt> 
+<dd>Used to identify compute special remotes. Normally this is automatically set up by <b>git annex initremote</b>.</dd> 
+<dt><b>remote.&lt;name&gt;.annex-ddarrepo</b></dt> 
+<dd>Used by ddar special remotes, this configures the location of the ddar repository to use. Normally this is automatically set up by <b>git annex initremote</b>, but you can change it if needed.</dd> 
+<dt><b>remote.&lt;name&gt;.annex-directory</b></dt> 
+<dd>Used by directory special remotes, this configures the location of the directory where annexed files are stored for this remote. Normally this is automatically set up by <b>git annex initremote</b>, but you can change it if needed.</dd> 
+<dt><b>remote.&lt;name&gt;.annex-adb</b></dt> 
+<dd>Used to identify remotes on Android devices accessed via adb. Normally this is automatically set up by <b>git annex initremote</b>.</dd> 
+<dt><b>remote.&lt;name&gt;.annex-androiddirectory</b></dt> 
+<dd>Used by adb special remotes, this is the directory on the Android device where files are stored for this remote. Normally this is automatically set up by <b>git annex initremote</b>, but you can change it if needed.</dd> 
+<dt><b>remote.&lt;name&gt;.annex-androidserial</b></dt> 
+<dd>Used by adb special remotes, this is the serial number of the Android device used by the remote. Normally this is automatically set up by <b>git annex initremote</b>, but you can change it if needed, eg when upgrading to a new Android device.</dd> 
+<dt><b>remote.&lt;name&gt;.annex-s3</b></dt> 
+<dd>Used to identify Amazon S3 special remotes. Normally this is automatically set up by <b>git annex initremote</b>.</dd> 
+<dt><b>remote.&lt;name&gt;.annex-glacier</b></dt> 
+<dd>Used to identify Amazon Glacier special remotes. Normally this is automatically set up by <b>git annex initremote</b>.</dd> 
+<dt><b>remote.&lt;name&gt;.annex-rclone</b></dt> 
+<dd>Used to identify rclone special remotes. Normally this is automatically set up by <b>git annex initremote</b>.</dd> 
+<dt><b>remote.&lt;name&gt;.annex-web</b></dt> 
+<dd>Used to identify web special remotes. Normally this is automatically set up by <b>git annex initremote</b>.</dd> 
+<dt><b>remote.&lt;name&gt;.annex-webdav</b></dt> 
+<dd>Used to identify webdav special remotes. Normally this is automatically set up by <b>git annex initremote</b>.</dd> 
+<dt><b>remote.&lt;name&gt;.annex-tahoe</b></dt> 
+<dd>Used to identify tahoe special remotes. Points to the configuration directory for tahoe.</dd> 
+<dt><b>remote.&lt;name&gt;.annex-gcrypt</b></dt> 
+<dd>Used to identify gcrypt special remotes. Normally this is automatically set up by <b>git annex initremote</b>.</dd> 
+ 
+<dd>It is set to &quot;true&quot; if this is a gcrypt remote. If the gcrypt remote is accessible over ssh and has git-annex-shell available to manage it, it's set to &quot;shell&quot;.</dd> 
+<dt><b>remote.&lt;name&gt;.annex-git-lfs</b></dt> 
+<dd>Used to identify git-lfs special remotes. Normally this is automatically set up by <b>git annex initremote</b>.</dd> 
+ 
+<dd>It is set to &quot;true&quot; if this is a git-lfs remote.</dd> 
+<dt><b>remote.&lt;name&gt;.annex-httpalso</b></dt> 
+<dd>Used to identify httpalso special remotes. Normally this is automatically set up by <b>git annex initremote</b>.</dd> 
+<dt><b>remote.&lt;name&gt;.annex-mask</b></dt> 
+<dd>Used by mask special remotes, this is set to the name of the remote that is masked. If this is set to &quot;true&quot;, then any remote with the right UUID will be used. Normally this is automatically set up by <b>git annex initremote</b>.</dd> 
+<dt><b>remote.&lt;name&gt;.annex-externaltype</b></dt> 
+<dd>Used by external special remotes to record the type of the remote.</dd> 
+ 
+<dd>Eg, if this is set to &quot;foo&quot;, git-annex will run a &quot;git-annex-remote-foo&quot; program to communicate with the external special remote.</dd> 
+ 
+<dd>If this is set to &quot;readonly&quot;, then git-annex will not run any external special remote program, but will try to access things stored in the remote using http. That only works for some external special remotes, so consult the documentation of the one you are using.</dd> 
+<dt><b>remote.&lt;name&gt;.annex-hooktype</b></dt> 
+<dd>Used by hook special remotes to record the type of the remote.</dd> 
+<dt><b>annex.web-options</b>, <b>remote.&lt;name&gt;.annex-web-options</b></dt> 
+<dd>Options to pass to curl when git-annex uses it to download urls (rather than the default built-in url downloader).</dd> 
+ 
+<dd>For example, to force IPv4 only, set it to &quot;-4&quot;.</dd> 
+ 
+<dd>Setting this makes git-annex use curl, but only when annex.security.allowed-ip-addresses is configured in a specific way. See its documentation.</dd> 
+ 
+<dd>Setting this prevents git-annex from using git-credential for prompting for http passwords. Instead, you can include &quot;--netrc&quot; to make curl use your ~/.netrc file and record the passwords there.</dd> 
+<dt><b>annex.youtube-dl-options</b></dt> 
+<dd>Options to pass to yt-dlp. For example if youtube is requiring cookies to download from it, use something like &quot;--cookies-from-browser firefox&quot;</dd> 
+ 
+<dd>Some options may break git-annex's integration with yt-dlp. For example, the --output option could cause it to store files somewhere git-annex won't find them. Avoid setting here or in the yt-dlp config file any options that cause it to download more than one file, or to store the file anywhere other than the current working directory.</dd> 
+<dt><b>annex.youtube-dl-command</b></dt> 
+<dd>Deprecated and unused. git-annex always runs &quot;yt-dlp&quot;, since the &quot;youtube-dl&quot; command has been deprecated.</dd> 
+<dt><b>annex.aria-torrent-options</b></dt> 
+<dd>Options to pass to aria2c when using it to download a torrent.</dd> 
+<dt><b>annex.http-headers</b></dt> 
+<dd>HTTP headers to send when downloading from the web. Multiple lines of this option can be set, one per header.</dd> 
+<dt><b>annex.http-headers-command</b></dt> 
+<dd>If set, the command is run and each line of its output is used as a HTTP header. This overrides annex.http-headers.</dd> 
+ 
+<dd>Alternatively, a hook script can be installed in <b>.git/hooks/http-headers-annex</b></dd> 
+<dt><b>annex.security.allowed-url-schemes</b></dt> 
+<dd>List of URL schemes that git-annex is allowed to download content from. The default is &quot;http https ftp&quot;.</dd> 
+ 
+<dd>Think very carefully before changing this; there are security implications. For example, if it's changed to allow &quot;file&quot; URLs, then anyone who can get a commit into your git-annex repository could <b>git-annex addurl</b> a pointer to a private file located outside that repository, possibly causing it to be copied into your repository and transferred on to other remotes, exposing its content.</dd> 
+ 
+<dd>Any url schemes supported by curl can be listed here, but you will also need to configure annex.security.allowed-ip-addresses to allow using curl.</dd> 
+ 
+<dd>Some special remotes support their own domain-specific URL schemes; those are not affected by this configuration setting.</dd> 
+<dt><b>annex.security.allowed-ip-addresses</b></dt> 
+<dd>By default, git-annex only makes connections to public IP addresses; it will refuse to use HTTP and other servers on localhost or on a private network.</dd> 
+ 
+<dd>This setting can override that behavior, allowing access to particular IP addresses that would normally be blocked. For example &quot;127.0.0.1 ::1&quot; allows access to localhost (both IPV4 and IPV6). To allow access to all IP addresses, use &quot;all&quot;</dd> 
+ 
+<dd>Think very carefully before changing this; there are security implications. Anyone who can get a commit into your git-annex repository could <b>git annex addurl</b> an url on a private server, possibly causing it to be downloaded into your repository and transferred to other remotes, exposing its content.</dd> 
+ 
+<dd>Note that, since the interfaces of curl and yt-dlp do not allow these IP address restrictions to be enforced, curl and yt-dlp will never be used unless annex.security.allowed-ip-addresses=all.</dd> 
+ 
+<dd>To allow accessing local or private IP addresses on only specific ports, use the syntax &quot;[addr]:port&quot;. For example, &quot;[127.0.0.1]:80 [127.0.0.1]:443 [::1]:80 [::1]:443&quot; allows localhost on the http ports only.</dd> 
+<dt><b>annex.security.allowed-http-addresses</b></dt> 
+<dd>Old name for annex.security.allowed-ip-addresses. If set, this is treated the same as having annex.security.allowed-ip-addresses set.</dd> 
+<dt><b>annex.security.allow-unverified-downloads</b></dt> 
+<dd>For security reasons, git-annex refuses to download content from most special remotes when it cannot check a hash to verify that the correct content was downloaded. This particularly impacts downloading the content of URL or WORM keys, which lack hashes.</dd> 
+ 
+<dd>The best way to avoid problems due to this is to migrate files away from such keys, before their content reaches a special remote. See git-annex-migrate(1).</dd> 
+ 
+<dd>When the content is only available from a special remote, you can use this configuration to force git-annex to download it. But you do so at your own risk, and it's very important you read and understand the information below first!</dd> 
+ 
+<dd>Downloading unverified content from encrypted special remotes is prevented, because the special remote could send some other encrypted content than what you expect, causing git-annex to decrypt data that you never checked into git-annex, and risking exposing the decrypted data to any non-encrypted remotes you send content to.</dd> 
+ 
+<dd>Downloading unverified content from (non-encrypted) external special remotes is prevented, because they could follow http redirects to web servers on localhost or on a private network, or in some cases to a file:/// url.</dd> 
+ 
+<dd>If you decide to bypass this security check, the best thing to do is to only set it temporarily while running the command that gets the file. The value to set the config to is &quot;ACKTHPPT&quot;. For example:</dd> 
+ 
+<dd>git -c annex.security.allow-unverified-downloads=ACKTHPPT annex get myfile</dd> 
+ 
+<dd>It would be a good idea to check that it downloaded the file you expected, too.</dd> 
+<dt><b>remote.&lt;name&gt;.annex-security-allow-unverified-downloads</b></dt> 
+<dd>Per-remote configuration of annex.security.allow-unverified-downloads.</dd> 
+<dt><b>annex.security.allowed-compute-programs</b></dt> 
+<dd>This is a space separated list of compute programs eg &quot;git-annex-compute-foo git-annex-compute-bar&quot;. Listing a compute program here allows compute special remotes that use that program to be enabled by <b>git-annex enableremote</b> or autoenabled.</dd>
+</dl> <h2>CONFIGURATION OF ASSISTANT</h2>
+<dl> 
+<dt><b>annex.delayadd</b></dt> 
+ 
+ 
+<dd>Makes the watch and assistant commands delay for the specified number of seconds before adding a newly created file to the annex. Normally this is not needed, because they already wait for all writers of the file to close it.</dd> 
+ 
+<dd>Note that this only delays adding files created while the daemon is running. Changes made when it is not running will be added immediately the next time it is started up.</dd> 
+<dt><b>annex.expireunused</b></dt> 
+<dd>Controls what the assistant does about unused file contents that are stored in the repository.</dd> 
+ 
+<dd>The default is <b>false</b>, which causes all old and unused file contents to be retained, unless the assistant is able to move them to some other repository (such as a backup repository).</dd> 
+ 
+<dd>Can be set to a time specification, like &quot;7d&quot; or &quot;1m&quot;, and then file contents that have been known to be unused for a week or a month will be deleted.</dd> 
+<dt><b>annex.fscknudge</b></dt> 
+<dd>When set to false, prevents the webapp from reminding you when using repositories that lack consistency checks.</dd> 
+<dt><b>annex.autoupgrade</b></dt> 
+<dd>When set to ask (the default), the webapp will check for new versions and prompt if they should be upgraded to. When set to true, automatically upgrades without prompting (on some supported platforms). When set to false, disables any upgrade checking.</dd> 
+ 
+<dd>Note that upgrade checking is only done when git-annex is installed from one of the prebuilt images from its website. This does not bypass e.g., a Linux distribution's own upgrade handling code.</dd> 
+ 
+<dd>This setting also controls whether to restart the git-annex assistant when the git-annex binary is detected to have changed. That is useful no matter how you installed git-annex.</dd> 
+<dt><b>annex.autocommit</b></dt> 
+<dd>Set to false to prevent the <b>git-annex assistant</b>, <b>git-annex assist</b>, and <b>git-annex sync</b> from automatically committing changes to files in the repository.</dd> 
+ 
+<dd>To configure the behavior in all clones of the repository, this can be set in git-annex-config(1).</dd> 
+<dt><b>annex.startupscan</b></dt> 
+<dd>Set to false to prevent the git-annex assistant from scanning the repository for new and changed files on startup. This will prevent it from noticing changes that were made while it was not running, but can be a useful performance tweak for a large repository.</dd> 
+<dt><b>annex.listen</b></dt> 
+<dd>Configures which IP address the webapp listens on. The default is localhost. Can be either an IP address, or a hostname that resolves to the desired address.</dd> 
+<dt><b>annex.port</b></dt> 
+<dd>Configures which port address the webapp listens on. The default is to pick an unused port.</dd>
+</dl> <h2>CONFIGURATION VIA .gitattributes</h2>
+<p>The key-value backend used when adding a new file to the annex can be configured on a per-file-type basis via <b>.gitattributes</b> files. In the file, the <b>annex.backend</b> attribute can be set to the name of the backend to use. (See git-annex-backends(1) for information about available backends.) For example, this here's how to use the WORM backend by default, but the SHA256E backend for ogg files:</p>
+<p> <br/> * annex.backend=WORM <br/> *.ogg annex.backend=SHA256E</p>
+<p>There is a annex.largefiles attribute, which is used to configure which files are large enough to be added to the annex. Since attributes cannot contain spaces, it is difficult to use for more complex annex.largefiles settings. Setting annex.largefiles in git-annex-config(1) is an easier way to configure it across all clones of the repository. See git-annex-matching-expression(1) for details on the syntax.</p>
+<p>The numcopies and mincopies settings can also be configured on a per-file-type basis via the <b>annex.numcopies</b> and <b>annex.mincopies</b> attributes in <b>.gitattributes</b> files. This overrides other settings. For example, this makes two copies be needed for wav files and 3 copies for flac files:</p>
+<p> <br/> *.wav annex.numcopies=2 <br/> *.flac annex.numcopies=3</p>
+<p>These settings are honored by git-annex whenever it's operating on a matching file. However, when using --all, --unused, or --key to specify keys to operate on, git-annex is operating on keys and not files, so will not honor the settings from .gitattributes. For this reason, the git annex numcopies<b> and </b>git annex mincopies commands are useful to configure a global default.</p>
+<p>Also note that when using views, only the toplevel .gitattributes file is preserved in the view, so other settings in other files won't have any effect.</p> <h2>EXIT STATUS</h2>
+<p>git-annex itself will exit 0 on success and 1 on failure, unless the <b>--size-limit</b> or <b>--time-limit</b> option is hit, in which case it exits 101.</p>
+<p>A few git-annex subcommands have other exit statuses used to indicate specific problems, which are documented on their individual man pages.</p> <h2>ENVIRONMENT</h2>
+<p>These environment variables are used by git-annex when set:</p>
+<dl> 
+<dt><b>GIT_WORK_TREE</b>, <b>GIT_DIR</b></dt> 
+<dd>Handled the same as they are by git, see <a href="/docs/linux/man/1-git/">git</a>(1)</dd> 
+<dt><b>GIT_SSH</b>, <b>GIT_SSH_COMMAND</b></dt> 
+<dd>Handled similarly to the same as described in <a href="/docs/linux/man/1-git/">git</a>(1). The one difference is that git-annex will sometimes pass an additional &quot;-n&quot; parameter to these, as the first parameter, to prevent ssh from reading from stdin. Since that can break existing uses of these environment variables that don't expect the extra parameter, you will need to set <b>GIT_ANNEX_USE_GIT_SSH=1</b> to make git-annex support these.</dd> 
+ 
+<dd>Note that setting either of these environment variables prevents git-annex from automatically enabling ssh connection caching (see <b>annex.sshcaching</b>), so it will slow down some operations with remotes over ssh. It's up to you to enable ssh connection caching if you need it; see ssh's documentation.</dd> 
+ 
+<dd>Also, <b>annex.ssh-options</b> and <b>remote.&lt;name&gt;.annex-ssh-options</b> won't have any effect when these envionment variables are set.</dd> 
+ 
+<dd>Usually it's better to configure any desired options through your ~/.ssh/config file, or by setting <b>annex.ssh-options</b>.</dd> 
+<dt><b>GIT_ANNEX_VECTOR_CLOCK</b></dt> 
+<dd>Normally git-annex timestamps lines in the log files committed to the git-annex branch. Setting this environment variable to a number will make git-annex use that (or a larger number) rather than the current number of seconds since the UNIX epoch. Note that decimal seconds are supported.</dd> 
+ 
+<dd>This is only provided for advanced users who either have a better way to tell which commit is current than the local clock, or who need to avoid embedding timestamps for policy reasons.</dd> 
+<dt>Some special remotes use additional environment variables</dt> 
+<dd>for authentication etc. For example, <b>AWS_ACCESS_KEY_ID</b> and <b>GIT_ANNEX_P2P_AUTHTOKEN</b>. See special remote documentation.</dd>
+</dl> <h2>FILES</h2>
+<p>These files are used by git-annex:</p>
+<p><b>.git/annex/objects/</b> in your git repository contains the annexed file contents that are currently available. Annexed files in your git repository symlink to that content.</p>
+<p><b>.git/annex/</b> in your git repository contains other run-time information used by git-annex.</p>
+<p><b>~/.config/git-annex/autostart</b> is a list of git repositories to start the git-annex assistant in.</p> <h2>SEE ALSO</h2>
+<p>More git-annex documentation is available on its web site, &lt;https://git-annex.branchable.com/&gt;</p>
+<p>If git-annex is installed from a package, a copy of its documentation should be included, in, for example, <b>/usr/share/doc/git-annex/</b>.</p>
+<dl> 
+<dt><a href="/docs/linux/man/1-git-annex-shell/">git-annex-shell</a>(1)</dt> 
+ 
+<dt>git-remote-annex(1)</dt> 
+ 
+<dt>git-remote-tor-annex(1)</dt> 
+
+</dl> <h2>AUTHOR</h2>
+<p>Joey Hess &lt;id@joeyh.name&gt;</p>
+<p>&lt;https://git-annex.branchable.com/&gt;</p>

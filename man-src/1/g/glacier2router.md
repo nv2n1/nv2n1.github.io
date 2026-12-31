@@ -8,32 +8,22 @@ url: "/docs/linux/man/1-glacier2router/"
 description: "glacier2router – The Glacier2 router daemon."
 ---
 
-<p> glacier2router &#8211; The Glacier2 router daemon.</p>
-<h2>SYNOPSIS</h2>
-<p> glacier2router [options] </p>
-<h2>DESCRIPTION</h2>
-<p> Glacier2 is a lightweight firewall traversal solution for Ice applications. Full documentation for Glacier2 is available online at:<br/>
- &quot;<a rel="nofollow" href="http://doc.zeroc.com/display/Ice/Glacier2">http://doc.zeroc.com/display/Ice/Glacier2</a>&quot;. </p>
-<h2>OPTIONS</h2>
-<dl>
-<dt><code>-h</code>, <code>--help</code></dt>
-<dd>
- Displays help message. </dd>
-<dt><code>-v</code>, <code>--version</code></dt>
-<dd> Displays the Ice version. </dd>
-<dt><code>--nowarn</code></dt>
-<dd>
- Suppress warnings. </dd>
-<dt><code>--daemon</code></dt>
-<dd>
- Run as a daemon. </dd>
-<dt><code>--pidfile</code> <code>FILE</code></dt>
-<dd>
- Write process ID into FILE. </dd>
-<dt><code>--noclose</code></dt>
-<dd>
- Do not close open file descriptors. </dd>
-<dt><code>--nochdir</code></dt>
-<dd>
- Do not change the current working directory. </dd>
+<p>glacier2router – The Glacier2 router daemon.</p>
+ <h2>SYNOPSIS</h2>
+<pre><code>glacier2router [options]</code></pre><h2>DESCRIPTION</h2>
+<p>Glacier2 is a lightweight firewall traversal solution for Ice applications. Full documentation for Glacier2 is available online at: <br/> https://docs.zeroc.com/ice/3.8/cpp/glacier2</p>
+ <h2>OPTIONS</h2>
+<dl> 
+<dt><b>-h</b>, <b>--help</b></dt> 
+<dd>Displays help message.  </dd> 
+<dt><b>-v</b>, <b>--version</b></dt> 
+<dd>Displays the Ice version.  </dd> 
+<dt><b>--daemon</b></dt> 
+<dd>Run as a daemon.  </dd> 
+<dt><b>--pidfile</b> <b>FILE</b></dt> 
+<dd>Write process ID into FILE.  </dd> 
+<dt><b>--noclose</b></dt> 
+<dd>Do not close open file descriptors.  </dd> 
+<dt><b>--nochdir</b></dt> 
+<dd>Do not change the current working directory.</dd>
 </dl>

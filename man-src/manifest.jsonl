@@ -4081,7 +4081,7 @@
 {"id": 295106, "section": "1", "name": "gdbus-codegen", "url": "/docs/linux/man/1-gdbus-codegen/", "title": "gdbus-codegen(1)", "description": "gdbus-codegen – D-Bus code and documentation generator"}
 {"id": 295107, "section": "1", "name": "gdbus", "url": "/docs/linux/man/1-gdbus/", "title": "gdbus(1)", "description": "gdbus – Tool for working with D-Bus objects"}
 {"id": 295108, "section": "1", "name": "gdc", "url": "/docs/linux/man/1-gdc/", "title": "gdc(1)", "description": "gdc – Client utility for GoodData on-demand Business Intelligence platform"}
-{"id": 295109, "section": "1", "name": "gdcm2vtk", "url": "/docs/linux/man/1-gdcm2vtk/", "title": "gdcm2vtk(1)", "description": "gdcm2vtk – .TH \"gdcm2vtk\" 1 \"Fri Oct 29 2010\" \"Version 2.0.16\" \"GDCM\""}
+{"id": 295109, "section": "1", "name": "gdcm2vtk", "url": "/docs/linux/man/1-gdcm2vtk/", "title": "gdcm2vtk(1)", "description": "gdcm2vtk – Convert a file supported by VTK into DICOM."}
 {"id": 295110, "section": "1", "name": "gdcmanon", "url": "/docs/linux/man/1-gdcmanon/", "title": "gdcmanon(1)", "description": "gdcmanon – Tool to anonymize a DICOM file."}
 {"id": 295111, "section": "1", "name": "gdcmconv", "url": "/docs/linux/man/1-gdcmconv/", "title": "gdcmconv(1)", "description": "gdcmconv – Tool to convert DICOM to DICOM."}
 {"id": 295112, "section": "1", "name": "gdcmdump", "url": "/docs/linux/man/1-gdcmdump/", "title": "gdcmdump(1)", "description": "gdcmdump – dumps a DICOM file, it will display the structure and values contained in the specified DICOM file."}
@@ -4092,7 +4092,7 @@
 {"id": 295117, "section": "1", "name": "gdcmraw", "url": "/docs/linux/man/1-gdcmraw/", "title": "gdcmraw(1)", "description": "gdcmraw – Extract Data Element Value Field."}
 {"id": 295118, "section": "1", "name": "gdcmscanner", "url": "/docs/linux/man/1-gdcmscanner/", "title": "gdcmscanner(1)", "description": "gdcmscanner – Scan a directory containing DICOM files."}
 {"id": 295119, "section": "1", "name": "gdcmtar", "url": "/docs/linux/man/1-gdcmtar/", "title": "gdcmtar(1)", "description": "gdcmtar – Concatenate/Extract DICOM files."}
-{"id": 295120, "section": "1", "name": "gdcmviewer", "url": "/docs/linux/man/1-gdcmviewer/", "title": "gdcmviewer(1)", "description": "gdcmviewer – .TH \"gdcmviewer\" 1 \"Fri Oct 29 2010\" \"Version 2.0.16\" \"GDCM\""}
+{"id": 295120, "section": "1", "name": "gdcmviewer", "url": "/docs/linux/man/1-gdcmviewer/", "title": "gdcmviewer(1)", "description": "gdcmviewer – Simple DICOM viewer."}
 {"id": 295121, "section": "1", "name": "gdebi-gtk", "url": "/docs/linux/man/1-gdebi-gtk/", "title": "gdebi-gtk(1)", "description": "gdebi-gtk – Simple tool to install deb files"}
 {"id": 295122, "section": "1", "name": "gdebi", "url": "/docs/linux/man/1-gdebi/", "title": "gdebi(1)", "description": "gdebi – Simple tool to install deb files"}
 {"id": 295123, "section": "1", "name": "gdesklets", "url": "/docs/linux/man/1-gdesklets/", "title": "gdesklets(1)", "description": "gDesklets – provides an advanced architecture for desktop applets"}
@@ -4102,17 +4102,17 @@
 {"id": 295127, "section": "1", "name": "gdk-pixbuf-query-loaders", "url": "/docs/linux/man/1-gdk-pixbuf-query-loaders/", "title": "gdk-pixbuf-query-loaders(1)", "description": "gdk-pixbuf-query-loaders – GdkPixbuf loader registration utility"}
 {"id": 295128, "section": "1", "name": "gdl", "url": "/docs/linux/man/1-gdl/", "title": "gdl(1)", "description": "gdl – GNU Data Language incremental compiler"}
 {"id": 295129, "section": "1", "name": "gdm-screenshot", "url": "/docs/linux/man/1-gdm-screenshot/", "title": "gdm-screenshot(1)", "description": "gdm-screenshot – take a picture of the screen"}
-{"id": 295130, "section": "1", "name": "gdmap", "url": "/docs/linux/man/1-gdmap/", "title": "gdmap(1)", "description": "Graphical Disk Map"}
+{"id": 295130, "section": "1", "name": "gdmap", "url": "/docs/linux/man/1-gdmap/", "title": "gdmap(1)", "description": "gdmap – Graphical Disk Map"}
 {"id": 295131, "section": "1", "name": "gdmflexiserver", "url": "/docs/linux/man/1-gdmflexiserver/", "title": "gdmflexiserver(1)", "description": "gdm-screenshot – take a picture of the screen"}
 {"id": 295132, "section": "1", "name": "gdnc", "url": "/docs/linux/man/1-gdnc/", "title": "gdnc(1)", "description": "gdnc – GNUstep Distributed Notification Center"}
 {"id": 295133, "section": "1", "name": "gdome-config", "url": "/docs/linux/man/1-gdome-config/", "title": "gdome-config(1)", "description": "gdome-config – script to get information about the installed version of gdome2"}
-{"id": 295134, "section": "1", "name": "geany", "url": "/docs/linux/man/1-geany/", "title": "geany(1)", "description": "Geany — a small and lightweight IDE"}
+{"id": 295134, "section": "1", "name": "geany", "url": "/docs/linux/man/1-geany/", "title": "geany(1)", "description": "Geany – a small and lightweight IDE"}
 {"id": 295135, "section": "1", "name": "gearadmin", "url": "/docs/linux/man/1-gearadmin/", "title": "gearadmin(1)", "description": "gearadmin – Gearmand Documentation, http://gearman.info/"}
 {"id": 295136, "section": "1", "name": "gearman", "url": "/docs/linux/man/1-gearman/", "title": "gearman(1)", "description": "gearman – Gearmand Documentation, http://gearman.info/"}
 {"id": 295137, "section": "1", "name": "gearmand", "url": "/docs/linux/man/1-gearmand/", "title": "gearmand(1)", "description": ""}
-{"id": 295138, "section": "1", "name": "gedit", "url": "/docs/linux/man/1-gedit/", "title": "gedit(1)", "description": "gedit – text editor for the GNOME Desktop"}
+{"id": 295138, "section": "1", "name": "gedit", "url": "/docs/linux/man/1-gedit/", "title": "gedit(1)", "description": "gedit – a general-purpose text editor"}
 {"id": 295139, "section": "1", "name": "geeqie", "url": "/docs/linux/man/1-geeqie/", "title": "geeqie(1)", "description": "Geeqie – GTK based multiformat image viewer"}
-{"id": 295140, "section": "1", "name": "gegps", "url": "/docs/linux/man/1-gegps/", "title": "gegps(1)", "description": "gps, xgps, xgpsspeed, cgps, lcdgps, gegps – test clients for gpsd"}
+{"id": 295140, "section": "1", "name": "gegps", "url": "/docs/linux/man/1-gegps/", "title": "gegps(1)", "description": "gegps – Google Earth client for gpsd"}
 {"id": 295141, "section": "1", "name": "gem", "url": "/docs/linux/man/1-gem/", "title": "gem(1)", "description": "gem2.7 – frontend to RubyGems, the Ruby package manager"}
 {"id": 295142, "section": "1", "name": "gem2-5", "url": "/docs/linux/man/1-gem2-5/", "title": "gem2-5(1)", "description": "gem2.5 – frontend to RubyGems, the Ruby package manager"}
 {"id": 295143, "section": "1", "name": "gem2-7", "url": "/docs/linux/man/1-gem2-7/", "title": "gem2-7(1)", "description": "gem2.7 – frontend to RubyGems, the Ruby package manager"}
@@ -4131,21 +4131,21 @@
 {"id": 295156, "section": "1", "name": "gencnval", "url": "/docs/linux/man/1-gencnval/", "title": "gencnval(1)", "description": "gencnval – compile the converters aliases file"}
 {"id": 295157, "section": "1", "name": "genctd", "url": "/docs/linux/man/1-genctd/", "title": "genctd(1)", "description": "genctd – Compiles word list into ICU compact trie dictionary"}
 {"id": 295158, "section": "1", "name": "gendarme", "url": "/docs/linux/man/1-gendarme/", "title": "gendarme(1)", "description": "Gendarme – Rule-based code analysis for Mono::"}
-{"id": 295159, "section": "1", "name": "gendesc", "url": "/docs/linux/man/1-gendesc/", "title": "gendesc(1)", "description": "gendesc – Generate a test case description file"}
+{"id": 295159, "section": "1", "name": "gendesc", "url": "/docs/linux/man/1-gendesc/", "title": "gendesc(1)", "description": "gendesc – gendesc documentation"}
 {"id": 295160, "section": "1", "name": "gendict", "url": "/docs/linux/man/1-gendict/", "title": "gendict(1)", "description": "gendict – Compiles word list into ICU string trie dictionary"}
-{"id": 295161, "section": "1", "name": "gendiff", "url": "/docs/linux/man/1-gendiff/", "title": "gendiff(1)", "description": "gendiff – utility to aid in error-free diff file generation"}
+{"id": 295161, "section": "1", "name": "gendiff", "url": "/docs/linux/man/1-gendiff/", "title": "gendiff(1)", "description": "gendiff – Utility to aid in error-free diff file generation"}
 {"id": 295162, "section": "1", "name": "generate_randfile", "url": "/docs/linux/man/1-generate_randfile/", "title": "generate_randfile(1)", "description": "generate_randfile – a program to generate a file of random data"}
 {"id": 295163, "section": "1", "name": "generatorrunner", "url": "/docs/linux/man/1-generatorrunner/", "title": "generatorrunner(1)", "description": "generatorrunner – plugin-based binding source code generator"}
 {"id": 295164, "section": "1", "name": "gengetopt", "url": "/docs/linux/man/1-gengetopt/", "title": "gengetopt(1)", "description": "gengetopt – manual page for gengetopt 2.22.6"}
 {"id": 295165, "section": "1", "name": "genhash", "url": "/docs/linux/man/1-genhash/", "title": "genhash(1)", "description": "genhash – md5 hash generation tool for remote web pages"}
 {"id": 295166, "section": "1", "name": "genhostid", "url": "/docs/linux/man/1-genhostid/", "title": "genhostid(1)", "description": "genhostid – generate and set a hostid for the current host"}
-{"id": 295167, "section": "1", "name": "genhtml", "url": "/docs/linux/man/1-genhtml/", "title": "genhtml(1)", "description": "genhtml – Generate HTML view from LCOV coverage data files"}
-{"id": 295168, "section": "1", "name": "geninfo", "url": "/docs/linux/man/1-geninfo/", "title": "geninfo(1)", "description": "geninfo – Generate tracefiles from .da files"}
+{"id": 295167, "section": "1", "name": "genhtml", "url": "/docs/linux/man/1-genhtml/", "title": "genhtml(1)", "description": "genhtml – genhtml documentation"}
+{"id": 295168, "section": "1", "name": "geninfo", "url": "/docs/linux/man/1-geninfo/", "title": "geninfo(1)", "description": "geninfo – geninfo documentation"}
 {"id": 295169, "section": "1", "name": "genior", "url": "/docs/linux/man/1-genior/", "title": "genior(1)", "description": "genior – Utility for creating a stringified IOR"}
 {"id": 295170, "section": "1", "name": "genisoimage", "url": "/docs/linux/man/1-genisoimage/", "title": "genisoimage(1)", "description": "genisoimage – create ISO9660/Joliet/HFS filesystem with optional Rock Ridge attributes"}
 {"id": 295171, "section": "1", "name": "genkey", "url": "/docs/linux/man/1-genkey/", "title": "genkey(1)", "description": "genkey – generate SSL certificates and certificate requests"}
 {"id": 295172, "section": "1", "name": "genpmda", "url": "/docs/linux/man/1-genpmda/", "title": "genpmda(1)", "description": "genpmda – Performance Co-Pilot PMDA Generator"}
-{"id": 295173, "section": "1", "name": "genpng", "url": "/docs/linux/man/1-genpng/", "title": "genpng(1)", "description": "genpng – Generate an overview image from a source file"}
+{"id": 295173, "section": "1", "name": "genpng", "url": "/docs/linux/man/1-genpng/", "title": "genpng(1)", "description": "genpng – genpng documentation"}
 {"id": 295174, "section": "1", "name": "genrb", "url": "/docs/linux/man/1-genrb/", "title": "genrb(1)", "description": "genrb – compile a resource bundle"}
 {"id": 295175, "section": "1", "name": "genresscript", "url": "/docs/linux/man/1-genresscript/", "title": "genresscript(1)", "description": "genresscript – generate resource script from PE and NE binaries"}
 {"id": 295176, "section": "1", "name": "gentest", "url": "/docs/linux/man/1-gentest/", "title": "gentest(1)", "description": "gentest – Run random generic SMB operations against two SMB servers and show the differences in behavior"}
@@ -4153,9 +4153,9 @@
 {"id": 295178, "section": "1", "name": "genxs", "url": "/docs/linux/man/1-genxs/", "title": "genxs(1)", "description": "genxs – Mono's Xml Serializer Generator"}
 {"id": 295179, "section": "1", "name": "geocpset", "url": "/docs/linux/man/1-geocpset/", "title": "geocpset(1)", "description": "geocpset – adds control points based on geometric position"}
 {"id": 295180, "section": "1", "name": "geod", "url": "/docs/linux/man/1-geod/", "title": "geod(1)", "description": "geod – Geodesic computations"}
-{"id": 295181, "section": "1", "name": "geoiplookup", "url": "/docs/linux/man/1-geoiplookup/", "title": "geoiplookup(1)", "description": ""}
-{"id": 295182, "section": "1", "name": "geoiplookup6", "url": "/docs/linux/man/1-geoiplookup6/", "title": "geoiplookup6(1)", "description": ""}
-{"id": 295183, "section": "1", "name": "geoipupdate", "url": "/docs/linux/man/1-geoipupdate/", "title": "geoipupdate(1)", "description": ""}
+{"id": 295181, "section": "1", "name": "geoiplookup", "url": "/docs/linux/man/1-geoiplookup/", "title": "geoiplookup(1)", "description": "geoiplookup – look up country using IP Address or hostname"}
+{"id": 295182, "section": "1", "name": "geoiplookup6", "url": "/docs/linux/man/1-geoiplookup6/", "title": "geoiplookup6(1)", "description": "geouplookup6 – look up country using IP Address or hostname"}
+{"id": 295183, "section": "1", "name": "geoipupdate", "url": "/docs/linux/man/1-geoipupdate/", "title": "geoipupdate(1)", "description": "geoipupdate – GeoIP2 and GeoLite2 Update Program"}
 {"id": 295184, "section": "1", "name": "geoqo", "url": "/docs/linux/man/1-geoqo/", "title": "geoqo(1)", "description": "geoqo – Geocaching DataBase"}
 {"id": 295185, "section": "1", "name": "geqn", "url": "/docs/linux/man/1-geqn/", "title": "geqn(1)", "description": "eqn – format equations for troff or MathML"}
 {"id": 295186, "section": "1", "name": "gerbv", "url": "/docs/linux/man/1-gerbv/", "title": "gerbv(1)", "description": "gerbv – Gerber Viewer"}
@@ -4254,7 +4254,7 @@
 {"id": 295279, "section": "1", "name": "gifsicle", "url": "/docs/linux/man/1-gifsicle/", "title": "gifsicle(1)", "description": "gifsicle – manipulates GIF images and animations"}
 {"id": 295280, "section": "1", "name": "giftopnm", "url": "/docs/linux/man/1-giftopnm/", "title": "giftopnm(1)", "description": "giftopnm – convert a GIF file into a PNM image"}
 {"id": 295281, "section": "1", "name": "gifview", "url": "/docs/linux/man/1-gifview/", "title": "gifview(1)", "description": "gifview – displays GIF images and animations on the X window system"}
-{"id": 295282, "section": "1", "name": "gigolo", "url": "/docs/linux/man/1-gigolo/", "title": "gigolo(1)", "description": "Gigolo — a simple frontend to easily connect to remote filesystems with GIO/GVfs"}
+{"id": 295282, "section": "1", "name": "gigolo", "url": "/docs/linux/man/1-gigolo/", "title": "gigolo(1)", "description": "Gigolo – a simple frontend to easily connect to remote filesystems with GIO/GVfs"}
 {"id": 295283, "section": "1", "name": "gij", "url": "/docs/linux/man/1-gij/", "title": "gij(1)", "description": "gij – GNU interpreter for Java bytecode"}
 {"id": 295284, "section": "1", "name": "gimmix", "url": "/docs/linux/man/1-gimmix/", "title": "gimmix(1)", "description": "Gimmix – a graphical music player daemon (MPD) client"}
 {"id": 295285, "section": "1", "name": "gimp-2-8", "url": "/docs/linux/man/1-gimp-2-8/", "title": "gimp-2-8(1)", "description": "gimp – an image manipulation and paint program."}
@@ -4274,7 +4274,7 @@
 {"id": 295299, "section": "1", "name": "ginstall-info", "url": "/docs/linux/man/1-ginstall-info/", "title": "ginstall-info(1)", "description": "install-info – update info/dir entries"}
 {"id": 295300, "section": "1", "name": "gio-querymodules", "url": "/docs/linux/man/1-gio-querymodules/", "title": "gio-querymodules(1)", "description": "gio-querymodules – GIO module cache creation"}
 {"id": 295301, "section": "1", "name": "gio", "url": "/docs/linux/man/1-gio/", "title": "gio(1)", "description": "gio – GIO commandline tool"}
-{"id": 295302, "section": "1", "name": "gist-paste", "url": "/docs/linux/man/1-gist-paste/", "title": "gist-paste(1)", "description": "gist – upload code to"}
+{"id": 295302, "section": "1", "name": "gist-paste", "url": "/docs/linux/man/1-gist-paste/", "title": "gist-paste(1)", "description": "gist-paste – upload code to https://gist.github.com"}
 {"id": 295303, "section": "1", "name": "git-add", "url": "/docs/linux/man/1-git-add/", "title": "git-add(1)", "description": "git-add – Add file contents to the index"}
 {"id": 295304, "section": "1", "name": "git-alias", "url": "/docs/linux/man/1-git-alias/", "title": "git-alias(1)", "description": "git-alias – Define, search and show aliases"}
 {"id": 295305, "section": "1", "name": "git-am", "url": "/docs/linux/man/1-git-am/", "title": "git-am(1)", "description": "git-am – Apply a series of patches from a mailbox"}
@@ -4313,7 +4313,7 @@
 {"id": 295338, "section": "1", "name": "git-clear", "url": "/docs/linux/man/1-git-clear/", "title": "git-clear(1)", "description": "git-clear – Rigorously clean up a repository"}
 {"id": 295339, "section": "1", "name": "git-clone-subset", "url": "/docs/linux/man/1-git-clone-subset/", "title": "git-clone-subset(1)", "description": "git-clone-subset – Clones a subset of a git repository"}
 {"id": 295340, "section": "1", "name": "git-clone", "url": "/docs/linux/man/1-git-clone/", "title": "git-clone(1)", "description": "git-clone – Clone a repository into a new directory"}
-{"id": 295341, "section": "1", "name": "git-cola", "url": "/docs/linux/man/1-git-cola/", "title": "git-cola(1)", "description": "git-cola – A highly caffeinated Git GUI"}
+{"id": 295341, "section": "1", "name": "git-cola", "url": "/docs/linux/man/1-git-cola/", "title": "git-cola(1)", "description": "git-cola – The highly caffeinated Git GUI"}
 {"id": 295342, "section": "1", "name": "git-column", "url": "/docs/linux/man/1-git-column/", "title": "git-column(1)", "description": "git-column – Display data in columns"}
 {"id": 295343, "section": "1", "name": "git-commit-graph", "url": "/docs/linux/man/1-git-commit-graph/", "title": "git-commit-graph(1)", "description": "git-commit-graph – Write and verify Git commit-graph files"}
 {"id": 295344, "section": "1", "name": "git-commit-tree", "url": "/docs/linux/man/1-git-commit-tree/", "title": "git-commit-tree(1)", "description": "git-commit-tree – Create a new commit object"}
@@ -4402,7 +4402,7 @@
 {"id": 295427, "section": "1", "name": "git-mailsplit", "url": "/docs/linux/man/1-git-mailsplit/", "title": "git-mailsplit(1)", "description": "git-mailsplit – Simple UNIX mbox splitter program"}
 {"id": 295428, "section": "1", "name": "git-maintenance", "url": "/docs/linux/man/1-git-maintenance/", "title": "git-maintenance(1)", "description": "git-maintenance – Run tasks to optimize Git repository data"}
 {"id": 295429, "section": "1", "name": "git-merge-base", "url": "/docs/linux/man/1-git-merge-base/", "title": "git-merge-base(1)", "description": "git-merge-base – Find as good common ancestors as possible for a merge"}
-{"id": 295430, "section": "1", "name": "git-merge-changelog", "url": "/docs/linux/man/1-git-merge-changelog/", "title": "git-merge-changelog(1)", "description": "git-merge-changelog – manual page for git-merge-changelog /builddir/build/BUILDROOT/gnulib-0-14.20150325git.el7.x86_64/usr/bin/git-merge-changelog"}
+{"id": 295430, "section": "1", "name": "git-merge-changelog", "url": "/docs/linux/man/1-git-merge-changelog/", "title": "git-merge-changelog(1)", "description": "git-merge-changelog – Git driver to merge GNU-style ChangeLog entries"}
 {"id": 295431, "section": "1", "name": "git-merge-file", "url": "/docs/linux/man/1-git-merge-file/", "title": "git-merge-file(1)", "description": "git-merge-file – Run a three-way file merge"}
 {"id": 295432, "section": "1", "name": "git-merge-index", "url": "/docs/linux/man/1-git-merge-index/", "title": "git-merge-index(1)", "description": "git-merge-index – Run a merge for files needing merging"}
 {"id": 295433, "section": "1", "name": "git-merge-into", "url": "/docs/linux/man/1-git-merge-into/", "title": "git-merge-into(1)", "description": "git-merge-into – Merge one branch into another"}
@@ -4534,7 +4534,7 @@
 {"id": 295559, "section": "1", "name": "gjots2", "url": "/docs/linux/man/1-gjots2/", "title": "gjots2(1)", "description": "gjots2 – A gnome-2/X11 jotter"}
 {"id": 295560, "section": "1", "name": "gjots2docbook", "url": "/docs/linux/man/1-gjots2docbook/", "title": "gjots2docbook(1)", "description": "gjots2docbook – Convert a gjotsfile to DOCBOOK (on stdout)"}
 {"id": 295561, "section": "1", "name": "gjots2html", "url": "/docs/linux/man/1-gjots2html/", "title": "gjots2html(1)", "description": "gjots2html – Convert a gjotsfile to HTML (on stdout)"}
-{"id": 295562, "section": "1", "name": "gkermit", "url": "/docs/linux/man/1-gkermit/", "title": "gkermit(1)", "description": ""}
+{"id": 295562, "section": "1", "name": "gkermit", "url": "/docs/linux/man/1-gkermit/", "title": "gkermit(1)", "description": "gkermit – G-Kermit (GNU Kermit) 1.00 file transfer software."}
 {"id": 295563, "section": "1", "name": "gkeytool", "url": "/docs/linux/man/1-gkeytool/", "title": "gkeytool(1)", "description": "gkeytool – Manage private keys and public certificates"}
 {"id": 295564, "section": "1", "name": "gkrellm", "url": "/docs/linux/man/1-gkrellm/", "title": "gkrellm(1)", "description": "gkrellm – The GNU Krell Monitors"}
 {"id": 295565, "section": "1", "name": "gkrellmd", "url": "/docs/linux/man/1-gkrellmd/", "title": "gkrellmd(1)", "description": "gkrellmd – The GNU Krell Monitors Server"}
