@@ -38072,7 +38072,7 @@
 {"id": 331280, "section": "3", "name": "sgttrs-f", "url": "/docs/linux/man/3-sgttrs-f/", "title": "sgttrs-f(3)", "description": "sgttrs.f –"}
 {"id": 331282, "section": "3", "name": "sgtts2-f", "url": "/docs/linux/man/3-sgtts2-f/", "title": "sgtts2-f(3)", "description": "sgtts2.f –"}
 {"id": 331283, "section": "3", "name": "sgtts2-2", "url": "/docs/linux/man/3-sgtts2-2/", "title": "sgtts2-2(3)", "description": "sgtts2.f –"}
-{"id": 331284, "section": "3", "name": "shadow", "url": "/docs/linux/man/3-shadow/", "title": "shadow(3)", "description": "vpSetShadowLookupShader – specify shading lookup tables for rendering shadows"}
+{"id": 331284, "section": "3", "name": "shadow", "url": "/docs/linux/man/3-shadow/", "title": "shadow(3)", "description": "shadow, getspnam – encrypted password file routines"}
 {"id": 331285, "section": "3", "name": "shgeqz-f", "url": "/docs/linux/man/3-shgeqz-f/", "title": "shgeqz-f(3)", "description": "shgeqz.f –"}
 {"id": 331287, "section": "3", "name": "shiftgrid", "url": "/docs/linux/man/3-shiftgrid/", "title": "shiftgrid(3)", "description": "QuantLib::SampledCurve – This class contains a sampled curve."}
 {"id": 331288, "section": "3", "name": "shm_open", "url": "/docs/linux/man/3-shm_open/", "title": "shm_open(3)", "description": "shm_open, shm_unlink – create/open or unlink POSIX shared memory objects"}
