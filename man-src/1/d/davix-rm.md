@@ -8,136 +8,82 @@ url: "/docs/linux/man/1-davix-rm/"
 description: "davix-rm – Deletion tool based on libdavix."
 ---
 
-<p> davix-rm &#8211; Deletion tool based on libdavix.</p>
-<h2>SYNOPSIS</h2>
-<p> <tt>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</tt> davix-rm [options]&#8230; url</p>
-<h2>DESCRIPTION</h2>
-<p> <code>davix-rm</code> is a tool to delete resources with HTTP, Webdav or REST compatible services.<br/>
- The commands can delete resources and resources containers.<br/>
- It supports the protocol Http (http(s)://), WebDav (dav(s)://) and S3 (s3(s)://). </p>
-<p> davix-rm is powered by libdavix. See <a href="/docs/linux/man/3-libdavix/">libdavix</a>(3) for details. </p>
-<h2>OPTIONS</h2>
-<p> <code>Common Options:</code> </p>
-<dl>
-<dd> <code>--debug</code></dd></dl>
-<dl>
-<dd> Debug mode</dd></dl>
-<dl>
-<dd> <code>--header, -H</code></dd></dl>
-<dl>
-<dd> Add a header field to the request (eg: -H &quot;Depth: 1&quot; )</dd></dl>
-<dl>
-<dd> <code>--help, -h</code></dd></dl>
-<dl>
-<dd> Display this help message</dd></dl>
-<dl>
-<dd> <code>--metalink OPT </code></dd></dl>
-<dl>
-<dd> Metalink support. (OPT=failover[default]|no)</dd></dl>
-<dl>
-<dd> <code>--module, -P PLUGIN_NAME</code></dd></dl>
-<dl>
-<dd> Load a plugin or profile by name</dd></dl>
-<dl>
-<dd> <code>--redirection OPT </code></dd></dl>
-<dl>
-<dd> Transparent redirection support. (OPT=yes[default]|no)</dd></dl>
-<dl>
-<dd> <code>--proxy, -x URL</code></dd></dl>
-<dl>
-<dd> SOCKS5 proxy server URL. (ex: socks5://login:pass [at] socks.example.org)</dd></dl>
-<dl>
-<dd> <code>--trace</code></dd></dl>
-<dl>
-<dd> Traces specific scope(s), options include:</dd></dl>
-<dl>
-<dd> file &#8211; Davix file interface</dd></dl>
-<dl>
-<dd> posix &#8211; Davix POSIX interface</dd></dl>
-<dl>
-<dd> xml &#8211; XML parser output</dd></dl>
-<dl>
-<dd> ssl &#8211; SSL and certs details</dd></dl>
-<dl>
-<dd> header &#8211; HTTP queries headers</dd></dl>
-<dl>
-<dd> body &#8211; HTTP bodies</dd></dl>
-<dl>
-<dd> chain &#8211; IO chains info</dd></dl>
-<dl>
-<dd> core &#8211; Config and misc info</dd></dl>
-<dl>
-<dd> grid &#8211; Misc info from 3rd parties</dd></dl>
-<dl>
-<dd> socket &#8211; Socket info</dd></dl>
-<dl>
-<dd> locks &#8211; WebDAV locking info</dd></dl>
-<dl>
-<dd> all &#8211; Traces everything</dd></dl>
-<dl>
-<dd> <code>--version</code></dd></dl>
-<dl>
-<dd> Display version</dd></dl>
-<p> <code>Security Options:</code> </p>
-<dl>
-<dd> <code>--capath CA_path</code></dd></dl>
-<dl>
-<dd> Add an additional certificate authority directory</dd></dl>
-<dl>
-<dd> <code>--cert, -E cred_path</code></dd></dl>
-<dl>
-<dd> Client Certificate in PEM format</dd></dl>
-<dl>
-<dd> <code>--key priv_path</code></dd></dl>
-<dl>
-<dd> Private key in PEM format</dd></dl>
-<dl>
-<dd> <code>--insecure, -k</code></dd></dl>
-<dl>
-<dd> Disable SSL credential checks</dd></dl>
-<dl>
-<dd> <code>--userlogin</code></dd></dl>
-<dl>
-<dd> User login for login/password authentication</dd></dl>
-<dl>
-<dd> <code>--userpass</code></dd></dl>
-<dl>
-<dd> User password for login/password authentication</dd></dl>
-<dl>
-<dd> <code>--s3secretkey</code></dd></dl>
-<dl>
-<dd> AWS S3 authentication: secret key</dd></dl>
-<dl>
-<dd> <code>--s3accesskey</code></dd></dl>
-<dl>
-<dd> AWS S3 authentication: access key</dd></dl>
-<dl>
-<dd> <code>--s3region</code></dd></dl>
-<dl>
-<dd> AWS S3 authentication: region</dd></dl>
-<dl>
-<dd> <code>--s3token</code></dd></dl>
-<dl>
-<dd> AWS S3 security token &#8211; used along with STS temporary credentials</dd></dl>
-<dl>
-<dd> <code>--s3alternate</code></dd></dl>
-<dl>
-<dd> Specify this flag if you need to use a path-based S3 URL</dd></dl>
-<dl>
-<dd> <code>--azurekey</code></dd></dl>
-<dl>
-<dd> Azure authentication key</dd></dl>
-<h2>EXAMPLES</h2>
-<p> <code>Delete a file over http<br/>
-&nbsp;&nbsp;davix-rm&nbsp;<a rel="nofollow" href="https://example.org/file1">https://example.org/file1</a> </p>
-<p> Delete a directory over WebDav<br/>
-&nbsp;&nbsp;davix-rm&nbsp;<a href="dav://webdav.example.org/collection/collection_to_delete">dav://webdav.example.org/collection/collection_to_delete</a> </p>
-<p> Delete a resource on a Grid Storage with VOMS authentication<br/>
-&nbsp;&nbsp;davix-rm -P grid&nbsp;<a href="davs://grid-storage.example.org/dir1/dir2/">davs://grid-storage.example.org/dir1/dir2/</a> </p>
-<p> </code></p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/3-libdavix/">libdavix</a>(3),</code><a href="/docs/linux/man/1-davix-mkdir/">davix-mkdir</a>(1),<code><a href="/docs/linux/man/1-davix-put/">davix-put</a>(1),</code> </p>
-<h2>LINKS</h2>
-<p> <code><a rel="nofollow" href="http://dmc.web.cern.ch/projects/davix/home">http://dmc.web.cern.ch/projects/davix/home</a></code> </p>
-<h2>AUTHORS</h2>
-<p> Adrien Devresse &lt;adrien.devresse [at] cern.ch&gt;, IT-SDC-ID, CERN </p>
+<p>davix-rm – Deletion tool based on libdavix.</p> <h2>SYNOPSIS</h2>
+<pre><code>davix-rm [options]... url</code></pre><h2>DESCRIPTION</h2>
+<p><b>davix-rm</b> is a tool to delete resources with HTTP, Webdav or REST compatible services. <br/> The commands can delete resources and resources containers. <br/> It supports the protocol Http (http(s)://), WebDav (dav(s)://) and S3 (s3(s)://). <br/>
+</p>
+<p>davix-rm is powered by libdavix. See <a href="/docs/linux/man/3-libdavix/">libdavix</a>(3) for details.</p>
+
+ <h2>OPTIONS</h2>
+<p><b>Common Options:</b></p>
+
+<p><b>--debug</b></p>
+<p>Debug mode</p>
+<p><b>--header, -H</b></p>
+<p>Add a header field to the request (eg: -H &quot;Depth: 1&quot; )</p>
+<p><b>--help, -h</b></p>
+<p>Display this help message</p>
+
+<p><b>--metalink OPT </b></p>
+<p>Metalink support. (OPT=failover[default]|no)</p>
+<p><b>--module, -P PLUGIN_NAME</b></p>
+<p>Load a plugin or profile by name</p>
+
+<p><b>--redirection OPT </b></p>
+<p>Transparent redirection support. (OPT=yes[default]|no)</p>
+
+<p><b>--proxy, -x URL</b></p>
+<p>SOCKS5 proxy server URL. (ex: socks5://login:pass@socks.example.org)</p>
+
+<p><b>--trace</b></p>
+<p>Traces specific scope(s), options include:</p>
+<p>file - Davix file interface</p>
+<p>posix - Davix POSIX interface</p>
+<p>xml - XML parser output</p>
+<p>ssl - SSL and certs details</p>
+<p>header - HTTP queries headers</p>
+<p>body - HTTP bodies</p>
+<p>chain - IO chains info</p>
+<p>core - Config and misc info</p>
+<p>grid - Misc info from 3rd parties</p>
+<p>socket - Socket info</p>
+<p>locks - WebDAV locking info</p>
+<p>all - Traces everything</p>
+<p><b>--version</b></p>
+<p>Display version</p>
+
+<p><b>Security Options:</b></p>
+<p><b>--capath CA_path</b></p>
+<p>Add an additional certificate authority directory</p>
+<p><b>--cert, -E cred_path</b></p>
+<p>Client Certificate in PEM format</p>
+<p><b>--key priv_path</b></p>
+<p>Private key in PEM format</p>
+<p><b>--insecure, -k</b></p>
+<p>Disable SSL credential checks</p>
+<p><b>--userlogin</b></p>
+<p>User login for login/password authentication</p>
+<p><b>--userpass</b></p>
+<p>User password for login/password authentication</p>
+<p><b>--s3secretkey</b></p>
+<p>AWS S3 authentication: secret key</p>
+<p><b>--s3accesskey</b></p>
+<p>AWS S3 authentication: access key</p>
+<p><b>--s3region</b></p>
+<p>AWS S3 authentication: region</p>
+<p><b>--s3token</b></p>
+<p>AWS S3 security token - used along with STS temporary credentials</p>
+<p><b>--s3alternate</b></p>
+<p>Specify this flag if you need to use a path-based S3 URL</p>
+<p><b>--azurekey</b></p>
+<p>Azure authentication key</p> <h2>EXAMPLES</h2>
+<p><b>Delete a file over http</b> <br/> davix-rm https://example.org/file1</p>
+<p><b>Delete a directory over WebDav</b> <br/> davix-rm dav://webdav.example.org/collection/collection_to_delete</p>
+<p><b>Delete a resource on a Grid Storage with VOMS authentication</b> <br/> davix-rm -P grid davs://grid-storage.example.org/dir1/dir2/</p>
+ <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/3-libdavix/">libdavix</a>(3),</b><a href="/docs/linux/man/1-davix-mkdir/">davix-mkdir</a>(1),<b><a href="/docs/linux/man/1-davix-put/">davix-put</a>(1),</b></p>
+ <h2>LINKS</h2>
+<p><b>http://dmc.web.cern.ch/projects/davix/home</b></p>
+
+ <h2>AUTHORS</h2>
+<p>Adrien Devresse &lt;adrien.devresse@cern.ch&gt;, IT-SDC-ID, CERN</p>

@@ -5,53 +5,40 @@ name: "cover"
 section: "1"
 letter: "c"
 url: "/docs/linux/man/1-cover/"
-description: "cover - report coverage statistics"
+description: "cover – report coverage statistics"
 ---
 
-cover - report coverage statistics 
+<p>cover – report coverage statistics</p> <h2>VERSION</h2>
+<p>version 1.52</p> <h2>SYNOPSIS</h2>
+<pre><code> cover -test
+ cover -report html_basic</code></pre><h2>DESCRIPTION</h2>
+<p>Report coverage statistics in a variety of formats.</p>
+<p>The summary option produces a short textual summary. Other reports are available by using the report option.</p>
+<p>The following reports are currently available:</p>
 
-<h2>VERSION</h2>
+<pre> html        - detailed HTML reports  (default)
+ html_basic  - detailed HTML reports with syntax highlighting
+ text        - detailed textual summary
+ compilation - output in a format similar to Perl errors
+ json        - output in a JSON format
+ vim         - show coverage information in vim gutter
+</pre> <h2>OPTIONS</h2>
+<p>The following command line options are supported:</p>
 
- version 1.03
-
-<h2>SYNOPSIS</h2>
-
- <pre><code>
-cover - help - info - version - summary - report report_format - outputdir dir - select filename - ignore filename - select_re RE - ignore_re RE - write[db] - delete - dump_db - launch - silent - coverage criterion - test - gcov - make[make] - add_uncoverable_point - delete_uncoverable_point - clean_uncoverable_points - uncoverable_file[report specific options] coverage_database[coverage_database...]
-</code></pre>
-
-<h2>DESCRIPTION</h2>
-
- Report coverage statistics in a variety of formats. 
-
- The summary option produces a short textual summary. Other reports are available by using the report option. 
-
- The following reports are currently available: 
-
- <pre>
- text                  - detailed textual summary
- html                  - detailed HTML reports
- html_basic            - detailed HTML reports with syntax highlighting
- compilation           - output in a format similar to Perl
-</pre>
-
-<h2>OPTIONS</h2>
-
- The following command line options are supported: 
-
- <pre><code>
- -h -help              - show help
+<pre> -h -help              - show help
  -i -info              - show documentation
  -v -version           - show version
  -silent               - don't print informational messages (default off)
  -summary              - give summary report                (default on)
  -report report_format - report format                      (default html)
- -outputdir            - directory for output               (default db)
+ -outputdir dir        - directory for output               (default given db)
  -launch               - launch report in viewer (if avail) (default off)
  -select filename      - only report on the file            (default all)
  -ignore filename      - don't report on the file           (default none)
  -select_re RE         - append to REs of files to select   (default none)
  -ignore_re RE         - append to REs of files to ignore   (default none)
+ -relative_only        - for XS, ignore absolute paths      (default off)
+ -gcov_chdir           - for XS, run gcov in subdirs        (default off)
  -write [db]           - write the merged database          (default off)
  -delete               - drop database(s)                   (default off)
  -dump_db              - dump database(s) (for debugging)   (default off)
@@ -59,68 +46,50 @@ cover - help - info - version - summary - report report_format - outputdir dir -
  -test                 - drop database(s) and run make test (default off)
  -gcov                 - run gcov to cover XS code     (default on if using gcc)
  -make make_prog       - use the given 'make' program for 'make test'
+ -prefer_lib           - prefer files in lib                (default off)
+ -ignore_covered_err   - allow covering uncoverable code    (default off)
+ -add_uncoverable_point    string
+ -delete_uncoverable_point string
+ -clean_uncoverable_points
+ -uncoverable_file         file
  other options specific to the report format
-</code></pre>
-
-<h2>REPORT FORMATS</h2>
-
- Tool accepts -report option:
-<dl>
-<dt>html|html_minimal (default)
-</dt><dd> HTML reporting. Percentage thresholds are color-coded and configurable via -report_c0 &lt;integer&gt;, -report_c1 &lt;integer&gt; and -report_c2 &lt;integer&gt;.: 
- <pre>
-    0%      75%      90%      100%
+ coverage_database [coverage_database ...]
+</pre>
+<p>The &quot;-report&quot;, &quot;-select&quot;, &quot;-ignore&quot;, &quot;-select_re&quot;, &quot;-ignore_re&quot;, and &quot;-coverage&quot; options may be specified multiple times.</p> <h2>REPORT FORMATS</h2>
+<p>The following &quot;-report&quot; options are available in the core module. Other reports may be available if they've been installed from external packages.</p>
+<dl> 
+<dt>html|html_minimal (default)</dt> 
+<dd>HTML reporting. Percentage thresholds are colour-coded and configurable via -report_c0 &lt;integer&gt;, -report_c1 &lt;integer&gt; and -report_c2 &lt;integer&gt;.:  <pre>    0%      75%      90%      100%
     |   ..   |   ..   |   ..   |
        &lt;c0      &lt;c1      &lt;c2   c3
        red     yellow   orange green
-</pre>
-</dd><dt>html_basic
-</dt><dd> HTML reporting with syntax highlighting if PPI::HTML or Perl::Tidy module is detected. Like html|html_minimal reporting, percentage thresholds are color-coded and configurable.
-</dd><dt>text
-</dt><dd> Plain text reporting.
-</dd><dt>compilation
-</dt><dd> Like text but hacked to give a minimal output in a format similar to that output by Perl itself so that it's easier to step through the untested locations with Emacs compilation mode.</dd></dl>
-
-<h2>DETAILS</h2>
-
- Any number of coverage databases may be specified on the command line. These databases will be merged and the reports will be based on the merged information. If no databases are specified the default database (cover_db) will be used. 
-
- The -write option will write out the merged database. If no name is given for the new database, the first database read in will be overwritten. When this option is used no reports are generated by default. 
-
- Specify -select and -ignore options to report on specific files. 
-
- Specify -coverage options to report on specific criteria. By default all available information on all criteria in all files will be reported. Available coverage options are statement, branch, condition, subroutine, and pod. However, if you know you only want coverage information for certain criteria it is better to only collect data for those criteria in the first place by specifying them at that point. This will make the data collection and reporting processes faster and less memory intensive. See the documentation for Devel::Cover for more information. 
-
- The -test option will delete the databases and run your tests to generate new coverage data before reporting on it. Devel::Cover knows how to work with standard Perl Makefiles as well as Module::Build based distributions. For detailed instructions see the documentation for ExtUtils::MakeMaker at &lt;<a rel="nofollow" HREF="https://metacpan.org/module/ExtUtils::MakeMaker">https://metacpan.org/module/ExtUtils::MakeMaker</a>&gt; or for Module::Build at &lt;<a rel="nofollow" HREF="https://metacpan.org/module/Module::Build">https://metacpan.org/module/Module::Build</a>&gt; both of which come as standard in recent Perl distributions. 
-
- The -gcov option will try to run gcov on any XS code. This requires that you are using gcc of course. If you are using the -test option will be turned on by default.
-
-<h2>EXIT STATUS</h2>
-
- The following exit values are returned: 
-
- 0 All operations were completed successfully. 
-
- &gt;0 An error occurred. 
-
- With the -test option the exit status of the underlying test run is retuened.
-
-<h2>SEE ALSO</h2>
-
- <pre>
- L&lt;Devel::Cover&gt;
-</pre>
-
-<h2>BUGS</h2>
-
- Did I mention that this is alpha code? 
-
- See the BUGS file.
-
-<h2>LICENCE</h2>
-
- Copyright 2001-2013, Paul Johnson (paul [at] pjcj.net) 
-
- This software is free. It is licensed under the same terms as Perl itself. 
-
- The latest version of this software should be available from my homepage: <a rel="nofollow" HREF="http://www.pjcj.net">http://www.pjcj.net</a>
+    </pre> </dd> 
+<dt>html_basic</dt> 
+<dd>HTML reporting with syntax highlighting if PPI::HTML or Perl::Tidy module is detected. Like html|html_minimal reporting, percentage thresholds are colour-coded and configurable.</dd> 
+<dt>text</dt> 
+<dd>Plain text reporting.</dd> 
+<dt>compilation</dt> 
+<dd>A textual report in a format similar to that output by Perl itself such that the report may be used by your editor or other reporting tools to show where coverage is missing.</dd> 
+<dt>json</dt> 
+<dd>A report in JSON format.</dd> 
+<dt>vim</dt> 
+<dd>A report suitable for use with the vim editor to show coverage data in the sign column.</dd>
+</dl> <h2>DETAILS</h2>
+<p>Any number of coverage databases may be specified on the command line. These databases will be merged and the reports will be based on the merged information. If no databases are specified the default database (cover_db) will be used.</p>
+<p>The &quot;-write&quot; option will write out the merged database. If no name is given for the new database, the first database read in will be overwritten. When this option is used no reports are generated by default.</p>
+<p>Specify the &quot;-select&quot;, &quot;-select_re&quot;, &quot;-ignore&quot;, and &quot;-ignore_re&quot; options to report on specific files. &quot;-select&quot; and &quot;-ignore&quot; are interpreted as shell globs; &quot;-select_re&quot; and &quot;-ignore_re&quot; are interpreted as regular expressions.</p>
+<p>Specify &quot;-coverage&quot; options to report on specific criteria. By default all available information on all criteria in all files will be reported. Available coverage options are statement, branch, condition, subroutine, pod, and default (which equates to all available options). However, if you know you only want coverage information for certain criteria it is better to only collect data for those criteria in the first place by specifying them at that point. This will make the data collection and reporting processes faster and less memory intensive. See the documentation for Devel::Cover for more information.</p>
+<p>If you want all *except* some criteria, then you can say something like &quot;-coverage default,-pod&quot;.</p>
+<p>If you specify multiple &quot;-report&quot; options, make sure that they do not conflict. For example, the different HTML reports will overwrite each other's results.</p>
+<p>The &quot;-test&quot; option will delete the databases and run your tests to generate new coverage data before reporting on it. Devel::Cover knows how to work with standard Perl Makefiles as well as Module::Build based distributions. For detailed instructions see the documentation for ExtUtils::MakeMaker at &lt;https://metacpan.org/module/ExtUtils::MakeMaker&gt; or for Module::Build at &lt;https://metacpan.org/module/Module::Build&gt; both of which come as standard in recent Perl distributions.</p>
+<p>The &quot;-gcov&quot; option will try to run gcov on any XS code. This requires that you are using gcc of course. If you are using the &quot;-test&quot; option will be turned on by default. If you have XS code in subdirectories, you will probably need to add the &quot;-gcov_chdir&quot; option since gcov seems to work better with that.</p>
+<p>The &quot;-prefer_lib&quot; option tells Devel::Cover to report on files in the lib directory even if they were used from the blib directory.</p>
+<p>The &quot;-ignore_covered_err&quot; option will not flag an error if uncoverable code is covered.</p> <h2>EXIT STATUS</h2>
+<p>The following exit values are returned:</p>
+<p>0 All operations were completed successfully.</p>
+<p>&gt;0 An error occurred.</p>
+<p>With the -test option the exit status of the underlying test run is returned.</p> <h2>SEE ALSO</h2>
+<p>Devel::Cover</p> <h2>LICENCE</h2>
+<p>Copyright 2001-2026, Paul Johnson (paul@pjcj.net)</p>
+<p>This software is free. It is licensed under the same terms as Perl itself.</p>
+<p>The latest version of this software should be available from my homepage: https://pjcj.net</p>

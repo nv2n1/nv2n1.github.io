@@ -5,156 +5,92 @@ name: "dc"
 section: "1"
 letter: "d"
 url: "/docs/linux/man/1-dc/"
-description: "dc – an arbitrary precision calculator"
+description: "dc – desk calculator"
 ---
 
-<p> dc &#8211; an arbitrary precision calculator </p>
-<h2>SYNOPSIS</h2>
-<p> dc [-V] [--version] [-h] [--help]<br/>
-&nbsp;&nbsp;&nbsp;[-e scriptexpression]&nbsp;[--expression=scriptexpression]<br/>
-&nbsp;&nbsp;&nbsp;[-f scriptfile]&nbsp;[--file=scriptfile]<br/>
-&nbsp;&nbsp;&nbsp;[file &#8230;]</p>
-<h2>DESCRIPTION</h2>
-<p> <i>dc</i> is a reverse-polish desk calculator which supports unlimited precision arithmetic. It also allows you to define and call macros. Normally <i>dc</i> reads from the standard input; if any command arguments are given to it, they are filenames, and <i>dc</i> reads and executes the contents of the files before reading from standard input. All normal output is to standard output; all error output is to standard error. </p>
-<p> A reverse-polish calculator stores numbers on a stack. Entering a number pushes it on the stack. Arithmetic operations pop arguments off the stack and push the results. </p>
-<p> To enter a number in <i>dc</i>, type the digits (using upper case letters <i>A</i> through <i>F</i> as &quot;digits&quot; when working with input bases greater than ten), with an optional decimal point. Exponential notation is not supported. To enter a negative number, begin the number with &#8220;_&#8221;. &#8220;-&#8221; cannot be used for this, as it is a binary operator for subtraction instead. To enter two numbers in succession, separate them with spaces or newlines. These have no meaning as commands.</p>
-<h2>OPTIONS</h2>
-<p> <i>dc</i> may be invoked with the following command-line options:</p>
-<dl>
-<dt><code>-V</code></dt>
-<dt><code>--version</code></dt>
-<dd> Print out the version of <i>dc</i> that is being run and a copyright notice, then exit.</dd>
-<dt><code>-h</code></dt>
-<dt><code>--help</code></dt>
-<dd> Print a usage message briefly summarizing these command-line options and the bug-reporting address, then exit.</dd>
-<dt><code>-e </code><i>script</i></dt>
-<dt><code>--expression=</code><i>script</i></dt>
-<dd> Add the commands in <i>script</i> to the set of commands to be run while processing the input.</dd>
-<dt><code>-f </code><i>script-file</i></dt>
-<dt><code>--file=</code><i>script-file</i></dt>
-<dd> Add the commands contained in the file <i>script-file</i> to the set of commands to be run while processing the input.</dd></dl>
-<p> If any command-line parameters remain after processing the above, these parameters are interpreted as the names of input files to be processed. A file name of <code>--</code> refers to the standard input stream. The standard input will processed if no script files or expressions are specified.</p>
-<h2>Printing Commands</h2>
-<dl>
-<dt><code>p</code></dt>
-<dd> Prints the value on the top of the stack, without altering the stack. A newline is printed after the value.</dd>
-<dt><code>n</code></dt>
-<dd> Prints the value on the top of the stack, popping it off, and does not print a newline after.</dd>
-<dt><code>P</code></dt>
-<dd> Pops off the value on top of the stack. If it it a string, it is simply printed without a trailing newline. Otherwise it is a number, and the integer portion of its absolute value is printed out as a &quot;base (UCHAR_MAX+1)&quot; byte stream. Assuming that (UCHAR_MAX+1) is 256 (as it is on most machines with 8-bit bytes), the sequence <code>KSK0k1/_1Ss [ls*]Sxd0&gt;x [256~Ssd0&lt;x]dsxxsx[q]Sq[Lsd0&gt;qaPlxx] dsxxsx0sqLqsxLxLK+k</code> could also accomplish this function. (Much of the complexity of the above native-dc code is due to the ~ computing the characters backwards, and the desire to ensure that all registers wind up back in their original states.)</dd>
-<dt><code>f</code></dt>
-<dd> Prints the entire contents of the stack without altering anything. This is a good command to use if you are lost or want to figure out what the effect of some command has been.</dd></dl>
-<h2>Arithmetic</h2>
-<dl>
-<dt><code>+</code></dt>
-<dd> Pops two values off the stack, adds them, and pushes the result. The precision of the result is determined only by the values of the arguments, and is enough to be exact.</dd>
-<dt><code>--</code></dt>
-<dd> Pops two values, subtracts the first one popped from the second one popped, and pushes the result.</dd>
-<dt><code>*</code></dt>
-<dd> Pops two values, multiplies them, and pushes the result. The number of fraction digits in the result depends on the current precision value and the number of fraction digits in the two arguments.</dd>
-<dt><code>/</code></dt>
-<dd> Pops two values, divides the second one popped from the first one popped, and pushes the result. The number of fraction digits is specified by the precision value.</dd>
-<dt><code>%</code></dt>
-<dd> Pops two values, computes the remainder of the division that the <code>/</code> command would do, and pushes that. The value computed is the same as that computed by the sequence <code>Sd dld/ Ld*-</code> .</dd>
-<dt><code>~</code></dt>
-<dd> Pops two values, divides the second one popped from the first one popped. The quotient is pushed first, and the remainder is pushed next. The number of fraction digits used in the division is specified by the precision value. (The sequence <code>SdSn lnld/ LnLd%</code> could also accomplish this function, with slightly different error checking.)</dd>
-<dt><code>^</code></dt>
-<dd> Pops two values and exponentiates, using the first value popped as the exponent and the second popped as the base. The fraction part of the exponent is ignored. The precision value specifies the number of fraction digits in the result.</dd>
-<dt><code>|</code></dt>
-<dd> Pops three values and computes a modular exponentiation. The first value popped is used as the reduction modulus; this value must be a non-zero number, and should be an integer. The second popped is used as the exponent; this value must be a non-negative number, and any fractional part of this exponent will be ignored. The third value popped is the base which gets exponentiated, which should be an integer. For small integers this is like the sequence <code>Sm^Lm%</code>, but, unlike <code>^</code>, this command will work with arbitrarily large exponents.</dd>
-<dt><code>v</code></dt>
-<dd> Pops one value, computes its square root, and pushes that. The maximum of the precision value and the precision of the argument is used to determine the number of fraction digits in the result.</dd></dl>
-<p> Most arithmetic operations are affected by the &#8220;precision value&#8221;, which you can set with the <code>k</code> command. The default precision value is zero, which means that all arithmetic except for addition and subtraction produces integer results.</p>
-<h2>Stack Control</h2>
-<dl>
-<dt><code>c</code></dt>
-<dd> Clears the stack, rendering it empty.</dd>
-<dt><code>d</code></dt>
-<dd> Duplicates the value on the top of the stack, pushing another copy of it. Thus, &#8220;4d*p&#8221; computes 4 squared and prints it.</dd>
-<dt><code>r</code></dt>
-<dd> Reverses the order of (swaps) the top two values on the stack. (This can also be accomplished with the sequence <code>SaSbLaLb</code>.)</dd>
-<dt><code>R</code></dt>
-<dd> Pops the top-of-stack as an integer <i>n</i>. Cyclically rotates the top <i>n</i> items on the updated stack. If <i>n</i> is positive, then the rotation direction will make the topmost element the second-from top; if <i>n</i> is negative, then the rotation will make the topmost element the <i>n</i>-th element from the top. If the stack depth is less than <i>n</i>, then the entire stack is rotated (in the appropriate direction), without any error being reported.</dd></dl>
-<h2>Registers</h2>
-<p> <i>dc</i> provides at least 256 memory registers, each named by a single character. You can store a number or a string in a register and retrieve it later.</p>
-<dl>
-<dt><code>s</code><i>r</i></dt>
-<dd> Pop the value off the top of the stack and store it into register <i>r</i>.</dd>
-<dt><code>l</code><i>r</i></dt>
-<dd> Copy the value in register <i>r</i> and push it onto the stack. The value 0 is retrieved if the register is uninitialized. This does not alter the contents of <i>r</i>.</dd></dl>
-<p> Each register also contains its own stack. The current register value is the top of the register&#8217;s stack.</p>
-<dl>
-<dt><code>S</code><i>r</i></dt>
-<dd> Pop the value off the top of the (main) stack and push it onto the stack of register <i>r</i>. The previous value of the register becomes inaccessible.</dd>
-<dt><code>L</code><i>r</i></dt>
-<dd> Pop the value off the top of register <i>r</i>&#8216;s stack and push it onto the main stack. The previous value in register <i>r</i>&#8216;s stack, if any, is now accessible via the <code>l</code><i>r</i> command.</dd></dl>
-<h2>Parameters</h2>
-<p> <i>dc</i> has three parameters that control its operation: the precision, the input radix, and the output radix. The precision specifies the number of fraction digits to keep in the result of most arithmetic operations. The input radix controls the interpretation of numbers typed in; all numbers typed in use this radix. The output radix is used for printing numbers. </p>
-<p> The input and output radices are separate parameters; you can make them unequal, which can be useful or confusing. The input radix must be between 2 and 16 inclusive. The output radix must be at least 2. The precision must be zero or greater. The precision is always measured in decimal digits, regardless of the current input or output radix.</p>
-<dl>
-<dt><code>i</code></dt>
-<dd> Pops the value off the top of the stack and uses it to set the input radix.</dd>
-<dt><code>o</code></dt>
-<dd> Pops the value off the top of the stack and uses it to set the output radix.</dd>
-<dt><code>k</code></dt>
-<dd> Pops the value off the top of the stack and uses it to set the precision.</dd>
-<dt><code>I</code></dt>
-<dd> Pushes the current input radix on the stack.</dd>
-<dt><code>O</code></dt>
-<dd> Pushes the current output radix on the stack.</dd>
-<dt><code>K</code></dt>
-<dd> Pushes the current precision on the stack.</dd></dl>
-<h2>Strings</h2>
-<p> <i>dc</i> has a limited ability to operate on strings as well as on numbers; the only things you can do with strings are print them and execute them as macros (which means that the contents of the string are processed as <i>dc</i> commands). All registers and the stack can hold strings, and <i>dc</i> always knows whether any given object is a string or a number. Some commands such as arithmetic operations demand numbers as arguments and print errors if given strings. Other commands can accept either a number or a string; for example, the <code>p</code> command can accept either and prints the object according to its type.</p>
-<dl>
-<dt><code>[</code><i>characters</i><code>]</code></dt>
-<dd> Makes a string containing <i>characters</i> (contained between balanced <code>[</code> and <code>]</code> characters), and pushes it on the stack. For example, <code>[foo]P</code> prints the characters <code>foo</code> (with no newline).</dd>
-<dt><code>a</code></dt>
-<dd> The top-of-stack is popped. If it was a number, then the low-order byte of this number is converted into a string and pushed onto the stack. Otherwise the top-of-stack was a string, and the first character of that string is pushed back.</dd>
-<dt><code>x</code></dt>
-<dd> Pops a value off the stack and executes it as a macro. Normally it should be a string; if it is a number, it is simply pushed back onto the stack. For example, <code>[1p]x</code> executes the macro <code>1p</code> which pushes <code>1</code> on the stack and prints <code>1</code> on a separate line.</dd></dl>
-<p> Macros are most often stored in registers; <code>[1p]sa</code> stores a macro to print <code>1</code> into register <code>a</code>, and <code>lax</code> invokes this macro.</p>
-<dl>
-<dt><code>&gt;</code><i>r</i></dt>
-<dd> Pops two values off the stack and compares them assuming they are numbers, executing the contents of register <i>r</i> as a macro if the original top-of-stack is greater. Thus, <code>1 2&gt;a</code> will invoke register <code>a</code>&#8216;s contents and <code>2 1&gt;a</code> will not.</dd>
-<dt><code>!&gt;</code><i>r</i></dt>
-<dd> Similar but invokes the macro if the original top-of-stack is not greater than (less than or equal to) what was the second-to-top.</dd>
-<dt><code>&lt;</code><i>r</i></dt>
-<dd> Similar but invokes the macro if the original top-of-stack is less.</dd>
-<dt><code>!&lt;</code><i>r</i></dt>
-<dd> Similar but invokes the macro if the original top-of-stack is not less than (greater than or equal to) what was the second-to-top.</dd>
-<dt><code>=</code><i>r</i></dt>
-<dd> Similar but invokes the macro if the two numbers popped are equal.</dd>
-<dt><code>!=</code><i>r</i></dt>
-<dd> Similar but invokes the macro if the two numbers popped are not equal.</dd>
-<dt><code>?</code></dt>
-<dd> Reads a line from the terminal and executes it. This command allows a macro to request input from the user.</dd>
-<dt><code>q</code></dt>
-<dd> exits from a macro and also from the macro which invoked it. If called from the top level, or from a macro which was called directly from the top level, the <code>q</code> command will cause <i>dc</i> to exit.</dd>
-<dt><code>Q</code></dt>
-<dd> Pops a value off the stack and uses it as a count of levels of macro execution to be exited. Thus, <code>3Q</code> exits three levels. The <code>Q</code> command will never cause <i>dc</i> to exit.</dd></dl>
-<h2>Status Inquiry</h2>
-<dl>
-<dt><code>Z</code></dt>
-<dd> Pops a value off the stack, calculates the number of decimal digits it has (or number of characters, if it is a string) and pushes that number. The digit count for a number does <i>not</i> include any leading zeros, even if those appear to the right of the radix point.</dd>
-<dt><code>X</code></dt>
-<dd> Pops a value off the stack, calculates the number of fraction digits it has, and pushes that number. For a string, the value pushed is 0.</dd>
-<dt><code>z</code></dt>
-<dd> Pushes the current stack depth: the number of objects on the stack before the execution of the <code>z</code> command.</dd></dl>
-<h2>Miscellaneous</h2>
-<dl>
-<dt><code>!</code></dt>
-<dd> Will run the rest of the line as a system command. Note that parsing of the !&lt;, !=, and !&gt; commands take precedence, so if you want to run a command starting with &lt;, =, or &gt; you will need to add a space after the !.</dd>
-<dt><code>#</code></dt>
-<dd> Will interpret the rest of the line as a comment.</dd>
-<dt><code>:</code><i>r</i></dt>
-<dd> Will pop the top two values off of the stack. The old second-to-top value will be stored in the array <i>r</i>, indexed by the old top-of-stack value.</dd>
-<dt><code>;</code><i>r</i></dt>
-<dd> Pops the top-of-stack and uses it as an index into the array <i>r</i>. The selected value is then pushed onto the stack.</dd></dl>
-<p> Note that each stacked instance of a register has its own array associated with it. Thus <code>1 0:a 0Sa 2 0:a La 0;ap</code> will print 1, because the 2 was stored in an instance of 0:a that was later popped.</p>
-<h2>FILES</h2>
-<dl>
-<dt>~/.dcrc</dt>
-<dd> The commands in this file will be executed when <i>dc</i> is first run.</dd></dl>
-<h2>BUGS</h2>
-<p> Email bug reports to <code>bug-dc [at] gnu.org</code>. </p>
+<p>dc – desk calculator</p> <h2>SYNOPSIS</h2>
+<pre><code>dc [ file ]</code></pre><h2>DESCRIPTION</h2>
+<p><i>Dc</i> is an arbitrary precision desk calculator. Ordinarily it operates on decimal integers, but one may specify an input base, output base, and a number of fractional digits to be maintained. The overall structure of <i>dc</i> is a stacking (reverse Polish) calculator. If an argument is given, input is taken from that file until its end, then from the standard input. The following constructions are recognized:</p>
+<dl> 
+<dt>number</dt> 
+<dd>The value of the number is pushed on the stack. A number is an unbroken string of the digits <b>0-9A-F</b> or <b>0-9a-f</b>. A hexadecimal number beginning with a lower case letter must be preceded by a zero to distinguish it from the command associated with the letter. It may be preceded by an underscore <b>_</b> to input a negative number. Numbers may contain decimal points.</dd> 
+<dt>+ - / * % ^</dt> 
+<dd>Add subtract multiply divide remainder or exponentiate the top two values on the stack. The two entries are popped off the stack; the result is pushed on the stack in their place. Any fractional part of an exponent is ignored.</dd> 
+<dt><b>s</b><i>x</i></dt> 
+<dd></dd> 
+<dt><b>S</b><i>x</i></dt> 
+<dd>Pop the top of the stack and store into a register named <i>x</i>, where <i>x</i> may be any character. Under operation <b>S</b> register <i>x</i> is treated as a stack and the value is pushed on it.</dd> 
+<dt><b>l</b><i>x</i></dt> 
+<dd></dd> 
+<dt><b>L</b><i>x</i></dt> 
+<dd>Push the value in register <i>x</i> onto the stack. The register <i>x</i> is not altered. All registers start with zero value. Under operation <b>L</b> register <i>x</i> is treated as a stack and its top value is popped onto the main stack.</dd> 
+<dt><b>d</b></dt> 
+<dd>Duplicate the top value on the stack.</dd> 
+<dt><b>p</b></dt> 
+<dd>Print the top value on the stack. The top value remains unchanged. <b>P</b> interprets the top of the stack as an text string, removes it, and prints it.</dd> 
+<dt><b>f</b></dt> 
+<dd>Print the values on the stack.</dd> 
+<dt><b>q</b></dt> 
+<dd></dd> 
+<dt><b>Q</b></dt> 
+<dd>Exit the program. If executing a string, the recursion level is popped by two. Under operation <b>Q</b> the top value on the stack is popped and the string execution level is popped by that value.</dd> 
+<dt><b>x</b></dt> 
+<dd>Treat the top element of the stack as a character string and execute it as a string of <i>dc</i> commands.</dd> 
+<dt><b>X</b></dt> 
+<dd>Replace the number on the top of the stack with its scale factor.</dd> 
+<dt><b>[ ... ]</b></dt> 
+<dd>Put the bracketed text string on the top of the stack.</dd> 
+<dt><b>&lt;</b><i>x</i></dt> 
+ 
+<dt><b>&gt;</b><i>x</i></dt> 
+ 
+<dt><b>=</b><i>x</i></dt> 
+<dd>Pop and compare the top two elements of the stack. Register <i>x</i> is executed if they obey the stated relation.</dd> 
+<dt><b>v</b></dt> 
+<dd>Replace the top element on the stack by its square root. Any existing fractional part of the argument is taken into account, but otherwise the scale factor is ignored.</dd> 
+<dt><b>!</b></dt> 
+<dd>Interpret the rest of the line as a shell command.</dd> 
+<dt><b>c</b></dt> 
+<dd>Clear the stack.</dd> 
+<dt><b>i</b></dt> 
+<dd>The top value on the stack is popped and used as the number base for further input.</dd> 
+<dt><b>I</b></dt> 
+<dd>Push the input base on the top of the stack.</dd> 
+<dt><b>o</b></dt> 
+<dd>The top value on the stack is popped and used as the number base for further output. In bases larger than 10, each `digit' prints as a group of decimal digits.</dd> 
+<dt><b>O</b></dt> 
+<dd>Push the output base on the top of the stack.</dd> 
+<dt><b>k</b></dt> 
+<dd>Pop the top of the stack, and use that value as a non-negative scale factor: the appropriate number of places are printed on output, and maintained during multiplication, division, and exponentiation. The interaction of scale factor, input base, and output base will be reasonable if all are changed together.</dd> 
+<dt><b>z</b></dt> 
+<dd>Push the stack level onto the stack.</dd> 
+<dt><b>Z</b></dt> 
+<dd>Replace the number on the top of the stack with its length.</dd> 
+<dt><b>?</b></dt> 
+<dd>A line of input is taken from the input source (usually the terminal) and executed.</dd> 
+<dt><b>; :</b></dt> 
+<dd>Used by <i>bc</i> for array operations.</dd>
+</dl>
+<p>The scale factor set by <b>k</b> determines how many digits are kept to the right of the decimal point. If <i>s</i> is the current scale factor, <i>sa</i> is the scale of the first operand, <i>sb</i> is the scale of the second, and <i>b</i> is the (integer) second operand, results are truncated to the following scales.</p>
+<dl> 
+ 
+<dd> <pre>+,-	max(<i>sa,sb</i>)
+*	min(<i>sa</i>+<i>sb </i>, max(<i>s,sa,sb</i>))
+/<i>	s</i>
+<i>%</i>	so that dividend = divisor*quotient + remainder; remainder has sign of dividend
+^	min(<i>sa</i>×|<i>b</i>|, max(<i>s,sa</i>))
+v	max(<i>s,sa</i>)</pre> </dd>
+</dl> <h2>EXAMPLES</h2>
+<p>Print the first ten values of <i>n</i>!</p>
+<dl> 
+ 
+<dd> <pre>[la1+dsa*pla10&gt;y]sy
+0sa1
+lyx
+    </pre> </dd>
+</dl> <h2>SOURCE</h2>
+<p><b>/src/cmd/dc.c</b></p> <h2>SEE ALSO</h2>
+<p><i><a href="/docs/linux/man/1-bc/">bc</a></i>(1), <i>hoc</i>(1)</p> <h2>DIAGNOSTICS</h2>
+<p><i>x</i> where <i>x</i> is an octal number: an internal error. <br/> `Out of headers' for too many numbers being kept around. <br/> `Nesting depth' for too many levels of nested execution.</p> <h2>BUGS</h2>
+<p>When the input base exceeds 16, there is no notation for digits greater than <b>F</b>.</p>
+<p>Past its time.</p>

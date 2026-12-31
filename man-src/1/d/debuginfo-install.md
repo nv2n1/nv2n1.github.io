@@ -5,38 +5,27 @@ name: "debuginfo-install"
 section: "1"
 letter: "d"
 url: "/docs/linux/man/1-debuginfo-install/"
-description: "debuginfo-install – install debuginfo packages and their dependencies"
+description: "debuginfo-install – redirecting to DNF debuginfo-install Plugin"
 ---
 
-<p> debuginfo-install &#8211; install debuginfo packages and their dependencies</p>
-<h2>SYNOPSIS</h2>
-<p> <code>debuginfo-install</code> package</p>
-<h2>DESCRIPTION</h2>
-<p> <code>debuginfo-install</code> is a program which installs the RPMs needed to debug the specified package. The package argument can be a wildcard, but will only match installed packages. <code>debuginfo-install</code> will then enable any debuginfo repositories, and install the relevant debuginfo rpm. </p>
-<h2>EXAMPLES</h2>
-<dl>
-<dt>Download and install all the RPMs needed to debug the kernel RPM:</dt>
-<dd> <code>debuginfo-install</code> kernel</dd></dl>
-<h2>WARNING MESSAGES</h2>
-<dl>
-<dt>Could not find debuginfo for:</dt>
-<dd> You may sometimes see warning messages about certain packages not being found if you run debuginfo-install for a wildcard or glob. Debuginfo packages are not necessary for &quot;noarch&quot; RPMs; these will generate a warning message. Additionally, On 64-bit systems, no multilib debuginfo packages are published, so if you have 32-bit packages installed, these will also generate warning messages.</dd></dl>
-<h2>FILES</h2>
-<p> As debuginfo-install uses YUM libraries for retrieving all the information, it relies on YUM configuration for its default values like which repositories to use. Consult YUM documentation for details: </p>
-<pre>
-/etc/yum.conf
-/etc/yum/repos.d/
-/var/cache/yum/
-</pre>
-<h2>SEE ALSO</h2>
-<pre>
-<i>yum.conf (5)</i>
-<a rel="nofollow" href="http://yum-utils.baseurl.org/">http://yum-utils.baseurl.org/</a>
-<a rel="nofollow" href="http://yum.baseurl.org/">http://yum.baseurl.org/</a>
-</pre>
-<h2>AUTHORS</h2>
-<pre>
-See the Authors file included with this program.
-</pre>
-<h2>BUGS</h2>
-<p> There are of course no bugs, but should you find any, you should first consult the FAQ section on <a rel="nofollow" href="http://yum.baseurl.org/wiki/Faq">http://yum.baseurl.org/wiki/Faq</a> and if unsuccessful in finding a resolution contact the mailing list: yum-devel [at] lists.baseurl.org. To file a bug use <a rel="nofollow" href="http://bugzilla.redhat.com">http://bugzilla.redhat.com</a> for Fedora/RHEL/Centos related bugs and <a rel="nofollow" href="http://yum.baseurl.org/report">http://yum.baseurl.org/report</a> for all other bugs. </p>
+<p>debuginfo-install – redirecting to DNF debuginfo-install Plugin</p>
+<p>Install the associated debuginfo packages for a given package specification.</p> <h2>SYNOPSIS</h2>
+<pre><code>dnf debuginfo-install &lt;pkg-spec&gt;...</code></pre><h2>ARGUMENTS</h2> <dl> 
+<dt><b><b>&lt;pkg-spec&gt;</b></b></dt> 
+<dd>The package to install the associated debuginfo package for.</dd>
+</dl><h2>OPTIONS</h2>
+<p>All general DNF options are accepted, see <i>Options</i> in <b><a href="/docs/linux/man/8-dnf/">dnf</a>(8)</b> for details.</p> <h2>CONFIGURATION</h2>
+<p><b>/etc/dnf/plugins/debuginfo-install.conf</b></p>
+<p>The minimal content of conf file should contain <b>main</b> sections with <b>enabled</b> and <b>autoupdate</b> parameter.</p> <dl> 
+<dt><b><b>autoupdate</b></b></dt> 
+<dd>A boolean option which controls updates of debuginfo packages. If options is enabled and there are debuginfo packages installed it automatically enables all configured debuginfo repositories. (Disabled by default.)</dd>
+</dl><h2>EXAMPLES</h2> <dl> 
+<dt><b><b>dnf debuginfo-install foobar</b></b></dt> 
+<dd>Install the debuginfo packages for the foobar package.</dd> 
+<dt><b><b>dnf upgrade --enablerepo=*-debuginfo &lt;package-name&gt;-debuginfo</b></b></dt> 
+<dd>Upgrade debuginfo package of a &lt;package-name&gt;.</dd> 
+<dt><b><b>dnf upgrade --enablerepo=*-debuginfo &quot;*-debuginfo&quot;</b></b></dt> 
+<dd>Upgrade all debuginfo packages.</dd>
+</dl><h2>Author</h2>
+<p>See AUTHORS in your Core DNF Plugins distribution</p> <h2>Copyright</h2>
+<p>2014, Red Hat, Licensed under GPLv2+</p>

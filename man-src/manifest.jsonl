@@ -63,8 +63,8 @@
 {"id": 290932, "section": "1", "name": "cds", "url": "/docs/linux/man/1-cds/", "title": "cds(1)", "description": "CDS – Example of Credit-Default Swap pricing"}
 {"id": 290933, "section": "1", "name": "cmcenroll", "url": "/docs/linux/man/1-cmcenroll/", "title": "cmcenroll(1)", "description": "CMCEnroll – Used to sign a certificate request with an agent's certificate."}
 {"id": 290934, "section": "1", "name": "callablebonds", "url": "/docs/linux/man/1-callablebonds/", "title": "callablebonds(1)", "description": "CallableBonds – Example of callable-bond pricing"}
-{"id": 290935, "section": "1", "name": "cartconvert", "url": "/docs/linux/man/1-cartconvert/", "title": "cartconvert(1)", "description": "CartConvert — convert geodetic coordinates to geocentric or local cartesian"}
-{"id": 290936, "section": "1", "name": "conicproj", "url": "/docs/linux/man/1-conicproj/", "title": "conicproj(1)", "description": "ConicProj — perform conic projections"}
+{"id": 290935, "section": "1", "name": "cartconvert", "url": "/docs/linux/man/1-cartconvert/", "title": "cartconvert(1)", "description": "CartConvert – convert geodetic coordinates to geocentric or local cartesian"}
+{"id": 290936, "section": "1", "name": "conicproj", "url": "/docs/linux/man/1-conicproj/", "title": "conicproj(1)", "description": "ConicProj – perform conic projections"}
 {"id": 290937, "section": "1", "name": "convertiblebonds", "url": "/docs/linux/man/1-convertiblebonds/", "title": "convertiblebonds(1)", "description": "ConvertibleBonds – Example of using QuantLib to value convertible bonds"}
 {"id": 290938, "section": "1", "name": "drawexe", "url": "/docs/linux/man/1-drawexe/", "title": "drawexe(1)", "description": "DRAWEXE – OpenCASCADE test harness"}
 {"id": 290940, "section": "1", "name": "discretehedging", "url": "/docs/linux/man/1-discretehedging/", "title": "discretehedging(1)", "description": "DiscreteHedging – Example of using QuantLib"}
@@ -1146,7 +1146,7 @@
 {"id": 292153, "section": "1", "name": "ccmake3", "url": "/docs/linux/man/1-ccmake3/", "title": "ccmake3(1)", "description": "ccmake – CMake Curses Dialog Command-Line Reference"}
 {"id": 292154, "section": "1", "name": "ccmakedep", "url": "/docs/linux/man/1-ccmakedep/", "title": "ccmakedep(1)", "description": "ccmakedep – create dependencies in makefiles using a C compiler"}
 {"id": 292155, "section": "1", "name": "ccomps", "url": "/docs/linux/man/1-ccomps/", "title": "ccomps(1)", "description": "ccomps – connected components filter for graphs"}
-{"id": 292156, "section": "1", "name": "ccon", "url": "/docs/linux/man/1-ccon/", "title": "ccon(1)", "description": "cssh, crsh, ctel, ccon – Cluster administration tool"}
+{"id": 292156, "section": "1", "name": "ccon", "url": "/docs/linux/man/1-ccon/", "title": "ccon(1)", "description": "ccon – Cluster administration tool"}
 {"id": 292157, "section": "1", "name": "ccrewrite", "url": "/docs/linux/man/1-ccrewrite/", "title": "ccrewrite(1)", "description": "ccrewrite – Rewrite CLR assemblies for runtime code contract verification."}
 {"id": 292158, "section": "1", "name": "ccrypt", "url": "/docs/linux/man/1-ccrypt/", "title": "ccrypt(1)", "description": "ccrypt – encrypt and decrypt files and streams"}
 {"id": 292159, "section": "1", "name": "ccze-cssdump", "url": "/docs/linux/man/1-ccze-cssdump/", "title": "ccze-cssdump(1)", "description": "ccze-cssdump – Dump CCZE color setup into CSS format"}
@@ -1163,7 +1163,7 @@
 {"id": 292170, "section": "1", "name": "cd", "url": "/docs/linux/man/1-cd/", "title": "cd(1)", "description": "cd – change the working directory"}
 {"id": 292171, "section": "1", "name": "cdargs", "url": "/docs/linux/man/1-cdargs/", "title": "cdargs(1)", "description": "cdargs – bookmarks and browser for cd shell built-in"}
 {"id": 292172, "section": "1", "name": "cdb", "url": "/docs/linux/man/1-cdb/", "title": "cdb(1)", "description": "cdb – Constant DataBase manipulation tool"}
-{"id": 292173, "section": "1", "name": "cdda2ogg", "url": "/docs/linux/man/1-cdda2ogg/", "title": "cdda2ogg(1)", "description": "cdda2ogg — extract audio CD audio tracks and encode them"}
+{"id": 292173, "section": "1", "name": "cdda2ogg", "url": "/docs/linux/man/1-cdda2ogg/", "title": "cdda2ogg(1)", "description": "cdda2ogg, cdda2mp3 – extract audio CD audio tracks and encode them"}
 {"id": 292174, "section": "1", "name": "cddb-tool", "url": "/docs/linux/man/1-cddb-tool/", "title": "cddb-tool(1)", "description": "cddb-tool – Get CDDB information"}
 {"id": 292175, "section": "1", "name": "cdeftutorial", "url": "/docs/linux/man/1-cdeftutorial/", "title": "cdeftutorial(1)", "description": "cdeftutorial – Alex van den Bogaerdt's CDEF tutorial"}
 {"id": 292176, "section": "1", "name": "cdiff", "url": "/docs/linux/man/1-cdiff/", "title": "cdiff(1)", "description": "cdiff – a wrapper tool for colordiff"}
@@ -1175,7 +1175,7 @@
 {"id": 292182, "section": "1", "name": "cdrdao", "url": "/docs/linux/man/1-cdrdao/", "title": "cdrdao(1)", "description": "cdrdao – reads and writes CDs in disc-at-once mode"}
 {"id": 292183, "section": "1", "name": "cdrskin", "url": "/docs/linux/man/1-cdrskin/", "title": "cdrskin(1)", "description": "cdrskin – burns preformatted data to CD, DVD, and BD via libburn."}
 {"id": 292184, "section": "1", "name": "cdrwtool", "url": "/docs/linux/man/1-cdrwtool/", "title": "cdrwtool(1)", "description": "cdrwtool – perform various actions on a CD-R, CD-RW, and DVD-R"}
-{"id": 292185, "section": "1", "name": "cdxa2mpeg", "url": "/docs/linux/man/1-cdxa2mpeg/", "title": "cdxa2mpeg(1)", "description": "cdxa2mpeg – manual page for cdxa2mpeg 0.7.24"}
+{"id": 292185, "section": "1", "name": "cdxa2mpeg", "url": "/docs/linux/man/1-cdxa2mpeg/", "title": "cdxa2mpeg(1)", "description": "cdxa2mpeg – Simple tool for converting RIFF CDXA file to plain mpeg"}
 {"id": 292186, "section": "1", "name": "cef5conv", "url": "/docs/linux/man/1-cef5conv/", "title": "cef5conv(1)", "description": "cef5conv – convert a TeX document in Big 5 encoding containing CEF macros into `preprocessed' form."}
 {"id": 292187, "section": "1", "name": "cef5latex", "url": "/docs/linux/man/1-cef5latex/", "title": "cef5latex(1)", "description": "bg5latex – Use LaTeX directly on a Big5 encoded .tex file bg5pdflatex – Use pdfLaTeX directly on a Big5 encoded .tex file bg5+latex – Use LaTeX directly on a Big5+ encoded .tex file bg5+pdflatex – ..."}
 {"id": 292188, "section": "1", "name": "cef5pdflatex", "url": "/docs/linux/man/1-cef5pdflatex/", "title": "cef5pdflatex(1)", "description": "bg5latex – Use LaTeX directly on a Big5 encoded .tex file bg5pdflatex – Use pdfLaTeX directly on a Big5 encoded .tex file bg5+latex – Use LaTeX directly on a Big5+ encoded .tex file bg5+pdflatex – ..."}
@@ -1202,7 +1202,7 @@
 {"id": 292209, "section": "1", "name": "cervisia", "url": "/docs/linux/man/1-cervisia/", "title": "cervisia(1)", "description": "Cervisia – Graphical CVS frontend"}
 {"id": 292210, "section": "1", "name": "cfftot1", "url": "/docs/linux/man/1-cfftot1/", "title": "cfftot1(1)", "description": "cfftot1 – convert PostScript font from CFF to Type 1"}
 {"id": 292211, "section": "1", "name": "cfgmaint", "url": "/docs/linux/man/1-cfgmaint/", "title": "cfgmaint(1)", "description": ""}
-{"id": 292212, "section": "1", "name": "cfgmaker", "url": "/docs/linux/man/1-cfgmaker/", "title": "cfgmaker(1)", "description": "cfgmaker – Creates mrtg.cfg files (for mrtg-2.17.4)"}
+{"id": 292212, "section": "1", "name": "cfgmaker", "url": "/docs/linux/man/1-cfgmaker/", "title": "cfgmaker(1)", "description": "cfgmaker – Creates mrtg.cfg files (for mrtg-2.17.10)"}
 {"id": 292213, "section": "1", "name": "cftp", "url": "/docs/linux/man/1-cftp/", "title": "cftp(1)", "description": "cftp – Conch command-line SFTP client"}
 {"id": 292214, "section": "1", "name": "cfv", "url": "/docs/linux/man/1-cfv/", "title": "cfv(1)", "description": "cfv – Verify file consistency with .sfv, .csv, .crc, .md5, md5sum, sha1sum, .torrent, par, or par2 files"}
 {"id": 292215, "section": "1", "name": "cg_annotate", "url": "/docs/linux/man/1-cg_annotate/", "title": "cg_annotate(1)", "description": "cg_annotate – post-processing tool for Cachegrind"}
@@ -1247,7 +1247,7 @@
 {"id": 292254, "section": "1", "name": "checkdigits-pl", "url": "/docs/linux/man/1-checkdigits-pl/", "title": "checkdigits-pl(1)", "description": ""}
 {"id": 292255, "section": "1", "name": "checkisomd5", "url": "/docs/linux/man/1-checkisomd5/", "title": "checkisomd5(1)", "description": "checkisomd5 — check an MD5 checksum implanted by implantisomd5"}
 {"id": 292256, "section": "1", "name": "checkmk", "url": "/docs/linux/man/1-checkmk/", "title": "checkmk(1)", "description": "checkmk – Awk script for generating C unit tests for use with the Check unit testing framework."}
-{"id": 292257, "section": "1", "name": "checkpto", "url": "/docs/linux/man/1-checkpto/", "title": "checkpto(1)", "description": "checkpto – Helper program for Hugin's Makefile assistant"}
+{"id": 292257, "section": "1", "name": "checkpto", "url": "/docs/linux/man/1-checkpto/", "title": "checkpto(1)", "description": "checkpto – Helper program for Hugin's assistant"}
 {"id": 292258, "section": "1", "name": "cheese", "url": "/docs/linux/man/1-cheese/", "title": "cheese(1)", "description": "cheese – tool to take pictures and videos from your webcam"}
 {"id": 292259, "section": "1", "name": "chem", "url": "/docs/linux/man/1-chem/", "title": "chem(1)", "description": "chem – embed chemical structure diagrams in groff documents"}
 {"id": 292260, "section": "1", "name": "chemtool", "url": "/docs/linux/man/1-chemtool/", "title": "chemtool(1)", "description": "chemtool – chemical structures editor"}
@@ -1258,7 +1258,7 @@
 {"id": 292265, "section": "1", "name": "chicken-bug", "url": "/docs/linux/man/1-chicken-bug/", "title": "chicken-bug(1)", "description": "chicken-bug – generates a bug report from user input"}
 {"id": 292266, "section": "1", "name": "chicken-install", "url": "/docs/linux/man/1-chicken-install/", "title": "chicken-install(1)", "description": "chicken-install – download and install extension libraries for CHICKEN Scheme"}
 {"id": 292267, "section": "1", "name": "chicken-profile", "url": "/docs/linux/man/1-chicken-profile/", "title": "chicken-profile(1)", "description": "chicken-profile – generate a report from profile-information"}
-{"id": 292268, "section": "1", "name": "chicken-status", "url": "/docs/linux/man/1-chicken-status/", "title": "chicken-status(1)", "description": "chicken-status – list installed extension libraries"}
+{"id": 292268, "section": "1", "name": "chicken-status", "url": "/docs/linux/man/1-chicken-status/", "title": "chicken-status(1)", "description": "chicken-status – list information about installed libraries"}
 {"id": 292269, "section": "1", "name": "chicken-uninstall", "url": "/docs/linux/man/1-chicken-uninstall/", "title": "chicken-uninstall(1)", "description": "chicken-uninstall – uninstall extension library"}
 {"id": 292270, "section": "1", "name": "chicken", "url": "/docs/linux/man/1-chicken/", "title": "chicken(1)", "description": "chicken – A Scheme-to-C translator"}
 {"id": 292271, "section": "1", "name": "chkdvifont", "url": "/docs/linux/man/1-chkdvifont/", "title": "chkdvifont(1)", "description": "chkdvifont – CHecK DVI/tfm/font file and tell informations of FONTs"}
@@ -1267,7 +1267,7 @@
 {"id": 292274, "section": "1", "name": "chktex", "url": "/docs/linux/man/1-chktex/", "title": "chktex(1)", "description": "chktex – finds typographic errors in LaTeX."}
 {"id": 292275, "section": "1", "name": "chktrust", "url": "/docs/linux/man/1-chktrust/", "title": "chktrust(1)", "description": "chktrust – Check the trust of a PE binary."}
 {"id": 292276, "section": "1", "name": "chkweb", "url": "/docs/linux/man/1-chkweb/", "title": "chkweb(1)", "description": "chkweb – runs the LaTeX parts of a CWEB file through chktex"}
-{"id": 292277, "section": "1", "name": "chmoddic", "url": "/docs/linux/man/1-chmoddic/", "title": "chmoddic(1)", "description": ""}
+{"id": 292277, "section": "1", "name": "chmoddic", "url": "/docs/linux/man/1-chmoddic/", "title": "chmoddic(1)", "description": "chmoddic – change access rights for a directory"}
 {"id": 292278, "section": "1", "name": "choom", "url": "/docs/linux/man/1-choom/", "title": "choom(1)", "description": "choom – display or adjust OOM-killer score"}
 {"id": 292279, "section": "1", "name": "chromium-browser", "url": "/docs/linux/man/1-chromium-browser/", "title": "chromium-browser(1)", "description": "chromium-browser – the web browser from Google"}
 {"id": 292280, "section": "1", "name": "chronic", "url": "/docs/linux/man/1-chronic/", "title": "chronic(1)", "description": "chronic – runs a command quietly unless it fails"}
@@ -1312,13 +1312,13 @@
 {"id": 292319, "section": "1", "name": "cjdns-traceroute", "url": "/docs/linux/man/1-cjdns-traceroute/", "title": "cjdns-traceroute(1)", "description": "cjdns-traceroute — trace cjdns packet routing"}
 {"id": 292320, "section": "1", "name": "cjdnslog", "url": "/docs/linux/man/1-cjdnslog/", "title": "cjdnslog(1)", "description": "cjdnslog — display cjdroute log messages"}
 {"id": 292321, "section": "1", "name": "cjdroute", "url": "/docs/linux/man/1-cjdroute/", "title": "cjdroute(1)", "description": "cjdroute — Cjdns packet switch"}
-{"id": 292322, "section": "1", "name": "cjklatex", "url": "/docs/linux/man/1-cjklatex/", "title": "cjklatex(1)", "description": "bg5latex – Use LaTeX directly on a Big5 encoded .tex file bg5pdflatex – Use pdfLaTeX directly on a Big5 encoded .tex file bg5+latex – Use LaTeX directly on a Big5+ encoded .tex file bg5+pdflatex – ..."}
+{"id": 292322, "section": "1", "name": "cjklatex", "url": "/docs/linux/man/1-cjklatex/", "title": "cjklatex(1)", "description": "bg5latex – Use LaTeX directly on a Big5 encoded .tex file bg5pdflatex – Use pdfLaTeX directly on a Big5 encoded .tex file bg5+latex - Use LaTeX directly on a Big5+ encoded .tex file bg5+pdflatex - Use pdfLaTeX..."}
 {"id": 292323, "section": "1", "name": "cjpeg", "url": "/docs/linux/man/1-cjpeg/", "title": "cjpeg(1)", "description": "cjpeg – compress an image file to a JPEG file"}
 {"id": 292324, "section": "1", "name": "ckbcomp", "url": "/docs/linux/man/1-ckbcomp/", "title": "ckbcomp(1)", "description": "ckbcomp – compile a XKB keyboard description to a keymap suitable for loadkeys or kbdcontrol"}
 {"id": 292325, "section": "1", "name": "ckeygen", "url": "/docs/linux/man/1-ckeygen/", "title": "ckeygen(1)", "description": "ckeygen – manipulate public/private keys"}
 {"id": 292326, "section": "1", "name": "cksum", "url": "/docs/linux/man/1-cksum/", "title": "cksum(1)", "description": "cksum – compute and verify file checksums"}
 {"id": 292327, "section": "1", "name": "cl-dump", "url": "/docs/linux/man/1-cl-dump/", "title": "cl-dump(1)", "description": "cl-dump – Dump and decode Directory Server replication change log"}
-{"id": 292328, "section": "1", "name": "cl_status", "url": "/docs/linux/man/1-cl_status/", "title": "cl_status(1)", "description": "cl_status – Check Status of the High-Availability Linux (Linux-HA) Subsystem"}
+{"id": 292328, "section": "1", "name": "cl_status", "url": "/docs/linux/man/1-cl_status/", "title": "cl_status(1)", "description": "cl_status – Check status of the High-Availability Linux (Linux-HA) subsystem"}
 {"id": 292329, "section": "1", "name": "clambc", "url": "/docs/linux/man/1-clambc/", "title": "clambc(1)", "description": "clambc – Bytecode Analysis and Testing Tool"}
 {"id": 292330, "section": "1", "name": "clamconf", "url": "/docs/linux/man/1-clamconf/", "title": "clamconf(1)", "description": "clamconf – Clam AntiVirus configuration utility"}
 {"id": 292331, "section": "1", "name": "clamdscan", "url": "/docs/linux/man/1-clamdscan/", "title": "clamdscan(1)", "description": "clamdscan – scan files and directories for viruses using Clam AntiVirus Daemon"}
@@ -1351,12 +1351,12 @@
 {"id": 292358, "section": "1", "name": "cli", "url": "/docs/linux/man/1-cli/", "title": "cli(1)", "description": "mono – Mono's ECMA-CLI native code generator (Just-in-Time and Ahead-of-Time)"}
 {"id": 292359, "section": "1", "name": "clide", "url": "/docs/linux/man/1-clide/", "title": "clide(1)", "description": "clide – color and style highlighting program for text"}
 {"id": 292360, "section": "1", "name": "clint", "url": "/docs/linux/man/1-clint/", "title": "clint(1)", "description": "clint – Clint Documentation"}
-{"id": 292361, "section": "1", "name": "clipaccumulate", "url": "/docs/linux/man/1-clipaccumulate/", "title": "clipaccumulate(1)", "description": ""}
-{"id": 292362, "section": "1", "name": "clipbrowse", "url": "/docs/linux/man/1-clipbrowse/", "title": "clipbrowse(1)", "description": ""}
-{"id": 292363, "section": "1", "name": "clipedit", "url": "/docs/linux/man/1-clipedit/", "title": "clipedit(1)", "description": ""}
-{"id": 292364, "section": "1", "name": "clipfilter", "url": "/docs/linux/man/1-clipfilter/", "title": "clipfilter(1)", "description": ""}
+{"id": 292361, "section": "1", "name": "clipaccumulate", "url": "/docs/linux/man/1-clipaccumulate/", "title": "clipaccumulate(1)", "description": "clipaccumulate – Make a bunch of little clipboards into one big one."}
+{"id": 292362, "section": "1", "name": "clipbrowse", "url": "/docs/linux/man/1-clipbrowse/", "title": "clipbrowse(1)", "description": "clipbrowse – Load a URL from the clipboard into your browser."}
+{"id": 292363, "section": "1", "name": "clipedit", "url": "/docs/linux/man/1-clipedit/", "title": "clipedit(1)", "description": "clipedit – Edit clipboard contents in one swoop."}
+{"id": 292364, "section": "1", "name": "clipfilter", "url": "/docs/linux/man/1-clipfilter/", "title": "clipfilter(1)", "description": "clipfilter – Run various conversions for your clipboard data."}
 {"id": 292365, "section": "1", "name": "clipit", "url": "/docs/linux/man/1-clipit/", "title": "clipit(1)", "description": "ClipIt – Lightweight GTK+ Clipboard Manager"}
-{"id": 292366, "section": "1", "name": "clipjoin", "url": "/docs/linux/man/1-clipjoin/", "title": "clipjoin(1)", "description": ""}
+{"id": 292366, "section": "1", "name": "clipjoin", "url": "/docs/linux/man/1-clipjoin/", "title": "clipjoin(1)", "description": "clipjoin – Remove superfluous spaces from the clipboard."}
 {"id": 292367, "section": "1", "name": "clisp", "url": "/docs/linux/man/1-clisp/", "title": "clisp(1)", "description": "clisp – ANSI Common Lisp compiler, interpreter and debugger."}
 {"id": 292368, "section": "1", "name": "cloc", "url": "/docs/linux/man/1-cloc/", "title": "cloc(1)", "description": "cloc – Count, and compute differences of, lines of source code and comments."}
 {"id": 292369, "section": "1", "name": "clogin", "url": "/docs/linux/man/1-clogin/", "title": "clogin(1)", "description": "clogin – Cisco login script"}
@@ -1545,7 +1545,7 @@
 {"id": 292552, "section": "1", "name": "convert-im6-q16", "url": "/docs/linux/man/1-convert-im6-q16/", "title": "convert-im6-q16(1)", "description": "convert – convert between image formats as well as resize an image, blur, crop, despeckle, dither, draw on, flip, join, re-sample, and much more."}
 {"id": 292553, "section": "1", "name": "convert-ly", "url": "/docs/linux/man/1-convert-ly/", "title": "convert-ly(1)", "description": "convert-ly – manual page for convert-ly 2.12.2"}
 {"id": 292554, "section": "1", "name": "convert", "url": "/docs/linux/man/1-convert/", "title": "convert(1)", "description": "convert – convert between image formats as well as resize an image, blur, crop, despeckle, dither, draw on, flip, join, re-sample, and much more."}
-{"id": 292555, "section": "1", "name": "convertgls2bib", "url": "/docs/linux/man/1-convertgls2bib/", "title": "convertgls2bib(1)", "description": ""}
+{"id": 292555, "section": "1", "name": "convertgls2bib", "url": "/docs/linux/man/1-convertgls2bib/", "title": "convertgls2bib(1)", "description": "convertgls2bib – Converts a .tex file containing glossary definitions using commands like \"\\newglossaryentry\" and \"\\newacronym\" to a .bib file in the format required for bib2gls."}
 {"id": 292556, "section": "1", "name": "convertior", "url": "/docs/linux/man/1-convertior/", "title": "convertior(1)", "description": "convertior – Utility for creating a new IOR from existing. changing the hostname of an existing stringified IOR"}
 {"id": 292557, "section": "1", "name": "convertxls2csv", "url": "/docs/linux/man/1-convertxls2csv/", "title": "convertxls2csv(1)", "description": ""}
 {"id": 292558, "section": "1", "name": "convfont", "url": "/docs/linux/man/1-convfont/", "title": "convfont(1)", "description": "convfont – convert font files for svgalib"}
@@ -1555,7 +1555,7 @@
 {"id": 292562, "section": "1", "name": "copydatabase", "url": "/docs/linux/man/1-copydatabase/", "title": "copydatabase(1)", "description": "copydatabase – Perform a document-by-document copy of one or more Xapian databases"}
 {"id": 292563, "section": "1", "name": "coredumpctl", "url": "/docs/linux/man/1-coredumpctl/", "title": "coredumpctl(1)", "description": "coredumpctl – Retrieve and process saved core dumps and metadata"}
 {"id": 292564, "section": "1", "name": "corelist", "url": "/docs/linux/man/1-corelist/", "title": "corelist(1)", "description": "corelist – a commandline frontend to Module::CoreList"}
-{"id": 292565, "section": "1", "name": "cover", "url": "/docs/linux/man/1-cover/", "title": "cover(1)", "description": ""}
+{"id": 292565, "section": "1", "name": "cover", "url": "/docs/linux/man/1-cover/", "title": "cover(1)", "description": "cover – report coverage statistics"}
 {"id": 292566, "section": "1", "name": "coverpg", "url": "/docs/linux/man/1-coverpg/", "title": "coverpg(1)", "description": "make.coverpg – create a fax coverpg on stdout"}
 {"id": 292567, "section": "1", "name": "cowsay", "url": "/docs/linux/man/1-cowsay/", "title": "cowsay(1)", "description": "cowsay/cowthink – configurable speaking/thinking cow (and a bit more)"}
 {"id": 292568, "section": "1", "name": "cpack", "url": "/docs/linux/man/1-cpack/", "title": "cpack(1)", "description": "cpack – CPack Command-Line Reference"}
@@ -1566,8 +1566,8 @@
 {"id": 292573, "section": "1", "name": "cpan5-26-x86_64-linux-gnu", "url": "/docs/linux/man/1-cpan5-26-x86_64-linux-gnu/", "title": "cpan5-26-x86_64-linux-gnu(1)", "description": ""}
 {"id": 292574, "section": "1", "name": "cpan5-30-x86_64-linux-gnu", "url": "/docs/linux/man/1-cpan5-30-x86_64-linux-gnu/", "title": "cpan5-30-x86_64-linux-gnu(1)", "description": "cpan – easily interact with CPAN from the command line"}
 {"id": 292575, "section": "1", "name": "cpan5-34-x86_64-linux-gnu", "url": "/docs/linux/man/1-cpan5-34-x86_64-linux-gnu/", "title": "cpan5-34-x86_64-linux-gnu(1)", "description": "cpan – easily interact with CPAN from the command line"}
-{"id": 292576, "section": "1", "name": "cpancover", "url": "/docs/linux/man/1-cpancover/", "title": "cpancover(1)", "description": ""}
-{"id": 292577, "section": "1", "name": "cpanel_json_xs", "url": "/docs/linux/man/1-cpanel_json_xs/", "title": "cpanel_json_xs(1)", "description": ""}
+{"id": 292576, "section": "1", "name": "cpancover", "url": "/docs/linux/man/1-cpancover/", "title": "cpancover(1)", "description": "cpancover – report coverage statistics on CPAN modules"}
+{"id": 292577, "section": "1", "name": "cpanel_json_xs", "url": "/docs/linux/man/1-cpanel_json_xs/", "title": "cpanel_json_xs(1)", "description": "cpanel_json_xs – Cpanel::JSON::XS commandline utility"}
 {"id": 292578, "section": "1", "name": "cpanm", "url": "/docs/linux/man/1-cpanm/", "title": "cpanm(1)", "description": "cpanm – get, unpack build and install modules from CPAN"}
 {"id": 292579, "section": "1", "name": "cpanp", "url": "/docs/linux/man/1-cpanp/", "title": "cpanp(1)", "description": "cpanp – The CPANPLUS launcher"}
 {"id": 292580, "section": "1", "name": "cpansign", "url": "/docs/linux/man/1-cpansign/", "title": "cpansign(1)", "description": ""}
@@ -1599,10 +1599,10 @@
 {"id": 292606, "section": "1", "name": "cpufreq-info", "url": "/docs/linux/man/1-cpufreq-info/", "title": "cpufreq-info(1)", "description": "cpufreq-info – Utility to retrieve cpufreq kernel information"}
 {"id": 292607, "section": "1", "name": "cpufreq-set", "url": "/docs/linux/man/1-cpufreq-set/", "title": "cpufreq-set(1)", "description": "cpufreq-set – A small tool which allows a user to modify cpufreq settings."}
 {"id": 292608, "section": "1", "name": "cpuid", "url": "/docs/linux/man/1-cpuid/", "title": "cpuid(1)", "description": "cpuid – Dump CPUID information for each CPU"}
-{"id": 292609, "section": "1", "name": "cpupower-frequency-info", "url": "/docs/linux/man/1-cpupower-frequency-info/", "title": "cpupower-frequency-info(1)", "description": "cpupower frequency-info – Utility to retrieve cpufreq kernel information"}
-{"id": 292610, "section": "1", "name": "cpupower-frequency-set", "url": "/docs/linux/man/1-cpupower-frequency-set/", "title": "cpupower-frequency-set(1)", "description": "cpupower frequency-set – A small tool which allows to modify cpufreq settings."}
-{"id": 292611, "section": "1", "name": "cpupower-idle-info", "url": "/docs/linux/man/1-cpupower-idle-info/", "title": "cpupower-idle-info(1)", "description": "cpupower idle-info – Utility to retrieve cpu idle kernel information"}
-{"id": 292612, "section": "1", "name": "cpupower-idle-set", "url": "/docs/linux/man/1-cpupower-idle-set/", "title": "cpupower-idle-set(1)", "description": "cpupower idle-set – Utility to set cpu idle state specific kernel options"}
+{"id": 292609, "section": "1", "name": "cpupower-frequency-info", "url": "/docs/linux/man/1-cpupower-frequency-info/", "title": "cpupower-frequency-info(1)", "description": "cpupower-frequency-info – Utility to retrieve cpufreq kernel information"}
+{"id": 292610, "section": "1", "name": "cpupower-frequency-set", "url": "/docs/linux/man/1-cpupower-frequency-set/", "title": "cpupower-frequency-set(1)", "description": "cpupower-frequency-set – A small tool which allows to modify cpufreq settings."}
+{"id": 292611, "section": "1", "name": "cpupower-idle-info", "url": "/docs/linux/man/1-cpupower-idle-info/", "title": "cpupower-idle-info(1)", "description": "cpupower-idle-info – Utility to retrieve cpu idle kernel information"}
+{"id": 292612, "section": "1", "name": "cpupower-idle-set", "url": "/docs/linux/man/1-cpupower-idle-set/", "title": "cpupower-idle-set(1)", "description": "cpupower-idle-set – Utility to set cpu idle state specific kernel options"}
 {"id": 292613, "section": "1", "name": "cpupower-info", "url": "/docs/linux/man/1-cpupower-info/", "title": "cpupower-info(1)", "description": "cpupower-info – Shows processor power related kernel or hardware configurations"}
 {"id": 292614, "section": "1", "name": "cpupower-monitor", "url": "/docs/linux/man/1-cpupower-monitor/", "title": "cpupower-monitor(1)", "description": "cpupower-monitor – Report processor frequency and idle statistics"}
 {"id": 292615, "section": "1", "name": "cpupower-set", "url": "/docs/linux/man/1-cpupower-set/", "title": "cpupower-set(1)", "description": "cpupower-set – Set processor power related kernel or hardware configurations"}
@@ -1643,13 +1643,13 @@
 {"id": 292650, "section": "1", "name": "cross-strip", "url": "/docs/linux/man/1-cross-strip/", "title": "cross-strip(1)", "description": "strip – Discard symbols from object files."}
 {"id": 292651, "section": "1", "name": "cross-windmc", "url": "/docs/linux/man/1-cross-windmc/", "title": "cross-windmc(1)", "description": "windmc – generates Windows message resources."}
 {"id": 292652, "section": "1", "name": "cross-windres", "url": "/docs/linux/man/1-cross-windres/", "title": "cross-windres(1)", "description": "windres – manipulate Windows resources."}
-{"id": 292653, "section": "1", "name": "crsh", "url": "/docs/linux/man/1-crsh/", "title": "crsh(1)", "description": "cssh, crsh, ctel, ccon – Cluster administration tool"}
+{"id": 292653, "section": "1", "name": "crsh", "url": "/docs/linux/man/1-crsh/", "title": "crsh(1)", "description": "crsh – Cluster administration tool"}
 {"id": 292654, "section": "1", "name": "crtest", "url": "/docs/linux/man/1-crtest/", "title": "crtest(1)", "description": "crtest – test cases for QDBM Curia"}
 {"id": 292655, "section": "1", "name": "crtsv", "url": "/docs/linux/man/1-crtsv/", "title": "crtsv(1)", "description": "crtsv – mutual converter between TSV and QDBM Curia database"}
 {"id": 292656, "section": "1", "name": "crudini", "url": "/docs/linux/man/1-crudini/", "title": "crudini(1)", "description": "crudini – manipulate ini files"}
 {"id": 292657, "section": "1", "name": "cryptdir", "url": "/docs/linux/man/1-cryptdir/", "title": "cryptdir(1)", "description": "cryptdir – encrypt/decrypt all files in a directory"}
 {"id": 292658, "section": "1", "name": "cryptoflex-tool", "url": "/docs/linux/man/1-cryptoflex-tool/", "title": "cryptoflex-tool(1)", "description": "cryptoflex-tool – utility for manipulating Schlumberger Cryptoflex data structures"}
-{"id": 292659, "section": "1", "name": "cs2cs", "url": "/docs/linux/man/1-cs2cs/", "title": "cs2cs(1)", "description": "cs2cs – cartographic coordinate system filter"}
+{"id": 292659, "section": "1", "name": "cs2cs", "url": "/docs/linux/man/1-cs2cs/", "title": "cs2cs(1)", "description": "cs2cs – Cartographic coordinate system filter"}
 {"id": 292660, "section": "1", "name": "csbuild", "url": "/docs/linux/man/1-csbuild/", "title": "csbuild(1)", "description": "csbuild – tool for plugging static analyzers into the build process"}
 {"id": 292661, "section": "1", "name": "csc", "url": "/docs/linux/man/1-csc/", "title": "csc(1)", "description": "csc – driver program for the CHICKEN Scheme compiler"}
 {"id": 292662, "section": "1", "name": "csclng", "url": "/docs/linux/man/1-csclng/", "title": "csclng(1)", "description": "csclng – a compiler wrapper that runs the Clang analyzer in background"}
@@ -1660,9 +1660,9 @@
 {"id": 292667, "section": "1", "name": "csgrep", "url": "/docs/linux/man/1-csgrep/", "title": "csgrep(1)", "description": "csgrep – filter the list of defects by the specified regex-based predicates"}
 {"id": 292668, "section": "1", "name": "csh", "url": "/docs/linux/man/1-csh/", "title": "csh(1)", "description": "tcsh – C shell with file name completion and command line editing"}
 {"id": 292669, "section": "1", "name": "csharp", "url": "/docs/linux/man/1-csharp/", "title": "csharp(1)", "description": "csharp – Interactive C# Shell and Scripting"}
-{"id": 292670, "section": "1", "name": "cshost", "url": "/docs/linux/man/1-cshost/", "title": "cshost(1)", "description": ""}
+{"id": 292670, "section": "1", "name": "cshost", "url": "/docs/linux/man/1-cshost/", "title": "cshost(1)", "description": "cshost – Server access control program for canna"}
 {"id": 292671, "section": "1", "name": "cshtml", "url": "/docs/linux/man/1-cshtml/", "title": "cshtml(1)", "description": "cshtml – manual page for cshtml 1.3.2"}
-{"id": 292672, "section": "1", "name": "csi", "url": "/docs/linux/man/1-csi/", "title": "csi(1)", "description": "The CHICKEN Scheme interpreter"}
+{"id": 292672, "section": "1", "name": "csi", "url": "/docs/linux/man/1-csi/", "title": "csi(1)", "description": "csi – The CHICKEN Scheme interpreter"}
 {"id": 292673, "section": "1", "name": "cslatex", "url": "/docs/linux/man/1-cslatex/", "title": "cslatex(1)", "description": "latex, pdflatex, xelatex, lualatex, dvilualatex, cslatex, pdfcslatex, platex, uplatex, lamed – structured text formatting and typesetting"}
 {"id": 292674, "section": "1", "name": "cslinker", "url": "/docs/linux/man/1-cslinker/", "title": "cslinker(1)", "description": "cslinker – manual page for cslinker 1.3.2"}
 {"id": 292675, "section": "1", "name": "csmock", "url": "/docs/linux/man/1-csmock/", "title": "csmock(1)", "description": "csmock – run static analysis of the given SRPM using mock"}
@@ -1671,7 +1671,7 @@
 {"id": 292678, "section": "1", "name": "csplit", "url": "/docs/linux/man/1-csplit/", "title": "csplit(1)", "description": "csplit – split a file into sections determined by context lines"}
 {"id": 292679, "section": "1", "name": "csscapture_py2", "url": "/docs/linux/man/1-csscapture_py2/", "title": "csscapture_py2(1)", "description": "csscapture – Downloads CSS stylesheets."}
 {"id": 292680, "section": "1", "name": "csscombine_py2", "url": "/docs/linux/man/1-csscombine_py2/", "title": "csscombine_py2(1)", "description": "csscombine – Utility to combine several stylesheets into one."}
-{"id": 292681, "section": "1", "name": "cssh", "url": "/docs/linux/man/1-cssh/", "title": "cssh(1)", "description": "cssh, crsh, ctel, ccon – Cluster administration tool"}
+{"id": 292681, "section": "1", "name": "cssh", "url": "/docs/linux/man/1-cssh/", "title": "cssh(1)", "description": "cssh – Cluster administration tool"}
 {"id": 292682, "section": "1", "name": "cssort", "url": "/docs/linux/man/1-cssort/", "title": "cssort(1)", "description": "cssort – manual page for cssort 1.3.2"}
 {"id": 292683, "section": "1", "name": "cssparse_py2", "url": "/docs/linux/man/1-cssparse_py2/", "title": "cssparse_py2(1)", "description": "cssparse – A CSS parser."}
 {"id": 292684, "section": "1", "name": "cssrancid", "url": "/docs/linux/man/1-cssrancid/", "title": "cssrancid(1)", "description": "rancid – Cisco configuration filter"}
@@ -1693,7 +1693,7 @@
 {"id": 292700, "section": "1", "name": "ctdb", "url": "/docs/linux/man/1-ctdb/", "title": "ctdb(1)", "description": "ctdb – CTDB management utility"}
 {"id": 292701, "section": "1", "name": "ctdbd", "url": "/docs/linux/man/1-ctdbd/", "title": "ctdbd(1)", "description": "ctdbd – The CTDB cluster daemon"}
 {"id": 292702, "section": "1", "name": "ctdbd_wrapper", "url": "/docs/linux/man/1-ctdbd_wrapper/", "title": "ctdbd_wrapper(1)", "description": "ctdbd_wrapper – Wrapper for ctdbd"}
-{"id": 292703, "section": "1", "name": "ctel", "url": "/docs/linux/man/1-ctel/", "title": "ctel(1)", "description": "cssh, crsh, ctel, ccon – Cluster administration tool"}
+{"id": 292703, "section": "1", "name": "ctel", "url": "/docs/linux/man/1-ctel/", "title": "ctel(1)", "description": "ctel – Cluster administration tool"}
 {"id": 292704, "section": "1", "name": "ctest", "url": "/docs/linux/man/1-ctest/", "title": "ctest(1)", "description": "ctest – CTest Command-Line Reference"}
 {"id": 292705, "section": "1", "name": "ctest3", "url": "/docs/linux/man/1-ctest3/", "title": "ctest3(1)", "description": "ctest – CTest Command-Line Reference"}
 {"id": 292706, "section": "1", "name": "ctie", "url": "/docs/linux/man/1-ctie/", "title": "ctie(1)", "description": "ctie – merge or apply CWEB change files"}
@@ -1714,11 +1714,11 @@
 {"id": 292721, "section": "1", "name": "curator", "url": "/docs/linux/man/1-curator/", "title": "curator(1)", "description": "curator – manual page for curator, version 3.0.3"}
 {"id": 292722, "section": "1", "name": "curl-config", "url": "/docs/linux/man/1-curl-config/", "title": "curl-config(1)", "description": "curl-config – Get information about a libcurl installation"}
 {"id": 292723, "section": "1", "name": "curlftpfs", "url": "/docs/linux/man/1-curlftpfs/", "title": "curlftpfs(1)", "description": "curlftpfs – mount a ftp host as a local directory"}
-{"id": 292724, "section": "1", "name": "curvecpclient", "url": "/docs/linux/man/1-curvecpclient/", "title": "curvecpclient(1)", "description": "CurveCP — Message-handling programs"}
-{"id": 292725, "section": "1", "name": "curvecpmakekey", "url": "/docs/linux/man/1-curvecpmakekey/", "title": "curvecpmakekey(1)", "description": "CurveCP — Message-handling programs"}
-{"id": 292726, "section": "1", "name": "curvecpmessage", "url": "/docs/linux/man/1-curvecpmessage/", "title": "curvecpmessage(1)", "description": "CurveCP — Message-handling programs"}
-{"id": 292727, "section": "1", "name": "curvecpprintkey", "url": "/docs/linux/man/1-curvecpprintkey/", "title": "curvecpprintkey(1)", "description": "CurveCP — Message-handling programs"}
-{"id": 292728, "section": "1", "name": "curvecpserver", "url": "/docs/linux/man/1-curvecpserver/", "title": "curvecpserver(1)", "description": "CurveCP — Message-handling programs"}
+{"id": 292724, "section": "1", "name": "curvecpclient", "url": "/docs/linux/man/1-curvecpclient/", "title": "curvecpclient(1)", "description": "CurveCP – Message-handling programs"}
+{"id": 292725, "section": "1", "name": "curvecpmakekey", "url": "/docs/linux/man/1-curvecpmakekey/", "title": "curvecpmakekey(1)", "description": "CurveCP – Message-handling programs"}
+{"id": 292726, "section": "1", "name": "curvecpmessage", "url": "/docs/linux/man/1-curvecpmessage/", "title": "curvecpmessage(1)", "description": "CurveCP – Message-handling programs"}
+{"id": 292727, "section": "1", "name": "curvecpprintkey", "url": "/docs/linux/man/1-curvecpprintkey/", "title": "curvecpprintkey(1)", "description": "CurveCP – Message-handling programs"}
+{"id": 292728, "section": "1", "name": "curvecpserver", "url": "/docs/linux/man/1-curvecpserver/", "title": "curvecpserver(1)", "description": "CurveCP – Message-handling programs"}
 {"id": 292729, "section": "1", "name": "cut", "url": "/docs/linux/man/1-cut/", "title": "cut(1)", "description": "cut – remove sections from each line of files"}
 {"id": 292730, "section": "1", "name": "cutycapt", "url": "/docs/linux/man/1-cutycapt/", "title": "cutycapt(1)", "description": "cutycapt – utility to capture WebKit's rendering of a web page"}
 {"id": 292731, "section": "1", "name": "cvlc", "url": "/docs/linux/man/1-cvlc/", "title": "cvlc(1)", "description": "vlc, qvlc, svlc, nvlc, rvlc, cvlc – the VLC media player"}
@@ -1876,8 +1876,8 @@
 {"id": 292883, "section": "1", "name": "dbus-update-activation-environment", "url": "/docs/linux/man/1-dbus-update-activation-environment/", "title": "dbus-update-activation-environment(1)", "description": "dbus-update-activation-environment – update environment used for D-Bus session services"}
 {"id": 292884, "section": "1", "name": "dbus-uuidgen", "url": "/docs/linux/man/1-dbus-uuidgen/", "title": "dbus-uuidgen(1)", "description": "dbus-uuidgen – Utility to generate UUIDs"}
 {"id": 292885, "section": "1", "name": "dbwrap_tool", "url": "/docs/linux/man/1-dbwrap_tool/", "title": "dbwrap_tool(1)", "description": "dbwrap_tool – low level TDB/CTDB manipulation tool using the dbwrap interface"}
-{"id": 292886, "section": "1", "name": "dbxtool", "url": "/docs/linux/man/1-dbxtool/", "title": "dbxtool(1)", "description": "dbxtool – modify the dbx revokation list"}
-{"id": 292887, "section": "1", "name": "dc", "url": "/docs/linux/man/1-dc/", "title": "dc(1)", "description": "dc – an arbitrary precision calculator"}
+{"id": 292886, "section": "1", "name": "dbxtool", "url": "/docs/linux/man/1-dbxtool/", "title": "dbxtool(1)", "description": "dbxtool – modify the dbx revocation list"}
+{"id": 292887, "section": "1", "name": "dc", "url": "/docs/linux/man/1-dc/", "title": "dc(1)", "description": "dc – desk calculator"}
 {"id": 292888, "section": "1", "name": "dc1394_grab_color_image", "url": "/docs/linux/man/1-dc1394_grab_color_image/", "title": "dc1394_grab_color_image(1)", "description": "grab_color_image – grab an image using libdc1394"}
 {"id": 292889, "section": "1", "name": "dc1394_grab_gray_image", "url": "/docs/linux/man/1-dc1394_grab_gray_image/", "title": "dc1394_grab_gray_image(1)", "description": "grab_gray_image – grab an image using libdc1394"}
 {"id": 292890, "section": "1", "name": "dc1394_grab_partial_image", "url": "/docs/linux/man/1-dc1394_grab_partial_image/", "title": "dc1394_grab_partial_image(1)", "description": "grab_partial_image – grab a partial image using libdc1394"}
@@ -1948,18 +1948,18 @@
 {"id": 292955, "section": "1", "name": "debconf-communicate", "url": "/docs/linux/man/1-debconf-communicate/", "title": "debconf-communicate(1)", "description": "debconf-communicate – communicate with debconf"}
 {"id": 292956, "section": "1", "name": "debconf-copydb", "url": "/docs/linux/man/1-debconf-copydb/", "title": "debconf-copydb(1)", "description": "debconf-copydb – copy a debconf database"}
 {"id": 292957, "section": "1", "name": "debconf-escape", "url": "/docs/linux/man/1-debconf-escape/", "title": "debconf-escape(1)", "description": "debconf-escape – helper when working with debconf's escape capability"}
-{"id": 292958, "section": "1", "name": "debconf-get-selections", "url": "/docs/linux/man/1-debconf-get-selections/", "title": "debconf-get-selections(1)", "description": ""}
-{"id": 292959, "section": "1", "name": "debconf-getlang", "url": "/docs/linux/man/1-debconf-getlang/", "title": "debconf-getlang(1)", "description": ""}
+{"id": 292958, "section": "1", "name": "debconf-get-selections", "url": "/docs/linux/man/1-debconf-get-selections/", "title": "debconf-get-selections(1)", "description": "debconf-get-selections – output contents of debconf database"}
+{"id": 292959, "section": "1", "name": "debconf-getlang", "url": "/docs/linux/man/1-debconf-getlang/", "title": "debconf-getlang(1)", "description": "debconf-getlang – extract a language from a templates file"}
 {"id": 292960, "section": "1", "name": "debconf-gettextize", "url": "/docs/linux/man/1-debconf-gettextize/", "title": "debconf-gettextize(1)", "description": "debconf-gettextize – extract translations of debconf templates into PO files"}
-{"id": 292961, "section": "1", "name": "debconf-loadtemplate", "url": "/docs/linux/man/1-debconf-loadtemplate/", "title": "debconf-loadtemplate(1)", "description": ""}
-{"id": 292962, "section": "1", "name": "debconf-mergetemplate", "url": "/docs/linux/man/1-debconf-mergetemplate/", "title": "debconf-mergetemplate(1)", "description": ""}
+{"id": 292961, "section": "1", "name": "debconf-loadtemplate", "url": "/docs/linux/man/1-debconf-loadtemplate/", "title": "debconf-loadtemplate(1)", "description": "debconf-loadtemplate – load template file into debconf database"}
+{"id": 292962, "section": "1", "name": "debconf-mergetemplate", "url": "/docs/linux/man/1-debconf-mergetemplate/", "title": "debconf-mergetemplate(1)", "description": "debconf-mergetemplate – merge together multiple debconf template files"}
 {"id": 292963, "section": "1", "name": "debconf-set-selections", "url": "/docs/linux/man/1-debconf-set-selections/", "title": "debconf-set-selections(1)", "description": "debconf-set-selections – insert new values into the debconf database"}
 {"id": 292964, "section": "1", "name": "debconf-show", "url": "/docs/linux/man/1-debconf-show/", "title": "debconf-show(1)", "description": "debconf-show – query the debconf database"}
 {"id": 292965, "section": "1", "name": "debconf-updatepo", "url": "/docs/linux/man/1-debconf-updatepo/", "title": "debconf-updatepo(1)", "description": "debconf-updatepo – update PO files about debconf templates"}
 {"id": 292966, "section": "1", "name": "debconf", "url": "/docs/linux/man/1-debconf/", "title": "debconf(1)", "description": "debconf – run a debconf-using program"}
 {"id": 292967, "section": "1", "name": "debian-distro-info", "url": "/docs/linux/man/1-debian-distro-info/", "title": "debian-distro-info(1)", "description": "debian-distro-info – provides information about Debian's distributions"}
 {"id": 292968, "section": "1", "name": "debugapp", "url": "/docs/linux/man/1-debugapp/", "title": "debugapp(1)", "description": "debugapp – A wrapper for openapp."}
-{"id": 292969, "section": "1", "name": "debuginfo-install", "url": "/docs/linux/man/1-debuginfo-install/", "title": "debuginfo-install(1)", "description": "debuginfo-install – install debuginfo packages and their dependencies"}
+{"id": 292969, "section": "1", "name": "debuginfo-install", "url": "/docs/linux/man/1-debuginfo-install/", "title": "debuginfo-install(1)", "description": "debuginfo-install – redirecting to DNF debuginfo-install Plugin"}
 {"id": 292970, "section": "1", "name": "declare", "url": "/docs/linux/man/1-declare/", "title": "declare(1)", "description": "bash, :, ., [, alias, bg, bind, break, builtin, caller, cd, command, compgen, complete, compopt, continue, declare, dirs, disown, echo, enable, eval, exec, exit, export, false, fc, fg, getopts, has..."}
 {"id": 292971, "section": "1", "name": "decrypt", "url": "/docs/linux/man/1-decrypt/", "title": "decrypt(1)", "description": "decrypt – 802.11b packet decryption tool"}
 {"id": 292972, "section": "1", "name": "decryptdir", "url": "/docs/linux/man/1-decryptdir/", "title": "decryptdir(1)", "description": "cryptdir – encrypt/decrypt all files in a directory"}
@@ -1999,7 +1999,7 @@
 {"id": 293006, "section": "1", "name": "devkit-power", "url": "/docs/linux/man/1-devkit-power/", "title": "devkit-power(1)", "description": "devkit-power – DeviceKit-power command line tool"}
 {"id": 293007, "section": "1", "name": "devnag", "url": "/docs/linux/man/1-devnag/", "title": "devnag(1)", "description": "devnag – Devanagari for TeX preprocessor"}
 {"id": 293008, "section": "1", "name": "deweb", "url": "/docs/linux/man/1-deweb/", "title": "deweb(1)", "description": "deweb – strips away C & CWEB commands from CWEB sources"}
-{"id": 293009, "section": "1", "name": "dex", "url": "/docs/linux/man/1-dex/", "title": "dex(1)", "description": "dex"}
+{"id": 293009, "section": "1", "name": "dex", "url": "/docs/linux/man/1-dex/", "title": "dex(1)", "description": "dex – DesktopEntry Execution"}
 {"id": 293010, "section": "1", "name": "df", "url": "/docs/linux/man/1-df/", "title": "df(1)", "description": "df – report file system space usage"}
 {"id": 293011, "section": "1", "name": "dfbg", "url": "/docs/linux/man/1-dfbg/", "title": "dfbg(1)", "description": "dfbg – DirectFB background configuration tool"}
 {"id": 293012, "section": "1", "name": "dftest", "url": "/docs/linux/man/1-dftest/", "title": "dftest(1)", "description": "dftest – Shows display filter byte-code, for debugging dfilter routines."}
