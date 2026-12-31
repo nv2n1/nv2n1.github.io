@@ -10311,8 +10311,8 @@
 {"id": 301367, "section": "1", "name": "rasqlinsert", "url": "/docs/linux/man/1-rasqlinsert/", "title": "rasqlinsert(1)", "description": "rasqlinsert – write argus(8) data into mysql database tables."}
 {"id": 301368, "section": "1", "name": "rasqltimeindex", "url": "/docs/linux/man/1-rasqltimeindex/", "title": "rasqltimeindex(1)", "description": "rasqltimeindex – read argus(8) data from mysql database."}
 {"id": 301369, "section": "1", "name": "rassplit", "url": "/docs/linux/man/1-rassplit/", "title": "rassplit(1)", "description": ""}
-{"id": 301370, "section": "1", "name": "raster3dintro", "url": "/docs/linux/man/1-raster3dintro/", "title": "raster3dintro(1)", "description": "raster3dintro"}
-{"id": 301371, "section": "1", "name": "rasterintro", "url": "/docs/linux/man/1-rasterintro/", "title": "rasterintro(1)", "description": "rasterintro"}
+{"id": 301370, "section": "1", "name": "raster3dintro", "url": "/docs/linux/man/1-raster3dintro/", "title": "raster3dintro(1)", "description": "raster3dintro(1) Linux manual page"}
+{"id": 301371, "section": "1", "name": "rasterintro", "url": "/docs/linux/man/1-rasterintro/", "title": "rasterintro(1)", "description": "rasterintro(1) Linux manual page"}
 {"id": 301372, "section": "1", "name": "rastream", "url": "/docs/linux/man/1-rastream/", "title": "rastream(1)", "description": "rastream – stream block processor for argus(8) data."}
 {"id": 301373, "section": "1", "name": "rastrip", "url": "/docs/linux/man/1-rastrip/", "title": "rastrip(1)", "description": "rastrip – strip argus(8) data file."}
 {"id": 301374, "section": "1", "name": "rasttopnm", "url": "/docs/linux/man/1-rasttopnm/", "title": "rasttopnm(1)", "description": "rasttopnm – convert a Sun rasterfile to a PNM image"}
@@ -10436,7 +10436,7 @@
 {"id": 301492, "section": "1", "name": "remote-viewer", "url": "/docs/linux/man/1-remote-viewer/", "title": "remote-viewer(1)", "description": "remote-viewer – a simple remote desktop client"}
 {"id": 301493, "section": "1", "name": "removing-npm", "url": "/docs/linux/man/1-removing-npm/", "title": "removing-npm(1)", "description": "npm-removal – Cleaning the Slate"}
 {"id": 301494, "section": "1", "name": "remunge", "url": "/docs/linux/man/1-remunge/", "title": "remunge(1)", "description": "remunge – MUNGE credential benchmark"}
-{"id": 301495, "section": "1", "name": "rename", "url": "/docs/linux/man/1-rename/", "title": "rename(1)", "description": "file-rename – renames multiple files"}
+{"id": 301495, "section": "1", "name": "rename", "url": "/docs/linux/man/1-rename/", "title": "rename(1)", "description": "rename – rename files"}
 {"id": 301496, "section": "1", "name": "rename-ul", "url": "/docs/linux/man/1-rename-ul/", "title": "rename-ul(1)", "description": "rename – rename files"}
 {"id": 301497, "section": "1", "name": "rendercheck", "url": "/docs/linux/man/1-rendercheck/", "title": "rendercheck(1)", "description": "rendercheck – simple tests of the X Render extension."}
 {"id": 301498, "section": "1", "name": "renice", "url": "/docs/linux/man/1-renice/", "title": "renice(1)", "description": "renice – set nice values of running processes"}

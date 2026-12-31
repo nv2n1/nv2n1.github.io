@@ -4,7 +4,7 @@ name: "rasterintro"
 section: "1"
 letter: "r"
 url: "/docs/linux/man/1-rasterintro/"
-description: "rasterintro"
+description: "rasterintro(1) Linux manual page"
 ---
 
 <h2>Raster data processing in GRASS</h2> <h3>Raster maps in general</h3>

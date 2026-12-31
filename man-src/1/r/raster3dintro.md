@@ -4,7 +4,7 @@ name: "raster3dintro"
 section: "1"
 letter: "r"
 url: "/docs/linux/man/1-raster3dintro/"
-description: "raster3dintro"
+description: "raster3dintro(1) Linux manual page"
 ---
 
 <h2>3D raster data in GRASS</h2> <h3>3D raster maps in general</h3>

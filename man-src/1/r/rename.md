@@ -5,61 +5,44 @@ name: "rename"
 section: "1"
 letter: "r"
 url: "/docs/linux/man/1-rename/"
-description: "file-rename – renames multiple files"
+description: "rename – rename files"
 ---
 
-<p>file-rename – renames multiple files</p> <h2>SYNOPSIS</h2>
-<pre><code>file-rename [ -h|-m|-V ] [ -v ] [ -0 ] [ -n ] [ -f ] [ -d ] [ -u [enc]] [ -e|-E perlexpr]*|perlexpr [ files ]</code></pre><h2>DESCRIPTION</h2>
-<p>&quot;file-rename&quot; renames the filenames supplied according to the rule specified as the first argument. The <i>perlexpr</i> argument is a Perl expression which is expected to modify the $_ string in Perl for at least some of the filenames specified. If a given filename is not modified by the expression, it will not be renamed. If no filenames are given on the command line, filenames will be read via standard input.</p> <h3>Examples (Larry Wall, 1992)</h3>
-<p>For example, to rename all files matching &quot;*.bak&quot; to strip the extension, you might say</p>
-
-<pre>        file-rename -- 's/\.bak$//' *.bak
+<p> rename &#8211; rename files</p>
+<h2>SYNOPSIS</h2>
+<p> <code>rename</code> [<i>options</i>]<i> expression replacement file</i>&#8230;</p>
+<h2>DESCRIPTION</h2>
+<p> <code>rename</code> will rename the specified files by replacing the first occurrence of <i>expression</i> in their name by <i>replacement</i>.</p>
+<h2>OPTIONS</h2>
+<dl>
+<dt><code>-v</code>, <code>--verbose</code></dt>
+<dd> Give visual feedback which files where renamed, if any.</dd>
+<dt><code>-V</code>, <code>--version</code></dt>
+<dd> Display version information and exit.</dd>
+<dt><code>-s</code>, <code>--symlink</code></dt>
+<dd> Peform rename on symlink target</dd>
+<dt><code>-h</code>, <code>--help</code></dt>
+<dd> Display help text and exit.</dd></dl>
+<h2>EXAMPLES</h2>
+<p> Given the files <i>foo1</i>, &#8230;, <i>foo9</i>, <i>foo10</i>, &#8230;, <i>foo278</i>, the commands</p>
+<dl>
+<dd>
+<pre>
+rename foo foo0 foo?
+rename foo foo0 foo??
 </pre>
-<p>To translate uppercase names to lower, you'd use</p>
-
-<pre>        file-rename 'y/A-Z/a-z/' ./*
+</dd></dl>
+<p> will turn them into <i>foo001</i>, &#8230;, <i>foo009</i>, <i>foo010</i>, &#8230;, <i>foo278</i>. And</p>
+<dl>
+<dd>
+<pre>
+rename .htm .html *.htm
 </pre>
-<p>Examples rewritten to avoid globs which could inject options.</p> <h3>More examples (2020)</h3>
-<p>You can also use rename to move files between directories, possibly at the same time as making other changes (but see <b>--filename</b>)</p>
-
-<pre>        file-rename 'y/A-Z/a-z/;s/^/my_new_dir\//' ./*.*
-</pre>
-<p>You can also write the statements separately (see <b>-e</b>/<b>-E</b>)</p>
-
-<pre>        file-rename -E 'y/A-Z/a-z/' -E 's/^/my_new_dir\//' -- *.*
-</pre>
-<p>You can use the predefined variables &quot;$a, $b&quot; in the code; for instance to create sequences of numbers</p>
-
-<pre>    rename -e '$a++;s/\w+/file_$a/' -- *.*
-</pre> <h2>OPTIONS</h2>
-<dl> 
-<dt><b>-v</b>, <b>--verbose</b></dt> 
-<dd>Verbose: print names of files successfully renamed.</dd> 
-<dt><b>-0</b>, <b>--null</b></dt> 
-<dd>Use \0 as record separator when reading from STDIN.</dd> 
-<dt><b>-n</b>, <b>--nono</b></dt> 
-<dd>No action: print names of files to be renamed, but don't rename.</dd> 
-<dt><b>-f</b>, <b>--force</b></dt> 
-<dd>Over write: allow existing files to be over-written.</dd> 
-<dt><b>--path</b>, <b>--fullpath</b></dt> 
-<dd>Rename full path: including any directory component. DEFAULT</dd> 
-<dt><b>-d</b>, <b>--filename</b>, <b>--nopath</b>, <b>--nofullpath</b></dt> 
-<dd>Do not rename directory: only rename filename component of path.</dd> 
-<dt><b>-h</b>, <b>--help</b></dt> 
-<dd>Help: print SYNOPSIS and OPTIONS.</dd> 
-<dt><b>-m</b>, <b>--man</b></dt> 
-<dd>Manual: print manual page.</dd> 
-<dt><b>-V</b>, <b>--version</b></dt> 
-<dd>Version: show version number.</dd> 
-<dt><b>-u</b>, <b>--unicode</b> [<i>encoding</i>]</dt> 
-<dd>Treat filenames as perl (unicode) strings when running the user-supplied code. <p>Decode/encode filenames using <i>encoding</i>, if present.</p> <p><i>encoding</i> is optional: if omitted, the next argument should be an option starting with '-', for instance <b>-e</b>.</p> </dd> 
-<dt><b>-e</b></dt> 
-<dd>Expression: code to act on files name. <p>May be repeated to build up code (like &quot;perl -e&quot;). If no <b>-e</b>, the first argument is used as code.</p> </dd> 
-<dt><b>-E</b></dt> 
-<dd>Statement: code to act on files name, as <b>-e</b> but terminated by ';'.</dd>
-</dl> <h2>ENVIRONMENT</h2>
-<p>No environment variables are used.</p> <h2>AUTHOR</h2>
-<p>Larry Wall</p> <h2>SEE ALSO</h2>
-<p><b><a href="/docs/linux/man/1-mv/">mv</a></b>(1), <b><a href="/docs/linux/man/1-perl/">perl</a></b>(1)</p> <h2>DIAGNOSTICS</h2>
-<p>If you give an invalid Perl expression you'll get a syntax error.</p> <h2>BUGS</h2>
-<p>The original &quot;rename&quot; did not check for the existence of target filenames, so had to be used with care.</p>
+</dd></dl>
+<p> will fix the extension of your html files.</p>
+<h2>WARNING</h2>
+<p> The renaming has no safeguards. If the user has permission to rewrite file names, the command will perform the action without any questions. For example, the result can be quite drastic when the command is run as root in the /lib directory. Always make a backup before running the command, unless you truly know what you are doing.</p>
+<h2>SEE ALSO</h2>
+<p> <code><a href="/docs/linux/man/1-mmv/">mmv</a></code>(1), <code><a href="/docs/linux/man/1-mv/">mv</a></code>(1)</p>
+<h2>AVAILABILITY</h2>
+<p> The rename command is part of the util-linux package and is available from <a href="ftp://ftp.kernel.org/pub/linux/utils/util-linux/.">ftp://ftp.kernel.org/pub/linux/utils/util-linux/.</a> </p>
