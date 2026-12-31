@@ -5,7 +5,7 @@ name: "imclient"
 section: "3"
 letter: "i"
 url: "/docs/linux/man/3-imclient/"
-description: "imclient – Cyrus IMAP documentation"
+description: "imclient library – authenticating callback interface to IMAP/IMSP servers"
 ---
 
 <p>imclient – Cyrus IMAP documentation</p>

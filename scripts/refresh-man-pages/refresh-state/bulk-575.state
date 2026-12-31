@@ -1,4 +1,4 @@
-# bulk-575.state - 48 changed (48 updated, 0 added, 12018 lines)
+# bulk-575.state - 45 changed (45 updated, 0 added, 10641 lines)
 1:znc-buildmod
 1:zone2ldap
 1:zplay
@@ -14,7 +14,6 @@
 3:cerfc
 3:cmark
 3:compface
-3:configure
 3:edac
 3:fascistcheck
 3:find
@@ -22,7 +21,6 @@
 3:g2
 3:gc
 3:gendlib
-3:gssapi
 3:guestfs-lua
 3:guestfs-ocaml
 3:guestfs-perl
@@ -42,7 +40,6 @@
 3:libesedb
 3:libexpect
 3:libfreeipmi
-3:libgenders
 3:libgphoto2
 3:libgphoto2_port
 3:libhavege

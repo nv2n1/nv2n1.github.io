@@ -14961,7 +14961,7 @@
 {"id": 306030, "section": "3", "name": "composite", "url": "/docs/linux/man/3-composite/", "title": "composite(3)", "description": "Composite – The Composite widget class \"Composite\" \"widget class\" \"Composite\""}
 {"id": 306031, "section": "3", "name": "compositequote", "url": "/docs/linux/man/3-compositequote/", "title": "compositequote(3)", "description": "ql/quotes/compositequote.hpp – purely virtual base class for market observables"}
 {"id": 306032, "section": "3", "name": "compoundforward", "url": "/docs/linux/man/3-compoundforward/", "title": "compoundforward(3)", "description": "QuantLib::CompoundForward – compound-forward structure"}
-{"id": 306033, "section": "3", "name": "configure", "url": "/docs/linux/man/3-configure/", "title": "configure(3)", "description": "nx::configure – Get and set configuration options on the object system"}
+{"id": 306033, "section": "3", "name": "configure", "url": "/docs/linux/man/3-configure/", "title": "configure(3)", "description": ""}
 {"id": 306034, "section": "3", "name": "configurewriter", "url": "/docs/linux/man/3-configurewriter/", "title": "configurewriter(3)", "description": "XMLTV::Configure::Writer – Configuration file writer for XMLTV grabbers"}
 {"id": 306035, "section": "3", "name": "conjugategradient", "url": "/docs/linux/man/3-conjugategradient/", "title": "conjugategradient(3)", "description": "QuantLib::ConjugateGradient – Multi-dimensional Conjugate Gradient class."}
 {"id": 306036, "section": "3", "name": "connectionnumber", "url": "/docs/linux/man/3-connectionnumber/", "title": "connectionnumber(3)", "description": "AllPlanes, BlackPixel, WhitePixel, ConnectionNumber, DefaultColormap, DefaultDepth, XListDepths, DefaultGC, DefaultRootWindow, DefaultScreenOfDisplay, DefaultScreen, DefaultVisual, DisplayCells, DisplayPlanes, DisplayString, XMaxRequestSize, XExtendedMaxRequestSize, LastKnownRequestProcessed, NextRequest, ProtocolVersion, ProtocolRevision, QLength, RootWindow, ScreenCount, ScreenOfDisplay, ServerVendor, VendorRelease – Display macros and functions"}
@@ -30552,7 +30552,7 @@
 {"id": 323328, "section": "3", "name": "gss_wrap_iov", "url": "/docs/linux/man/3-gss_wrap_iov/", "title": "gss_wrap_iov(3)", "description": "Heimdal GSS-API functions –"}
 {"id": 323329, "section": "3", "name": "gss_wrap_iov_length", "url": "/docs/linux/man/3-gss_wrap_iov_length/", "title": "gss_wrap_iov_length(3)", "description": "Heimdal GSS-API functions –"}
 {"id": 323330, "section": "3", "name": "gss_wrap_size_limit", "url": "/docs/linux/man/3-gss_wrap_size_limit/", "title": "gss_wrap_size_limit(3)", "description": "gss_wrap_size_limit – API function"}
-{"id": 323331, "section": "3", "name": "gssapi", "url": "/docs/linux/man/3-gssapi/", "title": "gssapi(3)", "description": "GSSAPI – Perl extension providing access to the GSSAPIv2 library"}
+{"id": 323331, "section": "3", "name": "gssapi", "url": "/docs/linux/man/3-gssapi/", "title": "gssapi(3)", "description": "Heimdal GSS-API functions –"}
 {"id": 323332, "section": "3", "name": "gssapi_mechs_intro", "url": "/docs/linux/man/3-gssapi_mechs_intro/", "title": "gssapi_mechs_intro(3)", "description": ""}
 {"id": 323333, "section": "3", "name": "gssapi_services_intro", "url": "/docs/linux/man/3-gssapi_services_intro/", "title": "gssapi_services_intro(3)", "description": ""}
 {"id": 323334, "section": "3", "name": "gsskrb5_extract_authz_data_from_sec_context", "url": "/docs/linux/man/3-gsskrb5_extract_authz_data_from_sec_context/", "title": "gsskrb5_extract_authz_data_from_sec_context(3)", "description": "gss_accept_sec_context gss_acquire_cred gss_add_cred gss_add_oid_set_member gss_canonicalize_name gss_compare_name gss_context_time gss_create_empty_oid_set gss_delete_sec_context gss_display_name ..."}
@@ -31432,7 +31432,7 @@
 {"id": 324235, "section": "3", "name": "imaxabs", "url": "/docs/linux/man/3-imaxabs/", "title": "imaxabs(3)", "description": "abs, labs, llabs, imaxabs, uabs, ulabs, ullabs, umaxabs – compute the absolute value of an integer"}
 {"id": 324236, "section": "3", "name": "imaxdiv", "url": "/docs/linux/man/3-imaxdiv/", "title": "imaxdiv(3)", "description": "div, ldiv, lldiv, imaxdiv – compute quotient and remainder of an integer division"}
 {"id": 324237, "section": "3", "name": "imaxdiv_t", "url": "/docs/linux/man/3-imaxdiv_t/", "title": "imaxdiv_t(3)", "description": "div_t, ldiv_t, lldiv_t, imaxdiv_t – quotient and remainder of an integer division"}
-{"id": 324238, "section": "3", "name": "imclient", "url": "/docs/linux/man/3-imclient/", "title": "imclient(3)", "description": "imclient – Cyrus IMAP documentation"}
+{"id": 324238, "section": "3", "name": "imclient", "url": "/docs/linux/man/3-imclient/", "title": "imclient(3)", "description": "imclient library – authenticating callback interface to IMAP/IMSP servers"}
 {"id": 324239, "section": "3", "name": "immdate", "url": "/docs/linux/man/3-immdate/", "title": "immdate(3)", "description": "QuantLib::FuturesConvAdjustmentQuote – quote for the futures-convexity adjustment of an index"}
 {"id": 324240, "section": "3", "name": "impl", "url": "/docs/linux/man/3-impl/", "title": "impl(3)", "description": "QuantLib::CuriouslyRecurringTemplate – Support for the curiously recurring template pattern."}
 {"id": 324241, "section": "3", "name": "impl_", "url": "/docs/linux/man/3-impl_/", "title": "impl_(3)", "description": "QuantLib::Interpolation – base class for 1-D interpolations."}
@@ -33111,7 +33111,7 @@
 {"id": 325947, "section": "3", "name": "libfreeipmi", "url": "/docs/linux/man/3-libfreeipmi/", "title": "libfreeipmi(3)", "description": "libfreeipmi – FreeIPMI library"}
 {"id": 325948, "section": "3", "name": "libfwup-h", "url": "/docs/linux/man/3-libfwup-h/", "title": "libfwup-h(3)", "description": "libfwup – library to support management of system firmware updates"}
 {"id": 325949, "section": "3", "name": "libfwup", "url": "/docs/linux/man/3-libfwup/", "title": "libfwup(3)", "description": "libfwup – library to support management of system firmware updates"}
-{"id": 325950, "section": "3", "name": "libgenders", "url": "/docs/linux/man/3-libgenders/", "title": "libgenders(3)", "description": "Libgenders – Perl extension for libgenders"}
+{"id": 325950, "section": "3", "name": "libgenders", "url": "/docs/linux/man/3-libgenders/", "title": "libgenders(3)", "description": "libgenders – a library of functions to parse and retrieve genders data"}
 {"id": 325951, "section": "3", "name": "libgetdns", "url": "/docs/linux/man/3-libgetdns/", "title": "libgetdns(3)", "description": "libgetdns – an implementation of a modern asynchronous DNS API by and for application developers"}
 {"id": 325952, "section": "3", "name": "libgphoto2", "url": "/docs/linux/man/3-libgphoto2/", "title": "libgphoto2(3)", "description": "libgphoto2 – cross-platform digital camera library"}
 {"id": 325953, "section": "3", "name": "libgphoto2_port", "url": "/docs/linux/man/3-libgphoto2_port/", "title": "libgphoto2_port(3)", "description": "libgphoto2_port – cross-platform port access library"}
