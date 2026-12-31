@@ -8,147 +8,219 @@ url: "/docs/linux/man/3-libnetpbm_image/"
 description: "libnetpbm_image – overview of netpbm image-processing functions"
 ---
 
-<p>Table Of Contents</p>
+<p>Table Of Contents </p> <h2>NAME</h2>
+<p>libnetpbm_image - overview of netpbm image-processing functions</p> <h2>DESCRIPTION</h2>
+<p>This reference manual covers functions in the <b>libnetpbm</b> library for processing images, using the Netpbm image formats and the <b>libnetpbm</b> in-memory image formats.</p>
+<p>For historical reasons as well as to avoid clutter, it does not cover the largely obsolete PBM, PGM, PPM, and PNM classes of <b>libnetpbm</b> functions. For those, see</p>
 
-<p> libnetpbm_image &#8211; overview of netpbm image-processing functions </p>
-<h2>DESCRIPTION</h2>
-<p> This reference manual covers functions in the <code>libnetpbm</code> library for processing images, using the Netpbm image formats and the <code>libnetpbm</code> in-memory image formats. </p>
-<p> For historical reasons as well as to avoid clutter, it does not cover the largely obsolete PBM, PGM, PPM, and PNM classes of <code>libnetpbm</code> functions. For those, see <code>PBM</code> Function Manual (1) , <code>PGM</code>Function<code>Manual</code>(1) , <code>PPM</code>Function<code>Manual</code>(1) , and <code>PNM</code>Function<code>Manual</code>(1) <code>te that you do </code><i>not</i> need those functions to process PBM, PGM, PPM, and PNM images. The functions in this manual are sufficient for that. </p>
-<p> The PPM drawing functions are covered separately in <code>PPM</code>Drawing<code>Function</code>Manual<code>(1)</code> </p>
-<p> For introductory and general information using <code>libnetpbm</code>, see <code>Libnetpbm</code>User&#8217;s<code>Guide</code>(1) </p>
-<p> <code>libnetpbm</code> also contains functions that are not specifically oriented toward processing image data. Read about those in the <code>Libnetpbm</code>Utility<code>Manual</code>(1) </p>
-<p> To use these services, #include <code>pam.h</code>. </p>
-<h2>Types</h2>
-<p> Here are some important types that you use with <code>libnetpbm</code>: </p>
-<dl>
-<dt>sample</dt>
-<dd> A sample of a Netpbm image. See the format specifications &#8212; as an example, the red intensity of a particular pixel of a PPM image is a sample. This is an integer type. </dd>
-<dt>tuple</dt>
-<dd> A tuple from a PAM image or the PAM equivalent of a PNM image. See the PAM format specification &#8212; as an example, a pixel of a PPM image would be a tuple. A tuple is an array of samples. </dd>
-<dt>samplen</dt>
-<dd> Same as <code>sample</code>, except in normalized form. This is a floating point type with a value in the range 0..1. 0 corresponds to a PAM/PNM sample value of 0. 1 corresponds to a PAM/PNM sample value equal to the image&#8217;s maxval. </dd>
-<dt>tuplen</dt>
-<dd> The same as <code>tuple</code>, except composed of normalized samples (<code>samplen</code>) instead of regular samples (<code>sample</code>). </dd>
-</dl>
-<p> The main argument to most of the PAM functions is the address of a <code>pam</code> structure, which is defined as follows: </p>
-<p> <code>struct pam {</code> <code>int </code><i>size</i> <code>int </code><i>len</i> <code>FILE *</code><i>file </i> <code>int </code><i>format</i> <code>int </code><i>plainformat</i> <code>int </code><i>height</i> <code>int </code><i>width</i> <code>int </code><i>depth</i> <code>sample </code><i>maxval</i> <code>int </code><i>bytes_per_sample</i> <code>char </code><i>tuple_type</i><code>[256]</code> <code>int </code><i>allocation_depth</i> <code>char **</code><i>comment_p</i><code>;</code> <code>}</code> </p>
-<p> See The Libnetbm User&#8217;s Guide for information on the <code>pam</code> structure. </p>
-<h2>Macros</h2>
-<p> <code>PNM_MAXMAXVAL</code> is the maximum maxval that Netpbm images could historically have: 255. Many programs aren&#8217;t capable of handling Netpbm images with a maxval larger than this. It&#8217;s named this way for backward compatibility &#8212; it had this name back when it was <i>the</i> maximum maxval. </p>
-<p> <code>PNM_OVERALLMAXVAL</code> is the maximum maxval that Netpbm images can have today (65535). </p>
-<p> <code>PBM_FORMAT</code>, <code>RPBM_FORMAT</code>, <code>PGM_FORMAT</code>, <code>RPGM_FORMAT</code>, <code>PPM_FORMAT</code>, <code>RPPM_FORMAT</code>, and <code>PAM_FORMAT</code> are the format codes of the various Netpbm formats. <code>RPBM_FORMAT</code> is the raw PBM format and <code>PBM_FORMAT</code> is the plain PBM format, and so on. See the <i>format</i> member of the <code>pam</code> structure . </p>
-<p> <code>PAM_FORMAT_TYPE(</code><i>format</i><code>)</code> gives the type of a format, given the format code. The types of formats are PBM, PGM, PPM, and PAM and macros for the type codes are, respectively, PBM_TYPE, PGM_TYPE, PPM_TYPE, and PAM_TYPE. Note that there are more format codes then there are format types because there are different format codes for the plain and raw subformats of each format. </p>
-<h2>Functions</h2>
-<p> These interfaces are declared in <code>pam.h</code>. </p>
-<h3>Memory Management</h3>
-<p> <code>Synopsis</code> </p>
-<p> <code>tuple ** pnm_allocpamarray(</code> <code>struct pam *</code><i>pamP</i><code>);</code> </p>
-<p> <code>tuple * pnm_allocpamrow(</code> <code>struct pam *</code><i>pamP</i><code>);</code> </p>
-<p> <code>void pnm_freepamarray(</code> <code>tuple **</code><i>tuplearray</i><code>,</code> <code>struct pam *</code><i>pamP</i><code>);</code> </p>
-<p> <code>void pnm_freepamrow(</code> <code>tuple *</code><i>tuplerow</i><code>);</code> </p>
-<p> <code>tuple * allocpamtuple(</code> <code>struct pam *</code><i>pamP</i><code>);</code> </p>
-<p> <code>void pnm_freepamtuple(</code> <code>tuple </code><i>tuple</i> <code>);</code> </p>
-<p> <code>tuplen * pnm_allocpamrown(</code> <code>struct pam *</code><i>pamP</i><code>);</code> </p>
-<p> <code>void pnm_freepamrown(</code> <code>tuplen *</code><i>tuplenrow</i><code>);</code> </p>
-<p> <code>Description</code> </p>
-<p> <code>pnm_allocpamarray()</code> allocates space for an array of tuples. <code>pnm_freepamarray()</code> frees an array space allocated by <code>pnm_allocpamarray()</code> or <code>pnm_readpam()</code>. </p>
-<p> <code>pnm_allocpamrow() </code> allocates space for a row of a PAM image, in basic form. <code>pnm_freepamrow()</code> frees it. </p>
-<p> <code>pnm_allocpamrown()</code> is the same as <code>pnm_allocpamrow()</code> except that it allocates space for a PAM row in the normalized form. <code>pnm_freepamrown()</code> is similarly like <code>pnm_freepamrow</code>. </p>
-<h3>Reading Netpbm Files</h3>
-<p> <code>Synopsis</code> </p>
-<p> <code>void pnm_readpaminit(</code> <code>FILE *</code><i>file</i><code>,</code> <code>struct pam *</code><i>pamP</i><code>,</code> <code>int </code><i>size</i><code>);</code> </p>
-<p> <code>void pnm_readpamrow(</code> <code>struct pam *</code><i>pamP</i><code>,</code> <code>tuple *</code><i>tuplerow</i><code>);</code> </p>
-<p> <code>tuple ** pnm_readpam(</code> <code>FILE *</code><i>file</i><code>,</code> <code>struct pam *</code><i>pamP</i><code>,</code> <code>int </code><i>size</i><code>);</code> </p>
-<p> <code>void pnm_readpamrown(</code> <code>struct pam *</code><i>pamP</i><code>,</code> <code>tuplen *</code><i>tuplenrow</i><code>);</code> </p>
-<p> <code>Description</code> </p>
-<p> <code>pnm_readpaminit()</code> reads the header of a Netpbm image. </p>
-<p> See above for a general description of the <i>pamP</i> argument. </p>
-<p> <code>pnm_readpaminit()</code> returns the information from the header in the <code>*</code><i>pamP</i> structure. It does not require any members of <code>*</code><i>pamP</i> through <code>tuple_type</code> to be set at invocation, and sets all of those members. It expects all members after <code>tuple_type</code> to be meaningful. </p>
-<p> <i>size</i> is the size of the <code>*</code><i>pamP</i> structure as understood by the program processing the image. <code>pnm_readpaminit()</code> does not attempt to use or set any members of the structure beyond that. The point of this argument is that the definition of the structure may change over time, with additional fields being added to the end. This argument allows <code>pnm_readpaminit</code> to distinguish between a new program that wants to exploit the additional features and an old program that cannot (or a new program that just doesn&#8217;t want to deal with the added complexity). At a minimum, this size must contain the members up through <code>tuple_type</code>. You should use the <code>PAM_STRUCT_SIZE</code> macro to compute this argument. E.g. <code>PAM_STRUCT_SIZE(tuple_type)</code>. </p>
-<p> <code>PAM_STRUCT_SIZE</code> was introduced in Netpbm 10.23 (July 2004). In older Netpbm, you can just use sizeof(), but then your code is <i>not</i> forward compatible at the source code level with newer libnetpbm (because when you compile it with newer libnetpbm header files, you&#8217;ll be saying your structure contains all the new members that have been invented, but your code doesn&#8217;t actually initialize them). So you might want to compute a proper size yourself. </p>
-<p> The function expects to find the image file positioned to the start of the header and leaves it positioned to the start of the raster. </p>
-<p> <code>pnm_readpamrow()</code> reads a row of the raster from a Netpbm image file. It expects all of the members of the <code>*pamP</code> structure to be set upon invocation and does not modify any of them. It expects to find the file positioned to the start of the row in question in the raster and leaves it positioned just after it. It returns the row as the array of tuples <i>tuplerow</i>, which must already have its column pointers set up so that it forms a C 2-dimensional array. The leftmost tuple is Element 0 of this array. </p>
-<p> <code>pnm_readpam()</code> reads an entire image from a PAM or PNM image file and allocates the space in which to return the raster. It expects to find the file positioned to the first byte of the image and leaves it positioned just after the image. </p>
-<p>&nbsp;The function does not require <code>*</code><i>pamP</i> to have any of its members set and sets them all. <i>size</i> is the storage size in bytes of the <code>*</code><i>pamP</i> structure, normally <code>sizeof(struct pam)</code>. </p>
-<p> The return value is a newly allocated array of the rows of the image, with the top row being Element 0 of the array. Each row is represented as <code>pnm_readpamrow()</code> would return. </p>
-<p> The return value is also effectively a 3-dimensional C array of samples, with the dimensions corresponding to the height, width, and depth of the image, in that order. </p>
-<p> <code>pnm_readpam()</code> combines the functions of <code>pnm_allocpamarray()</code>, <code>pnm_readpaminit()</code>, and iterations of <code>pnm_readpamrow()</code>. It may require more dynamic storage than you can afford. </p>
-<p> <code>pnm_readpamrown()</code> is like <code>pnm_readpamrow()</code> except that it returns the row contents in normalized form (composed of normalized tuples (<code>tuplen</code>) instead of basic form (<code>tuple</code>). </p>
-<p> <code>pnm_readpaminit()</code> and <code>pnm_readpam</code> abort the program with a message to Standard Error if the PAM or PNM image header is not syntactically valid, including if it contains a number too large to be processed using the system&#8217;s normal data structures (to wit, a number that won&#8217;t fit in a C &#8216;int&#8217;). </p>
-<h3>Writing Netpbm Files</h3>
-<p> <code>Synopsis</code> </p>
-<p> <code>void pnm_writepaminit(</code> <code>struct pam *</code><i>pamP</i><code>);</code> </p>
-<p> <code>void pnm_writepamrow(</code> <code>struct pam *</code><i>pamP</i><code>,</code> <code>const tuple *</code><i>tuplerow</i><code>);</code> </p>
-<p> <code>void pnm_writepam(</code> <code>struct pam *</code><i>pamP</i><code>,</code> <code>const tuple * const *</code><i>tuplearray</i><code>);</code> </p>
-<p> <code>void pnm_writepamrown(</code> <code>struct pam *</code><i>pamP</i><code>,</code> <code>const tuplen *</code><i>tuplerown</i><code>);</code> </p>
-<p> <code>void pnm_formatpamrow(</code> <code>struct pam *</code><i>pamP</i><code>,</code> <code>const tuple *</code><i>tuplerow</i> <code>unsigned char * const </code><i>outbuf</i><code>,</code> <code>unsigned int * const </code><i>rowSizeP</i> <code>);</code> </p>
-<p> <code>Description</code> </p>
-<p> <code>pnm_writepaminit()</code> writes the header of a PAM or PNM image and computes some of the fields of the pam structure. </p>
-<p> See above for a description of the <i>pamP</i> argument. </p>
-<p> The following members of the <code>*</code><i>pamP</i> structure must be set upon invocation to tell the function how and what to write. <code>size</code>, <code>len</code>, <code>file</code>, <code>format</code>, <code>height</code>, <code>width</code>, <code>depth</code>, <code>maxval</code>. Furthermore, if <code>format</code> is <code>PAM_FORMAT</code>, <code>tuple_type</code> must be set. </p>
-<p> <code>pnm_writepaminit()</code> sets the <code>plainformat</code> and <code>bytes_per_sample</code> members based on the information supplied. </p>
-<p> <code>pnm_writepamrow()</code> writes a row of the raster into a PAM or PNM image file. It expects to find the file positioned where the row should start and leaves it positioned just after the row. The function requires all the elements of <code>*</code><i>pamP</i> to be set upon invocation and doesn&#8217;t modify them. </p>
-<p> <i>tuplerow</i> is an array of tuples representing the row. The leftmost tuple is Element 0 of this array. </p>
-<p> <code>pnm_writepam()</code> writes an entire PAM or PNM image to a PAM or PNM image file. It expects to find the file positioned to where the image should start and leaves it positioned just after the image. </p>
-<p> The following members of the <code>*</code><i>pamP</i> structure must be set upon invocation to tell the function how and what to write: <code>size</code>, <code>len</code>, <code>file</code>, <code>format</code>, <code>height</code>, <code>width</code>, <code>depth</code>, <code>maxval</code>, <code>tuple_type</code>. </p>
-<p> <code>pnm_writepam()</code> sets the <code>plainformat</code> and <code>bytes_per_sample</code> members based on the information supplied. </p>
-<p> <i>tuplearray</i> is an array of rows such that you would pass to <code>pnm_writepamrow()</code>, with the top row being Element 0 of the array. </p>
-<p> <code>pnm_writepam()</code> combines the functions of <code>pnm_writepaminit()</code>, and iterations of <code>pnm_writepamrow()</code>. Its raster input may be more storage than you can afford. </p>
-<p> <code>pnm_writepamrown()</code> is like <code>pnm_writepamrow()</code> except that it takes the row contents in normalized form (composed of normalized tuples (<code>tuplen</code>) instead of basic form (<code>tuple</code>). </p>
-<p> <code>pnm_formatpamrow()</code> is like <code>pnm_writepamrow()</code>, except that instead of writing a row to a file, it places the same bytes that would go in the file in a buffer you supply. There isn&#8217;t an equivalent function to construct an image header; i.e. there is no analog to <code>pnm_writepaminit()</code>. But the header format, particularly for PAM, is so simple that you can easily build it yourself with standard C library string functions. </p>
-<p> <code>pnm_formatpamrow()</code> was new in Netpbm 10.25 (October 2004). </p>
-<h3>Transforming Pixels</h3>
-<p> <code>Synopsis</code> </p>
-<p> <code>void pnm_YCbCrtuple(</code> <code>tuple </code><i>tuple</i><code>,</code> <code>double *</code><i>YP</i><code>,</code> <code>double *</code><i>CrP</i><code>,</code> <code>double *</code><i>CbP</i><code>);</code> </p>
-<p> <code>void pnm_YCbCr_to_rgbtuple(</code> <code>const struct pam * const </code><i>pamP</i><code>,</code> <code>tuple const </code><i>tuple</i><code>,</code> <code>double const </code><i>Y</i><code>,</code> <code>double const </code><i>Cb</i><code>,</code> <code>double const </code><i>Cr</i><code>,</code> <code>int * const </code><i>overflowP</i><code>);</code> </p>
-<p> <code>extern double pnm_lumin_factor[3];</code> </p>
-<p> <code>void pnm_normalizetuple(</code> <code>struct pam * const </code><i>pamP</i><code>,</code> <code>tuple const </code><i>tuple</i><code>,</code> <code>tuplen const </code><i>tuplen</i><code>);</code> </p>
-<p> <code>void pnm_unnormalizetuple(</code> <code>struct pam * const </code><i>pamP</i><code>,</code> <code>tuplen const </code><i>tuplen</i><code>,</code> <code>tuple const </code><i>tuple</i><code>);</code> </p>
-<p> <code>void pnm_normalizeRow(</code> <code>struct pam * const </code><i>pamP</i><code>,</code> <code>const tuple * const </code><i>tuplerow</i><code>,</code> <code>pnm_transformMap * const </code><i>transform</i><code>,</code> <code>tuplen * const </code><i>tuplenrow</i><code>);</code> </p>
-<p> <code>void pnm_unnormalizeRow(</code> <code>struct pam * const </code><i>pamP</i><code>,</code> <code>const tuplen * const </code><i>tuplenrow</i><code>,</code> <code>pnm_transformMap * const </code><i>transform</i><code>,</code> <code>tuple * const </code><i>tuplerow</i><code>);</code> </p>
-<p> <code>void pnm_gammarown(</code> <code>struct pam * const </code><i>pamP</i><code>,</code> <code>tuplen * const </code><i>row</i><code>);</code> </p>
-<p> <code>void pnm_ungammarown(</code> <code>struct pam * const </code><i>pamP</i><code>,</code> <code>tuplen * const </code><i>row</i><code>);</code> </p>
-<p> <code>void pnm_applyopacityrown(</code> <code>struct pam * const </code><i>pamP</i><code>,</code> <code>tuplen * const </code><i>tuplenrow</i><code>);</code> </p>
-<p> <code>void pnm_unapplyopacityrown(</code> <code>struct pam * const </code><i>pamP</i><code>,</code> <code>tuplen * const </code><i>tuplenrow</i><code>);</code> </p>
-<p> <code>pnm_transformMap * pnm_creategammatransform(</code> <code>const struct pam * const </code><i>pamP</i><code>);</code> </p>
-<p> <code>void pnm_freegammatransform(</code> <code>const pnm_transformMap * const </code><i>transform</i><code>,</code> <code>const struct pam * const </code><i>pamP</i><code>);</code> </p>
-<p> <code>pnm_transformMap * pnm_createungammatransform(</code> <code>const struct pam * const </code><i>pamP</i><code>);</code> </p>
-<p> <code>void pnm_freeungammatransform(</code> <code>const pnm_transformMap * const </code><i>transform</i><code>,</code> <code>const struct pam * const </code><i>pamP</i><code>);</code> </p>
-<p> <code>Description</code> </p>
-<p> <code>pnm_YCbCrtuple()</code> returns the Y/Cb/Cr luminance/chrominance representation of the color represented by the input tuple, assuming that the tuple is an RGB color representation (which is the case if it was read from a PPM image). The output components are based on the same scale (maxval) as the input tuple, but are floating point nonetheless to avoid losing information due to rounding. Divide them by the maxval to get normalized [0..1] values. </p>
-<p> <code>pnm_YCbCr_to_rgbtuple()</code> does the reverse. <i>pamP</i> indicates the maxval for the returned <i>tuple</i>, and the <i>Y</i>, <i>Cb</i>, and <i>Cr</i> arguments are of the same scale. </p>
-<p> It is possible for <i>Y</i>, <i>Cb</i>, and <i>Cr</i> to describe a color that cannot be represented in RGB form. In that case, <code>pnm_YCbCr_to_rgbtuple()</code> chooses a color as close as possible (by clipping each component to 0 and the maxval) and sets *overflowP true. It otherwise sets *overflowP false. </p>
-<p> <code>pnm_lumin_factor[]</code> is the factors (weights) one uses to compute the intensity of a color (according to some standard &#8212; I don&#8217;t know which). pnm_lumin_factor[0] is for the red component, [1] is for the green, and [2] is for the blue. They add up to 1. </p>
-<p> <code>pnm_gammarown()</code> and <code>pnm_ungammarown()</code> apply and unapply gamma correction to a row of an image using the same transformation as <code>pm_gamma709()</code> and <code>pm_ungamma709()</code> . Note that these operate on a row of normalized tuples (<code>tuplen</code>, not <code>tuple</code>). </p>
-<p> <code>pnm_applyopacityrown()</code> reduces the intensity of samples in accordance with the opacity plane of an image. The opacity plane, if it exists, tells how much of the light from that pixel should show when the image is composed with another image. You use <code>pnm_applyopacityrown()</code> in preparation for doing such a composition. For example, if the opacity plane says that the left half of the image is 50% opaque and the right half 100% opaque, <code>pnm_applyopacityrown()</code> will reduce the intensity of each sample of each tuple (pixel) in the left half of the image by 50%, and leave the rest alone. </p>
-<p> If the image does not have an opacity plane (i.e. its tuple type is not one that <code>libnetpbm</code> recognizes as having an opacity plane), <code>pnm_applyopacityrown()</code> does nothing (which is the same as assuming opacity 100%). The tuple types that <code>libnetpbm</code> recognizes as having opacity are <code>RGB_ALPHA</code> and <code>GRAYSCALE_ALPHA</code>. </p>
-<p> <code>pnm_unapplyopacityrown()</code> does the reverse. It assumes the intensities are already reduced according to the opacity plane, and raises back to normal. </p>
-<p> <code>pnm_applyopacityrown()</code> works on (takes as input and produces as output) <i>normalized</i>, <i>intensity-proportional</i> tuples. That means you will typically read the row from the image file with <code>pnm_readpamrown()</code> and then gamma-correct it with <code>pnm_ungammarown()</code>, and then do <code>pnm_applyopacityrown()</code>. You then manipulate the row further (perhaps add it with other rows you&#8217;ve processed similarly), then do <code>pnm_unapplyopacityrown()</code>, then <code>pnm_gammarown()</code>, then <code>pnm_writepamrown()</code>. </p>
-<p> <code>pnm_applyopacityrown()</code> and <code>pnm_unapplyopacityrown()</code> were new in Netpbm 10.25 (October 2004). </p>
-<p> <code>pnm_normalizetuple()</code> and <code>pnm_unnormalizetuple()</code> convert between a <code>tuple</code> data type and a <code>tuplen</code> data type. The former represents a sample value using the same unsigned integer that is in the PAM image, while the latter represents a sample value as a number scaled by the maxval to the range 0..1. I.e. <code>pnm_normalizetuple()</code> divides every sample value by the maxval and <code>pnm_unnormalizetuple()</code> multiples every sample by the maxval. </p>
-<p> <code>pnm_normalizeRow()</code> and <code>pnm_unnormalizeRow()</code> do the same thing on an entire tuple row, but also have an extra feature: You can specify a transform function to be applied in addition. Typically, this is a gamma transform function. You can of course more easily apply your transform function separately from normalizing, but doing it all at once is usually way faster. Why? Because you can use a lookup table that is indexed by an integer on one side and produces a floating point number on the other. To do it separately, you&#8217;d either have to do floating point arithmetic on the normalized value or do the transform on the integer values and lose a lot of precision. </p>
-<p> If you don&#8217;t have any transformation to apply, just specify <code>NULL</code> for the <i>transform</i> argument and the function will just normalize (i.e. divide or multiply by the maxval). </p>
-<p> Here&#8217;s an example of doing a transformation. The example composes two images together, something that has to be done with intensity-linear sample values. </p>
-<pre><code>
-pnm_transformMap *const transform1 = pnm_createungammatransform(&amp;inpam1);
-pnm_transformMap *const transform2 = pnm_createungammatransform(&amp;inpam2);
-pnm_transformMap *const transformOut = pnm_creategammatransform(&amp;outpam);
+<ul> <li><b>PBM Function Manual</b>(1),</li> <li><b>PGM Function Manual</b>(1),</li> <li><b>PPM Function Manual</b>(1),</li> <li><b>PNM Function Manual</b>(1) <p>Note that you do <i>not</i> need those functions to process PBM, PGM, PPM, and PNM images. The functions in this manual are sufficient for that.</p> </li>
+</ul>
+<p>The PPM drawing functions are covered separately in <b>PPM Drawing Function Manual</b>(1).</p>
+<p>The PBM text font functions are convered separately in <b>PBM Font Function Manual</b>(1).</p>
+<p>For introductory and general information using <b>libnetpbm</b>, see <b>Libnetpbm User's Guide</b>(1).</p>
+<p><b>libnetpbm</b> also contains functions that are not specifically oriented toward processing image data. Read about those in the <b>Libnetpbm Utility Manual</b>(1).</p>
+<p>To use these services, #include <b>pam.h</b>.</p>
+
+ <h2>Types</h2>
+<p>Here are some important types that you use with <b>libnetpbm</b>:</p>
+
+<dl> 
+<dt>sample</dt> 
+<dd>A sample of a Netpbm image. See the format specifications -- as an example, the red intensity of a particular pixel of a PPM image is a sample. This is an integer type.  </dd> 
+<dt>tuple</dt> 
+<dd>A tuple from a PAM image or the PAM equivalent of a PNM image. See the PAM format specification -- as an example, a pixel of a PPM image would be a tuple. A tuple is an array of samples.  </dd> 
+<dt>samplen</dt> 
+<dd>Same as <b>sample</b>, except in normalized form. This is a floating point type with a value in the range 0..1. 0 corresponds to a PAM/PNM sample value of 0. 1 corresponds to a PAM/PNM sample value equal to the image's maxval.  </dd> 
+<dt>tuplen</dt> 
+<dd>The same as <b>tuple</b>, except composed of normalized samples (<b>samplen</b>) instead of regular samples (<b>sample</b>).     </dd>
+</dl> <h3>struct pam</h3>
+<p>The main argument to most of the PAM functions is the address of a <b>pam</b> structure, which is defined as follows:</p>
+
+<pre>  
+    <b>struct pam {</b>
+        <b>int </b><i>size</i>
+        <b>int </b><i>len</i>
+        <b>FILE *</b><i>file   </i>
+        <b>int </b><i>format</i>
+        <b>int </b><i>plainformat</i>
+        <b>int </b><i>height</i>
+        <b>int </b><i>width</i>
+        <b>int </b><i>depth</i>
+        <b>sample </b><i>maxval</i>
+        <b>int </b><i>bytes_per_sample</i>
+        <b>char </b><i>tuple_type</i><b>[256]</b>
+        <b>int </b><i>allocation_depth</i>
+        <b>char **</b><i>comment_p</i><b>;</b>
+    <b>}</b>
+    <b></b>
+</pre>
+<p>See The Libnetbm User's Guide for information on the <b>pam</b> structure.</p>
+
+ <h2>Macros</h2>
+<p><b>PNM_MAXMAXVAL</b> is the maximum maxval that Netpbm images could historically have: 255. Many programs aren't capable of handling Netpbm images with a maxval larger than this. It's named this way for backward compatibility -- it had this name back when it was <i>the</i> maximum maxval.</p>
+<p><b>PNM_OVERALLMAXVAL</b> is the maximum maxval that Netpbm images can have today (65535).</p>
+<p><b>PBM_FORMAT</b>, <b>RPBM_FORMAT</b>, <b>PGM_FORMAT</b>, <b>RPGM_FORMAT</b>, <b>PPM_FORMAT</b>, <b>RPPM_FORMAT</b>, and <b>PAM_FORMAT</b> are the format codes of the various Netpbm formats. <b>RPBM_FORMAT</b> is the raw PBM format and <b>PBM_FORMAT</b> is the plain PBM format, and so on. See the <i>format</i> member of the <b>pam</b> structure .</p>
+<p><b>PAM_FORMAT_TYPE(</b><i>format</i><b>)</b> gives the type of a format, given the format code. The types of formats are PBM, PGM, PPM, and PAM and macros for the type codes are, respectively, PBM_TYPE, PGM_TYPE, PPM_TYPE, and PAM_TYPE. Note that there are more format codes then there are format types because there are different format codes for the plain and raw subformats of each format.</p>
+<p>Macros for the tuple types that are defined by Netpbm are as follows. See the <i>tuple_type</i> member of the <b>pam</b> structure .</p>
+
+<ul> <li><b>PAM_PBM_TUPLETYPE</b></li> <li><b>PAM_PGM_TUPLETYPE</b></li> <li><b>PAM_PPM_TUPLETYPE</b></li> <li><b>PAM_PBM_ALPHA_TUPLETYPE</b></li> <li><b>PAM_PGM_ALPHA_TUPLETYPE</b></li> <li><b>PAM_PPM_ALPHA_TUPLETYPE</b>    </li>
+</ul> <h2>Functions</h2>
+<p>These interfaces are declared in <b>pam.h</b>.</p>
+ <h3>Memory Management</h3>
+<p><b>Synopsis</b></p>
+<p><b>tuple ** pnm_allocpamarray(</b> <b>struct pam *</b><i>pamP</i><b>);</b></p>
+<p><b>tuple * pnm_allocpamrow(</b> <b>struct pam *</b><i>pamP</i><b>);</b></p>
+<p><b>void pnm_freepamarray(</b> <b>tuple **</b><i>tuplearray</i><b>,</b> <b>struct pam *</b><i>pamP</i><b>);</b></p>
+<p><b>void pnm_freepamrow(</b> <b>tuple *</b><i>tuplerow</i><b>);</b></p>
+<p><b>tuple * allocpamtuple(</b> <b>struct pam *</b><i>pamP</i><b>);</b></p>
+<p><b>void pnm_freepamtuple(</b> <b>tuple </b><i>tuple</i> <b>);</b></p>
+<p><b>tuple * allocpamtuplen(</b> <b>struct pam *</b><i>pamP</i><b>);</b></p>
+<p><b>tuplen * pnm_allocpamrown(</b> <b>struct pam *</b><i>pamP</i><b>);</b></p>
+<p><b>void pnm_freepamrown(</b> <b>tuplen *</b><i>tuplenrow</i><b>);</b></p>
+
+<p><b>Description</b></p>
+<p><b>pnm_allocpamtuple</b> allocates space for a tuple. <br/> <b>pnm_freepamtuple</b> frees space allocated for a tuple.</p>
+<p><b>pnm_allocpamarray()</b> allocates space for an array of tuples. <b>pnm_freepamarray()</b> frees an array space allocated by <b>pnm_allocpamarray()</b> or <b>pnm_readpam()</b>.</p>
+<p><b>pnm_allocpamtuplen</b> is the same as <b>pnm_allocpamtuple</b> except that it allocates space for a tuple in the normalized form. <b>pnm_freepamtuplen</b> is similarly like <b>pnm_freepamtuple</b>.</p>
+<p><b>pnm_allocpamrow() </b> allocates space for a row of a PAM image, in basic form. <b>pnm_freepamrow()</b> frees it.</p>
+<p><b>pnm_allocpamrown()</b> is the same as <b>pnm_allocpamrow()</b> except that it allocates space for a PAM row in the normalized form. <b>pnm_freepamrown()</b> is similarly like <b>pnm_freepamrow</b>.</p>
+
+ <h3>Reading Netpbm Files</h3>
+<p><b>Synopsis</b></p>
+<p><b>void pnm_readpaminit(</b> <b>FILE *</b><i>file</i><b>,</b> <b>struct pam *</b><i>pamP</i><b>,</b> <b>int </b><i>size</i><b>);</b></p>
+<p><b>void pnm_readpamrow(</b> <b>struct pam *</b><i>pamP</i><b>,</b> <b>tuple *</b><i>tuplerow</i><b>);</b></p>
+<p><b>tuple ** pnm_readpam(</b> <b>FILE *</b><i>file</i><b>,</b> <b>struct pam *</b><i>pamP</i><b>,</b> <b>int </b><i>size</i><b>);</b></p>
+<p><b>void pnm_readpamrown(</b> <b>struct pam *</b><i>pamP</i><b>,</b> <b>tuplen *</b><i>tuplenrow</i><b>);</b></p>
+
+<p><b>Description</b></p>
+<p><b>pnm_readpaminit()</b> reads the header of a Netpbm image.</p>
+<p>See above for a general description of the <i>pamP</i> argument.</p>
+<p><b>pnm_readpaminit()</b> returns the information from the header in the <b>*</b><i>pamP</i> structure. It does not require any members of <b>*</b><i>pamP</i> through <b>tuple_type</b> to be set at invocation, and sets all of those members. It expects all members after <b>tuple_type</b> to be meaningful.</p>
+<p><i>size</i> is the size of the <b>*</b><i>pamP</i> structure as understood by the program processing the image. <b>pnm_readpaminit()</b> does not attempt to use or set any members of the structure beyond that. The point of this argument is that the definition of the structure may change over time, with additional fields being added to the end. This argument allows <b>pnm_readpaminit</b> to distinguish between a new program that wants to exploit the additional features and an old program that cannot (or a new program that just doesn't want to deal with the added complexity). At a minimum, this size must contain the members up through <b>tuple_type</b>. You should use the <b>PAM_STRUCT_SIZE</b> macro to compute this argument. E.g. <b>PAM_STRUCT_SIZE(tuple_type)</b>.</p>
+<p><b>PAM_STRUCT_SIZE</b> was introduced in Netpbm 10.23 (July 2004). In older Netpbm, you can just use sizeof(), but then your code is <i>not</i> forward compatible at the source code level with newer libnetpbm (because when you compile it with newer libnetpbm header files, you'll be saying your structure contains all the new members that have been invented, but your code doesn't actually initialize them). So you might want to compute a proper size yourself.</p>
+<p>The function expects to find the image file positioned to the start of the header and leaves it positioned to the start of the raster.</p>
+<p><b>pnm_readpamrow()</b> reads a row of the raster from a Netpbm image file. It expects all of the members of the <b>*pamP</b> structure to be set upon invocation and does not modify any of them. It expects to find the file positioned to the start of the row in question in the raster and leaves it positioned just after it. It returns the row as the array of tuples <i>tuplerow</i>, which must already have its column pointers set up so that it forms a C 2-dimensional array. The leftmost tuple is Element 0 of this array.</p>
+<p><b>pnm_readpam()</b> reads an entire image from a PAM or PNM image file and allocates the space in which to return the raster. It expects to find the file positioned to the first byte of the image and leaves it positioned just after the image.</p>
+<p><b>*</b><i>pamP</i> is the same as for <b>pnm_readpaminit()</b>.</p>
+<p>The return value is a newly allocated array of the rows of the image, with the top row being Element 0 of the array. Each row is represented as <b>pnm_readpamrow()</b> would return.</p>
+<p>The return value is also effectively a 3-dimensional C array of samples, with the dimensions corresponding to the height, width, and depth of the image, in that order.</p>
+<p><b>pnm_readpam()</b> combines the functions of <b>pnm_allocpamarray()</b>, <b>pnm_readpaminit()</b>, and iterations of <b>pnm_readpamrow()</b>. It may require more dynamic storage than you can afford.</p>
+<p><b>pnm_readpamrown()</b> is like <b>pnm_readpamrow()</b> except that it returns the row contents in normalized form (composed of normalized tuples (<b>tuplen</b>) instead of basic form (<b>tuple</b>).</p>
+<p><b>pnm_readpaminit()</b> and <b>pnm_readpam</b> abort the program with a message to Standard Error if the PAM or PNM image header is not syntactically valid, including if it contains a number too large to be processed using the system's normal data structures (to wit, a number that won't fit in a C 'int').</p>
+ <h3>Writing Netpbm Files</h3>
+<p><b>Synopsis</b></p>
+<p><b>void pnm_writepaminit(</b> <b>struct pam *</b><i>pamP</i><b>);</b></p>
+<p><b>void pnm_writepamrow(</b> <b>struct pam *</b><i>pamP</i><b>,</b> <b>const tuple *</b><i>tuplerow</i><b>);</b></p>
+<p><b>void pnm_writepam(</b> <b>struct pam *</b><i>pamP</i><b>,</b> <b>const tuple * const *</b><i>tuplearray</i><b>);</b></p>
+<p><b>void pnm_writepamrown(</b> <b>struct pam *</b><i>pamP</i><b>,</b> <b>const tuplen *</b><i>tuplerown</i><b>);</b></p>
+<p><b>void pnm_formatpamrow(</b> <b>struct pam *</b><i>pamP</i><b>,</b> <b>const tuple *</b><i>tuplerow</i> <b>unsigned char * const </b><i>outbuf</i><b>,</b> <b>unsigned int * const </b><i>rowSizeP</i> <b>);</b></p>
+<p><b>Description</b></p>
+<p><b>pnm_writepaminit()</b> writes the header of a PAM or PNM image and computes some of the fields of the pam structure.</p>
+<p>See above for a description of the <i>pamP</i> argument.</p>
+<p>The following members of the <b>*</b><i>pamP</i> structure must be set upon invocation to tell the function how and what to write. <b>size</b>, <b>len</b>, <b>file</b>, <b>format</b>, <b>height</b>, <b>width</b>, <b>depth</b>, <b>maxval</b>. Furthermore, if <b>format</b> is <b>PAM_FORMAT</b>, <b>tuple_type</b> must be set and if <b>format</b> is <i>not</i> <b>PAM_FORMAT</b>, <b>plainformat</b> must be set.</p>
+<p><b>pnm_writepaminit()</b> sets the <b>bytes_per_sample</b> member based on the information supplied.</p>
+<p><b>pnm_writepamrow()</b> writes a row of the raster into a PAM or PNM image file. It expects to find the file positioned where the row should start and leaves it positioned just after the row. The function requires all the elements of <b>*</b><i>pamP</i> to be set upon invocation and doesn't modify them.</p>
+<p><i>tuplerow</i> is an array of tuples representing the row. The leftmost tuple is Element 0 of this array.</p>
+<p><b>pnm_writepam()</b> writes an entire PAM or PNM image to a PAM or PNM image file. It expects to find the file positioned to where the image should start and leaves it positioned just after the image.</p>
+<p>The members of the <b>*</b><i>pamP</i> structure that must be set up invocation, and their meanings, is the same as for <b>pnm_writepaminit</b>.</p>
+<p><b>pnm_writepam()</b> sets the <b>bytes_per_sample</b> member based on the information supplied.</p>
+<p><i>tuplearray</i> is an array of rows such that you would pass to <b>pnm_writepamrow()</b>, with the top row being Element 0 of the array.</p>
+<p><b>pnm_writepam()</b> combines the functions of <b>pnm_writepaminit()</b>, and iterations of <b>pnm_writepamrow()</b>. Its raster input may be more storage than you can afford.</p>
+<p><b>pnm_writepamrown()</b> is like <b>pnm_writepamrow()</b> except that it takes the row contents in normalized form (composed of normalized tuples (<b>tuplen</b>) instead of basic form (<b>tuple</b>).</p>
+<p><b>pnm_formatpamrow()</b> is like <b>pnm_writepamrow()</b>, except that instead of writing a row to a file, it places the same bytes that would go in the file in a buffer you supply. There isn't an equivalent function to construct an image header; i.e. there is no analog to <b>pnm_writepaminit()</b>. But the header format, particularly for PAM, is so simple that you can easily build it yourself with standard C library string functions.</p>
+<p><b>pnm_formatpamrow()</b> was new in Netpbm 10.25 (October 2004).</p>
+ <h3>Transforming Pixels</h3>
+<p><b>Synopsis</b></p>
+<p><b>void pnm_YCbCrtuple(</b> <b>tuple </b><i>tuple</i><b>,</b> <b>double *</b><i>YP</i><b>,</b> <b>double *</b><i>CrP</i><b>,</b> <b>double *</b><i>CbP</i><b>);</b></p>
+<p><b>void pnm_YCbCr_to_rgbtuple(</b> <b>const struct pam * const </b><i>pamP</i><b>,</b> <b>tuple const </b><i>tuple</i><b>,</b> <b>double const </b><i>Y</i><b>,</b> <b>double const </b><i>Cb</i><b>,</b> <b>double const </b><i>Cr</i><b>,</b> <b>int * const </b><i>overflowP</i><b>);</b></p>
+<p><b>extern double pnm_lumin_factor[3];</b></p>
+<p><b>void pnm_normalizetuple(</b> <b>struct pam * const </b><i>pamP</i><b>,</b> <b>tuple const </b><i>tuple</i><b>,</b> <b>tuplen const </b><i>tuplen</i><b>);</b></p>
+<p><b>void pnm_unnormalizetuple(</b> <b>struct pam * const </b><i>pamP</i><b>,</b> <b>tuplen const </b><i>tuplen</i><b>,</b> <b>tuple const </b><i>tuple</i><b>);</b></p>
+<p><b>void pnm_normalizeRow(</b> <b>struct pam * const </b><i>pamP</i><b>,</b> <b>const tuple * const </b><i>tuplerow</i><b>,</b> <b>pnm_transformMap * const </b><i>transform</i><b>,</b> <b>tuplen * const </b><i>tuplenrow</i><b>);</b></p>
+<p><b>void pnm_unnormalizeRow(</b> <b>struct pam * const </b><i>pamP</i><b>,</b> <b>const tuplen * const </b><i>tuplenrow</i><b>,</b> <b>pnm_transformMap * const </b><i>transform</i><b>,</b> <b>tuple * const </b><i>tuplerow</i><b>);</b></p>
+<p><b>void pnm_gammarown(</b> <b>struct pam * const </b><i>pamP</i><b>,</b> <b>tuplen * const </b><i>row</i><b>);</b></p>
+<p><b>void pnm_ungammarown(</b> <b>struct pam * const </b><i>pamP</i><b>,</b> <b>tuplen * const </b><i>row</i><b>);</b></p>
+<p><b>void pnm_applyopacityrown(</b> <b>struct pam * const </b><i>pamP</i><b>,</b> <b>tuplen * const </b><i>tuplenrow</i><b>);</b></p>
+<p><b>void pnm_unapplyopacityrown(</b> <b>struct pam * const </b><i>pamP</i><b>,</b> <b>tuplen * const </b><i>tuplenrow</i><b>);</b></p>
+<p><b>pnm_transformMap * pnm_creategammatransform(</b> <b>const struct pam * const </b><i>pamP</i><b>);</b></p>
+<p><b>void pnm_freegammatransform(</b> <b>const pnm_transformMap * const </b><i>transform</i><b>,</b> <b>const struct pam * const </b><i>pamP</i><b>);</b></p>
+<p><b>pnm_transformMap * pnm_createungammatransform(</b> <b>const struct pam * const </b><i>pamP</i><b>);</b></p>
+<p><b>void pnm_freeungammatransform(</b> <b>const pnm_transformMap * const </b><i>transform</i><b>,</b> <b>const struct pam * const </b><i>pamP</i><b>);</b></p>
+
+<p><b>Description</b></p>
+<p><b>pnm_YCbCrtuple()</b> returns the Y/Cb/Cr luminance/chrominance representation of the color represented by the input tuple, assuming that the tuple is an RGB color representation (which is the case if it was read from a PPM image). The output components are based on the same scale (maxval) as the input tuple, but are floating point nonetheless to avoid losing information because of rounding. Divide them by the maxval to get normalized [0..1] values.</p>
+<p><b>pnm_YCbCr_to_rgbtuple()</b> does the reverse. <i>pamP</i> indicates the maxval for the returned <i>tuple</i>, and the <i>Y</i>, <i>Cb</i>, and <i>Cr</i> arguments are of the same scale.</p>
+<p>It is possible for <i>Y</i>, <i>Cb</i>, and <i>Cr</i> to describe a color that cannot be represented in RGB form. In that case, <b>pnm_YCbCr_to_rgbtuple()</b> chooses a color as close as possible (by clipping each component to 0 and the maxval) and sets *overflowP true. It otherwise sets *overflowP false.</p>
+
+<p><b>pnm_lumin_factor[]</b> is the factors (weights) one uses to compute the intensity of a color (according to some standard -- I don't know which). pnm_lumin_factor[0] is for the red component, [1] is for the green, and [2] is for the blue. They add up to 1.</p>
+<p><b>pnm_gammarown()</b> and <b>pnm_ungammarown()</b> apply and unapply gamma correction to a row of an image using the same transformation as <b>pm_gamma709()</b> and <b>pm_ungamma709()</b> . Note that these operate on a row of normalized tuples (<b>tuplen</b>, not <b>tuple</b>).</p>
+<p><b>pnm_applyopacityrown()</b> reduces the intensity of samples in accordance with the opacity plane of an image. The opacity plane, if it exists, tells how much of the light from that pixel should show when the image is composed with another image. You use <b>pnm_applyopacityrown()</b> in preparation for doing such a composition. For example, if the opacity plane says that the left half of the image is 50% opaque and the right half 100% opaque, <b>pnm_applyopacityrown()</b> will reduce the intensity of each sample of each tuple (pixel) in the left half of the image by 50%, and leave the rest alone.</p>
+<p>If the image does not have an opacity plane (i.e. its tuple type is not one that <b>libnetpbm</b> recognizes as having an opacity plane), <b>pnm_applyopacityrown()</b> does nothing (which is the same as assuming opacity 100%). The tuple types that <b>libnetpbm</b> recognizes as having opacity are <b>RGB_ALPHA</b> and <b>GRAYSCALE_ALPHA</b>.</p>
+<p><b>pnm_unapplyopacityrown()</b> does the reverse. It assumes the intensities are already reduced according to the opacity plane, and raises back to normal.</p>
+<p><b>pnm_applyopacityrown()</b> works on (takes as input and produces as output) <i>normalized</i>, <i>intensity-proportional</i> tuples. That means you will typically read the row from the image file with <b>pnm_readpamrown()</b> and then gamma-correct it with <b>pnm_ungammarown()</b>, and then do <b>pnm_applyopacityrown()</b>. You then manipulate the row further (perhaps add it with other rows you've processed similarly), then do <b>pnm_unapplyopacityrown()</b>, then <b>pnm_gammarown()</b>, then <b>pnm_writepamrown()</b>.</p>
+<p><b>pnm_applyopacityrown()</b> and <b>pnm_unapplyopacityrown()</b> were new in Netpbm 10.25 (October 2004).</p>
+<p><b>pnm_normalizetuple()</b> and <b>pnm_unnormalizetuple()</b> convert between a <b>tuple</b> data type and a <b>tuplen</b> data type. The former represents a sample value using the same unsigned integer that is in the PAM image, while the latter represents a sample value as a number scaled by the maxval to the range 0..1. I.e. <b>pnm_normalizetuple()</b> divides every sample value by the maxval and <b>pnm_unnormalizetuple()</b> multiples every sample by the maxval.</p>
+<p><b>pnm_normalizeRow()</b> and <b>pnm_unnormalizeRow()</b> do the same thing on an entire tuple row, but also have an extra feature: You can specify a transform function to be applied in addition. Typically, this is a gamma transform function. You can of course more easily apply your transform function separately from normalizing, but doing it all at once is usually way faster. Why? Because you can use a lookup table that is indexed by an integer on one side and produces a floating point number on the other. To do it separately, you'd either have to do floating point arithmetic on the normalized value or do the transform on the integer values and lose a lot of precision.</p>
+<p>If you don't have any transformation to apply, just specify <b>NULL</b> for the <i>transform</i> argument and the function will just normalize (i.e. divide or multiply by the maxval).</p>
+<p>Here's an example of doing a transformation. The example composes two images together, something that has to be done with intensity-linear sample values.</p>
+
+<pre>pnm_transformMap * const transform1 = pnm_createungammatransform(&amp;inpam1);
+pnm_transformMap * const transform2 = pnm_createungammatransform(&amp;inpam2);
+pnm_transformMap * const transformOut = pnm_creategammatransform(&amp;outpam);
 pnm_readpamrow(&amp;inpam1, inrow1);
 pnm_readpamrow(&amp;inpam2, inrow2);
 pnm_normalizeRow(&amp;inpam1, inrow1, transform1, normInrow1);
 pnm_normalizeRow(&amp;inpam2, inrow2, transform2, normInrow2);
 for (col = 0; col &lt; outpam.width; ++col)
-    normOutrow[col] = (normInrow1[col] + normInrow2[col]) / 2;
+    normOutrow[col] = (normInrow1[col] + normInrow2[col])/2;
 pnm_unnormalizeRow(&amp;outpam, normOutrow, transformOut, outrow);
 pnm_writepamrow(&amp;outpam, outrow);
-</code></pre>
-<p> To specify a transform, you must create a special <code>pnm_transformMap</code> object and pass it as the <i>transform</i> argument. Typically, your transform is a gamma transformation because you want to work in intensity-proportional sample values and the PAM image format uses gamma-adjusted ones. In that case, just use <code>pnm_creategammatransform()</code> and <code>pnm_createungammatransform()</code> to create this object and don&#8217;t worry about what&#8217;s inside it. </p>
-<p> <code>pnm_creategammatransform()</code> and <code>pnm_createungammatransform()</code> create objects that you use with <code>pnm_normalizeRow()</code> and <code>pnm_unnormalizeRow()</code> as described above. The created object describes a transform that applies or reverses the ITU-R Recommendation BT.709 gamma adjustment that is used in PAM visual images and normalizes or unnormalizes the sample values. </p>
-<p> <code>pnm_freegammatransform()</code> and <code>pnm_freeungammatransform()</code> destroy the objects. </p>
-<h3>Miscellaneous</h3>
-<p> <code>Synopsis</code> </p>
-<p> <code>void pnm_checkpam(</code> <code>struct pam *</code><i>pamP</i><code>,</code> <code>const enum pm_check_type </code><i>check_type</i><code>,</code> <code>enum pm_check_code *</code><i>retvalP</i><code>);</code> </p>
-<p> <code>void pnm_nextimage(</code> <code>FILE *</code><i>file</i><code>,</code> <code>int * const </code><i>eofP</i><code>);</code> </p>
-<p> <code>Description</code> </p>
-<p> <code>pnm_checkpam()</code> checks for the common file integrity error where the file is the wrong size to contain the raster, according to the information in the header. </p>
-<p> <code>pnm_nextimage()</code>positions a Netpbm image input file to the next image in it (so that a subsequent <code>pnm_readpaminit()</code> reads its header). </p>
+</pre>
+<p>To specify a transform, you must create a special <b>pnm_transformMap</b> object and pass it as the <i>transform</i> argument. Typically, your transform is a gamma transformation because you want to work in intensity-proportional sample values and the PAM image format uses gamma-adjusted ones. In that case, just use <b>pnm_creategammatransform()</b> and <b>pnm_createungammatransform()</b> to create this object and don't worry about what's inside it.</p>
+<p><b>pnm_creategammatransform()</b> and <b>pnm_createungammatransform()</b> create objects that you use with <b>pnm_normalizeRow()</b> and <b>pnm_unnormalizeRow()</b> as described above. The created object describes a transform that applies or reverses the ITU-R Recommendation BT.709 gamma adjustment that is used in PAM visual images and normalizes or unnormalizes the sample values.</p>
+<p><b>pnm_freegammatransform()</b> and <b>pnm_freeungammatransform()</b> destroy the objects.</p>
+ <h3>Color specification</h3>
+<p>These are functions you use that deal with names or identifiers for colors.</p>
+<p><b>Synopsis</b></p>
+<p><b>tuple pnm_parsecolor(</b> <b>const char * </b><i>colorname</i><b>,</b> <b>sample </b><i>maxval</i> <b>);</b></p>
+
+<p><b>tuple pnm_parsecolor2(</b> <b>const char * </b><i>colorname</i><b>,</b> <b>sample </b><i>maxval</i><b>,</b> <b>int </b><i>closeOk</i> <b>);</b></p>
+
+<p><b>tuplen pnm_parsecolorn(</b> <b>const char * </b><i>colorname</i> <b>);</b></p>
+<p><b>pnm_colorspec_rgb_integer(</b> <b>struct pam * </b><i>pamP</i><b>,</b> <b>tuple </b><i>color</i><b>,</b> <b>sample </b><i>maxval</i> <b>);</b></p>
+<p><b>pnm_colorspec_rgb_norm(</b> <b>struct pam * </b><i>pamP</i><b>,</b> <b>tuple </b><i>color</i> <b>unsigned int </b><i>digitCt</i> <b>);</b></p>
+<p><b>pnm_colorspec_rgb_x11(</b> <b>struct pam * </b><i>pamP</i><b>,</b> <b>tuple </b><i>color</i><b>,</b> <b>unsigned int </b><i>hexDigitCt</i> <b>);</b></p>
+<p><b>pnm_colorspec_dict(</b> <b>struct pam * </b><i>pamP</i><b>,</b> <b>tuple </b><i>color</i> <b>);</b></p>
+<p><b>pnm_colorspec_dict_close(</b> <b>struct pam * </b><i>pamP</i><b>,</b> <b>tuple </b><i>color</i> <b>);</b></p>
+
+<p><b>Description</b></p>
+<p>These functions deal with color names, either interpreting a given color name as a color or determining a color name for a given color. Examples of color names are 'pink' and 'rgbi:1.0/0.5/0.25'. See Color name for a description of the various ways Netpbm names colors.</p>
+
+<p><b>pnm_parsecolor</b>, <b>pnm_parsecolor2</b>, and <b>pnm_parsecolorn</b> return a color in the conventional form used by <b>libnetpbm</b> to represent a color, given a human-intelligible name for the color such as 'red' or 'rgbi:1.0/0.5/0.25'.</p>
+<p><b>pnm_parsecolorn</b> returns a normalized tuple (type <b>tuplen</b>), whereas <b>pnm_parsecolor</b> and <b>pnm_parsecolor2</b> return a tuple that <br/> uses an integer scale with a specified maxval.</p>
+<p>When you use an integer scale, only certain discrete colors can be represented, so the functions may round. For example, 'wheat' which is 245/222/179 with maxval 255, cannot be represented exactly with maxval 15, so if you call <b>pnm_parsecolor</b> to produce a wheat color tuple with maxval 15, you get 14/13/11, which is not quite the same. With <b>pnm_parsecolor2</b>, you get a warning message to Standard Error when such rounding occurs, unless you specify <i>closeOk</i> = true. <b>pnm_parsecolor</b> never warns about this.</p>
+<p><b>pnm_colorspec_rgb_integer</b> returns the color specification for the color <i>color</i> in integer/maxval form like 'rgb-255:0/128/254'. <i>maxval</i> is the maxval to be used in the color specification (255 in this example);</p>
+<p><b>pnm_colorspec_rgb_norm</b> returns the color specification for the color <i>color</i> in normalized form like 'rgbi:0.000/0.052/0.996'. <i>digitCt</i> is the number of digits after the decimal point (3 in this example). The function rounds and zero-fills as necessary.</p>
+<p><b>pnm_colorspec_rgb_x11</b> returns the color specification for the color <i>color</i> in X11 form like 'rgb:00/80/fe'. <i>hexDigitCt</i> is the number of hexadecimal digits to use for each component (2 in this example). The function rounds and zero-fills as necessary.</p>
+<p><b>pnm_colorspec_dict</b> returns the color specification for the color <i>color</i> as name such as 'pink' from the color dictionary. If the color is not in the dictionary, including where the function does not find a color dictionary file, the return value is null.</p>
+<p><b>pnm_colorspect_dict_close</b> is the same as <b>pnm_colorspec_dict</b> except that when the color is not in the dictionary, it returns the closest color to it that <i>is</i> in the dictionary. As an exception, if the function cannot find a color dictionary file or the file it finds does not contain even a single color definition, the function returns a null string.</p>
+
+<p>&lt;h5 id=&quot;colorname&quot;&gt;Color Name&lt;/h5&gt;</p>
+<p>Color names in Netpbm are ASCII text in one of the formats described below. This is what you use for the <i>colorname</i> argument of functions such as <b>pnm_parsecolor</b> and is the return value of functions such as <b>pnm_colorspec_rgb_norm</b>.</p>
+
+<ul> <li>a name, as defined in the system color dictionary .  </li> <li> <br/> An X11-style hexadecimal specifier: rgb:<i>r</i>/<i>g</i>/<i>b</i>, where <i>r</i>, <i>g</i>, and <i>b</i> are each 1- to 4-digit hexadecimal numbers. For each, the maxval is the maximum number that can be represented in the number of hexadecimal digits given. Example: rgb:01/ff/8000 specifies 1/255 red intensity, maximum green intensity, and about half blue intensity.  </li> <li> <br/> An X11-style decimal specifier: rgbi:<i>r</i>/<i>g</i>/<i>b</i>, where <i>r</i>, <i>g</i>, and <i>b</i> are floating point numbers from 0 to 1. Example: rgbi:1.0/0.5/.25.  </li> <li>rgb-<i>maxval</i>:<i>r</i>/<i>g</i>/<i>b</i>, where <i>r</i>, <i>g</i>, and <i>b</i> are decimal integers from 0 to <i>maxval</i>. Example: rgb-255:255/128/64. <i>maxval</i> can be from 1 to 65535. <p>This format was new in Netpbm 10.83 (June 2018).</p>  </li> <li>an old-X11-style hexadecimal triple: #rgb, #rrggbb, #rrrgggbbb, or #rrrrggggbbbb.  </li> <li>A triplet of decimal floating point numbers from 0.0 to 1.0, representing red, green, and blue intensities respectively, separated by commas. Example: 1.0,0.5,.25. This is for backwards compatibility; it was in use before MIT came up with the similar and preferred rgbi style).   </li>
+</ul>
+<p>If <i>colorname</i> does not conform to any of these formats, including the case that it is a name, but is not in the system color dictionary, <b>pnm_parsecolor()</b> <b>throws an error</b>(1).</p>
+
+ <h3>Miscellaneous</h3>
+<p><b>Synopsis</b></p>
+<p><b>void pnm_checkpam(</b> <b>struct pam *</b><i>pamP</i><b>,</b> <b>const enum pm_check_type </b><i>check_type</i><b>,</b> <b>enum pm_check_code *</b><i>retvalP</i><b>);</b></p>
+<p><b>void pnm_nextimage(</b> <b>FILE *</b><i>file</i><b>,</b> <b>int * const </b><i>eofP</i><b>);</b></p>
+<p><b>Description</b></p>
+<p><b>pnm_checkpam()</b> checks for the common file integrity error where the file is the wrong size to contain the raster, according to the information in the header.</p>
+<p><b>pnm_nextimage()</b>positions a Netpbm image input file to the next image in it (so that a subsequent <b>pnm_readpaminit()</b> reads its header).</p> <h2>DOCUMENT SOURCE</h2>
+<p>This manual page was generated by the Netpbm tool 'makeman' from HTML source. The master documentation is at</p>
+<dl> 
+ 
+<dd><b>http://netpbm.sourceforge.net/doc/libnetpbm_image.html</b></dd>
+</dl>

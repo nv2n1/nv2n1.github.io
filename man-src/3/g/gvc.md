@@ -8,23 +8,22 @@ url: "/docs/linux/man/3-gvc/"
 description: "libgvc – Graphviz context library"
 ---
 
-<p> <code>libgvc</code> &#8211; Graphviz context library</p>
-<h2>SYNOPSIS</h2>
-<pre><code>
-#include &lt;graphviz/gvc.h&gt;
+<p><b>libgvc</b> - Graphviz context library</p> <h2>SYNOPSIS</h2>
+<pre><code>#include &lt;graphviz/gvc.h&gt;
 /* set up a graphviz context */
-extern GVC_t *gvNEWcontext(char **info, char *user);
-extern char *gvUsername(void);
-/*  set up a graphviz context - alternative */
+extern GVC_t *gvNEWcontext(const lt_symlist_t *builtins, int demand_loading);
+/*  set up a graphviz context ‐ alternative */
 /*     (wraps the above two functions using info built into libgvc) */
 extern GVC_t *gvContext(void);
-/* parse command line args - minimally argv[0] sets layout engine */
+/* parse command line args ‐ minimally argv[0] sets layout engine */
 extern int gvParseArgs(GVC_t *gvc, int argc, char **argv);
 extern graph_t *gvNextInputGraph(GVC_t *gvc);
 /* Compute a layout using a specified engine */
 extern int gvLayout(GVC_t *gvc, graph_t *g, char *engine);
 /* Compute a layout using layout engine from command line args */
 extern int gvLayoutJobs(GVC_t *gvc, graph_t *g);
+/* Check if a layout has been done */
+extern bool gvLayoutDone(graph_t *g);
 /* Render layout into string attributes of the graph */
 extern void attach_attrs(graph_t *g);
 /* Parse an html string */
@@ -36,17 +35,15 @@ extern int gvRender(GVC_t *gvc, graph_t *g, char *format, FILE *out);
 extern int gvRenderFilename(GVC_t *gvc, graph_t *g, char *format, char *filename);
 /* Render layout according to -T and -o options found by gvParseArgs */
 extern int gvRenderJobs(GVC_t *gvc, graph_t *g);
-/* Clean up layout data structures - layouts are not nestable (yet) */
+/* Clean up layout data structures ‐ layouts are not nestable (yet) */
 extern int gvFreeLayout(GVC_t *gvc, graph_t *g);
 /* Clean up graphviz context */
 extern int gvFreeContext(GVC_t *gvc);
 /* Inquire about available plugins */
 /* See comment in gvc.h            */
-extern char **gvPluginList(GVC_t *gvc, char *kind, int *cnt, char *);
-</code></pre>
-<h2>DESCRIPTION</h2>
-<p> <i>libgvc</i> provides a context for applications wishing to manipulate and render graphs. It provides a command line parsing, common rendering code, and a plugin mechanism for renderers. </p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-dot/">dot</a></code>(1), <code><a href="/docs/linux/man/1-neato/">neato</a></code>(1), <code>libcdt</code>(3) <code>libgraph</code>(3) </p>
-<h2>AUTHOR</h2>
-<p> John Ellson (ellson [at] research.att.com), AT&amp;T </p>
+extern char** gvPluginList(GVC_t *gvc, char* kind, int* cnt, char*);</code></pre><h2>DESCRIPTION</h2>
+<p><i>libgvc</i> provides a context for applications wishing to manipulate and render graphs. It provides command line parsing, common rendering code, and a plugin mechanism for renderers.</p>
+ <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-dot/">dot</a></b>(1), <b><a href="/docs/linux/man/1-neato/">neato</a></b>(1), <b><a href="/docs/linux/man/3-cdt/">cdt</a></b>(3), <b><a href="/docs/linux/man/3-cgraph/">cgraph</a></b>(3)</p>
+ <h2>AUTHOR</h2>
+<p>John Ellson (ellson@research.att.com), AT&amp;T</p>
