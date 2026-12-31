@@ -5,28 +5,30 @@ name: "gpodder"
 section: "1"
 letter: "g"
 url: "/docs/linux/man/1-gpodder/"
-description: "gpodder – A Media aggregator and Podcast catcher"
+description: "gpodder – Media aggregator and podcast client"
 ---
 
-<p> gpodder &#8211; A Media aggregator and Podcast catcher</p>
-<h2>SYNOPSIS</h2>
-<p> <code>gpodder</code> [<i>options</i>]</p>
-<h2>DESCRIPTION</h2>
-<p> gPodder enables you to subscribe to RSS feeds and download podcast episodes from these feeds. </p>
-<p> Downloaded podcasts can either be synchronized to portable MP3 players (including iPods) or played back on the user&#8217;s desktop. </p>
-<p> See gpo(1) for the command-line interface.</p>
-<h2>OPTIONS</h2>
-<dl>
-<dt><code>--version</code></dt>
-<dd> show program&#8217;s version number and exit</dd>
-<dt><code>-h</code>, <code>--help</code></dt>
-<dd> show this help message and exit</dd>
-<dt><code>-v</code>, <code>--verbose</code></dt>
-<dd> Print debugging output to stdout</dd>
-<dt><code>-m</code>, <code>--maemo</code></dt>
-<dd> Start the Maemo 4 user interface</dd>
-<dt><code>-f</code>, <code>--fremantle</code></dt>
-<dd> Start the Maemo 5 user interface</dd>
-<dt><code>-s</code> URL, <code>--subscribe</code>=<i>URL</i></dt>
-<dd> Subscribe to the given URL </dd>
+<p>gpodder – Media aggregator and podcast client</p> <h2>SYNOPSIS</h2>
+<pre><code>gpodder [options]</code></pre><h2>DESCRIPTION</h2>
+<p>gPodder enables you to subscribe to media feeds (RSS, Atom, YouTube, Soundcloud and Vimeo) and automatically download new content.</p>
+<p>This is the gPodder GUI. See gpo(1) for the command-line interface.</p> <h2>OPTIONS</h2>
+<dl> 
+<dt><b>--version</b></dt> 
+<dd>show program's version number and exit</dd> 
+<dt><b>-h</b>, <b>--help</b></dt> 
+<dd>show this help message and exit</dd>
+<dd>Subscriptions:</dd></dl>
+<dl> 
+<dt><b>-s</b> URL, <b>--subscribe</b>=<i>URL</i></dt> 
+<dd>subscribe to the feed at URL</dd>
+<dd>Logging:</dd></dl>
+<dl> 
+<dt><b>-v</b>, <b>--verbose</b></dt> 
+<dd>print logging output on the console</dd> 
+<dt><b>-q</b>, <b>--quiet</b></dt> 
+<dd>reduce warnings on the console</dd>
+<dd>Advanced:</dd></dl>
+<dl> 
+<dt><b>--close-after-startup</b></dt> 
+<dd>exit once started up (for profiling)</dd>
 </dl>

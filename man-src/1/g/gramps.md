@@ -8,96 +8,91 @@ url: "/docs/linux/man/1-gramps/"
 description: "gramps – Genealogical Research and Analysis Management Programming System."
 ---
 
-<p> gramps &#8211; Genealogical Research and Analysis Management Programming System. </p>
-<h2>SYNOPSIS</h2>
-<p> <code>gramps</code> [<code>-?|--help</code>] [<code>--usage</code>] [<code>--version</code>] [<code>-l</code>] [<code>-u|--force-unlock</code>] [<code>-O|--open=</code> <i>DATABASE</i> [<code>-f|--format=</code> <i>FORMAT</i>]] [<code>-i|--import=</code> <i>FILE</i> [<code>-f|--format=</code> <i>FORMAT</i>]] [<code>-i|--import=</code> <i>&#8230;</i>] [<code>-e|--export=</code> <i>FILE</i> [<code>-f|--format=</code> <i>FORMAT</i>]] [<code>-a|--action=</code> <i>ACTION</i>] [<code>-p|--options=</code> <i>OPTIONSTRING</i>]] [ <i>FILE</i> ] [<code>--version</code>] </p>
-<h2>DESCRIPTION</h2>
-<p> <i>Gramps</i> is a Free/OpenSource genealogy program. It is written in Python, using the GTK+/GNOME interface. Gramps should seem familiar to anyone who has used other genealogy programs before such as <i>Family Tree Maker (TM)</i>, <i>Personal Ancestral Files (TM)</i>, or the GNU Geneweb. It supports importing of the ever popular GEDCOM format which is used world wide by almost all other genealogy software. </p>
-<h2>OPTIONS</h2>
-<dl>
-<dt><code>gramps</code><i> FILE</i></dt>
-<dd> When <i>FILE</i> is given (without any flags) as a family tree name or as a family tree database directory, then it is opened and an interactive session is started. If FILE is a file format understood by GRAMPS, an empty family tree is created whose name is based on the <i>FILE</i> name and the data is imported into it. The rest of the options is ignored. This way of launching is suitable for using gramps as a handler for genealogical data in e.g. web browsers. This invocation can accept any data format native to gramps, see below. </dd>
-<dt><code>-f,--format=</code><i> FORMAT</i></dt>
-<dd> Explicitly specify format of <i>FILE</i> given by preceding <code>-i</code>, or <code>-e</code> option. If the <code>-f</code> option is not given for any <i>FILE</i>, the format of that file is guessed according to its extension or MIME-type. </dd>
-<p> Formats available for output are <code>gramps-xml</code> (guessed if <i>FILE</i> ends with <code>.gramps</code>), <code>gedcom</code> (guessed if <i>FILE</i> ends with <code>.ged</code>), or any file export available through the GRAMPS plugin system. </p>
-<p> Formats available for import are <code>grdb</code>, <code>gramps-xml</code>, <code>gedcom</code>, <code>gramps-pkg</code> (guessed if <i>FILE</i> ends with <code>.gpkg</code>), and <code>geneweb</code> (guessed if <i>FILE</i> ends with <code>.gw</code>). </p>
-<p> Formats available for export are <code>gramps-xml</code>, <code>gedcom</code>, <code>gramps-pkg</code>, <code>wft</code> (guessed if <i>FILE</i> ends with <code>.wft</code>), <code>geneweb</code>, and <code>iso</code> (never guessed, always specify with <code>-f</code> option). </p>
-<dt><code>-l</code></dt>
-<dd> Print a list of known family trees. </dd>
-<dt><code>-u,--force-unlock</code></dt>
-<dd> Unlock a locked database. </dd>
-<dt><code>-O,--open=</code><i> DATABASE</i></dt>
-<dd> Open <i>DATABASE</i> which must be an existing database directory or existing family tree name. If no action, import or export options are given on the command line then an interactive session is started using that database. </dd>
-<dt><code>-i,--import=</code><i> FILE</i></dt>
-<dd> Import data from <i>FILE</i>. If you haven&#8217;t specified a database then a temporary database is used; this is deleted when you exit gramps. </dd>
-<p> When more than one input file is given, each has to be preceded by <code>-i</code> flag. The files are imported in the specified order, i.e. <code>-i</code> <i>FILE1</i> <code>-i</code> <i>FILE2</i> and <code>-i</code> <i>FILE2</i> <code>-i</code> <i>FILE1</i> might produce different gramps IDs in the resulting database. </p>
-<dt><code>-a,--action=</code><i> ACTION</i></dt>
-<dd> Perform <i>ACTION</i> on the imported data. This is done after all imports are successfully completed. Currently available actions are <code>summary</code> (same as Reports-&gt;View-&gt;Summary), <code>check</code> (same as Tools-&gt;Database Processing-&gt;Check and Repair), <code>report</code> (generates report), and <code>tool</code> (runs a plugin tool). Both <code>report</code> and <code>tool</code> need the <i>OPTIONSTRING</i> supplied by the <code>-p</code> flag). </dd>
-<p> The <i>OPTIONSTRING</i> should satisfy the following conditions:<br/>
- It must not contain any spaces. If some arguments need to include spaces, the string should be enclosed with quotation marks, i.e., follow the shell syntax. Option string is a list of pairs with name and value (separated by the equality sign). The name and value pairs must be separated by commas. </p>
-<p> Most of the report or tools options are specific for each report or tool. However, there are some common options. </p>
-<p> <code>name=name</code><br/>
- This mandatory option determines which report or tool will be run. If the supplied <i>name</i> does not correspond to any available report or tool, an error message will be printed followed by the list of available reports or tools (depending on the <i>ACTION</i>). </p>
-<p> <code>show=all</code><br/>
- This will produce the list of names for all options available for a given report or tool. </p>
-<p> <code>show=optionname</code><br/>
- This will print the description of the functionality supplied by <i>optionname</i>, as well as what are the acceptable types and values for this option. </p>
-<p> Use the above options to find out everything about a given report. </p>
+<p>gramps – Genealogical Research and Analysis Management Programming System.</p> <h2>SYNOPSIS</h2>
+<pre><code>gramps [-? | --help] [--usage] [--version] [-l] [-L] [-u | --force-unlock] [-O | --open=DATABASE [-f | --format=FORMAT]] [-i | --import=FILE [-f | --format=FORMAT]] [--remove=FAMILY_TREE_PATTERN] [-e | --export=FILE [-f | --format=FORMAT]] [-a | --action=ACTION] [-p | --options=OPTION-STRING]] [FILE] [--version]</code></pre><h2>DESCRIPTION</h2>
+<p>Gramps is a Free, Open Source genealogy program. It is written in Python, using the GTK+/GNOME interface. Gramps should seem familiar to anyone who has used other genealogy programs before such as Family Tree Maker™, Personal Ancestral Files™, or the GNU Geneweb. It supports importing of the ever-popular GEDCOM format which is used worldwide by almost all other genealogy software.</p> <h2>OPTIONS</h2> <dl> 
+<dt><b><b>gramps</b> <i>FILE</i></b></dt> 
+<dd>When <i>FILE</i> is given (without any flags) as a family tree name or as a family tree database directory, then it is opened and an interactive session is started. If <i>FILE</i> is a file format understood by Gramps, an empty family tree is created whose name is based on the <i>FILE</i> name, and the data is imported into it. Any other options are ignored. This way of launching is suitable for using gramps as a handler for genealogical data in e.g. web browsers. This invocation can accept any data format native to gramps; see below.</dd> 
+<dt><b><b>-f</b>, <b>--format</b>=<i>FORMAT</i></b></dt> 
+<dd>Explicitly specify format of <i>FILE</i> given by preceding <b>-i</b> or <b>-e</b> option. If the <b>-f</b> option is not given for any <i>FILE</i>, the format of that file is guessed according to its extension or MIME type. <p>Formats available for export are <b>gramps-xml</b> (guessed if <i>FILE</i> ends with <i>.gramps</i>), <b>gedcom</b> (guessed if <i>FILE</i> ends with <i>.ged</i>), or any file export available through the Gramps plugin system.</p> <p>Formats available for import are <b>gramps-xml</b>, <b>gedcom</b>, <b>gramps-pkg</b> (guessed if <i>FILE</i> ends with <i>.gpkg</i>), and <b>geneweb</b> (guessed if <i>FILE</i> ends with <i>.gw</i>).</p> <p>Formats available for export are <b>gramps-xml</b>, <b>gedcom</b>, <b>gramps-pkg</b>, <b>wft</b> (guessed if <i>FILE</i> ends with <i>.wft</i>), <b>geneweb</b>.</p> </dd> 
+<dt><b><b>-l</b></b></dt> 
+<dd>Print a list of known family trees.</dd> 
+<dt><b><b>-L</b></b></dt> 
+<dd>Print a detailed list of known family trees.</dd> 
+<dt><b><b>-u</b>, <b>--force-unlock</b></b></dt> 
+<dd>Unlock a locked database.</dd> 
+<dt><b><b>-O</b>, <b>--open</b>=<i>DATABASE</i></b></dt> 
+<dd>Open <i>DATABASE</i> which must be an existing database directory or existing family tree name. If no action, import, or export options are given on the command line, then an interactive session is started using that database.</dd> 
+<dt><b><b>-i</b>, <b>--import</b>=<i>FILE</i></b></dt> 
+<dd>Import data from <i>FILE</i>. If no database was specified, then an empty database is created called Family Tree <i>x</i> (where <i>x</i> is an incrementing number). <p>When more than one input file is given, each has to be preceded by a <b>-i</b> flag. The files are imported in the specified order, e.g., <b>-i</b> <i>FILE1</i> <b>-i</b> <i>FILE2</i> and <b>-i</b> <i>FILE2</i> <b>-i</b> <i>FILE1</i> might produce different gramps IDs in the resulting database.</p> </dd> 
+<dt><b><b>-e</b>, <b>--export</b>=<i>FILE</i></b></dt> 
+<dd>Export data into <i>FILE</i>. For <b>gramps-xml</b>, <b>gedcom</b>, <b>wft</b>, <b>gramps-pkg</b>, and <b>geneweb</b>, the <i>FILE</i> is the name of the resulting file. <p>When more than one output file is given, each has to be preceded by a <b>-e</b> flag. The files are written one by one, in the specified order.</p> </dd> 
+<dt><b><b>-a</b>, <b>--action</b>=<i>ACTION</i></b></dt> 
+<dd>Perform <i>ACTION</i> on the imported data. This is done after all imports are successfully completed. Currently available actions are <b>summary</b> (same as Reports→View→Summary), <b>check</b> (same as Tools→Database Processing→Check and Repair), <b>report</b> (generates report), and tool (runs a plugin tool). Both <b>report</b> and <b>tool</b> need the <i>OPTION-STRING</i> supplied by the <b>-p</b> flag). <p>The <i>OPTION-STRING</i> should satisfy the following conditions:</p> </dd>
+</dl> <ul> <li>It should not contain any spaces.</li> <li>If some arguments need to include spaces, the string should be enclosed with quotation marks, following shell syntax.</li> <li>The option string is a list of pairs with name and value (separated by an equals sign).</li> <li>The name and value pairs must be separated by commas.</li>
+</ul>
+<p>Most of the report or tools options are specific for each report or tool. However, there are some common options.</p> <dl> 
+<dt><b><b>name</b>=<i>name</i></b></dt> 
+<dd>This mandatory option determines which report or tool will be run. If the supplied <i>name</i> does not correspond to any available report or tool, an error message will be printed followed by the list of available reports or tools (depending on the <i>ACTION</i>).</dd> 
+<dt><b><b>show</b>=<b>all</b></b></dt> 
+<dd>This will produce the list of names for all options available for a given report or tool.</dd> 
+<dt><b><b>show</b>=<i>optionname</i></b></dt> 
+<dd>This will print the description of the functionality supplied by <i>optionname</i>, as well as what are the acceptable types and values for this option.</dd>
 </dl>
-<p> When more than one output action is given, each has to be preceded by <code>-a</code> flag. The actions are performed one by one, in the specified order. </p>
-<dl>
-<dt><code>-d,--debug=</code><i> LOGGER_NAME</i></dt>
-<dd> Enables debug logs for development and testing. Look at the source code for details</dd>
-<dt><code>--version</code></dt>
-<dd> Prints the version number of gramps and then exits </dd>
-</dl>
-<h2>Operation</h2>
-<p> If the first argument on the command line does not start with dash (i.e. no flag), gramps will attempt to open the file with the name given by the first argument and start interactive session, ignoring the rest of the command line arguments. </p>
-<p> If the <code>-O</code> flag is given, then gramps will try opening the supplied database and then work with that data, as instructed by the further command line parameters. </p>
-<p> With or without the <code>-O</code> flag, there could be multiple imports, exports, and actions specified further on the command line by using <code>-i</code>, <code>-e</code>, and <code>-a</code> flags. </p>
-<p> The order of <code>-i</code>, <code>-e</code>, or <code>-a</code> options does not matter. The actual order always is: all imports (if any) -&gt; all actions (if any) -&gt; all exports (if any). But opening must always be first! </p>
-<p> If no <code>-O</code> or <code>-i</code> option is given, gramps will launch its main window and start the usual interactive session with the empty database, since there is no data to process, anyway. </p>
-<p> If no <code>-e</code> or <code>-a</code> options are given, gramps will launch its main window and start the usual interactive session with the database resulted from all imports. This database resides in the <code>import_db.grdb</code> under <code>~/.gramps/import</code> directory. </p>
-<p> The error encountered during import, export, or action, will be either dumped to <i>stdout</i> (if these are exceptions handled by gramps) or to <i>stderr</i> (if these are not handled). Use usual shell redirections of <i>stdout</i> and <i>stderr</i> to save messages and errors in files. </p>
-<h2>EXAMPLES</h2>
-<dl>
-<dt>To open an existing family tree and import an xml file into it, one may type:</dt>
-<dd> <code>gramps</code> <code>-O</code> <i>&#8216;My Family Tree&#8217;</i> <code>-i</code> <i>~/db3.gramps</i></dd>
-<dt>The above changes the opened family tree, to do the same, but import both in a temporary family tree and start an interactive session, one may type:</dt>
-<dd> <code>gramps</code> <code>-i</code> <i>&#8216;My Family Tree&#8217;</i> <code>-i</code> <i>~/db3.gramps</i></dd>
-<dt>To import four databases (whose formats can be determined from their names) and then check the resulting database for errors, one may type:</dt>
-<dd> <code>gramps</code> <code>-i</code> <i>file1.ged</i> <code>-i</code> <i>file2.tgz</i> <code>-i</code> <i>~/db3.gramps</i> <code>-i</code> <i>file4.wft</i> <code>-a</code> <i>check</i></dd>
-<dt>To explicitly specify the formats in the above example, append filenames with appropriate <code>-f</code> options:</dt>
-<dd> <code>gramps</code> <code>-i</code> <i>file1.ged</i> <code>-f</code> <i>gedcom</i> <code>-i</code> <i>file2.tgz</i> <code>-f</code> <i>gramps-pkg</i> <code>-i</code> <i>~/db3.gramps</i> <code>-f</code> <i>gramps-xml</i> <code>-i</code> <i>file4.wft</i> <code>-f</code> <i>wft</i> <code>-a</code> <i>check</i></dd>
-<dt>To record the database resulting from all imports, supply <code>-e</code> flag (use <code>-f</code> if the filename does not allow gramps to guess the format):</dt>
-<dd> <code>gramps</code> <code>-i</code> <i>file1.ged</i> <code>-i</code> <i>file2.tgz</i> <code>-e</code> <i>~/new-package</i> <code>-f</code> <i>gramps-pkg</i></dd>
-<dt>To import three databases and start interactive gramps session with the result:</dt>
-<dd> <code>gramps</code> <code>-i</code> <i>file1.ged</i> <code>-i</code> <i>file2.tgz</i> <code>-i</code> <i>~/db3.gramps</i></dd>
-<dt>To run the Verify tool from the commandline and output the result to stdout:</dt>
-<dd> <code>gramps</code> <code>-O</code> <i>&#8216;My Family Tree&#8217;</i> <code>-a</code> <i>tool</i> <code>-p</code> <code>name</code>=<i>verify</i></dd>
-<dt>Finally, to start normal interactive session type:</dt>
-<dd> <code>gramps</code> </dd>
-</dl>
+<p>Use the above options to find out everything about a given report.</p>
+<p>When more than one output action is given, each has to be preceded by a <b>-a</b> flag. The actions are performed one by one, in the specified order.</p>
+<dl> 
+<dt><b><b>-d</b>, <b>--debug</b>=<i>LOGGER_NAME</i></b></dt> 
+<dd>Enable debug logs for development and testing. Look at the source code for details.</dd> 
+<dt><b><b>--version</b></b></dt> 
+<dd>Print the version number of gramps and then exits.</dd>
+</dl><h2>OPERATION</h2>
+<p>If the first argument on the command line does not start with dash (i.e., no flag), gramps will attempt to open the file with the name given by the first argument and start an interactive session, ignoring the rest of the command line arguments.</p>
+<p>If the <b>-O</b> flag is given, then gramps will try opening the supplied database and then work with that data, as instructed by the further command line parameters.</p>
+<p>With or without the <b>-O</b> flag, further imports, exports, and actions may be specified on the command line by using <b>-i</b>, <b>-e</b>, and <b>-a</b> flags.</p>
+<p>The order of <b>-i</b>, <b>-e</b>, or <b>-a</b> options does not matter. The actual order they are processed always is: all imports (if any) → all actions (if any) → all exports (if any). But opening must always be first!</p>
+<p>If no <b>-O</b> or <b>-i</b> option is given, gramps will launch its main window and start the usual interactive session with an empty database, since there is no data to process anyway.</p>
+<p>If no <b>-e</b> or <b>-a</b> options are given, gramps will launch its main window and start the usual interactive session with the database resulting from all imports. This database resides in the <i>import_db.grdb</i> under the <i>~/.gramps/import</i> directory.</p>
+<p>Any errors encountered during import, export, or action will be dumped either to <i>stdout</i> (if these are exceptions handled by gramps) or to <i>stderr</i> (if these are not handled). Use usual shell redirections of <i>stdout</i> and <i>stderr</i> to save messages and errors to files.</p> <h2>EXAMPLES</h2>
+<p>To open an existing family tree and import an xml file into it, one may type:</p> 
+<pre>gramps -O 'My Family Tree' -i ~/db3.gramps
+</pre>
+<p>The above changes the opened family tree. To do the same, but import both in a temporary family tree and start an interactive session, one may type:</p> 
+<pre>gramps -i 'My Family Tree' -i ~/db3.gramps
+</pre>
+<p>To import four databases (whose formats can be determined from their names) and then check the resulting database for errors, one may type:</p> 
+<pre>gramps -i file1.ged -i file2.tgz -i ~/db3.gramps -i file4.wft -a check
+</pre>
+<p>To explicitly specify the formats in the above example, append filenames with appropriate <b>-f</b> options:</p> 
+<pre>gramps -i file1.ged -f gedcom -i file2.tgz -f gramps-pkg \
+-i ~/db3.gramps -f gramps-xml -i file4.wft -f wft -a check
+</pre>
+<p>To record the database resulting from all imports, supply a <b>-e</b> flag (use <b>-f</b> if the filename does not allow gramps to guess the format):</p> 
+<pre>gramps -i file1.ged -i file2.tgz -e ~/new-package -f gramps-pkg
+</pre>
+<p>To import three databases and start an interactive gramps session with the result:</p> 
+<pre>gramps -i file1.ged -i file2.tgz -i ~/db3.gramps
+</pre>
+<p>To run the Verify tool from the commandline and output the result to <i>stdout</i>:</p> 
+<pre>gramps -O 'My Family Tree' -a tool -p name= verify
+</pre>
+<p>Finally, to start a normal interactive session type:</p> 
+<pre>gramps
+</pre>
 <h2>ENVIRONMENT VARIABLES</h2>
-<p> The program checks whether these environment variables are set: </p>
-<p> <code>LANG</code> &#8211; describe, which language to use: Ex.: for polish language this variable has to be set to pl_PL.UTF-8. </p>
-<p> <code>GRAMPSHOME</code> &#8211; if set, force GRAMPS to use the specified directory to keep program settings and databases there. By default, this variable is not set and gramps assumes that the folder with all databases and profile settings should be created within the user profile folder (described by environment variable HOME for Linux or USERPROFILE for Windows 2000/XP). </p>
-<h2>CONCEPTS</h2>
-<p> Supports a python-based plugin system, allowing import and export writers, report generators, tools, and display filters to be added without modification of the main program. </p>
-<p> In addition to generating direct printer output, report generators also target other systems, such as <i>OpenOffice.org</i>, <i>AbiWord</i>, HTML, or LaTeX to allow the users to modify the format to suit their needs. </p>
-<h2>KNOWN BUGS AND LIMITATIONS</h2>
-<h2>FILES</h2>
-<p> <i>${PREFIX}/bin/gramps</i><br/>
- <i>${PREFIX}/share/gramps</i><br/>
- <i>${HOME}/.gramps</i> </p>
+<p>The program checks whether these environment variables are set:</p> <dl> 
+<dt><b><b>LANG</b></b></dt> 
+<dd>Describe which language to use. E.g., for the Polish language this variable has to be set to <i>pl_PL.UTF-8</i>.</dd> 
+<dt><b><b>GRAMPSHOME</b></b></dt> 
+<dd>Force Gramps to use the specified directory to keep program settings and databases in. By default, this variable is not set and gramps assumes that the folder with all databases and profile settings should be created within the user profile folder (described by environment variable <i>HOME</i> for Linux or <i>USERPROFILE</i> for Windows 2000/XP).</dd> 
+<dt><b><b>CONCEPTS</b></b></dt> 
+<dd>Supports a python-based plugin system, allowing import and export writers, report generators, tools, and display filters to be added without modification of the main program. <p>In addition to generating direct printer output, report generators also target other output formats, such as <i>LibreOffice</i>, <i>AbiWord</i>, <i>HTML</i>, or <i>LaTeX</i> to allow the users to modify the format to suit their needs.</p> </dd>
+</dl><h2>FILES</h2> <p><i>${PREFIX}/bin/gramps</i></p><p><i>${PREFIX}/lib/python3/dist-packages/gramps/</i></p>
+<p><i>${PREFIX}/share/</i></p>
+<p><i>${HOME}/.gramps</i></p>
 <h2>AUTHORS</h2>
-<p> Donald Allingham <i>&lt;don [at] gramps-project.org&gt;</i><br/>
- <i><a rel="nofollow" href="http://gramps.sourceforge.net">http://gramps.sourceforge.net</a></i> </p>
-<p> This man page was originally written by:<br/>
- Brandon L. Griffith <i>&lt;brandon [at] debian.org&gt;</i><br/>
- for inclusion in the Debian GNU/Linux system. </p>
-<p> This man page is currently maintained by:<br/>
- Gramps project <i>&lt;xxx [at] gramps-project.org&gt;</i> </p>
-<h2>DOCUMENTATION</h2>
-<p> The user documentation is available through standard GNOME Help browser in the form of Gramps Manual. The manual is also available in XML format as <code>gramps-manual.xml</code> under <i>doc/gramps-manual/$LANG</i> in the official source distribution. </p>
-<p> The developer documentation can be found on the <i><a rel="nofollow" href="http://developers.gramps-project.org">http://developers.gramps-project.org</a></i> site. </p>
+<p>Donald Allingham &lt;<i>don@gramps-project.org</i>&gt; <i>https://www.gramps-project.org/</i></p>
+<p>This man page was originally written by: Brandon L. Griffith &lt;<i>brandon@debian.org</i>&gt; for inclusion in the Debian GNU/Linux system.</p>
+<p>This man page is currently maintained by: Gramps project &lt;<i>xxx@gramps-project.org</i>&gt;</p> <h2>DOCUMENTATION</h2>
+<p>The user documentation is available through a web browser in the form of the Gramps Manual.</p>
+<p>The developer documentation can be found on the <i>https://www.gramps-project.org/wiki/index.php/Portal:Developers</i> portal.</p>

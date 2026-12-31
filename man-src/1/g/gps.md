@@ -5,88 +5,103 @@ name: "gps"
 section: "1"
 letter: "g"
 url: "/docs/linux/man/1-gps/"
-description: "gps, xgps, xgpsspeed, cgps, lcdgps, gegps – test clients for gpsd"
+description: "gps – Overview of gpsd clients and helpers"
 ---
 
-<p> gps, xgps, xgpsspeed, cgps, lcdgps, gegps &#8211; test clients for gpsd </p>
-<h2>SYNOPSIS</h2>
-<dl>
-<dt> <code>xgps</code> [-D&nbsp;<i>debug-level</i>] [-h] [-V] [-l&nbsp;[[d]&nbsp;|&nbsp;[m]&nbsp;|&nbsp;[s]]] [-u&nbsp;[[i]&nbsp;|&nbsp;[n]&nbsp;|&nbsp;[m]]] [<i>server</i> [<i>:port</i> [<i>:device</i>]]]</dt>
-<dt> <code>xgpsspeed</code> [-D&nbsp;<i>debug-level</i>] [-h] [-V] [--speedunits&nbsp;{[mph]&nbsp;|&nbsp;[kph]&nbsp;|&nbsp;[knots]}] [<i>server</i> [<i>:port</i> [<i>:device</i>]]]</dt>
-<dt> <code>cgps</code> [-D&nbsp;<i>debug-level</i>] [-h] [-V] [-l&nbsp;[[d]&nbsp;|&nbsp;[m]&nbsp;|&nbsp;[s]]] [-m] [-s] [-u&nbsp;[[i]&nbsp;|&nbsp;[n]&nbsp;|&nbsp;[m]]] [<i>server</i> [<i>:port</i> [<i>:device</i>]]]</dt>
-<dt> <code>lcdgps</code> [-h] [-V] [-l&nbsp;[[d]&nbsp;|&nbsp;[m]&nbsp;|&nbsp;[s]]] [-u&nbsp;[[i]&nbsp;|&nbsp;[n]&nbsp;|&nbsp;[m]]] [<i>server</i> [<i>:port</i> [<i>:device</i>]]]</dt>
-<dt> <code>gpxlogger</code> [-D&nbsp;<i>debug-level</i>] [-d] [-e&nbsp;<i>export-method</i>] [-f&nbsp;<i>filename</i>] [-l] [-m&nbsp;<i>minmove</i>] [-h] [-V] [-i&nbsp;<i>track timeout</i>] [<i>server</i> [<i>:port</i> [<i>:device</i>]]]</dt>
-<dt> <code>gegps</code> [-d&nbsp;<i>directory</i>] [-i]</dt></dl>
-<h2>DESCRIPTION</h2>
-<dd>These are the demonstration clients shipped with gpsd. They have some common options: </dd>
-<p> The <code>-h</code> option causes each client to emit a summary of its options and then exit. </p>
-<p> The <code>-V</code> option causes each client to dump the package version and exit. </p>
-<p> The <code>-l</code> option, when present, sets the format of latitude and longitude reports. The value &#8216;d&#8217; produces decimal degrees and is the default. The value &#8216;m&#8217; produces degrees and decimal minutes. The value &#8216;s&#8217; produces degrees, minutes, and decimal seconds. </p>
-<p> xgps, cgps, and lcdgps look at variables in the environment to figure out what units they should default to using for display &#8212; imperial, nautical, or metric. Here are the variables and values they check: </p>
-<dl>
-<dd>
-<pre><code>
-GPSD_UNITS one of : imperial = miles / feet
-                                           nautical = knots / feet
-                                                                  metric = km / meters
-                                                                                    LC_MEASUREMENT
-                                                                                        en_US = miles / feet
-                                                                                                            C = miles / feet
-                                                                                                                            POSIX = miles / feet
-                                                                                                                                                [other] = km / meters
-                                                                                                                                                                   LANG
-                                                                                                                                                                       en_US = miles / feet
-                                                                                                                                                                                           C = miles / feet
-                                                                                                                                                                                                           POSIX = miles / feet
-                                                                                                                                                                                                                               [other] = km / meters
-</code></pre>
-</dd></dl>
-<p> These preferences may be overridden by the <code>-u</code> option. </p>
-<p> Where present, the <code>-u</code> option can be used to set the system units for display; follow the keyword with &#8216;i&#8217; for &#8216;imperial&#8217; for American units (feet in altitude and error estimates, miles per hour in speeds), &#8216;n&#8217; for &#8216;nautical&#8217; (feet in altitude and error estimates, knots in speed) or &#8216;m&#8217; for &#8216;metric&#8217; (meters in altitude and error estimates, kilometers per hour in speeds). </p>
-<p> The <code>-D</code> option, when present, sets a debug level; it is primarily for use by GPSD developers. It enables various progress messages to standard error. </p>
-<p> By default, clients collect data from all compatible devices on localhost, using the default GPSD port 2947. An optional argument to any client may specify a server to get data from. A colon-separated suffix is taken as a port number. If there is a second colon-separated suffix, that is taken as a specific device name to be watched. However, if the server specification contains square brackets, the part inside them is taken as an IPv6 address and port/device suffixes are only parsed after the trailing bracket. Possible cases look like this: </p>
-<p> localhost:/dev/ttyS1</p>
-<dl>
-<dd> Look at the default port of localhost, trying both IPv4 and IPv6 and watching output from serial device 1.</dd></dl>
-<p> example.com:2317</p>
-<dl>
-<dd> Look at port 2317 on example.com, trying both IPv4 and IPv6.</dd></dl>
-<p> 71.162.241.5:2317:/dev/ttyS3</p>
-<dl>
-<dd> Look at port 2317 at the specified IPv4 address, collecting data from attached serial device 3.</dd></dl>
-<p> [FEDC:BA98:7654:3210:FEDC:BA98:7654:3210]:2317:/dev/ttyS5</p>
-<dl>
-<dd> Look at port 2317 at the specified IPv6 address, collecting data from attached serial device 5.</dd></dl>
-<p> Not all clients shipped with GPSD are documented here. See also the separate manual pages for <code><a href="/docs/linux/man/1-gpspipe/">gpspipe</a></code>(1) and <code><a href="/docs/linux/man/1-gpsmon/">gpsmon</a></code>(1).</p>
-<h3>xgps</h3>
-<p> xgps is a simple test client for gpsd with an X interface. It displays current GPS position/time/velocity information and (for GPSes that support the feature) the locations of accessible satellites. </p>
-<p> In the sky view, satellites are color-coded to indicate quality of signal; consult the data display to the left for exact figures in dB. Square icons indicate WAAS/EGNOS satellites, circles indicate ordinary GPS satellites. Filled icons were used in the last fix, outline icons were not.</p>
-<h3>xgpsspeed</h3>
-<p> xgpsspeed is a speedometer that uses position information from the GPS. It accepts an -h option and optional argument as for gps, or a -V option to dump the package version and exit. </p>
-<p> The default display mode resembles a car speedometer. With the option --nautical you get a more elaborate speed and track presentation modeled after a marine navigation display. </p>
-<p> The -speedunits option can be used to set the speed units for display; follow the keyword with knots for nautical miles per hour, kph for kilometres per hour, or mph for miles per hour. The default is miles per hour. </p>
-<p> In the nautical mode only, --maxspeed sets the maximum on the speedometer.</p>
-<h3>cgps</h3>
-<p> cgps is a client resembling xgps, but without the pictorial satellite display and able to run on a serial terminal or terminal emulator. </p>
-<p> The <code>-s</code> option prevents cgps from displaying the data coming from the daemon. This display can also be toggled with the s command. </p>
-<p> The <code>-m</code> option will display your magnetic heading (as opposed to your true heading). This is a calculated value, not a measured value, and is subject to a potential error of up to two degrees in the areas for which the calculation is valid (currently Western Europe, Alaska, and Lower 48 in the USA). The formulas used are those found in the Aviation Formulary v1.43. </p>
-<p> cgps terminates when you send it a SIGHUP or SIGINT; given default terminal settings this will happen when you type Ctrl-C at it. It will also terminate on &#8216;q&#8217;</p>
-<h3>lcdgps</h3>
-<p> A client that passes gpsd data to lcdproc, turning your car computer into a very expensive and nearly feature-free GPS receiver. Currently assumes a 4&#215;40 LCD and writes data formatted to fit that size screen. Also displays 4- or 6-character Maidenhead grid square output.</p>
-<h3>gpxlogger</h3>
-<p> This program collects fixes from gpsd and logs them to standard output in GPX, an XML profile for track logging. </p>
-<p> The output may be composed of multiple tracks. A new track is created if there&#8217;s no fix for an interval specified by the <code>-i</code> and defaulting to 5 seconds. </p>
-<p> The <code>-d</code> option tells gpxlogger to run as a daemon in background. It requires the <code>-f</code> option, which directs output to a specified logfile. </p>
-<p> The <code>-m</code> option sets a minimum move distance in meters (it may include a fractional decimal part). Motions shorter than this will not be logged. </p>
-<p> gpxlogger can use any of the export methods that gpsd supports. For a list of these methods, use the <code>-l</code>. To force the method, give the <code>-e</code> one of the colon-terminated method names from the <code>-l</code> table. </p>
-<p> If D-Bus support is available on the host, GPSD is configured to use it, and <code>-e dbus</code> is specified, this program listens to DBUS broadcasts from gpsd via org.gpsd.fix. </p>
-<p> With <code>-e sockets</code>, or if sockets is the method defaulted to, you may give a server-port-device specification as arguments.</p>
-<h3>gegps</h3>
-<p> This program collects fixes from gpsd and feeds them to a running instance of Google Earth for live location tracking. </p>
-<p> The <code>-d</code> argument is the location of the Google Earth installation directory. If not specified, it defaults to the current directory. </p>
-<p> If you have the free (non-subscription) version, start by running with the <code>-i</code> option to drop a clue in the Google Earth installation directory, as &#8216;Open_in_Google_Earth_RT_GPS.kml&#8217;, then open that file in Places (File &gt; Open&#8230;). Run gpsd in the normal way after that.</p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/8-gpsd/">gpsd</a></code>(8), <code><a href="/docs/linux/man/3-libgps/">libgps</a></code>(3), <code><a href="/docs/linux/man/3-libgpsd/">libgpsd</a></code>(3), <code><a href="/docs/linux/man/1-gpsfake/">gpsfake</a></code>(1), <code><a href="/docs/linux/man/1-gpsctl/">gpsctl</a></code>(1), <code><a href="/docs/linux/man/1-gpscat/">gpscat</a></code>(1), <code><a href="/docs/linux/man/1-gpsprof/">gpsprof</a></code>(1). <code><a href="/docs/linux/man/1-gpspipe/">gpspipe</a></code>(1). <code><a href="/docs/linux/man/1-gpsmon/">gpsmon</a></code>(1).</p>
-<h2>AUTHORS</h2>
-<p> Remco Treffcorn, Derrick Brashear, Russ Nelson &amp; Eric S. Raymond, Jeff Francis (cgps). Amaury Jacquot &lt;sxpert [at] sxpert.org&gt; &amp; Petter Reinholdtsen &lt;pere [at] hungry.com&gt; (gpxlogger). Chris Kuethe &lt;chris.kuethe [at] gmail.com&gt; (gpxlogger), Chen Wei &lt;weichen302 [at] aol.com&gt; (gegps &amp; xgpsspeed), Robin Wittler &lt;real [at] the-real.org&gt; (xgpsspeed). </p>
-<p> This manual page by Eric S. Raymond &lt;esr [at] thyrsus.com&gt; </p>
+<p>gps – Overview of gpsd clients and helpers</p> <h2>SYNOPSIS</h2>
+<p>Clients:</p><p>cgps [OPTIONS] [server[:port[:device]]]</p><p>gegps [OPTIONS] [server[:port[:device]]]</p><p>gps2udp [OPTIONS] [server[:port[:device]]]</p><p>gpscsv [OPTIONS] [server[:port[:device]]]</p><p>gpspipe [OPTIONS] [server[:port[:device]]]</p><p>gpsplot [OPTIONS] [server[:port[:device]]]</p><p>gpsprof [OPTIONS] [server[:port[:device]]]</p><p>gpsrinex [OPTIONS] [server[:port[:device]]]</p><p>gpssubframe [OPTIONS] [server[:port[:device]]]</p><p>gpxlogger [OPTIONS] [server[:port[:device]]]</p><p>lcdgps [OPTIONS] [server[:port[:device]]]</p><p>ubxtool [OPTIONS] [server[:port[:device]]]</p><p>xgps [OPTIONS] [server[:port[:device]]]</p><p>xgpsspeed [OPTIONS] [server[:port[:device]]]</p><p>zerk [OPTIONS] [server[:port[:device]]]</p><p>Helpers:</p><p>gpscat [OPTIONS] file-or-serial-port</p><p>gpsctl [OPTIONS]</p><p>gpsdctl action device</p><p>gpsdecode [OPTIONS]</p><p>gpsdebuginfo</p><p>gpsfake [OPTIONS]</p><p>gpsinit [OPTIONS]</p><p>ntpshmmon [OPTIONS]</p><p>ppscheck [OPTIONS] device</p><h2>DESCRIPTION</h2>
+<p><b>gpsd</b> is a daemon for managing GPS receivers, GNSS receivers, AIS receivers, and more. Over time it has agglomerated a number of diverse clients that communicate with <b>gpsd</b> for various tasks.</p> <h3>CLIENTS</h3>
+<p>Each of the <b>gpsd</b> clients connects to a <b>gpsd</b> daemon to use the data in various ways. See the sections ARGUMENTS and OPTIONS for more information on the clients.</p>
+<p><b>cgps</b></p>
+<p>curses terminal client for gpsd</p>
+<p><b>gegps</b></p>
+<p>Google Earth client for gpsd</p>
+<p><b>gps</b></p>
+<p>Overview of gpsd clients and helpers</p>
+<p><b>gpscsv</b></p>
+<p>dump the JSON output from gpsd as CSV</p>
+<p><b>gpsdecode</b></p>
+<p>decode GPS, RTCM or AIS streams into a readable format</p>
+<p><b>gpspipe</b></p>
+<p>tool to connect to gpsd and retrieve sentences</p>
+<p><b>gpsplot</b></p>
+<p>tool to dynamically dump plot data from gpsd</p>
+<p><b>gpsprof</b></p>
+<p>profile a GPS and gpsd, plotting latency information</p>
+<p><b>gpsrinex</b></p>
+<p>Read data from gpsd convert to RINEX3 and save to a file.</p>
+<p><b>gpssubframe</b></p>
+<p>tool to dump subframe sentences from gpsd</p>
+<p><b>gpxlogger</b></p>
+<p>Tool to connect to gpsd and generate a GPX file</p>
+<p><b>lcdgps</b></p>
+<p>LCD client for gpsd</p>
+<p><b>xgps</b></p>
+<p>X client for gpsd</p>
+<p><b>xgpsspeed</b></p>
+<p>X speedometer for gpsd</p> <h3>HELPERS</h3>
+<p>The <b>gpsd</b> helpers can be used for administration of <b>gpsd</b> systems.</p>
+<p><b>gps2udp</b></p>
+<p>feed the take from gpsd to one or more aggregation sites</p>
+<p><b>gpscat</b></p>
+<p>dump the output from a GPS</p>
+<p><b>gpsctl</b></p>
+<p>control the modes of a GNSS receiver</p>
+<p><b>gpsdctl</b></p>
+<p>tool for sending commands to gpsd over its control socket</p>
+<p><b>gpsdebuginfo</b></p>
+<p>Generate a gpsd debug dump of your host.</p>
+<p><b>gpsfake</b></p>
+<p>test harness for gpsd, simulating a GNSS receiver</p>
+<p><b>gpsinit</b></p>
+<p>initialize CAN kernel modules for GPSD</p>
+<p><b>ntploggps</b></p>
+<p>log gpsd data</p>
+<p><b>ntpshmmon</b></p>
+<p>capture samples from gpsd or other ntpd refclock sources</p> <h3>LIBRARIES</h3>
+<p>Programmers can find additional information on the <b>gpsd</b> here:</p>
+<p><b>gpsd_json</b></p>
+<p>gpsd request/response protocol</p>
+<p><b>libgps</b></p>
+<p>C service library for communicating with the GPS daemon</p>
+<p><b>libgpsmm</b></p>
+<p>C++ and QT class wrappers for the GPS daemon</p>
+<p><b>libQgpsmm</b></p>
+<p>C++ and QT class wrappers for the GPS daemon</p> <h2>OPTIONS</h2>
+<p>The <b>gpsd</b> clients share a few common options:</p>
+<p><b>-?</b>, <b>-h</b>, <b>--help</b></p>
+<p>Print a summary of options and then exit.</p>
+<p><b>-V</b>, <b>--version</b></p>
+<p>Print the package version and exit.</p> <h2>ARGUMENTS</h2>
+<p>By default, clients collect data from the local <b>gpsd</b> daemon running on localhost, using the default GPSD port 2947. The optional argument to any client may override this behavior:</p>
+<p><b>[server[:port[:device]]]</b></p>
+<p><b>server</b></p>
+<p>The optional host name, IPv4 address, or IPv6 address of the <b>gpsd</b> daemon to connect to. If the server specification contains square brackets, the part inside them is taken as an IPv6 address and port/device suffixes are only parsed after the trailing bracket. The default is localhost.</p>
+<p><b>port</b></p>
+<p>The optional TCP port of the daemon to connect to. The default is 2947.</p>
+<p><b>device</b></p>
+<p>The optional device name to be watched.</p>
+<p>Some possible cases look like this:</p>
+<p>example.com</p>
+<p>Connect to the default port 2497 on example.com, trying both IPv4 and IPv6.</p>
+<p>example.com:2317</p>
+<p>Look at port 2317 on example.com, trying both IPv4 and IPv6.</p>
+<p>localhost::/dev/ttyS1</p>
+<p>Look at the default port, 2947, of localhost, trying both IPv4 and IPv6 and watching output from serial device 1.</p>
+<p>71.162.241.5:2317:/dev/ttyS3</p>
+<p>Look at port 2317 at the specified IPv4 address, collecting data from attached serial device 3.</p>
+<p>[FEDC:BA98:7654:3210:FEDC:BA98:7654:3210]:2317:/dev/ttyS5</p>
+<p>Look at port 2317 at the specified IPv6 address, collecting data from attached serial device 5.</p> <h2>ENVIRONMENT</h2>
+<p>Most of the <b>gpsd</b> clients check for the environment variables <b>GPSD_UNITS</b>, <b>LC_MEASUREMENT</b>, and <b>LANG</b>. Maybe more.</p>
+<p><b>GPSD_UNITS</b> is checked if no unit system is specified on the command line. It may be set to 'i'. 'imperial', 'm', 'metric', or 'n', 'nautical'.</p>
+<p><b>LC_MEASUREMENT</b> and then <b>LANG</b> are checked if no unit system has been specified on the command line, or in <b>GPSD_UNITS</b>. If the value is 'C', 'POSIX', or begins with 'en_US' the unit system is set to imperial. The default if no system has been selected is metric.</p> <h2>RETURN VALUES</h2>
+<p>The <b>gpsd</b> clients return simple success or failure codes:</p>
+<p><b>0</b></p>
+<p>on success.</p>
+<p><b>1</b></p>
+<p>on failure</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-gegps/">gegps</a></b>(1), <b><a href="/docs/linux/man/1-gpsctl/">gpsctl</a></b>(1), <b>gpsdebuginfo</b>(1), <b><a href="/docs/linux/man/1-gpsprof/">gpsprof</a></b>(1), <b><a href="/docs/linux/man/1-gpsfake/">gpsfake</a></b>(1), <b><a href="/docs/linux/man/1-gpscat/">gpscat</a></b>(1), <b><a href="/docs/linux/man/1-gpspipe/">gpspipe</a></b>(1), <b><a href="/docs/linux/man/1-xgps/">xgps</a></b>(1). <b><a href="/docs/linux/man/1-xgpsspeed/">xgpsspeed</a></b>(1)</p>
+<p><b><a href="/docs/linux/man/3-libgps/">libgps</a></b>(3), <b><a href="/docs/linux/man/3-libgpsmm/">libgpsmm</a></b>(3)</p>
+<p><b><a href="/docs/linux/man/8-gpsd/">gpsd</a></b>(8)</p> <h2>RESOURCES</h2>
+<p><b>Project web site:</b> <i></i> &lt;https://gpsd.io/&gt;</p> <h2>COPYING</h2>
+<p>This file is Copyright 2013 by the GPSD project <br/> SPDX-License-Identifier: BSD-2-clause</p>
