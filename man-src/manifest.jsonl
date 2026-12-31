@@ -12542,8 +12542,8 @@
 {"id": 303605, "section": "1", "name": "winebuild", "url": "/docs/linux/man/1-winebuild/", "title": "winebuild(1)", "description": "winebuild – Wine dll builder"}
 {"id": 303606, "section": "1", "name": "winecfg-stable", "url": "/docs/linux/man/1-winecfg-stable/", "title": "winecfg-stable(1)", "description": "winecfg – Wine Configuration Editor"}
 {"id": 303607, "section": "1", "name": "winecfg", "url": "/docs/linux/man/1-winecfg/", "title": "winecfg(1)", "description": "winecfg – Wine Configuration Editor"}
-{"id": 303608, "section": "1", "name": "wineconsole-stable", "url": "/docs/linux/man/1-wineconsole-stable/", "title": "wineconsole-stable(1)", "description": "wineconsole – The Wine console"}
-{"id": 303609, "section": "1", "name": "wineconsole", "url": "/docs/linux/man/1-wineconsole/", "title": "wineconsole(1)", "description": "wineconsole – The Wine console"}
+{"id": 303608, "section": "1", "name": "wineconsole-stable", "url": "/docs/linux/man/1-wineconsole-stable/", "title": "wineconsole-stable(1)", "description": "wineconsole – Wine console manager"}
+{"id": 303609, "section": "1", "name": "wineconsole", "url": "/docs/linux/man/1-wineconsole/", "title": "wineconsole(1)", "description": "wineconsole – Wine console manager"}
 {"id": 303610, "section": "1", "name": "winedbg-stable", "url": "/docs/linux/man/1-winedbg-stable/", "title": "winedbg-stable(1)", "description": "winedbg – Wine debugger"}
 {"id": 303611, "section": "1", "name": "winedbg", "url": "/docs/linux/man/1-winedbg/", "title": "winedbg(1)", "description": "winedbg – Wine debugger"}
 {"id": 303612, "section": "1", "name": "winedump", "url": "/docs/linux/man/1-winedump/", "title": "winedump(1)", "description": "winedump – A Wine DLL tool"}
@@ -12552,8 +12552,8 @@
 {"id": 303615, "section": "1", "name": "winegcc", "url": "/docs/linux/man/1-winegcc/", "title": "winegcc(1)", "description": "winegcc – Wine C and C++ MinGW Compatible Compiler"}
 {"id": 303616, "section": "1", "name": "winemaker", "url": "/docs/linux/man/1-winemaker/", "title": "winemaker(1)", "description": "winemaker – generate a build infrastructure for compiling Windows programs on Unix"}
 {"id": 303617, "section": "1", "name": "winemine", "url": "/docs/linux/man/1-winemine/", "title": "winemine(1)", "description": "winemine – Wine Minesweeper game"}
-{"id": 303618, "section": "1", "name": "winepath-stable", "url": "/docs/linux/man/1-winepath-stable/", "title": "winepath-stable(1)", "description": "winepath – Tool to convert Unix paths to/from Win32 paths"}
-{"id": 303619, "section": "1", "name": "winepath", "url": "/docs/linux/man/1-winepath/", "title": "winepath(1)", "description": "winepath – Tool to convert Unix paths to/from Win32 paths"}
+{"id": 303618, "section": "1", "name": "winepath-stable", "url": "/docs/linux/man/1-winepath-stable/", "title": "winepath-stable(1)", "description": "winepath – convert Unix paths to/from Win32 paths"}
+{"id": 303619, "section": "1", "name": "winepath", "url": "/docs/linux/man/1-winepath/", "title": "winepath(1)", "description": "winepath – convert Unix paths to/from Win32 paths"}
 {"id": 303620, "section": "1", "name": "wineserver-stable", "url": "/docs/linux/man/1-wineserver-stable/", "title": "wineserver-stable(1)", "description": "wineserver – the Wine server"}
 {"id": 303621, "section": "1", "name": "wineserver", "url": "/docs/linux/man/1-wineserver/", "title": "wineserver(1)", "description": "wineserver – the Wine server"}
 {"id": 303622, "section": "1", "name": "winff", "url": "/docs/linux/man/1-winff/", "title": "winff(1)", "description": "winff – video and audio batch converter using ffmpeg or avconv"}
@@ -12604,14 +12604,14 @@
 {"id": 303668, "section": "1", "name": "wps2text", "url": "/docs/linux/man/1-wps2text/", "title": "wps2text(1)", "description": "wps2text – convert Works document into plain text"}
 {"id": 303669, "section": "1", "name": "wrc", "url": "/docs/linux/man/1-wrc/", "title": "wrc(1)", "description": "wrc – Wine Resource Compiler"}
 {"id": 303670, "section": "1", "name": "wrestool", "url": "/docs/linux/man/1-wrestool/", "title": "wrestool(1)", "description": "wrestool – extract resources from Microsoft Windows(R) binaries"}
-{"id": 303671, "section": "1", "name": "write-mime-multipart", "url": "/docs/linux/man/1-write-mime-multipart/", "title": "write-mime-multipart(1)", "description": "write-mime-multipart – utilty for creating mime-multipart files, likely for use via user data and cloud-init."}
+{"id": 303671, "section": "1", "name": "write-mime-multipart", "url": "/docs/linux/man/1-write-mime-multipart/", "title": "write-mime-multipart(1)", "description": "write-mime-multipart – utility for creating mime-multipart files, likely for use via user data and cloud-init."}
 {"id": 303672, "section": "1", "name": "write", "url": "/docs/linux/man/1-write/", "title": "write(1)", "description": "write – write to another user"}
 {"id": 303673, "section": "1", "name": "write-ul", "url": "/docs/linux/man/1-write-ul/", "title": "write-ul(1)", "description": "write – send a message to another user"}
 {"id": 303674, "section": "1", "name": "wrjpgcom", "url": "/docs/linux/man/1-wrjpgcom/", "title": "wrjpgcom(1)", "description": "wrjpgcom – insert text comments into a JPEG file"}
 {"id": 303675, "section": "1", "name": "wrmsr", "url": "/docs/linux/man/1-wrmsr/", "title": "wrmsr(1)", "description": "wrmsr – tool for writing CPU machine specific registers (MSR)"}
 {"id": 303676, "section": "1", "name": "wrudf", "url": "/docs/linux/man/1-wrudf/", "title": "wrudf(1)", "description": "wrudf – Maintain a UDF filesystem."}
 {"id": 303677, "section": "1", "name": "wsdl", "url": "/docs/linux/man/1-wsdl/", "title": "wsdl(1)", "description": "wsdl – Mono's Web Service Proxy Generator"}
-{"id": 303678, "section": "1", "name": "wsdl2h", "url": "/docs/linux/man/1-wsdl2h/", "title": "wsdl2h(1)", "description": "wsdl2h – the gSOAP WSDL parser for C and C++"}
+{"id": 303678, "section": "1", "name": "wsdl2h", "url": "/docs/linux/man/1-wsdl2h/", "title": "wsdl2h(1)", "description": "wsdl2h – the gSOAP WSDL/WADL/XSD processor for C and C++"}
 {"id": 303679, "section": "1", "name": "wsdl2hed", "url": "/docs/linux/man/1-wsdl2hed/", "title": "wsdl2hed(1)", "description": "wsdl2hed – ARC skeleton generator"}
 {"id": 303680, "section": "1", "name": "wsgen-java-1-6-0-openjdk", "url": "/docs/linux/man/1-wsgen-java-1-6-0-openjdk/", "title": "wsgen-java-1-6-0-openjdk(1)", "description": "wsgen – JAX-WS 2.0 Beta"}
 {"id": 303681, "section": "1", "name": "wsgen-java-1-7-0-openjdk-1-7-0-131-2-6-9-0-el7_3-x86_64", "url": "/docs/linux/man/1-wsgen-java-1-7-0-openjdk-1-7-0-131-2-6-9-0-el7_3-x86_64/", "title": "wsgen-java-1-7-0-openjdk-1-7-0-131-2-6-9-0-el7_3-x86_64(1)", "description": "wsgen – Java(TM) API for XML Web Services (JAX-WS) 2.0"}
@@ -12632,7 +12632,7 @@
 {"id": 303696, "section": "1", "name": "wsimport-java-1-8-0-openjdk-1-8-0-65-3-b17-fc22-x86_64", "url": "/docs/linux/man/1-wsimport-java-1-8-0-openjdk-1-8-0-65-3-b17-fc22-x86_64/", "title": "wsimport-java-1-8-0-openjdk-1-8-0-65-3-b17-fc22-x86_64(1)", "description": "wsimport – Generates JAX-WS portable artifacts that can be packaged in a web application archive (WAR) file and provides an Ant task."}
 {"id": 303697, "section": "1", "name": "wsimport-java-1", "url": "/docs/linux/man/1-wsimport-java-1/", "title": "wsimport-java-1(1)", "description": "wsimport – Java(TM) API for XML Web Services (JAX-WS) 2.0"}
 {"id": 303698, "section": "1", "name": "wstool", "url": "/docs/linux/man/1-wstool/", "title": "wstool(1)", "description": "wstool – wstool Documentation"}
-{"id": 303699, "section": "1", "name": "wt", "url": "/docs/linux/man/1-wt/", "title": "wt(1)", "description": "wt – WiredTiger command line utility WiredTiger includes a command line utility, wt."}
+{"id": 303699, "section": "1", "name": "wt", "url": "/docs/linux/man/1-wt/", "title": "wt(1)", "description": "wtWiredTiger command line utility – WiredTiger includes a command line utility, wt."}
 {"id": 303700, "section": "1", "name": "wtoc", "url": "/docs/linux/man/1-wtoc/", "title": "wtoc(1)", "description": "wtoc – Convert a Wnn text-form dictionary (or dictionaries) into Canna text-form dictionaries"}
 {"id": 303701, "section": "1", "name": "wtpt", "url": "/docs/linux/man/1-wtpt/", "title": "wtpt(1)", "description": "wtpt – Show media white of profiles, identifying black body locus."}
 {"id": 303702, "section": "1", "name": "wvabw", "url": "/docs/linux/man/1-wvabw/", "title": "wvabw(1)", "description": "wvHtml – convert msword documents to Abiword's format"}
@@ -12650,7 +12650,7 @@
 {"id": 303714, "section": "1", "name": "wvware", "url": "/docs/linux/man/1-wvware/", "title": "wvware(1)", "description": "wvWare – convert msword documents"}
 {"id": 303715, "section": "1", "name": "wvwml", "url": "/docs/linux/man/1-wvwml/", "title": "wvwml(1)", "description": "wvHtml – convert msword documents to WML"}
 {"id": 303716, "section": "1", "name": "wvdial", "url": "/docs/linux/man/1-wvdial/", "title": "wvdial(1)", "description": "wvdial – PPP dialer with built-in intelligence."}
-{"id": 303717, "section": "1", "name": "wvdialconf", "url": "/docs/linux/man/1-wvdialconf/", "title": "wvdialconf(1)", "description": "wvdialconf – build a configuration file for"}
+{"id": 303717, "section": "1", "name": "wvdialconf", "url": "/docs/linux/man/1-wvdialconf/", "title": "wvdialconf(1)", "description": "wvdialconf – build a configuration file for wvdial(1)"}
 {"id": 303718, "section": "1", "name": "wvgain", "url": "/docs/linux/man/1-wvgain/", "title": "wvgain(1)", "description": "wvgain – add ReplayGain information to wavpack files"}
 {"id": 303719, "section": "1", "name": "wvunpack", "url": "/docs/linux/man/1-wvunpack/", "title": "wvunpack(1)", "description": "wvunpack – decode wavpack encoded files"}
 {"id": 303720, "section": "1", "name": "wwan", "url": "/docs/linux/man/1-wwan/", "title": "wwan(1)", "description": "wwan – enable/disable internal wireless wan (umts) device"}
@@ -12775,7 +12775,7 @@
 {"id": 303839, "section": "1", "name": "x86_64-w64-mingw32-nm", "url": "/docs/linux/man/1-x86_64-w64-mingw32-nm/", "title": "x86_64-w64-mingw32-nm(1)", "description": "nm – list symbols from object files"}
 {"id": 303840, "section": "1", "name": "x86_64-w64-mingw32-objcopy", "url": "/docs/linux/man/1-x86_64-w64-mingw32-objcopy/", "title": "x86_64-w64-mingw32-objcopy(1)", "description": "objcopy – copy and translate object files"}
 {"id": 303841, "section": "1", "name": "x86_64-w64-mingw32-objdump", "url": "/docs/linux/man/1-x86_64-w64-mingw32-objdump/", "title": "x86_64-w64-mingw32-objdump(1)", "description": "objdump – display information from object files"}
-{"id": 303842, "section": "1", "name": "x86_64-w64-mingw32-pkg-config", "url": "/docs/linux/man/1-x86_64-w64-mingw32-pkg-config/", "title": "x86_64-w64-mingw32-pkg-config(1)", "description": "pkg-config – Return metainformation about installed libraries"}
+{"id": 303842, "section": "1", "name": "x86_64-w64-mingw32-pkg-config", "url": "/docs/linux/man/1-x86_64-w64-mingw32-pkg-config/", "title": "x86_64-w64-mingw32-pkg-config(1)", "description": "pkgconf – a system for configuring build dependency information"}
 {"id": 303843, "section": "1", "name": "x86_64-w64-mingw32-ranlib", "url": "/docs/linux/man/1-x86_64-w64-mingw32-ranlib/", "title": "x86_64-w64-mingw32-ranlib(1)", "description": "ranlib – generate an index to an archive"}
 {"id": 303844, "section": "1", "name": "x86_64-w64-mingw32-readelf", "url": "/docs/linux/man/1-x86_64-w64-mingw32-readelf/", "title": "x86_64-w64-mingw32-readelf(1)", "description": "readelf – display information about ELF files"}
 {"id": 303845, "section": "1", "name": "x86_64-w64-mingw32-size", "url": "/docs/linux/man/1-x86_64-w64-mingw32-size/", "title": "x86_64-w64-mingw32-size(1)", "description": "size – list section sizes and total size of binary files"}
@@ -12860,7 +12860,7 @@
 {"id": 303924, "section": "1", "name": "xdriinfo", "url": "/docs/linux/man/1-xdriinfo/", "title": "xdriinfo(1)", "description": "xdriinfo – query configuration information of DRI drivers"}
 {"id": 303925, "section": "1", "name": "xdriver", "url": "/docs/linux/man/1-xdriver/", "title": "xdriver(1)", "description": "XDRIVER – GRASS Monitor – driver to display GRASS maps in X11 environment"}
 {"id": 303926, "section": "1", "name": "xdt-autogen", "url": "/docs/linux/man/1-xdt-autogen/", "title": "xdt-autogen(1)", "description": "xdt-autogen – Run autotools on a Xfce source tarball"}
-{"id": 303927, "section": "1", "name": "xdt-csource", "url": "/docs/linux/man/1-xdt-csource/", "title": "xdt-csource(1)", "description": ""}
+{"id": 303927, "section": "1", "name": "xdt-csource", "url": "/docs/linux/man/1-xdt-csource/", "title": "xdt-csource(1)", "description": "xdt-csource – C code generation utility for arbitrary data"}
 {"id": 303928, "section": "1", "name": "xdvi", "url": "/docs/linux/man/1-xdvi/", "title": "xdvi(1)", "description": "xdvi – DVI Previewer for the X Window System"}
 {"id": 303929, "section": "1", "name": "xdvipdfmx", "url": "/docs/linux/man/1-xdvipdfmx/", "title": "xdvipdfmx(1)", "description": "dvipdfmx, xdvipdfmx, dvipdfm – produce PDF files directly from DVI files"}
 {"id": 303930, "section": "1", "name": "xedit", "url": "/docs/linux/man/1-xedit/", "title": "xedit(1)", "description": "xedit – simple text editor for X"}
@@ -12881,7 +12881,7 @@
 {"id": 303945, "section": "1", "name": "xfce4-accessibility-settings", "url": "/docs/linux/man/1-xfce4-accessibility-settings/", "title": "xfce4-accessibility-settings(1)", "description": "xfce4-accessibility-settings – Accessibility settings for Xfce"}
 {"id": 303946, "section": "1", "name": "xfce4-appearance-settings", "url": "/docs/linux/man/1-xfce4-appearance-settings/", "title": "xfce4-appearance-settings(1)", "description": "xfce4-appearance-settings – Appearance settings for Xfce"}
 {"id": 303947, "section": "1", "name": "xfce4-appfinder", "url": "/docs/linux/man/1-xfce4-appfinder/", "title": "xfce4-appfinder(1)", "description": "xfce4-appfinder – Xfce 4 Appfinder"}
-{"id": 303948, "section": "1", "name": "xfce4-dict", "url": "/docs/linux/man/1-xfce4-dict/", "title": "xfce4-dict(1)", "description": "xfce4-dict — a client program to query different dictionaries"}
+{"id": 303948, "section": "1", "name": "xfce4-dict", "url": "/docs/linux/man/1-xfce4-dict/", "title": "xfce4-dict(1)", "description": "xfce4-dict – manual page for xfce4-dict 0.8.7git-6f10536 (Xfce 4.18)"}
 {"id": 303949, "section": "1", "name": "xfce4-display-settings", "url": "/docs/linux/man/1-xfce4-display-settings/", "title": "xfce4-display-settings(1)", "description": "xfce4-display-settings – Display settings for Xfce"}
 {"id": 303950, "section": "1", "name": "xfce4-keyboard-settings", "url": "/docs/linux/man/1-xfce4-keyboard-settings/", "title": "xfce4-keyboard-settings(1)", "description": "xfce4-keyboard-settings – Keyboard settings for Xfce"}
 {"id": 303951, "section": "1", "name": "xfce4-mime-settings", "url": "/docs/linux/man/1-xfce4-mime-settings/", "title": "xfce4-mime-settings(1)", "description": "xfce4-mime-settings – MIME settings for Xfce"}

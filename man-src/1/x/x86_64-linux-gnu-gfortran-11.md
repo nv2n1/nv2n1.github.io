@@ -8,764 +8,470 @@ url: "/docs/linux/man/1-x86_64-linux-gnu-gfortran-11/"
 description: "gfortran – GNU Fortran compiler"
 ---
 
-<p> gfortran - GNU Fortran compiler </p>
-<h2>SYNOPSIS</h2>
-<p> gfortran [<code>-c</code>|<code>-S</code>|<code>-E</code>] <br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>-g</code>]&nbsp;[<code>-pg</code>]&nbsp;[<code>-O</code><i>level</i>] <br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>-W</code><i>warn</i>...]&nbsp;[<code>-pedantic</code>] <br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>-I</code><i>dir</i>...]&nbsp;[<code>-L</code><i>dir</i>...] <br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>-D</code><i>macro</i>[=<i>defn</i>]...]&nbsp;[<code>-U</code><i>macro</i>] <br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>-f</code><i>option</i>...] <br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>-m</code><i>machine-option</i>...] <br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>-o</code>&nbsp;<i>outfile</i>]&nbsp;<i>infile</i>... </p>
-<p> Only the most useful options are listed here; see below for the remainder.  </p>
-<h2>DESCRIPTION</h2>
-<p> The <code>gfortran</code> command supports all the options supported by the <code>gcc</code> command. Only options specific to GNU Fortran are documented here. </p>
-<p> All GCC and GNU Fortran options are accepted both by <code>gfortran</code> and by <code>gcc</code> (as well as any other drivers built at the same time, such as <code>g++</code>), since adding GNU Fortran to the GCC distribution enables acceptance of GNU Fortran options by all of the relevant drivers. </p>
-<p> In some cases, options have positive and negative forms; the negative form of <code>-ffoo</code> would be <code>-fno-foo</code>. This manual documents only one of these two forms, whichever one is not the default.  </p>
-<h2>OPTIONS</h2>
-<p> Here is a summary of all the options specific to GNU Fortran, grouped by type. Explanations are in the following sections. </p>
-<dl>
-<dt><i>Fortran Language Options</i></dt>
-<dd> <p> <code>-fall-intrinsics -fallow-argument-mismatch -fallow-invalid-boz -fbackslash -fcray-pointer -fd-lines-as-code -fd-lines-as-comments -fdec -fdec-char-conversions -fdec-structure -fdec-intrinsic-ints -fdec-static -fdec-math -fdec-include -fdec-format-defaults -fdec-blank-format-item -fdefault-double-8 -fdefault-integer-8 -fdefault-real-8 -fdefault-real-10 -fdefault-real-16 -fdollar-ok -ffixed-line-length-</code><i>n</i> <code>-ffixed-line-length-none -fpad-source -ffree-form -ffree-line-length-</code><i>n</i> <code>-ffree-line-length-none -fimplicit-none -finteger-4-integer-8 -fmax-identifier-length -fmodule-private -ffixed-form -fno-range-check -fopenacc -fopenmp -freal-4-real-10 -freal-4-real-16 -freal-4-real-8 -freal-8-real-10 -freal-8-real-16 -freal-8-real-4 -std=</code><i>std</i> <code>-ftest-forall-temp</code> </p>
- </dd>
-<dt><i>Preprocessing Options</i></dt>
-<dd> <p> <code>-A-</code><i>question</i>[<code>=</code><i>answer</i>] <code>-A</code><i>question</i><code>=</code><i>answer</i> <code>-C -CC -D</code><i>macro</i>[<code>=</code><i>defn</i>] <code>-H -P -U</code><i>macro</i> <code>-cpp -dD -dI -dM -dN -dU -fworking-directory -imultilib</code> <i>dir</i> <code>-iprefix</code> <i>file</i> <code>-iquote -isysroot</code> <i>dir</i> <code>-isystem</code> <i>dir</i> <code>-nocpp -nostdinc -undef</code> </p>
- </dd>
-<dt><i>Error and Warning Options</i></dt>
-<dd> <p> <code>-Waliasing -Wall -Wampersand -Warray-bounds -Wc-binding-type -Wcharacter-truncation -Wconversion -Wdo-subscript -Wfunction-elimination -Wimplicit-interface -Wimplicit-procedure -Wintrinsic-shadow -Wuse-without-only -Wintrinsics-std -Wline-truncation -Wno-align-commons -Wno-overwrite-recursive -Wno-tabs -Wreal-q-constant -Wsurprising -Wunderflow -Wunused-parameter -Wrealloc-lhs -Wrealloc-lhs-all -Wfrontend-loop-interchange -Wtarget-lifetime -fmax-errors=</code><i>n</i> <code>-fsyntax-only -pedantic -pedantic-errors</code> </p>
- </dd>
-<dt><i>Debugging Options</i></dt>
-<dd> <p> <code>-fbacktrace -fdump-fortran-optimized -fdump-fortran-original -fdebug-aux-vars -fdump-fortran-global -fdump-parse-tree -ffpe-trap=</code><i>list</i> <code>-ffpe-summary=</code><i>list</i> </p>
- </dd>
-<dt><i>Directory Options</i></dt>
-<dd> <p> <code>-I</code><i>dir</i> <code>-J</code><i>dir</i> <code>-fintrinsic-modules-path</code> <i>dir</i> </p>
- </dd>
-<dt><i>Link Options</i></dt>
-<dd> <p> <code>-static-libgfortran</code> </p>
- </dd>
-<dt><i>Runtime Options</i></dt>
-<dd> <p> <code>-fconvert=</code><i>conversion</i> <code>-fmax-subrecord-length=</code><i>length</i> <code>-frecord-marker=</code><i>length</i> <code>-fsign-zero</code> </p>
- </dd>
-<dt><i>Interoperability Options</i></dt>
-<dd> <p> <code>-fc-prototypes -fc-prototypes-external</code> </p>
- </dd>
-<dt><i>Code Generation Options</i></dt>
-<dd> <p> <code>-faggressive-function-elimination -fblas-matmul-limit=</code><i>n</i> <code>-fbounds-check -ftail-call-workaround -ftail-call-workaround=</code><i>n</i> <code>-fcheck-array-temporaries -fcheck=</code><i>&lt;all|array-temps|bits|bounds|do|mem|pointer|recursion&gt;</i> <code>-fcoarray=</code><i>&lt;none|single|lib&gt;</i> <code>-fexternal-blas -ff2c -ffrontend-loop-interchange -ffrontend-optimize -finit-character=</code><i>n</i> <code>-finit-integer=</code><i>n</i> <code>-finit-local-zero -finit-derived -finit-logical=</code><i>&lt;true|false&gt;</i> <code>-finit-real=</code><i>&lt;zero|inf|-inf|nan|snan&gt;</i> <code>-finline-matmul-limit=</code><i>n</i> <code>-finline-arg-packing -fmax-array-constructor=</code><i>n</i> <code>-fmax-stack-var-size=</code><i>n</i> <code>-fno-align-commons -fno-automatic -fno-protect-parens -fno-underscoring -fsecond-underscore -fpack-derived -frealloc-lhs -frecursive -frepack-arrays -fshort-enums -fstack-arrays</code> </p>
- </dd></dl>
-<h3>Options controlling Fortran dialect</h3>
-<p> The following options control the details of the Fortran dialect accepted by the compiler: </p>
-<dl>
-<dt><code>-ffree-form</code></dt>
-
-<dt><code>-ffixed-form</code></dt>
-<dd> <p> Specify the layout used by the source file. The free form layout was introduced in Fortran 90. Fixed form was traditionally used in older Fortran programs. When neither option is specified, the source form is determined by the file extension. </p>
- </dd>
-<dt><code>-fall-intrinsics</code></dt>
-<dd> <p> This option causes all intrinsic procedures (including the GNU-specific extensions) to be accepted. This can be useful with <code>-std=f95</code> to force standard-compliance but get access to the full range of intrinsics available with <code>gfortran</code>. As a consequence, <code>-Wintrinsics-std</code> will be ignored and no user-defined procedure with the same name as any intrinsic will be called except when it is explicitly declared <code>&quot;EXTERNAL&quot;</code>. </p>
- </dd>
-<dt><code>-fallow-argument-mismatch</code></dt>
-<dd> <p> Some code contains calls to external procedures with mismatches between the calls and the procedure definition, or with mismatches between different calls. Such code is non-conforming, and will usually be flagged with an error. This options degrades the error to a warning, which can only be disabled by disabling all warnings via <code>-w</code>. Only a single occurrence per argument is flagged by this warning. <code>-fallow-argument-mismatch</code> is implied by <code>-std=legacy</code>. </p>
-<p> Using this option is <i>strongly</i> discouraged. It is possible to provide standard-conforming code which allows different types of arguments by using an explicit interface and <code>TYPE(*)</code>. </p>
- </dd>
-<dt><code>-fallow-invalid-boz</code></dt>
-<dd> <p> A BOZ literal constant can occur in a limited number of contexts in standard conforming Fortran. This option degrades an error condition to a warning, and allows a BOZ literal constant to appear where the Fortran standard would otherwise prohibit its use. </p>
- </dd>
-<dt><code>-fd-lines-as-code</code></dt>
-
-<dt><code>-fd-lines-as-comments</code></dt>
-<dd> <p> Enable special treatment for lines beginning with <code>&quot;d&quot;</code> or <code>&quot;D&quot;</code> in fixed form sources. If the <code>-fd-lines-as-code</code> option is given they are treated as if the first column contained a blank. If the <code>-fd-lines-as-comments</code> option is given, they are treated as comment lines. </p>
- </dd>
-<dt><code>-fdec</code></dt>
-<dd> <p> DEC compatibility mode. Enables extensions and other features that mimic the default behavior of older compilers (such as DEC). These features are non-standard and should be avoided at all costs. For details on GNU Fortran&#8217;s implementation of these extensions see the full documentation. </p>
-<p> Other flags enabled by this switch are: <code>-fdollar-ok</code> <code>-fcray-pointer</code> <code>-fdec-char-conversions</code> <code>-fdec-structure</code> <code>-fdec-intrinsic-ints</code> <code>-fdec-static</code> <code>-fdec-math</code> <code>-fdec-include</code> <code>-fdec-blank-format-item</code> <code>-fdec-format-defaults</code> </p>
-<p> If <code>-fd-lines-as-code</code>/<code>-fd-lines-as-comments</code> are unset, then <code>-fdec</code> also sets <code>-fd-lines-as-comments</code>. </p>
- </dd>
-<dt><code>-fdec-char-conversions</code></dt>
-<dd> <p> Enable the use of character literals in assignments and <code>&quot;DATA&quot;</code> statements for non-character variables. </p>
- </dd>
-<dt><code>-fdec-structure</code></dt>
-<dd> <p> Enable DEC <code>&quot;STRUCTURE&quot;</code> and <code>&quot;RECORD&quot;</code> as well as <code>&quot;UNION&quot;</code>, <code>&quot;MAP&quot;</code>, and dot (&#8216;.&#8216;) as a member separator (in addition to &#8216;%&#8216;). This is provided for compatibility only; Fortran 90 derived types should be used instead where possible. </p>
- </dd>
-<dt><code>-fdec-intrinsic-ints</code></dt>
-<dd> <p> Enable B/I/J/K kind variants of existing integer functions (e.g. BIAND, IIAND, JIAND, etc...). For a complete list of intrinsics see the full documentation. </p>
- </dd>
-<dt><code>-fdec-math</code></dt>
-<dd> <p> Enable legacy math intrinsics such as COTAN and degree-valued trigonometric functions (e.g. TAND, ATAND, etc...) for compatability with older code. </p>
- </dd>
-<dt><code>-fdec-static</code></dt>
-<dd> <p> Enable DEC-style STATIC and AUTOMATIC attributes to explicitly specify the storage of variables and other objects. </p>
- </dd>
-<dt><code>-fdec-include</code></dt>
-<dd> <p> Enable parsing of INCLUDE as a statement in addition to parsing it as INCLUDE line. When parsed as INCLUDE statement, INCLUDE does not have to be on a single line and can use line continuations. </p>
- </dd>
-<dt><code>-fdec-format-defaults</code></dt>
-<dd> <p> Enable format specifiers F, G and I to be used without width specifiers, default widths will be used instead. </p>
- </dd>
-<dt><code>-fdec-blank-format-item</code></dt>
-<dd> <p> Enable a blank format item at the end of a format specification i.e. nothing following the final comma. </p>
- </dd>
-<dt><code>-fdollar-ok</code></dt>
-<dd> <p> Allow <code>$</code> as a valid non-first character in a symbol name. Symbols that start with <code>$</code> are rejected since it is unclear which rules to apply to implicit typing as different vendors implement different rules. Using <code>$</code> in <code>&quot;IMPLICIT&quot;</code> statements is also rejected. </p>
- </dd>
-<dt><code>-fbackslash</code></dt>
-<dd> <p> Change the interpretation of backslashes in string literals from a single backslash character to ``C-style&#8217;&#8216; escape characters. The following combinations are expanded <code>&quot;\a&quot;</code>, <code>&quot;\b&quot;</code>, <code>&quot;\f&quot;</code>, <code>&quot;\n&quot;</code>, <code>&quot;\r&quot;</code>, <code>&quot;\t&quot;</code>, <code>&quot;\v&quot;</code>, <code>&quot;\\&quot;</code>, and <code>&quot;\0&quot;</code> to the ASCII characters alert, backspace, form feed, newline, carriage return, horizontal tab, vertical tab, backslash, and NUL, respectively. Additionally, <code>&quot;\x&quot;</code><i>nn</i>, <code>&quot;\u&quot;</code><i>nnnn</i> and <code>&quot;\U&quot;</code><i>nnnnnnnn</i> (where each <i>n</i> is a hexadecimal digit) are translated into the Unicode characters corresponding to the specified code points. All other combinations of a character preceded by \ are unexpanded. </p>
- </dd>
-<dt><code>-fmodule-private</code></dt>
-<dd> <p> Set the default accessibility of module entities to <code>&quot;PRIVATE&quot;</code>. Use-associated entities will not be accessible unless they are explicitly declared as <code>&quot;PUBLIC&quot;</code>. </p>
- </dd>
-<dt><code>-ffixed-line-length-</code><i>n</i></dt>
-<dd> <p> Set column after which characters are ignored in typical fixed-form lines in the source file, and, unless <code>&quot;-fno-pad-source&quot;</code>, through which spaces are assumed (as if padded to that length) after the ends of short fixed-form lines. </p>
-<p> Popular values for <i>n</i> include 72 (the standard and the default), 80 (card image), and 132 (corresponding to ``extended-source&#8217;&#8216; options in some popular compilers). <i>n</i> may also be <code>none</code>, meaning that the entire line is meaningful and that continued character constants never have implicit spaces appended to them to fill out the line. <code>-ffixed-line-length-0</code> means the same thing as <code>-ffixed-line-length-none</code>. </p>
- </dd>
-<dt><code>-fno-pad-source</code></dt>
-<dd> <p> By default fixed-form lines have spaces assumed (as if padded to that length) after the ends of short fixed-form lines. This is not done either if <code>-ffixed-line-length-0</code>, <code>-ffixed-line-length-none</code> or if <code>-fno-pad-source</code> option is used. With any of those options continued character constants never have implicit spaces appended to them to fill out the line. </p>
- </dd>
-<dt><code>-ffree-line-length-</code><i>n</i></dt>
-<dd> <p> Set column after which characters are ignored in typical free-form lines in the source file. The default value is 132. <i>n</i> may be <code>none</code>, meaning that the entire line is meaningful. <code>-ffree-line-length-0</code> means the same thing as <code>-ffree-line-length-none</code>. </p>
- </dd>
-<dt><code>-fmax-identifier-length=</code><i>n</i></dt>
-<dd> <p> Specify the maximum allowed identifier length. Typical values are 31 (Fortran 95) and 63 (Fortran 2003 and Fortran 2008). </p>
- </dd>
-<dt><code>-fimplicit-none</code></dt>
-<dd> <p> Specify that no implicit typing is allowed, unless overridden by explicit <code>&quot;IMPLICIT&quot;</code> statements. This is the equivalent of adding <code>&quot;implicit none&quot;</code> to the start of every procedure. </p>
- </dd>
-<dt><code>-fcray-pointer</code></dt>
-<dd> <p> Enable the Cray pointer extension, which provides C-like pointer functionality. </p>
- </dd>
-<dt><code>-fopenacc</code></dt>
-<dd> <p> Enable the OpenACC extensions. This includes OpenACC <code>&quot;!$acc&quot;</code> directives in free form and <code>&quot;c$acc&quot;</code>, <code>*$acc</code> and <code>&quot;!$acc&quot;</code> directives in fixed form, <code>&quot;!$&quot;</code> conditional compilation sentinels in free form and <code>&quot;c$&quot;</code>, <code>&quot;*$&quot;</code> and <code>&quot;!$&quot;</code> sentinels in fixed form, and when linking arranges for the OpenACC runtime library to be linked in. </p>
- </dd>
-<dt><code>-fopenmp</code></dt>
-<dd> <p> Enable the OpenMP extensions. This includes OpenMP <code>&quot;!$omp&quot;</code> directives in free form and <code>&quot;c$omp&quot;</code>, <code>*$omp</code> and <code>&quot;!$omp&quot;</code> directives in fixed form, <code>&quot;!$&quot;</code> conditional compilation sentinels in free form and <code>&quot;c$&quot;</code>, <code>&quot;*$&quot;</code> and <code>&quot;!$&quot;</code> sentinels in fixed form, and when linking arranges for the OpenMP runtime library to be linked in. The option <code>-fopenmp</code> implies <code>-frecursive</code>. </p>
- </dd>
-<dt><code>-fno-range-check</code></dt>
-<dd> <p> Disable range checking on results of simplification of constant expressions during compilation. For example, GNU Fortran will give an error at compile time when simplifying <code>&quot;a = 1. / 0&quot;</code>. With this option, no error will be given and <code>&quot;a&quot;</code> will be assigned the value <code>&quot;+Infinity&quot;</code>. If an expression evaluates to a value outside of the relevant range of [<code>&quot;-HUGE()&quot;</code>:<code>&quot;HUGE()&quot;</code>], then the expression will be replaced by <code>&quot;-Inf&quot;</code> or <code>&quot;+Inf&quot;</code> as appropriate. Similarly, <code>&quot;DATA i/Z&#8217;FFFFFFFF&#8217;/&quot;</code> will result in an integer overflow on most systems, but with <code>-fno-range-check</code> the value will ``wrap around&#8217;&#8216; and <code>&quot;i&quot;</code> will be initialized to -1 instead. </p>
- </dd>
-<dt><code>-fdefault-integer-8</code></dt>
-<dd> <p> Set the default integer and logical types to an 8 byte wide type. This option also affects the kind of integer constants like <code>42</code>. Unlike <code>-finteger-4-integer-8</code>, it does not promote variables with explicit kind declaration. </p>
- </dd>
-<dt><code>-fdefault-real-8</code></dt>
-<dd> <p> Set the default real type to an 8 byte wide type. This option also affects the kind of non-double real constants like <code>1.0</code>. This option promotes the default width of <code>&quot;DOUBLE PRECISION&quot;</code> and double real constants like <code>&quot;1.d0&quot;</code> to 16 bytes if possible. If <code>&quot;-fdefault-double-8&quot;</code> is given along with <code>&quot;fdefault-real-8&quot;</code>, <code>&quot;DOUBLE PRECISION&quot;</code> and double real constants are not promoted. Unlike <code>-freal-4-real-8</code>, <code>&quot;fdefault-real-8&quot;</code> does not promote variables with explicit kind declarations. </p>
- </dd>
-<dt><code>-fdefault-real-10</code></dt>
-<dd> <p> Set the default real type to an 10 byte wide type. This option also affects the kind of non-double real constants like <code>1.0</code>. This option promotes the default width of <code>&quot;DOUBLE PRECISION&quot;</code> and double real constants like <code>&quot;1.d0&quot;</code> to 16 bytes if possible. If <code>&quot;-fdefault-double-8&quot;</code> is given along with <code>&quot;fdefault-real-10&quot;</code>, <code>&quot;DOUBLE PRECISION&quot;</code> and double real constants are not promoted. Unlike <code>-freal-4-real-10</code>, <code>&quot;fdefault-real-10&quot;</code> does not promote variables with explicit kind declarations. </p>
- </dd>
-<dt><code>-fdefault-real-16</code></dt>
-<dd> <p> Set the default real type to an 16 byte wide type. This option also affects the kind of non-double real constants like <code>1.0</code>. This option promotes the default width of <code>&quot;DOUBLE PRECISION&quot;</code> and double real constants like <code>&quot;1.d0&quot;</code> to 16 bytes if possible. If <code>&quot;-fdefault-double-8&quot;</code> is given along with <code>&quot;fdefault-real-16&quot;</code>, <code>&quot;DOUBLE PRECISION&quot;</code> and double real constants are not promoted. Unlike <code>-freal-4-real-16</code>, <code>&quot;fdefault-real-16&quot;</code> does not promote variables with explicit kind declarations. </p>
- </dd>
-<dt><code>-fdefault-double-8</code></dt>
-<dd> <p> Set the <code>&quot;DOUBLE PRECISION&quot;</code> type and double real constants like <code>&quot;1.d0&quot;</code> to an 8 byte wide type. Do nothing if this is already the default. This option prevents <code>-fdefault-real-8</code>, <code>-fdefault-real-10</code>, and <code>-fdefault-real-16</code>, from promoting <code>&quot;DOUBLE PRECISION&quot;</code> and double real constants like <code>&quot;1.d0&quot;</code> to 16 bytes. </p>
- </dd>
-<dt><code>-finteger-4-integer-8</code></dt>
-<dd> <p> Promote all <code>&quot;INTEGER(KIND=4)&quot;</code> entities to an <code>&quot;INTEGER(KIND=8)&quot;</code> entities. If <code>&quot;KIND=8&quot;</code> is unavailable, then an error will be issued. This option should be used with care and may not be suitable for your codes. Areas of possible concern include calls to external procedures, alignment in <code>&quot;EQUIVALENCE&quot;</code> and/or <code>&quot;COMMON&quot;</code>, generic interfaces, BOZ literal constant conversion, and I/O. Inspection of the intermediate representation of the translated Fortran code, produced by <code>-fdump-tree-original</code>, is suggested. </p>
- </dd>
-<dt><code>-freal-4-real-8</code></dt>
-
-<dt><code>-freal-4-real-10</code></dt>
-
-<dt><code>-freal-4-real-16</code></dt>
-
-<dt><code>-freal-8-real-4</code></dt>
-
-<dt><code>-freal-8-real-10</code></dt>
-
-<dt><code>-freal-8-real-16</code></dt>
-<dd> <p> Promote all <code>&quot;REAL(KIND=M)&quot;</code> entities to <code>&quot;REAL(KIND=N)&quot;</code> entities. If <code>&quot;REAL(KIND=N)&quot;</code> is unavailable, then an error will be issued. The <code>&quot;-freal-4-&quot;</code> flags also affect the default real kind and the <code>&quot;-freal-8-&quot;</code> flags also the double-precision real kind. All other real-kind types are unaffected by this option. The promotion is also applied to real literal constants of default and double-precision kind and a specified kind number of 4 or 8, respectively. However, <code>&quot;-fdefault-real-8&quot;</code>, <code>&quot;-fdefault-real-10&quot;</code>, <code>&quot;-fdefault-real-10&quot;</code>, and <code>&quot;-fdefault-double-8&quot;</code> take precedence for the default and double-precision real kinds, both for real literal constants and for declarations without a kind number. Note that for <code>&quot;REAL(KIND=KIND(1.0))&quot;</code> the literal may get promoted and then the result may get promoted again. These options should be used with care and may not be suitable for your codes. Areas of possible concern include calls to external procedures, alignment in <code>&quot;EQUIVALENCE&quot;</code> and/or <code>&quot;COMMON&quot;</code>, generic interfaces, BOZ literal constant conversion, and I/O and calls to intrinsic procedures when passing a value to the <code>&quot;kind=&quot;</code> dummy argument. Inspection of the intermediate representation of the translated Fortran code, produced by <code>-fdump-fortran-original</code> or <code>-fdump-tree-original</code>, is suggested. </p>
- </dd>
-<dt><code>-std=</code><i>std</i></dt>
-<dd> <p> Specify the standard to which the program is expected to conform, which may be one of <code>f95</code>, <code>f2003</code>, <code>f2008</code>, <code>f2018</code>, <code>gnu</code>, or <code>legacy</code>. The default value for <i>std</i> is <code>gnu</code>, which specifies a superset of the latest Fortran standard that includes all of the extensions supported by GNU Fortran, although warnings will be given for obsolete extensions not recommended for use in new code. The <code>legacy</code> value is equivalent but without the warnings for obsolete extensions, and may be useful for old non-standard programs. The <code>f95</code>, <code>f2003</code>, <code>f2008</code>, and <code>f2018</code> values specify strict conformance to the Fortran 95, Fortran 2003, Fortran 2008 and Fortran 2018 standards, respectively; errors are given for all extensions beyond the relevant language standard, and warnings are given for the Fortran 77 features that are permitted but obsolescent in later standards. The deprecated option <code>-std=f2008ts</code> acts as an alias for <code>-std=f2018</code>. It is only present for backwards compatibility with earlier gfortran versions and should not be used any more. </p>
- </dd>
-<dt><code>-ftest-forall-temp</code></dt>
-<dd> <p> Enhance test coverage by forcing most forall assignments to use temporary. </p>
- </dd></dl>
-<h3>Enable and customize preprocessing</h3>
-<p> Preprocessor related options. See section <code>Preprocessing and conditional compilation</code> for more detailed information on preprocessing in <code>gfortran</code>. </p>
-<dl>
-<dt><code>-cpp</code></dt>
-
-<dt><code>-nocpp</code></dt>
-<dd> <p> Enable preprocessing. The preprocessor is automatically invoked if the file extension is <i>.fpp</i>, <i>.FPP</i>, <i>.F</i>, <i>.FOR</i>, <i>.FTN</i>, <i>.F90</i>, <i>.F95</i>, <i>.F03</i> or <i>.F08</i>. Use this option to manually enable preprocessing of any kind of Fortran file. </p>
-<p> To disable preprocessing of files with any of the above listed extensions, use the negative form: <code>-nocpp</code>. </p>
-<p> The preprocessor is run in traditional mode. Any restrictions of the file-format, especially the limits on line length, apply for preprocessed output as well, so it might be advisable to use the <code>-ffree-line-length-none</code> or <code>-ffixed-line-length-none</code> options. </p>
- </dd>
-<dt><code>-dM</code></dt>
-<dd> <p> Instead of the normal output, generate a list of <code>&#8216;#define&#8217;</code> directives for all the macros defined during the execution of the preprocessor, including predefined macros. This gives you a way of finding out what is predefined in your version of the preprocessor. Assuming you have no file <i>foo.f90</i>, the command </p>
-<pre><code>          touch foo.f90; gfortran -cpp -E -dM foo.f90
-</code></pre>
-<p> will show all the predefined macros. </p>
- </dd>
-<dt><code>-dD</code></dt>
-<dd> <p> Like <code>-dM</code> except in two respects: it does not include the predefined macros, and it outputs both the <code>&quot;#define&quot;</code> directives and the result of preprocessing. Both kinds of output go to the standard output file. </p>
- </dd>
-<dt><code>-dN</code></dt>
-<dd> <p> Like <code>-dD</code>, but emit only the macro names, not their expansions. </p>
- </dd>
-<dt><code>-dU</code></dt>
-<dd> <p> Like <code>dD</code> except that only macros that are expanded, or whose definedness is tested in preprocessor directives, are output; the output is delayed until the use or test of the macro; and <code>&#8216;#undef&#8217;</code> directives are also output for macros tested but undefined at the time. </p>
- </dd>
-<dt><code>-dI</code></dt>
-<dd> <p> Output <code>&#8216;#include&#8217;</code> directives in addition to the result of preprocessing. </p>
- </dd>
-<dt><code>-fworking-directory</code></dt>
-<dd> <p> Enable generation of linemarkers in the preprocessor output that will let the compiler know the current working directory at the time of preprocessing. When this option is enabled, the preprocessor will emit, after the initial linemarker, a second linemarker with the current working directory followed by two slashes. GCC will use this directory, when it is present in the preprocessed input, as the directory emitted as the current working directory in some debugging information formats. This option is implicitly enabled if debugging information is enabled, but this can be inhibited with the negated form <code>-fno-working-directory</code>. If the <code>-P</code> flag is present in the command line, this option has no effect, since no <code>&quot;#line&quot;</code> directives are emitted whatsoever. </p>
- </dd>
-<dt><code>-idirafter</code><i>dir</i></dt>
-<dd> <p> Search <i>dir</i> for include files, but do it after all directories specified with <code>-I</code> and the standard system directories have been exhausted. <i>dir</i> is treated as a system include directory. If dir begins with <code>&quot;=&quot;</code>, then the <code>&quot;=&quot;</code> will be replaced by the sysroot prefix; see <code>--sysroot</code> and <code>-isysroot</code>. </p>
- </dd>
-<dt><code>-imultilib</code><i>dir</i></dt>
-<dd> <p> Use <i>dir</i> as a subdirectory of the directory containing target-specific C++ headers. </p>
- </dd>
-<dt><code>-iprefix</code><i>prefix</i></dt>
-<dd> <p> Specify <i>prefix</i> as the prefix for subsequent <code>-iwithprefix</code> options. If the <i>prefix</i> represents a directory, you should include the final <code>&#8216;/&#8216;</code>. </p>
- </dd>
-<dt><code>-isysroot</code><i>dir</i></dt>
-<dd> <p> This option is like the <code>--sysroot</code> option, but applies only to header files. See the <code>--sysroot</code> option for more information. </p>
- </dd>
-<dt><code>-iquote</code><i>dir</i></dt>
-<dd> <p> Search <i>dir</i> only for header files requested with <code>&quot;#include &quot;file&quot;&quot;</code>; they are not searched for <code>&quot;#include &lt;file&gt;&quot;</code>, before all directories specified by <code>-I</code> and before the standard system directories. If <i>dir</i> begins with <code>&quot;=&quot;</code>, then the <code>&quot;=&quot;</code> will be replaced by the sysroot prefix; see <code>--sysroot</code> and <code>-isysroot</code>. </p>
- </dd>
-<dt><code>-isystem</code><i>dir</i></dt>
-<dd> <p> Search <i>dir</i> for header files, after all directories specified by <code>-I</code> but before the standard system directories. Mark it as a system directory, so that it gets the same special treatment as is applied to the standard system directories. If <i>dir</i> begins with <code>&quot;=&quot;</code>, then the <code>&quot;=&quot;</code> will be replaced by the sysroot prefix; see <code>--sysroot</code> and <code>-isysroot</code>. </p>
- </dd>
-<dt><code>-nostdinc</code></dt>
-<dd> <p> Do not search the standard system directories for header files. Only the directories you have specified with <code>-I</code> options (and the directory of the current file, if appropriate) are searched. </p>
- </dd>
-<dt><code>-undef</code></dt>
-<dd> <p> Do not predefine any system-specific or GCC-specific macros. The standard predefined macros remain defined. </p>
- </dd>
-<dt><code>-A</code><i>predicate</i><code>=</code><i>answer</i></dt>
-<dd> <p> Make an assertion with the predicate <i>predicate</i> and answer <i>answer</i>. This form is preferred to the older form -A predicate(answer), which is still supported, because it does not use shell special characters. </p>
- </dd>
-<dt><code>-A-</code><i>predicate</i><code>=</code><i>answer</i></dt>
-<dd> <p> Cancel an assertion with the predicate <i>predicate</i> and answer <i>answer</i>. </p>
- </dd>
-<dt><code>-C</code></dt>
-<dd> <p> Do not discard comments. All comments are passed through to the output file, except for comments in processed directives, which are deleted along with the directive. </p>
-<p> You should be prepared for side effects when using <code>-C</code>; it causes the preprocessor to treat comments as tokens in their own right. For example, comments appearing at the start of what would be a directive line have the effect of turning that line into an ordinary source line, since the first token on the line is no longer a <code>&#8216;#&#8216;</code>. </p>
-<p> Warning: this currently handles C-Style comments only. The preprocessor does not yet recognize Fortran-style comments. </p>
- </dd>
-<dt><code>-CC</code></dt>
-<dd> <p> Do not discard comments, including during macro expansion. This is like <code>-C</code>, except that comments contained within macros are also passed through to the output file where the macro is expanded. </p>
-<p> In addition to the side-effects of the <code>-C</code> option, the <code>-CC</code> option causes all C++-style comments inside a macro to be converted to C-style comments. This is to prevent later use of that macro from inadvertently commenting out the remainder of the source line. The <code>-CC</code> option is generally used to support lint comments. </p>
-<p> Warning: this currently handles C- and C++-Style comments only. The preprocessor does not yet recognize Fortran-style comments. </p>
- </dd>
-<dt><code>-D</code><i>name</i></dt>
-<dd> <p> Predefine name as a macro, with definition <code>1</code>. </p>
- </dd>
-<dt><code>-D</code><i>name</i><code>=</code><i>definition</i></dt>
-<dd> <p> The contents of <i>definition</i> are tokenized and processed as if they appeared during translation phase three in a <code>&#8216;#define&#8217;</code> directive. In particular, the definition will be truncated by embedded newline characters. </p>
-<p> If you are invoking the preprocessor from a shell or shell-like program you may need to use the shell&#8217;s quoting syntax to protect characters such as spaces that have a meaning in the shell syntax. </p>
-<p> If you wish to define a function-like macro on the command line, write its argument list with surrounding parentheses before the equals sign (if any). Parentheses are meaningful to most shells, so you will need to quote the option. With sh and csh, <code>&quot;-D&#8217;name(args...)=definition&#8217;&quot;</code> works. </p>
-<p> <code>-D</code> and <code>-U</code> options are processed in the order they are given on the command line. All -imacros file and -include file options are processed after all -D and -U options. </p>
- </dd>
-<dt><code>-H</code></dt>
-<dd> <p> Print the name of each header file used, in addition to other normal activities. Each name is indented to show how deep in the <code>&#8216;#include&#8217;</code> stack it is. </p>
- </dd>
-<dt><code>-P</code></dt>
-<dd> <p> Inhibit generation of linemarkers in the output from the preprocessor. This might be useful when running the preprocessor on something that is not C code, and will be sent to a program which might be confused by the linemarkers. </p>
- </dd>
-<dt><code>-U</code><i>name</i></dt>
-<dd> <p> Cancel any previous definition of <i>name</i>, either built in or provided with a <code>-D</code> option. </p>
- </dd></dl>
-<h3>Options to request or suppress errors and warnings</h3>
-<p> Errors are diagnostic messages that report that the GNU Fortran compiler cannot compile the relevant piece of source code. The compiler will continue to process the program in an attempt to report further errors to aid in debugging, but will not produce any compiled output. </p>
-<p> Warnings are diagnostic messages that report constructions which are not inherently erroneous but which are risky or suggest there is likely to be a bug in the program. Unless <code>-Werror</code> is specified, they do not prevent compilation of the program. </p>
-<p> You can request many specific warnings with options beginning <code>-W</code>, for example <code>-Wimplicit</code> to request warnings on implicit declarations. Each of these specific warning options also has a negative form beginning <code>-Wno-</code> to turn off warnings; for example, <code>-Wno-implicit</code>. This manual lists only one of the two forms, whichever is not the default. </p>
-<p> These options control the amount and kinds of errors and warnings produced by GNU Fortran: </p>
-<dl>
-<dt><code>-fmax-errors=</code><i>n</i></dt>
-<dd> <p> Limits the maximum number of error messages to <i>n</i>, at which point GNU Fortran bails out rather than attempting to continue processing the source code. If <i>n</i> is 0, there is no limit on the number of error messages produced. </p>
- </dd>
-<dt><code>-fsyntax-only</code></dt>
-<dd> <p> Check the code for syntax errors, but do not actually compile it. This will generate module files for each module present in the code, but no other output file. </p>
- </dd>
-<dt><code>-Wpedantic</code></dt>
-
-<dt><code>-pedantic</code></dt>
-<dd> <p> Issue warnings for uses of extensions to Fortran. <code>-pedantic</code> also applies to C-language constructs where they occur in GNU Fortran source files, such as use of <code>\e</code> in a character constant within a directive like <code>&quot;#include&quot;</code>. </p>
-<p> Valid Fortran programs should compile properly with or without this option. However, without this option, certain GNU extensions and traditional Fortran features are supported as well. With this option, many of them are rejected. </p>
-<p> Some users try to use <code>-pedantic</code> to check programs for conformance. They soon find that it does not do quite what they want---it finds some nonstandard practices, but not all. However, improvements to GNU Fortran in this area are welcome. </p>
-<p> This should be used in conjunction with <code>-std=f95</code>, <code>-std=f2003</code>, <code>-std=f2008</code> or <code>-std=f2018</code>. </p>
- </dd>
-<dt><code>-pedantic-errors</code></dt>
-<dd> <p> Like <code>-pedantic</code>, except that errors are produced rather than warnings. </p>
- </dd>
-<dt><code>-Wall</code></dt>
-<dd> <p> Enables commonly used warning options pertaining to usage that we recommend avoiding and that we believe are easy to avoid. This currently includes <code>-Waliasing</code>, <code>-Wampersand</code>, <code>-Wconversion</code>, <code>-Wsurprising</code>, <code>-Wc-binding-type</code>, <code>-Wintrinsics-std</code>, <code>-Wtabs</code>, <code>-Wintrinsic-shadow</code>, <code>-Wline-truncation</code>, <code>-Wtarget-lifetime</code>, <code>-Winteger-division</code>, <code>-Wreal-q-constant</code>, <code>-Wunused</code> and <code>-Wundefined-do-loop</code>. </p>
- </dd>
-<dt><code>-Waliasing</code></dt>
-<dd> <p> Warn about possible aliasing of dummy arguments. Specifically, it warns if the same actual argument is associated with a dummy argument with <code>&quot;INTENT(IN)&quot;</code> and a dummy argument with <code>&quot;INTENT(OUT)&quot;</code> in a call with an explicit interface. </p>
-<p> The following example will trigger the warning. </p>
-<pre><code>          interface
+<p>gfortran – GNU Fortran compiler</p> <h2>SYNOPSIS</h2>
+<p>gfortran [-c|-S|-E] [-g] [-pg] [-Olevel] [-Wwarn...] [-pedantic] [-Idir...] [-Ldir...] [-Dmacro[=defn]...] [-Umacro] [-foption...] [-mmachine-option...] [-o outfile] infile...</p><p>Only the most useful options are listed here; see below for the remainder.</p><h2>DESCRIPTION</h2>
+<p>The <b>gfortran</b> command supports all the options supported by the <b>gcc</b> command. Only options specific to GNU Fortran are documented here.</p>
+<p>All GCC and GNU Fortran options are accepted both by <b>gfortran</b> and by <b>gcc</b> (as well as any other drivers built at the same time, such as <b>g++</b>), since adding GNU Fortran to the GCC distribution enables acceptance of GNU Fortran options by all of the relevant drivers.</p>
+<p>In some cases, options have positive and negative forms; the negative form of <b>-ffoo</b> would be <b>-fno-foo</b>. This manual documents only one of these two forms, whichever one is not the default.</p> <h2>OPTIONS</h2>
+<p>Here is a summary of all the options specific to GNU Fortran, grouped by type. Explanations are in the following sections.</p>
+<dl> 
+<dt><i>Fortran Language Options</i></dt> 
+<dd><b>-fall-intrinsics -fallow-argument-mismatch -fallow-invalid-boz</b> <b>-fbackslash -fcray-pointer -fd-lines-as-code -fd-lines-as-comments</b> <b>-fdec -fdec-char-conversions -fdec-structure -fdec-intrinsic-ints</b> <b>-fdec-static -fdec-math -fdec-include -fdec-format-defaults</b> <b>-fdec-blank-format-item -fdefault-double-8 -fdefault-integer-8</b> <b>-fdefault-real-8 -fdefault-real-10 -fdefault-real-16 -fdollar-ok</b> <b>-ffixed-line-length-</b><i>n</i> <b>-ffixed-line-length-none -fpad-source</b> <b>-ffree-form -ffree-line-length-</b><i>n</i> <b>-ffree-line-length-none</b> <b>-fimplicit-none -finteger-4-integer-8 -fmax-identifier-length</b> <b>-fmodule-private -ffixed-form -fno-range-check -fopenacc -fopenmp</b> <b>-freal-4-real-10 -freal-4-real-16 -freal-4-real-8 -freal-8-real-10</b> <b>-freal-8-real-16 -freal-8-real-4 -std=</b><i>std</i> <b>-ftest-forall-temp</b></dd> 
+<dt><i>Preprocessing Options</i></dt> 
+<dd><b>-A-</b><i>question</i>[<b>=</b><i>answer</i>] <b>-A</b><i>question</i><b>=</b><i>answer</i> <b>-C -CC -D</b><i>macro</i>[<b>=</b><i>defn</i>] <b>-H -P</b> <b>-U</b><i>macro</i> <b>-cpp -dD -dI -dM -dN -dU -fworking-directory</b> <b>-imultilib</b> <i>dir</i> <b>-iprefix</b> <i>file</i> <b>-iquote -isysroot</b> <i>dir</i> <b>-isystem</b> <i>dir</i> <b>-nocpp</b> <b>-nostdinc</b> <b>-undef</b></dd> 
+<dt><i>Error and Warning Options</i></dt> 
+<dd><b>-Waliasing -Wall -Wampersand -Warray-bounds</b> <b>-Wc-binding-type -Wcharacter-truncation -Wconversion</b> <b>-Wdo-subscript -Wfunction-elimination -Wimplicit-interface</b> <b>-Wimplicit-procedure -Wintrinsic-shadow -Wuse-without-only</b> <b>-Wintrinsics-std -Wline-truncation -Wno-align-commons</b> <b>-Wno-overwrite-recursive -Wno-tabs -Wreal-q-constant -Wsurprising</b> <b>-Wunderflow -Wunused-parameter -Wrealloc-lhs -Wrealloc-lhs-all</b> <b>-Wfrontend-loop-interchange -Wtarget-lifetime -fmax-errors=</b><i>n</i> <b>-fsyntax-only -pedantic</b> <b>-pedantic-errors</b></dd> 
+<dt><i>Debugging Options</i></dt> 
+<dd><b>-fbacktrace -fdump-fortran-optimized -fdump-fortran-original</b> <b>-fdebug-aux-vars -fdump-fortran-global -fdump-parse-tree -ffpe-trap=</b><i>list</i> <b>-ffpe-summary=</b><i>list</i><b> </b></dd> 
+<dt><i>Directory Options</i></dt> 
+<dd><b>-I</b><i>dir</i> <b>-J</b><i>dir</i> <b>-fintrinsic-modules-path</b> <i>dir</i></dd> 
+<dt><i>Link Options</i></dt> 
+<dd><b>-static-libgfortran</b></dd> 
+<dt><i>Runtime Options</i></dt> 
+<dd><b>-fconvert=</b><i>conversion</i> <b>-fmax-subrecord-length=</b><i>length</i> <b>-frecord-marker=</b><i>length</i> <b>-fsign-zero</b></dd> 
+<dt><i>Interoperability Options</i></dt> 
+<dd><b>-fc-prototypes -fc-prototypes-external</b></dd> 
+<dt><i>Code Generation Options</i></dt> 
+<dd><b>-faggressive-function-elimination -fblas-matmul-limit=</b><i>n</i> <b>-fbounds-check -ftail-call-workaround -ftail-call-workaround=</b><i>n</i> <b>-fcheck-array-temporaries</b> <b>-fcheck=</b><i>&lt;all|array-temps|bits|bounds|do|mem|pointer|recursion&gt;</i> <b>-fcoarray=</b><i>&lt;none|single|lib&gt;</i> <b>-fexternal-blas -ff2c</b> <b>-ffrontend-loop-interchange -ffrontend-optimize</b> <b>-finit-character=</b><i>n</i> <b>-finit-integer=</b><i>n</i> <b>-finit-local-zero</b> <b>-finit-derived -finit-logical=</b><i>&lt;true|false&gt;</i> <b>-finit-real=</b><i>&lt;zero|inf|-inf|nan|snan&gt;</i> <b>-finline-matmul-limit=</b><i>n</i> <b>-finline-arg-packing -fmax-array-constructor=</b><i>n</i> <b>-fmax-stack-var-size=</b><i>n</i> <b>-fno-align-commons -fno-automatic</b> <b>-fno-protect-parens -fno-underscoring -fsecond-underscore</b> <b>-fpack-derived -frealloc-lhs -frecursive -frepack-arrays</b> <b>-fshort-enums -fstack-arrays</b></dd>
+</dl> <h3>Options controlling Fortran dialect</h3>
+<p>The following options control the details of the Fortran dialect accepted by the compiler:</p>
+<dl> 
+<dt><b>-ffree-form</b></dt> 
+ 
+<dt><b>-ffixed-form</b></dt> 
+<dd>Specify the layout used by the source file. The free form layout was introduced in Fortran 90. Fixed form was traditionally used in older Fortran programs. When neither option is specified, the source form is determined by the file extension.</dd> 
+<dt><b>-fall-intrinsics</b></dt> 
+<dd>This option causes all intrinsic procedures (including the GNU-specific extensions) to be accepted. This can be useful with <b>-std=f95</b> to force standard-compliance but get access to the full range of intrinsics available with <b>gfortran</b>. As a consequence, <b>-Wintrinsics-std</b> will be ignored and no user-defined procedure with the same name as any intrinsic will be called except when it is explicitly declared &quot;EXTERNAL&quot;.</dd> 
+<dt><b>-fallow-argument-mismatch</b></dt> 
+<dd>Some code contains calls to external procedures with mismatches between the calls and the procedure definition, or with mismatches between different calls. Such code is non-conforming, and will usually be flagged with an error. This options degrades the error to a warning, which can only be disabled by disabling all warnings via <b>-w</b>. Only a single occurrence per argument is flagged by this warning. <b>-fallow-argument-mismatch</b> is implied by <b>-std=legacy</b>. <p>Using this option is <i>strongly</i> discouraged. It is possible to provide standard-conforming code which allows different types of arguments by using an explicit interface and TYPE(*).</p> </dd> 
+<dt><b>-fallow-invalid-boz</b></dt> 
+<dd>A BOZ literal constant can occur in a limited number of contexts in standard conforming Fortran. This option degrades an error condition to a warning, and allows a BOZ literal constant to appear where the Fortran standard would otherwise prohibit its use.</dd> 
+<dt><b>-fd-lines-as-code</b></dt> 
+ 
+<dt><b>-fd-lines-as-comments</b></dt> 
+<dd>Enable special treatment for lines beginning with &quot;d&quot; or &quot;D&quot; in fixed form sources. If the <b>-fd-lines-as-code</b> option is given they are treated as if the first column contained a blank. If the <b>-fd-lines-as-comments</b> option is given, they are treated as comment lines.</dd> 
+<dt><b>-fdec</b></dt> 
+<dd>DEC compatibility mode. Enables extensions and other features that mimic the default behavior of older compilers (such as DEC). These features are non-standard and should be avoided at all costs. For details on GNU Fortran's implementation of these extensions see the full documentation. <p>Other flags enabled by this switch are: <b>-fdollar-ok</b> <b>-fcray-pointer</b> <b>-fdec-char-conversions</b> <b>-fdec-structure</b> <b>-fdec-intrinsic-ints</b> <b>-fdec-static</b> <b>-fdec-math</b> <b>-fdec-include</b> <b>-fdec-blank-format-item</b> <b>-fdec-format-defaults</b></p> <p>If <b>-fd-lines-as-code</b>/<b>-fd-lines-as-comments</b> are unset, then <b>-fdec</b> also sets <b>-fd-lines-as-comments</b>.</p> </dd> 
+<dt><b>-fdec-char-conversions</b></dt> 
+<dd>Enable the use of character literals in assignments and &quot;DATA&quot; statements for non-character variables.</dd> 
+<dt><b>-fdec-structure</b></dt> 
+<dd>Enable DEC &quot;STRUCTURE&quot; and &quot;RECORD&quot; as well as &quot;UNION&quot;, &quot;MAP&quot;, and dot ('.') as a member separator (in addition to '%'). This is provided for compatibility only; Fortran 90 derived types should be used instead where possible.</dd> 
+<dt><b>-fdec-intrinsic-ints</b></dt> 
+<dd>Enable B/I/J/K kind variants of existing integer functions (e.g. BIAND, IIAND, JIAND, etc...). For a complete list of intrinsics see the full documentation.</dd> 
+<dt><b>-fdec-math</b></dt> 
+<dd>Enable legacy math intrinsics such as COTAN and degree-valued trigonometric functions (e.g. TAND, ATAND, etc...) for compatability with older code.</dd> 
+<dt><b>-fdec-static</b></dt> 
+<dd>Enable DEC-style STATIC and AUTOMATIC attributes to explicitly specify the storage of variables and other objects.</dd> 
+<dt><b>-fdec-include</b></dt> 
+<dd>Enable parsing of INCLUDE as a statement in addition to parsing it as INCLUDE line. When parsed as INCLUDE statement, INCLUDE does not have to be on a single line and can use line continuations.</dd> 
+<dt><b>-fdec-format-defaults</b></dt> 
+<dd>Enable format specifiers F, G and I to be used without width specifiers, default widths will be used instead.</dd> 
+<dt><b>-fdec-blank-format-item</b></dt> 
+<dd>Enable a blank format item at the end of a format specification i.e. nothing following the final comma.</dd> 
+<dt><b>-fdollar-ok</b></dt> 
+<dd>Allow <b>$</b> as a valid non-first character in a symbol name. Symbols that start with <b>$</b> are rejected since it is unclear which rules to apply to implicit typing as different vendors implement different rules. Using <b>$</b> in &quot;IMPLICIT&quot; statements is also rejected.</dd> 
+<dt><b>-fbackslash</b></dt> 
+<dd>Change the interpretation of backslashes in string literals from a single backslash character to &quot;C-style&quot; escape characters. The following combinations are expanded &quot;\a&quot;, &quot;\b&quot;, &quot;\f&quot;, &quot;\n&quot;, &quot;\r&quot;, &quot;\t&quot;, &quot;\v&quot;, &quot;\\&quot;, and &quot;\0&quot; to the ASCII characters alert, backspace, form feed, newline, carriage return, horizontal tab, vertical tab, backslash, and NUL, respectively. Additionally, &quot;\x&quot;<i>nn</i>, &quot;\u&quot;<i>nnnn</i> and &quot;\U&quot;<i>nnnnnnnn</i> (where each <i>n</i> is a hexadecimal digit) are translated into the Unicode characters corresponding to the specified code points. All other combinations of a character preceded by \ are unexpanded.</dd> 
+<dt><b>-fmodule-private</b></dt> 
+<dd>Set the default accessibility of module entities to &quot;PRIVATE&quot;. Use-associated entities will not be accessible unless they are explicitly declared as &quot;PUBLIC&quot;.</dd> 
+<dt><b>-ffixed-line-length-</b><i>n</i></dt> 
+<dd>Set column after which characters are ignored in typical fixed-form lines in the source file, and, unless &quot;-fno-pad-source&quot;, through which spaces are assumed (as if padded to that length) after the ends of short fixed-form lines. <p>Popular values for <i>n</i> include 72 (the standard and the default), 80 (card image), and 132 (corresponding to &quot;extended-source&quot; options in some popular compilers). <i>n</i> may also be <b>none</b>, meaning that the entire line is meaningful and that continued character constants never have implicit spaces appended to them to fill out the line. <b>-ffixed-line-length-0</b> means the same thing as <b>-ffixed-line-length-none</b>.</p> </dd> 
+<dt><b>-fno-pad-source</b></dt> 
+<dd>By default fixed-form lines have spaces assumed (as if padded to that length) after the ends of short fixed-form lines. This is not done either if <b>-ffixed-line-length-0</b>, <b>-ffixed-line-length-none</b> or if <b>-fno-pad-source</b> option is used. With any of those options continued character constants never have implicit spaces appended to them to fill out the line.</dd> 
+<dt><b>-ffree-line-length-</b><i>n</i></dt> 
+<dd>Set column after which characters are ignored in typical free-form lines in the source file. The default value is 132. <i>n</i> may be <b>none</b>, meaning that the entire line is meaningful. <b>-ffree-line-length-0</b> means the same thing as <b>-ffree-line-length-none</b>.</dd> 
+<dt><b>-fmax-identifier-length=</b><i>n</i></dt> 
+<dd>Specify the maximum allowed identifier length. Typical values are 31 (Fortran 95) and 63 (Fortran 2003 and Fortran 2008).</dd> 
+<dt><b>-fimplicit-none</b></dt> 
+<dd>Specify that no implicit typing is allowed, unless overridden by explicit &quot;IMPLICIT&quot; statements. This is the equivalent of adding &quot;implicit none&quot; to the start of every procedure.</dd> 
+<dt><b>-fcray-pointer</b></dt> 
+<dd>Enable the Cray pointer extension, which provides C-like pointer functionality.</dd> 
+<dt><b>-fopenacc</b></dt> 
+<dd>Enable the OpenACC extensions. This includes OpenACC &quot;!$acc&quot; directives in free form and &quot;c$acc&quot;, *$acc and &quot;!$acc&quot; directives in fixed form, &quot;!$&quot; conditional compilation sentinels in free form and &quot;c$&quot;, &quot;*$&quot; and &quot;!$&quot; sentinels in fixed form, and when linking arranges for the OpenACC runtime library to be linked in.</dd> 
+<dt><b>-fopenmp</b></dt> 
+<dd>Enable the OpenMP extensions. This includes OpenMP &quot;!$omp&quot; directives in free form and &quot;c$omp&quot;, *$omp and &quot;!$omp&quot; directives in fixed form, &quot;!$&quot; conditional compilation sentinels in free form and &quot;c$&quot;, &quot;*$&quot; and &quot;!$&quot; sentinels in fixed form, and when linking arranges for the OpenMP runtime library to be linked in. The option <b>-fopenmp</b> implies <b>-frecursive</b>.</dd> 
+<dt><b>-fno-range-check</b></dt> 
+<dd>Disable range checking on results of simplification of constant expressions during compilation. For example, GNU Fortran will give an error at compile time when simplifying &quot;a = 1. / 0&quot;. With this option, no error will be given and &quot;a&quot; will be assigned the value &quot;+Infinity&quot;. If an expression evaluates to a value outside of the relevant range of [&quot;-HUGE()&quot;:HUGE()], then the expression will be replaced by &quot;-Inf&quot; or &quot;+Inf&quot; as appropriate. Similarly, &quot;DATA i/Z'FFFFFFFF'/&quot; will result in an integer overflow on most systems, but with <b>-fno-range-check</b> the value will &quot;wrap around&quot; and &quot;i&quot; will be initialized to -1 instead.</dd> 
+<dt><b>-fdefault-integer-8</b></dt> 
+<dd>Set the default integer and logical types to an 8 byte wide type. This option also affects the kind of integer constants like 42. Unlike <b>-finteger-4-integer-8</b>, it does not promote variables with explicit kind declaration.</dd> 
+<dt><b>-fdefault-real-8</b></dt> 
+<dd>Set the default real type to an 8 byte wide type. This option also affects the kind of non-double real constants like 1.0. This option promotes the default width of &quot;DOUBLE PRECISION&quot; and double real constants like &quot;1.d0&quot; to 16 bytes if possible. If &quot;-fdefault-double-8&quot; is given along with &quot;fdefault-real-8&quot;, &quot;DOUBLE PRECISION&quot; and double real constants are not promoted. Unlike <b>-freal-4-real-8</b>, &quot;fdefault-real-8&quot; does not promote variables with explicit kind declarations.</dd> 
+<dt><b>-fdefault-real-10</b></dt> 
+<dd>Set the default real type to an 10 byte wide type. This option also affects the kind of non-double real constants like 1.0. This option promotes the default width of &quot;DOUBLE PRECISION&quot; and double real constants like &quot;1.d0&quot; to 16 bytes if possible. If &quot;-fdefault-double-8&quot; is given along with &quot;fdefault-real-10&quot;, &quot;DOUBLE PRECISION&quot; and double real constants are not promoted. Unlike <b>-freal-4-real-10</b>, &quot;fdefault-real-10&quot; does not promote variables with explicit kind declarations.</dd> 
+<dt><b>-fdefault-real-16</b></dt> 
+<dd>Set the default real type to an 16 byte wide type. This option also affects the kind of non-double real constants like 1.0. This option promotes the default width of &quot;DOUBLE PRECISION&quot; and double real constants like &quot;1.d0&quot; to 16 bytes if possible. If &quot;-fdefault-double-8&quot; is given along with &quot;fdefault-real-16&quot;, &quot;DOUBLE PRECISION&quot; and double real constants are not promoted. Unlike <b>-freal-4-real-16</b>, &quot;fdefault-real-16&quot; does not promote variables with explicit kind declarations.</dd> 
+<dt><b>-fdefault-double-8</b></dt> 
+<dd>Set the &quot;DOUBLE PRECISION&quot; type and double real constants like &quot;1.d0&quot; to an 8 byte wide type. Do nothing if this is already the default. This option prevents <b>-fdefault-real-8</b>, <b>-fdefault-real-10</b>, and <b>-fdefault-real-16</b>, from promoting &quot;DOUBLE PRECISION&quot; and double real constants like &quot;1.d0&quot; to 16 bytes.</dd> 
+<dt><b>-finteger-4-integer-8</b></dt> 
+<dd>Promote all INTEGER(KIND=4) entities to an INTEGER(KIND=8) entities. If &quot;KIND=8&quot; is unavailable, then an error will be issued. This option should be used with care and may not be suitable for your codes. Areas of possible concern include calls to external procedures, alignment in &quot;EQUIVALENCE&quot; and/or &quot;COMMON&quot;, generic interfaces, BOZ literal constant conversion, and I/O. Inspection of the intermediate representation of the translated Fortran code, produced by <b>-fdump-tree-original</b>, is suggested.</dd> 
+<dt><b>-freal-4-real-8</b></dt> 
+ 
+<dt><b>-freal-4-real-10</b></dt> 
+ 
+<dt><b>-freal-4-real-16</b></dt> 
+ 
+<dt><b>-freal-8-real-4</b></dt> 
+ 
+<dt><b>-freal-8-real-10</b></dt> 
+ 
+<dt><b>-freal-8-real-16</b></dt> 
+<dd>Promote all REAL(KIND=M) entities to REAL(KIND=N) entities. If REAL(KIND=N) is unavailable, then an error will be issued. The &quot;-freal-4-&quot; flags also affect the default real kind and the &quot;-freal-8-&quot; flags also the double-precision real kind. All other real-kind types are unaffected by this option. The promotion is also applied to real literal constants of default and double-precision kind and a specified kind number of 4 or 8, respectively. However, &quot;-fdefault-real-8&quot;, &quot;-fdefault-real-10&quot;, &quot;-fdefault-real-10&quot;, and &quot;-fdefault-double-8&quot; take precedence for the default and double-precision real kinds, both for real literal constants and for declarations without a kind number. Note that for &quot;REAL(KIND=KIND(1.0))&quot; the literal may get promoted and then the result may get promoted again. These options should be used with care and may not be suitable for your codes. Areas of possible concern include calls to external procedures, alignment in &quot;EQUIVALENCE&quot; and/or &quot;COMMON&quot;, generic interfaces, BOZ literal constant conversion, and I/O and calls to intrinsic procedures when passing a value to the &quot;kind=&quot; dummy argument. Inspection of the intermediate representation of the translated Fortran code, produced by <b>-fdump-fortran-original</b> or <b>-fdump-tree-original</b>, is suggested.</dd> 
+<dt><b>-std=</b><i>std</i></dt> 
+<dd>Specify the standard to which the program is expected to conform, which may be one of <b>f95</b>, <b>f2003</b>, <b>f2008</b>, <b>f2018</b>, <b>gnu</b>, or <b>legacy</b>. The default value for <i>std</i> is <b>gnu</b>, which specifies a superset of the latest Fortran standard that includes all of the extensions supported by GNU Fortran, although warnings will be given for obsolete extensions not recommended for use in new code. The <b>legacy</b> value is equivalent but without the warnings for obsolete extensions, and may be useful for old non-standard programs. The <b>f95</b>, <b>f2003</b>, <b>f2008</b>, and <b>f2018</b> values specify strict conformance to the Fortran 95, Fortran 2003, Fortran 2008 and Fortran 2018 standards, respectively; errors are given for all extensions beyond the relevant language standard, and warnings are given for the Fortran 77 features that are permitted but obsolescent in later standards. The deprecated option <b>-std=f2008ts</b> acts as an alias for <b>-std=f2018</b>. It is only present for backwards compatibility with earlier gfortran versions and should not be used any more.</dd> 
+<dt><b>-ftest-forall-temp</b></dt> 
+<dd>Enhance test coverage by forcing most forall assignments to use temporary.</dd>
+</dl> <h3>Enable and customize preprocessing</h3>
+<p>Preprocessor related options. See section <b>Preprocessing and conditional compilation</b> for more detailed information on preprocessing in <b>gfortran</b>.</p>
+<dl> 
+<dt><b>-cpp</b></dt> 
+ 
+<dt><b>-nocpp</b></dt> 
+<dd>Enable preprocessing. The preprocessor is automatically invoked if the file extension is <i>.fpp</i>, <i>.FPP</i>, <i>.F</i>, <i>.FOR</i>, <i>.FTN</i>, <i>.F90</i>, <i>.F95</i>, <i>.F03</i> or <i>.F08</i>. Use this option to manually enable preprocessing of any kind of Fortran file. <p>To disable preprocessing of files with any of the above listed extensions, use the negative form: <b>-nocpp</b>.</p> <p>The preprocessor is run in traditional mode. Any restrictions of the file-format, especially the limits on line length, apply for preprocessed output as well, so it might be advisable to use the <b>-ffree-line-length-none</b> or <b>-ffixed-line-length-none</b> options.</p> </dd> 
+<dt><b>-dM</b></dt> 
+<dd>Instead of the normal output, generate a list of '#define' directives for all the macros defined during the execution of the preprocessor, including predefined macros. This gives you a way of finding out what is predefined in your version of the preprocessor. Assuming you have no file <i>foo.f90</i>, the command  <pre>          touch foo.f90; gfortran -cpp -E -dM foo.f90
+    </pre> <p>will show all the predefined macros.</p> </dd> 
+<dt><b>-dD</b></dt> 
+<dd>Like <b>-dM</b> except in two respects: it does not include the predefined macros, and it outputs both the &quot;#define&quot; directives and the result of preprocessing. Both kinds of output go to the standard output file.</dd> 
+<dt><b>-dN</b></dt> 
+<dd>Like <b>-dD</b>, but emit only the macro names, not their expansions.</dd> 
+<dt><b>-dU</b></dt> 
+<dd>Like <b>dD</b> except that only macros that are expanded, or whose definedness is tested in preprocessor directives, are output; the output is delayed until the use or test of the macro; and '#undef' directives are also output for macros tested but undefined at the time.</dd> 
+<dt><b>-dI</b></dt> 
+<dd>Output '#include' directives in addition to the result of preprocessing.</dd> 
+<dt><b>-fworking-directory</b></dt> 
+<dd>Enable generation of linemarkers in the preprocessor output that will let the compiler know the current working directory at the time of preprocessing. When this option is enabled, the preprocessor will emit, after the initial linemarker, a second linemarker with the current working directory followed by two slashes. GCC will use this directory, when it is present in the preprocessed input, as the directory emitted as the current working directory in some debugging information formats. This option is implicitly enabled if debugging information is enabled, but this can be inhibited with the negated form <b>-fno-working-directory</b>. If the <b>-P</b> flag is present in the command line, this option has no effect, since no &quot;#line&quot; directives are emitted whatsoever.</dd> 
+<dt><b>-idirafter</b> <i>dir</i></dt> 
+<dd>Search <i>dir</i> for include files, but do it after all directories specified with <b>-I</b> and the standard system directories have been exhausted. <i>dir</i> is treated as a system include directory. If dir begins with &quot;=&quot;, then the &quot;=&quot; will be replaced by the sysroot prefix; see <b>--sysroot</b> and <b>-isysroot</b>.</dd> 
+<dt><b>-imultilib</b> <i>dir</i></dt> 
+<dd>Use <i>dir</i> as a subdirectory of the directory containing target-specific C++ headers.</dd> 
+<dt><b>-iprefix</b> <i>prefix</i></dt> 
+<dd>Specify <i>prefix</i> as the prefix for subsequent <b>-iwithprefix</b> options. If the <i>prefix</i> represents a directory, you should include the final '/'.</dd> 
+<dt><b>-isysroot</b> <i>dir</i></dt> 
+<dd>This option is like the <b>--sysroot</b> option, but applies only to header files. See the <b>--sysroot</b> option for more information.</dd> 
+<dt><b>-iquote</b> <i>dir</i></dt> 
+<dd>Search <i>dir</i> only for header files requested with &quot;#include &quot;file&quot;&quot;; they are not searched for &quot;#include &lt;file&gt;&quot;, before all directories specified by <b>-I</b> and before the standard system directories. If <i>dir</i> begins with &quot;=&quot;, then the &quot;=&quot; will be replaced by the sysroot prefix; see <b>--sysroot</b> and <b>-isysroot</b>.</dd> 
+<dt><b>-isystem</b> <i>dir</i></dt> 
+<dd>Search <i>dir</i> for header files, after all directories specified by <b>-I</b> but before the standard system directories. Mark it as a system directory, so that it gets the same special treatment as is applied to the standard system directories. If <i>dir</i> begins with &quot;=&quot;, then the &quot;=&quot; will be replaced by the sysroot prefix; see <b>--sysroot</b> and <b>-isysroot</b>.</dd> 
+<dt><b>-nostdinc</b></dt> 
+<dd>Do not search the standard system directories for header files. Only the directories you have specified with <b>-I</b> options (and the directory of the current file, if appropriate) are searched.</dd> 
+<dt><b>-undef</b></dt> 
+<dd>Do not predefine any system-specific or GCC-specific macros. The standard predefined macros remain defined.</dd> 
+<dt><b>-A</b><i>predicate</i><b>=</b><i>answer</i></dt> 
+<dd>Make an assertion with the predicate <i>predicate</i> and answer <i>answer</i>. This form is preferred to the older form -A predicate(answer), which is still supported, because it does not use shell special characters.</dd> 
+<dt><b>-A-</b><i>predicate</i><b>=</b><i>answer</i></dt> 
+<dd>Cancel an assertion with the predicate <i>predicate</i> and answer <i>answer</i>.</dd> 
+<dt><b>-C</b></dt> 
+<dd>Do not discard comments. All comments are passed through to the output file, except for comments in processed directives, which are deleted along with the directive. <p>You should be prepared for side effects when using <b>-C</b>; it causes the preprocessor to treat comments as tokens in their own right. For example, comments appearing at the start of what would be a directive line have the effect of turning that line into an ordinary source line, since the first token on the line is no longer a '#'.</p> <p>Warning: this currently handles C-Style comments only. The preprocessor does not yet recognize Fortran-style comments.</p> </dd> 
+<dt><b>-CC</b></dt> 
+<dd>Do not discard comments, including during macro expansion. This is like <b>-C</b>, except that comments contained within macros are also passed through to the output file where the macro is expanded. <p>In addition to the side-effects of the <b>-C</b> option, the <b>-CC</b> option causes all C++-style comments inside a macro to be converted to C-style comments. This is to prevent later use of that macro from inadvertently commenting out the remainder of the source line. The <b>-CC</b> option is generally used to support lint comments.</p> <p>Warning: this currently handles C- and C++-Style comments only. The preprocessor does not yet recognize Fortran-style comments.</p> </dd> 
+<dt><b>-D</b><i>name</i></dt> 
+<dd>Predefine name as a macro, with definition 1.</dd> 
+<dt><b>-D</b><i>name</i><b>=</b><i>definition</i></dt> 
+<dd>The contents of <i>definition</i> are tokenized and processed as if they appeared during translation phase three in a '#define' directive. In particular, the definition will be truncated by embedded newline characters. <p>If you are invoking the preprocessor from a shell or shell-like program you may need to use the shell's quoting syntax to protect characters such as spaces that have a meaning in the shell syntax.</p> <p>If you wish to define a function-like macro on the command line, write its argument list with surrounding parentheses before the equals sign (if any). Parentheses are meaningful to most shells, so you will need to quote the option. With sh and csh, &quot;-D'name(args...)=definition'&quot; works.</p> <p><b>-D</b> and <b>-U</b> options are processed in the order they are given on the command line. All -imacros file and -include file options are processed after all -D and -U options.</p> </dd> 
+<dt><b>-H</b></dt> 
+<dd>Print the name of each header file used, in addition to other normal activities. Each name is indented to show how deep in the '#include' stack it is.</dd> 
+<dt><b>-P</b></dt> 
+<dd>Inhibit generation of linemarkers in the output from the preprocessor. This might be useful when running the preprocessor on something that is not C code, and will be sent to a program which might be confused by the linemarkers.</dd> 
+<dt><b>-U</b><i>name</i></dt> 
+<dd>Cancel any previous definition of <i>name</i>, either built in or provided with a <b>-D</b> option.</dd>
+</dl> <h3>Options to request or suppress errors and warnings</h3>
+<p>Errors are diagnostic messages that report that the GNU Fortran compiler cannot compile the relevant piece of source code. The compiler will continue to process the program in an attempt to report further errors to aid in debugging, but will not produce any compiled output.</p>
+<p>Warnings are diagnostic messages that report constructions which are not inherently erroneous but which are risky or suggest there is likely to be a bug in the program. Unless <b>-Werror</b> is specified, they do not prevent compilation of the program.</p>
+<p>You can request many specific warnings with options beginning <b>-W</b>, for example <b>-Wimplicit</b> to request warnings on implicit declarations. Each of these specific warning options also has a negative form beginning <b>-Wno-</b> to turn off warnings; for example, <b>-Wno-implicit</b>. This manual lists only one of the two forms, whichever is not the default.</p>
+<p>These options control the amount and kinds of errors and warnings produced by GNU Fortran:</p>
+<dl> 
+<dt><b>-fmax-errors=</b><i>n</i></dt> 
+<dd>Limits the maximum number of error messages to <i>n</i>, at which point GNU Fortran bails out rather than attempting to continue processing the source code. If <i>n</i> is 0, there is no limit on the number of error messages produced.</dd> 
+<dt><b>-fsyntax-only</b></dt> 
+<dd>Check the code for syntax errors, but do not actually compile it. This will generate module files for each module present in the code, but no other output file.</dd> 
+<dt><b>-Wpedantic</b></dt> 
+ 
+<dt><b>-pedantic</b></dt> 
+<dd>Issue warnings for uses of extensions to Fortran. <b>-pedantic</b> also applies to C-language constructs where they occur in GNU Fortran source files, such as use of <b>\e</b> in a character constant within a directive like &quot;#include&quot;. <p>Valid Fortran programs should compile properly with or without this option. However, without this option, certain GNU extensions and traditional Fortran features are supported as well. With this option, many of them are rejected.</p> <p>Some users try to use <b>-pedantic</b> to check programs for conformance. They soon find that it does not do quite what they want---it finds some nonstandard practices, but not all. However, improvements to GNU Fortran in this area are welcome.</p> <p>This should be used in conjunction with <b>-std=f95</b>, <b>-std=f2003</b>, <b>-std=f2008</b> or <b>-std=f2018</b>.</p> </dd> 
+<dt><b>-pedantic-errors</b></dt> 
+<dd>Like <b>-pedantic</b>, except that errors are produced rather than warnings.</dd> 
+<dt><b>-Wall</b></dt> 
+<dd>Enables commonly used warning options pertaining to usage that we recommend avoiding and that we believe are easy to avoid. This currently includes <b>-Waliasing</b>, <b>-Wampersand</b>, <b>-Wconversion</b>, <b>-Wsurprising</b>, <b>-Wc-binding-type</b>, <b>-Wintrinsics-std</b>, <b>-Wtabs</b>, <b>-Wintrinsic-shadow</b>, <b>-Wline-truncation</b>, <b>-Wtarget-lifetime</b>, <b>-Winteger-division</b>, <b>-Wreal-q-constant</b>, <b>-Wunused</b> and <b>-Wundefined-do-loop</b>.</dd> 
+<dt><b>-Waliasing</b></dt> 
+<dd>Warn about possible aliasing of dummy arguments. Specifically, it warns if the same actual argument is associated with a dummy argument with INTENT(IN) and a dummy argument with INTENT(OUT) in a call with an explicit interface. <p>The following example will trigger the warning.</p>  <pre>          interface
             subroutine bar(a,b)
               integer, intent(in) :: a
               integer, intent(out) :: b
             end subroutine
           end interface
           integer :: a
+        
           call bar(a,a)
-</code></pre>
- </dd>
-<dt><code>-Wampersand</code></dt>
-<dd> <p> Warn about missing ampersand in continued character constants. The warning is given with <code>-Wampersand</code>, <code>-pedantic</code>, <code>-std=f95</code>, <code>-std=f2003</code>, <code>-std=f2008</code> and <code>-std=f2018</code>. Note: With no ampersand given in a continued character constant, GNU Fortran assumes continuation at the first non-comment, non-whitespace character after the ampersand that initiated the continuation. </p>
- </dd>
-<dt><code>-Warray-temporaries</code></dt>
-<dd> <p> Warn about array temporaries generated by the compiler. The information generated by this warning is sometimes useful in optimization, in order to avoid such temporaries. </p>
- </dd>
-<dt><code>-Wc-binding-type</code></dt>
-<dd> <p> Warn if the a variable might not be C interoperable. In particular, warn if the variable has been declared using an intrinsic type with default kind instead of using a kind parameter defined for C interoperability in the intrinsic <code>&quot;ISO_C_Binding&quot;</code> module. This option is implied by <code>-Wall</code>. </p>
- </dd>
-<dt><code>-Wcharacter-truncation</code></dt>
-<dd> <p> Warn when a character assignment will truncate the assigned string. </p>
- </dd>
-<dt><code>-Wline-truncation</code></dt>
-<dd> <p> Warn when a source code line will be truncated. This option is implied by <code>-Wall</code>. For free-form source code, the default is <code>-Werror=line-truncation</code> such that truncations are reported as error. </p>
- </dd>
-<dt><code>-Wconversion</code></dt>
-<dd> <p> Warn about implicit conversions that are likely to change the value of the expression after conversion. Implied by <code>-Wall</code>. </p>
- </dd>
-<dt><code>-Wconversion-extra</code></dt>
-<dd> <p> Warn about implicit conversions between different types and kinds. This option does <i>not</i> imply <code>-Wconversion</code>. </p>
- </dd>
-<dt><code>-Wextra</code></dt>
-<dd> <p> Enables some warning options for usages of language features which may be problematic. This currently includes <code>-Wcompare-reals</code>, <code>-Wunused-parameter</code> and <code>-Wdo-subscript</code>. </p>
- </dd>
-<dt><code>-Wfrontend-loop-interchange</code></dt>
-<dd> <p> Warn when using <code>-ffrontend-loop-interchange</code> for performing loop interchanges. </p>
- </dd>
-<dt><code>-Wimplicit-interface</code></dt>
-<dd> <p> Warn if a procedure is called without an explicit interface. Note this only checks that an explicit interface is present. It does not check that the declared interfaces are consistent across program units. </p>
- </dd>
-<dt><code>-Wimplicit-procedure</code></dt>
-<dd> <p> Warn if a procedure is called that has neither an explicit interface nor has been declared as <code>&quot;EXTERNAL&quot;</code>. </p>
- </dd>
-<dt><code>-Winteger-division</code></dt>
-<dd> <p> Warn if a constant integer division truncates its result. As an example, 3/5 evaluates to 0. </p>
- </dd>
-<dt><code>-Wintrinsics-std</code></dt>
-<dd> <p> Warn if <code>gfortran</code> finds a procedure named like an intrinsic not available in the currently selected standard (with <code>-std</code>) and treats it as <code>&quot;EXTERNAL&quot;</code> procedure because of this. <code>-fall-intrinsics</code> can be used to never trigger this behavior and always link to the intrinsic regardless of the selected standard. </p>
- </dd>
-<dt><code>-Wno-overwrite-recursive</code></dt>
-<dd> <p> Do not warn when <code>-fno-automatic</code> is used with <code>-frecursive</code>. Recursion will be broken if the relevant local variables do not have the attribute <code>&quot;AUTOMATIC&quot;</code> explicitly declared. This option can be used to suppress the warning when it is known that recursion is not broken. Useful for build environments that use <code>-Werror</code>. </p>
- </dd>
-<dt><code>-Wreal-q-constant</code></dt>
-<dd> <p> Produce a warning if a real-literal-constant contains a <code>&quot;q&quot;</code> exponent-letter. </p>
- </dd>
-<dt><code>-Wsurprising</code></dt>
-<dd> <p> Produce a warning when ``suspicious&#8217;&#8216; code constructs are encountered. While technically legal these usually indicate that an error has been made. </p>
-<p> This currently produces a warning under the following circumstances: </p>
- </dd>
-<dl>
-
-<dl>
-<dt>*</dt>
-<dd> <p> An INTEGER SELECT construct has a CASE that can never be matched as its lower value is greater than its upper value. </p>
- </dd>
-<dt>*</dt>
-<dd> <p> A LOGICAL SELECT construct has three CASE statements. </p>
- </dd>
-<dt>*</dt>
-<dd> <p> A TRANSFER specifies a source that is shorter than the destination. </p>
- </dd>
-<dt>*</dt>
-<dd> <p> The type of a function result is declared more than once with the same type. If <code>-pedantic</code> or standard-conforming mode is enabled, this is an error. </p>
- </dd>
-<dt>*</dt>
-<dd> <p> A <code>&quot;CHARACTER&quot;</code> variable is declared with negative length. </p>
- </dd></dl>
-</dl>
-<dl>
-</dl>
-<dt><code>-Wtabs</code></dt>
-<dd> <p> By default, tabs are accepted as whitespace, but tabs are not members of the Fortran Character Set. For continuation lines, a tab followed by a digit between 1 and 9 is supported. <code>-Wtabs</code> will cause a warning to be issued if a tab is encountered. Note, <code>-Wtabs</code> is active for <code>-pedantic</code>, <code>-std=f95</code>, <code>-std=f2003</code>, <code>-std=f2008</code>, <code>-std=f2018</code> and <code>-Wall</code>. </p>
- </dd>
-<dt><code>-Wundefined-do-loop</code></dt>
-<dd> <p> Warn if a DO loop with step either 1 or -1 yields an underflow or an overflow during iteration of an induction variable of the loop. This option is implied by <code>-Wall</code>. </p>
- </dd>
-<dt><code>-Wunderflow</code></dt>
-<dd> <p> Produce a warning when numerical constant expressions are encountered, which yield an UNDERFLOW during compilation. Enabled by default. </p>
- </dd>
-<dt><code>-Wintrinsic-shadow</code></dt>
-<dd> <p> Warn if a user-defined procedure or module procedure has the same name as an intrinsic; in this case, an explicit interface or <code>&quot;EXTERNAL&quot;</code> or <code>&quot;INTRINSIC&quot;</code> declaration might be needed to get calls later resolved to the desired intrinsic/procedure. This option is implied by <code>-Wall</code>. </p>
- </dd>
-<dt><code>-Wuse-without-only</code></dt>
-<dd> <p> Warn if a <code>&quot;USE&quot;</code> statement has no <code>&quot;ONLY&quot;</code> qualifier and thus implicitly imports all public entities of the used module. </p>
- </dd>
-<dt><code>-Wunused-dummy-argument</code></dt>
-<dd> <p> Warn about unused dummy arguments. This option is implied by <code>-Wall</code>. </p>
- </dd>
-<dt><code>-Wunused-parameter</code></dt>
-<dd> <p> Contrary to <code>gcc</code>&#8216;s meaning of <code>-Wunused-parameter</code>, <code>gfortran</code>&#8216;s implementation of this option does not warn about unused dummy arguments (see <code>-Wunused-dummy-argument</code>), but about unused <code>&quot;PARAMETER&quot;</code> values. <code>-Wunused-parameter</code> is implied by <code>-Wextra</code> if also <code>-Wunused</code> or <code>-Wall</code> is used. </p>
- </dd>
-<dt><code>-Walign-commons</code></dt>
-<dd> <p> By default, <code>gfortran</code> warns about any occasion of variables being padded for proper alignment inside a <code>&quot;COMMON&quot;</code> block. This warning can be turned off via <code>-Wno-align-commons</code>. See also <code>-falign-commons</code>. </p>
- </dd>
-<dt><code>-Wfunction-elimination</code></dt>
-<dd> <p> Warn if any calls to impure functions are eliminated by the optimizations enabled by the <code>-ffrontend-optimize</code> option. This option is implied by <code>-Wextra</code>. </p>
- </dd>
-<dt><code>-Wrealloc-lhs</code></dt>
-<dd> <p> Warn when the compiler might insert code to for allocation or reallocation of an allocatable array variable of intrinsic type in intrinsic assignments. In hot loops, the Fortran 2003 reallocation feature may reduce the performance. If the array is already allocated with the correct shape, consider using a whole-array array-spec (e.g. <code>&quot;(:,:,:)&quot;</code>) for the variable on the left-hand side to prevent the reallocation check. Note that in some cases the warning is shown, even if the compiler will optimize reallocation checks away. For instance, when the right-hand side contains the same variable multiplied by a scalar. See also <code>-frealloc-lhs</code>. </p>
- </dd>
-<dt><code>-Wrealloc-lhs-all</code></dt>
-<dd> <p> Warn when the compiler inserts code to for allocation or reallocation of an allocatable variable; this includes scalars and derived types. </p>
- </dd>
-<dt><code>-Wcompare-reals</code></dt>
-<dd> <p> Warn when comparing real or complex types for equality or inequality. This option is implied by <code>-Wextra</code>. </p>
- </dd>
-<dt><code>-Wtarget-lifetime</code></dt>
-<dd> <p> Warn if the pointer in a pointer assignment might be longer than the its target. This option is implied by <code>-Wall</code>. </p>
- </dd>
-<dt><code>-Wzerotrip</code></dt>
-<dd> <p> Warn if a <code>&quot;DO&quot;</code> loop is known to execute zero times at compile time. This option is implied by <code>-Wall</code>. </p>
- </dd>
-<dt><code>-Wdo-subscript</code></dt>
-<dd> <p> Warn if an array subscript inside a DO loop could lead to an out-of-bounds access even if the compiler cannot prove that the statement is actually executed, in cases like </p>
-<pre><code>          reala(3)
+    </pre> </dd> 
+<dt><b>-Wampersand</b></dt> 
+<dd>Warn about missing ampersand in continued character constants. The warning is given with <b>-Wampersand</b>, <b>-pedantic</b>, <b>-std=f95</b>, <b>-std=f2003</b>, <b>-std=f2008</b> and <b>-std=f2018</b>. Note: With no ampersand given in a continued character constant, GNU Fortran assumes continuation at the first non-comment, non-whitespace character after the ampersand that initiated the continuation.</dd> 
+<dt><b>-Warray-temporaries</b></dt> 
+<dd>Warn about array temporaries generated by the compiler. The information generated by this warning is sometimes useful in optimization, in order to avoid such temporaries.</dd> 
+<dt><b>-Wc-binding-type</b></dt> 
+<dd>Warn if the a variable might not be C interoperable. In particular, warn if the variable has been declared using an intrinsic type with default kind instead of using a kind parameter defined for C interoperability in the intrinsic &quot;ISO_C_Binding&quot; module. This option is implied by <b>-Wall</b>.</dd> 
+<dt><b>-Wcharacter-truncation</b></dt> 
+<dd>Warn when a character assignment will truncate the assigned string.</dd> 
+<dt><b>-Wline-truncation</b></dt> 
+<dd>Warn when a source code line will be truncated. This option is implied by <b>-Wall</b>. For free-form source code, the default is <b>-Werror=line-truncation</b> such that truncations are reported as error.</dd> 
+<dt><b>-Wconversion</b></dt> 
+<dd>Warn about implicit conversions that are likely to change the value of the expression after conversion. Implied by <b>-Wall</b>.</dd> 
+<dt><b>-Wconversion-extra</b></dt> 
+<dd>Warn about implicit conversions between different types and kinds. This option does <i>not</i> imply <b>-Wconversion</b>.</dd> 
+<dt><b>-Wextra</b></dt> 
+<dd>Enables some warning options for usages of language features which may be problematic. This currently includes <b>-Wcompare-reals</b>, <b>-Wunused-parameter</b> and <b>-Wdo-subscript</b>.</dd> 
+<dt><b>-Wfrontend-loop-interchange</b></dt> 
+<dd>Warn when using <b>-ffrontend-loop-interchange</b> for performing loop interchanges.</dd> 
+<dt><b>-Wimplicit-interface</b></dt> 
+<dd>Warn if a procedure is called without an explicit interface. Note this only checks that an explicit interface is present. It does not check that the declared interfaces are consistent across program units.</dd> 
+<dt><b>-Wimplicit-procedure</b></dt> 
+<dd>Warn if a procedure is called that has neither an explicit interface nor has been declared as &quot;EXTERNAL&quot;.</dd> 
+<dt><b>-Winteger-division</b></dt> 
+<dd>Warn if a constant integer division truncates its result. As an example, 3/5 evaluates to 0.</dd> 
+<dt><b>-Wintrinsics-std</b></dt> 
+<dd>Warn if <b>gfortran</b> finds a procedure named like an intrinsic not available in the currently selected standard (with <b>-std</b>) and treats it as &quot;EXTERNAL&quot; procedure because of this. <b>-fall-intrinsics</b> can be used to never trigger this behavior and always link to the intrinsic regardless of the selected standard.</dd> 
+<dt><b>-Wno-overwrite-recursive</b></dt> 
+<dd>Do not warn when <b>-fno-automatic</b> is used with <b>-frecursive</b>. Recursion will be broken if the relevant local variables do not have the attribute &quot;AUTOMATIC&quot; explicitly declared. This option can be used to suppress the warning when it is known that recursion is not broken. Useful for build environments that use <b>-Werror</b>.</dd> 
+<dt><b>-Wreal-q-constant</b></dt> 
+<dd>Produce a warning if a real-literal-constant contains a &quot;q&quot; exponent-letter.</dd> 
+<dt><b>-Wsurprising</b></dt> 
+<dd>Produce a warning when &quot;suspicious&quot; code constructs are encountered. While technically legal these usually indicate that an error has been made. <p>This currently produces a warning under the following circumstances:</p> </dd>
+</dl> <ul> <li>An INTEGER SELECT construct has a CASE that can never be matched as its lower value is greater than its upper value.</li> <li>A LOGICAL SELECT construct has three CASE statements.</li> <li>A TRANSFER specifies a source that is shorter than the destination.</li> <li>The type of a function result is declared more than once with the same type. If <b>-pedantic</b> or standard-conforming mode is enabled, this is an error.</li> <li>A &quot;CHARACTER&quot; variable is declared with negative length.</li>
+</ul> 
+<dl> 
+<dt><b>-Wtabs</b></dt> 
+<dd>By default, tabs are accepted as whitespace, but tabs are not members of the Fortran Character Set. For continuation lines, a tab followed by a digit between 1 and 9 is supported. <b>-Wtabs</b> will cause a warning to be issued if a tab is encountered. Note, <b>-Wtabs</b> is active for <b>-pedantic</b>, <b>-std=f95</b>, <b>-std=f2003</b>, <b>-std=f2008</b>, <b>-std=f2018</b> and <b>-Wall</b>.</dd> 
+<dt><b>-Wundefined-do-loop</b></dt> 
+<dd>Warn if a DO loop with step either 1 or -1 yields an underflow or an overflow during iteration of an induction variable of the loop. This option is implied by <b>-Wall</b>.</dd> 
+<dt><b>-Wunderflow</b></dt> 
+<dd>Produce a warning when numerical constant expressions are encountered, which yield an UNDERFLOW during compilation. Enabled by default.</dd> 
+<dt><b>-Wintrinsic-shadow</b></dt> 
+<dd>Warn if a user-defined procedure or module procedure has the same name as an intrinsic; in this case, an explicit interface or &quot;EXTERNAL&quot; or &quot;INTRINSIC&quot; declaration might be needed to get calls later resolved to the desired intrinsic/procedure. This option is implied by <b>-Wall</b>.</dd> 
+<dt><b>-Wuse-without-only</b></dt> 
+<dd>Warn if a &quot;USE&quot; statement has no &quot;ONLY&quot; qualifier and thus implicitly imports all public entities of the used module.</dd> 
+<dt><b>-Wunused-dummy-argument</b></dt> 
+<dd>Warn about unused dummy arguments. This option is implied by <b>-Wall</b>.</dd> 
+<dt><b>-Wunused-parameter</b></dt> 
+<dd>Contrary to <b>gcc</b>'s meaning of <b>-Wunused-parameter</b>, <b>gfortran</b>'s implementation of this option does not warn about unused dummy arguments (see <b>-Wunused-dummy-argument</b>), but about unused &quot;PARAMETER&quot; values. <b>-Wunused-parameter</b> is implied by <b>-Wextra</b> if also <b>-Wunused</b> or <b>-Wall</b> is used.</dd> 
+<dt><b>-Walign-commons</b></dt> 
+<dd>By default, <b>gfortran</b> warns about any occasion of variables being padded for proper alignment inside a &quot;COMMON&quot; block. This warning can be turned off via <b>-Wno-align-commons</b>. See also <b>-falign-commons</b>.</dd> 
+<dt><b>-Wfunction-elimination</b></dt> 
+<dd>Warn if any calls to impure functions are eliminated by the optimizations enabled by the <b>-ffrontend-optimize</b> option. This option is implied by <b>-Wextra</b>.</dd> 
+<dt><b>-Wrealloc-lhs</b></dt> 
+<dd>Warn when the compiler might insert code to for allocation or reallocation of an allocatable array variable of intrinsic type in intrinsic assignments. In hot loops, the Fortran 2003 reallocation feature may reduce the performance. If the array is already allocated with the correct shape, consider using a whole-array array-spec (e.g. &quot;(:,:,:)&quot;) for the variable on the left-hand side to prevent the reallocation check. Note that in some cases the warning is shown, even if the compiler will optimize reallocation checks away. For instance, when the right-hand side contains the same variable multiplied by a scalar. See also <b>-frealloc-lhs</b>.</dd> 
+<dt><b>-Wrealloc-lhs-all</b></dt> 
+<dd>Warn when the compiler inserts code to for allocation or reallocation of an allocatable variable; this includes scalars and derived types.</dd> 
+<dt><b>-Wcompare-reals</b></dt> 
+<dd>Warn when comparing real or complex types for equality or inequality. This option is implied by <b>-Wextra</b>.</dd> 
+<dt><b>-Wtarget-lifetime</b></dt> 
+<dd>Warn if the pointer in a pointer assignment might be longer than the its target. This option is implied by <b>-Wall</b>.</dd> 
+<dt><b>-Wzerotrip</b></dt> 
+<dd>Warn if a &quot;DO&quot; loop is known to execute zero times at compile time. This option is implied by <b>-Wall</b>.</dd> 
+<dt><b>-Wdo-subscript</b></dt> 
+<dd>Warn if an array subscript inside a DO loop could lead to an out-of-bounds access even if the compiler cannot prove that the statement is actually executed, in cases like  <pre>          real a(3)
           do i=1,4
             if (condition(i)) then
               a(i) = 1.2
             end if
           end do
-</code></pre>
-<p> This option is implied by <code>-Wextra</code>. </p>
- </dd>
-<dt><code>-Werror</code></dt>
-<dd> <p> Turns all warnings into errors. </p>
- </dd></dl>
-<p> Some of these have no effect when compiling programs written in Fortran.  </p>
-<h3>Options for debugging your program or GNU Fortran</h3>
-<p> GNU Fortran has various special options that are used for debugging either your program or the GNU Fortran compiler. </p>
-<dl>
-<dt><code>-fdump-fortran-original</code></dt>
-<dd> <p> Output the internal parse tree after translating the source program into internal representation. This option is mostly useful for debugging the GNU Fortran compiler itself. The output generated by this option might change between releases. This option may also generate internal compiler errors for features which have only recently been added. </p>
- </dd>
-<dt><code>-fdump-fortran-optimized</code></dt>
-<dd> <p> Output the parse tree after front-end optimization. Mostly useful for debugging the GNU Fortran compiler itself. The output generated by this option might change between releases. This option may also generate internal compiler errors for features which have only recently been added. </p>
- </dd>
-<dt><code>-fdump-parse-tree</code></dt>
-<dd> <p> Output the internal parse tree after translating the source program into internal representation. Mostly useful for debugging the GNU Fortran compiler itself. The output generated by this option might change between releases. This option may also generate internal compiler errors for features which have only recently been added. This option is deprecated; use <code>&quot;-fdump-fortran-original&quot;</code> instead. </p>
- </dd>
-<dt><code>-fdebug-aux-vars</code></dt>
-<dd> <p> Renames internal variables created by the gfortran front end and makes them accessible to a debugger. The name of the internal variables then start with upper-case letters followed by an underscore. This option is useful for debugging the compiler&#8217;s code generation together with <code>&quot;-fdump-tree-original&quot;</code> and enabling debugging of the executable program by using <code>&quot;-g&quot;</code> or <code>&quot;-ggdb3&quot;</code>. </p>
- </dd>
-<dt><code>-fdump-fortran-global</code></dt>
-<dd> <p> Output a list of the global identifiers after translating into middle-end representation. Mostly useful for debugging the GNU Fortran compiler itself. The output generated by this option might change between releases. This option may also generate internal compiler errors for features which have only recently been added. </p>
- </dd>
-<dt><code>-ffpe-trap=</code><i>list</i></dt>
-<dd> <p> Specify a list of floating point exception traps to enable. On most systems, if a floating point exception occurs and the trap for that exception is enabled, a SIGFPE signal will be sent and the program being aborted, producing a core file useful for debugging. <i>list</i> is a (possibly empty) comma-separated list of the following exceptions: <code>invalid</code> (invalid floating point operation, such as <code>&quot;SQRT(-1.0)&quot;</code>), <code>zero</code> (division by zero), <code>overflow</code> (overflow in a floating point operation), <code>underflow</code> (underflow in a floating point operation), <code>inexact</code> (loss of precision during operation), and <code>denormal</code> (operation performed on a denormal value). The first five exceptions correspond to the five IEEE 754 exceptions, whereas the last one (<code>denormal</code>) is not part of the IEEE 754 standard but is available on some common architectures such as x86. </p>
-<p> The first three exceptions (<code>invalid</code>, <code>zero</code>, and <code>overflow</code>) often indicate serious errors, and unless the program has provisions for dealing with these exceptions, enabling traps for these three exceptions is probably a good idea. </p>
-<p> If the option is used more than once in the command line, the lists will be joined: &#8216;<code>&quot;ffpe-trap=&quot;</code><i>list1</i> <code>&quot;ffpe-trap=&quot;</code><i>list2</i>&#8216; is equivalent to <code>&quot;ffpe-trap=&quot;</code><i>list1</i>,<i>list2</i>. </p>
-<p> Note that once enabled an exception cannot be disabled (no negative form). </p>
-<p> Many, if not most, floating point operations incur loss of precision due to rounding, and hence the <code>&quot;ffpe-trap=inexact&quot;</code> is likely to be uninteresting in practice. </p>
-<p> By default no exception traps are enabled. </p>
- </dd>
-<dt><code>-ffpe-summary=</code><i>list</i></dt>
-<dd> <p> Specify a list of floating-point exceptions, whose flag status is printed to <code>&quot;ERROR_UNIT&quot;</code> when invoking <code>&quot;STOP&quot;</code> and <code>&quot;ERROR STOP&quot;</code>. <i>list</i> can be either <code>none</code>, <code>all</code> or a comma-separated list of the following exceptions: <code>invalid</code>, <code>zero</code>, <code>overflow</code>, <code>underflow</code>, <code>inexact</code> and <code>denormal</code>. (See <code>-ffpe-trap</code> for a description of the exceptions.) </p>
-<p> If the option is used more than once in the command line, only the last one will be used. </p>
-<p> By default, a summary for all exceptions but <code>inexact</code> is shown. </p>
- </dd>
-<dt><code>-fno-backtrace</code></dt>
-<dd> <p> When a serious runtime error is encountered or a deadly signal is emitted (segmentation fault, illegal instruction, bus error, floating-point exception, and the other POSIX signals that have the action <code>core</code>), the Fortran runtime library tries to output a backtrace of the error. <code>&quot;-fno-backtrace&quot;</code> disables the backtrace generation. This option only has influence for compilation of the Fortran main program. </p>
- </dd></dl>
-<h3>Options for directory search</h3>
-<p> These options affect how GNU Fortran searches for files specified by the <code>&quot;INCLUDE&quot;</code> directive and where it searches for previously compiled modules. </p>
-<p> It also affects the search paths used by <code>cpp</code> when used to preprocess Fortran source. </p>
-<dl>
-<dt><code>-I</code><i>dir</i></dt>
-<dd> <p> These affect interpretation of the <code>&quot;INCLUDE&quot;</code> directive (as well as of the <code>&quot;#include&quot;</code> directive of the <code>cpp</code> preprocessor). </p>
-<p> Also note that the general behavior of <code>-I</code> and <code>&quot;INCLUDE&quot;</code> is pretty much the same as of <code>-I</code> with <code>&quot;#include&quot;</code> in the <code>cpp</code> preprocessor, with regard to looking for <i>header.gcc</i> files and other such things. </p>
-<p> This path is also used to search for <i>.mod</i> files when previously compiled modules are required by a <code>&quot;USE&quot;</code> statement. </p>
- </dd>
-<dt><code>-J</code><i>dir</i></dt>
-<dd> <p> This option specifies where to put <i>.mod</i> files for compiled modules. It is also added to the list of directories to searched by an <code>&quot;USE&quot;</code> statement. </p>
-<p> The default is the current directory. </p>
- </dd>
-<dt><code>-fintrinsic-modules-path</code><i>dir</i></dt>
-<dd> <p> This option specifies the location of pre-compiled intrinsic modules, if they are not in the default location expected by the compiler. </p>
- </dd></dl>
-<h3>Influencing the linking step</h3>
-<p> These options come into play when the compiler links object files into an executable output file. They are meaningless if the compiler is not doing a link step. </p>
-<dl>
-<dt><code>-static-libgfortran</code></dt>
-<dd> <p> On systems that provide <i>libgfortran</i> as a shared and a static library, this option forces the use of the static version. If no shared version of <i>libgfortran</i> was built when the compiler was configured, this option has no effect. </p>
- </dd></dl>
-<h3>Influencing runtime behavior</h3>
-<p> These options affect the runtime behavior of programs compiled with GNU Fortran. </p>
-<dl>
-<dt><code>-fconvert=</code><i>conversion</i></dt>
-<dd> <p> Specify the representation of data for unformatted files. Valid values for conversion are: <code>native</code>, the default; <code>swap</code>, swap between big- and little-endian; <code>big-endian</code>, use big-endian representation for unformatted files; <code>little-endian</code>, use little-endian representation for unformatted files. </p>
-<p> <i>This option has an effect only when used in the main program. The </i>&quot;CONVERT&quot;<i> specifier and the </i><i>GFORTRAN_CONVERT_UNIT</i><i> environment variable override the default specified by </i>-fconvert <i>.</i> </p>
- </dd>
-<dt><code>-frecord-marker=</code><i>length</i></dt>
-<dd> <p> Specify the length of record markers for unformatted files. Valid values for <i>length</i> are 4 and 8. Default is 4. <i>This is different from previous versions of</i> <code>gfortran</code>, which specified a default record marker length of 8 on most systems. If you want to read or write files compatible with earlier versions of <code>gfortran</code>, use <code>-frecord-marker=8</code>. </p>
- </dd>
-<dt><code>-fmax-subrecord-length=</code><i>length</i></dt>
-<dd> <p> Specify the maximum length for a subrecord. The maximum permitted value for length is 2147483639, which is also the default. Only really useful for use by the gfortran testsuite. </p>
- </dd>
-<dt><code>-fsign-zero</code></dt>
-<dd> <p> When enabled, floating point numbers of value zero with the sign bit set are written as negative number in formatted output and treated as negative in the <code>&quot;SIGN&quot;</code> intrinsic. <code>-fno-sign-zero</code> does not print the negative sign of zero values (or values rounded to zero for I/O) and regards zero as positive number in the <code>&quot;SIGN&quot;</code> intrinsic for compatibility with Fortran 77. The default is <code>-fsign-zero</code>. </p>
- </dd></dl>
-<h3>Options for code generation conventions</h3>
-<p> These machine-independent options control the interface conventions used in code generation. </p>
-<p> Most of them have both positive and negative forms; the negative form of <code>-ffoo</code> would be <code>-fno-foo</code>. In the table below, only one of the forms is listed---the one which is not the default. You can figure out the other form by either removing <code>no-</code> or adding it. </p>
-<dl>
-<dt><code>-fno-automatic</code></dt>
-<dd> <p> Treat each program unit (except those marked as RECURSIVE) as if the <code>&quot;SAVE&quot;</code> statement were specified for every local variable and array referenced in it. Does not affect common blocks. (Some Fortran compilers provide this option under the name <code>-static</code> or <code>-save</code>.) The default, which is <code>-fautomatic</code>, uses the stack for local variables smaller than the value given by <code>-fmax-stack-var-size</code>. Use the option <code>-frecursive</code> to use no static memory. </p>
-<p> Local variables or arrays having an explicit <code>&quot;SAVE&quot;</code> attribute are silently ignored unless the <code>-pedantic</code> option is added. </p>
- </dd>
-<dt><code>-ff2c</code></dt>
-<dd> <p> Generate code designed to be compatible with code generated by <code>g77</code> and <code>f2c</code>. </p>
-<p> The calling conventions used by <code>g77</code> (originally implemented in <code>f2c</code>) require functions that return type default <code>&quot;REAL&quot;</code> to actually return the C type <code>&quot;double&quot;</code>, and functions that return type <code>&quot;COMPLEX&quot;</code> to return the values via an extra argument in the calling sequence that points to where to store the return value. Under the default GNU calling conventions, such functions simply return their results as they would in GNU C---default <code>&quot;REAL&quot;</code> functions return the C type <code>&quot;float&quot;</code>, and <code>&quot;COMPLEX&quot;</code> functions return the GNU C type <code>&quot;complex&quot;</code>. Additionally, this option implies the <code>-fsecond-underscore</code> option, unless <code>-fno-second-underscore</code> is explicitly requested. </p>
-<p> This does not affect the generation of code that interfaces with the <code>libgfortran</code> library. </p>
-<p> <i>Caution:</i> It is not a good idea to mix Fortran code compiled with <code>-ff2c</code> with code compiled with the default <code>-fno-f2c</code> calling conventions as, calling <code>&quot;COMPLEX&quot;</code> or default <code>&quot;REAL&quot;</code> functions between program parts which were compiled with different calling conventions will break at execution time. </p>
-<p> <i>Caution:</i> This will break code which passes intrinsic functions of type default <code>&quot;REAL&quot;</code> or <code>&quot;COMPLEX&quot;</code> as actual arguments, as the library implementations use the <code>-fno-f2c</code> calling conventions. </p>
- </dd>
-<dt><code>-fno-underscoring</code></dt>
-<dd> <p> Do not transform names of entities specified in the Fortran source file by appending underscores to them. </p>
-<p> With <code>-funderscoring</code> in effect, GNU Fortran appends one underscore to external names with no underscores. This is done to ensure compatibility with code produced by many UNIX Fortran compilers. </p>
-<p> <i>Caution</i>: The default behavior of GNU Fortran is incompatible with <code>f2c</code> and <code>g77</code>, please use the <code>-ff2c</code> option if you want object files compiled with GNU Fortran to be compatible with object code created with these tools. </p>
-<p> Use of <code>-fno-underscoring</code> is not recommended unless you are experimenting with issues such as integration of GNU Fortran into existing system environments (vis-a-vis existing libraries, tools, and so on). </p>
-<p> For example, with <code>-funderscoring</code>, and assuming that <code>&quot;j()&quot;</code> and <code>&quot;max_count()&quot;</code> are external functions while <code>&quot;my_var&quot;</code> and <code>&quot;lvar&quot;</code> are local variables, a statement like </p>
-<pre><code>        I = J() + MAX_COUNT (MY_VAR, LVAR)
-</code></pre>
-<p> is implemented as something akin to: </p>
-<pre><code>        i = j_() + max_count__(&amp;my_var__, &amp;lvar);
-</code></pre>
-<p> With <code>-fno-underscoring</code>, the same statement is implemented as: </p>
-<pre><code>        i = j() + max_count(&amp;my_var, &amp;lvar);
-</code></pre>
-<p> Use of <code>-fno-underscoring</code> allows direct specification of user-defined names while debugging and when interfacing GNU Fortran code with other languages. </p>
-<p> Note that just because the names match does <i>not</i> mean that the interface implemented by GNU Fortran for an external name matches the interface implemented by some other language for that same name. That is, getting code produced by GNU Fortran to link to code produced by some other compiler using this or any other method can be only a small part of the overall solution---getting the code generated by both compilers to agree on issues other than naming can require significant effort, and, unlike naming disagreements, linkers normally cannot detect disagreements in these other areas. </p>
-<p> Also, note that with <code>-fno-underscoring</code>, the lack of appended underscores introduces the very real possibility that a user-defined external name will conflict with a name in a system library, which could make finding unresolved-reference bugs quite difficult in some cases---they might occur at program run time, and show up only as buggy behavior at run time. </p>
-<p> In future versions of GNU Fortran we hope to improve naming and linking issues so that debugging always involves using the names as they appear in the source, even if the names as seen by the linker are mangled to prevent accidental linking between procedures with incompatible interfaces. </p>
- </dd>
-<dt><code>-fsecond-underscore</code></dt>
-<dd> <p> By default, GNU Fortran appends an underscore to external names. If this option is used GNU Fortran appends two underscores to names with underscores and one underscore to external names with no underscores. GNU Fortran also appends two underscores to internal names with underscores to avoid naming collisions with external names. </p>
-<p> This option has no effect if <code>-fno-underscoring</code> is in effect. It is implied by the <code>-ff2c</code> option. </p>
-<p> Otherwise, with this option, an external name such as <code>&quot;MAX_COUNT&quot;</code> is implemented as a reference to the link-time external symbol <code>&quot;max_count__&quot;</code>, instead of <code>&quot;max_count_&quot;</code>. This is required for compatibility with <code>g77</code> and <code>f2c</code>, and is implied by use of the <code>-ff2c</code> option. </p>
- </dd>
-<dt><code>-fcoarray=</code><i>&lt;keyword&gt;</i></dt>
-
-<dl>
-
-<dl>
-<dt><code>none</code></dt>
-<dd> <p> Disable coarray support; using coarray declarations and image-control statements will produce a compile-time error. (Default) </p>
- </dd>
-<dt><code>single</code></dt>
-<dd> <p> Single-image mode, i.e. <code>&quot;num_images()&quot;</code> is always one. </p>
- </dd>
-<dt><code>lib</code></dt>
-<dd> <p> Library-based coarray parallelization; a suitable GNU Fortran coarray library needs to be linked. </p>
- </dd></dl>
+    </pre> <p>This option is implied by <b>-Wextra</b>.</p> </dd> 
+<dt><b>-Werror</b></dt> 
+<dd>Turns all warnings into errors.</dd>
 </dl>
-<dl>
-</dl>
-<dt><code>-fcheck=</code><i>&lt;keyword&gt;</i></dt>
-<dd> <p> Enable the generation of run-time checks; the argument shall be a comma-delimited list of the following keywords. Prefixing a check with <code>no-</code> disables it if it was activated by a previous specification. </p>
- </dd>
-<dl>
+<p>Some of these have no effect when compiling programs written in Fortran.</p> <h3>Options for debugging your program or GNU Fortran</h3>
+<p>GNU Fortran has various special options that are used for debugging either your program or the GNU Fortran compiler.</p>
+<dl> 
+<dt><b>-fdump-fortran-original</b></dt> 
+<dd>Output the internal parse tree after translating the source program into internal representation. This option is mostly useful for debugging the GNU Fortran compiler itself. The output generated by this option might change between releases. This option may also generate internal compiler errors for features which have only recently been added.</dd> 
+<dt><b>-fdump-fortran-optimized</b></dt> 
+<dd>Output the parse tree after front-end optimization. Mostly useful for debugging the GNU Fortran compiler itself. The output generated by this option might change between releases. This option may also generate internal compiler errors for features which have only recently been added.</dd> 
+<dt><b>-fdump-parse-tree</b></dt> 
+<dd>Output the internal parse tree after translating the source program into internal representation. Mostly useful for debugging the GNU Fortran compiler itself. The output generated by this option might change between releases. This option may also generate internal compiler errors for features which have only recently been added. This option is deprecated; use &quot;-fdump-fortran-original&quot; instead.</dd> 
+<dt><b>-fdebug-aux-vars</b></dt> 
+<dd>Renames internal variables created by the gfortran front end and makes them accessible to a debugger. The name of the internal variables then start with upper-case letters followed by an underscore. This option is useful for debugging the compiler's code generation together with &quot;-fdump-tree-original&quot; and enabling debugging of the executable program by using &quot;-g&quot; or &quot;-ggdb3&quot;.</dd> 
+<dt><b>-fdump-fortran-global</b></dt> 
+<dd>Output a list of the global identifiers after translating into middle-end representation. Mostly useful for debugging the GNU Fortran compiler itself. The output generated by this option might change between releases. This option may also generate internal compiler errors for features which have only recently been added.</dd> 
+<dt><b>-ffpe-trap=</b><i>list</i></dt> 
+<dd>Specify a list of floating point exception traps to enable. On most systems, if a floating point exception occurs and the trap for that exception is enabled, a SIGFPE signal will be sent and the program being aborted, producing a core file useful for debugging. <i>list</i> is a (possibly empty) comma-separated list of the following exceptions: <b>invalid</b> (invalid floating point operation, such as SQRT(-1.0)), <b>zero</b> (division by zero), <b>overflow</b> (overflow in a floating point operation), <b>underflow</b> (underflow in a floating point operation), <b>inexact</b> (loss of precision during operation), and <b>denormal</b> (operation performed on a denormal value). The first five exceptions correspond to the five IEEE 754 exceptions, whereas the last one (<b>denormal</b>) is not part of the IEEE 754 standard but is available on some common architectures such as x86. <p>The first three exceptions (<b>invalid</b>, <b>zero</b>, and <b>overflow</b>) often indicate serious errors, and unless the program has provisions for dealing with these exceptions, enabling traps for these three exceptions is probably a good idea.</p> <p>If the option is used more than once in the command line, the lists will be joined: '&quot;ffpe-trap=&quot;<i>list1</i> &quot;ffpe-trap=&quot;<i>list2</i>' is equivalent to &quot;ffpe-trap=&quot;<i>list1</i>,<i>list2</i>.</p> <p>Note that once enabled an exception cannot be disabled (no negative form).</p> <p>Many, if not most, floating point operations incur loss of precision due to rounding, and hence the &quot;ffpe-trap=inexact&quot; is likely to be uninteresting in practice.</p> <p>By default no exception traps are enabled.</p> </dd> 
+<dt><b>-ffpe-summary=</b><i>list</i></dt> 
+<dd>Specify a list of floating-point exceptions, whose flag status is printed to &quot;ERROR_UNIT&quot; when invoking &quot;STOP&quot; and &quot;ERROR STOP&quot;. <i>list</i> can be either <b>none</b>, <b>all</b> or a comma-separated list of the following exceptions: <b>invalid</b>, <b>zero</b>, <b>overflow</b>, <b>underflow</b>, <b>inexact</b> and <b>denormal</b>. (See <b>-ffpe-trap</b> for a description of the exceptions.) <p>If the option is used more than once in the command line, only the last one will be used.</p> <p>By default, a summary for all exceptions but <b>inexact</b> is shown.</p> </dd> 
+<dt><b>-fno-backtrace</b></dt> 
+<dd>When a serious runtime error is encountered or a deadly signal is emitted (segmentation fault, illegal instruction, bus error, floating-point exception, and the other POSIX signals that have the action <b>core</b>), the Fortran runtime library tries to output a backtrace of the error. &quot;-fno-backtrace&quot; disables the backtrace generation. This option only has influence for compilation of the Fortran main program.</dd>
+</dl> <h3>Options for directory search</h3>
+<p>These options affect how GNU Fortran searches for files specified by the &quot;INCLUDE&quot; directive and where it searches for previously compiled modules.</p>
+<p>It also affects the search paths used by <b>cpp</b> when used to preprocess Fortran source.</p>
+<dl> 
+<dt><b>-I</b><i>dir</i></dt> 
+<dd>These affect interpretation of the &quot;INCLUDE&quot; directive (as well as of the &quot;#include&quot; directive of the <b>cpp</b> preprocessor). <p>Also note that the general behavior of <b>-I</b> and &quot;INCLUDE&quot; is pretty much the same as of <b>-I</b> with &quot;#include&quot; in the <b>cpp</b> preprocessor, with regard to looking for <i>header.gcc</i> files and other such things.</p> <p>This path is also used to search for <i>.mod</i> files when previously compiled modules are required by a &quot;USE&quot; statement.</p> </dd> 
+<dt><b>-J</b><i>dir</i></dt> 
+<dd>This option specifies where to put <i>.mod</i> files for compiled modules. It is also added to the list of directories to searched by an &quot;USE&quot; statement. <p>The default is the current directory.</p> </dd> 
+<dt><b>-fintrinsic-modules-path</b> <i>dir</i></dt> 
+<dd>This option specifies the location of pre-compiled intrinsic modules, if they are not in the default location expected by the compiler.</dd>
+</dl> <h3>Influencing the linking step</h3>
+<p>These options come into play when the compiler links object files into an executable output file. They are meaningless if the compiler is not doing a link step.</p>
+<dl> 
+<dt><b>-static-libgfortran</b></dt> 
+<dd>On systems that provide <i>libgfortran</i> as a shared and a static library, this option forces the use of the static version. If no shared version of <i>libgfortran</i> was built when the compiler was configured, this option has no effect.</dd>
+</dl> <h3>Influencing runtime behavior</h3>
+<p>These options affect the runtime behavior of programs compiled with GNU Fortran.</p>
+<dl> 
+<dt><b>-fconvert=</b><i>conversion</i></dt> 
+<dd>Specify the representation of data for unformatted files. Valid values for conversion are: <b>native</b>, the default; <b>swap</b>, swap between big- and little-endian; <b>big-endian</b>, use big-endian representation for unformatted files; <b>little-endian</b>, use little-endian representation for unformatted files. <p><i>This option has an effect only when used in the main program.</i> <i>The </i><i>&quot;CONVERT&quot;</i><i> specifier and the GFORTRAN_CONVERT_UNIT environment</i> <i>variable override the default specified by </i><b><i>-fconvert</i></b><i>.</i></p> </dd> 
+<dt><b>-frecord-marker=</b><i>length</i></dt> 
+<dd>Specify the length of record markers for unformatted files. Valid values for <i>length</i> are 4 and 8. Default is 4. <i>This is different from previous versions of</i> <b>gfortran</b>, which specified a default record marker length of 8 on most systems. If you want to read or write files compatible with earlier versions of <b>gfortran</b>, use <b>-frecord-marker=8</b>.</dd> 
+<dt><b>-fmax-subrecord-length=</b><i>length</i></dt> 
+<dd>Specify the maximum length for a subrecord. The maximum permitted value for length is 2147483639, which is also the default. Only really useful for use by the gfortran testsuite.</dd> 
+<dt><b>-fsign-zero</b></dt> 
+<dd>When enabled, floating point numbers of value zero with the sign bit set are written as negative number in formatted output and treated as negative in the &quot;SIGN&quot; intrinsic. <b>-fno-sign-zero</b> does not print the negative sign of zero values (or values rounded to zero for I/O) and regards zero as positive number in the &quot;SIGN&quot; intrinsic for compatibility with Fortran 77. The default is <b>-fsign-zero</b>.</dd>
+</dl> <h3>Options for code generation conventions</h3>
+<p>These machine-independent options control the interface conventions used in code generation.</p>
+<p>Most of them have both positive and negative forms; the negative form of <b>-ffoo</b> would be <b>-fno-foo</b>. In the table below, only one of the forms is listed---the one which is not the default. You can figure out the other form by either removing <b>no-</b> or adding it.</p>
+<dl> 
+<dt><b>-fno-automatic</b></dt> 
+<dd>Treat each program unit (except those marked as RECURSIVE) as if the &quot;SAVE&quot; statement were specified for every local variable and array referenced in it. Does not affect common blocks. (Some Fortran compilers provide this option under the name <b>-static</b> or <b>-save</b>.) The default, which is <b>-fautomatic</b>, uses the stack for local variables smaller than the value given by <b>-fmax-stack-var-size</b>. Use the option <b>-frecursive</b> to use no static memory. <p>Local variables or arrays having an explicit &quot;SAVE&quot; attribute are silently ignored unless the <b>-pedantic</b> option is added.</p> </dd> 
+<dt><b>-ff2c</b></dt> 
+<dd>Generate code designed to be compatible with code generated by <b>g77</b> and <b>f2c</b>. <p>The calling conventions used by <b>g77</b> (originally implemented in <b>f2c</b>) require functions that return type default &quot;REAL&quot; to actually return the C type &quot;double&quot;, and functions that return type &quot;COMPLEX&quot; to return the values via an extra argument in the calling sequence that points to where to store the return value. Under the default GNU calling conventions, such functions simply return their results as they would in GNU C---default &quot;REAL&quot; functions return the C type &quot;float&quot;, and &quot;COMPLEX&quot; functions return the GNU C type &quot;complex&quot;. Additionally, this option implies the <b>-fsecond-underscore</b> option, unless <b>-fno-second-underscore</b> is explicitly requested.</p> <p>This does not affect the generation of code that interfaces with the <b>libgfortran</b> library.</p> <p><i>Caution:</i> It is not a good idea to mix Fortran code compiled with <b>-ff2c</b> with code compiled with the default <b>-fno-f2c</b> calling conventions as, calling &quot;COMPLEX&quot; or default &quot;REAL&quot; functions between program parts which were compiled with different calling conventions will break at execution time.</p> <p><i>Caution:</i> This will break code which passes intrinsic functions of type default &quot;REAL&quot; or &quot;COMPLEX&quot; as actual arguments, as the library implementations use the <b>-fno-f2c</b> calling conventions.</p> </dd> 
+<dt><b>-fno-underscoring</b></dt> 
+<dd>Do not transform names of entities specified in the Fortran source file by appending underscores to them. <p>With <b>-funderscoring</b> in effect, GNU Fortran appends one underscore to external names with no underscores. This is done to ensure compatibility with code produced by many UNIX Fortran compilers.</p> <p><i>Caution</i>: The default behavior of GNU Fortran is incompatible with <b>f2c</b> and <b>g77</b>, please use the <b>-ff2c</b> option if you want object files compiled with GNU Fortran to be compatible with object code created with these tools.</p> <p>Use of <b>-fno-underscoring</b> is not recommended unless you are experimenting with issues such as integration of GNU Fortran into existing system environments (vis-à-vis existing libraries, tools, and so on).</p> <p>For example, with <b>-funderscoring</b>, and assuming that j() and max_count() are external functions while &quot;my_var&quot; and &quot;lvar&quot; are local variables, a statement like</p>  <pre>        I = J() + MAX_COUNT (MY_VAR, LVAR)
+    </pre> <p>is implemented as something akin to:</p>  <pre>        i = j_() + max_count__(&amp;my_var__, &amp;lvar);
+    </pre> <p>With <b>-fno-underscoring</b>, the same statement is implemented as:</p>  <pre>        i = j() + max_count(&amp;my_var, &amp;lvar);
+    </pre> <p>Use of <b>-fno-underscoring</b> allows direct specification of user-defined names while debugging and when interfacing GNU Fortran code with other languages.</p> <p>Note that just because the names match does <i>not</i> mean that the interface implemented by GNU Fortran for an external name matches the interface implemented by some other language for that same name. That is, getting code produced by GNU Fortran to link to code produced by some other compiler using this or any other method can be only a small part of the overall solution---getting the code generated by both compilers to agree on issues other than naming can require significant effort, and, unlike naming disagreements, linkers normally cannot detect disagreements in these other areas.</p> <p>Also, note that with <b>-fno-underscoring</b>, the lack of appended underscores introduces the very real possibility that a user-defined external name will conflict with a name in a system library, which could make finding unresolved-reference bugs quite difficult in some cases---they might occur at program run time, and show up only as buggy behavior at run time.</p> <p>In future versions of GNU Fortran we hope to improve naming and linking issues so that debugging always involves using the names as they appear in the source, even if the names as seen by the linker are mangled to prevent accidental linking between procedures with incompatible interfaces.</p> </dd> 
+<dt><b>-fsecond-underscore</b></dt> 
+<dd>By default, GNU Fortran appends an underscore to external names. If this option is used GNU Fortran appends two underscores to names with underscores and one underscore to external names with no underscores. GNU Fortran also appends two underscores to internal names with underscores to avoid naming collisions with external names. <p>This option has no effect if <b>-fno-underscoring</b> is in effect. It is implied by the <b>-ff2c</b> option.</p> <p>Otherwise, with this option, an external name such as &quot;MAX_COUNT&quot; is implemented as a reference to the link-time external symbol &quot;max_count__&quot;, instead of &quot;max_count_&quot;. This is required for compatibility with <b>g77</b> and <b>f2c</b>, and is implied by use of the <b>-ff2c</b> option.</p> </dd> 
+<dt><b>-fcoarray=</b><i>&lt;keyword&gt;</i></dt> 
 
-<dl>
-<dt><code>all</code></dt>
-<dd> <p> Enable all run-time test of <code>-fcheck</code>. </p>
- </dd>
-<dt><code>array-temps</code></dt>
-<dd> <p> Warns at run time when for passing an actual argument a temporary array had to be generated. The information generated by this warning is sometimes useful in optimization, in order to avoid such temporaries. </p>
-<p> Note: The warning is only printed once per location. </p>
- </dd>
-<dt><code>bits</code></dt>
-<dd> <p> Enable generation of run-time checks for invalid arguments to the bit manipulation intrinsics. </p>
- </dd>
-<dt><code>bounds</code></dt>
-<dd> <p> Enable generation of run-time checks for array subscripts and against the declared minimum and maximum values. It also checks array indices for assumed and deferred shape arrays against the actual allocated bounds and ensures that all string lengths are equal for character array constructors without an explicit typespec. </p>
-<p> Some checks require that <code>-fcheck=bounds</code> is set for the compilation of the main program. </p>
-<p> Note: In the future this may also include other forms of checking, e.g., checking substring references. </p>
- </dd>
-<dt><code>do</code></dt>
-<dd> <p> Enable generation of run-time checks for invalid modification of loop iteration variables. </p>
- </dd>
-<dt><code>mem</code></dt>
-<dd> <p> Enable generation of run-time checks for memory allocation. Note: This option does not affect explicit allocations using the <code>&quot;ALLOCATE&quot;</code> statement, which will be always checked. </p>
- </dd>
-<dt><code>pointer</code></dt>
-<dd> <p> Enable generation of run-time checks for pointers and allocatables. </p>
- </dd>
-<dt><code>recursion</code></dt>
-<dd> <p> Enable generation of run-time checks for recursively called subroutines and functions which are not marked as recursive. See also <code>-frecursive</code>. Note: This check does not work for OpenMP programs and is disabled if used together with <code>-frecursive</code> and <code>-fopenmp</code>. </p>
- </dd></dl>
-</dl>
-<dl>
-<dd> <p> Example: Assuming you have a file <i>foo.f90</i>, the command </p>
-<pre><code>          gfortran -fcheck=all,no-array-temps foo.f90
-</code></pre>
-<p> will compile the file with all checks enabled as specified above except warnings for generated array temporaries. </p>
- </dd></dl>
-<dt><code>-fbounds-check</code></dt>
-<dd> <p> Deprecated alias for <code>-fcheck=bounds</code>. </p>
- </dd>
-<dt><code>-ftail-call-workaround</code></dt>
+</dl> <dl> 
+<dt><b>none</b></dt> 
+<dd>Disable coarray support; using coarray declarations and image-control statements will produce a compile-time error. (Default)</dd> 
+<dt><b>single</b></dt> 
+<dd>Single-image mode, i.e. num_images() is always one.</dd> 
+<dt><b>lib</b></dt> 
+<dd>Library-based coarray parallelization; a suitable GNU Fortran coarray library needs to be linked.</dd>
+</dl> 
+<dl> 
+<dt><b>-fcheck=</b><i>&lt;keyword&gt;</i></dt> 
+<dd>Enable the generation of run-time checks; the argument shall be a comma-delimited list of the following keywords. Prefixing a check with <b>no-</b> disables it if it was activated by a previous specification.</dd>
+</dl> <dl> 
+<dt><b>all</b></dt> 
+<dd>Enable all run-time test of <b>-fcheck</b>.</dd> 
+<dt><b>array-temps</b></dt> 
+<dd>Warns at run time when for passing an actual argument a temporary array had to be generated. The information generated by this warning is sometimes useful in optimization, in order to avoid such temporaries. <p>Note: The warning is only printed once per location.</p> </dd> 
+<dt><b>bits</b></dt> 
+<dd>Enable generation of run-time checks for invalid arguments to the bit manipulation intrinsics.</dd> 
+<dt><b>bounds</b></dt> 
+<dd>Enable generation of run-time checks for array subscripts and against the declared minimum and maximum values. It also checks array indices for assumed and deferred shape arrays against the actual allocated bounds and ensures that all string lengths are equal for character array constructors without an explicit typespec. <p>Some checks require that <b>-fcheck=bounds</b> is set for the compilation of the main program.</p> <p>Note: In the future this may also include other forms of checking, e.g., checking substring references.</p> </dd> 
+<dt><b>do</b></dt> 
+<dd>Enable generation of run-time checks for invalid modification of loop iteration variables.</dd> 
+<dt><b>mem</b></dt> 
+<dd>Enable generation of run-time checks for memory allocation. Note: This option does not affect explicit allocations using the &quot;ALLOCATE&quot; statement, which will be always checked.</dd> 
+<dt><b>pointer</b></dt> 
+<dd>Enable generation of run-time checks for pointers and allocatables.</dd> 
+<dt><b>recursion</b></dt> 
+<dd>Enable generation of run-time checks for recursively called subroutines and functions which are not marked as recursive. See also <b>-frecursive</b>. Note: This check does not work for OpenMP programs and is disabled if used together with <b>-frecursive</b> and <b>-fopenmp</b>.</dd>
+</dl> <p>Example: Assuming you have a file <i>foo.f90</i>, the command</p>
 
-<dt><code>-ftail-call-workaround=</code><i>n</i></dt>
-<dd> <p> Some C interfaces to Fortran codes violate the gfortran ABI by omitting the hidden character length arguments as described in <br/>
-&nbsp;&nbsp;This can lead to crashes because pushing arguments for tail calls can overflow the stack. </p>
-<p> To provide a workaround for existing binary packages, this option disables tail call optimization for gfortran procedures with character arguments. With <code>-ftail-call-workaround=2</code> tail call optimization is disabled in all gfortran procedures with character arguments, with <code>-ftail-call-workaround=1</code> or equivalent <code>-ftail-call-workaround</code> only in gfortran procedures with character arguments that call implicitly prototyped procedures. </p>
-<p> Using this option can lead to problems including crashes due to insufficient stack space. </p>
-<p> It is <i>very strongly</i> recommended to fix the code in question. The <code>-fc-prototypes-external</code> option can be used to generate prototypes which conform to gfortran&#8217;s ABI, for inclusion in the source code. </p>
-<p> Support for this option will likely be withdrawn in a future release of gfortran. </p>
-<p> The negative form, <code>-fno-tail-call-workaround</code> or equivalent <code>-ftail-call-workaround=0</code>, can be used to disable this option. </p>
-<p> Default is currently <code>-ftail-call-workaround</code>, this will change in future releases. </p>
- </dd>
-<dt><code>-fcheck-array-temporaries</code></dt>
-<dd> <p> Deprecated alias for <code>-fcheck=array-temps</code>. </p>
- </dd>
-<dt><code>-fmax-array-constructor=</code><i>n</i></dt>
-<dd> <p> This option can be used to increase the upper limit permitted in array constructors. The code below requires this option to expand the array at compile time. </p>
-<pre><code>        program test
+<pre>          gfortran -fcheck=all,no-array-temps foo.f90
+</pre>
+<p>will compile the file with all checks enabled as specified above except warnings for generated array temporaries.</p> <dl> 
+<dt><b>-fbounds-check</b></dt> 
+<dd>Deprecated alias for <b>-fcheck=bounds</b>.</dd> 
+<dt><b>-ftail-call-workaround</b></dt> 
+ 
+<dt><b>-ftail-call-workaround=</b><i>n</i></dt> 
+<dd>Some C interfaces to Fortran codes violate the gfortran ABI by omitting the hidden character length arguments as described in <br/> This can lead to crashes because pushing arguments for tail calls can overflow the stack. <p>To provide a workaround for existing binary packages, this option disables tail call optimization for gfortran procedures with character arguments. With <b>-ftail-call-workaround=2</b> tail call optimization is disabled in all gfortran procedures with character arguments, with <b>-ftail-call-workaround=1</b> or equivalent <b>-ftail-call-workaround</b> only in gfortran procedures with character arguments that call implicitly prototyped procedures.</p> <p>Using this option can lead to problems including crashes due to insufficient stack space.</p> <p>It is <i>very strongly</i> recommended to fix the code in question. The <b>-fc-prototypes-external</b> option can be used to generate prototypes which conform to gfortran's ABI, for inclusion in the source code.</p> <p>Support for this option will likely be withdrawn in a future release of gfortran.</p> <p>The negative form, <b>-fno-tail-call-workaround</b> or equivalent <b>-ftail-call-workaround=0</b>, can be used to disable this option.</p> <p>Default is currently <b>-ftail-call-workaround</b>, this will change in future releases.</p> </dd> 
+<dt><b>-fcheck-array-temporaries</b></dt> 
+<dd>Deprecated alias for <b>-fcheck=array-temps</b>.</dd> 
+<dt><b>-fmax-array-constructor=</b><i>n</i></dt> 
+<dd>This option can be used to increase the upper limit permitted in array constructors. The code below requires this option to expand the array at compile time.  <pre>        program test
         implicit none
         integer j
         integer, parameter :: n = 100000
-        integer, parameter ::i(n) = (/ (2*j, j = 1, n) /)
+        integer, parameter :: i(n) = (/ (2*j, j = 1, n) /)
         print '(10(I0,1X))', i
         end program test
-</code></pre>
-<p> <i>Caution: This option can lead to long compile times and excessively large object files.</i> </p>
-<p> The default value for <i>n</i> is 65535. </p>
- </dd>
-<dt><code>-fmax-stack-var-size=</code><i>n</i></dt>
-<dd> <p> This option specifies the size in bytes of the largest array that will be put on the stack; if the size is exceeded static memory is used (except in procedures marked as RECURSIVE). Use the option <code>-frecursive</code> to allow for recursive procedures which do not have a RECURSIVE attribute or for parallel programs. Use <code>-fno-automatic</code> to never use the stack. </p>
-<p> This option currently only affects local arrays declared with constant bounds, and may not apply to all character variables. Future versions of GNU Fortran may improve this behavior. </p>
-<p> The default value for <i>n</i> is 65536. </p>
- </dd>
-<dt><code>-fstack-arrays</code></dt>
-<dd> <p> Adding this option will make the Fortran compiler put all arrays of unknown size and array temporaries onto stack memory. If your program uses very large local arrays it is possible that you will have to extend your runtime limits for stack memory on some operating systems. This flag is enabled by default at optimization level <code>-Ofast</code> unless <code>-fmax-stack-var-size</code> is specified. </p>
- </dd>
-<dt><code>-fpack-derived</code></dt>
-<dd> <p> This option tells GNU Fortran to pack derived type members as closely as possible. Code compiled with this option is likely to be incompatible with code compiled without this option, and may execute slower. </p>
- </dd>
-<dt><code>-frepack-arrays</code></dt>
-<dd> <p> In some circumstances GNU Fortran may pass assumed shape array sections via a descriptor describing a noncontiguous area of memory. This option adds code to the function prologue to repack the data into a contiguous block at runtime. </p>
-<p> This should result in faster accesses to the array. However it can introduce significant overhead to the function call, especially when the passed data is noncontiguous. </p>
- </dd>
-<dt><code>-fshort-enums</code></dt>
-<dd> <p> This option is provided for interoperability with C code that was compiled with the <code>-fshort-enums</code> option. It will make GNU Fortran choose the smallest <code>&quot;INTEGER&quot;</code> kind a given enumerator set will fit in, and give all its enumerators this kind. </p>
- </dd>
-<dt><code>-finline-arg-packing</code></dt>
-<dd> <p> When passing an assumed-shape argument of a procedure as actual argument to an assumed-size or explicit size or as argument to a procedure that does not have an explicit interface, the argument may have to be packed, that is put into contiguous memory. An example is the call to <code>&quot;foo&quot;</code> in </p>
-<pre><code>          subroutine foo(a)
+    </pre> <p><i>Caution: This option can lead to long compile times and excessively</i> <i>large object files.</i></p> <p>The default value for <i>n</i> is 65535.</p> </dd> 
+<dt><b>-fmax-stack-var-size=</b><i>n</i></dt> 
+<dd>This option specifies the size in bytes of the largest array that will be put on the stack; if the size is exceeded static memory is used (except in procedures marked as RECURSIVE). Use the option <b>-frecursive</b> to allow for recursive procedures which do not have a RECURSIVE attribute or for parallel programs. Use <b>-fno-automatic</b> to never use the stack. <p>This option currently only affects local arrays declared with constant bounds, and may not apply to all character variables. Future versions of GNU Fortran may improve this behavior.</p> <p>The default value for <i>n</i> is 65536.</p> </dd> 
+<dt><b>-fstack-arrays</b></dt> 
+<dd>Adding this option will make the Fortran compiler put all arrays of unknown size and array temporaries onto stack memory. If your program uses very large local arrays it is possible that you will have to extend your runtime limits for stack memory on some operating systems. This flag is enabled by default at optimization level <b>-Ofast</b> unless <b>-fmax-stack-var-size</b> is specified.</dd> 
+<dt><b>-fpack-derived</b></dt> 
+<dd>This option tells GNU Fortran to pack derived type members as closely as possible. Code compiled with this option is likely to be incompatible with code compiled without this option, and may execute slower.</dd> 
+<dt><b>-frepack-arrays</b></dt> 
+<dd>In some circumstances GNU Fortran may pass assumed shape array sections via a descriptor describing a noncontiguous area of memory. This option adds code to the function prologue to repack the data into a contiguous block at runtime. <p>This should result in faster accesses to the array. However it can introduce significant overhead to the function call, especially when the passed data is noncontiguous.</p> </dd> 
+<dt><b>-fshort-enums</b></dt> 
+<dd>This option is provided for interoperability with C code that was compiled with the <b>-fshort-enums</b> option. It will make GNU Fortran choose the smallest &quot;INTEGER&quot; kind a given enumerator set will fit in, and give all its enumerators this kind.</dd> 
+<dt><b>-finline-arg-packing</b></dt> 
+<dd>When passing an assumed-shape argument of a procedure as actual argument to an assumed-size or explicit size or as argument to a procedure that does not have an explicit interface, the argument may have to be packed, that is put into contiguous memory. An example is the call to &quot;foo&quot; in  <pre>          subroutine foo(a)
              real, dimension(*) :: a
           end subroutine foo
           subroutine bar(b)
              real, dimension(:) :: b
              call foo(b)
           end subroutine bar
-</code></pre>
-<p> When <code>-finline-arg-packing</code> is in effect, this packing will be performed by inline code. This allows for more optimization while increasing code size. </p>
-<p> <code>-finline-arg-packing</code> is implied by any of the <code>-O</code> options except when optimizing for size via <code>-Os</code>. If the code contains a very large number of argument that have to be packed, code size and also compilation time may become excessive. If that is the case, it may be better to disable this option. Instances of packing can be found by using by using <code>-Warray-temporaries</code>. </p>
- </dd>
-<dt><code>-fexternal-blas</code></dt>
-<dd> <p> This option will make <code>gfortran</code> generate calls to BLAS functions for some matrix operations like <code>&quot;MATMUL&quot;</code>, instead of using our own algorithms, if the size of the matrices involved is larger than a given limit (see <code>-fblas-matmul-limit</code>). This may be profitable if an optimized vendor BLAS library is available. The BLAS library will have to be specified at link time. </p>
- </dd>
-<dt><code>-fblas-matmul-limit=</code><i>n</i></dt>
-<dd> <p> Only significant when <code>-fexternal-blas</code> is in effect. Matrix multiplication of matrices with size larger than (or equal to) <i>n</i> will be performed by calls to BLAS functions, while others will be handled by <code>gfortran</code> internal algorithms. If the matrices involved are not square, the size comparison is performed using the geometric mean of the dimensions of the argument and result matrices. </p>
-<p> The default value for <i>n</i> is 30. </p>
- </dd>
-<dt><code>-finline-matmul-limit=</code><i>n</i></dt>
-<dd> <p> When front-end optimization is active, some calls to the <code>&quot;MATMUL&quot;</code> intrinsic function will be inlined. This may result in code size increase if the size of the matrix cannot be determined at compile time, as code for both cases is generated. Setting <code>&quot;-finline-matmul-limit=0&quot;</code> will disable inlining in all cases. Setting this option with a value of <i>n</i> will produce inline code for matrices with size up to <i>n</i>. If the matrices involved are not square, the size comparison is performed using the geometric mean of the dimensions of the argument and result matrices. </p>
-<p> The default value for <i>n</i> is 30. The <code>&quot;-fblas-matmul-limit&quot;</code> can be used to change this value. </p>
- </dd>
-<dt><code>-frecursive</code></dt>
-<dd> <p> Allow indirect recursion by forcing all local arrays to be allocated on the stack. This flag cannot be used together with <code>-fmax-stack-var-size=</code> or <code>-fno-automatic</code>. </p>
- </dd>
-<dt><code>-finit-local-zero</code></dt>
+    </pre> <p>When <b>-finline-arg-packing</b> is in effect, this packing will be performed by inline code. This allows for more optimization while increasing code size.</p> <p><b>-finline-arg-packing</b> is implied by any of the <b>-O</b> options except when optimizing for size via <b>-Os</b>. If the code contains a very large number of argument that have to be packed, code size and also compilation time may become excessive. If that is the case, it may be better to disable this option. Instances of packing can be found by using by using <b>-Warray-temporaries</b>.</p> </dd> 
+<dt><b>-fexternal-blas</b></dt> 
+<dd>This option will make <b>gfortran</b> generate calls to BLAS functions for some matrix operations like &quot;MATMUL&quot;, instead of using our own algorithms, if the size of the matrices involved is larger than a given limit (see <b>-fblas-matmul-limit</b>). This may be profitable if an optimized vendor BLAS library is available. The BLAS library will have to be specified at link time.</dd> 
+<dt><b>-fblas-matmul-limit=</b><i>n</i></dt> 
+<dd>Only significant when <b>-fexternal-blas</b> is in effect. Matrix multiplication of matrices with size larger than (or equal to) <i>n</i> will be performed by calls to BLAS functions, while others will be handled by <b>gfortran</b> internal algorithms. If the matrices involved are not square, the size comparison is performed using the geometric mean of the dimensions of the argument and result matrices. <p>The default value for <i>n</i> is 30.</p> </dd> 
+<dt><b>-finline-matmul-limit=</b><i>n</i></dt> 
+<dd>When front-end optimization is active, some calls to the &quot;MATMUL&quot; intrinsic function will be inlined. This may result in code size increase if the size of the matrix cannot be determined at compile time, as code for both cases is generated. Setting &quot;-finline-matmul-limit=0&quot; will disable inlining in all cases. Setting this option with a value of <i>n</i> will produce inline code for matrices with size up to <i>n</i>. If the matrices involved are not square, the size comparison is performed using the geometric mean of the dimensions of the argument and result matrices. <p>The default value for <i>n</i> is 30. The &quot;-fblas-matmul-limit&quot; can be used to change this value.</p> </dd> 
+<dt><b>-frecursive</b></dt> 
+<dd>Allow indirect recursion by forcing all local arrays to be allocated on the stack. This flag cannot be used together with <b>-fmax-stack-var-size=</b> or <b>-fno-automatic</b>.</dd> 
+<dt><b>-finit-local-zero</b></dt> 
+ 
+<dt><b>-finit-derived</b></dt> 
+ 
+<dt><b>-finit-integer=</b><i>n</i></dt> 
+ 
+<dt><b>-finit-real=</b><i>&lt;zero|inf|-inf|nan|snan&gt;</i></dt> 
+ 
+<dt><b>-finit-logical=</b><i>&lt;true|false&gt;</i></dt> 
+ 
+<dt><b>-finit-character=</b><i>n</i></dt> 
+<dd>The <b>-finit-local-zero</b> option instructs the compiler to initialize local &quot;INTEGER&quot;, &quot;REAL&quot;, and &quot;COMPLEX&quot; variables to zero, &quot;LOGICAL&quot; variables to false, and &quot;CHARACTER&quot; variables to a string of null bytes. Finer-grained initialization options are provided by the <b>-finit-integer=</b><i>n</i>, <b>-finit-real=</b><i>&lt;zero|inf|-inf|nan|snan&gt;</i> (which also initializes the real and imaginary parts of local &quot;COMPLEX&quot; variables), <b>-finit-logical=</b><i>&lt;true|false&gt;</i>, and <b>-finit-character=</b><i>n</i> (where <i>n</i> is an ASCII character value) options. <p>With <b>-finit-derived</b>, components of derived type variables will be initialized according to these flags. Components whose type is not covered by an explicit <b>-finit-*</b> flag will be treated as described above with <b>-finit-local-zero</b>.</p> <p>These options do not initialize</p> </dd>
+</dl> <ul> <li>objects with the POINTER attribute</li> <li>allocatable arrays</li> <li>variables that appear in an &quot;EQUIVALENCE&quot; statement.</li>
+</ul> <p>(These limitations may be removed in future releases).</p>
+<p>Note that the <b>-finit-real=nan</b> option initializes &quot;REAL&quot; and &quot;COMPLEX&quot; variables with a quiet NaN. For a signalling NaN use <b>-finit-real=snan</b>; note, however, that compile-time optimizations may convert them into quiet NaN and that trapping needs to be enabled (e.g. via <b>-ffpe-trap</b>).</p>
+<p>The <b>-finit-integer</b> option will parse the value into an integer of type INTEGER(kind=C_LONG) on the host. Said value is then assigned to the integer variables in the Fortran code, which might result in wraparound if the value is too large for the kind.</p>
+<p>Finally, note that enabling any of the <b>-finit-*</b> options will silence warnings that would have been emitted by <b>-Wuninitialized</b> for the affected local variables.</p> <dl> 
+<dt><b>-falign-commons</b></dt> 
+<dd>By default, <b>gfortran</b> enforces proper alignment of all variables in a &quot;COMMON&quot; block by padding them as needed. On certain platforms this is mandatory, on others it increases performance. If a &quot;COMMON&quot; block is not declared with consistent data types everywhere, this padding can cause trouble, and <b>-fno-align-commons</b> can be used to disable automatic alignment. The same form of this option should be used for all files that share a &quot;COMMON&quot; block. To avoid potential alignment issues in &quot;COMMON&quot; blocks, it is recommended to order objects from largest to smallest.</dd> 
+<dt><b>-fno-protect-parens</b></dt> 
+<dd>By default the parentheses in expression are honored for all optimization levels such that the compiler does not do any re-association. Using <b>-fno-protect-parens</b> allows the compiler to reorder &quot;REAL&quot; and &quot;COMPLEX&quot; expressions to produce faster code. Note that for the re-association optimization <b>-fno-signed-zeros</b> and <b>-fno-trapping-math</b> need to be in effect. The parentheses protection is enabled by default, unless <b>-Ofast</b> is given.</dd> 
+<dt><b>-frealloc-lhs</b></dt> 
+<dd>An allocatable left-hand side of an intrinsic assignment is automatically (re)allocated if it is either unallocated or has a different shape. The option is enabled by default except when <b>-std=f95</b> is given. See also <b>-Wrealloc-lhs</b>.</dd> 
+<dt><b>-faggressive-function-elimination</b></dt> 
+<dd>Functions with identical argument lists are eliminated within statements, regardless of whether these functions are marked &quot;PURE&quot; or not. For example, in  <pre>          a = f(b,c) + f(b,c)
+    </pre> <p>there will only be a single call to &quot;f&quot;. This option only works if <b>-ffrontend-optimize</b> is in effect.</p> </dd> 
+<dt><b>-ffrontend-optimize</b></dt> 
+<dd>This option performs front-end optimization, based on manipulating parts the Fortran parse tree. Enabled by default by any <b>-O</b> option except <b>-O0</b> and <b>-Og</b>. Optimizations enabled by this option include:</dd>
+</dl> <dl> 
+<dt>*&lt;inlining calls to &quot;MATMUL&quot;,&gt;</dt> 
+ 
+<dt>*&lt;elimination of identical function calls within expressions,&gt;</dt> 
+ 
+<dt>*&lt;removing unnecessary calls to &quot;TRIM&quot; in comparisons and assignments,&gt;</dt> 
+ 
+<dt>*&lt;replacing TRIM(a) with &quot;a(1:LEN_TRIM(a))&quot; and&gt;</dt> 
+ 
+<dt>*&lt;short-circuiting of logical operators (&quot;.AND.&quot; and &quot;.OR.&quot;).&gt;</dt> 
 
-<dt><code>-finit-derived</code></dt>
+</dl> <p>It can be deselected by specifying <b>-fno-frontend-optimize</b>.</p> <dl> 
+<dt><b>-ffrontend-loop-interchange</b></dt> 
+<dd>Attempt to interchange loops in the Fortran front end where profitable. Enabled by default by any <b>-O</b> option. At the moment, this option only affects &quot;FORALL&quot; and &quot;DO CONCURRENT&quot; statements with several forall triplets.</dd>
+</dl> <h2>ENVIRONMENT</h2>
+<p>The <b>gfortran</b> compiler currently does not make use of any environment variables to control its operation above and beyond those that affect the operation of <b>gcc</b>.</p> <h2>BUGS</h2>
+<p>For instructions on reporting bugs, see &lt;<b>file:///usr/share/doc/gcc-11/README.Bugs</b>&gt;.</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/7-gpl/">gpl</a></b>(7), <b><a href="/docs/linux/man/7-gfdl/">gfdl</a></b>(7), <b><a href="/docs/linux/man/7-fsf-funding/">fsf-funding</a></b>(7), <b><a href="/docs/linux/man/1-cpp/">cpp</a></b>(1), <b><a href="/docs/linux/man/1-gcov/">gcov</a></b>(1), <b><a href="/docs/linux/man/1-gcc/">gcc</a></b>(1), <b><a href="/docs/linux/man/1-as/">as</a></b>(1), <b><a href="/docs/linux/man/1-ld/">ld</a></b>(1), <b><a href="/docs/linux/man/1-gdb/">gdb</a></b>(1), <b>dbx</b>(1) and the Info entries for <i>gcc</i>, <i>cpp</i>, <i>gfortran</i>, <i>as</i>, <i>ld</i>, <i>binutils</i> and <i>gdb</i>.</p> <h2>AUTHOR</h2>
+<p>See the Info entry for <b>gfortran</b> for contributors to GCC and GNU Fortran.</p> <h2>COPYRIGHT</h2>
+<p>Copyright (c) 2004-2021 Free Software Foundation, Inc.</p>
+<p>Permission is granted to copy, distribute and/or modify this document under the terms of the GNU Free Documentation License, Version 1.3 or any later version published by the Free Software Foundation; with the Invariant Sections being &quot;Funding Free Software&quot;, the Front-Cover Texts being (a) (see below), and with the Back-Cover Texts being (b) (see below). A copy of the license is included in the <b><a href="/docs/linux/man/7-gfdl/">gfdl</a></b>(7) man page.</p>
+<p>(a) The FSF's Front-Cover Text is:</p>
 
-<dt><code>-finit-integer=</code><i>n</i></dt>
+<pre>     A GNU Manual
+</pre>
+<p>(b) The FSF's Back-Cover Text is:</p>
 
-<dt><code>-finit-real=</code><i>&lt;zero|inf|-inf|nan|snan&gt;</i></dt>
-
-<dt><code>-finit-logical=</code><i>&lt;true|false&gt;</i></dt>
-
-<dt><code>-finit-character=</code><i>n</i></dt>
-<dd> <p> The <code>-finit-local-zero</code> option instructs the compiler to initialize local <code>&quot;INTEGER&quot;</code>, <code>&quot;REAL&quot;</code>, and <code>&quot;COMPLEX&quot;</code> variables to zero, <code>&quot;LOGICAL&quot;</code> variables to false, and <code>&quot;CHARACTER&quot;</code> variables to a string of null bytes. Finer-grained initialization options are provided by the <code>-finit-integer=</code><i>n</i>, <code>-finit-real=</code><i>&lt;zero|inf|-inf|nan|snan&gt;</i> (which also initializes the real and imaginary parts of local <code>&quot;COMPLEX&quot;</code> variables), <code>-finit-logical=</code><i>&lt;true|false&gt;</i>, and <code>-finit-character=</code><i>n</i> (where <i>n</i> is an ASCII character value) options. </p>
-<p> With <code>-finit-derived</code>, components of derived type variables will be initialized according to these flags. Components whose type is not covered by an explicit <code>-finit-*</code> flag will be treated as described above with <code>-finit-local-zero</code>. </p>
-<p> These options do not initialize </p>
- </dd>
-<dl>
-
-<dl>
-<dt>*</dt>
-<dd> <p> objects with the POINTER attribute </p>
- </dd>
-<dt>*</dt>
-<dd> <p> allocatable arrays </p>
- </dd>
-<dt>*</dt>
-<dd> <p> variables that appear in an <code>&quot;EQUIVALENCE&quot;</code> statement. </p>
- </dd></dl>
-</dl>
-<dl>
-<dd> <p> (These limitations may be removed in future releases). </p>
-<p> Note that the <code>-finit-real=nan</code> option initializes <code>&quot;REAL&quot;</code> and <code>&quot;COMPLEX&quot;</code> variables with a quiet NaN. For a signalling NaN use <code>-finit-real=snan</code>; note, however, that compile-time optimizations may convert them into quiet NaN and that trapping needs to be enabled (e.g. via <code>-ffpe-trap</code>). </p>
-<p> The <code>-finit-integer</code> option will parse the value into an integer of type <code>&quot;INTEGER(kind=C_LONG)&quot;</code> on the host. Said value is then assigned to the integer variables in the Fortran code, which might result in wraparound if the value is too large for the kind. </p>
-<p> Finally, note that enabling any of the <code>-finit-*</code> options will silence warnings that would have been emitted by <code>-Wuninitialized</code> for the affected local variables. </p>
- </dd></dl>
-<dt><code>-falign-commons</code></dt>
-<dd> <p> By default, <code>gfortran</code> enforces proper alignment of all variables in a <code>&quot;COMMON&quot;</code> block by padding them as needed. On certain platforms this is mandatory, on others it increases performance. If a <code>&quot;COMMON&quot;</code> block is not declared with consistent data types everywhere, this padding can cause trouble, and <code>-fno-align-commons</code> can be used to disable automatic alignment. The same form of this option should be used for all files that share a <code>&quot;COMMON&quot;</code> block. To avoid potential alignment issues in <code>&quot;COMMON&quot;</code> blocks, it is recommended to order objects from largest to smallest. </p>
- </dd>
-<dt><code>-fno-protect-parens</code></dt>
-<dd> <p> By default the parentheses in expression are honored for all optimization levels such that the compiler does not do any re-association. Using <code>-fno-protect-parens</code> allows the compiler to reorder <code>&quot;REAL&quot;</code> and <code>&quot;COMPLEX&quot;</code> expressions to produce faster code. Note that for the re-association optimization <code>-fno-signed-zeros</code> and <code>-fno-trapping-math</code> need to be in effect. The parentheses protection is enabled by default, unless <code>-Ofast</code> is given. </p>
- </dd>
-<dt><code>-frealloc-lhs</code></dt>
-<dd> <p> An allocatable left-hand side of an intrinsic assignment is automatically (re)allocated if it is either unallocated or has a different shape. The option is enabled by default except when <code>-std=f95</code> is given. See also <code>-Wrealloc-lhs</code>. </p>
- </dd>
-<dt><code>-faggressive-function-elimination</code></dt>
-<dd> <p> Functions with identical argument lists are eliminated within statements, regardless of whether these functions are marked <code>&quot;PURE&quot;</code> or not. For example, in </p>
-<pre><code>          a = f(b,c) + f(b,c)
-</code></pre>
-<p> there will only be a single call to <code>&quot;f&quot;</code>. This option only works if <code>-ffrontend-optimize</code> is in effect. </p>
- </dd>
-<dt><code>-ffrontend-optimize</code></dt>
-<dd> <p> This option performs front-end optimization, based on manipulating parts the Fortran parse tree. Enabled by default by any <code>-O</code> option except <code>-O0</code> and <code>-Og</code>. Optimizations enabled by this option include: </p>
- </dd>
-<dl>
-
-<dl>
-<dt>*&lt;inlining calls to &quot;MATMUL&quot;,&gt;</dt>
-
-<dt>*&lt;elimination of identical function calls within expressions,&gt;</dt>
-
-<dt>*&lt;removing unnecessary calls to &quot;TRIM&quot; in comparisons and assignments,&gt;</dt>
-
-<dt>*&lt;replacing TRIM(a) with &quot;a(1:LEN_TRIM(a))&quot; and&gt;</dt>
-
-<dt>*&lt;short-circuiting of logical operators (&quot;.AND.&quot; and &quot;.OR.&quot;).&gt;</dt>
-</dl>
-</dl>
-<dl>
-<dd> <p> It can be deselected by specifying <code>-fno-frontend-optimize</code>. </p>
- </dd></dl>
-<dt><code>-ffrontend-loop-interchange</code></dt>
-<dd> <p> Attempt to interchange loops in the Fortran front end where profitable. Enabled by default by any <code>-O</code> option. At the moment, this option only affects <code>&quot;FORALL&quot;</code> and <code>&quot;DO CONCURRENT&quot;</code> statements with several forall triplets. </p>
- </dd></dl>
-<h2>ENVIRONMENT</h2>
-<p> The <code>gfortran</code> compiler currently does not make use of any environment variables to control its operation above and beyond those that affect the operation of <code>gcc</code>.  </p>
-<h2>BUGS</h2>
-<p> For instructions on reporting bugs, see &lt;<code>file:///usr/share/doc/gcc-11/README.Bugs</code>&gt;.  </p>
-<h2>SEE ALSO</h2>
-<p> <code>gpl</code>(7), <code>gfdl</code>(7), <code>fsf-funding</code>(7), <code><a href="/docs/linux/man/1-cpp/">cpp</a></code>(1), <code><a href="/docs/linux/man/1-gcov/">gcov</a></code>(1), <code><a href="/docs/linux/man/1-gcc/">gcc</a></code>(1), <code><a href="/docs/linux/man/1-as/">as</a></code>(1), <code><a href="/docs/linux/man/1-ld/">ld</a></code>(1), <code><a href="/docs/linux/man/1-gdb/">gdb</a></code>(1), <code>dbx</code>(1) and the Info entries for <i>gcc</i>, <i>cpp</i>, <i>gfortran</i>, <i>as</i>, <i>ld</i>, <i>binutils</i> and <i>gdb</i>.  </p>
-<h2>AUTHOR</h2>
-<p> See the Info entry for <code>gfortran</code> for contributors to GCC and GNU Fortran.  </p>
-<h2>COPYRIGHT</h2>
-<p> Copyright (c) 2004-2021 Free Software Foundation, Inc. </p>
-<p> Permission is granted to copy, distribute and/or modify this document under the terms of the GNU Free Documentation License, Version 1.3 or any later version published by the Free Software Foundation; with the Invariant Sections being ``Funding Free Software&#8217;&#8216;, the Front-Cover Texts being (a) (see below), and with the Back-Cover Texts being (b) (see below). A copy of the license is included in the <code>gfdl</code>(7) man page. </p>
-<p> (a) The FSF&#8216;s Front-Cover Text is: </p>
-<pre><code>     A GNU Manual
-</code></pre>
-<p> (b) The FSF&#8216;s Back-Cover Text is: </p>
-<pre><code>     You have freedom to copy and modify this GNU Manual, like GNU
-     software. Copies published by the Free Software Foundation raise
+<pre>     You have freedom to copy and modify this GNU Manual, like GNU
+     software.  Copies published by the Free Software Foundation raise
      funds for GNU development.
-</code></pre>
+</pre>

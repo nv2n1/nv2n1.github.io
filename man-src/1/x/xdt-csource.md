@@ -5,53 +5,36 @@ name: "xdt-csource"
 section: "1"
 letter: "x"
 url: "/docs/linux/man/1-xdt-csource/"
-description: "xdt-csource - C code generation utility for arbitrary data"
+description: "xdt-csource – C code generation utility for arbitrary data"
 ---
 
-xdt-csource - C code generation utility for arbitrary data 
-
-<h2>SYNOPSIS</h2>
-
- 
-
- <b>xdt-csource</b> [<i>options</i>] [<i>file</i>] 
-
- <b>xdt-csource</b> [<i>options</i>] <b>--build-list</b> [[<i>name file</i>]...]
-
-<h2>DESCRIPTION</h2>
-
- 
-
- <b>xdt-csource</b> is a small utility that generates C code containing arbitrary data, useful for compiling texts or other data directly into programs.
-
-<h2>INVOCATION</h2>
-
- 
-
- <b>xdt-csource</b> either takes as input one file name to generate code for, or, using the <b>--build-list</b> option, a list of (<i>name</i>, <i>file</i>) pairs to generate code for a list of images into named variables.
-<dl>
-<dt><b>-h</b>, <b>--help</b>
-</dt><dd> Print this help message and exit
-</dd><dt><b>-V</b>, <b>--version</b>
-</dt><dd> Print version information and exit
-</dd><dt><b>--extern</b>
-</dt><dd> Generate extern symbols
-</dd><dt><b>--static</b>
-</dt><dd> Generate static symbols
-</dd><dt><b>--name</b>=<i>identifier</i>
-</dt><dd> C macro/variable name
-</dd><dt><b>--build-list</b>
-</dt><dd> Parse (name, file) pairs
-</dd><dt><b>--strip-comments</b>
-</dt><dd> Remove comments from XML files
-</dd><dt><b>--strip-content</b>
-</dt><dd> Remove node contents from XML files</dd></dl>
-
-<h2>COPYRIGHT</h2>
-
- Copyright &#169; 2005-2011
-<dl>
-<dd> The Xfce development team. All rights reserved.</dd></dl>
- 
-
- Please report bugs to &lt;<a rel="nofollow" HREF="http://bugzilla.xfce.org/enter_bug.cgi?product=Xfce4-dev-tools">http://bugzilla.xfce.org/enter_bug.cgi?product=Xfce4-dev-tools</a>&gt;.
+<p>xdt-csource – C code generation utility for arbitrary data</p> <h2>SYNOPSIS</h2>
+<p>xdt-csource [options] [file]</p><p>xdt-csource [options] --build-list [[name] [file]...]</p><h2>DESCRIPTION</h2>
+<p><b>xdt-csource</b> is a small utility that generates C code containing arbitrary data, useful for compiling texts or other data directly into programs. It supersedes exo-csource.</p> <h2>INVOCATION</h2>
+<p><b>xdt-csource</b> either takes as input one file name to generate code for, or, using the <b>--build-list</b> option, a list of (<i>name</i>, <i>file</i>) pairs to generate code for a list of images into named variables.</p> <h3>Options</h3>
+<p><b>-h</b>, <b>--help</b></p>
+<p>Print brief help and exit.</p>
+<p><b>-V</b>, <b>--version</b></p>
+<p>Print version information and exit.</p>
+<p><b>--extern</b></p>
+<p>Generate extern symbols.</p>
+<p><b>--static</b></p>
+<p>Generate static symbols (default).</p>
+<p><b>--name=identifier</b></p>
+<p>Specifies the <i>identifier</i> name (prefix) for the generated variables (only used if <b>--build-list</b> was not specified as well).</p>
+<p><b>--build-list</b></p>
+<p>Enables (<i>name</i>, <i>file</i>) pair parsing mode.</p>
+<p><b>--strip-comments</b></p>
+<p>Remove comments from XML files</p>
+<p><b>--strip-content</b></p>
+<p>Remove node contents from XML files</p>
+<p><b>--output=identifier</b></p>
+<p>Prints the output to <i>identifier</i> instead of stdout (only used if <b>--build-list</b> was not specified as well).</p> <h2>SEE ALSO</h2>
+<p>The <b>gdk-pixbuf-csource</b> utility which ships with the Gtk+ distribution, available from <b>www.gtk.org</b>[1].</p> <h2>AUTHOR</h2>
+<p>Original program <b>exo-csource</b> was written by Benedikt Meurer &lt;benny@xfce.org&gt;. <b>xdt-csource</b> supersedes it.</p>
+<p>This manual page was provided by the Xfce Development Team &lt;xfce4-dev@xfce.org&gt;.</p> <h2>NOTES</h2>
+<dl> 
+<dt> 1.</dt> 
+<dd>www.gtk.org</dd>
+</dl>
+<p>https://www.gtk.org</p>
