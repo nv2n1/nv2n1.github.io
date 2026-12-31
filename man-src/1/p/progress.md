@@ -8,73 +8,53 @@ url: "/docs/linux/man/1-progress/"
 description: "progress – Coreutils Progress Viewer"
 ---
 
-<p> progress &#8211; Coreutils Progress Viewer </p>
-<h2>SYNOPSIS</h2>
-<p> <code>progress</code> [ <code>-qdwmM</code> ] [ <code>-W</code> <i>secs</i> ] [ <code>-c</code> <i>command</i> ] [ <code>-p</code> <i>pid</i> ]<br/>
- <code>progress -v</code> | <code>--version</code><br/>
- <code>progress -h</code> | <code>--help</code> </p>
-<h2>DESCRIPTION</h2>
-<p> This manual page briefly documents the <code>progress</code> command. </p>
-<p> This tool can be described as a Tiny, Dirty, Linux-Only C command that looks for coreutils basic commands (cp, mv, dd, tar, gzip/gunzip, cat, etc.) currently running on your system and displays the percentage of copied data. </p>
-<p> It can now also estimate throughput (using flag <code>-w</code> ). </p>
-<h2>OPTIONS</h2>
-<dl>
-<dt><code>-q (--quiet)</code></dt>
-<dd> hides all messages</dd>
-<dt><code>-d (--debug)</code></dt>
-<dd> shows all warning/error messages</dd>
-<dt><code>-w (--wait)</code></dt>
-<dd> estimate I/O throughput and estimated remaining time (slower display)</dd>
-<dt><code>-W (--wait-delay secs)</code></dt>
-<dd> wait &#8216;secs&#8217; seconds for I/O estimation (implies <code>-w</code> )</dd>
-<dt><code>-m (--monitor)</code></dt>
-<dd> loop while monitored processes are still running</dd>
-<dt><code>-M (--monitor-continuously)</code></dt>
-<dd> like monitor but never stop (similar to <code>watch progress</code> )</dd>
-<dt><code>-c (--command cmd)</code></dt>
-<dd> monitor only this command name (ex: firefox). This option can be used multiple times on the command line.</dd>
-<dt><code>-p (--pid id)</code></dt>
-<dd> monitor only this numeric process ID (ex: `pidof firefox`). This option can be used multiple times on the command line.</dd>
-<dt><code>-i (--ignore-file file)</code></dt>
-<dd> do not report a process for &#8216;file&#8217;. If the file does not exist yet, you must give a full and clean absolute path. This option can be used multiple times on the command line.</dd>
-<dt><code>-o (--open-mode {r|w})</code></dt>
-<dd> report only files opened for read or write by the process. This option is useful when you want to monitor only output files (or input ones) of a process.</dd>
-<dt><code>-v (--version)</code></dt>
-<dd> show program version and exit</dd>
-<dt><code>-h (--help)</code></dt>
-<dd> display help message and exit </dd>
-</dl>
-<h2>ENVIRONMENT</h2>
-<p> It&#8217;s possible to give permanent options using PROGRESS_ARGS environment variable. See example below. Command line arguments take precedence over environment. </p>
-<h2>EXAMPLES</h2>
-<p> Continuously monitor all current and upcoming instances of coreutils commands</p>
-<dl>
-<dd>
-<p> <code>watch progress -q</code> </p>
-</dd></dl>
-<p> See how your download is progressing</p>
-<dl>
-<dd>
-<p> <code>watch progress -wc firefox</code> </p>
-</dd></dl>
-<p> Look at your Web server activity</p>
-<dl>
-<dd>
-<p> <code>progress -c httpd</code> </p>
-</dd></dl>
-<p> Launch and monitor any heavy command using $!</p>
-<dl>
-<dd>
-<p> <code>cp bigfile newfile &amp; progress -mp $!</code> </p>
-</dd></dl>
-<p> Use environment variable to set permanent (multiple) arguments</p>
-<dl>
-<dd>
-<p> <code>export PROGRESS_ARGS=&#8217;-M --ignore-file ~/.xsession-errors&#8217;</code> </p>
-</dd></dl>
-<h2>BUGS</h2>
-<p> Please report bugs at: <a rel="nofollow" href="http://github.com/Xfennec/progress/issues">http://github.com/Xfennec/progress/issues</a> </p>
-<h2>HOMEPAGE</h2>
-<p> <a rel="nofollow" href="http://github.com/Xfennec/progress">http://github.com/Xfennec/progress</a> </p>
-<h2>AUTHOR</h2>
-<p> This manual page was written by Thomas Zimmermann &lt;bugs [at] vdm-design.de&gt;, for the openSUSE project (and may be used by others). </p>
+<p>progress – Coreutils Progress Viewer</p> <h2>SYNOPSIS</h2>
+<pre><code>progress [ -qdwmM ] [ -W secs ] [ -c command ] [ -a command ] [ -p pid ]
+progress -v | --version
+progress -h | --help</code></pre><h2>DESCRIPTION</h2>
+<p>This manual page briefly documents the <b>progress</b> command.</p>
+<p>This tool can be described as a Tiny, Dirty, C command that looks for coreutils basic commands (cp, mv, dd, tar, gzip/gunzip, cat, etc.) currently running on your system and displays the percentage of copied data.</p>
+<p>It can now also estimate throughput (using flag <b>-w</b>).</p>
+ <h2>OPTIONS</h2>
+<dl> 
+<dt><b>-q (--quiet)</b></dt> 
+<dd>hides all messages</dd> 
+<dt><b>-d (--debug)</b></dt> 
+<dd>shows all warning/error messages</dd> 
+<dt><b>-w (--wait)</b></dt> 
+<dd>estimate I/O throughput and estimated remaining time (slower display)</dd> 
+<dt><b>-W (--wait-delay secs)</b></dt> 
+<dd>wait 'secs' seconds for I/O estimation (implies <b>-w</b>)</dd> 
+<dt><b>-m (--monitor)</b></dt> 
+<dd>loop while monitored processes are still running</dd> 
+<dt><b>-M (--monitor-continuously)</b></dt> 
+<dd>like monitor but never stop (similar to <b>watch progress</b>)</dd> 
+<dt><b>-c (--command cmd)</b></dt> 
+<dd>monitor only this command name (ex: firefox). This option can be used multiple times on the command line.</dd> 
+<dt><b>-a (--additional-command cmd)</b></dt> 
+<dd>add this command to the default list. This option can be used multiple times on the command line.</dd> 
+<dt><b>-p (--pid id)</b></dt> 
+<dd>monitor only this numeric process ID (ex: `pidof firefox`). This option can be used multiple times on the command line.</dd> 
+<dt><b>-i (--ignore-file file)</b></dt> 
+<dd>do not report a process for 'file'. If the file does not exist yet, you must give a full and clean absolute path. This option can be used multiple times on the command line.</dd> 
+<dt><b>-o (--open-mode {r|w})</b></dt> 
+<dd>report only files opened for read or write by the process. This option is useful when you want to monitor only output files (or input ones) of a process.</dd> 
+<dt><b>-v (--version)</b></dt> 
+<dd>show program version and exit</dd> 
+<dt><b>-h (--help)</b></dt> 
+<dd>display help message and exit  </dd>
+</dl> <h2>ENVIRONMENT</h2>
+<p>It's possible to give permanent options using PROGRESS_ARGS environment variable. See example below. Command line arguments take precedence over environment.</p>
+ <h2>EXAMPLES</h2>
+<p>Continuously monitor all current and upcoming instances of coreutils commands</p> <p><b>watch progress -q</b></p>
+<p>See how your download is progressing</p><p><b>watch progress -wc firefox</b></p>
+<p>Look at your Web server activity</p><p><b>progress -c httpd</b></p>
+<p>Launch and monitor any heavy command using $!</p><p><b>cp bigfile newfile &amp; progress -mp $!</b></p>
+
+<p>Use environment variable to set permanent (multiple) arguments</p><p><b>export PROGRESS_ARGS='-M --ignore-file ~/.xsession-errors'</b></p>
+ <h2>BUGS</h2>
+<p>Please report bugs at: http://github.com/Xfennec/progress/issues</p>
+ <h2>HOMEPAGE</h2>
+<p>http://github.com/Xfennec/progress</p>
+ <h2>AUTHOR</h2>
+<p>This manual page was written by Thomas Zimmermann &lt;bugs@vdm-design.de&gt;, for the openSUSE project (and may be used by others).</p>

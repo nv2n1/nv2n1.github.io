@@ -8,27 +8,17 @@ url: "/docs/linux/man/1-preparetips5/"
 description: "preparetips5 – extract text from tips file"
 ---
 
-<p> preparetips5<br/>
-&nbsp;&#8211; extract text from tips file </p>
-<h2>SYNOPSIS</h2>
-<dl>
-<dt> <code>preparetips5</code></dt></dl>
-<h2>DESCRIPTION</h2>
-<p> <code>preparetips5</code></p>
-<dd>is a script to extract the text from a tips file. It outputs the text so <code>xgettext</code> can add the tips to a PO file. PO files provide a human-readable string format used for translations. </dd>
-<p> <code>preparetips5</code> looks for <i>data/tips</i> as tips file.</p>
-<h2>SEE ALSO</h2>
-<p> <code>kf5options</code>(7)</p>
-<h2>BUGS</h2>
-<p> Please use m[blue]<code>bugs.kde.org</code>m[][1] to report bugs, do not mail the author directly.</p>
-<h2>AUTHOR</h2>
-<p> <code>Matthias Kiefer</code> &lt;matthias.kiefer [at] gmx.de&gt;</p>
-<dl>
-<dd> Author.</dd></dl>
-<h2>NOTES</h2>
-<dl>
-<dt> 1.</dt>
-<dd> bugs.kde.org</dd>
-<dl>
-<dd> <a rel="nofollow" href="http://bugs.kde.org">http://bugs.kde.org</a></dd></dl>
+<p><b>preparetips5</b></p><h2>NAME</h2>
+<p>preparetips5 <br/> - extract text from tips file</p> <h2>SYNOPSIS</h2>
+<pre><code>preparetips5</code></pre><h2>DESCRIPTION</h2>
+<p><b>preparetips5</b> is a script to extract the text from a tips file. It outputs the text so <b>xgettext</b> can add the tips to a PO file. PO files provide a human-readable string format used for translations.</p>
+<p><b>preparetips5</b> looks for <i>data/tips</i> as tips file.</p> <h2>SEE ALSO</h2>
+<p><b>kf5options</b>(7)</p> <h2>BUGS</h2>
+<p>Please use <b>KDE's bugtracker</b>[1] to report bugs, do not mail the author directly.</p> <h2>AUTHOR</h2>
+<p><b>Matthias Kiefer</b> &lt;matthias.kiefer@gmx.de&gt;</p>
+<p>Author.</p> <h2>NOTES</h2>
+<dl> 
+<dt> 1.</dt> 
+<dd>KDE's bugtracker</dd>
 </dl>
+<p>https://bugs.kde.org</p>
