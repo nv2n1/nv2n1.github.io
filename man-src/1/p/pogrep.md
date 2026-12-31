@@ -8,40 +8,37 @@ url: "/docs/linux/man/1-pogrep/"
 description: "pogrep – Grep XLIFF, Gettext PO and TMX localization files."
 ---
 
-<p> pogrep &#8211; Grep XLIFF, Gettext PO and TMX localization files.</p>
-<h2>SYNOPSIS</h2>
-<p> <code>pogrep </code>[--version] [-h|&#8211;help] [--manpage] [--progress <i>PROGRESS</i>] [--errorlevel <i>ERRORLEVEL</i>] [-i|&#8211;input] <i>INPUT</i> [-x|&#8211;exclude <i>EXCLUDE</i>] [-o|&#8211;output] <i>OUTPUT</i> [--search <i>SEARCHPARTS</i>] [-I|&#8211;ignore-case] [-e|&#8211;regexp] [-v|&#8211;invert-match] [--accelerator <i>ACCELERATOR</i>] [-k|&#8211;keep-translations]</p>
-<h2>DESCRIPTION</h2>
-<p> Matches are output to snippet files of the same type which can then be reviewed and later merged using :doc:`pomerge &lt;/commands/pomerge&gt;`. </p>
-<p> See: <a rel="nofollow" href="http://docs.translatehouse.org/projects/translate-toolkit/en/latest/commands/pogrep.html">http://docs.translatehouse.org/projects/translate-toolkit/en/latest/commands/pogrep.html</a> for examples and usage instructions.</p>
-<h2>OPTIONS</h2>
-<dl>
-<dt>--version</dt>
-<dd> show program&#8217;s version number and exit</dd>
-<dt>-h/&#8211;help</dt>
-<dd> show this help message and exit</dd>
-<dt>--manpage</dt>
-<dd> output a manpage based on the help</dd>
-<dt>--progress</dt>
-<dd> show progress as: dots, none, bar, names, verbose</dd>
-<dt>--errorlevel</dt>
-<dd> show errorlevel as: none, message, exception, traceback</dd>
-<dt>-i/&#8211;input</dt>
-<dd> read from INPUT in xliff, mo, xlf, tmx, gmo, pot, xlff, po formats</dd>
-<dt>-x/&#8211;exclude</dt>
-<dd> exclude names matching EXCLUDE from input paths</dd>
-<dt>-o/&#8211;output</dt>
-<dd> write to OUTPUT in po, xliff, mo, xlf, tmx, gmo, pot, xlff formats</dd>
-<dt>--search</dt>
-<dd> searches the given parts (source, target, notes and locations)</dd>
-<dt>-I/&#8211;ignore-case</dt>
-<dd> ignore case distinctions</dd>
-<dt>-e/&#8211;regexp</dt>
-<dd> use regular expression matching</dd>
-<dt>-v/&#8211;invert-match</dt>
-<dd> select non-matching lines</dd>
-<dt>--accelerator</dt>
-<dd> ignores the given accelerator when matching</dd>
-<dt>-k/&#8211;keep-translations</dt>
-<dd> always extract units with translations </dd>
+<p>pogrep – Grep XLIFF, Gettext PO and TMX localization files.</p> <h2>SYNOPSIS</h2>
+<pre><code>pogrep [--version] [-h|--help] [--manpage] [--progress PROGRESS] [--errorlevel ERRORLEVEL] [-i|--input] INPUT [-x|--exclude EXCLUDE] [-o|--output] OUTPUT [--search SEARCHPARTS] [-I|--ignore-case] [-e|--regexp] [-v|--invert-match] [--accelerator ACCELERATOR] [-k|--keep-translations]</code></pre><h2>DESCRIPTION</h2>
+<p>Matches are output to snippet files of the same type which can then be reviewed and later merged using :doc:`pomerge &lt;/commands/pomerge&gt;`.</p>
+<p>See: http://docs.translatehouse.org/projects/translate-toolkit/en/latest/commands/pogrep.html for examples and usage instructions.</p> <h2>OPTIONS</h2>
+<dl> 
+<dt>--version</dt> 
+<dd>show program's version number and exit</dd> 
+<dt>-h/--help</dt> 
+<dd>show this help message and exit</dd> 
+<dt>--manpage</dt> 
+<dd>output a manpage based on the help</dd> 
+<dt>--progress</dt> 
+<dd>show progress as: dots, none, bar, names, verbose</dd> 
+<dt>--errorlevel</dt> 
+<dd>show errorlevel as: none, message, exception, traceback</dd> 
+<dt>-i/--input</dt> 
+<dd>read from INPUT in gmo, mo, po, pot, tmx, xlf, xlff, xliff formats</dd> 
+<dt>-x/--exclude</dt> 
+<dd>exclude names matching EXCLUDE from input paths</dd> 
+<dt>-o/--output</dt> 
+<dd>write to OUTPUT in gmo, mo, po, pot, tmx, xlf, xlff, xliff formats</dd> 
+<dt>--search</dt> 
+<dd>searches the given parts (source, target, notes and locations)</dd> 
+<dt>-I/--ignore-case</dt> 
+<dd>ignore case distinctions</dd> 
+<dt>-e/--regexp</dt> 
+<dd>use regular expression matching</dd> 
+<dt>-v/--invert-match</dt> 
+<dd>select non-matching lines</dd> 
+<dt>--accelerator</dt> 
+<dd>ignores the given accelerator when matching</dd> 
+<dt>-k/--keep-translations</dt> 
+<dd>always extract units with translations</dd>
 </dl>

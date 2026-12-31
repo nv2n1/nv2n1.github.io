@@ -8,33 +8,33 @@ url: "/docs/linux/man/1-msghack/"
 description: "msghack – alter PO files in ways"
 ---
 
-<p> msghack &#8211; alter PO files in ways</p>
-<h2>SYNOPSIS</h2>
-<p> <code>msghack</code> [<i>OPTION</i>] <i>file.po </i>[<i>ref.po</i>]</p>
-<h2>DESCRIPTION</h2>
-<p> This program can be used to alter .po files in ways no sane mind would think about.</p>
-<dl>
-<dt><code>-o</code></dt>
-<dd> result will be written to FILE</dd>
-<dt><code>--invert</code></dt>
-<dd> invert a po file by switching msgid and msgstr</dd>
-<dt><code>--master</code></dt>
-<dd> join any number of files in a master-formatted catalog</dd>
-<dt><code>--empty</code></dt>
-<dd> empty the contents of the .po file, creating a .pot</dd>
-<dt><code>--append</code></dt>
-<dd> append entries from ref.po that don&#8217;t exist in file.po</dd></dl>
-<p> Note: It is just a replacement of msghack for backward support. </p>
-<p> This program can be used to alter .po files in ways no sane mind would think about.</p>
-<dl>
-<dt><code>-o</code></dt>
-<dd> result will be written to FILE</dd>
-<dt><code>--invert</code></dt>
-<dd> invert a po file by switching msgid and msgstr</dd>
-<dt><code>--master</code></dt>
-<dd> join any number of files in a master-formatted catalog</dd>
-<dt><code>--empty</code></dt>
-<dd> empty the contents of the .po file, creating a .pot</dd>
-<dt><code>--append</code></dt>
-<dd> append entries from ref.po that don&#8217;t exist in file.po</dd></dl>
-<p> Note: It is just a replacement of msghack for backward support. </p>
+<p>msghack – alter PO files in ways</p> <h2>SYNOPSIS</h2>
+<pre><code>msghack [OPTION] file.po [ref.po]</code></pre><h2>DESCRIPTION</h2>
+<p>This program can be used to alter .po files in ways no sane mind would think about.</p>
+<dl> 
+<dt><b>-o</b></dt> 
+<dd>result will be written to FILE</dd> 
+<dt><b>--invert</b></dt> 
+<dd>invert a po file by switching msgid and msgstr</dd> 
+<dt><b>--master</b></dt> 
+<dd>join any number of files in a master-formatted catalog</dd> 
+<dt><b>--empty</b></dt> 
+<dd>empty the contents of the .po file, creating a .pot</dd> 
+<dt><b>--append</b></dt> 
+<dd>append entries from ref.po that don't exist in file.po</dd>
+</dl>
+<p>Note: It is just a replacement of msghack for backward support.</p>
+<p>This program can be used to alter .po files in ways no sane mind would think about.</p>
+<dl> 
+<dt><b>-o</b></dt> 
+<dd>result will be written to FILE</dd> 
+<dt><b>--invert</b></dt> 
+<dd>invert a po file by switching msgid and msgstr</dd> 
+<dt><b>--master</b></dt> 
+<dd>join any number of files in a master-formatted catalog</dd> 
+<dt><b>--empty</b></dt> 
+<dd>empty the contents of the .po file, creating a .pot</dd> 
+<dt><b>--append</b></dt> 
+<dd>append entries from ref.po that don't exist in file.po</dd>
+</dl>
+<p>Note: It is just a replacement of msghack for backward support.</p>

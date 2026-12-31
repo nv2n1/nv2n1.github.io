@@ -5,19 +5,12 @@ name: "pmload"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-pmload/"
-description: "pmload - show what files a given module loads at compile time"
+description: "pmload – show what files a given module loads at compile time"
 ---
 
-pmload - show what files a given module loads at compile time 
-
-<h2>DESCRIPTION</h2>
-
- Given an argument of a module name, show all the files that are loaded directly or indirectly when the module is used at compile-time.
-
-<h2>EXAMPLES</h2>
-
- <pre>
-    $ pmload IO::Handle
+<p>pmload – show what files a given module loads at compile time</p> <h2>DESCRIPTION</h2>
+<p>Given an argument of a module name, show all the files that are loaded directly or indirectly when the module is used at compile-time.</p> <h2>EXAMPLES</h2>
+<pre>    $ pmload IO::Handle
     /usr/local/devperl/lib/5.00554/Exporter.pm
     /usr/local/devperl/lib/5.00554/Carp.pm
     /usr/local/devperl/lib/5.00554/strict.pm
@@ -58,34 +51,30 @@ pmload - show what files a given module loads at compile time
     /usr/lib/perl5/site_perl/Tk/Image.pm
     /usr/lib/perl5/site_perl/Tk/Wm.pm
     /usr/lib/perl5/site_perl/Tk/Widget.pm
+</pre> <h2>NOTE</h2>
+<p>If the programmers used a delayed &quot;require&quot;, those files won't show up. Furthermore, this doesn't show all possible files that get opened, just those that those up in %INC. Most systems have a way to trace system calls. You can use this to find the real answer. First, get a baseline with no modules loaded.</p>
+
+<pre>    $ strace perl -e 1 2&gt;&amp;1 | perl -nle '/^open\(&quot;(.*?)&quot;.* = [^-]/ &amp;&amp; print $1'
+    /etc/ld.so.cache
+    /lib/libnsl.so.1
+    /lib/libdb.so.2
+    /lib/libdl.so.2
+    /lib/libm.so.6
+    /lib/libc.so.6
+    /lib/libcrypt.so.1
+    /dev/null
+    $ strace perl -e 1 2&gt;&amp;1 | grep -c '^open.*= [^-]'
+    8
 </pre>
+<p>Now add module loads and see what you get:</p>
 
-<h2>NOTE</h2>
-
- If the programmers used a delayed <tt>&quot;require&quot;</tt>, those files won't show up. Furthermore, this doesn't show all possible files that get opened, just those that those up in <tt>%INC</tt>. Most systems have a way to trace system calls. You can use this to find the real answer. First, get a baseline with no modules loaded. 
-
- <pre><code>
-$ strace perl - e 1 2 &gt; &amp;1 | perl - nle '/^open\("(.*?)".* = [^-]/ &amp;&amp; print $1' / etc / ld.so.cache / lib / libnsl.so .1 / lib / libdb.so .2 / lib / libdl.so .2 / lib / libm.so .6 / lib / libc.so .6 / lib / libcrypt.so .1 / dev / null $ strace perl - e 1 2 &gt; &amp;1 | grep - c '^open.*= [^-]' 8
-</code></pre> 
-
- Now add module loads and see what you get: 
-
- <pre><code>
-$ strace perl - MIO::Socket - e 1 2 &gt; &amp;1 | grep - c '^open.*= [^-]' 24 $ strace perl - MTk - e 1 2 &gt; &amp;1 | grep - c '^open.*= [^-]' 35
-</code></pre>
-
-<h2>SEE ALSO</h2>
-
- Devel::Loaded, <i><a HREF="/docs/linux/man/1-plxload/">plxload</a></i>(1).
-
-<h2>AUTHORS and COPYRIGHTS</h2>
-
- Copyright (C) 1999 Tom Christiansen. 
-
- Copyright (C) 2006-2014 Mark Leighton Fisher.
-
-<h2>LICENSE</h2>
-
- This is free software; you can redistribute it and/or modify it under the terms of either: (a) the GNU General Public License as published by the Free Software Foundation; either version 1, or (at your option) any later version, or (b) the Perl ``Artistic License''. (This is the Perl 5 licensing scheme.) 
-
- Please note this is a change from the original pmtools-1.00 (still available on CPAN), as pmtools-1.00 were licensed only under the Perl ``Artistic License''.
+<pre>    $ strace perl -MIO::Socket -e 1 2&gt;&amp;1 | grep -c '^open.*= [^-]'
+    24
+    $ strace perl -MTk -e 1 2&gt;&amp;1 | grep -c '^open.*= [^-]'
+    35
+</pre> <h2>SEE ALSO</h2>
+<p>Devel::Loaded, <b><a href="/docs/linux/man/1-plxload/">plxload</a></b>(1).</p> <h2>AUTHORS and COPYRIGHTS</h2>
+<p>Copyright (C) 1999 Tom Christiansen.</p>
+<p>Copyright (C) 2006-2014 Mark Leighton Fisher.</p> <h2>LICENSE</h2>
+<p>This is free software; you can redistribute it and/or modify it under the terms of either: (a) the GNU General Public License as published by the Free Software Foundation; either version 1, or (at your option) any later version, or (b) the Perl &quot;Artistic License&quot;. (This is the Perl 5 licensing scheme.)</p>
+<p>Please note this is a change from the original pmtools-1.00 (still available on CPAN), as pmtools-1.00 were licensed only under the Perl &quot;Artistic License&quot;.</p>

@@ -8,62 +8,64 @@ url: "/docs/linux/man/1-rahisto/"
 description: "rahisto – print histogram of metrics from argus(8) data."
 ---
 
-<p> <code>rahisto</code> &#8211; print histogram of metrics from <code><a href="/docs/linux/man/8-argus/">argus</a>(8)</code> data.</p>
-<h2>SYNOPSIS</h2>
-<p> <code>rahisto</code> [<code>-M</code> <i>histomode</i>] <code>-H</code> <i>bin[L]:range|size</i> &#8230; [<code>raoptions</code>] [<code>&#8212;</code> <i>filter-expression</i>]</p>
-<h2>DESCRIPTION</h2>
-<p> <code>Rahisto</code> reads <code>argus</code> data from an <i>argus-data</i> source, sorts the records based on the criteria specified on the command line, and outputs a valid <i>argus-stream</i>.</p>
-<h2>OPTIONS</h2>
-<p> Rahisto, like all ra based clients, supports a number of <code>ra options</code> including filtering of input argus records through a terminating filter expression. See <code><a href="/docs/linux/man/1-ra/">ra</a>(1)</code> for a complete description of <code>ra options</code>. <code><a href="/docs/linux/man/1-rahisto/">rahisto</a>(1)</code> specific options are: </p>
-<dl>
-<dt><code>-M nozero</code></dt>
-<dd> Don&#8217;t print bins that have zero frequencies.</dd>
-<dt><code>-M outlayer</code></dt>
-<dd> Print accumulated stats for outlayer values, i.e. the values that are outside the histogram range.</dd>
-<dt><code>-H</code><i> metric bin[L]:range | size</i></dt>
-<dt>Supported metrics are:</dt>
+<p><b>rahisto</b> - print histogram of metrics from <b><a href="/docs/linux/man/8-argus/">argus</a>(8)</b> data.</p> <h2>SYNOPSIS</h2>
+<pre><code>rahisto [-M histomode] -H bin[L]:range|size ... [raoptions] [-- filter-expression]</code></pre><h2>DESCRIPTION</h2>
+<p><b>Rahisto</b> reads <b>argus</b> data from an <i>argus-data</i> source, sorts the records based on the criteria specified on the command line, and outputs a valid <i>argus-stream</i>.</p> <h2>OPTIONS</h2>
+<p>Rahisto, like all ra based clients, supports a number of <b>ra options</b> including filtering of input argus records through a terminating filter expression. See <b><a href="/docs/linux/man/1-ra/">ra</a>(1)</b> for a complete description of <b>ra options</b>. <b><a href="/docs/linux/man/1-rahisto/">rahisto</a>(1)</b> specific options are:</p>
+
+<dl> 
+<dt><b>-M nozero</b></dt> 
+<dd>Don't print bins that have zero frequencies.</dd> 
+<dt><b>-M outlayer</b></dt> 
+<dd>Print accumulated stats for outlayer values, i.e. the values that are outside the histogram range.</dd> 
+<dt><b>-M perflow</b></dt> 
+<dd>Generate multiple histograms. One histogram for each -H option will be generated each flow discovered. The flow model is specified with the -m option. See the <a href="/docs/linux/man/1-racluster/">racluster</a>(1) man page for aggregatable objects. Note that no aggregation takes place as a result of the -m option; this is used only to classify flow records.</dd> 
+<dt><b>-m</b><i> aggregation object</i></dt> 
+<dd>Supported aggregation objects are listed in the <b><a href="/docs/linux/man/1-racluster/">racluster</a>(1)</b> man page.</dd> 
+<dt><b>-H</b><i> [abs] metric bin[L]:range | size</i></dt> 
+<dd>Specify histogram options, metric, number of bins, whether to use logorithmic scales, and either a range specification to indicate start and stop times, or just the size of each bin. The optional 'abs' indicates that rahisto should use absolute values for the metric. More than one -H option can be supplied. One histogram per metric will be calculated for the same input data.  </dd> 
+<dt>Rahisto supports 112 argus metrics, which include most of the metrics</dt> 
+<dd>that can be printed. See ra.1 for metric fields that are supported by the ra* programs. The common metrics include:</dd>
 </dl>
-<dl>
-<dl>
-<dt><code>dur</code></dt>
-<dd> record total duration.</dd>
-<dt><code>avgdur</code></dt>
-<dd> record average duration.</dd>
-<dt><code>proto</code></dt>
-<dd> transaction protocol.</dd>
-<dt><code>sport</code></dt>
-<dd> source port number.</dd>
-<dt><code>dport</code></dt>
-<dd> destination port number.</dd>
-<dt><code>stos</code></dt>
-<dd> source TOS byte value.</dd>
-<dt><code>dtos</code></dt>
-<dd> destination TOS byte value.</dd>
-<dt><code>sttl</code></dt>
-<dd> src -&gt; dst TTL value.</dd>
-<dt><code>dttl</code></dt>
-<dd> dst -&gt; src TTL value.</dd>
-<dt><code>[s|d]bytes</code></dt>
-<dd> [src | dst] transaction bytes.</dd>
-<dt><code>[s|d]appbytes</code></dt>
-<dd> [src | dst] application bytes.</dd>
-<dt><code>[s|d]pkts</code></dt>
-<dd> [src | dst] packet count.</dd>
-<dt><code>[s|d]meansz</code></dt>
-<dd> [src | dst] mean packet size.</dd>
-<dt><code>[s|d]load</code></dt>
-<dd> packets per second.</dd>
-<dt><code>[s|d]loss</code></dt>
-<dd> pkts retransmitted or dropped.</dd>
-<dt><code>[s|d]ploss</code></dt>
-<dd> percent pkts retransmitted or dropped.</dd>
-<dt><code>[s|d]rate</code></dt>
-<dd> bits per second.</dd></dl>
-</dl>
-<h2>INVOCATION</h2>
-<p> A sample invocation of <code><a href="/docs/linux/man/1-rahisto/">rahisto</a>(1)</code>. This call reads <code><a href="/docs/linux/man/8-argus/">argus</a>(8)</code> data from <code>inputfile</code> and generates a frequency distribution histogram for the transaction duration for HTTP traffic. </p>
-<pre>
-% rahisto -H dur 10 -r ~/argus/data/argus*out.gz - port http
+ <dl> 
+<dt><b>dur</b></dt> 
+<dd>record total duration.</dd> 
+<dt><b>avgdur</b></dt> 
+<dd>record average duration.</dd> 
+<dt><b>proto</b></dt> 
+<dd>transaction protocol.</dd> 
+<dt><b>sport</b></dt> 
+<dd>source port number.</dd> 
+<dt><b>dport</b></dt> 
+<dd>destination port number.</dd> 
+<dt><b>stos</b></dt> 
+<dd>source TOS byte value.</dd> 
+<dt><b>dtos</b></dt> 
+<dd>destination TOS byte value.</dd> 
+<dt><b>sttl</b></dt> 
+<dd>src -&gt; dst TTL value.</dd> 
+<dt><b>dttl</b></dt> 
+<dd>dst -&gt; src TTL value.</dd> 
+<dt><b>[s|d]bytes</b></dt> 
+<dd>[src | dst] transaction bytes.</dd> 
+<dt><b>[s|d]appbytes</b></dt> 
+<dd>[src | dst] application bytes.</dd> 
+<dt><b>[s|d]pkts</b></dt> 
+<dd>[src | dst] packet count.</dd> 
+<dt><b>[s|d]meansz</b></dt> 
+<dd>[src | dst] mean packet size.</dd> 
+<dt><b>[s|d]load</b></dt> 
+<dd>packets per second.</dd> 
+<dt><b>[s|d]loss</b></dt> 
+<dd>pkts retransmitted or dropped.</dd> 
+<dt><b>[s|d]ploss</b></dt> 
+<dd>percent pkts retransmitted or dropped.</dd> 
+<dt><b>[s|d]rate</b></dt> 
+<dd>bits per second.</dd>
+</dl>  <h2>INVOCATION</h2>
+<p>A sample invocation of <b><a href="/docs/linux/man/1-rahisto/">rahisto</a>(1)</b>. This call reads <b><a href="/docs/linux/man/8-argus/">argus</a>(8)</b> data from <b>inputfile</b> and generates a frequency distribution histogram for the transaction duration for HTTP traffic.</p>
+
+<pre>% rahisto -H dur 10 -r ~/argus/data/argus*out.gz - port http
  N = 194     mean = 15.928685  stddev = 23.728876  max = 81.354462  min = 0.008055
            median =  0.079948     95% = 59.208977
  Class     Interval         Freq    Rel.Freq     Cum.Freq    
@@ -77,11 +79,10 @@ description: "rahisto – print histogram of metrics from argus(8) data."
      8   5.740000e+01         35    18.0412%     99.4845%    
      9   6.560000e+01          0     0.0000%     99.4845%    
     10   7.380000e+01          1     0.5155%    100.0000%  
-
 </pre>
-<p> A sample invocation where the call reads <code><a href="/docs/linux/man/8-argus/">argus</a>(8)</code> data from <code>inputfile</code> and generates a frequency distribution histogram for the round-trip time of arp volleys in <code><a href="/docs/linux/man/8-argus/">argus</a>(8)</code> data. </p>
-<pre>
-% rahisto -H dur 10:0-75u  -R /Vol*/Data/Archive/split/*68/2012/0[23] - arp and dur gt 0
+<p>A sample invocation where the call reads <b><a href="/docs/linux/man/8-argus/">argus</a>(8)</b> data from <b>inputfile</b> and generates a frequency distribution histogram for the round-trip time of arp volleys in <b><a href="/docs/linux/man/8-argus/">argus</a>(8)</b> data.</p>
+
+<pre>% rahisto -H dur 10:0-75u  -R /Vol*/Data/Archive/split/*68/2012/0[23] - arp and dur gt 0
  N = 360     mean = 0.000028  stddev = 0.000007  max = 0.000066  min = 0.000014
            median = 0.000031     95% = 0.000028
              mode = 0.000026
@@ -97,12 +98,9 @@ description: "rahisto – print histogram of metrics from argus(8) data."
      9   6.000000e-05          1     0.2778%    100.0000%    
     10   6.750000e-05          0     0.0000%    100.0000% 
 </pre>
-<h2>COPYRIGHT</h2>
-<p> Copyright (c) 2000-2016 QoSient. All rights reserved. </p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-ra/">ra</a>(1),</code> <code><a href="/docs/linux/man/5-rarc/">rarc</a>(5),</code> <code><a href="/docs/linux/man/8-argus/">argus</a>(8),</code> </p>
-<h2>AUTHORS</h2>
-<pre>
-Carter Bullard (carter [at] qosient.com).
-</pre>
-<h2>BUGS</h2>
+ <h2>COPYRIGHT</h2>
+<p>Copyright (c) 2000-2024 QoSient. All rights reserved.</p>
+ <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-ra/">ra</a>(1),</b> <b><a href="/docs/linux/man/1-racluster/">racluster</a>(1),</b> <b><a href="/docs/linux/man/5-rarc/">rarc</a>(5),</b> <b><a href="/docs/linux/man/8-argus/">argus</a>(8),</b></p>
+ <h2>AUTHORS</h2>
+<pre>Carter Bullard (carter@qosient.com).</pre>

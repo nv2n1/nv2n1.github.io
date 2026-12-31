@@ -8,27 +8,24 @@ url: "/docs/linux/man/1-porestructure/"
 description: "porestructure – Restructure Gettxt PO files produced by :doc:`poconflicts </commands/poconflicts>` into the original directory tree for merging using :doc:`pomerge </commands/pomerge>`."
 ---
 
-<p> porestructure &#8211; Restructure Gettxt PO files produced by :doc:`poconflicts &lt;/commands/poconflicts&gt;` into the original directory tree for merging using :doc:`pomerge &lt;/commands/pomerge&gt;`.</p>
-<h2>SYNOPSIS</h2>
-<p> <code>porestructure </code>[--version] [-h|&#8211;help] [--manpage] [--progress <i>PROGRESS</i>] [--errorlevel <i>ERRORLEVEL</i>] [-i|&#8211;input] <i>INPUT</i> [-x|&#8211;exclude <i>EXCLUDE</i>] [-o|&#8211;output] <i>OUTPUT</i></p>
-<h2>DESCRIPTION</h2>
-<p> See: <a rel="nofollow" href="http://docs.translatehouse.org/projects/translate-toolkit/en/latest/commands/pomerge.html">http://docs.translatehouse.org/projects/translate-toolkit/en/latest/commands/pomerge.html</a> for examples and usage instructions.</p>
-<h2>OPTIONS</h2>
-<dl>
-<dt>--version</dt>
-<dd> show program&#8217;s version number and exit</dd>
-<dt>-h/&#8211;help</dt>
-<dd> show this help message and exit</dd>
-<dt>--manpage</dt>
-<dd> output a manpage based on the help</dd>
-<dt>--progress</dt>
-<dd> show progress as: dots, none, bar, names, verbose</dd>
-<dt>--errorlevel</dt>
-<dd> show errorlevel as: none, message, exception, traceback</dd>
-<dt>-i/&#8211;input</dt>
-<dd> read from INPUT in po format</dd>
-<dt>-x/&#8211;exclude</dt>
-<dd> exclude names matching EXCLUDE from input paths</dd>
-<dt>-o/&#8211;output</dt>
-<dd> write to OUTPUT in po format </dd>
+<p>porestructure – Restructure Gettxt PO files produced by :doc:`poconflicts &lt;/commands/poconflicts&gt;` into the original directory tree for merging using :doc:`pomerge &lt;/commands/pomerge&gt;`.</p> <h2>SYNOPSIS</h2>
+<pre><code>porestructure [--version] [-h|--help] [--manpage] [--progress PROGRESS] [--errorlevel ERRORLEVEL] [-i|--input] INPUT [-x|--exclude EXCLUDE] [-o|--output] OUTPUT</code></pre><h2>DESCRIPTION</h2>
+<p>See: http://docs.translatehouse.org/projects/translate-toolkit/en/latest/commands/pomerge.html for examples and usage instructions.</p> <h2>OPTIONS</h2>
+<dl> 
+<dt>--version</dt> 
+<dd>show program's version number and exit</dd> 
+<dt>-h/--help</dt> 
+<dd>show this help message and exit</dd> 
+<dt>--manpage</dt> 
+<dd>output a manpage based on the help</dd> 
+<dt>--progress</dt> 
+<dd>show progress as: dots, none, bar, names, verbose</dd> 
+<dt>--errorlevel</dt> 
+<dd>show errorlevel as: none, message, exception, traceback</dd> 
+<dt>-i/--input</dt> 
+<dd>read from INPUT in po format</dd> 
+<dt>-x/--exclude</dt> 
+<dd>exclude names matching EXCLUDE from input paths</dd> 
+<dt>-o/--output</dt> 
+<dd>write to OUTPUT in po format</dd>
 </dl>
