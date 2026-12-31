@@ -7,19 +7,24 @@ url: "/docs/linux/man/3-sam_finalize/"
 description: "sam_finalize – Terminate SAM service"
 ---
 
-<p>sam_finalize &#8211; Terminate SAM service</p>
-<h2>Synopsis</h2>
+<p>sam_finalize – Terminate SAM service</p>
+ <h2>SYNOPSIS</h2>
 <pre><code>#include &lt;corosync/sam.h&gt;
-</code></pre>
-<p> <code>cs_error_t sam_finalize (void);</code> </p>
-<h2>Description</h2>
-<p>The <code>sam_finalize</code> function is used to terminate SAM API. Once the connection is finalized, the SAM may not be used again by application. Whole functionality (health checking) will be stopped and after application fail, recovery action will not be taken. </p>
-<h2>Return Value</h2>
-<p>This call return CS_OK value if successful, otherwise and error is returned. </p>
-<h2>Errors</h2>
-<dl>
-<dt>CS_ERR_BAD_HANDLE</dt>
-<dd>library was not initialized by <code>sam_init(3)</code> function or was finished already. </dd>
-<h2>See Also</h2>
-<p><code><a href="/docs/linux/man/3-sam_initialize/">sam_initialize</a></code>(3) <code>CS_ERR_TRY_AGAIN</code> Resource temporarily unavailable <code>CS_ERR_INVALID_PARAM</code> Invalid argument <code>CS_ERR_ACCESS</code> Permission denied <code>CS_ERR_LIBRARY</code> The connection failed <code>CS_ERR_INTERRUPT</code> System call inturrupted by a signal <code>CS_ERR_NOT_SUPPORTED</code> The requested protocol/functuality not supported <code>CS_ERR_MESSAGE_ERROR</code> Incorrect auth message received <code>CS_ERR_NO_MEMORY</code> Not enough memory to completed the requested task </p>
-</dl>
+cs_error_t sam_finalize (void);</code></pre><h2>DESCRIPTION</h2>
+<p>The <b>sam_finalize</b> function is used to terminate SAM API. Once the connection is finalized, the SAM may not be used again by application. Whole functionality (health checking) will be stopped and after application fail, recovery action will not be taken.</p>
+ <h2>RETURN VALUE</h2>
+<p>This call return CS_OK value if successful, otherwise and error is returned.</p>
+ <h2>ERRORS</h2>
+<dl> 
+<dt>CS_ERR_BAD_HANDLE</dt> 
+<dd>library was not initialized by <b>sam_init(3)</b> function or was finished already.  </dd>
+</dl> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/3-sam_initialize/">sam_initialize</a></b>(3)</p>
+<p><b>CS_ERR_TRY_AGAIN</b> Resource temporarily unavailable</p>
+<p><b>CS_ERR_INVALID_PARAM</b> Invalid argument</p>
+<p><b>CS_ERR_ACCESS</b> Permission denied</p>
+<p><b>CS_ERR_LIBRARY</b> The connection failed</p>
+<p><b>CS_ERR_INTERRUPT</b> System call interrupted by a signal</p>
+<p><b>CS_ERR_NOT_SUPPORTED</b> The requested protocol/functionality not supported</p>
+<p><b>CS_ERR_MESSAGE_ERROR</b> Incorrect auth message received</p>
+<p><b>CS_ERR_NO_MEMORY</b> Not enough memory to complete the requested task</p>

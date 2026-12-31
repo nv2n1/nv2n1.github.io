@@ -4,60 +4,167 @@ name: "swap"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-swap/"
-description: "QuantLib::Swap – Interest rate swap."
+description: "swap – swap: x <=> y"
 ---
 
-<p>QuantLib::Swap &#8211; Interest rate swap. </p>
-<h2>Synopsis</h2>
-<p>#include &lt;ql/instruments/swap.hpp&gt; </p>
-<p> Inherits <code>QuantLib::Instrument</code>. </p>
-<p> Inherited by <code>AssetSwap</code>, <code>BMASwap</code>, and <code>VanillaSwap</code>. </p>
-<h3>Public Member Functions</h3>
-<p><code>Constructors</code> </p>
-<p> <code>Swap</code> (const Leg &amp;firstLeg, const Leg &amp;secondLeg) </p>
-<p> <code>Swap</code> (const std::vector&lt; Leg &gt; &amp;legs, const std::vector&lt; bool &gt; &amp;payer) </p>
-<p> <code>Instrument interface</code> </p>
-<p> bool <code>isExpired</code> () const<br/>
- <i>returns whether the instrument is still tradable. </i><br/>
- void <code>setupArguments</code> (PricingEngine::arguments *) const </p>
-<p> void <code>fetchResults</code> (const PricingEngine::results *) const </p>
-<p> <code>Additional interface</code> </p>
-<p> <code>Date</code> <code>startDate</code> () const </p>
-<p> <code>Date</code> <code>maturityDate</code> () const </p>
-<p> <code>Real</code> <code>legBPS</code> (Size j) const </p>
-<p> <code>Real</code> <code>legNPV</code> (Size j) const </p>
-<p> const Leg &amp; <code>leg</code> (Size j) const </p>
-<h3>Protected Member Functions</h3>
-<p><code>Constructors</code> </p>
-<p> <code>Swap</code> (Size legs) </p>
-<p> <code>Instrument interface</code> </p>
-<p> void <code>setupExpired</code> () const </p>
-<h3>Protected Attributes</h3>
-<p>std::vector&lt; Leg &gt; <code>legs_</code> </p>
-<p> std::vector&lt; <code>Real</code> &gt; <code>payer_</code> </p>
-<p> std::vector&lt; <code>Real</code> &gt; <code>legNPV_</code> </p>
-<p> std::vector&lt; <code>Real</code> &gt; <code>legBPS_</code> </p>
-<h2>Detailed Description</h2>
-<p>Interest rate swap. </p>
-<p> The cash flows belonging to the first leg are paid; the ones belonging to the second leg are received.</p>
-<h2>Constructor &amp; Destructor Documentation</h2>
-<h3><code>Swap</code> (const Leg &amp; firstLeg, const Leg &amp; secondLeg)</h3>
-<p>The cash flows belonging to the first leg are paid; the ones belonging to the second leg are received.</p>
-<h3><code>Swap</code> (const std::vector&lt; Leg &gt; &amp; legs, const std::vector&lt; bool &gt; &amp; payer)</h3>
-<p>Multi leg constructor.</p>
-<h3><code>Swap</code> (Size legs) [protected]</h3>
-<p>This constructor can be used by derived classes that will build their legs themselves.</p>
-<h2>Member Function Documentation</h2>
-<h3>void setupArguments (PricingEngine::arguments *) const [virtual]</h3>
-<p>When a derived argument structure is defined for an instrument, this method should be overridden to fill it. This is mandatory in case a pricing engine is used. </p>
-<p> Reimplemented from <code>Instrument</code>. </p>
-<p> Reimplemented in <code>AssetSwap</code>, and <code>VanillaSwap</code>.</p>
-<h3>void fetchResults (const PricingEngine::results * r) const [virtual]</h3>
-<p>When a derived result structure is defined for an instrument, this method should be overridden to read from it. This is mandatory in case a pricing engine is used. </p>
-<p> Reimplemented from <code>Instrument</code>. </p>
-<p> Reimplemented in <code>AssetSwap</code>, and <code>VanillaSwap</code>.</p>
-<h3>void setupExpired () const [protected, virtual]</h3>
-<p>This method must leave the instrument in a consistent state when the expiration condition is met. </p>
-<p> Reimplemented from <code>Instrument</code>. </p>
-<h2>Author</h2>
-<p>Generated automatically by Doxygen for QuantLib from the source code.</p>
+<p>swap – swap: x &lt;=&gt; y</p> <h2>SYNOPSIS</h2>
+<h3>Functions</h3><p>subroutine cswap (n, cx, incx, cy, incy) CSWAP subroutine dswap (n, dx, incx, dy, incy) DSWAP subroutine sswap (n, sx, incx, sy, incy) SSWAP subroutine zswap (n, zx, incx, zy, incy) ZSWAP</p> <h2>Function Documentation</h2> <h3>subroutine cswap (integer n, complex, dimension(*) cx, integer incx, complex, dimension(*) cy, integer incy)</h3>
+<p><b>CSWAP</b></p>
+<p><b>Purpose:</b></p> 
+
+<pre>!&gt;
+!&gt;   CSWAP interchanges two vectors.
+!&gt; </pre> <p><b>Parameters</b></p>
+<p><i>N</i></p>
+<pre>!&gt;          N is INTEGER
+!&gt;         number of elements in input vector(s)
+!&gt; </pre>
+<p><i>CX</i></p>
+
+<pre>!&gt;          CX is COMPLEX array, dimension ( 1 + ( N - 1 )*abs( INCX ) )
+!&gt; </pre>
+<p><i>INCX</i></p>
+
+<pre>!&gt;          INCX is INTEGER
+!&gt;         storage spacing between elements of CX
+!&gt; </pre>
+<p><i>CY</i></p>
+
+<pre>!&gt;          CY is COMPLEX array, dimension ( 1 + ( N - 1 )*abs( INCY ) )
+!&gt; </pre>
+<p><i>INCY</i></p>
+
+<pre>!&gt;          INCY is INTEGER
+!&gt;         storage spacing between elements of CY
+!&gt; </pre> <p><b>Author</b></p>
+<p>Univ. of Tennessee</p>
+<p>Univ. of California Berkeley</p>
+
+<p>Univ. of Colorado Denver</p>
+
+<p>NAG Ltd.</p> <p><b>Further Details:</b></p> 
+
+<pre>!&gt;
+!&gt;     jack dongarra, linpack, 3/11/78.
+!&gt;     modified 12/3/93, array(1) declarations changed to array(*)
+!&gt; </pre> <h3>subroutine dswap (integer n, double precision, dimension(*) dx, integer incx, double precision, dimension(*) dy, integer incy)</h3>
+<p><b>DSWAP</b></p>
+<p><b>Purpose:</b></p> 
+
+<pre>!&gt;
+!&gt;    DSWAP interchanges two vectors.
+!&gt;    uses unrolled loops for increments equal to 1.
+!&gt; </pre> <p><b>Parameters</b></p>
+<p><i>N</i></p>
+<pre>!&gt;          N is INTEGER
+!&gt;         number of elements in input vector(s)
+!&gt; </pre>
+<p><i>DX</i></p>
+
+<pre>!&gt;          DX is DOUBLE PRECISION array, dimension ( 1 + ( N - 1 )*abs( INCX ) )
+!&gt; </pre>
+<p><i>INCX</i></p>
+
+<pre>!&gt;          INCX is INTEGER
+!&gt;         storage spacing between elements of DX
+!&gt; </pre>
+<p><i>DY</i></p>
+
+<pre>!&gt;          DY is DOUBLE PRECISION array, dimension ( 1 + ( N - 1 )*abs( INCY ) )
+!&gt; </pre>
+<p><i>INCY</i></p>
+
+<pre>!&gt;          INCY is INTEGER
+!&gt;         storage spacing between elements of DY
+!&gt; </pre> <p><b>Author</b></p>
+<p>Univ. of Tennessee</p>
+<p>Univ. of California Berkeley</p>
+
+<p>Univ. of Colorado Denver</p>
+
+<p>NAG Ltd.</p> <p><b>Further Details:</b></p> 
+
+<pre>!&gt;
+!&gt;     jack dongarra, linpack, 3/11/78.
+!&gt;     modified 12/3/93, array(1) declarations changed to array(*)
+!&gt; </pre> <h3>subroutine sswap (integer n, real, dimension(*) sx, integer incx, real, dimension(*) sy, integer incy)</h3>
+<p><b>SSWAP</b></p>
+<p><b>Purpose:</b></p> 
+
+<pre>!&gt;
+!&gt;    SSWAP interchanges two vectors.
+!&gt;    uses unrolled loops for increments equal to 1.
+!&gt; </pre> <p><b>Parameters</b></p>
+<p><i>N</i></p>
+<pre>!&gt;          N is INTEGER
+!&gt;         number of elements in input vector(s)
+!&gt; </pre>
+<p><i>SX</i></p>
+
+<pre>!&gt;          SX is REAL array, dimension ( 1 + ( N - 1 )*abs( INCX ) )
+!&gt; </pre>
+<p><i>INCX</i></p>
+
+<pre>!&gt;          INCX is INTEGER
+!&gt;         storage spacing between elements of SX
+!&gt; </pre>
+<p><i>SY</i></p>
+
+<pre>!&gt;          SY is REAL array, dimension ( 1 + ( N - 1 )*abs( INCY ) )
+!&gt; </pre>
+<p><i>INCY</i></p>
+
+<pre>!&gt;          INCY is INTEGER
+!&gt;         storage spacing between elements of SY
+!&gt; </pre> <p><b>Author</b></p>
+<p>Univ. of Tennessee</p>
+<p>Univ. of California Berkeley</p>
+
+<p>Univ. of Colorado Denver</p>
+
+<p>NAG Ltd.</p> <p><b>Further Details:</b></p> 
+
+<pre>!&gt;
+!&gt;     jack dongarra, linpack, 3/11/78.
+!&gt;     modified 12/3/93, array(1) declarations changed to array(*)
+!&gt; </pre> <h3>subroutine zswap (integer n, complex*16, dimension(*) zx, integer incx, complex*16, dimension(*) zy, integer incy)</h3>
+<p><b>ZSWAP</b></p>
+<p><b>Purpose:</b></p> 
+
+<pre>!&gt;
+!&gt;    ZSWAP interchanges two vectors.
+!&gt; </pre> <p><b>Parameters</b></p>
+<p><i>N</i></p>
+<pre>!&gt;          N is INTEGER
+!&gt;         number of elements in input vector(s)
+!&gt; </pre>
+<p><i>ZX</i></p>
+
+<pre>!&gt;          ZX is COMPLEX*16 array, dimension ( 1 + ( N - 1 )*abs( INCX ) )
+!&gt; </pre>
+<p><i>INCX</i></p>
+
+<pre>!&gt;          INCX is INTEGER
+!&gt;         storage spacing between elements of ZX
+!&gt; </pre>
+<p><i>ZY</i></p>
+
+<pre>!&gt;          ZY is COMPLEX*16 array, dimension ( 1 + ( N - 1 )*abs( INCY ) )
+!&gt; </pre>
+<p><i>INCY</i></p>
+
+<pre>!&gt;          INCY is INTEGER
+!&gt;         storage spacing between elements of ZY
+!&gt; </pre> <p><b>Author</b></p>
+<p>Univ. of Tennessee</p>
+<p>Univ. of California Berkeley</p>
+
+<p>Univ. of Colorado Denver</p>
+
+<p>NAG Ltd.</p> <p><b>Further Details:</b></p> 
+
+<pre>!&gt;
+!&gt;     jack dongarra, 3/11/78.
+!&gt;     modified 12/3/93, array(1) declarations changed to array(*)
+!&gt; </pre> <h2>Author</h2>
+<p>Generated automatically by Doxygen for LAPACK from the source code.</p>
