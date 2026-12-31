@@ -1,4 +1,4 @@
-# bulk-532.state - 182 changed (182 updated, 0 added, 86272 lines)
+# bulk-532.state - 181 changed (181 updated, 0 added, 86073 lines)
 3:tclxinit
 3:tcmap
 3:tcmdb
@@ -176,7 +176,6 @@
 5:nm-settings-dbus
 5:nm-settings-keyfile
 5:nm-settings-nmcli
-5:pkcs15-profile
 5:quantize
 5:quotagrpadmins
 5:quotatab
