@@ -5,271 +5,294 @@ name: "sslsplit"
 section: "1"
 letter: "s"
 url: "/docs/linux/man/1-sslsplit/"
-description: "sslsplit — transparent SSL/TLS interception"
+description: "sslsplit – transparent SSL/TLS interception"
 ---
 
-<p> sslsplit &#8212; transparent SSL/TLS interception</p>
-<h2>SYNOPSIS</h2>
-<p> <code>sslsplit</code> [<code>-kCKwWOPZdDgGsrReumjplLSFi</code>] <code>-c</code> <i>pem</i> <i>proxyspecs</i> [&#8230;]<br/>
- <code>sslsplit</code> [<code>-kCKwWOPZdDgGsrReumjplLSFi</code>] <code>-c</code> <i>pem</i> <code>-t</code> <i>dir</i> <i>proxyspecs</i> [&#8230;]<br/>
- <code>sslsplit</code> [<code>-OPZwWdDgGsrReumjplLSFi</code>] <code>-t</code> <i>dir</i> <i>proxyspecs</i> [&#8230;]<br/>
- <code>sslsplit -E</code><br/>
- <code>sslsplit -V</code><br/>
- <code>sslsplit -h</code> </p>
-<h2>DESCRIPTION</h2>
-<p> SSLsplit is a tool for man-in-the-middle attacks against SSL/TLS encrypted network connections. It is intended to be useful for network forensics, application security analysis and penetration testing. </p>
-<p> SSLsplit is designed to transparently terminate connections that are redirected to it using a network address translation engine. SSLsplit then terminates SSL/TLS and initiates a new SSL/TLS connection to the original destination address, while logging all data transmitted. Besides NAT based operation, SSLsplit also supports static destinations and using the server name indicated by SNI as upstream destination. SSLsplit is purely a transparent proxy and cannot act as a HTTP or SOCKS proxy configured in a browser. See NAT ENGINES and PROXY SPECIFICATIONS below for specifics on the different modes of operation. </p>
-<p> SSLsplit supports plain TCP, plain SSL, HTTP and HTTPS connections over both IPv4 and IPv6. SSLsplit fully supports Server Name Indication (SNI) and is able to work with RSA, DSA and ECDSA keys and DHE and ECDHE cipher suites. Depending on the version of OpenSSL, SSLsplit supports SSL 3.0, TLS 1.0, TLS 1.1 and TLS 1.2, and optionally SSL 2.0 as well. </p>
-<p> For SSL and HTTPS connections, SSLsplit generates and signs forged X509v3 certificates on-the-fly, mimicking the original server certificate&#8217;s subject DN, subjectAltName extension and other characteristics. SSLsplit has the ability to use existing certificates of which the private key is available, instead of generating forged ones. SSLsplit supports NULL-prefix CN certificates but otherwise does not implement exploits against specific certificate verification vulnerabilities in SSL/TLS stacks. </p>
-<p> SSLsplit implements a number of defences against mechanisms which would normally prevent MitM attacks or make them more difficult. SSLsplit can deny OCSP requests in a generic way. For HTTP and HTTPS connections, SSLsplit removes response headers for HPKP in order to prevent public key pinning, for HSTS to allow the user to accept untrusted certificates, and Alternate Protocols to prevent switching to QUIC/SPDY. HTTP compression, encodings and keep-alive are disabled to make the logs more readable. </p>
-<p> As an experimental feature, SSLsplit supports STARTTLS and similar mechanisms, where a protocol starts on a plain text TCP connection and is later upgraded to SSL/TLS through protocol-specific means, such as the STARTTLS command in SMTP. SSLsplit supports generic upgrading of TCP connections to SSL. </p>
-<p> SSLsplit does not automagically redirect any network traffic. To actually implement an attack, you also need to redirect the traffic to the system running <code>sslsplit</code>. Your options include running <code>sslsplit</code> on a legitimate router, ARP spoofing, ND spoofing, DNS poisoning, deploying a rogue access point (e.g. using hostap mode), physical recabling, malicious VLAN reconfiguration or route injection, /etc/hosts modification and so on.</p>
-<h2>OPTIONS</h2>
-<dl>
-<dt><code>-c </code><i>pemfile</i></dt>
-<dd> Use CA certificate from <i>pemfile</i> to sign certificates forged on-the-fly. If <i>pemfile</i> also contains the matching CA private key, it is also loaded, otherwise it must be provided with <code>-k</code>. If <i>pemfile</i> also contains Diffie-Hellman group parameters, they are also loaded, otherwise they can be provided with <code>-g</code>. If <code>-t</code> is also given, SSLsplit will only forge a certificate if there is no matching certificate in the provided certificate directory.</dd>
-<dt><code>-C </code><i>pemfile</i></dt>
-<dd> Use CA certificates from <i>pemfile</i> as extra certificates in the certificate chain. This is needed if the CA given with <code>-k</code> and <code>-c</code> is a sub-CA, in which case any intermediate CA certificates and the root CA certificate must be included in the certificate chain.</dd>
-<dt><code>-d</code></dt>
-<dd> Detach from TTY and run as a daemon, logging error messages to syslog instead of standard error.</dd>
-<dt><code>-D</code></dt>
-<dd> Run in debug mode, log lots of debugging information to standard error. This also forces foreground mode and cannot be used with <code>-d</code>.</dd>
-<dt><code>-e </code><i>engine</i></dt>
-<dd> Use <i>engine</i> as the default NAT engine for <i>proxyspecs</i> without explicit NAT engine, static destination address or SNI mode. <i>engine</i> can be any of the NAT engines supported by the system, as returned by <code>-E</code>.</dd>
-<dt><code>-E</code></dt>
-<dd> List all supported NAT engines available on the system and exit. See NAT ENGINES for a list of NAT engines currently supported by SSLsplit.</dd>
-<dt><code>-F </code><i>logspec</i></dt>
-<dd> Log connection content to separate log files with the given path specification (see LOG SPECIFICATIONS below). For each connection, a log file will be written, which will contain both directions of data as transmitted. Information about the connection will be contained in the filename only.</dd>
-<dt><code>-g </code><i>pemfile</i></dt>
-<dd> Use Diffie-Hellman group parameters from <i>pemfile</i> for Ephemereal Diffie-Hellman (EDH/DHE) cipher suites. If <code>-g</code> is not given, SSLsplit first tries to load DH parameters from the PEM files given by <code>-K</code>, <code>-k</code> or <code>-c</code>. If no DH parameters are found in the key files, built-in group parameters are automatically used. The <code>-g</code> option is only available if SSLsplit was built against a version of OpenSSL which supports Diffie-Hellman cipher suites.</dd>
-<dt><code>-G </code><i>curve</i></dt>
-<dd> Use the named <i>curve</i> for Ephemereal Elliptic Curve Diffie-Hellman (ECDHE) cipher suites. If <code>-G</code> is not given, a default curve (<code>prime256v1</code>) is used automatically. The <code>-G</code> option is only available if SSLsplit was built against a version of OpenSSL which supports Elliptic Curve Diffie-Hellman cipher suites.</dd>
-<dt><code>-h</code></dt>
-<dd> Display help on usage and exit.</dd>
-<dt><code>-i</code></dt>
-<dd> For each connection, find the local process owning the connection. This makes process information such as pid, owner:group and executable path for connections originating on the same system as SSLsplit available to the connect log and enables the respective <code>-F</code> path specification directives. <code>-i</code> is available on Mac OS X and FreeBSD; support for other platforms has not been implemented yet.</dd>
-<dt><code>-j </code><i>jaildir</i></dt>
-<dd> Change the root directory to <i>jaildir</i> using <a href="/docs/linux/man/2-chroot/">chroot</a>(2) after opening files. Note that this has implications for <code>sni</code> <i>proxyspecs</i>. Depending on your operating system, you will need to copy files such as <code>/etc/resolv.conf</code> to <i>jaildir</i> in order for name resolution to work. Using <code>sni</code> proxyspecs depends on name resolution. Some operating systems require special device nodes such as <code>/dev/null</code> to be present within the jail. Check your system&#8217;s documentation for details.</dd>
-<dt><code>-k </code><i>pemfile</i></dt>
-<dd> Use CA private key from <i>pemfile</i> to sign certificates forged on-the-fly. If <i>pemfile</i> also contains the matching CA certificate, it is also loaded, otherwise it must be provided with <code>-c</code>. If <i>pemfile</i> also contains Diffie-Hellman group parameters, they are also loaded, otherwise they can be provided with <code>-g</code>. If <code>-t</code> is also given, SSLsplit will only forge a certificate if there is no matching certificate in the provided certificate directory.</dd>
-<dt><code>-K </code><i>pemfile</i></dt>
-<dd> Use private key from <i>pemfile</i> for the leaf certificates forged on-the-fly. If <code>-K</code> is not given, SSLsplit will generate a random 1024-bit RSA key.</dd>
-<dt><code>-l </code><i>logfile</i></dt>
-<dd> Log connections to <i>logfile</i> in a single line per connection format, including addresses and ports and some HTTP and SSL information, if available. SIGUSR1 will cause <i>logfile</i> to be re-opened.</dd>
-<dt><code>-L </code><i>logfile</i></dt>
-<dd> Log connection content to <i>logfile</i>. The content log will contain a parsable log format with transmitted data, prepended with headers identifying the connection and the data length of each logged segment. SIGUSR1 will cause <i>logfile</i> to be re-opened.</dd>
-<dt><code>-m</code></dt>
-<dd> When dropping privileges using <code>-u</code>, override the target primary group to be set to <i>group</i>.</dd>
-<dt><code>-O</code></dt>
-<dd> Deny all Online Certificate Status Protocol (OCSP) requests on all <i>proxyspecs</i> and for all OCSP servers with an OCSP response of <code>tryLater</code>, causing OCSP clients to temporarily accept even revoked certificates. HTTP requests are being treated as OCSP requests if the method is <code>GET</code> and the URI contains a syntactically valid OCSPRequest ASN.1 structure parsable by OpenSSL, or if the method is <code>POST</code> and the <code>Content-Type</code> is <code>application/ocsp-request</code>. For this to be effective, SSLsplit must be handling traffic destined to the port used by the OCSP server. In particular, SSLsplit must be configured to receive traffic to all ports used by OCSP servers of targetted certificates within the <i>certdir</i> specified by <code>-t</code>.</dd>
-<dt><code>-p </code><i>pidfile</i></dt>
-<dd> Write the process ID to <i>pidfile</i> and refuse to run if the <i>pidfile</i> is already in use by another process.</dd>
-<dt><code>-P</code></dt>
-<dd> Passthrough SSL/TLS connections which cannot be split instead of dropping them. Connections cannot be split if <code>-c</code> and <code>-k</code> are not given and the site does not match any certificate loaded using <code>-t</code>, or if the connection to the original server gives SSL/TLS errors. Specifically, this happens if the site requests a client certificate. In these situations, passthrough with <code>-P</code> results in uninterrupted service for the clients, while dropping is the more secure alternative if unmonitored connections must be prevented. Passthrough mode currently does not apply to SSL/TLS errors in the connection from the client, since the connection from the client cannot easily be retried. Specifically, <code>-P</code> does not currently work for clients that do not accept forged certificates.</dd>
-<dt><code>-r </code><i>proto</i></dt>
-<dd> Force SSL/TLS protocol version on both client and server side to <i>proto</i> by selecting the respective OpenSSL method constructor instead of the default SSLv23_method() which supports all protocol versions. This is useful when analyzing traffic to a server that only supports a specific version of SSL/TLS and does not implement proper protocol negotiation. Depending on build options and the version of OpenSSL that is used, the following values for <i>proto</i> are accepted: <code>ssl2</code>, <code>ssl3</code>, <code>tls10</code>, <code>tls11</code> and <code>tls12</code>. Note that SSL 2.0 support is not built in by default because some servers don&#8217;t handle SSL 2.0 Client Hello messages gracefully.</dd>
-<dt><code>-R </code><i>proto</i></dt>
-<dd> Disable the SSL/TLS protocol version <i>proto</i> on both client and server side by disabling the respective protocols in OpenSSL. To disable multiple protocol versions, <code>-R</code> can be given multiple times. If <i>-r</i> is also given, there will be no effect in disabling other protocol versions. Disabling protocol versions is useful when analyzing traffic to a server that does not handle some protocol versions well, or to test behaviour with different protocol versions. Depending on build options and the version of OpenSSL that is used, the following values for <i>proto</i> are accepted: <code>ssl2</code>, <code>ssl3</code>, <code>tls10</code>, <code>tls11</code> and <code>tls12</code>. Note that SSL 2.0 support is not built in by default because some servers don&#8217;t handle SSL 2.0 Client Hello messages gracefully.</dd>
-<dt><code>-s </code><i>ciphers</i></dt>
-<dd> Use OpenSSL <i>ciphers</i> specification for both server and client SSL/TLS connections. If <code>-s</code> is not given, a cipher list of <code>ALL:-aNULL</code> is used. Normally, SSL/TLS implementations choose the most secure cipher suites, not the fastest ones. By specifying an appropriate OpenSSL cipher list, the set of cipher suites can be limited to fast algorithms, or <code>eNULL</code> cipher suites can be added. Note that for connections to be successful, the SSLsplit cipher suites must include at least one cipher suite supported by both the client and the server of each connection. See ciphers(1) for details on how to construct OpenSSL cipher lists.</dd>
-<dt><code>-S </code><i>logdir</i></dt>
-<dd> Log connection content to separate log files under <i>logdir</i>. For each connection, a log file will be written, which will contain both directions of data as transmitted. Information about the connection will be contained in the filename only.</dd>
-<dt><code>-t </code><i>certdir</i></dt>
-<dd> Use private key, certificate and certificate chain from PEM files in <i>certdir</i> for connections to hostnames matching the respective certificates, instead of using certificates forged on-the-fly. A single PEM file must contain a single private key, a single certificate and optionally intermediate and root CA certificates to use as certificate chain. When using <code>-t</code>, SSLsplit will first attempt to use a matching certificate loaded from <i>certdir</i>. If <code>-c</code> and <code>-k</code> are also given, certificates will be forged on-the-fly for sites matching none of the common names in the certificates loaded from <i>certdir</i>. Otherwise, connections matching no certificate will be dropped, or if <code>-P</code> is given, passed through without splitting SSL/TLS.</dd>
-<dt><code>-u</code></dt>
-<dd> Drop privileges after opening sockets and files by setting the real, effective and stored user IDs to <i>user</i> and loading the appropriate primary and ancillary groups. If <code>-u</code> is not given, SSLsplit will drop privileges to the stored UID if EUID != UID (setuid bit scenario), or to <code>nobody</code> if running with full <code>root</code> privileges (EUID == UID == 0). Due to an Apple bug, <code>-u</code> cannot be used with <code>pf</code> proxyspecs on Mac OS X.</dd>
-<dt><code>-V</code></dt>
-<dd> Display version and compiled features information and exit.</dd>
-<dt><code>-w </code><i>gendir</i></dt>
-<dd> Write generated keys and certificates to individual files in <i>gendir</i>. For keys, the key identifier is used as filename, which consists of the SHA-1 hash of the ASN.1 bit string of the public key, as referenced by the subjectKeyIdentifier extension in certificates. For certificates, the SHA-1 fingerprints of the original and the used (forged) certificate are combined to form the filename. Note that only newly generated certificates are written to disk.</dd>
-<dt><code>-W </code><i>gendir</i></dt>
-<dd> Same as <code>-w</code>, but also write original certificates and certificates not newly generated, such as those loaded from <code>-t</code>.</dd>
-<dt><code>-Z</code></dt>
-<dd> Disable SSL/TLS compression on all connections. This is useful if your limiting factor is CPU, not network bandwidth. The <code>-Z</code> option is only available if SSLsplit was built against a version of OpenSSL which supports disabling compression.</dd></dl>
-<h2>PROXY SPECIFICATIONS</h2>
-<p> Proxy specifications (<i>proxyspecs</i>) consist of the connection type, listen address and static forward address or address resolution mechanism (NAT engine, SNI DNS lookup): </p>
-<p> <code>https</code> <i>listenaddr port</i> [<i>nat-engine</i>|<i>fwdaddr port</i>|<code>sni</code> <i>port</i>]<br/>
- <code>ssl</code> <i>listenaddr port</i> [<i>nat-engine</i>|<i>fwdaddr port</i>|<code>sni</code> <i>port</i>]<br/>
- <code>http</code> <i>listenaddr port</i> [<i>nat-engine</i>|<i>fwdaddr port</i>]<br/>
- <code>tcp</code> <i>listenaddr port</i> [<i>nat-engine</i>|<i>fwdaddr port</i>]<br/>
- <code>autossl</code> <i>listenaddr port</i> [<i>nat-engine</i>|<i>fwdaddr port</i>]</p>
-<dl>
-<dt><code>https</code></dt>
-<dd> SSL/TLS interception with HTTP protocol decoding, including the removal of HPKP, HSTS and Alternate Protocol response headers.</dd>
-<dt><code>ssl</code></dt>
-<dd> SSL/TLS interception without any lower level protocol decoding; decrypted connection content is treated as opaque stream of bytes and not modified.</dd>
-<dt><code>http</code></dt>
-<dd> Plain TCP connection without SSL/TLS, with HTTP protocol decoding, including the removal of HPKP, HSTS and Alternate Protocol response headers.</dd>
-<dt><code>tcp</code></dt>
-<dd> Plain TCP connection without SSL/TLS and without any lower level protocol decoding; decrypted connection content is treated as opaque stream of bytes and not modified.</dd>
-<dt><code>autossl</code></dt>
-<dd> Plain TCP connection until a Client Hello SSL/TLS message appears in the byte stream, then automatic upgrade to SSL/TLS interception. This is generic, protocol-independent STARTTLS support, that may erroneously trigger on byte sequences that look like Client Hello messages even though there was no actual STARTTLS command issued. This is an experimental feature and may in its current state miss some Client Hello messages depending on circumstances. YMMV. Testing and patches highly welcome.</dd>
-<dt><i>listenaddr port</i></dt>
-<dd> IPv4 or IPv6 address and port or service name to listen on. This is the address and port where the NAT engine should redirect connections to.</dd>
-<dt><i>nat-engine</i></dt>
-<dd> NAT engine to query for determining the original destination address and port of transparently redirected connections. If no engine is given, the default engine is used, unless overridden with <code>-e</code>. When using a NAT engine, <code>sslsplit</code> needs to run on the same system as the NAT rules redirecting the traffic to <code>sslsplit</code>. See NAT ENGINES for a list of supported NAT engines.</dd>
-<dt><i>fwdaddr port</i></dt>
-<dd> Static destination address, IPv4 or IPv6, with port or service name. When this is used, connections are forwarded to the given server address and port. If <i>fwdaddr</i> is a hostname, it will be resolved to an IP address.</dd>
-<dt><code>sni</code> <i>port</i></dt>
-<dd> Use the Server Name Indication (SNI) hostname sent by the client in the Client Hello SSL/TLS message to determine the IP address of the server to connect to. This only works for <code>ssl</code> and <code>https</code> <i>proxyspecs</i> and needs a port or service name as an argument. Because this requires DNS lookups, it is preferrable to use NAT engine lookups (see above), except when that is not possible, such as when there is no supported NAT engine or when running <code>sslsplit</code> on a different system than the NAT rules redirecting the actual connections. Note that when using <code>-j</code> with <code>sni</code>, you may need to prepare <i>jaildir</i> to make name resolution work from within the chroot directory.</dd></dl>
-<h2>SIGNALS</h2>
-<p> A running <code>sslsplit</code> accepts SIGINT and SIGQUIT for a clean shutdown and SIGUSR1 to re-open the long-living log files (<code>-l</code> and <code>-L</code>). Per-connection log files (<code>-S</code> and <code>-F</code>) are not re-opened because their filename is specific to the connection.</p>
-<h2>LOG SPECIFICATIONS</h2>
-<p> Log specifications are composed of zero or more printf-style directives; ordinary characters are included directly in the output path. SSLsplit current supports the following directives:</p>
-<dl>
-<dt><i>%T</i></dt>
-<dd> The initial connection time as an ISO 8601 UTC timestamp.</dd>
-<dt><i>%d</i></dt>
-<dd> The destination host and port, separated by a comma, IPv6 addresses using underscore instead of colon.</dd>
-<dt><i>%D</i></dt>
-<dd> The destination host, IPv6 addresses using underscore instead of colon.</dd>
-<dt><i>%p</i></dt>
-<dd> The destination port.</dd>
-<dt><i>%s</i></dt>
-<dd> The source host and port, separated by a comma, IPv6 addresses using underscore instead of colon.</dd>
-<dt><i>%S</i></dt>
-<dd> The source host, IPv6 addresses using underscore instead of colon.</dd>
-<dt><i>%q</i></dt>
-<dd> The source port.</dd>
-<dt><i>%x</i></dt>
-<dd> The name of the local process. Requires <code>-i</code> to be used. If process information is unavailable, this directive will be omitted from the output path.</dd>
-<dt><i>%X</i></dt>
-<dd> The full path of the local process. Requires <code>-i</code> to be used. If process information is unavailable, this directive will be omitted from the output path.</dd>
-<dt><i>%u</i></dt>
-<dd> The username or numeric uid of the local process. Requires <code>-i</code> to be used. If process information is unavailable, this directive will be omitted from the output path.</dd>
-<dt><i>%g</i></dt>
-<dd> The group name or numeric gid of the local process. Requires <code>-i</code> to be used. If process information is unavailable, this directive will be omitted from the output path.</dd>
-<dt><i>%%</i></dt>
-<dd> A literal &#8216;%&#8217; character.</dd></dl>
-<h2>NAT ENGINES</h2>
-<p> SSLsplit currently supports the following NAT engines:</p>
-<dl>
-<dt><code>pf</code></dt>
-<dd> OpenBSD packet filter (pf) <code>rdr</code>/<code>rdr-to</code> NAT redirects, also available on FreeBSD, NetBSD and Mac OS X. Fully supported, including IPv6. Note that SSLsplit needs permission to open <code>/dev/pf</code> for reading, which by default means that it needs to run under <code>root</code> privileges. Assuming inbound interface <code>em0</code>, first in old (FreeBSD, Mac OS X), then in new (OpenBSD 4.7+) syntax:</dd></dl>
-<dl>
-<dd>
-<pre><code>
-rdr pass on em0 proto tcp from 2001 : db8:: / 64 to any port 80-&gt;::1 port 10080 rdr pass on em0 proto tcp from 2001 : db8:: / 64 to any port 443-&gt;::1 port 10443 rdr pass on em0 proto tcp from 192.0.2.0 / 24 to any port 80-&gt;127.0.0.1 port 10080 rdr pass on em0 proto tcp from 192.0.2.0 / 24 to any port 443-&gt;127.0.0.1 port 10443
-</code></pre>
-</dd></dl>
-<dl>
-<dd>
-<pre>
-<code>pass in quick on em0 proto tcp from 2001:db8::/64 to any \
-         port  80 rdr-to       ::1 port 10080</code>
-<code>pass in quick on em0 proto tcp from 2001:db8::/64 to any \
-         port 443 rdr-to       ::1 port 10443</code>
-<code>pass in quick on em0 proto tcp from  192.0.2.0/24 to any \
-         port  80 rdr-to 127.0.0.1 port 10080</code>
-<code>pass in quick on em0 proto tcp from  192.0.2.0/24 to any \
-         port 443 rdr-to 127.0.0.1 port 10443</code>
-</pre>
-</dd></dl>
-<dl>
-<dt><code>ipfw</code></dt>
-<dd> FreeBSD IP firewall (IPFW) divert sockets, also available on Mac OS X. Available on FreeBSD and OpenBSD using pf <code>divert-to</code>. Fully supported on FreeBSD and OpenBSD, including IPv6. Only supports IPv4 on Mac OS X due to the ancient version of IPFW included. First in IPFW, then in pf <code>divert-to</code> syntax:</dd></dl>
-<dl>
-<dd>
-<pre>
-<code>ipfw add fwd       ::1,10080 tcp from 2001:db8::/64 to any  80</code>
-<code>ipfw add fwd       ::1,10443 tcp from 2001:db8::/64 to any 443</code>
-<code>ipfw add fwd 127.0.0.1,10080 tcp from 192.0.2.0/24  to any  80</code>
-<code>ipfw add fwd 127.0.0.1,10443 tcp from 192.0.2.0/24  to any 443</code>
-</pre>
-</dd></dl>
-<dl>
-<dd>
-<pre>
-<code>pass in quick on em0 proto tcp from 2001:db8::/64 to any \
-         port  80 divert-to       ::1 port 10080</code>
-<code>pass in quick on em0 proto tcp from 2001:db8::/64 to any \
-         port 443 divert-to       ::1 port 10443</code>
-<code>pass in quick on em0 proto tcp from  192.0.2.0/24 to any \
-         port  80 divert-to 127.0.0.1 port 10080</code>
-<code>pass in quick on em0 proto tcp from  192.0.2.0/24 to any \
-         port 443 divert-to 127.0.0.1 port 10443</code>
-</pre>
-</dd></dl>
-<dl>
-<dt><code>ipfilter</code></dt>
-<dd> IPFilter (ipfilter, ipf), available on many systems, including FreeBSD, NetBSD, Linux and Solaris. Note that SSLsplit needs permission to open <code>/dev/ipnat</code> for reading, which by default means that it needs to run under <code>root</code> privileges. Only supports IPv4 due to limitations in the SIOCGNATL <a href="/docs/linux/man/2-ioctl/">ioctl</a>(2) interface. Assuming inbound interface <code>bge0</code>:</dd></dl>
-<dl>
-<dd>
-<pre>
-<code>rdr bge0 0.0.0.0/0 port  80 -&gt; 127.0.0.1 port 10080</code>
-<code>rdr bge0 0.0.0.0/0 port 443 -&gt; 127.0.0.1 port 10443</code>
-</pre>
-</dd></dl>
-<dl>
-<dt><code>netfilter</code></dt>
-<dd> Linux netfilter using the iptables REDIRECT target. Only supports IPv4 due to limitations in the SO_ORIGINAL_DST <a href="/docs/linux/man/2-getsockopt/">getsockopt</a>(2) interface.</dd></dl>
-<dl>
-<dd>
-iptables &#8211; t nat &#8211; A PREROUTING &#8211; s 192.0.2.0 / 24 &#8211; p tcp&#8211; dport 80 &#8211; j REDIRECT&#8211; to &#8211; ports 10080 iptables &#8211; t nat &#8211; A PREROUTING &#8211; s 192.0.2.0 / 24 &#8211; p tcp&#8211; dport 443 &#8211; j REDIRECT&#8211; to &#8211; ports 10443</dd>
-<p> Note that SSLsplit is only able to accept incoming connections if it binds to the correct IP address (e.g. 192.0.2.1) or on all interfaces (0.0.0.0). REDIRECT uses the local interface address of the incoming interface as target IP address, or 127.0.0.1 for locally generated packets.</dl>
-<dl>
-<dt><code>tproxy</code></dt>
-<dd> Linux netfilter using the iptables TPROXY target together with routing table magic to allow non-local traffic to originate on local sockets. Fully supported, including IPv6.</dd></dl>
-<dl>
-<dd>
-ip &#8211; f inet6 rule add fwmark 1 lookup 100 ip &#8211; f inet6 route add local default dev lo table 100 ip6tables &#8211; t mangle &#8211; N DIVERT ip6tables &#8211; t mangle &#8211; A DIVERT &#8211; j MARK&#8211; set &#8211; mark 1 ip6tables &#8211; t mangle &#8211; A DIVERT &#8211; j ACCEPT ip6tables &#8211; t mangle &#8211; A PREROUTING &#8211; p tcp &#8211; m socket &#8211; j DIVERT ip6tables &#8211; t mangle &#8211; A PREROUTING &#8211; s 2001 : db8:: / 64 &#8211; p tcp&#8211; dport 80 &#8211; j TPROXY&#8211; tproxy &#8211; mark 0x1 / 0x1 --on &#8211; port 10080 ip6tables &#8211; t mangle &#8211; A PREROUTING &#8211; s 2001 : db8:: / 64 &#8211; p tcp&#8211; dport 443 &#8211; j TPROXY&#8211; tproxy &#8211; mark 0x1 / 0x1 --on &#8211; port 10443 ip &#8211; f inet rule add fwmark 1 lookup 100 ip &#8211; f inet route add local default dev lo table 100 iptables &#8211; t mangle &#8211; N DIVERT iptables &#8211; t mangle &#8211; A DIVERT &#8211; j MARK&#8211; set &#8211; mark 1 iptables &#8211; t mangle &#8211; A DIVERT &#8211; j ACCEPT iptables &#8211; t mangle &#8211; A PREROUTING &#8211; p tcp &#8211; m socket &#8211; j DIVERT iptables &#8211; t mangle &#8211; A PREROUTING &#8211; s 192.0.2.0 / 24 &#8211; p tcp&#8211; dport 80 &#8211; j TPROXY&#8211; tproxy &#8211; mark 0x1 / 0x1 --on &#8211; port 10080 iptables &#8211; t mangle &#8211; A PREROUTING &#8211; s 192.0.2.0 / 24 &#8211; p tcp&#8211; dport 443 &#8211; j TPROXY&#8211; tproxy &#8211; mark 0x1 / 0x1 --on &#8211; port 10443</dd>
-<p> Note that return path filtering (rp_filter) also needs to be disabled on interfaces which handle TPROXY redirected traffic.</dl>
-<h2>EXAMPLES</h2>
-<p> Matching the above NAT engine configuration samples, intercept HTTP and HTTPS over IPv4 and IPv6 using forged certificates with CA private key <code>ca.key</code> and certificate <code>ca.crt</code>, logging connections to <code>connect.log</code> and connection data into separate files under <code>/tmp</code> (add <code>-e</code> <i>nat-engine</i> to select the appropriate engine if multiple engines are available on your system): </p>
-<pre>
-<code>sslsplit -k ca.key -c ca.crt -l connect.log -L /tmp \
-         https ::1 10443  https 127.0.0.1 10443 \
-         http  ::1 10080  http  127.0.0.1 10080</code>
-</pre>
-<p> If the Linux netfilter engine is used with the iptables REDIRECT target, it is important to listen to the correct IP address (e.g. 192.0.2.1) or on all interfaces (0.0.0.0), otherwise SSLsplit is not able to accept incoming connections. </p>
-<p> Intercepting IMAP/IMAPS using the same settings: </p>
-<pre>
-<code>sslsplit -k ca.key -c ca.crt -l connect.log -L /tmp \
-         ssl ::1 10993  ssl 127.0.0.1 10993 \
-         tcp ::1 10143  tcp 127.0.0.1 10143</code>
-</pre>
-<p> A more targetted setup, HTTPS only, using certificate/chain/key files from <code>/path/to/cert.d</code> and statically redirecting to <code><a rel="nofollow" href="http://www.example.org">www.example.org</a></code> instead of querying a NAT engine: </p>
-<pre>
-<code>sslsplit -t /path/to/cert.d -l connect.log -L /tmp \
-         https ::1       10443 <a rel="nofollow" href="http://www.example.org">www.example.org</a> 443 \
-         https 127.0.0.1 10443 <a rel="nofollow" href="http://www.example.org">www.example.org</a> 443</code>
-</pre>
-<p> The original example, but using SSL options optimized for speed by disabling compression and selecting only fast cipher cipher suites and using a precomputed private key <code>leaf.key</code> for the forged certificates. Most significant speed increase is gained by choosing fast algorithms and small keysizes for the CA and leaf private keys. Check <code>openssl speed</code> for algorithm performance on your system. Note that clients may not support all algorithms and key sizes. Also, some clients warn their users about cipher suites they consider weak. </p>
-<pre>
-<code>sslsplit -Z -s NULL:RC4:AES128:-DHE -K leaf.key \
-         -k ca.key -c ca.crt -l connect.log -L /tmp \
-         https ::1 10443  https 127.0.0.1 10443 \
-         http  ::1 10080  http  127.0.0.1 10080</code>
-</pre>
-<p> The original example, but running as a daemon under user <code>sslsplit</code> and writing a PID file: </p>
-<pre>
-<code>sslsplit -d -p /var/run/sslsplit.pid -u sslsplit \
-         -k ca.key -c ca.crt -l connect.log -L /tmp \
-         https ::1 10443  https 127.0.0.1 10443 \
-         http  ::1 10080  http  127.0.0.1 10080</code>
-</pre>
-<p> To generate a CA private key <code>ca.key</code> and certificate <code>ca.crt</code> using OpenSSL: </p>
-<pre><code>
-cat &gt; x509v3ca.cnf &lt;&lt; 'EOF'
-              [req] distinguished_name = reqdn
-    [reqdn]
-    [v3_ca] basicConstraints = CA : TRUE
-                                        subjectKeyIdentifier = hash
-                                            authorityKeyIdentifier = keyid : always,
-                    issuer : always
-                                 EOF
-                                     openssl genrsa -
-                             out ca.key 2048 openssl req - new - nodes - x509 - sha256 - out ca.crt - key ca.key - config x509v3ca.cnf - extensions v3_ca - subj '/O=SSLsplit Root CA/CN=SSLsplit Root CA/' - set_serial 0 - days 3650
-</code></pre>
-<h2>NOTES</h2>
-<p> SSLsplit is able to handle a relatively high number of listeners and connections due to a multithreaded, event based architecture based on libevent, taking advantage of platform specific select() replacements such as kqueue. The main thread handles the listeners and signalling, while a number of worker threads equal to twice the number of CPU cores is used for handling the actual connections in separate event bases, including the CPU-intensive SSL/TLS handling. </p>
-<p> Care has been taken to choose well-performing data structures for caching certificates and SSL sessions. Logging is implemented in separate disk writer threads to ensure that socket event handling threads don&#8217;t have to block on disk I/O. DNS lookups are performed asynchroniously. SSLsplit uses SSL session caching on both ends to minimize the amount of full SSL handshakes, but even then, the limiting factor in handling SSL connections are the actual bignum computations.</p>
-<h2>SEE ALSO</h2>
-<p> openssl(1), ciphers(1), speed(1), pf(4), ipfw(8), <a href="/docs/linux/man/8-iptables/">iptables</a>(8), <a href="/docs/linux/man/8-ip6tables/">ip6tables</a>(8), <a href="/docs/linux/man/8-ip/">ip</a>(8), <a href="/docs/linux/man/8-hostapd/">hostapd</a>(8), <a href="/docs/linux/man/8-arpspoof/">arpspoof</a>(8), parasite6(8), yersinia(8), <i><a rel="nofollow" href="https://www.roe.ch/SSLsplit">https://www.roe.ch/SSLsplit</a></i></p>
-<h2>AUTHORS</h2>
-<p> SSLsplit was written by Daniel Roethlisberger &lt;daniel [at] roe.ch&gt;. </p>
-<p> The following individuals have contributed code or documentation, in chronological order of their first contribution: Steve Wills, Landon Fuller, Wayne Jensen, Rory McNamara, Alexander Neumann, Adam Jacob Muller and Richard Poole.</p>
-<h2>BUGS</h2>
-<p> Use Github for submission of bug reports or patches: </p>
-<dl>
-<dd> <i><a rel="nofollow" href="https://github.com/droe/sslsplit">https://github.com/droe/sslsplit</a></i></dd></dl>
+<p>sslsplit -- transparent SSL/TLS interception</p> <h2>SYNOPSIS</h2>
+<pre><code>sslsplit [-kCKqwWOPZdDgGsrRxeumjplLSFXYyTIMiab] -c pem proxyspecs [...]
+sslsplit [-kCKqwWOPZdDgGsrRxeumjplLSFXYyTIMiab] -c pem -t dir proxyspecs [...]
+sslsplit [-OPZwWdDgGsrRxeumjplLSFXYyTIMiab] -t dir proxyspecs [...]
+sslsplit [-kCKwWOPZdDgGsrRxeumjplLSFXYyTIMi] -f conffile
+sslsplit -E
+sslsplit -V
+sslsplit -h</code></pre><h2>DESCRIPTION</h2>
+<p>SSLsplit is a tool for man-in-the-middle attacks against SSL/TLS encrypted network connections. It is intended to be useful for network forensics, application security analysis and penetration testing.</p>
+<p>SSLsplit is designed to transparently terminate connections that are redirected to it using a network address translation engine. SSLsplit then terminates SSL/TLS and initiates a new SSL/TLS connection to the original destination address, while logging all data transmitted. Besides NAT based operation, SSLsplit also supports static destinations and using the server name indicated by SNI as upstream destination. SSLsplit is purely a transparent proxy and cannot act as a HTTP or SOCKS proxy configured in a browser. See NAT ENGINES and PROXY SPECIFICATIONS below for specifics on the different modes of operation.</p>
+<p>SSLsplit supports plain TCP, plain SSL, HTTP and HTTPS connections over both IPv4 and IPv6. It also has the ability to dynamically upgrade plain TCP to SSL in order to generically support SMTP STARTTLS and similar upgrade mechanisms. SSLsplit fully supports Server Name Indication (SNI) and is able to work with RSA, DSA and ECDSA keys and DHE and ECDHE cipher suites. Depending on the version of OpenSSL, SSLsplit supports SSL 3.0, TLS 1.0, TLS 1.1 and TLS 1.2, and optionally SSL 2.0 as well.</p>
+<p>For SSL and HTTPS connections, SSLsplit generates and signs forged X509v3 certificates on-the-fly, mimicking the original server certificate's subject DN, subjectAltName extension and other characteristics. SSLsplit has the ability to use existing certificates of which the private key is available, instead of generating forged ones. SSLsplit supports NULL-prefix CN certificates but otherwise does not implement exploits against specific certificate verification vulnerabilities in SSL/TLS stacks.</p>
+<p>SSLsplit implements a number of defences against mechanisms which would normally prevent MitM attacks or make them more difficult. SSLsplit can deny OCSP requests in a generic way. For HTTP and HTTPS connections, SSLsplit mangles headers to prevent server-instructed public key pinning (HPKP), avoid strict transport security restrictions (HSTS), avoid Certificate Transparency enforcement (Expect-CT) and prevent switching to QUIC/SPDY, HTTP/2 or WebSockets (Upgrade, Alternate Protocols). HTTP compression, encodings and keep-alive are disabled to make the logs more readable.</p>
+<p>Logging options include traditional SSLsplit connect and content log files as well as PCAP files and mirroring decrypted traffic to a network interface. Additionally, certificates, master secrets and local process information can be logged.</p>
+<p>In order to maximize the chances that a connection can be successfully split, SSLsplit does not verify upstream server certificates by default. Instead, all certificates including self-signed are accepted and if the expected hostname signalled in SNI is missing from the server certificate, it will be added to dynamically forged certificates.</p>
+<p>SSLsplit does not automagically redirect any network traffic. To actually implement an attack, you also need to redirect the traffic to the system running <b>sslsplit</b>. Your options include running <b>sslsplit</b> on a legitimate router, ARP spoofing, ND spoofing, DNS poisoning, deploying a rogue access point (e.g. using hostap mode), physical recabling, malicious VLAN reconfiguration or route injection, /etc/hosts modification and so on.</p> <h2>OPTIONS</h2>
+<dl> 
+<dt><b>-a <i>pemfile</i></b></dt> 
+<dd>Use client certificate from <i>pemfile</i> when destination server requests a client certificate. <b>-A <i>pemfile</i></b> Use private key, certificate and certificate chain from PEM file <i>pemfile</i> as leaf certificate instead of generating a leaf certificate on the fly. The PEM file must contain a single private key, a single certificate and optionally intermediate and root CA certificates to use as certificate chain. When using <b>-t</b>, SSLsplit will first attempt to use a matching certificate loaded from <i>certdir</i>. If <b>-t</b> is also used and a connection matches any certificate in the directory specified with the <b>-t</b> option, that matching certificate is used instead, taking precedence over the certificate specified with <b>-A</b>.</dd> 
+<dt><b>-b <i>pemfile</i></b></dt> 
+<dd>Use client private key from <i>pemfile</i> when destination server requests a client certificate.</dd> 
+<dt><b>-c <i>pemfile</i></b></dt> 
+<dd>Use CA certificate from <i>pemfile</i> to sign certificates forged on-the-fly. If <i>pemfile</i> also contains the matching CA private key, it is also loaded, otherwise it must be provided with <b>-k</b>. If <i>pemfile</i> also contains Diffie-Hellman group parameters, they are also loaded, otherwise they can be provided with <b>-g</b>. If <b>-t</b> is also given, SSLsplit will only forge a certificate if there is no matching certificate in the provided certificate directory.</dd> 
+<dt><b>-C <i>pemfile</i></b></dt> 
+<dd>Use CA certificates from <i>pemfile</i> as extra certificates in the certificate chain. This is needed if the CA given with <b>-k</b> and <b>-c</b> is a sub-CA, in which case any intermediate CA certificates and the root CA certificate must be included in the certificate chain.</dd> 
+<dt><b>-d</b></dt> 
+<dd>Detach from TTY and run as a daemon, logging error messages to syslog instead of standard error.</dd> 
+<dt><b>-D</b></dt> 
+<dd>Run in debug mode, log lots of debugging information to standard error. This also forces foreground mode and cannot be used with <b>-d</b>.</dd> 
+<dt><b>-e <i>engine</i></b></dt> 
+<dd>Use <i>engine</i> as the default NAT engine for <i>proxyspecs</i> without explicit NAT engine, static destination address or SNI mode. <i>engine</i> can be any of the NAT engines supported by the system, as returned by <b>-E</b>.</dd> 
+<dt><b>-E</b></dt> 
+<dd>List all supported NAT engines available on the system and exit. See NAT ENGINES for a list of NAT engines currently supported by SSLsplit.</dd> 
+<dt><b>-f <i>conffile</i></b></dt> 
+<dd>Read configuration from <i>conffile</i>.</dd> 
+<dt><b>-F <i>logspec</i></b></dt> 
+<dd>Log connection content to separate log files with the given path specification (see LOG SPECIFICATIONS below). For each connection, a log file will be written, which will contain both directions of data as transmitted. Information about the connection will be contained in the filename only. Only one of <b>-F</b>, <b>-L</b> and <b>-S</b> may be used (last one wins).</dd> 
+<dt><b>-g <i>pemfile</i></b></dt> 
+<dd>Use Diffie-Hellman group parameters from <i>pemfile</i> for Ephemereal Diffie-Hellman (EDH/DHE) cipher suites. If <b>-g</b> is not given, SSLsplit first tries to load DH parameters from the PEM files given by <b>-K</b>, <b>-k</b> or <b>-c</b>. If no DH parameters are found in the key files, built-in group parameters are automatically used. The <b>-g</b> option is only available if SSLsplit was built against a version of OpenSSL which supports Diffie-Hellman cipher suites.</dd> 
+<dt><b>-G <i>curve</i></b></dt> 
+<dd>Use the named <i>curve</i> for Ephemereal Elliptic Curve Diffie-Hellman (ECDHE) cipher suites. If <b>-G</b> is not given, a default curve (<b>prime256v1</b>) is used automatically. The <b>-G</b> option is only available if SSLsplit was built against a version of OpenSSL which supports Elliptic Curve Diffie-Hellman cipher suites.</dd> 
+<dt><b>-h</b></dt> 
+<dd>Display help on usage and exit.</dd> 
+<dt><b>-i</b></dt> 
+<dd>For each connection, find the local process owning the connection. This makes process information such as pid, owner:group and executable path for connections originating on the same system as SSLsplit available to the connect log and enables the respective <b>-F</b> path specification directives. <b>-i</b> is available on Mac OS X and FreeBSD; support for other platforms has not been implemented yet.</dd> 
+<dt><b>-I <i>if</i></b></dt> 
+<dd>Mirror connection content as emulated packets to interface <i>if</i> with destination address given by <b>-T</b>. This option is not available if SSLsplit was built without mirroring support.</dd> 
+<dt><b>-j <i>jaildir</i></b></dt> 
+<dd>Change the root directory to <i>jaildir</i> using <a href="/docs/linux/man/2-chroot/">chroot</a>(2) after opening files. Note that this has implications for <b>sni</b> <i>proxyspecs</i>. Depending on your operating system, you will need to copy files such as <b>/etc/resolv.conf</b> to <i>jaildir</i> in order for name resolution to work. Using <b>sni</b> proxyspecs depends on name resolution. Some operating systems require special device nodes such as <b>/dev/null</b> to be present within the jail. Check your system's documentation for details.</dd> 
+<dt><b>-k <i>pemfile</i></b></dt> 
+<dd>Use CA private key from <i>pemfile</i> to sign certificates forged on-the-fly. If <i>pemfile</i> also contains the matching CA certificate, it is also loaded, otherwise it must be provided with <b>-c</b>. If <i>pemfile</i> also contains Diffie-Hellman group parameters, they are also loaded, otherwise they can be provided with <b>-g</b>. If <b>-t</b> is also given, SSLsplit will only forge a certificate if there is no matching certificate in the provided certificate directory.</dd> 
+<dt><b>-K <i>pemfile</i></b></dt> 
+<dd>Use private key from <i>pemfile</i> for the leaf certificates forged on-the-fly. If <b>-K</b> is not given, SSLsplit will generate a random 2048 bit RSA key.</dd> 
+<dt><b>-l <i>logfile</i></b></dt> 
+<dd>Log connections to <i>logfile</i> in a single line per connection format, including addresses and ports and some HTTP and SSL information, if available. SIGUSR1 will cause <i>logfile</i> to be re-opened.</dd> 
+<dt><b>-L <i>logfile</i></b></dt> 
+<dd>Log connection content to <i>logfile</i>. The content log will contain a parsable log format with transmitted data, prepended with headers identifying the connection and the data length of each logged segment. SIGUSR1 will cause <i>logfile</i> to be re-opened. Only one of <b>-F</b>, <b>-L</b> and <b>-S</b> may be used (last one wins).</dd> 
+<dt><b>-m</b></dt> 
+<dd>When dropping privileges using <b>-u</b>, override the target primary group to be set to <i>group</i>.</dd> 
+<dt><b>-M <i>logfile</i></b></dt> 
+<dd>Log master keys to <i>logfile</i> in SSLKEYLOGFILE format as defined by Mozilla. Logging master keys in this format allows for decryption of SSL/TLS traffic using Wireshark. Note that unlike browsers implementing this feature, setting the SSLKEYLOGFILE environment variable has no effect on SSLsplit. SIGUSR1 will cause <i>logfile</i> to be re-opened.</dd> 
+<dt><b>-O</b></dt> 
+<dd>Deny all Online Certificate Status Protocol (OCSP) requests on all <i>proxyspecs</i> and for all OCSP servers with an OCSP response of <b>tryLater</b>, causing OCSP clients to temporarily accept even revoked certificates. HTTP requests are being treated as OCSP requests if the method is <b>GET</b> and the URI contains a syntactically valid OCSPRequest ASN.1 structure parsable by OpenSSL, or if the method is <b>POST</b> and the <b>Content-Type</b> is <b>application/ocsp-request</b>. For this to be effective, SSLsplit must be handling traffic destined to the port used by the OCSP server. In particular, SSLsplit must be configured to receive traffic to all ports used by OCSP servers of targeted certificates within the <i>certdir</i> specified by <b>-t</b>.</dd> 
+<dt><b>-p <i>pidfile</i></b></dt> 
+<dd>Write the process ID to <i>pidfile</i> and refuse to run if the <i>pidfile</i> is already in use by another process.</dd> 
+<dt><b>-P</b></dt> 
+<dd>Passthrough SSL/TLS connections which cannot be split instead of dropping them. Connections cannot be split if <b>-c</b> and <b>-k</b> are not given and the site does not match any certificate loaded using <b>-t</b>, or if the connection to the original server gives SSL/TLS errors. Specifically, this happens if the site requests a client certificate. In these situations, passthrough with <b>-P</b> results in uninterrupted service for the clients, while dropping is the more secure alternative if unmonitored connections must be prevented. Passthrough mode currently does not apply to SSL/TLS errors in the connection from the client, since the connection from the client cannot easily be retried. Specifically, <b>-P</b> does not currently work for clients that do not accept forged certificates.</dd> 
+<dt><b>-q <i>crlurl</i></b></dt> 
+<dd>Set CRL distribution point (CDP) <i>crlurl</i> on forged leaf certificates. Some clients, such as some .NET applications, reject certificates that do not carry a CDP. When using <b>-q</b>, you will need to generate an empty CRL signed by the CA certificate and key provided with <b>-c</b> and <b>-k</b>, and make it available at <i>crlurl</i>.</dd> 
+<dt><b>-r <i>proto</i></b></dt> 
+<dd>Force SSL/TLS protocol version on both client and server side to <i>proto</i> by selecting the respective OpenSSL method constructor instead of the default SSLv23_method() which supports all protocol versions. This is useful when analyzing traffic to a server that only supports a specific version of SSL/TLS and does not implement proper protocol negotiation. Depending on build options and the version of OpenSSL that is used, the following values for <i>proto</i> are accepted: <b>ssl2</b>, <b>ssl3</b>, <b>tls10</b>, <b>tls11</b> and <b>tls12</b>. Note that SSL 2.0 support is not built in by default because some servers don't handle SSL 2.0 Client Hello messages gracefully.</dd> 
+<dt><b>-R <i>proto</i></b></dt> 
+<dd>Disable the SSL/TLS protocol version <i>proto</i> on both client and server side by disabling the respective protocols in OpenSSL. To disable multiple protocol versions, <b>-R</b> can be given multiple times. If <i>-r</i> is also given, there will be no effect in disabling other protocol versions. Disabling protocol versions is useful when analyzing traffic to a server that does not handle some protocol versions well, or to test behaviour with different protocol versions. Depending on build options and the version of OpenSSL that is used, the following values for <i>proto</i> are accepted: <b>ssl2</b>, <b>ssl3</b>, <b>tls10</b>, <b>tls11</b> and <b>tls12</b>. Note that SSL 2.0 support is not built in by default because some servers don't handle SSL 2.0 Client Hello messages gracefully.</dd> 
+<dt><b>-s <i>ciphers</i></b></dt> 
+<dd>Use OpenSSL <i>ciphers</i> specification for both server and client SSL/TLS connections. If <b>-s</b> is not given, a cipher list of <b>ALL:-aNULL</b> is used. Normally, SSL/TLS implementations choose the most secure cipher suites, not the fastest ones. By specifying an appropriate OpenSSL cipher list, the set of cipher suites can be limited to fast algorithms, or <b>eNULL</b> cipher suites can be added. Note that for connections to be successful, the SSLsplit cipher suites must include at least one cipher suite supported by both the client and the server of each connection. See ciphers(1) for details on how to construct OpenSSL cipher lists.</dd> 
+<dt><b>-S <i>logdir</i></b></dt> 
+<dd>Log connection content to separate log files under <i>logdir</i>. For each connection, a log file will be written, which will contain both directions of data as transmitted. Information about the connection will be contained in the filename only. Only one of <b>-F</b>, <b>-L</b> and <b>-S</b> may be used (last one wins).</dd> 
+<dt><b>-t <i>certdir</i></b></dt> 
+<dd>Use private key, certificate and certificate chain from PEM files in <i>certdir</i> for connections to hostnames matching the respective certificates, instead of using certificates forged on-the-fly. A single PEM file must contain a single private key, a single certificate and optionally intermediate and root CA certificates to use as certificate chain. When using <b>-t</b>, SSLsplit will first attempt to use a matching certificate loaded from <i>certdir</i>. If <b>-A</b> is also given, when there is no match in <i>certdir</i>, the default key, certificate and certificate chain from the PEM file specified with the <b>-A</b> option is used instead. Otherwise, if <b>-c</b> and <b>-k</b> are also given, certificates will be forged on-the-fly for sites matching none of the common names in the certificates loaded from <i>certdir</i>. Otherwise, connections matching no certificate will be dropped, or if <b>-P</b> is given, passed through without splitting SSL/TLS.</dd> 
+<dt><b>-T <i>addr</i></b></dt> 
+<dd>Mirror connection content as emulated packets to destination address <i>addr</i> on the interface given by <b>-I</b>. Only IPv4 target addresses are currently supported. This option is not available if SSLsplit was built without mirroring support.</dd> 
+<dt><b>-u <i>user</i></b></dt> 
+<dd>Drop privileges after opening sockets and files by setting the real, effective and stored user IDs to <i>user</i> and loading the appropriate primary and ancillary groups. If <b>-u</b> is not given, SSLsplit will drop privileges to the stored UID if EUID != UID (setuid bit scenario), or to <b>nobody</b> if running with full <b>root</b> privileges (EUID == UID == 0). User <i>user</i> needs to be allowed to make outbound TCP connections, and in some configurations, to also perform DNS resolution. Dropping privileges enables privilege separation, which incurs latency for certain options, such as separate per-connection log files. By using <b>-u root</b>, SSLsplit can be run as root without dropping privileges. Due to an Apple bug, <b>-u</b> cannot be used with <b>pf</b> proxyspecs on Mac OS X.</dd> 
+<dt><b>-x <i>engine</i></b></dt> 
+<dd>Use the OpenSSL engine with identifier <i>engine</i> as a default engine. The engine must be available within the OpenSSL ecosystem under the specified identifier, that is, they must be loaded from the global OpenSSL configuration. If <i>engine</i> is an absolute path, it will be interpreted as path to an engine dynamically linked library and loaded by path, regardless of global OpenSSL configuration. This option is only available if built against a version of OpenSSL with engine support.</dd> 
+<dt><b>-X <i>pcapfile</i></b></dt> 
+<dd>Log connection content to <i>pcapfile</i> in PCAP format, with emulated TCP, IP and Ethernet headers. SIGUSR1 will cause <i>pcapfile</i> to be re-opened. Only one of <b>-X</b>, <b>-Y</b> and <b>-y</b> may be used (last one wins).</dd> 
+<dt><b>-Y <i>pcapdir</i></b></dt> 
+<dd>Log connection content to separate PCAP files under <i>pcapdir</i>. For each connection, a separate PCAP file will be written. Only one of <b>-X</b>, <b>-Y</b> and <b>-y</b> may be used (last one wins).</dd> 
+<dt><b>-y <i>pcapspec</i></b></dt> 
+<dd>Log connection content to separate PCAP files with the given path specification (see LOG SPECIFICATIONS below). For each connection, a separate PCAP file will be written. Only one of <b>-X</b>, <b>-Y</b> and <b>-y</b> may be used (last one wins).</dd> 
+<dt><b>-V</b></dt> 
+<dd>Display version and compiled features information and exit.</dd> 
+<dt><b>-w <i>gendir</i></b></dt> 
+<dd>Write generated keys and certificates to individual files in <i>gendir</i>. For keys, the key identifier is used as filename, which consists of the SHA-1 hash of the ASN.1 bit string of the public key, as referenced by the subjectKeyIdentifier extension in certificates. For certificates, the SHA-1 fingerprints of the original and the used (forged) certificate are combined to form the filename. Note that only newly generated certificates are written to disk.</dd> 
+<dt><b>-W <i>gendir</i></b></dt> 
+<dd>Same as <b>-w</b>, but also write original certificates and certificates not newly generated, such as those loaded from <b>-t</b>.</dd> 
+<dt><b>-Z</b></dt> 
+<dd>Disable SSL/TLS compression on all connections. This is useful if your limiting factor is CPU, not network bandwidth. The <b>-Z</b> option is only available if SSLsplit was built against a version of OpenSSL which supports disabling compression.</dd>
+</dl> <h2>PROXY SPECIFICATIONS</h2>
+<p>Proxy specifications (<i>proxyspecs</i>) consist of the connection type, listen address and static forward address or address resolution mechanism (NAT engine, SNI DNS lookup):</p>
+<p><b>https</b> <i>listenaddr port</i> [<i>nat-engine</i>|<i>fwdaddr port</i>|<b>sni</b> <i>port</i>] <br/> <b>ssl</b> <i>listenaddr port</i> [<i>nat-engine</i>|<i>fwdaddr port</i>|<b>sni</b> <i>port</i>] <br/> <b>http</b> <i>listenaddr port</i> [<i>nat-engine</i>|<i>fwdaddr port</i>] <br/> <b>tcp</b> <i>listenaddr port</i> [<i>nat-engine</i>|<i>fwdaddr port</i>] <br/> <b>autossl</b> <i>listenaddr port</i> [<i>nat-engine</i>|<i>fwdaddr port</i>]</p>
+<dl> 
+<dt><b>https</b></dt> 
+<dd>SSL/TLS interception with HTTP protocol decoding, including the removal of HPKP, HSTS, Upgrade and Alternate Protocol response headers. This mode currently suppresses WebSockets and HTTP/2.</dd> 
+<dt><b>ssl</b></dt> 
+<dd>SSL/TLS interception without any lower level protocol decoding; decrypted connection content is treated as opaque stream of bytes and not modified.</dd> 
+<dt><b>http</b></dt> 
+<dd>Plain TCP connection without SSL/TLS, with HTTP protocol decoding, including the removal of HPKP, HSTS, Upgrade and Alternate Protocol response headers. This mode currently suppresses WebSockets and HTTP/2.</dd> 
+<dt><b>tcp</b></dt> 
+<dd>Plain TCP connection without SSL/TLS and without any lower level protocol decoding; decrypted connection content is treated as opaque stream of bytes and not modified.</dd> 
+<dt><b>autossl</b></dt> 
+<dd>Plain TCP connection until a Client Hello SSL/TLS message appears in the byte stream, then automatic upgrade to SSL/TLS interception. This is generic, protocol-independent STARTTLS support, that may erroneously trigger on byte sequences that look like Client Hello messages even though there was no actual STARTTLS command issued.</dd> 
+<dt><i>listenaddr port</i></dt> 
+<dd>IPv4 or IPv6 address and port or service name to listen on. This is the address and port where the NAT engine should redirect connections to.</dd> 
+<dt><i>nat-engine</i></dt> 
+<dd>NAT engine to query for determining the original destination address and port of transparently redirected connections. If no engine is given, the default engine is used, unless overridden with <b>-e</b>. When using a NAT engine, <b>sslsplit</b> needs to run on the same system as the NAT rules redirecting the traffic to <b>sslsplit</b>. See NAT ENGINES for a list of supported NAT engines.</dd> 
+<dt><i>fwdaddr port</i></dt> 
+<dd>Static destination address, IPv4 or IPv6, with port or service name. When this is used, connections are forwarded to the given server address and port. If <i>fwdaddr</i> is a hostname, it will be resolved to an IP address.</dd> 
+<dt><b>sni</b> <i>port</i></dt> 
+<dd>Use the Server Name Indication (SNI) hostname sent by the client in the Client Hello SSL/TLS message to determine the IP address of the server to connect to. This only works for <b>ssl</b> and <b>https</b> <i>proxyspecs</i> and needs a port or service name as an argument. Because this requires DNS lookups, it is preferable to use NAT engine lookups (see above), except when that is not possible, such as when there is no supported NAT engine or when running <b>sslsplit</b> on a different system than the NAT rules redirecting the actual connections. Note that when using <b>-j</b> with <b>sni</b>, you may need to prepare <i>jaildir</i> to make name resolution work from within the chroot directory.</dd>
+</dl> <h2>LOG SPECIFICATIONS</h2>
+<p>Log specifications are composed of zero or more printf-style directives; ordinary characters are included directly in the output path. SSLsplit current supports the following directives:</p>
+<dl> 
+<dt><i>%T</i></dt> 
+<dd>The initial connection time as an ISO 8601 UTC timestamp.</dd> 
+<dt><i>%d</i></dt> 
+<dd>The destination host and port, separated by a comma, IPv6 addresses using underscore instead of colon.</dd> 
+<dt><i>%D</i></dt> 
+<dd>The destination host, IPv6 addresses using underscore instead of colon.</dd> 
+<dt><i>%p</i></dt> 
+<dd>The destination port.</dd> 
+<dt><i>%s</i></dt> 
+<dd>The source host and port, separated by a comma, IPv6 addresses using underscore instead of colon.</dd> 
+<dt><i>%S</i></dt> 
+<dd>The source host, IPv6 addresses using underscore instead of colon.</dd> 
+<dt><i>%q</i></dt> 
+<dd>The source port.</dd> 
+<dt><i>%x</i></dt> 
+<dd>The name of the local process. Requires <b>-i</b> to be used. If process information is unavailable, this directive will be omitted from the output path.</dd> 
+<dt><i>%X</i></dt> 
+<dd>The full path of the local process. Requires <b>-i</b> to be used. If process information is unavailable, this directive will be omitted from the output path.</dd> 
+<dt><i>%u</i></dt> 
+<dd>The username or numeric uid of the local process. Requires <b>-i</b> to be used. If process information is unavailable, this directive will be omitted from the output path.</dd> 
+<dt><i>%g</i></dt> 
+<dd>The group name or numeric gid of the local process. Requires <b>-i</b> to be used. If process information is unavailable, this directive will be omitted from the output path.</dd> 
+<dt><i>%%</i></dt> 
+<dd>A literal '%' character.</dd>
+</dl> <h2>NAT ENGINES</h2>
+<p>SSLsplit currently supports the following NAT engines:</p>
+<dl> 
+<dt><b>pf</b></dt> 
+<dd>OpenBSD packet filter (pf) <b>rdr</b>/<b>rdr-to</b> NAT redirects, also available on FreeBSD, NetBSD and Mac OS X. Fully supported, including IPv6. Note that SSLsplit needs permission to open <b>/dev/pf</b> for reading, which by default means that it needs to run under <b>root</b> privileges. Assuming inbound interface <b>em0</b>, first in old (FreeBSD, Mac OS X), then in new (OpenBSD 4.7+) syntax:</dd>
+</dl>
+ <pre><b>rdr pass on em0 proto tcp from 2001:db8::/64 to any port  80 \</b>
+<b>         -&gt;       ::1 port 10080</b>
+<b>rdr pass on em0 proto tcp from 2001:db8::/64 to any port 443 \</b>
+<b>         -&gt;       ::1 port 10443</b>
+<b>rdr pass on em0 proto tcp from  192.0.2.0/24 to any port  80 \</b>
+<b>         -&gt; 127.0.0.1 port 10080</b>
+<b>rdr pass on em0 proto tcp from  192.0.2.0/24 to any port 443 \</b>
+<b>         -&gt; 127.0.0.1 port 10443</b></pre>  <pre><b>pass in quick on em0 proto tcp from 2001:db8::/64 to any \</b>
+<b>         port  80 rdr-to       ::1 port 10080</b>
+<b>pass in quick on em0 proto tcp from 2001:db8::/64 to any \</b>
+<b>         port 443 rdr-to       ::1 port 10443</b>
+<b>pass in quick on em0 proto tcp from  192.0.2.0/24 to any \</b>
+<b>         port  80 rdr-to 127.0.0.1 port 10080</b>
+<b>pass in quick on em0 proto tcp from  192.0.2.0/24 to any \</b>
+<b>         port 443 rdr-to 127.0.0.1 port 10443</b></pre> <dl> 
+<dt><b>ipfw</b></dt> 
+<dd>FreeBSD IP firewall (IPFW) divert sockets, also available on Mac OS X. Available on FreeBSD and OpenBSD using pf <b>divert-to</b>. Fully supported on FreeBSD and OpenBSD, including IPv6. Only supports IPv4 on Mac OS X due to the ancient version of IPFW included. First in IPFW, then in pf <b>divert-to</b> syntax:</dd>
+</dl>
+ <pre><b>ipfw add fwd       ::1,10080 tcp from 2001:db8::/64 to any  80</b>
+<b>ipfw add fwd       ::1,10443 tcp from 2001:db8::/64 to any 443</b>
+<b>ipfw add fwd 127.0.0.1,10080 tcp from 192.0.2.0/24  to any  80</b>
+<b>ipfw add fwd 127.0.0.1,10443 tcp from 192.0.2.0/24  to any 443</b></pre>  <pre><b>pass in quick on em0 proto tcp from 2001:db8::/64 to any \</b>
+<b>         port  80 divert-to       ::1 port 10080</b>
+<b>pass in quick on em0 proto tcp from 2001:db8::/64 to any \</b>
+<b>         port 443 divert-to       ::1 port 10443</b>
+<b>pass in quick on em0 proto tcp from  192.0.2.0/24 to any \</b>
+<b>         port  80 divert-to 127.0.0.1 port 10080</b>
+<b>pass in quick on em0 proto tcp from  192.0.2.0/24 to any \</b>
+<b>         port 443 divert-to 127.0.0.1 port 10443</b></pre> <dl> 
+<dt><b>ipfilter</b></dt> 
+<dd>IPFilter (ipfilter, ipf), available on many systems, including FreeBSD, NetBSD, Linux and Solaris. Note that SSLsplit needs permission to open <b>/dev/ipnat</b> for reading, which by default means that it needs to run under <b>root</b> privileges. Only supports IPv4 due to limitations in the SIOCGNATL <a href="/docs/linux/man/2-ioctl/">ioctl</a>(2) interface. Assuming inbound interface <b>bge0</b>:</dd>
+</dl>
+ <pre><b>rdr bge0 0.0.0.0/0 port  80 -&gt; 127.0.0.1 port 10080</b>
+<b>rdr bge0 0.0.0.0/0 port 443 -&gt; 127.0.0.1 port 10443</b></pre> <dl> 
+<dt><b>netfilter</b></dt> 
+<dd>Linux netfilter using the iptables REDIRECT target. Fully supported including IPv6 since Linux v3.8-rc1; on older kernels only supports IPv4 due to limitations in the SO_ORIGINAL_DST <a href="/docs/linux/man/2-getsockopt/">getsockopt</a>(2) interface.</dd>
+</dl>
+ <pre><b>iptables -t nat -A PREROUTING -s 192.0.2.0/24 \</b>
+<b>         -p tcp --dport  80 \</b>
+<b>         -j REDIRECT --to-ports 10080</b>
+<b>iptables -t nat -A PREROUTING -s 192.0.2.0/24 \</b>
+<b>         -p tcp --dport 443 \</b>
+<b>         -j REDIRECT --to-ports 10443</b>
+<b># please contribute a tested ip6tables config</b></pre>
+<p>Note that SSLsplit is only able to accept incoming connections if it binds to the correct IP address (e.g. 192.0.2.1) or on all interfaces (0.0.0.0). REDIRECT uses the local interface address of the incoming interface as target IP address, or 127.0.0.1 for locally generated packets.</p> <dl> 
+<dt><b>tproxy</b></dt> 
+<dd>Linux netfilter using the iptables TPROXY target together with routing table magic to allow non-local traffic to originate on local sockets. Fully supported, including IPv6.</dd>
+</dl>
+ <pre><b>ip -f inet6 rule add fwmark 1 lookup 100</b>
+<b>ip -f inet6 route add local default dev lo table 100</b>
+<b>ip6tables -t mangle -N DIVERT</b>
+<b>ip6tables -t mangle -A DIVERT -j MARK --set-mark 1</b>
+<b>ip6tables -t mangle -A DIVERT -j ACCEPT</b>
+<b>ip6tables -t mangle -A PREROUTING -p tcp -m socket -j DIVERT</b>
+<b>ip6tables -t mangle -A PREROUTING -s 2001:db8::/64 \</b>
+<b>          -p tcp --dport 80 \</b>
+<b>          -j TPROXY --tproxy-mark 0x1/0x1 --on-port 10080</b>
+<b>ip6tables -t mangle -A PREROUTING -s 2001:db8::/64 \</b>
+<b>          -p tcp --dport 443 \</b>
+<b>          -j TPROXY --tproxy-mark 0x1/0x1 --on-port 10443</b>
+<b>ip -f inet rule add fwmark 1 lookup 100</b>
+<b>ip -f inet route add local default dev lo table 100</b>
+<b>iptables -t mangle -N DIVERT</b>
+<b>iptables -t mangle -A DIVERT -j MARK --set-mark 1</b>
+<b>iptables -t mangle -A DIVERT -j ACCEPT</b>
+<b>iptables -t mangle -A PREROUTING -p tcp -m socket -j DIVERT</b>
+<b>iptables -t mangle -A PREROUTING -s 192.0.2.0/24 \</b>
+<b>         -p tcp --dport 80 \</b>
+<b>         -j TPROXY --tproxy-mark 0x1/0x1 --on-port 10080</b>
+<b>iptables -t mangle -A PREROUTING -s 192.0.2.0/24 \</b>
+<b>         -p tcp --dport 443 \</b>
+<b>         -j TPROXY --tproxy-mark 0x1/0x1 --on-port 10443</b></pre>
+<p>Note that return path filtering (rp_filter) also needs to be disabled on interfaces which handle TPROXY redirected traffic.</p> <h2>SIGNALS</h2>
+<p>A running <b>sslsplit</b> accepts SIGINT and SIGTERM for a clean shutdown and SIGUSR1 to re-open the single-file log files (such as <b>-l</b>, <b>-L</b> and <b>-X</b>). The canonical way to rotate or post-process logs is to rename the active log file, send SIGUSR1 to the PID in the PID file given by <b>-p</b>, give SSLsplit some time to flush buffers after closing the old file, and then post-process the renamed log file. Per-connection log files (such as <b>-S</b> and <b>-F</b>) are not re-opened because their filename is specific to the connection.</p> <h2>EXIT STATUS</h2>
+<p>The <b>sslsplit</b> process will exit with 0 on regular shutdown (SIGINT, SIGTERM), and 128 + signal number on controlled shutdown based on receiving a different signal such as SIGHUP. Exit status in the range 1..127 indicates error conditions.</p> <h2>EXAMPLES</h2>
+<p>Matching the above NAT engine configuration samples, intercept HTTP and HTTPS over IPv4 and IPv6 using forged certificates with CA private key <b>ca.key</b> and certificate <b>ca.crt</b>, logging connections to <b>connect.log</b> and connection data into separate files under <b>/tmp</b> (add <b>-e</b> <i>nat-engine</i> to select the appropriate engine if multiple engines are available on your system):</p>
+
+<pre><b>sslsplit -k ca.key -c ca.crt -l connect.log -S /tmp \</b>
+<b>         https ::1 10443  https 127.0.0.1 10443 \</b>
+<b>         http  ::1 10080  http  127.0.0.1 10080</b></pre>
+<p>If the Linux netfilter engine is used with the iptables REDIRECT target, it is important to listen to the correct IP address (e.g. 192.0.2.1) or on all interfaces (0.0.0.0), otherwise SSLsplit is not able to accept incoming connections.</p>
+<p>Intercepting IMAP/IMAPS using the same settings:</p>
+
+<pre><b>sslsplit -k ca.key -c ca.crt -l connect.log -S /tmp \</b>
+<b>         ssl ::1 10993  ssl 127.0.0.1 10993 \</b>
+<b>         tcp ::1 10143  tcp 127.0.0.1 10143</b></pre>
+<p>A more targeted setup, HTTPS only, using certificate/chain/key files from <b>/path/to/cert.d</b> and statically redirecting to <b>www.example.org</b> instead of querying a NAT engine:</p>
+
+<pre><b>sslsplit -t /path/to/cert.d -l connect.log -S /tmp \</b>
+<b>         https ::1       10443 www.example.org 443 \</b>
+<b>         https 127.0.0.1 10443 www.example.org 443</b></pre>
+<p>The original example, but using plain ssl and tcp proxyspecs to avoid header modifications, and logging to a single PCAP file for post-processing with an external tool. To facilitate log rotation via SIGUSR1, <b>-p</b> is also given, so external log rotation tools or scripts can read the PID from the PID file.</p>
+
+<pre><b>sslsplit -k ca.key -c ca.crt -X log.pcap -p /var/run/sslsplit.pid \</b>
+<b>         ssl ::1 10443  ssl 127.0.0.1 10443 \</b>
+<b>         tcp ::1 10080  tcp 127.0.0.1 10080</b></pre>
+<p>The original example, but using SSL options optimized for speed by disabling compression and selecting only fast cipher cipher suites and using a precomputed private key <b>leaf.key</b> for the forged certificates. Most significant speed increase is gained by choosing fast algorithms and small keysizes for the CA and leaf private keys. Check <b>openssl speed</b> for algorithm performance on your system. Note that clients may not support all algorithms and key sizes. Also, some clients warn their users about cipher suites they consider weak.</p>
+
+<pre><b>sslsplit -Z -s NULL:RC4:AES128:-DHE -K leaf.key \</b>
+<b>         -k ca.key -c ca.crt -l connect.log -S /tmp \</b>
+<b>         https ::1 10443  https 127.0.0.1 10443 \</b>
+<b>         http  ::1 10080  http  127.0.0.1 10080</b></pre>
+<p>The original example, but running as a daemon under user <b>sslsplit</b> and writing a PID file:</p>
+
+<pre><b>sslsplit -d -p /var/run/sslsplit.pid -u sslsplit \</b>
+<b>         -k ca.key -c ca.crt -l connect.log -S /tmp \</b>
+<b>         https ::1 10443  https 127.0.0.1 10443 \</b>
+<b>         http  ::1 10080  http  127.0.0.1 10080</b></pre>
+<p>To generate a CA private key <b>ca.key</b> and certificate <b>ca.crt</b> using OpenSSL:</p>
+
+<pre><b>cat &gt;x509v3ca.cnf &lt;&lt;'EOF'</b>
+[ req ]
+distinguished_name = reqdn
+[ reqdn ]
+[ v3_ca ]
+basicConstraints        = CA:TRUE
+subjectKeyIdentifier    = hash
+authorityKeyIdentifier  = keyid:always,issuer:always
+<b>EOF</b>
+<b>openssl genrsa -out ca.key 2048</b>
+<b>openssl req -new -nodes -x509 -sha256 -out ca.crt -key ca.key \</b>
+<b>        -config x509v3ca.cnf -extensions v3_ca \</b>
+<b>        -subj '/O=SSLsplit Root CA/CN=SSLsplit Root CA/' \</b>
+<b>        -set_serial 0 -days 3650</b></pre> <h2>NOTES</h2>
+<p>SSLsplit is able to handle a relatively high number of listeners and connections due to a multithreaded, event based architecture based on libevent, taking advantage of platform specific select() replacements such as kqueue. The main thread handles the listeners and signaling, while a number of worker threads equal to twice the number of CPU cores is used for handling the actual connections in separate event bases, including the CPU-intensive SSL/TLS handling.</p>
+<p>Care has been taken to choose well-performing data structures for caching certificates and SSL sessions. Logging is implemented in separate disk writer threads to ensure that socket event handling threads don't have to block on disk I/O. DNS lookups are performed asynchronously. SSLsplit uses SSL session caching on both ends to minimize the amount of full SSL handshakes, but even then, the limiting factor in handling SSL connections are the actual bignum computations.</p>
+<p>For high performance and low latency and when running SSLsplit as root or otherwise in a privilege separation mode, avoid using options which require a privileged operation to be invoked through privilege separation for each connection. These are currently all per-connection log types: content log to per-stream file in dir or filespec (<b>-F</b>, <b>-S</b>), content log to per-stream PCAP in dir or filespec (<b>-Y</b>, <b>-y</b>), and generated or all certificates to files in directory (<b>-w</b>, <b>-W</b>). Instead, use the respective single-file variants where available. It is possible, albeit not recommended, to bypass the default privilege separation when run as root by using <b>-u root</b>, thereby bypassing privilege separation entirely.</p> <h2>SEE ALSO</h2>
+<p>sslsplit.conf(5), openssl(1), ciphers(1), speed(1), pf(4), ipfw(8), <a href="/docs/linux/man/8-iptables/">iptables</a>(8), <a href="/docs/linux/man/8-ip6tables/">ip6tables</a>(8), <a href="/docs/linux/man/8-ip/">ip</a>(8), <a href="/docs/linux/man/8-hostapd/">hostapd</a>(8), <a href="/docs/linux/man/8-arpspoof/">arpspoof</a>(8), parasite6(8), yersinia(8), <i>https://www.roe.ch/SSLsplit</i></p> <h2>AUTHORS</h2>
+<p>SSLsplit was written by Daniel Roethlisberger &lt;daniel@roe.ch&gt;. SSLsplit is currently maintained by Daniel Roethlisberger and Soner Tari.</p>
+<p>The following individuals have contributed code or documentation, in chronological order of their first contribution: Steve Wills, Landon Fuller, Wayne Jensen, Rory McNamara, Alexander Neumann, Adam Jacob Muller, Richard Poole, Maciej Kotowicz, Eun Soo Park, Christian Groschupp, Alexander Savchenkov, Soner Tari, Petr Vanek, Hilko Bengen, Philip Duldig, Levente Polyak, Nick French, Cihan Komecoglu and Sergey Pinaev.</p>
+<p>SSLsplit contains work sponsored by HackerOne.</p> <h2>BUGS</h2>
+<p>Use Github for submission of bug reports or patches:</p>
+
+<p><i>https://github.com/droe/sslsplit</i></p>
