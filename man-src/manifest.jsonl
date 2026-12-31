@@ -6753,7 +6753,7 @@
 {"id": 297798, "section": "1", "name": "lprm", "url": "/docs/linux/man/1-lprm/", "title": "lprm(1)", "description": "lprm – cancel print jobs"}
 {"id": 297799, "section": "1", "name": "lpstat-cups", "url": "/docs/linux/man/1-lpstat-cups/", "title": "lpstat-cups(1)", "description": "lpstat – print cups status information"}
 {"id": 297800, "section": "1", "name": "lpstat", "url": "/docs/linux/man/1-lpstat/", "title": "lpstat(1)", "description": "lpstat – print cups status information"}
-{"id": 297801, "section": "1", "name": "lrfviewer", "url": "/docs/linux/man/1-lrfviewer/", "title": "lrfviewer(1)", "description": "lrfviewer – lrfviewer"}
+{"id": 297801, "section": "1", "name": "lrfviewer", "url": "/docs/linux/man/1-lrfviewer/", "title": "lrfviewer(1)", "description": "lrfviewer – view LRF ebook"}
 {"id": 297802, "section": "1", "name": "lrs", "url": "/docs/linux/man/1-lrs/", "title": "lrs(1)", "description": "LRS – Toolset for LRS (Linear Referencing System)"}
 {"id": 297803, "section": "1", "name": "lrunzip", "url": "/docs/linux/man/1-lrunzip/", "title": "lrunzip(1)", "description": "lrunzip – Uncompress LRZ files"}
 {"id": 297804, "section": "1", "name": "lrzcat", "url": "/docs/linux/man/1-lrzcat/", "title": "lrzcat(1)", "description": "lrzcat – Uncompress LRZ files to STDOUT"}
