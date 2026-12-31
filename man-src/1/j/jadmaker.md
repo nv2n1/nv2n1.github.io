@@ -8,24 +8,18 @@ url: "/docs/linux/man/1-jadmaker/"
 description: "jadmaker – JAD File Generator"
 ---
 
-<p> jadmaker &#8211; JAD File Generator</p>
-<h2>SYNOPSIS</h2>
-<p> <code>jadmaker</code> [<i>-f|&#8211;force</i>] [<i>-u|&#8211;url URL</i>] &lt;filename.jar&gt;&#8230;</p>
-<h2>DESCRIPTION</h2>
-<p> Script to generate JAD file from JAR file. </p>
-<p> These programs follow the usual GNU command line syntax, with long options starting with two dashes (`-&#8216;). A summary of options is included below. </p>
-<dl>
-<dt><code>-h, --help</code></dt>
-<dd> Show summary of options.</dd>
-<dt><code>-f, --force</code></dt>
-<dd> Force rewriting of JAD file even if exists.</dd>
-<dt><code>-u, --url URL</code></dt>
-<dd> Define URL to be included in JAD file. </dd>
-</dl>
-<h2>REPORTING BUGS</h2>
-<p> Please report bugs to &lt;<a rel="nofollow" href="http://bugs.cihar.com">http://bugs.cihar.com</a>&gt;. </p>
-<h2>SEE ALSO</h2>
-<p> <a href="/docs/linux/man/1-gammu/">gammu</a>(1) </p>
-<h2>COPYRIGHT</h2>
-<p> Copyright &#169; 2008-2009 Michal Cihar and other authors. License GPLv2: GNU GPL version 2 &lt;<a rel="nofollow" href="http://www.gnu.org/licenses/old-licenses/gpl-2.0.html">http://www.gnu.org/licenses/old-licenses/gpl-2.0.html</a>&gt;<br/>
- This is free software: you are free to change and redistribute it. There is NO WARRANTY, to the extent permitted by law. </p>
+<p>jadmaker – JAD File Generator</p> <h2>SYNOPSIS</h2>
+<pre><code>jadmaker [-f|--force] [-u|--url URL] &lt;filename.jar&gt;...</code></pre><h2>DESCRIPTION</h2>
+<p>Script to generate JAD file from JAR file.</p>
+<p>This program follows the usual GNU command line syntax, with long options starting with two dashes (<b>-</b>). A summary of options is included below.</p> <dl> 
+<dt><b>-h, --help</b></dt> 
+<dd>Show summary of options.</dd>
+</dl><dl> 
+<dt><b>-f, --force</b></dt> 
+<dd>Force rewriting of JAD file even if exists.</dd>
+</dl><dl> 
+<dt><b>-u, --url URL</b></dt> 
+<dd>Define URL to be included in JAD file.</dd>
+</dl><h2>Author</h2>
+<p>Michal Čihař &lt;michal@cihar.com&gt;</p> <h2>Copyright</h2>
+<p>2009-2015, Michal Čihař &lt;michal@cihar.com&gt;</p>

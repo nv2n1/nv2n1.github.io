@@ -8,9 +8,6 @@ url: "/docs/linux/man/1-jack_bufsize/"
 description: "jack_bufsize – JACK toolkit client to change the JACK buffer size"
 ---
 
-<p> jack_bufsize &#8211; JACK toolkit client to change the JACK buffer size</p>
-<h2>SYNOPSIS</h2>
-<p> <code>jack_bufsize bufsize</code></p>
-<h2>DESCRIPTION</h2>
-<p> <code>jack_bufsize</code> jack_bufsize sets the size of the buffer (frames per period) used in JACK. This change happens on-line (the JACK server and its clients do not need to be restarted).<br/>
- When invoked without arguments, it prints the current bufsize, and exits. </p>
+<p>jack_bufsize – JACK toolkit client to change the JACK buffer size</p> <h2>SYNOPSIS</h2>
+<pre><code>jack_bufsize bufsize</code></pre><h2>DESCRIPTION</h2>
+<p><b>jack_bufsize</b> jack_bufsize sets the size of the buffer (frames per period) used in JACK. This change happens on-line (the JACK server and its clients do not need to be restarted). <br/> When invoked without arguments, it prints the current bufsize, and exits.</p>

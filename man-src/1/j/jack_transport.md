@@ -8,10 +8,7 @@ url: "/docs/linux/man/1-jack_transport/"
 description: "jack_transport – JACK toolkit client for transport control"
 ---
 
-<p> jack_transport &#8211; JACK toolkit client for transport control</p>
-<h2>SYNOPSIS</h2>
-<p> <code>jack_transport</code></p>
-<h2>DESCRIPTION</h2>
-<p> <code>jack_transport</code> is a toolkit client for the JACK Audio Connection Kit. It provides command-line control over the JACK transport system. Type help at jack_transport&#8217;s command prompt to see the available commands.</p>
-<h2>AUTHOR</h2>
-<p> Jeremy Hall </p>
+<p>jack_transport – JACK toolkit client for transport control</p> <h2>SYNOPSIS</h2>
+<pre><code>jack_transport</code></pre><h2>DESCRIPTION</h2>
+<p><b>jack_transport</b> is a toolkit client for the JACK Audio Connection Kit. It provides command-line control over the JACK transport system. Type help at jack_transport's command prompt to see the available commands.</p> <h2>AUTHOR</h2>
+<p>Jeremy Hall</p>

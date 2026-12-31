@@ -8,56 +8,74 @@ url: "/docs/linux/man/1-kctreetest/"
 description: "kctreetest – command line interface to test the file tree database"
 ---
 
-<p> kctreetest &#8211; command line interface to test the file tree database</p>
-<h2>DESCRIPTION</h2>
-<p> The command `<code>kctreetest</code>&#8216; is a utility for facility test and performance test of the file tree database. This command is used in the following format. `<i>path</i>&#8216; specifies the path of a database file. `<i>rnum</i>&#8216; specifies the number of iterations. </p>
-<dl>
-<dd>
- <code>kctreetest order </code>[<code>-th </code><i>num</i>][<code>-rnd</code>][<code>-set</code>|<code>-get</code>|<code>-getw</code>|<code>-rem</code>|<code>-etc</code>][<code>-tran</code>][<code>-oat</code>|<code>-onl</code>|<code>-onl</code>|<code>-otl</code>|<code>-onr</code>][<code>-apow </code><i>num</i>][<code>-fpow </code><i>num</i>][<code>-ts</code>][<code>-tl</code>][<code>-tc</code>][<code>-bnum </code><i>num</i>][<code>-psiz </code><i>num</i>][<code>-msiz </code><i>num</i>][<code>-dfunit </code><i>num</i>][<code>-pccap </code><i>num</i>][<code>-rcd</code>|<code>-rcld</code>|<code>-rcdd</code>][<code>-lv</code>]<i>path</i><i>rnum</i></dd>
-<dl>
-<dd> Performs in-order tests.</dd></dl>
-<p> <code>kctreetest queue </code>[<code>-th </code><i>num</i>][<code>-it </code><i>num</i>][<code>-rnd</code>][<code>-oat</code>|<code>-onl</code>|<code>-onl</code>|<code>-otl</code>|<code>-onr</code>][<code>-apow </code><i>num</i>][<code>-fpow </code><i>num</i>][<code>-ts</code>][<code>-tl</code>][<code>-tc</code>][<code>-bnum </code><i>num</i>][<code>-psiz </code><i>num</i>][<code>-msiz </code><i>num</i>][<code>-dfunit </code><i>num</i>][<code>-pccap </code><i>num</i>][<code>-rcd</code>|<code>-rcld</code>|<code>-rcdd</code>][<code>-lv</code>]<i>path</i><i>rnum</i></p>
-<dl>
-<dd> Performs queuing operations.</dd></dl>
-<p> <code>kctreetest wicked </code>[<code>-th </code><i>num</i>][<code>-it </code><i>num</i>][<code>-oat</code>|<code>-onl</code>|<code>-onl</code>|<code>-otl</code>|<code>-onr</code>][<code>-apow </code><i>num</i>][<code>-fpow </code><i>num</i>][<code>-ts</code>][<code>-tl</code>][<code>-tc</code>][<code>-bnum </code><i>num</i>][<code>-psiz </code><i>num</i>][<code>-msiz </code><i>num</i>][<code>-dfunit </code><i>num</i>][<code>-pccap </code><i>num</i>][<code>-rcd</code>|<code>-rcld</code>|<code>-rcdd</code>][<code>-lv</code>]<i>path</i><i>rnum</i></p>
-<dl>
-<dd> Performs mixed operations selected at random.</dd></dl>
-<p> <code>kctreetest tran </code>[<code>-th </code><i>num</i>][<code>-it </code><i>num</i>][<code>-hard</code>][<code>-oat</code>|<code>-onl</code>|<code>-onl</code>|<code>-otl</code>|<code>-onr</code>][<code>-apow </code><i>num</i>][<code>-fpow </code><i>num</i>][<code>-ts</code>][<code>-tl</code>][<code>-tc</code>][<code>-bnum </code><i>num</i>][<code>-psiz </code><i>num</i>][<code>-msiz </code><i>num</i>][<code>-dfunit </code><i>num</i>][<code>-pccap </code><i>num</i>][<code>-rcd</code>|<code>-rcld</code>|<code>-rcdd</code>][<code>-lv</code>]<i>path</i><i>rnum</i></p>
-<dl>
-<dd> Performs test of transaction.</dd></dl>
-</dl>
-<p> Options feature the following. </p>
-<dl>
-<dd> <code>-th </code><i>num</i> : specifies the number of worker threads.<br/>
- <code>-rnd</code> : performs random test.<br/>
- <code>-set</code> : performs setting operation only.<br/>
- <code>-get</code> : performs getting operation only.<br/>
- <code>-getw</code> : performs getting with a buffer operation only.<br/>
- <code>-rem</code> : performs removing operation only.<br/>
- <code>-etc</code> : performs miscellaneous operations.<br/>
- <code>-tran</code> : performs transaction.<br/>
- <code>-oat</code> : opens the database with the auto transaction option.<br/>
- <code>-oas</code> : opens the database with the auto synchronization option.<br/>
- <code>-onl</code> : opens the database with the no locking option.<br/>
- <code>-otl</code> : opens the database with the try locking option.<br/>
- <code>-onr</code> : opens the database with the no auto repair option.<br/>
- <code>-apow </code><i>num</i> : specifies the power of the alignment of record size.<br/>
- <code>-fpow </code><i>num</i> : specifies the power of the capacity of the free block pool.<br/>
- <code>-ts</code> : tunes the database with the small option.<br/>
- <code>-tl</code> : tunes the database with the linear option.<br/>
- <code>-tc</code> : tunes the database with the compression option.<br/>
- <code>-bnum </code><i>num</i> : specifies the number of buckets of the hash table.<br/>
- <code>-psiz </code><i>num</i> : specifies the size of each page.<br/>
- <code>-msiz </code><i>num</i> : specifies the size of the memory-mapped region.<br/>
- <code>-dfunit </code><i>num</i> : specifies the unit step number of auto defragmentation.<br/>
- <code>-pccap </code><i>num</i> : specifies the capacity size of the page cache.<br/>
- <code>-rcd</code> : use the decimal comparator instead of the lexical one.<br/>
- <code>-rcld</code> : use the lexical descending comparator instead of the ascending one.<br/>
- <code>-rcdd</code> : use the decimal descending comparator instead of the lexical one.<br/>
- <code>-lv</code> : reports all errors.<br/>
- <code>-it </code><i>num</i> : specifies the number of repetition.<br/>
- <code>-hard</code> : performs physical synchronization.
-</dd></dl>
-<p> This command returns 0 on success, another on failure. </p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-kctreemgr/">kctreemgr</a></code>(1) </p>
+<p>kctreetest – command line interface to test the file tree database</p>
+ <h2>DESCRIPTION</h2>
+<p>The command `<b>kctreetest</b>' is a utility for facility test and performance test of the file tree database. This command is used in the following format. `<i>path</i>' specifies the path of a database file. `<i>rnum</i>' specifies the number of iterations.</p>
+
+<p><br/>
+<b>kctreetest order </b>[<b>-th </b><i>num</i><b></b>]<b> </b>[<b>-rnd</b>]<b> </b>[<b>-set</b>|<b>-get</b>|<b>-getw</b>|<b>-rem</b>|<b>-etc</b>]<b> </b>[<b>-tran</b>]<b> </b>[<b>-oat</b>|<b>-onl</b>|<b>-onl</b>|<b>-otl</b>|<b>-onr</b>]<b> </b>[<b>-apow </b><i>num</i><b></b>]<b> </b>[<b>-fpow </b><i>num</i><b></b>]<b> </b>[<b>-ts</b>]<b> </b>[<b>-tl</b>]<b> </b>[<b>-tc</b>]<b> </b>[<b>-bnum </b><i>num</i><b></b>]<b> </b>[<b>-psiz </b><i>num</i><b></b>]<b> </b>[<b>-msiz </b><i>num</i><b></b>]<b> </b>[<b>-dfunit </b><i>num</i><b></b>]<b> </b>[<b>-pccap </b><i>num</i><b></b>]<b> </b>[<b>-rcd</b>|<b>-rcld</b>|<b>-rcdd</b>]<b> </b>[<b>-lv</b>]<b> </b><i>path</i><b> </b><i>rnum</i><b></b></p><p>Performs in-order tests.</p><p><br/>
+<b>kctreetest queue </b>[<b>-th </b><i>num</i><b></b>]<b> </b>[<b>-it </b><i>num</i><b></b>]<b> </b>[<b>-rnd</b>]<b> </b>[<b>-oat</b>|<b>-onl</b>|<b>-onl</b>|<b>-otl</b>|<b>-onr</b>]<b> </b>[<b>-apow </b><i>num</i><b></b>]<b> </b>[<b>-fpow </b><i>num</i><b></b>]<b> </b>[<b>-ts</b>]<b> </b>[<b>-tl</b>]<b> </b>[<b>-tc</b>]<b> </b>[<b>-bnum </b><i>num</i><b></b>]<b> </b>[<b>-psiz </b><i>num</i><b></b>]<b> </b>[<b>-msiz </b><i>num</i><b></b>]<b> </b>[<b>-dfunit </b><i>num</i><b></b>]<b> </b>[<b>-pccap </b><i>num</i><b></b>]<b> </b>[<b>-rcd</b>|<b>-rcld</b>|<b>-rcdd</b>]<b> </b>[<b>-lv</b>]<b> </b><i>path</i><b> </b><i>rnum</i><b></b></p><p>Performs queuing operations.</p><p><br/>
+<b>kctreetest wicked </b>[<b>-th </b><i>num</i><b></b>]<b> </b>[<b>-it </b><i>num</i><b></b>]<b> </b>[<b>-oat</b>|<b>-onl</b>|<b>-onl</b>|<b>-otl</b>|<b>-onr</b>]<b> </b>[<b>-apow </b><i>num</i><b></b>]<b> </b>[<b>-fpow </b><i>num</i><b></b>]<b> </b>[<b>-ts</b>]<b> </b>[<b>-tl</b>]<b> </b>[<b>-tc</b>]<b> </b>[<b>-bnum </b><i>num</i><b></b>]<b> </b>[<b>-psiz </b><i>num</i><b></b>]<b> </b>[<b>-msiz </b><i>num</i><b></b>]<b> </b>[<b>-dfunit </b><i>num</i><b></b>]<b> </b>[<b>-pccap </b><i>num</i><b></b>]<b> </b>[<b>-rcd</b>|<b>-rcld</b>|<b>-rcdd</b>]<b> </b>[<b>-lv</b>]<b> </b><i>path</i><b> </b><i>rnum</i><b></b></p><p>Performs mixed operations selected at random.</p><p><br/>
+<b>kctreetest tran </b>[<b>-th </b><i>num</i><b></b>]<b> </b>[<b>-it </b><i>num</i><b></b>]<b> </b>[<b>-hard</b>]<b> </b>[<b>-oat</b>|<b>-onl</b>|<b>-onl</b>|<b>-otl</b>|<b>-onr</b>]<b> </b>[<b>-apow </b><i>num</i><b></b>]<b> </b>[<b>-fpow </b><i>num</i><b></b>]<b> </b>[<b>-ts</b>]<b> </b>[<b>-tl</b>]<b> </b>[<b>-tc</b>]<b> </b>[<b>-bnum </b><i>num</i><b></b>]<b> </b>[<b>-psiz </b><i>num</i><b></b>]<b> </b>[<b>-msiz </b><i>num</i><b></b>]<b> </b>[<b>-dfunit </b><i>num</i><b></b>]<b> </b>[<b>-pccap </b><i>num</i><b></b>]<b> </b>[<b>-rcd</b>|<b>-rcld</b>|<b>-rcdd</b>]<b> </b>[<b>-lv</b>]<b> </b><i>path</i><b> </b><i>rnum</i><b></b></p><p>Performs test of transaction.</p> <p>Options feature the following.</p>
+
+<p><b>-th </b><i>num</i> : specifies the number of worker threads.
+<br/>
+<b>-rnd</b> : performs random test.
+<br/>
+<b>-set</b> : performs setting operation only.
+<br/>
+<b>-get</b> : performs getting operation only.
+<br/>
+<b>-getw</b> : performs getting with a buffer operation only.
+<br/>
+<b>-rem</b> : performs removing operation only.
+<br/>
+<b>-etc</b> : performs miscellaneous operations.
+<br/>
+<b>-tran</b> : performs transaction.
+<br/>
+<b>-oat</b> : opens the database with the auto transaction option.
+<br/>
+<b>-oas</b> : opens the database with the auto synchronization option.
+<br/>
+<b>-onl</b> : opens the database with the no locking option.
+<br/>
+<b>-otl</b> : opens the database with the try locking option.
+<br/>
+<b>-onr</b> : opens the database with the no auto repair option.
+<br/>
+<b>-apow </b><i>num</i> : specifies the power of the alignment of record size.
+<br/>
+<b>-fpow </b><i>num</i> : specifies the power of the capacity of the free block pool.
+<br/>
+<b>-ts</b> : tunes the database with the small option.
+<br/>
+<b>-tl</b> : tunes the database with the linear option.
+<br/>
+<b>-tc</b> : tunes the database with the compression option.
+<br/>
+<b>-bnum </b><i>num</i> : specifies the number of buckets of the hash table.
+<br/>
+<b>-psiz </b><i>num</i> : specifies the size of each page.
+<br/>
+<b>-msiz </b><i>num</i> : specifies the size of the memory-mapped region.
+<br/>
+<b>-dfunit </b><i>num</i> : specifies the unit step number of auto defragmentation.
+<br/>
+<b>-pccap </b><i>num</i> : specifies the capacity size of the page cache.
+<br/>
+<b>-rcd</b> : use the decimal comparator instead of the lexical one.
+<br/>
+<b>-rcld</b> : use the lexical descending comparator instead of the ascending one.
+<br/>
+<b>-rcdd</b> : use the decimal descending comparator instead of the lexical one.
+<br/>
+<b>-lv</b> : reports all errors.
+<br/>
+<b>-it </b><i>num</i> : specifies the number of repetition.
+<br/>
+<b>-hard</b> : performs physical synchronization.
+</p>
+<p>This command returns 0 on success, another on failure.</p>
+ <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-kctreemgr/">kctreemgr</a></b>(1)</p>

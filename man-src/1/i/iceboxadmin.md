@@ -8,31 +8,25 @@ url: "/docs/linux/man/1-iceboxadmin/"
 description: "iceboxadmin – The IceBox administrative utility."
 ---
 
-<p> iceboxadmin &#8211; The IceBox administrative utility.</p>
-<h2>SYNOPSIS</h2>
-<p> iceboxadmin [options] [command&#8230;] </p>
-<h2>DESCRIPTION</h2>
-<p> The IceBox administrative utility. Full documentation for iceboxadmin is available online at:<br/>
- &quot;<a rel="nofollow" href="http://doc.zeroc.com/display/Ice/IceBox+Administration#IceBoxAdministration-IceBoxAdministrativeUtility">http://doc.zeroc.com/display/Ice/IceBox+Administration#IceBoxAdministration-IceBoxAdministrativeUtility</a>&quot;. </p>
-<h2>OPTIONS</h2>
-<dl>
-<dt><code>-h</code>, <code>--help</code></dt>
-<dd>
- Displays a help message. </dd>
-<dt><code>-v</code>, <code>--version</code></dt>
-<dd> Displays the Ice version. </dd>
-</dl>
-<h2>COMMANDS</h2>
-<dl>
-<dt><code>start</code> <code>SERVICE</code></dt>
-<dd>
- Start a service. </dd>
-<dt><code>stop</code> <code>SERVICE</code></dt>
-<dd>
- Stop a service. </dd>
-<dt><code>shutdown</code></dt>
-<dd>
- Shutdown the server. </dd>
-</dl>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-icebox/">icebox</a></code>(1), <code><a href="/docs/linux/man/1-iceboxnet/">iceboxnet</a></code>(1) </p>
+<p>iceboxadmin – The IceBox administrative utility.</p>
+ <h2>SYNOPSIS</h2>
+<pre><code>iceboxadmin [options] [command...]</code></pre><h2>DESCRIPTION</h2>
+<p>The IceBox administrative utility. Full documentation for iceboxadmin is available online at: <br/> https://docs.zeroc.com/ice/3.8/cpp/icebox-administration#IceBoxAdministration-IceBoxAdministrativeUtility</p>
+ <h2>OPTIONS</h2>
+<dl> 
+<dt><b>-h</b>, <b>--help</b></dt> 
+<dd>Displays a help message.  </dd> 
+<dt><b>-v</b>, <b>--version</b></dt> 
+<dd>Displays the Ice version.  </dd>
+</dl> <h2>COMMANDS</h2>
+<dl> 
+<dt><b>status</b> <b>SERVICE</b></dt> 
+<dd>Shows whether a service is running or stopped.  </dd> 
+<dt><b>start</b> <b>SERVICE</b></dt> 
+<dd>Start a service.  </dd> 
+<dt><b>stop</b> <b>SERVICE</b></dt> 
+<dd>Stop a service.  </dd> 
+<dt><b>shutdown</b></dt> 
+<dd>Shutdown the server.  </dd>
+</dl> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-icebox/">icebox</a></b>(1)</p>

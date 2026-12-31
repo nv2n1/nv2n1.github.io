@@ -8,85 +8,72 @@ url: "/docs/linux/man/1-kchashmgr/"
 description: "kchashmgr – command line interface to manage the file hash database"
 ---
 
-<p> kchashmgr &#8211; command line interface to manage the file hash database</p>
-<h2>DESCRIPTION</h2>
-<p> The command `<code>kchashmgr</code>&#8216; is a utility for test and debugging of the file hash database and its applications. `<i>path</i>&#8216; specifies the path of a database file. `<i>key</i>&#8216; specifies the key of a record. `<i>value</i>&#8216; specifies the value of a record. `<i>file</i>&#8216; specifies the input/output file. </p>
-<dl>
-<dd>
- <code>kchashmgr create </code>[<code>-otr</code>][<code>-onl</code>|<code>-otl</code>|<code>-onr</code>][<code>-apow </code><i>num</i>][<code>-fpow </code><i>num</i>][<code>-ts</code>][<code>-tl</code>][<code>-tc</code>][<code>-bnum </code><i>num</i>]<i>path</i></dd>
-<dl>
-<dd> Creates a database file.</dd></dl>
-<p> <code>kchashmgr inform </code>[<code>-onl</code>|<code>-otl</code>|<code>-onr</code>][<code>-st</code>]<i>path</i></p>
-<dl>
-<dd> Prints status information.</dd></dl>
-<p> <code>kchashmgr set </code>[<code>-onl</code>|<code>-otl</code>|<code>-onr</code>][<code>-add</code>|<code>-app</code>|<code>-rep</code>|<code>-inci</code>|<code>-incd</code>][<code>-sx</code>]<i>path</i><i>key</i><i>value</i></p>
-<dl>
-<dd> Stores a record.</dd></dl>
-<p> <code>kchashmgr remove </code>[<code>-onl</code>|<code>-otl</code>|<code>-onr</code>][<code>-sx</code>]<i>path</i><i>key</i></p>
-<dl>
-<dd> Removes a record.</dd></dl>
-<p> <code>kchashmgr get </code>[<code>-onl</code>|<code>-otl</code>|<code>-onr</code>][<code>-rm</code>][<code>-sx</code>][<code>-px</code>][<code>-pz</code>]<i>path</i><i>key</i></p>
-<dl>
-<dd> Prints the value of a record.</dd></dl>
-<p> <code>kchashmgr list </code>[<code>-onl</code>|<code>-otl</code>|<code>-onr</code>][<code>-max </code><i>num</i>][<code>-rm</code>][<code>-sx</code>][<code>-pv</code>][<code>-px</code>]<i>path</i>[<i>key</i>]</p>
-<dl>
-<dd> Prints keys of all records, separated by line feeds.</dd></dl>
-<p> <code>kchashmgr clear </code>[<code>-onl</code>|<code>-otl</code>|<code>-onr</code>]<i>path</i></p>
-<dl>
-<dd> Removes all records of a database.</dd></dl>
-<p> <code>kchashmgr import </code>[<code>-onl</code>|<code>-otl</code>|<code>-onr</code>][<code>-sx</code>]<i>path</i>[<i>file</i>]</p>
-<dl>
-<dd> Imports records from a TSV file.</dd></dl>
-<p> <code>kchashmgr copy </code>[<code>-onl</code>|<code>-otl</code>|<code>-onr</code>]<i>path</i><i>file</i></p>
-<dl>
-<dd> Copies the whole database.</dd></dl>
-<p> <code>kchashmgr dump </code>[<code>-onl</code>|<code>-otl</code>|<code>-onr</code>]<i>path</i>[<i>file</i>]</p>
-<dl>
-<dd> Dumps records into a snapshot file.</dd></dl>
-<p> <code>kchashmgr load </code>[<code>-otr</code>][<code>-onl</code>|<code>-otl</code>|<code>-onr</code>]<i>path</i>[<i>file</i>]</p>
-<dl>
-<dd> Loads records from a snapshot file.</dd></dl>
-<p> <code>kchashmgr defrag </code>[<code>-onl</code>|<code>-otl</code>|<code>-onr</code>]<i>path</i></p>
-<dl>
-<dd> Performs defragmentation.</dd></dl>
-<p> <code>kchashmgr setbulk </code>[<code>-onl</code>|<code>-otl</code>|<code>-onr</code>]<i>path</i><i>key</i><i>value</i><code> &#8230;</code></p>
-<dl>
-<dd> Store records at once.</dd></dl>
-<p> <code>kchashmgr removebulk </code>[<code>-onl</code>|<code>-otl</code>|<code>-onr</code>][<code>-sx</code>]<i>path</i><i>key</i><code> &#8230;</code></p>
-<dl>
-<dd> Remove records at once.</dd></dl>
-<p> <code>kchashmgr getbulk </code>[<code>-onl</code>|<code>-otl</code>|<code>-onr</code>][<code>-sx</code>][<code>-px</code>]<i>path</i><i>key</i><code> &#8230;</code></p>
-<dl>
-<dd> Retrieve records at once.</dd></dl>
-<p> <code>kchashmgr check </code>[<code>-onl</code>|<code>-otl</code>|<code>-onr</code>]<i>path</i></p>
-<dl>
-<dd> Checks consistency.</dd></dl>
-</dl>
-<p> Options feature the following. </p>
-<dl>
-<dd> <code>-otr</code> : opens the database with the truncation option.<br/>
- <code>-onl</code> : opens the database with the no locking option.<br/>
- <code>-otl</code> : opens the database with the try locking option.<br/>
- <code>-onr</code> : opens the database with the no auto repair option.<br/>
- <code>-apow </code><i>num</i> : specifies the power of the alignment of record size.<br/>
- <code>-fpow </code><i>num</i> : specifies the power of the capacity of the free block pool.<br/>
- <code>-ts</code> : tunes the database with the small option.<br/>
- <code>-tl</code> : tunes the database with the linear option.<br/>
- <code>-tc</code> : tunes the database with the compression option.<br/>
- <code>-bnum </code><i>num</i> : specifies the number of buckets of the hash table.<br/>
- <code>-st</code> : prints miscellaneous information.<br/>
- <code>-add</code> : performs adding operation.<br/>
- <code>-app</code> : performs appending operation.<br/>
- <code>-rep</code> : performs replacing operation.<br/>
- <code>-inci</code> : performs integer increment operation.<br/>
- <code>-incd</code> : performs real number increment operation.<br/>
- <code>-sx</code> : the input data is evaluated as a hexadecimal data string.<br/>
- <code>-rm</code> : removes the record.<br/>
- <code>-px</code> : the output data is converted into a hexadecimal data string.<br/>
- <code>-pz</code> : does not append line feed at the end of the output.<br/>
- <code>-max </code><i>num</i> : specifies the maximum number of shown records.<br/>
- <code>-pv</code> : prints values of records also.
-</dd></dl>
-<p> This command returns 0 on success, another on failure. </p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-kchashtest/">kchashtest</a></code>(1) </p>
+<p>kchashmgr – command line interface to manage the file hash database</p>
+ <h2>DESCRIPTION</h2>
+<p>The command `<b>kchashmgr</b>' is a utility for test and debugging of the file hash database and its applications. `<i>path</i>' specifies the path of a database file. `<i>key</i>' specifies the key of a record. `<i>value</i>' specifies the value of a record. `<i>file</i>' specifies the input/output file.</p>
+
+<p><br/>
+<b>kchashmgr create </b>[<b>-otr</b>]<b> </b>[<b>-onl</b>|<b>-otl</b>|<b>-onr</b>]<b> </b>[<b>-apow </b><i>num</i><b></b>]<b> </b>[<b>-fpow </b><i>num</i><b></b>]<b> </b>[<b>-ts</b>]<b> </b>[<b>-tl</b>]<b> </b>[<b>-tc</b>]<b> </b>[<b>-bnum </b><i>num</i><b></b>]<b> </b><i>path</i><b></b></p><p>Creates a database file.</p><p><br/>
+<b>kchashmgr inform </b>[<b>-onl</b>|<b>-otl</b>|<b>-onr</b>]<b> </b>[<b>-st</b>]<b> </b><i>path</i><b></b></p><p>Prints status information.</p><p><br/>
+<b>kchashmgr set </b>[<b>-onl</b>|<b>-otl</b>|<b>-onr</b>]<b> </b>[<b>-add</b>|<b>-app</b>|<b>-rep</b>|<b>-inci</b>|<b>-incd</b>]<b> </b>[<b>-sx</b>]<b> </b><i>path</i><b> </b><i>key</i><b> </b><i>value</i><b></b></p><p>Stores a record.</p><p><br/>
+<b>kchashmgr remove </b>[<b>-onl</b>|<b>-otl</b>|<b>-onr</b>]<b> </b>[<b>-sx</b>]<b> </b><i>path</i><b> </b><i>key</i><b></b></p><p>Removes a record.</p><p><br/>
+<b>kchashmgr get </b>[<b>-onl</b>|<b>-otl</b>|<b>-onr</b>]<b> </b>[<b>-rm</b>]<b> </b>[<b>-sx</b>]<b> </b>[<b>-px</b>]<b> </b>[<b>-pz</b>]<b> </b><i>path</i><b> </b><i>key</i><b></b></p><p>Prints the value of a record.</p><p><br/>
+<b>kchashmgr list </b>[<b>-onl</b>|<b>-otl</b>|<b>-onr</b>]<b> </b>[<b>-max </b><i>num</i><b></b>]<b> </b>[<b>-rm</b>]<b> </b>[<b>-sx</b>]<b> </b>[<b>-pv</b>]<b> </b>[<b>-px</b>]<b> </b><i>path</i><b> </b>[<b></b><i>key</i><b></b>]<b></b></p><p>Prints keys of all records, separated by line feeds.</p><p><br/>
+<b>kchashmgr clear </b>[<b>-onl</b>|<b>-otl</b>|<b>-onr</b>]<b> </b><i>path</i><b></b></p><p>Removes all records of a database.</p><p><br/>
+<b>kchashmgr import </b>[<b>-onl</b>|<b>-otl</b>|<b>-onr</b>]<b> </b>[<b>-sx</b>]<b> </b><i>path</i><b> </b>[<b></b><i>file</i><b></b>]<b></b></p><p>Imports records from a TSV file.</p><p><br/>
+<b>kchashmgr copy </b>[<b>-onl</b>|<b>-otl</b>|<b>-onr</b>]<b> </b><i>path</i><b> </b><i>file</i><b></b></p><p>Copies the whole database.</p><p><br/>
+<b>kchashmgr dump </b>[<b>-onl</b>|<b>-otl</b>|<b>-onr</b>]<b> </b><i>path</i><b> </b>[<b></b><i>file</i><b></b>]<b></b></p><p>Dumps records into a snapshot file.</p><p><br/>
+<b>kchashmgr load </b>[<b>-otr</b>]<b> </b>[<b>-onl</b>|<b>-otl</b>|<b>-onr</b>]<b> </b><i>path</i><b> </b>[<b></b><i>file</i><b></b>]<b></b></p><p>Loads records from a snapshot file.</p><p><br/>
+<b>kchashmgr defrag </b>[<b>-onl</b>|<b>-otl</b>|<b>-onr</b>]<b> </b><i>path</i><b></b></p><p>Performs defragmentation.</p><p><br/>
+<b>kchashmgr setbulk </b>[<b>-onl</b>|<b>-otl</b>|<b>-onr</b>]<b> </b><i>path</i><b> </b><i>key</i><b> </b><i>value</i><b> ...</b></p><p>Store records at once.</p><p><br/>
+<b>kchashmgr removebulk </b>[<b>-onl</b>|<b>-otl</b>|<b>-onr</b>]<b> </b>[<b>-sx</b>]<b> </b><i>path</i><b> </b><i>key</i><b> ...</b></p><p>Remove records at once.</p><p><br/>
+<b>kchashmgr getbulk </b>[<b>-onl</b>|<b>-otl</b>|<b>-onr</b>]<b> </b>[<b>-sx</b>]<b> </b>[<b>-px</b>]<b> </b><i>path</i><b> </b><i>key</i><b> ...</b></p><p>Retrieve records at once.</p><p><br/>
+<b>kchashmgr check </b>[<b>-onl</b>|<b>-otl</b>|<b>-onr</b>]<b> </b><i>path</i><b></b></p><p>Checks consistency.</p> <p>Options feature the following.</p>
+
+<p><b>-otr</b> : opens the database with the truncation option.
+<br/>
+<b>-onl</b> : opens the database with the no locking option.
+<br/>
+<b>-otl</b> : opens the database with the try locking option.
+<br/>
+<b>-onr</b> : opens the database with the no auto repair option.
+<br/>
+<b>-apow </b><i>num</i> : specifies the power of the alignment of record size.
+<br/>
+<b>-fpow </b><i>num</i> : specifies the power of the capacity of the free block pool.
+<br/>
+<b>-ts</b> : tunes the database with the small option.
+<br/>
+<b>-tl</b> : tunes the database with the linear option.
+<br/>
+<b>-tc</b> : tunes the database with the compression option.
+<br/>
+<b>-bnum </b><i>num</i> : specifies the number of buckets of the hash table.
+<br/>
+<b>-st</b> : prints miscellaneous information.
+<br/>
+<b>-add</b> : performs adding operation.
+<br/>
+<b>-app</b> : performs appending operation.
+<br/>
+<b>-rep</b> : performs replacing operation.
+<br/>
+<b>-inci</b> : performs integer increment operation.
+<br/>
+<b>-incd</b> : performs real number increment operation.
+<br/>
+<b>-sx</b> : the input data is evaluated as a hexadecimal data string.
+<br/>
+<b>-rm</b> : removes the record.
+<br/>
+<b>-px</b> : the output data is converted into a hexadecimal data string.
+<br/>
+<b>-pz</b> : does not append line feed at the end of the output.
+<br/>
+<b>-max </b><i>num</i> : specifies the maximum number of shown records.
+<br/>
+<b>-pv</b> : prints values of records also.
+</p>
+<p>This command returns 0 on success, another on failure.</p>
+ <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-kchashtest/">kchashtest</a></b>(1)</p>

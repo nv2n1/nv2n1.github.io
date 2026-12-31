@@ -5,79 +5,23 @@ name: "l3build"
 section: "1"
 letter: "l"
 url: "/docs/linux/man/1-l3build/"
-description: "l3build - Checking and building packages"
+description: "l3build"
 ---
 
-l3build - Checking and building packages 
-
-<h2>SYNOPSIS</h2>
-
- l3build &lt;command&gt; [&lt;options&gt;] [&lt;names&gt;]
-
-<h2>DESCRIPTION</h2>
-
- The l3build system is a Lua script for building TeX packages, with particular emphasis on regression testing. It is written in cross-platform Lua code, so can be used by any modern TeX distribution with the texlua interpreter. A package for building with l3build can be written in any TeX dialect; its defaults are set up for LaTeX packages written in the DocStrip style. 
-
- The most commonly used l3build commands are:
-<dl>
-<dt>check
-</dt><dd> Run all automated tests
-</dd><dt>clean
-</dt><dd> Clean out directory tree
-</dd><dt>doc
-</dt><dd> Typesets all documentation files
-</dd><dt>install
-</dt><dd> Installs files into the local texmf tree
-</dd><dt>save
-</dt><dd> Saves test validation log
-</dd><dt>tag
-</dt><dd> Update release tags in files
-</dd><dt>uninstall
-</dt><dd> Uninstalls files from the local texmf tree
-</dd><dt>unpack
-</dt><dd> Unpacks the source files into the build tree</dd></dl>
-
-<h2>OPTIONS</h2>
-
- Various options apply
-<dl>
-<dt>--config|-c
-</dt><dd> Sets the config(s) used for running tests
-</dd><dt>--date
-</dt><dd> Sets the date to insert into sources
-</dd><dt>--dry-run
-</dt><dd> Dry run for install
-</dd><dt>--engine|-e
-</dt><dd> Sets the engine(s) to use for running test
-</dd><dt>--epoch
-</dt><dd> Sets the epoch for tests and typesetting
-</dd><dt>--first
-</dt><dd> Name of first test to run
-</dd><dt>--force|-f
-</dt><dd> Force tests to run if engine is not set up
-</dd><dt>--halt-on-error|-H
-</dt><dd> Stops running tests after the first failure
-</dd><dt>--last
-</dt><dd> Name of last test to run
-</dd><dt>--pdf|-p
-</dt><dd> Check/save PDF files
-</dd><dt>--quiet|-q
-</dt><dd> Suppresses TeX output when unpacking
-</dd><dt>--rerun
-</dt><dd> Skip setup: simply rerun tests
-</dd><dt>--shuffle
-</dt><dd> Shuffle order of tests
-</dd><dt>--texmfhome
-</dt><dd> Location of user texmf tree</dd></dl>
-
-<h2>BUGS</h2>
-
-<h2>AUTHOR</h2>
-
- The LaTeX Project (latex-team [at] latex-project.org) 
-
- Please log issues on the GitHub homepage: <a rel="nofollow" HREF="https://github.com/latex3/l3build/issues.">https://github.com/latex3/l3build/issues.</a>
-
-<h2>SEE ALSO</h2>
-
- See l3build.pdf for more details.
+<p>l3build</p>
+ <h2>SYNOPSIS</h2>
+<pre><code>Usage l3build &lt;target&gt; [&lt;options&gt;] [&lt;names&gt;]</code></pre><h2>DESCRIPTION</h2>
+<p>The &quot;l3build&quot; module is designed to support the development of high-quality LaTeX code by providing:</p>
+<p> <br/> * A unit testing system</p>
+<p> <br/> * Automated typesetting of code sources</p>
+<p> <br/> * A reliable packaging system for CTAN releases</p>
+<p>The bundle consists of a Lua script to run the tasks and a &quot;.tex&quot; file which provides the testing environment. These were originally developed for supporting LaTeX development but are designed such that they can be readily used by others. Full documentation is provided.</p>
+ <h2>COMMANDS</h2>
+<p>Valid targets are: <br/> check Runs all automated tests <br/> clean Cleans out directory tree <br/> ctan Creates CTAN-ready archive <br/> doc Typesets all documentation files <br/> install Installs files into the local texmf tree <br/> manifest Creates a manifest file <br/> save Saves test validation log <br/> tag Updates release tags in files <br/> uninstall Uninstalls files from the local texmf tree <br/> unpack Unpacks the source files into the build tree <br/> upload Sends archive to CTAN for public release</p>
+ <h2>OPTIONS</h2>
+<p>Valid options are: <br/> --config|-c Sets the config(s) used for running tests <br/> --date|-d Sets the date to insert into sources <br/> --debug Runs target in debug mode <br/> --dev Use the development LaTeX format <br/> --dirty Skips cleaning up the test area <br/> --dry-run Dry run for install or upload <br/> --email Email address of CTAN uploader <br/> --engine|-e Sets the engine(s) to use for running test <br/> --epoch Sets the epoch for tests and typesetting <br/> --file|-F Takes the upload announcement from the given file <br/> --first Name of first test to run <br/> --full Installs all files <br/> --halt-on-error|-H Stops running tests after the first failure <br/> --help|-h Prints this message and exits <br/> --last Name of last test to run <br/> --message|-m Text for upload announcement message <br/> --quiet|-q Suppresses TeX output when unpacking <br/> --rerun Skips setup: simply reruns tests <br/> --show-log-on-error Shows the full log of the failure with 'halt-on-error' <br/> --show-saves|-S Shows the invocation to update failing .tlg files <br/> --shuffle Shuffles order of tests <br/> --stdengine|-s Run tests with the std engine (config dependent) <br/> --texmfhome Location of user texmf tree <br/> --version Prints version information and exits</p>
+ <h2>SEE ALSO</h2>
+<p>Full manual available via 'texdoc l3build'.</p>
+<p>Repository : https://github.com/latex3/l3build</p>
+<p>Bug tracker : https://github.com/latex3/l3build/issues</p> <h2>AUTHORS</h2>
+<p>Copyright (C) 2014-2026 The LaTeX Project</p>

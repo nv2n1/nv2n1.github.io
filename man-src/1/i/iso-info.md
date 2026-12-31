@@ -8,45 +8,40 @@ url: "/docs/linux/man/1-iso-info/"
 description: "iso-info – shows Information about an ISO 9660 image"
 ---
 
-<p> iso-info &#8211; shows Information about an ISO 9660 image</p>
-<h2>SYNOPSIS</h2>
-<p> <code>iso-info</code> [<i>OPTION</i>&#8230;]</p>
-<h2>DESCRIPTION</h2>
-<dl>
-<dt><code>-d</code>, <code>--debug</code>=<i>UINT</i></dt>
-<dd> Set debugging to LEVEL</dd>
-<dt><code>-i</code>, <code>--input</code>[=<i>FILE</i>]</dt>
-<dd> Filename to read ISO-9960 image from</dd>
-<dt><code>-f</code></dt>
-<dd> Generate output similar to &#8216;find . <code>-print</code>&#8216;</dd>
-<dt><code>-l</code>, <code>--iso9660</code></dt>
-<dd> output similar to &#8216;ls <code>-lR</code>&#8216; for an ISO 9660 fs</dd>
-<dt><code>-U</code>, <code>--udf</code></dt>
-<dd> output similar to &#8216;ls <code>-lR</code>&#8216; for a UDF fs</dd>
-<dt><code>--no-header</code></dt>
-<dd> Don&#8217;t display header and copyright (for regression</dd>
-<dt><code>--no-joliet</code></dt>
-<dd> Don&#8217;t use Joliet-extension information</dd>
-<dt><code>--no-rock-ridge</code></dt>
-<dd> Don&#8217;t use Rock-Ridge-extension information</dd>
-<dt><code>--no-xa</code></dt>
-<dd> Don&#8217;t use XA-extension information</dd>
-<dt><code>-r</code> <code>--show-rock-ridge</code> UINT Show if image uses Rock-Ridge extensions</dt>
-<dd> A maximum of UINT files will be considered. Use 0 for all files.</dd>
-<dt><code>-q</code>, <code>--quiet</code></dt>
-<dd> Don&#8217;t produce warning output</dd>
-<dt><code>-V</code>, <code>--version</code></dt>
-<dd> display version and copyright information and exit</dd></dl>
-<h3>Help options:</h3>
-<dl>
-<dt>-?, <code>--help</code></dt>
-<dd> Show this help message</dd>
-<dt><code>--usage</code></dt>
-<dd> Display brief usage message</dd></dl>
-<h2>AUTHOR</h2>
-<p> Rocky Bernstein &lt;rocky [at] gnu.org&gt;</p>
-<h2>COPYRIGHT</h2>
-<p> Copyright &#169; 2003-2005, 2007-2008, 2011-2013 R. Bernstein<br/>
- This is free software; see the source for copying conditions. There is NO warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. Have driver: GNU/Linux ioctl and MMC driver Have driver: cdrdao (TOC) disk image driver Have driver: bin/cuesheet disk image driver Have driver: Nero NRG disk image driver Default CD-ROM device: /dev/sr0</p>
-<h2>SEE ALSO</h2>
-<p> <tt><a href="/docs/linux/man/1-cd-info/">cd-info</a>(1)</tt> for information about an ISO-9660 image. <tt><a href="/docs/linux/man/1-cd-read/">cd-read</a>(1)</tt> to read portions of an ISO 9660 image. </p>
+<p>iso-info – shows Information about an ISO 9660 image</p> <h2>SYNOPSIS</h2>
+<pre><code>iso-info [OPTION...]</code></pre><h2>DESCRIPTION</h2>
+<dl> 
+<dt><b>-d</b>, <b>--debug</b>=<i>UINT</i></dt> 
+<dd>Set debugging to LEVEL</dd> 
+<dt><b>-i</b>, <b>--input</b>[=<i>FILE</i>]</dt> 
+<dd>Filename to read ISO-9960 image from</dd> 
+<dt><b>-f</b></dt> 
+<dd>Generate output similar to 'find . <b>-print</b>'</dd> 
+<dt><b>-l</b>, <b>--iso9660</b></dt> 
+<dd>output similar to 'ls <b>-lR</b>' for an ISO 9660 fs</dd> 
+<dt><b>-U</b>, <b>--udf</b></dt> 
+<dd>output similar to 'ls <b>-lR</b>' for a UDF fs</dd> 
+<dt><b>--no-header</b></dt> 
+<dd>Don't display header and copyright (for regression</dd> 
+<dt><b>--no-joliet</b></dt> 
+<dd>Don't use Joliet-extension information</dd> 
+<dt><b>--no-rock-ridge</b></dt> 
+<dd>Don't use Rock-Ridge-extension information</dd> 
+<dt><b>--no-xa</b></dt> 
+<dd>Don't use XA-extension information</dd> 
+<dt><b>-r</b> <b>--show-rock-ridge</b> UINT Show if image uses Rock-Ridge extensions</dt> 
+<dd>A maximum of UINT files will be considered. Use 0 for all files.</dd> 
+<dt><b>-q</b>, <b>--quiet</b></dt> 
+<dd>Don't produce warning output</dd> 
+<dt><b>-V</b>, <b>--version</b></dt> 
+<dd>display version and copyright information and exit</dd>
+</dl> <h3>Help options:</h3>
+<dl> 
+<dt>-?, <b>--help</b></dt> 
+<dd>Show this help message</dd> 
+<dt><b>--usage</b></dt> 
+<dd>Display brief usage message</dd>
+</dl> <h2>AUTHOR</h2>
+<p>Rocky Bernstein &lt;rocky@gnu.org&gt;</p> <h2>COPYRIGHT</h2>
+<p>Copyright © 2003-2005, 2007-2008, 2011-2015, 2017, 2025 R. Bernstein <br/> This is free software; see the source for copying conditions. There is NO warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. Have driver: GNU/Linux ioctl and MMC driver Have driver: cdrdao (TOC) disk image driver Have driver: bin/cuesheet disk image driver Have driver: Nero NRG disk image driver No CD-ROM device found.</p> <h2>SEE ALSO</h2>
+<p><a href="/docs/linux/man/1-cd-info/">cd-info</a>(1) for information about an ISO-9660 image. <a href="/docs/linux/man/1-cd-read/">cd-read</a>(1) to read portions of an ISO 9660 image.</p>

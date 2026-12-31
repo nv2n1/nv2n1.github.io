@@ -8,27 +8,31 @@ url: "/docs/linux/man/1-ldo65/"
 description: "ldo65 – linker for o65 object files"
 ---
 
-<p> ldo65 &#8211; linker for o65 object files</p>
-<h2>SYNOPSIS</h2>
-<p> <code>ldo65</code> [<i>OPTION</i>]&#8230; <i>FILE</i>&#8230; </p>
-<h2>DESCRIPTION</h2>
-<p> <code>ldo65</code> is a linker for files in the `o65&#8242; object format, formerly <code>ld65</code> but renamed to avoid conflicts with the <code>cc65</code> package (a separate product). </p>
-<h2>OPTIONS</h2>
-<dl>
-<dt><code>-b? addr</code></dt>
-<dd> Relocate segment <code>?</code> to <code>addr</code>. <code>?</code> must be either t, d, b or z to indicate the text, data, bss or zero segment respectively. See the <code><a href="/docs/linux/man/1-xa/">xa</a></code>(1) man page for an explanation.</dd>
-<dt><code>-o filename</code></dt>
-<dd> Set output filename. The default is <code>a.o65</code>.</dd>
-<dt><code>-G</code></dt>
-<dd> Suppress writing of globals.</dd>
-<dt><code>--help</code></dt>
-<dd> Show summary of options.</dd>
-<dt><code>--version</code></dt>
-<dd> Show version of program. </dd>
-</dl>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-file65/">file65</a></code>(1), <code><a href="/docs/linux/man/1-printcbm/">printcbm</a></code>(1), <code><a href="/docs/linux/man/1-reloc65/">reloc65</a></code>(1), <code><a href="/docs/linux/man/1-uncpk/">uncpk</a></code>(1), <code>dxa</code>(1), <code><a href="/docs/linux/man/1-xa/">xa</a></code>(1) </p>
-<h2>AUTHOR</h2>
-<p> This manual page was written by David Weinehall &lt;tao [at] acc.umu.se&gt; and Cameron Kaiser &lt;ckaiser [at] floodgap.com&gt;. Original xa package (C)1989-1997 Andre Fachat. Additional changes (C)1989-2006 Andre Fachat, Jolse Maginnis, David Weinehall and Cameron Kaiser. The current maintainer is Cameron Kaiser. </p>
-<h2>WEBSITE</h2>
-<p> <a rel="nofollow" href="http://www.floodgap.com/retrotech/xa/">http://www.floodgap.com/retrotech/xa/</a> </p>
+<p>ldo65 – linker for o65 object files</p>
+ <h2>SYNOPSIS</h2>
+<pre><code>ldo65 [OPTION]... FILE...</code></pre><h2>DESCRIPTION</h2>
+<p><b>ldo65</b> is a linker for files in the o65 object format, formerly <b>ld65</b> but renamed to avoid conflicts with the <b>cc65</b> package (a separate product).</p>
+ <h2>OPTIONS</h2>
+<dl> 
+<dt><b>-b? addr</b></dt> 
+<dd>Relocate segment <b>?</b> to <b>addr</b>. <b>?</b> must be either t, d, b or z to indicate the text, data, bss or zero segment respectively. See the <b><a href="/docs/linux/man/1-xa/">xa</a></b>(1) man page for an explanation.</dd> 
+<dt><b>-o filename</b></dt> 
+<dd>Set output filename. The default is <b>a.o65</b>.</dd> 
+<dt><b>-L name</b></dt> 
+<dd>Allow label <b>name</b> to remain undefined, even after linking. This option may be specified multiple times for multiple labels.</dd> 
+<dt><b>-U</b></dt> 
+<dd>Allow any label to remain undefined, even after linking.</dd> 
+<dt><b>-G</b></dt> 
+<dd>Suppress writing of globals.</dd> 
+<dt><b>-g name</b></dt> 
+<dd>Only export global <b>name</b>. This option may be specified multiple times for multiple globals.</dd> 
+<dt><b>--help</b></dt> 
+<dd>Show summary of options.</dd> 
+<dt><b>--version</b></dt> 
+<dd>Show version of program.  </dd>
+</dl> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-file65/">file65</a></b>(1), <b><a href="/docs/linux/man/1-reloc65/">reloc65</a></b>(1), <b><a href="/docs/linux/man/1-uncpk/">uncpk</a></b>(1), <b>dxa</b>(1), <b><a href="/docs/linux/man/1-xa/">xa</a></b>(1)</p>
+ <h2>AUTHOR</h2>
+<p>This manual page was written by David Weinehall &lt;tao@acc.umu.se&gt; and Cameron Kaiser &lt;ckaiser@floodgap.com&gt;. Original xa package (C)1989-1997 Andre Fachat. Additional changes (C)1989-2024 Andre Fachat, Jolse Maginnis, David Weinehall and Cameron Kaiser. The current maintainer is Cameron Kaiser.</p>
+ <h2>WEBSITE</h2>
+<p>http://www.floodgap.com/retrotech/xa/</p>

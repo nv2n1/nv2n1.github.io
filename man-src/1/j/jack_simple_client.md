@@ -8,14 +8,9 @@ url: "/docs/linux/man/1-jack_simple_client/"
 description: "jack_simple_client – The JACK Audio Connection Kit example client"
 ---
 
-<p> jack_simple_client &#8211; The JACK Audio Connection Kit example client</p>
-<h2>SYNOPSYS</h2>
-<p> <code>jack_simple_client</code> client-name </p>
-<p> The client-name must be a yet unused client name.</p>
-<h2>DESCRIPTION</h2>
-<p> <code>jack_simple_client</code> is an example client for the JACK Audio Connection Kit. It creates two ports (client-name:input and client-name:output) that pass the data unmodified.</p>
-<h2>EXAMPLE</h2>
-<p> jack_simple_client in_process_test</p>
-<h2>AUTHOR</h2>
-<p> Jeremy Hall </p>
-<p> This manpage was written by Robert Jordens &lt;jordens [at] debian.org&gt; for Debian. </p>
+<p>jack_simple_client – The JACK Audio Connection Kit example client</p> <h2>SYNOPSIS</h2>
+<p>jack_simple_client client-name</p><p>The client-name must be a yet unused client name.</p><h2>DESCRIPTION</h2>
+<p><b>jack_simple_client</b> is an example client for the JACK Audio Connection Kit. It creates two output ports (client-name:output1 and client-name:output2) and plays a sine wave to these ports.</p> <h2>EXAMPLE</h2>
+<p>jack_simple_client in_process_test</p> <h2>AUTHOR</h2>
+<p>Jeremy Hall</p>
+<p>This manpage was written by Robert Jordens &lt;jordens@debian.org&gt; for Debian.</p>

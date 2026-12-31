@@ -8,31 +8,26 @@ url: "/docs/linux/man/1-kcprototest/"
 description: "kcprototest – command line interface to test the prototype database"
 ---
 
-<p> kcprototest &#8211; command line interface to test the prototype database</p>
-<h2>DESCRIPTION</h2>
-<p> The command `<code>kcprototest</code>&#8216; is a utility for facility test and performance test of the prototype database. This command is used in the following format. `<i>rnum</i>&#8216; specifies the number of iterations. </p>
-<dl>
-<dd>
- <code>kcprototest order </code>[<code>-tree</code>][<code>-th </code><i>num</i>][<code>-rnd</code>][<code>-etc</code>][<code>-tran</code>]<i>rnum</i></dd>
-<dl>
-<dd> Performs in-order tests.</dd></dl>
-<p> <code>kcprototest queue </code>[<code>-tree</code>][<code>-th </code><i>num</i>][<code>-it </code><i>num</i>][<code>-rnd</code>]<i>rnum</i></p>
-<dl>
-<dd> Performs queuing operations.</dd></dl>
-<p> <code>kcprototest wicked </code>[<code>-tree</code>][<code>-th </code><i>num</i>][<code>-it </code><i>num</i>]<i>rnum</i></p>
-<dl>
-<dd> Performs mixed operations selected at random.</dd></dl>
-<p> <code>kcprototest tran </code>[<code>-tree</code>][<code>-th </code><i>num</i>][<code>-it </code><i>num</i>]<i>rnum</i></p>
-<dl>
-<dd> Performs test of transaction.</dd></dl>
-</dl>
-<p> Options feature the following. </p>
-<dl>
-<dd> <code>-tree</code> : test the prototype tree database instead of the prototype hash database.<br/>
- <code>-th </code><i>num</i> : specifies the number of worker threads.<br/>
- <code>-rnd</code> : performs random test.<br/>
- <code>-etc</code> : performs miscellaneous operations.<br/>
- <code>-tran</code> : performs transaction.<br/>
- <code>-it </code><i>num</i> : specifies the number of repetition.
-</dd></dl>
-<p> This command returns 0 on success, another on failure. </p>
+<p>kcprototest – command line interface to test the prototype database</p>
+ <h2>DESCRIPTION</h2>
+<p>The command `<b>kcprototest</b>' is a utility for facility test and performance test of the prototype database. This command is used in the following format. `<i>rnum</i>' specifies the number of iterations.</p>
+
+<p><br/>
+<b>kcprototest order </b>[<b>-tree</b>]<b> </b>[<b>-th </b><i>num</i><b></b>]<b> </b>[<b>-rnd</b>]<b> </b>[<b>-etc</b>]<b> </b>[<b>-tran</b>]<b> </b><i>rnum</i><b></b></p><p>Performs in-order tests.</p><p><br/>
+<b>kcprototest queue </b>[<b>-tree</b>]<b> </b>[<b>-th </b><i>num</i><b></b>]<b> </b>[<b>-it </b><i>num</i><b></b>]<b> </b>[<b>-rnd</b>]<b> </b><i>rnum</i><b></b></p><p>Performs queuing operations.</p><p><br/>
+<b>kcprototest wicked </b>[<b>-tree</b>]<b> </b>[<b>-th </b><i>num</i><b></b>]<b> </b>[<b>-it </b><i>num</i><b></b>]<b> </b><i>rnum</i><b></b></p><p>Performs mixed operations selected at random.</p><p><br/>
+<b>kcprototest tran </b>[<b>-tree</b>]<b> </b>[<b>-th </b><i>num</i><b></b>]<b> </b>[<b>-it </b><i>num</i><b></b>]<b> </b><i>rnum</i><b></b></p><p>Performs test of transaction.</p> <p>Options feature the following.</p>
+
+<p><b>-tree</b> : test the prototype tree database instead of the prototype hash database.
+<br/>
+<b>-th </b><i>num</i> : specifies the number of worker threads.
+<br/>
+<b>-rnd</b> : performs random test.
+<br/>
+<b>-etc</b> : performs miscellaneous operations.
+<br/>
+<b>-tran</b> : performs transaction.
+<br/>
+<b>-it </b><i>num</i> : specifies the number of repetition.
+</p>
+<p>This command returns 0 on success, another on failure.</p>
