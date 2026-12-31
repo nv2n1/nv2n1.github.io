@@ -5,242 +5,46 @@ name: "voms-proxy-info3"
 section: "1"
 letter: "v"
 url: "/docs/linux/man/1-voms-proxy-info3/"
-description: "voms-proxy-info – prints informations about a proxy with VOMS extensions"
+description: "voms-proxy-info – prints information about a proxy with VOMS extensions"
 ---
 
-<p> voms-proxy-info &#8211; prints informations about a proxy with VOMS extensions </p>
-<h2>SYNOPSIS</h2>
-<p> <code>voms-proxy-info</code> [options]</p>
-<h2>DESCRIPTION</h2>
-<p> The voms-proxy-info command prints information about a proxy, including information about the VOMS extension. </p>
-<p> The default location of the proxy is </p>
-<dl>
-<dd>
-<pre>
- /tmp/x509up_u&lt;user_id&gt;
-</pre>
-</dd></dl>
-<p> where user_id is the effective user id of the user running the command. A non-standard location for the proxy can be specified using the <code>-file</code> option.</p>
-<h2>OPTIONS</h2>
-<p> Options may be specified indifferently with either a &quot;-&quot; or &quot;&#8211;&quot; prefix. </p>
-<p> <code>--acexists &lt;voname&gt;</code> </p>
-<dl>
-<dd>
-<pre>
-Returns 0 if AC exists corresponding to voname, 1 otherwise
-</pre>
-</dd></dl>
-<p> <code>--acissuer</code> </p>
-<dl>
-<dd>
-<pre>
-Prints the DN of AC issuer (certificate signer)
-</pre>
-</dd></dl>
-<p> <code>--acsubject</code> </p>
-<dl>
-<dd>
-<pre>
-Prints the distinguished name (DN) of AC subject
-</pre>
-</dd></dl>
-<p> <code>--actimeleft</code> </p>
-<dl>
-<dd>
-<pre>
-Prints time (in seconds) until AC expires
-</pre>
-</dd></dl>
-<p> <code>--all</code> </p>
-<dl>
-<dd>
-<pre>
-All proxy options in a human readable format
-</pre>
-</dd></dl>
-<p> <code>-b,--bits &lt;B&gt;</code> </p>
-<dl>
-<dd>
-<pre>
-[option to -exists] strength requirement for proxy to be valid
-</pre>
-</dd></dl>
-<p> <code>--chain</code> </p>
-<dl>
-<dd>
-<pre>
-Prints information about the whole proxy certificate chain (CA excluded)
-</pre>
-</dd></dl>
-<p> <code>--conf &lt;file&gt;</code> </p>
-<dl>
-<dd>
-<pre>
-Read options from &lt;file&gt;
-</pre>
-</dd></dl>
-<p> <code>--debug</code> </p>
-<dl>
-<dd>
-<pre>
-Enables extra debug output
-</pre>
-</dd></dl>
-<p> <code>-e,--exists</code> </p>
-<dl>
-<dd>
-<pre>
-Returns 0 if valid proxy exists, 1 otherwise
-</pre>
-</dd></dl>
-<p> <code>--file &lt;proxyfile&gt;</code> </p>
-<dl>
-<dd>
-<pre>
-Reads information from file &lt;proxyfile&gt;
-</pre>
-</dd></dl>
-<p> <code>--fqan</code> </p>
-<dl>
-<dd>
-<pre>
-Prints VOMS fully qualified attribute names (FQANs)
-</pre>
-</dd></dl>
-<p> <code>--help</code> </p>
-<dl>
-<dd>
-<pre>
-Displays helps and exits
-</pre>
-</dd></dl>
-<p> <code>--hours &lt;H&gt;</code> </p>
-<dl>
-<dd>
-<pre>
-[option to -exists] time requirement for proxy to be valid (deprecated, use -valid instead)
-</pre>
-</dd></dl>
-<p> <code>--identity</code> </p>
-<dl>
-<dd>
-<pre>
-Prints the DN of the identity represented by the proxy
-</pre>
-</dd></dl>
-<p> <code>--issuer</code> </p>
-<dl>
-<dd>
-<pre>
-Prints the proxy issuer DN
-</pre>
-</dd></dl>
-<p> <code>-k,--keyusage</code> </p>
-<dl>
-<dd>
-<pre>
-Prints content of the KeyUsage extension
-</pre>
-</dd></dl>
-<p> <code>-p,--path</code> </p>
-<dl>
-<dd>
-<pre>
-Prints the proxy file pathname
-</pre>
-</dd></dl>
-<p> <code>--serial</code> </p>
-<dl>
-<dd>
-<pre>
-Prints the AC serial number
-</pre>
-</dd></dl>
-<p> <code>--strength</code> </p>
-<dl>
-<dd>
-<pre>
-Prints the proxy key size (in bits)
-</pre>
-</dd></dl>
-<p> <code>--subject</code> </p>
-<dl>
-<dd>
-<pre>
-Prints the proxy subject Distinguished name (DN)
-</pre>
-</dd></dl>
-<p> <code>--text</code> </p>
-<dl>
-<dd>
-<pre>
-Prints all information regarding the certificate
-</pre>
-</dd></dl>
-<p> <code>--timeleft</code> </p>
-<dl>
-<dd>
-<pre>
-Prints time (in seconds) until proxy expires
-</pre>
-</dd></dl>
-<p> <code>--type</code> </p>
-<dl>
-<dd>
-<pre>
-Prints the proxy type (full or limited)
-</pre>
-</dd></dl>
-<p> <code>--uri</code> </p>
-<dl>
-<dd>
-<pre>
-Prints the URI of the VOMS server that issued the attributes
-</pre>
-</dd></dl>
-<p> <code>--usage</code> </p>
-<dl>
-<dd>
-<pre>
-Displays helps and exits
-</pre>
-</dd></dl>
-<p> <code>--valid &lt;H:M&gt;</code> </p>
-<dl>
-<dd>
-<pre>
-[option to -exists] time requirement for proxy to be valid
-</pre>
-</dd></dl>
-<p> <code>--version</code> </p>
-<dl>
-<dd>
-<pre>
-Displays version
-</pre>
-</dd></dl>
-<p> <code>--vo</code> </p>
-<dl>
-<dd>
-<pre>
-Prints the vo name
-</pre>
-</dd></dl>
-<h2>BUGS</h2>
-<p> To report bugs or ask for support, use GGUS: <a rel="nofollow" href="https://ggus.eu/pages/home.php">https://ggus.eu/pages/home.php</a></p>
-<h2>AUTHORS</h2>
-<p> Andrea Ceccanti &lt;andrea.ceccanti [at] cnaf.infn.it&gt; </p>
-<p> Daniele Andreotti &lt;daniele.andreotti [at] cnaf.infn.it&gt; </p>
-<p> Valerio Venturi &lt;valerio.venturi [at] cnaf.infn.it&gt;</p>
-<h2>SEE ALSO</h2>
-<p> voms-proxy-destroy(1), voms-proxy-info(1), <a href="/docs/linux/man/5-vomses/">vomses</a>(5), <a href="/docs/linux/man/5-vomsdir/">vomsdir</a>(5)</p>
-<h2>COPYING</h2>
-<p> Copyright 2012 Istituto Nazionale di Fisica Nucleare </p>
-<p> Licensed under the Apache License, Version 2.0 (the &quot;License&quot;); you may not use this file except in compliance with the License. You may obtain a copy of the License at </p>
-<dl>
-<dd>
-<pre>
-<a rel="nofollow" href="http://www.apache.org/licenses/LICENSE-2.0">http://www.apache.org/licenses/LICENSE-2.0</a>
-</pre>
-</dd></dl>
-<p> Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on an &quot;AS IS&quot; BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License. </p>
+<p>voms-proxy-info – prints information about a proxy with VOMS extensions</p> <h2>SYNOPSIS</h2>
+<pre><code>voms-proxy-info [options]</code></pre><h2>DESCRIPTION</h2>
+<p>The voms-proxy-info command prints information about a proxy, including information about the VOMS extension.</p>
+<p>The default location of the proxy is</p>
+ <pre> /tmp/x509up_u&lt;user_id&gt;</pre> <p>where user_id is the effective user id of the user running the command. A non-standard location for the proxy can be specified using the <b>-file</b> option.</p> <h2>OPTIONS</h2>
+<p>Options may be specified indifferently with either a &quot;-&quot; or &quot;--&quot; prefix.</p>
+<p><b>--acexists &lt;voname&gt;</b></p>
+ <pre>Returns 0 if AC exists corresponding to voname, 1 otherwise</pre> <p><b>--acissuer</b></p>
+ <pre>Prints the DN of AC issuer (certificate signer)</pre> <p><b>--acsubject</b></p>
+ <pre>Prints the distinguished name (DN) of AC subject</pre> <p><b>--actimeleft</b></p>
+ <pre>Prints time (in seconds) until AC expires</pre> <p><b>--all</b></p>
+ <pre>All proxy options in a human readable format</pre> <p><b>-b,--bits &lt;B&gt;</b></p>
+ <pre>[option to -exists] strength requirement for proxy to be valid</pre> <p><b>--chain</b></p>
+ <pre>Prints information about the whole proxy certificate chain (CA excluded)</pre> <p><b>--conf &lt;file&gt;</b></p>
+ <pre>Read options from &lt;file&gt;</pre> <p><b>--debug</b></p>
+ <pre>Enables extra debug output</pre> <p><b>-e,--exists</b></p>
+ <pre>Returns 0 if valid proxy exists, 1 otherwise</pre> <p><b>--file &lt;proxyfile&gt;</b></p>
+ <pre>Reads information from file &lt;proxyfile&gt;</pre> <p><b>--fqan</b></p>
+ <pre>Prints VOMS fully qualified attribute names (FQANs)</pre> <p><b>--help</b></p>
+ <pre>Displays helps and exits</pre> <p><b>--hours &lt;H&gt;</b></p>
+ <pre>[option to -exists] time requirement for proxy to be valid (deprecated, use -valid instead)</pre> <p><b>--identity</b></p>
+ <pre>Prints the DN of the identity represented by the proxy</pre> <p><b>--issuer</b></p>
+ <pre>Prints the proxy issuer DN</pre> <p><b>-k,--keyusage</b></p>
+ <pre>Prints content of the KeyUsage extension</pre> <p><b>-p,--path</b></p>
+ <pre>Prints the proxy file pathname</pre> <p><b>--serial</b></p>
+ <pre>Prints the AC serial number</pre> <p><b>--strength</b></p>
+ <pre>Prints the proxy key size (in bits)</pre> <p><b>--subject</b></p>
+ <pre>Prints the proxy subject Distinguished name (DN)</pre> <p><b>--text</b></p>
+ <pre>Prints all information regarding the certificate</pre> <p><b>--timeleft</b></p>
+ <pre>Prints time (in seconds) until proxy expires</pre> <p><b>--type</b></p>
+ <pre>Prints the proxy type (full or limited)</pre> <p><b>--uri</b></p>
+ <pre>Prints the URI of the VOMS server that issued the attributes</pre> <p><b>--usage</b></p>
+ <pre>Displays helps and exits</pre> <p><b>--valid &lt;H:M&gt;</b></p>
+ <pre>[option to -exists] time requirement for proxy to be valid</pre> <p><b>--version</b></p>
+ <pre>Displays version</pre> <p><b>--vo</b></p>
+ <pre>Prints the vo name</pre> <h2>BUGS</h2>
+<p>To report bugs or ask for support, use GGUS: <i></i> &lt;https://ggus.eu/pages/home.php&gt;</p> <h2>AUTHORS</h2>
+<p>Enrico Vianello <i></i> &lt;enrico.vianello@cnaf.infn.it&gt;</p>
+<p>Francesco Giacomini <i></i> &lt;francesco.giacomini@cnaf.infn.it&gt;</p> <h2>SEE ALSO</h2>
+<p>voms-proxy-destroy(1), voms-proxy-info(1), <a href="/docs/linux/man/5-vomses/">vomses</a>(5), <a href="/docs/linux/man/5-vomsdir/">vomsdir</a>(5)</p>

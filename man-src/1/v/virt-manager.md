@@ -5,55 +5,49 @@ name: "virt-manager"
 section: "1"
 letter: "v"
 url: "/docs/linux/man/1-virt-manager/"
-description: "virt-manager – display the virtual machine desktop management tool"
+description: "virt-manager – Graphical tool for managing libvirt VMs"
 ---
 
-<p> virt-manager &#8211; display the virtual machine desktop management tool </p>
-<h2>SYNOPSIS</h2>
-<p> <code>virt-manager</code> [OPTIONS]</p>
-<h2>DESCRIPTION</h2>
-<p> <code>virt-manager</code> is a desktop tool for managing virtual machines. It provides the ability to control the lifecycle of existing machines (bootup/shutdown,pause/resume,suspend/restore), provision new virtual machines and various types of store, manage virtual networks, access the graphical console of virtual machines, and view performance statistics, all done locally or remotely.</p>
-<h2>OPTIONS</h2>
-<p> The following options are accepted when running <tt>&quot;virt-manager&quot;</tt>:</p>
-<dl>
-<dt><code>-h</code></dt>
-<dt><code>--help</code></dt>
-<dd> Display command line help summary</dd>
-<dt><code>--version</code></dt>
-<dd> Show virt-manager&#8217;s version number and exit</dd>
-<dt><code>-c</code> URI</dt>
-<dt><code>--connect</code>=URI</dt>
-<dd> Specify the hypervisor connection <tt>&quot;URI&quot;</tt></dd>
-<dt><code>--debug</code></dt>
-<dd> List debugging output to the console (normally this is only logged in ~/.cache/virt-manager/virt-manager.log). This function implies --no-fork.</dd>
-<dt><code>--no-fork</code></dt>
-<dd> Don&#8217;t fork <tt>&quot;virt-manager&quot;</tt> off into the background: run it blocking the current terminal. Useful for seeing possible errors dumped to stdout/stderr.</dd>
-<dt><code>--no-conn-autostart</code></dt>
-<dd> Don&#8217;t autostart any libvirt connections when launching <tt>&quot;virt-manager&quot;</tt>.</dd>
-<dt><code>--show-DIALOG-WINDOW</code></dt>
-<dd> Display the corresponding <tt>&quot;DIALOG-WINDOW&quot;</tt> when launching <tt>&quot;virt-manager&quot;</tt>. This function implies --no-conn-autostart and the manager window will not be shown at startup in this case. </dd>
-<p> The following <tt>&quot;DIALOG-WINDOW&quot;</tt> options are currently available:</p>
-<dl>
-<dl>
-<dt><code>--show-domain-creator</code></dt>
-<dd> Display the wizard for creating new virtual machines</dd>
-<dt><code>--show-domain-editor</code> NAME|ID|UUID</dt>
-<dd> Display the dialog for editing properties of the virtual machine with unique ID matching either the domain name, ID, or UUID</dd>
-<dt><code>--show-domain-performance</code> NAME|ID|UUID</dt>
-<dd> Display the dialog for monitoring performance of the virtual machine with unique ID matching either the domain name, ID, or UUID</dd>
-<dt><code>--show-domain-console</code> NAME|ID|UUID</dt>
-<dd> Display the virtual console of the virtual machine with unique ID matching either the domain name, ID, or UUID</dd>
-<dt><code>--show-host-summary</code></dt>
-<dd> Display the main window summarizing performance for all virtual machines on the host.</dd></dl>
-</dl>
-<dl>
-</dl>
-<dt><code>--spice-disable-auto-usbredir</code></dt>
-<dd> Auto USB redirection is supported by default. This option switches off it.</dd></dl>
-<p> Standard GTK options like --g-fatal-warnings are also accepted.</p>
-<h2>BUGS</h2>
-<p> Please see &lt;<a rel="nofollow" href="http://virt-manager.org/bugs/">http://virt-manager.org/bugs/</a>&gt;</p>
-<h2>COPYRIGHT</h2>
-<p> Copyright (C) Red Hat, Inc, and various contributors. This is free software. You may redistribute copies of it under the terms of the GNU General Public License <tt>&quot;<a rel="nofollow" href="http://www.gnu.org/licenses/gpl.html">http://www.gnu.org/licenses/gpl.html</a>&quot;</tt>. There is NO WARRANTY, to the extent permitted by law.</p>
-<h2>SEE ALSO</h2>
-<p> <tt><a href="/docs/linux/man/1-virsh/">virsh</a>(1)</tt>, <tt>&quot;<a href="/docs/linux/man/1-virt-viewer/">virt-viewer</a>(1)&quot;</tt>, the project website <tt>&quot;<a rel="nofollow" href="http://virt-manager.org">http://virt-manager.org</a>&quot;</tt> </p>
+<p>virt-manager - Graphical tool for managing libvirt VMs</p> <h2>SYNOPSIS</h2>
+<pre><code>virt-manager [OPTIONS]</code></pre><h2>DESCRIPTION</h2>
+<p><b>virt-manager</b> is a desktop tool for managing virtual machines. It provides the ability to control the lifecycle of existing machines (bootup/shutdown,pause/resume,suspend/restore), provision new virtual machines and various types of store, manage virtual networks, access the graphical console of virtual machines, and view performance statistics, all done locally or remotely.</p> <h2>OPTIONS</h2>
+<p>Standard GTK options like <b>--g-fatal-warnings</b> are accepted.</p>
+<p>The following options are accepted when running <b>virt-manager</b></p> <dl> 
+<dt><b><b>-h</b>, <b>--help</b></b></dt> 
+<dd>Display command line help summary</dd> 
+<dt><b><b>--version</b></b></dt> 
+<dd>Show virt-manager's version number and exit</dd> 
+<dt><b><b>-c</b>, <b>--connect</b></b></dt> 
+<dd>Specify the hypervisor connection <b>URI</b></dd> 
+<dt><b><b>--debug</b></b></dt> 
+<dd>List debugging output to the console (normally this is only logged in ~/.cache/virt-manager/virt-manager.log). This function implies --no-fork.</dd> 
+<dt><b><b>--no-fork</b></b></dt> 
+<dd>Don't fork <b>virt-manager</b> off into the background. See <b>VIRT-MANAGER, SSH, AND FORKING</b> section for more info.</dd> 
+<dt><b><b>--fork</b></b></dt> 
+<dd>Force forking <b>virt-manager</b> off into the background. This is the default behavior. See <b>VIRT-MANAGER, SSH, AND FORKING</b> section for more info.</dd>
+</dl><h2>DIALOG WINDOW OPTIONS</h2>
+<p>For these options, only the requested window will be shown, the manager window will not be run in this case. Connection autostart will also be disabled. All these options require specifying a manual <b>--connect</b> URI.</p> <dl> 
+<dt><b><b>--show-domain-creator</b></b></dt> 
+<dd>Display the wizard for creating new virtual machines</dd> 
+<dt><b><b>--show-domain-editor</b> NAME|ID|UUID</b></dt> 
+<dd>Display the dialog for editing properties of the virtual machine with unique ID matching either the domain name, ID, or UUID</dd> 
+<dt><b><b>--show-domain-performance</b> NAME|ID|UUID</b></dt> 
+<dd>Display the dialog for monitoring performance of the virtual machine with unique ID matching either the domain name, ID, or UUID</dd> 
+<dt><b><b>--show-domain-console</b> NAME|ID|UUID</b></dt> 
+<dd>Display the virtual console of the virtual machine with unique ID matching either the domain name, ID, or UUID</dd> 
+<dt><b><b>--show-host-summary</b></b></dt> 
+<dd>Display the host/connection details window.</dd>
+</dl><h2>SYSTEM TRAY OPTION</h2>
+<p>Connection autostart will not be disabled and thus don't require specifying a manual <b>--connect</b> URI. But it supports <b>--connect</b> URI as well:</p> <dl> 
+<dt><b><b>--show-systray</b></b></dt> 
+<dd>Launch virt-manager only in system tray</dd>
+</dl><h2>VIRT-MANAGER, SSH, AND FORKING</h2>
+<p>Historically, on startup virt-manager would detach from the running terminal and fork into the background. This was to force any usage of ssh to call ssh-askpass when it needed a password, rather than silently asking on a terminal the user probably isn't watching.</p>
+<p>openssh 8.4p1 released in Sep 2020 added the SSH_ASKPASS_REQUIRE environment variable that saves us from having to do the fork dance. &lt;https://man.openbsd.org/ssh.1#SSH_ASKPASS_REQUIRE&gt;</p>
+<p>virt-manager now sets SSH_ASKPASS_REQUIRE=force. However to get this to work with libvirt ssh connections, you'll need libvirt 10.8.0 released in October 1st 2024.</p>
+<p>virt-manager no longer forks by defaults.</p>
+<p>You can get the old forking behavior with the <b>--fork</b> option, or by setting the <b>VIRT_MANAGER_DEFAULT_FORK=yes</b> environment variable.</p>
+<p>However if you find you need forking for a usecase other than temporarily working around libvirt version issues, please let the virt-manager developers know by filing a bug report.</p> <h2>BUGS</h2>
+<p>Please see &lt;https://virt-manager.org/bugs/&gt;</p> <h2>COPYRIGHT</h2>
+<p>Copyright (C) Red Hat, Inc, and various contributors. This is free software. You may redistribute copies of it under the terms of the GNU General Public License &lt;https://www.gnu.org/licenses/gpl.html&gt;. There is NO WARRANTY, to the extent permitted by law.</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-virsh/">virsh</a>(1)</b>, <b><a href="/docs/linux/man/1-virt-viewer/">virt-viewer</a>(1)</b>, the project website &lt;https://virt-manager.org&gt;</p>

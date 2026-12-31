@@ -8,810 +8,753 @@ url: "/docs/linux/man/1-virt-install/"
 description: "virt-install – provision new virtual machines"
 ---
 
-<p> virt-install &#8211; provision new virtual machines </p>
-<h2>SYNOPSIS</h2>
-<p> <code>virt-install</code> [OPTION]&#8230;</p>
-<h2>DESCRIPTION</h2>
-<p> <code>virt-install</code> is a command line tool for creating new KVM, Xen, or Linux container guests using the <tt>&quot;libvirt&quot;</tt> hypervisor management library. See the EXAMPLES section at the end of this document to quickly get started. </p>
-<p> <code>virt-install</code> tool supports graphical installations using (for example) VNC or SPICE, as well as text mode installs over serial console. The guest can be configured to use one or more virtual disks, network interfaces, audio devices, physical USB or PCI devices, among others. </p>
-<p> The installation media can be held locally or remotely on NFS, HTTP, FTP servers. In the latter case <tt>&quot;virt-install&quot;</tt> will fetch the minimal files necessary to kick off the installation process, allowing the guest to fetch the rest of the OS distribution as needed. PXE booting, and importing an existing disk image (thus skipping the install phase) are also supported. </p>
-<p> Given suitable command line arguments, <tt>&quot;virt-install&quot;</tt> is capable of running completely unattended, with the guest &#8216;kickstarting&#8217; itself too. This allows for easy automation of guest installs. </p>
-<p> Many arguments have sub options, specified like opt1=foo,opt2=bar, etc. Try --option=? to see a complete list of sub options associated with that argument, example: virt-install --disk=? </p>
-<p> Most options are not required. Minimum requirements are --name, --memory, guest storage (--disk or --filesystem), and an install option.</p>
-<h2>CONNECTING TO LIBVIRT</h2>
-<dl>
-<dt><code>-c</code> URI</dt>
-<dt><code>--connect</code> URI</dt>
-<dd> Connect to a non-default hypervisor. If this isn&#8217;t specified, libvirt will try and choose the most suitable default. </dd>
-<p> Some valid options here are:</p>
-<dl>
-<dl>
-<dt><a href="qemu:///system">qemu:///system</a></dt>
-<dd> For creating KVM and QEMU guests to be run by the system libvirtd instance. This is the default mode that virt-manager uses, and what most KVM users want.</dd>
-<dt><a href="qemu:///session">qemu:///session</a></dt>
-<dd> For creating KVM and QEMU guests for libvirtd running as the regular user.</dd>
-<dt><a href="xen:///">xen:///</a></dt>
-<dd> For connecting to Xen.</dd>
-<dt><a href="lxc:///">lxc:///</a></dt>
-<dd> For creating linux containers</dd></dl>
-</dl>
-<dl>
-</dl>
-</dl>
-<h2>GENERAL OPTIONS</h2>
-<p> General configuration parameters that apply to all types of guest installs.</p>
-<dl>
-<dt><code>-n</code> NAME</dt>
-<dt><code>--name</code> NAME</dt>
-<dd> Name of the new guest virtual machine instance. This must be unique amongst all guests known to the hypervisor on the connection, including those not currently active. To re-define an existing guest, use the <tt><a href="/docs/linux/man/1-virsh/">virsh</a>(1)</tt> tool to shut it down (&#8216;virsh shutdown&#8217;) &amp; delete (&#8216;virsh undefine&#8217;) it prior to running <tt>&quot;virt-install&quot;</tt>.</dd>
-<dt><code>--memory</code> OPTIONS</dt>
-<dd> Memory to allocate for the guest, in MiB. Sub options are available, like &#8216;maxmemory&#8217; and &#8216;hugepages&#8217;. This deprecates the -r/&#8211;ram option. </dd>
-<p> Use --memory=? to see a list of all available sub options. Complete details at &lt;<a rel="nofollow" href="http://libvirt.org/formatdomain.html#elementsMemoryAllocation">http://libvirt.org/formatdomain.html#elementsMemoryAllocation</a>&gt;</p>
-<dt><code>--memorybacking</code> OPTIONS</dt>
-<dd> This option will influence how virtual memory pages are backed by host pages. </dd>
-<p> Use --memorybacking=? to see a list of all available sub options. Complete details at &lt;<a rel="nofollow" href="http://libvirt.org/formatdomain.html#elementsMemoryBacking">http://libvirt.org/formatdomain.html#elementsMemoryBacking</a>&gt;</p>
-<dt><code>--arch</code> ARCH</dt>
-<dd> Request a non-native CPU architecture for the guest virtual machine. If omitted, the host CPU architecture will be used in the guest.</dd>
-<dt><code>--machine</code> MACHINE</dt>
-<dd> The machine type to emulate. This will typically not need to be specified for Xen or KVM, but is useful for choosing machine types of more exotic architectures.</dd>
-<dt><code>--metadata</code> OPT=VAL,[&#8230;]</dt>
-<dd> Specify metadata values for the guest. Possible options include name, uuid, title, and description. This option deprecates -u/&#8211;uuid and --description. </dd>
-<p> Use --metadata=? to see a list of all available sub options. Complete details at &lt;<a rel="nofollow" href="http://libvirt.org/formatdomain.html#elementsMetadata">http://libvirt.org/formatdomain.html#elementsMetadata</a>&gt;</p>
-<dt><code>--events</code> OPT=VAL,[&#8230;]</dt>
-<dd> Specify events values for the guest. Possible options include on_poweroff, on_reboot, and on_crash. </dd>
-<p> Use --events=? to see a list of all available sub options. Complete details at &lt;<a rel="nofollow" href="http://libvirt.org/formatdomain.html#elementsEvents">http://libvirt.org/formatdomain.html#elementsEvents</a>&gt;</p>
-<dt><code>--resource</code> OPT=VAL,[&#8230;]</dt>
-<dd> Specify resource partitioning for the guest. </dd>
-<p> Use --resource=? to see a list of all available sub options. Complete details at &lt;<a rel="nofollow" href="http://libvirt.org/formatdomain.html#resPartition">http://libvirt.org/formatdomain.html#resPartition</a>&gt;</p>
-<dt><code>--vcpus</code> OPTIONS</dt>
-<dd> Number of virtual cpus to configure for the guest. If &#8216;maxvcpus&#8217; is specified, the guest will be able to hotplug up to MAX vcpus while the guest is running, but will startup with VCPUS. </dd>
-<p> CPU topology can additionally be specified with sockets, cores, and threads. If values are omitted, the rest will be autofilled preferring sockets over cores over threads. </p>
-<p> &#8216;cpuset&#8217; sets which physical cpus the guest can use. <tt>&quot;CPUSET&quot;</tt> is a comma separated list of numbers, which can also be specified in ranges or cpus to exclude. Example: </p>
-<pre>
-    0,2,3,5     : Use processors 0,2,3 and 5
-    1-5,^3,8    : Use processors 1,2,4,5 and 8
+<p>virt-install - provision new virtual machines</p> <h2>SYNOPSIS</h2>
+<pre><code>virt-install [OPTION]...</code></pre><h2>DESCRIPTION</h2>
+<p><b>virt-install</b> is a command line tool for creating new KVM, Xen, or Linux container guests using the <b>libvirt</b> hypervisor management library. See the EXAMPLES section at the end of this document to quickly get started.</p>
+<p><b>virt-install</b> tool supports graphical installations using (for example) VNC or SPICE, as well as text mode installs over serial console. The guest can be configured to use one or more virtual disks, network interfaces, audio devices, physical USB or PCI devices, among others.</p>
+<p>The installation media can be local ISO or CDROM media, or a distro install tree hosted remotely over HTTP, FTP, or in a local directory. In the install tree case <b>virt-install</b> will fetch the minimal files necessary to kick off the installation process, allowing the guest to fetch the rest of the OS distribution as needed. PXE booting, and importing an existing disk image (thus skipping the install phase) are also supported.</p>
+<p>Given suitable command line arguments, <b>virt-install</b> is capable of running completely unattended, with the guest 'kickstarting' itself too. This allows for easy automation of guest installs. This can be done manually, or more simply with the --unattended option.</p>
+<p>Many arguments have sub options, specified like opt1=foo,opt2=bar, etc. Try --option=? to see a complete list of sub options associated with that argument, example: virt-install --disk=?</p>
+<p>Most options are not required. If a suitable --osinfo value is specified or detected, all defaults will be filled in and reported in the terminal output. Otherwise, minimum required options are --memory, guest storage (--disk or --filesystem), and an install method choice.</p> <h2>CONNECTING TO LIBVIRT</h2> <h3><b>--connect</b></h3>
+<p><b>Syntax:</b> <b>--connect</b> URI</p>
+<p>Connect to a non-default hypervisor. If this isn't specified, libvirt will try and choose the most suitable default.</p>
+<p>Some valid options here are:</p> <dl> 
+<dt><b>qemu:///system</b></dt> 
+<dd>For creating KVM and QEMU guests to be run by the system libvirtd instance. This is the default mode that virt-manager uses, and what most KVM users want.</dd> 
+<dt><b>qemu:///session</b></dt> 
+<dd>For creating KVM and QEMU guests for libvirtd running as the regular user.</dd> 
+<dt><b>xen:///</b></dt> 
+<dd>For connecting to Xen.</dd> 
+<dt><b>lxc:///</b></dt> 
+<dd>For creating linux containers</dd>
+</dl><h2>GENERAL OPTIONS</h2>
+<p>General configuration parameters that apply to all types of guest installs.</p> <h3><b>-n</b>, <b>--name</b></h3>
+<p><b>Syntax:</b> <b>-n</b>, <b>--name</b> NAME</p>
+<p>Name of the new guest virtual machine instance. This must be unique amongst all guests known to the hypervisor on the connection, including those not currently active. To re-define an existing guest, use the <b><a href="/docs/linux/man/1-virsh/">virsh</a>(1)</b> tool to shut it down ('virsh shutdown') &amp; delete ('virsh undefine') it prior to running <b>virt-install</b>.</p> <h3><b>--memory</b></h3>
+<p><b>Syntax:</b> <b>--memory</b> OPTIONS</p>
+<p>Memory to allocate for the guest, in MiB. This deprecates the -r/--ram option. Sub options are available, like 'memory', 'currentMemory', 'maxMemory' and 'maxMemory.slots', which all map to the identically named XML values.</p>
+<p>Back compat values 'memory' maps to the &lt;currentMemory&gt; element, and maxmemory maps to the &lt;memory&gt; element.</p>
+<p>To configure memory modules which can be hotunplugged see <b>--memdev</b> description.</p>
+<p>Use --memory=? to see a list of all available sub options. Complete details at &lt;https://libvirt.org/formatdomain.html#memory-allocation&gt;</p> <h3><b>--memorybacking</b></h3>
+<p><b>Syntax:</b> <b>--memorybacking</b> OPTIONS</p>
+<p>This option will influence how virtual memory pages are backed by host pages.</p>
+<p>Use --memorybacking=? to see a list of all available sub options. Complete details at &lt;https://libvirt.org/formatdomain.html#memory-backing&gt;</p> <h3><b>--arch</b></h3>
+<p><b>Syntax:</b> <b>--arch</b> ARCH</p>
+<p>Request a non-native CPU architecture for the guest virtual machine. If omitted, the host CPU architecture will be used in the guest.</p> <h3><b>--machine</b></h3>
+<p><b>Syntax:</b> <b>--machine</b> MACHINE</p>
+<p>The machine type to emulate. This will typically not need to be specified for Xen or KVM, but is useful for choosing machine types of more exotic architectures.</p> <h3><b>--metadata</b></h3>
+<p><b>Syntax:</b> <b>--metadata</b> OPT=VAL,[...]</p>
+<p>Specify metadata values for the guest. Possible options include name, uuid, title, and description. This option deprecates -u/--uuid and --description.</p>
+<p>Use --metadata=? to see a list of all available sub options. Complete details at &lt;https://libvirt.org/formatdomain.html#general-metadata&gt;</p> <h3><b>--events</b></h3>
+<p><b>Syntax:</b> <b>--events</b> OPT=VAL,[...]</p>
+<p>Specify events values for the guest. Possible options include on_poweroff, on_reboot, and on_crash.</p>
+<p>Use --events=? to see a list of all available sub options. Complete details at &lt;https://libvirt.org/formatdomain.html#events-configuration&gt;</p> <h3><b>--resource</b></h3>
+<p><b>Syntax:</b> <b>--resource</b> OPT=VAL,[...]</p>
+<p>Specify resource partitioning for the guest.</p>
+<p>Use --resource=? to see a list of all available sub options. Complete details at &lt;https://libvirt.org/formatdomain.html#resource-partitioning&gt;</p> <h3><b>--sysinfo</b></h3>
+<p><b>Syntax:</b> <b>--sysinfo</b> OPT=VAL,[...]</p>
+<p>Configure sysinfo/SMBIOS values exposed to the VM OS. Examples:</p> <dl> 
+<dt><b><b>--sysinfo host</b></b></dt> 
+<dd>Special type that exposes the host's SMBIOS info into the VM.</dd> 
+<dt><b><b>--sysinfo emulate</b></b></dt> 
+<dd>Special type where hypervisor will generate SMBIOS info into the VM.</dd> 
+<dt><b><b>--sysinfo bios.vendor=custom</b> or <b>--sysinfo smbios,bios.vendor=custom</b></b></dt> 
+<dd>The default type is <b>smbios</b> and allows users to specify SMBIOS info manually.</dd>
+</dl><p>Use --sysinfo=? to see a list of all available sub options.</p>
+<p>Complete details at &lt;https://libvirt.org/formatdomain.html#operating-system-booting&gt; and &lt;https://libvirt.org/formatdomain.html#smbios-system-information&gt; for <b>smbios</b> XML element.</p> <h3><b>--xml</b></h3>
+<p><b>Syntax:</b> <b>--xml</b> ARGS</p>
+<p>Make direct edits to the generated XML using XPath syntax. Take an example like</p> 
+<pre>virt-install --xml ./@foo=bar --xml ./newelement/subelement=1
 </pre>
-<p> If the value &#8216;auto&#8217; is passed, virt-install attempts to automatically determine an optimal cpu pinning using NUMA data, if available. </p>
-<p> Use --vcpus=? to see a list of all available sub options. Complete details at &lt;<a rel="nofollow" href="http://libvirt.org/formatdomain.html#elementsCPUAllocation">http://libvirt.org/formatdomain.html#elementsCPUAllocation</a>&gt;</p>
-<dt><code>--numatune</code> OPTIONS</dt>
-<dd> Tune NUMA policy for the domain process. Example invocations </dd>
-<pre>
-    --numatune 1,2,3,4-7
-    --numatune 1-3,5,mode=preferred
+<p>This will alter the generated XML to contain:</p> 
+<pre>&lt;domain foo='bar' ...&gt;
+  ...
+  &lt;newelement&gt;
+    &lt;subelement&gt;1&lt;/subelement&gt;
+  &lt;/newelement&gt;
+&lt;/domain&gt;
 </pre>
-<p> Specifies the numa nodes to allocate memory from. This has the same syntax as <tt>&quot;--cpuset&quot;</tt> option. mode can be one of &#8216;interleave&#8217;, &#8216;preferred&#8217;, or &#8216;strict&#8217; (the default). See &#8216;man 8 numactl&#8217; for information about each mode. </p>
-<p> Use --numatune=? to see a list of all available sub options. Complete details at &lt;<a rel="nofollow" href="http://libvirt.org/formatdomain.html#elementsNUMATuning">http://libvirt.org/formatdomain.html#elementsNUMATuning</a>&gt;</p>
-<dt><code>--memtune</code> OPTIONS</dt>
-<dd> Tune memory policy for the domain process. Example invocations </dd>
-<pre>
-    --memtune 1000
-    --memtune hard_limit=100,soft_limit=60,swap_hard_limit=150,min_guarantee=80
+<p>The --xml option has 4 sub options:</p> <dl> 
+<dt><b>--xml xpath.set=XPATH[=VALUE]</b></dt> 
+<dd>The default behavior if no explicit suboption is set. Takes the form XPATH=VALUE unless paired with <b>xpath.value</b> . See below for how value is interpreted.</dd> 
+<dt><b>--xml xpath.value=VALUE</b></dt> 
+<dd><b>xpath.set</b> will be interpreted only as the XPath string, and <b>xpath.value</b> will be used as the value to set. May help sidestep problems if the string you need to set contains a '=' equals sign. <p>If value is empty, it's treated as unsetting that particular node.</p> </dd> 
+<dt><b>--xml xpath.create=XPATH</b></dt> 
+<dd>Create the node as an empty element. Needed for boolean elements like &lt;readonly/&gt;</dd> 
+<dt><b>--xml xpath.delete=XPATH</b></dt> 
+<dd>Delete the entire node specified by the xpath, and all its children</dd>
+</dl><h3><b>xpath</b> <b>subarguments</b></h3>
+<p>Similar to the <b>--xml</b> option, most top level options have <b>xpath.*</b> suboptions. For example, <b>--disk xpath1.set=./@foo=bar,xpath2.create=./newelement</b> would generate XML alterations like</p> 
+<pre>&lt;disk foo=&quot;bar&quot;&gt;
+  &lt;newelements/&gt;
+&lt;/disk&gt;
 </pre>
-<p> Use --memtune=? to see a list of all available sub options. Complete details at &lt;<a rel="nofollow" href="http://libvirt.org/formatdomain.html#elementsMemoryTuning">http://libvirt.org/formatdomain.html#elementsMemoryTuning</a>&gt;</p>
-<dt><code>--blkiotune</code> OPTIONS</dt>
-<dd> Tune blkio policy for the domain process. Example invocations </dd>
-<pre>
-    --blkiotune 100
-    --blkiotune weight=100,device_path=/dev/sdc,device_weight=200
+<p>This is useful for setting XML options per device, when virt-install does not support those options yet.</p> <h3><b>--qemu-commandline</b></h3>
+<p><b>Syntax:</b> <b>--qemu-commandline</b> ARGS</p>
+<p>Pass options directly to the qemu emulator. Only works for the libvirt qemu driver. The option can take a string of arguments, for example:</p> 
+<pre>--qemu-commandline=&quot;-display gtk,gl=on&quot;
 </pre>
-<p> Use --blkiotune=? to see a list of all available sub options. Complete details at &lt;<a rel="nofollow" href="http://libvirt.org/formatdomain.html#elementsBlockTuning">http://libvirt.org/formatdomain.html#elementsBlockTuning</a>&gt;</p>
-<dt><code>--cpu</code> MODEL[,+feature][,-feature][,match=MATCH][,vendor=VENDOR]</dt>
-<dd> Configure the CPU model and CPU features exposed to the guest. The only required value is MODEL, which is a valid CPU model as known to libvirt. </dd>
-<p> Libvirt&#8217;s feature policy values force, require, optional, disable, or forbid, or with the shorthand &#8216;+feature&#8217; and &#8216;-feature&#8217;, which equal &#8216;force=feature&#8217; and &#8216;disable=feature&#8217; respectively </p>
-<p> Some examples:</p>
-<dl>
-<dl>
-<dt><code>--cpu core2duo,+x2apic,disable=vmx</code></dt>
-<dd> Expose the core2duo CPU model, force enable x2apic, but do not expose vmx</dd>
-<dt><code>--cpu host</code></dt>
-<dd> Expose the host CPUs configuration to the guest. This enables the guest to take advantage of many of the host CPUs features (better performance), but may cause issues if migrating the guest to a host without an identical CPU.</dd>
-<dt><code>--cpu host-model-only</code></dt>
-<dd> Expose the nearest host CPU model configuration to the guest. It is the best CPU which can be used for a guest on any of the hosts.</dd></dl>
-</dl>
-<dl>
-<dd>
-<p> Use --cpu=? to see a list of all available sub options. Complete details at &lt;<a rel="nofollow" href="http://libvirt.org/formatdomain.html#elementsCPU">http://libvirt.org/formatdomain.html#elementsCPU</a>&gt;</dd></dl>
-<dt><code>--security</code> type=TYPE[,label=LABEL][,relabel=yes|no]</dt>
-<dd> Configure domain security driver settings. Type can be either &#8216;static&#8217; or &#8216;dynamic&#8217;. &#8216;static&#8217; configuration requires a security LABEL. Specifying LABEL without TYPE implies static configuration. </dd>
-<p> To have libvirt automatically apply your static label, you must specify relabel=yes. Otherwise disk images must be manually labeled by the admin, including images that virt-install is asked to create. </p>
-<p> Use --security=? to see a list of all available sub options. Complete details at &lt;<a rel="nofollow" href="http://libvirt.org/formatdomain.html#seclabel">http://libvirt.org/formatdomain.html#seclabel</a>&gt;</p>
-<dt><code>--features</code> FEAT=on|off,&#8230;</dt>
-<dd> Set elements in the guests &lt;features&gt; XML on or off. Examples include acpi, apic, eoi, privnet, and hyperv features. Some examples:</dd>
-<dl>
-<dl>
-<dt><code>--features eoi=on</code></dt>
-<dd> Enable APIC PV EOI</dd>
-<dt><code>--features hyperv_vapic=on,hyperv_spinlocks=off</code></dt>
-<dd> Enable hypver VAPIC, but disable spinlocks</dd>
-<dt><code>--features kvm_hidden=on</code></dt>
-<dd> Allow the KVM hypervisor signature to be hidden from the guest</dd>
-<dt><code>--features pvspinlock=on</code></dt>
-<dd> Notify the guest that the host supports paravirtual spinlocks for example by exposing the pvticketlocks mechanism.</dd>
-<dt><code>--features gic_version=2</code></dt>
-<dd> This is relevant only for ARM architectures. Possible values are &#8220;host&#8221; or version number.</dd></dl>
-</dl>
-<dl>
-<dd>
-<p> Use --features=? to see a list of all available sub options. Complete details at &lt;<a rel="nofollow" href="http://libvirt.org/formatdomain.html#elementsFeatures">http://libvirt.org/formatdomain.html#elementsFeatures</a>&gt;</dd></dl>
-<dt><code>--clock</code> offset=OFFSET,TIMER_OPT=VAL,&#8230;</dt>
-<dd> Configure the guest&#8217;s &lt;clock&gt; XML. Some supported options:</dd>
-<dl>
-<dl>
-<dt><code>--clock offset=OFFSET</code></dt>
-<dd> Set the clock offset, ex. &#8216;utc&#8217; or &#8216;localtime&#8217;</dd>
-<dt><code>--clock TIMER_present=no</code></dt>
-<dd> Disable a boolean timer. TIMER here might be hpet, kvmclock, etc.</dd>
-<dt><code>--clock TIMER_tickpolicy=VAL</code></dt>
-<dd> Set a timer&#8217;s tickpolicy value. TIMER here might be rtc, pit, etc. VAL might be catchup, delay, etc. Refer to the libvirt docs for all values.</dd></dl>
-</dl>
-<dl>
-<dd>
-<p> Use --clock=? to see a list of all available sub options. Complete details at &lt;<a rel="nofollow" href="http://libvirt.org/formatdomain.html#elementsTime">http://libvirt.org/formatdomain.html#elementsTime</a>&gt;</dd></dl>
-<dt><code>--pm</code> OPTIONS</dt>
-<dd> Configure guest power management features. Example suboptions include suspend_to_mem=on|off and suspend_to_disk=on|off </dd>
-<p> Use --pm=? to see a list of all available sub options. Complete details at &lt;<a rel="nofollow" href="http://libvirt.org/formatdomain.html#elementsPowerManagement">http://libvirt.org/formatdomain.html#elementsPowerManagement</a>&gt;</dl>
-<h2>INSTALLATION OPTIONS</h2>
-<dl>
-<dt><code>--cdrom</code> OPTIONS</dt>
-<dd> File or device used as a virtual CD-ROM device. It can be path to an ISO image or a URL from which to fetch/access a minimal boot ISO image. The URLs take the same format as described for the <tt>&quot;--location&quot;</tt> argument. If a cdrom has been specified via the <tt>&quot;--disk&quot;</tt> option, and neither <tt>&quot;--cdrom&quot;</tt> nor any other install option is specified, the <tt>&quot;--disk&quot;</tt> cdrom is used as the install media.</dd>
-<dt><code>-l</code> LOCATION</dt>
-<dt><code>--location</code> OPTIONS</dt>
-<dd> Distribution tree installation source. virt-install can recognize certain distribution trees and fetches a bootable kernel/initrd pair to launch the install. </dd>
-<p> With libvirt 0.9.4 or later, network URL installs work for remote connections. virt-install will download kernel/initrd to the local machine, and then upload the media to the remote host. This option requires the URL to be accessible by both the local and remote host. </p>
-<p> --location allows things like --extra-args for kernel arguments, and using --initrd-inject. If you want to use those options with CDROM media, you have a few options: </p>
-<p> * Run virt-install as root and do --location ISO </p>
-<p> * Mount the ISO at a local directory, and do --location DIRECTORY </p>
-<p> * Mount the ISO at a local directory, export that directory over local http, and do --location <a rel="nofollow" href="http://localhost/DIRECTORY">http://localhost/DIRECTORY</a> </p>
-<p> The <tt>&quot;LOCATION&quot;</tt> can take one of the following forms:</p>
-<dl>
-<dl>
-<dt><a rel="nofollow" href="http://host/path">http://host/path</a></dt>
-<dd> An HTTP server location containing an installable distribution image.</dd>
-<dt><a href="ftp://host/path">ftp://host/path</a></dt>
-<dd> An FTP server location containing an installable distribution image.</dd>
-<dt>nfs:host:/path or <a href="nfs://host/path">nfs://host/path</a></dt>
-<dd> An NFS server location containing an installable distribution image. This requires running virt-install as root.</dd>
-<dt>DIRECTORY</dt>
-<dd> Path to a local directory containing an installable distribution image. Note that the directory will not be accessible by the guest after initial boot, so the OS installer will need another way to access the rest of the install media.</dd>
-<dt>ISO</dt>
-<dd> Mount the ISO and probe the directory. This requires running virt-install as root, and has the same VM access caveat as DIRECTORY.</dd></dl>
-</dl>
-<dl>
-<dd>
-<p> Some distro specific url samples:</p>
-</dd><dl>
-<dt>Fedora/Red Hat Based</dt>
-<dd> <a rel="nofollow" href="http://download.fedoraproject.org/pub/fedora/linux/releases/21/Server/x86_64/os">http://download.fedoraproject.org/pub/fedora/linux/releases/21/Server/x86_64/os</a></dd>
-<dt>Debian</dt>
-<dd> <a rel="nofollow" href="http://ftp.us.debian.org/debian/dists/stable/main/installer-amd64/">http://ftp.us.debian.org/debian/dists/stable/main/installer-amd64/</a></dd>
-<dt>Ubuntu</dt>
-<dd> <a rel="nofollow" href="http://us.archive.ubuntu.com/ubuntu/dists/wily/main/installer-amd64/">http://us.archive.ubuntu.com/ubuntu/dists/wily/main/installer-amd64/</a></dd>
-<dt>Suse</dt>
-<dd> <a rel="nofollow" href="http://download.opensuse.org/distribution/11.0/repo/oss/">http://download.opensuse.org/distribution/11.0/repo/oss/</a></dd>
-<dt>Mandriva</dt>
-<dd> <a href="ftp://ftp.uwsg.indiana.edu/linux/mandrake/official/2009.0/i586/">ftp://ftp.uwsg.indiana.edu/linux/mandrake/official/2009.0/i586/</a></dd>
-<dt>Mageia</dt>
-<dd> <a href="ftp://distrib-coffee.ipsl.jussieu.fr/pub/linux/Mageia/distrib/1">ftp://distrib-coffee.ipsl.jussieu.fr/pub/linux/Mageia/distrib/1</a></dd></dl>
-</dl>
-<dl>
-</dl>
-<dt><code>--pxe</code></dt>
-<dd> Use the PXE boot protocol to load the initial ramdisk and kernel for starting the guest installation process.</dd>
-<dt><code>--import</code></dt>
-<dd> Skip the OS installation process, and build a guest around an existing disk image. The device used for booting is the first device specified via <tt>&quot;--disk&quot;</tt> or <tt>&quot;--filesystem&quot;</tt>.</dd>
-<dt><code>--livecd</code></dt>
-<dd> Specify that the installation media is a live CD and thus the guest needs to be configured to boot off the CDROM device permanently. It may be desirable to also use the <tt>&quot;--disk none&quot;</tt> flag in combination.</dd>
-<dt><code>-x</code> EXTRA</dt>
-<dt><code>--extra-args</code> OPTIONS</dt>
-<dd> Additional kernel command line arguments to pass to the installer when performing a guest install from <tt>&quot;--location&quot;</tt>. One common usage is specifying an anaconda kickstart file for automated installs, such as --extra-args &#8220;ks=<a rel="nofollow" href="http://myserver/my.ks''">http://myserver/my.ks&#8221;</a></dd>
-<dt><code>--initrd-inject</code> PATH</dt>
-<dd> Add PATH to the root of the initrd fetched with <tt>&quot;--location&quot;</tt>. This can be used to run an automated install without requiring a network hosted kickstart file: </dd>
-<p> --initrd-inject=/path/to/my.ks --extra-args &#8220;ks=file:/my.ks&#8221;</p>
-<dt><code>--os-variant</code> OS_VARIANT</dt>
-<dd> Optimize the guest configuration for a specific operating system (ex. &#8216;fedora18&#8217;, &#8216;rhel7&#8217;, &#8216;winxp&#8217;). While not required, specifying this options is HIGHLY RECOMMENDED, as it can greatly increase performance by specifying virtio among other guest tweaks. </dd>
-<p> By default, virt-install will attempt to auto detect this value from the install media (currently only supported for URL installs). Autodetection can be disabled with the special value &#8216;none&#8217;. Autodetection can be forced with the special value &#8216;auto&#8217;. </p>
-<p> Use the command &#8220;osinfo-query os&#8221; to get the list of the accepted OS variants.</p>
-<dt><code>--boot</code> BOOTOPTS</dt>
-<dd> Optionally specify the post-install VM boot configuration. This option allows specifying a boot device order, permanently booting off kernel/initrd with option kernel arguments, and enabling a BIOS boot menu (requires libvirt 0.8.3 or later) </dd>
-<p> --boot can be specified in addition to other install options (such as --location, --cdrom, etc.) or can be specified on its own. In the latter case, behavior is similar to the --import install option: there is no &#8216;install&#8217; phase, the guest is just created and launched as specified. </p>
-<p> Some examples:</p>
-<dl>
-<dl>
-<dt><code>--boot cdrom,fd,hd,network,menu=on</code></dt>
-<dd> Set the boot device priority as first cdrom, first floppy, first harddisk, network PXE boot. Additionally enable BIOS boot menu prompt.</dd>
-<dt><code>--boot kernel=KERNEL,initrd=INITRD,kernel_args=&quot;console=/dev/ttyS0&quot;</code></dt>
-<dd> Have guest permanently boot off a local kernel/initrd pair, with the specified kernel options.</dd>
-<dt><code>--boot kernel=KERNEL,initrd=INITRD,dtb=DTB</code></dt>
-<dd> Have guest permanently boot off a local kernel/initrd pair with an external device tree binary. DTB can be required for some non-x86 configurations like ARM or PPC</dd>
-<dt><code>--boot loader=BIOSPATH</code></dt>
-<dd> Use BIOSPATH as the virtual machine BIOS.</dd>
-<dt><code>--boot menu=on,useserial=on</code></dt>
-<dd> Enable the bios boot menu, and enable sending bios text output over serial console.</dd>
-<dt><code>--boot init=INITPATH</code></dt>
-<dd> Path to a binary that the container guest will init. If a root <tt>&quot;--filesystem&quot;</tt> has been specified, virt-install will default to /sbin/init, otherwise will default to /bin/sh.</dd>
-<dt><code>--boot uefi</code></dt>
-<dd> Configure the VM to boot from UEFI. In order for virt-install to know the correct UEFI parameters, libvirt needs to be advertising known UEFI binaries via domcapabilities XML, so this will likely only work if using properly configured distro packages.</dd>
-<dt><code>--boot loader=/&#8230;/OVMF_CODE.fd,loader_ro=yes,loader_type=pflash,nvram_template=/&#8230;/OVMF_VARS.fd</code></dt>
-<dd> Specify that the virtual machine use the custom OVMF binary as boot firmware, mapped as a virtual flash chip. In addition, request that libvirt instantiate the VM-specific UEFI varstore from the custom &#8220;/&#8230;/OVMF_VARS.fd&#8221; varstore template. This is the recommended UEFI setup, and should be used if --boot uefi doesn&#8217;t know about your UEFI binaries.</dd></dl>
-</dl>
-<dl>
-<dd>
-<p> Use --boot=? to see a list of all available sub options. Complete details at &lt;<a rel="nofollow" href="http://libvirt.org/formatdomain.html#elementsOS">http://libvirt.org/formatdomain.html#elementsOS</a>&gt;</dd></dl>
-<dt><code>--idmap</code> OPTIONS</dt>
-<dd> If the guest configuration declares a UID or GID mapping, the &#8216;user&#8217; namespace will be enabled to apply these. A suitably configured UID/GID mapping is a pre-requisite to make containers secure, in the absence of sVirt confinement. </dd>
-<p> --idmap can be specified to enable user namespace for LXC containers </p>
-<p> Example:<br/>
-&nbsp;&#8211;idmap uid_start=0,uid_target=1000,uid_count=10,gid_start=0,gid_target=1000,gid_count=10 </p>
-<p> Use --idmap=? to see a list of all available sub options. Complete details at &lt;<a rel="nofollow" href="http://libvirt.org/formatdomain.html#elementsOSContainer">http://libvirt.org/formatdomain.html#elementsOSContainer</a>&gt;</dl>
-<h2>STORAGE OPTIONS</h2>
-<dl>
-<dt><code>--disk</code> OPTIONS</dt>
-<dd> Specifies media to use as storage for the guest, with various options. The general format of a disk string is </dd>
-<pre>
-    --disk opt1=val1,opt2=val2,...
+<p>Environment variables are specified with 'env', for example:</p> 
+<pre>--qemu-commandline=env=DISPLAY=:0.1
 </pre>
-<p> The simplest invocation to create a new 10G disk image and associated disk device: </p>
-<pre>
-    --disk size=10
+<p>Complete details about the libvirt feature: &lt;https://libvirt.org/drvqemu.html#pass-through-of-arbitrary-qemu-commands&gt;</p> <h3><b>--vcpus</b></h3>
+<p><b>Syntax:</b> <b>--vcpus</b> OPTIONS</p>
+<p>Number of virtual cpus to configure for the guest. If 'maxvcpus' is specified, the guest will be able to hotplug up to MAX vcpus while the guest is running, but will startup with VCPUS.</p>
+<p>CPU topology can additionally be specified with sockets, dies, cores, and threads. If values are omitted, the rest will be autofilled preferring cores over sockets over threads. Cores are preferred because this matches the characteristics of modern real world silicon and thus a better fit for what guest OS will be expecting to deal with.</p>
+<p>'cpuset' sets which physical cpus the guest can use. <b>CPUSET</b> is a comma separated list of numbers, which can also be specified in ranges or cpus to exclude. Example:</p> 
+<pre>0,2,3,5     : Use processors 0,2,3 and 5
+1-5,^3,8    : Use processors 1,2,4,5 and 8
 </pre>
-<p> virt-install will generate a path name, and place it in the default image location for the hypervisor. To specify media, the command can either be: </p>
-<pre>
-    --disk /some/storage/path[,opt1=val1]...
+<p>If the value 'auto' is passed, virt-install attempts to automatically determine an optimal cpu pinning using NUMA data, if available.</p>
+<p>Use --vcpus=? to see a list of all available sub options. Complete details at &lt;https://libvirt.org/formatdomain.html#cpu-allocation&gt;</p> <h3><b>--numatune</b></h3>
+<p><b>Syntax:</b> <b>--numatune</b> OPTIONS</p>
+<p>Tune NUMA policy for the domain process. Example invocations</p> 
+<pre>--numatune 1,2,3,4-7
+--numatune 1-3,5,memory.mode=preferred
 </pre>
-<p> or explicitly specify one of the following arguments:</p>
-<dl>
-<dl>
-<dt><code>path</code></dt>
-<dd> A path to some storage media to use, existing or not. Existing media can be a file or block device. </dd>
-<p> Specifying a non-existent path implies attempting to create the new storage, and will require specifying a &#8216;size&#8217; value. Even for remote hosts, virt-install will try to use libvirt storage APIs to automatically create the given path. </p>
-<p> If the hypervisor supports it, <code>path</code> can also be a network URL, like <a rel="nofollow" href="http://example.com/some-disk.img">http://example.com/some-disk.img</a> . For network paths, they hypervisor will directly access the storage, nothing is downloaded locally.</p>
-<dt><code>pool</code></dt>
-<dd> An existing libvirt storage pool name to create new storage on. Requires specifying a &#8216;size&#8217; value.</dd>
-<dt><code>vol</code></dt>
-<dd> An existing libvirt storage volume to use. This is specified as &#8216;poolname/volname&#8217;.</dd></dl>
-</dl>
-<dl>
-<dd>
-<p> Other available options:</p>
-</dd><dl>
-<dt><code>device</code></dt>
-<dd> Disk device type. Value can be &#8216;cdrom&#8217;, &#8216;disk&#8217;, &#8216;lun&#8217; or &#8216;floppy&#8217;. Default is &#8216;disk&#8217;. If a &#8216;cdrom&#8217; is specified, and no install method is chosen, the cdrom is used as the install media.</dd>
-<dt><code>boot_order</code></dt>
-<dd> Guest installation with multiple disks will need this parameter to boot correctly after being installed. A boot_order parameter will take values 1,2,3,&#8230; Devices with lower value has higher priority.</dd>
-<dt><code>bus</code></dt>
-<dd> Disk bus type. Value can be &#8216;ide&#8217;, &#8216;sata&#8217;, &#8216;scsi&#8217;, &#8216;usb&#8217;, &#8216;virtio&#8217; or &#8216;xen&#8217;. The default is hypervisor dependent since not all hypervisors support all bus types.</dd>
-<dt><code>removable</code></dt>
-<dd> Sets the removable flag (/sys/block/$dev/removable on Linux). Only used with QEMU and bus=usb. Value can be &#8216;on&#8217; or &#8216;off&#8217;.</dd>
-<dt><code>readonly</code></dt>
-<dd> Set drive as readonly (takes &#8216;on&#8217; or &#8216;off&#8217;)</dd>
-<dt><code>shareable</code></dt>
-<dd> Set drive as shareable (takes &#8216;on&#8217; or &#8216;off&#8217;)</dd>
-<dt><code>size</code></dt>
-<dd> size (in GiB) to use if creating new storage</dd>
-<dt><code>sparse</code></dt>
-<dd> whether to skip fully allocating newly created storage. Value is &#8216;yes&#8217; or &#8216;no&#8217;. Default is &#8216;yes&#8217; (do not fully allocate) unless it isn&#8217;t supported by the underlying storage type. </dd>
-<p> The initial time taken to fully-allocate the guest virtual disk (sparse=no) will be usually balanced by faster install times inside the guest. Thus use of this option is recommended to ensure consistently high performance and to avoid I/O errors in the guest should the host filesystem fill up.</p>
-<dt><code>backing_store</code></dt>
-<dd> Path to a disk to use as the backing store for the newly created image.</dd>
-<dt><code>backing_format</code></dt>
-<dd> Disk image format of <code>backing_store</code></dd>
-<dt><code>cache</code></dt>
-<dd> The cache mode to be used. The host pagecache provides cache memory. The cache value can be &#8216;none&#8217;, &#8216;writethrough&#8217;, &#8216;directsync&#8217;, &#8216;unsafe&#8217; or &#8216;writeback&#8217;. &#8216;writethrough&#8217; provides read caching. &#8216;writeback&#8217; provides read and write caching. &#8216;directsync&#8217; bypasses the host page cache. &#8216;unsafe&#8217; may cache all content and ignore flush requests from the guest.</dd>
-<dt><code>discard</code></dt>
-<dd> Whether discard (also known as &#8220;trim&#8221; or &#8220;unmap&#8221;) requests are ignored or passed to the filesystem. The value can be either &#8220;unmap&#8221; (allow the discard request to be passed) or &#8220;ignore&#8221; (ignore the discard request). Since 1.0.6 (QEMU and KVM only)</dd>
-<dt><code>format</code></dt>
-<dd> Disk image format. For file volumes, this can be &#8216;raw&#8217;, &#8216;qcow2&#8217;, &#8216;vmdk&#8217;, etc. See format types in &lt;<a rel="nofollow" href="http://libvirt.org/storage.html">http://libvirt.org/storage.html</a>&gt; for possible values. This is often mapped to the <code>driver_type</code> value as well. </dd>
-<p> If not specified when creating file images, this will default to &#8216;qcow2&#8217;. </p>
-<p> If creating storage, this will be the format of the new image. If using an existing image, this overrides libvirt&#8217;s format auto-detection.</p>
-<dt><code>driver_name</code></dt>
-<dd> Driver name the hypervisor should use when accessing the specified storage. Typically does not need to be set by the user.</dd>
-<dt><code>driver_type</code></dt>
-<dd> Driver format/type the hypervisor should use when accessing the specified storage. Typically does not need to be set by the user.</dd>
-<dt><code>io</code></dt>
-<dd> Disk IO backend. Can be either &#8220;threads&#8221; or &#8220;native&#8221;.</dd>
-<dt><code>error_policy</code></dt>
-<dd> How guest should react if a write error is encountered. Can be one of &#8220;stop&#8221;, &#8220;ignore&#8221;, or &#8220;enospace&#8221;</dd>
-<dt><code>serial</code></dt>
-<dd> Serial number of the emulated disk device. This is used in linux guests to set /dev/disk/by-id symlinks. An example serial number might be: WD-WMAP9A966149</dd>
-<dt><code>startup_policy</code></dt>
-<dd> It defines what to do with the disk if the source file is not accessible. See possible values in &lt;<a rel="nofollow" href="http://www.libvirt.org/formatdomain.html#elementsDisks">http://www.libvirt.org/formatdomain.html#elementsDisks</a>&gt;</dd></dl>
-</dl>
-<dl>
-<dd>
-<p> See the examples section for some uses. This option deprecates -f/&#8211;file, -s/&#8211;file-size, --nonsparse, and --nodisks. </p>
-<p> Use --disk=? to see a list of all available sub options. Complete details at &lt;<a rel="nofollow" href="http://libvirt.org/formatdomain.html#elementsDisks">http://libvirt.org/formatdomain.html#elementsDisks</a>&gt;</dd></dl>
-<dt><code>--filesystem</code></dt>
-<dd> Specifies a directory on the host to export to the guest. The most simple invocation is: </dd>
-<pre>
-    --filesystem /source/on/host,/target/point/in/guest
+<p>Specifies the numa nodes to allocate memory from. This has the same syntax as <b>--vcpus cpuset=</b> option. mode can be one of 'interleave', 'preferred', or 'strict' (the default). See 'man 8 numactl' for information about each mode.</p>
+<p>Use --numatune=? to see a list of all available sub options. Complete details at &lt;https://libvirt.org/formatdomain.html#numa-node-tuning&gt;</p> <h3><b>--memtune</b></h3>
+<p><b>Syntax:</b> <b>--memtune</b> OPTIONS</p>
+<p>Tune memory policy for the domain process. Example invocations</p> 
+<pre>--memtune 1000
+--memtune hard_limit=100,soft_limit=60,swap_hard_limit=150,min_guarantee=80
 </pre>
-<p> Which will work for recent QEMU and linux guest OS or LXC containers. For QEMU, the target point is just a mounting hint in sysfs, so will not be automatically mounted. </p>
-<p> The following explicit options can be specified:</p>
-<dl>
-<dl>
-<dt><code>type</code></dt>
-<dd> The type or the source directory. Valid values are &#8216;mount&#8217; (the default) or &#8216;template&#8217; for OpenVZ templates.</dd>
-<dt><code>mode</code></dt>
-<dd> The access mode for the source directory from the guest OS. Only used with QEMU and type=mount. Valid modes are &#8216;passthrough&#8217; (the default), &#8216;mapped&#8217;, or &#8216;squash&#8217;. See libvirt domain XML documentation for more info.</dd>
-<dt><code>source</code></dt>
-<dd> The directory on the host to share.</dd>
-<dt><code>target</code></dt>
-<dd> The mount location to use in the guest.</dd></dl>
-</dl>
-<dl>
-<dd>
-<p> Use --filesystem=? to see a list of all available sub options. Complete details at &lt;<a rel="nofollow" href="http://libvirt.org/formatdomain.html#elementsFilesystems">http://libvirt.org/formatdomain.html#elementsFilesystems</a>&gt;</dd></dl>
-</dl>
-<h2>NETWORKING OPTIONS</h2>
-<dl>
-<dt><code>-w</code> OPTIONS</dt>
-<dt><code>--network</code> OPTIONS</dt>
-<dd> Connect the guest to the host network. The value for <tt>&quot;NETWORK&quot;</tt> can take one of 4 formats:</dd>
-<dl>
-<dl>
-<dt>bridge=BRIDGE</dt>
-<dd> Connect to a bridge device in the host called <tt>&quot;BRIDGE&quot;</tt>. Use this option if the host has static networking config &amp; the guest requires full outbound and inbound connectivity to/from the LAN. Also use this if live migration will be used with this guest.</dd>
-<dt>network=NAME</dt>
-<dd> Connect to a virtual network in the host called <tt>&quot;NAME&quot;</tt>. Virtual networks can be listed, created, deleted using the <tt>&quot;virsh&quot;</tt> command line tool. In an unmodified install of <tt>&quot;libvirt&quot;</tt> there is usually a virtual network with a name of <tt>&quot;default&quot;</tt>. Use a virtual network if the host has dynamic networking (eg NetworkManager), or using wireless. The guest will be NATed to the LAN by whichever connection is active.</dd>
-<dt>type=direct,source=IFACE[,source_mode=MODE]</dt>
-<dd> Direct connect to host interface IFACE using macvtap.</dd>
-<dt>user</dt>
-<dd> Connect to the LAN using SLIRP. Only use this if running a QEMU guest as an unprivileged user. This provides a very limited form of NAT.</dd>
-<dt>none</dt>
-<dd> Tell virt-install not to add any default network interface.</dd></dl>
-</dl>
-<dl>
-<dd>
-<p> If this option is omitted a single NIC will be created in the guest. If there is a bridge device in the host with a physical interface enslaved, that will be used for connectivity. Failing that, the virtual network called <tt>&quot;default&quot;</tt> will be used. This option can be specified multiple times to setup more than one NIC. </p>
-<p> Other available options are:</p>
-</dd><dl>
-<dt><code>model</code></dt>
-<dd> Network device model as seen by the guest. Value can be any nic model supported by the hypervisor, e.g.: &#8216;e1000&#8217;, &#8216;rtl8139&#8217;, &#8216;virtio&#8217;, &#8230;</dd>
-<dt><code>mac</code></dt>
-<dd> Fixed MAC address for the guest; If this parameter is omitted, or the value <tt>&quot;RANDOM&quot;</tt> is specified a suitable address will be randomly generated. For Xen virtual machines it is required that the first 3 pairs in the MAC address be the sequence &#8217;00:16:3e&#8217;, while for QEMU or KVM virtual machines it must be &#8217;52:54:00&#8242;.</dd>
-<dt><code>filterref</code></dt>
-<dd> Controlling firewall and network filtering in libvirt. Value can be any nwfilter defined by the <tt>&quot;virsh&quot;</tt> &#8216;nwfilter&#8217; subcommands. Available filters can be listed by running &#8216;virsh nwfilter-list&#8217;, e.g.: &#8216;clean-traffic&#8217;, &#8216;no-mac-spoofing&#8217;, &#8230;</dd>
-<dt><code>virtualport_type</code></dt>
-<dd> The type of virtual port profile, one the following values</dd>
-<dl>
-<dl>
-<dt>&quot;802.Qbg&quot;</dt>
-<dd> The following additional parameters are accepted</dd>
-<dl>
-<dl>
-<dt><code>virtualport_managerid</code></dt>
-<dd> The VSI Manager ID identifies the database containing the VSI type and instance definitions. This is an integer value and the value 0 is reserved.</dd>
-<dt><code>virtualport_typeid</code></dt>
-<dd> The VSI Type ID identifies a VSI type characterizing the network access. VSI types are typically managed by network administrator. This is an integer value.</dd>
-<dt><code>virtualport_typeidversion</code></dt>
-<dd> The VSI Type Version allows multiple versions of a VSI Type. This is an integer value.</dd>
-<dt><code>virtualport_instanceid</code></dt>
-<dd> The VSI Instance ID Identifier is generated when a VSI instance (i.e. a virtual interface of a virtual machine) is created. This is a globally unique identifier.</dd></dl>
-</dl>
-<dl>
-</dl>
-<dt>&quot;802.Qbh&quot;</dt>
-<dd> The following additional parameters are accepted</dd>
-<dl>
-<dl>
-<dt><code>virtualport_profileid</code></dt>
-<dd> The profile ID contains the name of the port profile that is to be applied to this interface. This name is resolved by the port profile database into the network parameters from the port profile, and those network parameters will be applied to this interface.</dd></dl>
-</dl>
-<dl>
-</dl>
-<dt>&quot;openvswitch&quot;</dt>
-<dd> The following additional parameters are accepted</dd>
-<dl>
-<dl>
-<dt><code>virtualport_profileid</code></dt>
-<dd> The OpenVSwitch port profile for the interface</dd>
-<dt><code>virtualport_interfaceid</code></dt>
-<dd> A UUID to uniquely identify the interface. If omitted one will be generated automatically</dd></dl>
-</dl>
-<dl>
-</dl>
-<dt>&quot;midonet&quot;</dt>
-<dd> The following additional parameters are accepted</dd>
-<dl>
-<dl>
-<dt><code>virtualport_interfaceid</code></dt>
-<dd> A UUID identifying the port in the network to which the interface will be bound</dd></dl>
-</dl>
-<dl>
-</dl>
-</dl>
-</dl>
-<dl>
-</dl>
-</dl>
-</dl>
-<dl>
-<dd>
-<p> Use --network=? to see a list of all available sub options. Complete details at &lt;<a rel="nofollow" href="http://libvirt.org/formatdomain.html#elementsNICS">http://libvirt.org/formatdomain.html#elementsNICS</a>&gt; </p>
-<p> This option deprecates -m/&#8211;mac, -b/&#8211;bridge, and --nonetworks</dd></dl>
-</dl>
+<p>Use --memtune=? to see a list of all available sub options. Complete details at &lt;https://libvirt.org/formatdomain.html#memory-tuning&gt;</p> <h3><b>--blkiotune</b></h3>
+<p><b>Syntax:</b> <b>--blkiotune</b> OPTIONS</p>
+<p>Tune blkio policy for the domain process. Example invocations</p> 
+<pre>--blkiotune 100
+--blkiotune weight=100,device.path=/dev/sdc,device.weight=200
+</pre>
+<p>Use --blkiotune=? to see a list of all available sub options. Complete details at &lt;https://libvirt.org/formatdomain.html#block-i-o-tuning&gt;</p> <h3><b>--cpu</b></h3>
+<p><b>Syntax:</b> <b>--cpu</b> MODEL[,+feature][,-feature][,match=MATCH][,vendor=VENDOR],...</p>
+<p>Configure the CPU model and CPU features exposed to the guest. The only required value is MODEL, which is a valid CPU model as known to libvirt.</p>
+<p>Libvirt's feature policy values force, require, optional, disable, or forbid, or with the shorthand '+feature' and '-feature', which equal 'force=feature' and 'disable=feature' respectively.</p>
+<p>If exact CPU model is specified virt-install will automatically copy CPU features available on the host to mitigate recent CPU speculative execution side channel and Microarchitectural Store Buffer Data security vulnerabilities. This however will have some impact on performance and will break migration to hosts without security patches. In order to control this behavior there is a <b>secure</b> parameter. Possible values are <b>on</b> and <b>off</b>, with <b>on</b> as the default. It is highly recommended to leave this enabled and ensure all virtualization hosts have fully up to date microcode, kernel &amp; virtualization software installed.</p>
+<p>Some examples:</p> <dl> 
+<dt><b><b>--cpu core2duo,+x2apic,disable=vmx</b></b></dt> 
+<dd>Expose the core2duo CPU model, force enable x2apic, but do not expose vmx</dd> 
+<dt><b><b>--cpu host-model</b></b></dt> 
+<dd>Expose the host CPUs configuration to the guest. This enables the guest to take advantage of many of the host CPUs features (better performance), but may cause issues if migrating the guest to a host without an identical CPU.</dd> 
+<dt><b><b>--cpu numa.cell0.memory=1234,numa.cell0.cpus=0-3,numa.cell1.memory=5678,numa.cell1.cpus=4-7</b></b></dt> 
+<dd>Example of specifying two NUMA cells. This will generate XML like:</dd>
+</dl> 
+<pre>&lt;cpu&gt;
+  &lt;numa&gt;
+    &lt;cell cpus=&quot;0-3&quot; memory=&quot;1234&quot;/&gt;
+    &lt;cell cpus=&quot;4-7&quot; memory=&quot;5678&quot;/&gt;
+  &lt;/numa&gt;
+&lt;/cpu&gt;
+</pre>
+<dl> 
+<dt><b><b>--cpu host-passthrough,cache.mode=passthrough</b></b></dt> 
+<dd>Example of passing through the host cpu's cache information.</dd> 
+<dt><b><b>--cpu maximum</b></b></dt> 
+<dd>Expose the most feature-rich CPU possible. Useful when running a foreign architecture guest, for example a riscv64 guest on an x86_64 host. Not recommended when using KVM to run a same-architecture guest.</dd>
+</dl><p>Use --cpu=? to see a list of all available sub options. Complete details at &lt;https://libvirt.org/formatdomain.html#cpu-model-and-topology&gt;</p> <h3><b>--cputune</b></h3>
+<p><b>Syntax:</b> <b>--cputune</b> OPTIONS</p>
+<p>Tune CPU parameters for the guest.</p>
+<p>Configure which of the host's physical CPUs the domain VCPU will be pinned to. Example invocation</p> 
+<pre>--cputune vcpupin0.vcpu=0,vcpupin0.cpuset=0-3,vcpupin1.vcpu=1,vcpupin1.cpuset=4-7
+</pre>
+<p>Use --cputune=? to see a list of all available sub options. Complete details at &lt;https://libvirt.org/formatdomain.html#cpu-tuning&gt;</p> <h3><b>--security</b>, <b>--seclabel</b></h3>
+<p><b>Syntax:</b> <b>--security</b>, <b>--seclabel</b> type=TYPE[,label=LABEL][,relabel=yes|no],...</p>
+<p>Configure domain seclabel domain settings. Type can be either 'static' or 'dynamic'. 'static' configuration requires a security LABEL. Specifying LABEL without TYPE implies static configuration.</p>
+<p>Use --security=? to see a list of all available sub options. Complete details at &lt;https://libvirt.org/formatdomain.html#security-label&gt;</p> <h3><b>--keywrap</b></h3>
+<p><b>Syntax:</b> <b>--keywrap</b> OPTIONS</p>
+<p>Specify domain &lt;keywrap&gt; XML, used for S390 cryptographic key management operations.</p>
+<p>Use --keywrap=? to see a list of all available sub options. Complete details at &lt;https://libvirt.org/formatdomain.html#key-wrap&gt;</p> <h3><b>--iothreads</b></h3>
+<p><b>Syntax:</b> <b>--iothreads</b> OPTIONS</p>
+<p>Specify domain &lt;iothreads&gt; and/or &lt;iothreadids&gt; XML. For example, to configure <b>&lt;iothreads&gt;4&lt;/iothreads&gt;</b>, use <b>--iothreads 4</b></p>
+<p>Use --iothreads=? to see a list of all available sub options. Complete details at &lt;https://libvirt.org/formatdomain.html#iothreads-allocation&gt;</p> <h3><b>--features</b></h3>
+<p><b>Syntax:</b> <b>--features</b> FEAT=on|off,...</p>
+<p>Set elements in the guests &lt;features&gt; XML on or off. Examples include acpi, apic, eoi, privnet, and hyperv features. Some examples:</p> <dl> 
+<dt><b><b>--features apic.eoi=on</b></b></dt> 
+<dd>Enable APIC PV EOI</dd> 
+<dt><b><b>--features hyperv.vapic.state=on,hyperv.spinlocks.state=off</b></b></dt> 
+<dd>Enable hyperv VAPIC, but disable spinlocks</dd> 
+<dt><b><b>--features kvm.hidden.state=on</b></b></dt> 
+<dd>Allow the KVM hypervisor signature to be hidden from the guest</dd> 
+<dt><b><b>--features pvspinlock=on</b></b></dt> 
+<dd>Notify the guest that the host supports paravirtual spinlocks for example by exposing the pvticketlocks mechanism.</dd> 
+<dt><b><b>--features gic.version=2</b></b></dt> 
+<dd>This is relevant only for ARM architectures. Possible values are &quot;host&quot; or version number.</dd> 
+<dt><b><b>--features smm.state=on</b></b></dt> 
+<dd>This enables System Management Mode of hypervisor. Some UEFI firmwares may require this feature to be present. (QEMU supports SMM only with q35 machine type.)</dd>
+</dl><p>Use --features=? to see a list of all available sub options. Complete details at &lt;https://libvirt.org/formatdomain.html#hypervisor-features&gt;</p> <h3><b>--clock</b></h3>
+<p><b>Syntax:</b> <b>--clock</b> offset=OFFSET,TIMER_OPT=VAL,...</p>
+<p>Configure the guest's &lt;clock&gt; XML. Some supported options:</p> <dl> 
+<dt><b><b>--clock offset=OFFSET</b></b></dt> 
+<dd>Set the clock offset, ex. 'utc' or 'localtime'</dd> 
+<dt><b><b>--clock TIMER_present=no</b></b></dt> 
+<dd>Disable a boolean timer. TIMER here might be hpet, kvmclock, etc.</dd> 
+<dt><b><b>--clock TIMER_tickpolicy=VAL</b></b></dt> 
+<dd>Set a timer's tickpolicy value. TIMER here might be rtc, pit, etc. VAL might be catchup, delay, etc. Refer to the libvirt docs for all values.</dd>
+</dl><p>Use --clock=? to see a list of all available sub options. Complete details at &lt;https://libvirt.org/formatdomain.html#time-keeping&gt;</p> <h3><b>--pm</b></h3>
+<p><b>Syntax:</b> <b>--pm</b> OPTIONS</p>
+<p>Configure guest power management features. Example:</p> 
+<pre>--pm suspend_to_memi.enabled=on,suspend_to_disk.enabled=off
+</pre>
+<p>Use --pm=? to see a list of all available sub options. Complete details at &lt;https://libvirt.org/formatdomain.html#power-management&gt;</p> <h3><b>--launchSecurity</b></h3>
+<p><b>Syntax:</b> <b>--launchSecurity</b> TYPE[,OPTS]</p>
+<p>Enable launch security for the guest, e.g. AMD SEV. Example invocations:</p> 
+<pre># This will use a default policy 0x03
+# No dhCert provided, so no data can be exchanged with the SEV firmware
+--launchSecurity sev
+# Explicit policy 0x01 - disables debugging, allows guest key sharing
+--launchSecurity sev,policy=0x01
+# Provide the session blob obtained from the SEV firmware
+# Provide dhCert to open a secure communication channel with SEV firmware
+--launchSecurity sev,session=BASE64SESSIONSTRING,dhCert=BASE64DHCERTSTRING
+</pre>
+<p>SEV has further implications on usage of virtio devices, so refer to EXAMPLES section to see a full invocation of virt-install with --launchSecurity.</p>
+<p>Use --launchSecurity=? to see a list of all available sub options. Complete details at &lt;https://libvirt.org/formatdomain.html#launch-security&gt;</p> <h2>INSTALLATION OPTIONS</h2> <h3><b>-c</b>, <b>--cdrom</b></h3>
+<p><b>Syntax:</b> <b>--cdrom</b> PATH</p>
+<p>ISO file or CDROM device to use for VM install media. After install, the virtual CDROM device will remain attached to the VM, but with the ISO or host path media ejected.</p> <h3><b>-l</b>, <b>--location</b></h3>
+<p><b>Syntax:</b> <b>-l</b>, <b>--location</b> OPTIONS</p>
+<p>Distribution tree installation source. virt-install can recognize certain distribution trees and fetches a bootable kernel/initrd pair to launch the install.</p>
+<p>--location allows things like --extra-args for kernel arguments, and using --initrd-inject. If you want to use those options with CDROM media, you can pass the ISO to --location as well which works for some, but not all, CDROM media.</p>
+<p>The <b>LOCATION</b> can take one of the following forms:</p> <dl> 
+<dt><b>&lt;https://host/path&gt;</b></dt> 
+<dd>An HTTP server location containing an installable distribution image.</dd> 
+<dt><b>&lt;ftp://host/path&gt;</b></dt> 
+<dd>An FTP server location containing an installable distribution image.</dd> 
+<dt><b>ISO</b></dt> 
+<dd>Extract files directly from the ISO path</dd> 
+<dt><b>DIRECTORY</b></dt> 
+<dd>Path to a local directory containing an installable distribution image. Note that the directory will not be accessible by the guest after initial boot, so the OS installer will need another way to access the rest of the install media.</dd>
+</dl><p>Some distro specific url samples:</p> <dl> 
+<dt><b>Fedora/Red Hat Based</b></dt> 
+<dd>&lt;https://download.fedoraproject.org/pub/fedora/linux/releases/29/Server/x86_64/os&gt;</dd> 
+<dt><b>Debian</b></dt> 
+<dd>&lt;https://debian.osuosl.org/debian/dists/stable/main/installer-amd64/&gt;</dd> 
+<dt><b>Ubuntu</b></dt> 
+<dd>&lt;https://us.archive.ubuntu.com/ubuntu/dists/wily/main/installer-amd64/&gt;</dd> 
+<dt><b>Suse</b></dt> 
+<dd>&lt;https://download.opensuse.org/pub/opensuse/distribution/leap/42.3/repo/oss/&gt;</dd>
+</dl><p>Additionally, --location can take 'kernel' and 'initrd' sub options. These paths relative to the specified location URL/ISO that allow selecting specific files for kernel/initrd within the install tree. This can be useful if virt-install/ libosinfo doesn't know where to find the kernel in the specified --location.</p>
+<p>For example, if you have an ISO that libosinfo doesn't know about called my-unknown.iso, with a kernel at 'kernel/fookernel' and initrd at 'kernel/fooinitrd', you can make this work with:</p> 
+<pre>--location my-unknown.iso,kernel=kernel/fookernel,initrd=kernel/fooinitrd
+</pre>
+<h3><b>--pxe</b></h3>
+<p>Install from PXE. This just tells the VM to boot off the network for the first boot.</p> <h3><b>--import</b></h3>
+<p>Skip the OS installation process, and build a guest around an existing disk image. The device used for booting is the first device specified via <b>--disk</b> or <b>--filesystem</b>.</p> <h3><b>-x</b>, <b>--extra-args</b></h3>
+<p><b>Syntax:</b> <b>-x</b>, <b>--extra-args</b> KERNELARGS</p>
+<p>Additional kernel command line arguments to pass to the installer when performing a guest install from <b>--location</b>. One common usage is specifying an anaconda kickstart file for automated installs, such as --extra-args &quot;ks=https://myserver/my.ks&quot;</p> <h3><b>--initrd-inject</b></h3>
+<p><b>Syntax:</b> <b>--initrd-inject</b> PATH</p>
+<p>Add PATH to the root of the initrd fetched with <b>--location</b>. This can be used to run an automated install without requiring a network hosted kickstart file: <b>--initrd-inject=/path/to/my.ks --extra-args &quot;ks=file:/my.ks&quot;</b></p> <h3><b>--install</b></h3>
+<p>This is a larger entry point for various types of install operations. The command has multiple subarguments, similar to --disk and friends. This option is strictly for VM install operations, essentially configuring the first boot.</p>
+<p>The simplest usage to ex: install fedora29 is:</p> 
+<pre>--install fedora29
+</pre>
+<p>And virt-install will fetch a --location URL from libosinfo, and populate defaults from there.</p>
+<p>Available suboptions:</p> <dl> 
+<dt><b><b>os=</b></b></dt> 
+<dd>This is os install option described above. The explicit way to specify that would be <b>--install os=fedora29</b> . os= is the default option if none is specified</dd> 
+<dt><b><b>kernel=</b>, <b>initrd=</b></b></dt> 
+<dd>Specify a kernel and initrd pair to use as install media. They are copied into a temporary location before booting the VM, so they can be combined with --initrd-inject and your source media will not be altered. Media will be uploaded to a remote connection if required. <p>Example case using local filesystem paths: <b>--install kernel=/path/to/kernel,initrd=/path/to/initrd</b></p> <p>Example using network paths. Kernel/initrd will be downloaded locally first, then passed to the VM as local filesystem paths: <b>--install kernel=https://127.0.0.1/tree/kernel,initrd=https://127.0.0.1/tree/initrd</b></p> <p>Note, these are just for install time booting. If you want to set the kernel used for permanent VM booting, use the <b>--boot</b> option.</p> </dd> 
+<dt><b><b>kernel_args=</b>, <b>kernel_args_overwrite=yes|no</b></b></dt> 
+<dd>Specify install time kernel arguments (libvirt &lt;cmdline&gt; XML). These can be combine with ex: kernel/initrd options, or <b>--location</b> media. By default, kernel_args is just like --extra-args, and will _append_ to the arguments that virt-install will try to set by default for most --location installs. If you want to override the virt-install default, additionally specify kernel_args_overwrite=yes</dd> 
+<dt><b><b>bootdev=</b></b></dt> 
+<dd>Specify the install bootdev (hd, cdrom, floppy, network) to boot off of for the install phase. This maps to libvirt &lt;os&gt;&lt;boot dev=X&gt; XML. <p>If you want to install off a cdrom or network, it's probably simpler and more backwards compatible to just use <b>--cdrom</b> or <b>--pxe</b> , but this options gives fine grained control over the install process if needed.</p> </dd> 
+<dt><b><b>no_install=yes|no</b></b></dt> 
+<dd>Tell virt-install that there isn't actually any install happening, and you just want to create the VM. <b>--import</b> is just an alias for this, as is specifying <b>--boot</b> without any other install options. The deprecated <b>--live</b> option is the same as '--cdrom $ISO --install no_install=yes'</dd>
+</dl><h3><b>--reinstall</b> <b>DOMAIN</b></h3>
+<p>Reinstall an existing VM. DOMAIN can be a VM name, UUID, or ID number. virt-install will fetch the domain XML from libvirt, apply the specified install config changes, boot the VM for the install process, and then revert to roughly the same starting XML.</p>
+<p>Only install related options are processed, all other VM configuration options like --name, --disk, etc. are completely ignored.</p>
+<p>If --reinstall is used with --cdrom, an existing CDROM attached to the VM will be used if one is available, otherwise a permanent CDROM device will be added.</p> <h3><b>--unattended</b></h3>
+<p><b>Syntax:</b> <b>--unattended</b> [OPTIONS]</p>
+<p>Perform an unattended install using libosinfo's install script support. This is essentially a database of auto install scripts for various distros: Red Hat kickstarts, Debian installer scripting, Windows unattended installs, and potentially others. The simplest invocation is to combine it with --install like:</p> 
+<pre>--install fedora29 --unattended
+</pre>
+<p>A Windows install will look like</p> 
+<pre>--cdrom /path/to/my/windows.iso --unattended
+</pre>
+<p>Sub options are:</p> <dl> 
+<dt><b><b>profile=</b></b></dt> 
+<dd>Choose which libosinfo unattended profile to use. Most distros have a 'desktop' and a 'jeos' profile. virt-install will default to 'desktop' if this is unspecified.</dd> 
+<dt><b><b>admin-password-file=</b></b></dt> 
+<dd>A file used to set the VM OS admin/root password from. This option can be used either as &quot;admin-password-file=/path/to/password-file&quot; or as &quot;admin-password-file=/dev/fd/n&quot;, being n the file descriptor of the password-file. Note that only the first line of the file will be considered, including any whitespace characters and excluding new-line.</dd> 
+<dt><b><b>user-login=</b></b></dt> 
+<dd>The user login name to be used in th VM. virt-install will default to your current host username if this is unspecified. Note that when running virt-install as &quot;root&quot;, this option must be specified.</dd> 
+<dt><b><b>user-password-file=</b></b></dt> 
+<dd>A file used to set the VM user password. This option can be used either as &quot;user-password-file=/path/to/password-file&quot; or as &quot;user-password-file=/dev/fd/n&quot;, being n the file descriptor of the password-file. The username is either the user-login specified or your current host username. Note that only the first line of the file will be considered, including any whitespace characters and excluding new-line.</dd> 
+<dt><b><b>product-key=</b></b></dt> 
+<dd>Set a Windows product key</dd>
+</dl><h3><b>--cloud-init</b></h3>
+<p>Pass cloud-init metadata to the VM. A cloud-init NoCloud ISO file is generated, and attached to the VM as a CDROM device. The device is only attached for the first boot. This option is particularly useful for distro cloud images, which have locked login accounts by default; --cloud-init provides the means to initialize those login accounts, like setting a root password.</p>
+<p>The simplest invocation is just plain <b>--cloud-init</b> with no suboptions; this maps to <b>--cloud-init root-password-generate=on,disable=on</b>. See those suboptions for explanation of how they work.</p>
+<p>Use --cloud-init=? to see a list of all available sub options.</p>
+<p>Sub options are:</p> <dl> 
+<dt><b><b>root-password-generate=on</b></b></dt> 
+<dd>Generate a new root password for the VM. When used, virt-install will print the generated password to the console, and pause for 10 seconds to give the user a chance to notice it and copy it.</dd> 
+<dt><b><b>disable=on</b></b></dt> 
+<dd>Disable cloud-init in the VM for subsequent boots. Without this, cloud-init may reset auth on each boot.</dd> 
+<dt><b><b>root-password-file=</b></b></dt> 
+<dd>A file used to set the VM root password from. This option can be used either as &quot;root-password-file=/path/to/password-file&quot; or as &quot;root-password-file=/dev/fd/n&quot;, being n the file descriptor of the password-file. Note that only the first line of the file will be considered, including any whitespace characters and excluding new-line.</dd> 
+<dt><b><b>meta-data=</b></b></dt> 
+<dd>Specify a cloud-init meta-data file to add directly to the iso. All other meta-data configuration options on the --cloud-init command line are ignored. Can be path to local file or URL.</dd> 
+<dt><b><b>user-data=</b></b></dt> 
+<dd>Specify a cloud-init user-data file to add directly to the iso. All other user-data configuration options on the --cloud-init command line are ignored. Can be path to local file or URL.</dd> 
+<dt><b><b>root-ssh-key=</b></b></dt> 
+<dd>Specify a public key to inject into the guest, providing ssh access to the root account. Example: root-ssh-key=/home/user/.ssh/id_rsa.pub</dd> 
+<dt><b><b>clouduser-ssh-key</b></b></dt> 
+<dd>Specify a public key to inject into the guest, providing ssh access to the default cloud-init user account. The account name is different per distro cloud image. Some common ones are documented here: &lt;https://docs.openstack.org/image-guide/obtain-images.html&gt;</dd> 
+<dt><b><b>network-config=</b></b></dt> 
+<dd>Specify a cloud-init network-config file to add directly to the iso. Can be path to local file or URL.</dd>
+</dl><h3><b>--boot</b></h3>
+<p><b>Syntax:</b> <b>--boot</b> BOOTOPTS</p>
+<p>Optionally specify the post-install VM boot configuration. This option allows specifying a boot device order, permanently booting off kernel/initrd with option kernel arguments, and enabling a BIOS boot menu (requires libvirt 0.8.3 or later)</p>
+<p>--boot can be specified in addition to other install options (such as --location, --cdrom, etc.) or can be specified on its own. In the latter case, behavior is similar to the --import install option: there is no 'install' phase, the guest is just created and launched as specified.</p>
+<p>Some examples:</p> <dl> 
+<dt><b><b>--boot cdrom,fd,hd,network</b></b></dt> 
+<dd>Set the boot device priority as first cdrom, first floppy, first harddisk, network PXE boot. Note: s390x guests only support one boot device, so everything except the first device type will be ignored.</dd> 
+<dt><b><b>--boot kernel=KERNEL,initrd=INITRD,kernel_args=&quot;console=/dev/ttyS0&quot;</b></b></dt> 
+<dd>Have guest permanently boot off a local kernel/initrd pair, with the specified kernel options.</dd> 
+<dt><b><b>--boot kernel=KERNEL,initrd=INITRD,dtb=DTB</b></b></dt> 
+<dd>Have guest permanently boot off a local kernel/initrd pair with an external device tree binary. DTB can be required for some non-x86 configurations like ARM or PPC</dd> 
+<dt><b><b>--boot loader=BIOSPATH</b></b></dt> 
+<dd>Use BIOSPATH as the virtual machine BIOS.</dd> 
+<dt><b><b>--boot bootmenu.enable=on,bios.useserial=on</b></b></dt> 
+<dd>Enable the bios boot menu, and enable sending bios text output over serial console.</dd> 
+<dt><b><b>--boot init=INITPATH</b></b></dt> 
+<dd>Path to a binary that the container guest will init. If a root <b>--filesystem</b> has been specified, virt-install will default to /sbin/init, otherwise will default to /bin/sh.</dd> 
+<dt><b><b>--boot uefi</b>, <b>--boot uefi=on</b></b></dt> 
+<dd>Configure the VM to boot from UEFI. In order for virt-install to know the correct UEFI parameters, libvirt needs to be advertising known UEFI binaries via domcapabilities XML, so this will likely only work if using properly configured distro packages. This is the recommended UEFI setup.</dd> 
+<dt><b><b>--boot uefi=off</b></b></dt> 
+<dd>Do not use UEFI if the VM would normally default to it.</dd> 
+<dt><b><b>--boot uefi,firmware.feature0.name=secure-boot,firmware.feature0.enabled=yes,firmware.feature1.name=enrolled-keys,firmware.feature1.enabled=yes</b></b></dt> 
+<dd>Configure the VM to boot from UEFI with Secure Boot support enabled. Only signed operating systems will be able to boot with this configuration.</dd> 
+<dt><b><b>--boot uefi,firmware.feature0.name=secure-boot,firmware.feature0.enabled=no</b></b></dt> 
+<dd>Configure the VM to boot from UEFI with Secure Boot support disabled. This configuration allows both signed and unsigned operating systems to run. <p>Additional information about the <b>secure-boot</b> and <b>enrolled-keys</b> firmware features and how they can be used to influence firmware selection is available at &lt;https://libvirt.org/kbase/secureboot.html&gt;</p> </dd> 
+<dt><b><b>--boot loader=/.../OVMF_CODE.fd,loader.readonly=yes,loader.type=pflash,nvram.template=/.../OVMF_VARS.fd,loader_secure=no</b></b></dt> 
+<dd>Specify that the virtual machine use the custom OVMF binary as boot firmware, mapped as a virtual flash chip. In addition, request that libvirt instantiate the VM-specific UEFI varstore from the custom &quot;/.../OVMF_VARS.fd&quot; varstore template. This setup is not recommended, and should only be used if --boot uefi doesn't know about your UEFI binaries.</dd>
+</dl><p>Use --boot=? to see a list of all available sub options. Complete details at &lt;https://libvirt.org/formatdomain.html#operating-system-booting&gt;</p> <h3><b>--idmap</b></h3>
+<p><b>Syntax:</b> <b>--idmap</b> OPTIONS</p>
+<p>If the guest configuration declares a UID or GID mapping, the 'user' namespace will be enabled to apply these. A suitably configured UID/GID mapping is a pre-requisite to make containers secure, in the absence of sVirt confinement.</p>
+<p>--idmap can be specified to enable user namespace for LXC containers. Example:</p> 
+<pre>--idmap uid.start=0,uid.target=1000,uid.count=10,gid.start=0,gid.target=1000,gid.count=10
+</pre>
+<p>Use --idmap=? to see a list of all available sub options. Complete details at &lt;https://libvirt.org/formatdomain.html#container-boot&gt;</p> <h2>GUEST OS OPTIONS</h2> <h3><b>--osinfo</b>, <b>--os-variant</b></h3>
+<p><b>Syntax:</b> <b>--osinfo</b> [OSNAME|OPT1=VAL1,...]</p>
+<p>Optimize the guest configuration for a specific operating system. For most cases, an OS must be specified or detected from the install media so performance critical features like virtio can be enabled.</p>
+<p>The simplest usage is <b>--osinfo OSNAME</b> or <b>--os-variant OSNAME</b>, for example <b>--osinfo fedora32</b>. The supported suboptions are:</p> <dl> 
+<dt><b><b>name=</b>, <b>short-id=</b></b></dt> 
+<dd>The OS name/short-id from libosinfo. Examples: <b>fedora32</b>, <b>win10</b></dd> 
+<dt><b><b>id=</b></b></dt> 
+<dd>The full URL style libosinfo ID. For example, <b>name=win10</b> is the same as <b>id=http://microsoft.com/win/10</b></dd> 
+<dt><b><b>detect=on|off</b></b></dt> 
+<dd>Whether virt-install should attempt OS detection from the specified install media. Detection is presently only attempted for URL and CDROM installs, and is not 100% reliable.</dd> 
+<dt><b><b>require=on|off</b></b></dt> 
+<dd>If <b>on</b>, virt-install errors if no OS value is set or detected.</dd>
+</dl><p>Some interesting examples:</p> <dl> 
+<dt><b><b>--osinfo detect=on,require=on</b></b></dt> 
+<dd>This tells virt-install to attempt detection from install media, but explicitly fail if that does not succeed. This will ensure your virt-install invocations don't fallback to a poorly performing config</dd> 
+<dt><b><b>--osinfo detect=on,name=OSNAME</b></b></dt> 
+<dd>Attempt OS detection from install media, but if that fails, use OSNAME as a fallback.</dd>
+</dl><p>If any manual <b>--osinfo</b> value is specified, the default is all other settings off or unset.</p>
+<p>By default, virt-install will always attempt <b>--osinfo detect=on</b> for appropriate install media. If no OS is detected, we will fail in most common cases. This fatal error was added in 2022. You can work around this by using the fallback example above, or disabling the <b>require</b> option. If you just need to get back to the old non-fatal behavior ASAP, set the environment variable VIRTINSTALL_OSINFO_DISABLE_REQUIRE=1.</p>
+<p>Use the command <b>virt-install --osinfo list</b> to get the list of the accepted OS variants. See <b>osinfo-query os</b> for even more output.</p>
+<p>Note: <b>--osinfo</b> and <b>--os-variant</b> are aliases for one another. <b>--osinfo</b> is the preferred new style naming.</p> <h2>STORAGE OPTIONS</h2> <h3><b>--disk</b></h3>
+<p><b>Syntax:</b> <b>--disk</b> OPTIONS</p>
+<p>Specifies media to use as storage for the guest, with various options. The general format of a disk string is</p> 
+<pre>--disk opt1=val1,opt2=val2,...
+</pre>
+<p>The simplest invocation to create a new 10G disk image and associated disk device:</p> 
+<pre>--disk size=10
+</pre>
+<p>virt-install will generate a path name, and place it in the default image location for the hypervisor. To specify media, the command can either be:</p> 
+<pre>--disk /some/storage/path[,opt1=val1]...
+</pre>
+<p>or explicitly specify one of the following arguments:</p> <dl> 
+<dt><b><b>path</b></b></dt> 
+<dd>A path to some storage media to use, existing or not. Existing media can be a file or block device. <p>Specifying a non-existent path implies attempting to create the new storage, and will require specifying a 'size' value. Even for remote hosts, virt-install will try to use libvirt storage APIs to automatically create the given path.</p> <p>If the hypervisor supports it, <b>path</b> can also be a network URL, like &lt;https://example.com/some-disk.img&gt; . For network paths, they hypervisor will directly access the storage, nothing is downloaded locally.</p> </dd> 
+<dt><b><b>pool</b></b></dt> 
+<dd>An existing libvirt storage pool name to create new storage on. Requires specifying a 'size' value.</dd> 
+<dt><b><b>vol</b></b></dt> 
+<dd>An existing libvirt storage volume to use. This is specified as 'poolname/volname'.</dd>
+</dl><p>Options that apply to storage creation:</p> <dl> 
+<dt><b><b>size</b></b></dt> 
+<dd>size (in GiB) to use if creating new storage</dd> 
+<dt><b><b>sparse</b></b></dt> 
+<dd>whether to skip fully allocating newly created storage. Value is 'yes' or 'no'. Default is 'yes' (do not fully allocate) unless it isn't supported by the underlying storage type. <p>The initial time taken to fully-allocate the guest virtual disk (sparse=no) will be usually balanced by faster install times inside the guest. Thus use of this option is recommended to ensure consistently high performance and to avoid I/O errors in the guest should the host filesystem fill up.</p> </dd> 
+<dt><b><b>format</b></b></dt> 
+<dd>Disk image format. For file volumes, this can be 'raw', 'qcow2', 'vmdk', etc. See format types in &lt;https://libvirt.org/storage.html&gt; for possible values. This is often mapped to the <b>driver_type</b> value as well. <p>If not specified when creating file images, this will default to 'qcow2'.</p> <p>If creating storage, this will be the format of the new image. If using an existing image, this overrides libvirt's format auto-detection.</p> </dd> 
+<dt><b><b>backing_store</b></b></dt> 
+<dd>Path to a disk to use as the backing store for the newly created image.</dd> 
+<dt><b><b>backing_format</b></b></dt> 
+<dd>Disk image format of <b>backing_store</b></dd>
+</dl><p>Some example device configuration suboptions:</p> <dl> 
+<dt><b><b>device</b></b></dt> 
+<dd>Disk device type. Example values are be 'cdrom', 'disk', 'lun' or 'floppy'. The default is 'disk'.</dd> 
+<dt><b><b>boot.order</b></b></dt> 
+<dd>Guest installation with multiple disks will need this parameter to boot correctly after being installed. A boot.order parameter will take values 1,2,3,... Devices with lower value has higher priority. This option applies to other bootable device types as well.</dd> 
+<dt><b><b>target.bus** or *bus</b></b></dt> 
+<dd>Disk bus type. Example values are be 'ide', 'sata', 'scsi', 'usb', 'virtio' or 'xen'. The default is hypervisor dependent since not all hypervisors support all bus types.</dd> 
+<dt><b><b>readonly</b></b></dt> 
+<dd>Set drive as readonly (takes 'on' or 'off')</dd> 
+<dt><b><b>shareable</b></b></dt> 
+<dd>Set drive as shareable (takes 'on' or 'off')</dd> 
+<dt><b><b>cache</b></b></dt> 
+<dd>The cache mode to be used. The host pagecache provides cache memory. The cache value can be 'none', 'writethrough', 'directsync', 'unsafe' or 'writeback'. 'writethrough' provides read caching. 'writeback' provides read and write caching. 'directsync' bypasses the host page cache. 'unsafe' may cache all content and ignore flush requests from the guest.</dd> 
+<dt><b><b>driver.discard</b></b></dt> 
+<dd>Whether discard (also known as &quot;trim&quot; or &quot;unmap&quot;) requests are ignored or passed to the filesystem. The value can be either &quot;unmap&quot; (allow the discard request to be passed) or &quot;ignore&quot; (ignore the discard request). Since 1.0.6 (QEMU and KVM only)</dd> 
+<dt><b><b>driver.name</b></b></dt> 
+<dd>Driver name the hypervisor should use when accessing the specified storage. Typically does not need to be set by the user.</dd> 
+<dt><b><b>driver.type</b></b></dt> 
+<dd>Driver format/type the hypervisor should use when accessing the specified storage. Typically does not need to be set by the user.</dd> 
+<dt><b><b>driver.io</b></b></dt> 
+<dd>Disk IO backend. Can be either &quot;threads&quot;, &quot;native&quot; or &quot;io_uring&quot;.</dd> 
+<dt><b><b>driver.error_policy</b></b></dt> 
+<dd>How guest should react if a write error is encountered. Can be one of &quot;stop&quot;, &quot;ignore&quot;, or &quot;enospace&quot;</dd> 
+<dt><b><b>serial</b></b></dt> 
+<dd>Serial number of the emulated disk device. This is used in linux guests to set /dev/disk/by-id symlinks. An example serial number might be: WD-WMAP9A966149</dd> 
+<dt><b><b>source.startupPolicy</b></b></dt> 
+<dd>It defines what to do with the disk if the source file is not accessible.</dd> 
+<dt><b><b>snapshot</b></b></dt> 
+<dd>Defines default behavior of the disk during disk snapshots.</dd>
+</dl><p>See the examples section for some uses. This option deprecates -f/--file, -s/--file-size, --nonsparse, and --nodisks.</p>
+<p>Use --disk=? to see a list of all available sub options. Complete details at &lt;https://libvirt.org/formatdomain.html#hard-drives-floppy-disks-cdroms&gt;</p> <h3><b>--filesystem</b></h3>
+<p>Specifies a directory on the host to export to the guest. The most simple invocation is:</p> 
+<pre>--filesystem /source/on/host,/target/point/in/guest
+</pre>
+<p>Which will work for recent QEMU and linux guest OS or LXC containers. For QEMU, the target point is just a mounting hint in sysfs, so will not be automatically mounted.</p>
+<p>Some example suboptions:</p> <dl> 
+<dt><b><b>type</b></b></dt> 
+<dd>The type or the source directory. Valid values are 'mount' (the default) or 'template' for OpenVZ templates.</dd> 
+<dt><b><b>accessmode</b> or <b>mode</b></b></dt> 
+<dd>The access mode for the source directory from the guest OS. Only used with QEMU and type=mount. Valid modes are 'mapped' (the default), 'passthrough', or 'squash'. See libvirt domain XML documentation for more info.</dd> 
+<dt><b><b>source</b></b></dt> 
+<dd>The directory on the host to share.</dd> 
+<dt><b><b>target</b></b></dt> 
+<dd>The mount location to use in the guest.</dd>
+</dl><p>Use --filesystem=? to see a list of all available sub options. Complete details at &lt;https://libvirt.org/formatdomain.html#filesystems&gt;</p> <h2>NETWORKING OPTIONS</h2> <h3><b>-w</b>, <b>--network</b></h3>
+<p><b>Syntax:</b> <b>-w</b>, <b>--network</b> OPTIONS</p>
+<p>Connect the guest to the host network. Examples for specifying the network type:</p> <dl> 
+<dt><b><b>bridge=BRIDGE</b></b></dt> 
+<dd>Connect to a bridge device in the host called <b>BRIDGE</b>. Use this option if the host has static networking config &amp; the guest requires full outbound and inbound connectivity to/from the LAN. Also use this if live migration will be used with this guest.</dd> 
+<dt><b><b>network=NAME</b></b></dt> 
+<dd>Connect to a virtual network in the host called <b>NAME</b>. Virtual networks can be listed, created, deleted using the <b>virsh</b> command line tool. In an unmodified install of <b>libvirt</b> there is usually a virtual network with a name of <b>default</b>. Use a virtual network if the host has dynamic networking (e.g. NetworkManager), or using wireless. The guest will be NATed to the LAN by whichever connection is active.</dd> 
+<dt><b><b>type=direct,source=IFACE[,source.mode=MODE]</b></b></dt> 
+<dd>Direct connect to host interface IFACE using macvtap.</dd> 
+<dt><b><b>user</b></b></dt> 
+<dd>Connect to the LAN using SLIRP. Only use this if running a QEMU guest as an unprivileged user. This provides a very limited form of NAT.</dd> 
+<dt><b><b>none</b></b></dt> 
+<dd>Tell virt-install not to add any default network interface.</dd>
+</dl><p>If <b>--network</b> is omitted a single NIC will be created in the guest. If there is a bridge device in the host with a physical interface attached, that will be used for connectivity. Failing that, the virtual network called <b>default</b> will be used. This option can be specified multiple times to setup more than one NIC.</p>
+<p>Some example suboptions:</p> <dl> 
+<dt><b><b>model.type</b> or <b>model</b></b></dt> 
+<dd>Network device model as seen by the guest. Value can be any nic model supported by the hypervisor, e.g.: 'e1000', 'rtl8139', 'virtio', ...</dd> 
+<dt><b><b>mac.address</b> or <b>mac</b></b></dt> 
+<dd>Fixed MAC address for the guest; If this parameter is omitted, or the value <b>RANDOM</b> is specified a suitable address will be randomly generated. For Xen virtual machines it is required that the first 3 pairs in the MAC address be the sequence '00:16:3e', while for QEMU or KVM virtual machines it must be '52:54:00'.</dd> 
+<dt><b><b>filterref.filter</b></b></dt> 
+<dd>Controlling firewall and network filtering in libvirt. Value can be any nwfilter defined by the <b>virsh</b> 'nwfilter' subcommands. Available filters can be listed by running 'virsh nwfilter-list', e.g.: 'clean-traffic', 'no-mac-spoofing', ...</dd> 
+<dt><b><b>virtualport.*</b> options</b></dt> 
+<dd>Configure the device virtual port profile. This is used for 802.Qbg, 802.Qbh, midonet, and openvswitch config. <p>Use --network=? to see a list of all available sub options. Complete details at &lt;https://libvirt.org/formatdomain.html#network-interfaces&gt;</p> <p>This option deprecates -m/--mac, -b/--bridge, and --nonetworks</p> </dd> 
+<dt><b><b>hostdev=HOSTDEV</b></b></dt> 
+<dd>Use the referenced nodedev device as the source for <b>type=hostdev</b> as described here: &lt;https://libvirt.org/formatdomain.html#pci-passthrough&gt; <p>For <b>HOSTDEV</b> format, see <b>--hostdev</b> documentation</p> </dd> 
+<dt><b><b>portForward=[ADDRESS:]HOSTPORT[:GUESTPORT][/PROTO]</b></b></dt> 
+<dd>Simpler option for specifying port forwarding with <b>--network passt</b> networks. Roughly matches <b>podman run -p</b> syntax. HOSTPORT can be a represented as a range like <b>7000-8000</b>, but GUESTPORT can only be a single port. If GUESTPORT is not provided, host and guest ports are assumed to match. <p>Examples:</p> </dd>
+</dl> 
+<pre>--network passt,portForward=8080:80 \
+--network passt,portForward0=7000-8000/udp,portForward1=127.0.0.1:2222:22 \
+</pre>
 <h2>GRAPHICS OPTIONS</h2>
-<p> If no graphics option is specified, <tt>&quot;virt-install&quot;</tt> will try to select the appropriate graphics if the DISPLAY environment variable is set, otherwise &#8216;--graphics none&#8217; is used.</p>
-<dl>
-<dt><code>--graphics</code> TYPE,opt1=arg1,opt2=arg2,&#8230;</dt>
-<dd> Specifies the graphical display configuration. This does not configure any virtual hardware, just how the guest&#8217;s graphical display can be accessed. Typically the user does not need to specify this option, virt-install will try and choose a useful default, and launch a suitable connection. </dd>
-<p> General format of a graphical string is </p>
-<pre>
-    --graphics TYPE,opt1=arg1,opt2=arg2,...
+<p>If no graphics option is specified, <b>virt-install</b> will try to select the appropriate graphics if the DISPLAY environment variable is set, otherwise '--graphics none' is used.</p> <h3><b>--graphics</b></h3>
+<p><b>Syntax:</b> <b>--graphics</b> TYPE,opt1=arg1,opt2=arg2,...</p>
+<p>Specifies the graphical display configuration. This does not configure any virtual hardware, just how the guest's graphical display can be accessed. Typically the user does not need to specify this option, virt-install will try and choose a useful default, and launch a suitable connection.</p>
+<p>General format of a graphical string is</p> 
+<pre>--graphics TYPE,opt1=arg1,opt2=arg2,...
 </pre>
-<p> For example: </p>
-<pre>
-    --graphics vnc,password=foobar
+<p>For example:</p> 
+<pre>--graphics vnc,password=foobar
 </pre>
-<p> The supported options are:</p>
-<dl>
-<dl>
-<dt><code>type</code></dt>
-<dd> The display type. This is one of: </dd>
-<p> vnc </p>
-<p> Setup a virtual console in the guest and export it as a VNC server in the host. Unless the <tt>&quot;port&quot;</tt> parameter is also provided, the VNC server will run on the first free port number at 5900 or above. The actual VNC display allocated can be obtained using the <tt>&quot;vncdisplay&quot;</tt> command to <tt>&quot;virsh&quot;</tt> (or <i><a href="/docs/linux/man/1-virt-viewer/">virt-viewer</a></i>(1) can be used which handles this detail for the use). </p>
-<p> spice </p>
-<p> Export the guest&#8217;s console using the Spice protocol. Spice allows advanced features like audio and USB device streaming, as well as improved graphical performance. </p>
-<p> Using spice graphic type will work as if those arguments were given: </p>
-<pre>
-    --video qxl --channel spicevmc
+<p>Some supported TYPE values:</p> <dl> 
+<dt><b><b>vnc</b></b></dt> 
+<dd>Setup a virtual console in the guest and export it as a VNC server in the host. Unless the <b>port</b> parameter is also provided, the VNC server will run on the first free port number at 5900 or above. The actual VNC display allocated can be obtained using the <b>vncdisplay</b> command to <b>virsh</b> (or <a href="/docs/linux/man/1-virt-viewer/">virt-viewer</a>(1) can be used which handles this detail for the use).</dd> 
+<dt><b><b>spice</b></b></dt> 
+<dd>Export the guest's console using the Spice protocol. Spice allows advanced features like audio and USB device streaming, as well as improved graphical performance. <p>Using spice graphic type will work as if those arguments were given:</p> </dd>
+</dl> 
+<pre>--video qxl --channel spicevmc
 </pre>
-<p> none </p>
-<p> No graphical console will be allocated for the guest. Guests will likely need to have a text console configured on the first serial port in the guest (this can be done via the --extra-args option). The command &#8216;virsh console NAME&#8216; can be used to connect to the serial device.</p>
-<dt><code>port</code></dt>
-<dd> Request a permanent, statically assigned port number for the guest console. This is used by &#8216;vnc&#8217; and &#8216;spice&#8217;</dd>
-<dt><code>tlsport</code></dt>
-<dd> Specify the spice tlsport.</dd>
-<dt><code>listen</code></dt>
-<dd> Address to listen on for VNC/Spice connections. Default is typically 127.0.0.1 (localhost only), but some hypervisors allow changing this globally (for example, the qemu driver default can be changed in /etc/libvirt/qemu.conf). Use 0.0.0.0 to allow access from other machines. </dd>
-<p> Use &#8216;none&#8217; to specify that the display server should not listen on any port. The display server can be accessed only locally through libvirt unix socket (virt-viewer with --attach for instance). </p>
-<p> Use &#8216;socket&#8217; to have the VM listen on a libvirt generated unix socket path on the host filesystem. </p>
-<p> This is used by &#8216;vnc&#8217; and &#8216;spice&#8217;</p>
-<dt><code>keymap</code></dt>
-<dd> Request that the virtual VNC console be configured to run with a specific keyboard layout. If the special value &#8216;local&#8217; is specified, virt-install will attempt to configure to use the same keymap as the local system. A value of &#8216;none&#8217; specifically defers to the hypervisor. Default behavior is hypervisor specific, but typically is the same as &#8216;local&#8217;. This is used by &#8216;vnc&#8217;</dd>
-<dt><code>password</code></dt>
-<dd> Request a VNC password, required at connection time. Beware, this info may end up in virt-install log files, so don&#8217;t use an important password. This is used by &#8216;vnc&#8217; and &#8216;spice&#8217;</dd>
-<dt><code>gl</code></dt>
-<dd> Whether to use OpenGl accelerated rendering. Value is &#8216;yes&#8217; or &#8216;no&#8217;. This is used by &#8216;spice&#8217;.</dd></dl>
-</dl>
-<dl>
-<dd>
-<p> Use --graphics=? to see a list of all available sub options. Complete details at &lt;<a rel="nofollow" href="http://libvirt.org/formatdomain.html#elementsGraphics">http://libvirt.org/formatdomain.html#elementsGraphics</a>&gt; </p>
-<p> This deprecates the following options: --vnc, --vncport, --vnclisten, -k/&#8211;keymap, --sdl, --nographics</dd></dl>
-<dt><code>--noautoconsole</code></dt>
-<dd> Don&#8217;t automatically try to connect to the guest console. The default behaviour is to launch <i><a href="/docs/linux/man/1-virt-viewer/">virt-viewer</a></i>(1) to display the graphical console, or to run the <tt>&quot;virsh&quot;</tt> <tt>&quot;console&quot;</tt> command to display the text console. Use of this parameter will disable this behaviour.</dd></dl>
-<h2>VIRTUALIZATION OPTIONS</h2>
-<p> Options to override the default virtualization type choices.</p>
-<dl>
-<dt><code>-v</code></dt>
-<dt><code>--hvm</code></dt>
-<dd> Request the use of full virtualization, if both para &amp; full virtualization are available on the host. This parameter may not be available if connecting to a Xen hypervisor on a machine without hardware virtualization support. This parameter is implied if connecting to a QEMU based hypervisor.</dd>
-<dt><code>-p</code></dt>
-<dt><code>--paravirt</code></dt>
-<dd> This guest should be a paravirtualized guest. If the host supports both para &amp; full virtualization, and neither this parameter nor the <tt>&quot;--hvm&quot;</tt> are specified, this will be assumed.</dd>
-<dt><code>--container</code></dt>
-<dd> This guest should be a container type guest. This option is only required if the hypervisor supports other guest types as well (so for example this option is the default behavior for LXC and OpenVZ, but is provided for completeness).</dd>
-<dt><code>--virt-type</code></dt>
-<dd> The hypervisor to install on. Example choices are kvm, qemu, or xen. Available options are listed via &#8216;virsh capabilities&#8217; in the &lt;domain&gt; tags. </dd>
-<p> This deprecates the --accelerate option, which is now the default behavior. To install a plain QEMU guest, use &#8216;--virt-type qemu&#8217;</dl>
-<h2>DEVICE OPTIONS</h2>
-<p> All devices have a set of <code>address.*</code> options for configuring the particulars of the device&#8217;s address on its parent controller or bus. See <tt>&quot;<a rel="nofollow" href="http://libvirt.org/formatdomain.html#elementsAddress">http://libvirt.org/formatdomain.html#elementsAddress</a>&quot;</tt> for details.</p>
-<dl>
-<dt><code>--controller</code> OPTIONS</dt>
-<dd> Attach a controller device to the guest. TYPE is one of: <code>ide</code>, <code>fdc</code>, <code>scsi</code>, <code>sata</code>, <code>virtio-serial</code>, or <code>usb</code>. </dd>
-<p> Controller also supports the special values <code>usb2</code> and <code>usb3</code> to specify which version of the USB controller should be used (version 2 or 3).</p>
-<dl>
-<dl>
-<dt><code>model</code></dt>
-<dd> Controller model. These may vary according to the hypervisor and its version. Most commonly used models are e.g. <code>auto</code>, <code>virtio-scsi</code> for the <code>scsi</code> controller, <code>ehci</code> or <code>none</code> for the <code>usb</code> controller. For full list and further details on controllers/models, see <tt>&quot;<a rel="nofollow" href="http://libvirt.org/formatdomain.html#elementsControllers">http://libvirt.org/formatdomain.html#elementsControllers</a>&quot;</tt>.</dd>
-<dt><code>address</code></dt>
-<dd> Shorthand for setting a manual PCI address from an lscpi style string. The preferred method for setting this is using the address.* parameters.</dd>
-<dt><code>index</code></dt>
-<dd> A decimal integer describing in which order the bus controller is encountered, and to reference the controller bus.</dd>
-<dt><code>master</code></dt>
-<dd> Applicable to USB companion controllers, to define the master bus startport.</dd></dl>
-</dl>
-<dl>
-<dd>
-<p> Examples:</p>
-</dd><dl>
-<dt><code>--controller usb,model=ich9-ehci1,address=0:0:4.0,index=0</code></dt>
-<dd> Adds a ICH9 EHCI1 USB controller on PCI address 0:0:4.0</dd>
-<dt><code>--controller usb,model=ich9-uhci2,address=0:0:4.7,index=0,master=2</code></dt>
-<dd> Adds a ICH9 UHCI2 USB companion controller for the previous master controller, ports start from port number 2. </dd>
-<p> The parameter multifunction=&#8217;on&#8217; will be added automatically to the proper device (if needed). This applies to all PCI devices.</dl>
-</dl>
-<dl>
-<dd>
-<p> Use --controller=? to see a list of all available sub options. Complete details at &lt;<a rel="nofollow" href="http://libvirt.org/formatdomain.html#elementsControllers">http://libvirt.org/formatdomain.html#elementsControllers</a>&gt;</dd></dl>
-<dt><code>--input</code> OPTIONS</dt>
-<dd> Attach an input device to the guest. Example input device types are mouse, tablet, or keyboard. </dd>
-<p> Use --input=? to see a list of all available sub options. Complete details at &lt;<a rel="nofollow" href="http://libvirt.org/formatdomain.html#elementsInput">http://libvirt.org/formatdomain.html#elementsInput</a>&gt;</p>
-<dt><code>--hostdev</code> OPTIONS</dt>
-<dt><code>--host-device</code> OPTIONS</dt>
-<dd> Attach a physical host device to the guest. Some example values for HOSTDEV:</dd>
-<dl>
-<dl>
-<dt><code>--hostdev pci_0000_00_1b_0</code></dt>
-<dd> A node device name via libvirt, as shown by &#8216;virsh nodedev-list&#8217;</dd>
-<dt><code>--hostdev 001.003</code></dt>
-<dd> USB by bus, device (via lsusb).</dd>
-<dt><code>--hostdev 0x1234:0x5678</code></dt>
-<dd> USB by vendor, product (via lsusb).</dd>
-<dt><code>--hostdev 1f.01.02</code></dt>
-<dd> PCI device (via lspci).</dd></dl>
-</dl>
-<dl>
-<dd>
-<p> Use --hostdev=? to see a list of all available sub options. Complete details at &lt;<a rel="nofollow" href="http://libvirt.org/formatdomain.html#elementsHostDev">http://libvirt.org/formatdomain.html#elementsHostDev</a>&gt;</dd></dl>
-<dt><code>--sound</code> MODEL</dt>
-<dd> Attach a virtual audio device to the guest. MODEL specifies the emulated sound card model. Possible values are ich6, ich9, ac97, es1370, sb16, pcspk, or default. &#8216;default&#8217; will try to pick the best model that the specified OS supports. </dd>
-<p> This deprecates the old --soundhw option. </p>
-<p> Use --sound=? to see a list of all available sub options. Complete details at &lt;<a rel="nofollow" href="http://libvirt.org/formatdomain.html#elementsSound">http://libvirt.org/formatdomain.html#elementsSound</a>&gt;</p>
-<dt><code>--watchdog</code> MODEL[,action=ACTION]</dt>
-<dd> Attach a virtual hardware watchdog device to the guest. This requires a daemon and device driver in the guest. The watchdog fires a signal when the virtual machine appears to hung. ACTION specifies what libvirt will do when the watchdog fires. Values are</dd>
-<dl>
-<dl>
-<dt><code>reset</code></dt>
-<dd> Forcefully reset the guest (the default)</dd>
-<dt><code>poweroff</code></dt>
-<dd> Forcefully power off the guest</dd>
-<dt><code>pause</code></dt>
-<dd> Pause the guest</dd>
-<dt><code>none</code></dt>
-<dd> Do nothing</dd>
-<dt><code>shutdown</code></dt>
-<dd> Gracefully shutdown the guest (not recommended, since a hung guest probably won&#8217;t respond to a graceful shutdown)</dd></dl>
-</dl>
-<dl>
-<dd>
-<p> MODEL is the emulated device model: either i6300esb (the default) or ib700. Some examples: </p>
-<p> Use the recommended settings: </p>
-<p> --watchdog default </p>
-<p> Use the i6300esb with the &#8216;poweroff&#8217; action </p>
-<p> --watchdog i6300esb,action=poweroff </p>
-<p> Use --watchdog=? to see a list of all available sub options. Complete details at &lt;<a rel="nofollow" href="http://libvirt.org/formatdomain.html#elementsWatchdog">http://libvirt.org/formatdomain.html#elementsWatchdog</a>&gt;</dd></dl>
-<dt><code>--parallel</code> OPTIONS</dt>
-<dt><code>--serial</code> OPTIONS</dt>
-<dd> Specifies a serial device to attach to the guest, with various options. The general format of a serial string is </dd>
-<pre>
-    --serial type,opt1=val1,opt2=val2,...
+<dl> 
+<dt><b><b>none</b></b></dt> 
+<dd>No graphical console will be allocated for the guest. Guests will likely need to have a text console configured on the first serial port in the guest (this can be done via the --extra-args option). The command 'virsh console NAME' can be used to connect to the serial device.</dd>
+</dl><p>Some supported suboptions:</p> <dl> 
+<dt><b><b>port</b></b></dt> 
+<dd>Request a permanent, statically assigned port number for the guest console. This is used by 'vnc' and 'spice'</dd> 
+<dt><b><b>tlsPort</b></b></dt> 
+<dd>Specify the spice tlsport.</dd> 
+<dt><b><b>websocket</b></b></dt> 
+<dd>Request a VNC WebSocket port for the guest console. <p>If -1 is specified, the WebSocket port is auto-allocated.</p> <p>This is used by 'vnc' and 'spice'</p> </dd> 
+<dt><b><b>listen</b></b></dt> 
+<dd>Address to listen on for VNC/Spice connections. Default is typically 127.0.0.1 (localhost only), but some hypervisors allow changing this globally (for example, the qemu driver default can be changed in /etc/libvirt/qemu.conf). Use 0.0.0.0 to allow access from other machines. <p>Use 'none' to specify that the display server should not listen on any port. The display server can be accessed only locally through libvirt unix socket (virt-viewer with --attach for instance).</p> <p>Use 'socket' to have the VM listen on a libvirt generated unix socket path on the host filesystem.</p> <p>This is used by 'vnc' and 'spice'</p> </dd> 
+<dt><b><b>password</b></b></dt> 
+<dd>Request a console password, required at connection time. Beware, this info may end up in virt-install log files, so don't use an important password. This is used by 'vnc' and 'spice'</dd> 
+<dt><b><b>gl.enable</b></b></dt> 
+<dd>Whether to use OpenGL accelerated rendering. Value is 'yes' or 'no'. This is used by 'spice'.</dd> 
+<dt><b><b>gl.rendernode</b></b></dt> 
+<dd>DRM render node path to use. This is used when 'gl' is enabled.</dd>
+</dl><p>Use --graphics=? to see a list of all available sub options. Complete details at &lt;https://libvirt.org/formatdomain.html#graphical-framebuffers&gt;</p>
+<p>This deprecates the following options: --vnc, --vncport, --vnclisten, -k/--keymap, --sdl, --nographics</p> <h3><b>--autoconsole</b></h3>
+<p><b>Syntax:</b> <b>--autoconsole</b> OPTIONS</p>
+<p>Configure what interactive console virt-install will launch for the VM. This option is not required; the default behavior is adaptive and dependent on how the VM is configured. But you can use this option to override the default choice.</p> <dl> 
+<dt><b><b>--autoconsole graphical</b></b></dt> 
+<dd>Use the graphical <a href="/docs/linux/man/1-virt-viewer/">virt-viewer</a>(1) as the interactive console</dd> 
+<dt><b><b>--autoconsole text</b></b></dt> 
+<dd>Use the text mode <b>virsh console</b> as the interactive console.</dd> 
+<dt><b><b>--autoconsole none</b></b></dt> 
+<dd>This is the same as <b>--noautoconsole</b></dd> 
+<dt><b><b>--noautoconsole</b></b></dt> 
+<dd>Don't automatically try to connect to the guest console. Same as <b>--autoconsole none</b></dd>
+</dl><p>Note, virt-install exits quickly when this option is specified. If your command requested a multistep install, like --cdrom or --location, after the install phase is complete the VM will be shutoff, regardless of whether a reboot was requested in the VM. If you want the VM to be rebooted, virt-install must remain running. You can use '--wait' to keep virt-install alive even if --noautoconsole is specified.</p> <h2>VIRTUALIZATION OPTIONS</h2>
+<p>Options to override the default virtualization type choices.</p> <h3><b>-v</b>, <b>--hvm</b></h3>
+<p>Request the use of full virtualization, if both para &amp; full virtualization are available on the host. This parameter may not be available if connecting to a Xen hypervisor on a machine without hardware virtualization support. This parameter is implied if connecting to a QEMU based hypervisor.</p> <h3><b>-p</b>, <b>--paravirt</b></h3>
+<p>This guest should be a paravirtualized guest. If the host supports both para &amp; full virtualization, and neither this parameter nor the <b>--hvm</b> are specified, this will be assumed.</p> <h3><b>--container</b></h3>
+<p>This guest should be a container type guest. This option is only required if the hypervisor supports other guest types as well (so for example this option is the default behavior for LXC and OpenVZ, but is provided for completeness).</p> <h3><b>--virt-type</b></h3>
+<p>The hypervisor to install on. Example choices are kvm, qemu, or xen. Available options are listed via 'virsh capabilities' in the &lt;domain&gt; tags.</p>
+<p>This deprecates the --accelerate option, which is now the default behavior. To install a plain QEMU guest, use '--virt-type qemu'</p> <h2>DEVICE OPTIONS</h2>
+<p>All devices have a set of <b>address.*</b> options for configuring the particulars of the device's address on its parent controller or bus. See <b>https://libvirt.org/formatdomain.html#device-addresses</b> for details.</p> <h3><b>--controller</b></h3>
+<p><b>Syntax:</b> <b>--controller</b> OPTIONS</p>
+<p>Attach a controller device to the guest.</p>
+<p>Some example invocations:</p> <dl> 
+<dt><b><b>--controller usb2</b></b></dt> 
+<dd>Add a full USB2 controller setup</dd> 
+<dt><b><b>--controller usb3</b></b></dt> 
+<dd>Add a USB3 controller</dd> 
+<dt><b><b>--controller type=usb,model=none</b></b></dt> 
+<dd>Disable USB entirely</dd> 
+<dt><b><b>--controller type=scsi,model=virtio-scsi</b></b></dt> 
+<dd>Add a VirtIO SCSI controller</dd> 
+<dt><b><b>--controller num_pcie_root_ports=NUM</b></b></dt> 
+<dd>Control the number of default <b>pcie-root-port</b> controller devices we add to the new VM by default, if the VM will use PCIe by default.</dd>
+</dl><p>Use --controller=? to see a list of all available sub options. Complete details at &lt;https://libvirt.org/formatdomain.html#controllers&gt;</p> <h3><b>--input</b></h3>
+<p><b>Syntax:</b> <b>--input</b> OPTIONS</p>
+<p>Attach an input device to the guest. Example input device types are mouse, tablet, or keyboard.</p>
+<p>Use --input=? to see a list of all available sub options. Complete details at &lt;https://libvirt.org/formatdomain.html#input-devices&gt;</p> <h3><b>--hostdev</b>, <b>--host-device</b></h3>
+<p><b>Syntax:</b> <b>--hostdev</b>, <b>--host-device</b> OPTIONS</p>
+<p>Attach a physical host device to the guest. Some example values for HOSTDEV:</p> <dl> 
+<dt><b><b>--hostdev pci_0000_00_1b_0</b></b></dt> 
+<dd>A node device name via libvirt, as shown by 'virsh nodedev-list'</dd> 
+<dt><b><b>--hostdev 001.003</b></b></dt> 
+<dd>USB by bus, device (via lsusb).</dd> 
+<dt><b><b>--hostdev 0x1234:0x5678</b></b></dt> 
+<dd>USB by vendor, product (via lsusb).</dd> 
+<dt><b><b>--hostdev 1f.01.02</b></b></dt> 
+<dd>PCI device (via lspci).</dd> 
+<dt><b><b>--hostdev wlan0,type=net</b></b></dt> 
+<dd>Network device (in LXC container).</dd> 
+<dt><b><b>--hostdev /dev/net/tun,type=misc</b></b></dt> 
+<dd>Character device (in LXC container).</dd> 
+<dt><b><b>--hostdev /dev/sdf,type=storage</b></b></dt> 
+<dd>Block device (in LXC container).</dd>
+</dl><p>Use --hostdev=? to see a list of all available sub options. Complete details at &lt;https://libvirt.org/formatdomain.html#host-device-assignment&gt;</p> <h3><b>--sound</b></h3>
+<p><b>Syntax:</b> <b>--sound</b> MODEL</p>
+<p>Attach a virtual audio device to the guest. MODEL specifies the emulated sound card model. Possible values are ich6, ich9, ac97, es1370, sb16, pcspk, or default. 'default' will try to pick the best model that the specified OS supports.</p>
+<p>This deprecates the old --soundhw option. Use --sound=? to see a list of all available sub options. Complete details at &lt;https://libvirt.org/formatdomain.html#sound-devices&gt;</p> <h3><b>--audio</b></h3>
+<p>Configure host audio output for the guest's <i>--sound</i> hardware.</p>
+<p>Use --audio=? to see a list of all available sub options. Complete details at &lt;https://libvirt.org/formatdomain.html#audio-backends&gt;</p> <h3><b>--watchdog</b></h3>
+<p><b>Syntax:</b> <b>--watchdog</b> MODEL[,action=ACTION]</p>
+<p>Attach a virtual hardware watchdog device to the guest. This requires a daemon and device driver in the guest. The watchdog fires a signal when the virtual machine appears to hung. ACTION specifies what libvirt will do when the watchdog fires. Values are</p> <dl> 
+<dt><b><b>reset</b></b></dt> 
+<dd>Forcefully reset the guest (the default)</dd> 
+<dt><b><b>poweroff</b></b></dt> 
+<dd>Forcefully power off the guest</dd> 
+<dt><b><b>pause</b></b></dt> 
+<dd>Pause the guest</dd> 
+<dt><b><b>none</b></b></dt> 
+<dd>Do nothing</dd> 
+<dt><b><b>shutdown</b></b></dt> 
+<dd>Gracefully shutdown the guest (not recommended, since a hung guest probably won't respond to a graceful shutdown)</dd>
+</dl><p>MODEL is the emulated device model: either i6300esb (the default) or ib700. Some examples:</p> <dl> 
+<dt><b><b>--watchdog default</b></b></dt> 
+<dd>Use the recommended settings</dd> 
+<dt><b><b>--watchdog i6300esb,action=poweroff</b></b></dt> 
+<dd>Use the i6300esb with the 'poweroff' action</dd>
+</dl><p>Use --watchdog=? to see a list of all available sub options. Complete details at &lt;https://libvirt.org/formatdomain.html#watchdog-devices&gt;</p> <h3><b>--serial</b></h3>
+<p><b>Syntax:</b> <b>--serial</b> OPTIONS</p>
+<p>Specifies a serial device to attach to the guest, with various options. The general format of a serial string is</p> 
+<pre>--serial type,opt1=val1,opt2=val2,...
 </pre>
-<p> --serial and --parallel devices share all the same options, unless otherwise noted. Some of the types of character device redirection are:</p>
-<dl>
-<dl>
-<dt><code>--serial pty</code></dt>
-<dd> Pseudo TTY. The allocated pty will be listed in the running guests XML description.</dd>
-<dt><code>--serial dev,path=HOSTPATH</code></dt>
-<dd> Host device. For serial devices, this could be /dev/ttyS0. For parallel devices, this could be /dev/parport0.</dd>
-<dt><code>--serial file,path=FILENAME</code></dt>
-<dd> Write output to FILENAME.</dd>
-<dt><code>--serial pipe,path=PIPEPATH</code></dt>
-<dd> Named pipe (see <i><a href="/docs/linux/man/7-pipe/">pipe</a></i>(7))</dd>
-<dt><code>--serial tcp,host=HOST:PORT,mode=MODE,protocol=PROTOCOL</code></dt>
-<dd> TCP net console. MODE is either &#8216;bind&#8217; (wait for connections on HOST:PORT) or &#8216;connect&#8217; (send output to HOST:PORT), default is &#8216;bind&#8217;. HOST defaults to &#8216;127.0.0.1&#8217;, but PORT is required. PROTOCOL can be either &#8216;raw&#8217; or &#8216;telnet&#8217; (default &#8216;raw&#8217;). If &#8216;telnet&#8217;, the port acts like a telnet server or client. Some examples: </dd>
-<p> Wait for connections on any address, port 4567: </p>
-<p> --serial tcp,host=0.0.0.0:4567 </p>
-<p> Connect to localhost, port 1234: </p>
-<p> --serial tcp,host=:1234,mode=connect </p>
-<p> Wait for telnet connection on localhost, port 2222. The user could then connect interactively to this console via &#8216;telnet localhost 2222&#8217;: </p>
-<p> --serial tcp,host=:2222,mode=bind,protocol=telnet</p>
-<dt><code>--serial udp,host=CONNECT_HOST:PORT,bind_host=BIND_HOST:BIND_PORT</code></dt>
-<dd> UDP net console. HOST:PORT is the destination to send output to (default HOST is &#8216;127.0.0.1&#8217;, PORT is required). BIND_HOST:BIND_PORT is the optional local address to bind to (default BIND_HOST is 127.0.0.1, but is only set if BIND_PORT is specified). Some examples: </dd>
-<p> Send output to default syslog port (may need to edit /etc/rsyslog.conf accordingly): </p>
-<p> --serial udp,host=:514 </p>
-<p> Send output to remote host 192.168.10.20, port 4444 (this output can be read on the remote host using &#8216;nc -u -l 4444&#8217;): </p>
-<p> --serial udp,host=192.168.10.20:4444</p>
-<dt><code>--serial unix,path=UNIXPATH,mode=MODE</code></dt>
-<dd> Unix socket, see <i><a href="/docs/linux/man/7-unix/">unix</a></i>(7). MODE has similar behavior and defaults as --serial tcp,mode=MODE</dd></dl>
-</dl>
-<dl>
-<dd>
-<p> Use --serial=? or --parallel=? to see a list of all available sub options. Complete details at &lt;<a rel="nofollow" href="http://libvirt.org/formatdomain.html#elementsCharSerial">http://libvirt.org/formatdomain.html#elementsCharSerial</a>&gt; and &lt;<a href="http://libvirt.org/formatdomain.html#elementsCharParallel">http://libvirt.org/formatdomain.html#elementsCharParallel</a>&gt;</dd></dl>
-<dt><code>--channel</code></dt>
-<dd> Specifies a communication channel device to connect the guest and host machine. This option uses the same options as --serial and --parallel for specifying the host/source end of the channel. Extra &#8216;target&#8217; options are used to specify how the guest machine sees the channel. </dd>
-<p> Some of the types of character device redirection are:</p>
-<dl>
-<dl>
-<dt><code>--channel </code><code>SOURCE</code><code>,target_type=guestfwd,target_address=HOST:PORT</code></dt>
-<dd> Communication channel using QEMU usermode networking stack. The guest can connect to the channel using the specified HOST:PORT combination.</dd>
-<dt><code>--channel </code><code>SOURCE</code><code>,target_type=virtio[,name=NAME]</code></dt>
-<dd> Communication channel using virtio serial (requires 2.6.34 or later host and guest). Each instance of a virtio --channel line is exposed in the guest as /dev/vport0p1, /dev/vport0p2, etc. NAME is optional metadata, and can be any string, such as org.linux-kvm.virtioport1. If specified, this will be exposed in the guest at /sys/class/virtio-ports/vport0p1/NAME</dd>
-<dt><code>--channel spicevmc,target_type=virtio[,name=NAME]</code></dt>
-<dd> Communication channel for QEMU spice agent, using virtio serial (requires 2.6.34 or later host and guest). NAME is optional metadata, and can be any string, such as the default com.redhat.spice.0 that specifies how the guest will see the channel.</dd></dl>
-</dl>
-<dl>
-<dd>
-<p> Use --channel=? to see a list of all available sub options. Complete details at &lt;<a rel="nofollow" href="http://libvirt.org/formatdomain.html#elementsCharChannel">http://libvirt.org/formatdomain.html#elementsCharChannel</a>&gt;</dd></dl>
-<dt><code>--console</code></dt>
-<dd> Connect a text console between the guest and host. Certain guest and hypervisor combinations can automatically set up a getty in the guest, so an out of the box text login can be provided (target_type=xen for xen paravirt guests, and possibly target_type=virtio in the future). </dd>
-<p> Example:</p>
-<dl>
-<dl>
-<dt><code>--console pty,target_type=virtio</code></dt>
-<dd> Connect a virtio console to the guest, redirected to a PTY on the host. For supported guests, this exposes /dev/hvc0 in the guest. See <a rel="nofollow" href="http://fedoraproject.org/wiki/Features/VirtioSerial">http://fedoraproject.org/wiki/Features/VirtioSerial</a> for more info. virtio console requires libvirt 0.8.3 or later.</dd></dl>
-</dl>
-<dl>
-<dd>
-<p> Use --console=? to see a list of all available sub options. Complete details at &lt;<a rel="nofollow" href="http://libvirt.org/formatdomain.html#elementsCharConsole">http://libvirt.org/formatdomain.html#elementsCharConsole</a>&gt;</dd></dl>
-<dt><code>--video</code> OPTIONS</dt>
-<dd> Specify what video device model will be attached to the guest. Valid values for VIDEO are hypervisor specific, but some options for recent kvm are cirrus, vga, qxl, virtio, or vmvga (vmware). </dd>
-<p> Use --video=? to see a list of all available sub options. Complete details at &lt;<a rel="nofollow" href="http://libvirt.org/formatdomain.html#elementsVideo">http://libvirt.org/formatdomain.html#elementsVideo</a>&gt;</p>
-<dt><code>--smartcard</code> MODE[,OPTIONS]</dt>
-<dd> Configure a virtual smartcard device. </dd>
-<p> Mode is one of <code>host</code>, <code>host-certificates</code>, or <code>passthrough</code>. Additional options are:</p>
-<dl>
-<dl>
-<dt><code>type</code></dt>
-<dd> Character device type to connect to on the host. This is only applicable for <code>passthrough</code> mode.</dd></dl>
-</dl>
-<dl>
-<dd>
-<p> An example invocation:</p>
-</dd><dl>
-<dt><code>--smartcard passthrough,type=spicevmc</code></dt>
-<dd> Use the smartcard channel of a SPICE graphics device to pass smartcard info to the guest</dd></dl>
-</dl>
-<dl>
-<dd>
-<p> Use --smartcard=? to see a list of all available sub options. Complete details at &lt;<a rel="nofollow" href="http://libvirt.org/formatdomain.html#elementsSmartcard">http://libvirt.org/formatdomain.html#elementsSmartcard</a>&gt;</dd></dl>
-<dt><code>--redirdev</code> BUS[,OPTIONS]</dt>
-<dd> Add a redirected device.</dd>
-<dl>
-<dl>
-<dt><code>type</code></dt>
-<dd> The redirection type, currently supported is <code>tcp</code> or <code>spicevmc</code>.</dd>
-<dt><code>server</code></dt>
-<dd> The TCP server connection details, of the form &#8216;server:port&#8217;.</dd></dl>
-</dl>
-<dl>
-<dd>
-<p> Examples of invocation:</p>
-</dd><dl>
-<dt><code>--redirdev usb,type=tcp,server=localhost:4000</code></dt>
-<dd> Add a USB redirected device provided by the TCP server on &#8216;localhost&#8217; port 4000.</dd>
-<dt><code>--redirdev usb,type=spicevmc</code></dt>
-<dd> Add a USB device redirected via a dedicated Spice channel.</dd></dl>
-</dl>
-<dl>
-<dd>
-<p> Use --redirdev=? to see a list of all available sub options. Complete details at &lt;<a rel="nofollow" href="http://libvirt.org/formatdomain.html#elementsRedir">http://libvirt.org/formatdomain.html#elementsRedir</a>&gt;</dd></dl>
-<dt><code>--memballoon</code> MODEL</dt>
-<dd> Attach a virtual memory balloon device to the guest. If the memballoon device needs to be explicitly disabled, MODEL=&#8217;none&#8217; is used. </dd>
-<p> MODEL is the type of memballoon device provided. The value can be &#8216;virtio&#8217;, &#8216;xen&#8217; or &#8216;none&#8217;. Some examples: </p>
-<p> Use the recommended settings: </p>
-<p> --memballoon virtio </p>
-<p> Do not use memballoon device: </p>
-<p> --memballoon none </p>
-<p> Use --memballoon=? to see a list of all available sub options. Complete details at &lt;<a rel="nofollow" href="http://libvirt.org/formatdomain.html#elementsMemBalloon">http://libvirt.org/formatdomain.html#elementsMemBalloon</a>&gt;</p>
-<dt><code>--tpm</code> TYPE[,OPTIONS]</dt>
-<dd> Configure a virtual TPM device. </dd>
-<p> Type must be <code>passthrough</code>. Additional options are:</p>
-<dl>
-<dl>
-<dt><code>model</code></dt>
-<dd> The device model to present to the guest operating system. Model must be <code>tpm-tis</code>.</dd></dl>
-</dl>
-<dl>
-<dd>
-<p> An example invocation:</p>
-</dd><dl>
-<dt><code>--tpm passthrough,model=tpm-tis</code></dt>
-<dd> Make the host&#8217;s TPM accessible to a single guest.</dd>
-<dt><code>--tpm /dev/tpm</code></dt>
-<dd> Convenience option for passing through the hosts TPM.</dd></dl>
-</dl>
-<dl>
-<dd>
-<p> Use --tpm=? to see a list of all available sub options. Complete details at &lt;<a rel="nofollow" href="http://libvirt.org/formatdomain.html#elementsTpm">http://libvirt.org/formatdomain.html#elementsTpm</a>&gt;</dd></dl>
-<dt><code>--rng</code> TYPE[,OPTIONS]</dt>
-<dd> Configure a virtual RNG device. </dd>
-<p> Type can be <code>random</code> or <code>egd</code>. </p>
-<p> If the specified type is <code>random</code> then these values must be specified:</p>
-<dl>
-<dl>
-<dt><code>backend_device</code></dt>
-<dd> The device to use as a source of entropy.</dd></dl>
-</dl>
-<dl>
-<dd>
-<p> Whereas, when the type is <code>egd</code>, these values must be provided:</p>
-</dd><dl>
-<dt><code>backend_host</code></dt>
-<dd> Specify the host of the Entropy Gathering Daemon to connect to.</dd>
-<dt><code>backend_service</code></dt>
-<dd> Specify the port of the Entropy Gathering Daemon to connect to.</dd>
-<dt><code>backend_type</code></dt>
-<dd> Specify the type of the connection: <code>tcp</code> or <code>udp</code>.</dd>
-<dt><code>backend_mode</code></dt>
-<dd> Specify the mode of the connection. It is either &#8216;bind&#8217; (wait for connections on HOST:PORT) or &#8216;connect&#8217; (send output to HOST:PORT).</dd>
-<dt><code>backend_connect_host</code></dt>
-<dd> Specify the remote host to connect to when the specified backend_type is <code>udp</code> and backend_mode is <code>bind</code>.</dd>
-<dt><code>backend_connect_service</code></dt>
-<dd> Specify the remote service to connect to when the specified backend_type is <code>udp</code> and backend_mode is <code>bind</code>.</dd></dl>
-</dl>
-<dl>
-<dd>
-<p> An example invocation:</p>
-</dd><dl>
-<dt><code>--rng egd,backend_host=localhost,backend_service=8000,backend_type=tcp</code></dt>
-<dd> Connect to localhost to the TCP port 8000 to get entropy data.</dd>
-<dt><code>--rng /dev/random</code></dt>
-<dd> Use the /dev/random device to get entropy data, this form implicitly uses the &#8220;random&#8221; model. </dd>
-<p> Use --rng=? to see a list of all available sub options. Complete details at &lt;<a rel="nofollow" href="http://libvirt.org/formatdomain.html#elementsRng">http://libvirt.org/formatdomain.html#elementsRng</a>&gt;</dl>
-</dl>
-<dl>
-</dl>
-<dt><code>--panic</code> OPTS</dt>
-<dd> Attach a panic notifier device to the guest. For the recommended settings, use: </dd>
-<p> --panic default </p>
-<p> Use --panic=? to see a list of all available sub options. Complete details at &lt;<a rel="nofollow" href="http://libvirt.org/formatdomain.html#elementsPanic">http://libvirt.org/formatdomain.html#elementsPanic</a>&gt;</dl>
-<h2>MISCELLANEOUS OPTIONS</h2>
-<dl>
-<dt><code>-h</code></dt>
-<dt><code>--help</code></dt>
-<dd> Show the help message and exit</dd>
-<dt><code>--version</code></dt>
-<dd> Show program&#8217;s version number and exit</dd>
-<dt><code>--autostart</code></dt>
-<dd> Set the autostart flag for a domain. This causes the domain to be started on host boot up.</dd>
-<dt><code>--transient</code></dt>
-<dd> Use --import or --boot and --transient if you want a transient libvirt VM.  These VMs exist only until the domain is shut down or the host server is restarted. Libvirt forgets the XML configuration of the VM after either of these events. Note that the VM&#8216;s disks will not be deleted. See: &lt;<a rel="nofollow" href="http://wiki.libvirt.org/page/VM_lifecycle#Transient_guest_domains_vs_Persistent_guest_domains">http://wiki.libvirt.org/page/VM_lifecycle#Transient_guest_domains_vs_Persistent_guest_domains</a>&gt;</dd>
-<dt><code>--print-xml</code> [STEP]</dt>
-<dd> Print the generated XML of the guest, instead of defining it. By default this WILL do storage creation (can be disabled with --dry-run). This option implies --quiet. </dd>
-<p> If the VM install has multiple phases, by default this will print all generated XML. If you want to print a particular step, use --print-xml 2 (for the second phase XML).</p>
-<dt><code>--noreboot</code></dt>
-<dd> Prevent the domain from automatically rebooting after the install has completed.</dd>
-<dt><code>--wait</code> WAIT</dt>
-<dd> Amount of time to wait (in minutes) for a VM to complete its install. Without this option, virt-install will wait for the console to close (not necessarily indicating the guest has shutdown), or in the case of --noautoconsole, simply kick off the install and exit. Any negative value will make virt-install wait indefinitely, a value of 0 triggers the same results as noautoconsole. If the time limit is exceeded, virt-install simply exits, leaving the virtual machine in its current state.</dd>
-<dt><code>--dry-run</code></dt>
-<dd> Proceed through the guest creation process, but do NOT create storage devices, change host device configuration, or actually teach libvirt about the guest. virt-install may still fetch install media, since this is required to properly detect the OS to install.</dd>
-<dt><code>--check</code></dt>
-<dd> Enable or disable some validation checks. Some examples are warning about using a disk that&#8217;s already assigned to another VM (--check path_in_use=on|off), or warning about potentially running out of space during disk allocation (--check disk_size=on|off). Most checks are performed by default.</dd>
-<dt><code>-q</code></dt>
-<dt><code>--quiet</code></dt>
-<dd> Only print fatal error messages.</dd>
-<dt><code>-d</code></dt>
-<dt><code>--debug</code></dt>
-<dd> Print debugging information to the terminal when running the install process. The debugging information is also stored in <tt>&quot;~/.cache/virt-manager/virt-install.log&quot;</tt> even if this parameter is omitted.</dd></dl>
-<h2>EXAMPLES</h2>
-<p> Install a Fedora 9 plain QEMU guest, using LVM partition, virtual networking, booting from PXE, using VNC server/viewer, with virtio-scsi disk </p>
-<pre><code>
-#virt - install-- connect qemu: ///system \
-       --name demo \
-       --memory 500 \
-       --disk path=/dev/HostVG/DemoVM,bus=scsi \
-       --controller virtio-scsi \
-       --network network=default \
-       --virt-type qemu
---graphics vnc-- os - variant fedora9
-</code></pre>
-<p> Run a Live CD image under Xen fullyvirt, in diskless environment </p>
-<p>#virt &#8211; install&#8211; hvm&#8211; name demo&#8211; memory 500 --disk none&#8211; livecd&#8211; graphics vnc&#8211; cdrom / root / fedora7live.iso</p>
-<p> Run /usr/bin/httpd in a linux container guest (LXC). Resource usage is capped at 512 MiB of ram and 2 host cpus: </p>
-<p>#virt &#8211; install&#8211; connect lxc: /// \<br/>
-        --name httpd_guest \<br/>
-        --memory 512 \<br/>
-        --vcpus 2 \<br/>
-        --init /usr/bin/httpd</p>
-<p> Start a linux container guest(LXC) with a private root filesystem, using /bin/sh as init. Container&#8217;s root will be under host dir /home/LXC. The host dir &#8220;/home/test&#8221; will be mounted at &#8220;/mnt&#8221; dir inside container: </p>
-<p>#virt &#8211; install&#8211; connect lxc: /// \<br/>
-        --name container \<br/>
-        --memory 128 \<br/>
-        --filesystem /home/LXC,/ \<br/>
-        --filesystem /home/test,/mnt \<br/>
-        --init /bin/sh</p>
-<p> Install a paravirtualized Xen guest, 500 MiB of RAM, a 5 GiB of disk, and Fedora Core 6 from a web server, in text-only mode, with old style --file options: </p>
-<p>#virt &#8211; install&#8211; paravirt&#8211; name demo&#8211; memory 500 --disk / var / lib / xen / images / demo.img, size = 6 --graphics none&#8211; location http: // download.fedora.redhat.com/pub/fedora/linux/core/6/x86_64/os/</p>
-<p> Create a guest from an existing disk image &#8216;mydisk.img&#8217; using defaults for the rest of the options. </p>
-<p>#virt &#8211; install&#8211; name demo&#8211; memory 512 --disk / home / user / VMs / mydisk.img&#8211; import</p>
-<p> Start serial QEMU ARM VM, which requires specifying a manual kernel. </p>
-<pre><code>
-#virt - install-- name armtest-- memory 1024 --arch armv7l-- machine vexpress - a9-- disk / home / user / VMs / myarmdisk.img-- boot kernel = / tmp / my - arm - kernel, initrd = / tmp / my - arm - initrd, dtb = / tmp / my - arm - dtb, kernel_args = "console=ttyAMA0 rw root=/dev/mmcblk0p3" --graphics none
-</code></pre>
+<p>--serial and --parallel devices share all the same options, unless otherwise noted. Some of the types of character device redirection are:</p> <dl> 
+<dt><b><b>--serial pty</b></b></dt> 
+<dd>Pseudo TTY. The allocated pty will be listed in the running guests XML description.</dd> 
+<dt><b><b>--serial dev,path=HOSTPATH</b></b></dt> 
+<dd>Host device. For serial devices, this could be /dev/ttyS0. For parallel devices, this could be /dev/parport0.</dd> 
+<dt><b><b>--serial file,path=FILENAME</b></b></dt> 
+<dd>Write output to FILENAME.</dd> 
+<dt><b><b>--serial tcp,host=HOST:PORT,source.mode=MODE,protocol.type=PROTOCOL</b></b></dt> 
+<dd>TCP net console. MODE is either 'bind' (wait for connections on HOST:PORT) or 'connect' (send output to HOST:PORT), default is 'bind'. HOST defaults to '127.0.0.1', but PORT is required. PROTOCOL can be either 'raw' or 'telnet' (default 'raw'). If 'telnet', the port acts like a telnet server or client. Some examples: <p>Wait for connections on any address, port 4567:</p> <p>--serial tcp,host=0.0.0.0:4567</p> <p>Connect to localhost, port 1234:</p> <p>--serial tcp,host=:1234,source.mode=connect</p> <p>Wait for telnet connection on localhost, port 2222. The user could then connect interactively to this console via 'telnet localhost 2222':</p> <p>--serial tcp,host=:2222,source.mode=bind,source.protocol=telnet</p> </dd> 
+<dt><b><b>--serial udp,host=CONNECT_HOST:PORT,bind_host=BIND_HOST:BIND_PORT</b></b></dt> 
+<dd>UDP net console. HOST:PORT is the destination to send output to (default HOST is '127.0.0.1', PORT is required). BIND_HOST:BIND_PORT is the optional local address to bind to (default BIND_HOST is 127.0.0.1, but is only set if BIND_PORT is specified). Some examples: <p>Send output to default syslog port (may need to edit /etc/rsyslog.conf accordingly):</p> <p>--serial udp,host=:514</p> <p>Send output to remote host 192.168.10.20, port 4444 (this output can be read on the remote host using 'nc -u -l 4444'):</p> <p>--serial udp,host=192.168.10.20:4444</p> </dd> 
+<dt><b><b>--serial unix,path=UNIXPATH,mode=MODE</b></b></dt> 
+<dd>Unix socket, see <a href="/docs/linux/man/7-unix/">unix</a>(7). MODE has similar behavior and defaults as --serial tcp,mode=MODE</dd>
+</dl><p>Use --serial=? to see a list of all available sub options. Complete details at &lt;https://libvirt.org/formatdomain.html#consoles-serial-parallel-channel-devices&gt;</p> <h3><b>--parallel</b></h3>
+<p><b>Syntax:</b> <b>--parallel</b> OPTIONS</p>
+<p>Specify a parallel device. The format and options are largely identical to <b>serial</b></p>
+<p>Use --parallel=? to see a list of all available sub options. Complete details at &lt;https://libvirt.org/formatdomain.html#parallel-port&gt;</p> <h3><b>--channel</b></h3>
+<p>Specifies a communication channel device to connect the guest and host machine. This option uses the same options as --serial and --parallel for specifying the host/source end of the channel. Extra 'target' options are used to specify how the guest machine sees the channel.</p>
+<p>Some of the types of character device redirection are:</p> <dl> 
+<dt><b><b>--channel SOURCE,target.type=guestfwd,target.address=HOST:PORT</b></b></dt> 
+<dd>Communication channel using QEMU usermode networking stack. The guest can connect to the channel using the specified HOST:PORT combination.</dd> 
+<dt><b><b>--channel SOURCE,target.type=virtio[,target.name=NAME]</b></b></dt> 
+<dd>Communication channel using virtio serial (requires 2.6.34 or later host and guest). Each instance of a virtio --channel line is exposed in the guest as /dev/vport0p1, /dev/vport0p2, etc. NAME is optional metadata, and can be any string, such as org.linux-kvm.virtioport1. If specified, this will be exposed in the guest at /sys/class/virtio-ports/vport0p1/NAME</dd> 
+<dt><b><b>--channel spicevmc,target.type=virtio[,target.name=NAME]</b></b></dt> 
+<dd>Communication channel for QEMU spice agent, using virtio serial (requires 2.6.34 or later host and guest). NAME is optional metadata, and can be any string, such as the default com.redhat.spice.0 that specifies how the guest will see the channel.</dd> 
+<dt><b><b>--channel qemu-vdagent,target.type=virtio[,target.name=NAME]</b></b></dt> 
+<dd>Communication channel for QEMU vd agent, using virtio serial (requires 2.6.34 or later host and guest). This allows copy/paste functionality with VNC guests. Note that the guest clipboard integration is implemented via spice-vdagent, which must be running even when the guest does not use spice graphics. NAME is optional metadata that specifies how the guest will see the channel, and should be left as the default com.redhat.spice.0 unless you know what you are doing.</dd>
+</dl><p>Use --channel=? to see a list of all available sub options. Complete details at &lt;https://libvirt.org/formatdomain.html#channel&gt;</p> <h3><b>--console</b></h3>
+<p>Connect a text console between the guest and host. Certain guest and hypervisor combinations can automatically set up a getty in the guest, so an out of the box text login can be provided (target_type=xen for xen paravirt guests, and possibly target_type=virtio in the future).</p>
+<p>Example:</p> <dl> 
+<dt><b><b>--console pty,target.type=virtio</b></b></dt> 
+<dd>Connect a virtio console to the guest, redirected to a PTY on the host. For supported guests, this exposes /dev/hvc0 in the guest. See &lt;https://fedoraproject.org/wiki/Features/VirtioSerial&gt; for more info. virtio console requires libvirt 0.8.3 or later.</dd>
+</dl><p>Use --console=? to see a list of all available sub options. Complete details at &lt;https://libvirt.org/formatdomain.html#console&gt;</p> <h3><b>--video</b></h3>
+<p><b>Syntax:</b> <b>--video</b> OPTIONS</p>
+<p>Specify what video device model will be attached to the guest. Valid values for VIDEO are hypervisor specific, but some options for recent kvm are cirrus, vga, qxl, virtio, or vmvga (vmware). Use --video=? to see a list of all available sub options. Complete details at &lt;https://libvirt.org/formatdomain.html#video-devices&gt;</p> <h3><b>--smartcard</b></h3>
+<p><b>Syntax:</b> <b>--smartcard</b> MODE[,OPTIONS]</p>
+<p>Configure a virtual smartcard device.</p>
+<p>Example MODE values are <b>host</b>, <b>host-certificates</b>, or <b>passthrough</b>. Example suboptions include:</p> <dl> 
+<dt><b><b>type</b></b></dt> 
+<dd>Character device type to connect to on the host. This is only applicable for <b>passthrough</b> mode.</dd>
+</dl><p>An example invocation:</p> <dl> 
+<dt><b><b>--smartcard passthrough,type=spicevmc</b></b></dt> 
+<dd>Use the smartcard channel of a SPICE graphics device to pass smartcard info to the guest</dd>
+</dl><p>Use --smartcard=? to see a list of all available sub options. Complete details at &lt;https://libvirt.org/formatdomain.html#smartcard-devices&gt;</p> <h3><b>--redirdev</b></h3>
+<p><b>Syntax:</b> <b>--redirdev</b> BUS[,OPTIONS]</p>
+<p>Add a redirected device. Example suboptions:</p> <dl> 
+<dt><b><b>type</b></b></dt> 
+<dd>The redirection type, currently supported is <b>tcp</b> or <b>spicevmc</b> .</dd> 
+<dt><b><b>server</b></b></dt> 
+<dd>The TCP server connection details, of the form 'server:port'.</dd>
+</dl><p>Examples invocations:</p> <dl> 
+<dt><b><b>--redirdev usb,type=tcp,server=localhost:4000</b></b></dt> 
+<dd>Add a USB redirected device provided by the TCP server on 'localhost' port 4000.</dd> 
+<dt><b><b>--redirdev usb,type=spicevmc</b></b></dt> 
+<dd>Add a USB device redirected via a dedicated Spice channel.</dd>
+</dl><p>Use --redirdev=? to see a list of all available sub options. Complete details at &lt;https://libvirt.org/formatdomain.html#redirected-devices&gt;</p> <h3><b>--memballoon</b></h3>
+<p><b>Syntax:</b> <b>--memballoon</b> MODEL[,OPTIONS]</p>
+<p>Attach a virtual memory balloon device to the guest. If the memballoon device needs to be explicitly disabled, MODEL='none' is used.</p>
+<p>MODEL is the type of memballoon device provided. The value can be 'virtio', 'xen' or 'none'. Some examples:</p> <dl> 
+<dt><b><b>--memballoon virtio</b></b></dt> 
+<dd>Explicitly create a 'virtio' memballoon device</dd> 
+<dt><b><b>--memballoon none</b></b></dt> 
+<dd>Disable the memballoon device</dd>
+</dl><p>Use --memballoon=? to see a list of all available sub options. Complete details at &lt;https://libvirt.org/formatdomain.html#memory-balloon-device&gt;</p> <h3><b>--tpm</b></h3>
+<p><b>Syntax:</b> <b>--tpm</b> TYPE[,OPTIONS]</p>
+<p>Configure a virtual TPM device. Examples:</p> <dl> 
+<dt><b><b>--tpm /dev/tpm</b></b></dt> 
+<dd>Convenience option for passing through the hosts TPM.</dd> 
+<dt><b><b>--tpm emulator</b></b></dt> 
+<dd>Request an emulated TPM device.</dd> 
+<dt><b><b>--tpm default</b></b></dt> 
+<dd>Request virt-install to fill in a modern recommended default.</dd> 
+<dt><b><b>--tpm none</b></b></dt> 
+<dd>Request virt-install to disable TPM device.</dd>
+</dl><p>Use --tpm=? to see a list of all available sub options. Complete details at &lt;https://libvirt.org/formatdomain.html#tpm-device&gt;</p> <h3><b>--rng</b></h3>
+<p><b>Syntax:</b> <b>--rng</b> TYPE[,OPTIONS]</p>
+<p>Configure a virtual RNG device.</p>
+<p>Example TYPE values include <b>random</b>, <b>egd</b> or <b>builtin</b>.</p>
+<p>Example invocations:</p> <dl> 
+<dt><b><b>--rng /dev/urandom</b></b></dt> 
+<dd>Use the /dev/urandom device to get entropy data, this form implicitly uses the &quot;random&quot; model.</dd> 
+<dt><b><b>--rng builtin</b></b></dt> 
+<dd>Use the builtin rng device to get entropy data.</dd> 
+<dt><b><b>--rng egd,backend.source.host=localhost,backend.source.service=8000,backend.type=tcp</b></b></dt> 
+<dd>Connect to localhost to the TCP port 8000 to get entropy data.</dd>
+</dl><p>Use --rng=? to see a list of all available sub options. Complete details at &lt;https://libvirt.org/formatdomain.html#random-number-generator-device&gt;</p> <h3><b>--panic</b></h3>
+<p><b>Syntax:</b> <b>--panic</b> MODEL[,OPTS]</p>
+<p>Attach a panic notifier device to the guest. For the recommended settings, use: <b>--panic default</b></p>
+<p>Use --panic=? to see a list of all available sub options. Complete details at &lt;https://libvirt.org/formatdomain.html#panic-device&gt;</p> <h3><b>--shmem</b></h3>
+<p><b>Syntax:</b> <b>--shmem</b> NAME[,OPTS]</p>
+<p>Attach a shared memory device to the guest. The name must not contain <b>/</b> and must not be directory-specific to <b>.</b> or <b>..</b></p>
+<p>Use --shmem=? to see a list of all available sub options. Complete details at &lt;https://libvirt.org/formatdomain.html#shared-memory-device&gt;</p> <h3><b>--memdev</b></h3>
+<p><b>Syntax:</b> <b>--memdev</b> OPTS</p>
+<p>Add a memory module to a guest which can be hotunplugged. To add a memdev you need to configure hotplugmemory and NUMA for a guest.</p>
+<p>Use --memdev=? to see a list of all available sub options. Complete details at &lt;https://libvirt.org/formatdomain.html#memory-devices&gt;</p> <h3><b>--vsock</b></h3>
+<p><b>Syntax:</b> <b>--vsock</b> OPTS</p>
+<p>Configure a vsock host/guest interface. A typical configuration would be</p> 
+<pre>--vsock cid.auto=yes
+</pre>
+<p>Use --vsock=? to see a list of all available sub options. Complete details at &lt;https://libvirt.org/formatdomain.html#vsock&gt;</p> <h3><b>--iommu</b></h3>
+<p><b>Syntax:</b> <b>--iommu</b> MODEL[,OPTS]</p>
+<p>Add an IOMMU device to the guest.</p>
+<p>Use --iommu=? to see a list of all available options. Complete details at &lt;https://libvirt.org/formatdomain.html#iommu-devices&gt;</p> <h3><b>--pstore</b></h3>
+<p><b>Syntax:</b> <b>--pstore</b> OPT=VAL,[...]</p>
+<p>Add a pstore device to a guest for storing oops/panic logs before it crashes.</p>
+<p>Use --pstore=? to see a list of all available options. Complete details at &lt;https://libvirt.org/formatdomain.html#pstore&gt;</p> <h2>MISCELLANEOUS OPTIONS</h2> <h3><b>-h</b>, <b>--help</b></h3>
+<p>Show the help message and exit</p> <h3><b>--version</b></h3>
+<p>Show program's version number and exit</p> <h3><b>--autostart</b></h3>
+<p>Set the autostart flag for a domain. This causes the domain to be started on host boot up.</p> <h3><b>--transient</b></h3>
+<p>Use --import or --boot and --transient if you want a transient libvirt VM. These VMs exist only until the domain is shut down or the host server is restarted. Libvirt forgets the XML configuration of the VM after either of these events. Note that the VM's disks will not be deleted. See: &lt;https://wiki.libvirt.org/page/VM_lifecycle#Transient_guest_domains_vs_Persistent_guest_domains&gt;</p> <h3><b>--destroy-on-exit</b></h3>
+<p>When the VM console window is exited, destroy (force poweroff) the VM. If you combine this with --transient, this makes the virt-install command work similar to qemu, where the VM is shutdown when the console window is closed by the user.</p> <h3><b>--print-xml</b></h3>
+<p><b>Syntax:</b> <b>--print-xml</b> [STEP]</p>
+<p>Print the generated XML of the guest, instead of defining it. By default this WILL do storage creation (can be disabled with --dry-run). This option implies --quiet.</p>
+<p>If the VM install has multiple phases, by default this will print all generated XML. If you want to print a particular step, use --print-xml 2 (for the second phase XML).</p> <h3><b>--noreboot</b></h3>
+<p>Prevent the domain from automatically rebooting after the install has completed.</p> <h3><b>--wait</b></h3>
+<p><b>Syntax:</b> <b>--wait</b> WAIT</p>
+<p>Configure how virt-install will wait for the install to complete. Without this option, virt-install will wait for the console to close (not necessarily indicating the guest has shutdown), or in the case of --noautoconsole, simply kick off the install and exit.</p>
+<p>Bare '--wait' or any negative value will make virt-install wait indefinitely. Any positive number is the number of minutes virt-install will wait. If the time limit is exceeded, virt-install simply exits, leaving the virtual machine in its current state.</p> <h3><b>--dry-run</b></h3>
+<p>Proceed through the guest creation process, but do NOT create storage devices, change host device configuration, or actually teach libvirt about the guest. virt-install may still fetch install media, since this is required to properly detect the OS to install.</p> <h3><b>--check</b></h3>
+<p>Enable or disable some validation checks. Some examples are warning about using a disk that's already assigned to another VM (--check path_in_use=on|off), or warning about potentially running out of space during disk allocation (--check disk_size=on|off). Most checks are performed by default.</p> <h3><b>-q</b>, <b>--quiet</b></h3>
+<p>Only print fatal error messages.</p> <h3><b>-d</b>, <b>--debug</b></h3>
+<p>Print debugging information to the terminal when running the install process. The debugging information is also stored in <b>~/.cache/virt-manager/virt-install.log</b> even if this parameter is omitted.</p> <h2>EXAMPLES</h2>
+<p>The simplest invocation to interactively install a Fedora 29 KVM VM with recommended defaults. <a href="/docs/linux/man/1-virt-viewer/">virt-viewer</a>(1) will be launched to graphically interact with the VM install</p> 
+<pre># sudo virt-install --install fedora29
+</pre>
+<p>Similar, but use libosinfo's unattended install support, which will perform the fedora29 install automatically without user intervention:</p> 
+<pre># sudo virt-install --install fedora29 --unattended
+</pre>
+<p>Install a Windows 10 VM, using 40GiB storage in the default location and 4096MiB of ram, and ensure we are connecting to the system libvirtd instance:</p> 
+<pre># virt-install \
+   --connect qemu:///system \
+   --name my-win10-vm \
+   --memory 4096 \
+   --disk size=40 \
+   --osinfo win10 \
+   --cdrom /path/to/my/win10.iso
+</pre>
+<p>Install a CentOS 7 KVM from a URL, with recommended device defaults and default required storage, but specifically request VNC graphics instead of the default SPICE, and request 8 virtual CPUs and 8192 MiB of memory:</p> 
+<pre># virt-install \
+    --connect qemu:///system \
+    --memory 8192 \
+    --vcpus 8 \
+    --graphics vnc \
+    --osinfo centos7.0 \
+    --location http://mirror.centos.org/centos-7/7/os/x86_64/
+</pre>
+<p>Create a VM around an existing debian9 disk image:</p> 
+<pre># virt-install \
+    --import \
+    --memory 512 \
+    --disk /home/user/VMs/my-debian9.img \
+    --osinfo debian9
+</pre>
+<p>Start serial QEMU ARM VM, which requires specifying a manual kernel.</p> 
+<pre># virt-install \
+    --name armtest \
+    --memory 1024 \
+    --arch armv7l --machine vexpress-a9 \
+    --disk /home/user/VMs/myarmdisk.img \
+    --boot kernel=/tmp/my-arm-kernel,initrd=/tmp/my-arm-initrd,dtb=/tmp/my-arm-dtb,kernel_args=&quot;console=ttyAMA0 rw root=/dev/mmcblk0p3&quot; \
+    --graphics none
+</pre>
+<p>Start an SEV launch security VM with 4GB RAM, 4GB+256MiB of hard_limit, with a couple of virtio devices:</p>
+<p>Note: The IOMMU flag needs to be turned on with driver.iommu for virtio devices. Usage of --memtune is currently required because of SEV limitations, refer to libvirt docs for a detailed explanation.</p> 
+<pre># virt-install \
+    --name foo \
+    --memory 4096 \
+    --boot uefi \
+    --machine q35 \
+    --memtune hard_limit=4563402 \
+    --disk size=15,target.bus=scsi \
+    --import \
+    --controller type=scsi,model=virtio-scsi,driver.iommu=on \
+    --controller type=virtio-serial,driver.iommu=on \
+    --network network=default,model=virtio,driver.iommu=on \
+    --rng /dev/random,driver.iommu=on \
+    --memballoon driver.iommu=on \
+    --launchSecurity sev
+</pre>
 <h2>BUGS</h2>
-<p> Please see <a rel="nofollow" href="http://virt-manager.org/page/BugReporting">http://virt-manager.org/page/BugReporting</a></p>
-<h2>COPYRIGHT</h2>
-<p> Copyright (C) Red Hat, Inc, and various contributors. This is free software. You may redistribute copies of it under the terms of the GNU General Public License <tt>&quot;<a rel="nofollow" href="http://www.gnu.org/licenses/gpl.html">http://www.gnu.org/licenses/gpl.html</a>&quot;</tt>. There is NO WARRANTY, to the extent permitted by law.</p>
-<h2>SEE ALSO</h2>
-<p> <tt><a href="/docs/linux/man/1-virsh/">virsh</a>(1)</tt>, <tt>&quot;<a href="/docs/linux/man/1-virt-clone/">virt-clone</a>(1)&quot;</tt>, <tt>&quot;<a href="/docs/linux/man/1-virt-manager/">virt-manager</a>(1)&quot;</tt>, the project website <tt>&quot;<a rel="nofollow" href="http://virt-manager.org">http://virt-manager.org</a>&quot;</tt> </p>
+<p>Please see &lt;https://virt-manager.org/bugs&gt;</p> <h2>COPYRIGHT</h2>
+<p>Copyright (C) Red Hat, Inc, and various contributors. This is free software. You may redistribute copies of it under the terms of the GNU General Public License &lt;https://www.gnu.org/licenses/gpl.html&gt;. There is NO WARRANTY, to the extent permitted by law.</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-virsh/">virsh</a>(1)</b>, <b><a href="/docs/linux/man/1-virt-clone/">virt-clone</a>(1)</b>, <b><a href="/docs/linux/man/1-virt-manager/">virt-manager</a>(1)</b>, the project website &lt;https://virt-manager.org&gt;</p>

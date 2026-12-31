@@ -12376,7 +12376,7 @@
 {"id": 303438, "section": "1", "name": "virt-log", "url": "/docs/linux/man/1-virt-log/", "title": "virt-log(1)", "description": "virt-log – Display log files from a virtual machine"}
 {"id": 303439, "section": "1", "name": "virt-ls", "url": "/docs/linux/man/1-virt-ls/", "title": "virt-ls(1)", "description": "virt-ls – List files in a virtual machine"}
 {"id": 303440, "section": "1", "name": "virt-make-fs", "url": "/docs/linux/man/1-virt-make-fs/", "title": "virt-make-fs(1)", "description": "virt-make-fs – Make a filesystem from a tar archive or files"}
-{"id": 303441, "section": "1", "name": "virt-manager", "url": "/docs/linux/man/1-virt-manager/", "title": "virt-manager(1)", "description": "virt-manager – display the virtual machine desktop management tool"}
+{"id": 303441, "section": "1", "name": "virt-manager", "url": "/docs/linux/man/1-virt-manager/", "title": "virt-manager(1)", "description": "virt-manager – Graphical tool for managing libvirt VMs"}
 {"id": 303442, "section": "1", "name": "virt-p2v-make-disk", "url": "/docs/linux/man/1-virt-p2v-make-disk/", "title": "virt-p2v-make-disk(1)", "description": "virt-p2v-make-disk – Build the virt-p2v disk using virt-builder"}
 {"id": 303443, "section": "1", "name": "virt-p2v-make-kickstart", "url": "/docs/linux/man/1-virt-p2v-make-kickstart/", "title": "virt-p2v-make-kickstart(1)", "description": "virt-p2v-make-kickstart – Build the virt-p2v kickstart"}
 {"id": 303444, "section": "1", "name": "virt-p2v", "url": "/docs/linux/man/1-virt-p2v/", "title": "virt-p2v(1)", "description": "virt-p2v – Convert a physical machine to use KVM"}
@@ -12410,10 +12410,10 @@
 {"id": 303473, "section": "1", "name": "vncconfig", "url": "/docs/linux/man/1-vncconfig/", "title": "vncconfig(1)", "description": "vncconfig – configure and control a VNC server"}
 {"id": 303474, "section": "1", "name": "vncpasswd", "url": "/docs/linux/man/1-vncpasswd/", "title": "vncpasswd(1)", "description": "vncpasswd – change the VNC password"}
 {"id": 303475, "section": "1", "name": "vncserver", "url": "/docs/linux/man/1-vncserver/", "title": "vncserver(1)", "description": "vncserver – start or stop a VNC server"}
-{"id": 303476, "section": "1", "name": "vncviewer", "url": "/docs/linux/man/1-vncviewer/", "title": "vncviewer(1)", "description": "vncviewer – VNC viewer for X"}
+{"id": 303476, "section": "1", "name": "vncviewer", "url": "/docs/linux/man/1-vncviewer/", "title": "vncviewer(1)", "description": "vncviewer – an X viewer client for VNC"}
 {"id": 303477, "section": "1", "name": "vnstat", "url": "/docs/linux/man/1-vnstat/", "title": "vnstat(1)", "description": "vnstat – a console-based network traffic monitor"}
 {"id": 303478, "section": "1", "name": "vnstatd", "url": "/docs/linux/man/1-vnstatd/", "title": "vnstatd(1)", "description": "vnstatd – daemon based database updating for vnStat"}
-{"id": 303479, "section": "1", "name": "vnstati", "url": "/docs/linux/man/1-vnstati/", "title": "vnstati(1)", "description": "vnstati – png image output support for vnStat"}
+{"id": 303479, "section": "1", "name": "vnstati", "url": "/docs/linux/man/1-vnstati/", "title": "vnstati(1)", "description": "vnstati – image output support for vnStat"}
 {"id": 303480, "section": "1", "name": "voikkogc", "url": "/docs/linux/man/1-voikkogc/", "title": "voikkogc(1)", "description": "voikkogc – test program for Voikko grammar checker"}
 {"id": 303481, "section": "1", "name": "voikkohyphenate", "url": "/docs/linux/man/1-voikkohyphenate/", "title": "voikkohyphenate(1)", "description": "voikkohyphenate – test program for Voikko hyphenator"}
 {"id": 303482, "section": "1", "name": "voikkospell", "url": "/docs/linux/man/1-voikkospell/", "title": "voikkospell(1)", "description": "voikkospell – test program for Voikko spell checker"}
@@ -12425,7 +12425,7 @@
 {"id": 303488, "section": "1", "name": "voms-proxy-destroy3", "url": "/docs/linux/man/1-voms-proxy-destroy3/", "title": "voms-proxy-destroy3(1)", "description": "voms-proxy-destroy – destroys a VOMS proxy"}
 {"id": 303489, "section": "1", "name": "voms-proxy-fake", "url": "/docs/linux/man/1-voms-proxy-fake/", "title": "voms-proxy-fake(1)", "description": "voms-proxy-fake – create a proxy with VOMS extensions"}
 {"id": 303490, "section": "1", "name": "voms-proxy-info2", "url": "/docs/linux/man/1-voms-proxy-info2/", "title": "voms-proxy-info2(1)", "description": "voms-proxy-info – prints information about a proxy with VOMS extensions"}
-{"id": 303491, "section": "1", "name": "voms-proxy-info3", "url": "/docs/linux/man/1-voms-proxy-info3/", "title": "voms-proxy-info3(1)", "description": "voms-proxy-info – prints informations about a proxy with VOMS extensions"}
+{"id": 303491, "section": "1", "name": "voms-proxy-info3", "url": "/docs/linux/man/1-voms-proxy-info3/", "title": "voms-proxy-info3(1)", "description": "voms-proxy-info – prints information about a proxy with VOMS extensions"}
 {"id": 303492, "section": "1", "name": "voms-proxy-init2", "url": "/docs/linux/man/1-voms-proxy-init2/", "title": "voms-proxy-init2(1)", "description": "voms-proxy-init – create a proxy with VOMS extensions"}
 {"id": 303493, "section": "1", "name": "voms-proxy-init3", "url": "/docs/linux/man/1-voms-proxy-init3/", "title": "voms-proxy-init3(1)", "description": "voms-proxy-init – creates a proxy certificate with VOMS extensions"}
 {"id": 303494, "section": "1", "name": "voms-proxy-list", "url": "/docs/linux/man/1-voms-proxy-list/", "title": "voms-proxy-list(1)", "description": "voms-proxy-list – Shows a list of all available attributes from a specified server"}
@@ -12433,8 +12433,8 @@
 {"id": 303496, "section": "1", "name": "vorbisgain", "url": "/docs/linux/man/1-vorbisgain/", "title": "vorbisgain(1)", "description": "vorbisgain – calculate the replay gain for Ogg Vorbis files"}
 {"id": 303497, "section": "1", "name": "voro", "url": "/docs/linux/man/1-voro/", "title": "voro(1)", "description": "voro++ – a 3D Voronoi cell library"}
 {"id": 303498, "section": "1", "name": "votl_maketags", "url": "/docs/linux/man/1-votl_maketags/", "title": "votl_maketags(1)", "description": "vo_maketags – build TAGS for vim outliner"}
-{"id": 303499, "section": "1", "name": "vows", "url": "/docs/linux/man/1-vows/", "title": "vows(1)", "description": "vows – Asynchronous behavior-driven development (BDD) framework"}
-{"id": 303500, "section": "1", "name": "vprerex", "url": "/docs/linux/man/1-vprerex/", "title": "vprerex(1)", "description": "vprerex – graphical front-end and viewer for the"}
+{"id": 303499, "section": "1", "name": "vows", "url": "/docs/linux/man/1-vows/", "title": "vows(1)", "description": "vows – manual page for vows 0.8.3"}
+{"id": 303500, "section": "1", "name": "vprerex", "url": "/docs/linux/man/1-vprerex/", "title": "vprerex(1)", "description": "vprerex – graphical front-end and viewer for the prerex(1) prerequisite-chart editor"}
 {"id": 303501, "section": "1", "name": "vptovf", "url": "/docs/linux/man/1-vptovf/", "title": "vptovf(1)", "description": "vptovf – convert virtual property lists to virtual font metrics"}
 {"id": 303502, "section": "1", "name": "vstp", "url": "/docs/linux/man/1-vstp/", "title": "vstp(1)", "description": "vstpg, vstpp – VisioBraille file transferring"}
 {"id": 303503, "section": "1", "name": "vtysh", "url": "/docs/linux/man/1-vtysh/", "title": "vtysh(1)", "description": "vtysh – an integrated shell for FRRouting."}
@@ -12473,7 +12473,7 @@
 {"id": 303536, "section": "1", "name": "webhttrack", "url": "/docs/linux/man/1-webhttrack/", "title": "webhttrack(1)", "description": "webhttrack – offline browser : copy websites to a local directory"}
 {"id": 303537, "section": "1", "name": "webpmux", "url": "/docs/linux/man/1-webpmux/", "title": "webpmux(1)", "description": "webpmux – create animated WebP files from non-animated WebP images, extract frames from animated WebP images, and manage XMP/EXIF metadata and ICC profile."}
 {"id": 303538, "section": "1", "name": "webquiz", "url": "/docs/linux/man/1-webquiz/", "title": "webquiz(1)", "description": "WebQuiz: a LaTeX package for writing online quizzes –"}
-{"id": 303539, "section": "1", "name": "websockify", "url": "/docs/linux/man/1-websockify/", "title": "websockify(1)", "description": ""}
+{"id": 303539, "section": "1", "name": "websockify", "url": "/docs/linux/man/1-websockify/", "title": "websockify(1)", "description": "websockify – WebSockets to TCP socket bridge"}
 {"id": 303540, "section": "1", "name": "weechat", "url": "/docs/linux/man/1-weechat/", "title": "weechat(1)", "description": "weechat – the extensible chat client"}
 {"id": 303541, "section": "1", "name": "weplab", "url": "/docs/linux/man/1-weplab/", "title": "weplab(1)", "description": "weplab – Wireless WEP encryption security analyzer"}
 {"id": 303542, "section": "1", "name": "wesside-ng", "url": "/docs/linux/man/1-wesside-ng/", "title": "wesside-ng(1)", "description": "wesside-ng – crack a WEP key of an open network without user intervention"}
@@ -12490,7 +12490,7 @@
 {"id": 303553, "section": "1", "name": "whichman", "url": "/docs/linux/man/1-whichman/", "title": "whichman(1)", "description": "whichman – show the location of a man page using a fault tolerant approximate matching algorithm"}
 {"id": 303554, "section": "1", "name": "whiptail", "url": "/docs/linux/man/1-whiptail/", "title": "whiptail(1)", "description": "whiptail – display dialog boxes from shell scripts"}
 {"id": 303555, "section": "1", "name": "whirlpooldeep", "url": "/docs/linux/man/1-whirlpooldeep/", "title": "whirlpooldeep(1)", "description": "md5deep – Compute and compare MD5 message digests sha1deep – Compute and compare SHA-1 message digests sha256deep - Compute and compare SHA-256 message digests tigerdeep - Compute and compare Tiger message digests..."}
-{"id": 303556, "section": "1", "name": "whirlpoolsum", "url": "/docs/linux/man/1-whirlpoolsum/", "title": "whirlpoolsum(1)", "description": "whirlpoolsum – compute and check WHIRLPOOL message digest"}
+{"id": 303556, "section": "1", "name": "whirlpoolsum", "url": "/docs/linux/man/1-whirlpoolsum/", "title": "whirlpoolsum(1)", "description": "whirlpoolsum – Print or check WHIRLPOOL checksums"}
 {"id": 303557, "section": "1", "name": "whisper-create", "url": "/docs/linux/man/1-whisper-create/", "title": "whisper-create(1)", "description": "whisper-create – create a whisper database"}
 {"id": 303558, "section": "1", "name": "whisper-dump", "url": "/docs/linux/man/1-whisper-dump/", "title": "whisper-dump(1)", "description": "whisper-dump – dump whisper database files"}
 {"id": 303559, "section": "1", "name": "whisper-fetch", "url": "/docs/linux/man/1-whisper-fetch/", "title": "whisper-fetch(1)", "description": "whisper-fetch – extract records from a whisper database"}
