@@ -4,36 +4,29 @@ name: "xmcommandgetchild"
 section: "3"
 letter: "x"
 url: "/docs/linux/man/3-xmcommandgetchild/"
-description: "XmCommandGetChild — A Command function that is used to access a component"
+description: "XmCommandGetChild – A Command function that is used to access a component \"XmCommandGetChild\" \"Command functions\" \"XmCommandGetChild\""
 ---
 
-<p><code>XmCommandGetChild</code> &#8212; A Command function that is used to access a component</p>
-<h2>Synopsis</h2>
-<pre>#include &lt;Xm/Command.h&gt;
-<code>Widget XmCommandGetChild</code>(
-<code>Widget widget</code>,
-<code>unsigned char child</code>);</pre>
-<h2>Description</h2>
-<p><code>XmCommandGetChild</code> is used to access a component within a Command. The parameters given to the function are the Command widget and a value indicating which component to access.</p>
-<dl COMPACT>
-<dt><i>widget</i></dt>
-<dd>Specifies the Command widget ID.</dd>
-<dt><i>child</i></dt>
+<p><b>XmCommandGetChild</b> – A Command function that is used to access a component &quot;XmCommandGetChild&quot; &quot;Command functions&quot; &quot;XmCommandGetChild&quot;</p> <h2>SYNOPSIS</h2>
+<pre><code>#include &lt;Xm/Command.h&gt;
+Widget XmCommandGetChild(
+Widget widget,
+unsigned char child);</code></pre><h2>DESCRIPTION</h2>
+<p><b>XmCommandGetChild</b> is used to access a component within a Command. The parameters given to the function are the Command widget and a value indicating which component to access.</p>
+<dl> 
+<dt><i>widget</i></dt> 
+<dd>Specifies the Command widget ID.</dd> 
+<dt><i>child</i></dt> 
 <dd>Specifies a component within the Command. The following values are legal for this parameter:</dd>
-<dl COMPACT>
-<dl COMPACT>
-<dt> &bull;</dt>
-<dd><code>XmDIALOG_COMMAND_TEXT</code></dd>
-<dt> &bull;</dt>
-<dd><code>XmDIALOG_PROMPT_LABEL</code></dd>
-<dt> &bull;</dt>
-<dd><code>XmDIALOG_HISTORY_LIST</code></dd>
-<dt> &bull;</dt>
-<dd><code>XmDIALOG_WORK_AREA</code></dd></dl>
-</dl>
-</dl>
-<p> For a complete definition of Command and its associated resources, see <code><a href="/docs/linux/man/3-xmcommand/">XmCommand</a></code>(3).</p>
-<h2>Return</h2>
-<p>Returns the widget ID of the specified Command component. An application should not assume that the returned widget will be of any particular class.</p>
-<h2>Related</h2>
-<p><code><a href="/docs/linux/man/3-xmcommand/">XmCommand</a></code>(3).</p>
+</dl> <dl> 
+<dt> •</dt> 
+<dd><b>XmDIALOG_COMMAND_TEXT</b></dd> 
+<dt> •</dt> 
+<dd><b>XmDIALOG_PROMPT_LABEL</b></dd> 
+<dt> •</dt> 
+<dd><b>XmDIALOG_HISTORY_LIST</b></dd> 
+<dt> •</dt> 
+<dd><b>XmDIALOG_WORK_AREA</b></dd>
+</dl> <p>For a complete definition of Command and its associated resources, see <b><a href="/docs/linux/man/3-xmcommand/">XmCommand</a></b>(3).</p> <h2>RETURN</h2>
+<p>Returns the widget ID of the specified Command component. An application should not assume that the returned widget will be of any particular class.</p> <h2>RELATED</h2>
+<p><b><a href="/docs/linux/man/3-xmcommand/">XmCommand</a></b>(3).</p>

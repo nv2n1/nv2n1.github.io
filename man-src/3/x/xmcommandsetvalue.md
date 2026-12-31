@@ -4,22 +4,20 @@ name: "xmcommandsetvalue"
 section: "3"
 letter: "x"
 url: "/docs/linux/man/3-xmcommandsetvalue/"
-description: "XmCommandSetValue — A Command function that replaces a displayed string"
+description: "XmCommandSetValue – A Command function that replaces a displayed string \"XmCommandSetValue\" \"Command functions\" \"XmCommandSetValue\""
 ---
 
-<p><code>XmCommandSetValue</code> &#8212; A Command function that replaces a displayed string</p>
-<h2>Synopsis</h2>
-<pre>#include &lt;Xm/Command.h&gt;
-<code>void XmCommandSetValue</code>(
-<code>Widget widget</code>,
-<code>XmString command</code>);</pre>
-<h2>Description</h2>
-<p><code>XmCommandSetValue</code> replaces the string displayed in the command area of the Command widget with the passed <code>XmString</code>.</p>
-<dl COMPACT>
-<dt><i>widget</i></dt>
-<dd>Specifies the Command widget ID</dd>
-<dt><i>command</i></dt>
-<dd>Specifies the passed <code>XmString</code></dd></dl>
-<p> For a complete definition of Command and its associated resources, see <code><a href="/docs/linux/man/3-xmcommand/">XmCommand</a></code>(3).</p>
-<h2>Related</h2>
-<p><code><a href="/docs/linux/man/3-xmcommand/">XmCommand</a></code>(3).</p>
+<p><b>XmCommandSetValue</b> – A Command function that replaces a displayed string &quot;XmCommandSetValue&quot; &quot;Command functions&quot; &quot;XmCommandSetValue&quot;</p> <h2>SYNOPSIS</h2>
+<pre><code>#include &lt;Xm/Command.h&gt;
+void XmCommandSetValue(
+Widget widget,
+XmString command);</code></pre><h2>DESCRIPTION</h2>
+<p><b>XmCommandSetValue</b> replaces the string displayed in the command area of the Command widget with the passed <b>XmString</b>.</p>
+<dl> 
+<dt><i>widget</i></dt> 
+<dd>Specifies the Command widget ID</dd> 
+<dt><i>command</i></dt> 
+<dd>Specifies the passed <b>XmString</b></dd>
+</dl>
+<p>For a complete definition of Command and its associated resources, see <b><a href="/docs/linux/man/3-xmcommand/">XmCommand</a></b>(3).</p> <h2>RELATED</h2>
+<p><b><a href="/docs/linux/man/3-xmcommand/">XmCommand</a></b>(3).</p>
