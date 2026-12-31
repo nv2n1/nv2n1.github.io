@@ -74,7 +74,7 @@
 {"id": 290944, "section": "1", "name": "fra", "url": "/docs/linux/man/1-fra/", "title": "fra(1)", "description": "FRA – Example of using QuantLib"}
 {"id": 290945, "section": "1", "name": "filecheck-14", "url": "/docs/linux/man/1-filecheck-14/", "title": "filecheck-14(1)", "description": "FileCheck – Flexible pattern matching file verifier"}
 {"id": 290946, "section": "1", "name": "fittedbondcurve", "url": "/docs/linux/man/1-fittedbondcurve/", "title": "fittedbondcurve(1)", "description": "FittedBondCurve – Example of using QuantLib to fit discount curves"}
-{"id": 290949, "section": "1", "name": "freefem", "url": "/docs/linux/man/1-freefem/", "title": "freefem(1)", "description": "FreeFem++ – interpreter for the FreeFem++ language"}
+{"id": 290949, "section": "1", "name": "freefem", "url": "/docs/linux/man/1-freefem/", "title": "freefem(1)", "description": "freefem – a language for the Finite Element Method (FEM)"}
 {"id": 290950, "section": "1", "name": "fvwmanimate", "url": "/docs/linux/man/1-fvwmanimate/", "title": "fvwmanimate(1)", "description": "FvwmAnimate – the fvwm animate module"}
 {"id": 290951, "section": "1", "name": "fvwmauto", "url": "/docs/linux/man/1-fvwmauto/", "title": "fvwmauto(1)", "description": "FvwmAuto – the fvwm auto-raise module"}
 {"id": 290952, "section": "1", "name": "fvwmbacker", "url": "/docs/linux/man/1-fvwmbacker/", "title": "fvwmbacker(1)", "description": "FvwmBacker – the fvwm background changer module"}
@@ -3520,8 +3520,8 @@
 {"id": 294533, "section": "1", "name": "flow-xlate", "url": "/docs/linux/man/1-flow-xlate/", "title": "flow-xlate(1)", "description": "flow-xlate – Apply translations to selected fields of a flow."}
 {"id": 294534, "section": "1", "name": "flpsed", "url": "/docs/linux/man/1-flpsed/", "title": "flpsed(1)", "description": "flpsed – annotate PostScript and PDF files"}
 {"id": 294535, "section": "1", "name": "fls", "url": "/docs/linux/man/1-fls/", "title": "fls(1)", "description": "fls – List file and directory names in a disk image."}
-{"id": 294536, "section": "1", "name": "fltk-config", "url": "/docs/linux/man/1-fltk-config/", "title": "fltk-config(1)", "description": ""}
-{"id": 294537, "section": "1", "name": "fluid", "url": "/docs/linux/man/1-fluid/", "title": "fluid(1)", "description": ""}
+{"id": 294536, "section": "1", "name": "fltk-config", "url": "/docs/linux/man/1-fltk-config/", "title": "fltk-config(1)", "description": "fltk-config – script to get information about the installed version of fltk."}
+{"id": 294537, "section": "1", "name": "fluid", "url": "/docs/linux/man/1-fluid/", "title": "fluid(1)", "description": "fluid – the fast light user-interface designer"}
 {"id": 294538, "section": "1", "name": "fluidsynth", "url": "/docs/linux/man/1-fluidsynth/", "title": "fluidsynth(1)", "description": "FluidSynth – a SoundFont synthesizer"}
 {"id": 294539, "section": "1", "name": "flumotion-admin", "url": "/docs/linux/man/1-flumotion-admin/", "title": "flumotion-admin(1)", "description": "flumotion-admin – streaming media server administration GUI"}
 {"id": 294540, "section": "1", "name": "flumotion-manager", "url": "/docs/linux/man/1-flumotion-manager/", "title": "flumotion-manager(1)", "description": "flumotion-manager – streaming media server central management"}
@@ -3575,7 +3575,7 @@
 {"id": 294588, "section": "1", "name": "formail", "url": "/docs/linux/man/1-formail/", "title": "formail(1)", "description": "formail – mail (re)formatter"}
 {"id": 294589, "section": "1", "name": "forw", "url": "/docs/linux/man/1-forw/", "title": "forw(1)", "description": "forw – forward nmh messages"}
 {"id": 294590, "section": "1", "name": "fotowall", "url": "/docs/linux/man/1-fotowall/", "title": "fotowall(1)", "description": "fotowall – wallpaper generator for high resolution composition."}
-{"id": 294591, "section": "1", "name": "fotoxx", "url": "/docs/linux/man/1-fotoxx/", "title": "fotoxx(1)", "description": "fotoxx – digital photo editor and collection manager"}
+{"id": 294591, "section": "1", "name": "fotoxx", "url": "/docs/linux/man/1-fotoxx/", "title": "fotoxx(1)", "description": "NAME Fotocx – photo/image editor and collection manager"}
 {"id": 294592, "section": "1", "name": "fp", "url": "/docs/linux/man/1-fp/", "title": "fp(1)", "description": "fp – Free Pascal Compiler (FPC) integrated development enviroment"}
 {"id": 294593, "section": "1", "name": "fpaste", "url": "/docs/linux/man/1-fpaste/", "title": "fpaste(1)", "description": "fpaste – A cli frontend for the fpaste.org pastebin"}
 {"id": 294594, "section": "1", "name": "fpc", "url": "/docs/linux/man/1-fpc/", "title": "fpc(1)", "description": "fpc – Free Pascal Compiler (FPC) binary"}
@@ -3597,7 +3597,7 @@
 {"id": 294610, "section": "1", "name": "frama-c", "url": "/docs/linux/man/1-frama-c/", "title": "frama-c(1)", "description": "frama-c[.byte] – a static analyzer for C programs frama-c-gui[.byte] – the graphical interface of frama-c"}
 {"id": 294611, "section": "1", "name": "free", "url": "/docs/linux/man/1-free/", "title": "free(1)", "description": "free – Display amount of free and used memory in the system"}
 {"id": 294612, "section": "1", "name": "freebcp", "url": "/docs/linux/man/1-freebcp/", "title": "freebcp(1)", "description": "freebcp – bulk loading utility for Sybase and Microsoft databases"}
-{"id": 294613, "section": "1", "name": "freecad", "url": "/docs/linux/man/1-freecad/", "title": "freecad(1)", "description": "freecad – An extensible Open Source CAx program for Unix/X11"}
+{"id": 294613, "section": "1", "name": "freecad", "url": "/docs/linux/man/1-freecad/", "title": "freecad(1)", "description": "freecad – Extensible Open Source CAx program"}
 {"id": 294614, "section": "1", "name": "freecolor", "url": "/docs/linux/man/1-freecolor/", "title": "freecolor(1)", "description": "freecolor – Display amount of free and used memory graphically"}
 {"id": 294615, "section": "1", "name": "freehdl-config", "url": "/docs/linux/man/1-freehdl-config/", "title": "freehdl-config(1)", "description": "FreeHDL-CONFIG – The FreeHDL configuration script."}
 {"id": 294616, "section": "1", "name": "freehdl-gennodes", "url": "/docs/linux/man/1-freehdl-gennodes/", "title": "freehdl-gennodes(1)", "description": "FreeHDL-GENNODES – Abstract syntax tree generator used by the VHDL compiler/simulator FreeHDL."}
@@ -3634,7 +3634,7 @@
 {"id": 294649, "section": "1", "name": "fstopgm", "url": "/docs/linux/man/1-fstopgm/", "title": "fstopgm(1)", "description": "fstopgm – convert a Usenix FaceSaver(tm) file into a PGM image"}
 {"id": 294650, "section": "1", "name": "fstrcmp", "url": "/docs/linux/man/1-fstrcmp/", "title": "fstrcmp(1)", "description": "fstrcmp – fuzzy comparison of strings"}
 {"id": 294651, "section": "1", "name": "fstrcmp_license", "url": "/docs/linux/man/1-fstrcmp_license/", "title": "fstrcmp_license(1)", "description": ""}
-{"id": 294652, "section": "1", "name": "fsvs", "url": "/docs/linux/man/1-fsvs/", "title": "fsvs(1)", "description": "FSVS – fast versioning tool"}
+{"id": 294652, "section": "1", "name": "fsvs", "url": "/docs/linux/man/1-fsvs/", "title": "fsvs(1)", "description": "Commands and command line parameters –"}
 {"id": 294653, "section": "1", "name": "fswebcam", "url": "/docs/linux/man/1-fswebcam/", "title": "fswebcam(1)", "description": "fswebcam – Small and simple webcam for *nix."}
 {"id": 294654, "section": "1", "name": "ft2nfdump", "url": "/docs/linux/man/1-ft2nfdump/", "title": "ft2nfdump(1)", "description": "ft2nfdump – flow-tools data converter program"}
 {"id": 294655, "section": "1", "name": "ftff", "url": "/docs/linux/man/1-ftff/", "title": "ftff(1)", "description": "ftff – fault tolerant file find utility"}
@@ -3707,11 +3707,11 @@
 {"id": 294722, "section": "1", "name": "fusermount3", "url": "/docs/linux/man/1-fusermount3/", "title": "fusermount3(1)", "description": "fusermount3 – mount and unmount FUSE filesystems"}
 {"id": 294723, "section": "1", "name": "fusesmb", "url": "/docs/linux/man/1-fusesmb/", "title": "fusesmb(1)", "description": "fusesmb – Mount network neighbourhood"}
 {"id": 294724, "section": "1", "name": "fusioninventory-agent", "url": "/docs/linux/man/1-fusioninventory-agent/", "title": "fusioninventory-agent(1)", "description": "fusioninventory-agent – FusionInventory agent For Linux/UNIX, Windows and MacOSX"}
-{"id": 294725, "section": "1", "name": "fusioninventory-esx", "url": "/docs/linux/man/1-fusioninventory-esx/", "title": "fusioninventory-esx(1)", "description": ""}
-{"id": 294726, "section": "1", "name": "fusioninventory-injector", "url": "/docs/linux/man/1-fusioninventory-injector/", "title": "fusioninventory-injector(1)", "description": ""}
-{"id": 294727, "section": "1", "name": "fusioninventory-inventory", "url": "/docs/linux/man/1-fusioninventory-inventory/", "title": "fusioninventory-inventory(1)", "description": ""}
-{"id": 294728, "section": "1", "name": "fusioninventory-netdiscovery", "url": "/docs/linux/man/1-fusioninventory-netdiscovery/", "title": "fusioninventory-netdiscovery(1)", "description": ""}
-{"id": 294729, "section": "1", "name": "fusioninventory-netinventory", "url": "/docs/linux/man/1-fusioninventory-netinventory/", "title": "fusioninventory-netinventory(1)", "description": ""}
+{"id": 294725, "section": "1", "name": "fusioninventory-esx", "url": "/docs/linux/man/1-fusioninventory-esx/", "title": "fusioninventory-esx(1)", "description": "fusioninventory-esx – vCenter/ESX/ESXi remote inventory from command line"}
+{"id": 294726, "section": "1", "name": "fusioninventory-injector", "url": "/docs/linux/man/1-fusioninventory-injector/", "title": "fusioninventory-injector(1)", "description": "fusioninventory-injector – A tool to push inventory in an OCS Inventory or compatible server."}
+{"id": 294727, "section": "1", "name": "fusioninventory-inventory", "url": "/docs/linux/man/1-fusioninventory-inventory/", "title": "fusioninventory-inventory(1)", "description": "fusioninventory-inventory – Standalone inventory"}
+{"id": 294728, "section": "1", "name": "fusioninventory-netdiscovery", "url": "/docs/linux/man/1-fusioninventory-netdiscovery/", "title": "fusioninventory-netdiscovery(1)", "description": "fusioninventory-netdiscovery – Standalone network discovery"}
+{"id": 294729, "section": "1", "name": "fusioninventory-netinventory", "url": "/docs/linux/man/1-fusioninventory-netinventory/", "title": "fusioninventory-netinventory(1)", "description": "fusioninventory-netinventory – Standalone network inventory"}
 {"id": 294730, "section": "1", "name": "fvwm-bug", "url": "/docs/linux/man/1-fvwm-bug/", "title": "fvwm-bug(1)", "description": "fvwm-bug – report a bug in fvwm"}
 {"id": 294731, "section": "1", "name": "fvwm-config", "url": "/docs/linux/man/1-fvwm-config/", "title": "fvwm-config(1)", "description": "fvwm-config – query an existing fvwm installation"}
 {"id": 294732, "section": "1", "name": "fvwm-convert-2-4", "url": "/docs/linux/man/1-fvwm-convert-2-4/", "title": "fvwm-convert-2-4(1)", "description": "fvwm-convert-2.4 – convert fvwm 2.2.x configuration file to fvwm 2.4 syntax"}
@@ -3745,9 +3745,9 @@
 {"id": 294764, "section": "1", "name": "g-9", "url": "/docs/linux/man/1-g-9/", "title": "g-9(1)", "description": "gcc – GNU project C and C++ compiler"}
 {"id": 294765, "section": "1", "name": "g", "url": "/docs/linux/man/1-g/", "title": "g(1)", "description": "g.version – Displays version and copyright information."}
 {"id": 294766, "section": "1", "name": "g44", "url": "/docs/linux/man/1-g44/", "title": "g44(1)", "description": "gcc – GNU project C and C++ compiler"}
-{"id": 294767, "section": "1", "name": "g-ir-compiler", "url": "/docs/linux/man/1-g-ir-compiler/", "title": "g-ir-compiler(1)", "description": "g-ir-compiler – typelib compiler."}
-{"id": 294768, "section": "1", "name": "g-ir-generate", "url": "/docs/linux/man/1-g-ir-generate/", "title": "g-ir-generate(1)", "description": "g-ir-generate – typelib generator"}
-{"id": 294769, "section": "1", "name": "g-ir-scanner", "url": "/docs/linux/man/1-g-ir-scanner/", "title": "g-ir-scanner(1)", "description": "g-ir-scanner – extracting C metadata from sources and headers"}
+{"id": 294767, "section": "1", "name": "g-ir-compiler", "url": "/docs/linux/man/1-g-ir-compiler/", "title": "g-ir-compiler(1)", "description": "g-ir-compiler – Typelib compiler"}
+{"id": 294768, "section": "1", "name": "g-ir-generate", "url": "/docs/linux/man/1-g-ir-generate/", "title": "g-ir-generate(1)", "description": "g-ir-generate – Typelib generator"}
+{"id": 294769, "section": "1", "name": "g-ir-scanner", "url": "/docs/linux/man/1-g-ir-scanner/", "title": "g-ir-scanner(1)", "description": "g-ir-scanner – Extracting C metadata from sources and headers"}
 {"id": 294771, "section": "1", "name": "g2root", "url": "/docs/linux/man/1-g2root/", "title": "g2root(1)", "description": "g2root – convert GEANT geometry files to ROOT files"}
 {"id": 294772, "section": "1", "name": "g32pbm", "url": "/docs/linux/man/1-g32pbm/", "title": "g32pbm(1)", "description": "g32pbm – convert a Group 3 fax file into a portable bitmap"}
 {"id": 294773, "section": "1", "name": "g3cat", "url": "/docs/linux/man/1-g3cat/", "title": "g3cat(1)", "description": "g3cat – concatenate multiple g3 documents"}
@@ -3930,9 +3930,9 @@
 {"id": 294955, "section": "1", "name": "gabbi", "url": "/docs/linux/man/1-gabbi/", "title": "gabbi(1)", "description": ""}
 {"id": 294956, "section": "1", "name": "gacutil", "url": "/docs/linux/man/1-gacutil/", "title": "gacutil(1)", "description": "gacutil – Global Assembly Cache management utility."}
 {"id": 294957, "section": "1", "name": "gajim-history-manager", "url": "/docs/linux/man/1-gajim-history-manager/", "title": "gajim-history-manager(1)", "description": "gajim-history-manager – a tool to manage"}
-{"id": 294958, "section": "1", "name": "gajim-remote", "url": "/docs/linux/man/1-gajim-remote/", "title": "gajim-remote(1)", "description": "gajim-remote – a remote control utility for"}
-{"id": 294959, "section": "1", "name": "gajim", "url": "/docs/linux/man/1-gajim/", "title": "gajim(1)", "description": "gajim – a Jabber/XMPP client"}
-{"id": 294960, "section": "1", "name": "galculator", "url": "/docs/linux/man/1-galculator/", "title": "galculator(1)", "description": "galculator – a GTK 2 based scientific calculator"}
+{"id": 294958, "section": "1", "name": "gajim-remote", "url": "/docs/linux/man/1-gajim-remote/", "title": "gajim-remote(1)", "description": "gajim-remote – a remote control utility for gajim(1)"}
+{"id": 294959, "section": "1", "name": "gajim", "url": "/docs/linux/man/1-gajim/", "title": "gajim(1)", "description": "gajim – a fully-featured XMPP chat client"}
+{"id": 294960, "section": "1", "name": "galculator", "url": "/docs/linux/man/1-galculator/", "title": "galculator(1)", "description": "galculator – a GTK 2 / GTK 3 based scientific calculator"}
 {"id": 294961, "section": "1", "name": "galeon", "url": "/docs/linux/man/1-galeon/", "title": "galeon(1)", "description": "Galeon – gecko-based GNOME web browser"}
 {"id": 294962, "section": "1", "name": "gamemode-simulate-game", "url": "/docs/linux/man/1-gamemode-simulate-game/", "title": "gamemode-simulate-game(1)", "description": "gamemode-simulate-game – simulate a game using gamemode"}
 {"id": 294963, "section": "1", "name": "gamemoderun", "url": "/docs/linux/man/1-gamemoderun/", "title": "gamemoderun(1)", "description": "gamemoderun – invoke gamemode into any program"}
@@ -3960,8 +3960,8 @@
 {"id": 294985, "section": "1", "name": "gbak", "url": "/docs/linux/man/1-gbak/", "title": "gbak(1)", "description": "gbak — backup /restore Firebird database"}
 {"id": 294986, "section": "1", "name": "gball", "url": "/docs/linux/man/1-gball/", "title": "gball(1)", "description": "GBall – The Console Ball and Racket Game"}
 {"id": 294987, "section": "1", "name": "gbdfed", "url": "/docs/linux/man/1-gbdfed/", "title": "gbdfed(1)", "description": "gbdfed – GTK-based BDF font editor"}
-{"id": 294988, "section": "1", "name": "gbklatex", "url": "/docs/linux/man/1-gbklatex/", "title": "gbklatex(1)", "description": "bg5latex – Use LaTeX directly on a Big5 encoded .tex file bg5pdflatex – Use pdfLaTeX directly on a Big5 encoded .tex file bg5+latex – Use LaTeX directly on a Big5+ encoded .tex file bg5+pdflatex – ..."}
-{"id": 294989, "section": "1", "name": "gbkpdflatex", "url": "/docs/linux/man/1-gbkpdflatex/", "title": "gbkpdflatex(1)", "description": "bg5latex – Use LaTeX directly on a Big5 encoded .tex file bg5pdflatex – Use pdfLaTeX directly on a Big5 encoded .tex file bg5+latex – Use LaTeX directly on a Big5+ encoded .tex file bg5+pdflatex – ..."}
+{"id": 294988, "section": "1", "name": "gbklatex", "url": "/docs/linux/man/1-gbklatex/", "title": "gbklatex(1)", "description": "bg5latex – Use LaTeX directly on a Big5 encoded .tex file bg5pdflatex – Use pdfLaTeX directly on a Big5 encoded .tex file bg5+latex - Use LaTeX directly on a Big5+ encoded .tex file bg5+pdflatex - Use pdfLaTeX..."}
+{"id": 294989, "section": "1", "name": "gbkpdflatex", "url": "/docs/linux/man/1-gbkpdflatex/", "title": "gbkpdflatex(1)", "description": "bg5latex – Use LaTeX directly on a Big5 encoded .tex file bg5pdflatex – Use pdfLaTeX directly on a Big5 encoded .tex file bg5+latex - Use LaTeX directly on a Big5+ encoded .tex file bg5+pdflatex - Use pdfLaTeX..."}
 {"id": 294990, "section": "1", "name": "gc", "url": "/docs/linux/man/1-gc/", "title": "gc(1)", "description": "gc – count graph components"}
 {"id": 294991, "section": "1", "name": "gcalccmd", "url": "/docs/linux/man/1-gcalccmd/", "title": "gcalccmd(1)", "description": "gcalccmd – a console calculator"}
 {"id": 294992, "section": "1", "name": "gcaps", "url": "/docs/linux/man/1-gcaps/", "title": "gcaps(1)", "description": "gcaps – report available graphcaps"}
@@ -4044,7 +4044,7 @@
 {"id": 295069, "section": "1", "name": "gda-sql-4", "url": "/docs/linux/man/1-gda-sql-4/", "title": "gda-sql-4(1)", "description": "gda-sql – an SQL console based on Libgda"}
 {"id": 295070, "section": "1", "name": "gda-sql-5-0", "url": "/docs/linux/man/1-gda-sql-5-0/", "title": "gda-sql-5-0(1)", "description": "gda-sql – an SQL console based on Libgda"}
 {"id": 295071, "section": "1", "name": "gda-sql-5", "url": "/docs/linux/man/1-gda-sql-5/", "title": "gda-sql-5(1)", "description": "gda-sql – an SQL console based on Libgda"}
-{"id": 295072, "section": "1", "name": "gdal-config", "url": "/docs/linux/man/1-gdal-config/", "title": "gdal-config(1)", "description": "gdal-config – gdal-config determines various information about a GDAL installation"}
+{"id": 295072, "section": "1", "name": "gdal-config", "url": "/docs/linux/man/1-gdal-config/", "title": "gdal-config(1)", "description": "gdal-config – Determines various information about a GDAL installation."}
 {"id": 295073, "section": "1", "name": "gdal2tiles", "url": "/docs/linux/man/1-gdal2tiles/", "title": "gdal2tiles(1)", "description": "gdal2tiles – Generates directory with TMS tiles, KMLs and simple web viewers."}
 {"id": 295074, "section": "1", "name": "gdal_calc", "url": "/docs/linux/man/1-gdal_calc/", "title": "gdal_calc(1)", "description": "gdal_calc – Command line raster calculator with numpy syntax."}
 {"id": 295075, "section": "1", "name": "gdal_contour", "url": "/docs/linux/man/1-gdal_contour/", "title": "gdal_contour(1)", "description": "gdal_contour – Builds vector contour lines from a raster elevation model."}
@@ -4080,7 +4080,7 @@
 {"id": 295105, "section": "1", "name": "gdbtui", "url": "/docs/linux/man/1-gdbtui/", "title": "gdbtui(1)", "description": "gdb – The GNU Debugger"}
 {"id": 295106, "section": "1", "name": "gdbus-codegen", "url": "/docs/linux/man/1-gdbus-codegen/", "title": "gdbus-codegen(1)", "description": "gdbus-codegen – D-Bus code and documentation generator"}
 {"id": 295107, "section": "1", "name": "gdbus", "url": "/docs/linux/man/1-gdbus/", "title": "gdbus(1)", "description": "gdbus – Tool for working with D-Bus objects"}
-{"id": 295108, "section": "1", "name": "gdc", "url": "/docs/linux/man/1-gdc/", "title": "gdc(1)", "description": "gdc – Client utility for GoodData on-demand Business Intelligence platform"}
+{"id": 295108, "section": "1", "name": "gdc", "url": "/docs/linux/man/1-gdc/", "title": "gdc(1)", "description": "gdc – A GCC-based compiler for the D language"}
 {"id": 295109, "section": "1", "name": "gdcm2vtk", "url": "/docs/linux/man/1-gdcm2vtk/", "title": "gdcm2vtk(1)", "description": "gdcm2vtk – .TH \"gdcm2vtk\" 1 \"Fri Oct 29 2010\" \"Version 2.0.16\" \"GDCM\""}
 {"id": 295110, "section": "1", "name": "gdcmanon", "url": "/docs/linux/man/1-gdcmanon/", "title": "gdcmanon(1)", "description": "gdcmanon – Tool to anonymize a DICOM file."}
 {"id": 295111, "section": "1", "name": "gdcmconv", "url": "/docs/linux/man/1-gdcmconv/", "title": "gdcmconv(1)", "description": "gdcmconv – Tool to convert DICOM to DICOM."}

@@ -8,14 +8,10 @@ url: "/docs/linux/man/1-gcm-import/"
 description: "gcm-import – GNOME Color Manager Import Tool"
 ---
 
-<p> gcm-import &#8211; GNOME Color Manager Import Tool </p>
-<h2>SYNOPSIS</h2>
-<p> <code>gcm-import</code> [ <code>--verbose</code> ] </p>
-<h2>DESCRIPTION</h2>
-<p> This manual page documents briefly the <code>gcm-import</code> command. </p>
-<p> <code>gcm-import</code> allows you to import ICC files supplied by vendors.</p>
-<h2>SEE ALSO</h2>
-<p> gcm-viewer </p>
-<p> gnome-control-center</p>
-<h2>AUTHOR</h2>
-<p> This manual page was written by Richard Hughes &lt;richard [at] hughsie.com&gt;. </p>
+<p>gcm-import – GNOME Color Manager Import Tool</p> <h2>SYNOPSIS</h2>
+<pre><code>gcm-import [ --verbose ]</code></pre><h2>DESCRIPTION</h2>
+<p>This manual page documents briefly the <b>gcm-import</b> command.</p>
+<p><b>gcm-import</b> allows you to import ICC files supplied by vendors.</p> <h2>SEE ALSO</h2>
+<p>gcm-viewer</p>
+<p>gnome-control-center</p> <h2>AUTHOR</h2>
+<p>This manual page was written by Richard Hughes &lt;richard@hughsie.com&gt;.</p>
