@@ -1,5 +1,4 @@
-# bulk-580.state - 48 changed (48 updated, 0 added, 7595 lines)
-8:criu
+# bulk-580.state - 47 changed (47 updated, 0 added, 6554 lines)
 8:crm_attribute
 8:crm_diff
 8:crm_error

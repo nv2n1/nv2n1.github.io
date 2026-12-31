@@ -49644,7 +49644,7 @@
 {"id": 344543, "section": "8", "name": "create-cracklib-dict", "url": "/docs/linux/man/8-create-cracklib-dict/", "title": "create-cracklib-dict(8)", "description": "create-cracklib-dict – Check passwords using libcrack2"}
 {"id": 344544, "section": "8", "name": "createrepo", "url": "/docs/linux/man/8-createrepo/", "title": "createrepo(8)", "description": "createrepo – Create repomd (xml-rpm-metadata) repository"}
 {"id": 344545, "section": "8", "name": "createrepo_c", "url": "/docs/linux/man/8-createrepo_c/", "title": "createrepo_c(8)", "description": "createrepo_c – Create rpm-md format (xml-rpm-metadata) repository"}
-{"id": 344546, "section": "8", "name": "criu", "url": "/docs/linux/man/8-criu/", "title": "criu(8)", "description": "NAME criu – checkpoint/restore in userspace"}
+{"id": 344546, "section": "8", "name": "criu", "url": "/docs/linux/man/8-criu/", "title": "criu(8)", "description": "criu – checkpoint/restore in userspace"}
 {"id": 344547, "section": "8", "name": "crlhelper", "url": "/docs/linux/man/8-crlhelper/", "title": "crlhelper(8)", "description": "crlhelper – Helper program used to store-and-forward CRLs"}
 {"id": 344548, "section": "8", "name": "crm_attribute", "url": "/docs/linux/man/8-crm_attribute/", "title": "crm_attribute(8)", "description": "Pacemaker – Part of the Pacemaker cluster resource manager"}
 {"id": 344549, "section": "8", "name": "crm_diff", "url": "/docs/linux/man/8-crm_diff/", "title": "crm_diff(8)", "description": "Pacemaker – Part of the Pacemaker cluster resource manager"}
