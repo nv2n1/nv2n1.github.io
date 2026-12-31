@@ -4,70 +4,39 @@ name: "pgpool"
 section: "8"
 letter: "p"
 url: "/docs/linux/man/8-pgpool/"
-description: "pgpool – PostgreSQL connection pool daemon"
+description: "pgpool – Pgpool-II main server"
 ---
 
-<p>pgpool &#8211; PostgreSQL connection pool daemon</p>
-<h2>Synopsis</h2>
-<p><code>pgpool</code> [ <code>-c</code>] [ <code>-f config_file</code> ] [ <code>-F pcp_config_file</code> ] [ <code>-a hba_file</code> ] [ <code>-n</code> ] [ <code>-D</code> ] [ <code>-d</code> ] <code>pgpool</code> [ <code>-f config_file</code> ] [ <code>-F pcp_config_file</code> ] [ <code>-a hba_file</code> ] [ <code>-m</code> <i>{s[mart]|f[ast]|i[mmediate]}</i> ] <code>stop</code> <code>pgpool</code> [ <code>-f config_file</code> ] [ <code>-F pcp_config_file</code> ] [ <code>-a hba_file</code> ] <code>reload</code> </p>
-<h2>Description</h2>
-<p><code>pgpool</code> is a connection pool server for PostgreSQL. <code>pgpool</code> runs between PostgreSQL&#8217;s client and server. Any PostgreSQL client can connect to <code>pgpool</code> as if it&#8217;s a real PostgreSQL server. <code>pgpool</code> caches the connection to the PostgreSQL server to reduce the overhead involved in establishing the connection to it. <code>pgpool</code> can also be used with two PostgreSQL servers for fail over purposes. If the first server goes down, <code>pgpool</code> will automatically switch to the secondary server. <code>pgpool</code> is typically started and stopped via system initialization scripts. </p>
-<h2>Invocation</h2>
-<dl>
-<dt><code>pgpool</code> [ <i>options&#8230;</i> ]</dt>
-<dd>Starts as a daemon in the background (unless <code>-n</code> is given).</dd>
-<dt><code>pgpool</code> [ <i>options&#8230;</i> ] <code>stop</code></dt>
-<dd>Shutdown.</dd>
-<dt><code>pgpool</code> [ <i>options&#8230;</i> ] <code>reload</code></dt>
-<dd>Reloads the configuration.</dd></dl>
-<h2>Options</h2>
-<dl>
-<dt><code>-a</code> <i>path</i></dt>
-</dl>
-<p> <code>--hba-file</code> <i>path</i> Sets the path to the <i>pool_hba.conf</i> configuration file (default: <i>/etc/pgpool-II/pgpool_hba.conf</i>).</p>
-<dl>
-<dt><code>-c</code></dt>
-</dl>
-<p> <code>--clear-cache</code> Clears the query cache.</p>
-<dl>
-<dt><code>-d</code></dt>
-</dl>
-<p> <code>--debug</code> Print lots of debug messages.</p>
-<dl>
-<dt><code>-f</code> <i>path</i></dt>
-</dl>
-<p> <code>--config-file</code> <i>path</i> Sets the path to the <i>pgpool.conf</i> configuration file (default: <i>/etc/pgpool-II/pgpool.conf</i>).</p>
-<dl>
-<dt><code>-F</code> <i>path</i></dt>
-</dl>
-<p> <code>--pcp-config-file</code> <i>path</i> Sets the path to the <i>pcp.conf</i> configuration file (default: <i>/etc/pgpool-II/pcp.conf</i>).</p>
-<dl>
-<dt><code>-h</code></dt>
-</dl>
-<p> <code>--help</code> Print a help message and exit.</p>
-<dl>
-<dt><code>-m</code> <i>mode</i></dt>
-</dl>
-<p> <code>--mode</code> <i>mode</i> Shutdown mode: <code>smart, fast, </code> or <code>immediate</code>.</p>
-<dl>
-<dt><code>-n</code></dt>
-</dl>
-<p> <code>--no-daemon</code> Foreground mode. Error messages go to stdout or stderr, which could be piped out to log processors such as <code><a href="/docs/linux/man/1-logger/">logger</a></code>(1) or <code><a href="/docs/linux/man/8-rotatelogs/">rotatelogs</a></code>(8). To daemonize, explicitly invoke <code>pgpool</code> in background.</p>
-<dl>
-<dt><code>-D</code></dt>
-</dl>
-<p> <code>--discard-status</code> Discard pgpool_status file and do not restore previous status.</p>
-<dl>
-<dt><code>-v</code></dt>
-</dl>
-<p> <code>--version</code> Print version and exit.</p>
-<h2>Files</h2>
-<dl>
-<dt><i>/etc/pgpool-II/pgpool.conf</i></dt>
-<dd>Default configuration file</dd>
-<dt><i>/etc/pgpool-II/pool_hba.conf</i></dt>
-<dd>Host Based Access configuration file</dd>
-<dt><i>/etc/pgpool-II/pcp.conf</i></dt>
-<dd>PCP commands configuration file</dd></dl>
-<h2>See Also</h2>
-<p><code><a href="/docs/linux/man/1-logger/">logger</a></code>(1), <code><a href="/docs/linux/man/1-postmaster/">postmaster</a></code>(1), <code><a href="/docs/linux/man/8-rotatelogs/">rotatelogs</a></code>(8) Additional information can be found in the <code>pgpool</code> <i>README</i> file. </p>
+<p>pgpool – Pgpool-II main server</p> <h2>SYNOPSIS</h2>
+<p>pgpool [option...]</p><p>pgpool [option...] stop</p><p>pgpool [option...] reload</p><h2>DESCRIPTION</h2>
+<p>the Pgpool-II main server</p> <h2>USAGES</h2>
+<p><b>pgpool</b> runs in 3 modes: start, stop and reload. If none of stop or reload is given, it is assumed that &quot;start&quot; is specified.</p> <h2>COMMON OPTIONS</h2>
+<p>These are common options for 3 modes.</p>
+<p><b>-a </b><b></b><i>hba_config_file</i> <br/> <b>--hba-file=</b><b></b><i>hba_config_file</i></p>
+<p>Set the path to the pool_hba.conf configuration file. Mandatory if the file is placed other than the standard location.</p>
+<p><b>-f </b><b></b><i>config_file</i> <br/> <b>--config-file=</b><b></b><i>config_file</i></p>
+<p>Set the path to the pgpool.conf configuration file. Mandatory if the file is placed other than the standard location.</p>
+<p><b>-F </b><b></b><i>pc_config_file</i> <br/> <b>--pcp-file=</b><b></b><i>pcp_config_file</i></p>
+<p>Set the path to the pcp.conf configuration file. Mandatory if the file is placed other than the standard location.</p>
+<p><b>-k </b><b></b><i>key_file</i> <br/> <b>--key-file=</b><b></b><i>key_file</i></p>
+<p>Set the path to the .pgpoolkey file. Mandatory if you use AES256 encrypted password and the file is placed other than the standard location and used.</p>
+<p><b>-h</b> <br/> <b>--help</b></p>
+<p>Print help.</p> <h2>STARTING PGPOOL-II MAIN SERVER</h2>
+<p>Here are options for the start mode.</p>
+<p><b>-d</b> <br/> <b>--debug</b></p>
+<p>Run Pgpool-II in debug mode. Lots of debug messages are produced.</p>
+<p><b>-n</b> <br/> <b>--dont-detach</b></p>
+<p>Don't run in daemon mode, does not detach control ttys.</p>
+<p><b>-x</b> <br/> <b>--debug-assertions</b></p>
+<p>Turns on various assertion checks, This is a debugging aid.</p>
+<p><b>-C</b> <br/> <b>--clear-oidmaps</b></p>
+<p>Clear query cache oidmaps when memqcache_method is <i>memcached</i>.</p><p>If memqcache_method is <i>shmem</i>, Pgpool-II always discards oidmaps at the start-up time. So this option is not necessary.</p> <p><b>-D</b> <br/> <b>--discard-status</b></p>
+<p>Discard pgpool_status file and do not restore previous status.</p>
+<p><br/>
+<b>Caution</b>
+<br/>
+This option is testing purpose only for developers and you should not use it for other purposes. If pgpool_status is accidentally removed, Pgpool-II may go into split-brain (there are multiple primary servers exist).</p> <h2>STOPPING PGPOOL-II MAIN SERVER</h2>
+<p>Here are options for the stop mode.</p>
+<p><b>-m </b><b></b><i>shutdown_mode</i> <br/> <b>--mode=</b><b></b><i>shutdown_mode</i></p>
+<p>Stop Pgpool-II. <i>shutdown_mode</i> is either smart, fast or immediate. If smart is specified, Pgpool-II will wait for all clients are disconnected. If fast or immediate are specified, Pgpool-II immediately stops itself without waiting for all clients are disconnected. There's no difference between fast and immediate in the current implementation.</p> <h2>RELOADING PGPOOL-II CONFIGURATION FILES</h2>
+<p>Reload configuration file of Pgpool-II. No specific options exist for reload mode. Common options are applicable.</p>

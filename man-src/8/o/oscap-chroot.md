@@ -4,68 +4,23 @@ name: "oscap-chroot"
 section: "8"
 letter: "o"
 url: "/docs/linux/man/8-oscap-chroot/"
-description: "oscap-chroot - Tool for offline SCAP evaluation of filesystems mounted at arbitrary paths."
+description: "oscap-chroot – Tool for offline SCAP evaluation of filesystems mounted at arbitrary paths."
 ---
 
-oscap-chroot - Tool for offline SCAP evaluation of filesystems mounted at arbitrary paths.
+<p>oscap-chroot – Tool for offline SCAP evaluation of filesystems mounted at arbitrary paths.</p> <h2>DESCRIPTION</h2>
+<p>oscap-chroot runs oscap tool on it in a filesystem mounted at given path.</p>
+<p>Usage of the tool mimics usage and options of <a href="/docs/linux/man/8-oscap/">oscap</a>(8) tool.</p>
+ <h2>USAGE</h2> <h3>Evaluation of XCCDF content</h3>
+<p>$ oscap-chroot CHROOT_PATH xccdf eval [options] INPUT_CONTENT</p>
+<p>supported oscap xccdf eval options are: <br/> --profile <br/> --tailoring-file <br/> --tailoring-id <br/> --cpe (external OVAL dependencies are not supported yet!) <br/> --oval-results <br/> --check-engine-results <br/> --results <br/> --results-arf <br/> --report <br/> --skip-validation <br/> --fetch-remote-resources <br/> --local-files <br/> --progress <br/> --datastream-id <br/> --xccdf-id <br/> --benchmark-id</p>
+ <h3>Evaluation of OVAL content</h3>
+<p>$ oscap-chroot image CHROOT_PATH oval eval [options] INPUT_CONTENT</p>
+<p>supported oscap oval eval options are: <br/> --id <br/> --variables <br/> --directives <br/> --results <br/> --report <br/> --skip-validation <br/> --datastream-id <br/> --oval-id</p>
+ <h3>Collection of OVAL System Characteristic</h3>
+<p>$ oscap-chroot CHROOT_PATH oval collect [options] INPUT_CONTENT</p>
+<p>supported oscap oval collect options are: <br/> --id <br/> --syschar <br/> --variables <br/> --skip-validation</p>
 
-<h2>Description</h2>
-
-oscap-chroot runs oscap tool on it in a filesystem mounted at given path. Usage of the tool mimics usage and options of <a HREF="/docs/linux/man/8-oscap/">oscap</a>(8) tool. 
-
-<h2>Usage</h2>
-
-<h3>Evaluation of XCCDF content</h3>
-
-$ oscap-chroot CHROOT_PATH xccdf eval [options] INPUT_CONTENT 
-
- supported oscap xccdf eval options are: 
-&nbsp;&nbsp;--profile 
-&nbsp;&nbsp;--tailoring-file 
-&nbsp;&nbsp;--tailoring-id 
-&nbsp;&nbsp;--cpe&nbsp;(external OVAL dependencies are not supported yet!) 
-&nbsp;&nbsp;--oval-results 
-&nbsp;&nbsp;--sce-results 
-&nbsp;&nbsp;--check-engine-results 
-&nbsp;&nbsp;--results 
-&nbsp;&nbsp;--results-arf 
-&nbsp;&nbsp;--report 
-&nbsp;&nbsp;--skip-valid 
-&nbsp;&nbsp;--fetch-remote-resources 
-&nbsp;&nbsp;--progress 
-&nbsp;&nbsp;--datastream-id 
-&nbsp;&nbsp;--xccdf-id 
-&nbsp;&nbsp;--benchmark-id
-
-<h3>Evaluation of OVAL content</h3>
-
-$ oscap-chroot image CHROOT_PATH oval eval [options] INPUT_CONTENT 
-
- supported oscap oval eval options are: 
-&nbsp;&nbsp;--id 
-&nbsp;&nbsp;--variables 
-&nbsp;&nbsp;--directives 
-&nbsp;&nbsp;--results 
-&nbsp;&nbsp;--report 
-&nbsp;&nbsp;--skip-valid 
-&nbsp;&nbsp;--datastream-id 
-&nbsp;&nbsp;--oval-id 
-&nbsp;&nbsp;--probe-root
-
-<h3>Collection of OVAL System Characteristic</h3>
-
-$ oscap-chroot CHROOT_PATH oval collect [options] INPUT_CONTENT 
-
- supported oscap oval collect options are: 
-&nbsp;&nbsp;--id 
-&nbsp;&nbsp;--syschar 
-&nbsp;&nbsp;--variables 
-&nbsp;&nbsp;--skip-valid
-
-<h2>Reporting Bugs</h2>
-
-<pre>Please report bugs using <a rel="nofollow" HREF="https://github.com/OpenSCAP/openscap/issues">https://github.com/OpenSCAP/openscap/issues</a></pre>
-
-<h2>Authors</h2>
-
-<pre>Martin Preisler &lt;mpreisle [at] redhat.com&gt;</pre>
+ <h2>REPORTING BUGS</h2>
+<pre>Please report bugs using https://github.com/OpenSCAP/openscap/issues
+</pre> <h2>AUTHORS</h2>
+<pre>Martin Preisler &lt;mpreisle@redhat.com&gt;</pre>
