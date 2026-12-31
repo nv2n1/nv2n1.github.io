@@ -8,41 +8,33 @@ url: "/docs/linux/man/1-feynmf/"
 description: "feynmf – Process LaTeX files using FeynMF"
 ---
 
-<p> feynmf &#8211; Process LaTeX files using FeynMF </p>
-<h2>SYNOPSIS</h2>
-<p> <code>feynmf</code> [<code>-hvqncfT</code>] [<code>-t</code> <i>tfm</i> [<code>-t</code> <i>tfm</i> &#8230;]] [<code>-m</code> <i>mode</i>]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<i>file</i>&nbsp;[<i>file</i>&nbsp;&#8230;] </p>
-<p> <code>feynmf</code> [<code>--help</code>] [<code>--version</code>] [<code>--quiet</code>] [<code>--noexec</code>] [<code>--clean</code>]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>--force</code>]&nbsp;[<code>--notfm</code>]&nbsp;[<code>--tfm</code>&nbsp;<i>tfm</i>&nbsp;[<code>--tfm</code>&nbsp;<i>tfm</i>&nbsp;&#8230;]]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[<code>--mode</code>&nbsp;<i>mode</i>]&nbsp;<i>file</i>&nbsp;[<i>file</i>&nbsp;&#8230;]</p>
-<h2>DESCRIPTION</h2>
-<p> The most complicated part of using the <code>FeynMF</code> style appears to be the proper invocation of <code>Metafont</code>. The <code>feynmf</code> script provides a convenient front end and will automagically invoke <code>Metafont</code> with the proper mode and magnification. It will also avoid cluttering system font directories and offers an option to clean them.</p>
-<h2>OPTIONS</h2>
-<dl>
-<dt><code>-h</code>, <code>--help</code></dt>
-<dd> Print a short help text.</dd>
-<dt><code>-v</code>, <code>--version</code></dt>
-<dd> Print the version of <code>feynmf</code>.</dd>
-<dt><code>-q</code>, <code>--quiet</code></dt>
-<dd> Don&#8217;t echo the commands being executed.</dd>
-<dt><code>-n</code>, <code>--noexec</code></dt>
-<dd> Don&#8217;t execute <code>LaTeX</code> or <code>Metafont</code>.</dd>
-<dt><code>-c</code>, <code>--clean</code></dt>
-<dd> Offer to delete font files that have accidentally been placed in a system directory by the <code>MakeTeXTFM</code> and <code>MakeTeXPK</code> scripts (these scripts are run by <code>tex</code> (and <code>latex</code>) in the background). This option has only been tested with recent versions of UNIX TeX.</dd>
-<dt><code>-f</code>, <code>--force</code></dt>
-<dd> Don&#8217;t ask any questions.</dd>
-<dt><code>-T</code>, <code>--notfm</code></dt>
-<dd> Don&#8217;t try to prepare fake <tt>&quot;.tfm&quot;</tt> files for the first run.</dd>
-<dt><code>-t</code>, <code>--tfm</code> <i>tfm</i></dt>
-<dd> Don&#8217;t try guess the names of the <tt>&quot;.tfm&quot;</tt> files to fake for the first run and use the given name(s) instead. This option can be useful if our incomplete parsing of the LaTeX input files fails.</dd>
-<dt>&#8211;<code>m</code> <i>mode</i>, <code>--mode</code> <i>mode</i></dt>
-<dd> Select the METAFONT mode <i>mode</i>. The default is guessed or <tt>&quot;localfont&quot;</tt> if the guess fails.</dd>
-<dt><i>file</i></dt>
-<dd> Main <code>LaTeX</code> input files.</dd>
-<dt><i>file</i> &#8230;</dt>
-<dd> Other LaTeX input files that are included by the main file.</dd></dl>
-<h2>AUTHOR</h2>
-<p> Thorsten Ohl &lt;Thorsten.Ohl [at] Physik.TH-Darmstadt.de&gt;</p>
-<h2>BUGS</h2>
-<p> The preparation of <tt>&quot;.tfm&quot;</tt> files is not foolproof yet, because we can parse <code>TeX</code> files only superficially. </p>
-<p> This script has only been tested for recent <code>teTeX</code> distributions of UNIX <code>TeX</code>, though it will probably work with other versions of UNIX <code>TeX</code>. The author will be grateful for portability suggestions, even concerning <code>Borg</code> operating systems, for the benefit of those users that are forced to live with DOS or Windows. </p>
+<p>feynmf – Process LaTeX files using FeynMF</p> <h2>SYNOPSIS</h2>
+<p>feynmf [-hvqncfT] [-t tfm [-t tfm ...]] [-m mode] file [file ...]</p><p>feynmf [--help] [--version] [--quiet] [--noexec] [--clean] [--force] [--notfm] [--tfm tfm [--tfm tfm ...]] [--mode mode] file [file ...]</p><h2>DESCRIPTION</h2>
+<p>The most complicated part of using the <b>FeynMF</b> style appears to be the proper invocation of <b>Metafont</b>. The <b>feynmf</b> script provides a convenient front end and will automagically invoke <b>Metafont</b> with the proper mode and magnification. It will also avoid cluttering system font directories and offers an option to clean them.</p> <h2>OPTIONS</h2>
+<dl> 
+<dt><b>-h</b>, <b>--help</b></dt> 
+<dd>Print a short help text.</dd> 
+<dt><b>-v</b>, <b>--version</b></dt> 
+<dd>Print the version of <b>feynmf</b>.</dd> 
+<dt><b>-q</b>, <b>--quiet</b></dt> 
+<dd>Don't echo the commands being executed.</dd> 
+<dt><b>-n</b>, <b>--noexec</b></dt> 
+<dd>Don't execute <b>LaTeX</b> or <b>Metafont</b>.</dd> 
+<dt><b>-c</b>, <b>--clean</b></dt> 
+<dd>Offer to delete font files that have accidentally been placed in a system directory by the <b>MakeTeXTFM</b> and <b>MakeTeXPK</b> scripts (these scripts are run by <b>tex</b> (and <b>latex</b>) in the background). This option has only been tested with recent versions of UNIX TeX.</dd> 
+<dt><b>-f</b>, <b>--force</b></dt> 
+<dd>Don't ask any questions.</dd> 
+<dt><b>-T</b>, <b>--notfm</b></dt> 
+<dd>Don't try to prepare fake &quot;.tfm&quot; files for the first run.</dd> 
+<dt><b>-t</b>, <b>--tfm</b> <i>tfm</i></dt> 
+<dd>Don't try guess the names of the &quot;.tfm&quot; files to fake for the first run and use the given name(s) instead. This option can be useful if our incomplete parsing of the LaTeX input files fails.</dd> 
+<dt>-<b>m</b> <i>mode</i>, <b>--mode</b> <i>mode</i></dt> 
+<dd>Select the METAFONT mode <i>mode</i>. The default is guessed or &quot;localfont&quot; if the guess fails.</dd> 
+<dt><i>file</i></dt> 
+<dd>Main <b>LaTeX</b> input files.</dd> 
+<dt><i>file</i> ...</dt> 
+<dd>Other LaTeX input files that are included by the main file.</dd>
+</dl> <h2>AUTHOR</h2>
+<p>Thorsten Ohl &lt;Thorsten.Ohl@Physik.TH-Darmstadt.de&gt;</p> <h2>BUGS</h2>
+<p>The preparation of &quot;.tfm&quot; files is not foolproof yet, because we can parse <b>TeX</b> files only superficially.</p>
+<p>This script has only been tested for recent <b>teTeX</b> distributions of UNIX <b>TeX</b>, though it will probably work with other versions of UNIX <b>TeX</b>. The author will be grateful for portability suggestions, even concerning <b>Borg</b> operating systems, for the benefit of those users that are forced to live with DOS or Windows.</p>

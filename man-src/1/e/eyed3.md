@@ -7,129 +7,250 @@ url: "/docs/linux/man/1-eyed3/"
 description: "eyeD3 – displays and manipulates id3-tags on mp3 files"
 ---
 
-<p><code>eyeD3</code> &#8211; displays and manipulates id3-tags on mp3 files</p>
-<h2>Synopsis</h2>
-<p><code>eyeD3</code> [<i>options</i>] file [<i>file&#8230;</i>]<br/>
- <code>eyeD3</code> [<i>options</i>] dir [<i>dir&#8230;</i>] </p>
-<h2>Description</h2>
-<p><code>eyeD3</code> Manipulates ID3 tags in mp3 files and is able to read/write and convert between ID3 v1.0, v1.1, v2.3 and v2.4 tags. High-level access is provided to most frames, including APIC (i.e., images) frames. </p>
-<h2>Options</h2>
-<p><code>-h, --help</code> Shows a brief help string and exit.</p>
-<dl>
-<dt><code>--version</code></dt>
-<dd>Show program&#8217;s version number and exit.</dd>
-<dt><code>--no-color</code></dt>
-<dd>Disable color output.</dd>
-<dt><code>-v</code>, <code>--verbose</code></dt>
-<dd>Show all available tag information.</dd>
-<dt><code>--debug</code></dt>
-<dd>Trace program execution; for debugging. </dd>
-</dl>
-<h2>Tag Versions</h2>
-<dl>
-<dt><code>-1, --v1</code></dt>
-<dd>Only read/write ID3 v1 tags. By default, v1 tags are only read if there is not a v2 tag.</dd>
-<dt><code>-2, --v2</code></dt>
-<dd>Only read/write ID3 v2.x tags.</dd>
-<dt><code>--to-v1.1</code></dt>
-<dd>Convert the file&#8217;s tag to ID3 v1.1. (Or 1.0 if there is no track number)</dd>
-<dt><code>--to-v2.3</code></dt>
-<dd>Convert the file&#8217;s tag to ID3 v2.3.</dd>
-<dt><code>--to-v2.4</code></dt>
-<dd>Convert the file&#8217;s tag to ID3 v2.4 </dd>
-</dl>
-<h2>Tag Data</h2>
-<p>Options for manipulating tag data have the side-effect of removing a frame when the data specified is the empty string. For example, --artist=&quot;&quot; (or -a &quot;&quot;) would cause the artist frame to be removed. This is especially useful for removing comment frames. </p>
-<dl>
-<dt><code>-a </code>STRING, <code>--artist=</code>STRING</dt>
-<dd>Set artist the to STRING.</dd>
-<dt><code>-A </code>STRING, <code>--album=</code>STRING</dt>
-<dd>Set album to STRING.</dd>
-<dt><code>-t </code>STRING, <code>--title=</code>STRING</dt>
-<dd>Set track title to STRING.</dd>
-<dt><code>-n </code>NUM, <code>--track=</code>NUM</dt>
-<dd>Set track number to NUM.</dd>
-<dt><code>-N </code>NUM, <code>--track-total=</code>NUM</dt>
-<dd>Set total number of tracks to NUM.</dd>
-<dt><code>-G </code>STRING, <code>--genre=</code>STRING</dt>
-<dd>Sets genre to STRING. (See --list-genres)</dd>
-<dt><code>-Y </code>YEAR, <code>--year=</code>YEAR</dt>
-<dd>Set the four digit year.</dd>
-<dt><code>-p </code>STRING, <code>--publisher=</code>STRING</dt>
-<dd>Set the publisher/label text.</dd>
-<dt><code>--comment=</code>[LANGUAGE]:DESCRIPTION:COMMENT</dt>
-<dd>Add (or remove when COMMENT is &quot;&quot;) a comment. Note that the argument value MUST always contain exactly two &#8216;:&#8217; characters to delimit the fields even when the default language is being used. The DESCRIPTION string is the comment title. The optional LANGUAGE string MUST be a three-character ISO 639 language code. The default is &quot;eng&quot; for English. </dd>
-<p> A tag may not have more than one comment frame with the same DESCRIPTION and LANGUAGE values.</p>
-<dt><code>--remove-comments</code></dt>
-<dd>Remove all comment frames from the tag.</dd>
-<dt><code>--lyrics=</code>[LANGUAGE]:DESCRIPTION:LYRICS</dt>
-<dd>Add (or remove when LYRICS is &quot;&quot;) a comment. Note that the argument value MUST always contain exactly two &#8216;:&#8217; characters to delimit the fields even when the default language is being used. The DESCRIPTION string is the lyrics title. The optional LANGUAGE string MUST be a three-character ISO 639 language code. The default is &quot;eng&quot; for English. </dd>
-<p> A tag may not have more than one lyrics frame with the same DESCRIPTION and LANGUAGE values.</p>
-<dt><code>--remove-lyrics</code></dt>
-<dd>Remove all lyrics frames from the tag.</dd>
-<dt><code>--add-image=</code>IMG_PATH:TYPE[:DESCRIPTION]</dt>
-<dd>Add an image to the tag (APIC frame). The IMG_PATH is the image file to add to the tag. If the path value is empty the image frame with a value of TYPE is removed from the tag. The TYPE is one of the types listed when &#8216;eyeD3 --list-image-types&#8217; is run. The DESCRIPTION is optional and will default to &quot;&quot;. </dd>
-<p> A tag may not have more than one image frame with the same TYPE values.</p>
-<dt><code>--remove-images</code></dt>
-<dd>Remove all image (APIC) frames from the tag.</dd>
-<dt><code>--add-object=</code>OBJ_PATH[:DESCRIPTION[:MIME-TYPE[:FILENAME]]]</dt>
-<dd>Add an encapsulated object to the tag (GEOB frame). The description and filename are optional, but when used, the &#8216;:&#8217; delimiters must be present. If the OBJ_PATH value is empty the GEOB frame with DESCRIPTION is removed. </dd>
-<p> A tag may not have more than one object (GEOB) frame with the same DESCRIPTION values.</p>
-<dt><code>-i </code>DIR, <code>--write-images=</code>DIR</dt>
-<dd>Causes all attached images (APIC frames) to be written to the specified directory. They are named by their &quot;image type&quot;. For example, if the image is a png and the type is OTHER, a file named OTHER.png is written to the desired directory. If the file name already exist, a unique numeric value is appended to the type string.</dd>
-<dt><code>-o </code>DIR, <code>--write-objects=</code>DIR</dt>
-<dd>Causes all attached objects (GEOB frames) to be written to the specified directory. The files are written with the name &quot;&lt;filename&gt;.&lt;mime-subtype&gt;&quot; in the specified directory.</dd>
-<dt><code>--set-text-frame=</code>FID:TEXT</dt>
-<dd>Set the value of a specific (i.e., FID) text frame. To remove the frame, specify an empty value. e.g., --set-text-frame=&quot;TDRC:&quot;</dd>
-<dt><code>--set-user-text-frame=</code>DESC:TEXT</dt>
-<dd>Set the value of a TXXX text frame with a unique description. To remove the frame, specify an empty value. e.g., --set-user-text-frame=&quot;Description:&quot;</dd>
-<dt><code>--set-url-frame=</code>FID:URL</dt>
-<dd>Set the value of a specific (i.e., FID) URL frame. To remove the frame, specify an empty URL. e.g., --set-url-frame=&quot;WCOM:&quot;</dd>
-<dt><code>--set-user-url-frame=</code>DESC:URL</dt>
-<dd>Set the value of a WXXX frame with unique description string. To remove the frame, specify an empty URL. e.g., --set-user-url-frame=&quot;Description:&quot;</dd>
-<dt><code>--play-count=</code>[+]N</dt>
-<dd>Set the play count (PCNT). If the argument value begins with &#8216;+&#8217; the value is incremented by N, otherwise it is set to exactly N.</dd>
-<dt><code>--bpm=</code>N</dt>
-<dd>Set the beats per minute value. The value MUST be greater than 0.</dd>
-<dt><code>--unique-file-id=</code>OWNER_ID:ID</dt>
-<dd>Add a UFID frame. If the ID arg is empty the UFID frame with OWNER_ID is removed. An OWNER_ID MUST be specified.</dd>
-<dt><code>--set-encoding=</code>latin1|utf8|utf16-LE|utf16-BE</dt>
-<dd>Set the encoding that is used for _all_ text frames in the tag. The encoding is applied only when the tag is updated, therefore a frame must be set or --force-update is present. Note that, unfortunately, utf8 is not supported by ID3 v2.3 tags.</dd>
-<dt><code>--remove-v1</code></dt>
-<dd>Remove ID3 v1.x tag.</dd>
-<dt><code>--remove-v2</code></dt>
-<dd>Remove ID3 v2.x tag.</dd>
-<dt><code>--remove-all</code></dt>
-<dd>Remove all tags. </dd>
-</dl>
-<h2>Misc. Options</h2>
-<dl>
-<dt><code>--rename=</code>PATTERN</dt>
-<dd>Rename the file based on PATTERN which may contain the following substitution variables: %A (artist), %a (album), %t (title), %n (track number), and %N (the total track count). The PATTERN string MUST not contain the file name extenstion.</dd>
-<dt><code>--fs-encoding=</code>ENCODING</dt>
-<dd>Use the specified character encoding for filenames when renaming files. The default value is iso-8859-1.</dd>
-<dt><code>-l</code>, <code>--list-genres</code></dt>
-<dd>Display the table of &quot;valid&quot; ID3 genres and exit.</dd>
-<dt><code>--list-image-types</code></dt>
-<dd>List all possible image types for APIC frames.</dd>
-<dt><code>--strict</code></dt>
-<dd>Fail for tags that violate the ID3 specification.</dd>
-<dt><code>--jep-118</code></dt>
-<dd>Output the tag per the format described in JEP-0118. See <a rel="nofollow" href="http://www.xmpp.org/extensions/xep-0118.html">http://www.xmpp.org/extensions/xep-0118.html</a></dd>
-<dt><code>--nfo</code></dt>
-<dd>Output NFO information for each album directory.</dd>
-<dt><code>--lametag</code></dt>
-<dd>Prints the LAME Tag.</dd>
-<dt><code>--force-update</code></dt>
-<dd>Update the tag regardless of whether any frames were set on the command line.</dd>
-<dt><code>--no-zero-padding</code></dt>
-<dd>Don&#8217;t pad track or disc numbers with 0&#8217;s.</dd>
-<dt><code>--no-tagging-time-frame</code></dt>
-<dd>When saving tags do not add a TDTG (tagging time) frame.</dd>
-<dt><code>-F </code>DELIM</dt>
-<dd>Specify a new delimiter for option values that contain multiple fields (default delimiter is &#8216;:&#8217;) </dd>
-</dl>
-<h2>See Also</h2>
-<p><a rel="nofollow" href="http://eyed3.nicfit.net/">http://eyed3.nicfit.net/</a> </p>
-<h2>Author</h2>
-<p>eyeD3 was written by Travis Shirk &lt;travis [at] pobox.com&gt;. This manpage was written by Alexander Wirt &lt;formorer [at] debian.org&gt; for the Debian Distribution and Travis Shirk.</p>
+<p><b>eyeD3</b> - displays and manipulates id3-tags on mp3 files</p> <h2>SYNOPSIS</h2>
+<pre><code>eyeD3 [options] PATH [PATH...]</code></pre><h2>DESCRIPTION</h2>
+<p><b>eyeD3</b> Manipulates ID3 tags in mp3 files and is able to read/write and convert between ID3 v1.0, v1.1, v2.3 and v2.4 tags. High-level access is provided to most frames, including APIC (i.e., images) frames.</p>
+<p>The <b>eyeD3</b> command line interface is based on plugins that operates on files. To list the available plugins use the <b>--plugins</b> option and to select a plugin pass its name using <b>--plugin=</b>NAME.</p>
+<p>The <b>PATH</b> argument(s) along with optional usage of <b>--exclude</b> are used to tell <b>eyeD3</b> what files or directories to process. Directories are searched recursively and every file encountered is passed to the selected plugin until no more files are found.</p>
+ <h2>BASE OPTIONS</h2>
+<dl> 
+<dt><b>-h, </b><b>--help</b></dt> 
+<dd>Show a brief help string and exit.</dd> 
+<dt><b>--version</b></dt> 
+<dd>Display version information and exit</dd> 
+<dt><b>--exclude=</b>PATTERN</dt> 
+<dd>A regular expression for path exclusion. May be specified multiple times.</dd> 
+<dt><b>-L, </b><b>--plugins</b></dt> 
+<dd>List all available plugins.</dd> 
+<dt><b>-P </b>NAME, <b>--plugin=</b>NAME</dt> 
+<dd>Specify which plugin to use. The default is ´classic'</dd> 
+<dt><b>-C </b>FILE, <b>--config=</b>FILE</dt> 
+<dd>Supply a configuration file. The default is ´~/.eyeD3/config.ini', although even that is optional.</dd> 
+<dt><b>--no-config</b></dt> 
+<dd>Do not load the default user config ´~/.eyeD3/config.ini'. The -c/--config options are still honored if present.</dd> 
+<dt><b>--backup</b></dt> 
+<dd>Plugins should honor this option such that a backup is made of any file modified. The backup is made in same directory with a ´.orig' extension added.</dd> 
+<dt><b>-Q, </b><b>--quiet</b></dt> 
+<dd>A hint to plugins to output less.</dd> 
+<dt><b>--fs-encoding=</b>ENCODING</dt> 
+<dd>Use the specified file system encoding for filenames. Default is detected from the current locale, overriding is useful for example when reading from mounted file systems.</dd> 
+<dt><b>--no-color</b></dt> 
+<dd>Suppress color codes in console output. This will happen automatically if the output is not a TTY (e.g. when redirecting to a file)  </dd>
+</dl> <h2>DEBUGGING</h2>
+<dl> 
+<dt><b>-l </b>LEVEL[:LOGGER], <b>--log-level=</b>LEVEL[:LOGGER]</dt> 
+<dd>Set a log level. This option may be specified multiple times. If a logger name is specified than the level applies only to that logger, otherwise the level is set on the top-level logger. Acceptable levels are ´debug', ´verbose', ´info', ´warning', ´error', ´critical'.</dd> 
+<dt><b>--profiler</b></dt> 
+<dd>Run using python profiler.</dd> 
+<dt><b>--debugger</b></dt> 
+<dd>Drop into python debugger when errors occur.  </dd>
+</dl> <h2>`CLASSIC` PLUGIN</h2>
+<p>This plugin is the classic eyeD3 interface for viewing and editing tags.</p>
+<p>All <b>PATH</b> arguments are parsed and displayed. Directory paths are searched recursively. Any editing options (<b>--artist</b>, <b>--title</b>) are applied to each file read.</p>
+<p>All date options (<b>--release-year</b> excepted) follow ISO 8601 format. This is ´yyyy-mm-ddThh:mm:ss'. The year is required, and each component thereafter is optional. For example, &quot;2012-03&quot; is valid, &quot;2012--12&quot; is not.</p>
+<dl> 
+<dt><b>-a </b>STRING, <b>--artist=</b>STRING</dt> 
+<dd>Set the artist name.</dd> 
+<dt><b>-A </b>STRING, <b>--album=</b>STRING</dt> 
+<dd>Set the album name.</dd> 
+<dt><b>-b </b>STRING, <b>--album-artist=</b>STRING</dt> 
+<dd>Set the album artist name. &quot;Various Artists&quot;, for example. Another example is collaborations when the track artist might be &quot;Eminem featuring Proof&quot; the album artist would be &quot;Eminem&quot;.</dd> 
+<dt><b>-t </b>STRING, <b>--title=</b>STRING</dt> 
+<dd>Set the track title.</dd> 
+<dt><b>-n </b>NUM, <b>--track=</b>NUM</dt> 
+<dd>Set the track number. Use 0 to clear.</dd> 
+<dt><b>-N </b>NUM, <b>--track-total=</b>NUM</dt> 
+<dd>Set total number of tracks. Use 0 to clear.</dd> 
+<dt><b>--track-offset=</b>N</dt> 
+<dd>Increment/decrement the track number by [-]N. This option is applied after <b>--track</b>=N is set.</dd> 
+<dt><b>-d </b>NUM, <b>--disc-num=</b>NUM</dt> 
+<dd>Set the disc number. Use 0 to clear.</dd> 
+<dt><b>-G </b>GENRE, <b>--genre=</b>GENRE</dt> 
+<dd>Set the genre. If the argument is a standard ID3 genre name or number both will be set. Otherwise, any string can be used. Use <b>--plugin</b>=genres for a list of standard ID3 genre names/ids.</dd> 
+<dt><b>-Y </b>YEAR, <b>--release-year=</b>YEAR</dt> 
+<dd>Set the year the track was released. Use the date options for more precise values or dates other than release.</dd> 
+<dt><b>-c </b>STRING, <b>--comment=</b>STRING</dt> 
+<dd>Set a comment. In ID3 tags this is the comment with an empty description. See <b>--add-comment</b> to add multiple comment frames.</dd> 
+<dt><b>--rename=</b>PATTERN</dt> 
+<dd>Rename file (the extension is not affected) based on data in the tag using substitution variables: $album, $album_artist, $artist, $best_date, $best_date:prefer_recording, $best_date:prefer_recording:year, $best_date:prefer_release, $best_date:prefer_release:year, $best_date:year, $disc:num, $disc:total, $file, $file:ext, $original_release_date, $original_release_date:year, $recording_date, $recording_date:year, $release_date, $release_date:year, $title, $track:num, $track:total.</dd>
+</dl> <h3>ID3 options</h3>
+<p><b>-1, </b><b>--v1</b> Only read and write ID3 v1.x tags. By default, v1.x tags are only read or written if there is not a v2 tag in the file.</p>
+<dl> 
+<dt><b>-2, </b><b>--v2</b></dt> 
+<dd>Only read/write ID3 v2.x tags. This is the default unless the file only contains a v1 tag.</dd> 
+<dt><b>--to-v1.1</b></dt> 
+<dd>Convert the file's tag to ID3 v1.1 (Or 1.0 if there is no track number).</dd> 
+<dt><b>--to-v2.3</b></dt> 
+<dd>Convert the file's tag to ID3 v2.3.</dd> 
+<dt><b>--to-v2.4</b></dt> 
+<dd>Convert the file's tag to ID3 v2.4</dd> 
+<dt><b>--release-date=</b>DATE</dt> 
+<dd>Set the date the track/album was released</dd> 
+<dt><b>--orig-release-date=</b>DATE</dt> 
+<dd>Set the original date the track/album was released.</dd> 
+<dt><b>--recording-date=</b>DATE</dt> 
+<dd>Set the date the track/album was recorded</dd> 
+<dt><b>--encoding-date=</b>DATE</dt> 
+<dd>Set the date the file was encoded</dd> 
+<dt><b>--tagging-date=</b>DATE</dt> 
+<dd>Set the date the file was tagged</dd> 
+<dt><b>--publisher=</b>STRING</dt> 
+<dd>Set the publisher/label name</dd> 
+<dt><b>--play-count=</b>[+]N</dt> 
+<dd>Set the number of times played counter. If the argument value begins with ´+' the tag's play count is incremented by N, otherwise the value is set to exactly N.</dd> 
+<dt><b>--bpm=</b>N</dt> 
+<dd>Set the beats per minute value.</dd> 
+<dt><b>--unique-file-id=</b>OWNER_ID:ID</dt> 
+<dd>Add a unique file ID frame. If the ID arg is empty the frame is removed. An OWNER_ID is required. The ID may be no more than 64 bytes.</dd> 
+<dt><b>--add-comment=</b>COMMENT[:DESCRIPTION[:LANG]]</dt> 
+<dd>Add or replace a comment. There may be more than one comment in a tag, as long as the DESCRIPTION and LANG values are unique. The default DESCRIPTION is ´' and the default language code is ´eng'.</dd> 
+<dt><b>--remove-comment=</b>DESCRIPTION[:LANG]</dt> 
+<dd>Remove comment matching DESCRIPTION and LANG. The default language code is ´eng'.</dd> 
+<dt><b>--remove-all-comments</b></dt> 
+<dd>Remove all comments from the tag.</dd> 
+<dt><b>--add-lyrics=</b>LYRICS_FILE[:DESCRIPTION[:LANG]]</dt> 
+<dd>Add or replace a lyrics. There may be more than one set of lyrics in a tag, as long as the DESCRIPTION and LANG values are unique. The default DESCRIPTION is '' and the default language code is 'eng'.</dd> 
+<dt><b>--remove-lyrics=</b>DESCRIPTION[:LANG]</dt> 
+<dd>Remove lyrics matching DESCRIPTION and LANG. The default language code is 'eng'.</dd> 
+<dt><b>--remove-all-lyrics</b></dt> 
+<dd>Remove all lyrics from the tag.</dd> 
+<dt><b>--text-frame=</b>FID:TEXT</dt> 
+<dd>Set the value of a text frame. To remove the frame, specify an empty value. For example, --text-frame=&quot;TDRC:&quot;</dd> 
+<dt><b>--user-text-frame=</b>DESC:TEXT</dt> 
+<dd>Set the value of a user text frame (i.e., TXXX). To remove the frame, specify an empty value. e.g., --user-text-frame=&quot;SomeDesc:&quot;</dd> 
+<dt><b>--user-url-frame=</b>DESCRIPTION:URL</dt> 
+<dd>Set the value of a user URL frame (i.e., WXXX). To remove the frame, specify an empty value. e.g., --user-url-frame=&quot;SomeDesc:&quot;</dd> 
+<dt><b>--add-image=</b>IMG_PATH:TYPE[:DESCRIPTION]</dt> 
+<dd>Add or replace an image. There may be more than one image in a tag, as long as the DESCRIPTION values are unique. The default DESCRIPTION is ´'. If PATH begins with ´http[s]://' then it is interpreted as a URL instead of a file containing image data. The TYPE must be one of the following: OTHER, ICON, OTHER_ICON, FRONT_COVER, BACK_COVER, LEAFLET, MEDIA, LEAD_ARTIST, ARTIST, CONDUCTOR, BAND, COMPOSER, LYRICIST, RECORDING_LOCATION, DURING_RECORDING, DURING_PERFORMANCE, VIDEO, BRIGHT_COLORED_FISH, ILLUSTRATION, BAND_LOGO, PUBLISHER_LOGO.</dd> 
+<dt><b>--remove-image=</b>DESCRIPTION</dt> 
+<dd>Remove image matching DESCRIPTION.</dd> 
+<dt><b>--remove-all-images</b></dt> 
+<dd>Remove all images from the tag</dd> 
+<dt><b>--write-images=</b>DIR</dt> 
+<dd>Causes all attached images (APIC frames) to be written to the specified directory.</dd> 
+<dt><b>--add-object=</b>OBJ_PATH:MIME-TYPE[:DESCRIPTION[:FILENAME]]</dt> 
+<dd>Add or replace an object. There may be more than one object in a tag, as long as the DESCRIPTION values are unique. The default DESCRIPTION is ´'.</dd> 
+<dt><b>--remove-object=</b>DESCRIPTION</dt> 
+<dd>Remove object matching DESCRIPTION.</dd> 
+<dt><b>--remove-all-objects</b></dt> 
+<dd>Remove all objects from the tag</dd> 
+<dt><b>--add-popularity=</b>EMAIL:RATING[:PLAY_COUNT]</dt> 
+<dd>Adds a pupularity metric. There may be multiples popularity values, but each must have a unique email address component. The rating is a number between 0 (worst) and 255 (best). The play count is optional, and defaults to 0, since there is already a dedicated play count frame.</dd> 
+<dt><b>--remove-popularity=</b>EMAIL</dt> 
+<dd>Removes the popularity frame with the specified email key.</dd> 
+<dt><b>--remove-v1</b></dt> 
+<dd>Remove ID3 v1.x tag.</dd> 
+<dt><b>--remove-v2</b></dt> 
+<dd>Remove ID3 v2.x tag.</dd> 
+<dt><b>--remove-all</b></dt> 
+<dd>Remove ID3 v1.x and v2.x tags.</dd> 
+<dt><b>--remove-frame=</b>FID</dt> 
+<dd>Remove all frames with the given ID. This option may be specified multiple times.</dd> 
+<dt><b>--max-padding=</b>NUM_BYTES</dt> 
+<dd>Shrink file if tag padding (unused space) exceeds the given number of bytes. (Useful e.g. after removal of large cover art.) Default is 64 KiB, file will be rewritten with default padding (1 KiB) or max padding, whichever is smaller.</dd> 
+<dt><b>--encoding=</b>latin1|utf8|utf16|utf16-be</dt> 
+<dd>Set the encoding that is used for all text frames. This option is only applied if the tag is updated as the result of an edit option (e.g. --artist, --title, etc.) or --force-update is specified.  </dd>
+</dl> <h3>Misc options</h3>
+<p><b>--force-update</b> Rewrite the tag despite there being no edit options.</p>
+<dl> 
+<dt><b>--preserve-file-times</b></dt> 
+<dd>When writing, do not update file modification times.  </dd>
+</dl> <h2>OTHER PLUGINS</h2>
+<p>Execution of a plugin other than ´classic' is possible through the <b>--plugin</b> option.</p>
+ <h3>art</h3>
+<p>This plugin manages art files and tags for albums, artists, etc...</p>
+<p>Options --update-files and --update-tags are mutually exclusive.</p>
+<dl> 
+<dt><b>--update-files</b></dt> 
+<dd>Write art files from tag images.</dd> 
+<dt><b>--update-tags</b></dt> 
+<dd>Write tag image from art files.  </dd>
+</dl> <h3>fixup</h3>
+<p>Performs various checks and fixes to directories of audio files.</p>
+<p>Operates on directories at a time, fixing each as a unit (album, compilation, live set, etc.). All of these should have common dates, for example but other characteristics may vary. The --type should be used whenever possible, ´lp' is the default.</p>
+<p>The following tests and fixes always apply:</p>
+ <dl> 
+<dt>1.</dt> 
+<dd>Every file will be given an ID3 tag if one is missing.  </dd> 
+<dt>2.</dt> 
+<dd>Set ID3 v2.4.  </dd> 
+<dt>3.</dt> 
+<dd>Set a consistent album name for all files in the directory.  </dd> 
+<dt>4.</dt> 
+<dd>Set a consistent artist name for all files, unless the type is ´various' in which case the artist may vary (but must exist).  </dd> 
+<dt>5.</dt> 
+<dd>Ensure each file has a title.  </dd> 
+<dt>6.</dt> 
+<dd>Ensure each file has a track # and track total.  </dd> 
+<dt>7.</dt> 
+<dd>Ensure all files have a release and original release date, unless the type is ´live' in which case the recording date is set.  </dd> 
+<dt>8.</dt> 
+<dd>All ID3 frames of the following types are removed: USER, PRIV  </dd> 
+<dt>9.</dt> 
+<dd>All ID3 files have TLEN (track length in ms) set (or updated).  </dd> 
+<dt>10.</dt> 
+<dd>The album/dir type is set in the tag. Types of ´lp' and ´various' do not have this field set since the latter is the default and the former can be determined during sync. In ID3 terms the value is in TXXX (description: ´eyeD3#album_type').  </dd> 
+<dt>11.</dt> 
+<dd>Files are renamed as follows:  </dd>
+</dl> <ul> <li>Type ´various': ${track:num} - ${artist} - ${title}  </li> <li>Type ´single': ${artist} - ${title}  </li> <li>All other types: ${artist} - ${track:num} - ${title}  </li> <li>A rename template can be supplied in --file-rename-pattern</li>
+</ul> 
+<dl> 
+<dt>12.</dt> 
+<dd>Directories are renamed as follows:  </dd>
+</dl> <ul> <li>Type ´live': ${best_date:prefer_recording} - ${album}  </li> <li>All other types: ${best_date:prefer_release} - ${album}  </li> <li>A rename template can be supplied in --dir-rename-pattern</li>
+</ul> <p>Album types</p>
+ <ul> <li>´lp': A traditinal &quot;album&quot; of songs from a single artist. No extra info is written to the tag since this is the default.  </li> <li>´ep': A short collection of songs from a single artist. The string &quot;ep&quot; is written to the tag's ´eyeD3#album_type' field.  </li> <li>´various': A collection of songs from different artists. The string &quot;various&quot; is written to the tag's ´eyeD3#album_type' field.  </li> <li>´live': A collection of live recordings from a single artist. The string &quot;live&quot; is written to the tag's ´eyeD3#album_type' field.  </li> <li>´compilation': A collection of songs from various recordings by a single artist. The string &quot;compilation'&quot;is written to the tag's ´eyeD3#album_type' field. Compilation dates, unlike other types, may differ.  </li> <li>´demo': A demo recording by a single artist. The string &quot;demo&quot; is written to the tag's ´eyeD3#album_type' field.  </li> <li>´single': A track that should no be associated with an album (even if it has album metadata). The string &quot;single&quot; is written to the tag's ´eyeD3#album_type' field.</li>
+</ul> 
+<dl> 
+<dt><b>-t</b> TYPE, <b>--type</b> TYPE</dt> 
+<dd>One of the album types. How to treat each directory. The default is &quot;lp&quot; although you may be prompted for an alternate choice if the files look like another type.</dd> 
+<dt><b>--fix-case</b></dt> 
+<dd>Fix casing on each string field by capitalizing each word.</dd> 
+<dt><b>-n</b>, <b>--dry-run</b></dt> 
+<dd>Only print the operations that would take place, but do not execute them.</dd> 
+<dt><b>--no-prompt</b></dt> 
+<dd>Exit if prompted.</dd> 
+<dt><b>--dotted-dates</b></dt> 
+<dd>Separate date with ´.' instead of ´-' when naming directories.</dd> 
+<dt><b>--file-rename-pattern</b> FILE_RENAME_PATTERN</dt> 
+<dd>Rename file (the extension is not affected) based on data in the tag using substitution variables: $album, $album_artist, $artist, $best_date, $best_date:prefer_recording, $best_date:prefer_recording:year, $best_date:prefer_release, $best_date:prefer_release:year, $best_date:year, $disc:num, $disc:total, $file, $file:ext, $original_release_date, $original_release_date:year, $recording_date, $recording_date:year, $release_date, $release_date:year, $title, $track:num, $track:total</dd> 
+<dt><b>--dir-rename-pattern</b> DIR_RENAME_PATTERN</dt> 
+<dd>Rename directory based on data in the tag using substitution variables. Available substitution are the same as in --file-rename-pattern   </dd>
+</dl> <h3>genres</h3>
+<p>Display the full list of standard ID3 genres.</p>
+<p>ID3 v1 defined a list of genres and mapped them to to numeric values so they can be stored as a single byte. It is <i>recommended</i> that these genres are used although most newer software (including eyeD3) does not care.</p>
+
+ <h3>itunes-podcast</h3>
+<p>Adds (or removes) the tags necessary for Apple iTunes to identify the file as a podcast.</p>
+
+<dl> 
+<dt><b>--add</b></dt> 
+<dd>Add the podcast frames.</dd> 
+<dt><b>--remove</b></dt> 
+<dd>Remove the podcast frames.  </dd>
+</dl> <h3>lameinfo</h3>
+<p>Outputs lame header (if one exists) for file. The ´lame' (or xing) header provides extra information about the mp3 that is useful to players and encoders but not officially part of the mp3 specification. Variable bit rate mp3s, for example, use this header.</p>
+<p>For more details see &lt;http://gabriel.mp3-tech.org/mp3infotag.html&gt;.</p>
+<p>´xing' is an alias for this plugin.</p>
+ <h3>nfo</h3>
+<p>Create NFO files for each directory scanned. Each directory scanned is treated as an album and a NFO (&lt;http://en.wikipedia.org/wiki/.nfo&gt;) file is written to standard out.</p>
+<p>NFO files are often found in music archives.</p>
+
+ <h3>stats</h3>
+<p>Computes statistics for all audio files scanned.</p>
+
+<dl> 
+<dt><b>--verbose</b></dt> 
+<dd>Show details for each file with rule violations.   </dd>
+</dl> <h3>xep-118</h3>
+<p>Outputs all tags in XEP-118 XML format.</p>
+<p>See: &lt;http://xmpp.org/extensions/xep-0118.html&gt;</p>
+
+ <h2>CONFIGURATION FILE</h2>
+<p>Command line options can be read from a configuration file using the -C/--config option. It expects a path to an Ini (&lt;http://docs.python.org/2/library/configparser.html&gt;) file contain sections with option values. For a sample config file see /usr/share/doc/eyeD3/examples/config.ini.</p>
+<p>If the file ´${HOME}/.eyeD3/config.ini' exists it is loaded each time eyeD3 is run and the values take effect. This can be disabled with ´--no-config'.</p>
+
+ <h2>SEE ALSO</h2>
+<p>http://eyed3.nicfit.net/</p>
+ <h2>AUTHOR</h2>
+<p>eyeD3 was written by Travis Shirk &lt;travis@pobox.com&gt;.</p>

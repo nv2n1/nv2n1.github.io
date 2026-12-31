@@ -3203,7 +3203,7 @@
 {"id": 294213, "section": "1", "name": "extresso", "url": "/docs/linux/man/1-extresso/", "title": "extresso(1)", "description": "extresso – wrapper for wrestool and icotool"}
 {"id": 294214, "section": "1", "name": "eyed3", "url": "/docs/linux/man/1-eyed3/", "title": "eyed3(1)", "description": "eyeD3 – displays and manipulates id3-tags on mp3 files"}
 {"id": 294215, "section": "1", "name": "eyuvtoppm", "url": "/docs/linux/man/1-eyuvtoppm/", "title": "eyuvtoppm(1)", "description": "eyuvtoppm – convert a Berkeley YUV file to a PPM file"}
-{"id": 294216, "section": "1", "name": "ezstream-file", "url": "/docs/linux/man/1-ezstream-file/", "title": "ezstream-file(1)", "description": "ezstream-file.sh – script to stream files from the command line"}
+{"id": 294216, "section": "1", "name": "ezstream-file", "url": "/docs/linux/man/1-ezstream-file/", "title": "ezstream-file(1)", "description": "ezstream-file – script to stream files from the command line"}
 {"id": 294217, "section": "1", "name": "ezstream-file-sh", "url": "/docs/linux/man/1-ezstream-file-sh/", "title": "ezstream-file-sh(1)", "description": "ezstream-file.sh – script to stream files from the command line"}
 {"id": 294218, "section": "1", "name": "ezstream", "url": "/docs/linux/man/1-ezstream/", "title": "ezstream(1)", "description": "ezstream – source client for Icecast with external de-/encoder support"}
 {"id": 294219, "section": "1", "name": "f10rancid", "url": "/docs/linux/man/1-f10rancid/", "title": "f10rancid(1)", "description": "rancid – Cisco configuration filter"}
@@ -3215,7 +3215,7 @@
 {"id": 294225, "section": "1", "name": "f77", "url": "/docs/linux/man/1-f77/", "title": "f77(1)", "description": "gfortran – GNU Fortran compiler"}
 {"id": 294226, "section": "1", "name": "f95", "url": "/docs/linux/man/1-f95/", "title": "f95(1)", "description": "gfortran – GNU Fortran compiler"}
 {"id": 294227, "section": "1", "name": "faac", "url": "/docs/linux/man/1-faac/", "title": "faac(1)", "description": "faac – open source MPEG-4 and MPEG-2 AAC encoder"}
-{"id": 294228, "section": "1", "name": "faad", "url": "/docs/linux/man/1-faad/", "title": "faad(1)", "description": "faad — Process an Advanced Audio Codec stream"}
+{"id": 294228, "section": "1", "name": "faad", "url": "/docs/linux/man/1-faad/", "title": "faad(1)", "description": "faad – Process an Advanced Audio Codec stream"}
 {"id": 294229, "section": "1", "name": "factor", "url": "/docs/linux/man/1-factor/", "title": "factor(1)", "description": "factor – factor numbers"}
 {"id": 294230, "section": "1", "name": "fail2ban-client", "url": "/docs/linux/man/1-fail2ban-client/", "title": "fail2ban-client(1)", "description": "fail2ban-client – configure and control the server"}
 {"id": 294231, "section": "1", "name": "fail2ban-regex", "url": "/docs/linux/man/1-fail2ban-regex/", "title": "fail2ban-regex(1)", "description": "fail2ban-regex – test Fail2ban \"failregex\" option"}
@@ -3238,7 +3238,7 @@
 {"id": 294249, "section": "1", "name": "false", "url": "/docs/linux/man/1-false/", "title": "false(1)", "description": "false – do nothing, unsuccessfully"}
 {"id": 294250, "section": "1", "name": "fapg", "url": "/docs/linux/man/1-fapg/", "title": "fapg(1)", "description": "fapg – Fast Audio Playlist Generator"}
 {"id": 294251, "section": "1", "name": "faqpods", "url": "/docs/linux/man/1-faqpods/", "title": "faqpods(1)", "description": "faqpods – print out pod paths for the standard perl faqs"}
-{"id": 294252, "section": "1", "name": "fasd", "url": "/docs/linux/man/1-fasd/", "title": "fasd(1)", "description": ""}
+{"id": 294252, "section": "1", "name": "fasd", "url": "/docs/linux/man/1-fasd/", "title": "fasd(1)", "description": "fasd – quick access to files and directories"}
 {"id": 294253, "section": "1", "name": "fastautils", "url": "/docs/linux/man/1-fastautils/", "title": "fastautils(1)", "description": "fastautils – FASTA format file manipulation utilities"}
 {"id": 294254, "section": "1", "name": "fastcgi-mono-server", "url": "/docs/linux/man/1-fastcgi-mono-server/", "title": "fastcgi-mono-server(1)", "description": "XSP – Mono ASP.NET Web Server (xsp and xsp2)"}
 {"id": 294255, "section": "1", "name": "fastd", "url": "/docs/linux/man/1-fastd/", "title": "fastd(1)", "description": "fastd – Fast and Secure Tunnelling Daemon"}
@@ -3254,8 +3254,8 @@
 {"id": 294265, "section": "1", "name": "faxrunq", "url": "/docs/linux/man/1-faxrunq/", "title": "faxrunq(1)", "description": "faxrunq – send fax jobs queued by faxspool(1)"}
 {"id": 294266, "section": "1", "name": "faxspool", "url": "/docs/linux/man/1-faxspool/", "title": "faxspool(1)", "description": "faxspool – queue and convert files for faxing with sendfax(8)"}
 {"id": 294267, "section": "1", "name": "fb-gnash", "url": "/docs/linux/man/1-fb-gnash/", "title": "fb-gnash(1)", "description": ""}
-{"id": 294268, "section": "1", "name": "fbgs", "url": "/docs/linux/man/1-fbgs/", "title": "fbgs(1)", "description": "fbgs – Poor man's PostScript/pdf viewer for the linux framebuffer console. # #"}
-{"id": 294269, "section": "1", "name": "fbi", "url": "/docs/linux/man/1-fbi/", "title": "fbi(1)", "description": "fbi – Linux framebuffer imageviewer # #"}
+{"id": 294268, "section": "1", "name": "fbgs", "url": "/docs/linux/man/1-fbgs/", "title": "fbgs(1)", "description": "fbgs – Poor man's PostScript/pdf viewer for the linux framebuffer console."}
+{"id": 294269, "section": "1", "name": "fbi", "url": "/docs/linux/man/1-fbi/", "title": "fbi(1)", "description": "fbi – Linux framebuffer imageviewer"}
 {"id": 294270, "section": "1", "name": "fbpanel", "url": "/docs/linux/man/1-fbpanel/", "title": "fbpanel(1)", "description": "fbpanel – a NETWM compliant lightweight GTK2-based panel for UNIX desktop."}
 {"id": 294271, "section": "1", "name": "fbrun", "url": "/docs/linux/man/1-fbrun/", "title": "fbrun(1)", "description": "fbrun – display run dialog window"}
 {"id": 294272, "section": "1", "name": "fbsetbg", "url": "/docs/linux/man/1-fbsetbg/", "title": "fbsetbg(1)", "description": "fbsetbg – Set a background wallpaper or pattern"}
@@ -3291,14 +3291,14 @@
 {"id": 294302, "section": "1", "name": "fdebugrpm", "url": "/docs/linux/man/1-fdebugrpm/", "title": "fdebugrpm(1)", "description": "fdebugrpm – install missing debuginfo packages"}
 {"id": 294303, "section": "1", "name": "fdesign", "url": "/docs/linux/man/1-fdesign/", "title": "fdesign(1)", "description": "fdesign – Forms Library User Interface Designer"}
 {"id": 294304, "section": "1", "name": "fdp", "url": "/docs/linux/man/1-fdp/", "title": "fdp(1)", "description": "dot – filter for drawing directed graphs neato – filter for drawing undirected graphs twopi - filter for radial layouts of graphs circo - filter for circular layout of graphs fdp - filter for drawing undirected graphs sfdp - filter for drawing large undirected graphs patchwork - filter for squarified tree maps osage - filter for array-based layouts"}
-{"id": 294305, "section": "1", "name": "fdupes", "url": "/docs/linux/man/1-fdupes/", "title": "fdupes(1)", "description": ""}
+{"id": 294305, "section": "1", "name": "fdupes", "url": "/docs/linux/man/1-fdupes/", "title": "fdupes(1)", "description": "fdupes – finds duplicate files in a given set of directories"}
 {"id": 294306, "section": "1", "name": "feathers", "url": "/docs/linux/man/1-feathers/", "title": "feathers(1)", "description": "feathers – a simple source-level debugger for CHICKEN Scheme"}
 {"id": 294307, "section": "1", "name": "features-matching", "url": "/docs/linux/man/1-features-matching/", "title": "features-matching(1)", "description": "features-matching – Demonstration of image feature matching"}
 {"id": 294308, "section": "1", "name": "fedora-create-review", "url": "/docs/linux/man/1-fedora-create-review/", "title": "fedora-create-review(1)", "description": "fedora-create-review – Automatically create RPM review request for Fedora."}
 {"id": 294309, "section": "1", "name": "fedora-review", "url": "/docs/linux/man/1-fedora-review/", "title": "fedora-review(1)", "description": "fedora-review – Customized review template for Fedora packages"}
 {"id": 294310, "section": "1", "name": "fedpkg-copr", "url": "/docs/linux/man/1-fedpkg-copr/", "title": "fedpkg-copr(1)", "description": ""}
 {"id": 294311, "section": "1", "name": "fedpkg", "url": "/docs/linux/man/1-fedpkg/", "title": "fedpkg(1)", "description": "fedpkg – RPM Packaging utility"}
-{"id": 294312, "section": "1", "name": "feh", "url": "/docs/linux/man/1-feh/", "title": "feh(1)", "description": ""}
+{"id": 294312, "section": "1", "name": "feh", "url": "/docs/linux/man/1-feh/", "title": "feh(1)", "description": "feh – image viewer and cataloguer"}
 {"id": 294313, "section": "1", "name": "ferm", "url": "/docs/linux/man/1-ferm/", "title": "ferm(1)", "description": "ferm – a firewall rule parser for linux"}
 {"id": 294314, "section": "1", "name": "ferror", "url": "/docs/linux/man/1-ferror/", "title": "ferror(1)", "description": "ferror – print a stack trace when the given message is printed by the traced program"}
 {"id": 294315, "section": "1", "name": "festival", "url": "/docs/linux/man/1-festival/", "title": "festival(1)", "description": "festival – a text-to-speech system."}
@@ -3379,7 +3379,7 @@
 {"id": 294390, "section": "1", "name": "findcon", "url": "/docs/linux/man/1-findcon/", "title": "findcon(1)", "description": "findcon – SELinux file context search tool"}
 {"id": 294391, "section": "1", "name": "findg", "url": "/docs/linux/man/1-findg/", "title": "findg(1)", "description": "findg – locates calls to all entries in pre-GKS NCAR Graphics"}
 {"id": 294392, "section": "1", "name": "findhyph", "url": "/docs/linux/man/1-findhyph/", "title": "findhyph(1)", "description": "findhyph – find words hyphenated by TeX in a document"}
-{"id": 294393, "section": "1", "name": "findorule", "url": "/docs/linux/man/1-findorule/", "title": "findorule(1)", "description": ""}
+{"id": 294393, "section": "1", "name": "findorule", "url": "/docs/linux/man/1-findorule/", "title": "findorule(1)", "description": "findorule – command line wrapper to File::Find::Object::Rule"}
 {"id": 294394, "section": "1", "name": "findproxyfile", "url": "/docs/linux/man/1-findproxyfile/", "title": "findproxyfile(1)", "description": "findproxyfile – returns full path to GSI Proxy file"}
 {"id": 294395, "section": "1", "name": "findrule", "url": "/docs/linux/man/1-findrule/", "title": "findrule(1)", "description": "findrule – command line wrapper to File::Find::Rule"}
 {"id": 294396, "section": "1", "name": "findscu", "url": "/docs/linux/man/1-findscu/", "title": "findscu(1)", "description": "findscu – DICOM query (C-FIND) SCU"}
@@ -3389,7 +3389,7 @@
 {"id": 294400, "section": "1", "name": "fio2gnuplot", "url": "/docs/linux/man/1-fio2gnuplot/", "title": "fio2gnuplot(1)", "description": "fio2gnuplot – Render fio's output files with gnuplot"}
 {"id": 294401, "section": "1", "name": "fio_generate_plots", "url": "/docs/linux/man/1-fio_generate_plots/", "title": "fio_generate_plots(1)", "description": "fio_generate_plots – Generate plots for Flexible I/O Tester"}
 {"id": 294402, "section": "1", "name": "firefox", "url": "/docs/linux/man/1-firefox/", "title": "firefox(1)", "description": "firefox – a free and open source web browser from Mozilla"}
-{"id": 294403, "section": "1", "name": "firehol", "url": "/docs/linux/man/1-firehol/", "title": "firehol(1)", "description": "firehol – An easy to use but powerful iptables stateful firewall"}
+{"id": 294403, "section": "1", "name": "firehol", "url": "/docs/linux/man/1-firehol/", "title": "firehol(1)", "description": "firehol – an easy to use but powerful iptables stateful firewall"}
 {"id": 294404, "section": "1", "name": "firewall-applet", "url": "/docs/linux/man/1-firewall-applet/", "title": "firewall-applet(1)", "description": "firewall-applet – firewalld applet"}
 {"id": 294405, "section": "1", "name": "firewall-cmd", "url": "/docs/linux/man/1-firewall-cmd/", "title": "firewall-cmd(1)", "description": "firewall-cmd – firewalld command line client"}
 {"id": 294406, "section": "1", "name": "firewall-config", "url": "/docs/linux/man/1-firewall-config/", "title": "firewall-config(1)", "description": "firewall-config – firewalld GUI configuration tool"}
@@ -3480,7 +3480,7 @@
 {"id": 294493, "section": "1", "name": "flatpak-uninstall", "url": "/docs/linux/man/1-flatpak-uninstall/", "title": "flatpak-uninstall(1)", "description": "flatpak-uninstall – Uninstall an application or runtime"}
 {"id": 294494, "section": "1", "name": "flatpak-update", "url": "/docs/linux/man/1-flatpak-update/", "title": "flatpak-update(1)", "description": "flatpak-update – Update an application or runtime"}
 {"id": 294495, "section": "1", "name": "flatpak", "url": "/docs/linux/man/1-flatpak/", "title": "flatpak(1)", "description": "flatpak – Build, install and run applications and runtimes"}
-{"id": 294496, "section": "1", "name": "flawfinder", "url": "/docs/linux/man/1-flawfinder/", "title": "flawfinder(1)", "description": "flawfinder – find potential security flaws (\"hits\") in source code"}
+{"id": 294496, "section": "1", "name": "flawfinder", "url": "/docs/linux/man/1-flawfinder/", "title": "flawfinder(1)", "description": "flawfinder – lexically find potential security flaws (\"hits\") in source code"}
 {"id": 294497, "section": "1", "name": "flex", "url": "/docs/linux/man/1-flex/", "title": "flex(1)", "description": "flex – the fast lexical analyser generator"}
 {"id": 294498, "section": "1", "name": "flickcurl-config", "url": "/docs/linux/man/1-flickcurl-config/", "title": "flickcurl-config(1)", "description": "flickcurl-config – script to get information about the installed version of flickcurl"}
 {"id": 294499, "section": "1", "name": "flickcurl", "url": "/docs/linux/man/1-flickcurl/", "title": "flickcurl(1)", "description": "flickcurl – call Flickr API"}
