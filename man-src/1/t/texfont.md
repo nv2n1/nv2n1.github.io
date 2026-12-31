@@ -8,50 +8,32 @@ url: "/docs/linux/man/1-texfont/"
 description: "texfont – font installation tool for ConTeXt"
 ---
 
-<p> texfont &#8211; font installation tool for ConTeXt</p>
-<h2>SYNOPSIS</h2>
-<p> <code>texfont</code> [ <i>OPTION</i> &#8230; ] </p>
-<h2>DESCRIPTION</h2>
-<p> TeXFont is a <code><a href="/docs/linux/man/1-perl/">perl</a></code>(1) script that helps to set up and install TeX fonts. It was designed for use with ConTeXt, but may also be helpful for users of other formats, like plain TeX or LaTeX. Its use is described in detail in the files <i>mtexfont.pdf</i> and <i>mfont.pdf</i>. </p>
-<h2>OPTIONS</h2>
-<dl>
-<dt> <code>--fontroot</code>=<i>path</i> : texmf font root (automatically determined)</dt>
-<dt> <code>--sourcepath</code>=<i>path</i> : when installing, copy from this path (default: .)</dt>
-<dt> <code>--sourcepath</code>=<i>auto</i> : locate and use vendor/collection</dt>
-<dt> <code>--vendor</code>=<i>name</i> : vendor name (first level directory)</dt>
-<dt> <code>--collection</code>=<i>name</i> : font collection (second level</dt>
-<dd>directory)</dd>
-<dt> <code>--encoding</code>=<i>name</i> : encoding vector (default: texnansi)</dt>
-<dt> <code>--slant</code>=<i>s</i> : slant glyphs in font by factor (0.0 &#8211; 1.5)</dt>
-<dt> <code>--extend</code>=<i>s</i> : extend glyphs in font by factor (0.0 &#8211; 1.5)</dt>
-<dt> <code>--caps</code>=<i>s</i> : capitalize lowercase chars by factor (0.5 &#8211; 1.0)</dt>
-<dt> <code>--noligs</code> : remove ligatures</dt>
-<dt> <code>--install</code> : copy files from source to font tree</dt>
-<dt> <code>--listing</code> : list files on auto sourcepath</dt>
-<dt> <code>--remove</code> : remove files on auto sourcepath</dt>
-<dt> <code>--makepath</code> : when needed, create the paths</dt>
-<dt> <code>--test</code> : use test paths for vendor/collection</dt>
-<dt> <code>--show</code> : run tex on texfont.tex</dt>
-<dt> <code>--batch</code> : process given batch file</dt>
-<dt> <code>--weight</code> : multiple master weight</dt>
-<dt> <code>--width</code> : multiple master width</dt>
-<dt> <code>--expert</code> : also handle expert fonts</dt>
-<dt> <code>--help</code> : show some more info</dt>
-</dl>
-<h2>SEE ALSO</h2>
-<dl>
-<dt>&bull;</dt>
-<dd> <code><a href="/docs/linux/man/1-texexec/">texexec</a></code>(1), <code><a href="/docs/linux/man/1-fontinst/">fontinst</a></code>(1), <code><a href="/docs/linux/man/1-perl/">perl</a></code>(1), <code>texshow</code>(1).</dd>
-<dt>&bull;</dt>
-<dd>The ConTeXt Font manual, <i>mfonts.pdf</i> available from PRAGMA ADE &lt;URL: <a rel="nofollow" href="http://www.pragma-ade.com/dir/general/manuals/">http://www.pragma-ade.com/dir/general/manuals/</a> &gt;.</dd>
-<dt>&bull;</dt>
-<dd> The TeXFont manual, <i>mtexfont.pdf</i></dd>
-<dt>&bull;</dt>
-<dd> The TeXExec manual, <i>mtexexec.pdf</i>.</dd>
-<dt>&bull;</dt>
-<dd> ConTeXt wiki &lt;URL: <a rel="nofollow" href="http://www.contextgarden.net">http://www.contextgarden.net</a> &gt;.</dd>
-<dt>&bull;</dt>
-<dd> Donald E. Knuth&#8217;s <i>The TeXbook</i>. </dd>
-</dl>
-<h2>AUTHOR</h2>
-<p> This manual page was written by Frank K&uuml;ster &lt;frank [at] kuesterei.ch&gt;, for the Debian GNU/Linux system, and modified by Sanjoy Mahajan &lt;sanjoy [at] mit.edu&gt;. It may be used and modified by others without contacting the authors. </p>
+<p>texfont – font installation tool for ConTeXt</p>
+ <h2>SYNOPSIS</h2>
+<pre><code>texfont [ OPTION ... ]</code></pre><h2>DESCRIPTION</h2>
+<p>TeXFont is a <b><a href="/docs/linux/man/1-perl/">perl</a></b>(1) script that helps to set up and install TeX fonts. It was designed for use with ConTeXt, but may also be helpful for users of other formats, like plain TeX or LaTeX. Its use is described in detail in the files <i>mtexfont.pdf</i> and <i>mfont.pdf</i>.</p>
+ <h2>OPTIONS</h2>
+<p><b>--fontroot</b>=<i>path</i> : texmf font root (automatically determined)</p>
+<p><b>--sourcepath</b>=<i>path</i> : when installing, copy from this path (default: .)</p>
+<p><b>--sourcepath</b>=<i>auto</i> : locate and use vendor/collection</p>
+<p><b>--vendor</b>=<i>name</i> : vendor name (first level directory)</p>
+<p><b>--collection</b>=<i>name</i> : font collection (second level directory)</p>
+<p><b>--encoding</b>=<i>name</i> : encoding vector (default: texnansi)</p>
+<p><b>--slant</b>=<i>s</i> : slant glyphs in font by factor (0.0 - 1.5)</p>
+<p><b>--extend</b>=<i>s</i> : extend glyphs in font by factor (0.0 - 1.5)</p>
+<p><b>--caps</b>=<i>s</i> : capitalize lowercase chars by factor (0.5 - 1.0)</p>
+<p><b>--noligs</b> : remove ligatures</p>
+<p><b>--install</b> : copy files from source to font tree</p>
+<p><b>--listing</b> : list files on auto sourcepath</p>
+<p><b>--remove</b> : remove files on auto sourcepath</p>
+<p><b>--makepath</b> : when needed, create the paths</p>
+<p><b>--test</b> : use test paths for vendor/collection</p>
+<p><b>--show</b> : run tex on texfont.tex</p>
+<p><b>--batch</b> : process given batch file</p>
+<p><b>--weight</b> : multiple master weight</p>
+<p><b>--width</b> : multiple master width</p>
+<p><b>--expert</b> : also handle expert fonts</p>
+<p><b>--help</b> : show some more info</p> <h2>SEE ALSO</h2>
+<ul> <li><b><a href="/docs/linux/man/1-texexec/">texexec</a></b>(1), <b><a href="/docs/linux/man/1-fontinst/">fontinst</a></b>(1), <b><a href="/docs/linux/man/1-perl/">perl</a></b>(1), <b>texshow</b>(1).</li> <li>The ConTeXt Font manual, <i>mfonts.pdf</i> available from PRAGMA ADE ⟨URL: http://www.pragma-ade.com/dir/general/manuals/ ⟩.</li> <li>The TeXFont manual, <i>mtexfont.pdf</i></li> <li>The TeXExec manual, <i>mtexexec.pdf</i>.</li> <li>ConTeXt wiki ⟨URL: http://www.contextgarden.net ⟩.</li> <li>Donald E. Knuth's <i>The TeXbook</i>.  </li>
+</ul> <h2>AUTHOR</h2>
+<p>This manual page was written by Frank Küster &lt;frank@kuesterei.ch&gt;, for the Debian GNU/Linux system, and modified by Sanjoy Mahajan &lt;sanjoy@mit.edu&gt;. It may be used and modified by others without contacting the authors.</p>

@@ -8,50 +8,84 @@ url: "/docs/linux/man/1-sphinx-apidoc/"
 description: "sphinx-apidoc – Sphinx API doc generator tool"
 ---
 
-<p> sphinx-apidoc &#8211; Sphinx API doc generator tool</p>
-<h2>SYNOPSIS</h2>
-<p> <code>sphinx-apidoc</code> [<i>options</i>] -o &lt;<i>outputdir</i>&gt; &lt;<i>sourcedir</i>&gt; [<i>pathnames</i> &#8230;]</p>
-<h2>DESCRIPTION</h2>
-<p> <code>sphinx-apidoc</code> is a tool for automatic generation of Sphinx sources that, using the autodoc extension, document a whole package in the style of other automatic API documentation tools. </p>
-<p> <i>sourcedir</i> must point to a Python package. Any <i>pathnames</i> given are paths to be excluded from the generation. </p>
-<p> <code>WARNING:</code> <code>sphinx-apidoc</code> generates source files that use <code>sphinx.ext.autodoc</code> to document all found modules. If any modules have side effects on import, these will be executed by <code>autodoc</code> when <code>sphinx-build</code> is run. </p>
-<p> If you document scripts (as opposed to library modules), make sure their main routine is protected by a <code>if __name__ == &#8216;__main__&#8217;</code> condition.</p>
-<h2>OPTIONS</h2>
-<dl>
-<dt><code>-o</code><i>&nbsp;&lt;outputdir&gt;</i></dt>
-<dd> Directory to place the output files. If it does not exist, it is created.</dd>
-<dt><code>-f</code>,<code> --force</code></dt>
-<dd> Usually, apidoc does not overwrite files, unless this option is given.</dd>
-<dt><code>-l</code>,<code> --follow-links</code></dt>
-<dd> Follow symbolic links.</dd>
-<dt><code>-n</code>,<code> --dry-run</code></dt>
-<dd> If given, apidoc does not create any files.</dd>
-<dt><code>-s</code><i>&nbsp;&lt;suffix&gt;</i></dt>
-<dd> Suffix for the source files generated, default is <code>rst</code>.</dd>
-<dt><code>-d</code><i>&nbsp;&lt;maxdepth&gt;</i></dt>
-<dd> Maximum depth for the generated table of contents file.</dd>
-<dt><code>-T</code>,<code> --no-toc</code></dt>
-<dd> Do not create a table of contents file.</dd>
-<dt><code>-F</code>,<code> --full</code></dt>
-<dd> If given, a full Sphinx project is generated (<code>conf.py</code>, <code>Makefile</code> etc.) using sphinx-quickstart.</dd>
-<dt><code>-e</code>,<code> --separate</code></dt>
-<dd> Put each module file in its own page.</dd>
-<dt><code>-E</code>,<code> --no-headings</code></dt>
-<dd> Don&#8217;t create headings for the modules/packages</dd>
-<dt><code>-P</code>,<code> --private</code></dt>
-<dd> Include &quot;_private&quot; modules </dd>
-<p> These options are used with <code>-F</code>:</p>
-<dt><code>-H</code><i>&nbsp;&lt;project&gt;</i></dt>
-<dd> Project name to put into the configuration.</dd>
-<dt><code>-A</code><i>&nbsp;&lt;author&gt;</i></dt>
-<dd> Author name(s) to put into the configuration.</dd>
-<dt><code>-V</code><i>&nbsp;&lt;version&gt;</i></dt>
-<dd> Project version.</dd>
-<dt><code>-R</code><i>&nbsp;&lt;release&gt;</i></dt>
-<dd> Project release.</dd></dl>
-<h2>SEE ALSO</h2>
-<p> <i><a href="/docs/linux/man/1-sphinx-build/">sphinx-build</a>(1)</i></p>
-<h2>AUTHOR</h2>
-<p> Etienne Desautels, &lt;<i>etienne.desautels [at] gmail.com</i>&gt;, Georg Brandl &lt;<i>georg [at] python.org</i>&gt; et al.</p>
-<h2>COPYRIGHT</h2>
-<p> 2007-2014, Georg Brandl and the Sphinx team </p>
+<p>sphinx-apidoc – Sphinx API doc generator tool</p> <h2>SYNOPSIS</h2>
+<pre><code>sphinx-apidoc [OPTIONS] -o &lt;OUTPUT_PATH&gt; &lt;MODULE_PATH&gt; [EXCLUDE_PATTERN ...]</code></pre><h2>DESCRIPTION</h2>
+<p><b>sphinx-apidoc</b> is a tool for automatic generation of Sphinx sources that, using the <b>autodoc</b> extension, document a whole package in the style of other automatic API documentation tools.</p>
+<p><i>MODULE_PATH</i> is the path to a Python package to document, and <i>OUTPUT_PATH</i> is the directory where the generated sources are placed. Any <i>EXCLUDE_PATTERN</i>s given are fnmatch-style &lt;https://docs.python.org/3/library/fnmatch.html&gt; file and/or directory patterns that will be excluded from generation.</p>
+<p><b>Warning:</b></p> <p><b>sphinx-apidoc</b> generates source files that use <b>sphinx.ext.autodoc</b> to document all found modules. If any modules have side effects on import, these will be executed by <b>autodoc</b> when <b>sphinx-build</b> is run.</p><p>If you document scripts (as opposed to library modules), make sure their main routine is protected by a <b>if __name__ == '__main__'</b> condition.</p>
+<h2>OPTIONS</h2> <dl> 
+<dt><b>-o &lt;OUTPUT_PATH&gt;</b></dt> 
+<dd>Directory to place the output files. If it does not exist, it is created.</dd>
+</dl><dl> 
+<dt><b>-q</b></dt> 
+<dd>Do not output anything on standard output, only write warnings and errors to standard error.</dd>
+</dl><dl> 
+<dt><b>-f, --force</b></dt> 
+<dd>Force overwriting of any existing generated files.</dd>
+</dl><dl> 
+<dt><b>-l, --follow-links</b></dt> 
+<dd>Follow symbolic links. Defaults to <b>False</b>.</dd>
+</dl><dl> 
+<dt><b>-n, --dry-run</b></dt> 
+<dd>Do not create or remove any files.</dd>
+</dl><dl> 
+<dt><b>-s &lt;suffix&gt;</b></dt> 
+<dd>Suffix for the source files generated. Defaults to <b>rst</b>.</dd>
+</dl><dl> 
+<dt><b>-d &lt;MAXDEPTH&gt;</b></dt> 
+<dd>Maximum depth for the generated table of contents file. Defaults to <b>4</b>.</dd>
+</dl><dl> 
+<dt><b>--tocfile</b></dt> 
+<dd>Filename for a table of contents file. Defaults to <b>modules</b>.</dd>
+</dl><dl> 
+<dt><b>-T, --no-toc</b></dt> 
+<dd>Do not create a table of contents file. Ignored when <b>--full</b> is provided.</dd>
+</dl><dl> 
+<dt><b>--remove-old</b></dt> 
+<dd>Remove existing files in the output directory that are not created anymore. Not compatible with <b>--full</b>.</dd>
+</dl><dl> 
+<dt><b>-F, --full</b></dt> 
+<dd>Generate a full Sphinx project (<b>conf.py</b>, <b>Makefile</b> etc.) using the same mechanism as <b>sphinx-quickstart</b>.</dd>
+</dl><dl> 
+<dt><b>-e, --separate</b></dt> 
+<dd>Put documentation for each module on its own page. <p>Added in version 1.2.</p>  </dd>
+</dl><dl> 
+<dt><b>-E, --no-headings</b></dt> 
+<dd>Do not create headings for the modules/packages. This is useful, for example, when docstrings already contain headings.</dd>
+</dl><dl> 
+<dt><b>-P, --private</b></dt> 
+<dd>Include &quot;_private&quot; modules. <p>Added in version 1.2.</p>  </dd>
+</dl><dl> 
+<dt><b>--implicit-namespaces</b></dt> 
+<dd>Without this option, <b>sphinx-apidoc</b> searches <b>sys.path</b> &lt;/usr/share/doc/python3-doc/html/library/sys.html#sys.path&gt; for Python packages containing <b>__init__.py</b> files, or single-file Python modules. <p>This option instead uses <b>PEP 420</b> &lt;https://peps.python.org/pep-0420/&gt; implicit namespaces that allow layouts paths such as <b>foo/bar/module.py</b> or <b>foo/bar/baz/__init__.py</b> (note that <b>bar</b> and <b>foo</b> are namespaces, not modules).</p> </dd>
+</dl><dl> 
+<dt><b>-M, --module-first</b></dt> 
+<dd>Put module documentation before submodule documentation.</dd>
+</dl><p>These options are used when <b>--full</b> is specified:</p> <dl> 
+<dt><b>-a</b></dt> 
+<dd>Append module_path to sys.path.</dd>
+</dl><dl> 
+<dt><b>-H &lt;project&gt;</b></dt> 
+<dd>Sets the project name to put in generated files (see <b>project</b>).</dd>
+</dl><dl> 
+<dt><b>-A &lt;author&gt;</b></dt> 
+<dd>Sets the author name(s) to put in generated files (see <b>copyright</b>).</dd>
+</dl><dl> 
+<dt><b>-V &lt;version&gt;</b></dt> 
+<dd>Sets the project version to put in generated files (see <b>version</b>).</dd>
+</dl><dl> 
+<dt><b>-R &lt;release&gt;</b></dt> 
+<dd>Sets the project release to put in generated files (see <b>release</b>).</dd>
+</dl><p>Project templating</p>
+<p>Added in version 2.2: Project templating options for sphinx-apidoc</p>
+ <dl> 
+<dt><b>-t, --templatedir=TEMPLATEDIR</b></dt> 
+<dd>Template directory for template files. You can modify the templates of sphinx project files generated by apidoc. Following Jinja2 template files are allowed:</dd>
+</dl> <ul> <li><b>module.rst.jinja</b></li> <li><b>package.rst.jinja</b></li> <li><b>toc.rst.jinja</b></li> <li><b>root_doc.rst.jinja</b></li> <li><b>conf.py.jinja</b></li> <li><b>Makefile.jinja</b></li> <li><b>Makefile.new.jinja</b></li> <li><b>make.bat.jinja</b></li> <li><b>make.bat.new.jinja</b></li>
+</ul>
+<p>In detail, please refer the system template files Sphinx provides. (<b>sphinx/templates/apidoc</b> and <b>sphinx/templates/quickstart</b>)</p><h2>ENVIRONMENT</h2> <dl> 
+<dt><b>SPHINX_APIDOC_OPTIONS</b></dt> 
+<dd>A comma-separated list of option to append to generated <b>automodule</b> directives. Defaults to <b>members,undoc-members,show-inheritance</b>.</dd>
+</dl><h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-sphinx-build/">sphinx-build</a>(1)</b>, <b>sphinx-autogen(1)</b></p> <h2>Copyright</h2>
+<p>2007-2026, the Sphinx developers</p>

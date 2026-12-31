@@ -11152,20 +11152,20 @@
 {"id": 302210, "section": "1", "name": "snap2tzx", "url": "/docs/linux/man/1-snap2tzx/", "title": "snap2tzx(1)", "description": "snap2tzx – Convert ZX Spectrum snapshot to .tzx tape images"}
 {"id": 302211, "section": "1", "name": "snapconv", "url": "/docs/linux/man/1-snapconv/", "title": "snapconv(1)", "description": "snapconv – Sinclair ZX Spectrum snapshot converter"}
 {"id": 302212, "section": "1", "name": "snapraid", "url": "/docs/linux/man/1-snapraid/", "title": "snapraid(1)", "description": "snapraid – SnapRAID Backup For Disk Arrays"}
-{"id": 302213, "section": "1", "name": "sndfile-cmp", "url": "/docs/linux/man/1-sndfile-cmp/", "title": "sndfile-cmp(1)", "description": "sndfile-cmp – compares two audio files"}
-{"id": 302214, "section": "1", "name": "sndfile-concat", "url": "/docs/linux/man/1-sndfile-concat/", "title": "sndfile-concat(1)", "description": "sndfile-concat – concatenates two or more audio files"}
-{"id": 302215, "section": "1", "name": "sndfile-convert", "url": "/docs/linux/man/1-sndfile-convert/", "title": "sndfile-convert(1)", "description": "sndfile-convert – convert a sound files from one format to another"}
-{"id": 302216, "section": "1", "name": "sndfile-deinterleave", "url": "/docs/linux/man/1-sndfile-deinterleave/", "title": "sndfile-deinterleave(1)", "description": "sndfile-interleave – convert multiple single channel files into a multi-channel file sndfile-deinterleave – split a multi-channel into multiple single channel files"}
-{"id": 302217, "section": "1", "name": "sndfile-info", "url": "/docs/linux/man/1-sndfile-info/", "title": "sndfile-info(1)", "description": "sndfile-info – display information about a sound file"}
-{"id": 302218, "section": "1", "name": "sndfile-interleave", "url": "/docs/linux/man/1-sndfile-interleave/", "title": "sndfile-interleave(1)", "description": "sndfile-interleave – convert multiple single channel files into a multi-channel file sndfile-deinterleave – split a multi-channel into multiple single channel files"}
-{"id": 302219, "section": "1", "name": "sndfile-metadata-get", "url": "/docs/linux/man/1-sndfile-metadata-get/", "title": "sndfile-metadata-get(1)", "description": "sndfile-metadata-get – retrieve metadata from a sound file sndfile-metadata-set – set metadata in a sound file"}
-{"id": 302220, "section": "1", "name": "sndfile-metadata-set", "url": "/docs/linux/man/1-sndfile-metadata-set/", "title": "sndfile-metadata-set(1)", "description": "sndfile-metadata-get – retrieve metadata from a sound file sndfile-metadata-set – set metadata in a sound file"}
+{"id": 302213, "section": "1", "name": "sndfile-cmp", "url": "/docs/linux/man/1-sndfile-cmp/", "title": "sndfile-cmp(1)", "description": "sndfile-cmp – compare two audio files"}
+{"id": 302214, "section": "1", "name": "sndfile-concat", "url": "/docs/linux/man/1-sndfile-concat/", "title": "sndfile-concat(1)", "description": "sndfile-concat – concatenate audio data from two or more audio files"}
+{"id": 302215, "section": "1", "name": "sndfile-convert", "url": "/docs/linux/man/1-sndfile-convert/", "title": "sndfile-convert(1)", "description": "sndfile-convert – convert sound files from one format to another"}
+{"id": 302216, "section": "1", "name": "sndfile-deinterleave", "url": "/docs/linux/man/1-sndfile-deinterleave/", "title": "sndfile-deinterleave(1)", "description": "sndfile-interleave, sndfile-deinterleave – convert mono files into a multi-channel file and vice versa"}
+{"id": 302217, "section": "1", "name": "sndfile-info", "url": "/docs/linux/man/1-sndfile-info/", "title": "sndfile-info(1)", "description": "sndfile-info – display information about sound files"}
+{"id": 302218, "section": "1", "name": "sndfile-interleave", "url": "/docs/linux/man/1-sndfile-interleave/", "title": "sndfile-interleave(1)", "description": "sndfile-interleave, sndfile-deinterleave – convert mono files into a multi-channel file and vice versa"}
+{"id": 302219, "section": "1", "name": "sndfile-metadata-get", "url": "/docs/linux/man/1-sndfile-metadata-get/", "title": "sndfile-metadata-get(1)", "description": "sndfile-metadata-get, sndfile-metadata-set – get or set metadata in a sound file"}
+{"id": 302220, "section": "1", "name": "sndfile-metadata-set", "url": "/docs/linux/man/1-sndfile-metadata-set/", "title": "sndfile-metadata-set(1)", "description": "sndfile-metadata-get, sndfile-metadata-set – get or set metadata in a sound file"}
 {"id": 302221, "section": "1", "name": "sndfile-play", "url": "/docs/linux/man/1-sndfile-play/", "title": "sndfile-play(1)", "description": "sndfile-play – play a sound file"}
 {"id": 302222, "section": "1", "name": "snice", "url": "/docs/linux/man/1-snice/", "title": "snice(1)", "description": "skill, snice – send a signal or report process status"}
 {"id": 302223, "section": "1", "name": "snmp-bridge-mib", "url": "/docs/linux/man/1-snmp-bridge-mib/", "title": "snmp-bridge-mib(1)", "description": "snmp-bridge-mib – provide Linux bridge information via SNMP"}
 {"id": 302224, "section": "1", "name": "snmpbulkget", "url": "/docs/linux/man/1-snmpbulkget/", "title": "snmpbulkget(1)", "description": "snmpbulkget – communicates with a network entity using SNMP GETBULK requests."}
 {"id": 302225, "section": "1", "name": "snmpbulkwalk", "url": "/docs/linux/man/1-snmpbulkwalk/", "title": "snmpbulkwalk(1)", "description": "snmpbulkwalk – retrieve a subtree of management values using SNMP GETBULK requests"}
-{"id": 302226, "section": "1", "name": "snmpcheck", "url": "/docs/linux/man/1-snmpcheck/", "title": "snmpcheck(1)", "description": "snmpcheck – enumerate information via SNMP protocol"}
+{"id": 302226, "section": "1", "name": "snmpcheck", "url": "/docs/linux/man/1-snmpcheck/", "title": "snmpcheck(1)", "description": "snmpcheck – check hosts SNMP access"}
 {"id": 302227, "section": "1", "name": "snmpcmd", "url": "/docs/linux/man/1-snmpcmd/", "title": "snmpcmd(1)", "description": "snmpcmd – options and behaviour common to most of the Net-SNMP command-line tools"}
 {"id": 302228, "section": "1", "name": "snmpconf", "url": "/docs/linux/man/1-snmpconf/", "title": "snmpconf(1)", "description": "snmpconf – creates and modifies SNMP configuration files"}
 {"id": 302229, "section": "1", "name": "snmpdelta", "url": "/docs/linux/man/1-snmpdelta/", "title": "snmpdelta(1)", "description": "snmpdelta – Monitor delta differences in SNMP Counter values"}
@@ -11439,13 +11439,13 @@
 {"id": 302497, "section": "1", "name": "supermin", "url": "/docs/linux/man/1-supermin/", "title": "supermin(1)", "description": "supermin – Tool for creating and building supermin appliances"}
 {"id": 302498, "section": "1", "name": "supermin5", "url": "/docs/linux/man/1-supermin5/", "title": "supermin5(1)", "description": "supermin – Tool for creating and building supermin appliances"}
 {"id": 302499, "section": "1", "name": "supervisor", "url": "/docs/linux/man/1-supervisor/", "title": "supervisor(1)", "description": ""}
-{"id": 302500, "section": "1", "name": "supybot-adduser", "url": "/docs/linux/man/1-supybot-adduser/", "title": "supybot-adduser(1)", "description": "supybot-adduser – Adds a user to a Supybot users.conf file"}
-{"id": 302501, "section": "1", "name": "supybot-botchk", "url": "/docs/linux/man/1-supybot-botchk/", "title": "supybot-botchk(1)", "description": "supybot-botchk – A script to start Supybot if it's not already running."}
-{"id": 302502, "section": "1", "name": "supybot-plugin-create", "url": "/docs/linux/man/1-supybot-plugin-create/", "title": "supybot-plugin-create(1)", "description": "supybot-plugin-create – A wizard for creating Supybot plugins"}
-{"id": 302503, "section": "1", "name": "supybot-plugin-doc", "url": "/docs/linux/man/1-supybot-plugin-doc/", "title": "supybot-plugin-doc(1)", "description": "supybot-plugin-doc – Generates the documentation for a Supybot plugin"}
-{"id": 302504, "section": "1", "name": "supybot-test", "url": "/docs/linux/man/1-supybot-test/", "title": "supybot-test(1)", "description": "supybot-test – Runs the test suite for a Supybot plugin"}
-{"id": 302505, "section": "1", "name": "supybot-wizard", "url": "/docs/linux/man/1-supybot-wizard/", "title": "supybot-wizard(1)", "description": "supybot-wizard – A wizard for creating Supybot configuration files"}
-{"id": 302506, "section": "1", "name": "supybot", "url": "/docs/linux/man/1-supybot/", "title": "supybot(1)", "description": "supybot – A robust and user friendly Python IRC bot"}
+{"id": 302500, "section": "1", "name": "supybot-adduser", "url": "/docs/linux/man/1-supybot-adduser/", "title": "supybot-adduser(1)", "description": "limnoria-adduser – Adds a user to a Limnoria users.conf file"}
+{"id": 302501, "section": "1", "name": "supybot-botchk", "url": "/docs/linux/man/1-supybot-botchk/", "title": "supybot-botchk(1)", "description": "limnoria-botchk – A script to start Limnoria if it's not already running."}
+{"id": 302502, "section": "1", "name": "supybot-plugin-create", "url": "/docs/linux/man/1-supybot-plugin-create/", "title": "supybot-plugin-create(1)", "description": "limnoria-plugin-create – A wizard for creating Limnoria plugins"}
+{"id": 302503, "section": "1", "name": "supybot-plugin-doc", "url": "/docs/linux/man/1-supybot-plugin-doc/", "title": "supybot-plugin-doc(1)", "description": "limnoria-plugin-doc – Generates the documentation for a Limnoria plugin"}
+{"id": 302504, "section": "1", "name": "supybot-test", "url": "/docs/linux/man/1-supybot-test/", "title": "supybot-test(1)", "description": "limnoria-test – Runs the test suite for a Limnoria plugin"}
+{"id": 302505, "section": "1", "name": "supybot-wizard", "url": "/docs/linux/man/1-supybot-wizard/", "title": "supybot-wizard(1)", "description": "limnoria-wizard – A wizard for creating Limnoria configuration files"}
+{"id": 302506, "section": "1", "name": "supybot", "url": "/docs/linux/man/1-supybot/", "title": "supybot(1)", "description": "limnoria – A robust and user friendly Python IRC bot"}
 {"id": 302507, "section": "1", "name": "surface", "url": "/docs/linux/man/1-surface/", "title": "surface(1)", "description": "surface – Grid table data using adjustable tension continuous curvature splines"}
 {"id": 302508, "section": "1", "name": "suricata", "url": "/docs/linux/man/1-suricata/", "title": "suricata(1)", "description": "suricata – Suricata"}
 {"id": 302509, "section": "1", "name": "susa2", "url": "/docs/linux/man/1-susa2/", "title": "susa2(1)", "description": "susa2 – Find USNO-SA2.0 Catalog stars in a square on the sky"}
@@ -11489,7 +11489,7 @@
 {"id": 302547, "section": "1", "name": "syslinux-legacy", "url": "/docs/linux/man/1-syslinux-legacy/", "title": "syslinux-legacy(1)", "description": "syslinux – install the SYSLINUX bootloader on a FAT filesystem"}
 {"id": 302548, "section": "1", "name": "syslinux", "url": "/docs/linux/man/1-syslinux/", "title": "syslinux(1)", "description": "syslinux – install the SYSLINUX bootloader on a FAT filesystem"}
 {"id": 302549, "section": "1", "name": "syslinux2ansi", "url": "/docs/linux/man/1-syslinux2ansi/", "title": "syslinux2ansi(1)", "description": "syslinux2ansi – converts a syslinux-format screen to pc-ansi"}
-{"id": 302550, "section": "1", "name": "syslog-ng-ctl", "url": "/docs/linux/man/1-syslog-ng-ctl/", "title": "syslog-ng-ctl(1)", "description": "syslog-ng-ctl – Display message statistics and enable verbose, debug and trace modes in syslog-ng Open Source Edition"}
+{"id": 302550, "section": "1", "name": "syslog-ng-ctl", "url": "/docs/linux/man/1-syslog-ng-ctl/", "title": "syslog-ng-ctl(1)", "description": "syslog-ng-ctl – Display message statistics and enable verbose, debug and trace modes in"}
 {"id": 302551, "section": "1", "name": "sysreport", "url": "/docs/linux/man/1-sysreport/", "title": "sysreport(1)", "description": "sysreporter – Simple system statistics aggregator and emailer"}
 {"id": 302552, "section": "1", "name": "systasks", "url": "/docs/linux/man/1-systasks/", "title": "systasks(1)", "description": ""}
 {"id": 302553, "section": "1", "name": "system-config-abrt", "url": "/docs/linux/man/1-system-config-abrt/", "title": "system-config-abrt(1)", "description": ""}
@@ -11572,8 +11572,8 @@
 {"id": 302630, "section": "1", "name": "targetd_lsmplugin", "url": "/docs/linux/man/1-targetd_lsmplugin/", "title": "targetd_lsmplugin(1)", "description": "targetd_lsmplugin — libStorageMgmt targetd plugin"}
 {"id": 302631, "section": "1", "name": "tarsnap-keygen", "url": "/docs/linux/man/1-tarsnap-keygen/", "title": "tarsnap-keygen(1)", "description": "tarsnap-keygen – generate a key file for use with tarsnap(1)"}
 {"id": 302632, "section": "1", "name": "tarsnap-keymgmt", "url": "/docs/linux/man/1-tarsnap-keymgmt/", "title": "tarsnap-keymgmt(1)", "description": "tarsnap-keymgmt – generate subsets of tarsnap(1) key files"}
-{"id": 302633, "section": "1", "name": "tarsnap-keyregen", "url": "/docs/linux/man/1-tarsnap-keyregen/", "title": "tarsnap-keyregen(1)", "description": "tarsnap-keyregen – generate a key file for use with tarsnap-recrypt1"}
-{"id": 302634, "section": "1", "name": "tarsnap-recrypt", "url": "/docs/linux/man/1-tarsnap-recrypt/", "title": "tarsnap-recrypt(1)", "description": "tarsnap-recrypt – re-encrypts data stored using tarsnap(1)."}
+{"id": 302633, "section": "1", "name": "tarsnap-keyregen", "url": "/docs/linux/man/1-tarsnap-keyregen/", "title": "tarsnap-keyregen(1)", "description": "tarsnap-keyregen – generate a key file for use with tarsnap-recrypt(1)"}
+{"id": 302634, "section": "1", "name": "tarsnap-recrypt", "url": "/docs/linux/man/1-tarsnap-recrypt/", "title": "tarsnap-recrypt(1)", "description": "tarsnap-recrypt – re-encrypts data stored using tarsnap(1)"}
 {"id": 302635, "section": "1", "name": "tarsnap", "url": "/docs/linux/man/1-tarsnap/", "title": "tarsnap(1)", "description": "tarsnap – manipulate remote encrypted backups"}
 {"id": 302636, "section": "1", "name": "task", "url": "/docs/linux/man/1-task/", "title": "task(1)", "description": "task – A command line todo manager."}
 {"id": 302637, "section": "1", "name": "taskjuggler", "url": "/docs/linux/man/1-taskjuggler/", "title": "taskjuggler(1)", "description": "_______taskjuggler ____ – translates project descriptions into HTML or XML reports"}
@@ -11610,7 +11610,7 @@
 {"id": 302668, "section": "1", "name": "tcpflow", "url": "/docs/linux/man/1-tcpflow/", "title": "tcpflow(1)", "description": "tcpflow – TCP flow recorder"}
 {"id": 302669, "section": "1", "name": "tcpreen", "url": "/docs/linux/man/1-tcpreen/", "title": "tcpreen(1)", "description": "tcpreen – TCP stream monitoring tool"}
 {"id": 302670, "section": "1", "name": "tcprobe", "url": "/docs/linux/man/1-tcprobe/", "title": "tcprobe(1)", "description": "tcprobe – probe multimedia streams from medium and print information on the standard output"}
-{"id": 302671, "section": "1", "name": "tcprules", "url": "/docs/linux/man/1-tcprules/", "title": "tcprules(1)", "description": ""}
+{"id": 302671, "section": "1", "name": "tcprules", "url": "/docs/linux/man/1-tcprules/", "title": "tcprules(1)", "description": "tcprules – compiles rules for tcpserver(1)."}
 {"id": 302672, "section": "1", "name": "tcpspray", "url": "/docs/linux/man/1-tcpspray/", "title": "tcpspray(1)", "description": "tcpspray – TCP/IP bandwidth measurement tool (Discard and Echo client)"}
 {"id": 302673, "section": "1", "name": "tcpvmexportd", "url": "/docs/linux/man/1-tcpvmexportd/", "title": "tcpvmexportd(1)", "description": "tcpvmexportd – transcode PVM3 export interface"}
 {"id": 302674, "section": "1", "name": "tcpxtract", "url": "/docs/linux/man/1-tcpxtract/", "title": "tcpxtract(1)", "description": "tcpxtract – manual page for tcpxtract v1.0.1"}
@@ -11624,7 +11624,7 @@
 {"id": 302682, "section": "1", "name": "tcutest", "url": "/docs/linux/man/1-tcutest/", "title": "tcutest(1)", "description": "tcutest – test cases of the utility API"}
 {"id": 302683, "section": "1", "name": "tcxmlcheck", "url": "/docs/linux/man/1-tcxmlcheck/", "title": "tcxmlcheck(1)", "description": "tcxmlcheck – Check information in smil input file"}
 {"id": 302684, "section": "1", "name": "teachjove", "url": "/docs/linux/man/1-teachjove/", "title": "teachjove(1)", "description": "teachjove – learn how to use the JOVE editor"}
-{"id": 302685, "section": "1", "name": "teckit_compile", "url": "/docs/linux/man/1-teckit_compile/", "title": "teckit_compile(1)", "description": "teckit_compile – manual page for command line error at –version"}
+{"id": 302685, "section": "1", "name": "teckit_compile", "url": "/docs/linux/man/1-teckit_compile/", "title": "teckit_compile(1)", "description": "teckit_compile – manual page for command line error at --version"}
 {"id": 302686, "section": "1", "name": "tee", "url": "/docs/linux/man/1-tee/", "title": "tee(1)", "description": "tee – read from standard input and write to standard output and files"}
 {"id": 302687, "section": "1", "name": "tegrarcm", "url": "/docs/linux/man/1-tegrarcm/", "title": "tegrarcm(1)", "description": "tegrarcm – tegra firmware download utility"}
 {"id": 302688, "section": "1", "name": "tek2plot", "url": "/docs/linux/man/1-tek2plot/", "title": "tek2plot(1)", "description": "tek2plot – translate Tektronix files to other graphics formats"}
@@ -11691,7 +11691,7 @@
 {"id": 302749, "section": "1", "name": "tgz", "url": "/docs/linux/man/1-tgz/", "title": "tgz(1)", "description": "tgz – makes a gzip'd tar archive"}
 {"id": 302750, "section": "1", "name": "thinkjettopbm", "url": "/docs/linux/man/1-thinkjettopbm/", "title": "thinkjettopbm(1)", "description": "thinkjettopbm – convert HP ThinkJet printer commands file to PBM"}
 {"id": 302751, "section": "1", "name": "thrift", "url": "/docs/linux/man/1-thrift/", "title": "thrift(1)", "description": "thrift – program to do something"}
-{"id": 302752, "section": "1", "name": "thumbnail", "url": "/docs/linux/man/1-thumbnail/", "title": "thumbnail(1)", "description": ""}
+{"id": 302752, "section": "1", "name": "thumbnail", "url": "/docs/linux/man/1-thumbnail/", "title": "thumbnail(1)", "description": "thumbnail – create a TIFF file with thumbnail images"}
 {"id": 302753, "section": "1", "name": "thumbpdf", "url": "/docs/linux/man/1-thumbpdf/", "title": "thumbpdf(1)", "description": "thumbpdf – generate thumbnail images for a PDF file created with pdftex"}
 {"id": 302754, "section": "1", "name": "thunar-settings", "url": "/docs/linux/man/1-thunar-settings/", "title": "thunar-settings(1)", "description": "thunar-settings – display thunar(1) preferences dialog"}
 {"id": 302755, "section": "1", "name": "thunar-volman-settings", "url": "/docs/linux/man/1-thunar-volman-settings/", "title": "thunar-volman-settings(1)", "description": ""}
@@ -11702,23 +11702,23 @@
 {"id": 302761, "section": "1", "name": "tie", "url": "/docs/linux/man/1-tie/", "title": "tie(1)", "description": "tie – merge or apply WEB change files"}
 {"id": 302762, "section": "1", "name": "tiff2bw", "url": "/docs/linux/man/1-tiff2bw/", "title": "tiff2bw(1)", "description": "tiff2bw – convert a color TIFF image to greyscale"}
 {"id": 302763, "section": "1", "name": "tiff2pdf", "url": "/docs/linux/man/1-tiff2pdf/", "title": "tiff2pdf(1)", "description": "tiff2pdf – convert a TIFF image to a PDF document"}
-{"id": 302764, "section": "1", "name": "tiff2ps", "url": "/docs/linux/man/1-tiff2ps/", "title": "tiff2ps(1)", "description": "tiff2ps – convert a TIFF image to PostScript"}
+{"id": 302764, "section": "1", "name": "tiff2ps", "url": "/docs/linux/man/1-tiff2ps/", "title": "tiff2ps(1)", "description": "tiff2ps – convert TIFF image to PostScript™"}
 {"id": 302765, "section": "1", "name": "tiff2rgba", "url": "/docs/linux/man/1-tiff2rgba/", "title": "tiff2rgba(1)", "description": "tiff2rgba – convert a TIFF image to RGBA color space"}
 {"id": 302766, "section": "1", "name": "tiffcmp", "url": "/docs/linux/man/1-tiffcmp/", "title": "tiffcmp(1)", "description": "tiffcmp – compare two TIFF files"}
 {"id": 302767, "section": "1", "name": "tiffcp", "url": "/docs/linux/man/1-tiffcp/", "title": "tiffcp(1)", "description": "tiffcp – copy (and possibly convert) a TIFF file"}
-{"id": 302768, "section": "1", "name": "tiffcrop", "url": "/docs/linux/man/1-tiffcrop/", "title": "tiffcrop(1)", "description": "tiffcrop – select, copy, crop, convert, extract, and/or process one or more TIFF files."}
-{"id": 302769, "section": "1", "name": "tiffdither", "url": "/docs/linux/man/1-tiffdither/", "title": "tiffdither(1)", "description": "tiffdither – convert a greyscale image to bilevel using dithering"}
-{"id": 302770, "section": "1", "name": "tiffdump", "url": "/docs/linux/man/1-tiffdump/", "title": "tiffdump(1)", "description": ""}
+{"id": 302768, "section": "1", "name": "tiffcrop", "url": "/docs/linux/man/1-tiffcrop/", "title": "tiffcrop(1)", "description": "tiffcrop – select, copy, crop, convert, extract, and/or process one or more TIFF files"}
+{"id": 302769, "section": "1", "name": "tiffdither", "url": "/docs/linux/man/1-tiffdither/", "title": "tiffdither(1)", "description": "tiffdither – convert a greyscale TIFF image to bilevel using dithering"}
+{"id": 302770, "section": "1", "name": "tiffdump", "url": "/docs/linux/man/1-tiffdump/", "title": "tiffdump(1)", "description": "tiffdump – print verbatim information about TIFF files"}
 {"id": 302771, "section": "1", "name": "tifficc", "url": "/docs/linux/man/1-tifficc/", "title": "tifficc(1)", "description": "tifficc – little cms ICC profile applier for TIFF."}
 {"id": 302772, "section": "1", "name": "tiffinfo", "url": "/docs/linux/man/1-tiffinfo/", "title": "tiffinfo(1)", "description": "tiffinfo – print information about TIFF files"}
 {"id": 302773, "section": "1", "name": "tiffmedian", "url": "/docs/linux/man/1-tiffmedian/", "title": "tiffmedian(1)", "description": "tiffmedian – apply the median cut algorithm to data in a TIFF file"}
-{"id": 302774, "section": "1", "name": "tiffset", "url": "/docs/linux/man/1-tiffset/", "title": "tiffset(1)", "description": "tiffset – set a field in a TIFF header"}
+{"id": 302774, "section": "1", "name": "tiffset", "url": "/docs/linux/man/1-tiffset/", "title": "tiffset(1)", "description": "tiffset – set or unset a field in a TIFF header"}
 {"id": 302775, "section": "1", "name": "tiffsplit", "url": "/docs/linux/man/1-tiffsplit/", "title": "tiffsplit(1)", "description": "tiffsplit – split a multi-image TIFF into single-image TIFF files"}
 {"id": 302776, "section": "1", "name": "tifftopnm", "url": "/docs/linux/man/1-tifftopnm/", "title": "tifftopnm(1)", "description": "tifftopnm – convert a TIFF file into a PNM image"}
 {"id": 302777, "section": "1", "name": "tificc", "url": "/docs/linux/man/1-tificc/", "title": "tificc(1)", "description": "tificc – little cms ICC profile applier for TIFF."}
 {"id": 302778, "section": "1", "name": "tificc2", "url": "/docs/linux/man/1-tificc2/", "title": "tificc2(1)", "description": "tifficc – little cms ICC profile applier for TIFF."}
 {"id": 302779, "section": "1", "name": "tig", "url": "/docs/linux/man/1-tig/", "title": "tig(1)", "description": "tig – text-mode interface for Git"}
-{"id": 302780, "section": "1", "name": "tigerdeep", "url": "/docs/linux/man/1-tigerdeep/", "title": "tigerdeep(1)", "description": "md5deep – Compute and compare MD5 message digests sha1deep – Compute and compare SHA-1 message digests sha256deep – Compute and compare SHA-256 message digests sha3deep – Compute and compare SHA-3-..."}
+{"id": 302780, "section": "1", "name": "tigerdeep", "url": "/docs/linux/man/1-tigerdeep/", "title": "tigerdeep(1)", "description": "md5deep – Compute and compare MD5 message digests sha1deep – Compute and compare SHA-1 message digests sha256deep - Compute and compare SHA-256 message digests tigerdeep - Compute and compare Tiger message digests..."}
 {"id": 302781, "section": "1", "name": "tiki2po", "url": "/docs/linux/man/1-tiki2po/", "title": "tiki2po(1)", "description": "tiki2po – Convert TikiWiki's language.php files to Gettext PO localization files."}
 {"id": 302782, "section": "1", "name": "tikztosvg", "url": "/docs/linux/man/1-tikztosvg/", "title": "tikztosvg(1)", "description": "tikztosvg – Render TikZ diagrams to SVG."}
 {"id": 302783, "section": "1", "name": "tilestache-clean", "url": "/docs/linux/man/1-tilestache-clean/", "title": "tilestache-clean(1)", "description": "tilestache-clean – clean tiles from a TileStache cache"}
@@ -11746,7 +11746,7 @@
 {"id": 302805, "section": "1", "name": "tkconch", "url": "/docs/linux/man/1-tkconch/", "title": "tkconch(1)", "description": "tkconch – connect to SSH servers graphically"}
 {"id": 302806, "section": "1", "name": "tkcvs", "url": "/docs/linux/man/1-tkcvs/", "title": "tkcvs(1)", "description": "TkCVS – a Tk/Tcl Graphical Interface to CVS and Subversion"}
 {"id": 302807, "section": "1", "name": "tkiptun-ng", "url": "/docs/linux/man/1-tkiptun-ng/", "title": "tkiptun-ng(1)", "description": "tkiptun-ng – inject a few frames into a WPA TKIP network with QoS"}
-{"id": 302808, "section": "1", "name": "tkjpeg", "url": "/docs/linux/man/1-tkjpeg/", "title": "tkjpeg(1)", "description": ""}
+{"id": 302808, "section": "1", "name": "tkjpeg", "url": "/docs/linux/man/1-tkjpeg/", "title": "tkjpeg(1)", "description": "tkjpeg – simple JPEG viewer using perl/Tk"}
 {"id": 302809, "section": "1", "name": "tkmib", "url": "/docs/linux/man/1-tkmib/", "title": "tkmib(1)", "description": "tkmib – an interactive graphical MIB browser for SNMP"}
 {"id": 302810, "section": "1", "name": "tknewsbiff", "url": "/docs/linux/man/1-tknewsbiff/", "title": "tknewsbiff(1)", "description": "tknewsbiff – pop up a window when news appears"}
 {"id": 302811, "section": "1", "name": "tla-gpg-check", "url": "/docs/linux/man/1-tla-gpg-check/", "title": "tla-gpg-check(1)", "description": "tla-gpg-check – GNU Arch revision signature checker"}
@@ -11777,8 +11777,8 @@
 {"id": 302836, "section": "1", "name": "tnef", "url": "/docs/linux/man/1-tnef/", "title": "tnef(1)", "description": "tnef - decode Microsoft's Transport Neutral Encapsulation Format SYNOPSIS tnef [options] [FILE]"}
 {"id": 302837, "section": "1", "name": "tnftp", "url": "/docs/linux/man/1-tnftp/", "title": "tnftp(1)", "description": "tnftp – Internet file transfer program"}
 {"id": 302838, "section": "1", "name": "toast", "url": "/docs/linux/man/1-toast/", "title": "toast(1)", "description": "toast — GSM 06.10 lossy sound compression"}
-{"id": 302839, "section": "1", "name": "toc2cddb", "url": "/docs/linux/man/1-toc2cddb/", "title": "toc2cddb(1)", "description": "toc2cddb – translates a TOC file of"}
-{"id": 302840, "section": "1", "name": "toc2cue", "url": "/docs/linux/man/1-toc2cue/", "title": "toc2cue(1)", "description": "toc2cue – converts a TOC files of"}
+{"id": 302839, "section": "1", "name": "toc2cddb", "url": "/docs/linux/man/1-toc2cddb/", "title": "toc2cddb(1)", "description": "toc2cddb – translates a TOC file of cdrdao(1) into a cddb file and prints it to stdout"}
+{"id": 302840, "section": "1", "name": "toc2cue", "url": "/docs/linux/man/1-toc2cue/", "title": "toc2cue(1)", "description": "toc2cue – converts a TOC files of cdrdao(1) into a .cue file"}
 {"id": 302841, "section": "1", "name": "todocli", "url": "/docs/linux/man/1-todocli/", "title": "todocli(1)", "description": "todocli – Command line To Do application"}
 {"id": 302842, "section": "1", "name": "toe", "url": "/docs/linux/man/1-toe/", "title": "toe(1)", "description": "toe – table of (terminfo) entries"}
 {"id": 302843, "section": "1", "name": "tomboy", "url": "/docs/linux/man/1-tomboy/", "title": "tomboy(1)", "description": "tomboy – A simple note-taking application for Gnome"}
@@ -11877,7 +11877,7 @@
 {"id": 302936, "section": "1", "name": "transform", "url": "/docs/linux/man/1-transform/", "title": "transform(1)", "description": "transform – apply geometric transformations to the input."}
 {"id": 302937, "section": "1", "name": "transformdb", "url": "/docs/linux/man/1-transformdb/", "title": "transformdb(1)", "description": "transformdb – The Freeze database migration tool."}
 {"id": 302938, "section": "1", "name": "transicc", "url": "/docs/linux/man/1-transicc/", "title": "transicc(1)", "description": "transicc – little cms ColorSpace conversion calculator."}
-{"id": 302939, "section": "1", "name": "translate", "url": "/docs/linux/man/1-translate/", "title": "translate(1)", "description": "translate – translate a text or web page"}
+{"id": 302939, "section": "1", "name": "translate", "url": "/docs/linux/man/1-translate/", "title": "translate(1)", "description": "elvi – surfraw(1) search tools"}
 {"id": 302940, "section": "1", "name": "translit", "url": "/docs/linux/man/1-translit/", "title": "translit(1)", "description": "translit – transliterate text between various writing systems"}
 {"id": 302941, "section": "1", "name": "transmission-cli", "url": "/docs/linux/man/1-transmission-cli/", "title": "transmission-cli(1)", "description": "transmission-cli – a bittorrent client"}
 {"id": 302942, "section": "1", "name": "transmission-create", "url": "/docs/linux/man/1-transmission-create/", "title": "transmission-create(1)", "description": "transmission-create – command-line utility to create .torrent files"}

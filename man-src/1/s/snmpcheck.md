@@ -5,43 +5,39 @@ name: "snmpcheck"
 section: "1"
 letter: "s"
 url: "/docs/linux/man/1-snmpcheck/"
-description: "snmpcheck – enumerate information via SNMP protocol"
+description: "snmpcheck – check hosts SNMP access"
 ---
 
-<p> snmpcheck &#8211; enumerate information via SNMP protocol</p>
-<h2>SYNOPSIS</h2>
-<p> <code>snmpcheck</code> [<code>-OPTIONS </code>] <code>-t</code> <i>&lt;IP address&gt;</i></p>
-<h2>DESCRIPTION</h2>
-<p> Like to snmpwalk, snmpcheck permits to enumerate information via SNMP protocol. It allows enumeration (hardware, software, network) of any devices with SNMP protocol support. It could be useful for penetration testing or systems monitoring. </p>
-<p> Snmpcheck supports the following enumerations (in alfabetic order):</p>
-<dl>
-<dd> contact, description, devices, domain, hardware and storage informations, hostname, IIS statistics, IP forwarding, listening UDP ports, location, motd, mountpoints, network interfaces, network services, processes, routing information, software components, system uptime, TCP connections, total memory, uptime, user accounts, detect write access (separate action by enumeration) </dd>
+<p>snmpcheck – check hosts SNMP access</p> <h2>SYNOPSIS</h2>
+<pre><code>snmpcheck [options] [[-a] HOSTS]...</code></pre><h2>DESCRIPTION</h2>
+<p><b>snmpcheck</b> is a program that checks the SNMP status of the specified hosts</p> <h2>OPTIONS</h2> <h3>Common Options</h3>
+<dl> 
+<dt><b>-h</b></dt> 
+<dd>Display this message.</dd> 
+<dt><b>-a</b></dt> 
+<dd>check error log file AND hosts specified on command line.</dd> 
+<dt><b>-p</b></dt> 
+<dd>Don't try and ping-echo the host first</dd> 
+<dt><b>-f</b></dt> 
+<dd>Only check for things I can fix</dd> 
+<dt><i>HOSTS</i></dt> 
+<dd>check these hosts for problems.</dd>
+</dl> <h3>X Options:</h3>
+<dl> 
+<dt><b>-x</b></dt> 
+<dd>forces ascii base if $DISPLAY set (instead of tk).</dd> 
+<dt><b>-H</b></dt> 
+<dd>start in hidden mode. (hides user interface)</dd> 
+<dt><b>-V</b><i> NUM</i></dt> 
+<dd>sets the initial verbosity level of the command log (def: 1)</dd> 
+<dt><b>-L</b></dt> 
+<dd>Show the log window at startup</dd> 
+<dt><b>-d</b></dt> 
+<dd>Don't start by checking anything. Just bring up the interface.</dd>
+</dl> <h3>Ascii Options:</h3>
+<dl> 
+<dt><b>-n</b></dt> 
+<dd>Don't ever try and fix the problems found. Just list.</dd> 
+<dt><b>-y</b></dt> 
+<dd>Always fix problems found.</dd>
 </dl>
-<p> Tested on GNU/Linux, *BSD and Windows (Cygwin and ActivePerl) systems. </p>
-<p> Distributed under GPL license and based on &quot;Athena-2k&quot; script by jshaw. </p>
-<h2>OPTIONS</h2>
-<p> <code>-t </code><i>&lt;host&gt;</i> target host</p>
-<dl>
-<dt><code>-p </code><i>&lt;port&gt;</i></dt>
-<dd> SNMP port; default port is 161</dd>
-<dt><code>-c </code><i>&lt;community_string&gt;</i></dt>
-<dd> SNMP community; default is public</dd>
-<dt><code>-v </code><i>&lt;version&gt;</i></dt>
-<dd> SNMP version (1,2); default is 1</dd>
-<dt><code>-r </code><i>&lt;retries&gt;</i></dt>
-<dd> request retries; default is 0</dd>
-<dt><code>-T </code><i>&lt;timeout&gt;</i></dt>
-<dd> force timeout in seconds; default is 20. Max is 60</dd>
-<dt><code>-w</code></dt>
-<dd> detect write access (separate action by enumeration)</dd>
-<dt><code>-d</code></dt>
-<dd> disable &#8216;TCP connections&#8217; enumeration! &quot;TCP connections enumeration&quot; can be very long. Use -d flag to disable it.</dd>
-<dt><code>-D</code></dt>
-<dd> enable debug</dd>
-<dt><code>-h</code></dt>
-<dd> show help menu </dd>
-</dl>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-snmpwalk/">snmpwalk</a></code>(1), <code><a href="/docs/linux/man/1-snmpget/">snmpget</a></code>(1), <code>onesixtyone</code>(1) </p>
-<h2>AUTHOR</h2>
-<p> Copyright (c) 2005-2011 by Matteo Cantoni &lt;matteo.cantoni [at] nothink.org&gt; </p>

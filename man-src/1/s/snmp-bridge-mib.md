@@ -8,65 +8,30 @@ url: "/docs/linux/man/1-snmp-bridge-mib/"
 description: "snmp-bridge-mib – provide Linux bridge information via SNMP"
 ---
 
-<p> snmp-bridge-mib &#8211; provide Linux bridge information via SNMP </p>
-<h2>SYNOPSIS</h2>
-<dl>
-<dt> <code>snmp-bridge-mib</code> {bridge}</dt></dl>
-<h2>ARGUMENTS</h2>
-<dd>The following arguments are required: </dd>
-<p> <code>bridge</code></p>
-<dl>
-<dd> The name of the Linux bridge for which you want to provide information via SNMP, e.g. br0.</dd></dl>
-<h2>DESCRIPTION</h2>
-<p> The snmp-bridge-mib is an extension to net-snmp. It collects information about a bridge in a Linux system and exports them for query from other (remote) systems for management purposes.</p>
-<h2>CONFIGURATION:</h2>
-<p> The preferred method of snmp-bridge-mib to attach to net-snmp is agentx. For this to work, you will have to add the following line to /etc/snmp/snmpd.conf, </p>
-<dl>
-<dd>
-<pre>
-    master agentx
-</pre>
-</dd></dl>
-<p> restart snmpd and start snmp-bridge-mib. snmp-bridge-mib will then connect to the running snmpd daemon. </p>
-<p> Another way of attaching snmp-bridge-mib to is to run it as an embedded perl module. You have to add </p>
-<dl>
-<dd>
-<pre>
-    perl do &quot;path to location of snmp-bridge-mib&quot;
-</pre>
-</dd></dl>
-<p> and restart snmpd.</p>
-<h2>EXAMPLE:</h2>
-<p> Follow the instructions in this manpage and type </p>
-<dl>
-<dd>
-<pre>
-    perl /usr/bin/snmp-bridge-mib br0
-</pre>
-</dd></dl>
-<p> You&#8217;ll get the following output: </p>
-<dl>
-<dd>
-<pre>
-     registering at .1.3.6.1.2.1.17
+<p>snmp-bridge-mib – provide Linux bridge information via SNMP</p> <h2>SYNOPSIS</h2>
+<pre><code>snmp-bridge-mib {bridge}</code></pre><h2>ARGUMENTS</h2>
+<p>The following arguments are required:</p>
+<p><b>bridge</b></p>
+<p>The name of the Linux bridge for which you want to provide information via SNMP, e.g. br0.</p> <h2>DESCRIPTION</h2>
+<p>The snmp-bridge-mib is an extension to net-snmp. It collects information about a bridge in a Linux system and exports them for query from other (remote) systems for management purposes.</p> <h2>CONFIGURATION:</h2>
+<p>The preferred method of snmp-bridge-mib to attach to net-snmp is agentx. For this to work, you will have to add the following line to /etc/snmp/snmpd.conf,</p>
+ <pre>    master agentx
+    </pre> <p>restart snmpd and start snmp-bridge-mib. snmp-bridge-mib will then connect to the running snmpd daemon.</p>
+<p>Another way of attaching snmp-bridge-mib to is to run it as an embedded perl module. You have to add</p>
+ <pre>    perl do &quot;path to location of snmp-bridge-mib&quot;
+    </pre> <p>and restart snmpd.</p> <h2>EXAMPLE:</h2>
+<p>Follow the instructions in this manpage and type</p>
+ <pre>    perl /usr/bin/snmp-bridge-mib br0
+    </pre> <p>You´ll get the following output:</p>
+ <pre>     registering at .1.3.6.1.2.1.17
      running as a subagent.
      dot1qbridge agent started.
      NET-SNMP version 5.4.2.1 AgentX subagent connected
-</pre>
-</dd></dl>
-<p> Now it&#8217;s time for a first test: </p>
-<dl>
-<dd>
-<pre>
-    $ export MIBS=+BRIDGE-MIB
+     </pre> <p>Now it´s time for a first test:</p>
+ <pre>    $ export MIBS=+BRIDGE-MIB
     $ snmpwalk localhost .1.3.6.1.2.1.17
-</pre>
-</dd></dl>
-<p> The output produced should look like </p>
-<dl>
-<dd>
-<pre>
-    BRIDGE-MIB::dot1dStpBridgeHelloTime = INTEGER: 199 centi-seconds
+    </pre> <p>The output produced should look like</p>
+ <pre>    BRIDGE-MIB::dot1dStpBridgeHelloTime = INTEGER: 199 centi-seconds
     BRIDGE-MIB::dot1dStpBridgeForwardDelay = INTEGER: 1499 centi-seconds
     BRIDGE-MIB::dot1dStpPort.1 = INTEGER: 1
     BRIDGE-MIB::dot1dStpPort.3 = INTEGER: 3
@@ -90,12 +55,12 @@ description: "snmp-bridge-mib – provide Linux bridge information via SNMP"
     BRIDGE-MIB::dot1dStpPortPathCost32.3 = INTEGER: 4
     BRIDGE-MIB::dot1dTpLearnedEntryDiscards = Counter32: 0
     BRIDGE-MIB::dot1dTpAgingTime = INTEGER: 300 seconds
-    BRIDGE-MIB::dot1dTpFdbAddress.'...8,x' = STRING: 0:10:18:38:2c:78
-    BRIDGE-MIB::dot1dTpFdbAddress.'.!^/B|' = STRING: 0:21:5e:2f:42:7c
-    BRIDGE-MIB::dot1dTpFdbPort.'...8,x' = INTEGER: 1
-    BRIDGE-MIB::dot1dTpFdbPort.'.!^/B|' = INTEGER: 3
-    BRIDGE-MIB::dot1dTpFdbStatus.'...8,x' = INTEGER: learned(3)
-    BRIDGE-MIB::dot1dTpFdbStatus.'.!^/B|' = INTEGER: learned(3)
+    BRIDGE-MIB::dot1dTpFdbAddress.´...8,x´ = STRING: 0:10:18:38:2c:78
+    BRIDGE-MIB::dot1dTpFdbAddress.´.!^/B|´ = STRING: 0:21:5e:2f:42:7c
+    BRIDGE-MIB::dot1dTpFdbPort.´...8,x´ = INTEGER: 1
+    BRIDGE-MIB::dot1dTpFdbPort.´.!^/B|´ = INTEGER: 3
+    BRIDGE-MIB::dot1dTpFdbStatus.´...8,x´ = INTEGER: learned(3)
+    BRIDGE-MIB::dot1dTpFdbStatus.´.!^/B|´ = INTEGER: learned(3)
     BRIDGE-MIB::dot1dTpPort.1 = INTEGER: 1
     BRIDGE-MIB::dot1dTpPort.3 = INTEGER: 3
     BRIDGE-MIB::dot1dTpPortMaxInfo.1 = INTEGER: 1500 bytes
@@ -106,21 +71,15 @@ description: "snmp-bridge-mib – provide Linux bridge information via SNMP"
     BRIDGE-MIB::dot1dTpPortOutFrames.3 = Counter32: 10988 frames
     BRIDGE-MIB::dot1dTpPortInDiscards.1 = Counter32: 0 frames
     BRIDGE-MIB::dot1dTpPortInDiscards.3 = Counter32: 0 frames
-</pre>
-</dd></dl>
-<h2>BUGS</h2>
-<dl>
-<dd> 1. snmp-bridge-mib currently only supports one bridge which has to be specified on the commandline.</dd></dl>
-<dl>
-<dd> 2. Not all elements of RFC 4188 because they are either not available in sysfs or difficult to extract from the existing data.</dd></dl>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/5-snmpd-conf/">snmpd.conf</a></code>(5), <code>Net::SNMP</code>(3)</p>
-<h2>AUTHOR</h2>
-<p> <code>Jens Osterkamp</code> &lt;jens [at] linux.vnet.ibm.com&gt;</p>
-<dl>
-<dd> Developer</dd></dl>
-<h2>COPYRIGHT</h2>
-<p> Copyright &#169; 2009, 2010 IBM Corp., All Rights Reserved </p>
-<p> Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the &quot;Software&quot;), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions: </p>
-<p> The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software. </p>
-<p> THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE. </p>
+    </pre> <h2>BUGS</h2>
+<p>1.snmp-bridge-mib currently only supports one bridge which has to be specified on the commandline.</p>
+
+<p>2.Not all elements of RFC 4188 because they are either not available in sysfs or difficult to extract from the existing data.</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/5-snmpd-conf/">snmpd.conf</a></b>(5), <b>Net::SNMP</b>(3)</p> <h2>AUTHOR</h2>
+<p><b>Jens Osterkamp</b> &lt;jens@linux.vnet.ibm.com&gt;</p>
+<p>Developer</p> <h2>COPYRIGHT</h2>
+<p>Copyright © 2009, 2010 IBM Corp., All Rights Reserved <br/>
+</p>
+<p>Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the &quot;Software&quot;), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:</p>
+<p>The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.</p>
+<p>THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.</p>

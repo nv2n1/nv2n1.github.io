@@ -5,33 +5,29 @@ name: "supybot-test"
 section: "1"
 letter: "s"
 url: "/docs/linux/man/1-supybot-test/"
-description: "supybot-test – Runs the test suite for a Supybot plugin"
+description: "limnoria-test – Runs the test suite for a Limnoria plugin"
 ---
 
-<p> supybot-test &#8211; Runs the test suite for a Supybot plugin</p>
-<h2>SYNOPSIS</h2>
-<p> <code>supybot-test</code> [<i>options</i>]<i> plugins</i></p>
-<h2>DESCRIPTION</h2>
-<p> <code>supybot-test</code> Runs the test suite for a Supybot plugin</p>
-<h2>OPTIONS</h2>
-<dl>
-<dt><code>--version</code></dt>
-<dd> Show version of program.</dd>
-<dt><code>-h</code>, <code>--help</code></dt>
-<dd> Show summary of options.</dd>
-<dt><code>-c</code>, <code>--clean</code></dt>
-<dd> Cleans the various data/conf/logs directories before running tests.</dd>
-<dt><code>-t</code> TIMEOUT, --timeout=TIMEOUT</dt>
-<dd> Specifies the timeout for tests to return responses.</dd>
-<dt><code>-v</code>, <code>--verbose</code></dt>
-<dd> Sets the verbose flag, logging extra information about each test that runs.</dd>
-<dt><code>--no-network</code></dt>
-<dd> Prevents the network-based tests from being run.</dd>
-<dt><code>--trace</code></dt>
-<dd> Traces all calls made. Unless you&#8217;re really in a pinch, you probably shouldn&#8217;t do this; it results in copious amounts of output.</dd>
-<dt>, --plugins-dir=PLUGINSDIR</dt>
-<dd> Looks in the given directory for plugins and loads the tests for all of them.</dd></dl>
-<h2>SEE ALSO</h2>
-<p> <i><a href="/docs/linux/man/1-python/">python</a></i>(1), <i><a href="/docs/linux/man/1-supybot/">supybot</a></i>(1), <i><a href="/docs/linux/man/1-supybot-botchk/">supybot-botchk</a></i>(1), <i><a href="/docs/linux/man/1-supybot-wizard/">supybot-wizard</a></i>(1), <i><a href="/docs/linux/man/1-supybot-adduser/">supybot-adduser</a></i>(1), <i><a href="/docs/linux/man/1-supybot-plugin-doc/">supybot-plugin-doc</a></i>(1), <i><a href="/docs/linux/man/1-supybot-plugin-create/">supybot-plugin-create</a></i>(1)</p>
-<h2>AUTHOR</h2>
-<p> This manual page was originally written by James McCoy &lt;vega dot james at gmail dot com&gt;. Permission is granted to copy, distribute and/or modify this document under the terms of the Supybot license, a BSD-style license. </p>
+<p>limnoria-test – Runs the test suite for a Limnoria plugin</p> <h2>SYNOPSIS</h2>
+<pre><code>limnoria-test [options] plugins</code></pre><h2>DESCRIPTION</h2>
+<p><b>limnoria-test</b> Runs the test suite for a Limnoria plugin</p> <h2>OPTIONS</h2>
+<dl> 
+<dt><b>--version</b></dt> 
+<dd>Show version of program.</dd> 
+<dt><b>-h</b>, <b>--help</b></dt> 
+<dd>Show summary of options.</dd> 
+<dt><b>-c</b>, <b>--clean</b></dt> 
+<dd>Cleans the various data/conf/logs directories before running tests.</dd> 
+<dt><b>-t</b> TIMEOUT<b>, --timeout=</b>TIMEOUT</dt> 
+<dd>Specifies the timeout for tests to return responses.</dd> 
+<dt><b>-v</b>, <b>--verbose</b></dt> 
+<dd>Sets the verbose flag, logging extra information about each test that runs.</dd> 
+<dt><b>--no-network</b></dt> 
+<dd>Prevents the network-based tests from being run.</dd> 
+<dt><b>--trace</b></dt> 
+<dd>Traces all calls made. Unless you're really in a pinch, you probably shouldn't do this; it results in copious amounts of output.</dd> 
+<dt><b>, --plugins-dir=</b>PLUGINSDIR</dt> 
+<dd>Looks in the given directory for plugins and loads the tests for all of them.</dd>
+</dl> <h2>SEE ALSO</h2>
+<p><i><a href="/docs/linux/man/1-python/">python</a></i>(1), <i>limnoria</i>(1), <i>limnoria-botchk</i>(1), <i>limnoria-wizard</i>(1), <i>limnoria-adduser</i>(1), <i>limnoria-plugin-doc</i>(1), <i>limnoria-plugin-create</i>(1)</p> <h2>AUTHOR</h2>
+<p>This manual page was originally written by James McCoy &lt;vega dot james at gmail dot com&gt;. Permission is granted to copy, distribute and/or modify this document under the terms of the Limnoria license, a BSD-style license.</p>

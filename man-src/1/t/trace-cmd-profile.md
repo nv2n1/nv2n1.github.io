@@ -8,104 +8,36 @@ url: "/docs/linux/man/1-trace-cmd-profile/"
 description: "trace-cmd-profile – profile tasks running live"
 ---
 
-<p> trace-cmd-profile &#8211; profile tasks running live </p>
-<h2>SYNOPSIS</h2>
-<p> <code>trace-cmd profile [</code><i>OPTIONS</i><code>]</code> [<i>command</i>]</p>
-<h2>DESCRIPTION</h2>
-<p> The <a href="/docs/linux/man/1-trace-cmd/">trace-cmd</a>(1) profile will start tracing just like <a href="/docs/linux/man/1-trace-cmd-record/">trace-cmd-record</a>(1), with the <code>--profile</code> option, except that it does not write to a file, but instead, it will read the events as they happen and will update the accounting of the events. When the trace is finished, it will report the results just like <a href="/docs/linux/man/1-trace-cmd-report/">trace-cmd-report</a>(1) would do with its <code>--profile</code> option. In other words, the profile command does the work of trace-cmd record --profile, and trace-cmd report --profile without having to record the data to disk, in between. </p>
-<p> The advantage of using the profile command is that the profiling can be done over a long period of time where recording all events would take up too much disk space. </p>
-<p> This will enable several events as well as the function graph tracer with a depth of one (if the kernel supports it). This is to show where tasks enter and exit the kernel and how long they were in the kernel. </p>
-<p> To disable calling function graph, use the <code>-p</code> option to enable another tracer. To not enable any tracer, use <code>-p nop</code>. </p>
-<p> All timings are currently in nanoseconds.</p>
-<h2>OPTIONS</h2>
-<p> These are the same as <a href="/docs/linux/man/1-trace-cmd-record/">trace-cmd-record</a>(1) with the <code>--profile</code> option. </p>
-<p> <code>-p</code> <i>tracer</i></p>
-<dl>
-<dd> Set a tracer plugin to run instead of function graph tracing set to depth of 1. To not run any tracer, use <code>-p nop</code>.</dd></dl>
-<p> <code>-S</code></p>
-<dl>
-<dd> Only enable the tracer or events speficied on the command line. With this option, the function_graph tracer is not enabled, nor are any events (like sched_switch), unless they are specifically specified on the command line (i.e. -p function -e sched_switch -e sched_wakeup)</dd></dl>
-<p> <code>-G</code></p>
-<dl>
-<dd> Set interrupt (soft and hard) events as global (associated to CPU instead of tasks).</dd></dl>
-<p> <code>-o</code> <i>file</i></p>
-<dl>
-<dd> Write the output of the profile to <i>file</i>. This supersedes <code>--stderr</code></dd></dl>
-<p> <code>-H</code> <i>event-hooks</i></p>
-<dl>
-<dd> Add custom event matching to connect any two events together. Format is: [&lt;start_system&gt;:]&lt;start_event&gt;,&lt;start_match&gt;[,&lt;start_pid&gt;]/ [&lt;end_system&gt;:]&lt;end_event&gt;,&lt;end_match&gt;[,&lt;flags&gt;] </dd>
-<dl>
-<dd>
-<pre>
-The start_system:start_event (start_system is optional), is the event that
-starts the timing.
-</pre>
-</dd></dl>
-<dl>
-<dd>
-<pre>
-start_match is the field in the start event that is to match with the
-end_match in the end event.
-</pre>
-</dd></dl>
-<dl>
-<dd>
-<pre>
-start_pid is optional, as matches are attached to the tasks that run
+<p>trace-cmd-profile – profile tasks running live</p> <h2>SYNOPSIS</h2>
+<pre><code>trace-cmd profile [OPTIONS] [command]</code></pre><h2>DESCRIPTION</h2>
+<p>The <a href="/docs/linux/man/1-trace-cmd/">trace-cmd</a>(1) profile will start tracing just like <a href="/docs/linux/man/1-trace-cmd-record/">trace-cmd-record</a>(1), with the <b>--profile</b> option, except that it does not write to a file, but instead, it will read the events as they happen and will update the accounting of the events. When the trace is finished, it will report the results just like <a href="/docs/linux/man/1-trace-cmd-report/">trace-cmd-report</a>(1) would do with its <b>--profile</b> option. In other words, the profile command does the work of trace-cmd record --profile, and trace-cmd report --profile without having to record the data to disk, in between.</p>
+<p>The advantage of using the profile command is that the profiling can be done over a long period of time where recording all events would take up too much disk space.</p>
+<p>This will enable several events as well as the function graph tracer with a depth of one (if the kernel supports it). This is to show where tasks enter and exit the kernel and how long they were in the kernel.</p>
+<p>To disable calling function graph, use the <b>-p</b> option to enable another tracer. To not enable any tracer, use <b>-p nop</b>.</p>
+<p>All timings are currently in nanoseconds.</p> <h2>OPTIONS</h2>
+<p>These are the same as <a href="/docs/linux/man/1-trace-cmd-record/">trace-cmd-record</a>(1) with the <b>--profile</b> option.</p>
+<p><b>-p</b> <i>tracer</i></p>
+<p>Set a tracer plugin to run instead of function graph tracing set to depth of 1. To not run any tracer, use <b>-p nop</b>.</p>
+<p><b>-S</b></p>
+<p>Only enable the tracer or events speficied on the command line. With this option, the function_graph tracer is not enabled, nor are any events (like sched_switch), unless they are specifically specified on the command line (i.e. -p function -e sched_switch -e sched_wakeup)</p>
+<p><b>-G</b></p>
+<p>Set interrupt (soft and hard) events as global (associated to CPU instead of tasks).</p>
+<p><b>-o</b> <i>file</i></p>
+<p>Write the output of the profile to <i>file</i>. This supersedes <b>--stderr</b></p>
+<p><b>-H</b> <i>event-hooks</i></p>
+<p>Add custom event matching to connect any two events together. Format is: [&lt;start_system&gt;:]&lt;start_event&gt;,&lt;start_match&gt;[,&lt;start_pid&gt;]/ [&lt;end_system&gt;:]&lt;end_event&gt;,&lt;end_match&gt;[,&lt;flags&gt;]</p> <pre>The start_system:start_event (start_system is optional), is the event that
+starts the timing.</pre>  <pre>start_match is the field in the start event that is to match with the
+end_match in the end event.</pre>  <pre>start_pid is optional, as matches are attached to the tasks that run
 the events, if another field should be used to find that task, then
-it is specified with start_pid.
-</pre>
-</dd></dl>
-<dl>
-<dd>
-<pre>
-end_system:end_event is the event that ends the timing (end_system is
-optional).
-</pre>
-</dd></dl>
-<dl>
-<dd>
-<pre>
-end_match is the field in end_match that wil match the start event field
-start_match.
-</pre>
-</dd></dl>
-<dl>
-<dd>
-<pre>
-flags are optional and can be the following (case insensitive):
-</pre>
-</dd></dl>
-<dl>
-<dd>
-<pre>
-p : The two events are pinned to the same CPU (start and end happen
-    on the same CPU always).
-</pre>
-</dd></dl>
-<dl>
-<dd>
-<pre>
-s : The event should have a stack traced with it (enable stack tracing
-    for the start event).
-</pre>
-</dd></dl>
-<dl>
-<dd>
-<pre>
-g : The event is global (not associated to a task). start_pid is
-    not applicable with this flag.
-</pre>
-</dd></dl>
-</dl>
-<p> <code>--stderr</code></p>
-<dl>
-<dd> Redirect the output to stderr. The output of the command being executed is not changed. This allows watching the command execute and saving the output of the profile to another file.</dd></dl>
-<h2>EXAMPLES</h2>
-<dl>
-<dd>
-<pre>
- ---
+it is specified with start_pid.</pre>  <pre>end_system:end_event is the event that ends the timing (end_system is
+optional).</pre>  <pre>end_match is the field in end_match that wil match the start event field
+start_match.</pre>  <pre>flags are optional and can be the following (case insensitive):</pre>  <pre>p : The two events are pinned to the same CPU (start and end happen
+    on the same CPU always).</pre>  <pre>s : The event should have a stack traced with it (enable stack tracing
+    for the start event).</pre>  <pre>g : The event is global (not associated to a task). start_pid is
+    not applicable with this flag.</pre> <p><b>--stderr</b></p>
+<p>Redirect the output to stderr. The output of the command being executed is not changed. This allows watching the command execute and saving the output of the profile to another file.</p>
+<p><b>--verbose</b>[=<i>level</i>]</p>
+<p>Set the log level. Supported log levels are &quot;none&quot;, &quot;critical&quot;, &quot;error&quot;, &quot;warning&quot;, &quot;info&quot;, &quot;debug&quot;, &quot;all&quot; or their identifiers &quot;0&quot;, &quot;1&quot;, &quot;2&quot;, &quot;3&quot;, &quot;4&quot;, &quot;5&quot;, &quot;6&quot;. Setting the log level to specific value enables all logs from that and all previous levels. The level will default to &quot;info&quot; if one is not specified.</p> <pre>Example: enable all critical, error and warning logs</pre>  <pre>trace-cmd profile --verbose=warning</pre> <h2>EXAMPLES</h2> <pre> ---
 # trace-cmd profile -F sleep 1
  [..]
 task: sleep-1121
@@ -139,13 +71,7 @@ task: sleep-1121
                      do_execve (0xffffffff811dea8c)
                      SyS_execve (0xffffffff811ded1e)
                      return_to_handler (0xffffffff816c8458)
-                     stub_execve (0xffffffff816c6929)
-</pre>
-</dd></dl>
-<dl>
-<dd>
-<pre>
-Event: sched_switch:S (1) Total: 1000513242 Avg: 1000513242 Max: 1000513242 Min:1000513242
+                     stub_execve (0xffffffff816c6929)</pre>  <pre>Event: sched_switch:S (1) Total: 1000513242 Avg: 1000513242 Max: 1000513242 Min:1000513242
         |
         + ftrace_raw_event_sched_switch (0xffffffff8109f310)
             100% (1) time:1000513242 max:1000513242 min:0 avg:1000513242
@@ -155,13 +81,7 @@ Event: sched_switch:S (1) Total: 1000513242 Avg: 1000513242 Max: 1000513242 Min:
              hrtimer_nanosleep (0xffffffff810dcd86)
              SyS_nanosleep (0xffffffff810dcea6)
              return_to_handler (0xffffffff816c8458)
-             tracesys_phase2 (0xffffffff816c65b0)
-</pre>
-</dd></dl>
-<dl>
-<dd>
-<pre>
-Event: sched_wakeup:1121 (1) Total: 43405 Avg: 43405 Max: 43405 Min:43405
+             tracesys_phase2 (0xffffffff816c65b0)</pre>  <pre>Event: sched_wakeup:1121 (1) Total: 43405 Avg: 43405 Max: 43405 Min:43405
         |
         + ftrace_raw_event_sched_wakeup_template (0xffffffff8109d960)
             100% (1) time:43405 max:43405 min:0 avg:43405
@@ -183,13 +103,7 @@ Event: sched_wakeup:1121 (1) Total: 43405 Avg: 43405 Max: 43405 Min:43405
              tracing_buffers_splice_read (0xffffffff811350b0)
              do_splice_to (0xffffffff8120476f)
              SyS_splice (0xffffffff81206c1f)
-             tracesys_phase2 (0xffffffff816c65b0)
-</pre>
-</dd></dl>
-<dl>
-<dd>
-<pre>
-Event: func: sys_nanosleep() (1) Total: 1000598016 Avg: 1000598016 Max: 1000598016 Min:1000598016
+             tracesys_phase2 (0xffffffff816c65b0)</pre>  <pre>Event: func: sys_nanosleep() (1) Total: 1000598016 Avg: 1000598016 Max: 1000598016 Min:1000598016
 Event: func: sys_munmap() (1) Total: 14300 Avg: 14300 Max: 14300 Min:14300
 Event: func: sys_arch_prctl() (1) Total: 571 Avg: 571 Max: 571 Min:571
 Event: func: sys_mprotect() (4) Total: 14382 Avg: 3595 Max: 7196 Min:2190
@@ -218,13 +132,7 @@ Event: func: sys_execve() (5) Total: 1625251 Avg: 325050 Max: 1605698 Min:3570
              SyS_execve (0xffffffff811ded1e)
              return_to_handler (0xffffffff816c8458)
              stub_execve (0xffffffff816c6929)
-             stub_execve (0xffffffff816c6929)
-</pre>
-</dd></dl>
-<dl>
-<dd>
-<pre>
-Event: func: syscall_trace_enter_phase2() (38) Total: 21544 Avg: 566 Max: 1066 Min:329
+             stub_execve (0xffffffff816c6929)</pre>  <pre>Event: func: syscall_trace_enter_phase2() (38) Total: 21544 Avg: 566 Max: 1066 Min:329
 Event: func: syscall_trace_enter_phase1() (38) Total: 9202 Avg: 242 Max: 376 Min:150
 Event: func: __do_page_fault() (53) Total: 257672 Avg: 4861 Max: 27745 Min:458
         |
@@ -244,13 +152,7 @@ Event: func: __do_page_fault() (53) Total: 257672 Avg: 4861 Max: 27745 Min:458
              trace_irq_work_interrupt (0xffffffff816c7aaa)
              return_to_handler (0xffffffff816c8458)
              trace_do_page_fault (0xffffffff810478b2)
-             trace_page_fault (0xffffffff816c7dd2)
-</pre>
-</dd></dl>
-<dl>
-<dd>
-<pre>
-Event: func: syscall_trace_leave() (38) Total: 26145 Avg: 688 Max: 1264 Min:381
+             trace_page_fault (0xffffffff816c7dd2)</pre>  <pre>Event: func: syscall_trace_leave() (38) Total: 26145 Avg: 688 Max: 1264 Min:381
 Event: func: __sb_end_write() (1) Total: 373 Avg: 373 Max: 373 Min:373
 Event: func: fsnotify() (1) Total: 598 Avg: 598 Max: 598 Min:598
 Event: func: __fsnotify_parent() (1) Total: 286 Avg: 286 Max: 286 Min:286
@@ -285,13 +187,7 @@ Event: func: smp_trace_irq_work_interrupt() (6) Total: 236459 Avg: 39409 Max: 10
                    rb_simple_write (0xffffffff81133142)
                    vfs_write (0xffffffff811d7727)
                    SyS_write (0xffffffff811d7acf)
-                   tracesys_phase2 (0xffffffff816c65b0)
-</pre>
-</dd></dl>
-<dl>
-<dd>
-<pre>
-Event: sys_enter:35 (1) Total: 1000599765 Avg: 1000599765 Max: 1000599765 Min:1000599765
+                   tracesys_phase2 (0xffffffff816c65b0)</pre>  <pre>Event: sys_enter:35 (1) Total: 1000599765 Avg: 1000599765 Max: 1000599765 Min:1000599765
 Event: sys_enter:11 (1) Total: 55025 Avg: 55025 Max: 55025 Min:55025
 Event: sys_enter:158 (1) Total: 1584 Avg: 1584 Max: 1584 Min:1584
 Event: sys_enter:10 (4) Total: 18359 Avg: 4589 Max: 8764 Min:2933
@@ -394,13 +290,7 @@ Event: softirq_raise:SCHED (2) Total: 241249 Avg: 120624 Max: 239076 Min:2173
              do_execveat_common.isra.31 (0xffffffff811de8bd)
              do_execve (0xffffffff811dea8c)
              SyS_execve (0xffffffff811ded1e)
-             return_to_handler (0xffffffff816c8458)
-</pre>
-</dd></dl>
-<dl>
-<dd>
-<pre>
-Event: softirq_raise:HI (3) Total: 72472 Avg: 24157 Max: 64186 Min:3430
+             return_to_handler (0xffffffff816c8458)</pre>  <pre>Event: softirq_raise:HI (3) Total: 72472 Avg: 24157 Max: 64186 Min:3430
 Event: softirq_entry:RCU (2) Total: 3191 Avg: 1595 Max: 1788 Min:1403
         |
         + ftrace_raw_event_sched_wakeup_template (0xffffffff8109d960)
@@ -427,13 +317,7 @@ Event: softirq_entry:RCU (2) Total: 3191 Avg: 1595 Max: 1788 Min:1403
              do_execve (0xffffffff811dea8c)
              SyS_execve (0xffffffff811ded1e)
              return_to_handler (0xffffffff816c8458)
-             stub_execve (0xffffffff816c6929)
-</pre>
-</dd></dl>
-<dl>
-<dd>
-<pre>
- Event: softirq_entry:SCHED (2) Total: 2289 Avg: 1144 Max: 1350 Min:939
+             stub_execve (0xffffffff816c6929)</pre>  <pre> Event: softirq_entry:SCHED (2) Total: 2289 Avg: 1144 Max: 1350 Min:939
  Event: softirq_entry:HI (3) Total: 180146 Avg: 60048 Max: 178969 Min:499
          |
          + ftrace_raw_event_sched_wakeup_template (0xffffffff8109d960)
@@ -468,25 +352,13 @@ Event: softirq_entry:RCU (2) Total: 3191 Avg: 1595 Max: 1788 Min:1403
               do_execve (0xffffffff811dea8c)
               SyS_execve (0xffffffff811ded1e)
               return_to_handler (0xffffffff816c8458)
----
-</pre>
-</dd></dl>
-<p> The above uses <code>-F</code> to follow the sleep task. It filters only on events that pertain to sleep. Note, in order to follow forks, you need to also include the <code>-c</code> flag. </p>
-<p> Other tasks will appear in the profile as well if events reference more than one task (like sched_switch and sched_wakeup do. The &quot;prev_pid&quot; and &quot;next_pid&quot; of sched_switch, and the &quot;common_pid&quot; and &quot;pid&quot; of sched_wakeup). </p>
-<p> Stack traces are attached to events that are related to them. </p>
-<p> Taking a look at the above output: </p>
-<dl>
-<dd>
-<pre>
-Event: sched_switch:R (2) Total: 234559 Avg: 117279 Max: 129886 Min:104673
-</pre>
-</dd></dl>
-<p> This shows that task was preempted (it&#8217;s in the running <i>R</i> state). It was preempted twice <i>(2)</i> for a total of 234,559 nanoseconds, with a average preempt time of 117,279 ns, and maximum of 128,886 ns and minimum of 104,673 ns. </p>
-<p> The tree shows where it was preempted: </p>
-<dl>
-<dd>
-<pre>
-|
+---</pre> <p>The above uses <b>-F</b> to follow the sleep task. It filters only on events that pertain to sleep. Note, in order to follow forks, you need to also include the <b>-c</b> flag.</p>
+<p>Other tasks will appear in the profile as well if events reference more than one task (like sched_switch and sched_wakeup do. The &quot;prev_pid&quot; and &quot;next_pid&quot; of sched_switch, and the &quot;common_pid&quot; and &quot;pid&quot; of sched_wakeup).</p>
+<p>Stack traces are attached to events that are related to them.</p>
+<p>Taking a look at the above output:</p>
+ <pre>Event: sched_switch:R (2) Total: 234559 Avg: 117279 Max: 129886 Min:104673</pre> <p>This shows that task was preempted (it’s in the running <i>R</i> state). It was preempted twice <i>(2)</i> for a total of 234,559 nanoseconds, with a average preempt time of 117,279 ns, and maximum of 128,886 ns and minimum of 104,673 ns.</p>
+<p>The tree shows where it was preempted:</p>
+ <pre>|
 + ftrace_raw_event_sched_switch (0xffffffff8109f310)
     100% (2) time:234559 max:129886 min:104673 avg:117279
      __schedule (0xffffffff816c1e81)
@@ -515,21 +387,9 @@ Event: sched_switch:R (2) Total: 234559 Avg: 117279 Max: 129886 Min:104673
            do_execve (0xffffffff811dea8c)
            SyS_execve (0xffffffff811ded1e)
            return_to_handler (0xffffffff816c8458)
-           stub_execve (0xffffffff816c6929)
-</pre>
-</dd></dl>
-<dl>
-<dd>
-<pre>
-Event: sched_switch:S (1) Total: 1000513242 Avg: 1000513242 Max: 1000513242 Min:10005132
-</pre>
-</dd></dl>
-<p> This shows that the task was scheduled out in the INTERRUPTIBLE state once for a total of 1,000,513,242 ns (~1s), which makes sense as the task was a &quot;sleep 1&quot;. </p>
-<p> After the schedule events, the function events are shown. By default the profiler will use the function graph tracer if the depth setting is supported by the kernel. It will set the depth to one which will only trace the first function that enters the kernel. It will also record the amount of time it was in the kernel. </p>
-<dl>
-<dd>
-<pre>
-Event: func: sys_nanosleep() (1) Total: 1000598016 Avg: 1000598016 Max: 1000598016 Min:1000598016
+           stub_execve (0xffffffff816c6929)</pre>  <pre>Event: sched_switch:S (1) Total: 1000513242 Avg: 1000513242 Max: 1000513242 Min:10005132</pre> <p>This shows that the task was scheduled out in the INTERRUPTIBLE state once for a total of 1,000,513,242 ns (~1s), which makes sense as the task was a &quot;sleep 1&quot;.</p>
+<p>After the schedule events, the function events are shown. By default the profiler will use the function graph tracer if the depth setting is supported by the kernel. It will set the depth to one which will only trace the first function that enters the kernel. It will also record the amount of time it was in the kernel.</p>
+ <pre>Event: func: sys_nanosleep() (1) Total: 1000598016 Avg: 1000598016 Max: 1000598016 Min:1000598016
 Event: func: sys_munmap() (1) Total: 14300 Avg: 14300 Max: 14300 Min:14300
 Event: func: sys_arch_prctl() (1) Total: 571 Avg: 571 Max: 571 Min:571
 Event: func: sys_mprotect() (4) Total: 14382 Avg: 3595 Max: 7196 Min:2190
@@ -542,36 +402,12 @@ Event: func: SyS_mmap() (8) Total: 39153 Avg: 4894 Max: 12354 Min:1518
 Event: func: smp_trace_apic_timer_interrupt() (1) Total: 10298 Avg: 10298 Max: 10298 Min:10298
 Event: func: SyS_brk() (4) Total: 2407 Avg: 601 Max: 1564 Min:206
 Event: func: do_notify_resume() (2) Total: 4095 Avg: 2047 Max: 2521 Min:1574
-Event: func: sys_execve() (5) Total: 1625251 Avg: 325050 Max: 1605698 Min:3570
-</pre>
-</dd></dl>
-<p> Count of times the event was hit is always in parenthesis <i>(5)</i>. </p>
-<p> The function graph trace may produce too much overhead as it is still triggering (just not tracing) on all functions. To limit functions just to system calls (not interrupts), add the following option: </p>
-<dl>
-<dd>
-<pre>
--l 'sys_*' -l 'SyS_*'
-</pre>
-</dd></dl>
-<p> To disable function graph tracing totally, use: </p>
-<dl>
-<dd>
-<pre>
--p nop
-</pre>
-</dd></dl>
-<p> To use function tracing instead (note, this will not record timings, but just the count of times a function is hit): </p>
-<dl>
-<dd>
-<pre>
--p function
-</pre>
-</dd></dl>
-<p> Following the functions are the events that are recorded. </p>
-<dl>
-<dd>
-<pre>
-Event: sys_enter:35 (1) Total: 1000599765 Avg: 1000599765 Max: 1000599765 Min:1000599765
+Event: func: sys_execve() (5) Total: 1625251 Avg: 325050 Max: 1605698 Min:3570</pre> <p>Count of times the event was hit is always in parenthesis <i>(5)</i>.</p>
+<p>The function graph trace may produce too much overhead as it is still triggering (just not tracing) on all functions. To limit functions just to system calls (not interrupts), add the following option:</p>
+ <pre>-l 'sys_*' -l 'SyS_*'</pre> <p>To disable function graph tracing totally, use:</p>
+ <pre>-p nop</pre> <p>To use function tracing instead (note, this will not record timings, but just the count of times a function is hit):</p>
+ <pre>-p function</pre> <p>Following the functions are the events that are recorded.</p>
+ <pre>Event: sys_enter:35 (1) Total: 1000599765 Avg: 1000599765 Max: 1000599765 Min:1000599765
 Event: sys_enter:11 (1) Total: 55025 Avg: 55025 Max: 55025 Min:55025
 Event: sys_enter:158 (1) Total: 1584 Avg: 1584 Max: 1584 Min:1584
 Event: sys_enter:10 (4) Total: 18359 Avg: 4589 Max: 8764 Min:2933
@@ -582,26 +418,19 @@ Event: sys_enter:2 (3) Total: 28002 Avg: 9334 Max: 12035 Min:5656
 Event: sys_enter:21 (1) Total: 7814 Avg: 7814 Max: 7814 Min:7814
 Event: sys_enter:9 (8) Total: 49583 Avg: 6197 Max: 14137 Min:2362
 Event: sys_enter:12 (4) Total: 108493 Avg: 27123 Max: 104079 Min:922
-Event: sys_enter:59 (5) Total: 1631608 Avg: 326321 Max: 1607529 Min:4563
-</pre>
-</dd></dl>
-<p> These are the raw system call events, with the raw system call ID after the &quot;sys_enter:&quot; For example, &quot;59&quot; is <a href="/docs/linux/man/2-execve/">execve</a>(2). Why did it execute 5 times? Looking at a strace of this run, we can see: </p>
-<dl>
-<dd>
-<pre><code>
-execve("/usr/lib64/ccache/sleep", [ "sleep", "1" ], [/* 27 vars */]&lt;unfinished...&gt;&lt;... execve resumed&gt;) = -1 ENOENT(No such file or directory)
-                                                                                                              execve("/usr/local/sbin/sleep", [ "sleep", "1" ], [/* 27 vars */]&lt;unfinished...&gt;&lt;... execve resumed&gt;) = -1 ENOENT(No such file or directory)
-                                                                                                                                                                                                                          execve("/usr/local/bin/sleep", [ "sleep", "1" ], [/* 27 vars */]&lt;unfinished...&gt;&lt;... execve resumed&gt;) = -1 ENOENT(No such file or directory)
-                                                                                                                                                                                                                                                                                                                                     execve("/usr/sbin/sleep", [ "sleep", "1" ], [/* 27 vars */]&lt;unfinished...&gt;&lt;... execve resumed&gt;) = -1 ENOENT(No such file or directory)
-                                                                                                                                                                                                                                                                                                                                                                                                                                           execve("/usr/bin/sleep", [ "sleep", "1" ], [/* 27 vars */]&lt;unfinished...&gt;&lt;... execve resumed&gt;) = 0
-</code></pre>
-</dd></dl>
-<p> It attempted to execve the &quot;sleep&quot; command for each path in $PATH until it found one. </p>
-<p> The page_fault_user events show what userspace address took a page fault. </p>
-<dl>
-<dd>
-<pre>
-Event: softirq_raise:RCU (3) Total: 252931 Avg: 84310 Max: 243288 Min:4639
+Event: sys_enter:59 (5) Total: 1631608 Avg: 326321 Max: 1607529 Min:4563</pre> <p>These are the raw system call events, with the raw system call ID after the &quot;sys_enter:&quot; For example, &quot;59&quot; is <a href="/docs/linux/man/2-execve/">execve</a>(2). Why did it execute 5 times? Looking at a strace of this run, we can see:</p>
+ <pre>execve(&quot;/usr/lib64/ccache/sleep&quot;, [&quot;sleep&quot;, &quot;1&quot;], [/* 27 vars */] &lt;unfinished ...&gt;
+&lt;... execve resumed&gt; )      = -1 ENOENT (No such file or directory)
+execve(&quot;/usr/local/sbin/sleep&quot;, [&quot;sleep&quot;, &quot;1&quot;], [/* 27 vars */] &lt;unfinished ...&gt;
+&lt;... execve resumed&gt; )      = -1 ENOENT (No such file or directory)
+execve(&quot;/usr/local/bin/sleep&quot;, [&quot;sleep&quot;, &quot;1&quot;], [/* 27 vars */] &lt;unfinished ...&gt;
+&lt;... execve resumed&gt; )      = -1 ENOENT (No such file or directory)
+execve(&quot;/usr/sbin/sleep&quot;, [&quot;sleep&quot;, &quot;1&quot;], [/* 27 vars */] &lt;unfinished ...&gt;
+&lt;... execve resumed&gt; )      = -1 ENOENT (No such file or directory)
+execve(&quot;/usr/bin/sleep&quot;, [&quot;sleep&quot;, &quot;1&quot;], [/* 27 vars */] &lt;unfinished ...&gt;
+&lt;... execve resumed&gt; )      = 0</pre> <p>It attempted to execve the &quot;sleep&quot; command for each path in $PATH until it found one.</p>
+<p>The page_fault_user events show what userspace address took a page fault.</p>
+ <pre>Event: softirq_raise:RCU (3) Total: 252931 Avg: 84310 Max: 243288 Min:4639
 Event: softirq_raise:SCHED (2) Total: 241249 Avg: 120624 Max: 239076 Min:2173
         |
         + ftrace_raw_event_sched_wakeup_template (0xffffffff8109d960)
@@ -618,50 +447,52 @@ Event: softirq_raise:SCHED (2) Total: 241249 Avg: 120624 Max: 239076 Min:2173
              irq_work_run (0xffffffff81157d5e)
              smp_trace_irq_work_interrupt (0xffffffff810082fc)
              trace_irq_work_interrupt (0xffffffff816c7aaa)
-             irq_exit (0xffffffff8107dd66)
-</pre>
-</dd></dl>
-<p> The timings for the softirq_raise events measure the time it took from the raised softirq to the time it executed. </p>
-<p> The timings for the softirq_entry events measure the time the softirq took to execute. </p>
-<p> The stack traces for the softirqs (and possibly other events) are used when an event has a stack attached to it. This can happen if the profile ran more stacks than just the sched events, or when events are dropped and stacks </p>
-<p> To have full control of what gets traced, use the <code>-S</code> option that will have trace-cmd not enable any events or the function_graph tracer. Only the events listed on the command line are shown. </p>
-<p> If only the time of kmalloc is needed to be seen, and where it was recorded, using the <code>-S</code> option and enabling function_graph and stack tracing for just the function needed will give the profile of only that function. </p>
-<dl>
-<dd>
-<pre><code>
--- -
-#trace - cmd profile - S - p function_graph - l '*kmalloc*' - l '*kmalloc*:stacktrace' sleep 1
-        task : sshd -
-        11786 Event : func : __kmalloc_reserve.isra .59()(2)Total : 149684 Avg : 74842 Max : 75598 Min : 74086 |
-    +__alloc_skb(0xffffffff815a8917) | 67 % (2)time : 149684 max : 75598 min : 74086 avg : 74842 | __kmalloc_node_track_caller(0xffffffff811c6635) | __kmalloc_reserve.isra .59(0xffffffff815a84ac) | return_to_handler(0xffffffff816c8458) | sk_stream_alloc_skb(0xffffffff81604ea1) | tcp_sendmsg(0xffffffff8160592c) | inet_sendmsg(0xffffffff8162fed1) | sock_aio_write(0xffffffff8159f9fc) | do_sync_write(0xffffffff811d694a) | vfs_write(0xffffffff811d7825) | SyS_write(0xffffffff811d7adf) | system_call_fastpath(0xffffffff816c63d2) |
-    +__alloc_skb(0xffffffff815a8917) 33 % (1)time : 74086 max : 74086 min : 74086 avg : 74086 __alloc_skb(0xffffffff815a8917)
-                                              sk_stream_alloc_skb(0xffffffff81604ea1)
-                                                  tcp_sendmsg(0xffffffff8160592c)
-                                                      inet_sendmsg(0xffffffff8162fed1)
-                                                          sock_aio_write(0xffffffff8159f9fc)
-                                                              do_sync_write(0xffffffff811d694a)
-                                                                  vfs_write(0xffffffff811d7825)
-                                                                      SyS_write(0xffffffff811d7adf)
-                                                                          system_call_fastpath(0xffffffff816c63d2)
-                                                                              [..]-- -
-</code></pre>
-</dd></dl>
-<p> To watch the command run but save the output of the profile to a file use --stderr, and redirect stderr to a file </p>
-<p> # trace-cmd profile --stderr cyclictest -p 80 -n -t1 2&gt; profile.out </p>
-<p> Or simple use <code>-o</code> </p>
-<p> # trace-cmd profile -o profile.out cyclictest -p 80 -n -t1</p>
-<h2>SEE ALSO</h2>
-<p> <a href="/docs/linux/man/1-trace-cmd/">trace-cmd</a>(1), <a href="/docs/linux/man/1-trace-cmd-record/">trace-cmd-record</a>(1), <a href="/docs/linux/man/1-trace-cmd-report/">trace-cmd-report</a>(1), <a href="/docs/linux/man/1-trace-cmd-start/">trace-cmd-start</a>(1), <a href="/docs/linux/man/1-trace-cmd-stop/">trace-cmd-stop</a>(1), <a href="/docs/linux/man/1-trace-cmd-reset/">trace-cmd-reset</a>(1), <a href="/docs/linux/man/1-trace-cmd-split/">trace-cmd-split</a>(1), <a href="/docs/linux/man/1-trace-cmd-list/">trace-cmd-list</a>(1), <a href="/docs/linux/man/1-trace-cmd-listen/">trace-cmd-listen</a>(1)</p>
-<h2>AUTHOR</h2>
-<p> Written by Steven Rostedt, &lt;m[blue]<code>rostedt [at] goodmis.org</code>m[][1]&gt;</p>
-<h2>RESOURCES</h2>
-<p> <a href="git://git.kernel.org/pub/scm/linux/kernel/git/rostedt/trace-cmd.git">git://git.kernel.org/pub/scm/linux/kernel/git/rostedt/trace-cmd.git</a></p>
-<h2>COPYING</h2>
-<p> Copyright (C) 2014 Red Hat, Inc. Free use of this software is granted under the terms of the GNU Public License (GPL).</p>
-<h2>NOTES</h2>
-<dl>
-<dt> 1.</dt>
-<dd> rostedt [at] goodmis.org</dd>
-<dl>
-<dd> mailto:rostedt [at] goodmis.org</dd></dl>
+             irq_exit (0xffffffff8107dd66)</pre> <p>The timings for the softirq_raise events measure the time it took from the raised softirq to the time it executed.</p>
+<p>The timings for the softirq_entry events measure the time the softirq took to execute.</p>
+<p>The stack traces for the softirqs (and possibly other events) are used when an event has a stack attached to it. This can happen if the profile ran more stacks than just the sched events, or when events are dropped and stacks</p>
+<p>To have full control of what gets traced, use the <b>-S</b> option that will have trace-cmd not enable any events or the function_graph tracer. Only the events listed on the command line are shown.</p>
+<p>If only the time of kmalloc is needed to be seen, and where it was recorded, using the <b>-S</b> option and enabling function_graph and stack tracing for just the function needed will give the profile of only that function.</p>
+ <pre> ---
+# trace-cmd profile -S -p function_graph -l '*kmalloc*' -l '*kmalloc*:stacktrace' sleep 1
+task: sshd-11786
+  Event: func: __kmalloc_reserve.isra.59() (2) Total: 149684 Avg: 74842 Max: 75598 Min:74086
+          |
+          + __alloc_skb (0xffffffff815a8917)
+          |   67% (2) time:149684 max:75598 min:74086 avg:74842
+          |    __kmalloc_node_track_caller (0xffffffff811c6635)
+          |    __kmalloc_reserve.isra.59 (0xffffffff815a84ac)
+          |    return_to_handler (0xffffffff816c8458)
+          |    sk_stream_alloc_skb (0xffffffff81604ea1)
+          |    tcp_sendmsg (0xffffffff8160592c)
+          |    inet_sendmsg (0xffffffff8162fed1)
+          |    sock_aio_write (0xffffffff8159f9fc)
+          |    do_sync_write (0xffffffff811d694a)
+          |    vfs_write (0xffffffff811d7825)
+          |    SyS_write (0xffffffff811d7adf)
+          |    system_call_fastpath (0xffffffff816c63d2)
+          |
+          + __alloc_skb (0xffffffff815a8917)
+              33% (1) time:74086 max:74086 min:74086 avg:74086
+               __alloc_skb (0xffffffff815a8917)
+               sk_stream_alloc_skb (0xffffffff81604ea1)
+               tcp_sendmsg (0xffffffff8160592c)
+               inet_sendmsg (0xffffffff8162fed1)
+               sock_aio_write (0xffffffff8159f9fc)
+               do_sync_write (0xffffffff811d694a)
+               vfs_write (0xffffffff811d7825)
+               SyS_write (0xffffffff811d7adf)
+               system_call_fastpath (0xffffffff816c63d2)
+ [..]
+---</pre> <p>To watch the command run but save the output of the profile to a file use --stderr, and redirect stderr to a file</p>
+<p># trace-cmd profile --stderr cyclictest -p 80 -n -t1 2&gt; profile.out</p>
+<p>Or simple use <b>-o</b></p>
+<p># trace-cmd profile -o profile.out cyclictest -p 80 -n -t1</p> <h2>SEE ALSO</h2>
+<p><a href="/docs/linux/man/1-trace-cmd/">trace-cmd</a>(1), <a href="/docs/linux/man/1-trace-cmd-record/">trace-cmd-record</a>(1), <a href="/docs/linux/man/1-trace-cmd-report/">trace-cmd-report</a>(1), <a href="/docs/linux/man/1-trace-cmd-start/">trace-cmd-start</a>(1), <a href="/docs/linux/man/1-trace-cmd-stop/">trace-cmd-stop</a>(1), <a href="/docs/linux/man/1-trace-cmd-reset/">trace-cmd-reset</a>(1), <a href="/docs/linux/man/1-trace-cmd-split/">trace-cmd-split</a>(1), <a href="/docs/linux/man/1-trace-cmd-list/">trace-cmd-list</a>(1), <a href="/docs/linux/man/1-trace-cmd-listen/">trace-cmd-listen</a>(1)</p> <h2>AUTHOR</h2>
+<p>Written by Steven Rostedt, &lt;<b>rostedt@goodmis.org</b>[1]&gt;</p> <h2>RESOURCES</h2>
+<p><b>https://git.kernel.org/pub/scm/utils/trace-cmd/trace-cmd.git/</b></p> <h2>COPYING</h2>
+<p>Copyright (C) 2014 Red Hat, Inc. Free use of this software is granted under the terms of the GNU Public License (GPL).</p> <h2>NOTES</h2>
+<dl> 
+<dt> 1.</dt> 
+<dd>rostedt@goodmis.org</dd>
 </dl>
+<p>mailto:rostedt@goodmis.org</p>

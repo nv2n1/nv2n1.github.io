@@ -5,27 +5,23 @@ name: "supybot-adduser"
 section: "1"
 letter: "s"
 url: "/docs/linux/man/1-supybot-adduser/"
-description: "supybot-adduser – Adds a user to a Supybot users.conf file"
+description: "limnoria-adduser – Adds a user to a Limnoria users.conf file"
 ---
 
-<p> supybot-adduser &#8211; Adds a user to a Supybot users.conf file</p>
-<h2>SYNOPSIS</h2>
-<p> <code>supybot-adduser</code> [<i>options</i>]<i> users.conf</i></p>
-<h2>DESCRIPTION</h2>
-<p> <code>supybot-adduser</code> adds a user to the specified users.conf file.</p>
-<h2>OPTIONS</h2>
-<dl>
-<dt><code>--version</code></dt>
-<dd> Show version of program.</dd>
-<dt><code>-h</code>, <code>--help</code></dt>
-<dd> Show summary of options.</dd>
-<dt><code>-u</code> NAME, --username=NAME</dt>
-<dd> Specifies the username to use for the new user.</dd>
-<dt><code>-p</code> PASSWORD, --password=PASSWORD</dt>
-<dd> Specifies the password to use for the new user.</dd>
-<dt><code>-c</code> CAPABILITY, --capability=CAPABILITY</dt>
-<dd> Capability the user should have; this option may be given multiple times.</dd></dl>
-<h2>SEE ALSO</h2>
-<p> <i><a href="/docs/linux/man/1-python/">python</a></i>(1), <i><a href="/docs/linux/man/1-supybot/">supybot</a></i>(1), <i><a href="/docs/linux/man/1-supybot-test/">supybot-test</a></i>(1), <i><a href="/docs/linux/man/1-supybot-botchk/">supybot-botchk</a></i>(1), <i><a href="/docs/linux/man/1-supybot-wizard/">supybot-wizard</a></i>(1), <i><a href="/docs/linux/man/1-supybot-plugin-doc/">supybot-plugin-doc</a></i>(1), <i><a href="/docs/linux/man/1-supybot-plugin-create/">supybot-plugin-create</a></i>(1)</p>
-<h2>AUTHOR</h2>
-<p> This manual page was originally written by James McCoy &lt;vega dot james at gmail dot com&gt;. Permission is granted to copy, distribute and/or modify this document under the terms of the Supybot license, a BSD-style license. </p>
+<p>limnoria-adduser – Adds a user to a Limnoria users.conf file</p> <h2>SYNOPSIS</h2>
+<pre><code>limnoria-adduser [options] users.conf</code></pre><h2>DESCRIPTION</h2>
+<p><b>limnoria-adduser</b> adds a user to the specified users.conf file.</p> <h2>OPTIONS</h2>
+<dl> 
+<dt><b>--version</b></dt> 
+<dd>Show version of program.</dd> 
+<dt><b>-h</b>, <b>--help</b></dt> 
+<dd>Show summary of options.</dd> 
+<dt><b>-u</b> NAME<b>, --username=</b>NAME</dt> 
+<dd>Specifies the username to use for the new user.</dd> 
+<dt><b>-p</b> PASSWORD<b>, --password=</b>PASSWORD</dt> 
+<dd>Specifies the password to use for the new user.</dd> 
+<dt><b>-c</b> CAPABILITY<b>, --capability=</b>CAPABILITY</dt> 
+<dd>Capability the user should have; this option may be given multiple times.</dd>
+</dl> <h2>SEE ALSO</h2>
+<p><i><a href="/docs/linux/man/1-python/">python</a></i>(1), <i>limnoria</i>(1), <i>limnoria-test</i>(1), <i>limnoria-botchk</i>(1), <i>limnoria-wizard</i>(1), <i>limnoria-plugin-doc</i>(1), <i>limnoria-plugin-create</i>(1)</p> <h2>AUTHOR</h2>
+<p>This manual page was originally written by James McCoy &lt;vega dot james at gmail dot com&gt;. Permission is granted to copy, distribute and/or modify this document under the terms of the Limnoria license, a BSD-style license.</p>

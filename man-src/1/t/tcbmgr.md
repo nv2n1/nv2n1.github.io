@@ -8,70 +8,77 @@ url: "/docs/linux/man/1-tcbmgr/"
 description: "tcbmgr – the command line utility of the B+ tree database API"
 ---
 
-<p> tcbmgr &#8211; the command line utility of the B+ tree database API</p>
-<h2>DESCRIPTION</h2>
-<p> The command `<code>tcbmgr</code>&#8216; is a utility for test and debugging of the B+ tree database API and its applications. `<i>path</i>&#8216; specifies the path of a database file. `<i>lmemb</i>&#8216; specifies the number of members in each leaf page. `<i>nmemb</i>&#8216; specifies the number of members in each non-leaf page. `<i>bnum</i>&#8216; specifies the number of buckets. `<i>apow</i>&#8216; specifies the power of the alignment. `<i>fpow</i>&#8216; specifies the power of the free block pool. `<i>key</i>&#8216; specifies the key of a record. `<i>value</i>&#8216; specifies the value of a record. `<i>file</i>&#8216; specifies the input file. </p>
-<dl>
-<dd>
- <code>tcbmgr create </code>[<code>-cd</code>|<code>-ci</code>|<code>-cj</code>][<code>-tl</code>][<code>-td</code>|<code>-tb</code>|<code>-tt</code>|<code>-tx</code>]<i>path</i>[<i>lmemb</i>[<i>nmemb</i>[<i>bnum</i>[<i>apow</i>[<i>fpow</i>]]]]]</dd>
-<dl>
-<dd> Create a database file.</dd></dl>
-<p> <code>tcbmgr inform </code>[<code>-nl</code>|<code>-nb</code>]<i>path</i></p>
-<dl>
-<dd> Print miscellaneous information to the standard output.</dd></dl>
-<p> <code>tcbmgr put </code>[<code>-cd</code>|<code>-ci</code>|<code>-cj</code>][<code>-nl</code>|<code>-nb</code>][<code>-sx</code>][<code>-dk</code>|<code>-dc</code>|<code>-dd</code>|<code>-db</code>|<code>-dai</code>|<code>-dad</code>]<i>path</i><i>key</i><i>value</i></p>
-<dl>
-<dd> Store a record.</dd></dl>
-<p> <code>tcbmgr out </code>[<code>-cd</code>|<code>-ci</code>|<code>-cj</code>][<code>-nl</code>|<code>-nb</code>][<code>-sx</code>]<i>path</i><i>key</i></p>
-<dl>
-<dd> Remove a record.</dd></dl>
-<p> <code>tcbmgr get </code>[<code>-cd</code>|<code>-ci</code>|<code>-cj</code>][<code>-nl</code>|<code>-nb</code>][<code>-sx</code>][<code>-px</code>][<code>-pz</code>]<i>path</i><i>key</i></p>
-<dl>
-<dd> Print the value of a record.</dd></dl>
-<p> <code>tcbmgr list </code>[<code>-cd</code>|<code>-ci</code>|<code>-cj</code>][<code>-nl</code>|<code>-nb</code>][<code>-m </code><i>num</i>][<code>-bk</code>][<code>-pv</code>][<code>-px</code>][<code>-j </code><i>str</i>][<code>-rb </code><i>bkey</i><i>ekey</i>][<code>-fm </code><i>str</i>]<i>path</i></p>
-<dl>
-<dd> Print keys of all records, separated by line feeds.</dd></dl>
-<p> <code>tcbmgr optimize </code>[<code>-cd</code>|<code>-ci</code>|<code>-cj</code>][<code>-tl</code>][<code>-td</code>|<code>-tb</code>|<code>-tt</code>|<code>-tx</code>][<code>-tz</code>][<code>-nl</code>|<code>-nb</code>][<code>-df</code>]<i>path</i>[<i>lmemb</i>[<i>nmemb</i>[<i>bnum</i>[<i>apow</i>[<i>fpow</i>]]]]]</p>
-<dl>
-<dd> Optimize a database file.</dd></dl>
-<p> <code>tcbmgr importtsv </code>[<code>-nl</code>|<code>-nb</code>][<code>-sc</code>]<i>path</i>[<i>file</i>]</p>
-<dl>
-<dd> Store records of TSV in each line of a file.</dd></dl>
-<p> <code>tcbmgr version</code></p>
-<dl>
-<dd> Print the version information of Tokyo Cabinet.</dd></dl>
-</dl>
-<p> Options feature the following. </p>
-<dl>
-<dd> <code>-cd</code> : use the comparison function `tccmpdecimal&#8217;.<br/>
- <code>-ci</code> : use the comparison function `tccmpint32&#8242;.<br/>
- <code>-cj</code> : use the comparison function `tccmpint64&#8242;.<br/>
- <code>-tl</code> : enable the option `BDBTLARGE&#8217;.<br/>
- <code>-td</code> : enable the option `BDBTDEFLATE&#8217;.<br/>
- <code>-tb</code> : enable the option `BDBTBZIP&#8217;.<br/>
- <code>-tt</code> : enable the option `BDBTTCBS&#8217;.<br/>
- <code>-tx</code> : enable the option `BDBTEXCODEC&#8217;.<br/>
- <code>-nl</code> : enable the option `BDBNOLCK&#8217;.<br/>
- <code>-nb</code> : enable the option `BDBLCKNB&#8217;.<br/>
- <code>-sx</code> : the input data is evaluated as a hexadecimal data string.<br/>
- <code>-dk</code> : use the function `tcbdbputkeep&#8217; instead of `tcbdbput&#8217;.<br/>
- <code>-dc</code> : use the function `tcbdbputcat&#8217; instead of `tcbdbput&#8217;.<br/>
- <code>-dd</code> : use the function `tcbdbputdup&#8217; instead of `tcbdbput&#8217;.<br/>
- <code>-db</code> : use the function `tcbdbputdupback&#8217; instead of `tcbdbput&#8217;.<br/>
- <code>-dai</code> : use the function `tcbdbaddint&#8217; instead of `tcbdbput&#8217;.<br/>
- <code>-dad</code> : use the function `tcbdbadddouble&#8217; instead of `tcbdbput&#8217;.<br/>
- <code>-px</code> : the output data is converted into a hexadecimal data string.<br/>
- <code>-pz</code> : do not append line feed at the end of the output.<br/>
- <code>-m </code><i>num</i> : specify the maximum number of the output.<br/>
- <code>-bk</code> : perform backword scanning.<br/>
- <code>-pv</code> : print values of records also.<br/>
- <code>-j </code><i>str</i> : specify the key where the cursor jump to.<br/>
- <code>-rb </code><i>bkey</i> <i>ekey</i> : specify the range of keys.<br/>
- <code>-fm </code><i>str</i> : specify the prefix of keys.<br/>
- <code>-tz</code> : enable the option `UINT8_MAX&#8217;.<br/>
- <code>-df</code> : perform defragmentation only.<br/>
- <code>-sc</code> : normalize keys as lower cases.
-</dd></dl>
-<p> This command returns 0 on success, another on failure. </p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-tcbtest/">tcbtest</a></code>(1), <code><a href="/docs/linux/man/1-tcbmttest/">tcbmttest</a></code>(1), <code><a href="/docs/linux/man/3-tcbdb/">tcbdb</a></code>(3), <code><a href="/docs/linux/man/3-tokyocabinet/">tokyocabinet</a></code>(3) </p>
+<p>tcbmgr – the command line utility of the B+ tree database API</p>
+ <h2>DESCRIPTION</h2>
+<p>The command `<b>tcbmgr</b>' is a utility for test and debugging of the B+ tree database API and its applications. `<i>path</i>' specifies the path of a database file. `<i>lmemb</i>' specifies the number of members in each leaf page. `<i>nmemb</i>' specifies the number of members in each non-leaf page. `<i>bnum</i>' specifies the number of buckets. `<i>apow</i>' specifies the power of the alignment. `<i>fpow</i>' specifies the power of the free block pool. `<i>key</i>' specifies the key of a record. `<i>value</i>' specifies the value of a record. `<i>file</i>' specifies the input file.</p>
+
+<p><br/>
+<b>tcbmgr create </b>[<b>-cd</b>|<b>-ci</b>|<b>-cj</b>]<b> </b>[<b>-tl</b>]<b> </b>[<b>-td</b>|<b>-tb</b>|<b>-tt</b>|<b>-tx</b>]<b> </b><i>path</i><b> </b>[<b></b><i>lmemb</i><b> </b>[<b></b><i>nmemb</i><b> </b>[<b></b><i>bnum</i><b> </b>[<b></b><i>apow</i><b> </b>[<b></b><i>fpow</i><b></b>]<b></b>]<b></b>]<b></b>]<b></b>]<b></b></p><p>Create a database file.</p><p><br/>
+<b>tcbmgr inform </b>[<b>-nl</b>|<b>-nb</b>]<b> </b><i>path</i><b></b></p><p>Print miscellaneous information to the standard output.</p><p><br/>
+<b>tcbmgr put </b>[<b>-cd</b>|<b>-ci</b>|<b>-cj</b>]<b> </b>[<b>-nl</b>|<b>-nb</b>]<b> </b>[<b>-sx</b>]<b> </b>[<b>-dk</b>|<b>-dc</b>|<b>-dd</b>|<b>-db</b>|<b>-dai</b>|<b>-dad</b>]<b> </b><i>path</i><b> </b><i>key</i><b> </b><i>value</i><b></b></p><p>Store a record.</p><p><br/>
+<b>tcbmgr out </b>[<b>-cd</b>|<b>-ci</b>|<b>-cj</b>]<b> </b>[<b>-nl</b>|<b>-nb</b>]<b> </b>[<b>-sx</b>]<b> </b><i>path</i><b> </b><i>key</i><b></b></p><p>Remove a record.</p><p><br/>
+<b>tcbmgr get </b>[<b>-cd</b>|<b>-ci</b>|<b>-cj</b>]<b> </b>[<b>-nl</b>|<b>-nb</b>]<b> </b>[<b>-sx</b>]<b> </b>[<b>-px</b>]<b> </b>[<b>-pz</b>]<b> </b><i>path</i><b> </b><i>key</i><b></b></p><p>Print the value of a record.</p><p><br/>
+<b>tcbmgr list </b>[<b>-cd</b>|<b>-ci</b>|<b>-cj</b>]<b> </b>[<b>-nl</b>|<b>-nb</b>]<b> </b>[<b>-m </b><i>num</i><b></b>]<b> </b>[<b>-bk</b>]<b> </b>[<b>-pv</b>]<b> </b>[<b>-px</b>]<b> </b>[<b>-j </b><i>str</i><b></b>]<b> </b>[<b>-rb </b><i>bkey</i><b> </b><i>ekey</i><b></b>]<b> </b>[<b>-fm </b><i>str</i><b></b>]<b> </b><i>path</i><b></b></p><p>Print keys of all records, separated by line feeds.</p><p><br/>
+<b>tcbmgr optimize </b>[<b>-cd</b>|<b>-ci</b>|<b>-cj</b>]<b> </b>[<b>-tl</b>]<b> </b>[<b>-td</b>|<b>-tb</b>|<b>-tt</b>|<b>-tx</b>]<b> </b>[<b>-tz</b>]<b> </b>[<b>-nl</b>|<b>-nb</b>]<b> </b>[<b>-df</b>]<b> </b><i>path</i><b> </b>[<b></b><i>lmemb</i><b> </b>[<b></b><i>nmemb</i><b> </b>[<b></b><i>bnum</i><b> </b>[<b></b><i>apow</i><b> </b>[<b></b><i>fpow</i><b></b>]<b></b>]<b></b>]<b></b>]<b></b>]<b></b></p><p>Optimize a database file.</p><p><br/>
+<b>tcbmgr importtsv </b>[<b>-nl</b>|<b>-nb</b>]<b> </b>[<b>-sc</b>]<b> </b><i>path</i><b> </b>[<b></b><i>file</i><b></b>]<b></b></p><p>Store records of TSV in each line of a file.</p><p><br/>
+<b>tcbmgr version</b></p><p>Print the version information of Tokyo Cabinet.</p> <p>Options feature the following.</p>
+
+<p><b>-cd</b> : use the comparison function `tccmpdecimal'.
+<br/>
+<b>-ci</b> : use the comparison function `tccmpint32'.
+<br/>
+<b>-cj</b> : use the comparison function `tccmpint64'.
+<br/>
+<b>-tl</b> : enable the option `BDBTLARGE'.
+<br/>
+<b>-td</b> : enable the option `BDBTDEFLATE'.
+<br/>
+<b>-tb</b> : enable the option `BDBTBZIP'.
+<br/>
+<b>-tt</b> : enable the option `BDBTTCBS'.
+<br/>
+<b>-tx</b> : enable the option `BDBTEXCODEC'.
+<br/>
+<b>-nl</b> : enable the option `BDBNOLCK'.
+<br/>
+<b>-nb</b> : enable the option `BDBLCKNB'.
+<br/>
+<b>-sx</b> : the input data is evaluated as a hexadecimal data string.
+<br/>
+<b>-dk</b> : use the function `tcbdbputkeep' instead of `tcbdbput'.
+<br/>
+<b>-dc</b> : use the function `tcbdbputcat' instead of `tcbdbput'.
+<br/>
+<b>-dd</b> : use the function `tcbdbputdup' instead of `tcbdbput'.
+<br/>
+<b>-db</b> : use the function `tcbdbputdupback' instead of `tcbdbput'.
+<br/>
+<b>-dai</b> : use the function `tcbdbaddint' instead of `tcbdbput'.
+<br/>
+<b>-dad</b> : use the function `tcbdbadddouble' instead of `tcbdbput'.
+<br/>
+<b>-px</b> : the output data is converted into a hexadecimal data string.
+<br/>
+<b>-pz</b> : do not append line feed at the end of the output.
+<br/>
+<b>-m </b><i>num</i> : specify the maximum number of the output.
+<br/>
+<b>-bk</b> : perform backword scanning.
+<br/>
+<b>-pv</b> : print values of records also.
+<br/>
+<b>-j </b><i>str</i> : specify the key where the cursor jump to.
+<br/>
+<b>-rb </b><i>bkey</i> <i>ekey</i> : specify the range of keys.
+<br/>
+<b>-fm </b><i>str</i> : specify the prefix of keys.
+<br/>
+<b>-tz</b> : enable the option `UINT8_MAX'.
+<br/>
+<b>-df</b> : perform defragmentation only.
+<br/>
+<b>-sc</b> : normalize keys as lower cases.
+</p>
+<p>This command returns 0 on success, another on failure.</p>
+ <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-tcbtest/">tcbtest</a></b>(1), <b><a href="/docs/linux/man/1-tcbmttest/">tcbmttest</a></b>(1), <b><a href="/docs/linux/man/3-tcbdb/">tcbdb</a></b>(3), <b><a href="/docs/linux/man/3-tokyocabinet/">tokyocabinet</a></b>(3)</p>

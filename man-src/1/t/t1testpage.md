@@ -8,23 +8,20 @@ url: "/docs/linux/man/1-t1testpage/"
 description: "t1testpage – create a PostScript proof for a Type 1 font"
 ---
 
-<p> t1testpage &#8211; create a PostScript proof for a Type 1 font </p>
-<h2>SYNOPSIS</h2>
-<p> <code>t1testpage</code> [<i>font&#8230;</i>]</p>
-<h2>DESCRIPTION</h2>
-<p> <code>T1testpage</code> creates a PostScript proof document for the specified Type 1 font file and writes it to the standard output. The proof shows every glyph in the font, including its glyph name and encoding. The <i>font</i> argument should be the name of a PFA or PFB font file. If more than one <i>font</i> is given, the output proof contains all the fonts in order. If <i>font</i> is omitted, t1testpage will read a font file from the standard input. </p>
-<p> T1testpage is preliminary software.</p>
-<h2>OPTIONS</h2>
-<dl>
-<dt><code>-g</code> <i>glyphs</i>, <code>--glyph=</code><i>glyphs</i></dt>
-<dd> Print only glyphs matching <i>glyphs</i>. The argument is a glyph pattern, using shell-like matching rules; thus, <code>-g </code>&#8216;A*&#8217; will match the glyphs &#8216;A&#8217;, &#8216;Atilde&#8217;, and &#8216;Ampersand&#8217;, among others. You can give this option multiple times, or supply multiple space-separated patterns in a single option. </dd>
-<dt><code>-s</code>, <code>--smoke</code></dt>
-<dd> Print smoke proofs, one glyph per page. This option is preliminary. </dd>
-<dt><code>-o</code> <i>file</i>, <code>--output=</code><i>file</i></dt>
-<dd> Write the output proof to <i>file</i> instead of the standard output. </dd>
-<dt><code>-h</code>, <code>--help</code></dt>
-<dd> Print usage information and exit. </dd>
-<dt><code>-v</code>, <code>--version</code></dt>
-<dd> Print the version number and some short non-warranty information and exit.</dd></dl>
-<h2>AUTHOR</h2>
-<p> Eddie Kohler (ekohler [at] gmail.com) </p>
+<p>t1testpage – create a PostScript proof for a Type 1 font</p> <h2>SYNOPSIS</h2>
+<pre><code>t1testpage [font...]</code></pre><h2>DESCRIPTION</h2>
+<p><b>T1testpage</b> creates a PostScript proof document for the specified Type 1 font file and writes it to the standard output. The proof shows every glyph in the font, including its glyph name and encoding. The <i>font</i> argument should be the name of a PFA or PFB font file. If more than one <i>font</i> is given, the output proof contains all the fonts in order. If <i>font</i> is omitted, t1testpage will read a font file from the standard input.</p>
+<p>T1testpage is preliminary software.</p> <h2>OPTIONS</h2>
+<dl> 
+<dt><b>-g</b> <i>glyphs</i>, <b>--glyph=</b><i>glyphs</i></dt> 
+<dd>Print only glyphs matching <i>glyphs</i>. The argument is a glyph pattern, using shell-like matching rules; thus, <b>-g </b>'A*' will match the glyphs 'A', 'Atilde', and 'Ampersand', among others. You can give this option multiple times, or supply multiple space-separated patterns in a single option.  </dd> 
+<dt><b>-s</b>, <b>--smoke</b></dt> 
+<dd>Print smoke proofs, one glyph per page. This option is preliminary.  </dd> 
+<dt><b>-o</b> <i>file</i>, <b>--output=</b><i>file</i></dt> 
+<dd>Write the output proof to <i>file</i> instead of the standard output.  </dd> 
+<dt><b>-h</b>, <b>--help</b></dt> 
+<dd>Print usage information and exit.  </dd> 
+<dt><b>-v</b>, <b>--version</b></dt> 
+<dd>Print the version number and some short non-warranty information and exit.</dd>
+</dl> <h2>AUTHOR</h2>
+<p>Eddie Kohler (ekohler@gmail.com)</p>
