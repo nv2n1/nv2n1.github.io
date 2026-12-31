@@ -4,25 +4,15 @@ name: "zzip_closedir"
 section: "3"
 letter: "z"
 url: "/docs/linux/man/3-zzip_closedir/"
-description: "zzip_closedir - ..."
+description: "zzip_closedir – stop usage."
 ---
 
-zzip_closedir - ...
-
-<h2>Synopsis</h2>
-
+<p>zzip_closedir – stop usage.</p> <h2>SYNOPSIS</h2>
 <pre><code>#include &lt;zzip/lib.h&gt;
-int zzip_closedir((ZZIP_DIR * dir));</code></pre>
+int
+zzip_closedir(ZZIP_DIR* dir)</code></pre><h2>DESCRIPTION</h2><p> The <i>zzip_closedir</i> function is the equivalent of <i><a href="/docs/linux/man/3-closedir/">closedir</a>(3)</i> for a realdir or zipfile.</p>
+<p> <br/> The <i>zzip_closedir</i> function is magic - if the given arg-ZZIP_DIR is a real directory, it will call the real <i><a href="/docs/linux/man/3-closedir/">closedir</a>(3)</i> and then free the wrapping ZZIP_DIR structure. Otherwise it will divert to <i>zzip_dir_close</i> which will free the ZZIP_DIR structure.</p>
 
-<h2>Description</h2>
+ <h2>AUTHOR</h2><p> Guido Draheim &lt;guidod@gmx.de&gt;</p>
 
-(missing description)
-
-<h2>Author</h2>
-
-<dl><dd>&bull;
-</dd><dd>Guido Draheim &lt;guidod [at] gmx.de&gt;</dd></dl>
-
-<h2>Copyright</h2>
-
-Copyright (c) 1999,2000,2001,2002,2003 Guido Draheim All rights reserved, use under the restrictions of the Lesser GNU General Public License or alternatively the restrictions of the Mozilla Public License 1.1
+ <h2>COPYRIGHT</h2><p> Copyright (c) Guido Draheim, use under copyleft (LGPL,MPL)</p>

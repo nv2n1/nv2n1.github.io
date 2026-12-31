@@ -7,15 +7,13 @@ url: "/docs/linux/man/3-zzip_strerror/"
 description: "zzip_strerror, zzip_strerror_of – ..."
 ---
 
-<p>zzip_strerror, zzip_strerror_of &#8211; &#8230;</p>
-<h2>Synopsis</h2>
+<p>zzip_strerror, zzip_strerror_of – ...</p> <h2>SYNOPSIS</h2>
 <pre><code>#include &lt;zzip/lib.h&gt;
-zzip_char_t *zzip_strerror((int errcode));
-zzip_char_t *zzip_strerror_of((ZZIP_DIR * dir));</code></pre>
-<h2>Description</h2>
-<dd>The <code>zzip_strerror_of</code> function fetches the errorcode from the <code>DIR-handle</code> and runs it through <code>zzip_strerror</code> to obtain the static string describing the error.</dd>
-<h2>Author</h2>
-<dl>
-<dd>&bull; Guido Draheim &lt;guidod [at] gmx.de&gt; Tomi Ollila &lt;Tomi.Ollila [at] iki.fi&gt;</dd></dl>
-<h2>Copyright</h2>
-<p>Copyright (c) 1999,2000,2001,2002,2003 Guido Draheim All rights reserved, use under the restrictions of the Lesser GNU General Public License or alternatively the restrictions of the Mozilla Public License 1.1</p>
+zzip_char_t*
+zzip_strerror(int errcode)
+zzip_char_t*
+zzip_strerror_of(ZZIP_DIR* dir)</code></pre><h2>DESCRIPTION</h2><p> The <i>zzip_strerror_of</i> function fetches the errorcode from the <i>DIR-handle</i> and runs it through <i>zzip_strerror</i> to obtain the static string describing the error.</p>
+
+ <h2>AUTHOR</h2><p> Guido Draheim &lt;guidod@gmx.de&gt; Tomi Ollila &lt;Tomi.Ollila@iki.fi&gt;</p>
+
+ <h2>COPYRIGHT</h2><p> Copyright (c) Guido Draheim, use under copyleft (LGPL,MPL)</p>
