@@ -1,4 +1,4 @@
-# bulk-576.state - 48 changed (48 updated, 0 added, 15627 lines)
+# bulk-576.state - 47 changed (47 updated, 0 added, 14673 lines)
 3:libinnhist
 3:libiperf
 3:libipmiconsole
@@ -32,7 +32,6 @@
 3:rose
 3:serd
 3:sgiextensions
-3:shadow
 3:snmp
 3:statgrab
 3:talloc
