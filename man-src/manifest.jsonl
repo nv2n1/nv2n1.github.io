@@ -3634,7 +3634,7 @@
 {"id": 294649, "section": "1", "name": "fstopgm", "url": "/docs/linux/man/1-fstopgm/", "title": "fstopgm(1)", "description": "fstopgm – convert a Usenix FaceSaver(tm) file into a PGM image"}
 {"id": 294650, "section": "1", "name": "fstrcmp", "url": "/docs/linux/man/1-fstrcmp/", "title": "fstrcmp(1)", "description": "fstrcmp – fuzzy comparison of strings"}
 {"id": 294651, "section": "1", "name": "fstrcmp_license", "url": "/docs/linux/man/1-fstrcmp_license/", "title": "fstrcmp_license(1)", "description": ""}
-{"id": 294652, "section": "1", "name": "fsvs", "url": "/docs/linux/man/1-fsvs/", "title": "fsvs(1)", "description": "Commands and command line parameters –"}
+{"id": 294652, "section": "1", "name": "fsvs", "url": "/docs/linux/man/1-fsvs/", "title": "fsvs(1)", "description": "FSVS – fast versioning tool"}
 {"id": 294653, "section": "1", "name": "fswebcam", "url": "/docs/linux/man/1-fswebcam/", "title": "fswebcam(1)", "description": "fswebcam – Small and simple webcam for *nix."}
 {"id": 294654, "section": "1", "name": "ft2nfdump", "url": "/docs/linux/man/1-ft2nfdump/", "title": "ft2nfdump(1)", "description": "ft2nfdump – flow-tools data converter program"}
 {"id": 294655, "section": "1", "name": "ftff", "url": "/docs/linux/man/1-ftff/", "title": "ftff(1)", "description": "ftff – fault tolerant file find utility"}
@@ -4080,7 +4080,7 @@
 {"id": 295105, "section": "1", "name": "gdbtui", "url": "/docs/linux/man/1-gdbtui/", "title": "gdbtui(1)", "description": "gdb – The GNU Debugger"}
 {"id": 295106, "section": "1", "name": "gdbus-codegen", "url": "/docs/linux/man/1-gdbus-codegen/", "title": "gdbus-codegen(1)", "description": "gdbus-codegen – D-Bus code and documentation generator"}
 {"id": 295107, "section": "1", "name": "gdbus", "url": "/docs/linux/man/1-gdbus/", "title": "gdbus(1)", "description": "gdbus – Tool for working with D-Bus objects"}
-{"id": 295108, "section": "1", "name": "gdc", "url": "/docs/linux/man/1-gdc/", "title": "gdc(1)", "description": "gdc – A GCC-based compiler for the D language"}
+{"id": 295108, "section": "1", "name": "gdc", "url": "/docs/linux/man/1-gdc/", "title": "gdc(1)", "description": "gdc – Client utility for GoodData on-demand Business Intelligence platform"}
 {"id": 295109, "section": "1", "name": "gdcm2vtk", "url": "/docs/linux/man/1-gdcm2vtk/", "title": "gdcm2vtk(1)", "description": "gdcm2vtk – .TH \"gdcm2vtk\" 1 \"Fri Oct 29 2010\" \"Version 2.0.16\" \"GDCM\""}
 {"id": 295110, "section": "1", "name": "gdcmanon", "url": "/docs/linux/man/1-gdcmanon/", "title": "gdcmanon(1)", "description": "gdcmanon – Tool to anonymize a DICOM file."}
 {"id": 295111, "section": "1", "name": "gdcmconv", "url": "/docs/linux/man/1-gdcmconv/", "title": "gdcmconv(1)", "description": "gdcmconv – Tool to convert DICOM to DICOM."}
