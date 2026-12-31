@@ -7,92 +7,127 @@ url: "/docs/linux/man/8-crm_mon/"
 description: "Pacemaker – Part of the Pacemaker cluster resource manager"
 ---
 
-<p>Pacemaker &#8211; Part of the Pacemaker cluster resource manager</p>
-<h2>Synopsis</h2>
-<p><code>crm_mon</code> <i>mode </i>[<i>options</i>]</p>
-<h2>Description</h2>
-<p>crm_mon &#8211; Provides a summary of cluster&#8217;s current state. </p>
-<p> Outputs varying levels of detail in a number of different formats.</p>
-<h2>Options</h2>
-<dl>
-<dt>-?, <code>--help</code></dt>
-<dd>This text</dd>
-<dt>-$, <code>--version</code></dt>
-<dd>Version information</dd>
-<dt><code>-V</code>, <code>--verbose</code></dt>
-<dd>Increase debug output</dd>
-<dt><code>-Q</code>, <code>--quiet</code></dt>
-<dd>Display only essential output</dd></dl>
-<h3>Modes:</h3>
-<dl>
-<dt><code>-h</code>, <code>--as-html</code>=<i>value</i></dt>
-<dd>Write cluster status to the named html file</dd>
-<dt><code>-X</code>, <code>--as-xml</code></dt>
-<dd>Write cluster status as xml to stdout. This will enable one-shot mode.</dd>
-<dt><code>-w</code>, <code>--web-cgi</code></dt>
-<dd>Web mode with output suitable for cgi</dd>
-<dt><code>-s</code>, <code>--simple-status</code></dt>
-<dd>Display the cluster status once as a simple one line output (suitable for nagios)</dd></dl>
-<h3>Display Options:</h3>
-<dl>
-<dt><code>-n</code>, <code>--group-by-node</code></dt>
-<dd>Group resources by node</dd>
-<dt><code>-r</code>, <code>--inactive</code></dt>
-<dd>Display inactive resources</dd>
-<dt><code>-f</code>, <code>--failcounts</code></dt>
-<dd>Display resource fail counts</dd>
-<dt><code>-o</code>, <code>--operations</code></dt>
-<dd>Display resource operation history</dd>
-<dt><code>-t</code>, <code>--timing-details</code></dt>
-<dd>Display resource operation history with timing details</dd>
-<dt><code>-c</code>, <code>--tickets</code></dt>
-<dd>Display cluster tickets</dd>
-<dt><code>-W</code>, <code>--watch-fencing</code></dt>
-<dd>Listen for fencing events. For use with <code>--external-agent</code>, <code>--mail-to</code> and/or <code>--snmp-traps</code> where supported</dd>
-<dt><code>-L</code>, <code>--neg-locations</code>[=<i>value</i>]</dt>
-<dd>Display negative location constraints [optionally filtered by id prefix]</dd>
-<dt><code>-A</code>, <code>--show-node-attributes</code></dt>
-<dd>Display node attributes</dd>
-<dt><code>-D</code>, <code>--hide-headers</code></dt>
-<dd>Hide all headers</dd>
-<dt><code>-R</code>, <code>--show-detail</code></dt>
-<dd>Show more details (node IDs, individual clone instances)</dd>
-<dt><code>-b</code>, <code>--brief</code></dt>
+<p>Pacemaker – Part of the Pacemaker cluster resource manager</p> <h2>SYNOPSIS</h2>
+<pre><code>crm_mon [options]</code></pre><h2>DESCRIPTION</h2>
+<p>Provides a summary of cluster's current state.</p>
+<p>Outputs varying levels of detail in a number of different formats.</p> <h2>OPTIONS</h2> <h3>Help Options:</h3>
+<dl> 
+<dt><b>-h</b>, <b>--help</b></dt> 
+<dd>Show help options</dd> 
+<dt><b>--help-all</b></dt> 
+<dd>Show all help options</dd> 
+<dt><b>--help-output</b></dt> 
+<dd>Show output help</dd> 
+<dt><b>--help-display</b></dt> 
+<dd>Show display options</dd> 
+<dt><b>--help-additional</b></dt> 
+<dd>Show additional options</dd> 
+<dt><b>--help-deprecated</b></dt> 
+<dd>Show deprecated options</dd>
+</dl> <h3>Output Options:</h3>
+<dl> 
+<dt><b>--output-as</b>=<i>FORMAT</i></dt> 
+<dd>Specify output format as one of: console (default), html, text, xml, none</dd> 
+<dt><b>--output-to</b>=<i>DEST</i></dt> 
+<dd>Specify file name for output (or &quot;-&quot; for stdout)</dd> 
+<dt><b>--html-cgi</b></dt> 
+<dd>Add CGI headers (requires <b>--output-as</b>=<i>html</i>)</dd> 
+<dt><b>--html-stylesheet</b>=<i>URI</i></dt> 
+<dd>Link to an external stylesheet (requires <b>--output-as</b>=<i>html</i>)</dd> 
+<dt><b>--html-title</b>=<i>TITLE</i></dt> 
+<dd>Specify a page title (requires <b>--output-as</b>=<i>html</i>)</dd>
+</dl> <h3>Display Options:</h3>
+<dl> 
+<dt><b>-I</b>, <b>--include</b>=<i>SECTION</i>(s)</dt> 
+<dd>A list of sections to include in the output. See `Output Control` help for more information.</dd> 
+<dt><b>-U</b>, <b>--exclude</b>=<i>SECTION</i>(s)</dt> 
+<dd>A list of sections to exclude from the output. See `Output Control` help for more information.</dd> 
+<dt><b>--node</b>=<i>NODE</i></dt> 
+<dd>When displaying information about nodes, show only what's related to the given node, or to all nodes tagged with the given tag</dd> 
+<dt><b>--resource</b>=<i>RSC</i></dt> 
+<dd>When displaying information about resources, show only what's related to the given resource, or to all resources tagged with the given tag</dd> 
+<dt><b>-n</b>, <b>--group-by-node</b></dt> 
+<dd>Group resources by node</dd> 
+<dt><b>-r</b>, <b>--inactive</b></dt> 
+<dd>Display inactive resources</dd> 
+<dt><b>-f</b>, <b>--failcounts</b></dt> 
+<dd>Display resource fail counts</dd> 
+<dt><b>-o</b>, <b>--operations</b></dt> 
+<dd>Display resource operation history</dd> 
+<dt><b>-t</b>, <b>--timing-details</b></dt> 
+<dd>Display resource operation history with timing details</dd> 
+<dt><b>-c</b>, <b>--tickets</b></dt> 
+<dd>Display cluster tickets</dd> 
+<dt><b>-m</b>, <b>--fence-history</b>=<i>LEVEL</i></dt> 
+<dd>Show fence history: 0=off, 1=failures and pending (default without option), 2=add successes (default without value for option), 3=show full history without reduction to most recent of each flavor</dd> 
+<dt><b>-L</b>, <b>--neg-locations</b></dt> 
+<dd>Display negative location constraints [optionally filtered by id prefix]</dd> 
+<dt><b>-A</b>, <b>--show-node-attributes</b></dt> 
+<dd>Display node attributes</dd> 
+<dt><b>-D</b>, <b>--hide-headers</b></dt> 
+<dd>Hide all headers</dd> 
+<dt><b>-R</b>, <b>--show-detail</b></dt> 
+<dd>Show more details (node IDs, individual clone instances)</dd> 
+<dt><b>--show-description</b></dt> 
+<dd>Show resource descriptions</dd> 
+<dt><b>-b</b>, <b>--brief</b></dt> 
 <dd>Brief output</dd>
-<dt><code>-j</code>, <code>--pending</code></dt>
-<dd>Display pending state if &#8216;record-pending&#8217; is enabled</dd></dl>
-<h3>Additional Options:</h3>
-<dl>
-<dt><code>-i</code>, <code>--interval</code>=<i>value</i></dt>
-<dd>Update frequency in seconds</dd>
-<dt><code>-1</code>, <code>--one-shot</code></dt>
-<dd>Display the cluster status once on the console and exit</dd>
-<dt><code>-N</code>, <code>--disable-ncurses</code></dt>
-<dd>Disable the use of ncurses</dd>
-<dt><code>-d</code>, <code>--daemonize</code></dt>
-<dd>Run in the background as a daemon</dd>
-<dt><code>-p</code>, <code>--pid-file</code>=<i>value</i></dt>
-<dd>(Advanced) Daemon pid file location</dd>
-<dt><code>-E</code>, <code>--external-agent</code>=<i>value</i></dt>
-<dd>A program to run when resource operations take place.</dd>
-<dt> <code>-e</code>, <code>--external-recipient</code>=<i>value</i> A recipient for your program (assuming you want the program to send something to someone).</dt></dl>
-<h2>Examples</h2>
-<dd>Display the cluster status on the console with updates as they occur:</dd>
-<dl>
-<dd># crm_mon</dd></dl>
-<p> Display the cluster status on the console just once then exit:</p>
-<dl>
-<dd># crm_mon -1</dd></dl>
-<p> Display your cluster status, group resources by node, and include inactive resources in the list:</p>
-<dl>
-<dd># crm_mon --group-by-node --inactive</dd></dl>
-<p> Start crm_mon as a background daemon and have it write the cluster status to an HTML file:</p>
-<dl>
-<dd># crm_mon --daemonize --as-html /path/to/docroot/filename.html</dd></dl>
-<p> Start crm_mon and export the current cluster status as xml to stdout, then exit.:</p>
-<dl>
-<dd># crm_mon --as-xml</dd></dl>
-<h2>Author</h2>
-<p>Written by Andrew Beekhof</p>
-<h2>Reporting Bugs</h2>
-<p>Report bugs to pacemaker [at] oss.clusterlabs.org</p>
+</dl> <h3>Additional Options:</h3>
+<dl> 
+<dt><b>-i</b>, <b>--interval</b>=<i>TIMESPEC</i></dt> 
+<dd>Update frequency (default is 5 seconds). Note: When run interactively on a live cluster, the display will be updated automatically whenever the cluster configuration or status changes.</dd> 
+<dt><b>-1</b>, <b>--one-shot</b></dt> 
+<dd>Display the cluster status once and exit</dd> 
+<dt><b>-d</b>, <b>--daemonize</b></dt> 
+<dd>Run in the background as a daemon. Requires at least one of <b>--output-to</b> and <b>--external-agent</b>.</dd> 
+<dt><b>-p</b>, <b>--pid-file</b>=<i>FILE</i></dt> 
+<dd>(Advanced) Daemon pid file location</dd> 
+<dt><b>-E</b>, <b>--external-agent</b>=<i>FILE</i></dt> 
+<dd>A program to run when resource operations take place</dd> 
+<dt><b>-e</b>, <b>--external-recipient</b>=<i>RCPT</i></dt> 
+<dd>A recipient for your program (assuming you want the program to send something to someone).</dd> 
+<dt><b>-W</b>, <b>--watch-fencing</b></dt> 
+<dd>Listen for fencing events. For use with <b>--external-agent</b>.</dd>
+</dl> <h3>Deprecated Options:</h3>
+<dl> 
+<dt><b>-X</b>, <b>--as-xml</b></dt> 
+<dd>Write cluster status as XML to stdout. This will enable one-shot mode. Use <b>--output-as</b>=<i>xml</i> instead.</dd>
+</dl> <h3>Application Options:</h3>
+<dl> 
+<dt>-$, <b>--version</b></dt> 
+<dd>Display software version and exit</dd> 
+<dt><b>-V</b>, <b>--verbose</b></dt> 
+<dd>Increase debug output (may be specified multiple times)</dd> 
+<dt><b>-Q</b>, <b>--quiet</b></dt> 
+<dd>Be less descriptive in output.</dd>
+</dl> <h2>NOTES</h2>
+<p>Time Specification:</p>
+<p>The TIMESPEC in any command line option can be specified in many different formats. It can be an integer number of seconds, a number plus units (us/usec/ms/msec/s/sec/m/min/h/hr), or an ISO 8601 period specification.</p> <h2>OUTPUT CONTROL</h2>
+<p>By default, a particular set of sections are written to the output destination. The default varies based on the output format: XML includes all sections by default, while other output formats include less. This set can be modified with the <b>--include</b> and <b>--exclude</b> command line options. Each option may be passed multiple times, and each can specify a comma-separated list of sections. The options are applied to the default set, in order from left to right as they are passed on the command line. For a list of valid sections, pass <b>--include</b>=<i>list</i> or <b>--exclude</b>=<i>list</i>.</p> <h2>INTERACTIVE USE</h2>
+<p>When run interactively, crm_mon can be told to hide and show various sections of output. To see a help screen explaining the options, press '?'. Any key stroke aside from those listed will cause the screen to refresh.</p> <h2>EXAMPLES</h2>
+<p>Display the cluster status on the console with updates as they occur:</p>
+<dl> 
+ 
+<dd>crm_mon</dd>
+</dl>
+<p>Display the cluster status once and exit:</p>
+<dl> 
+ 
+<dd>crm_mon -1</dd>
+</dl>
+<p>Display the cluster status, group resources by node, and include inactive resources in the list:</p>
+<dl> 
+ 
+<dd>crm_mon --group-by-node --inactive</dd>
+</dl>
+<p>Start crm_mon as a background daemon and have it write the cluster status to an HTML file:</p>
+<dl> 
+ 
+<dd>crm_mon --daemonize --output-as html --output-to /path/to/docroot/filename.html</dd>
+</dl>
+<p>Display the cluster status as XML:</p>
+<dl> 
+ 
+<dd>crm_mon --output-as xml</dd>
+</dl> <h2>AUTHOR</h2>
+<p>Written by Andrew Beekhof and the Pacemaker project contributors</p>

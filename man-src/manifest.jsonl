@@ -49644,7 +49644,7 @@
 {"id": 344543, "section": "8", "name": "create-cracklib-dict", "url": "/docs/linux/man/8-create-cracklib-dict/", "title": "create-cracklib-dict(8)", "description": "create-cracklib-dict – Check passwords using libcrack2"}
 {"id": 344544, "section": "8", "name": "createrepo", "url": "/docs/linux/man/8-createrepo/", "title": "createrepo(8)", "description": "createrepo – Create repomd (xml-rpm-metadata) repository"}
 {"id": 344545, "section": "8", "name": "createrepo_c", "url": "/docs/linux/man/8-createrepo_c/", "title": "createrepo_c(8)", "description": "createrepo_c – Create rpm-md format (xml-rpm-metadata) repository"}
-{"id": 344546, "section": "8", "name": "criu", "url": "/docs/linux/man/8-criu/", "title": "criu(8)", "description": "criu – checkpoint/restore in userspace"}
+{"id": 344546, "section": "8", "name": "criu", "url": "/docs/linux/man/8-criu/", "title": "criu(8)", "description": "NAME criu – checkpoint/restore in userspace"}
 {"id": 344547, "section": "8", "name": "crlhelper", "url": "/docs/linux/man/8-crlhelper/", "title": "crlhelper(8)", "description": "crlhelper – Helper program used to store-and-forward CRLs"}
 {"id": 344548, "section": "8", "name": "crm_attribute", "url": "/docs/linux/man/8-crm_attribute/", "title": "crm_attribute(8)", "description": "Pacemaker – Part of the Pacemaker cluster resource manager"}
 {"id": 344549, "section": "8", "name": "crm_diff", "url": "/docs/linux/man/8-crm_diff/", "title": "crm_diff(8)", "description": "Pacemaker – Part of the Pacemaker cluster resource manager"}
@@ -49760,7 +49760,7 @@
 {"id": 344659, "section": "8", "name": "ddpt", "url": "/docs/linux/man/8-ddpt/", "title": "ddpt(8)", "description": "ddpt – copies data between files and storage devices. Support for devices that understand the SCSI command set."}
 {"id": 344660, "section": "8", "name": "ddptctl", "url": "/docs/linux/man/8-ddptctl/", "title": "ddptctl(8)", "description": "ddptctl – helper/auxiliary utility for ddpt"}
 {"id": 344661, "section": "8", "name": "ddupdate-config", "url": "/docs/linux/man/8-ddupdate-config/", "title": "ddupdate-config(8)", "description": "dddupdate-config – ddupdate configuration file setup tool."}
-{"id": 344662, "section": "8", "name": "ddupdate", "url": "/docs/linux/man/8-ddupdate/", "title": "ddupdate(8)", "description": "ddupdate – Update dns data for dynamic IP addresses"}
+{"id": 344662, "section": "8", "name": "ddupdate", "url": "/docs/linux/man/8-ddupdate/", "title": "ddupdate(8)", "description": "ddupdate – Update DNS data for dynamic IP addresses"}
 {"id": 344663, "section": "8", "name": "debbuild", "url": "/docs/linux/man/8-debbuild/", "title": "debbuild(8)", "description": "debbuild — Build Debian-compatible .deb packages from RPM .spec files"}
 {"id": 344664, "section": "8", "name": "debootstrap", "url": "/docs/linux/man/8-debootstrap/", "title": "debootstrap(8)", "description": "debootstrap – Bootstrap a basic Debian system"}
 {"id": 344665, "section": "8", "name": "debugfs", "url": "/docs/linux/man/8-debugfs/", "title": "debugfs(8)", "description": ""}
@@ -49854,7 +49854,7 @@
 {"id": 344753, "section": "8", "name": "dnf-plugin-protected_packages", "url": "/docs/linux/man/8-dnf-plugin-protected_packages/", "title": "dnf-plugin-protected_packages(8)", "description": "dnf.plugin.protected_packages – DNF protected_packages Plugin"}
 {"id": 344754, "section": "8", "name": "dnf-plugin-repoquery", "url": "/docs/linux/man/8-dnf-plugin-repoquery/", "title": "dnf-plugin-repoquery(8)", "description": "dnf.plugin.repoquery – DNF repoquery Plugin"}
 {"id": 344755, "section": "8", "name": "dnsblog", "url": "/docs/linux/man/8-dnsblog/", "title": "dnsblog(8)", "description": "dnsblog – Postfix DNS allow/denylist logger"}
-{"id": 344756, "section": "8", "name": "dnscache", "url": "/docs/linux/man/8-dnscache/", "title": "dnscache(8)", "description": "dnscache – djbdns DNS cache daemon."}
+{"id": 344756, "section": "8", "name": "dnscache", "url": "/docs/linux/man/8-dnscache/", "title": "dnscache(8)", "description": "dnscache – a DNS cache."}
 {"id": 344757, "section": "8", "name": "dnscrypt-proxy", "url": "/docs/linux/man/8-dnscrypt-proxy/", "title": "dnscrypt-proxy(8)", "description": "dnscrypt-proxy – A DNSCrypt forwarder"}
 {"id": 344758, "section": "8", "name": "dnsmasq", "url": "/docs/linux/man/8-dnsmasq/", "title": "dnsmasq(8)", "description": "dnsmasq – A lightweight DHCP and caching DNS server."}
 {"id": 344759, "section": "8", "name": "dnsmasq_selinux", "url": "/docs/linux/man/8-dnsmasq_selinux/", "title": "dnsmasq_selinux(8)", "description": "dnsmasq_selinux – Security Enhanced Linux Policy for the dnsmasq processes"}

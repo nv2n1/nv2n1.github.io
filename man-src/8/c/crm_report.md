@@ -7,62 +7,60 @@ url: "/docs/linux/man/8-crm_report/"
 description: "crm_report – Part of the Pacemaker cluster resource manager"
 ---
 
-<p>crm_report &#8211; Part of the Pacemaker cluster resource manager</p>
-<h2>Synopsis</h2>
-<p><code>crm_report</code> <i>--from date-time </i>[<i>--to date-time</i>] [<i>additional options</i>] [<i>dest</i>]</p>
-<h2>Description</h2>
-<p>crm_report &#8211; Create a tarball containing everything needed when reporting cluster problems</p>
-<h2>Options</h2>
-<dl>
-<dt><code>-V</code></dt>
-<dd>increase verbosity</dd>
-<dt><code>-v</code>,&#8211;version</dt>
-<dd>software version</dd>
-<dt><code>--features</code></dt>
-<dd>software features</dd>
-<dt><code>-f</code>, <code>--from</code> time</dt>
-<dd>time prior to problems beginning: &quot;YYYY-M-D H:M:S&quot; (do not forget the quotes)</dd>
-<dt><code>-t</code>, <code>--to</code> time</dt>
-<dd>time at which all problems were resolved: &quot;YYYY-M-D H:M:S&quot; (default: &#8216;now&#8217;)</dd>
-<dt><code>-T</code>, <code>--cts</code> test</dt>
-<dd>CTS test or set of tests to extract</dd>
-<dt><code>--cts-log</code></dt>
-<dd>CTS master logfile</dd>
-<dt><code>-n</code>, <code>--nodes</code> nodes</dt>
-<dd>node names for this cluster only needed if the cluster is not active on the current machine accepts both <code>-n</code> &quot;a b&quot; and <code>-n</code> a <code>-n</code> b</dd>
-<dt><code>-l</code>, <code>--logfile</code> file</dt>
-<dd>log file to collect, normally this will be determined automatically</dd>
-<dt><code>-p</code> patt</dt>
-<dd>additional regular expression to match variables to be removed (default: &quot;passw.*&quot;)</dd>
-<dt><code>-L</code> patt</dt>
-<dd>additional regular expression to match in log files for analysis (default: CRIT: ERROR:)</dd>
-<dt><code>-M</code></dt>
-<dd>collect only the logs specified by <code>-l</code></dd>
-<dt><code>-S</code>, <code>--single-node</code></dt>
-<dd>single node operation; don&#8217;t try to start report collectors on other nodes</dd>
-<dt><code>-c</code>, <code>--cluster</code> type</dt>
-<dd>force the cluster type (corosync,openais,heartbeat,logmaster)</dd>
-<dt><code>-A</code>, <code>--openais</code></dt>
-<dd>force the cluster type to be OpenAIS</dd>
-<dt><code>-C</code>, <code>--corosync</code></dt>
-<dd>force the cluster type to be CoroSync</dd>
-<dt><code>-H</code>, <code>--heartbeat</code></dt>
-<dd>force the cluster type to be Heartbeat</dd>
-<dt><code>-u</code>, <code>--user</code> user</dt>
-<dd>ssh username for cluster nodes (default: root)</dd>
-<dt><code>-D</code>, <code>--depth</code></dt>
-<dd>search depth to use when attempting to locate files</dd>
-<dt><code>-e</code>, <code>--rsh</code></dt>
-<dd>specify the remote shell to use (default: ssh <code>-T</code>)</dd>
-<dt><code>--sos-mode</code></dt>
-<dd>use defaults suitable for being called by sosreport tool (behavior subject to change and not useful to end users)</dd>
-<dt><code>--dest</code></dt>
-<dd>a custom destination directory/file</dd>
-<dt>dest</dt>
-<dd>a custom destination directory/file</dd></dl>
-<p> crm_report works best when run from a cluster node on a running cluster, but can be run from a stopped cluster node or a Pacemaker Remote node. </p>
-<p> If neither <code>--nodes</code> nor <code>--single-node</code> is given, crm_report will guess the node list, but may have trouble detecting Pacemaker Remote nodes. Unless <code>--single-node</code> is given, the node names (whether specified by <code>--nodes</code> or detected automatically) must be resolvable and reachable via ssh.</p>
-<h2>Examples</h2>
-<dl>
-<dd>crm_report -f &quot;2011-12-14 13:05:00&quot; unexplained-apache-failure crm_report -f 2011-12-14 -t 2011-12-15 something-that-took-multiple-days crm_report -f 13:05:00 -t 13:12:00 brief-outage </dd>
+<p>crm_report – Part of the Pacemaker cluster resource manager</p> <h2>SYNOPSIS</h2>
+<pre><code>crm_report [options] [DEST]</code></pre><h2>DESCRIPTION</h2>
+<p>crm_report - Create archive of everything needed when reporting cluster problems</p> <h3>Required option:</h3>
+<dl> 
+<dt><b>-f</b>, <b>--from</b> TIME</dt> 
+<dd>time prior to problems beginning (as &quot;YYYY-M-D H:M:S&quot; including the quotes)</dd>
+</dl> <h2>OPTIONS</h2>
+<dl> 
+<dt><b>-V</b></dt> 
+<dd>increase verbosity (may be specified multiple times)</dd> 
+<dt><b>-h</b>, <b>--help</b></dt> 
+<dd>display this message</dd> 
+<dt><b>-v</b>, <b>--version</b></dt> 
+<dd>display software version</dd> 
+<dt><b>--features</b></dt> 
+<dd>display software features</dd> 
+<dt><b>-t</b>, <b>--to</b> TIME</dt> 
+<dd>time at which all problems were resolved (as &quot;YYYY-M-D H:M:S&quot; including the quotes; default &quot;now&quot;)</dd> 
+<dt><b>-T</b>, <b>--cts</b> TEST</dt> 
+<dd>CTS test or set of tests to extract</dd> 
+<dt><b>--cts-log</b></dt> 
+<dd>CTS master logfile</dd> 
+<dt><b>-n</b>, <b>--nodes</b> NODES</dt> 
+<dd>node names for this cluster (only needed if cluster is not active on this host; accepts <b>-n</b> &quot;a b&quot; or <b>-n</b> a <b>-n</b> b)</dd> 
+<dt><b>-M</b></dt> 
+<dd>do not search for cluster logs</dd> 
+<dt><b>-l</b>, <b>--logfile</b> FILE</dt> 
+<dd>log file to collect (in addition to detected logs if <b>-M</b> is not specified; may be specified multiple times)</dd> 
+<dt><b>-p</b> PATT</dt> 
+<dd>additional regular expression to match variables to be masked in output (default: &quot;passw.*&quot;)</dd> 
+<dt><b>-L</b> PATT</dt> 
+<dd>additional regular expression to match in log files for analysis (default: CRIT: ERROR:)</dd> 
+<dt><b>-S</b>, <b>--single-node</b></dt> 
+<dd>don't attempt to collect data from other nodes</dd> 
+<dt><b>-c</b>, <b>--cluster</b> TYPE</dt> 
+<dd>force the cluster type instead of detecting (currently only corosync is supported)</dd> 
+<dt><b>-C</b>, <b>--corosync</b></dt> 
+<dd>force the cluster type to be corosync</dd> 
+<dt><b>-u</b>, <b>--user</b> USER</dt> 
+<dd>username to use when collecting data from other nodes (default root)</dd> 
+<dt><b>-D</b>, <b>--max-depth</b></dt> 
+<dd>search depth to use when attempting to locate files</dd> 
+<dt><b>-e</b>, <b>--rsh</b></dt> 
+<dd>command to use to run commands on other nodes (default ssh <b>-T</b>)</dd> 
+<dt><b>-d</b>, <b>--as-directory</b></dt> 
+<dd>leave result as a directory tree instead of archiving</dd> 
+<dt><b>--sos-mode</b></dt> 
+<dd>use defaults suitable for being called by sosreport tool (behavior subject to change and not useful to end users)</dd> 
+<dt>DEST, <b>--dest</b> DEST</dt> 
+<dd>custom destination directory or file name</dd>
+</dl>
+<p>crm_report works best when run from a cluster node on a running cluster, but can be run from a stopped cluster node or a Pacemaker Remote node.</p>
+<p>If neither <b>--nodes</b> nor <b>--single-node</b> is given, crm_report will guess the node list, but may have trouble detecting Pacemaker Remote nodes. Unless <b>--single-node</b> is given, the node names (whether specified by <b>--nodes</b> or detected automatically) must be resolvable and reachable via the command specified by <b>-e</b>/--rsh using the user specified by <b>-u</b>/--user.</p> <h2>EXAMPLES</h2>
+<dl> 
+ 
+<dd>crm_report -f &quot;2011-12-14 13:05:00&quot; unexplained-apache-failure crm_report -f 2011-12-14 -t 2011-12-15 something-that-took-multiple-days crm_report -f 13:05:00 -t 13:12:00 brief-outage</dd>
 </dl>

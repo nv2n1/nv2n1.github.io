@@ -7,115 +7,79 @@ url: "/docs/linux/man/8-ddptctl/"
 description: "ddptctl – helper/auxiliary utility for ddpt"
 ---
 
-<p>ddptctl &#8211; helper/auxiliary utility for ddpt</p>
-<h2>Synopsis</h2>
-<p><code>ddptctl</code> [<i>--abort</i>] [<i>--all_toks</i>] [<i>--block</i>] [<i>--del_tkn</i>] [<i>--help</i>] [<i>--immed</i>] [<i>--info</i>] [<i>--list_id=LID</i>] [<i>--oir=OIR</i>] [<i>--poll</i>] [<i>--pt=GL</i>] [<i>--receive</i>] [<i>--rtf=RTF</i>] [<i>--rtype=RTYPE</i>] [<i>--size</i>] [<i>--timeout=ITO[,CMD]</i>] [<i>--verbose</i>] [<i>--version</i>] [<i>--wut=SL</i>] [<i>DEVICE</i>]</p>
-<h2>Description</h2>
-<p>This utility is a helper/auxiliary for the ddpt utility which copies data between or within SCSI devices (logical units). While ddpt&#8217;s command line syntax is modelled on that of the POSIX dd command, this utility has a more standard Unix command line syntax with both short and long variants of each option. </p>
-<p> The T10 committee defines a family of SCSI commands for offloaded copy. The central (but not the only) command is EXTENDED COPY often shortened to XCOPY or xcopy. There are now two generations of xcopy, the older one is given the suffix &quot;LID1&quot; and the newer one: &quot;LID4&quot;. There is a subset of XCOPY(LID4) that supports disk to disk copies and is based on the SBC-3 commands: POPULATE TOKEN (PT) and WRITE USING TOKEN (WUT). ODX is a market name that has become associated with this subset. This utility can issue PT, WUT and related commands, read the Third Party Copy VPD page and perform several other housekeeping tasks. </p>
-<p> The xcopy family of commands are described in the SPC-4 and SBC-3 documents found at <a rel="nofollow" href="http://www.t10.org">http://www.t10.org</a> .</p>
-<h2>Options</h2>
+<p>ddptctl – helper/auxiliary utility for ddpt</p> <h2>SYNOPSIS</h2>
+<pre><code>ddptctl [--abort] [--all_toks] [--block] [--del_tkn] [--flexible] [--help] [--immed] [--info] [--list_id=LID] [--oir=OIR] [--poll] [--pt=GL] [--readonly] [--prefer_rcs] [--receive] [--rtf=RTF] [--rtype=RTYPE] [--size] [--timeout=ITO[,CMD]] [--verbose] [--version] [--wut=SL] [DEVICE]</code></pre><h2>DESCRIPTION</h2>
+<p>This utility is a helper/auxiliary for the ddpt utility which copies data between or within SCSI devices (logical units). While ddpt's command line syntax is modelled on that of the POSIX dd command, this utility has a more standard Unix command line syntax with both short and long variants of each option.</p>
+<p>The T10 committee defines a family of SCSI commands for offloaded copy. The central (but not the only) command is EXTENDED COPY often shortened to XCOPY or xcopy. There are now two generations of xcopy, the older one is given the suffix &quot;LID1&quot; and the newer one: &quot;LID4&quot;. There is a subset of XCOPY(LID4) that supports disk to disk copies and is based on the SBC-3 commands: POPULATE TOKEN (PT) and WRITE USING TOKEN (WUT). ODX is a market name that has become associated with this subset. This utility can issue PT, WUT and related commands, read the Third Party Copy VPD page and perform several other housekeeping tasks.</p>
+<p>The xcopy family of commands are described in the SPC-4,5 and SBC-3,4 documents found at https://www.t10.org .</p>
+<p>Apart from PT and WUT, other command abbreviations used below are RRTI for the RECEIVE ROD TOKEN INFORMATION command and RCS for the RECEIVE COPY STATUS(LID4) command.</p> <h2>OPTIONS</h2>
 <p>Arguments to long options are mandatory for short options as well.</p>
-<dl>
-<dt><code>-A</code>, <code>--abort</code></dt>
-<dd>this option will issue the COPY OPERATION ABORT command with the <i>LID</i> given in the <i>--list_id=LID</i> option. If the <i>--list_id=LID</i> option is not given then its default <i>LID</i> (257) is used. If there is an xcopy operation ongoing on this I-T nexus (i.e. issued by this machine to any LU sharing the same target) using that <i>LID</i> then the copy is aborted. Note there is a sense key (COPY ABORTED) indicating some but not all data has been copied due to this action.</dd>
-<dt><code>-a</code>, <code>--all_toks</code></dt>
-<dd>send the REPORT ALL ROD TOKENS SCSI command to <i>DEVICE</i> and decode the response. An ODX implementation is not required to support this command.</dd>
-<dt><code>-B</code>, <code>--block</code></dt>
-<dd>treat <i>DEVICE</i> as a block device when checking its <i>--size</i>. The default action of this utility is to treat <i>DEVICE</i> as a SCSI pass-through device.</dd>
-<dt><code>-D</code>, <code>--del_tkn</code></dt>
-<dd>set the DEL_TKN bit in a WUT command (default: clear the DEL_TKN bit). Since an ODX copy manager deletes the ROD Token after is has been fully copied from (once), this option is typically not needed. It may be useful for long-lived ROD Tokens that have only been partially written from (or not used at all) and are no longer needed.<br/>
- To delete an unused ROD Token a degenerate scatter list seems to be acceptable (e.g. &#8216;--wut=0,0 --del_tkn&#8217;).</dd>
-<dt><code>-h</code>, <code>--help</code></dt>
-<dd>outputs the usage message summarizing command line options then exits.</dd>
-<dt><code>-I</code>, <code>--immed</code></dt>
-<dd>set the IMMED bit in the PT or WUT command. When given the PT and WUT commands return promptly before the data transfer is complete; then this utility exits. The user should then invoke the utility again with the <i>--poll</i> option and the same <i>LID</i> and <i>DEVICE</i> to await completion and receive the final transfer count. The default action of PT and WUT (i.e. without this option) is to wait for completion (i.e. all data transferred or an error occurs) before exiting this utility.</dd>
-<dt><code>-i</code>, <code>--info</code></dt>
-<dd>when the <i>DEVICE</i> argument is given then check its Third Party Copy VPD page and print out anything found. Also check if the 3PC bit is set in the standard INQUIRY response.<br/>
- If the <i>DEVICE</i> argument is not given and the <i>--rtf=RTF</i> option is given then decode part of the ROD Token held in the <i>--RTF</i> file. SPC-4 defines some parts of a ROD Token that can be decoded but does not require the copy manager to set these fields; so many fields may appear as zeros. A <i>--RTF</i> file that has been generated by the ddpt utility may contain multiple ROD Tokens, each optionally followed by an 8 byte &quot;number of bytes represented&quot; integer. They are all decoded, based on <i>--RTF</i> file length which should either be a multiple of 512 or 520 bytes.</dd>
-<dt><code>-l</code>, <code>--list_id</code>=<i>LID</i></dt>
-<dd><i>LID</i> is a list identifier which is used to associate an originating xcopy command (e.g. PT or WUT) with a follow-up command that retrieves information or aborts the operation. T10 requires active <i>LID</i>s to be unique on a given I-T nexus. An I-T nexus is the current machine (more precisely a HBA if a machine has two or more) and a specific target which will contain one or more logical units (LUs) of which <i>DEVICE</i> is one. If the <i>DEVICE</i>&#8216;s copy manager feels that rather complex condition has not been met then an error is generated with sense data that decodes to &quot;operation in progress&quot;. Rather than try to work out who is doing what elsewhere, try another <i>LID</i> value.<br/>
- The default value for <i>LID</i> is 257.</dd>
-<dt><code>-O</code>, <code>--oir</code>=<i>OIR</i></dt>
-<dd><i>OIR</i> is the Offset In ROD, a field in the WUT command. It may be be used together with the <i>--wut=SL</i> option. Its default value is 0 and its units are the logical block size of <i>DEVICE</i>.</dd>
-<dt><code>-p</code>, <code>--poll</code></dt>
-<dd>send RECEIVE ROD TOKEN INFORMATION SCSI commands (RRTIs) to the <i>DEVICE</i> using the <i>LID</i> (i.e. from the <i>--list_id=LID</i> option). If a copy status is received indicating the operation is ongoing, then this SCSI command is sent periodically (as suggested by the previous RRTI command or 500 milliseconds) until some other copy status is detected. If the <i>--list_id=LID</i> option is not given then a <i>LID</i> of 257 is assumed.<br/>
- If the originating xcopy command was POPULATE TOKEN and the RRTI command indicates that it has completed successfully then the associated ROD Token (returned in the RRTI response) is written to the <i>RTF</i> file. If the <i>--rtf=RTF</i> option is not given then the ROD token is written to a file called ddptctl_rod_tok.bin in the current directory.</dd>
-<dt><code>-P</code>, <code>--pt</code>=<i>GL</i></dt>
-<dd>send a POPULATE TOKEN (PT) command with the given gather list. The format of <i>GL</i> is given in the NOTES section. If used without the <i>--immed</i> option then this utility, after the PT command finishes successfully, will call the RRTI command. When the RRTI command finishes, potentially with a new ROD Token, this utility will exit. Prior to that exit, if a new ROD Token is available and the <i>--rtf=RTF</i> option is given then that ROD Token is written to the <i>RTF</i> file. If the <i>--rtf=RTF</i> option is not given then the ROD token is written to a file called ddptctl_rod_tok.bin in the current directory.<br/>
- If the <i>--immed</i> option is given this utility will exit after the PT command finishes. To complete the operation this utility should be invoked again with the <i>--poll</i> option and the same <i>DEVICE</i>.</dd>
-<dt><code>-R</code>, <code>--receive</code></dt>
-<dd>send the RECEIVE ROD TOKEN INFORMATION SCSI command (RRTI) to the <i>DEVICE</i> using the <i>LID</i> (i.e. from the <i>--list_id=LID</i> option). If the <i>--list_id=LID</i> option is not given then a <i>LID</i> of 257 is assumed.<br/>
- If the originating xcopy command was POPULATE TOKEN and the RRTI command indicates that it has completed successfully then the associated ROD Token (returned in the RRTI response) is written to the <i>RTF</i> file. If the <i>--rtf=RTF</i> option is not given then the ROD token is written to a file called ddptctl_rod_tok.bin in the current directory.</dd>
-<dt><code>-r</code>, <code>--rtf</code>=<i>RTF</i></dt>
-<dd>when <i>RTF</i> is a file containing an ODX ROD Token or the name of a file the ROD Token is to be written to. A ROD Token used by ODX is 512 bytes long. If the <i>RTF</i> file was produced by the ddpt utility then it might contain multiple ROD Tokens, each optionally followed by an 8 byte integer containing the &quot;number of bytes represented&quot; by the preceding ROD Token.<br/>
- If an <i>RTF</i> file with multiple ROD Tokens is given to this utility with <i>--wut=SL</i> then only the first ROD Token is used. If an <i>RTF</i> file is being decoded (i.e. no <i>DEVICE</i> argument given) then all ROD Tokens are decoded.</dd>
-<dt><code>-t</code>, <code>--rtype</code>=<i>RTYPE</i></dt>
-<dd>where <i>RTYPE</i> is the ROD Type, a field in the PT command (apart from &quot;zero&quot;). The default value (0) indicates that the copy manager (in the <i>DEVICE</i>) decides. <i>RTYPE</i> can be a decimal number, a hex number (prefixed by 0x or with a &quot;h&quot; appended) or one of &quot;pit-def&quot;, &quot;pit-vuln&quot;, &quot;pit-pers&quot;, &quot;pit-any&quot; or &quot;zero&quot;. The final truncated word can be spelt out (e.g. &quot;pit-vulnerable&quot;). The &quot;pit-&quot; lead-in stands for &quot;point in time&quot; copy.<br/>
- The &quot;zero&quot; is a special case and is not given to a PT command. Instead it causes a special Block Device Zero Token to be created that can be used with the <i>--wut=SL</i> option to write blocks of zeros to the given <i>DEVICE</i>.</dd>
-<dt><code>-s</code>, <code>--size</code></dt>
-<dd>prints the number of blocks and the size of each block for the given <i>DEVICE</i>. Protection information is printed if available. By default uses the pass-through interface and the READ CAPACITY command to obtain this information. If the <i>--block</i> option is given then the block layer in the OS is query for size information (and protection information is not reported).</dd>
-<dt><code>-T</code>, <code>--timeout</code>=<i>ITO[,CMD]</i></dt>
-<dd>where <i>ITO</i> is the inactivity timeout (units: seconds) given to the PT command. The default is 0 in which case the copy manager uses its own default which is shown in the Third party Copy VPD page.<br/>
- <i>CMD</i> is the SCSI command timeout (units: seconds) applied to SCSI commands issued by this utility; default is 0 which is translated to 600 seconds for originating xcopy commands (e.g. PT and WUT) and 60 seconds for other commands. Best not to trigger command timeouts.</dd>
-<dt><code>-v</code>, <code>--verbose</code></dt>
-<dd>increase the level of verbosity, (i.e. debug output).</dd>
-<dt><code>-V</code>, <code>--version</code></dt>
-<dd>print the version string and then exit.</dd>
-<dt><code>-w</code>, <code>--wut</code>=<i>SL</i></dt>
-<dd>send a WRITE USING TOKEN (WUT) command with the given scatter list. The format of <i>SL</i> is given in the NOTES section. This option requires the <i>--rtf=RTF</i> option to supply the ROD Token. If used without the <i>--immed</i> option then after the WUT command finishes successfully this utility will call the RRTI command. When the RRTI command finishes this utility will exit.<br/>
- If the <i>--immed</i> option is given this utility will exit after the WUT command finishes. To complete the operation this utility should be invoked again with the <i>--poll</i> option and the same <i>DEVICE</i>.</dd></dl>
-<h2>Notes</h2>
-<p>The scatter gather list given to the <i>--pt=GL</i> and <i>--wut=SL</i> options in the simplest case contains a pair a numbers, separated by a comma. The first number is the starting LBA and the second number is the number of blocks (no bigger than 32 bits) to read to or write from that starting LBA. Another pair of numbers can appear after that forming the second element of a scatter gather list. Starting LBAs can be in any order but T10 prohibits any logical block appearing more than once in a scatter gather list. </p>
-<p> Scatter gather lists can be placed in a file or read from stdin. A file name referring to a file containing a scatter gather list must follow the &quot;@&quot; character (e.g. --pt=@my_sgl.txt&quot;). Reading a list from stdin is indicated by &quot;@-&quot; or &quot;-&quot; (e.g. &quot;&#8211;pt=-&quot;). Scatter gather lists in a file have a looser format and can take spaces and tabs as well as a comma as separators. Anything from and including a &quot;#&quot; on a line is ignored. </p>
-<p> Both the PT and WUT commands are issued &quot;as is&quot; without checking the Third Party Copy VPD page. The copy manager may well reject these commands (with exit status 51: invalid field in parameter list) if the maximum range descriptors field or the maximum token transfer size field are exceeded. </p>
-<p> There is a web page discussing ddptctl and ddpt, XCOPY and ODX at <a rel="nofollow" href="http://sg.danny.cz/sg/ddpt_xcopy_odx.html">http://sg.danny.cz/sg/ddpt_xcopy_odx.html</a></p>
-<h2>Exit Status</h2>
-<p>The exit status of ddptctl is 0 when it is successful. Otherwise the exit status for this utility is the same as that for ddpt. See the EXIT STATUS section in the ddpt man page.</p>
-<h2>Examples</h2>
-<p>First issue a PT command without the <i>--immed</i> option so RRTI is called to complete the operation: </p>
-<pre><code># ddptctl --pt=0x0,10k,20k,5k --rtf=aa.rt /dev/sdb
-PT completes with a transfer count of 15360 [0x3c00]</code></pre>
-<p> The transfer count (10k + 5k == 15360) indicates the operation was successful and the ROD Token is in the aa.rt file. Now use that ROD Token to write to the same locations on /dev/sdc: # ddptctl --rtf=aa.rt --wut=0x0,10k,20k,5k /dev/sdc</p>
-<p>WUT completes with a transfer count of 15360 [0x3c00] So the copy was successful. Now taking a closer look at the ROD token: #ddptctl&#8211; info&#8211; rtf = aa.rt</p>
-<p>Decoding information from ROD Token:</p>
-<p> ROD type: point in time copy &#8211; default [0x800000]</p>
-<p> Copy manager ROD Token identifier: 0x520000710000000c</p>
-<p> Creator Logical Unit descriptor:</p>
-<p>Peripheral Device type: 0x0</p>
-<p>Relative initiator port identifier: 0x0</p>
-<p>designator_type: NAA,  code_set: Binary</p>
-<p>associated with the addressed logical unit</p>
-<p>0x60002ac0000000000000000c00009502</p>
-<p> Number of bytes represented: 0 [0x0]</p>
-<p> Device type specific data (for disk) has block size of 0;<br/>
-unlikely so skip</p>
-<p>    Target device descriptor : unexpected designator type[0x0] T10 does not require implementations to supply much of the above (only the ROD type and the token length) so expect to see some empty fields. To see information about /dev/sdb relevant to ODX, try: # ddptctl --info /dev/sdb</p>
-<p>/dev/sdb [readcap]: num_blks=209715200 [0xc800000], blk_size=512, 107 GB</p>
-<p>3PC (third party copy) bit set in standard INQUIRY response</p>
-<p>Third Party Copy VPD page:</p>
-<p>Block Device ROD Token Limits:</p>
-<p>Maximum Range Descriptors: 8</p>
-<p>Maximum Inactivity Timeout: 60 seconds</p>
-<p>Default Inactivity Timeout: 30 seconds</p>
-<p>Maximum Token Transfer Size: 524288</p>
-<p>Optimal Transfer Count: 524288 That maximum token transfer size [524288 blocks each 512 bytes gives 256 MB] is the largest size a ROD Token created by /dev/sdb can hold. Use that and show the <i>--immed</i> option on the destination: </p>
-<pre><code># ddptctl --pt=0x0,0x80000 --rtf=aa.rt /dev/sdb
-PT completes with a transfer count of 524288 [0x80000]
-# ddptctl --rtf=aa.rt --wut=0x0,0x80000 --immed /dev/sdc
-Started ODX Write Using Token command in immediate mode.
-User may need --list_id=257 on following invocation with --receive or
---poll for completion
-# ddptctl --poll --rtf=aa.rt /dev/sdc
-RRTI for Write using token: Operation completed without errors
-transfer count of 524288 [0x80000]</code></pre>
-<p> To copy larger amounts and/or with a larger number of scatter gather elements (than 8 &quot;range descriptors&quot;) use one of the four ODX variants in the ddpt utility.</p>
-<h2>Authors</h2>
-<p>Written by Douglas Gilbert.</p>
-<h2>Reporting Bugs</h2>
-<p>Report bugs to &lt;dgilbert at interlog dot com&gt;.</p>
-<h2>Copyright</h2>
-<p>Copyright &#169; 2014 Douglas Gilbert<br/>
- This software is distributed under a FreeBSD license. There is NO warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.</p>
-<h2>See Also</h2>
-<p><code>ddpt</code> </p>
+<dl> 
+<dt><b>-A</b>, <b>--abort</b></dt> 
+<dd>this option will issue the COPY OPERATION ABORT command with the <i>LID</i> given in the <i>--list_id=LID</i> option. If the <i>--list_id=LID</i> option is not given then its default <i>LID</i> (257) is used. If there is an xcopy operation ongoing on this I-T nexus (i.e. issued by this machine to any LU sharing the same target) using that <i>LID</i> then the copy is aborted. Note there is a sense key (COPY ABORTED) indicating some but not all data has been copied due to this action.</dd> 
+<dt><b>-a</b>, <b>--all_toks</b></dt> 
+<dd>send the REPORT ALL ROD TOKENS SCSI command to <i>DEVICE</i> and decode the response. An ODX implementation is not required to support this command.</dd> 
+<dt><b>-B</b>, <b>--block</b></dt> 
+<dd>treat <i>DEVICE</i> as a block device when checking its <i>--size</i>. The default action of this utility is to treat <i>DEVICE</i> as a SCSI pass-through device.</dd> 
+<dt><b>-D</b>, <b>--del_tkn</b></dt> 
+<dd>set the DEL_TKN bit in a WUT command (default: clear the DEL_TKN bit). Since an ODX copy manager deletes the ROD Token when its inactivity time-out is reached, this option is typically not needed. It may be useful for long-lived ROD Tokens that are no longer needed. <br/> To delete an unused ROD Token a degenerate scatter list seems to be acceptable (e.g. '--wut=0,0 --del_tkn').</dd> 
+<dt><b>-f</b>, <b>--flexible</b></dt> 
+<dd>this option currently only effects the parsing of sgl_s in files that are in hexadecimal plus they have a leading line with 'HEX' in them. Without this option any such line must be invoked with 'H@' before the filename; in other words the 'H' in the invocation needs to match the HEX in the file. With this option a sgl in a file can be invoked with '@' and if a line with HEX is parsed before any LBA,NUM pairs then it switches to hexadecimal mode; so all the parsed LBA,NUM pairs are assumed to be in hexadecimal.</dd> 
+<dt><b>-h</b>, <b>--help</b></dt> 
+<dd>outputs the usage message summarizing command line options then exits.</dd> 
+<dt><b>-I</b>, <b>--immed</b></dt> 
+<dd>set the IMMED bit in the PT or WUT command. When given the PT and WUT commands return promptly before the data transfer is complete; then this utility exits. The user should then invoke the utility again with the <i>--poll</i> option and the same <i>LID</i> and <i>DEVICE</i> to await completion and receive the final transfer count. The default action of PT and WUT (i.e. without this option) is to wait for completion (i.e. all data transferred or an error occurs) before exiting this utility.</dd> 
+<dt><b>-i</b>, <b>--info</b></dt> 
+<dd>when the <i>DEVICE</i> argument is given then check its Third Party Copy VPD page and print out anything found. Also check if the 3PC bit is set in the standard INQUIRY response. <br/> If the <i>DEVICE</i> argument is not given and the <i>--rtf=RTF</i> option is given then decode part of the ROD Token held in the <i>--RTF</i> file. SPC-4 defines some parts of a ROD Token that can be decoded but does not require the copy manager to set these fields; so many fields may appear as zeros. A <i>--RTF</i> file that has been generated by the ddpt utility may contain multiple ROD Tokens, each optionally followed by an 8 byte &quot;number of bytes represented&quot; integer. They are all decoded, based on <i>--RTF</i> file length which should either be a multiple of 512 or 520 bytes.</dd> 
+<dt><b>-l</b>, <b>--list_id</b>=<i>LID</i></dt> 
+<dd><i>LID</i> is a list identifier which is used to associate an originating xcopy command (e.g. PT or WUT) with a follow-up command that retrieves associated information or aborts the operation. T10 requires each active <i>LID</i> to be unique on a given I-T nexus. An I-T nexus is the current machine (more precisely a HBA if a machine has two or more) and a specific target which will contain one or more logical units (LUs) of which <i>DEVICE</i> is one. If the <i>DEVICE</i>'s copy manager feels that rather complex condition has not been met then an error is generated with sense data that decodes to &quot;operation in progress&quot;. Rather than try to work out who is doing what elsewhere, try another <i>LID</i> value. <br/> The default value for <i>LID</i> is 257.</dd> 
+<dt><b>-O</b>, <b>--oir</b>=<i>OIR</i></dt> 
+<dd><i>OIR</i> is the Offset In ROD, a field in the WUT command. It may be be used together with the <i>--wut=SL</i> option. Its default value is 0 and its units are the logical block size of <i>DEVICE</i>.</dd> 
+<dt><b>-p</b>, <b>--poll</b></dt> 
+<dd>send RRTI (or RCS) command to the <i>DEVICE</i> using the <i>LID</i> (i.e. from the <i>--list_id=LID</i> option). If a copy status is received indicating the operation is ongoing, then this SCSI command is sent periodically (as suggested by the previous RRTI (or RCS) command or every 500 milliseconds) until some other copy status is detected. If the <i>--list_id=LID</i> option is not given then a <i>LID</i> of 257 is assumed. <br/> If the originating xcopy command was POPULATE TOKEN and the RRTI command indicates that it has completed successfully then the associated ROD Token (returned in the RRTI response) is written to the <i>RTF</i> file. If the <i>--rtf=RTF</i> option is not given then the ROD token is written to a file called ddptctl_rod_tok.bin in the current directory.</dd> 
+<dt><b>-q</b>, <b>--prefer_rcs</b></dt> 
+<dd>prefers using the RECEIVE COPY STATUS (RCS) command over the RRTI command which is the default. This only should be done following a WUT command since after a PT command, the RRTI command is needed to fetch the ROD tokane.</dd> 
+<dt><b>-P</b>, <b>--pt</b>=<i>GL</i></dt> 
+<dd>send a POPULATE TOKEN (PT) command with the given gather list. The format of <i>GL</i> is given in the NOTES section. If used without the <i>--immed</i> option then this utility, after the PT command finishes successfully, will call the RRTI command. When the RRTI command finishes, potentially with a new ROD Token, this utility will exit. Prior to that exit, if a new ROD Token is available and the <i>--rtf=RTF</i> option is given then that ROD Token is written to the <i>RTF</i> file. If the <i>--rtf=RTF</i> option is not given then the ROD token is written to a file called ddptctl_rod_tok.bin in the current directory. <br/> If the <i>--immed</i> option is given this utility will exit after the PT command finishes. To complete the operation this utility should be invoked again with the <i>--poll</i> option and the same <i>DEVICE</i>.</dd> 
+<dt><b>-y</b>, <b>--readonly</b></dt> 
+<dd>open the <i>DEVICE</i> read-only (e.g. in Unix with the O_RDONLY flag). The default is to open it read-write.</dd> 
+<dt><b>-R</b>, <b>--receive</b></dt> 
+<dd>send the RRTI (or RCS) SCSI command to the <i>DEVICE</i> using the <i>LID</i> (i.e. from the <i>--list_id=LID</i> option). If the <i>--list_id=LID</i> option is not given then a <i>LID</i> of 257 is assumed. <br/> If the originating xcopy command was POPULATE TOKEN and the RRTI command indicates that it has completed successfully then the associated ROD Token (returned in the RRTI response) is written to the <i>RTF</i> file. If the <i>--rtf=RTF</i> option is not given then the ROD token is written to a file called ddptctl_rod_tok.bin in the current directory.</dd> 
+<dt><b>-r</b>, <b>--rtf</b>=<i>RTF</i></dt> 
+<dd>when <i>RTF</i> is a file containing an ODX ROD Token or the name of a file the ROD Token is to be written to. A ROD Token used by ODX is 512 bytes long. If the <i>RTF</i> file was produced by the ddpt utility then it might contain multiple ROD Tokens, each optionally followed by an 8 byte integer containing the &quot;number of bytes represented&quot; by the preceding ROD Token. <br/> If an <i>RTF</i> file with multiple ROD Tokens is given to this utility with <i>--wut=SL</i> then only the first ROD Token is used. If an <i>RTF</i> file is being decoded (i.e. no <i>DEVICE</i> argument given) then all ROD Tokens are decoded.</dd> 
+<dt><b>-t</b>, <b>--rtype</b>=<i>RTYPE</i></dt> 
+<dd>where <i>RTYPE</i> is the ROD Type, a field in the PT command (apart from &quot;zero&quot;). The default value (0) indicates that the copy manager (in the <i>DEVICE</i>) decides. <i>RTYPE</i> can be a decimal number, a hex number (prefixed by 0x or with a &quot;h&quot; appended) or one of &quot;pit-def&quot;, &quot;pit-vuln&quot;, &quot;pit-pers&quot;, &quot;pit-cow&quot;, &quot;pit-any&quot; or &quot;zero&quot;. The final truncated word can be spelt out (e.g. &quot;pit-vulnerable&quot;). The &quot;pit-&quot; lead-in stands for &quot;point in time&quot; copy. <br/> The &quot;zero&quot; is a special case and is not given to a PT command. Instead it causes a special Block Device Zero Token to be created that can be used with the <i>--wut=SL</i> option to write blocks of zeros to the given <i>DEVICE</i>.</dd> 
+<dt><b>-s</b>, <b>--size</b></dt> 
+<dd>prints the number of blocks and the size of each block for the given <i>DEVICE</i>. Protection information is printed if available. By default uses the pass-through interface and the READ CAPACITY command to obtain this information. If the <i>--block</i> option is given then the block layer in the OS is query for size information (and protection information is not reported).</dd> 
+<dt><b>-T</b>, <b>--timeout</b>=<i>ITO[,CMD]</i></dt> 
+<dd>where <i>ITO</i> is the inactivity timeout (units: seconds) given to the PT command. The default is 0 in which case the copy manager uses its own default which is shown in the Third party Copy VPD page. <br/> <i>CMD</i> is the SCSI command timeout (units: seconds) applied to SCSI commands issued by this utility; default is 0 which is translated to 600 seconds for originating xcopy commands (e.g. PT and WUT) and 60 seconds for other commands. Best not to trigger command timeouts.</dd> 
+<dt><b>-v</b>, <b>--verbose</b></dt> 
+<dd>increase the level of verbosity, (i.e. debug output).</dd> 
+<dt><b>-V</b>, <b>--version</b></dt> 
+<dd>print the version string and then exit.</dd> 
+<dt><b>-w</b>, <b>--wut</b>=<i>SL</i></dt> 
+<dd>send a WRITE USING TOKEN (WUT) command with the given scatter list. The format of <i>SL</i> is given in the NOTES section. This option requires the <i>--rtf=RTF</i> option to supply the ROD Token. If used without the <i>--immed</i> option then after the WUT command finishes successfully this utility will call the RRTI command. When the RRTI command finishes this utility will exit. <br/> If the <i>--immed</i> option is given this utility will exit after the WUT command finishes. To complete the operation this utility should be invoked again with the <i>--poll</i> option and the same <i>DEVICE</i>.</dd>
+</dl> <h2>NOTES</h2>
+<p>The scatter gather list given to the <i>--pt=GL</i> and <i>--wut=SL</i> options in the simplest case contains a pair a numbers, separated by a comma. The first number is the starting LBA and the second number is the number of blocks (no bigger than 32 bits) to read to or write from that starting LBA. Another pair of numbers can appear after that forming the second element of a scatter gather list. Starting LBAs can be in any order but T10 prohibits any logical block appearing more than once in a scatter gather list.</p>
+<p>Scatter gather lists can be placed in a file or read from stdin. A file name referring to a file containing a scatter gather list must follow the &quot;@&quot; character (e.g. --pt=@my_sgl.txt&quot;). Reading a list from stdin is indicated by &quot;@-&quot; or &quot;-&quot; (e.g. &quot;--pt=-&quot;). Scatter gather lists in a file have a looser format and can take spaces and tabs as well as a comma as separators. Anything from and including a &quot;#&quot; on a line is ignored.</p>
+<p>Both the PT and WUT commands are issued &quot;as is&quot; without checking the Third Party Copy VPD page. The copy manager may well reject these commands (with exit status 51: invalid field in parameter list) if the maximum range descriptors field or the maximum token transfer size field are exceeded.</p>
+<p>There is a web page discussing ddptctl and ddpt, XCOPY and ODX at https://sg.danny.cz/sg/ddpt_xcopy_odx.html</p> <h2>EXIT STATUS</h2>
+<p>The exit status of ddptctl is 0 when it is successful. Otherwise the exit status for this utility is the same as that for ddpt. See the EXIT STATUS section in the ddpt man page.</p> <h2>EXAMPLES</h2>
+<p>First issue a PT command without the <i>--immed</i> option so RRTI is called to complete the operation:</p>
+<p> <br/> # ddptctl --pt=0x0,10k,20k,5k --rtf=aa.rt /dev/sdb <br/> PT completes with a transfer count of 15360 [0x3c00]</p>
+<p>The transfer count (10k + 5k == 15360) indicates the operation was successful and the ROD Token is in the aa.rt file. Now use that ROD Token to write to the same locations on /dev/sdc:</p>
+<p> <br/> # ddptctl --rtf=aa.rt --wut=0x0,10k,20k,5k /dev/sdc <br/> WUT completes with a transfer count of 15360 [0x3c00]</p>
+<p>So the copy was successful. Now taking a closer look at the ROD token:</p>
+<p> <br/> # ddptctl --info --rtf=aa.rt <br/> Decoding information from ROD Token: <br/> ROD type: point in time copy - default [0x800000] <br/> Copy manager ROD Token identifier: 0x520000710000000c <br/> Creator Logical Unit descriptor: <br/> Peripheral Device type: 0x0 <br/> Relative initiator port identifier: 0x0 <br/> designator_type: NAA, code_set: Binary <br/> associated with the addressed logical unit <br/> 0x60002ac0000000000000000c00009502 <br/> Number of bytes represented: 0 [0x0] <br/> Device type specific data (for disk) has block size of 0; unlikely so skip <br/> Target device descriptor: unexpected designator type [0x0]</p>
+<p>T10 does not require implementations to supply much of the above (only the ROD type and the token length) so expect to see some empty fields.</p>
+<p>To see information about /dev/sdb relevant to ODX, try:</p>
+<p> <br/> # ddptctl --info /dev/sdb <br/> /dev/sdb [readcap]: num_blks=209715200 [0xc800000], blk_size=512, 107 GB <br/> 3PC (third party copy) bit set in standard INQUIRY response <br/> Third Party Copy VPD page: <br/> Block Device ROD Token Limits: <br/> Maximum Range Descriptors: 8 <br/> Maximum Inactivity Timeout: 60 seconds <br/> Default Inactivity Timeout: 30 seconds <br/> Maximum Token Transfer Size: 524288 <br/> Optimal Transfer Count: 524288</p>
+<p>That maximum token transfer size [524288 blocks each 512 bytes gives 256 MB] is the largest size a ROD Token created by /dev/sdb can hold. Use that and show the <i>--immed</i> option on the destination:</p>
+<p> <br/> # ddptctl --pt=0x0,0x80000 --rtf=aa.rt /dev/sdb <br/> PT completes with a transfer count of 524288 [0x80000]</p>
+<p> <br/> # ddptctl --rtf=aa.rt --wut=0x0,0x80000 --immed /dev/sdc <br/> Started ODX Write Using Token command in immediate mode. <br/> User may need --list_id=257 on following invocation with --receive or <br/> --poll for completion</p>
+<p> <br/> # ddptctl --poll --rtf=aa.rt /dev/sdc <br/> RRTI for Write using token: Operation completed without errors <br/> transfer count of 524288 [0x80000]</p>
+<p>To copy larger amounts and/or with a larger number of scatter gather elements (than 8 &quot;range descriptors&quot;) use one of the four ODX variants in the ddpt utility.</p> <h2>AUTHORS</h2>
+<p>Written by Douglas Gilbert.</p> <h2>REPORTING BUGS</h2>
+<p>Report bugs to &lt;dgilbert at interlog dot com&gt;.</p> <h2>COPYRIGHT</h2>
+<p>Copyright © 2014-2021 Douglas Gilbert <br/> This software is distributed under a FreeBSD license. There is NO warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/8-ddpt/">ddpt</a>(8), ddpt_sgl(8)</b></p>

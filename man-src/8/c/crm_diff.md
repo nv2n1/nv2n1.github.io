@@ -7,55 +7,70 @@ url: "/docs/linux/man/8-crm_diff/"
 description: "Pacemaker – Part of the Pacemaker cluster resource manager"
 ---
 
-<p>Pacemaker &#8211; Part of the Pacemaker cluster resource manager</p>
-<h2>Synopsis</h2>
-<p><code>crm_diff</code> <i>original_xml operation </i>[<i>options</i>]</p>
-<h2>Description</h2>
-<p>crm_diff &#8211; A utility for comparing Pacemaker configurations (XML format) </p>
-<p> The tool produces a custom (diff-like) output which it can also apply like a patch</p>
-<h2>Options</h2>
-<dl>
-<dt>-?, <code>--help</code></dt>
-<dd>This text</dd>
-<dt>-$, <code>--version</code></dt>
-<dd>Version information</dd>
-<dt><code>-V</code>, <code>--verbose</code></dt>
-<dd>Increase debug output</dd></dl>
-<h3>Original XML:</h3>
-<dl>
-<dt><code>-o</code>, <code>--original</code>=<i>value</i></dt>
-<dd>XML is contained in the named file</dd>
-<dt><code>-O</code>, <code>--original-string</code>=<i>value</i></dt>
-<dd>XML is contained in the supplied string</dd></dl>
-<h3>Operation:</h3>
-<dl>
-<dt><code>-n</code>, <code>--new</code>=<i>value</i></dt>
-<dd>Compare the original XML to the contents of the named file</dd>
-<dt><code>-N</code>, <code>--new-string</code>=<i>value</i></dt>
-<dd>Compare the original XML to the contents of the supplied string</dd>
-<dt><code>-p</code>, <code>--patch</code>=<i>value</i></dt>
-<dd>Patch the original XML with the contents of the named file</dd></dl>
-<h3>Additional Options:</h3>
-<dl>
-<dt><code>-c</code>, <code>--cib</code></dt>
+<p>Pacemaker – Part of the Pacemaker cluster resource manager</p> <h2>SYNOPSIS</h2>
+<pre><code>crm_diff original_xml operation [options]</code></pre><h2>DESCRIPTION</h2>
+<p>Compare two Pacemaker configurations (in XML format) to produce a custom diff-like output, or apply such an output as a patch</p> <h2>OPTIONS</h2> <h3>Help Options:</h3>
+<dl> 
+<dt><b>-h</b>, <b>--help</b></dt> 
+<dd>Show help options</dd> 
+<dt><b>--help-all</b></dt> 
+<dd>Show all help options</dd> 
+<dt><b>--help-xml</b></dt> 
+<dd>Show original XML options</dd> 
+<dt><b>--help-operation</b></dt> 
+<dd>Show operation options</dd> 
+<dt><b>--help-additional</b></dt> 
+<dd>Show additional options</dd>
+</dl> <h3>Original XML:</h3>
+<dl> 
+<dt><b>-o</b>, <b>--original</b>=<i>FILE</i></dt> 
+<dd>XML is contained in the named file</dd> 
+<dt><b>-O</b>, <b>--original-string</b>=<i>STRING</i></dt> 
+<dd>XML is contained in the supplied string</dd>
+</dl> <h3>Operation:</h3>
+<dl> 
+<dt><b>-n</b>, <b>--new</b>=<i>FILE</i></dt> 
+<dd>Compare the original XML to the contents of the named file</dd> 
+<dt><b>-N</b>, <b>--new-string</b>=<i>STRING</i></dt> 
+<dd>Compare the original XML with the contents of the supplied string</dd> 
+<dt><b>-p</b>, <b>--patch</b>=<i>FILE</i></dt> 
+<dd>Patch the original XML with the contents of the named file</dd>
+</dl> <h3>Additional Options:</h3>
+<dl> 
+<dt><b>-c</b>, <b>--cib</b></dt> 
 <dd>Compare/patch the inputs as a CIB (includes versions details)</dd>
-<dt><code>-u</code>, <code>--no-version</code></dt>
-<dd>Generate the difference without versions details</dd></dl>
-<h2>Examples</h2>
+</dl>
+<p><b>-s</b>, <b>--stdin</b></p>
+<dl> 
+<dt><b>-u</b>, <b>--no-version</b></dt> 
+<dd>Generate the difference without versions details</dd>
+</dl> <h3>Application Options:</h3>
+<dl> 
+<dt>-$, <b>--version</b></dt> 
+<dd>Display software version and exit</dd> 
+<dt><b>-V</b>, <b>--verbose</b></dt> 
+<dd>Increase debug output (may be specified multiple times)</dd>
+</dl> <h2>EXAMPLES</h2>
 <p>Obtain the two different configuration files by running cibadmin on the two cluster setups to compare:</p>
-<dl>
-<dd># cibadmin --query &gt; cib-old.xml</dd>
-<dd># cibadmin --query &gt; cib-new.xml</dd></dl>
-<p> Calculate and save the difference between the two files:</p>
-<dl>
-<dd># crm_diff --original cib-old.xml --new cib-new.xml &gt; patch.xml</dd></dl>
-<p> Apply the patch to the original file:</p>
-<dl>
-<dd># crm_diff --original cib-old.xml --patch patch.xml &gt; updated.xml</dd></dl>
-<p> Apply the patch to the running cluster:</p>
-<dl>
-<dd># cibadmin --patch patch.xml</dd></dl>
-<h2>Author</h2>
-<p>Written by Andrew Beekhof</p>
-<h2>Reporting Bugs</h2>
-<p>Report bugs to pacemaker [at] oss.clusterlabs.org</p>
+<dl> 
+ 
+<dd># cibadmin --query &gt; cib-old.xml</dd> 
+ 
+<dd># cibadmin --query &gt; cib-new.xml</dd>
+</dl>
+<p>Calculate and save the difference between the two files:</p>
+<dl> 
+ 
+<dd># crm_diff --original cib-old.xml --new cib-new.xml &gt; patch.xml</dd>
+</dl>
+<p>Apply the patch to the original file:</p>
+<dl> 
+ 
+<dd># crm_diff --original cib-old.xml --patch patch.xml &gt; updated.xml</dd>
+</dl>
+<p>Apply the patch to the running cluster:</p>
+<dl> 
+ 
+<dd># cibadmin --patch -x patch.xml</dd>
+</dl> <h2>AUTHOR</h2>
+<p>Written by Andrew Beekhof and the Pacemaker project contributors</p>
