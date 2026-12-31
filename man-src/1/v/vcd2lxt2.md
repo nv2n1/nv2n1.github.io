@@ -8,40 +8,34 @@ url: "/docs/linux/man/1-vcd2lxt2/"
 description: "vcd2lxt2 – Converts VCD files to LXT2 files"
 ---
 
-<p> vcd2lxt2 &#8211; Converts VCD files to LXT2 files</p>
-<h2>SYNTAX</h2>
-<p> vcd2lxt2 [<i>option</i>]&#8230; [<i>VCDFILE</i>] [<i>LXTFILE</i>]</p>
-<h2>DESCRIPTION</h2>
-<p> Converts VCD files to LXT2 files.</p>
-<h2>OPTIONS</h2>
-<dl>
-<dt><code>-v,--vcdname</code> &lt;<i>filename</i>&gt;</dt>
-<dd> Specify VCD input filename.</dd>
-<dt><code>-l,--lxtname</code> &lt;<i>filename</i>&gt;</dt>
-<dd> Specify LXT2 output filename.</dd>
-<dt><code>-d,--depth</code> &lt;<i>value</i>&gt;</dt>
-<dd> Specify 0..9 gzip compression depth, default is 4.</dd>
-<dt><code>-m,--maxgranule</code> &lt;<i>value</i>&gt;</dt>
-<dd> Specify number of granules per section, default is 8. One granule is equal to 32 timsteps.</dd>
-<dt><code>-b,--break</code> &lt;<i>value</i>&gt;</dt>
-<dd> Specify break size (default = 0 = off). When the break size is exceeded, the LXT2 dumper will dump all state information at the next convenient granule plus dictionary boundary.</dd>
-<dt><code>-p,--partialmode</code> &lt;<i>mode</i>&gt;</dt>
-<dd> Specify partial zip mode 0 = monolithic, 1 = separation. Using a value of 1 expands LXT2 filesize but provides fast access for very large traces. Note that the default mode is neither monolithic nor separation: partial zip is disabled.</dd>
-<dt><code>-c,--checkpoint</code> &lt;<i>mode</i>&gt;</dt>
-<dd> Specify checkpoint mode. 0 is on which is default, and 1 is off. This is disabled when the break size is active.</dd>
-<dt><code>-h,--help</code></dt>
-<dd> Show help screen.</dd>
-</dl>
-<h2>EXAMPLES</h2>
-<p> Note that you should specify dumpfile.vcd directly or use &quot;-&quot; for stdin.</p>
-<dl>
-<dt>vcd2lxt dumpfile.vcd dumpfile.lxt --depth 9 --break 1073741824</dt>
-<dd> This sets the compression level to 9 and sets the break size to 1GB.</dd>
-<dt>vcd2lxt dumpfile.vcd dumpfile.lxt --depth 9 --maxgranule 256</dt>
-<dd> Allows more granules per section which allows for greater compression.</dd></dl>
-<h2>LIMITATIONS</h2>
-<p> <i>vcd2lxt2</i> does not store glitches as these are coalesced together into one value change during the writing of the LXT2 file. </p>
-<h2>AUTHORS</h2>
-<p> Anthony Bybell &lt;bybell [at] rocketmail.com&gt;</p>
-<h2>SEE ALSO</h2>
-<p> <i><a href="/docs/linux/man/1-lxt2vcd/">lxt2vcd</a></i>(1) <i><a href="/docs/linux/man/1-vcd2lxt2/">vcd2lxt2</a></i>(1) <i><a href="/docs/linux/man/1-gtkwave/">gtkwave</a></i>(1) </p>
+<p>vcd2lxt2 – Converts VCD files to LXT2 files</p> <h2>SYNTAX</h2>
+<p>vcd2lxt2 [<i>option</i>]... [<i>VCDFILE</i>] [<i>LXTFILE</i>]</p> <h2>DESCRIPTION</h2>
+<p>Converts VCD files to LXT2 files.</p> <h2>OPTIONS</h2>
+<dl> 
+<dt><b>-v,--vcdname</b> &lt;<i>filename</i>&gt;</dt> 
+<dd>Specify VCD input filename.</dd> 
+<dt><b>-l,--lxtname</b> &lt;<i>filename</i>&gt;</dt> 
+<dd>Specify LXT2 output filename.</dd> 
+<dt><b>-d,--depth</b> &lt;<i>value</i>&gt;</dt> 
+<dd>Specify 0..9 gzip compression depth, default is 4.</dd> 
+<dt><b>-m,--maxgranule</b> &lt;<i>value</i>&gt;</dt> 
+<dd>Specify number of granules per section, default is 8. One granule is equal to 32 timsteps.</dd> 
+<dt><b>-b,--break</b> &lt;<i>value</i>&gt;</dt> 
+<dd>Specify break size (default = 0 = off). When the break size is exceeded, the LXT2 dumper will dump all state information at the next convenient granule plus dictionary boundary.</dd> 
+<dt><b>-p,--partialmode</b> &lt;<i>mode</i>&gt;</dt> 
+<dd>Specify partial zip mode 0 = monolithic, 1 = separation. Using a value of 1 expands LXT2 filesize but provides fast access for very large traces. Note that the default mode is neither monolithic nor separation: partial zip is disabled.</dd> 
+<dt><b>-c,--checkpoint</b> &lt;<i>mode</i>&gt;</dt> 
+<dd>Specify checkpoint mode. 0 is on which is default, and 1 is off. This is disabled when the break size is active.</dd> 
+<dt><b>-h,--help</b></dt> 
+<dd>Show help screen.</dd>
+</dl> <h2>EXAMPLES</h2>
+<p>Note that you should specify dumpfile.vcd directly or use &quot;-&quot; for stdin.</p>
+<dl> 
+<dt>vcd2lxt dumpfile.vcd dumpfile.lxt --depth 9 --break 1073741824</dt> 
+<dd>This sets the compression level to 9 and sets the break size to 1GB.</dd> 
+<dt>vcd2lxt dumpfile.vcd dumpfile.lxt --depth 9 --maxgranule 256</dt> 
+<dd>Allows more granules per section which allows for greater compression.</dd>
+</dl> <h2>LIMITATIONS</h2>
+<p><i>vcd2lxt2</i> does not store glitches as these are coalesced together into one value change during the writing of the LXT2 file.</p> <h2>AUTHORS</h2>
+<p>Anthony Bybell &lt;bybell@rocketmail.com&gt;</p> <h2>SEE ALSO</h2>
+<p><i><a href="/docs/linux/man/1-lxt2vcd/">lxt2vcd</a></i>(1) <i><a href="/docs/linux/man/1-vcd2lxt2/">vcd2lxt2</a></i>(1) <i><a href="/docs/linux/man/1-gtkwave/">gtkwave</a></i>(1)</p>

@@ -5,234 +5,156 @@ name: "wimlib-imagex-apply"
 section: "1"
 letter: "w"
 url: "/docs/linux/man/1-wimlib-imagex-apply/"
-description: "wimlib-imagex-apply – Extract one image, or all images, from a WIM archive"
+description: "wimapply – Apply a WIM image"
 ---
 
-<p> wimlib-imagex-apply - Extract one image, or all images, from a WIM archive  </p>
-<h2>SYNOPSIS</h2>
-<p> <code>wimlib-imagex apply</code> <i>WIMFILE</i> [<i>IMAGE</i>] <i>TARGET</i> [<i>OPTION</i>...]  </p>
-<h2>DESCRIPTION</h2>
-<p> <code>wimlib-imagex apply</code> extracts an image, or all images, from the Windows Imaging (WIM) file <i>WIMFILE</i>. This command is also available as simply <code>wimapply</code> if the appropriate hard link or batch file has been installed. </p>
-<p> This command is designed to extract, or &quot;apply&quot;, one or more full WIM images. If you instead want to extract only certain files or directories contained in a WIM image, consider using <code>wimlib-imagex extract</code> or <code>wimlib-imagex mount</code> instead. (<code>wimlib-imagex mount</code> is not supported on Windows.) </p>
-<p> <i>IMAGE</i> specifies the WIM image in <i>WIMFILE</i> to extract. It may be a 1-based index of an image in <i>WIMFILE</i>, the name of an image in <i>WIMFILE</i>, or the keyword &quot;all&quot; to indicate that all images in <i>WIMFILE</i> are to be extracted. Use the <code>wimlib-imagex info</code> (1) command to show what images a WIM file contains. <i>IMAGE</i> may be omitted if <i>WIMFILE</i> contains only one image. </p>
-<p> <i>TARGET</i> specifies where to extract the WIM image to. If <i>TARGET</i> specifies a directory, the WIM image is extracted to that directory (see <code>DIRECTORY EXTRACTION (UNIX)</code> or <code>DIRECTORY EXTRACTION (WINDOWS)</code>). Similarly, if <i>TARGET</i> specifies a non-existent file, a directory is created in that location and the WIM image is extracted to that directory. </p>
-<p> If <i>IMAGE</i> is specified as &quot;all&quot;, then all the images in <i>WIMFILE</i> are actually extracted into subdirectories of <i>TARGET</i>, each of which is given the name of the corresponding image, falling back to the image index in the case of an image with no name or a name not valid as a filename. </p>
-<p> Alternatively, on UNIX-like systems only, if <i>TARGET</i> specifies a regular file or block device, it is interpreted as an NTFS volume to which the WIM image is to be extracted (see <code>NTFS VOLUME EXTRACTION (UNIX)</code>). Only a single image can be extracted in this mode, and only extracting to the root of the NTFS volume (not a subdirectory thereof) is supported. </p>
-<p> <i>WIMFILE</i> may be &quot;-&quot; to read the WIM from standard input rather than from a file, but see <code>PIPABLE WIMS</code> for more information. </p>
-<p> <code>wimlib-imagex apply</code> supports applying images from stand-alone WIMs as well as split WIMs. See <code>SPLIT WIMS</code>.  </p>
-<h2>DIRECTORY EXTRACTION (UNIX)</h2>
-<p> This section documents how <code>wimlib-imagex apply</code> (and also <code>wimlib-imagex extract</code>) extract a WIM image (or a possibly a subset thereof, in the case of <code>wimlib-imagex extract</code>) to a directory on UNIX-like systems. See <code>DIRECTORY EXTRACTION (WINDOWS)</code> for the corresponding documentation for Windows. </p>
-<p> As mentioned, a WIM image can be applied to a directory on a UNIX-like system by providing a <i>TARGET</i> directory. However, it is important to keep in mind that the WIM format was designed for Windows, and as a result WIM files can contain data or metadata that cannot be represented on UNIX-like systems. The main information that <code>wimlib-imagex</code> will <i>not</i> be able to extract on UNIX-like systems is the following: </p>
-<dl>
-<dt>&bull;</dt>
-<dd> <p> Windows security descriptors (which include the file owner, group, and ACLs). </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Named data streams. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Reparse points other than symbolic links and junction points. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Certain file attributes such as compression, encryption, and sparseness. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Short (DOS) names for files. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> File creation timestamps. </p>
- </dd></dl>
-<p> Notes: Unsupported data and metadata is simply not extracted, but <code>wimlib-imagex</code> will attempt to warn you when the contents of the WIM image can&#8217;t be exactly represented when extracted. Last access and last modification timestamps are specified to 100 nanosecond granularity in the WIM file, but will only be extracted to the highest precision supported by the underlying operating system, C library, and filesystem. Compressed files will be extracted as uncompressed, while encrypted files will not be extracted at all.  </p>
-<h2>NTFS VOLUME EXTRACTION (UNIX)</h2>
-<p> This section documents how <code>wimlib-imagex apply</code> extracts a WIM image directly to an NTFS volume image on UNIX-like systems. </p>
-<p> As mentioned, <code>wimlib-imagex</code> running on a UNIX-like system can apply a WIM image directly to an NTFS volume by specifying <i>TARGET</i> as a regular file or block device containing an NTFS filesystem. The NTFS filesystem need not be empty, although it&#8217;s expected that it be empty for the intended use cases. A new NTFS filesystem can be created using the <code><a href="/docs/linux/man/8-mkntfs/">mkntfs</a></code>(8) command provided with <code>ntfs-3g</code>. </p>
-<p> In this NTFS volume extraction mode, the WIM image is extracted to the root of the NTFS volume in a way preserves almost all information contained in the WIM image. It therefore does not suffer from the limitations described in <code>DIRECTORY EXTRACTION (UNIX)</code>. This support relies on libntfs-3g to write to the NTFS volume and handle NTFS-specific and Windows-specific data. </p>
-<p> Please note that this NTFS volume extraction mode is <i>not</i> entered if <i>TARGET</i> is a directory, even if an NTFS filesystem is mounted on <i>TARGET</i>. You must specify the NTFS volume itself (and it must be unmounted, and you must have permission to write to it). </p>
-<p> This NTFS volume extraction mode attempts to extract as much information as possible, including: </p>
-<dl>
-<dt>&bull;</dt>
-<dd> <p> All data streams of all files except encrypted files, including the unnamed data stream as well as all named data streams. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Reparse points, including symbolic links, junction points, and other reparse points. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> File and directory creation, access, and modification timestamps, using the native NTFS resolution of 100 nanoseconds. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Windows security descriptors, including all components (owner, group, DACL, and SACL). </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> DOS/Windows file attribute flags. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> All names of all files, including names in the Win32 namespace, DOS namespace, Win32+DOS namespace, and POSIX namespace. This includes hard links. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Object IDs. </p>
- </dd></dl>
-<p> However, there are also several known limitations of the NTFS volume extraction mode: </p>
-<dl>
-<dt>&bull;</dt>
-<dd> <p> Encrypted files will not be extracted. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Sparse file attributes will not be extracted. </p>
- </dd></dl>
-<p> Regardless, since almost all information from the WIM image is restored in this mode, it is possible (and fully supported) to restore an image of an actual Windows installation using <code>wimlib-imagex</code> on UNIX-like systems as an alternative to using <code>wimlib-imagex</code> on Windows. In the examples at the end of this manual page, there is an example of applying an image from the &quot;install.wim&quot; file contained in the installation media for Windows (Vista or later) in the &quot;sources&quot; directory. </p>
-<p> Note that to actually boot Windows (Vista or later) from an applied &quot;install.wim&quot; image, you also need to mark the partition as &quot;bootable&quot; and set up various boot files, such as \BOOTMGR and \BOOT\BCD. The latter task is most easily accomplished by running the &quot;bcdboot.exe&quot; program from a live Windows system (such as Windows PE), but there are other options as well.  </p>
-<h2>DIRECTORY EXTRACTION (WINDOWS)</h2>
-<p> On Windows, <code>wimlib-imagex apply</code> and <code>wimlib-imagex extract</code> natively support Windows-specific and NTFS-specific data. For best results, the target directory should be located on an NTFS volume and <code>wimlib-imagex</code> should be run with Administrator privileges; however, non-NTFS filesystems and running without Administrator privileges are also supported. </p>
-<p> On Windows, <code>wimlib-imagex apply</code> and <code>wimlib-imagex extract</code> try to extract as much data and metadata as possible, including: </p>
-<dl>
-<dt>&bull;</dt>
-<dd> <p> All data streams of all files. This includes the default file contents, as well as named data streams if supported by the target volume. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Reparse points, including symbolic links, junction points, and other reparse points, if supported by the target volume. (Note: see <code>--rpfix</code> and <code>--norpfix</code> for documentation on exactly how absolute symbolic links and junctions are extracted.) However, as per the default security settings of Windows, it is impossible to create a symbolic link or junction point without Administrator privileges; therefore, you must run <code>wimlib-imagex</code> as the Administrator if you wish to fully restore an image containing symbolic links and/or junction points. (Otherwise, merely a warning will be issued when a symbolic link or junction point cannot be extracted due to insufficient privileges.) </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> File and directory creation, access, and modification timestamps, to the highest resolution supported by the target volume. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Security descriptors, if supported by the filesystem and <code>--no-acls</code> is not specified. Furthermore, unless <code>--strict-acls</code> is specified, the security descriptors for individual files or directories may be omitted or only partially set if the user does not have permission to set them, which can be a problem if <code>wimlib-imagex</code> is run as a non-Administrator. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> File attributes, including hidden, compressed, encrypted, etc, when supported by the filesystem. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> DOS names (8.3) names of files; however, the failure to set them is not considered an error condition. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Hard links, if supported by the target filesystem. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Object IDs, if supported by the target filesystem. </p>
- </dd></dl>
-<p> Additional notes about extracting files on Windows: </p>
-<dl>
-<dt>&bull;</dt>
-<dd> <p> <code>wimlib-imagex</code> will issue a warning when it is unable to extract the exact metadata and data of the WIM image, for example due to features mentioned above not being supported by the target filesystem. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Sparse file attributes will not be extracted. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Since encrypted files (with FILE_ATTRIBUTE_ENCRYPTED) are not stored in plaintext in the WIM image, <code>wimlib-imagex</code> cannot restore encrypted files to filesystems not supporting encryption. Therefore, on such filesystems, encrypted files will not be extracted. Furthermore, even if encrypted files are restored to a filesystem that supports encryption, they will only be decryptable if the decryption key is available. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Files with names that cannot be represented on Windows will not be extracted by default; see <code>--include-invalid-names</code>. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> Files with full paths over 260 characters (the so-called MAX_PATH) will be extracted, but beware that such files will be inaccessible to most Windows software and may not be able to be deleted easily. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> On Windows, unless the <code>--no-acls</code> option is specified, wimlib will attempt to restore files&#8217; security descriptors exactly as they are provided in the WIM image. Beware that typical Windows installations contain files whose security descriptors do not allow the Administrator to delete them. Therefore, such files will not be able to be deleted, or in some cases even read, after extracting, unless processed with a specialized program that knows to acquire the SE_RESTORE_NAME and/or SE_BACKUP_NAME privileges which allow overriding access control lists. This is not a bug in wimlib, which works as designed to correctly restore the data that was archived, but rather a problem with the access rights Windows uses on certain files. But if you just want the file data and don&#8217;t care about security descriptors, use <code>--no-acls</code> to skip restoring all security descriptors. </p>
- </dd>
-<dt>&bull;</dt>
-<dd> <p> A similar caveat to the above applies to file attributes such as Readonly, Hidden, and System. By design, on Windows wimlib will restore such file attributes; therefore, extracted files may have those attributes. If this is not what you want, use the <code>--no-attributes</code> option. </p>
- </dd></dl>
-<h2>SPLIT WIMS</h2>
-<p> You may use <code>wimlib-imagex apply</code> to apply images from a split WIM. The <i>WIMFILE</i> argument must specify the first part of the split WIM, while the additional parts of the split WIM must be specified in one or more <code>--ref</code>=&quot;<i>GLOB</i>&quot; options. Since globbing is built into the <code>--ref</code> option, typically only one <code>--ref</code> option is necessary. For example, the names for the split WIM parts usually go something like: </p>
-<dl>
-<dd> <pre><code>mywim.swm
+<p>wimapply – Apply a WIM image</p> <h2>SYNOPSIS</h2>
+<pre><code>wimapply WIMFILE [IMAGE] TARGET [OPTION...]</code></pre><h2>DESCRIPTION</h2>
+<p><b>wimapply</b>, or equivalently <b>wimlib-imagex apply</b>, extracts (&quot;applies&quot;) an image, or all images, from the Windows Imaging (WIM) archive <i>WIMFILE</i>.</p>
+<p><i>IMAGE</i> specifies the image in <i>WIMFILE</i> to extract. It may be the 1-based index of an image, the name of an image, or the keyword &quot;all&quot; to specify all images. It may be omitted if <i>WIMFILE</i> contains only one image. You can use <b>wiminfo</b>(1) to list the images contained in <i>WIMFILE</i>.</p>
+<p><i>TARGET</i> specifies where to extract the image(s) to. If <i>TARGET</i> is a directory, then the image(s) will be extracted to that directory as per <b>DIRECTORY EXTRACTION (UNIX)</b> or <b>DIRECTORY EXTRACTION (WINDOWS)</b>. If <i>TARGET</i> does not exist, then a directory will be created there first. Alternatively, if <i>TARGET</i> specifies a UNIX block device, then the image will be extracted to it as described in <b>NTFS VOLUME EXTRACTION (UNIX)</b>.</p>
+<p>Note that <b>wimapply</b> is designed to extract, or &quot;apply&quot;, full WIM images. If you instead want to extract only certain files or directories from a WIM image, use <b>wimextract</b>(1) instead.</p>
+<p>If <i>IMAGE</i> is &quot;all&quot;, then all images in <i>WIMFILE</i> will be extracted into subdirectories of <i>TARGET</i> named after the images, falling back to the image index when an image has no name or an unusual name. This is not yet supported in <b>NTFS VOLUME EXTRACTION (UNIX)</b> mode.</p>
+<p>If <i>WIMFILE</i> is &quot;-&quot;, then the WIM is read from standard input rather than from disk. See <b>PIPABLE WIMS</b> for more information.</p> <h2>DIRECTORY EXTRACTION (UNIX)</h2>
+<p>On UNIX-like systems, a WIM image may be extracted to a directory. This mode has the limitation that NTFS or Windows-specific metadata will not be extracted. Although some concepts such as hard links, symbolic links, last access timestamps, and last modification timestamps will be translated to their UNIX equivalents, other metadata will be lost (with warnings given). Notably, the following types of metadata will <i>not</i> be extracted in this mode:</p>
+<dl> 
+<dt>•</dt> 
+<dd>Windows file attribute flags</dd> 
+<dt>•</dt> 
+<dd>Windows security descriptors (e.g. file owners and DACLs)</dd> 
+<dt>•</dt> 
+<dd>File creation timestamps</dd> 
+<dt>•</dt> 
+<dd>Reparse points other than symbolic links and junction points</dd> 
+<dt>•</dt> 
+<dd>Named data streams</dd> 
+<dt>•</dt> 
+<dd>Short filenames (also known as 8.3 names or DOS names).</dd> 
+<dt>•</dt> 
+<dd>Object IDs</dd>
+</dl>
+<p>These same limitations apply to <b>wimextract</b>. As such, this mode is most useful in situations where NTFS or Windows-specific metadata is unimportant, e.g. when wanting to extract specific files, or when doing file archiving only on UNIX-like systems, possibly in combination with <b>--unix-data</b>. When Windows-specific metadata is important, then either the <b>NTFS VOLUME</b> <b>EXTRACTION (UNIX)</b> mode should be used, or the Windows version of wimlib should be used (see <b>DIRECTORY EXTRACTION (WINDOWS)</b>).</p> <h2>NTFS VOLUME EXTRACTION (UNIX)</h2>
+<p>On UNIX-like systems, <i>TARGET</i> may also be specified as a block device (e.g. /dev/sda3) containing an unmounted NTFS volume. In this mode, <b>wimapply</b> uses libntfs-3g to apply the specified WIM image to the root directory of the NTFS volume. The target volume should be empty, e.g. newly created by <b><a href="/docs/linux/man/8-mkntfs/">mkntfs</a></b>(8). In this mode, NTFS-specific and Windows-specific data and metadata will be extracted, including the following:</p>
+<dl> 
+<dt>•</dt> 
+<dd>All data streams of all files except encrypted files, including the unnamed data stream as well as all named data streams.</dd> 
+<dt>•</dt> 
+<dd>Reparse points, including symbolic links, junction points, and other reparse points.</dd> 
+<dt>•</dt> 
+<dd>File and directory creation, access, and modification timestamps, using the native NTFS resolution of 100 nanoseconds.</dd> 
+<dt>•</dt> 
+<dd>Windows security descriptors, including all components (owner, group, DACL, and SACL).</dd> 
+<dt>•</dt> 
+<dd>Windows file attribute flags</dd> 
+<dt>•</dt> 
+<dd>All names of all files, including names in the Win32 namespace, DOS namespace, Win32+DOS namespace, and POSIX namespace. This includes hard links.</dd> 
+<dt>•</dt> 
+<dd>Object IDs.</dd>
+</dl>
+<p>However, encrypted files will not be extracted.</p>
+<p>Restoring extended attributes (EAs) is also not yet supported in this mode.</p>
+<p>Regardless, since almost all information from the WIM image is restored in this mode, it is possible (and fully supported) to restore an image of an actual Windows installation using <b>wimapply</b> on a UNIX-like system as an alternative to using <b>wimapply</b> or DISM on Windows. In the <b>EXAMPLES</b> section below, there is an example of applying an image from an &quot;install.wim&quot; file as may be found in the Windows installation media.</p>
+<p>Note that to actually boot Windows (Vista or later) from an applied &quot;install.wim&quot; image, you also need to mark the partition as &quot;bootable&quot; and set up various boot files, such as \BOOTMGR and \BOOT\BCD. The latter task is most easily accomplished by running bcdboot.exe from a live Windows system such as Windows PE, but there are other options as well.</p>
+<p>Finally, note that this mode uses libntfs-3g directly, without going through the <b><a href="/docs/linux/man/8-ntfs-3g/">ntfs-3g</a></b>(8) driver. Hence, there is no special support for applying a WIM image to a directory on which an NTFS filesystem has been mounted using <b><a href="/docs/linux/man/8-ntfs-3g/">ntfs-3g</a></b>(8); you have to unmount it first. There is also no support for applying a WIM image to some subdirectory of the NTFS volume; you can only apply to the root directory.</p> <h2>DIRECTORY EXTRACTION (WINDOWS)</h2>
+<p>On Windows, <b>wimapply</b> (and <b>wimextract</b>) natively support NTFS and Windows-specific metadata. For best results, the target directory should be located on an NTFS volume and the program should be run with Administrator privileges; however, non-NTFS filesystems and running without Administrator privileges are also supported, subject to limitations.</p>
+<p>On Windows, <b>wimapply</b> tries to extract as much data and metadata as possible, including:</p>
+<dl> 
+<dt>•</dt> 
+<dd>All data streams of all files. This includes the default file contents, as well as named data streams if supported by the target volume.</dd> 
+<dt>•</dt> 
+<dd>Reparse points, including symbolic links, junction points, and other reparse points, if supported by the target volume. Restoring symlinks requires Administrator privileges. Also see <b>--rpfix</b> and <b>--norpfix</b> for details on how absolute symbolic links and junctions are extracted.</dd> 
+<dt>•</dt> 
+<dd>File and directory creation, access, and modification timestamps, to the highest resolution supported by the target volume.</dd> 
+<dt>•</dt> 
+<dd>Security descriptors, if supported by the filesystem and <b>--no-acls</b> is not specified. Note that this, in general, requires Administrator privileges, and may be only partially successful if the program is run without Administrator privileges (see <b>--strict-acls</b>).</dd> 
+<dt>•</dt> 
+<dd>File attribute flags, including hidden, compressed, encrypted, sparse, etc, when supported by the filesystem.</dd> 
+<dt>•</dt> 
+<dd>Short filenames (also known as 8.3 names or DOS names).</dd> 
+<dt>•</dt> 
+<dd>Hard links, if supported by the target filesystem.</dd> 
+<dt>•</dt> 
+<dd>Object IDs, if supported by the target filesystem.</dd> 
+<dt>•</dt> 
+<dd>Extended attributes (EAs), if supported by the target filesystem.</dd>
+</dl>
+<p>Additional notes about extracting files on Windows:</p>
+<dl> 
+<dt>•</dt> 
+<dd><b>wimapply</b> will issue warnings if unable to extract the exact metadata and data of the WIM image due to limitations of the target filesystem.</dd> 
+<dt>•</dt> 
+<dd>Since encrypted files (with FILE_ATTRIBUTE_ENCRYPTED) are not stored in plaintext in the WIM image, <b>wimapply</b> cannot restore encrypted files to filesystems not supporting encryption. Therefore, on such filesystems, encrypted files will not be extracted. Furthermore, even if encrypted files are restored to a filesystem that supports encryption, they will only be decryptable if the decryption key is available.</dd> 
+<dt>•</dt> 
+<dd>Files with names that cannot be represented on Windows will not be extracted by default; see <b>--include-invalid-names</b>.</dd> 
+<dt>•</dt> 
+<dd>Files with full paths over 260 characters (the so-called MAX_PATH) will be extracted, but beware that such files will be inaccessible to most Windows software and may not be able to be deleted easily.</dd> 
+<dt>•</dt> 
+<dd>On Windows, unless the <b>--no-acls</b> option is specified, wimlib will attempt to restore files' security descriptors exactly as they are provided in the WIM image. Beware that typical Windows installations contain files whose security descriptors do not allow the Administrator to delete them. Therefore, such files will not be able to be deleted, or in some cases even read, after extracting, unless processed with a specialized program that knows to acquire the SE_RESTORE_NAME and/or SE_BACKUP_NAME privileges which allow overriding access control lists. This is not a bug in wimlib, which works as designed to correctly restore the data that was archived, but rather a problem with the access rights Windows uses on certain files. But if you just want the file data and don't care about security descriptors, use <b>--no-acls</b> to skip restoring all security descriptors.</dd> 
+<dt>•</dt> 
+<dd>A similar caveat to the above applies to file attributes such as Readonly, Hidden, and System. By design, on Windows wimlib will restore such file attributes; therefore, extracted files may have those attributes. If this is not what you want, use the <b>--no-attributes</b> option.</dd>
+</dl> <h2>SPLIT WIMS</h2>
+<p>You may use <b>wimapply</b> to apply images from a split WIM, or <b>wimextract</b> to extract files from a split WIM. The <i>WIMFILE</i> argument must specify the first part of the split WIM, while the additional parts of the split WIM must be specified in one or more <b>--ref</b>=&quot;<i>GLOB</i>&quot; options. Since globbing is built into the <b>--ref</b> option, typically only one <b>--ref</b> option is necessary. For example, the names for the split WIM parts usually go something like:</p> 
+<pre>mywim.swm
 mywim2.swm
 mywim3.swm
 mywim4.swm
-mywim5.swm
- </dd></dl>
+mywim5.swm</pre> 
+<p>To apply the first image of this split WIM to the directory &quot;dir&quot;, run:</p>
 
-</code></pre>
-<p> To apply the first image of this split WIM to the directory &quot;dir&quot;, run: </p>
-<dl>
-<dd> <p> wimlib-imagex apply mywim.swm 1 dir --ref=&quot;mywim*.swm&quot; </p>
- </dd></dl>
-<p> As a special case, if you are applying an image from standard input from a split WIM that is also pipable (as described in <code>PIPABLE WIMS</code>), the <code>--ref</code> option is unneeded; instead you must ensure that all the split WIM parts are concatenated together on standard input. They can be provided in any order, with the exception of the first part, which must be first.  </p>
-<h2>PIPABLE WIMS</h2>
-<p> Since wimlib v1.5.0, <code>wimlib-imagex apply</code> supports applying a WIM from a nonseekable file, such as a pipe, provided that the WIM was captured with <code>--pipable</code> (see <code>wimlib-imagex capture</code>(1)). To use standard input as the WIM, specify &quot;-&quot; as <i>WIMFILE</i>. A useful use of this ability is to apply an image from a WIM while streaming it from a server. For example, to apply the first image from a WIM file available on a HTTP server to an NTFS volume on /dev/sda1, run something like: </p>
-<dl>
-<dd> <p> wget -O - <a rel="nofollow" href="http://myserver/mywim.wim">http://myserver/mywim.wim</a> | wimapply - 1 /dev/sda1 </p>
- </dd></dl>
-<p> (The above also used the <code>wimapply</code> abbreviation for <code>wimlib-imagex apply</code>.) Note: WIM files are <i>not</i> pipable by default; you have to explicitly capture them with <code>--pipable</code>, and they are <i>not</i> compatible with Microsoft&#8217;s software. See <code>wimlib-imagex capture</code>(1) for more information. </p>
-<p> It is possible to apply an image from a pipable WIM split into multiple parts; see <code>SPLIT WIMS</code>.  </p>
-<h2>OPTIONS</h2>
-<dl>
-<dt><code>--check</code></dt>
-<dd> <p> When reading <i>WIMFILE</i>, verify its integrity if the integrity table is present. </p>
- </dd>
-<dt><code>--ref</code>=&quot;<i>GLOB</i>&quot;</dt>
-<dd> <p> File glob of additional WIMs or split WIM parts to reference resources from. See <code>SPLIT_WIMS</code>. This option can be specified multiple times. Note: <i>GLOB</i> is listed in quotes because it is interpreted by <code>wimlib-imagex</code> and may need to be quoted to protect against shell expansion. </p>
- </dd>
-<dt><code>--rpfix</code>, <code>--norpfix</code></dt>
-<dd> <p> Set whether to fix targets of absolute symbolic links (reparse points in Windows terminology) or not. When enabled (<code>--rpfix</code>), extracted absolute symbolic links that are marked in the WIM image as being fixed are assumed to have absolute targets relative to the image root, and therefore <code>wimlib-imagex apply</code> prepends the absolute path to the extraction target directory to their targets. The intention is that you can apply an image containing absolute symbolic links and still have them be valid after it has been applied to any location. </p>
- </dd>
-<dd> <p> The default behavior is <code>--rpfix</code> if any images in <i>WIMFILE</i> have been captured with reparse-point fixups done. Otherwise, it is <code>--norpfix</code>. </p>
- </dd>
-<dd> <p> Reparse point fixups are never done in the NTFS volume extraction mode on UNIX-like systems. </p>
- </dd>
-<dt><code>--unix-data</code></dt>
-<dd> <p> (UNIX-like systems only) Restore UNIX owners, groups, modes, and device IDs (major and minor numbers) that were captured by <code>wimlib-imagex capture</code> with the <code>--unix-data</code> option. Since wimlib v1.7.0, you can backup and restore not only the standard UNIX file permission information, but also character device nodes, block device nodes, named pipes (FIFOs), and UNIX domain sockets. </p>
- </dd>
-<dt><code>--no-acls</code></dt>
-<dd> <p> Do not restore security descriptors on extracted files and directories. </p>
- </dd>
-<dt><code>--strict-acls</code></dt>
-<dd> <p> Fail immediately if the full security descriptor of any file or directory cannot be set exactly as specified in the WIM file. If this option is not specified, when <code>wimlib-imagex</code> on Windows does not have permission to set a security descriptor on an extracted file, it falls back to setting it only partially (e.g. with SACL omitted), and in the worst case omits it entirely. However, this should only be a problem when running <code>wimlib-imagex</code> without Administrator rights. Also, on UNIX-like systems, this flag can also be combined with <code>--unix-data</code> to cause <code>wimlib-imagex</code> to fail immediately if the UNIX owner, group, or mode on an extracted file cannot be set for any reason. </p>
- </dd>
-<dt><code>--no-attributes</code></dt>
-<dd> <p> Do not restore Windows file attributes such as readonly, hidden, etc. </p>
- </dd>
-<dt><code>--include-invalid-names</code></dt>
-<dd> <p> Extract files and directories with invalid names by replacing characters and appending a suffix rather than ignoring them. Exactly what is considered an &quot;invalid&quot; name is platform-dependent. </p>
- </dd>
-<dd> <p> On POSIX-compliant systems, filenames are case-sensitive and may contain any byte except &#8216;\0&#8217; and &#8216;/&#8216;, so on a POSIX-compliant system this option will only have an effect in the unlikely case that the WIM image for some reason has a filename containing one of these characters. </p>
- </dd>
-<dd> <p> On Windows, filenames are case-insensitive, cannot include the characters &#8216;/&#8216;, &#8216;\0&#8217;, &#8216;\&#8216;, &#8216;:&#8216;, &#8216;*&#8216;, &#8216;?&#8216;, &#8216;&quot;&#8216;, &#8216;&lt;&#8216;, &#8216;&gt;&#8216;, or &#8216;|&#8216;, and cannot end with a space or period. Ordinarily, files in WIM images should meet these conditions as well. However, it is not guaranteed, and in particular a WIM image captured with <code>wimlib-imagex</code> on a POSIX-compliant system could contain such files. By default, invalid names will be ignored, and if there are multiple names differing only in case, one will be chosen to extract arbitrarily; however, with <code>--include-invalid-names</code>, all names will be sanitized and extracted in some form. </p>
- </dd>
-<dt><code>--wimboot</code></dt>
-<dd> <p> Windows only: Instead of extracting the files themselves, extract &quot;pointer files&quot; back to the WIM archive(s). This can result in significant space savings. However, it comes at several potential costs, such as not being able to delete the WIM archive(s) and possibly having slower access to files. See Microsoft&#8217;s documentation for &quot;WIMBoot&quot; for more information. </p>
- </dd>
-<dd> <p> If it exists, the [PrepopulateList] section of the file \Windows\System32\WimBootCompress.ini in the WIM image will be read. Files matching any of these patterns will be extracted normally, not as WIMBoot &quot;pointer files&quot;. This is helpful for certain files that Windows needs to read early in the boot process. </p>
- </dd>
-<dd> <p> This option only works when the program is run as an Administrator and the target volume is NTFS or another filesystem that supports reparse points. </p>
- </dd>
-<dd> <p> In addition, this option works best when running on Windows 8.1 Update 1 or later, since that is the first version of Windows that contains the Windows Overlay Filesystem filter driver (&quot;WOF&quot;). If the WOF driver is detected, wimlib will create the WIMBoot &quot;pointer files&quot; using documented ioctls provided by WOF. </p>
- </dd>
-<dd> <p> Otherwise, if the WOF driver is not detected, wimlib will create the reparse points and edit the file &quot;\System Volume Information\WimOverlay.dat&quot; on the target volume manually. This is potentially subject to problems, since although the code works in certain tested cases, neither of these data formats is actually documented by Microsoft. Before overwriting this file, wimlib will save the previous version in &quot;\System Volume Information\WimOverlay.wimlib_backup&quot;, which you potentially could restore if you needed to. </p>
- </dd>
-<dd> <p> You actually can still do a <code>--wimboot</code> extraction even if the WIM image is not marked as &quot;WIMBoot-compatible&quot;. This option causes the extracted files to be set as &quot;externally backed&quot; by the WIM file. Microsoft&#8217;s driver which implements this &quot;external backing&quot; functionality seemingly does not care whether the image(s) in the WIM are really marked as WIMBoot-compatible. Therefore, the &quot;WIMBoot-compatible&quot; tag (&lt;WIMBOOT&gt; in the XML data) seems to be a marker for intent only. In addition, the Microsoft driver can externally back files from WIM files that use XPRESS chunks of size 8192, 16384, and 32768, or LZX chunks of size 32768, in addition to the default XPRESS chunks of size 4096 that are created when <code>wimlib-imagex capture</code> is run with the <code>--wimboot</code> option. </p>
- </dd>
-<dt><code>--compact</code>=<i>FORMAT</i></dt>
-<dd> <p> Windows-only: compress the extracted files using System Compression, when possible. This only works on either Windows 10 or later, or on an older Windows to which Microsoft&#8217;s wofadk.sys driver has been added. Several different compression formats may be used with System Compression, and one must be specified as <i>FORMAT</i>. The choices are: xpress4k, xpress8k, xpress16k, and lzx. </p>
- </dd>
-<dd> <p> Exclusions are handled in the same way as with the <code>--wimboot</code> option. That is: if it exists, the [PrepopulateList] section of the file \Windows\System32\WimBootCompress.ini in the WIM image will be read, and files matching any of the patterns in this section will not be compressed. In addition, wimlib has a hardcoded list of files for which it knows, for compatibility with the Windows bootloader, to override the requested compression format. </p>
- </dd></dl>
-<h2>NOTES</h2>
-<p> <i>Data integrity</i>: WIM files include SHA1 message digests for file data. <code>wimlib-imagex apply</code> calculates the SHA1 message digest of every file it extracts and issues an error if it is not equal to the SHA1 message digest provided in the WIM. (This default behavior seems equivalent to the <code>/verify</code> option of ImageX.) Note that this is separate from the integrity table of the WIM, which provides SHA1 message digests over raw chunks of the entire WIM file and is checked separately if the <code>--check</code> option is specified. </p>
-<p> <i>ESD files</i>: wimlib v1.6.0 and later can extract files from version 3584 WIMs, which usually contain LZMS-compressed solid resources and may carry the <i>.esd</i> file extension rather than <i>.wim</i>. However, <i>.esd</i> files downloaded directly by the Windows 8 web downloader have encrypted segments, and wimlib cannot extract such files until they are first decrypted. </p>
-<p> <i>Directory traversal attacks</i>: wimlib validates filenames before extracting them and is not vulnerable to directory traversal attacks. This is in contrast to Microsoft WIMGAPI/ImageX/DISM which can overwrite arbitrary files on the target drive when extracting a malicious WIM file containing files named <i>..</i> or containing path separators.  </p>
-<h2>EXAMPLES</h2>
-<p> Extract the first image from the Windows PE image on the Windows (Vista or later) installation media to the directory &quot;boot&quot;: </p>
-<dl>
-<dd> <p> wimlib-imagex apply /mnt/windows/sources/boot.wim 1 boot </p>
- </dd></dl>
-<p> Same as above, but using the <code>wimapply</code> abbreviation: </p>
-<dl>
-<dd> <p> wimapply /media/windows/sources/boot.wim 1 boot </p>
- </dd></dl>
-<p> On Windows, apply an image of an entire volume, for example from &quot;install.wim&quot; which can be found on the Windows (Vista or later) installation media: </p>
-<dl>
-<dd> <p> wimlib-imagex apply install.wim 1 E:\ </p>
- </dd></dl>
-<p> Same as above, but running on a UNIX-like system where the corresponding partition is /dev/sda2: </p>
-<dl>
-<dd> <p> wimlib-imagex apply install.wim 1 /dev/sda2 </p>
- </dd></dl>
-<p> Note that before running either of the above commands, an NTFS filesystem may need to be created on the partition, for example with format.exe on Windows or <code><a href="/docs/linux/man/8-mkntfs/">mkntfs</a></code>(8) (part of NTFS-3G) on UNIX-like systems. For example, you might run: </p>
-<dl>
-<dd> <p> mkntfs /dev/sda2 &amp;&amp; wimapply install.wim 1 /dev/sda2 </p>
- </dd></dl>
-<p> (Of course don&#8217;t do that if you don&#8217;t want to destroy all existing data on the partition!) </p>
-<p> An example of applying a pipable WIM from a pipe can be found in <code>PIPABLE WIMS</code>, and an example of applying a split WIM can be found in <code>SPLIT WIMS</code>.  </p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-wimlib-imagex/">wimlib-imagex</a></code>(1) <code><a href="/docs/linux/man/1-wimlib-imagex-capture/">wimlib-imagex-capture</a></code>(1) <code><a href="/docs/linux/man/1-wimlib-imagex-extract/">wimlib-imagex-extract</a></code>(1) <code><a href="/docs/linux/man/1-wimlib-imagex-info/">wimlib-imagex-info</a></code>(1) </p>
+<p>wimapply mywim.swm 1 dir --ref=&quot;mywim*.swm&quot;</p> <h2>PIPABLE WIMS</h2>
+<p><b>wimapply</b> also supports applying a WIM from a nonseekable file, such as a pipe, provided that the WIM was captured in the wimlib-specific pipable format using <b>--pipable</b> (see <b>wimcapture</b>(1)). To use standard input as the WIM, specify &quot;-&quot; as <i>WIMFILE</i>. A possible use of this feature is to apply a WIM image being streamed from the network. For example, to apply the first image from a WIM file available on a HTTP server to an NTFS volume on /dev/sda1, run something like:</p>
+
+<p>wget -O - https://myserver/mywim.wim | wimapply - 1 /dev/sda1</p>
+<p>Pipable WIMs may also be split into multiple parts, just like normal WIMs. To apply a split pipable WIM from a pipe, the parts must be concatenated and all written to the pipe. The first part must be sent first, but the remaining parts may be sent in any order.</p> <h2>OPTIONS</h2>
+<dl> 
+<dt><b>--check</b></dt> 
+<dd>Before applying the image, verify the integrity of <i>WIMFILE</i> if it has extra integrity information.</dd> 
+<dt><b>--ref</b>=&quot;<i>GLOB</i>&quot;</dt> 
+<dd>File glob of additional WIMs or split WIM parts to reference resources from. See <b>SPLIT_WIMS</b>. This option can be specified multiple times. Note: <i>GLOB</i> is listed in quotes because it is interpreted by <b>wimapply</b> and may need to be quoted to protect against shell expansion.</dd> 
+<dt><b>--rpfix</b>, <b>--norpfix</b></dt> 
+<dd>Set whether to fix targets of absolute symbolic links (reparse points in Windows terminology) or not. When enabled (<b>--rpfix</b>), extracted absolute symbolic links that are marked in the WIM image as being fixed are assumed to have absolute targets relative to the image root, and therefore <b>wimapply</b> prepends the absolute path to the extraction target directory to their targets. The intention is that you can apply an image containing absolute symbolic links and still have them be valid after it has been applied to any location.</dd>
+<dd>The default behavior is <b>--rpfix</b> if any images in <i>WIMFILE</i> have been captured with reparse-point fixups done. Otherwise, it is <b>--norpfix</b>.</dd> 
+ 
+<dd>Reparse point fixups are never done in the NTFS volume extraction mode on UNIX-like systems.</dd></dl>
+<dl> 
+<dt><b>--unix-data</b></dt> 
+<dd>(UNIX-like systems only) Restore UNIX-specific metadata and special files that were captured by <b>wimcapture</b> with the <b>--unix-data</b> option. This includes: standard UNIX file permissions (owner, group, and mode); device nodes, named pipes, and sockets; and extended attributes (Linux-only).</dd> 
+<dt><b>--no-acls</b></dt> 
+<dd>Do not restore security descriptors on extracted files and directories.</dd> 
+<dt><b>--strict-acls</b></dt> 
+<dd>Fail immediately if the full security descriptor of any file or directory cannot be set exactly as specified in the WIM file. If this option is not specified, when <b>wimapply</b> on Windows does not have permission to set a security descriptor on an extracted file, it falls back to setting it only partially (e.g. with SACL omitted), and in the worst case omits it entirely. However, this should only be a problem when running <b>wimapply</b> without Administrator rights. Also, on UNIX-like systems, this flag can also be combined with <b>--unix-data</b> to cause <b>wimapply</b> to issue an error if UNIX permissions are unable to be applied to an extracted file.</dd> 
+<dt><b>--no-attributes</b></dt> 
+<dd>Do not restore Windows file attributes such as readonly, hidden, etc.</dd> 
+<dt><b>--include-invalid-names</b></dt> 
+<dd>Extract files and directories with invalid names by replacing characters and appending a suffix rather than ignoring them. Exactly what is considered an &quot;invalid&quot; name is platform-dependent.</dd>
+<dd>On POSIX-compliant systems, filenames are case-sensitive and may contain any byte except '\0' and ´/', so on a POSIX-compliant system this option will only have an effect in the unlikely case that the WIM image for some reason has a filename containing one of these characters.</dd> 
+ 
+<dd>On Windows, filenames are case-insensitive(*), cannot include control characters, and cannot include the characters '/', ´\0', '\', ':', '*', '?', ´&quot;', '&lt;', '&gt;', or '|'. Ordinarily, files in WIM images should meet these conditions as well. However, it is not guaranteed, and in particular a WIM image captured with <b>wimcapture</b> on a POSIX-compliant system could contain such files. By default, invalid names will be ignored, and if there are multiple names differing only in case, one will be chosen to extract arbitrarily; however, with <b>--include-invalid-names</b>, all names will be sanitized and extracted in some form.</dd> 
+ 
+<dd>(*) Unless the ObCaseInsensitive setting has been set to 0 in the Windows registry, in which case certain software, including the Windows version of <b>wimapply</b>, will honor case-sensitive filenames on NTFS and other compatible filesystems.</dd></dl>
+<dl> 
+<dt><b>--wimboot</b></dt> 
+<dd>Windows only: Instead of extracting the files themselves, extract &quot;pointer files&quot; back to the WIM archive(s). This can result in significant space savings. However, it comes at several potential costs, such as not being able to delete the WIM archive(s) and possibly having slower access to files. See Microsoft's documentation for &quot;WIMBoot&quot; for more information.</dd>
+<dd>If it exists, the [PrepopulateList] section of the file \Windows\System32\WimBootCompress.ini in the WIM image will be read. Files matching any of these patterns will be extracted normally, not as WIMBoot &quot;pointer files&quot;. This is helpful for certain files that Windows needs to read early in the boot process.</dd> 
+ 
+<dd>This option only works when the program is run as an Administrator and the target volume is NTFS or another filesystem that supports reparse points.</dd> 
+ 
+<dd>In addition, this option works best when running on Windows 8.1 Update 1 or later, since that is the first version of Windows that contains the Windows Overlay Filesystem filter driver (&quot;WOF&quot;). If the WOF driver is detected, wimlib will create the WIMBoot &quot;pointer files&quot; using documented ioctls provided by WOF.</dd> 
+ 
+<dd>Otherwise, if the WOF driver is not detected, wimlib will create the reparse points and edit the file &quot;\System Volume Information\WimOverlay.dat&quot; on the target volume manually. This is potentially subject to problems, since although the code works in certain tested cases, neither of these data formats is actually documented by Microsoft. Before overwriting this file, wimlib will save the previous version in &quot;\System Volume Information\WimOverlay.wimlib_backup&quot;, which you potentially could restore if you needed to.</dd> 
+ 
+<dd>You actually can still do a <b>--wimboot</b> extraction even if the WIM image is not marked as &quot;WIMBoot-compatible&quot;. This option causes the extracted files to be set as &quot;externally backed&quot; by the WIM file. Microsoft's driver which implements this &quot;external backing&quot; functionality seemingly does not care whether the image(s) in the WIM are really marked as WIMBoot-compatible. Therefore, the &quot;WIMBoot-compatible&quot; tag (&lt;WIMBOOT&gt; in the XML data) seems to be a marker for intent only. In addition, the Microsoft driver can externally back files from WIM files that use XPRESS chunks of size 8192, 16384, and 32768, or LZX chunks of size 32768, in addition to the default XPRESS chunks of size 4096 that are created when <b>wimcapture</b> is run with the <b>--wimboot</b> option.</dd></dl>
+<dl> 
+<dt><b>--compact</b>=<i>FORMAT</i></dt> 
+<dd>Windows-only: compress the extracted files using System Compression, when possible. This only works on either Windows 10 or later, or on an older Windows to which Microsoft's wofadk.sys driver has been added. Several different compression formats may be used with System Compression, and one must be specified as <i>FORMAT</i>. The choices are: xpress4k, xpress8k, xpress16k, and lzx.</dd>
+<dd>Exclusions are handled in the same way as with the <b>--wimboot</b> option. That is: if it exists, the [PrepopulateList] section of the file \Windows\System32\WimBootCompress.ini in the WIM image will be read, and files matching any of the patterns in this section will not be compressed. In addition, wimlib has a hardcoded list of files for which it knows, for compatibility with the Windows bootloader, to override the requested compression format.</dd></dl>
+<dl> 
+<dt><b>--recover-data</b></dt> 
+<dd>If a file is corrupted (its stored hash doesn't match its actual hash, or some parts of it can't be decompressed), extract the corrupted file anyway with a warning, rather than aborting with an error. This may be useful to recover data if a WIM archive was corrupted. Note that recovering data is not guaranteed to succeed, as it depends on the type of corruption that occurred.</dd>
+</dl> <h2>NOTES</h2>
+<p><i>Data integrity</i>: WIM files include checksums of file data. To detect accidental (non-malicious) data corruption, wimlib calculates the checksum of every file it extracts and issues an error if it does not have the expected value, unless the <b>--recover-data</b> option is given. (This default behavior seems equivalent to the <b>/verify</b> option of ImageX.) In addition, a WIM file can include an integrity table (extra checksums) over the raw data of the entire WIM file. For performance reasons wimlib does not check the integrity table by default, but the <b>--check</b> option can be passed to make it do so.</p>
+<p><i>ESD files</i>: wimlib can extract files from solid-compressed WIMs, or &quot;ESD&quot; (.esd) files, just like from normal WIM (.wim) files. However, Microsoft sometimes distributes ESD files with encrypted segments; wimlib cannot extract such files until they are first decrypted.</p>
+<p><i>Security</i>: wimlib has been carefully written to validate all input and is believed to be secure against some types of attacks which often plague other file archiving programs, e.g. directory traversal attacks (which, as it happens, Microsoft's WIM software is vulnerable to). Important parts of wimlib, e.g. the decompressors, have also been fuzz tested. However, wimlib is not currently designed to protect against some types of denial-of-service (DOS) attacks, e.g. memory exhaustion or &quot;zip bombs&quot;.</p> <h2>EXAMPLES</h2>
+<p>Extract the first image from the Windows PE WIM on the Windows installation media to the directory &quot;boot&quot;:</p> <p>wimapply /mnt/windows/sources/boot.wim 1 boot</p> <p>On Windows, apply an image of an entire volume, for example from &quot;install.wim&quot; which can be found on the Windows installation media:</p> <p>wimapply install.wim 1 E:\</p> <p>Same as above, but running on a UNIX-like system where the corresponding partition is /dev/sda2:</p> <p>wimapply install.wim 1 /dev/sda2</p> <p>Note that before running either of the above commands, an NTFS filesystem may need to be created on the partition, for example with format.exe on Windows or <b><a href="/docs/linux/man/8-mkntfs/">mkntfs</a></b>(8) on UNIX-like systems. For example, on UNIX you might run:</p> <p>mkntfs /dev/sda2 &amp;&amp; wimapply install.wim 1 /dev/sda2</p> <p>(Of course don't do that if you don't want to destroy all existing data on the partition!)</p>
+<p>See <b>SPLIT WIMS</b> and <b>PIPABLE WIMS</b> for examples of applying split and pipable WIMs, respectively.</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-wimlib-imagex/">wimlib-imagex</a></b>(1) <b>wimcapture</b>(1) <b>wimextract</b>(1) <b>wiminfo</b>(1)</p>

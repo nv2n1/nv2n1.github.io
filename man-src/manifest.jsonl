@@ -175,7 +175,7 @@
 {"id": 291049, "section": "1", "name": "swapvaluation", "url": "/docs/linux/man/1-swapvaluation/", "title": "swapvaluation(1)", "description": "SwapValuation – Example of using QuantLib"}
 {"id": 291050, "section": "1", "name": "taskjugglerui", "url": "/docs/linux/man/1-taskjugglerui/", "title": "taskjugglerui(1)", "description": "_______TaskjugglerUI ____ – a KDE graphical front-end for taskjuggler"}
 {"id": 291051, "section": "1", "name": "thunar", "url": "/docs/linux/man/1-thunar/", "title": "thunar(1)", "description": "Thunar – File Manager for the Xfce Desktop Environment"}
-{"id": 291052, "section": "1", "name": "transversemercatorproj", "url": "/docs/linux/man/1-transversemercatorproj/", "title": "transversemercatorproj(1)", "description": "TransverseMercatorProj — perform transverse Mercator projection"}
+{"id": 291052, "section": "1", "name": "transversemercatorproj", "url": "/docs/linux/man/1-transversemercatorproj/", "title": "transversemercatorproj(1)", "description": "TransverseMercatorProj – perform transverse Mercator projection"}
 {"id": 291053, "section": "1", "name": "vb", "url": "/docs/linux/man/1-vb/", "title": "vb(1)", "description": ""}
 {"id": 291054, "section": "1", "name": "vboxclient", "url": "/docs/linux/man/1-vboxclient/", "title": "vboxclient(1)", "description": "VBoxClient – x86 virtualization solution"}
 {"id": 291055, "section": "1", "name": "vboxheadless", "url": "/docs/linux/man/1-vboxheadless/", "title": "vboxheadless(1)", "description": "VBoxHeadless – x86 virtualization solution"}
@@ -11885,7 +11885,7 @@
 {"id": 302944, "section": "1", "name": "transmission-edit", "url": "/docs/linux/man/1-transmission-edit/", "title": "transmission-edit(1)", "description": "transmission-edit – command-line utility to modify .torrent files' announce URLs"}
 {"id": 302945, "section": "1", "name": "transmission-gtk", "url": "/docs/linux/man/1-transmission-gtk/", "title": "transmission-gtk(1)", "description": "transmission-gtk – a bittorrent client"}
 {"id": 302946, "section": "1", "name": "transmission-qt", "url": "/docs/linux/man/1-transmission-qt/", "title": "transmission-qt(1)", "description": "transmission-qt – a bittorrent client"}
-{"id": 302947, "section": "1", "name": "transmission-remote", "url": "/docs/linux/man/1-transmission-remote/", "title": "transmission-remote(1)", "description": "transmission-remote – a remote control utility for transmission-daemon1 and transmission(1)"}
+{"id": 302947, "section": "1", "name": "transmission-remote", "url": "/docs/linux/man/1-transmission-remote/", "title": "transmission-remote(1)", "description": "transmission-remote – a remote control utility for transmission-daemon(1) and transmission(1)"}
 {"id": 302948, "section": "1", "name": "transmission-show", "url": "/docs/linux/man/1-transmission-show/", "title": "transmission-show(1)", "description": "transmission-show – command-line utility to show .torrent file metadata"}
 {"id": 302949, "section": "1", "name": "transmission", "url": "/docs/linux/man/1-transmission/", "title": "transmission(1)", "description": "transmission – a bittorrent client"}
 {"id": 302950, "section": "1", "name": "transset", "url": "/docs/linux/man/1-transset/", "title": "transset(1)", "description": "transset – Set transparency on a window"}
@@ -11902,13 +11902,13 @@
 {"id": 302961, "section": "1", "name": "trial3", "url": "/docs/linux/man/1-trial3/", "title": "trial3(1)", "description": "trial – run unit tests"}
 {"id": 302962, "section": "1", "name": "triangulate", "url": "/docs/linux/man/1-triangulate/", "title": "triangulate(1)", "description": "triangulate – Do optimal (Delaunay) triangulation and gridding of Cartesian table data [method]"}
 {"id": 302963, "section": "1", "name": "trickle", "url": "/docs/linux/man/1-trickle/", "title": "trickle(1)", "description": "trickle – a lightweight userspace bandwidth shaper"}
-{"id": 302964, "section": "1", "name": "troff", "url": "/docs/linux/man/1-troff/", "title": "troff(1)", "description": "troff – the troff processor of the groff text formatting system"}
+{"id": 302964, "section": "1", "name": "troff", "url": "/docs/linux/man/1-troff/", "title": "troff(1)", "description": "troff, nroff – text formatting and typesetting"}
 {"id": 302965, "section": "1", "name": "true", "url": "/docs/linux/man/1-true/", "title": "true(1)", "description": "true – do nothing, successfully"}
 {"id": 302966, "section": "1", "name": "truncate", "url": "/docs/linux/man/1-truncate/", "title": "truncate(1)", "description": "truncate – shrink or extend the size of a file to the specified size"}
 {"id": 302967, "section": "1", "name": "trust", "url": "/docs/linux/man/1-trust/", "title": "trust(1)", "description": "trust – Tool for operating on the trust policy store"}
 {"id": 302968, "section": "1", "name": "ts", "url": "/docs/linux/man/1-ts/", "title": "ts(1)", "description": "ts – timestamp input"}
 {"id": 302969, "section": "1", "name": "ts2po", "url": "/docs/linux/man/1-ts2po/", "title": "ts2po(1)", "description": "ts2po – Convert Qt Linguist (.ts) files to Gettext PO localization files."}
-{"id": 302970, "section": "1", "name": "tsa2d32", "url": "/docs/linux/man/1-tsa2d32/", "title": "tsa2d32(1)", "description": "tsa2d32, tsd2a32, tsd2a – gcin's Tsin tools"}
+{"id": 302970, "section": "1", "name": "tsa2d32", "url": "/docs/linux/man/1-tsa2d32/", "title": "tsa2d32(1)", "description": "tsa2d32, tsd2a32, tsd2a, tsin2gtab-phrase – gcin's Tsin tools"}
 {"id": 302971, "section": "1", "name": "tse3play", "url": "/docs/linux/man/1-tse3play/", "title": "tse3play(1)", "description": "tse3play – play/convert music files (MIDI or TSE3MDL) using the TSE3 sequencer engine library"}
 {"id": 302972, "section": "1", "name": "tset", "url": "/docs/linux/man/1-tset/", "title": "tset(1)", "description": "tset, reset – terminal initialization"}
 {"id": 302973, "section": "1", "name": "tshark", "url": "/docs/linux/man/1-tshark/", "title": "tshark(1)", "description": "tshark – Dump and analyze network traffic"}
@@ -11987,7 +11987,7 @@
 {"id": 303046, "section": "1", "name": "tv_validate_grabber", "url": "/docs/linux/man/1-tv_validate_grabber/", "title": "tv_validate_grabber(1)", "description": "tv_validate_grabber – Validate that an xmltv grabber works correctly"}
 {"id": 303047, "section": "1", "name": "tvheadend", "url": "/docs/linux/man/1-tvheadend/", "title": "tvheadend(1)", "description": "tvheadend – Advanced TV streaming server/relay"}
 {"id": 303048, "section": "1", "name": "tweak", "url": "/docs/linux/man/1-tweak/", "title": "tweak(1)", "description": "tweak – efficient hex editor"}
-{"id": 303049, "section": "1", "name": "twinwave", "url": "/docs/linux/man/1-twinwave/", "title": "twinwave(1)", "description": ""}
+{"id": 303049, "section": "1", "name": "twinwave", "url": "/docs/linux/man/1-twinwave/", "title": "twinwave(1)", "description": "twinwave – Wraps multiple GTKWave sessions in one window or two synchronized windows"}
 {"id": 303050, "section": "1", "name": "twistd", "url": "/docs/linux/man/1-twistd/", "title": "twistd(1)", "description": "twistd – run Twisted applications (TACs, TAPs)"}
 {"id": 303051, "section": "1", "name": "twistd3", "url": "/docs/linux/man/1-twistd3/", "title": "twistd3(1)", "description": "twistd – run Twisted applications (TACs, TAPs)"}
 {"id": 303052, "section": "1", "name": "twm", "url": "/docs/linux/man/1-twm/", "title": "twm(1)", "description": "twm – Tab Window Manager for the X Window System"}
@@ -12003,7 +12003,7 @@
 {"id": 303062, "section": "1", "name": "typeset", "url": "/docs/linux/man/1-typeset/", "title": "typeset(1)", "description": "bash, :, ., [, alias, bg, bind, break, builtin, caller, cd, command, compgen, complete, compopt, continue, declare, dirs, disown, echo, enable, eval, exec, exit, export, false, fc, fg, getopts, has..."}
 {"id": 303063, "section": "1", "name": "tz_convert", "url": "/docs/linux/man/1-tz_convert/", "title": "tz_convert(1)", "description": "tz_convert – Timezone converter from operating system tz format into libical format used by Orage and several other calander tools."}
 {"id": 303064, "section": "1", "name": "tzselect", "url": "/docs/linux/man/1-tzselect/", "title": "tzselect(1)", "description": "tzselect – view timezones"}
-{"id": 303065, "section": "1", "name": "tzxlist", "url": "/docs/linux/man/1-tzxlist/", "title": "tzxlist(1)", "description": "tzxlist – Sinclair ZX Spectrum \"real\" tape file lister"}
+{"id": 303065, "section": "1", "name": "tzxlist", "url": "/docs/linux/man/1-tzxlist/", "title": "tzxlist(1)", "description": "tzxlist – Sinclair ZX Spectrum “real” tape file lister"}
 {"id": 303066, "section": "1", "name": "ua", "url": "/docs/linux/man/1-ua/", "title": "ua(1)", "description": "pro – Manage Ubuntu Pro services from Canonical"}
 {"id": 303067, "section": "1", "name": "uberftp", "url": "/docs/linux/man/1-uberftp/", "title": "uberftp(1)", "description": "uberftp – GridFTP-enabled client"}
 {"id": 303068, "section": "1", "name": "ubuntu-advantage", "url": "/docs/linux/man/1-ubuntu-advantage/", "title": "ubuntu-advantage(1)", "description": "pro – Manage Ubuntu Pro services from Canonical"}
@@ -12014,12 +12014,12 @@
 {"id": 303073, "section": "1", "name": "ucfr", "url": "/docs/linux/man/1-ucfr/", "title": "ucfr(1)", "description": "ucfr – Update Configuration File Registry: associate packages with configuration files"}
 {"id": 303074, "section": "1", "name": "uchardet", "url": "/docs/linux/man/1-uchardet/", "title": "uchardet(1)", "description": "uchardet – universalchardet (Universal Charset Detector)"}
 {"id": 303075, "section": "1", "name": "uclampset", "url": "/docs/linux/man/1-uclampset/", "title": "uclampset(1)", "description": "uclampset – manipulate the utilization clamping attributes of the system or a process"}
-{"id": 303076, "section": "1", "name": "ucmatose", "url": "/docs/linux/man/1-ucmatose/", "title": "ucmatose(1)", "description": ""}
+{"id": 303076, "section": "1", "name": "ucmatose", "url": "/docs/linux/man/1-ucmatose/", "title": "ucmatose(1)", "description": "ucmatose – RDMA CM connection and simple ping-pong test."}
 {"id": 303077, "section": "1", "name": "uconv", "url": "/docs/linux/man/1-uconv/", "title": "uconv(1)", "description": "uconv – convert data from one encoding to another"}
 {"id": 303078, "section": "1", "name": "ucpp", "url": "/docs/linux/man/1-ucpp/", "title": "ucpp(1)", "description": "ucpp – C preprocessor"}
 {"id": 303079, "section": "1", "name": "ucs2any", "url": "/docs/linux/man/1-ucs2any/", "title": "ucs2any(1)", "description": "ucs2any – generate BDF fonts containing subsets of ISO 10646-1 codepoints"}
 {"id": 303080, "section": "1", "name": "ucview", "url": "/docs/linux/man/1-ucview/", "title": "ucview(1)", "description": "ucview – a video capture and display program"}
-{"id": 303081, "section": "1", "name": "udaddy", "url": "/docs/linux/man/1-udaddy/", "title": "udaddy(1)", "description": ""}
+{"id": 303081, "section": "1", "name": "udaddy", "url": "/docs/linux/man/1-udaddy/", "title": "udaddy(1)", "description": "udaddy – RDMA CM datagram setup and simple ping-pong test."}
 {"id": 303082, "section": "1", "name": "udav", "url": "/docs/linux/man/1-udav/", "title": "udav(1)", "description": "udav – program for data visualization based on MathGL library"}
 {"id": 303083, "section": "1", "name": "udisks-tcp-bridge", "url": "/docs/linux/man/1-udisks-tcp-bridge/", "title": "udisks-tcp-bridge(1)", "description": "udisks-tcp-bridge – udisks TCP/IP bridge"}
 {"id": 303084, "section": "1", "name": "udisks", "url": "/docs/linux/man/1-udisks/", "title": "udisks(1)", "description": "udisks – udisks command line tool"}
@@ -12041,7 +12041,7 @@
 {"id": 303100, "section": "1", "name": "ul", "url": "/docs/linux/man/1-ul/", "title": "ul(1)", "description": "ul – do underlining"}
 {"id": 303101, "section": "1", "name": "ulimit", "url": "/docs/linux/man/1-ulimit/", "title": "ulimit(1)", "description": "ulimit – set or report file size limit"}
 {"id": 303102, "section": "1", "name": "ulockmgr_server", "url": "/docs/linux/man/1-ulockmgr_server/", "title": "ulockmgr_server(1)", "description": "ulockmgr_server – Lock Manager Server for FUSE filesystems"}
-{"id": 303103, "section": "1", "name": "umap", "url": "/docs/linux/man/1-umap/", "title": "umap(1)", "description": ""}
+{"id": 303103, "section": "1", "name": "umap", "url": "/docs/linux/man/1-umap/", "title": "umap(1)", "description": "umap – map between different character sets"}
 {"id": 303104, "section": "1", "name": "umask", "url": "/docs/linux/man/1-umask/", "title": "umask(1)", "description": "umask – get or set the file mode creation mask"}
 {"id": 303105, "section": "1", "name": "umount-ecryptfs_private", "url": "/docs/linux/man/1-umount-ecryptfs_private/", "title": "umount-ecryptfs_private(1)", "description": "umount.ecryptfs_private – eCryptfs private unmount helper."}
 {"id": 303106, "section": "1", "name": "umount", "url": "/docs/linux/man/1-umount/", "title": "umount(1)", "description": "umount.ecryptfs_private – eCryptfs private unmount helper."}
@@ -12244,7 +12244,7 @@
 {"id": 303303, "section": "1", "name": "usb_modeswitch", "url": "/docs/linux/man/1-usb_modeswitch/", "title": "usb_modeswitch(1)", "description": "usb_modeswitch – control the mode of 'multi-state' USB devices"}
 {"id": 303304, "section": "1", "name": "usb_modeswitch_dispatcher", "url": "/docs/linux/man/1-usb_modeswitch_dispatcher/", "title": "usb_modeswitch_dispatcher(1)", "description": "usb_modeswitch_dispatcher – Linux wrapper for usb_modeswitch (not intended for direct invocation)"}
 {"id": 303305, "section": "1", "name": "usbguard-applet-qt", "url": "/docs/linux/man/1-usbguard-applet-qt/", "title": "usbguard-applet-qt(1)", "description": ""}
-{"id": 303306, "section": "1", "name": "usbguard", "url": "/docs/linux/man/1-usbguard/", "title": "usbguard(1)", "description": ""}
+{"id": 303306, "section": "1", "name": "usbguard", "url": "/docs/linux/man/1-usbguard/", "title": "usbguard(1)", "description": "usbguard – USBGuard command-line interface"}
 {"id": 303307, "section": "1", "name": "usbmuxd", "url": "/docs/linux/man/1-usbmuxd/", "title": "usbmuxd(1)", "description": "usbmuxd – Expose a socket to multiplex connections from and to iOS devices."}
 {"id": 303308, "section": "1", "name": "usbredirserver", "url": "/docs/linux/man/1-usbredirserver/", "title": "usbredirserver(1)", "description": "usbredirserver – exporting an USB device for use from another (virtual) machine"}
 {"id": 303309, "section": "1", "name": "use-devel-checklib", "url": "/docs/linux/man/1-use-devel-checklib/", "title": "use-devel-checklib(1)", "description": ""}
@@ -12273,7 +12273,7 @@
 {"id": 303332, "section": "1", "name": "uz", "url": "/docs/linux/man/1-uz/", "title": "uz(1)", "description": "uz – gunzips and extracts a gzip'd tar'd archive"}
 {"id": 303333, "section": "1", "name": "v", "url": "/docs/linux/man/1-v/", "title": "v(1)", "description": "v.what.vect – Uploads vector values at positions of vector points to the table."}
 {"id": 303334, "section": "1", "name": "v4l-info", "url": "/docs/linux/man/1-v4l-info/", "title": "v4l-info(1)", "description": "v4l-info – dump video4linux(2) device info to stdout"}
-{"id": 303335, "section": "1", "name": "v4lctl", "url": "/docs/linux/man/1-v4lctl/", "title": "v4lctl(1)", "description": "xawtv-remote, v4lctl — control video4linux devices"}
+{"id": 303335, "section": "1", "name": "v4lctl", "url": "/docs/linux/man/1-v4lctl/", "title": "v4lctl(1)", "description": "xawtv-remote, v4lctl – control video4linux devices"}
 {"id": 303336, "section": "1", "name": "v_sim", "url": "/docs/linux/man/1-v_sim/", "title": "v_sim(1)", "description": "v_sim – a GTK program for 3D visualisation of atomic systems"}
 {"id": 303337, "section": "1", "name": "vacuumdb", "url": "/docs/linux/man/1-vacuumdb/", "title": "vacuumdb(1)", "description": "vacuumdb – garbage-collect and analyze a PostgreSQL database"}
 {"id": 303338, "section": "1", "name": "vacuumlo", "url": "/docs/linux/man/1-vacuumlo/", "title": "vacuumlo(1)", "description": "vacuumlo – remove orphaned large objects from a PostgreSQL database"}
@@ -12308,16 +12308,16 @@
 {"id": 303369, "section": "1", "name": "vboxplay", "url": "/docs/linux/man/1-vboxplay/", "title": "vboxplay(1)", "description": "vboxplay – play vbox sound files"}
 {"id": 303371, "section": "1", "name": "vboxtoau", "url": "/docs/linux/man/1-vboxtoau/", "title": "vboxtoau(1)", "description": "vboxtoau – isdn voice box (sound converter)"}
 {"id": 303372, "section": "1", "name": "vboxwebsrv", "url": "/docs/linux/man/1-vboxwebsrv/", "title": "vboxwebsrv(1)", "description": "vboxwebsrv – x86 virtualization solution"}
-{"id": 303373, "section": "1", "name": "vcd-info", "url": "/docs/linux/man/1-vcd-info/", "title": "vcd-info(1)", "description": "vcd-info – manual page for vcd-info 0.7.24"}
+{"id": 303373, "section": "1", "name": "vcd-info", "url": "/docs/linux/man/1-vcd-info/", "title": "vcd-info(1)", "description": "vcd-info – Display (selectively) the contents of a Video CD or CD image"}
 {"id": 303374, "section": "1", "name": "vcd2fst", "url": "/docs/linux/man/1-vcd2fst/", "title": "vcd2fst(1)", "description": "vcd2fst – Converts VCD files to FST files"}
 {"id": 303375, "section": "1", "name": "vcd2lxt", "url": "/docs/linux/man/1-vcd2lxt/", "title": "vcd2lxt(1)", "description": "vcd2lxt – Converts VCD files to interlaced or linear LXT files"}
 {"id": 303376, "section": "1", "name": "vcd2lxt2", "url": "/docs/linux/man/1-vcd2lxt2/", "title": "vcd2lxt2(1)", "description": "vcd2lxt2 – Converts VCD files to LXT2 files"}
 {"id": 303377, "section": "1", "name": "vcd2vzt", "url": "/docs/linux/man/1-vcd2vzt/", "title": "vcd2vzt(1)", "description": "vcd2vzt – Converts VCD files to VZT files"}
-{"id": 303378, "section": "1", "name": "vcdimager", "url": "/docs/linux/man/1-vcdimager/", "title": "vcdimager(1)", "description": "vcdimager – manual page for vcdimager 0.7.24"}
-{"id": 303379, "section": "1", "name": "vcdxbuild", "url": "/docs/linux/man/1-vcdxbuild/", "title": "vcdxbuild(1)", "description": "vcdxbuild – manual page for vcdxbuild 0.7.24"}
-{"id": 303380, "section": "1", "name": "vcdxgen", "url": "/docs/linux/man/1-vcdxgen/", "title": "vcdxgen(1)", "description": "vcdxgen – manual page for vcdxgen 0.7.24"}
-{"id": 303381, "section": "1", "name": "vcdxminfo", "url": "/docs/linux/man/1-vcdxminfo/", "title": "vcdxminfo(1)", "description": "vcdxminfo – manual page for vcdxminfo 0.7.24"}
-{"id": 303382, "section": "1", "name": "vcdxrip", "url": "/docs/linux/man/1-vcdxrip/", "title": "vcdxrip(1)", "description": "vcdxrip – manual page for vcdxrip 0.7.24"}
+{"id": 303378, "section": "1", "name": "vcdimager", "url": "/docs/linux/man/1-vcdimager/", "title": "vcdimager(1)", "description": "vcdimager – Generates simple pbc-less VCD and SVCD disc images directly"}
+{"id": 303379, "section": "1", "name": "vcdxbuild", "url": "/docs/linux/man/1-vcdxbuild/", "title": "vcdxbuild(1)", "description": "vcdxbuild – Builds a VCD/SVCD according to a supplied XML control file"}
+{"id": 303380, "section": "1", "name": "vcdxgen", "url": "/docs/linux/man/1-vcdxgen/", "title": "vcdxgen(1)", "description": "vcdxgen – XML VCD-description generator"}
+{"id": 303381, "section": "1", "name": "vcdxminfo", "url": "/docs/linux/man/1-vcdxminfo/", "title": "vcdxminfo(1)", "description": "vcdxminfo – Debugging tool for displaying MPEG stream properties"}
+{"id": 303382, "section": "1", "name": "vcdxrip", "url": "/docs/linux/man/1-vcdxrip/", "title": "vcdxrip(1)", "description": "vcdxrip – Reverses the process for a given VCD or SVCD disc"}
 {"id": 303383, "section": "1", "name": "vcstools", "url": "/docs/linux/man/1-vcstools/", "title": "vcstools(1)", "description": "vcstools – vcstools Documentation"}
 {"id": 303384, "section": "1", "name": "vcut", "url": "/docs/linux/man/1-vcut/", "title": "vcut(1)", "description": "vcut – cuts Ogg Vorbis files"}
 {"id": 303385, "section": "1", "name": "vdcomp", "url": "/docs/linux/man/1-vdcomp/", "title": "vdcomp(1)", "description": ""}
@@ -12424,11 +12424,11 @@
 {"id": 303487, "section": "1", "name": "voms-proxy-destroy2", "url": "/docs/linux/man/1-voms-proxy-destroy2/", "title": "voms-proxy-destroy2(1)", "description": "voms-proxy-destroy – destroys a VOMS proxy"}
 {"id": 303488, "section": "1", "name": "voms-proxy-destroy3", "url": "/docs/linux/man/1-voms-proxy-destroy3/", "title": "voms-proxy-destroy3(1)", "description": "voms-proxy-destroy – destroys a VOMS proxy"}
 {"id": 303489, "section": "1", "name": "voms-proxy-fake", "url": "/docs/linux/man/1-voms-proxy-fake/", "title": "voms-proxy-fake(1)", "description": "voms-proxy-fake – create a proxy with VOMS extensions"}
-{"id": 303490, "section": "1", "name": "voms-proxy-info2", "url": "/docs/linux/man/1-voms-proxy-info2/", "title": "voms-proxy-info2(1)", "description": "voms-proxy-info – prints informations about a proxy with VOMS extensions"}
+{"id": 303490, "section": "1", "name": "voms-proxy-info2", "url": "/docs/linux/man/1-voms-proxy-info2/", "title": "voms-proxy-info2(1)", "description": "voms-proxy-info – prints information about a proxy with VOMS extensions"}
 {"id": 303491, "section": "1", "name": "voms-proxy-info3", "url": "/docs/linux/man/1-voms-proxy-info3/", "title": "voms-proxy-info3(1)", "description": "voms-proxy-info – prints informations about a proxy with VOMS extensions"}
 {"id": 303492, "section": "1", "name": "voms-proxy-init2", "url": "/docs/linux/man/1-voms-proxy-init2/", "title": "voms-proxy-init2(1)", "description": "voms-proxy-init – create a proxy with VOMS extensions"}
 {"id": 303493, "section": "1", "name": "voms-proxy-init3", "url": "/docs/linux/man/1-voms-proxy-init3/", "title": "voms-proxy-init3(1)", "description": "voms-proxy-init – creates a proxy certificate with VOMS extensions"}
-{"id": 303494, "section": "1", "name": "voms-proxy-list", "url": "/docs/linux/man/1-voms-proxy-list/", "title": "voms-proxy-list(1)", "description": "voms-proxy-list – Shows a list of all availabel attributes from a specified server"}
+{"id": 303494, "section": "1", "name": "voms-proxy-list", "url": "/docs/linux/man/1-voms-proxy-list/", "title": "voms-proxy-list(1)", "description": "voms-proxy-list – Shows a list of all available attributes from a specified server"}
 {"id": 303495, "section": "1", "name": "vorbiscomment", "url": "/docs/linux/man/1-vorbiscomment/", "title": "vorbiscomment(1)", "description": "vorbiscomment – List or edit comments in Ogg Vorbis files"}
 {"id": 303496, "section": "1", "name": "vorbisgain", "url": "/docs/linux/man/1-vorbisgain/", "title": "vorbisgain(1)", "description": "vorbisgain – calculate the replay gain for Ogg Vorbis files"}
 {"id": 303497, "section": "1", "name": "voro", "url": "/docs/linux/man/1-voro/", "title": "voro(1)", "description": "voro++ – a 3D Voronoi cell library"}
@@ -12451,7 +12451,7 @@
 {"id": 303514, "section": "1", "name": "watch", "url": "/docs/linux/man/1-watch/", "title": "watch(1)", "description": "watch – execute a program periodically, showing output fullscreen"}
 {"id": 303515, "section": "1", "name": "watchgnupg", "url": "/docs/linux/man/1-watchgnupg/", "title": "watchgnupg(1)", "description": "watchgnupg – Read and print logs from a socket"}
 {"id": 303516, "section": "1", "name": "wavemon", "url": "/docs/linux/man/1-wavemon/", "title": "wavemon(1)", "description": "wavemon – a wireless network monitor"}
-{"id": 303517, "section": "1", "name": "wavpack", "url": "/docs/linux/man/1-wavpack/", "title": "wavpack(1)", "description": "wavpack – encode wav files to wavpack"}
+{"id": 303517, "section": "1", "name": "wavpack", "url": "/docs/linux/man/1-wavpack/", "title": "wavpack(1)", "description": "wavpack – encode audio files to wavpack"}
 {"id": 303518, "section": "1", "name": "wbemcat", "url": "/docs/linux/man/1-wbemcat/", "title": "wbemcat(1)", "description": "wbemcat – a multi-protocol CIM-XML client"}
 {"id": 303519, "section": "1", "name": "wbemcli", "url": "/docs/linux/man/1-wbemcli/", "title": "wbemcli(1)", "description": "wbemcli – independent command line CIM Client"}
 {"id": 303520, "section": "1", "name": "wbemexec", "url": "/docs/linux/man/1-wbemexec/", "title": "wbemexec(1)", "description": "wbemexec – submit a CIM operation request to a CIM Server"}
@@ -12462,7 +12462,7 @@
 {"id": 303525, "section": "1", "name": "wcmgr", "url": "/docs/linux/man/1-wcmgr/", "title": "wcmgr(1)", "description": "wcmgr – Webalizer (DNS) Cache file Manager"}
 {"id": 303526, "section": "1", "name": "wcshead", "url": "/docs/linux/man/1-wcshead/", "title": "wcshead(1)", "description": "wcshead – Print WCS part of FITS or IRAF image header"}
 {"id": 303527, "section": "1", "name": "wcstools", "url": "/docs/linux/man/1-wcstools/", "title": "wcstools(1)", "description": "wcstools – Programs to access image world coordinate systems and catalogs"}
-{"id": 303528, "section": "1", "name": "wcsware", "url": "/docs/linux/man/1-wcsware/", "title": "wcsware(1)", "description": "wcsware – Extract WCS keywords for an image"}
+{"id": 303528, "section": "1", "name": "wcsware", "url": "/docs/linux/man/1-wcsware/", "title": "wcsware(1)", "description": "wcsware – Extract FITS WCS keywords for an image"}
 {"id": 303529, "section": "1", "name": "wdiff", "url": "/docs/linux/man/1-wdiff/", "title": "wdiff(1)", "description": "wdiff – display word differences between text files"}
 {"id": 303530, "section": "1", "name": "wdiff2", "url": "/docs/linux/man/1-wdiff2/", "title": "wdiff2(1)", "description": "wdiff – manual page for wdiff 1.2.2"}
 {"id": 303531, "section": "1", "name": "weave", "url": "/docs/linux/man/1-weave/", "title": "weave(1)", "description": "weave – translate WEB to TeX"}
@@ -12477,7 +12477,7 @@
 {"id": 303540, "section": "1", "name": "weechat", "url": "/docs/linux/man/1-weechat/", "title": "weechat(1)", "description": "weechat – the extensible chat client"}
 {"id": 303541, "section": "1", "name": "weplab", "url": "/docs/linux/man/1-weplab/", "title": "weplab(1)", "description": "weplab – Wireless WEP encryption security analyzer"}
 {"id": 303542, "section": "1", "name": "wesside-ng", "url": "/docs/linux/man/1-wesside-ng/", "title": "wesside-ng(1)", "description": "wesside-ng – crack a WEP key of an open network without user intervention"}
-{"id": 303543, "section": "1", "name": "westcos-tool", "url": "/docs/linux/man/1-westcos-tool/", "title": "westcos-tool(1)", "description": "westcos-tool – utility for manipulating data structure on westcos smart card and similar security tokens"}
+{"id": 303543, "section": "1", "name": "westcos-tool", "url": "/docs/linux/man/1-westcos-tool/", "title": "westcos-tool(1)", "description": "westcos-tool – utility for manipulating data structures on westcos smart cards"}
 {"id": 303544, "section": "1", "name": "wflinfo", "url": "/docs/linux/man/1-wflinfo/", "title": "wflinfo(1)", "description": "wflinfo – a utility for printing OpenGL or OpenGL ES driver information"}
 {"id": 303545, "section": "1", "name": "wftopfa", "url": "/docs/linux/man/1-wftopfa/", "title": "wftopfa(1)", "description": "wftopfa – Convert a Wadalab base font to Postscript .PFA (or .PFB) format using ghostscript"}
 {"id": 303546, "section": "1", "name": "whatis", "url": "/docs/linux/man/1-whatis/", "title": "whatis(1)", "description": "whatis – display one-line manual page descriptions"}
@@ -12489,12 +12489,12 @@
 {"id": 303552, "section": "1", "name": "which", "url": "/docs/linux/man/1-which/", "title": "which(1)", "description": "which – locate a command"}
 {"id": 303553, "section": "1", "name": "whichman", "url": "/docs/linux/man/1-whichman/", "title": "whichman(1)", "description": "whichman – show the location of a man page using a fault tolerant approximate matching algorithm"}
 {"id": 303554, "section": "1", "name": "whiptail", "url": "/docs/linux/man/1-whiptail/", "title": "whiptail(1)", "description": "whiptail – display dialog boxes from shell scripts"}
-{"id": 303555, "section": "1", "name": "whirlpooldeep", "url": "/docs/linux/man/1-whirlpooldeep/", "title": "whirlpooldeep(1)", "description": "md5deep – Compute and compare MD5 message digests sha1deep – Compute and compare SHA-1 message digests sha256deep – Compute and compare SHA-256 message digests sha3deep – Compute and compare SHA-3-..."}
+{"id": 303555, "section": "1", "name": "whirlpooldeep", "url": "/docs/linux/man/1-whirlpooldeep/", "title": "whirlpooldeep(1)", "description": "md5deep – Compute and compare MD5 message digests sha1deep – Compute and compare SHA-1 message digests sha256deep - Compute and compare SHA-256 message digests tigerdeep - Compute and compare Tiger message digests..."}
 {"id": 303556, "section": "1", "name": "whirlpoolsum", "url": "/docs/linux/man/1-whirlpoolsum/", "title": "whirlpoolsum(1)", "description": "whirlpoolsum – compute and check WHIRLPOOL message digest"}
 {"id": 303557, "section": "1", "name": "whisper-create", "url": "/docs/linux/man/1-whisper-create/", "title": "whisper-create(1)", "description": "whisper-create – create a whisper database"}
 {"id": 303558, "section": "1", "name": "whisper-dump", "url": "/docs/linux/man/1-whisper-dump/", "title": "whisper-dump(1)", "description": "whisper-dump – dump whisper database files"}
 {"id": 303559, "section": "1", "name": "whisper-fetch", "url": "/docs/linux/man/1-whisper-fetch/", "title": "whisper-fetch(1)", "description": "whisper-fetch – extract records from a whisper database"}
-{"id": 303560, "section": "1", "name": "whisper-fill", "url": "/docs/linux/man/1-whisper-fill/", "title": "whisper-fill(1)", "description": "whisper-fill – copy missing metrics from src into dst"}
+{"id": 303560, "section": "1", "name": "whisper-fill", "url": "/docs/linux/man/1-whisper-fill/", "title": "whisper-fill(1)", "description": "whisper-fill – merge two whisper database files"}
 {"id": 303561, "section": "1", "name": "whisper-info", "url": "/docs/linux/man/1-whisper-info/", "title": "whisper-info(1)", "description": "whisper-info – show information about a whisper database"}
 {"id": 303562, "section": "1", "name": "whisper-merge", "url": "/docs/linux/man/1-whisper-merge/", "title": "whisper-merge(1)", "description": "whisper-merge – merge two whisper database files"}
 {"id": 303563, "section": "1", "name": "whisper-resize", "url": "/docs/linux/man/1-whisper-resize/", "title": "whisper-resize(1)", "description": "whisper-resize – resize a whisper database"}
@@ -12512,26 +12512,26 @@
 {"id": 303575, "section": "1", "name": "widl", "url": "/docs/linux/man/1-widl/", "title": "widl(1)", "description": "widl – Wine Interface Definition Language (IDL) compiler"}
 {"id": 303576, "section": "1", "name": "wifi", "url": "/docs/linux/man/1-wifi/", "title": "wifi(1)", "description": "wifi – enable/disable internal wifi (wireless lan) device"}
 {"id": 303577, "section": "1", "name": "wildmidi", "url": "/docs/linux/man/1-wildmidi/", "title": "wildmidi(1)", "description": "wildmidi – example player for libWildMidi"}
-{"id": 303578, "section": "1", "name": "wimappend", "url": "/docs/linux/man/1-wimappend/", "title": "wimappend(1)", "description": "wimlib-imagex-capture, wimlib-imagex-append – Create or append a WIM image"}
-{"id": 303579, "section": "1", "name": "wimlib-imagex-append", "url": "/docs/linux/man/1-wimlib-imagex-append/", "title": "wimlib-imagex-append(1)", "description": "wimlib-imagex-capture, wimlib-imagex-append – Create or append a WIM image"}
-{"id": 303580, "section": "1", "name": "wimlib-imagex-apply", "url": "/docs/linux/man/1-wimlib-imagex-apply/", "title": "wimlib-imagex-apply(1)", "description": "wimlib-imagex-apply – Extract one image, or all images, from a WIM archive"}
-{"id": 303581, "section": "1", "name": "wimlib-imagex-capture", "url": "/docs/linux/man/1-wimlib-imagex-capture/", "title": "wimlib-imagex-capture(1)", "description": "wimlib-imagex-capture, wimlib-imagex-append – Create or append a WIM image"}
-{"id": 303582, "section": "1", "name": "wimlib-imagex-delete", "url": "/docs/linux/man/1-wimlib-imagex-delete/", "title": "wimlib-imagex-delete(1)", "description": "wimlib-imagex-delete – Delete an image from a WIM archive"}
-{"id": 303583, "section": "1", "name": "wimlib-imagex-dir", "url": "/docs/linux/man/1-wimlib-imagex-dir/", "title": "wimlib-imagex-dir(1)", "description": "wimlib-imagex-dir – Show the files contained in a WIM archive"}
-{"id": 303584, "section": "1", "name": "wimlib-imagex-export", "url": "/docs/linux/man/1-wimlib-imagex-export/", "title": "wimlib-imagex-export(1)", "description": "wimlib-imagex-export – Exports an image from a WIM archive to an existing or new WIM archive"}
-{"id": 303585, "section": "1", "name": "wimlib-imagex-extract", "url": "/docs/linux/man/1-wimlib-imagex-extract/", "title": "wimlib-imagex-extract(1)", "description": "wimlib-imagex-extract – Extract files or directories from a WIM image"}
-{"id": 303586, "section": "1", "name": "wimlib-imagex-info", "url": "/docs/linux/man/1-wimlib-imagex-info/", "title": "wimlib-imagex-info(1)", "description": "wimlib-imagex-info – Display information about a WIM file, or change information about an image"}
-{"id": 303587, "section": "1", "name": "wimlib-imagex-join", "url": "/docs/linux/man/1-wimlib-imagex-join/", "title": "wimlib-imagex-join(1)", "description": "wimlib-imagex-join – Join split WIMs into a standalone one-part WIM"}
-{"id": 303588, "section": "1", "name": "wimlib-imagex-mount", "url": "/docs/linux/man/1-wimlib-imagex-mount/", "title": "wimlib-imagex-mount(1)", "description": "wimlib-imagex-mount, wimlib-imagex-mountrw, wimlib-imagex-unmount – Mount and unmount an image from a WIM archive"}
-{"id": 303589, "section": "1", "name": "wimlib-imagex-mountrw", "url": "/docs/linux/man/1-wimlib-imagex-mountrw/", "title": "wimlib-imagex-mountrw(1)", "description": "wimlib-imagex-mount, wimlib-imagex-mountrw, wimlib-imagex-unmount – Mount and unmount an image from a WIM archive"}
-{"id": 303590, "section": "1", "name": "wimlib-imagex-optimize", "url": "/docs/linux/man/1-wimlib-imagex-optimize/", "title": "wimlib-imagex-optimize(1)", "description": "wimlib-imagex-optimize – Optimize a WIM archive"}
-{"id": 303591, "section": "1", "name": "wimlib-imagex-split", "url": "/docs/linux/man/1-wimlib-imagex-split/", "title": "wimlib-imagex-split(1)", "description": "wimlib-imagex-split – Split a WIM into multiple parts"}
-{"id": 303592, "section": "1", "name": "wimlib-imagex-unmount", "url": "/docs/linux/man/1-wimlib-imagex-unmount/", "title": "wimlib-imagex-unmount(1)", "description": "wimlib-imagex-mount, wimlib-imagex-mountrw, wimlib-imagex-unmount – Mount and unmount an image from a WIM archive"}
-{"id": 303593, "section": "1", "name": "wimlib-imagex-update", "url": "/docs/linux/man/1-wimlib-imagex-update/", "title": "wimlib-imagex-update(1)", "description": "wimlib-imagex-update – Update a WIM image"}
-{"id": 303594, "section": "1", "name": "wimlib-imagex-verify", "url": "/docs/linux/man/1-wimlib-imagex-verify/", "title": "wimlib-imagex-verify(1)", "description": "wimlib-imagex-verify – Verify a WIM file"}
-{"id": 303595, "section": "1", "name": "wimlib-imagex", "url": "/docs/linux/man/1-wimlib-imagex/", "title": "wimlib-imagex(1)", "description": "wimlib-imagex – Extract, create, modify, or mount a WIM (Windows Imaging Format) archive"}
-{"id": 303596, "section": "1", "name": "wimmountrw", "url": "/docs/linux/man/1-wimmountrw/", "title": "wimmountrw(1)", "description": "wimlib-imagex-mount, wimlib-imagex-mountrw, wimlib-imagex-unmount – Mount and unmount an image from a WIM archive"}
-{"id": 303597, "section": "1", "name": "wimunmount", "url": "/docs/linux/man/1-wimunmount/", "title": "wimunmount(1)", "description": "wimlib-imagex-mount, wimlib-imagex-mountrw, wimlib-imagex-unmount – Mount and unmount an image from a WIM archive"}
+{"id": 303578, "section": "1", "name": "wimappend", "url": "/docs/linux/man/1-wimappend/", "title": "wimappend(1)", "description": "wimcapture, wimappend – Capture or append a WIM image"}
+{"id": 303579, "section": "1", "name": "wimlib-imagex-append", "url": "/docs/linux/man/1-wimlib-imagex-append/", "title": "wimlib-imagex-append(1)", "description": "wimcapture, wimappend – Capture or append a WIM image"}
+{"id": 303580, "section": "1", "name": "wimlib-imagex-apply", "url": "/docs/linux/man/1-wimlib-imagex-apply/", "title": "wimlib-imagex-apply(1)", "description": "wimapply – Apply a WIM image"}
+{"id": 303581, "section": "1", "name": "wimlib-imagex-capture", "url": "/docs/linux/man/1-wimlib-imagex-capture/", "title": "wimlib-imagex-capture(1)", "description": "wimcapture, wimappend – Capture or append a WIM image"}
+{"id": 303582, "section": "1", "name": "wimlib-imagex-delete", "url": "/docs/linux/man/1-wimlib-imagex-delete/", "title": "wimlib-imagex-delete(1)", "description": "wimdelete – Delete an image from a WIM archive"}
+{"id": 303583, "section": "1", "name": "wimlib-imagex-dir", "url": "/docs/linux/man/1-wimlib-imagex-dir/", "title": "wimlib-imagex-dir(1)", "description": "wimdir – List the files contained in a WIM image"}
+{"id": 303584, "section": "1", "name": "wimlib-imagex-export", "url": "/docs/linux/man/1-wimlib-imagex-export/", "title": "wimlib-imagex-export(1)", "description": "wimexport – Export image(s) from a WIM archive"}
+{"id": 303585, "section": "1", "name": "wimlib-imagex-extract", "url": "/docs/linux/man/1-wimlib-imagex-extract/", "title": "wimlib-imagex-extract(1)", "description": "wimextract – Extract files from a WIM image"}
+{"id": 303586, "section": "1", "name": "wimlib-imagex-info", "url": "/docs/linux/man/1-wimlib-imagex-info/", "title": "wimlib-imagex-info(1)", "description": "wiminfo – Display or change information about a WIM file or image"}
+{"id": 303587, "section": "1", "name": "wimlib-imagex-join", "url": "/docs/linux/man/1-wimlib-imagex-join/", "title": "wimlib-imagex-join(1)", "description": "wimjoin- Join a split WIM into a standalone WIM"}
+{"id": 303588, "section": "1", "name": "wimlib-imagex-mount", "url": "/docs/linux/man/1-wimlib-imagex-mount/", "title": "wimlib-imagex-mount(1)", "description": "wimmount, wimmountrw, wimunmount – Mount or unmount a WIM image"}
+{"id": 303589, "section": "1", "name": "wimlib-imagex-mountrw", "url": "/docs/linux/man/1-wimlib-imagex-mountrw/", "title": "wimlib-imagex-mountrw(1)", "description": "wimmount, wimmountrw, wimunmount – Mount or unmount a WIM image"}
+{"id": 303590, "section": "1", "name": "wimlib-imagex-optimize", "url": "/docs/linux/man/1-wimlib-imagex-optimize/", "title": "wimlib-imagex-optimize(1)", "description": "wimoptimize – Optimize a WIM archive"}
+{"id": 303591, "section": "1", "name": "wimlib-imagex-split", "url": "/docs/linux/man/1-wimlib-imagex-split/", "title": "wimlib-imagex-split(1)", "description": "wimsplit – Split a WIM archive into multiple parts"}
+{"id": 303592, "section": "1", "name": "wimlib-imagex-unmount", "url": "/docs/linux/man/1-wimlib-imagex-unmount/", "title": "wimlib-imagex-unmount(1)", "description": "wimmount, wimmountrw, wimunmount – Mount or unmount a WIM image"}
+{"id": 303593, "section": "1", "name": "wimlib-imagex-update", "url": "/docs/linux/man/1-wimlib-imagex-update/", "title": "wimlib-imagex-update(1)", "description": "wimupdate – Update a WIM image"}
+{"id": 303594, "section": "1", "name": "wimlib-imagex-verify", "url": "/docs/linux/man/1-wimlib-imagex-verify/", "title": "wimlib-imagex-verify(1)", "description": "wimverify – Verify a WIM archive"}
+{"id": 303595, "section": "1", "name": "wimlib-imagex", "url": "/docs/linux/man/1-wimlib-imagex/", "title": "wimlib-imagex(1)", "description": "wimlib-imagex – Extract, create, modify, or mount a WIM archive"}
+{"id": 303596, "section": "1", "name": "wimmountrw", "url": "/docs/linux/man/1-wimmountrw/", "title": "wimmountrw(1)", "description": "wimmount, wimmountrw, wimunmount – Mount or unmount a WIM image"}
+{"id": 303597, "section": "1", "name": "wimunmount", "url": "/docs/linux/man/1-wimunmount/", "title": "wimunmount(1)", "description": "wimmount, wimmountrw, wimunmount – Mount or unmount a WIM image"}
 {"id": 303598, "section": "1", "name": "windmc", "url": "/docs/linux/man/1-windmc/", "title": "windmc(1)", "description": "windmc – generates Windows message resources."}
 {"id": 303599, "section": "1", "name": "wine-stable", "url": "/docs/linux/man/1-wine-stable/", "title": "wine-stable(1)", "description": "wine – run Windows programs on Unix"}
 {"id": 303600, "section": "1", "name": "wine", "url": "/docs/linux/man/1-wine/", "title": "wine(1)", "description": "wine – run Windows programs on Unix"}
@@ -12643,7 +12643,7 @@
 {"id": 303707, "section": "1", "name": "wvmime", "url": "/docs/linux/man/1-wvmime/", "title": "wvmime(1)", "description": "wvMime – view MSWord documents"}
 {"id": 303708, "section": "1", "name": "wvpdf", "url": "/docs/linux/man/1-wvpdf/", "title": "wvpdf(1)", "description": "wvPDF – convert msword documents to PDF"}
 {"id": 303709, "section": "1", "name": "wvps", "url": "/docs/linux/man/1-wvps/", "title": "wvps(1)", "description": "wvPS – convert msword documents to PS"}
-{"id": 303710, "section": "1", "name": "wvrtf", "url": "/docs/linux/man/1-wvrtf/", "title": "wvrtf(1)", "description": "wvHtml – convert msword documents to RTF"}
+{"id": 303710, "section": "1", "name": "wvrtf", "url": "/docs/linux/man/1-wvrtf/", "title": "wvrtf(1)", "description": "wvRTF – convert msword documents to RTF"}
 {"id": 303711, "section": "1", "name": "wvsummary", "url": "/docs/linux/man/1-wvsummary/", "title": "wvsummary(1)", "description": "wvSummary – view word document's summary info"}
 {"id": 303712, "section": "1", "name": "wvtext", "url": "/docs/linux/man/1-wvtext/", "title": "wvtext(1)", "description": "wvHtml – convert msword documents to text"}
 {"id": 303713, "section": "1", "name": "wvversion", "url": "/docs/linux/man/1-wvversion/", "title": "wvversion(1)", "description": "wvVersion – view word document's version #"}
@@ -12651,15 +12651,15 @@
 {"id": 303715, "section": "1", "name": "wvwml", "url": "/docs/linux/man/1-wvwml/", "title": "wvwml(1)", "description": "wvHtml – convert msword documents to WML"}
 {"id": 303716, "section": "1", "name": "wvdial", "url": "/docs/linux/man/1-wvdial/", "title": "wvdial(1)", "description": "wvdial – PPP dialer with built-in intelligence."}
 {"id": 303717, "section": "1", "name": "wvdialconf", "url": "/docs/linux/man/1-wvdialconf/", "title": "wvdialconf(1)", "description": "wvdialconf – build a configuration file for"}
-{"id": 303718, "section": "1", "name": "wvgain", "url": "/docs/linux/man/1-wvgain/", "title": "wvgain(1)", "description": "wvgain – adds ReplayGain information to wavpack files"}
-{"id": 303719, "section": "1", "name": "wvunpack", "url": "/docs/linux/man/1-wvunpack/", "title": "wvunpack(1)", "description": "wvunpack – decodes wavpack encoded files"}
+{"id": 303718, "section": "1", "name": "wvgain", "url": "/docs/linux/man/1-wvgain/", "title": "wvgain(1)", "description": "wvgain – add ReplayGain information to wavpack files"}
+{"id": 303719, "section": "1", "name": "wvunpack", "url": "/docs/linux/man/1-wvunpack/", "title": "wvunpack(1)", "description": "wvunpack – decode wavpack encoded files"}
 {"id": 303720, "section": "1", "name": "wwan", "url": "/docs/linux/man/1-wwan/", "title": "wwan(1)", "description": "wwan – enable/disable internal wireless wan (umts) device"}
 {"id": 303721, "section": "1", "name": "www-browser", "url": "/docs/linux/man/1-www-browser/", "title": "www-browser(1)", "description": "lynx – a general purpose distributed information browser for the World Wide Web"}
 {"id": 303722, "section": "1", "name": "wxcas", "url": "/docs/linux/man/1-wxcas/", "title": "wxcas(1)", "description": "wxcas – wx c aMule statistics"}
 {"id": 303723, "section": "1", "name": "wxmacmolplt", "url": "/docs/linux/man/1-wxmacmolplt/", "title": "wxmacmolplt(1)", "description": "wxMacMolPlt – molecular visualization program"}
-{"id": 303724, "section": "1", "name": "x-session-manager", "url": "/docs/linux/man/1-x-session-manager/", "title": "x-session-manager(1)", "description": "gnome-session – Start the GNOME desktop environment"}
+{"id": 303724, "section": "1", "name": "x-session-manager", "url": "/docs/linux/man/1-x-session-manager/", "title": "x-session-manager(1)", "description": "openbox-session – Runs an Openbox session without any session manager."}
 {"id": 303725, "section": "1", "name": "x-terminal-emulator", "url": "/docs/linux/man/1-x-terminal-emulator/", "title": "x-terminal-emulator(1)", "description": "Terminator – Multiple GNOME terminals in one window"}
-{"id": 303726, "section": "1", "name": "x-window-manager", "url": "/docs/linux/man/1-x-window-manager/", "title": "x-window-manager(1)", "description": "MUTTER – Clutter based compositing GTK2 Window Manager"}
+{"id": 303726, "section": "1", "name": "x-window-manager", "url": "/docs/linux/man/1-x-window-manager/", "title": "x-window-manager(1)", "description": "openbox – A minimalistic, highly configurable, next generation window manager with extensive standards support."}
 {"id": 303727, "section": "1", "name": "x0vncserver", "url": "/docs/linux/man/1-x0vncserver/", "title": "x0vncserver(1)", "description": "x0vncserver – TigerVNC Server for X displays"}
 {"id": 303728, "section": "1", "name": "x11perf", "url": "/docs/linux/man/1-x11perf/", "title": "x11perf(1)", "description": "x11perf – X11 server performance test program"}
 {"id": 303729, "section": "1", "name": "x11perfcomp", "url": "/docs/linux/man/1-x11perfcomp/", "title": "x11perfcomp(1)", "description": "x11perfcomp – X11 server performance comparison program"}
@@ -12673,7 +12673,7 @@
 {"id": 303737, "section": "1", "name": "x2sys_put", "url": "/docs/linux/man/1-x2sys_put/", "title": "x2sys_put(1)", "description": "x2sys_put – Update track index database from track bin file"}
 {"id": 303738, "section": "1", "name": "x2sys_report", "url": "/docs/linux/man/1-x2sys_report/", "title": "x2sys_report(1)", "description": "x2sys_report – Report statistics from crossover data base"}
 {"id": 303739, "section": "1", "name": "x2sys_solve", "url": "/docs/linux/man/1-x2sys_solve/", "title": "x2sys_solve(1)", "description": "x2sys_solve – Determine least-squares systematic correction from crossovers"}
-{"id": 303740, "section": "1", "name": "x86_64-linux-gnu-addr2line", "url": "/docs/linux/man/1-x86_64-linux-gnu-addr2line/", "title": "x86_64-linux-gnu-addr2line(1)", "description": "addr2line – convert addresses into file names and line numbers"}
+{"id": 303740, "section": "1", "name": "x86_64-linux-gnu-addr2line", "url": "/docs/linux/man/1-x86_64-linux-gnu-addr2line/", "title": "x86_64-linux-gnu-addr2line(1)", "description": "addr2line – convert addresses or symbol+offset into file names and line numbers"}
 {"id": 303741, "section": "1", "name": "x86_64-linux-gnu-ar", "url": "/docs/linux/man/1-x86_64-linux-gnu-ar/", "title": "x86_64-linux-gnu-ar(1)", "description": "ar – create, modify, and extract from archives"}
 {"id": 303742, "section": "1", "name": "x86_64-linux-gnu-as", "url": "/docs/linux/man/1-x86_64-linux-gnu-as/", "title": "x86_64-linux-gnu-as(1)", "description": "AS – the portable GNU assembler."}
 {"id": 303743, "section": "1", "name": "x86_64-linux-gnu-cfilt", "url": "/docs/linux/man/1-x86_64-linux-gnu-cfilt/", "title": "x86_64-linux-gnu-cfilt(1)", "description": "c++filt – demangle C++ and Java symbols"}
@@ -12695,24 +12695,24 @@
 {"id": 303759, "section": "1", "name": "x86_64-linux-gnu-gcc-7", "url": "/docs/linux/man/1-x86_64-linux-gnu-gcc-7/", "title": "x86_64-linux-gnu-gcc-7(1)", "description": "gcc – GNU project C and C++ compiler"}
 {"id": 303760, "section": "1", "name": "x86_64-linux-gnu-gcc-8", "url": "/docs/linux/man/1-x86_64-linux-gnu-gcc-8/", "title": "x86_64-linux-gnu-gcc-8(1)", "description": "gcc – GNU project C and C++ compiler"}
 {"id": 303761, "section": "1", "name": "x86_64-linux-gnu-gcc-9", "url": "/docs/linux/man/1-x86_64-linux-gnu-gcc-9/", "title": "x86_64-linux-gnu-gcc-9(1)", "description": ""}
-{"id": 303762, "section": "1", "name": "x86_64-linux-gnu-gcc-ar-11", "url": "/docs/linux/man/1-x86_64-linux-gnu-gcc-ar-11/", "title": "x86_64-linux-gnu-gcc-ar-11(1)", "description": "gcc-ar – a wrapper around ar adding the –plugin option"}
-{"id": 303763, "section": "1", "name": "x86_64-linux-gnu-gcc-ar-12", "url": "/docs/linux/man/1-x86_64-linux-gnu-gcc-ar-12/", "title": "x86_64-linux-gnu-gcc-ar-12(1)", "description": "gcc-ar – a wrapper around ar adding the –plugin option"}
+{"id": 303762, "section": "1", "name": "x86_64-linux-gnu-gcc-ar-11", "url": "/docs/linux/man/1-x86_64-linux-gnu-gcc-ar-11/", "title": "x86_64-linux-gnu-gcc-ar-11(1)", "description": "gcc-ar – a wrapper around ar adding the --plugin option"}
+{"id": 303763, "section": "1", "name": "x86_64-linux-gnu-gcc-ar-12", "url": "/docs/linux/man/1-x86_64-linux-gnu-gcc-ar-12/", "title": "x86_64-linux-gnu-gcc-ar-12(1)", "description": "gcc-ar – a wrapper around ar adding the --plugin option"}
 {"id": 303764, "section": "1", "name": "x86_64-linux-gnu-gcc-ar-7", "url": "/docs/linux/man/1-x86_64-linux-gnu-gcc-ar-7/", "title": "x86_64-linux-gnu-gcc-ar-7(1)", "description": "gcc-ar – a wrapper around ar adding the –plugin option"}
 {"id": 303765, "section": "1", "name": "x86_64-linux-gnu-gcc-ar-8", "url": "/docs/linux/man/1-x86_64-linux-gnu-gcc-ar-8/", "title": "x86_64-linux-gnu-gcc-ar-8(1)", "description": "gcc-ar – a wrapper around ar adding the –plugin option"}
 {"id": 303766, "section": "1", "name": "x86_64-linux-gnu-gcc-ar-9", "url": "/docs/linux/man/1-x86_64-linux-gnu-gcc-ar-9/", "title": "x86_64-linux-gnu-gcc-ar-9(1)", "description": "gcc-ar – a wrapper around ar adding the –plugin option"}
-{"id": 303767, "section": "1", "name": "x86_64-linux-gnu-gcc-ar", "url": "/docs/linux/man/1-x86_64-linux-gnu-gcc-ar/", "title": "x86_64-linux-gnu-gcc-ar(1)", "description": "gcc-ar – a wrapper around ar adding the –plugin option"}
-{"id": 303768, "section": "1", "name": "x86_64-linux-gnu-gcc-nm-11", "url": "/docs/linux/man/1-x86_64-linux-gnu-gcc-nm-11/", "title": "x86_64-linux-gnu-gcc-nm-11(1)", "description": "gcc-nm – a wrapper around nm adding the –plugin option"}
-{"id": 303769, "section": "1", "name": "x86_64-linux-gnu-gcc-nm-12", "url": "/docs/linux/man/1-x86_64-linux-gnu-gcc-nm-12/", "title": "x86_64-linux-gnu-gcc-nm-12(1)", "description": "gcc-nm – a wrapper around nm adding the –plugin option"}
+{"id": 303767, "section": "1", "name": "x86_64-linux-gnu-gcc-ar", "url": "/docs/linux/man/1-x86_64-linux-gnu-gcc-ar/", "title": "x86_64-linux-gnu-gcc-ar(1)", "description": "gcc-ar – a wrapper around ar adding the --plugin option"}
+{"id": 303768, "section": "1", "name": "x86_64-linux-gnu-gcc-nm-11", "url": "/docs/linux/man/1-x86_64-linux-gnu-gcc-nm-11/", "title": "x86_64-linux-gnu-gcc-nm-11(1)", "description": "gcc-nm – a wrapper around nm adding the --plugin option"}
+{"id": 303769, "section": "1", "name": "x86_64-linux-gnu-gcc-nm-12", "url": "/docs/linux/man/1-x86_64-linux-gnu-gcc-nm-12/", "title": "x86_64-linux-gnu-gcc-nm-12(1)", "description": "gcc-nm – a wrapper around nm adding the --plugin option"}
 {"id": 303770, "section": "1", "name": "x86_64-linux-gnu-gcc-nm-7", "url": "/docs/linux/man/1-x86_64-linux-gnu-gcc-nm-7/", "title": "x86_64-linux-gnu-gcc-nm-7(1)", "description": "gcc-nm – a wrapper around nm adding the –plugin option"}
 {"id": 303771, "section": "1", "name": "x86_64-linux-gnu-gcc-nm-8", "url": "/docs/linux/man/1-x86_64-linux-gnu-gcc-nm-8/", "title": "x86_64-linux-gnu-gcc-nm-8(1)", "description": "gcc-nm – a wrapper around nm adding the –plugin option"}
 {"id": 303772, "section": "1", "name": "x86_64-linux-gnu-gcc-nm-9", "url": "/docs/linux/man/1-x86_64-linux-gnu-gcc-nm-9/", "title": "x86_64-linux-gnu-gcc-nm-9(1)", "description": "gcc-nm – a wrapper around nm adding the –plugin option"}
-{"id": 303773, "section": "1", "name": "x86_64-linux-gnu-gcc-nm", "url": "/docs/linux/man/1-x86_64-linux-gnu-gcc-nm/", "title": "x86_64-linux-gnu-gcc-nm(1)", "description": "gcc-nm – a wrapper around nm adding the –plugin option"}
-{"id": 303774, "section": "1", "name": "x86_64-linux-gnu-gcc-ranlib-11", "url": "/docs/linux/man/1-x86_64-linux-gnu-gcc-ranlib-11/", "title": "x86_64-linux-gnu-gcc-ranlib-11(1)", "description": "gcc-ranlib – a wrapper around ranlib adding the –plugin option"}
-{"id": 303775, "section": "1", "name": "x86_64-linux-gnu-gcc-ranlib-12", "url": "/docs/linux/man/1-x86_64-linux-gnu-gcc-ranlib-12/", "title": "x86_64-linux-gnu-gcc-ranlib-12(1)", "description": "gcc-ranlib – a wrapper around ranlib adding the –plugin option"}
+{"id": 303773, "section": "1", "name": "x86_64-linux-gnu-gcc-nm", "url": "/docs/linux/man/1-x86_64-linux-gnu-gcc-nm/", "title": "x86_64-linux-gnu-gcc-nm(1)", "description": "gcc-nm – a wrapper around nm adding the --plugin option"}
+{"id": 303774, "section": "1", "name": "x86_64-linux-gnu-gcc-ranlib-11", "url": "/docs/linux/man/1-x86_64-linux-gnu-gcc-ranlib-11/", "title": "x86_64-linux-gnu-gcc-ranlib-11(1)", "description": "gcc-ranlib – a wrapper around ranlib adding the --plugin option"}
+{"id": 303775, "section": "1", "name": "x86_64-linux-gnu-gcc-ranlib-12", "url": "/docs/linux/man/1-x86_64-linux-gnu-gcc-ranlib-12/", "title": "x86_64-linux-gnu-gcc-ranlib-12(1)", "description": "gcc-ranlib – a wrapper around ranlib adding the --plugin option"}
 {"id": 303776, "section": "1", "name": "x86_64-linux-gnu-gcc-ranlib-7", "url": "/docs/linux/man/1-x86_64-linux-gnu-gcc-ranlib-7/", "title": "x86_64-linux-gnu-gcc-ranlib-7(1)", "description": "gcc-ranlib – a wrapper around ranlib adding the –plugin option"}
 {"id": 303777, "section": "1", "name": "x86_64-linux-gnu-gcc-ranlib-8", "url": "/docs/linux/man/1-x86_64-linux-gnu-gcc-ranlib-8/", "title": "x86_64-linux-gnu-gcc-ranlib-8(1)", "description": "gcc-ranlib – a wrapper around ranlib adding the –plugin option"}
 {"id": 303778, "section": "1", "name": "x86_64-linux-gnu-gcc-ranlib-9", "url": "/docs/linux/man/1-x86_64-linux-gnu-gcc-ranlib-9/", "title": "x86_64-linux-gnu-gcc-ranlib-9(1)", "description": "gcc-ranlib – a wrapper around ranlib adding the –plugin option"}
-{"id": 303779, "section": "1", "name": "x86_64-linux-gnu-gcc-ranlib", "url": "/docs/linux/man/1-x86_64-linux-gnu-gcc-ranlib/", "title": "x86_64-linux-gnu-gcc-ranlib(1)", "description": "gcc-ranlib – a wrapper around ranlib adding the –plugin option"}
+{"id": 303779, "section": "1", "name": "x86_64-linux-gnu-gcc-ranlib", "url": "/docs/linux/man/1-x86_64-linux-gnu-gcc-ranlib/", "title": "x86_64-linux-gnu-gcc-ranlib(1)", "description": "gcc-ranlib – a wrapper around ranlib adding the --plugin option"}
 {"id": 303780, "section": "1", "name": "x86_64-linux-gnu-gcc", "url": "/docs/linux/man/1-x86_64-linux-gnu-gcc/", "title": "x86_64-linux-gnu-gcc(1)", "description": "gcc – GNU project C and C++ compiler"}
 {"id": 303781, "section": "1", "name": "x86_64-linux-gnu-gcov-11", "url": "/docs/linux/man/1-x86_64-linux-gnu-gcov-11/", "title": "x86_64-linux-gnu-gcov-11(1)", "description": "gcov – coverage testing tool"}
 {"id": 303782, "section": "1", "name": "x86_64-linux-gnu-gcov-12", "url": "/docs/linux/man/1-x86_64-linux-gnu-gcov-12/", "title": "x86_64-linux-gnu-gcov-12(1)", "description": "gcov – coverage testing tool"}
@@ -12743,8 +12743,8 @@
 {"id": 303807, "section": "1", "name": "x86_64-linux-gnu-ld", "url": "/docs/linux/man/1-x86_64-linux-gnu-ld/", "title": "x86_64-linux-gnu-ld(1)", "description": "ld – The GNU linker"}
 {"id": 303808, "section": "1", "name": "x86_64-linux-gnu-lto-dump-11", "url": "/docs/linux/man/1-x86_64-linux-gnu-lto-dump-11/", "title": "x86_64-linux-gnu-lto-dump-11(1)", "description": "lto-dump – Tool for dumping LTO object files"}
 {"id": 303809, "section": "1", "name": "x86_64-linux-gnu-lto-dump-12", "url": "/docs/linux/man/1-x86_64-linux-gnu-lto-dump-12/", "title": "x86_64-linux-gnu-lto-dump-12(1)", "description": "lto-dump – Tool for dumping LTO object files"}
-{"id": 303810, "section": "1", "name": "x86_64-linux-gnu-nm", "url": "/docs/linux/man/1-x86_64-linux-gnu-nm/", "title": "x86_64-linux-gnu-nm(1)", "description": ""}
-{"id": 303811, "section": "1", "name": "x86_64-linux-gnu-objcopy", "url": "/docs/linux/man/1-x86_64-linux-gnu-objcopy/", "title": "x86_64-linux-gnu-objcopy(1)", "description": ""}
+{"id": 303810, "section": "1", "name": "x86_64-linux-gnu-nm", "url": "/docs/linux/man/1-x86_64-linux-gnu-nm/", "title": "x86_64-linux-gnu-nm(1)", "description": "nm – list symbols from object files"}
+{"id": 303811, "section": "1", "name": "x86_64-linux-gnu-objcopy", "url": "/docs/linux/man/1-x86_64-linux-gnu-objcopy/", "title": "x86_64-linux-gnu-objcopy(1)", "description": "objcopy – copy and translate object files"}
 {"id": 303812, "section": "1", "name": "x86_64-linux-gnu-objdump", "url": "/docs/linux/man/1-x86_64-linux-gnu-objdump/", "title": "x86_64-linux-gnu-objdump(1)", "description": "objdump – display information from object files"}
 {"id": 303813, "section": "1", "name": "x86_64-linux-gnu-python-config", "url": "/docs/linux/man/1-x86_64-linux-gnu-python-config/", "title": "x86_64-linux-gnu-python-config(1)", "description": "python-config – output build options for python C/C++ extensions or embedding"}
 {"id": 303814, "section": "1", "name": "x86_64-linux-gnu-python2-7-config", "url": "/docs/linux/man/1-x86_64-linux-gnu-python2-7-config/", "title": "x86_64-linux-gnu-python2-7-config(1)", "description": "python-config – output build options for python C/C++ extensions or embedding"}
