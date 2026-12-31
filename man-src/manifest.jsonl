@@ -948,7 +948,7 @@
 {"id": 291955, "section": "1", "name": "buffer", "url": "/docs/linux/man/1-buffer/", "title": "buffer(1)", "description": "buffer – very fast reblocking program"}
 {"id": 291956, "section": "1", "name": "bugpoint-14", "url": "/docs/linux/man/1-bugpoint-14/", "title": "bugpoint-14(1)", "description": "bugpoint – automatic test case reduction tool"}
 {"id": 291957, "section": "1", "name": "bugpoint", "url": "/docs/linux/man/1-bugpoint/", "title": "bugpoint(1)", "description": "bugpoint – automatic test case reduction tool"}
-{"id": 291958, "section": "1", "name": "bugzilla", "url": "/docs/linux/man/1-bugzilla/", "title": "bugzilla(1)", "description": "elvi – surfraw(1) search tools"}
+{"id": 291958, "section": "1", "name": "bugzilla", "url": "/docs/linux/man/1-bugzilla/", "title": "bugzilla(1)", "description": "bugzilla – command-line interface to Bugzilla over XML-RPC"}
 {"id": 291959, "section": "1", "name": "build-classpath", "url": "/docs/linux/man/1-build-classpath/", "title": "build-classpath(1)", "description": "build-classpath – build a Java CLASSPATH"}
 {"id": 291960, "section": "1", "name": "build-jar-repository", "url": "/docs/linux/man/1-build-jar-repository/", "title": "build-jar-repository(1)", "description": "build-jar-repository – create a symbolic link to a JAR"}
 {"id": 291961, "section": "1", "name": "builtin", "url": "/docs/linux/man/1-builtin/", "title": "builtin(1)", "description": "bash, :, ., [, alias, bg, bind, break, builtin, caller, cd, command, compgen, complete, compopt, continue, declare, dirs, disown, echo, enable, eval, exec, exit, export, false, fc, fg, getopts, has..."}
