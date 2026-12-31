@@ -130,7 +130,7 @@
 {"id": 291003, "section": "1", "name": "magick-config", "url": "/docs/linux/man/1-magick-config/", "title": "magick-config(1)", "description": "Magick-config – get information about the installed version of ImageMagick"}
 {"id": 291004, "section": "1", "name": "magickcore-config", "url": "/docs/linux/man/1-magickcore-config/", "title": "magickcore-config(1)", "description": "MagickCore-config – get information about the installed version of ImageMagick"}
 {"id": 291005, "section": "1", "name": "magickwand-config", "url": "/docs/linux/man/1-magickwand-config/", "title": "magickwand-config(1)", "description": "MagickWand-config – get information about the installed version of the Magick Wand"}
-{"id": 291006, "section": "1", "name": "magneticfield", "url": "/docs/linux/man/1-magneticfield/", "title": "magneticfield(1)", "description": "MagneticField — compute the earth's magnetic field"}
+{"id": 291006, "section": "1", "name": "magneticfield", "url": "/docs/linux/man/1-magneticfield/", "title": "magneticfield(1)", "description": "MagneticField – compute the earth's magnetic field"}
 {"id": 291008, "section": "1", "name": "markdown-pl", "url": "/docs/linux/man/1-markdown-pl/", "title": "markdown-pl(1)", "description": ""}
 {"id": 291009, "section": "1", "name": "pcpintro", "url": "/docs/linux/man/1-pcpintro/", "title": "pcpintro(1)", "description": "PCPIntro – introduction to the Performance Co-Pilot (PCP)"}
 {"id": 291010, "section": "1", "name": "pdlapi", "url": "/docs/linux/man/1-pdlapi/", "title": "pdlapi(1)", "description": ""}
@@ -6711,7 +6711,7 @@
 {"id": 297756, "section": "1", "name": "log2pcap", "url": "/docs/linux/man/1-log2pcap/", "title": "log2pcap(1)", "description": "log2pcap – Extract network traces from Samba log files"}
 {"id": 297757, "section": "1", "name": "log4c-config", "url": "/docs/linux/man/1-log4c-config/", "title": "log4c-config(1)", "description": "log4c-config – script to get information about the installed version of log4c"}
 {"id": 297758, "section": "1", "name": "logcheck-test", "url": "/docs/linux/man/1-logcheck-test/", "title": "logcheck-test(1)", "description": "logcheck-test – test new logcheck rules easily"}
-{"id": 297759, "section": "1", "name": "logconv", "url": "/docs/linux/man/1-logconv/", "title": "logconv(1)", "description": "logconv.pl – analyzes Directory Server access log files"}
+{"id": 297759, "section": "1", "name": "logconv", "url": "/docs/linux/man/1-logconv/", "title": "logconv(1)", "description": "logconv.py – Analyzes Directory Server access log files"}
 {"id": 297760, "section": "1", "name": "logconv-pl", "url": "/docs/linux/man/1-logconv-pl/", "title": "logconv-pl(1)", "description": "logconv.pl – analyzes Directory Server access log files"}
 {"id": 297761, "section": "1", "name": "logfactor5", "url": "/docs/linux/man/1-logfactor5/", "title": "logfactor5(1)", "description": "logfactor5 – GUI tool for viewing logging events"}
 {"id": 297762, "section": "1", "name": "loggen", "url": "/docs/linux/man/1-loggen/", "title": "loggen(1)", "description": "loggen – Generate syslog messages at a specified rate"}
@@ -6723,7 +6723,7 @@
 {"id": 297768, "section": "1", "name": "logresolve", "url": "/docs/linux/man/1-logresolve/", "title": "logresolve(1)", "description": "logresolve – Resolve IP-addresses to hostnames in Apache log files"}
 {"id": 297769, "section": "1", "name": "loimpress", "url": "/docs/linux/man/1-loimpress/", "title": "loimpress(1)", "description": "libreoffice – LibreOffice office suite"}
 {"id": 297770, "section": "1", "name": "lomath", "url": "/docs/linux/man/1-lomath/", "title": "lomath(1)", "description": "libreoffice – LibreOffice office suite"}
-{"id": 297771, "section": "1", "name": "look", "url": "/docs/linux/man/1-look/", "title": "look(1)", "description": "look – display lines beginning with a given string"}
+{"id": 297771, "section": "1", "name": "look", "url": "/docs/linux/man/1-look/", "title": "look(1)", "description": "look – find lines in a sorted list"}
 {"id": 297772, "section": "1", "name": "lookbib", "url": "/docs/linux/man/1-lookbib/", "title": "lookbib(1)", "description": "lookbib – search bibliographic databases interactively"}
 {"id": 297773, "section": "1", "name": "loose-envify", "url": "/docs/linux/man/1-loose-envify/", "title": "loose-envify(1)", "description": "loose-envify – replace Node.js environment variables with plain strings"}
 {"id": 297774, "section": "1", "name": "lorax", "url": "/docs/linux/man/1-lorax/", "title": "lorax(1)", "description": "lorax – Create installer boot iso"}
@@ -6789,13 +6789,13 @@
 {"id": 297836, "section": "1", "name": "lto-dump-11", "url": "/docs/linux/man/1-lto-dump-11/", "title": "lto-dump-11(1)", "description": "lto-dump – Tool for dumping LTO object files"}
 {"id": 297837, "section": "1", "name": "lto-dump-12", "url": "/docs/linux/man/1-lto-dump-12/", "title": "lto-dump-12(1)", "description": "lto-dump – Tool for dumping LTO object files"}
 {"id": 297838, "section": "1", "name": "ltrace", "url": "/docs/linux/man/1-ltrace/", "title": "ltrace(1)", "description": "ltrace – A library call tracer"}
-{"id": 297839, "section": "1", "name": "lttng-gen-tp", "url": "/docs/linux/man/1-lttng-gen-tp/", "title": "lttng-gen-tp(1)", "description": "lttng-gen-tp — LTTng UST 2.x tracepoint code generator"}
-{"id": 297840, "section": "1", "name": "lttng", "url": "/docs/linux/man/1-lttng/", "title": "lttng(1)", "description": "lttng — LTTng 2.x tracer control command line tool"}
+{"id": 297839, "section": "1", "name": "lttng-gen-tp", "url": "/docs/linux/man/1-lttng-gen-tp/", "title": "lttng-gen-tp(1)", "description": "lttng-gen-tp – Generate LTTng-UST tracepoint provider code"}
+{"id": 297840, "section": "1", "name": "lttng", "url": "/docs/linux/man/1-lttng/", "title": "lttng(1)", "description": "lttng – Control LTTng tracing"}
 {"id": 297841, "section": "1", "name": "ltx2crossrefxml", "url": "/docs/linux/man/1-ltx2crossrefxml/", "title": "ltx2crossrefxml(1)", "description": "ltx2crossrefxml.pl – create XML files for submitting to crossref.org"}
 {"id": 297842, "section": "1", "name": "ltximg", "url": "/docs/linux/man/1-ltximg/", "title": "ltximg(1)", "description": "ltximg – LaTeX environments to image and standalone files"}
 {"id": 297843, "section": "1", "name": "lua", "url": "/docs/linux/man/1-lua/", "title": "lua(1)", "description": "lua – Lua interpreter"}
 {"id": 297844, "section": "1", "name": "luac", "url": "/docs/linux/man/1-luac/", "title": "luac(1)", "description": "luac – Lua compiler"}
-{"id": 297845, "section": "1", "name": "luafindfont", "url": "/docs/linux/man/1-luafindfont/", "title": "luafindfont(1)", "description": ""}
+{"id": 297845, "section": "1", "name": "luafindfont", "url": "/docs/linux/man/1-luafindfont/", "title": "luafindfont(1)", "description": "luafindfont – retrieve font informations of all installed system and TeX fonts."}
 {"id": 297846, "section": "1", "name": "luahbtex", "url": "/docs/linux/man/1-luahbtex/", "title": "luahbtex(1)", "description": "luatex, dviluatex, luahbtex, luajittex, texlua, texluac – An extended version of TeX using Lua as an embedded scripting language"}
 {"id": 297847, "section": "1", "name": "luajit", "url": "/docs/linux/man/1-luajit/", "title": "luajit(1)", "description": "luajit – Just-In-Time Compiler for the Lua Language"}
 {"id": 297848, "section": "1", "name": "luajithbtex", "url": "/docs/linux/man/1-luajithbtex/", "title": "luajithbtex(1)", "description": "luatex, dviluatex, luahbtex, luajittex, texlua, texluac – An extended version of TeX using Lua as an embedded scripting language"}
@@ -6887,7 +6887,7 @@
 {"id": 297935, "section": "1", "name": "lzmore", "url": "/docs/linux/man/1-lzmore/", "title": "lzmore(1)", "description": "xzmore, lzmore – view xz or lzma compressed (text) files"}
 {"id": 297936, "section": "1", "name": "lzop", "url": "/docs/linux/man/1-lzop/", "title": "lzop(1)", "description": "lzop – compress or expand files"}
 {"id": 297937, "section": "1", "name": "m", "url": "/docs/linux/man/1-m/", "title": "m(1)", "description": "m.proj – Convert coordinates from one projection to another (cs2cs frontend)."}
-{"id": 297938, "section": "1", "name": "m2gmetis", "url": "/docs/linux/man/1-m2gmetis/", "title": "m2gmetis(1)", "description": "m2gmetis – Converts a mesh into a graph that is compatible with METIS."}
+{"id": 297938, "section": "1", "name": "m2gmetis", "url": "/docs/linux/man/1-m2gmetis/", "title": "m2gmetis(1)", "description": "m2gmetis – manual page for m2gmetis 5.1.0"}
 {"id": 297939, "section": "1", "name": "m4", "url": "/docs/linux/man/1-m4/", "title": "m4(1)", "description": "m4 – macro processor"}
 {"id": 297940, "section": "1", "name": "mac2unix", "url": "/docs/linux/man/1-mac2unix/", "title": "mac2unix(1)", "description": "dos2unix – DOS/Mac to Unix and vice versa text file format converter"}
 {"id": 297941, "section": "1", "name": "macbinary", "url": "/docs/linux/man/1-macbinary/", "title": "macbinary(1)", "description": "megatron, unhex, unbin, unsingle, hqx2bin, single2bin, macbinary – Macintosh file format transformer"}
@@ -6979,9 +6979,9 @@
 {"id": 298027, "section": "1", "name": "marked", "url": "/docs/linux/man/1-marked/", "title": "marked(1)", "description": "marked – a javascript markdown parser"}
 {"id": 298028, "section": "1", "name": "masktest", "url": "/docs/linux/man/1-masktest/", "title": "masktest(1)", "description": "masktest – Find differences in wildcard matching between Samba's implementation and that of a remote server."}
 {"id": 298029, "section": "1", "name": "matchpoint", "url": "/docs/linux/man/1-matchpoint/", "title": "matchpoint(1)", "description": "matchpoint – Run feature detection and extraction"}
-{"id": 298030, "section": "1", "name": "mate-about-me", "url": "/docs/linux/man/1-mate-about-me/", "title": "mate-about-me(1)", "description": "mate-about-me — is a control center applet."}
+{"id": 298030, "section": "1", "name": "mate-about-me", "url": "/docs/linux/man/1-mate-about-me/", "title": "mate-about-me(1)", "description": "mate-about-me – is a control center applet."}
 {"id": 298031, "section": "1", "name": "mate-about", "url": "/docs/linux/man/1-mate-about/", "title": "mate-about(1)", "description": "mate-about – Learn more about MATE"}
-{"id": 298032, "section": "1", "name": "mate-appearance-properties", "url": "/docs/linux/man/1-mate-appearance-properties/", "title": "mate-appearance-properties(1)", "description": "mate-appearance-properties — is a control center applet."}
+{"id": 298032, "section": "1", "name": "mate-appearance-properties", "url": "/docs/linux/man/1-mate-appearance-properties/", "title": "mate-appearance-properties(1)", "description": "mate-appearance-properties – is a control center applet."}
 {"id": 298033, "section": "1", "name": "mate-at-properties", "url": "/docs/linux/man/1-mate-at-properties/", "title": "mate-at-properties(1)", "description": "mate-at-properties – configure MATE Assistive Technologies"}
 {"id": 298034, "section": "1", "name": "mate-autogen", "url": "/docs/linux/man/1-mate-autogen/", "title": "mate-autogen(1)", "description": "mate-autogen – generates all makefiles for MATE packages"}
 {"id": 298035, "section": "1", "name": "mate-calc-cmd", "url": "/docs/linux/man/1-mate-calc-cmd/", "title": "mate-calc-cmd(1)", "description": "mate-calc-cmd – A console calculator for the MATE Desktop Environment."}
@@ -6990,7 +6990,7 @@
 {"id": 298038, "section": "1", "name": "mate-color-select", "url": "/docs/linux/man/1-mate-color-select/", "title": "mate-color-select(1)", "description": "mate-color-select – Select a color from a palette or from screen"}
 {"id": 298039, "section": "1", "name": "mate-control-center", "url": "/docs/linux/man/1-mate-control-center/", "title": "mate-control-center(1)", "description": "mate-control-center – Configure MATE settings"}
 {"id": 298040, "section": "1", "name": "mate-cpufreq-selector", "url": "/docs/linux/man/1-mate-cpufreq-selector/", "title": "mate-cpufreq-selector(1)", "description": "mate-cpufreq-selector – A generic command line tool to change the cpu frequency."}
-{"id": 298041, "section": "1", "name": "mate-default-applications-properties", "url": "/docs/linux/man/1-mate-default-applications-properties/", "title": "mate-default-applications-properties(1)", "description": "mate-default-applications-properties — is a control center applet."}
+{"id": 298041, "section": "1", "name": "mate-default-applications-properties", "url": "/docs/linux/man/1-mate-default-applications-properties/", "title": "mate-default-applications-properties(1)", "description": "mate-default-applications-properties – is a control center applet."}
 {"id": 298042, "section": "1", "name": "mate-desktop-item-edit", "url": "/docs/linux/man/1-mate-desktop-item-edit/", "title": "mate-desktop-item-edit(1)", "description": "mate-desktop-item-edit – A small tool to edit .desktop files."}
 {"id": 298043, "section": "1", "name": "mate-dictionary", "url": "/docs/linux/man/1-mate-dictionary/", "title": "mate-dictionary(1)", "description": "mate-dictionary – Look up words on dictionaries"}
 {"id": 298044, "section": "1", "name": "mate-disk-usage-analyzer", "url": "/docs/linux/man/1-mate-disk-usage-analyzer/", "title": "mate-disk-usage-analyzer(1)", "description": "Baobab – A graphical tool to analyse disk usage"}
@@ -7028,11 +7028,11 @@
 {"id": 298076, "section": "1", "name": "mate-system-log", "url": "/docs/linux/man/1-mate-system-log/", "title": "mate-system-log(1)", "description": "mate-system-log – the MATE System Log Viewer"}
 {"id": 298077, "section": "1", "name": "mate-system-monitor", "url": "/docs/linux/man/1-mate-system-monitor/", "title": "mate-system-monitor(1)", "description": "mate-system-monitor – view and control processes"}
 {"id": 298078, "section": "1", "name": "mate-terminal", "url": "/docs/linux/man/1-mate-terminal/", "title": "mate-terminal(1)", "description": "mate-terminal – manual page for MATE Terminal Emulator"}
-{"id": 298079, "section": "1", "name": "mate-thumbnail-font", "url": "/docs/linux/man/1-mate-thumbnail-font/", "title": "mate-thumbnail-font(1)", "description": "mate-thumbnail-font – configure MATE network proxy"}
-{"id": 298080, "section": "1", "name": "mate-typing-monitor", "url": "/docs/linux/man/1-mate-typing-monitor/", "title": "mate-typing-monitor(1)", "description": "mate-typing-monitor – configure MATE network proxy"}
+{"id": 298079, "section": "1", "name": "mate-thumbnail-font", "url": "/docs/linux/man/1-mate-thumbnail-font/", "title": "mate-thumbnail-font(1)", "description": "mate-thumbnail-font – create font thumbnails"}
+{"id": 298080, "section": "1", "name": "mate-typing-monitor", "url": "/docs/linux/man/1-mate-typing-monitor/", "title": "mate-typing-monitor(1)", "description": "mate-typing-monitor – take a break from typing"}
 {"id": 298081, "section": "1", "name": "mate-volume-control-applet", "url": "/docs/linux/man/1-mate-volume-control-applet/", "title": "mate-volume-control-applet(1)", "description": "mate-volume-control-applet – The MATE Volume Control Applet"}
 {"id": 298082, "section": "1", "name": "mate-volume-control", "url": "/docs/linux/man/1-mate-volume-control/", "title": "mate-volume-control(1)", "description": "mate-volume-control – The MATE Volume Control application"}
-{"id": 298083, "section": "1", "name": "mate-window-properties", "url": "/docs/linux/man/1-mate-window-properties/", "title": "mate-window-properties(1)", "description": "mate-window-properties – configure MATE network proxy"}
+{"id": 298083, "section": "1", "name": "mate-window-properties", "url": "/docs/linux/man/1-mate-window-properties/", "title": "mate-window-properties(1)", "description": "mate-window-properties – configure MATE window manager preferences"}
 {"id": 298084, "section": "1", "name": "mate-wm", "url": "/docs/linux/man/1-mate-wm/", "title": "mate-wm(1)", "description": "mate-wm – Start the window manager configured by the user"}
 {"id": 298085, "section": "1", "name": "matecomponent-activation-server", "url": "/docs/linux/man/1-matecomponent-activation-server/", "title": "matecomponent-activation-server(1)", "description": "matecomponent-activation-server – MATE component tracker"}
 {"id": 298086, "section": "1", "name": "mateconf-editor", "url": "/docs/linux/man/1-mateconf-editor/", "title": "mateconf-editor(1)", "description": "mateconf-editor – an editor for the MateConf configuration system"}
@@ -7042,18 +7042,18 @@
 {"id": 298090, "section": "1", "name": "matedialog", "url": "/docs/linux/man/1-matedialog/", "title": "matedialog(1)", "description": "matedialog – display GTK+ dialogs"}
 {"id": 298091, "section": "1", "name": "mateweather", "url": "/docs/linux/man/1-mateweather/", "title": "mateweather(1)", "description": "mateweather – Weather Applet for the MATE panel."}
 {"id": 298092, "section": "1", "name": "math", "url": "/docs/linux/man/1-math/", "title": "math(1)", "description": ""}
-{"id": 298093, "section": "1", "name": "matho-mult", "url": "/docs/linux/man/1-matho-mult/", "title": "matho-mult(1)", "description": "matho-mult – multiply integers"}
+{"id": 298093, "section": "1", "name": "matho-mult", "url": "/docs/linux/man/1-matho-mult/", "title": "matho-mult(1)", "description": "matho-mult – multiply large integers"}
 {"id": 298094, "section": "1", "name": "matho-pascal", "url": "/docs/linux/man/1-matho-pascal/", "title": "matho-pascal(1)", "description": "matho-pascal – display Pascal's triangle"}
 {"id": 298095, "section": "1", "name": "matho-primes", "url": "/docs/linux/man/1-matho-primes/", "title": "matho-primes(1)", "description": "matho-primes – generate consecutive prime numbers"}
-{"id": 298096, "section": "1", "name": "matho-sum", "url": "/docs/linux/man/1-matho-sum/", "title": "matho-sum(1)", "description": "matho-sum – sum integers"}
+{"id": 298096, "section": "1", "name": "matho-sum", "url": "/docs/linux/man/1-matho-sum/", "title": "matho-sum(1)", "description": "matho-sum – sum large integers"}
 {"id": 298097, "section": "1", "name": "matho-sumsq", "url": "/docs/linux/man/1-matho-sumsq/", "title": "matho-sumsq(1)", "description": "matho-sumsq – Find the minimum sum of the squares for integers"}
-{"id": 298098, "section": "1", "name": "mathomatic", "url": "/docs/linux/man/1-mathomatic/", "title": "mathomatic(1)", "description": "mathomatic – a computer algebra system rmath – a computer algebra system with functions"}
+{"id": 298098, "section": "1", "name": "mathomatic", "url": "/docs/linux/man/1-mathomatic/", "title": "mathomatic(1)", "description": "mathomatic – a computer algebra system"}
 {"id": 298099, "section": "1", "name": "mathspic", "url": "/docs/linux/man/1-mathspic/", "title": "mathspic(1)", "description": "mathsPIC"}
 {"id": 298100, "section": "1", "name": "mattrib", "url": "/docs/linux/man/1-mattrib/", "title": "mattrib(1)", "description": "mattrib – change MSDOS file attribute tags"}
 {"id": 298101, "section": "1", "name": "mausezahn", "url": "/docs/linux/man/1-mausezahn/", "title": "mausezahn(1)", "description": "mausezahn – a fast versatile packet generator"}
 {"id": 298102, "section": "1", "name": "mautil", "url": "/docs/linux/man/1-mautil/", "title": "mautil(1)", "description": "mautil – Mono.Addins Setup Utility"}
 {"id": 298103, "section": "1", "name": "mawk", "url": "/docs/linux/man/1-mawk/", "title": "mawk(1)", "description": "mawk – pattern scanning and text processing language"}
-{"id": 298104, "section": "1", "name": "mb2gmn", "url": "/docs/linux/man/1-mb2gmn/", "title": "mb2gmn(1)", "description": "mou2gmn – convert MapsOnUS files into GPSManager files"}
+{"id": 298104, "section": "1", "name": "mb2gmn", "url": "/docs/linux/man/1-mb2gmn/", "title": "mb2gmn(1)", "description": "mb2gmn – convert MapBlast files into GPSManager files"}
 {"id": 298105, "section": "1", "name": "mb2org", "url": "/docs/linux/man/1-mb2org/", "title": "mb2org(1)", "description": "createPYMB, readPYBase, readPYMB, mb2org, scel2org – fcitx Pinyin related tools"}
 {"id": 298106, "section": "1", "name": "mb2txt", "url": "/docs/linux/man/1-mb2txt/", "title": "mb2txt(1)", "description": "mb2txt, txt2mb – fcitx table related tools"}
 {"id": 298107, "section": "1", "name": "mbadblocks", "url": "/docs/linux/man/1-mbadblocks/", "title": "mbadblocks(1)", "description": "mbadblocks – tests a floppy disk, and marks the bad blocks in the FAT"}
@@ -7073,7 +7073,7 @@
 {"id": 298121, "section": "1", "name": "mcdiff", "url": "/docs/linux/man/1-mcdiff/", "title": "mcdiff(1)", "description": "mc – Visual shell for Unix-like systems."}
 {"id": 298122, "section": "1", "name": "mcedit", "url": "/docs/linux/man/1-mcedit/", "title": "mcedit(1)", "description": "mcedit – Internal file editor of GNU Midnight Commander."}
 {"id": 298123, "section": "1", "name": "mcheck", "url": "/docs/linux/man/1-mcheck/", "title": "mcheck(1)", "description": "mcheck – verify all files on an MS-DOS formatted disk"}
-{"id": 298124, "section": "1", "name": "mckey", "url": "/docs/linux/man/1-mckey/", "title": "mckey(1)", "description": ""}
+{"id": 298124, "section": "1", "name": "mckey", "url": "/docs/linux/man/1-mckey/", "title": "mckey(1)", "description": "mckey – RDMA CM multicast setup and simple data transfer test."}
 {"id": 298125, "section": "1", "name": "mclasserase", "url": "/docs/linux/man/1-mclasserase/", "title": "mclasserase(1)", "description": "mclasserase – erase memory cards"}
 {"id": 298126, "section": "1", "name": "mcomp", "url": "/docs/linux/man/1-mcomp/", "title": "mcomp(1)", "description": "mcomp – Compares two files using mtools"}
 {"id": 298127, "section": "1", "name": "mconfig", "url": "/docs/linux/man/1-mconfig/", "title": "mconfig(1)", "description": "mconfig – Utility for modifying .NET configuration files"}
@@ -7085,7 +7085,7 @@
 {"id": 298133, "section": "1", "name": "mcu8051ide", "url": "/docs/linux/man/1-mcu8051ide/", "title": "mcu8051ide(1)", "description": "MCU 8051 IDE – Itegrated development enviroment for MCS-51 based microcontrollers"}
 {"id": 298134, "section": "1", "name": "mcview", "url": "/docs/linux/man/1-mcview/", "title": "mcview(1)", "description": "mcview – Internal file viewer of GNU Midnight Commander."}
 {"id": 298135, "section": "1", "name": "md2html", "url": "/docs/linux/man/1-md2html/", "title": "md2html(1)", "description": "md2html – Convert markdown to HTML"}
-{"id": 298136, "section": "1", "name": "md5deep", "url": "/docs/linux/man/1-md5deep/", "title": "md5deep(1)", "description": "md5deep – Compute and compare MD5 message digests sha1deep – Compute and compare SHA-1 message digests sha256deep – Compute and compare SHA-256 message digests sha3deep – Compute and compare SHA-3-..."}
+{"id": 298136, "section": "1", "name": "md5deep", "url": "/docs/linux/man/1-md5deep/", "title": "md5deep(1)", "description": "md5deep – Compute and compare MD5 message digests sha1deep - Compute and compare SHA-1 message digests sha256deep - Compute and compare SHA-256 message digests tigerdeep - Compute and compare Tiger message digests..."}
 {"id": 298137, "section": "1", "name": "md5pass", "url": "/docs/linux/man/1-md5pass/", "title": "md5pass(1)", "description": "md5pass – Create an MD5 password hash"}
 {"id": 298138, "section": "1", "name": "md5sum", "url": "/docs/linux/man/1-md5sum/", "title": "md5sum(1)", "description": "md5sum – compute and check MD5 message digest"}
 {"id": 298139, "section": "1", "name": "md5sum-textutils", "url": "/docs/linux/man/1-md5sum-textutils/", "title": "md5sum-textutils(1)", "description": "md5sum – compute and check MD5 message digest"}
@@ -7246,7 +7246,7 @@
 {"id": 298294, "section": "1", "name": "mikmod", "url": "/docs/linux/man/1-mikmod/", "title": "mikmod(1)", "description": "mikmod – play soundtracker etc. modules on a Unix machine."}
 {"id": 298295, "section": "1", "name": "mime-construct", "url": "/docs/linux/man/1-mime-construct/", "title": "mime-construct(1)", "description": "mime-construct – construct and optionally mail MIME messages"}
 {"id": 298296, "section": "1", "name": "mimedb", "url": "/docs/linux/man/1-mimedb/", "title": "mimedb(1)", "description": ""}
-{"id": 298297, "section": "1", "name": "mimedefang-util", "url": "/docs/linux/man/1-mimedefang-util/", "title": "mimedefang-util(1)", "description": "mimedefang-util — Utility script for message structure debugging"}
+{"id": 298297, "section": "1", "name": "mimedefang-util", "url": "/docs/linux/man/1-mimedefang-util/", "title": "mimedefang-util(1)", "description": "mimedefang-util – Utility script for message structure debugging"}
 {"id": 298298, "section": "1", "name": "mimedump", "url": "/docs/linux/man/1-mimedump/", "title": "mimedump(1)", "description": ""}
 {"id": 298299, "section": "1", "name": "mimeencode", "url": "/docs/linux/man/1-mimeencode/", "title": "mimeencode(1)", "description": ""}
 {"id": 298300, "section": "1", "name": "mimeexplode", "url": "/docs/linux/man/1-mimeexplode/", "title": "mimeexplode(1)", "description": ""}
@@ -7309,29 +7309,29 @@
 {"id": 298357, "section": "1", "name": "mktexmf", "url": "/docs/linux/man/1-mktexmf/", "title": "mktexmf(1)", "description": "mktexmf – create a Metafont source file"}
 {"id": 298358, "section": "1", "name": "mktexpk", "url": "/docs/linux/man/1-mktexpk/", "title": "mktexpk(1)", "description": "mktexpk – create a PK file for a font"}
 {"id": 298359, "section": "1", "name": "mktextfm", "url": "/docs/linux/man/1-mktextfm/", "title": "mktextfm(1)", "description": "mktextfm – create a TFM file for a font"}
-{"id": 298360, "section": "1", "name": "mkvextract", "url": "/docs/linux/man/1-mkvextract/", "title": "mkvextract(1)", "description": "mkvextract – extract tracks from Matroska(TM) files into other files"}
-{"id": 298361, "section": "1", "name": "mkvinfo", "url": "/docs/linux/man/1-mkvinfo/", "title": "mkvinfo(1)", "description": "mkvinfo – Print information about elements in Matroska(TM) files"}
-{"id": 298362, "section": "1", "name": "mkvmerge", "url": "/docs/linux/man/1-mkvmerge/", "title": "mkvmerge(1)", "description": "mkvmerge – Merge multimedia streams into a Matroska(TM) file"}
-{"id": 298363, "section": "1", "name": "mkvpropedit", "url": "/docs/linux/man/1-mkvpropedit/", "title": "mkvpropedit(1)", "description": "mkvpropedit – Modify properties of existing Matroska(TM) files without a complete remux"}
+{"id": 298360, "section": "1", "name": "mkvextract", "url": "/docs/linux/man/1-mkvextract/", "title": "mkvextract(1)", "description": "mkvextract – extract tracks from Matroska files into other files"}
+{"id": 298361, "section": "1", "name": "mkvinfo", "url": "/docs/linux/man/1-mkvinfo/", "title": "mkvinfo(1)", "description": "mkvinfo – Print information about elements in Matroska files"}
+{"id": 298362, "section": "1", "name": "mkvmerge", "url": "/docs/linux/man/1-mkvmerge/", "title": "mkvmerge(1)", "description": "mkvmerge – Merge multimedia streams into a Matroska file"}
+{"id": 298363, "section": "1", "name": "mkvpropedit", "url": "/docs/linux/man/1-mkvpropedit/", "title": "mkvpropedit(1)", "description": "mkvpropedit – Modify properties of existing Matroska files without a complete remux"}
 {"id": 298364, "section": "1", "name": "mkwinpeimg", "url": "/docs/linux/man/1-mkwinpeimg/", "title": "mkwinpeimg(1)", "description": "mkwinpeimg – Make a customized bootable image of Windows PE"}
 {"id": 298365, "section": "1", "name": "mkxmlrpc", "url": "/docs/linux/man/1-mkxmlrpc/", "title": "mkxmlrpc(1)", "description": "mkxmlrpc – The Free Pascal XML-RPC program."}
 {"id": 298366, "section": "1", "name": "mkzftree", "url": "/docs/linux/man/1-mkzftree/", "title": "mkzftree(1)", "description": "mkzftree – Create a zisofs/RockRidge compressed file tree"}
 {"id": 298367, "section": "1", "name": "mlabel", "url": "/docs/linux/man/1-mlabel/", "title": "mlabel(1)", "description": "mlabel – make an MSDOS volume label"}
 {"id": 298368, "section": "1", "name": "mlir-tblgen-14", "url": "/docs/linux/man/1-mlir-tblgen-14/", "title": "mlir-tblgen-14(1)", "description": "mlir-tblgen – Description to C++ Code for MLIR"}
-{"id": 298369, "section": "1", "name": "mllatex", "url": "/docs/linux/man/1-mllatex/", "title": "mllatex(1)", "description": "pdftex – PDF output from TeX"}
+{"id": 298369, "section": "1", "name": "mllatex", "url": "/docs/linux/man/1-mllatex/", "title": "mllatex(1)", "description": "pdftex, pdfetex – PDF output from TeX"}
 {"id": 298370, "section": "1", "name": "mlmmj-bounce", "url": "/docs/linux/man/1-mlmmj-bounce/", "title": "mlmmj-bounce(1)", "description": "mlmmj-bounce – bounce handling utility for mlmmj"}
 {"id": 298371, "section": "1", "name": "mlmmj-list", "url": "/docs/linux/man/1-mlmmj-list/", "title": "mlmmj-list(1)", "description": "mlmmj-list – list people / subscribers associated with a list"}
 {"id": 298372, "section": "1", "name": "mlmmj-maintd", "url": "/docs/linux/man/1-mlmmj-maintd/", "title": "mlmmj-maintd(1)", "description": "mlmmj-maintd – maintenance for mlmmj maintained lists"}
 {"id": 298373, "section": "1", "name": "mlmmj-make-ml", "url": "/docs/linux/man/1-mlmmj-make-ml/", "title": "mlmmj-make-ml(1)", "description": "mlmmj-make-ml – create a mailing list for mlmmj"}
 {"id": 298374, "section": "1", "name": "mlmmj-process", "url": "/docs/linux/man/1-mlmmj-process/", "title": "mlmmj-process(1)", "description": "mlmmj-process – process mail for an mlmmj managed mailinglist"}
 {"id": 298375, "section": "1", "name": "mlmmj-receive", "url": "/docs/linux/man/1-mlmmj-receive/", "title": "mlmmj-receive(1)", "description": "mlmmj-receive – receive mails for an mlmmj managed mailinglist"}
-{"id": 298376, "section": "1", "name": "mlmmj-recieve", "url": "/docs/linux/man/1-mlmmj-recieve/", "title": "mlmmj-recieve(1)", "description": "mlmmj-recieve – recieve mails for an mlmmj managed mailinglist"}
+{"id": 298376, "section": "1", "name": "mlmmj-recieve", "url": "/docs/linux/man/1-mlmmj-recieve/", "title": "mlmmj-recieve(1)", "description": "mlmmj-receive – receive mails for an mlmmj managed mailinglist"}
 {"id": 298377, "section": "1", "name": "mlmmj-send", "url": "/docs/linux/man/1-mlmmj-send/", "title": "mlmmj-send(1)", "description": "mlmmj-send – send mail to a mailinglist or similar"}
 {"id": 298378, "section": "1", "name": "mlmmj-sub", "url": "/docs/linux/man/1-mlmmj-sub/", "title": "mlmmj-sub(1)", "description": "mlmmj-sub – subscribe address to a mailinglist run by mlmmj"}
 {"id": 298379, "section": "1", "name": "mlmmj-unsub", "url": "/docs/linux/man/1-mlmmj-unsub/", "title": "mlmmj-unsub(1)", "description": "mlmmj-unsub – unsubscribe address from a mailinglist run by mlmmj"}
 {"id": 298380, "section": "1", "name": "mlocate", "url": "/docs/linux/man/1-mlocate/", "title": "mlocate(1)", "description": "locate – find files by name"}
 {"id": 298381, "section": "1", "name": "mlprof", "url": "/docs/linux/man/1-mlprof/", "title": "mlprof(1)", "description": "mlprof – display profiling information for a MLton-compiled executable"}
-{"id": 298382, "section": "1", "name": "mltex", "url": "/docs/linux/man/1-mltex/", "title": "mltex(1)", "description": "pdftex – PDF output from TeX"}
+{"id": 298382, "section": "1", "name": "mltex", "url": "/docs/linux/man/1-mltex/", "title": "mltex(1)", "description": "pdftex, pdfetex – PDF output from TeX"}
 {"id": 298383, "section": "1", "name": "mlton", "url": "/docs/linux/man/1-mlton/", "title": "mlton(1)", "description": "mlton – whole-program compiler for the Standard ML (SML) programming language"}
 {"id": 298384, "section": "1", "name": "mm-common-prepare", "url": "/docs/linux/man/1-mm-common-prepare/", "title": "mm-common-prepare(1)", "description": "mm-common-prepare – Prepare a C++ binding module to use mm-common"}
 {"id": 298385, "section": "1", "name": "mm-config", "url": "/docs/linux/man/1-mm-config/", "title": "mm-config(1)", "description": "mm-config – OSSP mm library configuration/build utility"}
@@ -7354,7 +7354,7 @@
 {"id": 298402, "section": "1", "name": "mock", "url": "/docs/linux/man/1-mock/", "title": "mock(1)", "description": "mock – build SRPMs in a chroot"}
 {"id": 298403, "section": "1", "name": "mockchain", "url": "/docs/linux/man/1-mockchain/", "title": "mockchain(1)", "description": "mockchain – chain package builder."}
 {"id": 298404, "section": "1", "name": "mod-mono-server", "url": "/docs/linux/man/1-mod-mono-server/", "title": "mod-mono-server(1)", "description": "XSP – Mono ASP.NET Web Server (xsp and xsp2)"}
-{"id": 298405, "section": "1", "name": "mode2", "url": "/docs/linux/man/1-mode2/", "title": "mode2(1)", "description": "mode2, xmode2 – shows the pulse/space length of infrared signals"}
+{"id": 298405, "section": "1", "name": "mode2", "url": "/docs/linux/man/1-mode2/", "title": "mode2(1)", "description": "mode2 – Show kernel output available for LIRC drivers"}
 {"id": 298406, "section": "1", "name": "modemtest", "url": "/docs/linux/man/1-modemtest/", "title": "modemtest(1)", "description": ""}
 {"id": 298407, "section": "1", "name": "modhex", "url": "/docs/linux/man/1-modhex/", "title": "modhex(1)", "description": "modhex – convert data to/from modhex encoding"}
 {"id": 298408, "section": "1", "name": "modifyrepo", "url": "/docs/linux/man/1-modifyrepo/", "title": "modifyrepo(1)", "description": "modifyrepo – Modify a repomd (xml-rpm-metadata) repository"}
@@ -7419,7 +7419,7 @@
 {"id": 298467, "section": "1", "name": "most", "url": "/docs/linux/man/1-most/", "title": "most(1)", "description": "most – browse or page through a text file"}
 {"id": 298468, "section": "1", "name": "motion", "url": "/docs/linux/man/1-motion/", "title": "motion(1)", "description": "motion – Detect motion using a video4linux device"}
 {"id": 298469, "section": "1", "name": "motv", "url": "/docs/linux/man/1-motv/", "title": "motv(1)", "description": "motv – a Motif program for watching TV"}
-{"id": 298470, "section": "1", "name": "mou2gmn", "url": "/docs/linux/man/1-mou2gmn/", "title": "mou2gmn(1)", "description": "mb2gmn – convert MapBlast files into GPSManager files"}
+{"id": 298470, "section": "1", "name": "mou2gmn", "url": "/docs/linux/man/1-mou2gmn/", "title": "mou2gmn(1)", "description": "mou2gmn – convert MapsOnUS files into GPSManager files"}
 {"id": 298471, "section": "1", "name": "mount-ecryptfs_private", "url": "/docs/linux/man/1-mount-ecryptfs_private/", "title": "mount-ecryptfs_private(1)", "description": "mount.ecryptfs_private – eCryptfs private mount helper."}
 {"id": 298472, "section": "1", "name": "mount", "url": "/docs/linux/man/1-mount/", "title": "mount(1)", "description": "mount.ecryptfs_private – eCryptfs private mount helper."}
 {"id": 298473, "section": "1", "name": "mount_afp", "url": "/docs/linux/man/1-mount_afp/", "title": "mount_afp(1)", "description": "mount_afp – mount an afp (AppleShare) filesystem using FUSE"}
@@ -7461,24 +7461,24 @@
 {"id": 298509, "section": "1", "name": "mpg123-bin", "url": "/docs/linux/man/1-mpg123-bin/", "title": "mpg123-bin(1)", "description": "mpg123 – play audio MPEG 1.0/2.0/2.5 stream (layers 1, 2 and 3)"}
 {"id": 298510, "section": "1", "name": "mpg123", "url": "/docs/linux/man/1-mpg123/", "title": "mpg123(1)", "description": "mpg123 – play audio MPEG 1.0/2.0/2.5 stream (layers 1, 2 and 3)"}
 {"id": 298511, "section": "1", "name": "mpicc-openmpi", "url": "/docs/linux/man/1-mpicc-openmpi/", "title": "mpicc-openmpi(1)", "description": "mpicc — Open MPI C wrapper compiler"}
-{"id": 298512, "section": "1", "name": "mpicc", "url": "/docs/linux/man/1-mpicc/", "title": "mpicc(1)", "description": "mpicc — Open MPI C wrapper compiler"}
+{"id": 298512, "section": "1", "name": "mpicc", "url": "/docs/linux/man/1-mpicc/", "title": "mpicc(1)", "description": "mpicc – Compiles and links MPI programs written in C"}
 {"id": 298513, "section": "1", "name": "mpic-openmpi", "url": "/docs/linux/man/1-mpic-openmpi/", "title": "mpic-openmpi(1)", "description": "mpic++ — Open MPI C++ wrapper compiler"}
 {"id": 298514, "section": "1", "name": "mpic", "url": "/docs/linux/man/1-mpic/", "title": "mpic(1)", "description": "mpic++ — Open MPI C++ wrapper compiler"}
 {"id": 298517, "section": "1", "name": "mpicxx-openmpi", "url": "/docs/linux/man/1-mpicxx-openmpi/", "title": "mpicxx-openmpi(1)", "description": "mpicxx — Open MPI C++ wrapper compiler"}
-{"id": 298518, "section": "1", "name": "mpicxx", "url": "/docs/linux/man/1-mpicxx/", "title": "mpicxx(1)", "description": "mpicxx — Open MPI C++ wrapper compiler"}
+{"id": 298518, "section": "1", "name": "mpicxx", "url": "/docs/linux/man/1-mpicxx/", "title": "mpicxx(1)", "description": "mpicxx – Compiles and links MPI programs written in C++"}
 {"id": 298519, "section": "1", "name": "mpiexec-openmpi", "url": "/docs/linux/man/1-mpiexec-openmpi/", "title": "mpiexec-openmpi(1)", "description": "orterun, mpirun, mpiexec – Execute serial and parallel jobs in Open MPI. oshrun, shmemrun – Execute serial and parallel jobs in Open SHMEM."}
-{"id": 298520, "section": "1", "name": "mpiexec", "url": "/docs/linux/man/1-mpiexec/", "title": "mpiexec(1)", "description": "orterun, mpirun, mpiexec – Execute serial and parallel jobs in Open MPI. oshrun, shmemrun – Execute serial and parallel jobs in Open SHMEM."}
+{"id": 298520, "section": "1", "name": "mpiexec", "url": "/docs/linux/man/1-mpiexec/", "title": "mpiexec(1)", "description": "mpiexec – Run an MPI program"}
 {"id": 298521, "section": "1", "name": "mpif77-openmpi", "url": "/docs/linux/man/1-mpif77-openmpi/", "title": "mpif77-openmpi(1)", "description": ""}
-{"id": 298522, "section": "1", "name": "mpif77", "url": "/docs/linux/man/1-mpif77/", "title": "mpif77(1)", "description": ""}
+{"id": 298522, "section": "1", "name": "mpif77", "url": "/docs/linux/man/1-mpif77/", "title": "mpif77(1)", "description": "mpicc, mpic++, mpicxx, mpifort, mpijavac – Open MPI wrapper compilers"}
 {"id": 298523, "section": "1", "name": "mpif90-openmpi", "url": "/docs/linux/man/1-mpif90-openmpi/", "title": "mpif90-openmpi(1)", "description": ""}
-{"id": 298524, "section": "1", "name": "mpif90", "url": "/docs/linux/man/1-mpif90/", "title": "mpif90(1)", "description": ""}
+{"id": 298524, "section": "1", "name": "mpif90", "url": "/docs/linux/man/1-mpif90/", "title": "mpif90(1)", "description": "mpicc, mpic++, mpicxx, mpifort, mpijavac – Open MPI wrapper compilers"}
 {"id": 298525, "section": "1", "name": "mpifort-openmpi", "url": "/docs/linux/man/1-mpifort-openmpi/", "title": "mpifort-openmpi(1)", "description": "mpifort — Open MPI Fortran wrapper compiler"}
-{"id": 298526, "section": "1", "name": "mpifort", "url": "/docs/linux/man/1-mpifort/", "title": "mpifort(1)", "description": "mpifort — Open MPI Fortran wrapper compiler"}
+{"id": 298526, "section": "1", "name": "mpifort", "url": "/docs/linux/man/1-mpifort/", "title": "mpifort(1)", "description": "mpifort – Compiles and links MPI programs written in Fortran 90"}
 {"id": 298527, "section": "1", "name": "mpirun-openmpi", "url": "/docs/linux/man/1-mpirun-openmpi/", "title": "mpirun-openmpi(1)", "description": "orterun, mpirun, mpiexec – Execute serial and parallel jobs in Open MPI. oshrun, shmemrun – Execute serial and parallel jobs in Open SHMEM."}
-{"id": 298528, "section": "1", "name": "mpirun", "url": "/docs/linux/man/1-mpirun/", "title": "mpirun(1)", "description": "orterun, mpirun, mpiexec – Execute serial and parallel jobs in Open MPI. oshrun, shmemrun – Execute serial and parallel jobs in Open SHMEM."}
+{"id": 298528, "section": "1", "name": "mpirun", "url": "/docs/linux/man/1-mpirun/", "title": "mpirun(1)", "description": "mpirun, mpiexec – Execute serial and parallel jobs in Open MPI."}
 {"id": 298529, "section": "1", "name": "mplayer", "url": "/docs/linux/man/1-mplayer/", "title": "mplayer(1)", "description": "mplayer – movie player mencoder – movie encoder"}
 {"id": 298530, "section": "1", "name": "mplex", "url": "/docs/linux/man/1-mplex/", "title": "mplex(1)", "description": "mplex – MPEG 1/2 program/system stream multiplexer"}
-{"id": 298531, "section": "1", "name": "mpmetis", "url": "/docs/linux/man/1-mpmetis/", "title": "mpmetis(1)", "description": "mpmetis – Partitions a mesh into a specified number of parts."}
+{"id": 298531, "section": "1", "name": "mpmetis", "url": "/docs/linux/man/1-mpmetis/", "title": "mpmetis(1)", "description": "mpmetis – manual page for mpmetis 5.1.0"}
 {"id": 298532, "section": "1", "name": "mpop", "url": "/docs/linux/man/1-mpop/", "title": "mpop(1)", "description": "mpop – A POP3 client"}
 {"id": 298533, "section": "1", "name": "mpost", "url": "/docs/linux/man/1-mpost/", "title": "mpost(1)", "description": "mpost, pmpost, upmpost – MetaPost, a system for creating graphics r-mpost, r-pmpost, r-upmpost – restricted MetaPost"}
 {"id": 298534, "section": "1", "name": "mpqc", "url": "/docs/linux/man/1-mpqc/", "title": "mpqc(1)", "description": "mpqc – The Massively Parallel Quantum Chemistry program (MPQC) computes the properties of molecules from first principles."}
@@ -7506,11 +7506,11 @@
 {"id": 298556, "section": "1", "name": "mrtg-mibhelp", "url": "/docs/linux/man/1-mrtg-mibhelp/", "title": "mrtg-mibhelp(1)", "description": "mrtg-mibhelp – A Table of some interesting OIDs"}
 {"id": 298557, "section": "1", "name": "mrtg-nt-guide", "url": "/docs/linux/man/1-mrtg-nt-guide/", "title": "mrtg-nt-guide(1)", "description": "mrtg-nt-guide – The MRTG 2.17.4 Windows Installation Guide"}
 {"id": 298558, "section": "1", "name": "mrtg-nw-guide", "url": "/docs/linux/man/1-mrtg-nw-guide/", "title": "mrtg-nw-guide(1)", "description": "mrtg-nw-guide – MRTG for NetWare"}
-{"id": 298559, "section": "1", "name": "mrtg-reference", "url": "/docs/linux/man/1-mrtg-reference/", "title": "mrtg-reference(1)", "description": "mrtg-reference – MRTG 2.17.4 configuration reference"}
+{"id": 298559, "section": "1", "name": "mrtg-reference", "url": "/docs/linux/man/1-mrtg-reference/", "title": "mrtg-reference(1)", "description": "mrtg-reference – MRTG 2.17.10 configuration reference"}
 {"id": 298560, "section": "1", "name": "mrtg-rrd", "url": "/docs/linux/man/1-mrtg-rrd/", "title": "mrtg-rrd(1)", "description": "mrtg-rrd – How to use RRDtool with MRTG"}
-{"id": 298561, "section": "1", "name": "mrtg-squid", "url": "/docs/linux/man/1-mrtg-squid/", "title": "mrtg-squid(1)", "description": ""}
-{"id": 298562, "section": "1", "name": "mrtg-unix-guide", "url": "/docs/linux/man/1-mrtg-unix-guide/", "title": "mrtg-unix-guide(1)", "description": "mrtg-unix-guide – The MRTG 2.17.4 Linux/Unix Installation Guide"}
-{"id": 298563, "section": "1", "name": "mrtg-webserver", "url": "/docs/linux/man/1-mrtg-webserver/", "title": "mrtg-webserver(1)", "description": ""}
+{"id": 298561, "section": "1", "name": "mrtg-squid", "url": "/docs/linux/man/1-mrtg-squid/", "title": "mrtg-squid(1)", "description": "mrtg-squid – using mrtg to monitor Squid"}
+{"id": 298562, "section": "1", "name": "mrtg-unix-guide", "url": "/docs/linux/man/1-mrtg-unix-guide/", "title": "mrtg-unix-guide(1)", "description": "mrtg-unix-guide – The MRTG 2.17.10 Linux/Unix Installation Guide"}
+{"id": 298563, "section": "1", "name": "mrtg-webserver", "url": "/docs/linux/man/1-mrtg-webserver/", "title": "mrtg-webserver(1)", "description": "mrtg-webserver – hints for web server configuration"}
 {"id": 298564, "section": "1", "name": "mrtg", "url": "/docs/linux/man/1-mrtg/", "title": "mrtg(1)", "description": "mrtg – What is MRTG ?"}
 {"id": 298565, "section": "1", "name": "mrtg2pcp", "url": "/docs/linux/man/1-mrtg2pcp/", "title": "mrtg2pcp(1)", "description": "mrtg2pcp – import MRTG data and create a PCP archive"}
 {"id": 298566, "section": "1", "name": "mrtglib", "url": "/docs/linux/man/1-mrtglib/", "title": "mrtglib(1)", "description": ""}
@@ -7539,7 +7539,7 @@
 {"id": 298589, "section": "1", "name": "msgmerge", "url": "/docs/linux/man/1-msgmerge/", "title": "msgmerge(1)", "description": "msgmerge – merge message catalog and template"}
 {"id": 298590, "section": "1", "name": "msgunfmt", "url": "/docs/linux/man/1-msgunfmt/", "title": "msgunfmt(1)", "description": "msgunfmt – uncompile message catalog from binary format"}
 {"id": 298591, "section": "1", "name": "msguniq", "url": "/docs/linux/man/1-msguniq/", "title": "msguniq(1)", "description": "msguniq – unify duplicate translations in message catalog"}
-{"id": 298592, "section": "1", "name": "msguntypot", "url": "/docs/linux/man/1-msguntypot/", "title": "msguntypot(1)", "description": ""}
+{"id": 298592, "section": "1", "name": "msguntypot", "url": "/docs/linux/man/1-msguntypot/", "title": "msguntypot(1)", "description": "msguntypot – update PO files when a typo is fixed in POT file"}
 {"id": 298593, "section": "1", "name": "msh", "url": "/docs/linux/man/1-msh/", "title": "msh(1)", "description": "msh – nmh shell (and BBoard reader)"}
 {"id": 298594, "section": "1", "name": "mshortname", "url": "/docs/linux/man/1-mshortname/", "title": "mshortname(1)", "description": "mshortname – shows short name of a file"}
 {"id": 298595, "section": "1", "name": "mshowfat", "url": "/docs/linux/man/1-mshowfat/", "title": "mshowfat(1)", "description": "mshowfat – shows FAT clusters allocated to file"}

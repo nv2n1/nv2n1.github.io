@@ -8,20 +8,16 @@ url: "/docs/linux/man/1-mkafmmap/"
 description: "mkafmmap – creates font map for AFM files"
 ---
 
-<p> mkafmmap &#8211; creates font map for AFM files </p>
-<h2>SYNOPSIS</h2>
-<p> <code>mkafmmap</code> [<i>options</i>]<i> files</i>&#8230;</p>
-<h2>DESCRIPTION</h2>
-<p> The <code>mkafmmap</code> command will generate a font map file reading all the AFM files given in the command line. By default it will write the map to a file named <code>font.map</code>, a different filename can be specified with the <code>--output-file</code> options. Using &#8216;<code>--</code>&#8216; will make the program write the map to <code>stdout</code>.</p>
-<h2>OPTIONS</h2>
-<dl>
-<dt><code>-h, --help</code></dt>
-<dd> Show summary of options.</dd>
-<dt><code>-v, --version</code></dt>
-<dd> Show version of program.</dd>
-<dt><code>-p, --output-file=NAME</code></dt>
-<dd> Print output to file NAME.</dd></dl>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-enscript/">enscript</a></code>(1), <code><a href="/docs/linux/man/1-states/">states</a></code>(1).</p>
-<h2>AUTHOR</h2>
-<p> This manual page was written by Lucas Wall &lt;kthulhu [at] usa.net&gt;, for the Debian project (but may be used by others). </p>
+<p>mkafmmap – creates font map for AFM files</p> <h2>SYNOPSIS</h2>
+<pre><code>mkafmmap [options] files...</code></pre><h2>DESCRIPTION</h2>
+<p>The <b>mkafmmap</b> command will generate a font map file reading all the AFM files given in the command line. By default it will write the map to a file named <b>font.map</b>, a different filename can be specified with the <b>--output-file</b> options. Using '<b>-</b>' will make the program write the map to <b>stdout</b>.</p> <h2>OPTIONS</h2>
+<dl> 
+<dt><b>-h, --help</b></dt> 
+<dd>Show summary of options.</dd> 
+<dt><b>-v, --version</b></dt> 
+<dd>Show version of program.</dd> 
+<dt><b>-p, --output-file=NAME</b></dt> 
+<dd>Print output to file NAME.</dd>
+</dl> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-enscript/">enscript</a></b>(1), <b><a href="/docs/linux/man/1-states/">states</a></b>(1).</p> <h2>AUTHOR</h2>
+<p>This manual page was written by Lucas Wall &lt;kthulhu@usa.net&gt;, for the Debian project (but may be used by others).</p>

@@ -8,68 +8,64 @@ url: "/docs/linux/man/1-mrtg/"
 description: "mrtg – What is MRTG ?"
 ---
 
-<p> mrtg &#8211; What is MRTG ? </p>
-<h2>DESCRIPTION</h2>
-<p> The Multi Router Traffic Grapher (MRTG) is a tool to monitor the traffic load on network links. MRTG generates HTML pages containing PNG images which provide a LIVE visual representation of this traffic. Check <a rel="nofollow" href="http://www.stat.ee.ethz.ch/mrtg/">http://www.stat.ee.ethz.ch/mrtg/</a> to see what it does. </p>
-<p> Go to<br/>
-&nbsp;<a rel="nofollow" href="http://oss.oetiker.ch/mrtg">http://oss.oetiker.ch/mrtg</a>&nbsp; for all the details about mrtg.</p>
-<h2>HIGHLIGHTS</h2>
-<dl>
-<dt>Portable</dt>
-<dd> MRTG works on most UNIX platforms and Windows NT.</dd>
-<dt>Perl</dt>
-<dd> MRTG is written in Perl and comes with full source.</dd>
-<dt>Portable SNMP</dt>
-<dd> MRTG Uses a highly portable SNMP implementation written entirely in Perl (thanks to Simon Leinen). There is no need to install any external SNMP package.</dd>
-<dt>SNMPv2c support</dt>
-<dd> MRTG can read the new SNMPv2c 64bit counters. No more counter wrapping.</dd>
-<dt>Reliable Interface Identification</dt>
-<dd> Router interfaces can be identified by IP address, description and ethernet address in addition to the normal interface number.</dd>
-<dt>Constant size Logfiles</dt>
-<dd> MRTG&#8216;s logfiles do NOT grow thanks to the use of a unique data consolidation algorithm.</dd>
-<dt>Automatic Configuration</dt>
-<dd> MRTG comes with a set of configuration tools which make configuration and setup very simple.</dd>
-<dt>Performance</dt>
-<dd> Time critical routines are written in C (thanks to the initiative of Dave Rand my Co-Author).</dd>
-<dt>GIF free Graphics</dt>
-<dd> Graphics are generated directly in PNG format using the GD library by Thomas Boutell.</dd>
-<dt>Customizability</dt>
-<dd> The look of the webpages produced by MRTG is highly configurable.</dd>
-<dt>RRDtool</dt>
-<dd> MRTG has built-in hooks for using RRDtool. If you are strapped for performance this may help.</dd></dl>
-<h2>DETAILS</h2>
-<p> MRTG consists of a Perl script which uses SNMP to read the traffic counters of your routers and a fast C program which logs the traffic data and creates beautiful graphs representing the traffic on the monitored network connection. These graphs are embedded into webpages which can be viewed from any modern Web-browser. </p>
-<p> In addition to a detailed daily view, MRTG also creates visual representations of the traffic seen during the last seven days, the last five weeks and the last twelve months. This is possible because MRTG keeps a log of all the data it has pulled from the router. This log is automatically consolidated so that it does not grow over time, but still contains all the relevant data for all the traffic seen over the last two years. This is all performed in an efficient manner. Therefore you can monitor 200 or more network links from any halfway decent UNIX box. </p>
-<p> MRTG is not limited to monitoring traffic, though. It is possible to monitor any SNMP variable you choose. You can even use an external program to gather the data which should be monitored via MRTG. People are using MRTG, to monitor things such as System Load, Login Sessions, Modem availability and more. MRTG even allows you to accumulate two or more data sources into a single graph.</p>
-<h2>HISTORY</h2>
-<p> In 1994 I was working at a site where we had one 64kbit line to the outside world. Obviously, everybody was interested in knowing how the link was performing. So I wrote a quick hack which created a constantly updated graph on the web that showed the traffic load on our Internet link. This eventually evolved into a rather configurable Perl script called MRTG-1.0 which I released in spring 1995. After a few updates, I left my job at DMU to start work at the Swiss Federal Institute of Technology. Due to lack of time I had to put MRTG aside. One day in January of 1996, I received email from Dave Rand asking if I had any ideas why MRTG was so slow. Actually, I did. MRTG&#8216;s programming was not very efficient and it was written entirely in Perl. After a week or so, Dave wrote back to me and said he had tried what I had suggested for improving MRTG&#8216;s speed. Since the changes did not help much, he had decided to rewrite the time-critical sections of MRTG in C. The code was attached to his email. His tool increased the speed of MRTG by a factor of 40! This got me out of my &#8216;MRTG ignorance&#8217; and I started to spend my spare time developing of MRTG-2. </p>
-<p> Soon after MRTG-2 development had begun I started to give beta copies to interested parties. In return I got many feature patches, a lot of user feedback and bug fixes. The product you are getting now wouldn&#8217;t be in this state if it hadn&#8217;t been for the great contributions and support I received from of many people. I would like to take this opportunity to thank them all. (See the files CHANGES for a long list of folk people who helped to make MRTG what it is today.)</p>
-<h2>Command-line</h2>
-<p> Mrtg is also the name of the script you have to run to poll data and generate the graphs. Most configuration is set through the configuration file; some command-line options exist all the same.</p>
-<dl>
-<dt><code>--user</code> <i>username</i> and <code>--group</code> <i>groupname</i></dt>
-<dd> Run as the given user and/or group. (Unix Only)</dd>
-<dt><code>--lock-file</code> <i>filename</i></dt>
-<dd> Use an alternate lock-file (the default is to use the configuration-file appended with <tt>&quot;_l&quot;</tt>).</dd>
-<dt><code>--confcache-file</code> <i>filename</i></dt>
-<dd> Use an alternate confcache-file (the default is to use the configuration-file appended with <tt>&quot;.ok&quot;</tt>)</dd>
-<dt><code>--logging</code> <i>filename</i>|<code>eventlog</code></dt>
-<dd> If this is set to writable filename, all output from mrtg (warnings, debug messages, errors) will go to <i>filename</i>. If you are running on Win32 you can specify <code>eventlog</code> instead of a filename which will send all error to the windows event log. </dd>
-<p> <code>NOTE:</code>Note, there is no Message DLL for mrtg. This has the side effect that the windows event logger will display a nice message with every entry in the event log, complaing about the fact that mrtg has no message dll. If any of the Windows folks want to contribute one, they are welcome.</p>
-<dt><code>--daemon</code></dt>
-<dd> Put MRTG into the background, running as a daemon. This works the same way as the config file option, but the switch is required for proper FHS operation (because /var/run is writable only by root)</dd>
-<dt><code>--fhs</code></dt>
-<dd> Configure all mrtg paths to conform to the FHS specification; <a rel="nofollow" href="http://www.pathname.com/fhs/">http://www.pathname.com/fhs/</a></dd>
-<dt><code>--check</code></dt>
-<dd> Only check the cfg file for errors. Do not do anything.</dd>
-<dt><code>--pid-file=s</code></dt>
-<dd> Define the name and path of the pid file for mrtg running as a daemon</dd>
-<dt><code>--log-only</code></dt>
-<dd> Only update the logfile, do not produce graphics or html pages</dd>
-<dt><code>--debug=s</code></dt>
-<dd> Enable debug options. The argument of the debug option is a comma separated list of debug values: </dd>
-<pre>
- cfg  - watch the config file reading
+<p>mrtg – What is MRTG ?</p> <h2>DESCRIPTION</h2>
+<p>The Multi Router Traffic Grapher (MRTG) is a tool to monitor the traffic load on network links. MRTG generates HTML pages containing PNG images which provide a LIVE visual representation of this traffic.</p>
+<p>Go to http://oss.oetiker.ch/mrtg for all the details about mrtg.</p> <h2>HIGHLIGHTS</h2>
+<dl> 
+<dt>Portable</dt> 
+<dd>MRTG works on most UNIX platforms and Windows NT.</dd> 
+<dt>Perl</dt> 
+<dd>MRTG is written in Perl and comes with full source.</dd> 
+<dt>Portable SNMP</dt> 
+<dd>MRTG Uses a highly portable SNMP implementation written entirely in Perl (thanks to Simon Leinen). There is no need to install any external SNMP package.</dd> 
+<dt>SNMPv2c support</dt> 
+<dd>MRTG can read the new SNMPv2c 64bit counters. No more counter wrapping.</dd> 
+<dt>Reliable Interface Identification</dt> 
+<dd>Router interfaces can be identified by IP address, description and ethernet address in addition to the normal interface number.</dd> 
+<dt>Constant size Logfiles</dt> 
+<dd>MRTG's logfiles do NOT grow thanks to the use of a unique data consolidation algorithm.</dd> 
+<dt>Automatic Configuration</dt> 
+<dd>MRTG comes with a set of configuration tools which make configuration and setup very simple.</dd> 
+<dt>Performance</dt> 
+<dd>Time critical routines are written in C (thanks to the initiative of Dave Rand my Co-Author).</dd> 
+<dt>GIF free Graphics</dt> 
+<dd>Graphics are generated directly in PNG format using the GD library by Thomas Boutell.</dd> 
+<dt>Customizability</dt> 
+<dd>The look of the webpages produced by MRTG is highly configurable.</dd> 
+<dt>RRDtool</dt> 
+<dd>MRTG has built-in hooks for using RRDtool. If you are strapped for performance this may help.</dd>
+</dl> <h2>DETAILS</h2>
+<p>MRTG consists of a Perl script which uses SNMP to read the traffic counters of your routers and a fast C program which logs the traffic data and creates beautiful graphs representing the traffic on the monitored network connection. These graphs are embedded into webpages which can be viewed from any modern Web-browser.</p>
+<p>In addition to a detailed daily view, MRTG also creates visual representations of the traffic seen during the last seven days, the last five weeks and the last twelve months. This is possible because MRTG keeps a log of all the data it has pulled from the router. This log is automatically consolidated so that it does not grow over time, but still contains all the relevant data for all the traffic seen over the last two years. This is all performed in an efficient manner. Therefore you can monitor 200 or more network links from any halfway decent UNIX box.</p>
+<p>MRTG is not limited to monitoring traffic, though. It is possible to monitor any SNMP variable you choose. You can even use an external program to gather the data which should be monitored via MRTG. People are using MRTG, to monitor things such as System Load, Login Sessions, Modem availability and more. MRTG even allows you to accumulate two or more data sources into a single graph.</p> <h2>HISTORY</h2>
+<p>In 1994 I was working at a site where we had one 64kbit line to the outside world. Obviously, everybody was interested in knowing how the link was performing. So I wrote a quick hack which created a constantly updated graph on the web that showed the traffic load on our Internet link. This eventually evolved into a rather configurable Perl script called MRTG-1.0 which I released in spring 1995. After a few updates, I left my job at DMU to start work at the Swiss Federal Institute of Technology. Due to lack of time I had to put MRTG aside. One day in January of 1996, I received email from Dave Rand asking if I had any ideas why MRTG was so slow. Actually, I did. MRTG's programming was not very efficient and it was written entirely in Perl. After a week or so, Dave wrote back to me and said he had tried what I had suggested for improving MRTG's speed. Since the changes did not help much, he had decided to rewrite the time-critical sections of MRTG in C. The code was attached to his email. His tool increased the speed of MRTG by a factor of 40! This got me out of my 'MRTG ignorance' and I started to spend my spare time developing of MRTG-2.</p>
+<p>Soon after MRTG-2 development had begun I started to give beta copies to interested parties. In return I got many feature patches, a lot of user feedback and bug fixes. The product you are getting now wouldn't be in this state if it hadn't been for the great contributions and support I received from of many people. I would like to take this opportunity to thank them all. (See the files CHANGES for a long list of folk people who helped to make MRTG what it is today.)</p> <h2>Command-line</h2>
+<p>Mrtg is also the name of the script you have to run to poll data and generate the graphs. Most configuration is set through the configuration file; some command-line options exist all the same.</p>
+<dl> 
+<dt><b>--user</b> <i>username</i> and <b>--group</b> <i>groupname</i></dt> 
+<dd>Run as the given user and/or group. (Unix Only)</dd> 
+<dt><b>--lock-file</b> <i>filename</i></dt> 
+<dd>Use an alternate lock-file (the default is to use the configuration-file appended with &quot;_l&quot;).</dd> 
+<dt><b>--confcache-file</b> <i>filename</i></dt> 
+<dd>Use an alternate confcache-file (the default is to use the configuration-file appended with &quot;.ok&quot;)</dd> 
+<dt><b>--logging</b> <i>filename</i>|<b>eventlog</b></dt> 
+<dd>If this is set to writable filename, all output from mrtg (warnings, debug messages, errors) will go to <i>filename</i>. If you are running on Win32 you can specify <b>eventlog</b> instead of a filename which will send all error to the windows event log. <p><b>NOTE:</b>Note, there is no Message DLL for mrtg. This has the side effect that the windows event logger will display a nice message with every entry in the event log, complaining about the fact that mrtg has no message dll. If any of the Windows folks want to contribute one, they are welcome.</p> </dd> 
+<dt><b>--daemon</b></dt> 
+<dd>Put MRTG into the background, running as a daemon. This works the same way as the config file option, but the switch is required for proper FHS operation (because /var/run is writable only by root)</dd> 
+<dt><b>--fhs</b></dt> 
+<dd>Configure all mrtg paths to conform to the FHS specification &lt;http://www.pathname.com/fhs/&gt;. The following default values are assumed:  <pre> confcachefile - /var/lib/mrtg/mrtg.ok
+ pid-file      - /run/mrtg/mrtg.pid
+ lock-file     - /var/lock/mrtg/mrtg.lck
+ log-file      - /var/log/mrtg/mrtg.log
+    </pre> </dd> 
+<dt><b>--check</b></dt> 
+<dd>Only check the cfg file for errors. Do not do anything.</dd> 
+<dt><b>--pid-file=s</b></dt> 
+<dd>Define the name and path of the pid file for mrtg running as a daemon</dd> 
+<dt><b>--log-only</b></dt> 
+<dd>Only update the logfile, do not produce graphics or html pages</dd> 
+<dt><b>--debug=s</b></dt> 
+<dd>Enable debug options. The argument of the debug option is a comma separated list of debug values:  <pre> cfg  - watch the config file reading
  dir  - directory mangeling
  base - basic program flow 
  tarp - target parser
@@ -77,13 +73,8 @@ description: "mrtg – What is MRTG ?"
  fork - forking view 
  time - some timing info
  log  - logging of data via rateup or rrdtool
-</pre>
-<p> Example: </p>
-<pre>
- --debug=&quot;cfg,snpo&quot;
-</pre>
-</dl>
-<h2>READ ON</h2>
-<p> Learn more about MRTG by going to the mrtg home page on: <a rel="nofollow" href="http://oss.oetiker.ch/mrtg">http://oss.oetiker.ch/mrtg</a></p>
-<h2>AUTHOR</h2>
-<p> Tobias Oetiker &lt;tobi [at] oetiker.ch&gt; and many contributors </p>
+    </pre> <p>Example:</p>  <pre> --debug=&quot;cfg,snpo&quot;
+    </pre> </dd>
+</dl> <h2>READ ON</h2>
+<p>Learn more about MRTG by going to the mrtg home page on: http://oss.oetiker.ch/mrtg</p> <h2>AUTHOR</h2>
+<p>Tobias Oetiker &lt;tobi@oetiker.ch&gt; and many contributors</p>
