@@ -8,77 +8,81 @@ url: "/docs/linux/man/1-grub-file/"
 description: "grub-file – check file type"
 ---
 
-<p> grub-file &#8211; check file type </p>
-<h2>SYNOPSIS</h2>
-<p> <code>file</code> <i>OPTIONS FILE</i></p>
-<h2>DESCRIPTION</h2>
-<p> Check if FILE is of specified type.</p>
-<dl>
-<dt><code>--is-i386-xen-pae-domu</code></dt>
-<dd> Check if FILE can be booted as i386 PAE Xen unprivileged guest kernel</dd>
-<dt><code>--is-x86_64-xen-domu</code></dt>
-<dd> Check if FILE can be booted as x86_64 Xen unprivileged guest kernel</dd>
-<dt><code>--is-x86-xen-dom0</code></dt>
-<dd> Check if FILE can be used as Xen x86 privileged guest kernel</dd>
-<dt><code>--is-x86-multiboot</code></dt>
-<dd> Check if FILE can be used as x86 multiboot kernel</dd>
-<dt> <code>--is-x86-multiboot2</code> Check if FILE can be used as x86 multiboot2 kernel</dt>
-<dt><code>--is-arm-linux</code></dt>
-<dd>Check if FILE is ARM Linux</dd>
-<dt><code>--is-arm64-linux</code></dt>
-<dd> Check if FILE is ARM64 Linux</dd>
-<dt><code>--is-ia64-linux</code></dt>
-<dd> Check if FILE is IA64 Linux</dd>
-<dt><code>--is-mips-linux</code></dt>
-<dd> Check if FILE is MIPS Linux</dd>
-<dt><code>--is-mipsel-linux</code></dt>
-<dd> Check if FILE is MIPSEL Linux</dd>
-<dt><code>--is-sparc64-linux</code></dt>
-<dd> Check if FILE is SPARC64 Linux</dd>
-<dt><code>--is-powerpc-linux</code></dt>
-<dd> Check if FILE is POWERPC Linux</dd>
-<dt><code>--is-x86-linux</code></dt>
-<dd> Check if FILE is x86 Linux</dd>
-<dt><code>--is-x86-linux32</code></dt>
-<dd> Check if FILE is x86 Linux supporting 32-bit protocol</dd>
-<dt><code>--is-x86-kfreebsd</code></dt>
-<dd> Check if FILE is x86 kFreeBSD</dd>
-<dt><code>--is-i386-kfreebsd</code></dt>
-<dd> Check if FILE is i386 kFreeBSD</dd>
-<dt><code>--is-x86_64-kfreebsd</code></dt>
-<dd> Check if FILE is x86_64 kFreeBSD</dd>
-<dt><code>--is-x86-knetbsd</code></dt>
-<dd> Check if FILE is x86 kNetBSD</dd>
-<dt><code>--is-i386-knetbsd</code></dt>
-<dd> Check if FILE is i386 kNetBSD</dd>
-<dt> <code>--is-x86_64-knetbsd</code> Check if FILE is x86_64 kNetBSD</dt>
-<dt><code>--is-i386-efi</code></dt>
-<dd>Check if FILE is i386 EFI file</dd>
-<dt><code>--is-x86_64-efi</code></dt>
-<dd> Check if FILE is x86_64 EFI file</dd>
-<dt><code>--is-ia64-efi</code></dt>
-<dd> Check if FILE is IA64 EFI file</dd>
-<dt><code>--is-arm64-efi</code></dt>
-<dd> Check if FILE is ARM64 EFI file</dd>
-<dt><code>--is-arm-efi</code></dt>
-<dd> Check if FILE is ARM EFI file</dd>
-<dt><code>--is-riscv32-efi</code></dt>
-<dd> Check if FILE is RISC-V 32bit EFI file</dd>
-<dt><code>--is-riscv64-efi</code></dt>
-<dd> Check if FILE is RISC-V 64bit EFI file</dd>
-<dt><code>--is-hibernated-hiberfil</code></dt>
-<dd> Check if FILE is hiberfil.sys in hibernated state</dd>
-<dt><code>--is-x86_64-xnu</code></dt>
-<dd> Check if FILE is x86_64 XNU (Mac OS X kernel)</dd>
-<dt><code>--is-i386-xnu</code></dt>
-<dd> Check if FILE is i386 XNU (Mac OS X kernel)</dd>
-<dt><code>--is-xnu-hibr</code></dt>
-<dd> Check if FILE is XNU (Mac OS X kernel) hibernated image</dd>
-<dt><code>--is-x86-bios-bootsector</code></dt>
-<dd> Check if FILE is BIOS bootsector</dd></dl>
-<p> <code>-h</code>, <code>--help</code> Display this help and exit. <code>-u</code>, <code>--usage</code> Display the usage of this command and exit.</p>
-<h2>SEE ALSO</h2>
-<p> The full documentation for <code>grub-file</code> is maintained as a Texinfo manual. If the <code>info</code> and <code>grub-file</code> programs are properly installed at your site, the command</p>
-<dl>
-<dd> <code>info grub-file</code></dd></dl>
-<p> should give you access to the complete manual. </p>
+<p>grub-file – check file type</p> <h2>SYNOPSIS</h2>
+<pre><code>file OPTIONS FILE</code></pre><h2>DESCRIPTION</h2>
+<p>Check if FILE is of specified type.</p>
+<dl> 
+<dt><b>--is-i386-xen-pae-domu</b></dt> 
+<dd>Check if FILE can be booted as i386 PAE Xen unprivileged guest kernel</dd> 
+<dt><b>--is-x86_64-xen-domu</b></dt> 
+<dd>Check if FILE can be booted as x86_64 Xen unprivileged guest kernel</dd> 
+<dt><b>--is-x86-xen-dom0</b></dt> 
+<dd>Check if FILE can be used as Xen x86 privileged guest kernel</dd> 
+<dt><b>--is-x86-multiboot</b></dt> 
+<dd>Check if FILE can be used as x86 multiboot kernel</dd>
+</dl>
+<p><b>--is-x86-multiboot2</b> Check if FILE can be used as x86 multiboot2 kernel</p>
+<dl> 
+<dt><b>--is-arm-linux</b></dt> 
+<dd>Check if FILE is ARM Linux</dd> 
+<dt><b>--is-arm64-linux</b></dt> 
+<dd>Check if FILE is ARM64 Linux</dd> 
+<dt><b>--is-ia64-linux</b></dt> 
+<dd>Check if FILE is IA64 Linux</dd> 
+<dt><b>--is-mips-linux</b></dt> 
+<dd>Check if FILE is MIPS Linux</dd> 
+<dt><b>--is-mipsel-linux</b></dt> 
+<dd>Check if FILE is MIPSEL Linux</dd> 
+<dt><b>--is-sparc64-linux</b></dt> 
+<dd>Check if FILE is SPARC64 Linux</dd> 
+<dt><b>--is-powerpc-linux</b></dt> 
+<dd>Check if FILE is POWERPC Linux</dd> 
+<dt><b>--is-x86-linux</b></dt> 
+<dd>Check if FILE is x86 Linux</dd> 
+<dt><b>--is-x86-linux32</b></dt> 
+<dd>Check if FILE is x86 Linux supporting 32-bit protocol</dd> 
+<dt><b>--is-x86-kfreebsd</b></dt> 
+<dd>Check if FILE is x86 kFreeBSD</dd> 
+<dt><b>--is-i386-kfreebsd</b></dt> 
+<dd>Check if FILE is i386 kFreeBSD</dd> 
+<dt><b>--is-x86_64-kfreebsd</b></dt> 
+<dd>Check if FILE is x86_64 kFreeBSD</dd> 
+<dt><b>--is-x86-knetbsd</b></dt> 
+<dd>Check if FILE is x86 kNetBSD</dd> 
+<dt><b>--is-i386-knetbsd</b></dt> 
+<dd>Check if FILE is i386 kNetBSD</dd>
+</dl>
+<p><b>--is-x86_64-knetbsd</b> Check if FILE is x86_64 kNetBSD</p>
+<dl> 
+<dt><b>--is-i386-efi</b></dt> 
+<dd>Check if FILE is i386 EFI file</dd> 
+<dt><b>--is-x86_64-efi</b></dt> 
+<dd>Check if FILE is x86_64 EFI file</dd> 
+<dt><b>--is-ia64-efi</b></dt> 
+<dd>Check if FILE is IA64 EFI file</dd> 
+<dt><b>--is-arm64-efi</b></dt> 
+<dd>Check if FILE is ARM64 EFI file</dd> 
+<dt><b>--is-arm-efi</b></dt> 
+<dd>Check if FILE is ARM EFI file</dd> 
+<dt><b>--is-riscv32-efi</b></dt> 
+<dd>Check if FILE is RISC-V 32bit EFI file</dd> 
+<dt><b>--is-riscv64-efi</b></dt> 
+<dd>Check if FILE is RISC-V 64bit EFI file</dd> 
+<dt><b>--is-hibernated-hiberfil</b></dt> 
+<dd>Check if FILE is hiberfil.sys in hibernated state</dd> 
+<dt><b>--is-x86_64-xnu</b></dt> 
+<dd>Check if FILE is x86_64 XNU (Mac OS X kernel)</dd> 
+<dt><b>--is-i386-xnu</b></dt> 
+<dd>Check if FILE is i386 XNU (Mac OS X kernel)</dd> 
+<dt><b>--is-xnu-hibr</b></dt> 
+<dd>Check if FILE is XNU (Mac OS X kernel) hibernated image</dd> 
+<dt><b>--is-x86-bios-bootsector</b></dt> 
+<dd>Check if FILE is BIOS bootsector</dd>
+</dl>
+<p><b>-h</b>, <b>--help</b> Display this help and exit. <b>-u</b>, <b>--usage</b> Display the usage of this command and exit.</p> <h2>SEE ALSO</h2>
+<p>The full documentation for <b>grub-file</b> is maintained as a Texinfo manual. If the <b>info</b> and <b>grub-file</b> programs are properly installed at your site, the command</p>
+<dl> 
+ 
+<dd><b>info grub-file</b></dd>
+</dl>
+<p>should give you access to the complete manual.</p>

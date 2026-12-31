@@ -8,23 +8,15 @@ url: "/docs/linux/man/1-guilt-top/"
 description: "guilt-top – Output name of topmost applied patch"
 ---
 
-<p> guilt-top &#8211; Output name of topmost applied patch </p>
-<h2>SYNOPSIS</h2>
-<p> <i>guilt-top</i> [-p|&#8211;path]</p>
-<h2>OPTIONS</h2>
-<p> -p, --path</p>
-<dl>
-<dd> Output full path instead of just patch name.</dd></dl>
-<h2>AUTHOR</h2>
-<p> Written by Josef &quot;Jeff&quot; Sipek &lt;m[blue]<code>jeffpc [at] josefsipek.net</code>m[][1]&gt;</p>
-<h2>DOCUMENTATION</h2>
-<p> Documentation by Josef &quot;Jeff&quot; Sipek &lt;m[blue]<code>jeffpc [at] josefsipek.net</code>m[][1]&gt;</p>
-<h2>GUILT</h2>
-<p> Part of the linkguilt:guilt[7] suite (Generated for Guilt v0.33)</p>
-<h2>NOTES</h2>
-<dl>
-<dt> 1.</dt>
-<dd> jeffpc [at] josefsipek.net</dd>
-<dl>
-<dd> mailto:jeffpc [at] josefsipek.net</dd></dl>
+<p>guilt-top – Output name of topmost applied patch</p> <h2>SYNOPSIS</h2>
+<pre><code>guilt top [-p|--path]</code></pre><h2>OPTIONS</h2>
+<p>-p, --path</p>
+<p>Output full path instead of just patch name.</p> <h2>AUTHOR</h2>
+<p>Written by Josef &quot;Jeff&quot; Sipek &lt;<b>jeffpc@josefsipek.net</b>[1]&gt;</p> <h2>DOCUMENTATION</h2>
+<p>Documentation by Josef &quot;Jeff&quot; Sipek &lt;<b>jeffpc@josefsipek.net</b>[1]&gt;</p> <h2>GUILT</h2>
+<p>Part of the <b><a href="/docs/linux/man/7-guilt/">guilt</a></b>(7) suite (Generated for Guilt v0.36)</p> <h2>NOTES</h2>
+<dl> 
+<dt> 1.</dt> 
+<dd>jeffpc@josefsipek.net</dd>
 </dl>
+<p>mailto:jeffpc@josefsipek.net</p>

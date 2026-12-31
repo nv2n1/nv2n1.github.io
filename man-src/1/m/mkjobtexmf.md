@@ -5,246 +5,212 @@ name: "mkjobtexmf"
 section: "1"
 letter: "m"
 url: "/docs/linux/man/1-mkjobtexmf/"
-description: "mkjobtexmf — Generate a texmf tree for a particular job"
+description: "mkjobtexmf – Generate a texmf tree for a particular job"
 ---
 
-<p> mkjobtexmf &#8212; Generate a texmf tree for a particular job </p>
-<h2>VERSION</h2>
-<p> 2011-11-10 v0.8</p>
-<h2>SYNOPSIS</h2>
-<p> The progam <code>mkjobtexmf</code> runs a program and tries to find the used file names. Two methods are available, option <tt>&quot;-recorder&quot;</tt> of TeX (Web2C) or the program <code>strace</code>. </p>
-<p> Then it generates a directory with a texmf tree. It checks the found files and tries sort them in this texmf tree. </p>
-<p> It can be used for archiving purposes or to speed up following TeX runs. </p>
-<pre>
-    mkjobtexmf [options]
+<p>mkjobtexmf -- Generate a texmf tree for a particular job</p> <h2>VERSION</h2>
+<p>2011-11-10 v0.8</p> <h2>SYNOPSIS</h2>
+<p>The progam mkjobtexmf runs a program and tries to find the used file names. Two methods are available, option "-recorder" of TeX (Web2C) or the program strace.</p><p>Then it generates a directory with a texmf tree. It checks the found files and tries sort them in this texmf tree.</p><p>It can be used for archiving purposes or to speed up following TeX runs.</p><pre><code>    mkjobtexmf [options]</code></pre><p>This runs TeX that can be configured by options. Both methods for getting the used file names are available.</p><pre><code>    mkjobtexmf [options] -- &lt;cmd&gt; [args]</code></pre><p>The latter form runs program cmd with arguments args instead of TeX. As method only program strace is available.</p><p>Options:</p><pre><code>    --jobname &lt;name&gt;       Name of the job (mandatory).
+                              Usually this is the TeX file
+                              without extension
+    --texname &lt;file&gt;       Input file for TeX. Default is the
+                              job name with extension '.tex'
+    --texopt &lt;option&gt;      Option for TeX run
+    --destdir &lt;directory&gt;  Destination directory,
+                              default is `&lt;jobname&gt;.mjt'
+    --output               Add also output files
+    --strace               Use strace instead of TeX's
+                              option -recorder
+    --copy                 Copy files instead of creating
+                              symbol links
+    --flat                 Junk paths, do not make directories
+                              inside the destination directory
+    --(no)texhash          Run texhash, use --notexhash for MiKTeX
+    --exclude-ext &lt;ext&gt;    Exclude files with extension &lt;ext&gt;.
+    --cmd-tex &lt;cmd&gt;        Command for the TeX compiler
+    --cmd-kpsewhich &lt;cmd&gt;  Command for kpsewhich
+    --cmd-texhash &lt;cmd&gt;    Command for texhash
+    --cmd-strace &lt;cmd&gt;     Command for strace
+    --verbose              Verbose output
+    --help                 Brief help message
+    --man                  Full documentation
+    --version              Print version identification</code></pre><h2>DESCRIPTION</h2>
+<p><b>Running the program</b></p>
+<p>First <b>mkjobtexmf</b> runs a program, usually TeX. The TeX compiler is configured by option &quot;--cmd-tex&quot;. Option &quot;--texname&quot; can be used, if the file name extension differs from <i>.tex</i>:</p>
+
+<pre>    mkjobtexmf --jobname foo --texname foo.ltx
 </pre>
-<p> This runs TeX that can be configured by options. Both methods for getting the used file names are available. </p>
-<pre><code>
-mkjobtexmf[options]--&lt;cmd&gt;[args]
-</code></pre>
-<p> The latter form runs program <i>cmd</i> with arguments <i>args</i> instead of TeX. As method only program <code>strace</code> is available. </p>
-<p> Options: </p>
-<p>    --jobname &lt;name&gt;       Name of the job (mandatory).<br/>
-                              Usually this is the TeX file<br/>
-                              without extension<br/>
-    --texname &lt;file&gt;       Input file for TeX. Default is the<br/>
-                              job name with extension &#8216;.tex&#8217;<br/>
-    --texopt &lt;option&gt;      Option for TeX run<br/>
-    --destdir &lt;directory&gt;  Destination directory,<br/>
-                              default is `&lt;jobname&gt;.mjt&#8217;<br/>
-    --output               Add also output files<br/>
-    --strace               Use strace instead of TeX&#8217;s<br/>
-                              option -recorder<br/>
-    --copy                 Copy files instead of creating<br/>
-                              symbol links<br/>
-    --flat                 Junk paths, do not make directories<br/>
-                              inside the destination directory<br/>
-    &#8211;(no)texhash          Run texhash, use --notexhash for MiKTeX<br/>
-    --exclude-ext &lt;ext&gt;    Exclude files with extension &lt;ext&gt;.<br/>
-    --cmd-tex &lt;cmd&gt;        Command for the TeX compiler<br/>
-    --cmd-kpsewhich &lt;cmd&gt;  Command for kpsewhich<br/>
-    --cmd-texhash &lt;cmd&gt;    Command for texhash<br/>
-    --cmd-strace &lt;cmd&gt;     Command for strace<br/>
-    --verbose              Verbose output<br/>
-    --help                 Brief help message<br/>
-    --man                  Full documentation<br/>
-    --version              Print version identification</p>
-<h2>DESCRIPTION</h2>
-<p> <code>Running the program</code> </p>
-<p> First <code>mkjobtexmf</code> runs a program, usually TeX. The TeX compiler is configured by option <tt>&quot;--cmd-tex&quot;</tt>. Option <tt>&quot;--texname&quot;</tt> can be used, if the file name extension differs from <i>.tex</i>: </p>
-<pre>
-    mkjobtexmf --jobname foo --texname foo.ltx
+<p>Even more complicate cases are possible:</p>
+
+<pre>    mkjobtexmf --jobname foo --texname '\def\abc{...}\input{foo}'
 </pre>
-<p> Even more complicate cases are possible: </p>
-<pre><code>
-mkjobtexmf-- jobname foo-- texname '\defbc{...}\input{foo}'
-</code></pre>
-<p> If another program than TeX should be used (dvips, &#8230;), then this program can be given after <tt>&quot;--&quot;</tt>: </p>
-<pre>
-    mkjobtexmf --jobname foo -- dvips foo
+<p>If another program than TeX should be used (dvips, ...), then this program can be given after &quot;--&quot;:</p>
+
+<pre>    mkjobtexmf --jobname foo -- dvips foo
+</pre><p><b>File recording</b></p>
+<p>Two methods are available to get the used file names:</p>
+<dl> 
+<dt>Recorder of TeX</dt> 
+<dd>Some TeX distributions (e.g. Web2C) support the option <b>-recorder</b> for its TeX compilers. Then the TeX compiler generates a file with extension <i>.fls</i> that records the used input and output files.</dd> 
+<dt>Program strace</dt> 
+<dd>This program traces system calls and signals. It is used here to log the used files.</dd>
+</dl>
+<p><b>Analyze and link/copy found files</b></p>
+<p>The result directory <i></i><i>jobname</i><i>.mjt</i> is generated. Inside the result TEXMF tree is created. Each found file is compared against a list of paths of TEXMF trees. If a match is found, the file is linked/copied into the TEXMF tree. The list of paths is generated by program <b>kpsewhich</b>.</p>
+<p>If the file cannot be mapped to a TEXMF tree and the file is a relative file name, then it is directly linked/copied into the result directory <i></i><i>jobname</i><i>.mjt</i>. Absolute file names are not supported and neither paths with links to parent directories.</p>
+<p>Symbolic links are created by default. The files are copied if option &quot;--copy&quot; is given or symbolic linking is not available.</p> <h2>OPTIONS</h2>
+<dl> 
+<dt><b>-</b><b>-jobname</b>=&lt;<i>jobname</i>&gt;</dt> 
+<dd>It is the name of the job. `&lt;<i>jobname</i>&gt;.tex' serves as default for the TeX file and &lt;<i>jobname</i>&gt; is used for naming various directories and files. See section &quot;FILES&quot;.</dd> 
+<dt><b>-</b><b>-texname</b>=&lt;<i>name</i>&gt;</dt> 
+<dd>The name of the TeX input file, if it differs from &lt;<i>jobname</i>&gt;.tex.</dd> 
+<dt><b>-</b><b>-texopt</b>=&lt;<i>opt</i>&gt;</dt> 
+<dd>Additional option for the TeX compiler, examples are &quot;--ini&quot; or &quot;--shell-escape&quot;. This option can be given more than once.</dd> 
+<dt><b>-</b><b>-destdir</b>=&lt;<i>directory</i>&gt;</dt> 
+<dd>Specifies the name of the destination directory where the result is collected. As default a directory is generated in the current directory with the job name and extension `.mjt'.</dd> 
+<dt><b>-</b><b>-output</b></dt> 
+<dd>Also add output files.</dd> 
+<dt><b>-</b><b>-strace</b></dt> 
+<dd>Use method with program <b>strace</b>, see &quot;DESCRIPTION&quot;.</dd> 
+<dt><b>-</b><b>-copy</b></dt> 
+<dd>Files are copied instead of creating symbolic links.</dd> 
+<dt><b>-</b><b>-flat</b></dt> 
+<dd>Files are linked or copied without path elements. The destination directory will contain a flat list of files or links without directory. <p>The files `ls-R' and `aliases' are ignored.</p> </dd> 
+<dt><b>-</b><b>-exclude-ext</b>=&lt;<i>ext</i>&gt;</dt> 
+<dd>Files with extension &lt;<i>ext</i>&gt; are excluded. The option can be given several times or a comma separated list of extensions can be used. Examples:  <pre>    --exclude-ext aux --exclude-ext log --exclude-ext toc
+    </pre> <p>is the same as</p>  <pre>    --exclude-ext aux,log,toc
+    </pre> </dd> 
+<dt><b>-</b><b>-(no)texhash</b></dt> 
+<dd>As default the file `ls-R' is generated in the `texmf' tree, because this is the file name database that might be used in TeX Live. Because MiKTeX uses a different mechanism, its `texhash' does not generate the `ls-R' files and &quot;--notexhash&quot; suppresses the call of `texhash'.</dd> 
+<dt><b>-</b><b>-cmd-tex</b>=&lt;<i>cmd</i>&gt;</dt> 
+<dd>Command for the TeX compiler. Default is pdflatex.</dd> 
+<dt><b>-</b><b>-cmd-kpsewhich</b>=&lt;<i>cmd</i>&gt;</dt> 
+<dd>Command for kpsewhich.</dd> 
+<dt><b>-</b><b>-cmd-texhash</b>=&lt;<i>cmd</i>&gt;</dt> 
+<dd>Command for updating the file name database of the generated texmf tree. Default is texmf.</dd> 
+<dt><b>-</b><b>-cmd-strace</b>=&lt;<i>cmd</i>&gt;</dt> 
+<dd>Command for strace.</dd> 
+<dt><b>-</b><b>-verbose</b></dt> 
+<dd>Verbose messages.</dd> 
+<dt><b>-</b><b>-help</b></dt> 
+<dd>Display help screen.</dd> 
+<dt><b>-</b>B(-man&gt;</dt> 
+<dd>Print manual page.</dd> 
+<dt><b>-</b><b>-version</b></dt> 
+<dd>Print version identification and exit.</dd>
+</dl> <h2>EXAMPLES</h2>
+<p>TeX file <i>test.tex</i> using TeX's recorder method:</p>
+
+<pre>    mkjobtexmf --jobname test
 </pre>
-<p> <code>File recording</code> </p>
-<p> Two methods are available to get the used file names:</p>
-<dl>
-<dt>Recorder of TeX</dt>
-<dd> Some TeX distributions (e.g. Web2C) support the option <code>-recorder</code> for its TeX compilers. Then the TeX compiler generates a file with extension <i>.fls</i> that records the used input and output files.</dd>
-<dt>Program strace</dt>
-<dd> This program traces system calls and signals. It is used here to log the used files.
-</dd></dl>
-<p> <code>Analyze and link/copy found files</code> </p>
-<p> The result directory <i>jobname.mjt</i> is generated. Inside the result TEXMF tree is created. Each found file is compared against a list of paths of TEXMF trees. If a match is found, the file is linked/copied into the TEXMF tree. The list of paths is generated by program <code>kpsewhich</code>. </p>
-<p> If the file cannot be mapped to a TEXMF tree and the file is a relative file name, then it is directly linked/copied into the result directory <i>jobname.mjt</i>. Absolute file names are not supported and neither paths with links to parent directories. </p>
-<p> Symbolic links are created by default. The files are copied if option <tt>&quot;--copy&quot;</tt> is given or symbolic linking is not available.</p>
-<h2>OPTIONS</h2>
-<dl>
-<dt><code>--</code><code>-jobname</code>=&lt;<i>jobname</i>&gt;</dt>
-<dd> It is the name of the job. `&lt;<i>jobname</i>&gt;.tex&#8217; serves as default for the TeX file and &lt;<i>jobname</i>&gt; is used for naming various directories and files. See section &#8220;FILES&#8221;.</dd>
-<dt><code>--</code><code>-texname</code>=&lt;<i>name</i>&gt;</dt>
-<dd> The name of the TeX input file, if it differs from &lt;<i>jobname</i>&gt;.tex.</dd>
-<dt><code>--</code><code>-texopt</code>=&lt;<i>opt</i>&gt;</dt>
-<dd> Additional option for the TeX compiler, examples are <tt>&quot;--ini&quot;</tt> or <tt>&quot;--shell-escape&quot;</tt>. This option can be given more than once.</dd>
-<dt><code>--</code><code>-destdir</code>=&lt;<i>directory</i>&gt;</dt>
-<dd> Specifies the name of the destination directory where the result is collected. As default a directory is generated in the current directory with the job name and extension `.mjt&#8217;.</dd>
-<dt><code>--</code><code>-output</code></dt>
-<dd> Also add output files.</dd>
-<dt><code>--</code><code>-strace</code></dt>
-<dd> Use method with program <code>strace</code>, see &#8220;DESCRIPTION&#8221;.</dd>
-<dt><code>--</code><code>-copy</code></dt>
-<dd> Files are copied instead of creating symbolic links.</dd>
-<dt><code>--</code><code>-flat</code></dt>
-<dd> Files are linked or copied without path elements. The destination directory will contain a flat list of files or links without directory. </dd>
-<p> The files `ls-R&#8217; and `aliases&#8217; are ignored.</p>
-<dt><code>--</code><code>-exclude-ext</code>=&lt;<i>ext</i>&gt;</dt>
-<dd> Files with extension &lt;<i>ext</i>&gt; are excluded. The option can be given several times or a comma separated list of extensions can be used. Examples: </dd>
-<pre>
-    --exclude-ext aux --exclude-ext log --exclude-ext toc
+<p>TeX file <i>test.tex</i> using LaTeX:</p>
+
+<pre>    mkjobtexmf --jobname test --cmd-tex latex
 </pre>
-<p> is the same as </p>
-<pre>
-    --exclude-ext aux,log,toc
+<p>Format generation:</p>
+
+<pre>    mkjobtexmf --jobname test --texopt -ini --texname pdflatex.ini
 </pre>
-<dt><code>--</code><code>-(no)texhash</code></dt>
-<dd> As default the file `ls-R&#8217; is generated in the `texmf&#8217; tree, because this is the file name database that might be used in TeX Live. Because MiKTeX uses a different mechanism, its `texhash&#8217; does not generate the `ls-R&#8217; files and <tt>&quot;--notexhash&quot;</tt> suppresses the call of `texhash&#8217;.</dd>
-<dt><code>--</code><code>-cmd-tex</code>=&lt;<i>cmd</i>&gt;</dt>
-<dd> Command for the TeX compiler. Default is pdflatex.</dd>
-<dt><code>--</code><code>-cmd-kpsewhich</code>=&lt;<i>cmd</i>&gt;</dt>
-<dd> Command for kpsewhich.</dd>
-<dt><code>--</code><code>-cmd-texhash</code>=&lt;<i>cmd</i>&gt;</dt>
-<dd> Command for updating the file name database of the generated texmf tree. Default is texmf.</dd>
-<dt><code>--</code><code>-cmd-strace</code>=&lt;<i>cmd</i>&gt;</dt>
-<dd> Command for strace.</dd>
-<dt><code>--</code><code>-verbose</code></dt>
-<dd> Verbose messages.</dd>
-<dt><code>--</code><code>-help</code></dt>
-<dd> Display help screen.</dd>
-<dt><code>--</code>B(-man&gt;</dt>
-<dd> Print manual page.</dd>
-<dt><code>--</code><code>-version</code></dt>
-<dd> Print version identification and exit.</dd></dl>
-<h2>EXAMPLES</h2>
-<p> TeX file <i>test.tex</i> using TeX&#8217;s recorder method: </p>
-<pre>
-    mkjobtexmf --jobname test
+<p>Example, how the new texmf tree (Linux/bash) can be used:</p>
+
+<pre>    TEXMF=!!test.mjt/texmf pdflatex test
 </pre>
-<p> TeX file <i>test.tex</i> using LaTeX: </p>
-<pre>
-    mkjobtexmf --jobname test --cmd-tex latex
+<p>Example for generating a zip archive (Linux/bash):</p>
+
+<pre>    (cd test.mjt &amp;&amp; zip -9r ../test .)
 </pre>
-<p> Format generation: </p>
-<pre>
-    mkjobtexmf --jobname test --texopt -ini --texname pdflatex.ini
-</pre>
-<p> Example, how the new texmf tree (Linux/bash) can be used: </p>
-<pre>
-    TEXMF=!!test.mjt/texmf pdflatex test
-</pre>
-<p> Example for generating a zip archive (Linux/bash): </p>
-<pre>
-    (cd test.mjt &amp;&amp; zip -9r ../test .)
-</pre>
-<p> Example for generating a tar archive: </p>
-<pre>
-    tar cjhvf test.tar.bz2 -C test.mjt .
-</pre>
-<h2>UNSOLVED ISSUES, CAVEATS, TODOS</h2>
-<dl>
-<dt>Experimental software</dt>
-<dd> Options, defaults, how the program works might change in future versions.</dd>
-<dt><i>texmf.cnf</i></dt>
-<dd> Currently the method with <code>strace</code> records this files. TeX&#8217;s recorder does not. Useful are <i>texmf.cnf</i> files for variable settings. Because we have just one TEXMF tree, the path sections should probably rewritten.</dd>
-<dt>Settings in environment variables</dt>
-<dd> They are not stored at all.</dd>
-<dt>Collisions</dt>
-<dd> The program uses one destination directory and at most one TEXMF tree for the result. However, the source files can come from different directories and TEXMF trees. Therefore name collisions are possible. </dd>
-<p> The program follows the strategy not to delete files in the destination directory. That allows to collect files from differnt runs. Thus collisions are resolved in the manner that the first entry that is made in the destination directory wins.</p>
-<dt>Configuration file</dt>
-<dd> It would save the user from retyping the same options again and again.</dd>
-<dt>Uncomplete recording</dt>
-<dd> Bugs in TeX&#8217;s file recording might result in incomplete file recording (e.g. pdfTeX 1.40.3 does not record .pfb and .pk files).</dd>
-<dt>&#8230;</dt>
+<p>Example for generating a tar archive:</p>
+
+<pre>    tar cjhvf test.tar.bz2 -C test.mjt .
+</pre> <h2>UNSOLVED ISSUES, CAVEATS, TODOS</h2>
+<dl> 
+<dt>Experimental software</dt> 
+<dd>Options, defaults, how the program works might change in future versions.</dd> 
+<dt><i>texmf.cnf</i></dt> 
+<dd>Currently the method with <b>strace</b> records this files. TeX's recorder does not. Useful are <i>texmf.cnf</i> files for variable settings. Because we have just one TEXMF tree, the path sections should probably rewritten.</dd> 
+<dt>Settings in environment variables</dt> 
+<dd>They are not stored at all.</dd> 
+<dt>Collisions</dt> 
+<dd>The program uses one destination directory and at most one TEXMF tree for the result. However, the source files can come from different directories and TEXMF trees. Therefore name collisions are possible. <p>The program follows the strategy not to delete files in the destination directory. That allows to collect files from differnt runs. Thus collisions are resolved in the manner that the first entry that is made in the destination directory wins.</p> </dd> 
+<dt>Configuration file</dt> 
+<dd>It would save the user from retyping the same options again and again.</dd> 
+<dt>Uncomplete recording</dt> 
+<dd>Bugs in TeX's file recording might result in incomplete file recording (e.g. pdfTeX 1.40.3 does not record .pfb and .pk files).</dd> 
+<dt>...</dt> 
+
+</dl> <h2>FILES</h2>
+<dl> 
+<dt><i>&lt;jobname&gt;.mjt/</i></dt> 
+<dd>Directory where the resulting texmf tree and symbol links are stored. It can be changed by option &quot;--destdir&quot;.</dd> 
+<dt><i>&lt;jobname&gt;.fls</i></dt> 
+<dd>Name of TeX's recorder file.</dd> 
+<dt><i>&lt;jobname&gt;.strace</i></dt> 
+<dd>Log file where the result of <b>strace</b> is stored.</dd>
+</dl> <h2>AUTHOR</h2>
+<p>Heiko Oberdiek, email: heiko.oberdiek at googlemail.com</p> <h2>COPYRIGHT AND LICENSE</h2>
+<p>Copyright 2007, 2008, 2011 by Heiko Oberdiek.</p>
+<p>This library is free software; you may redistribute it and/or modify it under the same terms as Perl itself (Perl Artistic License/GNU General Public License, version 2).</p> <h2>HISTORY</h2>
+<dl> 
+<dt><b>2007/04/16 v0.1</b></dt> 
+
+</dl> <dl> 
+<dt>* First experimental version.</dt> 
+
+</dl> 
+<dl> 
+<dt><b>2007/05/09 v0.2</b></dt> 
+
+</dl> <dl> 
+<dt>* Typo in option name fixed.</dt> 
+
+</dl> 
+<dl> 
+<dt><b>2007/09/03 v0.3</b></dt> 
+
+</dl> <dl> 
+<dt>* New options: &quot;--copy&quot;, &quot;--flat&quot;, &quot;--destdir&quot;</dt> 
+
+</dl> 
+<dl> 
+<dt><b>2007/09/04 v0.4</b></dt> 
+
+</dl> <dl> 
+<dt>* Bug fix in map_files_texmf.</dt> 
+
+</dl> 
+<dl> 
+<dt><b>2007/09/06 v0.5</b></dt> 
+
+</dl> <dl> 
+<dt>* Support for `configure' added. (Thanks to Norbert Preining for writing a first version of the configure stuff.)</dt> 
+
+</dl> 
+<dl> 
+<dt><b>2008/04/05 v0.6</b></dt> 
+
+</dl> <dl> 
+<dt>* Tiny fix in target `uninstall' in file `Makefile.in'. (Thanks to Karl Berry)</dt> 
+
+</dl> 
+<dl> 
+<dt><b>2008/06/28 v0.7</b></dt> 
+
+</dl> <dl> 
+<dt>* Fix for unknown option `&quot;--cmd-strace&quot;'. (Thanks to Juho Niemelä)</dt> 
+
+</dl> 
+<dl> 
+<dt><b>2011/11/10 v0.8</b></dt> 
+
+</dl> <dl> 
+<dt>* Remove colon from drive specification when making directories.</dt> 
+ 
+<dt>* Option &quot;--(no)texhash&quot; added.</dt> 
+ 
+<dt>* Some support for MiKTeX (thanks Ulrike Fischer).</dt> 
+ 
+<dt>* Various fixes in the generation of the documentation.</dt> 
+ 
+<dt>* Options &quot;--exclude-ext&quot; and &quot;--version&quot; added.</dt> 
+
 </dl>
-<h2>FILES</h2>
-<dl>
-<dt><i>&lt;jobname&gt;.mjt/</i></dt>
-<dd> Directory where the resulting texmf tree and symbol links are stored. It can be changed by option <tt>&quot;--destdir&quot;</tt>.</dd>
-<dt><i>&lt;jobname&gt;.fls</i></dt>
-<dd> Name of TeX&#8217;s recorder file.</dd>
-<dt><i>&lt;jobname&gt;.strace</i></dt>
-<dd> Log file where the result of <code>strace</code> is stored.</dd></dl>
-<h2>AUTHOR</h2>
-<p> Heiko Oberdiek, email: heiko.oberdiek at googlemail.com</p>
-<h2>COPYRIGHT AND LICENSE</h2>
-<p> Copyright 2007, 2008, 2011 by Heiko Oberdiek. </p>
-<p> This library is free software; you may redistribute it and/or modify it under the same terms as Perl itself (Perl Artistic License/GNU General Public License, version 2).</p>
-<h2>HISTORY</h2>
-<dl>
-<dt><code>2007/04/16 v0.1</code></dt>
-<dl>
-<dl>
-<dt>* First experimental version.</dt>
-</dl>
-</dl>
-<dl>
-</dl>
-<dt><code>2007/05/09 v0.2</code></dt>
-<dl>
-<dl>
-<dt>* Typo in option name fixed.</dt>
-</dl>
-</dl>
-<dl>
-</dl>
-<dt><code>2007/09/03 v0.3</code></dt>
-<dl>
-<dl>
-<dt>* New options: &quot;&#8211;copy&quot;, <tt>&quot;--flat&quot;</tt>, <tt>&quot;--destdir&quot;</dt>
-</dl>
-</dl>
-<dl>
-</dl>
-<dt></tt><code>2007/09/04 v0.4</code></dt>
-<dl>
-<dl>
-<dt>* Bug fix in map_files_texmf.</dt>
-</dl>
-</dl>
-<dl>
-</dl>
-<dt><code>2007/09/06 v0.5</code></dt>
-<dl>
-<dl>
-<dt>* Support for `configure&#8217; added. (Thanks to Norbert Preining for writing a first version of the configure stuff.)</dt>
-</dl>
-</dl>
-<dl>
-</dl>
-<dt><code>2008/04/05 v0.6</code></dt>
-<dl>
-<dl>
-<dt>* Tiny fix in target `uninstall&#8217; in file `Makefile.in&#8217;. (Thanks to Karl Berry)</dt>
-</dl>
-</dl>
-<dl>
-</dl>
-<dt><code>2008/06/28 v0.7</code></dt>
-<dl>
-<dl>
-<dt>* Fix for unknown option `&quot;&#8211;cmd-strace&quot;&#8217;. (Thanks to Juho Niemelä)</dt>
-</dl>
-</dl>
-<dl>
-</dl>
-<dt><code>2011/11/10 v0.8</code></dt>
-<dl>
-<dl>
-<dt>* Remove colon from drive specification when making directories.</dt>
-<dt>* Option &quot;&#8211;(no)texhash&quot; added.</dt>
-<dt>* Some support for MiKTeX (thanks Ulrike Fischer).</dt>
-<dt>* Various fixes in the generation of the documentation.</dt>
-<dt>* Options &quot;&#8211;exclude-ext&quot; and <tt>&quot;--version&quot; added.</dt>
-</dl>
-</dl>
-<dl>
-</dl>
-</dl>
-<p> </tt></p>

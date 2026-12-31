@@ -4062,15 +4062,15 @@
 {"id": 295087, "section": "1", "name": "gdaladdo", "url": "/docs/linux/man/1-gdaladdo/", "title": "gdaladdo(1)", "description": "gdaladdo – Builds or rebuilds overview images."}
 {"id": 295088, "section": "1", "name": "gdalbuildvrt", "url": "/docs/linux/man/1-gdalbuildvrt/", "title": "gdalbuildvrt(1)", "description": "gdalbuildvrt – Builds a VRT from a list of datasets."}
 {"id": 295089, "section": "1", "name": "gdalcompare", "url": "/docs/linux/man/1-gdalcompare/", "title": "gdalcompare(1)", "description": "gdalcompare – Compare two images."}
-{"id": 295090, "section": "1", "name": "gdaldem", "url": "/docs/linux/man/1-gdaldem/", "title": "gdaldem(1)", "description": "gdaldem – gdaldem Tools to analyze and visualize DEMs. (since GDAL 1.7.0)"}
-{"id": 295091, "section": "1", "name": "gdalinfo", "url": "/docs/linux/man/1-gdalinfo/", "title": "gdalinfo(1)", "description": "gdalinfo – gdalinfo lists information about a raster dataset"}
-{"id": 295092, "section": "1", "name": "gdallocationinfo", "url": "/docs/linux/man/1-gdallocationinfo/", "title": "gdallocationinfo(1)", "description": "gdallocationinfo – gdallocationinfo raster query tool"}
-{"id": 295093, "section": "1", "name": "gdalmanage", "url": "/docs/linux/man/1-gdalmanage/", "title": "gdalmanage(1)", "description": "gdalmanage – gdalmanage Identify, delete, rename and copy raster data files"}
-{"id": 295094, "section": "1", "name": "gdalmove", "url": "/docs/linux/man/1-gdalmove/", "title": "gdalmove(1)", "description": "gdalmove – gdalmove.py Transform georeferencing of raster file in place"}
-{"id": 295095, "section": "1", "name": "gdalsrsinfo", "url": "/docs/linux/man/1-gdalsrsinfo/", "title": "gdalsrsinfo(1)", "description": "gdalsrsinfo – gdalsrsinfo lists info about a given SRS in number of formats (WKT, PROJ.4, etc.)"}
-{"id": 295096, "section": "1", "name": "gdaltindex", "url": "/docs/linux/man/1-gdaltindex/", "title": "gdaltindex(1)", "description": "gdaltindex – gdaltindex Builds a shapefile as a raster tileindex"}
-{"id": 295097, "section": "1", "name": "gdaltransform", "url": "/docs/linux/man/1-gdaltransform/", "title": "gdaltransform(1)", "description": "gdaltransform – gdaltransform transforms coordinates"}
-{"id": 295098, "section": "1", "name": "gdalwarp", "url": "/docs/linux/man/1-gdalwarp/", "title": "gdalwarp(1)", "description": "gdalwarp – gdalwarp image reprojection and warping utility"}
+{"id": 295090, "section": "1", "name": "gdaldem", "url": "/docs/linux/man/1-gdaldem/", "title": "gdaldem(1)", "description": "gdaldem – Tools to analyze and visualize DEMs."}
+{"id": 295091, "section": "1", "name": "gdalinfo", "url": "/docs/linux/man/1-gdalinfo/", "title": "gdalinfo(1)", "description": "gdalinfo – Lists various information about a GDAL supported raster dataset"}
+{"id": 295092, "section": "1", "name": "gdallocationinfo", "url": "/docs/linux/man/1-gdallocationinfo/", "title": "gdallocationinfo(1)", "description": "gdallocationinfo – Raster query tool."}
+{"id": 295093, "section": "1", "name": "gdalmanage", "url": "/docs/linux/man/1-gdalmanage/", "title": "gdalmanage(1)", "description": "gdalmanage – Identify, delete, rename and copy raster data files."}
+{"id": 295094, "section": "1", "name": "gdalmove", "url": "/docs/linux/man/1-gdalmove/", "title": "gdalmove(1)", "description": "gdalmove – Transform georeferencing of raster file in place."}
+{"id": 295095, "section": "1", "name": "gdalsrsinfo", "url": "/docs/linux/man/1-gdalsrsinfo/", "title": "gdalsrsinfo(1)", "description": "gdalsrsinfo – Lists info about a given SRS in number of formats (WKT, PROJ.4, etc.)"}
+{"id": 295096, "section": "1", "name": "gdaltindex", "url": "/docs/linux/man/1-gdaltindex/", "title": "gdaltindex(1)", "description": "gdaltindex – Builds a shapefile as a raster tileindex."}
+{"id": 295097, "section": "1", "name": "gdaltransform", "url": "/docs/linux/man/1-gdaltransform/", "title": "gdaltransform(1)", "description": "gdaltransform – Transforms coordinates."}
+{"id": 295098, "section": "1", "name": "gdalwarp", "url": "/docs/linux/man/1-gdalwarp/", "title": "gdalwarp(1)", "description": "gdalwarp – Image reprojection and warping utility."}
 {"id": 295099, "section": "1", "name": "gdb-add-index", "url": "/docs/linux/man/1-gdb-add-index/", "title": "gdb-add-index(1)", "description": "gdb-add-index – Add index files to speed up GDB"}
 {"id": 295100, "section": "1", "name": "gdb", "url": "/docs/linux/man/1-gdb/", "title": "gdb(1)", "description": "gdb – The GNU Debugger"}
 {"id": 295101, "section": "1", "name": "gdbm_dump", "url": "/docs/linux/man/1-gdbm_dump/", "title": "gdbm_dump(1)", "description": "gdbm_dump – dump a GDBM database to a file"}
@@ -4245,7 +4245,7 @@
 {"id": 295270, "section": "1", "name": "ghex", "url": "/docs/linux/man/1-ghex/", "title": "ghex(1)", "description": "ghex – A GNOME Hex Editor"}
 {"id": 295271, "section": "1", "name": "ghostscript", "url": "/docs/linux/man/1-ghostscript/", "title": "ghostscript(1)", "description": "gs – Ghostscript (PostScript and PDF language interpreter and previewer)"}
 {"id": 295272, "section": "1", "name": "ghwdump", "url": "/docs/linux/man/1-ghwdump/", "title": "ghwdump(1)", "description": "ghwdump – Dumps info contained in GHW files"}
-{"id": 295273, "section": "1", "name": "gidd_alloc", "url": "/docs/linux/man/1-gidd_alloc/", "title": "gidd_alloc(1)", "description": "gidd_alloc find a GID within the specified range which is not used by any process"}
+{"id": 295273, "section": "1", "name": "gidd_alloc", "url": "/docs/linux/man/1-gidd_alloc/", "title": "gidd_alloc(1)", "description": "gidd_alloc – HTCondor Manual"}
 {"id": 295274, "section": "1", "name": "gif2h5", "url": "/docs/linux/man/1-gif2h5/", "title": "gif2h5(1)", "description": "gif2h5 – Converts a GIF file to an HDF5 file."}
 {"id": 295275, "section": "1", "name": "gif2png", "url": "/docs/linux/man/1-gif2png/", "title": "gif2png(1)", "description": "gif2png – convert GIFs to PNGs"}
 {"id": 295276, "section": "1", "name": "gif2tiff", "url": "/docs/linux/man/1-gif2tiff/", "title": "gif2tiff(1)", "description": "gif2tiff – create a TIFF file from a GIF87 format image file"}
@@ -4388,7 +4388,7 @@
 {"id": 295413, "section": "1", "name": "git-init", "url": "/docs/linux/man/1-git-init/", "title": "git-init(1)", "description": "git-init – Create an empty Git repository or reinitialize an existing one"}
 {"id": 295414, "section": "1", "name": "git-instaweb", "url": "/docs/linux/man/1-git-instaweb/", "title": "git-instaweb(1)", "description": "git-instaweb – Instantly browse your working repository in gitweb"}
 {"id": 295415, "section": "1", "name": "git-interpret-trailers", "url": "/docs/linux/man/1-git-interpret-trailers/", "title": "git-interpret-trailers(1)", "description": "git-interpret-trailers – Add or parse structured information in commit messages"}
-{"id": 295416, "section": "1", "name": "git-latexdiff", "url": "/docs/linux/man/1-git-latexdiff/", "title": "git-latexdiff(1)", "description": ""}
+{"id": 295416, "section": "1", "name": "git-latexdiff", "url": "/docs/linux/man/1-git-latexdiff/", "title": "git-latexdiff(1)", "description": "git-latexdiff – Call latexdiff on two Git revisions of a file"}
 {"id": 295417, "section": "1", "name": "git-line-summary", "url": "/docs/linux/man/1-git-line-summary/", "title": "git-line-summary(1)", "description": "git-line-summary – Show repository summary by line"}
 {"id": 295418, "section": "1", "name": "git-local-commits", "url": "/docs/linux/man/1-git-local-commits/", "title": "git-local-commits(1)", "description": "git-local-commits – List local commits"}
 {"id": 295419, "section": "1", "name": "git-lock", "url": "/docs/linux/man/1-git-lock/", "title": "git-lock(1)", "description": "git-lock – Lock a file excluded from version control"}
@@ -5900,7 +5900,7 @@
 {"id": 296943, "section": "1", "name": "isdnrate", "url": "/docs/linux/man/1-isdnrate/", "title": "isdnrate(1)", "description": "isdnrate – Print telephone rates and various info from rate-files(5)."}
 {"id": 296944, "section": "1", "name": "isdnrep", "url": "/docs/linux/man/1-isdnrep/", "title": "isdnrep(1)", "description": "isdnrep – report ISDN activity"}
 {"id": 296945, "section": "1", "name": "isic", "url": "/docs/linux/man/1-isic/", "title": "isic(1)", "description": "ISIC – IP Stack Integrity Checker"}
-{"id": 296946, "section": "1", "name": "isnum", "url": "/docs/linux/man/1-isnum/", "title": "isnum(1)", "description": ""}
+{"id": 296946, "section": "1", "name": "isnum", "url": "/docs/linux/man/1-isnum/", "title": "isnum(1)", "description": "isnum – Return code telling whether the input string is numerical"}
 {"id": 296947, "section": "1", "name": "iso-info", "url": "/docs/linux/man/1-iso-info/", "title": "iso-info(1)", "description": "iso-info – shows Information about an ISO 9660 image"}
 {"id": 296948, "section": "1", "name": "iso-read", "url": "/docs/linux/man/1-iso-read/", "title": "iso-read(1)", "description": "iso-read – reads portions of an ISO 9660 image"}
 {"id": 296949, "section": "1", "name": "isodebug", "url": "/docs/linux/man/1-isodebug/", "title": "isodebug(1)", "description": "isodebug – print genisoimage debug info from ISO-9660 image"}
@@ -6417,7 +6417,7 @@
 {"id": 297462, "section": "1", "name": "latex-git-log", "url": "/docs/linux/man/1-latex-git-log/", "title": "latex-git-log(1)", "description": "latex-git-log – Generates the version history of a git project as LaTeX source code."}
 {"id": 297463, "section": "1", "name": "latex", "url": "/docs/linux/man/1-latex/", "title": "latex(1)", "description": "latex, pdflatex, xelatex, lualatex, dvilualatex, cslatex, pdfcslatex, platex, uplatex, lamed – structured text formatting and typesetting"}
 {"id": 297464, "section": "1", "name": "latex2html", "url": "/docs/linux/man/1-latex2html/", "title": "latex2html(1)", "description": "latex2html – translate LaTeX files to HTML (HyperText Markup Language)"}
-{"id": 297465, "section": "1", "name": "latex2man", "url": "/docs/linux/man/1-latex2man/", "title": "latex2man(1)", "description": "Latex2man is a tool to translate UNIX manual pages written with LaTeXinto a format understood by the UNIX"}
+{"id": 297465, "section": "1", "name": "latex2man", "url": "/docs/linux/man/1-latex2man/", "title": "latex2man(1)", "description": "Latex2man is a tool to translate UNIX manual pages written with LaTeXinto a format understood by the UNIX man(1)-command. Alternatively HTML, TexInfo, or LaTeX code can be produced too. Output of parts of the text..."}
 {"id": 297466, "section": "1", "name": "latex2png", "url": "/docs/linux/man/1-latex2png/", "title": "latex2png(1)", "description": "latex2png – manual page for latex2png 1.1"}
 {"id": 297467, "section": "1", "name": "latex2rtf", "url": "/docs/linux/man/1-latex2rtf/", "title": "latex2rtf(1)", "description": "latex2rtf – Convert a LaTeX file to an RTF file"}
 {"id": 297468, "section": "1", "name": "latexdiff-cvs", "url": "/docs/linux/man/1-latexdiff-cvs/", "title": "latexdiff-cvs(1)", "description": "latexdiff-vc – wrapper script that calls latexdiff for different versions of a file under version management (CVS, RCS or SVN)"}
@@ -7049,7 +7049,7 @@
 {"id": 298097, "section": "1", "name": "matho-sumsq", "url": "/docs/linux/man/1-matho-sumsq/", "title": "matho-sumsq(1)", "description": "matho-sumsq – Find the minimum sum of the squares for integers"}
 {"id": 298098, "section": "1", "name": "mathomatic", "url": "/docs/linux/man/1-mathomatic/", "title": "mathomatic(1)", "description": "mathomatic – a computer algebra system rmath – a computer algebra system with functions"}
 {"id": 298099, "section": "1", "name": "mathspic", "url": "/docs/linux/man/1-mathspic/", "title": "mathspic(1)", "description": "mathsPIC"}
-{"id": 298100, "section": "1", "name": "mattrib", "url": "/docs/linux/man/1-mattrib/", "title": "mattrib(1)", "description": "mattrib – change MSDOS file attribute flags"}
+{"id": 298100, "section": "1", "name": "mattrib", "url": "/docs/linux/man/1-mattrib/", "title": "mattrib(1)", "description": "mattrib – change MSDOS file attribute tags"}
 {"id": 298101, "section": "1", "name": "mausezahn", "url": "/docs/linux/man/1-mausezahn/", "title": "mausezahn(1)", "description": "mausezahn – a fast versatile packet generator"}
 {"id": 298102, "section": "1", "name": "mautil", "url": "/docs/linux/man/1-mautil/", "title": "mautil(1)", "description": "mautil – Mono.Addins Setup Utility"}
 {"id": 298103, "section": "1", "name": "mawk", "url": "/docs/linux/man/1-mawk/", "title": "mawk(1)", "description": "mawk – pattern scanning and text processing language"}
@@ -7076,12 +7076,12 @@
 {"id": 298124, "section": "1", "name": "mckey", "url": "/docs/linux/man/1-mckey/", "title": "mckey(1)", "description": ""}
 {"id": 298125, "section": "1", "name": "mclasserase", "url": "/docs/linux/man/1-mclasserase/", "title": "mclasserase(1)", "description": "mclasserase – erase memory cards"}
 {"id": 298126, "section": "1", "name": "mcomp", "url": "/docs/linux/man/1-mcomp/", "title": "mcomp(1)", "description": "mcomp – Compares two files using mtools"}
-{"id": 298127, "section": "1", "name": "mconfig", "url": "/docs/linux/man/1-mconfig/", "title": "mconfig(1)", "description": "mconfig, – Utility for modifying .NET configuration files"}
+{"id": 298127, "section": "1", "name": "mconfig", "url": "/docs/linux/man/1-mconfig/", "title": "mconfig(1)", "description": "mconfig – Utility for modifying .NET configuration files"}
 {"id": 298128, "section": "1", "name": "mcookie", "url": "/docs/linux/man/1-mcookie/", "title": "mcookie(1)", "description": "mcookie – generate magic cookies for xauth"}
 {"id": 298129, "section": "1", "name": "mcopy", "url": "/docs/linux/man/1-mcopy/", "title": "mcopy(1)", "description": "mcopy – copy MSDOS files to/from Unix"}
 {"id": 298130, "section": "1", "name": "mcpp", "url": "/docs/linux/man/1-mcpp/", "title": "mcpp(1)", "description": "mcpp – Matsui CPP, an alternative C preprocessor"}
 {"id": 298131, "section": "1", "name": "mcrypt", "url": "/docs/linux/man/1-mcrypt/", "title": "mcrypt(1)", "description": "mcrypt, mdecrypt – encrypt or decrypt files"}
-{"id": 298132, "section": "1", "name": "mcs", "url": "/docs/linux/man/1-mcs/", "title": "mcs(1)", "description": "mcs – Mono C# Compiler"}
+{"id": 298132, "section": "1", "name": "mcs", "url": "/docs/linux/man/1-mcs/", "title": "mcs(1)", "description": "mcs – Turbo C# Compiler"}
 {"id": 298133, "section": "1", "name": "mcu8051ide", "url": "/docs/linux/man/1-mcu8051ide/", "title": "mcu8051ide(1)", "description": "MCU 8051 IDE – Itegrated development enviroment for MCS-51 based microcontrollers"}
 {"id": 298134, "section": "1", "name": "mcview", "url": "/docs/linux/man/1-mcview/", "title": "mcview(1)", "description": "mcview – Internal file viewer of GNU Midnight Commander."}
 {"id": 298135, "section": "1", "name": "md2html", "url": "/docs/linux/man/1-md2html/", "title": "md2html(1)", "description": "md2html – Convert markdown to HTML"}
@@ -7194,7 +7194,7 @@
 {"id": 298242, "section": "1", "name": "mex", "url": "/docs/linux/man/1-mex/", "title": "mex(1)", "description": "pdftex – PDF output from TeX"}
 {"id": 298243, "section": "1", "name": "mf-nowin", "url": "/docs/linux/man/1-mf-nowin/", "title": "mf-nowin(1)", "description": "mf, inimf, mf-nowin – Metafont, a language for font and logo design"}
 {"id": 298244, "section": "1", "name": "mf", "url": "/docs/linux/man/1-mf/", "title": "mf(1)", "description": "mf, inimf, mf-nowin – Metafont, a language for font and logo design"}
-{"id": 298245, "section": "1", "name": "mflua", "url": "/docs/linux/man/1-mflua/", "title": "mflua(1)", "description": "mflua, mflua-nowin, mfluajit, mfluajit-nowin – implementation of META-FONT with Lua embedded for better extraction of information from METAFONT."}
+{"id": 298245, "section": "1", "name": "mflua", "url": "/docs/linux/man/1-mflua/", "title": "mflua(1)", "description": "MFLua – manual page for MFLua 2.71828182-1.0.1-alpha (TeX Live 2026)"}
 {"id": 298246, "section": "1", "name": "mformat", "url": "/docs/linux/man/1-mformat/", "title": "mformat(1)", "description": "mformat – add an MSDOS filesystem to a low-level formatted floppy disk"}
 {"id": 298247, "section": "1", "name": "mft", "url": "/docs/linux/man/1-mft/", "title": "mft(1)", "description": "mft – translate Metafont or MetaPost code to TeX code for prettyprinting"}
 {"id": 298248, "section": "1", "name": "mftext", "url": "/docs/linux/man/1-mftext/", "title": "mftext(1)", "description": "mftext – Dump a MIDI file as text"}
@@ -7289,7 +7289,7 @@
 {"id": 298337, "section": "1", "name": "mkimage", "url": "/docs/linux/man/1-mkimage/", "title": "mkimage(1)", "description": "mkimage – Generate image for U-Boot"}
 {"id": 298338, "section": "1", "name": "mkindex", "url": "/docs/linux/man/1-mkindex/", "title": "mkindex(1)", "description": "mkindex – script to process LaTeX index and glossary files"}
 {"id": 298339, "section": "1", "name": "mkisofs", "url": "/docs/linux/man/1-mkisofs/", "title": "mkisofs(1)", "description": "genisoimage – create ISO9660/Joliet/HFS filesystem with optional Rock Ridge attributes"}
-{"id": 298340, "section": "1", "name": "mkjobtexmf", "url": "/docs/linux/man/1-mkjobtexmf/", "title": "mkjobtexmf(1)", "description": "mkjobtexmf — Generate a texmf tree for a particular job"}
+{"id": 298340, "section": "1", "name": "mkjobtexmf", "url": "/docs/linux/man/1-mkjobtexmf/", "title": "mkjobtexmf(1)", "description": "mkjobtexmf – Generate a texmf tree for a particular job"}
 {"id": 298341, "section": "1", "name": "mkmanifest", "url": "/docs/linux/man/1-mkmanifest/", "title": "mkmanifest(1)", "description": "mkmanifest – makes list of file names and their DOS 8+3 equivalent"}
 {"id": 298342, "section": "1", "name": "mkmapfile", "url": "/docs/linux/man/1-mkmapfile/", "title": "mkmapfile(1)", "description": ""}
 {"id": 298343, "section": "1", "name": "mkmupfnt", "url": "/docs/linux/man/1-mkmupfnt/", "title": "mkmupfnt(1)", "description": "mkmupfnt – create fontfile for overriding Mup fonts"}

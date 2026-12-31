@@ -8,78 +8,61 @@ url: "/docs/linux/man/1-luaotfload-tool/"
 description: "luaotfload-tool – generate and query the Luaotfload font names database"
 ---
 
-<p> luaotfload-tool &#8211; generate and query the Luaotfload font names database </p>
-<h2>SYNOPSIS</h2>
-<p> <code>luaotfload-tool</code> [ -bcDfFiIlLnpqRSuvVhw ]</p>
-<dl>
-<dt><code>luaotfload-tool</code> --update [ --force ] [ --quiet ] [ --verbose ]</dt>
-<dd> [ --prefer-texmf ] [ --dry-run ] [ --formats=[+|-]EXTENSIONS ] [ --no-compress ] [ --no-strip ] [ --local ] [ --max-fonts=N ]</dd>
-<dt><code>luaotfload-tool</code> --find=FONTNAME [ --fuzzy ] [ --info ] [ --inspect ]</dt>
-<dd> [ --no-reload ] </dd>
-<p> <code>luaotfload-tool</code> --flush-lookups </p>
-<p> <code>luaotfload-tool</code> --cache=DIRECTIVE </p>
-<p> <code>luaotfload-tool</code> --list=CRITERION[:VALUE] [ --fields=F1,F2,&#8230;,Fn ] </p>
-<p> <code>luaotfload-tool</code> --bisect=DIRECTIVE </p>
-<p> <code>luaotfload-tool</code> --help </p>
-<p> <code>luaotfload-tool</code> --version </p>
-<p> <code>luaotfload-tool</code> --show-blacklist </p>
-<p> <code>luaotfload-tool</code> --diagnose=CHECK </p>
-<p> <code>luaotfload-tool</code> --conf=FILE --dumpconf</dl>
-<h2>DESCRIPTION</h2>
-<p> luaotfload-tool accesses the font names database that is required by the <i>Luaotfload</i> package. There are two general modes: <code>update</code> and <code>query</code>.</p>
-<dl>
-<dt>&bull;</dt>
-<dd> <code>update</code>: update the database or rebuild it entirely;</dd>
-<dt>&bull;</dt>
-<dd> <code>query</code>: resolve a font name or display close matches.</dd></dl>
-<h2>OPTIONS</h2>
-<h3>update mode</h3>
-<dl>
-<dt><code>--update</code>,<code> -u</code></dt>
-<dd> Update the database; indexes new fonts.</dd>
-<dt><code>--force</code>,<code> -f</code></dt>
-<dd> Force rebuilding of the database; re-indexes all fonts.</dd>
-<dt><code>--local</code>,<code> -L</code></dt>
-<dd> Include font files in <code>$PWD</code>. This option will cause large parts of the database to be rebuilt. Thus it is quite inefficient. Additionally, if local font files are found, the database is prevented from being saved to disk, so the local fonts need to be parsed with every invocation of <code>luaotfload-tool</code>.</dd>
-<dt><code>--no-reload</code>,<code> -n</code></dt>
-<dd> Suppress auto-updates to the database (e.g. when <code>--find</code> is passed an unknown name).</dd>
-<dt><code>--no-compress</code>,<code> -c</code></dt>
-<dd> Do not filter the plain text version of the font index through gzip. Useful for debugging if your editor is built without zlib.</dd>
-<dt><code>--prefer-texmf</code>,<code> -p</code></dt>
-<dd> Organize the file name database in a way so that it prefer fonts in the <i>TEXMF</i> tree over system fonts if they are installed in both.</dd>
-<dt><code>--formats=</code><i>EXTENSIONS</i></dt>
-<dd> Extensions of the font files to index. Where <i>EXTENSIONS</i> is a comma-separated list of supported file extensions (otf, ttf, ttc). If the list is prefixed with a <code>+</code> sign, the given list is added to the currently active one; <code>--</code> subtracts. Default: <i>otf,ttf,ttc</i>. Examples:</dd>
-<dt>1.</dt>
-<dd> <code>--formats=-ttc,ttf</code> would skip TrueType fonts and font collections;</dd>
-<dt>2.</dt>
-<dd> <code>--formats=otf</code> would scan only OpenType files;</dd>
-<dt>3.</dt>
-<dd> <code>--formats=+afm</code> includes binary Postscript files accompanied by an AFM file.</dd></dl>
-<h3>query mode</h3>
-<dl>
-<dt><code>--find=</code><i>NAME</i></dt>
-<dd> Resolve a font name; this looks up &lt;name&gt; in the database and prints the file name it is mapped to. <code>--find</code> also understands request syntax, i.e. <code>--find=file:foo.otf</code> checks whether <code>foo.otf</code> is indexed.</dd>
-<dt><code>--fuzzy</code>,<code> -F</code></dt>
-<dd> Show approximate matches to the file name if the lookup was unsuccessful (requires <code>--find</code>).</dd>
-<dt><code>--info</code>,<code> -i</code></dt>
-<dd> Display basic information to a resolved font file (requires <code>--find</code>).</dd>
-<dt><code>--inspect</code>,<code> -I</code></dt>
-<dd> Display detailed information by loading the font and analyzing the font table; very slow! For the meaning of the returned fields see the LuaTeX documentation. (requires <code>--find</code>).</dd>
-<dt><code>--list=</code><i>CRITERION</i></dt>
-<dd> Show entries, where <i>CRITERION</i> is one of the following:</dd>
-<dt>1.</dt>
-<dd> the character <code>*</code>, selecting all entries;</dd>
-<dt>2.</dt>
-<dd> a field of a database entry, for instance <i>version</i> or <i>format*</i>, according to which the output will be sorted. Information in an unstripped database (see the option <code>--no-strip</code> above) is nested: Subfields of a record can be addressed using the <code>-&gt;</code> separator, e. g. <code>file-&gt;location</code>, <code>style-&gt;units_per_em</code>, or <code>names-&gt;sanitized-&gt;english-&gt;prefmodifiers</code>. NB: shell syntax requires that arguments containing <code>-&gt;</code> be properly quoted!</dd>
-<dt>3.</dt>
-<dd> an expression of the form <code>field:value</code> to limit the output to entries whose <code>field</code> matches <code>value</code>. The <code>value</code> can contain <code>*</code> to match an arbitrary number of characters. </dd>
-<p> For example, in order to output file names and corresponding versions, sorted by the font format: </p>
-<pre>
-./luaotfload-tool.lua --list=&quot;format&quot; --fields=&quot;file-&gt;base,version&quot;
+<p>luaotfload-tool – generate and query the Luaotfload font names database</p> <h2>SYNOPSIS</h2>
+<p>luaotfload-tool [ -bcDfFiIlLnpqRSuvVhw ]</p><dl> 
+<dt><b><b>luaotfload-tool</b> --update [ --force ] [ --quiet ] [ --verbose ]</b></dt> 
+<dd>[ --prefer-texmf ] [ --dry-run ] [ --formats=[+|-]EXTENSIONS ] [ --no-compress ] [ --no-strip ] [ --local ] [ --max-fonts=N ]</dd> 
+<dt><b><b>luaotfload-tool</b> --find=FONTNAME [ --fuzzy ] [ --info ] [ --inspect ]</b></dt> 
+<dd>[ --no-reload ]</dd>
+</dl><p>luaotfload-tool --flush-lookups</p><p>luaotfload-tool --cache=DIRECTIVE</p><p>luaotfload-tool --list=CRITERION[:VALUE] [ --fields=F1,F2,...,Fn ]</p><p>luaotfload-tool --bisect=DIRECTIVE</p><p>luaotfload-tool --help</p><p>luaotfload-tool --version</p><p>luaotfload-tool --show-blacklist</p><p>luaotfload-tool --diagnose=CHECK</p><p>luaotfload-tool --conf=FILE --dumpconf</p><h2>DESCRIPTION</h2>
+<p>luaotfload-tool accesses the font names database that is required by the <i>Luaotfload</i> package. There are two general modes: <b>update</b> and <b>query</b>.</p> <ul> <li><b>update</b>: update the database or rebuild it entirely;</li> <li><b>query</b>: resolve a font name or display close matches.</li>
+</ul><h2>OPTIONS</h2> <h3>update mode</h3> <dl> 
+<dt><b>--update<b>,</b><b> -u</b></b></dt> 
+<dd>Update the database; indexes new fonts.</dd> 
+<dt><b>--force<b>,</b><b> -f</b></b></dt> 
+<dd>Force rebuilding of the database; re-indexes all fonts.</dd> 
+<dt><b>--local<b>,</b><b> -L</b></b></dt> 
+<dd>Include font files in <b>$PWD</b>. This option will cause large parts of the database to be rebuilt. Thus it is quite inefficient. Additionally, if local font files are found, the database is prevented from being saved to disk, so the local fonts need to be parsed with every invocation of <b>luaotfload-tool</b>.</dd> 
+<dt><b>--no-reload<b>,</b><b> -n</b></b></dt> 
+<dd>Suppress auto-updates to the database (e.g. when <b>--find</b> is passed an unknown name).</dd> 
+<dt><b>--no-compress<b>,</b><b> -c</b></b></dt> 
+<dd>Do not filter the plain text version of the font index through gzip. Useful for debugging if your editor is built without zlib.</dd> 
+<dt><b>--prefer-texmf<b>,</b><b> -p</b></b></dt> 
+<dd>Organize the file name database in a way so that it prefer fonts in the <i>TEXMF</i> tree over system fonts if they are installed in both.</dd> 
+<dt><b>--formats<b>=</b></b><i><b>EXTENSIONS</b></i></dt> 
+<dd>Extensions of the font files to index. Where <i>EXTENSIONS</i> is a comma-separated list of supported file extensions (otf, ttf, ttc). If the list is prefixed with a <b>+</b> sign, the given list is added to the currently active one; <b>-</b> subtracts. Default: <i>otf,ttf,ttc</i>. Examples:</dd>
+</dl> <dl> 
+<dt>1.</dt> 
+<dd><b>--formats=-ttc,ttf</b> would skip TrueType fonts and font collections;</dd> 
+<dt>2.</dt> 
+<dd><b>--formats=otf</b> would scan only OpenType files;</dd> 
+<dt>3.</dt> 
+<dd><b>--formats=+afm</b> includes binary Postscript files accompanied by an AFM file.</dd>
+</dl>
+<h3>query mode</h3> <dl> 
+<dt><b>--find<b>=</b></b><i><b>NAME</b></i></dt> 
+<dd>Resolve a font name; this looks up &lt;name&gt; in the database and prints the file name it is mapped to. <b>--find</b> also understands request syntax, i.e. <b>--find=file:foo.otf</b> checks whether <b>foo.otf</b> is indexed.</dd> 
+<dt><b>--fuzzy<b>,</b><b> -F</b></b></dt> 
+<dd>Show approximate matches to the file name if the lookup was unsuccessful (requires <b>--find</b>).</dd> 
+<dt><b>--info<b>,</b><b> -i</b></b></dt> 
+<dd>Display basic information to a resolved font file (requires <b>--find</b>).</dd> 
+<dt><b>--inspect<b>,</b><b> -I</b></b></dt> 
+<dd>Display detailed information by loading the font and analyzing the font table; very slow! For the meaning of the returned fields see the LuaTeX documentation. (requires <b>--find</b>).</dd> 
+<dt><b>--list<b>=</b></b><i><b>CRITERION</b></i></dt> 
+<dd>Show entries, where <i>CRITERION</i> is one of the following:</dd>
+</dl> <dl> 
+<dt>1.</dt> 
+<dd>the character <b>*</b>, selecting all entries;</dd> 
+<dt>2.</dt> 
+<dd>a field of a database entry, for instance <i>version</i> or <i>format*</i>, according to which the output will be sorted. Information in an unstripped database (see the option <b>--no-strip</b> above) is nested: Subfields of a record can be addressed using the <b>-&gt;</b> separator, e. g. <b>file-&gt;location</b>, <b>style-&gt;units_per_em</b>, or <b>names-&gt;sanitized-&gt;english-&gt;prefmodifiers</b>. NB: shell syntax requires that arguments containing <b>-&gt;</b> be properly quoted!</dd> 
+<dt>3.</dt> 
+<dd>an expression of the form <b>field:value</b> to limit the output to entries whose <b>field</b> matches <b>value</b>. The <b>value</b> can contain <b>*</b> to match an arbitrary number of characters.</dd>
+</dl>
+<p>For example, in order to output file names and corresponding versions, sorted by the font format:</p> 
+<pre>./luaotfload-tool.lua --list=&quot;format&quot; --fields=&quot;file-&gt;base,version&quot;
 </pre>
-<p> This prints: </p>
-<pre>
-otf latinmodern-math.otf  Version 1.958
+<p>This prints:</p> 
+<pre>otf latinmodern-math.otf  Version 1.958
 otf lmromancaps10-oblique.otf 2.004
 otf lmmono8-regular.otf 2.004
 otf lmmonoproplt10-bold.otf 2.004
@@ -89,102 +72,96 @@ otf lmroman12-italic.otf  2.004
 otf lmsansdemicond10-oblique.otf  2.004
 ...
 </pre>
-<dt><code>--fields=</code><i>FIELDS</i></dt>
-<dd> Comma-separated list of fields that should be printed. Information in an unstripped database (see the option <code>--no-strip</code> above) is nested: Subfields of a record can be addressed using the <code>-&gt;</code> separator, e. g. <code>file-&gt;location</code>, <code>style-&gt;units_per_em</code>, or <code>names-&gt;sanitized-&gt;english-&gt;subfamily</code>. The default is plainname,version*. (Only meaningful with <code>--list</code>.)</dd></dl>
-<h3>font and lookup caches</h3>
-<dl>
-<dt><code>--flush-lookups</code></dt>
-<dd> Clear font name lookup cache (experimental).</dd>
-<dt><code>--cache=</code><i>DIRECTIVE</i></dt>
-<dd> Cache control, where <i>DIRECTIVE</i> is one of the following:</dd>
-<dt>1.</dt>
-<dd> <code>purge</code> -&gt; delete Lua files from cache;</dd>
-<dt>2.</dt>
-<dd> <code>erase</code> -&gt; delete Lua and Luc files from cache;</dd>
-<dt>3.</dt>
-<dd> <code>show</code> -&gt; print stats.</dd></dl>
-<h3>debugging methods</h3>
-<dl>
-<dt><code>--show-blacklist</code>,<code> -b</code></dt>
-<dd> Show blacklisted files (not directories).</dd>
-<dt><code>--dry-run</code>,<code> -D</code></dt>
-<dd> Don't load fonts when updating the database; scan directories only. (For debugging file system related issues.)</dd>
-<dt><code>--no-strip</code></dt>
-<dd> Do not strip redundant information after building the database. Warning: this will inflate the index to about two to three times the normal size.</dd>
-<dt><code>--max-fonts=</code><i>N</i></dt>
-<dd> Process at most <i>N</i> font files, including fonts already indexed in the count.</dd>
-<dt><code>--bisect=</code><i>DIRECTIVE</i></dt>
-<dd> Bisection of the font database. This mode is intended as assistance in debugging the Luatex engine, especially when tracking memleaks or buggy fonts. </dd>
-<p> <i>DIRECTIVE</i> can be one of the following:</p>
-<dt>1.</dt>
-<dd> <code>run</code> -&gt; Make <code>luaotfload-tool</code> respect the bisection progress when running. Combined with <code>--update</code> and possibly <code>--force</code> this will only process the files from the start up until the pivot and ignore the rest.</dd>
-<dt>2.</dt>
-<dd> <code>start</code> -&gt; Start bisection: create a bisection state file and initialize the low, high, and pivot indices.</dd>
-<dt>3.</dt>
-<dd> <code>stop</code> -&gt; Terminate the current bisection session by deleting the state file.</dd>
-<dt>4.</dt>
-<dd> <code>good</code> | <code>bad</code> -&gt; Mark the section processed last as "good" or "bad", respectively. The next bisection step will continue with the bad section.</dd>
-<dt>5.</dt>
-<dd> <code>status</code> -&gt; Print status information about the current bisection session. Hint: Use with higher verbosity settings for more output. </dd>
-<p> A bisection session is initiated by issuing the <code>start</code> directive. This sets the pivot to the middle of the list of available font files. Now run <i>luaotfload-tool</i> with the <code>--update</code> flag set as well as <code>--bisect=run</code>: only the fonts up to the pivot will be considered. If that task exhibited the issue you are tracking, then tell Luaotfload using <code>--bisect=bad</code>. The next step of <code>--bisect=run</code> will continue bisection with the part of the files below the pivot. Likewise, issue <code>--bisect=good</code> in order to continue with the fonts above the pivot, assuming the tested part of the list did not trigger the bug. </p>
-<p> Once the culprit font is tracked down, <code>good</code> or <code>bad</code> will have no effect anymore. <code>run</code> will always end up processing the single font file that was left. Use <code>--bisect=stop</code> to clear the bisection state.</dl>
-<h3>miscellaneous</h3>
-<dl>
-<dt><code>--verbose=</code><i>N</i>,<code>&nbsp;-v</code></dt>
-<dd> Set verbosity level to <i>n</i> or the number of repetitions of <code>-v</code>.</dd>
-<dt><code>--quiet</code></dt>
-<dd> No verbose output (log level set to zero).</dd>
-<dt><code>--log=</code><i>CHANNEL</i></dt>
-<dd> Redirect log output (for database troubleshooting), where <i>CHANNEL</i> can be</dd>
-<dt>1.</dt>
-<dd> <code>stdout</code> -&gt; all output will be dumped to the terminal (default); or</dd>
-<dt>2.</dt>
-<dd> <code>file</code> -&gt; write to a file to the temporary directory (the name will be chosen automatically.</dd>
-<dt><code>--version</code>,<code> -V</code></dt>
-<dd> Show version numbers of components as well as some basic information and exit.</dd>
-<dt><code>--help</code>,<code> -h</code></dt>
-<dd> Show help message and exit.</dd>
-<dt><code>--diagnose=</code><i>CHECK</i></dt>
-<dd> Run the diagnostic procedure <i>CHECK</i>. Available procedures are:</dd>
-<dt>1.</dt>
-<dd> <code>files</code> -&gt; check <i>Luaotfload</i> files for modifications;</dd>
-<dt>2.</dt>
-<dd> <code>permissions</code> -&gt; check permissions of cache directories and files;</dd>
-<dt>3.</dt>
-<dt><code>environment</code> -&gt; print relevant</dt>
-<dd> environment and kpse variables;</dd>
-<dt>4.</dt>
-<dd> <code>repository</code> -&gt; check the git repository for new releases,</dd>
-<dt>5.</dt>
-<dd> <code>index</code> -&gt; check database, display information about it. </dd>
-<p> Procedures can be chained by concatenating with commas, e.g. <code>--diagnose=files,permissions</code>. Specify <code>thorough</code> to run all checks.</p>
-<dt><code>--conf=</code><i>FILE</i></dt>
-<dd> Read the configuration from <i>FILE</i>. See <code>luaotfload.conf</code>(%) for documentation concerning the format and available options.</dd>
-<dt><code>--dumpconf</code></dt>
-<dd> Print the currently active configuration; the output can be saved to a file and used for bootstrapping a custom configuration files.</dd>
-<dt><code>--aliases</code></dt>
-<dd> Dump the font name database as a kpathsea aliases file. This option is experimental and might go away.</dd></dl>
-<h2>FILES</h2>
-<p> The font name database is usually located in the directory <code>texmf-var/luatex-cache/generic/names/</code> (<code>$TEXMFCACHE</code> as set in <code>texmf.cnf</code>) of your <i>TeX Live</i> distribution as a zlib-compressed file <code>luaotfload-names.lua.gz</code>. The experimental lookup cache will be created as <code>luaotfload-lookup-cache.lua</code> in the same directory. These Lua tables are not used directly by Luaotfload, though. Instead, they are compiled to Lua bytecode which is written to corresponding files with the extension <code>.luc</code> in the same directory. When modifying the files by hand keep in mind that only if the bytecode files are missing will Luaotfload use the plain version instead. Both kinds of files are safe to delete, at the cost of regenerating them with the next run of <i>LuaTeX</i>.</p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/5-luaotfload-conf/">luaotfload.conf</a></code>(5), <code><a href="/docs/linux/man/1-luatex/">luatex</a></code>(1), <code><a href="/docs/linux/man/1-lua/">lua</a></code>(1)</p>
-<dl>
-<dt>&bull;</dt>
-<dd> <code>texdoc luaotfload</code> to display the manual for the <i>Luaotfload</i> package</dd>
-<dt>&bull;</dt>
-<dd> Luaotfload development <i><a rel="nofollow" href="https://github.com/latex3/luaotfload">https://github.com/latex3/luaotfload</a></i></dd>
-<dt>&bull;</dt>
-<dd> LuaLaTeX mailing list <i><a rel="nofollow" href="http://tug.org/pipermail/lualatex-dev/">http://tug.org/pipermail/lualatex-dev/</a></i></dd>
-<dt>&bull;</dt>
-<dd> LuaTeX <i><a rel="nofollow" href="http://luatex.org/">http://luatex.org/</a></i></dd>
-<dt>&bull;</dt>
-<dd> ConTeXt <i><a rel="nofollow" href="http://wiki.contextgarden.net">http://wiki.contextgarden.net</a></i></dd>
-<dt>&bull;</dt>
-<dd> Luaotfload on CTAN <i><a rel="nofollow" href="http://ctan.org/pkg/luaotfload">http://ctan.org/pkg/luaotfload</a></i></dd></dl>
-<h2>BUGS</h2>
-<p> Tons, probably.</p>
-<h2>AUTHORS</h2>
-<p> <i>Luaotfload</i> was developed by the LuaLaTeX dev team (<i><a rel="nofollow" href="https://github.com/lualatex/">https://github.com/lualatex/</a></i>). It is currently maintained by the LaTeX Project Team at <i><a rel="nofollow" href="https://github.com/latex3/luaotfload">https://github.com/latex3/luaotfload</a></i> The fontloader code is provided by Hans Hagen of Pragma ADE, Hasselt NL (<i><a rel="nofollow" href="http://pragma-ade.com/">http://pragma-ade.com/</a></i>). </p>
-<p> This manual page was written by Philipp Gesang &lt;<i>phg [at] phi-gamma.net</i>&gt;.</p>
-<h2>COPYRIGHT</h2>
-<p> GPL v2.0 </p>
+<dl> 
+<dt><b>--fields<b>=</b></b><i><b>FIELDS</b></i></dt> 
+<dd>Comma-separated list of fields that should be printed. Information in an unstripped database (see the option <b>--no-strip</b> above) is nested: Subfields of a record can be addressed using the <b>-&gt;</b> separator, e. g. <b>file-&gt;location</b>, <b>style-&gt;units_per_em</b>, or <b>names-&gt;sanitized-&gt;english-&gt;subfamily</b>. The default is plainname,version*. (Only meaningful with <b>--list</b>.)</dd>
+</dl><h3>font and lookup caches</h3> <dl> 
+<dt><b>--flush-lookups</b></dt> 
+<dd>Clear font name lookup cache (experimental).</dd> 
+<dt><b>--cache<b>=</b></b><i><b>DIRECTIVE</b></i></dt> 
+<dd>Cache control, where <i>DIRECTIVE</i> is one of the following:</dd>
+</dl> <dl> 
+<dt>1.</dt> 
+<dd><b>purge</b> -&gt; delete Lua files from cache;</dd> 
+<dt>2.</dt> 
+<dd><b>erase</b> -&gt; delete Lua and Luc files from cache;</dd> 
+<dt>3.</dt> 
+<dd><b>show</b> -&gt; print stats.</dd>
+</dl>
+<h3>debugging methods</h3> <dl> 
+<dt><b>--show-blacklist<b>,</b><b> -b</b></b></dt> 
+<dd>Show blacklisted files (not directories).</dd> 
+<dt><b>--dry-run<b>,</b><b> -D</b></b></dt> 
+<dd>Don’t load fonts when updating the database; scan directories only. (For debugging file system related issues.)</dd> 
+<dt><b>--no-strip</b></dt> 
+<dd>Do not strip redundant information after building the database. Warning: this will inflate the index to about two to three times the normal size.</dd> 
+<dt><b>--max-fonts<b>=</b></b><i><b>N</b></i></dt> 
+<dd>Process at most <i>N</i> font files, including fonts already indexed in the count.</dd> 
+<dt><b>--bisect<b>=</b></b><i><b>DIRECTIVE</b></i></dt> 
+<dd>Bisection of the font database. This mode is intended as assistance in debugging the Luatex engine, especially when tracking memleaks or buggy fonts. <p><i>DIRECTIVE</i> can be one of the following:</p> </dd>
+</dl> <dl> 
+<dt>1.</dt> 
+<dd><b>run</b> -&gt; Make <b>luaotfload-tool</b> respect the bisection progress when running. Combined with <b>--update</b> and possibly <b>--force</b> this will only process the files from the start up until the pivot and ignore the rest.</dd> 
+<dt>2.</dt> 
+<dd><b>start</b> -&gt; Start bisection: create a bisection state file and initialize the low, high, and pivot indices.</dd> 
+<dt>3.</dt> 
+<dd><b>stop</b> -&gt; Terminate the current bisection session by deleting the state file.</dd> 
+<dt>4.</dt> 
+<dd><b>good</b> | <b>bad</b> -&gt; Mark the section processed last as “good” or “bad”, respectively. The next bisection step will continue with the bad section.</dd> 
+<dt>5.</dt> 
+<dd><b>status</b> -&gt; Print status information about the current bisection session. Hint: Use with higher verbosity settings for more output.</dd>
+</dl>
+<p>A bisection session is initiated by issuing the <b>start</b> directive. This sets the pivot to the middle of the list of available font files. Now run <i>luaotfload-tool</i> with the <b>--update</b> flag set as well as <b>--bisect=run</b>: only the fonts up to the pivot will be considered. If that task exhibited the issue you are tracking, then tell Luaotfload using <b>--bisect=bad</b>. The next step of <b>--bisect=run</b> will continue bisection with the part of the files below the pivot. Likewise, issue <b>--bisect=good</b> in order to continue with the fonts above the pivot, assuming the tested part of the list did not trigger the bug.</p>
+<p>Once the culprit font is tracked down, <b>good</b> or <b>bad</b> will have no effect anymore. <b>run</b> will always end up processing the single font file that was left. Use <b>--bisect=stop</b> to clear the bisection state.</p><h3>miscellaneous</h3> <dl> 
+<dt><b>--verbose<b>=</b></b><i><b>N</b>,<b></b></i><b><b> -v</b></b></dt> 
+<dd>Set verbosity level to <i>n</i> or the number of repetitions of <b>-v</b>.</dd> 
+<dt><b>--quiet</b></dt> 
+<dd>No verbose output (log level set to zero).</dd> 
+<dt><b>--log<b>=</b></b><i><b>CHANNEL</b></i></dt> 
+<dd>Redirect log output (for database troubleshooting), where <i>CHANNEL</i> can be</dd>
+</dl> <dl> 
+<dt>1.</dt> 
+<dd><b>stdout</b> -&gt; all output will be dumped to the terminal (default); or</dd> 
+<dt>2.</dt> 
+<dd><b>file</b> -&gt; write to a file to the temporary directory (the name will be chosen automatically.</dd>
+</dl>
+<dl> 
+<dt><b>--version<b>,</b><b> -V</b></b></dt> 
+<dd>Show version numbers of components as well as some basic information and exit.</dd> 
+<dt><b>--help<b>,</b><b> -h</b></b></dt> 
+<dd>Show help message and exit.</dd> 
+<dt><b>--diagnose<b>=</b></b><i><b>CHECK</b></i></dt> 
+<dd>Run the diagnostic procedure <i>CHECK</i>. Available procedures are:</dd>
+</dl> <dl> 
+<dt>1.</dt> 
+<dd><b>files</b> -&gt; check <i>Luaotfload</i> files for modifications;</dd> 
+<dt>2.</dt> 
+<dd><b>permissions</b> -&gt; check permissions of cache directories and files;</dd> 
+<dt>3.</dt> 
+
+</dl> <dl> 
+<dt><b><b>environment</b> -&gt; print relevant</b></dt> 
+<dd>environment and kpse variables;</dd>
+</dl>
+<dl> 
+<dt>4.</dt> 
+<dd><b>repository</b> -&gt; check the git repository for new releases,</dd> 
+<dt>5.</dt> 
+<dd><b>index</b> -&gt; check database, display information about it.</dd>
+</dl>
+<p>Procedures can be chained by concatenating with commas, e.g. <b>--diagnose=files,permissions</b>. Specify <b>thorough</b> to run all checks.</p>
+<dl> 
+<dt><b>--conf<b>=</b></b><i><b>FILE</b></i></dt> 
+<dd>Read the configuration from <i>FILE</i>. See <b>luaotfload.conf</b>(%) for documentation concerning the format and available options.</dd> 
+<dt><b>--dumpconf</b></dt> 
+<dd>Print the currently active configuration; the output can be saved to a file and used for bootstrapping a custom configuration files.</dd> 
+<dt><b>--aliases</b></dt> 
+<dd>Dump the font name database as a kpathsea aliases file. This option is experimental and might go away.</dd>
+</dl><h2>FILES</h2>
+<p>The font name database is usually located in the directory <b>texmf-var/luatex-cache/generic/names/</b> (<b>$TEXMFCACHE</b> as set in <b>texmf.cnf</b>) of your <i>TeX Live</i> distribution as a zlib-compressed file <b>luaotfload-names.lua.gz</b>. The experimental lookup cache will be created as <b>luaotfload-lookup-cache.lua</b> in the same directory. These Lua tables are not used directly by Luaotfload, though. Instead, they are compiled to Lua bytecode which is written to corresponding files with the extension <b>.luc</b> in the same directory. When modifying the files by hand keep in mind that only if the bytecode files are missing will Luaotfload use the plain version instead. Both kinds of files are safe to delete, at the cost of regenerating them with the next run of <i>LuaTeX</i>.</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/5-luaotfload-conf/">luaotfload.conf</a></b>(5), <b><a href="/docs/linux/man/1-luatex/">luatex</a></b>(1), <b><a href="/docs/linux/man/1-lua/">lua</a></b>(1)</p> <ul> <li><b>texdoc luaotfload</b> to display the manual for the <i>Luaotfload</i> package</li> <li>Luaotfload development <i>https://github.com/latex3/luaotfload</i></li> <li>LuaLaTeX mailing list <i>http://tug.org/pipermail/lualatex-dev/</i></li> <li>LuaTeX <i>http://luatex.org/</i></li> <li>ConTeXt <i>http://wiki.contextgarden.net</i></li> <li>Luaotfload on CTAN <i>http://ctan.org/pkg/luaotfload</i></li>
+</ul><h2>BUGS</h2>
+<p>Tons, probably.</p> <h2>AUTHORS</h2>
+<p><i>Luaotfload</i> was developed by the LuaLaTeX dev team (<i>https://github.com/lualatex/</i>). It is currently maintained by the LaTeX Project Team at <i>https://github.com/latex3/luaotfload</i> The fontloader code is provided by Hans Hagen of Pragma ADE, Hasselt NL (<i>http://pragma-ade.com/</i>).</p>
+<p>This manual page was written by Philipp Gesang &lt;<i>phg@phi-gamma.net</i>&gt;.</p> <h2>COPYRIGHT</h2>
+<p>GPL v2.0</p>
