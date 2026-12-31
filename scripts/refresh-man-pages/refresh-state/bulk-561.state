@@ -1,4 +1,4 @@
-# bulk-561.state - 49 changed (49 updated, 0 added, 12825 lines)
+# bulk-561.state - 48 changed (48 updated, 0 added, 11860 lines)
 1:pavucontrol
 1:pbmtojbg
 1:pcapinfo
@@ -43,7 +43,6 @@
 1:pip
 1:pip3
 1:pkexec
-1:pki
 1:plackup
 1:plank
 1:plasmaengineexplorer
