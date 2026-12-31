@@ -1,4 +1,4 @@
-# bulk-523.state - 182 changed (182 updated, 0 added, 27707 lines)
+# bulk-523.state - 181 changed (181 updated, 0 added, 25985 lines)
 1:lnewusers
 1:loaderinfo
 1:local-getcert
@@ -7,7 +7,6 @@
 1:locktest
 1:logconv
 1:loggen
-1:look
 1:lou_allround
 1:lou_checkhyphens
 1:lou_checktable

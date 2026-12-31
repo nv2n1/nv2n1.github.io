@@ -6723,7 +6723,7 @@
 {"id": 297768, "section": "1", "name": "logresolve", "url": "/docs/linux/man/1-logresolve/", "title": "logresolve(1)", "description": "logresolve – Resolve IP-addresses to hostnames in Apache log files"}
 {"id": 297769, "section": "1", "name": "loimpress", "url": "/docs/linux/man/1-loimpress/", "title": "loimpress(1)", "description": "libreoffice – LibreOffice office suite"}
 {"id": 297770, "section": "1", "name": "lomath", "url": "/docs/linux/man/1-lomath/", "title": "lomath(1)", "description": "libreoffice – LibreOffice office suite"}
-{"id": 297771, "section": "1", "name": "look", "url": "/docs/linux/man/1-look/", "title": "look(1)", "description": "look – find lines in a sorted list"}
+{"id": 297771, "section": "1", "name": "look", "url": "/docs/linux/man/1-look/", "title": "look(1)", "description": "look – display lines beginning with a given string"}
 {"id": 297772, "section": "1", "name": "lookbib", "url": "/docs/linux/man/1-lookbib/", "title": "lookbib(1)", "description": "lookbib – search bibliographic databases interactively"}
 {"id": 297773, "section": "1", "name": "loose-envify", "url": "/docs/linux/man/1-loose-envify/", "title": "loose-envify(1)", "description": "loose-envify – replace Node.js environment variables with plain strings"}
 {"id": 297774, "section": "1", "name": "lorax", "url": "/docs/linux/man/1-lorax/", "title": "lorax(1)", "description": "lorax – Create installer boot iso"}
