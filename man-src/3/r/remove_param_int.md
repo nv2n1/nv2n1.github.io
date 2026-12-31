@@ -7,11 +7,9 @@ url: "/docs/linux/man/3-remove_param_int/"
 description: "remove_param_int – Removes a timer with a customizable parameter. Allegro game programming library."
 ---
 
-<p>remove_param_int &#8211; Removes a timer with a customizable parameter. Allegro game programming library.</p>
-<h2>Synopsis</h2>
+<p>remove_param_int – Removes a timer with a customizable parameter. Allegro game programming library.</p> <h2>SYNOPSIS</h2>
 <pre><code>#include &lt;allegro.h&gt;
-void remove_param_int(void (*proc)(void *), void *param);</code></pre>
-<h2>Description</h2>
-<p>Like remove_int(), but for use with timer callbacks that have parameter values. If there is more than one copy of the same callback active at a time, it identifies which one to remove by checking the parameter value (so you can&#8217;t have more than one copy of a handler using an identical parameter). </p>
-<h2>See Also</h2>
-<p><code>install_param_int</code>(3), <code>install_param_int_ex</code>(3), <code>remove_int</code>(3) </p>
+void remove_param_int(void (*proc)(void *), void *param);</code></pre><h2>DESCRIPTION</h2>
+<p>Like remove_int(), but for use with timer callbacks that have parameter values. If there is more than one copy of the same callback active at a time, it identifies which one to remove by checking the parameter value (so you can't have more than one copy of a handler using an identical parameter).</p>
+ <h2>SEE ALSO</h2>
+<p><b>install_param_int</b>(3alleg4), <b>install_param_int_ex</b>(3alleg4), <b>remove_int</b>(3alleg4)</p>
