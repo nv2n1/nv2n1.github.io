@@ -7355,11 +7355,11 @@
 {"id": 298403, "section": "1", "name": "mockchain", "url": "/docs/linux/man/1-mockchain/", "title": "mockchain(1)", "description": "mockchain – chain package builder."}
 {"id": 298404, "section": "1", "name": "mod-mono-server", "url": "/docs/linux/man/1-mod-mono-server/", "title": "mod-mono-server(1)", "description": "XSP – Mono ASP.NET Web Server (xsp and xsp2)"}
 {"id": 298405, "section": "1", "name": "mode2", "url": "/docs/linux/man/1-mode2/", "title": "mode2(1)", "description": "mode2 – Show kernel output available for LIRC drivers"}
-{"id": 298406, "section": "1", "name": "modemtest", "url": "/docs/linux/man/1-modemtest/", "title": "modemtest(1)", "description": ""}
+{"id": 298406, "section": "1", "name": "modemtest", "url": "/docs/linux/man/1-modemtest/", "title": "modemtest(1)", "description": "modemtest – Tool to examining your modem through Perl's Device::SerialPort"}
 {"id": 298407, "section": "1", "name": "modhex", "url": "/docs/linux/man/1-modhex/", "title": "modhex(1)", "description": "modhex – convert data to/from modhex encoding"}
 {"id": 298408, "section": "1", "name": "modifyrepo", "url": "/docs/linux/man/1-modifyrepo/", "title": "modifyrepo(1)", "description": "modifyrepo – Modify a repomd (xml-rpm-metadata) repository"}
 {"id": 298409, "section": "1", "name": "modpods", "url": "/docs/linux/man/1-modpods/", "title": "modpods(1)", "description": "modpods – print out paths for the standard modules"}
-{"id": 298410, "section": "1", "name": "module-starter", "url": "/docs/linux/man/1-module-starter/", "title": "module-starter(1)", "description": ""}
+{"id": 298410, "section": "1", "name": "module-starter", "url": "/docs/linux/man/1-module-starter/", "title": "module-starter(1)", "description": "module-starter – creates a skeleton module distribution"}
 {"id": 298411, "section": "1", "name": "module", "url": "/docs/linux/man/1-module/", "title": "module(1)", "description": "module – command interface to the Modules package"}
 {"id": 298412, "section": "1", "name": "module_info", "url": "/docs/linux/man/1-module_info/", "title": "module_info(1)", "description": "module_info – find information about modules"}
 {"id": 298413, "section": "1", "name": "modutil", "url": "/docs/linux/man/1-modutil/", "title": "modutil(1)", "description": "modutil – Manage PKCS #11 module information within the security module database."}
@@ -7414,10 +7414,10 @@
 {"id": 298462, "section": "1", "name": "mosh-server", "url": "/docs/linux/man/1-mosh-server/", "title": "mosh-server(1)", "description": "mosh-server – server-side helper for mosh"}
 {"id": 298463, "section": "1", "name": "mosh", "url": "/docs/linux/man/1-mosh/", "title": "mosh(1)", "description": "mosh – mobile shell with roaming and intelligent local echo"}
 {"id": 298464, "section": "1", "name": "mosquitto_passwd", "url": "/docs/linux/man/1-mosquitto_passwd/", "title": "mosquitto_passwd(1)", "description": "mosquitto_passwd – manage password files for mosquitto"}
-{"id": 298465, "section": "1", "name": "mosquitto_pub", "url": "/docs/linux/man/1-mosquitto_pub/", "title": "mosquitto_pub(1)", "description": "mosquitto_pub – an MQTT version 3.1/3.1.1 client for publishing simple messages"}
-{"id": 298466, "section": "1", "name": "mosquitto_sub", "url": "/docs/linux/man/1-mosquitto_sub/", "title": "mosquitto_sub(1)", "description": "mosquitto_sub – an MQTT version 3.1 client for subscribing to topics"}
+{"id": 298465, "section": "1", "name": "mosquitto_pub", "url": "/docs/linux/man/1-mosquitto_pub/", "title": "mosquitto_pub(1)", "description": "mosquitto_pub – an MQTT version 5/3.1.1/3.1 client for publishing simple messages"}
+{"id": 298466, "section": "1", "name": "mosquitto_sub", "url": "/docs/linux/man/1-mosquitto_sub/", "title": "mosquitto_sub(1)", "description": "mosquitto_sub – an MQTT version 5/3.1.1/3.1 client for subscribing to topics"}
 {"id": 298467, "section": "1", "name": "most", "url": "/docs/linux/man/1-most/", "title": "most(1)", "description": "most – browse or page through a text file"}
-{"id": 298468, "section": "1", "name": "motion", "url": "/docs/linux/man/1-motion/", "title": "motion(1)", "description": "motion – Detect motion using a video4linux device"}
+{"id": 298468, "section": "1", "name": "motion", "url": "/docs/linux/man/1-motion/", "title": "motion(1)", "description": "motion – Detect motion using a video4linux device or network camera"}
 {"id": 298469, "section": "1", "name": "motv", "url": "/docs/linux/man/1-motv/", "title": "motv(1)", "description": "motv – a Motif program for watching TV"}
 {"id": 298470, "section": "1", "name": "mou2gmn", "url": "/docs/linux/man/1-mou2gmn/", "title": "mou2gmn(1)", "description": "mou2gmn – convert MapsOnUS files into GPSManager files"}
 {"id": 298471, "section": "1", "name": "mount-ecryptfs_private", "url": "/docs/linux/man/1-mount-ecryptfs_private/", "title": "mount-ecryptfs_private(1)", "description": "mount.ecryptfs_private – eCryptfs private mount helper."}
@@ -7434,7 +7434,7 @@
 {"id": 298482, "section": "1", "name": "mozroots", "url": "/docs/linux/man/1-mozroots/", "title": "mozroots(1)", "description": "mozroots – Download and import trusted root certificates from Mozilla's LXR into Mono's certificate store"}
 {"id": 298483, "section": "1", "name": "mp2enc", "url": "/docs/linux/man/1-mp2enc/", "title": "mp2enc(1)", "description": "mp2enc – Simple MPEG-1 layer-II audio encoder"}
 {"id": 298484, "section": "1", "name": "mp3-decoder", "url": "/docs/linux/man/1-mp3-decoder/", "title": "mp3-decoder(1)", "description": "mpg123 – play audio MPEG 1.0/2.0/2.5 stream (layers 1, 2 and 3)"}
-{"id": 298485, "section": "1", "name": "mp3gain", "url": "/docs/linux/man/1-mp3gain/", "title": "mp3gain(1)", "description": "mp3gain — lossless mp3 normalizer"}
+{"id": 298485, "section": "1", "name": "mp3gain", "url": "/docs/linux/man/1-mp3gain/", "title": "mp3gain(1)", "description": "mp3gain – lossless mp3 normalizer"}
 {"id": 298486, "section": "1", "name": "mp4art", "url": "/docs/linux/man/1-mp4art/", "title": "mp4art(1)", "description": "mp4art – manual page for mp4art – MP4v2 2.0.0"}
 {"id": 298487, "section": "1", "name": "mp4box", "url": "/docs/linux/man/1-mp4box/", "title": "mp4box(1)", "description": "MP4Box – MPEG-4 Systems Toolbox"}
 {"id": 298488, "section": "1", "name": "mp4client", "url": "/docs/linux/man/1-mp4client/", "title": "mp4client(1)", "description": "MP4Client – GPAC MPEG-4 command-line Player"}
@@ -7444,8 +7444,8 @@
 {"id": 298492, "section": "1", "name": "mpage", "url": "/docs/linux/man/1-mpage/", "title": "mpage(1)", "description": "mpage – print multiple pages per sheet on PostScript printer"}
 {"id": 298493, "section": "1", "name": "mpartition", "url": "/docs/linux/man/1-mpartition/", "title": "mpartition(1)", "description": "mpartition – partition an MSDOS hard disk"}
 {"id": 298494, "section": "1", "name": "mpaste", "url": "/docs/linux/man/1-mpaste/", "title": "mpaste(1)", "description": "mpaste – command-line client for https://paste.mate-desktop.org"}
-{"id": 298495, "section": "1", "name": "mpc", "url": "/docs/linux/man/1-mpc/", "title": "mpc(1)", "description": "mpc – Program for controlling Music Player Daemon (MPD)"}
-{"id": 298496, "section": "1", "name": "mpd", "url": "/docs/linux/man/1-mpd/", "title": "mpd(1)", "description": "MPD – A daemon for playing music"}
+{"id": 298495, "section": "1", "name": "mpc", "url": "/docs/linux/man/1-mpc/", "title": "mpc(1)", "description": "mpc – mpc Documentation"}
+{"id": 298496, "section": "1", "name": "mpd", "url": "/docs/linux/man/1-mpd/", "title": "mpd(1)", "description": "mpd – MPD documentation"}
 {"id": 298497, "section": "1", "name": "mpdscribble", "url": "/docs/linux/man/1-mpdscribble/", "title": "mpdscribble(1)", "description": "mpdscribble – A Music Player Daemon (MPD) client which submits information about tracks being played to a scrobbler (e.g. last.fm)."}
 {"id": 298498, "section": "1", "name": "mpeg2dec", "url": "/docs/linux/man/1-mpeg2dec/", "title": "mpeg2dec(1)", "description": "mpeg2dec – decode MPEG and MPEG2 video streams"}
 {"id": 298499, "section": "1", "name": "mpeg2desc", "url": "/docs/linux/man/1-mpeg2desc/", "title": "mpeg2desc(1)", "description": "mpeg2desc – multiplex audio/video streams"}
@@ -7476,7 +7476,7 @@
 {"id": 298526, "section": "1", "name": "mpifort", "url": "/docs/linux/man/1-mpifort/", "title": "mpifort(1)", "description": "mpifort – Compiles and links MPI programs written in Fortran 90"}
 {"id": 298527, "section": "1", "name": "mpirun-openmpi", "url": "/docs/linux/man/1-mpirun-openmpi/", "title": "mpirun-openmpi(1)", "description": "orterun, mpirun, mpiexec – Execute serial and parallel jobs in Open MPI. oshrun, shmemrun – Execute serial and parallel jobs in Open SHMEM."}
 {"id": 298528, "section": "1", "name": "mpirun", "url": "/docs/linux/man/1-mpirun/", "title": "mpirun(1)", "description": "mpirun, mpiexec – Execute serial and parallel jobs in Open MPI."}
-{"id": 298529, "section": "1", "name": "mplayer", "url": "/docs/linux/man/1-mplayer/", "title": "mplayer(1)", "description": "mplayer – movie player mencoder – movie encoder"}
+{"id": 298529, "section": "1", "name": "mplayer", "url": "/docs/linux/man/1-mplayer/", "title": "mplayer(1)", "description": "mplayer – movie player mencoder - movie encoder"}
 {"id": 298530, "section": "1", "name": "mplex", "url": "/docs/linux/man/1-mplex/", "title": "mplex(1)", "description": "mplex – MPEG 1/2 program/system stream multiplexer"}
 {"id": 298531, "section": "1", "name": "mpmetis", "url": "/docs/linux/man/1-mpmetis/", "title": "mpmetis(1)", "description": "mpmetis – manual page for mpmetis 5.1.0"}
 {"id": 298532, "section": "1", "name": "mpop", "url": "/docs/linux/man/1-mpop/", "title": "mpop(1)", "description": "mpop – A POP3 client"}
@@ -7519,10 +7519,10 @@
 {"id": 298569, "section": "1", "name": "ms-sys", "url": "/docs/linux/man/1-ms-sys/", "title": "ms-sys(1)", "description": "ms-sys – write Microsoft boot block"}
 {"id": 298570, "section": "1", "name": "ms_print", "url": "/docs/linux/man/1-ms_print/", "title": "ms_print(1)", "description": "ms_print – post-processing tool for Massif"}
 {"id": 298571, "section": "1", "name": "mscompress", "url": "/docs/linux/man/1-mscompress/", "title": "mscompress(1)", "description": "mscompress – compress data using LZ77 algorithm"}
-{"id": 298572, "section": "1", "name": "mscore", "url": "/docs/linux/man/1-mscore/", "title": "mscore(1)", "description": "mscore – Full featured WYSIWYG score editor"}
-{"id": 298573, "section": "1", "name": "msd-datetime-mechanism", "url": "/docs/linux/man/1-msd-datetime-mechanism/", "title": "msd-datetime-mechanism(1)", "description": ""}
-{"id": 298574, "section": "1", "name": "msd-locate-pointer", "url": "/docs/linux/man/1-msd-locate-pointer/", "title": "msd-locate-pointer(1)", "description": ""}
-{"id": 298575, "section": "1", "name": "msexpand", "url": "/docs/linux/man/1-msexpand/", "title": "msexpand(1)", "description": "msexpand – decompress data compressed using"}
+{"id": 298572, "section": "1", "name": "mscore", "url": "/docs/linux/man/1-mscore/", "title": "mscore(1)", "description": "mscore, musescore – MuseScore 2 sheet music editor"}
+{"id": 298573, "section": "1", "name": "msd-datetime-mechanism", "url": "/docs/linux/man/1-msd-datetime-mechanism/", "title": "msd-datetime-mechanism(1)", "description": "msd-datetime-mechanism – set system time via D-Bus"}
+{"id": 298574, "section": "1", "name": "msd-locate-pointer", "url": "/docs/linux/man/1-msd-locate-pointer/", "title": "msd-locate-pointer(1)", "description": "msd-locate-pointer – create ripples around mouse pointer"}
+{"id": 298575, "section": "1", "name": "msexpand", "url": "/docs/linux/man/1-msexpand/", "title": "msexpand(1)", "description": "msexpand – decompress data compressed using mscompress(1) or COMPRESS.EXE"}
 {"id": 298576, "section": "1", "name": "msgattrib", "url": "/docs/linux/man/1-msgattrib/", "title": "msgattrib(1)", "description": "msgattrib – attribute matching and manipulation on message catalog"}
 {"id": 298577, "section": "1", "name": "msgcat", "url": "/docs/linux/man/1-msgcat/", "title": "msgcat(1)", "description": "msgcat – combines several message catalogs"}
 {"id": 298578, "section": "1", "name": "msgchk", "url": "/docs/linux/man/1-msgchk/", "title": "msgchk(1)", "description": "msgchk – nmh's check for incoming email"}
@@ -7545,7 +7545,7 @@
 {"id": 298595, "section": "1", "name": "mshowfat", "url": "/docs/linux/man/1-mshowfat/", "title": "mshowfat(1)", "description": "mshowfat – shows FAT clusters allocated to file"}
 {"id": 298596, "section": "1", "name": "msiexec-stable", "url": "/docs/linux/man/1-msiexec-stable/", "title": "msiexec-stable(1)", "description": "msiexec – Wine MSI Installer"}
 {"id": 298597, "section": "1", "name": "msiexec", "url": "/docs/linux/man/1-msiexec/", "title": "msiexec(1)", "description": "msiexec – Wine MSI Installer"}
-{"id": 298598, "section": "1", "name": "msktutil", "url": "/docs/linux/man/1-msktutil/", "title": "msktutil(1)", "description": "msktutil – fetches and manages kerberos keytabs in an Active Directory environment"}
+{"id": 298598, "section": "1", "name": "msktutil", "url": "/docs/linux/man/1-msktutil/", "title": "msktutil(1)", "description": "msktutil – fetches and manages Kerberos keytabs in an Active Directory environment"}
 {"id": 298599, "section": "1", "name": "msmtp", "url": "/docs/linux/man/1-msmtp/", "title": "msmtp(1)", "description": "msmtp – An SMTP client"}
 {"id": 298600, "section": "1", "name": "msort", "url": "/docs/linux/man/1-msort/", "title": "msort(1)", "description": "msort – sort records in complex ways"}
 {"id": 298601, "section": "1", "name": "msp430-addr2line", "url": "/docs/linux/man/1-msp430-addr2line/", "title": "msp430-addr2line(1)", "description": "addr2line – convert addresses into file names and line numbers."}
@@ -7580,7 +7580,7 @@
 {"id": 298630, "section": "1", "name": "mtools", "url": "/docs/linux/man/1-mtools/", "title": "mtools(1)", "description": "mtools – utilities to access DOS disks in Unix."}
 {"id": 298631, "section": "1", "name": "mtools-tmpl", "url": "/docs/linux/man/1-mtools-tmpl/", "title": "mtools-tmpl(1)", "description": "mtools – utilities to access DOS disks in Unix."}
 {"id": 298632, "section": "1", "name": "mtoolstest", "url": "/docs/linux/man/1-mtoolstest/", "title": "mtoolstest(1)", "description": "mtoolstest – tests and displays the configuration"}
-{"id": 298633, "section": "1", "name": "mtpaint", "url": "/docs/linux/man/1-mtpaint/", "title": "mtpaint(1)", "description": ""}
+{"id": 298633, "section": "1", "name": "mtpaint", "url": "/docs/linux/man/1-mtpaint/", "title": "mtpaint(1)", "description": "mtpaint – A pixel based painting program"}
 {"id": 298634, "section": "1", "name": "mtrace", "url": "/docs/linux/man/1-mtrace/", "title": "mtrace(1)", "description": "mtrace – interpret the malloc trace log"}
 {"id": 298635, "section": "1", "name": "mtrancid", "url": "/docs/linux/man/1-mtrancid/", "title": "mtrancid(1)", "description": "rancid – Cisco configuration filter"}
 {"id": 298636, "section": "1", "name": "mtt", "url": "/docs/linux/man/1-mtt/", "title": "mtt(1)", "description": "mtt – teletext browser for X11 and console."}
@@ -7634,7 +7634,7 @@
 {"id": 298684, "section": "1", "name": "multitail", "url": "/docs/linux/man/1-multitail/", "title": "multitail(1)", "description": "MultiTail – browse through several files at once"}
 {"id": 298685, "section": "1", "name": "multixterm", "url": "/docs/linux/man/1-multixterm/", "title": "multixterm(1)", "description": "multixterm – drive multiple xterms separately or together"}
 {"id": 298686, "section": "1", "name": "mumble-overlay", "url": "/docs/linux/man/1-mumble-overlay/", "title": "mumble-overlay(1)", "description": "mumble-overlay – load OpenGL overlay for Mumble."}
-{"id": 298687, "section": "1", "name": "mumble", "url": "/docs/linux/man/1-mumble/", "title": "mumble(1)", "description": "mumble – a low-latency, high quality voice chat program for gaming."}
+{"id": 298687, "section": "1", "name": "mumble", "url": "/docs/linux/man/1-mumble/", "title": "mumble(1)", "description": "mumble – a low-latency, high quality voice chat program"}
 {"id": 298688, "section": "1", "name": "munge", "url": "/docs/linux/man/1-munge/", "title": "munge(1)", "description": "munge – MUNGE credential encoder"}
 {"id": 298689, "section": "1", "name": "munifind", "url": "/docs/linux/man/1-munifind/", "title": "munifind(1)", "description": "munifind – Finding variable stars on CCD photometry files"}
 {"id": 298690, "section": "1", "name": "munilist", "url": "/docs/linux/man/1-munilist/", "title": "munilist(1)", "description": "munilist – Making listing from CCD photomtetry files"}
@@ -7643,7 +7643,7 @@
 {"id": 298693, "section": "1", "name": "munin-node", "url": "/docs/linux/man/1-munin-node/", "title": "munin-node(1)", "description": "munin-node – A daemon to gather information in cooperation with the main Munin program"}
 {"id": 298694, "section": "1", "name": "munin-run", "url": "/docs/linux/man/1-munin-run/", "title": "munin-run(1)", "description": "munin-run – A program to run Munin plugins from the command line"}
 {"id": 298695, "section": "1", "name": "munin-sched", "url": "/docs/linux/man/1-munin-sched/", "title": "munin-sched(1)", "description": "munin-sched – A daemon to gather information in cooperation with the main Munin program"}
-{"id": 298696, "section": "1", "name": "munindoc", "url": "/docs/linux/man/1-munindoc/", "title": "munindoc(1)", "description": ""}
+{"id": 298696, "section": "1", "name": "munindoc", "url": "/docs/linux/man/1-munindoc/", "title": "munindoc(1)", "description": "munindoc – Munin documentation"}
 {"id": 298697, "section": "1", "name": "muniphot", "url": "/docs/linux/man/1-muniphot/", "title": "muniphot(1)", "description": "muniphot – CCD photometry"}
 {"id": 298698, "section": "1", "name": "mup", "url": "/docs/linux/man/1-mup/", "title": "mup(1)", "description": "mup – music publisher"}
 {"id": 298699, "section": "1", "name": "mupdatetest", "url": "/docs/linux/man/1-mupdatetest/", "title": "mupdatetest(1)", "description": "mupdatetest – interactive MUPDATE test program"}
@@ -7660,7 +7660,7 @@
 {"id": 298710, "section": "1", "name": "museeq", "url": "/docs/linux/man/1-museeq/", "title": "museeq(1)", "description": "Museeq – QT GUI for the Museek Daemon"}
 {"id": 298711, "section": "1", "name": "musetup-gtk", "url": "/docs/linux/man/1-musetup-gtk/", "title": "musetup-gtk(1)", "description": "Musetup-GTK – PyGTK2 Configuration app for Museekd"}
 {"id": 298712, "section": "1", "name": "musetup", "url": "/docs/linux/man/1-musetup/", "title": "musetup(1)", "description": "Musetup – Configuration script for Museekd"}
-{"id": 298713, "section": "1", "name": "musicxml2ly", "url": "/docs/linux/man/1-musicxml2ly/", "title": "musicxml2ly(1)", "description": "musicxml2ly – manual page for musicxml2ly (LilyPond) 2.12.2"}
+{"id": 298713, "section": "1", "name": "musicxml2ly", "url": "/docs/linux/man/1-musicxml2ly/", "title": "musicxml2ly(1)", "description": "musicxml2ly – manual page for musicxml2ly (LilyPond) 2.24.4"}
 {"id": 298714, "section": "1", "name": "musixflx", "url": "/docs/linux/man/1-musixflx/", "title": "musixflx(1)", "description": "musixflx – process mx1 files (the second pass of 3-pass MusiXTeX typesetting)"}
 {"id": 298715, "section": "1", "name": "musixtex", "url": "/docs/linux/man/1-musixtex/", "title": "musixtex(1)", "description": "musixtex – processes MusiXTeX files, using pre-processors prepmx, xml2pmx, pmxab and autosp as necessary, and then deletes intermediate and log files (unless -i is used)"}
 {"id": 298716, "section": "1", "name": "mussh", "url": "/docs/linux/man/1-mussh/", "title": "mussh(1)", "description": "mussh – MUltihost SSH"}

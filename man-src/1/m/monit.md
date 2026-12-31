@@ -8,347 +8,475 @@ url: "/docs/linux/man/1-monit/"
 description: "Monit – utility for monitoring services on a Unix system"
 ---
 
-<p> Monit &#8211; utility for monitoring services on a Unix system </p>
-<h2>SYNOPSIS</h2>
-<p> <code>monit</code> [options] {arguments}</p>
-<h2>DESCRIPTION</h2>
-<p> <code>Monit</code> is a utility for managing and monitoring processes, programs, files, directories and filesystems on a Unix system. Monit conducts automatic maintenance and repair and can execute meaningful causal actions in error situations. E.g. Monit can start a process if it does not run, restart a process if it does not respond and stop a process if it uses too much resources. You can use Monit to monitor files, directories and filesystems for changes, such as timestamps changes, checksum changes or size changes. </p>
-<p> Monit is controlled via an easy to configure control file based on a free-format, token-oriented syntax. Monit logs to syslog or to its own log file and notifies you about error conditions via customizable alert messages. Monit can perform various TCP/IP network checks, protocol checks and can utilize SSL for such checks. Monit provides a http(s) interface and you may use a browser to access the Monit program.</p>
-<h2>WHAT TO MONITOR?</h2>
-<p> You can use Monit to monitor daemon <code>processes</code> or similar programs running on localhost. Monit is particularly useful for monitoring daemon processes, such as those started at system boot time. For instance sendmail, sshd, apache and mysql. In contrast to many other monitoring systems, Monit can act if an error situation should occur, e.g.; if sendmail is not running, monit can start sendmail again automatically or if apache is using too many resources (e.g. if a DoS attack is in progress) Monit can stop or restart apache and send you an alert message. Monit can also monitor process characteristics, such as how much memory or cpu cycles a process is using. </p>
-<p> You can also use Monit to monitor <code>files</code>, <code>directories</code> and <code>filesystems</code> on localhost. Monit can monitor these items for changes, such as timestamps changes, checksum changes or size changes. This is also useful for security reasons &#8211; you can monitor the md5 or sha1 checksum of files that should not change and get an alert or perform an action if they should change. </p>
-<p> Monit can monitor <code>network connections</code> to various servers, either on localhost or on remote hosts. TCP, UDP and Unix Domain Sockets are supported. Network test can be performed on a protocol level; Monit has built-in tests for the main Internet protocols, such as HTTP, SMTP etc. Even if a protocol is not supported you can still test the server because you can configure Monit to send any data and test the response from the server. </p>
-<p> Monit can be used to test <code>programs</code> or scripts at certain times, much like cron, but in addition, you can test the exit value of a program and perform an action or send an alert if the exit value indicates an error. This means that you can use Monit to perform any type of check you can write a script for. </p>
-<p> Finally, Monit can be used to monitor general <code>system</code> resources on localhost such as overall CPU usage, Memory and System Load.</p>
-<h2>GENERAL OPERATION</h2>
-<p> The behavior of Monit is controlled by command-line options <i>and</i> a run control file, monitrc, the syntax of which we describe in a later section. Command-line options override <i>.monitrc</i> declarations. </p>
-<p> The default location for <i>monitrc</i> is <i>~/.monitrc</i>. If this file does not exist, Monit will try <i>/etc/monitrc</i> and a few other places. See FILES for details. You can also specify the control file directly by using the <i>-c</i> command-line switch to monit. For instance, </p>
-<pre>
- $ monit -c /var/monit/monitrc
+<p>Monit – utility for monitoring services on a Unix system</p> <h2>SYNOPSIS</h2>
+<pre><code>monit [options] &lt;arguments&gt;</code></pre><h2>DESCRIPTION</h2>
+<p><b>Monit</b> is a utility for managing and monitoring processes, programs, files, directories and filesystems on a Unix system. Monit conducts automatic maintenance and repair and can execute meaningful causal actions in error situations. E.g. Monit can start a process if it does not run, restart a process if it does not respond and stop a process if it uses too much resources. You can use Monit to monitor files, directories and filesystems for changes, such as timestamps changes, checksum changes or size changes.</p>
+<p>Monit is controlled via an easy to configure control file based on a free-format, token-oriented syntax. Monit logs to syslog or to its own log file and notifies you about error conditions via customisable alert messages. Monit can perform various TCP/IP network checks, protocol checks and can utilise SSL for such checks. Monit provides a HTTP(S) interface and you may use a browser to access the Monit program.</p> <h2>WHAT TO MONITOR?</h2>
+<p>You can use Monit to monitor daemon <b>processes</b> or similar programs running on localhost. Monit is particularly useful for monitoring daemon processes, such as those started at system boot time. For instance sendmail, sshd, apache and mysql. In contrast to many other monitoring systems, Monit can act if an error situation should occur, e.g.; if sendmail is not running, monit can start sendmail again automatically or if apache is using too many resources (e.g. if a DoS attack is in progress) Monit can stop or restart apache and send you an alert message. Monit can also monitor process characteristics, such as how much memory or cpu cycles a process is using.</p>
+<p>You can also use Monit to monitor <b>files</b>, <b>directories</b> and <b>filesystems</b> on localhost. Monit can monitor these items for changes, such as timestamps changes, checksum changes or size changes. This is also useful for security reasons - you can monitor the md5, sha1, or sha256 checksum of files that should not change and get an alert or perform an action if they should change. SHA256 is recommended for better cryptographic security.</p>
+<p>Monit can monitor <b>network connections</b> to various servers, either on localhost or on remote hosts. TCP, UDP and Unix Domain Sockets are supported. Network test can be performed on a protocol level; Monit has built-in tests for the main Internet protocols, such as HTTP, SMTP etc. Even if a protocol is not supported you can still test the server because you can configure Monit to send any data and test the response from the server.</p>
+<p>Monit can be used to test <b>programs</b> or scripts at certain times, much like cron, but in addition, you can test the exit value of a program and perform an action or send an alert if the exit value indicates an error. This means that you can use Monit to perform any type of check you can write a script for.</p>
+<p>Finally, Monit can be used to monitor general <b>system</b> resources on localhost such as overall CPU usage, Memory and System Load.</p> <h2>GENERAL OPERATION</h2>
+<p>The behaviour of Monit is controlled by command-line options <i>and</i> a run control file, monitrc, the syntax of which we describe in a later section. Command-line options override <i>.monitrc</i> declarations.</p>
+<p>The default location for <i>monitrc</i> is <i>~/.monitrc</i>. If this file does not exist, Monit will try <i>/etc/monitrc</i> and a few other places. See FILES for details. You can also specify the control file directly by using the <i>-c</i> command-line switch to monit. For instance,</p>
+
+<pre> $ monit -c /var/monit/monitrc
 </pre>
-<p> Before Monit is started the first time, you can test the control file for syntax errors: </p>
-<pre>
- $ monit -t
+<p>Before Monit is started the first time, you can test the control file for syntax errors:</p>
+
+<pre> $ monit -t
  $ Control file syntax OK
 </pre>
-<p> If there was an error, Monit will print an error message to the console, including the line number in the control file from where the error was found. </p>
-<p> Once you have a working Monit control file, simply start Monit from the console, like so: </p>
-<pre>
- $ monit
+<p>If there was an error, Monit will print an error message to the console, including the line number in the control file from where the error was found.</p>
+<p>Once you have a working Monit control file, simply start Monit from the console, like so:</p>
+
+<pre> $ monit
 </pre>
-<p> You can change some configuration directives via command-line switches, but for simplicity it is recommended that you put these in the control file. </p>
-<p> Monit will detach from the terminal and run as a background process, i.e. as a daemon process. As a daemon, Monit runs in cycles; It monitor services, then goes to sleep for a configured period, then wakes up and start monitoring again in an endless loop.</p>
-<h3>Options</h3>
-<p> The following options are recognized by Monit. However, it is recommended that you set options (when applicable) directly in the <i>.monitrc</i> control file. </p>
-<p> <code>-c</code> <i>file</i><br/>
-Use this control file </p>
-<p> <code>-d</code> <i>n</i><br/>
-Run Monit as a daemon once per&nbsp;<i>n</i>&nbsp;seconds. Or use&nbsp;<i>&#8220;set<br/>
-daemon&#8221;</i>&nbsp;in monitrc. </p>
-<p> <code>-g</code> <i>name</i><br/>
-Set group name for start, stop, restart, monitor, unmonitor,<br/>
-status and summary action. </p>
-<p> <code>-l</code> <i>logfile</i><br/>
-Print log information to this file. Or use&nbsp;<i>&#8220;set logfile&#8221;</i><br/>
-&nbsp;in monitrc. </p>
-<p> <code>-p</code> <i>pidfile</i><br/>
-Use this lock file in daemon mode. Or use&nbsp;<i>&#8220;set pidfile&#8221;</i><br/>
-&nbsp;in monitrc. </p>
-<p> <code>-s</code> <i>statefile</i><br/>
-Write state information to this file. Or use&nbsp;<i>&#8220;set<br/>
-statefile&#8221;</i>&nbsp;in monitrc. </p>
-<p> <code>-I</code><br/>
-Do not run in background&nbsp;(needed for run from init) </p>
-<p> <code>-i</code><br/>
-Print Monit&#8217;s unique&nbsp;ID </p>
-<p> <code>-r</code><br/>
-Reset Monit&#8217;s unique&nbsp;ID.&nbsp;Use with caution </p>
-<p> <code>-t</code><br/>
-Run syntax check for the control file </p>
-<p> <code>-v</code><br/>
-Verbose mode, work noisy&nbsp;(diagnostic output) </p>
-<p> <code>-vv</code><br/>
-Very verbose mode, same as -v plus log stack-trace on error </p>
-<p> <code>-H</code> <i>[filename]</i><br/>
-Print&nbsp;MD5&nbsp;and&nbsp;SHA1&nbsp;hashes of the file or of stdin if the<br/>
-filename is omitted;&nbsp;Monit will exit afterwards </p>
-<p> <code>-V</code><br/>
-Print version number and patch level </p>
-<p> <code>-h</code><br/>
-Print a help text</p>
-<h3>Arguments</h3>
-<p> Once you have Monit running as a daemon process, you can call Monit with one of the following arguments. Monit will then connect to the Monit daemon (on TCP port 127.0.0.1:2812 by default) and ask the Monit daemon to perform the requested action. In other words; calling monit without arguments starts the Monit daemon, and calling monit <i>with</i> arguments enables you to communicate with the Monit daemon process.</p>
-<dl>
-<dt>start all</dt>
-<dd> Start all services listed in the control file and enable monitoring for them. If the group option is set (<i>-g</i>), only start and enable monitoring of services in the named group (&#8220;all&#8221; is not required in this case).</dd>
-<dt>start name</dt>
-<dd> Start the named service and enable monitoring for it. The name is a service entry name from the monitrc file.</dd>
-<dt>stop all</dt>
-<dd> Stop all services listed in the control file and disable their monitoring. If the group option is set, only stop and disable monitoring of the services in the named group (all&quot; is not required in this case).</dd>
-<dt>stop name</dt>
-<dd> Stop the named service and disable its monitoring. The name is a service entry name from the monitrc file.</dd>
-<dt>restart all</dt>
-<dd> Stop and start <i>all</i> services. If the group option is set, only restart the services in the named group (&#8220;all&#8221; is not required in this case).</dd>
-<dt>restart name</dt>
-<dd> Restart the named service. The name is a service entry name from the monitrc file.</dd>
-<dt>monitor all</dt>
-<dd> Enable monitoring of all services listed in the control file. If the group option is set, only start monitoring of services in the named group (&#8220;all&#8221; is not required in this case).</dd>
-<dt>monitor name</dt>
-<dd> Enable monitoring of the named service. The name is a service entry name from the monitrc file. Monit will also enable monitoring of all services this service depends on.</dd>
-<dt>unmonitor all</dt>
-<dd> Disable monitoring of all services listed in the control file. If the group option is set, only disable monitoring of services in the named group (&#8220;all&#8221; is not required in this case).</dd>
-<dt>unmonitor name</dt>
-<dd> Disable monitoring of the named service. The name is a service entry name from the monitrc file. Monit will also disable monitoring of all services that depends on this service.</dd>
-<dt>status [name]</dt>
-<dd> Print service status information.</dd>
-<dt>summary [name]</dt>
-<dd> Print a short status summary.</dd>
-<dt>reload</dt>
-<dd> Reinitialize a running Monit daemon, the daemon will reread its configuration, close and reopen log files.</dd>
-<dt>quit</dt>
-<dd> Kill the Monit daemon process</dd>
-<dt>validate</dt>
-<dd> Check all services listed in the control file. This action is also the default behavior when Monit runs in daemon mode.</dd>
-<dt>procmatch regex</dt>
-<dd> Allows for easy testing of pattern for process match check. The command takes regular expression as an argument and displays all running processes matching the pattern.</dd></dl>
-<h2>THE MONIT CONTROL FILE</h2>
-<p> Monit is configured and controlled via a control file called <i>monitrc</i>. The default location for this file is ~/.monitrc. If this file does not exist, Monit will try /etc/monitrc, then <tt>@sysconfdir</tt>@/monitrc and finally ./monitrc. If you build Monit from source, the value of <tt>@sysconfdir</tt>@ can be given at configure time as ./configure --sysconfdir. For instance, using <i>./configure --sysconfdir /var/monit/etc</i> will make Monit search for <i>monitrc</i> in <i>/var/monit/etc</i> </p>
-<p> To protect the security of your control file and passwords the control file must have read-write permissions <i>no more than 0700</i> (u=xrw,g=,o=); Monit will complain and exit otherwise. </p>
-<p> When there is a conflict between the command-line arguments and the arguments in this file, the command-line arguments takes precedence. </p>
-<p> Monit uses its own Domain Specific Language (DSL); The control file consists of a series of service entries and global option statements. </p>
-<p> Comments begin with a <tt>'#'</tt> and extend through the end of the line. Otherwise the file consists of a series of service entries or global option statements in a free-format, token-oriented syntax. </p>
-<p> You can use noise keywords like <tt>'if'</tt>, <tt>'and'</tt>, <tt>'with(in)'</tt>, <tt>'has'</tt>, <tt>'us(ing|e)'</tt>, <tt>'on(ly)'</tt>, <tt>'then'</tt>, <tt>'for'</tt>, <tt>'of'</tt> anywhere in an entry to make it resemble English. They&#8217;re ignored, but can make entries much easier to read at a glance. Keywords are case insensitive. </p>
-<p> There are three kinds of tokens: <i>grammar</i>, <i>numbers</i> (i.e. decimal digit sequences) and <i>strings</i>. Strings can be either quoted or unquoted. A quoted string is bounded by double quotes and may contain whitespace (and quoted digits are treated as a string). An unquoted string is any whitespace-delimited token, containing characters and/or numbers. </p>
-<p> On a semantic level, the control file consists of three types of entries:</p>
-<dl>
-<dt>1. Global set-statements</dt>
-<dd> A global set-statement starts with the keyword <tt>&quot;set&quot;</tt> and the item to configure.</dd>
-<dt>2. Global include-statement</dt>
-<dd> The include statement consists of the keyword <tt>&quot;include&quot;</tt> and a glob string. This statement is used to include configure directives from separate files.</dd>
-<dt>3. One or more service entry statements.</dt>
-<dd> Each service entry consists of the keywords <tt>&quot;check&quot;</tt>, followed by the service type. Each entry requires a <code>unique</code> descriptive name, which may be freely chosen. This name is used by Monit to refer to the service internally and in all interactions with the user.</dd></dl>
-<p> Currently, nine types of check statements are supported:</p>
-<dl>
-<dt>1. CHECK PROCESS &lt;unique name&gt; &lt;PIDFILE &lt;path&gt; | MATCHING &lt;regex&gt;&gt;</dt>
-<dd> &lt;path&gt; is the absolute path to the program&#8217;s pid-file. A pid-file is a file, containing a Process&#8217;s unique ID. If the pid-file does not exist or does not contain the PID number of a running process, Monit will call the entry&#8217;s start method if defined. </dd>
-<p> &lt;regex&gt; is an alternative to using PID files and uses process name pattern matching to find the process to monitor. The first match is used so this form of check is most useful if the process name is unique. Pid-file should be used where possible as it defines expected pid exactly (pattern matching won&#8217;t be useful for processes which start a child process using fork/clone as the child will match the same pattern temporarily). You can test if a process match a pattern from the command-line using <tt>&quot;monit procmatch &quot;regex-pattern&quot;&quot;</tt>. This will lists all processes matching or not, the regex-pattern.</p>
-<dt>2. CHECK FILE &lt;unique name&gt; PATH &lt;path&gt;</dt>
-<dd> &lt;path&gt; is the absolute path to the file. If the file does not exist, Monit will call the entry&#8217;s start method if defined, if &lt;path&gt; does not point to a regular file type (for instance a directory), Monit will disable monitoring of this entry. If Monit runs in passive mode or the start methods is not defined, Monit will just send an alert on error.</dd>
-<dt>3. CHECK FIFO &lt;unique name&gt; PATH &lt;path&gt;</dt>
-<dd> &lt;path&gt; is the absolute path to the fifo. If the fifo does not exist, Monit will call the entry&#8217;s start method if defined, if &lt;path&gt; does not point to a fifo type (for instance a directory), Monit will disable monitoring of this entry. If Monit runs in passive mode or the start methods is not defined, Monit will just send an alert on error.</dd>
-<dt>4. CHECK FILESYSTEM &lt;unique name&gt; PATH &lt;path&gt;</dt>
-<dd> &lt;path&gt; is the path to the device/disk, mount point, file or a directory which is part of a filesystem. It is recommended to use a block special file directly (for example /dev/hda1 on Linux or /dev/dsk/c0t0d0s1 on Solaris, etc.) If you use a mount point (for example /data), note if the filesystem is unmounted the test will still be true because the mount point exist. </dd>
-<p> If the filesystem becomes unavailable, Monit will call the entry&#8217;s start method if defined. if &lt;path&gt; does not point to a filesystem, Monit will disable monitoring of this entry. If Monit runs in passive mode or the start methods is not defined, Monit will just send an alert on error.</p>
-<dt>5. CHECK DIRECTORY &lt;unique name&gt; PATH &lt;path&gt;</dt>
-<dd> &lt;path&gt; is the absolute path to the directory. If the directory does not exist, Monit will call the entry&#8217;s start method if defined. If &lt;path&gt; does not point to a directory, monit will disable monitoring of this entry. If Monit runs in passive mode or the start methods is not defined, Monit will just send an alert on error.</dd>
-<dt>6. CHECK HOST &lt;unique name&gt; ADDRESS &lt;host address&gt;</dt>
-<dd> The host address can be specified as a hostname string or as an IP-address string on a dotted decimal format. Such as, tildeslash.com or &#8220;64.87.72.95&#8221;.</dd>
-<dt>7. CHECK SYSTEM &lt;unique name&gt;</dt>
-<dd> The <i>unique name</i> is usually the local host name, but any descriptive name can be used. If you use the variable <tt>$HOST</tt> as the name, it will expand to the hostname. This check allows one to monitor general system resources such as CPU usage, total memory usage or load average. The <i>unique name</i> is used as the system hostname in mail alerts and as the initial name of the host entry in M/Monit.</dd>
-<dt>8. CHECK PROGRAM &lt;unique name&gt; PATH &lt;executable file&gt; [TIMEOUT &lt;number&gt; SECONDS]</dt>
-<dd> &lt;path&gt; is the absolute path to the executable program or script. The status test allows one to check the program&#8217;s exit status. If the program does not finish executing within &lt;number&gt; seconds, Monit will terminate it. The default program timeout is 300 seconds (5 minutes). The output of the program is recorded and made available in the User Interface and in alerts (up to 1kB).</dd>
-<dt>9. CHECK NETWORK &lt;unique name&gt; &lt;ADDRESS &lt;ipaddress&gt; | INTERFACE &lt;name&gt;&gt;</dt>
-<dd> &lt;ipaddress&gt; is the IPv4 or IPv6 address of the monitored network interface. It is also possible to use interface name, such as &#8220;eth0&#8221; on Linux.</dd></dl>
-<h2>LOGGING</h2>
-<p> Monit will log status and error messages to a log file. Use the <i>set logfile</i> statement in the monitrc control file. To setup Monit to log to its own logfile, use e.g. <i>set logfile /var/log/monit.log</i>. If <code>syslog</code> is given as a value for the <tt>&quot;-l&quot;</tt> command-line switch (or the keyword <i>set logfile syslog</i> is found in the control file) Monit will use the <code>syslog</code> system daemon to log messages with a priority assigned to each message based on the context. To turn off logging, simply do not set the logfile in the control file (and of course, do not use the -l switch) </p>
-<p> The format for logfile is: </p>
-<pre>
-    [date] priority : message
+<p>You can change some configuration directives via command-line switches, but for simplicity it is recommended that you put these in the control file.</p>
+<p>Monit will detach from the terminal and run as a background process, i.e. as a daemon process. As a daemon, Monit runs in cycles; It monitor services, then goes to sleep for a configured period, then wakes up and start monitoring again in an endless loop.</p> <h3>Options</h3>
+<p>The following options are recognized by Monit. However, it is recommended that you set options (when applicable) directly in the <i>.monitrc</i> control file.</p>
+<p><b>-c</b> <i>file</i> <br/> Use this control file</p>
+<p><b>-d</b> <i>n</i> <br/> Run Monit as a daemon once per <i>n</i> seconds. Or use <i>&quot;set</i> <br/> <i> daemon&quot;</i> in monitrc.</p>
+<p><b>-g</b> <i>name</i> <br/> Set group name for start, stop, restart, monitor, unmonitor, <br/> status and summary action.</p>
+<p><b>-l</b> <i>file</i> <br/> Print log information to this file. Or use <i>&quot;set log&quot;</i> <br/> in monitrc.</p>
+<p><b>-p</b> <i>pidfile</i> <br/> Use this lock file in daemon mode. Or use <i>&quot;set pidfile&quot;</i> <br/> in monitrc.</p>
+<p><b>-s</b> <i>statefile</i> <br/> Write state information to this file. Or use <i>&quot;set</i> <br/> <i> statefile&quot;</i> in monitrc.</p>
+<p><b>-B</b> <br/> Batch command line mode (no tabular output and no colors). Or <br/> use <i>&quot;set terminal batch&quot;</i> in monitrc.</p>
+<p><b>-I</b> <br/> Do not run in background mode (needed to run from init). Or use <br/> <i>&quot;set init&quot;</i> in monitrc.</p>
+<p><b>-i</b> <br/> Print Monit's unique ID</p>
+<p><b>-r</b> <br/> Reset Monit's unique ID. Use with caution</p>
+<p><b>-t</b> <br/> Run syntax check for the control file</p>
+<p><b>-v</b> <br/> Verbose mode, work noisy (diagnostic output)</p>
+<p><b>-vv</b> <br/> Very verbose mode, same as -v plus log stack-trace on error</p>
+<p><b>-H</b> <i>[filename]</i> <br/> Print MD5, SHA1, and SHA256 hashes of the file or of stdin if the <br/> filename is omitted; Monit will exit afterwards</p>
+<p><b>-V</b> <br/> Print version number and patch level</p>
+<p><b>-h</b> <br/> Print a help text</p> <h3>Arguments</h3>
+<p>Once you have Monit running as a daemon process, you can call Monit with one of the following arguments. Monit will then connect to the Monit daemon (on TCP port 127.0.0.1:2812 by default) and ask the Monit daemon to perform the requested action. In other words; calling monit without arguments starts the Monit daemon, and calling monit <i>with</i> arguments enables you to communicate with the Monit daemon process.</p>
+<dl> 
+<dt>start all</dt> 
+<dd>Start all services listed in the control file and enable monitoring for them. If the group option is set (<i>-g</i>), only start and enable monitoring of services in the named group (&quot;all&quot; is not required in this case).</dd> 
+<dt>start &lt;name|pattern&gt;</dt> 
+<dd>Start the named service and enable monitoring for it. The name is a service entry name from the monitrc file. You can use a regex pattern too (note that it is case insensitive).</dd> 
+<dt>stop all</dt> 
+<dd>Stop all services listed in the control file and disable their monitoring. If the group option is set, only stop and disable monitoring of the services in the named group (&quot;all&quot; is not required in this case).</dd> 
+<dt>stop &lt;name|pattern&gt;</dt> 
+<dd>Stop the named service and disable its monitoring. The name is a service entry name from the monitrc file. You can use a regex pattern too (note that it is case insensitive).</dd> 
+<dt>restart all</dt> 
+<dd>Stop and start <i>all</i> services. If the group option is set, only restart the services in the named group (&quot;all&quot; is not required in this case).</dd> 
+<dt>restart &lt;name|pattern&gt;</dt> 
+<dd>Restart the named service. The name is a service entry name from the monitrc file. You can use a regex pattern too (note that it is case insensitive).</dd> 
+<dt>monitor all</dt> 
+<dd>Enable monitoring of all services listed in the control file. If the group option is set, only start monitoring of services in the named group (&quot;all&quot; is not required in this case).</dd> 
+<dt>monitor &lt;name|pattern&gt;</dt> 
+<dd>Enable monitoring of the named service. The name is a service entry name from the monitrc file. Monit will also enable monitoring of all services this service depends on. You can use a regex pattern too (note that it is case insensitive).</dd> 
+<dt>unmonitor all</dt> 
+<dd>Disable monitoring of all services listed in the control file. If the group option is set, only disable monitoring of services in the named group (&quot;all&quot; is not required in this case).</dd> 
+<dt>unmonitor &lt;name|pattern&gt;</dt> 
+<dd>Disable monitoring of the named service. The name is a service entry name from the monitrc file. Monit will also disable monitoring of all services that depends on this service. You can use a regex pattern too (note that it is case insensitive).</dd> 
+<dt>status [name|pattern]</dt> 
+<dd>Print service status information.</dd> 
+<dt>summary [name|pattern]</dt> 
+<dd>Print a short status summary.</dd> 
+<dt>report [up | down | initialising | unmonitored | total]</dt> 
+<dd>Report services state. The output can easily be parsed by scripts. Without options, prints a short overview of the state of all services managed by Monit. The option, <i>up</i> prints the number of all services in this state, <i>down</i> likewise and so on.</dd> 
+<dt>reload</dt> 
+<dd>Reinitialise a running Monit daemon, the daemon will reread its configuration, close and reopen log files.</dd> 
+<dt>quit</dt> 
+<dd>Kill the Monit daemon process</dd> 
+<dt>validate</dt> 
+<dd>Check all services listed in the control file. This action is also the default behaviour when Monit runs in daemon mode.</dd> 
+<dt>procmatch &lt;regex&gt;</dt> 
+<dd>Allows for easy testing of pattern for process match check. The command takes regular expression as an argument and displays all running processes matching the pattern.</dd>
+</dl> <h2>THE MONIT CONTROL FILE</h2>
+<p>Monit is configured and controlled via a control file called <i>monitrc</i>. The default location for this file is ~/.monitrc. If this file does not exist, Monit will try /etc/monitrc, then @sysconfdir@/monitrc and finally ./monitrc. If you build Monit from source, the value of @sysconfdir@ can be given at configure time as ./configure --sysconfdir. For instance, using <i>./configure</i> <i>--sysconfdir /var/monit/etc</i> will make Monit search for <i>monitrc</i> in <i>/var/monit/etc</i></p>
+<p>To protect the security of your control file and passwords the control file must have read-write permissions <i>no more than 0700</i> (u=xrw,g=,o=); Monit will complain and exit otherwise.</p>
+<p>When there is a conflict between the command-line arguments and the arguments in this file, the command-line arguments takes precedence.</p>
+<p>Monit uses its own Domain Specific Language (DSL); The control file consists of a series of service entries and global option statements.</p>
+<p>Comments begin with a '#' and extend through the end of the line. Otherwise the file consists of a series of service entries or global option statements in a free-format, token-oriented syntax.</p>
+<p>You can use noise keywords like 'if', 'and', 'with(in)', 'has', 'us(ing|e)', 'on(ly)', 'then', 'for', 'of' anywhere in an entry to make it resemble English. They're ignored, but can make entries much easier to read at a glance. Keywords are case insensitive.</p>
+<p>There are three kinds of tokens: <i>grammar</i>, <i>numbers</i> (i.e. decimal digit sequences) and <i>strings</i>. Strings can be either quoted or unquoted. A quoted string is bounded by double quotes and may contain whitespace (and quoted digits are treated as a string). An unquoted string is any whitespace-delimited token, containing characters and/or numbers.</p>
+<p>On a semantic level, the control file consists of three types of entries:</p>
+<dl> 
+<dt>1. Global set-statements</dt> 
+<dd>A global set-statement starts with the keyword &quot;set&quot; and the item to configure.</dd> 
+<dt>2. Global include-statement</dt> 
+<dd>The include statement consists of the keyword &quot;include&quot; and a glob string. This statement is used to include configure directives from separate files.</dd> 
+<dt>3. One or more service entry statements.</dt> 
+
+</dl> <h3>Service checks</h3>
+<p>Each service entry consists of the keywords &quot;check&quot;, followed by the service type. Each entry requires a <b>unique</b> descriptive name, which may be freely chosen. This name is used by Monit to refer to the service internally and in all interactions with the user. The name is case insensitive.</p>
+<p>Currently, nine types of check statements are supported:</p>
+<p><i>Process</i></p>
+
+<pre>    CHECK PROCESS &lt;unique name&gt; &lt;PIDFILE &lt;path&gt; | MATCHING &lt;regex&gt;&gt;
 </pre>
-<p> for example: </p>
-<pre>
-    [CET Jan  5 18:49:29] info : 'mymachine' Monit started
+<p>&lt;path&gt; is the absolute path to the program's pid-file. A pid-file is a file, containing a Process's unique ID. If the pid-file does not exist or does not contain the PID number of a running process, Monit will call the entry's start method if defined.</p>
+<p>&lt;regex&gt; is an alternative to using PID files and uses process name pattern matching to find the process to monitor. The top-most matching parent with highest uptime is selected, so this form of check is most useful if the process name is unique. Pid-file should be used where possible as it defines expected PID exactly. You can test if a process match a pattern from the command-line using &quot;monit procmatch &quot;regex-pattern&quot;&quot;. This will lists all processes matching or not, the regex-pattern.</p>
+<p><i>File</i></p>
+
+<pre>    CHECK FILE &lt;unique name&gt; PATH &lt;path&gt;
 </pre>
-<h2>DAEMON MODE</h2>
-<p> Use </p>
-<pre>
- set daemon n (where n is a number in seconds)
+<p>&lt;path&gt; is the absolute path to the file. If the file does not exist, Monit will call the entry's start method if defined, if &lt;path&gt; does not point to a regular file type (for instance a directory), Monit will disable monitoring of this entry. If Monit runs in passive mode or the start method is not defined, Monit will just send an alert on error.</p>
+<p><i>Fifo</i></p>
+
+<pre>    CHECK FIFO &lt;unique name&gt; PATH &lt;path&gt;
 </pre>
-<p> to specify Monit&#8217;s poll cycle length and run Monit in daemon mode. You must specify a numeric argument which is a polling interval in seconds. In daemon mode, Monit detaches from the console, puts itself in the background and runs continuously, monitoring each specified service and then goes to sleep for the given poll interval, wakes up and start monitoring again in an endless cycle. </p>
-<p> Alternatively, you can use the <tt>&quot;-d&quot;</tt> command line switch to set the poll interval, but it is strongly recommended to set the poll interval in your <i>~/.monitrc</i> file, by using <i>set daemon</i>. </p>
-<p> Monit will then always start in daemon mode. If you do not use this statement and do not start monit with the -d option, Monit will just run through the service checks once and then exit. This might be useful in some situations, but Monit is primarily designed to run as a daemon process. </p>
-<p> Calling <tt>&quot;monit&quot;</tt> with a Monit daemon running in the background sends a wake-up signal to the daemon, forcing it to check services immediately. Calling <tt>&quot;monit&quot;</tt> with the quit argument will kill a running Monit daemon process instead of waking it up.</p>
-<h2>INIT SUPPORT</h2>
-<p> The <tt>&quot;set init&quot;</tt> statement prevents Monit from transforming itself into a daemon process. Instead Monit will run as a foreground process. (You should still use <tt>&quot;set daemon&quot;</tt> to specify the poll cycle). </p>
-<p> This is required to run Monit from init. Using init to start Monit is probably the best way to run Monit if you want to be certain that you always have a running Monit daemon on your system. Another option is to run Monit from crontab. In any case, you should make sure that the control file does not have any syntax errors before you start Monit from init or crontab (use <tt>&quot;monit -t&quot;</tt> to check). </p>
-<p> To setup Monit to run from init, you can either use the <tt>&quot;set init&quot;</tt> statement in Monit&#8217;s control file or use the <tt>&quot;-I&quot;</tt> option from the command line. Here is what you must add to <tt>&quot;/etc/inittab&quot;</tt>: </p>
-<pre>
-  # Run Monit in standard run-levels
+<p>&lt;path&gt; is the absolute path to the fifo. If the fifo does not exist, Monit will call the entry's start method if defined, if &lt;path&gt; does not point to a fifo type (for instance a directory), Monit will disable monitoring of this entry. If Monit runs in passive mode or the start method is not defined, Monit will just send an alert on error.</p>
+<p><i>Filesystem</i></p>
+
+<pre>    CHECK FILESYSTEM &lt;unique name&gt; PATH &lt;string&gt;
+</pre>
+<p>&lt;path&gt; is the path to the device/disk, mount point or NFS/CIFS/FUSE connection string. If the filesystem becomes unavailable, Monit will call the service's start method if defined. If Monit runs in passive mode or the start method is not defined, Monit will just send an alert on error.</p>
+<p><i>Directory</i></p>
+
+<pre>    CHECK DIRECTORY &lt;unique name&gt; PATH &lt;path&gt;
+</pre>
+<p>&lt;path&gt; is the absolute path to the directory. If the directory does not exist, Monit will call the entry's start method if defined. If &lt;path&gt; does not point to a directory, monit will disable monitoring of this entry. If Monit runs in passive mode or the start methods is not defined, Monit will just send an alert on error.</p>
+<p><i>Remote host</i></p>
+
+<pre>    CHECK HOST &lt;unique name&gt; ADDRESS &lt;host&gt;
+</pre>
+<p>The host address can be specified as a hostname string or as an IP-address string on a dotted decimal format. Such as, &quot;tildeslash.com&quot; or &quot;64.87.72.95&quot;.</p>
+<p><i>System</i></p>
+
+<pre>    CHECK SYSTEM &lt;unique name&gt;
+</pre>
+<p>The <i>unique name</i> is usually the local host name, but any descriptive name can be used. If you use the variable $HOST as the name, it will expand to the hostname. This check allows one to monitor general system resources such as CPU usage, total memory usage or load average. The <i>unique name</i> is used as the system hostname in mail alerts and as the initial name of the host entry in M/Monit.</p>
+<p><i>Program</i></p>
+
+<pre>    CHECK PROGRAM &lt;unique name&gt; PATH &lt;executable file&gt; [TIMEOUT &lt;number&gt; SECONDS]
+</pre>
+<p>&lt;path&gt; is the absolute path to the executable program or script. The status test allows one to check the program's exit status. If the program does not finish executing within &lt;number&gt; seconds, Monit will terminate it. The default program timeout is 300 seconds (5 minutes). The output of the program is recorded and made available in the User Interface and in alerts, by default up to 512 bytes. You can change the output limit using the set limits statement).</p>
+<p><i>Network</i></p>
+
+<pre>    CHECK NETWORK &lt;unique name&gt; &lt;ADDRESS &lt;ipaddress&gt; | INTERFACE &lt;name&gt;&gt;
+</pre>
+<p>&lt;ipaddress&gt; is the IPv4 or IPv6 address of the monitored network interface. It is also possible to use interface name, such as &quot;eth0&quot; on Linux.</p> <h2>LOGGING</h2>
+<p>Monit will log status and error messages to a file or via syslog. Use the <i>set log</i> statement in the monitrc control file.</p>
+<p>To setup Monit to log to its own file, use e.g. <i>set log</i> <i>/var/log/monit.log</i>. Note, the previous <i>set logfile</i> statement is deprecated, but can alternatively be used.</p>
+<p>If <b>syslog</b> is given as a value for the &quot;-l&quot; command-line switch or the keyword <i>set log syslog</i> is found in the control file, Monit will use the <b>syslog</b> system daemon to log messages with a priority assigned to each message based on the context.</p>
+<p>To turn off logging, simply do not set the log in the control file (and of course, do not use the -l switch)</p>
+<p>The format for an entry in the log file is:</p>
+
+<pre>    [date] priority : message
+</pre>
+<p>for example:</p>
+
+<pre>    [2020-08-12T16:35:00+0200] info : 'localhost' Monit started
+</pre> <h2>TERMINAL OUTPUT</h2>
+<p>Monit uses ANSI escape sequences to colorise important parts of the command-line output, if the terminal supports colors, and UTF-8 box characters for tabular output.</p>
+<p>If you want to process the monit CLI output in a script, you can use either the -B option or use the following statement in the monit configuration file to disable tabular output and colors completely:</p>
+
+<pre> SET TERMINAL BATCH
+</pre> <h2>DAEMON MODE</h2>
+<p>Use</p>
+
+<pre> SET DAEMON &lt;seconds&gt;
+     [[WITH] START DELAY &lt;seconds&gt;]
+</pre>
+<p>to specify Monit's poll cycle length and run Monit in daemon mode. You must specify a numeric argument which is a polling interval in seconds.</p>
+<p>In daemon mode, Monit detaches from the console, puts itself in the background and runs continuously, monitoring each specified service and then goes to sleep for the given poll interval, wakes up and start monitoring again in an endless cycle.</p>
+<p>Alternatively, you can use the &quot;-d&quot; command line switch to set the poll interval, but it is strongly recommended to set the poll interval in your <i>~/.monitrc</i> file, by using <i>set daemon</i>.</p>
+<p>Monit will then always start in daemon mode. If you do not use this statement and do not start monit with the -d option, Monit will just run through the service checks once and then exit. This might be useful in some situations, but Monit is primarily designed to run as a daemon process.</p>
+<p>Calling &quot;monit&quot; with a Monit daemon running in the background sends a wake-up signal to the daemon, forcing it to check services immediately. Calling &quot;monit&quot; with the quit argument will kill a running Monit daemon process instead of waking it up.</p>
+<p>The start delay option can be used to wait (once) before Monit starts checking services after system reboot. Monit will by default start checking services immediately at startup.</p> <h2>INIT SUPPORT</h2>
+<p>The &quot;set init&quot; statement prevents Monit from transforming itself into a daemon process. Instead Monit will run as a foreground process. (You should still use &quot;set daemon&quot; to specify the poll cycle).</p>
+<p>This is required to run Monit from init. Using init to start Monit is probably the best way to run Monit if you want to be certain that you always have a running Monit daemon on your system. Another option is to run Monit from crontab. In any case, you should make sure that the control file does not have any syntax errors before you start Monit from init or crontab (use &quot;monit -t&quot; to check).</p>
+<p>To setup Monit to run from init, you can either use the &quot;set init&quot; statement in Monit's control file or use the &quot;-I&quot; option from the command line. Here is what you must add to &quot;/etc/inittab&quot;:</p>
+
+<pre>  # Run Monit in standard run-levels
   mo:2345:respawn:/usr/local/bin/monit -Ic /etc/monitrc
 </pre>
-<p> After you have modified init&#8217;s configuration file, you can run the following command to re-examine /etc/inittab and start Monit: </p>
-<pre>
-  telinit q
+<p>After you have modified init's configuration file, you can run the following command to re-examine /etc/inittab and start Monit:</p>
+
+<pre>  telinit q
 </pre>
-<p> For systems without telinit: </p>
-<pre>
-  kill -1 1
+<p>For systems without telinit:</p>
+
+<pre>  kill -1 1
 </pre>
-<p> If Monit is used to monitor services that are also started at boot time (e.g. services started via SYSV init rc scripts or via inittab) then, in some cases, a race condition could occur. That is; if a service is slow to start, Monit can assume that the service is not running and possibly try to start it and raise an alert, while, in fact the service is already about to start or already in its startup sequence. Please see the FAQ for a solution to this problem. The short version is to start Monit on a higher run-level after system processes.</p>
-<h2>INCLUDE FILES</h2>
-<p> The Monit control file, <tt>&quot;monitrc&quot;</tt>, can include additional configuration files. This feature helps one to organize configuration into separate files instead of having everything in one file, if you like this kind of thing. Include statements can be placed at virtually any place in <tt>&quot;monitrc&quot;</tt> though the convention is at the bottom. The syntax is the following: </p>
-<pre>
-  include globstring
+<p>If Monit is used to monitor services that are also started at boot time (e.g. services started via SYSV init rc scripts or via inittab) then, in some cases, a race condition could occur. That is; if a service is slow to start, Monit can assume that the service is not running and possibly try to start it and raise an alert, while, in fact the service is already about to start or already in its startup sequence. Please see the FAQ for a solution to this problem. The short version is to start Monit on a higher run-level after system processes.</p> <h2>INCLUDE FILES</h2>
+<p>The Monit control file, &quot;monitrc&quot;, can include additional configuration files. This feature helps one to organise configuration into separate files instead of having everything in one file, if you like this kind of thing. Include statements can be placed at virtually any place in &quot;monitrc&quot; though the convention is at the bottom. The syntax is the following:</p>
+
+<pre>  INCLUDE &lt;globstring&gt;
 </pre>
-<p> The globstring is any kind of string as defined in <tt><a href="/docs/linux/man/7-glob/">glob</a>(7)</tt>. Thus, you can refer to a single file or you can load several files at once. If you want to use whitespace in your string the globstring needs to be embedded into quotes (&#8216;) or double quotes (&quot;). If the globstring matches a directory instead of a file, it is silently ignored. </p>
-<p> Any <i>include</i> statements in an included file are parsed as in the main control file. </p>
-<p> If the globstring matches several results, the files are included in a non sorted manner. If you need to rely on a certain order, you should avoid wild-card globbing and instead specify the full path of files included. </p>
-<p> An example, </p>
-<pre>
- include /etc/monit.d/*.cfg
+<p>The globstring is any kind of string as defined in <a href="/docs/linux/man/7-glob/">glob</a>(7). Thus, you can refer to a single file or you can load several files at once. If you want to use whitespace in your string the globstring needs to be embedded into quotes (') or double quotes (&quot;). If the globstring matches a directory instead of a file, it is silently ignored.</p>
+<p>Any <i>include</i> statements in an included file are parsed as in the main control file.</p>
+<p>If the globstring matches several results, the files are included in a non sorted manner. If you need to rely on a certain order, you should avoid wild-card globbing and instead specify the full path of files included.</p>
+<p>An example,</p>
+
+<pre> include /etc/monit.d/*.cfg
 </pre>
-<p> This will load any file matching the globstring. That is, all files in <i>/etc/monit.d</i> that ends with the prefix <i>.cfg</i>.</p>
-<h2>MONIT HTTPD</h2>
-<p> If specified in the control file, Monit will start with http support. You can then use Monit CLI to start and stop services, disable or enable service monitoring as well as view the status of each service. </p>
-<p> If http support is enabled over TCP rather than over a Unix Socket, you can also view Monit&#8217;s informative dashboard in your web browser. </p>
-<p> Note that if HTTP support is disabled, the Monit CLI interface will have reduced functionality, as most CLI commands (such as &#8220;monit status&#8221;) need to communicate with the Monit background process via the the HTTP interface. We strongly recommend having HTTP support enabled. If security is a concern, bind the HTTP interface to local host only or use Unix Socket so Monit is not accessible from the outside. </p>
-<p> Syntax for TCP port: </p>
-<pre><code>
-SET HTTPD PORT&lt;number&gt;[ADDRESS&lt;hostname | IP - address&gt;]
-                      [SSL&lt;ENABLE | DISABLE&gt;]
-                      [PEMFILE&lt;path&gt;]
-                      [CLIENTPEMFILE&lt;path&gt;]
-                      [ALLOWSELFCERTIFICATION]
-                      [SIGNATURE&lt;ENABLE | DISABLE&gt;] ALLOW&lt;user : password | IP - address | IP - range&gt; +
-</code></pre>
-<p> Example: </p>
-<pre>
- set httpd port 2812
-     allow username:password
+<p>This will load any file matching the globstring. That is, all files in <i>/etc/monit.d</i> that ends with the prefix <i>.cfg</i>.</p>
+<p>Up to 1024 include files are supported. If this limit is exceeded, Monit will report an error.</p> <h2>SSL OPTIONS</h2>
+<p>Common SSL/TLS options can be set using the following statement and will apply to all SSL connections made through Monit:</p>
+
+<pre>  SET &lt;SSL | TLS&gt; [OPTIONS] {
+      VERSION: &lt;AUTO | [-]SSLV2 | [-]SSLV3 | [-]TLSV1 | [-]TLSV11 | [-]TLSV12 | [-]TLSV13&gt;, ...
+      VERIFY: &lt;ENABLE | DISABLE&gt;
+      SELFSIGNED: &lt;ALLOW | REJECT&gt;
+      CIPHERS: &lt;string&gt;
+      PEMFILE: &lt;path&gt;
+      PEMCHAIN: &lt;path&gt;
+      PEMKEY: &lt;path&gt;
+      CLIENTPEMFILE: &lt;path&gt;
+      CACERTIFICATEFILE: &lt;path&gt;
+      CACERTIFICATEPATH: &lt;path&gt;
+  }
 </pre>
-<p> You can now use &lt;<a rel="nofollow" href="http://localhost:2812/">http://localhost:2812/</a>&gt; to access Monit&#8217;s web interface from a browser, after you have entered username and password as credentials. </p>
-<p> Syntax for Unix Socket: </p>
-<pre>
-  SET HTTPD UNIXSOCKET &lt;path&gt;
+<p><i>VERSION</i> set the specific SSL/TLS version to use. By default Monit uses AUTO. In AUTO mode, only TLS 1.2 and 1.3 are allowed, all other protocols are considered obsolete. If you want to use the obsolete protocol you must explicitly set the version. You can exclude the protocol using the &quot;-&quot; prefix. Exclude list example: <br/> set ssl { <br/> version: auto -sslv2 -sslv3 -tlsv1 -tlsv11 <br/> } Example of allowed protocols list: <br/> set ssl { <br/> version: tlsv12 tlsv13 <br/> }</p>
+<p><i>VERIFY</i> enable SSL server certificate verification. This will verify and report an error if the server certificate is not trusted, not valid or has expired. By default certificate verification is disabled, though we recommend enabling it, otherwise there is no guarantee that Monit speaks with the server you think it speaks with.</p>
+<p><i>SELFSIGNED</i> self-signed certificates are rejected by default. Use this option to allow self-signed certificates. Warning: not recommended in production for security reasons, as in such case the client cannot verify it talks to the correct server and attack types like man-in-the-middle or DNS hijacking are possible).</p>
+<p><i>CIPHERS</i> override default SSL/TLS ciphers.</p>
+<p><i>PEMFILE</i> set the path to the SSL server certificate &quot;database-file&quot; in PEM format. This options has effect only for the monit HTTP interface.</p>
+<p>As an alternative to setting <i>PEMFILE</i> with a combined chain-key file, <i>PEMCHAIN</i> and <i>PEMKEY</i> set the path to the SSL certificate chain respectively the server private key file in PEM format. This options has effect only for the monit HTTP interface.</p>
+<p><i>CLIENTPEMFILE</i> set the path to the PEM encoded SSL client certificates database file. If set, a client certificate authentication is enabled.</p>
+<p><i>CACERTIFICATEFILE</i> set the path to the PEM encoded file containing Certificate Authority (CA) certificates. Monit uses OpenSSL's default CA certificates if this options is not used (<i>openssl version -d</i> can be used to get the default CA certificates). Many distributions comes with SSL and CA certificates already setup and using this option is normally not necessary.</p>
+<p><i>CACERTIFICATEPATH</i> set the path to the directory containing Certificate Authority (CA) certificates. Monit uses OpenSSL's default CA certificates if this options is not used. Many distributions comes with SSL and CA certificates already setup and using this option is normally not necessary.</p>
+<p>The SSL options statement will globally apply to all SSL/TLS connection made through Monit. SSL options can also be set in a local check, in <i>mailserver</i> settings or in the <i>mmonit</i> statement, and will then override or extend the global settings.</p>
+<p>To set global SSL options, put this statement near the top of your <i>.monitrc</i> file:</p>
+
+<pre>    set ssl options {...}
+</pre>
+<p>Here is an example of setting both global and local SSL options:</p>
+
+<pre>    # Enable certificate verification for all SSL connections
+    # Self-signed certificates are not allowed by default
+    set ssl options {
+            verify: enable
+    }
+    # Verify certificate (via global setting)
+    # Allow self-signed certificate for this check
+    check host example with address example.com
+            if failed
+                    port 443
+                    protocol https
+                    with ssl options {selfsigned: allow}
+            then alert
+    # Do not verify example2.com's certificate (override global setting)
+    check host example2 with address example2.com
+            if failed
+                    port 443
+                    protocol https
+                    with ssl options {verify: disable}
+            then alert
+</pre> <h2>FIPS MODE</h2>
+<p>To enable FIPS mode (provided your OpenSSL library supports it), add this statement to Monit control file:</p>
+
+<pre>  SET FIPS
+</pre> <h2>MONIT HTTPD</h2>
+<p>If specified in the control file, Monit will start with HTTP support. You can then use Monit CLI to start and stop services, disable or enable service monitoring as well as view the status of each service.</p>
+<p>If HTTP support is enabled over TCP rather than over a Unix Socket, you can also view Monit's informative dashboard in your web browser.</p>
+<p>Note that if HTTP support is disabled, the Monit CLI interface will have reduced functionality, as most CLI commands (such as &quot;monit status&quot;) needs to communicate with the Monit background process via the HTTP interface. We strongly recommend having HTTP support enabled. If security is a concern, bind the HTTP interface to local host only or use Unix Socket so Monit is not accessible from the outside.</p> <h3>UNIX SOCKET</h3>
+<p>Syntax for Unix Socket:</p>
+
+<pre>  SET HTTPD UNIXSOCKET &lt;path&gt;
+      [UID &lt;uid | username&gt;]
+      [GID &lt;gid | groupname&gt;]
+      [PERMISSION &lt;octal number&gt;]
       ALLOW &lt;user:password&gt;+
 </pre>
-<p> Example: </p>
-<pre>
- set httpd unixsocket /var/run/monit.sock
+<p>Example:</p>
+
+<pre> set httpd unixsocket /var/run/monit.sock
      allow username:password
 </pre>
-<p> <code>Options</code>: </p>
-<p> <code>UNIXSOCKET</code> set the path to the Unix Socket Monit should bind to and listen on. </p>
-<p> <code>PORT</code> set the port Monit should bind to and listen on. Monit is usually setup on port 2812. </p>
-<p> <code>ADDRESS</code> make Monit listen on a specific interface only. For example if you <i>don&#8217;t</i> want to expose Monit&#8217;s web interface to the network, bind it to localhost only. Monit will accept connections on any address by default (if ADDRESS option is missing). </p>
-<p> For example to limit the web interface to localhost only: </p>
-<pre>
- set httpd
+<p><b>UNIXSOCKET</b> set the path to the Unix Socket Monit should bind to and listen on.</p>
+<p><b>UID</b> Socket owner (optional, defaults to the user who executes Monit)</p>
+<p><b>GID</b> Socket group (optional, defaults to primary group of the user who executes Monit)</p>
+<p><b>PERMISSION</b> Socket permissions - absolute octal mode (optional, process UMASK is applied by default)</p> <h3>TCP PORT</h3>
+<p>Syntax for TCP port:</p>
+
+<pre>  SET HTTPD PORT &lt;number&gt;
+      [ADDRESS &lt;hostname | IP-address&gt;]
+      [[with] SSL {pemfile: &lt;path&gt;}]
+      ALLOW &lt;user:password | IP-address | IP-range&gt;+
+</pre>
+<p><b>PORT</b> set the port Monit should bind to and listen on. Monit is usually setup on port 2812. Example:</p>
+
+<pre> set httpd port 2812
+     allow username:password
+</pre>
+<p>You can now use &lt;http://localhost:2812/&gt; to access Monit's web interface from a browser, after you have entered username and password as credentials. You might need to use double quotes around the password if it contains special chars such as &quot;p@ssw:r#&quot;.</p>
+<p><b>ADDRESS</b> make Monit listen on a specific interface only. For example if you <i>don't</i> want to expose Monit's web interface to the network, bind it to localhost only. Monit will accept connections on any addresses if the ADDRESS option is not used:</p>
+
+<pre> set httpd
      port 2812
      use address 127.0.0.1
      allow username:password
 </pre>
-<p> <code>SSL</code> enable TLS for Monit&#8217;s web interface. The <i></i><i>PEMFILE</i><i></i> option holds both the server&#8217;s private key and certificate. This file should be stored in a safe place on the filesystem and should have strict permissions, no more than 0700. </p>
-<p> For example: </p>
-<pre>
- set httpd
+<p>Monit HTTP over TCP supports both IP version 4 and 6. Support is transparent and does not require any special configuration. If the bind <i>address</i> is <b>not</b> specified as in this example:</p>
+
+<pre>  set httpd
+    port 2812
+    allow ...
+</pre>
+<p>Monit will bind to and listen on port 2812 on all interfaces, both IPv4 and IPv6 if available. To force Monit HTTP to only listen on and accept connections over IP version 6, specify an IPv6 address:</p>
+
+<pre>  set httpd
+    port 2812
+    use address &quot;fe80::222:19ff:fe53:6c59&quot;
+    allow ...
+</pre>
+<p>Likewise, to force Monit HTTP to only listen on and accept connections over IP version 4, specify an IPv4 address:</p>
+
+<pre>  set httpd
+    port 2812
+    use address 62.109.39.247
+    allow ...
+</pre>
+<p><i>SSL settings</i></p>
+<p><b>SSL</b> enable SSL/TLS for Monit's web interface. See options for full list of SSL options.</p>
+<p><i>PEMFILE</i> sets the path to the PEM encoded file, which contains the server's private key and certificate. This file should be stored in a safe place on the filesystem and should have strict permissions, no more than 0700.</p>
+<p>As an alternative <i>PEMCHAIN</i> and <i>PEMKEY</i> sets the path to separate PEM encoded certificate chain and private key file. The key file should be stored in a safe place on the filesystem and should have strict permissions, no more than 0700.</p>
+<p>Example for using pemfile:</p>
+
+<pre> set httpd
      port 2812
-     ssl enable
-     pemfile /etc/certs/monit.pem
+     with ssl {
+        pemfile: /etc/ssl/certs/monit.pem
+     }
      allow myuser:mypassword
 </pre>
-<p> You can now use &lt;<a rel="nofollow" href="https://localhost:2812/">https://localhost:2812/</a>&gt; to access the Monit web server over a TLS encrypted connection. </p>
-<p> OpenSSL FIPS is supported. To enable FIPS mode (provided your OpenSSL library supports it), add this statement to Monit control file: </p>
-<pre>
- SET FIPS
-</pre>
-<p> <code>CLIENTPEMFILE</code> client certificate based authentication. A connecting client has to provide a certificate known to Monit in order to connect. This file also needs to have all necessary CA certificates. By default self-signed client certificates are <code>not</code> allowed. If you want to use a self signed certificate from a client it has to be allowed explicitly with the <code>ALLOWSELFCERTIFICATION</code> statement. </p>
-<p> For example: </p>
-<pre>
- set httpd
+<p>Example for using separate certificate chain and key:</p>
+
+<pre> set httpd
      port 2812
-     ssl enable
-     pemfile /etc/certs/monit.pem
-     clientpemfile /etc/certs/monit-client.pem
+     with ssl {
+        pemchain: /etc/ssl/certs/monit.chain.pem
+        pemkey: /etc/ssl/certs/monit.key.pem
+     }
+     allow myuser:mypassword
 </pre>
-<p> <code>SIGNATURE</code> can be used to hide Monit version from the HTTP response header and error pages. For example: </p>
-<pre>
-  set httpd
+<p>You can now use &lt;https://localhost:2812/&gt; to access the Monit web server over a TLS encrypted connection.</p>
+<p>Self-signed server certificates note: The Monit CLI works on a client-server basis and uses the Monit HTTP GUI to collect status from the Monit daemon and pass commands like start/stop to it. As self-signed certificates are rejected by default for security reasons, the CLI won't work unless you explicitly allow it by using the <i>SELFSIGNED: ALLOW</i> option:</p>
+
+<pre>  set httpd
+     port 2812
+     with ssl {
+        pemfile: /etc/ssl/certs/monit.pem
+        selfsigned: allow
+     }
+     allow myuser:mypassword
+</pre>
+<p><b>CLIENTPEMFILE</b> enables a client certificate based authentication and sets the path to a PEM encoded database file, that contains a list of allowed client certificates. A connecting client has to provide a certificate known to Monit (listed in <i>clientpemfile</i>), otherwise it is rejected. This file must also include all necessary CA certificates. By default self-signed client certificates are <b>rejected</b> for security reasons, if you want to allow self-signed client certificates (recommended only for testing), you have to allow it explicitly using the <b>SELFSIGNED: ALLOW</b> option (see the example above). See your browser's documentation for how to import client certificate to it.</p>
+<p>Example:</p>
+
+<pre> set httpd
+     port 2812
+     with SSL {
+         pemfile:       /etc/ssl/certs/monit.pem
+         clientpemfile: /etc/ssl/certs/monit-client.pem
+     }
+</pre> <h3>Monit version signature</h3>
+<p><b>SIGNATURE</b> can be used to hide Monit version from the HTTP response header and error pages. For example:</p>
+
+<pre>  set httpd
     port 2812
     signature disable
     allow myuser:mypassword
+</pre> <h3>Authentication</h3>
+<p>Access to the Monit web interface is controlled primarily via the <b>ALLOW</b> option which is used to specify authentication and authorise only specific clients to connect.</p>
+<p>If the Monit command line interface is being used, at least one cleartext password is necessary (see below), otherwise the Monit command line interface will not be able to connect to the Monit web interface.</p>
+<p>Clients that try to connect to Monit, but submit a wrong username and/or password are logged with their IP-address.</p>
+<p><i>Client certificates</i></p>
+<p>This authentication method is a strong authentication mechanism and employ HTTPS client certificates to verify the authenticity of a connecting client. Clients must posses a Public Key Certificate known by Monit. The client must connect to Monit over SSL and Monit will ask the client to send its certificate. Upon receiving the certificate Monit compares the certificate to certificates located in the <i>CLIENTPEMFILE</i> file. Access is granted if the client certificate is in this file. See SSL settings for details.</p>
+<p><i>Basic Authentication</i></p>
+<p>Monit supports Basic Authentication as described in RFC 2617.</p>
+<p>In short; a server challenge a client (e.g. a Browser) to send authentication information (username and password) and if accepted, the server will allow the client access to the requested document.</p>
+<p>The biggest weakness with Basic Authentication is that username and password is sent in clear-text over the network (i.e. base64 encoded). It is therefore recommended that you do not use this authentication method unless you run Monit with <i>ssl</i> support. With ssl, it is safe to use Basic Authentication since <i>all</i> HTTP data, including Basic Authentication headers will be encrypted.</p>
+<p>Cleartext user and password</p>
+<p>Monit will use Basic Authentication if an allow statement contains a username and a password separated with a single ':' character.</p>
+<p>Note: Special characters can be used, but for non-alphanumerics the password has to be quoted.</p>
+<p>Syntax:</p>
+
+<pre> ALLOW &lt;username&gt;:&lt;password&gt;
 </pre>
-<h3>Authentication</h3>
-<p> Access to the Monit web interface is controlled primarily via the <code>ALLOW</code> option which is used to specify authentication and authorize only specific clients to connect. </p>
-<p> If the Monit command line interface is being used, at least one cleartext password is necessary (see bellow), otherwise the Monit command line interface will not be able to connect to the Monit web interface. </p>
-<p> Clients trying to connect to Monit, but submit a wrong username and/or password are logged with their IP-address. </p>
-<p> <i>Client certificates</i> </p>
-<p> This authentication method is a strong authentication mechanism and employ HTTPS client certificates to verify the authenticity of a connecting client. Clients must posses a Public Key Certificate known by Monit. The client must connect to Monit over SSL and Monit ask the client to send its certificate. Upon receiving the certificate Monit compares the certificate to certificates located in the <i></i><i>CLIENTPEMFILE</i><i></i> file. Access is granted if the client certificate is in this file. See <i></i><i>CLIENTPEMFILE</i><i></i> above for details. </p>
-<p> <i>Host and network allow list</i> </p>
-<p> Monit maintains an access-control list of hosts and networks allowed to connect. You can add as many hosts as you want to, but only hosts with a valid domain name or its IP address are allowed. </p>
-<p> Monit will query a name server to check any hosts trying to connect. If a host (client) is trying to connect, but cannot be found in the access list or cannot be resolved, Monit will shutdown the connection to the client promptly. </p>
-<p> Control file example: </p>
-<pre>
-  set httpd port 2812
+<p><i>Host and network allow list</i></p>
+<p>Monit maintains an access-control list of hosts and networks allowed to connect. You can add as many hosts as you want to, but only hosts with a valid domain name or its IP address are allowed.</p>
+<p>Monit will query a name server to check any hosts trying to connect. If a host (client) is trying to connect, but cannot be found in the access list or cannot be resolved, Monit will shutdown the connection to the client promptly.</p>
+<p>Control file example:</p>
+
+<pre>  set httpd port 2812
       allow localhost
       allow my.other.work.machine.com
       allow 10.1.1.1
       allow 192.168.1.0/255.255.255.0
       allow 10.0.0.0/8
 </pre>
-<p> Clients, not mentioned in the allow list, trying to connect to Monit will be denied access and are logged with their IP-address. </p>
-<p> <i>Basic Authentication</i> </p>
-<p> Monit supports Basic Authentication as described in RFC 2617. </p>
-<p> In short; a server challenge a client (e.g. a Browser) to send authentication information (username and password) and if accepted, the server will allow the client access to the requested document. </p>
-<p> The biggest weakness with Basic Authentication is that username and password is sent in clear-text over the network (i.e. base64 encoded). It is therefor recommended that you do not use this authentication method unless you run Monit with <i>ssl</i> support. With ssl, it is safe to use Basic Authentication since <i>all</i> http data, including Basic Authentication headers will be encrypted. </p>
-<p> Cleartext user and password </p>
-<p> Monit will use Basic Authentication if an allow statement contains a username and a password separated with a single &#8216;:&#8217; character. Special characters can be used, but for non-alphanumerics the password has to be quoted. </p>
-<p> Syntax: </p>
-<pre>
- ALLOW &lt;username&gt;:&lt;password&gt;
+<p>Clients, not mentioned in the allow list and trying to connect to Monit will be denied access and are logged with their IP-address.</p>
+<p>PAM</p>
+<p>PAM is supported on platforms which provide PAM (such as Linux, macOS, FreeBSD, NetBSD).</p>
+<p>Syntax:</p>
+
+<pre> ALLOW @&lt;group&gt;
 </pre>
-<p> PAM </p>
-<p> PAM is supported on platforms which provide PAM (such as Linux, Mac OS X, FreeBSD, NetBSD). </p>
-<p> Syntax: </p>
-<pre>
- ALLOW @&lt;group&gt;
-</pre>
-<p> where <tt>&quot;group&quot;</tt> is the group name allowed to access Monit&#8217;s web interface. Monit uses a PAM service called <i>monit</i> for PAM authentication, see the PAM manual page for detailed instructions on how to set the PAM service and PAM authentication plugins. </p>
-<p> Sample PAM service for Monit on Mac OS X (store as &#8220;/etc/pam.d/monit&#8221; file): </p>
-<pre>
-  # monit: auth account password session
-  auth       sufficient     pam_securityserver.so
-  auth       sufficient     pam_unix.so
+<p>where &quot;group&quot; is the group name allowed to access Monit's web interface. Monit uses a PAM service called <i>monit</i> for PAM authentication, see the PAM manual page for detailed instructions on how to set the PAM service and PAM authentication plugins.</p>
+<p>Sample PAM service for Monit on macOS (store as &quot;/etc/pam.d/monit&quot; file):</p>
+
+<pre>  # monit: auth account password session
+  #auth       sufficient     pam_securityserver.so
+  #auth       sufficient     pam_unix.so
+  auth       sufficient     pam_opendirectory.so
   auth       required       pam_deny.so
   account    required       pam_permit.so
+  password   required       pam_deny.so
+  session    required       pam_permit.so
 </pre>
-<p> And monitrc config which only allows group <tt>&quot;admin&quot;</tt> authenticated via PAM to access the web interface: </p>
-<pre>
-  set httpd
+<p>And a similar PAM service for Monit on Linux (store as &quot;/etc/pam.d/monit&quot; file):</p>
+
+<pre>  # monit: auth account password session
+  auth       sufficient   pam_unix2.so
+  auth       required     pam_deny.so
+  account    required     pam_permit.so
+  password   required     pam_deny.so
+  session    required     pam_permit.so
+</pre>
+<p>A &quot;monitrc&quot; config which only allows group &quot;admin&quot; and &quot;staff&quot; authenticated via PAM to access the web interface:</p>
+
+<pre>  set httpd
       port 2812
       allow @admin
+      allow @staff readonly
 </pre>
-<p> htpasswd file </p>
-<p> Alternatively you can use files in <tt>&quot;htpasswd&quot;</tt> format (one <i>user:passwd</i> entry per line), like so: <i>allow [cleartext|crypt|md5] /path [users]</i>. By default cleartext passwords are read. In case the passwords are digested it is necessary to specify the cryptographic method. If you do not want all users in the password file to have access to Monit you can specify only those users that should have access, in the allow statement. Otherwise all users are added. </p>
-<p> Example1: </p>
-<pre>
-  set httpd port 2812
-      allow hauk:password
+<p>htpasswd file</p>
+<p>Alternatively you store credentials in a &quot;htpasswd&quot; formatted file (one <i>user:passwd</i> entry per line), like so: <i>allow [cleartext|crypt|md5]</i> <i>/path [users]</i>. The default is cleartext passwords. In case passwords are digested it is necessary to specify the cryptographic method. If you do not want all users in the password file to have access to Monit, you can specify only those users that should have access in the allow statement. Otherwise all users are added.</p>
+<p>Example1:</p>
+
+<pre>  set httpd port 2812
       allow md5 /etc/httpd/htpasswd john paul ringo george
 </pre>
-<p> If you use this method together with a host list, then only clients from the listed hosts will be allowed to connect to the Monit http server and each client will be asked to provide a username and a password. </p>
-<p> Example2: </p>
-<pre>
-  set httpd port 2812
+<p>If you use this method together with a host list, then only clients from the listed hosts will be allowed to connect to the Monit HTTP server and each client will be asked to provide a username and a password.</p>
+<p>Example2:</p>
+
+<pre>  set httpd port 2812
       allow localhost
       allow 10.1.1.1
       allow hauk:&quot;passw@rd&quot;
 </pre>
-<p> If you only want to use Basic Authentication, then just provide allow entries with username and password or password files as in example 1 above. </p>
-<p> Read-only users </p>
-<p> Finally it is possible to define some users as read-only. A read-only user can read the Monit web pages but will <i>not</i> get access to push-buttons and cannot change a service from the web interface. </p>
-<pre>
-  set httpd port 2812
+<p>If you only want to use Basic Authentication, then just provide allow entries with username and password or password files as in example 1 above.</p>
+<p>Read-only users</p>
+<p>Further it is possible to define some users as read-only. A read-only user can read the Monit web pages but will <i>not</i> get access to push-buttons and cannot change a service from the web interface.</p>
+
+<pre>  set httpd port 2812
       allow admin:password
       allow hauk:password read-only
       allow @admins
       allow @users read-only
 </pre>
-<p> A user is set to read-only by using the <i>read-only</i> keyword <code>after</code> username:password. In the above example the user <i>hauk</i> is defined as a read-only user, while the <i>admin</i> user has all access rights.</p>
-<h2>ALERT MESSAGES</h2>
-<p> Monit will raise an alert in the following situations: </p>
-<pre>
- o A service does not exist (e.g. process is not running)
+<p>A user is set to read-only by using the <i>read-only</i> keyword <b>after</b> username:password. In the above example the user <i>hauk</i> is defined as a read-only user, while the <i>admin</i> user has all access rights.</p>
+<p>Read-only http server</p>
+<p>Finally is is possible to restrict the entire web interface as read-only. All users, regardless if defined with or without the <i>read-only</i> keyword, have only the permissions described above. When using this setting it is recommend to set up a <b>UNIXSOCKET</b> as well, otherwise the monit CLI will <b>not</b> work.</p>
+
+<pre>  set httpd
+      port 2812
+          read-only
+      unixsocket /run/monit.socket
+      allow @users
+</pre> <h2>ALERT MESSAGES</h2>
+<p>Monit will raise an alert in the following situations:</p>
+
+<pre> o A service does not exist (e.g. process is not running)
  o Cannot read service data (e.g. cannot get filesystem usage)
  o Execution of a service related script failed (e.g. start failed)
  o Invalid service type (e.g. if path points to directory instead of file)
@@ -362,1011 +490,1507 @@ SET HTTPD PORT&lt;number&gt;[ADDRESS&lt;hostname | IP - address&gt;]
  o Permission test failed (e.g. file mode doesn't match)
  o An UID test failed (e.g. file owned by different user)
  o A GID test failed (e.g. file owned by different group)
- o A process' PID changed out of Monit's control
- o A process' PPID changed out of Monit control
+ o A process's PID changed out of Monit's control
+ o A process's PPID changed out of Monit control
  o Too many service recovery attempts failed
  o A file content test found a match
  o Filesystem flags changed
  o A service action was performed by administrator
- o A network link failed
+ o A network link down or up
  o A network link capacity changed
  o A network link saturation failed
  o A network link upload/download rate failed
  o Monit was started, stopped or reloaded
 </pre>
-<p> To get an alert via e-mail, set the alert target using the global <tt>&quot;set alert&quot;</tt> statement (for all services) or the <tt>&quot;alert&quot;</tt> statement in the context of a service entry (for a single service).</p>
-<h3>Setting an alert recipient</h3>
-<p> If an event occurs, Monit will send an alert. There are two kinds of alert statement: global and local. </p>
-<p> Global syntax: </p>
-<p>SET ALERT mail &#8211; address [[NOT]{event, &#8230;}][REMINDER cycles]</p>
-<p> Example: </p>
-<pre>
- set alert foo@bar
+<p>To get an alert via e-mail, set the alert target using the global &quot;set alert&quot; statement (for all services) or the &quot;alert&quot; statement in the context of a service entry (for a single service).</p> <h3>Setting an alert recipient</h3>
+<p>If an event occurs, Monit will send an alert. There are two kinds of alert statement: global and local.</p>
+<p>Global syntax:</p>
+
+<pre> SET ALERT mail-address [[NOT] {event, ...}] [REMINDER cycles]
 </pre>
-<p> will send a default email to the address foo@bar whenever any event occurs on any service. </p>
-<p> If you want to send alert messages to more email addresses, add a <tt>&quot;set alert 'email'&quot;</tt> statement for each address. </p>
-<p> It is also possible to use the local alert statement in the context of a service check to enable alert for the given service only: </p>
-<p>ALERT mail &#8211; address [[NOT]{event, &#8230;}][REMINDER cycles]</p>
-<p> Local alert example: </p>
-<pre>
- check host myhost with address 1.2.3.4
+<p>Example:</p>
+
+<pre> set alert foo@bar
+</pre>
+<p>will send a default email to the address foo@bar whenever any event occurs on any service.</p>
+<p>If you want to send alert messages to more email addresses, add a &quot;set alert 'email'&quot; statement for each address.</p>
+<p>It is also possible to use the local alert statement in the context of a service check to enable alert for the given service only:</p>
+
+<pre> ALERT mail-address [[NOT] {event, ...}] [REMINDER cycles]
+</pre>
+<p>Local alert example:</p>
+
+<pre> check host myhost with address 1.2.3.4
      if failed port 3306 protocol mysql then alert
      if failed port 80 protocol http then alert
      alert foo@baz # Local service alert
 </pre>
-<p> You can combine global and local alert statements. If there is a conflict, the local alert has precedence and overrides the global statement. </p>
-<p> <i>Setting an event filter</i> </p>
-<p> If you only want an alert message sent for certain events, list them in an <tt>&quot;{event, ...}&quot;</tt> block, e.g.: </p>
-<pre>
- set alert foo@bar only on { timeout, nonexist }
+<p>You can combine global and local alert statements. If there is a conflict, the local alert has precedence and overrides the global statement.</p>
+<p><i>Setting an event filter</i></p>
+<p>If you only want an alert message sent for certain events, list them in an &quot;{event, ...}&quot; block, e.g.:</p>
+
+<pre> set alert foo@bar only on { timeout, nonexist }
 </pre>
-<p> The event list can also be negated to send alerts for all events <i>except</i> those which are listed, by prepending the list with the word <tt>&quot;not&quot;</tt>. For example, to receive all alerts except notification about Monit program start and stop: </p>
-<pre>
- set alert foo@bar but not on { instance }
+<p>The event list can also be negated to send alerts for all events <i>except</i> those which are listed, by prepending the list with the word &quot;not&quot;. For example, to receive all alerts except notification about Monit program start and stop:</p>
+
+<pre> set alert foo@bar but not on { instance }
 </pre>
-<p> Here is a list of all possible event types emitted by Monit. Values from the first column can be used in the event filter list mentioned above: </p>
-<p>Event : | Failure state : | Success state : &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; -action | &#8220;Action done&#8221; | &#8220;Action done&#8221; checksum | &#8220;Checksum failed&#8221; | &#8220;Checksum succeeded&#8221; bytein | &#8220;Download bytes exceeded&#8221; | &#8220;Download bytes ok&#8221; byteout | &#8220;Upload bytes exceeded&#8221; | &#8220;Upload bytes ok&#8221; connection | &#8220;Connection failed&#8221; | &#8220;Connection succeeded&#8221; content | &#8220;Content failed&#8221;, | &#8220;Content succeeded&#8221; data | &#8220;Data access error&#8221; | &#8220;Data access succeeded&#8221; exec | &#8220;Execution failed&#8221; | &#8220;Execution succeeded&#8221; fsflags | &#8220;Filesystem flags failed&#8221; | &#8220;Filesystem flags succeeded&#8221; gid | &#8220;GID failed&#8221; | &#8220;GID succeeded&#8221; icmp | &#8220;Ping failed&#8221; | &#8220;Ping succeeded&#8221; instance | &#8220;Monit instance changed&#8221; | &#8220;Monit instance changed not&#8221; invalid | &#8220;Invalid type&#8221; | &#8220;Type succeeded&#8221; link | &#8220;Link down&#8221; | &#8220;Link up&#8221; nonexist | &#8220;Does not exist&#8221; | &#8220;Exists&#8221; packetin | &#8220;Download packets exceeded&#8221; | &#8220;Download packets ok&#8221; packetout | &#8220;Upload packets exceeded&#8221; | &#8220;Upload packets ok&#8221; permission | &#8220;Permission failed&#8221; | &#8220;Permission succeeded&#8221; pid | &#8220;PID failed&#8221; | &#8220;PID succeeded&#8221; ppid | &#8220;PPID failed&#8221; | &#8220;PPID succeeded&#8221; resource | &#8220;Resource limit matched&#8221; | &#8220;Resource limit succeeded&#8221; saturation | &#8220;Saturation exceeded&#8221; | &#8220;Saturation ok&#8221; size | &#8220;Size failed&#8221; | &#8220;Size succeeded&#8221; speed | &#8220;Speed failed&#8221; | &#8220;Speed ok&#8221; status | &#8220;Status failed&#8221; | &#8220;Status succeeded&#8221; timeout | &#8220;Timeout&#8221; | &#8220;Timeout recovery&#8221; timestamp | &#8220;Timestamp failed&#8221; | &#8220;Timestamp succeeded&#8221; uid | &#8220;UID failed&#8221; | &#8220;UID succeeded&#8221; uptime | &#8220;Uptime failed&#8221; | &#8220;Uptime succeeded&#8221;</p>
-<p> Each alert recipient can have it&#8217;s own filter, for example: </p>
-<p>set alert foo @bar{nonexist, timeout, resource, icmp, connection} set alert security @bar on{checksum, permission, uid, gid} set alert admin @bar</p>
-<p> <i>Setting an error reminder</i> </p>
-<p> Monit by default sends just <i>one</i> notification if a service failed and another when/if it recover. If you want to be notified that the service is still in a failed state, you can use the reminder option in the alert statement: </p>
-<p>SET ALERT mail &#8211; address[WITH] REMINDER[ON] number[CYCLES]</p>
-<p> For example if you want to be notified each tenth cycle if a service remains in a failed state, you can use: </p>
-<pre>
- alert foo@bar with reminder on 10 cycles
+<p>Here is a list of all possible event types emitted by Monit. Values from the first column can be used in the event filter list mentioned above:</p>
+
+<pre> Event:     | Failure state:              | Success state:
+ ---------------------------------------------------------------------
+ action     | &quot;Action failed&quot;             | &quot;Action done&quot;
+ checksum   | &quot;Checksum failed&quot;           | &quot;Checksum succeeded&quot;
+ bytein     | &quot;Download bytes exceeded&quot;   | &quot;Download bytes ok&quot;
+ byteout    | &quot;Upload bytes exceeded&quot;     | &quot;Upload bytes ok&quot;
+ connection | &quot;Connection failed&quot;         | &quot;Connection succeeded&quot;
+ content    | &quot;Content failed&quot;,           | &quot;Content succeeded&quot;
+ data       | &quot;Data access error&quot;         | &quot;Data access succeeded&quot;
+ exec       | &quot;Execution failed&quot;          | &quot;Execution succeeded&quot;
+ fsflags    | &quot;Filesystem flags failed&quot;   | &quot;Filesystem flags succeeded&quot;
+ gid        | &quot;GID failed&quot;                | &quot;GID succeeded&quot;
+ icmp       | &quot;Ping failed&quot;               | &quot;Ping succeeded&quot;
+ instance   | &quot;Monit instance changed&quot;    | &quot;Monit instance changed not&quot;
+ invalid    | &quot;Invalid type&quot;              | &quot;Type succeeded&quot;
+ link       | &quot;Link down&quot;                 | &quot;Link up&quot;
+ nonexist   | &quot;Does not exist&quot;            | &quot;Exists&quot;
+ packetin   | &quot;Download packets exceeded&quot; | &quot;Download packets ok&quot;
+ packetout  | &quot;Upload packets exceeded&quot;   | &quot;Upload packets ok&quot;
+ permission | &quot;Permission failed&quot;         | &quot;Permission succeeded&quot;
+ pid        | &quot;PID failed&quot;                | &quot;PID succeeded&quot;
+ ppid       | &quot;PPID failed&quot;               | &quot;PPID succeeded&quot;
+ resource   | &quot;Resource limit matched&quot;    | &quot;Resource limit succeeded&quot;
+ saturation | &quot;Saturation exceeded&quot;       | &quot;Saturation ok&quot;
+ size       | &quot;Size failed&quot;               | &quot;Size succeeded&quot;
+ speed      | &quot;Speed failed&quot;              | &quot;Speed ok&quot;
+ status     | &quot;Status failed&quot;             | &quot;Status succeeded&quot;
+ timeout    | &quot;Timeout&quot;                   | &quot;Timeout recovery&quot;
+ timestamp  | &quot;Timestamp failed&quot;          | &quot;Timestamp succeeded&quot;
+ uid        | &quot;UID failed&quot;                | &quot;UID succeeded&quot;
+ uptime     | &quot;Uptime failed&quot;             | &quot;Uptime succeeded&quot;
 </pre>
-<p> Likewise if you want to be notified on each failed cycle, you can use: </p>
-<pre>
-  alert foo@bar with reminder on 1 cycle
+<p>Each alert recipient can have it's own filter, for example:</p>
+
+<pre> set alert foo@bar { nonexist, timeout, resource, icmp, connection }
+ set alert security@bar on { checksum, permission, uid, gid }
+ set alert admin@bar
 </pre>
-<h3>Disabling alerts for some service</h3>
-<p> To suppress alerts for some user and service, add the <tt>&quot;noalert&quot;</tt> statement in the context of a service check. </p>
-<pre>
- NOALERT mail-address
+<p><i>Setting an error reminder</i></p>
+<p>Monit by default sends just <i>one</i> notification if a service failed and another when/if it recovers. If you want to be notified that the service is still in a failed state, you can use the reminder option in the alert statement:</p>
+
+<pre> SET ALERT mail-address [WITH] REMINDER [ON] number [CYCLES]
 </pre>
-<p> Example (send all alerts to foo@bar except for service p3): </p>
-<pre>
- set alert foo@bar
+<p>For example if you want to be notified each tenth cycle if a service remains in a failed state, you can use:</p>
+
+<pre> alert foo@bar with reminder on 10 cycles
+</pre>
+<p>Likewise if you want to be notified on each failed cycle, you can use:</p>
+
+<pre>  alert foo@bar with reminder on 1 cycle
+</pre> <h3>Disabling alerts for some service</h3>
+<p>To suppress alerts for some user and service, add the &quot;noalert&quot; statement in the context of a service check.</p>
+
+<pre> NOALERT mail-address
+</pre>
+<p>Example (send all alerts to foo@bar except for service p3):</p>
+
+<pre> set alert foo@bar
  check process p1 with pidfile /var/run/p1.pid
  check process p2 with pidfile /var/run/p2.pid
  check process p3 with pidfile /var/run/p3.pid
      noalert foo@bar
+</pre> <h3>Message format</h3>
+<p>The alert message format can be modified by using the &quot;set mail-format&quot; statement:</p>
+
+<pre> SET MAIL-FORMAT {mail-format}
 </pre>
-<h3>Message format</h3>
-<p> The alert message format can be modified by using the <tt>&quot;set mail-format&quot;</tt> statement: </p>
-<pre>
- SET MAIL-FORMAT {mail-format}
+<p>Example:</p>
+
+<pre> set mail-format {
+      from: Monit Support &lt;monit@foo.bar&gt;
+  reply-to: support@domain.com
+   subject: $SERVICE $EVENT at $DATE
+   message: Monit $ACTION $SERVICE at $DATE on $HOST: $DESCRIPTION.
+            Yours sincerely,
+            monit
+ }
 </pre>
-<p> Example: </p>
-<p>set mail &#8211; format<br/>
-{<br/>
-from:<br/>
-    monit[at] foo.bar<br/>
-            reply &#8211;<br/>
-        to : support[at] domain.com<br/>
-                 subject : $SERVICE $EVENT at $DATE<br/>
-                               message : Monit $ACTION $SERVICE at $DATE on $HOST : $DESCRIPTION.Yours sincerely,<br/>
-        monit<br/>
-}</p>
-<p> The <i>from:</i> option is the sender&#8217;s email address. That is, the email address Monit will pretend it is sending alerts from. It does not have to be a real email-address only a proper formatted address. </p>
-<p> The <i>reply-to:</i> option can be used to set the reply-to mail header. </p>
-<p> The <i>subject:</i> option sets the message subject and must be on only <i>one</i> line. </p>
-<p> The <i>message:</i> option sets the mail body. This option should always be the last in a mail-format statement. The mail body can be as long as needed, but must <i>not</i> contain the block-closing &#8216;}&#8217; character. </p>
-<p> You need not use all options, only the option which you want to override. For example to globally change the senders address only: </p>
-<p>set mail &#8211; format<br/>
-{<br/>
-from:<br/>
-    bofh[at] foo.bar<br/>
-}</p>
-<p> The subject and body may contain <tt>$NAME</tt> variables, which are expanded by Monit. Here is a list of variables that can be used when composing an alert message.</p>
-<dl>
-<dt>&bull;</dt>
-<dd> <i></i>$EVENT<i></i> </dd>
-<p> A string describing the event that occurred.</p>
-<dt>&bull;</dt>
-<dd> <i></i>$SERVICE<i></i> </dd>
-<p> The service name</p>
-<dt>&bull;</dt>
-<dd> <i></i>$DATE<i></i> </dd>
-<p> The current time and date (RFC 822 date style).</p>
-<dt>&bull;</dt>
-<dd> <i></i>$HOST<i></i> </dd>
-<p> The name of the host Monit is running on</p>
-<dt>&bull;</dt>
-<dd> <i></i>$ACTION<i></i> </dd>
-<p> The name of the action which was done by Monit.</p>
-<dt>&bull;</dt>
-<dd> <i></i>$DESCRIPTION<i></i> </dd>
-<p> The description of the error condition</dl>
-<h3>Setting a mail server for alert delivery</h3>
-<p> The mail server Monit should use to send alert messages is defined with a <tt>&quot;set mailserver&quot;</tt> statement: </p>
-<p>SET MAILSERVER&lt;hostname | ip &#8211; address[PORT number][USERNAME string]<br/>
-                                      [PASSWORD string][using SSLAUTO | SSLV2 | SSLV3 | TLSV1 | TLSV11 | TLSV12]<br/>
-                                      [CERTMD5 checksum]&gt;,<br/>
-    &#8230;<br/>
-        [with TIMEOUT X SECONDS]<br/>
-        [using HOSTNAME hostname]</p>
-<p> Multiple mail servers can be set by using a comma separated list. If Monit cannot connect to the first server, it will try the next in the list and so on. </p>
-<p> The port statement allows to override the default SMTP port (465 for SSL, or 25 for TLS and non secure connection). </p>
-<p> Monit supports AUTH PLAIN and AUTH LOGIN for SMTP authentication. You can set a username and a password using the USERNAME and PASSWORD options. </p>
-<p> You can enable SSL or TLS with optional certificate checksum. </p>
-<p> The default connection timeout is 5 seconds. You can rise this limit using the TIMEOUT option. </p>
-<p> Example (setting two mail servers for failover): </p>
-<pre>
- set mailserver smtp.gmail.com, smtp.other.host
+<p>The <i>from:</i> option is the sender's email address for Monit alerts. A sender's name is optional, but if used, requires that the subsequent email-address is enclosed in angle brackets as in the example above.</p>
+<p>The <i>reply-to:</i> option can be used to set the reply-to mail header, optionally with a name.</p>
+<p>The <i>subject:</i> option sets the message subject and must be on only <i>one</i> line.</p>
+<p>The <i>message:</i> option sets the mail body. This option should always be the last in a mail-format statement. The mail body can be as long as needed, but must <i>not</i> contain the block-closing '}' character.</p>
+<p>You need not use all options, only the option which you want to override. For example to globally change the sender address only:</p>
+
+<pre> set mail-format { from: bofh@foo.bar }
 </pre>
-<p> By default, Monit uses the local host name in SMTP HELO/EHLO and in the Message-ID header. You can override this using the HOSTNAME option.</p>
-<h3>Event queue</h3>
-<p> If no mail server is available, Monit <i>can</i> queue events in the local file-system for retry until the mail server recovers. </p>
-<p> If Monit is used with M/Monit, the event queue provides a safe event store for M/Monit in the case of temporary problems. </p>
-<p> The event queue is persistent across Monit restarts and provided that the back-end filesystem is persistent, across system restart as well. </p>
-<p> By default, the queue is disabled and if the alert handler fails, Monit will simply drop the alert message. </p>
-<p> To enable the event queue, add the following statement: </p>
-<pre>
- SET EVENTQUEUE BASEDIR &lt;path&gt; [SLOTS &lt;number&gt;]
+<p>The subject and body may contain $NAME variables, which are expanded by Monit. Here is a list of variables that can be used when composing an alert message.</p>
+<ul> <li><i>$EVENT</i><i></i> <p>A string describing the event that occurred.</p> </li> <li><i>$SERVICE</i><i></i> <p>The service name</p> </li> <li><i>$DATE</i><i></i> <p>The current time and date (RFC 822 date style).</p> </li> <li><i>$HOST</i><i></i> <p>The name of the host Monit is running on</p> </li> <li><i>$ACTION</i><i></i> <p>The name of the action which was done by Monit.</p> </li> <li><i>$DESCRIPTION</i><i></i> <p>The description of the error condition</p> </li>
+</ul> <h3>Setting a mail server for alert delivery</h3>
+<p>The mail server Monit should use to send alert messages is defined with a &quot;set mailserver&quot; statement:</p>
+
+<pre> SET MAILSERVER
+        &lt;hostname|ip-address&gt;
+        [PORT number]
+        [USERNAME string] [PASSWORD string]
+        [using SSL [with options {...}]
+        [CERTIFICATE CHECKSUM [MD5|SHA1|SHA256] &lt;hash&gt;],
+        ...
+   [with TIMEOUT X SECONDS]
+   [using HOSTNAME hostname]
 </pre>
-<p> The &lt;path&gt; is the path to the directory where events will be stored. </p>
-<p> Optionally if you want to limit the queue size, use the slots option to only store up to <i>number</i> event messages. </p>
-<p> Example: </p>
-<pre>
-  set eventqueue basedir /var/monit slots 5000
+<p>Multiple mail servers can be set by using a comma separated list. If Monit cannot connect to the first server, it will try the next in the list and so on.</p>
+<p>The port statement allows one to override the default SMTP port (465 for SSL, or 25 for TLS and non secure connection).</p>
+<p>Monit supports AUTH PLAIN and AUTH LOGIN for SMTP authentication. You can set a username and a password using the USERNAME and PASSWORD options.</p>
+<p>You can set SSL/TLS options for the connection and also check a SSL certificate checksum.</p>
+<p>The default connection timeout is 30 seconds. You can change this limit using the TIMEOUT option.</p>
+<p>Example (setting two mail servers for failover):</p>
+
+<pre> set mailserver smtp.gmail.com, smtp.other.host
 </pre>
-<p> If you are running more then one Monit instance on the same machine, you <code>must</code> use separated event queue directories.</p>
-<h2>SERVICE METHODS</h2>
-<p> Each service can have associated <i>start</i>, <i>stop</i> and <i>restart</i> methods which Monit can use to execute action on the service. </p>
-<p> Syntax: </p>
-<p> &lt;START | STOP | RESTART&gt; [PROGRAM] = &#8220;program&#8221;<br/>
-        [[AS] UID &lt;number | string&gt;]<br/>
-        [[AS] GID &lt;number | string&gt;]<br/>
-        [[WITH] TIMEOUT &lt;number&gt; SECOND(S)]</p>
-<p> If the <tt>&quot;program&quot;</tt> is a shell script it must begin with <tt>&quot;#!&quot;</tt> and the remainder of the first line must specify an interpreter for the program. e.g. <tt>&quot;#!/bin/sh&quot;</tt> </p>
-<p> The <tt>&quot;program&quot;</tt> must also be executable (for example mode 0755). </p>
-<p> It&#8217;s possible to write scripts directly into the <i>program</i> this way: </p>
-<pre>
- stop = &quot;/bin/bash -c 'kill -s SIGTERM `cat /var/run/process.pid`'&quot;
+<p>By default, Monit uses the local host name in SMTP HELO/EHLO and in the Message-ID header. You can override this using the HOSTNAME option.</p> <h3>Event queue</h3>
+<p>If no mail server is available, Monit <i>can</i> queue events in the local file-system for retry until the mail server recovers.</p>
+<p>If Monit is used with M/Monit, the event queue provides a safe event store for M/Monit in the case of temporary problems.</p>
+<p>The event queue is persistent across Monit restarts and provided that the back-end filesystem is persistent, across system restart as well.</p>
+<p>By default, the queue is disabled and if the alert handler fails, Monit will simply drop the alert message.</p>
+<p>To enable the event queue, add the following statement:</p>
+
+<pre> SET EVENTQUEUE BASEDIR &lt;path&gt; [SLOTS &lt;number&gt;]
 </pre>
-<p> By default the program is executed as the user under which Monit is running. If Monit is running as root, you may optionally specify the <i></i><i>UID</i><i></i> and <i></i><i>GID</i><i></i> the executed program should switch to. </p>
-<p> Example: </p>
-<pre>
- check process mmonit with pidfile /usr/local/mmonit/mmonit/logs/mmonit.pid
+<p>The &lt;path&gt; is the path to the directory where events will be stored.</p>
+<p>Optionally if you want to limit the queue size, use the slots option to only store up to <i>number</i> event messages.</p>
+<p>Example:</p>
+
+<pre>  set eventqueue basedir /var/monit slots 5000
+</pre>
+<p>If you are running more then one Monit instance on the same machine, you <b>must</b> use separated event queue directories.</p> <h2>SERVICE METHODS</h2>
+<p>Each service can have associated <i>start</i>, <i>stop</i> and <i>restart</i> methods which Monit can use to execute action on the service.</p>
+<p>Syntax:</p>
+
+<pre> &lt;START | STOP | RESTART&gt; [PROGRAM] = &quot;program&quot;
+        [[AS] UID &lt;number | string&gt;]
+        [[AS] GID &lt;number | string&gt;]
+        [[WITH] TIMEOUT &lt;number&gt; SECOND(S)]
+</pre>
+<p>If the &quot;program&quot; is a shell script it must begin with &quot;#!&quot; and the remainder of the first line must specify an interpreter for the program. e.g. &quot;#!/bin/sh&quot;</p>
+<p>The &quot;program&quot; must also be executable (for example mode 0755).</p>
+<p>It's possible to write scripts directly into the <i>program</i> this way:</p>
+
+<pre> stop = &quot;/bin/sh -c 'kill -s SIGTERM `cat /var/run/process.pid`'&quot;
+</pre>
+<p>By default the program is executed as the user under which Monit is running. If Monit is running as root, you may optionally specify the <i>UID</i> and <i>GID</i> the executed program should switch to.</p>
+<p>Example:</p>
+
+<pre> check process mmonit with pidfile /usr/local/mmonit/mmonit/logs/mmonit.pid
    start program = &quot;/usr/local/mmonit/bin/mmonit&quot; as uid &quot;mmonit&quot; and gid &quot;mmonit&quot;
    stop program = &quot;/usr/local/mmonit/bin/mmonit stop&quot; as uid &quot;mmonit&quot; and gid &quot;mmonit&quot;
 </pre>
-<p> In the case of a process check, Monit will wait up to 30 seconds for the start/stop action to finish before giving up and report an error. You can override this timeout using the <i></i><i>TIMEOUT</i><i></i> option. </p>
-<p> Example: </p>
-<pre>
- check process foobar with pidfile /var/run/foobar.pid
+<p>In the case of a process check, Monit will wait up to 30 seconds for the start/stop action to finish before giving up and report an error. You can override this timeout using the <i>TIMEOUT</i> option or globally using the set limits.</p>
+<p>Example:</p>
+
+<pre> check process foobar with pidfile /var/run/foobar.pid
    start program = &quot;/etc/init.d/foobar start&quot; with timeout 60 seconds
    stop program = &quot;/etc/init.d/foobar stop&quot;
+</pre> <h2>SERVICE POLL TIME</h2>
+<p>Services are checked regularly in an interval defined by the &quot;set daemon n&quot; statement. Checks are performed in the same order as they are written in the &quot;.monitrc&quot; file, except if dependencies are setup between services, where pre-requisite services are tested first.</p>
+<p>It is possible to modify a service check schedule by using the &quot;every&quot; statement.</p>
+<p>There are three variants:</p>
+<dl> 
+<dt>1. A poll cycle multiple</dt> 
+<dd> <pre> EVERY [number] CYCLES
+    </pre> </dd> 
+<dt>2. Cron-style</dt> 
+<dd> <pre> EVERY [cron]
+    </pre> </dd> 
+<dt>3. Negative Cron-style (do-not-check)</dt> 
+<dd> <pre> NOT EVERY [cron]
+    </pre> </dd>
+</dl>
+<p>A cron-style string consist of 5 fields separated with white-space. All fields are required:</p>
+
+<pre> Name:        | Allowed values:            | Special characters:
+ ---------------------------------------------------------------
+ Minutes      | 0-59                       | * - , /
+ Hours        | 0-23                       | * - , /
+ Day of month | 1-31                       | * - , /
+ Month        | 1-12 (1=jan, 12=dec)       | * - , /
+ Day of week  | 0-6 (0=sunday, 6=saturday) | * - , /
 </pre>
-<h2>SERVICE POLL TIME</h2>
-<p> Services are checked in regular intervals by the <tt>&quot;set daemon n&quot;</tt> statement. Checks are performed in the same order as they are written in the <tt>&quot;.monitrc&quot;</tt> file, except if dependencies are setup between services. </p>
-<p> It is possible to modify a service check schedule by using the <tt>&quot;every&quot;</tt> statement. </p>
-<p> There are three variants:</p>
-<dl>
-<dt>1. custom interval based on a poll cycle multiple</dt>
-<dd>
-<pre>
- EVERY [number] CYCLES
+<p>The special characters:</p>
+
+<pre> Character:   | Description:
+ ---------------------------------------------------------------
+ * (asterisk) | The asterisk indicates that the expression will
+              | match for all values of the field; e.g., using
+              | an asterisk in the 4th field (month) would
+              | indicate every month.
+ - (hyphen)   | Hyphens are used to define ranges. For example,
+              | 8-9 in the hour field indicate between 8AM and
+              | 9AM. Note that range is from start time until
+              | and including end time. That is, from 8AM and
+              | until 10AM unless minutes are set. Another
+              | example, 1-5 in the weekday field, specify from
+              | monday to friday (including friday).
+ , (comma)    | Comma are used to specify a sequence. For
+              | example 17,18 in the day field indicate the
+              | 17th and 18th day of the month. A sequence can
+              | also include ranges. For example, using 1-5,0
+              | in the weekday field indicate monday to friday
+              | and sunday.
+ / (slash)    | Slash specifies step values. Used with asterisk
+              | or ranges to define intervals. For example,
+              | */5 in the minute field means &quot;every 5
+              | minutes&quot; (0,5,10,15...). The format N-M/S
+              | means &quot;every S-th value in the range N to M&quot;.
+              | For example, 10-30/5 in the minute field means
+              | 10,15,20,25,30.
 </pre>
-</dd><dt>2. check is schedule based on a cron-style string</dt>
-<dd>
-<pre>
- EVERY [cron]
+<p>Example 1: Check once per two cycles</p>
+
+<pre> check process nginx with pidfile /var/run/nginx.pid
+    every 2 cycles
 </pre>
-</dd><dt>3. do-not-check schedule based on a cron-style string</dt>
-<dd>
-<pre>
- NOT EVERY [cron]
+<p>Example 2: Run a report (once) every monday at 08:15</p>
+
+<pre> check program weekly_report with 
+        path /var/monit/programs/weekly_report.sh
+    every &quot;15 8 * * 1&quot;
+    if status != 0 then alert
 </pre>
-</dd></dl>
-<p> A cron-style string, consist of 5 fields separated with white-space. All fields are required: </p>
-<p>Name : | Allowed values : | Special characters : &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; &#8212; -Minutes | 0 &#8211; 59 | *-,<br/>
-    Hours | 0 &#8211; 23 | *-,<br/>
-    Day of month | 1 &#8211; 31 | *-,<br/>
-    Month | 1 &#8211; 12(1 = jan, 12 = dec) | *-,<br/>
-    Day of week | 0 &#8211; 6(0 = sunday, 6 = saturday) | *-,</p>
-<p> The special characters: </p>
-<p> Character:   | Description:<br/>
- &#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;<br/>
- * (asterisk) | The asterisk indicates that the expression will<br/>
-              | match for all values of the field;<br/>
- e.g., using | an asterisk in the 4th field(month) would | indicate every month.- (hyphen) | Hyphens are used to define ranges.For example,<br/>
-     | 8 &#8211; 9 in the hour field indicate between 8AM and<br/>
-         | 9AM. Note that range is from start time until and | including end time.That is,<br/>
-     from 8AM and until<br/>
-                      | 10AM unless minutes are set.Another example,<br/>
-     | 1 &#8211; 5 in the weekday field, specify from monday to | friday(including friday)., (comma) | Comma are used to specify a sequence.For example | 17, 18 in the day field indicate the 17th and 18th | day of the month.A sequence can also include | ranges.For example, using 1 &#8211; 5, 0 in the weekday | field indicate monday to friday and sunday.</p>
-<p> Example 1: Check once per two cycles </p>
-<pre>
- check process nginx with pidfile /var/run/nginx.pid
-       every 2 cycles
+<p>Example 3: Check every 5 minutes</p>
+
+<pre> check process app with pidfile /var/run/app.pid
+    every &quot;*/5 * * * *&quot;
 </pre>
-<p> Example 2: Check every workday 8AM-7PM </p>
-<pre>
- check program checkOracleDatabase
-        with path /var/monit/programs/checkoracle.pl
-       every &quot;* 8-19 * * 1-5&quot;
+<p>Example 4: Check every 15 minutes during business hours (9AM-5PM) on weekdays</p>
+
+<pre> check process webapp with pidfile /var/run/webapp.pid
+    every &quot;*/15 9-17 * * 1-5&quot;
 </pre>
-<p> Example 3: Do not run the check in the backup window on Sunday 0AM-3AM </p>
-<pre>
- check process mysqld with pidfile /var/run/mysqld.pid
-       not every &quot;* 0-3 * * 0&quot;
+<p>Example 5: Do not run checks during backup window (Sunday 0AM-3AM). Note: We recommend using &quot;not every&quot; with hourly/daily ranges rather than minute-level precision, as checks will run every poll cycle when outside the exclusion window.</p>
+
+<pre> check process mysqld with pidfile /var/run/mysqld.pid
+    not every &quot;* 0-3 * * 0&quot;
 </pre>
-<p> Limitations: </p>
-<p> The current scheduler is poll cycle based. When a service check is constraint with the <i>every cron</i> statement, Monit will check whether the current time match the cron-string pattern. If it does, the check is performed, otherwise it is skipped. The cron specification thus does not guarantee when exactly the test will run, this depends on the default poll time and the length of the check cycle. In other words, we cannot guarantee that Monit will run on a specific time. Therefor we <code>strongly</code> recommend to use an asterix in the minute field or at minimum a range, e..g. 0-15. <code>Never</code> use a specific minute as Monit may not run on that minute. </p>
-<p> We will address this limitation in a future release and convert the scheduler from serial polling into a parallel non-blocking scheduler where checks are guaranteed to run on time and with seconds resolution.</p>
-<h2>SERVICE GROUPS</h2>
-<p> Service entries in the control file, <i>monitrc</i>, can be grouped together by the <i>group</i> statement. The syntax is simply (keyword in capital): </p>
-<pre>
-  GROUP groupname
+<p>Frequency note:</p>
+<p>The &quot;every&quot; statement with cron-style scheduling follows crontab semantics: Monit will execute the check at most once per minute at the scheduled time, regardless of the poll cycle setting. For example, if the poll cycle is 30 seconds and the check is scheduled with &quot;every '15 8 * * 1'&quot;, it will run only once at 08:15 on Monday, not twice within that minute. This once-per-minute behavior is ideal for scheduled tasks that should run at a specific time, such as the weekly report in example 2 above.</p>
+<p>In contrast, the &quot;not every&quot; statement is evaluated on every poll cycle, making it ideal for defining maintenance or backup windows. For example, &quot;not every '* 2-5 * * *'&quot; will skip checks during the 2AM-5AM window, testing on every poll cycle whether to skip or proceed. This is more efficient than minute-level cron scheduling for exclusion windows.</p>
+<p>Mixing cycle-based and cron-style scheduling:</p>
+<p>If you use cron-style &quot;every&quot; scheduling for some services, be aware that it may affect the timing of services using &quot;every [number] cycles&quot;. A cron match will wake up Monit to run the scheduled check, and this extra poll cycle also advances the cycle counter for <i>all</i> services. For example, if a service is set to &quot;every &quot;* * * * *&quot;&quot; (checking every minute), Monit will wake up every minute, and a service configured with &quot;every 10 cycles&quot; will reach its cycle count faster than expected. If you need precise time-based scheduling, use cron-style &quot;every&quot; instead of cycle-based &quot;every&quot;.</p> <h2>SERVICE GROUPS</h2>
+<p>Service entries in the control file, <i>monitrc</i>, can be grouped together by the <i>group</i> statement. The syntax is simply (keyword in capital):</p>
+
+<pre>  GROUP groupname
 </pre>
-<p> With this statement it is possible to group similar service entries together and manage them as a whole. Monit provides functions to start, stop, restart, monitor and unmonitor a group of services, like so: </p>
-<p> To start a group of services from the console: </p>
-<pre>
-  monit -g &lt;groupname&gt; start
+<p>With this statement it is possible to group similar service entries together and manage them as a whole. Monit provides functions to start, stop, restart, monitor and unmonitor a group of services, like so:</p>
+<p>To start a group of services from the console:</p>
+
+<pre>  monit -g &lt;groupname&gt; start
 </pre>
-<p> To stop a group of services: </p>
-<pre>
-  monit -g &lt;groupname&gt; stop
+<p>To stop a group of services:</p>
+
+<pre>  monit -g &lt;groupname&gt; stop
 </pre>
-<p> To restart a group of services: </p>
-<pre>
-  monit -g &lt;groupname&gt; restart
+<p>To restart a group of services:</p>
+
+<pre>  monit -g &lt;groupname&gt; restart
 </pre>
-<p> A service can be added to multiple groups by using more than one group statement: </p>
-<pre>
-  group www
+<p>A service can be added to multiple groups by using more than one group statement:</p>
+
+<pre>  group www
   group filesystem
+</pre> <h2>SERVICE MONITORING MODE</h2>
+<p>Monit supports two monitoring modes: <i>active</i> and <i>passive</i>.</p>
+<p>Syntax:</p>
+
+<pre>  MODE &lt;ACTIVE | PASSIVE&gt;
 </pre>
-<h2>SERVICE MONITORING MODE</h2>
-<p> Monit supports three monitoring modes per service: <i>active</i>, <i>passive</i> and <i>manual</i>. </p>
-<p> Syntax: </p>
-<pre>
-  MODE &lt;ACTIVE | PASSIVE | MANUAL&gt;
+<p>In <i>active</i> mode, Monit will pro-actively monitor a service and in case of problems raise alerts and restart the service. Active is the default mode.</p>
+<p>The <i>passive</i> mode is similar to the <i>active</i> mode, except if the service fails, monit will <b>not</b> try to fix a problem by restarting the service and will raise alerts only.</p> <h2>SYSTEM REBOOT AND SERVICE STARTUP</h2>
+<p>Monit supports three reboot modes: <i>start</i>, <i>nostart</i> and <i>laststate</i>.</p>
+<p>Syntax:</p>
+
+<pre>  ONREBOOT &lt;START | NOSTART | LASTSTATE&gt;
 </pre>
-<p> In <i>active</i> mode (the default), Monit will pro-actively monitor a service and in case of problems raise alerts and/or restart the service. </p>
-<p> In <i>passive</i> mode, Monit will passively monitor a service and will raise alerts, but will <code>not</code> try to fix a problem by executing <i>start</i>, <i>stop</i> or <i>restart</i>. </p>
-<p> In <i>manual</i> mode, Monit will enter <i>active</i> mode <i>only</i> if a service was started via Monit: </p>
-<pre>
-  monit start &lt;servicename&gt;
+<p>In <i>start</i> mode, Monit will always start the service automatically on reboot, even if it was stopped before restart. This is the default mode and used if <i>onreboot</i> is not specified.</p>
+<p>In <i>nostart</i> mode, the service is <i>never</i> started automatically after reboot. This mode is intended for a high-availability solutions with active/passive clusters. For example, a service group HA, consisting of e.g. a mobile IP alias and an application server, is started on host H1, host H2 is backup and heartbeat is in place between both hosts. The service group <i>HA</i> must be started on one node only. If H1 dies, H2 takes over the HA group. If H1 reboots, it is important that it won't try to start the HA group also. Even though the group was active on H1 before it crashed, as HA is running on H2 now.</p>
+<p>In <i>laststate</i> mode, a service's monitoring state is persistent across reboot. For instance, if a service was started before reboot, it will be started after reboot. If it was stopped before reboot, it will not be started after and so on.</p>
+<p>The default ONREBOOT START mode can be overridden globally:</p>
+
+<pre>  SET ONREBOOT &lt;START | NOSTART | LASTSTATE&gt;
+</pre> <h2>SERVICE RESTART LIMIT</h2>
+<p><b>Monit</b> provides a restart limit mechanism for situations where a service simply refuses to start or respond over a longer period.</p>
+<p>The restart limit mechanism is based on number of service restarts and number of poll-cycles. For example, if a service had <i>x</i> restarts within <i>y</i> poll-cycles (where <i>x</i> &lt;= <i>y</i>) then Monit will perform an action (for example unmonitor the service). If a timeout occurs, Monit will send an alert message if you have register interest for this event.</p>
+<p>The syntax for the timeout statement is as follows (keywords are in capital):</p>
+
+<pre> IF &lt;number&gt; RESTART &lt;number&gt; CYCLE(S) THEN &lt;action&gt;
 </pre>
-<p> Use &#8220;monit stop &lt;servicename&gt;&#8221; to stop the service and take it out of Monit&#8217;s control. The manual mode can be used to build a simple cluster with active/passive HA-services. </p>
-<p> A service&#8217;s monitoring state is persistent across Monit restart. </p>
-<p> If you use Monit in a HA-cluster you should place the Monit state file in a temporary filesystem so if the machine which runs HA-services should crash and the stand-by machine take over its services, the HA-services won&#8217;t be started after the crashed node will boot again: </p>
-<pre>
-  set statefile /tmp/monit.state
+<p>The <i>action</i> value is either one of common actions or TIMEOUT (for backward compatibility, equals to UNMONITOR action).</p>
+<p>Here is an example where Monit will unmonitor the service if it was restarted 2 times within 3 cycles:</p>
+
+<pre> if 2 restarts within 3 cycles then unmonitor
 </pre>
-<h2>SERVICE RESTART LIMIT</h2>
-<p> <code>Monit</code> provides a restart limit mechanism for situations where a service simply refuses to start or respond over a longer period. </p>
-<p> The restart limit mechanism is based on number of service restarts and number of poll-cycles. For example, if a service had <i>x</i> restarts within <i>y</i> poll-cycles (where <i>x</i> &lt;= <i>y</i>) then Monit will perform an action (for example unmonitor the service). If a timeout occurs, Monit will send an alert message if you have register interest for this event. </p>
-<p> The syntax for the timeout statement is as follows (keywords are in capital): </p>
-<pre>
- IF &lt;number&gt; RESTART &lt;number&gt; CYCLE(S) THEN &lt;action&gt;
+<p>To have Monit check the service again after monitoring was disabled, run &quot;monit monitor servicename&quot; from the command line.</p>
+<p>Example for setting custom exec on timeout:</p>
+
+<pre> if 5 restarts within 5 cycles then exec &quot;/foo/bar&quot;
 </pre>
-<p> The <i>action</i> value is either one of common actions or TIMEOUT (for backward compatibility, equals to UNMONITOR action). </p>
-<p> Here is an example where Monit will unmonitor the service if it was restarted 2 times within 3 cycles: </p>
-<pre>
- if 2 restarts within 3 cycles then unmonitor
+<p>Example for stopping the service:</p>
+
+<pre> if 7 restarts within 10 cycles then stop
+</pre> <h2>SERVICE DEPENDENCIES</h2>
+<p>If specified in the control file, Monit can do dependency checking before start, stop, monitoring or unmonitoring of services. The dependency statement may be used within any service entries in the Monit control file.</p>
+<p>The syntax for the depend statement is simply:</p>
+
+<pre> DEPENDS on service[, service [,...]]
 </pre>
-<p> To have Monit check the service again after monitoring was disabled, run <tt>&quot;monit monitor servicename&quot;</tt> from the command line. </p>
-<p> Example for setting custom exec on timeout: </p>
-<pre>
- if 5 restarts within 5 cycles then exec &quot;/foo/bar&quot;
-</pre>
-<p> Example for stopping the service: </p>
-<pre>
- if 7 restarts within 10 cycles then stop
-</pre>
-<h2>SERVICE DEPENDENCIES</h2>
-<p> If specified in the control file, Monit can do dependency checking before start, stop, monitoring or unmonitoring of services. The dependency statement may be used within any service entries in the Monit control file. </p>
-<p> The syntax for the depend statement is simply: </p>
-<p>DEPENDS on service[, service[, &#8230;]]</p>
-<p> Where <code>service</code> is a check service entry name used in your <tt>&quot;.monitrc&quot;</tt> file, for instance <code>apache</code> or <code>datafs</code>. </p>
-<p> You may add more than one service name of any type or use more than one depend statement in an entry. </p>
-<p> Services specified in a <i>depend</i> statement will be checked during stop/start/monitor/unmonitor operations. If a service is stopped or unmonitored it will stop/unmonitor any services that depends on itself. Likewise, if a service is started, it will first stop any services that depends on itself and after it is started, start all depending services again. If the service is to be monitored (enable monitoring), all services which this service depends on will be monitored before enabling monitoring of this service. </p>
-<p> Here is an example where we set up an apache service entry to depend on the underlying apache binary. If the binary should change an alert is sent and apache is not monitored anymore. The rationale is security and that Monit should not execute a possibly cracked apache binary. </p>
-<pre>
- (1) check process apache
- (2)    with pidfile &quot;/usr/local/apache/logs/httpd.pid&quot;
+<p>Where <b>service</b> is a check service entry name used in your &quot;.monitrc&quot; file, for instance <b>apache</b> or <b>datafs</b>.</p>
+<p>You may add more than one service name of any type or use more than one depend statement in an entry.</p>
+<p>Services specified in a <i>depend</i> statement will be checked during stop/start/monitor/unmonitor operations.</p>
+<p>If a service is stopped or unmonitored it will stop/unmonitor any services that depends on itself.</p>
+<p>If the service is started, all services which this service depends on will be started before starting this service. if start of some service failed, the service with prerequisites will NOT be started and the, but will remember that it should start and will retry next cycle.</p>
+<p>If a service is restarted, it will first stop any active services that depend on it and after it is started, start all depending services that were active before the restart again.</p>
+<p>Here is an example where we set up an apache service entry to depend on the underlying apache binary. If the binary should change an alert is sent and apache is not monitored anymore. The rationale is security and that Monit should not execute a possibly cracked apache binary.</p>
+
+<pre> (1) check process apache with pidfile &quot;/var/run/httpd.pid&quot;
+ (2)    depends on httpd
  (3)    ...
- (4)    depends on httpd
- (5)
- (6) check file httpd with path /usr/local/apache/bin/httpd
- (7)    if failed checksum then unmonitor
+ (4)
+ (5) check file httpd with path /usr/bin/httpd
+ (6)    if failed checksum then stop
 </pre>
-<p> The first entry is the process entry for apache (abbreviated for clarity). The fourth line sets up a dependency between this entry and the service entry named httpd in line 6. A dependency tree works as follows, if an action is conducted in a lower branch it will propagate upward in the tree and for every dependent entry execute the same action. In this case, if the checksum should fail in line 7 then an unmonitor action is executed and the apache binary is not checked anymore. But since the apache process entry depends on the httpd entry this entry will also execute the unmonitor action. In short, if the checksum test for the httpd binary file should fail, both the check file httpd entry and the check process apache entry is set in un-monitoring mode. </p>
-<p> A dependency tree is a general construct and can be used between all types of service entries and span many levels and propagate any supported action (except the exec action which will not propagate upward in a dependency tree for obvious reasons). </p>
-<p> Here is another different example. Consider the following common server setup: </p>
-<pre>
-  WEB-SERVER -&gt; APPLICATION-SERVER -&gt; DATABASE -&gt; FILESYSTEM
+<p>The first entry is the process entry for apache. The second line sets up a dependency between this entry and the service entry named httpd in line 5. A dependency tree works as follows, if an action is conducted in a lower branch it will propagate upward in the tree and for every dependent entry execute the same action. In this case, if the checksum should fail in line 6 then an stop action is executed and apache binary is not checked anymore. But since the apache process entry depends on the httpd entry this entry will also execute the stop action. In short, if the checksum test for the httpd binary file should fail, both the check file httpd and the check process apache entry are stopped.</p>
+<p>A dependency tree is a general construct and can be used between all types of service entries and span many levels and propagate any supported action (except the exec action which will not propagate upward in a dependency tree for obvious reasons).</p>
+<p>Here is another different example. Consider the following common server setup:</p>
+
+<pre>  WEB-SERVER -&gt; APPLICATION-SERVER -&gt; DATABASE -&gt; FILESYSTEM
       (a)               (b)             (c)          (d)
 </pre>
-<p> You can set dependencies so that the web-server depends on the application server to run before the web-server starts and the application server depends on the database server and the database depends on the file-system to be mounted before it starts. See also the example section below for examples using the depend statement. </p>
-<p> Here we describe how Monit will function with the above dependencies:</p>
-<dl>
-<dt>If no servers are running</dt>
-<dd> Monit will start the servers in the following order: <i>d</i>, <i>c</i>, <i>b</i>, <i>a</i></dd>
-<dt>If all servers are running</dt>
-<dd> When you run &#8216;Monit stop all&#8217; this is the stop order: <i>a</i>, <i>b</i>, <i>c</i>, <i>d</i>. If you run &#8216;Monit stop d&#8217; then <i>a</i>, <i>b</i> and <i>c</i> are also stopped because they depend on <i>d</i> and finally <i>d</i> is stopped.</dd>
-<dt>If <i>a</i> does not run</dt>
-<dd> When Monit runs it will start <i>a</i></dd>
-<dt>If <i>b</i> does not run</dt>
-<dd> When Monit runs it will first stop <i>a</i> then start <i>b</i> and finally start <i>a</i> again.</dd>
-<dt>If <i>c</i> does not run</dt>
-<dd> When Monit runs it will first stop <i>a</i> and <i>b</i> then start <i>c</i> and finally start <i>b</i> then <i>a</i>.</dd>
-<dt>If <i>d</i> does not run</dt>
-<dd> When Monit runs it will first stop <i>a</i>, <i>b</i> and <i>c</i> then start <i>d</i> and finally start <i>c</i>, <i>b</i> then <i>a</i>.</dd>
-<dt>If the control file contains a depend loop.</dt>
-<dd> A depend loop is for example; a-&gt;b and b-&gt;a or a-&gt;b-&gt;c-&gt;a. </dd>
-<p> When Monit starts it will check for such loops and complain and exit if a loop was found. It will also exit with a complaint if a depend statement was used that does not point to a service in the control file.</dl>
-<h2>SERVICE TESTS</h2>
-<p> <i></i><i>GENERAL SYNTAX</i><i></i> </p>
-<p> Monit provides several tests you can use in a &#8216;check&#8217; statement to test a service. </p>
-<p> You can test either for some expected value or range and take actions if the value changed. </p>
-<p> General syntax for testing a specific value or range: </p>
-<pre>
- IF &lt;TEST&gt; THEN ACTION [ELSE IF SUCCEEDED THEN ACTION]
+<p>You can set dependencies so that the web-server depends on the application server to run before the web-server starts and the application server depends on the database server and the database depends on the filesystem to be mounted before it starts. See also the example section below for examples using the depend statement.</p>
+<p>Here we describe how Monit will function with the above dependencies:</p>
+<dl> 
+<dt>If no services are running</dt> 
+<dd>Monit will start the servers in the following order: <i>d</i>, <i>c</i>, <i>b</i>, <i>a</i></dd> 
+<dt>If all servers are running</dt> 
+<dd>When you run 'monit stop all' this is the stop order: <i>a</i>, <i>b</i>, <i>c</i>, <i>d</i>. If you run 'Monit stop d' then <i>a</i>, <i>b</i> and <i>c</i> are also stopped because they depend on <i>d</i> and finally <i>d</i> is stopped.</dd> 
+<dt>If <i>a</i> does not run</dt> 
+<dd>Monit will start <i>a</i></dd> 
+<dt>If <i>b</i> does not run</dt> 
+<dd>Monit will first stop <i>a</i> then start <i>b</i> and finally start <i>a</i> if <i>b</i> is up again.</dd> 
+<dt>If <i>c</i> does not run</dt> 
+<dd>Monit will first stop <i>a</i> and <i>b</i> then start <i>c</i> and finally start <i>b</i> then <i>a</i>.</dd> 
+<dt>If <i>d</i> does not run</dt> 
+<dd>Monit will first stop <i>a</i>, <i>b</i> and <i>c</i> then start <i>d</i> and finally start <i>c</i>, <i>b</i> then <i>a</i>.</dd> 
+<dt>If the control file contains a depend loop.</dt> 
+<dd>A depend loop is for example; a-&gt;b and b-&gt;a or a-&gt;b-&gt;c-&gt;a. <p>When Monit starts it will check for such loops and complain and exit if a loop was found. It will also exit with a complaint if a depend statement was used that does not point to a service in the control file.</p> </dd>
+</dl> <h2>SERVICE TESTS</h2> <h3>LIMITS</h3>
+<p>You can configure and set various limits to tweak buffer sizes and timeouts used by Monit. In most situations the default values are fine. If needed, below are the limits you can currently modify in Monit.</p>
+<p>Syntax:</p>
+
+<pre> SET LIMITS {
+   PROGRAMOUTPUT:     &lt;number&gt; &lt;unit&gt;,
+   SENDEXPECTBUFFER:  &lt;number&gt; &lt;unit&gt;,
+   FILECONTENTBUFFER: &lt;number&gt; &lt;unit&gt;,
+   HTTPCONTENTBUFFER: &lt;number&gt; &lt;unit&gt;,
+   NETWORKTIMEOUT:    &lt;number&gt; &lt;timeunit&gt;
+   PROGRAMTIMEOUT:    &lt;number&gt; &lt;timeunit&gt;
+   STOPTIMEOUT:       &lt;number&gt; &lt;timeunit&gt;
+   STARTTIMEOUT:      &lt;number&gt; &lt;timeunit&gt;
+   RESTARTTIMEOUT:    &lt;number&gt; &lt;timeunit&gt;
+   EXECTIMEOUT:       &lt;number&gt; &lt;timeunit&gt;
+ }
 </pre>
-<p> The action is evaluated each time the &lt;TEST&gt; condition is true. Success action is optional and executed only when the state changes from failure to success. If success action is not set, Monit will send a recovery alert by default. </p>
-<p> General syntax for a value change test: </p>
-<pre>
- IF CHANGED &lt;TEST&gt; THEN ACTION
+<p>Where: <br/> <i>unit</i> is &quot;B&quot; (byte), &quot;kB&quot; (kilobyte) or &quot;MB&quot; (megabyte) <br/> <i>timeunit</i> is &quot;MS&quot; (millisecond) or &quot;S&quot; (second)</p>
+<p>Options legend:</p>
+
+<pre> ----------------------------------------------------------------------------------
+ | Option            | Description                                      | Default |
+ ----------------------------------------------------------------------------------
+ | programOutput     | limit for check program output (truncated after) | 512 B   |
+ | sendExpectBuffer  | limit for send/expect protocol test              | 256 B   |
+ | fileContentBuffer | limit for file content test (line)               | 512 B   |
+ | httpContentBuffer | limit for HTTP content test (response body)      | 1 MB    |
+ | networkTimeout    | timeout for network I/O                          | 5 s     |
+ | programTimeout    | timeout for check program                        | 300 s   |
+ | stopTimeout       | timeout for service stop                         | 30 s    |
+ | startTimeout      | timeout for service start                        | 30 s    |
+ | restartTimeout    | timeout for service restart                      | 30 s    |
+ | execTimeout       | timeout for test action exec                     | nolimit |
+ ----------------------------------------------------------------------------------
+</pre> <h3>GENERAL SYNTAX</h3>
+<p>Monit offers several if-tests you can use in a 'check' statement to test various aspects of a service.</p>
+<p>You can test both for a predefined value or for a range and take actions if the value changes.</p>
+<p>General syntax for testing a specific value or range:</p>
+
+<pre> IF &lt;test&gt; THEN &lt;action&gt; [ELSE &lt;action&gt;]
 </pre>
-<p> The action is executed each time the value changes. Monit will remember the new value and will trigger event if the value change again. </p>
-<p> <i></i><i>ACTION</i><i></i> </p>
-<p> In each test you must select the action to be executed from this list:</p>
-<dl>
-<dt>&bull;</dt>
-<dd> <code>ALERT</code> sends the user an alert event on each state change.</dd>
-<dt>&bull;</dt>
-<dd> <code>RESTART</code> restarts the service <code>and</code> send an alert. Restart is performed by calling the service&#8217;s registered restart method or by first calling the stop method followed by the start method if restart is not set.</dd>
-<dt>&bull;</dt>
-<dd> <code>START</code> starts the service by calling the service&#8217;s registered start method <code>and</code> send an alert.</dd>
-<dt>&bull;</dt>
-<dd> <code>STOP</code> stops the service by calling the service&#8217;s registered stop method <code>and</code> send an alert. If Monit stops a service it will not be checked by Monit anymore nor restarted again later. To reactivate monitoring of the service again you must explicitly enable monitoring from the web interface or from the console.</dd>
-<dt>&bull;</dt>
-<dd> <code>EXEC</code> can be used to execute an arbitrary program <code>and</code> send an alert. If you choose this action you must state the program to be executed and if the program require arguments you must enclose the program and its arguments in a quoted string. You may optionally specify the uid and gid the executed program should switch to upon start. For instance: </dd>
-<pre>
- exec &quot;/usr/local/tomcat/bin/startup.sh&quot;
-      as uid nobody and gid nobody
+<p>The action is evaluated each time the &lt;TEST&gt; condition is true. Success action is optional and executed only when the state changes from failure to success. If success action is not set, Monit will send a recovery alert by default.</p>
+<p>General syntax for a value change test:</p>
+
+<pre> IF CHANGED &lt;test&gt; THEN &lt;action&gt;
 </pre>
-<p> Remember, if Monit is run by root, then all programs executed by Monit will be started with superuser privileges unless the uid and gid extension is used.</p>
-<dt>&bull;</dt>
-<dd> <code>UNMONITOR</code> will disable monitoring of the service <code>and</code> send an alert. The service will not be checked by Monit anymore nor restarted again later. To reactivate monitoring of the service you must explicitly enable monitoring from the web interface or from the console.</dd></dl>
-<p> <i></i><i>FAILURE TOLERANCE</i><i></i> </p>
-<p> By default the action is executed if it matches and the service set in an error state. However, you can require a test to fail more than once before the error event is triggered and the service state changed to failed. This is useful to avoid getting alerts on spurious errors, which can happen, especially with network tests. </p>
-<p> Syntax: </p>
-<pre>
- FOR &lt;X&gt; CYCLES ...
+<p>The action is executed each time the value changes. Monit will remember the new value and will trigger event if the value change again.</p> <h3>ACTION</h3>
+<p>Each test can have associated <i>alert</i>, <i>start</i>, <i>stop</i>, <i>restart</i>, <i>unmonitor</i> or <i>exec</i> methods which Monit can use to execute actions or programs on the service. The success action also supports the <i>ignore</i> method.</p>
+<p>Syntax:</p>
+
+<pre> ALERT | IGNORE | START | STOP | RESTART | UNMONITOR
 </pre>
-<p> or: </p>
-<pre>
- &lt;X&gt; [TIMES WITHIN] &lt;Y&gt; CYCLES ...
+<p>or:</p>
+
+<pre> EXEC &quot;program&quot;
+ [[AS] UID &lt;number | string&gt;]
+ [[AS] GID &lt;number | string&gt;]
+ [[WITH] TIMEOUT &lt;number&gt; SECOND(S)]
+ [REPEAT EVERY [&lt;number&gt;] CYCLE(S)]
 </pre>
-<p> The condition can be used both for failure and success action. </p>
-<p> The first, simpler and recommended format requires <tt>&quot;X&quot;</tt> consecutive events before switching the state: </p>
-<pre>
- if failed
+<p>In each test you must select the action to be executed from this list:</p>
+<ul> <li><b>ALERT</b> sends the user an alert event on each state change.</li> <li><b>RESTART</b> restarts the service <b>and</b> send an alert. Restart is performed by calling the service's registered restart method or by first calling the stop method followed by the start method if restart is not set.</li> <li><b>START</b> starts the service by calling the service's registered start method <b>and</b> send an alert.</li> <li><b>STOP</b> stops the service by calling the service's registered stop method <b>and</b> send an alert. If Monit stops a service it will not be checked by Monit anymore nor restarted again later. To reactivate monitoring of the service again you must explicitly enable monitoring from the web interface or from the console.</li> <li><b>EXEC</b> can be used to execute an arbitrary program <b>and</b> send an alert. If you choose this action you must state the program to be executed and if the program requires arguments you must enclose the program and its arguments in a quoted string. You may optionally specify the uid and gid the executed program should switch to upon start. The program is executed only <i>once</i> if the test fails. You can enable execute repetition if the error persists for a given number of cycles. For instance:  <pre> if failed &lt;test&gt; then exec &quot;/usr/local/bin/sms.sh&quot;
+      as uid &quot;nobody&quot; and gid &quot;nobody&quot;
+      repeat every 5 cycles
+    </pre> <p>Remember, if Monit is run by root, then all programs executed by Monit will be started with superuser privileges unless the uid and gid extension is used.</p> </li> <li><b>UNMONITOR</b> will disable monitoring of the service <b>and</b> send an alert. The service will not be checked by Monit anymore nor restarted again later. To reactivate monitoring of the service you must explicitly enable monitoring from the web interface or from the console.</li> <li><b>IGNORE</b> can be used in the action to not generate an alert once the check reenters the state.</li>
+</ul> <h3>FAULT TOLERANCE</h3>
+<p>By default an action is executed if it matches and the corresponding service is set in an error state. However, you can require a test to fail more than once before the error event is triggered and the service state is changed to failed. This is useful to avoid getting alerts on spurious errors, which can happen, especially with network tests.</p>
+<p>Syntax:</p>
+
+<pre> FOR &lt;X&gt; CYCLES ...
+</pre>
+<p>or:</p>
+
+<pre> &lt;X&gt; [TIMES WITHIN] &lt;Y&gt; CYCLES ...
+</pre>
+<p>The condition can be used both for failure and success action.</p>
+<p>The first, simpler and recommended format requires &quot;X&quot; consecutive events before switching the state:</p>
+
+<pre> if failed
     port 80
     for 3 cycles
  then alert
 </pre>
-<p> The second format is more advanced and allows to tolerate intermittent issues, but still catch excessive problems, where the service is flapping between error and success states frequently. </p>
-<p> For example if every second cycle fails (1-0-1-0-1-0-&#8230;), then &#8220;for 2 cycles&#8221; condition will never match, despite the service having problems. The following statement will catch such a state: </p>
-<pre>
- if failed
+<p>The second format is more advanced and allows one to tolerate intermittent issues, but still catch excessive problems, where the service is flapping between error and success states frequently.</p>
+<p>For example if every second cycle fails (1-0-1-0-1-0-...), then &quot;for 2 cycles&quot; condition will never match, despite the service having problems. The following statement will catch such a state:</p>
+
+<pre> if failed
     port 80
     for 3 times within 5 cycles
  then alert
 </pre>
-<p> Example which sets multiple error levels and actions: </p>
-<p> check filesystem rootfs with path /dev/hda1<br/>
-  if space usage &gt; 80% for 5 times within 15 cycles then alert<br/>
-  if space usage &gt; 90% for 5 cycles then exec &#8216;/try/to/free/the/space&#8217;</p>
-<p> Note: the maximum value for cycles is 64.</p>
-<h3>EXISTENCE TESTING</h3>
-<p> This test is always active for the process, file, directory and fifo checks and is if not defined, it defaults to a restart action. </p>
-<p> You can override the default action with the following statement: </p>
-<pre>
- IF [DOES] NOT EXIST THEN action
+<p>Example which sets multiple error levels and actions:</p>
+
+<pre> check filesystem rootfs with path /dev/hda1
+  if space usage &gt; 80% for 5 times within 15 cycles then alert
+  if space usage &gt; 90% for 5 cycles then exec '/try/to/free/the/space'
 </pre>
-<p> <i>action</i> is a choice of &#8220;ALERT&#8221;, &#8220;RESTART&#8221;, &#8220;START&#8221;, &#8220;STOP&#8221;, &#8220;EXEC&#8221; or &#8220;UNMONITOR&#8221;. </p>
-<p> Example: </p>
-<pre>
- check file with path /cifs/mydata
-       if does not exist then exec &quot;/usr/bin/mount_cifs.sh&quot;
+<p>Note: the maximum value for cycles is 64.</p> <h3>EXISTENCE TESTS</h3>
+<p>This test allows one to trigger an action based on the monitored object existence. It is supported for <i>process</i>, <i>file</i>, <i>directory</i>, <i>filesystem</i> and <i>fifo</i> services.</p>
+<p>If no existence test is defined, the implicit non-existence test with restart action is activated, so for example if the process stops, Monit will restart it.</p>
+<p>There are two types of existence tests:</p>
+<p><i>NON-EXIST</i></p>
+<p>This test will trigger an action if the object does not exist. It can be used for example to make sure apache is running, data filesystem is mounted, etc.</p>
+
+<pre> IF [DOES] NOT EXIST THEN &lt;action&gt;
 </pre>
-<h3>RESOURCE TESTING</h3>
-<p> Monit can examine how much system resources a service is using. This test can only be used within a system or process service entry in the Monit control file. </p>
-<p> Depending on system or process characteristics, services can be stopped or restarted and alerts can be generated. Thus it is possible to utilize systems which are idle and to spare system under high load. </p>
-<p> The full syntax for a resource-statement used for resource testing is as follows (keywords are in capital and optional statements in [brackets]), </p>
-<pre>
- IF resource operator value THEN action
+<p><i>action</i> is a choice of &quot;ALERT&quot;, &quot;RESTART&quot;, &quot;START&quot;, &quot;STOP&quot;, &quot;EXEC&quot; or &quot;UNMONITOR&quot;.</p>
+<p>Example: Exec a script if a filesystem does NOT exist:</p>
+
+<pre>  check filesystem disk1 with path /dev/sda1
+       if does not exist then exec &quot;/sbin/mount...&quot;
 </pre>
-<p> <i>resource</i> is a choice of &#8220;CPU&#8221;, &#8220;TOTAL CPU&#8221;, &#8220;CPU([user|system|wait])&#8221;, &#8220;MEMORY&#8221;, &#8220;SWAP&#8221;, &#8220;CHILDREN&#8221;, &#8220;TOTAL MEMORY&#8221;, &#8220;LOADAVG([1min|5min|15min])&#8221;. Some resource tests can be used inside a check system entry, some in a check process entry and some in both: </p>
-<p> System only resource tests: </p>
-<p> CPU([user|system|wait]) is the percent of time the system spend in user or kernel space and I/O. The user/system/wait modifier is optional, if not used, the total system cpu usage is tested. </p>
-<p> SWAP is the swap usage of the system in either percent (of the systems total) or as an amount (Byte, kB, MB, GB). </p>
-<p> Process only resource tests: </p>
-<p> CPU is the CPU usage of the process itself (percent). </p>
-<p> TOTAL CPU is the total CPU usage of the process and its children in (percent). You will want to use TOTAL CPU typically for services like Apache web server where one master process forks child processes as workers. </p>
-<p> CHILDREN is the number of child processes of the process. </p>
-<p> TOTAL MEMORY is the memory usage of the process and its child processes in either percent or as an amount (Byte, kB, MB, GB). </p>
-<p> System and process resource tests: </p>
-<p> MEMORY is the memory usage of the system or of a process (without children) in either percent (of the systems total) or as an amount (Byte, kB, MB, GB). </p>
-<p> LOADAVG([1min|5min|15min]) refers to the system&#8217;s load average. The load average is the number of processes in the system run queue, averaged over the specified time period. </p>
-<p> <i>operator</i> is a choice of &#8220;&lt;&#8221;, &#8220;&gt;&#8221;, &#8220;!=&#8221;, &#8220;==&#8221; in C notation, &#8220;gt&#8221;, &#8220;lt&#8221;, &#8220;eq&#8221;, &#8220;ne&#8221; in shell sh notation and &#8220;greater&#8221;, &#8220;less&#8221;, &#8220;equal&#8221;, &#8220;notequal&#8221; in human readable form (if not specified, default is EQUAL). </p>
-<p> <i>value</i> is either an integer or a real number (except for CHILDREN). For CPU, TOTAL CPU, MEMORY and TOTAL MEMORY you need to specify a <i>unit</i>. This could be &#8220;%&#8221; or if applicable &#8220;B&#8221; (Byte), &#8220;kB&#8221; (1024 Byte), &#8220;MB&#8221; (1024 KiloByte) or &#8220;GB&#8221; (1024 MegaByte). </p>
-<p> <i>action</i> is a choice of &#8220;ALERT&#8221;, &#8220;RESTART&#8221;, &#8220;START&#8221;, &#8220;STOP&#8221;, &#8220;EXEC&#8221; or &#8220;UNMONITOR&#8221;. </p>
-<p> To calculate the cycles, a counter is raised whenever the expression above is true and it is lowered whenever it is false (but not below 0). All counters are reset in case of a restart. </p>
-<p> The following is an example to check that the CPU usage of a service is not going beyond 50% during five poll cycles. If it does, Monit will restart the service: </p>
-<pre>
- if cpu is greater than 50% for 5 cycles then restart
+<p><i>EXIST</i></p>
+<p>This test is the inverse of the non-existence test: it will trigger an action if the object DOES exist. It can be used for example to kill a process which shouldn't be running.</p>
+
+<pre> IF [DOES] EXIST THEN &lt;action&gt;
 </pre>
-<h3>FILE CHECKSUM TESTING</h3>
-<p> The checksum statement may only be used in a file service entry and can be used to check the file&#8217;s MD5 or SHA1 checksum. </p>
-<p> Check specific checksum: </p>
-<p>IF FAILED[MD5 | SHA1] CHECKSUM[EXPECT checksum] THEN action</p>
-<p> Check any file changes: </p>
-<pre>
- IF CHANGED [MD5|SHA1] CHECKSUM THEN action
+<p><i>action</i> is a choice of &quot;ALERT&quot;, &quot;RESTART&quot;, &quot;START&quot;, &quot;STOP&quot;, &quot;EXEC&quot; or &quot;UNMONITOR&quot;.</p>
+<p>Example: kill a process that should not run:</p>
+
+<pre> check process vmware matching &quot;vmware&quot;
+       if exist then exec &quot;/usr/bin/pkill -9 vmware&quot;
 </pre>
-<p> The choice of MD5 or SHA1 is optional. MD5 features a 128 bits checksum (32 bytes hex encoded string) and SHA1 a 160 bits checksum (40 bytes hex encoded string). If this option is omitted, Monit will try to guess the method from the EXPECT string or use MD5 as the default checksum. </p>
-<p> <tt>&quot;expect&quot;</tt> is optional and if used, specifies the md5 or sha1 string Monit should expect when testing a file&#8217;s checksum. Monit will then not compute an initial checksum for the file, but instead use the string you submit. For example: </p>
-<pre>
- if failed
+<p>Example: Alert if a file exist which shouldn't</p>
+
+<pre> check file x with path /some/path/x
+       if exist then alert
+</pre> <h3>RESOURCE TESTS</h3>
+<p>Monit can examine how much resources a service is using. This test can only be used within a system or process service entry in the Monit control file.</p>
+<p>Depending on system or process characteristics, services can be stopped or restarted and alerts can be generated. Thus it is possible to utilise systems which are idle and to spare system under high load.</p>
+<p>Syntax:</p>
+
+<pre> IF &lt;resource&gt; &lt;operator&gt; &lt;value&gt; THEN &lt;action&gt;
+</pre>
+<p><i>operator</i> is a choice of &quot;&lt;&quot;, &quot;&gt;&quot;, &quot;!=&quot;, &quot;==&quot; in C notation, &quot;gt&quot;, &quot;lt&quot;, &quot;eq&quot;, &quot;ne&quot; in shell sh notation and &quot;greater&quot;, &quot;less&quot;, &quot;equal&quot;, &quot;notequal&quot; in human readable form (if not specified, default is EQUAL).</p>
+<p><i>value</i> is either an integer or a real number.</p>
+<p><i>action</i> is a choice of &quot;ALERT&quot;, &quot;RESTART&quot;, &quot;START&quot;, &quot;STOP&quot;, &quot;EXEC&quot; or &quot;UNMONITOR&quot;.</p>
+<p><i>resource</i> set depends on the service type:</p>
+<p><i>System resource tests</i></p>
+<p><i>LOADAVG([1min|5min|15min]) [PER CORE]</i> refers to the system's load average. The load average is the number of processes in the system run queue per CPU core, averaged over the specified time period. Example:</p>
+
+<pre> if loadavg (1min) per core &gt; 2 for 15 cycles then alert
+ if loadavg (5min) per core &gt; 1.5 for 10 cycles then alert
+ if loadavg (15min) per core &gt; 1 for 8 cycles then alert
+</pre>
+<p>If you'll omit the <i>per core</i> option, the test will check the total load average regardless of CPU cores count.</p>
+<p><i>CPU([user|system|wait|nice|hardirq|softirq|steal|guest|guestnice])</i> is the percent of time the system spend in given type of task:</p>
+<dl> 
+<dt>user</dt> 
+<dd>The CPU is running code in user space mode, which includes any process that doesn't belong to the kernel, such as webservers, databases, shells and desktop related programs.</dd> 
+<dt>system</dt> 
+<dd>The CPU is running the kernel, which includes drivers and other kernel modules. The kernel also handles requests from user space processes like memory allocation, disk and network I/O and creating child processes.</dd> 
+<dt>wait</dt> 
+<dd>I/O wait is when the CPU was idle while waiting for an I/O operation from disk or network to complete.</dd> 
+<dt>nice</dt> 
+<dd>The nice statistics accounts for user space processes that are running with altered priority (higher or lower then normal).</dd> 
+<dt>hardirq</dt> 
+<dd>The kernel is servicing hardware interrupt requests. Hardware interrupts come from peripherals like keyboard, network interfaces, disks, system clock, etc.</dd> 
+<dt>softirq</dt> 
+<dd>The kernel is servicing software interrupt requests. Software interrupts come from processes running in the system.</dd> 
+<dt>steal</dt> 
+<dd>This applies only to virtual machines on a hypervisor. The steal time shows the percentage of time a virtual machine had to wait the real CPU while the hypervisor was servicing another virtual machine. If this number remains high, the host system is too busy and may need more physical CPUs or offload some virtual machines to another host.</dd> 
+<dt>guest</dt> 
+<dd>This applies only to host machines running a hypervisor. It shows time spent running a virtual CPU for guest operating systems under the control of the Linux kernel. This value is already included in &quot;user&quot; statistics.</dd> 
+<dt>guestnice</dt> 
+<dd>This applies only to host machines running a hypervisor. It shows time spent running a virtual CPU for guest operating systems under the control of the Linux kernel, with altered priority. This value is already included in &quot;nice&quot; statistics.</dd>
+</dl>
+<p>The user/system/wait/nice/hardirq/softirq/steal/guest/guestnice modifier is optional and the support depends on platform (Linux support depends on kernel version, all statistics are available since kernel 2.6.33):</p>
+
+<pre> -----------------------------------------------------------------------------------------------
+ | Platform     | user | nice | system | wait | hardirq | softirq | steal | guest | guest nice |
+ -----------------------------------------------------------------------------------------------
+ | AIX          |  X   |      |   X    |  X   |         |         |       |       |            |
+ | DragonFlyBSD |  X   |  X   |   X    |      |    X    |         |       |       |            |
+ | FreeBSD      |  X   |  X   |   X    |      |    X    |         |       |       |            |
+ | Linux        |  X   |  X   |   X    |  X   |    X    |    X    |   X   |   X   |    X       |
+ | MacOS        |  X   |  X   |   X    |      |         |         |       |       |            |
+ | NetBSD       |  X   |  X   |   X    |      |    X    |         |       |       |            |
+ | OpenBSD      |  X   |  X   |   X    |      |    X    |         |       |       |            |
+ | Solaris      |  X   |      |   X    |  X   |         |         |       |       |            |
+ -----------------------------------------------------------------------------------------------
+</pre>
+<p>Example:</p>
+
+<pre> if cpu usage &gt; 95% for 10 cycles then alert
+</pre>
+<p><i>MEMORY</i> is the system memory usage [%] or absolute value [B, kB, MB, GB]. Example:</p>
+
+<pre> if memory usage &gt; 75% for 5 cycles then alert
+</pre>
+<p><i>SWAP</i> is the swap usage of the system [%] or absolute [B, kB, MB, GB]. Example:</p>
+
+<pre> if swap usage &gt; 20% for 10 cycles then alert
+</pre>
+<p><i>PAGEIN</i>, <i>PAGEOUT</i> allows one to monitor the system's swap activity and memory pressure. When the system requires more memory, it may begin swapping memory pages in and out of the swap device. The swap device's I/O is significantly slower than RAM access, making it an indicator of the system's memory pressure. A general rule of thumb for swapping activity is: <br/> 0 pages/sec: Healthy <br/> 1-10 pages/sec: Minor paging, usually acceptable <br/> &gt;100 pages/sec sustained: Memory pressure, investigate <br/> &gt;1000 pages/sec: Severe thrashing, immediate action needed</p>
+<p>Example:</p>
+
+<pre> if pageout &gt; 50 per second for 20 cycles then alert
+ if pageout &gt; 100 per second for 10 cycles then alert
+</pre>
+<p><i>Process resource tests</i></p>
+<p><i>CPU</i> is the CPU usage of the process itself [%]. Monit calculates the CPU usage based on number of threads vs. available CPU cores. If the process has one thread, the 100% CPU usage equals to 100% utilization of one CPU core. If it has 2 threads, 100% CPU usage is reported when it uses 2 CPU cores on 100%, etc. If the process has more threads then the machine's available CPU cores, then the 100% CPU usage corresponds to utilization of all available CPU cores. Example:</p>
+
+<pre> if cpu &gt; 10% for 5 cycles then restart
+</pre>
+<p><i>TOTAL CPU</i> is the total CPU usage of the process and its children in (percent). You will want to use TOTAL CPU typically for services like Apache web server where one master process forks child processes as workers. Example:</p>
+
+<pre> if total cpu &gt; 50% for 10 cycles then restart
+</pre>
+<p><i>THREADS</i> is the number of processes' threads. Example:</p>
+
+<pre> if threads &gt; 3 then alert
+</pre>
+<p><i>CHILDREN</i> is the number of child processes of the process. Example:</p>
+
+<pre> if children &gt; 10 then alert
+</pre>
+<p><i>MEMORY</i> is the memory usage of the process itself, [%] or absolute value [B, kB, MB, GB].</p>
+<p>- Linux: <br/> Monit prefers the PSS (Proportional Set Size) report instead of RSS (Resident Set <br/> Size). The PSS provides a more accurate measure by fairly dividing shared <br/> memory among processes. RSS can be misleading because it overcounts shared <br/> memory by adding the entire amount to each process that uses it. PSS gives <br/> a more realistic view of both a single process's contribution and the system's <br/> total memory footprint.</p>
+<p>- MacOS: <br/> Process memory usage report is in line with ActivityMonitor and shows <br/> the process' physical memory footprint instead of RSS. It excludes shared memory <br/> that's being used by multiple processes (to avoid double-counting).</p>
+<p>Example:</p>
+
+<pre> if memory usage &gt; 8 MB then alert
+</pre>
+<p><i>TOTAL MEMORY</i> is the memory usage of the process and its child processes in either percent or as an amount [B, kB, MB, GB]. Example:</p>
+
+<pre> if total memory usage &gt; 1% for 10 cycles then alert
+</pre> <h3>PROCESS I/O ACTIVITY TEST</h3>
+<p>Monit can test process's filesystem read and write activity. This test can only be used in the context of a process service type. Monit will normally need to run as the root user to access this metrics.</p>
+<p>The OS usually supports the per-process I/O metrics by bytes or by operations.</p>
+<p>Some platforms allows one to differentiate the I/O subset that required physical storage access from generic I/O which was handled by cache. Note that as the physical I/O is usually aligned to the filesystem page, there may be difference between the total and physical I/O even if the process tried to read just 1 byte.</p>
+<p>Per-process I/O activity statistics by platform:</p>
+
+<pre> ---------------------------------------------------------------
+ | Platform     | Operation | Byte (physical) | Byte (generic) |
+ ---------------------------------------------------------------
+ | AIX          |     X     |                 |                |
+ | DragonFlyBSD |     X     |                 |                |
+ | FreeBSD      |     X     |                 |                |
+ | Linux        |     X     |        X        |        X       |
+ | MacOS        |           |        X        |                |
+ | NetBSD       |     X     |                 |                |
+ | OpenBSD      |     X     |                 |                |
+ | Solaris      |     X     |                 |                |
+ ---------------------------------------------------------------
+</pre>
+<p><i>Read: bytes per second (generic)</i></p>
+<p>Syntax:</p>
+
+<pre> IF READ [ACTIVITY] &lt;operator&gt; &lt;number&gt; &lt;unit&gt;/S THEN action
+</pre>
+<p><i>operator</i> is a choice of &quot;&lt;&quot;,&quot;&gt;&quot;,&quot;!=&quot;,&quot;==&quot; in c notation, &quot;gt&quot;, &quot;lt&quot;, &quot;eq&quot;, &quot;ne&quot; in shell sh notation and &quot;greater&quot;, &quot;less&quot;, &quot;equal&quot;, &quot;notequal&quot; in human readable form (if not specified, default is EQUAL).</p>
+<p><i>unit</i> is a choice of &quot;B&quot;,&quot;KB&quot;,&quot;MB&quot;,&quot;GB&quot; or long alternatives &quot;byte&quot;, &quot;kilobyte&quot;, &quot;megabyte&quot;, &quot;gigabyte&quot;, &quot;percent&quot;.</p>
+<p><i>action</i> is a choice of &quot;ALERT&quot;, &quot;RESTART&quot;, &quot;START&quot;, &quot;STOP&quot;, &quot;EXEC&quot; or &quot;UNMONITOR&quot;.</p>
+<p>Example:</p>
+
+<pre> check process p...
+       if read activity &gt; 1 MB/s then alert
+</pre>
+<p><i>Read: bytes per second (physical storage)</i></p>
+<p>Syntax:</p>
+
+<pre> IF DISK READ [ACTIVITY] &lt;operator&gt; &lt;number&gt; &lt;unit&gt;/S THEN action
+</pre>
+<p><i>operator</i> is a choice of &quot;&lt;&quot;,&quot;&gt;&quot;,&quot;!=&quot;,&quot;==&quot; in c notation, &quot;gt&quot;, &quot;lt&quot;, &quot;eq&quot;, &quot;ne&quot; in shell sh notation and &quot;greater&quot;, &quot;less&quot;, &quot;equal&quot;, &quot;notequal&quot; in human readable form (if not specified, default is EQUAL).</p>
+<p><i>unit</i> is a choice of &quot;B&quot;,&quot;KB&quot;,&quot;MB&quot;,&quot;GB&quot; or long alternatives &quot;byte&quot;, &quot;kilobyte&quot;, &quot;megabyte&quot;, &quot;gigabyte&quot;, &quot;percent&quot;.</p>
+<p><i>action</i> is a choice of &quot;ALERT&quot;, &quot;RESTART&quot;, &quot;START&quot;, &quot;STOP&quot;, &quot;EXEC&quot; or &quot;UNMONITOR&quot;.</p>
+<p>Example:</p>
+
+<pre> check process p...
+       if disk read activity &gt; 1 MB/s then alert
+</pre>
+<p><i>Read: operations per second</i></p>
+<p>Syntax:</p>
+
+<pre> IF DISK READ [ACTIVITY] &lt;operator&gt; &lt;number&gt; operations/S THEN action
+</pre>
+<p><i>operator</i> is a choice of &quot;&lt;&quot;,&quot;&gt;&quot;,&quot;!=&quot;,&quot;==&quot; in c notation, &quot;gt&quot;, &quot;lt&quot;, &quot;eq&quot;, &quot;ne&quot; in shell sh notation and &quot;greater&quot;, &quot;less&quot;, &quot;equal&quot;, &quot;notequal&quot; in human readable form (if not specified, default is EQUAL).</p>
+<p><i>action</i> is a choice of &quot;ALERT&quot;, &quot;RESTART&quot;, &quot;START&quot;, &quot;STOP&quot;, &quot;EXEC&quot; or &quot;UNMONITOR&quot;.</p>
+<p>Example:</p>
+
+<pre> check process p...
+       if disk read activity &gt; 500 operations/s then alert
+</pre>
+<p><i>Write: bytes per second (generic)</i></p>
+<p>Syntax:</p>
+
+<pre> IF WRITE [ACTIVITY] &lt;operator&gt; &lt;number&gt; &lt;unit&gt;/S THEN action
+</pre>
+<p><i>operator</i> is a choice of &quot;&lt;&quot;,&quot;&gt;&quot;,&quot;!=&quot;,&quot;==&quot; in c notation, &quot;gt&quot;, &quot;lt&quot;, &quot;eq&quot;, &quot;ne&quot; in shell sh notation and &quot;greater&quot;, &quot;less&quot;, &quot;equal&quot;, &quot;notequal&quot; in human readable form (if not specified, default is EQUAL).</p>
+<p><i>unit</i> is a choice of &quot;B&quot;,&quot;KB&quot;,&quot;MB&quot;,&quot;GB&quot; or long alternatives &quot;byte&quot;, &quot;kilobyte&quot;, &quot;megabyte&quot;, &quot;gigabyte&quot;, &quot;percent&quot;.</p>
+<p><i>action</i> is a choice of &quot;ALERT&quot;, &quot;RESTART&quot;, &quot;START&quot;, &quot;STOP&quot;, &quot;EXEC&quot; or &quot;UNMONITOR&quot;.</p>
+<p>Example:</p>
+
+<pre> check process p...
+       if write activity &gt; 1 MB/s then alert
+</pre>
+<p><i>Write: bytes per second (physical storage)</i></p>
+<p>Syntax:</p>
+
+<pre> IF DISK WRITE [ACTIVITY] &lt;operator&gt; &lt;number&gt; &lt;unit&gt;/S THEN action
+</pre>
+<p><i>operator</i> is a choice of &quot;&lt;&quot;,&quot;&gt;&quot;,&quot;!=&quot;,&quot;==&quot; in c notation, &quot;gt&quot;, &quot;lt&quot;, &quot;eq&quot;, &quot;ne&quot; in shell sh notation and &quot;greater&quot;, &quot;less&quot;, &quot;equal&quot;, &quot;notequal&quot; in human readable form (if not specified, default is EQUAL).</p>
+<p><i>unit</i> is a choice of &quot;B&quot;,&quot;KB&quot;,&quot;MB&quot;,&quot;GB&quot; or long alternatives &quot;byte&quot;, &quot;kilobyte&quot;, &quot;megabyte&quot;, &quot;gigabyte&quot;, &quot;percent&quot;.</p>
+<p><i>action</i> is a choice of &quot;ALERT&quot;, &quot;RESTART&quot;, &quot;START&quot;, &quot;STOP&quot;, &quot;EXEC&quot; or &quot;UNMONITOR&quot;.</p>
+<p>Example:</p>
+
+<pre> check process p...
+       if disk write activity &gt; 1 MB/s then alert
+</pre>
+<p><i>Write: operations per second</i></p>
+<p>Syntax:</p>
+
+<pre> IF DISK WRITE [ACTIVITY] &lt;operator&gt; &lt;number&gt; operations/S THEN action
+</pre>
+<p><i>operator</i> is a choice of &quot;&lt;&quot;,&quot;&gt;&quot;,&quot;!=&quot;,&quot;==&quot; in c notation, &quot;gt&quot;, &quot;lt&quot;, &quot;eq&quot;, &quot;ne&quot; in shell sh notation and &quot;greater&quot;, &quot;less&quot;, &quot;equal&quot;, &quot;notequal&quot; in human readable form (if not specified, default is EQUAL).</p>
+<p><i>action</i> is a choice of &quot;ALERT&quot;, &quot;RESTART&quot;, &quot;START&quot;, &quot;STOP&quot;, &quot;EXEC&quot; or &quot;UNMONITOR&quot;.</p>
+<p>Example:</p>
+
+<pre> check process p...
+       if disk write activity &gt; 500 operations/s then alert
+</pre> <h3>FILE CHECKSUM TEST</h3>
+<p>The checksum statement may only be used in a file service entry and can be used to check the file's MD5, SHA1, or SHA256 checksum.</p>
+<p>Check specific checksum:</p>
+
+<pre> IF FAILED [MD5|SHA1|SHA256] CHECKSUM [EXPECT checksum] THEN action
+</pre>
+<p>Check any file changes:</p>
+
+<pre> IF CHANGED [MD5|SHA1|SHA256] CHECKSUM THEN action
+</pre>
+<p>The choice of MD5, SHA1, or SHA256 is optional. MD5 features a 128 bits checksum (32 bytes hex encoded string), SHA1 a 160 bits checksum (40 bytes hex encoded string), and SHA256 a 256 bits checksum (64 bytes hex encoded string). If this option is omitted, Monit will try to guess the method from the EXPECT string or use MD5 as the default checksum. SHA256 is recommended for better cryptographic security.</p>
+<p>&quot;expect&quot; is optional and if used, specifies the md5, sha1, or sha256 string Monit should expect when testing a file's checksum. Monit will then not compute an initial checksum for the file, but instead use the string you submit. For example:</p>
+
+<pre> if failed
     checksum expect 8f7f419955cefa0b33a2ba316cba3659
  then alert
 </pre>
-<p> You can, for example, use the GNU utility <i><a href="/docs/linux/man/1-md5sum/">md5sum</a>(1)</i> or <i><a href="/docs/linux/man/1-sha1sum/">sha1sum</a>(1)</i> to create a checksum string for a file and use this string in the expect-statement. </p>
-<p> Reloading a server if its configuration file was changed: </p>
-<pre>
- check file apache_conf with path /etc/apache/httpd.conf
+<p>You can, for example, use the GNU utility <b><i>md5sum</i></b><i>(1)</i>, <i></i><b><i>sha1sum</i></b><i>(1)</i>, or <i></i><b><i>sha256sum</i></b><i>(1)</i> to create a checksum string for a file and use this string in the expect-statement.</p>
+<p>Reloading a server if its configuration file was changed:</p>
+
+<pre> check file apache_conf with path /etc/apache/httpd.conf
      if changed checksum then exec &quot;/usr/bin/apachectl graceful&quot;
 </pre>
-<p> <i>action</i> is a choice of &#8220;ALERT&#8221;, &#8220;RESTART&#8221;, &#8220;START&#8221;, &#8220;STOP&#8221;, &#8220;EXEC&#8221; or &#8220;UNMONITOR&#8221;.</p>
-<h3>TIMESTAMP TESTING</h3>
-<p> The timestamp statement may only be used in a file, fifo or directory service entry. </p>
-<p> Specific timestamp syntax: </p>
-<p> IF TIMESTAMP [[operator] value [unit]] THEN action</p>
-<p> Timestamp changed syntax: </p>
-<pre>
- IF CHANGED TIMESTAMP THEN action
+<p><i>action</i> is a choice of &quot;ALERT&quot;, &quot;RESTART&quot;, &quot;START&quot;, &quot;STOP&quot;, &quot;EXEC&quot; or &quot;UNMONITOR&quot;.</p> <h3>TIMESTAMP TEST</h3>
+<p>The timestamp statement may only be used in a file, fifo or directory service entry.</p>
+<p>Relative timestamp syntax:</p>
+
+<pre> IF &lt;ACCESS TIME | ATIME | MODIFICATION TIME | MTIME | CHANGE TIME | CTIME | TIME[STAMP]&gt; &lt;operator&gt; &lt;value&gt; [unit] THEN &lt;action&gt;
 </pre>
-<p> <i>operator</i> is a choice of &#8220;&lt;&#8221;, &#8220;&gt;&#8221;, &#8220;!=&#8221;, &#8220;==&#8221; in C notation, &#8220;GT&#8221;, &#8220;LT&#8221;, &#8220;EQ&#8221;, &#8220;NE&#8221; in shell sh notation and &#8220;GREATER&#8221;, &#8220;LESS&#8221;, &#8220;EQUAL&#8221;, &#8220;NOTEQUAL&#8221; in human readable form (if not specified, default is EQUAL). </p>
-<p> <i>value</i> is a time watermark. </p>
-<p> <i>unit</i> is either &#8220;SECOND(S)&#8221;, &#8220;MINUTE(S)&#8221;, &#8220;HOUR(S)&#8221; or &#8220;DAY(S)&#8221;. </p>
-<p> <i>action</i> is a choice of &#8220;ALERT&#8221;, &#8220;RESTART&#8221;, &#8220;START&#8221;, &#8220;STOP&#8221;, &#8220;EXEC&#8221; or &#8220;UNMONITOR&#8221;. </p>
-<p> For example to reload apache if the configuration file timestamp changed: </p>
-<pre>
- check file apache_conf with path /etc/apache/httpd.conf
+<p>Timestamp change syntax:</p>
+
+<pre> IF CHANGED &lt;ACCESS TIME | ATIME | MODIFICATION TIME | MTIME | CHANGE TIME | CTIME | TIME[STAMP]&gt; THEN action
+</pre>
+<p>There are four timestamp test types:</p>
+<dl> 
+<dt>ACCESS (ATIME)</dt> 
+<dd>Test the timestamp which is updated whenever the object is accessed, for example the file is read. Filesystem usually allows one to disable <i>atime</i> updates using mount options, so this test will work only if the filesystem performs atime updates.</dd> 
+<dt>CHANGE (CTIME)</dt> 
+<dd>Test the timestamp which is updated whenever the object metadata such as owner, group, permissions or hard link count are changed.</dd> 
+<dt>MODIFICATION (MTIME)</dt> 
+<dd>Test the timestamp which is updated whenever the object content is modified. The file modification timestamp is updated whenever the file is truncated or written to. The directory modification timestamp is updated whenever some files/subdirectories were added to the directory or removed from that directory.</dd> 
+<dt>DEFAULT (LATEST OF CHANGE AND MODIFICATION TIMES)</dt> 
+<dd>If no specific timestamp type is set, the latest of change and modification timestamps is checked. This test allows for simple testing of any object modification (data and metadata).</dd>
+</dl>
+<p><i>operator</i> is a choice of &quot;&lt;&quot;, &quot;&gt;&quot;, &quot;!=&quot;, &quot;==&quot; in C notation, &quot;GT&quot;, &quot;LT&quot;, &quot;EQ&quot;, &quot;NE&quot; in shell sh notation and &quot;NEWER, &quot;OLDER&quot;, &quot;GREATER&quot;, &quot;LESS&quot;, &quot;EQUAL&quot;, &quot;NOTEQUAL&quot; in human readable form (if not specified, default is EQUAL).</p>
+<p><i>value</i> is a time watermark.</p>
+<p><i>unit</i> is either &quot;SECOND(S)&quot;, &quot;MINUTE(S)&quot;, &quot;HOUR(S)&quot; or &quot;DAY(S)&quot;.</p>
+<p><i>action</i> is a choice of &quot;ALERT&quot;, &quot;RESTART&quot;, &quot;START&quot;, &quot;STOP&quot;, &quot;EXEC&quot; or &quot;UNMONITOR&quot;.</p>
+<p>For example to reload apache if the configuration file changed:</p>
+
+<pre> check file apache_conf with path /etc/apache/httpd.conf
    if changed timestamp then exec &quot;/usr/bin/apachectl graceful&quot;
 </pre>
-<p> For example testing directory for file addition or removal: </p>
-<pre>
- check directory bar path /foo/bar
-       if timestamp &lt; 1 hour then alert
+<p>For example to test directory for file addition or removal:</p>
+
+<pre> check directory bar path /foo/bar
+   if changed timestamp then alert
 </pre>
-<h3>FILE SIZE TESTING</h3>
-<p> The size statement may only be used in a check file service entry. If specified in the control file, Monit will compute a size for a file. </p>
-<p> Testing specific size or range: </p>
-<p> IF SIZE [[operator] value [unit]] THEN action</p>
-<p> Testing size changes: </p>
-<pre>
- IF CHANGED SIZE THEN action
+<p>Example for sending alert if a log file is not updated for more than 1 hour:</p>
+
+<pre>   if timestamp is older than 1 hour then alert
+</pre> <h3>FILE SIZE TEST</h3>
+<p>The size statement may only be used in a check file service entry. If specified in the control file, Monit will compute a size for a file.</p>
+<p>Testing specific size or range:</p>
+
+<pre> IF SIZE [[operator] value [unit]] THEN action
 </pre>
-<p> <i>operator</i> is a choice of &#8220;&lt;&#8221;, &#8220;&gt;&#8221;, &#8220;!=&#8221;, &#8220;==&#8221; in C notation, &#8220;GT&#8221;, &#8220;LT&#8221;, &#8220;EQ&#8221;, &#8220;NE&#8221; in shell sh notation and &#8220;GREATER&#8221;, &#8220;LESS&#8221;, &#8220;EQUAL&#8221;, &#8220;NOTEQUAL&#8221; in human readable form (if not specified, default is EQUAL). </p>
-<p> <i>value</i> is a size watermark. </p>
-<p> <i>unit</i> is a choice of &#8220;B&#8221;,&#8220;KB&#8221;,&#8220;MB&#8221;,&#8220;GB&#8221; or long alternatives &#8220;byte&#8221;, &#8220;kilobyte&#8221;, &#8220;megabyte&#8221;, &#8220;gigabyte&#8221;. If it is not specified, &#8220;byte&#8221; unit is assumed by default. </p>
-<p> <i>action</i> is a choice of &#8220;ALERT&#8221;, &#8220;RESTART&#8221;, &#8220;START&#8221;, &#8220;STOP&#8221;, &#8220;EXEC&#8221; or &#8220;UNMONITOR&#8221;. </p>
-<p> For example to send an alert if the file is too large: </p>
-<pre>
- check file mydb with path /data/mydatabase.db
+<p>Testing size changes:</p>
+
+<pre> IF CHANGED SIZE THEN action
+</pre>
+<p><i>operator</i> is a choice of &quot;&lt;&quot;, &quot;&gt;&quot;, &quot;!=&quot;, &quot;==&quot; in C notation, &quot;GT&quot;, &quot;LT&quot;, &quot;EQ&quot;, &quot;NE&quot; in shell sh notation and &quot;GREATER&quot;, &quot;LESS&quot;, &quot;EQUAL&quot;, &quot;NOTEQUAL&quot; in human readable form (if not specified, default is EQUAL).</p>
+<p><i>value</i> is a size watermark.</p>
+<p><i>unit</i> is a choice of &quot;B&quot;,&quot;KB&quot;,&quot;MB&quot;,&quot;GB&quot; or long alternatives &quot;byte&quot;, &quot;kilobyte&quot;, &quot;megabyte&quot;, &quot;gigabyte&quot;. If it is not specified, &quot;byte&quot; unit is assumed by default.</p>
+<p><i>action</i> is a choice of &quot;ALERT&quot;, &quot;RESTART&quot;, &quot;START&quot;, &quot;STOP&quot;, &quot;EXEC&quot; or &quot;UNMONITOR&quot;.</p>
+<p>For example to send an alert if the file is too large:</p>
+
+<pre> check file mydb with path /data/mydatabase.db
        if size &gt; 1 GB then alert
+</pre> <h3>FILE CONTENT TEST</h3>
+<p>The content statement can be used to incrementally test the content of a text file by using regular expressions.</p>
+<p>Syntax:</p>
+
+<pre> IF CONTENT &lt;operator&gt; &lt;regex|path&gt; THEN action
 </pre>
-<h3>FILE CONTENT TESTING</h3>
-<p> The match statement can be used to incrementally test the content of a text file by using regular expressions. </p>
-<p> Syntax: </p>
-<p>IF[NOT] MATCH{regex | path} THEN action</p>
-<p> <i>regex</i> is a string containing the extended regular expression. See also <i><a href="/docs/linux/man/7-regex/">regex</a></i>(7). </p>
-<p> <i>path</i> is an absolute path to a file containing extended regular expression on every line. See also <i><a href="/docs/linux/man/7-regex/">regex</a></i>(7). </p>
-<p> <i>action</i> is a choice of &#8220;ALERT&#8221;, &#8220;RESTART&#8221;, &#8220;START&#8221;, &#8220;STOP&#8221;, &#8220;EXEC&#8221; or &#8220;UNMONITOR&#8221;. </p>
-<p> You can use the <i></i><i>NOT</i><i></i> statement to invert a match. </p>
-<p> On startup the read position is set to the end of the file and Monit continues to scan to the end of the file on each cycle. </p>
-<p> If the file size should decrease or inode changed, the read position is set to the start of the file. </p>
-<p> Only lines ending with a newline character are inspected. </p>
-<p> Only the first 511 characters of a line are inspected. </p>
-<p>IGNORE[NOT] MATCH<br/>
-{<br/>
-    regex | path<br/>
-}</p>
-<p> Lines matching an <i></i><i>IGNORE</i><i></i> are not inspected during later evaluations. <i></i><i>IGNORE MATCH</i><i></i> has always precedence over <i></i><i>IF MATCH</i><i></i>. </p>
-<p> All <i></i><i>IGNORE MATCH</i><i></i> statements are evaluated first, in the order of their appearance. Thereafter, all the <i></i><i>IF MATCH</i><i></i> statements are evaluated. </p>
-<p> For example: </p>
-<pre>
-  check file syslog with path /var/log/syslog
-        ignore match &quot;^monit&quot;
-        if match &quot;^mrcoffee&quot; then alert
+<p><i>operator</i> is either a &quot;=&quot; for match or &quot;!=&quot; for no-match.</p>
+<p><i>regex</i> is a string containing the extended regular expression. See also <b><a href="/docs/linux/man/7-regex/">regex</a></b>(7).</p>
+<p><i>path</i> is an absolute path to a file containing extended regular expression on every line. See also <b><a href="/docs/linux/man/7-regex/">regex</a></b>(7).</p>
+<p><i>action</i> is a choice of &quot;ALERT&quot;, &quot;RESTART&quot;, &quot;START&quot;, &quot;STOP&quot;, &quot;EXEC&quot; or &quot;UNMONITOR&quot;.</p>
+<p>On startup the read position is set to the end of the file and Monit continues to scan to the end of the file on each cycle.</p>
+<p>If the file size should decrease or inode changed, the read position is set to the start of the file.</p>
+<p>Only lines ending with a newline character are inspected.</p>
+<p>By default only the first 511 characters of a line are inspected. You can increase the limit using the set limits statement.</p>
+
+<pre> IGNORE CONTENT &lt;operator&gt; &lt;regex|path&gt;
 </pre>
-<h3>FILESYSTEM FLAGS TESTING</h3>
-<p> Monit can test the flags of a filesystem for changes. This test is implicit and Monit will send alert in case of failure by default. </p>
-<p> This test is useful for detecting changes of filesystem flags such as if the filesystem become read-only (on disk error) or mount flags were changed (such as nosuid). </p>
-<p> The syntax for the fsflags statement is: </p>
-<pre>
- IF CHANGED FSFLAGS THEN action
+<p>Lines matching an <i>IGNORE</i> are not inspected during later evaluations. <i>IGNORE CONTENT</i> has always precedence over <i>IF CONTENT</i>.</p>
+<p>All <i>IGNORE CONTENT</i> statements are evaluated first, in the order of their appearance. Thereafter, all the <i>IF CONTENT</i> statements are evaluated.</p>
+<p>For example:</p>
+
+<pre>  check file syslog with path /var/log/syslog
+        ignore content = &quot;monit&quot;
+        if content = &quot;^mrcoffee&quot; then alert
+</pre> <h3>FILESYSTEM MOUNT FLAGS TEST</h3>
+<p>Monit can test the filesystem mount flags for changes. This test is implicit and Monit will send alert in case of failure by default.</p>
+<p>This test is useful for detecting changes of filesystem flags such as if the filesystem become read-only (on disk error) or mount flags were changed (such as nosuid).</p>
+<p>The syntax for the fsflags statement is:</p>
+
+<pre> IF CHANGED FSFLAGS THEN action
 </pre>
-<p> <i>action</i> is a choice of &#8220;ALERT&#8221;, &#8220;RESTART&#8221;, &#8220;START&#8221;, &#8220;STOP&#8221;, &#8220;EXEC&#8221; or &#8220;UNMONITOR&#8221;. </p>
-<p> Example: </p>
-<pre>
- check filesystem rootfs with path /
+<p><i>action</i> is a choice of &quot;ALERT&quot;, &quot;RESTART&quot;, &quot;START&quot;, &quot;STOP&quot;, &quot;EXEC&quot; or &quot;UNMONITOR&quot;.</p>
+<p>Example:</p>
+
+<pre> check filesystem rootfs with path /
        if changed fsflags then exec &quot;/my/script&quot;
+</pre> <h3>SPACE USAGE TEST</h3>
+<p>Monit can test a filesystem or a disk for space usage. This test may only be used in the context of a filesystem service type.</p>
+<p>Filesystems usually have some space reserved for the root user (ca. 1-5%), so non-superusers cannot write to a nearly full filesystem. If you set a limit for the filesystem which is used by non-root users you might want to consider these reserved blocks when setting the limit. You can use Monit itself to view the reserved blocks percentage by using the CLI status command or the HTTP interface for the given filesystem.</p>
+<p>Syntax:</p>
+
+<pre> IF SPACE operator value unit THEN action
 </pre>
-<h3>SPACE TESTING</h3>
-<p> Monit can test a filesystem or a disk for space usage. This test may only be used in the context of a filesystem service type. </p>
-<p> Filesystems usually have some space reserved for the root user (ca. 1-5%), so non-superusers cannot write to a nearly full filesystem. If you set a limit for the filesystem which is used by non-root users you might want to consider these reserved blocks when setting the limit. You can use Monit itself to view the reserved blocks percentage by using the CLI status command or the HTTP interface for the given filesystem. </p>
-<p> Syntax: </p>
-<pre>
- IF SPACE operator value unit THEN action
+<p>or:</p>
+
+<pre> IF SPACE FREE operator value unit THEN action
 </pre>
-<p> or: </p>
-<pre>
- IF SPACE FREE operator value unit THEN action
-</pre>
-<p> <i>operator</i> is a choice of &#8220;&lt;&#8221;,&#8220;&gt;&#8221;,&#8220;!=&#8221;,&#8220;==&#8221; in c notation, &#8220;gt&#8221;, &#8220;lt&#8221;, &#8220;eq&#8221;, &#8220;ne&#8221; in shell sh notation and &#8220;greater&#8221;, &#8220;less&#8221;, &#8220;equal&#8221;, &#8220;notequal&#8221; in human readable form (if not specified, default is EQUAL). </p>
-<p> <i>unit</i> is a choice of &#8220;B&#8221;,&#8220;KB&#8221;,&#8220;MB&#8221;,&#8220;GB&#8221;, &#8220;%&#8221; or long alternatives &#8220;byte&#8221;, &#8220;kilobyte&#8221;, &#8220;megabyte&#8221;, &#8220;gigabyte&#8221;, &#8220;percent&#8221;. </p>
-<p> <i>action</i> is a choice of &#8220;ALERT&#8221;, &#8220;RESTART&#8221;, &#8220;START&#8221;, &#8220;STOP&#8221;, &#8220;EXEC&#8221; or &#8220;UNMONITOR&#8221;. </p>
-<p> Example: </p>
-<pre>
- check filesystem rootfs with path /
+<p><i>operator</i> is a choice of &quot;&lt;&quot;,&quot;&gt;&quot;,&quot;!=&quot;,&quot;==&quot; in c notation, &quot;gt&quot;, &quot;lt&quot;, &quot;eq&quot;, &quot;ne&quot; in shell sh notation and &quot;greater&quot;, &quot;less&quot;, &quot;equal&quot;, &quot;notequal&quot; in human readable form (if not specified, default is EQUAL).</p>
+<p><i>unit</i> is a choice of &quot;B&quot;,&quot;KB&quot;,&quot;MB&quot;,&quot;GB&quot;, &quot;%&quot; or long alternatives &quot;byte&quot;, &quot;kilobyte&quot;, &quot;megabyte&quot;, &quot;gigabyte&quot;, &quot;percent&quot;.</p>
+<p><i>action</i> is a choice of &quot;ALERT&quot;, &quot;RESTART&quot;, &quot;START&quot;, &quot;STOP&quot;, &quot;EXEC&quot; or &quot;UNMONITOR&quot;.</p>
+<p>Example:</p>
+
+<pre> check filesystem rootfs with path /
        if space usage &gt; 90% then alert
+</pre> <h3>INODE USAGE TEST</h3>
+<p>Monit can test filesystem inode usage. This test may only be used in the context of a filesystem service type.</p>
+<p>Syntax:</p>
+
+<pre> IF INODE(S) operator value [unit] THEN action
 </pre>
-<h3>INODE TESTING</h3>
-<p> Monit can test filesystem inode usage. This test may only be used in the context of a filesystem service type. </p>
-<p> Syntax: </p>
-<pre>
- IF INODE(S) operator value [unit] THEN action
+<p>or:</p>
+
+<pre> IF INODE(S) FREE operator value [unit] THEN action
 </pre>
-<p> or: </p>
-<pre>
- IF INODE(S) FREE operator value [unit] THEN action
-</pre>
-<p> <i>operator</i> is a choice of &#8220;&lt;&#8221;,&#8220;&gt;&#8221;,&#8220;!=&#8221;,&#8220;==&#8221; in c notation, &#8220;gt&#8221;, &#8220;lt&#8221;, &#8220;eq&#8221;, &#8220;ne&#8221; in shell sh notation and &#8220;greater&#8221;, &#8220;less&#8221;, &#8220;equal&#8221;, &#8220;notequal&#8221; in human readable form (if not specified, default is EQUAL). </p>
-<p> <i>unit</i> is optional. If not specified, the value is an absolute count of inodes. You can use the &#8220;%&#8221; character or the longer alternative &#8220;percent&#8221; as a unit. </p>
-<p> <i>action</i> is a choice of &#8220;ALERT&#8221;, &#8220;RESTART&#8221;, &#8220;START&#8221;, &#8220;STOP&#8221;, &#8220;EXEC&#8221; or &#8220;UNMONITOR&#8221;. </p>
-<p> Example: </p>
-<pre>
- check filesystem rootfs with path /
+<p><i>operator</i> is a choice of &quot;&lt;&quot;,&quot;&gt;&quot;,&quot;!=&quot;,&quot;==&quot; in c notation, &quot;gt&quot;, &quot;lt&quot;, &quot;eq&quot;, &quot;ne&quot; in shell sh notation and &quot;greater&quot;, &quot;less&quot;, &quot;equal&quot;, &quot;notequal&quot; in human readable form (if not specified, default is EQUAL).</p>
+<p><i>unit</i> is optional. If not specified, the value is an absolute count of inodes. You can use the &quot;%&quot; character or the longer alternative &quot;percent&quot; as a unit.</p>
+<p><i>action</i> is a choice of &quot;ALERT&quot;, &quot;RESTART&quot;, &quot;START&quot;, &quot;STOP&quot;, &quot;EXEC&quot; or &quot;UNMONITOR&quot;.</p>
+<p>Example:</p>
+
+<pre> check filesystem rootfs with path /
        if inode usage &gt; 90% then alert
+</pre> <h3>DISK I/O TEST</h3>
+<p>Monit can test a filesystem read and write activity. This test may only be used in the context of a filesystem service type.</p>
+<p>The available I/O metrics depends on the platform and filesystem. Some platforms allows us to get I/O activity for specific partition, others just for the whole disk. Some allows us to get metrics for network filesystems, others just for block devices.</p>
+<p>Platforms I/O metrics granularity and filesystem support in Monit:</p>
+
+<pre> ---------------------------------------------------------------------------------------
+ | Platform     | Granularity    | Supported filesystems                      | TBD    |
+ ---------------------------------------------------------------------------------------
+ | AIX          | per-disk       | Disk io monitoring currently not supported | JFSx   |
+ | DragonFlyBSD | per-disk       | UFS                                        | HAMMER |
+ | FreeBSD      | per-disk       | UFS, ZFS                                   |        |
+ | Linux        | per-filesystem | EXTx, XFS, BTRFS, ZFS, NFS, CIFS           |        |
+ | MacOS        | per-disk       | HFS                                        |        |
+ | NetBSD       | per-disk       | FFS                                        | NFS    |
+ | OpenBSD      | per-disk       | FFS                                        |        |
+ | Solaris      | per-filesystem | ZFS, UFS, NFS                              |        |
+ ---------------------------------------------------------------------------------------
 </pre>
-<h3>PERMISSION TESTING</h3>
-<p> Monit can test the permissions of file objects. This test may only be used in the context of a file, fifo, directory or filesystem service types. </p>
-<p> Syntax for testing specific permissions: </p>
-<pre>
- IF FAILED PERM(ISSION) octalnumber THEN action
+<p><i>Read: bytes per second</i></p>
+<p>Syntax:</p>
+
+<pre> IF READ [RATE] &lt;operator&gt; &lt;number&gt; &lt;unit&gt;/S THEN action
 </pre>
-<p> Syntax for testing any permission change: </p>
-<pre>
- IF CHANGED PERM(ISSION) THEN action
+<p><i>operator</i> is a choice of &quot;&lt;&quot;,&quot;&gt;&quot;,&quot;!=&quot;,&quot;==&quot; in c notation, &quot;gt&quot;, &quot;lt&quot;, &quot;eq&quot;, &quot;ne&quot; in shell sh notation and &quot;greater&quot;, &quot;less&quot;, &quot;equal&quot;, &quot;notequal&quot; in human readable form (if not specified, default is EQUAL).</p>
+<p><i>unit</i> is a choice of &quot;B&quot;,&quot;KB&quot;,&quot;MB&quot;,&quot;GB&quot; or long alternatives &quot;byte&quot;, &quot;kilobyte&quot;, &quot;megabyte&quot;, &quot;gigabyte&quot;, &quot;percent&quot;.</p>
+<p><i>action</i> is a choice of &quot;ALERT&quot;, &quot;RESTART&quot;, &quot;START&quot;, &quot;STOP&quot;, &quot;EXEC&quot; or &quot;UNMONITOR&quot;.</p>
+<p>Example:</p>
+
+<pre> check filesystem disk1...
+       if read rate &gt; 1 MB/s then alert
 </pre>
-<p> <i>octalnumber</i> defines permissions for a file, a directory or a filesystem as four octal digits (0-7). Valid range is 0000 &#8211; 7777 (you can omit the leading zeros, Monit will add the zeros to the left. For example, &#8220;640&#8221; is a valid value and matches &#8220;0640&#8221;). </p>
-<p> <i>action</i> is a choice of &#8220;ALERT&#8221;, &#8220;RESTART&#8221;, &#8220;START&#8221;, &#8220;STOP&#8221;, &#8220;EXEC&#8221; or &#8220;UNMONITOR&#8221;. </p>
-<p> Example: </p>
-<pre>
- check file shadow with path /etc/shadow
+<p><i>Read: operations per second</i></p>
+<p>Syntax:</p>
+
+<pre> IF READ [RATE] &lt;operator&gt; &lt;number&gt; operations/S THEN action
+</pre>
+<p><i>operator</i> is a choice of &quot;&lt;&quot;,&quot;&gt;&quot;,&quot;!=&quot;,&quot;==&quot; in c notation, &quot;gt&quot;, &quot;lt&quot;, &quot;eq&quot;, &quot;ne&quot; in shell sh notation and &quot;greater&quot;, &quot;less&quot;, &quot;equal&quot;, &quot;notequal&quot; in human readable form (if not specified, default is EQUAL).</p>
+<p><i>action</i> is a choice of &quot;ALERT&quot;, &quot;RESTART&quot;, &quot;START&quot;, &quot;STOP&quot;, &quot;EXEC&quot; or &quot;UNMONITOR&quot;.</p>
+<p>Example:</p>
+
+<pre> check filesystem disk1...
+       if read rate &gt; 500 operations/s then alert
+</pre>
+<p><i>Write: bytes per second</i></p>
+<p>Syntax:</p>
+
+<pre> IF WRITE [RATE] &lt;operator&gt; &lt;number&gt; &lt;unit&gt;/S THEN action
+</pre>
+<p><i>operator</i> is a choice of &quot;&lt;&quot;,&quot;&gt;&quot;,&quot;!=&quot;,&quot;==&quot; in c notation, &quot;gt&quot;, &quot;lt&quot;, &quot;eq&quot;, &quot;ne&quot; in shell sh notation and &quot;greater&quot;, &quot;less&quot;, &quot;equal&quot;, &quot;notequal&quot; in human readable form (if not specified, default is EQUAL).</p>
+<p><i>unit</i> is a choice of &quot;B&quot;,&quot;KB&quot;,&quot;MB&quot;,&quot;GB&quot; or long alternatives &quot;byte&quot;, &quot;kilobyte&quot;, &quot;megabyte&quot;, &quot;gigabyte&quot;, &quot;percent&quot;.</p>
+<p><i>action</i> is a choice of &quot;ALERT&quot;, &quot;RESTART&quot;, &quot;START&quot;, &quot;STOP&quot;, &quot;EXEC&quot; or &quot;UNMONITOR&quot;.</p>
+<p>Example:</p>
+
+<pre> check filesystem disk1...
+       if write rate &gt; 1 MB/s then alert
+</pre>
+<p><i>Write: operations per second</i></p>
+<p>Syntax:</p>
+
+<pre> IF WRITE [RATE] &lt;operator&gt; &lt;number&gt; operations/S THEN action
+</pre>
+<p><i>operator</i> is a choice of &quot;&lt;&quot;,&quot;&gt;&quot;,&quot;!=&quot;,&quot;==&quot; in c notation, &quot;gt&quot;, &quot;lt&quot;, &quot;eq&quot;, &quot;ne&quot; in shell sh notation and &quot;greater&quot;, &quot;less&quot;, &quot;equal&quot;, &quot;notequal&quot; in human readable form (if not specified, default is EQUAL).</p>
+<p><i>action</i> is a choice of &quot;ALERT&quot;, &quot;RESTART&quot;, &quot;START&quot;, &quot;STOP&quot;, &quot;EXEC&quot; or &quot;UNMONITOR&quot;.</p>
+<p>Example:</p>
+
+<pre> check filesystem disk1...
+       if write rate &gt; 500 operations/s then alert
+</pre>
+<p><i>Service time per operation</i></p>
+<p>Service Time is the time taken to complete a read or a write operation. This is a fairly important metric. If it grows, it means that the disk is not able to handle the operations fast enough. Growth charts are available in M/Monit.</p>
+<p>Syntax:</p>
+
+<pre> IF SERVICE TIME &lt;operator&gt; &lt;number&gt; &lt;unit&gt; THEN action
+</pre>
+<p><i>operator</i> is a choice of &quot;&lt;&quot;,&quot;&gt;&quot;,&quot;!=&quot;,&quot;==&quot; in c notation, &quot;gt&quot;, &quot;lt&quot;, &quot;eq&quot;, &quot;ne&quot; in shell sh notation and &quot;greater&quot;, &quot;less&quot;, &quot;equal&quot;, &quot;notequal&quot; in human readable form (if not specified, default is EQUAL).</p>
+<p><i>unit</i> is &quot;MS&quot; (millisecond) or &quot;S&quot; (second)</p>
+<p><i>action</i> is a choice of &quot;ALERT&quot;, &quot;RESTART&quot;, &quot;START&quot;, &quot;STOP&quot;, &quot;EXEC&quot; or &quot;UNMONITOR&quot;.</p>
+<p>Example:</p>
+
+<pre>        if service time &gt; 10 milliseconds
+                for 3 times within 5 cycles
+        then alert
+</pre> <h3>PERMISSION TEST</h3>
+<p>Monit can test the permissions of file objects. This test may only be used in the context of a file, fifo, directory or filesystem service types.</p>
+<p>Syntax for testing specific permissions:</p>
+
+<pre> IF FAILED PERM(ISSION) octalnumber THEN action
+</pre>
+<p>Syntax for testing any permission change:</p>
+
+<pre> IF CHANGED PERM(ISSION) THEN action
+</pre>
+<p><i>octalnumber</i> defines permissions for a file, a directory or a filesystem as four octal digits (0-7). Valid range is 0000 - 7777 (you can omit the leading zeros, Monit will add the zeros to the left. For example, &quot;640&quot; is a valid value and matches &quot;0640&quot;).</p>
+<p><i>action</i> is a choice of &quot;ALERT&quot;, &quot;RESTART&quot;, &quot;START&quot;, &quot;STOP&quot;, &quot;EXEC&quot; or &quot;UNMONITOR&quot;.</p>
+<p>Example:</p>
+
+<pre> check file shadow with path /etc/shadow
        if failed permission 0640 then alert
+</pre> <h3>UID TEST</h3>
+<p>Monit can monitor the owner user id (uid) of a file, fifo, directory or owner and effective user of a process.</p>
+<p>Syntax:</p>
+
+<pre> IF FAILED [E]UID &lt;value&gt; THEN action
 </pre>
-<h3>UID TESTING</h3>
-<p> Monit can monitor the owner user id (uid) of a file, fifo, directory or owner and effective user of a process. </p>
-<p> Syntax: </p>
-<pre>
- IF FAILED [E]UID user THEN action
+<p><i>value</i> defines a user id either in numeric or in string form.</p>
+<p><i>action</i> is a choice of &quot;ALERT&quot;, &quot;RESTART&quot;, &quot;START&quot;, &quot;STOP&quot;, &quot;EXEC&quot; or &quot;UNMONITOR&quot;.</p>
+<p>Example:</p>
+
+<pre> check file shadow with path /etc/shadow
+       if failed uid &quot;root&quot; then alert
+</pre> <h3>GID TEST</h3>
+<p>Monit can monitor the owner group id (gid) of a file, fifo, directory or process.</p>
+<p>Syntax:</p>
+
+<pre> IF FAILED GID &lt;value&gt; THEN action
 </pre>
-<p> <i>user</i> defines a user id either in numeric or in string form. </p>
-<p> <i>action</i> is a choice of &#8220;ALERT&#8221;, &#8220;RESTART&#8221;, &#8220;START&#8221;, &#8220;STOP&#8221;, &#8220;EXEC&#8221; or &#8220;UNMONITOR&#8221;. </p>
-<p> Example: </p>
-<pre>
- check file shadow with path /etc/shadow
-       if failed uid root then alert
+<p><i>value</i> defines a group id either in numeric or in string form.</p>
+<p><i>action</i> is a choice of &quot;ALERT&quot;, &quot;RESTART&quot;, &quot;START&quot;, &quot;STOP&quot;, &quot;EXEC&quot; or &quot;UNMONITOR&quot;.</p>
+<p>Example:</p>
+
+<pre> check file shadow with path /etc/shadow
+       if failed gid &quot;shadow&quot; then alert
+</pre> <h3>HARDLINK TEST</h3>
+<p>The hardlink statement may be used in a check file, fifo or directory service entry. If specified in the control file, Monit will compute the number of hard links for a file, fifo or directory.</p>
+<p>Testing a specific value:</p>
+
+<pre> IF HARDLINK [[operator] value] THEN action
 </pre>
-<h3>GID TESTING</h3>
-<p> Monit can monitor the owner group id (gid) of a file, fifo, directory or process. </p>
-<p> Syntax: </p>
-<pre>
- IF FAILED GID group THEN action
+<p>Testing hardlink changes:</p>
+
+<pre> IF CHANGED HARDLINK THEN action
 </pre>
-<p> <i>group</i> defines a group id either in numeric or in string form. </p>
-<p> <i>action</i> is a choice of &#8220;ALERT&#8221;, &#8220;RESTART&#8221;, &#8220;START&#8221;, &#8220;STOP&#8221;, &#8220;EXEC&#8221; or &#8220;UNMONITOR&#8221;. </p>
-<p> Example: </p>
-<pre>
- check file shadow with path /etc/shadow
-       if failed gid shadow then alert
+<p><i>operator</i> is a choice of &quot;&lt;&quot;, &quot;&gt;&quot;, &quot;!=&quot;, &quot;==&quot; in C notation, &quot;GT&quot;, &quot;LT&quot;, &quot;EQ&quot;, &quot;NE&quot; in shell sh notation and &quot;GREATER&quot;, &quot;LESS&quot;, &quot;EQUAL&quot;, &quot;NOTEQUAL&quot; in human readable form (if not specified, default is EQUAL).</p>
+<p><i>value</i> is a watermark.</p>
+<p><i>action</i> is a choice of &quot;ALERT&quot;, &quot;RESTART&quot;, &quot;START&quot;, &quot;STOP&quot;, &quot;EXEC&quot; or &quot;UNMONITOR&quot;.</p>
+<p>For example to send an alert if the number of used hard links of a directory is too large:</p>
+
+<pre> check directory upload with path /data/upload
+       if hardlink &gt; 32000 then alert
+</pre> <h3>PID TEST</h3>
+<p>Monit can test the process's PID. Monit will send an alert in case the PID changed outside of Monit's control.</p>
+<p>Syntax:</p>
+
+<pre> IF CHANGED PID THEN action
 </pre>
-<h3>PID TESTING</h3>
-<p> Monit can test the process&#8217; PID. This test is implicit and Monit will send an alert in case the PID changed outside of Monit&#8217;s control. </p>
-<p> Syntax: </p>
-<pre>
- IF CHANGED PID THEN action
-</pre>
-<p> <i>action</i> is a choice of &#8220;ALERT&#8221;, &#8220;RESTART&#8221;, &#8220;START&#8221;, &#8220;STOP&#8221;, &#8220;EXEC&#8221; or &#8220;UNMONITOR&#8221;. </p>
-<p> This test is useful to detect possible process restarts which has occurred in the timeframe between two Monit testing cycles. </p>
-<p> For example if someone changes sshd configuration and did sshd restart outside of Monit&#8217;s control you will be notified that the process was replaced by a new instance: </p>
-<pre>
- check process sshd with pidfile /var/run/sshd.pid
+<p><i>action</i> is a choice of &quot;ALERT&quot;, &quot;RESTART&quot;, &quot;START&quot;, &quot;STOP&quot;, &quot;EXEC&quot; or &quot;UNMONITOR&quot;.</p>
+<p>This test is useful to detect possible process restarts which has occurred in the timeframe between two Monit testing cycles.</p>
+<p>For example if someone changes sshd configuration and did sshd restart outside of Monit's control you will be notified that the process was replaced by a new instance:</p>
+
+<pre> check process sshd with pidfile /var/run/sshd.pid
        if changed pid then alert
+</pre> <h3>PPID TEST</h3>
+<p>Monit can test the process's parent PID (PPID) for changes. Monit will send alert in the case that the PPID changed outside of Monit control.</p>
+<p>The syntax for the ppid statement is:</p>
+
+<pre> IF CHANGED PPID THEN action
 </pre>
-<h3>PPID TESTING</h3>
-<p> Monit can test the process&#8217; parent PID (PPID) for changes. This test is implicit and Monit will send alert in the case that the PPID changed outside of Monit control. </p>
-<p> The syntax for the ppid statement is: </p>
-<pre>
- IF CHANGED PPID THEN action
-</pre>
-<p> <i>action</i> is a choice of &#8220;ALERT&#8221;, &#8220;RESTART&#8221;, &#8220;START&#8221;, &#8220;STOP&#8221;, &#8220;EXEC&#8221; or &#8220;UNMONITOR&#8221;. </p>
-<p> Example: </p>
-<pre>
- check process myproc with pidfile /var/run/myproc.pid
+<p><i>action</i> is a choice of &quot;ALERT&quot;, &quot;RESTART&quot;, &quot;START&quot;, &quot;STOP&quot;, &quot;EXEC&quot; or &quot;UNMONITOR&quot;.</p>
+<p>Example:</p>
+
+<pre> check process myproc with pidfile /var/run/myproc.pid
        if changed ppid then exec &quot;/my/script&quot;
+</pre> <h3>UPTIME TEST</h3>
+<p>The uptime statement may only be used in a process and system service type context.</p>
+<p>Syntax:</p>
+
+<pre> IF UPTIME [[operator] value [unit]] THEN action
 </pre>
-<h3>PROCESS UPTIME TESTING</h3>
-<p> The uptime statement may only be used in a process service type context. </p>
-<p> Syntax: </p>
-<p> IF UPTIME [[operator] value [unit]] THEN action</p>
-<p> <i>operator</i> is a choice of &#8220;&lt;&#8221;, &#8220;&gt;&#8221;, &#8220;!=&#8221;, &#8220;==&#8221; in C notation, &#8220;GT&#8221;, &#8220;LT&#8221;, &#8220;EQ&#8221;, &#8220;NE&#8221; in shell sh notation and &#8220;GREATER&#8221;, &#8220;LESS&#8221;, &#8220;EQUAL&#8221;, &#8220;NOTEQUAL&#8221; in human readable form (if not specified, default is EQUAL). </p>
-<p> <i>value</i> is a uptime watermark. </p>
-<p> <i>unit</i> is either &#8220;SECOND&#8221;, &#8220;MINUTE&#8221;, &#8220;HOUR&#8221; or &#8220;DAY&#8221; (it is also possible to use &#8220;SECONDS&#8221;, &#8220;MINUTES&#8221;, &#8220;HOURS&#8221;, or &#8220;DAYS&#8221;). </p>
-<p> <i>action</i> is a choice of &#8220;ALERT&#8221;, &#8220;RESTART&#8221;, &#8220;START&#8221;, &#8220;STOP&#8221;, &#8220;EXEC&#8221; or &#8220;UNMONITOR&#8221;. </p>
-<p> Example of restarting the process every three days: </p>
-<pre>
- check process myapp with pidfile /var/run/myapp.pid
+<p><i>operator</i> is a choice of &quot;&lt;&quot;, &quot;&gt;&quot;, &quot;!=&quot;, &quot;==&quot; in C notation, &quot;GT&quot;, &quot;LT&quot;, &quot;EQ&quot;, &quot;NE&quot; in shell sh notation and &quot;GREATER&quot;, &quot;LESS&quot;, &quot;EQUAL&quot;, &quot;NOTEQUAL&quot; in human readable form (if not specified, default is EQUAL).</p>
+<p><i>value</i> is a uptime watermark.</p>
+<p><i>unit</i> is either &quot;SECOND&quot;, &quot;MINUTE&quot;, &quot;HOUR&quot; or &quot;DAY&quot; (it is also possible to use &quot;SECONDS&quot;, &quot;MINUTES&quot;, &quot;HOURS&quot;, or &quot;DAYS&quot;).</p>
+<p><i>action</i> is a choice of &quot;ALERT&quot;, &quot;RESTART&quot;, &quot;START&quot;, &quot;STOP&quot;, &quot;EXEC&quot; or &quot;UNMONITOR&quot;.</p>
+<p>Example of restarting the process every three days:</p>
+
+<pre> check process myapp with pidfile /var/run/myapp.pid
     start program = &quot;/etc/init.d/myapp start&quot;
     stop program = &quot;/etc/init.d/myapp stop&quot;
     if uptime &gt; 3 days then restart
+</pre> <h3>SECURITY ATTRIBUTE TEST</h3>
+<p>The security attribute statement may only be used in a process context.</p>
+<p>Syntax:</p>
+
+<pre> IF SECURITY ATTRIBUTE &lt;operator&gt; &lt;regex&gt; THEN &lt;action&gt;
 </pre>
-<h3>PROGRAM STATUS TESTING</h3>
-<p> You can check the exit status of a program or a script. This test may only be used within a check program service entry in the Monit control file. </p>
-<p> Syntax for testing specific exit value: </p>
-<pre>
- IF STATUS operator value THEN action
+<p><i>operator</i> is either a &quot;=&quot; for a full string match, &quot;!=&quot; for an unsuccessful full string match, &quot;=~&quot; for a regular expression match, or &quot;!=~&quot; for a regular expression mismatch.</p>
+<p><i>regex</i> is a string containing the string or extended regular expression. See also <b><a href="/docs/linux/man/7-regex/">regex</a></b>(7).</p>
+<p><i>action</i> is a choice of &quot;ALERT&quot;, &quot;RESTART&quot;, &quot;START&quot;, &quot;STOP&quot;, &quot;EXEC&quot; or &quot;UNMONITOR&quot;.</p>
+<p>For backward compatibility, the following syntax is supported and equivalent to an unsuccessful full string match:</p>
+
+<pre> IF FAILED SECURITY ATTRIBUTE &lt;string&gt; THEN &lt;action&gt;
 </pre>
-<p> Syntax for testing any exit value change: </p>
-<pre>
- IF CHANGED STATUS THEN action
+<p><i>string</i> expected security attribute value</p>
+<p><i>action</i> is a choice of &quot;ALERT&quot;, &quot;RESTART&quot;, &quot;START&quot;, &quot;STOP&quot;, &quot;EXEC&quot; or &quot;UNMONITOR&quot;.</p>
+<p>Example for SELinux:</p>
+
+<pre> check process ntpd matching &quot;ntpd&quot;
+    if security attribute != &quot;system_u:system_r:ntpd_t:s0&quot; then alert
 </pre>
-<p> <i>operator</i> is a choice of &#8220;&lt;&#8221;,&#8220;&gt;&#8221;,&#8220;!=&#8221;,&#8220;==&#8221; in c notation, &#8220;gt&#8221;, &#8220;lt&#8221;, &#8220;eq&#8221;, &#8220;ne&#8221; in shell sh notation and &#8220;greater&#8221;, &#8220;less&#8221;, &#8220;equal&#8221;, &#8220;notequal&#8221; in human readable form (if not specified, default is EQUAL). </p>
-<p> <i>action</i> is a choice of &#8220;ALERT&#8221;, &#8220;RESTART&#8221;, &#8220;START&#8221;, &#8220;STOP&#8221;, &#8220;EXEC&#8221; or &#8220;UNMONITOR&#8221;. </p>
-<p> Example: </p>
-<pre>
- check program myscript with path /usr/local/bin/myscript.sh
+<p>Example for AppArmor:</p>
+
+<pre> check process ntpd matching &quot;ntpd&quot;
+    if security attribute != &quot;/usr/sbin/ntpd (enforce)&quot; then alert
+</pre> <h3>SYSTEM AND PER-PROCESS FILEDESCRIPTORS TEST</h3>
+<p>Monit can test the filedescriptors usage on the system and process level. You can check either an absolute value or percentual usage of the current maximum. The per-process percentual usage can be used only if the system exposes per-process maximum.</p>
+<p>Syntax:</p>
+
+<pre> IF FILEDESCRIPTORS &lt;operator&gt; &lt;number&gt; [%] THEN action
+</pre>
+<p>For process only, you can also check accumulated number for the process and all its children.</p>
+<p>Syntax:</p>
+
+<pre> IF TOTAL FILEDESCRIPTORS &lt;operator&gt; &lt;number&gt; THEN action
+</pre>
+<p><i>operator</i> is a choice of &quot;&lt;&quot;,&quot;&gt;&quot;,&quot;!=&quot;,&quot;==&quot; in c notation, &quot;gt&quot;, &quot;lt&quot;, &quot;eq&quot;, &quot;ne&quot; in shell sh notation and &quot;greater&quot;, &quot;less&quot;, &quot;equal&quot;, &quot;notequal&quot; in human readable form (if not specified, default is EQUAL).</p>
+<p><i>number</i> limit.</p>
+<p><i>action</i> is a choice of &quot;ALERT&quot;, &quot;RESTART&quot;, &quot;START&quot;, &quot;STOP&quot;, &quot;EXEC&quot; or &quot;UNMONITOR&quot;.</p>
+<p>Examples:</p>
+
+<pre> check system $HOST
+    if filedescriptors &gt;= 90% then alert
+ check process myproc with pidfile /var/run/myproc.pid
+    if filedescriptors &gt;= 90% then alert
+    if filedescriptors &gt;= 99% then restart
+    if total filedescriptors &gt; 5000 then alert
+</pre> <h3>PROGRAM STATUS TEST</h3>
+<p>You can check the exit status of a program or a script. This test may only be used within a check program service entry in the Monit control file.</p>
+<p>Syntax for testing specific exit value:</p>
+
+<pre> IF STATUS operator value THEN action
+</pre>
+<p>Syntax for testing any exit value change:</p>
+
+<pre> IF CHANGED STATUS THEN action
+</pre>
+<p><i>operator</i> is a choice of &quot;&lt;&quot;,&quot;&gt;&quot;,&quot;!=&quot;,&quot;==&quot; in c notation, &quot;gt&quot;, &quot;lt&quot;, &quot;eq&quot;, &quot;ne&quot; in shell sh notation and &quot;greater&quot;, &quot;less&quot;, &quot;equal&quot;, &quot;notequal&quot; in human readable form (if not specified, default is EQUAL).</p>
+<p><i>action</i> is a choice of &quot;ALERT&quot;, &quot;RESTART&quot;, &quot;START&quot;, &quot;STOP&quot;, &quot;EXEC&quot; or &quot;UNMONITOR&quot;.</p>
+<p>Example:</p>
+
+<pre> check program myscript with path /usr/local/bin/myscript.sh
        if status != 0 then alert
 </pre>
-<p> Sample script for the above example (/usr/local/bin/myscript.sh): </p>
-<pre>
- #!/bin/bash
+<p>Sample script for the above example (/usr/local/bin/myscript.sh):</p>
+
+<pre> #!/bin/sh
  echo test
  exit $?
 </pre>
-<p> You can also send parameters with the program: </p>
-<pre>
- check program list-files with path &quot;/bin/ls -lrt /tmp/&quot;
+<p>You can also send parameters with the program:</p>
+
+<pre> check program list-files with path &quot;/bin/ls -lrt /tmp/&quot;
        if status != 0 then alert
 </pre>
-<p> Arguments to the program or script is a sequence of whitespace separated strings. In the above example the strings &#8216;-lrt&#8217; and &#8216;/tmp/&#8217; are arguments to the program &#8216;/bin/ls&#8217;. If arguments are used, it is recommended to use quotes <code>&quot;</code> to enclose the string, otherwise, if no arguments are used, quotes are not needed. </p>
-<p> Notes: If the program is a script, the interpreter is required in the first line. The program or script must also be executable. </p>
-<p> If Monit is run as the super user, you can optionally run the program as a different user and/or group. In this example we run the <i>ls</i> program as user www and as group staff: </p>
-<pre>
- check program ls with path &quot;/bin/ls /tmp&quot; as uid &quot;www&quot;
+<p>Arguments to the program or script is a sequence of whitespace separated strings. In the above example the strings '-lrt' and '/tmp/' are arguments to the program '/bin/ls'. If arguments are used, it is recommended to use quotes <b>&quot;</b> to enclose the string, otherwise, if no arguments are used, quotes are not needed.</p>
+<p>Notes: If the program is a script, the interpreter is required in the first line. The program or script must also be executable.</p>
+<p>If Monit is run as the super user, you can optionally run the program as a different user and/or group. In this example we run the <i>ls</i> program as user www and as group staff:</p>
+
+<pre> check program ls with path &quot;/bin/ls /tmp&quot;
+          as uid &quot;www&quot;
           and gid &quot;staff&quot;
        if status != 0 then alert
 </pre>
-<p> Monit will execute the program periodically and if the exit status of the program does not match the expected result, Monit can perform an action. In the example above, Monit will raise an alert if the exit value is different from 0. By convention, 0 means the program exited normally. </p>
-<p> Program checks are asynchronous. Meaning that Monit will not wait for the program to exit, but instead, Monit will start the program in the background and immediately continue checking the next service entry in <i>monitrc</i>. At the next cycle, Monit will check if the program has finished and if so, collect the program&#8217;s exit status. If the status indicate a failure, Monit will raise an alert message containing the program&#8217;s error (stderr) output, if any. If the program has not exited after the first cycle, Monit will wait another cycle and so on. If the program is still running after 5 minutes, Monit will kill it and generate a program timeout event. It is possible to override the default timeout (see the syntax below). </p>
-<p> The asynchronous nature of the program check allows for non-blocking behavior in the current Monit design, but it comes with a side-effect: when the program has finished executing and is waiting for Monit to collect the result, it becomes a so-called &#8220;zombie&#8221; process. A zombie process does not consume any system resources (only the PID remains in use) and it is under Monit&#8217;s control and the zombie process is removed from the system as soon as Monit collects the exit status. This means that every &#8220;check program&#8221; will be associated with either a running process or a temporary zombie. This unwanted zombie side-effect will be removed in a later release of Monit. </p>
-<p> Multiple status tests can be used, for example: </p>
-<pre>
- check program hwtest with path /usr/local/bin/hwtest.sh
+<p>Monit will execute the program periodically and if the exit status of the program does not match the expected result, Monit can perform an action. In the example above, Monit will raise an alert if the exit value is different from 0. By convention, 0 means the program exited normally.</p>
+<p>Program checks are asynchronous. Meaning that Monit will not wait for the program to exit, but instead, Monit will start the program in the background and immediately continue checking the next service entry in <i>monitrc</i>. At the next cycle, Monit will check if the program has finished and if so, collect the program's exit status. If the status indicate a failure, Monit will raise an alert message containing the program's error (stderr) output, if any. If the program has not exited after the first cycle, Monit will wait another cycle and so on. If the program is still running after 5 minutes, Monit will kill it and generate a program timeout event. It is possible to override the default timeout (see the syntax below).</p>
+<p>Multiple status tests can be used, for example:</p>
+
+<pre> check program hwtest with path /usr/local/bin/hwtest.sh
        with timeout 500 seconds
        if status = 1 then alert
        if status = 3 for 5 cycles then exec &quot;/usr/local/bin/emergency.sh&quot;
+</pre> <h3>PROGRAM OUTPUT CONTENT TEST</h3>
+<p>The content statement can be used to either test the content of a program by using regular expressions or check for changes in the output.</p>
+<p>Syntax:</p>
+
+<pre> IF CONTENT &lt;operator&gt; &lt;regex&gt; THEN action
+ IF CONTENT [NOT] CHANGED THEN action
 </pre>
-<h3>NETWORK LINK STATUS TEST</h3>
-<p> You can check the network link state. This test may only be used within a check network service entry in the Monit control file. </p>
-<p> Syntax: </p>
-<pre>
- IF FAILED LINK THEN action
+<p><i>operator</i> is either a &quot;=&quot; for match or &quot;!=&quot; for no-match.</p>
+<p><i>regex</i> is a string containing the extended regular expression. See also <b><a href="/docs/linux/man/7-regex/">regex</a></b>(7).</p>
+<p><i>action</i> is a choice of &quot;ALERT&quot;, &quot;RESTART&quot;, &quot;START&quot;, &quot;STOP&quot;, &quot;EXEC&quot; or &quot;UNMONITOR&quot;.</p>
+<p>By default the output check is limited to 511 characters only. You can increase the limit using the set limits statement.</p>
+<p>Examples:</p>
+
+<pre> check program disk0_smart with path &quot;/usr/sbin/nvme smart-log /dev/nvme0&quot;
+       if content != &quot;critical_warning[ ]+: 0&quot; then alert
+ check program ip_route with path &quot;/usr/bin/ip route&quot;
+       if content changed then alert
+</pre> <h3>NETWORK INTERFACE TESTS</h3>
+<p>Monit can check network interfaces for:</p>
+<dl> 
+<dt>Status</dt> 
+ 
+<dt>Capacity</dt> 
+ 
+<dt>Saturation</dt> 
+ 
+<dt>Upload and download [bytes]</dt> 
+ 
+<dt>Upload and download [packets]</dt> 
+
+</dl>
+<p><i>Link status</i></p>
+<p>You can check the network link state. This test may only be used within a check network service entry in the Monit control file.</p>
+<p>Syntax:</p>
+
+<pre> IF LINK &lt;DOWN|UP&gt; THEN action
 </pre>
-<p> <i>action</i> is a choice of &#8220;ALERT&#8221;, &#8220;RESTART&#8221;, &#8220;START&#8221;, &#8220;STOP&#8221;, &#8220;EXEC&#8221; or &#8220;UNMONITOR&#8221;. </p>
-<p> The test will fail if the link/interface is down or link errors were detected. </p>
-<p> Example: </p>
-<pre>
- check network eth0 with interface eth0 
-       if failed link then alert
+<p><i>action</i> is a choice of &quot;ALERT&quot;, &quot;RESTART&quot;, &quot;START&quot;, &quot;STOP&quot;, &quot;EXEC&quot; or &quot;UNMONITOR&quot;.</p>
+<p>The <i>DOWN</i> test will fail if the link/interface is down or link errors were detected.</p>
+<p>Mixing &quot;link up&quot; and &quot;link down&quot; in the same &quot;check network&quot; is not supported.</p>
+<p>Examples:</p>
+
+<pre> check network eth0 with interface eth0
+       if link down then alert
+ check network eth5 with interface eth5
+       if link up then exec &quot;/usr/bin/monit start backup&quot;
 </pre>
-<p> In case a link failed you can add a start and stop program to automatically restart the interface which might help. (Substitute with the relevant network commands for your system) </p>
-<pre>
- check network eth0 with interface eth0
+<p>In case a link failed you can add a start and stop program to automatically restart the interface which might help. (Substitute with the relevant network commands for your system)</p>
+
+<pre> check network eth0 with interface eth0
        start program = '/sbin/ipup eth0'
        stop program = '/sbin/ipdown eth0'
-       if failed link then restart
+       if link down then restart
 </pre>
-<h3>NETWORK LINK CAPACITY TEST</h3>
-<p> You can check the network link mode capacity for changes. This test may only be used within a check network service entry in the Monit control file. </p>
-<p> Syntax: </p>
-<pre>
- IF CHANGED LINK [CAPACITY] THEN action
+<p><i>Link capacity</i></p>
+<p>You can check the network link mode capacity for changes. This test may only be used within a check network service entry in the Monit control file.</p>
+<p>Syntax:</p>
+
+<pre> IF CHANGED LINK [CAPACITY] THEN action
 </pre>
-<p> <i>action</i> is a choice of &#8220;ALERT&#8221;, &#8220;RESTART&#8221;, &#8220;START&#8221;, &#8220;STOP&#8221;, &#8220;EXEC&#8221; or &#8220;UNMONITOR&#8221;. </p>
-<p> The test will match if the link mode has changed (e.g. maximum speed dropped) or if the duplex mode has changed. </p>
-<p> NOTE: not all interface types allow for capacity monitoring. Pseudo interfaces such as loopback device or VMWare interfaces does not have a speed attribute. </p>
-<p> Example: </p>
-<pre>
- check network eth0 with interface eth0 
+<p><i>action</i> is a choice of &quot;ALERT&quot;, &quot;RESTART&quot;, &quot;START&quot;, &quot;STOP&quot;, &quot;EXEC&quot; or &quot;UNMONITOR&quot;.</p>
+<p>The test will match if the link mode has changed (e.g. maximum speed dropped) or if the duplex mode has changed.</p>
+<p>NOTE: not all interface types allow for capacity monitoring. Pseudo interfaces such as loopback device or VMWare interfaces does not have a speed attribute.</p>
+<p>Example:</p>
+
+<pre> check network eth0 with interface eth0
        if changed link capacity then alert
 </pre>
-<h3>NETWORK SATURATION TEST</h3>
-<p> You can check the network link saturation. Monit then computes the link utilization based on the current transfer rate vs. link capacity. This test may only be used within a check network service entry in the Monit control file. </p>
-<p> Syntax: </p>
-<pre>
- IF SATURATION operator value% THEN action
+<p><i>Link saturation</i></p>
+<p>You can check the network link saturation. Monit then computes the link utilisation based on the current transfer rate vs. link capacity. This test may only be used within a check network service entry in the Monit control file.</p>
+<p>Syntax:</p>
+
+<pre> IF SATURATION operator value% THEN action
 </pre>
-<p> <i>operator</i> is a choice of &#8220;&lt;&#8221;,&#8220;&gt;&#8221;,&#8220;!=&#8221;,&#8220;==&#8221; in c notation, &#8220;gt&#8221;, &#8220;lt&#8221;, &#8220;eq&#8221;, &#8220;ne&#8221; in shell sh notation and &#8220;greater&#8221;, &#8220;less&#8221;, &#8220;equal&#8221;, &#8220;notequal&#8221; in human readable form (if not specified, default is EQUAL). </p>
-<p> <i>action</i> is a choice of &#8220;ALERT&#8221;, &#8220;RESTART&#8221;, &#8220;START&#8221;, &#8220;STOP&#8221;, &#8220;EXEC&#8221; or &#8220;UNMONITOR&#8221;. </p>
-<p> NOTE: this test depends on the availability of the speed attribute and not all interface types have this attribute. See the LINK SPEED test description. </p>
-<p> Example: </p>
-<pre>
- check network eth0 with interface eth0 
+<p><i>operator</i> is a choice of &quot;&lt;&quot;,&quot;&gt;&quot;,&quot;!=&quot;,&quot;==&quot; in c notation, &quot;gt&quot;, &quot;lt&quot;, &quot;eq&quot;, &quot;ne&quot; in shell sh notation and &quot;greater&quot;, &quot;less&quot;, &quot;equal&quot;, &quot;notequal&quot; in human readable form (if not specified, default is EQUAL).</p>
+<p><i>action</i> is a choice of &quot;ALERT&quot;, &quot;RESTART&quot;, &quot;START&quot;, &quot;STOP&quot;, &quot;EXEC&quot; or &quot;UNMONITOR&quot;.</p>
+<p>NOTE: this test depends on the availability of the speed attribute and not all interface types have this attribute. See the LINK SPEED test description.</p>
+<p>Example:</p>
+
+<pre> check network eth0 with interface eth0
        if saturation &gt; 90% then alert
 </pre>
-<h3>NETWORK BANDWIDTH TEST</h3>
-<p> You can check a network link upload and download bandwidth usage, current transfer rate and total data transferred in the last 24 hours. This test may only be used within a check network service entry in the Monit control file. </p>
-<p> Warning: this test requires monit poll time to be at maximum 30 seconds. </p>
-<p> Current upload bandwidth rate test syntax: </p>
-<pre>
- IF UPLOAD operator value unit THEN action
+<p><i>Link upload and download [bytes]</i></p>
+<p>You can check a network link upload and download bandwidth usage, current transfer speed and total data transferred in the last 24 hours. This test may only be used within a <i>check network</i> service entry in the Monit control file.</p>
+<p>Upload speed test syntax (per second):</p>
+
+<pre> IF UPLOAD operator value unit/S THEN action
 </pre>
-<p> Current download bandwidth rate test syntax: </p>
-<pre>
- IF DOWNLOAD operator value unit THEN action
+<p>Download speed test syntax (per second):</p>
+
+<pre> IF DOWNLOAD operator value unit/S THEN action
 </pre>
-<p> Total upload test syntax: </p>
-<pre>
- IF TOTAL UPLOAD operator value unit IN LAST number time-unit THEN action
+<p>Total upload data test syntax:</p>
+
+<pre> IF TOTAL UPLOADED operator value unit IN LAST number time-unit THEN action
 </pre>
-<p> Total download test syntax: </p>
-<pre>
- IF TOTAL DOWNLOAD operator value unit IN LAST number time-unit THEN action
+<p>Total download data test syntax:</p>
+
+<pre> IF TOTAL DOWNLOADED operator value unit IN LAST number time-unit THEN action
 </pre>
-<p> <i>operator</i> is a choice of &#8220;&lt;&#8221;,&#8220;&gt;&#8221;,&#8220;!=&#8221;,&#8220;==&#8221; in c notation, &#8220;gt&#8221;, &#8220;lt&#8221;, &#8220;eq&#8221;, &#8220;ne&#8221; in shell sh notation and &#8220;greater&#8221;, &#8220;less&#8221;, &#8220;equal&#8221;, &#8220;notequal&#8221; in human readable form (if not specified, default is EQUAL). </p>
-<p> <i>unit</i> is a choice of &#8220;B&#8221;,&#8220;KB&#8221;,&#8220;MB&#8221;,&#8220;GB&#8221; or long alternatives &#8220;byte&#8221;, &#8220;kilobyte&#8221;, &#8220;megabyte&#8221;, &#8220;gigabyte&#8221;. </p>
-<p> <i>time-unit</i> is a choice of &#8220;MINUTE(S)&#8221;, &#8220;HOUR(S)&#8221;, &#8220;DAY&#8221;. NOTE: Monit maintains a rolling count of total uploaded and downloaded bytes for the last 24 hours only. The value of time-unit can therefor not specify a range wider than one day. </p>
-<p> <i>action</i> is a choice of &#8220;ALERT&#8221;, &#8220;RESTART&#8221;, &#8220;START&#8221;, &#8220;STOP&#8221;, &#8220;EXEC&#8221; or &#8220;UNMONITOR&#8221;. </p>
-<p> Examples: </p>
-<pre>
- check network eth0 with interface eth0 
+<p><i>operator</i> is a choice of &quot;&lt;&quot;,&quot;&gt;&quot;,&quot;!=&quot;,&quot;==&quot; in c notation, &quot;gt&quot;, &quot;lt&quot;, &quot;eq&quot;, &quot;ne&quot; in shell sh notation and &quot;greater&quot;, &quot;less&quot;, &quot;equal&quot;, &quot;notequal&quot; in human readable form (if not specified, default is EQUAL).</p>
+<p><i>unit</i> is a choice of &quot;B&quot;,&quot;KB&quot;,&quot;MB&quot;,&quot;GB&quot; or long alternatives &quot;byte&quot;, &quot;kilobyte&quot;, &quot;megabyte&quot;, &quot;gigabyte&quot;.</p>
+<p><i>time-unit</i> is a choice of &quot;MINUTE(S)&quot;, &quot;HOUR(S)&quot;, &quot;DAY&quot;. NOTE: Monit maintains a rolling count of total uploaded and downloaded bytes for the last 24 hours only. The value of time-unit can therefore not specify a range wider than one day.</p>
+<p><i>action</i> is a choice of &quot;ALERT&quot;, &quot;RESTART&quot;, &quot;START&quot;, &quot;STOP&quot;, &quot;EXEC&quot; or &quot;UNMONITOR&quot;.</p>
+<p>Examples:</p>
+
+<pre> check network eth0 with interface eth0
        if upload &gt; 500 kB/s then alert
-       if total download &gt; 1 GB in last 2 hours then alert
-       if total download &gt; 10 GB in last day then alert
+       if total downloaded &gt; 1 GB in last 2 hours then alert
+       if total downloaded &gt; 10 GB in last day then alert
 </pre>
-<h3>NETWORK PACKETS TEST</h3>
-<p> You can check the network link upload and download packets count, current transfer rate and total data transferred in last 24 hours. This test may only be used within a check network service entry in the Monit control file. </p>
-<p> Warning: this test requires monit poll time to be at maximum 30 seconds. </p>
-<p> Current upload bandwidth rate test syntax: </p>
-<pre>
- IF UPLOAD operator value PACKETS/S THEN action
+<p><i>Link upload and download [packets]</i></p>
+<p>You can check the network link upload and download packets count, current transfer rate and total data transferred in last 24 hours. This test may only be used within a check network service entry in the Monit control file.</p>
+<p>Current upload bandwidth rate test syntax:</p>
+
+<pre> IF UPLOAD operator value PACKETS/S THEN action
 </pre>
-<p> Current download bandwidth rate test syntax: </p>
-<pre>
- IF DOWNLOAD operator value PACKETS/S THEN action
+<p>Current download bandwidth rate test syntax:</p>
+
+<pre> IF DOWNLOAD operator value PACKETS/S THEN action
 </pre>
-<p> Total upload test syntax: </p>
-<pre>
- IF TOTAL UPLOAD operator value PACKETS IN LAST number time-unit THEN action
+<p>Total upload test syntax:</p>
+
+<pre> IF TOTAL UPLOADED operator value PACKETS IN LAST number time-unit THEN action
 </pre>
-<p> Total download test syntax: </p>
-<pre>
- IF TOTAL DOWNLOAD operator value PACKETS IN LAST number time-unit THEN action
+<p>Total download test syntax:</p>
+
+<pre> IF TOTAL DOWNLOADED operator value PACKETS IN LAST number time-unit THEN action
 </pre>
-<p> <i>operator</i> is a choice of &#8220;&lt;&#8221;,&#8220;&gt;&#8221;,&#8220;!=&#8221;,&#8220;==&#8221; in c notation, &#8220;gt&#8221;, &#8220;lt&#8221;, &#8220;eq&#8221;, &#8220;ne&#8221; in shell sh notation and &#8220;greater&#8221;, &#8220;less&#8221;, &#8220;equal&#8221;, &#8220;notequal&#8221; in human readable form (if not specified, default is EQUAL). </p>
-<p> <i>time-unit</i> is a choice of &#8220;MINUTE(S)&#8221;, &#8220;HOUR(S)&#8221;, &#8220;DAY&#8221;. NOTE: Monit keeps total upload/download statistics only for the last 24 hours. The time-unit value cannot therefor span more than one day. </p>
-<p> <i>action</i> is a choice of &#8220;ALERT&#8221;, &#8220;RESTART&#8221;, &#8220;START&#8221;, &#8220;STOP&#8221;, &#8220;EXEC&#8221; or &#8220;UNMONITOR&#8221;. </p>
-<p> Examples: </p>
-<pre>
- check network eth0 with interface eth0 
+<p><i>operator</i> is a choice of &quot;&lt;&quot;,&quot;&gt;&quot;,&quot;!=&quot;,&quot;==&quot; in c notation, &quot;gt&quot;, &quot;lt&quot;, &quot;eq&quot;, &quot;ne&quot; in shell sh notation and &quot;greater&quot;, &quot;less&quot;, &quot;equal&quot;, &quot;notequal&quot; in human readable form (if not specified, default is EQUAL).</p>
+<p><i>time-unit</i> is a choice of &quot;MINUTE(S)&quot;, &quot;HOUR(S)&quot;, &quot;DAY&quot;. NOTE: Monit keeps total upload/download statistics only for the last 24 hours. The time-unit value cannot therefore span more than one day.</p>
+<p><i>action</i> is a choice of &quot;ALERT&quot;, &quot;RESTART&quot;, &quot;START&quot;, &quot;STOP&quot;, &quot;EXEC&quot; or &quot;UNMONITOR&quot;.</p>
+<p>Examples:</p>
+
+<pre> check network eth0 with interface eth0
        if upload &gt; 1000 packets/s then alert
-       if total upload &gt; 900000 packets in last hour then alert
+       if total uploaded &gt; 900000 packets in last hour then alert
+</pre> <h3>NETWORK PING TEST</h3>
+<p>Monit can perform a network ping test by sending ICMP echo request datagram packets to a host and wait for the reply. This test can only be used within a check host statement. Monit must also run as the root user in order to be able to perform the ping test (because the ping test must use raw sockets which usually only the super user is allowed to).</p>
+<p>Syntax:</p>
+
+<pre>  IF &lt;FAILED|SUCCEEDED&gt; PING[4|6]
+     [COUNT number]
+     [SIZE number]
+     [RESPONSETIME operator number &lt;MILLISECONDS|SECONDS&gt;]
+     [TIMEOUT number SECONDS]
+     [ADDRESS string]
+  THEN action
 </pre>
-<h3>NETWORK PING TEST</h3>
-<p> Monit can perform a network ping test by sending ICMP echo request datagram packets to a host and wait for the reply. This test can only be used within a check host statement. Monit must also run as the root user in order to be able to perform the ping test (because the ping test must use raw sockets which usually only the super user is allowed to). </p>
-<p> Syntax: </p>
-<p>IF FAILED PING[4 | 6]<br/>
-              [COUNT number][WITH][TIMEOUT number SECONDS] THEN action</p>
-<p> If a DNS host name was used in the <i>check host</i> statement and the host name resolve to several addresses (either IPv4 or IPv6), Monit will ping the first available address and continue with the next address until one connection succeed or until there are no more addresses left to try. You can force Monit to only ping IPv4 or IPv6 addresses by using the PING4 or the PING6 keyword instead of PING. </p>
-<p> The <code>COUNT</code> parameter specifies how many consecutive ping requests will be sent to the host in one cycle. If no reply arrive within <code>TIMEOUT</code> seconds, Monit reports an error. If at least one reply was received, the ping test is considered a success. Monit will, by default, send <i>three</i> ping request packets in one cycle to prevent false alarm (i.e. up to 66% packet loss is tolerated). You can set the <code>COUNT</code> option to a value between 1 and 20 to send more or fewer packets. If you require 100% ping success, set the count to 1 (i.e. just one request will be sent, and if the packet was lost an error will be reported). </p>
-<p> Note that many ISPs have started to filter out ping or ICMP packets now, in which case there will be no reply from the host. </p>
-<p> If a ping test is used in a check host entry, this test is run first and if the test should fail, we assume that the connection to the host is down and Monit will <i>not</i> continue with any subsequent port tests. </p>
-<p> Example: </p>
-<pre>
- check host mmonit.com with address mmonit.com
+<p>If a DNS host name was used in the <i>check host</i> statement and the host name resolve to several addresses (either IPv4 or IPv6), Monit will ping the first available address and continue with the next address until one connection succeed or until there are no more addresses left to try. You can force Monit to only ping IPv4 or IPv6 addresses by using the PING4 or the PING6 keyword instead of PING.</p>
+<p>The <b>COUNT</b> parameter specifies how many consecutive ping requests will be sent to the host in one cycle at maximum. The default value is 3.</p>
+<p>The <b>SIZE</b> parameter specifies the ping request payload size. Default is 64 bytes, minimum is 8 bytes, maximum 1492 bytes.</p>
+<p>The <b>RESPONSETIME</b> parameter sets the response time limit. <i>operator</i> is a choice of &quot;&lt;&quot;,&quot;&gt;&quot;,&quot;!=&quot;,&quot;==&quot; in c notation, &quot;gt&quot;, &quot;lt&quot;, &quot;eq&quot;, &quot;ne&quot; in shell sh notation and &quot;greater&quot;, &quot;less&quot;, &quot;equal&quot;, &quot;notequal&quot; in human readable form (if not specified, default is EQUAL).</p>
+<p>If no reply arrive within <b>TIMEOUT</b> seconds, Monit reports an error. If at least one reply was received, the ping test is considered a success.</p>
+<p>The <b>ADDRESS</b> parameter specifies source IP address.</p>
+<p>Monit will, by default, send up to <i>three</i> ping request packets in one cycle to prevent false alarm (i.e. up to 66% packet loss is tolerated). You can set the <b>COUNT</b> option to a value between 1 and 20 to send more or fewer packets. If you require 100% ping success, set the count to 1 (i.e. just one request will be sent, and if the packet was lost an error will be reported).</p>
+<p>Note that many ISPs have started to filter out ping or ICMP packets now, in which case there will be no reply from the host.</p>
+<p>If a ping test is used in a check host entry, this test is run first and if the test should fail, we assume that the connection to the host is down and Monit will <i>not</i> continue with any subsequent port tests.</p>
+<p>Example:</p>
+
+<pre> check host mmonit.com with address mmonit.com
        if failed ping then alert  # IPv4 or IPv6
  check host mmonit.com with address 62.109.39.247
        if failed ping then alert # Address is IPv4 so IPv4 is preferred
 </pre>
-<p> or test that the system is explicit accessible via IPv4 and IPv6: </p>
-<pre>
- check host mmonit.com with address mmonit.com
+<p>or test that the system is explicit accessible via IPv4 and IPv6:</p>
+
+<pre> check host mmonit.com with address mmonit.com
        if failed ping4 then alert  # IPv4 only
        if failed ping6 then alert  # IPv6 only
 </pre>
-<p> or with all parameters; Send 5 pings to mmonit.com and wait for up to 10 seconds for a reply </p>
-<pre>
-  check host mmonit.com with address mmonit.com
-        if failed ping count 5 with timeout 10 seconds then alert
+<p>or with all parameters; Send five 128 byte pings to mmonit.com and wait for up to 10 seconds for a reply</p>
+
+<pre>  check host mmonit.com with address mmonit.com
+        if failed ping count 5 size 128 with timeout 10 seconds then alert
 </pre>
-<h3>CONNECTION TESTING</h3>
-<p> Monit can perform connection testing via network ports or via Unix sockets. A connection test may only be used within a process or host service type context. </p>
-<p> If a service listens on one or more sockets, Monit can connect to the port (using TCP or UDP) and verify that the service will accept a connection and that it is possible to write and read from the socket. If a connection is not accepted or if there is a problem with socket I/O, Monit will execute a specified action. </p>
-<p> TCP/UDP port test syntax: </p>
-<p>IF FAILED<br/>
-    [host]&lt;port&gt;[ipversion]<br/>
-                [type]<br/>
-                [protocol | {send / expect} + ]<br/>
-                [timeout]<br/>
-                [retry] THEN action</p>
-<p> Unix socket test syntax: </p>
-<p>IF FAILED&lt;unixsocket&gt;[type]<br/>
-                     [protocol | {send / expect} + ]<br/>
-                     [timeout]<br/>
-                     [retry] THEN action</p>
-<p> Examples: </p>
-<pre>
- if failed port 80 then alert
+<p>You can also watch host, that is supposed to be offline:</p>
+
+<pre> check host offlinehost with address 192.168.100.50
+       if succeeded ping then alert
+</pre> <h3>CONNECTION TESTS</h3>
+<p>Monit can perform connection testing via network ports or via Unix sockets. A connection test may only be used within a process or host service type context.</p>
+<p>If a service listens on one or more sockets, Monit can connect to the port (using TCP or UDP) and verify that the service will accept a connection and that it is possible to write and read from the socket. If a connection is not accepted or if there is a problem with socket I/O, Monit will execute a specified action.</p>
+<p>For TCP/UDP ports monit can alert on successful connection, e.g. when a service like mysql should not be publicly available.</p>
+<p>TCP/UDP port test syntax:</p>
+
+<pre> IF &lt;FAILED|SUCCEEDED&gt;
+    [HOST string]
+    &lt;PORT number&gt;
+    [ADDRESS string]
+    [IPV4 | IPV6]
+    [TYPE &lt;TCP|UDP&gt;]
+    [&lt;SSL|TLS&gt; [with options {...}]
+    [CERTIFICATE CHECKSUM [MD5|SHA1|SHA256] string]
+    [CERTIFICATE VALID for number DAYS]
+    [PROTOCOL protocol | &lt;SEND|EXPECT&gt; &quot;string&quot;,...]
+    [RESPONSETIME operator number &lt;MILLISECONDS|SECONDS&gt;]
+    [TIMEOUT number SECONDS]
+    [RETRY number]
+ THEN action
+</pre>
+<p>Unix socket test syntax:</p>
+
+<pre> IF &lt;FAILED|SUCCEEDED&gt;
+    &lt;UNIXSOCKET path&gt;
+    [TYPE &lt;TCP|UDP&gt;]
+    [PROTOCOL protocol | &lt;SEND|EXPECT&gt; &quot;string&quot;,...]
+    [RESPONSETIME operator number &lt;MILLISECONDS|SECONDS&gt;]
+    [TIMEOUT number SECONDS]
+    [RETRY number]
+ THEN action
+</pre>
+<p>Examples:</p>
+
+<pre> if failed port 80 then alert
  if failed port 53 type udp protocol dns then alert
+ if succeeded host example.org port 3306 type tcp protocol mysql then alert
  if failed unixsocket /var/run/sophie then alert
 </pre>
-<p> Options: </p>
-<p> <i>host: </i><i>HOST</i><i> hostname</i>. Optionally specify the host to connect to. If the host is not given then localhost is assumed if this test is used inside a process entry. If this test is used inside a remote host entry then the entry&#8217;s remote host is assumed. </p>
-<p> <i>port: </i><i>PORT</i><i> number</i>. The port number to connect to </p>
-<p> <i>unixsocket: </i><i>UNIXSOCKET</i><i> path</i>. Specifies the path to a Unix socket (local machine only). </p>
-<p> <i>ipversion: </i><i>IPV4</i><i> | </i><i>IPV6 </i><i></i>. Optionally specify the IP version Monit should use when trying to connect to the port. If not used, Monit will try to connect to the first available address (IPv4 or IPv6). If multiple addresses are available and connection to one address failed, Monit will try the next address and so on until a connection succeed or until there are no more addresses left to try. </p>
-<p> <i>type: </i><i>TYPE</i><i> {TCP|UDP|TCPSSL}</i>. Optionally specify the socket type Monit should use when trying to connect to the port. The different socket types are; TCP, UDP or TCPSSL, where TCP is a regular stream based socket, UDP is a datagram socket and TCPSSL specifies that Monit should use a TCP socket with SSL when connecting to a port. The default socket type is TCP. If TCPSSL is used you may optionally specify the SSL/TLS protocol to be used and the MD5 checksum of the server&#8217;s certificate. </p>
-<p> The TCPSSL options are: </p>
-<p>TCPSSL[SSLAUTO | SSLV2 | SSLV3 | TLSV1 | TLSV11 | TLSV12][CERTMD5 md5sum]</p>
-<p> The default mode is <i></i><i>SSLAUTO</i><i></i> and it will select the method automatically, but for security reasons only TLS is used, not SSL. If you need SSLv2 or SSLv3 you have to explicitly select that method using <i></i><i>SSLV2</i><i></i> or <i></i><i>SSLV3</i><i></i> option. </p>
-<p> <i>protocol: </i><i>PROTO</i><i>(</i><i>COL</i><i>) protocol</i>. Optionally specify the protocol Monit should speak when a connection is established. At the moment Monit knows how to speak:<br/>
-&nbsp;<i>APACHE-STATUS</i><br/>
-&nbsp;<i></i><i>DNS</i><i></i><br/>
-&nbsp;<i></i><i>DWP</i><i></i><br/>
-&nbsp;<i></i><i>FTP</i><i></i><br/>
-&nbsp;<i></i><i>GPS</i><i></i><br/>
-&nbsp;<i></i><i>HTTP</i><i></i><br/>
-&nbsp;<i></i><i>HTTPS</i><i></i><br/>
-&nbsp;<i></i><i>IMAP</i><i></i><br/>
-&nbsp;<i></i><i>IMAPS</i><i></i><br/>
-&nbsp;<i></i><i>CLAMAV</i><i></i><br/>
-&nbsp;<i></i><i>LDAP2</i><i></i><br/>
-&nbsp;<i></i><i>LDAP3</i><i></i><br/>
-&nbsp;<i></i><i>LMTP</i><i></i><br/>
-&nbsp;<i></i><i>MEMCACHE</i><i></i><br/>
-&nbsp;<i></i><i>MONGODB</i><i></i><br/>
-&nbsp;<i></i><i>MYSQL</i><i></i><br/>
-&nbsp;<i></i><i>NNTP</i><i></i><br/>
-&nbsp;<i></i><i>NTP3</i><i></i><br/>
-&nbsp;<i></i><i>PGSQL</i><i></i><br/>
-&nbsp;<i></i><i>POP</i><i></i><br/>
-&nbsp;<i></i><i>POPS</i><i></i><br/>
-&nbsp;<i>POSTFIX-POLICY</i><br/>
-&nbsp;<i></i><i>RADIUS</i><i></i><br/>
-&nbsp;<i></i><i>RDATE</i><i></i><br/>
-&nbsp;<i></i><i>REDIS</i><i></i><br/>
-&nbsp;<i></i><i>RSYNC</i><i></i><br/>
-&nbsp;<i></i><i>SIEVE</i><i></i><br/>
-&nbsp;<i></i><i>SIP</i><i></i><br/>
-&nbsp;<i></i><i>SMTP</i><i></i><br/>
-&nbsp;<i></i><i>SMTPS</i><i></i><br/>
-&nbsp;<i></i><i>SSH</i><i></i><br/>
-&nbsp;<i></i><i>TNS</i><i></i><br/>
-&nbsp;<i></i><i>WEBSOCKET</i><i></i> </p>
-<p> If the target server&#8217;s protocol is not found in this list, simply do not specify the protocol and Monit will use a default connection test. </p>
-<p> <i>timeout: [</i><i>WITH</i><i>] </i><i>TIMEOUT</i><i> number </i><i>SECONDS</i><i></i>. Optionally specifies the connect and read timeout for the connection. If Monit cannot connect to the server within this time it will assume that the connection failed and execute the specified action. The default connect timeout is 5 seconds. </p>
-<p> <i>retry: </i><i>RETRY</i><i> number</i>. Optionally specifies the number of consecutive retries within the same testing cycle in the case that the connection failed. The default is fail on first error. </p>
-<p> <i>action</i> is a choice of &#8220;ALERT&#8221;, &#8220;RESTART&#8221;, &#8220;START&#8221;, &#8220;STOP&#8221;, &#8220;EXEC&#8221; or &#8220;UNMONITOR&#8221;. </p>
-<p> <i>Specific protocol test options</i> </p>
-<p> GENERIC (SEND/EXPECT) </p>
-<p> If Monit does not support the protocol spoken by the server, you can write your own protocol-test using <i>send</i> and <i>expect</i> strings. The <i></i><i>SEND</i><i></i> statement sends a string to the server port and the <i></i><i>EXPECT</i><i></i> statement compares a string read from the server with the string given in the expect statement. </p>
-<p> Syntax: </p>
-<p>[{ SEND | EXPECT } &#8220;string&#8221;] +</p>
-<p> Monit will send a string as it is, and you <code>must</code> remember to include CR and LF in the string sent to the server if the protocol expects such characters to terminate a string (most text based protocols used over Internet do). </p>
-<p> Monit will by default read up to 255 bytes from the server and use this string when comparing the EXPECT string. You can override the default value by using this statement at the top of the Monit configuration file: </p>
-<pre>
- SET EXPECTBUFFER &lt;number&gt; [&quot;b&quot;|&quot;kb&quot;]
+<p>Options:</p>
+<p><i>HOST hostname</i>. Optionally specify the host to connect to. If the host is not given then localhost is assumed if this test is used inside a process entry. If this test is used inside a remote host entry then the entry's remote host is assumed.</p>
+<p><i>PORT number</i>. The port number to connect to</p>
+<p><i>UNIXSOCKET path</i>. Specifies the path to a Unix socket (local machine only).</p>
+<p><i>ADDRESS string</i>. The source IP address to use.</p>
+<p><i>IPV4 | IPV6 </i>. Optionally specify the IP version Monit should use when trying to connect to the port. If not used, Monit will try to connect to the first available address (IPv4 or IPv6). If multiple addresses are available and connection to one address failed, Monit will try the next address and so on until a connection succeed or until there are no more addresses left to try.</p>
+<p><i>TYPE [TCP | UDP]</i>. Optionally specify the socket type Monit should use when trying to connect to the port. The different socket types are: TCP or UDP, where TCP is a regular stream based socket, UDP, a datagram socket. The default socket type is TCP.</p>
+<p><i>[SSL | TLS] [with options {...}]</i>. Set SSL/TLS options and override global/default SSL options. You can set the SSL/TLS version to use, whether to verify certificates, trust self-signed certificates or set the SSL client certificates database-file for client certificate authentication.</p>
+<p><i>CERTIFICATE CHECKSUM [MD5|SHA1|SHA256] hash</i>. Verify the SSL server certificate by checking its checksum. You can use MD5, SHA1, or SHA256 checksum (if you don't specify the type, Monit will determine the digest based on the hash length). SHA256 is recommended for better cryptographic security. You can use the <i>openssl</i> command line tool to get the checksum value for your certificate, which you can then use in Monit's control file:</p>
+
+<pre> openssl x509 -fingerprint -sha256 -in server.crt | head -1 | cut -f2 -d'='
 </pre>
-<p> Max value for the expect buffer is 100 kb. For example, to set the expect buffer to read 10 kilobytes: </p>
-<pre>
- set expectbuffer 10 kb
+<p>Example:</p>
+
+<pre> if failed
+     port 443
+     protocol https
+     and certificate checksum = &quot;1ED948A6F4258ACAB964227EF4EB19FCC453B0F8&quot;
+ then alert
 </pre>
-<p> You can use non-printable characters in a SEND string if needed. Use the hex notation, \0xHEXHEX to send any char in the range \0x00-\0xFF, that is, 0-255 in decimal. For example, to test a Quake 3 server: </p>
-<pre><code> send &quot;\0xFF\0xFF\0xFF\0xFFgetstatus&quot;
+<p><i>CERTIFICATE VALID for number DAYS</i>. Send an alert if the certificate will expire in the given number of days. This test is pretty useful to get a notification when it is time to renew your SSL certificate.</p>
+<p>Example:</p>
+
+<pre>  if failed
+      port 443
+      protocol https
+      and certificate valid &gt; 30 days
+  then alert
+</pre>
+<p><i>PROTOCOL protocol</i>. Optionally specify the protocol Monit should speak when a connection is established. At the moment Monit knows how to speak: <br/> <i>APACHE-STATUS</i> <br/> <i>DNS</i> <br/> <i>DWP</i> <br/> <i>FAIL2BAN</i> <br/> <i>FTP</i> <br/> <i>GPS</i> <br/> <i>HTTP</i> <br/> <i>HTTPS</i> <br/> <i>IMAP</i> <br/> <i>IMAPS</i> <br/> <i>CLAMAV</i> <br/> <i>LDAP2</i> <br/> <i>LDAP3</i> <br/> <i>LMTP</i> <br/> <i>MEMCACHE</i> <br/> <i>MONGODB</i> <br/> <i>MQTT</i> <br/> <i>MYSQL</i> <br/> <i>MYSQLS</i> <br/> <i>NNTP</i> <br/> <i>NTP3</i> <br/> <i>PGSQL</i> <br/> <i>POP</i> <br/> <i>POPS</i> <br/> <i>POSTFIX-POLICY</i> <br/> <i>RADIUS</i> <br/> <i>RDATE</i> <br/> <i>REDIS</i> <br/> <i>RSYNC</i> <br/> <i>SIEVE</i> <br/> <i>SIP</i> <br/> <i>SMTP</i> <br/> <i>SMTPS</i> <br/> <i>SPAMASSASSIN</i> <br/> <i>SSH</i> <br/> <i>TNS</i> <br/> <i>WEBSOCKET</i></p>
+<p>If the target server's protocol is not found in this list, simply do not specify the protocol and Monit will use a default connection test.</p>
+<p><i>RESPONSETIME</i> parameter sets the response time limit. <i>operator</i> is a choice of &quot;&lt;&quot;,&quot;&gt;&quot;,&quot;!=&quot;,&quot;==&quot; in c notation, &quot;gt&quot;, &quot;lt&quot;, &quot;eq&quot;, &quot;ne&quot; in shell sh notation and &quot;greater&quot;, &quot;less&quot;, &quot;equal&quot;, &quot;notequal&quot; in human readable form (if not specified, default is EQUAL).</p>
+<p><i>TIMEOUT number SECONDS</i>. Optionally specifies the connect and read timeout for the connection. If Monit cannot connect to the server within this time it will assume that the connection failed and execute the specified action. The default connect timeout is 5 seconds.</p>
+<p><i>RETRY number</i>. Optionally specifies the number of consecutive retries within the same testing cycle in the case that the connection failed. The default is fail on first error.</p>
+<p><i>action</i> is a choice of &quot;ALERT&quot;, &quot;RESTART&quot;, &quot;START&quot;, &quot;STOP&quot;, &quot;EXEC&quot; or &quot;UNMONITOR&quot;.</p>
+<p><i>Specific protocol test options</i></p>
+<p>GENERIC (SEND/EXPECT)</p>
+<p>If Monit does not support the protocol spoken by the server, you can write your own protocol-test using <i>send</i> and <i>expect</i> strings. The <i>SEND</i> statement sends a string to the server port and the <i>EXPECT</i> statement compares a string read from the server with the string given in the expect statement.</p>
+<p>Syntax:</p>
+
+<pre> [&lt;SEND|EXPECT&gt; &quot;string&quot;]+
+</pre>
+<p>Monit will send a string as it is, and you <b>must</b> remember to include CR and LF in the string sent to the server if the protocol expects such characters to terminate a string (most text based protocols used over Internet do).</p>
+<p>Monit will by default read up to 255 bytes from the server and use this string when comparing the EXPECT string. You can override the default value using the set limits statement.</p>
+<p>You can use non-printable characters in a SEND string if needed. Use the hex notation, \0xHEXHEX to send any char in the range \0x00-\0xFF, that is, 0-255 in decimal. For example, to test a Quake 3 server:</p>
+
+<pre> send &quot;\0xFF\0xFF\0xFF\0xFFgetstatus&quot;
  expect &quot;sv_floodProtect|sv_maxPing&quot;
-</code></pre>
-<p> If your system supports POSIX regular expressions, you can use regular expressions in the EXPECT string, see <i><a href="/docs/linux/man/7-regex/">regex</a></i>(7) to learn more about the types of regular expressions you can use in an expect string. </p>
-<p> Since both regex and string compare operates on a zero terminated string, you cannot test for &#8216;\0&#8217; in an EXPECT buffer since this character marks the end of the buffer. However, we escape &#8216;\0&#8217; in the expect buffer as ``\0&#8217;&#8216; which you can test for. That is, &#8216;\&#8216; followed by the ascii value for 0. For instance, here is how to test for an expect string that starts with zero followed by any number of characters. </p>
-<pre><code> expect &quot;^[\\]0.*&quot;
-</code></pre>
-<p> Here is a simple SMTP protocol example: </p>
-<pre><code> if failed
+</pre>
+<p>If your system supports POSIX regular expressions, you can use regular expressions in the EXPECT string, see <b><a href="/docs/linux/man/7-regex/">regex</a></b>(7) to learn more about the types of regular expressions you can use in an expect string.</p>
+<p>Since both regex and string compare operates on a zero terminated string, you cannot test for '\0' in an EXPECT buffer since this character marks the end of the buffer. However, we escape '\0' in the expect buffer as &quot;\0&quot; which you can test for. That is, '\' followed by the ascii value for 0. For instance, here is how to test for an expect string that starts with zero followed by any number of characters.</p>
+
+<pre> expect &quot;^[\\]0.*&quot;
+</pre>
+<p>Here is a simple SMTP protocol example:</p>
+
+<pre> if failed
     port 25 and
     expect &quot;^220.*&quot;
-    send &quot;HELO localhost.localdomain\r\n&quot;
+    send   &quot;HELO localhost.localdomain\r\n&quot;
     expect &quot;^250.*&quot;
-    send &quot;QUIT\r\n&quot;
+    send   &quot;QUIT\r\n&quot;
  then alert
-</code></pre>
-<p> SEND/EXPECT can be used with any socket type, such as TCP sockets, UNIX sockets and UDP sockets. </p>
-<p> HTTP </p>
-<p> Syntax: </p>
-<pre><code> PROTO(COL) HTTP
+</pre>
+<p>SEND/EXPECT can be used with any socket type, such as TCP sockets, UNIX sockets and UDP sockets.</p>
+<p>HTTP</p>
+<p>Syntax:</p>
+
+<pre> PROTO(COL) HTTP
+     [USERNAME &quot;string&quot;]
+     [PASSWORD &quot;string&quot;]
      [REQUEST &quot;string&quot;]
+     [METHOD &lt;GET|HEAD&gt;]
      [STATUS operator number]
      [CHECKSUM checksum]
      [HTTP HEADERS list of headers]
-     [CONTENT {= | != } STRING]
-</code></pre>
-<p> <i></i><i>REQUEST</i><i></i> option can set an URL string specifying a document on the HTTP server. If the request statement isn&#8217;t specified, the default ``/&#8216;&#8216; page will be requested. </p>
-<p> For example: </p>
-<pre><code> if failed
+     [CONTENT &lt; &quot;=&quot; | &quot;!=&quot; &gt; STRING]
+</pre>
+<p><i>USERNAME</i> is an optional username for Basic authentication</p>
+<p><i>PASSWORD</i> is an optional password for Basic authentication</p>
+<p><i>REQUEST</i> option can set an URL string specifying a document on the HTTP server. If the request statement isn't specified, the default &quot;/&quot; page will be requested.</p>
+<p>For example:</p>
+
+<pre> if failed
     port 80
     protocol http
     request &quot;/data/show?a=b&amp;c=d&quot;
  then restart
-</code></pre>
-<p> <i></i><i>STATUS</i><i></i> option can be used to explicitly test the HTTP status code returned by the HTTP server. If not used, the http protocol test will fail if the status code returned is greater than or equal to 400. You can override this behaviour by using the <i>status</i> qualifier. </p>
-<p> For example to test that a page does <code>not</code> exist (the HTTP server should return 404 in this case): </p>
-<pre><code>  if failed
+</pre>
+<p><i>METHOD</i> set the HTTP request method. If not specified, Monit prefers the HTTP GET request method, which is more common then the HEAD method. One may want to set the method explicitly to HEAD to save the network bandwidth.</p>
+<p><i>STATUS</i> option can be used to explicitly test the HTTP status code returned by the HTTP server. If not used, the HTTP protocol test will fail if the status code returned is greater than or equal to 400. You can override this behaviour by using the <i>status</i> qualifier.</p>
+<p>For example to test that a page does <b>not</b> exist (the HTTP server should return 404 in this case):</p>
+
+<pre>  if failed
      port 80
      protocol http
      request &quot;/non/existent.php&quot;
      status = 404
   then alert
-</code></pre>
-<p> <i></i><i>CHECKSUM</i><i></i> You can test the checksum of documents returned by a HTTP server. Either MD5 or SHA1 hash can be used. Monit will <code>not</code> test the checksum for a document if the server does not set the HTTP <i>Content-Length</i> header. A HTTP server should set this header when it server a static document (i.e. a file). There are no limitation on the document size, but keep in mind that Monit will use time to download the document over the network to compute the checksum. </p>
-<p> Example: </p>
-<pre><code> if failed
+</pre>
+<p><i>CHECKSUM</i> You can test the checksum of documents returned by a HTTP server. MD5, SHA1, or SHA256 hash can be used. SHA256 is recommended for better cryptographic security. Monit will <b>not</b> test the checksum for a document if the server does not set the HTTP <i>Content-Length</i> header. A HTTP server should set this header when it serves a static document (i.e. a file). There are no limitations on the document size, but keep in mind that Monit will use time to download the document over the network to compute the checksum.</p>
+<p>Example:</p>
+
+<pre> if failed
     port 80
     protocol http
     request &quot;/page.html&quot;
     checksum 8f7f419955cefa0b33a2ba316cba3659
  then alert
-</code></pre>
-<p> <i></i><i>HTTP HEADERS</i><i></i> can be used to send a list of any HTTP headers with a http protocol test. For instance, the host header. If the host header is not set, Monit will use the hostname or IP-address of the host as specified in the check host statement. Specifying a host header is useful if you want to connect to and test a name-based virtual host. The syntax for setting HTTP headers is </p>
-<pre><code>  http headers [name:value, name:value,..]
-</code></pre>
-<p> where each name:value pair is separated with &#8216;,&#8216;. If you need to use &#8216;:&#8216; in the value string, for instance to set port number for a host header, you must enclose the value in quotes. For example, </p>
-<pre><code>  http headers [Host: &quot;mmonit.com:443&quot;]
-</code></pre>
-<p> In a check host context, using this statement might look like </p>
-<pre><code>  check host mmonit.com with address mmonit.com
+</pre>
+<p><i>HTTP HEADERS</i> can be used to send a list of HTTP headers when using the HTTP protocol test. For instance, the host header. If the host header is not set, Monit will use the hostname or IP-address of the host as specified in the check host statement. Specifying a host header is useful if you want to connect to and test a name-based virtual host. The syntax for setting HTTP headers is</p>
+
+<pre>  http headers [name:value, name:value,..]
+</pre>
+<p>where each name:value pair is separated with ','. If you need to use ':' in the value string, for instance to set port number for a host header, you must enclose the value in quotes. For example,</p>
+
+<pre>  http headers [Host: &quot;mmonit.com:443&quot;]
+</pre>
+<p>In a check host context, using this statement might look like</p>
+
+<pre>  check host mmonit.com with address mmonit.com
     if failed
        port 80 protocol http
        with http headers [Host: mmonit.com, Cache-Control: no-cache,
          Cookie: csrftoken=nj1bI3CnMCaiNv4beqo8ZaCfAQQvpgLH]
        and request /monit/ with content = &quot;Monit [0-9.]+&quot;
     then alert
-</code></pre>
-<p> Setting http headers is associated with the http protocol test and must come before <i>request</i> as in the example above. </p>
-<p> <i></i><i>CONTENT</i><i></i> option sets the pattern which is expected in the data returned by the server. If the pattern doesn&#8217;t match, event is triggered. </p>
-<p> For example: </p>
-<pre><code>  if failed
+</pre>
+<p>Setting HTTP headers is associated with the HTTP protocol test and must come before <i>request</i> as in the example above.</p>
+<p>The <i>CONTENT</i> option sets the pattern which is expected in the data returned by the server. If the pattern doesn't match, the test fails. In the example above, if the server does not return a page with the name Monit followed by a version number the test will fail.</p>
+<p>By default, at maximum 1MB of content is inspected. You can increase this limit using the set limits statement.</p>
+<p>For example:</p>
+
+<pre>  if failed
      port 80
      protocol http
      content = &quot;foobar [0-9.]+&quot;
   then alert
-</code></pre>
-<p> APACHE-STATUS </p>
-<p> The <i>APACHE-STATUS</i> test allows to check server performance by examination of the status page generated by Apache&#8217;s mod_status, which is expected to be at its default address of <a rel="nofollow" href="http://www.example.com/server-status.">http://www.example.com/server-status.</a> </p>
-<p> Syntax: </p>
-<pre><code> PROTOCOL APACHE-STATUS &lt;limit operator number&gt;+
-</code></pre>
-<p> <i>limit</i> is acronym for child status: </p>
-<pre><code> (1) logging (loglimit)
+</pre>
+<p>APACHE-STATUS</p>
+<p>The <i>APACHE-STATUS</i> test allows one to check server performance by examination of the status page generated by Apache's mod_status, which is expected to be at its default address of http://www.example.com/server-status.</p>
+<p>Syntax:</p>
+
+<pre> PROTOCOL APACHE-STATUS [PATH &lt;path&gt;] [USERNAME &lt;string&gt;] [PASSWORD &lt;string&gt;] [&lt;property&gt; &lt;operator&gt; &lt;number&gt;]+
+</pre>
+<p><i>PATH</i> is an optional path to apache status (&quot;/server-status&quot; by default)</p>
+<p><i>USERNAME</i> is an optional username for Basic authentication</p>
+<p><i>PASSWORD</i> is an optional password for Basic authentication</p>
+<p><i>property</i> is acronym for child status:</p>
+
+<pre> (1) logging (loglimit)
  (2) closing connections (closelimit)
  (3) performing DNS lookups (dnslimit)
  (4) in keepalive with a client (keepalivelimit)
@@ -1376,180 +2000,310 @@ from:<br/>
  (8) waiting for incoming connections (waitlimit)
  (9) gracefully closing down (gracefullimit)
  (10) performing cleanup procedures (cleanuplimit)
-</code></pre>
-<p> <i>operator</i> is one of ``&lt;&#8216;&#8216;, ``=&#8216;&#8216;, ``&gt;&#8216;&#8216;. </p>
-<p> <i>number</i> is percentile numeric limit. </p>
-<p> Each of these limits can be compared against a value relative to the total number of active Apache child processes. </p>
-<p> You can combine all of these tests into one expression or you can choose to test a certain limit only. If you combine the limits you must connect them together using the OR keyword. </p>
-<p> Example: </p>
-<pre><code> if failed port 80 protocol apache-status
+</pre>
+<p><i>operator</i> is one of &quot;&lt;&quot;, &quot;=&quot;, &quot;&gt;&quot;.</p>
+<p><i>number</i> is percentile numeric limit.</p>
+<p>Each of these limits can be compared against a value relative to the total number of active Apache child processes.</p>
+<p>You can combine all of these tests into one expression or you can choose to test a certain limit only. If you combine the limits you must connect them together using the OR keyword.</p>
+<p>Example:</p>
+
+<pre> if failed port 80 protocol apache-status
         loglimit &gt; 10% or
         dnslimit &gt; 50% or
         waitlimit &lt; 20%
  then alert
-</code></pre>
-<p> SIP </p>
-<p> The SIP protocol is used by communication platform servers such as Asterisk and FreeSWITCH. </p>
-<p> Syntax: </p>
-<pre><code> PROTOCOL SIP [TARGET valid@uri] [MAXFORWARD n]
-</code></pre>
-<p> <i></i><i>TARGET</i><i></i> you may specify an alternative recipient for the message, by adding a valid sip uri after this keyword. </p>
-<p> <i></i><i>MAXFORWARD</i><i></i> Limit the number of proxies or gateways that can forward the request to the next server. It&#8217;s value is an integer in the range 0-255, set by default to 70. If max-forward = 0, the next server may respond 200 OK (test succeeded) or send a 483 Too Many Hops (test failed) </p>
-<p> For example: </p>
-<pre><code> check host openser_all with address 127.0.0.1
-   if failed
-      port 5060 type udp protocol sip
-      with target &quot;localhost:5060&quot; and maxforward 6
-   then alert
-</code></pre>
-<p> RADIUS </p>
-<p> Syntax: </p>
-<pre><code> PROTOCOL RADIUS [SECRET string]
-</code></pre>
-<p> <i></i><i>SECRET</i><i></i> you may specify an alternative secret, default is ``testing123&#8217;&#8216;. </p>
-<p> For example: </p>
-<pre><code> check process radiusd with pidfile /var/run/radiusd.pid
+</pre>
+<p>MQTT</p>
+<p>Syntax:</p>
+
+<pre> PROTOCOL MQTT [USERNAME string PASSWORD string]
+</pre>
+<p><i>USERNAME</i> MQTT username</p>
+<p><i>PASSWORD</i> MQTT password</p>
+<p>Username and password (credentials) are <b>optional</b>. If not used, Monit will try anonymous connect, which may trigger authorization error =&gt; credentials are recommended unless your server allows anonymous connect.</p>
+<p>Example:</p>
+
+<pre> check process mosquitto with pidfile /var/run/mosquitto.pid
+     start program = &quot;/sbin/start mosquitto&quot;
+     stop program = &quot;/sbin/stop mosquitto&quot;
+     if failed port 1883 protocol mqtt then alert
+</pre>
+<p>MYSQL</p>
+<p>Syntax:</p>
+
+<pre> PROTOCOL MYSQL[S] [USERNAME string PASSWORD string [RSAKEY CHECKSUM [MD5|SHA1|SHA256] string]]
+</pre>
+<p><i>USERNAME</i> MySQL username.</p>
+<p><i>PASSWORD</i> MySQL password (special characters can be used, but for non-alphanumerics the password has to be quoted).</p>
+<p><i>RSAKEY CHECKSUM</i> If you use unsecured connection (plain MYSQL without TLS), you can set the expected MD5, SHA1, or SHA256 checksum of the server's RSA key to protect against man-in-the-middle attacks. SHA256 is recommended for better cryptographic security. Monit will check the key fingerprint before sending the password to the server.</p>
+<p>Username and password (credentials) are <b>optional</b> and if not set, Monit will perform the test using anonymous login. This can cause an authentication error to be logged in your MySQL log, depending on your MySQL configuration.</p>
+<p>If credentials are set, Monit will try to login. Monit does not require any database privileges, it just needs the database user. You might want to create standalone user for Monit to use when testing, for example:</p>
+
+<pre> CREATE USER 'monit'@'host_from_which_monit_performs_testing' IDENTIFIED BY 'mysecretpassword';
+ FLUSH PRIVILEGES;
+</pre>
+<p>Example:</p>
+
+<pre> check process mysql with pidfile /var/run/mysqld/mysqld.pid
+     start program = &quot;/sbin/start mysql&quot;
+     stop program = &quot;/sbin/stop mysql&quot;
+     if failed
+        port 3306
+        protocol mysql username &quot;foo&quot; password &quot;bar&quot;
+     then alert
+</pre>
+<p>or with unix-socket start/stop commands</p>
+
+<pre> check process mysql with pidfile /var/run/mysqld/mysqld.pid
+     start program = &quot;/usr/local/mysql/support-files/mysql.server start&quot;
+     stop program = &quot;/usr/local/mysql/support-files/mysql.server stop&quot;
+     if failed
+        unixsocket /tmp/mysql.sock
+        protocol mysql username &quot;foo&quot; password &quot;bar&quot;
+     then alert
+</pre>
+<p>You can enable the TLS encryption for the test by using MYSQLS as protocol name:</p>
+
+<pre>     if failed
+        port 3306
+        protocol mysqls username &quot;foo&quot; password &quot;bar&quot;
+     then alert
+</pre>
+<p>PGSQL</p>
+<p>Syntax:</p>
+
+<pre> PROTOCOL PGSQL [USERNAME string] [PASSWORD string] [DATABASE string]]
+</pre>
+<p><i>USERNAME</i> PostgreSQL username.</p>
+<p><i>PASSWORD</i> PostgreSQL password (special characters can be used, but for non-alphanumerics the password has to be quoted).</p>
+<p><i>DATABASE</i> PostgreSQL database (defaults to the database that matches the username if not set).</p>
+<p>Username and password (credentials) are <b>optional</b> and if not set, Monit will perform the test with hardcoded user=root and database=root, which may trigger errors in PostgreSQL logs.</p>
+<p>If credentials are set, Monit will try to login. You might want to create standalone user for Monit to use when testing.</p>
+<p>Monit currently supports only 'password' and 'md5' PostgreSQL authentication methods. If the server asks for authentication method that Monit doesn't support (such as 'scram-sha-256'), Monit terminates the connection and the test succeeds (although monit cannot authenticate, the server is communicating).</p>
+<p>To allow access to Monit for testing purposes, one can create an account and allow access for example like this:</p>
+<p>PostgreSQL pg_hba.conf entry example:</p>
+
+<pre> # TYPE  DATABASE   USER   ADDRESS       METHOD
+   host  test       monit  127.0.0.1/32  md5
+</pre>
+<p>Monit configurations example:</p>
+
+<pre> check process postgresql with pidfile /var/run/postgresql/12-main.pid
+     start program = &quot;/bin/systemctl postgresql start&quot;
+     stop program = &quot;/bin/systemctl postgresql stop&quot;
+     if failed
+        port 5432
+        protocol pgsql username &quot;monit&quot; password &quot;123456&quot; database &quot;test&quot;
+     then alert
+</pre>
+<p>RADIUS</p>
+<p>Syntax:</p>
+
+<pre> PROTOCOL RADIUS [SECRET string]
+</pre>
+<p><i>SECRET</i> you may specify an alternative secret, default is &quot;testing123&quot;.</p>
+<p>For example:</p>
+
+<pre> check process radiusd with pidfile /var/run/radiusd.pid
        start program = &quot;/etc/init.d/freeradius start&quot;
        stop program = &quot;/etc/init.d/freeradius stop&quot;
        if failed
           host 127.0.0.1 port 1812 type udp protocol radius
           secret pingpong
        then alert
-</code></pre>
-<p> MYSQL </p>
-<p> Syntax: </p>
-<pre><code> PROTOCOL MYSQL [USERNAME string PASSWORD string]
-</code></pre>
-<p> <i></i><i>USERNAME</i><i></i> MySQL username (maximum 16 characters). </p>
-<p> <i></i><i>PASSWORD</i><i></i> MySQL password. </p>
-<p> The credentials are <code>optional</code>. If no credentials are set, Monit will perform the test using anonymous login. That may cause authentication error to be logged in your MySQL log for higher MySQL log levels. </p>
-<p> If credentials are set, Monit will login and perform MySQL ping. Monit doesn&#8217;t require any database privileges, it needs just database user, we recommend to create standalone user for Monit testing, for example: </p>
-<pre><code> CREATE USER 'monit'@'host_from_which_monit_performs_testing' IDENTIFIED BY 'mysecretpassword';
- FLUSH PRIVILEGES;
-</code></pre>
-<p> For example: </p>
-<pre><code> check process mysql with pidfile /var/run/mysqld/mysqld.pid
-     start program = &quot;/sbin/start mysql&quot;
-     stop program = &quot;/sbin/stop mysql&quot;
+</pre>
+<p>SIP</p>
+<p>The SIP protocol is used by communication platform servers such as Asterisk and FreeSWITCH.</p>
+<p>Syntax:</p>
+
+<pre> PROTOCOL SIP [TARGET valid@uri] [MAXFORWARD n]
+</pre>
+<p><i>TARGET</i> you may specify an alternative recipient for the message, by adding a valid sip uri after this keyword.</p>
+<p><i>MAXFORWARD</i> Limit the number of proxies or gateways that can forward the request to the next server. It's value is an integer in the range 0-255, set by default to 70. If max-forward = 0, the next server may respond 200 OK (test succeeded) or send a 483 Too Many Hops (test failed)</p>
+<p>For example:</p>
+
+<pre> check host openser_all with address 127.0.0.1
+   if failed
+      port 5060 type udp protocol sip
+      with target &quot;localhost:5060&quot; and maxforward 6
+   then alert
+</pre>
+<p>SMTP</p>
+<p>Syntax:</p>
+
+<pre> PROTOCOL SMTP[S] [USERNAME string PASSWORD string]
+</pre>
+<p><i>USERNAME</i> SMTP username.</p>
+<p><i>PASSWORD</i> SMTP password (special characters can be used, but for non-alphanumerics the password has to be quoted).</p>
+<p>Credentials are <i>optional</i> and when used will perform authentication during testing so you can test that authentication also works. We recommend using <i>smtps</i> if authentication is to be used to encrypt the communication. If no credentials are set, Monit will just perform a basic protocol test.</p>
+<p>Example:</p>
+
+<pre> check process postfix with pidfile /var/spool/postfix/pid/master.pid
+     start program = &quot;/etc/init.d/postfix start&quot;
+     stop  program = &quot;/etc/init.d/postfix stop&quot;
      if failed
-        port 3306
-        protocol mysql username foo password bar
+        port 25
+        protocol smtp
      then alert
-</code></pre>
-<p> or with unix-socket and OS X start/stop commands </p>
-<pre><code> check process mysql with pidfile /var/run/mysqld/mysqld.pid
-     start program = &quot;/usr/local/mysql/support-files/mysql.server start&quot;
-     stop program = &quot;/usr/local/mysql/support-files/mysql.server stop&quot;
+</pre>
+<p>Example using authentication and STARTTLS/SMTPS:</p>
+
+<pre> check process postfix with pidfile /var/spool/postfix/pid/master.pid
+     start program = &quot;/etc/init.d/postfix start&quot;
+     stop  program = &quot;/etc/init.d/postfix stop&quot;
      if failed
-        unixsocket /tmp/mysql.sock
-        protocol mysql username foo password bar
+        port 25
+        protocol smtps
+        username &quot;foo&quot;
+        password &quot;bar&quot;
      then alert
-</code></pre>
-<p> WEBSOCKET </p>
-<p> Syntax: </p>
-<pre><code> PROTOCOL WEBSOCKET
+</pre>
+<p>WEBSOCKET</p>
+<p>Syntax:</p>
+
+<pre> PROTOCOL WEBSOCKET
          [REQUEST string]
          [HOST string]
          [ORIGIN string]
          [VERSION number]
-</code></pre>
-<p> <i></i><i>HOST</i><i></i> you may specify an alternative Host header </p>
-<p> <i></i><i>REQUEST</i><i></i> you may specify an alternative request, default is ``/&#8216;&#8216; </p>
-<p> <i></i><i>ORIGIN</i><i></i> you may specify an alternative origin, default is ``<a rel="nofollow" href="http://www.mmonit.com''">http://www.mmonit.com&#8217;&#8216;</a> </p>
-<p> <i></i><i>VERSION</i><i></i> you may specify an alternative version, default is ``0&#8217;&#8216; </p>
-<p> For example: </p>
-<pre><code> check host websocket.org with address &quot;echo.websocket.org&quot;
+</pre>
+<p><i>HOST</i> you may specify an alternative Host header</p>
+<p><i>REQUEST</i> you may specify an alternative request, default is &quot;/&quot;</p>
+<p><i>ORIGIN</i> you may specify an alternative origin, default is &quot;https://mmonit.com&quot;</p>
+<p><i>VERSION</i> you may specify an alternative version, default is &quot;0&quot;</p>
+<p>For example:</p>
+
+<pre> check host websocket.org with address &quot;echo.websocket.org&quot;
        if failed
           port 80 protocol websocket
           host &quot;echo.websocket.org&quot;
           request &quot;/&quot;
-          origin 'http://websocket.com'          version 13
+          origin 'http://websocket.com'
+          version 13
        then alert
-</code></pre>
-<h2>CONFIGURATION EXAMPLES</h2>
-<p> The simplest form is just the check statement. In this example we check to see if our web server is running and log a message if not: </p>
-<pre><code> check process nginx with pidfile /var/run/nginx.pid
-</code></pre>
-<p> To have Monit start the server if it&#8217;s not running, add a start statement: </p>
-<pre><code> check process nginx with pidfile /var/run/nginx.pid
+</pre> <h2>MANAGE YOUR MONIT INSTANCES</h2>
+<p>M/Monit &lt;https://mmonit.com&gt; expands on Monit's capabilities and provides monitoring and management of all your Monit enabled hosts.</p>
+<p>M/Monit uses Monit as an agent. With regular intervals, Monit sends a status message to M/Monit with a snapshot of the host it is running on.</p>
+<p>M/Monit presents the collected data in charts and event logs and give you the option to view key performance data of all your hosts in a modern, clean and well designed user interface which also works on mobile devices.</p>
+<p>From M/Monit, you can also start, stop and restart services on your hosts running Monit.</p>
+<p>To send data to M/Monit, add the following statement to your Monit control file:</p>
+
+<pre>  SET MMONIT &lt;url&gt;
+        [TIMEOUT &lt;number&gt; SECONDS]
+        [REGISTER WITHOUT CREDENTIALS]
+        [[WITH] HOSTGROUPS '[' &quot;name&quot;, ... ']' ]
+</pre>
+<p>Example:</p>
+
+<pre> set mmonit https://monit:monit@192.168.1.10:8443/collector
+</pre>
+<p>Monit will register itself in M/Monit and will start sending status and event messages to M/Monit. We recommend using <i>https</i> as in the example above to ensure that the communication between Monit and M/Monit is secure.</p>
+<p>The password should be URL encoded if it contains URL-significant characters like &quot;:&quot;, &quot;?&quot;, &quot;@&quot;.</p>
+<p>The default timeout is 5 seconds, you can customise the timeout using the <i>TIMEOUT</i> option.</p>
+<p>When Monit registers itself in M/Monit it sends credentials that can be used to perform service actions from M/Monit. You can disable sending credentials by using <i>REGISTER WITHOUT CREDENTIALS</i> and instead manually add credentials in M/Monit.</p>
+<p>You can optionally add Monit to one or more M/Monit hostgroups. If the hostgroup doesn't exist, it'll be created automatically. Example:</p>
+
+<pre> set mmonit
+     https://monit:monit@192.168.1.10:8443/collector
+     with hostgroups [ Oslo, &quot;Mail servers&quot; ]
+</pre> <h2>CONFIGURATION EXAMPLES</h2>
+<p>The simplest form is just the check statement. In this example we check to see if our web server is running and raise an alert if not:</p>
+
+<pre> check process nginx with pidfile /var/run/nginx.pid
+</pre>
+<p>To have Monit start the server if it's not running, add a start statement:</p>
+
+<pre> check process nginx with pidfile /var/run/nginx.pid
        start program = &quot;/etc/init.d/nginx start&quot;
-</code></pre>
-<p> Here&#8217;s a more advanced example for monitoring an apache web-server listening on the default port number for HTTP and HTTPS. In this example Monit will restart apache if it&#8217;s not accepting connections at the port numbers. The method Monit use for restart is to first execute the stop-program, then wait (up to 30s) for the process to stop and then execute the start-program and wait (30s) for it to start. The length of start or stop wait can be overridden using the &#8216;timeout&#8217; option. If Monit was unable to stop or start the service a failed alert message will be sent if you have requested alert messages to be sent. </p>
-<pre><code> check process apache with pidfile /var/run/httpd.pid
+</pre>
+<p>Here's a more advanced example for monitoring an apache web-server listening on the default port number for HTTP and HTTPS. In this example Monit will restart apache if it's not accepting connections at the port numbers. The method Monit use for restart is to first execute the stop-program, then wait (up to 30s) for the process to stop and then execute the start-program and wait (30s) for it to start. The length of start or stop wait can be overridden using the 'timeout' option. If Monit was unable to stop or start the service a failed alert message will be sent if you have requested alert messages to be sent.</p>
+
+<pre> check process apache with pidfile /var/run/httpd.pid
        start program = &quot;/etc/init.d/httpd start&quot; with timeout 60 seconds
-       stop program = &quot;/etc/init.d/httpd stop&quot;
+       stop program  = &quot;/etc/init.d/httpd stop&quot;
        if failed port 80 for 2 cycles then restart
        if failed port 443 for 2 cycles then restart
-</code></pre>
-<p> This example demonstrate how you can run a program as a specified user (uid) and with a specified group (gid). Many daemon programs can do the uid and gid switch by themselves, but for those programs that does not (e.g. Java programs), monit&#8217;s ability to start a program as a certain user can be very useful. In this example we start the Tomcat Java Servlet Engine as the standard <i>nobody</i> user and group. Please note that Monit can only switch uid and gid for the program if the super-user is running Monit, otherwise Monit will simply ignore the request to change uid and gid. </p>
-<pre><code> check process tomcat with pidfile /var/run/tomcat.pid
+</pre>
+<p>This example demonstrate how you can run a program as a specified user (uid) and with a specified group (gid). Many daemon programs can do the uid and gid switch by themselves, but for those programs that does not (e.g. Java programs), monit's ability to start a program as a certain user can be very useful. In this example we start the Tomcat Java Servlet Engine as the standard <i>nobody</i> user and group. Please note that Monit can only switch uid and gid for the program if the super-user is running Monit, otherwise Monit will simply ignore the request to change uid and gid.</p>
+
+<pre> check process tomcat with pidfile /var/run/tomcat.pid
        start program = &quot;/etc/init.d/tomcat start&quot;
-             as uid nobody and gid nobody
-       stop program = &quot;/etc/init.d/tomcat stop&quot;
+             as uid &quot;nobody&quot; and gid &quot;nobody&quot;
+       stop program  = &quot;/etc/init.d/tomcat stop&quot;
              # You can also use id numbers instead and write:
              as uid 99 and with gid 99
        if failed port 8080 then alert
-</code></pre>
-<p> In this example we use udp for connection testing to check if the name-server is running: </p>
-<pre><code> check process named with pidfile /var/run/named.pid
+</pre>
+<p>In this example we use udp for connection testing to check if the name-server is running:</p>
+
+<pre> check process named with pidfile /var/run/named.pid
        start program = &quot;/etc/init.d/named start&quot;
-       stop program = &quot;/etc/init.d/named stop&quot;
+       stop program  = &quot;/etc/init.d/named stop&quot;
        if failed port 53 use type udp protocol dns then restart
-</code></pre>
-<p> The following example illustrates how to check if the service &#8216;sophie&#8217; is answering connections on its Unix domain socket: </p>
-<pre><code> check process sophie with pidfile /var/run/sophie.pid
+</pre>
+<p>The following example illustrates how to check if the service 'sophie' is answering connections on its Unix domain socket:</p>
+
+<pre> check process sophie with pidfile /var/run/sophie.pid
        start program = &quot;/etc/init.d/sophie start&quot;
-       stop program = &quot;/etc/init.d/sophie stop&quot;
+       stop  program = &quot;/etc/init.d/sophie stop&quot;
        if failed unix /var/run/sophie then restart
-</code></pre>
-<p> In this example we check an apache web-server running on localhost which answers for several IP-based virtual hosts or vhosts, hence the host statement before port: </p>
-<pre><code> check process apache with pidfile /var/run/httpd.pid
+</pre>
+<p>In this example we check an apache web-server running on localhost which answers for several IP-based virtual hosts or vhosts, hence the host statement before port:</p>
+
+<pre> check process apache with pidfile /var/run/httpd.pid
        start &quot;/etc/init.d/httpd start&quot;
-       stop &quot;/etc/init.d/httpd stop&quot;
-       if failed hostwww.sol.no port 80 then alert
+       stop  &quot;/etc/init.d/httpd stop&quot;
+       if failed host www.sol.no port 80 then alert
        if failed host shop.sol.no port 443 then alert
        if failed host chat.sol.no port 80 then alert
-</code></pre>
-<p> To make sure that Monit is communicating with a http server a protocol test can be added: </p>
-<pre><code> check process apache with pidfile /var/run/httpd.pid
+</pre>
+<p>To make sure that Monit is communicating with a HTTP server a protocol test can be added:</p>
+
+<pre> check process apache with pidfile /var/run/httpd.pid
        start &quot;/etc/init.d/httpd start&quot;
-       stop &quot;/etc/init.d/httpd stop&quot;
+       stop  &quot;/etc/init.d/httpd stop&quot;
        if failed
-          hostwww.sol.no port 80 protocol http
+          host www.sol.no port 80 protocol http
        then alert
-</code></pre>
-<p> This example demonstrate a different way to check a web-server using the send/expect mechanism: </p>
-<pre><code> check process apache with pidfile /var/run/httpd.pid
+</pre>
+<p>This example demonstrate a different way to check a web-server using the send/expect mechanism:</p>
+
+<pre> check process apache with pidfile /var/run/httpd.pid
        start &quot;/etc/init.d/httpd start&quot;
-       stop &quot;/etc/init.d/httpd stop&quot;
+       stop  &quot;/etc/init.d/httpd stop&quot;
        if failed
-          hostwww.sol.no port 80 and
-          send &quot;GET / HTTP/1.1\r\nHost:www.sol.no\r\n\r\n&quot;
+          host www.sol.no port 80 and
+          send &quot;GET / HTTP/1.1\r\nHost: www.sol.no\r\n\r\n&quot;
           expect &quot;HTTP/[0-9\.]{3} 200.*&quot;
        then alert
-</code></pre>
-<p> Here we ping a remote host to check if it is up and if not, send an alert: </p>
-<pre><code> check hostwww.tildeslash.com with addresswww.tildeslash.com       if failed ping then alert
-</code></pre>
-<p> In the following example we ask Monit to compute and verify the checksum for the underlying apache binary used by the start and stop programs. If the the checksum test should fail, monitoring will be disabled to prevent possibly restarting a compromised binary: </p>
-<pre><code> check process apache with pidfile /var/run/httpd.pid
+</pre>
+<p>Here we ping a remote host to check if it is up and if not, send an alert:</p>
+
+<pre> check host www.tildeslash.com with address www.tildeslash.com
+       if failed ping then alert
+</pre>
+<p>In the following example we ask Monit to compute and verify the checksum for the underlying apache binary used by the start and stop programs. If the checksum test should fail, monitoring will be disabled to prevent possibly restarting a compromised binary:</p>
+
+<pre> check process apache with pidfile /var/run/httpd.pid
        start program = &quot;/etc/init.d/httpd start&quot;
-       stop program = &quot;/etc/init.d/httpd stop&quot;
-       if failed hostwww.tildeslash.com port 80 then restart
+       stop program  = &quot;/etc/init.d/httpd stop&quot;
+       if failed host www.tildeslash.com port 80 then restart
        depends on apache_bin
  check file apache_bin with path /usr/local/apache/bin/httpd
        if failed checksum then unmonitor
-</code></pre>
-<p> In this example we ask Monit to test a document&#8217;s checksum on a remote server. If the checksum was changed we send an alert: </p>
-<pre><code> check host mmonit.com with address mmonit.com
+</pre>
+<p>In this example we ask Monit to test a document's checksum on a remote server. If the checksum was changed we send an alert:</p>
+
+<pre> check host mmonit.com with address mmonit.com
        if failed
           port 80 protocol http and
           request &quot;/monit/dist/monit-5.7.tar.gz&quot;
           with checksum f9d26b8393736b5dfad837bb13780786
        then alert
-</code></pre>
-<p> Here are a couple of tests for some popular communication servers, using the SIP protocol. First we test a FreeSWITCH server and then an Asterisk server </p>
-<pre><code> check process freeswitch
+</pre>
+<p>Here are a couple of tests for some popular communication servers, using the SIP protocol. First we test a FreeSWITCH server and then an Asterisk server</p>
+
+<pre> check process freeswitch
     with pidfile /usr/local/freeswitch/log/freeswitch.pid
   start program = &quot;/usr/local/freeswitch/bin/freeswitch -nc -hp&quot;
   stop program = &quot;/usr/local/freeswitch/bin/freeswitch -stop&quot;
@@ -1559,7 +2313,7 @@ from:<br/>
   if cpu &gt; 60% for 5 cycles then alert
   if failed
      port 5060 type udp protocol SIP
-     target me [at] foo.bar and maxforward 10
+     target me@foo.bar and maxforward 10
   then restart
  check process asterisk
    with pidfile /var/run/asterisk/asterisk.pid
@@ -1571,57 +2325,61 @@ from:<br/>
    if cpu &gt; 60% for 5 cycles then alert
    if failed
       port 5060 type udp protocol SIP
-      and target me [at] foo.bar maxforward 10
+      and target me@foo.bar maxforward 10
    then restart
-</code></pre>
-<p> Some servers are slow starters, like for example Java based Application Servers. If we want to keep the poll-cycle low (i.e. &lt; 60 seconds) but allow some services to take its time to start, the <code>every</code> statement is handy: </p>
-<pre><code> check process dynamo with pidfile /etc/dynamo.pid every 2 cycles
+</pre>
+<p>Some servers are slow starters, like for example Java based Application Servers. If we want to keep the poll-cycle low (i.e. &lt; 60 seconds) but allow some services to take its time to start, the <b>every</b> statement is handy:</p>
+
+<pre> check process dynamo with pidfile /etc/dynamo.pid every 2 cycles
        start program = &quot;/etc/init.d/dynamo start&quot;
-       stop program = &quot;/etc/init.d/dynamo stop&quot;
+       stop program  = &quot;/etc/init.d/dynamo stop&quot;
        if failed port 8840 then alert
-</code></pre>
-<p> Here is an example where we group together two database entries so you can manage them together, e.g.; &#8216;Monit -g database start all&#8217;. The mode statement is also illustrated in the first entry and have the effect that Monit will not try to (re)start this service if it is not running: </p>
-<pre><code> check process sybase with pidfile /var/run/sybase.pid
+</pre>
+<p>Here is an example where we group together two database entries so you can manage them together, e.g.; 'Monit -g database start all'. The mode statement is also illustrated in the first entry and have the effect that Monit will not try to (re)start this service if it is not running:</p>
+
+<pre> check process sybase with pidfile /var/run/sybase.pid
        start = &quot;/etc/init.d/sybase start&quot;
-       stop = &quot;/etc/init.d/sybase stop&quot;
+       stop  = &quot;/etc/init.d/sybase stop&quot;
        mode passive
        group database
  check process oracle with pidfile /var/run/oracle.pid
        start program = &quot;/etc/init.d/oracle start&quot;
-       stop program = &quot;/etc/init.d/oracle stop&quot;
+       stop program  = &quot;/etc/init.d/oracle stop&quot;
        if failed
           port 9001 protocol tns
        then restart
        group database
-</code></pre>
-<p> This resource checks example will send an alert if CPU usage of the Apache&#8217;s http daemon and its child processes goes beyond 60% for two cycles. Apache is restarted if the CPU usage is over 80% for five cycles or the memory usage is over 100Mb for five cycles or if the machines load average is more than 10 for 8 cycles: </p>
-<pre><code> check process apache with pidfile /var/run/httpd.pid
+</pre>
+<p>This resource checks example will send an alert if CPU usage of the Apache's HTTP daemon and its child processes goes beyond 60% for two cycles. Apache is restarted if the CPU usage is over 80% for five cycles or the memory usage is over 100Mb for five cycles:</p>
+
+<pre> check process apache with pidfile /var/run/httpd.pid
        start program = &quot;/etc/init.d/httpd start&quot;
-       stop program = &quot;/etc/init.d/httpd stop&quot;
+       stop program  = &quot;/etc/init.d/httpd stop&quot;
        if cpu &gt; 40% for 2 cycles then alert
        if total cpu &gt; 60% for 2 cycles then alert
        if total cpu &gt; 80% for 5 cycles then restart
        if mem &gt; 100 MB for 5 cycles then stop
-       ifloadavg(5min) greater than 10.0 for 8 cycles then stop
-</code></pre>
-<p> This examples demonstrate the timestamp statement with exec and how you may restart apache if its configuration file was changed. </p>
-<pre><code> check file httpd.conf with path /etc/httpd/httpd.conf
+</pre>
+<p>This examples demonstrate the timestamp statement with exec and how you may restart apache if its configuration file was changed.</p>
+
+<pre> check file httpd.conf with path /etc/httpd/httpd.conf
        if changed timestamp
           then exec &quot;/etc/init.d/httpd graceful&quot;
-</code></pre>
-<p> In this example we demonstrate usage of the extended alert statement and a file check dependency: </p>
-<pre><code> check process apache with pidfile /var/run/httpd.pid
+</pre>
+<p>In this example we demonstrate usage of the extended alert statement and a file check dependency:</p>
+
+<pre> check process apache with pidfile /var/run/httpd.pid
       start = &quot;/etc/init.d/httpd start&quot;
-      stop = &quot;/etc/init.d/httpd stop&quot;
+      stop  = &quot;/etc/init.d/httpd stop&quot;
       alert admin@bar on {nonexist, timeout}
         with mail-format {
-              from: bofh@$HOST
-              subject: apache $EVENT - $ACTION
-              message: This event occurred on $HOST at $DATE.
+              from:     bofh@$HOST
+              subject:  apache $EVENT - $ACTION
+              message:  This event occurred on $HOST at $DATE.
               Your faithful employee,
               monit
       }
-      if failed hostwww.tildeslash.com  port 80 then restart
+      if failed host www.tildeslash.com  port 80 then restart
       depend httpd_bin
       group apache
  check file httpd_bin with path /usr/local/apache/bin/httpd
@@ -1632,110 +2390,90 @@ from:<br/>
           and expect 8f7f419955cefa0b33a2ba316cba3659
               then unmonitor
        if failed permission 755 then unmonitor
-       if failed uid root then unmonitor
-       if failed gid root then unmonitor
+       if failed uid &quot;root&quot; then unmonitor
+       if failed gid &quot;root&quot; then unmonitor
        if changed timestamp then alert
        group apache
-</code></pre>
-<p> In this example, we demonstrate usage of the depend statement. In this case, we want to start oracle and apache. However, we&#8217;ve set up apache to use oracle as a back end, and if oracle is restarted, apache must be restarted as well. </p>
-<pre><code> check process apache with pidfile /var/run/httpd.pid
+</pre>
+<p>In this example, we demonstrate usage of the depend statement. In this case, we want to start oracle and apache. However, we've set up apache to use oracle as a back end, and if oracle is restarted, apache must be restarted as well.</p>
+
+<pre> check process apache with pidfile /var/run/httpd.pid
        start = &quot;/etc/init.d/httpd start&quot;
-       stop = &quot;/etc/init.d/httpd stop&quot;
+       stop  = &quot;/etc/init.d/httpd stop&quot;
        depends on oracle
  check process oracle with pidfile /var/run/oracle.pid
        start = &quot;/etc/init.d/oracle start&quot;
-       stop = &quot;/etc/init.d/oracle stop&quot;
+       stop  = &quot;/etc/init.d/oracle stop&quot;
        if failed port 9001 for 5 cycles then restart
-</code></pre>
-<p> Next, we have 2 services, oracle-import and oracle-export that need to be restarted if oracle is restarted, but are independent of each other. </p>
-<pre><code> check process oracle with pidfile /var/run/oracle.pid
+</pre>
+<p>Next, we have 2 services, oracle-import and oracle-export that need to be restarted if oracle is restarted, but are independent of each other.</p>
+
+<pre> check process oracle with pidfile /var/run/oracle.pid
        start = &quot;/etc/init.d/oracle start&quot;
-       stop = &quot;/etc/init.d/oracle stop&quot;
+       stop  = &quot;/etc/init.d/oracle stop&quot;
        if failed port 9001 for 3 cycles then restart
  check process oracle-import
       with pidfile /var/run/oracle-import.pid
        start = &quot;/etc/init.d/oracle-import start&quot;
-       stop = &quot;/etc/init.d/oracle-import stop&quot;
+       stop  = &quot;/etc/init.d/oracle-import stop&quot;
        depends on oracle
  check process oracle-export
       with pidfile /var/run/oracle-export.pid
        start = &quot;/etc/init.d/oracle-export start&quot;
-       stop = &quot;/etc/init.d/oracle-export stop&quot;
+       stop  = &quot;/etc/init.d/oracle-export stop&quot;
        depends on oracle
-</code></pre>
-<h2>FILES</h2>
-<p> <i>~/.monitrc</i> <br/>
-Default run control file </p>
-<p> <i>/etc/monitrc</i> <br/>
-If the control file is not found in the default <br/>
-location and&nbsp;/etc contains a&nbsp;<i>monitrc</i>&nbsp;file, this <br/>
-file will be used instead. </p>
-<p> <i>./monitrc</i> <br/>
-If the control file is not found in either of the <br/>
-previous two locations, and the current working <br/>
-directory contains a&nbsp;<i>monitrc</i>&nbsp;file, this file is <br/>
-used instead. </p>
-<p> <i>~/.monit.pid</i> <br/>
-Lock file to help prevent concurrent runs&nbsp;(non-root <br/>
-mode). </p>
-<p> <i>/run/monit.pid</i> <br/>
-Lock file to help prevent concurrent runs&nbsp;(root mode, <br/>
-Linux systems, if&nbsp;/run directory is available). </p>
-<p> <i>/var/run/monit.pid</i> <br/>
-Lock file to help prevent concurrent runs&nbsp;(root mode, <br/>
-Linux systems). </p>
-<p> <i>/etc/monit.pid</i> <br/>
-Lock file to help prevent concurrent runs&nbsp;(root mode, <br/>
-systems without&nbsp;/var/run). </p>
-<p> <i>~/.monit.state</i> <br/>
-Monit saves its state to this file and utilizes <br/>
-information found in this file to recover from <br/>
-a crash. This is a binary file and its content is <br/>
-only of interest to monit. You may set the location <br/>
-of this file in the Monit control file or by using <br/>
-the -s switch when Monit is started. </p>
-<p> <i>~/.monit.id</i> <br/>
-&nbsp;Monit save its unique id to this file.  </p>
-<h2>ENVIRONMENT</h2>
-<p> No environment variables are used by Monit. However, when Monit execute a script or a program Monit will set several environment variables which can be utilized by the executable. The following and <i>only</i> the following environment variables are available: </p>
-<dl>
-<dt>MONIT_EVENT</dt>
-<dd> <p> The event that occurred on the service </p>
- </dd>
-<dt>MONIT_DESCRIPTION</dt>
-<dd> <p> A description of the error condition </p>
- </dd>
-<dt>MONIT_SERVICE</dt>
-<dd> <p> The name of the service (from monitrc) on which the event occurred. </p>
- </dd>
-<dt>MONIT_DATE</dt>
-<dd> <p> The time and date (RFC 822 style) the event occurred </p>
- </dd>
-<dt>MONIT_HOST</dt>
-<dd> <p> The host the event occurred on </p>
- </dd></dl>
-<p> The following environment variables are only available for process service entries: </p>
-<dl>
-<dt>MONIT_PROCESS_PID</dt>
-<dd> <p> The process pid. This may be 0 if the process was (re)started, </p>
- </dd>
-<dt>MONIT_PROCESS_MEMORY</dt>
-<dd> <p> Process memory. This may be 0 if the process was (re)started, </p>
- </dd>
-<dt>MONIT_PROCESS_CHILDREN</dt>
-<dd> <p> Process children. This may be 0 if the process was (re)started, </p>
- </dd>
-<dt>MONIT_PROCESS_CPU_PERCENT</dt>
-<dd> <p> Process cpu%. This may be 0 if the process was (re)started, </p>
- </dd></dl>
-<h2>SIGNALS</h2>
-<p> If a Monit daemon is running, SIGUSR1 wakes it up from its sleep phase and forces a poll of all services. SIGTERM and SIGINT will gracefully terminate a Monit daemon. The SIGTERM signal is sent to a Monit daemon if Monit is started with the <i>quit</i> action argument. </p>
-<p> Sending a SIGHUP signal to a running Monit daemon will force the daemon to reinitialize itself, specifically it will reread configuration, close and reopen log files. </p>
-<p> Running Monit in foreground while a background Monit daemon is running will wake up the daemon.  </p>
-<h2>NOTES</h2>
-<p> This is a very silent program. Use the -v switch if you want to see what Monit is doing, and tail -f the logfile. Optionally for testing purposes; you can start Monit with the -Iv switch. Monit will then print debug information to the console, to stop monit in this mode, simply press CTRL^C (i.e. SIGINT) in the same console. </p>
-<p> The syntax (and parser) of the control file was inspired by Eric S. Raymond et al. excellent fetchmail program. Some portions of this man page also receive inspiration from the same authors.  </p>
-<h2>COPYRIGHT</h2>
-<p> Copyright (C) 2001-2015 by Tildeslash Ltd. All Rights Reserved. This product is distributed in the hope that it will be useful, but WITHOUT any warranty; without even the implied warranty of MERCHANTABILITY or FITNESS for a particular purpose.  </p>
-<h2>SEE ALSO</h2>
-<p> GNU text utilities; <i><a href="/docs/linux/man/1-md5sum/">md5sum</a></i>(1); <i><a href="/docs/linux/man/1-sha1sum/">sha1sum</a></i>(1); <i><a href="/docs/linux/man/1-openssl/">openssl</a></i>(1); <i><a href="/docs/linux/man/7-glob/">glob</a></i>(7); <i><a href="/docs/linux/man/7-regex/">regex</a></i>(7); <i><a rel="nofollow" href="http://www.mmonit.com/">http://www.mmonit.com/</a></i> </p>
+</pre> <h2>FILES</h2>
+<p><i>~/.monitrc</i> <br/> Default run control file</p>
+<p><i>/etc/monitrc</i> <br/> If the control file is not found in the default <br/> location and /etc contains a <i>monitrc</i> file, this <br/> file will be used instead.</p>
+<p><i>./monitrc</i> <br/> If the control file is not found in either of the <br/> previous two locations, and the current working <br/> directory contains a <i>monitrc</i> file, this file is <br/> used instead.</p>
+<p><i>~/.monit.pid</i> <br/> Lock file to help prevent concurrent runs (non-root <br/> mode).</p>
+<p><i>/run/monit.pid</i> <br/> Lock file to help prevent concurrent runs (root mode, <br/> Linux systems, if /run directory is available).</p>
+<p><i>/var/run/monit.pid</i> <br/> Lock file to help prevent concurrent runs (root mode, <br/> Linux systems).</p>
+<p><i>/etc/monit.pid</i> <br/> Lock file to help prevent concurrent runs (root mode, <br/> systems without /var/run).</p>
+<p><i>~/.monit.state</i> <br/> Monit saves its state to this file and utilises <br/> information found in this file to recover from <br/> a crash. This is a binary file and its content is <br/> only of interest to monit. You may set the location <br/> of this file in the Monit control file or by using <br/> the -s switch when Monit is started.</p>
+<p><i>~/.monit.id</i> <br/> Monit save its unique id to this file.</p> <h2>ENVIRONMENT</h2>
+<p>No environment variables are used by Monit. However, when Monit executes a start/stop/restart program or an exec action, it will set several environment variables which can be utilised by the executable to get information about the event, which triggered the action.</p>
+<p>The following environment variable is set for every program executed by monit, including <i>check program</i>:</p>
+<dl> 
+<dt>MONIT_SERVICE</dt> 
+<dd>The name of the service (from monitrc) for which the program is executed.</dd>
+</dl>
+<p>The following environment variables are only available in the service start/stop/restart program and exec action context:</p>
+<dl> 
+<dt>MONIT_EVENT</dt> 
+<dd>The event that occurred on the service</dd> 
+<dt>MONIT_DESCRIPTION</dt> 
+<dd>A description of the error condition</dd> 
+<dt>MONIT_DATE</dt> 
+<dd>The time and date (RFC 822 style) the event occurred</dd> 
+<dt>MONIT_HOST</dt> 
+<dd>The host the event occurred on</dd>
+</dl>
+<p>The following environment variables are only available in the <i>check process</i> start/stop/restart program and exec action context:</p>
+<dl> 
+<dt>MONIT_PROCESS_PID</dt> 
+<dd>The process pid. This may be 0 if the process was (re)started,</dd> 
+<dt>MONIT_PROCESS_MEMORY</dt> 
+<dd>Process memory. This may be 0 if the process was (re)started,</dd> 
+<dt>MONIT_PROCESS_CHILDREN</dt> 
+<dd>Process children. This may be 0 if the process was (re)started,</dd> 
+<dt>MONIT_PROCESS_CPU_PERCENT</dt> 
+<dd>Process cpu%. This may be 0 if the process was (re)started,</dd>
+</dl>
+<p>The following environment variables are only available for <i>check program</i> start/stop/restart program and exec action context:</p>
+<dl> 
+<dt>MONIT_PROGRAM_STATUS</dt> 
+<dd>The program status (exit value).</dd>
+</dl>
+<p>The following environment variables can be used for debugging:</p>
+<dl> 
+<dt>SSLKEYLOGFILE</dt> 
+<dd>To debug the SSL/TLS connections, Monit supports the SSLKEYLOGFILE=&lt;path&gt; environment variable in debug mode (with the -v option). The log file can be used with Wireshark to decrypt the SSL/TLS communication (set the path to the logfile in Wireshark's &quot;Settings -&gt; Protocols -&gt; TLS -&gt; (Pre)-Master-Secret log filename&quot;.</dd>
+</dl> <h2>SIGNALS</h2>
+<p>If a Monit daemon is running, SIGUSR1 wakes it up from its sleep phase and forces a poll of all services. SIGTERM and SIGINT will gracefully terminate a Monit daemon. The SIGTERM signal is sent to a Monit daemon if Monit is started with the <i>quit</i> action argument.</p>
+<p>Sending a SIGHUP signal to a running Monit daemon will force the daemon to reinitialise itself, specifically it will reread configuration, close and reopen log files.</p>
+<p>Running Monit in foreground while a background Monit daemon is running will wake up the daemon.</p> <h2>NOTES</h2>
+<p>This is a very silent program. Use the -v switch if you want to see what Monit is doing, and tail -f the log file. Optionally for testing purposes; you can start Monit with the -Iv switch. Monit will then print debug information to the console, to stop monit in this mode, simply press CTRL^C (i.e. SIGINT) in the same console.</p>
+<p>The syntax (and parser) of the control file was inspired by Eric S. Raymond et al.'s excellent fetchmail program. Some portions of this man page also receive inspiration from the same authors.</p> <h2>COPYRIGHT</h2>
+<p>Copyright (C) 2001-2026 by Tildeslash Ltd. All Rights Reserved. This product is distributed in the hope that it will be useful, but WITHOUT any warranty; without even the implied warranty of MERCHANTABILITY or FITNESS for a particular purpose.</p> <h2>SEE ALSO</h2>
+<p>GNU text utilities; <b><a href="/docs/linux/man/1-md5sum/">md5sum</a></b>(1); <b><a href="/docs/linux/man/1-sha1sum/">sha1sum</a></b>(1); <b>openssl</b>(1); <b><a href="/docs/linux/man/7-glob/">glob</a></b>(7); <b><a href="/docs/linux/man/7-regex/">regex</a></b>(7); <i>https://mmonit.com</i></p>
