@@ -10034,7 +10034,7 @@
 {"id": 301089, "section": "1", "name": "pto_move", "url": "/docs/linux/man/1-pto_move/", "title": "pto_move(1)", "description": "pto_move – Move a project file with all images in it."}
 {"id": 301090, "section": "1", "name": "pto_template", "url": "/docs/linux/man/1-pto_template/", "title": "pto_template(1)", "description": "pto_template – Apply a template file"}
 {"id": 301091, "section": "1", "name": "pto_var", "url": "/docs/linux/man/1-pto_var/", "title": "pto_var(1)", "description": "pto_var – change image variables inside Hugin .pto project files"}
-{"id": 301092, "section": "1", "name": "ptop", "url": "/docs/linux/man/1-ptop/", "title": "ptop(1)", "description": "ptop – display sorted information about processes"}
+{"id": 301092, "section": "1", "name": "ptop", "url": "/docs/linux/man/1-ptop/", "title": "ptop(1)", "description": "ptop – The FPC Pascal configurable source beautifier."}
 {"id": 301093, "section": "1", "name": "ptrash", "url": "/docs/linux/man/1-ptrash/", "title": "ptrash(1)", "description": ""}
 {"id": 301094, "section": "1", "name": "ptx", "url": "/docs/linux/man/1-ptx/", "title": "ptx(1)", "description": "ptx – produce a permuted index of file contents"}
 {"id": 301095, "section": "1", "name": "pub2raw", "url": "/docs/linux/man/1-pub2raw/", "title": "pub2raw(1)", "description": "Usage: – debug the conversion library"}
@@ -10079,7 +10079,7 @@
 {"id": 301134, "section": "1", "name": "pwmake", "url": "/docs/linux/man/1-pwmake/", "title": "pwmake(1)", "description": "pwmake – simple tool for generating random relatively easily pronounceable passwords"}
 {"id": 301135, "section": "1", "name": "pwqcheck", "url": "/docs/linux/man/1-pwqcheck/", "title": "pwqcheck(1)", "description": "pwqcheck – Check passphrase quality"}
 {"id": 301136, "section": "1", "name": "pwqgen", "url": "/docs/linux/man/1-pwqgen/", "title": "pwqgen(1)", "description": "pwqgen – Generate quality controllable random passphrase"}
-{"id": 301137, "section": "1", "name": "pwsafe", "url": "/docs/linux/man/1-pwsafe/", "title": "pwsafe(1)", "description": "pwsafe – Secure Password Manager"}
+{"id": 301137, "section": "1", "name": "pwsafe", "url": "/docs/linux/man/1-pwsafe/", "title": "pwsafe(1)", "description": "pwsafe – commandline password database utility compatible with Counterpane's Passwordsafe"}
 {"id": 301138, "section": "1", "name": "pwscore", "url": "/docs/linux/man/1-pwscore/", "title": "pwscore(1)", "description": "pwscore – simple configurable tool for checking quality of a password"}
 {"id": 301139, "section": "1", "name": "pxelinux-options", "url": "/docs/linux/man/1-pxelinux-options/", "title": "pxelinux-options(1)", "description": "pxelinux-options – utility to set PXELINUX hard-coded options."}
 {"id": 301140, "section": "1", "name": "pxz", "url": "/docs/linux/man/1-pxz/", "title": "pxz(1)", "description": "pxz – Parallel LZMA compressor compatible with XZ."}
