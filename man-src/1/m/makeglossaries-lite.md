@@ -8,51 +8,48 @@ url: "/docs/linux/man/1-makeglossaries-lite/"
 description: "makeglossaries-lite – Calls makeindex/xindy for LaTeX documents using glossaries package"
 ---
 
-<p> makeglossaries-lite &#8211; Calls makeindex/xindy for LaTeX documents using glossaries package </p>
-<h2>SYNOPSIS</h2>
-<p> <code>makeglossaries</code> [<code>-o</code> <i>file</i>] [<code>-q</code>] [<code>-n</code>] [<code>-s</code> <i>file</i>] [<code>-t</code> <i>file</i>] [<code>-L</code> <i>language</i>] [<code>-c</code>] [<code>-g</code>] [<code>-l</code>] [<code>-p</code> <i>num</i>] [<code>-r</code>] [<code>-m</code> <i>file</i>] [<code>-x</code> <i>file</i>] [<code>--version</code>] [<code>--help</code>] <i>basename</i></p>
-<h2>DESCRIPTION</h2>
-<p> <code>makeglossaries-lite</code> is cut-down Lua alternative to the <code>makeglossaries</code> Perl script. It&#8217;s designed for use with LaTeX documents that use the glossaries package. Some options that are available to <code>makeglossaries</code> aren&#8217;t available with <code>makeglossaries-lite</code>. The mandatory argument <i>basename</i> should be the name of the LaTeX document without the .tex extension. <code>makeglossaries-lite</code> will read the auxiliary file to determine whether <code>makeindex</code> or <code>xindy</code> should be called. All the information required to be passed to the relevant indexing application should also be contained in the auxiliary file, but may be overridden by the option arguments to <code>makeglossaries-lite</code>.</p>
-<h2>OPTIONS</h2>
-<dl>
-<dt><code>-q</code></dt>
-<dd> Quiet mode. Reduces chatter to standard output.</dd>
-<dt><code>-n</code></dt>
-<dd> Print the commands that would normally be executed but don&#8217;t run them.</dd>
-<dt><code>-o</code> <i>file</i></dt>
-<dd> Use <i>file</i> as the output file. (Only suitable for documents containing a single glossary, otherwise each glossary will be overridden.)</dd>
-<dt><code>-s</code> <i>file</i></dt>
-<dd> Use <i>file</i> as the style file. Note that if you use this option, you need to know whether <code>makeindex</code> or <code>xindy</code> will be called, as they have different style files.</dd>
-<dt><code>-t</code> <i>file</i></dt>
-<dd> Use <i>file</i> as the transcript file.</dd>
-<dt><code>-l</code></dt>
-<dd> Letter ordering.</dd>
-<dt><code>-L</code> <i>language</i></dt>
-<dd> This option only has an effect if <code>xindy</code> is called. Sets the language. See <code>xindy</code> documentation for further details.</dd>
-<dt><code>-c</code></dt>
-<dd> Compress intermediate blanks (<code>makeindex</code> only).</dd>
-<dt><code>-g</code></dt>
-<dd> Employ German word ordering (<code>makeindex</code> only).</dd>
-<dt><code>-p</code> <i>num</i></dt>
-<dd> Sets the starting page number to be <i>num</i> (<code>makeindex</code> only).</dd>
-<dt><code>-r</code></dt>
-<dd> Disable implicit page range formation (<code>makeindex</code> only).</dd>
-<dt><code>-m</code> <i>file</i></dt>
-<dd> Specify the full path name for <code>makeindex</code> to <i>file</i> in the event that <code>makeindex</code> isn&#8217;t on the operating system&#8217;s path.</dd>
-<dt><code>-x</code> <i>file</i></dt>
-<dd> Specify the full path name for <code>xindy</code> to <i>file</i> in the event that <code>xindy</code> isn&#8217;t on the operating system&#8217;s path.</dd>
-<dt><code>--version</code></dt>
-<dd> Prints version number and exits.</dd>
-<dt><code>--help</code></dt>
-<dd> Prints help message and exits.</dd></dl>
-<h2>REQUIRES</h2>
-<p> texlua and makeindex or xindy (depending on glossaries package options).</p>
-<h2>LICENSE</h2>
-<p> This is free software distributed under the LaTeX Project Public License. There is NO WARRANTY. See &lt;<a rel="nofollow" href="http://www.latex-project.org/lppl.txt">http://www.latex-project.org/lppl.txt</a>&gt; for details.</p>
-<h2>AUTHOR</h2>
-<p> Nicola L. C. Talbot, &lt;<a rel="nofollow" href="http://www.dickimaw-books.com/">http://www.dickimaw-books.com/</a>&gt;</p>
-<h2>RECOMMENDED READING</h2>
-<p> The glossaries manual: </p>
-<pre>
-        texdoc glossaries
+<p>makeglossaries-lite – Calls makeindex/xindy for LaTeX documents using glossaries package</p> <h2>SYNOPSIS</h2>
+<pre><code>makeglossaries [-o file] [-q] [-n] [-s file] [-t file] [-L language] [-c] [-g] [-l] [-p num] [-r] [-m file] [-x file] [--version] [--help] filename</code></pre><h2>DESCRIPTION</h2>
+<p><b>makeglossaries-lite</b> is cut-down Lua alternative to the <b>makeglossaries</b> Perl script. It's designed for use with LaTeX documents that use the glossaries package. Some options that are available to <b>makeglossaries</b> aren't available with <b>makeglossaries-lite</b>.</p>
+<p>The mandatory argument <i>filename</i> should be the name of the aux file. The <b>.aux</b> extension may be omitted except where the filename includes additional dots in its name.</p>
+<p>Alternatively, the <i>filename</i> may be the name of a specific glossary file if only one glossary should be processed (for example, when working on a draft document). In this case, the aux file is still expected to exist and is inferred from the basename of <i>filename</i>.</p>
+<p><b>makeglossaries-lite</b> will read the auxiliary file to determine whether <b>makeindex</b> or <b>xindy</b> should be called. All the information required to be passed to the relevant indexing application should also be contained in the auxiliary file, but may be overridden by the option arguments to <b>makeglossaries-lite</b>.</p> <h2>OPTIONS</h2>
+<dl> 
+<dt><b>-q</b></dt> 
+<dd>Quiet mode. Reduces chatter to standard output.</dd> 
+<dt><b>-n</b></dt> 
+<dd>Print the commands that would normally be executed but don't run them.</dd> 
+<dt><b>-o</b> <i>file</i></dt> 
+<dd>Use <i>file</i> as the output file. (Only suitable for documents containing a single glossary, otherwise each glossary will be overridden.)</dd> 
+<dt><b>-s</b> <i>file</i></dt> 
+<dd>Use <i>file</i> as the style file. Note that if you use this option, you need to know whether <b>makeindex</b> or <b>xindy</b> will be called, as they have different style files.</dd> 
+<dt><b>-t</b> <i>file</i></dt> 
+<dd>Use <i>file</i> as the transcript file.</dd> 
+<dt><b>-l</b></dt> 
+<dd>Letter ordering.</dd> 
+<dt><b>-L</b> <i>language</i></dt> 
+<dd>This option only has an effect if <b>xindy</b> is called. Sets the language. See <b>xindy</b> documentation for further details.</dd> 
+<dt><b>-c</b></dt> 
+<dd>Compress intermediate blanks (<b>makeindex</b> only).</dd> 
+<dt><b>-g</b></dt> 
+<dd>Employ German word ordering (<b>makeindex</b> only).</dd> 
+<dt><b>-p</b> <i>num</i></dt> 
+<dd>Sets the starting page number to be <i>num</i> (<b>makeindex</b> only).</dd> 
+<dt><b>-r</b></dt> 
+<dd>Disable implicit page range formation (<b>makeindex</b> only).</dd> 
+<dt><b>-m</b> <i>file</i></dt> 
+<dd>Specify the full path name for <b>makeindex</b> to <i>file</i> in the event that <b>makeindex</b> isn't on the operating system's path.</dd> 
+<dt><b>-x</b> <i>file</i></dt> 
+<dd>Specify the full path name for <b>xindy</b> to <i>file</i> in the event that <b>xindy</b> isn't on the operating system's path.</dd> 
+<dt><b>--version</b></dt> 
+<dd>Prints version number and exits.</dd> 
+<dt><b>--help</b></dt> 
+<dd>Prints help message and exits.</dd>
+</dl> <h2>REQUIRES</h2>
+<p>texlua and makeindex or xindy (depending on glossaries package options).</p> <h2>LICENSE</h2>
+<p>This is free software distributed under the LaTeX Project Public License. There is NO WARRANTY. See &lt;http://www.latex-project.org/lppl.txt&gt; for details.</p> <h2>AUTHOR</h2>
+<p>Nicola L. C. Talbot, &lt;http://www.dickimaw-books.com/&gt;</p> <h2>RECOMMENDED READING</h2>
+<p>The glossaries manual:</p>
+
+<pre>        texdoc glossaries
 </pre>

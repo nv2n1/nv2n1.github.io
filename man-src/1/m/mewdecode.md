@@ -8,37 +8,33 @@ url: "/docs/linux/man/1-mewdecode/"
 description: "mewencode, mewdecode, mewcat – MIME encoder/decoder"
 ---
 
-<p> <code>mewencode</code>, <code>mewdecode</code>, <code>mewcat</code> &#8211; MIME encoder/decoder </p>
-<h2>SYNOPSIS</h2>
-<p> <code>mewencode</code> [<code>-options</code>] [<i>infile</i> [<i>outfile</i>]] </p>
-<p> <code>mewdecode</code> [<code>-options</code>] [<i>infile</i> [<i>outfile</i>]] </p>
-<p> <code>mewcat</code> [<code>-options</code>] [<i>infile</i>]</p>
-<h2>DESCRIPTION</h2>
-<p> The <code>mewencode</code> utility encode/decode MIME objects. </p>
-<p> The options are as follows:</p>
-<dl>
-<dt><code>-e</code></dt>
-<dd> Encoding.</dd>
-<dt><code>-d</code></dt>
-<dd> Decoding.</dd>
-<dt><code>-8</code></dt>
-<dd> See if any 8bit characters are contained.</dd>
-<dt><code>-b</code></dt>
-<dd> MIME base64 en/decoding.</dd>
-<dt><code>-q</code></dt>
-<dd> MIME quoted-printable en/decoding.</dd>
-<dt><code>-g</code></dt>
-<dd> MIME gzip64 en/decoding(not yet specified in RFC).</dd>
-<dt><code>-z</code></dt>
-<dd> The same as -g.</dd>
-<dt><code>-u</code></dt>
-<dd> Uudecoding.</dd>
-<dt><code>-l</code><i> length</i></dt>
-<dd> Line <i>length</i> into which base64/quoted-printable/gzip64 encoding truncate.</dd>
-<dt><code>-t</code></dt>
-<dd> On base64/gzip64 encoding, local newline is treated as CRLF. On base/gzip64 decoding, any newline is translated into local newline. Specify this option only when the input is a line based object(e.g. Content-Type: is text/plain or application/postscript).</dd>
-<dt><code>-h</code></dt>
-<dd> Display this help message.</dd>
-<dt><code>-v</code></dt>
-<dd> Display the version. </dd>
+<p><b>mewencode</b>, <b>mewdecode</b>, <b>mewcat</b> - MIME encoder/decoder</p> <h2>SYNOPSIS</h2>
+<p>mewencode [-options] [infile [outfile]]</p><p>mewdecode [-options] [infile [outfile]]</p><p>mewcat [-options] [infile]</p><h2>DESCRIPTION</h2>
+<p>The <b>mewencode</b> utility encode/decode MIME objects.</p>
+<p>The options are as follows:</p>
+<dl> 
+<dt><b>-e</b></dt> 
+<dd>Encoding.</dd> 
+<dt><b>-d</b></dt> 
+<dd>Decoding.</dd> 
+<dt><b>-8</b></dt> 
+<dd>See if any 8bit characters are contained.</dd> 
+<dt><b>-b</b></dt> 
+<dd>MIME base64 en/decoding.</dd> 
+<dt><b>-q</b></dt> 
+<dd>MIME quoted-printable en/decoding.</dd> 
+<dt><b>-g</b></dt> 
+<dd>MIME gzip64 en/decoding(not yet specified in RFC).</dd> 
+<dt><b>-z</b></dt> 
+<dd>The same as -g.</dd> 
+<dt><b>-u</b></dt> 
+<dd>Uudecoding.</dd> 
+<dt><b>-l</b><i> length</i></dt> 
+<dd>Line <i>length</i> into which base64/quoted-printable/gzip64 encoding truncate.</dd> 
+<dt><b>-t</b></dt> 
+<dd>On base64/gzip64 encoding, local newline is treated as CRLF. On base/gzip64 decoding, any newline is translated into local newline. Specify this option only when the input is a line based object(e.g. Content-Type: is text/plain or application/postscript).</dd> 
+<dt><b>-h</b></dt> 
+<dd>Display this help message.</dd> 
+<dt><b>-v</b></dt> 
+<dd>Display the version.</dd>
 </dl>

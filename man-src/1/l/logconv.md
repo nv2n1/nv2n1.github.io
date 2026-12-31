@@ -5,65 +5,61 @@ name: "logconv"
 section: "1"
 letter: "l"
 url: "/docs/linux/man/1-logconv/"
-description: "logconv.pl – analyzes Directory Server access log files"
+description: "logconv.py – Analyzes Directory Server access log files"
 ---
 
-<p> logconv.pl &#8211; analyzes Directory Server access log files </p>
-<h2>SYNOPSIS</h2>
-<p> <code>logconv.pl </code> [<i>-h</i>] [<i>-d &lt;rootDN&gt;</i>] [<i>-s &lt;size limit&gt;</i>] [<i>-v</i>] [<i>-V</i>] [<i>-S &lt;start time&gt;</i>] [<i>-E &lt;end time&gt;</i>] [<i>-efcibaltnxgju</i>] [<i> access log &#8230; &#8230; </i>] </p>
-<h2>DESCRIPTION</h2>
-<p> Analyzes Directory Server access log files for specific information defined on the command line</p>
-<h2>OPTIONS</h2>
-<p> A summary of options is included below:</p>
-<dl>
-<dt><code>-h</code></dt>
-<dd> help/usage</dd>
-<dt><code>-d</code> &lt;Directory Managers DN&gt;</dt>
-<dd> DEFAULT -&gt; cn=directory manager</dd>
-<dt><code>-s</code> &lt;Number of results to return per category&gt;</dt>
-<dd> DEFAULT -&gt; 20</dd>
-<dt><code>-X</code> &lt;IP address to exclude from connection stats&gt;</dt>
-<dd> E.g. Load balancers</dd>
-<dt><code>-v</code> show version of tool</dt>
-<dd> Print version of the tool</dd>
-<dt><code>-S</code> &lt;time to begin analyzing logfile from&gt;</dt>
-<dd> Time to begin analyzing logfile from E.g. [28/Mar/2002:13:14:22 <code>-0800]</code></dd>
-<dt><code>-E</code> &lt;time to stop analyzing logfile&gt;</dt>
-<dd> Time to stop analyzing logfile from E.g. [28/Mar/2002:13:24:62 <code>-0800]</code></dd>
-<dt><code>-V</code> &lt;enable verbose output &#8211; includes all stats listed below&gt;</dt>
-<dd> Verbose output</dd>
-<dt><code>-[efcibaltnxgju]</code></dt>
-<dd>
- <code>e</code> Error Code stats<br/>
- <code>f</code> Failed Login Stats<br/>
- <code>c</code> Connection Code Stats<br/>
- <code>i</code> Client Stats<br/>
- <code>b</code> Bind Stats<br/>
- <code>a</code> Search Base Stats<br/>
- <code>l</code> Search Filter Stats<br/>
- <code>t</code> Etime Stats<br/>
- <code>n</code> Nentries Stats<br/>
- <code>x</code> Extended Operations<br/>
- <code>r</code> Most Requested Attribute Stats<br/>
- <code>g</code> Abandoned Operation Stats<br/>
- <code>j</code> Recommendations<br/>
- <code>u</code> Unindexed Search Stats<br/>
- <code>y</code> Connection Latency Stats<br/>
- <code>p</code> Open Connection ID Stats</dd></dl>
-<h2>USAGE</h2>
-<p> Examples:</p>
-<dl>
-<dd> logconv.pl <code>-s</code> 10 <code>-V</code> access</dd>
-<dd> logconv.pl <code>-d</code> &quot;cn=directory manager&quot; /export/server4/slapd-host/logs/access*</dd>
-<dd> logconv.pl <code>-s</code> 50 <code>-ibgju</code> access*</dd>
-<dd> logconv.pl <code>-S</code> &quot;[28/Mar/2002:13:14:22 <code>-0800]</code>&quot; <code>-E</code> &quot;[28/Mar/2002:13:50:05 <code>-0800]</code>&quot; <code>-e</code> access
-</dd></dl>
-<h2>AUTHOR</h2>
-<p> logconv.pl was written by the 389 Project.</p>
-<h2>REPORTING BUGS</h2>
-<p> Report bugs to <a rel="nofollow" href="http://bugzilla.redhat.com.">http://bugzilla.redhat.com.</a></p>
-<h2>COPYRIGHT</h2>
-<p> Copyright &#169; 2001 Sun Microsystems, Inc. Used by permission.<br/>
- Copyright &#169; 2008 Red Hat, Inc.<br/>
- This manual page was written by Michele Baldessari &lt;michele [at] pupazzo.org&gt;, for the Debian project (but may be used by others).<br/>
- This is free software. You may redistribute copies of it under the terms of the Directory Server license found in the LICENSE file of this software distribution. This license is essentially the GNU General Public License version 2 with an exception for plug-in distribution. </p>
+<p>logconv.py – Analyzes Directory Server access log files</p>
+ <h2>SYNOPSIS</h2>
+<pre><code>logconv.py [-h] [-v] [-V] [-s SIZE_LIMIT] [-d ROOT_DN] [-B BIND_DN] [-X EXCLUDE_IP] [-S START_TIME] [-E END_TIME] [-m SEC_STATS_FILENAME] [-M MIN_STATS_FILENAME] [ access log(s)]</code></pre><h2>DESCRIPTION</h2>
+<p>Analyzes Directory Server access log files for specific information defined on the command line.</p>
+ <h2>OPTIONS</h2>
+<dl> 
+<dt><b><b>-h, --help</b></b></dt> 
+<dd>help/usage.</dd> 
+<dt><b><b>-v, --version</b></b></dt> 
+<dd>Display log analyzer version.</dd> 
+<dt><b><b>-V, --verbose</b></b></dt> 
+<dd>Enable verbose mode for detailed statistic processing.</dd> 
+<dt><b><b>-s, --sizeLimit</b> SIZE_LIMIT</b></dt> 
+<dd>Number of results to return per category. <br/> DEFAULT: 20</dd> 
+<dt><b><b>-d, --rootDN</b> ROOT_DN</b></dt> 
+<dd>Directory Managers DN. <br/> DEFAULT: &quot;cn=Directory Manager&quot;</dd> 
+<dt><b><b>-B, --bind</b> BIND_DN</b></dt> 
+<dd>Generates an activity report based specified bind DN. <br/> Options: &lt;ALL | ANONYMOUS | &quot;Actual bind DN&quot;&gt;</dd> 
+<dt><b><b>-X, --excludeIP</b> EXCLUDE_IP</b></dt> 
+<dd>IP address to exclude from analysis, could be used to exclude load balancers. <br/> To specify multiple IP addresses you could use: -X 192.168.1.1 -X 10.1.2.1</dd> 
+<dt><b><b>-S, --startTime</b> START_TIME</b></dt> 
+<dd>Time to begin analysing logfile from. <br/> Copy and paste a timestamp from the access logs: <br/> &quot;[04/Jun/2024:10:31:20.014629085 +0200]&quot; <br/> or <br/> Use common log format: <br/> &quot;[04/Jun/2024:10:31:20 +0200]&quot;'</dd> 
+<dt><b><b>-E, --endTime</b> END_TIME</b></dt> 
+<dd>Time to stop analysing logfile. <br/> Copy and paste a timestamp from the access logs: <br/> &quot;[04/Jun/2024:11:30:05.435779416 +0200]&quot; <br/> or <br/> Use common log format: <br/> &quot;[04/Jun/2024:11:30:05 +0200]&quot;</dd> 
+<dt><b><b>-m, --reportFileSecs</b> SEC_STATS_FILENAME</b></dt> 
+<dd>Capture operation stats at second intervals and write to csv file.</dd> 
+<dt><b><b>-M, --reportFileMins</b> MIN_STATS_FILENAME</b></dt> 
+<dd>Capture operation stats at minute intervals and write to csv file.</dd> 
+<dt><b><b>-j, --recommends</b></b></dt> 
+<dd>Provide some preformance recommendations post analysis.  </dd>
+</dl> <h2>USAGE</h2>
+<p>Examples:</p>
+<dl> 
+ 
+<dd>Analyze logs in verbose mode <br/> logconv.py <b>-V</b> /var/log/dirsrv/slapd-host/access*</dd> 
+ 
+<dd>Limit results to 10 entries per category <br/> logconv.py --sizeLimit 10 /var/log/dirsrv/slapd-host/access*</dd> 
+ 
+<dd>Specify a custom root DN <br/> logconv.py <b>--rootDN</b> &quot;cn=custom manager&quot; /var/log/dirsrv/slapd-host/access*</dd> 
+ 
+<dd>Generate a report for anonymous binds <br/> logconv.py <b>-B</b> ANONYMOUS /var/log/dirsrv/slapd-host/access*</dd> 
+ 
+<dd>Exclude specific IP address(s) from log analysis <br/> logconv.py <b>-X</b> 192.168.1.1 <b>--exclude_ip</b> 11.22.33.44 /var/log/dirsrv/slapd-host/access*</dd> 
+ 
+<dd>Analyze logs within a specific time range <br/> logconv.py <b>-S</b> &quot;[04/Jun/2024:10:31:20.014629085 +0200]&quot; <b>--endTime</b> &quot;[04/Jun/2024:11:30:05 +0200]&quot; /var/log/dirsrv/slapd-host/access*</dd> 
+ 
+<dd>Generate performance stats at second intervals <br/> logconv.py <b>-m</b> log-second-stats.csv /var/log/dirsrv/slapd-host/access*</dd> 
+ 
+<dd>Generate performance stats at minute intervals <br/> logconv.py <b>-M</b> log-minute-stats.csv /var/log/dirsrv/slapd-host/access*</dd> 
+ 
+<dd>Display recommendations post log analysis <br/> logconv.py <b>-j</b> /var/log/dirsrv/slapd-host/access*  </dd>
+</dl> <h2>AUTHOR</h2>
+<p>logconv.py was written by the 389 Project.</p> <h2>REPORTING BUGS</h2>
+<p>Report bugs to https://github.com/389ds/389-ds-base/issues/new</p> <h2>COPYRIGHT</h2>
+<p>Copyright © 2001 Sun Microsystems, Inc. Used by permission. <br/> Copyright © 2025 Red Hat, Inc. <br/> This manual page was written by Michele Baldessari &lt;michele@pupazzo.org&gt;, for the Debian project (but may be used by others). <br/> This is free software. You may redistribute copies of it under the terms of the Directory Server license found in the LICENSE file of this software distribution. This license is essentially the GNU General Public License version 2 with an exception for plug-in distribution.</p>

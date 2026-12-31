@@ -5,507 +5,151 @@ name: "lttng"
 section: "1"
 letter: "l"
 url: "/docs/linux/man/1-lttng/"
-description: "lttng — LTTng 2.x tracer control command line tool"
+description: "lttng – Control LTTng tracing"
 ---
 
-<p> lttng &#8212; LTTng 2.x tracer control command line tool</p>
-<h2>SYNOPSIS</h2>
-<p> lttng [OPTIONS] &lt;COMMAND&gt;</p>
-<h2>DESCRIPTION</h2>
-<p> The LTTng project aims at providing highly efficient tracing tools for Linux. Its tracers help track down performance issues and debug problems involving multiple concurrent processes and threads. Tracing across multiple systems is also possible. </p>
-<p> The <code>lttng</code> command line tool from the lttng-tools package is used to control both kernel and user-space tracing. Every interaction with the tracer should be done by this tool or by the liblttng-ctl library provided by the lttng-tools package. </p>
-<p> LTTng uses a session daemon (<a href="/docs/linux/man/8-lttng-sessiond/">lttng-sessiond</a>(8)), acting as a tracing registry, which allows you to interact with multiple tracers (kernel and user-space) inside the same container, a tracing session. Traces can be gathered from the kernel and/or instrumented applications (<a href="/docs/linux/man/3-lttng-ust/">lttng-ust</a>(3)). Aggregating and reading those traces is done using the <a href="/docs/linux/man/1-babeltrace/">babeltrace</a>(1) text viewer. </p>
-<p> We introduce the notion of <code>tracing domains</code> which is essentially a type of tracer (kernel, user space or JUL for now). In the future, we could see more tracer like for instance an hypervisor. For some commands, you&#8217;ll need to specify on which domain the command operates (-u, -k or -j). For instance, the kernel domain must be specified when enabling a kernel event. </p>
-<p> In order to trace the kernel, the session daemon needs to be running as root. LTTng provides the use of a <code>tracing group</code> (default: tracing). Whomever is in that group can interact with the root session daemon and thus trace the kernel. Session daemons can co-exist, meaning that you can have a session daemon running as Alice that can be used to trace her applications along side with a root daemon or even a Bob daemon. We highly recommend starting the session daemon at boot time for stable and long term tracing. </p>
-<p> Each user-space application instrumented with <a href="/docs/linux/man/3-lttng-ust/">lttng-ust</a>(3) will automatically register with the root session daemon and its user session daemon. This allows each daemon to list the available traceable applications and tracepoints at any given moment (See the <code>list</code> command).</p>
-<h2>OPTIONS</h2>
-<p> This program follow the usual GNU command line syntax with long options starting with two dashes. Below is a summary of the available options. </p>
-<dl>
-<dt><code>-h, --help</code></dt>
-<dd> Show summary of possible options and commands.</dd>
-<dt><code>-v, --verbose</code></dt>
-<dd> Increase verbosity. Three levels of verbosity are available which are triggered by putting additional v to the option (-vv or -vvv)</dd>
-<dt><code>-q, --quiet</code></dt>
-<dd> Suppress all messages (even errors).</dd>
-<dt><code>-g, --group NAME</code></dt>
-<dd> Set unix tracing group name. (default: tracing)</dd>
-<dt><code>-n, --no-sessiond</code></dt>
-<dd> Don&#8217;t automatically spawn a session daemon.</dd>
-<dt><code>--sessiond-path PATH</code></dt>
-<dd> Set session daemon full binary path.</dd>
-<dt><code>--list-options</code></dt>
-<dd> Simple listing of lttng options.</dd>
-<dt><code>--list-commands</code></dt>
-<dd> Simple listing of lttng commands.</dd></dl>
-<h2>COMMANDS</h2>
-<p> <code>add-context</code> [OPTIONS]</p>
-<dl>
-<dd> Add context to event(s) and/or channel(s). </dd>
-<p> A context is basically extra information appended to a channel. For instance, you could ask the tracer to add the PID information for all events in a channel. You can also add performance monitoring unit counters (perf PMU) using the perf kernel API). </p>
-<p> For example, this command will add the context information &#8216;prio&#8217; and two perf counters (hardware branch misses and cache misses), to all events in the trace data output: </p>
-<pre>
-# lttng add-context -k -t prio -t perf:branch-misses \
-                -t perf:cache-misses
-</pre>
-<p> Please take a look at the help (-h/&#8211;help) for a detailed list of available contexts. </p>
-<p> If no channel is given (-c), the context is added to all channels that were already enabled. If the session has no channel, a default channel is created. Otherwise the context will be added only to the given channel (-c). </p>
-<p> If <code>-s, --session</code> is omitted, the session name is taken from the .lttngrc file. </p>
-<p> <code>OPTIONS:</code> </p>
-<dl>
-<dt><code>-h, --help</code></dt>
-<dd> Show summary of possible options and commands.</dd>
-<dt><code>-s, --session NAME</code></dt>
-<dd> Apply on session name.</dd>
-<dt><code>-c, --channel NAME</code></dt>
-<dd> Apply on channel name.</dd>
-<dt><code>-k, --kernel</code></dt>
-<dd> Apply for the kernel tracer</dd>
-<dt><code>-u, --userspace</code></dt>
-<dd> Apply for the user-space tracer</dd>
-<dt><code>-t, --type TYPE</code></dt>
-<dd> Context type. You can repeat this option on the command line. Please use &quot;lttng add-context -h&quot; to list all available types.</dd></dl>
-</dl>
-<p> <code>calibrate</code> [OPTIONS]</p>
-<dl>
-<dd> Quantify LTTng overhead </dd>
-<p> The LTTng calibrate command can be used to find out the combined average overhead of the LTTng tracer and the instrumentation mechanisms used. This overhead can be calibrated in terms of time or using any of the PMU performance counter available on the system. </p>
-<p> For now, the only calibration implemented is that of the kernel function instrumentation (kretprobes). </p>
-<p> * Calibrate kernel function instrumentation </p>
-<p> Let&#8217;s use an example to show this calibration. We use an i7 processor with 4 general-purpose PMU registers. This information is available by issuing dmesg, looking for &quot;generic registers&quot;. </p>
-<p> This sequence of commands will gather a trace executing a kretprobe hooked on an empty function, gathering PMU counters LLC (Last Level Cache) misses information (see lttng add-context --help to see the list of available PMU counters). </p>
-<pre><code>
-#lttng create calibrate - function
-#lttng enable - event calibrate-- kernel-- function lttng_calibrate_kretprobe
-#lttng add - context-- kernel - t perf : LLC - load - misses - t perf : LLC - store - misses - t perf : LLC - prefetch - misses
-#lttng start
-#for a in $(seq 1 10); do lttng calibrate-- kernel-- function;
-done
-#lttng destroy
-#babeltrace $(ls - 1drt ~ / lttng - traces / calibrate - function - * | tail - n 1)
-</code></pre>
-<p> The output from babeltrace can be saved to a text file and opened in a spreadsheet (e.g. oocalc) to focus on the per-PMU counter delta between consecutive &quot;calibrate_entry&quot; and &quot;calibrate_return&quot; events. Note that these counters are per-CPU, so scheduling events would need to be present to account for migration between CPU. Therefore, for calibration purposes, only events staying on the same CPU must be considered. </p>
-<p> The average result, for the i7, on 10 samples: </p>
-<pre>
-                          Average     Std.Dev.
-perf_LLC_load_misses:       5.0       0.577
-perf_LLC_store_misses:      1.6       0.516
-perf_LLC_prefetch_misses:   9.0      14.742
-</pre>
-<p> As we can notice, the load and store misses are relatively stable across runs (their standard deviation is relatively low) compared to the prefetch misses. We can conclude from this information that LLC load and store misses can be accounted for quite precisely, but prefetches within a function seems to behave too erratically (not much causality link between the code executed and the CPU prefetch activity) to be accounted for. </p>
-<p> <code>OPTIONS:</code> </p>
-<dl>
-<dt><code>-h, --help</code></dt>
-<dd> Show summary of possible options and commands.</dd>
-<dt><code>-k, --kernel</code></dt>
-<dd> Apply for the kernel tracer</dd>
-<dt><code>-u, --userspace</code></dt>
-<dd> Apply for the user-space tracer</dd>
-<dt><code>--function</code></dt>
-<dd> Dynamic function entry/return probe (default)</dd></dl>
-</dl>
-<p> <code>create</code> [NAME] [OPTIONS]</p>
-<dl>
-<dd> Create tracing session. </dd>
-<p> A tracing session contains channel(s) which contains event(s). It is domain agnostic, meaning that channels and events can be enabled for the user-space tracer and/or the kernel tracer. It acts like a container aggregating multiple tracing sources. </p>
-<p> On creation, a <code>.lttngrc</code> file is created in your $HOME directory containing the current session name. If NAME is omitted, a session name is automatically created having this form: &#8216;auto-yyyymmdd-hhmmss&#8217;. </p>
-<p> If no <code>-o, --output</code> is specified, the traces will be written in $HOME/lttng-traces. </p>
-<p> The $HOME environment variable can be overridden by defining the environment variable LTTNG_HOME. This is useful when the user running the commands has a non-writeable home directory. </p>
-<p> The session name MUST NOT contain the character &#8216;/&#8217;. </p>
-<p> <code>OPTIONS:</code> </p>
-<dl>
-<dt><code>-h, --help</code></dt>
-<dd> Show summary of possible options and commands.</dd>
-<dt><code>--list-options</code></dt>
-<dd> Simple listing of options</dd>
-<dt><code>-o, --output PATH</code></dt>
-<dd> Specify output path for traces</dd>
-<dt><code>--no-output</code></dt>
-<dd> Traces will not be output</dd>
-<dt><code>--snapshot</code></dt>
-<dd> Set the session in snapshot mode. Created in no-output mode and uses the URL, if one is specified, as the default snapshot output. Every channel will be set in overwrite mode and with mmap output (splice not supported).</dd>
-<dt><code>--live [USEC]</code></dt>
-<dd> Set the session exclusively in live mode. The paremeter is the delay in micro seconds before the data is flushed and streamed. The live mode allows you to stream the trace and view it while it&#8217;s being recorded by any tracer. For that, you need a lttng-relayd and this session requires a network URL (-U or -C/-D). If no USEC nor URL is provided, the default is to use a timer value set to 1000000 and the network URL set to <a href="net://127.0.0.1.">net://127.0.0.1.</a> </dd>
-<p> To read a live session, you can use <a href="/docs/linux/man/1-babeltrace/">babeltrace</a>(1) or the live streaming protocol in doc/live-reading-protocol.txt. Here is an example: </p>
-<pre>
-$ lttng-relayd -o /tmp/lttng
-$ lttng create --live 200000 -U <a href="net://localhost">net://localhost</a>
-$ lttng enable-event -a --userspace
-$ lttng start
-</pre>
-<p> After the start, you&#8217;ll be able to read the events while they are being recorded in /tmp/lttng. </p>
-<dt><code>-U, --set-url=URL</code></dt>
-<dd> Set URL for the consumer output destination. It is persistent for the session lifetime. Redo the command to change it. This will set both data and control URL for network.</dd>
-<dt><code>-C, --ctrl-url=URL</code></dt>
-<dd> Set control path URL. (Must use -D also)</dd>
-<dt><code>-D, --data-url=URL</code></dt>
-<dd> Set data path URL. (Must use -C also)</dd></dl>
-<p> Using these options, each API call can be controlled individually. For instance, -C does not enable the consumer automatically. You&#8217;ll need the -e option for that. </p>
-<p> <code>URL FORMAT:</code> </p>
-<p> <a href="proto://[HOST|IP][:PORT1[:PORT2]][/TRACE_PATH]">proto://[HOST|IP][:PORT1[:PORT2]][/TRACE_PATH]</a> </p>
-<p> Supported protocols are (proto):</p>
-<dl>
-<dt><code>file://&#8230;</code></dt>
-<dd> Local filesystem full path. </dd>
-<dt><code><a href="net://...">net://&#8230;</a></code></dt>
-<dd> This will use the default network transport layer which is TCP for both control (PORT1) and data port (PORT2). The default ports are respectively 5342 and 5343. Note that net[6]:// is not yet supported. </dd>
-<dt><code>tcp[6]://&#8230;</code></dt>
-<dd> Can only be used with -C and -D together </dd>
-<p> NOTE: IPv6 address MUST be enclosed in brackets &#8216;[]&#8217; (rfc2732) </p>
-<p> <code>EXAMPLES:</code> </p>
-<pre>
-# lttng create -U <a href="net://192.168.1.42">net://192.168.1.42</a>
-</pre>
-<p> Uses TCP and default ports for the given destination. </p>
-<pre>
-# lttng create -U net6://[fe80::f66d:4ff:fe53:d220]
-</pre>
-<p> Uses TCP, default ports and IPv6. </p>
-<pre>
-# lttng create s1 -U <a href="net://myhost.com:3229">net://myhost.com:3229</a>
-</pre>
-<p> Create session s1 and set its consumer to myhost.com on port 3229 for control.</dl>
-</dl>
-<p> <code>destroy</code> [NAME] [OPTIONS]</p>
-<dl>
-<dd> Teardown tracing session </dd>
-<p> Free memory on the session daemon and tracer side. It&#8217;s gone! </p>
-<p> If NAME is omitted, the session name is taken from the .lttngrc file. </p>
-<p> <code>OPTIONS:</code> </p>
-<dl>
-<dt><code>-h, --help</code></dt>
-<dd> Show summary of possible options and commands.</dd>
-<dt><code>-a, --all</code></dt>
-<dd> Destroy all sessions</dd>
-<dt><code>--list-options</code></dt>
-<dd> Simple listing of options</dd></dl>
-</dl>
-<p> <code>enable-channel</code> NAME[,NAME2,&#8230;] (-k | -u) [OPTIONS]</p>
-<dl>
-<dd> Enable tracing channel </dd>
-<p> To enable an event, you must enable both the event and the channel that contains it. </p>
-<p> If <code>-s, --session</code> is omitted, the session name is taken from the .lttngrc file. </p>
-<p> Exactly one of -k or -u must be specified. </p>
-<p> It is important to note that if a certain type of buffers is used, the session will be set with that type and all other subsequent channel needs to have the same type. </p>
-<p> Note that once the session has been started and enabled on the tracer side, it&#8217;s not possible anymore to enable a new channel for that session. </p>
-<p> <code>OPTIONS:</code> </p>
-<dl>
-<dt><code>-h, --help</code></dt>
-<dd> Show this help</dd>
-<dt><code>--list-options</code></dt>
-<dd> Simple listing of options</dd>
-<dt><code>-s, --session NAME</code></dt>
-<dd> Apply on session name</dd>
-<dt><code>-k, --kernel</code></dt>
-<dd> Apply to the kernel tracer</dd>
-<dt><code>-u, --userspace</code></dt>
-<dd> Apply to the user-space tracer</dd>
-<dt><code>--discard</code></dt>
-<dd> Discard event when subbuffers are full (default)</dd>
-<dt><code>--overwrite</code></dt>
-<dd> Flight recorder mode : overwrites events when subbuffers are full</dd>
-<dt><code>--subbuf-size SIZE</code></dt>
-<dd> Subbuffer size in bytes {+k,+M,+G}. (default UST uid: 131072, UST pid: 4096, kernel: 262144, metadata: 4096) Rounded up to the next power of 2. </dd>
-<p> The minimum subbuffer size, for each tracer, is the max value between the default above and the system page size. You can issue this command to get the current page size on your system: <code>$ getconf PAGE_SIZE</code></p>
-<dt><code>--num-subbuf NUM</code></dt>
-<dd> Number of subbuffers. (default UST uid: 4, UST pid: 4, kernel: 4, metadata: 2) Rounded up to the next power of 2.</dd>
-<dt><code>--switch-timer USEC</code></dt>
-<dd> Switch subbuffer timer interval in µsec. (default UST uid: 0, UST pid: 0, kernel: 0, metadata: 0)</dd>
-<dt><code>--read-timer USEC</code></dt>
-<dd> Read timer interval in µsec. (default UST uid: 0, UST pid: 0, kernel: 200000, metadata: 0)</dd>
-<dt><code>--output TYPE</code></dt>
-<dd> Channel output type. Possible values: mmap, splice (default UST uid: mmap, UST pid: mmap, kernel: splice, metadata: mmap)</dd>
-<dt><code>--buffers-uid</code></dt>
-<dd> Use per UID buffer (-u only). Buffers are shared between applications that have the same UID.</dd>
-<dt><code>--buffers-pid</code></dt>
-<dd> Use per PID buffer (-u only). Each application has its own buffers.</dd>
-<dt><code>--buffers-global</code></dt>
-<dd> Use shared buffer for the whole system (-k only)</dd>
-<dt><code>-C, --tracefile-size SIZE</code></dt>
-<dd> Maximum size of each tracefile within a stream (in bytes). 0 means unlimited. (default: 0)</dd>
-<dt><code>-W, --tracefile-count COUNT</code></dt>
-<dd> Used in conjunction with -C option, this will limit the number of files created to the specified count. 0 means unlimited. (default: 0) </dd>
-<p> <code>EXAMPLES:</code> </p>
-<pre>
-$ lttng enable-channel -k -C 4096 -W 32 chan1
-</pre>
-<p> For each stream, the maximum size of each trace file will be 4096 bytes and there will be a maximum of 32 different files. The file count is appended after the stream number as seen in the following example. The last trace file is smaller than 4096 since it was not completely filled. </p>
-<p>~ / lttng &#8211; traces / [&#8230;] / chan1_0_0(4096) ~ / lttng &#8211; traces / [&#8230;] / chan1_0_1(4096) ~ / lttng &#8211; traces / [&#8230;] / chan1_0_2(3245) ~ / lttng &#8211; traces / [&#8230;] / chan1_1_0(4096)&#8230;</p>
-<pre>
-$ lttng enable-channel -k -C 4096
-</pre>
-<p> This will create trace files of 4096 bytes and will create new ones as long as there is data available.</dl>
-</dl>
-<p> <code>enable-event</code> NAME[,NAME2,&#8230;] [-k|-u] [OPTIONS]</p>
-<dl>
-<dd> Enable tracing event </dd>
-<p> A tracing event is always assigned to a channel. If <code>-c, --channel</code> is omitted, a default channel named &#8216;<code>channel0</code>&#8216; is created and the event is added to it. If <code>-c, --channel</code> is omitted, but a non-default channel already exists within the session, an error is returned. For the user-space tracer, using <code>-a, --all</code> is the same as using the wildcard &quot;*&quot;. </p>
-<p> If <code>-s, --session</code> is omitted, the session name is taken from the .lttngrc file. </p>
-<p> <code>OPTIONS:</code> </p>
-<dl>
-<dt><code>-h, --help</code></dt>
-<dd> Show summary of possible options and commands.</dd>
-<dt><code>--list-options</code></dt>
-<dd> Simple listing of options</dd>
-<dt><code>-s, --session NAME</code></dt>
-<dd> Apply on session name</dd>
-<dt><code>-c, --channel NAME</code></dt>
-<dd> Apply on channel name</dd>
-<dt><code>-a, --all</code></dt>
-<dd> Enable all tracepoints and syscalls. This actually enables a single wildcard event &quot;*&quot;.</dd>
-<dt><code>-k, --kernel</code></dt>
-<dd> Apply for the kernel tracer</dd>
-<dt><code>-u, --userspace</code></dt>
-<dd> Apply for the user-space tracer</dd>
-<dt><code>-j, --jul</code></dt>
-<dd> Apply for Java application using Java Util Logging interface (JUL)</dd>
-<dt><code>--tracepoint</code></dt>
-<dd> Tracepoint event (default). Userspace tracer supports wildcards at the end of string. Don&#8217;t forget to quote to deal with bash expansion. e.g.: </dd>
-<pre>
-        &quot;*&quot;
-        &quot;app_component:na*&quot;
-</pre>
-<dt><code>--loglevel NAME</code></dt>
-<dd> Tracepoint loglevel range from 0 to loglevel. Listed in the help (-h). For the JUL domain, the loglevel ranges are detailed with the --help option thus starting from SEVERE to FINEST.</dd>
-<dt><code>--loglevel-only NAME</code></dt>
-<dd> Tracepoint loglevel (only this loglevel). The loglevel or loglevel-only options should be combined with a tracepoint name or tracepoint wildcard.</dd>
-<dt><code>--probe (addr | symbol | symbol+offset)</code></dt>
-<dd> Dynamic probe. Addr and offset can be octal (0NNN&#8230;), decimal (NNN&#8230;) or hexadecimal (0xNNN&#8230;)</dd>
-<dt><code>--function (addr | symbol | symbol+offset)</code></dt>
-<dd> Dynamic function entry/return probe. Addr and offset can be octal (0NNN&#8230;), decimal (NNN&#8230;) or hexadecimal (0xNNN&#8230;)</dd>
-<dt><code>--syscall</code></dt>
-<dd> System call event. Enabling syscalls tracing (kernel tracer), you will not be able to disable them with disable-event. This is a known limitation. You can disable the entire channel to do the trick.</dd>
-<dt><code>--filter &#8216;expression&#8217;</code></dt>
-<dd> Set a filter on a newly enabled event. Filter expression on event fields and context. The event will be recorded if the filter&#8217;s expression evaluates to TRUE. Only specify on first activation of a given event within a session. Specifying a filter is only allowed when enabling events within a session before tracing is started. If the filter fails to link with the event within the traced domain, the event will be discarded. Filtering is currently only implemented for the user-space tracer. </dd>
-<p> Expression examples: </p>
-<p>&#8216;intfield &gt; 500 &amp;&amp; intfield &lt; 503&#8217; &#8216;(strfield == &#8220;test&#8221; || intfield != 10) &amp;&amp; intfield &gt; 33&#8217; &#8216;doublefield &gt; 1.1 &amp;&amp; intfield &lt; 5.3&#8217;</p>
-<p> Wildcards are allowed at the end of strings:<br/>
-&nbsp;&nbsp;&#8216;seqfield1&nbsp;==&nbsp;&quot;te*&quot;&#8217; In string literals, the escape character is a &#8216;\&#8217;. Use &#8216;\*&#8217; for the &#8216;*&#8217; character, and &#8216;\&#8217; for the &#8216;\&#8217; character sequence. Wildcard matches any sequence of characters, including an empty sub-string (matches 0 or more characters). </p>
-<p> Context information can be used for filtering. The examples below shows usage of context filtering on the process name (using a wildcard), process ID range, and unique thread ID. The process and thread IDs of running applications can be found under columns &quot;PID&quot; and &quot;LWP&quot; of the &quot;ps -eLf&quot; command. </p>
-<pre><code>
-'$ctx.procname == "demo*"' '$ctx.vpid &gt;= 4433 &amp;&amp; $ctx.vpid &lt; 4455' '$ctx.vtid == 1234'
-</code></pre>
-<dt><code>-x, --exclude LIST</code></dt>
-<dd> Add exclusions to UST tracepoints: Events that match any of the items in the comma-separated LIST are not enabled, even if they match a wildcard definition of the event. </dd>
-<p> This option is also applicable with the <code>-a, --all</code> option, in which case all UST tracepoints are enabled except the ones whose names match any of the items in LIST.</dl>
-</dl>
-<p> <code>disable-channel</code> NAME[,NAME2,&#8230;] (-k | -u) [OPTIONS]</p>
-<dl>
-<dd> Disable tracing channel </dd>
-<p> Disabling a channel disables the tracing of all of the channel&#8217;s events. A channel can be reenabled by calling <code>lttng enable-channel NAME</code> again. </p>
-<p> If <code>-s, --session</code> is omitted, the session name is taken from the .lttngrc file. </p>
-<p> <code>OPTIONS:</code> </p>
-<dl>
-<dt><code>-h, --help</code></dt>
-<dd> Show summary of possible options and commands.</dd>
-<dt><code>--list-options</code></dt>
-<dd> Simple listing of options</dd>
-<dt><code>-s, --session NAME</code></dt>
-<dd> Apply on session name</dd>
-<dt><code>-k, --kernel</code></dt>
-<dd> Apply for the kernel tracer</dd>
-<dt><code>-u, --userspace</code></dt>
-<dd> Apply for the user-space tracer</dd></dl>
-</dl>
-<p> <code>disable-event</code> NAME[,NAME2,&#8230;] (-k | -u) [OPTIONS]</p>
-<dl>
-<dd> Disable tracing event </dd>
-<p> The event, once disabled, can be re-enabled by calling <code>lttng enable-event NAME</code> again. </p>
-<p> If <code>-s, --session</code> is omitted, the session name is taken from the .lttngrc file. </p>
-<p> If <code>-c, --channel</code> is omitted, the default channel name is used. If <code>-c, --channel</code> is omitted, but a non-default channel already exists within the session, an error is returned. </p>
-<p> <code>OPTIONS:</code> </p>
-<dl>
-<dt><code>-h, --help</code></dt>
-<dd> Show summary of possible options and commands.</dd>
-<dt><code>--list-options</code></dt>
-<dd> Simple listing of options</dd>
-<dt><code>-s, --session NAME</code></dt>
-<dd> Apply on session name</dd>
-<dt><code>-c, --channel NAME</code></dt>
-<dd> Apply on channel name</dd>
-<dt><code>-a, --all-events</code></dt>
-<dd> Disable all events. This does NOT disable &quot;*&quot; but rather every known events of the session.</dd>
-<dt><code>-k, --kernel</code></dt>
-<dd> Apply for the kernel tracer</dd>
-<dt><code>-u, --userspace</code></dt>
-<dd> Apply for the user-space tracer</dd>
-<dt><code>-j, --jul</code></dt>
-<dd> Apply for Java application using Java Util Logging interface (JUL)</dd></dl>
-</dl>
-<p> <code>list</code> [OPTIONS] [SESSION [SESSION OPTIONS]]</p>
-<dl>
-<dd> List tracing session information. </dd>
-<p> With no arguments, it will list available tracing session(s). </p>
-<p> With the session name, it will display the details of the session including the trace file path, the associated channels and their state (activated and deactivated), the activated events and more. </p>
-<p> With -k alone, it will list all available kernel events (except the system calls events). With -j alone, the available JUL event from registered application will be list. The event corresponds to the Logger name in the Java JUL application. With -u alone, it will list all available user-space events from registered applications. Here is an example of &#8216;lttng list -u&#8217;: </p>
-<pre>
-PID: 7448 - Name: /tmp/lttng-ust/tests/hello/.libs/lt-hello
-      ust_tests_hello:tptest_sighandler (type: tracepoint)
-      ust_tests_hello:tptest (type: tracepoint)
-</pre>
-<p> You can now enable any event listed by using the name : <code>ust_tests_hello:tptest</code>. </p>
-<p> <code>OPTIONS:</code> </p>
-<dl>
-<dt><code>-h, --help</code></dt>
-<dd> Show summary of possible options and commands.</dd>
-<dt><code>--list-options</code></dt>
-<dd> Simple listing of options</dd>
-<dt><code>-k, --kernel</code></dt>
-<dd> Select kernel domain</dd>
-<dt><code>-u, --userspace</code></dt>
-<dd> Select user-space domain.</dd>
-<dt><code>-j, --jul</code></dt>
-<dd> Apply for Java application using JUL</dd>
-<dt><code>-f, --fields</code></dt>
-<dd> List event fields </dd>
-</dl>
-<p> <code>SESSION OPTIONS:</code> </p>
-<dl>
-<dt><code>-c, --channel NAME</code></dt>
-<dd> List details of a channel</dd>
-<dt><code>-d, --domain</code></dt>
-<dd> List available domain(s)</dd></dl>
-</dl>
-<p> <code>set-session</code> NAME [OPTIONS]</p>
-<dl>
-<dd> Set current session name </dd>
-<p> Will change the session name in the .lttngrc file. </p>
-<p> <code>OPTIONS:</code> </p>
-<dl>
-<dt><code>-h, --help</code></dt>
-<dd> Show summary of possible options and commands.</dd>
-<dt><code>--list-options</code></dt>
-<dd> Simple listing of options</dd></dl>
-</dl>
-<p> <code>snapshot</code> [OPTIONS] ACTION</p>
-<dl>
-<dd> Snapshot command for LTTng session. </dd>
-<p> <code>OPTIONS:</code> </p>
-<dl>
-<dt><code>-h, --help</code></dt>
-<dd> Show summary of possible options and commands.</dd>
-<dt><code>--list-options</code></dt>
-<dd> Simple listing of options </dd>
-</dl>
-<p> <code>ACTION:</code> </p>
-<dl>
-<dt><code>add-output</code> [-m &lt;SIZE&gt;] [-s &lt;NAME&gt;] [-n &lt;NAME&gt;] &lt;URL&gt; | -C &lt;URL&gt; -D &lt;URL&gt;</dt>
-<dd>
-<p> Setup and add an snapshot output for a session. Output are the destination where the snapshot will be sent. Only one output is permitted. To change it, you&#8217;ll need to delete it and add back the new one. </p>
-</dd><dt><code>del-output</code> ID | NAME [-s &lt;NAME&gt;]</dt>
-<dd>
-<p> Delete an output for a session using the ID. You can either specify the output&#8217;s ID that can be found with list-output or the name. </p>
-</dd><dt><code>list-output</code> [-s &lt;NAME&gt;]</dt>
-<dd>
-<p> List the output of a session. Attributes of the output are printed. </p>
-</dd><dt><code>record</code> [-m &lt;SIZE&gt;] [-s &lt;NAME&gt;] [-n &lt;NAME&gt;] [&lt;URL&gt; | -C &lt;URL&gt; -D &lt;URL&gt;]</dt>
-<dd>
-<p> Snapshot a session&#8217;s buffer(s) for all domains. If an URL is specified, it is used instead of a previously added output. Specifying only a name or/and a max size will override the current output values. For instance, you can record a snapshot with a custom maximum size or with a different name. </p>
-<pre>
-$ lttng snapshot add-output -n mysnapshot file:///data/snapshot
-[...]
-$ lttng snapshot record -n new_name_snapshot
-</pre>
-<p> The above will create a snapshot in /data/snapshot/new_name_snapshot* directory rather then in mysnapshot*/ </p>
-</dd></dl>
-<p> <code>DETAILED ACTION OPTIONS</code> </p>
-<dl>
-<dt><code>-s, --session NAME</code></dt>
-<dd> Apply to session name.</dd>
-<dt><code>-n, --name NAME</code></dt>
-<dd> Name of the snapshot&#8217;s output.</dd>
-<dt><code>-m, --max-size SIZE</code></dt>
-<dd> Maximum size in bytes of the snapshot. The maxium size does not include the metadata file. Human readable format is accepted: {+k,+M,+G}. For instance, --max-size 5M</dd>
-<dt><code>-C, --ctrl-url URL</code></dt>
-<dd> Set control path URL. (Must use -D also)</dd>
-<dt><code>-D, --data-url URL</code></dt>
-<dd> Set data path URL. (Must use -C also)</dd></dl>
-</dl>
-<p> <code>start</code> [NAME] [OPTIONS]</p>
-<dl>
-<dd> Start tracing </dd>
-<p> It will start tracing for all tracers for a specific tracing session. If NAME is omitted, the session name is taken from the .lttngrc file. </p>
-<p> <code>OPTIONS:</code> </p>
-<dl>
-<dt><code>-h, --help</code></dt>
-<dd> Show summary of possible options and commands.</dd>
-<dt><code>--list-options</code></dt>
-<dd> Simple listing of options</dd></dl>
-</dl>
-<p> <code>stop</code> [NAME] [OPTIONS]</p>
-<dl>
-<dd> Stop tracing </dd>
-<p> It will stop tracing for all tracers for a specific tracing session. Before returning, the command checks for data availability meaning that it will wait until the trace is readable for the session. Use --no-wait to avoid this behavior. </p>
-<p> If NAME is omitted, the session name is taken from the .lttngrc file. </p>
-<p> <code>OPTIONS:</code> </p>
-<dl>
-<dt><code>-h, --help</code></dt>
-<dd> Show summary of possible options and commands.</dd>
-<dt><code>--list-options</code></dt>
-<dd> Simple listing of options</dd>
-<dt><code>--no-wait</code></dt>
-<dd> Don&#8217;t wait for data availability.</dd></dl>
-</dl>
-<p> <code>version</code></p>
-<dl>
-<dd> Show version information </dd>
-<p> <code>OPTIONS:</code> </p>
-<dl>
-<dt><code>-h, --help</code></dt>
-<dd> Show summary of possible options and commands.</dd>
-<dt><code>--list-options</code></dt>
-<dd> Simple listing of options</dd></dl>
-</dl>
-<p> <code>view</code> [SESSION_NAME] [OPTIONS]</p>
-<dl>
-<dd> View traces of a tracing session. By default, the babeltrace viewer will be used for text viewing. If SESSION_NAME is omitted, the session name is taken from the .lttngrc file. </dd>
-<p> <code>OPTIONS:</code> </p>
-<dl>
-<dt><code>-h, --help</code></dt>
-<dd> Show this help</dd>
-<dt><code>--list-options</code></dt>
-<dd> Simple listing of options</dd>
-<dt><code>-t, --trace-path PATH</code></dt>
-<dd> Trace directory path for the viewer</dd>
-<dt><code>-e, --viewer CMD</code></dt>
-<dd> Specify viewer and/or options to use This will completely override the default viewers so please make sure to specify the full command. The trace directory path of the session will be appended at the end to the arguments</dd></dl>
-</dl>
-<h2>JUL DOMAIN</h2>
-<p> This section explains the JUL domain (-j, --jul) where JUL stands for Java Util Logging. You can use that feature by using the <code>liblttng-ust-jul.so</code> from the <a href="/docs/linux/man/3-lttng-ust/">lttng-ust</a>(3) project. </p>
-<p> The LTTng Java Agent uses JNI to link the UST tracer to the Java application that uses the agent. Thus, it behaves similarly to the UST domain (-u). When enabling events with the JUL domain, you enable a Logger name that will then be mapped to a default UST tracepoint called <code>lttng_jul:jul_event</code> in the <code>lttng_jul_channel</code>. Using the lttng-ctl API, any JUL events must use the tracepoint event type (same as --tracepoint). </p>
-<p> Because of the default immutable channel (<code>lttng_jul_channel</code>), the <code>enable-channel</code> command CAN NOT be used with the JUL domain thus not having any -j option. </p>
-<p> For JUL event, loglevels are supported with the JUL ABI values. Use <code>lttng enable-event -h</code> to list them. Wildcards are NOT supported except the &quot;*&quot; meaning all events (same as -a). </p>
-<p> Exactly like the UST domain, if the Java application has the same UID as you, you can trace it. Same goes for the tracing group accessing root applications. </p>
-<p> Finally, you can list every Logger name that are available from JUL registered applications to the session daemon by using <code>lttng list -j</code>. </p>
-<p> Here is an example on how to use this domain. </p>
-<pre>
-$ lttng list -j
-[...]
-$ lttng create aSession
-$ lttng enable-event -s aSession -j MyCustomLoggerName
-$ lttng start
-</pre>
-<p> More information can be found in the lttng-ust documentation, see java-util-logging.txt </p>
-<h2>EXIT VALUES</h2>
-<p> On success 0 is returned and a positive value on error. Value of 1 means a command error, 2 an undefined command, 3 a fatal error and 4 a command warning meaning that something went wrong during the command. </p>
-<p> Any other value above 10, please refer to <code>&lt;lttng/lttng-error.h&gt;</code> for a detailed list or use lttng_strerror() to get a human readable string of the error code. </p>
-<h2>ENVIRONMENT VARIABLES</h2>
-<p> Note that all command line options override environment variables. </p>
-<dl>
-<dt>LTTNG_SESSIOND_PATH</dt>
-<dd> Allows one to specify the full session daemon binary path to lttng command line tool. You can also use --sessiond-path option having the same effect.</dd></dl>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-babeltrace/">babeltrace</a>(1),</code> <code><a href="/docs/linux/man/3-lttng-ust/">lttng-ust</a>(3),</code> <code><a href="/docs/linux/man/8-lttng-sessiond/">lttng-sessiond</a>(8),</code> <code><a href="/docs/linux/man/8-lttng-relayd/">lttng-relayd</a>(8),</code> </p>
-<h2>BUGS</h2>
-<p> If you encounter any issues or usability problem, please report it on our mailing list &lt;lttng-dev [at] lists.lttng.org&gt; to help improve this project or at <a rel="nofollow" href="https://bugs.lttng.org">https://bugs.lttng.org</a> which is a bugtracker. </p>
-<h2>CREDITS</h2>
-<p> lttng is distributed under the GNU General Public License version 2. See the file COPYING for details. </p>
-<p> A Web site is available at <a rel="nofollow" href="http://lttng.org">http://lttng.org</a> for more information on the LTTng project. </p>
-<p> You can also find our git tree at <a rel="nofollow" href="http://git.lttng.org.">http://git.lttng.org.</a> </p>
-<p> Mailing lists for support and development: &lt;lttng-dev [at] lists.lttng.org&gt;. </p>
-<p> You can find us on IRC server irc.oftc.net (OFTC) in #lttng. </p>
-<h2>THANKS</h2>
-<p> Thanks to Yannick Brosseau without whom this project would never have been so lean and mean! Also thanks to the Ericsson teams working on tracing which helped us greatly with detailed bug reports and unusual test cases. </p>
-<p> Thanks to our beloved packager Alexandre Montplaisir-Goncalves (Ubuntu and PPA maintainer) and Jon Bernard for our Debian packages. </p>
-<p> Special thanks to Michel Dagenais and the DORSAL laboratory at Polytechnique de Montreal for the LTTng journey. </p>
-<h2>AUTHORS</h2>
-<p> lttng-tools was originally written by Mathieu Desnoyers, Julien Desfossez and David Goulet. More people have since contributed to it. It is currently maintained by David Goulet &lt;dgoulet [at] efficios.com&gt;. </p>
+<p>lttng – Control LTTng tracing</p> <h2>SYNOPSIS</h2>
+<pre><code>lttng [--group=GROUP] [--mi=xml] [--no-sessiond | --sessiond-path=PATH]
+      [--relayd-path=PATH] [--quiet | -verbose...]
+      COMMAND [COMMAND OPTIONS]</code></pre><h2>DESCRIPTION</h2>
+<p>The <i>Linux Trace Toolkit: next generation</i> &lt;https://lttng.org/&gt; is an open-source software package used for correlated tracing of the Linux kernel, user applications, and user libraries.</p>
+<p>LTTng consists of Linux kernel modules (for Linux kernel tracing) and dynamically loaded libraries (for user application and library tracing).</p>
+<p>The <b>lttng</b> command-line tool, as well as any user application linked with the LTTng control library (<b>liblttng-ctl</b>), sends commands to a listening LTTng session daemon (<b><a href="/docs/linux/man/8-lttng-sessiond/">lttng-sessiond</a></b>(8)). A session daemon:</p>
+
+<p>•Manages recording sessions (see <b>lttng-concepts</b>(7) to learn more about recording sessions).</p>
+
+<p>•Controls the various components (like tracers and consumer daemons) of LTTng.</p>
+
+<p>•Sends asynchronous notifications to user applications.</p>
+<p>By default, the <b>lttng-create</b>(1) command automatically spawns:</p>
+
+<p>•A session daemon for your Unix user if none is currently running.</p><p>Override the path of the session daemon binary to spawn with the <b>--sessiond-path</b> option.</p>
+<p>Avoid automatically spawning a session daemon with the <b>--no-sessiond</b> option.</p> 
+<p>•A relay daemon (see <b><a href="/docs/linux/man/8-lttng-relayd/">lttng-relayd</a></b>(8)) if all the following statements are true:</p>
+<p>•You specify the <b>--live</b> option.</p>
+
+<p>•You don’t specify any of the <b>--set-url</b>, <b>--ctrl-url</b>, or <b>--data-url</b> options.</p>
+
+<p>•No relay daemon is currently listening for TCP connections on <b>127.0.0.1:5344</b> (default LTTng live reader connection address and port).</p>
+<p>Override the path of the relay daemon binary to spawn with the <b>--relayd-path</b> option.</p> <p><b>Note</b> <br/>
+</p> <p>The LTTng project recommends that you start the session daemon at boot time for stable and long-term tracing.</p>
+ <p>See <b>lttng-concepts</b>(7) to learn more about the foundational concepts of LTTng.</p>
+<p>The <b>lttng</b> tool offers a subcommand-based command-line interface. The “COMMANDS” section below lists the available commands.</p> <h3>Session daemon connection</h3>
+<p>For most of its commands, the <b>lttng</b> tool needs to connect to a listening LTTng session daemon (<b><a href="/docs/linux/man/8-lttng-sessiond/">lttng-sessiond</a></b>(8)) to control LTTng tracing.</p>
+<p>Each Unix user may have its own independent running session daemon. However, the <b>lttng</b> tool must connect to the session daemon of the <b>root</b> user (the root session daemon) to control Linux kernel tracing.</p>
+<p>How the <b>lttng</b> tool chooses which session daemon to connect to is as follows:</p>
+<p>If your Unix user is <b>root</b></p>
+<p>Connect to the root session daemon.</p>
+<p>If your Unix user is not <b>root</b></p> <p>If your Unix user is part of the Unix tracing group</p>
+<p>Try to connect to the root session daemon.</p><p>If the root session daemon isn’t running, connect to the session daemon of your Unix user.</p> <p>If your Unix user is not part of the tracing group</p>
+<p>Connect to the session daemon of your Unix user.</p> <p>The name of the Unix tracing group is one of:</p>
+<p>With the <b>--group</b>=<i>GROUP</i> option of the root session daemon (<b><a href="/docs/linux/man/8-lttng-sessiond/">lttng-sessiond</a></b>(8))</p>
+<p><i>GROUP</i></p><p>In that case, you must use the <b>--group</b>=<i>GROUP</i> option, with the same <i>GROUP</i> argument, of the <b>lttng</b> tool.</p> <p>Without the <b>--group</b> option of the root session daemon</p>
+<p><b>tracing</b></p>
+<p>LTTng-instrumented user applications automatically register to both the root and user session daemons. This makes it possible for both session daemons to list the available instrumented applications and their instrumentation points (see <b>lttng-list</b>(1)).</p> <h2>OPTIONS</h2>
+<p><b>-g</b> <i>GROUP</i>, <b>--group</b>=<i>GROUP</i></p>
+<p>Set the name of the Unix tracing group to <i>GROUP</i> instead of <b>tracing</b>.</p><p>You must use this option to be able to connect to a root session daemon (<b><a href="/docs/linux/man/8-lttng-sessiond/">lttng-sessiond</a></b>(8)) which was started with its own <b>--group</b>=<i>GROUP</i> option.</p> <p><b>-m</b> <b>xml</b>, <b>--mi</b>=<b>xml</b></p>
+<p>Print the command result using a stable XML machine interface (MI) output instead of the default, unstable human-readable output.</p><p>With this mode, <b>lttng</b> prints the resulting XML document to the standard output, while it prints any error/warning to the standard error with an unstable, human-readable format.</p>
+<p>If any error occurs during the execution of <b>lttng</b>, the command exits with a status different than 0, and <b>lttng</b> does NOT guarantee the syntax and data validity of its MI output.</p>
+<p>An XML schema definition (XSD) file used for validation of the MI output is available: see the <b>src/common/mi_lttng.xsd</b> file in the LTTng-tools source tree.</p> <p><b>-n</b>, <b>--no-sessiond</b></p>
+<p>Do not automatically spawn a session daemon for your Unix user when running the <b>lttng-create</b>(1) command.</p><p>You may NOT use this option with the <b>--sessiond-path</b> option.</p> <p><b>-q</b>, <b>--quiet</b></p>
+<p>Suppress all messages, including warnings and errors.</p><p>You may NOT use this option with the <b>--verbose</b> option.</p> <p><b>--sessiond-path</b>=<i>PATH</i></p>
+<p>Set the absolute path of the session daemon binary to spawn from the <b>lttng-create</b>(1) command to <i>PATH</i>.</p><p>You may NOT use this option with the <b>--no-sessiond</b> option.</p> <p><b>--relayd-path</b>=<i>PATH</i></p>
+<p>Set the absolute path of the relay daemon binary to spawn from the <b>lttng-create</b>(1) command to <i>PATH</i>.</p>
+<p><b>-v</b>, <b>--verbose</b></p>
+<p>Increase verbosity.</p><p>Specify this option up to three times to get more levels of verbosity.</p>
+<p>You may NOT use this option with the <b>--quiet</b> option.</p> <h3>Program information</h3>
+<p><b>-h</b>, <b>--help</b></p>
+<p>Show help.</p><p>This option attempts to launch <b>/usr/bin/man</b> to view this manual page. Override the manual pager path with the <b>LTTNG_MAN_BIN_PATH</b> environment variable.</p> <p><b>--list-options</b></p>
+<p>List available command options and quit.</p>
+<p><b>--list-commands</b></p>
+<p>List available commands and quit.</p>
+<p><b>-V</b>, <b>--version</b></p>
+<p>Show version and quit.</p> <h2>COMMANDS</h2>
+<p>The following commands also have their own <b>--help</b> option.</p> <h3>Recording session</h3>
+<table border="1" style="border-style: solid;"> <tr> <td style="vertical-align: top;"><b>Command</b></td> <td style="vertical-align: top;"><b>Description</b></td> </tr> <tr> <td style="vertical-align: top;"><b>lttng-create</b>(1)</td> <td style="vertical-align: top;">Create a recording session.</td> </tr> <tr> <td style="vertical-align: top;"><b>lttng-destroy</b>(1)</td> <td style="vertical-align: top;">Destroy recording sessions.</td> </tr> <tr> <td style="vertical-align: top;"><b>lttng-disable-rotation</b>(1)</td> <td style="vertical-align: top;">Unset a recording session rotation schedule.</td> </tr> <tr> <td style="vertical-align: top;"><b>lttng-enable-rotation</b>(1)</td> <td style="vertical-align: top;">Set a recording session rotation schedule.</td> </tr> <tr> <td style="vertical-align: top;"><b>lttng-load</b>(1)</td> <td style="vertical-align: top;">Load recording session configurations.</td> </tr> <tr> <td style="vertical-align: top;"><b>lttng-regenerate</b>(1)</td> <td style="vertical-align: top;">Regenerate specific recording session data.</td> </tr> <tr> <td style="vertical-align: top;"><b>lttng-rotate</b>(1)</td> <td style="vertical-align: top;">Archive the current trace chunk of a recording session.</td> </tr> <tr> <td style="vertical-align: top;"><b>lttng-save</b>(1)</td> <td style="vertical-align: top;">Save recording session configurations.</td> </tr> <tr> <td style="vertical-align: top;"><b>lttng-set-session</b>(1)</td> <td style="vertical-align: top;">Set the current recording session.</td> </tr> <tr> <td style="vertical-align: top;"><b>lttng-snapshot</b>(1)</td> <td style="vertical-align: top;">Take a recording session snapshot.</td> </tr> <tr> <td style="vertical-align: top;"><b>lttng-start</b>(1)</td> <td style="vertical-align: top;">Start recording sessions.</td> </tr> <tr> <td style="vertical-align: top;"><b>lttng-status</b>(1)</td> <td style="vertical-align: top;">Show the status of the current recording session.</td> </tr> <tr> <td style="vertical-align: top;"><b>lttng-stop</b>(1)</td> <td style="vertical-align: top;">Stop recording sessions.</td> </tr>
+</table>
+ <h3>Channel</h3>
+<table border="1" style="border-style: solid;"> <tr> <td style="vertical-align: top;"><b>Command</b></td> <td style="vertical-align: top;"><b>Description</b></td> </tr> <tr> <td style="vertical-align: top;"><b>lttng-add-context</b>(1)</td> <td style="vertical-align: top;">Add context fields to be recorded.</td> </tr> <tr> <td style="vertical-align: top;"><b>lttng-disable-channel</b>(1)</td> <td style="vertical-align: top;">Disable channels.</td> </tr> <tr> <td style="vertical-align: top;"><b>lttng-enable-channel</b>(1)</td> <td style="vertical-align: top;">Create or enable a channel.</td> </tr> <tr> <td style="vertical-align: top;"><b>lttng-reclaim-memory</b>(1)</td> <td style="vertical-align: top;">Reclaim channel memory.</td> </tr>
+</table>
+ <h3>Recording event rule</h3>
+<table border="1" style="border-style: solid;"> <tr> <td style="vertical-align: top;"><b>Command</b></td> <td style="vertical-align: top;"><b>Description</b></td> </tr> <tr> <td style="vertical-align: top;"><b>lttng-disable-event</b>(1)</td> <td style="vertical-align: top;">Disable recording event rules.</td> </tr> <tr> <td style="vertical-align: top;"><b>lttng-enable-event</b>(1)</td> <td style="vertical-align: top;">Create or enable recording event rules.</td> </tr>
+</table>
+ <h3>Information</h3>
+<table border="1" style="border-style: solid;"> <tr> <td style="vertical-align: top;"><b>Command</b></td> <td style="vertical-align: top;"><b>Description</b></td> </tr> <tr> <td style="vertical-align: top;"><b>lttng-list</b>(1)</td> <td style="vertical-align: top;">List recording sessions and instrumentation points.</td> </tr>
+</table>
+ <h3>Resource tracking</h3>
+<table border="1" style="border-style: solid;"> <tr> <td style="vertical-align: top;"><b>Command</b></td> <td style="vertical-align: top;"><b>Description</b></td> </tr> <tr> <td style="vertical-align: top;"><b>lttng-track</b>(1)</td> <td style="vertical-align: top;">Allow specific processes to record events.</td> </tr> <tr> <td style="vertical-align: top;"><b>lttng-untrack</b>(1)</td> <td style="vertical-align: top;">Disallow specific processes to record events.</td> </tr>
+</table>
+ <h3>Trigger</h3>
+<table border="1" style="border-style: solid;"> <tr> <td style="vertical-align: top;"><b>Command</b></td> <td style="vertical-align: top;"><b>Description</b></td> </tr> <tr> <td style="vertical-align: top;"><b>lttng-add-trigger</b>(1)</td> <td style="vertical-align: top;">Add a trigger.</td> </tr> <tr> <td style="vertical-align: top;"><b>lttng-list-triggers</b>(1)</td> <td style="vertical-align: top;">List triggers.</td> </tr> <tr> <td style="vertical-align: top;"><b>lttng-remove-trigger</b>(1)</td> <td style="vertical-align: top;">Remove a trigger.</td> </tr>
+</table>
+ <h3>Miscellaneous</h3>
+<table border="1" style="border-style: solid;"> <tr> <td style="vertical-align: top;"><b>Command</b></td> <td style="vertical-align: top;"><b>Description</b></td> </tr> <tr> <td style="vertical-align: top;"><b>lttng-help</b>(1)</td> <td style="vertical-align: top;">Show the help of a command.</td> </tr> <tr> <td style="vertical-align: top;"><b>lttng-version</b>(1)</td> <td style="vertical-align: top;">Show LTTng-tools version information.</td> </tr> <tr> <td style="vertical-align: top;"><b>lttng-view</b>(1)</td> <td style="vertical-align: top;">Launch a trace reader.</td> </tr>
+</table>
+ <h2>EXIT STATUS</h2>
+<p><b>0</b></p>
+<p>Success</p>
+<p><b>1</b></p>
+<p>Command error</p>
+<p><b>2</b></p>
+<p>Undefined command</p>
+<p><b>3</b></p>
+<p>Fatal error</p>
+<p><b>4</b></p>
+<p>Command warning (something went wrong during the command)</p> <h2>ENVIRONMENT</h2>
+<p><b>LTTNG_ABORT_ON_ERROR</b></p>
+<p>Set to <b>1</b> to abort the process after the first error is encountered.</p>
+<p><b>LTTNG_HOME</b></p>
+<p>Path to the LTTng home directory.</p><p>Defaults to <b>$HOME</b>.</p>
+<p>Useful when the Unix user running the commands has a non-writable home directory.</p> <p><b>LTTNG_LIST_LEGACY</b></p>
+<p>Set to <b>1</b> to use the legacy output format (LTTng 2.14 and earlier) for the <b>lttng-list</b>(1) command instead of the modern output format.</p><p>Note that the legacy output doesn’t show anything related to features introduced after LTTng 2.14.</p> <p><b>LTTNG_MAN_BIN_PATH</b></p>
+<p>Absolute path to the manual pager to use to read the LTTng command-line help (with <b>lttng-help</b>(1) or with the <b>--help</b> option) instead of <b>/usr/bin/man</b>.</p>
+<p><b>LTTNG_NO_UTF_8</b></p>
+<p>Set to <b>1</b> to NOT emit multi-byte UTF-8 sequences, even if the locale claims to support it.</p>
+<p><b>LTTNG_SESSION_CONFIG_XSD_PATH</b></p>
+<p>Path to the directory containing the <b>session.xsd</b> recording session configuration XML schema.</p>
+<p><b>LTTNG_SESSIOND_PATH</b></p>
+<p>Absolute path to the LTTng session daemon binary (see <b><a href="/docs/linux/man/8-lttng-sessiond/">lttng-sessiond</a></b>(8)) to spawn from the <b>lttng-create</b>(1) command.</p><p>The <b>--sessiond-path</b> general option overrides this environment variable.</p> <p><b>LTTNG_TERM_COLOR</b></p>
+<p>Controls when to emit terminal SGR codes in the output.</p><p>The <b>NO_COLOR</b> environment variable overrides this.</p>
+<p>One of:</p>
+<p><b>auto</b> (default)</p>
+<p>Only emit SGR codes when the standard output is connected to a color-capable terminal.</p>
+<p><b>always</b></p>
+<p>Always emit SGR codes.</p>
+<p><b>never</b></p>
+<p>Never emit SGR codes.</p> <p><b>NO_COLOR</b></p>
+<p>If set and not empty, then it’s equivalent to setting <b>LTTNG_TERM_COLOR</b> to <b>never</b>.</p><p>See NO_COLOR &lt;https://no-color.org/&gt; to learn more.</p> <h2>FILES</h2>
+<p><b>$LTTNG_HOME/.lttngrc</b></p>
+<p>Unix user’s LTTng runtime configuration.</p><p>This is where LTTng stores the name of the Unix user’s current recording session between executions of <b><a href="/docs/linux/man/1-lttng/">lttng</a></b>(1). <b>lttng-create</b>(1) and <b>lttng-set-session</b>(1) set the current recording session.</p> <p><b>$LTTNG_HOME/lttng-traces</b></p>
+<p>Default output directory of LTTng traces in local and snapshot modes.</p><p>Override this path with the <b>--output</b> option of the <b>lttng-create</b>(1) command.</p> <p><b>$LTTNG_HOME/.lttng</b></p>
+<p>Unix user’s LTTng runtime and configuration directory.</p>
+<p><b>$LTTNG_HOME/.lttng/sessions</b></p>
+<p>Default directory containing the Unix user’s saved recording session configurations (see <b>lttng-save</b>(1) and <b>lttng-load</b>(1)).</p>
+<p><b>/etc/lttng/sessions</b></p>
+<p>Directory containing the system-wide saved recording session configurations (see <b>lttng-save</b>(1) and <b>lttng-load</b>(1)).</p>
+<p><b>Note</b> <br/>
+</p> <p><b>$LTTNG_HOME</b> defaults to the value of the <b>HOME</b> environment variable.</p>
+ <h2>RESOURCES</h2>
+<p>•LTTng project website &lt;https://lttng.org&gt;</p>
+
+<p>•LTTng documentation &lt;https://lttng.org/docs&gt;</p>
+
+<p>•LTTng bug tracker &lt;https://bugs.lttng.org&gt;</p>
+
+<p>•Git repositories &lt;https://git.lttng.org&gt;</p>
+
+<p>•GitHub organization &lt;https://github.com/lttng&gt;</p>
+
+<p>•Continuous integration &lt;https://ci.lttng.org/&gt;</p>
+
+<p>•Mailing list &lt;https://lists.lttng.org/&gt; for support and development: <b>lttng-dev@lists.lttng.org</b></p>
+
+<p>•IRC channel &lt;irc://irc.oftc.net/lttng&gt;: <b>#lttng</b> on <b>irc.oftc.net</b></p>
+
+<p>•Mastodon &lt;https://mastodon.social/@lttng&gt;</p> <h2>COPYRIGHT</h2>
+<p>This program is part of the LTTng-tools project.</p>
+<p>LTTng-tools is distributed under the GNU General Public License version 2 &lt;http://www.gnu.org/licenses/old-licenses/gpl-2.0.en.html&gt;. See the <b>LICENSE</b> &lt;https://github.com/lttng/lttng-tools/blob/master/LICENSE&gt; file for details.</p> <h2>THANKS</h2>
+<p>Special thanks to Michel Dagenais and the DORSAL laboratory &lt;http://www.dorsal.polymtl.ca/&gt; at École Polytechnique de Montréal for the LTTng journey.</p>
+<p>Also thanks to the Ericsson teams working on tracing which helped us greatly with detailed bug reports and unusual test cases.</p> <h2>SEE ALSO</h2>
+<p><b>lttng-concepts</b>(7) <b><a href="/docs/linux/man/8-lttng-relayd/">lttng-relayd</a></b>(8), <b><a href="/docs/linux/man/8-lttng-sessiond/">lttng-sessiond</a></b>(8)</p>

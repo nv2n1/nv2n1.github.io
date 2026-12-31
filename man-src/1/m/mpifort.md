@@ -5,84 +5,59 @@ name: "mpifort"
 section: "1"
 letter: "m"
 url: "/docs/linux/man/1-mpifort/"
-description: "mpifort — Open MPI Fortran wrapper compiler"
+description: "mpifort – Compiles and links MPI programs written in Fortran 90"
 ---
 
-<p> mpifort &#8212; Open MPI Fortran wrapper compiler </p>
-<h2>SYNTAX</h2>
-<p> mpifort [-showme|-showme:compile|-showme:link] &#8230;</p>
-<h2>OPTIONS</h2>
-<dl>
-<dt>--showme</dt>
-<dd> This option comes in several different variants (see below). None of the variants invokes the underlying compiler; they all provide information on how the underlying compiler would have been invoked had <i>--showme</i> not been used. The basic <i>--showme</i> option outputs the command line that would be executed to compile the program. <code>NOTE:</code> If a non-filename argument is passed on the command line, the <i>-showme</i> option will <i>not</i> display any additional flags. For example, both &quot;mpifort --showme&quot; and &quot;mpifort --showme my_source.c&quot; will show all the wrapper-supplied flags. But &quot;mpifort --showme -v&quot; will only show the underlying compiler name and &quot;-v&quot;.</dd>
-<dt>--showme:compile</dt>
-<dd> Output the compiler flags that would have been supplied to the Fortran compiler.</dd>
-<dt>--showme:link</dt>
-<dd> Output the linker flags that would have been supplied to the Fortran compiler.</dd>
-<dt>--showme:command</dt>
-<dd> Outputs the underlying Fortran compiler command (which may be one or more tokens).</dd>
-<dt>--showme:incdirs</dt>
-<dd> Outputs a space-delimited (but otherwise undecorated) list of directories that the wrapper compiler would have provided to the underlying Fortran compiler to indicate where relevant header files are located.</dd>
-<dt>--showme:libdirs</dt>
-<dd> Outputs a space-delimited (but otherwise undecorated) list of directories that the wrapper compiler would have provided to the underlying linker to indicate where relevant libraries are located.</dd>
-<dt>--showme:libs</dt>
-<dd> Outputs a space-delimited (but otherwise undecorated) list of library names that the wrapper compiler would have used to link an application. For example: &quot;mpi open-rte open-pal util&quot;.</dd>
-<dt>--showme:version</dt>
-<dd> Outputs the version number of Open MPI.</dd>
-<dt>--showme:help</dt>
-<dd> Output a brief usage help message.</dd></dl>
-<p> See the man page for your underlying Fortran compiler for other options that can be passed through mpifort.</p>
-<h2>DESCRIPTION</h2>
-<p> Conceptually, the role of these commands is quite simple: transparently add relevant compiler and linker flags to the user&#8217;s command line that are necessary to compile / link Open MPI programs, and then invoke the underlying compiler to actually perform the command. </p>
-<p> As such, these commands are frequently referred to as &quot;wrapper&quot; compilers because they do not actually compile or link applications themselves; they only add in command line flags and invoke the back-end compiler.</p>
-<h3>Background</h3>
-<p> Open MPI is comprised of three software layers: OPAL (Open Portable Access Layer), ORTE (Open Run-Time Environment), and OMPI (Open MPI). There are wrapper compilers for each layer; each layer&#8217;s wrapper only links in the libraries relevant for that layer. Specifically, each layer provides the following wrapper compilers:</p>
-<dl>
-<dt>OPAL</dt>
-<dd> <i>opalcc</i> and <i>opalc++</i></dd>
-<dt>ORTE</dt>
-<dd> <i>ortecc</i> and <i>ortec++</i></dd>
-<dt>OMPI</dt>
-<dd> <i>mpicc</i>, <i>mpic++</i>, <i>mpicxx</i>, <i>mpiCC</i> (only on systems with case-senstive file systems), and <i>mpifort</i> (and its legacy/deprecated names <i>mpif77</i> and <i>mpif90</i>). Note that <i>mpic++</i>, <i>mpicxx</i>, and <i>mpiCC</i> all invoke the same underlying C++ compiler with the same options. All are provided as compatibility with other MPI implementations.</dd></dl>
-<h3>Fortran Notes</h3>
-<p> The Fortran wrapper compiler for MPI (<i>mpifort</i>, and its legacy/deprecated names <i>mpif77</i> and <i>mpif90</i>) can compile and link MPI applications that use any/all of the MPI Fortran bindings: <i>mpif.h</i>, the <i>mpi</i> module, and the <i>mpi_f08</i> module (assuming Open MPI was installed with support for each of these Fortran bindings). Specifically: it is no longer necessary to use different wrapper compilers for applications that use <i>mpif.h</i> vs. applications that use the <i>mpi</i> module &#8212; just use <i>mpifort</i> for all Fortran MPI applications. </p>
-<p> Note, however, that the Fortran compiler may require additional command-line options to enforce a specific Fortran dialect. For example, in some versions of the IBM XLF compiler, if xlf90 is the underlying Fortran compiler, <i>-qfixed</i> may be necessary to compile fixed-format Fortran source files. </p>
-<p> Finally, note that <i>mpifort</i> will be inoperative and will return an error on use if Fortran support was not built into the MP Ilayer.</p>
-<h3>Overview</h3>
-<p> <i>mpifort</i> is a convenience wrappers for the underlying Fortran compiler. Translation of an Open MPI program requires the linkage of the Open MPI-specific libraries which may not reside in one of the standard search directories of <a href="/docs/linux/man/1-ld/">ld</a>(1). It also often requires the inclusion of header files what may also not be found in a standard location. </p>
-<p> <i>mpifort</i> passes its arguments to the underlying Fortran compiler along with the -I, -L and -l options required by Open MPI programs. </p>
-<p> The Open MPI Team <i>strongly</i> encourages using the wrapper compilers instead of attempting to link to the Open MPI libraries manually. This allows the specific implementation of Open MPI to change without forcing changes to linker directives in users&#8217; Makefiles. Indeed, the specific set of flags and libraries used by the wrapper compilers depends on how Open MPI was configured and built; the values can change between different installations of the same version of Open MPI. </p>
-<p> Indeed, since the wrappers are simply thin shells on top of an underlying compiler, there are very, very few compelling reasons <i>not</i> to use <i>mpifort</i>. When it is not possible to use the wrappers directly, the <i>-showme:compile</i> and <i>-showme:link</i> options should be used to determine what flags the wrappers would have used. For example: </p>
-<p> shell$ cc -c file1.c `mpicc -showme:compile` </p>
-<p> shell$ cc -c file2.c `mpicc -showme:compile` </p>
-<p> shell$ cc file1.o file2.o `mpicc -showme:link` -o my_mpi_program</p>
-<h2>NOTES</h2>
-<p> It is possible to make the wrapper compilers multi-lib aware. That is, the libraries and includes specified may differ based on the compiler flags specified (for example, with the GNU compilers on Linux, a different library path may be used if -m32 is seen versus -m64 being seen). This is not the default behavior in a standard build, but can be activated (for example, in a binary package providing both 32 and 64 bit support). More information can be found at: </p>
-<p>&nbsp;&nbsp;<a rel="nofollow" href="https://github.com/open-mpi/ompi/wiki/compilerwrapper3264">https://github.com/open-mpi/ompi/wiki/compilerwrapper3264</a></p>
-<h2>FILES</h2>
-<p> The string that the wrapper compilers insert into the command line before invoking the underlying compiler are stored in a text file created by Open MPI and installed to <i>$pkgdata/mpifort-wrapper-data.txt</i>, where <i>$pkgdata</i> is typically <i>$prefix/share/openmpi</i>, and <i>$prefix</i> is the top installation directory of Open MPI. </p>
-<p> It is rarely necessary to edit this file, but it can be examined to gain insight into what flags the wrappers are placing on the command line.</p>
-<h2>ENVIRONMENT VARIABLES</h2>
-<p> By default, the wrappers use the compilers that were selected when Open MPI was configured. These compilers were either found automatically by Open MPI&#8217;s &quot;configure&quot; script, or were selected by the user in the CC, CXX, F77, and/or FC environment variables before &quot;configure&quot; was invoked. Additionally, other arguments specific to the compiler may have been selected by configure. </p>
-<p> These values can be selectively overridden by either editing the text files containing this configuration information (see the <code>FILES</code> section), or by setting selected environment variables of the form &quot;OMPI_value&quot;. </p>
-<p> Valid value names are:</p>
-<dl>
-<dt>CPPFLAGS</dt>
-<dd> Flags added when invoking the preprocessor (C or C++)</dd>
-<dt>LDFLAGS</dt>
-<dd> Flags added when invoking the linker (C, C++, or Fortran)</dd>
-<dt>LIBS</dt>
-<dd> Libraries added when invoking the linker (C, C++, or Fortran)</dd>
-<dt>CC</dt>
-<dd> C compiler</dd>
-<dt>CFLAGS</dt>
-<dd> C compiler flags</dd>
-<dt>CXX</dt>
-<dd> C++ compiler</dd>
-<dt>CXXFLAGS</dt>
-<dd> C++ compiler flags</dd>
-<dt>FC</dt>
-<dd> Fortran compiler</dd>
-<dt>FCFLAGS</dt>
-<dd> Fortran compiler flags </dd>
-</dl>
+<p>mpifort – Compiles and links MPI programs written in Fortran 90</p> <h2>DESCRIPTION</h2>
+<p>This command can be used to compile and link MPI programs written in Fortran. It provides the options and any special libraries that are needed to compile and link MPI programs.</p>
+<p>It is important to use this command, particularly when linking programs, as it provides the necessary libraries.</p>
+ <h2>COMMAND LINE ARGUMENTS</h2>
+<dl> 
+<dt><b>-show</b></dt> 
+<dd>- Show the commands that would be used without running them</dd> 
+<dt><b>-help</b></dt> 
+<dd>- Give short help</dd> 
+<dt><b>-fc=name</b></dt> 
+<dd>- Use compiler <i>name</i> instead of the default choice. Use this only if the compiler is compatible with the MPICH library (see below)</dd> 
+<dt><b>-config=name</b></dt> 
+<dd>- Load a configuration file for a particular compiler. This allows a single <i>mpifort</i> command to be used with multiple compilers.</dd> 
+<dt><b>-compile_info</b></dt> 
+<dd>- Show the steps for compiling a program. This option can be used to see what options and include paths are used by mpifort.</dd> 
+<dt><b>-link_info</b></dt> 
+<dd>- Show the steps for linking a program. This option can be used to see what options and libraries are used by mpifort.</dd> 
+<dt><b>-profile=name</b></dt> 
+<dd>- Use the MPI profiling given by name. See below for details</dd> 
+<dt><b>-echo</b></dt> 
+<dd>- Show exactly what this program is doing. This option should normally not be used.</dd> 
+<dt><b>-static</b></dt> 
+<dd>- mpi - Use a statically compile MPI library, but shared libraries for all of the other dependencies.</dd> 
+<dt><b>others</b></dt> 
+<dd>- are passed to the compiler or linker. For example, <i>-c</i> causes files to be compiled, <i>-g</i> selects compilation with debugging on most systems, and <i>-o name</i> causes linking with the output executable given the name <i>name</i> .   </dd>
+</dl> <h2>ENVIRONMENT VARIABLES</h2>
+<p>The environment variables <i>MPICH_FC</i> may be used to select different Fortran compiler and linker. Note that since MPICH is built with a particular C and Fortran compiler, change the compilers used can cause problems. Use this only if you could intermix code compiled with the different compilers.</p>
+ <h2>COMPATIBLE COMPILERS</h2>
+<p>The MPI library may be used with any compiler that uses the same lengths for basic data objects (such as <i>long double</i> ) and that uses compatible run-time libraries. On many systems, the various compilers are compatible and may be used interchangeably. There are exceptions; if you use the <i>MPICH_FC</i> environment variable or the <i>-fc=name</i> command-line argument to override the choice of compiler and encounter problems, try reconfiguring MPICH with the new compiler and installing MPICH in a separate location. See the installation manual for more details.</p>
+ <h2>EXAMPLES</h2>
+<p>To compile a single file <i>foo.f</i> , use</p>
+<pre>mpifort -c foo.f</pre>
+
+<p>To link the output and make an executable, use</p>
+<pre>mpifort -o foo foo.o</pre>
+<p>Combining compilation and linking in a single command</p>
+<pre>mpifort -o foo foo.f</pre>
+<p>is a convenient way to build simple programs.</p>
+ <h2>SELECTING A PROFILING LIBRARY</h2>
+<p>The <i>-profile=name</i> argument allows you to specify an MPI profiling library to be used. <i>name</i> can have two forms:</p>
+<p>A library in the same directory as the MPI library <br/> The name of a profile configuration file</p>
+<p>If <i>name</i> is a library, then this library is included before the MPI library. This allows the simple use of libraries that make use of the MPI profiling interface and that are installed in the same directory as the MPI library.</p>
+<p>If <i>name.conf</i> is the name of a file in the sysconfdir directory, then this is read and may define the following variables:</p>
+<dl> 
+<dt><b>PROFILE_PRELIB</b></dt> 
+<dd>- Libraries (and paths) to include before the MPI library</dd> 
+<dt><b>PROFILE_POSTLIB</b></dt> 
+<dd>- Libraries to include after the MPI library</dd> 
+<dt><b>PROFILE_INCPATHS</b></dt> 
+<dd>- C preprocessor arguments for any include files For example, to add <i>/usr/local/myprof/include</i> to the include path and the library <i>libmyprof.a</i> in <i>/usr/local/myprof/lib</i> to the link step, you could create the file <i>myprof.conf</i> with the lines  <pre>PROFILE_PRELIB=&quot;-L/usr/local/myprof/lib -lmyprof&quot;
+PROFILE_INCPATHS=&quot;-I/usr/local/myprof/include&quot;</pre> <p>and place it in the sysconfdir directory (this directory is set at configure time when MPICH is built). Then using the command-line argument <i>-profile=myprof</i> will cause these definitions to be added to the relevant compile commands.</p>  </dd>
+</dl> <h2>SEE ALSO</h2>
+<p>mpicc, mpicxx, mpifort, mpiexec</p>

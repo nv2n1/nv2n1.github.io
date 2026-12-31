@@ -5,110 +5,77 @@ name: "luafindfont"
 section: "1"
 letter: "l"
 url: "/docs/linux/man/1-luafindfont/"
-description: "luafindfont - retrieve font informations of all installed system and TeX fonts."
+description: "luafindfont – retrieve font informations of all installed system and TeX fonts."
 ---
 
-luafindfont - retrieve font informations of all installed system and TeX fonts. 
+<p>luafindfont – retrieve font informations of all installed system and TeX fonts.</p> <h2>SYNOPSIS</h2>
+<pre><code>luafindfont [options] &lt;fontname&gt;</code></pre><h2>DESCRIPTION</h2>
+<p>This command lists informations about installed otf|ttf|ttc fonts, installed by the system and by the TeX distribution</p> <h2>OPTIONS</h2>
+<dl> 
+<dt>-h,--help</dt> 
+<dd>obvious ... :-)</dd> 
+<dt>-V,--version</dt> 
+<dd>obvious ... :-)</dd> 
+<dt>-o,--otfinfo</dt> 
+<dd>Use the program otfinfo for the font with the given number. The number can be followed by an optional argument for otfinfo, e.g. -o 2f, list all features for font no 2. Without an additional character, otfinfo is called with -i</dd> 
+<dt>-i,--info</dt> 
+<dd>List the given fontstyles (regular, bold, italic, bolditalic) for the font with the given number</dd> 
+<dt>-I,--Info</dt> 
+<dd>Siliar to i but uses the program mtxrun to get ll informations including features and corresponding languages. List can be very long.</dd> 
+<dt>-l,</dt> 
+<dd>The output is a sorted long list of the symbilc names of the available fonts.</dd> 
+<dt>-L,</dt> 
+<dd>The same with filenames (without the path!)</dd> 
+<dt>-v,--verbose</dt> 
+<dd>Give more informations, by now only -v works</dd> 
+<dt>-x,--xetex</dt> 
+<dd>test, if font is found by xetex via kpsewhich 0-&gt;no; 1-&gt;yes</dd> 
+<dt>-m,--max_string</dt> 
+<dd>The maximum of the stringlength of the full path of fonts</dd> 
+<dt>-n,--no-symbolic-names</dt> 
+<dd>The fontlist contains only fontfile and fontpath</dd> 
+<dt>&lt;fontname&gt;</dt> 
+<dd>Can be a substring, e.g. times, or a combination of two substrings which act like a boolean and, e.g. &quot;times &amp; bold&quot; (must be in quotes). All strings are not case sensitive. Upper and lowercase can be mixed.</dd>
+</dl> <h2>EXAMPLES</h2>
+<p>$ luafindfont libertinussans</p>
+<p>Lists all fonts which have names or part of like libertinussans</p>
 
-<h2>SYNOPSIS</h2>
+<pre>bash-3.2$ ./luafindfont.lua libertinussans
+  No.                   Fontname  Symbolic Name                                                                        Path
+   1.    LibertinusSans-Bold.otf libertinussans  /usr/local/texlive/2022/texmf-dist/fonts/opentype/public/libertinus-fonts/
+   2.  LibertinusSans-Italic.otf libertinussans  /usr/local/texlive/2022/texmf-dist/fonts/opentype/public/libertinus-fonts/
+   3. LibertinusSans-Regular.otf libertinussans  /usr/local/texlive/2022/texmf-dist/fonts/opentype/public/libertinus-fonts/
+</pre>
+<p>The --otfinfo:</p>
+<p>$ luafindfont -o 3 libertinussans</p>
+<p>This produces the following output:</p>
 
- luafindfont [options] &lt;fontname&gt;
-
-<h2>DESCRIPTION</h2>
-
- This command lists informations about installed otf|ttf|ttc fonts, installed by the system and by the TeX distribution
-
-<h2>OPTIONS</h2>
-
-<dl>
-<dt>-h,--help
-</dt><dd> obvious ... :-)
-</dd><dt>-o,--otfinfo
-</dt><dd> Use the program otfinfo for the font with the given number. The number can be followed by an optional argument for otfinfo, e.g. -o 2f, list all features for font no 2. Without an additional character, otfinfo is called with -i
-</dd><dt>-i,--info
-</dt><dd> List the given fontstyles (regular, bold, italic, bolditalic) for the font with the given number
-</dd><dt>-v,--verbose
-</dt><dd> Give more informations, by now only -v works
-</dd><dt>-m,--max_string
-</dt><dd> The maximum of the stringlength of the full path of fonts
-</dd><dt>-n,--nosymbolicnames
-</dt><dd> The fontlist contains only fontfile and fontpath
-</dd><dt>&lt;fontname&gt;
-</dt><dd> Can be a substring, e.g. times, or a combination of two substrings which act like a boolean and, e.g. &quot;times &amp; bold&quot; (must be in quotes). All strings are not case sensitive. Upper and lowercase can be mixed.</dd></dl>
-
-<h2>EXAMPLES</h2>
-
- 
-
- $ luafindfont libertinssans 
-
- 
-
- Lists all fonts which have names or part of like libertinussans 
-
- <pre>
-We are using Lua 5.3
-Check for file /usr/local/texlive/texmf-var/luatex-cache/generic/names/luaotfload-names
- 1.    LibertinusSans-Bold.otf libertinussans                          /Users/voss/Library/Fonts/libertinus-fonts/LibertinusSans-Bold.otf
+<pre> 1.    LibertinusSans-Bold.otf libertinussans                          /Users/voss/Library/Fonts/libertinus-fonts/LibertinusSans-Bold.otf
  2.    LibertinusSans-Bold.otf libertinussans  /usr/local/texlive/texmf-d...onts/opentype/public/libertinus-fonts/LibertinusSans-Bold.otf
  3.  LibertinusSans-Italic.otf libertinussans                        /Users/voss/Library/Fonts/libertinus-fonts/LibertinusSans-Italic.otf
  4.  LibertinusSans-Italic.otf libertinussans  /usr/local/texlive/texmf-d...ts/opentype/public/libertinus-fonts/LibertinusSans-Italic.otf
  5. LibertinusSans-Regular.otf libertinussans                       /Users/voss/Library/Fonts/libertinus-fonts/LibertinusSans-Regular.otf
  6. LibertinusSans-Regular.otf libertinussans  /usr/local/texlive/texmf-d...s/opentype/public/libertinus-fonts/LibertinusSans-Regular.otf
-</pre> 
-
- 
-
- The --otfinfo: 
-
- $ luafindfont -o 3 libertinussans 
-
- 
-
- This produces the following output: 
-
- <pre><code>
-We are using Lua 5.3
-Check for file /usr/local/texlive/texmf-var/luatex-cache/generic/names/luaotfload-names
- 1.    LibertinusSans-Bold.otf libertinussans                          /Users/voss/Library/Fonts/libertinus-fonts/LibertinusSans-Bold.otf
- 2.    LibertinusSans-Bold.otf libertinussans  /usr/local/texlive/texmf-d...onts/opentype/public/libertinus-fonts/LibertinusSans-Bold.otf
- 3.  LibertinusSans-Italic.otf libertinussans                        /Users/voss/Library/Fonts/libertinus-fonts/LibertinusSans-Italic.otf
- 4.  LibertinusSans-Italic.otf libertinussans  /usr/local/texlive/texmf-d...ts/opentype/public/libertinus-fonts/LibertinusSans-Italic.otf
- 5. LibertinusSans-Regular.otf libertinussans                       /Users/voss/Library/Fonts/libertinus-fonts/LibertinusSans-Regular.otf
- 6. LibertinusSans-Regular.otf libertinussans  /usr/local/texlive/texmf-d...s/opentype/public/libertinus-fonts/LibertinusSans-Regular.otf
-Run otfinfo:3
+Running otfinfo on font no.3
 Family:              Libertinus Sans
 Subfamily:           Italic
 Full name:           Libertinus Sans Italic
 PostScript name:     LibertinusSans-Italic
-Version:             Version 7.020;
-RELEASE
-Unique ID : 1.000;
-QUE;
-LibertinusSans - Italic
-                     Designer : Philipp H.Poll,
-    Khaled Hosny
-        Manufacturer : Caleb Maclennan
-                           Vendor URL : https :                       // github.com/alerque/libertinus
-                                                License URL : https : // scripts.sil.org/OFL
-                                                                      License Description : This Font Software is licensed under the SIL Open Font License,
-                                                                                            Version 1.1 Vendor ID : QUE
-</code></pre> 
+Version:             Version 7.020;RELEASE
+Unique ID:           1.000;QUE ;LibertinusSans-Italic
+Designer:            Philipp H. Poll, Khaled Hosny
+Manufacturer:        Caleb Maclennan
+Vendor URL:          https://github.com/alerque/libertinus
+Copyright:           Copyright �© 2012-2020 The Libertinus Project Authors.
+License URL:         https://scripts.sil.org/OFL
+License Description: This Font Software is licensed under the SIL Open Font License, Version 1.1
+Vendor ID:           QUE
+</pre>
+<p>The --no-symbolc-names:</p>
+<p>$ luafindfont -n</p>
+<p>This produces the following output:</p>
 
- 
-
- The --nosymbilcnames: 
-
- $ luafindfont -n 
-
- 
-
- This produces the following output: 
-
- <pre>
-bash-3.2$ luafindfont -n minion
-We are using Lua 5.3
-Check for file /usr/local/texlive/texmf-var/luatex-cache/generic/names/luaotfload-names
+<pre>bash-3.2$ luafindfont -n minion
  Nr.                 Fontname                                   Path
    1.      MinionMath-Bold.otf  /Users/voss/Library/Fonts/MinionMath/
    2.   MinionMath-Regular.otf  /Users/voss/Library/Fonts/MinionMath/
@@ -125,20 +92,9 @@ Check for file /usr/local/texlive/texmf-var/luatex-cache/generic/names/luaotfloa
   13.   MinionPro-Semibold.otf   /Users/voss/Library/Fonts/MinionPro/
   14. MinionPro-SemiboldIt.otf   /Users/voss/Library/Fonts/MinionPro/
   15.       MinionPro-Subh.otf   /Users/voss/Library/Fonts/MinionPro/
-</pre> 
-
-<h2>See also</h2>
-
- See luafindfont-doc.pdf for more details
-
-<h2>BUGS</h2>
-
- No known bugs.
-
-<h2>AUTHOR</h2>
-
- Herbert Voß (hvoss [at] tug.org)
-
-<h2>LICENSE</h2>
-
- Permission is granted to copy, distribute and/or modify this software under the terms of the LaTeX Project Public License, version 1.3.
+</pre>
+ <h2>See also</h2>
+<p>See luafindfont-doc.pdf for more details</p> <h2>BUGS</h2>
+<p>No known bugs.</p> <h2>AUTHOR</h2>
+<p>Herbert Voß (hvoss@tug.org)</p> <h2>LICENSE</h2>
+<p>Permission is granted to copy, distribute and/or modify this software under the terms of the LaTeX Project Public License, version 1.3.</p>
