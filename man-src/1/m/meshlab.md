@@ -5,29 +5,29 @@ name: "meshlab"
 section: "1"
 letter: "m"
 url: "/docs/linux/man/1-meshlab/"
-description: "MeshLab - a tool for mesh inspection, processing, and conversion"
+description: "meshlab – The open source mesh processing system."
 ---
 
-MeshLab - a tool for mesh inspection, processing, and conversion
-
-<h2>SYNOPSYS</h2>
-
- meshlab [filename]
-
-<h2>DESCRIPTION</h2>
-
- MeshLab is an open source, portable, and extensible system for the processing and editing of unstructured 3D triangular meshes.The system is aimed to help the processing of the typical not-so-small unstructured models arising in 3D scanning, providing a set of tools for editing, cleaning, healing, inspecting, rendering and converting this kind of meshes.The system is based on the VCG library developed at the Visual Computing Lab of ISTI - CNR.
-
-<h2>SEE ALSO</h2>
-
- meshlabserver (1) 
-
-<h2>COPYRIGHT</h2>
-
- MeshLab Copyright &#169; 2005-2008 by Visual Computing Lab - ISTI CNR 
-
- This program is free software; you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation; either version 2 of the License, or (at your option) any later version. 
-
- This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details. 
-
- You should have received a copy of the GNU General Public License along with this program; if not, write to the Free Software Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
+<p><code>meshlab</code> – The open source mesh processing system.</p> <h2>SYNOPSIS</h2>
+<table> <tr> <td><code>meshlab</code></td> <td>[<code>-h</code> | <code>--help</code>]</td> </tr>
+</table><table> <tr> <td><code>meshlab</code></td> <td>[<var>file ...</var>] [<var>viewxmlfile</var>]</td> </tr>
+</table><table> <tr> <td><code>meshlab</code></td> <td>[<var>projectfile</var>]</td> </tr>
+</table><h2>DESCRIPTION</h2>
+<p><code>meshlab</code> is an interactive tool for manipulating meshes.</p>
+<p>The arguments are as follows:</p>
+<dl> 
+<dt><code>-h</code> | <code>--help</code></dt> 
+<dd>Show a brief help.</dd> 
+<dt><var>file ...</var></dt> 
+<dd>Mesh/model file(s) to load.</dd> 
+<dt><var>viewxmlfile</var></dt> 
+<dd>An XML file specifying the camera view</dd> 
+<dt><var>projectfile</var></dt> 
+<dd>An .mlp MeshLab project file to load.</dd>
+</dl> <h2>EXIT STATUS</h2>
+<p>The <code>meshlab</code> utility exits 0 on success, and &gt;0 if an error occurs.</p> <h2>EXAMPLES</h2>
+<p>Run MeshLab opening the files mesh1.obj and mesh2.obj with camera view set in view.xml :</p>
+<p><code>$ meshlab mesh1.obj mesh2.obj view.xml</code></p>
+<p>Run MeshLab opening the MeshLab project project.mlp :</p>
+<p><code>$ meshlab project.mlp</code></p> <h2>SEE ALSO</h2>
+<p><a href="/docs/linux/man/1-meshlabserver/">meshlabserver</a>(1) Paolo Cignoni, Visual Computing Lab - ISTI - CNR</p>
