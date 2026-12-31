@@ -7,12 +7,13 @@ url: "/docs/linux/man/8-getkeycodes/"
 description: "getkeycodes – print kernel scancode-to-keycode mapping table"
 ---
 
-<p>getkeycodes &#8211; print kernel scancode-to-keycode mapping table</p>
-<h2>Synopsis</h2>
-<p><code>getkeycodes</code></p>
-<h2>Description</h2>
-<p>The <i>getkeycodes</i> command prints the kernel scancode-to-keycode mapping table.</p>
-<h2>Options</h2>
-<p>None.</p>
-<h2>See Also</h2>
-<p><code><a href="/docs/linux/man/8-setkeycodes/">setkeycodes</a></code>(8) </p>
+<p>getkeycodes – print kernel scancode-to-keycode mapping table</p> <h2>SYNOPSIS</h2>
+<pre><code>getkeycodes [options]</code></pre><h2>DESCRIPTION</h2>
+<p>The <i>getkeycodes</i> command prints the kernel scancode-to-keycode mapping table.</p> <h2>OPTIONS</h2>
+<dl> 
+<dt><b>-V</b>, <b>--version</b></dt> 
+<dd>print version number;</dd> 
+<dt><b>-h</b>, <b>--help</b></dt> 
+<dd>print this usage message.</dd>
+</dl> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/8-setkeycodes/">setkeycodes</a></b>(8)</p>

@@ -46383,10 +46383,10 @@
 {"id": 341137, "section": "5", "name": "meta", "url": "/docs/linux/man/5-meta/", "title": "meta(5)", "description": ""}
 {"id": 341138, "section": "5", "name": "networkmanager-conf", "url": "/docs/linux/man/5-networkmanager-conf/", "title": "networkmanager-conf(5)", "description": "NetworkManager.conf – NetworkManager configuration file"}
 {"id": 341139, "section": "5", "name": "networkmanager", "url": "/docs/linux/man/5-networkmanager/", "title": "networkmanager(5)", "description": "NetworkManager.conf – NetworkManager configuration file"}
-{"id": 341140, "section": "5", "name": "traits", "url": "/docs/linux/man/5-traits/", "title": "traits(5)", "description": "Traits — Lists the traits used by the Motif Toolkit."}
-{"id": 341141, "section": "5", "name": "uil", "url": "/docs/linux/man/5-uil/", "title": "uil(5)", "description": "UIL — The user interface language file format"}
+{"id": 341140, "section": "5", "name": "traits", "url": "/docs/linux/man/5-traits/", "title": "traits(5)", "description": "Traits – Lists the traits used by the Motif Toolkit. \"Traits\""}
+{"id": 341141, "section": "5", "name": "uil", "url": "/docs/linux/man/5-uil/", "title": "uil(5)", "description": "UIL – The user interface language file format \"user interface language\" \"UIL\""}
 {"id": 341142, "section": "5", "name": "virtualbindings", "url": "/docs/linux/man/5-virtualbindings/", "title": "virtualbindings(5)", "description": "VirtualBindings – Lesstif virtual-bindings facility"}
-{"id": 341143, "section": "5", "name": "wml", "url": "/docs/linux/man/5-wml/", "title": "wml(5)", "description": "WML — The widget meta-language file format for creating uil compilers"}
+{"id": 341143, "section": "5", "name": "wml", "url": "/docs/linux/man/5-wml/", "title": "wml(5)", "description": "WML – The widget meta-language file format for creating uil compilers \"widget meta-language\" \"WML\""}
 {"id": 341144, "section": "5", "name": "xcompose", "url": "/docs/linux/man/5-xcompose/", "title": "xcompose(5)", "description": "Compose – X client mappings for multi-key input sequences"}
 {"id": 341145, "section": "5", "name": "xsession-options-d", "url": "/docs/linux/man/5-xsession-options-d/", "title": "xsession-options-d(5)", "description": "Xsession.options, Xsession.options.d – configuration options for"}
 {"id": 341146, "section": "5", "name": "xsession-options", "url": "/docs/linux/man/5-xsession-options/", "title": "xsession-options(5)", "description": "Xsession.options, Xsession.options.d – configuration options for"}
@@ -47681,41 +47681,41 @@
 {"id": 342440, "section": "5", "name": "shorewall-zones", "url": "/docs/linux/man/5-shorewall-zones/", "title": "shorewall-zones(5)", "description": "zones – Shorewall zone declaration file"}
 {"id": 342441, "section": "5", "name": "shorewall-conf", "url": "/docs/linux/man/5-shorewall-conf/", "title": "shorewall-conf(5)", "description": "shorewall.conf – Shorewall global configuration file"}
 {"id": 342442, "section": "5", "name": "shorewall", "url": "/docs/linux/man/5-shorewall/", "title": "shorewall(5)", "description": "shorewall.conf – Shorewall global configuration file"}
-{"id": 342443, "section": "5", "name": "shorewall6-accounting", "url": "/docs/linux/man/5-shorewall6-accounting/", "title": "shorewall6-accounting(5)", "description": "accounting – Shorewall6 Accounting file"}
-{"id": 342444, "section": "5", "name": "shorewall6-actions", "url": "/docs/linux/man/5-shorewall6-actions/", "title": "shorewall6-actions(5)", "description": "actions – shorewall6 action declaration file"}
-{"id": 342445, "section": "5", "name": "shorewall6-blrules", "url": "/docs/linux/man/5-shorewall6-blrules/", "title": "shorewall6-blrules(5)", "description": ""}
-{"id": 342446, "section": "5", "name": "shorewall6-conntrack", "url": "/docs/linux/man/5-shorewall6-conntrack/", "title": "shorewall6-conntrack(5)", "description": "conntrack – shorewall6 conntrack file"}
-{"id": 342447, "section": "5", "name": "shorewall6-exclusion", "url": "/docs/linux/man/5-shorewall6-exclusion/", "title": "shorewall6-exclusion(5)", "description": "exclusion – Exclude a set of hosts from a definition in a shorewall6 configuration file."}
-{"id": 342448, "section": "5", "name": "shorewall6-hosts", "url": "/docs/linux/man/5-shorewall6-hosts/", "title": "shorewall6-hosts(5)", "description": ""}
-{"id": 342449, "section": "5", "name": "shorewall6-interfaces", "url": "/docs/linux/man/5-shorewall6-interfaces/", "title": "shorewall6-interfaces(5)", "description": "interfaces – shorewall6 interfaces file"}
-{"id": 342450, "section": "5", "name": "shorewall6-ipsets", "url": "/docs/linux/man/5-shorewall6-ipsets/", "title": "shorewall6-ipsets(5)", "description": "ipsets – Specifying the name if an ipset in Shorewall6 configuration files"}
+{"id": 342443, "section": "5", "name": "shorewall6-accounting", "url": "/docs/linux/man/5-shorewall6-accounting/", "title": "shorewall6-accounting(5)", "description": "accounting – Shorewall Accounting file"}
+{"id": 342444, "section": "5", "name": "shorewall6-actions", "url": "/docs/linux/man/5-shorewall6-actions/", "title": "shorewall6-actions(5)", "description": "actions – Shorewall action declaration file"}
+{"id": 342445, "section": "5", "name": "shorewall6-blrules", "url": "/docs/linux/man/5-shorewall6-blrules/", "title": "shorewall6-blrules(5)", "description": "blrules – shorewall Blacklist file"}
+{"id": 342446, "section": "5", "name": "shorewall6-conntrack", "url": "/docs/linux/man/5-shorewall6-conntrack/", "title": "shorewall6-conntrack(5)", "description": "conntrack – shorewall conntrack file"}
+{"id": 342447, "section": "5", "name": "shorewall6-exclusion", "url": "/docs/linux/man/5-shorewall6-exclusion/", "title": "shorewall6-exclusion(5)", "description": "exclusion – Exclude a set of hosts from a definition in a shorewall configuration file."}
+{"id": 342448, "section": "5", "name": "shorewall6-hosts", "url": "/docs/linux/man/5-shorewall6-hosts/", "title": "shorewall6-hosts(5)", "description": "hosts – Shorewall file"}
+{"id": 342449, "section": "5", "name": "shorewall6-interfaces", "url": "/docs/linux/man/5-shorewall6-interfaces/", "title": "shorewall6-interfaces(5)", "description": "interfaces – Shorewall interfaces file"}
+{"id": 342450, "section": "5", "name": "shorewall6-ipsets", "url": "/docs/linux/man/5-shorewall6-ipsets/", "title": "shorewall6-ipsets(5)", "description": "ipsets – Specifying the name if an ipset in Shorewall configuration files"}
 {"id": 342451, "section": "5", "name": "shorewall6-lite-vardir", "url": "/docs/linux/man/5-shorewall6-lite-vardir/", "title": "shorewall6-lite-vardir(5)", "description": "vardir – Shorewall6 Lite file"}
 {"id": 342452, "section": "5", "name": "shorewall6-lite-conf", "url": "/docs/linux/man/5-shorewall6-lite-conf/", "title": "shorewall6-lite-conf(5)", "description": "shorewall6-lite.conf – Shorewall6 Lite global configuration file"}
-{"id": 342453, "section": "5", "name": "shorewall6-maclist", "url": "/docs/linux/man/5-shorewall6-maclist/", "title": "shorewall6-maclist(5)", "description": ""}
+{"id": 342453, "section": "5", "name": "shorewall6-maclist", "url": "/docs/linux/man/5-shorewall6-maclist/", "title": "shorewall6-maclist(5)", "description": "maclist – Shorewall MAC Verification file"}
 {"id": 342454, "section": "5", "name": "shorewall6-mangle", "url": "/docs/linux/man/5-shorewall6-mangle/", "title": "shorewall6-mangle(5)", "description": "mangle – Shorewall Packet marking/mangling rules file"}
 {"id": 342455, "section": "5", "name": "shorewall6-masq", "url": "/docs/linux/man/5-shorewall6-masq/", "title": "shorewall6-masq(5)", "description": "masq – Shorewall6 Masquerade/SNAT definition file"}
-{"id": 342456, "section": "5", "name": "shorewall6-modules", "url": "/docs/linux/man/5-shorewall6-modules/", "title": "shorewall6-modules(5)", "description": ""}
-{"id": 342457, "section": "5", "name": "shorewall6-nat", "url": "/docs/linux/man/5-shorewall6-nat/", "title": "shorewall6-nat(5)", "description": "nat – Shorewall6 one-to-one NAT file"}
-{"id": 342458, "section": "5", "name": "shorewall6-nesting", "url": "/docs/linux/man/5-shorewall6-nesting/", "title": "shorewall6-nesting(5)", "description": ""}
-{"id": 342459, "section": "5", "name": "shorewall6-netmap", "url": "/docs/linux/man/5-shorewall6-netmap/", "title": "shorewall6-netmap(5)", "description": "netmap – Shorewall6 NETMAP definition file"}
-{"id": 342460, "section": "5", "name": "shorewall6-params", "url": "/docs/linux/man/5-shorewall6-params/", "title": "shorewall6-params(5)", "description": "params – Shorewall6 parameters file"}
-{"id": 342461, "section": "5", "name": "shorewall6-policy", "url": "/docs/linux/man/5-shorewall6-policy/", "title": "shorewall6-policy(5)", "description": "policy – shorewall6 policy file"}
-{"id": 342462, "section": "5", "name": "shorewall6-providers", "url": "/docs/linux/man/5-shorewall6-providers/", "title": "shorewall6-providers(5)", "description": "providers – Shorewall6 Providers file"}
-{"id": 342463, "section": "5", "name": "shorewall6-proxyndp", "url": "/docs/linux/man/5-shorewall6-proxyndp/", "title": "shorewall6-proxyndp(5)", "description": ""}
-{"id": 342464, "section": "5", "name": "shorewall6-routes", "url": "/docs/linux/man/5-shorewall6-routes/", "title": "shorewall6-routes(5)", "description": "routes – Shorewall6 file"}
-{"id": 342465, "section": "5", "name": "shorewall6-rtrules", "url": "/docs/linux/man/5-shorewall6-rtrules/", "title": "shorewall6-rtrules(5)", "description": "rtrules – Shorewall6 Routing Rules file"}
-{"id": 342466, "section": "5", "name": "shorewall6-rules", "url": "/docs/linux/man/5-shorewall6-rules/", "title": "shorewall6-rules(5)", "description": "rules – Shorewall6 rules file"}
-{"id": 342467, "section": "5", "name": "shorewall6-secmarks", "url": "/docs/linux/man/5-shorewall6-secmarks/", "title": "shorewall6-secmarks(5)", "description": "secmarks – Shorewall6 file"}
-{"id": 342468, "section": "5", "name": "shorewall6-snat", "url": "/docs/linux/man/5-shorewall6-snat/", "title": "shorewall6-snat(5)", "description": "snat – Shorewall6 SNAT/Masquerade definition file"}
+{"id": 342456, "section": "5", "name": "shorewall6-modules", "url": "/docs/linux/man/5-shorewall6-modules/", "title": "shorewall6-modules(5)", "description": "modules – Shorewall file"}
+{"id": 342457, "section": "5", "name": "shorewall6-nat", "url": "/docs/linux/man/5-shorewall6-nat/", "title": "shorewall6-nat(5)", "description": "nat – Shorewall one-to-one NAT file"}
+{"id": 342458, "section": "5", "name": "shorewall6-nesting", "url": "/docs/linux/man/5-shorewall6-nesting/", "title": "shorewall6-nesting(5)", "description": "nesting – Shorewall Nested Zones"}
+{"id": 342459, "section": "5", "name": "shorewall6-netmap", "url": "/docs/linux/man/5-shorewall6-netmap/", "title": "shorewall6-netmap(5)", "description": "netmap – Shorewall NETMAP definition file"}
+{"id": 342460, "section": "5", "name": "shorewall6-params", "url": "/docs/linux/man/5-shorewall6-params/", "title": "shorewall6-params(5)", "description": "params – Shorewall parameters file"}
+{"id": 342461, "section": "5", "name": "shorewall6-policy", "url": "/docs/linux/man/5-shorewall6-policy/", "title": "shorewall6-policy(5)", "description": "policy – Shorewall policy file"}
+{"id": 342462, "section": "5", "name": "shorewall6-providers", "url": "/docs/linux/man/5-shorewall6-providers/", "title": "shorewall6-providers(5)", "description": "providers – Shorewall Providers file"}
+{"id": 342463, "section": "5", "name": "shorewall6-proxyndp", "url": "/docs/linux/man/5-shorewall6-proxyndp/", "title": "shorewall6-proxyndp(5)", "description": "proxyndp – Shorewall6 Proxy NDP file"}
+{"id": 342464, "section": "5", "name": "shorewall6-routes", "url": "/docs/linux/man/5-shorewall6-routes/", "title": "shorewall6-routes(5)", "description": "routes – Shorewall file"}
+{"id": 342465, "section": "5", "name": "shorewall6-rtrules", "url": "/docs/linux/man/5-shorewall6-rtrules/", "title": "shorewall6-rtrules(5)", "description": "rtrules – Shorewall Routing Rules file"}
+{"id": 342466, "section": "5", "name": "shorewall6-rules", "url": "/docs/linux/man/5-shorewall6-rules/", "title": "shorewall6-rules(5)", "description": "rules – Shorewall rules file"}
+{"id": 342467, "section": "5", "name": "shorewall6-secmarks", "url": "/docs/linux/man/5-shorewall6-secmarks/", "title": "shorewall6-secmarks(5)", "description": "secmarks – Shorewall file"}
+{"id": 342468, "section": "5", "name": "shorewall6-snat", "url": "/docs/linux/man/5-shorewall6-snat/", "title": "shorewall6-snat(5)", "description": "snat – Shorewall SNAT/Masquerade definition file"}
 {"id": 342469, "section": "5", "name": "shorewall6-stoppedrules", "url": "/docs/linux/man/5-shorewall6-stoppedrules/", "title": "shorewall6-stoppedrules(5)", "description": "stoppedrules – The Shorewall file that governs what traffic flows through the firewall while it is in the 'stopped' state."}
-{"id": 342470, "section": "5", "name": "shorewall6-tcclasses", "url": "/docs/linux/man/5-shorewall6-tcclasses/", "title": "shorewall6-tcclasses(5)", "description": "tcclasses – Shorewall6 file to define HTB and HFSC classes"}
-{"id": 342471, "section": "5", "name": "shorewall6-tcdevices", "url": "/docs/linux/man/5-shorewall6-tcdevices/", "title": "shorewall6-tcdevices(5)", "description": "tcdevices – Shorewall6 Traffic Shaping Devices file"}
-{"id": 342472, "section": "5", "name": "shorewall6-tcfilters", "url": "/docs/linux/man/5-shorewall6-tcfilters/", "title": "shorewall6-tcfilters(5)", "description": "tcfilters – shorewall6 u32/basic classifier rules file"}
-{"id": 342473, "section": "5", "name": "shorewall6-tcinterfaces", "url": "/docs/linux/man/5-shorewall6-tcinterfaces/", "title": "shorewall6-tcinterfaces(5)", "description": "tcinterfaces – Shorewall6 file"}
-{"id": 342474, "section": "5", "name": "shorewall6-tcpri", "url": "/docs/linux/man/5-shorewall6-tcpri/", "title": "shorewall6-tcpri(5)", "description": "tcpri – Shorewall6 file"}
-{"id": 342475, "section": "5", "name": "shorewall6-tunnels", "url": "/docs/linux/man/5-shorewall6-tunnels/", "title": "shorewall6-tunnels(5)", "description": "tunnels – Shorewall6 VPN definition file"}
-{"id": 342476, "section": "5", "name": "shorewall6-vardir", "url": "/docs/linux/man/5-shorewall6-vardir/", "title": "shorewall6-vardir(5)", "description": "vardir – Shorewall6 file"}
-{"id": 342477, "section": "5", "name": "shorewall6-zones", "url": "/docs/linux/man/5-shorewall6-zones/", "title": "shorewall6-zones(5)", "description": "zones – Shorewall6 zone declaration file"}
+{"id": 342470, "section": "5", "name": "shorewall6-tcclasses", "url": "/docs/linux/man/5-shorewall6-tcclasses/", "title": "shorewall6-tcclasses(5)", "description": "tcclasses – Shorewall file to define HTB and HFSC classes"}
+{"id": 342471, "section": "5", "name": "shorewall6-tcdevices", "url": "/docs/linux/man/5-shorewall6-tcdevices/", "title": "shorewall6-tcdevices(5)", "description": "tcdevices – Shorewall Traffic Shaping Devices file"}
+{"id": 342472, "section": "5", "name": "shorewall6-tcfilters", "url": "/docs/linux/man/5-shorewall6-tcfilters/", "title": "shorewall6-tcfilters(5)", "description": "tcfilters – Shorewall u32/basic classifier rules file"}
+{"id": 342473, "section": "5", "name": "shorewall6-tcinterfaces", "url": "/docs/linux/man/5-shorewall6-tcinterfaces/", "title": "shorewall6-tcinterfaces(5)", "description": "tcinterfaces – Shorewall file"}
+{"id": 342474, "section": "5", "name": "shorewall6-tcpri", "url": "/docs/linux/man/5-shorewall6-tcpri/", "title": "shorewall6-tcpri(5)", "description": "tcpri – Shorewall file"}
+{"id": 342475, "section": "5", "name": "shorewall6-tunnels", "url": "/docs/linux/man/5-shorewall6-tunnels/", "title": "shorewall6-tunnels(5)", "description": "tunnels – Shorewall VPN definition file"}
+{"id": 342476, "section": "5", "name": "shorewall6-vardir", "url": "/docs/linux/man/5-shorewall6-vardir/", "title": "shorewall6-vardir(5)", "description": "vardir – Shorewall file"}
+{"id": 342477, "section": "5", "name": "shorewall6-zones", "url": "/docs/linux/man/5-shorewall6-zones/", "title": "shorewall6-zones(5)", "description": "zones – Shorewall zone declaration file"}
 {"id": 342478, "section": "5", "name": "shorewall6-conf", "url": "/docs/linux/man/5-shorewall6-conf/", "title": "shorewall6-conf(5)", "description": "shorewall6.conf – Shorewall6 global configuration file"}
 {"id": 342479, "section": "5", "name": "shrinkwrap-json", "url": "/docs/linux/man/5-shrinkwrap-json/", "title": "shrinkwrap-json(5)", "description": "npm-shrinkwrap.json – A publishable lockfile"}
 {"id": 342480, "section": "5", "name": "sim", "url": "/docs/linux/man/5-sim/", "title": "sim(5)", "description": "sim – format of .sim files read by esim, crystal, etc."}
@@ -47779,7 +47779,7 @@
 {"id": 342538, "section": "5", "name": "smbgetrc", "url": "/docs/linux/man/5-smbgetrc/", "title": "smbgetrc(5)", "description": "smbgetrc – configuration file for smbget"}
 {"id": 342539, "section": "5", "name": "smbpasswd", "url": "/docs/linux/man/5-smbpasswd/", "title": "smbpasswd(5)", "description": "smbpasswd – The Samba encrypted password file"}
 {"id": 342540, "section": "5", "name": "smokeping_config", "url": "/docs/linux/man/5-smokeping_config/", "title": "smokeping_config(5)", "description": "smokeping_config – Reference for the SmokePing Config File"}
-{"id": 342541, "section": "5", "name": "smokeping_examples", "url": "/docs/linux/man/5-smokeping_examples/", "title": "smokeping_examples(5)", "description": ""}
+{"id": 342541, "section": "5", "name": "smokeping_examples", "url": "/docs/linux/man/5-smokeping_examples/", "title": "smokeping_examples(5)", "description": "smokeping_examples – Examples of Smokeping configuration"}
 {"id": 342542, "section": "5", "name": "smtpd-conf", "url": "/docs/linux/man/5-smtpd-conf/", "title": "smtpd-conf(5)", "description": "smtpd.conf – Simple Mail Transfer Protocol daemon configuration file"}
 {"id": 342543, "section": "5", "name": "snapper-configs", "url": "/docs/linux/man/5-snapper-configs/", "title": "snapper-configs(5)", "description": "snapper-configs – Configuration files for snapper configs"}
 {"id": 342544, "section": "5", "name": "snmp-conf", "url": "/docs/linux/man/5-snmp-conf/", "title": "snmp-conf(5)", "description": "snmp.conf – configuration files for the Net-SNMP applications"}
@@ -47829,7 +47829,7 @@
 {"id": 342588, "section": "5", "name": "subdomain-conf", "url": "/docs/linux/man/5-subdomain-conf/", "title": "subdomain-conf(5)", "description": "/etc/apparmor/subdomain.conf – configuration file for fine-tuning the behavior of the AppArmor security tool."}
 {"id": 342589, "section": "5", "name": "subgid", "url": "/docs/linux/man/5-subgid/", "title": "subgid(5)", "description": "subgid – the configuration for subordinate group ids"}
 {"id": 342590, "section": "5", "name": "subscriptions-conf", "url": "/docs/linux/man/5-subscriptions-conf/", "title": "subscriptions-conf(5)", "description": "subscriptions.conf – subscription configuration file for cups"}
-{"id": 342591, "section": "5", "name": "subscriptions", "url": "/docs/linux/man/5-subscriptions/", "title": "subscriptions(5)", "description": ""}
+{"id": 342591, "section": "5", "name": "subscriptions", "url": "/docs/linux/man/5-subscriptions/", "title": "subscriptions(5)", "description": "subscriptions – Default recommended subscriptions"}
 {"id": 342592, "section": "5", "name": "subuid", "url": "/docs/linux/man/5-subuid/", "title": "subuid(5)", "description": "subuid – the configuration for subordinate user ids"}
 {"id": 342593, "section": "5", "name": "sudo-conf", "url": "/docs/linux/man/5-sudo-conf/", "title": "sudo-conf(5)", "description": "sudo.conf – configuration for sudo front-end"}
 {"id": 342594, "section": "5", "name": "sudo", "url": "/docs/linux/man/5-sudo/", "title": "sudo(5)", "description": "sudo.conf – configuration for sudo front end"}
@@ -48050,7 +48050,7 @@
 {"id": 342809, "section": "5", "name": "wtmp", "url": "/docs/linux/man/5-wtmp/", "title": "wtmp(5)", "description": "utmp, wtmp – login records"}
 {"id": 342810, "section": "5", "name": "wvdial-conf", "url": "/docs/linux/man/5-wvdial-conf/", "title": "wvdial-conf(5)", "description": "wvdial.conf – wvdial configuration file"}
 {"id": 342811, "section": "5", "name": "wvdial", "url": "/docs/linux/man/5-wvdial/", "title": "wvdial(5)", "description": "wvdial.conf – wvdial configuration file"}
-{"id": 342812, "section": "5", "name": "x_contexts", "url": "/docs/linux/man/5-x_contexts/", "title": "x_contexts(5)", "description": "selabel_x – userspace SELinux labeling interface and configuration file format for the X Window System contexts backend. This backend is also used to determine the default context for labeling remo..."}
+{"id": 342812, "section": "5", "name": "x_contexts", "url": "/docs/linux/man/5-x_contexts/", "title": "x_contexts(5)", "description": "selabel_x – userspace SELinux labeling interface and configuration file format for the X Window System contexts backend. This backend is also used to determine the default context for labeling remotely connected X..."}
 {"id": 342813, "section": "5", "name": "xawtvrc", "url": "/docs/linux/man/5-xawtvrc/", "title": "xawtvrc(5)", "description": "xawtvrc — TV apps config file"}
 {"id": 342814, "section": "5", "name": "xend-config", "url": "/docs/linux/man/5-xend-config/", "title": "xend-config(5)", "description": "xend-config.sxp – Xen daemon configuration file"}
 {"id": 342815, "section": "5", "name": "xferlog", "url": "/docs/linux/man/5-xferlog/", "title": "xferlog(5)", "description": "xferlog – ProFTPD server logfile"}
@@ -48367,7 +48367,7 @@
 {"id": 343193, "section": "7", "name": "ctdb-tunables", "url": "/docs/linux/man/7-ctdb-tunables/", "title": "ctdb-tunables(7)", "description": "ctdb-tunables – CTDB tunable configuration variables"}
 {"id": 343194, "section": "7", "name": "ctdb", "url": "/docs/linux/man/7-ctdb/", "title": "ctdb(7)", "description": "ctdb – Clustered TDB"}
 {"id": 343195, "section": "7", "name": "custodia", "url": "/docs/linux/man/7-custodia/", "title": "custodia(7)", "description": ""}
-{"id": 343196, "section": "7", "name": "czmq", "url": "/docs/linux/man/7-czmq/", "title": "czmq(7)", "description": "czmq – high-level C binding for ZeroMQ"}
+{"id": 343196, "section": "7", "name": "czmq", "url": "/docs/linux/man/7-czmq/", "title": "czmq(7)", "description": "czmq – Overview of The high-level C binding for 0MQ"}
 {"id": 343197, "section": "7", "name": "daemon", "url": "/docs/linux/man/7-daemon/", "title": "daemon(7)", "description": "daemon – Writing and packaging system daemons"}
 {"id": 343198, "section": "7", "name": "dbus-event", "url": "/docs/linux/man/7-dbus-event/", "title": "dbus-event(7)", "description": "dbus – event signalling that a dbus signal has been emitted"}
 {"id": 343199, "section": "7", "name": "dconf", "url": "/docs/linux/man/7-dconf/", "title": "dconf(7)", "description": "dconf – A configuration system"}
@@ -48612,8 +48612,8 @@
 {"id": 343479, "section": "7", "name": "mdoc", "url": "/docs/linux/man/7-mdoc/", "title": "mdoc(7)", "description": "mdoc – quick reference guide for the -mdoc macro package"}
 {"id": 343480, "section": "7", "name": "mdoc-samples", "url": "/docs/linux/man/7-mdoc-samples/", "title": "mdoc-samples(7)", "description": "' macro is mandatory. If not specified, the headers, footers and page layout defaults will not be set and things will be rather unpleasant. The Sx NAME section consists of at least three items. The..."}
 {"id": 343481, "section": "7", "name": "megatools", "url": "/docs/linux/man/7-megatools/", "title": "megatools(7)", "description": "megatools – Mega.co.nz command line tools"}
-{"id": 343482, "section": "7", "name": "mh-chart", "url": "/docs/linux/man/7-mh-chart/", "title": "mh-chart(7)", "description": "mh-chart – Chart of nmh Commands"}
-{"id": 343483, "section": "7", "name": "mh-mime", "url": "/docs/linux/man/7-mh-mime/", "title": "mh-mime(7)", "description": "mh-mime – Overview of"}
+{"id": 343482, "section": "7", "name": "mh-chart", "url": "/docs/linux/man/7-mh-chart/", "title": "mh-chart(7)", "description": "mh-chart – chart of all nmh commands and their options"}
+{"id": 343483, "section": "7", "name": "mh-mime", "url": "/docs/linux/man/7-mh-mime/", "title": "mh-mime(7)", "description": "mh-mime – overview of nmh MIME message composition and display"}
 {"id": 343484, "section": "7", "name": "mimedefang-notify", "url": "/docs/linux/man/7-mimedefang-notify/", "title": "mimedefang-notify(7)", "description": "mimedefang-notify – Conventions used by"}
 {"id": 343485, "section": "7", "name": "mimedefang-protocol", "url": "/docs/linux/man/7-mimedefang-protocol/", "title": "mimedefang-protocol(7)", "description": "mimedefang-protocol – Conventions used by"}
 {"id": 343486, "section": "7", "name": "mipv6", "url": "/docs/linux/man/7-mipv6/", "title": "mipv6(7)", "description": "mipv6 – Linux Mobile IPv6 protocol extensions"}
@@ -48646,7 +48646,7 @@
 {"id": 343514, "section": "7", "name": "nfs-systemd", "url": "/docs/linux/man/7-nfs-systemd/", "title": "nfs-systemd(7)", "description": "nfs.systemd – managing NFS services through systemd."}
 {"id": 343515, "section": "7", "name": "nfsd", "url": "/docs/linux/man/7-nfsd/", "title": "nfsd(7)", "description": "nfsd – special filesystem for controlling Linux NFS server"}
 {"id": 343516, "section": "7", "name": "nmcli-examples", "url": "/docs/linux/man/7-nmcli-examples/", "title": "nmcli-examples(7)", "description": "nmcli-examples – usage examples of nmcli"}
-{"id": 343517, "section": "7", "name": "nmh", "url": "/docs/linux/man/7-nmh/", "title": "nmh(7)", "description": "nmh – new MH message system"}
+{"id": 343517, "section": "7", "name": "nmh", "url": "/docs/linux/man/7-nmh/", "title": "nmh(7)", "description": "nmh – overview of the new MH message system"}
 {"id": 343518, "section": "7", "name": "notifier", "url": "/docs/linux/man/7-notifier/", "title": "notifier(7)", "description": "notifier – cups notification interface"}
 {"id": 343520, "section": "7", "name": "npm-coding-style", "url": "/docs/linux/man/7-npm-coding-style/", "title": "npm-coding-style(7)", "description": "npm-coding-style – npm's \"funny\" coding style"}
 {"id": 343521, "section": "7", "name": "npm-config", "url": "/docs/linux/man/7-npm-config/", "title": "npm-config(7)", "description": "npm-config – More than you probably want to know about npm configuration"}
@@ -48838,7 +48838,7 @@
 {"id": 343710, "section": "7", "name": "quvi-modules", "url": "/docs/linux/man/7-quvi-modules/", "title": "quvi-modules(7)", "description": "quvi-modules – Overview of the loadable quvi modules"}
 {"id": 343711, "section": "7", "name": "random", "url": "/docs/linux/man/7-random/", "title": "random(7)", "description": "random – overview of interfaces for obtaining randomness"}
 {"id": 343712, "section": "7", "name": "raw", "url": "/docs/linux/man/7-raw/", "title": "raw(7)", "description": "raw – Linux IPv4 raw sockets"}
-{"id": 343713, "section": "7", "name": "rdma_cm", "url": "/docs/linux/man/7-rdma_cm/", "title": "rdma_cm(7)", "description": ""}
+{"id": 343713, "section": "7", "name": "rdma_cm", "url": "/docs/linux/man/7-rdma_cm/", "title": "rdma_cm(7)", "description": "rdma_cm – RDMA communication manager."}
 {"id": 343714, "section": "7", "name": "rdrand-gen", "url": "/docs/linux/man/7-rdrand-gen/", "title": "rdrand-gen(7)", "description": "rdrand-gen – Generate randomness by using RdRand on Intel's CPUs."}
 {"id": 343715, "section": "7", "name": "re_format", "url": "/docs/linux/man/7-re_format/", "title": "re_format(7)", "description": "regex – POSIX.2 regular expressions"}
 {"id": 343717, "section": "7", "name": "regex", "url": "/docs/linux/man/7-regex/", "title": "regex(7)", "description": "regex – POSIX.2 regular expressions"}
@@ -48847,7 +48847,7 @@
 {"id": 343724, "section": "7", "name": "richacl", "url": "/docs/linux/man/7-richacl/", "title": "richacl(7)", "description": "richacl – Rich Access Control Lists"}
 {"id": 343725, "section": "7", "name": "richaclex", "url": "/docs/linux/man/7-richaclex/", "title": "richaclex(7)", "description": "richaclex – RichACL Examples"}
 {"id": 343726, "section": "7", "name": "roff", "url": "/docs/linux/man/7-roff/", "title": "roff(7)", "description": "roff – concepts and history of roff typesetting"}
-{"id": 343730, "section": "7", "name": "rsocket", "url": "/docs/linux/man/7-rsocket/", "title": "rsocket(7)", "description": ""}
+{"id": 343730, "section": "7", "name": "rsocket", "url": "/docs/linux/man/7-rsocket/", "title": "rsocket(7)", "description": "rsocket – RDMA socket API"}
 {"id": 343731, "section": "7", "name": "rtld-audit", "url": "/docs/linux/man/7-rtld-audit/", "title": "rtld-audit(7)", "description": "rtld-audit – auditing API for the dynamic linker"}
 {"id": 343732, "section": "7", "name": "rtnetlink", "url": "/docs/linux/man/7-rtnetlink/", "title": "rtnetlink(7)", "description": "rtnetlink – Linux routing socket"}
 {"id": 343733, "section": "7", "name": "runlevel", "url": "/docs/linux/man/7-runlevel/", "title": "runlevel(7)", "description": "runlevel – event signalling change of system runlevel"}
@@ -48871,7 +48871,7 @@
 {"id": 343761, "section": "7", "name": "signal", "url": "/docs/linux/man/7-signal/", "title": "signal(7)", "description": "signal – overview of signals"}
 {"id": 343762, "section": "7", "name": "smokeping_extend", "url": "/docs/linux/man/7-smokeping_extend/", "title": "smokeping_extend(7)", "description": "smokeping_extend – Notes on extending Smokeping"}
 {"id": 343763, "section": "7", "name": "smokeping_install", "url": "/docs/linux/man/7-smokeping_install/", "title": "smokeping_install(7)", "description": "smokeping_install – How to install SmokePing"}
-{"id": 343764, "section": "7", "name": "smokeping_master_slave", "url": "/docs/linux/man/7-smokeping_master_slave/", "title": "smokeping_master_slave(7)", "description": ""}
+{"id": 343764, "section": "7", "name": "smokeping_master_slave", "url": "/docs/linux/man/7-smokeping_master_slave/", "title": "smokeping_master_slave(7)", "description": "smokeping_master_slave – How to run multiple distributed instances of SmokePing"}
 {"id": 343765, "section": "7", "name": "smokeping_upgrade", "url": "/docs/linux/man/7-smokeping_upgrade/", "title": "smokeping_upgrade(7)", "description": "smokeping_upgrade – Notes on upgrading Smokeping"}
 {"id": 343766, "section": "7", "name": "sock_diag", "url": "/docs/linux/man/7-sock_diag/", "title": "sock_diag(7)", "description": "sock_diag – obtaining information about sockets"}
 {"id": 343767, "section": "7", "name": "socket-event", "url": "/docs/linux/man/7-socket-event/", "title": "socket-event(7)", "description": "socket – event signalling that a socket connection has been made"}
@@ -48935,7 +48935,7 @@
 {"id": 343831, "section": "7", "name": "url", "url": "/docs/linux/man/7-url/", "title": "url(7)", "description": "uri, url, urn – uniform resource identifier (URI), including a URL or URN"}
 {"id": 343832, "section": "7", "name": "urn", "url": "/docs/linux/man/7-urn/", "title": "urn(7)", "description": "uri, url, urn – uniform resource identifier (URI), including a URL or URN"}
 {"id": 343833, "section": "7", "name": "urxvt-ml", "url": "/docs/linux/man/7-urxvt-ml/", "title": "urxvt-ml(7)", "description": "RXVT REFERENCE – FAQ, command sequences and other background information"}
-{"id": 343834, "section": "7", "name": "urxvt", "url": "/docs/linux/man/7-urxvt/", "title": "urxvt(7)", "description": "RXVT REFERENCE – FAQ, command sequences and other background information"}
+{"id": 343834, "section": "7", "name": "urxvt", "url": "/docs/linux/man/7-urxvt/", "title": "urxvt(7)", "description": "RXVT_REFERENCE – FAQ, command sequences and other background information"}
 {"id": 343835, "section": "7", "name": "urxvt256c-ml", "url": "/docs/linux/man/7-urxvt256c-ml/", "title": "urxvt256c-ml(7)", "description": "RXVT REFERENCE – FAQ, command sequences and other background information"}
 {"id": 343836, "section": "7", "name": "urxvt256c", "url": "/docs/linux/man/7-urxvt256c/", "title": "urxvt256c(7)", "description": "RXVT REFERENCE – FAQ, command sequences and other background information"}
 {"id": 343837, "section": "7", "name": "user-keyring", "url": "/docs/linux/man/7-user-keyring/", "title": "user-keyring(7)", "description": "user-keyring – per-user keyring"}
@@ -49130,7 +49130,7 @@
 {"id": 344029, "section": "8", "name": "aoe-version", "url": "/docs/linux/man/8-aoe-version/", "title": "aoe-version(8)", "description": "aoe-version – print AoE-related software version information"}
 {"id": 344030, "section": "8", "name": "aoecfg", "url": "/docs/linux/man/8-aoecfg/", "title": "aoecfg(8)", "description": "aoecfg – manipulate AoE configuration strings"}
 {"id": 344031, "section": "8", "name": "aoeping", "url": "/docs/linux/man/8-aoeping/", "title": "aoeping(8)", "description": "aoeping – simple communication with AoE device"}
-{"id": 344032, "section": "8", "name": "ap", "url": "/docs/linux/man/8-ap/", "title": "ap(8)", "description": "ap – parse addresses RFC 822-style"}
+{"id": 344032, "section": "8", "name": "ap", "url": "/docs/linux/man/8-ap/", "title": "ap(8)", "description": "ap – nmh parser of RFC 822-style addresses"}
 {"id": 344033, "section": "8", "name": "apache2", "url": "/docs/linux/man/8-apache2/", "title": "apache2(8)", "description": "apache2 – Apache Hypertext Transfer Protocol Server"}
 {"id": 344034, "section": "8", "name": "apache2ctl", "url": "/docs/linux/man/8-apache2ctl/", "title": "apache2ctl(8)", "description": "apache2ctl – Apache HTTP server control interface"}
 {"id": 344035, "section": "8", "name": "apache_selinux", "url": "/docs/linux/man/8-apache_selinux/", "title": "apache_selinux(8)", "description": "httpd_selinux – Security Enhanced Linux Policy for the httpd processes"}
@@ -49337,7 +49337,7 @@
 {"id": 344236, "section": "8", "name": "bluetooth_helper_selinux", "url": "/docs/linux/man/8-bluetooth_helper_selinux/", "title": "bluetooth_helper_selinux(8)", "description": "bluetooth_helper_selinux – Security Enhanced Linux Policy for the bluetooth_helper processes"}
 {"id": 344237, "section": "8", "name": "bluetooth_selinux", "url": "/docs/linux/man/8-bluetooth_selinux/", "title": "bluetooth_selinux(8)", "description": "bluetooth_selinux – Security Enhanced Linux Policy for the bluetooth processes"}
 {"id": 344238, "section": "8", "name": "bluetoothd", "url": "/docs/linux/man/8-bluetoothd/", "title": "bluetoothd(8)", "description": "bluetoothd – Bluetooth daemon"}
-{"id": 344239, "section": "8", "name": "bmc-config", "url": "/docs/linux/man/8-bmc-config/", "title": "bmc-config(8)", "description": "bmc-config – configure BMC values"}
+{"id": 344239, "section": "8", "name": "bmc-config", "url": "/docs/linux/man/8-bmc-config/", "title": "bmc-config(8)", "description": "ipmi-config – configure IPMI values"}
 {"id": 344240, "section": "8", "name": "bmc-device", "url": "/docs/linux/man/8-bmc-device/", "title": "bmc-device(8)", "description": "bmc-device – perform advanced BMC commands"}
 {"id": 344241, "section": "8", "name": "bmc-info", "url": "/docs/linux/man/8-bmc-info/", "title": "bmc-info(8)", "description": "bmc-info – display BMC information"}
 {"id": 344242, "section": "8", "name": "bmc-watchdog", "url": "/docs/linux/man/8-bmc-watchdog/", "title": "bmc-watchdog(8)", "description": "bmc-watchdog – BMC watchdog timer daemon and control utility"}
@@ -49495,7 +49495,7 @@
 {"id": 344394, "section": "8", "name": "chcp", "url": "/docs/linux/man/8-chcp/", "title": "chcp(8)", "description": "chcp – change mode of NILFS2 checkpoints"}
 {"id": 344395, "section": "8", "name": "chcpu", "url": "/docs/linux/man/8-chcpu/", "title": "chcpu(8)", "description": "chcpu – configure CPUs"}
 {"id": 344396, "section": "8", "name": "check_forensic", "url": "/docs/linux/man/8-check_forensic/", "title": "check_forensic(8)", "description": "check_forensic – tool to extract mod_log_forensic output from apache log files"}
-{"id": 344397, "section": "8", "name": "check_lft_balance", "url": "/docs/linux/man/8-check_lft_balance/", "title": "check_lft_balance(8)", "description": "CHECK_LFT_BALANCE –"}
+{"id": 344397, "section": "8", "name": "check_lft_balance", "url": "/docs/linux/man/8-check_lft_balance/", "title": "check_lft_balance(8)", "description": "check_lft_balance – check InfiniBand unicast forwarding tables balance"}
 {"id": 344398, "section": "8", "name": "check_linux_bonding", "url": "/docs/linux/man/8-check_linux_bonding/", "title": "check_linux_bonding(8)", "description": "check_linux_bonding – Nagios plugin for checking the status of bonded network interfaces (masters and slaves) on Linux servers."}
 {"id": 344399, "section": "8", "name": "check_openmanage", "url": "/docs/linux/man/8-check_openmanage/", "title": "check_openmanage(8)", "description": "check_openmanage – Nagios plugin for checking the hardware status on Dell servers running OpenManage"}
 {"id": 344400, "section": "8", "name": "checkgid", "url": "/docs/linux/man/8-checkgid/", "title": "checkgid(8)", "description": "checkgid – checks the gid"}
@@ -49887,7 +49887,7 @@
 {"id": 344786, "section": "8", "name": "dovecot_auth_selinux", "url": "/docs/linux/man/8-dovecot_auth_selinux/", "title": "dovecot_auth_selinux(8)", "description": "dovecot_auth_selinux – Security Enhanced Linux Policy for the dovecot_auth processes"}
 {"id": 344787, "section": "8", "name": "dovecot_deliver_selinux", "url": "/docs/linux/man/8-dovecot_deliver_selinux/", "title": "dovecot_deliver_selinux(8)", "description": "dovecot_deliver_selinux – Security Enhanced Linux Policy for the dovecot_deliver processes"}
 {"id": 344788, "section": "8", "name": "dovecot_selinux", "url": "/docs/linux/man/8-dovecot_selinux/", "title": "dovecot_selinux(8)", "description": "dovecot_selinux – Security Enhanced Linux Policy for the dovecot processes"}
-{"id": 344789, "section": "8", "name": "dp", "url": "/docs/linux/man/8-dp/", "title": "dp(8)", "description": "dp – parse dates RFC 822-style"}
+{"id": 344789, "section": "8", "name": "dp", "url": "/docs/linux/man/8-dp/", "title": "dp(8)", "description": "dp – nmh parser of RFC 822-style dates"}
 {"id": 344790, "section": "8", "name": "dpkg-divert", "url": "/docs/linux/man/8-dpkg-divert/", "title": "dpkg-divert(8)", "description": "dpkg-divert – override a package's version of a file"}
 {"id": 344791, "section": "8", "name": "dpkg-preconfigure", "url": "/docs/linux/man/8-dpkg-preconfigure/", "title": "dpkg-preconfigure(8)", "description": "dpkg-preconfigure – let packages ask questions prior to their installation"}
 {"id": 344792, "section": "8", "name": "dpkg-reconfigure", "url": "/docs/linux/man/8-dpkg-reconfigure/", "title": "dpkg-reconfigure(8)", "description": "dpkg-reconfigure – reconfigure an already installed package"}
@@ -50127,7 +50127,7 @@
 {"id": 345026, "section": "8", "name": "flashrom", "url": "/docs/linux/man/8-flashrom/", "title": "flashrom(8)", "description": "flashrom – detect, read, write, verify and erase flash chips"}
 {"id": 345027, "section": "8", "name": "floppy", "url": "/docs/linux/man/8-floppy/", "title": "floppy(8)", "description": "floppy – format floppy disks"}
 {"id": 345028, "section": "8", "name": "flush", "url": "/docs/linux/man/8-flush/", "title": "flush(8)", "description": "flush – Postfix fast flush server"}
-{"id": 345029, "section": "8", "name": "fmtdump", "url": "/docs/linux/man/8-fmtdump/", "title": "fmtdump(8)", "description": "fmtdump – decode nmh format files"}
+{"id": 345029, "section": "8", "name": "fmtdump", "url": "/docs/linux/man/8-fmtdump/", "title": "fmtdump(8)", "description": "fmtdump – decode nmh's mh-format(5) files"}
 {"id": 345030, "section": "8", "name": "foghorn_selinux", "url": "/docs/linux/man/8-foghorn_selinux/", "title": "foghorn_selinux(8)", "description": "foghorn_selinux – Security Enhanced Linux Policy for the foghorn processes"}
 {"id": 345031, "section": "8", "name": "foomatic-addpjloptions", "url": "/docs/linux/man/8-foomatic-addpjloptions/", "title": "foomatic-addpjloptions(8)", "description": "foomatic-addpjloptions – Format PJL option information the for foomatic database"}
 {"id": 345032, "section": "8", "name": "foomatic-getpjloptions", "url": "/docs/linux/man/8-foomatic-getpjloptions/", "title": "foomatic-getpjloptions(8)", "description": "foomatic-getpjloptions – <put a short description here>"}
@@ -50481,7 +50481,7 @@
 {"id": 345380, "section": "8", "name": "i386", "url": "/docs/linux/man/8-i386/", "title": "i386(8)", "description": "setarch – change reported architecture in new program environment and/or set personality flags"}
 {"id": 345381, "section": "8", "name": "ialarms", "url": "/docs/linux/man/8-ialarms/", "title": "ialarms(8)", "description": "ipmiutil_alarms – display and set alarm indicators"}
 {"id": 345382, "section": "8", "name": "ibaddr", "url": "/docs/linux/man/8-ibaddr/", "title": "ibaddr(8)", "description": "IBADDR – query InfiniBand address(es)"}
-{"id": 345383, "section": "8", "name": "ibcacheedit", "url": "/docs/linux/man/8-ibcacheedit/", "title": "ibcacheedit(8)", "description": "IBCACHEEDIT –"}
+{"id": 345383, "section": "8", "name": "ibcacheedit", "url": "/docs/linux/man/8-ibcacheedit/", "title": "ibcacheedit(8)", "description": "ibcacheedit – edit an ibnetdiscover cache"}
 {"id": 345384, "section": "8", "name": "ibccconfig", "url": "/docs/linux/man/8-ibccconfig/", "title": "ibccconfig(8)", "description": "IBCCCONFIG – configure congestion control settings"}
 {"id": 345385, "section": "8", "name": "ibccquery", "url": "/docs/linux/man/8-ibccquery/", "title": "ibccquery(8)", "description": "IBCCQUERY – query congestion control settings/info"}
 {"id": 345386, "section": "8", "name": "ibfindnodesusing", "url": "/docs/linux/man/8-ibfindnodesusing/", "title": "ibfindnodesusing(8)", "description": "IBFINDNODESUSING –"}

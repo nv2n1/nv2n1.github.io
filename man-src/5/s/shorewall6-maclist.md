@@ -4,60 +4,48 @@ name: "shorewall6-maclist"
 section: "5"
 letter: "s"
 url: "/docs/linux/man/5-shorewall6-maclist/"
-description: "maclist - shorewall6 MAC Verification file"
+description: "maclist – Shorewall MAC Verification file"
 ---
 
-maclist - shorewall6 MAC Verification file
-
-<h2>Synopsis</h2>
-
-<dl><dt> <b>/etc/shorewall6/maclist</b></dt></dl>
-
-<h2>Description</h2>
-
-<dd>This file is used to define the MAC addresses and optionally their associated IPv6 addresses to be allowed to use the specified interface. The feature is enabled by using the <b>maclist</b> option in the m[blue]<b>shorewall6-interfaces</b>m[][1](5) or m[blue]<b>shorewall6-hosts</b>m[][2](5) configuration file. 
-
- The columns in the file are as follows. 
-
- <b>DISPOSITION</b> - {<b>ACCEPT</b>|<b>DROP</b>|<b>REJECT</b>}[<b>:</b><i>log-level</i>]
-</dd><dl><dd><b>ACCEPT</b> or <b>DROP</b> (if MACLIST_TABLE=filter in m[blue]<b>shorewall6.conf</b>m[][3](5), then REJECT is also allowed). If specified, the <i>log-level</i> causes packets matching the rule to be logged at that level.</dd></dl>
- 
-
- <b>INTERFACE</b> - <i>interface</i>
-<dl><dd>Network <i>interface</i> to a host.</dd></dl>
- 
-
- <b>MAC</b> - <i>address</i>
-<dl><dd>MAC <i>address</i> of the host -- you do not need to use the shorewall6 format for MAC addresses here. If <b>IP ADDRESSES</b> is supplied then <b>MAC</b> can be supplied as a dash (<b>-</b>)</dd></dl>
- 
-
- <b>IP ADDRESSES</b> (Optional) - [<i>address</i>[<b>,</b><i>address</i>]...]
-<dl><dd>If specified, both the MAC and IP address must match. This column can contain a comma-separated list of host and/or subnet addresses. If your kernel and ip6tables have iprange match support then IP address ranges are also allowed. Similarly, if your kernel and ip6tables include ipset support than set names (prefixed by &quot;+&quot;) are also allowed.</dd></dl>
-
-<h2>Files</h2>
-
-/etc/shorewall6/maclist
-
-<h2>See Also</h2>
-
-m[blue]<b><a rel="nofollow" HREF="http://www.shorewall.net/MAC_Validation.html">http://www.shorewall.net/MAC_Validation.html</a></b>m[][4] 
-
- m[blue]<b><a rel="nofollow" HREF="http://www.shorewall.net/configuration_file_basics.htm#Pairs">http://www.shorewall.net/configuration_file_basics.htm#Pairs</a></b>m[][5] 
-
- <a HREF="/docs/linux/man/8-shorewall6/">shorewall6</a>(8), <a HREF="/docs/linux/man/5-shorewall6-accounting/">shorewall6-accounting</a>(5), <a HREF="/docs/linux/man/5-shorewall6-actions/">shorewall6-actions</a>(5), shorewall6-blacklist(5), <a HREF="/docs/linux/man/5-shorewall6-hosts/">shorewall6-hosts</a>(5), <a HREF="/docs/linux/man/5-shorewall6-interfaces/">shorewall6-interfaces</a>(5), <a HREF="/docs/linux/man/5-shorewall6-netmap/">shorewall6-netmap</a>(5),<a HREF="/docs/linux/man/5-shorewall6-params/">shorewall6-params</a>(5), <a HREF="/docs/linux/man/5-shorewall6-policy/">shorewall6-policy</a>(5), <a HREF="/docs/linux/man/5-shorewall6-providers/">shorewall6-providers</a>(5), <a HREF="/docs/linux/man/5-shorewall6-rtrules/">shorewall6-rtrules</a>(5), shorewall6-routestopped(5), <a HREF="/docs/linux/man/5-shorewall6-rules/">shorewall6-rules</a>(5), <a HREF="/docs/linux/man/5-shorewall6-conf/">shorewall6.conf</a>(5), <a HREF="/docs/linux/man/5-shorewall6-secmarks/">shorewall6-secmarks</a>(5), <a HREF="/docs/linux/man/5-shorewall6-tcclasses/">shorewall6-tcclasses</a>(5), <a HREF="/docs/linux/man/5-shorewall6-tcdevices/">shorewall6-tcdevices</a>(5), <a HREF="/docs/linux/man/5-shorewall6-mangle/">shorewall6-mangle</a>(5), shorewall6-tos(5), <a HREF="/docs/linux/man/5-shorewall6-tunnels/">shorewall6-tunnels</a>(5), <a HREF="/docs/linux/man/5-shorewall6-zones/">shorewall6-zones</a>(5)
-
-<h2>Notes</h2>
-
-<dl><dt> 1.
-</dt><dd>shorewall6-interfaces
-</dd><dl><dd><a rel="nofollow" HREF="http://www.shorewall.net/manpages6/shorewall6-interfaces.html">http://www.shorewall.net/manpages6/shorewall6-interfaces.html</a></dd></dl><dt> 2.
-</dt><dd>shorewall6-hosts
-</dd><dl><dd><a rel="nofollow" HREF="http://www.shorewall.net/manpages6/shorewall6-hosts.html">http://www.shorewall.net/manpages6/shorewall6-hosts.html</a></dd></dl><dt> 3.
-</dt><dd>shorewall6.conf
-</dd><dl><dd><a rel="nofollow" HREF="http://www.shorewall.net/manpages6/shorewall6.conf.html">http://www.shorewall.net/manpages6/shorewall6.conf.html</a></dd></dl><dt> 4.
-</dt><dd><a rel="nofollow" HREF="http://www.shorewall.net/MAC_Validation.html">http://www.shorewall.net/MAC_Validation.html</a>
-</dd><dl><dd><a rel="nofollow" HREF="http://www.shorewall.net/MAC_Validation.html">http://www.shorewall.net/MAC_Validation.html</a></dd></dl><dt> 5.
-</dt><dd><a rel="nofollow" HREF="http://www.shorewall.net/configuration_file_basics.htm#Pairs">http://www.shorewall.net/configuration_file_basics.htm#Pairs</a>
-</dd><dl><dd><a rel="nofollow" HREF="http://www.shorewall.net/configuration_file_basics.htm#Pairs">http://www.shorewall.net/configuration_file_basics.htm#Pairs</a></dd></dl>
- 
+<p>maclist – Shorewall MAC Verification file</p> <h2>SYNOPSIS</h2>
+<pre><code>/etc/shorewall[6]/maclist</code></pre><h2>DESCRIPTION</h2>
+<p>This file is used to define the MAC addresses and optionally their associated IP addresses to be allowed to use the specified interface. The feature is enabled by using the <b>maclist</b> option in the <b>shorewall-interfaces</b>[1](5) or <b>shorewall-hosts</b>[2](5) configuration file.</p>
+<p>The columns in the file are as follows (where the column name is followed by a different name in parentheses, the different name is used in the alternate specification syntax).</p>
+<p><b>DISPOSITION</b> - {<b>ACCEPT</b>|<b>DROP</b>|<b>REJECT</b>}[<b>:</b><i>log-level</i>]</p>
+<p><b>ACCEPT</b> or <b>DROP</b> (if MACLIST_TABLE=filter in <b>shorewall.conf</b>[3](5), then REJECT is also allowed). If specified, the <i>log-level</i> causes packets matching the rule to be logged at that level.</p>
+<p><b>INTERFACE</b> - <i>interface</i></p>
+<p>Network <i>interface</i> to a host.</p>
+<p><b>MAC</b> - <i>address</i></p>
+<p>MAC <i>address</i> of the host -- you do not need to use the Shorewall format for MAC addresses here. If <b>IP ADDRESSES</b> is supplied then <b>MAC</b> can be supplied as a dash (<b>-</b>)</p>
+<p><b>IP ADDRESSES</b> (addresses) - [<i>address</i>[<b>,</b><i>address</i>]...]</p>
+<p>Optional - if specified, both the MAC and IP address must match. This column can contain a comma-separated list of host and/or subnet addresses. If your kernel and iptables have iprange match support then IP address ranges are also allowed. Similarly, if your kernel and iptables include ipset support than set names (prefixed by &quot;+&quot;) are also allowed.</p> <h2>FILES</h2>
+<p>/etc/shorewall/maclist</p>
+<p>/etc/shorewall6/maclist</p> <h2>SEE ALSO</h2>
+<p><b>https://shorewall.org/MAC_Validation.html</b>[4]</p>
+<p><b>https://shorewall.org/configuration_file_basics.htm#Pairs</b>[5]</p>
+<p><a href="/docs/linux/man/8-shorewall/">shorewall</a>(8)</p> <h2>NOTES</h2>
+<dl> 
+<dt> 1.</dt> 
+<dd>shorewall-interfaces</dd>
 </dl>
+<p>https://shorewall.org/manpages/shorewall-interfaces.html</p>
+<dl> 
+<dt> 2.</dt> 
+<dd>shorewall-hosts</dd>
+</dl>
+<p>https://shorewall.org/manpages/shorewall-hosts.html</p>
+<dl> 
+<dt> 3.</dt> 
+<dd>shorewall.conf</dd>
+</dl>
+<p>https://shorewall.org/manpages/shorewall.conf.html</p>
+<dl> 
+<dt> 4.</dt> 
+<dd>https://shorewall.org/MAC_Validation.html</dd>
+</dl>
+<p>https://shorewall.org/MAC_Validation.html</p>
+<dl> 
+<dt> 5.</dt> 
+<dd>https://shorewall.org/configuration_file_basics.htm#Pairs</dd>
+</dl>
+<p>https://shorewall.org/configuration_file_basics.htm#Pairs</p>

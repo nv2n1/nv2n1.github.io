@@ -7,27 +7,29 @@ url: "/docs/linux/man/8-grub-mkdevicemap/"
 description: "grub-mkdevicemap – make a device map file automatically"
 ---
 
-<p>grub-mkdevicemap &#8211; make a device map file automatically</p>
-<h2>Synopsis</h2>
-<p><code>grub-mkdevicemap</code> [<i>OPTION</i>]&#8230;</p>
-<h2>Description</h2>
+<p>grub-mkdevicemap – make a device map file automatically</p> <h2>SYNOPSIS</h2>
+<pre><code>grub-mkdevicemap [OPTION]...</code></pre><h2>DESCRIPTION</h2>
 <p>Generate a device map file automatically.</p>
-<dl>
-<dt><code>-n</code>, <code>--no-floppy</code></dt>
+<dl> 
+<dt><b>-n</b>, <b>--no-floppy</b></dt> 
 <dd>do not probe any floppy drive</dd>
-<dt> <code>-s</code>, <code>--probe-second-floppy</code> probe the second floppy drive</dt>
-<dt><code>-m</code>, <code>--device-map</code>=<i>FILE</i></dt>
-<dd>use FILE as the device map [default=/boot/grub/device.map]</dd>
-<dt><code>-h</code>, <code>--help</code></dt>
-<dd>display this message and exit</dd>
-<dt><code>-V</code>, <code>--version</code></dt>
-<dd>print version information and exit</dd>
-<dt><code>-v</code>, <code>--verbose</code></dt>
-<dd>print verbose messages</dd></dl>
-<h2>Reporting Bugs</h2>
-<p>Report bugs to &lt;bug-grub [at] gnu.org&gt;.</p>
-<h2>See Also</h2>
-<p><code><a href="/docs/linux/man/8-grub-probe/">grub-probe</a></code>(8) The full documentation for <code>grub-mkdevicemap</code> is maintained as a Texinfo manual. If the <code>info</code> and <code>grub-mkdevicemap</code> programs are properly installed at your site, the command</p>
-<dl>
-<dd><code>info grub-mkdevicemap</code></dd></dl>
-<p> should give you access to the complete manual. </p>
+</dl>
+<p><b>-s</b>, <b>--probe-second-floppy</b> probe the second floppy drive</p>
+<dl> 
+<dt><b>-m</b>, <b>--device-map</b>=<i>FILE</i></dt> 
+<dd>use FILE as the device map [default=/boot/grub/device.map]</dd> 
+<dt><b>-h</b>, <b>--help</b></dt> 
+<dd>display this message and exit</dd> 
+<dt><b>-V</b>, <b>--version</b></dt> 
+<dd>print version information and exit</dd> 
+<dt><b>-v</b>, <b>--verbose</b></dt> 
+<dd>print verbose messages</dd>
+</dl> <h2>REPORTING BUGS</h2>
+<p>Report bugs to &lt;bug-grub@gnu.org&gt;.</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/8-grub-probe/">grub-probe</a></b>(8)</p>
+<p>The full documentation for <b>grub-mkdevicemap</b> is maintained as a Texinfo manual. If the <b>info</b> and <b>grub-mkdevicemap</b> programs are properly installed at your site, the command</p>
+<dl> 
+ 
+<dd><b>info grub-mkdevicemap</b></dd>
+</dl>
+<p>should give you access to the complete manual.</p>

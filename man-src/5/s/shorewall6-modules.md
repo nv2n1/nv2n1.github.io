@@ -4,34 +4,37 @@ name: "shorewall6-modules"
 section: "5"
 letter: "s"
 url: "/docs/linux/man/5-shorewall6-modules/"
-description: "modules - shorewall6 file"
+description: "modules – Shorewall file"
 ---
 
-modules - shorewall6 file
+<p>modules – Shorewall file</p> <h2>SYNOPSIS</h2>
+<p>/usr/share/shorewall[6]/modules</p><p>/usr/share/shorewall[6]/helpers</p><h2>DESCRIPTION</h2>
+<p>These files specify which kernel modules Shorewall will load before trying to determine your iptables/kernel's capabilities.</p>
+<p>The modules file is used when LOAD_HELPERS_ONLY=No in <b>shorewall.conf</b>[1](8); the helpers file is used when LOAD_HELPERS_ONLY=Yes</p>
 
-<h2>Synopsis</h2>
-
-<dl><dt> <b>/usr/share/shorewall6/modules</b>
-</dt><dt> <b>/usr/share/shorewall6/helpers</b></dt></dl>
-
-<h2>Description</h2>
-
-<dd>These files specify which kernel modules shorewall6 will load before trying to determine your ip6tables/kernel's capabilities. The modules file is used when LOAD_HELPERS_ONLY=No in m[blue]<b>shorewall6.conf</b>m[][1](5); the helpers file is used when LOAD_HELPERS_ONLY=Yes. Each record in the files has the following format:
-</dd><dl><dt> <b>loadmodule</b> <i>modulename</i> [<i>moduleoption</i>...]</dt></dl><dd>The <i>modulename</i> names a kernel module (without suffix). shorewall6 will search for modules based on your MODULESDIR and MODULE_SUFFIX settings in m[blue]<b>shorewall6.conf</b>m[][1](5). The <i>moduleoption</i>s are passed to modprobe (if installed) or to insmod. The /usr/share/shorewall6/modules file contains a large number of modules. Users are encouraged to copy the file to /etc/shorewall6/modules and modify the copy to load only the modules required or use LOAD_HELPERS_ONLY=Yes..if n
-</dd><dl><dd> <b>Note</b>  
- If you build monolithic kernels and have not installed module-init-tools, then create an empty /etc/shorewall6/modules file; that will prevent shorewall6 from trying to load modules at all. 
-<h2>Example</h2>
-loadmodule ip_conntrack_ftp ports=21,221
-<h2>Files</h2>
-/usr/share/shorewall6/modules 
- /usr/share/shorewall6/helpers 
- /etc/shorewall6/modules 
- /etc/shorewall6/helpers
-<h2>See Also</h2>
-<a HREF="/docs/linux/man/8-shorewall6/">shorewall6</a>(8), <a HREF="/docs/linux/man/5-shorewall6-accounting/">shorewall6-accounting</a>(5), <a HREF="/docs/linux/man/5-shorewall6-actions/">shorewall6-actions</a>(5), shorewall6-blacklist(5), <a HREF="/docs/linux/man/5-shorewall6-hosts/">shorewall6-hosts</a>(5), <a HREF="/docs/linux/man/5-shorewall6-interfaces/">shorewall6-interfaces</a>(5), <a HREF="/docs/linux/man/5-shorewall6-maclist/">shorewall6-maclist</a>(5), <a HREF="/docs/linux/man/5-shorewall6-netmap/">shorewall6-netmap</a>(5),<a HREF="/docs/linux/man/5-shorewall6-params/">shorewall6-params</a>(5), <a HREF="/docs/linux/man/5-shorewall6-policy/">shorewall6-policy</a>(5), <a HREF="/docs/linux/man/5-shorewall6-providers/">shorewall6-providers</a>(5), <a HREF="/docs/linux/man/5-shorewall6-rtrules/">shorewall6-rtrules</a>(5), shorewall6-routestopped(5), <a HREF="/docs/linux/man/5-shorewall6-rules/">shorewall6-rules</a>(5), <a HREF="/docs/linux/man/5-shorewall6-conf/">shorewall6.conf</a>(5), <a HREF="/docs/linux/man/5-shorewall6-secmarks/">shorewall6-secmarks</a>(5), <a HREF="/docs/linux/man/5-shorewall6-tcclasses/">shorewall6-tcclasses</a>(5), <a HREF="/docs/linux/man/5-shorewall6-tcdevices/">shorewall6-tcdevices</a>(5), <a HREF="/docs/linux/man/5-shorewall6-mangle/">shorewall6-mangle</a>(5), shorewall6-tos(5), <a HREF="/docs/linux/man/5-shorewall6-tunnels/">shorewall6-tunnels</a>(5), <a HREF="/docs/linux/man/5-shorewall6-zones/">shorewall6-zones</a>(5)
-<h2>Notes</h2>
-</dd><dl><dt> 1.
-</dt><dd>shorewall6.conf
-</dd><dl><dd><a rel="nofollow" HREF="http://www.shorewall.net/manpages6/shorewall6.conf.html">http://www.shorewall.net/manpages6/shorewall6.conf.html</a></dd></dl>
- 
-</dl></dl>
+<p><br/>
+<b>Important</b>
+</p><p>Beginning with Shorewall 5.2.3, the LOAD_HELPERS_ONLY option has been removed and the behavior is the same as if LOAD_HELPERS_ONLY=Yes was specified.</p>
+ <p>Each record in the files has the following format:</p>
+<p><b>loadmodule</b> <i>modulename</i> [<i>moduleoption</i>...]</p>
+<p>The <i>modulename</i> names a kernel module (without suffix). Shorewall will search for modules based on your MODULESDIR setting in <b>shorewall.conf</b>[1](8). The <i>moduleoption</i>s are passed to modprobe (if installed) or to insmod.</p>
+<p>The /usr/share/shorewall/modules file contains a large number of modules. Users are encouraged to copy the file to /etc/shorewall/modules and modify the copy to load only the modules required or to use LOAD_HELPERS_ONLY=Yes..if n .sp</p>
+<p><br/>
+<b>Note</b>
+</p><p>If you build monolithic kernels and have not installed module-init-tools, then create an empty /etc/shorewall/modules file; that will prevent Shorewall from trying to load modules at all.</p>
+ <h2>EXAMPLE</h2>
+<p>loadmodule ip_conntrack_ftp ports=21,221</p> <h2>FILES</h2>
+<p>/usr/share/shorewall/modules</p>
+<p>/usr/share/shorewall/helpers</p>
+<p>/etc/shorewall/modules</p>
+<p>/etc/shorewall/helpers</p>
+<p>/usr/share/shorewall6/modules</p>
+<p>/usr/share/shorewall6/helpers</p>
+<p>/etc/shorewall6/modules</p>
+<p>/etc/shorewall6/helpers</p> <h2>SEE ALSO</h2>
+<p><a href="/docs/linux/man/8-shorewall/">shorewall</a>(8)</p> <h2>NOTES</h2>
+<dl> 
+<dt> 1.</dt> 
+<dd>shorewall.conf</dd>
+</dl>
+<p>https://shorewall.org/manpages/shorewall.conf.html</p>

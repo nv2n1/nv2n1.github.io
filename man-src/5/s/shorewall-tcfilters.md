@@ -7,158 +7,126 @@ url: "/docs/linux/man/5-shorewall-tcfilters/"
 description: "tcfilters – Shorewall u32/basic classifier rules file"
 ---
 
-<p>tcfilters &#8211; Shorewall u32/basic classifier rules file</p>
-<h2>Synopsis</h2>
-<dl>
-<dt> <code>/etc/shorewall/tcfilters</code></dt></dl>
-<h2>Description</h2>
-<dd>Entries in this file cause packets to be classified for traffic shaping. </dd>
-<p> Beginning with Shorewall 4.4.15, the file may contain entries for both IPv4 and IPv6. By default, all rules apply to IPv4 but that can be changed by inserting a line as follows: </p>
-<p> IPV4</p>
-<dl>
-<dd>Following entries apply to IPv4.</dd></dl>
-<p> IPV6</p>
-<dl>
-<dd>Following entries apply to IPv6</dd></dl>
-<p> ALL</p>
-<dl>
-<dd>Following entries apply to both IPv4 and IPv6. Each entry is processed twice; once for IPv4 and once for IPv6.</dd></dl>
-<p> The columns in the file are as follows (where the column name is followed by a different name in parentheses, the different name is used in the alternate specification syntax). </p>
-<p> <code>CLASS</code> &#8211; <i>interface</i><code>:</code><i>class</i></p>
-<dl>
-<dd>The name or number of an interface defined in m[blue]<code>shorewall-tcdevices</code>m[][1](5) followed by a <i>class</i> number defined for that interface in m[blue]<code>shorewall-tcclasses</code>m[][2](5).</dd></dl>
-<p> <code>SOURCE</code> &#8211; {<code>--</code>|<i>address</i>|+<i>ipset</i>}</p>
-<dl>
-<dd>Source of the packet. May be a host or network <i>address</i>. DNS names are not allowed. Beginning with Shorewall 4.6.0, an ipset name (prefixed with &#8216;+&#8217;) may be used if your kernel and ip6tables have the Basic Ematch capability and you set BASIC_FILTERS=Yes in m[blue]<code>shorewall.conf (5)</code>m[][3]. The ipset name may optionally be followed by a number or a comma separated list of src and/or dst enclosed in square brackets ([&#8230;]). See m[blue]<code><a href="/docs/linux/man/5-shorewall-ipsets/">shorewall-ipsets</a>(5)</code>m[][4] for details.</dd></dl>
-<p> <code>DEST</code> &#8211; {<code>--</code>|<i>address</i>|+<i>ipset</i>}</p>
-<dl>
-<dd>Destination of the packet. May be a host or network <i>address</i>. DNS names are not allowed. Beginning with Shorewall 4.6.0, an ipset name (prefixed with &#8216;+&#8217;) may be used if your kernel and ip6tables have the Basic Ematch capability and you set BASIC_FILTERS=Yes in m[blue]<code>shorewall.conf (5)</code>m[][3]. The ipset name may optionally be followed by a number or a comma separated list of src and/or dst enclosed in square brackets ([&#8230;]). See m[blue]<code><a href="/docs/linux/man/5-shorewall-ipsets/">shorewall-ipsets</a>(5)</code>m[][4] for details. </dd>
-<p> You may exclude certain hosts from the set already defined through use of an <i>exclusion</i> (see m[blue]<code>shorewall-exclusion</code>m[][5](5)).</dl>
-<p> <code>PROTO</code> &#8211; {<code>--</code>|{<i>protocol-number</i>|<i>protocol-name</i>|<code>all}[,&#8230;]}</code></p>
-<dl>
-<dd>Protocol. </dd>
-<p> Beginning with Shorewall 4.5.12, this column can accept a comma-separated list of protocols.</dl>
-<p> <code>DPORT</code> &#8211; [<code>--</code>|<i>port-name-or-number</i>]</p>
-<dl>
-<dd>Optional destination Ports. A Port name (from <a href="/docs/linux/man/5-services/">services</a>(5)) or a <i>port number</i>; if the protocol is <code>icmp</code>, this column is interpreted as the destination icmp-type(s). </dd>
-<p> This column was previously labelled DEST PORT(S).</dl>
-<p> <code>SPORT</code> &#8211; [<code>--</code>|<i>port-name-or-number</i>]</p>
-<dl>
-<dd>Optional source port. </dd>
-<p> This column was previously labelled SOURCE PORT(S).</dl>
-<p> <code>TOS</code> (Optional) &#8211; [<code>--</code>|<i>tos</i>]</p>
-<dl>
-<dd>Specifies the value of the TOS field. The <i>tos</i> value can be any of the following: </dd>
-<dl>
-<dd>&bull; <code>tos-minimize-delay</code></dd></dl>
-<dl>
-<dd>&bull; <code>tos-maximize-throughput</code></dd></dl>
-<dl>
-<dd>&bull; <code>tos-maximize-reliability</code></dd></dl>
-<dl>
-<dd>&bull; <code>tos-minimize-cost</code></dd></dl>
-<dl>
-<dd>&bull; <code>tos-normal-service</code></dd></dl>
-<dl>
-<dd>&bull; <i>hex-number</i></dd></dl>
-<dl>
-<dd>&bull; <i>hex-number</i>/<i>hex-number</i></dd></dl>
-<p> The <i>hex-number</i>s must be exactly two digits (e.g., 0x04)x.</dl>
-<p> <code>LENGTH</code> &#8211; [<code>--</code>|<i>number</i>]</p>
-<dl>
-<dd>Optional &#8211; Must be a power of 2 between 32 and 8192 inclusive. Packets with a total length that is strictly less than the specified <i>number</i> will match the rule.</dd></dl>
-<p> <code>PRIORITY</code> &#8211; [<code>--</code>|<i>priority</i>]</p>
-<dl>
-<dd>Added in Shorewall 4.5.8. Specifies the rule <i>priority</i>. The <i>priority</i> value must be &gt; 0 and &lt;= 65535. </dd>
-<p> When a <i>priority</i> is not given: </p>
-<dl>
-<dd>&bull; For Shorewall versions prior to 4.5.8 &#8211; all filters have priority 10.</dd></dl>
-<dl>
-<dd>&bull; For Shorewall 4.5.8 and later &#8211; for each device, the compiler maintains a high-water priority with an initial value of 0. When a filter has no <i>priority</i>, the high-water priority is incremented by 1 and assigned to the filter. When a <i>priority</i> greater than the high-water priority is entered in this column, the high-water priority is set to the specified <i>priority</i>. An attempt to assign a priority value greater than 65535 (explicitly or implicitly) raises an error.</dd></dl>
-<p> The default priority values used by other Shorewall-generated filters are as follows: </p>
-<dl>
-<dd>&bull; Classify by packet mark &#8211; ( <i>class priority</i> &lt;&lt; 8 ) | 20.</dd></dl>
-<dl>
-<dd>&bull; Ingress policing &#8211; 10</dd></dl>
-<dl>
-<dd>&bull; Simple TC ACK packets &#8211; 1</dd></dl>
-<dl>
-<dd>&bull; Complex TC ACK packets &#8211; ( <i>class priority</i> &lt;&lt; 8 ) | 10.</dd></dl>
-<dl>
-<dd>&bull; Classify by TOS &#8211; ( <i>class priority</i> &lt;&lt; 8 ) | 15.</dd></dl>
-<dl>
-<dd>&bull; Class with &#8216;occurs&#8217; &#8211; 65535</dd></dl>
-</dl>
-<h2>Example</h2>
-<p>Example 1:</p>
-<dl>
-<dd>Place all &#8216;ping&#8217; traffic on interface 1 in class 10. Note that ALL cannot be used because IPv4 ICMP and IPv6 ICMP are two different protocols. </dd>
-<dl>
-<dd>
-<pre> #CLASS SOURCE DEST PROTO DPORT
- IPV4
- 1:10 0.0.0.0/0 0.0.0.0/0 icmp echo-request
- 1:10 0.0.0.0/0 0.0.0.0/0 icmp echo-reply
- IPV6
- 1:10 ::/0 ::/0 icmp6 echo-request
- 1:10 ::/0 ::/0 icmp6 echo-reply</pre>
-</dd></dl>
-</dl>
-<p> Example 2:</p>
-<dl>
-<dd>Add two filters with priority 10 (Shorewall 4.5.8 or later). </dd>
-<dl>
-<dd>
-<pre> #CLASS SOURCE DEST PROTO DPORT PRIORITY
- IPV4
- 1:10 0.0.0.0/0 0.0.0.0/0 icmp echo-request 10
- 1:10 0.0.0.0/0 0.0.0.0/0 icmp echo-reply 10</pre>
-</dd></dl>
-</dl>
-<h2>Files</h2>
+<p>tcfilters – Shorewall u32/basic classifier rules file</p> <h2>SYNOPSIS</h2>
+<pre><code>/etc/shorewall[6]/tcfilters</code></pre><h2>DESCRIPTION</h2>
+<p>Entries in this file cause packets to be classified for traffic shaping.</p>
+<p>Beginning with Shorewall 4.4.15, the file may contain entries for both IPv4 and IPv6. By default, all rules apply to IPv4 but that can be changed by inserting a line as follows:</p>
+<p>IPV4</p>
+<p>Following entries apply to IPv4.</p>
+<p>IPV6</p>
+<p>Following entries apply to IPv6</p>
+<p>ALL</p>
+<p>Following entries apply to both IPv4 and IPv6. Each entry is processed twice; once for IPv4 and once for IPv6.</p>
+<p>The columns in the file are as follows (where the column name is followed by a different name in parentheses, the different name is used in the alternate specification syntax).</p>
+<p><b>CLASS</b> - <i>interface</i><b>:</b><i>class</i></p>
+<p>The name or number of an interface defined in <b>shorewall-tcdevices</b>[1](5) followed by a <i>class</i> number defined for that interface in <b>shorewall-tcclasses</b>[2](5).</p>
+<p><b>SOURCE</b> - {<b>-</b>|<i>address</i>|+<i>ipset</i>}</p>
+<p>Source of the packet. May be a host or network <i>address</i>. DNS names are not allowed. Beginning with Shorewall 4.6.0, an ipset name (prefixed with '+') may be used if your kernel and ip6tables have the Basic Ematch capability and you set BASIC_FILTERS=Yes in <b>shorewall.conf (5)</b>[3]. The ipset name may optionally be followed by a number or a comma separated list of src and/or dst enclosed in square brackets ([...]). See <b><a href="/docs/linux/man/5-shorewall-ipsets/">shorewall-ipsets</a>(5)</b>[4] for details.</p>
+<p><b>DEST</b> - {<b>-</b>|<i>address</i>|+<i>ipset</i>}</p>
+<p>Destination of the packet. May be a host or network <i>address</i>. DNS names are not allowed. Beginning with Shorewall 4.6.0, an ipset name (prefixed with '+') may be used if your kernel and ip6tables have the Basic Ematch capability and you set BASIC_FILTERS=Yes in <b>shorewall.conf (5)</b>[3]. The ipset name may optionally be followed by a number or a comma separated list of src and/or dst enclosed in square brackets ([...]). See <b><a href="/docs/linux/man/5-shorewall-ipsets/">shorewall-ipsets</a>(5)</b>[4] for details.</p><p>You may exclude certain hosts from the set already defined through use of an <i>exclusion</i> (see <b>shorewall-exclusion</b>[5](5)).</p> <p><b>PROTO</b> - {<b>-</b>|{<i>protocol-number</i>|<i>protocol-name</i>|<b>all}[,...]}</b></p>
+<p>Protocol.</p><p>Beginning with Shorewall 4.5.12, this column can accept a comma-separated list of protocols.</p> <p><b>DPORT</b> - [<b>-</b>|<i>port-name-or-number</i>]</p>
+<p>Optional destination Ports. A Port name (from <a href="/docs/linux/man/5-services/">services</a>(5)) or a <i>port number</i>; if the protocol is <b>icmp</b>, this column is interpreted as the destination icmp-type(s).</p><p>This column was previously labelled DEST PORT(S).</p> <p><b>SPORT</b> - [<b>-</b>|<i>port-name-or-number</i>]</p>
+<p>Optional source port.</p><p>This column was previously labelled SOURCE PORT(S).</p> <p><b>TOS</b> (Optional) - [<b>-</b>|<i>tos</i>]</p>
+<p>Specifies the value of the TOS field. The <i>tos</i> value can be any of the following:</p>
+<p>•<b>tos-minimize-delay</b></p>
+
+<p>•<b>tos-maximize-throughput</b></p>
+
+<p>•<b>tos-maximize-reliability</b></p>
+
+<p>•<b>tos-minimize-cost</b></p>
+
+<p>•<b>tos-normal-service</b></p>
+
+<p>•<i>hex-number</i></p>
+
+<p>•<i>hex-number</i>/<i>hex-number</i></p>
+<p>The <i>hex-number</i>s must be exactly two digits (e.g., 0x04)x.</p> <p><b>LENGTH</b> - [<b>-</b>|<i>number</i>]</p>
+<p>Optional - Must be a power of 2 between 32 and 8192 inclusive. Packets with a total length that is strictly less than the specified <i>number</i> will match the rule.</p>
+<p><b>PRIORITY</b> - [<b>-</b>|<i>priority</i>]</p>
+<p>Added in Shorewall 4.5.8. Specifies the rule <i>priority</i>. The <i>priority</i> value must be &gt; 0 and &lt;= 65535.</p><p>When a <i>priority</i> is not given:</p>
+
+<p>•For Shorewall versions prior to 4.5.8 - all filters have priority 10.</p>
+
+<p>•For Shorewall 4.5.8 and later - for each device, the compiler maintains a high-water priority with an initial value of 0. When a filter has no <i>priority</i>, the high-water priority is incremented by 1 and assigned to the filter. When a <i>priority</i> greater than the high-water priority is entered in this column, the high-water priority is set to the specified <i>priority</i>. An attempt to assign a priority value greater than 65535 (explicitly or implicitly) raises an error.</p>
+<p>The default priority values used by other Shorewall-generated filters are as follows:</p>
+
+<p>•Classify by packet mark - ( <i>class priority</i> &lt;&lt; 8 ) | 20.</p>
+
+<p>•Ingress policing - 10</p>
+
+<p>•Simple TC ACK packets - 1</p>
+
+<p>•Complex TC ACK packets - ( <i>class priority</i> &lt;&lt; 8 ) | 10.</p>
+
+<p>•Classify by TOS - ( <i>class priority</i> &lt;&lt; 8 ) | 15.</p>
+
+<p>•Class with 'occurs' - 65535</p> <h2>EXAMPLE</h2>
+<p>IPv4 Example 1:</p>
+<p>Place all 'ping' traffic on interface 1 in class 10. Note that ALL cannot be used because IPv4 ICMP and IPv6 ICMP are two different protocols.</p> <pre>       #CLASS    SOURCE    DEST         PROTO   DPORT
+       IPV4
+       1:10      0.0.0.0/0 0.0.0.0/0    icmp    echo-request
+       1:10      0.0.0.0/0 0.0.0.0/0    icmp    echo-reply
+       IPV6
+       1:10      ::/0      ::/0         icmp6   echo-request
+       1:10      ::/0      ::/0         icmp6   echo-reply</pre> <p>IPv4 Example 2:</p>
+<p>Add two filters with priority 10 (Shorewall 4.5.8 or later).</p> <pre>       #CLASS    SOURCE    DEST         PROTO   DPORT           PRIORITY
+       IPV4
+       1:10      0.0.0.0/0 0.0.0.0/0    icmp    echo-request    10
+       1:10      0.0.0.0/0 0.0.0.0/0    icmp    echo-reply      10</pre> <p>IPv6 Example 1:</p>
+<p>Add two filters with priority 10 (Shorewall 4.5.8 or later).</p> <pre>       #CLASS    SOURCE    DEST         PROTO   DPORT           PRIORITY
+       IPV6
+       1:10      ::/0      ::/0         icmp    echo-request    10
+       1:10      ::/0      ::/0         icmp    echo-reply      10</pre> <h2>FILES</h2>
 <p>/etc/shorewall/tcfilters</p>
-<h2>See Also</h2>
-<p>m[blue]<code><a rel="nofollow" href="http://www.shorewall.net/traffic_shaping.htm">http://www.shorewall.net/traffic_shaping.htm</a></code>m[][6] </p>
-<p> m[blue]<code><a rel="nofollow" href="http://www.shorewall.net/MultiISP.html">http://www.shorewall.net/MultiISP.html</a></code>m[][7] </p>
-<p> m[blue]<code><a rel="nofollow" href="http://www.shorewall.net/PacketMarking.html">http://www.shorewall.net/PacketMarking.html</a></code>m[][8] </p>
-<p> m[blue]<code><a rel="nofollow" href="http://www.shorewall.net/configuration_file_basics.htm#Pairs">http://www.shorewall.net/configuration_file_basics.htm#Pairs</a></code>m[][9] </p>
-<p> <a href="/docs/linux/man/8-shorewall/">shorewall</a>(8), <a href="/docs/linux/man/5-shorewall-accounting/">shorewall-accounting</a>(5), <a href="/docs/linux/man/5-shorewall-actions/">shorewall-actions</a>(5), <a href="/docs/linux/man/5-shorewall-blacklist/">shorewall-blacklist</a>(5), <a href="/docs/linux/man/5-shorewall-ecn/">shorewall-ecn</a>(5), <a href="/docs/linux/man/5-shorewall-exclusion/">shorewall-exclusion</a>(5), <a href="/docs/linux/man/5-shorewall-hosts/">shorewall-hosts</a>(5), shorewall_interfaces(5), <a href="/docs/linux/man/5-shorewall-ipsets/">shorewall-ipsets</a>(5), <a href="/docs/linux/man/5-shorewall-maclist/">shorewall-maclist</a>(5), <a href="/docs/linux/man/5-shorewall-masq/">shorewall-masq</a>(5), <a href="/docs/linux/man/5-shorewall-nat/">shorewall-nat</a>(5), <a href="/docs/linux/man/5-shorewall-netmap/">shorewall-netmap</a>(5), <a href="/docs/linux/man/5-shorewall-params/">shorewall-params</a>(5), <a href="/docs/linux/man/5-shorewall-policy/">shorewall-policy</a>(5), <a href="/docs/linux/man/5-shorewall-providers/">shorewall-providers</a>(5), <a href="/docs/linux/man/5-shorewall-proxyarp/">shorewall-proxyarp</a>(5), <a href="/docs/linux/man/5-shorewall-rtrules/">shorewall-rtrules</a>(5), <a href="/docs/linux/man/5-shorewall-routestopped/">shorewall-routestopped</a>(5), <a href="/docs/linux/man/5-shorewall-rules/">shorewall-rules</a>(5), <a href="/docs/linux/man/5-shorewall-conf/">shorewall.conf</a>(5), <a href="/docs/linux/man/5-shorewall-secmarks/">shorewall-secmarks</a>(5), <a href="/docs/linux/man/5-shorewall-tcclasses/">shorewall-tcclasses</a>(5), <a href="/docs/linux/man/5-shorewall-tcdevices/">shorewall-tcdevices</a>(5), <a href="/docs/linux/man/5-shorewall-tos/">shorewall-tos</a>(5), <a href="/docs/linux/man/5-shorewall-tunnels/">shorewall-tunnels</a>(5), <a href="/docs/linux/man/5-shorewall-zones/">shorewall-zones</a>(5)</p>
-<h2>Notes</h2>
-<dl>
-<dt> 1.</dt>
+<p>/etc/shorewall6/tcfilters</p> <h2>SEE ALSO</h2>
+<p><b>https://shorewall.org/traffic_shaping.htm</b>[6]</p>
+<p><b>https://shorewall.org/MultiISP.html</b>[7]</p>
+<p><b>https://shorewall.org/PacketMarking.html</b>[8]</p>
+<p><b>https://shorewall.org/configuration_file_basics.htm#Pairs</b>[9]</p>
+<p><a href="/docs/linux/man/8-shorewall/">shorewall</a>(8)</p> <h2>NOTES</h2>
+<dl> 
+<dt> 1.</dt> 
 <dd>shorewall-tcdevices</dd>
-<dl>
-<dd><a rel="nofollow" href="http://www.shorewall.net/manpages/shorewall-tcdevices.html">http://www.shorewall.net/manpages/shorewall-tcdevices.html</a></dd></dl>
-<dt> 2.</dt>
-<dd>shorewall-tcclasses</dd>
-<dl>
-<dd><a rel="nofollow" href="http://www.shorewall.net/manpages/shorewall-tcclasses.html">http://www.shorewall.net/manpages/shorewall-tcclasses.html</a></dd></dl>
-<dt> 3.</dt>
-<dd>shorewall.conf (5)</dd>
-<dl>
-<dd><a rel="nofollow" href="http://www.shorewall.netshorewall.conf.html">http://www.shorewall.netshorewall.conf.html</a></dd></dl>
-<dt> 4.</dt>
-<dd><a href="/docs/linux/man/5-shorewall-ipsets/">shorewall-ipsets</a>(5)</dd>
-<dl>
-<dd><a rel="nofollow" href="http://www.shorewall.netshorewall-ipsets.html">http://www.shorewall.netshorewall-ipsets.html</a></dd></dl>
-<dt> 5.</dt>
-<dd>shorewall-exclusion</dd>
-<dl>
-<dd><a rel="nofollow" href="http://www.shorewall.net/manpages/shorewall-exclusion.html">http://www.shorewall.net/manpages/shorewall-exclusion.html</a></dd></dl>
-<dt> 6.</dt>
-<dd><a rel="nofollow" href="http://www.shorewall.net/traffic_shaping.htm">http://www.shorewall.net/traffic_shaping.htm</a></dd>
-<dl>
-<dd><a rel="nofollow" href="http://www.shorewall.net/traffic_shaping.htm">http://www.shorewall.net/traffic_shaping.htm</a></dd></dl>
-<dt> 7.</dt>
-<dd><a rel="nofollow" href="http://www.shorewall.net/MultiISP.html">http://www.shorewall.net/MultiISP.html</a></dd>
-<dl>
-<dd><a rel="nofollow" href="http://www.shorewall.net/MultiISP.html">http://www.shorewall.net/MultiISP.html</a></dd></dl>
-<dt> 8.</dt>
-<dd><a rel="nofollow" href="http://www.shorewall.net/PacketMarking.html">http://www.shorewall.net/PacketMarking.html</a></dd>
-<dl>
-<dd><a rel="nofollow" href="http://www.shorewall.net/PacketMarking.html">http://www.shorewall.net/PacketMarking.html</a></dd></dl>
-<dt> 9.</dt>
-<dd><a rel="nofollow" href="http://www.shorewall.net/configuration_file_basics.htm#Pairs">http://www.shorewall.net/configuration_file_basics.htm#Pairs</a></dd>
-<dl>
-<dd><a rel="nofollow" href="http://www.shorewall.net/configuration_file_basics.htm#Pairs">http://www.shorewall.net/configuration_file_basics.htm#Pairs</a></dd></dl>
 </dl>
+<p>https://shorewall.org/manpages/shorewall-tcdevices.html</p>
+<dl> 
+<dt> 2.</dt> 
+<dd>shorewall-tcclasses</dd>
+</dl>
+<p>https://shorewall.org/manpages/shorewall-tcclasses.html</p>
+<dl> 
+<dt> 3.</dt> 
+<dd>shorewall.conf (5)</dd>
+</dl>
+<p>https://shorewall.org/manpages/shorewall.conf.html</p>
+<dl> 
+<dt> 4.</dt> 
+<dd><a href="/docs/linux/man/5-shorewall-ipsets/">shorewall-ipsets</a>(5)</dd>
+</dl>
+<p>https://shorewall.org/manpages/shorewall-ipsets.html</p>
+<dl> 
+<dt> 5.</dt> 
+<dd>shorewall-exclusion</dd>
+</dl>
+<p>https://shorewall.org/manpages/shorewall-exclusion.html</p>
+<dl> 
+<dt> 6.</dt> 
+<dd>https://shorewall.org/traffic_shaping.htm</dd>
+</dl>
+<p>https://shorewall.org/traffic_shaping.htm</p>
+<dl> 
+<dt> 7.</dt> 
+<dd>https://shorewall.org/MultiISP.html</dd>
+</dl>
+<p>https://shorewall.org/MultiISP.html</p>
+<dl> 
+<dt> 8.</dt> 
+<dd>https://shorewall.org/PacketMarking.html</dd>
+</dl>
+<p>https://shorewall.org/PacketMarking.html</p>
+<dl> 
+<dt> 9.</dt> 
+<dd>https://shorewall.org/configuration_file_basics.htm#Pairs</dd>
+</dl>
+<p>https://shorewall.org/configuration_file_basics.htm#Pairs</p>
