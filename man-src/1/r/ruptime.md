@@ -5,22 +5,35 @@ name: "ruptime"
 section: "1"
 letter: "r"
 url: "/docs/linux/man/1-ruptime/"
-description: "ruptime – show host status of remote machines runame - remote uname rload - remote load rnet - remote network link rhw - remote hardware rsw - remote software rdisk - remote disk rbench - remote benchmark rac..."
+description: "ruptime – show host status of local machines"
 ---
 
-<p>ruptime – show host status of remote machines <br/> runame - remote uname <br/> rload - remote load <br/> rnet - remote network link <br/> rhw - remote hardware <br/> rsw - remote software <br/> rdisk - remote disk <br/> rbench - remote benchmark <br/> rac - remote accounting <br/> rwho - remote who</p> <h2>SYNOPSIS</h2>
-<pre><code>ruptime [option]</code></pre><h2>DESCRIPTION</h2>
-<p>This manual page documents briefly the <b>ruptime</b> command.</p>
-<p><b>ruptime</b> is a program that reports uptime to a server, making the information remotely accessible using the ruptime client.</p> <h2>OPTIONS</h2>
-<p>A summary of options is included below.</p>
-<dl> 
-<dt><b>-u</b></dt> 
-<dd>Update the record of the host.</dd> 
-<dt><b>-v</b></dt> 
-<dd>Show version of program.</dd> 
-<dt><b>-i</b></dt> 
-<dd>Install the program to the system.</dd>
-</dl> <h2>CONFIGURATION</h2>
-<p>The configuration is needed in /etc/ruptime, ruptime.conf defines to which host:port a client reports to, and how the FQDN hostname is read. ruptime.key is the symmetric key for content encryption/decryption.</p> <h2>INTERNET</h2>
-<p>https://github.com/alexmyczko/ruptime/</p> <h2>SEE ALSO</h2>
-<p><b>ruptimed</b>(8), <b><a href="/docs/linux/man/1-uptime/">uptime</a></b>(1), <b><a href="/docs/linux/man/1-nvme/">nvme</a></b>(1), <b><a href="/docs/linux/man/1-sensors/">sensors</a></b>(1), <b><a href="/docs/linux/man/8-badblocks/">badblocks</a></b>(8).</p>
+<p> <code>ruptime</code> &#8211; show host status of local machines </p>
+<h2>SYNOPSIS</h2>
+<p> <code>ruptime</code> [-<code>alrtu</code> ] [-<code>n=length</code> ]</p>
+<h2>DESCRIPTION</h2>
+<p> <code>Ruptime</code> gives a status line like <i>uptime</i> for each machine on the local network; these are formed from packets broadcast by each host on the network once a minute. </p>
+<p> Machines for which no status report has been received for 11 minutes are shown as being down. </p>
+<p> Options:</p>
+<dl>
+<dt><code>-a</code></dt>
+<dd> Users idle an hour or more are not counted unless the &#8211;<code>a</code> flag is given.</dd>
+<dt><code>-l</code></dt>
+<dd> Sort by load average.</dd>
+<dt><code>-r</code></dt>
+<dd> Reverses the sort order.</dd>
+<dt><code>-t</code></dt>
+<dd> Sort by uptime.</dd>
+<dt><code>-u</code></dt>
+<dd> Sort by number of users.</dd>
+<dt><code>-n=length</code></dt>
+<dd> Specify hostname length in output.</dd></dl>
+<p> The default listing is sorted by host name.</p>
+<h2>FILES</h2>
+<dl>
+<dt><code>/var/spool/rwho/whod.* </code></dt>
+<dd> data files</dd></dl>
+<h2>SEE ALSO</h2>
+<p> rup(1), <a href="/docs/linux/man/1-rwho/">rwho</a>(1), <a href="/docs/linux/man/1-uptime/">uptime</a>(1), <a href="/docs/linux/man/8-rwhod/">rwhod</a>(8)</p>
+<h2>HISTORY</h2>
+<p> <code>Ruptime</code> appeared in BSD 4.2 </p>

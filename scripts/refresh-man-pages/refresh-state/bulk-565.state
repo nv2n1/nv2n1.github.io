@@ -1,12 +1,10 @@
-# bulk-565.state - 48 changed (48 updated, 0 added, 18662 lines)
+# bulk-565.state - 44 changed (44 updated, 0 added, 16654 lines)
 1:roqet
 1:rrdcached
 1:rsvg-convert
 1:rubibtex
 1:rumakeindex
 1:runtest
-1:ruptime
-1:rwho
 1:rygel
 1:rz
 1:s-nail
@@ -21,7 +19,6 @@
 1:samtools
 1:sar2pcp
 1:sassc
-1:sc
 1:scan-build
 1:scan_mojibake
 1:scanadf
@@ -38,7 +35,6 @@
 1:sendxmpp
 1:serdi
 1:session-migration
-1:setup
 1:sfcapd
 1:sfconvert
 1:sfinfo

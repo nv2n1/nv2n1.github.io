@@ -10728,13 +10728,13 @@
 {"id": 301785, "section": "1", "name": "runtest", "url": "/docs/linux/man/1-runtest/", "title": "runtest(1)", "description": "runtest – DejaGnu test driver"}
 {"id": 301786, "section": "1", "name": "runuser", "url": "/docs/linux/man/1-runuser/", "title": "runuser(1)", "description": "runuser – run a command with substitute user and group ID"}
 {"id": 301787, "section": "1", "name": "runx", "url": "/docs/linux/man/1-runx/", "title": "runx(1)", "description": "runx – try to overcome problems of Xfree96 restoring textmode using svgalib."}
-{"id": 301788, "section": "1", "name": "ruptime", "url": "/docs/linux/man/1-ruptime/", "title": "ruptime(1)", "description": "ruptime – show host status of remote machines runame - remote uname rload - remote load rnet - remote network link rhw - remote hardware rsw - remote software rdisk - remote disk rbench - remote benchmark rac..."}
+{"id": 301788, "section": "1", "name": "ruptime", "url": "/docs/linux/man/1-ruptime/", "title": "ruptime(1)", "description": "ruptime – show host status of local machines"}
 {"id": 301789, "section": "1", "name": "rustc", "url": "/docs/linux/man/1-rustc/", "title": "rustc(1)", "description": "rustc – The Rust compiler"}
 {"id": 301790, "section": "1", "name": "rustdoc", "url": "/docs/linux/man/1-rustdoc/", "title": "rustdoc(1)", "description": "rustdoc – generate documentation from Rust source code"}
 {"id": 301791, "section": "1", "name": "rview", "url": "/docs/linux/man/1-rview/", "title": "rview(1)", "description": "vim – Vi IMproved, a programmer's text editor"}
 {"id": 301792, "section": "1", "name": "rvim", "url": "/docs/linux/man/1-rvim/", "title": "rvim(1)", "description": "vim – Vi IMproved, a programmer's text editor"}
 {"id": 301793, "section": "1", "name": "rvlc", "url": "/docs/linux/man/1-rvlc/", "title": "rvlc(1)", "description": "vlc, qvlc, svlc, nvlc, rvlc, cvlc – the VLC media player"}
-{"id": 301794, "section": "1", "name": "rwho", "url": "/docs/linux/man/1-rwho/", "title": "rwho(1)", "description": "ruptime – show host status of remote machines runame – remote uname rload - remote load rnet - remote network link rhw - remote hardware rsw - remote software rdisk - remote disk rbench - remote benchmark rac..."}
+{"id": 301794, "section": "1", "name": "rwho", "url": "/docs/linux/man/1-rwho/", "title": "rwho(1)", "description": "rwho – who is logged in on local machines"}
 {"id": 301795, "section": "1", "name": "rygel", "url": "/docs/linux/man/1-rygel/", "title": "rygel(1)", "description": "rygel – a collection of DLNA/UPnP AV services"}
 {"id": 301796, "section": "1", "name": "rz", "url": "/docs/linux/man/1-rz/", "title": "rz(1)", "description": "rx, rb, rz – XMODEM, YMODEM, ZMODEM (Batch) file receive"}
 {"id": 301797, "section": "1", "name": "rzsh", "url": "/docs/linux/man/1-rzsh/", "title": "rzsh(1)", "description": "zsh – the Z shell"}
@@ -10790,7 +10790,7 @@
 {"id": 301847, "section": "1", "name": "sc-config", "url": "/docs/linux/man/1-sc-config/", "title": "sc-config(1)", "description": ""}
 {"id": 301848, "section": "1", "name": "sc-libtool", "url": "/docs/linux/man/1-sc-libtool/", "title": "sc-libtool(1)", "description": ""}
 {"id": 301849, "section": "1", "name": "sc-mkf77sym", "url": "/docs/linux/man/1-sc-mkf77sym/", "title": "sc-mkf77sym(1)", "description": ""}
-{"id": 301850, "section": "1", "name": "sc", "url": "/docs/linux/man/1-sc/", "title": "sc(1)", "description": "sc – spreadsheet calculator"}
+{"id": 301850, "section": "1", "name": "sc", "url": "/docs/linux/man/1-sc/", "title": "sc(1)", "description": "sc – Splunk Client"}
 {"id": 301851, "section": "1", "name": "scala", "url": "/docs/linux/man/1-scala/", "title": "scala(1)", "description": "scala – Run code in the Scala 2 language"}
 {"id": 301852, "section": "1", "name": "scalac", "url": "/docs/linux/man/1-scalac/", "title": "scalac(1)", "description": "scalac – Compiler for the Scala 2 language"}
 {"id": 301853, "section": "1", "name": "scaladoc", "url": "/docs/linux/man/1-scaladoc/", "title": "scaladoc(1)", "description": "scaladoc – Documentation generator for the Scala 2 language"}
@@ -10933,7 +10933,7 @@
 {"id": 301991, "section": "1", "name": "setsid", "url": "/docs/linux/man/1-setsid/", "title": "setsid(1)", "description": "setsid – run a program in a new session"}
 {"id": 301992, "section": "1", "name": "setterm", "url": "/docs/linux/man/1-setterm/", "title": "setterm(1)", "description": "setterm – set terminal attributes"}
 {"id": 301993, "section": "1", "name": "setup-nsssysinit", "url": "/docs/linux/man/1-setup-nsssysinit/", "title": "setup-nsssysinit(1)", "description": "setup-nsssysinit – Query or enable the nss-sysinit module"}
-{"id": 301994, "section": "1", "name": "setup", "url": "/docs/linux/man/1-setup/", "title": "setup(1)", "description": "setup – graphical setup program for the esp package manager"}
+{"id": 301994, "section": "1", "name": "setup", "url": "/docs/linux/man/1-setup/", "title": "setup(1)", "description": "setup – A text mode system configuration tool"}
 {"id": 301995, "section": "1", "name": "setupcon", "url": "/docs/linux/man/1-setupcon/", "title": "setupcon(1)", "description": "setupcon – sets up the font and the keyboard on the console"}
 {"id": 301996, "section": "1", "name": "setvtrgb", "url": "/docs/linux/man/1-setvtrgb/", "title": "setvtrgb(1)", "description": "setvtrgb – customize the console color map"}
 {"id": 301997, "section": "1", "name": "setxkbmap", "url": "/docs/linux/man/1-setxkbmap/", "title": "setxkbmap(1)", "description": "setxkbmap – set the keyboard using the X Keyboard Extension"}

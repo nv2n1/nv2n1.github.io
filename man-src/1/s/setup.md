@@ -5,17 +5,30 @@ name: "setup"
 section: "1"
 letter: "s"
 url: "/docs/linux/man/1-setup/"
-description: "setup – graphical setup program for the esp package manager"
+description: "setup – A text mode system configuration tool"
 ---
 
-<p>setup – graphical setup program for the esp package manager</p> <h2>SYNOPSIS</h2>
-<pre><code>setup [ directory ]</code></pre><h2>DESCRIPTION</h2>
-<p><b><a href="/docs/linux/man/1-setup/">setup</a></b>(1) provides a graphical installation interface for EPM-generated portable installation packages. It presents a step-by-step dialog for collecting a list of packages to install and accepting any license agreements for those packages.</p>
-<p><b>setup</b> searches for products in the current directory or the directory specified on the command-line.</p> <h2>INSTALLATION TYPES</h2>
-<p>The default type of installation is &quot;custom&quot;. That is, users will be able to select from the list of products and install them.</p>
-<p><b>setup</b> also supports other types of installations. The <i>setup.types</i> file, if present, defines the other installation types.</p> <h2>SEE ALSO</h2>
-<p><b>epm</b>(1), <b>setup.types</b>(5).</p> <h2>COPYRIGHT</h2>
-<p>Copyright © 1999-2020 by Michael R Sweet, All Rights Reserved. Copyright © 2020 by Jim Jagielski, All Rights Reserved.</p>
-<p>Licensed under the Apache License, Version 2.0 (the &quot;License&quot;); you may not use this file except in compliance with the License. You may obtain a copy of the License at</p>
-<p> <br/> http://www.apache.org/licenses/LICENSE-2.0</p>
-<p>Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on an &quot;AS IS&quot; BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License.</p>
+<p> setup &#8211; A text mode system configuration tool</p>
+<h2>SYNOPSIS</h2>
+<p> <code>setup</code></p>
+<h2>DESCRIPTION</h2>
+<p> The setuptool program (<code>setup</code>) is a front-end menu program for a group of other tools, mostly <code>system-config-*-tui</code> tools. The list of options which it presents is assembled by scanning /etc/setuptool.d and /usr/share/setuptool/setuptool.d for files. </p>
+<p> Each file in the directory should contain one or more lines of text. Each line contains from one to four fields which are separated by &quot;|&quot; characters. In order, they are:<br/>
+&nbsp;&nbsp;&#8211; the path to the binary to invoke&nbsp;(mandatory)<br/>
+&nbsp;&nbsp;&#8211; the untranslated name of the application which should be displayed<br/>
+&nbsp;(If unset, defaults to the path of the binary, but don&#8217;t depend on that.)<br/>
+&nbsp;&nbsp;&#8211; the gettext textdomain in which a translation of the name of the application can be found<br/>
+&nbsp;(If unset, defaults to&nbsp;&quot;setup&quot;.)<br/>
+&nbsp;&nbsp;&#8211; the directory in which translations for the textdomain can be found<br/>
+&nbsp;(If unset, defaults to&nbsp;&quot;/usr/share/locale&quot;.) </p>
+<p> If multiple entries with the same untranslated name exist, the one which was read FIRST takes precedence. Files are read in name collation order.</p>
+<h2>EXAMPLE</h2>
+<p> A contrived example would create /etc/setuptool.d/00bogus with these contents: </p>
+<pre>
+  /bin/ls --color; /bin/sleep 5|Example &quot;ls&quot; invocation.
+</pre>
+<p> or </p>
+<pre>
+  /bin/ls --color; /bin/sleep 5|Give this help list|libc
+</pre>
+<p> to use one of libc&#8217;s (not meaningful here, but) translatable messages. </p>
