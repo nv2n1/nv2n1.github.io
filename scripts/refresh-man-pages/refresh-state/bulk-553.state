@@ -1,4 +1,4 @@
-# bulk-553.state - 49 changed (49 updated, 0 added, 11767 lines)
+# bulk-553.state - 48 changed (48 updated, 0 added, 11103 lines)
 1:js-yaml
 1:json-glib-format
 1:json-glib-validate
@@ -21,7 +21,6 @@
 1:kdesvn
 1:kdesvnaskpass
 1:kdig
-1:kdocker
 1:kermit
 1:keychain
 1:keyring

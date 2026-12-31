@@ -6277,7 +6277,7 @@
 {"id": 297320, "section": "1", "name": "kdesvn", "url": "/docs/linux/man/1-kdesvn/", "title": "kdesvn(1)", "description": "kdesvn – A Subversion client by KDE (standalone application)"}
 {"id": 297321, "section": "1", "name": "kdesvnaskpass", "url": "/docs/linux/man/1-kdesvnaskpass/", "title": "kdesvnaskpass(1)", "description": "kdesvnaskpass – ssh-askpass for kdesvn"}
 {"id": 297322, "section": "1", "name": "kdig", "url": "/docs/linux/man/1-kdig/", "title": "kdig(1)", "description": "kdig – Advanced DNS lookup utility"}
-{"id": 297323, "section": "1", "name": "kdocker", "url": "/docs/linux/man/1-kdocker/", "title": "kdocker(1)", "description": "kdocker"}
+{"id": 297323, "section": "1", "name": "kdocker", "url": "/docs/linux/man/1-kdocker/", "title": "kdocker(1)", "description": "kdocker - dock any application in the system tray SYNOPSIS kdocker [options]"}
 {"id": 297324, "section": "1", "name": "keepass", "url": "/docs/linux/man/1-keepass/", "title": "keepass(1)", "description": "keepass – password manager"}
 {"id": 297325, "section": "1", "name": "kerberos", "url": "/docs/linux/man/1-kerberos/", "title": "kerberos(1)", "description": "kerberos – introduction to the Kerberos system"}
 {"id": 297326, "section": "1", "name": "kermit", "url": "/docs/linux/man/1-kermit/", "title": "kermit(1)", "description": "kermit – C‐Kermit 11.0: transport‐ and platform‐independent interactive and scriptable communications software."}
