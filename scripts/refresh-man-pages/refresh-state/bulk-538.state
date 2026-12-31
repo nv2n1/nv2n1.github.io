@@ -1,4 +1,4 @@
-# bulk-538.state - 49 changed (49 updated, 0 added, 8302 lines)
+# bulk-538.state - 48 changed (48 updated, 0 added, 7637 lines)
 1:apt-mirror
 1:apt-sortpkgs
 1:apt-transport-http
@@ -6,7 +6,6 @@
 1:apt-transport-mirror
 1:aptd
 1:aptdcon
-1:apxs
 1:arandr
 1:arc
 1:archivemount
