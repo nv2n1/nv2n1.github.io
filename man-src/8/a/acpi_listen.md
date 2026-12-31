@@ -7,31 +7,24 @@ url: "/docs/linux/man/8-acpi_listen/"
 description: "acpi_listen – ACPI event listener"
 ---
 
-<p>acpi_listen &#8211; ACPI event listener</p>
-<h2>Synopsis</h2>
-<p><code>acpi_listen</code> [<i>options</i>] </p>
-<h2>Description</h2>
-<p><code>acpid</code> is the system-wide ACPI event catcher. <code>acpi_listen</code> is a simple shell-friendly tool which connects to acpid and listens for events. When an event occurs, acpi_listen will print it on stdout. </p>
-<h2>Options</h2>
-<dl>
-<dt><code>-c</code><i></i>, <code>--count</code><i> events</i></dt>
-<dd>Receive up to a maximum number of ACPI events, then exit.</dd>
-<dt><code>-s</code><i></i>, <code>--socketfile</code><i> filename</i></dt>
-<dd>This option changes the name of the UNIX domain socket which <code>acpid</code> opens. Default is <i>/var/run/acpid.socket</i>.</dd>
-<dt><code>-t</code><i></i>, <code>--time</code><i> seconds</i></dt>
-<dd>Listen for the specified time in seconds, before exiting.</dd>
-<dt><code>-v</code><i></i>, <code>--version</code></dt>
-<dd>Print version information and exit.</dd>
-<dt><code>-h</code><i></i>, <code>--help</code></dt>
-<dd>Show help and exit. </dd>
-</dl>
-<h2>Files</h2>
-<p><code>/var/run/acpid.socket</code></p>
-<h2>Bugs</h2>
-<p>There are no known bugs. To file bug reports, see <code>AUTHORS</code> below.</p>
-<h2>See Also</h2>
-<p><a href="/docs/linux/man/8-acpid/">acpid</a>(8)</p>
-<h2>Authors</h2>
-<p>Ted Felix (<a rel="nofollow" href="http://www.tedfelix.com">www.tedfelix.com</a>)<br/>
- Tim Hockin &lt;thockin [at] hockin.org&gt;<br/>
- Luca Capello &lt;luca [at] pca.it&gt;</p>
+<p>acpi_listen – ACPI event listener</p> <h2>SYNOPSIS</h2>
+<pre><code>acpi_listen [options]</code></pre><h2>DESCRIPTION</h2>
+<p><b>acpid</b> is the system-wide ACPI event catcher. <b>acpi_listen</b> is a simple shell-friendly tool which connects to acpid and listens for events. When an event occurs, acpi_listen will print it on stdout.</p>
+ <h2>OPTIONS</h2>
+<dl> 
+<dt><b>-c</b><i>, </i><b>--count</b><i> events</i></dt> 
+<dd>Receive up to a maximum number of ACPI events, then exit.</dd> 
+<dt><b>-s</b><i>, </i><b>--socketfile</b><i> filename</i></dt> 
+<dd>This option changes the name of the UNIX domain socket which <b>acpid</b> opens. Default is <i>/var/run/acpid.socket</i>.</dd> 
+<dt><b>-t</b><i>, </i><b>--time</b><i> seconds</i></dt> 
+<dd>Listen for the specified time in seconds, before exiting.</dd> 
+<dt><b>-v</b><i>, </i><b>--version</b></dt> 
+<dd>Print version information and exit.</dd> 
+<dt><b>-h</b><i>, </i><b>--help</b></dt> 
+<dd>Show help and exit.  </dd>
+</dl> <h2>FILES</h2>
+<p><b>/var/run/acpid.socket</b></p>
+ <h2>BUGS</h2>
+<p>There are no known bugs. To file bug reports, see <b>AUTHORS</b> below.</p> <h2>SEE ALSO</h2>
+<p><a href="/docs/linux/man/8-acpid/">acpid</a>(8)</p> <h2>AUTHORS</h2>
+<p>Ted Felix (www.tedfelix.com) <br/> Tim Hockin &lt;thockin@hockin.org&gt; <br/> Luca Capello &lt;luca@pca.it&gt;</p>

@@ -47904,7 +47904,7 @@
 {"id": 342663, "section": "5", "name": "termcap", "url": "/docs/linux/man/5-termcap/", "title": "termcap(5)", "description": "termcap – terminal capability database"}
 {"id": 342664, "section": "5", "name": "terminal-colors-d", "url": "/docs/linux/man/5-terminal-colors-d/", "title": "terminal-colors-d(5)", "description": "terminal-colors.d – configure output colorization for various utilities"}
 {"id": 342665, "section": "5", "name": "terminal-colors", "url": "/docs/linux/man/5-terminal-colors/", "title": "terminal-colors(5)", "description": "terminal-colors.d – Configure output colorization for various utilities"}
-{"id": 342666, "section": "5", "name": "terminator_config", "url": "/docs/linux/man/5-terminator_config/", "title": "terminator_config(5)", "description": "~/.config/terminator/config – the config file for Terminator terminal emulator."}
+{"id": 342666, "section": "5", "name": "terminator_config", "url": "/docs/linux/man/5-terminator_config/", "title": "terminator_config(5)", "description": "terminator_config – the config file for Terminator terminal emulator"}
 {"id": 342667, "section": "5", "name": "terminfo", "url": "/docs/linux/man/5-terminfo/", "title": "terminfo(5)", "description": "terminfo – terminal capability database"}
 {"id": 342668, "section": "5", "name": "texinfo", "url": "/docs/linux/man/5-texinfo/", "title": "texinfo(5)", "description": "texinfo – software documentation system"}
 {"id": 342669, "section": "5", "name": "thermal-conf-xml", "url": "/docs/linux/man/5-thermal-conf-xml/", "title": "thermal-conf-xml(5)", "description": "thermal-conf.xml – Configuration file for thermal daemon"}
@@ -47997,7 +47997,7 @@
 {"id": 342756, "section": "5", "name": "users", "url": "/docs/linux/man/5-users/", "title": "users(5)", "description": "users – user authorization file for the FreeRADIUS server"}
 {"id": 342757, "section": "5", "name": "utmp", "url": "/docs/linux/man/5-utmp/", "title": "utmp(5)", "description": "utmp, wtmp – login records"}
 {"id": 342758, "section": "5", "name": "utmpx", "url": "/docs/linux/man/5-utmpx/", "title": "utmpx(5)", "description": "utmp, wtmp – login records"}
-{"id": 342759, "section": "5", "name": "uuencode", "url": "/docs/linux/man/5-uuencode/", "title": "uuencode(5)", "description": ""}
+{"id": 342759, "section": "5", "name": "uuencode", "url": "/docs/linux/man/5-uuencode/", "title": "uuencode(5)", "description": "uuencode – format of an encoded uuencode file"}
 {"id": 342760, "section": "5", "name": "v2cc", "url": "/docs/linux/man/5-v2cc/", "title": "v2cc(5)", "description": "v2cc.libs – VHDL library mapping file for the FreeHDL compiler/simulator."}
 {"id": 342761, "section": "5", "name": "variables", "url": "/docs/linux/man/5-variables/", "title": "variables(5)", "description": "variables – Format of specifying variable names to SNMP tools."}
 {"id": 342762, "section": "5", "name": "vbox-conf", "url": "/docs/linux/man/5-vbox-conf/", "title": "vbox-conf(5)", "description": "vbox.conf – config file for vbox"}
@@ -48034,7 +48034,7 @@
 {"id": 342793, "section": "5", "name": "vtep", "url": "/docs/linux/man/5-vtep/", "title": "vtep(5)", "description": "vtep – hardware_vtep database schema"}
 {"id": 342794, "section": "5", "name": "warnquota-conf", "url": "/docs/linux/man/5-warnquota-conf/", "title": "warnquota-conf(5)", "description": "warnquota.conf – configuration for warnquota"}
 {"id": 342795, "section": "5", "name": "watchdog-conf", "url": "/docs/linux/man/5-watchdog-conf/", "title": "watchdog-conf(5)", "description": "watchdog.conf – configuration file for the watchdog daemon"}
-{"id": 342796, "section": "5", "name": "wavemonrc", "url": "/docs/linux/man/5-wavemonrc/", "title": "wavemonrc(5)", "description": "$HOME/.wavemonrc – wavemon configuration file"}
+{"id": 342796, "section": "5", "name": "wavemonrc", "url": "/docs/linux/man/5-wavemonrc/", "title": "wavemonrc(5)", "description": "$XDG_CONFIG_HOME/wavemon/wavemonrc – wavemon configuration file"}
 {"id": 342797, "section": "5", "name": "whois-conf", "url": "/docs/linux/man/5-whois-conf/", "title": "whois-conf(5)", "description": "whois.conf – alternative WHOIS servers list for whois client"}
 {"id": 342798, "section": "5", "name": "whois", "url": "/docs/linux/man/5-whois/", "title": "whois(5)", "description": "whois.conf – alternative WHOIS servers list for whois client"}
 {"id": 342799, "section": "5", "name": "wicd-manager-settings-conf", "url": "/docs/linux/man/5-wicd-manager-settings-conf/", "title": "wicd-manager-settings-conf(5)", "description": "wicd-manager-settings.conf – contains settings that control Wicd's behavior"}
@@ -48068,7 +48068,7 @@
 {"id": 342827, "section": "5", "name": "xorg", "url": "/docs/linux/man/5-xorg/", "title": "xorg(5)", "description": "xorg.conf, xorg.conf.d – configuration files for Xorg X server"}
 {"id": 342828, "section": "5", "name": "xorg_event-conf", "url": "/docs/linux/man/5-xorg_event-conf/", "title": "xorg_event-conf(5)", "description": "report_event.conf – configuration file for libreport."}
 {"id": 342829, "section": "5", "name": "xorg_event", "url": "/docs/linux/man/5-xorg_event/", "title": "xorg_event(5)", "description": "report_event.conf – configuration file for libreport."}
-{"id": 342830, "section": "5", "name": "xpdfrc", "url": "/docs/linux/man/5-xpdfrc/", "title": "xpdfrc(5)", "description": "xpdfrc – configuration file for Xpdf tools (version 3.04)"}
+{"id": 342830, "section": "5", "name": "xpdfrc", "url": "/docs/linux/man/5-xpdfrc/", "title": "xpdfrc(5)", "description": "xpdfrc – configuration file for xpdf (xpopple)"}
 {"id": 342831, "section": "5", "name": "xrdp-ini", "url": "/docs/linux/man/5-xrdp-ini/", "title": "xrdp-ini(5)", "description": "xrdp.ini – Configuration file for xrdp(8)"}
 {"id": 342832, "section": "5", "name": "yac2ncid", "url": "/docs/linux/man/5-yac2ncid/", "title": "yac2ncid(5)", "description": "yac2ncid.conf – yac2ncid configuration file"}
 {"id": 342833, "section": "5", "name": "yadifa-rc", "url": "/docs/linux/man/5-yadifa-rc/", "title": "yadifa-rc(5)", "description": "yadifa.rc is the configuration file for yadifa(8)."}
@@ -48303,7 +48303,7 @@
 {"id": 343091, "section": "7", "name": "backend", "url": "/docs/linux/man/7-backend/", "title": "backend(7)", "description": "backend – cups backend transmission interfaces"}
 {"id": 343092, "section": "7", "name": "bash-builtins", "url": "/docs/linux/man/7-bash-builtins/", "title": "bash-builtins(7)", "description": "bash-builtins – bash built-in commands, see bash(1)"}
 {"id": 343093, "section": "7", "name": "bats", "url": "/docs/linux/man/7-bats/", "title": "bats(7)", "description": "bats – Bats test file format"}
-{"id": 343095, "section": "7", "name": "bib1-attr", "url": "/docs/linux/man/7-bib1-attr/", "title": "bib1-attr(7)", "description": ""}
+{"id": 343095, "section": "7", "name": "bib1-attr", "url": "/docs/linux/man/7-bib1-attr/", "title": "bib1-attr(7)", "description": "bib1-attr – Bib-1 Attribute Set"}
 {"id": 343096, "section": "7", "name": "biblesync", "url": "/docs/linux/man/7-biblesync/", "title": "biblesync(7)", "description": "biblesync – multicast navigation synchronization in Bible programs"}
 {"id": 343097, "section": "7", "name": "blazeblogger", "url": "/docs/linux/man/7-blazeblogger/", "title": "blazeblogger(7)", "description": "BlazeBlogger – a CMS without boundaries"}
 {"id": 343098, "section": "7", "name": "blazeintro", "url": "/docs/linux/man/7-blazeintro/", "title": "blazeintro(7)", "description": "blazeintro – an introduction to BlazeBlogger"}
@@ -48313,7 +48313,7 @@
 {"id": 343102, "section": "7", "name": "bootup", "url": "/docs/linux/man/7-bootup/", "title": "bootup(7)", "description": "bootup – System bootup process"}
 {"id": 343103, "section": "7", "name": "bpf-helpers", "url": "/docs/linux/man/7-bpf-helpers/", "title": "bpf-helpers(7)", "description": "bpf-helpers – list of eBPF helper functions"}
 {"id": 343104, "section": "7", "name": "builtins", "url": "/docs/linux/man/7-builtins/", "title": "builtins(7)", "description": "bash-builtins – bash built-in commands, see bash(1)"}
-{"id": 343105, "section": "7", "name": "calf", "url": "/docs/linux/man/7-calf/", "title": "calf(7)", "description": "calf – a audio plugin library"}
+{"id": 343105, "section": "7", "name": "calf", "url": "/docs/linux/man/7-calf/", "title": "calf(7)", "description": "Calf_Studio_Gear – audio plugin library"}
 {"id": 343106, "section": "7", "name": "capabilities", "url": "/docs/linux/man/7-capabilities/", "title": "capabilities(7)", "description": "capabilities – overview of Linux capabilities"}
 {"id": 343107, "section": "7", "name": "casper", "url": "/docs/linux/man/7-casper/", "title": "casper(7)", "description": "casper – a hook for initramfs-tools to boot live systems."}
 {"id": 343108, "section": "7", "name": "ccze-plugin", "url": "/docs/linux/man/7-ccze-plugin/", "title": "ccze-plugin(7)", "description": "ccze – A robust log colorizer, plugin infrastructure"}
@@ -48752,8 +48752,8 @@
 {"id": 343621, "section": "7", "name": "ocf_pacemaker_controld", "url": "/docs/linux/man/7-ocf_pacemaker_controld/", "title": "ocf_pacemaker_controld(7)", "description": "ocf_pacemaker_controld – DLM Agent for cluster file systems"}
 {"id": 343622, "section": "7", "name": "ocf_pacemaker_ping", "url": "/docs/linux/man/7-ocf_pacemaker_ping/", "title": "ocf_pacemaker_ping(7)", "description": "ocf_pacemaker_ping – node connectivity"}
 {"id": 343623, "section": "7", "name": "ocf_pacemaker_pingd", "url": "/docs/linux/man/7-ocf_pacemaker_pingd/", "title": "ocf_pacemaker_pingd(7)", "description": "ocf_pacemaker_pingd – pingd resource agent"}
-{"id": 343624, "section": "7", "name": "ocf_pacemaker_remote", "url": "/docs/linux/man/7-ocf_pacemaker_remote/", "title": "ocf_pacemaker_remote(7)", "description": "ocf_pacemaker_remote – remote resource agent"}
-{"id": 343625, "section": "7", "name": "offlineimapui", "url": "/docs/linux/man/7-offlineimapui/", "title": "offlineimapui(7)", "description": ""}
+{"id": 343624, "section": "7", "name": "ocf_pacemaker_remote", "url": "/docs/linux/man/7-ocf_pacemaker_remote/", "title": "ocf_pacemaker_remote(7)", "description": "ocf_pacemaker_remote – Pacemaker Remote connection"}
+{"id": 343625, "section": "7", "name": "offlineimapui", "url": "/docs/linux/man/7-offlineimapui/", "title": "offlineimapui(7)", "description": "offlineimapui – The User Interfaces"}
 {"id": 343626, "section": "7", "name": "opencryptoki", "url": "/docs/linux/man/7-opencryptoki/", "title": "opencryptoki(7)", "description": "openCryptoki – A PKCS#11 implementation."}
 {"id": 343627, "section": "7", "name": "opendnssec", "url": "/docs/linux/man/7-opendnssec/", "title": "opendnssec(7)", "description": "OpenDNSSEC – making DNSSEC easy for DNS administrators"}
 {"id": 343628, "section": "7", "name": "openhpi", "url": "/docs/linux/man/7-openhpi/", "title": "openhpi(7)", "description": "openhpi – an implementation of the SA Forum's Hardware Platform Interface"}
@@ -49036,7 +49036,7 @@
 {"id": 343935, "section": "8", "name": "adduser", "url": "/docs/linux/man/8-adduser/", "title": "adduser(8)", "description": "adduser, addgroup – add or manipulate users or groups"}
 {"id": 343936, "section": "8", "name": "adjtimex", "url": "/docs/linux/man/8-adjtimex/", "title": "adjtimex(8)", "description": "adjtimex – display or set the kernel time variables"}
 {"id": 343937, "section": "8", "name": "admin_crontab_selinux", "url": "/docs/linux/man/8-admin_crontab_selinux/", "title": "admin_crontab_selinux(8)", "description": "admin_crontab_selinux – Security Enhanced Linux Policy for the admin_crontab processes"}
-{"id": 343938, "section": "8", "name": "afpd", "url": "/docs/linux/man/8-afpd/", "title": "afpd(8)", "description": "afpd – AppleTalk Filing Protocol daemon"}
+{"id": 343938, "section": "8", "name": "afpd", "url": "/docs/linux/man/8-afpd/", "title": "afpd(8)", "description": "afpd – Apple Filing Protocol daemon"}
 {"id": 343939, "section": "8", "name": "afs_bosserver_selinux", "url": "/docs/linux/man/8-afs_bosserver_selinux/", "title": "afs_bosserver_selinux(8)", "description": "afs_bosserver_selinux – Security Enhanced Linux Policy for the afs_bosserver processes"}
 {"id": 343940, "section": "8", "name": "afs_fsserver_selinux", "url": "/docs/linux/man/8-afs_fsserver_selinux/", "title": "afs_fsserver_selinux(8)", "description": "afs_fsserver_selinux – Security Enhanced Linux Policy for the afs_fsserver processes"}
 {"id": 343941, "section": "8", "name": "afs_kaserver_selinux", "url": "/docs/linux/man/8-afs_kaserver_selinux/", "title": "afs_kaserver_selinux(8)", "description": "afs_kaserver_selinux – Security Enhanced Linux Policy for the afs_kaserver processes"}
@@ -49158,7 +49158,7 @@
 {"id": 344057, "section": "8", "name": "apt-cdrom", "url": "/docs/linux/man/8-apt-cdrom/", "title": "apt-cdrom(8)", "description": "apt-cdrom – APT CD-ROM management utility"}
 {"id": 344058, "section": "8", "name": "apt-clone", "url": "/docs/linux/man/8-apt-clone/", "title": "apt-clone(8)", "description": "apt-clone – manual page for apt-clone 0.2"}
 {"id": 344059, "section": "8", "name": "apt-config", "url": "/docs/linux/man/8-apt-config/", "title": "apt-config(8)", "description": "apt-config – APT Configuration Query program"}
-{"id": 344060, "section": "8", "name": "apt-get", "url": "/docs/linux/man/8-apt-get/", "title": "apt-get(8)", "description": "apt-get – APT package handling utility — command-line interface"}
+{"id": 344060, "section": "8", "name": "apt-get", "url": "/docs/linux/man/8-apt-get/", "title": "apt-get(8)", "description": "apt-get – APT package handling utility -- command-line interface"}
 {"id": 344061, "section": "8", "name": "apt-key", "url": "/docs/linux/man/8-apt-key/", "title": "apt-key(8)", "description": "apt-key – Deprecated APT key management utility"}
 {"id": 344062, "section": "8", "name": "apt-mark", "url": "/docs/linux/man/8-apt-mark/", "title": "apt-mark(8)", "description": "apt-mark – show, set and unset various settings for a package"}
 {"id": 344063, "section": "8", "name": "apt-secure", "url": "/docs/linux/man/8-apt-secure/", "title": "apt-secure(8)", "description": "apt-secure – Archive authentication support for APT"}
