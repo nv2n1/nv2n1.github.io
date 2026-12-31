@@ -8,11 +8,10 @@ url: "/docs/linux/man/1-xapian-metadata/"
 description: "xapian-metadata – Read and write user metadata"
 ---
 
-<p> xapian-metadata &#8211; Read and write user metadata</p>
-<h2>SYNOPSIS</h2>
-<p> <code>xapian-metadata</code> <i>get PATH_TO_DATABASE KEY</i></p>
-<h2>DESCRIPTION</h2>
-<p> xapian-metadata &#8211; Read and write user metadata</p>
-<dl>
-<dd> xapian-metadata list PATH_TO_DATABASE [PREFIX] xapian-metadata set PATH_TO_DATABASE KEY VALUE </dd>
+<p>xapian-metadata – Read and write user metadata</p> <h2>SYNOPSIS</h2>
+<pre><code>xapian-metadata get PATH_TO_DATABASE KEY</code></pre><h2>DESCRIPTION</h2>
+<p>xapian-metadata - Read and write user metadata</p>
+<dl> 
+ 
+<dd>xapian-metadata list PATH_TO_DATABASE [PREFIX] xapian-metadata set PATH_TO_DATABASE KEY VALUE</dd>
 </dl>

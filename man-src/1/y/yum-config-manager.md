@@ -5,61 +5,49 @@ name: "yum-config-manager"
 section: "1"
 letter: "y"
 url: "/docs/linux/man/1-yum-config-manager/"
-description: "yum-config-manager – manage yum configuration options and yum repositories"
+description: "yum-config-manager – redirecting to DNF config-manager Plugin"
 ---
 
-<p> yum-config-manager &#8211; manage yum configuration options and yum repositories</p>
-<h2>SYNOPSIS</h2>
-<p> <code>yum-config-manager</code> [options] [section &#8230;]</p>
-<h2>DESCRIPTION</h2>
-<p> <code>yum-config-manager</code> is a program that can manage main yum configuration options, toggle which repositories are enabled or disabled, and add new repositories. </p>
-<p> Unless --add-repo is used, the program will output the current configuration of the selected sections, and optionally save it back to the corresponding files. </p>
-<p> By default, if no positional arguments are specified, the program will select the [main] section and each enabled repository. You can override this by specifying your own list of sections as arguments (these may also include disabled repositories). A section can either be main or a repoid. </p>
-<h2>OPTIONS</h2>
-<dl>
-<dt><code>-h, --help</code></dt>
-<dd> Display a help message, and then quit.</dd>
-<dt><code>--setopt=option=value</code></dt>
-<dd> Set any config option in yum config or repo files. For options in the global config just use: --setopt=option=value for repo options use: --setopt=repoid.option=value. The latter form accepts wildcards in repoid that will be expanded to the selected sections. If repoid contains no wildcard, it will automatically be selected; this is useful if you are addressing a disabled repo, in which case you don&#8217;t have to additionally pass it as an argument.</dd>
-<dt><code>--save</code></dt>
-<dd> Save the current options (useful with --setopt).</dd>
-<dt><code>--enable</code></dt>
-<dd> Enable the specified repos (automatically saves). To enable all repositories run &quot;yum-config-manager --enable \*&quot;.</dd>
-<dt><code>--disable</code></dt>
-<dd> Disable the specified repos (automatically saves). To disable all repositories run &quot;yum-config-manager --disable \*&quot;.</dd>
-<dt><code>--add-repo=ADDREPO</code></dt>
-<dd> Add (and enable) the repo from the specified file or url.</dd></dl>
-<h2>ADDITIONAL OPTIONS</h2>
-<p> Yum-config-manager inherits all other options from yum. See the <a href="/docs/linux/man/8-yum/">yum</a>(8) man page for more information. </p>
-<h2>EXAMPLES</h2>
-<p> Show the configuration of [main] and the repos foo and bar:</p>
-<dl>
-<dd> <code>yum-config-manager main foo bar</code></dd></dl>
-<p> Enable the repos foo and bar:</p>
-<dl>
-<dd> <code>yum-config-manager --enable foo bar</code></dd></dl>
-<p> Change a global option:</p>
-<dl>
-<dd> <code>yum-config-manager --setopt=installonly_limit=5 --save</code></dd></dl>
-<p> Change a repo option of the repo foo (works even if foo is disabled):</p>
-<dl>
-<dd> <code>yum-config-manager --setopt=foo.skip_if_unavailable=1 --save</code></dd></dl>
-<p> Change a repo option of more repos at once:</p>
-<dl>
-<dd> <code>yum-config-manager --setopt=\*.skip_if_unavailable=1 --save foo bar baz</code></dd></dl>
-<p> Change a repo option of all the enabled repos:</p>
-<dl>
-<dd> <code>yum-config-manager --setopt=\*.skip_if_unavailable=1 --save</code></dd></dl>
-<p> Change a repo option of all the configured (that is, enabled and disabled) repos:</p>
-<dl>
-<dd> <code>yum-config-manager --setopt=\*.skip_if_unavailable=1 --save \*</code> </dd>
-</dl>
-<h2>SEE ALSO</h2>
-<pre>
-<i>yum.conf (5)</i>
-<a rel="nofollow" href="http://yum.baseurl.org/">http://yum.baseurl.org/</a>
-</pre>
-<h2>AUTHORS</h2>
-<pre>
-See the Authors file included with this program.
-</pre>
+<p>yum-config-manager – redirecting to DNF config-manager Plugin</p>
+<p>Manage main and repository DNF configuration options, toggle which repositories are enabled or disabled, and add new repositories.</p> <h2>SYNOPSIS</h2>
+<pre><code>dnf config-manager [options] &lt;section&gt;...</code></pre><h2>ARGUMENTS</h2> <dl> 
+<dt><b><b>&lt;section&gt;</b></b></dt> 
+<dd>This argument can be used to explicitly select the configuration sections to manage. A section can either be <b>main</b> or a repoid. If not specified, the program will select the <b>main</b> section and each repoid used within any <b>--setopt</b> options. A repoid can be specified using globs.</dd>
+</dl><h2>OPTIONS</h2>
+<p>All general DNF options are accepted, see <i>Options</i> in <b><a href="/docs/linux/man/8-dnf/">dnf</a>(8)</b> for details.</p> <dl> 
+<dt><b><b>--help-cmd</b></b></dt> 
+<dd>Show this help.</dd> 
+<dt><b><b>--add-repo=URL</b></b></dt> 
+<dd>Add (and enable) the repo from the specified file or url. If it has to be added into installroot, combine it with <b>--setopt=reposdir=/&lt;installroot&gt;/etc/yum.repos.d</b> command-line option.</dd> 
+<dt><b><b>--dump</b></b></dt> 
+<dd>Print dump of current configuration values to stdout.</dd> 
+<dt><b><b>--set-disabled</b>, <b>--disable</b></b></dt> 
+<dd>Disable the specified repos (implies <b>--save</b>).</dd> 
+<dt><b><b>--set-enabled</b>, <b>--enable</b></b></dt> 
+<dd>Enable the specified repos (implies <b>--save</b>).</dd> 
+<dt><b><b>--save</b></b></dt> 
+<dd>Save the current options (useful with <b>--setopt</b>).</dd> 
+<dt><b><b>--setopt=&lt;option&gt;=&lt;value&gt;</b></b></dt> 
+<dd>Set a configuration option. To set configuration options for repositories, use <b>repoid.option</b> for the <b>&lt;option&gt;</b>. Globs are supported in repoid.</dd>
+</dl><p><b>Warning:</b></p> <p>DNF <b>config-manager</b> can misbehave when enabling/disabling repositories generated by tools like <b>subscription-manager</b> on RHEL. In this case you should use <b>subscription-manager</b> to perform such actions.</p><h2>EXAMPLES</h2> <dl> 
+<dt><b><b>dnf config-manager --add-repo http://example.com/some/additional.repo</b></b></dt> 
+<dd>Download additional.repo and store it in repodir.</dd> 
+<dt><b><b>dnf config-manager --add-repo http://example.com/different/repo</b></b></dt> 
+<dd>Create new repo file with &lt;http://example.com/different/repo&gt; as baseurl and enable it.</dd> 
+<dt><b><b>dnf config-manager --dump</b></b></dt> 
+<dd>Display main DNF configuration.</dd> 
+<dt><b><b>dnf config-manager --dump &lt;section&gt;</b></b></dt> 
+<dd>Display configuration of a repository identified by &lt;section&gt;.</dd> 
+<dt><b><b>dnf config-manager --set-enabled &lt;repoid&gt;</b></b></dt> 
+<dd>Enable repository identified by &lt;repoid&gt; and make the change permanent.</dd> 
+<dt><b><b>dnf config-manager --set-disabled &lt;repoid1&gt; &lt;repoid2&gt;</b></b></dt> 
+<dd>Disable repositories identified by &lt;repoid1&gt; and &lt;repoid2&gt;</dd> 
+<dt><b><b>dnf config-manager --set-disabled &lt;repoid1&gt;,&lt;repoid2&gt;</b></b></dt> 
+<dd>Disable repositories identified by &lt;repoid1&gt; and &lt;repoid2&gt;</dd> 
+<dt><b><b>dnf config-manager --save --setopt=*.proxy=http://proxy.example.com:3128/ &lt;repo1&gt; &lt;repo2&gt;</b></b></dt> 
+<dd>Update proxy setting in repositories with repoid &lt;repo1&gt; and &lt;repo2&gt; and make the change permanent.</dd> 
+<dt><b><b>dnf config-manager --save --setopt=*-debuginfo.gpgcheck=0</b></b></dt> 
+<dd>Update gpgcheck setting in all repositories whose id ends with -debuginfo and make the change permanent.</dd>
+</dl><h2>Author</h2>
+<p>See AUTHORS in your Core DNF Plugins distribution</p> <h2>Copyright</h2>
+<p>2014, Red Hat, Licensed under GPLv2+</p>

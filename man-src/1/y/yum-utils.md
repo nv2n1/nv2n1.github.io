@@ -5,42 +5,43 @@ name: "yum-utils"
 section: "1"
 letter: "y"
 url: "/docs/linux/man/1-yum-utils/"
-description: "yum-utils – tools for manipulating repositories and extended package management"
+description: "yum-utils – classic YUM utilities implemented as CLI shims on top of DNF"
 ---
 
-<p> yum-utils &#8211; tools for manipulating repositories and extended package management</p>
-<h2>SYNOPSIS</h2>
-<pre>
-<code>debuginfo-install</code> - install debuginfo packages and their dependencies
-<code>find-repos-of-install</code> - report which repository the package was installed from
-<code>needs-restarting</code> - report process ids that started running before they or some component they use were updated
-<code>package-cleanup</code> - manage package cleanup, duplicates, orphaned packages and outstanding dependency problems
-<code>repo-graph</code> - outputs a full package dependency list in dot format 
-<code>repo-rss</code> - generates an RSS feed from one or more repositories
-<code>repoclosure</code> - reads metadata of repositories, checks dependencies and displays list of unresolved dependencies
-<code>repodiff</code> - takes two or more repositories, returns a list of added, removed or changed packages
-<code>repomanage</code> - manages a directory of rpm packages, returns a list of newest or oldest packages in a directory
-<code>repoquery</code> - query yum repositories and get additional information on the them
-<code>reposync</code> - synchronize a remote yum repository to a local directory using yum to retrieve packages
-<code>repotrack</code> - track packages and its dependencies and downloads them
-<code>show-changed-rco</code> - list of changes to a package Requires, Conflicts and Obsoletes data from installed to a specified rpm file
-<code>show-installed</code> - gives a compact description of packages installed and makes use of comps groups in repositories
-<code>verifytree</code> - verify that a local yum repository is consistent
-<code>yum-builddep</code> - installs missing dependencies to build a specified package
-<code>yum-complete-transaction</code> - finds incomplete or aborted yum transactions and attempts to complete them
-<code>yum-config-manager</code> - toggle yum repositories, add new repositories and set main yum configuration options
-<code>yum-debug-dump</code> - creates gzipped file containing information for debugging problems
-<code>yum-debug-restore</code> - replays any transactions captured in gzipped file in yum shell
-<code>yum-groups-manager</code> - create and edit yum's group metadata
-<code>yum-installed</code> - print a compact package list making use of comps groups 
-<code>yumdb</code> - query or alter the yum database
-<code>yumdownloader</code> - downloads packages from yum repositories including source RPMs
-</pre>
-<h2>DESCRIPTION</h2>
-<p> <code>yum-utils</code> is a collection of tools and programs for managing yum repositories, installing debug packages, source packages, extended information from repositories and administration.</p>
-<h2>NOTES</h2>
-<p> See respective tools for additional help for commands without a manual page</p>
-<h2>SEE ALSO</h2>
-<p> <a href="/docs/linux/man/1-debuginfo-install/">debuginfo-install</a>(1), <a href="/docs/linux/man/1-package-cleanup/">package-cleanup</a>(1), <a href="/docs/linux/man/1-repodiff/">repodiff</a>(1), <a href="/docs/linux/man/1-repoquery/">repoquery</a>(1), <a href="/docs/linux/man/1-reposync/">reposync</a>(1), <a href="/docs/linux/man/1-repo-rss/">repo-rss</a>(1), <a href="/docs/linux/man/1-show-changed-rco/">show-changed-rco</a>(1), <a href="/docs/linux/man/1-show-installed/">show-installed</a>(1), <a href="/docs/linux/man/1-yumdownloader/">yumdownloader</a>(1), <a href="/docs/linux/man/1-yum-builddep/">yum-builddep</a>(1), <a href="/docs/linux/man/1-yum-debug-dump/">yum-debug-dump</a>(1), <a href="/docs/linux/man/1-yum-groups-manager/">yum-groups-manager</a>(1), <a href="/docs/linux/man/8-yumdb/">yumdb</a>(8), <a href="/docs/linux/man/8-yum-complete-transaction/">yum-complete-transaction</a>(8)</p>
-<h2>AUTHOR</h2>
-<p> Shawn Starr &lt;shawn.starr [at] rogers.com&gt; </p>
+<p>yum-utils – classic YUM utilities implemented as CLI shims on top of DNF</p>
+<p>The main purpose of these shims is ensuring backward compatibility with yum-3.</p> <h2>SHELL COMMANDS</h2> <dl> 
+<dt><b><b><a href="/docs/linux/man/1-debuginfo-install/">debuginfo-install</a>(1)</b></b></dt> 
+<dd>Install the associated debuginfo packages for a given package specification. Maps to <b>dnf debuginfo-install</b>.</dd> 
+<dt><b><b><a href="/docs/linux/man/1-needs-restarting/">needs-restarting</a>(1)</b></b></dt> 
+<dd>Check for running processes that should be restarted. Maps to <b>dnf needs-restarting</b>.</dd> 
+<dt><b><b>find-repos-of-install</b></b></dt> 
+<dd>Report which repository the package was installed from. Part of core DNF functionality. Maps to <b>dnf list --installed</b>. See <i>List Command</i> in <b><a href="/docs/linux/man/8-dnf/">dnf</a>(8)</b> for details.</dd> 
+<dt><b><b><a href="/docs/linux/man/1-package-cleanup/">package-cleanup</a>(1)</b></b></dt> 
+<dd>Clean up locally installed, duplicate, or orphaned packages.</dd> 
+<dt><b><b><a href="/docs/linux/man/1-repo-graph/">repo-graph</a>(1)</b></b></dt> 
+<dd>Output a full package dependency graph in dot format. Maps to <b>dnf repograph</b>.</dd> 
+<dt><b><b><a href="/docs/linux/man/1-repoclosure/">repoclosure</a>(1)</b></b></dt> 
+<dd>Display a list of unresolved dependencies for repositories. Maps to <b>dnf repoclosure</b>.</dd> 
+<dt><b><b><a href="/docs/linux/man/1-repodiff/">repodiff</a>(1)</b></b></dt> 
+<dd>Display a list of differences between two or more repositories. Maps to <b>dnf repodiff</b>.</dd> 
+<dt><b><b><a href="/docs/linux/man/1-repomanage/">repomanage</a>(1)</b></b></dt> 
+<dd>Manage a directory of rpm packages. Maps to <b>dnf repomanage</b>.</dd> 
+<dt><b><b>repoquery</b></b></dt> 
+<dd>Searches the available DNF repositories for selected packages and displays the requested information about them. Part of core DNF functionality. Maps to <b>dnf repoquery</b>. See <i>Repoquery Command</i> in <b><a href="/docs/linux/man/8-dnf/">dnf</a>(8)</b> for details.</dd> 
+<dt><b><b><a href="/docs/linux/man/1-reposync/">reposync</a>(1)</b></b></dt> 
+<dd>Synchronize packages of a remote DNF repository to a local directory. Maps to <b>dnf reposync</b>.</dd> 
+<dt><b><b>repotrack</b></b></dt> 
+<dd>Track packages and its dependencies and download them. Maps to <b>yumdownloader --resolve --alldeps</b>. See <b><a href="/docs/linux/man/1-yumdownloader/">yumdownloader</a>(1)</b> for details.</dd> 
+<dt><b><b><a href="/docs/linux/man/1-yum-builddep/">yum-builddep</a>(1)</b></b></dt> 
+<dd>Install whatever is needed to build the given .src.rpm, .nosrc.rpm or .spec file. Maps to <b>dnf builddep</b>.</dd> 
+<dt><b><b><a href="/docs/linux/man/1-yum-config-manager/">yum-config-manager</a>(1)</b></b></dt> 
+<dd>Manage main DNF configuration options, toggle which repositories are enabled or disabled, and add new repositories. Maps to <b>dnf config-manager</b>.</dd> 
+<dt><b><b><a href="/docs/linux/man/1-yum-debug-dump/">yum-debug-dump</a>(1)</b></b></dt> 
+<dd>Writes system RPM configuration to a dump file. Maps to <b>dnf debug-dump</b>.</dd> 
+<dt><b><b><a href="/docs/linux/man/1-yum-debug-restore/">yum-debug-restore</a>(1)</b></b></dt> 
+<dd>Restores system RPM configuration from a dump file. Maps to <b>dnf debug-restore</b>.</dd> 
+<dt><b><b><a href="/docs/linux/man/1-yumdownloader/">yumdownloader</a>(1)</b></b></dt> 
+<dd>Download binary or source packages. Maps to <b>dnf download</b>.</dd>
+</dl><h2>Author</h2>
+<p>See AUTHORS in your Core DNF Plugins distribution</p> <h2>Copyright</h2>
+<p>2014, Red Hat, Licensed under GPLv2+</p>

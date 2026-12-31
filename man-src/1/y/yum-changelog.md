@@ -5,57 +5,32 @@ name: "yum-changelog"
 section: "1"
 letter: "y"
 url: "/docs/linux/man/1-yum-changelog/"
-description: "yum-changelog"
+description: "yum-changelog – redirecting to DNF changelog Plugin"
 ---
 
-<p> <code>yum-changelog</code></p>
-<h2>SYNOPSIS</h2>
-<p> The <code>yum-changelog</code> package</p>
-<h2>DESCRIPTION</h2>
-<p> <code><a href="/docs/linux/man/1-yum-changelog/">yum-changelog</a>(1)</code> is a Yum plugin for viewing package changelogs before/after updating. yum will invoke <code><a href="/docs/linux/man/1-yum-changelog/">yum-changelog</a>(1)</code> plugin if the <code>--changelog</code> option or the <code>changelog</code> command is used with yum.</p>
-<h2>OPTIONS</h2>
-<dl>
-<dt>--changelog</dt>
-<dd> Show changelog delta of updated packages</dd></dl>
-<h2>COMMANDS</h2>
-<dl>
-<dt>changelog</dt>
-<dd> Show changelog data of packages listed (same format as the list command). The first argument is required and is either &quot;all&quot; for all the changelog entries, a date for the changelog entries since a specified point in time or a number for a given number of changelog entries.</dd></dl>
-<h2>FILES</h2>
-<p> <i>/etc/yum/pluginconf.d/changelog.conf</i></p>
-<dl>
-<dd> The system wide configuration file. See <code><a href="/docs/linux/man/5-yum-changelog-conf/">yum-changelog.conf</a>(5)</code> for more information.</dd></dl>
-<h2>EXAMPLES</h2>
-<p> # yum <code>changelog</code> 2008-Jan yum\*<br/>
- Listing changelogs since: 2008-01-18 </p>
-<p> yum-versionlock-1.1.11-1.fc8.noarch installed<br/>
- * Wed Jan 30 17:00:00 2008 Tim Lauridsen &lt;timlau [at] fedoraproject.org&gt;<br/>
- &#8211; mark as 1.1.11 </p>
-<p> changelog stats. 33 pkgs, 12 source pkgs, 1 changelog </p>
-<p> # yum update ktechlab <code>--changelog</code><br/>
- Loading &quot;changelog&quot; plugin<br/>
- Setting up Update Process<br/>
- Setting up repositories<br/>
- [..]<br/>
- Resolving Dependencies<br/>
- &#8211;&gt; Populating transaction set with selected packages. Please wait.<br/>
- &#8212;&gt; Package ktechlab.i386 0:0.3-6 set to be updated<br/>
- &#8211;&gt; Running transaction check </p>
-<p> Changes in packages about to be updated: </p>
-<p> ktechlab &#8211; 0.3-6.i386<br/>
- * Wed Nov 22 23:00:00 2006 Chitlesh Goorah &#8211; 0.3-6<br/>
- &#8211; Rebuilt due to new gpsim-devel release </p>
-<h2>BUGS</h2>
-<p> There are of course no bugs, but should you find any, you should first consult the FAQ section on <a rel="nofollow" href="http://yum.baseurl.org/wiki/Faq">http://yum.baseurl.org/wiki/Faq</a> and if unsuccessful in finding a resolution contact the mailing list: yum-devel [at] lists.baseurl.org. To file a bug use <a rel="nofollow" href="http://bugzilla.redhat.com">http://bugzilla.redhat.com</a> for Fedora/RHEL/Centos related bugs and <a rel="nofollow" href="http://yum.baseurl.org/report">http://yum.baseurl.org/report</a> for all other bugs. </p>
-<h2>AVAILABILITY</h2>
-<p> yum-changelog is available via: </p>
-<pre>
-# yum install yum-changelog
+<p>yum-changelog – redirecting to DNF changelog Plugin</p> <h2>DESCRIPTION</h2>
+<p><i>changelog</i> is a plugin for viewing package changelogs.</p> <h2>SYNOPSIS</h2>
+<pre><code>dnf changelog [&lt;options&gt;] &lt;package-spec&gt;...</code></pre><h2>ARGUMENTS</h2> <dl> 
+<dt><b><b>&lt;package-spec&gt;</b></b></dt> 
+<dd>Package specification for packages to display changelogs.</dd>
+</dl><h2>OPTIONS</h2>
+<p>All general DNF options are accepted, see <i>Options</i> in <b><a href="/docs/linux/man/8-dnf/">dnf</a>(8)</b> for details.</p> <dl> 
+<dt><b><b>--since=&lt;date&gt;</b></b></dt> 
+<dd>Show only changelog entries since <b>&lt;date&gt;</b>. To avoid ambiguosity using YYYY-MM-DD date format is recommended.</dd> 
+<dt><b><b>--count=&lt;number&gt;</b></b></dt> 
+<dd>Show maximum of <b>&lt;number&gt;</b> changelog entries per package.</dd> 
+<dt><b><b>--upgrades</b></b></dt> 
+<dd>Show only new changelog entries for packages, that provide an upgrade for some of already installed packages.</dd>
+</dl><h2>EXAMPLES</h2>
+<p>Show changelogs for all packages since November 1, 2018:</p> 
+<pre>dnf changelog --since=2018-11-1
 </pre>
-<h2>AUTHORS</h2>
-<dl>
-<dd> Chitlesh Goorah &lt;chitlesh [at] fedoraproject.org&gt;<br/>
- Panu Matilainen &lt;pmatilai [at] laiskiainen.org&gt;<br/>
- James Antill &lt;james [at] and.org&gt;</dd></dl>
-<h2>SEE ALSO</h2>
-<p> <code>yum(1)</code> </p>
+<p>Show 3 latest changelogs of package dnf:</p> 
+<pre>dnf changelog --count=3 dnf
+</pre>
+<p>Show what is new in upgradable packages:</p> 
+<pre>dnf changelog --upgrades
+</pre>
+<h2>Author</h2>
+<p>See AUTHORS in your Core DNF Plugins distribution</p> <h2>Copyright</h2>
+<p>2014, Red Hat, Licensed under GPLv2+</p>

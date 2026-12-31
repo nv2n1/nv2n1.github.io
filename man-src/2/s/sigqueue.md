@@ -5,60 +5,31 @@ name: "sigqueue"
 section: "2"
 letter: "s"
 url: "/docs/linux/man/2-sigqueue/"
-description: "sigqueue – queue a signal and data to a process"
+description: "sigqueue – queue a signal to a process (REALTIME)"
 ---
 
-<p> sigqueue &#8211; queue a signal and data to a process </p>
-<h2>SYNOPSIS</h2>
-<p> <code>#include &lt;signal.h&gt;</code> </p>
-<p> <code>int sigqueue(pid_t </code><i>pid</i><code>, int </code><i>sig</i><code>, const union sigval </code><i>value</i><code>);</code> </p>
-<p> Feature Test Macro Requirements for glibc (see <code><a href="/docs/linux/man/7-feature_test_macros/">feature_test_macros</a></code>(7)): </p>
-<p> <code>sigqueue</code>(): _POSIX_C_SOURCE&nbsp;&gt;=&nbsp;199309L</p>
-<h2>DESCRIPTION</h2>
-<p> <code>sigqueue</code>() sends the signal specified in <i>sig</i> to the process whose PID is given in <i>pid</i>. The permissions required to send a signal are the same as for <code><a href="/docs/linux/man/2-kill/">kill</a></code>(2). As with <code><a href="/docs/linux/man/2-kill/">kill</a></code>(2), the null signal (0) can be used to check if a process with a given PID exists. </p>
-<p> The <i>value</i> argument is used to specify an accompanying item of data (either an integer or a pointer value) to be sent with the signal, and has the following type: </p>
-<p> union sigval {<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;int&nbsp;&nbsp;&nbsp;sival_int;<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;void&nbsp;*sival_ptr; }; </p>
-<p> If the receiving process has installed a handler for this signal using the <code>SA_SIGINFO</code> flag to <code><a href="/docs/linux/man/2-sigaction/">sigaction</a></code>(2), then it can obtain this data via the <i>si_value</i> field of the <i>siginfo_t</i> structure passed as the second argument to the handler. Furthermore, the <i>si_code</i> field of that structure will be set to <code>SI_QUEUE</code>.</p>
-<h2>RETURN VALUE</h2>
-<p> On success, <code>sigqueue</code>() returns 0, indicating that the signal was successfully queued to the receiving process. Otherwise, -1 is returned and <i>errno</i> is set to indicate the error.</p>
-<h2>ERRORS</h2>
-<dl>
-<dt><code>EAGAIN</code></dt>
-<dd> The limit of signals which may be queued has been reached. (See <code><a href="/docs/linux/man/7-signal/">signal</a></code>(7) for further information.)</dd>
-<dt><code>EINVAL</code></dt>
-<dd> <i>sig</i> was invalid.</dd>
-<dt><code>EPERM</code></dt>
-<dd> The process does not have permission to send the signal to the receiving process. For the required permissions, see <code><a href="/docs/linux/man/2-kill/">kill</a></code>(2).</dd>
-<dt><code>ESRCH</code></dt>
-<dd> No process has a PID matching <i>pid</i>.</dd></dl>
-<h2>VERSIONS</h2>
-<p> <code>sigqueue</code>() and the underlying <code>rt_sigqueueinfo</code>() system call first appeared in Linux 2.2.</p>
-<h2>ATTRIBUTES</h2>
-<p> For an explanation of the terms used in this section, see <code><a href="/docs/linux/man/7-attributes/">attributes</a></code>(7). </p>
-<table BORDER>
-<tr VALIGN=top>
-<td><code>Interface</code></td>
-<td><code>Attribute</code></td>
-<td><code>Value</code>
-</td>
-</tr>
-<tr VALIGN=top>
-<td> <code>sigqueue</code>() </td>
-<td>Thread safety</td>
-<td>MT-Safe
-</td>
-</tr>
-</table>
-<h2>CONFORMING TO</h2>
-<p> POSIX.1-2001, POSIX.1-2008.</p>
-<h2>NOTES</h2>
-<p> If this function results in the sending of a signal to the process that invoked it, and that signal was not blocked by the calling thread, and no other threads were willing to handle this signal (either by having it unblocked, or by waiting for it using <code><a href="/docs/linux/man/3-sigwait/">sigwait</a></code>(3)), then at least some signal must be delivered to this thread before this function returns.</p>
-<h3>C library/kernel differences</h3>
-<p> On Linux, <code>sigqueue</code>() is implemented using the <code><a href="/docs/linux/man/2-rt_sigqueueinfo/">rt_sigqueueinfo</a></code>(2) system call. The system call differs in its third argument, which is the <i>siginfo_t</i> structure that will be supplied to the receiving process&#8217;s signal handler or returned by the receiving process&#8217;s <code><a href="/docs/linux/man/2-sigtimedwait/">sigtimedwait</a></code>(2) call. Inside the glibc <code>sigqueue</code>() wrapper, this argument, <i>uinfo</i>, is initialized as follows: </p>
-<p> uinfo.si_signo = sig; /* Argument supplied to sigqueue() */ uinfo.si_code = SI_QUEUE; uinfo.si_pid = getpid(); /* Process ID of sender */ uinfo.si_uid = getuid(); /* Real UID of sender */ uinfo.si_value = val; /* Argument supplied to sigqueue() */</p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/2-kill/">kill</a></code>(2), <code><a href="/docs/linux/man/2-rt_sigqueueinfo/">rt_sigqueueinfo</a></code>(2), <code><a href="/docs/linux/man/2-sigaction/">sigaction</a></code>(2), <code><a href="/docs/linux/man/2-signal/">signal</a></code>(2), <code><a href="/docs/linux/man/3-pthread_sigqueue/">pthread_sigqueue</a></code>(3), <code><a href="/docs/linux/man/3-sigwait/">sigwait</a></code>(3), <code><a href="/docs/linux/man/7-signal/">signal</a></code>(7)</p>
-<h2>COLOPHON</h2>
-<p> This page is part of release 5.05 of the Linux <i>man-pages</i> project. A description of the project, information about reporting bugs, and the latest version of this page, can be found at <a rel="nofollow" href="https://www.kernel.org/doc/man-pages/.">https://www.kernel.org/doc/man-pages/.</a> </p>
+<p><code>sigqueue</code> – queue a signal to a process (REALTIME)</p> <h2>LIBRARY</h2>
+<p>Standard C Library (libc, -lc)</p> <h2>SYNOPSIS</h2>
+<pre><code>#include &lt;signal.h&gt;
+int
+sigqueue(pid_t pid, int signo, const union sigval value);</code></pre><h2>DESCRIPTION</h2>
+<p>The <code>sigqueue</code>() system call causes the signal specified by <var>signo</var> to be sent with the value specified by <var>value</var> to the process specified by <var>pid</var>. If <var>signo</var> is zero (the null signal), error checking is performed but no signal is actually sent. The null signal can be used to check the validity of PID.</p>
+<p>The conditions required for a process to have permission to queue a signal to another process are the same as for the <a href="/docs/linux/man/2-kill/">kill</a>(2) system call. The <code>sigqueue</code>() system call queues a signal to a single process specified by the <var>pid</var> argument.</p>
+<p>The <code>sigqueue</code>() system call returns immediately. If the resources were available to queue the signal, the signal will be queued and sent to the receiving process.</p>
+<p>If the value of <var>pid</var> causes <var>signo</var> to be generated for the sending process, and if <var>signo</var> is not blocked for the calling thread and if no other thread has <var>signo</var> unblocked or is waiting in a <code>sigwait</code>() system call for <var>signo</var>, either <var>signo</var> or at least the pending, unblocked signal will be delivered to the calling thread before <code>sigqueue</code>() returns. Should any multiple pending signals in the range <code>SIGRTMIN</code> to <code>SIGRTMAX</code> be selected for delivery, it is the lowest numbered one. The selection order between realtime and non-realtime signals, or between multiple pending non-realtime signals, is unspecified.</p> <h2>RETURN VALUES</h2>
+<p>Upon successful completion, the value 0 is returned; otherwise the value -1 is returned and the global variable <var>errno</var> is set to indicate the error.</p> <h2>ERRORS</h2>
+<p>The <code>sigqueue</code>() system call will fail if:</p>
+<dl> 
+<dt>[<code>EAGAIN</code>]</dt> 
+<dd>No resources are available to queue the signal. The process has already queued {<code>SIGQUEUE_MAX</code>} signals that are still pending at the receiver(s), or a system-wide resource limit has been exceeded.</dd> 
+<dt>[<code>EINVAL</code>]</dt> 
+<dd>The value of the <var>signo</var> argument is an invalid or unsupported signal number.</dd> 
+<dt>[<code>EPERM</code>]</dt> 
+<dd>The process does not have the appropriate privilege to send the signal to the receiving process.</dd> 
+<dt>[<code>ESRCH</code>]</dt> 
+<dd>The process <var>pid</var> does not exist.</dd>
+</dl> <h2>SEE ALSO</h2>
+<p><a href="/docs/linux/man/2-kill/">kill</a>(2), <a href="/docs/linux/man/2-sigaction/">sigaction</a>(2), <a href="/docs/linux/man/2-sigpending/">sigpending</a>(2), <a href="/docs/linux/man/2-sigsuspend/">sigsuspend</a>(2), <a href="/docs/linux/man/2-sigtimedwait/">sigtimedwait</a>(2), sigwait(2), <a href="/docs/linux/man/2-sigwaitinfo/">sigwaitinfo</a>(2), <a href="/docs/linux/man/3-pause/">pause</a>(3), <a href="/docs/linux/man/3-pthread_sigmask/">pthread_sigmask</a>(3), siginfo(3)</p> <h2>STANDARDS</h2>
+<p>The <code>sigqueue</code>() system call conforms to IEEE Std 1003.1-2004 (“POSIX.1”).</p> <h2>HISTORY</h2>
+<p>Support for POSIX realtime signal queue first appeared in FreeBSD 7.0.</p> <h2>CAVEATS</h2>
+<p>When using <code>sigqueue</code> to send signals to a process which might have a different ABI (for instance, one is 32-bit and the other 64-bit), the <var>sival_int</var> member of <var>value</var> can be delivered reliably, but the <var>sival_ptr</var> may be truncated in endian dependent ways and must not be relied on. Further, many pointer integrity schemes disallow sending pointers to other processes, and this technique should not be used in programs intended to be portable.</p>
