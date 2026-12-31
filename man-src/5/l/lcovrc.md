@@ -4,7 +4,7 @@ name: "lcovrc"
 section: "5"
 letter: "l"
 url: "/docs/linux/man/5-lcovrc/"
-description: "lcovrc – lcovrc documentation"
+description: "lcovrc – lcov configuration file"
 ---
 
 <p>lcovrc – lcovrc documentation</p> <dl> 

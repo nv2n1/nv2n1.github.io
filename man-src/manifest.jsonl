@@ -46786,7 +46786,7 @@
 {"id": 341540, "section": "5", "name": "freshclam", "url": "/docs/linux/man/5-freshclam/", "title": "freshclam(5)", "description": "freshclam.conf – Configuration file for Clam AntiVirus database update tool"}
 {"id": 341541, "section": "5", "name": "fs", "url": "/docs/linux/man/5-fs/", "title": "fs(5)", "description": "filesystems – Linux filesystem types: ext, ext2, ext3, ext4, hpfs, iso9660, JFS, minix, msdos, ncpfs nfs, ntfs, proc, Reiserfs, smb, sysv, umsdos, vfat, XFS, xiafs"}
 {"id": 341542, "section": "5", "name": "fstab", "url": "/docs/linux/man/5-fstab/", "title": "fstab(5)", "description": "fstab – static information about the filesystems"}
-{"id": 341543, "section": "5", "name": "fsvs-options", "url": "/docs/linux/man/5-fsvs-options/", "title": "fsvs-options(5)", "description": "Further options for FSVS. –"}
+{"id": 341543, "section": "5", "name": "fsvs-options", "url": "/docs/linux/man/5-fsvs-options/", "title": "fsvs-options(5)", "description": "Further options for FSVS. – FSVS understands some other options, that modify its behaviour."}
 {"id": 341544, "section": "5", "name": "ftpusers", "url": "/docs/linux/man/5-ftpusers/", "title": "ftpusers(5)", "description": "ftpusers – list of users that may not log in via the FTP daemon"}
 {"id": 341545, "section": "5", "name": "fusesmb", "url": "/docs/linux/man/5-fusesmb/", "title": "fusesmb(5)", "description": "fusesmb.conf – the configuration file for fusesmb"}
 {"id": 341546, "section": "5", "name": "fzdefaults", "url": "/docs/linux/man/5-fzdefaults/", "title": "fzdefaults(5)", "description": "fzdefaults.xml – Default options for FileZilla"}
@@ -46980,7 +46980,7 @@
 {"id": 341735, "section": "5", "name": "krb5-conf", "url": "/docs/linux/man/5-krb5-conf/", "title": "krb5-conf(5)", "description": "krb5.conf – Kerberos configuration file"}
 {"id": 341736, "section": "5", "name": "ksysguarddrc", "url": "/docs/linux/man/5-ksysguarddrc/", "title": "ksysguarddrc(5)", "description": ""}
 {"id": 341737, "section": "5", "name": "l2tp-secrets", "url": "/docs/linux/man/5-l2tp-secrets/", "title": "l2tp-secrets(5)", "description": "l2tp-secrets – L2TPD secrets file"}
-{"id": 341738, "section": "5", "name": "lcovrc", "url": "/docs/linux/man/5-lcovrc/", "title": "lcovrc(5)", "description": "lcovrc – lcovrc documentation"}
+{"id": 341738, "section": "5", "name": "lcovrc", "url": "/docs/linux/man/5-lcovrc/", "title": "lcovrc(5)", "description": "lcovrc – lcov configuration file"}
 {"id": 341739, "section": "5", "name": "ldap-conf", "url": "/docs/linux/man/5-ldap-conf/", "title": "ldap-conf(5)", "description": "ldap.conf, .ldaprc – LDAP configuration file/environment variables"}
 {"id": 341740, "section": "5", "name": "ldap", "url": "/docs/linux/man/5-ldap/", "title": "ldap(5)", "description": "ldap.conf, .ldaprc – LDAP configuration file/environment variables"}
 {"id": 341741, "section": "5", "name": "ldap_table", "url": "/docs/linux/man/5-ldap_table/", "title": "ldap_table(5)", "description": "ldap_table – Postfix LDAP client configuration"}

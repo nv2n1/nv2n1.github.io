@@ -1,4 +1,4 @@
-# bulk-577.state - 48 changed (48 updated, 0 added, 16990 lines)
+# bulk-577.state - 47 changed (47 updated, 0 added, 16210 lines)
 4:cirrus
 4:evdev
 4:fbdev
@@ -36,7 +36,6 @@
 5:nbdtab
 5:pam_afs_session
 5:pam_krb5
-5:pkcs15-profile
 5:plotnetcfg-json
 5:prerex
 5:pulse-cli-syntax

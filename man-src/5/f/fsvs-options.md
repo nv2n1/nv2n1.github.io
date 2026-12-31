@@ -4,7 +4,7 @@ name: "fsvs-options"
 section: "5"
 letter: "f"
 url: "/docs/linux/man/5-fsvs-options/"
-description: "Further options for FSVS. –"
+description: "Further options for FSVS. – FSVS understands some other options, that modify its behaviour."
 ---
 
 <p>Further options for FSVS. –</p>
