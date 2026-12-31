@@ -4,29 +4,13 @@ name: "ovdb_server"
 section: "8"
 letter: "o"
 url: "/docs/linux/man/8-ovdb_server/"
-description: "ovdb_server - overview 'helper' server"
+description: "ovdb_server – Overview helper server for nnrpd"
 ---
 
-ovdb_server - overview 'helper' server
-
-<h2>Synopsis</h2>
-
-Use <tt>&quot;ovdb_init&quot;</tt> to start ovdb_server
-
-<h2>Description</h2>
-
-If the <tt>&quot;readserver&quot;</tt> parameter in <i>ovdb.conf</i> is true, <tt>&quot;ovdb_init&quot;</tt> will start <tt>&quot;ovdb_server&quot;</tt>. 
-
- <tt>&quot;ovdb_server&quot;</tt> opens the overview database, and accesses it on behalf of the nnrpd reader processes. 
-
- To shut down ovdb_server, send a TERM signal to the process ID in <i>pathrun/ovdb_server.pid</i> . The parent process will shut down its children and wait for their exit before exiting itself.
-
-<h2>History</h2>
-
-Written by Heath Kehoe &lt;hakehoe [at] avalon.net&gt; for InterNetNews. 
-
- <tt>$Id:</tt> ovdb_server.pod 9766 2014-12-07 21:08:08Z iulius $
-
-<h2>See Also</h2>
-
-<i><a HREF="/docs/linux/man/5-ovdb/">ovdb</a></i>(5), <i><a HREF="/docs/linux/man/8-ovdb_init/">ovdb_init</a></i>(8) 
+<p>ovdb_server – Overview helper server for nnrpd</p> <h2>SYNOPSIS</h2>
+<pre><code>Use ovdb_init to start ovdb_server</code></pre><h2>DESCRIPTION</h2>
+<p>If the <i>readserver</i> parameter in <i>ovdb.conf</i> is true, <b>ovdb_init</b> (if not invoked with the <b>-r</b> flag) will start as many <b>ovdb_server</b> processes as the <i>numrsprocs</i> parameter states.</p>
+<p><b>ovdb_server</b> opens the overview database, and accesses it on behalf of the <b>nnrpd</b> reader processes.</p>
+<p>To shut down <b>ovdb_server</b>, send a TERM signal to the process ID mentioned in <i>ovdb_server.pid</i> in <i>pathrun</i> (note that the <b>rc.news</b> script already does that if used to shut down INN). The parent process will shut down its children and wait for their exit before exiting itself.</p> <h2>HISTORY</h2>
+<p>Written by Heath Kehoe &lt;hakehoe@avalon.net&gt; for InterNetNews.</p> <h2>SEE ALSO</h2>
+<p><a href="/docs/linux/man/5-ovdb/">ovdb</a>(5), <a href="/docs/linux/man/8-ovdb_init/">ovdb_init</a>(8), <a href="/docs/linux/man/8-rc-news/">rc.news</a>(8).</p>

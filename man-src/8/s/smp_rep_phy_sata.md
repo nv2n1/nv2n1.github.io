@@ -7,42 +7,34 @@ url: "/docs/linux/man/8-smp_rep_phy_sata/"
 description: "smp_rep_phy_sata – invoke REPORT PHY SATA SMP function"
 ---
 
-<p>smp_rep_phy_sata &#8211; invoke REPORT PHY SATA SMP function</p>
-<h2>Synopsis</h2>
-<p><code>smp_rep_phy_sata</code> [<i>--affiliation=AC</i>] [<i>--help</i>] [<i>--hex</i>] [<i>--interface=PARAMS</i>] [<i>--phy=ID</i>] [<i>--raw</i>] [<i>--sa=SAS_ADDR</i>] [<i>--verbose</i>] [<i>--version</i>] [<i>--zero</i>] <i>SMP_DEVICE[,N]</i></p>
-<h2>Description</h2>
+<p>smp_rep_phy_sata – invoke REPORT PHY SATA SMP function</p> <h2>SYNOPSIS</h2>
+<pre><code>smp_rep_phy_sata [--affiliation=AC] [--help] [--hex] [--interface=PARAMS] [--phy=ID] [--raw] [--sa=SAS_ADDR] [--verbose] [--version] [--zero] SMP_DEVICE[,N]</code></pre><h2>DESCRIPTION</h2>
 <p>Sends a SAS Serial Management Protocol (SMP) REPORT PHY SATA request function to an SMP target. The SMP target is identified by the <i>SMP_DEVICE</i> and the <i>SAS_ADDR</i>. Depending on the interface, the <i>SAS_ADDR</i> may be deduced from the <i>SMP_DEVICE</i>. The mpt interface uses <i>SMP_DEVICE</i> to identify an HBA (an SMP initiator) and needs the additional <i>,N</i> to differentiate between HBAs if there are multiple present.</p>
-<dl>
-<dt><code>-a</code>, <code>--affiliation</code>=<i>AC</i></dt>
-<dd>where <i>AC</i> is the affiliation context relative identifier that is placed in request (new in sas2r08). Defaults to 0.</dd>
-<dt><code>-h</code>, <code>--help</code></dt>
-<dd>output the usage message then exit.</dd>
-<dt><code>-H</code>, <code>--hex</code></dt>
-<dd>output the response (less the CRC field) in hexadecimal.</dd>
-<dt><code>-I</code>, <code>--interface</code>=<i>PARAMS</i></dt>
-<dd>interface specific parameters. In this case &quot;interface&quot; refers to the path through the operating system to the SMP initiator. See the smp_utils man page for more information.</dd>
-<dt><code>-p</code>, <code>--phy</code>=<i>ID</i></dt>
-<dd>phy identifier. <i>ID</i> is a value between 0 and 254. Default is 0.</dd>
-<dt><code>-r</code>, <code>--raw</code></dt>
-<dd>send the response (less the CRC field) to stdout in binary. All error messages are sent to stderr.</dd>
-<dt><code>-s</code>, <code>--sa</code>=<i>SAS_ADDR</i></dt>
-<dd>specifies the SAS address of the SMP target device. Typically this is an expander. This option may not be needed if the <i>SMP_DEVICE</i> has the target&#8217;s SAS address within it. The <i>SAS_ADDR</i> is in decimal but most SAS addresses are shown in hexadecimal. To give a number in hexadecimal either prefix it with &#8216;0x&#8217; or put a trailing &#8216;h&#8217; on it.</dd>
-<dt><code>-v</code>, <code>--verbose</code></dt>
-<dd>increase the verbosity of the output. Can be used multiple times</dd>
-<dt><code>-V</code>, <code>--version</code></dt>
-<dd>print the version string and then exit.</dd>
-<dt><code>-z</code>, <code>--zero</code></dt>
-<dd>zero the Allocated Response Length field in the request. This option also zeros the Request Length field in the request. This is required for strict SAS-1.1 compliance. However this option should not be given in SAS-2 and later; if it is given an abridged response may result.</dd></dl>
-<h2>Examples</h2>
-<p>See &quot;Examples&quot; section in <a rel="nofollow" href="http://sg.danny.cz/sg/smp_utils.html">http://sg.danny.cz/sg/smp_utils.html</a></p>
-<h2>Conforming To</h2>
-<p>The SMP REPORT PHY SATA function was introduced in SAS-1 . The &quot;Expander change count&quot;, &quot;STP I_T nexus loss occurred&quot; and several other fields were added in SAS-2 .</p>
-<h2>Authors</h2>
-<p>Written by Douglas Gilbert.</p>
-<h2>Reporting Bugs</h2>
-<p>Report bugs to &lt;dgilbert at interlog dot com&gt;.</p>
-<h2>Copyright</h2>
-<p>Copyright &#169; 2006-2011 Douglas Gilbert<br/>
- This software is distributed under a FreeBSD license. There is NO warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.</p>
-<h2>See Also</h2>
-<p><code>smp_utils, smp_phy_control(smp_utils)</code> </p>
+<dl> 
+<dt><b>-a</b>, <b>--affiliation</b>=<i>AC</i></dt> 
+<dd>where <i>AC</i> is the affiliation context relative identifier that is placed in request (new in sas2r08). Defaults to 0.</dd> 
+<dt><b>-h</b>, <b>--help</b></dt> 
+<dd>output the usage message then exit.</dd> 
+<dt><b>-H</b>, <b>--hex</b></dt> 
+<dd>output the response (less the CRC field) in hexadecimal.</dd> 
+<dt><b>-I</b>, <b>--interface</b>=<i>PARAMS</i></dt> 
+<dd>interface specific parameters. In this case &quot;interface&quot; refers to the path through the operating system to the SMP initiator. See the smp_utils man page for more information.</dd> 
+<dt><b>-p</b>, <b>--phy</b>=<i>ID</i></dt> 
+<dd>phy identifier. <i>ID</i> is a value between 0 and 254. Default is 0.</dd> 
+<dt><b>-r</b>, <b>--raw</b></dt> 
+<dd>send the response (less the CRC field) to stdout in binary. All error messages are sent to stderr.</dd> 
+<dt><b>-s</b>, <b>--sa</b>=<i>SAS_ADDR</i></dt> 
+<dd>specifies the SAS address of the SMP target device. Typically this is an expander. This option may not be needed if the <i>SMP_DEVICE</i> has the target's SAS address within it. The <i>SAS_ADDR</i> is in decimal but most SAS addresses are shown in hexadecimal. To give a number in hexadecimal either prefix it with '0x' or put a trailing 'h' on it.</dd> 
+<dt><b>-v</b>, <b>--verbose</b></dt> 
+<dd>increase the verbosity of the output. Can be used multiple times</dd> 
+<dt><b>-V</b>, <b>--version</b></dt> 
+<dd>print the version string and then exit.</dd> 
+<dt><b>-z</b>, <b>--zero</b></dt> 
+<dd>zero the Allocated Response Length field in the request. This option also zeros the Request Length field in the request. This is required for strict SAS-1.1 compliance. However this option should not be given in SAS-2 and later; if it is given an abridged response may result.</dd>
+</dl> <h2>EXAMPLES</h2>
+<p>See &quot;Examples&quot; section in http://sg.danny.cz/sg/smp_utils.html</p> <h2>CONFORMING TO</h2>
+<p>The SMP REPORT PHY SATA function was introduced in SAS-1 . The &quot;Expander change count&quot;, &quot;STP I_T nexus loss occurred&quot; and several other fields were added in SAS-2 .</p> <h2>AUTHORS</h2>
+<p>Written by Douglas Gilbert.</p> <h2>REPORTING BUGS</h2>
+<p>Report bugs to &lt;dgilbert at interlog dot com&gt;.</p> <h2>COPYRIGHT</h2>
+<p>Copyright © 2006-2011 Douglas Gilbert <br/> This software is distributed under a FreeBSD license. There is NO warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.</p> <h2>SEE ALSO</h2>
+<p><b>smp_utils, smp_phy_control(smp_utils)</b></p>

@@ -7,30 +7,30 @@ url: "/docs/linux/man/8-matchpathcon/"
 description: "matchpathcon – get the default SELinux security context for the specified path from the file contexts configuration"
 ---
 
-<p>matchpathcon &#8211; get the default SELinux security context for the specified path from the file contexts configuration</p>
-<h2>Synopsis</h2>
-<p><code>matchpathcon</code> [<code>-V</code>] [<code>-N</code>] [<code>-n</code>] [<code>-m</code> <i>type</i>] [<code>-f</code> <i>file_contexts_file</i>] [<code>-p</code> <i>prefix</i>] [<code>-P</code> <i>policy_root_path</i>] <i>filepath&#8230;</i></p>
-<h2>Description</h2>
-<p><code>matchpathcon</code> queries the system policy and outputs the default security context associated with the filepath. </p>
-<p> <code>Note:</code> Identical paths can have different security contexts, depending on the file type (regular file, directory, link file, char file &#8230;). </p>
-<p> <code>matchpathcon </code> will also take the file type into consideration in determining the default security context if the file exists. If the file does not exist, no file type matching will occur.</p>
-<h2>Options</h2>
-<dl>
-<dt><code>-m</code><i> type</i></dt>
-<dd>Force file type for the lookup. Valid types are <code>file</code>, <code>dir</code>, pipe<code>, </code>chr_file<code>, </code>blk_file<code>, </code> <code>lnk_file</code>, <code>sock_file</code>.</dd>
-<dt><code>-n</code></dt>
-<dd>Do not display path.</dd>
-<dt><code>-N</code></dt>
-<dd>Do not use translations.</dd>
-<dt><code>-f</code><i> file_context_file</i></dt>
-<dd>Use alternate file_context file</dd>
-<dt><code>-p</code><i> prefix</i></dt>
-<dd>Use prefix to speed translations</dd>
-<dt><code>-P</code><i> policy_root_path</i></dt>
-<dd>Use alternate policy root path</dd>
-<dt><code>-V</code></dt>
-<dd>Verify file context on disk matches defaults</dd></dl>
-<h2>Author</h2>
-<p>This manual page was written by Dan Walsh &lt;dwalsh [at] redhat.com&gt;.</p>
-<h2>See Also</h2>
-<p><code><a href="/docs/linux/man/8-selinux/">selinux</a></code>(8), <code><a href="/docs/linux/man/3-matchpathcon/">matchpathcon</a></code>(3) </p>
+<p>matchpathcon – get the default SELinux security context for the specified path from the file contexts configuration</p> <h2>SYNOPSIS</h2>
+<pre><code>matchpathcon [-V] [-N] [-n] [-m type] [-f file_contexts_file] [-p prefix] [-P policy_root_path] filepath...</code></pre><h2>DESCRIPTION</h2>
+<p><b>matchpathcon</b> queries the system policy and outputs the default security context associated with the filepath.</p>
+<p><b>Note:</b> Identical paths can have different security contexts, depending on the file type (regular file, directory, link file, char file ...).</p>
+<p><b>matchpathcon</b> will also take the file type into consideration in determining the default security context if the file exists. If the file does not exist, no file type matching will occur.</p> <h2>OPTIONS</h2>
+<dl> 
+<dt><b>-m</b><i> type</i></dt> 
+<dd>Force file type for the lookup. Valid types are <b>file</b>, <b>dir</b>, <b>pipe</b>, <b>chr_file</b>, <b>blk_file</b>, <b>lnk_file</b>, <b>sock_file</b></dd> 
+<dt><b>-n</b></dt> 
+<dd>Do not display path</dd> 
+<dt><b>-N</b></dt> 
+<dd>Do not use translations</dd> 
+<dt><b>-f</b><i> file_context_file</i></dt> 
+<dd>Use alternate file_context file</dd> 
+<dt><b>-p</b><i> prefix</i></dt> 
+<dd>Use prefix to speed up translations</dd> 
+<dt><b>-P</b><i> policy_root_path</i></dt> 
+<dd>Use alternate policy root path</dd> 
+<dt><b>-V</b></dt> 
+<dd>Verify file context on disk matches defaults</dd>
+</dl> <h2>EXAMPLE</h2>
+<pre>Show the default label of sock_file cups.sock
+# matchpathcon -m sock_file /var/run/cups/cups.sock
+Verify that /var/www/html directory is labeled correctly (the content of the folder is not checked)
+# matchpathcon -V /var/www/html</pre> <h2>AUTHOR</h2>
+<p>This manual page was written by Dan Walsh &lt;dwalsh@redhat.com&gt;.</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/8-selinux/">selinux</a></b>(8), <b><a href="/docs/linux/man/3-matchpathcon/">matchpathcon</a></b>(3)</p>

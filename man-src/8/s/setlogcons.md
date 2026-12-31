@@ -7,13 +7,20 @@ url: "/docs/linux/man/8-setlogcons/"
 description: "setlogcons – Send kernel messages to console N"
 ---
 
-<p>setlogcons &#8211; Send kernel messages to console N</p>
-<h2>Synopsis</h2>
-<p><code>setlogcons</code> <i>N</i> </p>
-<h2>Description</h2>
-<p>The command <code>setlogcons</code> <i>N</i> sets all kernel messges to the console specified as N. By default kernel messages are sent to the current console. To change the level of messages sent, use <code>dmesg</code> </p>
-<h2>Authors</h2>
-<p><code>setlogcons</code> was originally written by Andries Brouwer for the kbd package. </p>
-<p> This manual page was written by Alastair McKinstry.</p>
-<h2>See Also</h2>
-<p><code><a href="/docs/linux/man/1-dmesg/">dmesg</a></code>(1) </p>
+<p>setlogcons – Send kernel messages to console N</p> <h2>SYNOPSIS</h2>
+<pre><code>setlogcons [options] [N]</code></pre><h2>DESCRIPTION</h2>
+<p>The command <b>setlogcons</b> <i>N</i> sets all kernel messages to the console specified as N.</p>
+<p>By default kernel messages are sent to the current console.</p>
+<p>To change the level of messages sent, use <b>dmesg</b></p>
+ <h2>OPTIONS</h2>
+<dl> 
+<dt><b>-C</b>, <b>--console</b>=<i>DEV</i></dt> 
+<dd>the console device to be used.</dd> 
+<dt><b>-V</b>, <b>--version</b></dt> 
+<dd>print version number.</dd> 
+<dt><b>-h</b>, <b>--help</b></dt> 
+<dd>print this usage message.  </dd>
+</dl> <h2>AUTHORS</h2>
+<p><b>setlogcons</b> was originally written by Andries Brouwer for the kbd package.</p>
+<p>This manual page was written by Alastair McKinstry.</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-dmesg/">dmesg</a></b>(1)</p>
