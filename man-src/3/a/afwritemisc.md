@@ -4,27 +4,31 @@ name: "afwritemisc"
 section: "3"
 letter: "a"
 url: "/docs/linux/man/3-afwritemisc/"
-description: "afReadMisc, afWriteMisc, afSeekMisc - access miscellaneous metadata in an audio file"
+description: "afReadMisc, afWriteMisc, afSeekMisc – access miscellaneous metadata in an audio file"
 ---
 
-afReadMisc, afWriteMisc, afSeekMisc - access miscellaneous metadata in an audio file 
+<p>afReadMisc, afWriteMisc, afSeekMisc – access miscellaneous metadata in an audio file</p> <h2>SYNOPSIS</h2>
+<pre><code>#include &lt;audiofile.h&gt;
+int afReadMisc (AFfilehandle file, int miscid, void *buffer, int nbytes);
+int afWriteMisc (AFfilehandle file, int miscid, const void *buffer, int nbytes);
+int afSeekMisc (AFfilehandle file, int miscid, int offbytes);</code></pre><h2>DESCRIPTION</h2>
+<p>afReadMisc reads up to <i>nbytes</i> from the miscellaneous data chunk identified by <i>miscid</i> in <i>file</i>.</p>
+<p>afWriteMisc writes up to <i>nbytes</i> to the miscellaneous data chunk identified by <i>miscid</i> in <i>file</i>.</p>
+<p>afSeekMisc changes the current offset within the miscellaneous data chunk identified by <i>miscid</i> to the offset <i>offbytes</i>.</p> <h2>RETURN VALUE</h2>
+<p>afReadMisc returns the number of bytes read from the specified miscellaneous chunk into the buffer referred to by <i>buffer</i>.</p>
+<p>afWriteMisc returns the number of bytes written to the specified miscellaneous chunk from the buffer referred to by <i>buffer</i>.</p>
+<p>afSeekMisc returns the new location of the logical data pointer as measured as an offset in bytes from the beginning of the miscellaneous chunk’s data area.</p> <h2>ERRORS</h2>
+<p>afReadMisc, afWriteMisc, and afSeekMisc can produce the following error codes:</p>
 
-<h2>Synopsis</h2><pre>#include &lt;audiofile.h&gt;</pre><pre>int afReadMisc (AFfilehandle file, int miscid, void *buffer, int nbytes);</pre><pre>int afWriteMisc (AFfilehandle file, int miscid, const void *buffer, int nbytes);</pre><pre>int afSeekMisc (AFfilehandle file, int miscid, int offbytes);</pre><h2>Description</h2>afReadMisc reads up to <i>nbytes</i> from the miscellaneous data chunk identified by <i>miscid</i> in <i>file</i>. 
+<p>• AF_BAD_READ</p>
 
- afWriteMisc writes up to <i>nbytes</i> to the miscellaneous data chunk identified by <i>miscid</i> in <i>file</i>. 
+<p>• AF_BAD_WRITE</p>
 
- afSeekMisc changes the current offset within the miscellaneous data chunk identified by <i>miscid</i> to the offset <i>offbytes</i>.
-<h2>Return Value</h2>afReadMisc returns the number of bytes read from the specified miscellaneous chunk into the buffer referred to by <i>buffer</i>. 
+<p>• AF_BAD_MISCSEEK</p>
 
- afWriteMisc returns the number of bytes written to the specified miscellaneous chunk from the buffer referred to by <i>buffer</i>. 
+<p>• AF_BAD_MISCID</p>
 
- afSeekMisc returns the new location of the logical data pointer as measured as an offset in bytes from the beginning of the miscellaneous chunk's data area.
-<h2>Errors</h2>afReadMisc, afWriteMisc, and afSeekMisc can produce the following error codes: 
+<p>• AF_BAD_TRACKID</p>
 
-<dl COMPACT><dd>&bull; 
- AF_BAD_READ</dd></dl><dl COMPACT><dd>&bull; 
- AF_BAD_WRITE</dd></dl><dl COMPACT><dd>&bull; 
- AF_BAD_MISCSEEK</dd></dl><dl COMPACT><dd>&bull; 
- AF_BAD_MISCID</dd></dl><dl COMPACT><dd>&bull; 
- AF_BAD_TRACKID</dd></dl><dl COMPACT><dd>&bull; 
- AF_BAD_FILEHANDLE</dd></dl><h2>Author</h2>Michael Pruett &lt;michael [at] 68k.org&gt;
+<p>• AF_BAD_FILEHANDLE</p> <h2>AUTHOR</h2>
+<p>Michael Pruett &lt;michael@68k.org&gt;</p>
