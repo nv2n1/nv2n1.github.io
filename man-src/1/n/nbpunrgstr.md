@@ -5,45 +5,32 @@ name: "nbpunrgstr"
 section: "1"
 letter: "n"
 url: "/docs/linux/man/1-nbpunrgstr/"
-description: "nbp, nbplkup, nbprgstr, nbpunrgstr – access NBP database"
+description: "nbprgstr, nbpunrgstr – manage AppleTalk entry registration on the network"
 ---
 
-<p> nbp, nbplkup, nbprgstr, nbpunrgstr &#8211; access NBP database </p>
-<h2>SYNOPSIS</h2>
-<dl>
-<dt> <code>nbplkup</code> [-r&nbsp;<i>maxresponses</i>] [-A&nbsp;<i>address</i>] [-m&nbsp;<i>maccodepage</i>] <i>nbpname</i></dt>
-<dt> <code>nbprgstr</code> [-A&nbsp;<i>address</i>] [-p&nbsp;<i>port</i>] [-m&nbsp;<i>maccodepage</i>] <i>nbpname</i></dt>
-<dt> <code>nbpunrgstr</code> [-A&nbsp;<i>address</i>] [-m&nbsp;<i>maccodepage</i>] <i>nbpname</i></dt></dl>
-<h2>DESCRIPTION</h2>
-<p> <code>nbprgstr</code></p>
-<dd>registers <i>nbpname</i> with <code><a href="/docs/linux/man/8-atalkd/">atalkd</a></code>(8), at the given <i>port</i>. <code>nbpunrgstr</code> informs <code>atalkd</code> that <i>nbpname</i> is no longer to be advertised. </dd>
-<p> <code>nbplkup</code> displays up to <i>maxresponses</i> (default 1000) entities registered on the AppleTalk internet. <i>nbpname</i> is parsed by <code><a href="/docs/linux/man/3-nbp_name/">nbp_name</a></code>(3). An `<code>=</code>&#8216; for the <i>object</i> or <i>type</i> matches anything, and an `<code>*</code>&#8216; for <i>zone</i> means the local zone. The default values are taken from the <code>NBPLKUP</code> environment variable, parsed as an <i>nbpname</i>.</p>
-<h2>ENVIRONMENT VARIABLES</h2>
-<p> NBPLKUP</p>
-<dl>
-<dd> default nbpname for nbplkup</dd></dl>
-<p> ATALK_MAC_CHARSET</p>
-<dl>
-<dd> the codepage used by the clients on the Appletalk network</dd></dl>
-<p> ATALK_UNIX_CHARSET</p>
-<dl>
-<dd> the codepage used to display extended characters on this shell.</dd></dl>
-<h2>EXAMPLE</h2>
-<p> Find all devices of type <code>LaserWriter</code> in the local zone. </p>
-<dl>
-<dd>
-<pre>
-example% <code>nbplkup :LaserWriter</code>
-               Petoskey:LaserWriter        7942.129:218
-             Gloucester:LaserWriter        8200.188:186
-                 Rahway:LaserWriter        7942.2:138
-             517 Center:LaserWriter        7942.2:132
-                  ionia:LaserWriter        7942.2:136
-     Evil DEC from Hell:LaserWriter        7942.2:130
-              Hamtramck:LaserWriter        7942.2:134
-         Iron Mountain :LaserWriter        7942.128:250
+<p>nbprgstr, nbpunrgstr – manage AppleTalk entry registration on the network</p> <h2>Synopsis</h2>
+<p>nbprgstr [-A address] [-m Mac charset] [-p port] nbpname</p><p>nbpunrgstr [-A address] [-m Mac charset] nbpname</p><h2>Description</h2>
+<p><b>nbprgstr</b> registers <i>nbpname</i> with <b><a href="/docs/linux/man/8-atalkd/">atalkd</a></b>(8), at the given <i>port</i>.</p>
+<p><b>nbpunrgstr</b> informs <b>atalkd</b> that <i>nbpname</i> is no longer to be advertised.</p>
+<p>This uses the Name-Binding Protocol (NBP) to interact with the AppleTalk network. <i>nbpname</i> is parsed by <b><a href="/docs/linux/man/3-nbp_name/">nbp_name</a></b>(3).</p> <h2>Options</h2>
+<p><b>-A</b> <i>address</i></p> <p>Use <i>address</i> as the local address to be used for the lookup.</p> <p><b>-m</b> <i>Mac charset</i></p> <p>Interpret strings in the given Macintosh character set. If not specified, nbplkup defaults to using MacRoman.</p> <p><b>-p</b> <i>port</i></p> <p>Use <i>port</i> as the port to register the entity on.</p> <p><b>nbpname</b></p> <p>The NBP name to use.</p>
+<p>The <i>nbpname</i> is a string of the form <i>obj:type@zone</i>, where <i>obj</i> is the object name, <i>type</i> is the type of the object, and <i>zone</i> is the zone name. The <i>obj</i> and <i>type</i> can be arbitrary strings, but the <i>zone</i> must be a valid zone name. An `<i>=</i>’ for the <i>object</i> or <i>type</i> matches anything, and an `<i>*</i>’ for <i>zone</i> means the local zone.</p> <h2>Examples</h2>
+<p>Register an entity “myhost:Foobar” on the local zone, with DDP address 65280.68:</p>
+<dl> 
+ 
+<dd> <pre>example% nbprgstr -A 65280.68 myhost:Foobar
+example% nbplkup
+                        myhost:Foobar                             65280.68:128
 example%
-</pre>
-</dd></dl>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/3-nbp_name/">nbp_name</a></code>(3), <code><a href="/docs/linux/man/8-atalkd/">atalkd</a></code>(8). </p>
+</pre> </dd>
+</dl>
+<p>Revoke the registration of the entity “myhost:Foobar”:</p>
+<dl> 
+ 
+<dd> <pre>example% nbpunrgstr myhost:Foobar
+example% nbplkup
+example%
+</pre> </dd>
+</dl> <h2>See also</h2>
+<p><a href="/docs/linux/man/3-nbp_name/">nbp_name</a>(3), <a href="/docs/linux/man/1-nbplkup/">nbplkup</a>(1), <a href="/docs/linux/man/8-atalkd/">atalkd</a>(8)</p> <h2>Author</h2>
+<p>Contributors to the Netatalk Project (https://netatalk.io/contributors)</p>

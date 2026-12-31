@@ -8,37 +8,17 @@ url: "/docs/linux/man/1-obprop/"
 description: "obprop – print standard molecular properties"
 ---
 
-<p> <code>obprop</code> &#8211; print standard molecular properties</p>
-<h2>SYNOPSIS</h2>
-<p> <i>filename</i></p>
-<h2>DESCRIPTION</h2>
-<p> The obprop program is a tool to print a set of standard molecular properties for all molecules in a file. It also serves as example code for using the Open Babel library (libopenbabel). </p>
-<p> Output format includes:<br/>
- name [<i>Name</i> ]<br/>
- formula [<i>Formula</i> ]<br/>
- mol_weight [<i>Molecular Weight</i> ]<br/>
- exact_mass [<i>Isotopic Mass</i> ]<br/>
- canonical_SMILES [<i>String</i> ]<br/>
- num_atoms [<i>Number</i> ]<br/>
- num_bonds [<i>Number</i> ]<br/>
- num_residues [<i>Number</i> ]<br/>
- sequence [<i>Residue Sequence</i> ]<br/>
- num_rings [<i>Number of Rings (by SSSR)</i> ]<br/>
- logP [<i>Number (octanol-water partition)</i> ]<br/>
- PSA [<i>Number (topological polar surface area)</i> ]<br/>
- MR [<i>Number (molar refractivity)</i> ]<br/>
- $$$ </p>
-<p> The &quot;$$$&quot; is the separator between multiple molecular entries in a file</p>
-<h2>EXAMPLES</h2>
-<blockquote><p><tt>&quot;obprop pyridines.sdf&quot;</tt></p></blockquote>
-<h2>SEE ALSO</h2>
-<p> <a href="/docs/linux/man/1-babel/">babel</a>(1), <a href="/docs/linux/man/1-obchiral/">obchiral</a>(1), <a href="/docs/linux/man/1-obfit/">obfit</a>(1), <a href="/docs/linux/man/1-obgrep/">obgrep</a>(1), <a href="/docs/linux/man/1-obrotate/">obrotate</a>(1). </p>
-<p> The web pages for Open Babel can be found at: &lt;<code><a rel="nofollow" href="http://openbabel.org/">http://openbabel.org/</a></code>&gt;</p>
-<h2>AUTHORS</h2>
-<p> The obprop program was contributed by An Fabien Fontaine </p>
-<p> An -nosplit Open Babel is developed by a cast of many, including currrent maintainers An Geoff Hutchison , An Chris Morley , An Michael Banck , and innumerable others who have contributed fixes and additions. For more contributors to Open Babel, see &lt;<code><a rel="nofollow" href="http://openbabel.org/wiki/THANKS">http://openbabel.org/wiki/THANKS</a></code>&gt;</p>
-<h2>COPYRIGHT</h2>
-<p> Copyright (C) 2003 by Fabien Fontaine<br/>
- Some portions Copyright (C) 2004-2007 by Geoffrey R. Hutchison and other contributors. </p>
-<p>&nbsp;This program is free software;&nbsp;you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation version 2 of the License. </p>
-<p>&nbsp;This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details. </p>
+<p><code>obprop</code> – print standard molecular properties</p> <h2>SYNOPSIS</h2>
+<table> <tr> <td><code>obprop</code></td> <td><var>filename</var></td> </tr>
+</table><h2>DESCRIPTION</h2>
+<p>The obprop program is a tool to print a set of standard molecular properties for all molecules in a file. It also serves as example code for using the Open Babel library (libopenbabel).</p>
+<p>Output format includes: <br/> name [<var>Name</var>] <br/> formula [<var>Formula</var>] <br/> mol_weight [<var>Molecular Weight</var>] <br/> exact_mass [<var>Isotopic Mass</var>] <br/> canonical_SMILES [<var>String</var>] <br/> num_atoms [<var>Number</var>] <br/> num_bonds [<var>Number</var>] <br/> num_residues [<var>Number</var>] <br/> sequence [<var>Residue Sequence</var>] <br/> num_rings [<var>Number of Rings (by SSSR)</var>] <br/> logP [<var>Number (octanol-water partition)</var>] <br/> PSA [<var>Number (topological polar surface area)</var>] <br/> MR [<var>Number (molar refractivity)</var>] <br/> $$$</p>
+<p>The &quot;$$$&quot; is the separator between multiple molecular entries in a file</p> <h2>EXAMPLES</h2>
+<p><code>obprop pyridines.sdf</code></p> <h2>SEE ALSO</h2>
+<p><a href="/docs/linux/man/1-obabel/">obabel</a>(1), <a href="/docs/linux/man/1-obchiral/">obchiral</a>(1), <a href="/docs/linux/man/1-obfit/">obfit</a>(1), <a href="/docs/linux/man/1-obgrep/">obgrep</a>(1), <a href="/docs/linux/man/1-obrotate/">obrotate</a>(1).</p>
+<p>The web pages for Open Babel can be found at: &lt;<b>http://openbabel.org/</b>&gt;</p> <h2>AUTHORS</h2>
+<p>The obprop program was contributed by Fabien Fontaine</p>
+<p>Open Babel is developed by a cast of many, including currrent maintainers Geoff Hutchison, Chris Morley, Michael Banck, and innumerable others who have contributed fixes and additions. For more contributors to Open Babel, see &lt;<b>http://openbabel.org/wiki/THANKS</b>&gt;</p> <h2>COPYRIGHT</h2>
+<p>Copyright (C) 2003 by Fabien Fontaine <br/> Some portions Copyright (C) 2004-2007 by Geoffrey R. Hutchison and other contributors.</p>
+<p>This program is free software; you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation version 2 of the License.</p>
+<p>This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details.</p>

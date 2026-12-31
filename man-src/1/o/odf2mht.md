@@ -7,38 +7,16 @@ url: "/docs/linux/man/1-odf2mht/"
 description: "odf2mht – Convert ODF to HTML archive"
 ---
 
-<p>odf2mht &#8211; Convert ODF to HTML archive</p>
-<h2>Synopsis</h2>
-<dl>
-<dt> <code>odf2mht</code> <i>path</i></dt></dl>
-<h2>Description</h2>
-<p> <code>Odf2mht</code></p>
-<dd>is a program that will create a MIME-encapsulated web archive (.mht) format where images are preserved. The file can be read by Internet Explorer, MS-Word and many email programs such as MS-Outlook. It will write the web archive to stdout. </dd>
-<p> &#8220;Path&#8221; is assumed to be an OpenDocument file of text, spreadsheet or presentation type.</p>
-<h2>References</h2>
-<dl>
-<dd> HTTRACK (<a rel="nofollow" href="http://www.httrack.com/)">http://www.httrack.com/)</a> can create such archives with the -%M option.</dd></dl>
-<dl>
-<dd> <a rel="nofollow" href="http://en.wikipedia.org/wiki/MHTML">http://en.wikipedia.org/wiki/MHTML</a></dd></dl>
-<dl>
-<dd> <a rel="nofollow" href="http://www.dsv.su.se/~jpalme/ietf/mhtml.html">http://www.dsv.su.se/~jpalme/ietf/mhtml.html</a></dd></dl>
-<dl>
-<dd> <a rel="nofollow" href="http://users.otenet.gr/~geosp/kmhtconvert/">http://users.otenet.gr/~geosp/kmhtconvert/</a></dd></dl>
-<dl>
-<dd> <a rel="nofollow" href="http://www.faqs.org/rfcs/rfc2557.html">http://www.faqs.org/rfcs/rfc2557.html</a></dd></dl>
-<h2>Example</h2>
-<dl>
-
-<pre>
-odf2mht example.odt &gt;example.mht
-</pre>
-<p> </dl>
-<p> </p>
-<h2>Bugs</h2>
-<p> IE6 seems to have problems with large MHT files.</p>
-<h2>See Also</h2>
-<p> <code>odftools</code>(1), <code>odf2war</code>(1), <code><a href="/docs/linux/man/1-mailodf/">mailodf</a></code>(1)</p>
-<h2>Author</h2>
-<p> <code>S&oslash;ren Roug</code></p>
-<dl>
-<dd> Original author</dd></dl>
+<p>odf2mht – Convert ODF to HTML archive</p> <h2>SYNOPSIS</h2>
+<pre><code>odf2mht path</code></pre><h2>DESCRIPTION</h2>
+<p><b>Odf2mht</b> is a program that will create a MIME-encapsulated web archive (.mht) format where images are preserved. The file can be read by Internet Explorer, MS-Word and many email programs such as MS-Outlook. It will write the web archive to stdout.</p>
+<p>“Path” is assumed to be an OpenDocument file of text, spreadsheet or presentation type.</p> <h2>REFERENCES</h2>
+<p>HTTRACK (http://www.httrack.com/) can create such archives with the -%M option.</p>
+<p>http://en.wikipedia.org/wiki/MHTML</p>
+<p>http://www.dsv.su.se/~jpalme/ietf/mhtml.html</p>
+<p>http://users.otenet.gr/~geosp/kmhtconvert/</p>
+<p>http://www.faqs.org/rfcs/rfc2557.html</p> <h2>EXAMPLE</h2> <pre>odf2mht example.odt &gt;example.mht</pre> <h2>BUGS</h2>
+<p>IE6 seems to have problems with large MHT files.</p> <h2>SEE ALSO</h2>
+<p><b>odftools</b>(1), <b>odf2war</b>(1), <b><a href="/docs/linux/man/1-mailodf/">mailodf</a></b>(1)</p> <h2>AUTHOR</h2>
+<p><b>Søren Roug</b></p>
+<p>Original author</p>

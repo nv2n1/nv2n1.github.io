@@ -5,54 +5,43 @@ name: "nfexpire"
 section: "1"
 letter: "n"
 url: "/docs/linux/man/1-nfexpire/"
-description: "nfexpire – data expiry program"
+description: "nfexpire – manage expiration of flow files based on time or volume."
 ---
 
-<p> nfexpire &#8211; data expiry program</p>
-<h2>SYNOPSIS</h2>
-<dl>
-<dt> <code>nfexpire [options]</code></dt></dl>
-<h2>DESCRIPTION</h2>
-<p> <code>nfexpire</code></p>
-<dd>is used to manage the expiration of old netflow data files, created by <a href="/docs/linux/man/1-nfcapd/">nfcapd</a>(1) or other data collectors such as <a href="/docs/linux/man/1-sfcapd/">sfcapd</a>(1). Data expiration is done either by <a href="/docs/linux/man/1-nfcapd/">nfcapd</a>(1) in auto expiry mode, or by nfexpire which can by run at any time or any desired time interval by cron. nfexpire can also be savely run while nfcapd auto expires files, for cleaning up full disks etc. nfexpire is sub directory hierarchy aware, and handles any format automatically. For a fast and efficient expiration, nfexpire creates and maintains a stat file named <code>.nfstat</code> in the data directory. Any <i>directory</i> supplied with the options below corresponds to the data directory supplied to <a href="/docs/linux/man/1-nfcapd/">nfcapd</a>(1) using option -l. </dd>
-<h2>OPTIONS</h2>
-<dl>
-<dt><code>-l </code><i>directory</i></dt>
-<dd> List current data statistics in directory <i>datadir</i>.</dd>
-<dt><code>-r </code><i>directory</i></dt>
-<dd> Rescan the specified directory to update the statfile. To be used only when explicit update is required. Usually nfexpire takes care itself about rescanning, when needed.</dd>
-<dt><code>-e </code><i>datadir</i></dt>
-<dd> Expire files in the specified <i>directory</i>. Expire limits are taken from statfile ( see -u ) or from supplied options -s -t and -w. Command line options overwrite stat file values, however the statfile limits are not changed.</dd>
-<dt><code>-s </code><i>maxsize</i></dt>
-<dd> Set size limit for the directory. The specified <i>limit</i> accepts values such as 100M, 100MB 1G 1.5G etc. Accpeted size factors are K, KB, M, MB, G, GB and T, TB. If no factor is supplied bytes (B) is assumed. A value of 0 disables the max size limit.</dd>
-<dt><code>-t </code><i>maxlife_time</i></dt>
-<dd> Sets the max life time for files in the directory. The supplied <i>maxlife_time</i> accepts values such as 31d, 240H 1.5d etc. Accpeted time scales are w (weeks) d (days) H (hours). A value of 0 disables the max lifetime limit. If no scale is given, H (hours) are assumed.</dd>
-<dt><code>-u </code><i>datadir</i></dt>
-<dd> Updates the max size and lifetime limits, specified by -s -t and -w and stores them in the statfile as default values. A running <a href="/docs/linux/man/1-nfcapd/">nfcapd</a>(1) processs doing auto expiry will take these new values starting with the next expiry cycle. Running nfexpire next time doing file expiration will take these new limits unless -s -t or -w are specified.</dd>
-<dt><code>-w </code><i>watermark</i></dt>
-<dd> Set the water mark in % for expiring data. If a limit is hit, files get expired down to this level in % of that limit. If not set, the default is 95%.</dd>
-<dt><code>-h</code></dt>
-<dd> Print help text on stdout with all options and exit.</dd>
-<dt><code>-p</code></dt>
-<dd> Directories specified by -e, -l and -r are interpreted as profile directories. Only NfSen will need this option.</dd>
-<dt><code>-Y</code></dt>
-<dd> Print result in parseable format. Only NfSen will need this option.</dd></dl>
-<h2>RETURN VALUE</h2>
-<p> Returns</p>
-<dl>
-<dd>
-<p> 0 No error. </p>
-<p> 255 Initialization failed. </p>
-<p> 250 Internal error.</dd></dl>
-<h2>NOTES</h2>
-<p> There are two ways to expire files: nfcapd in auto-expire mode ( option -e ) and nfexpire running by hand or periodically as cron job. Both ways synchronize access to the files, therefore both ways can be run in parallel if required.</p>
-<dl>
-<dt><code>Expiring by nfcapd in auto-expire mode: option -e</code></dt>
-<dd> If nfcapd is started with option -e, the auto-expire mode is enabled. After each cycle ( typically 5min ) nfcapd expires files according to the limits set with nfexpire using options -u -s -t and -w. If initially no limits are set, no files get expired.</dd>
-<dt><code>Expiring by nfexpire</code></dt>
-<dd> nfexpire can be run at any time to expire files. It automatically syncs up with the files created by nfcapd in the mean time since the last expire run, if a nfcapd collector process is running for that directory in question and expires the files according the limits set.</dd>
-<dt><code>Limits</code></dt>
-<dd> Files are expired according to two limits: maximum disk space used by all files in the directory and maximum lifetime of data files, whatever limit is reached first. If one of the limit is hit the expire process will delete files down to the watermark of that limit.</dd></dl>
-<h2>SEE ALSO</h2>
-<p> <a href="/docs/linux/man/1-nfcapd/">nfcapd</a>(1)</p>
-<h2>BUGS</h2>
+<p><code>nfexpire</code> – manage expiration of flow files based on time or volume.</p> <h2>SYNOPSIS</h2>
+<table> <tr> <td><code>nfexpire</code></td> <td><code>-l</code> <var>directory</var></td> </tr>
+</table><table> <tr> <td><code>nfexpire</code></td> <td><code>-r</code> <var>directory</var></td> </tr>
+</table><table> <tr> <td><code>nfexpire</code></td> <td><code>-e</code> <var>directory</var> [<code>-s</code> <var>maxsize</var>] [<code>-t</code> <var>maxlife</var>] [<code>-w</code> <var>watermark</var>] [<code>-T</code> <var>runtime</var>]</td> </tr>
+</table><table> <tr> <td><code>nfexpire</code></td> <td><code>-u</code> <var>path</var> [<code>-s</code> <var>maxsize</var>] [<code>-t</code> <var>maxlife</var>] [<code>-w</code> <var>watermark</var>]</td> </tr>
+</table><h2>DESCRIPTION</h2>
+<p><code>nfexpire</code> manages the expiration of netflow data files based on their lifetime and/or the total volume of all flow files. The flow files are usually created be any nfdump collector ( <var>nfcapd</var> <var>sfcapd</var> or <var>nfpcapd</var> )</p>
+<p><code>nfexpire</code> is used to setup the expire parameters (maintenance mode) or to actually run the expire process (expire mode) based on these parameters. The expire process can be triggered by either a cron job, by the collector process itself (nfcapd, sfcapd auto expire mode), or by running <code>nfexpire</code> manually.</p>
+<p><code>nfexpire</code> interacts with the collector, therefore it is safe to setup and expire files from a directory which is used by any collector to store flow files.</p>
+<p><code>nfexpire</code> stores a statistics file <var>.nfstat</var> in the given directory to maintain the status and parameters. You should not modify this file manually unless you know what you do. The <var>directory</var> argument for <code>nfexpire</code> corresponds to the <var>-l</var> argument on the collector command line.</p>
+<p>The options are as follows:</p>
+<dl> 
+<dt><code>-l</code> <var>directory</var></dt> 
+<dd>List the current expire statistics from directory datadir. If this is the first time <code>nfexpire</code> runs on this <var>directory</var> it automatically rescans the flow files first to update the statistics. If this an active data directory used by any collector, the statistics are updated automatically.</dd> 
+<dt><code>-r</code> <var>directory</var></dt> 
+<dd>Rescans the data directory, even if a statistics file already exist. This command can be used to update the statistics after a disk full event, after manually changing the compression of the files, or if files have been deleted manually or manipulated otherwise.</dd> 
+<dt><code>-e</code> <var>directory</var></dt> 
+<dd>Expire data files according to the parameters <var>maxsize</var> and <var>maxlife</var>. The expire parameters are taken from the statfile, if they were previously set with <code>-u</code> or they can be overwritten with the additional options <code>-s</code> <code>-t</code> and <code>-w</code>. Files are deleted from the oldest towards the latest according both limits and stops at the <var>watermark</var> below the limit.</dd> 
+<dt><code>-u</code> <var>directory</var></dt> 
+<dd>Updates the expire parameters such as size and lifetime limits, specified by <code>-s</code> <code>-t</code> and <code>-w</code> and stores them in the statfile as default values. Any running collector process in auto expire mode will take these new values starting with the next expire cycle. Running nfexpire the next time in expire mode will take these new parameters unless they will be overwritten by the arguments <code>-s</code> <code>-t</code> and <code>-w</code>.</dd> 
+<dt><code>-s</code> <var>maxsize</var></dt> 
+<dd>This option sets the max size limit for all data files. <var>maxsize</var> accepts values such as 100M, 100MB 1G 1.5G (number + quantity factor) etc. Accpeted size factors are K, KB, M, MB, G, GB and T, TB. If no factor is given, bytes (B) is assumed. A value of 0 disables the max size limit.</dd> 
+<dt><code>-t</code> <var>maxlife</var></dt> 
+<dd>This option sets the max lifetime for the data files. <var>maxlife</var> accepts values such as 31d, 240H 1.5d (number + quantity factor) etc. Accpeted time factors are w (weeks) d (days) H (hours). If no factor is given, hours (H) is assumed. A value of 0 disables the max lifetime limit.</dd> 
+<dt><code>-w</code> <var>watermark</var></dt> 
+<dd>This options sets the water mark in % of any limit. It applies to both limits <var>maxsize</var> and <var>maxlife</var>. The expire process is triggered if any of the limits are hit and stops, if the new value reaches the <var>watermark</var> level in % of the limit. This means files are allowed to grow between <var>watermark</var> % lower level and 100% upper level. The default for <var>watermark</var> is 95%.</dd> 
+<dt><code>-T</code> <var>runtime</var></dt> 
+<dd>This option forces <code>nfexpire</code> to end the expire task after <var>runtime</var> seconds, even if the task is not yet completed. <code>nfexpire</code> updates the statistics and exists cleanly, so it will pick up next time where it left. By default nfexpire runs until the task is done.</dd> 
+<dt><code>-p</code></dt> 
+<dd>This option puts <code>nfexpire</code> in profile mode. Only legacy NfSen will need this option.</dd> 
+<dt><code>-Y</code></dt> 
+<dd>This option prints a NfSen compatible statistic. Only legacy NfSen will need this option.</dd> 
+<dt><code>-h</code></dt> 
+<dd>Print help text on stdout with all options and exit.</dd>
+</dl> <h2>RETURN VALUES</h2>
+<p><code>nfexpire</code> returns 0 on success and 255 otherwise.</p> <h2>SEE ALSO</h2>
+<p><a href="/docs/linux/man/1-nfdump/">nfdump</a>(1) <a href="/docs/linux/man/1-nfcapd/">nfcapd</a>(1) <a href="/docs/linux/man/1-sfcapd/">sfcapd</a>(1)</p>

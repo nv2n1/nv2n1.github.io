@@ -8,110 +8,147 @@ url: "/docs/linux/man/1-nccopy/"
 description: "nccopy – Copy a netCDF file, optionally changing format, compression, or chunking in the output."
 ---
 
-<p> nccopy &#8211; Copy a netCDF file, optionally changing format, compression, or chunking in the output.</p>
-<h2>SYNOPSIS</h2>
-<p> <code></p>
-<dl>
-<dd>nccopy [-k </code><i> kind_name </i>] [-<i>kind_code</i>] [-d <i> n </i>] [-s] [-c <i> chunkspec </i>] [-u] [-w] [-[v|V] var1,&#8230;] [-[g|G] grp1,&#8230;] [-m <i> bufsize </i>] [-h <i> chunk_cache </i>] [-e <i> cache_elems </i>] [-r] <i> infile </i> <i> outfile </i></dd></dl>
-<h2>DESCRIPTION</h2>
-<p> The <code>nccopy</code> utility copies an input netCDF file in any supported format variant to an output netCDF file, optionally converting the output to any compatible netCDF format variant, compressing the data, or rechunking the data. For example, if built with the netCDF-3 library, a netCDF classic file may be copied to a netCDF 64-bit offset file, permitting larger variables. If built with the netCDF-4 library, a netCDF classic file may be copied to a netCDF-4 file or to a netCDF-4 classic model file as well, permitting data compression, efficient schema changes, larger variable sizes, and use of other netCDF-4 features. </p>
-<p> If no output format is specified, with either -k <i>kind_name</i> or <i>-kind_code</i>, then the output will use the same format as the input, unless the input is classic or 64-bit offset and either chunking or compression is specified, in which case the output will be netCDF-4 classic model format. Attempting some kinds of format conversion will result in an error, if the conversion is not possible. For example, an attempt to copy a netCDF-4 file that uses features of the enhanced model, such as groups or variable-length strings, to any of the other kinds of netCDF formats that use the classic model will result in an error. </p>
-<p> <code>nccopy</code> also serves as an example of a generic netCDF-4 program, with its ability to read any valid netCDF file and handle nested groups, strings, and user-defined types, including arbitrarily nested compound types, variable-length types, and data of any valid netCDF-4 type. </p>
-<p> If DAP support was enabled when <code>nccopy</code> was built, the file name may specify a DAP URL. This may be used to convert data on DAP servers to local netCDF files.</p>
-<h2>OPTIONS</h2>
-<dl>
-<dt><code> -k </code> <i> kind_name </i></dt>
-<dd> Use format name to specify the kind of file to be created and, by inference, the data model (i.e. netcdf-3 (classic) or netcdf-4 (enhanced)). The possible arguments are:</dd>
-<dl>
-<dl>
-<dl>
-<dt>&#8216;nc3&#8217; or &#8216;classic&#8217; =&gt; netCDF classic format</dt>
-<dt>&#8216;nc6&#8242; or &#8217;64-bit offset&#8217; =&gt; netCDF 64-bit format</dt>
-<dt>&#8216;nc4&#8217; or &#8216;netCDF-4&#8217; =&gt; netCDF-4 format (enhanced data model)</dt>
-<dt>&#8216;nc7&#8217; or &#8216;netCDF-4 classic model&#8217; =&gt; netCDF-4 classic model format</dt>
+<p>nccopy – Copy a netCDF file, optionally changing format, compression, or chunking in the output.</p> <h2>SYNOPSIS</h2>
+<pre><code>nccopy [-k kind_name ] [-kind_code] [-d n ] [-s] [-c chunkspec ] [-u] [-w] [-[v|V] var1,...] [-[g|G] grp1,...] [-m bufsize ] [-h chunk_cache ] [-e cache_elems ] [-r] [-F filterspec ] [-L n ] [-M n ] infile outfile</code></pre><h2>DESCRIPTION</h2>
+<p>The <b>nccopy</b> utility copies an input netCDF file in any supported format variant to an output netCDF file, optionally converting the output to any compatible netCDF format variant, compressing the data, or rechunking the data. For example, if built with the netCDF-3 library, a netCDF classic file may be copied to a netCDF 64-bit offset file, permitting larger variables. If built with the netCDF-4 library, a netCDF classic file may be copied to a netCDF-4 file or to a netCDF-4 classic model file as well, permitting data compression, efficient schema changes, larger variable sizes, and use of other netCDF-4 features.</p>
+<p>If no output format is specified, with either -k <i>kind_name</i> or <i>-kind_code</i>, then the output will use the same format as the input, unless the input is classic or 64-bit offset and either chunking or compression is specified, in which case the output will be netCDF-4 classic model format. Attempting some kinds of format conversion will result in an error, if the conversion is not possible. For example, an attempt to copy a netCDF-4 file that uses features of the enhanced model, such as groups or variable-length strings, to any of the other kinds of netCDF formats that use the classic model will result in an error.</p>
+<p><b>nccopy</b> also serves as an example of a generic netCDF-4 program, with its ability to read any valid netCDF file and handle nested groups, strings, and user-defined types, including arbitrarily nested compound types, variable-length types, and data of any valid netCDF-4 type.</p>
+<p>If DAP support was enabled when <b>nccopy</b> was built, the file name may specify a DAP URL. This may be used to convert data on DAP servers to local netCDF files.</p> <h2>OPTIONS</h2>
+<dl> 
+<dt><b> -k </b> <i> kind_name </i></dt> 
+<dd>Use format name to specify the kind of file to be created and, by inference, the data model (i.e. netcdf-3 (classic) or netcdf-4 (enhanced)). The possible arguments are:</dd>
+</dl> <dl> 
+<dt>'nc3' or 'classic' =&gt; netCDF classic format</dt> 
+ 
+<dt>'nc6' or '64-bit offset' =&gt; netCDF 64-bit format</dt> 
+ 
+<dt>'nc4' or 'netCDF-4' =&gt; netCDF-4 format (enhanced data model)</dt> 
+ 
+<dt>'nc7' or 'netCDF-4 classic model' =&gt; netCDF-4 classic model format</dt> 
+
+</dl> <dl> 
+ 
+<dd>Note: The old format numbers '1', '2', '3', '4', equivalent to the format names 'nc3', 'nc6', 'nc4', or 'nc7' respectively, are also still accepted but deprecated, due to easy confusion between format numbers and format names.</dd> 
+<dt>[<b>-</b><i>kind_code</i>]</dt> 
+<dd>Use format numeric code (instead of format name) to specify the kind of file to be created and, by inference, the data model (i.e. netcdf-3 (classic) versus netcdf-4 (enhanced)). The numeric codes are:</dd>
+</dl> <dl> 
+<dt>3 =&gt; netcdf classic format</dt> 
+ 
+<dt>6 =&gt; netCDF 64-bit format</dt> 
+ 
+<dt>4 =&gt; netCDF-4 format (enhanced data model)</dt> 
+ 
+<dt>7 =&gt; netCDF-4 classic model format</dt> 
+
+</dl> <p>The numeric code &quot;7&quot; is used because &quot;7=3+4&quot;, specifying the format that uses the netCDF-3 data model for compatibility with the netCDF-4 storage format for performance. Credit is due to NCO for use of these numeric codes instead of the old and confusing format numbers.</p>
+<dl> 
+<dt><b> -d </b> <i> n </i></dt> 
+<dd>For netCDF-4 output, including netCDF-4 classic model, specify deflation level (level of compression) for variable data output. 0 corresponds to no compression and 9 to maximum compression, with higher levels of compression requiring marginally more time to compress or uncompress than lower levels. As a side effect specifying a compression level of 0 (via &quot;-d 0&quot;) actually turns off deflation altogether. Compression achieved may also depend on output chunking parameters. If this option is specified for a classic format or 64-bit offset format input file, it is not necessary to also specify that the output should be netCDF-4 classic model, as that will be the default. If this option is not specified and the input file has compressed variables, the compression will still be preserved in the output, using the same chunking as in the input by default.</dd> 
+ 
+<dd>Note that <b>nccopy</b> requires all variables to be compressed using the same compression level, but the API has no such restriction. With a program you can customize compression for each variable independently.</dd> 
+<dt><b> -s </b></dt> 
+<dd>For netCDF-4 output, including netCDF-4 classic model, specify shuffling of variable data bytes before compression or after decompression. Shuffling refers to interlacing of bytes in a chunk so that the first bytes of all values are contiguous in storage, followed by all the second bytes, and so on, which often improves compression. This option is ignored unless a non-zero deflation level is specified. Using -d0 to specify no deflation on input data that has been compressed and shuffled turns off both compression and shuffling in the output.</dd> 
+<dt><b> -u </b></dt> 
+<dd>Convert any unlimited size dimensions in the input to fixed size dimensions in the output. This can speed up variable-at-a-time access, but slow down record-at-a-time access to multiple variables along an unlimited dimension.</dd> 
+<dt><b> -w </b></dt> 
+<dd>Keep output in memory (as a diskless netCDF file) until output is closed, at which time output file is written to disk. This can greatly speedup operations such as converting unlimited dimension to fixed size (-u option), chunking, rechunking, or compressing the input. It requires that available memory is large enough to hold the output file. This option may provide a larger speedup than careful tuning of the -m, -h, or -e options, and it's certainly a lot simpler.</dd> 
+<dt><b> -c </b> <i>chunkspec</i></dt> 
+<dd>For netCDF-4 output, including netCDF-4 classic model, specify chunking (multidimensional tiling) for variable data in the output. This is useful to specify the units of disk access, compression, or other filters such as checksums. Changing the chunking in a netCDF file can also greatly speedup access, by choosing chunk shapes that are appropriate for the most common access patterns.</dd> 
+ 
+<dd>The <i>chunkspec</i> argument has several forms. The first form is the original, deprecated form and is a string of comma-separated associations, each specifying a dimension name, a '/' character, and optionally the corresponding chunk length for that dimension. No blanks should appear in the chunkspec string, except possibly escaped blanks that are part of a dimension name. A chunkspec names at least one dimension, and may omit dimensions which are not to be chunked or for which the default chunk length is desired. If a dimension name is followed by a '/' character but no subsequent chunk length, the actual dimension length is assumed. If copying a classic model file to a netCDF-4 output file and not naming all dimensions in the chunkspec, unnamed dimensions will also use the actual dimension length for the chunk length. An example of a chunkspec for variables that use 'm' and 'n' dimensions might be 'm/100,n/200' to specify 100 by 200 chunks. To see the chunking resulting from copying with a chunkspec, use the '-s' option of ncdump on the output file.</dd> 
+ 
+<dd>The chunkspec '/' that omits all dimension names and corresponding chunk lengths specifies that no chunking is to occur in the output, so can be used to unchunk all the chunked variables. To see the chunking resulting from copying with a chunkspec, use the '-s' option of ncdump on the output file.</dd> 
+ 
+<dd>As an I/O optimization, <b>nccopy</b> has a threshold for the minimum size of non-record variables that get chunked, currently 8192 bytes. The -M flag can be used to override this value.</dd> 
+ 
+<dd>Note that <b>nccopy</b> requires variables that share a dimension to also share the chunk size associated with that dimension, but the programming interface has no such restriction. If you need to customize chunking for variables independently, you will need to use the second form of chunkspec. This second form of chunkspec has this syntax: <i> var:n1,n2,...,nn </i>. This assumes that the variable named &quot;var&quot; has rank n. The chunking to be applied to each dimension of the variable is specified by the values of n1 through nn. This second form of chunking specification can be repeated multiple times to specify the exact chunking for different variables. If the variable is specified but no chunk sizes are specified (i.e. <i> -c var: </i>) then chunking is disabled for that variable. If the same variable is specified more than once, the second and later specifications are ignored. Also, this second form, per-variable chunking, takes precedence over any per-dimension chunking except the bare &quot;/&quot; case.</dd> 
+ 
+<dd>The third form of the <i>chunkspec</i> has the syntax: <i> var:compact</i> or <i> var:contiguous</i>. This explicitly attempts to set the variable storage type as compact or contiguous, respectively. These may be overridden if other flags require the variable to be chunked.</dd> 
+<dt><b> -v </b> <i> var1,... </i></dt> 
+<dd>The output will include data values for the specified variables, in addition to the declarations of all dimensions, variables, and attributes. One or more variables must be specified by name in the comma-delimited list following this option. The list must be a single argument to the command, hence cannot contain unescaped blanks or other white space characters. The named variables must be valid netCDF variables in the input-file. A variable within a group in a netCDF-4 file may be specified with an absolute path name, such as &quot;/GroupA/GroupA2/var&quot;. Use of a relative path name such as 'var' or &quot;grp/var&quot; specifies all matching variable names in the file. The default, without this option, is to include data values for <i> all </i> variables in the output.</dd> 
+<dt><b> -V </b> <i> var1,... </i></dt> 
+<dd>The output will include the specified variables only but all dimensions and global or group attributes. One or more variables must be specified by name in the comma-delimited list following this option. The list must be a single argument to the command, hence cannot contain unescaped blanks or other white space characters. The named variables must be valid netCDF variables in the input-file. A variable within a group in a netCDF-4 file may be specified with an absolute path name, such as '/GroupA/GroupA2/var'. Use of a relative path name such as 'var' or 'grp/var' specifies all matching variable names in the file. The default, without this option, is to include <i> all </i> variables in the output.</dd> 
+<dt><b> -g </b> <i> grp1,... </i></dt> 
+<dd>The output will include data values only for the specified groups. One or more groups must be specified by name in the comma-delimited list following this option. The list must be a single argument to the command. The named groups must be valid netCDF groups in the input-file. The default, without this option, is to include data values for all groups in the output.</dd> 
+<dt><b> -G </b> <i> grp1,... </i></dt> 
+<dd>The output will include only the specified groups. One or more groups must be specified by name in the comma-delimited list following this option. The list must be a single argument to the command. The named groups must be valid netCDF groups in the input-file. The default, without this option, is to include all groups in the output.</dd> 
+<dt><b> -m </b> <i> bufsize </i></dt> 
+<dd>An integer or floating-point number that specifies the size, in bytes, of the copy buffer used to copy large variables. A suffix of K, M, G, or T multiplies the copy buffer size by one thousand, million, billion, or trillion, respectively. The default is 5 Mbytes, but will be increased if necessary to hold at least one chunk of netCDF-4 chunked variables in the input file. You may want to specify a value larger than the default for copying large files over high latency networks. Using the '-w' option may provide better performance, if the output fits in memory.</dd> 
+<dt><b> -h </b> <i> chunk_cache </i></dt> 
+<dd>For netCDF-4 output, including netCDF-4 classic model, an integer or floating-point number that specifies the size in bytes of chunk cache allocated for each chunked variable. This is not a property of the file, but merely a performance tuning parameter for avoiding compressing or decompressing the same data multiple times while copying and changing chunk shapes. A suffix of K, M, G, or T multiplies the chunk cache size by one thousand, million, billion, or trillion, respectively. The default is 64 MiB (67,108,864 bytes) (or whatever was specified for the configure-time constant CHUNK_CACHE_SIZE when the netCDF library was built). Ideally, the <b>nccopy</b> utility should accept only one memory buffer size and divide it optimally between a copy buffer and chunk cache, but no general algorithm for computing the optimum chunk cache size has been implemented yet. Using the '-w' option may provide better performance, if the output fits in memory.</dd> 
+<dt><b> -e </b> <i> cache_elems </i></dt> 
+<dd>For netCDF-4 output, including netCDF-4 classic model, specifies number of chunks that the chunk cache can hold. A suffix of K, M, G, or T multiplies the number of chunks that can be held in the cache by one thousand, million, billion, or trillion, respectively. This is not a property of the file, but merely a performance tuning parameter for avoiding compressing or decompressing the same data multiple times while copying and changing chunk shapes. The default is 1000 (or whatever was specified for the configure-time constant CHUNK_CACHE_NELEMS when the netCDF library was built). Ideally, the <b>nccopy</b> utility should determine an optimum value for this parameter, but no general algorithm for computing the optimum number of chunk cache elements has been implemented yet.</dd> 
+<dt><b> -r </b></dt> 
+<dd>Read netCDF classic or 64-bit offset input file into a diskless netCDF file in memory before copying. Requires that input file be small enough to fit into memory. For <b>nccopy</b>, this doesn't seem to provide any significant speedup, so may not be a useful option.</dd> 
+<dt><b> -L </b> <i>n</i></dt> 
+<dd>Set the log level; only usable if nccopy supports netCDF-4 (enhanced).</dd> 
+<dt><b> -M </b> <i>n</i></dt> 
+<dd>Set the minimum chunk size; only usable if nccopy supports netCDF-4 (enhanced).</dd> 
+<dt><b> -F </b> <i>filterspec</i></dt> 
+<dd>For netCDF-4 output, including netCDF-4 classic model, specify a filter to apply to a specified set of variables in the output. As a rule, the filter is a compression/decompression algorithm with a unique numeric identifier assigned by the HDF Group (see https://support.hdfgroup.org/services/filters.html).</dd> 
+ 
+<dd>The <i>filterspec</i> argument has this general form.</dd>
 </dl>
+<p>fqn1|fqn2...,filterid,param1,param2...paramn or *,filterid,param1,param2...paramn</p><p>An fqn (fully qualified name) is the name of a variable prefixed by its containing groups with the group names separated by forward slash ('/'). An example might be /g1/g2/var<i>. Alternatively,</i> <i>just the variable name can be given if it is in the root group:</i> <i>e.g. var</i>. Backslash escapes may be used as needed. A note of warning: the '|' separator is a bash reserved character, so you will probably need to put the filter spec in some kind of quotes or otherwise escape it.</p><dl> 
+ 
+<dd>The filterid is an unsigned positive integer representing the id assigned by the HDFgroup to the filter. Following the id is a sequence of parameters defining the operation of the filter. Each parameter is a 32-bit unsigned integer.</dd> 
+ 
+<dd>This parameter may be repeated multiple times with different variable names.</dd> 
+ 
+<dd>Common built-in filter IDs (always available in netCDF-4 builds):</dd>
+</dl> <dl> 
+<dt><b>1</b> — deflate (zlib compression)</dt> 
+<dd>Levels 0–9; also controlled via <b>-d</b>.</dd> 
+<dt><b>2</b> — shuffle</dt> 
+<dd>Byte reordering to improve compression; also enabled via <b>-s</b>.</dd> 
+<dt><b>3</b> — fletcher32</dt> 
+<dd>Integrity checksum.</dd> 
+<dt><b>4</b> — szip</dt> 
+<dd>SZIP compression; requires that the library was built with SZIP support. Note that SZIP may be subject to patent restrictions in some jurisdictions.</dd>
+<dd>Additional filters require a matching HDF5 filter plugin to be installed. Commonly available plugin-based filters include:</dd></dl> <dl> 
+<dt><b>307</b> — bzip2</dt> 
+<dd>bzip2 compression.</dd> 
+<dt><b>32001</b> — Blosc</dt> 
+<dd>Blosc meta-compressor, supporting multiple internal codecs (LZ4, Snappy, etc.).</dd> 
+<dt><b>32015</b> — Zstandard (zstd)</dt> 
+<dd>Zstandard compression, which often offers a better speed/ratio tradeoff than deflate for many scientific datasets.</dd>
+<dd>Plugins are loaded from directories listed in the <b>HDF5_PLUGIN_PATH</b> environment variable. If that variable is unset, the library searches the platform default plugin directory (typically <i>/usr/local/hdf5/lib/plugin</i> on Unix or <i>%ALLUSERSPROFILE%/hdf5/lib/plugin</i> on Windows).</dd> 
+ 
+<dd>Multiple filters may be chained on a single variable by repeating the <b>-F</b> option. Filters are applied in the order given when writing data, and in reverse order when reading.  </dd></dl> <h2>EXAMPLES</h2>
+<p>Make a copy of foo1.nc, a netCDF file of any type, to foo2.nc, a netCDF file of the same type:</p> <p>nccopy foo1.nc foo2.nc</p> <p>Note that the above copy will not be as fast as use of cp or other simple copy utility, because the file is copied using only the netCDF API. If the input file has extra bytes after the end of the netCDF data, those will not be copied, because they are not accessible through the netCDF interface. If the original file was generated in &quot;No fill&quot; mode so that fill values are not stored for padding for data alignment, the output file may have different padding bytes.</p>
+<p>Convert a netCDF-4 classic model file, compressed.nc, that uses compression, to a netCDF-3 file classic.nc:</p> <p>nccopy -k classic compressed.nc classic.nc</p> <p>Note that 'nc3' could be used instead of 'classic'.</p>
+<p>Download the variable 'time_bnds' and its associated attributes from an OPeNDAP server and copy the result to a netCDF file named 'tb.nc':</p> <p>nccopy 'http://test.opendap.org/opendap/data/nc/sst.mnmean.nc.gz?time_bnds' tb.nc</p> <p>Note that URLs that name specific variables as command-line arguments should generally be quoted, to avoid the shell interpreting special characters such as '?'.</p>
+<p>Compress all the variables in the input file foo.nc, a netCDF file of any type, to the output file bar.nc:</p> <p>nccopy -d1 foo.nc bar.nc</p> <p>If foo.nc was a classic or 64-bit offset netCDF file, bar.nc will be a netCDF-4 classic model netCDF file, because the classic and 64-bit offset format variants don't support compression. If foo.nc was a netCDF-4 file with some variables compressed using various deflation levels, the output will also be a netCDF-4 file of the same type, but all the variables, including any uncompressed variables in the input, will now use deflation level 1.</p>
+<p>Assume the input data includes gridded variables that use time, lat, lon dimensions, with 1000 times by 1000 latitudes by 1000 longitudes, and that the time dimension varies most slowly. Also assume that users want quick access to data at all times for a small set of lat-lon points. Accessing data for 1000 times would typically require accessing 1000 disk blocks, which may be slow.</p>
+<p>Reorganizing the data into chunks on disk that have all the time in each chunk for a few lat and lon coordinates would greatly speed up such access. To chunk the data in the input file slow.nc, a netCDF file of any type, to the output file fast.nc, you could use;</p> <p>nccopy -c time/1000,lat/40,lon/40 slow.nc fast.nc</p> <p>to specify data chunks of 1000 times, 40 latitudes, and 40 longitudes. If you had enough memory to contain the output file, you could speed up the rechunking operation significantly by creating the output in memory before writing it to disk on close (using the -w flag):</p> <p>nccopy -w -c time/1000,lat/40,lon/40 slow.nc fast.nc</p><p>Alternatively, one could write this using the alternate, variable-specific chunking specification and assuming that times, lat, and lon are variables.</p><p>nccopy -c time:1000 -c lat:40 -c lon:40 slow.nc fast.nc</p> <h2>Chunking Rules</h2>
+<p>The complete set of chunking rules is captured here. As a rough summary, these rules preserve all chunking properties from the input file. These rules apply only when the selected output format supports chunking, i.e. for the netcdf-4 variants.</p>
+<p>The variable specific chunking specification should be obvious and translates directly to the corresponding &quot;nc_def_var_chunking&quot; API call.</p>
+<p>The original per-dimension, chunking specification requires some interpretation by nccopy. The following rules are applied in the given order independently for each variable to be copied from input to output. The rules are written assuming we are trying to determine the chunking for a given output variable Vout that comes from an input variable Vin.</p>
+<dl> 
+<dt>1.</dt> 
+<dd>If there is no '-c' option that applies to a variable and the corresponding input variable is contiguous or the input is some netcdf-3 variant, then let the netcdf-c library make all chunking decisions.</dd> 
+<dt>2.</dt> 
+<dd>For each dimension of Vout explicitly specified on the command line (using the '-c' option), apply the chunking value for that dimension regardless of input format or input properties.</dd> 
+<dt>3.</dt> 
+<dd>For dimensions of Vout not named on the command line in a '-c' option, preserve chunk sizes from the corresponding input variable, if it is chunked.</dd> 
+<dt>4.</dt> 
+<dd>If Vin is contiguous, and none of its dimensions are named on the command line, and chunking is not mandated by other options, then make Vout be contiguous.</dd> 
+<dt>5.</dt> 
+<dd>If the input variable is contiguous (or is some netcdf-3 variant) and there are no options requiring chunking, or the '/' special case for the '-c' option is specified, then the output variable V is marked as contiguous.</dd> 
+<dt>6.</dt> 
+<dd>Final, default case: some or all chunk sizes are not determined by the command line or the input variable. This includes the non-chunked input cases such as netcdf-3, cdf5, and DAP. In these cases retain all chunk sizes determined by previous rules, and use the full dimension size as the default. The exception is unlimited dimensions, where the default is 4 megabytes.  </dd>
+</dl> <h2>PERFORMANCE TUNING</h2>
+<p>When copying large files or files that require format conversion, rechunking, or recompression, the following options control how <b>nccopy</b> uses memory and can significantly affect throughput.</p>
+<dl> 
+<dt><b>-w</b> (in-memory copy)</dt> 
+<dd>Keeps the entire output file in memory and flushes it to disk only on close. This is the simplest and typically the fastest approach when the output fits in available RAM, as it eliminates repeated disk I/O during format conversion, rechunking, and recompression. Prefer <b>-w</b> over manual tuning of <b>-m</b>, <b>-h</b>, and <b>-e</b> whenever the output file size permits.</dd> 
+<dt><b>-m</b> <i>bufsize</i> (copy buffer)</dt> 
+<dd>Controls the size of the I/O buffer used when transferring each variable from input to output (default: 5 MB). Increasing this value improves throughput when copying over high-latency networks or when individual variables are much larger than the default. The buffer is automatically enlarged if necessary to hold at least one complete chunk of a chunked input variable. Suffixes <b>K</b>, <b>M</b>, <b>G</b>, and <b>T</b> denote kilo-, mega-, giga-, and terabytes respectively (e.g., <b>-m 64M</b>).</dd> 
+<dt><b>-h</b> <i>chunk_cache</i> (HDF5 chunk cache size per variable)</dt> 
+<dd>Allocates a per-variable HDF5 chunk cache of the specified size (default: ~4 MB) to avoid repeatedly compressing or decompressing the same chunks when changing chunk shapes. This is a runtime performance hint only and does not affect the output file. Increase this value when rechunking variables whose chunks are accessed many times (e.g., converting a time-first layout to a space-first layout). K/M/G/T suffixes are accepted.</dd> 
+<dt><b>-e</b> <i>cache_elems</i> (chunk cache element count)</dt> 
+<dd>Sets the maximum number of chunks simultaneously held in the per-variable chunk cache (default: 1009). Increase this value when working with variables that have many small chunks, to reduce cache thrashing. K/M/G/T suffixes are accepted.</dd>
 </dl>
-</dl>
-<dd> Note: The old format numbers &#8216;1&#8217;, &#8216;2&#8217;, &#8216;3&#8217;, &#8216;4&#8217;, equivalent to the format names &#8216;nc3&#8217;, &#8216;nc6&#8217;, &#8216;nc4&#8217;, or &#8216;nc7&#8217; respectively, are also still accepted but deprecated, due to easy confusion between format numbers and format names.</dd>
-<dt>[<code>--</code><i>kind_code</i>]</dt>
-<dd> Use format numeric code (instead of format name) to specify the kind of file to be created and, by inference, the data model (i.e. netcdf-3 (classic) versus netcdf-4 (enhanced)). The numeric codes are:</dd>
-<dl>
-<dl>
-<dl>
-<dt>3 =&gt; netcdf classic format</dt>
-<dt>6 =&gt; netCDF 64-bit format</dt>
-<dt>4 =&gt; netCDF-4 format (enhanced data model)</dt>
-<dt>7 =&gt; netCDF-4 classic model format</dt>
-</dl>
-</dl>
-</dl>
-<p> The numeric code &quot;7&quot; is used because &quot;7=3+4&quot;, specifying the format that uses the netCDF-3 data model for compatibility with the netCDF-4 storage format for performance. Credit is due to NCO for use of these numeric codes instead of the old and confusing format numbers.</p>
-<dt><code> -d </code> <i> n </i></dt>
-<dd> For netCDF-4 output, including netCDF-4 classic model, specify deflation level (level of compression) for variable data output. 0 corresponds to no compression and 9 to maximum compression, with higher levels of compression requiring marginally more time to compress or uncompress than lower levels. Compression achieved may also depend on output chunking parameters. If this option is specified for a classic format or 64-bit offset format input file, it is not necessary to also specify that the output should be netCDF-4 classic model, as that will be the default. If this option is not specified and the input file has compressed variables, the compression will still be preserved in the output, using the same chunking as in the input by default.</dd>
-<dd> Note that <code>nccopy</code> requires all variables to be compressed using the same compression level, but the API has no such restriction. With a program you can customize compression for each variable independently.</dd>
-<dt><code> -s </code></dt>
-<dd> For netCDF-4 output, including netCDF-4 classic model, specify shuffling of variable data bytes before compression or after decompression. Shuffling refers to interlacing of bytes in a chunk so that the first bytes of all values are contiguous in storage, followed by all the second bytes, and so on, which often improves compression. This option is ignored unless a non-zero deflation level is specified. Using -d0 to specify no deflation on input data that has been compressed and shuffled turns off both compression and shuffling in the output.</dd>
-<dt><code> -u </code></dt>
-<dd> Convert any unlimited size dimensions in the input to fixed size dimensions in the output. This can speed up variable-at-a-time access, but slow down record-at-a-time access to multiple variables along an unlimited dimension.</dd>
-<dt><code> -w </code></dt>
-<dd> Keep output in memory (as a diskless netCDF file) until output is closed, at which time output file is written to disk. This can greatly speedup operations such as converting unlimited dimension to fixed size (-u option), chunking, rechunking, or compressing the input. It requires that available memory is large enough to hold the output file. This option may provide a larger speedup than careful tuning of the -m, -h, or -e options, and it&#8217;s certainly a lot simpler.</dd>
-<dt><code> -c </code> <i>chunkspec</i></dt>
-<dd> For netCDF-4 output, including netCDF-4 classic model, specify chunking (multidimensional tiling) for variable data in the output. This is useful to specify the units of disk access, compression, or other filters such as checksums. Changing the chunking in a netCDF file can also greatly speedup access, by choosing chunk shapes that are appropriate for the most common access patterns.</dd>
-<dd> The <i>chunkspec</i> argument is a string of comma-separated associations, each specifying a dimension name, a &#8216;/&#8217; character, and optionally the corresponding chunk length for that dimension. No blanks should appear in the chunkspec string, except possibly escaped blanks that are part of a dimension name. A chunkspec names at least one dimension, and may omit dimensions which are not to be chunked or for which the default chunk length is desired. If a dimension name is followed by a &#8216;/&#8217; character but no subsequent chunk length, the actual dimension length is assumed. If copying a classic model file to a netCDF-4 output file and not naming all dimensions in the chunkspec, unnamed dimensions will also use the actual dimension length for the chunk length. An example of a chunkspec for variables that use &#8216;m&#8217; and &#8216;n&#8217; dimensions might be &#8216;m/100,n/200&#8217; to specify 100 by 200 chunks. To see the chunking resulting from copying with a chunkspec, use the &#8216;-s&#8217; option of ncdump on the output file.</dd>
-<dd> The chunkspec &#8216;/&#8217; that omits all dimension names and corresponding chunk lengths specifies that no chunking is to occur in the output, so can be used to unchunk all the chunked variables. To see the chunking resulting from copying with a chunkspec, use the &#8216;-s&#8217; option of ncdump on the output file.</dd>
-<dd> As an I/O optimization, <code>nccopy</code> has a threshold for the minimum size of non-record variables that get chunked, currently 8192 bytes. In the future, use of this threshold and its size may be settable in an option.</dd>
-<dd> Note that <code>nccopy</code> requires variables that share a dimension to also share the chunk size associated with that dimension, but the programming interface has no such restriction. If you need to customize chunking for variables independently, you will need to use the library API in a custom utility program.</dd>
-<dt><code> -v </code> <i> var1,&#8230; </i></dt>
-<dd> The output will include data values for the specified variables, in addition to the declarations of all dimensions, variables, and attributes. One or more variables must be specified by name in the comma-delimited list following this option. The list must be a single argument to the command, hence cannot contain unescaped blanks or other white space characters. The named variables must be valid netCDF variables in the input-file. A variable within a group in a netCDF-4 file may be specified with an absolute path name, such as &quot;/GroupA/GroupA2/var&quot;. Use of a relative path name such as &#8216;var&#8217; or &quot;grp/var&quot; specifies all matching variable names in the file. The default, without this option, is to include data values for <i> all </i> variables in the output.</dd>
-<dt><code> -V </code> <i> var1,&#8230; </i></dt>
-<dd> The output will include the specified variables only but all dimensions and global or group attributes. One or more variables must be specified by name in the comma-delimited list following this option. The list must be a single argument to the command, hence cannot contain unescaped blanks or other white space characters. The named variables must be valid netCDF variables in the input-file. A variable within a group in a netCDF-4 file may be specified with an absolute path name, such as &#8216;/GroupA/GroupA2/var&#8217;. Use of a relative path name such as &#8216;var&#8217; or &#8216;grp/var&#8217; specifies all matching variable names in the file. The default, without this option, is to include <i> all </i> variables in the output.</dd>
-<dt><code> -g </code> <i> grp1,&#8230; </i></dt>
-<dd> The output will include data values only for the specified groups. One or more groups must be specified by name in the comma-delimited list following this option. The list must be a single argument to the command. The named groups must be valid netCDF groups in the input-file. The default, without this option, is to include data values for all groups in the output.</dd>
-<dt><code> -G </code> <i> grp1,&#8230; </i></dt>
-<dd> The output will include only the specified groups. One or more groups must be specified by name in the comma-delimited list following this option. The list must be a single argument to the command. The named groups must be valid netCDF groups in the input-file. The default, without this option, is to include all groups in the output.</dd>
-<dt><code> -m </code> <i> bufsize </i></dt>
-<dd> An integer or floating-point number that specifies the size, in bytes, of the copy buffer used to copy large variables. A suffix of K, M, G, or T multiplies the copy buffer size by one thousand, million, billion, or trillion, respectively. The default is 5 Mbytes, but will be increased if necessary to hold at least one chunk of netCDF-4 chunked variables in the input file. You may want to specify a value larger than the default for copying large files over high latency networks. Using the &#8216;-w&#8217; option may provide better performance, if the output fits in memory.</dd>
-<dt><code> -h </code> <i> chunk_cache </i></dt>
-<dd> For netCDF-4 output, including netCDF-4 classic model, an integer or floating-point number that specifies the size in bytes of chunk cache allocated for each chunked variable. This is not a property of the file, but merely a performance tuning parameter for avoiding compressing or decompressing the same data multiple times while copying and changing chunk shapes. A suffix of K, M, G, or T multiplies the chunk cache size by one thousand, million, billion, or trillion, respectively. The default is 4.194304 Mbytes (or whatever was specified for the configure-time constant CHUNK_CACHE_SIZE when the netCDF library was built). Ideally, the <code>nccopy</code> utility should accept only one memory buffer size and divide it optimally between a copy buffer and chunk cache, but no general algorithm for computing the optimum chunk cache size has been implemented yet. Using the &#8216;-w&#8217; option may provide better performance, if the output fits in memory.</dd>
-<dt><code> -e </code> <i> cache_elems </i></dt>
-<dd> For netCDF-4 output, including netCDF-4 classic model, specifies number of chunks that the chunk cache can hold. A suffix of K, M, G, or T multiplies the number of chunks that can be held in the cache by one thousand, million, billion, or trillion, respectively. This is not a property of the file, but merely a performance tuning parameter for avoiding compressing or decompressing the same data multiple times while copying and changing chunk shapes. The default is 1009 (or whatever was specified for the configure-time constant CHUNK_CACHE_NELEMS when the netCDF library was built). Ideally, the <code>nccopy</code> utility should determine an optimum value for this parameter, but no general algorithm for computing the optimum number of chunk cache elements has been implemented yet.</dd>
-<dt><code> -r </code></dt>
-<dd> Read netCDF classic or 64-bit offset input file into a diskless netCDF file in memory before copying. Requires that input file be small enough to fit into memory. For <code>nccopy</code>, this doesn&#8217;t seem to provide any significant speedup, so may not be a useful option.</dd></dl>
-<h2>EXAMPLES</h2>
-<p> Make a copy of foo1.nc, a netCDF file of any type, to foo2.nc, a netCDF file of the same type:</p>
-<dl>
-<dl>
-<dd>nccopy foo1.nc foo2.nc</dd></dl>
-</dl>
-<p> Note that the above copy will not be as fast as use of cp or other simple copy utility, because the file is copied using only the netCDF API. If the input file has extra bytes after the end of the netCDF data, those will not be copied, because they are not accessible through the netCDF interface. If the original file was generated in &quot;No fill&quot; mode so that fill values are not stored for padding for data alignment, the output file may have different padding bytes. </p>
-<p> Convert a netCDF-4 classic model file, compressed.nc, that uses compression, to a netCDF-3 file classic.nc:</p>
-<dl>
-<dl>
-<dd>nccopy -k classic compressed.nc classic.nc</dd></dl>
-</dl>
-<p> Note that &#8216;nc3&#8217; could be used instead of &#8216;classic&#8217;. </p>
-<p> Download the variable &#8216;time_bnds&#8217; and its associated attributes from an OPeNDAP server and copy the result to a netCDF file named &#8216;tb.nc&#8217;:</p>
-<dl>
-<dl>
-<dd>nccopy &#8216;<a rel="nofollow" href="http://test.opendap.org/opendap/data/nc/sst.mnmean.nc.gz?time_bnds'">http://test.opendap.org/opendap/data/nc/sst.mnmean.nc.gz?time_bnds&#8217;</a> tb.nc</dd></dl>
-</dl>
-<p> Note that URLs that name specific variables as command-line arguments should generally be quoted, to avoid the shell interpreting special characters such as &#8216;?&#8217;. </p>
-<p> Compress all the variables in the input file foo.nc, a netCDF file of any type, to the output file bar.nc:</p>
-<dl>
-<dl>
-<dd>nccopy -d1 foo.nc bar.nc</dd></dl>
-</dl>
-<p> If foo.nc was a classic or 64-bit offset netCDF file, bar.nc will be a netCDF-4 classic model netCDF file, because the classic and 64-bit offset format variants don&#8217;t support compression. If foo.nc was a netCDF-4 file with some variables compressed using various deflation levels, the output will also be a netCDF-4 file of the same type, but all the variables, including any uncompressed variables in the input, will now use deflation level 1. </p>
-<p> Assume the input data includes gridded variables that use time, lat, lon dimensions, with 1000 times by 1000 latitudes by 1000 longitudes, and that the time dimension varies most slowly. Also assume that users want quick access to data at all times for a small set of lat-lon points. Accessing data for 1000 times would typically require accessing 1000 disk blocks, which may be slow. </p>
-<p> Reorganizing the data into chunks on disk that have all the time in each chunk for a few lat and lon coordinates would greatly speed up such access. To chunk the data in the input file slow.nc, a netCDF file of any type, to the output file fast.nc, you could use;</p>
-<dl>
-<dl>
-<dd>nccopy -c time/1000,lat/40,lon/40 slow.nc fast.nc</dd></dl>
-</dl>
-<p> to specify data chunks of 1000 times, 40 latitudes, and 40 longitudes. If you had enough memory to contain the output file, you could speed up the rechunking operation significantly by creating the output in memory before writing it to disk on close:</p>
-<dl>
-<dl>
-<dd>nccopy -w -c time/1000,lat/40,lon/40 slow.nc fast.nc</dd></dl>
-</dl>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-ncdump/">ncdump</a>(1),</code><a href="/docs/linux/man/1-ncgen/">ncgen</a>(1),<code><a href="/docs/linux/man/3-netcdf/">netcdf</a>(3)</code> </p>
+<p>As a general guideline: use <b>-w</b> when the output fits in memory. When <b>-w</b> is not feasible, set <b>-m</b> to cover at least the largest single variable and <b>-h</b> to cover several chunks of the most frequently re-read variable.</p>
+ <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-ncdump/">ncdump</a>(1),</b><a href="/docs/linux/man/1-ncgen/">ncgen</a>(1),<b><a href="/docs/linux/man/3-netcdf/">netcdf</a>(3)</b></p>
