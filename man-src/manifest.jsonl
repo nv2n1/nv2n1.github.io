@@ -8215,7 +8215,7 @@
 {"id": 299265, "section": "1", "name": "nwtrustee", "url": "/docs/linux/man/1-nwtrustee/", "title": "nwtrustee(1)", "description": "nwtrustee – List an object's trustee directory assignments"}
 {"id": 299266, "section": "1", "name": "nwuserlist", "url": "/docs/linux/man/1-nwuserlist/", "title": "nwuserlist(1)", "description": "nwuserlist – List Users logged in at a NetWare server"}
 {"id": 299267, "section": "1", "name": "nwvolinfo", "url": "/docs/linux/man/1-nwvolinfo/", "title": "nwvolinfo(1)", "description": "nwvolinfo – Diplay info on NetWare Volumes"}
-{"id": 299268, "section": "1", "name": "nxagent", "url": "/docs/linux/man/1-nxagent/", "title": "nxagent(1)", "description": "nxagent – NoMachine's NX Agent."}
+{"id": 299268, "section": "1", "name": "nxagent", "url": "/docs/linux/man/1-nxagent/", "title": "nxagent(1)", "description": "nxagent – nested Xserver optimized for remote computing"}
 {"id": 299269, "section": "1", "name": "nxauth", "url": "/docs/linux/man/1-nxauth/", "title": "nxauth(1)", "description": "nxauth – NoMachine X authority file utility"}
 {"id": 299270, "section": "1", "name": "nxproxy", "url": "/docs/linux/man/1-nxproxy/", "title": "nxproxy(1)", "description": "nxproxy – NX Proxy Tool"}
 {"id": 299271, "section": "1", "name": "nxrancid", "url": "/docs/linux/man/1-nxrancid/", "title": "nxrancid(1)", "description": "rancid – Cisco configuration filter"}
@@ -8228,9 +8228,9 @@
 {"id": 299278, "section": "1", "name": "nytprofhtml", "url": "/docs/linux/man/1-nytprofhtml/", "title": "nytprofhtml(1)", "description": "nytprofhtml – Generate reports from Devel::NYTProf data"}
 {"id": 299279, "section": "1", "name": "nytprofmerge", "url": "/docs/linux/man/1-nytprofmerge/", "title": "nytprofmerge(1)", "description": "nytprofmerge – Reads multiple NYTProf profiles and outputs a merged one"}
 {"id": 299280, "section": "1", "name": "nytprofpf", "url": "/docs/linux/man/1-nytprofpf/", "title": "nytprofpf(1)", "description": ""}
-{"id": 299281, "section": "1", "name": "nyxmms2", "url": "/docs/linux/man/1-nyxmms2/", "title": "nyxmms2(1)", "description": "nycli – New Korving CLI"}
+{"id": 299281, "section": "1", "name": "nyxmms2", "url": "/docs/linux/man/1-nyxmms2/", "title": "nyxmms2(1)", "description": "xmms2 – The official XMMS2 command line interface"}
 {"id": 299282, "section": "1", "name": "olschema2ldif", "url": "/docs/linux/man/1-olschema2ldif/", "title": "olschema2ldif(1)", "description": "oLschema2ldif – Converts LDAP schema's to LDB-compatible LDIF"}
-{"id": 299283, "section": "1", "name": "oathtool", "url": "/docs/linux/man/1-oathtool/", "title": "oathtool(1)", "description": "oathtool – OATH one-time password tool"}
+{"id": 299283, "section": "1", "name": "oathtool", "url": "/docs/linux/man/1-oathtool/", "title": "oathtool(1)", "description": "oathtool – Open AuTHentication (OATH) one-time password tool"}
 {"id": 299284, "section": "1", "name": "obabel", "url": "/docs/linux/man/1-obabel/", "title": "obabel(1)", "description": "obabel – a converter for chemistry and molecular modeling data files"}
 {"id": 299285, "section": "1", "name": "obchiral", "url": "/docs/linux/man/1-obchiral/", "title": "obchiral(1)", "description": "obchiral – print molecular chirality information"}
 {"id": 299286, "section": "1", "name": "obconformer", "url": "/docs/linux/man/1-obconformer/", "title": "obconformer(1)", "description": "obconformer – generate conformer coordinates"}
@@ -8279,17 +8279,17 @@
 {"id": 299329, "section": "1", "name": "oci-systemd-hook", "url": "/docs/linux/man/1-oci-systemd-hook/", "title": "oci-systemd-hook(1)", "description": ""}
 {"id": 299330, "section": "1", "name": "oclock", "url": "/docs/linux/man/1-oclock/", "title": "oclock(1)", "description": "oclock – round X clock"}
 {"id": 299331, "section": "1", "name": "ocount", "url": "/docs/linux/man/1-ocount/", "title": "ocount(1)", "description": "ocount – Event counting tool for Linux"}
-{"id": 299332, "section": "1", "name": "ocpp5", "url": "/docs/linux/man/1-ocpp5/", "title": "ocpp5(1)", "description": "camlp5 – Pre-Precessor-Pretty-Printer for OCaml mkcamlp5 – Create custom camlp5 mkcamlp5.opt – Create custom camlp5 (native code) ocpp5 – Universal preprocessor"}
-{"id": 299333, "section": "1", "name": "ocrad", "url": "/docs/linux/man/1-ocrad/", "title": "ocrad(1)", "description": "Ocrad – manual page for Ocrad 0.18"}
+{"id": 299332, "section": "1", "name": "ocpp5", "url": "/docs/linux/man/1-ocpp5/", "title": "ocpp5(1)", "description": "camlp5 – Pre-Precessor-Pretty-Printer for ocaml mkcamlp5 – Create custom camlp5 mkcamlp5.opt - Create custom camlp5 (native code) ocpp5 - Universal preprocessor"}
+{"id": 299333, "section": "1", "name": "ocrad", "url": "/docs/linux/man/1-ocrad/", "title": "ocrad(1)", "description": "ocrad – optical text recognition tool"}
 {"id": 299334, "section": "1", "name": "ocsinventory-agent", "url": "/docs/linux/man/1-ocsinventory-agent/", "title": "ocsinventory-agent(1)", "description": "ocsinventory-agent – Unified client for OCS-Inventory"}
 {"id": 299335, "section": "1", "name": "octave-bug", "url": "/docs/linux/man/1-octave-bug/", "title": "octave-bug(1)", "description": "octave-bug – report a bug in GNU Octave"}
-{"id": 299336, "section": "1", "name": "octave-cli", "url": "/docs/linux/man/1-octave-cli/", "title": "octave-cli(1)", "description": "octave-cli – A high-level interactive language for numerical computations."}
+{"id": 299336, "section": "1", "name": "octave-cli", "url": "/docs/linux/man/1-octave-cli/", "title": "octave-cli(1)", "description": "octave-cli – A high-level interactive programming language for numerical computations"}
 {"id": 299337, "section": "1", "name": "octave-config", "url": "/docs/linux/man/1-octave-config/", "title": "octave-config(1)", "description": "octave-config – GNU Octave component and library information retrieval"}
-{"id": 299338, "section": "1", "name": "octave", "url": "/docs/linux/man/1-octave/", "title": "octave(1)", "description": "octave – A high-level interactive language for numerical computations."}
+{"id": 299338, "section": "1", "name": "octave", "url": "/docs/linux/man/1-octave/", "title": "octave(1)", "description": "octave – A high-level interactive programming language for numerical computations"}
 {"id": 299339, "section": "1", "name": "od", "url": "/docs/linux/man/1-od/", "title": "od(1)", "description": "od – dump files in octal and other formats"}
 {"id": 299340, "section": "1", "name": "odb", "url": "/docs/linux/man/1-odb/", "title": "odb(1)", "description": "odb – object-relational mapping (ORM) compiler for C++"}
 {"id": 299341, "section": "1", "name": "odbc_config", "url": "/docs/linux/man/1-odbc_config/", "title": "odbc_config(1)", "description": "odbc_config – get compile options for compiling unixODBC client"}
-{"id": 299342, "section": "1", "name": "odbcinst", "url": "/docs/linux/man/1-odbcinst/", "title": "odbcinst(1)", "description": "odbcinst – An unixODBC tool for manipulating configuration files"}
+{"id": 299342, "section": "1", "name": "odbcinst", "url": "/docs/linux/man/1-odbcinst/", "title": "odbcinst(1)", "description": "odbcinst – A unixODBC utility for managing configuration files"}
 {"id": 299343, "section": "1", "name": "oddjob_request", "url": "/docs/linux/man/1-oddjob_request/", "title": "oddjob_request(1)", "description": "oddjob_request – send requests to oddjobd from the command line"}
 {"id": 299344, "section": "1", "name": "ode", "url": "/docs/linux/man/1-ode/", "title": "ode(1)", "description": "ode – numerical solution of ordinary differential equations"}
 {"id": 299345, "section": "1", "name": "odf2mht", "url": "/docs/linux/man/1-odf2mht/", "title": "odf2mht(1)", "description": "odf2mht – Convert ODF to HTML archive"}
@@ -8330,8 +8330,8 @@
 {"id": 299380, "section": "1", "name": "offlineimap", "url": "/docs/linux/man/1-offlineimap/", "title": "offlineimap(1)", "description": "offlineimap – Synchronize mailboxes and Maildirs both ways or one either way."}
 {"id": 299381, "section": "1", "name": "ofl", "url": "/docs/linux/man/1-ofl/", "title": "ofl(1)", "description": "ofl – open file lister"}
 {"id": 299382, "section": "1", "name": "ofm2opl", "url": "/docs/linux/man/1-ofm2opl/", "title": "ofm2opl(1)", "description": "ofm2opl – convert Omega and TeX font-metric files to property-list files"}
-{"id": 299383, "section": "1", "name": "ofxconnect", "url": "/docs/linux/man/1-ofxconnect/", "title": "ofxconnect(1)", "description": "ofxconnect – Create a statement request file"}
-{"id": 299384, "section": "1", "name": "ofxdump", "url": "/docs/linux/man/1-ofxdump/", "title": "ofxdump(1)", "description": "ofxdump – Dump content of OFX files as human-readable text"}
+{"id": 299383, "section": "1", "name": "ofxconnect", "url": "/docs/linux/man/1-ofxconnect/", "title": "ofxconnect(1)", "description": "libofx – Create a statement request file"}
+{"id": 299384, "section": "1", "name": "ofxdump", "url": "/docs/linux/man/1-ofxdump/", "title": "ofxdump(1)", "description": "libofx – Dump content of OFX files as human-readable text"}
 {"id": 299385, "section": "1", "name": "ogg123", "url": "/docs/linux/man/1-ogg123/", "title": "ogg123(1)", "description": "ogg123 – plays Ogg, and FLAC files"}
 {"id": 299386, "section": "1", "name": "oggcat", "url": "/docs/linux/man/1-oggcat/", "title": "oggcat(1)", "description": "oggCat – concatenates two or more ogg files"}
 {"id": 299387, "section": "1", "name": "oggcut", "url": "/docs/linux/man/1-oggcut/", "title": "oggcut(1)", "description": "oggCut – extracts parts of an ogg file (.ogv, .ogg and .oga)"}
@@ -8434,8 +8434,8 @@
 {"id": 299485, "section": "1", "name": "opdvips", "url": "/docs/linux/man/1-opdvips/", "title": "opdvips(1)", "description": "dvips – convert a TeX DVI file to PostScript"}
 {"id": 299486, "section": "1", "name": "open", "url": "/docs/linux/man/1-open/", "title": "open(1)", "description": "xdg-open – opens a file or URL in the user's preferred application"}
 {"id": 299487, "section": "1", "name": "openapp", "url": "/docs/linux/man/1-openapp/", "title": "openapp(1)", "description": "openapp – launch applications from the command line"}
-{"id": 299488, "section": "1", "name": "openbox-gnome-session", "url": "/docs/linux/man/1-openbox-gnome-session/", "title": "openbox-gnome-session(1)", "description": "openbox-gnome-session — Run a GNOME session with Openbox as the window manager"}
-{"id": 299489, "section": "1", "name": "openbox-kde-session", "url": "/docs/linux/man/1-openbox-kde-session/", "title": "openbox-kde-session(1)", "description": "openbox-kde-session — Run a KDE session with Openbox as the window manager"}
+{"id": 299488, "section": "1", "name": "openbox-gnome-session", "url": "/docs/linux/man/1-openbox-gnome-session/", "title": "openbox-gnome-session(1)", "description": "openbox-gnome-session – Run a GNOME session with Openbox as the window manager"}
+{"id": 299489, "section": "1", "name": "openbox-kde-session", "url": "/docs/linux/man/1-openbox-kde-session/", "title": "openbox-kde-session(1)", "description": "openbox-kde-session – Run a KDE session with Openbox as the window manager"}
 {"id": 299490, "section": "1", "name": "openbox-lxde", "url": "/docs/linux/man/1-openbox-lxde/", "title": "openbox-lxde(1)", "description": "openbox-lxde – wrapper to run openbox for LXDE"}
 {"id": 299491, "section": "1", "name": "openbox-session", "url": "/docs/linux/man/1-openbox-session/", "title": "openbox-session(1)", "description": "openbox-session – Runs an Openbox session without any session manager."}
 {"id": 299492, "section": "1", "name": "openbox", "url": "/docs/linux/man/1-openbox/", "title": "openbox(1)", "description": "openbox – A minimalistic, highly configurable, next generation window manager with extensive standards support."}
@@ -8518,7 +8518,7 @@
 {"id": 299570, "section": "1", "name": "osinfo-install-script", "url": "/docs/linux/man/1-osinfo-install-script/", "title": "osinfo-install-script(1)", "description": "osinfo-install-script – generate a script for automated installation"}
 {"id": 299571, "section": "1", "name": "osinfo-query", "url": "/docs/linux/man/1-osinfo-query/", "title": "osinfo-query(1)", "description": "osinfo-query – Query information in the database"}
 {"id": 299572, "section": "1", "name": "osinfo", "url": "/docs/linux/man/1-osinfo/", "title": "osinfo(1)", "description": "osinfo – gather information regarding the running operating system"}
-{"id": 299573, "section": "1", "name": "osm2pgsql", "url": "/docs/linux/man/1-osm2pgsql/", "title": "osm2pgsql(1)", "description": "osm2pgsql – Openstreetmap data to PostgreSQL converter."}
+{"id": 299573, "section": "1", "name": "osm2pgsql", "url": "/docs/linux/man/1-osm2pgsql/", "title": "osm2pgsql(1)", "description": "osm2pgsql – OpenStreetMap data to PostgreSQL converter"}
 {"id": 299574, "section": "1", "name": "ospam", "url": "/docs/linux/man/1-ospam/", "title": "ospam(1)", "description": "ospam – An SGML/XML markup stream editor"}
 {"id": 299575, "section": "1", "name": "ospcat", "url": "/docs/linux/man/1-ospcat/", "title": "ospcat(1)", "description": "ospcat – SGML print catalog"}
 {"id": 299576, "section": "1", "name": "ospent", "url": "/docs/linux/man/1-ospent/", "title": "ospent(1)", "description": "ospent – Concatenates entities in an SGML/XML document"}
@@ -8551,7 +8551,7 @@
 {"id": 299603, "section": "1", "name": "oxdvi", "url": "/docs/linux/man/1-oxdvi/", "title": "oxdvi(1)", "description": "xdvi – DVI Previewer for the X Window System"}
 {"id": 299604, "section": "1", "name": "oz-cleanup-cache", "url": "/docs/linux/man/1-oz-cleanup-cache/", "title": "oz-cleanup-cache(1)", "description": "oz-cleanup-cache – tool to remove cached oz data"}
 {"id": 299605, "section": "1", "name": "oz-customize", "url": "/docs/linux/man/1-oz-customize/", "title": "oz-customize(1)", "description": "oz-customize – tool to automatically modify installed operating system files"}
-{"id": 299606, "section": "1", "name": "oz-examples", "url": "/docs/linux/man/1-oz-examples/", "title": "oz-examples(1)", "description": ""}
+{"id": 299606, "section": "1", "name": "oz-examples", "url": "/docs/linux/man/1-oz-examples/", "title": "oz-examples(1)", "description": "oz-examples – example TDL files for Oz."}
 {"id": 299607, "section": "1", "name": "oz-generate-icicle", "url": "/docs/linux/man/1-oz-generate-icicle/", "title": "oz-generate-icicle(1)", "description": "oz-generate-icicle – tool to generate an ICICLE (package manifest) of a disk image"}
 {"id": 299608, "section": "1", "name": "oz-install", "url": "/docs/linux/man/1-oz-install/", "title": "oz-install(1)", "description": "oz-install – tool to automatically install operating systems into files"}
 {"id": 299609, "section": "1", "name": "p", "url": "/docs/linux/man/1-p/", "title": "p(1)", "description": "r.out.vrml – Export a raster map to the Virtual Reality Modeling Language (VRML)"}
@@ -8675,7 +8675,7 @@
 {"id": 299727, "section": "1", "name": "pango-querymodules-32", "url": "/docs/linux/man/1-pango-querymodules-32/", "title": "pango-querymodules-32(1)", "description": "pango-querymodules – Module registration utility"}
 {"id": 299728, "section": "1", "name": "pango-querymodules-64", "url": "/docs/linux/man/1-pango-querymodules-64/", "title": "pango-querymodules-64(1)", "description": "pango-querymodules – Module registration utility"}
 {"id": 299729, "section": "1", "name": "pango-querymodules", "url": "/docs/linux/man/1-pango-querymodules/", "title": "pango-querymodules(1)", "description": "pango-querymodules – Module registration utility"}
-{"id": 299730, "section": "1", "name": "pango-view", "url": "/docs/linux/man/1-pango-view/", "title": "pango-view(1)", "description": "pango-view (pango) – Pango text viewer"}
+{"id": 299730, "section": "1", "name": "pango-view", "url": "/docs/linux/man/1-pango-view/", "title": "pango-view(1)", "description": "pango-view – Pango text viewer"}
 {"id": 299731, "section": "1", "name": "panlogin", "url": "/docs/linux/man/1-panlogin/", "title": "panlogin(1)", "description": "clogin – Cisco login script"}
 {"id": 299732, "section": "1", "name": "pano_modify", "url": "/docs/linux/man/1-pano_modify/", "title": "pano_modify(1)", "description": "pano_modify – Change output parameters of project file"}
 {"id": 299733, "section": "1", "name": "pano_trafo", "url": "/docs/linux/man/1-pano_trafo/", "title": "pano_trafo(1)", "description": "pano_trafo – Transform image coordinates."}
@@ -8696,9 +8696,9 @@
 {"id": 299748, "section": "1", "name": "papi_version", "url": "/docs/linux/man/1-papi_version/", "title": "papi_version(1)", "description": "papi_version – provides version information for papi."}
 {"id": 299749, "section": "1", "name": "papi_xml_event_info", "url": "/docs/linux/man/1-papi_xml_event_info/", "title": "papi_xml_event_info(1)", "description": "papi_xml_event_info – provides detailed information for PAPI events in XML format"}
 {"id": 299750, "section": "1", "name": "paplay", "url": "/docs/linux/man/1-paplay/", "title": "paplay(1)", "description": "pacat – Play back or record raw or encoded audio streams on a PulseAudio sound server"}
-{"id": 299751, "section": "1", "name": "paps", "url": "/docs/linux/man/1-paps/", "title": "paps(1)", "description": "paps – UTF-8 to PostScript converter using Pango"}
+{"id": 299751, "section": "1", "name": "paps", "url": "/docs/linux/man/1-paps/", "title": "paps(1)", "description": "paps – text to PostScript converter using Pango"}
 {"id": 299752, "section": "1", "name": "papstatus", "url": "/docs/linux/man/1-papstatus/", "title": "papstatus(1)", "description": "pap – client interface to remote printers using Printer Access Protocol"}
-{"id": 299753, "section": "1", "name": "par", "url": "/docs/linux/man/1-par/", "title": "par(1)", "description": "par – parallel command processing"}
+{"id": 299753, "section": "1", "name": "par", "url": "/docs/linux/man/1-par/", "title": "par(1)", "description": "par – filter for reformatting paragraphs"}
 {"id": 299754, "section": "1", "name": "parallel", "url": "/docs/linux/man/1-parallel/", "title": "parallel(1)", "description": "parallel – build and execute shell command lines from standard input in parallel"}
 {"id": 299755, "section": "1", "name": "parcellite", "url": "/docs/linux/man/1-parcellite/", "title": "parcellite(1)", "description": "Parcellite – Lightweight GTK+ Clipboard Manager"}
 {"id": 299756, "section": "1", "name": "parec", "url": "/docs/linux/man/1-parec/", "title": "parec(1)", "description": "pacat – Play back or record raw or encoded audio streams on a PulseAudio sound server"}

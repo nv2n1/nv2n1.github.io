@@ -5,98 +5,12 @@ name: "pango-view"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-pango-view/"
-description: "pango-view (pango) – Pango text viewer"
+description: "pango-view – Pango text viewer"
 ---
 
-<p> pango-view (pango) &#8211; Pango text viewer </p>
-<h2>DESCRIPTION</h2>
-<h3>Usage:</h3>
-<dl>
-<dd> pango-view [OPTION?] &#8211; FILE</dd></dl>
-<h3>Help Options:</h3>
-<dl>
-<dt><code>-h</code>, <code>--help</code></dt>
-<dd> Show help options</dd>
-<dt><code>--help-all</code></dt>
-<dd> Show all help options</dd>
-<dt><code>--help-cairo</code></dt>
-<dd> Options understood by the cairo backend</dd></dl>
-<h3>Cairo backend options:</h3>
-<dl>
-<dt><code>--annotate</code>=<i>1</i>, 2 or 3</dt>
-<dd> Annotate the output</dd></dl>
-<h3>Application Options:</h3>
-<dl>
-<dt><code>--no-auto-dir</code></dt>
-<dd> No layout direction according to contents</dd>
-<dt><code>--backend</code>=<i>cairo</i>/xft/ft2</dt>
-<dd> Pango backend to use for rendering (default: cairo)</dd>
-<dt><code>--background</code>=<i>red</i>/#rrggbb/#rrggbbaa/transparent</dt>
-<dd> Set the background color</dd>
-<dt><code>-q</code>, <code>--no-display</code></dt>
-<dd> Do not display (just write to file or whatever)</dd>
-<dt><code>--dpi</code>=<i>number</i></dt>
-<dd> Set the resolution</dd>
-<dt><code>--align</code>=<i>left</i>/center/right</dt>
-<dd> Text alignment</dd>
-<dt><code>--ellipsize</code>=<i>start</i>/middle/end</dt>
-<dd> Ellipsization mode</dd>
-<dt><code>--font</code>=<i>description</i></dt>
-<dd> Set the font description</dd>
-<dt><code>--foreground</code>=<i>red</i>/#rrggbb/#rrggbbaa</dt>
-<dd> Set the text color</dd>
-<dt><code>--gravity</code>=<i>south</i>/east/north/west/auto</dt>
-<dd> Base gravity: glyph rotation</dd>
-<dt><code>--gravity-hint</code>=<i>natural</i>/strong/line</dt>
-<dd> Gravity hint</dd>
-<dt><code>--header</code></dt>
-<dd> Display the options in the output</dd>
-<dt><code>--height=</code>+points/-numlines</dt>
-<dd> Height in points (positive) or number of lines (negative) for ellipsizing</dd>
-<dt><code>--hinting</code>=<i>none</i>/auto/slight/medium/full</dt>
-<dd> Hinting style</dd>
-<dt><code>--antialias</code>=<i>none</i>/gray/subpixel</dt>
-<dd> Antialiasing</dd>
-<dt><code>--hint-metrics</code>=<i>on</i>/off</dt>
-<dd> Hint metrics</dd>
-<dt><code>--subpixel-positions</code></dt>
-<dd> Subpixel positioning</dd>
-<dt><code>--subpixel-order</code>=<i>rgb</i>/bgr/vrgb/vbgr</dt>
-<dd> Subpixel order</dd>
-<dt><code>--indent</code>=<i>points</i></dt>
-<dd> Width in points to indent paragraphs</dd>
-<dt><code>--spacing</code>=<i>points</i></dt>
-<dd> Spacing in points between lines</dd>
-<dt><code>--line-spacing</code>=<i>factor</i></dt>
-<dd> Spread factor for line height</dd>
-<dt><code>--justify</code></dt>
-<dd> Align paragraph lines to be justified</dd>
-<dt><code>--language</code>=<i>en_US</i>/etc</dt>
-<dd> Language to use for font selection</dd>
-<dt><code>--margin</code>=<i>CSS-style</i> numbers in pixels</dt>
-<dd> Set the margin on the output in pixels</dd>
-<dt><code>--markup</code></dt>
-<dd> Interpret text as Pango markup</dd>
-<dt><code>-o</code>, <code>--output</code>=<i>file</i></dt>
-<dd> Save rendered image to output file</dd>
-<dt><code>--pixels</code></dt>
-<dd> Use pixel units instead of points (sets dpi to 72)</dd>
-<dt><code>--rtl</code></dt>
-<dd> Set base direction to right-to-left</dd>
-<dt><code>--rotate</code>=<i>degrees</i></dt>
-<dd> Angle at which to rotate results</dd>
-<dt><code>-n</code>, <code>--runs</code>=<i>integer</i></dt>
-<dd> Run Pango layout engine this many times</dd>
-<dt><code>--single-par</code></dt>
-<dd> Enable single-paragraph mode</dd>
-<dt><code>-t</code>, <code>--text</code>=<i>string</i></dt>
-<dd> Text to display (instead of a file)</dd>
-<dt><code>--version</code></dt>
-<dd> Show version numbers</dd>
-<dt><code>--waterfall</code></dt>
-<dd> Create a waterfall display</dd>
-<dt><code>-w</code>, <code>--width</code>=<i>points</i></dt>
-<dd> Width in points to which to wrap lines or ellipsize</dd>
-<dt><code>--wrap</code>=<i>word</i>/char/word-char</dt>
-<dd> Text wrapping mode (needs a width to be set) </dd>
-</dl>
+<p>pango-view - Pango text viewer</p> <h2>SYNOPSIS</h2>
+<pre><code>pango-view [OPTIONS...] FILE</code></pre><h2>DESCRIPTION</h2>
+<p><b>pango-view</b> formats a text using Pango, with options to exercise most of Pango's layout features.</p> <h2>HELP OPTIONS</h2>
+<p><b>-h, --help</b></p> <p>Show help options.</p><p><b>--help-all</b></p> <p>Show all help options.</p><p><b>--help-cairo</b></p> <p>Show help for options understood by the cairo backend.</p><p><b>--version</b></p> <p>Print the command's version and exit.</p><h2>CAIRO BACKEND OPTIONS</h2>
+<p><b>--annotate=FLAGS</b></p> <p>Annotate the output. Comma-separated list of gravity, progression, baselines, layout, line, run, cluster, char, glyph, caret, slope</p><h2>APPLICATION OPTIONS</h2>
+<p><b>--no-auto-dir</b></p> <p>No layout direction according to contents.</p><p><b>--backend=cairo/xft/ft2</b></p> <p>Pango backend to use for rendering (default: cairo).</p><p><b>--background=red/#rrggbb/#rrggbbaa/transparent</b></p> <p>Set the background color.</p><p><b>-q, --no-display</b></p> <p>Do not display (just write to file or whatever).</p><p><b>--dpi=number</b></p> <p>Set the resolution.</p><p><b>--align=left/center/right</b></p> <p>Set text alignment.</p><p><b>--ellipsize=start/middle/end</b></p> <p>Set ellipsization mode.</p><p><b>--font=description</b></p> <p>Set the font description.</p><p><b>--foreground=red/#rrggbb/#rrggbbaa</b></p> <p>Set the text color.</p><p><b>--gravity=south/east/north/west/auto</b></p> <p>Set base gravity: glyph rotation.</p><p><b>--gravity-hint=natural/strong/line</b></p> <p>Set gravity hint.</p><p><b>--header</b></p> <p>Display the options in the output.</p><p><b>--height=+points/-numlines</b></p> <p>Set height in points (positive) or number of lines (negative) for ellipsizing.</p><p><b>--hinting=none/auto/slight/medium/full</b></p> <p>Set hinting style.</p><p><b>--antialias=none/gray/subpixel</b></p> <p>Set antialiasing.</p><p><b>--hint-metrics=on/off</b></p> <p>Set hint metrics.</p><p><b>--subpixel-positions</b></p> <p>Set subpixel positioning.</p><p><b>--subpixel-order=rgb/bgr/vrgb/vbgr</b></p> <p>Set subpixel order.</p><p><b>--indent=points</b></p> <p>Set paragraph indentation (in points).</p><p><b>--spacing=points</b></p> <p>Set line spacing (in points).</p><p><b>--line-spacing=factor</b></p> <p>Set spread factor for line height.</p><p><b>--justify</b></p> <p>Stretch paragraph lines to be justified.</p><p><b>--justify-last-line</b></p> <p>Justify the last line of the paragraph.</p><p><b>--language=en_US/etc</b></p> <p>Set language to use for font selection.</p><p><b>--margin=CSS-style numbers in pixels</b></p> <p>Set the margin on the output in pixels.</p><p><b>--markup</b></p> <p>Interpret text as Pango markup.</p><p><b>-o, --output=file</b></p> <p>Save rendered image to output file.</p><p><b>--pixels</b></p> <p>Use pixel units instead of points (sets dpi to 72).</p><p><b>--pango-units</b></p> <p>Use Pango units instead of points.</p><p><b>--rtl</b></p> <p>Set base direction to right-to-left.</p><p><b>--rotate=degrees</b></p> <p>Set angle at which to rotate results,</p><p><b>-n, --runs=integer</b></p> <p>Run Pango layout engine this many times.</p><p><b>--single-par</b></p> <p>Enable single-paragraph mode.</p><p><b>-t, --text=string</b></p> <p>Text to display (instead of a file).</p><p><b>--waterfall</b></p> <p>Create a waterfall display.</p><p><b>-w, --width=points</b></p> <p>Width in points to which to wrap lines or ellipsize.</p><p><b>--wrap=word/char/word-char</b></p> <p>Text wrapping mode (needs a width to be set).</p><p><b>--serialized=FILE</b></p> <p>Create layout from a serialized file,</p><p><b>--serialize-to=FILE</b></p> <p>Serialize result to a file.</p>

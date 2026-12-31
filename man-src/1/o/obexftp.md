@@ -8,95 +8,79 @@ url: "/docs/linux/man/1-obexftp/"
 description: "obexftp – Mobile Equipment file transfer tool"
 ---
 
-<p> obexftp &#8211; Mobile Equipment file transfer tool</p>
-<h2>SYNOPSIS</h2>
-<p> <code>obexftp</code> [<i>OPTION</i>] [<i>COMMANDS</i>]</p>
-<h2>DESCRIPTION</h2>
-<p> <code>obexftp</code> is used to access files on mobile equipment, i.e. cell phones. With <code>obexftpd</code> you can transfer files between any computers using <code>IrDA</code>, <code>Bluetooth</code> and <code>TCP/IP</code>. </p>
-<p> This tool lets you access the <code>ObexFTP</code> library by the means of a command line interface. You might consider using the other means available. E.g. the <code>ObexFS</code> filesystem for Linux.</p>
-<h2>OPTIONS</h2>
-<p> The ordering of options is important. Every command will use the most recent device set. Every file without command switch will apply to the command given most recent. See <code>EXAMPLES</code></p>
-<h3>TRANSPORT OPTIONS</h3>
-<dl>
-<dt><code>-i</code>, <code>--irda</code></dt>
-<dd> Connect using the IrDA protocol. This is the default.</dd>
-<dt><code>-b</code> <i>device</i>, <code>--bluetooth</code> <i>device</i></dt>
-<dd> Connect to this bluetooth device. If the device is not given the first device found will be used.</dd>
-<dt><code>-B</code> <i>number</i>, <code>--channel</code> <i>number</i></dt>
-<dd> Use this bluetooth channel when connecting. The channel will be discoverd automatically if this option is not used.</dd>
-<dt><code>-d</code> <i>no/address</i>, <code>--hci</code> <i>no/address</i></dt>
-<dd> Use the bluetooth device referenced by number or address as source device for the connection.</dd>
-<dt><code>-u</code> <i>intf no</i>, <code>--usb</code> <i>intf no</i></dt>
-<dd> Connect to this usb interface or list all available usb interfaces.</dd>
-<dt><code>-t</code> <i>device</i>, <code>--tty</code> <i>device</i></dt>
-<dd> Connect to this tty device.</dd>
-<dt><code>-n</code> <i>host</i>, <code>--network</code> <i>host</i></dt>
-<dd> Connect to this network host.</dd></dl>
-<h3>COMPATIBILITY OPTIONS</h3>
-<dl>
-<dt><code>-U</code> <i>uuid</i>, <code>--uuid</code> <i>uuid</i></dt>
-<dd> Select the UUID to connect with. Recognized values are currently &quot;none&quot; needed by some Nokia mobile devices, &quot;FBS&quot; (default) for the normal file browsing service, &quot;IRMC&quot; for IRMC synchronisation and &quot;S45&quot; when connecting to a Siemens Mobile phone via cable or &quot;SHARP&quot; for PCSOFTWARE UUID with Sharp devices.</dd>
-<dt><code>-H</code>, <code>--noconn</code></dt>
-<dd> Suppress connection IDs (i.e. send no connection header to the mobile).</dd>
-<dt><code>-S</code>, <code>--nopath</code></dt>
-<dd> Don&#8217;t use &quot;setpath&quot; commands (i.e. send the whole path as filename to the mobile). Can be used together with <code>--noconn</code> and <code>--uuid none</code> to send an OBEX-PUSH.</dd></dl>
-<h3>SETTING THE FILE PATH</h3>
-<dl>
-<dt><code>-c</code> <i>folder</i>, <code>--chdir</code> <i>folder</i></dt>
-<dd> Set the mobiles current working directory.</dd>
-<dt><code>-C</code> <i>folder</i>, <code>--mkdir</code> <i>folder</i></dt>
-<dd> Set the mobiles current working directory. The folder will be created if it doesn&#8217;t exist.</dd>
-<dt><code>-l</code> <i>folder</i>, <code>--list</code> <i>folder</i></dt>
-<dd> List a folder.</dd></dl>
-<h3>SENDING AND RETRIEVING FILES</h3>
-<dl>
-<dt><code>-o</code> <i>path</i>, <code>--output</code> <i>path</i></dt>
-<dd> Specify the target file name, overriding the implicit local name from <code>--get</code> or the implicit remote name from <code>--put</code></dd>
-<dt><code>-g</code> <i>source</i>, <code>--get</code> <i>source</i></dt>
-<dd> Retrieve files from mobile.</dd>
-<dt><code>-G</code> <i>source</i>, <code>--getdelete</code> <i>source</i></dt>
-<dd> Retrieve files from mobile and delete them on the mobile</dd>
-<dt><code>-p</code> <i>source</i>, <code>--put</code> <i>source</i></dt>
-<dd> Send files to the mobile.</dd>
-<dt><code>-k</code> <i>source</i>, <code>--delete</code> <i>source</i></dt>
-<dd> Delete files from the mobile.</dd></dl>
-<h3>EXPERIMENTAL EXTRAS</h3>
-<dl>
-<dt><code>-X</code>, <code>--capability</code></dt>
-<dd> Retrieve the capability object from the mobile (if available).</dd>
-<dt><code>-Y</code>, <code>--probe</code></dt>
-<dd> Probe and report device characteristics</dd>
-<dt><code>-x</code>, <code>--info</code></dt>
-<dd> Retrieve misc infos from mobile. I.e. memory size and free memory. Siemens specific for now.</dd>
-<dt><code>-m</code> <i>src</i> <i>dest</i>, <code>--move</code> <i>src</i> <i>dest</i></dt>
-<dd> Move (rename) files on the mobile. Siemens specific for now.</dd></dl>
-<h3>VERSION INFORMATION AND HELP</h3>
-<dl>
-<dt><code>-v</code>, <code>--verbose</code></dt>
-<dd> Be verbose and give some additional infos.</dd>
-<dt><code>-V</code>, <code>--version</code></dt>
-<dd> Print version string and exit.</dd>
-<dt><code>-h</code>, <code>--help</code>, <code>--usage</code></dt>
-<dd> Print short usage instructions.</dd></dl>
-<h2>EXAMPLES</h2>
-<dl>
-<dt>To get the directory listing from the first irda device</dt>
-<dd> <code>obexftp -i -l</code> or just <code>obexftp -l</code> as IrDA is the default.</dd>
-<dt>To get the file bar from directory foo from the first bluetooth device</dt>
-<dd> <code>obexftp -b -c foo -g bar</code></dd>
-<dt>To send the file bar to directory foo with device on first serial port</dt>
-<dd> <code>obexftp -t /dev/ttyS0 -c foo -p bar</code></dd>
-<dt>It is possible to use RfComm (serial port over bluetooth)</dt>
-<dd> <code>obexftp -t /dev/rfcomm0 -c foo -p bar</code></dd>
-<dt>And also IrComm (serial port over IrDA)</dt>
-<dd> <code>obexftp -t /dev/ircomm0 -c foo -p bar</code></dd>
-<dt>To send the file bar using plain OBEX PUSH</dt>
-<dd> <code>obexftp --bluetooth --nopath --noconn --uuid none --put bar</code></dd></dl>
-<h2>SEE ALSO</h2>
-<p> <a href="/docs/linux/man/1-obexftpd/">obexftpd</a>(1), openobex(3), obexftp(3), multicobex(3), libbfb(3).</p>
-<h2>BUGS</h2>
-<p> Bugs ? Features !</p>
-<h2>NOTES</h2>
-<p> The software has been tested and reported working on at least Siemens, Ericsson, and Nokia phones.</p>
-<h2>AUTHOR</h2>
-<p> Christian W. Zuckschwerdt &lt;zany [at] triq.net&gt; </p>
+<p>obexftp – Mobile Equipment file transfer tool</p> <h2>SYNOPSIS</h2>
+<pre><code>obexftp [OPTION] [COMMANDS]</code></pre><h2>DESCRIPTION</h2>
+<p><b>obexftp</b> is used to access files on mobile equipment, i.e. cell phones. With <b>obexftpd</b> you can transfer files between any computers using <b>IrDA</b>, <b>Bluetooth</b> and <b>TCP/IP</b>.</p>
+<p>This tool lets you access the <b>ObexFTP</b> library by the means of a command line interface. You might consider using the other means available. E.g. the <b>ObexFS</b> filesystem for Linux.</p> <h2>OPTIONS</h2>
+<p>The ordering of options is important. Every command will use the most recent device set. Every file without command switch will apply to the command given most recent. See <b>EXAMPLES</b></p> <h3>Transport Options</h3>
+<p><b>-i</b>, <b>--irda</b></p>
+<p>Connect using the IrDA protocol. This is the default.</p>
+<p><b>-b</b> <i>device</i>, <b>--bluetooth</b> <i>device</i></p>
+<p>Connect to this bluetooth device. If the device is not given the first device found will be used.</p>
+<p><b>-B</b> <i>number</i>, <b>--channel</b> <i>number</i></p>
+<p>Use this bluetooth channel when connecting. The channel will be discoverd automatically if this option is not used.</p>
+<p><b>-d</b> <i>no/address</i>, <b>--hci</b> <i>no/address</i></p>
+<p>Use the bluetooth device referenced by number or address as source device for the connection.</p>
+<p><b>-u</b> <i>intf no</i>, <b>--usb</b> <i>intf no</i></p>
+<p>Connect to this usb interface or list all available usb interfaces.</p>
+<p><b>-t</b> <i>device</i>, <b>--tty</b> <i>device</i></p>
+<p>Connect to this tty device.</p>
+<p><b>-n</b> <i>host</i>, <b>--network</b> <i>host</i></p>
+<p>Connect to this network host.</p> <h3>Compatibility Options</h3>
+<p><b>-U</b> <i>uuid</i>, <b>--uuid</b> <i>uuid</i></p>
+<p>Select the UUID to connect with. Recognized values are currently &quot;none&quot; needed by some Nokia mobile devices, &quot;FBS&quot; (default) for the normal file browsing service, &quot;IRMC&quot; for IRMC synchronisation and &quot;S45&quot; when connecting to a Siemens Mobile phone via cable or &quot;SHARP&quot; for PCSOFTWARE UUID with Sharp devices.</p>
+<p><b>-H</b>, <b>--noconn</b></p>
+<p>Suppress connection IDs (i.e. send no connection header to the mobile).</p>
+<p><b>-S</b>, <b>--nopath</b></p>
+<p>Don’t use &quot;setpath&quot; commands (i.e. send the whole path as filename to the mobile). Can be used together with <b>--noconn</b> and <b>--uuid none</b> to send an OBEX-PUSH.</p> <h3>Setting The File Path</h3>
+<p><b>-c</b> <i>folder</i>, <b>--chdir</b> <i>folder</i></p>
+<p>Set the mobiles current working directory.</p>
+<p><b>-C</b> <i>folder</i>, <b>--mkdir</b> <i>folder</i></p>
+<p>Set the mobiles current working directory. The folder will be created if it doesn’t exist.</p>
+<p><b>-l</b> <i>folder</i>, <b>--list</b> <i>folder</i></p>
+<p>List a folder.</p> <h3>Sending And Retrieving Files</h3>
+<p><b>-o</b> <i>path</i>, <b>--output</b> <i>path</i></p>
+<p>Specify the target file name, overriding the implicit local name from <b>--get</b> or the implicit remote name from <b>--put</b></p>
+<p><b>-g</b> <i>source</i>, <b>--get</b> <i>source</i></p>
+<p>Retrieve files from mobile.</p>
+<p><b>-G</b> <i>source</i>, <b>--getdelete</b> <i>source</i></p>
+<p>Retrieve files from mobile and delete them on the mobile</p>
+<p><b>-p</b> <i>source</i>, <b>--put</b> <i>source</i></p>
+<p>Send files to the mobile.</p>
+<p><b>-k</b> <i>source</i>, <b>--delete</b> <i>source</i></p>
+<p>Delete files from the mobile.</p> <h3>Experimental Extras</h3>
+<p><b>-X</b>, <b>--capability</b></p>
+<p>Retrieve the capability object from the mobile (if available).</p>
+<p><b>-Y</b>, <b>--probe</b></p>
+<p>Probe and report device characteristics</p>
+<p><b>-x</b>, <b>--info</b></p>
+<p>Retrieve misc infos from mobile. I.e. memory size and free memory. Siemens specific for now.</p>
+<p><b>-m</b> <i>src</i> <i>dest</i>, <b>--move</b> <i>src</i> <i>dest</i></p>
+<p>Move (rename) files on the mobile. Siemens specific for now.</p> <h3>Version Information And Help</h3>
+<p><b>-v</b>, <b>--verbose</b></p>
+<p>Be verbose and give some additional infos.</p>
+<p><b>-V</b>, <b>--version</b></p>
+<p>Print version string and exit.</p>
+<p><b>-h</b>, <b>--help</b>, <b>--usage</b></p>
+<p>Print short usage instructions.</p> <h2>EXAMPLES</h2>
+<p>To get the directory listing from the first irda device</p>
+<p><b>obexftp -i -l</b> or just <b>obexftp -l</b> as IrDA is the default.</p>
+<p>To get the file bar from directory foo from the first bluetooth device</p>
+<p><b>obexftp -b -c foo -g bar</b></p>
+<p>To send the file bar to directory foo with device on first serial port</p>
+<p><b>obexftp -t /dev/ttyS0 -c foo -p bar</b></p>
+<p>It is possible to use RfComm (serial port over bluetooth)</p>
+<p><b>obexftp -t /dev/rfcomm0 -c foo -p bar</b></p>
+<p>And also IrComm (serial port over IrDA)</p>
+<p><b>obexftp -t /dev/ircomm0 -c foo -p bar</b></p>
+<p>To send the file bar using plain OBEX PUSH</p>
+<p><b>obexftp --bluetooth --nopath --noconn --uuid none --put bar</b></p> <h2>SEE ALSO</h2>
+<p><a href="/docs/linux/man/1-obexftpd/">obexftpd</a>(1), openobex(3), obexftp(3), multicobex(3), libbfb(3).</p> <h2>BUGS</h2>
+<p>Bugs ? Features !</p> <h2>NOTES</h2>
+<p>The software has been tested and reported working on at least Siemens, Ericsson, and Nokia phones.</p> <h2>AUTHOR</h2>
+<p>Christian W. Zuckschwerdt &lt;<b>zany@triq.net</b>[1]&gt;</p> <h2>NOTES</h2>
+<dl> 
+<dt> 1.</dt> 
+<dd>zany@triq.net</dd>
+</dl>
+<p>mailto:zany@triq.net</p>
