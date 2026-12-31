@@ -5,69 +5,58 @@ name: "condor_release"
 section: "1"
 letter: "c"
 url: "/docs/linux/man/1-condor_release/"
-description: "condor_release release held jobs in the HTCondor queue"
+description: "condor_release – HTCondor Manual"
 ---
 
-<p> <i>condor_release</i> release held jobs in the HTCondor queue </p>
-<h2>Synopsis</h2>
-<p> <i>condor_release</i> [ <code>-help -version</code> ] </p>
-<p> <i>condor_release</i> [ <code>-debug</code> ] [ <code>-pool </code> <i>centralmanagerhostname[:portnumber]</i> <code>-name </code> <i>scheddname</i> ][ <code>-addr </code> <i>&lt;a.b.c.d:port&gt;</i> ] <i>cluster&#8230; cluster.process&#8230; user&#8230; </i> <code>-constraint </code> <i>expression</i> &#8230; </p>
-<p> <i>condor_release</i> [ <code>-debug</code> ] [ <code>-pool </code> <i>centralmanagerhostname[:portnumber]</i> <code>-name </code> <i>scheddname</i> ][ <code>-addr </code> <i>&lt;a.b.c.d:port&gt;</i> ] <code>-all</code> </p>
-<h2>Description</h2>
-<p> <i>condor_release</i> releases jobs from the HTCondor job queue that were previously placed in hold state. If the <code>-name</code> option is specified, the named <i>condor_schedd</i> is targeted for processing. Otherwise, the local <i>condor_schedd</i> is targeted. The jobs to be released are identified by one or more job identifiers, as described below. For any given job, only the owner of the job or one of the queue super users (defined by the QUEUE_SUPER_USERS macro) can release the job. </p>
-<h2>Options</h2>
-<p> <code>-help</code></p>
-<dl>
-<dd> Display usage information</dd>
+<p>condor_release – HTCondor Manual</p>
+<p>Change held jobs back to idle.</p>
+
+ <h2>SYNOPSIS</h2>
+<p>condor_release [-help | -version]</p><p>condor_release [OPTIONS] [cluster... | cluster.proc... | user...]</p><p>condor_release [-debug] [-long] [-totals] [-all] [-reason message] [-constraint expression] [-pool hostname[:portnumber] | -name scheddname | -addr "&lt;a.b.c.d:port&gt;"]</p><h2>DESCRIPTION</h2>
+<p>Releases job(s) from the held state back to idle in HTCondor to allow the job(s) to be matched to resources and executed. For any given job, only the owner of the job or one of the queue super users (defined by the QUEUE_SUPER_USERS &lt;href=&quot;../admin-manual/configuration/schedd.html#QUEUE_SUPER_USERS&quot;&gt; macro) can release the job.</p> <h2>OPTIONS</h2> <dl> 
+<dt><b>-help</b></dt> 
+<dd>Display usage information.</dd> 
+<dt><b>-version</b></dt> 
+<dd>Display version information.</dd> 
+<dt><b>-long</b></dt> 
+<dd>Display result ClassAd.</dd> 
+<dt><b>-totals</b></dt> 
+<dd>Display success/failure totals.</dd> 
+<dt><b>-pool</b> <i>hostname[:portnumber]</i></dt> 
+<dd>Specify a pool by giving the central manager's host name and an optional port number.</dd> 
+<dt><b>-name</b> <i>scheddname</i></dt> 
+<dd>Send the command to a machine identified by <i>scheddname</i>.</dd> 
+<dt><b>-addr</b> <i>&quot;&lt;a.b.c.d:port&gt;&quot;</i></dt> 
+<dd>Send the command to a machine located at <i>&quot;&lt;a.b.c.d:port&gt;&quot;</i>.</dd> 
+<dt><b>-debug</b></dt> 
+<dd>Causes debugging information to be sent to <b>stderr</b>, based on the value of the configuration variable TOOL_DEBUG &lt;href=&quot;../admin-manual/configuration/global.html#TOOL_DEBUG&quot;&gt;.</dd> 
+<dt><b>-reason</b> <i>message</i></dt> 
+<dd>Sets the ReleaseReason &lt;href=&quot;../classad-attributes/job-classad-attributes.html#ReleaseReason&quot;&gt; attribute to the provided <i>message</i> in the job(s) ClassAd.</dd> 
+<dt><b>-constraint</b> <i>expression</i></dt> 
+<dd>Release all jobs which match the job ClassAd expression constraint.</dd> 
+<dt><b>-all</b></dt> 
+<dd>Release all the jobs in the queue.</dd> 
+<dt><b><i>cluster</i></b></dt> 
+<dd>Release all jobs in the specified cluster.</dd> 
+<dt><b><i>cluster.process</i></b></dt> 
+<dd>Release the specific job in the cluster.</dd> 
+<dt><b><i>user</i></b></dt> 
+<dd>Release jobs belonging to specified user.</dd>
 </dl>
-<p> <code>-version</code></p>
-<dl>
-<dd> Display version information</dd>
-</dl>
-<p> <code>-pool </code> <i>centralmanagerhostname[:portnumber]</i></p>
-<dl>
-<dd> Specify a pool by giving the central manager&#8217;s host name and an optional port number</dd>
-</dl>
-<p> <code>-name </code> <i>scheddname</i></p>
-<dl>
-<dd> Send the command to a machine identified by <i>scheddname</i></dd>
-</dl>
-<p> <code>-addr </code> <i>&lt;a.b.c.d:port&gt;</i></p>
-<dl>
-<dd> Send the command to a machine located at <i>&lt;a.b.c.d:port&gt;</i></dd>
-</dl>
-<p> <code>-debug</code></p>
-<dl>
-<dd> Causes debugging information to be sent to stderr , based on the value of the configuration variable TOOL_DEBUG</dd>
-</dl>
-<p> <i>cluster</i></p>
-<dl>
-<dd> Release all jobs in the specified cluster</dd>
-</dl>
-<p> <i>cluster.process</i></p>
-<dl>
-<dd> Release the specific job in the cluster</dd>
-</dl>
-<p> <i>user</i></p>
-<dl>
-<dd> Release jobs belonging to specified user</dd>
-</dl>
-<p> <code>-constraint </code> <i>expression</i></p>
-<dl>
-<dd> Release all jobs which match the job ClassAd expression constraint</dd>
-</dl>
-<p> <i>-all</i></p>
-<dl>
-<dd> Release all the jobs in the queue</dd>
-</dl>
-<h2>See Also</h2>
-<p> <i>condor_hold</i> </p>
-<h2>Examples</h2>
-<p> To release all of the jobs of a user named Mary: </p>
-<p> % condor_release Mary </p>
-<h2>Exit Status</h2>
-<p> <i>condor_release</i> will exit with a status value of 0 (zero) upon success, and it will exit with the value 1 (one) upon failure. </p>
-<h2>Author</h2>
-<p> Center for High Throughput Computing, University of Wisconsin-Madison</p>
-<h2>Copyright</h2>
-<p> Copyright (C) 1990-2015 Center for High Throughput Computing, Computer Sciences Department, University of Wisconsin-Madison, Madison, WI. All Rights Reserved. Licensed under the Apache License, Version 2.0. </p>
+<h2>GENERAL REMARKS</h2>
+<p>If the <b>-name</b> option is specified, the named <i>condor_schedd</i> is targeted for processing. Otherwise, the local <i>condor_schedd</i> is targeted.</p>
+<p>A job can be put on hold by the user who submitted the job, the AP administrator(s), or by HTCondor when something went wrong during the job's attempt to run.</p>
+<p>Attempts to release a job not in the held state will result in a failure and the job will be unchanged.</p> <h2>EXIT STATUS</h2>
+<p>0 - Success</p>
+<p>1 - Failure has occurred</p> <h2>EXAMPLES</h2>
+<p>To release a specific held job:</p> 
+<pre>$ condor_release 432.1
+</pre>
+<p>Release all held jobs for user Mary:</p> 
+<pre># condor_release mary
+</pre>
+<h2>SEE ALSO</h2>
+<p>condor_hold, condor_rm, condor_continue, condor_suspend, condor_vacate_job, condor_vacate</p> <h2>AVAILABILITY</h2>
+<p>Linux, MacOS, Windows</p> <h2>Author</h2>
+<p>HTCondor Team</p> <h2>Copyright</h2>
+<p>1990-2026, Center for High Throughput Computing, Computer Sciences Department, University of Wisconsin-Madison, Madison, WI, US. Licensed under the Apache License, Version 2.0.</p>

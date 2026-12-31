@@ -195,7 +195,7 @@
 {"id": 291069, "section": "1", "name": "xvnc", "url": "/docs/linux/man/1-xvnc/", "title": "xvnc(1)", "description": "Xvnc – the X VNC server"}
 {"id": 291070, "section": "1", "name": "xwayland", "url": "/docs/linux/man/1-xwayland/", "title": "xwayland(1)", "description": "Xwayland – an X server for running X clients under Wayland."}
 {"id": 291071, "section": "1", "name": "a2p", "url": "/docs/linux/man/1-a2p/", "title": "a2p(1)", "description": "a2p – Awk to Perl translator"}
-{"id": 291072, "section": "1", "name": "a2ping", "url": "/docs/linux/man/1-a2ping/", "title": "a2ping(1)", "description": "a2ping.pl — convert between PS, EPS and PDF and other page description formats"}
+{"id": 291072, "section": "1", "name": "a2ping", "url": "/docs/linux/man/1-a2ping/", "title": "a2ping(1)", "description": "a2ping.pl – convert between PS, EPS and PDF and other page description formats"}
 {"id": 291073, "section": "1", "name": "a2ps-lpr-wrapper", "url": "/docs/linux/man/1-a2ps-lpr-wrapper/", "title": "a2ps-lpr-wrapper(1)", "description": "a2ps-lpr-wrapper — lp/lpr wrapper script for GNU a2ps on Debian"}
 {"id": 291074, "section": "1", "name": "a2ps", "url": "/docs/linux/man/1-a2ps/", "title": "a2ps(1)", "description": "a2ps – format files for printing on a PostScript printer"}
 {"id": 291075, "section": "1", "name": "a2query", "url": "/docs/linux/man/1-a2query/", "title": "a2query(1)", "description": "a2query – retrieve runtime configuration from a local Apache 2 HTTP server"}
@@ -731,7 +731,7 @@
 {"id": 291710, "section": "1", "name": "base64", "url": "/docs/linux/man/1-base64/", "title": "base64(1)", "description": "base64 – base64 encode/decode data and print to standard output"}
 {"id": 291711, "section": "1", "name": "basename", "url": "/docs/linux/man/1-basename/", "title": "basename(1)", "description": "basename – strip directory and suffix from filenames"}
 {"id": 291712, "section": "1", "name": "basenc", "url": "/docs/linux/man/1-basenc/", "title": "basenc(1)", "description": "basenc – Encode/decode data and print to standard output"}
-{"id": 291713, "section": "1", "name": "basepods", "url": "/docs/linux/man/1-basepods/", "title": "basepods(1)", "description": ""}
+{"id": 291713, "section": "1", "name": "basepods", "url": "/docs/linux/man/1-basepods/", "title": "basepods(1)", "description": "basepods – print out pod paths for the standard perl manpages"}
 {"id": 291715, "section": "1", "name": "bashbug", "url": "/docs/linux/man/1-bashbug/", "title": "bashbug(1)", "description": "bashbug – report a bug in bash"}
 {"id": 291716, "section": "1", "name": "bashdb", "url": "/docs/linux/man/1-bashdb/", "title": "bashdb(1)", "description": "bashdb – bash debugger script"}
 {"id": 291717, "section": "1", "name": "bashmount", "url": "/docs/linux/man/1-bashmount/", "title": "bashmount(1)", "description": "bashmount – tool to mount and unmount removable media"}
@@ -824,7 +824,7 @@
 {"id": 291831, "section": "1", "name": "bidiv", "url": "/docs/linux/man/1-bidiv/", "title": "bidiv(1)", "description": "bidiv – bidirectional text filter"}
 {"id": 291832, "section": "1", "name": "bigloo", "url": "/docs/linux/man/1-bigloo/", "title": "bigloo(1)", "description": "bigloo v2.3 – `a practical Scheme compiler'"}
 {"id": 291833, "section": "1", "name": "bin2obj", "url": "/docs/linux/man/1-bin2obj/", "title": "bin2obj(1)", "description": "bin2obj – The Free Pascal binary to pascal include file converter."}
-{"id": 291834, "section": "1", "name": "bin_dec_hex", "url": "/docs/linux/man/1-bin_dec_hex/", "title": "bin_dec_hex(1)", "description": ""}
+{"id": 291834, "section": "1", "name": "bin_dec_hex", "url": "/docs/linux/man/1-bin_dec_hex/", "title": "bin_dec_hex(1)", "description": "bin_dec_hex – How to use binary, decimal, and hexadecimal notation."}
 {"id": 291835, "section": "1", "name": "bind", "url": "/docs/linux/man/1-bind/", "title": "bind(1)", "description": "bash, :, ., [, alias, bg, bind, break, builtin, caller, cd, command, compgen, complete, compopt, continue, declare, dirs, disown, echo, enable, eval, exec, exit, export, false, fc, fg, getopts, has..."}
 {"id": 291836, "section": "1", "name": "bindfs", "url": "/docs/linux/man/1-bindfs/", "title": "bindfs(1)", "description": "bindfs – mount –bind in user-space"}
 {"id": 291837, "section": "1", "name": "binlegs", "url": "/docs/linux/man/1-binlegs/", "title": "binlegs(1)", "description": "binlegs – Maintain the GMT index files for mgg supplement"}
@@ -1265,7 +1265,7 @@
 {"id": 292272, "section": "1", "name": "chkhelp", "url": "/docs/linux/man/1-chkhelp/", "title": "chkhelp(1)", "description": "chkhelp – check performance metrics help text files"}
 {"id": 292273, "section": "1", "name": "chklref", "url": "/docs/linux/man/1-chklref/", "title": "chklref(1)", "description": "chklref – manual page for chklref 3.1.2"}
 {"id": 292274, "section": "1", "name": "chktex", "url": "/docs/linux/man/1-chktex/", "title": "chktex(1)", "description": "chktex – finds typographic errors in LaTeX."}
-{"id": 292275, "section": "1", "name": "chktrust", "url": "/docs/linux/man/1-chktrust/", "title": "chktrust(1)", "description": "chktrust – Check the trust of a PE executable."}
+{"id": 292275, "section": "1", "name": "chktrust", "url": "/docs/linux/man/1-chktrust/", "title": "chktrust(1)", "description": "chktrust – Check the trust of a PE binary."}
 {"id": 292276, "section": "1", "name": "chkweb", "url": "/docs/linux/man/1-chkweb/", "title": "chkweb(1)", "description": "chkweb – runs the LaTeX parts of a CWEB file through chktex"}
 {"id": 292277, "section": "1", "name": "chmoddic", "url": "/docs/linux/man/1-chmoddic/", "title": "chmoddic(1)", "description": ""}
 {"id": 292278, "section": "1", "name": "choom", "url": "/docs/linux/man/1-choom/", "title": "choom(1)", "description": "choom – display or adjust OOM-killer score"}
@@ -1461,64 +1461,64 @@
 {"id": 292468, "section": "1", "name": "compton-trans", "url": "/docs/linux/man/1-compton-trans/", "title": "compton-trans(1)", "description": "compton-trans – an opacity setter tool"}
 {"id": 292469, "section": "1", "name": "compton", "url": "/docs/linux/man/1-compton/", "title": "compton(1)", "description": "compton – a compositor for X11"}
 {"id": 292470, "section": "1", "name": "conch", "url": "/docs/linux/man/1-conch/", "title": "conch(1)", "description": "conch – Conch SSH client"}
-{"id": 292471, "section": "1", "name": "condor_advertise", "url": "/docs/linux/man/1-condor_advertise/", "title": "condor_advertise(1)", "description": "condor_advertise Send a ClassAd to the condor_collector daemon"}
-{"id": 292472, "section": "1", "name": "condor_check_userlogs", "url": "/docs/linux/man/1-condor_check_userlogs/", "title": "condor_check_userlogs(1)", "description": ""}
-{"id": 292473, "section": "1", "name": "condor_chirp", "url": "/docs/linux/man/1-condor_chirp/", "title": "condor_chirp(1)", "description": "condor_chirp Access files or job ClassAd from an executing job"}
+{"id": 292471, "section": "1", "name": "condor_advertise", "url": "/docs/linux/man/1-condor_advertise/", "title": "condor_advertise(1)", "description": "condor_advertise – HTCondor Manual"}
+{"id": 292472, "section": "1", "name": "condor_check_userlogs", "url": "/docs/linux/man/1-condor_check_userlogs/", "title": "condor_check_userlogs(1)", "description": "condor_check_userlogs – HTCondor Manual"}
+{"id": 292473, "section": "1", "name": "condor_chirp", "url": "/docs/linux/man/1-condor_chirp/", "title": "condor_chirp(1)", "description": "condor_chirp – HTCondor Manual"}
 {"id": 292474, "section": "1", "name": "condor_cod", "url": "/docs/linux/man/1-condor_cod/", "title": "condor_cod(1)", "description": "condor_cod manage COD machines and jobs"}
-{"id": 292475, "section": "1", "name": "condor_config_val", "url": "/docs/linux/man/1-condor_config_val/", "title": "condor_config_val(1)", "description": "condor_config_val Query or set a given HTCondor configuration variable"}
-{"id": 292476, "section": "1", "name": "condor_continue", "url": "/docs/linux/man/1-condor_continue/", "title": "condor_continue(1)", "description": "condor_continue continue suspended jobs from the HTCondor queue"}
-{"id": 292477, "section": "1", "name": "condor_dagman", "url": "/docs/linux/man/1-condor_dagman/", "title": "condor_dagman(1)", "description": "condor_dagman meta scheduler of the jobs submitted as the nodes of a DAG or DAGs"}
-{"id": 292478, "section": "1", "name": "condor_drain", "url": "/docs/linux/man/1-condor_drain/", "title": "condor_drain(1)", "description": "condor_drain Control draining of an execute machine"}
-{"id": 292479, "section": "1", "name": "condor_fetchlog", "url": "/docs/linux/man/1-condor_fetchlog/", "title": "condor_fetchlog(1)", "description": "condor_fetchlog Retrieve a daemon's log file that is located on another computer"}
-{"id": 292480, "section": "1", "name": "condor_findhost", "url": "/docs/linux/man/1-condor_findhost/", "title": "condor_findhost(1)", "description": "condor_findhost find machine(s) in the pool that can be used with minimal impact on currently running HTCondor jobs and best meet any specified constraints"}
-{"id": 292481, "section": "1", "name": "condor_gather_info", "url": "/docs/linux/man/1-condor_gather_info/", "title": "condor_gather_info(1)", "description": "condor_gather_info Gather information about an HTCondor installation and a queued job"}
-{"id": 292482, "section": "1", "name": "condor_gpu_discovery", "url": "/docs/linux/man/1-condor_gpu_discovery/", "title": "condor_gpu_discovery(1)", "description": "condor_gpu_discovery Output GPU-related ClassAd attributes"}
-{"id": 292483, "section": "1", "name": "condor_history", "url": "/docs/linux/man/1-condor_history/", "title": "condor_history(1)", "description": "condor_history View log of HTCondor jobs completed to date"}
-{"id": 292484, "section": "1", "name": "condor_hold", "url": "/docs/linux/man/1-condor_hold/", "title": "condor_hold(1)", "description": "condor_hold put jobs in the queue into the hold state"}
-{"id": 292485, "section": "1", "name": "condor_install", "url": "/docs/linux/man/1-condor_install/", "title": "condor_install(1)", "description": "condor_install Configure or install HTCondor"}
-{"id": 292486, "section": "1", "name": "condor_job_router_info", "url": "/docs/linux/man/1-condor_job_router_info/", "title": "condor_job_router_info(1)", "description": "condor_job_router_info Discover and display information related to job routing"}
-{"id": 292487, "section": "1", "name": "condor_master", "url": "/docs/linux/man/1-condor_master/", "title": "condor_master(1)", "description": "condor_master The master HTCondor Daemon"}
-{"id": 292488, "section": "1", "name": "condor_off", "url": "/docs/linux/man/1-condor_off/", "title": "condor_off(1)", "description": "condor_off Shutdown HTCondor daemons"}
-{"id": 292489, "section": "1", "name": "condor_on", "url": "/docs/linux/man/1-condor_on/", "title": "condor_on(1)", "description": "condor_on Start up HTCondor daemons"}
-{"id": 292490, "section": "1", "name": "condor_ping", "url": "/docs/linux/man/1-condor_ping/", "title": "condor_ping(1)", "description": "condor_ping Attempt a security negotiation to determine if it succeeds"}
-{"id": 292491, "section": "1", "name": "condor_pool_job_report", "url": "/docs/linux/man/1-condor_pool_job_report/", "title": "condor_pool_job_report(1)", "description": ""}
-{"id": 292492, "section": "1", "name": "condor_power", "url": "/docs/linux/man/1-condor_power/", "title": "condor_power(1)", "description": "condor_power send packet intended to wake a machine from a low power state"}
-{"id": 292493, "section": "1", "name": "condor_preen", "url": "/docs/linux/man/1-condor_preen/", "title": "condor_preen(1)", "description": "condor_preen remove extraneous files from HTCondor directories"}
-{"id": 292494, "section": "1", "name": "condor_prio", "url": "/docs/linux/man/1-condor_prio/", "title": "condor_prio(1)", "description": "condor_prio change priority of jobs in the HTCondor queue"}
-{"id": 292495, "section": "1", "name": "condor_procd", "url": "/docs/linux/man/1-condor_procd/", "title": "condor_procd(1)", "description": "condor_procd Track and manage process families"}
-{"id": 292496, "section": "1", "name": "condor_q", "url": "/docs/linux/man/1-condor_q/", "title": "condor_q(1)", "description": "condor_q Display information about jobs in queue"}
-{"id": 292497, "section": "1", "name": "condor_qedit", "url": "/docs/linux/man/1-condor_qedit/", "title": "condor_qedit(1)", "description": "condor_qedit modify job attributes"}
-{"id": 292498, "section": "1", "name": "condor_qsub", "url": "/docs/linux/man/1-condor_qsub/", "title": "condor_qsub(1)", "description": "condor_qsub Queue jobs that use PBS/SGE-style submission"}
-{"id": 292499, "section": "1", "name": "condor_reconfig", "url": "/docs/linux/man/1-condor_reconfig/", "title": "condor_reconfig(1)", "description": "condor_reconfig Reconfigure HTCondor daemons"}
-{"id": 292500, "section": "1", "name": "condor_release", "url": "/docs/linux/man/1-condor_release/", "title": "condor_release(1)", "description": "condor_release release held jobs in the HTCondor queue"}
-{"id": 292501, "section": "1", "name": "condor_reschedule", "url": "/docs/linux/man/1-condor_reschedule/", "title": "condor_reschedule(1)", "description": "condor_reschedule Update scheduling information to the central manager"}
-{"id": 292502, "section": "1", "name": "condor_restart", "url": "/docs/linux/man/1-condor_restart/", "title": "condor_restart(1)", "description": "condor_restart Restart a set of HTCondor daemons"}
-{"id": 292503, "section": "1", "name": "condor_rm", "url": "/docs/linux/man/1-condor_rm/", "title": "condor_rm(1)", "description": "condor_rm remove jobs from the HTCondor queue"}
-{"id": 292504, "section": "1", "name": "condor_rmdir", "url": "/docs/linux/man/1-condor_rmdir/", "title": "condor_rmdir(1)", "description": "condor_rmdir Windows-only no-fail deletion of directories"}
-{"id": 292505, "section": "1", "name": "condor_router_history", "url": "/docs/linux/man/1-condor_router_history/", "title": "condor_router_history(1)", "description": "condor_router_history Display the history for routed jobs"}
-{"id": 292506, "section": "1", "name": "condor_router_q", "url": "/docs/linux/man/1-condor_router_q/", "title": "condor_router_q(1)", "description": "condor_router_q Display information about routed jobs in the queue"}
-{"id": 292507, "section": "1", "name": "condor_router_rm", "url": "/docs/linux/man/1-condor_router_rm/", "title": "condor_router_rm(1)", "description": "condor_router_rm Remove jobs being managed by the HTCondor Job Router"}
-{"id": 292508, "section": "1", "name": "condor_run", "url": "/docs/linux/man/1-condor_run/", "title": "condor_run(1)", "description": "condor_run Submit a shell command-line as an HTCondor job"}
-{"id": 292509, "section": "1", "name": "condor_sos", "url": "/docs/linux/man/1-condor_sos/", "title": "condor_sos(1)", "description": "condor_sos Issue a command that will be service with a higher priority"}
-{"id": 292510, "section": "1", "name": "condor_ssh_to_job", "url": "/docs/linux/man/1-condor_ssh_to_job/", "title": "condor_ssh_to_job(1)", "description": "condor_ssh_to_job create an ssh session to a running job"}
+{"id": 292475, "section": "1", "name": "condor_config_val", "url": "/docs/linux/man/1-condor_config_val/", "title": "condor_config_val(1)", "description": "condor_config_val – HTCondor Manual"}
+{"id": 292476, "section": "1", "name": "condor_continue", "url": "/docs/linux/man/1-condor_continue/", "title": "condor_continue(1)", "description": "condor_continue – HTCondor Manual"}
+{"id": 292477, "section": "1", "name": "condor_dagman", "url": "/docs/linux/man/1-condor_dagman/", "title": "condor_dagman(1)", "description": "condor_dagman – HTCondor Manual"}
+{"id": 292478, "section": "1", "name": "condor_drain", "url": "/docs/linux/man/1-condor_drain/", "title": "condor_drain(1)", "description": "condor_drain – HTCondor Manual"}
+{"id": 292479, "section": "1", "name": "condor_fetchlog", "url": "/docs/linux/man/1-condor_fetchlog/", "title": "condor_fetchlog(1)", "description": "condor_fetchlog – HTCondor Manual"}
+{"id": 292480, "section": "1", "name": "condor_findhost", "url": "/docs/linux/man/1-condor_findhost/", "title": "condor_findhost(1)", "description": "condor_findhost – HTCondor Manual"}
+{"id": 292481, "section": "1", "name": "condor_gather_info", "url": "/docs/linux/man/1-condor_gather_info/", "title": "condor_gather_info(1)", "description": "condor_gather_info – HTCondor Manual"}
+{"id": 292482, "section": "1", "name": "condor_gpu_discovery", "url": "/docs/linux/man/1-condor_gpu_discovery/", "title": "condor_gpu_discovery(1)", "description": "condor_gpu_discovery – HTCondor Manual"}
+{"id": 292483, "section": "1", "name": "condor_history", "url": "/docs/linux/man/1-condor_history/", "title": "condor_history(1)", "description": "condor_history – HTCondor Manual"}
+{"id": 292484, "section": "1", "name": "condor_hold", "url": "/docs/linux/man/1-condor_hold/", "title": "condor_hold(1)", "description": "condor_hold – HTCondor Manual"}
+{"id": 292485, "section": "1", "name": "condor_install", "url": "/docs/linux/man/1-condor_install/", "title": "condor_install(1)", "description": "condor_install – HTCondor Manual"}
+{"id": 292486, "section": "1", "name": "condor_job_router_info", "url": "/docs/linux/man/1-condor_job_router_info/", "title": "condor_job_router_info(1)", "description": "condor_job_router_info – HTCondor Manual"}
+{"id": 292487, "section": "1", "name": "condor_master", "url": "/docs/linux/man/1-condor_master/", "title": "condor_master(1)", "description": "condor_master – HTCondor Manual"}
+{"id": 292488, "section": "1", "name": "condor_off", "url": "/docs/linux/man/1-condor_off/", "title": "condor_off(1)", "description": "condor_off – HTCondor Manual"}
+{"id": 292489, "section": "1", "name": "condor_on", "url": "/docs/linux/man/1-condor_on/", "title": "condor_on(1)", "description": "condor_on – HTCondor Manual"}
+{"id": 292490, "section": "1", "name": "condor_ping", "url": "/docs/linux/man/1-condor_ping/", "title": "condor_ping(1)", "description": "condor_ping – HTCondor Manual"}
+{"id": 292491, "section": "1", "name": "condor_pool_job_report", "url": "/docs/linux/man/1-condor_pool_job_report/", "title": "condor_pool_job_report(1)", "description": "condor_pool_job_report – HTCondor Manual"}
+{"id": 292492, "section": "1", "name": "condor_power", "url": "/docs/linux/man/1-condor_power/", "title": "condor_power(1)", "description": "condor_power – HTCondor Manual"}
+{"id": 292493, "section": "1", "name": "condor_preen", "url": "/docs/linux/man/1-condor_preen/", "title": "condor_preen(1)", "description": "condor_preen – HTCondor Manual"}
+{"id": 292494, "section": "1", "name": "condor_prio", "url": "/docs/linux/man/1-condor_prio/", "title": "condor_prio(1)", "description": "condor_prio – HTCondor Manual"}
+{"id": 292495, "section": "1", "name": "condor_procd", "url": "/docs/linux/man/1-condor_procd/", "title": "condor_procd(1)", "description": "condor_procd – HTCondor Manual"}
+{"id": 292496, "section": "1", "name": "condor_q", "url": "/docs/linux/man/1-condor_q/", "title": "condor_q(1)", "description": "condor_q – HTCondor Manual"}
+{"id": 292497, "section": "1", "name": "condor_qedit", "url": "/docs/linux/man/1-condor_qedit/", "title": "condor_qedit(1)", "description": "condor_qedit – HTCondor Manual"}
+{"id": 292498, "section": "1", "name": "condor_qsub", "url": "/docs/linux/man/1-condor_qsub/", "title": "condor_qsub(1)", "description": "condor_qsub – HTCondor Manual"}
+{"id": 292499, "section": "1", "name": "condor_reconfig", "url": "/docs/linux/man/1-condor_reconfig/", "title": "condor_reconfig(1)", "description": "condor_reconfig – HTCondor Manual"}
+{"id": 292500, "section": "1", "name": "condor_release", "url": "/docs/linux/man/1-condor_release/", "title": "condor_release(1)", "description": "condor_release – HTCondor Manual"}
+{"id": 292501, "section": "1", "name": "condor_reschedule", "url": "/docs/linux/man/1-condor_reschedule/", "title": "condor_reschedule(1)", "description": "condor_reschedule – HTCondor Manual"}
+{"id": 292502, "section": "1", "name": "condor_restart", "url": "/docs/linux/man/1-condor_restart/", "title": "condor_restart(1)", "description": "condor_restart – HTCondor Manual"}
+{"id": 292503, "section": "1", "name": "condor_rm", "url": "/docs/linux/man/1-condor_rm/", "title": "condor_rm(1)", "description": "condor_rm – HTCondor Manual"}
+{"id": 292504, "section": "1", "name": "condor_rmdir", "url": "/docs/linux/man/1-condor_rmdir/", "title": "condor_rmdir(1)", "description": "condor_rmdir – HTCondor Manual"}
+{"id": 292505, "section": "1", "name": "condor_router_history", "url": "/docs/linux/man/1-condor_router_history/", "title": "condor_router_history(1)", "description": "condor_router_history – HTCondor Manual"}
+{"id": 292506, "section": "1", "name": "condor_router_q", "url": "/docs/linux/man/1-condor_router_q/", "title": "condor_router_q(1)", "description": "condor_router_q – HTCondor Manual"}
+{"id": 292507, "section": "1", "name": "condor_router_rm", "url": "/docs/linux/man/1-condor_router_rm/", "title": "condor_router_rm(1)", "description": "condor_router_rm – HTCondor Manual"}
+{"id": 292508, "section": "1", "name": "condor_run", "url": "/docs/linux/man/1-condor_run/", "title": "condor_run(1)", "description": "condor_run – HTCondor Manual"}
+{"id": 292509, "section": "1", "name": "condor_sos", "url": "/docs/linux/man/1-condor_sos/", "title": "condor_sos(1)", "description": "condor_sos – HTCondor Manual"}
+{"id": 292510, "section": "1", "name": "condor_ssh_to_job", "url": "/docs/linux/man/1-condor_ssh_to_job/", "title": "condor_ssh_to_job(1)", "description": "condor_ssh_to_job – HTCondor Manual"}
 {"id": 292511, "section": "1", "name": "condor_stats", "url": "/docs/linux/man/1-condor_stats/", "title": "condor_stats(1)", "description": "condor_stats Display historical information about the HTCondor pool"}
-{"id": 292512, "section": "1", "name": "condor_status", "url": "/docs/linux/man/1-condor_status/", "title": "condor_status(1)", "description": "condor_status Display status of the HTCondor pool"}
-{"id": 292513, "section": "1", "name": "condor_store_cred", "url": "/docs/linux/man/1-condor_store_cred/", "title": "condor_store_cred(1)", "description": "condor_store_cred securely stash a password"}
-{"id": 292514, "section": "1", "name": "condor_submit", "url": "/docs/linux/man/1-condor_submit/", "title": "condor_submit(1)", "description": "condor_submit Queue jobs for execution under HTCondor"}
-{"id": 292515, "section": "1", "name": "condor_submit_dag", "url": "/docs/linux/man/1-condor_submit_dag/", "title": "condor_submit_dag(1)", "description": "condor_submit_dag Manage and queue jobs within a specified DAG for execution on remote machines"}
-{"id": 292516, "section": "1", "name": "condor_suspend", "url": "/docs/linux/man/1-condor_suspend/", "title": "condor_suspend(1)", "description": "condor_suspend suspend jobs from the HTCondor queue"}
-{"id": 292517, "section": "1", "name": "condor_tail", "url": "/docs/linux/man/1-condor_tail/", "title": "condor_tail(1)", "description": "condor_tail Display the last contents of a running job's standard output or file"}
-{"id": 292518, "section": "1", "name": "condor_transfer_data", "url": "/docs/linux/man/1-condor_transfer_data/", "title": "condor_transfer_data(1)", "description": "condor_transfer_data transfer spooled data"}
-{"id": 292519, "section": "1", "name": "condor_update_machine_ad", "url": "/docs/linux/man/1-condor_update_machine_ad/", "title": "condor_update_machine_ad(1)", "description": "condor_update_machine_ad update a machine ClassAd"}
-{"id": 292520, "section": "1", "name": "condor_updates_stats", "url": "/docs/linux/man/1-condor_updates_stats/", "title": "condor_updates_stats(1)", "description": "condor_updates_stats Display output from condor_status"}
-{"id": 292521, "section": "1", "name": "condor_urlfetch", "url": "/docs/linux/man/1-condor_urlfetch/", "title": "condor_urlfetch(1)", "description": "condor_urlfetch fetch configuration given a URL"}
-{"id": 292522, "section": "1", "name": "condor_userlog", "url": "/docs/linux/man/1-condor_userlog/", "title": "condor_userlog(1)", "description": "condor_userlog Display and summarize job statistics from job log files."}
-{"id": 292523, "section": "1", "name": "condor_userprio", "url": "/docs/linux/man/1-condor_userprio/", "title": "condor_userprio(1)", "description": "condor_userprio Manage user priorities"}
-{"id": 292524, "section": "1", "name": "condor_vacate", "url": "/docs/linux/man/1-condor_vacate/", "title": "condor_vacate(1)", "description": "condor_vacate Vacate jobs that are running on the specified hosts"}
-{"id": 292525, "section": "1", "name": "condor_vacate_job", "url": "/docs/linux/man/1-condor_vacate_job/", "title": "condor_vacate_job(1)", "description": "condor_vacate_job vacate jobs in the HTCondor queue from the hosts where they are running"}
-{"id": 292526, "section": "1", "name": "condor_version", "url": "/docs/linux/man/1-condor_version/", "title": "condor_version(1)", "description": "condor_version print HTCondor version and platform information"}
-{"id": 292527, "section": "1", "name": "condor_wait", "url": "/docs/linux/man/1-condor_wait/", "title": "condor_wait(1)", "description": "condor_wait Wait for jobs to finish"}
-{"id": 292528, "section": "1", "name": "condor_who", "url": "/docs/linux/man/1-condor_who/", "title": "condor_who(1)", "description": "condor_who Display information about owners of jobs and jobs running on an execute machine"}
+{"id": 292512, "section": "1", "name": "condor_status", "url": "/docs/linux/man/1-condor_status/", "title": "condor_status(1)", "description": "condor_status – HTCondor Manual"}
+{"id": 292513, "section": "1", "name": "condor_store_cred", "url": "/docs/linux/man/1-condor_store_cred/", "title": "condor_store_cred(1)", "description": "condor_store_cred – HTCondor Manual"}
+{"id": 292514, "section": "1", "name": "condor_submit", "url": "/docs/linux/man/1-condor_submit/", "title": "condor_submit(1)", "description": "condor_submit – HTCondor Manual"}
+{"id": 292515, "section": "1", "name": "condor_submit_dag", "url": "/docs/linux/man/1-condor_submit_dag/", "title": "condor_submit_dag(1)", "description": "condor_submit_dag – HTCondor Manual"}
+{"id": 292516, "section": "1", "name": "condor_suspend", "url": "/docs/linux/man/1-condor_suspend/", "title": "condor_suspend(1)", "description": "condor_suspend – HTCondor Manual"}
+{"id": 292517, "section": "1", "name": "condor_tail", "url": "/docs/linux/man/1-condor_tail/", "title": "condor_tail(1)", "description": "condor_tail – HTCondor Manual"}
+{"id": 292518, "section": "1", "name": "condor_transfer_data", "url": "/docs/linux/man/1-condor_transfer_data/", "title": "condor_transfer_data(1)", "description": "condor_transfer_data – HTCondor Manual"}
+{"id": 292519, "section": "1", "name": "condor_update_machine_ad", "url": "/docs/linux/man/1-condor_update_machine_ad/", "title": "condor_update_machine_ad(1)", "description": "condor_update_machine_ad – HTCondor Manual"}
+{"id": 292520, "section": "1", "name": "condor_updates_stats", "url": "/docs/linux/man/1-condor_updates_stats/", "title": "condor_updates_stats(1)", "description": "condor_updates_stats – HTCondor Manual"}
+{"id": 292521, "section": "1", "name": "condor_urlfetch", "url": "/docs/linux/man/1-condor_urlfetch/", "title": "condor_urlfetch(1)", "description": "condor_urlfetch – HTCondor Manual"}
+{"id": 292522, "section": "1", "name": "condor_userlog", "url": "/docs/linux/man/1-condor_userlog/", "title": "condor_userlog(1)", "description": "condor_userlog – HTCondor Manual"}
+{"id": 292523, "section": "1", "name": "condor_userprio", "url": "/docs/linux/man/1-condor_userprio/", "title": "condor_userprio(1)", "description": "condor_userprio – HTCondor Manual"}
+{"id": 292524, "section": "1", "name": "condor_vacate", "url": "/docs/linux/man/1-condor_vacate/", "title": "condor_vacate(1)", "description": "condor_vacate – HTCondor Manual"}
+{"id": 292525, "section": "1", "name": "condor_vacate_job", "url": "/docs/linux/man/1-condor_vacate_job/", "title": "condor_vacate_job(1)", "description": "condor_vacate_job – HTCondor Manual"}
+{"id": 292526, "section": "1", "name": "condor_version", "url": "/docs/linux/man/1-condor_version/", "title": "condor_version(1)", "description": "condor_version – HTCondor Manual"}
+{"id": 292527, "section": "1", "name": "condor_wait", "url": "/docs/linux/man/1-condor_wait/", "title": "condor_wait(1)", "description": "condor_wait – HTCondor Manual"}
+{"id": 292528, "section": "1", "name": "condor_who", "url": "/docs/linux/man/1-condor_who/", "title": "condor_who(1)", "description": "condor_who – HTCondor Manual"}
 {"id": 292529, "section": "1", "name": "cone", "url": "/docs/linux/man/1-cone/", "title": "cone(1)", "description": "cone – Read and send E-mail messages"}
 {"id": 292530, "section": "1", "name": "config-guess", "url": "/docs/linux/man/1-config-guess/", "title": "config-guess(1)", "description": "config.guess – guess the build system triplet"}
 {"id": 292531, "section": "1", "name": "config-sub", "url": "/docs/linux/man/1-config-sub/", "title": "config-sub(1)", "description": "config.sub – validate and canonicalize a configuration triplet"}
@@ -1659,7 +1659,7 @@
 {"id": 292666, "section": "1", "name": "csepdjvu", "url": "/docs/linux/man/1-csepdjvu/", "title": "csepdjvu(1)", "description": "csepdjvu – DjVu encoder for separated data files."}
 {"id": 292667, "section": "1", "name": "csgrep", "url": "/docs/linux/man/1-csgrep/", "title": "csgrep(1)", "description": "csgrep – filter the list of defects by the specified regex-based predicates"}
 {"id": 292668, "section": "1", "name": "csh", "url": "/docs/linux/man/1-csh/", "title": "csh(1)", "description": "tcsh – C shell with file name completion and command line editing"}
-{"id": 292669, "section": "1", "name": "csharp", "url": "/docs/linux/man/1-csharp/", "title": "csharp(1)", "description": "csharp, gsharp – Interactive C# Shell"}
+{"id": 292669, "section": "1", "name": "csharp", "url": "/docs/linux/man/1-csharp/", "title": "csharp(1)", "description": "csharp – Interactive C# Shell and Scripting"}
 {"id": 292670, "section": "1", "name": "cshost", "url": "/docs/linux/man/1-cshost/", "title": "cshost(1)", "description": ""}
 {"id": 292671, "section": "1", "name": "cshtml", "url": "/docs/linux/man/1-cshtml/", "title": "cshtml(1)", "description": "cshtml – manual page for cshtml 1.3.2"}
 {"id": 292672, "section": "1", "name": "csi", "url": "/docs/linux/man/1-csi/", "title": "csi(1)", "description": "The CHICKEN Scheme interpreter"}
@@ -1678,7 +1678,7 @@
 {"id": 292685, "section": "1", "name": "csv", "url": "/docs/linux/man/1-csv/", "title": "csv(1)", "description": "csv – process CSV files from the command line"}
 {"id": 292686, "section": "1", "name": "csv2ods", "url": "/docs/linux/man/1-csv2ods/", "title": "csv2ods(1)", "description": "csv2ods – Create OpenDocument spreadsheet from comma separated values"}
 {"id": 292687, "section": "1", "name": "csv2po", "url": "/docs/linux/man/1-csv2po/", "title": "csv2po(1)", "description": "csv2po – Convert Comma-Separated Value (.csv) files to Gettext PO localization files."}
-{"id": 292688, "section": "1", "name": "csv2tbx", "url": "/docs/linux/man/1-csv2tbx/", "title": "csv2tbx(1)", "description": "csv2tbx – Convert Comma-Separated Value (.csv) files to a TermBase eXchange (.tbx) glossary file"}
+{"id": 292688, "section": "1", "name": "csv2tbx", "url": "/docs/linux/man/1-csv2tbx/", "title": "csv2tbx(1)", "description": "csv2tbx – Convert Comma-Separated Value (.csv) files to a TermBase eXchange (.tbx) glossary file."}
 {"id": 292689, "section": "1", "name": "csv2yapet", "url": "/docs/linux/man/1-csv2yapet/", "title": "csv2yapet(1)", "description": "csv2yapet – convert CSV file to YAPET file"}
 {"id": 292690, "section": "1", "name": "csv_to_db", "url": "/docs/linux/man/1-csv_to_db/", "title": "csv_to_db(1)", "description": "csv_to_db – convert comma-separated-value data into fsdb"}
 {"id": 292691, "section": "1", "name": "csvcat", "url": "/docs/linux/man/1-csvcat/", "title": "csvcat(1)", "description": ""}
@@ -1687,7 +1687,7 @@
 {"id": 292694, "section": "1", "name": "ctags-emacs", "url": "/docs/linux/man/1-ctags-emacs/", "title": "ctags-emacs(1)", "description": "etags, ctags – generate tag file for Emacs, vi"}
 {"id": 292695, "section": "1", "name": "ctags", "url": "/docs/linux/man/1-ctags/", "title": "ctags(1)", "description": "ctags – Generate tag files for source code"}
 {"id": 292696, "section": "1", "name": "ctan-o-mat", "url": "/docs/linux/man/1-ctan-o-mat/", "title": "ctan-o-mat(1)", "description": "ctan-o-mat – Validate and upload a package for CTAN"}
-{"id": 292697, "section": "1", "name": "ctanbib", "url": "/docs/linux/man/1-ctanbib/", "title": "ctanbib(1)", "description": ""}
+{"id": 292697, "section": "1", "name": "ctanbib", "url": "/docs/linux/man/1-ctanbib/", "title": "ctanbib(1)", "description": "ctanbib – retrieve bibliographic information for packages hosted on CTAN"}
 {"id": 292698, "section": "1", "name": "ctangle", "url": "/docs/linux/man/1-ctangle/", "title": "ctangle(1)", "description": ""}
 {"id": 292699, "section": "1", "name": "ctanify", "url": "/docs/linux/man/1-ctanify/", "title": "ctanify(1)", "description": "ctanify – Prepare a package for upload to CTAN"}
 {"id": 292700, "section": "1", "name": "ctdb", "url": "/docs/linux/man/1-ctdb/", "title": "ctdb(1)", "description": "ctdb – CTDB management utility"}
@@ -3237,7 +3237,7 @@
 {"id": 294248, "section": "1", "name": "falrun", "url": "/docs/linux/man/1-falrun/", "title": "falrun(1)", "description": "flcrun – The Falcon command line execution tool"}
 {"id": 294249, "section": "1", "name": "false", "url": "/docs/linux/man/1-false/", "title": "false(1)", "description": "false – do nothing, unsuccessfully"}
 {"id": 294250, "section": "1", "name": "fapg", "url": "/docs/linux/man/1-fapg/", "title": "fapg(1)", "description": "fapg – Fast Audio Playlist Generator"}
-{"id": 294251, "section": "1", "name": "faqpods", "url": "/docs/linux/man/1-faqpods/", "title": "faqpods(1)", "description": ""}
+{"id": 294251, "section": "1", "name": "faqpods", "url": "/docs/linux/man/1-faqpods/", "title": "faqpods(1)", "description": "faqpods – print out pod paths for the standard perl faqs"}
 {"id": 294252, "section": "1", "name": "fasd", "url": "/docs/linux/man/1-fasd/", "title": "fasd(1)", "description": ""}
 {"id": 294253, "section": "1", "name": "fastautils", "url": "/docs/linux/man/1-fastautils/", "title": "fastautils(1)", "description": "fastautils – FASTA format file manipulation utilities"}
 {"id": 294254, "section": "1", "name": "fastcgi-mono-server", "url": "/docs/linux/man/1-fastcgi-mono-server/", "title": "fastcgi-mono-server(1)", "description": "XSP – Mono ASP.NET Web Server (xsp and xsp2)"}
@@ -4045,23 +4045,23 @@
 {"id": 295070, "section": "1", "name": "gda-sql-5-0", "url": "/docs/linux/man/1-gda-sql-5-0/", "title": "gda-sql-5-0(1)", "description": "gda-sql – an SQL console based on Libgda"}
 {"id": 295071, "section": "1", "name": "gda-sql-5", "url": "/docs/linux/man/1-gda-sql-5/", "title": "gda-sql-5(1)", "description": "gda-sql – an SQL console based on Libgda"}
 {"id": 295072, "section": "1", "name": "gdal-config", "url": "/docs/linux/man/1-gdal-config/", "title": "gdal-config(1)", "description": "gdal-config – gdal-config determines various information about a GDAL installation"}
-{"id": 295073, "section": "1", "name": "gdal2tiles", "url": "/docs/linux/man/1-gdal2tiles/", "title": "gdal2tiles(1)", "description": "gdal2tiles – gdal2tiles.py generates directory with TMS tiles, KMLs and simple web viewers"}
-{"id": 295074, "section": "1", "name": "gdal_calc", "url": "/docs/linux/man/1-gdal_calc/", "title": "gdal_calc(1)", "description": ""}
-{"id": 295075, "section": "1", "name": "gdal_contour", "url": "/docs/linux/man/1-gdal_contour/", "title": "gdal_contour(1)", "description": "gdal_contour – gdal_contour builds vector contour lines from a raster elevation model"}
-{"id": 295076, "section": "1", "name": "gdal_edit", "url": "/docs/linux/man/1-gdal_edit/", "title": "gdal_edit(1)", "description": "gdal_edit – gdal_edit.py Edit in place various information of an existing GDAL dataset"}
-{"id": 295077, "section": "1", "name": "gdal_fillnodata", "url": "/docs/linux/man/1-gdal_fillnodata/", "title": "gdal_fillnodata(1)", "description": "gdal_fillnodata – gdal_fillnodata.py fill raster regions by interpolation from edges"}
-{"id": 295078, "section": "1", "name": "gdal_grid", "url": "/docs/linux/man/1-gdal_grid/", "title": "gdal_grid(1)", "description": "gdal_grid – gdal_grid creates regular grid from the scattered data"}
-{"id": 295079, "section": "1", "name": "gdal_merge", "url": "/docs/linux/man/1-gdal_merge/", "title": "gdal_merge(1)", "description": "gdal_merge – gdal_merge.py mosaics a set of images"}
-{"id": 295080, "section": "1", "name": "gdal_polygonize", "url": "/docs/linux/man/1-gdal_polygonize/", "title": "gdal_polygonize(1)", "description": "gdal_polygonize – gdal_polygonize.py produces a polygon feature layer from a raster"}
-{"id": 295081, "section": "1", "name": "gdal_proximity", "url": "/docs/linux/man/1-gdal_proximity/", "title": "gdal_proximity(1)", "description": "gdal_proximity – gdal_proximity.py produces a raster proximity map"}
-{"id": 295082, "section": "1", "name": "gdal_rasterize", "url": "/docs/linux/man/1-gdal_rasterize/", "title": "gdal_rasterize(1)", "description": "gdal_rasterize – gdal_rasterize burns vector geometries into a raster"}
-{"id": 295083, "section": "1", "name": "gdal_retile", "url": "/docs/linux/man/1-gdal_retile/", "title": "gdal_retile(1)", "description": "gdal_retile – gdal_retile.py gdal_retile.py retiles a set of tiles and/or build tiled pyramid levels"}
-{"id": 295084, "section": "1", "name": "gdal_sieve", "url": "/docs/linux/man/1-gdal_sieve/", "title": "gdal_sieve(1)", "description": "gdal_sieve – gdal_sieve.py removes small raster polygons"}
-{"id": 295085, "section": "1", "name": "gdal_translate", "url": "/docs/linux/man/1-gdal_translate/", "title": "gdal_translate(1)", "description": "gdal_translate – gdal_translate converts raster data between different formats"}
+{"id": 295073, "section": "1", "name": "gdal2tiles", "url": "/docs/linux/man/1-gdal2tiles/", "title": "gdal2tiles(1)", "description": "gdal2tiles – Generates directory with TMS tiles, KMLs and simple web viewers."}
+{"id": 295074, "section": "1", "name": "gdal_calc", "url": "/docs/linux/man/1-gdal_calc/", "title": "gdal_calc(1)", "description": "gdal_calc – Command line raster calculator with numpy syntax."}
+{"id": 295075, "section": "1", "name": "gdal_contour", "url": "/docs/linux/man/1-gdal_contour/", "title": "gdal_contour(1)", "description": "gdal_contour – Builds vector contour lines from a raster elevation model."}
+{"id": 295076, "section": "1", "name": "gdal_edit", "url": "/docs/linux/man/1-gdal_edit/", "title": "gdal_edit(1)", "description": "gdal_edit – Edit in place various information of an existing GDAL dataset."}
+{"id": 295077, "section": "1", "name": "gdal_fillnodata", "url": "/docs/linux/man/1-gdal_fillnodata/", "title": "gdal_fillnodata(1)", "description": "gdal_fillnodata – Fill raster regions by interpolation from edges."}
+{"id": 295078, "section": "1", "name": "gdal_grid", "url": "/docs/linux/man/1-gdal_grid/", "title": "gdal_grid(1)", "description": "gdal_grid – Creates regular grid from the scattered data."}
+{"id": 295079, "section": "1", "name": "gdal_merge", "url": "/docs/linux/man/1-gdal_merge/", "title": "gdal_merge(1)", "description": "gdal_merge – Mosaics a set of images."}
+{"id": 295080, "section": "1", "name": "gdal_polygonize", "url": "/docs/linux/man/1-gdal_polygonize/", "title": "gdal_polygonize(1)", "description": "gdal_polygonize – Produces a polygon feature layer from a raster."}
+{"id": 295081, "section": "1", "name": "gdal_proximity", "url": "/docs/linux/man/1-gdal_proximity/", "title": "gdal_proximity(1)", "description": "gdal_proximity – Produces a raster proximity map."}
+{"id": 295082, "section": "1", "name": "gdal_rasterize", "url": "/docs/linux/man/1-gdal_rasterize/", "title": "gdal_rasterize(1)", "description": "gdal_rasterize – Burns vector geometries into a raster."}
+{"id": 295083, "section": "1", "name": "gdal_retile", "url": "/docs/linux/man/1-gdal_retile/", "title": "gdal_retile(1)", "description": "gdal_retile – Retiles a set of tiles and/or build tiled pyramid levels."}
+{"id": 295084, "section": "1", "name": "gdal_sieve", "url": "/docs/linux/man/1-gdal_sieve/", "title": "gdal_sieve(1)", "description": "gdal_sieve – Removes small raster polygons."}
+{"id": 295085, "section": "1", "name": "gdal_translate", "url": "/docs/linux/man/1-gdal_translate/", "title": "gdal_translate(1)", "description": "gdal_translate – Converts raster data between different formats."}
 {"id": 295086, "section": "1", "name": "gdal_utilities", "url": "/docs/linux/man/1-gdal_utilities/", "title": "gdal_utilities(1)", "description": "gdal_utilities – GDAL Utilities The following utility programs are distributed with GDAL."}
-{"id": 295087, "section": "1", "name": "gdaladdo", "url": "/docs/linux/man/1-gdaladdo/", "title": "gdaladdo(1)", "description": "gdaladdo – gdaladdo builds or rebuilds overview images"}
-{"id": 295088, "section": "1", "name": "gdalbuildvrt", "url": "/docs/linux/man/1-gdalbuildvrt/", "title": "gdalbuildvrt(1)", "description": "gdalbuildvrt – gdalbuildvrt Builds a VRT from a list of datasets. (compiled by default since GDAL 1.6.1)"}
-{"id": 295089, "section": "1", "name": "gdalcompare", "url": "/docs/linux/man/1-gdalcompare/", "title": "gdalcompare(1)", "description": "gdalcompare – gdalcompare.py compare two images"}
+{"id": 295087, "section": "1", "name": "gdaladdo", "url": "/docs/linux/man/1-gdaladdo/", "title": "gdaladdo(1)", "description": "gdaladdo – Builds or rebuilds overview images."}
+{"id": 295088, "section": "1", "name": "gdalbuildvrt", "url": "/docs/linux/man/1-gdalbuildvrt/", "title": "gdalbuildvrt(1)", "description": "gdalbuildvrt – Builds a VRT from a list of datasets."}
+{"id": 295089, "section": "1", "name": "gdalcompare", "url": "/docs/linux/man/1-gdalcompare/", "title": "gdalcompare(1)", "description": "gdalcompare – Compare two images."}
 {"id": 295090, "section": "1", "name": "gdaldem", "url": "/docs/linux/man/1-gdaldem/", "title": "gdaldem(1)", "description": "gdaldem – gdaldem Tools to analyze and visualize DEMs. (since GDAL 1.7.0)"}
 {"id": 295091, "section": "1", "name": "gdalinfo", "url": "/docs/linux/man/1-gdalinfo/", "title": "gdalinfo(1)", "description": "gdalinfo – gdalinfo lists information about a raster dataset"}
 {"id": 295092, "section": "1", "name": "gdallocationinfo", "url": "/docs/linux/man/1-gdallocationinfo/", "title": "gdallocationinfo(1)", "description": "gdallocationinfo – gdallocationinfo raster query tool"}

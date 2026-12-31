@@ -5,74 +5,63 @@ name: "condor_rm"
 section: "1"
 letter: "c"
 url: "/docs/linux/man/1-condor_rm/"
-description: "condor_rm remove jobs from the HTCondor queue"
+description: "condor_rm – HTCondor Manual"
 ---
 
-<p> <i>condor_rm</i> remove jobs from the HTCondor queue </p>
-<h2>Synopsis</h2>
-<p> <i>condor_rm</i> [ <code>-help -version</code> ] </p>
-<p> <i>condor_rm</i> [ <code>-debug</code> ] [ <code>-forcex</code> ] [ <code>-pool </code> <i>centralmanagerhostname[:portnumber]</i> <code>-name </code> <i>scheddname</i> ][ <code>-addr </code> <i>&lt;a.b.c.d:port&gt;</i> ] <i>cluster&#8230; cluster.process&#8230; user&#8230; </i> <code>-constraint </code> <i>expression</i> &#8230; </p>
-<p> <i>condor_rm</i> [ <code>-debug</code> ] [ <code>-pool </code> <i>centralmanagerhostname[:portnumber]</i> <code>-name </code> <i>scheddname</i> ][ <code>-addr </code> <i>&lt;a.b.c.d:port&gt;</i> ] <code>-all</code> </p>
-<h2>Description</h2>
-<p> <i>condor_rm</i> removes one or more jobs from the HTCondor job queue. If the <code>-name</code> option is specified, the named <i>condor_schedd</i> is targeted for processing. Otherwise, the local <i>condor_schedd</i> is targeted. The jobs to be removed are identified by one or more job identifiers, as described below. For any given job, only the owner of the job or one of the queue super users (defined by the QUEUE_SUPER_USERS macro) can remove the job. </p>
-<p> When removing a grid job, the job may remain in the &#8220;X&#8221; state for a very long time. This is normal, as HTCondor is attempting to communicate with the remote scheduling system, ensuring that the job has been properly cleaned up. If it takes too long, or in rare circumstances is never removed, the job may be forced to leave the job queue by using the <code>-forcex</code> option. This forcibly removes jobs that are in the &#8220;X&#8221; state without attempting to finish any clean up at the remote scheduler. </p>
-<h2>Options</h2>
-<p> <code>-help</code></p>
-<dl>
-<dd> Display usage information</dd>
+<p>condor_rm – HTCondor Manual</p>
+<p>Withdraw job(s) from an Access Point.</p>
+
+ <h2>SYNOPSIS</h2>
+<p>condor_rm [-help | -version]</p><p>condor_rm [-transfer] [OPTIONS] [cluster... | cluster.proc... | user...]</p><p>condor_rm [-debug] [-long] [-totals] [-all] [-transfer] [-constraint expression] [-forcex][-pool hostname[:portnumber] | -name scheddname | -addr "&lt;a.b.c.d:port&gt;"]</p><h2>DESCRIPTION</h2>
+<p>Remove job(s) currently being managed by an Access Point. Any jobs actively running or transferring files will be stopped and cleaned prior to removing the job and writing its ClassAd to the HISTORY &lt;href=&quot;../admin-manual/configuration/global.html#HISTORY&quot;&gt; file. For any given job, only the owner of the job or one of the queue super users (defined by the QUEUE_SUPER_USERS &lt;href=&quot;../admin-manual/configuration/schedd.html#QUEUE_SUPER_USERS&quot;&gt; macro) can remove the job.</p> <h2>OPTIONS</h2> <dl> 
+<dt><b>-help</b></dt> 
+<dd>Display usage information.</dd> 
+<dt><b>-version</b></dt> 
+<dd>Display version information.</dd> 
+<dt><b>-long</b></dt> 
+<dd>Display result ClassAd.</dd> 
+<dt><b>-totals</b></dt> 
+<dd>Display success/failure totals.</dd> 
+<dt><b>-pool</b> <i>hostname[:portnumber]</i></dt> 
+<dd>Specify a pool by giving the central manager's host name and an optional port number.</dd> 
+<dt><b>-name</b> <i>scheddname</i></dt> 
+<dd>Send the command to a machine identified by <i>scheddname</i>.</dd> 
+<dt><b>-addr</b> <i>&quot;&lt;a.b.c.d:port&gt;&quot;</i></dt> 
+<dd>Send the command to a machine located at <i>&quot;&lt;a.b.c.d:port&gt;&quot;</i>.</dd> 
+<dt><b>-debug</b></dt> 
+<dd>Causes debugging information to be sent to <b>stderr</b>, based on the value of the configuration variable TOOL_DEBUG &lt;href=&quot;../admin-manual/configuration/global.html#TOOL_DEBUG&quot;&gt;.</dd> 
+<dt><b>-forcex</b></dt> 
+<dd>Force the immediate local removal of jobs in the <b>X</b> state. This only affects jobs already being removed.</dd> 
+<dt><b>-transfer</b></dt> 
+<dd>If the job is running, ask the job to transfer any output files to the submitter before the job is removed.</dd> 
+<dt><b>-constraint</b> <i>expression</i></dt> 
+<dd>Remove all jobs which match the job ClassAd expression constraint.</dd> 
+<dt><b>-all</b></dt> 
+<dd>Remove all the jobs in the queue.</dd> 
+<dt><b><i>cluster</i></b></dt> 
+<dd>Remove all jobs in the specified cluster.</dd> 
+<dt><b><i>cluster.process</i></b></dt> 
+<dd>Remove the specific job in the cluster.</dd> 
+<dt><b><i>user</i></b></dt> 
+<dd>Remove jobs belonging to specified user.</dd>
 </dl>
-<p> <code>-version</code></p>
-<dl>
-<dd> Display version information</dd>
-</dl>
-<p> <code>-pool </code> <i>centralmanagerhostname[:portnumber]</i></p>
-<dl>
-<dd> Specify a pool by giving the central manager&#8217;s host name and an optional port number</dd>
-</dl>
-<p> <code>-name </code> <i>scheddname</i></p>
-<dl>
-<dd> Send the command to a machine identified by <i>scheddname</i></dd>
-</dl>
-<p> <code>-addr </code> <i>&lt;a.b.c.d:port&gt;</i></p>
-<dl>
-<dd> Send the command to a machine located at <i>&lt;a.b.c.d:port&gt;</i></dd>
-</dl>
-<p> <code>-debug</code></p>
-<dl>
-<dd> Causes debugging information to be sent to stderr , based on the value of the configuration variable TOOL_DEBUG</dd>
-</dl>
-<p> <code>-forcex</code></p>
-<dl>
-<dd> Force the immediate local removal of jobs in the &#8216;X&#8217; state (only affects jobs already being removed)</dd>
-</dl>
-<p> <i>cluster</i></p>
-<dl>
-<dd> Remove all jobs in the specified cluster</dd>
-</dl>
-<p> <i>cluster.process</i></p>
-<dl>
-<dd> Remove the specific job in the cluster</dd>
-</dl>
-<p> <i>user</i></p>
-<dl>
-<dd> Remove jobs belonging to specified user</dd>
-</dl>
-<p> <code>-constraint </code> <i>expression</i></p>
-<dl>
-<dd> Remove all jobs which match the job ClassAd expression constraint</dd>
-</dl>
-<p> <code>-all</code></p>
-<dl>
-<dd> Remove all the jobs in the queue</dd>
-</dl>
-<h2>General Remarks</h2>
-<p> Use the <i>-forcex</i> argument with caution, as it will remove jobs from the local queue immediately, but can orphan parts of the job that are running remotely and have not yet been stopped or removed. </p>
-<h2>Examples</h2>
-<p> For a user to remove all their jobs that are not currently running: </p>
-<p> % condor_rm -constraint &#8216;JobStatus =!= 2&#8217; </p>
-<h2>Exit Status</h2>
-<p> <i>condor_rm</i> will exit with a status value of 0 (zero) upon success, and it will exit with the value 1 (one) upon failure. </p>
-<h2>Author</h2>
-<p> Center for High Throughput Computing, University of Wisconsin-Madison</p>
-<h2>Copyright</h2>
-<p> Copyright (C) 1990-2015 Center for High Throughput Computing, Computer Sciences Department, University of Wisconsin-Madison, Madison, WI. All Rights Reserved. Licensed under the Apache License, Version 2.0. </p>
+<h2>GENERAL REMARKS</h2>
+<p>If the <b>-name</b> option is specified, the named <i>condor_schedd</i> is targeted for processing. Otherwise, the local <i>condor_schedd</i> is targeted.</p>
+<p>Removed jobs that were running in the grid universe may remain in the <b>X</b> state for a long time. This is normal, as HTCondor is attempting to communicate with the remote scheduling system to ensure the job has been properly cleaned up. The job can be forcibly removed with the <b>-forcex</b> if the job is stuck in the <b>X</b> state.</p>
+<p><b>Warning:</b></p> <p>The <b>-forcex</b> option will cause immediate removal of the job which an orphan parts of the job that running remotely and have not been stopped or cleaned up.</p><h2>EXIT STATUS</h2>
+<p>0 - Success</p>
+<p>1 - Failure has occurred</p> <h2>EXAMPLES</h2>
+<p>Remove a specific job:</p> 
+<pre>$ condor_rm 123.45
+</pre>
+<p>Remove all jobs currently not running:</p> 
+<pre>$ condor_rm -constraint 'JobStatus =!= 2'
+</pre>
+<p>Remove all of user Bob's jobs:</p> 
+<pre># condor_rm bob
+</pre>
+<h2>SEE ALSO</h2>
+<p>condor_suspend, condor_continue, condor_hold, condor_release, condor_vacate_job, condor_vacate</p> <h2>AVAILABILITY</h2>
+<p>Linux, MacOS, Windows</p> <h2>Author</h2>
+<p>HTCondor Team</p> <h2>Copyright</h2>
+<p>1990-2026, Center for High Throughput Computing, Computer Sciences Department, University of Wisconsin-Madison, Madison, WI, US. Licensed under the Apache License, Version 2.0.</p>

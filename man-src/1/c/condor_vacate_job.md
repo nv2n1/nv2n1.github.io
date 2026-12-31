@@ -5,78 +5,65 @@ name: "condor_vacate_job"
 section: "1"
 letter: "c"
 url: "/docs/linux/man/1-condor_vacate_job/"
-description: "condor_vacate_job vacate jobs in the HTCondor queue from the hosts where they are running"
+description: "condor_vacate_job – HTCondor Manual"
 ---
 
-<p> <i>condor_vacate_job</i> vacate jobs in the HTCondor queue from the hosts where they are running </p>
-<h2>Synopsis</h2>
-<p> <i>condor_vacate_job</i> [ <code>-help -version</code> ] </p>
-<p> <i>condor_vacate_job</i> [ <code>-pool </code> <i>centralmanagerhostname[:portnumber]</i> <code>-name </code> <i>scheddname</i> ][ <code>-addr </code> <i>&lt;a.b.c.d:port&gt;</i> ] [ <code>-fast</code> ] <i>cluster&#8230; cluster.process&#8230; user&#8230; </i> <code>-constraint </code> <i>expression</i> &#8230; </p>
-<p> <i>condor_vacate_job</i> [ <code>-pool </code> <i>centralmanagerhostname[:portnumber]</i> <code>-name </code> <i>scheddname</i> ][ <code>-addr </code> <i>&lt;a.b.c.d:port&gt;</i> ] [ <code>-fast</code> ] <code>-all</code> </p>
-<h2>Description</h2>
-<p> <i>condor_vacate_job</i> finds one or more jobs from the HTCondor job queue and vacates them from the host(s) where they are currently running. The jobs remain in the job queue and return to the idle state. </p>
-<p> A job running under the standard universe will first produce a checkpoint and then the job will be killed. HTCondor will then restart the job somewhere else, using the checkpoint to continue from where it left off. A job running under any other universe will be sent a soft kill signal (SIGTERM by default, or whatever is defined as the SoftKillSig in the job ClassAd), and HTCondor will restart the job from the beginning somewhere else. </p>
-<p> If the <code>-fast</code> option is used, the job(s) will be immediately killed, meaning that standard universe jobs will not be allowed to checkpoint, and the job will have to revert to the last checkpoint or start over from the beginning. </p>
-<p> If the <code>-name</code> option is specified, the named <i>condor_schedd</i> is targeted for processing. If the <code>-addr</code> option is used, the <i>condor_schedd</i> at the given address is targeted for processing. Otherwise, the local <i>condor_schedd</i> is targeted. The jobs to be vacated are identified by one or more job identifiers, as described below. For any given job, only the owner of the job or one of the queue super users (defined by the QUEUE_SUPER_USERS macro) can vacate the job. </p>
-<p> Using <i>condor_vacate_job</i> on jobs which are not currently running has no effect. </p>
-<h2>Options</h2>
-<p> <code>-help</code></p>
-<dl>
-<dd> Display usage information</dd>
+<p>condor_vacate_job – HTCondor Manual</p>
+<p>Stop running job(s) and relinquish resources back to the host machine(s) executing the job(s).</p>
+
+ <h2>SYNOPSIS</h2>
+<p>condor_vacate_job [-help | -version]</p><p>condor_vacate_job [OPTIONS] [cluster... | cluster.proc... | user...]</p><p>condor_vacate_job [-debug] [-long] [-totals] [-all] [-constraint expression] [-pool hostname[:portnumber] | -name scheddname | -addr "&lt;a.b.c.d:port&gt;"] [-fast]</p><h2>DESCRIPTION</h2>
+<p>Vacate job(s) from the host machine(s) where they are currently running; relinquishing resources back to the host machine(s) and returning the job(s) back to idle to restart resource matchmaking and execution elsewhere. Vacating the job causes the condor accountant to stop charging the user in terms of priority. For any given job, only the owner of the job or one of the queue super users (defined by the QUEUE_SUPER_USERS &lt;href=&quot;../admin-manual/configuration/schedd.html#QUEUE_SUPER_USERS&quot;&gt; macro) can vacate the job.</p> <h2>OPTIONS</h2> <dl> 
+<dt><b>-help</b></dt> 
+<dd>Display usage information.</dd> 
+<dt><b>-version</b></dt> 
+<dd>Display version information.</dd> 
+<dt><b>-long</b></dt> 
+<dd>Display result ClassAd.</dd> 
+<dt><b>-totals</b></dt> 
+<dd>Display success/failure totals.</dd> 
+<dt><b>-fast</b></dt> 
+<dd>Perform a fast vacate and hard kill the jobs.</dd> 
+<dt><b>-pool</b> <i>hostname[:portnumber]</i></dt> 
+<dd>Specify a pool by giving the central manager's host name and an optional port number.</dd> 
+<dt><b>-name</b> <i>scheddname</i></dt> 
+<dd>Send the command to a machine identified by <i>scheddname</i>.</dd> 
+<dt><b>-addr</b> <i>&quot;&lt;a.b.c.d:port&gt;&quot;</i></dt> 
+<dd>Send the command to a machine located at <i>&quot;&lt;a.b.c.d:port&gt;&quot;</i>.</dd> 
+<dt><b>-constraint</b> <i>expression</i></dt> 
+<dd>Vacate all jobs which match the job ClassAd expression constraint.</dd> 
+<dt><b>-all</b></dt> 
+<dd>Vacate all the jobs in the queue.</dd> 
+<dt><b><i>cluster</i></b></dt> 
+<dd>Vacate all jobs in the specified cluster.</dd> 
+<dt><b><i>cluster.process</i></b></dt> 
+<dd>Vacate the specific job in the cluster.</dd> 
+<dt><b><i>user</i></b></dt> 
+<dd>Vacate jobs belonging to specified user.</dd>
 </dl>
-<p> <code>-version</code></p>
-<dl>
-<dd> Display version information</dd>
-</dl>
-<p> <code>-pool </code> <i>centralmanagerhostname[:portnumber]</i></p>
-<dl>
-<dd> Specify a pool by giving the central manager&#8217;s host name and an optional port number</dd>
-</dl>
-<p> <code>-name </code> <i>scheddname</i></p>
-<dl>
-<dd> Send the command to a machine identified by <i>scheddname</i></dd>
-</dl>
-<p> <code>-addr </code> <i>&lt;a.b.c.d:port&gt;</i></p>
-<dl>
-<dd> Send the command to a machine located at <i>&lt;a.b.c.d:port&gt;</i></dd>
-</dl>
-<p> <i>cluster</i></p>
-<dl>
-<dd> Vacate all jobs in the specified cluster</dd>
-</dl>
-<p> <i>cluster.process</i></p>
-<dl>
-<dd> Vacate the specific job in the cluster</dd>
-</dl>
-<p> <i>user</i></p>
-<dl>
-<dd> Vacate jobs belonging to specified user</dd>
-</dl>
-<p> <code>-constraint </code> <i>expression</i></p>
-<dl>
-<dd> Vacate all jobs which match the job ClassAd expression constraint</dd>
-</dl>
-<p> <i>-all</i></p>
-<dl>
-<dd> Vacate all the jobs in the queue</dd>
-</dl>
-<p> <i>-fast</i></p>
-<dl>
-<dd> Perform a fast vacate and hard kill the jobs</dd>
-</dl>
-<h2>General Remarks</h2>
-<p> Do not confuse <i>condor_vacate_job</i> with <i>condor_vacate</i> . <i>condor_vacate</i> is given a list of hosts to vacate, regardless of what jobs happen to be running on them. Only machine owners and administrators have permission to use <i>condor_vacate</i> to evict jobs from a given host. <i>condor_vacate_job</i> is given a list of job to vacate, regardless of which hosts they happen to be running on. Only the owner of the jobs or queue super users have permission to use <i>condor_vacate_job</i> . </p>
-<h2>Examples</h2>
-<p> To vacate job 23.0: </p>
-<p> % condor_vacate_job 23.0 </p>
-<p> To vacate all jobs of a user named Mary: </p>
-<p> % condor_vacate_job mary </p>
-<p> To vacate all standard universe jobs owned by Mary: </p>
-<p> % condor_vacate_job -constraint &#8216;JobUniverse == 1 &amp;&amp; Owner == &quot;mary&quot;&#8217; </p>
-<p> Note that the entire constraint, including the quotation marks, must be enclosed in single quote marks for most shells. </p>
-<h2>Exit Status</h2>
-<p> <i>condor_vacate_job</i> will exit with a status value of 0 (zero) upon success, and it will exit with the value 1 (one) upon failure. </p>
-<h2>Author</h2>
-<p> Center for High Throughput Computing, University of Wisconsin-Madison</p>
-<h2>Copyright</h2>
-<p> Copyright (C) 1990-2015 Center for High Throughput Computing, Computer Sciences Department, University of Wisconsin-Madison, Madison, WI. All Rights Reserved. Licensed under the Apache License, Version 2.0. </p>
+<h2>GENERAL REMARKS</h2>
+<p>If the <b>-name</b> option is specified, the named <i>condor_schedd</i> is targeted for processing. Otherwise, the local <i>condor_schedd</i> is targeted.</p>
+<p>Vacated jobs will be sent a soft kill signal (<b>SIGTERM</b> by default or the value of KillSig &lt;href=&quot;../classad-attributes/job-classad-attributes.html#KillSig&quot;&gt; in the job's ClassAd) unless <b>-fast</b> is used.</p>
+<p>Using <i>condor_vacate_job</i> on jobs which are not currently running has no effect.</p>
+<p>Jobs running in the <b>local</b> or <b>scheduler</b> universe can be vacated. Given these types of jobs run directly on the Access Point, they will always restart on the same resources and may begin executing again immediately if there is a low load or number of jobs submitted to the Access Point.</p>
+<p>DAGMan can also be vacated and will enter recovery mode upon restarting. However, all jobs submitted and managed by DAGMan will continue running uninterrupted.</p>
+<p><b>Warning:</b></p> <p>Do not confuse this tool with condor_vacate. condor_vacate is intended for use by the owners/administrators of an Execution Point to evict jobs from their host machine.</p><h2>EXIT STATUS</h2>
+<p>0 - Success</p>
+<p>1 - Failure has occurred</p> <h2>EXAMPLES</h2>
+<p>To vacate a specific job:</p> 
+<pre>$ condor_vacate_job 23.0
+</pre>
+<p>To vacate a job fast:</p> 
+<pre>$ condor_vacate_job -fast 23.0
+</pre>
+<p>To vacate all jobs owned by user Mary:</p> 
+<pre># condor_vacate_job mary
+</pre>
+<p>To vacate all vanilla universe jobs owned by Mary:</p> 
+<pre># condor_vacate_job -constraint 'JobUniverse == 5 &amp;&amp; Owner == &quot;mary&quot;'
+</pre>
+<h2>SEE ALSO</h2>
+<p>condor_vacate, condor_rm, condor_continue, condor_suspend, condor_hold, condor_release</p> <h2>AVAILABILITY</h2>
+<p>Linux, MacOS, Windows</p> <h2>Author</h2>
+<p>HTCondor Team</p> <h2>Copyright</h2>
+<p>1990-2026, Center for High Throughput Computing, Computer Sciences Department, University of Wisconsin-Madison, Madison, WI, US. Licensed under the Apache License, Version 2.0.</p>

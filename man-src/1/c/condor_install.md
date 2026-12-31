@@ -5,126 +5,82 @@ name: "condor_install"
 section: "1"
 letter: "c"
 url: "/docs/linux/man/1-condor_install/"
-description: "condor_install Configure or install HTCondor"
+description: "condor_install – HTCondor Manual"
 ---
 
-<p> <i>condor_install</i> Configure or install HTCondor </p>
-<h2>Synopsis</h2>
-<p> <i>condor_configure</i> or <i>condor_install</i> [ &#8212; <code>help</code> ] [ &#8212; <code>usage</code> ] </p>
-<p> <i>condor_configure</i> or <i>condor_install</i> [ &#8212; <code>install[=&lt;path/to/release&gt;] </code> ] [ &#8212; <code>install-dir=&lt;path&gt;</code> ] [ &#8212; <code>prefix=&lt;path&gt;</code> ] [ &#8212; <code>local-dir=&lt;path&gt;</code> ] [ &#8212; <code>make-personal-condor</code> ] [ &#8212; <code>bosco</code> ] [ &#8212; <code>type = &lt;submit, execute, manager &gt;</code> ] [ &#8212; <code>central-manager = &lt;hostname&gt;</code> ] [ &#8212; <code>owner = &lt;ownername &gt;</code> ] [ &#8212; <code>maybe-daemon-owner</code> ] [ &#8212; <code>install-log = &lt;file &gt;</code> ] [ &#8212; <code>overwrite</code> ] [ &#8212; <code>ignore-missing-libs</code> ] [ &#8212; <code>force</code> ] [ &#8212; <code>no-env-scripts</code> ] [ &#8212; <code>env-scripts-dir = &lt;directory &gt;</code> ] [ &#8212; <code>backup</code> ] [ &#8212; <code>credd</code> ] [ &#8212; <code>verbose</code> ] </p>
-<h2>Description</h2>
-<p> <i>condor_configure</i> and <i>condor_install</i> refer to a single script that installs and/or configures HTCondor on Unix machines. As the names imply, <i>condor_install</i> is intended to perform a HTCondor installation, and <i>condor_configure</i> is intended to configure (or reconfigure) an existing installation. Both will run with Perl 5.6.0 or more recent versions. </p>
-<p> <i>condor_configure</i> (and <i>condor_install</i> ) are designed to be run more than one time where required. It can install HTCondor when invoked with a correct configuration via </p>
-<p> condor_install </p>
-<p> or </p>
-<p> condor_configure --install </p>
-<p> or, it can change the configuration files when invoked via </p>
-<p> condor_configure </p>
-<p> Note that changes in the configuration files do not result in changes while HTCondor is running. To effect changes while HTCondor is running, it is necessary to further use the <i>condor_reconfig</i> or <i>condor_restart</i> command. <i>condor_reconfig</i> is required where the currently executing daemons need to be informed of configuration changes. <i>condor_restart</i> is required where the options &#8212; <code>make-personal-condor</code> or &#8212; <code>type</code> are used, since these affect which daemons are running. </p>
-<p> Running <i>condor_configure</i> or <i>condor_install</i> with no options results in a usage screen being printed. The &#8212; <code>help</code> option can be used to display a full help screen. </p>
-<p> Within the options given below, the phrase <i>release directories</i> is the list of directories that are released with HTCondor. This list includes: bin , etc , examples , include , lib , libexec , man , sbin , sql and src . </p>
-<h2>Options</h2>
-<p> <code>--help</code></p>
-<dl>
-<dd> Print help screen and exit</dd>
+<p>condor_install – HTCondor Manual</p>
+<p>Configure or install HTCondor</p>
+
+ <h2>SYNOPSIS</h2>
+<p>condor_configure or condor_install [--help] [--usage]</p><p>condor_configure or condor_install [--install[=&lt;path/to/release&gt;]] [--install-dir=&lt;path&gt;] [--prefix=&lt;path&gt;] [--local-dir=&lt;path&gt;] [--make-personal-condor] [--bosco] [--type = &lt; submit, execute, manager &gt;] [--central-manager = &lt; hostname&gt;] [--owner = &lt; ownername &gt;] [--maybe-daemon-owner] [--install-log = &lt; file &gt;] [--overwrite] [--ignore-missing-libs] [--force] [--no-env-scripts] [--env-scripts-dir = &lt; directory &gt;] [--backup] [--credd] [--verbose]</p><h2>DESCRIPTION</h2>
+<p><i>condor_configure</i> and <i>condor_install</i> refer to a single script that installs and/or configures HTCondor on Unix machines. As the names imply, <i>condor_install</i> is intended to perform a HTCondor installation, and <i>condor_configure</i> is intended to configure (or reconfigure) an existing installation. Both will run with Perl 5.6.0 or more recent versions.</p>
+<p><i>condor_configure</i> (and <i>condor_install</i>) are designed to be run more than one time where required. It can install HTCondor when invoked with a correct configuration via</p> 
+<pre>$ condor_install
+</pre>
+<p>or</p> 
+<pre>$ condor_configure --install
+</pre>
+<p>or, it can change the configuration files when invoked via</p> 
+<pre>$ condor_configure
+</pre>
+<p>Note that changes in the configuration files do not result in changes while HTCondor is running. To effect changes while HTCondor is running, it is necessary to further use the <i>condor_reconfig</i> or <i>condor_restart</i> command. <i>condor_reconfig</i> is required where the currently executing daemons need to be informed of configuration changes. <i>condor_restart</i> is required where the options --<b>make-personal-condor</b> or --<b>type</b> are used, since these affect which daemons are running.</p>
+<p>Running <i>condor_configure</i> or <i>condor_install</i> with no options results in a usage screen being printed. The --<b>help</b> option can be used to display a full help screen.</p>
+<p>Within the options given below, the phrase release directories is the list of directories that are released with HTCondor. This list includes: <b>bin</b>, <b>etc</b>, <b>examples</b>, <b>include</b>, <b>lib</b>, <b>libexec</b>, <b>man</b>, <b>sbin</b>, <b>sql</b> and <b>src</b>.</p> <h2>OPTIONS</h2> <dl> 
+<dt><b>-help</b></dt> 
+<dd>Print help screen and exit</dd> 
+<dt><b>-usage</b></dt> 
+<dd>Print short usage and exit</dd> 
+<dt><b>-install</b></dt> 
+<dd>Perform installation, assuming that the current working directory contains the release directories. Without further options, the configuration is that of a Personal HTCondor, a complete one-machine pool. If used as an upgrade within an existing installation directory, existing configuration files and local directory are preserved. This is the default behavior of <i>condor_install</i>.</dd> 
+<dt><b>-install-dir=&lt;path&gt;</b></dt> 
+<dd>Specifies the path where HTCondor should be installed or the path where it already is installed. The default is the current working directory.</dd> 
+<dt><b>-prefix=&lt;path&gt;</b></dt> 
+<dd>This is an alias for <b>-install-dir</b>.</dd> 
+<dt><b>-local-dir=&lt;path&gt;</b></dt> 
+<dd>Specifies the location of the local directory, which is the directory that generally contains the local (machine-specific) configuration file as well as the directories where HTCondor daemons write their run-time information (<b>spool</b>, <b>log</b>, <b>execute</b>). This location is indicated by the LOCAL_DIR &lt;href=&quot;../admin-manual/configuration/global.html#LOCAL_DIR&quot;&gt; variable in the configuration file. When installing (that is, if <b>-install</b> is specified), <i>condor_configure</i> will properly create the local directory in the location specified. If none is specified, the default value is given by the evaluation of <b>$(RELEASE_DIR)/local.$(HOSTNAME)</b>. <p>During subsequent invocations of <i>condor_configure</i> (that is, without the -install option), if the -local-dir option is specified, the new directory will be created and the <b>log</b>, <b>spool</b> and <b>execute</b> directories will be moved there from their current location.</p> </dd> 
+<dt><b>-make-personal-condor</b></dt> 
+<dd>Installs and configures for Personal HTCondor, a fully-functional, one-machine pool.</dd> 
+<dt><b>-bosco</b></dt> 
+<dd>Installs and configures Bosco, a personal HTCondor that submits jobs to remote batch systems.</dd> 
+<dt><b>-type= &lt; submit, execute, manager &gt;</b></dt> 
+<dd>One or more of the types may be listed. This determines the roles that a machine may play in a pool. In general, any machine can be a submit and/or execute machine, and there is one central manager per pool. In the case of a Personal HTCondor, the machine fulfills all three of these roles.</dd> 
+<dt><b>-central-manager=&lt;hostname&gt;</b></dt> 
+<dd>Instructs the current HTCondor installation to use the specified machine as the central manager. This modifies the configuration variable COLLECTOR_HOST &lt;href=&quot;../admin-manual/configuration/global.html#COLLECTOR_HOST&quot;&gt; to point to the given host name. The central manager machine's HTCondor configuration needs to be independently configured to act as a manager using the option <b>-type=manager</b>.</dd> 
+<dt><b>-owner=&lt;ownername&gt;</b></dt> 
+<dd>Set configuration such that HTCondor daemons will be executed as the given owner. This modifies the ownership on the <b>log</b>, <b>spool</b> and <b>execute</b> directories and sets the CONDOR_IDS &lt;href=&quot;../admin-manual/configuration/global.html#CONDOR_IDS&quot;&gt; value in the configuration file, to ensure that HTCondor daemons start up as the specified effective user. This is only applicable when <i>condor_configure</i> is run by root. If not run as root, the owner is the user running the <i>condor_configure</i> command.</dd> 
+<dt><b>-maybe-daemon-owner</b></dt> 
+<dd>If <b>-owner</b> is not specified and no appropriate user can be found to run Condor, then this option will allow the daemon user to be selected. This option is rarely needed by users but can be useful for scripts that invoke condor_configure to install Condor.</dd> 
+<dt><b>-install-log=&lt;file&gt;</b></dt> 
+<dd>Save information about the installation in the specified file. This is normally only needed when condor_configure is called by a higher-level script, not when invoked by a person.</dd> 
+<dt><b>-overwrite</b></dt> 
+<dd>Always overwrite the contents of the <b>sbin</b> directory in the installation directory. By default, <i>condor_install</i> will not install if it finds an existing <b>sbin</b> directory with HTCondor programs in it. In this case, <i>condor_install</i> will exit with an error message. Specify <b>-overwrite</b> or <b>-backup</b> to tell <i>condor_install</i> what to do. <p>This prevents <i>condor_install</i> from moving an <b>sbin</b> directory out of the way that it should not move. This is particularly useful when trying to install HTCondor in a location used by other things (<b>/usr</b>, <b>/usr/local</b>, etc.) For example: <i>condor_install</i> <b>-prefix=/usr</b> will not move <b>/usr/sbin</b> out of the way unless you specify the <b>-backup</b> option.</p> <p>The <b>-backup</b> behavior is used to prevent <i>condor_install</i> from overwriting running daemons - Unix semantics will keep the existing binaries running, even if they have been moved to a new directory.</p> </dd> 
+<dt><b>-backup</b></dt> 
+<dd>Always backup the <b>sbin</b> directory in the installation directory. By default, <i>condor_install</i> will not install if it finds an existing <b>sbin</b> directory with HTCondor programs in it. In this case, <i>condor_install</i> with exit with an error message. You must specify <b>-overwrite</b> or <b>-backup</b> to tell <i>condor_install</i> what to do. <p>This prevents <i>condor_install</i> from moving an <b>sbin</b> directory out of the way that it should not move. This is particularly useful if you're trying to install HTCondor in a location used by other things (<b>/usr</b>, <b>/usr/local</b>, etc.) For example: <i>condor_install</i> <b>-prefix=/usr</b> will not move <b>/usr/sbin</b> out of the way unless you specify the <b>-backup</b> option.</p> <p>The <b>-backup</b> behavior is used to prevent <i>condor_install</i> from overwriting running daemons - Unix semantics will keep the existing binaries running, even if they have been moved to a new directory.</p> </dd> 
+<dt><b>-ignore-missing-libs</b></dt> 
+<dd>Ignore missing shared libraries that are detected by <i>condor_install</i>. By default, <i>condor_install</i> will detect missing shared libraries such as <b>libstdc++.so.5</b> on Linux; it will print messages and exit if missing libraries are detected. The <b>-ignore-missing-libs</b> will cause <i>condor_install</i> to not exit, and to proceed with the installation if missing libraries are detected.</dd> 
+<dt><b>-force</b></dt> 
+<dd>This is equivalent to enabling both the <b>-overwrite</b> and <b>-ignore-missing-libs</b> command line options.</dd> 
+<dt><b>-no-env-scripts</b></dt> 
+<dd>By default, <i>condor_configure</i> writes simple sh and csh shell scripts which can be sourced by their respective shells to set the user's <b>PATH</b> and <b>CONDOR_CONFIG</b> environment variables. This option prevents <i>condor_configure</i> from generating these scripts.</dd> 
+<dt><b>-env-scripts-dir=&lt;directory&gt;</b></dt> 
+<dd>By default, the simple <i>sh</i> and <i>csh</i> shell scripts (see <b>-no-env-scripts</b> for details) are created in the root directory of the HTCondor installation. This option causes <i>condor_configure</i> to generate these scripts in the specified directory.</dd> 
+<dt><b>-credd</b></dt> 
+<dd>Configure the <i>condor_credd</i> daemon (credential manager daemon).</dd> 
+<dt><b>-verbose</b></dt> 
+<dd>Print information about changes to configuration variables as they occur.</dd>
 </dl>
-<p> <code>--usage</code></p>
-<dl>
-<dd> Print short usage and exit</dd>
-</dl>
-<p> <code>--install</code></p>
-<dl>
-<dd> Perform installation, assuming that the current working directory contains the release directories. Without further options, the configuration is that of a Personal HTCondor, a complete one-machine pool. If used as an upgrade within an existing installation directory, existing configuration files and local directory are preserved. This is the default behavior of <i>condor_install</i> .</dd>
-</dl>
-<p> <code>--install-dir=&lt;path&gt;</code></p>
-<dl>
-<dd> Specifies the path where HTCondor should be installed or the path where it already is installed. The default is the current working directory.</dd>
-</dl>
-<p> <code>--prefix=&lt;path&gt;</code></p>
-<dl>
-<dd> This is an alias for <code>-install-dir</code> .</dd>
-</dl>
-<p> <code>--local-dir=&lt;path&gt;</code></p>
-<dl>
-<dd> Specifies the location of the local directory, which is the directory that generally contains the local (machine-specific) configuration file as well as the directories where HTCondor daemons write their run-time information ( spool , log , execute ). This location is indicated by the LOCAL_DIR variable in the configuration file. When installing (that is, if <code>-install</code> is specified), <i>condor_configure</i> will properly create the local directory in the location specified. If none is specified, the default value is given by the evaluation of $(RELEASE_DIR)/local.$(HOSTNAME) .</dd>
-<dd> During subsequent invocations of <i>condor_configure</i> (that is, without the --install option), if the --local-dir option is specified, the new directory will be created and the log , spool and execute directories will be moved there from their current location.</dd>
-</dl>
-<p> <code>--make-personal-condor</code></p>
-<dl>
-<dd> Installs and configures for Personal HTCondor, a fully-functional, one-machine pool.</dd>
-</dl>
-<p> <code>--bosco</code></p>
-<dl>
-<dd> Installs and configures Bosco, a personal HTCondor that submits jobs to remote batch systems.</dd>
-</dl>
-<p> <code>--type= &lt;submit, execute, manager &gt;</code></p>
-<dl>
-<dd> One or more of the types may be listed. This determines the roles that a machine may play in a pool. In general, any machine can be a submit and/or execute machine, and there is one central manager per pool. In the case of a Personal HTCondor, the machine fulfills all three of these roles.</dd>
-</dl>
-<p> <code>--central-manager=&lt;hostname&gt;</code></p>
-<dl>
-<dd> Instructs the current HTCondor installation to use the specified machine as the central manager. This modifies the configuration variable COLLECTOR_HOST to point to the given host name. The central manager machine&#8217;s HTCondor configuration needs to be independently configured to act as a manager using the option <code>-type=manager</code> .</dd>
-</dl>
-<p> <code>--owner=&lt;ownername&gt;</code></p>
-<dl>
-<dd> Set configuration such that HTCondor daemons will be executed as the given owner. This modifies the ownership on the log , spool and execute directories and sets the CONDOR_IDS value in the configuration file, to ensure that HTCondor daemons start up as the specified effective user. This is only applicable when <i>condor_configure</i> is run by root. If not run as root, the owner is the user running the <i>condor_configure</i> command.</dd>
-</dl>
-<p> <code>--maybe-daemon-owner</code></p>
-<dl>
-<dd> If <code>-owner</code> is not specified and no appropriate user can be found to run Condor, then this option will allow the daemon user to be selected. This option is rarely needed by users but can be useful for scripts that invoke condor_configure to install Condor.</dd>
-</dl>
-<p> <code>--install-log=&lt;file&gt;</code></p>
-<dl>
-<dd> Save information about the installation in the specified file. This is normally only needed when condor_configure is called by a higher-level script, not when invoked by a person.</dd>
-</dl>
-<p> <code>--overwrite</code></p>
-<dl>
-<dd> Always overwrite the contents of the sbin directory in the installation directory. By default, <i>condor_install</i> will not install if it finds an existing sbin directory with HTCondor programs in it. In this case, <i>condor_install</i> will exit with an error message. Specify <code>-overwrite</code> or <code>-backup</code> to tell <i>condor_install</i> what to do.</dd>
-<dd> This prevents <i>condor_install</i> from moving an sbin directory out of the way that it should not move. This is particularly useful when trying to install HTCondor in a location used by other things ( /usr , /usr/local , etc.) For example: <i>condor_install</i> <code>-prefix=/usr</code> will not move /usr/sbin out of the way unless you specify the <code>-backup</code> option.</dd>
-<dd> The <code>-backup</code> behavior is used to prevent <i>condor_install</i> from overwriting running daemons &#8211; Unix semantics will keep the existing binaries running, even if they have been moved to a new directory.</dd>
-</dl>
-<p> <code>--backup</code></p>
-<dl>
-<dd> Always backup the sbin directory in the installation directory. By default, <i>condor_install</i> will not install if it finds an existing sbin directory with HTCondor programs in it. In this case, <i>condor_install</i> with exit with an error message. You must specify <code>-overwrite</code> or <code>-backup</code> to tell <i>condor_install</i> what to do.</dd>
-<dd> This prevents <i>condor_install</i> from moving an sbin directory out of the way that it should not move. This is particularly useful if you&#8217;re trying to install HTCondor in a location used by other things ( /usr , /usr/local , etc.) For example: <i>condor_install</i> <code>-prefix=/usr</code> will not move /usr/sbin out of the way unless you specify the <code>-backup</code> option.</dd>
-<dd> The <code>-backup</code> behavior is used to prevent <i>condor_install</i> from overwriting running daemons &#8211; Unix semantics will keep the existing binaries running, even if they have been moved to a new directory.</dd>
-</dl>
-<p> <code>--ignore-missing-libs</code></p>
-<dl>
-<dd> Ignore missing shared libraries that are detected by <i>condor_install</i> . By default, <i>condor_install</i> will detect missing shared libraries such as libstdc++.so.5 on Linux; it will print messages and exit if missing libraries are detected. The <code>--ignore-missing-libs</code> will cause <i>condor_install</i> to not exit, and to proceed with the installation if missing libraries are detected.</dd>
-</dl>
-<p> <code>--force</code></p>
-<dl>
-<dd> This is equivalent to enabling both the <code>--overwrite</code> and <code>--ignore-missing-libs</code> command line options.</dd>
-</dl>
-<p> <code>--no-env-scripts</code></p>
-<dl>
-<dd> By default, <i>condor_configure</i> writes simple sh and csh shell scripts which can be sourced by their respective shells to set the user&#8217;s PATH and CONDOR_CONFIG environment variables. This option prevents <i>condor_configure</i> from generating these scripts.</dd>
-</dl>
-<p> <code>--env-scripts-dir=&lt;directory&gt;</code></p>
-<dl>
-<dd> By default, the simple <i>sh</i> and <i>csh</i> shell scripts (see <code>--no-env-scripts</code> for details) are created in the root directory of the HTCondor installation. This option causes <i>condor_configure</i> to generate these scripts in the specified directory.</dd>
-</dl>
-<p> <code>--credd</code></p>
-<dl>
-<dd> Configure the the <i>condor_credd</i> daemon (credential manager daemon).</dd>
-</dl>
-<p> <code>--verbose</code></p>
-<dl>
-<dd> Print information about changes to configuration variables as they occur.</dd>
-</dl>
-<h2>Exit Status</h2>
-<p> <i>condor_configure</i> will exit with a status value of 0 (zero) upon success, and it will exit with a nonzero value upon failure. </p>
-<h2>Examples</h2>
-<p> Install HTCondor on the machine (machine1 [at] cs.wisc.edu) to be the pool&#8217;s central manager. On machine1, within the directory that contains the unzipped HTCondor distribution directories: </p>
-<p> % condor_install --type=submit,execute,manager </p>
-<p> This will allow the machine to submit and execute HTCondor jobs, in addition to being the central manager of the pool. </p>
-<p> To change the configuration such that machine2 [at] cs.wisc.edu is an execute-only machine (that is, a dedicated computing node) within a pool with central manager on machine1 [at] cs.wisc.edu, issue the command on that machine2 [at] cs.wisc.edu from within the directory where HTCondor is installed: </p>
-<p> % condor_configure --central-manager=machine1 [at] cs.wisc.edu --type=execute </p>
-<p> To change the location of the LOCAL_DIR directory in the configuration file, do (from the directory where HTCondor is installed): </p>
-<p> % condor_configure --local-dir=/path/to/new/local/directory </p>
-<p> This will move the log , spool , execute directories to /path/to/new/local/directory from the current local directory. </p>
-<h2>Author</h2>
-<p> Center for High Throughput Computing, University of Wisconsin-Madison</p>
-<h2>Copyright</h2>
-<p> Copyright (C) 1990-2015 Center for High Throughput Computing, Computer Sciences Department, University of Wisconsin-Madison, Madison, WI. All Rights Reserved. Licensed under the Apache License, Version 2.0. </p>
+<h2>EXIT STATUS</h2>
+<p><i>condor_configure</i> will exit with a status value of 0 (zero) upon success, and it will exit with a nonzero value upon failure.</p> <h2>EXAMPLES</h2>
+<p>Install HTCondor on the machine (&lt;machine1@cs.wisc.edu&gt;) to be the pool's central manager. On machine1, within the directory that contains the unzipped HTCondor distribution directories:</p> 
+<pre>$ condor_install --type=submit,execute,manager
+</pre>
+<p>This will allow the machine to submit and execute HTCondor jobs, in addition to being the central manager of the pool.</p>
+<p>To change the configuration such that &lt;machine2@cs.wisc.edu&gt; is an execute-only machine (that is, a dedicated computing node) within a pool with central manager on &lt;machine1@cs.wisc.edu&gt;, issue the command on that &lt;machine2@cs.wisc.edu&gt; from within the directory where HTCondor is installed:</p> 
+<pre>$ condor_configure --central-manager=machine1@cs.wisc.edu --type=execute
+</pre>
+<p>To change the location of the LOCAL_DIR &lt;href=&quot;../admin-manual/configuration/global.html#LOCAL_DIR&quot;&gt; directory in the configuration file, do (from the directory where HTCondor is installed):</p> 
+<pre>$ condor_configure --local-dir=/path/to/new/local/directory
+</pre>
+<p>This will move the <b>log</b>,<b>spool</b>,<b>execute</b> directories to <b>/path/to/new/local/directory</b> from the current local directory.</p> <h2>Author</h2>
+<p>HTCondor Team</p> <h2>Copyright</h2>
+<p>1990-2026, Center for High Throughput Computing, Computer Sciences Department, University of Wisconsin-Madison, Madison, WI, US. Licensed under the Apache License, Version 2.0.</p>

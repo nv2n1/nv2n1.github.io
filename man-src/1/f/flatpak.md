@@ -8,208 +8,168 @@ url: "/docs/linux/man/1-flatpak/"
 description: "flatpak – Build, install and run applications and runtimes"
 ---
 
-<p> flatpak &#8211; Build, install and run applications and runtimes </p>
-<h2>SYNOPSIS</h2>
-<dl>
-<dt> <code>flatpak</code> [OPTION&#8230;] {COMMAND}</dt></dl>
-<h2>DESCRIPTION</h2>
-<dd>Flatpak is a tool for managing applications and the runtimes they use. In the Flatpak model, applications can be built and distributed independently from the host system they are used on, and they are isolated from the host system (&#8216;sandboxed&#8217;) to some degree, at runtime. </dd>
-<p> Flatpak can operate in system-wide or per-user mode. The system-wide data (runtimes, applications and configuration) is located in $prefix/var/lib/flatpak/, and the per-user data is in $HOME/.local/share/flatpak/. Below these locations, there is a local repository in the repo/ subdirectory and installed runtimes and applications are in the corresponding runtime/ and app/ subdirectories. </p>
-<p> System-wide remotes can be statically preconfigured by dropping flatpakrepo files into /etc/flatpak/remotes.d/. </p>
-<p> In addition to the system-wide installation in $prefix/var/lib/flatpak/, which is always considered the default one unless overridden, more system-wide installations can be defined via configuration files in /etc/flatpak/installations.d/, which must define at least the id of the installation and the absolute path to it. Other optional parameters like DisplayName, Priority or StorageType are also supported. </p>
-<p> Flatpak uses OSTree to distribute and deploy data. The repositories it uses are OSTree repositories and can be manipulated with the <code>ostree</code> utility. Installed runtimes and applications are OSTree checkouts. </p>
-<p> Basic commands for building flatpaks such as build-init, build and build-finish are included in the flatpak utility. For higher-level build support, see the separate <code>flatpak-builder</code>(1) tool.</p>
-<h2>OPTIONS</h2>
-<p> The following global options are understood. Individual commands have their own options. </p>
-<p> <code>-h</code>, <code>--help</code></p>
-<dl>
-<dd> Show help options and exit.</dd></dl>
-<p> <code>-v</code>, <code>--verbose</code></p>
-<dl>
-<dd> Show debug information during command processing. Use -vv for more detail.</dd></dl>
-<p> <code>--ostree-verbose</code></p>
-<dl>
-<dd> Show OSTree debug information during command processing.</dd></dl>
-<p> <code>--version</code></p>
-<dl>
-<dd> Print version information and exit.</dd></dl>
-<p> <code>--default-arch</code></p>
-<dl>
-<dd> Print the default arch and exit.</dd></dl>
-<p> <code>--supported-arches</code></p>
-<dl>
-<dd> Print the supported arches in priority order and exit.</dd></dl>
-<p> <code>--gl-drivers</code></p>
-<dl>
-<dd> Print the list of active gl drivers and exit.</dd></dl>
-<p> <code>--installations</code></p>
-<dl>
-<dd> Print paths of system installations and exit.</dd></dl>
-<h2>COMMANDS</h2>
-<p> Commands for managing installed applications and runtimes: </p>
-<p> <code><a href="/docs/linux/man/1-flatpak-install/">flatpak-install</a></code>(1)</p>
-<dl>
-<dd> Install an application or a runtime from a remote or bundle.</dd></dl>
-<p> <code><a href="/docs/linux/man/1-flatpak-update/">flatpak-update</a></code>(1)</p>
-<dl>
-<dd> Update an installed application or runtime.</dd></dl>
-<p> <code><a href="/docs/linux/man/1-flatpak-uninstall/">flatpak-uninstall</a></code>(1)</p>
-<dl>
-<dd> Uninstall an installed application or runtime.</dd></dl>
-<p> <code><a href="/docs/linux/man/1-flatpak-mask/">flatpak-mask</a></code>(1)</p>
-<dl>
-<dd> Mask out updates and automatic installation</dd></dl>
-<p> <code><a href="/docs/linux/man/1-flatpak-list/">flatpak-list</a></code>(1)</p>
-<dl>
-<dd> List installed applications and/or runtimes.</dd></dl>
-<p> <code><a href="/docs/linux/man/1-flatpak-info/">flatpak-info</a></code>(1)</p>
-<dl>
-<dd> Show information for an installed application or runtime.</dd></dl>
-<p> <code><a href="/docs/linux/man/1-flatpak-history/">flatpak-history</a></code>(1)</p>
-<dl>
-<dd> Show history.</dd></dl>
-<p> <code><a href="/docs/linux/man/1-flatpak-config/">flatpak-config</a></code>(1)</p>
-<dl>
-<dd> Manage flatpak configuration.</dd></dl>
-<p> <code><a href="/docs/linux/man/1-flatpak-repair/">flatpak-repair</a></code>(1)</p>
-<dl>
-<dd> Repair flatpak installation.</dd></dl>
-<p> <code><a href="/docs/linux/man/1-flatpak-create-usb/">flatpak-create-usb</a></code>(1)</p>
-<dl>
-<dd> Copy apps and/or runtimes onto removable media.</dd></dl>
-<p> Commands for finding applications and runtimes: </p>
-<p> <code><a href="/docs/linux/man/1-flatpak-search/">flatpak-search</a></code>(1)</p>
-<dl>
-<dd> Search for applications and runtimes.</dd></dl>
-<p> Commands for running applications: </p>
-<p> <code><a href="/docs/linux/man/1-flatpak-run/">flatpak-run</a></code>(1)</p>
-<dl>
-<dd> Run an application.</dd></dl>
-<p> <code><a href="/docs/linux/man/1-flatpak-kill/">flatpak-kill</a></code>(1)</p>
-<dl>
-<dd> Stop a running application.</dd></dl>
-<p> <code><a href="/docs/linux/man/1-flatpak-override/">flatpak-override</a></code>(1)</p>
-<dl>
-<dd> Override permissions for an application.</dd></dl>
-<p> <code><a href="/docs/linux/man/1-flatpak-make-current/">flatpak-make-current</a></code>(1)</p>
-<dl>
-<dd> Specify the default version to run.</dd></dl>
-<p> <code><a href="/docs/linux/man/1-flatpak-enter/">flatpak-enter</a></code>(1)</p>
-<dl>
-<dd> Enter the namespace of a running application.</dd></dl>
-<p> Commands for managing file access: </p>
-<p> <code><a href="/docs/linux/man/1-flatpak-document-export/">flatpak-document-export</a></code>(1)</p>
-<dl>
-<dd> Grant an application access to a specific file.</dd></dl>
-<p> <code><a href="/docs/linux/man/1-flatpak-document-unexport/">flatpak-document-unexport</a></code>(1)</p>
-<dl>
-<dd> Revoke access to a specific file.</dd></dl>
-<p> <code><a href="/docs/linux/man/1-flatpak-document-info/">flatpak-document-info</a></code>(1)</p>
-<dl>
-<dd> Show information about a specific file.</dd></dl>
-<p> <code><a href="/docs/linux/man/1-flatpak-documents/">flatpak-documents</a></code>(1)</p>
-<dl>
-<dd> List exported files.</dd></dl>
-<p> Commands for managing the dynamic permission store: </p>
-<p> <code><a href="/docs/linux/man/1-flatpak-permission-remove/">flatpak-permission-remove</a></code>(1)</p>
-<dl>
-<dd> Remove item from permission store.</dd></dl>
-<p> <code><a href="/docs/linux/man/1-flatpak-permissions/">flatpak-permissions</a></code>(1)</p>
-<dl>
-<dd> List permissions.</dd></dl>
-<p> <code><a href="/docs/linux/man/1-flatpak-permission-show/">flatpak-permission-show</a></code>(1)</p>
-<dl>
-<dd> Show app permissions.</dd></dl>
-<p> <code><a href="/docs/linux/man/1-flatpak-permission-reset/">flatpak-permission-reset</a></code>(1)</p>
-<dl>
-<dd> Reset app permissions.</dd></dl>
-<p> <code><a href="/docs/linux/man/1-flatpak-permission-set/">flatpak-permission-set</a></code>(1)</p>
-<dl>
-<dd> Set app permissions.</dd></dl>
-<p> Commands for managing remote repositories: </p>
-<p> <code><a href="/docs/linux/man/1-flatpak-remotes/">flatpak-remotes</a></code>(1)</p>
-<dl>
-<dd> List all configured remote repositories.</dd></dl>
-<p> <code><a href="/docs/linux/man/1-flatpak-remote-add/">flatpak-remote-add</a></code>(1)</p>
-<dl>
-<dd> Add a new remote repository.</dd></dl>
-<p> <code><a href="/docs/linux/man/1-flatpak-remote-modify/">flatpak-remote-modify</a></code>(1)</p>
-<dl>
-<dd> Modify properties of a configured remote repository.</dd></dl>
-<p> <code><a href="/docs/linux/man/1-flatpak-remote-delete/">flatpak-remote-delete</a></code>(1)</p>
-<dl>
-<dd> Delete a configured remote repository.</dd></dl>
-<p> <code><a href="/docs/linux/man/1-flatpak-remote-ls/">flatpak-remote-ls</a></code>(1)</p>
-<dl>
-<dd> List contents of a configured remote repository.</dd></dl>
-<p> <code><a href="/docs/linux/man/1-flatpak-remote-info/">flatpak-remote-info</a></code>(1)</p>
-<dl>
-<dd> Show information about a ref in a configured remote repository.</dd></dl>
-<p> Commands for building applications: </p>
-<p> <code><a href="/docs/linux/man/1-flatpak-build-init/">flatpak-build-init</a></code>(1)</p>
-<dl>
-<dd> Initialize a build directory.</dd></dl>
-<p> <code><a href="/docs/linux/man/1-flatpak-build/">flatpak-build</a></code>(1)</p>
-<dl>
-<dd> Run a build command in a build directory.</dd></dl>
-<p> <code><a href="/docs/linux/man/1-flatpak-build-finish/">flatpak-build-finish</a></code>(1)</p>
-<dl>
-<dd> Finalizes a build directory for export.</dd></dl>
-<p> <code><a href="/docs/linux/man/1-flatpak-build-export/">flatpak-build-export</a></code>(1)</p>
-<dl>
-<dd> Export a build directory to a repository.</dd></dl>
-<p> <code><a href="/docs/linux/man/1-flatpak-build-bundle/">flatpak-build-bundle</a></code>(1)</p>
-<dl>
-<dd> Create a bundle file from a ref in a local repository.</dd></dl>
-<p> <code><a href="/docs/linux/man/1-flatpak-build-import-bundle/">flatpak-build-import-bundle</a></code>(1)</p>
-<dl>
-<dd> Import a file bundle into a local repository.</dd></dl>
-<p> <code><a href="/docs/linux/man/1-flatpak-build-sign/">flatpak-build-sign</a></code>(1)</p>
-<dl>
-<dd> Sign an application or runtime after its been exported.</dd></dl>
-<p> <code><a href="/docs/linux/man/1-flatpak-build-update-repo/">flatpak-build-update-repo</a></code>(1)</p>
-<dl>
-<dd> Update the summary file in a repository.</dd></dl>
-<p> <code><a href="/docs/linux/man/1-flatpak-build-commit-from/">flatpak-build-commit-from</a></code>(1)</p>
-<dl>
-<dd> Create a new commit based on an existing ref.</dd></dl>
-<p> <code><a href="/docs/linux/man/1-flatpak-repo/">flatpak-repo</a></code>(1)</p>
-<dl>
-<dd> Print information about a repo.</dd></dl>
-<p> Commands available inside the sandbox: </p>
-<p> <code><a href="/docs/linux/man/1-flatpak-spawn/">flatpak-spawn</a></code>(1)</p>
-<dl>
-<dd> Run a command in another sandbox.</dd></dl>
-<h2>FILE FORMATS</h2>
-<p> File formats that are used by Flatpak commands: </p>
-<p> <code><a href="/docs/linux/man/5-flatpak-flatpakref/">flatpak-flatpakref</a></code>(5)</p>
-<dl>
-<dd> Reference to a remote for an application or runtime</dd></dl>
-<p> <code><a href="/docs/linux/man/5-flatpak-flatpakrepo/">flatpak-flatpakrepo</a></code>(5)</p>
-<dl>
-<dd> Reference to a remote</dd></dl>
-<p> <code><a href="/docs/linux/man/5-flatpak-remote/">flatpak-remote</a></code>(5)</p>
-<dl>
-<dd> Configuration for a remote</dd></dl>
-<p> <code><a href="/docs/linux/man/5-flatpak-installation/">flatpak-installation</a></code>(5)</p>
-<dl>
-<dd> Configuration for an installation location</dd></dl>
-<p> <code><a href="/docs/linux/man/5-flatpak-metadata/">flatpak-metadata</a></code>(5)</p>
-<dl>
-<dd> Information about an application or runtime</dd></dl>
-<h2>ENVIRONMENT</h2>
-<p> Besides standard environment variables such as <code>XDG_DATA_DIRS</code> and <code>XDG_DATA_HOME</code>, flatpak is consulting some of its own. </p>
-<p> <code>FLATPAK_USER_DIR</code></p>
-<dl>
-<dd> The location of the per-user installation. If this is not set, $XDG_DATA_HOME/flatpak is used.</dd></dl>
-<p> <code>FLATPAK_SYSTEM_DIR</code></p>
-<dl>
-<dd> The location of the default system-wide installation. If this is not set, /var/lib/flatpak is used (unless overridden at build time by --localstatedir or --with-system-install-dir).</dd></dl>
-<p> <code>FLATPAK_SYSTEM_CACHE_DIR</code></p>
-<dl>
-<dd> The location where temporary child repositories will be created during pulls into the system-wide installation. If this is not set, a directory in /var/tmp/ is used. This is useful because it is more likely to be on the same filesystem as the system repository (thus increasing the chances for e.g. reflink copying), and we can avoid filling the user&#8217;s home directory with temporary data.</dd></dl>
-<p> <code>FLATPAK_CONFIG_DIR</code></p>
-<dl>
-<dd> The location of flatpak site configuration. If this is not set, /etc/flatpak is used (unless overridden at build time by --sysconfdir).</dd></dl>
-<h2>SEE ALSO</h2>
-<p> <code>ostree</code>(1), <code>ostree.repo</code>(5), <code><a href="/docs/linux/man/5-flatpak-remote/">flatpak-remote</a></code>(5), <code><a href="/docs/linux/man/5-flatpak-installation/">flatpak-installation</a></code>(5), m[blue]<code><a rel="nofollow" href="https://www.flatpak.org">https://www.flatpak.org</a></code>m[] </p>
+<p>flatpak – Build, install and run applications and runtimes</p> <h2>SYNOPSIS</h2>
+<pre><code>flatpak [OPTION...] {COMMAND}</code></pre><h2>DESCRIPTION</h2>
+<p>Flatpak is a tool for managing applications and the runtimes they use. In the Flatpak model, applications can be built and distributed independently from the host system they are used on, and they are isolated from the host system ('sandboxed') to some degree, at runtime.</p>
+<p>Flatpak can operate in system-wide or per-user mode. The system-wide data (runtimes, applications and configuration) is located in $prefix/var/lib/flatpak/, and the per-user data is in $HOME/.local/share/flatpak/. Below these locations, there is a local repository in the repo/ subdirectory and installed runtimes and applications are in the corresponding runtime/ and app/ subdirectories.</p>
+<p>System-wide remotes can be statically preconfigured by dropping <b>flatpakrepo</b>(5) files into /usr/share/flatpak/remotes.d/ and /etc/flatpak/remotes.d/. If a file with the same name exists in both, the file under /etc will take precedence.</p>
+<p>In addition to the system-wide installation in $prefix/var/lib/flatpak/, which is always considered the default one unless overridden, more system-wide installations can be defined via configuration files in /etc/flatpak/installations.d/, which must define at least the id of the installation and the absolute path to it. Other optional parameters like DisplayName, Priority or StorageType are also supported.</p>
+<p>Flatpak uses OSTree to distribute and deploy data. The repositories it uses are OSTree repositories and can be manipulated with the <b>ostree</b> utility. Installed runtimes and applications are OSTree checkouts.</p>
+<p>Basic commands for building flatpaks such as build-init, build and build-finish are included in the flatpak utility. For higher-level build support, see the separate <b>flatpak-builder</b>(1) tool.</p>
+<p>Flatpak supports installing from sideload repos. These are partial copies of a repository (generated by <b>flatpak create-usb</b>) that are used as an installation source when offline (and online as a performance improvement). Such repositories are configured by creating symlinks to the sideload sources in the sideload-repos subdirectory of the installation directory (i.e. typically /var/lib/flatpak/sideload-repos or ~/.local/share/flatpak/sideload-repos). Additionally symlinks can be created in /run/flatpak/sideload-repos which is a better location for non-persistent sources (as it is cleared on reboot). These symlinks can point to either the directory given to <b>flatpak create-usb</b> which by default writes to the subpath .ostree/repo, or directly to an ostree repo.</p> <h2>OPTIONS</h2>
+<p>The following global options are understood. Individual commands have their own options.</p>
+<p><b>-h</b>, <b>--help</b></p>
+<p>Show help options and exit.</p>
+<p><b>-v</b>, <b>--verbose</b></p>
+<p>Show debug information during command processing. Use -vv for more detail.</p>
+<p><b>--ostree-verbose</b></p>
+<p>Show OSTree debug information during command processing.</p>
+<p><b>--version</b></p>
+<p>Print version information and exit.</p>
+<p><b>--default-arch</b></p>
+<p>Print the default arch and exit.</p>
+<p><b>--supported-arches</b></p>
+<p>Print the supported arches in priority order and exit.</p>
+<p><b>--gl-drivers</b></p>
+<p>Print the list of active gl drivers and exit.</p>
+<p><b>--installations</b></p>
+<p>Print paths of system installations and exit.</p>
+<p><b>--print-system-only</b></p>
+<p>When the <b>flatpak --print-updated-env</b> command is run, only print the environment for system flatpak installations, not including the user’s home installation.</p>
+<p><b>--print-updated-env</b></p>
+<p>Print the set of environment variables needed to use flatpaks, amending the current set of environment variables. This is intended to be used in a systemd environment generator, and should not need to be run manually.</p> <h2>COMMANDS</h2>
+<p>Commands for managing installed applications and runtimes:</p>
+<p><b><a href="/docs/linux/man/1-flatpak-install/">flatpak-install</a></b>(1)</p>
+<p>Install an application or a runtime from a remote or bundle.</p>
+<p><b><a href="/docs/linux/man/1-flatpak-update/">flatpak-update</a></b>(1)</p>
+<p>Update an installed application or runtime.</p>
+<p><b><a href="/docs/linux/man/1-flatpak-uninstall/">flatpak-uninstall</a></b>(1)</p>
+<p>Uninstall an installed application or runtime.</p>
+<p><b><a href="/docs/linux/man/1-flatpak-mask/">flatpak-mask</a></b>(1)</p>
+<p>Mask out updates and automatic installation.</p>
+<p><b>flatpak-pin</b>(1)</p>
+<p>Pin runtimes to prevent automatic removal.</p>
+<p><b><a href="/docs/linux/man/1-flatpak-list/">flatpak-list</a></b>(1)</p>
+<p>List installed applications and/or runtimes.</p>
+<p><b><a href="/docs/linux/man/1-flatpak-info/">flatpak-info</a></b>(1)</p>
+<p>Show information for an installed application or runtime.</p>
+<p><b><a href="/docs/linux/man/1-flatpak-history/">flatpak-history</a></b>(1)</p>
+<p>Show history.</p>
+<p><b><a href="/docs/linux/man/1-flatpak-config/">flatpak-config</a></b>(1)</p>
+<p>Manage flatpak configuration.</p>
+<p><b><a href="/docs/linux/man/1-flatpak-repair/">flatpak-repair</a></b>(1)</p>
+<p>Repair flatpak installation.</p>
+<p><b><a href="/docs/linux/man/1-flatpak-create-usb/">flatpak-create-usb</a></b>(1)</p>
+<p>Copy apps and/or runtimes onto removable media.</p>
+<p>Commands for finding applications and runtimes:</p>
+<p><b><a href="/docs/linux/man/1-flatpak-search/">flatpak-search</a></b>(1)</p>
+<p>Search for applications and runtimes.</p>
+<p>Commands for managing running applications:</p>
+<p><b><a href="/docs/linux/man/1-flatpak-run/">flatpak-run</a></b>(1)</p>
+<p>Run an application.</p>
+<p><b><a href="/docs/linux/man/1-flatpak-kill/">flatpak-kill</a></b>(1)</p>
+<p>Stop a running application.</p>
+<p><b><a href="/docs/linux/man/1-flatpak-override/">flatpak-override</a></b>(1)</p>
+<p>Override permissions for an application.</p>
+<p><b><a href="/docs/linux/man/1-flatpak-make-current/">flatpak-make-current</a></b>(1)</p>
+<p>Specify the default version to run.</p>
+<p><b><a href="/docs/linux/man/1-flatpak-enter/">flatpak-enter</a></b>(1)</p>
+<p>Enter the namespace of a running application.</p>
+<p>Commands for managing file access:</p>
+<p><b><a href="/docs/linux/man/1-flatpak-document-export/">flatpak-document-export</a></b>(1)</p>
+<p>Grant an application access to a specific file.</p>
+<p><b><a href="/docs/linux/man/1-flatpak-document-unexport/">flatpak-document-unexport</a></b>(1)</p>
+<p>Revoke access to a specific file.</p>
+<p><b><a href="/docs/linux/man/1-flatpak-document-info/">flatpak-document-info</a></b>(1)</p>
+<p>Show information about a specific file.</p>
+<p><b><a href="/docs/linux/man/1-flatpak-documents/">flatpak-documents</a></b>(1)</p>
+<p>List exported files.</p>
+<p>Commands for managing the dynamic permission store:</p>
+<p><b><a href="/docs/linux/man/1-flatpak-permission-remove/">flatpak-permission-remove</a></b>(1)</p>
+<p>Remove item from permission store.</p>
+<p><b><a href="/docs/linux/man/1-flatpak-permissions/">flatpak-permissions</a></b>(1)</p>
+<p>List permissions.</p>
+<p><b><a href="/docs/linux/man/1-flatpak-permission-show/">flatpak-permission-show</a></b>(1)</p>
+<p>Show app permissions.</p>
+<p><b><a href="/docs/linux/man/1-flatpak-permission-reset/">flatpak-permission-reset</a></b>(1)</p>
+<p>Reset app permissions.</p>
+<p><b><a href="/docs/linux/man/1-flatpak-permission-set/">flatpak-permission-set</a></b>(1)</p>
+<p>Set app permissions.</p>
+<p>Commands for managing remote repositories:</p>
+<p><b><a href="/docs/linux/man/1-flatpak-remotes/">flatpak-remotes</a></b>(1)</p>
+<p>List all configured remote repositories.</p>
+<p><b><a href="/docs/linux/man/1-flatpak-remote-add/">flatpak-remote-add</a></b>(1)</p>
+<p>Add a new remote repository.</p>
+<p><b><a href="/docs/linux/man/1-flatpak-remote-modify/">flatpak-remote-modify</a></b>(1)</p>
+<p>Modify properties of a configured remote repository.</p>
+<p><b><a href="/docs/linux/man/1-flatpak-remote-delete/">flatpak-remote-delete</a></b>(1)</p>
+<p>Delete a configured remote repository.</p>
+<p><b><a href="/docs/linux/man/1-flatpak-remote-ls/">flatpak-remote-ls</a></b>(1)</p>
+<p>List contents of a configured remote repository.</p>
+<p><b><a href="/docs/linux/man/1-flatpak-remote-info/">flatpak-remote-info</a></b>(1)</p>
+<p>Show information about a ref in a configured remote repository.</p>
+<p>Commands for building applications:</p>
+<p><b><a href="/docs/linux/man/1-flatpak-build-init/">flatpak-build-init</a></b>(1)</p>
+<p>Initialize a build directory.</p>
+<p><b><a href="/docs/linux/man/1-flatpak-build/">flatpak-build</a></b>(1)</p>
+<p>Run a build command in a build directory.</p>
+<p><b><a href="/docs/linux/man/1-flatpak-build-finish/">flatpak-build-finish</a></b>(1)</p>
+<p>Finalizes a build directory for export.</p>
+<p><b><a href="/docs/linux/man/1-flatpak-build-export/">flatpak-build-export</a></b>(1)</p>
+<p>Export a build directory to a repository.</p>
+<p><b><a href="/docs/linux/man/1-flatpak-build-bundle/">flatpak-build-bundle</a></b>(1)</p>
+<p>Create a bundle file from a ref in a local repository.</p>
+<p><b><a href="/docs/linux/man/1-flatpak-build-import-bundle/">flatpak-build-import-bundle</a></b>(1)</p>
+<p>Import a file bundle into a local repository.</p>
+<p><b><a href="/docs/linux/man/1-flatpak-build-sign/">flatpak-build-sign</a></b>(1)</p>
+<p>Sign an application or runtime after its been exported.</p>
+<p><b><a href="/docs/linux/man/1-flatpak-build-update-repo/">flatpak-build-update-repo</a></b>(1)</p>
+<p>Update the summary file in a repository.</p>
+<p><b><a href="/docs/linux/man/1-flatpak-build-commit-from/">flatpak-build-commit-from</a></b>(1)</p>
+<p>Create a new commit based on an existing ref.</p>
+<p><b><a href="/docs/linux/man/1-flatpak-repo/">flatpak-repo</a></b>(1)</p>
+<p>Print information about a repo.</p>
+<p>Commands available inside the sandbox:</p>
+<p><b><a href="/docs/linux/man/1-flatpak-spawn/">flatpak-spawn</a></b>(1)</p>
+<p>Run a command in another sandbox.</p> <h2>FILE FORMATS</h2>
+<p>File formats that are used by Flatpak commands:</p>
+<p><b>flatpakref</b>(5)</p>
+<p>Reference to a remote for an application or runtime</p>
+<p><b>flatpakrepo</b>(5)</p>
+<p>Reference to a remote</p>
+<p><b><a href="/docs/linux/man/5-flatpak-remote/">flatpak-remote</a></b>(5)</p>
+<p>Configuration for a remote</p>
+<p><b><a href="/docs/linux/man/5-flatpak-installation/">flatpak-installation</a></b>(5)</p>
+<p>Configuration for an installation location</p>
+<p><b><a href="/docs/linux/man/5-flatpak-metadata/">flatpak-metadata</a></b>(5)</p>
+<p>Information about an application or runtime</p> <h2>ENVIRONMENT</h2>
+<p>Besides standard environment variables such as <b>XDG_DATA_DIRS</b> and <b>XDG_DATA_HOME</b>, flatpak consults some of its own.</p>
+<p><b>FLATPAK_BINARY</b></p>
+<p>Path to the flatpak executable that will be written into exported .desktop files and scripts when an app is installed. The default is /usr/bin/flatpak, unless overridden at build time by <b>--bindir</b>.</p>
+<p><b>FLATPAK_BWRAP</b></p>
+<p>Path to the <b><a href="/docs/linux/man/1-bwrap/">bwrap</a></b>(1) executable that will be used to create the sandbox. Depending on how Flatpak was configured at build-time, the default is either to search the <b>PATH</b>, or use a vendored copy which is normally installed as /usr/libexec/flatpak-bwrap.</p>
+<p><b>FLATPAK_CONFIG_DIR</b></p>
+<p>The location of flatpak site configuration. If this is not set, /etc/flatpak is used (unless overridden at build time by --sysconfdir).</p>
+<p><b>FLATPAK_DATA_DIR</b></p>
+<p>The location of Flatpak's OS-level defaults and integration hooks. If this is not set, /usr/share/flatpak is used, unless overridden at build time by <b>--datadir</b>.</p>
+<p><b>FLATPAK_DBUSPROXY</b></p>
+<p>Path to the <b><a href="/docs/linux/man/1-xdg-dbus-proxy/">xdg-dbus-proxy</a></b>(1) executable that will be used to filter D-Bus traffic between the sandbox and the host system. Depending on how Flatpak was configured at build-time, the default is either to search the <b>PATH</b>, or use a vendored copy which is normally installed as /usr/libexec/flatpak-dbus-proxy.</p>
+<p><b>FLATPAK_DOWNLOAD_TMPDIR</b></p>
+<p>Path to a directory that will be used temporarily when downloading OCI layers, and potentially for other downloads in future. The standard <b>TMPDIR</b> is not used for this, because Flatpak apps are frequently too large to fit on a tmpfs.</p>
+<p><b>FLATPAK_FANCY_OUTPUT</b></p>
+<p>May be set to 0 to avoid fancy formatting when outputting to a terminal. This feature is also disabled automatically when standard output is not a terminal, or when <b>G_MESSAGES_DEBUG</b> is set.</p>
+<p><b>FLATPAK_FORCE_TEXT_AUTH</b></p>
+<p>May be set to 1 to force use of a simple built-in <b><a href="/docs/linux/man/8-polkit/">polkit</a></b>(8) agent when authentication is required to modify the system-wide installation. By default, the desktop environment's polkit agent is used, if one is available, usually resulting in a graphical prompt.</p>
+<p><b>FLATPAK_GL_DRIVERS</b></p>
+<p>A colon-separated list of graphics driver extensions to try to use for OpenGL, Vulkan and similar APIs, most-preferred first. The default is to select a graphics driver automatically. Values in this list match the last dot-separated component of the names of extensions with the active-gl-driver condition. Typical values are default, mesa-git or nvidia-550-120 (replacing the version number by the major and minor version of the nvidia kernel module).</p>
+<p><b>FLATPAK_RUN_DIR</b></p>
+<p>The location of flatpak runtime global files. If this is not set, /run/flatpak is used.</p>
+<p><b>FLATPAK_SYSTEM_CACHE_DIR</b></p>
+<p>The location where temporary child repositories will be created during pulls into the system-wide installation. If this is not set, a directory in /var/tmp/ is used. This is useful because it is more likely to be on the same filesystem as the system repository (thus increasing the chances for e.g. reflink copying), and we can avoid filling the user's home directory with temporary data.</p>
+<p><b>FLATPAK_SYSTEM_DIR</b></p>
+<p>The location of the default system-wide installation. If this is not set, /var/lib/flatpak is used (unless overridden at build time by <b>--localstatedir</b> or <b>-Dsystem_install_dir</b>).</p>
+<p><b>FLATPAK_TTY_PROGRESS</b></p>
+<p>May be set to 0 to disable reporting machine-readable progress to the terminal. This feature can be disabled because it uses the OSC 9;4 sequence, which some terminal emulators interpret as a popup notification.</p>
+<p><b>FLATPAK_USER_DIR</b></p>
+<p>The location of the per-user installation. If this is not set, $XDG_DATA_HOME/flatpak is used.</p> <h2>SEE ALSO</h2>
+<p><b>ostree</b>(1), <b>ostree.repo</b>(5), <b><a href="/docs/linux/man/5-flatpak-remote/">flatpak-remote</a></b>(5), <b><a href="/docs/linux/man/5-flatpak-installation/">flatpak-installation</a></b>(5), <b>https://www.flatpak.org</b></p>

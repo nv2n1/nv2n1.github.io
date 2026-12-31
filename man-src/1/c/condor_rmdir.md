@@ -5,58 +5,36 @@ name: "condor_rmdir"
 section: "1"
 letter: "c"
 url: "/docs/linux/man/1-condor_rmdir/"
-description: "condor_rmdir Windows-only no-fail deletion of directories"
+description: "condor_rmdir – HTCondor Manual"
 ---
 
-<p> <i>condor_rmdir</i> Windows-only no-fail deletion of directories </p>
-<h2>Synopsis</h2>
-<p> <i>condor_rmdir</i> [ <code>/HELP | /?</code> ] </p>
-<p> <i>condor_rmdir</i> <i>@filename</i> </p>
-<p> <i>condor_rmdir</i> [ <code>/VERBOSE</code> ] [ <code>/DIAGNOSTIC</code> ] [ <code>/PATH:&lt;path&gt;</code> ] [ <code>/S</code> ] [ <code>/C</code> ] [ <code>/Q</code> ] [ <code>/NODEL</code> ] <i>directory</i> </p>
-<h2>Description</h2>
-<p> <i>condor_rmdir</i> can delete a specified <i>directory</i> , and will not fail if the directory contains files that have ACLs that deny the SYSTEM process delete access, unlike the built-in Windows <i>rmdir</i> command. </p>
-<p> The directory to be removed together with other command line arguments may be specified within a file named <i>filename</i> , prefixing this argument with an @ character. </p>
-<p> The <i>condor_rmdir.exe</i> executable is is intended to be used by HTCondor with the <code>/S</code> <code>/C</code> options, which cause it to recurse into subdirectories and continue on errors. </p>
-<h2>Options</h2>
-<p> <code>/HELP</code></p>
-<dl>
-<dd> Print usage information.</dd>
+<p>condor_rmdir – HTCondor Manual</p>
+<p>Windows-only no-fail deletion of directories</p>
+ <h2>SYNOPSIS</h2>
+<p>condor_rmdir [/HELP | /? ]</p><p>condor_rmdir @filename</p><p>condor_rmdir [/VERBOSE ] [/DIAGNOSTIC ] [/PATH:&lt;path&gt; ] [/S ] [/C ] [/Q ] [/NODEL ] directory</p><h2>DESCRIPTION</h2>
+<p><i>condor_rmdir</i> can delete a specified <i>directory</i>, and will not fail if the directory contains files that have ACLs that deny the SYSTEM process delete access, unlike the built-in Windows <i>rmdir</i> command.</p>
+<p>The directory to be removed together with other command line arguments may be specified within a file named <i>filename</i>, prefixing this argument with an <b>@</b> character.</p>
+<p>The <i>condor_rmdir.exe</i> executable is intended to be used by HTCondor with the <b>/S</b> <b>/C</b> options, which cause it to recurse into subdirectories and continue on errors.</p> <h2>OPTIONS</h2> <dl> 
+<dt><b>/HELP</b></dt> 
+<dd>Print usage information.</dd> 
+<dt><b>/?</b></dt> 
+<dd>Print usage information.</dd> 
+<dt><b>/VERBOSE</b></dt> 
+<dd>Print detailed output.</dd> 
+<dt><b>/DIAGNOSTIC</b></dt> 
+<dd>Print out the internal flow of control information.</dd> 
+<dt><b>/PATH:&lt;path&gt;</b></dt> 
+<dd>Remove the directory given by <b>&lt;path&gt;</b>.</dd> 
+<dt><b>/S</b></dt> 
+<dd>Include subdirectories in those removed.</dd> 
+<dt><b>/C</b></dt> 
+<dd>Continue even if access is denied.</dd> 
+<dt><b>/Q</b></dt> 
+<dd>Print error output only.</dd> 
+<dt><b>/NODEL</b></dt> 
+<dd>Do not remove directories. ACLs may still be changed.</dd>
 </dl>
-<p> <code>/?</code></p>
-<dl>
-<dd> Print usage information.</dd>
-</dl>
-<p> <code>/VERBOSE</code></p>
-<dl>
-<dd> Print detailed output.</dd>
-</dl>
-<p> <code>/DIAGNOSTIC</code></p>
-<dl>
-<dd> Print out the internal flow of control information.</dd>
-</dl>
-<p> <code>/PATH:&lt;path&gt;</code></p>
-<dl>
-<dd> Remove the directory given by <code>&lt;path&gt;</code> .</dd>
-</dl>
-<p> <code>/S</code></p>
-<dl>
-<dd> Include subdirectories in those removed.</dd>
-</dl>
-<p> <code>/C</code></p>
-<dl>
-<dd> Continue even if access is denied.</dd>
-</dl>
-<p> <code>/Q</code></p>
-<dl>
-<dd> Print error output only.</dd>
-</dl>
-<p> <code>/NODEL</code></p>
-<dl>
-<dd> Do not remove directories. ACLs may still be changed.</dd>
-</dl>
-<h2>Exit Status</h2>
-<p> <i>condor_rmdir</i> will exit with a status value of 0 (zero) upon success, and it will exit with the standard HRESULT error code upon failure. </p>
-<h2>Author</h2>
-<p> Center for High Throughput Computing, University of Wisconsin-Madison</p>
-<h2>Copyright</h2>
-<p> Copyright (C) 1990-2015 Center for High Throughput Computing, Computer Sciences Department, University of Wisconsin-Madison, Madison, WI. All Rights Reserved. Licensed under the Apache License, Version 2.0. </p>
+<h2>EXIT STATUS</h2>
+<p><i>condor_rmdir</i> will exit with a status value of 0 (zero) upon success, and it will exit with the standard HRESULT error code upon failure.</p> <h2>Author</h2>
+<p>HTCondor Team</p> <h2>Copyright</h2>
+<p>1990-2026, Center for High Throughput Computing, Computer Sciences Department, University of Wisconsin-Madison, Madison, WI, US. Licensed under the Apache License, Version 2.0.</p>
