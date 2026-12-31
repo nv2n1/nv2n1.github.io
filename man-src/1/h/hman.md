@@ -8,27 +8,22 @@ url: "/docs/linux/man/1-hman/"
 description: "hman – browse the on-line manual pages"
 ---
 
-<p> hman &#8211; browse the on-line manual pages </p>
-<h2>SYNOPSIS</h2>
-<p> <code>hman</code> [ -P <i>browser</i> ] [ -H <i>host</i> ] [ <i>section</i> ] <i>name</i><br/>
- <code>hman</code> [ -P <i>browser</i> ] [ -H <i>host</i> ] [ <i>section</i> ] [ index ]</p>
-<h2>DESCRIPTION</h2>
-<p> The <code>hman</code> script is an interface to <a href="/docs/linux/man/1-man2html/">man2html</a>(1) that allows you to enter man page requests at the command line and view the output in your favourite browser. The behaviour reminds of that of <code><a href="/docs/linux/man/1-man/">man</a></code>(1) so that many people will be able to alias <code>hman</code> to <code>man</code>. If the browser used is netscape, and an incarnation of netscape is running already, <code>hman</code> will pass the request to the existing browser. </p>
-<h2>OPTIONS</h2>
-<dl>
-<dt><code>-P browser</code></dt>
-<dd> Specify which browser (like lynx, xmosaic, arena, chimera, netscape, amaya, &#8230;) to use. This option overrides the <code>MANHTMLPAGER</code> environment variable. The default is <code>sensible-browser</code>.<br/>
- A special value <i>lynxcgi</i> can be used for the non-httpd version of <code>lynx</code>, but this requires the <code><a href="/docs/linux/man/1-lynx/">lynx</a></code>(1) command to be installed and approprietly configured.</dd>
-<dt><code>-H host</code></dt>
-<dd> Specify from what host to get the man pages. This option overrides the <code>MANHTMLHOST</code> environment variable. The default is <code>localhost</code>. </dd>
-</dl>
-<h2>ENVIRONMENT</h2>
-<dl>
-<dt>MANHTMLPAGER</dt>
-<dd> The default browser to use is selected using this environment variable.</dd>
-<dt>MANHTMLHOST</dt>
-<dd> The default host to use is selected using this environment variable. </dd>
-</dl>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-man/">man</a></code>(1), <code><a href="/docs/linux/man/1-man2html/">man2html</a></code>(1), <code>arena</code>(1), <code><a href="/docs/linux/man/1-lynx/">lynx</a></code>(1), <code><a href="/docs/linux/man/1-sensible-browser/">sensible-browser</a></code>(1), <code>netscape</code>(1), <code>xmosaic</code>(1), <code>glimpse</code>(1) </p>
-<p> <a rel="nofollow" href="http://www.mcom.com/newsref/std/x-remote.html">http://www.mcom.com/newsref/std/x-remote.html</a> </p>
+<p>hman – browse the on-line manual pages</p> <h2>SYNOPSIS</h2>
+<pre><code>hman [ -P browser ] [ -H host ] [ section ] name
+hman [ -P browser ] [ -H host ] [ section ] [ index ]</code></pre><h2>DESCRIPTION</h2>
+<p>The <b>hman</b> script is an interface to <a href="/docs/linux/man/1-man2html/">man2html</a>(1) that allows you to enter man page requests at the command line and view the output in your favourite browser. The behaviour reminds of that of <b><a href="/docs/linux/man/1-man/">man</a></b>(1) so that many people will be able to alias <b>hman</b> to <b>man</b>. If the browser used is netscape, and an incarnation of netscape is running already, <b>hman</b> will pass the request to the existing browser.</p>
+ <h2>OPTIONS</h2>
+<dl> 
+<dt><b>-P browser</b></dt> 
+<dd>Specify which browser (like lynx, xmosaic, arena, chimera, netscape, amaya, ...) to use. This option overrides the <b>MANHTMLPAGER</b> environment variable. The default is <b>sensible-browser</b>. <br/> A special value <i>lynxcgi</i> can be used for the non-httpd version of <b>lynx</b>, but this requires the <b><a href="/docs/linux/man/1-lynx/">lynx</a></b>(1) command to be installed and approprietly configured.</dd> 
+<dt><b>-H host</b></dt> 
+<dd>Specify from what host to get the man pages. This option overrides the <b>MANHTMLHOST</b> environment variable. The default is <b>localhost</b>.  </dd>
+</dl> <h2>ENVIRONMENT</h2>
+<dl> 
+<dt>MANHTMLPAGER</dt> 
+<dd>The default browser to use is selected using this environment variable.</dd> 
+<dt>MANHTMLHOST</dt> 
+<dd>The default host to use is selected using this environment variable.  </dd>
+</dl> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-man/">man</a></b>(1), <b><a href="/docs/linux/man/1-man2html/">man2html</a></b>(1), <b>arena</b>(1), <b><a href="/docs/linux/man/1-lynx/">lynx</a></b>(1), <b><a href="/docs/linux/man/1-sensible-browser/">sensible-browser</a></b>(1), <b>netscape</b>(1), <b>xmosaic</b>(1), <b>glimpse</b>(1)</p>
+<p>http://www.mcom.com/newsref/std/x-remote.html</p>

@@ -8,223 +8,233 @@ url: "/docs/linux/man/1-guestmount/"
 description: "guestmount – Mount a guest filesystem on the host using FUSE and libguestfs"
 ---
 
-<p> guestmount &#8211; Mount a guest filesystem on the host using FUSE and libguestfs </p>
-<h2>SYNOPSIS</h2>
-<pre><code>
-guestmount[--options] - a disk.img - m device[--ro] mountpoint guestmount[--options] - a disk.img - i[--ro] mountpoint guestmount[--options] - d Guest - i[--ro] mountpoint
-</code></pre>
-<h2>WARNING</h2>
-<p> Using <tt>&quot;guestmount&quot;</tt> in write mode on live virtual machines, or concurrently with other disk editing tools, can be dangerous, potentially causing disk corruption. The virtual machine must be shut down before you use this command, and disk images must not be edited concurrently. </p>
-<p> Use the <i>--ro</i> (read-only) option to use <tt>&quot;guestmount&quot;</tt> safely if the disk image or virtual machine might be live. You may see strange or inconsistent results if running concurrently with other changes, but with this option you won&#8217;t risk disk corruption.</p>
-<h2>DESCRIPTION</h2>
-<p> The guestmount program can be used to mount virtual machine filesystems and other disk images on the host. It uses libguestfs for access to the guest filesystem, and FUSE (the &#8220;filesystem in userspace&#8221;) to make it appear as a mountable device. </p>
-<p> Along with other options, you have to give at least one device (<i>-a</i> option) or libvirt domain (<i>-d</i> option), and at least one mountpoint (<i>-m</i> option) or use the <i>-i</i> inspection option or the <i>--live</i> option. How this works is better explained in the <i><a href="/docs/linux/man/1-guestfish/">guestfish</a></i>(1) manual page, or by looking at the examples below. </p>
-<p> FUSE lets you mount filesystems as non-root. The mountpoint must be owned by you, and the filesystem will not be visible to any other users unless you make certain global configuration changes to <i>/etc/fuse.conf</i>. To unmount the filesystem, use the <i><a href="/docs/linux/man/1-guestunmount/">guestunmount</a></i>(1) command.</p>
-<h2>EXAMPLES</h2>
-<p> For a typical Windows guest which has its main filesystem on the first partition: </p>
-<pre>
- guestmount -a windows.img -m /dev/sda1 --ro /mnt
+<p>guestmount – Mount a guest filesystem on the host using FUSE and libguestfs</p> <h2>SYNOPSIS</h2>
+<pre><code> guestmount [--options] -a disk.img -m device [--ro] mountpoint
+ guestmount [--options] -a disk.img -i [--ro] mountpoint
+ guestmount [--options] -d Guest -i [--ro] mountpoint</code></pre><h2>WARNING</h2>
+<p>Using &quot;guestmount&quot; in write mode on live virtual machines, or concurrently with other disk editing tools, can be dangerous, potentially causing disk corruption. The virtual machine must be shut down before you use this command, and disk images must not be edited concurrently.</p>
+<p>Use the <i>--ro</i> (read-only) option to use &quot;guestmount&quot; safely if the disk image or virtual machine might be live. You may see strange or inconsistent results if running concurrently with other changes, but with this option you won't risk disk corruption.</p> <h2>DESCRIPTION</h2>
+<p>The guestmount program can be used to mount virtual machine filesystems and other disk images on the host. It uses libguestfs for access to the guest filesystem, and FUSE (the &quot;filesystem in userspace&quot;) to make it appear as a mountable device.</p>
+<p>Along with other options, you have to give at least one device (<i>-a</i> option) or libvirt domain (<i>-d</i> option), and at least one mountpoint (<i>-m</i> option) or use the <i>-i</i> inspection option. How this works is better explained in the <b><a href="/docs/linux/man/1-guestfish/">guestfish</a></b>(1) manual page, or by looking at the examples below.</p>
+<p>FUSE lets you mount filesystems as non-root. The mountpoint must be owned by you. The filesystem will not be visible to any other users unless you make configuration changes, see &quot;NOTES&quot; below.</p>
+<p>To unmount the filesystem, use the <b><a href="/docs/linux/man/1-guestunmount/">guestunmount</a></b>(1) command.</p> <h2>EXAMPLES</h2>
+<p>For a typical Windows guest which has its main filesystem on the first partition:</p>
+
+<pre> guestmount -a windows.img -m /dev/sda1 --ro /mnt
 </pre>
-<p> For a typical Linux guest which has a /boot filesystem on the first partition, and the root filesystem on a logical volume: </p>
-<pre>
- guestmount -a linux.img -m /dev/VG/LV -m /dev/sda1:/boot --ro /mnt
+<p>For a typical Linux guest which has a /boot filesystem on the first partition, and the root filesystem on a logical volume:</p>
+
+<pre> guestmount -a linux.img -m /dev/VG/LV -m /dev/sda1:/boot --ro /mnt
 </pre>
-<p> To get libguestfs to detect guest mountpoints for you: </p>
-<pre>
- guestmount -a guest.img -i --ro /mnt
+<p>To get libguestfs to detect guest mountpoints for you:</p>
+
+<pre> guestmount -a guest.img -i --ro /mnt
 </pre>
-<p> For a libvirt guest called &#8220;Guest&#8221; you could do: </p>
-<pre>
- guestmount -d Guest -i --ro /mnt
+<p>For a libvirt guest called &quot;Guest&quot; you could do:</p>
+
+<pre> guestmount -d Guest -i --ro /mnt
 </pre>
-<p> If you don&#8217;t know what filesystems are contained in a guest or disk image, use <i><a href="/docs/linux/man/1-virt-filesystems/">virt-filesystems</a></i>(1) first: </p>
-<pre>
- virt-filesystems -d MyGuest
+<p>If you don’t know what filesystems are contained in a guest or disk image, use <b><a href="/docs/linux/man/1-virt-filesystems/">virt-filesystems</a></b>(1) first:</p>
+
+<pre> virt-filesystems -d MyGuest
 </pre>
-<p> If you want to trace the libguestfs calls but without excessive debugging information, we recommend: </p>
-<pre>
- guestmount [...] --trace /mnt
+<p>If you want to trace the libguestfs calls but without excessive debugging information, we recommend:</p>
+
+<pre> guestmount [...] --trace /mnt
 </pre>
-<p> If you want to debug the program, we recommend: </p>
-<p>guestmount[&#8230;]&#8211; trace&#8211; verbose / mnt</p>
-<p> To unmount the filesystem after using it: </p>
-<pre>
- guestunmount /mnt
+<p>If you want to debug the program, we recommend:</p>
+
+<pre> guestmount [...] --trace --verbose /mnt
 </pre>
-<h2>NOTES</h2>
-<h3>Other users cannot see the filesystem by default</h3>
-<p> If you mount a filesystem as one user (eg. root), then other users will not be able to see it by default. The fix is to add the FUSE <tt>&quot;allow_other&quot;</tt> option when mounting: </p>
-<pre>
- sudo guestmount [...] -o allow_other /mnt
+<p>To unmount the filesystem after using it:</p>
+
+<pre> guestunmount /mnt
+</pre> <h2>NOTES</h2> <h3>Other users cannot see the filesystem by default</h3>
+<p>If you mount a filesystem as one user (eg. root), then other users will not be able to see it by default. The fix is to add the FUSE &quot;allow_other&quot; option when mounting:</p>
+
+<pre> sudo guestmount [...] -o allow_other /mnt
 </pre>
-<h3>Enabling FUSE</h3>
-<p> On some distros, you may need to add yourself to a special group (eg. <tt>&quot;fuse&quot;</tt>) before you can use any FUSE filesystem. This is necessary on Debian and derivatives. </p>
-<p> On other distros, no special group is required. It is not necessary on Fedora or Red Hat Enterprise Linux.</p>
-<h3>fusermount error: Device or resource busy</h3>
-<p> You can see this error when another process on the system jumps into the mountpoint you have just created, holding it open and preventing you from unmounting it. The usual culprits are various GUI &#8220;indexing&#8221; programs. </p>
-<p> The popular workaround for this problem is to retry the <tt>&quot;fusermount -u&quot;</tt> command a few times until it works (<i><a href="/docs/linux/man/1-guestunmount/">guestunmount</a></i>(1) does this for you). Unfortunately this isn&#8217;t a reliable fix if (for example) the mounted filesystem is particularly large and the intruding program particularly persistent. </p>
-<p> A proper fix is to use a private mountpoint by creating a new mount namespace using the Linux-specific <i><a href="/docs/linux/man/2-clone/">clone</a></i>(2)/<i><a href="/docs/linux/man/2-unshare/">unshare</a></i>(2) flag <tt>&quot;CLONE_NEWNS&quot;</tt>. Unfortunately at the moment this requires root and we would also probably need to add it as a feature to guestmount.</p>
-<h3>Race conditions possible when shutting down the connection</h3>
-<p> When <i><a href="/docs/linux/man/1-guestunmount/">guestunmount</a></i>(1)/<i><a href="/docs/linux/man/1-fusermount/">fusermount</a></i>(1) exits, guestmount may still be running and cleaning up the mountpoint. The disk image will not be fully finalized. </p>
-<p> This means that scripts like the following have a nasty race condition: </p>
-<pre>
- guestmount -a disk.img -i /mnt
+<p><b>and</b> to enable this option in <i>/etc/fuse.conf</i>.</p> <h3>Enabling FUSE</h3>
+<p>On some distros, you may need to add yourself to a special group (eg. &quot;fuse&quot;) before you can use any FUSE filesystem. This is necessary on Debian and derivatives.</p>
+<p>On other distros, no special group is required. It is not necessary on Fedora or Red Hat Enterprise Linux.</p> <h3>fusermount error: &quot;Device or resource busy&quot;</h3>
+<p>You can see this error when another process on the system jumps into the mountpoint you have just created, holding it open and preventing you from unmounting it. The usual culprits are various GUI &quot;indexing&quot; programs.</p>
+<p>The popular workaround for this problem is to retry the &quot;fusermount -u&quot; command a few times until it works (<b><a href="/docs/linux/man/1-guestunmount/">guestunmount</a></b>(1) does this for you). Unfortunately this isn't a reliable fix if (for example) the mounted filesystem is particularly large and the intruding program particularly persistent.</p>
+<p>A proper fix is to use a private mountpoint by creating a new mount namespace using the Linux-specific <b><a href="/docs/linux/man/2-clone/">clone</a></b>(2)/<b><a href="/docs/linux/man/2-unshare/">unshare</a></b>(2) flag &quot;CLONE_NEWNS&quot;. Unfortunately at the moment this requires root and we would also probably need to add it as a feature to guestmount.</p> <h3>Race conditions possible when shutting down the connection</h3>
+<p>When <b><a href="/docs/linux/man/1-guestunmount/">guestunmount</a></b>(1)/<b><a href="/docs/linux/man/1-fusermount/">fusermount</a></b>(1) exits, guestmount may still be running and cleaning up the mountpoint. The disk image will not be fully finalized.</p>
+<p>This means that scripts like the following have a nasty race condition:</p>
+
+<pre> guestmount -a disk.img -i /mnt
  # copy things into /mnt
  guestunmount /mnt
  # immediately try to use 'disk.img' ** UNSAFE **
 </pre>
-<p> The solution is to use the <i>--pid-file</i> option to write the guestmount PID to a file, then after guestunmount spin waiting for this PID to exit. </p>
-<pre><code>
-guestmount - a disk.img - i-- pid - file guestmount.pid / mnt
-#...
-#...
-#Save the PID of guestmount *before *calling guestunmount.
-                                                              pid = "$(cat guestmount.pid)"
-#Unmount the filesystem.
-                                                                    guestunmount /
-                                                                    mnt
-                                                                        timeout = 10
-    count = $timeout while kill - 0 "$pid" 2 &gt; / dev / null &amp;&amp; [$count - gt 0];
-do
-    sleep 1((count--))
-        done
-        if[$count - eq 0];
-then
-    echo "$0: wait for guestmount to exit failed after $timeout seconds" exit 1 fi
-#Now it is safe to use the disk image.
-</code></pre>
-<p> Note that if you use the <tt>&quot;guestfs_mount_local&quot;</tt> API directly (see &#8220;MOUNT LOCAL&#8221; in <i>guestfs</i>(3)) then it is much easier to write a safe, race-free program.</p>
-<h2>OPTIONS</h2>
-<dl>
-<dt><code>-a image</code></dt>
-<dt><code>--add image</code></dt>
-<dd> Add a block device or virtual machine image. </dd>
-<p> The format of the disk image is auto-detected. To override this and force a particular format use the <i>--format=..</i> option.</p>
-<dt><code>-a </code><code>URI</code></dt>
-<dt><code>--add </code><code>URI</code></dt>
-<dd> Add a remote disk. See &#8220;ADDING REMOTE STORAGE&#8221; in <i><a href="/docs/linux/man/1-guestfish/">guestfish</a></i>(1).</dd>
-<dt><code>-c </code><code>URI</code></dt>
-<dt><code>--connect </code><code>URI</code></dt>
-<dd> When used in conjunction with the <i>-d</i> option, this specifies the libvirt URI to use. The default is to use the default libvirt connection.</dd>
-<dt><code>-d libvirt-domain</code></dt>
-<dt><code>--domain libvirt-domain</code></dt>
-<dd> Add disks from the named libvirt domain. If the <i>--ro</i> option is also used, then any libvirt domain can be used. However in write mode, only libvirt domains which are shut down can be named here. </dd>
-<p> Domain UUIDs can be used instead of names.</p>
-<dt><code>--dir-cache-timeout N</code></dt>
-<dd> Set the readdir cache timeout to <i>N</i> seconds, the default being 60 seconds. The readdir cache [actually, there are several semi-independent caches] is populated after a <i><a href="/docs/linux/man/2-readdir/">readdir</a></i>(2) call with the stat and extended attributes of the files in the directory, in anticipation that they will be requested soon after. </dd>
-<p> There is also a different attribute cache implemented by FUSE (see the FUSE option <i>-o attr_timeout</i>), but the FUSE cache does not anticipate future requests, only cache existing ones.</p>
-<dt><code>--echo-keys</code></dt>
-<dd> When prompting for keys and passphrases, guestfish normally turns echoing off so you cannot see what you are typing. If you are not worried about Tempest attacks and there is no one else in the room you can specify this flag to see what you are typing.</dd>
-<dt><code>--fd=FD</code></dt>
-<dd> Specify a pipe or eventfd file descriptor. When the mountpoint is ready to be used, guestmount writes a single byte to this file descriptor. This can be used in conjunction with <i>--no-fork</i> in order to run guestmount captive under another process.</dd>
-<dt><code>--format=raw|qcow2|..</code></dt>
-<dt><code>--format</code></dt>
-<dd> The default for the <i>-a</i> option is to auto-detect the format of the disk image. Using this forces the disk format for <i>-a</i> options which follow on the command line. Using <i>--format</i> with no argument switches back to auto-detection for subsequent <i>-a</i> options. </dd>
-<p> If you have untrusted raw-format guest disk images, you should use this option to specify the disk format. This avoids a possible security problem with malicious guests (CVE-2010-3851). See also &#8220;guestfs_add_drive_opts&#8221; in <i>guestfs</i>(3).</p>
-<dt><code>--fuse-help</code></dt>
-<dd> Display help on special FUSE options (see <i>-o</i> below).</dd>
-<dt><code>--help</code></dt>
-<dd> Display brief help and exit.</dd>
-<dt><code>-i</code></dt>
-<dt><code>--inspector</code></dt>
-<dd> Using <i><a href="/docs/linux/man/1-virt-inspector/">virt-inspector</a></i>(1) code, inspect the disks looking for an operating system and mount filesystems as they would be mounted on the real virtual machine.</dd>
-<dt><code>--keys-from-stdin</code></dt>
-<dd> Read key or passphrase parameters from stdin. The default is to try to read passphrases from the user by opening <i>/dev/tty</i>.</dd>
-<dt><code>--live</code></dt>
-<dd> Connect to a live virtual machine. (Experimental, see &#8220;ATTACHING TO RUNNING DAEMONS&#8221; in <i>guestfs</i>(3)).</dd>
-<dt><code>-m dev[:mountpoint[:options[:fstype]]</code></dt>
-<dt><code>--mount dev[:mountpoint[:options[:fstype]]]</code></dt>
-<dd> Mount the named partition or logical volume on the given mountpoint <code>in the guest</code> (this has nothing to do with mountpoints in the host). </dd>
-<p> If the mountpoint is omitted, it defaults to <i>/</i>. You have to mount something on <i>/</i>. </p>
-<p> The third (and rarely used) part of the mount parameter is the list of mount options used to mount the underlying filesystem. If this is not given, then the mount options are either the empty string or <tt>&quot;ro&quot;</tt> (the latter if the <i>--ro</i> flag is used). By specifying the mount options, you override this default choice. Probably the only time you would use this is to enable ACLs and/or extended attributes if the filesystem can support them: </p>
-<pre>
- -m /dev/sda1:/:acl,user_xattr
+<p>The solution is to use the <i>--pid-file</i> option to write the guestmount PID to a file, then after guestunmount spin waiting for this PID to exit.</p>
+
+<pre> guestmount -a disk.img -i --pid-file guestmount.pid /mnt
+ 
+ # ...
+ # ...
+ 
+ # Save the PID of guestmount *before* calling guestunmount.
+ pid=&quot;$(cat guestmount.pid)&quot;
+ 
+ # Unmount the filesystem.
+ guestunmount /mnt
+ 
+ timeout=10
+ 
+ count=$timeout
+ while kill -0 &quot;$pid&quot; 2&gt;/dev/null &amp;&amp; [ $count -gt 0 ]; do
+     sleep 1
+     ((count--))
+ done
+ if [ $count -eq 0 ]; then
+     echo &quot;$0: wait for guestmount to exit failed after $timeout seconds&quot;
+     exit 1
+ fi
+ 
+ # Now it is safe to use the disk image.
 </pre>
-<p> The fourth part of the parameter is the filesystem driver to use, such as <tt>&quot;ext3&quot;</tt> or <tt>&quot;ntfs&quot;</tt>. This is rarely needed, but can be useful if multiple drivers are valid for a filesystem (eg: <tt>&quot;ext2&quot;</tt> and <tt>&quot;ext3&quot;</tt>), or if libguestfs misidentifies a filesystem.</p>
-<dt><code>--no-fork</code></dt>
-<dd> Don&#8217;t daemonize (or fork into the background).</dd>
-<dt><code>-n</code></dt>
-<dt><code>--no-sync</code></dt>
-<dd> By default, we attempt to sync the guest disk when the FUSE mountpoint is unmounted. If you specify this option, then we don&#8217;t attempt to sync the disk. See the discussion of autosync in the <i>guestfs</i>(3) manpage.</dd>
-<dt><code>-o option</code></dt>
-<dt><code>--option option</code></dt>
-<dd> Pass extra options to FUSE. </dd>
-<p> To get a list of all the extra options supported by FUSE, use the command below. Note that only the FUSE <i>-o</i> options can be passed, and only some of them are a good idea. </p>
-<pre>
- guestmount --fuse-help
-</pre>
-<p> Some potentially useful FUSE options:</p>
-<dl>
-<dl>
-<dt><code>-o allow_other</code></dt>
-<dd> Allow other users to see the filesystem.</dd>
-<dt><code>-o attr_timeout=N</code></dt>
-<dd> Enable attribute caching by FUSE, and set the timeout to <i>N</i> seconds.</dd>
-<dt><code>-o kernel_cache</code></dt>
-<dd> Allow the kernel to cache files (reduces the number of reads that have to go through the <i>guestfs</i>(3) API). This is generally a good idea if you can afford the extra memory usage.</dd>
-<dt><code>-o uid=N</code> <code>-o gid=N</code></dt>
-<dd> Use these options to map all UIDs and GIDs inside the guest filesystem to the chosen values.</dd>
-<dt><code>-o use_ino</code></dt>
-<dd> Preserve inode numbers from the underlying filesystem. </dd>
-<p> Without this option, FUSE makes up its own inode numbers. The inode numbers you see in <i><a href="/docs/linux/man/2-stat/">stat</a></i>(2), <tt>&quot;ls -i&quot;</tt> etc aren&#8217;t the inode numbers of the underlying filesystem. </p>
-<p> <code>Note</code> this option is potentially dangerous if the underlying filesystem consists of multiple mountpoints, as you may see duplicate inode numbers appearing through FUSE.  Use of this option can confuse some software.</dl>
-</dl>
-<dl>
-</dl>
-<dt><code>--pid-file filename</code></dt>
-<dd> Write the PID of the guestmount worker process to <tt>&quot;filename&quot;</tt>.</dd>
-<dt><code>-r</code></dt>
-<dt><code>--ro</code></dt>
-<dd> Add devices and mount everything read-only. Also disallow writes and make the disk appear read-only to FUSE. </dd>
-<p> This is highly recommended if you are not going to edit the guest disk. If the guest is running and this option is <i>not</i> supplied, then there is a strong risk of disk corruption in the guest. We try to prevent this from happening, but it is not always possible. </p>
-<p> See also &#8220;OPENING DISKS FOR READ AND WRITE&#8221; in <i><a href="/docs/linux/man/1-guestfish/">guestfish</a></i>(1).</p>
-<dt><code>--selinux</code></dt>
-<dd> This option is provided for backwards compatibility and does nothing.</dd>
-<dt><code>-v</code></dt>
-<dt><code>--verbose</code></dt>
-<dd> Enable verbose messages from underlying libguestfs.</dd>
-<dt><code>-V</code></dt>
-<dt><code>--version</code></dt>
-<dd> Display the program version and exit.</dd>
-<dt><code>-w</code></dt>
-<dt><code>--rw</code></dt>
-<dd> This changes the <i>-a</i>, <i>-d</i> and <i>-m</i> options so that disks are added and mounts are done read-write. </dd>
-<p> See &#8220;OPENING DISKS FOR READ AND WRITE&#8221; in <i><a href="/docs/linux/man/1-guestfish/">guestfish</a></i>(1).</p>
-<dt><code>-x</code></dt>
-<dt><code>--trace</code></dt>
-<dd> Trace libguestfs calls and entry into each FUSE function. </dd>
-<p> This also stops the daemon from forking into the background (see <i>--no-fork</i>).</dl>
-<h2>FILES</h2>
-<dl>
-<dt>$XDG_CONFIG_HOME/libguestfs/libguestfs-tools.conf</dt>
-<dt>$HOME/.libguestfs-tools.rc</dt>
-<dt>$XDG_CONFIG_DIRS/libguestfs/libguestfs-tools.conf</dt>
-<dt>/etc/libguestfs-tools.conf</dt>
-<dd> This configuration file controls the default read-only or read-write mode (<i>--ro</i> or <i>--rw</i>). </dd>
-<p> See <i><a href="/docs/linux/man/5-libguestfs-tools-conf/">libguestfs-tools.conf</a></i>(5).</dl>
-<h2>EXIT STATUS</h2>
-<p> This program returns 0 if successful, or non-zero if there was an error.</p>
-<h2>SEE ALSO</h2>
-<p> <i><a href="/docs/linux/man/1-guestunmount/">guestunmount</a></i>(1), <i><a href="/docs/linux/man/1-fusermount/">fusermount</a></i>(1), <i><a href="/docs/linux/man/1-guestfish/">guestfish</a></i>(1), <i><a href="/docs/linux/man/1-virt-inspector/">virt-inspector</a></i>(1), <i><a href="/docs/linux/man/1-virt-cat/">virt-cat</a></i>(1), <i><a href="/docs/linux/man/1-virt-edit/">virt-edit</a></i>(1), <i><a href="/docs/linux/man/1-virt-tar/">virt-tar</a></i>(1), <i><a href="/docs/linux/man/5-libguestfs-tools-conf/">libguestfs-tools.conf</a></i>(5), &#8220;MOUNT LOCAL&#8221; in <i>guestfs</i>(3), <a rel="nofollow" href="http://libguestfs.org/,">http://libguestfs.org/,</a> <a rel="nofollow" href="http://fuse.sf.net/.">http://fuse.sf.net/.</a></p>
-<h2>AUTHORS</h2>
-<p> Richard W.M. Jones (<tt>&quot;rjones at redhat dot com&quot;</tt>)</p>
-<h2>COPYRIGHT</h2>
-<p> Copyright (C) 2009-2016 Red Hat Inc.</p>
-<h2>LICENSE</h2>
-<p> This program is free software; you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation; either version 2 of the License, or (at your option) any later version. </p>
-<p> This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public License for more details. </p>
-<p> You should have received a copy of the GNU General Public License along with this program; if not, write to the Free Software Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.</p>
-<h2>BUGS</h2>
-<p> To get a list of bugs against libguestfs, use this link: <a rel="nofollow" href="https://bugzilla.redhat.com/buglist.cgi?component=libguestfs">https://bugzilla.redhat.com/buglist.cgi?component=libguestfs</a>&amp;product=Virtualization+Tools </p>
-<p> To report a new bug against libguestfs, use this link: <a rel="nofollow" href="https://bugzilla.redhat.com/enter_bug.cgi?component=libguestfs">https://bugzilla.redhat.com/enter_bug.cgi?component=libguestfs</a>&amp;product=Virtualization+Tools </p>
-<p> When reporting a bug, please supply:</p>
-<dl>
-<dt>&bull;</dt>
-<dd> The version of libguestfs.</dd>
-<dt>&bull;</dt>
-<dd> Where you got libguestfs (eg. which Linux distro, compiled from source, etc)</dd>
-<dt>&bull;</dt>
-<dd> Describe the bug accurately and give a way to reproduce it.</dd>
-<dt>&bull;</dt>
-<dd> Run <i><a href="/docs/linux/man/1-libguestfs-test-tool/">libguestfs-test-tool</a></i>(1) and paste the <code>complete, unedited</code> output into the bug report. </dd>
-</dl>
+<p>Note that if you use the &quot;guestfs_mount_local&quot; API directly (see &quot;MOUNT LOCAL&quot; in <b>guestfs</b>(3)) then it is much easier to write a safe, race-free program.</p> <h2>OPTIONS</h2>
+<dl> 
+<dt><b>-a</b> IMAGE</dt> 
+ 
+<dt><b>--add</b> IMAGE</dt> 
+<dd>Add a block device or virtual machine image. <p>The format of the disk image is auto-detected. To override this and force a particular format use the <i>--format=..</i> option.</p> </dd> 
+<dt><b>-a</b> URI</dt> 
+ 
+<dt><b>--add</b> URI</dt> 
+<dd>Add a remote disk. See &quot;ADDING REMOTE STORAGE&quot; in <b><a href="/docs/linux/man/1-guestfish/">guestfish</a></b>(1).</dd> 
+<dt><b>--blocksize=512</b></dt> 
+ 
+<dt><b>--blocksize=4096</b></dt> 
+ 
+<dt><b>--blocksize</b></dt> 
+<dd>This parameter sets the sector size of the disk image. It affects all explicitly added subsequent disks after this parameter. Using <i>--blocksize</i> with no argument switches the disk sector size to the default value which is usually 512 bytes. See also &quot;guestfs_add_drive_opts&quot; in <b>guestfs</b>(3).</dd> 
+<dt><b>-c</b> URI</dt> 
+ 
+<dt><b>--connect</b> URI</dt> 
+<dd>When used in conjunction with the <i>-d</i> option, this specifies the libvirt URI to use. The default is to use the default libvirt connection.</dd> 
+<dt><b>-d</b> LIBVIRT-DOMAIN</dt> 
+ 
+<dt><b>--domain</b> LIBVIRT-DOMAIN</dt> 
+<dd>Add disks from the named libvirt domain. If the <i>--ro</i> option is also used, then any libvirt domain can be used. However in write mode, only libvirt domains which are shut down can be named here. <p>Domain UUIDs can be used instead of names.</p> </dd> 
+<dt><b>--dir-cache-timeout</b> N</dt> 
+<dd>Set the readdir cache timeout to <i>N</i> seconds, the default being 60 seconds. The readdir cache [actually, there are several semi-independent caches] is populated after a <b><a href="/docs/linux/man/2-readdir/">readdir</a></b>(2) call with the stat and extended attributes of the files in the directory, in anticipation that they will be requested soon after. <p>There is also a different attribute cache implemented by FUSE (see the FUSE option <i>-o attr_timeout</i>), but the FUSE cache does not anticipate future requests, only cache existing ones.</p> </dd> 
+<dt><b>--echo-keys</b></dt> 
+<dd>When prompting for keys and passphrases, guestfish normally turns echoing off so you cannot see what you are typing. If you are not worried about Tempest attacks and there is no one else in the room you can specify this flag to see what you are typing.</dd> 
+<dt><b>--fd=</b>FD</dt> 
+<dd>Specify a pipe or eventfd file descriptor. When the mountpoint is ready to be used, guestmount writes a single byte to this file descriptor. This can be used in conjunction with <i>--no-fork</i> in order to run guestmount captive under another process.</dd> 
+<dt><b>--format=raw|qcow2|..</b></dt> 
+ 
+<dt><b>--format</b></dt> 
+<dd>The default for the <i>-a</i> option is to auto-detect the format of the disk image. Using this forces the disk format for <i>-a</i> options which follow on the command line. Using <i>--format</i> with no argument switches back to auto-detection for subsequent <i>-a</i> options. <p>If you have untrusted raw-format guest disk images, you should use this option to specify the disk format. This avoids a possible security problem with malicious guests (CVE-2010-3851). See also &quot;guestfs_add_drive_opts&quot; in <b>guestfs</b>(3).</p> </dd> 
+<dt><b>--fuse-help</b></dt> 
+<dd>Display help on special FUSE options (see <i>-o</i> below).</dd> 
+<dt><b>--help</b></dt> 
+<dd>Display brief help and exit.</dd> 
+<dt><b>-i</b></dt> 
+ 
+<dt><b>--inspector</b></dt> 
+<dd>Using <b><a href="/docs/linux/man/1-virt-inspector/">virt-inspector</a></b>(1) code, inspect the disks looking for an operating system and mount filesystems as they would be mounted on the real virtual machine.</dd> 
+<dt><b>--key</b> SELECTOR</dt> 
+<dd>Specify a key for LUKS, to automatically open a LUKS device when using the inspection.</dd>
+</dl> <dl> 
+<dt><b>--key</b> NAME<b>:key:</b>KEY_STRING</dt> 
+ 
+<dt><b>--key</b> UUID<b>:key:</b>KEY_STRING</dt> 
+ 
+<dt><b>--key</b> <b>all:key:</b>KEY_STRING</dt> 
+<dd>&quot;NAME&quot; is the libguestfs device name (eg. &quot;/dev/sda1&quot;). &quot;UUID&quot; is the device UUID. &quot;all&quot; means try the key against any encrypted device. <p>Use the specified &quot;KEY_STRING&quot; as passphrase.</p> </dd> 
+<dt><b>--key</b> NAME<b>:file:</b>FILENAME</dt> 
+ 
+<dt><b>--key</b> UUID<b>:file:</b>FILENAME</dt> 
+ 
+<dt><b>--key</b> <b>all:file:</b>FILENAME</dt> 
+<dd>Read the passphrase from <i>FILENAME</i>.</dd> 
+<dt><b>--key</b> NAME<b>:clevis</b></dt> 
+ 
+<dt><b>--key</b> UUID<b>:clevis</b></dt> 
+ 
+<dt><b>--key</b> <b>all:clevis</b></dt> 
+<dd>Attempt passphrase-less unlocking for the device with Clevis, over the network. Please refer to &quot;ENCRYPTED DISKS&quot; in <b>guestfs</b>(3) for more information on network-bound disk encryption (NBDE). <p>Note that if any such option is present on the command line, QEMU user networking will be automatically enabled for the libguestfs appliance.</p> </dd>
+</dl> 
+<dl> 
+<dt><b>--keys-from-stdin</b></dt> 
+<dd>Read key or passphrase parameters from stdin. The default is to try to read passphrases from the user by opening <i>/dev/tty</i>. <p>If there are multiple encrypted devices then you may need to supply multiple keys on stdin, one per line.</p> </dd> 
+<dt><b>-m</b> dev[:mountpoint[:options[:fstype]]</dt> 
+ 
+<dt><b>--mount</b> dev[:mountpoint[:options[:fstype]]]</dt> 
+<dd>Mount the named partition or logical volume on the given mountpoint <b>in the guest</b> (this has nothing to do with mountpoints in the host). <p>If the mountpoint is omitted, it defaults to <i>/</i>. You have to mount something on <i>/</i>.</p> <p>The third (and rarely used) part of the mount parameter is the list of mount options used to mount the underlying filesystem. If this is not given, then the mount options are either the empty string or &quot;ro&quot; (the latter if the <i>--ro</i> flag is used). By specifying the mount options, you override this default choice. Probably the only time you would use this is to enable ACLs and/or extended attributes if the filesystem can support them:</p>  <pre> -m /dev/sda1:/:acl,user_xattr
+    </pre> <p>The fourth part of the parameter is the filesystem driver to use, such as &quot;ext3&quot; or &quot;ntfs&quot;. This is rarely needed, but can be useful if multiple drivers are valid for a filesystem (eg: &quot;ext2&quot; and &quot;ext3&quot;), or if libguestfs misidentifies a filesystem.</p> </dd> 
+<dt><b>--no-fork</b></dt> 
+<dd>Don’t daemonize (or fork into the background).</dd> 
+<dt><b>-n</b></dt> 
+ 
+<dt><b>--no-sync</b></dt> 
+<dd>By default, we attempt to sync the guest disk when the FUSE mountpoint is unmounted. If you specify this option, then we don't attempt to sync the disk. See the discussion of autosync in the <b>guestfs</b>(3) manpage.</dd> 
+<dt><b>-o</b> OPTION</dt> 
+ 
+<dt><b>--option</b> OPTION</dt> 
+<dd>Pass extra options to FUSE. <p>To get a list of all the extra options supported by FUSE, use the command below. Note that only the FUSE <i>-o</i> options can be passed, and only some of them are a good idea.</p>  <pre> guestmount --fuse-help
+    </pre> <p>Some potentially useful FUSE options:</p> </dd>
+</dl> <dl> 
+<dt><b>-o</b> <b>allow_other</b></dt> 
+<dd>Allow other users to see the filesystem. This option has no effect unless you enable it globally in <i>/etc/fuse.conf</i>.</dd> 
+<dt><b>-o</b> <b>attr_timeout=N</b></dt> 
+<dd>Enable attribute caching by FUSE, and set the timeout to <i>N</i> seconds.</dd> 
+<dt><b>-o</b> <b>kernel_cache</b></dt> 
+<dd>Allow the kernel to cache files (reduces the number of reads that have to go through the <b>guestfs</b>(3) API). This is generally a good idea if you can afford the extra memory usage.</dd> 
+<dt><b>-o</b> <b>uid=N</b> <b>-o</b> <b>gid=N</b></dt> 
+<dd>Use these options to map all UIDs and GIDs inside the guest filesystem to the chosen values.</dd> 
+<dt><b>-o</b> <b>use_ino</b></dt> 
+<dd>Preserve inode numbers from the underlying filesystem. <p>Without this option, FUSE makes up its own inode numbers. The inode numbers you see in <b><a href="/docs/linux/man/2-stat/">stat</a></b>(2), &quot;ls -i&quot; etc aren't the inode numbers of the underlying filesystem.</p> <p><b>Note</b> this option is potentially dangerous if the underlying filesystem consists of multiple mountpoints, as you may see duplicate inode numbers appearing through FUSE. Use of this option can confuse some software.</p> </dd>
+</dl> 
+<dl> 
+<dt><b>--pid-file</b> FILENAME</dt> 
+<dd>Write the PID of the guestmount worker process to &quot;filename&quot;.</dd> 
+<dt><b>-r</b></dt> 
+ 
+<dt><b>--ro</b></dt> 
+<dd>Add devices and mount everything read-only. Also disallow writes and make the disk appear read-only to FUSE. <p>This is highly recommended if you are not going to edit the guest disk. If the guest is running and this option is <i>not</i> supplied, then there is a strong risk of disk corruption in the guest. We try to prevent this from happening, but it is not always possible.</p> <p>See also &quot;OPENING DISKS FOR READ AND WRITE&quot; in <b><a href="/docs/linux/man/1-guestfish/">guestfish</a></b>(1).</p> </dd> 
+<dt><b>--selinux</b></dt> 
+<dd>This option is provided for backwards compatibility and does nothing.</dd> 
+<dt><b>-v</b></dt> 
+ 
+<dt><b>--verbose</b></dt> 
+<dd>Enable verbose messages from underlying libguestfs.</dd> 
+<dt><b>-V</b></dt> 
+ 
+<dt><b>--version</b></dt> 
+<dd>Display the program version and exit.</dd> 
+<dt><b>-w</b></dt> 
+ 
+<dt><b>--rw</b></dt> 
+<dd>This changes the <i>-a</i>, <i>-d</i> and <i>-m</i> options so that disks are added and mounts are done read-write. <p>See &quot;OPENING DISKS FOR READ AND WRITE&quot; in <b><a href="/docs/linux/man/1-guestfish/">guestfish</a></b>(1).</p> </dd> 
+<dt><b>-x</b></dt> 
+ 
+<dt><b>--trace</b></dt> 
+<dd>Trace libguestfs calls and entry into each FUSE function. <p>This also stops the daemon from forking into the background (see <i>--no-fork</i>).</p> </dd>
+</dl> <h2>FILES</h2>
+<dl> 
+<dt>$XDG_CONFIG_HOME/libguestfs/libguestfs-tools.conf</dt> 
+ 
+<dt>$HOME/.libguestfs-tools.rc</dt> 
+ 
+<dt>$XDG_CONFIG_DIRS/libguestfs/libguestfs-tools.conf</dt> 
+ 
+<dt>/etc/libguestfs-tools.conf</dt> 
+<dd>This configuration file controls the default read-only or read-write mode (<i>--ro</i> or <i>--rw</i>). <p>See <b><a href="/docs/linux/man/5-libguestfs-tools-conf/">libguestfs-tools.conf</a></b>(5).</p> </dd>
+</dl> <h2>EXIT STATUS</h2>
+<p>This program returns 0 if successful, or non-zero if there was an error.</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-guestunmount/">guestunmount</a></b>(1), <b><a href="/docs/linux/man/1-fusermount/">fusermount</a></b>(1), <b><a href="/docs/linux/man/1-guestfish/">guestfish</a></b>(1), <b><a href="/docs/linux/man/1-virt-inspector/">virt-inspector</a></b>(1), <b><a href="/docs/linux/man/1-virt-cat/">virt-cat</a></b>(1), <b><a href="/docs/linux/man/1-virt-edit/">virt-edit</a></b>(1), <b><a href="/docs/linux/man/1-virt-tar/">virt-tar</a></b>(1), <b><a href="/docs/linux/man/5-libguestfs-tools-conf/">libguestfs-tools.conf</a></b>(5), &quot;MOUNT LOCAL&quot; in <b>guestfs</b>(3), http://libguestfs.org/, http://fuse.sf.net/.</p> <h2>AUTHORS</h2>
+<p>Richard W.M. Jones (&quot;rjones at redhat dot com&quot;)</p> <h2>COPYRIGHT</h2>
+<p>Copyright (C) 2009-2025 Red Hat Inc.</p> <h2>LICENSE</h2>
+<p>This program is free software; you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation; either version 2 of the License, or (at your option) any later version.</p>
+<p>This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details.</p>
+<p>You should have received a copy of the GNU General Public License along with this program; if not, write to the Free Software Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.</p> <h2>BUGS</h2>
+<p>To get a list of bugs against libguestfs, use this link: https://bugzilla.redhat.com/buglist.cgi?component=libguestfs&amp;product=Virtualization+Tools</p>
+<p>To report a new bug against libguestfs, use this link: https://bugzilla.redhat.com/enter_bug.cgi?component=libguestfs&amp;product=Virtualization+Tools</p>
+<p>When reporting a bug, please supply:</p>
+<ul> <li>The version of libguestfs.</li> <li>Where you got libguestfs (eg. which Linux distro, compiled from source, etc)</li> <li>Describe the bug accurately and give a way to reproduce it.</li> <li>Run <b><a href="/docs/linux/man/1-libguestfs-test-tool/">libguestfs-test-tool</a></b>(1) and paste the <b>complete, unedited</b> output into the bug report.</li>
+</ul>
