@@ -11114,7 +11114,7 @@
 {"id": 302172, "section": "1", "name": "slrn", "url": "/docs/linux/man/1-slrn/", "title": "slrn(1)", "description": "slrn – An easy to use NNTP / spool based newsreader."}
 {"id": 302173, "section": "1", "name": "slrnpull", "url": "/docs/linux/man/1-slrnpull/", "title": "slrnpull(1)", "description": "slrnpull – Pull a small newsfeed for offline reading."}
 {"id": 302174, "section": "1", "name": "slsh", "url": "/docs/linux/man/1-slsh/", "title": "slsh(1)", "description": "slsh – interperter for S-Lang scripts"}
-{"id": 302175, "section": "1", "name": "sm", "url": "/docs/linux/man/1-sm/", "title": "sm(1)", "description": "sm – Displays a short text fullscreen"}
+{"id": 302175, "section": "1", "name": "sm", "url": "/docs/linux/man/1-sm/", "title": "sm(1)", "description": "sm – Command-line interface to the INN storage manager"}
 {"id": 302176, "section": "1", "name": "smaclient", "url": "/docs/linux/man/1-smaclient/", "title": "smaclient(1)", "description": "smaclient – tool for accessing z/VM System Management functions"}
 {"id": 302177, "section": "1", "name": "smbcacls", "url": "/docs/linux/man/1-smbcacls/", "title": "smbcacls(1)", "description": "smbcacls – Set or get ACLs on an NT file or directory names"}
 {"id": 302178, "section": "1", "name": "smbclient", "url": "/docs/linux/man/1-smbclient/", "title": "smbclient(1)", "description": "smbclient – ftp-like client to access SMB/CIFS resources on servers"}
