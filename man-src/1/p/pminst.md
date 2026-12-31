@@ -8,14 +8,10 @@ url: "/docs/linux/man/1-pminst/"
 description: "pminst – find modules whose names match this pattern"
 ---
 
-<p> pminst &#8211; find modules whose names match this pattern </p>
-<h2>SYNOPSIS</h2>
-<p> pminst [<code>-s</code>] [<code>-l</code>] [<i>pattern</i>]</p>
-<h2>DESCRIPTION</h2>
-<p> Without arguments, show the names of all installed modules. Given a pattern, show all module names that match it. The <code>-l</code> flag will show the full pathname. The <code>-s</code> flag will separate the base directory from <tt>@INC</tt> from the module portion itself.</p>
-<h2>EXAMPLES</h2>
-<pre>
-    $ pminst
+<p>pminst – find modules whose names match this pattern</p> <h2>SYNOPSIS</h2>
+<pre><code>pminst [-s] [-l] [pattern]</code></pre><h2>DESCRIPTION</h2>
+<p>Without arguments, show the names of all installed modules. Given a pattern, show all module names that match it. The <b>-l</b> flag will show the full pathname. The <b>-s</b> flag will separate the base directory from @INC from the module portion itself.</p> <h2>EXAMPLES</h2>
+<pre>    $ pminst
     (lists all installed modules)
     $ pminst Carp
     CGI::Carp
@@ -75,10 +71,8 @@ description: "pminst – find modules whose names match this pattern"
     /usr/local/filsperl/lib/5.00554/i686-linux-thread/Thread/Signal.pm
     /usr/local/filsperl/lib/5.00554/i686-linux-thread/Thread/Specific.pm
     /usr/local/filsperl/lib/5.00554/i686-linux-thread/Thread.pm
-</pre>
-<h2>AUTHORS and COPYRIGHTS</h2>
-<p> Copyright (C) 1999 Tom Christiansen. </p>
-<p> Copyright (C) 2006-2014 Mark Leighton Fisher.</p>
-<h2>LICENSE</h2>
-<p> This is free software; you can redistribute it and/or modify it under the terms of either: (a) the GNU General Public License as published by the Free Software Foundation; either version 1, or (at your option) any later version, or (b) the Perl &#8220;Artistic License&#8221;. (This is the Perl 5 licensing scheme.) </p>
-<p> Please note this is a change from the original pmtools-1.00 (still available on CPAN), as pmtools-1.00 were licensed only under the Perl &#8220;Artistic License&#8221;. </p>
+</pre> <h2>AUTHORS and COPYRIGHTS</h2>
+<p>Copyright (C) 1999 Tom Christiansen.</p>
+<p>Copyright (C) 2006-2014, 2018 Mark Leighton Fisher.</p> <h2>LICENSE</h2>
+<p>This is free software; you can redistribute it and/or modify it under the terms of either: (a) the GNU General Public License as published by the Free Software Foundation; either version 1, or (at your option) any later version, or (b) the Perl &quot;Artistic License&quot;. (This is the Perl 5 licensing scheme.)</p>
+<p>Please note this is a change from the original pmtools-1.00 (still available on CPAN), as pmtools-1.00 were licensed only under the Perl &quot;Artistic License&quot;.</p>

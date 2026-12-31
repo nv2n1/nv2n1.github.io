@@ -8,29 +8,43 @@ url: "/docs/linux/man/1-radump/"
 description: "radump – tcpdump processing of the user data buffers from an argus(8) data file/stream."
 ---
 
-<p> <code>radump</code> &#8211; tcpdump processing of the user data buffers from an <code><a href="/docs/linux/man/8-argus/">argus</a>(8)</code> data file/stream. </p>
-<h2>SYNOPSIS</h2>
-<p> <code>radump</code> <code>-r</code> <i>argus-file [</i><code>raoptions</code>] [<code>&#8212;</code> <i>filter-expression</i>] </p>
-<h2>DESCRIPTION</h2>
-<p> <code>Radump</code> reads <code>argus</code> data from an <i>argus</i> data stream or file, and prints out tcpdump style decoding of the user data buffers. </p>
-<h2>OPTIONS</h2>
-<p> Radump, like all ra based clients, supports a number of <code>ra options</code> including filtering of input argus records through a terminating filter expression. See <code><a href="/docs/linux/man/1-ra/">ra</a>(1)</code> for a complete description of <code>ra options</code>. </p>
-<h2>EXAMPLE INVOCATION</h2>
-<p> This example dumps the user capture buffers of arp traffic seen in the file. When there is no user buffer, or if the decoder can;t decode it, the length will 0. </p>
-<pre><code>
-% radump - r argus.file - s suser : 64 duser : 64 - N 5 - arp srcUdata dstUdata s[38] = "who-has 192.168.0.66 tell 192.168.0.68" d[36] = "192.168.0.68 is-at c8:2a:14:58:7a:55" s[37] = "who-has 192.168.0.1 tell 192.168.0.68" d[36] = "192.168.0.68 is-at 80:71:1f:3c:c3:88" s[37] = "who-has 192.168.0.1 tell 192.168.0.66" d[0] = "" s[37] = "who-has 192.168.0.1 tell 192.168.0.78" d[0] = "" s[38] = "who-has 192.168.0.34 tell 192.168.0.66" d[0] = ""
-</code></pre>
-<p> This example decodes the user capture buffers of DNS traffic seen in the file.<br/>
-% radump &#8211; s stime pkts suser : 64 duser : 64 &#8211; r ~ / argus / data / argus * 00.out.gz &#8211; port domain StartTime TotPkts srcUdata dstUdata 17 : 48 : 36.589949 2 s[37] = &#8220;48936+ [_] A? www.cylab.cmu.edu. (35)&#8221; d[32] = &#8220;48936 1/3/0 A 128.2.129.188 (64)&#8221; 17 : 48 : 36.590557 2 s[30] = &#8220;3018+ [_] A? qosient.com. (29)&#8221; d[31] = &#8220;3018 1/2/0 A 216.92.14.146 (64)&#8221; 17 : 48 : 36.708172 2 s[39] = &#8220;27243+ [_] A? ajax.googleapis.com. (37)&#8221; d[26] = &#8220;27243 2/4/4 CNAME[|domain]&#8221; 17 : 48 : 36.776033 2 s[31] = &#8220;45149+ [_] A? nsmwiki.org. (29)&#8221; d[33] = &#8220;45149 1/3/0 A 69.163.152.168 (64)&#8221; 17 : 48 : 36.776501 2 s[40] = &#8220;51781+ [_] A? www.surveymonkey.com. (38)&#8221; d[31] = &#8220;51781 1/13/0 A 75.98.93.51 (64)&#8221; 17 : 48 : 36.776655 2 s[31] = &#8220;38953+ [_] A? www.cmu.edu. (29)&#8221; d[51] = &#8220;38953 3/2/1 CNAME WWW-CMU.ANDREW.cmu.edu.,[|domain]&#8221; 17 : 48 : 36.777014 2 s[32] = &#8220;64748+ [_] A? www.cert.org. (30)&#8221; d[33] = &#8220;64748 1/2/0 A 192.88.209.244 (64)&#8221; 17 : 48 : 36.978293 2 s[44] = &#8220;53009+ [_] A? www.google-analytics.com. (42)&#8221; d[27] = &#8220;53009 17/4/4 CNAME[|domain]&#8221;</p>
-<p> This example decodes the user capture buffers of HTTP traffic seen in the file. </p>
-<pre><code>
-radump - s stime proto dport pkts suser : 32 duser : 32 - r ~ / argus / data / argus * 00.out.gz - L0 - N5 - port http StartTime Proto Dport TotPkts srcUdata dstUdata 17 : 48 : 36.592155 tcp http 27 s[32] = "GET /research/cydat.html" d[32] = "HTTP/1.1 200 OK..Date: M" 17 : 48 : 36.632662 tcp http 24 s[32] = "GET /argus/ HTTP/1.1..Ho" d[32] = "HTTP/1.1 200 OK..Date: M" 17 : 48 : 36.705481 tcp http 23 s[32] = "GET /files/css/public.cs" d[32] = "HTTP/1.1 200 OK..Date: M" 17 : 48 : 36.705669 tcp http 11 s[32] = "GET /files/css/public_1c" d[32] = "HTTP/1.1 200 OK..Date: M" 17 : 48 : 36.705987 tcp http 15 s[32] = "GET /files/js/home.js HT" d[32] = "HTTP/1.1 200 OK..Date: M"
-</code></pre>
-<h2>COPYRIGHT</h2>
-<p> Copyright (c) 2000-2016 QoSient. All rights reserved. </p>
-<h2>AUTHORS</h2>
-<pre>
-Carter Bullard (carter [at] qosient.com).
+<p><b>radump</b> - tcpdump processing of the user data buffers from an <b><a href="/docs/linux/man/8-argus/">argus</a>(8)</b> data file/stream.</p>
+ <h2>SYNOPSIS</h2>
+<pre><code>radump -r argus-file [raoptions] [-- filter-expression]</code></pre><h2>DESCRIPTION</h2>
+<p><b>Radump</b> reads <b>argus</b> data from an <i>argus</i> data stream or file, and prints out tcpdump style decoding of the user data buffers.</p> <h2>OPTIONS</h2>
+<p>Radump, like all ra based clients, supports a number of <b>ra options</b> including filtering of input argus records through a terminating filter expression. See <b><a href="/docs/linux/man/1-ra/">ra</a>(1)</b> for a complete description of <b>ra options</b>.</p>
+ <h2>EXAMPLE INVOCATION</h2>
+<p>This example dumps the user capture buffers of arp traffic seen in the file. When there is no user buffer, or if the decoder can;t decode it, the length will 0.</p>
+<pre>% radump -r argus.file -s suser:64 duser:64 -N 5 - arp
+                           srcUdata                                          dstUdata
+  s[38]=&quot;who-has 192.168.0.66 tell 192.168.0.68&quot;        d[36]=&quot;192.168.0.68 is-at c8:2a:14:58:7a:55&quot;                    
+  s[37]=&quot;who-has 192.168.0.1 tell 192.168.0.68&quot;         d[36]=&quot;192.168.0.68 is-at 80:71:1f:3c:c3:88&quot;                    
+  s[37]=&quot;who-has 192.168.0.1 tell 192.168.0.66&quot;          d[0]=&quot;&quot;                                                        
+  s[37]=&quot;who-has 192.168.0.1 tell 192.168.0.78&quot;          d[0]=&quot;&quot;                                                        
+  s[38]=&quot;who-has 192.168.0.34 tell 192.168.0.66&quot;         d[0]=&quot;&quot; 
 </pre>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-ra/">ra</a></code>(1), <code><a href="/docs/linux/man/5-rarc/">rarc</a></code>(5), <code><a href="/docs/linux/man/8-argus/">argus</a></code>(8) </p>
+<p>This example decodes the user capture buffers of DNS traffic seen in the file.</p>
+<pre>% radump -s stime pkts suser:64 duser:64 -r ~/argus/data/argus*00.out.gz - port domain
+      StartTime  TotPkts                                 srcUdata                                         dstUdata                                  
+17:48:36.589949        2  s[37]=&quot;48936+ [_] A? www.cylab.cmu.edu. (35)&quot;          d[32]=&quot;48936 1/3/0 A 128.2.129.188 (64)&quot;                        
+17:48:36.590557        2  s[30]=&quot;3018+ [_] A? qosient.com. (29)&quot;                 d[31]=&quot;3018 1/2/0 A 216.92.14.146 (64)&quot;                         
+17:48:36.708172        2  s[39]=&quot;27243+ [_] A? ajax.googleapis.com. (37)&quot;        d[26]=&quot;27243 2/4/4 CNAME[|domain]&quot;                              
+17:48:36.776033        2  s[31]=&quot;45149+ [_] A? nsmwiki.org. (29)&quot;                d[33]=&quot;45149 1/3/0 A 69.163.152.168 (64)&quot;                       
+17:48:36.776501        2  s[40]=&quot;51781+ [_] A? www.surveymonkey.com. (38)&quot;       d[31]=&quot;51781 1/13/0 A 75.98.93.51 (64)&quot;                         
+17:48:36.776655        2  s[31]=&quot;38953+ [_] A? www.cmu.edu. (29)&quot;                d[51]=&quot;38953 3/2/1 CNAME WWW-CMU.ANDREW.cmu.edu.,[|domain]&quot;     
+17:48:36.777014        2  s[32]=&quot;64748+ [_] A? www.cert.org. (30)&quot;               d[33]=&quot;64748 1/2/0 A 192.88.209.244 (64)&quot;                       
+17:48:36.978293        2  s[44]=&quot;53009+ [_] A? www.google-analytics.com. (42)&quot;   d[27]=&quot;53009 17/4/4 CNAME[|domain]&quot;            
+</pre>
+<p>This example decodes the user capture buffers of HTTP traffic seen in the file.</p>
+<pre>radump -s stime proto dport pkts suser:32 duser:32 -r ~/argus/data/argus*00.out.gz -L0 -N5 - port http
+      StartTime  Proto Dport  TotPkts                 srcUdata                            dstUdata                  
+17:48:36.592155    tcp  http       27  s[32]=&quot;GET /research/cydat.html&quot;  d[32]=&quot;HTTP/1.1 200 OK..Date: M&quot;
+17:48:36.632662    tcp  http       24  s[32]=&quot;GET /argus/ HTTP/1.1..Ho&quot;  d[32]=&quot;HTTP/1.1 200 OK..Date: M&quot;
+17:48:36.705481    tcp  http       23  s[32]=&quot;GET /files/css/public.cs&quot;  d[32]=&quot;HTTP/1.1 200 OK..Date: M&quot;
+17:48:36.705669    tcp  http       11  s[32]=&quot;GET /files/css/public_1c&quot;  d[32]=&quot;HTTP/1.1 200 OK..Date: M&quot;
+17:48:36.705987    tcp  http       15  s[32]=&quot;GET /files/js/home.js HT&quot;  d[32]=&quot;HTTP/1.1 200 OK..Date: M&quot;
+</pre> <h2>COPYRIGHT</h2>
+<p>Copyright (c) 2000-2024 QoSient. All rights reserved.</p>
+ <h2>AUTHORS</h2>
+<pre>Carter Bullard (carter@qosient.com).</pre> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-ra/">ra</a></b>(1), <b><a href="/docs/linux/man/5-rarc/">rarc</a></b>(5), <b><a href="/docs/linux/man/8-argus/">argus</a></b>(8)</p>

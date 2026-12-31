@@ -5,232 +5,90 @@ name: "mysqlimport"
 section: "1"
 letter: "m"
 url: "/docs/linux/man/1-mysqlimport/"
-description: "mysqlimport – a data import program"
+description: "mariadb-import – a data import program (mariadb-import is now a symlink to mariadb-import)"
 ---
 
-<p> mysqlimport &#8211; a data import program </p>
-<h2>SYNOPSIS</h2>
-<dl>
-<dt> <code>mysqlimport [</code><i>options</i><code>] </code><i>db_name</i><i>textfile1</i><code> &#8230;</code></dt></dl>
-<h2>DESCRIPTION</h2>
-<dd>The <code>mysqlimport</code> client provides a command-line interface to the LOAD DATA SQL statement. Most options to <code>mysqlimport</code> correspond directly to clauses of LOAD DATA syntax. See Section 13.2.7, &#8220;LOAD DATA Statement&#8221;. </dd>
-<p> Invoke <code>mysqlimport</code> like this: </p>
-<dl>
-<dd>
-<pre><code>
-shell &gt; mysqlimport[options] db_nametextfile1[textfile2...]
-</code></pre>
-</dd></dl>
-<p> For each text file named on the command line, <code>mysqlimport</code> strips any extension from the file name and uses the result to determine the name of the table into which to import the file&#8217;s contents. For example, files named patient.txt, patient.text, and patient all would be imported into a table named patient. </p>
-<p> <code>mysqlimport</code> supports the following options, which can be specified on the command line or in the [mysqlimport] and [client] groups of an option file. For information about option files used by MySQL programs, see Section 4.2.2.2, &#8220;Using Option Files&#8221;. </p>
-<dl>
-<dd> &bull; <code>--help</code>, <code>-?</code> </dd>
-<p> Display a help message and exit.</dl>
-<dl>
-<dd> &bull; <code>--bind-address=</code><i>ip_address</i> </dd>
-<p> On a computer having multiple network interfaces, use this option to select which interface to use for connecting to the MySQL server.</dl>
-<dl>
-<dd> &bull; <code>--character-sets-dir=</code><i>dir_name</i> </dd>
-<p> The directory where character sets are installed. See Section 10.15, &#8220;Character Set Configuration&#8221;.</dl>
-<dl>
-<dd> &bull; <code>--columns=</code><i>column_list</i>, <code>-c </code><i>column_list</i> </dd>
-<p> This option takes a list of comma-separated column names as its value. The order of the column names indicates how to match data file columns with table columns.</dl>
-<dl>
-<dd> &bull; <code>--compress</code>, <code>-C</code> </dd>
-<p> Compress all information sent between the client and the server if possible. See Section 4.2.6, &#8220;Connection Compression Control&#8221;. </p>
-<p> As of MySQL 8.0.18, this option is deprecated. It will be removed in a future MySQL version. See the section called &#8220;Legacy Connection Compression Configuration&#8221;.</dl>
-<dl>
-<dd> &bull; <code>--compression-algorithms=</code><i>value</i> The permitted compression algorithms for connections to the server. The available algorithms are the same as for the protocol_compression_algorithms system variable. The default value is uncompressed. </dd>
-<p> For more information, see Section 4.2.6, &#8220;Connection Compression Control&#8221;. </p>
-<p> This option was added in MySQL 8.0.18.</dl>
-<dl>
-<dd> &bull; <code>--debug[=</code><i>debug_options</i><code>]</code>, <code>-# [</code><i>debug_options</i><code>]</code> </dd>
-<p> Write a debugging log. A typical <i>debug_options</i> string is d:t:o,<i>file_name</i>. The default is d:t:o. </p>
-<p> This option is available only if MySQL was built using <code>WITH_DEBUG</code>. MySQL release binaries provided by Oracle are <i>not</i> built using this option.</dl>
-<dl>
-<dd> &bull; <code>--debug-check</code> </dd>
-<p> Print some debugging information when the program exits. </p>
-<p> This option is available only if MySQL was built using <code>WITH_DEBUG</code>. MySQL release binaries provided by Oracle are <i>not</i> built using this option.</dl>
-<dl>
-<dd> &bull; <code>--debug-info</code> </dd>
-<p> Print debugging information and memory and CPU usage statistics when the program exits. </p>
-<p> This option is available only if MySQL was built using <code>WITH_DEBUG</code>. MySQL release binaries provided by Oracle are <i>not</i> built using this option.</dl>
-<dl>
-<dd> &bull; <code>--default-character-set=</code><i>charset_name</i> </dd>
-<p> Use <i>charset_name</i> as the default character set. See Section 10.15, &#8220;Character Set Configuration&#8221;.</dl>
-<dl>
-<dd> &bull; <code>--default-auth=</code><i>plugin</i> </dd>
-<p> A hint about which client-side authentication plugin to use. See Section 6.2.17, &#8220;Pluggable Authentication&#8221;.</dl>
-<dl>
-<dd> &bull; <code>--defaults-extra-file=</code><i>file_name</i> </dd>
-<p> Read this option file after the global option file but (on Unix) before the user option file. If the file does not exist or is otherwise inaccessible, an error occurs. <i>file_name</i> is interpreted relative to the current directory if given as a relative path name rather than a full path name. </p>
-<p> For additional information about this and other option-file options, see Section 4.2.2.3, &#8220;Command-Line Options that Affect Option-File Handling&#8221;.</dl>
-<dl>
-<dd> &bull; <code>--defaults-file=</code><i>file_name</i> </dd>
-<p> Use only the given option file. If the file does not exist or is otherwise inaccessible, an error occurs. <i>file_name</i> is interpreted relative to the current directory if given as a relative path name rather than a full path name. </p>
-<p> Exception: Even with <code>--defaults-file</code>, client programs read .mylogin.cnf. </p>
-<p> For additional information about this and other option-file options, see Section 4.2.2.3, &#8220;Command-Line Options that Affect Option-File Handling&#8221;.</dl>
-<dl>
-<dd> &bull; <code>--defaults-group-suffix=</code><i>str</i> </dd>
-<p> Read not only the usual option groups, but also groups with the usual names and a suffix of <i>str</i>. For example, <code>mysqlimport</code> normally reads the [client] and [mysqlimport] groups. If the <code>--defaults-group-suffix=_other</code> option is given, <code>mysqlimport</code> also reads the [client_other] and [mysqlimport_other] groups. </p>
-<p> For additional information about this and other option-file options, see Section 4.2.2.3, &#8220;Command-Line Options that Affect Option-File Handling&#8221;.</dl>
-<dl>
-<dd> &bull; <code>--delete</code>, <code>-D</code> </dd>
-<p> Empty the table before importing the text file.</dl>
-<dl>
-<dd> &bull; <code>--enable-cleartext-plugin</code> </dd>
-<p> Enable the mysql_clear_password cleartext authentication plugin. (See Section 6.4.1.4, &#8220;Client-Side Cleartext Pluggable Authentication&#8221;.)</dl>
-<dl>
-<dd> &bull; <code>--fields-terminated-by=&#8230;</code>, <code>--fields-enclosed-by=&#8230;</code>, <code>--fields-optionally-enclosed-by=&#8230;</code>, <code>--fields-escaped-by=&#8230;</code> </dd>
-<p> These options have the same meaning as the corresponding clauses for LOAD DATA. See Section 13.2.7, &#8220;LOAD DATA Statement&#8221;.</dl>
-<dl>
-<dd> &bull; <code>--force</code>, <code>-f</code> </dd>
-<p> Ignore errors. For example, if a table for a text file does not exist, continue processing any remaining files. Without <code>--force</code>, <code>mysqlimport</code> exits if a table does not exist.</dl>
-<dl>
-<dd> &bull; <code>--get-server-public-key</code> </dd>
-<p> Request from the server the public key required for RSA key pair-based password exchange. This option applies to clients that authenticate with the caching_sha2_password authentication plugin. For that plugin, the server does not send the public key unless requested. This option is ignored for accounts that do not authenticate with that plugin. It is also ignored if RSA-based password exchange is not used, as is the case when the client connects to the server using a secure connection. </p>
-<p> If <code>--server-public-key-path=</code><i>file_name</i> is given and specifies a valid public key file, it takes precedence over <code>--get-server-public-key</code>. </p>
-<p> For information about the caching_sha2_password plugin, see Section 6.4.1.2, &#8220;Caching SHA-2 Pluggable Authentication&#8221;.</dl>
-<dl>
-<dd> &bull; <code>--host=</code><i>host_name</i>, <code>-h </code><i>host_name</i> </dd>
-<p> Import data to the MySQL server on the given host. The default host is localhost.</dl>
-<dl>
-<dd> &bull; <code>--ignore</code>, <code>-i</code> </dd>
-<p> See the description for the <code>--replace</code> option.</dl>
-<dl>
-<dd> &bull; <code>--ignore-lines=</code><i>N</i> </dd>
-<p> Ignore the first <i>N</i> lines of the data file.</dl>
-<dl>
-<dd> &bull; <code>--lines-terminated-by=&#8230;</code> </dd>
-<p> This option has the same meaning as the corresponding clause for LOAD DATA. For example, to import Windows files that have lines terminated with carriage return/linefeed pairs, use <code>--lines-terminated-by=&quot;
-&quot;</code>. (You might have to double the backslashes, depending on the escaping conventions of your command interpreter.) See Section 13.2.7, &#8220;LOAD DATA Statement&#8221;.</dl>
-<dl>
-<dd> &bull; <code>--local</code>, <code>-L</code> </dd>
-<p> By default, files are read by the server on the server host. With this option, <code>mysqlimport</code> reads input files locally on the client host. </p>
-<p> Successful use of LOCAL load operations within <code>mysqlimport</code> also requires that the server permits local loading; see Section 6.1.6, &#8220;Security Issues with LOAD DATA LOCAL&#8221;</dl>
-<dl>
-<dd> &bull; <code>--lock-tables</code>, <code>-l</code> </dd>
-<p> Lock <i>all</i> tables for writing before processing any text files. This ensures that all tables are synchronized on the server.</dl>
-<dl>
-<dd> &bull; <code>--login-path=</code><i>name</i> </dd>
-<p> Read options from the named login path in the .mylogin.cnf login path file. A &#8220;login path&#8221; is an option group containing options that specify which MySQL server to connect to and which account to authenticate as. To create or modify a login path file, use the <code>mysql_config_editor</code> utility. See <code><a href="/docs/linux/man/1-mysql_config_editor/">mysql_config_editor</a></code>(1). </p>
-<p> For additional information about this and other option-file options, see Section 4.2.2.3, &#8220;Command-Line Options that Affect Option-File Handling&#8221;.</dl>
-<dl>
-<dd> &bull; <code>--low-priority</code> </dd>
-<p> Use LOW_PRIORITY when loading the table. This affects only storage engines that use only table-level locking (such as MyISAM, MEMORY, and MERGE).</dl>
-<dl>
-<dd> &bull; <code>--no-defaults</code> </dd>
-<p> Do not read any option files. If program startup fails due to reading unknown options from an option file, <code>--no-defaults</code> can be used to prevent them from being read. </p>
-<p> The exception is that the .mylogin.cnf file, if it exists, is read in all cases. This permits passwords to be specified in a safer way than on the command line even when <code>--no-defaults</code> is used. (.mylogin.cnf is created by the <code>mysql_config_editor</code> utility. See <code><a href="/docs/linux/man/1-mysql_config_editor/">mysql_config_editor</a></code>(1).) </p>
-<p> For additional information about this and other option-file options, see Section 4.2.2.3, &#8220;Command-Line Options that Affect Option-File Handling&#8221;.</dl>
-<dl>
-<dd> &bull; <code>--password[=</code><i>password</i><code>]</code>, <code>-p[</code><i>password</i><code>]</code> </dd>
-<p> The password of the MySQL account used for connecting to the server. The password value is optional. If not given, <code>mysqlimport</code> prompts for one. If given, there must be <i>no space</i> between <code>--password=</code> or <code>-p</code> and the password following it. If no password option is specified, the default is to send no password. </p>
-<p> Specifying a password on the command line should be considered insecure. To avoid giving the password on the command line, use an option file. See Section 6.1.2.1, &#8220;End-User Guidelines for Password Security&#8221;. </p>
-<p> To explicitly specify that there is no password and that <code>mysqlimport</code> should not prompt for one, use the <code>--skip-password</code> option.</dl>
-<dl>
-<dd> &bull; <code>--pipe</code>, <code>-W</code> </dd>
-<p> On Windows, connect to the server using a named pipe. This option applies only if the server was started with the named_pipe system variable enabled to support named-pipe connections. In addition, the user making the connection must be a member of the Windows group specified by the named_pipe_full_access_group system variable.</dl>
-<dl>
-<dd> &bull; <code>--plugin-dir=</code><i>dir_name</i> </dd>
-<p> The directory in which to look for plugins. Specify this option if the <code>--default-auth</code> option is used to specify an authentication plugin but <code>mysqlimport</code> does not find it. See Section 6.2.17, &#8220;Pluggable Authentication&#8221;.</dl>
-<dl>
-<dd> &bull; <code>--port=</code><i>port_num</i>, <code>-P </code><i>port_num</i> </dd>
-<p> For TCP/IP connections, the port number to use.</dl>
-<dl>
-<dd> &bull; <code>--print-defaults</code> </dd>
-<p> Print the program name and all options that it gets from option files. </p>
-<p> For additional information about this and other option-file options, see Section 4.2.2.3, &#8220;Command-Line Options that Affect Option-File Handling&#8221;.</dl>
-<dl>
-<dd> &bull; <code>--protocol={TCP|SOCKET|PIPE|MEMORY}</code> </dd>
-<p> The connection protocol to use for connecting to the server. It is useful when the other connection parameters normally result in use of a protocol other than the one you want. For details on the permissible values, see Section 4.2.4, &#8220;Connecting to the MySQL Server Using Command Options&#8221;.</dl>
-<dl>
-<dd> &bull; <code>--replace</code>, <code>-r</code> </dd>
-<p> The <code>--replace</code> and <code>--ignore</code> options control handling of input rows that duplicate existing rows on unique key values. If you specify <code>--replace</code>, new rows replace existing rows that have the same unique key value. If you specify <code>--ignore</code>, input rows that duplicate an existing row on a unique key value are skipped. If you do not specify either option, an error occurs when a duplicate key value is found, and the rest of the text file is ignored.</dl>
-<dl>
-<dd> &bull; <code>--server-public-key-path=</code><i>file_name</i> </dd>
-<p> The path name to a file containing a client-side copy of the public key required by the server for RSA key pair-based password exchange. The file must be in PEM format. This option applies to clients that authenticate with the sha256_password or caching_sha2_password authentication plugin. This option is ignored for accounts that do not authenticate with one of those plugins. It is also ignored if RSA-based password exchange is not used, as is the case when the client connects to the server using a secure connection. </p>
-<p> If <code>--server-public-key-path=</code><i>file_name</i> is given and specifies a valid public key file, it takes precedence over <code>--get-server-public-key</code>. </p>
-<p> For sha256_password, this option applies only if MySQL was built using OpenSSL. </p>
-<p> For information about the sha256_password and caching_sha2_password plugins, see Section 6.4.1.3, &#8220;SHA-256 Pluggable Authentication&#8221;, and Section 6.4.1.2, &#8220;Caching SHA-2 Pluggable Authentication&#8221;.</dl>
-<dl>
-<dd> &bull; <code>--shared-memory-base-name=</code><i>name</i> </dd>
-<p> On Windows, the shared-memory name to use for connections made using shared memory to a local server. The default value is MYSQL. The shared-memory name is case-sensitive. </p>
-<p> This option applies only if the server was started with the shared_memory system variable enabled to support shared-memory connections.</dl>
-<dl>
-<dd> &bull; <code>--silent</code>, <code>-s</code> </dd>
-<p> Silent mode. Produce output only when errors occur.</dl>
-<dl>
-<dd> &bull; <code>--socket=</code><i>path</i>, <code>-S </code><i>path</i> </dd>
-<p> For connections to localhost, the Unix socket file to use, or, on Windows, the name of the named pipe to use. </p>
-<p> On Windows, this option applies only if the server was started with the named_pipe system variable enabled to support named-pipe connections. In addition, the user making the connection must be a member of the Windows group specified by the named_pipe_full_access_group system variable.</dl>
-<dl>
-<dd> &bull; <code>--ssl*</code> </dd>
-<p> Options that begin with <code>--ssl</code> specify whether to connect to the server using SSL and indicate where to find SSL keys and certificates. See the section called &#8220;Command Options for Encrypted Connections&#8221;.</dl>
-<dl>
-<dd> &bull; <code>--ssl-fips-mode={OFF|ON|STRICT}</code> Controls whether to enable FIPS mode on the client side. The <code>--ssl-fips-mode</code> option differs from other <code>--ssl-</code><i>xxx</i> options in that it is not used to establish encrypted connections, but rather to affect which cryptographic operations are permitted. See Section 6.5, &#8220;FIPS Support&#8221;. </dd>
-<p> These <code>--ssl-fips-mode</code> values are permitted: </p>
-<dl>
-<dd> &bull; OFF: Disable FIPS mode.</dd></dl>
-<dl>
-<dd> &bull; ON: Enable FIPS mode.</dd></dl>
-<dl>
-<dd> &bull; STRICT: Enable &#8220;strict&#8221; FIPS mode.</dd></dl>
-<dl>
-<dd>
-  <code>Note</code> <br/>
- If the OpenSSL FIPS Object Module is not available, the only permitted value for <code>--ssl-fips-mode</code> is OFF. In this case, setting <code>--ssl-fips-mode</code> to ON or STRICT causes the client to produce a warning at startup and to operate in non-FIPS mode. </dd>
-</dl>
-</dl>
-<dl>
-<dd> &bull; <code>--tls-ciphersuites=</code><i>ciphersuite_list</i> </dd>
-<p> The permissible ciphersuites for encrypted connections that use TLSv1.3. The value is a list of one or more colon-separated ciphersuite names. The ciphersuites that can be named for this option depend on the SSL library used to compile MySQL. For details, see Section 6.3.2, &#8220;Encrypted Connection TLS Protocols and Ciphers&#8221;. </p>
-<p> This option was added in MySQL 8.0.16.</dl>
-<dl>
-<dd> &bull; <code>--tls-version=</code><i>protocol_list</i> </dd>
-<p> The permissible TLS protocols for encrypted connections. The value is a list of one or more comma-separated protocol names. The protocols that can be named for this option depend on the SSL library used to compile MySQL. For details, see Section 6.3.2, &#8220;Encrypted Connection TLS Protocols and Ciphers&#8221;.</dl>
-<dl>
-<dd> &bull; <code>--user=</code><i>user_name</i>, <code>-u </code><i>user_name</i> </dd>
-<p> The user name of the MySQL account to use for connecting to the server.</dl>
-<dl>
-<dd> &bull; <code>--use-threads=</code><i>N</i> </dd>
-<p> Load files in parallel using <i>N</i> threads.</dl>
-<dl>
-<dd> &bull; <code>--verbose</code>, <code>-v</code> </dd>
-<p> Verbose mode. Print more information about what the program does.</dl>
-<dl>
-<dd> &bull; <code>--version</code>, <code>-V</code> </dd>
-<p> Display version information and exit.</dl>
-<dl>
-<dd> &bull; <code>--zstd-compression-level=</code><i>level</i> The compression level to use for connections to the server that use the zstd compression algorithm. The permitted levels are from 1 to 22, with larger values indicating increasing levels of compression. The default zstd compression level is 3. The compression level setting has no effect on connections that do not use zstd compression. </dd>
-<p> For more information, see Section 4.2.6, &#8220;Connection Compression Control&#8221;. </p>
-<p> This option was added in MySQL 8.0.18.</dl>
-<p> Here is a sample session that demonstrates use of <code>mysqlimport</code>: </p>
-<dl>
-<dd>
-<pre><code>
-shell &gt; mysql - e 'CREATE TABLE imptest(id INT, n VARCHAR(30))' test
-                    shell &gt;
-        ed
-            a 100 Max Sydow 101 Count Dracula
-                .w imptest.txt 32 q
-                    shell &gt; od - c imptest.txt 0000000 1 0 0  	 M a x S y d o w  
- 1 0 0000020 1  	 C o u n t D r a c u l a  
- 0000040 shell &gt;
-        mysqlimport-- local test imptest.txt
-            test.imptest : Records : 2 Deleted : 0 Skipped : 0 Warnings : 0 shell &gt; mysql - e 'SELECT * FROM imptest' test + -- -- --+-- -- -- -- -- -- -- -+ |
-    id | n |
-    +-- -- --+-- -- -- -- -- -- -- -+ | 100 | Max Sydow |
-    | 101 | Count Dracula |
-    +-- -- --+-- -- -- -- -- -- -- -+
-</code></pre>
-</dd></dl>
-<h2>COPYRIGHT</h2>
-<p> Copyright &#169; 1997, 2020, Oracle and/or its affiliates. All rights reserved. </p>
-<p> This documentation is free software; you can redistribute it and/or modify it only under the terms of the GNU General Public License as published by the Free Software Foundation; version 2 of the License. </p>
-<p> This documentation is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details. </p>
-<p> You should have received a copy of the GNU General Public License along with the program; if not, write to the Free Software Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA or see <a rel="nofollow" href="http://www.gnu.org/licenses/.">http://www.gnu.org/licenses/.</a> </p>
-<h2>SEE ALSO</h2>
-<p> For more information, please refer to the MySQL Reference Manual, which may already be installed locally and which is also available online at <a rel="nofollow" href="http://dev.mysql.com/doc/.">http://dev.mysql.com/doc/.</a></p>
-<h2>AUTHOR</h2>
-<p> Oracle Corporation (<a rel="nofollow" href="http://dev.mysql.com/">http://dev.mysql.com/</a>). </p>
+<p>mariadb-import – a data import program (mariadb-import is now a symlink to mariadb-import)</p> <h2>SYNOPSIS</h2>
+<pre><code>mariadb-import [options] db_name textfile1 ...</code></pre><h2>DESCRIPTION</h2>
+<p>The <b>mariadb-import</b> client provides a command-line interface to the LOAD DATA INFILE SQL statement. Most options to <b>mariadb-import</b> correspond directly to clauses of LOAD DATA INFILE syntax.</p>
+<p>Invoke <b>mariadb-import</b> like this:</p>
+ <pre>shell&gt; <b>mariadb-import [</b><b></b><i>options</i><b>] </b><b></b><i>db_name</i><b> </b><b></b><i>textfile1</i><b> [</b><b></b><i>textfile2</i><b> ...]</b></pre> <p>For each text file named on the command line, <b>mariadb-import</b> strips any extension from the file name and uses the result to determine the name of the table into which to import the file's contents. For example, files named patient.txt, patient.text, and patient all would be imported into a table named patient.</p>
+<p><b>mariadb-import</b> supports the following options, which can be specified on the command line or in the [mariadb-import] and [client] option file groups. <b>mariadb-import</b> also supports the options for processing option files.</p>
+
+<p>•<b>--help</b>, <b>-?</b></p><p>Display a help message and exit.</p> 
+<p>•<b>--character-sets-dir=</b><b></b><i>path</i></p><p>The directory where character sets are installed.</p> 
+<p>•<b>--columns=</b><b></b><i>column_list</i>, <b>-c </b><b></b><i>column_list</i></p><p>This option takes a comma-separated list of column names as its value. The order of the column names indicates how to match data file columns with table columns.</p> 
+<p>•<b>--compress</b>, <b>-C</b></p><p>Compress all information sent between the client and the server if both support compression.</p> 
+<p>•<b>--debug[=</b><b></b><i>debug_options</i><b>]</b>, <b>-# [</b><b></b><i>debug_options</i><b>]</b></p><p>Write a debugging log. A typical <i>debug_options</i> string is 'd:t:o,<i>file_name</i>'. The default is 'd:t:o'.</p> 
+<p>•<b>--debug-check</b></p><p>Print some debugging information when the program exits.</p> 
+<p>•<b>--debug-info</b></p><p>Print debugging information and memory and CPU usage statistics when the program exits.</p> 
+<p>•<b>--default-auth=</b><i>plugin_name</i></p><p>Default authentication client-side plugin to use.</p> 
+<p>•<b>--default-character-set=</b><b></b><i>charset_name</i></p><p>Use <i>charset_name</i> as the default character set.</p> 
+<p>•<b>--defaults-extra-file=</b><b></b><i>filename</i></p><p>Set <b></b><i>filename</i> as the file to read default options from after the global defaults files has been read. Must be given as first option.</p> 
+<p>•<b>--defaults-file=</b><b></b><i>filename</i></p><p>Set <b></b><i>filename</i> as the file to read default options from, override global defaults files. Must be given as first option.</p> 
+<p>•<b>--delete</b>, <b>-d</b></p><p>Empty the table before importing the text file.</p> 
+<p>•<b>--fields-terminated-by=...</b>, <b>--fields-enclosed-by=...</b>, <b>--fields-optionally-enclosed-by=...</b>, <b>--fields-escaped-by=...</b></p><p>These options have the same meaning as the corresponding clauses for LOAD DATA INFILE.</p> 
+<p>•<b>--force</b>, <b>-f</b></p><p>Ignore errors. For example, if a table for a text file does not exist, continue processing any remaining files. Without <b>--force</b>, <b>mariadb-import</b> exits if a table does not exist.</p> 
+<p>•<b>--host=</b><b></b><i>host_name</i>, <b>-h </b><b></b><i>host_name</i></p><p>Import data to the MariaDB server on the given host. The default host is localhost.</p> 
+<p>•<b>--ignore</b>, <b>-i</b></p><p>See the description for the <b>--replace</b> option.</p> 
+<p>•<b>--ignore-foreign-keys</b>, <b>-k</b></p><p>Disable foreign key checks while importing the data.</p> 
+<p>•<b>--ignore-lines=</b><b></b><i>N</i></p><p>Ignore the first <i>N</i> lines of the data file.</p> 
+<p>•<b>--innodb-optimize-keys</b></p><p>Create secondary indexes after data load, which speeds up loading (InnoDB only). Defaults to on; use --skip-innodb-optimize-keys to disable.</p> 
+<p>•<b>--lines-terminated-by=...</b></p><p>This option has the same meaning as the corresponding clause for LOAD DATA INFILE. For example, to import Windows files that have lines terminated with carriage return/linefeed pairs, use <b>--lines-terminated-by=&quot;\r\n&quot;</b>. (You might have to double the backslashes, depending on the escaping conventions of your command interpreter.).</p> 
+<p>•<b>--local</b>, <b>-L</b></p><p>Read input files locally from the client host.</p> 
+<p>•<b>--lock-tables</b>, <b>-l</b></p><p>Lock <i>all</i> tables for writing before processing any text files. This ensures that all tables are synchronized on the server.</p> 
+<p>•<b>--low-priority</b></p><p>Use LOW_PRIORITY when loading the table. This affects only storage engines that use only table-level locking (such as MyISAM, MEMORY, and MERGE).</p> 
+<p>•<b>--no-defaults</b></p><p>Do not read default options from any option file. This must be given as the first argument.</p> 
+<p>•<b>--parallel=</b><b></b><i>N</i>, <b>-j </b><b></b><i>N</i></p><p>Number of LOAD DATA jobs executed in parallel. --use-threads is a synonym.</p> 
+<p>•<b>--password[=</b><b></b><i>password</i><b>]</b>, <b>-p[</b><b></b><i>password</i><b>]</b></p><p>The password to use when connecting to the server. If you use the short option form (<b>-p</b>), you <i>cannot</i> have a space between the option and the password. If you omit the <i>password</i> value following the <b>--password</b> or <b>-p</b> option on the command line, <b>mariadb-import</b> prompts for one.</p>
+<p>Specifying a password on the command line should be considered insecure. You can use an option file to avoid giving the password on the command line.</p> 
+<p>•<b>--pipe</b>, <b>-W</b></p><p>On Windows, connect to the server via a named pipe. This option applies only if the server supports named-pipe connections.</p> 
+<p>•<b>--plugin-dir=</b><b></b><i>name</i></p><p> <br/> Directory for client-side plugins.</p> 
+<p>•<b>--port=</b><b></b><i>port_num</i>, <b>-P </b><b></b><i>port_num</i></p><p>The TCP/IP port number to use for the connection. Forces --protocol=tcp when specified on the command line without other connection properties.</p> 
+<p>•<b>--protocol={TCP|SOCKET|PIPE|MEMORY}</b></p><p>The connection protocol to use for connecting to the server. It is useful when the other connection parameters normally would cause a protocol to be used other than the one you want.</p> 
+<p>•<b>--print-defaults</b></p><p>Print the program argument list and exit. This must be given as the first argument.</p> 
+<p>•<b>--replace</b>, <b>-r</b></p><p>The <b>--replace</b> and <b>--ignore</b> options control handling of input rows that duplicate existing rows on unique key values. If you specify <b>--replace</b>, new rows replace existing rows that have the same unique key value. If you specify <b>--ignore</b>, input rows that duplicate an existing row on a unique key value are skipped. If you do not specify either option, an error occurs when a duplicate key value is found, and the rest of the text file is ignored.</p> 
+<p>•<b>--silent</b>, <b>-s</b></p><p>Silent mode. Produce output only when errors occur.</p> 
+<p>•<b>--socket=</b><b></b><i>path</i>, <b>-S </b><b></b><i>path</i></p><p>For connections to localhost, the Unix socket file to use, or, on Windows, the name of the named pipe to use. Forces --protocol=socket when specified on the command line without other connection properties; on Windows, forces --protocol=pipe.</p> 
+<p>•<b>--ssl</b></p><p>Enable SSL for connection (automatically enabled with other flags). Disable with <b>--skip-ssl</b>.</p> 
+<p>•<b>--ssl-ca=</b><i>name</i></p><p>CA file in PEM format (check OpenSSL docs, implies <b>--ssl</b>).</p> 
+<p>•<b>--ssl-capath=</b><i>name</i></p><p>CA directory (check OpenSSL docs, implies <b>--ssl</b>).</p> 
+<p>•<b>--ssl-cert=</b><i>name</i></p><p>X509 cert in PEM format (check OpenSSL docs, implies <b>--ssl</b>).</p> 
+<p>•<b>--ssl-cipher=</b><i>name</i></p><p>SSL cipher to use (check OpenSSL docs, implies <b>--ssl</b>).</p> 
+<p>•<b>--ssl-key=</b><i>name</i></p><p>X509 key in PEM format (check OpenSSL docs, implies <b>--ssl</b>).</p> 
+<p>•<b>--ssl-crl=</b><i>name</i></p><p>Certificate revocation list (check OpenSSL docs, implies <b>--ssl</b>).</p> 
+<p>•<b>--ssl-crlpath=</b><i>name</i></p><p>Certificate revocation list path (check OpenSSL docs, implies <b>--ssl</b>).</p> 
+<p>•<b>--ssl-verify-server-cert</b></p><p>Verify server's &quot;Common Name&quot; in its cert against hostname used when connecting. This option is disabled by default.</p> 
+<p>•<b>--user=</b><b></b><i>user_name</i>, <b>-u </b><b></b><i>user_name</i></p><p>The MariaDB user name to use when connecting to the server.</p> 
+<p>•<b>--use-threads=</b><b></b><i>N</i></p><p>Load files in parallel using <i>N</i> threads. Synonym for -j, --parallel=num</p> 
+<p>•<b>--verbose</b>, <b>-v</b></p><p>Verbose mode. Print more information about what the program does.</p> 
+<p>•<b>--version</b>, <b>-V</b></p><p>Display version information and exit.</p> <p>Here is a sample session that demonstrates use of <b>mariadb-import</b>:</p>
+ <pre>shell&gt; <b>mariadb -e 'CREATE TABLE imptest(id INT, n VARCHAR(30))' test</b>
+shell&gt; <b>ed</b>
+a
+100     Max Sydow
+101     Count Dracula
+.
+w imptest.txt
+32
+q
+shell&gt; <b>od -c imptest.txt</b>
+0000000   1   0   0  \t   M   a   x       S   y   d   o   w  \n   1   0
+0000020   1  \t   C   o   u   n   t       D   r   a   c   u   l   a  \n
+0000040
+shell&gt; <b>mariadb-import --local test imptest.txt</b>
+test.imptest: Records: 2  Deleted: 0  Skipped: 0  Warnings: 0
+shell&gt; <b>mariadb -e 'SELECT * FROM imptest' test</b>
++------+---------------+
+| id   | n             |
++------+---------------+
+|  100 | Max Sydow     |
+|  101 | Count Dracula |
++------+---------------+</pre> <h2>COPYRIGHT</h2>
+<p>Copyright 2007-2008 MySQL AB, 2008-2010 Sun Microsystems, Inc., 2010-2025 MariaDB Foundation</p>
+<p>This documentation is free software; you can redistribute it and/or modify it only under the terms of the GNU General Public License as published by the Free Software Foundation; version 2 of the License.</p>
+<p>This documentation is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details.</p>
+<p>You should have received a copy of the GNU General Public License along with the program; if not, write to the Free Software Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1335 USA or see http://www.gnu.org/licenses/.</p>
+ <h2>SEE ALSO</h2>
+<p>For more information, please refer to the MariaDB Documentation, available online at https://mariadb.com/docs/</p> <h2>AUTHOR</h2>
+<p>MariaDB Foundation (http://www.mariadb.org/).</p>

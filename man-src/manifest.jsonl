@@ -7358,7 +7358,7 @@
 {"id": 298406, "section": "1", "name": "modemtest", "url": "/docs/linux/man/1-modemtest/", "title": "modemtest(1)", "description": ""}
 {"id": 298407, "section": "1", "name": "modhex", "url": "/docs/linux/man/1-modhex/", "title": "modhex(1)", "description": "modhex – convert data to/from modhex encoding"}
 {"id": 298408, "section": "1", "name": "modifyrepo", "url": "/docs/linux/man/1-modifyrepo/", "title": "modifyrepo(1)", "description": "modifyrepo – Modify a repomd (xml-rpm-metadata) repository"}
-{"id": 298409, "section": "1", "name": "modpods", "url": "/docs/linux/man/1-modpods/", "title": "modpods(1)", "description": ""}
+{"id": 298409, "section": "1", "name": "modpods", "url": "/docs/linux/man/1-modpods/", "title": "modpods(1)", "description": "modpods – print out paths for the standard modules"}
 {"id": 298410, "section": "1", "name": "module-starter", "url": "/docs/linux/man/1-module-starter/", "title": "module-starter(1)", "description": ""}
 {"id": 298411, "section": "1", "name": "module", "url": "/docs/linux/man/1-module/", "title": "module(1)", "description": "module – command interface to the Modules package"}
 {"id": 298412, "section": "1", "name": "module_info", "url": "/docs/linux/man/1-module_info/", "title": "module_info(1)", "description": "module_info – find information about modules"}
@@ -7704,34 +7704,34 @@
 {"id": 298754, "section": "1", "name": "myproxy-logon", "url": "/docs/linux/man/1-myproxy-logon/", "title": "myproxy-logon(1)", "description": "myproxy-logon – retrieve a credential"}
 {"id": 298755, "section": "1", "name": "myproxy-retrieve", "url": "/docs/linux/man/1-myproxy-retrieve/", "title": "myproxy-retrieve(1)", "description": "myproxy-retrieve – retrieve an end-entity credential"}
 {"id": 298756, "section": "1", "name": "myproxy-store", "url": "/docs/linux/man/1-myproxy-store/", "title": "myproxy-store(1)", "description": "myproxy-store – store end-entity credential for later retrieval"}
-{"id": 298757, "section": "1", "name": "mysql", "url": "/docs/linux/man/1-mysql/", "title": "mysql(1)", "description": "mysql – the MySQL command-line client"}
+{"id": 298757, "section": "1", "name": "mysql", "url": "/docs/linux/man/1-mysql/", "title": "mysql(1)", "description": "mariadb – the MariaDB command-line tool (mysql is now a symlink to mariadb)"}
 {"id": 298758, "section": "1", "name": "mysql-server", "url": "/docs/linux/man/1-mysql-server/", "title": "mysql-server(1)", "description": "mysql.server – MariaDB server startup script"}
 {"id": 298759, "section": "1", "name": "mysql_client_test", "url": "/docs/linux/man/1-mysql_client_test/", "title": "mysql_client_test(1)", "description": "mysql_client_test – test client API mysql_client_test_embedded – test client API for embedded server"}
 {"id": 298760, "section": "1", "name": "mysql_client_test_embedded", "url": "/docs/linux/man/1-mysql_client_test_embedded/", "title": "mysql_client_test_embedded(1)", "description": "mysql_client_test – test client API mysql_client_test_embedded – test client API for embedded server"}
 {"id": 298761, "section": "1", "name": "mysql_config", "url": "/docs/linux/man/1-mysql_config/", "title": "mysql_config(1)", "description": "mysql_config – get compile options for compiling clients"}
 {"id": 298762, "section": "1", "name": "mysql_config_editor", "url": "/docs/linux/man/1-mysql_config_editor/", "title": "mysql_config_editor(1)", "description": "mysql_config_editor – configure authentication information for connecting to MySQL server"}
-{"id": 298763, "section": "1", "name": "mysql_convert_table_format", "url": "/docs/linux/man/1-mysql_convert_table_format/", "title": "mysql_convert_table_format(1)", "description": "mysql_convert_table_format – convert tables to use a given storage engine"}
+{"id": 298763, "section": "1", "name": "mysql_convert_table_format", "url": "/docs/linux/man/1-mysql_convert_table_format/", "title": "mysql_convert_table_format(1)", "description": "mariadb-convert-table-format – convert tables to use a given storage engine (mariadb-convert-table-format is now a symlink to mariadb-convert-table-format)"}
 {"id": 298764, "section": "1", "name": "mysql_embedded", "url": "/docs/linux/man/1-mysql_embedded/", "title": "mysql_embedded(1)", "description": "mysql – the MySQL command-line client"}
-{"id": 298765, "section": "1", "name": "mysql_find_rows", "url": "/docs/linux/man/1-mysql_find_rows/", "title": "mysql_find_rows(1)", "description": "mysql_find_rows – extract SQL statements from files"}
-{"id": 298766, "section": "1", "name": "mysql_fix_extensions", "url": "/docs/linux/man/1-mysql_fix_extensions/", "title": "mysql_fix_extensions(1)", "description": "mysql_fix_extensions – normalize table file name extensions"}
+{"id": 298765, "section": "1", "name": "mysql_find_rows", "url": "/docs/linux/man/1-mysql_find_rows/", "title": "mysql_find_rows(1)", "description": "mariadb-find-rows – extract SQL statements from files (mariadb-find-rows is now a symlink to mariadb-find-rows)"}
+{"id": 298766, "section": "1", "name": "mysql_fix_extensions", "url": "/docs/linux/man/1-mysql_fix_extensions/", "title": "mysql_fix_extensions(1)", "description": "mariadb-fix-extensions – normalize table file name extensions (mariadb-fix-extensions is now a symlink to mariadb-fix-extensions)"}
 {"id": 298767, "section": "1", "name": "mysql_fix_privilege_tables", "url": "/docs/linux/man/1-mysql_fix_privilege_tables/", "title": "mysql_fix_privilege_tables(1)", "description": "mysql_fix_privilege_tables – upgrade MySQL system tables"}
 {"id": 298768, "section": "1", "name": "mysql_install_db", "url": "/docs/linux/man/1-mysql_install_db/", "title": "mysql_install_db(1)", "description": "mysql_install_db – initialize MySQL data directory"}
-{"id": 298769, "section": "1", "name": "mysql_plugin", "url": "/docs/linux/man/1-mysql_plugin/", "title": "mysql_plugin(1)", "description": "mysql_plugin – configure MySQL server plugins"}
-{"id": 298770, "section": "1", "name": "mysql_secure_installation", "url": "/docs/linux/man/1-mysql_secure_installation/", "title": "mysql_secure_installation(1)", "description": "mysql_secure_installation – improve MySQL installation security"}
-{"id": 298771, "section": "1", "name": "mysql_setpermission", "url": "/docs/linux/man/1-mysql_setpermission/", "title": "mysql_setpermission(1)", "description": "mysql_setpermission – interactively set permissions in grant tables"}
+{"id": 298769, "section": "1", "name": "mysql_plugin", "url": "/docs/linux/man/1-mysql_plugin/", "title": "mysql_plugin(1)", "description": "mariadb-plugin – configure MariaDB server plugins (mariadb-plugin is now a symlink to mariadb-plugin)"}
+{"id": 298770, "section": "1", "name": "mysql_secure_installation", "url": "/docs/linux/man/1-mysql_secure_installation/", "title": "mysql_secure_installation(1)", "description": "mariadb-secure-installation – improve MariaDB installation security (mariadb-secure-installation is now a symlink to mariadb-secure-installation)"}
+{"id": 298771, "section": "1", "name": "mysql_setpermission", "url": "/docs/linux/man/1-mysql_setpermission/", "title": "mysql_setpermission(1)", "description": "mariadb-setpermission – interactively set permissions in grant tables (mariadb-setpermission is now a symlink to mariadb-setpermission)"}
 {"id": 298772, "section": "1", "name": "mysql_ssl_rsa_setup", "url": "/docs/linux/man/1-mysql_ssl_rsa_setup/", "title": "mysql_ssl_rsa_setup(1)", "description": "mysql_ssl_rsa_setup – create SSL/RSA files"}
-{"id": 298773, "section": "1", "name": "mysql_tzinfo_to_sql", "url": "/docs/linux/man/1-mysql_tzinfo_to_sql/", "title": "mysql_tzinfo_to_sql(1)", "description": "mysql_tzinfo_to_sql – load the time zone tables"}
+{"id": 298773, "section": "1", "name": "mysql_tzinfo_to_sql", "url": "/docs/linux/man/1-mysql_tzinfo_to_sql/", "title": "mysql_tzinfo_to_sql(1)", "description": "mariadb-tzinfo-to-sql – load the time zone tables (mariadb-tzinfo-to-sql is now a symlink to mariadb-tzinfo-to-sql)"}
 {"id": 298774, "section": "1", "name": "mysql_upgrade", "url": "/docs/linux/man/1-mysql_upgrade/", "title": "mysql_upgrade(1)", "description": "mysql_upgrade – check and upgrade MySQL tables"}
-{"id": 298775, "section": "1", "name": "mysql_waitpid", "url": "/docs/linux/man/1-mysql_waitpid/", "title": "mysql_waitpid(1)", "description": "mysql_waitpid – kill process and wait for its termination"}
+{"id": 298775, "section": "1", "name": "mysql_waitpid", "url": "/docs/linux/man/1-mysql_waitpid/", "title": "mysql_waitpid(1)", "description": "mariadb-waitpid – kill process and wait for its termination (mariadb-waitpid is now a symlink to mariadb-waitpid)"}
 {"id": 298776, "section": "1", "name": "mysql_zap", "url": "/docs/linux/man/1-mysql_zap/", "title": "mysql_zap(1)", "description": "mysql_zap – kill processes that match a pattern"}
-{"id": 298777, "section": "1", "name": "mysqlaccess", "url": "/docs/linux/man/1-mysqlaccess/", "title": "mysqlaccess(1)", "description": "mysqlaccess – client for checking access privileges"}
-{"id": 298778, "section": "1", "name": "mysqladmin", "url": "/docs/linux/man/1-mysqladmin/", "title": "mysqladmin(1)", "description": "mysqladmin – client for administering a MySQL server"}
-{"id": 298779, "section": "1", "name": "mysqlanalyze", "url": "/docs/linux/man/1-mysqlanalyze/", "title": "mysqlanalyze(1)", "description": "mysqlcheck – a table maintenance program"}
+{"id": 298777, "section": "1", "name": "mysqlaccess", "url": "/docs/linux/man/1-mysqlaccess/", "title": "mysqlaccess(1)", "description": "mariadb-access – client for checking access privileges (mariadb-access is now a symlink to mariadb-access)"}
+{"id": 298778, "section": "1", "name": "mysqladmin", "url": "/docs/linux/man/1-mysqladmin/", "title": "mysqladmin(1)", "description": "mariadb-admin – client for administering a MariaDB server (mariadb-admin is now a symlink to mariadb-admin)"}
+{"id": 298779, "section": "1", "name": "mysqlanalyze", "url": "/docs/linux/man/1-mysqlanalyze/", "title": "mysqlanalyze(1)", "description": "mariadb-check – a table maintenance program (mariadb-check is now a symlink to mariadb-check)"}
 {"id": 298780, "section": "1", "name": "mysqlauditadmin", "url": "/docs/linux/man/1-mysqlauditadmin/", "title": "mysqlauditadmin(1)", "description": "mysqlauditadmin – Maintain the audit log"}
 {"id": 298781, "section": "1", "name": "mysqlauditgrep", "url": "/docs/linux/man/1-mysqlauditgrep/", "title": "mysqlauditgrep(1)", "description": "mysqlauditgrep – Search an audit log"}
-{"id": 298782, "section": "1", "name": "mysqlbinlog", "url": "/docs/linux/man/1-mysqlbinlog/", "title": "mysqlbinlog(1)", "description": "mysqlbinlog – utility for processing binary log files"}
+{"id": 298782, "section": "1", "name": "mysqlbinlog", "url": "/docs/linux/man/1-mysqlbinlog/", "title": "mysqlbinlog(1)", "description": "mariadb-binlog – utility for processing binary log files (mariadb-binlog is now a symlink to mariadb-binlog)"}
 {"id": 298783, "section": "1", "name": "mysqlbug", "url": "/docs/linux/man/1-mysqlbug/", "title": "mysqlbug(1)", "description": "mysqlbug – generate bug report"}
-{"id": 298784, "section": "1", "name": "mysqlcheck", "url": "/docs/linux/man/1-mysqlcheck/", "title": "mysqlcheck(1)", "description": "mysqlcheck – a table maintenance program"}
+{"id": 298784, "section": "1", "name": "mysqlcheck", "url": "/docs/linux/man/1-mysqlcheck/", "title": "mysqlcheck(1)", "description": "mariadb-check – a table maintenance program (mariadb-check is now a symlink to mariadb-check)"}
 {"id": 298785, "section": "1", "name": "mysqld_multi", "url": "/docs/linux/man/1-mysqld_multi/", "title": "mysqld_multi(1)", "description": "mysqld_multi – manage multiple MySQL servers"}
 {"id": 298786, "section": "1", "name": "mysqld_safe", "url": "/docs/linux/man/1-mysqld_safe/", "title": "mysqld_safe(1)", "description": "mysqld_safe – MySQL server startup script"}
 {"id": 298787, "section": "1", "name": "mysqldbcompare", "url": "/docs/linux/man/1-mysqldbcompare/", "title": "mysqldbcompare(1)", "description": "mysqldbcompare – Compare Two Databases and Identify Differences"}
@@ -7740,26 +7740,26 @@
 {"id": 298790, "section": "1", "name": "mysqldbimport", "url": "/docs/linux/man/1-mysqldbimport/", "title": "mysqldbimport(1)", "description": "mysqldbimport – Import Object Definitions or Data into a Databases"}
 {"id": 298791, "section": "1", "name": "mysqldiff", "url": "/docs/linux/man/1-mysqldiff/", "title": "mysqldiff(1)", "description": "mysqldiff – Identify Differences Among Database Objects"}
 {"id": 298792, "section": "1", "name": "mysqldiskusage", "url": "/docs/linux/man/1-mysqldiskusage/", "title": "mysqldiskusage(1)", "description": "mysqldiskusage – Show Database Disk Usage"}
-{"id": 298793, "section": "1", "name": "mysqldump", "url": "/docs/linux/man/1-mysqldump/", "title": "mysqldump(1)", "description": "mysqldump – a database backup program"}
-{"id": 298794, "section": "1", "name": "mysqldumpslow", "url": "/docs/linux/man/1-mysqldumpslow/", "title": "mysqldumpslow(1)", "description": "mysqldumpslow – Summarize slow query log files"}
+{"id": 298793, "section": "1", "name": "mysqldump", "url": "/docs/linux/man/1-mysqldump/", "title": "mysqldump(1)", "description": "mariadb-dump – a database backup program (mariadb-dump is now a symlink to mariadb-dump)"}
+{"id": 298794, "section": "1", "name": "mysqldumpslow", "url": "/docs/linux/man/1-mysqldumpslow/", "title": "mysqldumpslow(1)", "description": "mariadb-dumpslow – Summarize slow query log files (mariadb-dumpslow is now a symlink to mariadb-dumpslow)"}
 {"id": 298795, "section": "1", "name": "mysqlfailover", "url": "/docs/linux/man/1-mysqlfailover/", "title": "mysqlfailover(1)", "description": "mysqlfailover – Automatic replication failover"}
-{"id": 298796, "section": "1", "name": "mysqlhotcopy", "url": "/docs/linux/man/1-mysqlhotcopy/", "title": "mysqlhotcopy(1)", "description": "mysqlhotcopy – a database backup program"}
-{"id": 298797, "section": "1", "name": "mysqlimport", "url": "/docs/linux/man/1-mysqlimport/", "title": "mysqlimport(1)", "description": "mysqlimport – a data import program"}
+{"id": 298796, "section": "1", "name": "mysqlhotcopy", "url": "/docs/linux/man/1-mysqlhotcopy/", "title": "mysqlhotcopy(1)", "description": "mariadb-hotcopy – a database backup program (mariadb-hotcopy is now a symlink to mariadb-hotcopy)"}
+{"id": 298797, "section": "1", "name": "mysqlimport", "url": "/docs/linux/man/1-mysqlimport/", "title": "mysqlimport(1)", "description": "mariadb-import – a data import program (mariadb-import is now a symlink to mariadb-import)"}
 {"id": 298798, "section": "1", "name": "mysqlindexcheck", "url": "/docs/linux/man/1-mysqlindexcheck/", "title": "mysqlindexcheck(1)", "description": "mysqlindexcheck – Identify Potentially Redundant Table Indexes"}
 {"id": 298799, "section": "1", "name": "mysqlman", "url": "/docs/linux/man/1-mysqlman/", "title": "mysqlman(1)", "description": ""}
 {"id": 298800, "section": "1", "name": "mysqlmetagrep", "url": "/docs/linux/man/1-mysqlmetagrep/", "title": "mysqlmetagrep(1)", "description": "mysqlmetagrep – Search Database Object Definitions"}
-{"id": 298801, "section": "1", "name": "mysqloptimize", "url": "/docs/linux/man/1-mysqloptimize/", "title": "mysqloptimize(1)", "description": "mysqlcheck – a table maintenance program"}
+{"id": 298801, "section": "1", "name": "mysqloptimize", "url": "/docs/linux/man/1-mysqloptimize/", "title": "mysqloptimize(1)", "description": "mariadb-check – a table maintenance program (mariadb-check is now a symlink to mariadb-check)"}
 {"id": 298802, "section": "1", "name": "mysqlprocgrep", "url": "/docs/linux/man/1-mysqlprocgrep/", "title": "mysqlprocgrep(1)", "description": "mysqlprocgrep – Search Server Process Lists"}
 {"id": 298803, "section": "1", "name": "mysqlpump", "url": "/docs/linux/man/1-mysqlpump/", "title": "mysqlpump(1)", "description": "mysqlpump – a database backup program"}
-{"id": 298804, "section": "1", "name": "mysqlrepair", "url": "/docs/linux/man/1-mysqlrepair/", "title": "mysqlrepair(1)", "description": "mysqlcheck – a table maintenance program"}
+{"id": 298804, "section": "1", "name": "mysqlrepair", "url": "/docs/linux/man/1-mysqlrepair/", "title": "mysqlrepair(1)", "description": "mariadb-check – a table maintenance program (mariadb-check is now a symlink to mariadb-check)"}
 {"id": 298805, "section": "1", "name": "mysqlreplicate", "url": "/docs/linux/man/1-mysqlreplicate/", "title": "mysqlreplicate(1)", "description": "mysqlreplicate – Set Up and Start Replication Between Two Servers"}
 {"id": 298806, "section": "1", "name": "mysqlreport", "url": "/docs/linux/man/1-mysqlreport/", "title": "mysqlreport(1)", "description": "mysqlreport – Makes a friendly report of important MySQL status values"}
 {"id": 298807, "section": "1", "name": "mysqlrpladmin", "url": "/docs/linux/man/1-mysqlrpladmin/", "title": "mysqlrpladmin(1)", "description": "mysqlrpladmin – Administration utility for MySQL replication"}
 {"id": 298808, "section": "1", "name": "mysqlrplcheck", "url": "/docs/linux/man/1-mysqlrplcheck/", "title": "mysqlrplcheck(1)", "description": "mysqlrplcheck – Check Replication Prerequisitiess"}
 {"id": 298809, "section": "1", "name": "mysqlrplshow", "url": "/docs/linux/man/1-mysqlrplshow/", "title": "mysqlrplshow(1)", "description": "mysqlrplshow – Show Slaves for Master Server"}
 {"id": 298810, "section": "1", "name": "mysqlserverinfo", "url": "/docs/linux/man/1-mysqlserverinfo/", "title": "mysqlserverinfo(1)", "description": "mysqlserverinfo – Display Common Diagnostic Information from a Server"}
-{"id": 298811, "section": "1", "name": "mysqlshow", "url": "/docs/linux/man/1-mysqlshow/", "title": "mysqlshow(1)", "description": "mysqlshow – display database, table, and column information"}
-{"id": 298812, "section": "1", "name": "mysqlslap", "url": "/docs/linux/man/1-mysqlslap/", "title": "mysqlslap(1)", "description": "mysqlslap – load emulation client"}
+{"id": 298811, "section": "1", "name": "mysqlshow", "url": "/docs/linux/man/1-mysqlshow/", "title": "mysqlshow(1)", "description": "mariadb-show – display database, table, and column information (mariadb-show is now a symlink to mariadb-show)"}
+{"id": 298812, "section": "1", "name": "mysqlslap", "url": "/docs/linux/man/1-mysqlslap/", "title": "mysqlslap(1)", "description": "mariadb-slap – load emulation client (mariadb-slap is now a symlink to mariadb-slap)"}
 {"id": 298813, "section": "1", "name": "mysqltest", "url": "/docs/linux/man/1-mysqltest/", "title": "mysqltest(1)", "description": "mysqltest – program to run test cases mysqltest_embedded – program to run embedded test cases"}
 {"id": 298814, "section": "1", "name": "mysqltest_embedded", "url": "/docs/linux/man/1-mysqltest_embedded/", "title": "mysqltest_embedded(1)", "description": "mysqltest – program to run test cases mysqltest_embedded – program to run embedded test cases"}
 {"id": 298815, "section": "1", "name": "mysqluc", "url": "/docs/linux/man/1-mysqluc/", "title": "mysqluc(1)", "description": "mysqluc – Command line client for running MySQL Utilities"}
@@ -7888,7 +7888,7 @@
 {"id": 298938, "section": "1", "name": "ndisasm", "url": "/docs/linux/man/1-ndisasm/", "title": "ndisasm(1)", "description": "ndisasm – the Netwide Disassembler, an 80x86 binary file disassembler"}
 {"id": 298939, "section": "1", "name": "ndmetis", "url": "/docs/linux/man/1-ndmetis/", "title": "ndmetis(1)", "description": "ndmetis – Computes a fill-reducing ordering of the vertices of the graph using multilevel nested dissection."}
 {"id": 298940, "section": "1", "name": "ndrdump", "url": "/docs/linux/man/1-ndrdump/", "title": "ndrdump(1)", "description": "ndrdump – DCE/RPC Packet Parser and Dumper"}
-{"id": 298941, "section": "1", "name": "nearblack", "url": "/docs/linux/man/1-nearblack/", "title": "nearblack(1)", "description": "nearblack – nearblack convert nearly black/white borders to black"}
+{"id": 298941, "section": "1", "name": "nearblack", "url": "/docs/linux/man/1-nearblack/", "title": "nearblack(1)", "description": "nearblack – Convert nearly black/white borders to black."}
 {"id": 298942, "section": "1", "name": "nearneighbor", "url": "/docs/linux/man/1-nearneighbor/", "title": "nearneighbor(1)", "description": "nearneighbor – \"Grid table data using a \"\"Nearest neighbor\"\" algorithm\""}
 {"id": 298943, "section": "1", "name": "neato", "url": "/docs/linux/man/1-neato/", "title": "neato(1)", "description": "dot – filter for drawing directed graphs neato – filter for drawing undirected graphs twopi - filter for radial layouts of graphs circo - filter for circular layout of graphs fdp - filter for drawing undirected graphs sfdp - filter for drawing large undirected graphs patchwork - filter for squarified tree maps osage - filter for array-based layouts"}
 {"id": 298944, "section": "1", "name": "needs-restarting", "url": "/docs/linux/man/1-needs-restarting/", "title": "needs-restarting(1)", "description": "needs-restarting – report running processes that have been updated"}
@@ -8363,11 +8363,11 @@
 {"id": 299413, "section": "1", "name": "ogmmerge", "url": "/docs/linux/man/1-ogmmerge/", "title": "ogmmerge(1)", "description": "ogmmerge – Merge multimedia streams into an OGG/OGM file"}
 {"id": 299414, "section": "1", "name": "ogmsplit", "url": "/docs/linux/man/1-ogmsplit/", "title": "ogmsplit(1)", "description": "ogmsplit – Split OGG/OGM files into sevaral smaller OGG/OGM files"}
 {"id": 299415, "section": "1", "name": "ogonkify", "url": "/docs/linux/man/1-ogonkify/", "title": "ogonkify(1)", "description": "ogonkify – international support for PostScript"}
-{"id": 299416, "section": "1", "name": "ogr2ogr", "url": "/docs/linux/man/1-ogr2ogr/", "title": "ogr2ogr(1)", "description": "ogr2ogr – ogr2ogr converts simple features data between file formats"}
+{"id": 299416, "section": "1", "name": "ogr2ogr", "url": "/docs/linux/man/1-ogr2ogr/", "title": "ogr2ogr(1)", "description": "ogr2ogr – Converts simple features data between file formats."}
 {"id": 299417, "section": "1", "name": "ogr_utilities", "url": "/docs/linux/man/1-ogr_utilities/", "title": "ogr_utilities(1)", "description": "ogr_utilities – OGR Utility Programs The following utilities are distributed as part of the OGR Simple Features toolkit:"}
-{"id": 299418, "section": "1", "name": "ogrinfo", "url": "/docs/linux/man/1-ogrinfo/", "title": "ogrinfo(1)", "description": "ogrinfo – ogrinfo lists information about an OGR supported data source"}
-{"id": 299419, "section": "1", "name": "ogrlineref", "url": "/docs/linux/man/1-ogrlineref/", "title": "ogrlineref(1)", "description": "ogrlineref – ogrlineref The utility can be used for:"}
-{"id": 299420, "section": "1", "name": "ogrtindex", "url": "/docs/linux/man/1-ogrtindex/", "title": "ogrtindex(1)", "description": "ogrtindex – ogrtindex creates a tileindex"}
+{"id": 299418, "section": "1", "name": "ogrinfo", "url": "/docs/linux/man/1-ogrinfo/", "title": "ogrinfo(1)", "description": "ogrinfo – Lists information about an OGR-supported data source."}
+{"id": 299419, "section": "1", "name": "ogrlineref", "url": "/docs/linux/man/1-ogrlineref/", "title": "ogrlineref(1)", "description": "ogrlineref – Create linear reference and provide some calculations using it."}
+{"id": 299420, "section": "1", "name": "ogrtindex", "url": "/docs/linux/man/1-ogrtindex/", "title": "ogrtindex(1)", "description": "ogrtindex – Creates a tileindex."}
 {"id": 299421, "section": "1", "name": "ohdomainlist", "url": "/docs/linux/man/1-ohdomainlist/", "title": "ohdomainlist(1)", "description": "ohdomainlist – A openhpi sample application that shows information about domains on the level of the openhpi base library."}
 {"id": 299422, "section": "1", "name": "ohhandler", "url": "/docs/linux/man/1-ohhandler/", "title": "ohhandler(1)", "description": "ohhandler – An openhpi sample application that uses the openhpi additional interfaces to control openhpi configuration. That is plugins can be loaded, plugin instances (handlers) created, unloaded ..."}
 {"id": 299423, "section": "1", "name": "ohparam", "url": "/docs/linux/man/1-ohparam/", "title": "ohparam(1)", "description": "ohparam – An openhpi sample application that uses the openhpi additional interface to control openhpi configuration parameters"}
@@ -8470,7 +8470,7 @@
 {"id": 299521, "section": "1", "name": "oprofile", "url": "/docs/linux/man/1-oprofile/", "title": "oprofile(1)", "description": "oprofile – a system-wide profiler"}
 {"id": 299522, "section": "1", "name": "opt-14", "url": "/docs/linux/man/1-opt-14/", "title": "opt-14(1)", "description": "opt – LLVM optimizer"}
 {"id": 299523, "section": "1", "name": "opt", "url": "/docs/linux/man/1-opt/", "title": "opt(1)", "description": "opt – LLVM optimizer"}
-{"id": 299524, "section": "1", "name": "optex", "url": "/docs/linux/man/1-optex/", "title": "optex(1)", "description": "optex – OPmac and Plain TeX for LuaTeX engine."}
+{"id": 299524, "section": "1", "name": "optex", "url": "/docs/linux/man/1-optex/", "title": "optex(1)", "description": "optex – OPmac and Plain TeX for LuaHBTeX engine."}
 {"id": 299525, "section": "1", "name": "optipng", "url": "/docs/linux/man/1-optipng/", "title": "optipng(1)", "description": "optipng – optimize Portable Network Graphics (PNG) files"}
 {"id": 299526, "section": "1", "name": "opusdec", "url": "/docs/linux/man/1-opusdec/", "title": "opusdec(1)", "description": "opusdec – decode audio in Opus format to Wave or raw PCM"}
 {"id": 299527, "section": "1", "name": "opusenc", "url": "/docs/linux/man/1-opusenc/", "title": "opusenc(1)", "description": "opusenc – encode audio into the Opus format"}
@@ -8806,7 +8806,7 @@
 {"id": 299859, "section": "1", "name": "pcretest", "url": "/docs/linux/man/1-pcretest/", "title": "pcretest(1)", "description": "pcretest – a program for testing Perl-compatible regular expressions."}
 {"id": 299860, "section": "1", "name": "pcsc-spy", "url": "/docs/linux/man/1-pcsc-spy/", "title": "pcsc-spy(1)", "description": "pcsc-spy – A PC/SC spy command"}
 {"id": 299861, "section": "1", "name": "pcsc_scan", "url": "/docs/linux/man/1-pcsc_scan/", "title": "pcsc_scan(1)", "description": "pcsc_scan – regularly scans every PC/SC readers connected to the host"}
-{"id": 299862, "section": "1", "name": "pct2rgb", "url": "/docs/linux/man/1-pct2rgb/", "title": "pct2rgb(1)", "description": "pct2rgb – pct2rgb.py Convert an 8bit paletted image to 24bit RGB"}
+{"id": 299862, "section": "1", "name": "pct2rgb", "url": "/docs/linux/man/1-pct2rgb/", "title": "pct2rgb(1)", "description": "pct2rgb – Convert an 8bit paletted image to 24bit RGB."}
 {"id": 299863, "section": "1", "name": "pcxtoppm", "url": "/docs/linux/man/1-pcxtoppm/", "title": "pcxtoppm(1)", "description": "pcxtoppm – convert a PCX file into a PPM image"}
 {"id": 299864, "section": "1", "name": "pdb", "url": "/docs/linux/man/1-pdb/", "title": "pdb(1)", "description": "pdb2.7 – the Python debugger"}
 {"id": 299865, "section": "1", "name": "pdb2-7", "url": "/docs/linux/man/1-pdb2-7/", "title": "pdb2-7(1)", "description": "pdb2.7 – the Python debugger"}
@@ -8840,7 +8840,7 @@
 {"id": 299893, "section": "1", "name": "pdfimages", "url": "/docs/linux/man/1-pdfimages/", "title": "pdfimages(1)", "description": "pdfimages – Portable Document Format (PDF) image extractor (version 3.03)"}
 {"id": 299894, "section": "1", "name": "pdfinfo", "url": "/docs/linux/man/1-pdfinfo/", "title": "pdfinfo(1)", "description": "pdfinfo – Portable Document Format (PDF) document information extractor (version 3.03)"}
 {"id": 299895, "section": "1", "name": "pdfjadetex", "url": "/docs/linux/man/1-pdfjadetex/", "title": "pdfjadetex(1)", "description": "pdfjadetex – PDF output from JadeTeX"}
-{"id": 299896, "section": "1", "name": "pdfjam", "url": "/docs/linux/man/1-pdfjam/", "title": "pdfjam(1)", "description": ""}
+{"id": 299896, "section": "1", "name": "pdfjam", "url": "/docs/linux/man/1-pdfjam/", "title": "pdfjam(1)", "description": "pdfjam – A shell script for manipulating PDF files"}
 {"id": 299897, "section": "1", "name": "pdflatex-dev", "url": "/docs/linux/man/1-pdflatex-dev/", "title": "pdflatex-dev(1)", "description": "latex-dev, pdflatex-dev, xelatex-dev, lualatex-dev, dvilualatex-dev, platex-dev, uplatex-dev – release candidate LaTeX testing"}
 {"id": 299898, "section": "1", "name": "pdflatex", "url": "/docs/linux/man/1-pdflatex/", "title": "pdflatex(1)", "description": "pdftex, pdfetex – PDF output from TeX"}
 {"id": 299899, "section": "1", "name": "pdfmex", "url": "/docs/linux/man/1-pdfmex/", "title": "pdfmex(1)", "description": "pdftex – PDF output from TeX"}
@@ -9167,7 +9167,7 @@
 {"id": 300220, "section": "1", "name": "perlxstut", "url": "/docs/linux/man/1-perlxstut/", "title": "perlxstut(1)", "description": "perlxstut – Tutorial for writing XSUBs"}
 {"id": 300221, "section": "1", "name": "perlxstypemap", "url": "/docs/linux/man/1-perlxstypemap/", "title": "perlxstypemap(1)", "description": "perlxstypemap – Perl XS C/Perl type mapping"}
 {"id": 300222, "section": "1", "name": "permview", "url": "/docs/linux/man/1-permview/", "title": "permview(1)", "description": "permview – Viewer for declarative security permission sets inside assemblies."}
-{"id": 300223, "section": "1", "name": "perror", "url": "/docs/linux/man/1-perror/", "title": "perror(1)", "description": "perror – display MySQL error message information"}
+{"id": 300223, "section": "1", "name": "perror", "url": "/docs/linux/man/1-perror/", "title": "perror(1)", "description": "perror – explain error codes"}
 {"id": 300224, "section": "1", "name": "pf-localization", "url": "/docs/linux/man/1-pf-localization/", "title": "pf-localization(1)", "description": "pf-localization – MonteCarlo mobile robot localization"}
 {"id": 300225, "section": "1", "name": "pf2afm", "url": "/docs/linux/man/1-pf2afm/", "title": "pf2afm(1)", "description": "pf2afm – Make an AFM file from Postscript (PFB/PFA/PFM) font files using ghostscript"}
 {"id": 300226, "section": "1", "name": "pfb2pfa", "url": "/docs/linux/man/1-pfb2pfa/", "title": "pfb2pfa(1)", "description": ""}
@@ -9411,14 +9411,14 @@
 {"id": 300464, "section": "1", "name": "pm-is-supported", "url": "/docs/linux/man/1-pm-is-supported/", "title": "pm-is-supported(1)", "description": "pm-is-supported – Test whether suspend or hibernate is supported."}
 {"id": 300465, "section": "1", "name": "pm_which", "url": "/docs/linux/man/1-pm_which/", "title": "pm_which(1)", "description": ""}
 {"id": 300466, "section": "1", "name": "pmafm", "url": "/docs/linux/man/1-pmafm/", "title": "pmafm(1)", "description": "pmafm – Performance Co-Pilot archive folio manager"}
-{"id": 300467, "section": "1", "name": "pmall", "url": "/docs/linux/man/1-pmall/", "title": "pmall(1)", "description": ""}
-{"id": 300468, "section": "1", "name": "pman", "url": "/docs/linux/man/1-pman/", "title": "pman(1)", "description": ""}
+{"id": 300467, "section": "1", "name": "pmall", "url": "/docs/linux/man/1-pmall/", "title": "pmall(1)", "description": "pmall – show all installed versions and descs"}
+{"id": 300468, "section": "1", "name": "pman", "url": "/docs/linux/man/1-pman/", "title": "pman(1)", "description": "pman – show a module's man page"}
 {"id": 300469, "section": "1", "name": "pmap", "url": "/docs/linux/man/1-pmap/", "title": "pmap(1)", "description": "pmap – report memory map of a process"}
-{"id": 300470, "section": "1", "name": "pmcat", "url": "/docs/linux/man/1-pmcat/", "title": "pmcat(1)", "description": ""}
+{"id": 300470, "section": "1", "name": "pmcat", "url": "/docs/linux/man/1-pmcat/", "title": "pmcat(1)", "description": "pmcat – page through a module file"}
 {"id": 300471, "section": "1", "name": "pmcd", "url": "/docs/linux/man/1-pmcd/", "title": "pmcd(1)", "description": "pmcd – performance metrics collector daemon"}
 {"id": 300472, "section": "1", "name": "pmcd_wait", "url": "/docs/linux/man/1-pmcd_wait/", "title": "pmcd_wait(1)", "description": "pmcd_wait – wait for PMCD to accept client connections"}
 {"id": 300473, "section": "1", "name": "pmchart", "url": "/docs/linux/man/1-pmchart/", "title": "pmchart(1)", "description": "pmchart – strip chart tool for Performance Co-Pilot"}
-{"id": 300474, "section": "1", "name": "pmcheck", "url": "/docs/linux/man/1-pmcheck/", "title": "pmcheck(1)", "description": ""}
+{"id": 300474, "section": "1", "name": "pmcheck", "url": "/docs/linux/man/1-pmcheck/", "title": "pmcheck(1)", "description": "pmcheck – check that Perl is set up correctly for Perl modules"}
 {"id": 300475, "section": "1", "name": "pmclient", "url": "/docs/linux/man/1-pmclient/", "title": "pmclient(1)", "description": "pmclient, pmclient_fg – a simple performance metrics client"}
 {"id": 300476, "section": "1", "name": "pmconfig", "url": "/docs/linux/man/1-pmconfig/", "title": "pmconfig(1)", "description": "pmconfig – Performance Co-Pilot configuration parameters"}
 {"id": 300477, "section": "1", "name": "pmconfirm", "url": "/docs/linux/man/1-pmconfirm/", "title": "pmconfirm(1)", "description": "pmconfirm, pmmessage, pmquery – general purpose dialog box"}
@@ -9492,7 +9492,7 @@
 {"id": 300545, "section": "1", "name": "pmdazimbra", "url": "/docs/linux/man/1-pmdazimbra/", "title": "pmdazimbra(1)", "description": "pmdazimbra – Zimbra Collaboration Suite (ZCS) PMDA"}
 {"id": 300546, "section": "1", "name": "pmdazswap", "url": "/docs/linux/man/1-pmdazswap/", "title": "pmdazswap(1)", "description": "pmdazswap – zswap (compressed swap) PMDA"}
 {"id": 300547, "section": "1", "name": "pmdbg", "url": "/docs/linux/man/1-pmdbg/", "title": "pmdbg(1)", "description": "pmdbg – report Performance Co-Pilot debug options"}
-{"id": 300548, "section": "1", "name": "pmdesc", "url": "/docs/linux/man/1-pmdesc/", "title": "pmdesc(1)", "description": ""}
+{"id": 300548, "section": "1", "name": "pmdesc", "url": "/docs/linux/man/1-pmdesc/", "title": "pmdesc(1)", "description": "pmdesc – print out version and whatis description of perl modules"}
 {"id": 300549, "section": "1", "name": "pmdiff", "url": "/docs/linux/man/1-pmdiff/", "title": "pmdiff(1)", "description": "pmdiff – compares archives and report significant differences"}
 {"id": 300550, "section": "1", "name": "pmdumplog", "url": "/docs/linux/man/1-pmdumplog/", "title": "pmdumplog(1)", "description": "pmlogdump, pmdumplog – dump internal details of a performance metrics archive"}
 {"id": 300551, "section": "1", "name": "pmdumptext", "url": "/docs/linux/man/1-pmdumptext/", "title": "pmdumptext(1)", "description": "pmdumptext – dump performance metrics to an ASCII table"}
@@ -9504,11 +9504,11 @@
 {"id": 300557, "section": "1", "name": "pmempool-rm", "url": "/docs/linux/man/1-pmempool-rm/", "title": "pmempool-rm(1)", "description": "pmempool-rm – Remove (unlink) poolset files"}
 {"id": 300558, "section": "1", "name": "pmempool", "url": "/docs/linux/man/1-pmempool/", "title": "pmempool(1)", "description": "pmempool – Persistent Memory Pool Management Tool"}
 {"id": 300559, "section": "1", "name": "pmerr", "url": "/docs/linux/man/1-pmerr/", "title": "pmerr(1)", "description": "pmerr – translate Performance Co-Pilot error codes into error messages"}
-{"id": 300560, "section": "1", "name": "pmeth", "url": "/docs/linux/man/1-pmeth/", "title": "pmeth(1)", "description": ""}
+{"id": 300560, "section": "1", "name": "pmeth", "url": "/docs/linux/man/1-pmeth/", "title": "pmeth(1)", "description": "pmeth – show a Perl class's methods"}
 {"id": 300561, "section": "1", "name": "pmevent", "url": "/docs/linux/man/1-pmevent/", "title": "pmevent(1)", "description": "pmval, pmevent – arbitrary performance metrics value dumper"}
-{"id": 300562, "section": "1", "name": "pmexp", "url": "/docs/linux/man/1-pmexp/", "title": "pmexp(1)", "description": ""}
+{"id": 300562, "section": "1", "name": "pmexp", "url": "/docs/linux/man/1-pmexp/", "title": "pmexp(1)", "description": "pmexp – show a module's exports"}
 {"id": 300563, "section": "1", "name": "pmfind", "url": "/docs/linux/man/1-pmfind/", "title": "pmfind(1)", "description": "pmfind – find PCP services on the network"}
-{"id": 300564, "section": "1", "name": "pmfunc", "url": "/docs/linux/man/1-pmfunc/", "title": "pmfunc(1)", "description": ""}
+{"id": 300564, "section": "1", "name": "pmfunc", "url": "/docs/linux/man/1-pmfunc/", "title": "pmfunc(1)", "description": "pmfunc – cat out a function from a module"}
 {"id": 300565, "section": "1", "name": "pmgenmap", "url": "/docs/linux/man/1-pmgenmap/", "title": "pmgenmap(1)", "description": "pmgenmap – generate C code to simplify handling of performance metrics"}
 {"id": 300566, "section": "1", "name": "pmgetopt", "url": "/docs/linux/man/1-pmgetopt/", "title": "pmgetopt(1)", "description": "pmgetopt – Performance Co-Pilot shell script option parser"}
 {"id": 300567, "section": "1", "name": "pmhostname", "url": "/docs/linux/man/1-pmhostname/", "title": "pmhostname(1)", "description": "pmhostname – report hostname"}
@@ -9517,12 +9517,12 @@
 {"id": 300570, "section": "1", "name": "pmie_check", "url": "/docs/linux/man/1-pmie_check/", "title": "pmie_check(1)", "description": "pmie_check, pmie_daily – administration of the Performance Co-Pilot inference engine"}
 {"id": 300571, "section": "1", "name": "pmieconf", "url": "/docs/linux/man/1-pmieconf/", "title": "pmieconf(1)", "description": "pmieconf – display and set configurable pmie rule variables"}
 {"id": 300572, "section": "1", "name": "pmiestatus", "url": "/docs/linux/man/1-pmiestatus/", "title": "pmiestatus(1)", "description": "pmiestatus – display information from pmie stats file"}
-{"id": 300573, "section": "1", "name": "pminclude", "url": "/docs/linux/man/1-pminclude/", "title": "pminclude(1)", "description": ""}
+{"id": 300573, "section": "1", "name": "pminclude", "url": "/docs/linux/man/1-pminclude/", "title": "pminclude(1)", "description": "pminclude – show the include path for modules (@INC)"}
 {"id": 300574, "section": "1", "name": "pminfo", "url": "/docs/linux/man/1-pminfo/", "title": "pminfo(1)", "description": "pminfo – display information about performance metrics"}
 {"id": 300575, "section": "1", "name": "pminst", "url": "/docs/linux/man/1-pminst/", "title": "pminst(1)", "description": "pminst – find modules whose names match this pattern"}
 {"id": 300576, "section": "1", "name": "pmkdir", "url": "/docs/linux/man/1-pmkdir/", "title": "pmkdir(1)", "description": "pmkdir – make directory"}
 {"id": 300577, "section": "1", "name": "pmlc", "url": "/docs/linux/man/1-pmlc/", "title": "pmlc(1)", "description": "pmlc – configure active Performance Co-Pilot pmlogger(s) interactively"}
-{"id": 300578, "section": "1", "name": "pmload", "url": "/docs/linux/man/1-pmload/", "title": "pmload(1)", "description": ""}
+{"id": 300578, "section": "1", "name": "pmload", "url": "/docs/linux/man/1-pmload/", "title": "pmload(1)", "description": "pmload – show what files a given module loads at compile time"}
 {"id": 300579, "section": "1", "name": "pmlock", "url": "/docs/linux/man/1-pmlock/", "title": "pmlock(1)", "description": "pmlock – simple file-based mutex"}
 {"id": 300580, "section": "1", "name": "pmlogcheck", "url": "/docs/linux/man/1-pmlogcheck/", "title": "pmlogcheck(1)", "description": "pmlogcheck – checks for invalid data in a PCP archive"}
 {"id": 300581, "section": "1", "name": "pmlogconf", "url": "/docs/linux/man/1-pmlogconf/", "title": "pmlogconf(1)", "description": "pmlogconf – create/edit a pmlogger configuration file"}
@@ -9534,14 +9534,14 @@
 {"id": 300587, "section": "1", "name": "pmlogreduce", "url": "/docs/linux/man/1-pmlogreduce/", "title": "pmlogreduce(1)", "description": "pmlogreduce – temporal reduction of Performance Co-Pilot archives"}
 {"id": 300588, "section": "1", "name": "pmlogrewrite", "url": "/docs/linux/man/1-pmlogrewrite/", "title": "pmlogrewrite(1)", "description": "pmlogrewrite – rewrite Performance Co-Pilot archives"}
 {"id": 300589, "section": "1", "name": "pmlogsummary", "url": "/docs/linux/man/1-pmlogsummary/", "title": "pmlogsummary(1)", "description": "pmlogsummary – calculate averages of metrics stored in a set of PCP archives"}
-{"id": 300590, "section": "1", "name": "pmls", "url": "/docs/linux/man/1-pmls/", "title": "pmls(1)", "description": ""}
+{"id": 300590, "section": "1", "name": "pmls", "url": "/docs/linux/man/1-pmls/", "title": "pmls(1)", "description": "pmls – long list the module path"}
 {"id": 300591, "section": "1", "name": "pmmgr", "url": "/docs/linux/man/1-pmmgr/", "title": "pmmgr(1)", "description": "PCPCompat, pcp-collectl, pmmgr, pmwebd – backward-compatibility in the Performance Co-Pilot (PCP)"}
 {"id": 300592, "section": "1", "name": "pmnewlog", "url": "/docs/linux/man/1-pmnewlog/", "title": "pmnewlog(1)", "description": "pmnewlog – stop and restart archive logging for PCP performance metrics"}
 {"id": 300593, "section": "1", "name": "pmnsadd", "url": "/docs/linux/man/1-pmnsadd/", "title": "pmnsadd(1)", "description": "pmnsadd – add new names to the Performance Co-Pilot PMNS"}
 {"id": 300594, "section": "1", "name": "pmnsdel", "url": "/docs/linux/man/1-pmnsdel/", "title": "pmnsdel(1)", "description": "pmnsdel – delete a subtree of names from the Performance Co-Pilot PMNS"}
 {"id": 300595, "section": "1", "name": "pmnsmerge", "url": "/docs/linux/man/1-pmnsmerge/", "title": "pmnsmerge(1)", "description": "pmnsmerge – merge multiple versions of a Performance Co-Pilot PMNS"}
 {"id": 300596, "section": "1", "name": "pmount", "url": "/docs/linux/man/1-pmount/", "title": "pmount(1)", "description": "pmount – mount arbitrary hotpluggable devices as normal user"}
-{"id": 300597, "section": "1", "name": "pmpath", "url": "/docs/linux/man/1-pmpath/", "title": "pmpath(1)", "description": ""}
+{"id": 300597, "section": "1", "name": "pmpath", "url": "/docs/linux/man/1-pmpath/", "title": "pmpath(1)", "description": "pmpath – show full path to a perl module"}
 {"id": 300598, "section": "1", "name": "pmpause", "url": "/docs/linux/man/1-pmpause/", "title": "pmpause(1)", "description": "pmpause, pmsleep – portable subsecond-capable sleep"}
 {"id": 300599, "section": "1", "name": "pmpost", "url": "/docs/linux/man/1-pmpost/", "title": "pmpost(1)", "description": "pmpost – append messages to the Performance Co-Pilot notice board"}
 {"id": 300600, "section": "1", "name": "pmprobe", "url": "/docs/linux/man/1-pmprobe/", "title": "pmprobe(1)", "description": "pmprobe – lightweight probe for performance metrics"}
@@ -9555,7 +9555,7 @@
 {"id": 300608, "section": "1", "name": "pmtime", "url": "/docs/linux/man/1-pmtime/", "title": "pmtime(1)", "description": "pmtime – time control server for Performance Co-Pilot"}
 {"id": 300609, "section": "1", "name": "pmtrace", "url": "/docs/linux/man/1-pmtrace/", "title": "pmtrace(1)", "description": "pmtrace – command line performance instrumentation"}
 {"id": 300610, "section": "1", "name": "pmv", "url": "/docs/linux/man/1-pmv/", "title": "pmv(1)", "description": "pmv – move (rename) files"}
-{"id": 300611, "section": "1", "name": "pmvers", "url": "/docs/linux/man/1-pmvers/", "title": "pmvers(1)", "description": ""}
+{"id": 300611, "section": "1", "name": "pmvers", "url": "/docs/linux/man/1-pmvers/", "title": "pmvers(1)", "description": "pmvers – print out a module's version"}
 {"id": 300612, "section": "1", "name": "pmview", "url": "/docs/linux/man/1-pmview/", "title": "pmview(1)", "description": "pmview – performance metrics 3D visualization back-end"}
 {"id": 300613, "section": "1", "name": "pmwebd", "url": "/docs/linux/man/1-pmwebd/", "title": "pmwebd(1)", "description": "PCPCompat, pcp-collectl, pmmgr, pmwebd – backward-compatibility in the Performance Co-Pilot (PCP)"}
 {"id": 300614, "section": "1", "name": "pmxab", "url": "/docs/linux/man/1-pmxab/", "title": "pmxab(1)", "description": "pmxab – a MusiXTeX preprocessor"}
@@ -9629,7 +9629,7 @@
 {"id": 300682, "section": "1", "name": "pnuke", "url": "/docs/linux/man/1-pnuke/", "title": "pnuke(1)", "description": "pnuke — parallel process kill program"}
 {"id": 300683, "section": "1", "name": "po2csv", "url": "/docs/linux/man/1-po2csv/", "title": "po2csv(1)", "description": "po2csv – Convert Gettext PO localization files to Comma-Separated Value (.csv) files."}
 {"id": 300684, "section": "1", "name": "po2debconf", "url": "/docs/linux/man/1-po2debconf/", "title": "po2debconf(1)", "description": "po2debconf – merge master templates file and PO files"}
-{"id": 300685, "section": "1", "name": "po2html", "url": "/docs/linux/man/1-po2html/", "title": "po2html(1)", "description": "po2html – Convert Gettext PO localization files to HTML files."}
+{"id": 300685, "section": "1", "name": "po2html", "url": "/docs/linux/man/1-po2html/", "title": "po2html(1)", "description": "po2html – Translate HTML files using Gettext PO localization files."}
 {"id": 300686, "section": "1", "name": "po2ini", "url": "/docs/linux/man/1-po2ini/", "title": "po2ini(1)", "description": "po2ini – Convert Gettext PO localization files to .ini files."}
 {"id": 300687, "section": "1", "name": "po2json", "url": "/docs/linux/man/1-po2json/", "title": "po2json(1)", "description": "po2json – Convert Gettext PO localization files to JSON files."}
 {"id": 300688, "section": "1", "name": "po2moz", "url": "/docs/linux/man/1-po2moz/", "title": "po2moz(1)", "description": "po2moz – Convert Gettext PO localization files to Mozilla .dtd and .properties files."}
@@ -9687,11 +9687,11 @@
 {"id": 300740, "section": "1", "name": "podofotxtextract", "url": "/docs/linux/man/1-podofotxtextract/", "title": "podofotxtextract(1)", "description": "podofotxtextract – Extract all text from a PDF file"}
 {"id": 300741, "section": "1", "name": "podofouncompress", "url": "/docs/linux/man/1-podofouncompress/", "title": "podofouncompress(1)", "description": "podofouncompress – Uncompress PDF files"}
 {"id": 300742, "section": "1", "name": "podofoxmp", "url": "/docs/linux/man/1-podofoxmp/", "title": "podofoxmp(1)", "description": "podofoxmp – Modify or extract XMP information from a PDF file"}
-{"id": 300743, "section": "1", "name": "podpath", "url": "/docs/linux/man/1-podpath/", "title": "podpath(1)", "description": ""}
-{"id": 300744, "section": "1", "name": "pods", "url": "/docs/linux/man/1-pods/", "title": "pods(1)", "description": ""}
+{"id": 300743, "section": "1", "name": "podpath", "url": "/docs/linux/man/1-podpath/", "title": "podpath(1)", "description": "podpath – print the path to the Pod"}
+{"id": 300744, "section": "1", "name": "pods", "url": "/docs/linux/man/1-pods/", "title": "pods(1)", "description": "pods – print out all pod paths"}
 {"id": 300745, "section": "1", "name": "podselect", "url": "/docs/linux/man/1-podselect/", "title": "podselect(1)", "description": "podselect – print selected sections of pod documentation on standard output"}
 {"id": 300746, "section": "1", "name": "podspell", "url": "/docs/linux/man/1-podspell/", "title": "podspell(1)", "description": ""}
-{"id": 300747, "section": "1", "name": "podtoc", "url": "/docs/linux/man/1-podtoc/", "title": "podtoc(1)", "description": ""}
+{"id": 300747, "section": "1", "name": "podtoc", "url": "/docs/linux/man/1-podtoc/", "title": "podtoc(1)", "description": "podtoc – show outline of pods"}
 {"id": 300748, "section": "1", "name": "podviewer", "url": "/docs/linux/man/1-podviewer/", "title": "podviewer(1)", "description": ""}
 {"id": 300749, "section": "1", "name": "poe-gen-tests", "url": "/docs/linux/man/1-poe-gen-tests/", "title": "poe-gen-tests(1)", "description": ""}
 {"id": 300750, "section": "1", "name": "poff", "url": "/docs/linux/man/1-poff/", "title": "poff(1)", "description": "pon, poff, plog – starts up, shuts down or lists the log of PPP connections"}
@@ -9892,7 +9892,7 @@
 {"id": 300947, "section": "1", "name": "prm", "url": "/docs/linux/man/1-prm/", "title": "prm(1)", "description": "prm – remove file"}
 {"id": 300948, "section": "1", "name": "prmdir", "url": "/docs/linux/man/1-prmdir/", "title": "prmdir(1)", "description": "prmdir – remove an empty directory"}
 {"id": 300949, "section": "1", "name": "pro", "url": "/docs/linux/man/1-pro/", "title": "pro(1)", "description": "pro – Manage Ubuntu Pro services from Canonical"}
-{"id": 300950, "section": "1", "name": "procd_ctl", "url": "/docs/linux/man/1-procd_ctl/", "title": "procd_ctl(1)", "description": "procd_ctl command line interface to the condor_procd"}
+{"id": 300950, "section": "1", "name": "procd_ctl", "url": "/docs/linux/man/1-procd_ctl/", "title": "procd_ctl(1)", "description": "procd_ctl – HTCondor Manual"}
 {"id": 300951, "section": "1", "name": "procenv", "url": "/docs/linux/man/1-procenv/", "title": "procenv(1)", "description": "procenv – display process environment details"}
 {"id": 300952, "section": "1", "name": "processcsv-py", "url": "/docs/linux/man/1-processcsv-py/", "title": "processcsv-py(1)", "description": "processcsv.py – process virt-top CSV files"}
 {"id": 300953, "section": "1", "name": "procmail", "url": "/docs/linux/man/1-procmail/", "title": "procmail(1)", "description": "procmail – autonomous mail processor"}
@@ -10280,7 +10280,7 @@
 {"id": 301336, "section": "1", "name": "rahisto", "url": "/docs/linux/man/1-rahisto/", "title": "rahisto(1)", "description": "rahisto – print histogram of metrics from argus(8) data."}
 {"id": 301337, "section": "1", "name": "rahosts", "url": "/docs/linux/man/1-rahosts/", "title": "rahosts(1)", "description": "rahosts – report network addresses in argus(8) data."}
 {"id": 301338, "section": "1", "name": "rake", "url": "/docs/linux/man/1-rake/", "title": "rake(1)", "description": "rake – make-like build utility for Ruby"}
-{"id": 301339, "section": "1", "name": "ralabel", "url": "/docs/linux/man/1-ralabel/", "title": "ralabel(1)", "description": "ralabel – inserts fixed form or free form metadata labels into argus(8). ralabel supports a number of strategies for labeling including 1) address based, providing free form metadata, country code,..."}
+{"id": 301339, "section": "1", "name": "ralabel", "url": "/docs/linux/man/1-ralabel/", "title": "ralabel(1)", "description": "ralabel – inserts fixed form or free form metadata labels into argus(8). ralabel supports a number of strategies for labeling including 1) address based, providing free form metadata, country code, geo data and fully..."}
 {"id": 301340, "section": "1", "name": "ramon", "url": "/docs/linux/man/1-ramon/", "title": "ramon(1)", "description": "ramon – provide RMON2 style reports from argus(8) data."}
 {"id": 301341, "section": "1", "name": "rancid-cvs", "url": "/docs/linux/man/1-rancid-cvs/", "title": "rancid-cvs(1)", "description": "rancid-cvs – initialize CVS, Subversion or git and rancid group files and directories"}
 {"id": 301342, "section": "1", "name": "rancid-run", "url": "/docs/linux/man/1-rancid-run/", "title": "rancid-run(1)", "description": "rancid-run – run rancid for each of the groups"}
@@ -10500,7 +10500,7 @@
 {"id": 301557, "section": "1", "name": "rexec", "url": "/docs/linux/man/1-rexec/", "title": "rexec(1)", "description": "rexec — remote execution client for an exec server"}
 {"id": 301558, "section": "1", "name": "rfcdiff", "url": "/docs/linux/man/1-rfcdiff/", "title": "rfcdiff(1)", "description": "rfcdiff [options] file1 file2"}
 {"id": 301559, "section": "1", "name": "rfcomm", "url": "/docs/linux/man/1-rfcomm/", "title": "rfcomm(1)", "description": "rfcomm – RFCOMM configuration utility"}
-{"id": 301560, "section": "1", "name": "rgb2pct", "url": "/docs/linux/man/1-rgb2pct/", "title": "rgb2pct(1)", "description": "rgb2pct – rgb2pct.py Convert a 24bit RGB image to 8bit paletted"}
+{"id": 301560, "section": "1", "name": "rgb2pct", "url": "/docs/linux/man/1-rgb2pct/", "title": "rgb2pct(1)", "description": "rgb2pct – Convert a 24bit RGB image to 8bit paletted."}
 {"id": 301561, "section": "1", "name": "rgb2ycbcr", "url": "/docs/linux/man/1-rgb2ycbcr/", "title": "rgb2ycbcr(1)", "description": "rgb2ycbcr – convert non-YCbCr TIFF images to a YCbCr TIFF image"}
 {"id": 301562, "section": "1", "name": "rgb3toppm", "url": "/docs/linux/man/1-rgb3toppm/", "title": "rgb3toppm(1)", "description": "rgb3toppm – combine three PGM images (R, G, B) into one PPM image"}
 {"id": 301563, "section": "1", "name": "rgrep", "url": "/docs/linux/man/1-rgrep/", "title": "rgrep(1)", "description": "grep, egrep, fgrep, rgrep – print lines that match patterns"}
@@ -10645,7 +10645,7 @@
 {"id": 301702, "section": "1", "name": "rpms2solv", "url": "/docs/linux/man/1-rpms2solv/", "title": "rpms2solv(1)", "description": "rpms2solv – convert one or more rpms into a solv file"}
 {"id": 301703, "section": "1", "name": "rpmsoname", "url": "/docs/linux/man/1-rpmsoname/", "title": "rpmsoname(1)", "description": "rpmsoname – list files that provide sonames in RPM package(s)"}
 {"id": 301704, "section": "1", "name": "rpmusage", "url": "/docs/linux/man/1-rpmusage/", "title": "rpmusage(1)", "description": "rpmusage – display rpm packages last use"}
-{"id": 301705, "section": "1", "name": "rpntutorial", "url": "/docs/linux/man/1-rpntutorial/", "title": "rpntutorial(1)", "description": ""}
+{"id": 301705, "section": "1", "name": "rpntutorial", "url": "/docs/linux/man/1-rpntutorial/", "title": "rpntutorial(1)", "description": "rpntutorial – Reading RRDtool RPN Expressions by Steve Rader"}
 {"id": 301706, "section": "1", "name": "rrancid", "url": "/docs/linux/man/1-rrancid/", "title": "rrancid(1)", "description": "rancid – Cisco configuration filter"}
 {"id": 301707, "section": "1", "name": "rrd-beginners", "url": "/docs/linux/man/1-rrd-beginners/", "title": "rrd-beginners(1)", "description": "rrd-beginners – RRDtool Beginners' Guide"}
 {"id": 301708, "section": "1", "name": "rrd2whisper", "url": "/docs/linux/man/1-rrd2whisper/", "title": "rrd2whisper(1)", "description": "rrd2whisper – convert an RRD database to a whisper database"}
