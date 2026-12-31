@@ -11316,7 +11316,7 @@
 {"id": 302374, "section": "1", "name": "stapgraph", "url": "/docs/linux/man/1-stapgraph/", "title": "stapgraph(1)", "description": "stapgraph – systemtap grapher"}
 {"id": 302375, "section": "1", "name": "stapref", "url": "/docs/linux/man/1-stapref/", "title": "stapref(1)", "description": "stapref – systemtap language reference"}
 {"id": 302376, "section": "1", "name": "stapvirt", "url": "/docs/linux/man/1-stapvirt/", "title": "stapvirt(1)", "description": "stapvirt – prepare libvirt domains for systemtap probing"}
-{"id": 302377, "section": "1", "name": "star", "url": "/docs/linux/man/1-star/", "title": "star(1)", "description": "STAR – ultrafast universal RNA-seq aligner"}
+{"id": 302377, "section": "1", "name": "star", "url": "/docs/linux/man/1-star/", "title": "star(1)", "description": "star – unique standard tape archiver"}
 {"id": 302378, "section": "1", "name": "start-pulseaudio-kde", "url": "/docs/linux/man/1-start-pulseaudio-kde/", "title": "start-pulseaudio-kde(1)", "description": "start-pulseaudio-kde – PulseAudio Sound Server KDE Startup Script"}
 {"id": 302379, "section": "1", "name": "start-pulseaudio-x11", "url": "/docs/linux/man/1-start-pulseaudio-x11/", "title": "start-pulseaudio-x11(1)", "description": "start-pulseaudio-x11 – PulseAudio Sound Server X11 Startup Script"}
 {"id": 302380, "section": "1", "name": "startfluxbox", "url": "/docs/linux/man/1-startfluxbox/", "title": "startfluxbox(1)", "description": "startfluxbox – start a fluxbox session"}
@@ -11438,7 +11438,7 @@
 {"id": 302496, "section": "1", "name": "sunicontopnm", "url": "/docs/linux/man/1-sunicontopnm/", "title": "sunicontopnm(1)", "description": "sunicontopnm – convert a Sun icon into a Netpbm image"}
 {"id": 302497, "section": "1", "name": "supermin", "url": "/docs/linux/man/1-supermin/", "title": "supermin(1)", "description": "supermin – Tool for creating and building supermin appliances"}
 {"id": 302498, "section": "1", "name": "supermin5", "url": "/docs/linux/man/1-supermin5/", "title": "supermin5(1)", "description": "supermin – Tool for creating and building supermin appliances"}
-{"id": 302499, "section": "1", "name": "supervisor", "url": "/docs/linux/man/1-supervisor/", "title": "supervisor(1)", "description": "supervisor – Supervisor Documentation"}
+{"id": 302499, "section": "1", "name": "supervisor", "url": "/docs/linux/man/1-supervisor/", "title": "supervisor(1)", "description": ""}
 {"id": 302500, "section": "1", "name": "supybot-adduser", "url": "/docs/linux/man/1-supybot-adduser/", "title": "supybot-adduser(1)", "description": "limnoria-adduser – Adds a user to a Limnoria users.conf file"}
 {"id": 302501, "section": "1", "name": "supybot-botchk", "url": "/docs/linux/man/1-supybot-botchk/", "title": "supybot-botchk(1)", "description": "limnoria-botchk – A script to start Limnoria if it's not already running."}
 {"id": 302502, "section": "1", "name": "supybot-plugin-create", "url": "/docs/linux/man/1-supybot-plugin-create/", "title": "supybot-plugin-create(1)", "description": "limnoria-plugin-create – A wizard for creating Limnoria plugins"}
