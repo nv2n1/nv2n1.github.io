@@ -1,4 +1,4 @@
-# bulk-554.state - 49 changed (49 updated, 0 added, 11838 lines)
+# bulk-554.state - 45 changed (45 updated, 0 added, 8812 lines)
 1:kodi-standalone
 1:kodi-wiiremote
 1:kpackagetool5
@@ -9,7 +9,6 @@
 1:ktouch
 1:kupfer
 1:kvirc
-1:kvm
 1:kvm-ok
 1:kwalitee-metrics
 1:kwallet-query
@@ -17,8 +16,6 @@
 1:kwalletcli
 1:kwalletcli_getpin
 1:labplot
-1:lacheck
-1:lambda
 1:laptop-detect
 1:last
 1:latex2html
@@ -41,7 +38,6 @@
 1:libwacom-list-devices
 1:libwacom-list-local-devices
 1:licensecheck
-1:lid
 1:lightdm
 1:lilymidi
 1:lilypond

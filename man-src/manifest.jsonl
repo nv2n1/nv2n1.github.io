@@ -6394,7 +6394,7 @@
 {"id": 297438, "section": "1", "name": "kupfer", "url": "/docs/linux/man/1-kupfer/", "title": "kupfer(1)", "description": "kupfer – Convenient command and access tool for applications and documents"}
 {"id": 297439, "section": "1", "name": "kvirc", "url": "/docs/linux/man/1-kvirc/", "title": "kvirc(1)", "description": "KVIrc – an Internet Relay Chat client."}
 {"id": 297440, "section": "1", "name": "kvm-ok", "url": "/docs/linux/man/1-kvm-ok/", "title": "kvm-ok(1)", "description": "kvm-ok – determine if this system is capable of running hardware accelerated KVM virtual machines (ie, possesses Virtualization Technology)"}
-{"id": 297441, "section": "1", "name": "kvm", "url": "/docs/linux/man/1-kvm/", "title": "kvm(1)", "description": "qemu – QEMU User Documentation"}
+{"id": 297441, "section": "1", "name": "kvm", "url": "/docs/linux/man/1-kvm/", "title": "kvm(1)", "description": "kvm – kvm-enabling wrapper for qemu-system-x86_64"}
 {"id": 297442, "section": "1", "name": "kvno", "url": "/docs/linux/man/1-kvno/", "title": "kvno(1)", "description": "kvno – print key version numbers of Kerberos principals"}
 {"id": 297443, "section": "1", "name": "kwalitee-metrics", "url": "/docs/linux/man/1-kwalitee-metrics/", "title": "kwalitee-metrics(1)", "description": "kwalitee-metrics – list details of all kwalitee metrics installed on the system"}
 {"id": 297444, "section": "1", "name": "kwallet-query", "url": "/docs/linux/man/1-kwallet-query/", "title": "kwallet-query(1)", "description": "kwallet-query – KDE Wallet command-line manipulation tool"}
@@ -6405,8 +6405,8 @@
 {"id": 297449, "section": "1", "name": "l2test", "url": "/docs/linux/man/1-l2test/", "title": "l2test(1)", "description": "l2test – L2CAP testing tool"}
 {"id": 297450, "section": "1", "name": "l3build", "url": "/docs/linux/man/1-l3build/", "title": "l3build(1)", "description": "l3build - Checking and building packages"}
 {"id": 297451, "section": "1", "name": "l4p-tmpl", "url": "/docs/linux/man/1-l4p-tmpl/", "title": "l4p-tmpl(1)", "description": "l4p-tmpl prints out the text of a template Log4perl configuration for starting a new Log4perl configuration file."}
-{"id": 297453, "section": "1", "name": "lacheck", "url": "/docs/linux/man/1-lacheck/", "title": "lacheck(1)", "description": "daligner – local alignment discovery between long nucleotide sequencing reads"}
-{"id": 297454, "section": "1", "name": "lambda", "url": "/docs/linux/man/1-lambda/", "title": "lambda(1)", "description": "lambda – the Local Aligner for Massive Biological DatA"}
+{"id": 297453, "section": "1", "name": "lacheck", "url": "/docs/linux/man/1-lacheck/", "title": "lacheck(1)", "description": "lacheck – A consistency checker for LaTeX documents."}
+{"id": 297454, "section": "1", "name": "lambda", "url": "/docs/linux/man/1-lambda/", "title": "lambda(1)", "description": "omega, iniomega, viromega – extended unicode TeX"}
 {"id": 297455, "section": "1", "name": "lame", "url": "/docs/linux/man/1-lame/", "title": "lame(1)", "description": "lame – create mp3 audio files"}
 {"id": 297456, "section": "1", "name": "lamed", "url": "/docs/linux/man/1-lamed/", "title": "lamed(1)", "description": "aleph – extended Unicode TeX"}
 {"id": 297457, "section": "1", "name": "laptop-detect", "url": "/docs/linux/man/1-laptop-detect/", "title": "laptop-detect(1)", "description": "laptop-detect – attempt to detect a laptop"}
@@ -6575,7 +6575,7 @@
 {"id": 297620, "section": "1", "name": "libwacom-list-devices", "url": "/docs/linux/man/1-libwacom-list-devices/", "title": "libwacom-list-devices(1)", "description": "libwacom-list-devices – utility to list supported tablet devices"}
 {"id": 297621, "section": "1", "name": "libwacom-list-local-devices", "url": "/docs/linux/man/1-libwacom-list-local-devices/", "title": "libwacom-list-local-devices(1)", "description": "libwacom-list-local-devices – utility to list tablet devices"}
 {"id": 297622, "section": "1", "name": "licensecheck", "url": "/docs/linux/man/1-licensecheck/", "title": "licensecheck(1)", "description": "licensecheck – simple license checker for source files"}
-{"id": 297623, "section": "1", "name": "lid", "url": "/docs/linux/man/1-lid/", "title": "lid(1)", "description": "lid – Query ID database and report results"}
+{"id": 297623, "section": "1", "name": "lid", "url": "/docs/linux/man/1-lid/", "title": "lid(1)", "description": "lid – Display user's groups or group's users"}
 {"id": 297624, "section": "1", "name": "lightdm-set-defaults", "url": "/docs/linux/man/1-lightdm-set-defaults/", "title": "lightdm-set-defaults(1)", "description": "lightdm-set-defaults – sets configuration options for lightdm"}
 {"id": 297625, "section": "1", "name": "lightdm", "url": "/docs/linux/man/1-lightdm/", "title": "lightdm(1)", "description": "lightdm – a display manager"}
 {"id": 297626, "section": "1", "name": "lilymidi", "url": "/docs/linux/man/1-lilymidi/", "title": "lilymidi(1)", "description": "lilymidi – manual page for lilymidi 2.24.4"}
