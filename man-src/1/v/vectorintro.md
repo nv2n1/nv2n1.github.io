@@ -4,7 +4,7 @@ name: "vectorintro"
 section: "1"
 letter: "v"
 url: "/docs/linux/man/1-vectorintro/"
-description: "vectorintro"
+description: "vectorintro(1) Linux manual page"
 ---
 
 <h2>Vector data processing in GRASS</h2> <h3>Vector maps in general</h3>

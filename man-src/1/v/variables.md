@@ -4,7 +4,7 @@ name: "variables"
 section: "1"
 letter: "v"
 url: "/docs/linux/man/1-variables/"
-description: "variables"
+description: "variables(1) Linux manual page"
 ---
 
 <h2>GRASS variables and environment variables</h2>
