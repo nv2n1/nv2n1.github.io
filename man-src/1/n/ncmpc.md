@@ -5,7 +5,7 @@ name: "ncmpc"
 section: "1"
 letter: "n"
 url: "/docs/linux/man/1-ncmpc/"
-description: "ncmpc – ncmpc Documentation"
+description: "ncmpc – curses Music Player Daemon (MPD) client."
 ---
 
 <p>ncmpc – ncmpc Documentation</p> <h2>DESCRIPTION</h2>

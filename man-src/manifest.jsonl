@@ -7844,7 +7844,7 @@
 {"id": 298894, "section": "1", "name": "ncidmodules", "url": "/docs/linux/man/1-ncidmodules/", "title": "ncidmodules(1)", "description": "ncid-kpopup – Popup Caller ID using KDE"}
 {"id": 298895, "section": "1", "name": "ncidtools", "url": "/docs/linux/man/1-ncidtools/", "title": "ncidtools(1)", "description": "cidlog – view Caller ID log file"}
 {"id": 298896, "section": "1", "name": "ncks", "url": "/docs/linux/man/1-ncks/", "title": "ncks(1)", "description": "ncks – netCDF Kitchen Sink"}
-{"id": 298897, "section": "1", "name": "ncmpc", "url": "/docs/linux/man/1-ncmpc/", "title": "ncmpc(1)", "description": "ncmpc – ncmpc Documentation"}
+{"id": 298897, "section": "1", "name": "ncmpc", "url": "/docs/linux/man/1-ncmpc/", "title": "ncmpc(1)", "description": "ncmpc – curses Music Player Daemon (MPD) client."}
 {"id": 298898, "section": "1", "name": "ncmpcpp", "url": "/docs/linux/man/1-ncmpcpp/", "title": "ncmpcpp(1)", "description": "ncmpcpp – An ncurses Music Player Daemon (MPD) client."}
 {"id": 298899, "section": "1", "name": "nco", "url": "/docs/linux/man/1-nco/", "title": "nco(1)", "description": "NCO – netCDF Operators"}
 {"id": 298900, "section": "1", "name": "ncopy", "url": "/docs/linux/man/1-ncopy/", "title": "ncopy(1)", "description": "ncopy – NetWare file copy"}
