@@ -7,29 +7,37 @@ url: "/docs/linux/man/8-xrdp-sesman/"
 description: "xrdp-sesman – xrdp(8) session manager"
 ---
 
-<p>xrdp-sesman &#8211; <code><a href="/docs/linux/man/8-xrdp/">xrdp</a></code>(8) session manager </p>
-<h2>Syntax</h2>
-<p><code>xrdp-sesman</code> [<code>--nodaemon</code>|<code>--kill</code>|<code>--help</code>]</p>
-<h2>Description</h2>
-<p><code>xrdp-sesman</code> is <code><a href="/docs/linux/man/8-xrdp/">xrdp</a></code>(8) session manager.<br/>
- It manages user sessions by authenticating the user and starting the appropriate Xserver. </p>
-<h2>Options</h2>
-<dl>
-<dt><code>-n</code>, <code>--nodaemon</code></dt>
-<dd>Starts <code>xrdp-sesman</code> in foreground instead of starting it as a daemon.</dd>
-<dt><code>-k</code>, <code>--kill</code></dt>
-<dd>Kills running <code>xrdp-sesman</code> daemon.</dd>
-<dt><code>-h</code>, <code>--help</code></dt>
-<dd>Output help information and exit. </dd>
+<p>xrdp-sesman – <b><a href="/docs/linux/man/8-xrdp/">xrdp</a></b>(8) session manager</p>
+ <h2>SYNTAX</h2>
+<p><b>xrdp-sesman</b> --kill <br/> <b>xrdp-sesman</b> --reload <br/> <b>xrdp-sesman</b> --help <br/> <b>xrdp-sesman</b> --version <br/> <b>xrdp-sesman</b> [--nodaemon] [--dump-config] [--config /path/to/sesman.ini]</p>
+ <h2>DESCRIPTION</h2>
+<p><b>xrdp-sesman</b> is <b><a href="/docs/linux/man/8-xrdp/">xrdp</a></b>(8) session manager. <br/> It manages user sessions by authenticating the user and starting the appropriate Xserver.</p>
+ <h2>OPTIONS</h2>
+<dl> 
+<dt><b>-k</b>, <b>--kill</b></dt> 
+<dd>Kills running <b>xrdp-sesman</b> daemon.</dd> 
+<dt><b>-r</b>, <b>--reload</b></dt> 
+<dd>Reloads running <b>xrdp-sesman</b> daemon.</dd> 
+<dt><b>-h</b>, <b>--help</b></dt> 
+<dd>Output help information and exit.</dd> 
+<dt><b>-v</b>, <b>--version</b></dt> 
+<dd>Output version information and exit.</dd> 
+<dt><b>-n</b>, <b>--nodaemon</b></dt> 
+<dd>Starts <b>xrdp-sesman</b> in foreground instead of starting it as a daemon.</dd> 
+<dt><b>--dump-config</b></dt> 
+<dd>Print the configuration on stdout before starting the daemon. The default is not to do this.</dd> 
+<dt><b>-c</b>, <b>--config</b></dt> 
+<dd>Specify a path to a different <i>sesman.ini</i> file. This option is intended to be used primarily for testing or for unusual configurations.</dd>
 </dl>
-<h2>Files</h2>
-<p>${SESMAN_BIN_DIR}/sesman<br/>
- ${SESMAN_BIN_DIR}/sesrun<br/>
- ${SESMAN_CFG_DIR}/sesman.ini<br/>
- ${SESMAN_LOG_DIR}/sesman.log<br/>
- ${SESMAN_PID_DIR}/sesman.pid</p>
-<h2>Authors</h2>
-<p>Jay Sorg &lt;jsorg71 [at] users.sourceforge.net&gt;<br/>
- Simone Fedele &lt;ilsimo [at] users.sourceforge.net&gt;</p>
-<h2>See Also</h2>
-<p><code><a href="/docs/linux/man/5-sesman-ini/">sesman.ini</a></code>(5), <code><a href="/docs/linux/man/8-xrdp-sesrun/">xrdp-sesrun</a></code>(8), <code><a href="/docs/linux/man/8-xrdp/">xrdp</a></code>(8), <code><a href="/docs/linux/man/5-xrdp-ini/">xrdp.ini</a></code>(5) for more info on <code>xrdp</code> see <a rel="nofollow" href="http://www.xrdp.org/">http://www.xrdp.org/</a> </p>
+
+<p>If you use this option, be aware that you will have to have a <b>/etc/xrdp/sesman.ini</b> in place too, as a few elements of the system (notably <b><a href="/docs/linux/man/8-xrdp/">xrdp</a>(8)</b> and <b><a href="/docs/linux/man/8-xrdp-chansrv/">xrdp-chansrv</a>(8)</b>) will want to read it.</p> <h2>SIGNALS</h2>
+<dl> 
+<dt><b>SIGHUP</b></dt> 
+<dd>Causes <b>xrdp-sesman</b> to reload its configuration. Needed if you're not running <b>xrdp-sesman</b> as a daemon.</dd>
+</dl> <h2>FILES</h2>
+<p>/usr/sbin/xrdp-sesman <br/> /usr/bin/xrdp-sesrun <br/> /etc/sysconfsubdir@/sesman.ini <br/> /var/log/xrdp-sesman.log <br/> /var/run/xrdp-sesman.pid <br/> /run/xrdp/sockdir/sesman.socket</p>
+ <h2>AUTHORS</h2>
+<p>Jay Sorg &lt;jsorg71@users.sourceforge.net&gt; <br/> Simone Fedele &lt;ilsimo@users.sourceforge.net&gt;</p>
+ <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/5-sesman-ini/">sesman.ini</a></b>(5), <b><a href="/docs/linux/man/8-xrdp-sesrun/">xrdp-sesrun</a></b>(8), <b><a href="/docs/linux/man/8-xrdp/">xrdp</a></b>(8), <b><a href="/docs/linux/man/5-xrdp-ini/">xrdp.ini</a></b>(5)</p>
+<p>for more info on <b>xrdp</b> see <a href="http://www.xrdp.org/">http://www.xrdp.org/</a></p>

@@ -7,33 +7,29 @@ url: "/docs/linux/man/8-xrdp-sesadmin/"
 description: "xrdp-sesadmin – console XRDP sessions administration tool"
 ---
 
-<p>xrdp-sesadmin &#8211; console XRDP sessions administration tool </p>
-<h2>Synopsis</h2>
-<p><code>xrdp-sesadmin</code> [<i>options</i>] <code>-c=</code><i>command</i> </p>
-<h2>Description</h2>
-<p>This manual page documents briefly the <code>xrdp-sesadmin</code> command. <code>xrdp-sesadmin</code> is a console program to administer running XRDP sessions. </p>
-<h2>Options</h2>
+<p>xrdp-sesadmin – console XRDP sessions administration tool</p>
+ <h2>SYNOPSIS</h2>
+<pre><code>xrdp-sesadmin [options] -c=command</code></pre><h2>DESCRIPTION</h2>
+<p>This manual page documents briefly the <b>xrdp-sesadmin</b> command.</p>
+<p><b>xrdp-sesadmin</b> is a console program to administer running XRDP sessions.</p>
+ <h2>OPTIONS</h2>
 <p>A summary of options is included below.</p>
-<dl>
-<dt><code>-u=</code><i>username</i></dt>
-<dd><i>Username</i> for authentication on the server. Defaults to <code>root</code>. </dd>
-<dt><code>-p=</code><i>password</i></dt>
-<dd>The <i>password</i> to authenticate with. The default is to ask for the password interactively. </dd>
-<dt><code>-s=</code><i>server</i></dt>
-<dd>The host address of the <i>server</i> to connect to. Defaults to <code>localhost</code>. </dd>
-<dt><code>-i=</code><i>port</i></dt>
-<dd>The TCP <i>port</i> number to connect to. Defaults to <code>3350</code>. </dd>
-<dt><code>-c=</code><i>command</i></dt>
+<dl> 
+<dt><b>-u=</b><i>username</i></dt> 
+<dd>Retained for compatibility, but ignored.  </dd> 
+<dt><b>-p=</b><i>password</i></dt> 
+<dd>Retained for compatibility, but ignored.  </dd> 
+<dt><b>-i=</b><i>port</i></dt> 
+<dd>The sesman <i>UNIX domain socket</i> to connect to. Defaults to <b>sesman.socket</b>. If no path is specified for the socket, a default of /run/xrdp/sockdir is used.  </dd> 
+<dt><b>-c=</b><i>command</i></dt> 
 <dd>Specifies the <i>command</i> to execute on the server. Valid commands are:</dd>
-<dl>
-<dl>
-<dt><code>list</code></dt>
-<dd>List currently active sessions.</dd>
-<dt><code>kill:</code><i>sid</i></dt>
-<dd>Kills the session specified the given <i>session id</i>. (not yet implemented).</dd></dl>
-</dl>
-</dl>
-<h2>Files</h2>
+</dl> <dl> 
+<dt><b>list</b></dt> 
+<dd>List active sessions for the current user.</dd> 
+<dt><b>kill:</b><i>sid</i></dt> 
+<dd>Kills the session specified the given <i>session id</i>. (not yet implemented).</dd>
+</dl>  <h2>FILES</h2>
 <p>xrdp-sesadmin.log</p>
-<h2>See Also</h2>
-<p><code><a href="/docs/linux/man/8-xrdp/">xrdp</a></code>(8). </p>
+ <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/8-xrdp/">xrdp</a></b>(8).</p>
+<p>More info on <b>xrdp</b> can be found on the <a href="http://www.xrdp.org/">xrdp homepage</a></p>

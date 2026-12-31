@@ -7,27 +7,26 @@ url: "/docs/linux/man/8-string2key/"
 description: "string2key – map a password into a key"
 ---
 
-<p><code>string2key</code> &#8211; map a password into a key</p>
-<h2>Synopsis</h2>
-<p>[-<code>5 | --version5</code> ] [-<code>4 | --version4</code> ] [-<code>a | --afs</code> ] [-<code>c </code><i>cell | </i> &#8211;<code>-cell= </code><i>cell</i> ] [-<code>w </code><i>password | </i> &#8211;<code>-password= </code><i>password</i> ] [-<code>p </code><i>principal | </i> &#8211;<code>-principal= </code><i>principal</i> ] [-<code>k </code><i>string | </i> &#8211;<code>-keytype= </code><i>string</i> ] <i>password</i></p>
-<h2>Description</h2>
-<p>performs the string-to-key function. This is useful when you want to handle the raw key instead of the password. Supported options:</p>
-<dl>
-<dt><code>-5 , --version5</code></dt>
-<dd>Output Kerberos v5 string-to-key</dd>
-<dt><code>-4 , --version4</code></dt>
-<dd>Output Kerberos v4 string-to-key</dd>
-<dt><code>-a , --afs</code></dt>
-<dd>Output AFS string-to-key</dd>
-<dt><code>-c </code><i>cell , &#8211;</i><code>-cell= </code><i>cell</i></dt>
-<dd>AFS cell to use</dd>
-<dt><code>-w </code><i>password , &#8211;</i><code>-password= </code><i>password</i></dt>
-<dd>Password to use</dd>
-<dt><code>-p </code><i>principal , &#8211;</i><code>-principal= </code><i>principal</i></dt>
-<dd>Kerberos v5 principal to use</dd>
-<dt><code>-k </code><i>string , &#8211;</i><code>-keytype= </code><i>string</i></dt>
-<dd>Keytype</dd>
-<dt><code>--version</code></dt>
-<dd>print version</dd>
-<dt><code>--help</code></dt>
+<p><code>string2key</code> – map a password into a key</p> <h2>SYNOPSIS</h2>
+<table> <tr> <td><code>string2key</code></td> <td>[<code>-5</code> | <code>--version5</code>] [<code>-4</code> | <code>--version4</code>] [<code>-a</code> | <code>--afs</code>] [<code>-c</code> <var>cell</var> | <code>--cell=</code><var>cell</var>] [<code>-w</code> <var>password</var> | <code>--password=</code><var>password</var>] [<code>-p</code> <var>principal</var> | <code>--principal=</code><var>principal</var>] [<code>-k</code> <var>string</var> | <code>--keytype=</code><var>string</var>] <var>password</var></td> </tr>
+</table><h2>DESCRIPTION</h2>
+<p><code>string2key</code> performs the string-to-key function. This is useful when you want to handle the raw key instead of the password. Supported options:</p>
+<dl> 
+<dt><code>-5</code>, <code>--version5</code></dt> 
+<dd>Output Kerberos v5 string-to-key</dd> 
+<dt><code>-4</code>, <code>--version4</code></dt> 
+<dd>Output Kerberos v4 string-to-key</dd> 
+<dt><code>-a</code>, <code>--afs</code></dt> 
+<dd>Output AFS string-to-key</dd> 
+<dt><code>-c</code> <var>cell</var>, <code>--cell=</code><var>cell</var></dt> 
+<dd>AFS cell to use</dd> 
+<dt><code>-w</code> <var>password</var>, <code>--password=</code><var>password</var></dt> 
+<dd>Password to use</dd> 
+<dt><code>-p</code> <var>principal</var>, <code>--principal=</code><var>principal</var></dt> 
+<dd>Kerberos v5 principal to use</dd> 
+<dt><code>-k</code> <var>string</var>, <code>--keytype=</code><var>string</var></dt> 
+<dd>Keytype</dd> 
+<dt><code>--version</code></dt> 
+<dd>print version</dd> 
+<dt><code>--help</code></dt> <dd style="width: auto;"> </dd>
 </dl>

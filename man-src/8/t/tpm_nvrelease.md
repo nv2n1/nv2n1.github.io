@@ -7,30 +7,26 @@ url: "/docs/linux/man/8-tpm_nvrelease/"
 description: "tpm_nvrelease"
 ---
 
-<p>tpm_nvrelease</p>
-<h2>Synopsis</h2>
-<p><code>tpm_nvrelease [</code><code>OPTIONS</code><code>]</code></p>
-<h2>Description</h2>
-<p><code>tpm_nvrelease</code> releases an NVRAM area. The user must provide the index of the NVRAM area. If owner authentication is required then the user must provide the owner password. </p>
-<p> Note that some areas cannot be released since they are permanent. Others can be release only after a reboot of the system. </p>
-<p> The following options are supported:</p>
-<dl>
-<dt><code>-h, --help</code></dt>
-<dd>Display command usage info.</dd>
-<dt><code>-v, --version</code></dt>
-<dd>Display command version info.</dd>
-<dt><code>-l, --log [none|error|info|debug]</code></dt>
-<dd>Set logging level.</dd>
-<dt><code>-u, --unicode</code></dt>
-<dd>Use TSS UNICODE encoding for passwords to comply with applications using TSS popup boxes</dd>
-<dt><code>-y, --owner-well-known</code></dt>
-<dd>Use a secret of all zeros (20 bytes of zeros) as the owner&#8217;s secret.</dd>
-<dt><code>-o, --pwdo</code></dt>
-<dd>The owner password. </dd>
-<p> A password may be directly provided for example by using &#8216;--pwdo=password&#8217; or &#8216;-opassword&#8217;. If no password is provided with this option then the program will prompt the user for the password.</p>
-<dt><code>-i, --index</code></dt>
-<dd>The index of the NVRAM area that is to be released. The parameter may either be a decimal number or a hexadecimal number starting with &#8216;0x&#8217;.</dd></dl>
-<h2>See Also</h2>
-<p><code><a href="/docs/linux/man/8-tpm_nvdefine/">tpm_nvdefine</a></code>(8), <code><a href="/docs/linux/man/8-tpm_nvinfo/">tpm_nvinfo</a></code>(8), <code><a href="/docs/linux/man/8-tpm_nvread/">tpm_nvread</a></code>(8), <code><a href="/docs/linux/man/8-tpm_nvwrite/">tpm_nvwrite</a></code>(8)</p>
-<h2>Reporting Bugs</h2>
-<p>Report bugs to &lt;trousers-users [at] lists.sourceforge.net&gt;</p>
+<p>tpm_nvrelease</p> <h2>SYNOPSIS</h2>
+<pre><code>tpm_nvrelease [OPTIONS]</code></pre><h2>DESCRIPTION</h2>
+<p><b>tpm_nvrelease</b> releases an NVRAM area. The user must provide the index of the NVRAM area. If owner authentication is required then the user must provide the owner password.</p>
+<p>Note that some areas cannot be released since they are permanent. Others can be release only after a reboot of the system.</p>
+<p>The following options are supported:</p>
+<dl> 
+<dt><b>-h, --help</b></dt> 
+<dd>Display command usage info.</dd> 
+<dt><b>-v, --version</b></dt> 
+<dd>Display command version info.</dd> 
+<dt><b>-l, --log [none|error|info|debug]</b></dt> 
+<dd>Set logging level.</dd> 
+<dt><b>-u, --unicode</b></dt> 
+<dd>Use TSS UNICODE encoding for passwords to comply with applications using TSS popup boxes</dd> 
+<dt><b>-y, --owner-well-known</b></dt> 
+<dd>Use a secret of all zeros (20 bytes of zeros) as the owner's secret.</dd> 
+<dt><b>-o, --pwdo</b></dt> 
+<dd>The owner password. <p>A password may be directly provided for example by using '--pwdo=password' or '-opassword'. If no password is provided with this option then the program will prompt the user for the password.</p> </dd> 
+<dt><b>-i, --index</b></dt> 
+<dd>The index of the NVRAM area that is to be released. The parameter may either be a decimal number or a hexadecimal number starting with '0x'.</dd>
+</dl> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/8-tpm_nvdefine/">tpm_nvdefine</a></b>(8), <b><a href="/docs/linux/man/8-tpm_nvinfo/">tpm_nvinfo</a></b>(8), <b><a href="/docs/linux/man/8-tpm_nvread/">tpm_nvread</a></b>(8), <b><a href="/docs/linux/man/8-tpm_nvwrite/">tpm_nvwrite</a></b>(8)</p> <h2>REPORTING BUGS</h2>
+<p>Report bugs to &lt;trousers-users@lists.sourceforge.net&gt;</p>

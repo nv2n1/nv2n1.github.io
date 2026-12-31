@@ -7,31 +7,26 @@ url: "/docs/linux/man/8-xqmstats/"
 description: "xqmstats – Display XFS quota manager statistics from /proc"
 ---
 
-<p><code>xqmstats</code> &#8211; Display XFS quota manager statistics from /proc</p>
-<h2>Synopsis</h2>
-<p><i>/usr/sbin/xqmstats</i></p>
-<h2>Description</h2>
-<p><code>xqmstat</code> queries the kernel for the XFS Quota Manager dquot statistics. It displays: </p>
-<dl>
-<dl>
-<dt>&bull;</dt>
-<dd>Reclaims</dd>
-<dt>&bull;</dt>
-<dd>Missed reclaims</dd>
-<dt>&bull;</dt>
-<dd>Dquot dups</dd>
-<dt>&bull;</dt>
-<dd>Cache misses</dd>
-<dt>&bull;</dt>
-<dd>Cache hits</dd>
-<dt>&bull;</dt>
-<dd>Dquot wants</dd>
-<dt>&bull;</dt>
-<dd>Shake reclaims</dd>
-<dt>&bull;</dt>
-<dd>Inact reclaims</dd></dl>
-</dl>
-<h2>Options</h2>
-<p>None.</p>
-<h2>See Also</h2>
-<p><code>quotastats</code>(1), <code><a href="/docs/linux/man/1-quota/">quota</a></code>(1). </p>
+<p><b>xqmstats</b> - Display XFS quota manager statistics from /proc</p> <h2>SYNOPSIS</h2>
+<pre><code>/usr/sbin/xqmstats</code></pre><h2>DESCRIPTION</h2>
+<p><b>xqmstat</b> queries the kernel for the XFS Quota Manager dquot statistics. It displays:</p>
+ <dl> 
+<dt>•</dt> 
+<dd>Reclaims</dd> 
+<dt>•</dt> 
+<dd>Missed reclaims</dd> 
+<dt>•</dt> 
+<dd>Dquot dups</dd> 
+<dt>•</dt> 
+<dd>Cache misses</dd> 
+<dt>•</dt> 
+<dd>Cache hits</dd> 
+<dt>•</dt> 
+<dd>Dquot wants</dd> 
+<dt>•</dt> 
+<dd>Shake reclaims</dd> 
+<dt>•</dt> 
+<dd>Inact reclaims</dd>
+</dl> <h2>OPTIONS</h2>
+<p>None.</p> <h2>SEE ALSO</h2>
+<p><b>quotastats</b>(1), <b><a href="/docs/linux/man/1-quota/">quota</a></b>(1).</p>
