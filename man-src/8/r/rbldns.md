@@ -4,29 +4,18 @@ name: "rbldns"
 section: "8"
 letter: "r"
 url: "/docs/linux/man/8-rbldns/"
-description: "rbldns – Real time Block List DNS server."
+description: "rbldns – an IP-address-listing DNS server"
 ---
 
-<p><code>rbldns</code> &#8211; Real time Block List DNS server.</p>
-<h2>Synopsis</h2>
-<p><code>rbldns</code> [<code>OPTIONS</code>] </p>
-<h2>Description</h2>
-<p><code>rbldns</code> is a Real time Block List DNS server. It accepts iterative DNS queries from clients seeking information about IP addresses. It provides responses showing whether the addresses are listed on the locally configured Real time Block List(RBL) or Dialup Users List(DUL). When invoked, <code>rbldns</code> reads from the configuration file and listens on UDP port 53 for the incoming requests. When the request is received, <code>rbldns</code> answers it by looking in the data.cdb file placed under the ROOT directory specified in the configuration file. </p>
-<h2>Options</h2>
-<dl>
-<dt><code>-d &lt;value&gt;</code></dt>
-<dd>&nbsp;print debug messages as per the debug level, 1, 2 or 3.</dd>
-<dt><code>-D</code></dt>
-<dd>&nbsp;run as a daemon</dd>
-<dt><code>-h --help</code></dt>
-<dd>&nbsp;print this help.</dd>
-<dt><code>-v --version</code></dt>
-<dd>&nbsp;print version information. </dd>
-</dl>
-<h2>Files</h2>
-<p>&nbsp;/etc/ndjbdns/rbldns.conf </p>
-<p>&nbsp;/var/log/rbldns.log</p>
-<h2>Bugs</h2>
-<p>Report bugs to &lt;pj.pandit [at] yahoo.co.in&gt; </p>
-<h2>Author</h2>
-<p>Prasad J Pandit</p>
+<p>rbldns – an IP-address-listing DNS server</p>
+ <h2>DESCRIPTION</h2>
+<p><b>rbldns</b> is an IP-address-listing DNS server. It accepts iterative DNS queries from hosts around the Internet asking about various IP addresses. It provides responses showing whether the addresses are on a locally configured list, such as RBL or DUL.</p>
+ <h2>Configuration</h2>
+<p>Normally <b>rbldns</b> is set up by the <b>rbldns-conf</b>(8) program.</p>
+<p><b>rbldns</b> runs chrooted in the directory specified by the <i>$ROOT</i> environment variable, under the uid and gid specified by the <i>$UID</i> and <i>$GID</i> environment variables.</p>
+<p><b>rbldns</b> listens for incoming UDP packets addressed to port 53 of <i>$IP</i>. It does not listen for TCP queries.</p>
+<p><b>rbldns</b> handles domains of the form <i>d.c.b.a.<i>base</i></i> <i>where</i> <i>a.b.c.d</i> is the IP address in question and <i>base</i> is given by the <i>$BASE</i> environment variable.</p>
+<p><b>rbldns</b> rejects inverse queries, non-Internet-class queries, truncated packets, packets that contain anything other than a single query, query types other than A, TXT, or *, and queries for domains outside <i>$BASE</i>. It looks up other queries inside <i>data.cdb</i>, a binary file created by <b>rbldns-data</b>(8).</p>
+ <h2>SEE ALSO</h2>
+<p>rbldns-conf(8), rbldns-data(8)</p>
+<p>http://cr.yp.to/djbdns.html</p>
