@@ -4,339 +4,158 @@ name: "pmregisterderived"
 section: "3"
 letter: "p"
 url: "/docs/linux/man/3-pmregisterderived/"
-description: "pmRegisterDerived, pmRegisterDerivedMetric – register a derived metric name and definition"
+description: "pmRegisterDerived, pmRegisterDerivedMetric – register a global derived metric name and definition"
 ---
 
-<p><code>pmRegisterDerived</code>, <code>pmRegisterDerivedMetric</code> &#8211; register a derived metric name and definition</p>
-<h2>C Synopsis</h2>
-<p><code> #include &lt;pcp/pmapi.h&gt; </p>
-<p> char *pmRegisterDerived(char *</code><i>name</i>, char *<i>expr</i>);<br/>
- int pmRegisterDerivedMetric(char *<i>name</i>, char *<i>expr</i>, char **<i>errmsg</i>); </p>
-<p> cc &#8230; -lpcp</p>
-<h2>Description</h2>
-<p>Derived metrics provide a way of extending the Performance Metrics Name Space (PMNS) with new metrics defined at the PCP client-side using arithmetic expressions over the existing performance metrics. </p>
-<p> Typical uses would be to aggregate a number of similar metrics to provide a higher-level summary metric or to support the &#8220;delta V over delta V&#8221; class of metrics that are not possible in the base data semantics of PCP. An example of the latter class would be the average I/O size, defined as<br/>
- <center><br/>
- </center> delta(disk.dev.total_bytes) / delta(disk.dev.total) where both of the disk.dev metrics are counters, and what is required is to to sample both metrics, compute the difference between the current and previous values and then calculate the ratio of these differences. </p>
-<p> The arguments to <code>pmRegisterDerived</code> are the <i>name</i> of the new derived metric and <i>expr</i> is an arithmetic expression defining how the values of <i>name</i> should be computed. </p>
-<p> <code>pmRegisterDerivedMetric</code> is the exact functional equivalent to <code>pmRegisterDerived</code> except that it provides a simplified model of error handling, where a formatted message is returned via the <i>errmsg</i> parameter. </p>
-<p> Syntactic checking is performed at the time <code>pmRegisterDerived</code> is called, but semantic checking is deferred until each new context is created with <code><a href="/docs/linux/man/3-pmnewcontext/">pmNewContext</a></code>(3) or re-established with <code><a href="/docs/linux/man/3-pmreconnectcontext/">pmReconnectContext</a></code>(3), at which time the PMNS and metadata is available to allow semantic checking and the metadata of the derived metrics to be established. This means <code>pmRegisterDerived</code> does not apply retrospectively to any open contexts, so the normal use would be to make all calls to <code>pmRegisterDerived</code> (possibly via <code><a href="/docs/linux/man/3-pmloadderivedconfig/">pmLoadDerivedConfig</a></code>(3)) or <code>pmRegisterDerivedMetric</code> and then call <code><a href="/docs/linux/man/3-pmnewcontext/">pmNewContext</a></code>(3). </p>
-<p> <i>name</i> should follow the syntactic rules for the names of performance metrics, namely one or more components separated with a dot (&#8220;.&#8221;), and each component must begin with an alphabetic followed by zero or more characters drawn from the alphabetics, numerics and underscore (&#8220;_&#8221;). For more details, refer to <code><a href="/docs/linux/man/1-pcpintro/">PCPIntro</a></code>(1) and <code><a href="/docs/linux/man/5-pmns/">pmns</a></code>(5). </p>
-<p> <i>name</i> must be unique across all derived metrics and should <code>not</code> match the name of any regular metric in the PMNS. It is acceptable for <i>name</i> to share some part of its prefix with an existing subtree of the PMNS, e.g. the average I/O size metric above could be named disk.dev.avgsz which would place it amongst the other disk.dev metrics in the PMNS. Alternatively, derived metrics could populate their own subtree of the PMNS, e.g. the average I/O size metric above could be named my.summary.disk.avgsz . </p>
-<p> The expression <i>expr</i> follows these syntactic rules:</p>
-<dl>
-<dt>*</dt>
-<dd>Terminal elements are either names of existing metrics or integer constants. Recursive definitions are not allowed, so only the names of regular metrics (not other derived metrics) may be used. Integer constants are constrained to the precision of 32-bit unsigned integers.</dd>
-<dt>*</dt>
-<dd>The usual binary arithmetic operators are supported, namely &#8211; addition (&#8220;+&#8221;), subtraction (&#8220;-&#8221;), multiplication (&#8220;*&#8221;) and division (&#8220;/&#8221;) with the normal precedence rules where multiplication and division have higher precedence than addition and subtraction, so a+b*c is evaluated as a+(b*c)</dd>
-<dt>*</dt>
-<dd>Parenthesis may be used for grouping.</dd>
-<dt>*</dt>
-<dd>The following unary functions operate on a single performance metric and return one or more values. For all functions (except count() and instant() ), the type of the operand metric must be arithmetic (integer of various sizes and signedness, float or double). <center></dd>
-<table BORDER>
-<tr>
-<td>
-<table>
-<tr VALIGN=top>
-<td ALIGN=center>Function</td>
-<td ALIGN=center>Value
-</td>
-</tr>
-<tr VALIGN=top>
-<td COLSPAN=2>
-<hr>
-</td>
-</tr>
-<tr VALIGN=top>
-<td>avg(x)</td>
-<td> A singular instance being the average value across all instances for the metric x.
-</td>
-</tr>
-<tr VALIGN=top>
-<td COLSPAN=2>
-<hr>
-</td>
-</tr>
-<tr VALIGN=top>
-<td>count(x)</td>
-<td> A singular instance being the count of the number of instances for the metric x.
-</td>
-</tr>
-<tr VALIGN=top>
-<td COLSPAN=2>
-<hr>
-</td>
-</tr>
-<tr VALIGN=top>
-<td>delta(x)</td>
-<td> Returns the difference in values for the metric x between one call to <code><a href="/docs/linux/man/3-pmfetch/">pmFetch</a></code>(3) and the next. There is one value in the result for each instance that appears in both the current and the previous sample.
-</td>
-</tr>
-<tr VALIGN=top>
-<td COLSPAN=2>
-<hr>
-</td>
-</tr>
-<tr VALIGN=top>
-<td>rate(x)</td>
-<td> Returns the difference in values for the metric x between one call to <code><a href="/docs/linux/man/3-pmfetch/">pmFetch</a></code>(3) and the next divided by the elapsed time between the calls to <code><a href="/docs/linux/man/3-pmfetch/">pmFetch</a></code>(3). The semantics of the derived metric are based on the semantics of the operand (x) with the dimension in the <code>time</code> domain decreased by one and scaling if required in the time utilization case where the operand is in units of time, and the derived metric is unitless. This mimics the rate conversion applied to counter metrics by tools such as <code>pmval</code>(1), <code><a href="/docs/linux/man/1-pmie/">pmie</a></code>(1) and <code><a href="/docs/linux/man/1-pmchart/">pmchart</a></code>(1). There is one value in the result for each instance that appears in both the current and the previous sample.
-</td>
-</tr>
-<tr VALIGN=top>
-<td COLSPAN=2>
-<hr>
-</td>
-</tr>
-<tr VALIGN=top>
-<td>instant(x)</td>
-<td> Returns the current value of the metric x, even it has the semantics of a counter, i.e. PM_SEM_COUNTER. The semantics of the derived metric are based on the semantics of the operand (x); if x has semantics PM_SEM_COUNTER, the semantics of instant(x) is PM_SEM_INSTANT, otherwise the semantics of the derived metric is the same as the semantics of the metric x.
-</td>
-</tr>
-<tr VALIGN=top>
-<td COLSPAN=2>
-<hr>
-</td>
-</tr>
-<tr VALIGN=top>
-<td>max(x)</td>
-<td> A singular instance being the maximum value across all instances for the metric x.
-</td>
-</tr>
-<tr VALIGN=top>
-<td COLSPAN=2>
-<hr>
-</td>
-</tr>
-<tr VALIGN=top>
-<td>min(x)</td>
-<td> A singular instance being the minimum value across all instances for the metric x.
-</td>
-</tr>
-<tr VALIGN=top>
-<td COLSPAN=2>
-<hr>
-</td>
-</tr>
-<tr VALIGN=top>
-<td>sum(x)</td>
-<td> A singular instance being the sum of the values across all instances for the metric x.
-</td>
-</tr>
+<p><b>pmRegisterDerived</b>, <b>pmRegisterDerivedMetric</b> - register a global derived metric name and definition</p> <h2>C SYNOPSIS</h2>
+<p><b>#include &lt;pcp/pmapi.h&gt;</b></p>
+<p>char *pmRegisterDerived(char *<i>name</i>, char *<i>expr</i>); <br/> int pmRegisterDerivedMetric(char *<i>name</i>, <br/> char *<i>expr</i>, char **<i>errmsg</i>); <br/>
+</p>
+<p>cc ... -lpcp</p> <h2>DESCRIPTION</h2>
+<p>Derived metrics provide a way of extending the Performance Metrics Name Space (PMNS) with new metrics defined at the PCP client-side using expressions over the existing performance metrics.</p>
+<p>Typical uses would be to aggregate a number of similar metrics to provide a higher-level summary metric or to support the ``delta value-a over delta value-b'' class of metrics that are not possible in the base data semantics of PCP. An example of the latter class would be the average I/O size, defined as <br/> <br/> delta(disk.dev.total_bytes) / delta(disk.dev.total) <br/> where both of the disk.dev metrics are counters, and what is required is to sample both metrics, compute the difference between the current and previous values and then calculate the ratio of these differences.</p>
+<p>The arguments to <b>pmRegisterDerived</b> are the <i>name</i> of the new derived metric and <i>expr</i> is an expression defining how the values of <i>name</i> should be computed.</p>
+<p><b>pmRegisterDerivedMetric</b> is the exact functional equivalent to <b>pmRegisterDerived</b> except that it provides a simplified model of error handling, where a formatted message is returned via the <i>errmsg</i> parameter.</p>
+<p>Syntactic checking is performed at the time <b>pmRegisterDerived</b> is called, but semantic checking is deferred until each new PMAPI context is created with <b><a href="/docs/linux/man/3-pmnewcontext/">pmNewContext</a></b>(3) or re-established with <b><a href="/docs/linux/man/3-pmreconnectcontext/">pmReconnectContext</a></b>(3), at which time the PMNS and metadata is available to allow semantic checking and the metadata of the derived metrics to be determined.</p>
+<p>If <b>pmRegisterDerived</b> is called after one or more PMAPI contexts has been opened, then the newly registered metrics will be available in those contexts, however the more normal use would be to make all calls to <b>pmRegisterDerived</b> (possibly via <b><a href="/docs/linux/man/3-pmloadderivedconfig/">pmLoadDerivedConfig</a></b>(3)) or <b>pmRegisterDerivedMetric</b> before calling <b><a href="/docs/linux/man/3-pmnewcontext/">pmNewContext</a></b>(3).</p>
+<p>All of the defined global derived metrics are available in all PMAPI contexts.</p>
+<p>It is also possible to define per-context derived metrics once a PMAPI context has been established. These derived metrics are private to the context in which they are defined using the allied routines <b>pmAddDerived</b>(3) and <b>pmAddDerivedMetric</b>(3).</p>
+<p>To undefine a derived metric by name, refer to <b>pmUnregisterDerived</b>(3) which removes all instances of the derived metric in all contexts, irrespective of how the derived metric was defined.</p>
+<p><i>name</i> should follow the syntactic rules for the names of performance metrics, namely one or more components separated with a dot (``.''), and each component must begin with an alphabetic followed by zero or more characters drawn from the alphabetics, numerics and underscore (``_''). For more details, refer to <b><a href="/docs/linux/man/1-pcpintro/">PCPIntro</a></b>(1) and <b><a href="/docs/linux/man/5-pmns/">PMNS</a></b>(5).</p>
+<p><i>name</i> must be unique across all derived metrics and should <b>not</b> match the name of any regular metric in the PMNS. It is acceptable for <i>name</i> to share some part of its prefix with an existing subtree of the PMNS, e.g. the average I/O size metric above could be named disk.dev.avgsz which would place it amongst the other disk.dev metrics in the PMNS. Alternatively, derived metrics could populate their own subtree of the PMNS, e.g. the average I/O size metric above could be named my.summary.disk.avgsz.</p>
+<p>The expression <i>expr</i> follows these syntactic rules:</p>
+<ul> <li>Terminal elements are either names of existing metrics or numeric constants. Recursive definitions are not allowed, so only the names of regular metrics (not other derived metrics) may be used. Numeric constants are either integers constrained to the precision of 32-bit unsigned integers or double precision floating point numbers.</li> <li>The usual binary arithmetic operators are supported, namely addition (``+''), subtraction (``-''), multiplication (``*'') and division (``/'') with the normal precedence rules where multiplication and division have higher precedence than addition and subtraction, so a+b*c is evaluated as a+(b*c).</li> <li>Unary negation may be used, e.g. -3*some.metric.</li> <li>C-style relational operators are supported, namely ``&lt;'', ``&lt;='', ``=='', ``&gt;='', ``&gt;'' and ``!=''. Relational expressions return a value as a 32-bit unsigned number being 0 for false and 1 for true. The expected operator precedence rules apply, so arithmetic operators have higher precedence than relational operators, and a-b&gt;c+d is evaluated as (a-b)&gt;(c+d). All the relational operators have equal precedence, so the (slightly odd) expression involving consecutive relational operators a&gt;b!=c is evaluated as (a&gt;b)!=c.</li> <li>C-style boolean operators are supported, namely and (``&amp;&amp;'') and or (``||''). Boolean expressions return a value as a 32-bit unsigned number being 0 for false and 1 for true. The expected operator precedence rules apply, so relational operators have higher precedence than boolean operators, and a&gt;b*c&amp;&amp;d&lt;=e+f is evaluated as (a&gt;(b*c))&amp;&amp;(d&lt;=(e+f)). Both the boolean operators have equal precedence, so the expression involving consecutive boolean operators a&gt;=b||b&gt;c&amp;&amp;d!=e||f&gt;g is evaluated as (((a&gt;=b)||(b&gt;c))&amp;&amp;(d!=e))||(f&gt;g).</li> <li>Additionally, the ``!'' operator may be used to negate a boolean or relational expression, returning a value as a 32-bit unsigned number being 0 for false and 1 for true. The expected operator precedence rules apply, so boolean (and relational) operators have higher precedence than boolean negation, and !a&gt;b||c&lt;d is evaluated as !((a&gt;b)||(c&lt;d)), while !a&lt;b+c is evaluated as !(a&lt;(b+c)).</li> <li>C-style ternary conditional expressions are supported. In general terms the expression check ? foo : bar is evaluated as foo (the ``true'' operand) if check (the ``guard'') is true, else the expression evaluates to bar (the ``false'' operand). Some special semantic rules apply to the ``guard'' expression and the other two operand expressions:</li>
+</ul> <dl> 
+<dt>(a)</dt> 
+<dd>Each expression may involve a singular value or a set of values (when the expression involves one or more metrics with an instance domain).</dd> 
+<dt>(b)</dt> 
+<dd><b>All</b> expressions with a set of values must be defined over the <b>same</b> instance domain.</dd> 
+<dt>(c)</dt> 
+<dd>Both operand expressions must have the <b>same</b> metadata, so the same metric type, semantics and units (dimension and scale).</dd> 
+<dt>(d)</dt> 
+<dd>The ``guard'' expression must have an arithmetic or relational or boolean value, so that it can be evaluated as 0 for false, else true.</dd> 
+<dt>(e)</dt> 
+<dd>If the ``guard'' expression has a singular value and one or more of the other operand expressions involves an instance domain, the ``guard'' applies to all instances.</dd> 
+<dt>(f)</dt> 
+<dd>If the ``guard'' expression has a set of values and one or more of the other operand expressions involves an instance domain, the ``guard'' is evaluated once for each instance (there must be <b>exactly</b> one instance domain as per rule (b) above).</dd> 
+<dt>(g)</dt> 
+<dd>If one of the operand expressions has a singular value and the other has a set of values, and the singular value is selected based on the evaluation of the ``guard'', then the result is a set of values (all the same) with instance enumeration being taken from the other operand expression. For example in the expression: check ? foo : bar, if foo is an expression with a singular value and bar is a set-valued expression, then if check is true, then the result is a set of values (all having the same value, foo) over the instance domain of bar.</dd> 
+<dt>(h)</dt> 
+<dd>As a special case, either (but not both) of the expressions foo or bar may be the special constructor novalue(). If novalue() needs to be evaluated, it will return no values. The most common use of novalue() is in conjunction with defined() as in the following example: <br/> <br/> mumble = defined(abc.def) ? count(abc.def) : novalue()</dd>
+</dl> <p>The metadata for novalue() is taken from the peer operand of the : operator, making conditions (b) and (c) above trivially true; if the peer operand cannot be evaluated, then the default metadata for novalue() is a singular discrete integer with no units, and conditions (b) and (c) are waived.</p>
+<p>An extension of novalue() is novalue(&lt;metadata&gt;) where the &lt;metadata&gt; can be specified using one or more parameters of the form <i>tag=value</i> or <i>tag=</i>&quot;<i>value</i>&quot; as described for the mkconst() constructor below, for example: <br/> <br/> novalue(type=float, semantics=instant, units=&quot;Kbytes/sec&quot;) <br/>
+</p> <dl> 
+<dt>(i)</dt> 
+<dd>As an additional further case, if check is of the form defined(somemetric) then references to undefined metrics are allowed in whichever of foo or bar is <b>not</b> required once the existence if somemetric has been established. This allows uses of the form: <br/> <br/> <br/> fumble = defined(new.metric) ? new.metric : old.metric <br/> <br/> which is valid when new.metric is defined <b>and</b> when new.metric is <b>not</b> defined, although this does mean rules (b) and (c) are relaxed in this case, which further means novalue() may have no peer operand to provide metadata.</dd>
+</dl> <p>A generalization of this construct is supported for any check that can be evaluated statically, so a boolean expression involving defined() predicates, for example: <br/> <br/> bar = !defined(a) || !defined(b) ? novalue() : a + b <br/> <br/>
+</p> <dl> 
+<dt>•</dt> 
+<dd>Selection of a single instance can be specified by the construct ``[<i>instance_name</i>]'' which may be appended to a metric name or a parenthesized expression. For example: <br/> <br/> fw.bytes = network.interface.in.bytes[eth1] + \ <br/>   network.interface.out.bytes[eth1] <br/> <br/> or (equivalently): <br/> <br/> fw.bytes = (network.interface.in.bytes + \ <br/>   network.interface.out.bytes)[eth1]</dd>
+</dl> <p>All characters between the ``['' and ``]'' are considered to be part of the (external) instance name, so be careful to avoid any spurious white space. A backslash may be used as an escape prefix in the (unlikely) event that the external instance name contains a ``]''.</p> <dl> 
+<dt>•</dt> 
+<dd>Numeric constants can also be specified using the mkconst() constructor which takes a number of arguments: the first is a numeric constant (either integer or floating point), then follow one or more parameters of the form <i>tag=value</i> or <i>tag=</i>&quot;<i>value</i>&quot; where the allowed values of <i>tag</i> and <i>value</i> are as follows: <table style="border-style: solid;"> <tr style="border-bottom-style: solid;"> <td style="text-align: center; border-right-style: solid;">tag</td> <td style="text-align: center;">value</td> </tr> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;">type</td> <td>one of the numeric metric types from &lt;pcp/pmapi.h&gt;, stripped of the PM_TYPE_ prefix, so 32, U32, 64, U64, FLOAT or DOUBLE.</td> </tr> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;">semantics</td> <td>one of the semantic types from &lt;pcp/pmapi.h&gt;, stripped of the PM_SEM_ prefix, so COUNTER, INSTANT or DISCRETE.</td> </tr> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;">units</td> <td>a specification of dimension and scale (together forming the units), in the syntax accepted by <b><a href="/docs/linux/man/3-pmparseunitsstr/">pmParseUnitsStr</a></b>(3).</td> </tr> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;">indom</td> <td>an instance domain number specified as NULL for PM_INDOM_NULL (the default) or <i>domain</i><b>.</b><i>serial</i> where domain is in the range [0,510] and serial is in the range [0,4194303].</td> </tr> <tr> <td style="border-right-style: solid;">meta</td> <td>a metric name and that metric provides the base metadata that may be modified by other parameters</td> </tr> </table> </dd>
+</dl> <p>The <i>value</i> may optionally be enclosed in double quotes, and may appear in any mix of upper and/or lower case. The <i>tag</i> must be in lower case as shown in the table above.</p>
+<p>This is most useful when the expression semantics require matching type and/or semantics and/or units for operands, e.g. <br/> <br/> idle = mem.util.free &gt; mkconst(10485760, units=Kbyte) <br/> avg_io_size = delta(disk.dev.total) == 0 ? \ <br/> mkconst(1.0, semantics=instant, units=&quot;kbyte / count&quot;) : \ <br/> delta(disk.dev.total_bytes) / delta(disk.dev.total) <br/>
+</p> <dl> 
+<dt>•</dt> 
+<dd>Expressions may be rescaled using the rescale function that takes two arguments. The first is an arithmetic expression to be rescaled, and the second is the desired units after rescaling that is a string value in the syntax accepted by <b><a href="/docs/linux/man/3-pmparseunitsstr/">pmParseUnitsStr</a></b>(3). For example: <br/> <br/> rescale(network.interface.total.bytes, &quot;Mbytes/hour&quot;)</dd>
+</dl> <p>The expression and the desired units must both have the same dimension, e.g Space=1, Time=-1 and Count=0 in the example above.</p> <ul> <li>The following unary functions operate on a single performance metric and return one or more values. For all functions (except count() and defined()), the type of the operand metric must be arithmetic (integer of various sizes and signedness, float or double). <table style="border-style: solid;"> <tr style="border-bottom-style: solid;"> <td style="text-align: center; border-right-style: solid;">Function</td> <td style="text-align: center;">Value</td> </tr> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;">avg(x)</td> <td>A singular instance being the average value across all instances for the metric x.</td> </tr> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;">count(x)</td> <td>A singular instance being the count of the number of instances for the metric x. As a special case, if fetching the metric x returns an error, then count(x) will be 0.</td> </tr> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;">defined(x)</td> <td>A boolean value that is true (``1'') if the metric x is defined in the PMNS, else false (``0''). The function is evaluated when a new PMAPI context is created with <b><a href="/docs/linux/man/3-pmnewcontext/">pmNewContext</a></b>(3) or re-established with <b><a href="/docs/linux/man/3-pmreconnectcontext/">pmReconnectContext</a></b>(3). So any subsequent changes to the PMNS after the PMAPI context has been established will not change the value of this function in the expression evaluation.</td> </tr> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;">max(x)</td> <td>A singular instance being the maximum value across all instances for the metric x.</td> </tr> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;">min(x)</td> <td>A singular instance being the minimum value across all instances for the metric x.</td> </tr> <tr> <td style="border-right-style: solid;">sum(x)</td> <td>A singular instance being the sum of the values across all instances for the metric x.</td> </tr> </table> </li> <li>The following unary function returns the instantaneous value of an expression, not the rate-converted value that is the default for expressions with the semantics of PM_SEM_COUNTER. <table style="border-style: solid;"> <tr style="border-bottom-style: solid;"> <td style="text-align: center; border-right-style: solid;">Function</td> <td style="text-align: center;">Value</td> </tr> <tr> <td style="border-right-style: solid;">instant(expr)</td> <td>Returns the current value of the expression, even it has the semantics of a counter, i.e. PM_SEM_COUNTER. The semantics of the derived metric are based on the semantics of the expression expr; if expr has semantics PM_SEM_COUNTER, the semantics of instant(expr) is PM_SEM_INSTANT, otherwise the semantics of the derived metric is the same as the semantics of expr.</td> </tr> </table> </li> <li>The following unary functions return values computed from the value of an expression on consecutive samples, or <b><a href="/docs/linux/man/3-pmfetch/">pmFetch</a></b>(3) calls. The expression (expr below) may involve one or more metrics but must have an arithmetic value (integer of various sizes and signedness, float or double) for all instances.</li>
+</ul> <p>If expr is a set-valued expression then only those instances that appear in <b>both</b> samples will appear in the result.</p>
+<table style="border-style: solid;"> <tr style="border-bottom-style: solid;"> <td style="text-align: center; border-right-style: solid;">Function</td> <td style="text-align: center;">Value</td> </tr> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;">delta(expr)</td> <td>Returns the difference in values for the expression between one call to <b><a href="/docs/linux/man/3-pmfetch/">pmFetch</a></b>(3) and the next. There is one value in the result for each instance that appears in both the current and the previous sample. If the expression is unsigned, then the type of the result is converted to ensure as much precision as possible can be retained, so if the expression has type PM_TYPE_U32 then the result is of type PM_TYPE_64, else if the expression has type PM_TYPE_U64 then the result is of type PM_TYPE_DOUBLE. Otherwise the type of the result is the same as the type of the expression.</td> </tr> <tr> <td style="border-right-style: solid;">rate(expr)</td> <td>Returns the difference in values for the expression between one call to <b><a href="/docs/linux/man/3-pmfetch/">pmFetch</a></b>(3) and the next divided by the elapsed time between the calls to <b><a href="/docs/linux/man/3-pmfetch/">pmFetch</a></b>(3). The semantics of the derived metric are based on the semantics of the expression with the dimension in the <b>time</b> domain decreased by one and scaling if required in the time utilization case where the operand is in units of time, and the derived metric is unitless. There is one value in the result for each instance that appears in both the current and the previous sample, except in the case where the expression has the semantics of a counter, i.e. PM_SEM_COUNTER, and current value of an instance is smaller than the previous value of the same instance then no value is returned for this instance (this corresponds to a ``counter wrap'' or a ``counter reset''). These rules mimic the rate conversion applied to counter metrics by tools such as <b>pmval</b>(1), <b><a href="/docs/linux/man/1-pmie/">pmie</a></b>(1) and <b><a href="/docs/linux/man/1-pmchart/">pmchart</a></b>(1).</td> </tr>
+</table> <dl> 
+<dt>•</dt> 
+<dd>The matchinst function may be used to select a subset of the instances from an instance domain for a metric or expression. The function takes two arguments:</dd>
+</dl> <dl> 
+<dt>(a)</dt> 
+<dd>A instance filter that consists of an optional negation operator ``!'' followed by a regular expression delimited by ``/'' characters. The regular expression follows the POSIX Extended Regular Expression syntax as described in <b><a href="/docs/linux/man/3-regex/">regex</a></b>(3). A single backslash may be used to escape the regular expression delimiter ``/'', but double backslashes are required to escape any regular expression special characters, e.g. for the (extremely unlikely) case of wanting to match instance names like ``some*text/other[text]'' a regular expression of the form /some\\*text\/other\\[text]/ would be required. If present, the negation operator reverses the sense of the filtering, so all instances <b>not</b> matching the regular expression will be selected.</dd> 
+<dt>(b)</dt> 
+<dd>A metric or expression that must be defined over an instance domain.</dd>
+</dl>
+<p>For example, the following expression will have values for the metric network.interface.in.bytes for all network interfaces <b>except</b> the loopback and virtual bridge devices: <br/> <br/> matchinst(!/^(lo)|(vbir)/, network.interface.in.bytes) <br/> <br/>
+</p> <dl> 
+<dt>•</dt> 
+<dd>The scalar function may be used convert a metric or expression defined over an instance domain into a scalar value that can be used in other expressions. For example: <br/> <br/> net.in.bytes = scalar(network.interface.in.bytes[eth0]) + \ <br/>   scalar(network.interface.in.bytes[eth1])</dd>
+</dl> <p>The instance domain is removed from the metadata for the result and the instance identifier is removed from the value during fetching.</p>
+<p>If the metric or expression involves more than one instance then the result is formed by picking the first instance - this is arbitrary and implies the scalar function should only be used for metrics or expressions that are expected to contain zero or one instances, e.g. the construct ``[<i>instance_name</i>]'' or the matchinst function with a pattern that matches at most one instance.</p> <ul> <li>Parenthesis may be used for explicit grouping.</li> <li>A line ending with ``\'' is treated as ``to be continued'' and the following line is appended after stripping the ``\'' and the embedded newline.</li> <li>Control lines begin with <b>#control</b> followed by settings for one or more derived metric controls or options as described in <b>pmSetDerivedControl</b>(3).</li> <li>Other lines beginning with ``#'' are treated as comments and ignored.</li> <li>White space is ignored.</li>
+</ul> <h2>SEMANTIC CHECKS AND RULES</h2>
+<p>There are a number of conversions required to determine the metadata for a derived metric and to ensure the semantics of the expressions are sound.</p>
+<p>In an arithmetic expression or a relational expression, if the semantics of both operands is not a counter (i.e. PM_SEM_INSTANT or PM_SEM_DISCRETE) then the result will have semantics PM_SEM_INSTANT unless both operands are PM_SEM_DISCRETE in which case the result is also PM_SEM_DISCRETE.</p>
+<p>For an arithmetic expression, the dimension of each operand must be the same. For a relational expression, the dimension of each operand must be the same, except that numeric constants (with no dimension) are allowed, e.g. in the expression network.interface.in.drops &gt; 0 .</p>
+<p>To prevent arbitrary and non-sensical combinations some restrictions apply to expressions that combine metrics with counter semantics to produce a result with counter semantics. For an arithmetic expression, if both operands have the semantics of a counter, then only addition or subtraction is allowed, or if the left operand is a counter and the right operand is not, then only multiplication or division are allowed, or if the left operand is not a counter and the right operand is a counter, then only multiplication is allowed.</p>
+<p>Metrics with extra units, like temperature or voltage, are subject to some additional constraints, specifically no automatic scale conversion (although the rescale function works as expected), extra units cannot be used for both operands in multiplication (``*'') and extra units are only allowed for both operands of division (``/'') if the units and scale are identical.</p>
+<p>Because relational expressions use the current value only and produce a result that is not a counter, either or both operands of a relational expression may be counters.</p>
+<p>The mapping of the pmUnits of the metadata uses the following rules:</p>
+<ul> <li>If both operands have a dimension of Count and the scales are not the same, use the larger scale and convert the values of the operand with the smaller scale.</li> <li>If both operands have a dimension of Time and the scales are not the same, use the larger scale and convert the values of the operand with the smaller scale.</li> <li>If both operands have a dimension of Space and the scales are not the same, use the larger scale and convert the values of the operand with the smaller scale.</li> <li>For addition and subtraction all dimensions for each of the operands and result are identical.</li> <li>For multiplication, the dimensions of the result are the sum of the dimensions of the operands.</li> <li>For division, the dimensions of the result are the difference of the dimensions of the operands.</li>
+</ul>
+<p>Scale conversion involves division if the dimension is positive else multiplication if the dimension is negative. If scale conversion is applied to either of the operands, the result is promoted to type PM_TYPE_DOUBLE.</p>
+<p>Putting all of this together in an example, consider the derived metric defined as follows: <br/> x = network.interface.speed - delta(network.interface.in.bytes) / delta(sample.milliseconds) <br/> The type, dimension and scale settings would propagate up the expression tree as follows.</p>
+<table style="border-style: solid;"> <tr style="border-bottom-style: solid;"> <td style="text-align: center; border-right-style: solid;">Expression</td> <td style="text-align: center; border-right-style: solid;">Type</td> <td style="text-align: center; border-right-style: solid;">Dimension &amp; Scale</td> <td style="text-align: center;">Scale Factor(s)</td> </tr> <tr> <td style="border-right-style: solid;">sample.milliseconds</td> <td style="border-right-style: solid;">DOUBLE</td> <td style="border-right-style: solid;">millisec</td> </tr> <tr> <td style="border-right-style: solid;">delta(...)</td> <td style="border-right-style: solid;">DOUBLE</td> <td style="border-right-style: solid;">millisec</td> </tr> <tr> <td style="border-right-style: solid;">network...bytes</td> <td style="border-right-style: solid;">U64</td> <td style="border-right-style: solid;">byte</td> </tr> <tr> <td style="border-right-style: solid;">delta(...)</td> <td style="border-right-style: solid;">U64</td> <td style="border-right-style: solid;">byte</td> </tr> <tr> <td style="border-right-style: solid;">delta(...) / delta(...)</td> <td style="border-right-style: solid;">DOUBLE</td> <td style="border-right-style: solid;">byte/millisec</td> <td>/1048576 and *1000</td> </tr> <tr> <td style="border-right-style: solid;">network...speed</td> <td style="border-right-style: solid;">FLOAT</td> <td style="border-right-style: solid;">Mbyte/sec</td> </tr> <tr> <td style="border-right-style: solid;">x</td> <td style="border-right-style: solid;">DOUBLE</td> <td style="border-right-style: solid;">Mbyte/sec</td> </tr>
 </table>
+<p>Expressions involving single instance selection or the matchinst function must be associated with underlying metrics that have an instance domain. These constructors make no sense for singular metrics.</p>
+<p>Because semantic checking cannot be done at the time <b>pmRegisterDerived</b> is called, errors found during semantic checking (when any subsequent calls to <b><a href="/docs/linux/man/3-pmnewcontext/">pmNewContext</a></b>(3) or <b><a href="/docs/linux/man/3-pmreconnectcontext/">pmReconnectContext</a></b>(3) succeed) are reported using <b>pmprintf</b>(3). These include:</p>
+<dl> 
+<dt>Error: derived metric &lt;name1&gt;: operand: &lt;name2&gt;: &lt;reason&gt;</dt> 
+<dd>There was a problem calling <b><a href="/docs/linux/man/3-pmlookupname/">pmLookupName</a></b>(3) to identify the operand metric &lt;name2&gt; used in the definition of the derived metric &lt;name1&gt;.</dd> 
+<dt>Error: derived metric &lt;name1&gt;: operand (&lt;name2&gt; [&lt;pmid2&gt;]): &lt;reason&gt;</dt> 
+<dd>There was a problem calling <b><a href="/docs/linux/man/3-pmlookupdesc/">pmLookupDesc</a></b>(3) to identify the operand metric &lt;name2&gt; with PMID &lt;pmid2&gt; used in the definition of the derived metric &lt;name1&gt;.</dd> 
+<dt>Semantic error: derived metric &lt;name&gt;: &lt;operand&gt; : &lt;operand&gt; Different &lt;metadata&gt; for ternary operands</dt> 
+<dd>For a ternary expression, the ``true'' operand and the ``false'' operand must have exactly the same metadata, so type, semantics, instance domain, and units (dimension and scale).</dd> 
+<dt>Semantic error: derived metric &lt;name&gt;: &lt;operand&gt; &lt;op&gt; &lt;operand&gt;: Dimensions are not the same</dt> 
+<dd>Operands must have the same units (dimension and scale) for each of addition, subtraction, the relational operators and the boolean ``and'' or ``or'' operators.</dd> 
+<dt>Semantic error: derived metric &lt;name&gt;: &lt;operand&gt; &lt;op&gt; &lt;operand&gt;: Illegal operator for counter and non-counter</dt> 
+<dd>Only multiplication or division are allowed if the left operand has the semantics of a counter and the right operand is <b>not</b> a counter.</dd> 
+<dt>Semantic error: derived metric &lt;name&gt;: &lt;operand&gt; &lt;op&gt; &lt;operand&gt;: Illegal operator for counters</dt> 
+<dd>If both operands have the semantics of counter, only addition or subtraction make sense, so multiplication and division are not allowed.</dd> 
+<dt>Semantic error: derived metric &lt;name&gt;: &lt;operand&gt; &lt;op&gt; &lt;operand&gt;: Illegal operator for non-counter and counter</dt> 
+<dd>Only multiplication is allowed if the right operand has the semantics of a counter and the left operand is <b>not</b> a counter.</dd> 
+<dt>Semantic error: derived metric &lt;metric&gt; &lt;expr&gt; RESCALE &lt;units&gt;: Incompatible dimensions</dt> 
+<dd>The parameters &lt;expr&gt; and &lt;units&gt; to the rescale function must have the same dimension along the axes of Time, Space and Count.</dd> 
+<dt>Semantic error: derived metric &lt;name&gt;: Incorrect time dimension for operand</dt> 
+<dd>Rate conversion using the <b>rate</b>() function is only possible for operand metrics with a Time dimension of 0 or 1 (see <b><a href="/docs/linux/man/3-pmlookupdesc/">pmLookupDesc</a></b>(3)). If the operand metric's Time dimension is 0, then the derived metrics has a value &quot;per second&quot; (Time dimension of -1). If the operand metric's Time dimension is 1, then the derived metrics has a value of time utilization (Time dimension of 0).</dd> 
+<dt>Semantic error: derived metric &lt;name&gt;: &lt;function&gt;(&lt;operand&gt;): Non-arithmetic operand for function</dt> 
+<dd>The unary functions are only defined if the operand has arithmetic type. Similarly the first argument to the rescale function must be of arithmetic type.</dd> 
+<dt>Semantic error: derived metric &lt;name&gt;: &lt;expr&gt; ? ...: Non-arithmetic operand for ternary guard</dt> 
+<dd>The first expression for a ternary operator must have an arithmetic type.</dd> 
+<dt>Semantic error: derived metric &lt;name&gt;: ... - ...: Non-arithmetic operand for unary negation</dt> 
+<dd>Unary negation only makes sense if the following expression has an arithmetic type.</dd> 
+<dt>Semantic error: derived metric &lt;name&gt;: &lt;operand&gt; &lt;op&gt; &lt;operand&gt;: Non-arithmetic type for &lt;left-or-right&gt; operand</dt> 
+<dd>The binary arithmetic operators are only allowed with operands with an arithmetic type (integer of various sizes and signedness, float or double).</dd> 
+<dt>Semantic error: derived metric &lt;name&gt;: &lt;operand&gt; &lt;op&gt; &lt;operand&gt;: Non-counter and not dimensionless for &lt;left-or-right&gt; operand</dt> 
+<dd>For multiplication or division or any of the relational operators, if one of the operands has the semantics of a counter and the other has the semantics of a non-counter (instantaneous or discrete) then the non-counter operand must have no units (dimension and scale).</dd> 
+<dt>Semantic error: derived metric &lt;name&gt;: &lt;expr&gt; ? &lt;expr&gt; : &lt;expr&gt;: Non-scalar ternary guard with scalar expressions</dt> 
+<dd>If the ``true'' and ``false'' operands of a ternary expression have a scalar value, then the ``guard'' expression must also have a scalar value.</dd> 
+<dt>Semantic error: derived metric &lt;name&gt;: &lt;expr&gt; &lt;op&gt; &lt;expr&gt;: Operands should have the same instance domain</dt> 
+<dd>For all of the binary operators (arithmetic and relational), if both operands have non-scalar values, then they must be defined over the same instance domain.</dd> 
+<dt>Semantic error: derived metric &lt;name&gt;: operand &lt;dname&gt;: Illegal nested derived metric</dt> 
+<dd>A derived metric (&lt;dname&gt;) cannot be nested (i.e. used) in the definition of another derived metric (&lt;name&gt;).</dd> 
+<dt>Semantic error: derived metric &lt;name&gt;: &lt;expr&gt; &lt;op&gt; &lt;expr&gt;: Illegal operator for non-counters</dt> 
+<dd>Metrics with counter semantics may be added or subtracted, but &lt;op&gt; (division or multiplication) is not allowed.</dd> 
+<dt>Semantic error: derived metric &lt;name&gt;: operand &lt;bname&gt;: Unknown metric for ternary expression</dt> 
+<dd>When a new context was established, the metric &lt;bname&gt; was not in the PMNS of the new context and &lt;bname&gt; is a required operand in the definition of the derived metric &lt;name&gt;.</dd>
+</dl> <h2>EXPRESSION EVALUATION</h2>
+<p>For the binary arithmetic operators, if either operand must be scaled (e.g. convert bytes to Kbytes) then the result is promoted to PM_TYPE_DOUBLE. Otherwise the type of the result is determined by the types of the operands, as per the following table which is evaluated from top to bottom until a match is found.</p>
+<table style="border-style: solid;"> <tr style="border-bottom-style: solid;"> <td style="text-align: center; border-right-style: solid;">Operand Types</td> <td style="text-align: center; border-right-style: solid;">Operator</td> <td style="text-align: center;">Result Type</td> </tr> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;">either is PM_TYPE_DOUBLE</td> <td style="border-right-style: solid;">any</td> <td>PM_TYPE_DOUBLE</td> </tr> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;">any</td> <td style="border-right-style: solid;">division</td> <td>PM_TYPE_DOUBLE</td> </tr> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;">either is PM_TYPE_FLOAT</td> <td style="border-right-style: solid;">any</td> <td>PM_TYPE_FLOAT</td> </tr> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;">either is PM_TYPE_U64</td> <td style="border-right-style: solid;">any</td> <td>PM_TYPE_U64</td> </tr> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;">either is PM_TYPE_64</td> <td style="border-right-style: solid;">any</td> <td>PM_TYPE_64</td> </tr> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;">either is PM_TYPE_U32</td> <td style="border-right-style: solid;">any</td> <td>PM_TYPE_U32</td> </tr> <tr> <td style="border-right-style: solid;">otherwise (both are PM_TYPE_32)</td> <td style="border-right-style: solid;">any</td> <td>PM_TYPE_32</td> </tr>
+</table> <h2>PMIDs AND MASKING</h2>
+<p>Within PCP each metric is assigned a unique Performance Metric Identifier (PMID) and internally a PMID is constructed from 3 fields: the domain number (of the associated Performance Metrics Domain Agent, or PMDA), the cluster number and the item number. Derived metrics use the reserved domain number 511 and special PMIDs as described in the following table, where the PMID is shown as domain.cluster.item:</p>
+<table style="border-style: solid;"> <tr style="border-bottom-style: solid;"> <td style="text-align: center; border-right-style: solid;">Derived Metric</td> <td style="text-align: center; border-right-style: solid;">Starting PMID</td> <td style="text-align: center;">Description</td> </tr> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;">global</td> <td style="border-right-style: solid;">511.0.1</td> <td>Metrics are assigned <i>ascending</i> PMIDs as they are registered via <b>pmRegisterDerived</b> or <b>pmRegisterDerivedMetric</b>, or <b><a href="/docs/linux/man/3-pmloadderivedconfig/">pmLoadDerivedConfig</a></b>(3).</td> </tr> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;">per-context</td> <td style="border-right-style: solid;">511.2047.1023</td> <td>Metrics are assigned <i>descending</i> PMIDs as they are registered via <b>pmAddDerived</b>(3) or <b>pmAddDerivedMetric</b>(3).</td> </tr> <tr> <td style="border-right-style: solid;">remapped</td> <td style="border-right-style: solid;">511.c.i</td> <td>When a derived metric is recorded in a PCP archive by <b><a href="/docs/linux/man/1-pmlogger/">pmlogger</a></b>(1) or one of the related archive creation tools, the PMID of the derived metric is remapped in the archive so that <i>c</i> is the cluster of derived metric plus 2048, and i is the item of the derived metric. For example, a derived metric with PMID 511.0.13 will have the remapped PMID 511.2048.13 in an archive. See <b><a href="/docs/linux/man/1-pmlogger/">pmlogger</a></b>(1) for a discussion about adding derived metrics to a PCP archive.</td> </tr>
 </table>
-<p></center></p>
-<dt>*</dt>
-<dd>White space is ignored.</dd></dl>
-<h2>Semantic Checks And Rules</h2>
-<p>There are a number of conversions required to determine the metadata for a derived metric and to ensure the semantics of the expressions are sound. </p>
-<p> In a binary expression, if the semantics of both operands is not a counter (i.e. PM_SEM_INSTANT or PM_SEM_DISCRETE) then the result will have semantics PM_SEM_INSTANT unless both operands are PM_SEM_DISCRETE in which case the result is also PM_SEM_DISCRETE. </p>
-<p> The mapping of the pmUnits of the metadata uses the following rules:</p>
-<dl>
-<dt>*</dt>
-<dd>If both operands have a dimension of COUNT and the scales are not the same, use the larger scale and convert the values of the operand with the smaller scale.</dd>
-<dt>*</dt>
-<dd>If both operands have a dimension of TIME and the scales are not the same, use the larger scale and convert the values of the operand with the smaller scale.</dd>
-<dt>*</dt>
-<dd>If both operands have a dimension of SPACE and the scales are not the same, use the larger scale and convert the values of the operand with the smaller scale.</dd>
-<dt>*</dt>
-<dd>For addition and subtraction all dimensions for each of the operands and result are identical.</dd>
-<dt>*</dt>
-<dd>For multiplication, the dimensions of the result are the sum of the dimensions of the operands.</dd>
-<dt>*</dt>
-<dd>For division, the dimensions of the result are the difference of the dimensions of the operands.</dd></dl>
-<p> Scale conversion involves division if the dimension is positive else multiplication if the dimension is negative. If scale conversion is applied to either of the operands, the result is promoted to type PM_TYPE_DOUBLE. </p>
-<p> Putting all of this together in an example, consider the derived metric defined as follows:<br/>
- x = network.interface.speed &#8211; delta(network.interface.in.bytes) / delta(sample.milliseconds)<br/>
- The type, dimension and scale settings would propagate up the expression tree as follows. <center></p>
-<table BORDER>
-<tr>
-<td>
-<table>
-<tr VALIGN=top>
-<td ALIGN=center>Expression</td>
-<td ALIGN=center>Type</td>
-<td ALIGN=center> Dimension &amp; Scale </td>
-<td ALIGN=center> Scale Factor(s)
-</td>
-</tr>
-<tr VALIGN=top>
-<td COLSPAN=4>
-<hr>
-</td>
-</tr>
-<tr VALIGN=top>
-<td>sample.milliseconds</td>
-<td>DOUBLE</td>
-<td>millisec</td>
-<td>
-</td>
-</tr>
-<tr VALIGN=top>
-<td>delta(&#8230;)</td>
-<td>DOUBLE</td>
-<td>millisec</td>
-<td>
-</td>
-</tr>
-<tr VALIGN=top>
-<td>network&#8230;bytes</td>
-<td>U64</td>
-<td>byte</td>
-<td>
-</td>
-</tr>
-<tr VALIGN=top>
-<td>delta(&#8230;)</td>
-<td>U64</td>
-<td>byte</td>
-<td>
-</td>
-</tr>
-<tr VALIGN=top>
-<td>delta(&#8230;) / delta(&#8230;)</td>
-<td>DOUBLE</td>
-<td>byte/millisec</td>
-<td> /1048576 and *1000
-</td>
-</tr>
-<tr VALIGN=top>
-<td>network&#8230;speed</td>
-<td>FLOAT</td>
-<td>Mbyte/sec</td>
-<td>
-</td>
-</tr>
-<tr VALIGN=top>
-<td>x</td>
-<td>DOUBLE</td>
-<td>Mbyte/sec</td>
-<td>
-</td>
-</tr>
+<p>For base metrics from a host or archive context, there is a requirement that each metric name is unique. But derived metrics require this restriction to be relaxed, so that the same metric name could associated with a base metric, and/or a per-context derived metric, and/or a global metric. This means that one or more of the metrics with the same name may be masked by other metrics of the same name. The following table describes which metric will be used when one of these multiply-defined names is presented to the PMAPI.</p>
+<table style="border-style: solid;"> <tr style="border-bottom-style: solid;"> <td style="text-align: center; border-right-style: solid;">base metric</td> <td colspan="3" style="text-align: center; border-right-style: solid;">derived metric</td> <td style="text-align: center;">chosen metric</td> </tr> <tr style="border-bottom-style: solid;"> <td style="text-align: center; border-right-style: solid;">remapped</td> <td style="text-align: center; border-right-style: solid;">per-context</td> <td style="text-align: center; border-right-style: solid;">global</td> </tr> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;">no</td> <td style="border-right-style: solid;">no</td> <td style="border-right-style: solid;">no</td> <td style="border-right-style: solid;">no</td> <td>none; the metric is undefined</td> </tr> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;">no</td> <td style="border-right-style: solid;">no</td> <td style="border-right-style: solid;">no</td> <td style="border-right-style: solid;">yes</td> <td>global derived</td> </tr> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;">no</td> <td style="border-right-style: solid;">no</td> <td style="border-right-style: solid;">yes</td> <td style="border-right-style: solid;">no</td> <td>per-context derived</td> </tr> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;">no</td> <td style="border-right-style: solid;">no</td> <td style="border-right-style: solid;">yes</td> <td style="border-right-style: solid;">yes</td> <td>per-context derived</td> </tr> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;">no</td> <td style="border-right-style: solid;">yes</td> <td style="border-right-style: solid;">no</td> <td style="border-right-style: solid;">no</td> <td>remapped</td> </tr> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;">no</td> <td style="border-right-style: solid;">yes</td> <td style="border-right-style: solid;">no</td> <td style="border-right-style: solid;">yes</td> <td>remapped</td> </tr> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;">no</td> <td style="border-right-style: solid;">yes</td> <td style="border-right-style: solid;">yes</td> <td style="border-right-style: solid;">no</td> <td>remapped</td> </tr> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;">no</td> <td style="border-right-style: solid;">yes</td> <td style="border-right-style: solid;">yes</td> <td style="border-right-style: solid;">yes</td> <td>remapped</td> </tr> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;">yes</td> <td style="border-right-style: solid;">no</td> <td style="border-right-style: solid;">no</td> <td style="border-right-style: solid;">no</td> <td>base metric</td> </tr> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;">yes</td> <td style="border-right-style: solid;">no</td> <td style="border-right-style: solid;">no</td> <td style="border-right-style: solid;">yes</td> <td>base metric</td> </tr> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;">yes</td> <td style="border-right-style: solid;">no</td> <td style="border-right-style: solid;">yes</td> <td style="border-right-style: solid;">no</td> <td>base metric</td> </tr> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;">yes</td> <td style="border-right-style: solid;">no</td> <td style="border-right-style: solid;">yes</td> <td style="border-right-style: solid;">yes</td> <td>base metric</td> </tr> <tr> <td style="border-right-style: solid;">yes</td> <td style="border-right-style: solid;">yes</td> <td style="border-right-style: solid;">-</td> <td style="border-right-style: solid;">-</td> <td>cannot happen; for any name there can be at most one of a base metric or a remapped metric</td> </tr>
 </table>
+<p>When masking happens, it is done silently. Most PCP applications support <b>-Dderive</b> on the command line and this <b><a href="/docs/linux/man/1-pmdbg/">pmdbg</a></b>(1) debug option will report derived metric operations (including masking) on stderr.</p> <h2>CAVEATS</h2>
+<p>Derived metrics are not available when using <b><a href="/docs/linux/man/3-pmfetcharchive/">pmFetchArchive</a></b>(3) as this routine does not use a target list of PMIDs that could be remapped (as is done for <b><a href="/docs/linux/man/3-pmfetch/">pmFetch</a></b>(3)).</p> <h2>DIAGNOSTICS</h2>
+<p>On success, <b>pmRegisterDerived</b> returns NULL.</p>
+<p>If a syntactic error is found at the time of registration, the value returned by <b>pmRegisterDerived</b> is a pointer into <i>expr</i> indicating <b>where</b> the error was found. To identify <b>what</b> the error was, the application should call <b><a href="/docs/linux/man/3-pmderivederrstr/">pmDerivedErrStr</a></b>(3) to retrieve the corresponding parser error message.</p>
+<p><b>pmRegisterDerivedMetric</b> returns 0 and <i>errmsg</i> is undefined if the parsing is successful.</p>
+<p>If the given <i>expr</i> does not conform to the required syntax <b>pmRegisterDerivedMetric</b> returns -1 and a dynamically allocated error message string in <i>errmsg</i>. The error message is terminated with a newline and includes both the input <i>name</i> and <i>expr</i>, along with an indicator of the position at which the error was detected. e.g. <br/> <br/> Error: pmRegisterDerivedMetric(&quot;my.disk.rates&quot;, ...) syntax error <br/> <i>4rat(disk.dev.read)</i> <br/> <i> ^</i> <br/>
+</p>
+<p>The position indicator line may be followed by an additional diagnostic line describing the nature of the error, when available.</p>
+<p>In the case of an error, the <b>pmRegisterDerivedMetric</b> caller is responsible for calling <b><a href="/docs/linux/man/3-free/">free</a></b>(3) to release the space allocated for <i>errmsg</i>.</p>
+<p>The debugging option <b>derive</b> (see <b><a href="/docs/linux/man/1-pmdbg/">pmdbg</a></b>(1)) may be use to provide additional diagnostic information about the parsing, binding and evaluation of derived metric expressions. Additional debugging options may be used with <b>derive</b> to provide even more information, as outlined below. Alternatively, <b>pmSetDerivedControl</b>(3) may be used by an application to achieve the same result.</p>
+<table style="border-style: solid;"> <tr> <td rowspan="2" style="border-right-style: solid;">Option</td> <td style="border-right-style: solid;">pmSetDerivedControl</td> <td>Description</td> </tr> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;">argument</td> </tr> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;">appl0</td> <td style="border-right-style: solid;">PCP_DERIVED_DEBUG_SYNTAX</td> <td>pmRegisterDerived , pmAddDerived (3), the lexical scanner, syntactic checks and pmUnregisterDerived (3).</td> </tr> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;">appl1</td> <td style="border-right-style: solid;">PCP_DERIVED_DEBUG_SEMANTICS</td> <td>Actions when a new PMAPI context is created, semantic checks, detailed error reports for binding failures, updates to catch global derived metrics registered after the PMAPI context was created.</td> </tr> <tr> <td style="border-right-style: solid;">appl2</td> <td style="border-right-style: solid;">PCP_DERIVED_DEBUG_EVAL</td> <td>PMNS operations, pmFetch (3) and pmLookupDesc (3).</td> </tr>
+</table><p>And for even more detail, add the <b>desperate</b> debugging option to any of the above, e.g. <b>-Dderive,appl1,desperate</b> shows the binding of every expression node for every derived metric when a new PMAPI context is created.</p><h2>OPTIONS</h2>
+<p>In addition to the diagnostic control options, <b>pmSetDerivedControl (3)</b> may also be used to set the following option that controls the parsing and evaluation of derived metric expressions.</p>
+<table style="border-style: solid;"> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;">Option</td> <td>Description</td> </tr> <tr> <td style="border-right-style: solid;">PCP_DERIVED_OPTION_NOVALUE</td> <td>If a metric operand in a derived metric expression is not available in the current PMAPI context, the default behaviour (when this option has the value 0 ) is to mark the expression as invalid and the associated derived metric name is not visible in the PMNS; so neither metadata nor values can be fetched. Setting this option to 1 changes the behaviour so the unavailable operand is replaced by the novalue() constructor with the default metadata of a singular discrete integer metric with no units. The derived metric remains in the PMNS, but attempts to retrieve values via pmFetch (3) return likely will return PM_ERR_VALUE (Missing metric value(s)).</td> </tr>
 </table>
-<p></center> </p>
-<p> Because semantic checking cannot be done at the time <code>pmRegisterDerived</code> is called, errors found during semantic checking are reported using <code>pmprintf</code>(3). These include:</p>
-<dl>
-<dt>Error: derived metric &lt;name1&gt;: operand: &lt;name2&gt;: &lt;reason&gt;</dt>
-<dd>There was a problem calling <code><a href="/docs/linux/man/3-pmlookupname/">pmLookupName</a></code>(3) to identify the operand metric &lt;name2&gt; used in the definition of the derived metric &lt;name1&gt;.</dd>
-<dt>Error: derived metric &lt;name1&gt;: operand (&lt;name2&gt; [&lt;pmid2&gt;]): &lt;reason&gt;</dt>
-<dd>There was a problem calling <code><a href="/docs/linux/man/3-pmlookupdesc/">pmLookupDesc</a></code>(3) to identify the operand metric &lt;name2&gt; with PMID &lt;pmid2&gt; used in the definition of the derived metric &lt;name1&gt;.</dd>
-<dt>Semantic error: derived metric &lt;name&gt;: &lt;operand&gt; &lt;op&gt; &lt;operand&gt;: Illegal operator for counters</dt>
-<dd>If both operands have the semantics of counter, only addition or subtraction make sense, so multiplication and division are not allowed.</dd>
-<dt>Semantic error: derived metric &lt;name&gt;: &lt;operand&gt; &lt;op&gt; &lt;operand&gt;: Illegal operator for counter and non-counter</dt>
-<dd>Only multiplication or division are allowed if the left operand has the semantics of a counter and the right operand is <code>not</code> a counter.</dd>
-<dt>Semantic error: derived metric &lt;name&gt;: &lt;operand&gt; &lt;op&gt; &lt;operand&gt;: Illegal operator for non-counter and counter</dt>
-<dd>Only multiplication is allowed if the right operand has the semantics of a counter and the left operand is <code>not</code> a counter.</dd>
-<dt>Semantic error: derived metric &lt;name&gt;: &lt;operand&gt; &lt;op&gt; &lt;operand&gt;: Non-arithmetic type for &lt;left-or-right&gt; operand</dt>
-<dd>The binary arithmetic operators are only allowed with operands with an arithmetic type (integer of various sizes and signedness, float or double).</dd>
-<dt>Semantic error: derived metric &lt;name&gt;: &lt;function&gt;(&lt;operand&gt;): Non-arithmetic operand for function</dt>
-<dd>The unary functions are only defined if the operand has arithmetic type.</dd>
-<dt>Semantic error: derived metric &lt;name&gt;: Incorrect time dimension for operand</dt>
-<dd>Rate conversion using the <code>rate</code>() function is only possible for operand metrics with a Time dimension of 0 or 1 (see <code><a href="/docs/linux/man/3-pmlookupdesc/">pmLookupDesc</a></code>(3)). If the operand metric&#8217;s Time dimension is 0, then the derived metrics has a value &quot;per second&quot; (Time dimension of -1). If the operand metric&#8217;s Time dimension is 1, then the derived metrics has a value of time utilization (Time dimension of 0).</dd></dl>
-<h2>Expression Evaluation</h2>
-<p>For the binary arithmetic operators, if either operand must be scaled (e.g. convert bytes to Kbytes) then the result is promoted to PM_TYPE_DOUBLE. Otherwise the type of the result is determined by the types of the operands, as per the following table which is evaluated from top to bottom until a match is found. <center></p>
-<table BORDER>
-<tr>
-<td>
-<table>
-<tr VALIGN=top>
-<td ALIGN=center>Operand Types</td>
-<td ALIGN=center>Operator</td>
-<td ALIGN=center>Result Type
-</td>
-</tr>
-<tr VALIGN=top>
-<td COLSPAN=3>
-<hr>
-</td>
-</tr>
-<tr VALIGN=top>
-<td>either is PM_TYPE_DOUBLE</td>
-<td>any</td>
-<td>PM_TYPE_DOUBLE
-</td>
-</tr>
-<tr VALIGN=top>
-<td COLSPAN=3>
-<hr>
-</td>
-</tr>
-<tr VALIGN=top>
-<td>any</td>
-<td>division</td>
-<td>PM_TYPE_DOUBLE
-</td>
-</tr>
-<tr VALIGN=top>
-<td COLSPAN=3>
-<hr>
-</td>
-</tr>
-<tr VALIGN=top>
-<td>either is PM_TYPE_FLOAT</td>
-<td>any</td>
-<td>PM_TYPE_FLOAT
-</td>
-</tr>
-<tr VALIGN=top>
-<td COLSPAN=3>
-<hr>
-</td>
-</tr>
-<tr VALIGN=top>
-<td>either is PM_TYPE_U64</td>
-<td>any</td>
-<td>PM_TYPE_U64
-</td>
-</tr>
-<tr VALIGN=top>
-<td COLSPAN=3>
-<hr>
-</td>
-</tr>
-<tr VALIGN=top>
-<td>either is PM_TYPE_64</td>
-<td>any</td>
-<td>PM_TYPE_64
-</td>
-</tr>
-<tr VALIGN=top>
-<td COLSPAN=3>
-<hr>
-</td>
-</tr>
-<tr VALIGN=top>
-<td>either is PM_TYPE_U32</td>
-<td>any</td>
-<td>PM_TYPE_U32
-</td>
-</tr>
-<tr VALIGN=top>
-<td COLSPAN=3>
-<hr>
-</td>
-</tr>
-<tr VALIGN=top>
-<td> otherwise (both are PM_TYPE_32) </td>
-<td>any</td>
-<td>PM_TYPE_32
-</td>
-</tr>
-</table>
-</table>
-<p></center></p>
-<h2>Caveats</h2>
-<p>Unary negation is not supported, so the following expressions would be syntactically incorrect, -3*abc and -this.number </p>
-<p> Derived metrics are not available when using <code><a href="/docs/linux/man/3-pmfetcharchive/">pmFetchArchive</a></code>(3) as this routine does not use a target list of PMIDs that could be remapped (as is done for <code><a href="/docs/linux/man/3-pmfetch/">pmFetch</a></code>(3)). </p>
-<p> There is no <code>pmUnregisterDerived</code> method, so once registered a derived metric persists for the life of the application.</p>
-<h2>Diagnostics</h2>
-<p>On success, <code>pmRegisterDerived</code> returns NULL. </p>
-<p> If a syntactic error is found at the time of registration, the value returned by <code>pmRegisterDerived</code> is a pointer into <i>expr</i> indicating <code>where</code> the error was found. To identify <code>what</code> the error was, the application should call <code><a href="/docs/linux/man/3-pmderivederrstr/">pmDerivedErrStr</a></code>(3) to retrieve the corresponding parser error message. </p>
-<p> <code>pmRegisterDerivedMetric</code> returns 0 and <i>errmsg</i> is undefined if the parsing is successful. </p>
-<p> If the given <i>expr</i> does not conform to the required syntax <code>pmRegisterDerivedMetric</code> returns -1 and a dynamically allocated error message string in <i>errmsg</i>. The error message is terminated with a newline and includes both the input <i>name</i> and <i>expr</i>, along with an indicator of the position at which the error was detected. e.g.<br/>
- Error: pmRegisterDerivedMetric(&quot;my.disk.rates&quot;, &#8230;) syntax error </p>
-<p> The position indicator line may be followed by an additional diagnostic line describing the nature of the error, when available. </p>
-<p> In the case of an error, the caller is responsible for calling <code><a href="/docs/linux/man/3-free/">free</a></code>(3) to release the space allocated for <i>errmsg</i>.</p>
-<h2>See Also</h2>
-<p><code><a href="/docs/linux/man/1-pcpintro/">PCPIntro</a></code>(1), <code><a href="/docs/linux/man/3-free/">free</a></code>(3), <code><a href="/docs/linux/man/3-pmapi/">PMAPI</a></code>(3), <code><a href="/docs/linux/man/3-pmderivederrstr/">pmDerivedErrStr</a></code>(3), <code><a href="/docs/linux/man/3-pmfetch/">pmFetch</a></code>(3), <code><a href="/docs/linux/man/3-pmloadderivedconfig/">pmLoadDerivedConfig</a></code>(3), <code><a href="/docs/linux/man/3-pmnewcontext/">pmNewContext</a></code>(3) and <code><a href="/docs/linux/man/3-pmreconnectcontext/">pmReconnectContext</a></code>(3). </p>
+<p>Refer to <b>pmSetDerivedControl (3)</b> for alternative ways in which controls and options can be set via the <b>PCP_DERIVED_CONTROL</b> environment variable and/or <b>#control</b> lines in a the definition of a derived metric.</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-pcpintro/">PCPIntro</a></b>(1), <b><a href="/docs/linux/man/1-pmdbg/">pmdbg</a></b>(1), <b><a href="/docs/linux/man/1-pmlogger/">pmlogger</a></b>(1), <b><a href="/docs/linux/man/3-pmapi/">PMAPI</a></b>(3), <b><a href="/docs/linux/man/3-free/">free</a></b>(3), <b>pmAddDerived</b>(3), <b>pmAddDerivedMetric</b>(3), <b><a href="/docs/linux/man/3-pmderivederrstr/">pmDerivedErrStr</a></b>(3), <b><a href="/docs/linux/man/3-pmfetch/">pmFetch</a></b>(3), <b><a href="/docs/linux/man/3-pmfetcharchive/">pmFetchArchive</a></b>(3), <b><a href="/docs/linux/man/3-pmloadderivedconfig/">pmLoadDerivedConfig</a></b>(3), <b><a href="/docs/linux/man/3-pmlookupdesc/">pmLookupDesc</a></b>(3), <b><a href="/docs/linux/man/3-pmlookupname/">pmLookupName</a></b>(3), <b><a href="/docs/linux/man/3-pmnewcontext/">pmNewContext</a></b>(3), <b><a href="/docs/linux/man/3-pmparseunitsstr/">pmParseUnitsStr</a></b>(3), <b><a href="/docs/linux/man/3-pmreconnectcontext/">pmReconnectContext</a></b>(3), <b>pmSetDerivedControl</b>(3), <b>pmUnregisterDerived</b>(3), <b>pmprintf</b>(3), <b><a href="/docs/linux/man/3-regex/">regex</a></b>(3) and <b><a href="/docs/linux/man/5-pmns/">PMNS</a></b>(5).</p>

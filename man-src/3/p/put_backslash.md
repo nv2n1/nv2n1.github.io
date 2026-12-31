@@ -7,11 +7,9 @@ url: "/docs/linux/man/3-put_backslash/"
 description: "put_backslash – Puts a path separator at the end of a path if needed. Allegro game programming library."
 ---
 
-<p>put_backslash &#8211; Puts a path separator at the end of a path if needed. Allegro game programming library.</p>
-<h2>Synopsis</h2>
+<p>put_backslash – Puts a path separator at the end of a path if needed. Allegro game programming library.</p> <h2>SYNOPSIS</h2>
 <pre><code>#include &lt;allegro.h&gt;
-void put_backslash(char *filename);</code></pre>
-<h2>Description</h2>
-<p>If the last character of the filename is not a `\&#8217;, `/&#8217;, `#&#8217; or a device separator (ie. `:&#8217; under DOS), this routine will concatenate either a `\&#8217; or `/&#8217; on to it (depending on the platform). Note: ignore the function name, it&#8217;s out of date. </p>
-<h2>See Also</h2>
-<p><code><a href="/docs/linux/man/3-get_extension/">get_extension</a></code>(3), <code><a href="/docs/linux/man/3-get_filename/">get_filename</a></code>(3) </p>
+void put_backslash(char *filename);</code></pre><h2>DESCRIPTION</h2>
+<p>If the last character of the filename is not a `\', `/', `#' or a device separator (ie. `:' under DOS), this routine will concatenate either a `\' or `/' on to it (depending on the platform). Note: ignore the function name, it's out of date.</p>
+ <h2>SEE ALSO</h2>
+<p><b>get_extension</b>(3alleg4), <b>get_filename</b>(3alleg4)</p>
