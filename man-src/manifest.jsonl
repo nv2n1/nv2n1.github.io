@@ -132,7 +132,7 @@
 {"id": 291005, "section": "1", "name": "magickwand-config", "url": "/docs/linux/man/1-magickwand-config/", "title": "magickwand-config(1)", "description": "MagickWand-config – get information about the installed version of the Magick Wand"}
 {"id": 291006, "section": "1", "name": "magneticfield", "url": "/docs/linux/man/1-magneticfield/", "title": "magneticfield(1)", "description": "MagneticField — compute the earth's magnetic field"}
 {"id": 291008, "section": "1", "name": "markdown-pl", "url": "/docs/linux/man/1-markdown-pl/", "title": "markdown-pl(1)", "description": ""}
-{"id": 291009, "section": "1", "name": "pcpintro", "url": "/docs/linux/man/1-pcpintro/", "title": "pcpintro(1)", "description": "Please check the manual page PCPIntro(1)."}
+{"id": 291009, "section": "1", "name": "pcpintro", "url": "/docs/linux/man/1-pcpintro/", "title": "pcpintro(1)", "description": "PCPIntro – introduction to the Performance Co-Pilot (PCP)"}
 {"id": 291010, "section": "1", "name": "pdlapi", "url": "/docs/linux/man/1-pdlapi/", "title": "pdlapi(1)", "description": ""}
 {"id": 291011, "section": "1", "name": "pdlbadvalues", "url": "/docs/linux/man/1-pdlbadvalues/", "title": "pdlbadvalues(1)", "description": "PDL::BadValues – Discussion of bad value support in PDL"}
 {"id": 291012, "section": "1", "name": "pdlbugs", "url": "/docs/linux/man/1-pdlbugs/", "title": "pdlbugs(1)", "description": "PDL::Bugs – How to diagnose and report PDL problems"}
@@ -355,7 +355,7 @@
 {"id": 291256, "section": "1", "name": "alevt-date", "url": "/docs/linux/man/1-alevt-date/", "title": "alevt-date(1)", "description": "alevt-date – display/set time received via Teletext"}
 {"id": 291257, "section": "1", "name": "alevtd", "url": "/docs/linux/man/1-alevtd/", "title": "alevtd(1)", "description": "alevtd – webserver for videotext pages"}
 {"id": 291258, "section": "1", "name": "alexandria", "url": "/docs/linux/man/1-alexandria/", "title": "alexandria(1)", "description": "alexandria – a book collection manager"}
-{"id": 291259, "section": "1", "name": "ali", "url": "/docs/linux/man/1-ali/", "title": "ali(1)", "description": "ali – list mail aliases"}
+{"id": 291259, "section": "1", "name": "ali", "url": "/docs/linux/man/1-ali/", "title": "ali(1)", "description": "ali – list nmh mail aliases"}
 {"id": 291260, "section": "1", "name": "alias", "url": "/docs/linux/man/1-alias/", "title": "alias(1)", "description": "alias – define or display aliases"}
 {"id": 291261, "section": "1", "name": "alien", "url": "/docs/linux/man/1-alien/", "title": "alien(1)", "description": "alien – Convert or install an alien binary package"}
 {"id": 291262, "section": "1", "name": "align_image_stack", "url": "/docs/linux/man/1-align_image_stack/", "title": "align_image_stack(1)", "description": "align_image_stack – Align overlapping images for HDR or focus stack creation"}
@@ -401,7 +401,7 @@
 {"id": 291326, "section": "1", "name": "anjuta-launcher", "url": "/docs/linux/man/1-anjuta-launcher/", "title": "anjuta-launcher(1)", "description": "anjuta-launcher – GNOME Integrated Development Environment"}
 {"id": 291327, "section": "1", "name": "anjuta", "url": "/docs/linux/man/1-anjuta/", "title": "anjuta(1)", "description": "anjuta – GNOME Integrated Development Environment"}
 {"id": 291328, "section": "1", "name": "anlogin", "url": "/docs/linux/man/1-anlogin/", "title": "anlogin(1)", "description": "clogin – Cisco login script"}
-{"id": 291329, "section": "1", "name": "anno", "url": "/docs/linux/man/1-anno/", "title": "anno(1)", "description": "anno – annotate messages"}
+{"id": 291329, "section": "1", "name": "anno", "url": "/docs/linux/man/1-anno/", "title": "anno(1)", "description": "anno – annotate nmh messages"}
 {"id": 291330, "section": "1", "name": "annotate-output", "url": "/docs/linux/man/1-annotate-output/", "title": "annotate-output(1)", "description": "annotate-output – annotate program output with time and stream"}
 {"id": 291331, "section": "1", "name": "anrancid", "url": "/docs/linux/man/1-anrancid/", "title": "anrancid(1)", "description": "rancid – Cisco configuration filter"}
 {"id": 291332, "section": "1", "name": "ansible-doc", "url": "/docs/linux/man/1-ansible-doc/", "title": "ansible-doc(1)", "description": "ansible-doc – plugin documentation tool"}
@@ -980,7 +980,7 @@
 {"id": 291987, "section": "1", "name": "bundle2-7", "url": "/docs/linux/man/1-bundle2-7/", "title": "bundle2-7(1)", "description": "bundle – Ruby Dependency Management"}
 {"id": 291988, "section": "1", "name": "bundledoc", "url": "/docs/linux/man/1-bundledoc/", "title": "bundledoc(1)", "description": "bundledoc – bundle all the files needed by a LaTeX document"}
 {"id": 291989, "section": "1", "name": "bunzip2", "url": "/docs/linux/man/1-bunzip2/", "title": "bunzip2(1)", "description": "bzip2, bunzip2 – a block-sorting file compressor, v1.0.8 bzcat – decompresses files to stdout bzip2recover – recovers data from damaged bzip2 files"}
-{"id": 291990, "section": "1", "name": "burst", "url": "/docs/linux/man/1-burst/", "title": "burst(1)", "description": "burst – explode digests into messages"}
+{"id": 291990, "section": "1", "name": "burst", "url": "/docs/linux/man/1-burst/", "title": "burst(1)", "description": "burst – explode digests into nmh messages"}
 {"id": 291991, "section": "1", "name": "busctl", "url": "/docs/linux/man/1-busctl/", "title": "busctl(1)", "description": "busctl – Introspect the bus"}
 {"id": 291992, "section": "1", "name": "busybox", "url": "/docs/linux/man/1-busybox/", "title": "busybox(1)", "description": "BusyBox – The Swiss Army Knife of Embedded Linux"}
 {"id": 291993, "section": "1", "name": "bwa", "url": "/docs/linux/man/1-bwa/", "title": "bwa(1)", "description": "bwa – Burrows-Wheeler Alignment Tool"}
@@ -1440,7 +1440,7 @@
 {"id": 292447, "section": "1", "name": "combinediff", "url": "/docs/linux/man/1-combinediff/", "title": "combinediff(1)", "description": "combinediff – create a cumulative unified patch from two incremental patches"}
 {"id": 292448, "section": "1", "name": "comm", "url": "/docs/linux/man/1-comm/", "title": "comm(1)", "description": "comm – compare two sorted files line by line"}
 {"id": 292449, "section": "1", "name": "command", "url": "/docs/linux/man/1-command/", "title": "command(1)", "description": "command – execute a simple command"}
-{"id": 292450, "section": "1", "name": "comp", "url": "/docs/linux/man/1-comp/", "title": "comp(1)", "description": "comp – compose a message"}
+{"id": 292450, "section": "1", "name": "comp", "url": "/docs/linux/man/1-comp/", "title": "comp(1)", "description": "comp – compose an nmh message"}
 {"id": 292451, "section": "1", "name": "compare-im6", "url": "/docs/linux/man/1-compare-im6/", "title": "compare-im6(1)", "description": "compare – mathematically and visually annotate the difference between an image and its reconstruction."}
 {"id": 292452, "section": "1", "name": "compare-im6-q16", "url": "/docs/linux/man/1-compare-im6-q16/", "title": "compare-im6-q16(1)", "description": "compare – mathematically and visually annotate the difference between an image and its reconstruction."}
 {"id": 292453, "section": "1", "name": "compare", "url": "/docs/linux/man/1-compare/", "title": "compare(1)", "description": "compare – mathematically and visually annotate the difference between an image and its reconstruction."}
@@ -2131,7 +2131,7 @@
 {"id": 293138, "section": "1", "name": "display-im6", "url": "/docs/linux/man/1-display-im6/", "title": "display-im6(1)", "description": "display – displays an image or image sequence on any X server."}
 {"id": 293139, "section": "1", "name": "display-im6-q16", "url": "/docs/linux/man/1-display-im6-q16/", "title": "display-im6-q16(1)", "description": "display – displays an image or image sequence on any X server."}
 {"id": 293140, "section": "1", "name": "display", "url": "/docs/linux/man/1-display/", "title": "display(1)", "description": "display – displays an image or image sequence on any X server."}
-{"id": 293141, "section": "1", "name": "dist", "url": "/docs/linux/man/1-dist/", "title": "dist(1)", "description": "dist – redistribute a message to additional addresses"}
+{"id": 293141, "section": "1", "name": "dist", "url": "/docs/linux/man/1-dist/", "title": "dist(1)", "description": "dist – distribute an nmh message to additional addresses"}
 {"id": 293142, "section": "1", "name": "distcc", "url": "/docs/linux/man/1-distcc/", "title": "distcc(1)", "description": "distcc – distributed C/C++/ObjC compiler with distcc-pump extensions"}
 {"id": 293143, "section": "1", "name": "distccd", "url": "/docs/linux/man/1-distccd/", "title": "distccd(1)", "description": "distccd – distributed C/C++ compiler server"}
 {"id": 293144, "section": "1", "name": "distccmon-text", "url": "/docs/linux/man/1-distccmon-text/", "title": "distccmon-text(1)", "description": "distccmon-text – Displays current compilation jobs in text form."}
@@ -3486,8 +3486,8 @@
 {"id": 294499, "section": "1", "name": "flickcurl", "url": "/docs/linux/man/1-flickcurl/", "title": "flickcurl(1)", "description": "flickcurl – call Flickr API"}
 {"id": 294500, "section": "1", "name": "flickrdf", "url": "/docs/linux/man/1-flickrdf/", "title": "flickrdf(1)", "description": "flickrdf – call Flickr API"}
 {"id": 294501, "section": "1", "name": "flipdiff", "url": "/docs/linux/man/1-flipdiff/", "title": "flipdiff(1)", "description": "flipdiff – exchange the order of two incremental patches"}
-{"id": 294502, "section": "1", "name": "flist", "url": "/docs/linux/man/1-flist/", "title": "flist(1)", "description": "flist, flists – list the number of messages in given sequence(s)"}
-{"id": 294503, "section": "1", "name": "flists", "url": "/docs/linux/man/1-flists/", "title": "flists(1)", "description": "flist, flists – list the number of messages in given sequence(s)"}
+{"id": 294502, "section": "1", "name": "flist", "url": "/docs/linux/man/1-flist/", "title": "flist(1)", "description": "flist, flists – list the number of nmh messages in given sequences"}
+{"id": 294503, "section": "1", "name": "flists", "url": "/docs/linux/man/1-flists/", "title": "flists(1)", "description": "flist, flists – list the number of nmh messages in given sequences"}
 {"id": 294504, "section": "1", "name": "flock", "url": "/docs/linux/man/1-flock/", "title": "flock(1)", "description": "flock – manage locks from shell scripts"}
 {"id": 294505, "section": "1", "name": "flogin", "url": "/docs/linux/man/1-flogin/", "title": "flogin(1)", "description": "clogin – Cisco login script"}
 {"id": 294506, "section": "1", "name": "florence", "url": "/docs/linux/man/1-florence/", "title": "florence(1)", "description": "florence – extensible and scalable virtual keyboard for GNOME"}
@@ -3534,18 +3534,18 @@
 {"id": 294547, "section": "1", "name": "fmio", "url": "/docs/linux/man/1-fmio/", "title": "fmio(1)", "description": "fmio – small utility to manipulate fm radio card"}
 {"id": 294548, "section": "1", "name": "fmscan", "url": "/docs/linux/man/1-fmscan/", "title": "fmscan(1)", "description": "fmscan – scan FM band for radio stations"}
 {"id": 294549, "section": "1", "name": "fmt", "url": "/docs/linux/man/1-fmt/", "title": "fmt(1)", "description": "fmt – simple optimal text formatter"}
-{"id": 294550, "section": "1", "name": "fmttest", "url": "/docs/linux/man/1-fmttest/", "title": "fmttest(1)", "description": ""}
+{"id": 294550, "section": "1", "name": "fmttest", "url": "/docs/linux/man/1-fmttest/", "title": "fmttest(1)", "description": "fmttest – test programs in nmh's mh-format(5) language"}
 {"id": 294551, "section": "1", "name": "fmtutil-sys", "url": "/docs/linux/man/1-fmtutil-sys/", "title": "fmtutil-sys(1)", "description": "fmtutil – manage TeX formats and Metafont bases, per-user fmtutil-sys – manage TeX formats and Metafont bases, system-wide mktexfmt – create a TeX format or Metafont base"}
 {"id": 294552, "section": "1", "name": "fmtutil-user", "url": "/docs/linux/man/1-fmtutil-user/", "title": "fmtutil-user(1)", "description": "fmtutil – manage TeX formats and Metafont bases, per-user fmtutil-sys – manage TeX formats and Metafont bases, system-wide mktexfmt – create a TeX format or Metafont base"}
 {"id": 294553, "section": "1", "name": "fmtutil", "url": "/docs/linux/man/1-fmtutil/", "title": "fmtutil(1)", "description": "fmtutil – manage TeX formats and Metafont bases, per-user fmtutil-sys – manage TeX formats and Metafont bases, system-wide mktexfmt – create a TeX format or Metafont base"}
-{"id": 294554, "section": "1", "name": "fnext", "url": "/docs/linux/man/1-fnext/", "title": "fnext(1)", "description": "new – report on folders with new messages"}
+{"id": 294554, "section": "1", "name": "fnext", "url": "/docs/linux/man/1-fnext/", "title": "fnext(1)", "description": "new – report on nmh folders with new messages fnext – set current nmh folder to next folder with new messages fprev - set current nmh folder to previous folder with new messages unseen - scan any new messages in all..."}
 {"id": 294555, "section": "1", "name": "fnlogin", "url": "/docs/linux/man/1-fnlogin/", "title": "fnlogin(1)", "description": "clogin – Cisco login script"}
 {"id": 294556, "section": "1", "name": "fnrancid", "url": "/docs/linux/man/1-fnrancid/", "title": "fnrancid(1)", "description": "rancid – Cisco configuration filter"}
 {"id": 294557, "section": "1", "name": "fntsample", "url": "/docs/linux/man/1-fntsample/", "title": "fntsample(1)", "description": "fntsample – PDF and PostScript font samples generator"}
 {"id": 294558, "section": "1", "name": "fog", "url": "/docs/linux/man/1-fog/", "title": "fog(1)", "description": ""}
 {"id": 294559, "section": "1", "name": "fold", "url": "/docs/linux/man/1-fold/", "title": "fold(1)", "description": "fold – wrap each input line to fit in specified width"}
-{"id": 294560, "section": "1", "name": "folder", "url": "/docs/linux/man/1-folder/", "title": "folder(1)", "description": "folder, folders – set/list current folder/message"}
-{"id": 294561, "section": "1", "name": "folders", "url": "/docs/linux/man/1-folders/", "title": "folders(1)", "description": "folder, folders – set/list current folder/message"}
+{"id": 294560, "section": "1", "name": "folder", "url": "/docs/linux/man/1-folder/", "title": "folder(1)", "description": "folder, folders – set/list current nmh folder/message"}
+{"id": 294561, "section": "1", "name": "folders", "url": "/docs/linux/man/1-folders/", "title": "folders(1)", "description": "folder, folders – set/list current nmh folder/message"}
 {"id": 294562, "section": "1", "name": "font2c", "url": "/docs/linux/man/1-font2c/", "title": "font2c(1)", "description": "font2c – Write PostScript Type 0 or Type 1 font as C code"}
 {"id": 294563, "section": "1", "name": "fontc", "url": "/docs/linux/man/1-fontc/", "title": "fontc(1)", "description": "fontc – Fontcap preprocessor for NCAR Graphics"}
 {"id": 294564, "section": "1", "name": "fontforge", "url": "/docs/linux/man/1-fontforge/", "title": "fontforge(1)", "description": "fontforge – create and modify PostScript, TrueType and SVG fonts"}
@@ -3573,7 +3573,7 @@
 {"id": 294586, "section": "1", "name": "foomatic-rip", "url": "/docs/linux/man/1-foomatic-rip/", "title": "foomatic-rip(1)", "description": "foomatic-rip – Universal print filter/RIP wrapper"}
 {"id": 294587, "section": "1", "name": "foomatic-searchprinter", "url": "/docs/linux/man/1-foomatic-searchprinter/", "title": "foomatic-searchprinter(1)", "description": ""}
 {"id": 294588, "section": "1", "name": "formail", "url": "/docs/linux/man/1-formail/", "title": "formail(1)", "description": "formail – mail (re)formatter"}
-{"id": 294589, "section": "1", "name": "forw", "url": "/docs/linux/man/1-forw/", "title": "forw(1)", "description": "forw – forward messages"}
+{"id": 294589, "section": "1", "name": "forw", "url": "/docs/linux/man/1-forw/", "title": "forw(1)", "description": "forw – forward nmh messages"}
 {"id": 294590, "section": "1", "name": "fotowall", "url": "/docs/linux/man/1-fotowall/", "title": "fotowall(1)", "description": "fotowall – wallpaper generator for high resolution composition."}
 {"id": 294591, "section": "1", "name": "fotoxx", "url": "/docs/linux/man/1-fotoxx/", "title": "fotoxx(1)", "description": "fotoxx – digital photo editor and collection manager"}
 {"id": 294592, "section": "1", "name": "fp", "url": "/docs/linux/man/1-fp/", "title": "fp(1)", "description": "fp – Free Pascal Compiler (FPC) integrated development enviroment"}
@@ -3586,7 +3586,7 @@
 {"id": 294599, "section": "1", "name": "fpdoc", "url": "/docs/linux/man/1-fpdoc/", "title": "fpdoc(1)", "description": "fpdoc – The FPC Pascal unit documentation generator."}
 {"id": 294600, "section": "1", "name": "fpm2", "url": "/docs/linux/man/1-fpm2/", "title": "fpm2(1)", "description": "fpm2 – Figaro's Password Manager 2"}
 {"id": 294601, "section": "1", "name": "fprcp", "url": "/docs/linux/man/1-fprcp/", "title": "fprcp(1)", "description": "fprcp – Free Pascal windres preprocessor program."}
-{"id": 294602, "section": "1", "name": "fprev", "url": "/docs/linux/man/1-fprev/", "title": "fprev(1)", "description": "new – report on folders with new messages"}
+{"id": 294602, "section": "1", "name": "fprev", "url": "/docs/linux/man/1-fprev/", "title": "fprev(1)", "description": "new – report on nmh folders with new messages fnext – set current nmh folder to next folder with new messages fprev - set current nmh folder to previous folder with new messages unseen - scan any new messages in all..."}
 {"id": 294603, "section": "1", "name": "fprintd-delete", "url": "/docs/linux/man/1-fprintd-delete/", "title": "fprintd-delete(1)", "description": "fprintd – Fingerprint management daemon, and test applications"}
 {"id": 294604, "section": "1", "name": "fprintd-enroll", "url": "/docs/linux/man/1-fprintd-enroll/", "title": "fprintd-enroll(1)", "description": "fprintd – Fingerprint management daemon, and test applications"}
 {"id": 294605, "section": "1", "name": "fprintd-list", "url": "/docs/linux/man/1-fprintd-list/", "title": "fprintd-list(1)", "description": "fprintd – Fingerprint management daemon, and test applications"}
@@ -5407,7 +5407,7 @@
 {"id": 296450, "section": "1", "name": "htfuzzy", "url": "/docs/linux/man/1-htfuzzy/", "title": "htfuzzy(1)", "description": "htfuzzy – fuzzy command-line search utility for the ht://Dig search engine"}
 {"id": 296451, "section": "1", "name": "htll", "url": "/docs/linux/man/1-htll/", "title": "htll(1)", "description": "htcp, htmv, htrm, htls, htll, htmkdir, htfind, htping – file transfers and queries via HTTP/HTTPS/SiteCast"}
 {"id": 296452, "section": "1", "name": "htload", "url": "/docs/linux/man/1-htload/", "title": "htload(1)", "description": "htload – reads in an ASCII-text version of the document database"}
-{"id": 296453, "section": "1", "name": "htlogin", "url": "/docs/linux/man/1-htlogin/", "title": "htlogin(1)", "description": ""}
+{"id": 296453, "section": "1", "name": "htlogin", "url": "/docs/linux/man/1-htlogin/", "title": "htlogin(1)", "description": "clogin – Cisco login script"}
 {"id": 296454, "section": "1", "name": "htls", "url": "/docs/linux/man/1-htls/", "title": "htls(1)", "description": "htcp, htmv, htrm, htls, htll, htmkdir, htfind, htping – file transfers and queries via HTTP/HTTPS/SiteCast"}
 {"id": 296455, "section": "1", "name": "htmerge", "url": "/docs/linux/man/1-htmerge/", "title": "htmerge(1)", "description": "htmerge – create document index and word database for the ht://Dig search engine"}
 {"id": 296456, "section": "1", "name": "htmkdir", "url": "/docs/linux/man/1-htmkdir/", "title": "htmkdir(1)", "description": "htcp, htmv, htrm, htls, htll, htmkdir, htfind, htping – file transfers and queries via HTTP/HTTPS/SiteCast"}
@@ -5712,7 +5712,7 @@
 {"id": 296755, "section": "1", "name": "imwcs", "url": "/docs/linux/man/1-imwcs/", "title": "imwcs(1)", "description": "imwcs – Set WCS in FITS and IRAF image files"}
 {"id": 296756, "section": "1", "name": "in-authd", "url": "/docs/linux/man/1-in-authd/", "title": "in-authd(1)", "description": "in.authd – manual page for in.authd authd-1.4.3:"}
 {"id": 296757, "section": "1", "name": "inb", "url": "/docs/linux/man/1-inb/", "title": "inb(1)", "description": ""}
-{"id": 296758, "section": "1", "name": "inc", "url": "/docs/linux/man/1-inc/", "title": "inc(1)", "description": "inc – incorporate new mail"}
+{"id": 296758, "section": "1", "name": "inc", "url": "/docs/linux/man/1-inc/", "title": "inc(1)", "description": "inc – incorporate new mail to an nmh folder"}
 {"id": 296759, "section": "1", "name": "include_server", "url": "/docs/linux/man/1-include_server/", "title": "include_server(1)", "description": "include_server.py – conservative approximation of include dependencies for C/C++"}
 {"id": 296760, "section": "1", "name": "includeres", "url": "/docs/linux/man/1-includeres/", "title": "includeres(1)", "description": "includeres – filter to include resources in a PostScript document"}
 {"id": 296761, "section": "1", "name": "incm", "url": "/docs/linux/man/1-incm/", "title": "incm(1)", "description": "incm – Incorporating new mails for Mew"}
@@ -5726,7 +5726,7 @@
 {"id": 296769, "section": "1", "name": "inetutils-ifconfig", "url": "/docs/linux/man/1-inetutils-ifconfig/", "title": "inetutils-ifconfig(1)", "description": "ifconfig – configure network interfaces"}
 {"id": 296770, "section": "1", "name": "inetutils-logger", "url": "/docs/linux/man/1-inetutils-logger/", "title": "inetutils-logger(1)", "description": "logger – make entries in the system log"}
 {"id": 296771, "section": "1", "name": "inetutils-traceroute", "url": "/docs/linux/man/1-inetutils-traceroute/", "title": "inetutils-traceroute(1)", "description": "traceroute – trace the route to a host"}
-{"id": 296772, "section": "1", "name": "inews", "url": "/docs/linux/man/1-inews/", "title": "inews(1)", "description": "inews – Post a Usenet article to the local news server"}
+{"id": 296772, "section": "1", "name": "inews", "url": "/docs/linux/man/1-inews/", "title": "inews(1)", "description": "inews – Post an article to a news server"}
 {"id": 296773, "section": "1", "name": "infadd", "url": "/docs/linux/man/1-infadd/", "title": "infadd(1)", "description": "infadd – infinite additions to LDAP server"}
 {"id": 296774, "section": "1", "name": "infinoted-0-6", "url": "/docs/linux/man/1-infinoted-0-6/", "title": "infinoted-0-6(1)", "description": "infinoted – dedicated server for the infinote protocol (e.g. Gobby)"}
 {"id": 296775, "section": "1", "name": "info", "url": "/docs/linux/man/1-info/", "title": "info(1)", "description": "info – read Info documents"}
@@ -5750,7 +5750,7 @@
 {"id": 296793, "section": "1", "name": "inkview", "url": "/docs/linux/man/1-inkview/", "title": "inkview(1)", "description": "Inkview – an SVG viewer and slideshow program."}
 {"id": 296794, "section": "1", "name": "inl", "url": "/docs/linux/man/1-inl/", "title": "inl(1)", "description": ""}
 {"id": 296795, "section": "1", "name": "inline2test", "url": "/docs/linux/man/1-inline2test/", "title": "inline2test(1)", "description": ""}
-{"id": 296796, "section": "1", "name": "innconfval", "url": "/docs/linux/man/1-innconfval/", "title": "innconfval(1)", "description": "innconfval – Get configuration parameters from inn.conf"}
+{"id": 296796, "section": "1", "name": "innconfval", "url": "/docs/linux/man/1-innconfval/", "title": "innconfval(1)", "description": "innconfval – Get configuration parameters from configuration files"}
 {"id": 296797, "section": "1", "name": "innfeed", "url": "/docs/linux/man/1-innfeed/", "title": "innfeed(1)", "description": "innfeed – multi-host, multi-connection, streaming NNTP feeder."}
 {"id": 296798, "section": "1", "name": "innmail", "url": "/docs/linux/man/1-innmail/", "title": "innmail(1)", "description": "innmail – Simple mail-sending program"}
 {"id": 296799, "section": "1", "name": "innochecksum", "url": "/docs/linux/man/1-innochecksum/", "title": "innochecksum(1)", "description": "innochecksum – offline InnoDB file checksum utility"}
@@ -6879,7 +6879,7 @@
 {"id": 297927, "section": "1", "name": "lzegrep", "url": "/docs/linux/man/1-lzegrep/", "title": "lzegrep(1)", "description": "xzgrep – search compressed files for a regular expression"}
 {"id": 297928, "section": "1", "name": "lzfgrep", "url": "/docs/linux/man/1-lzfgrep/", "title": "lzfgrep(1)", "description": "xzgrep – search compressed files for a regular expression"}
 {"id": 297929, "section": "1", "name": "lzgrep", "url": "/docs/linux/man/1-lzgrep/", "title": "lzgrep(1)", "description": "xzgrep – search compressed files for a regular expression"}
-{"id": 297930, "section": "1", "name": "lzip", "url": "/docs/linux/man/1-lzip/", "title": "lzip(1)", "description": "lzip – reduces the size of files"}
+{"id": 297930, "section": "1", "name": "lzip", "url": "/docs/linux/man/1-lzip/", "title": "lzip(1)", "description": "plzip – reduces the size of files"}
 {"id": 297931, "section": "1", "name": "lziprecover", "url": "/docs/linux/man/1-lziprecover/", "title": "lziprecover(1)", "description": "lziprecover – recovers data from damaged lzip files"}
 {"id": 297932, "section": "1", "name": "lzless", "url": "/docs/linux/man/1-lzless/", "title": "lzless(1)", "description": "xzless, lzless – view xz or lzma compressed (text) files"}
 {"id": 297933, "section": "1", "name": "lzma", "url": "/docs/linux/man/1-lzma/", "title": "lzma(1)", "description": "xz, unxz, xzcat, lzma, unlzma, lzcat – Compress or decompress .xz and .lzma files"}
@@ -6911,7 +6911,7 @@
 {"id": 297959, "section": "1", "name": "mailq", "url": "/docs/linux/man/1-mailq/", "title": "mailq(1)", "description": "sendmail – Postfix to Sendmail compatibility interface"}
 {"id": 297960, "section": "1", "name": "mailq-postfix", "url": "/docs/linux/man/1-mailq-postfix/", "title": "mailq-postfix(1)", "description": "sendmail – Postfix to Sendmail compatibility interface"}
 {"id": 297961, "section": "1", "name": "mailq-sendmail", "url": "/docs/linux/man/1-mailq-sendmail/", "title": "mailq-sendmail(1)", "description": "mailq – print the mail queue"}
-{"id": 297962, "section": "1", "name": "mailstat", "url": "/docs/linux/man/1-mailstat/", "title": "mailstat(1)", "description": "mailstat – shows mail-arrival statistics"}
+{"id": 297962, "section": "1", "name": "mailstat", "url": "/docs/linux/man/1-mailstat/", "title": "mailstat(1)", "description": "mailstat"}
 {"id": 297963, "section": "1", "name": "mailtool", "url": "/docs/linux/man/1-mailtool/", "title": "mailtool(1)", "description": "mailtool – Process mailboxes"}
 {"id": 297964, "section": "1", "name": "mailutil", "url": "/docs/linux/man/1-mailutil/", "title": "mailutil(1)", "description": "mailutil – mail utility program"}
 {"id": 297965, "section": "1", "name": "mailutils", "url": "/docs/linux/man/1-mailutils/", "title": "mailutils(1)", "description": "mailutils – Mailutils multi-purpose tool"}
@@ -6972,7 +6972,7 @@
 {"id": 298020, "section": "1", "name": "marco-theme-viewer", "url": "/docs/linux/man/1-marco-theme-viewer/", "title": "marco-theme-viewer(1)", "description": "marco-theme-viewer – Marco Theme Previewer"}
 {"id": 298021, "section": "1", "name": "marco-window-demo", "url": "/docs/linux/man/1-marco-window-demo/", "title": "marco-window-demo(1)", "description": "marco-window-demo – demo of window features"}
 {"id": 298022, "section": "1", "name": "marco", "url": "/docs/linux/man/1-marco/", "title": "marco(1)", "description": "Marco – The MATE Window Manager"}
-{"id": 298023, "section": "1", "name": "mark", "url": "/docs/linux/man/1-mark/", "title": "mark(1)", "description": "mark – manipulate message sequences"}
+{"id": 298023, "section": "1", "name": "mark", "url": "/docs/linux/man/1-mark/", "title": "mark(1)", "description": "mark – manipulate nmh message sequences"}
 {"id": 298024, "section": "1", "name": "markdown-calibre", "url": "/docs/linux/man/1-markdown-calibre/", "title": "markdown-calibre(1)", "description": "markdown-calibre – markdown tool for calibre"}
 {"id": 298025, "section": "1", "name": "markdown", "url": "/docs/linux/man/1-markdown/", "title": "markdown(1)", "description": "markdown – text to html conversion tool"}
 {"id": 298026, "section": "1", "name": "markdown_py", "url": "/docs/linux/man/1-markdown_py/", "title": "markdown_py(1)", "description": "markdown_py – a Python implementation of John Gruber's Markdown."}
@@ -7219,21 +7219,21 @@
 {"id": 298267, "section": "1", "name": "mha-dbedit", "url": "/docs/linux/man/1-mha-dbedit/", "title": "mha-dbedit(1)", "description": "mha-dbedit – make database edits to a MHonArc archive"}
 {"id": 298268, "section": "1", "name": "mha-dbrecover", "url": "/docs/linux/man/1-mha-dbrecover/", "title": "mha-dbrecover(1)", "description": "mha-dbrecover – rebuild a MHonArc archive database"}
 {"id": 298269, "section": "1", "name": "mha-decode", "url": "/docs/linux/man/1-mha-decode/", "title": "mha-decode(1)", "description": "mha-decode – Decode MIME messages"}
-{"id": 298270, "section": "1", "name": "mhbuild", "url": "/docs/linux/man/1-mhbuild/", "title": "mhbuild(1)", "description": "mhbuild – translate MIME composition draft"}
+{"id": 298270, "section": "1", "name": "mhbuild", "url": "/docs/linux/man/1-mhbuild/", "title": "mhbuild(1)", "description": "mhbuild – translate MIME composition drafts for nmh messages"}
 {"id": 298271, "section": "1", "name": "mheard", "url": "/docs/linux/man/1-mheard/", "title": "mheard(1)", "description": "mheard – display AX.25 calls recently heard."}
-{"id": 298272, "section": "1", "name": "mhfixmsg", "url": "/docs/linux/man/1-mhfixmsg/", "title": "mhfixmsg(1)", "description": "mhfixmsg – rewrite MIME messages with various transformations"}
+{"id": 298272, "section": "1", "name": "mhfixmsg", "url": "/docs/linux/man/1-mhfixmsg/", "title": "mhfixmsg(1)", "description": "mhfixmsg – nmh's MIME-email rewriter with various transformations"}
 {"id": 298273, "section": "1", "name": "mhl", "url": "/docs/linux/man/1-mhl/", "title": "mhl(1)", "description": "mhl – produce formatted listings of nmh messages"}
-{"id": 298274, "section": "1", "name": "mhlist", "url": "/docs/linux/man/1-mhlist/", "title": "mhlist(1)", "description": "mhlist – list information about MIME messages"}
-{"id": 298275, "section": "1", "name": "mhmail", "url": "/docs/linux/man/1-mhmail/", "title": "mhmail(1)", "description": "mhmail – send or read mail"}
-{"id": 298276, "section": "1", "name": "mhn", "url": "/docs/linux/man/1-mhn/", "title": "mhn(1)", "description": "mhn – display/list/store/cache MIME messages"}
+{"id": 298274, "section": "1", "name": "mhlist", "url": "/docs/linux/man/1-mhlist/", "title": "mhlist(1)", "description": "mhlist – list information about nmh MIME messages"}
+{"id": 298275, "section": "1", "name": "mhmail", "url": "/docs/linux/man/1-mhmail/", "title": "mhmail(1)", "description": "mhmail – send or read mail non-interactively with nmh"}
+{"id": 298276, "section": "1", "name": "mhn", "url": "/docs/linux/man/1-mhn/", "title": "mhn(1)", "description": "mhn – display/list/store nmh MIME messages"}
 {"id": 298277, "section": "1", "name": "mhonarc", "url": "/docs/linux/man/1-mhonarc/", "title": "mhonarc(1)", "description": "mhonarc – convert mail/news messages to HTML"}
 {"id": 298278, "section": "1", "name": "mhparam", "url": "/docs/linux/man/1-mhparam/", "title": "mhparam(1)", "description": "mhparam – print nmh profile and context components"}
 {"id": 298279, "section": "1", "name": "mhpath", "url": "/docs/linux/man/1-mhpath/", "title": "mhpath(1)", "description": "mhpath – print full pathnames of nmh messages and folders"}
-{"id": 298280, "section": "1", "name": "mhshow", "url": "/docs/linux/man/1-mhshow/", "title": "mhshow(1)", "description": "mhshow – display MIME messages"}
-{"id": 298281, "section": "1", "name": "mhstore", "url": "/docs/linux/man/1-mhstore/", "title": "mhstore(1)", "description": "mhstore – store contents of MIME messages into files"}
+{"id": 298280, "section": "1", "name": "mhshow", "url": "/docs/linux/man/1-mhshow/", "title": "mhshow(1)", "description": "mhshow – display nmh MIME messages"}
+{"id": 298281, "section": "1", "name": "mhstore", "url": "/docs/linux/man/1-mhstore/", "title": "mhstore(1)", "description": "mhstore – store contents of nmh MIME messages into files"}
 {"id": 298282, "section": "1", "name": "miau", "url": "/docs/linux/man/1-miau/", "title": "miau(1)", "description": "miau.info – miau.info"}
 {"id": 298283, "section": "1", "name": "mib2c-update", "url": "/docs/linux/man/1-mib2c-update/", "title": "mib2c-update(1)", "description": "mib2c-update – script to merge custom code into updated mib2c code"}
-{"id": 298284, "section": "1", "name": "mib2c", "url": "/docs/linux/man/1-mib2c/", "title": "mib2c(1)", "description": "mib2c — generate template code for extending the agent"}
+{"id": 298284, "section": "1", "name": "mib2c", "url": "/docs/linux/man/1-mib2c/", "title": "mib2c(1)", "description": "mib2c – generate template code for extending the agent"}
 {"id": 298285, "section": "1", "name": "mid3cp", "url": "/docs/linux/man/1-mid3cp/", "title": "mid3cp(1)", "description": "mid3cp – copy ID3 tags"}
 {"id": 298286, "section": "1", "name": "mid3iconv", "url": "/docs/linux/man/1-mid3iconv/", "title": "mid3iconv(1)", "description": "mid3iconv – convert ID3 tag encodings"}
 {"id": 298287, "section": "1", "name": "mid3v2", "url": "/docs/linux/man/1-mid3v2/", "title": "mid3v2(1)", "description": "mid3v2 – audio tag editor similar to 'id3v2'"}
@@ -7525,7 +7525,7 @@
 {"id": 298575, "section": "1", "name": "msexpand", "url": "/docs/linux/man/1-msexpand/", "title": "msexpand(1)", "description": "msexpand – decompress data compressed using"}
 {"id": 298576, "section": "1", "name": "msgattrib", "url": "/docs/linux/man/1-msgattrib/", "title": "msgattrib(1)", "description": "msgattrib – attribute matching and manipulation on message catalog"}
 {"id": 298577, "section": "1", "name": "msgcat", "url": "/docs/linux/man/1-msgcat/", "title": "msgcat(1)", "description": "msgcat – combines several message catalogs"}
-{"id": 298578, "section": "1", "name": "msgchk", "url": "/docs/linux/man/1-msgchk/", "title": "msgchk(1)", "description": "msgchk – check for messages"}
+{"id": 298578, "section": "1", "name": "msgchk", "url": "/docs/linux/man/1-msgchk/", "title": "msgchk(1)", "description": "msgchk – nmh's check for incoming email"}
 {"id": 298579, "section": "1", "name": "msgcmp", "url": "/docs/linux/man/1-msgcmp/", "title": "msgcmp(1)", "description": "msgcmp – compare message catalog and template"}
 {"id": 298580, "section": "1", "name": "msgcomm", "url": "/docs/linux/man/1-msgcomm/", "title": "msgcomm(1)", "description": "msgcomm – match two message catalogs"}
 {"id": 298581, "section": "1", "name": "msgconv", "url": "/docs/linux/man/1-msgconv/", "title": "msgconv(1)", "description": "msgconv – character set conversion for message catalog"}
@@ -7922,7 +7922,7 @@
 {"id": 298972, "section": "1", "name": "nettee", "url": "/docs/linux/man/1-nettee/", "title": "nettee(1)", "description": ""}
 {"id": 298973, "section": "1", "name": "network-admin", "url": "/docs/linux/man/1-network-admin/", "title": "network-admin(1)", "description": "network-admin – Network Administration Tool"}
 {"id": 298974, "section": "1", "name": "networkctl", "url": "/docs/linux/man/1-networkctl/", "title": "networkctl(1)", "description": "networkctl – Query or modify the status of network links"}
-{"id": 298975, "section": "1", "name": "new", "url": "/docs/linux/man/1-new/", "title": "new(1)", "description": "new – report on folders with new messages"}
+{"id": 298975, "section": "1", "name": "new", "url": "/docs/linux/man/1-new/", "title": "new(1)", "description": "new – report on nmh folders with new messages fnext - set current nmh folder to next folder with new messages fprev - set current nmh folder to previous folder with new messages unseen - scan any new messages in all..."}
 {"id": 298976, "section": "1", "name": "newaliases", "url": "/docs/linux/man/1-newaliases/", "title": "newaliases(1)", "description": "sendmail – Postfix to Sendmail compatibility interface"}
 {"id": 298977, "section": "1", "name": "newaliases-postfix", "url": "/docs/linux/man/1-newaliases-postfix/", "title": "newaliases-postfix(1)", "description": "sendmail – Postfix to Sendmail compatibility interface"}
 {"id": 298978, "section": "1", "name": "newaliases-sendmail", "url": "/docs/linux/man/1-newaliases-sendmail/", "title": "newaliases-sendmail(1)", "description": "newaliases – rebuild the data base for the mail aliases file"}
@@ -7934,8 +7934,8 @@
 {"id": 298984, "section": "1", "name": "newsbeuter", "url": "/docs/linux/man/1-newsbeuter/", "title": "newsbeuter(1)", "description": ""}
 {"id": 298985, "section": "1", "name": "newsx-newsq", "url": "/docs/linux/man/1-newsx-newsq/", "title": "newsx-newsq(1)", "description": "newsq – list news server outgoing queue"}
 {"id": 298986, "section": "1", "name": "newuidmap", "url": "/docs/linux/man/1-newuidmap/", "title": "newuidmap(1)", "description": "newuidmap – set the uid mapping of a user namespace"}
-{"id": 298987, "section": "1", "name": "next", "url": "/docs/linux/man/1-next/", "title": "next(1)", "description": "next – show the next message"}
-{"id": 298988, "section": "1", "name": "nf", "url": "/docs/linux/man/1-nf/", "title": "nf(1)", "description": "fmt-ptrn – A simple template system"}
+{"id": 298987, "section": "1", "name": "next", "url": "/docs/linux/man/1-next/", "title": "next(1)", "description": "next – show the next nmh message"}
+{"id": 298988, "section": "1", "name": "nf", "url": "/docs/linux/man/1-nf/", "title": "nf(1)", "description": "col1 .. col9, NF – awk and print a column (based on the name of the program, 1-9)"}
 {"id": 298989, "section": "1", "name": "nfanon", "url": "/docs/linux/man/1-nfanon/", "title": "nfanon(1)", "description": "nfanon – netflow anonymisation"}
 {"id": 298990, "section": "1", "name": "nfcapd", "url": "/docs/linux/man/1-nfcapd/", "title": "nfcapd(1)", "description": "nfcapd – netflow capture daemon"}
 {"id": 298991, "section": "1", "name": "nfdump", "url": "/docs/linux/man/1-nfdump/", "title": "nfdump(1)", "description": "nfdump – netflow display and analyze program"}
@@ -8024,7 +8024,7 @@
 {"id": 299074, "section": "1", "name": "nmtui-edit", "url": "/docs/linux/man/1-nmtui-edit/", "title": "nmtui-edit(1)", "description": "nmtui – Text User Interface for controlling NetworkManager"}
 {"id": 299075, "section": "1", "name": "nmtui-hostname", "url": "/docs/linux/man/1-nmtui-hostname/", "title": "nmtui-hostname(1)", "description": "nmtui – Text User Interface for controlling NetworkManager"}
 {"id": 299076, "section": "1", "name": "nmtui", "url": "/docs/linux/man/1-nmtui/", "title": "nmtui(1)", "description": "nmtui – Text User Interface for controlling NetworkManager"}
-{"id": 299077, "section": "1", "name": "nntpget", "url": "/docs/linux/man/1-nntpget/", "title": "nntpget(1)", "description": "nntpget – get Usenet articles from a remote NNTP server"}
+{"id": 299077, "section": "1", "name": "nntpget", "url": "/docs/linux/man/1-nntpget/", "title": "nntpget(1)", "description": "nntpget – Get Usenet articles from a remote NNTP server"}
 {"id": 299078, "section": "1", "name": "nntptest", "url": "/docs/linux/man/1-nntptest/", "title": "nntptest(1)", "description": "nntptest – interactive NNTP test program"}
 {"id": 299079, "section": "1", "name": "node-gyp", "url": "/docs/linux/man/1-node-gyp/", "title": "node-gyp(1)", "description": "node-gyp — native addon build tool for node"}
 {"id": 299080, "section": "1", "name": "node-supervisor", "url": "/docs/linux/man/1-node-supervisor/", "title": "node-supervisor(1)", "description": ""}
@@ -8785,10 +8785,10 @@
 {"id": 299838, "section": "1", "name": "pcmanfm-qt", "url": "/docs/linux/man/1-pcmanfm-qt/", "title": "pcmanfm-qt(1)", "description": "PCManFM-Qt – A lightweight Qt-based file manager for X Window."}
 {"id": 299839, "section": "1", "name": "pcp-atop", "url": "/docs/linux/man/1-pcp-atop/", "title": "pcp-atop(1)", "description": "pcp-atop, pmatop – Advanced System and Process Monitor"}
 {"id": 299840, "section": "1", "name": "pcp-atopsar", "url": "/docs/linux/man/1-pcp-atopsar/", "title": "pcp-atopsar(1)", "description": "pcp-atopsar – Advanced System Activity Report (pcp-atop related)"}
-{"id": 299841, "section": "1", "name": "pcp-collectl", "url": "/docs/linux/man/1-pcp-collectl/", "title": "pcp-collectl(1)", "description": "pmcollectl, pcp-collectl – collect data that describes the current system status"}
+{"id": 299841, "section": "1", "name": "pcp-collectl", "url": "/docs/linux/man/1-pcp-collectl/", "title": "pcp-collectl(1)", "description": "PCPCompat, pcp-collectl, pmmgr, pmwebd – backward-compatibility in the Performance Co-Pilot (PCP)"}
 {"id": 299842, "section": "1", "name": "pcp-dmcache", "url": "/docs/linux/man/1-pcp-dmcache/", "title": "pcp-dmcache(1)", "description": "pcp-dmcache, pcp-lvmcache – report on logical storage device caches"}
 {"id": 299843, "section": "1", "name": "pcp-free", "url": "/docs/linux/man/1-pcp-free/", "title": "pcp-free(1)", "description": "pcp-free – report on free and used memory in the system"}
-{"id": 299844, "section": "1", "name": "pcp-iostat", "url": "/docs/linux/man/1-pcp-iostat/", "title": "pcp-iostat(1)", "description": "pmiostat, pcp-iostat – performance metrics i/o statistics tool"}
+{"id": 299844, "section": "1", "name": "pcp-iostat", "url": "/docs/linux/man/1-pcp-iostat/", "title": "pcp-iostat(1)", "description": "pmiostat, pcp-iostat – report block I/O statistics"}
 {"id": 299845, "section": "1", "name": "pcp-ipcs", "url": "/docs/linux/man/1-pcp-ipcs/", "title": "pcp-ipcs(1)", "description": "pcp-ipcs – provide information on IPC facilities"}
 {"id": 299846, "section": "1", "name": "pcp-numastat", "url": "/docs/linux/man/1-pcp-numastat/", "title": "pcp-numastat(1)", "description": "pcp-numastat – report on NUMA memory allocation"}
 {"id": 299847, "section": "1", "name": "pcp-python", "url": "/docs/linux/man/1-pcp-python/", "title": "pcp-python(1)", "description": "pcp-python – run a python script using a preferred python variant"}
@@ -8820,7 +8820,7 @@
 {"id": 299873, "section": "1", "name": "pdbtool", "url": "/docs/linux/man/1-pdbtool/", "title": "pdbtool(1)", "description": "pdbtool – An application to test and convert syslog-ng pattern database rules"}
 {"id": 299874, "section": "1", "name": "pdc_client", "url": "/docs/linux/man/1-pdc_client/", "title": "pdc_client(1)", "description": "pdc_client – work with a PDC instance"}
 {"id": 299875, "section": "1", "name": "pdcp", "url": "/docs/linux/man/1-pdcp/", "title": "pdcp(1)", "description": "pdcp – copy files to groups of hosts in parallel rpdcp – (reverse pdcp) copy files from a group of hosts in parallel"}
-{"id": 299876, "section": "1", "name": "pdf2dcm", "url": "/docs/linux/man/1-pdf2dcm/", "title": "pdf2dcm(1)", "description": "pdf2dcm – Convert PDF file to DICOM"}
+{"id": 299876, "section": "1", "name": "pdf2dcm", "url": "/docs/linux/man/1-pdf2dcm/", "title": "pdf2dcm(1)", "description": "pdf2dcm – Encapsulate PDF file into DICOM file format"}
 {"id": 299877, "section": "1", "name": "pdf2djvu", "url": "/docs/linux/man/1-pdf2djvu/", "title": "pdf2djvu(1)", "description": "pdf2djvu – creates DjVu files from PDF files"}
 {"id": 299878, "section": "1", "name": "pdf2dsc", "url": "/docs/linux/man/1-pdf2dsc/", "title": "pdf2dsc(1)", "description": "pdf2dsc – generate a PostScript page list of a PDF document"}
 {"id": 299879, "section": "1", "name": "pdf2ps", "url": "/docs/linux/man/1-pdf2ps/", "title": "pdf2ps(1)", "description": "pdf2ps – Ghostscript PDF to PostScript translator"}
@@ -9262,7 +9262,7 @@
 {"id": 300315, "section": "1", "name": "pic", "url": "/docs/linux/man/1-pic/", "title": "pic(1)", "description": "pic – compile pictures for troff or TeX"}
 {"id": 300316, "section": "1", "name": "pic2graph", "url": "/docs/linux/man/1-pic2graph/", "title": "pic2graph(1)", "description": "pic2graph – convert a pic diagram into a cropped image"}
 {"id": 300317, "section": "1", "name": "pic2tpic", "url": "/docs/linux/man/1-pic2tpic/", "title": "pic2tpic(1)", "description": "pic2tpic – Convert pic files to tpic format"}
-{"id": 300318, "section": "1", "name": "pick", "url": "/docs/linux/man/1-pick/", "title": "pick(1)", "description": "pick – search for messages by content"}
+{"id": 300318, "section": "1", "name": "pick", "url": "/docs/linux/man/1-pick/", "title": "pick(1)", "description": "pick – search nmh messages"}
 {"id": 300319, "section": "1", "name": "pico", "url": "/docs/linux/man/1-pico/", "title": "pico(1)", "description": "nano – Nano's ANOther text editor, inspired by Pico"}
 {"id": 300320, "section": "1", "name": "picomus", "url": "/docs/linux/man/1-picomus/", "title": "picomus(1)", "description": "picomus – Minimal Unsatisfiable Core (MUS) generator"}
 {"id": 300321, "section": "1", "name": "piconv", "url": "/docs/linux/man/1-piconv/", "title": "piconv(1)", "description": "piconv – - iconv(1), reinvented in perl"}
@@ -9426,7 +9426,7 @@
 {"id": 300479, "section": "1", "name": "pmd2raw", "url": "/docs/linux/man/1-pmd2raw/", "title": "pmd2raw(1)", "description": "pmd2raw – manual page for pmd2raw 0.0.3"}
 {"id": 300480, "section": "1", "name": "pmd2svg", "url": "/docs/linux/man/1-pmd2svg/", "title": "pmd2svg(1)", "description": "pmd2svg – manual page for pmd2svg 0.0.3"}
 {"id": 300481, "section": "1", "name": "pmdaactivemq", "url": "/docs/linux/man/1-pmdaactivemq/", "title": "pmdaactivemq(1)", "description": "pmdaactivemq – ActiveMQ performance metrics domain agent (PMDA)"}
-{"id": 300482, "section": "1", "name": "pmdaaix", "url": "/docs/linux/man/1-pmdaaix/", "title": "pmdaaix(1)", "description": "pmdaaix, pmdadarwin, pmdafreebsd, pmdalinux, pmdanetbsd, pmdasolaris, pmdawindows – operating system kernel performance metrics domain agents"}
+{"id": 300482, "section": "1", "name": "pmdaaix", "url": "/docs/linux/man/1-pmdaaix/", "title": "pmdaaix(1)", "description": "pmdaaix, pmdadarwin, pmdafreebsd, pmdalinux, pmdanetbsd, pmdaopenbsd, pmdasolaris, pmdawindows – operating system kernel performance metrics domain agents"}
 {"id": 300483, "section": "1", "name": "pmdaapache", "url": "/docs/linux/man/1-pmdaapache/", "title": "pmdaapache(1)", "description": "pmdaapache – Apache2 web server performance metrics domain agent (PMDA)"}
 {"id": 300484, "section": "1", "name": "pmdabash", "url": "/docs/linux/man/1-pmdabash/", "title": "pmdabash(1)", "description": "pmdabash – Bourne-Again SHell trace performance metrics domain agent"}
 {"id": 300485, "section": "1", "name": "pmdabonding", "url": "/docs/linux/man/1-pmdabonding/", "title": "pmdabonding(1)", "description": "pmdabonding – Linux bonded interface performance metrics domain agent (PMDA)"}
@@ -9454,7 +9454,7 @@
 {"id": 300507, "section": "1", "name": "pmdamic", "url": "/docs/linux/man/1-pmdamic/", "title": "pmdamic(1)", "description": "pmdamic – MIC card PMDA"}
 {"id": 300508, "section": "1", "name": "pmdammv", "url": "/docs/linux/man/1-pmdammv/", "title": "pmdammv(1)", "description": "pmdammv – memory mapped values performance metrics domain agent (PMDA)"}
 {"id": 300509, "section": "1", "name": "pmdamounts", "url": "/docs/linux/man/1-pmdamounts/", "title": "pmdamounts(1)", "description": "pmdamounts – filesystem mounts performance metrics domain agent (PMDA)"}
-{"id": 300510, "section": "1", "name": "pmdamysql", "url": "/docs/linux/man/1-pmdamysql/", "title": "pmdamysql(1)", "description": "pmdamysql – MySQL database PMDA"}
+{"id": 300510, "section": "1", "name": "pmdamysql", "url": "/docs/linux/man/1-pmdamysql/", "title": "pmdamysql(1)", "description": "pmdamysql – MySQL and MariaDB database PMDA"}
 {"id": 300511, "section": "1", "name": "pmdanamed", "url": "/docs/linux/man/1-pmdanamed/", "title": "pmdanamed(1)", "description": "pmdanamed – BIND (named) PMDA"}
 {"id": 300512, "section": "1", "name": "pmdanetfilter", "url": "/docs/linux/man/1-pmdanetfilter/", "title": "pmdanetfilter(1)", "description": "pmdanetfilter – Linux netfilter IP connection tracking performance metrics domain agent (PMDA)"}
 {"id": 300513, "section": "1", "name": "pmdanews", "url": "/docs/linux/man/1-pmdanews/", "title": "pmdanews(1)", "description": "pmdanews – sample Usenet news performance metrics domain agent (PMDA)"}
@@ -9484,17 +9484,17 @@
 {"id": 300537, "section": "1", "name": "pmdate", "url": "/docs/linux/man/1-pmdate/", "title": "pmdate(1)", "description": "pmdate – display an offset date"}
 {"id": 300538, "section": "1", "name": "pmdatrace", "url": "/docs/linux/man/1-pmdatrace/", "title": "pmdatrace(1)", "description": "pmdatrace – application-level transaction performance metrics domain agent"}
 {"id": 300539, "section": "1", "name": "pmdatrivial", "url": "/docs/linux/man/1-pmdatrivial/", "title": "pmdatrivial(1)", "description": "pmdatrivial – trivial performance metrics domain agent (PMDA)"}
-{"id": 300540, "section": "1", "name": "pmdatxmon", "url": "/docs/linux/man/1-pmdatxmon/", "title": "pmdatxmon(1)", "description": "pmdatxmon – txmon performance metrics domain agent (PMDA)"}
+{"id": 300540, "section": "1", "name": "pmdatxmon", "url": "/docs/linux/man/1-pmdatxmon/", "title": "pmdatxmon(1)", "description": "pmdatxmon, txrecord, genload – txmon performance metrics domain agent (PMDA)"}
 {"id": 300541, "section": "1", "name": "pmdaunbound", "url": "/docs/linux/man/1-pmdaunbound/", "title": "pmdaunbound(1)", "description": "pmdaunbound – Unbound resolver PMDA"}
 {"id": 300542, "section": "1", "name": "pmdavmware", "url": "/docs/linux/man/1-pmdavmware/", "title": "pmdavmware(1)", "description": "pmdavmware – VMware performance metrics domain agent (PMDA)"}
 {"id": 300543, "section": "1", "name": "pmdaweblog", "url": "/docs/linux/man/1-pmdaweblog/", "title": "pmdaweblog(1)", "description": "pmdaweblog – performance metrics domain agent (PMDA) for Web server logs"}
 {"id": 300544, "section": "1", "name": "pmdaxfs", "url": "/docs/linux/man/1-pmdaxfs/", "title": "pmdaxfs(1)", "description": "pmdaxfs – XFS filesystem performance metrics domain agent (PMDA)"}
 {"id": 300545, "section": "1", "name": "pmdazimbra", "url": "/docs/linux/man/1-pmdazimbra/", "title": "pmdazimbra(1)", "description": "pmdazimbra – Zimbra Collaboration Suite (ZCS) PMDA"}
 {"id": 300546, "section": "1", "name": "pmdazswap", "url": "/docs/linux/man/1-pmdazswap/", "title": "pmdazswap(1)", "description": "pmdazswap – zswap (compressed swap) PMDA"}
-{"id": 300547, "section": "1", "name": "pmdbg", "url": "/docs/linux/man/1-pmdbg/", "title": "pmdbg(1)", "description": "pmdbg – translate Performance Co-Pilot debug control flags"}
+{"id": 300547, "section": "1", "name": "pmdbg", "url": "/docs/linux/man/1-pmdbg/", "title": "pmdbg(1)", "description": "pmdbg – report Performance Co-Pilot debug options"}
 {"id": 300548, "section": "1", "name": "pmdesc", "url": "/docs/linux/man/1-pmdesc/", "title": "pmdesc(1)", "description": ""}
 {"id": 300549, "section": "1", "name": "pmdiff", "url": "/docs/linux/man/1-pmdiff/", "title": "pmdiff(1)", "description": "pmdiff – compares archives and report significant differences"}
-{"id": 300550, "section": "1", "name": "pmdumplog", "url": "/docs/linux/man/1-pmdumplog/", "title": "pmdumplog(1)", "description": "pmdumplog – dump internal details of a performance metrics archive log"}
+{"id": 300550, "section": "1", "name": "pmdumplog", "url": "/docs/linux/man/1-pmdumplog/", "title": "pmdumplog(1)", "description": "pmlogdump, pmdumplog – dump internal details of a performance metrics archive"}
 {"id": 300551, "section": "1", "name": "pmdumptext", "url": "/docs/linux/man/1-pmdumptext/", "title": "pmdumptext(1)", "description": "pmdumptext – dump performance metrics to an ASCII table"}
 {"id": 300552, "section": "1", "name": "pmempool-check", "url": "/docs/linux/man/1-pmempool-check/", "title": "pmempool-check(1)", "description": "pmempool-check – Check and repair Persistent Memory Pool"}
 {"id": 300553, "section": "1", "name": "pmempool-convert", "url": "/docs/linux/man/1-pmempool-convert/", "title": "pmempool-convert(1)", "description": "pmempool-convert – Convert pool files from old layout versions to the newest one."}
@@ -9527,15 +9527,15 @@
 {"id": 300580, "section": "1", "name": "pmlogcheck", "url": "/docs/linux/man/1-pmlogcheck/", "title": "pmlogcheck(1)", "description": "pmlogcheck – checks for invalid data in a PCP archive"}
 {"id": 300581, "section": "1", "name": "pmlogconf", "url": "/docs/linux/man/1-pmlogconf/", "title": "pmlogconf(1)", "description": "pmlogconf – create/edit a pmlogger configuration file"}
 {"id": 300582, "section": "1", "name": "pmlogextract", "url": "/docs/linux/man/1-pmlogextract/", "title": "pmlogextract(1)", "description": "pmlogextract – reduce, extract, concatenate and merge Performance Co-Pilot archives"}
-{"id": 300583, "section": "1", "name": "pmlogger", "url": "/docs/linux/man/1-pmlogger/", "title": "pmlogger(1)", "description": "pmlogger – create archive log for performance metrics"}
-{"id": 300584, "section": "1", "name": "pmlogger_check", "url": "/docs/linux/man/1-pmlogger_check/", "title": "pmlogger_check(1)", "description": "pmlogger_check, pmlogger_daily, pmlogger_merge – administration of Performance Co-Pilot archive log files"}
+{"id": 300583, "section": "1", "name": "pmlogger", "url": "/docs/linux/man/1-pmlogger/", "title": "pmlogger(1)", "description": "pmlogger – create an archive for performance metrics"}
+{"id": 300584, "section": "1", "name": "pmlogger_check", "url": "/docs/linux/man/1-pmlogger_check/", "title": "pmlogger_check(1)", "description": "pmlogger_check – administration of Performance Co-Pilot archive files"}
 {"id": 300585, "section": "1", "name": "pmloglabel", "url": "/docs/linux/man/1-pmloglabel/", "title": "pmloglabel(1)", "description": "pmloglabel – check and repair a performance metrics archive label"}
-{"id": 300586, "section": "1", "name": "pmlogmv", "url": "/docs/linux/man/1-pmlogmv/", "title": "pmlogmv(1)", "description": "pmlogmv – move (rename) Performance Co-Pilot archive files"}
+{"id": 300586, "section": "1", "name": "pmlogmv", "url": "/docs/linux/man/1-pmlogmv/", "title": "pmlogmv(1)", "description": "pmlogmv, pmlogcp, pmlogls – move (rename), copy or list Performance Co-Pilot archive files"}
 {"id": 300587, "section": "1", "name": "pmlogreduce", "url": "/docs/linux/man/1-pmlogreduce/", "title": "pmlogreduce(1)", "description": "pmlogreduce – temporal reduction of Performance Co-Pilot archives"}
 {"id": 300588, "section": "1", "name": "pmlogrewrite", "url": "/docs/linux/man/1-pmlogrewrite/", "title": "pmlogrewrite(1)", "description": "pmlogrewrite – rewrite Performance Co-Pilot archives"}
 {"id": 300589, "section": "1", "name": "pmlogsummary", "url": "/docs/linux/man/1-pmlogsummary/", "title": "pmlogsummary(1)", "description": "pmlogsummary – calculate averages of metrics stored in a set of PCP archives"}
 {"id": 300590, "section": "1", "name": "pmls", "url": "/docs/linux/man/1-pmls/", "title": "pmls(1)", "description": ""}
-{"id": 300591, "section": "1", "name": "pmmgr", "url": "/docs/linux/man/1-pmmgr/", "title": "pmmgr(1)", "description": "pmmgr – pcp daemon manager"}
+{"id": 300591, "section": "1", "name": "pmmgr", "url": "/docs/linux/man/1-pmmgr/", "title": "pmmgr(1)", "description": "PCPCompat, pcp-collectl, pmmgr, pmwebd – backward-compatibility in the Performance Co-Pilot (PCP)"}
 {"id": 300592, "section": "1", "name": "pmnewlog", "url": "/docs/linux/man/1-pmnewlog/", "title": "pmnewlog(1)", "description": "pmnewlog – stop and restart archive logging for PCP performance metrics"}
 {"id": 300593, "section": "1", "name": "pmnsadd", "url": "/docs/linux/man/1-pmnsadd/", "title": "pmnsadd(1)", "description": "pmnsadd – add new names to the Performance Co-Pilot PMNS"}
 {"id": 300594, "section": "1", "name": "pmnsdel", "url": "/docs/linux/man/1-pmnsdel/", "title": "pmnsdel(1)", "description": "pmnsdel – delete a subtree of names from the Performance Co-Pilot PMNS"}
@@ -9545,7 +9545,7 @@
 {"id": 300598, "section": "1", "name": "pmpause", "url": "/docs/linux/man/1-pmpause/", "title": "pmpause(1)", "description": "pmpause, pmsleep – portable subsecond-capable sleep"}
 {"id": 300599, "section": "1", "name": "pmpost", "url": "/docs/linux/man/1-pmpost/", "title": "pmpost(1)", "description": "pmpost – append messages to the Performance Co-Pilot notice board"}
 {"id": 300600, "section": "1", "name": "pmprobe", "url": "/docs/linux/man/1-pmprobe/", "title": "pmprobe(1)", "description": "pmprobe – lightweight probe for performance metrics"}
-{"id": 300601, "section": "1", "name": "pmproxy", "url": "/docs/linux/man/1-pmproxy/", "title": "pmproxy(1)", "description": "pmproxy – proxy for performance metrics collector daemon"}
+{"id": 300601, "section": "1", "name": "pmproxy", "url": "/docs/linux/man/1-pmproxy/", "title": "pmproxy(1)", "description": "pmproxy – proxy for performance metrics collector and querying"}
 {"id": 300602, "section": "1", "name": "pmpython", "url": "/docs/linux/man/1-pmpython/", "title": "pmpython(1)", "description": "pmpython – run a python script using a preferred python variant"}
 {"id": 300603, "section": "1", "name": "pmrep", "url": "/docs/linux/man/1-pmrep/", "title": "pmrep(1)", "description": "pmrep – performance metrics reporter"}
 {"id": 300604, "section": "1", "name": "pmsignal", "url": "/docs/linux/man/1-pmsignal/", "title": "pmsignal(1)", "description": "pmsignal – send a signal to one or more processes"}

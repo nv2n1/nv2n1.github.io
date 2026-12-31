@@ -8,110 +8,95 @@ url: "/docs/linux/man/1-pmlogextract/"
 description: "pmlogextract – reduce, extract, concatenate and merge Performance Co-Pilot archives"
 ---
 
-<p> <code>pmlogextract</code> &#8211; reduce, extract, concatenate and merge Performance Co-Pilot archives</p>
-<h2>SYNOPSIS</h2>
-<p> <code>pmlogextract</code> [<code>-dfwz</code>] [<code>-c</code> <i>configfile</i>] [<code>-S</code> <i>starttime</i>] [<code>-s</code> <i>samples</i>] [<code>-T</code> <i>endtime</i>] [<code>-v</code> <i>volsamples</i>] [<code>-Z</code> <i>timezone</i>] <i>input</i> [&#8230;] <i>output</i></p>
-<h2>DESCRIPTION</h2>
-<p> <code>pmlogextract</code> reads one or more Performance Co-Pilot (PCP) archive logs identified by <i>input</i> and creates a temporally merged and/or reduced PCP archive log in <i>output</i>. <i>input</i> is a comma-separated list of names, each of which may be the base name of an archive or the name of a directory containing one or more archives. The nature of merging is controlled by the number of input archive logs, while the nature of data reduction is controlled by the command line arguments. The input(s) must be sets of PCP archive logs created by <code><a href="/docs/linux/man/1-pmlogger/">pmlogger</a></code>(1) with performance data collected from the <code>same</code> host, but usually over different time periods and possibly (although not usually) with different performance metrics being logged. </p>
-<p> If only one <i>input</i> is specified, then the default behavior simply copies the input set of PCP archive logs, into the output PCP archive log. When two or more sets of PCP archive logs are specified as <i>input</i>, the sets of logs are merged (or concatenated) and written to <i>output</i>. </p>
-<p> In the output archive log a <i>&lt;mark&gt;</i> record will be inserted at a time just past the end of each of the input archive logs to indicate a possible temporal discontinuity between the end of one input archive log and the start of the next input archive log. See the <code>MARK RECORDS</code> section below for more information. There is no <i>&lt;mark&gt;</i> record after the end of the <i>last</i> (in temporal order) of the input archive logs.</p>
-<h2>COMMAND LINE OPTIONS</h2>
-<p> The command line options for <code>pmlogextract</code> are as follows: </p>
-<dl>
-<dt><code>-c</code><i> configfile</i></dt>
-<dd> Extract only the metrics specified in <i>configfile</i> from the <i>input</i> PCP archive log(s). The <i>configfile</i> syntax accepted by <code>pmlogextract</code> is explained in more detail in the <code>Configuration File Syntax</code> section.</dd></dl>
-<dl>
-<dt><code>-d</code></dt>
-<dd> Desperate mode. Normally if a fatal error occurs, all trace of the partially written PCP archive <i>output</i> is removed. With the <code>-d</code> option, the <i>output</i> archive log is not removed.</dd></dl>
-<dl>
-<dt><code>-f</code></dt>
-<dd> For most common uses, all of the input archive logs will have been collected in the same timezone. But if this is not the case, then <code>pmlogextract</code> must choose one of the timezones from the input archive logs to be used as the timezone for the output archive log. The default is to use the timezone from the <i>last</i> input archive log. The <code>-f</code> option forces the timezone from the <i>first</i> input archive log to be used.</dd>
-<dt><code>-S</code><i> starttime</i></dt>
-<dd> Define the start of a time window to restrict the samples retrieved or specify a &#8220;natural&#8221; alignment of the output sample times; refer to <code><a href="/docs/linux/man/1-pcpintro/">PCPIntro</a></code>(1). See also the <code>-w</code> option.</dd></dl>
-<dl>
-<dt><code>-s</code><i> samples</i></dt>
-<dd> The argument <i>samples</i> defines the number of samples to be written to <i>output</i>. If <i>samples</i> is 0 or <code>-s</code> is not specified, <code>pmlogextract</code> will sample until the end of the PCP archive log, or the end of the time window as specified by <code>-T</code>, whichever comes first. The <code>-s</code> option will override the <code>-T</code> option if it occurs sooner.</dd></dl>
-<dl>
-<dt><code>-T</code><i> endtime</i></dt>
-<dd> Define the termination of a time window to restrict the samples retrieved or specify a &#8220;natural&#8221; alignment of the output sample times; refer to <code><a href="/docs/linux/man/1-pcpintro/">PCPIntro</a></code>(1). See also the <code>-w</code> option.</dd></dl>
-<dl>
-<dt><code>-v</code><i> volsamples</i></dt>
-<dd> The <i>output</i> archive log is potentially a multi-volume data set, and the <code>-v</code> option causes <code>pmlogextract</code> to start a new volume after <i>volsamples</i> log records have been written to the archive log.</dd>
-<dl>
-<dd>
-<p> Independent of any <code>-v</code> option, each volume of an archive is limited to no more than 2^31 bytes, so <i>pmlogextract</i> will automatically create a new volume for the archive before this limit is reached.</dd></dl>
-</dl>
-<dl>
-<dt><code>-w</code></dt>
-<dd> Where <code>-S</code> and <code>-T</code> specify a time window within the same day, the <code>-w</code> flag will cause the data within the time window to be extracted, for every day in the archive log. For example, the options <code>-w -S @11:00 -T @15:00</code> specify that <code>pmlogextract</code> should include archive log records only for the periods from 11am to 3pm on each day. When <code>-w</code> is used, the <i>output</i> archive log will contain <i>&lt;mark&gt;</i> records to indicate the temporal discontinuity between the end of one time window and the start of the next.</dd></dl>
-<dl>
-<dt><code>-Z</code><i> timezone</i></dt>
-<dd> Use <i>timezone</i> when displaying the date and time. <i>Timezone</i> is in the format of the environment variable <code>TZ</code> as described in <code><a href="/docs/linux/man/7-environ/">environ</a></code>(7).</dd></dl>
-<dl>
-<dt><code>-z</code></dt>
-<dd> Use the local timezone of the host from the input archive logs. The default is to initially use the timezone of the local host.</dd></dl>
-<h2>CONFIGURATION FILE SYNTAX</h2>
-<p> The <i>configfile</i> contains metrics of interest &#8211; only those metrics (or instances) mentioned explicitly or implicitly in the configuration file will be included in the <i>output</i> archive. Each specifications must begin on a new line, and may span multiple lines in the configuration file. Instances may also be specified, but they are optional. The format for each specification is </p>
-<p>&nbsp;&nbsp;metric&nbsp;[[instance[,instance&#8230;]]] </p>
-<p> where <i>metric</i> may be a leaf or a non-leaf name in the Performance Metrics Name Space (PMNS, see <code><a href="/docs/linux/man/5-pmns/">pmns</a></code>(5)). If a metric refers to a non-leaf node in the PMNS, <code>pmlogextract</code> will recursively descend the PMNS and include all metrics corresponding to descendent leaf nodes. </p>
-<p> Instances are optional, and may be specified as a list of one or more space (or comma) separated names, numbers or strings (enclosed in single or double quotes). Elements in the list that are numbers are assumed to be internal instance identifiers &#8211; see <code><a href="/docs/linux/man/3-pmgetindom/">pmGetInDom</a></code>(3) for more information. If no instances are given, then <code>all</code> instances of the associated metric(s) will be extracted. </p>
-<p> Any additional white space is ignored and comments may be added with a `#&#8217; prefix.</p>
-<h2>CONFIGURATION FILE EXAMPLE</h2>
-<p> This is an example of a valid <i>configfile</i>: </p>
-<p>&nbsp;&nbsp;#<br/>
-&nbsp;&nbsp;#&nbsp;config file for pmlogextract<br/>
-&nbsp;&nbsp;# </p>
-<p>&nbsp;&nbsp;kernel.all.cpu<br/>
-&nbsp;&nbsp;kernel.percpu.cpu.sys&nbsp;[&quot;cpu0&quot;,&quot;cpu1&quot;]<br/>
-&nbsp;&nbsp;disk.dev&nbsp;[&quot;dks0d1&quot;]</p>
-<h2>MARK RECORDS</h2>
-<p> When more than one input archive log contributes performance data to the output archive log, then <i>&lt;mark&gt;</i> records are inserted to indicate a possible discontinuity in the performance data. </p>
-<p> A <i>&lt;mark&gt;</i> record contains a timestamp and no performance data and is used to indicate that there is a time period in the PCP archive log where we do not know the values of <code>any</code> performance metrics, because there was no <code><a href="/docs/linux/man/1-pmlogger/">pmlogger</a></code>(1) collecting performance data during this period. Since these periods are often associated with the restart of a service or <code><a href="/docs/linux/man/1-pmcd/">pmcd</a></code>(1) or a system, there may be considerable doubt as to the continuity of performance data across this time period. </p>
-<p> The rationale behind <i>&lt;mark&gt;</i> records may be demonstrated with an example. Consider one input archive log that starts at 00:10 and ends at 09:15 on the same day, and another input archive log that starts at 09:20 on the same day and ends at 00:10 the following morning. This would be a very common case for archives managed and rotated by <code><a href="/docs/linux/man/1-pmlogger_check/">pmlogger_check</a></code>(1) and <code>pmlogger_daily</code>(1). </p>
-<p> The output archive log created by <code>pmlogextract</code> would contain:<br/>
- 00:10.000<tt>&nbsp;&nbsp;</tt>first record from first input archive log</p>
-<p> &#8230;<br/>
- 09:15.000<tt>&nbsp;&nbsp;</tt>last record from first input archive log</p>
-<p> 09:15.001<tt>&nbsp;&nbsp;</tt>&lt;mark&gt; record</p>
-<p> 09:20.000<tt>&nbsp;&nbsp;</tt>first record from second input archive log</p>
-<p> &#8230;<br/>
- 01:10.000<tt>&nbsp;&nbsp;</tt>last record from second input archive log</p>
-<p> The time period where the performance data is missing starts just after 09:15 and ends just before 09:20. When the output archive log is processed with any of the PCP reporting tools, the <i>&lt;mark&gt;</i> record is used to indicate a period of missing data. For example using the output archive above, imagine one was reporting the average I/O rate at 30 minute intervals aligned on the hour and half-hour. The I/O count metric is a counter, so the average I/O rate requires two valid values from consecutive sample times. There would be values for all the intervals ending at 09:00, then no values at 09:30 because of the <i>&lt;mark&gt;</i> record, then no values at 10:00 because the &#8220;prior&#8221; value at 09:30 is not available, then the rate would be reported again at 10:30 and continue every 30 minutes until the last reported value at 01:00. </p>
-<p> The presence of <i>&lt;mark&gt;</i> records in a PCP archive log can be established using <code><a href="/docs/linux/man/1-pmdumplog/">pmdumplog</a></code>(1) where a timestamp and the annotation <code>&lt;mark&gt;</code> is used to indicate a <i>&lt;mark&gt;</i> record.</p>
-<h2>METADATA CHECKS</h2>
-<p> When more than one <i>input</i> archive set is specified, <code>pmlogextract</code> performs a number of checks to ensure the metadata is consistent for metrics appearing in more than one of the <i>input</i> archive sets. These checks include:</p>
-<dl>
-<dt>*</dt>
-<dd> metric data type is the same</dd>
-<dt>*</dt>
-<dd> metric semantics are the same</dd>
-<dt>*</dt>
-<dd> metric units are the same</dd>
-<dt>*</dt>
-<dd> metric is either always singular or always has the same instance domain</dd>
-<dt>*</dt>
-<dd> metrics with the same name have the same PMID</dd>
-<dt>*</dt>
-<dd> metrics with the same PMID have the same name</dd></dl>
-<p> If any of these checks fail, <code>pmlogextract</code> reports the details and aborts without creating the <i>output</i> archive. </p>
-<p> To address these semantic issues, use <code><a href="/docs/linux/man/1-pmlogrewrite/">pmlogrewrite</a></code>(1) to translate the <i>input</i> archives into equivalent archives with consistent metdadata before using <code>pmlogextract</code>.</p>
-<h2>FILES</h2>
-<p> For each of the <i>input</i> and <i>output</i> archive logs, several physical files are used.</p>
-<dl>
-<dt><i>archive</i><code>.meta</dt>
-<dd> metadata (metric descriptions, instance domains, etc.) for the archive log</dd>
-<dt></code><i>archive</i><code>.0</dt>
-<dd> initial volume of metrics values (subsequent volumes have suffixes 1</code>, <code>2</code>, &#8230;) &#8211; for <i>input</i> these files may have been previously compressed with <code><a href="/docs/linux/man/1-bzip2/">bzip2</a></code>(1) or <code><a href="/docs/linux/man/1-gzip/">gzip</a></code>(1) and thus may have an additional <code>.bz2</code> or <code>.gz</code> suffix.</dd>
-<dt><i>archive</i><code>.index</dt>
-<dd> temporal index to support rapid random access to the other files in the archive log.</dd></dl>
-<p> </code></p>
-<h2>PCP ENVIRONMENT</h2>
-<p> Environment variables with the prefix <code>PCP_</code> are used to parameterize the file and directory names used by PCP. On each installation, the file <i>/etc/pcp.conf</i> contains the local values for these variables. The <code>$PCP_CONF</code> variable may be used to specify an alternative configuration file, as described in <code><a href="/docs/linux/man/5-pcp-conf/">pcp.conf</a></code>(5).</p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-pcpintro/">PCPIntro</a></code>(1), <code><a href="/docs/linux/man/1-pmdumplog/">pmdumplog</a></code>(1), <code><a href="/docs/linux/man/1-pmlc/">pmlc</a></code>(1), <code><a href="/docs/linux/man/1-pmlogger/">pmlogger</a></code>(1), <code><a href="/docs/linux/man/1-pmlogreduce/">pmlogreduce</a></code>(1), <code><a href="/docs/linux/man/1-pmlogrewrite/">pmlogrewrite</a></code>(1), <code><a href="/docs/linux/man/5-pcp-conf/">pcp.conf</a></code>(5) and <code><a href="/docs/linux/man/5-pcp-env/">pcp.env</a></code>(5).</p>
-<h2>DIAGNOSTICS</h2>
-<p> All error conditions detected by <code>pmlogextract</code> are reported on <i>stderr</i> with textual (if sometimes terse) explanation. </p>
-<p> Should one of the input archive logs be corrupted (this can happen if the <code>pmlogger</code> instance writing the log suddenly dies), then <code>pmlogextract</code> will detect and report the position of the corruption in the file, and any subsequent information from that archive log will not be processed. </p>
-<p> If any error is detected, <code>pmlogextract</code> will exit with a non-zero status.</p>
-<h2>CAVEATS</h2>
-<p> The preamble metrics (pmcd.pmlogger.archive, pmcd.pmlogger.host, and pmcd.pmlogger.port), which are automatically recorded by <code>pmlogger</code> at the start of the archive, may not be present in the archive output by <code>pmlogextract</code>. These metrics are only relevant while the archive is being created, and have no significance once recording has finished. </p>
+<p><b>pmlogextract</b> - reduce, extract, concatenate and merge Performance Co-Pilot archives</p> <h2>SYNOPSIS</h2>
+<pre><code>pmlogextract [-dfmwxz?] [-c configfile] [-D debug] [-S starttime] [-s samples] [-T endtime] [-V version] [-v volsize] [-Z timezone] input [...] output</code></pre><h2>DESCRIPTION</h2>
+<p><b>pmlogextract</b> reads one or more Performance Co-Pilot (PCP) archives identified by <i>input</i> and creates a merged and/or reduced PCP archive in <i>output</i>. Each <i>input</i> argument is either a name or a comma-separated list of names, and each name is the name of one file from an archive or the base name of an archive or the name of a directory containing one or more archives. The nature of merging is controlled by the number of <i>input</i> archives, while the nature of data reduction is controlled by the command line arguments. The <i>input</i> arguments must be archives created by <b><a href="/docs/linux/man/1-pmlogger/">pmlogger</a></b>(1) with performance data collected from the <b>same</b> host, but usually over different time periods and possibly (although not usually) with different performance metrics being logged.</p>
+<p>If only one <i>input</i> is specified, then the default behavior simply copies the <i>input</i> PCP archive (with possible conversion to a newer version of the archive format, see <b>-V</b> below), into the <i>output</i> PCP archive. When two or more PCP archives are specified as <i>input</i>, the archives are merged (or concatenated) and written to <i>output</i>.</p>
+<p>In the <i>output</i> archive a <b>&lt;mark&gt;</b> record may be inserted at a time just past the end of each of the <i>input</i> archive to indicate a possible temporal discontinuity between the end of one <i>input</i> archive and the start of the next <i>input</i> archive. See the <b>MARK RECORDS</b> section below for more information. There is no <b>&lt;mark&gt;</b> record after the end of the <b>last</b> (in temporal order) of the records from the <i>input</i> archive(s).</p> <h2>OPTIONS</h2>
+<p>The available command line options are:</p>
+<dl> 
+<dt><b>-c</b> <i>config</i>, <b>--config</b>=<i>config</i></dt> 
+<dd>Extract only the metrics specified in <i>config</i> from the <i>input</i> PCP archive(s). The <i>config</i> syntax accepted by <b>pmlogextract</b> is explained in more detail in the <b>CONFIGURATION FILE SYNTAX</b> section.</dd> 
+<dt><b>-d</b>, <b>--desperate</b></dt> 
+<dd>Desperate mode. Normally if a fatal error occurs, all trace of the partially written PCP archive <i>output</i> is removed. With the <b>-d</b> option, the <i>output</i> archive is not removed.</dd> 
+<dt><b>-f</b>, <b>--first</b></dt> 
+<dd>For most common uses, all of the <i>input</i> archives will have been collected in the same timezone. But if this is not the case, then <b>pmlogextract</b> must choose one of the timezones from the <i>input</i> archives to be used as the timezone for the <i>output</i> archive. The default is to use the timezone from the <b>last</b> <i>input</i> archive. The <b>-f</b> option forces the timezone from the <b>first</b> <i>input</i> archive to be used.</dd> 
+<dt><b>-m</b>, <b>--mark</b></dt> 
+<dd>As described in the <b>MARK RECORDS</b> section below, sometimes it is possible to safely omit <b>&lt;mark&gt;</b> records from the <i>output</i> archive. If the <b>-m</b> option is specified, then the <b>epilogue</b> and <b>prologue</b> test is skipped and a <b>&lt;mark&gt;</b> record will always be inserted at the end of each <i>input</i> archive (except the last). This is the original behaviour for <b>pmlogextract</b>.</dd> 
+<dt><b>-S</b> <i>starttime</i>, <b>--start</b>=<i>starttime</i></dt> 
+<dd>Define the start of a time window to restrict the records processed; refer to <b><a href="/docs/linux/man/1-pcpintro/">PCPIntro</a></b>(1). See also the <b>-w</b> option.</dd> 
+<dt><b>-s</b> <i>samples</i>, <b>--samples</b>=<i>samples</i></dt> 
+<dd>The argument <i>samples</i> defines the number of samples (or records) to be written to <i>output</i>. If <i>samples</i> is 0 or <b>-s</b> is not specified, <b>pmlogextract</b> will continue until the end of all the <i>input</i> archives or until the end of the time window as specified by <b>-T</b>, whichever comes first. The <b>-s</b> option will override the <b>-T</b> option if it occurs sooner.</dd> 
+<dt><b>-T</b> <i>endtime</i>, <b>--finish</b>=<i>endtime</i></dt> 
+<dd>Define the end of a time window to restrict the records processed; refer to <b><a href="/docs/linux/man/1-pcpintro/">PCPIntro</a></b>(1). See also the <b>-w</b> option.</dd> 
+<dt><b>-V</b> <i>version</i>, <b>--outputversion</b>=<i>version</i></dt> 
+<dd>Each PCP archive has a version for the physical record format, currently 2 or 3. By default, the <i>output</i> archive is created with a version equal to the <b>maximum</b> of the version of the <i>input</i> archives. The <b>-V</b> option may be used to explicitly force the version for <i>output</i>, provided <i>version</i> is no smaller than the archive version that would have been chosen by the default rule.</dd>
+</dl> <p>For example, specifying <b>-V 3</b> may be used to produce a version 3 <i>output</i> archive from <i>input</i> archives that could be a mixture of version 2 and/or version 3.</p> <dl> 
+<dt><b>-v</b> <i>volsize</i></dt> 
+<dd>The <i>output</i> archive is potentially a multi-volume data set, and the <b>-v</b> option causes <b>pmlogextract</b> to start a new volume after reaching an archive volume size of <i>volsize</i>. If <i>volsize</i> is an integer then at most <i>volsize</i> records will be written to each volume. If <i>volsize</i> is an integer suffixed by <b>b</b> or <b>bytes</b> then at most <i>volsize</i> bytes will be written out to each volume. Other viable file size units include: <b>K</b>, <b>Kb</b>, <b>KiB</b>, <b>Kbyte</b>, <b>Kilobyte</b> for kilobytes and <b>M</b>, <b>Mb</b>, <b>MiB</b>, <b>Mbyte</b>, <b>Megabyte</b> for megabytes and <b>G</b>, <b>Gb</b>, <b>GiB</b>, <b>Gbyte</b>, <b>Gigabyte</b> for gigabytes. These units may be optionally suffixed by an <b>s</b> and may be of mixed case. Alternatively <i>volsize</i> may be an integer or a floating point number suffixed using a time unit as described in <b><a href="/docs/linux/man/1-pcpintro/">PCPIntro</a></b>(1) for the <i>interval</i> argument (to the standard PCP <b>-t</b> command line option). <pre>Some examples of different formats:
+<b>-s 100</b>
+<b>-s 100bytes</b>
+<b>-s 100K</b>
+<b>-s 100Mb</b>
+<b>-s 10Gbyte</b>
+<b>-s 10mins</b>
+<b>-s 1.5hours</b>
+    </pre> </dd>
+</dl> <p>The default is for <b>pmlogextract</b> to produce as few volumes as possible.</p>
+<p>Independent of any <b>-v</b> option, each volume of an archive is limited to no more than 2^31 bytes, so <b>pmlogextract</b> will automatically create a new volume for the archive before this limit is reached.</p> <dl> 
+<dt><b>-w</b></dt> 
+<dd>Where <b>-S</b> and <b>-T</b> specify a time window within the same day, the <b>-w</b> flag will cause the data within the time window to be extracted, for <b>every</b> day in the archive. For example, the options <b>-w -S @11:00 -T @15:00</b> specify that <b>pmlogextract</b> should include archive records only for the periods from 11am to 3pm on each day. When <b>-w</b> is used, the <i>output</i> archive will contain <b>&lt;mark&gt;</b> records to indicate the temporal discontinuity between the end of one time window and the start of the next.</dd> 
+<dt><b>-x</b></dt> 
+<dd>It is expected that the metadata (name, PMID, type, semantics and units) for each metric will be consistent across all of the <i>input</i> PCP archive(s) in which that metric appears. In rare cases, e.g. in development, in QA and when a PMDA is upgraded, this may not be the case and <b>pmlogextract</b> will report the issue and abort without creating the <i>output</i> archive. This is done so the problem can be fixed with <b><a href="/docs/linux/man/1-pmlogrewrite/">pmlogrewrite</a></b>(1) before retrying the merge. In unattended or QA environments it may be preferable to force the merge and omit the metrics with the mismatched metadata. The <b>-x</b> option does this.</dd> 
+<dt><b>-Z</b> <i>timezone</i>, <b>--timezone</b>=<i>timezone</i></dt> 
+<dd>Use <i>timezone</i> when displaying the date and time in diagnostics. <i>Timezone</i> is in the format of the environment variable <b>TZ</b> as described in <b><a href="/docs/linux/man/7-environ/">environ</a></b>(7). The default is to initially use the timezone of the local host.</dd> 
+<dt><b>-z</b>, <b>--hostzone</b></dt> 
+<dd>Use the local timezone of the host from the <i>input</i> archive(s) when displaying the date and time in diagnostics. The default is to initially use the timezone of the local host.</dd> 
+<dt><b>-?</b>, <b>--help</b></dt> 
+<dd>Display usage message and exit.</dd>
+</dl> <h2>CONFIGURATION FILE SYNTAX</h2>
+<p>The <i>configfile</i> contains metrics of interest - only those metrics (or instances) mentioned explicitly or implicitly in the configuration file will be included in the <i>output</i> archive. Each specification must begin on a new line, and may span multiple lines in the configuration file. Instances may also be specified, but they are optional. The format for each specification is</p>
+
+<pre>        metric
+or
+        metric <b>[</b> instance ... <b>]</b></pre>
+<p>where <i>metric</i> may be a leaf or a non-leaf name of a metric in the Performance Metrics Name Space (PMNS, see <b><a href="/docs/linux/man/5-pmns/">PMNS</a></b>(5)). If a <i>metric</i> refers to a non-leaf node in the PMNS, <b>pmlogextract</b> will recursively descend the PMNS and include all metrics corresponding to descendent leaf nodes.</p>
+<p>Instances are optional and are specified as a list space (or comma) separated of <i>instance</i> identifiers, with the list enclosed by square brackets. Each <i>instance</i> identifier may be a number or a string (enclosed in single or double quotes). <i>instance</i> identifiers that are numbers are assumed to be internal instance identifiers, else the string values are assumed to be external instance identifiers; see <b><a href="/docs/linux/man/3-pmgetindom/">pmGetInDom</a></b>(3) for more information. If no instances are given, then <b>all</b> instances of the associated metric(s) will be extracted.</p>
+<p>Any additional white space is ignored and comments may be added with a `#' prefix.</p> <h2>CONFIGURATION FILE EXAMPLE</h2>
+<p>This is an example of a valid <i>configfile</i>:</p>
+<p> <br/> # <br/> # config file for pmlogextract <br/> #</p>
+<p> <br/> kernel.all.cpu <br/> kernel.percpu.cpu.sys [&quot;cpu0&quot;,&quot;cpu1&quot;] <br/> disk.dev [&quot;dks0d1&quot;]</p> <h2>MARK RECORDS</h2>
+<p>When more than one <i>input</i> archive contributes performance data to the <i>output</i> archive, then <b>&lt;mark&gt;</b> records may be inserted to indicate a possible temporal discontinuity in the performance data.</p>
+<p>A <b>&lt;mark&gt;</b> record contains a timestamp and no performance data and is used to indicate that there is a time period in the PCP archive where we do not know the values of <b>any</b> performance metrics, because there was no <b><a href="/docs/linux/man/1-pmlogger/">pmlogger</a></b>(1) collecting performance data during this period. Since these periods are often associated with the restart of a service or <b><a href="/docs/linux/man/1-pmcd/">pmcd</a></b>(1) or a system reboot, there may be considerable doubt as to the continuity of performance data across this time period.</p>
+<p>Most current archives are created with a <b>prologue</b> record at the beginning and an <b>epilogue</b> record at the end. These records identify the state of <b><a href="/docs/linux/man/1-pmcd/">pmcd</a></b>(1) at the time, and may be used by <b>pmlogextract</b> to determine that there is no discontinuity between the end of one archive and the next output record, and as a consequence the <b>&lt;mark&gt;</b> record can safely be omitted from the <i>output</i> archive.</p>
+<p>The rationale behind <b>&lt;mark&gt;</b> records may be demonstrated with an example. Consider one <i>input</i> archive that starts at 00:10 and ends at 09:15 on the same day, and another <i>input</i> archive that starts at 09:20 on the same day and ends at 00:10 the following morning. This would be a very common case for archives managed and rotated by <b><a href="/docs/linux/man/1-pmlogger_check/">pmlogger_check</a></b>(1) and <b>pmlogger_daily</b>(1).</p>
+<p>The <i>output</i> archive created by <b>pmlogextract</b> would contain: <br/> 00:10.000    first record from first input archive <br/> ... <br/> 09:15.000    last record from first input archive <br/> 09:15.001    &lt;mark&gt; record <br/> 09:20.000    first record from second input archive <br/> ... <br/> 01:10.000    last record from second input archive</p>
+<p>The time period where the performance data is missing starts just after 09:15 and ends just before 09:20. When the <i>output</i> archive is processed with any of the PCP reporting tools, the <b>&lt;mark&gt;</b> record is used to indicate a period of missing data. For example using the <i>output</i> archive above, imagine one was reporting the average I/O rate at 30 minute intervals aligned on the hour and half-hour. The I/O count metric is a counter, so the average I/O rate requires two valid values from consecutive sample times. There would be values for all the intervals ending at 09:00, then no values at 09:30 because of the <b>&lt;mark&gt;</b> record, then no values at 10:00 because the ``prior'' value at 09:30 is not available, then the rate would be reported again at 10:30 and continue every 30 minutes until the last reported value at 01:00.</p>
+<p>The presence of <b>&lt;mark&gt;</b> records in a PCP archive can be established using <b>pmlogdump</b>(1) where a timestamp and the annotation <b>&lt;mark&gt;</b> is used to indicate a <b>&lt;mark&gt;</b> record.</p> <h2>METADATA CHECKS</h2>
+<p>When more than one <i>input</i> archive is specified, <b>pmlogextract</b> performs a number of checks to ensure the metadata is consistent for metrics appearing in more than one of the <i>input</i> archives. These checks include:</p>
+<ul> <li>metric data type is the same</li> <li>metric semantics are the same</li> <li>metric units are the same</li> <li>metric is either always singular or always has the same instance domain</li> <li>metrics with the same name have the same PMID</li> <li>metrics with the same PMID have the same name</li>
+</ul>
+<p>If any of these checks fail, <b>pmlogextract</b> reports the details and aborts without creating the <i>output</i> archive.</p>
+<p>To address these semantic issues, use <b><a href="/docs/linux/man/1-pmlogrewrite/">pmlogrewrite</a></b>(1) to translate the <i>input</i> archives into equivalent archives with consistent metadata before using <b>pmlogextract</b>.</p>
+<p>Refer to the <b>-x</b> and <b>-d</b> command line options above for alternatives to the default handling of errors during metadata checks.</p> <h2>CAVEATS</h2>
+<p>The <b>prologue</b> metrics (pmcd.pmlogger.archive, pmcd.pmlogger.host, and pmcd.pmlogger.port), which are automatically recorded by <b>pmlogger</b> at the start of the archive, may not be present in the archive output by <b>pmlogextract</b>. These metrics are only relevant while the archive is being created, and have no significance once recording has finished.</p> <h2>DIAGNOSTICS</h2>
+<p>All error conditions detected by <b>pmlogextract</b> are reported on <i>stderr</i> with textual (if sometimes terse) explanation.</p>
+<p>If one of the <i>input</i> archives contains no archive records then an ``empty archive'' warning is issued and that archive is skipped.</p>
+<p>Should one of the <i>input</i> archive(s) be corrupted (this can happen if the <b>pmlogger</b> instance writing the archive suddenly dies), then <b>pmlogextract</b> will detect and report the position of the corruption in the file, and any subsequent information from that archive will not be processed.</p>
+<p>If any error is detected, <b>pmlogextract</b> will exit with a non-zero status.</p> <h2>FILES</h2>
+<p>For each of the <i>input</i> and <i>output</i> archive, several physical files are used.</p>
+<dl> 
+<dt><i>archive</i><b>.meta</b></dt> 
+<dd>metadata (metric descriptions, instance domains, etc.) for the archive</dd> 
+<dt><i>archive</i><b>.0</b></dt> 
+<dd>initial volume of metrics values (subsequent volumes have suffixes <b>1</b>, <b>2</b>, ...) - for <i>input</i> these files may have been previously compressed with <b><a href="/docs/linux/man/1-bzip2/">bzip2</a></b>(1) or <b><a href="/docs/linux/man/1-gzip/">gzip</a></b>(1) and thus may have an additional <b>.bz2</b> or <b>.gz</b> suffix.</dd> 
+<dt><i>archive</i><b>.index</b></dt> 
+<dd>temporal index to support rapid random access to the other files in the archive.</dd>
+</dl> <h2>PCP ENVIRONMENT</h2>
+<p>Environment variables with the prefix <b>PCP_</b> are used to parameterize the file and directory names used by PCP. On each installation, the file <i>/etc/pcp.conf</i> contains the local values for these variables. The <b>$PCP_CONF</b> variable may be used to specify an alternative configuration file, as described in <b><a href="/docs/linux/man/5-pcp-conf/">pcp.conf</a></b>(5).</p>
+<p>For environment variables affecting PCP tools, see <b>pmGetOptions</b>(3).</p> <h2>DEBUGGING OPTIONS</h2>
+<p>The <b>-D</b> or <b>--debug</b> option enables the output of additional diagnostics on <i>stderr</i> to help triage problems, although the information is sometimes cryptic and primarily intended to provide guidance for developers rather than for end-users. <i>debug</i> is a comma separated list of debugging options; use <b><a href="/docs/linux/man/1-pmdbg/">pmdbg</a></b>(1) with the <b>-l</b> option to obtain a list of the available debugging options and their meaning.</p>
+<p>Debugging options specific to <b>pmlogger</b> are as follows:</p>
+<table style="border-style: solid;"> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;">Option</td> <td>Description</td> </tr> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;">appl0</td> <td>parser diagnostics for <i>configfile</i> if <b>-c</b> specified</td> </tr> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;">appl1</td> <td>memory allocations and <b>reclist</b> operations</td> </tr> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;">appl2</td> <td>time window and end-of-file tests</td> </tr> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;">appl3</td> <td>input and output archive version decisions</td> </tr> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;">appl4</td> <td>instance domain juggling</td> </tr> <tr> <td style="border-right-style: solid;">appl5</td> <td>output volume switching</td> </tr>
+</table> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-pcpintro/">PCPIntro</a></b>(1), <b><a href="/docs/linux/man/1-pmlc/">pmlc</a></b>(1), <b>pmlogdump</b>(1), <b><a href="/docs/linux/man/1-pmlogger/">pmlogger</a></b>(1), <b><a href="/docs/linux/man/1-pmlogreduce/">pmlogreduce</a></b>(1), <b><a href="/docs/linux/man/1-pmlogrewrite/">pmlogrewrite</a></b>(1), <b><a href="/docs/linux/man/5-pcp-conf/">pcp.conf</a></b>(5), <b><a href="/docs/linux/man/5-pcp-env/">pcp.env</a></b>(5) and <b><a href="/docs/linux/man/5-pmns/">PMNS</a></b>(5).</p>

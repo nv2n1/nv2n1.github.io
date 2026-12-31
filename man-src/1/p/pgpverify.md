@@ -8,61 +8,54 @@ url: "/docs/linux/man/1-pgpverify/"
 description: "pgpverify – Cryptographically verify Usenet control messages"
 ---
 
-<p> pgpverify &#8211; Cryptographically verify Usenet control messages </p>
-<h2>SYNOPSIS</h2>
-<p> <code>pgpverify</code> [<code>--findid</code>=<i>string</i>] [<code>--test</code>] &lt; <i>message</i></p>
-<h2>DESCRIPTION</h2>
-<p> The <code>pgpverify</code> program reads (on standard input) a Usenet control message that has been cryptographically signed using the <code>signcontrol</code> program (or some other program that produces a compatible format). <code>pgpverify</code> then uses a PGP implementation to determine who signed the control message. If the control message has a valid signature, <code>pgpverify</code> prints (to stdout) the user ID of the key that signed the message. Otherwise, it exits with a non-zero exit status. </p>
-<p> If <code>pgpverify</code> is installed as part of INN, it uses INN&#8216;s configuration to determine what signature verification program to use, how to log errors, what temporary directory to use, and what keyring to use. Otherwise, all of those parameters can be set by editing the beginning of this script. </p>
-<p> By default, when running as part of INN, <code>pgpverify</code> expects the PGP key ring to be found in <i>pathetc</i>/pgp (as either <i>pubring.pgp</i> or <i>pubring.gpg</i> depending on whether PGP or GnuPG is used to verify signatures). If that directory doesn&#8217;t exist, it will fall back on using the default key ring, which is in a <i>.pgp</i> or <i>.gnupg</i> subdirectory of the running user&#8217;s home directory. </p>
-<p> INN, when using GnuPG, configures <code>pgpverify</code> to use <code>gpgv</code>, which by default expects keys to be in a keyring named <i>trustedkeys.gpg</i>, since it doesn&#8217;t implement trust checking directly. <code>pgpverify</code> uses that file if present but falls back to <i>pubring.gpg</i> if it&#8217;s not found. This bypasses the trust model for checking keys, but is compatible with the way that <code>pgpverify</code> used to behave. Of course, if a keyring is found in <i>pathetc</i>/pgp or configured at the top of the script, that overrides all of this behavior.</p>
-<h2>OPTIONS</h2>
-<dl>
-<dt><code>--findid</code>=<i>string</i></dt>
-<dd> The <code>--findid</code> flag causes <code>pgpverify</code> to explicitly search for <i>string</i> in the output from PGP&#8216;s analysis of the message. This option is useful when several UIDs are defined on a single PGP key, and the caller to <code>pgpverify</code> needs checking whether a given one is defined on this key. In case the signature is valid but does not contain <i>string</i>, <code>pgpverify</code> exits with exit status 4.</dd>
-<dt><code>--test</code></dt>
-<dd> The <code>--test</code> flag causes <code>pgpverify</code> to print out the input that it is passing to PGP (which is a reconstructed version of the input that supposedly created the control message) as well as the output from PGP&#8216;s analysis of the message.</dd></dl>
-<h2>EXIT STATUS</h2>
-<p> <code>pgpverify</code> may exit with the following statuses:</p>
-<dl>
-<dt>0</dt>
-<dd> The control message had a good PGP signature.</dd>
-<dt>1</dt>
-<dd> The control message had no PGP signature.</dd>
-<dt>2</dt>
-<dd> The control message had an unknown PGP signature.</dd>
-<dt>3</dt>
-<dd> The control message had a bad PGP signature.</dd>
-<dt>4</dt>
-<dd> The control message had a good PGP signature but the argument given to the <code>--findid</code> flag had non been found in the output from PGP&#8216;s analysis of the message.</dd>
-<dt>255</dt>
-<dd> A problem occurred not directly related to PGP analysis of signature.</dd></dl>
-<h2>ENVIRONMENT</h2>
-<p> <code>pgpverify</code> does not modify or otherwise alter the environment before invoking the <code>pgp</code> or <code>gpgv</code> program. It is the responsibility of the person who installs <code>pgpverify</code> to ensure that when <code>pgp</code> or <code>gpgv</code> runs, it has the ability to locate and read a PGP key file that contains the PGP public keys for the appropriate Usenet hierarchy administrators. <code>pgpverify</code> can be pointed to an appropriate key ring by editing variables at the beginning of this script.</p>
-<h2>NOTES</h2>
-<p> Historically, Usenet news server administrators have configured their news servers to automatically honor Usenet control messages based on the originator of the control messages and the hierarchies for which the control messages applied. For example, in the past, David Lawrence always issued control messages for the &#8220;Big 8&#8221; hierarchies (comp, humanities, misc, news, rec, sci, soc, talk). Usenet news administrators would configure their news server software to automatically honor newgroup and rmgroup control messages that originated from David Lawrence and applied to any of the Big 8 hierarchies. </p>
-<p> Unfortunately, Usenet news articles (including control messages) are notoriously easy to forge. Soon, malicious users realized they could create or remove (at least temporarily) any Big 8 newsgroup they wanted by simply forging an appropriate control message in David Lawrence&#8217;s name. As Usenet became more widely used, forgeries became more common. </p>
-<p> The <code>pgpverify</code> program was designed to allow Usenet news administrators to configure their servers to cryptographically verify control messages before automatically acting on them. Under the <code>pgpverify</code> system, a Usenet hierarchy maintainer creates a PGP public/private key pair and disseminates the public key. Whenever the hierarchy maintainer issues a control message, he uses the <code>signcontrol</code> program to sign the control message with the PGP private key. Usenet news administrators configure their news servers to run the <code>pgpverify</code> program on the appropriate control messages, and take action based on the PGP key User ID that signed the control message, not the name and address that appear in the control message&#8217;s From: or Sender: headers. </p>
-<p> Thus, appropriate use of the <code>signcontrol</code> and <code>pgpverify</code> programs essentially eliminates the possibility of malicious users forging Usenet control messages that sites will act upon, as such users would have to obtain the PGP private key in order to forge a control message that would pass the cryptographic verification step. If the hierarchy administrators properly protect their PGP private keys, the only way a malicious user could forge a validly-signed control message would be by breaking the public key encryption algorithm, which (at least at this time) is believed to be prohibitively difficult for PGP keys of a sufficient bit length.</p>
-<h2>HISTORY</h2>
-<p> <code>pgpverify</code> was written by David C Lawrence &lt;tale [at] isc.org&gt;. Manual page provided by James Ralston. It is currently maintained by Russ Allbery &lt;eagle [at] eyrie.org&gt;.</p>
-<h2>COPYRIGHT AND LICENSE</h2>
-<p> David Lawrence wrote: &#8220;Our lawyer told me to include the following. The upshot of it is that you can use the software for free as much as you like.&#8221; </p>
-<p> Copyright (c) 1996 UUNET Technologies, Inc. All rights reserved. </p>
-<p> Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:</p>
-<dl>
-<dt>1.</dt>
-<dd> Redistributions of source code must retain the above copyright notice, this list of conditions and the following disclaimer.</dd>
-<dt>2.</dt>
-<dd> Redistributions in binary form must reproduce the above copyright notice, this list of conditions and the following disclaimer in the documentation and/or other materials provided with the distribution.</dd>
-<dt>3.</dt>
-<dd> All advertising materials mentioning features or use of this software must display the following acknowledgement: </dd>
-<pre>
-  This product includes software developed by UUNET Technologies, Inc.
-</pre>
-<dt>4.</dt>
-<dd> The name of UUNET Technologies (&#8220;UUNET&#8221;) may not be used to endorse or promote products derived from this software without specific prior written permission.</dd></dl>
-<p> THIS SOFTWARE IS PROVIDED BY UUNET &#8220;AS IS&#8221; AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL UUNET BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.</p>
-<h2>SEE ALSO</h2>
-<p> <i><a href="/docs/linux/man/1-gpgv/">gpgv</a></i>(1), <i>pgp</i>(1). </p>
-<p> &lt;<a href="ftp://ftp.isc.org/pub/pgpcontrol/">ftp://ftp.isc.org/pub/pgpcontrol/</a>&gt; is where the most recent versions of <code>signcontrol</code> and <code>pgpverify</code> live, along with PGP public keys used for hierarchy administration. </p>
+<p>pgpverify – Cryptographically verify Usenet control messages</p> <h2>SYNOPSIS</h2>
+<pre><code>pgpverify [--findid=string] [--test] &lt; message</code></pre><h2>DESCRIPTION</h2>
+<p>The <b>pgpverify</b> program reads (on standard input) a Usenet control message that has been cryptographically signed using the <b>signcontrol</b> program (or some other program that produces a compatible format). <b>pgpverify</b> then uses a PGP implementation to determine who signed the control message. If the control message has a valid signature, <b>pgpverify</b> prints (to stdout) the user ID of the key that signed the message. Otherwise, it exits with a non-zero exit status.</p>
+<p>If <b>pgpverify</b> is installed as part of INN, it uses INN's configuration to determine what signature verification program to use, how to log errors, what temporary directory to use, and what keyring to use. Otherwise, all of those parameters can be set by editing the beginning of this script.</p>
+<p>By default, when running as part of INN, <b>pgpverify</b> expects the PGP key ring to be found in <i>pathetc</i>/pgp (as either <i>pubring.pgp</i> or <i>pubring.gpg</i> depending on whether PGP or GnuPG is used to verify signatures). If that directory doesn't exist, it will fall back on using the default key ring, which is in a <i>.pgp</i> or <i>.gnupg</i> subdirectory of the running user's home directory.</p>
+<p>INN, when using GnuPG, configures <b>pgpverify</b> to use <b>gpg</b> or <b>gpgv</b>, which by default expects keys to be in a keyring named <i>trustedkeys.gpg</i>, since it doesn't implement trust checking directly. <b>pgpverify</b> uses that file if present but falls back to <i>pubring.gpg</i> if it's not found. This bypasses the trust model for checking keys, but is compatible with the way that <b>pgpverify</b> used to behave. Of course, if a keyring is found in <i>pathetc</i>/pgp or configured at the top of the script, that overrides all of this behavior.</p>
+<p>Note that a few Usenet hierarchies still send control articles signed with old PGP keys using a weak hash algorithm (MD5). Modern versions of GnuPG (2.1.0+) no longer validate such signatures, so you should use GnuPG 1.x or 2.0.x if you need verifying such control articles.</p> <h2>OPTIONS</h2>
+<dl> 
+<dt><b>--findid</b>=<i>string</i></dt> 
+<dd>The <b>--findid</b> flag causes <b>pgpverify</b> to explicitly search for <i>string</i> in the output from PGP's analysis of the message. This option is useful when several UIDs are defined on a single PGP key, and the caller to <b>pgpverify</b> needs checking whether a given one is defined on this key. In case the signature is valid but does not contain <i>string</i>, <b>pgpverify</b> exits with exit status 4.</dd> 
+<dt><b>--test</b></dt> 
+<dd>The <b>--test</b> flag causes <b>pgpverify</b> to print out the input that it is passing to PGP (which is a reconstructed version of the input that supposedly created the control message) as well as the output from PGP's analysis of the message.</dd>
+</dl> <h2>EXIT STATUS</h2>
+<p><b>pgpverify</b> may exit with the following statuses:</p>
+<dl> 
+<dt>0</dt> 
+<dd>The control message had a good PGP signature.</dd> 
+<dt>1</dt> 
+<dd>The control message had no PGP signature.</dd> 
+<dt>2</dt> 
+<dd>The control message had an unknown PGP signature.</dd> 
+<dt>3</dt> 
+<dd>The control message had a bad PGP signature.</dd> 
+<dt>4</dt> 
+<dd>The control message had a good PGP signature but the argument given to the <b>--findid</b> flag had non been found in the output from PGP's analysis of the message.</dd> 
+<dt>255</dt> 
+<dd>A problem occurred not directly related to PGP analysis of signature.</dd>
+</dl> <h2>ENVIRONMENT</h2>
+<p><b>pgpverify</b> does not modify or otherwise alter the environment before invoking the <b>pgp</b>, <b>gpgv</b> or <b>gpg</b> program. It is the responsibility of the person who installs <b>pgpverify</b> to ensure that when <b>pgp</b>, <b>gpgv</b> or <b>gpg</b> runs, it has the ability to locate and read a PGP key file that contains the PGP public keys for the appropriate Usenet hierarchy administrators. <b>pgpverify</b> can be pointed to an appropriate key ring by editing variables at the beginning of this script.</p> <h2>NOTES</h2>
+<p>Historically, Usenet news server administrators have configured their news servers to automatically honor Usenet control messages based on the originator of the control messages and the hierarchies for which the control messages applied. For example, in the past, David Lawrence always issued control messages for the &quot;Big 8&quot; hierarchies (comp, humanities, misc, news, rec, sci, soc, talk). Usenet news administrators would configure their news server software to automatically honor newgroup and rmgroup control messages that originated from David Lawrence and applied to any of the Big 8 hierarchies.</p>
+<p>Unfortunately, Usenet news articles (including control messages) are notoriously easy to forge. Soon, malicious users realized they could create or remove (at least temporarily) any Big 8 newsgroup they wanted by simply forging an appropriate control message in David Lawrence's name. As Usenet became more widely used, forgeries became more common.</p>
+<p>The <b>pgpverify</b> program was designed to allow Usenet news administrators to configure their servers to cryptographically verify control messages before automatically acting on them. Under the <b>pgpverify</b> system, a Usenet hierarchy maintainer creates a PGP public/private key pair and disseminates the public key. Whenever the hierarchy maintainer issues a control message, he uses the <b>signcontrol</b> program to sign the control message with the PGP private key. Usenet news administrators configure their news servers to run the <b>pgpverify</b> program on the appropriate control messages, and take action based on the PGP key User ID that signed the control message, not the name and address that appear in the control message's From: or Sender: headers.</p>
+<p>Thus, appropriate use of the <b>signcontrol</b> and <b>pgpverify</b> programs essentially eliminates the possibility of malicious users forging Usenet control messages that sites will act upon, as such users would have to obtain the PGP private key in order to forge a control message that would pass the cryptographic verification step. If the hierarchy administrators properly protect their PGP private keys, the only way a malicious user could forge a validly-signed control message would be by breaking the public key encryption algorithm, which (at least at this time) is believed to be prohibitively difficult for PGP keys of a sufficient bit length.</p> <h2>HISTORY</h2>
+<p><b>pgpverify</b> was written by David C Lawrence &lt;tale@isc.org&gt;. Manual page provided by James Ralston. It is currently maintained by Russ Allbery &lt;eagle@eyrie.org&gt;.</p> <h2>COPYRIGHT AND LICENSE</h2>
+<p>David Lawrence wrote: &quot;Our lawyer told me to include the following. The upshot of it is that you can use the software for free as much as you like.&quot;</p>
+<p>Copyright (c) 1996 UUNET Technologies, Inc. All rights reserved.</p>
+<p>Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:</p>
+<dl> 
+<dt>1.</dt> 
+<dd>Redistributions of source code must retain the above copyright notice, this list of conditions and the following disclaimer.</dd> 
+<dt>2.</dt> 
+<dd>Redistributions in binary form must reproduce the above copyright notice, this list of conditions and the following disclaimer in the documentation and/or other materials provided with the distribution.</dd> 
+<dt>3.</dt> 
+<dd>All advertising materials mentioning features or use of this software must display the following acknowledgement:  <pre>  This product includes software developed by UUNET Technologies, Inc.
+    </pre> </dd> 
+<dt>4.</dt> 
+<dd>The name of UUNET Technologies (&quot;UUNET&quot;) may not be used to endorse or promote products derived from this software without specific prior written permission.</dd>
+</dl>
+<p>THIS SOFTWARE IS PROVIDED BY UUNET &quot;AS IS&quot; AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL UUNET BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.</p> <h2>SEE ALSO</h2>
+<p><a href="/docs/linux/man/1-gpg/">gpg</a>(1), <a href="/docs/linux/man/1-gpgv/">gpgv</a>(1), pgp(1).</p>
+<p>&lt;https://ftp.isc.org/pub/pgpcontrol/&gt; is where the most recent versions of <b>signcontrol</b> and <b>pgpverify</b> live, along with PGP public keys used for hierarchy administration.</p>

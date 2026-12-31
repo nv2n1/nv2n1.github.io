@@ -8,66 +8,147 @@ url: "/docs/linux/man/1-dcmconv/"
 description: "dcmconv – Convert DICOM file encoding"
 ---
 
-<p> dcmconv &#8211; Convert DICOM file encoding </p>
-<h2>SYNOPSIS</h2>
-<pre>
-dcmconv [options] dcmfile-in dcmfile-out
-</pre>
-<h2>DESCRIPTION</h2>
-<p> The <code>dcmconv</code> utility reads a DICOM file (<i>dcmfile-in</i>), performs an encoding conversion and writes the converted data to an output file (<i>dcmfile-out</i>).</p>
-<h2>PARAMETERS</h2>
-<pre>
-dcmfile-in   DICOM input filename to be converted
-dcmfile-out  DICOM output filename to write to
-</pre>
-<h2>OPTIONS</h2>
-<h3>general options</h3>
-<pre><code>
-- h-- help
-        print this help text and exit-- version
-            print version information and exit-- arguments
-                print expanded command line arguments -
-    q-- quiet
-        quiet mode,
-    print no warnings and errors - v-- verbose
-                                       verbose mode,
-    print processing details - d-- debug
-                                   debug mode,
-    print debug information - l-- log - level[l] evel:string
-                                                      constant(fatal, error, warn, info, debug, trace)
+<p>dcmconv – Convert DICOM file encoding</p>
+ <h2>SYNOPSIS</h2>
+<pre><code>dcmconv [options] dcmfile-in dcmfile-out</code></pre><h2>DESCRIPTION</h2>
+<p>The <b>dcmconv</b> utility reads a DICOM file (<i>dcmfile-in</i>), performs an encoding conversion and writes the converted data to an output file (<i>dcmfile-out</i>).</p> <h2>PARAMETERS</h2>
+<pre>dcmfile-in   DICOM input filename to be converted (&quot;-&quot; for stdin)
+dcmfile-out  DICOM output filename to write to (&quot;-&quot; for stdout)</pre> <h2>OPTIONS</h2> <h3>general options</h3>
+<pre>  -h   --help
+         print this help text and exit
+       --version
+         print version information and exit
+       --arguments
+         print expanded command line arguments
+  -q   --quiet
+         quiet mode, print no warnings and errors
+  -v   --verbose
+         verbose mode, print processing details
+  -d   --debug
+         debug mode, print debug information
+  -l   --log-level  [l]evel: string constant
+         (fatal, error, warn, info, debug, trace)
          use level l for the logger
   -l   --log-config  [f]ilename: string
-         use config file f for the logger
-</code></pre>
-<h3>input options</h3>
-<p>input file format : +f&#8211; read &#8211; file<br/>
-                                    read file format or<br/>
-    data set(default) + fo&#8211; read &#8211; file &#8211; only read file format only<br/>
-        &#8211; f&#8211; read &#8211; dataset read data set without file meta information input transfer syntax : -t = --read &#8211; xfer &#8211; auto use TS recognition(default) &#8211; td&#8211; read &#8211; xfer &#8211; detect ignore TS specified in the file meta header<br/>
-                                                                                                              &#8211; te&#8211; read &#8211; xfer &#8211; little read with explicit VR little endian TS<br/>
-                                                                                                              &#8211; tb&#8211; read &#8211; xfer &#8211; big read with explicit VR big endian TS<br/>
-                                                                                                              &#8211; ti&#8211; read &#8211; xfer &#8211; implicit read with implicit VR little endian TS parsing of file meta information : +ml&#8211; use &#8211; meta &#8211; length use file meta information group length(default) &#8211; ml&#8211; ignore &#8211; meta &#8211; length ignore file meta information group length parsing of odd &#8211; length attributes : +ao&#8211; accept &#8211; odd &#8211; length accept odd length attributes(default) + ae&#8211; assume &#8211; even &#8211; length assume real length is one byte larger handling of non &#8211; standard VR : +vr&#8211; treat &#8211; as &#8211; unknown treat non &#8211; standard VR as unknown(default) &#8211; vr&#8211; assume &#8211; implicit try to read with implicit VR little endian TS handling of undefined length UN elements : +ui&#8211; enable &#8211; cp246 read undefined len UN as implicit VR(default) &#8211; ui&#8211; disable &#8211; cp246 read undefined len UN as explicit VR handling of defined length UN elements : -uc&#8211; retain &#8211; un retain elements as UN(default) + uc&#8211; convert &#8211; un convert to real VR if known handling of private max &#8211; length elements(implicit VR)<br/>
-    : -sq&#8211; maxlength &#8211; dict read as defined in dictionary(default) + sq&#8211; maxlength &#8211; seq read as sequence with undefined length general handling of parser errors : +Ep&#8211; ignore &#8211; parse &#8211; errors try to recover from parse errors<br/>
-                                                                                                                                                                      &#8211;<br/>
-                                                                                                                                                                      Ep&#8211; handle &#8211; parse &#8211; errors handle parse errors<br/>
-                                                                                                          and stop parsing(default)<br/>
-                                                                                                                      other parsing options : +st&#8211; stop<br/>
-                                                                                                                                              &#8211;<br/>
-                                                                                                                                              after &#8211; elem[t] ag : &#8220;gggg,eeee&#8221; or<br/>
-                                                                                                      dictionary name<br/>
-                                                                                                          stop parsing after element specified by t<br/>
-                                                                                                          automatic data correction : +dc&#8211; enable<br/>
-                                                                                                                                      &#8211;<br/>
-                                                                                                                                      correction<br/>
-                                                                                                                                      enable automatic data correction(default) &#8211;<br/>
-                                                                                                                                      dc&#8211; disable &#8211; correction disable automatic data correction bitstream format of deflated input : +bd&#8211; bitstream &#8211; deflated expect deflated bitstream(default) + bz&#8211; bitstream &#8211; zlib expect deflated zlib bitstream</p>
-<h3>output options</h3>
-<pre><code>
-output file format:
-  +F   --write-file
-         write file format (default)
+         use config file f for the logger</pre> <h3>input options</h3>
+<pre>input file format:
+  +f   --read-file
+         read file format or data set (default)
+  +fo  --read-file-only
+         read file format only
+  -f   --read-dataset
+         read data set without file meta information
+input transfer syntax:
+  -t=  --read-xfer-auto
+         use TS recognition (default)
+  -td  --read-xfer-detect
+         ignore TS specified in the file meta header
+  -te  --read-xfer-little
+         read with explicit VR little endian TS
+  -tb  --read-xfer-big
+         read with explicit VR big endian TS
+  -ti  --read-xfer-implicit
+         read with implicit VR little endian TS
+parsing of file meta information:
+  +ml  --use-meta-length
+         use file meta information group length (default)
+  -ml  --ignore-meta-length
+         ignore file meta information group length
+parsing of odd-length attributes:
+  +ao  --accept-odd-length
+         accept odd length attributes (default)
+  +ae  --assume-even-length
+         assume real length is one byte larger
+handling of explicit VR:
+  +ev  --use-explicit-vr
+         use explicit VR from dataset (default)
+  -ev  --ignore-explicit-vr
+         ignore explicit VR (prefer data dictionary)
+handling of non-standard VR:
+  +vr  --treat-as-unknown
+         treat non-standard VR as unknown (default)
+  -vr  --assume-implicit
+         try to read with implicit VR little endian TS
+handling of undefined length UN elements:
+  +ui  --enable-cp246
+         read undefined len UN as implicit VR (default)
+  -ui  --disable-cp246
+         read undefined len UN as explicit VR
+handling of defined length UN elements:
+  -uc  --retain-un
+         retain elements as UN (default)
+  +uc  --convert-un
+         convert to real VR if known
+handling of private max-length elements (implicit VR):
+  -sq  --maxlength-dict
+         read as defined in dictionary (default)
+  +sq  --maxlength-seq
+         read as sequence with undefined length
+handling of wrong delimitation items:
+  -rd  --use-delim-items
+         use delimitation items from dataset (default)
+  +rd  --replace-wrong-delim
+         replace wrong sequence/item delimitation items
+handling of illegal undefined length OB/OW elements:
+  -oi  --illegal-obow-rej
+         reject dataset with illegal element (default)
+  +oi  --illegal-obow-conv
+         convert undefined length OB/OW element to SQ
+handling of VOI LUT Sequence with OW VR and explicit length:
+  -vi  --illegal-voi-rej
+         reject dataset with illegal VOI LUT (default)
+  +vi  --illegal-voi-conv
+         convert illegal VOI LUT to SQ
+handling of explicit length pixel data for encaps. transfer syntaxes:
+  -pe  --abort-expl-pixdata
+         abort on explicit length pixel data (default)
+  +pe  --use-expl-pixdata
+         use explicit length pixel data
+general handling of parser errors:
+  +Ep  --ignore-parse-errors
+         try to recover from parse errors
+  -Ep  --handle-parse-errors
+         handle parse errors and stop parsing (default)
+other parsing options:
+  +st  --stop-after-elem  [t]ag: &quot;gggg,eeee&quot; or dictionary name
+         stop parsing after element specified by t
+automatic data correction:
+  +dc  --enable-correction
+         enable automatic data correction (default)
+  -dc  --disable-correction
+         disable automatic data correction
+bitstream format of deflated input:
+  +bd  --bitstream-deflated
+         expect deflated bitstream (default)
+  +bz  --bitstream-zlib
+         expect deflated zlib bitstream</pre> <h3>processing options</h3>
+<pre>specific character set:
+  # the following options require support from an underlying character
+  # encoding library (see output of --version on which one is available)
+  +U8  --convert-to-utf8
+         convert all element values that are affected
+         by Specific Character Set (0008,0005) to UTF-8
+  +L1  --convert-to-latin1
+         convert affected element values to ISO 8859-1
+  +A7  --convert-to-ascii
+         convert affected element values to 7-bit ASCII
+  +C   --convert-to-charset  [c]harset: string
+         convert affected element values to the character
+         set specified by the DICOM defined term c
+  -Ct  --transliterate
+         try to approximate characters that cannot be
+         represented through similar looking characters
+  -Cd  --discard-illegal
+         discard characters that cannot be represented
+         in destination character set
+other processing options:
+  -ig  --no-invalid-groups
+         remove elements with invalid group number</pre> <h3>output options</h3>
+<pre>output file format:
   +Fm  --write-new-meta-info
-         write file format with new meta information
+         write file format with new meta information (default)
+  +F   --write-file
+         write file format
   -F   --write-dataset
          write data set without file meta information
 output transfer syntax:
@@ -81,6 +162,9 @@ output transfer syntax:
          write with implicit VR little endian TS
   +td  --write-xfer-deflated
          write with deflated explicit VR little endian TS
+  +tg  --write-xfer-ge
+         write private GE implicit VR little endian
+         with big endian pixel data TS (non-standard)
 post-1993 value representations:
   +u   --enable-new-vr
          enable support for new VRs (UN/UT) (default)
@@ -113,22 +197,15 @@ data set trailing padding (not with --write-dataset):
          and items on multiple of i bytes
 deflate compression level (only with --write-xfer-deflated):
   +cl  --compression-level  [l]evel: integer (default: 6)
-         0=uncompressed, 1=fastest, 9=best compression
-other output options:
-  -ig  --no-invalid-groups
-         don't write elements with invalid group number
-</code></pre>
-<h2>LOGGING</h2>
-<p> The level of logging output of the various command line tools and underlying libraries can be specified by the user. By default, only errors and warnings are written to the standard error stream. Using option <i>--verbose</i> also informational messages like processing details are reported. Option <i>--debug</i> can be used to get more details on the internal activity, e.g. for debugging purposes. Other logging levels can be selected using option <i>--log-level</i>. In <i>--quiet</i> mode only fatal errors are reported. In such very severe error events, the application will usually terminate. For more details on the different logging levels, see documentation of module &#8216;oflog&#8217;. </p>
-<p> In case the logging output should be written to file (optionally with logfile rotation), to syslog (Unix) or the event log (Windows) option <i>--log-config</i> can be used. This configuration file also allows for directing only certain messages to a particular output stream and for filtering certain messages based on the module or application where they are generated. An example configuration file is provided in <i>&lt;etcdir&gt;/logger.cfg</i>).</p>
-<h2>COMMAND LINE</h2>
-<p> All command line tools use the following notation for parameters: square brackets enclose optional values (0-1), three trailing dots indicate that multiple values are allowed (1-n), a combination of both means 0 to n values. </p>
-<p> Command line options are distinguished from parameters by a leading &#8216;+&#8217; or &#8216;-&#8216; sign, respectively. Usually, order and position of command line options are arbitrary (i.e. they can appear anywhere). However, if options are mutually exclusive the rightmost appearance is used. This behaviour conforms to the standard evaluation rules of common Unix shells. </p>
-<p> In addition, one or more command files can be specified using an &#8216;@&#8217; sign as a prefix to the filename (e.g. <i>@command.txt</i>). Such a command argument is replaced by the content of the corresponding text file (multiple whitespaces are treated as a single separator unless they appear between two quotation marks) prior to any further evaluation. Please note that a command file cannot contain another command file. This simple but effective approach allows to summarize common combinations of options/parameters and avoids longish and confusing command lines (an example is provided in file <i>&lt;datadir&gt;/dumppat.txt</i>).</p>
-<h2>ENVIRONMENT</h2>
-<p> The <code>dcmconv</code> utility will attempt to load DICOM data dictionaries specified in the <i>DCMDICTPATH</i> environment variable. By default, i.e. if the <i>DCMDICTPATH</i> environment variable is not set, the file <i>&lt;datadir&gt;/dicom.dic</i> will be loaded unless the dictionary is built into the application (default for Windows). </p>
-<p> The default behaviour should be preferred and the <i>DCMDICTPATH</i> environment variable only used when alternative data dictionaries are required. The <i>DCMDICTPATH</i> environment variable has the same format as the Unix shell <i>PATH</i> variable in that a colon (&#8216;:&#8217;) separates entries. On Windows systems, a semicolon (&#8216;;&#8217;) is used as a separator. The data dictionary code will attempt to load each file specified in the <i>DCMDICTPATH</i> environment variable. It is an error if no data dictionary can be loaded.</p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-dcmdump/">dcmdump</a></code>(1)</p>
-<h2>COPYRIGHT</h2>
-<p> Copyright (C) 1994-2010 by OFFIS e.V., Escherweg 2, 26121 Oldenburg, Germany. </p>
+         0=uncompressed, 1=fastest, 9=best compression</pre> <h2>LOGGING</h2>
+<p>The level of logging output of the various command line tools and underlying libraries can be specified by the user. By default, only errors and warnings are written to the standard error stream. Using option <i>--verbose</i> also informational messages like processing details are reported. Option <i>--debug</i> can be used to get more details on the internal activity, e.g. for debugging purposes. Other logging levels can be selected using option <i>--log-level</i>. In <i>--quiet</i> mode only fatal errors are reported. In such very severe error events, the application will usually terminate. For more details on the different logging levels, see documentation of module 'oflog'.</p>
+<p>In case the logging output should be written to file (optionally with logfile rotation), to syslog (Unix) or the event log (Windows) option <i>--log-config</i> can be used. This configuration file also allows for directing only certain messages to a particular output stream and for filtering certain messages based on the module or application where they are generated. An example configuration file is provided in <i>&lt;etcdir&gt;/logger.cfg</i>.</p> <h2>COMMAND LINE</h2>
+<p>All command line tools use the following notation for parameters: square brackets enclose optional values (0-1), three trailing dots indicate that multiple values are allowed (1-n), a combination of both means 0 to n values.</p>
+<p>Command line options are distinguished from parameters by a leading '+' or '-' sign, respectively. Usually, order and position of command line options are arbitrary (i.e. they can appear anywhere). However, if options are mutually exclusive the rightmost appearance is used. This behavior conforms to the standard evaluation rules of common Unix shells.</p>
+<p>In addition, one or more command files can be specified using an '@' sign as a prefix to the filename (e.g. <i>@command.txt</i>). Such a command argument is replaced by the content of the corresponding text file (multiple whitespaces are treated as a single separator unless they appear between two quotation marks) prior to any further evaluation. Please note that a command file cannot contain another command file. This simple but effective approach allows one to summarize common combinations of options/parameters and avoids longish and confusing command lines (an example is provided in file <i>&lt;datadir&gt;/dumppat.txt</i>).</p> <h2>ENVIRONMENT</h2>
+<p>The <b>dcmconv</b> utility will attempt to load DICOM data dictionaries specified in the <i>DCMDICTPATH</i> environment variable. By default, i.e. if the <i>DCMDICTPATH</i> environment variable is not set, the file <i>&lt;datadir&gt;/dicom.dic</i> will be loaded unless the dictionary is built into the application (default for Windows).</p>
+<p>The default behavior should be preferred and the <i>DCMDICTPATH</i> environment variable only used when alternative data dictionaries are required. The <i>DCMDICTPATH</i> environment variable has the same format as the Unix shell <i>PATH</i> variable in that a colon (':') separates entries. On Windows systems, a semicolon (';') is used as a separator. The data dictionary code will attempt to load each file specified in the <i>DCMDICTPATH</i> environment variable. It is an error if no data dictionary can be loaded.</p>
+<p>Depending on the command line options specified, the <b>dcmconv</b> utility will attempt to load character set mapping tables. This happens when DCMTK was compiled with the oficonv library (which is the default) and the mapping tables are not built into the library (default when DCMTK uses shared libraries).</p>
+<p>The mapping table files are expected in DCMTK's <i>&lt;datadir&gt;</i>. The <i>DCMICONVPATH</i> environment variable can be used to specify a different location. If a different location is specified, those mapping tables also replace any built-in tables.</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-dcmdump/">dcmdump</a></b>(1)</p> <h2>COPYRIGHT</h2>
+<p>Copyright (C) 1994-2025 by OFFIS e.V., Escherweg 2, 26121 Oldenburg, Germany.</p>

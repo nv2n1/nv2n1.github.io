@@ -8,110 +8,268 @@ url: "/docs/linux/man/1-dcmsign/"
 description: "dcmsign – Sign and Verify DICOM Files"
 ---
 
-<p> dcmsign &#8211; Sign and Verify DICOM Files </p>
-<h2>SYNOPSIS</h2>
-<pre><code>
-dcmsign[options] dcmfile - in[dcmfile - out]
-</code></pre>
-<h2>DESCRIPTION</h2>
-<p> The <code>dcmsign</code> utility reads a DICOM file (<i>dcmfile-in</i>), performs a digital signature operation and, if any modification has taken place, writes the DICOM object to an output file (<i>dcmfile-out</i>). </p>
-<p> Five digital signature operations are supported: </p>
-<dl>
-<dt>&bull;</dt>
-<dd> verification of all signatures in the DICOM file</dd>
-<dt>&bull;</dt>
-<dd> creation of a new digital signature located in the main dataset,</dd>
-<dt>&bull;</dt>
-<dd> creation of a new digital signature in an item of a sequence embedded within the dataset,</dd>
-<dt>&bull;</dt>
-<dd> removal of a single digital signature from the DICOM file, and</dd>
-<dt>&bull;</dt>
-<dd> removal of all digital signatures from the DICOM file.</dd></dl>
-<h2>PARAMETERS</h2>
-<pre>
-dcmfile-in   DICOM input filename to be processed
-dcmfile-out  DICOM output filename
-</pre>
-<h2>OPTIONS</h2>
-<h3>general options</h3>
-<p>&#8211; h&#8211; help<br/>
-        print this help text and exit&#8211; version<br/>
-            print version information and exit&#8211; arguments<br/>
-                print expanded command line arguments &#8211;<br/>
-    q&#8211; quiet<br/>
-        quiet mode,<br/>
-    print no warnings and errors &#8211; v&#8211; verbose<br/>
-                                       verbose mode,<br/>
-    print processing details &#8211; d&#8211; debug<br/>
-                                   debug mode,<br/>
-    print debug information &#8211; ll&#8211; log &#8211; level[l] evel:string<br/>
-                                                       constant(fatal, error, warn, info, debug, trace)<br/>
-          use level l for the logger<br/>
-  -lc   --log-config  [f]ilename: string<br/>
-          use config file f for the logger</p>
-<h3>input options</h3>
-<p>input file format : +f&#8211; read &#8211; file<br/>
-                                    read file format or<br/>
-    data set(default) + fo&#8211; read &#8211; file &#8211; only read file format only<br/>
-        &#8211; f&#8211; read &#8211; dataset read data set without file meta information input transfer syntax : -t = --read &#8211; xfer &#8211; auto use TS recognition(default) &#8211; td&#8211; read &#8211; xfer &#8211; detect ignore TS specified in the file meta header<br/>
-                                                                                                      &#8211; te&#8211; read &#8211; xfer &#8211; little read with explicit VR little endian TS<br/>
-                                                                                                      &#8211; tb&#8211; read &#8211; xfer &#8211; big read with explicit VR big endian TS<br/>
-                                                                                                      &#8211; ti&#8211; read &#8211; xfer &#8211; implicit read with implicit VR little endian TS</p>
-<h3>signature commands</h3>
-<p>--verify<br/>
-        verify all signatures(default) +<br/>
-    s&#8211; sign[p] rivate key file,<br/>
-    [c] ertificate file : string<br/>
-                          create signature in main object<br/>
-                          +<br/>
-                          si&#8211; sign &#8211; item[k] eyfile,<br/>
-    [c] ertfile, [i] tem location : string create signature in sequence item + r&#8211; remove[s] ignature UID : string remove signature + ra&#8211; remove &#8211; all remove all signatures from data set</p>
-<h3>signature creation options (only with --sign or --sign-item):</h3>
-<p>private<br/>
-key password : +ps&#8211; std &#8211; passwd prompt user to type password on stdin(default) + pw&#8211; use &#8211; passwd[p] assword : string use specified password<br/>
-                                                                                                                  &#8211;<br/>
-                                                                                                                  pw&#8211; null &#8211; passwd use empty string as password key and certificate file format : -pem&#8211; pem &#8211; keys read keys / certificates as PEM file(default) &#8211; der&#8211; der &#8211; keys read keys / certificates as DER file digital signature profile : -pf&#8211; profile &#8211; none don&#8217;t enforce any signature profile (default) + pb&#8211; profile &#8211; base enforce base RSA signature profile<br/>
-                                                                                                                                                                                                    +<br/>
-                                                                                                                                                                                                    pc&#8211; profile &#8211; creator enforce creator RSA signature profile<br/>
-                                                                                                                                                                                                    +<br/>
-                                                                                                                                                                                                    pa&#8211; profile &#8211; auth enforce authorization signature profile MAC algorithm : +mr&#8211; mac &#8211; ripemd160 use RIPEMD 160(default) + ms&#8211; mac &#8211; sha1 use SHA &#8211; 1 + mm&#8211; mac &#8211; md5 use MD 5 tag selection : -t&#8211; tag[t] ag : &#8220;gggg,eeee&#8221; or<br/>
-    dictionary name<br/>
-        sign only specified tag(this option can be specified multiple times) &#8211;<br/>
-        tf&#8211; tag &#8211; file[f] ilename : string read list of tags from text file signature format : -fn&#8211; format &#8211; new use correct DICOM signature format(default) &#8211; fo&#8211; format &#8211; old use old(pre &#8211; 3.5.4) DCMTK signature format,<br/>
-    non &#8211; conformant<br/>
-        if signature includes compressed pixel data</p>
-<h3>output options</h3>
-<p>output transfer syntax : +t = --write &#8211; xfer &#8211; same write with same TS as input(default) + te&#8211; write &#8211; xfer &#8211; little write with explicit VR little endian TS + tb&#8211; write &#8211; xfer &#8211; big write with explicit VR big endian TS + ti&#8211; write &#8211; xfer &#8211; implicit write with implicit VR little endian TS length encoding in sequences and items : +e&#8211; length &#8211; explicit write with explicit lengths(default) &#8211; e&#8211; length &#8211; undefined write with undefined lengths other output options : +d&#8211; dump[f] ilename : string dump byte stream fed into the MAC codec to file(only with&#8211; sign or --sign &#8211; item)</p>
-<h2>NOTES</h2>
-<h3>Files and Parameters</h3>
-<p> The <code>dcmsign</code> utility reads and writes a number of files and file formats which are described in this section. </p>
-<p> Public Key Certificates are expected in X.509v3 format, either with PEM or DER encoding. The dcmsign utility currently supports RSA and DSA public keys, although only RSA keys are defines in the Security Profiles of the DICOM standard. </p>
-<p> Private Keys are expected in PEM or DER encoding. PEM is recommended (and default) because this allows to keep private keys in encrypted form. Command line options control the behaviour of <code>dcmsign</code> when an encrypted PEM key is opened (see above). In general it is not recommended to specify the encryption password in the command line because the command line may be visible to other processes in the system, e.g. &#8216;ps -ef&#8217;. </p>
-<p> The list of data elements to sign can either be read from a file or specified on the command line or both (in this case the keys are combined). </p>
-<p> On the command line, attribute keys are specified as </p>
-<pre>
---tag &quot;gggg,eeee&quot;  where gggg and eeee are the hexadecimal group
+<p>dcmsign – Sign and Verify DICOM Files</p>
+ <h2>SYNOPSIS</h2>
+<pre><code>dcmsign [options] dcmfile-in [dcmfile-out]</code></pre><h2>DESCRIPTION</h2>
+<p>The <b>dcmsign</b> utility reads a DICOM file (<i>dcmfile-in</i>), performs a digital signature operation and, if any modification has taken place, writes the DICOM object to an output file (<i>dcmfile-out</i>).</p>
+<p>Five digital signature operations are supported:</p>
+<ul> <li>verification of all signatures in the DICOM file</li> <li>creation of a new digital signature located in the main dataset,</li> <li>creation of a new digital signature in an item of a sequence embedded within the dataset,</li> <li>removal of a single digital signature from the DICOM file, and</li> <li>removal of all digital signatures from the DICOM file.</li>
+</ul> <h2>PARAMETERS</h2>
+<pre>dcmfile-in   DICOM input filename to be processed (&quot;-&quot; for stdin)
+dcmfile-out  DICOM output filename (&quot;-&quot; for stdout)</pre> <h2>OPTIONS</h2> <h3>general options</h3>
+<pre>  -h    --help
+          print this help text and exit
+        --version
+          print version information and exit
+        --arguments
+          print expanded command line arguments
+  -q    --quiet
+          quiet mode, print no warnings and errors
+  -v    --verbose
+          verbose mode, print processing details
+  -d    --debug
+          debug mode, print debug information
+  -ll   --log-level  [l]evel: string constant
+          (fatal, error, warn, info, debug, trace)
+          use level l for the logger
+  -lc   --log-config  [f]ilename: string
+          use config file f for the logger</pre> <h3>input options</h3>
+<pre>input file format:
+  +f    --read-file
+          read file format or data set (default)
+  +fo   --read-file-only
+          read file format only
+  -f    --read-dataset
+          read data set without file meta information
+input transfer syntax:
+  -t=   --read-xfer-auto
+          use TS recognition (default)
+  -td   --read-xfer-detect
+          ignore TS specified in the file meta header
+  -te   --read-xfer-little
+          read with explicit VR little endian TS
+  -tb   --read-xfer-big
+          read with explicit VR big endian TS
+  -ti   --read-xfer-implicit
+          read with implicit VR little endian TS
+handling of defined length UN elements:
+  -uc   --retain-un
+          retain elements as UN (default)
+  +uc   --convert-un
+          convert to real VR if known</pre> <h3>signature commands</h3>
+<pre>        --verify
+          verify all signatures (default)
+  +s    --sign  [p]rivate key file, [c]ertificate file: string
+          create signature in main object
+  +si   --sign-item  [k]eyfile, [c]ertfile, [i]tem location: string
+          create signature in sequence item
+  +t    --insert-timestamp  ts[q]file, ts[r]file [u]idfile: string
+          insert certified timestamp from ts response r
+          from timestamp query q at signature UID u
+  +r    --remove  [s]ignature UID: string
+          remove signature
+  +ra   --remove-all
+          remove all signatures from data set</pre> <h3>general signature options</h3>
+<pre>key and certificate file format:
+  -pem  --pem-keys
+          read keys/certificates as PEM file (default)
+  -der  --der-keys
+          read keys/certificates as DER file
+signature format:
+  -fn   --format-new
+          use correct DICOM signature format (default)
+  -fo   --format-old
+          use old (pre-3.5.4) DCMTK signature format, non-conformant
+          if signature includes compressed pixel data. This option should
+          only be used to verify signatures in the old format.</pre> <h3>signature verification options (only with &amp;ndash;verify)</h3>
+<pre>signature verification:
+  +rv   --verify-if-present
+          verify signatures if present, pass otherwise
+          (default)
+  +rg   --require-sig
+          fail if no signature at all is present
+  +rc   --require-creator
+          fail if no creator RSA signature is present
+  +ru   --require-auth
+          fail if no auth RSA signature is present
+  +rs   --require-sr
+          fail if no SR RSA signature is present
+timestamp verification:
+  +tv   --verify-ts
+          verify certified timestamp if present (default)
+  -tv   --ignore-ts
+          ignore certified timestamps
+  +tr   --require-ts
+          fail if no certified timestamp is present
+certification authority:
+  +cf   --add-cert-file
+          [f]ilename: string
+          add trusted certificate file to cert store
+  +uf   --add-ucert-file
+          [f]ilename: string
+          add untrusted intermediate certificate file
+  +cd   --add-cert-dir
+          [d]irectory: string
+          add certificates in d to cert store
+  +cr   --add-crl-file
+          [f]ilename: string
+          add certificate revocation list file
+          (implies --enable-crl-vfy)
+  +cl   --enable-crl-vfy
+          enable certificate revocation list verification.fi</pre> <h3>signature creation options (only with &amp;ndash;sign or &amp;ndash;sign-item)</h3>
+<pre>private key password:
+  +ps   --std-passwd
+          prompt user to type password on stdin (default)
+  +pw   --use-passwd  [p]assword: string
+          use specified password
+  -pw   --null-passwd
+          use empty string as password
+digital signature profile:
+  -pf   --profile-none
+          don't enforce any signature profile (default)
+  +pb   --profile-base
+          enforce base RSA signature profile
+  +pc   --profile-creator
+          enforce creator RSA signature profile
+  +pa   --profile-auth
+          enforce authorization signature profile
+  +pr   --profile-sr
+          enforce SR RSA signature profile
+  +pv   --profile-srv
+          enforce SR RSA signature profile (verification)
+MAC algorithm:
+  +mr   --mac-ripemd160
+          use RIPEMD 160 (default)
+  +ms   --mac-sha1
+          use SHA-1
+  +mm   --mac-md5
+          use MD 5
+  +m2   --mac-sha256
+          use SHA-256
+  +m3   --mac-sha384
+          use SHA-384
+  +m5   --mac-sha512
+          use SHA-512
+signature purpose:
+  +lp   --list-purposes
+          show list of signature purpose codes and exit
+  -sp   --no-sig-purpose
+          do not add signature purpose (default)
+  +sp   --sig-purpose
+          [p]urpose code: integer (1..18)
+          add digital signature purpose code p
+tag selection:
+  -t    --tag
+          [t]ag: &quot;gggg,eeee&quot; or dictionary name
+          sign only specified tag
+          (this option can be specified multiple times)
+  -tf   --tag-file  [f]ilename: string
+          read list of tags from text file.fi</pre> <h3>timestamp creation options (only with &amp;ndash;sign or &amp;ndash;sign-item)</h3>
+<pre>timestamp creation:
+  -ts   --timestamp-off
+          do not create timestamp (default)
+  +ts   --timestamp-file  [t]sq-filename, [u]id-filename: string
+          create timestamp query file t and uid file u
+timestamp MAC algorithm (only with --timestamp-file):
+  +tm2  --ts-mac-sha256
+          use SHA-256 (default)
+  +tm3  --ts-mac-sha384
+          use SHA-384
+  +tm5  --ts-mac-sha512
+          use SHA-512
+  +tmr  --ts-mac-ripemd160
+          use RIPEMD 160
+  +tms  --ts-mac-sha1
+          use SHA-1 (not recommended)
+  +tmm  --ts-mac-md5
+          use MD5 (not recommended)
+timestamp query nonce options (only with --timestamp-file):
+  +tn   --ts-use-nonce
+          include random nonce (default)
+  -tn   --ts-no-nonce
+          do not include nonce
+timestamp certificate inclusion options (only with --timestamp-file):
+  +tc   --ts-request-cert
+          request TSA certificate in timestamp (default)
+  -tc   --ts-no-cert
+          do not request TSA certificate in timestamp
+timestamp policy options (only with --timestamp-file):
+  -tp   --ts-no-policy
+          do not specify ts policy (default)
+  +tp   --ts-policy  [p]olicy-OID: string
+          request timestamp policy p</pre> <h3>output options</h3>
+<pre>output transfer syntax:
+  +t=   --write-xfer-same
+          write with same TS as input (default)
+  +te   --write-xfer-little
+          write with explicit VR little endian TS
+  +tb   --write-xfer-big
+          write with explicit VR big endian TS
+  +ti   --write-xfer-implicit
+          write with implicit VR little endian TS
+length encoding in sequences and items:
+  +e    --length-explicit
+          write with explicit lengths (default)
+  -e    --length-undefined
+          write with undefined lengths
+other output options:
+  +d    --dump  [f]ilename: string
+          dump byte stream fed into the MAC codec to file
+          (only with --sign or --sign-item)</pre> <h2>NOTES</h2> <h3>Files and Parameters</h3>
+<p>The <b>dcmsign</b> utility reads and writes a number of files and file formats which are described in this section.</p>
+<p>Public Key Certificates are expected in X.509v3 format, either with PEM or DER encoding. The <b>dcmsign</b> utility currently supports RSA and DSA public keys, although only RSA keys are defines in the Security Profiles of the DICOM standard.</p>
+<p>Private Keys are expected in PEM or DER encoding. PEM is recommended (and default) because this allows one to keep private keys in encrypted form. Command line options control the behavior of <b>dcmsign</b> when an encrypted PEM key is opened (see above). In general it is not recommended to specify the encryption password in the command line because the command line may be visible to other processes in the system, e.g. 'ps -ef'.</p>
+<p>By default, <b>dcmsign</b> will create a signature covering all data elements in the dataset or item. This default can be overridden by explicitly specifying a list of data elements (attribute tags). This list can either be read from a file or specified on the command line or both (in this case the attribute tags are combined).</p>
+<p>On the command line, attribute tags are specified as</p>
+
+<pre>--tag &quot;gggg,eeee&quot;  where gggg and eeee are the hexadecimal group
                    and element numbers
 --tag &quot;Name&quot;       where 'Name' is a symbolic attribute name from
-                   the DICOM dictionary (see below).
-</pre>
-<p> When attribute tags are read from file with the <i>--tag-file</i> option, a plain text file of max. 64 kbyte is expected. Tags within the file are either symbolic names from the data dictionary or have the format (gggg,eeee) (with braces). Tags are separated by one or more whitespace characters. </p>
-<p> The <i>--sign-item</i> operation requires a location string that describes in which sequence item a signature is to be created. The location string has the following format: </p>
-<p>SequenceName[index].SequenceName[index].SequenceName[index](&#8230;)</p>
-<p> where SequenceName is either a symbolic attribute name from the data dictionary or a numeric tag in the format (gggg,eeee) and index is an unsigned decimal integer for the item number, starting with zero for the first item in a sequence. As an example, the following location string </p>
-<pre><code>
-ReferencedSeriesSequence[0].ReferencedImageSequence[1]
-</code></pre>
-<p> would cause a digital signature to be created in the second item of the ReferencedImageSequence (0008,1140) which is located in the first item of the ReferencedSeriesSequence (0008,1115) which is located in the main DICOM dataset.</p>
-<h2>LOGGING</h2>
-<p> The level of logging output of the various command line tools and underlying libraries can be specified by the user. By default, only errors and warnings are written to the standard error stream. Using option <i>--verbose</i> also informational messages like processing details are reported. Option <i>--debug</i> can be used to get more details on the internal activity, e.g. for debugging purposes. Other logging levels can be selected using option <i>--log-level</i>. In <i>--quiet</i> mode only fatal errors are reported. In such very severe error events, the application will usually terminate. For more details on the different logging levels, see documentation of module &#8216;oflog&#8217;. </p>
-<p> In case the logging output should be written to file (optionally with logfile rotation), to syslog (Unix) or the event log (Windows) option <i>--log-config</i> can be used. This configuration file also allows for directing only certain messages to a particular output stream and for filtering certain messages based on the module or application where they are generated. An example configuration file is provided in <i>&lt;etcdir&gt;/logger.cfg</i>).</p>
-<h2>COMMAND LINE</h2>
-<p> All command line tools use the following notation for parameters: square brackets enclose optional values (0-1), three trailing dots indicate that multiple values are allowed (1-n), a combination of both means 0 to n values. </p>
-<p> Command line options are distinguished from parameters by a leading &#8216;+&#8217; or &#8216;-&#8216; sign, respectively. Usually, order and position of command line options are arbitrary (i.e. they can appear anywhere). However, if options are mutually exclusive the rightmost appearance is used. This behaviour conforms to the standard evaluation rules of common Unix shells. </p>
-<p> In addition, one or more command files can be specified using an &#8216;@&#8217; sign as a prefix to the filename (e.g. <i>@command.txt</i>). Such a command argument is replaced by the content of the corresponding text file (multiple whitespaces are treated as a single separator unless they appear between two quotation marks) prior to any further evaluation. Please note that a command file cannot contain another command file. This simple but effective approach allows to summarize common combinations of options/parameters and avoids longish and confusing command lines (an example is provided in file <i>&lt;datadir&gt;/dumppat.txt</i>).</p>
-<h2>ENVIRONMENT</h2>
-<p> The <code>dcmsign</code> utility will attempt to load DICOM data dictionaries specified in the <i>DCMDICTPATH</i> environment variable. By default, i.e. if the <i>DCMDICTPATH</i> environment variable is not set, the file <i>&lt;datadir&gt;/dicom.dic</i> will be loaded unless the dictionary is built into the application (default for Windows). </p>
-<p> The default behaviour should be preferred and the <i>DCMDICTPATH</i> environment variable only used when alternative data dictionaries are required. The <i>DCMDICTPATH</i> environment variable has the same format as the Unix shell <i>PATH</i> variable in that a colon (&#8216;:&#8217;) separates entries. On Windows systems, a semicolon (&#8216;;&#8217;) is used as a separator. The data dictionary code will attempt to load each file specified in the <i>DCMDICTPATH</i> environment variable. It is an error if no data dictionary can be loaded.</p>
-<h2>COPYRIGHT</h2>
-<p> Copyright (C) 2000-2010 by OFFIS e.V., Escherweg 2, 26121 Oldenburg, Germany. </p>
+                   the DICOM dictionary (see below).</pre>
+<p>When attribute tags are read from file with the <i>--tag-file</i> option, a plain text file is expected. Tags within the file are either symbolic names from the data dictionary or have the format (gggg,eeee) (with braces). Tags are separated by one or more whitespace characters.</p>
+<p>The currently selected digital signature profile may specify additional attribute tags required to be included in the signature, which will be silently added.</p>
+<p>The <i>--sign-item</i> operation requires a location string that describes in which sequence item a signature is to be created. The location string has the following format:</p>
+
+<pre>SequenceName[index].SequenceName[index].SequenceName[index](...)</pre>
+<p>where SequenceName is either a symbolic attribute name from the data dictionary or a numeric tag in the format (gggg,eeee) and index is an unsigned decimal integer for the item number, starting with zero for the first item in a sequence. As an example, the following location string</p>
+
+<pre>ReferencedSeriesSequence[0].ReferencedImageSequence[1]</pre>
+<p>would cause a digital signature to be created in the second item of the ReferencedImageSequence (0008,1140) which is located in the first item of the ReferencedSeriesSequence (0008,1115) which is located in the main DICOM dataset.</p> <h3>Certified Timestamps</h3>
+<p>Starting with release 3.6.6, <b>dcmsign</b> offers support for certified timestamps according to RFC 3161. For now, the tool does not implement any of the network protocols defined in RFC 3161 for communicating with a timestamp authority (TSA), but it can write a timestamp query (TSQ) during signature creation, and the new command <i>--insert-timestamp</i> will read a timestamp response (TSR) from file and add it to the DICOM digital signature. Since a DICOM file can contain multiple signatures, a 'UID file' (which contains the Digital Signature UID) is used to identify the signature to which the TSR should be added. The <b>dcmsign</b> tool will also perform various consistency checks before storing the timestamp.</p>
+<p>During signature verification, the presence of a certified timestamp will be detected and the timestamp will also be verified unless option <i>--ignore-ts</i> was used. Signature verification and timestamp verification use a common certificate store to check the certificates of the DICOM signature and the timestamp. This store can be populated with the options <i>--add-cert-file</i> and <i>--add-cert-dir</i>, which both add trusted CA certificates, <i>--add-ucert-file</i>, which adds an untrusted intermediate CA certificate, and <i>--add-crl-file</i>, which adds a certificate revocation list.</p> <h3>Hashed Certificate Directories</h3>
+<p>Instead of adding CA certificates and certificate revocation lists (CRLs) manually using <i>--add-cert-file</i> and <i>--add-crl-file</i>, the user can set-up a directory where <b>dcmsign</b> will look-up and load certificates and CRLs from as needed, using <i>--add-cert-dir</i>.</p>
+<p>Th directory should contain one certificate or CRL per file in PEM format, with a filename of the form hash.N for a certificate, or hash.rN for a CRL. The hash is the value returned by</p>
+<p><i>openssl x509 -hash -noout -in &lt;filename.pem&gt;</i> (for a certificate) <i>openssl crl -hash -noout -in &lt;filename.pem&gt;</i> (for a CRL)</p>
+<p>The .N or .rN suffix is a sequence number that starts at zero, and is incremented consecutively for each certificate or CRL with the same hash value. Gaps in the sequence numbers are not supported, it is assumed that there are no more objects with the same hash beyond the first missing number in the sequence.</p>
+<p>CRLs will only be verified when option <i>--enable-crl-vfy</i> is specified. In this case, <b>dcmsign</b> will expect a CRL to be present for each CA and will fail signature verification if no CRL can be found for the CA that issued the signer certificate.</p> <h2>LOGGING</h2>
+<p>The level of logging output of the various command line tools and underlying libraries can be specified by the user. By default, only errors and warnings are written to the standard error stream. Using option <i>--verbose</i> also informational messages like processing details are reported. Option <i>--debug</i> can be used to get more details on the internal activity, e.g. for debugging purposes. Other logging levels can be selected using option <i>--log-level</i>. In <i>--quiet</i> mode only fatal errors are reported. In such very severe error events, the application will usually terminate. For more details on the different logging levels, see documentation of module 'oflog'.</p>
+<p>In case the logging output should be written to file (optionally with logfile rotation), to syslog (Unix) or the event log (Windows) option <i>--log-config</i> can be used. This configuration file also allows for directing only certain messages to a particular output stream and for filtering certain messages based on the module or application where they are generated. An example configuration file is provided in <i>&lt;etcdir&gt;/logger.cfg</i>.</p> <h2>COMMAND LINE</h2>
+<p>All command line tools use the following notation for parameters: square brackets enclose optional values (0-1), three trailing dots indicate that multiple values are allowed (1-n), a combination of both means 0 to n values.</p>
+<p>Command line options are distinguished from parameters by a leading '+' or '-' sign, respectively. Usually, order and position of command line options are arbitrary (i.e. they can appear anywhere). However, if options are mutually exclusive the rightmost appearance is used. This behavior conforms to the standard evaluation rules of common Unix shells.</p>
+<p>In addition, one or more command files can be specified using an '@' sign as a prefix to the filename (e.g. <i>@command.txt</i>). Such a command argument is replaced by the content of the corresponding text file (multiple whitespaces are treated as a single separator unless they appear between two quotation marks) prior to any further evaluation. Please note that a command file cannot contain another command file. This simple but effective approach allows one to summarize common combinations of options/parameters and avoids longish and confusing command lines (an example is provided in file <i>&lt;datadir&gt;/dumppat.txt</i>).</p> <h2>EXIT CODES</h2>
+<p>The <b>dcmsign</b> utility uses the following exit codes when terminating. This enables the user to check for the reason why the application terminated.</p> <h3>general</h3>
+<pre>EXITCODE_NO_ERROR                         0
+EXITCODE_COMMANDLINE_SYNTAX_ERROR         1
+EXITCODE_NOOPENSSL                        5</pre> <h3>input file errors</h3>
+<pre>EXITCODE_CANNOT_READ_INPUT_FILE          20
+EXITCODE_NO_INPUT_FILES                  21
+EXITCODE_CANNOT_READ_TAG_FILE            30
+EXITCODE_CANNOT_READ_TSQ_FILE            31
+EXITCODE_CANNOT_READ_TSR_FILE            32
+EXITCODE_CANNOT_READ_UID_FILE            33</pre> <h3>output file errors</h3>
+<pre>EXITCODE_CANNOT_WRITE_OUTPUT_FILE        40
+EXITCODE_CANNOT_WRITE_SUPPORT_FILE       46</pre> <h3>processing errors</h3>
+<pre>EXITCODE_CANNOT_ACCESS_SIGNATURE         80
+EXITCODE_CANNOT_ACCESS_TS                81
+EXITCODE_CANNOT_INSERT_TS                82
+EXITCODE_SIGNATURE_REMOVAL_FAILED        83
+EXITCODE_SIGNATURE_UID_NOT_FOUND         84
+EXITCODE_SIGNATURE_CREATION_FAILED       85
+EXITCODE_SYNTAX_ERROR_IN_TAG_FILE        86
+EXITCODE_TS_CONSISTENCY_CHECK_FAILED     87</pre> <h3>application specific errors</h3>
+<pre>EXITCODE_NO_SIGNATURES_PRESENT           100
+EXITCODE_SIGNATURE_VERIFICATION_FAILED   101
+EXITCODE_SIGNATURE_VERIFICATION_POLICY   102</pre> <h2>ENVIRONMENT</h2>
+<p>The <b>dcmsign</b> utility will attempt to load DICOM data dictionaries specified in the <i>DCMDICTPATH</i> environment variable. By default, i.e. if the <i>DCMDICTPATH</i> environment variable is not set, the file <i>&lt;datadir&gt;/dicom.dic</i> will be loaded unless the dictionary is built into the application (default for Windows).</p>
+<p>The default behavior should be preferred and the <i>DCMDICTPATH</i> environment variable only used when alternative data dictionaries are required. The <i>DCMDICTPATH</i> environment variable has the same format as the Unix shell <i>PATH</i> variable in that a colon (':') separates entries. On Windows systems, a semicolon (';') is used as a separator. The data dictionary code will attempt to load each file specified in the <i>DCMDICTPATH</i> environment variable. It is an error if no data dictionary can be loaded.</p> <h2>COPYRIGHT</h2>
+<p>Copyright (C) 2000-2025 by OFFIS e.V., Escherweg 2, 26121 Oldenburg, Germany.</p>

@@ -8,58 +8,75 @@ url: "/docs/linux/man/1-dcmscale/"
 description: "dcmscale – Scale DICOM images"
 ---
 
-<p> dcmscale &#8211; Scale DICOM images </p>
-<h2>SYNOPSIS</h2>
-<pre>
-dcmscale [options] dcmfile-in dcmfile-out
-</pre>
-<h2>DESCRIPTION</h2>
-<p> The <code>dcmscale</code> utility reads a DICOM image, scales it according to the command line settings and writes back the DICOM image. This utility only supports uncompressed and RLE compressed DICOM images.</p>
-<h2>PARAMETERS</h2>
-<pre>
-dcmfile-in   DICOM input filename to be scaled
-dcmfile-out  DICOM output filename to be written
-</pre>
-<h2>OPTIONS</h2>
-<h3>general options</h3>
-<pre><code>
-- h-- help
-        print this help text and exit-- version
-            print version information and exit-- arguments
-                print expanded command line arguments -
-    q-- quiet
-        quiet mode,
-    print no warnings and errors - v-- verbose
-                                       verbose mode,
-    print processing details - d-- debug
-                                   debug mode,
-    print debug information - ll-- log - level[l] evel:string
-                                                       constant(fatal, error, warn, info, debug, trace)
+<p>dcmscale – Scale DICOM images</p>
+ <h2>SYNOPSIS</h2>
+<pre><code>dcmscale [options] dcmfile-in dcmfile-out</code></pre><h2>DESCRIPTION</h2>
+<p>The <b>dcmscale</b> utility reads a DICOM image, scales it according to the command line settings and writes back the DICOM image. This utility only supports uncompressed and RLE compressed DICOM images.</p> <h2>PARAMETERS</h2>
+<pre>dcmfile-in   DICOM input filename to be scaled (&quot;-&quot; for stdin)
+dcmfile-out  DICOM output filename to be written (&quot;-&quot; for stdout)</pre> <h2>OPTIONS</h2> <h3>general options</h3>
+<pre>  -h    --help
+          print this help text and exit
+        --version
+          print version information and exit
+        --arguments
+          print expanded command line arguments
+  -q    --quiet
+          quiet mode, print no warnings and errors
+  -v    --verbose
+          verbose mode, print processing details
+  -d    --debug
+          debug mode, print debug information
+  -ll   --log-level  [l]evel: string constant
+          (fatal, error, warn, info, debug, trace)
           use level l for the logger
   -lc   --log-config  [f]ilename: string
-          use config file f for the logger
-</code></pre>
-<h3>input options</h3>
-<p>input file format : +f&#8211; read &#8211; file<br/>
-                                    read file format or<br/>
-    data set(default) + fo&#8211; read &#8211; file &#8211; only read file format only<br/>
-        &#8211; f&#8211; read &#8211; dataset read data set without file meta information input transfer syntax : -t = --read &#8211; xfer &#8211; auto use TS recognition(default) &#8211; td&#8211; read &#8211; xfer &#8211; detect ignore TS specified in the file meta header<br/>
-                                                                                                      &#8211; te&#8211; read &#8211; xfer &#8211; little read with explicit VR little endian TS<br/>
-                                                                                                      &#8211; tb&#8211; read &#8211; xfer &#8211; big read with explicit VR big endian TS<br/>
-                                                                                                      &#8211; ti&#8211; read &#8211; xfer &#8211; implicit read with implicit VR little endian TS</p>
-<h3>processing options</h3>
-<p>scaling : +a&#8211; recognize &#8211; aspect recognize pixel aspect ratio(default) &#8211; a&#8211; ignore &#8211; aspect ignore pixel aspect ratio when scaling<br/>
-          +<br/>
-          i&#8211; interpolate[n] umber of algorithm : integer<br/>
-                                                  use interpolation when scaling(1..4, default : 1) &#8211;<br/>
-                                                  i&#8211; no &#8211; interpolation no interpolation when scaling<br/>
-                                                  &#8211;<br/>
-                                                  S&#8211; no &#8211; scaling no scaling,<br/>
-    ignore pixel aspect ratio(default) + Sxf&#8211; scale &#8211; x &#8211; factor[f] actor : float scale x axis by factor, auto &#8211; compute y axis + Syf&#8211; scale &#8211; y &#8211; factor[f] actor : float scale y axis by factor, auto &#8211; compute x axis + Sxv&#8211; scale &#8211; x &#8211; size[n] umber : integer scale x axis to n pixels, auto &#8211; compute y axis + Syv&#8211; scale &#8211; y &#8211; size[n] umber : integer scale y axis to n pixels, auto &#8211; compute x axis other transformations : +C&#8211; clip &#8211; region[l] eft[t] op[w] idth[h] eight : integer clip rectangular image region(l, t, w, h)<br/>
-SOP Instance UID : +ua&#8211; uid &#8211; always always assign new SOP Instance UID(default) + un&#8211; uid &#8211; never never assign new SOP Instance UID</p>
-<h3>output options</h3>
-<pre><code>
-output file format:
+          use config file f for the logger</pre> <h3>input options</h3>
+<pre>input file format:
+  +f    --read-file
+          read file format or data set (default)
+  +fo   --read-file-only
+          read file format only
+  -f    --read-dataset
+          read data set without file meta information
+input transfer syntax:
+  -t=   --read-xfer-auto
+          use TS recognition (default)
+  -td   --read-xfer-detect
+          ignore TS specified in the file meta header
+  -te   --read-xfer-little
+          read with explicit VR little endian TS
+  -tb   --read-xfer-big
+          read with explicit VR big endian TS
+  -ti   --read-xfer-implicit
+          read with implicit VR little endian TS</pre> <h3>image processing and encoding options</h3>
+<pre>scaling:
+  +a    --recognize-aspect
+          recognize pixel aspect ratio when scaling (default)
+  -a    --ignore-aspect
+          ignore pixel aspect ratio when scaling
+  +i    --interpolate  [n]umber of algorithm: integer
+          use interpolation when scaling (1..4, default: 1)
+  -i    --no-interpolation
+          no interpolation when scaling
+  -S    --no-scaling
+          no scaling, ignore pixel aspect ratio (default)
+  +Sxf  --scale-x-factor  [f]actor: float
+          scale x axis by factor, auto-compute y axis
+  +Syf  --scale-y-factor  [f]actor: float
+          scale y axis by factor, auto-compute x axis
+  +Sxv  --scale-x-size  [n]umber: integer
+          scale x axis to n pixels, auto-compute y axis
+  +Syv  --scale-y-size  [n]umber: integer
+          scale y axis to n pixels, auto-compute x axis
+other transformations:
+  +C    --clip-region  [l]eft [t]op [w]idth [h]eight: integer
+          clip rectangular image region (l, t, w, h)
+SOP Instance UID:
+  +ua   --uid-always
+          always assign new SOP Instance UID (default)
+  +un   --uid-never
+          never assign new SOP Instance UID</pre> <h3>output options</h3>
+<pre>output file format:
   +F    --write-file
           write file format (default)
   -F    --write-dataset
@@ -98,28 +115,15 @@ data set trailing padding (not with --write-dataset):
           no padding (implicit if --write-dataset)
   +p    --padding-create  [f]ile-pad [i]tem-pad: integer
           align file on multiple of f bytes and items on
-          multiple of i bytes
-</code></pre>
-<h2>NOTES</h2>
-<p> The following preferred interpolation algorithms can be selected using the <i>--interpolate</i> option: </p>
-<dl>
-<dt>&bull;</dt>
-<dd> 1 = free scaling algorithm with interpolation from pbmplus toolkit</dd>
-<dt>&bull;</dt>
-<dd> 2 = free scaling algorithm with interpolation from c&#8217;t magazine</dd>
-<dt>&bull;</dt>
-<dd> 3 = magnification algorithm with bilinear interpolation from Eduard Stanescu</dd>
-<dt>&bull;</dt>
-<dd> 4 = magnification algorithm with bicubic interpolation from Eduard Stanescu</dd></dl>
-<h2>LOGGING</h2>
-<p> The level of logging output of the various command line tools and underlying libraries can be specified by the user. By default, only errors and warnings are written to the standard error stream. Using option <i>--verbose</i> also informational messages like processing details are reported. Option <i>--debug</i> can be used to get more details on the internal activity, e.g. for debugging purposes. Other logging levels can be selected using option <i>--log-level</i>. In <i>--quiet</i> mode only fatal errors are reported. In such very severe error events, the application will usually terminate. For more details on the different logging levels, see documentation of module &#8216;oflog&#8217;. </p>
-<p> In case the logging output should be written to file (optionally with logfile rotation), to syslog (Unix) or the event log (Windows) option <i>--log-config</i> can be used. This configuration file also allows for directing only certain messages to a particular output stream and for filtering certain messages based on the module or application where they are generated. An example configuration file is provided in <i>&lt;etcdir&gt;/logger.cfg</i>).</p>
-<h2>COMMAND LINE</h2>
-<p> All command line tools use the following notation for parameters: square brackets enclose optional values (0-1), three trailing dots indicate that multiple values are allowed (1-n), a combination of both means 0 to n values. </p>
-<p> Command line options are distinguished from parameters by a leading &#8216;+&#8217; or &#8216;-&#8216; sign, respectively. Usually, order and position of command line options are arbitrary (i.e. they can appear anywhere). However, if options are mutually exclusive the rightmost appearance is used. This behaviour conforms to the standard evaluation rules of common Unix shells. </p>
-<p> In addition, one or more command files can be specified using an &#8216;@&#8217; sign as a prefix to the filename (e.g. <i>@command.txt</i>). Such a command argument is replaced by the content of the corresponding text file (multiple whitespaces are treated as a single separator unless they appear between two quotation marks) prior to any further evaluation. Please note that a command file cannot contain another command file. This simple but effective approach allows to summarize common combinations of options/parameters and avoids longish and confusing command lines (an example is provided in file <i>&lt;datadir&gt;/dumppat.txt</i>).</p>
-<h2>ENVIRONMENT</h2>
-<p> The <code>dcmscale</code> utility will attempt to load DICOM data dictionaries specified in the <i>DCMDICTPATH</i> environment variable. By default, i.e. if the <i>DCMDICTPATH</i> environment variable is not set, the file <i>&lt;datadir&gt;/dicom.dic</i> will be loaded unless the dictionary is built into the application (default for Windows). </p>
-<p> The default behaviour should be preferred and the <i>DCMDICTPATH</i> environment variable only used when alternative data dictionaries are required. The <i>DCMDICTPATH</i> environment variable has the same format as the Unix shell <i>PATH</i> variable in that a colon (&#8216;:&#8217;) separates entries. On Windows systems, a semicolon (&#8216;;&#8217;) is used as a separator. The data dictionary code will attempt to load each file specified in the <i>DCMDICTPATH</i> environment variable. It is an error if no data dictionary can be loaded.</p>
-<h2>COPYRIGHT</h2>
-<p> Copyright (C) 2002-2010 by OFFIS e.V., Escherweg 2, 26121 Oldenburg, Germany. </p>
+          multiple of i bytes</pre> <h2>NOTES</h2>
+<p>The following preferred interpolation algorithms can be selected using the <i>--interpolate</i> option:</p>
+<ul> <li>1 = free scaling algorithm with interpolation from pbmplus toolkit</li> <li>2 = free scaling algorithm with interpolation from c't magazine</li> <li>3 = magnification algorithm with bilinear interpolation from Eduard Stanescu</li> <li>4 = magnification algorithm with bicubic interpolation from Eduard Stanescu</li>
+</ul> <h2>LOGGING</h2>
+<p>The level of logging output of the various command line tools and underlying libraries can be specified by the user. By default, only errors and warnings are written to the standard error stream. Using option <i>--verbose</i> also informational messages like processing details are reported. Option <i>--debug</i> can be used to get more details on the internal activity, e.g. for debugging purposes. Other logging levels can be selected using option <i>--log-level</i>. In <i>--quiet</i> mode only fatal errors are reported. In such very severe error events, the application will usually terminate. For more details on the different logging levels, see documentation of module 'oflog'.</p>
+<p>In case the logging output should be written to file (optionally with logfile rotation), to syslog (Unix) or the event log (Windows) option <i>--log-config</i> can be used. This configuration file also allows for directing only certain messages to a particular output stream and for filtering certain messages based on the module or application where they are generated. An example configuration file is provided in <i>&lt;etcdir&gt;/logger.cfg</i>.</p> <h2>COMMAND LINE</h2>
+<p>All command line tools use the following notation for parameters: square brackets enclose optional values (0-1), three trailing dots indicate that multiple values are allowed (1-n), a combination of both means 0 to n values.</p>
+<p>Command line options are distinguished from parameters by a leading '+' or '-' sign, respectively. Usually, order and position of command line options are arbitrary (i.e. they can appear anywhere). However, if options are mutually exclusive the rightmost appearance is used. This behavior conforms to the standard evaluation rules of common Unix shells.</p>
+<p>In addition, one or more command files can be specified using an '@' sign as a prefix to the filename (e.g. <i>@command.txt</i>). Such a command argument is replaced by the content of the corresponding text file (multiple whitespaces are treated as a single separator unless they appear between two quotation marks) prior to any further evaluation. Please note that a command file cannot contain another command file. This simple but effective approach allows one to summarize common combinations of options/parameters and avoids longish and confusing command lines (an example is provided in file <i>&lt;datadir&gt;/dumppat.txt</i>).</p> <h2>ENVIRONMENT</h2>
+<p>The <b>dcmscale</b> utility will attempt to load DICOM data dictionaries specified in the <i>DCMDICTPATH</i> environment variable. By default, i.e. if the <i>DCMDICTPATH</i> environment variable is not set, the file <i>&lt;datadir&gt;/dicom.dic</i> will be loaded unless the dictionary is built into the application (default for Windows).</p>
+<p>The default behavior should be preferred and the <i>DCMDICTPATH</i> environment variable only used when alternative data dictionaries are required. The <i>DCMDICTPATH</i> environment variable has the same format as the Unix shell <i>PATH</i> variable in that a colon (':') separates entries. On Windows systems, a semicolon (';') is used as a separator. The data dictionary code will attempt to load each file specified in the <i>DCMDICTPATH</i> environment variable. It is an error if no data dictionary can be loaded.</p> <h2>COPYRIGHT</h2>
+<p>Copyright (C) 2002-2025 by OFFIS e.V., Escherweg 2, 26121 Oldenburg, Germany.</p>

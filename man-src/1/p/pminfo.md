@@ -8,48 +8,84 @@ url: "/docs/linux/man/1-pminfo/"
 description: "pminfo – display information about performance metrics"
 ---
 
-<p> <code>pminfo</code> &#8211; display information about performance metrics</p>
-<h2>SYNOPSIS</h2>
-<p> <code>pminfo</code> [<code>-dfFLmMtTvxz</code>] [<code>-a</code> <i>archive</i>] [<code>-b</code> <i>batchsize</i>] [<code>-c</code> <i>dmfile</i>] [<code>-h</code> <i>hostname</i>] [<code>-K</code> <i>spec</i>] [<code>--</code>[<code>n</code>|<code>N</code>] <i>pmnsfile</i>] [<code>-O</code> <i>time</i>] [<code>-Z</code> <i>timezone</i>] [<i>metricname</i> &#8230;]</p>
-<h2>DESCRIPTION</h2>
-<p> <code>pminfo</code> displays various types of information about performance metrics available through the facilities of the Performance Co-Pilot (PCP). </p>
-<p> Normally <code>pminfo</code> operates on the distributed Performance Metrics Name Space (PMNS), however if the <code>-n</code> option is specified an alternative local PMNS is loaded from the file <i>pmnsfile.</i> The <code>-N</code> option supports the same function as <code>-n</code>, except for the handling of duplicate names for the same Performance Metric Identifier (PMID) in <i>pmnsfile</i> &#8211; duplicate names are allowed with <code>-n</code> they are not allowed with <code>-N</code>. </p>
-<p> The metrics of interest are named in the <i>metricname</i> arguments. If <i>metricname</i> is a non-leaf node in the PMNS, then <code>pminfo</code> will recursively descend the PMNS and report on all leaf nodes. If no <i>metricname</i> argument is given, the root of the PMNS is used. </p>
-<p> Unless directed to another host by the <code>-h</code> option, by default <code>pminfo</code> will contact the Performance Metrics Collector Daemon (PMCD) on the local host. The connection to a PMCD is only required if <code>pminfo</code> requires distributed PMNS information, and/or meta-data describing metrics, and/or metric values, and/or help text. </p>
-<p> The <code>-a</code> option causes <code>pminfo</code> to use the specified set of archives rather than connecting to a PMCD. The argument to <code>-a</code> is a comma-separated list of names, each of which may be the base name of an archive or the name of a directory containing one or more archives. The <code>-a , -h</code> and <code>-L</code> options are mutually exclusive. </p>
-<p> The <code>-L</code> option causes <code>pminfo</code> to use a local context to collect metrics from PMDAs on the local host without PMCD. Only some metrics are available in this mode. The <code>-a</code>,<code>-h</code> and <code>-L</code> options are mutually exclusive. </p>
-<p> The <code>-b</code> option may be used to define the maximum size of the group of metrics to be fetched in a single request for the <code>-f</code> and <code>-v</code> options. The default value for <i>batchsize</i> is 20. </p>
-<p> Other options control the specific information to be reported.</p>
-<dl>
-<dt><code>-c</code></dt>
-<dd> The <i>dmfile</i> argument specifies a file that contains derived metric definitions in the format described for <code><a href="/docs/linux/man/3-pmloadderivedconfig/">pmLoadDerivedConfig</a></code>(3). The <code>-c</code> option provides a way to load derived metric definitions that is an alternative to the more generic use of the <code>PCP_DERIVED_CONFIG</code> environment variable as described in <code><a href="/docs/linux/man/1-pcpintro/">PCPIntro</a></code>(1). Using the <code>-c</code> option and the <code>PCP_DERIVED_CONFIG</code> environment variable to specify the <code>same</code> configuration is a bad idea, so choose one or the other method.</dd>
-<dt><code>-d</code></dt>
-<dd> Metric descriptions detailing the PMID, data type, data semantics, units, scale and associated instance domain.</dd>
-<dt><code>-f</code></dt>
-<dd> Fetch and print values for all instances. When fetching from a set if archives, only those instances present in the first archive record for a metric will be displayed; see also the <code>-O</code> option, else use <code><a href="/docs/linux/man/1-pmdumplog/">pmdumplog</a></code>(1) which may be a better tool for examining archives.</dd>
-<dt><code>-F</code></dt>
-<dd> Same as <code>-f</code> but try harder to fetch instances for metrics which have non-enumerable instance domains (e.g. metrics in the &#8220;proc&#8221; subtree of the default PMNS).</dd>
-<dt><code>-K</code></dt>
-<dd> When using the <code>-L</code> option to fetch metrics from a local context, the <code>-K</code> option may be used to control the DSO PMDAs that should be made accessible. The <i>spec</i> argument conforms to the syntax described in <code>__pmSpecLocalPMDA</code>(3). More than one <code>-K</code> option may be used.</dd>
-<dt><code>-m</code></dt>
-<dd> Print the PMID in terse mode.</dd>
-<dt><code>-M</code></dt>
-<dd> Print the PMID in verbose mode.</dd>
-<dt><code>-O</code></dt>
-<dd> When used in conjunction with an archive source of metrics and the options <code>-f</code> or <code>-F</code>, the <i>time</i> argument defines a time origin at which the metrics should be fetched from the set of archives. Refer to <code><a href="/docs/linux/man/1-pcpintro/">PCPIntro</a></code>(1) for a complete description of this option, and the syntax for the <i>time</i> argument.</dd>
-<dt><code>-t</code></dt>
-<dd> Print the &#8220;one line&#8221; help summary, if available.</dd>
-<dt><code>-T</code></dt>
-<dd> Print the help text, if available.</dd>
-<dt><code>-v</code></dt>
-<dd> Verify mode in which descriptions and values are retrieved, but only error conditions are reported. This option silently disables any output from the options <code>-f</code>, <code>-M</code>, <code>-m</code>, <code>-t</code> and <code>-T</code>.</dd>
-<dt><code>-x</code></dt>
-<dd> Like the <code>-f</code> option, but with the additional functionality that if a value is processed that is of type PM_TYPE_EVENT, then the event records will be unpacked and the details of each event record reported.</dd></dl>
-<h2>FILES</h2>
-<dl>
-<dt><code>$PCP_VAR_DIR/pmns/</code><i>*</i></dt>
-<dd> default local PMNS specification files</dd></dl>
-<h2>PCP ENVIRONMENT</h2>
-<p> Environment variables with the prefix <code>PCP_</code> are used to parameterize the file and directory names used by PCP. On each installation, the file <i>/etc/pcp.conf</i> contains the local values for these variables. The <code>$PCP_CONF</code> variable may be used to specify an alternative configuration file, as described in <code><a href="/docs/linux/man/5-pcp-conf/">pcp.conf</a></code>(5).</p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-pcpintro/">PCPIntro</a></code>(1), <code><a href="/docs/linux/man/1-pmcd/">pmcd</a></code>(1), <code><a href="/docs/linux/man/1-pmchart/">pmchart</a></code>(1), <code><a href="/docs/linux/man/1-pmdumplog/">pmdumplog</a></code>(1), <code><a href="/docs/linux/man/1-pmdumptext/">pmdumptext</a></code>(1), <code><a href="/docs/linux/man/1-pmprobe/">pmprobe</a></code>(1), <code><a href="/docs/linux/man/1-pmrep/">pmrep</a></code>(1), <code>pmval</code>(1), <code><a href="/docs/linux/man/3-pmapi/">PMAPI</a></code>(3), <code><a href="/docs/linux/man/3-pmloadderivedconfig/">pmLoadDerivedConfig</a></code>(3), <code>__pmSpecLocalPMDA</code>(3), <code><a href="/docs/linux/man/5-pcp-conf/">pcp.conf</a></code>(5), <code><a href="/docs/linux/man/5-pcp-env/">pcp.env</a></code>(5) and <code><a href="/docs/linux/man/5-pmns/">pmns</a></code>(5). </p>
+<p><b>pminfo</b> - display information about performance metrics</p> <h2>SYNOPSIS</h2>
+<pre><code>pminfo [-defFIlLmMstTvVxz1?] [-a archive] [-b batchsize] [-c dmfile] [--container name] [-D debug] [-h hostname] [-K spec] [-[n|N] pmnsfile] [-O time] [-r dmname=expr] [-Z timezone] [metricname | pmid | indom]...</code></pre><h2>DESCRIPTION</h2>
+<p><b>pminfo</b> displays various types of information about performance metrics available through the facilities of the Performance Co-Pilot (PCP).</p>
+<p>The metrics of interest are named in the <i>metricname</i> arguments. If <i>metricname</i> is a non-leaf node in the PMNS, then <b>pminfo</b> will recursively descend the PMNS and report on all leaf nodes. If no <i>metricname</i> argument is given, the root of the PMNS is used.</p>
+<p>If the <i>metricname</i> argument is in numeric dotted notation, it is interpreted as either a 3-dotted <i>pmid</i> (metric identifier - domain, cluster, item numbers) or a 2-dotted <i>indom</i> (instance domain identifier - domain, serial number). In the <i>pmid</i> case, a reverse PMID-to-name lookup is performed, and in the <i>indom</i> case, the instance domain is reported directly. This latter mode can be used to report the instance domain ``one line'' and long form help text summaries.</p>
+<p>Unless directed to another host by the <b>-h</b> option, by default <b>pminfo</b> will contact the Performance Metrics Collector Daemon (PMCD) on the local host. The connection to a PMCD is only required if <b>pminfo</b> requires distributed PMNS information, and/or meta-data describing metrics, and/or metric values, and/or help text.</p>
+<p>The <b>-a</b> option causes <b>pminfo</b> to use the specified set of archives rather than connecting to a PMCD.</p>
+<p>The <b>-L</b> option causes <b>pminfo</b> to use a local context to collect metrics from PMDAs on the local host without PMCD. Only some metrics are available in this mode.</p>
+<p>The <b>-a, </b><b>-h</b> and <b>-L</b> options are mutually exclusive.</p> <h2>OPTIONS</h2>
+<p>The available command line options are:</p>
+<dl> 
+<dt><b>-a</b> <i>archive</i>, <b>--archive</b>=<i>archive</i></dt> 
+<dd>Performance metric values are retrieved from the set of Performance Co-Pilot (PCP) archive files identified by the <i>archive</i> argument, which is a comma-separated list of names, each of which may be the base name of an archive or the name of a directory containing one or more archives.</dd> 
+<dt><b>-b</b>, <b>--batch</b></dt> 
+<dd>This option may be used to define the maximum number of metrics to be fetched in a single request for the <b>-f</b> and <b>-v</b> options. The default value for <i>batchsize</i> is 128.</dd> 
+<dt><b>-c</b> <i>dmfile</i>, <b>--derived</b>=<i>dmfile</i></dt> 
+<dd>The <i>dmfile</i> argument specifies a file that contains derived metric definitions in the format described for <b><a href="/docs/linux/man/3-pmloadderivedconfig/">pmLoadDerivedConfig</a></b>(3). The <b>-c</b> option provides a way to load global derived metric definitions that is an alternative to the more generic use of the <b>PCP_DERIVED_CONFIG</b> environment variable as described in <b><a href="/docs/linux/man/1-pcpintro/">PCPIntro</a></b>(1). Using the <b>-c</b> option and the <b>PCP_DERIVED_CONFIG</b> environment variable to specify the <b>same</b> configuration is a bad idea, so choose one or the other method. See also the <b>-r</b> option below.</dd> 
+<dt><b>--container</b>=<i>container</i></dt> 
+<dd>Specify an individual <i>container</i> to be queried.</dd> 
+<dt><b>-d</b>, <b>--desc</b></dt> 
+<dd>Metric descriptions detailing the PMID, data type, data semantics, units, scale and associated instance domain.</dd> 
+<dt><b>-1</b>, <b>--desc-oneline</b></dt> 
+<dd>Same as <b>-d</b> except the metric descriptions are formatted one line per metric with tab (\t) separated fields (without field name text). This format is suitable for scripts consuming the output from <b>pminfo</b>.</dd> 
+<dt><b>-e</b>, <b>--metadata-errors</b></dt> 
+<dd>Same as <b>-v</b> but do not report metrics that return no values, so any metrics reported are ones that have either persistent errors or inconsistent metadata.</dd> 
+<dt><b>-f</b>, <b>--fetch</b></dt> 
+<dd>Fetch and print values for all instances. When fetching from a set of archives, only those instances present in the first archive record for a metric will be displayed; see also the <b>-O</b> option, else use <b>pmlogdump</b>(1) which may be a better tool for examining archives.</dd> 
+<dt><b>-F</b>, <b>--fetchall</b></dt> 
+<dd>Same as <b>-f</b> but try harder to fetch instances for metrics which have non-enumerable instance domains (e.g. metrics in the ``proc'' subtree of the default PMNS on some platforms).</dd> 
+<dt><b>-h</b> <i>host</i>, <b>--host</b>=<i>host</i></dt> 
+<dd>Fetch performance metrics from <b><a href="/docs/linux/man/1-pmcd/">pmcd</a></b>(1) on <i>host</i>, rather than from the default localhost.</dd> 
+<dt><b>-I</b>, <b>--fullindom</b></dt> 
+<dd>Print the InDom in verbose mode.</dd> 
+<dt><b>-K</b> <i>spec</i>, <b>--spec-local</b>=<i>spec</i></dt> 
+<dd>When using the <b>-L</b> option to fetch metrics from a local context, this option controls the DSO PMDAs that should be made accessible. The <i>spec</i> argument conforms to the syntax described in <b>pmSpecLocalPMDA</b>(3). More than one <b>-K</b> option may be used.</dd> 
+<dt><b>-l</b>, <b>--labels</b></dt> 
+<dd>Print label sets associated with metrics and instances. Labels are optional metric metadata described in detail in <b>pmLookupLabels</b>(3).</dd> 
+<dt><b>-L</b>, <b>--local-PMDA</b></dt> 
+<dd>Use a local context to collect metrics from DSO PMDAs on the local host without PMCD. See also <b>-K</b>.</dd> 
+<dt><b>-m</b>, <b>--pmid</b></dt> 
+<dd>Print the PMID in terse mode.</dd> 
+<dt><b>-M</b>, <b>--fullpmid</b></dt> 
+<dd>Print the PMID in verbose mode.</dd> 
+<dt><b>-n</b> <i>pmnsfile</i>, <b>--namespace</b>=<i>pmnsfile</i></dt> 
+<dd>Normally <b>pminfo</b> operates on the distributed Performance Metrics Name Space (PMNS), however if the <b>-n</b> option is specified an alternative local PMNS is loaded from the file <i>pmnsfile</i>.</dd> 
+<dt><b>-N</b> <i>pmnsfile</i>, <b>--uniqnames</b>=<i>pmnsfile</i></dt> 
+<dd>The <b>-N</b> option supports the same function as <b>-n</b>, except for the handling of duplicate names for the same Performance Metric Identifier (PMID) in <i>pmnsfile</i> - duplicate names are allowed with <b>-n</b> but they are not allowed with <b>-N</b>.</dd> 
+<dt><b>-O</b> <i>time</i>, <b>--origin</b>=<i>time</i></dt> 
+<dd>When used in conjunction with an archive source of metrics and the options <b>-f/</b>, the <i>time</i> argument defines a time origin at which the metrics should be fetched from the set of archives. Refer to <b><a href="/docs/linux/man/1-pcpintro/">PCPIntro</a></b>(1) for a complete description of this option, and the syntax for the <i>time</i> argument.</dd> 
+<dt><b>-r</b> <i>dmname</i>=<i>expr</i>, <b>--register</b>=<i>dmname</i>=<i>expr</i></dt> 
+<dd>Register a per-context derived metric using <b>pmAddDerivedMetric</b>(3). <i>dmname</i> is the name of the new derived metric, and <i>expr</i> is the expression for the derived metric, following the syntax described in <b><a href="/docs/linux/man/3-pmregisterderived/">pmRegisterDerived</a></b>(3). Multiple <b>-r</b> options are allowed. See also the <b>-c</b> option above.</dd> 
+<dt><b>-s</b>, <b>--series</b></dt> 
+<dd>Print time series identifiers associated with metrics, instances and sources. These unique identifiers are calculated from intrinsic (non-optional) labels and other metric metadata associated with each PMAPI context (sources), metrics and instances. Archive, local context or <b><a href="/docs/linux/man/1-pmcd/">pmcd</a></b>(1) connections for the same host all produce the same source identifier. See also <b>pmLookupLabels</b>(3) and the <b>-l</b> option.</dd> 
+<dt><b>-t</b>, <b>--oneline</b></dt> 
+<dd>Print the ``one line'' help summary, if available.</dd> 
+<dt><b>-T</b>, <b>--helptext</b></dt> 
+<dd>Print the help text, if available.</dd> 
+<dt><b>-v</b>, <b>--verify</b></dt> 
+<dd>Verify mode in which descriptions and values are retrieved, but only error conditions are reported. This option silently disables any output from the options <b>-f</b>/<b>--fetch</b>, <b>-l</b>/<b>--labels</b>, <b>-I</b>/<b>--fullindom</b>, <b>-M</b>/<b>--fullpmid</b>, <b>-m</b>/<b>--pmid</b>, <b>-t</b>/<b>--oneline</b> and <b>-T</b>/<b>--helptext</b>.</dd> 
+<dt><b>-V</b>, <b>--version</b></dt> 
+<dd>Display version number and exit.</dd> 
+<dt><b>-x</b>, <b>--events</b></dt> 
+<dd>Like the <b>-f</b>/<b>--fetch</b> option, but with the additional functionality that if a value is processed that is of type PM_TYPE_EVENT or PM_TYPE_HIGHRES_EVENT, then the event records will be unpacked and the details of each event record reported.</dd> 
+<dt><b>-z</b>, <b>--hostzone</b></dt> 
+<dd>Change the reporting timezone to the local timezone at the host that is the source of the performance metrics, as identified via either the <b>-h</b> or <b>-a</b> options.</dd> 
+<dt><b>-Z</b> <i>timezone</i>, <b>--timezone</b>=<i>timezone</i></dt> 
+<dd>By default, <b>pminfo</b> reports the time of day according to the local timezone on the system where <b>pminfo</b> is run. The <b>-Z</b> option changes the timezone to <i>timezone</i> in the format of the environment variable TZ as described in <b><a href="/docs/linux/man/7-environ/">environ</a></b>(7).</dd> 
+<dt><b>-?</b>, <b>--help</b></dt> 
+<dd>Display usage message and exit.</dd>
+</dl> <h2>FILES</h2>
+<dl> 
+<dt><i>$PCP_VAR_DIR/pmns/*</i></dt> 
+<dd>default local PMNS specification files</dd>
+</dl> <h2>PCP ENVIRONMENT</h2>
+<p>Environment variables with the prefix <b>PCP_</b> are used to parameterize the file and directory names used by PCP. On each installation, the file <i>/etc/pcp.conf</i> contains the local values for these variables. The <b>$PCP_CONF</b> variable may be used to specify an alternative configuration file, as described in <b><a href="/docs/linux/man/5-pcp-conf/">pcp.conf</a></b>(5).</p>
+<p>For environment variables affecting PCP tools, see <b>pmGetOptions</b>(3).</p> <h2>DEBUGGING OPTIONS</h2>
+<p>The <b>-D</b> or <b>--debug</b> option enables the output of additional diagnostics on <i>stderr</i> to help triage problems, although the information is sometimes cryptic and primarily intended to provide guidance for developers rather than for end-users. <i>debug</i> is a comma separated list of debugging options; use <b><a href="/docs/linux/man/1-pmdbg/">pmdbg</a></b>(1) with the <b>-l</b> option to obtain a list of the available debugging options and their meaning.</p>
+<p>Debugging options specific to <b>pminfo</b> are as follows:</p>
+<table style="border-style: solid;"> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;">Option</td> <td>Description</td> </tr> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;">appl4</td> <td>report batch downsizing if <i>batchsize</i> would exceed maximum PDU size</td> </tr> <tr> <td style="border-right-style: solid;">appl5</td> <td>dump PDU stats at end if context is a host</td> </tr>
+</table> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-pcpintro/">PCPIntro</a></b>(1), <b><a href="/docs/linux/man/1-pmcd/">pmcd</a></b>(1), <b><a href="/docs/linux/man/1-pmchart/">pmchart</a></b>(1), <b>pmlogdump</b>(1), <b><a href="/docs/linux/man/1-pmprobe/">pmprobe</a></b>(1), <b><a href="/docs/linux/man/1-pmrep/">pmrep</a></b>(1), <b>pmval</b>(1), <b><a href="/docs/linux/man/3-pmapi/">PMAPI</a></b>(3), <b>pmAddDerivedMetric</b>(3), <b>pmGetOptions</b>(3), <b><a href="/docs/linux/man/3-pmloadderivedconfig/">pmLoadDerivedConfig</a></b>(3), <b>pmLookupLabels</b>(3), <b><a href="/docs/linux/man/3-pmregisterderived/">pmRegisterDerived</a></b>(3), <b>pmSpecLocalPMDA</b>(3), <b><a href="/docs/linux/man/5-pmns/">PMNS</a></b>(5), <b><a href="/docs/linux/man/5-pcp-conf/">pcp.conf</a></b>(5) and <b><a href="/docs/linux/man/5-pcp-env/">pcp.env</a></b>(5).</p>
