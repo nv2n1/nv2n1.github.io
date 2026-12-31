@@ -180,9 +180,15 @@ description: "ipmi-oem – IPMI OEM utility"
 
 </dl> <dl> 
 <dt><b>get-power-on-source</b></dt> 
-<dd>This OEM command will return the reason for the most recent Power On. Command confirmed to work on Fujitsu RX100 S5. .TP .B get-power-off-source This OEM command will return the reason for the most recent Power Off. Command confirmed to work on Fujitsu RX100 S5.</dd> 
-<dt>command will return the connection and/or status of remote storage.</dt> 
-<dd><i>connection_number</i> currently supports a range of 0-1. Command confirmed to work on Fujitsu RX100 S5. .TP .B get-system-status This OEM command will return the current system status. Command confirmed to work on Fujitsu RX100 S5. .TP .B get-eeprom-version-info <i>eeprom_number</i> This OEM command will return the current version info for various hardware elements, including firmware, SDR, and boot revision. <i>eeprom_number</i> currently supports a range of 0-1. Command confirmed to work on Fujitsu RX100 S5.</dd> 
+<dd>This OEM command will return the reason for the most recent Power On. Command confirmed to work on Fujitsu RX100 S5.</dd> 
+<dt><b>get-power-off-source</b></dt> 
+<dd>This OEM command will return the reason for the most recent Power Off. Command confirmed to work on Fujitsu RX100 S5.</dd> 
+<dt><b>get-remote-storage-status <i>connection_number</i></b></dt> 
+<dd>This OEM command will return the connection and/or status of remote storage. <i>connection_number</i> currently supports a range of 0-1. Command confirmed to work on Fujitsu RX100 S5.</dd> 
+<dt><b>get-system-status</b></dt> 
+<dd>This OEM command will return the current system status. Command confirmed to work on Fujitsu RX100 S5.</dd> 
+<dt><b>get-eeprom-version-info <i>eeprom_number</i></b></dt> 
+<dd>This OEM command will return the current version info for various hardware elements, including firmware, SDR, and boot revision. <i>eeprom_number</i> currently supports a range of 0-1. Command confirmed to work on Fujitsu RX100 S5.</dd> 
 <dt><b>get-identify-led</b></dt> 
 <dd>This OEM command will get the current identify LED status. Command confirmed to work on Fujitsu RX100 S5.</dd> 
 <dt><b>set-identify-led <i>on|off</i></b></dt> 
@@ -226,7 +232,7 @@ description: "ipmi-oem – IPMI OEM utility"
 <dt><b>set-bmc-services <i>enable|disable</i> <i>ssh|http|rmcp|kvm</i></b></dt> 
 <dd>This OEM command will enable or disable BMC services besides IPMI. Note that <i>http</i> refers to both http and https. Command confirmed to work on Intel S2600WT2.</dd> 
 <dt><b>restore-configuration</b></dt> 
-<dd>This OEM command will restore BMC configuration values back to default values. The command will spin until the restore is confirmed to be complete. Command configured to work on Intel S5500WB (Penguin Computing Relion 700) and Intel S2600JF (Appro 512X). After running this command, the BMC must be reset to return it to functioning status. This may be accomplished by executing a cold-reset with .B <a href="/docs/linux/man/8-bmc-device/">bmc-device</a>(8).</dd>
+<dd>This OEM command will restore BMC configuration values back to default values. The command will spin until the restore is confirmed to be complete. Command configured to work on Intel S5500WB (Penguin Computing Relion 700) and Intel S2600JF (Appro 512X). After running this command, the BMC must be reset to return it to functioning status. This may be accomplished by executing a cold-reset with <b><a href="/docs/linux/man/8-bmc-device/">bmc-device</a>(8)</b>.</dd>
 </dl> <dl> 
 <dt><b>IntelNM (Intel Node Manager)</b></dt> 
 
@@ -258,7 +264,7 @@ description: "ipmi-oem – IPMI OEM utility"
 <dt><b>set-node-manager-power-draw-range <i>domainid=platform|cpu|memory|highpowerio</i> <i>minpowerdrawrange=watts</i> <i>maxpowerdrawrange=watts</i></b></dt> 
 <dd>This OEM command will set the power draw range for a given domain ID. After this configuration, any policies within the domain ID that are outside of this range will be disabled as needed. The current power draw range can be read via the <b>get-node-manager-capabilities</b> above. Command confirmed to work on Intel S2600JF (Appro 512X).</dd> 
 <dt><b>get-node-manager-alert-destination</b></dt> 
-<dd>This OEM command will get the current alert destination information. Some of the configuration information output by this command will need to be correlated to BMC device channel and PEF configuration. BMC device channel information can be viewed via .B <a href="/docs/linux/man/8-bmc-info/">bmc-info</a>(8). PEF configuration can be viewed via <b>ipmi-config(8).</b> Command confirmed to work on Intel S2600JF (Appro 512X).</dd> 
+<dd>This OEM command will get the current alert destination information. Some of the configuration information output by this command will need to be correlated to BMC device channel and PEF configuration. BMC device channel information can be viewed via <b><a href="/docs/linux/man/8-bmc-info/">bmc-info</a>(8)</b>. PEF configuration can be viewed via <b>ipmi-config(8).</b> Command confirmed to work on Intel S2600JF (Appro 512X).</dd> 
 <dt><b>set-node-manager-alert-destination <i>[channelnumber=num]</i> <i>[slaveaddress=address]</i> <i>[destinationselector=num]</i> <i>[alertstringselector=num]</i> <i>[sendalertstring=yes|no]</i> <i>[register=yes|no]</i></b></dt> 
 <dd>This OEM command will set the current alert receiver. By default, this command will attempt to register an alert (identical to <i>register=yes</i>). When registering an alert receiver the <i>channelnumber</i>, <i>alertstringselector</i>, and <i>sendalertstring</i> options must be specified. The <i>slaveaddress</i> or <i>destinationselector</i> must also be specified, depending on the channel number specified. If <i>register=no</i>, most of these options are not required. Appropriate channel number input can be determined via <b><a href="/docs/linux/man/8-bmc-info/">bmc-info</a>(8).</b> Destination selector and alert string selector information can be determined via <b>ipmi-config(8).</b> Command confirmed to work on Intel S2600JF (Appro 512X).</dd> 
 <dt><b>get-turbo-synchronization-ratio <i>activecoresconfig=num|all</i> <i>[cpusocket=num|all]</i></b></dt> 
