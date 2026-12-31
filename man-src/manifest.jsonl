@@ -8698,7 +8698,7 @@
 {"id": 299750, "section": "1", "name": "paplay", "url": "/docs/linux/man/1-paplay/", "title": "paplay(1)", "description": "pacat – Play back or record raw or encoded audio streams on a PulseAudio sound server"}
 {"id": 299751, "section": "1", "name": "paps", "url": "/docs/linux/man/1-paps/", "title": "paps(1)", "description": "paps – text to PostScript converter using Pango"}
 {"id": 299752, "section": "1", "name": "papstatus", "url": "/docs/linux/man/1-papstatus/", "title": "papstatus(1)", "description": "pap – client interface to remote printers using Printer Access Protocol"}
-{"id": 299753, "section": "1", "name": "par", "url": "/docs/linux/man/1-par/", "title": "par(1)", "description": "par – filter for reformatting paragraphs"}
+{"id": 299753, "section": "1", "name": "par", "url": "/docs/linux/man/1-par/", "title": "par(1)", "description": "par – parallel command processing"}
 {"id": 299754, "section": "1", "name": "parallel", "url": "/docs/linux/man/1-parallel/", "title": "parallel(1)", "description": "parallel – build and execute shell command lines from standard input in parallel"}
 {"id": 299755, "section": "1", "name": "parcellite", "url": "/docs/linux/man/1-parcellite/", "title": "parcellite(1)", "description": "Parcellite – Lightweight GTK+ Clipboard Manager"}
 {"id": 299756, "section": "1", "name": "parec", "url": "/docs/linux/man/1-parec/", "title": "parec(1)", "description": "pacat – Play back or record raw or encoded audio streams on a PulseAudio sound server"}
