@@ -4,20 +4,19 @@ name: "smokeping_matchers_checkloss"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-smokeping_matchers_checkloss/"
-description: "Smokeping::matchers::CheckLoss - Edge triggered alert to check loss is under a value for x number of samples"
+description: "Smokeping::matchers::CheckLoss – Edge triggered alert to check loss is under a value for x number of samples"
 ---
 
-Smokeping::matchers::CheckLoss - Edge triggered alert to check loss is under a value for x number of samples 
+<p>Smokeping::matchers::CheckLoss – Edge triggered alert to check loss is under a value for x number of samples</p> <h2>DESCRIPTION</h2>
+<p>Call the matcher with the following sequence:</p>
 
-<h2>Description</h2>Call the matcher with the following sequence: 
-
- <pre> type = matcher
+<pre> type = matcher
  edgetrigger = yes
- pattern = CheckLoss(l=&gt;loss to check against,x=&gt;num samples required for a match)</pre>This will create a matcher which checks for ``l'' loss or greater over ``x'' samples before raising, and will hold the alert until ``x'' samples under ``l'' before clearing
-<h2>Copyright</h2>Copyright (c) 2006 Dylan C Vanderhoof, Semaphore Corporation
-<h2>License</h2>This program is free software; you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation; either version 2 of the License, or (at your option) any later version. 
-
- This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public License for more details. 
-
- You should have received a copy of the GNU General Public License along with this program; if not, write to the Free Software Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
-<h2>Author</h2>Dylan Vanderhoof &lt;dylanv [at] semaphore.com&gt;
+ pattern =  CheckLoss(l=&gt;loss to check against,x=&gt;num samples required for a match)
+</pre>
+<p>This will create a matcher which checks for &quot;l&quot; loss or greater over &quot;x&quot; samples before raising, and will hold the alert until &quot;x&quot; samples under &quot;l&quot; before clearing</p> <h2>COPYRIGHT</h2>
+<p>Copyright (c) 2006 Dylan C Vanderhoof, Semaphore Corporation</p> <h2>LICENSE</h2>
+<p>This program is free software; you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation; either version 2 of the License, or (at your option) any later version.</p>
+<p>This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details.</p>
+<p>You should have received a copy of the GNU General Public License along with this program; if not, write to the Free Software Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.</p> <h2>AUTHOR</h2>
+<p>Dylan Vanderhoof &lt;dylanv@semaphore.com&gt;</p>

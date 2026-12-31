@@ -4,20 +4,19 @@ name: "smokeping_probes_echopingldap"
 section: "3"
 letter: "s"
 url: "/docs/linux/man/3-smokeping_probes_echopingldap/"
-description: "Smokeping::probes::EchoPingLDAP - an echoping (1) probe for SmokePing"
+description: "Smokeping::probes::EchoPingLDAP – an echoping(1) probe for SmokePing"
 ---
 
-Smokeping::probes::EchoPingLDAP - an 
-
-<a HREF="/docs/linux/man/1-echoping/">echoping</a>(1) probe for SmokePing
-<h2>Overview</h2>Measures LDAP roundtrip times for SmokePing with the echoping_ldap plugin.
-<h2>Synopsis</h2><pre> *** Probes ***
+<p>Smokeping::probes::EchoPingLDAP – an <a href="/docs/linux/man/1-echoping/">echoping</a>(1) probe for SmokePing</p> <h2>OVERVIEW</h2>
+<p>Measures LDAP roundtrip times for SmokePing with the echoping_ldap plugin.</p> <h2>SYNOPSIS</h2>
+<pre><code> *** Probes ***
  +EchoPingLDAP
  binary = /usr/bin/echoping
  forks = 5
  offset = 50%
  step = 300
  # The following variables can be overridden in each target section
+ /^influx_.+/ = influx_location = In the basement
  extraopts = -some-letter-the-author-did-not-think-of
  ipversion = 4
  ldap_base = dc=current,dc=bugs,dc=debian,dc=org
@@ -37,6 +36,7 @@ Smokeping::probes::EchoPingLDAP - an
  + mytarget
  # probe = EchoPingLDAP # if the default probe is something else
  host = my.host
+ /^influx_.+/ = influx_location = In the basement
  extraopts = -some-letter-the-author-did-not-think-of
  ipversion = 4
  ldap_base = dc=current,dc=bugs,dc=debian,dc=org
@@ -48,62 +48,48 @@ Smokeping::probes::EchoPingLDAP - an
  priority = 6
  timeout = 1
  tos = 0xa0
- waittime = 1</pre><h2>Variables</h2>Supported probe-specific variables:
-<dl COMPACT><dt>binary
-</dt><dd>The location of your echoping binary. 
- Default value: /usr/bin/echoping
-</dd><dt>forks
-</dt><dd>Run this many concurrent processes at maximum 
- Example value: 5 
- Default value: 5
-</dd><dt>offset
-</dt><dd>If you run many probes concurrently you may want to prevent them from hitting your network all at the same time. Using the probe-specific offset parameter you can change the point in time when each probe will be run. Offset is specified in % of total interval, or alternatively as 'random', and the offset from the 'General' section is used if nothing is specified here. Note that this does NOT influence the rrds itself, it is just a matter of when data acqusition is initiated. (This variable is only applicable if the variable 'concurrentprobes' is set in the 'General' section.) 
- Example value: 50%
-</dd><dt>step
-</dt><dd>Duration of the base interval that this probe should use, if different from the one specified in the 'Database' section. Note that the step in the RRD files is fixed when they are originally generated, and if you change the step parameter afterwards, you'll have to delete the old RRD files or somehow convert them. (This variable is only applicable if the variable 'concurrentprobes' is set in the 'General' section.) 
- Example value: 300</dd></dl>
- 
-
- Supported target-specific variables:
-<dl COMPACT><dt>extraopts
-</dt><dd>Any extra options specified here will be passed unmodified to <i><a HREF="/docs/linux/man/1-echoping/">echoping</a></i>(1). 
- Example value: -some-letter-the-author-did-not-think-of
-</dd><dt>ipversion
-</dt><dd>The IP protocol used. Possible values are ``4'' and ``6''. Passed to <i><a HREF="/docs/linux/man/1-echoping/">echoping</a></i>(1) as the ``-4'' or ``-6'' options. 
- Example value: 4
-</dd><dt>ldap_base
-</dt><dd>The echoping_ldap '-b' option: base of the search. 
- Example value: dc=current,dc=bugs,dc=debian,dc=org
-</dd><dt>ldap_request
-</dt><dd>The echoping_ldap '-r' option: the request to the LDAP server, in LDAP filter language. 
- Example value: (objectclass=*)
-</dd><dt>ldap_scope
-</dt><dd>The echoping_ldap '-s' option: scope of the search, ``sub'', ``one'' or ``base''. 
- Example value: one
-</dd><dt>pings
-</dt><dd>How many pings should be sent to each target, if different from the global value specified in the Database section. Note that the number of pings in the RRD files is fixed when they are originally generated, and if you change this parameter afterwards, you'll have to delete the old RRD files or somehow convert them. 
- Example value: 5
-</dd><dt>plugin
-</dt><dd>The echoping plugin that will be used. See <i><a HREF="/docs/linux/man/1-echoping/">echoping</a></i>(1) for details. This can either be the name of the plugin or a full path to the plugin shared object. 
- Example value: /path/to/ldap.so 
- Default value: ldap
-</dd><dt>pluginargs
-</dt><dd>Any extra arguments needed by the echoping plugin specified with the <i>pluginname</i> variable. These are generally provided by the subclass probe. 
- Example value: -p plugin_specific_arg
-</dd><dt>priority
-</dt><dd>The ``-p'' <i><a HREF="/docs/linux/man/1-echoping/">echoping</a></i>(1) option. 
- Example value: 6
-</dd><dt>timeout
-</dt><dd>The ``-t'' <i><a HREF="/docs/linux/man/1-echoping/">echoping</a></i>(1) option. 
- Example value: 1 
- Default value: 5
-</dd><dt>tos
-</dt><dd>The ``-P'' <i><a HREF="/docs/linux/man/1-echoping/">echoping</a></i>(1) option. 
- Example value: 0xa0
-</dd><dt>waittime
-</dt><dd>The ``-w'' <i><a HREF="/docs/linux/man/1-echoping/">echoping</a></i>(1) option. 
- Example value: 1</dd></dl><h2>Authors</h2>Niko Tyni &lt;ntyni [at] iki.fi&gt;
-<h2>Notes</h2>The <i>fill</i>, <i>size</i> and <i>udp</i> EchoPing variables are not valid. 
-
- Plugins, including echoping_ldap, are available starting with echoping version 6.
-<h2>See Also</h2>Smokeping::probes::EchoPing, Smokeping::probes::EchoPingPlugin
+ waittime = 1</code></pre><h2>VARIABLES</h2>
+<p>Supported probe-specific variables:</p>
+<dl> 
+<dt>binary</dt> 
+<dd>The location of your echoping binary. <p>Default value: /usr/bin/echoping</p> </dd> 
+<dt>forks</dt> 
+<dd>Run this many concurrent processes at maximum <p>Example value: 5</p> <p>Default value: 5</p> </dd> 
+<dt>offset</dt> 
+<dd>If you run many probes concurrently you may want to prevent them from hitting your network all at the same time. Using the probe-specific offset parameter you can change the point in time when each probe will be run. Offset is specified in % of total interval, or alternatively as 'random', and the offset from the 'General' section is used if nothing is specified here. Note that this does NOT influence the rrds itself, it is just a matter of when data acquisition is initiated. (This variable is only applicable if the variable 'concurrentprobes' is set in the 'General' section.) <p>Example value: 50%</p> </dd> 
+<dt>step</dt> 
+<dd>Duration of the base interval that this probe should use, if different from the one specified in the 'Database' section. Note that the step in the RRD files is fixed when they are originally generated, and if you change the step parameter afterwards, you'll have to delete the old RRD files or somehow convert them. (This variable is only applicable if the variable 'concurrentprobes' is set in the 'General' section.) <p>Example value: 300</p> </dd>
+</dl>
+<p>Supported target-specific variables:</p>
+<dl> 
+<dt>/^influx_.+/</dt> 
+<dd>This is a tag that will be sent to influxdb and has no impact on the probe measurement. The tag name will be sent without the &quot;influx_&quot; prefix, which will be replaced with &quot;tag_&quot; instead. Tags can be used for filtering. <p>Example value: influx_location = In the basement</p> </dd> 
+<dt>extraopts</dt> 
+<dd>Any extra options specified here will be passed unmodified to <b><a href="/docs/linux/man/1-echoping/">echoping</a></b>(1). <p>Example value: -some-letter-the-author-did-not-think-of</p> </dd> 
+<dt>ipversion</dt> 
+<dd>The IP protocol used. Possible values are &quot;4&quot; and &quot;6&quot;. Passed to <b><a href="/docs/linux/man/1-echoping/">echoping</a></b>(1) as the &quot;-4&quot; or &quot;-6&quot; options. <p>Example value: 4</p> </dd> 
+<dt>ldap_base</dt> 
+<dd>The echoping_ldap '-b' option: base of the search. <p>Example value: dc=current,dc=bugs,dc=debian,dc=org</p> </dd> 
+<dt>ldap_request</dt> 
+<dd>The echoping_ldap '-r' option: the request to the LDAP server, in LDAP filter language. <p>Example value: (objectclass=*)</p> </dd> 
+<dt>ldap_scope</dt> 
+<dd>The echoping_ldap '-s' option: scope of the search, &quot;sub&quot;, &quot;one&quot; or &quot;base&quot;. <p>Example value: one</p> </dd> 
+<dt>pings</dt> 
+<dd>How many pings should be sent to each target, if different from the global value specified in the Database section. Note that the number of pings in the RRD files is fixed when they are originally generated, and if you change this parameter afterwards, you'll have to delete the old RRD files or somehow convert them. <p>Example value: 5</p> </dd> 
+<dt>plugin</dt> 
+<dd>The echoping plugin that will be used. See <b><a href="/docs/linux/man/1-echoping/">echoping</a></b>(1) for details. This can either be the name of the plugin or a full path to the plugin shared object. <p>Example value: /path/to/ldap.so</p> <p>Default value: ldap</p> </dd> 
+<dt>pluginargs</dt> 
+<dd>Any extra arguments needed by the echoping plugin specified with the <i>pluginname</i> variable. These are generally provided by the subclass probe. <p>Example value: -p plugin_specific_arg</p> </dd> 
+<dt>priority</dt> 
+<dd>The &quot;-p&quot; <b><a href="/docs/linux/man/1-echoping/">echoping</a></b>(1) option. <p>Example value: 6</p> </dd> 
+<dt>timeout</dt> 
+<dd>The &quot;-t&quot; <b><a href="/docs/linux/man/1-echoping/">echoping</a></b>(1) option. <p>Example value: 1</p> <p>Default value: 5</p> </dd> 
+<dt>tos</dt> 
+<dd>The &quot;-P&quot; <b><a href="/docs/linux/man/1-echoping/">echoping</a></b>(1) option. <p>Example value: 0xa0</p> </dd> 
+<dt>waittime</dt> 
+<dd>The &quot;-w&quot; <b><a href="/docs/linux/man/1-echoping/">echoping</a></b>(1) option. <p>Example value: 1</p> </dd>
+</dl> <h2>AUTHORS</h2>
+<p>Niko Tyni &lt;ntyni@iki.fi&gt;</p> <h2>NOTES</h2>
+<p>The <i>fill</i>, <i>size</i> and <i>udp</i> EchoPing variables are not valid.</p>
+<p>Plugins, including echoping_ldap, are available starting with echoping version 6.</p> <h2>SEE ALSO</h2>
+<p>Smokeping::probes::EchoPing, Smokeping::probes::EchoPingPlugin</p>
