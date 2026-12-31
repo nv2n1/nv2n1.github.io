@@ -5913,7 +5913,7 @@
 {"id": 296956, "section": "1", "name": "ispell-wrapper", "url": "/docs/linux/man/1-ispell-wrapper/", "title": "ispell-wrapper(1)", "description": "ispell-wrapper – smart wrapper for ispell"}
 {"id": 296957, "section": "1", "name": "isql-fb", "url": "/docs/linux/man/1-isql-fb/", "title": "isql-fb(1)", "description": "isql — Firebird Interactive SQL shell"}
 {"id": 296958, "section": "1", "name": "isql", "url": "/docs/linux/man/1-isql/", "title": "isql(1)", "description": "isql, iusql – unixODBC interactive SQL command-line tools"}
-{"id": 296959, "section": "1", "name": "istanbul", "url": "/docs/linux/man/1-istanbul/", "title": "istanbul(1)", "description": "istanbul – a JS code coverage tool written in JS"}
+{"id": 296959, "section": "1", "name": "istanbul", "url": "/docs/linux/man/1-istanbul/", "title": "istanbul(1)", "description": "istanbul – a desktop session recorder"}
 {"id": 296960, "section": "1", "name": "istat", "url": "/docs/linux/man/1-istat/", "title": "istat(1)", "description": "istat – Display details of a meta-data structure (i.e. inode)"}
 {"id": 296961, "section": "1", "name": "isutf8", "url": "/docs/linux/man/1-isutf8/", "title": "isutf8(1)", "description": "isutf8 – check whether files are valid UTF-8"}
 {"id": 296962, "section": "1", "name": "isympy", "url": "/docs/linux/man/1-isympy/", "title": "isympy(1)", "description": "isympy – interactive shell for SymPy"}
@@ -5960,7 +5960,7 @@
 {"id": 297003, "section": "1", "name": "jar-java-1-8-0-openjdk-1-8-0-31-5-b13-fc21-x86_64", "url": "/docs/linux/man/1-jar-java-1-8-0-openjdk-1-8-0-31-5-b13-fc21-x86_64/", "title": "jar-java-1-8-0-openjdk-1-8-0-31-5-b13-fc21-x86_64(1)", "description": "jar – Manipulates Java Archive (JAR) files."}
 {"id": 297004, "section": "1", "name": "jar-java-1-8-0-openjdk-1-8-0-65-3-b17-fc22-x86_64", "url": "/docs/linux/man/1-jar-java-1-8-0-openjdk-1-8-0-65-3-b17-fc22-x86_64/", "title": "jar-java-1-8-0-openjdk-1-8-0-65-3-b17-fc22-x86_64(1)", "description": "jar – Manipulates Java Archive (JAR) files."}
 {"id": 297005, "section": "1", "name": "jar-java-1", "url": "/docs/linux/man/1-jar-java-1/", "title": "jar-java-1(1)", "description": "jar-The Java Archive Tool"}
-{"id": 297006, "section": "1", "name": "jar", "url": "/docs/linux/man/1-jar/", "title": "jar(1)", "description": "fastjar – archive tool for Java archives"}
+{"id": 297006, "section": "1", "name": "jar", "url": "/docs/linux/man/1-jar/", "title": "jar(1)", "description": "jar – Manipulates Java Archive (JAR) files."}
 {"id": 297007, "section": "1", "name": "jarsigner-java-1-6-0-openjdk", "url": "/docs/linux/man/1-jarsigner-java-1-6-0-openjdk/", "title": "jarsigner-java-1-6-0-openjdk(1)", "description": "jarsigner – JAR Signing and Verification Tool"}
 {"id": 297008, "section": "1", "name": "jarsigner-java-1-7-0-openjdk-1-7-0-131-2-6-9-0-el7_3-x86_64", "url": "/docs/linux/man/1-jarsigner-java-1-7-0-openjdk-1-7-0-131-2-6-9-0-el7_3-x86_64/", "title": "jarsigner-java-1-7-0-openjdk-1-7-0-131-2-6-9-0-el7_3-x86_64(1)", "description": "jarsigner – Signs and verifies Java Archive (JAR) files."}
 {"id": 297009, "section": "1", "name": "jarsigner-java-1-8-0-openjdk-1-8-0-121-0-b13-el7_3-x86_64-debug", "url": "/docs/linux/man/1-jarsigner-java-1-8-0-openjdk-1-8-0-121-0-b13-el7_3-x86_64-debug/", "title": "jarsigner-java-1-8-0-openjdk-1-8-0-121-0-b13-el7_3-x86_64-debug(1)", "description": "jarsigner – Signs and verifies Java Archive (JAR) files."}

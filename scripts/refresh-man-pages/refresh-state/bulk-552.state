@@ -1,4 +1,4 @@
-# bulk-552.state - 49 changed (49 updated, 0 added, 13511 lines)
+# bulk-552.state - 47 changed (47 updated, 0 added, 12687 lines)
 1:infobrowser
 1:inkscape
 1:inkview
@@ -29,13 +29,11 @@
 1:irqbalance
 1:irqbalance-ui
 1:irxevent
-1:istanbul
 1:isympy
 1:itpp-config
 1:itstool
 1:jack-dssi-host
 1:jamin
-1:jar
 1:java
 1:jbgtopbm
 1:jbig2dec
