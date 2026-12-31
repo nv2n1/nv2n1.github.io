@@ -8,34 +8,30 @@ url: "/docs/linux/man/1-ibus-table-createdb/"
 description: "ibus-table-createdb – create ibus-table database from table source"
 ---
 
-<p> ibus-table-createdb &#8211; create ibus-table database from table source </p>
-<h2>SYNOPSIS</h2>
-<p> <code>ibus-table-createdb</code> [ <code>-n </code><i>name</i> | <code>--name </code><i>name</i> ] [ <code>-s </code><i>source</i> | <code>--source </code><i>source</i> ] [ <code>-e </code><i>extra</i> | <code>--extra </code><i>extra</i> ] [ <code>-p </code><i>pinyin</i> | <code>--pinyin </code><i>pinyin</i> ] [ <code>-o</code> ] [ <code>--no-create-index</code> ] [ <code>-i</code> ] [ <code>--create-index-only</code> ] [ <code>-d</code> ] [ <code>--debug</code> ]<br/>
-&nbsp;&nbsp;&nbsp; </p>
-<h2>DESCRIPTION</h2>
-<p> <code>ibus-table-createdb</code> creates a database for ibus-table from a source table.</p>
-<h2>OPTIONS</h2>
-<p> This program follows the usual GNU command line syntax, with long options starting with two dashes (`-&#8216;). A summary of options is included below.</p>
-<dl>
-<dt><code>-n --name </code><i>database-file</i></dt>
-<dd> <i>database-file</i> specifies the file name for the binary database for the IME. The default is &#8221;. If the file name of the database is not specified, the file name of the source file before the first &#8216;.&#8217; will be appended with &#8216;.db&#8217; and that will be used as the file name of the database.</dd>
-<dt><code>-s --source </code><i>source-file</i></dt>
-<dd> <i>source-file</i> specifies the file which contains the source of the IME. The default is &#8221;.</dd>
-<dt><code>-e --extra </code><i>extra-words-file</i></dt>
-<dd> <i>extra-words-file</i> specifies the file name for the extra words for the IME. The default is &#8221;.</dd>
-<dt><code>-p --pinyin </code><i>pinyin-file</i></dt>
-<dd> <i>pinyin-file</i> specifies the source file for the pinyin. The default is &#8216;/usr/share/ibus-table/data/pinyin_table.txt.bz2&#8217;.</dd>
-<dt><code>-o --no-create-index </code></dt>
-<dd> Do not create an index for a database (Only for distribution purposes, a normal user should not use this flag!)</dd>
-<dt><code>-i --create-index-only </code></dt>
-<dd> Only create an index for an existing database. Specifying the file name of the binary database with the -n or --name option is required when this option is used.</dd>
-<dt><code>-d --debug </code></dt>
-<dd> Print extra debug messages.</dd></dl>
-<h2>EXAMPLES</h2>
-<dl>
-<dt><code>ibus-table-createdb -n ipa-x-sampa.db -s ipa-x-sampa.txt</code></dt>
-<dd> Create the binary database &#8220;ipa-x-sampa.db&#8221; from the source file &#8220;ipa-x-sampa.txt&#8221;.</dd>
-<dt><code>ibus-table-createdb -i -n ipa-x-sampa.db</code></dt>
-<dd> Create an index for the database &#8220;ipa-x-sampa.db&#8221;.</dd></dl>
-<h2>AUTHOR</h2>
-<p> This manual page was written by Mike FABIAN &lt;mfabian [at] redhat.com&gt;. </p>
+<p>ibus-table-createdb – create ibus-table database from table source</p> <h2>SYNOPSIS</h2>
+<pre><code>ibus-table-createdb [ -n name | --name name ] [ -s source | --source source ] [ -e extra | --extra extra ] [ -p pinyin | --pinyin pinyin ] [ -o ] [ --no-create-index ] [ -i ] [ --create-index-only ] [ -d ] [ --debug ]</code></pre><h2>DESCRIPTION</h2>
+<p><b>ibus-table-createdb</b> creates a database for ibus-table from a source table.</p> <h2>OPTIONS</h2>
+<p>This program follows the usual GNU command line syntax, with long options starting with two dashes (`-'). A summary of options is included below.</p>
+<dl> 
+<dt><b>-n --name </b><i>database-file</i><b> </b></dt> 
+<dd><i>database-file</i> specifies the file name for the binary database for the IME. The default is ''. If the file name of the database is not specified, the file name of the source file before the first '.' will be appended with '.db' and that will be used as the file name of the database.</dd> 
+<dt><b>-s --source </b><i>source-file</i><b> </b></dt> 
+<dd><i>source-file</i> specifies the file which contains the source of the IME. The default is ''.</dd> 
+<dt><b>-e --extra </b><i>extra-words-file</i><b> </b></dt> 
+<dd><i>extra-words-file</i> specifies the file name for the extra words for the IME. The default is ''.</dd> 
+<dt><b>-p --pinyin </b><i>pinyin-file</i><b> </b></dt> 
+<dd><i>pinyin-file</i> specifies the source file for the pinyin. The default is '/usr/share/ibus-table/data/pinyin_table.txt.bz2'.</dd> 
+<dt><b>-o --no-create-index </b></dt> 
+<dd>Do not create an index for a database (Only for distribution purposes, a normal user should not use this flag!)</dd> 
+<dt><b>-i --create-index-only </b></dt> 
+<dd>Only create an index for an existing database. Specifying the file name of the binary database with the -n or --name option is required when this option is used.</dd> 
+<dt><b>-d --debug </b></dt> 
+<dd>Print extra debug messages.</dd>
+</dl> <h2>EXAMPLES</h2>
+<dl> 
+<dt><b>ibus-table-createdb -n ipa-x-sampa.db -s ipa-x-sampa.txt</b></dt> 
+<dd>Create the binary database ``ipa-x-sampa.db'' from the source file ``ipa-x-sampa.txt''.</dd> 
+<dt><b>ibus-table-createdb -i -n ipa-x-sampa.db</b></dt> 
+<dd>Create an index for the database ``ipa-x-sampa.db''.</dd>
+</dl> <h2>AUTHOR</h2>
+<p>This manual page was written by Mike FABIAN &lt;mfabian@redhat.com&gt;.</p>

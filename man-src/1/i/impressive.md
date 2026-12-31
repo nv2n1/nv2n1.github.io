@@ -8,334 +8,520 @@ url: "/docs/linux/man/1-impressive/"
 description: "Impressive – presentation tool with eye candy"
 ---
 
-<p> Impressive &#8211; presentation tool with eye candy</p>
-<h2>SYNOPSIS</h2>
-<p> <code>impressive</code> [OPTIONS&#8230;] FILES&#8230;</p>
-<h2>DESCRIPTION</h2>
-<p> Impressive is a simple presentation program that displays slideshows of image files (JPEG, PNG, TIFF and BMP) or PDF documents. Rendering is done via OpenGL, which allows for some &quot;eye candy&quot; effects. </p>
-<h2>OPTIONS</h2>
-<p> <code>-a </code><i>&lt;seconds&gt;</i> or <code>--auto </code><i>&lt;seconds&gt;</i></p>
-<dl>
-<dd> Automatically advance to the next page after the given number of seconds. Together with the <code>-w</code> option (described below), this can be used to create automatic slideshows.</dd></dl>
-<p> <code>-A </code><i>&lt;X&gt;</i>:<i>&lt;Y&gt;</i> or <code>--aspect </code><i>&lt;X&gt;</i>:<i>&lt;Y&gt;</i></p>
-<dl>
-<dd> Specifies the display aspect ratio. Normally, Impressive assumes that the pixel aspect ratio is 1:1 (square pixels), regardless of the display resolution that has been set up. If a resolution has been selected that doesn&#8217;t match the display&#8217;s aspect ratio, the screen will be distorted. To overcome this, this option may be used to manually specify the display aspect ratio, e.g. &quot;-A 16:9&quot;. Note that this option has no effect if Xpdf is used for rendering.</dd></dl>
-<p> <code>-b</code> or <code>--noback</code></p>
-<dl>
-<dd> Disabled background rendering. By default, Impressive will pre-render all pages in a separate background thread while the presentation runs. If this option is specified, it will instead render all pages immediately on startup. This option has no effect if caching is disabled (<code>--cache none</code>, see below).</dd></dl>
-<p> <code>-B </code><i>&lt;ms&gt;</i> or <code>--boxfade </code><i>&lt;ms&gt;</i></p>
-<dl>
-<dd> Sets the duration (in milliseconds) of the highlight box fade-in/:fade-out animation. Default value: 100 ms.</dd></dl>
-<p> <code>-c </code><i>&lt;mode&gt;</i> or <code>--cache </code><i>&lt;mode&gt;</i></p>
-<dl>
-<dd> Specifies the page cache mode to use. Valid options are:<br/>
- <code>none</code></dd>
-<dl>
-<dd> Disables page caching altogether, only the current and the following page will be kept in RAM. Jumping between pages will be very slow, because Impressive will need to render the requested pages on the fly. In addition, the overview page won&#8217;t be complete until every page has been shown at least once.</dd></dl>
-<p> <code>memory</code></p>
-<dl>
-<dd> Caches all page images in memory. This is the fastest method, but it requires very large amounts of memory (about 3 MiB per page at 1024&#215;768 resolution).</dd></dl>
-<p> <code>disk</code></p>
-<dl>
-<dd> Like above, but uses a temporary file rather than memory for storage. This is the default.</dd></dl>
-<p> <code>persistent</code></p>
-<dl>
-<dd> Uses a permanent cache file for caching. This file will not be deleted when Impressive quits and will be reused on subsequent invocations. The default name for the cache file is derived like the names for Info Scripts (see below for an explanation), but with a <code>.cache</code> file name extension instead of <code>.info</code>. This method is a little bit slower than <code>disk</code> mode, but the time span until the overview page is fully populated will be significantly decreased if Impressive is ran again with the same input files and options.</dd></dl>
-<p> The mode name may be abbreviated at will, down to one character. Thus, <code>--cache persistent</code>, <code>-c persist</code> and even <code>-cp</code> are all synonyms.</dl>
-<p> <code>-C </code><i>&lt;filename&gt;</i>[:<i>&lt;X&gt;</i>,<i>&lt;Y&gt;</i>] or <code>--cursor </code><i>&lt;filename&gt;</i>[:<i>&lt;X&gt;</i>,<i>&lt;Y&gt;</i>]</p>
-<dl>
-<dd> This option can be used to specify the path to an image file (typically a transparent .png) that shall be used as the mouse cursor instead of the default one. Optionally, the hotspot may be specified (this is the position inside the cursor image where the real mouse position is located). Example: <code>--cursor mycursor.png:2,4</code></dd></dl>
-<p> <code>-d </code><i>&lt;time&gt;</i> or <code>--duration </code><i>&lt;time&gt;</i></p>
-<dl>
-<dd> Specifies the expected run time of the presentation. The <i>time</i> parameter can be either a number of seconds or a human-readable time like <code>1:23</code> (1 minute and 23 seconds), <code>4:56h</code> (4 hours and 56 minutes), <code>3m45s</code> (3 minutes and 45 seconds), <code>5m</code> (5 minutes) or <code>1:23:45</code> (1 hour, 23 minutes and 45 seconds).<br/>
- If an expected duration is specified, Impressive will show a semi-transparent green progress bar at the lower edge of the screen, indicating how much time has already passed. If the time is up, the bar will occupy the whole edge and fade to yellow (at 125% of the expected time) to red (at 150% or more).</dd></dl>
-<p> <code>-D </code><i>&lt;ms&gt;</i> or <code>--mousedelay </code><i>&lt;ms&gt;</i></p>
-<dl>
-<dd> Sets the time (in milliseconds) the mouse cursor is shown in fullscreen mode if it is not moved. Default value: 3000 ms.</dd></dl>
-<p> <code>-e</code> or <code>--noext</code></p>
-<dl>
-<dd> OpenGL normally only supports textures with power-of-two dimensions. This means that for a 1024&#215;768 screen, the actual texture size will be 1024&#215;1024, for 1600&#215;1200 it will even be 2048&#215;2048. To overcome this limit and save texture memory, Impressive will automatically use the OpenGL extensions <code>GL_ARB_texture_rectangle</code> (available on most graphics cards) or <code>GL_ARB_texture_non_power_of_two</code> (available on modern graphics cards with current drivers). If these cause any trouble, the <code>-e</code> option may be used to prevent Impressive from using the problematic extensions.</dd></dl>
-<p> <code>-f</code> or <code>--fullscreen</code></p>
-<dl>
-<dd> Toggles fullscreen mode. By default, fullscreen mode is activated, and can be deactivated using this switch.
-</dd></dl>
-<p> <code>-F </code><i>&lt;file&gt;</i> or <code>--font </code><i>&lt;file&gt;</i></p>
-<dl>
-<dd> Impressive uses some kind of text OSD to overlay the current page number and title (if available) on the overview page. This option can be used to specify a TrueType font file (.ttf) to use for the OSD. If the path specified doesn&#8217;t directly point to a useable font file, Impressive will try to search the system font directories. It assumes that all fonts are stored below <code>/:usr/:share/:fonts</code>, <code>/:usr/:local/:share/:fonts</code> or <code>/:usr/:X11R6/:lib/:X11/:fonts/:TTF</code> for this purpose (the latter one is useful for Mac OS X systems specifically). If this option is not specified, any of <code>DejaVuSans.ttf</code> or <code>Vera.ttf</code> (the typical file name of Bitstream Vera Sans) will be used as a default.</dd></dl>
-<p> <code>-g </code><i>&lt;width&gt;</i>x<i>&lt;height&gt;</i> or <code>--geometry </code><i>&lt;width&gt;</i>x<i>&lt;height&gt;</i></p>
-<dl>
-<dd> Sets the screen size or resolution Impressive shall use (in pixels). If <code>xrandr</code> is installed, the default screen size for fullscreen mode is the current screen resolution; on other platforms, Impressive uses the highest resolution available to the graphics system. If a standard resolution cannot be determined, the default is 1024&#215;768 pixels. Note that this option is <i>not</i> the standard X &quot;geometry&quot; option and does therefore not support window positioning (e.g. <code>-g 800&#215;600+0-0</code> will <i>not</i> work!).</dd></dl>
-<p> <code>-G </code><i>&lt;gamma&gt;</i>[:<i>&lt;blacklevel&gt;</i>] or <code>--gamma </code><i>&lt;gamma&gt;</i>[:<i>&lt;blacklevel&gt;</i>]</p>
-<dl>
-<dd> Sets up the startup gamma and (optional) black level value. The black level is the original image&#8217;s intensity level (0&#8230;254) that is to be mapped to black in Impressive&#8217;s output. Note that gamma and black level adjustments may be unavailable or constrained on some systems.</dd></dl>
-<p> <code>-h</code> or <code>--help</code></p>
-<dl>
-<dd> If this option is specified, Impressive writes a short command line help screen to standard output and does not start a presentation.</dd></dl>
-<p> <code>-i </code><i>&lt;page&gt;</i> or <code>--initialpage </code><i>&lt;page&gt;</i></p>
-<dl>
-<dd> Specifies the page number to start with. The default value is 1 (start with the first page). If another value is specified, the page shown by Impressive right after initialization is not the first one of the PDF or image list. Additionally, pre-rendering (if enabled) will also start at the specified page.</dd></dl>
-<p> <code>-I </code><i>&lt;filename&gt;</i> or <code>--script </code><i>&lt;filename&gt;</i></p>
-<dl>
-<dd> Overrides automatic derivation of the info script filename and specifies a script file directly.</dd></dl>
-<p> <code>-l</code> or <code>--listtrans</code></p>
-<dl>
-<dd> If this option is specified, Impressive writes a list of all available transition classes to standard output and does not start a presentation. Transitions that are enabled by default are marked with a star (<code>*</code>) left of the class name.</dd></dl>
-<p> <code>-L </code><i>&lt;spec&gt;</i> or <code>--layout </code><i>&lt;spec&gt;</i></p>
-<dl>
-<dd> Specified the OSD layout. Read below for an explanation of this option</dd></dl>
-<p> <code>-M</code> or <code>--minutes</code></p>
-<dl>
-<dd> If this option is set, Impressive will show the on-screen timer (activated with the [T] key) only with 1 minute resolution. By default, it will show a timer with 1 second resolution.</dd></dl>
-<p> <code>-o </code><i>&lt;directory&gt;</i> or <code>--output </code><i>&lt;directory&gt;</i></p>
-<dl>
-<dd> Do not display the presentation, but render it into a series of PNG image files inside the specified directory. The images will be generated in the current resolution as specified by the <code>-g</code> option. This option is useful if you&#8217;re going to give a presentation on a foreigh PC with an old, broken or otherwise problematic Xpdf or GhostScript installation: By generating images of the PDF pages you can ensure that no rendering bugs will happen on the target system.</dd></dl>
-<p> <code>-O </code><i>&lt;mode&gt;</i> or <code>--autooverview </code><i>&lt;mode&gt;</i></p>
-<dl>
-<dd> Enables or disables automatic derivation of whether a page shall or shall not be shown on the overview page. This feature is based on the fact that some LaTeX presentation packages tag all pages with a title (that can be read by Impressive with the help of <code>pdftk</code>), except those that contain multiple reveal steps.<br/>
- The following modes are available:<br/>
- <code>off</code></dd>
-<dl>
-<dd> Disables automatic overview mode. All pages will be shown on the overview page by default. This is also the default setting.</dd></dl>
-<p> <code>first</code></p>
-<dl>
-<dd> All pages with a PDF title will be shown on the overview page. The purpose is to show the <code>initial</code> state of multi-step slides on the overview page.</dd></dl>
-<p> <code>last</code></p>
-<dl>
-<dd> All pages <code>before</code> a page with a PDF title will be shown on the overview page. The purpose is to show the <code>final</code> state of multi-step slides on the overview page.</dd></dl>
-<p> Again, the mode may be abbreviated arbitrarily, down to one character, just like with the <code>-c</code> option above..</dl>
-<p> <code>-p </code><i>&lt;start&gt;</i>&#8211;<i>&lt;end&gt;</i> or <code>--pages </code><i>&lt;start&gt;</i>&#8211;<i>&lt;end&gt;</i></p>
-<dl>
-<dd> Using this option, the range of the page displayed can be narrowed down. The presentation will start at the first page in the range. All pages outside of the range will not be shown on the overview page and will not be cached. However, they can be entered manually when cycling through the presentation. Due to the fact that these pages are uncached, preparation of the display will take considerably longer.</dd></dl>
-<p> <code>-P </code><i>&lt;path&gt;</i> or <code>--gspath </code><i>&lt;path&gt;</i></p>
-<dl>
-<dd> This option can be used to override the Xpdf /: GhostScript path autodetection. The full path to the executable of either GhostScript (<code>gs</code> or <code>gs.exe</code>) or Xpdf&#8217;s <code>pdftoppm</code> utility must be specified.</dd></dl>
-<p> <code>-r </code><i>&lt;n&gt;</i> or <code>--rotate </code><i>&lt;n&gt;</i></p>
-<dl>
-<dd> Display all pages rotated by <i>n</i>x90 degrees clockwise. Try <code>-r 1</code> or <code>-r 3</code> if you run into problems with PDFs generated by LaTeX on some Xpdf or GhostScript versions.</dd></dl>
-<p> <code>-R </code><i>&lt;X&gt;</i>x<i>&lt;Y&gt;</i> or <code>--meshres </code><i>&lt;X&gt;</i>x<i>&lt;Y&gt;</i></p>
-<dl>
-<dd> Most effects subdivide the visible screen into a mesh of rectangular or quadratic pieces, each with its own coordinates and alpha blend values. Using this parameter, the resolution of the subdivision mesh can be defined. The default value is 48&#215;36. On slow machines, lower values like 24&#215;18 or 12&#215;9 can heavily speed up transition rendering at the cost of visual quality. On the other hand, higher values like 64&#215;48 or 96&#215;72 improve quality, but use much more CPU cycles.</dd></dl>
-<p> <code>-s</code> or <code>--scale</code> <i>(image input only)</i></p>
-<dl>
-<dd> If a directory with image files is used as input, Impressive will scale down images that are too big for the screen. But by default, it will not scale up smaller images to fit the screen; it will leave a black border instead. This option overrides this setting and enables upscaling of smaller images.</dd></dl>
-<p> <code>-s</code> or <code>--supersample</code> <i>(PDF input only)</i></p>
-<dl>
-<dd> This switch enables antialiasing by 4x supersampling instead of the normal multisampling method used by Xpdf or GhostScript. While this usually degrades both visual quality and performance, it may be necessary for circumventing white strips or moire-like patterns in gradients.</dd></dl>
-<p> <code>-S </code><i>&lt;pixels&gt;</i> or <code>--fontsize </code><i>&lt;pixels&gt;</i></p>
-<dl>
-<dd> This option sets the size, in pixels, of the OSD font. The default value is 14.</dd></dl>
-<p> <code>-t </code><i>&lt;ms&gt;</i> or <code>--transition </code><i>&lt;trans1[,trans2&#8230;]&gt;</i></p>
-<dl>
-<dd> Using this switch, the set of transitions Impressive will randomly draw at page changes can be specified. If only one transition class is specified, this class will be used for all pages that do not have another transition explicitly assigned in their page properties. Multiple transitions have to be separated by commas; they will be used in random order. The <code>-l</code> option can be used to get a list of available transitions.</dd></dl>
-<p> <code>-T </code><i>&lt;ms&gt;</i> or <code>--transtime </code><i>&lt;ms&gt;</i></p>
-<dl>
-<dd> Sets the duration (in milliseconds) of page transitions. 0 (zero) disables transitions altogether. Default value: 1000 ms.</dd></dl>
-<p> <code>-u </code><i>&lt;seconds&gt;</i> or <code>--poll </code><i>&lt;seconds&gt;</i></p>
-<dl>
-<dd> If this option is specified, the source file or directory will be checked for changed regularly. If a change in the input PDF file or any of the image files in the input image directory is detected, the page cache will be flushed and the current page as well as the info script will be reloaded. The current page&#8217;s transition will be shown between the old and the new version of the page.<br/>
- The new PDF file must have at least as much pages as the old one; also, it should have the same aspect ratio. If the input is a directory, image files must not have disappeared.</dd></dl>
-<p> <code>-w</code> or <code>--wrap</code></p>
-<dl>
-<dd> If this option is set, Impressive will &quot;wrap&quot; over to the first page after the last page. In other words, advancing to the next page at the end of the presentation will restart the whole presentation.</dd></dl>
-<p> <code>-Z </code><i>&lt;ms&gt;</i> or <code>--zoom </code><i>&lt;ms&gt;</i></p>
-<dl>
-<dd> Sets the duration (in milliseconds) of the overview page zoom-in/:zoom-out effects. Default value: 250 ms.</dd></dl>
-<p> <code>--cachefile </code><i>&lt;filename&gt;</i></p>
-<dl>
-<dd> Activates persistent cache mode and specifies the name of the cache file to use.</dd></dl>
-<h2>ARGUMENTS</h2>
-<p> Following the options, the input file name(s) must be specified. Recognized file types are PDF, JPEG, PNG, TIFF, BMP and PGM/:PPM. If the name of a directory is put on the command line, all recognized image files (no PDF files!) in this directory will be played in alphanumeric order (case-insensitive). </p>
-<p> In addition, Impressive can use a text file containing a list of files or directories to show: This text file must contain at most one file name per line; every character after a hash sign (<code>#</code>) is treated as a comment and will be ignored. If such a comment is put on the same line as an image file name, it will be used as the page&#8217;s title. List file names must be prefixed with an at sign (<code>@</code>) on the command line, e.g. <code>impressive @my_list_file</code>. </p>
-<p> Impressive will also expand wild-card characters (<code>*</code> and <code>?</code>) if this isn&#8217;t already done by the shell, but apart from that, it will not reorder the arguments. Thus, it will show the documents in the order specified at the command line. </p>
-<h2>LAYOUT OPTIONS</h2>
-<p> The OSD layout option (<code>-L</code>/:<code>--layout</code>) accepts a string with comma-separated <i>key</i>=<i>value</i> pairs. The following keywords are recognized: </p>
-<p> <code>alpha</code></p>
-<dl>
-<dd> The opacity of the OSD text, either as a floating-point value between 0 and 1 or a percentage between 2 and 100.</dd></dl>
-<p> <code>margin</code></p>
-<dl>
-<dd> The distance (in pixels) of the OSD text to the screen borders.</dd></dl>
-<p> <code>time</code></p>
-<dl>
-<dd> The position of the timer.</dd></dl>
-<p> <code>title</code></p>
-<dl>
-<dd> The position of the page title in overview mode.</dd></dl>
-<p> <code>page</code></p>
-<dl>
-<dd> The position of the page number in overview mode.</dd></dl>
-<p> <code>status</code></p>
-<dl>
-<dd> The position of the status line.</dd></dl>
-<p> The position specifications are composed by one character that indicates whether the text shall be displayed at the top (<code>T</code>) or bottom (<code>B</code>) edge of the screen and one character that indicates whether it shall appear on the left (<code>L</code>), on the right (<code>R</code>) or centered (<code>C</code>). </p>
-<p> For example, the default OSD layout equals the following option string:<br/>
- <code> -L margin=16,alpha=1,time=TR,title=BL,page=BR,status=TL</code> </p>
-<h2>USAGE</h2>
-<p> On startup, Impressive will display a black screen with the program logo at the center. If caching is enabled, but background rendering is disabled, all pages of the presentation will then be rendered once. A bar in the lower half of the screen displays the progress of this operation. Any key (except for Q and Esc) or mouse click skips this process, with the effect that Impressive will render the remaining pages on demand. Please note that the overview page will not be complete until every page has been rendered at least once. In other words, if the precaching process was skipped, placeholders will be displayed for all pages that have not been rendered yet. By default, Impressive will build up the cache in the background while the presentation runs. Thus, the progress bar will not appear and the preparation will only take the amount of time required to render the first two pages of the presentation. </p>
-<p> After this initialization process, Impressive will switch to the first page directly and without any transition.</p>
-<h2>CONTROLS</h2>
-<p> <code>Q</code> key or <code>Esc</code> key</p>
-<dl>
-<dd> Quit Impressive immediately.</dd></dl>
-<p> <code>LMB</code> (left mouse button), <code>Page Down</code> key, <code>Cursor Down</code> key, <code>Cursor Right</code> key or <code>Spacebar</code></p>
-<dl>
-<dd> Go to the next page (using a transition).</dd></dl>
-<p> <code>RMB</code> (right mouse button), <code>Page Up</code> key, <code>Cursor Up</code> key, <code>Cursor Left</code> key or <code>Backspace</code> key</p>
-<dl>
-<dd> Go to the previous page (using a transition).</dd></dl>
-<p> <code>Home</code> key /: <code>End</code> key</p>
-<dl>
-<dd> Go directly to the first or last page of the presentation.</dd></dl>
-<p> <code>L</code> key</p>
-<dl>
-<dd> Return to the last (most recently displayed) page. This can be used to toggle back and forth between two pages.</dd></dl>
-<p> <code>F</code> key</p>
-<dl>
-<dd> Toggle fullscreen mode.</dd></dl>
-<p> <code>Tab</code> key or <code>MMB</code> (middle mouse button)</p>
-<dl>
-<dd> Zoom back to the overview page. While in overview mode, a page can be selected with the mouse and activated with the left mouse button. The right or middle mouse button or the Tab key leave overview mode <i>without</i> changing the current page.</dd></dl>
-<p> <code>LMB</code> over a PDF hyperlink</p>
-<dl>
-<dd> Jump to the page referenced by the hyperlink. Two types of hyperlinks are supported: Links that point to some other page of the same document, and URL hyperlinks like Web links and e-mail addresses. This feature is only available if <code>pdftk</code> is installed. Furthermore, <code>xdg-open</code> from the freedesktop.org Portland project is required for URL links to work. Please note that the hyperlink feature will not work properly when pages are rotated.</dd></dl>
-<p> click&amp;drag with <code>LMB</code> (left mouse button)</p>
-<dl>
-<dd> Create a new highlight box. While at least one highlight box is defined on the current page, the page itself will be shown in a darker and blurry rendition. Only the highlight boxes will be displayed in their original lightness and sharpness.<br/>
- If a page with highlight boxes is left, the boxes will be saved and restored the next time this page is shown again.</dd></dl>
-<p> <code>RMB</code> (right mouse button) over a highlight box</p>
-<dl>
-<dd> If the right mouse button is clicked while the mouse cursor is above a highlight box, the box will be removed. If the last box on a page is removed, the page will turn bright and sharp again.</dd></dl>
-<p> <code>S</code> key</p>
-<dl>
-<dd> Save the info script associated with the current presentation. The main purpose for this is to permanently save highlight boxes or keyboard shortcuts, so they will be restored the next time this presentation is started.</dd></dl>
-<p> <code>T</code> key</p>
-<dl>
-<dd> Activate or deactivate the time display at the upper-right corner of the screen. If the timer is activated while the very first page of the presentation is shown, it activates &quot;time tracking&quot; mode. In this mode, a report of all pages visited with their display duration, enter and leave times will be written to standard output. This can be very useful when preparing presentations.</dd></dl>
-<p> <code>R</code> key</p>
-<dl>
-<dd> Reset the presentation timer.</dd></dl>
-<p> <code>Return</code> key or <code>Enter</code> key</p>
-<dl>
-<dd> Toggle spotlight mode. In this mode, the page is darkened in the same way as if highlight boxes are present, but instead of (or in addition to) the boxes, a circular &quot;spotlight&quot; will be shown around the mouse cursor position, following every motion of the mouse cursor.</dd></dl>
-<p> <code>+</code> key /: <code>--</code> key or mouse wheel</p>
-<dl>
-<dd> Adjust the spotlight radius.</dd></dl>
-<p> <code>Z</code> key</p>
-<dl>
-<dd> Toggle zoom mode. When this key is first pressed, the current page will zoom in. The page will be displayed at double size, but in its original resolution (i.e. it will be blurry). Impressive will re-render the page at the new resolution if the graphics hardware supports it. During this time, Impressive will <code>not</code> accept any input, so don&#8217;t even think about clicking the mouse or pressing keys before the image gets crisp again.<br/>
- In zoom mode, all other functions will work as normal. Any operations that leave the current page, such as flipping the page or entering the overview screen, will leave zoom mode, too.</dd></dl>
-<p> <code>[</code> /: <code>]</code> key</p>
-<dl>
-<dd> Adjust the gamma value of the display (might not be supported on every hardware).</dd></dl>
-<p> <code>{</code> /: <code>}</code> key</p>
-<dl>
-<dd> Adjust the black level of the display (might not be supported on every hardware).</dd></dl>
-<p> <code>\</code> key</p>
-<dl>
-<dd> Revert gamma and black level back to normal.</dd></dl>
-<p> <code>O</code> key</p>
-<dl>
-<dd> This will toggle the &quot;visible on overview page&quot; flag of the current page. The result will not be visible immediately, but it can be saved to the info script (using the <code>S</code> key) and will be in effect the next time the presentation is started.</dd></dl>
-<p> <code>I</code> key</p>
-<dl>
-<dd> This will toggle the skip flag of the current page. A page marked as skipped will not be reachable with the normal forward/:backward navigation keys.</dd></dl>
-<p> <code>B</code> key /: <code>W</code> key</p>
-<dl>
-<dd> Fade to black or white, respectively. This feature can be used if a whiteboard or blackboard in front of the projection area is to be used during the presentation. Using these two keys, the screen will fade into a solid color. On any keypress or mouse click, it will fade back to normal. These keys are not available in overview mode.</dd></dl>
-<p> click&amp;drag with <code>RMB</code> (right mouse button) in zoom mode</p>
-<dl>
-<dd> Move the visible part of the page in zoom mode.</dd></dl>
-<p> <code>Cursor</code> keys in overview mode</p>
-<dl>
-<dd> Navigate through pages.</dd></dl>
-<p> <code>Alt</code>+<code>Tab</code> keys</p>
-<dl>
-<dd> Leaves fullscreen mode to facilitate task switching while running full-screen presentations.</dd></dl>
-<p> Any other alphanumeric (A-z, 0-9) or function key (F1-F12) can be used to assign shortcuts to pages that require quick access. If one of the keys is pressed together with <code>Shift</code>, the currently displayed page is associated with this key. To recall the page later, it is sufficient to press the shortcut key again. Shortcuts can be permanently stored with the <code>S</code> key. </p>
-<h2>INFO SCRIPTS</h2>
-<p> Impressive offers a powerful way to customize individual presentations using so-called info scripts. An info script is a text file having the same name and located in the same directory as the presentation file itself, except for the additional suffix <code>.info</code>. Thus, a presentation file called <code>BrandNewProduct.pdf</code> would have a info script with the name <code>BrandNewProduct.pdf.info</code>. If multiple arguments were specified on the command line, the info script will be called just <code>.info</code> (a dot file, so to speak). If a directory name was specified as the only argument, either a file called <i>DirectoryName</i>.info or a file called <code>.info</code> <i>inside</i> the directory will be used, depending on whether a path separator was specified at the end of the directory name or not &#8211; Impressive simply appends <code>.info</code> to whatever the input path name was.<br/>
- In any case, the default file name can be overridden by the <code>-I</code> command line option. </p>
-<p> Info scripts are actually Python scripts with full access to Impressive&#8217;s global data structures and functions. (It is possible to write real interactive applications using info scripts.) Thus, they can modify a broad range of settings concerning Impressive. This manual will only cover the most basic ones. </p>
-<h2> PAGE PROPERTIES</h2>
-<p> The main part of an info script defines the properties of each page. At the moment, the following properties are defined: </p>
-<p> <code>title</code></p>
-<dl>
-<dd> Each page can have a title that is displayed in the Impressive window&#8217;s title bar. If there is no title explicitly specified in the info script, the title of the page will be extracted from PDF metadata if pdftk is installed, or the image file name will be used if the presentation is an image slideshow.</dd></dl>
-<p> <code>transition</code></p>
-<dl>
-<dd> With this property, the transition class to be used for rendering the transition between this page and the following page can be specified. For pages lacking this property, random transitions will be chosen. A list of available transition classes can be obtained with <code>impressive -l</code>.</dd></dl>
-<p> <code>transtime</code></p>
-<dl>
-<dd> This property overrides the global transition time parameter (<code>-T</code> at the command line). It contains the integer time (in milliseconds) the transition between this page and the following page shall be shown.</dd></dl>
-<p> <code>overview</code></p>
-<dl>
-<dd> This property holds a boolean value (0/:<code>False</code> or 1/:<code>True</code>) that specifies whether the page shall be included in the overview page. If this property isn&#8217;t specified, it is assumed to be <code>True</code>.</dd></dl>
-<p> <code>skip</code></p>
-<dl>
-<dd> This boolean property can be set to 1/:<code>True</code> if the page shall be skipped during the presentation.<br/>
- Pages with <code>overview:True, skip:False</code> will be accessible both by cycling through the pages and using the overview page,<br/>
- pages with <code>overview:True, skip:True</code> will be silently skipped in the normal page cycle, but remain accessible from the overview page,<br/>
- pages with <code>overview:False, skip:False</code> will appear in the normal cycle, but not on the overview page<br/>
- and pages with <code>overview:False, skip:True</code> will not be accessible at all.</dd></dl>
-<p> <code>boxes</code></p>
-<dl>
-<dd> This property stores a list of highlight box coordinates. Normally, there is no need to edit this by hand, as Impressive handles this automatically if the <code>S</code> key is pressed.</dd></dl>
-<p> <code>timeout</code></p>
-<dl>
-<dd> If a <code>timeout</code> property is present and the page is shown for the first time, Impressive will automatically switch to the next page after the specified number of milliseconds.</dd></dl>
-<p> <code>comment</code></p>
-<dl>
-<dd> This property can hold a string with a single line of text that will be displayed on screen while the page is shown. Display of this text can not be disabled.</dd></dl>
-<p> <code>sound</code></p>
-<dl>
-<dd> Specifies the file name of a sound file to be played (via MPlayer) when the page is first entered. Once started, the sound will be played until its end is reached, another sound or video is played, or Impressive is exited.</dd></dl>
-<p> <code>video</code></p>
-<dl>
-<dd> Specifies the file name of a video file to be played when the page is entered. The video will be displayed full-screen. Any key or mouse click stops playback. Note that this function is highly experimental and might not work reliably on every system!</dd></dl>
-<p> <code>progress</code></p>
-<dl>
-<dd> If this property is set to zero, the presentation progress bar (which is usually set up with the <code>-d</code>/:<code>--duration</code> command line switch) will not be shown on this page. In practice, it might be useful to hide the bar from the first page so that it is not visible during the introduction.</dd></dl>
-<p> <code>reset</code></p>
-<dl>
-<dd> If this property is set to 1 or <code>True</code>, the timer will be reset each time this page is left, just as if the <code>R</code> has been pressed. If the special value 2 or <code>FirstTimeOnly</code> is used, the reset will only take place if the page was shown for the first time. Again, this is particularly useful on the first page: A combination of <code>progress:False, reset:FirstTimeOnly</code> makes it possible to set up the presentation long before it actually begins &#8211; the first page can be showed as long as desired, actual timing starts at the second page.</dd></dl>
-<p> <code>rotate</code></p>
-<dl>
-<dd> This property is a per-page override of the global <code>-r</code> command line option: It specifies how the page shall be rotated, in 90-degree steps clockwise.</dd></dl>
-<p> <code>OnEnter</code>, <code>OnLeave</code>, <code>OnEnterOnce</code>, <code>OnLeaveOnce</code></p>
-<dl>
-<dd> These properties can contain a Python callable (i.e. a function reference or lambda expression) that is executed when the page is entered or left. The <code>~Once</code> variants will only be executed when the page is entered or left for the first time. The callable must not take any arguments. This feature can be used to associate arbitrary Python code with specific pages, for example to execute external programs.<br/>
- <code>Warning:</code> Lambda expressions cannot be properly processed by the Info Script save function (<code>S</code> key). If Impressive encounters lambda expressions when saving, it will remove them. In addition, it will not overwrite the original info script, but generate an extra file that needs to be merged withe the original script by hand.</dd></dl>
-<p> <code>keys</code></p>
-<dl>
-<dd> This property can be assigned a dictionary that maps alphanumerical keys to Python functions. For example, <code>&#8216;keys&#8217;: { &#8216;x&#8217;: SomeFunction }</code> will invoke <code>SomeFunction()</code> if the lowercase character &#8216;x&#8217; is typed while the page is displayed. Regarding the functions, the same restrictions as for the <code>OnEnter</code>/:<code>OnLeave</code> family apply: the function must not take any parameters and lambda functions can not be saved. Also note that it is not possible to overwrite Impressive&#8217;s pre-defined key bindings with this method.</dd></dl>
-<p> The properties are stored together in a Python dictionary called <code>PageProps</code>. The syntax looks like in this example: </p>
-<pre><code>
-PageProps = {
-    1 : {
-        'title' : "Title Page",
-        'transition' : PagePeel,
-        'sound' : "background_music.mp3"
-    },
-    2 : {
-        'title' : "Another Page",
-        'timeout' : 5000
-    }
-}
-</code></pre>
-<p> The PageProps definition (and <code>only</code> the PageProps definition) will be rewritten by Impressive if the <code>S</code> key is pressed. User-defined PageProps entries will also be left untouched, except for some pretty-printing. </p>
-<h2> GLOBAL PRESENTATION PROPERTIES</h2>
-<p> The name of the presentation is shown in the title bar of the Impressive window (if not in fullscreen mode). By default, the file name or (if available) PDF metadata title will be used for this purpose, but the presentation title can also be explicitly set by overwriting the <code>DocumentTitle</code> variable:<br/>
- <code> DocumentTitle = &quot;My Presentation&quot;</code> </p>
-<p> Another useful variable, <code>AvailableTransitions</code>, contains a list of all transition classes that may be used for randomly assigning transitions to pages lacking the <code>transition</code> property. Thus, if you want to exclude a certain transition (either because you don&#8217;t like it or because you want to have it exclusively on pages where you manually assigned it using <code>PageProps</code>), you can write something like<br/>
- <code> AvailableTransitions.remove(WipeBlobs)</code><br/>
- On the other side, it&#8217;s possible to activate transitions that are not enabled by default:<br/>
- <code> AvailableTransitions += [SlideUp, SlideDown]</code><br/>
- Alternatively, you can completely overwrite <code>AvailableTransitions</code> to have the same transition (or set of transitions) assigned to all pages:<br/>
- <code> AvailableTransitions = [Crossfade]</code> </p>
-<h2> OPTION OVERRIDES</h2>
-<p> Another use of info scripts is overriding the default or command-line settings on a per-file basis. This can be done by simply overwriting one of the variables that are defined at the beginning of <code>impressive.py</code>. Each of these variables corresponds either to a command-line setting, or to some constant related to visual appearance or performance. So, for example, to force fullscreen mode for a presentation, write<br/>
- <code> Fullscreen = True</code> </p>
-<h2>AUTHOR</h2>
-<p> Impressive and its documentation has been written mainly by Martin J. Fiedler &lt;martin.fiedler [at] gmx.net&gt;, with small portions of the code written by external contributors. See the source code file for details.</p>
-<h2>REPORTING BUGS</h2>
-<p> Report bugs to to &lt;martin.fiedler [at] gmx.net&gt;. </p>
+<p>Impressive – presentation tool with eye candy</p> <h2>SYNOPSIS</h2>
+<pre><code>impressive [OPTIONS...] FILES...</code></pre><h2>DESCRIPTION</h2>
+<p>Impressive is a simple presentation program that displays slideshows of PDF documents, image files or video files. Rendering is done via OpenGL, which allows for some &quot;eye candy&quot; effects.</p>
+<p>A somewhat-modern GPU (graphics processing unit) supporting OpenGL 2.0 or OpenGL ES 2.0 and appropriate drivers are required to run Impressive.</p> <h2>OPTIONS</h2>
+<p><b>-a </b><i>&lt;seconds&gt;</i> or <b>--auto </b><i>&lt;seconds&gt;</i></p>
+<p>Automatically advance to the next page after the given number of seconds. Together with the <b>-w</b> option (described below), this can be used to create automatic slideshows.
+<br/>
+Note that this option will not interrupt video playback: If a video is longer than the interval specified with <b>--auto</b>, it will be played until the end, but Impressive will change to the next page directly after that.</p>
+<p><b>-A </b><i>&lt;X&gt;</i>:<i>&lt;Y&gt;</i> or <b>--aspect </b><i>&lt;X&gt;</i>:<i>&lt;Y&gt;</i></p>
+<p>Specifies the display aspect ratio. Normally, Impressive assumes that the pixel aspect ratio is 1:1 (square pixels), regardless of the display resolution that has been set up. If a resolution has been selected that doesn't match the display's aspect ratio, the screen will be distorted. To overcome this, this option may be used to manually specify the display aspect ratio, e.g. &quot;-A 16:9&quot;. Note that this option has no effect if the MuPDF backend is used for rendering.</p>
+<p><b>-b</b> or <b>--noback</b></p>
+<p>Disables background rendering. By default, Impressive will pre-render all pages in a separate background thread while the presentation runs. If this option is specified, it will instead render all pages immediately on startup. This option has no effect if caching is disabled (<b>--cache none</b>, see below).</p>
+<p><b>--background </b><i>&lt;color&gt;</i></p>
+<p>Sets the background color of the overview page and the page border that's visible if the page's and the screen's aspect ratios don't match.
+<br/>
+The color is specified using HTML/CSS 3-digit or 6-digit hexadecimal RGB syntax: <b>#f00</b> or <b>#ff0000</b> is bright red, for example. The leading hash sign (<b>#</b>) is optional. In addition, the words <b>black</b> (which is also the default) and <b>white</b> are recognized.</p>
+<p><b>-bare</b></p>
+<p>Disables all functionality that relies on temporary files, specifically video frame extraction using MPlayer (extracting video frames with FFmpeg still works), PDF page title extraction, PDF hyperlinks, and even PDF rendering for all backends except MuPDF 1.4 or newer on Unix-like operating systems.</p>
+<p><b>--box-edge </b><i>&lt;pixels&gt;</i></p>
+<p>Sets the border size (in pixels when unzoomed) of the highlight boxes' and spotlight's smooth edges. The default value is 4 pixels; it can be set to zero, in which case highlight boxes and the spotlight will have hard edges.</p>
+<p><b>-B </b><i>&lt;ms&gt;</i> or <b>--boxfade </b><i>&lt;ms&gt;</i></p>
+<p>Sets the duration (in milliseconds) of the highlight box fade-in/fade-out animation. Default value: 100 ms.</p>
+<p><b>-c </b><i>&lt;mode&gt;</i> or <b>--cache </b><i>&lt;mode&gt;</i></p>
+<p>Specifies the page cache mode to use. Valid options are:
+<br/>
+<b>none</b></p><p>Disables page caching altogether, only the current and the following page will be kept in RAM. Jumping between pages will be very slow, because Impressive will need to render the requested pages on the fly. In addition, the overview page won't be complete until every page has been shown at least once.</p><p><br/>
+<b>memory</b></p><p>Caches all page images in memory. This is the fastest method, but it requires very large amounts of memory (about 3 MiB per page at 1024x768 resolution).</p><p><br/>
+<b>compressed</b> or <b>z</b></p><p>Caches all page images in memory as well, but in compressed form. This will be a little slower than <b>memory</b> mode, but on pages with uniform backgrounds, this will easily reduce the required amount of RAM by a factor of 20.</p><p><br/>
+<b>disk</b></p><p>Like <b>memory</b>, but uses a temporary file rather than memory for storage. This is the default.</p><p><br/>
+<b>persistent</b></p><p>Uses a permanent cache file for caching. This file will not be deleted when Impressive quits and will be reused on subsequent invocations. The default name for the cache file is derived like the names for Info Scripts (see below for an explanation), but with a <b>.cache</b> file name extension instead of <b>.info</b>. This method is a little bit slower than <b>disk</b> mode, but the time span until the overview page is fully populated will be significantly decreased if Impressive is ran again with the same input files and options.</p><p>The mode name may be abbreviated at will, down to one character. Thus, <b>--cache persistent</b>, <b>-c persist</b> and even <b>-cp</b> are all synonyms.</p>
+<p><b>-C </b><i>&lt;filename&gt;</i>[:<i>&lt;X&gt;</i>,<i>&lt;Y&gt;</i>] or <b>--cursor </b><i>&lt;filename&gt;</i>[:<i>&lt;X&gt;</i>,<i>&lt;Y&gt;</i>]</p>
+<p>This option can be used to specify an image that shall be used as a (software) mouse cursor instead of the normal (hardware) one. It can either be a name of an image file (typically a transparent .png) or one of the special values &quot;<b>-</b>&quot; (dash) or &quot;<b>default</b>&quot;, both of which select a built-in cursor image. On platforms that do not support a hardware cursor, this default cursor will also be used as a default if this option is not used.
+<br/>
+If the name of an external file is specified, the position of the hotspot (the pixel inside the cursor where the actual mouse position is located) can be specified as well, for example: <b>--cursor mycursor.png:2,4</b>.</p>
+<p><b>--clock</b></p>
+<p>If this option is enabled, the current time will be shown instead of the elapsed time if time display is activated (with the <b>T</b> key in the default control configuration). Compatible with the <b>-M</b> option.</p>
+<p><b>--control-help</b></p>
+<p>This option will output a short help screen of how the control configuration (keyboard and mouse bindings) work, along with a list of all recognized events and actions and a dump of the current bindings (which is the default configuration if no other <b>-e</b>/<b>--bind</b> or <b>-E</b>/<b>--controls</b> options precede this option). After that, Impressive will exit; no presentation will be started.</p>
+<p><b>-d </b><i>&lt;time&gt;</i> or <b>--duration </b><i>&lt;time&gt;</i></p>
+<p>Specifies the expected run time of the presentation. The <i>time</i> parameter can be either a number of seconds or a human-readable time like <b>1:23</b> (1 minute and 23 seconds), <b>4:56h</b> (4 hours and 56 minutes), <b>3m45s</b> (3 minutes and 45 seconds), <b>5m</b> (5 minutes) or <b>1:23:45</b> (1 hour, 23 minutes and 45 seconds).
+<br/>
+If an expected duration is specified, Impressive will show a semi-transparent green progress bar at the bottom edge of the screen, indicating how much time has already passed. If the time is up, the bar will occupy the whole edge and fade to yellow (at 125% of the expected time) to red (at 150% or more).</p>
+<p><b>-D </b><i>&lt;ms&gt;</i> or <b>--mousedelay </b><i>&lt;ms&gt;</i></p>
+<p>Sets the time (in milliseconds) the mouse cursor is shown if it is not moved. There are two special values: 0 (zero) shows the mouse cursor permanently, 1 (one) hides it completely. The default value is 3000 ms if Impressive is started in fullscreen mode, and 0 (i.e. don't hide) if started in windowed mode.</p>
+<p><b>--darkness </b><i>&lt;percentage&gt;</i></p>
+<p>Specifies how much the screen shall become darker when using highlight boxes or spotlight mode. The value is specified in percent, with 25 being the default. A value of zero would mean no darkening at all (the screen would just be blurred slightly, and desaturated if the graphics hardware supports it), and a value of 100 would make everything but the highlighted parts of the screen black.</p>
+<p><b>-e </b><i>&lt;bindings&gt;</i> or <b>--bind </b><i>&lt;bindings&gt;</i></p>
+<p>Configures keyboard or mouse bindings. For the syntax of the argument, refer to the Control Configuration section of the manual.</p>
+<p><b>-E </b><i>&lt;filename&gt;</i> or <b>--controls </b><i>&lt;filename&gt;</i></p>
+<p>Loads a configuration file for keyboard and mouse bindings. For the syntax of these files, refer to the Control Configuration section of the manual.</p>
+<p><b>--evtest</b></p>
+<p>If this option is specified, Impressive will not start a normal presentation, but instead enter the so-called &quot;Event Test Mode&quot; after the display has been initialized. In this mode, Impressive will simply capture all keyboard and mouse events and display the name of the last event on the screen. In addition, events will be logged to standard output. This mode helps with determining the event names for each key when creating a custom control configuration (see the Control Configuration section).</p>
+<p><b>-f</b></p>
+<p>Sets the window/fullscreen mode Impressive shall start up with. This option can be specified multiple times; each times it is found, the next of the three options is selected, in the following order: (1.)True <b>fullscreen mode</b>, including setting the video mode. This is the default mode. (2.)<b>Windowed</b> mode, where Impressive runs in a standard window. (3.)&quot;<b>Fake-fullscreen</b>&quot; mode, where fullscreen is emulated by using a window without border that fills the whole screen. Setting the display resolution is not possible in this mode. Each of these modes has a corresponding long option that enables it directly (<b>--fullscreen</b>, <b>--windowed</b> and <b>--fake-fullscreen</b>).
+</p>
+<p><b>--fullscreen</b></p>
+<p>Starts Impressive in fullscreen mode (the default). See the discussion of the <b>-f</b> option for details.</p>
+<p><b>--fake-fullscreen</b></p>
+<p>Starts Impressive in &quot;fake fullscreen&quot; mode. See the discussion of the <b>-f</b> option for details.</p>
+<p><b>-F </b><i>&lt;file&gt;</i> or <b>--font </b><i>&lt;file&gt;</i></p>
+<p>Impressive uses some kind of text OSD to overlay the current page number and title (if available) on the overview page. This option can be used to specify a TrueType font file (.ttf) to use for the OSD. If the path specified doesn't directly point to a useable font file, Impressive will try to search the system font directories. It assumes that all fonts are stored below <b>/usr/share/fonts</b>, <b>/usr/local/share/fonts</b> or <b>/usr/X11R6/lib/X11/fonts/TTF</b> for this purpose (the latter one is useful for Mac OS X systems specifically). If this option is not specified, any of <b>DejaVuSans.ttf</b> or <b>Vera.ttf</b> (the typical file name of Bitstream Vera Sans) will be used as a default.</p>
+<p><b>-g </b><i>&lt;width&gt;</i>x<i>&lt;height&gt;</i>[+<i>&lt;posX&gt;</i>+<i>&lt;posY&gt;</i>] or <b>--geometry </b><i>&lt;width&gt;</i>x<i>&lt;height&gt;</i>[+<i>&lt;posX&gt;</i>+<i>&lt;posY&gt;</i>]</p>
+<p>Sets the screen size or resolution Impressive shall use (in pixels). If <b>xrandr</b> is installed, the default screen size for fullscreen mode is the current screen resolution; on other platforms, Impressive uses the highest resolution available to the graphics system. If a standard resolution cannot be determined, the default is 1024x768 pixels. This is also the default for windowed mode.
+<br/>
+Furthermore, if the additional parameters <i>posX</i> and <i>posY</i> are present, they specify the position of the upper-left corner of the window (relative to the upper-left corner of the desktop), in pixels, for windowed and fake-fullscreen mode. The values are ignored in &quot;true&quot; fullscreen mode.</p>
+<p><b>-G </b><i>&lt;gamma&gt;</i>[:<i>&lt;blacklevel&gt;</i>] or <b>--gamma </b><i>&lt;gamma&gt;</i>[:<i>&lt;blacklevel&gt;</i>]</p>
+<p>Sets up the startup gamma and (optional) black level value. The black level is the original image's intensity level (0...254) that is to be mapped to black in Impressive's output. Note that gamma and black level adjustments may be unavailable or constrained on some systems.</p>
+<p><b>-h</b> or <b>--help</b></p>
+<p>If this option is specified, Impressive writes a short command line help screen to standard output and does not start a presentation.</p>
+<p><b>-H</b> or <b>--half-screen</b></p>
+<p>This option makes Impressive show the overview page and OSD elements on the right half of the screen only. The overview page will only show the left half of the slides as previews. The box-zoom boxes will also be shown on the left half. Using a multi-monitor setup with a wide virtual screen and specially crafted slides (e.g. those that can be generated with LaTeX's <b>beamer</b> class), this makes it possible to have presenter's notes on the second screen.
+<br/>
+Note that transitions and animations are still operating on the whole screen, making some of them (like <b>PagePeel</b>) look ugly. Impressive also disables the overview zoom animation in half-screen mode; it can be re-enabled by explicitly setting it to another value with a later command line option (<b>--zoomtime</b>).
+<br/>
+Another limitation is that the allocation of the screen halves (slides left, overview right) is fixed.</p>
+<p><b>-i </b><i>&lt;page&gt;</i> or <b>--initialpage </b><i>&lt;page&gt;</i></p>
+<p>Specifies the page number to start with. The default value is 1 (start with the first page). If another value is specified, the page shown by Impressive right after initialization is not the first one of the PDF or image list. Additionally, pre-rendering (if enabled) will also start at the specified page.</p>
+<p><b>-I </b><i>&lt;filename&gt;</i> or <b>--script </b><i>&lt;filename&gt;</i></p>
+<p>Overrides automatic derivation of the info script filename and specifies a script file directly.</p>
+<p><b>--invert</b></p>
+<p>This option makes Impressive invert the colors of each page, turning black to white and vice-versa. Note that it is a full RGB inversion, so it will, for example, turn dark green to light purple (and vice-versa) too.</p>
+<p><b>-k</b> or <b>--auto-progress</b></p>
+<p>This option makes Impressive show a progress bar, visualizing the timeout on pages that have one (either specified as a page property or using the <b>--auto</b> command-line option). Nothing is done on pages that don't have a timeout.
+<br/>
+If the <b>--duration</b> or <b>--page-progress</b> bars are enabled too, the <b>--auto-progress</b> bar is shown on the top of the screen; otherwise, it's shown on the bottom.</p>
+<p><b>-l</b> or <b>--listtrans</b></p>
+<p>If this option is specified, Impressive writes a list of all available transition classes to standard output and does not start a presentation. Transitions that are enabled by default are marked with a star (<b>*</b>) left of the class name.</p>
+<p><b>-L </b><i>&lt;spec&gt;</i> or <b>--layout </b><i>&lt;spec&gt;</i></p>
+<p>Specifies the OSD layout. Read below for an explanation of this option.</p>
+<p><b>--maxzoom </b><i>&lt;factor&gt;</i></p>
+<p>The maximum zoom factor up to which Impressive shall attempt to render a high-resolution image of the page when zoomed in. This can be any real number larger than or equal to 1.0; the default is 5.0. A setting of 1.0 causes Impressive to never render a high-resolution image for zooming; in this case, the zoom and box-zoom modes will upscale the image, but not enhance any details.
+<br/>
+Note that regardless of this setting, Impressive always checks the graphics hardware capabilities (in particular, the maximum supported texture size) and may reduce the effective value of <b>--maxzoom</b> if the hardware supports less than what has been specified.</p>
+<p><b>--min-box-size </b><i>&lt;pixels&gt;</i></p>
+<p>This option sets the minimum size of a highlight box, in pixels. Boxes that are not this many pixels wide and high are rejected in order to prevent accidental creation of highlight boxes. The default value for this is 30 pixels.</p>
+<p><b>-M</b> or <b>--minutes</b></p>
+<p>If this option is set, Impressive will show the on-screen timer (activated with the <b>T</b> key) only with 1 minute resolution. By default, it will show a timer with 1 second resolution.</p>
+<p><b>--noblur</b></p>
+<p>By default, Impressive uses a fragment shader to blur and desaturate the image when in highlight box or spotlight mode. This is usually the faster and nicer-looking method; however, some very old hardware implementations can't deal with that shader and fall back to an unusably slow software implementation. Impressive tries to detect scenarios where this would happen and automatically falls back to a different implementation.
+<br/>
+There might be situations where this mechanism fails and Impressive tries to use the non-functional shader anyway. In these cases, the <b>--noblur</b> option can be used to enforce the fallback implementation.</p>
+<p><b>-N</b> or <b>--nocursor</b></p>
+<p>This option disables any display of a mouse cursor, i.e. neither the system (&quot;hardware&quot;) not bitmap (&quot;software&quot;) cursor is shown at any time. It it equivalent to setting <b>--mousedelay</b> to 1. This is mainly useful for automated presentations, where no mouse interaction is needed.</p>
+<p><b>--noclicks</b></p>
+<p>If this option is enabled, switching to the previous or next page with the left and right mouse buttons is deactivated. The keyboard shortcuts are unaffected from this.
+<br/>
+Note that this option only works as intended when the default controls are used. If the <b>-e</b>/<b>--bind</b> or <b>-E</b>/<b>--controls</b> options have been used, <b>--noclicks</b> might not have the intended effect.</p>
+<p><b>--nologo</b></p>
+<p>This option disables the Impressive logo and version number display. Instead, the loading screen will be just black or, if background rendering is disabled, only the progress bar will be visible.</p>
+<p><b>--nooverview</b></p>
+<p>This option disables the overview page. Overview thumbnails are not created, and the <b>Tab</b> that normally enters overview mode is ignored. (More precisely, the <b>overview-enter</b> action is ignored.)</p>
+<p><b>--noquit</b></p>
+<p>This option disables the keyboard shortcuts (Q and Esc) that could normally quit Impressive with a single keypress. If it is used, the only way to exit the program is the key combination Alt+F4, and accidental quitting is no longer possible.
+<br/>
+Note that this option only works properly if the default controls are used. If the <b>-e</b>/<b>--bind</b> or <b>-E</b>/<b>--controls</b> options have been used, <b>--noquit</b> might not have the intended effect.</p>
+<p><b>-o </b><i>&lt;directory&gt;</i> or <b>--output </b><i>&lt;directory&gt;</i></p>
+<p>Do not display the presentation, but render it into a series of PNG image files inside the specified directory. The images will be generated in the current resolution as specified by the <b>-g</b> option. This option is useful if the presentation is to be given on on a foreign PC with an old, broken or otherwise problematic MuPDF/Xpdf/GhostScript installation: By generating images of the PDF pages, is is made sure that no rendering bugs will happen on the target system.</p>
+<p><b>-O </b><i>&lt;mode&gt;</i> or <b>--autooverview </b><i>&lt;mode&gt;</i></p>
+<p>Enables or disables automatic derivation of whether a page shall or shall not be shown on the overview page. This feature is based on the fact that some LaTeX presentation packages tag all pages with a title (that can be read by Impressive with the help of <b>pdftk</b>), except those that contain multiple reveal steps.
+<br/>
+The following modes are available:
+<br/>
+<b>off</b></p><p>Disables automatic overview mode. All pages will be shown on the overview page by default. This is also the default setting.</p><p><br/>
+<b>first</b></p><p>All pages with a PDF title will be shown on the overview page. The purpose is to show the <b>initial</b> state of multi-step slides on the overview page.</p><p><br/>
+<b>last</b></p><p>All pages <b>before</b> a page with a PDF title will be shown on the overview page. The purpose is to show the <b>final</b> state of multi-step slides on the overview page.</p><p>Again, the mode may be abbreviated arbitrarily, down to one character, just like with the <b>-c</b> option above..</p>
+<p><b>--overtime </b><i>&lt;ms&gt;</i></p>
+<p>Sets the duration (in milliseconds) of the overview page zoom-in/zoom-out effects, without affecting the zoom or box-zoom animation time. Default value: 250 ms.</p>
+<p><b>-p </b><i>&lt;start&gt;</i>-<i>&lt;end&gt;</i> or <b>--pages </b><i>&lt;start&gt;</i>-<i>&lt;end&gt;</i></p>
+<p>Using this option, the range of the page displayed can be narrowed down. The presentation will start at the first page in the range. All pages outside of the range will not be shown on the overview page and will not be cached. However, they can be entered manually when cycling through the presentation. Due to the fact that these pages are uncached, preparation of the display will take considerably longer.</p>
+<p><b>-P </b><i>&lt;path&gt;</i> or <b>--gspath </b><i>&lt;path&gt;</i></p>
+<p>This option can be used to override the Xpdf / GhostScript path autodetection. The full path to the executable of either GhostScript (<b>gs</b> or <b>gs.exe</b>) or Xpdf's <b>pdftoppm</b> utility must be specified.</p>
+<p><b>-q</b> or <b>--page-progress</b></p>
+<p>If this option is enabled, Impressive will show a light-blue semi-transparent progress bar at the bottom edge of the screen that shows the position inside the presentation, i.e. the relation between the current page number and the total number of pages.
+<br/>
+If the <b>-d</b>/<b>--duration</b> progress bar is enabled too, the <b>--page-progress</b> bar will be stacked above that.</p>
+<p><b>--progress-last </b><i>&lt;number&gt;</i></p>
+<p>This option sets the page number at which the slide the <b>--page-progress</b> progress bar should end. This can be useful to ignore backup slides.
+<br/>
+This option does not have any effect if <b>-q</b>/<b>--page-progress</b> is not used.</p>
+<p><b>-Q</b> or <b>--autoquit</b></p>
+<p>If this option is specified, Impressive quits automatically when trying to navigate to the page after the last page or the page before the first page.
+<br/>
+This option does not have any effect if <b>--wrap</b> is used.</p>
+<p><b>-r </b><i>&lt;n&gt;</i> or <b>--rotate </b><i>&lt;n&gt;</i></p>
+<p>Display all pages rotated by <i>n</i>x90 degrees clockwise. Try <b>-r 1</b> or <b>-r 3</b> if there are problems with PDFs generated by LaTeX on some Xpdf or GhostScript versions.</p>
+<p><b>-s</b> or <b>--scale</b> <i>(image input only)</i></p>
+<p>If a directory with image files is used as input, Impressive will scale down images that are too big for the screen. But by default, it will not scale up smaller images to fit the screen; it will leave a black border instead. This option overrides this setting and enables upscaling of smaller images.</p>
+<p><b>-s</b> or <b>--supersample</b> <i>(PDF input only)</i></p>
+<p>This switch enables antialiasing by 4x supersampling instead of the normal multisampling method used by Xpdf or GhostScript. While this usually degrades both visual quality and performance, it may be necessary for circumventing white strips or moire-like patterns in gradients.</p>
+<p><b>-S </b><i>&lt;pixels&gt;</i> or <b>--fontsize </b><i>&lt;pixels&gt;</i></p>
+<p>This option sets the size, in pixels, of the OSD font. The default value is 14.</p>
+<p><b>--spot-radius </b><i>&lt;pixels&gt;</i></p>
+<p>This option sets the initial radius of the spotlight, in pixels. The default value is 64.</p>
+<p><b>--time-display</b></p>
+<p>This option enables display of the elapsed presentation time, as if the <b>T</b> key has been pressed immediately after startup. This implies time tracking mode (<b>--tracking</b> option).</p>
+<p><b>-t </b><i>&lt;trans1[,trans2...]&gt;</i> or <b>--transition </b><i>&lt;trans1[,trans2...]&gt;</i></p>
+<p>Using this switch, the set of transitions Impressive will randomly draw at page changes can be specified. If only one transition class is specified, this class will be used for all pages that do not have another transition explicitly assigned in their page properties. Multiple transitions have to be separated by commas; they will be used in random order. The <b>-l</b> option can be used to get a list of available transitions.</p>
+<p><b>-T </b><i>&lt;ms&gt;</i> or <b>--transtime </b><i>&lt;ms&gt;</i></p>
+<p>Sets the duration (in milliseconds) of page transitions. 0 (zero) disables transitions altogether. Default value: 1000 ms.</p>
+<p><b>--tracking</b></p>
+<p>This option enables time tracking mode. In this mode, a report of all pages visited with their display duration, enter and leave times will be written to standard output. This can be very useful when preparing presentations.</p>
+<p><b>-u </b><i>&lt;seconds&gt;</i> or <b>--poll </b><i>&lt;seconds&gt;</i></p>
+<p>If this option is specified, the source file or directory will be checked for changes regularly. If a change in the input PDF file or any of the image files in the input image directory is detected, the page cache will be flushed and the current page as well as the info script will be reloaded. The current page's transition will be shown between the old and the new version of the page.
+<br/>
+The new PDF file must have at least as much pages as the old one; also, it should have the same aspect ratio. If the input is a directory, image files must not have disappeared.</p>
+<p><b>-v</b> or <b>--verbose</b></p>
+<p>This option makes Impressive more verbose, i.e. it will print slightly more informational messages than usual.</p>
+<p><b>-V </b><i>&lt;pixels&gt;</i> or <b>--overscan </b><i>&lt;pixels&gt;</i></p>
+<p>PDF files often contain tiny amounts of white borders around the edges which look bad in screen presentations. To eliminate this problem, Impressive uses &quot;overscan&quot;: PDF files will not be rendered to fit the screen size exactly, but they will be rendered a bit larger so that the (possibly broken) borders can be cropped off. The amount of overscan, in screen pixels, can be set with this option. The default value is 3 pixels, which should remove borders in most presentations at most common screen resolutions without cropping the pages too much.</p>
+<p><b>-w</b> or <b>--wrap</b></p>
+<p>If this option is set, Impressive will &quot;wrap&quot; over to the first page after the last page. In other words, advancing to the next page at the end of the presentation will restart the whole presentation.</p>
+<p><b>-W</b> or <b>--nowheel</b></p>
+<p>By default, it is possible to change pages using the mouse wheel. This option disables this behavior, which can be useful to prevent spurious page changes if the mouse wheel is likely to be moved by accident. In addition, it makes it possible to enter zoom mode with the mouse wheel.
+<br/>
+Note that this option only works properly if the default controls are used. If the <b>-e</b>/<b>--bind</b> or <b>-E</b>/<b>--controls</b> options have been used, <b>--nowheel</b> might not have the intended effect.</p>
+<p><b>--windowed</b></p>
+<p>Starts Impressive in windowed mode. See the discussion of the <b>-f</b> option for details.</p>
+<p><b>-x</b> or <b>--fade</b></p>
+<p>This option enables a smooth fade-in effect at the start of the presentation and a fade-out effect just before Impressive quits.</p>
+<p><b>-X</b> or <b>--shuffle</b></p>
+<p>If this option is enabled, the input files will be shuffled into random order before starting the presentation. The individual pages of PDF input files will stay in their original order, though, so this option is mainly useful for image presentations.</p>
+<p><b>-y</b> or <b>--auto-auto</b></p>
+<p>This option can be used together with <b>--duration</b> to have Impressive compute a page timeout (as with the <b>--auto</b> option) automatically. This results in a presentation that runs automatically, displaying each slide for the same time, so that the desired total duration will be reached (almost) exactly. One exception is the runtime of videos, which is not taken into account.</p>
+<p><b>--zbox-edge </b><i>&lt;pixels&gt;</i></p>
+<p>Sets the border size (in pixels when unzoomed) of the box-zoom boxes' smooth edges. The default value is 1 pixel; it can be set to zero, in which case the box-zoom area will have a hard edge.</p>
+<p><b>-z </b><i>&lt;factor&gt;</i> or <b>--zoom </b><i>&lt;factor&gt;</i></p>
+<p>Sets the scaling factor that is used in zoom mode. It can be any real value above 1.0; the default value is 2.0. Note that it might not be possible to get high-quality zooming for large zoom factors due to hardware restrictions. Furthermore, please be aware that after leaving zoom mode, the image quality of the normal page display may be slightly degraded until another page is displayed if a zoom factor other than 2.0 is used.</p>
+<p><b>--zoomdarkness </b><i>&lt;percentage&gt;</i></p>
+<p>Specifies how much the non-selected parts of the screen shall become darker in box-zoom mode. The value is specified in percent, with 90 being the default. A value of zero would mean no darkening at all (parts outside of the zoom box would still be perfectly visible), and a value of 100 would make everything but the selected region black.</p>
+<p><b>-Z </b><i>&lt;ms&gt;</i> or <b>--zoomtime </b><i>&lt;ms&gt;</i></p>
+<p>Sets the duration (in milliseconds) of the zoom, box-zoom and overview page zoom-in/zoom-out effects, all at once. Default value: 250 ms.
+<br/>
+If separate animation time settings for overview zoom and zoom/box-zoom are desired, the <b>-Z</b>/<b>--zoomtime</b> option must be specified <i>before</i> the <b>--overtime</b> option.</p>
+<p><b>--cachefile </b><i>&lt;filename&gt;</i></p>
+<p>Activates persistent cache mode and specifies the name of the cache file to use.</p> <h2>ARGUMENTS</h2>
+<p>Following the options, the input file name(s) must be specified. Recognized file types are PDF, image files (JPEG, PNG, TIFF, BMP, PGM/PPM) and video files (AVI, MOV/MP4, MKV/WebM, OGV, MPEG, M2TS, FLV). If the name of a directory is put on the command line, all recognized image files (no PDF files!) in this directory will be played in alphanumeric order (case-insensitive).</p>
+<p>In addition, Impressive can use a text file containing a list of files or directories to show: This text file must contain at most one file name per line; every character after a hash sign (<b>#</b>) is treated as a comment and will be ignored. If such a comment is put on the same line as an image file name, it will be used as the page's title. List file names must be prefixed with an at sign (<b>@</b>) on the command line, e.g. <b>impressive @my_list_file</b>.</p>
+<p>Impressive will also expand wild-card characters (<b>*</b> and <b>?</b>) if this isn't already done by the shell, but apart from that, it will not reorder the arguments. Thus, it will show the documents in the order specified at the command line.</p>
+<p>If video files are specified on the command line, Impressive generates presentation pages for them just like it does for image files. If FFmpeg or MPlayer are installed, the page will be shown as a screenshot of the first video frame. When entering such a page, the video will be played back if a suitable player (MPlayer, or omxplayer on Raspberry Pi) is installed.</p> <h2>LAYOUT OPTIONS</h2>
+<p>The OSD layout option (<b>-L</b>/<b>--layout</b>) accepts a string with comma-separated <b></b><i>key</i>=<i>value</i> pairs. The following keywords are recognized: <br/> <b>alpha</b></p>
+<p>The opacity of the OSD text, either as a floating-point value between 0 and 1 or a percentage between 2 and 100.</p><p><br/>
+<b>margin</b></p><p>The distance (in pixels) of the OSD text to the screen borders.</p><p><br/>
+<b>time</b></p><p>The position of the timer.</p><p><br/>
+<b>title</b></p><p>The position of the page title in overview mode.</p><p><br/>
+<b>page</b></p><p>The position of the page number in overview mode.</p><p><br/>
+<b>status</b></p><p>The position of the status line.</p><p>The position specifications are composed by one character that indicates whether the text shall be displayed at the top (<b>T</b>) or bottom (<b>B</b>) edge of the screen and one character that indicates whether it shall appear on the left (<b>L</b>), on the right (<b>R</b>) or centered (<b>C</b>).</p><p>For example, the default OSD layout equals the following option string: <br/> <b> -L margin=16,alpha=1,time=TR,title=BL,page=BR,status=TL</b></p> <h2>EXAMPLES</h2>
+<p>The following examples illustrate some typical command lines. They assume that Impressive can be run by simply typing &quot;<b>impressive</b>&quot; on the command line. Depending on how Impressive is installed, this has to be substituted with the actual way to run Impressive (e.g. &quot;<b>python ~/impressive/impressive_dev.py</b>&quot; for a fresh SVN checkout). Furthermore, the file &quot;<b>demo.pdf</b>&quot; is used as the document to show here; obviously this has to be replaced by the path to the actual PDF file too.</p>
+<p>In the simplest case, Impressive is run directly with the name of the file to show and no further parameters. This will start a full-screen presentation with all settings at their defaults: <br/> <b> impressive demo.pdf</b></p>
+<p>To just quickly check a slide deck, it might make sense to run Impressive in a small window and not full-screen. This can be done with something like <br/> <b> impressive -f -g 800x600 demo.pdf</b></p>
+<p>Impressive can also be used in digital signage scenarios, like displays in shop windows with a permanent slideshow. This can be achieved by having Impressive advance to the next page automatically after a specified time (e.g. 10 seconds) and re-start the presentation from the start after the last slide: <br/> <b> impressive -a 10 -w demo.pdf</b></p> <h2>USAGE</h2>
+<p>On startup, Impressive will display a black screen with the program logo at the center. If caching is enabled, but background rendering is disabled, all pages of the presentation will then be rendered once. A bar in the lower half of the screen displays the progress of this operation. Any key or mouse click (except for those that quit Impressive, typically Q and Esc) skips this process, with the effect that Impressive will render the remaining pages on demand. Please note that the overview page will not be complete until every page has been rendered at least once. In other words, if the precaching process was skipped, placeholders will be displayed for all pages that have not been rendered yet. By default, Impressive will build up the cache in the background while the presentation runs. Thus, the progress bar will not appear and the preparation will only take the amount of time required to render the first two pages of the presentation. After this initialization process, Impressive will switch to the first page directly and without any transition.</p> <h2>DEFAULT CONTROLS</h2>
+<p>The keyboard and mouse controls used by Impressive are configurable (with very few exceptions). The default controls are as follows:</p>
+<p><b>Esc</b> key</p>
+<p>Return from the currently active special mode (zoom, box-zoom, overview, spotlight, highlight boxes); if no such special mode is active, quit Impressive altogether.</p>
+<p><b>Q</b> key or <b>Alt</b>+<b>F4</b></p>
+<p>Quit Impressive immediately.</p>
+<p><b>LMB</b> (left mouse button), mouse wheel down, <b>Page Down</b> key, <b>Cursor Down</b> key, <b>Cursor Right</b> key or <b>Spacebar</b></p>
+<p>Go to the next page (using a transition).</p>
+<p><b>RMB</b> (right mouse button), mouse wheel up, <b>Page Up</b> key, <b>Cursor Up</b> key, <b>Cursor Left</b> key or <b>Backspace</b> key</p>
+<p>Go to the previous page (using a transition).</p>
+<p><b>Home</b> key / <b>End</b> key</p>
+<p>Go directly to the first or last page of the presentation.</p>
+<p><b>Ctrl</b> key <i>(modifier)</i></p>
+<p>If one of the page navigation keys (Page Up/Down, Cursor keys, Space, Backspace, Home, End) is pressed while the Ctrl key is held down, the destination page will be entered immediately, without a transition.</p>
+<p><b>L</b> key</p>
+<p>Return to the last (most recently displayed) page. This can be used to toggle back and forth between two pages.</p>
+<p><b>F</b> key</p>
+<p>Toggle fullscreen mode.</p>
+<p><b>Tab</b> key</p>
+<p>Zoom back to the overview page. While in overview mode, a page can be selected with the mouse and activated with the left mouse button. The right or middle mouse button or the Tab key leave overview mode <i>without</i> changing the current page.</p>
+<p><b>MMB</b> (middle mouse button)</p>
+<p>In normal display mode, this acts like the Tab key: it zooms back to the overview page. If the page is zoomed in, it will return to normal mode.</p>
+<p><b>LMB</b> over a PDF hyperlink</p>
+<p>Jump to the page referenced by the hyperlink. Two types of hyperlinks are supported: Links that point to some other page of the same document, and URL hyperlinks like Web links and e-mail addresses. This feature is only available if <b>pdftk</b> is installed. Furthermore, <b>xdg-open</b> from the freedesktop.org Portland project is required for URL links to work. Please note that the hyperlink feature will not work properly when pages are rotated.</p>
+<p>click&amp;drag with <b>LMB</b> (left mouse button)</p>
+<p>Create a new highlight box. While at least one highlight box is defined on the current page, the page itself will be shown in a darker, blurry and (if supported by the graphics hardware) desaturated rendition. Only the highlight boxes will be displayed in their original lightness, sharpness and color saturation.
+<br/>
+If a page with highlight boxes is left, the boxes will be saved and restored the next time this page is shown again.</p>
+<p>click&amp;drag with <b>Ctrl</b>+<b>LMB</b> (left mouse button)</p>
+<p>Draw a box to zoom into. This enters so-called &quot;box-zoom&quot; mode, where the selected region is zoomed into full view and anything else is displayed in much darker colors (but not blurred like in highlight box mode). The page contents will be re-rendered in a higher resolution, if possible (limited to what has been configured with the <b>--maxzoom</b> command-line option, and the graphics hardware's maximum supported texture size). To leave this mode again, use <b>RMB</b>, <b>MMB</b> or <b>Esc</b>.
+<br/>
+Note that box-zoom mode is mutually exclusive with highlight boxes and the spotlight; if any of those is currently active, it's not possible to draw a zoom box.</p>
+<p><b>RMB</b> (right mouse button) over a highlight box</p>
+<p>If the right mouse button is clicked while the mouse cursor is above a highlight box, the box will be removed. If the last box on a page is removed, the page will turn bright and sharp again.</p>
+<p><b>A</b> key</p>
+<p>Toggle automatic slideshow mode.
+<br/>
+If an automatic presentation has been started with the <b>-a</b>/<b>--auto</b> option, it is temporarily disabled until this key is pressed again. It is not automatically re-enabled after changing the page. If the <b>-a</b>/<b>--auto</b> has not been used, an automatic presentation with a timeout of 30 seconds is started when this key is pressed for the first time.
+<br/>
+Note that if a page has a <b>timeout</b> PageProp, the specified timeout is <i>always</i> in effect when the page is entered, even if the automatic slideshow is otherwise disabled.</p>
+<p><b>S</b> key</p>
+<p>Save the info script associated with the current presentation. The main purpose for this is to permanently save highlight boxes or keyboard shortcuts, so they will be restored the next time this presentation is started.</p>
+<p><b>T</b> key</p>
+<p>Activate or deactivate the time display at the upper-right corner of the screen. If the timer is activated while the very first page of the presentation is shown, it activates time tracking mode, just as if the command-line option <b>--tracking</b> had been specified.</p>
+<p><b>R</b> key</p>
+<p>Reset the presentation timer.</p>
+<p><b>C</b> key</p>
+<p>Removes (&quot;clears&quot;) all highlight boxes from the current page.</p>
+<p><b>Return</b> key or <b>Enter</b> key</p>
+<p>Toggle spotlight mode. In this mode, the page is darkened in the same way as if highlight boxes are present, but instead of (or in addition to) the boxes, a circular &quot;spotlight&quot; will be shown around the mouse cursor position, following every motion of the mouse cursor.</p>
+<p><b>+</b> / <b>-</b> key, <b>9</b> / <b>0</b> key or mouse wheel in spotlight mode</p>
+<p>Adjust the spotlight radius.</p>
+<p><b>Ctrl</b>+<b>9</b> or <b>Ctrl</b>+<b>0</b> keys</p>
+<p>Resets the spotlight radius to the default value, i.e. the value that has been set up by the <b>radius</b> page property, the <b>--spot-radius</b> command-line option or Impressive's built-in default.</p>
+<p><b>7</b> / <b>8</b> key</p>
+<p>Adjust the amount of darkening applied to the page in spotlight, highlight box or box-zoom mode.</p>
+<p><b>Ctrl</b>+<b>7</b> or <b>Ctrl</b>+<b>8</b> keys</p>
+<p>Resets the amount of darkening in spotlight, highlight box and box-zoom mode to the default values, i.e. the value that have been set up by the <b>darkness</b> and <b>zoomdarkness</b> page properties, the <b>--darkness</b> and <b>--zoomdarkness</b> command-line options or Impressive's built-in defaults.</p>
+<p><b>Z</b> key</p>
+<p>Toggle zoom mode. When this key is first pressed, the current page will zoom in. The page will be displayed at double size, but in its original resolution (i.e. it will be blurry). Impressive will re-render the page at the new resolution if the graphics hardware supports it. During this time, Impressive will <b>not</b> accept any input, so don't even think about clicking the mouse or pressing keys before the image gets crisp again.
+<br/>
+In zoom mode, all other functions will work as normal. Any operations that leave the current page, such as flipping the page or entering the overview screen, will leave zoom mode, too.</p>
+<p><b>[</b> / <b>]</b> key</p>
+<p>Adjust the gamma value of the display (might not be supported on every hardware).</p>
+<p><b>{</b> / <b>}</b> key</p>
+<p>Adjust the black level of the display (might not be supported on every hardware).</p>
+<p><b>\</b> key</p>
+<p>Revert gamma and black level back to normal.</p>
+<p><b>O</b> key</p>
+<p>This will toggle the &quot;visible on overview page&quot; flag of the current page. The result will not be visible immediately, but it can be saved to the info script (using the <b>S</b> key) and will be in effect the next time the presentation is started.</p>
+<p><b>I</b> key</p>
+<p>This will toggle the skip flag of the current page. A page marked as skipped will not be reachable with the normal forward/backward navigation keys.</p>
+<p><b>B</b> / <b>W</b> key or <b>.</b> (dot) / <b>,</b> (comma) key</p>
+<p>Fade to black or white, respectively. This feature can be used if a whiteboard or blackboard in front of the projection area is to be used during the presentation. Using these two keys, the screen will fade into a solid color. On any keypress or mouse click, it will fade back to normal. These keys are not available in overview mode.</p>
+<p>click&amp;drag with <b>MMB</b> (middle mouse button) or <b>RMB</b> (right mouse button) in zoom mode</p>
+<p>Move the visible part of the page in zoom mode.</p>
+<p>mouse wheel up / down in zoom mode, <b>U</b> key</p>
+<p>Zoom a bit in or out. When zoomed out fully, zoom mode is left; note that in the default configuration, this means that when trying to zoom out even more using the wheel, the page is left instead. This is different if the <b>-W</b>/<b>--nowheel</b> option is used, where page navigation using the mouse wheel is disabled, and the wheel is always used for zooming. In this mode, the wheel can also be used to enter zoom mode in the first place.
+<br/>
+Note that changing the zoom level on the fly with the wheel does <i>not</i> make Impressive automatically re-render the page at a higher resolution to increase the level of detail. To do this, the <b>U</b> key needs to be pressed manually when the desired zoom level has been set up.</p>
+<p><b>Cursor</b> keys in overview mode</p>
+<p>Navigate through pages.</p>
+<p><b>Alt</b>+<b>Tab</b> keys</p>
+<p>If Impressive is in fullscreen mode, the window will be minimized so that other applications can be used.</p>
+<p>Any alphanumeric (A-z, 0-9) or function key (F1-F12) that is not bound to a specific action mentioned above or configured by the user (see below) can be used to assign shortcuts to pages that require quick access. If one of the keys is pressed together with <b>Shift</b>, the currently displayed page is associated with this key. To recall the page later, it is sufficient to press the shortcut key again. Shortcuts can be stored permanently with the <b>S</b> key.</p> <h2>CONTROL CONFIGURATION</h2>
+<p>As already mentioned in the previous chapter, the keyboard and mouse bindings of Impressive can be widely configured. The only exceptions are the <b>Alt</b>+<b>F4</b> and <b>Alt</b>+<b>Tab</b> key combinations that will always quit or minimize Impressive, respectively. For everything else, there is a versatile configuration system in place; the controls described in the previous section are merely the defaults.</p>
+<p>Impressive's control system works by associating <b>events</b> with <b>actions</b>. An <i>event</i> is a key on the keyboard, a mouse button or a mouse wheel movement. An <i>action</i> is something that is performed by Impressive as a result of an event, like going to the next page, switching to overview mode or quitting the program. The association of an event to an an action is called a <b>binding</b>. Multiple events can be bound to the same action (like the page down and space keys in the default setting, both of which go to the next page); furthermore, multiple actions can be bound to the same event. In fact, bindings do not associate events with single actions at all, but with <i>chains</i> of actions. Only the first action in the chain that <i>matches</i> (i.e. makes sense in) the current context will be executed if the event fires; all other actions will be ignored. If no action matches, no action will be performed and the event will be ignored.</p>
+<p>One example of such an action chain is the default binding for the left mouse button, which draws a highlight box if the mouse cursor moved, or visits a hyperlink if the mouse cursor hovers over one, or goes to the next page if none of the other conditions are met.</p>
+<p>Both events and actions have mnemonic names that are used in the command-line options and configuration files used for setting up bindings. Event and actions names are generally case-insensitive, though the canonical notation is lowercase. <br/> If an event or action specified on the command line or in a configuration file is not recognized by Impressive, an error message will be written to the console and the offending event or action will be ignored. Errors in control configuration are thus always non-fatal.</p> <h2>SUPPORTED EVENTS</h2>
+<p>Keyboard events are generally named after the keys they refer to. Consequently, the events <b>a</b> to <b>z</b> and <b>0</b> to <b>9</b> mean the respective letter and number keys on the main keyboard, <b>f1</b> to <b>f12</b> are the function keys and <b>kp0</b> to <b>kp9</b> are the number keys on the numerical keypad. All of these are raw scancodes, which has two implications: First, the key names are not internationalized and refer to the US keyboard layout (e.g. the <b>Z</b> key on a German or French keyboard will actually react to the event name <b>y</b> or <b>w</b>); second, modifiers will be ignored as well (e.g. the numerical keypad will always generate the <b>kp</b><i>X</i> scancodes, even if Num Lock is off).</p>
+<p>The mnemonic names for the other keyboard events are as follows (in alphabetic order): <b>ampersand</b>, <b>asterisk</b>, <b>at</b>, <b>backquote</b>, <b>backslash</b>, <b>backspace</b>, <b>break</b>, <b>capslock</b>, <b>caret</b>, <b>clear</b>, <b>comma</b>, <b>down</b>, <b>end</b>, <b>escape</b>, <b>euro</b>, <b>exclaim</b>, <b>greater</b>, <b>hash</b>, <b>help</b>, <b>home</b>, <b>insert</b>, <b>kp_divide</b>, <b>kp_enter</b>, <b>kp_equals</b>, <b> kp_minus</b>, <b>kp_multiply</b>, <b>kp_plus</b>, <b>lalt</b>, <b>last</b>, <b>lctrl</b>, <b>left</b>, <b>leftbracket</b>, <b>leftparen</b>, <b>less</b>, <b>lmeta</b>, <b>lshift</b>, <b>lsuper</b>, <b>menu</b>, <b>minus</b>, <b>mode</b>, <b>numlock</b>, <b>pagedown</b>, <b>pageup</b>, <b>pause</b>, <b>period</b>, <b>plus</b>, <b>power</b>, <b>print</b>, <b>question</b>, <b>quote</b>, <b>quotedbl</b>, <b>ralt</b>, <b>rctrl</b>, <b>return</b>, <b>right</b>, <b>rightbracket</b>, <b>rightparen</b>, <b>rmeta</b>, <b>rshift</b>, <b>rsuper</b>, <b>scrollock</b>, <b>semicolon</b>, <b>slash</b>, <b>space</b>, <b>sysreq</b>, <b>tab</b>, <b>underscore</b>, <b>up</b>. The events prefixed with <b>kp_</b> refer to keys on the numerical keypad. Other than that, the names should be reasonably descriptive, so they will not be described futher at this point. Also note that not all keyboards and platforms support the full range of keys defined in this list.</p>
+<p>Mouse event names are mapped as follows:</p>
+<p><b>lmb</b></p>
+<p>the left mouse button</p>
+<p><b>mmb</b></p>
+<p>the middle mouse button</p>
+<p><b>rmb</b></p>
+<p>the right mouse button</p>
+<p><b>wheelup</b></p>
+<p>scrolling the mouse wheel upwards</p>
+<p><b>wheeldown</b></p>
+<p>scrolling the mouse wheel downwards</p>
+<p><b>btn</b><i>X</i> (i.e. <b>btn6</b>, <b>btn7</b>, ...)</p>
+<p>additional mouse buttons, the mapping of which is device-specific; use <b>--evtest</b> to see which button is which</p>
+<p>The event names can be prefixed with the three modifiers <b>ctrl+</b>, <b>alt+</b> and <b>shift+</b> to make the event valid only if the specified set of modifiers is pressed as well. This works for both keyboard and mouse events. Multiple modifiers can be combined, but the order must match the one mentioned in this paragraph. For example, <b>ctrl+shift+x</b> is a valid event name, while <b>shift+ctrl+x</b> is not.</p>
+<p>A simple way to determine the name associated with an event is using Impressive's &quot;Event Test Mode&quot; by invoking <b>impressive --evtest</b>. In this mode, the name of each incoming event will be displayed on the screen (and logged to standard output), which makes it possible to determine event names by experimentation.</p> <h2>SUPPORTED ACTIONS</h2>
+<p>The following list describes all actions supported by Impressive, together with the conditions under which they will match. Note that most actions will not match in overview mode and during video playback, unless mentioned otherwise in the description.</p>
+<p><b>auto-start</b></p>
+<p>(Re-)enable automatic presentation mode. If the current page has no <b>timeout</b> PageProp and no <b>-a</b>/<b>--auto</b> option has been specified, an automatic presentation is started with a 30-second page interval.</p>
+<p><b>auto-stop</b></p>
+<p>Disable automatic presentation mode. If the current page has a <b>timeout</b> PageProp or an <b>-a</b>/<b>--auto</b> option has been specified, the timeout for the current page is stopped.
+<br/>
+The automatic presentation stays disabled after changing pages, unless a <b>timeout</b> PageProp is specified for the target page, which will take precedence over the otherwise disabled automatic presentation mode.</p>
+<p><b>auto-toggle</b></p>
+<p>Disables or (re-)enables automatic presentations, depending on the current state.</p>
+<p><b>box-add</b></p>
+<p>Draw a highlight box if the mouse has been moved since the button has been pressed down. This action must only be bound to a mouse button event, otherwise it will not function properly.</p>
+<p><b>box-clear</b></p>
+<p>Removes all boxes from the current page.</p>
+<p><b>box-remove</b></p>
+<p>Removes the highlight box under the mouse cursor, if there is any.</p>
+<p><b>box-zoom</b></p>
+<p>Define a region to zoom into by drawing a rectangle. This action must only be bound to a mouse button event, otherwise it will not function properly.</p>
+<p><b>box-zoom-exit</b></p>
+<p>If in box-zoom (but not normal zoom) mode, leave box-zoom mode.</p>
+<p><b>fade-less</b>, <b>fade-more</b></p>
+<p>Decrease or increase the amount of darkening applied to the background in spotlight or highlight box mode.</p>
+<p><b>fade-reset</b></p>
+<p>Resets the background darkness in spotlight or highlight box mode to its default value.</p>
+<p><b>fade-to-black</b>, <b>fade-to-white</b></p>
+<p>Fades to a black or white screen. Once the screen is faded out, any event except those bound to the <b>quit</b> action will just leave fade mode and not perform its assigned action.</p>
+<p><b>fullscreen</b></p>
+<p>Toggle fullscreen mode on platforms that support it.</p>
+<p><b>gamma-decrease</b>, <b>gamma-increase</b></p>
+<p>Decrease or increase the gamma level (i.e. roughly the brightness) of the display on platforms that support it.</p>
+<p><b>gamma-bl-decrease</b>, <b>gamma-bl-increase</b></p>
+<p>Decrease or increase the black level of the display on platforms that support it.</p>
+<p><b>gamma-reset</b></p>
+<p>Reset the gamma and black level settings to their defaults.</p>
+<p><b>goto-end</b>, <b>goto-end-notrans</b></p>
+<p>Go to the last page of the presentation, with or without a transition.</p>
+<p><b>goto-last</b>, <b>goto-last-notrans</b></p>
+<p>Go to the last (i.e. most recently) visited page, with or without a transition.</p>
+<p><b>goto-next</b>, <b>goto-next-notrans</b></p>
+<p>Go to the following page of the presentation, with or without a transition.</p>
+<p><b>goto-prev</b>, <b>goto-prev-notrans</b></p>
+<p>Go to the previous page of the presentation, with or without a transition.</p>
+<p><b>goto-start</b>, <b>goto-start-notrans</b></p>
+<p>Go to the first page of the presentation, with or without a transition.</p>
+<p><b>hyperlink</b>, <b>hyperlink-notrans</b></p>
+<p>Navigate to the hyperlink under the mouse cursor, if there is one. If the hyperlink is a reference to another page of the presentation, this page will be activated with or without a transition. If the hyperlink refers to an external object (e.g. an URL), it will be opened externally, if supported by the system.</p>
+<p><b>overview-confirm</b></p>
+<p>When in overview mode, confirm the selection and leave overview mode, navigating to the selected page.</p>
+<p><b>overview-down</b>, <b>overview-up</b></p>
+<p>When in overview mode, select the page above or below the currently selected one in the grid.</p>
+<p><b>overview-enter</b></p>
+<p>When <i>not</i> in overview mode, zoom out of the current page, entering overview mode.</p>
+<p><b>overview-exit</b></p>
+<p>When in overview mode, leave overview mode, zooming back to the page that has been displayed before entering overview mode.</p>
+<p><b>overview-next</b>, <b>overview-prev</b></p>
+<p>When in overview mode, select the following or previous page.</p>
+<p><b>quit</b></p>
+<p>Quits Impressive immediately. This action is available in all modes.</p>
+<p><b>save</b></p>
+<p>Save or update the Info Script for the current presentation.</p>
+<p><b>spotlight-enter</b></p>
+<p>If spotlight mode is not active, enable spotlight mode.</p>
+<p><b>spotlight-exit</b></p>
+<p>If spotlight mode <i>is</i> active, deactivate spotlight mode.</p>
+<p><b>spotlight-grow</b>, <b>spotlight-shrink</b></p>
+<p>When in spotlight mode, increase or decrease the radius of the spotlight.</p>
+<p><b>spotlight-reset</b></p>
+<p>When in spotlight mode, reset the spotlight radius to the default value.</p>
+<p><b>time-reset</b></p>
+<p>Reset the presentation timer.</p>
+<p><b>time-toggle</b></p>
+<p>Toggle on-screen display of the current presentation time, or wall-clock time if the <b>--clock</b> option is used. If this is done at the start of the presentation, before the first page has been left, time tracking mode will be enabled, like the <b>--tracking</b> option would have done.</p>
+<p><b>toggle-overview</b></p>
+<p>This toggles the &quot;page is visible on overview screen&quot; flag for the current page. This will not have an immediate effect, but it can be saved to an Info Script.</p>
+<p><b>toggle-skip</b></p>
+<p>This toggles the &quot;skip page when navigating with <b>goto-prev</b> and <b>goto-next</b>&quot; flag for the current page.</p>
+<p><b>video-pause</b></p>
+<p>In video playback mode, this pauses or unpauses playback.</p>
+<p><b>video-seek-backward-10</b>, <b>video-seek-backward-1</b>, <b>video-seek-forward-1</b>, <b>video-seek-forward-10</b></p>
+<p>In video playback mode, seek forward or backward by 1 or 10 seconds.</p>
+<p><b>video-step</b></p>
+<p>In video playback mode, if playback is paused, advance one frame in the video.</p>
+<p><b>video-stop</b></p>
+<p>In video playback mode, stop playback and return to normal page display mode.</p>
+<p><b>zoom-enter</b></p>
+<p>If not in zoom mode, enter zoom mode with the zoom level configured with the <b>-z</b>/<b>--zoom</b> option.</p>
+<p><b>zoom-exit</b></p>
+<p>If in zoom or box-zoom mode, leave that mode.</p>
+<p><b>zoom-in</b>, <b>zoom-out</b></p>
+<p>Slightly increase or decrease the current zoom level. This does not change the page's rendering resolution, it only zooms the visible part of the screen in or out, centered around the mouse cursor's position. Zoom mode is left automatically if the zoom level goes to down to 1x; conversely, zoom mode is entered when calling <b>zoom-in</b> while zoom mode is not active.</p>
+<p><b>zoom-pan</b></p>
+<p>If in zoom mode, the visible area of the page can be moved around with the mouse while the key or mouse button of the associated event is held down.</p>
+<p><b>zoom-update</b></p>
+<p>If in zoom mode, re-render the current page in a resolution that best fits the current zoom level, up to the limits of the graphics hardware or the <b>--maxzoom</b> setting. This only needs to be done explicitly when zooming with the <b>zoom-in</b> action; <b>zoom-enter</b> and <b>box-zoom</b> do this automatically.</p> <h2>BINDING SYNTAX</h2>
+<p>The arguments of the <b>-e</b>/<b>--bind</b> command-line option have the following basic syntax: <br/> <b></b><i>&lt;event&gt;</i> <i>[</i>,<i>&lt;event2&gt;...]</i> <i>&lt;operator&gt;</i> <i>&lt;action&gt;</i> <i>[</i>,<i>&lt;action2&gt;...]</i> <br/> In other words, it is a sequence of event names joined with commas, followed by an <i>operator</i> (see below) and a sequence of action names joined with commas. Multiple such binding statements can be combined into one argument by joining them with a semicolon (<b>;</b>).</p>
+<p>The used operator defines in which way the action list shall modify the bindings of the referenced events:</p>
+<p><b>=</b> (equals sign), <b>+=</b> (plus sign and equals sign)</p>
+<p>The specified actions will be <i>added</i> to the bindings of the specified events. In other words, <b>event=action1,action2</b> does exactly the same as <b>event=action1; event=action2</b>.</p>
+<p><b>:=</b> (colon and equals sign)</p>
+<p>The specified actions will <i>replace</i> the bindings of the specified events.</p>
+<p><b>-=</b> (minus sign and equals sign)</p>
+<p>The specified actions will be <i>removed</i> from the bindings of the specified events. For example, to make the <b>Esc</b> key in the default bindings not clear highlight boxes, but otherwise preserve its original functionality, <b>escape -= box-clear</b> can be used.</p>
+<p>Other than bindings, a statement can also contain one of the following special commands:</p>
+<p><b>clearall</b></p>
+<p>Clears <i>all</i> current bindings.</p>
+<p><b>defaults</b></p>
+<p>Discards all current bindings and (re-)establishes the default bindings.</p>
+<p><b>include </b><i>&lt;filename&gt;</i></p>
+<p>Loads and executes a control configuration file with a specified name.</p>
+<p>The syntax for the configuration files used with the <b>-E</b>/<b>--controls</b> option or <b>include</b> statement is exactly the same as for the ad-hoc configuration option, except that individual bindings can be written on individual lines instead of joining them together to a single long line with semicolons. In addition, everything following a hash sign (<b>#</b>) on a line will be ignored as a comment.</p>
+<p>One practical example for such a configuration file can be the following: The author of this program uses a cheap presentation remote control device that has four cursor keys, one &quot;enter&quot; key and a slider that switches between keyboard and mouse mode. Mouse mode works as expected, but what it does in keyboard mode is quite peculiar: the up and down keys act like Page-Up and Page-Down keys on a keyboard, the right arrow key sends the letter <b>B</b> to the computer, and the left key toggles between <b>Esc</b> and <b>F5</b> each time it's pressed. The following configuration file allows basic navigation and access to overview mode with this device:</p>
+
+<pre>      clearall  # don't use the default bindings
+      lmb = quit  # quit Impressive by clicking in mouse mode
+      # everything else uses keyboard mode:
+      return = overview-enter, overview-confirm  # toggle overview mode
+      escape, f5 = overview-prev, goto-prev
+      b = overview-next, goto-next
+      pageup = overview-up, goto-prev
+      pagedown = overview-down, goto-next</pre>
+<p>To get a better idea of how the control configuration system works in practice, it's recommended to study the output of <b>impressive --control-help</b> - this not only gives a concise overview of all events and actions, but also a full dump of Impressive's default bindings that can be used as a starting point for own customizations.</p> <h2>INFO SCRIPTS</h2>
+<p>Impressive offers a powerful way to customize individual presentations using so-called info scripts. An info script is a text file having the same name and located in the same directory as the presentation file itself, except for the additional suffix <b>.info</b>. Thus, a presentation file called <b>BrandNewProduct.pdf</b> would have a info script with the name <b>BrandNewProduct.pdf.info</b>. If multiple arguments were specified on the command line, the info script will be called just <b>.info</b> (a dot file, so to speak). If a directory name was specified as the only argument, either a file called <b></b><i>DirectoryName</i>.info or a file called <b>.info</b> <i>inside</i> the directory will be used, depending on whether a path separator was specified at the end of the directory name or not - Impressive simply appends <b>.info</b> to whatever the input path name was. <br/> In any case, the default file name can be overridden by the <b>-I</b> command line option.</p>
+<p>Info scripts are actually Python scripts with full access to Impressive's global data structures and functions. (It is possible, though heavily discouraged, to write real interactive applications using info scripts.) This has some good and bad side effects. The bad news first: The info scripts must be compatible with the Python version used by Impressive itself; it's best to write them in a way that's compatible with both Python 2.7 (with the <b>__future__</b> imports <b>print_function</b>, <b>unicode_literals</b> and <b>division</b>) and Python 3.x. Furthermore, there's no built-in security; in other words: <b>don't trust info scripts you received from somebody else.</b> The good news, however, is that they can modify a broad range of settings concerning Impressive. This manual will only cover the most basic ones.</p> <h2>PAGE PROPERTIES</h2>
+<p>The main part of an info script defines the properties of each page. At the moment, the following properties are defined:</p>
+<p><b>title</b></p>
+<p>Each page can have a title that is displayed in the Impressive window's title bar. If there is no title explicitly specified in the info script, the title of the page will be extracted from PDF metadata if pdftk is installed, or the image file name will be used if the presentation is an image slideshow.</p>
+<p><b>transition</b></p>
+<p>With this property, the transition class to be used for rendering the transition to this page (i.e. between the previous page and this page) can be specified. For pages lacking this property, random transitions will be chosen. A list of available transition classes can be obtained with <b>impressive -l</b>.</p>
+<p><b>transtime</b></p>
+<p>This property overrides the global transition time parameter (<b>-T</b> at the command line). It contains the integer time (in milliseconds) the transition to this page shall take.</p>
+<p><b>overview</b></p>
+<p>This property holds a boolean value (0/<b>False</b> or 1/<b>True</b>) that specifies whether the page shall be included in the overview page. If this property isn't specified, it is assumed to be <b>True</b>.</p>
+<p><b>skip</b></p>
+<p>This boolean property can be set to 1/<b>True</b> if the page shall be skipped during the presentation.
+<br/>
+Pages with <b>overview:True, skip:False</b> will be accessible both by cycling through the pages and using the overview page,
+<br/>
+pages with <b>overview:True, skip:True</b> will be silently skipped in the normal page cycle, but remain accessible from the overview page,
+<br/>
+pages with <b>overview:False, skip:False</b> will appear in the normal cycle, but not on the overview page
+<br/>
+and pages with <b>overview:False, skip:True</b> will not be accessible at all.</p>
+<p><b>next</b></p>
+<p>This property can be set to the number of the page that shall be shown after this page. This can be used to skip a lot of pages without setting the <b>skip</b> property on each of those, or to create a loop that can only be escaped by using the overview page or bookmarks.</p>
+<p><b>prev</b></p>
+<p>This property can be set to the number of the page that shall be shown when navigating from this page to the previous page (e.g. using the right mouse button or the <b>Page-Up</b> key in the default mappings).</p>
+<p><b>boxes</b></p>
+<p>This property stores a list of highlight box coordinates. Normally, there is no need to edit this by hand, as Impressive handles this automatically if the <b>S</b> key is pressed.</p>
+<p><b>timeout</b></p>
+<p>If a <b>timeout</b> property is present and the page is shown, Impressive will automatically switch to the next page after the specified number of milliseconds. Normally, the timeout will only be effective the first time the page is shown unless wrap mode is used (command-line option <b>-w</b> or <b>--wrap</b>). This restriction makes it possible to create self-running presentations with individual per-page timeouts.</p>
+<p><b>radius</b></p>
+<p>This property takes an integer value that, if defined, will be used to set a new spotlight radius every time the page is entered. This overrides the current setting as defined by the <b>--spot-radius</b> command line option or run-time adjustments. Note that the value is <i>not</i> reset to the default value after the page has been left again.</p>
+<p><b>darkness</b></p>
+<p>This property takes an integer or floating-point percentage value that, if defined, will be used to set the background darkness in spotlight or highlight box mode each time the page is entered. This overrides the current setting as defined by the <b>--darkness</b> command line option or run-time adjustments. Note that the value is <i>not</i> reset to the default value after the page has been left again.</p>
+<p><b>zoomdarkness</b></p>
+<p>This property takes an integer or floating-point percentage value that, if defined, will be used to set the background darkness in box-zoom mode each time the page is entered. This overrides the current setting as defined by the <b>--zoomdarkness</b> command line option or run-time adjustments. Note that the value is <i>not</i> reset to the default value after the page has been left again.</p>
+<p><b>comment</b></p>
+<p>This property can hold a string with a single line of text that will be displayed on screen while the page is shown. Display of this text can not be disabled.</p>
+<p><b>sound</b></p>
+<p>Specifies the file name of a sound file to be played (via MPlayer) when the page is first entered. Once started, the sound will be played until its end is reached, another sound or video is played, or Impressive is exited.</p>
+<p><b>video</b></p>
+<p>Specifies the file name of a video file to be played when the page is first entered. The video will be displayed full-screen. Any key or mouse click stops playback, except the cursor keys, which are used to seek in the video file, and space, which can be used to pause playback.
+<br/>
+Please not that this function is still somewhat experimental. It uses an external player application (MPlayer, or omxplayer on Raspberry Pi) to perform the actual playback, and embeds it into Impressive's window.</p>
+<p><b>always</b></p>
+<p>If this property is present and set to 1 or <b>True</b>, the media file specified in the <b>sound</b> or <b>video</b> properties will be played every time the page is entered, not just the first time.</p>
+<p><b>progress</b></p>
+<p>If this property is set to zero, the presentation progress bars (which are set up with the <b>-d</b>/<b>--duration</b>, <b>-q</b>/<b>--page-progress</b> or <b>-k</b>/<b>--auto-progress</b> command line switches) will not be shown on this page. In practice, it might be useful to hide the bar(s) from the first page so that they are not visible during the introduction.</p>
+<p><b>reset</b></p>
+<p>If this property is set to 1 or <b>True</b>, the timer will be reset each time this page is left, just as if the <b>R</b> has been pressed. If the special value 2 or <b>FirstTimeOnly</b> is used, the reset will only take place if the page was shown for the first time. Again, this is particularly useful on the first page: A combination of <b>progress:False, reset:FirstTimeOnly</b> makes it possible to set up the presentation long before it actually begins - the first page can be showed as long as desired, actual timing starts at the second page.</p>
+<p><b>rotate</b></p>
+<p>This property is a per-page override of the global <b>-r</b> command line option: It specifies how the page shall be rotated, in 90-degree steps clockwise.</p>
+<p><b>OnEnter</b>, <b>OnLeave</b>, <b>OnEnterOnce</b>, <b>OnLeaveOnce</b></p>
+<p>These properties can contain a Python callable (i.e. a function reference or lambda expression) that is executed when the page is entered or left. The <b>~Once</b> variants will only be executed when the page is entered or left for the first time. The callable must not take any arguments. This feature can be used to associate arbitrary Python code with specific pages, for example to execute external programs.
+<br/>
+<b>Warning:</b> Lambda expressions cannot be properly processed by the Info Script save function (<b>S</b> key). If Impressive encounters lambda expressions when saving, it will remove them. In addition, it will not overwrite the original info script, but generate an extra file that needs to be merged with the original script by hand.</p>
+<p><b>keys</b></p>
+<p>This property can be assigned a dictionary that maps alphanumerical keys to Python functions. For example, <b>'keys': { 'x': SomeFunction }</b> will invoke <b>SomeFunction()</b> if the lowercase character 'x' is typed while the page is displayed. Regarding the functions, the same restrictions as for the <b>OnEnter</b>/<b>OnLeave</b> family apply: the function must not take any parameters and lambda functions can not be saved. Also note that it is not possible to overwrite Impressive's pre-defined key bindings with this method.</p>
+<p><b>invert</b></p>
+<p>This property specifies whether the colors of that page shall be inverted in the same way the <b>--invert</b> command-line switch does. It overrides the <b>--invert</b> setting on a per-page basis: If set to <b>True</b>, the page will always be inverted; if set to <b>False</b>, the page will never be inverted even if <b>--invert</b> has been specified on the command line.</p>
+<p>Note that in Impressive versions prior to 0.11.0, the <b>transition</b> and <b>transtime</b> properties defined the transition from the current page to the next, not from the previous page to the current one.</p>
+<p>The properties are stored together in a Python dictionary called <b>PageProps</b>. The syntax looks like in this example:</p>
+
+<pre>  PageProps = {
+    1: {
+         'title': &quot;Title Page&quot;,
+         'transition': PagePeel,
+         'sound': &quot;background_music.mp3&quot;
+       },
+    2: {
+         'title': &quot;Another Page&quot;,
+         'timeout': 5000
+       }
+  }</pre>
+<p>The PageProps definition (and <b>only</b> the PageProps definition) will be rewritten by Impressive if the <b>S</b> key is pressed. User-defined PageProps entries will also be left untouched, except for some pretty-printing.</p> <h2>GLOBAL PRESENTATION PROPERTIES</h2>
+<p>The name of the presentation is shown in the title bar of the Impressive window (if not in fullscreen mode). By default, the file name or (if available) PDF metadata title will be used for this purpose, but the presentation title can also be explicitly set by overwriting the <b>DocumentTitle</b> variable: <br/> <b> DocumentTitle = &quot;My Presentation&quot;</b></p>
+<p>Another useful variable, <b>AvailableTransitions</b>, contains a list of all transition classes that may be used for randomly assigning transitions to pages lacking the <b>transition</b> property. Thus, if a certain transition is undesired (either because of personal dislike or because it shall be used exclusively on pages where it is manually assigned using <b>PageProps</b>), something like the following can be written: <br/> <b> AvailableTransitions.remove(WipeBlobs)</b> <br/> On the other side, it's possible to activate transitions that are not enabled by default: <br/> <b> AvailableTransitions += [SlideUp, SlideDown]</b> <br/> Alternatively, <b>AvailableTransitions</b> can be completely overwritten to have the same transition (or set of transitions) assigned to all pages: <br/> <b> AvailableTransitions = [Crossfade]</b></p> <h2>OPTION OVERRIDES</h2>
+<p>Another use of info scripts is overriding the default or command-line settings on a per-file basis. This can be done by simply overwriting one of the variables that are defined at the beginning of <b>impressive.py</b>. Each of these variables corresponds either to a command-line setting, or to some constant related to visual appearance or performance. So, for example, to force fullscreen mode for a presentation, write <br/> <b> Fullscreen = True</b></p> <h2>WORKING DIRECTORIES</h2>
+<p>The working directory while executing the info scripts themselves is always the directory in which the info script is stored in.</p>
+<p>The base directory for external actions that originate from Page Properties or PDF hyperlinks is always the directory of the PDF or image file this page belongs to. In other words, if e.g. <b>'sound': &quot;music.mp3&quot;</b> is written in the info script for one page of <b>presentation.pdf</b>, the file <b>music.mp3</b> is expected to be located in the same directory as <b>presentation.pdf</b>.</p> <h2>AUTHOR</h2>
+<p>Impressive and its documentation has been written mainly by Martin J. Fiedler &lt;martin.fiedler@gmx.net&gt;, with small portions of the code written by external contributors. See the source code file for details.</p> <h2>REPORTING BUGS</h2>
+<p>Report bugs to to &lt;martin.fiedler@gmx.net&gt;.</p>

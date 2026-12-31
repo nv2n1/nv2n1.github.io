@@ -5357,9 +5357,9 @@
 {"id": 296400, "section": "1", "name": "hp-systray", "url": "/docs/linux/man/1-hp-systray/", "title": "hp-systray(1)", "description": "hp-systray – System Tray Status Service"}
 {"id": 296401, "section": "1", "name": "hp-testpage", "url": "/docs/linux/man/1-hp-testpage/", "title": "hp-testpage(1)", "description": "Print a tespage to a printer. Prints a summary of device information and shows the printer's margins."}
 {"id": 296402, "section": "1", "name": "hp-timedate", "url": "/docs/linux/man/1-hp-timedate/", "title": "hp-timedate(1)", "description": "Set the time and date on an HP Officejet all-in-one device using the PC time and date."}
-{"id": 296403, "section": "1", "name": "hp-toolbox", "url": "/docs/linux/man/1-hp-toolbox/", "title": "hp-toolbox(1)", "description": "hp-toolbox – HP Device Manager"}
+{"id": 296403, "section": "1", "name": "hp-toolbox", "url": "/docs/linux/man/1-hp-toolbox/", "title": "hp-toolbox(1)", "description": "The HP Device Manager (aka \"Toolbox\") for HPLIP supported devices. Provides access to status, tools, and supplies levels."}
 {"id": 296404, "section": "1", "name": "hp-unload", "url": "/docs/linux/man/1-hp-unload/", "title": "hp-unload(1)", "description": "hp-unload – Photo Card Access Utility"}
-{"id": 296405, "section": "1", "name": "hp-wificonfig", "url": "/docs/linux/man/1-hp-wificonfig/", "title": "hp-wificonfig(1)", "description": "hp-wificonfig – Wifi Configuration Utility"}
+{"id": 296405, "section": "1", "name": "hp-wificonfig", "url": "/docs/linux/man/1-hp-wificonfig/", "title": "hp-wificonfig(1)", "description": "Wifi/Wireless/802.11 configuration utility for HPLIP supported printers. (Note: Only select wireless capable printers are supported by this utility)."}
 {"id": 296406, "section": "1", "name": "hp2ps", "url": "/docs/linux/man/1-hp2ps/", "title": "hp2ps(1)", "description": "hp2ps – convert a heap profile to a POSTSCRIPT graph"}
 {"id": 296407, "section": "1", "name": "hpcd", "url": "/docs/linux/man/1-hpcd/", "title": "hpcd(1)", "description": "hpcd – change directory on an HFS+ volume"}
 {"id": 296408, "section": "1", "name": "hpcopy", "url": "/docs/linux/man/1-hpcopy/", "title": "hpcopy(1)", "description": "hpcopy – copy files from an HFS+ volume"}
@@ -5394,7 +5394,7 @@
 {"id": 296437, "section": "1", "name": "hrancid", "url": "/docs/linux/man/1-hrancid/", "title": "hrancid(1)", "description": "rancid – Cisco configuration filter"}
 {"id": 296438, "section": "1", "name": "hsmarkdown", "url": "/docs/linux/man/1-hsmarkdown/", "title": "hsmarkdown(1)", "description": ""}
 {"id": 296439, "section": "1", "name": "hspell", "url": "/docs/linux/man/1-hspell/", "title": "hspell(1)", "description": "hspell – Hebrew spellchecker"}
-{"id": 296440, "section": "1", "name": "hstr", "url": "/docs/linux/man/1-hstr/", "title": "hstr(1)", "description": "hh – easily view, navigate, sort and use your command history with shell history suggest box."}
+{"id": 296440, "section": "1", "name": "hstr", "url": "/docs/linux/man/1-hstr/", "title": "hstr(1)", "description": "hstr – easily view, navigate, sort and use your command history with shell history suggest box."}
 {"id": 296441, "section": "1", "name": "htags", "url": "/docs/linux/man/1-htags/", "title": "htags(1)", "description": "htags – generate a hypertext from a set of source files"}
 {"id": 296442, "section": "1", "name": "htcopy", "url": "/docs/linux/man/1-htcopy/", "title": "htcopy(1)", "description": "htcopy – HTTP client with LCGDM extensions"}
 {"id": 296443, "section": "1", "name": "htcp", "url": "/docs/linux/man/1-htcp/", "title": "htcp(1)", "description": "htcp, htmv, htrm, htls, htll, htmkdir, htfind, htping – file transfers and queries via HTTP/HTTPS/SiteCast"}
@@ -5440,14 +5440,14 @@
 {"id": 296483, "section": "1", "name": "htsfile", "url": "/docs/linux/man/1-htsfile/", "title": "htsfile(1)", "description": "htsfile – identify high-throughput sequencing data files"}
 {"id": 296484, "section": "1", "name": "htsserver", "url": "/docs/linux/man/1-htsserver/", "title": "htsserver(1)", "description": "htsserver – offline browser server : copy websites to a local directory"}
 {"id": 296485, "section": "1", "name": "htstat", "url": "/docs/linux/man/1-htstat/", "title": "htstat(1)", "description": "htstat – returns statistics on the document and word databases, much like the -s option to htdig or htmerge."}
-{"id": 296486, "section": "1", "name": "http", "url": "/docs/linux/man/1-http/", "title": "http(1)", "description": "httpie – CLI, cURL-like tool for humans"}
+{"id": 296486, "section": "1", "name": "http", "url": "/docs/linux/man/1-http/", "title": "http(1)", "description": "http"}
 {"id": 296487, "section": "1", "name": "httpcfg", "url": "/docs/linux/man/1-httpcfg/", "title": "httpcfg(1)", "description": "httpcfg – Mono Certificate Management for HttpListener"}
 {"id": 296488, "section": "1", "name": "httping", "url": "/docs/linux/man/1-httping/", "title": "httping(1)", "description": "httping – measure the latency and throughput of a webserver"}
 {"id": 296489, "section": "1", "name": "httpry", "url": "/docs/linux/man/1-httpry/", "title": "httpry(1)", "description": "httpry – HTTP logging and information retrieval tool"}
-{"id": 296490, "section": "1", "name": "https", "url": "/docs/linux/man/1-https/", "title": "https(1)", "description": "httpie – CLI, cURL-like tool for humans"}
+{"id": 296490, "section": "1", "name": "https", "url": "/docs/linux/man/1-https/", "title": "https(1)", "description": "https"}
 {"id": 296491, "section": "1", "name": "httrack", "url": "/docs/linux/man/1-httrack/", "title": "httrack(1)", "description": "httrack – offline browser : copy websites to a local directory"}
 {"id": 296492, "section": "1", "name": "httxt2dbm", "url": "/docs/linux/man/1-httxt2dbm/", "title": "httxt2dbm(1)", "description": "httxt2dbm – Generate dbm files for use with RewriteMap"}
-{"id": 296493, "section": "1", "name": "hub", "url": "/docs/linux/man/1-hub/", "title": "hub(1)", "description": "hub – git + hub = github"}
+{"id": 296493, "section": "1", "name": "hub", "url": "/docs/linux/man/1-hub/", "title": "hub(1)", "description": "hub – make git easier with GitHub"}
 {"id": 296494, "section": "1", "name": "hugin", "url": "/docs/linux/man/1-hugin/", "title": "hugin(1)", "description": "hugin – Hugin panorama creator"}
 {"id": 296495, "section": "1", "name": "hugin_hdrmerge", "url": "/docs/linux/man/1-hugin_hdrmerge/", "title": "hugin_hdrmerge(1)", "description": "hugin_hdrmerge – Merge overlapping images"}
 {"id": 296496, "section": "1", "name": "hugin_stitch_project", "url": "/docs/linux/man/1-hugin_stitch_project/", "title": "hugin_stitch_project(1)", "description": "hugin_stitch_project – Stitch a hugin project"}
@@ -5470,9 +5470,9 @@
 {"id": 296513, "section": "1", "name": "hwloc-info", "url": "/docs/linux/man/1-hwloc-info/", "title": "hwloc-info(1)", "description": "hwloc-info – Show some information about some objects, a topology or supported features"}
 {"id": 296514, "section": "1", "name": "hwloc-patch", "url": "/docs/linux/man/1-hwloc-patch/", "title": "hwloc-patch(1)", "description": "hwloc-patch – Apply a topology difference to an existing XML topology"}
 {"id": 296515, "section": "1", "name": "hwloc-ps", "url": "/docs/linux/man/1-hwloc-ps/", "title": "hwloc-ps(1)", "description": "hwloc-ps – List currently-running processes or threads that are bound"}
-{"id": 296516, "section": "1", "name": "hydra", "url": "/docs/linux/man/1-hydra/", "title": "hydra(1)", "description": "hydra – a very fast network logon cracker which support many different services"}
+{"id": 296516, "section": "1", "name": "hydra", "url": "/docs/linux/man/1-hydra/", "title": "hydra(1)", "description": "hydra – a very fast network logon cracker which supports many different services"}
 {"id": 296517, "section": "1", "name": "hyperxmp-add-bytecount", "url": "/docs/linux/man/1-hyperxmp-add-bytecount/", "title": "hyperxmp-add-bytecount(1)", "description": "hyperxmp-add-bytecount – adds/updates byteCount specification in XMP packet in PDF file."}
-{"id": 296518, "section": "1", "name": "hypothesis", "url": "/docs/linux/man/1-hypothesis/", "title": "hypothesis(1)", "description": ""}
+{"id": 296518, "section": "1", "name": "hypothesis", "url": "/docs/linux/man/1-hypothesis/", "title": "hypothesis(1)", "description": "hypothesis – helper tool for property-based testing"}
 {"id": 296519, "section": "1", "name": "hzip", "url": "/docs/linux/man/1-hzip/", "title": "hzip(1)", "description": "hunzip – compress and encrypt dictionary files"}
 {"id": 296520, "section": "1", "name": "i", "url": "/docs/linux/man/1-i/", "title": "i(1)", "description": "i.zc – Zero-crossing \"edge detection\" raster function for image processing."}
 {"id": 296521, "section": "1", "name": "i2f", "url": "/docs/linux/man/1-i2f/", "title": "i2f(1)", "description": "i2f – Write FITS files from IRAF image files"}
@@ -5481,7 +5481,7 @@
 {"id": 296524, "section": "1", "name": "i3-msg", "url": "/docs/linux/man/1-i3-msg/", "title": "i3-msg(1)", "description": "i3-msg – send messages to i3 window manager"}
 {"id": 296525, "section": "1", "name": "i3-wsbar", "url": "/docs/linux/man/1-i3-wsbar/", "title": "i3-wsbar(1)", "description": "i3-wsbar – sample implementation of a standalone workspace bar"}
 {"id": 296526, "section": "1", "name": "i3", "url": "/docs/linux/man/1-i3/", "title": "i3(1)", "description": "i3 – an improved tiling window manager"}
-{"id": 296527, "section": "1", "name": "i3lock", "url": "/docs/linux/man/1-i3lock/", "title": "i3lock(1)", "description": "i3lock – slightly improved version of slock"}
+{"id": 296527, "section": "1", "name": "i3lock", "url": "/docs/linux/man/1-i3lock/", "title": "i3lock(1)", "description": "i3lock – improved screen locker"}
 {"id": 296528, "section": "1", "name": "i3status", "url": "/docs/linux/man/1-i3status/", "title": "i3status(1)", "description": "i3status – Generates a status line for i3bar, dzen2, xmobar or lemonbar"}
 {"id": 296529, "section": "1", "name": "i686-pc-mingw32-addr2line", "url": "/docs/linux/man/1-i686-pc-mingw32-addr2line/", "title": "i686-pc-mingw32-addr2line(1)", "description": "addr2line – convert addresses into file names and line numbers."}
 {"id": 296530, "section": "1", "name": "i686-pc-mingw32-ar", "url": "/docs/linux/man/1-i686-pc-mingw32-ar/", "title": "i686-pc-mingw32-ar(1)", "description": "ar – create, modify, and extract from archives"}
@@ -5523,7 +5523,7 @@
 {"id": 296566, "section": "1", "name": "i686-w64-mingw32-nm", "url": "/docs/linux/man/1-i686-w64-mingw32-nm/", "title": "i686-w64-mingw32-nm(1)", "description": "nm – list symbols from object files"}
 {"id": 296567, "section": "1", "name": "i686-w64-mingw32-objcopy", "url": "/docs/linux/man/1-i686-w64-mingw32-objcopy/", "title": "i686-w64-mingw32-objcopy(1)", "description": "objcopy – copy and translate object files"}
 {"id": 296568, "section": "1", "name": "i686-w64-mingw32-objdump", "url": "/docs/linux/man/1-i686-w64-mingw32-objdump/", "title": "i686-w64-mingw32-objdump(1)", "description": "objdump – display information from object files"}
-{"id": 296569, "section": "1", "name": "i686-w64-mingw32-pkg-config", "url": "/docs/linux/man/1-i686-w64-mingw32-pkg-config/", "title": "i686-w64-mingw32-pkg-config(1)", "description": "pkg-config – Return metainformation about installed libraries"}
+{"id": 296569, "section": "1", "name": "i686-w64-mingw32-pkg-config", "url": "/docs/linux/man/1-i686-w64-mingw32-pkg-config/", "title": "i686-w64-mingw32-pkg-config(1)", "description": "pkgconf – a system for configuring build dependency information"}
 {"id": 296570, "section": "1", "name": "i686-w64-mingw32-ranlib", "url": "/docs/linux/man/1-i686-w64-mingw32-ranlib/", "title": "i686-w64-mingw32-ranlib(1)", "description": "ranlib – generate an index to an archive"}
 {"id": 296571, "section": "1", "name": "i686-w64-mingw32-readelf", "url": "/docs/linux/man/1-i686-w64-mingw32-readelf/", "title": "i686-w64-mingw32-readelf(1)", "description": "readelf – display information about ELF files"}
 {"id": 296572, "section": "1", "name": "i686-w64-mingw32-size", "url": "/docs/linux/man/1-i686-w64-mingw32-size/", "title": "i686-w64-mingw32-size(1)", "description": "size – list section sizes and total size of binary files"}
@@ -5588,7 +5588,7 @@
 {"id": 296631, "section": "1", "name": "icepatch2server", "url": "/docs/linux/man/1-icepatch2server/", "title": "icepatch2server(1)", "description": "icepatch2server – The IcePatch2 server."}
 {"id": 296632, "section": "1", "name": "icestormadmin", "url": "/docs/linux/man/1-icestormadmin/", "title": "icestormadmin(1)", "description": "icestormadmin – The IceStorm administration tool."}
 {"id": 296633, "section": "1", "name": "icestormmigrate", "url": "/docs/linux/man/1-icestormmigrate/", "title": "icestormmigrate(1)", "description": "icestormmigrate – Utility for migration of IceStorm database."}
-{"id": 296634, "section": "1", "name": "icewm", "url": "/docs/linux/man/1-icewm/", "title": "icewm(1)", "description": "icewm – lightweight X11 window manager"}
+{"id": 296634, "section": "1", "name": "icewm", "url": "/docs/linux/man/1-icewm/", "title": "icewm(1)", "description": "icewm [OPTIONS]"}
 {"id": 296635, "section": "1", "name": "icns2png", "url": "/docs/linux/man/1-icns2png/", "title": "icns2png(1)", "description": "icns2png – convert Mac OS icns files to png images"}
 {"id": 296636, "section": "1", "name": "ico", "url": "/docs/linux/man/1-ico/", "title": "ico(1)", "description": "ico – animate an icosahedron or other polyhedron"}
 {"id": 296637, "section": "1", "name": "icontainer2icns", "url": "/docs/linux/man/1-icontainer2icns/", "title": "icontainer2icns(1)", "description": "icontainer2icns – extract icns files from icontainers"}
@@ -5623,7 +5623,7 @@
 {"id": 296666, "section": "1", "name": "ideviceenterrecovery", "url": "/docs/linux/man/1-ideviceenterrecovery/", "title": "ideviceenterrecovery(1)", "description": "ideviceenterrecovery – Make a device enter recovery mode."}
 {"id": 296667, "section": "1", "name": "ideviceimagemounter", "url": "/docs/linux/man/1-ideviceimagemounter/", "title": "ideviceimagemounter(1)", "description": "ideviceimagemounter – Mount, list, or unmount a disk image on the device."}
 {"id": 296668, "section": "1", "name": "ideviceinfo", "url": "/docs/linux/man/1-ideviceinfo/", "title": "ideviceinfo(1)", "description": "ideviceinfo – Show information about the first connected device."}
-{"id": 296669, "section": "1", "name": "ideviceinstaller", "url": "/docs/linux/man/1-ideviceinstaller/", "title": "ideviceinstaller(1)", "description": "ideviceinstaller – Manage iDevice apps"}
+{"id": 296669, "section": "1", "name": "ideviceinstaller", "url": "/docs/linux/man/1-ideviceinstaller/", "title": "ideviceinstaller(1)", "description": "ideviceinstaller – Manage apps on iOS devices."}
 {"id": 296670, "section": "1", "name": "idevicename", "url": "/docs/linux/man/1-idevicename/", "title": "idevicename(1)", "description": "idevicename – Display the device name or set it to NAME if specified."}
 {"id": 296671, "section": "1", "name": "idevicepair", "url": "/docs/linux/man/1-idevicepair/", "title": "idevicepair(1)", "description": "idevicepair – Manage host pairings with devices and usbmuxd."}
 {"id": 296672, "section": "1", "name": "ideviceprovision", "url": "/docs/linux/man/1-ideviceprovision/", "title": "ideviceprovision(1)", "description": "ideviceprovision – Manage provisioning profiles on a device."}
@@ -5671,12 +5671,12 @@
 {"id": 296714, "section": "1", "name": "im-launch", "url": "/docs/linux/man/1-im-launch/", "title": "im-launch(1)", "description": "im-launch – launch input method and execute session program"}
 {"id": 296715, "section": "1", "name": "im", "url": "/docs/linux/man/1-im/", "title": "im(1)", "description": "im – run Instance Messenger, the Tkinter twisted.words client"}
 {"id": 296716, "section": "1", "name": "imageinfo", "url": "/docs/linux/man/1-imageinfo/", "title": "imageinfo(1)", "description": "imageinfo – display selected image information"}
-{"id": 296717, "section": "1", "name": "imageryintro", "url": "/docs/linux/man/1-imageryintro/", "title": "imageryintro(1)", "description": ""}
+{"id": 296717, "section": "1", "name": "imageryintro", "url": "/docs/linux/man/1-imageryintro/", "title": "imageryintro(1)", "description": "imageryintro"}
 {"id": 296718, "section": "1", "name": "imagetops", "url": "/docs/linux/man/1-imagetops/", "title": "imagetops(1)", "description": "imagetops – generic image to ps filter"}
 {"id": 296719, "section": "1", "name": "imake", "url": "/docs/linux/man/1-imake/", "title": "imake(1)", "description": "imake – C preprocessor interface to the make utility"}
 {"id": 296720, "section": "1", "name": "imapfilter", "url": "/docs/linux/man/1-imapfilter/", "title": "imapfilter(1)", "description": "imapfilter – mail filter"}
 {"id": 296721, "section": "1", "name": "imapsync", "url": "/docs/linux/man/1-imapsync/", "title": "imapsync(1)", "description": ""}
-{"id": 296722, "section": "1", "name": "imcat", "url": "/docs/linux/man/1-imcat/", "title": "imcat(1)", "description": "imcat – List catalog stars in FITS and IRAF image files"}
+{"id": 296722, "section": "1", "name": "imcat", "url": "/docs/linux/man/1-imcat/", "title": "imcat(1)", "description": "imcat – display mail/news message"}
 {"id": 296723, "section": "1", "name": "img2dcm", "url": "/docs/linux/man/1-img2dcm/", "title": "img2dcm(1)", "description": "img2dcm – Convert standard image formats into DICOM format"}
 {"id": 296724, "section": "1", "name": "img2google", "url": "/docs/linux/man/1-img2google/", "title": "img2google(1)", "description": "img2google – Create Google Earth KML overlay tiles from bathymetry Mercator img grid"}
 {"id": 296725, "section": "1", "name": "img2grd", "url": "/docs/linux/man/1-img2grd/", "title": "img2grd(1)", "description": "img2grd – Extract subset of img file in Mercator or Geographic format"}
@@ -5692,7 +5692,7 @@
 {"id": 296735, "section": "1", "name": "imhead", "url": "/docs/linux/man/1-imhead/", "title": "imhead(1)", "description": "imhead – Print FITS or IRAF image header"}
 {"id": 296736, "section": "1", "name": "imlib-config", "url": "/docs/linux/man/1-imlib-config/", "title": "imlib-config(1)", "description": "imlib-config – Display Imlib and GDK-Imlib Library Configuration"}
 {"id": 296737, "section": "1", "name": "imlib_config", "url": "/docs/linux/man/1-imlib_config/", "title": "imlib_config(1)", "description": "imlib_config – Imlib Configuration Editor"}
-{"id": 296738, "section": "1", "name": "implantisomd5", "url": "/docs/linux/man/1-implantisomd5/", "title": "implantisomd5(1)", "description": "implantisomd5 — implant an MD5 checksum in an ISO9660 image"}
+{"id": 296738, "section": "1", "name": "implantisomd5", "url": "/docs/linux/man/1-implantisomd5/", "title": "implantisomd5(1)", "description": "implantisomd5 – implant an MD5 checksum in an ISO9660 image"}
 {"id": 296739, "section": "1", "name": "import-ferm", "url": "/docs/linux/man/1-import-ferm/", "title": "import-ferm(1)", "description": "import-ferm – import existing firewall rules into ferm"}
 {"id": 296740, "section": "1", "name": "import-im6", "url": "/docs/linux/man/1-import-im6/", "title": "import-im6(1)", "description": "import – saves any visible window on an X server and outputs it as an image file. You can capture a single window, the entire screen, or any rectangular portion of the screen."}
 {"id": 296741, "section": "1", "name": "import-im6-q16", "url": "/docs/linux/man/1-import-im6-q16/", "title": "import-im6-q16(1)", "description": "import – saves any visible window on an X server and outputs it as an image file. You can capture a single window, the entire screen, or any rectangular portion of the screen."}

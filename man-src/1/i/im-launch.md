@@ -8,17 +8,20 @@ url: "/docs/linux/man/1-im-launch/"
 description: "im-launch – launch input method and execute session program"
 ---
 
-<p> im-launch &#8211; launch input method and execute session program </p>
-<h2>SYNOPSIS</h2>
-<dl>
-<dt><code>im-launch </code><i>SESSION-PROGRAM</i></dt>
-</dl>
-<h2>DESCRIPTION</h2>
-<p> The <code>im-launch</code> command is used to start a input method framework server daemon such as <code>ibus-daemon</code>, set up the appropriate environment variables for the client programs, and execute <i>SESSION-PROGRAM</i> such as <code>x-session-manager</code>. </p>
-<p> This command is usually not invoked from the console of a normal user but is normally invoked by the <code>/etc/X11/Xsession.d/70im-config_launch</code>. </p>
-<h2>TROUBLESHOOT</h2>
-<p> If you have any problem, see the first part of <code>~/.xsession-errors</code> and look for the cause. If you are running <code>im-config</code> while Debian (sid) system is undergoing a major library transition, you may need to manually set up <code>~/.xinputrc</code> with adjusted library version number etc. Please file a bug report to the im-config package using reportbug(1) describing your resolution experience. </p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/8-im-config/">im-config</a>(8),</code> <code>/usr/share/doc/im-config/README.Debian.gz</code></p>
-<h2>AUTHOR</h2>
-<p> This manual page was written by Aron Xu &lt;aron [at] debian.org&gt;, and Osamu Aoki &lt;osamu [at] debian.org&gt; for the Debian GNU/Linux system (but may be used by others). </p>
+<p>im-launch – launch input method and execute session program</p> <h2>SYNOPSIS</h2>
+<dl> 
+<dt><b>im-launch <i>SESSION-PROGRAM</i></b></dt> 
+
+</dl><h2>DESCRIPTION</h2>
+<p>The <b>im-launch</b> command is used to start a input method framework server daemon such as <b>ibus-daemon</b>, set up the appropriate environment variables for the client programs, and execute <i>SESSION-PROGRAM</i> such as <b>x-session-manager</b>.</p>
+<p>This command is usually not invoked from the console of a normal user but is normally invoked by the <b>/etc/X11/Xsession.d/70im-config_launch</b>.</p>
+ <h2>TROUBLESHOOT</h2>
+<p>If you have any problem, see the output of:</p>
+<p> <br/> journalctl -b -t im-config</p>
+<p>If you experience problem around keyboard input, please file a bug report to the im-config package using reportbug(1) which automatically adds above output.</p>
+<p>You can disable <b>im-config</b> as:</p>
+<p> <br/> im-config -n none</p>
+<p>You may need to configure system manually using <b>~/.xinputrc</b> etc.</p>
+ <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/8-im-config/">im-config</a>(8),</b> <b>/usr/share/doc/im-config/README.Debian</b></p> <h2>AUTHOR</h2>
+<p>This manual page was written by Aron Xu &lt;aron@debian.org&gt;, and Osamu Aoki &lt;osamu@debian.org&gt; for the Debian GNU/Linux system (but may be used by others).</p>
