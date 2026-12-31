@@ -7,58 +7,32 @@ url: "/docs/linux/man/1-csv2ods/"
 description: "csv2ods – Create OpenDocument spreadsheet from comma separated values"
 ---
 
-<p>csv2ods &#8211; Create OpenDocument spreadsheet from comma separated values</p>
-<h2>Synopsis</h2>
-<dl>
-<dt> <code>csv2ods</code> -i&nbsp;<i>file.csv</i> -o&nbsp;<i>file.ods</i></dt></dl>
-<h2>Description</h2>
-<dd>This program reads a file in CSV format &#8211; table of columns delimited by commas, tabs or any other character. It then creates a spreadsheet. If a value looks like a number the cell is formatted as a number as well.</dd>
-<h2>Options</h2>
-<p> --version</p>
-<dl>
-<dd> Show program&#8217;s version number and exit</dd></dl>
-<p> -h, --help</p>
-<dl>
-<dd> Show help message and exit</dd></dl>
-<p> -i <i>INPUT</i>, --input=<i>INPUT</i></p>
-<dl>
-<dd> File input in csv.</dd></dl>
-<p> -o <i>OUTPUT</i>, --output=<i>OUTPUT</i></p>
-<dl>
-<dd> File output in ods.</dd></dl>
-<p> -d <i>DELIMITER</i>, --delimiter=<i>DELIMITER</i></p>
-<dl>
-<dd> Specifies a one-character string to use as the field separator. It defaults to &quot;,&quot;.</dd></dl>
-<p> -c <i>ENCODING</i>, --encoding=<i>ENCODING</i></p>
-<dl>
-<dd> Specifies the encoding the file csv. It defaults to utf-8.</dd></dl>
-<p> -t <i>TABLENAME</i>, --table=<i>TABLENAME</i></p>
-<dl>
-<dd> The table name in the output file.</dd></dl>
-<p> -s <i>SKIPINITIALSPACE</i>, --skipinitialspace=<i>SKIPINITIALSPACE</i></p>
-<dl>
-<dd> Specifies how to interpret whitespace which immediately follows a delimiter. It defaults to False, which means that whitespace immediately following a delimiter is part of the following field.</dd></dl>
-<p> -l <i>LINETERMINATOR</i>, --lineterminator=<i>LINETERMINATOR</i></p>
-<dl>
-<dd> Specifies the character sequence which should terminate rows.</dd></dl>
-<p> -q <i>QUOTING</i>, --quoting=<i>QUOTING</i></p>
-<dl>
-<dd> It can take on any of the following module constants: 0 = QUOTE_MINIMAL means only when required, for example, when a field contains either the quotechar or the delimiter. 1 = QUOTE_ALL means that quotes are always placed around fields. 2 = QUOTE_NONNUMERIC means that quotes are always placed around fields which do not parse as integers or floating point numbers. 3 = QUOTE_NONE means that quotes are never placed around fields. It defaults is QUOTE_MINIMAL.</dd></dl>
-<p> -e <i>ESCAPECHAR</i>, --escapechar=<i>ESCAPECHAR</i></p>
-<dl>
-<dd> Specifies a one-character string used to escape the delimiter when quoting is set to QUOTE_NONE.</dd></dl>
-<p> -r <i>QUOTECHAR</i>, --quotechar=<i>QUOTECHAR</i></p>
-<dl>
-<dd> Specifies a one-character string to use as the quoting character. It defaults to &quot;.</dd></dl>
-<h2>Example</h2>
-<dl>
-
-<pre>
-csv2ods -i /etc/passwd -o accounts.odt -d:
-</pre>
-<p> </dl>
-<p> </p>
-<h2>Author</h2>
-<p> <code>Agustin Henze</code> &lt;agustinhenze at gmail.com&gt;</p>
-<dl>
-<dd> Original author of csv-ods.py</dd></dl>
+<p>csv2ods – Create OpenDocument spreadsheet from comma separated values</p> <h2>SYNOPSIS</h2>
+<pre><code>csv2ods -i file.csv -o file.ods</code></pre><h2>DESCRIPTION</h2>
+<p>This program reads a file in CSV format - table of columns delimited by commas, tabs or any other character. It then creates a spreadsheet. If a value looks like a number the cell is formatted as a number as well.</p> <h2>OPTIONS</h2>
+<p>--version</p>
+<p>Show program's version number and exit</p>
+<p>-h, --help</p>
+<p>Show help message and exit</p>
+<p>-i <i>INPUT</i>, --input=<i>INPUT</i></p>
+<p>File input in csv.</p>
+<p>-o <i>OUTPUT</i>, --output=<i>OUTPUT</i></p>
+<p>File output in ods.</p>
+<p>-d <i>DELIMITER</i>, --delimiter=<i>DELIMITER</i></p>
+<p>Specifies a one-character string to use as the field separator. It defaults to &quot;,&quot;.</p>
+<p>-c <i>ENCODING</i>, --encoding=<i>ENCODING</i></p>
+<p>Specifies the encoding the file csv. It defaults to utf-8.</p>
+<p>-t <i>TABLENAME</i>, --table=<i>TABLENAME</i></p>
+<p>The table name in the output file.</p>
+<p>-s <i>SKIPINITIALSPACE</i>, --skipinitialspace=<i>SKIPINITIALSPACE</i></p>
+<p>Specifies how to interpret whitespace which immediately follows a delimiter. It defaults to False, which means that whitespace immediately following a delimiter is part of the following field.</p>
+<p>-l <i>LINETERMINATOR</i>, --lineterminator=<i>LINETERMINATOR</i></p>
+<p>Specifies the character sequence which should terminate rows.</p>
+<p>-q <i>QUOTING</i>, --quoting=<i>QUOTING</i></p>
+<p>It can take on any of the following module constants: 0 = QUOTE_MINIMAL means only when required, for example, when a field contains either the quotechar or the delimiter. 1 = QUOTE_ALL means that quotes are always placed around fields. 2 = QUOTE_NONNUMERIC means that quotes are always placed around fields which do not parse as integers or floating point numbers. 3 = QUOTE_NONE means that quotes are never placed around fields. It defaults is QUOTE_MINIMAL.</p>
+<p>-e <i>ESCAPECHAR</i>, --escapechar=<i>ESCAPECHAR</i></p>
+<p>Specifies a one-character string used to escape the delimiter when quoting is set to QUOTE_NONE.</p>
+<p>-r <i>QUOTECHAR</i>, --quotechar=<i>QUOTECHAR</i></p>
+<p>Specifies a one-character string to use as the quoting character. It defaults to &quot;.</p> <h2>EXAMPLE</h2> <pre>csv2ods -i /etc/passwd -o accounts.odt -d:</pre> <h2>AUTHOR</h2>
+<p><b>Agustin Henze</b> &lt;agustinhenze at gmail.com&gt;</p>
+<p>Original author of csv-ods.py</p>

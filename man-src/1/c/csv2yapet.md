@@ -8,139 +8,51 @@ url: "/docs/linux/man/1-csv2yapet/"
 description: "csv2yapet – convert CSV file to YAPET file"
 ---
 
-<p> csv2yapet &#8211; convert CSV file to YAPET file </p>
-<h2>SYNOPSIS</h2>
-<dl>
-<dt> <code>csv2yapet</code> [[<code>-c</code>] | [<code>-h</code>] | [<code>-V</code>]] [<code>-p</code>&nbsp;{<i>password</i>}] [<code>-q</code>] [<code>-s</code>&nbsp;{<i>separator</i>}] {<i>src</i>} {<i>dst</i>}</dt></dl>
-<h2>DESCRIPTION</h2>
-<dd>Convert a CSV file <i>src</i> to an YAPET file <i>dst</i>. The default character for delimiting the fields is &#8216;,&#8217; (comma) unless specified otherwise on the command line by providing the <code>-s</code> option (refer to the section called &#8220;OPTIONS&#8221;). </dd>
-<p> Fields containing the field separator character have to be enclosed in double quotes (&quot;). </p>
-<p> In order to convert a double quote character it has to be preceded by another double quote character (see the section called &#8220;EXAMPLES&#8221;). </p>
-<p> The following table describes the fields of the source CSV file as expected by <code>csv2yapet</code>: </p>
-<p> <code>Table 1. Source file format</code> </p>
-<table BORDER WIDTH=100%>
-<tr VALIGN=top>
-<td ALIGN=center><code> Column # </code></td>
-<td><code> YAPET Record Field </code></td>
-<td><code> Maximum size in bytes </code>
-</td>
-</tr>
-<tr VALIGN=top>
-<td ALIGN=center> 1 </td>
-<td> Record Name </td>
-<td> 127
-</td>
-</tr>
-<tr VALIGN=top>
-<td ALIGN=center> 2 </td>
-<td> Host Name </td>
-<td> 255
-</td>
-</tr>
-<tr VALIGN=top>
-<td ALIGN=center> 3 </td>
-<td> User Name </td>
-<td> 255
-</td>
-</tr>
-<tr VALIGN=top>
-<td ALIGN=center> 4 </td>
-<td> Password </td>
-<td> 255
-</td>
-</tr>
-<tr VALIGN=top>
-<td ALIGN=center> 5 </td>
-<td> Comment </td>
-<td> 511
-</td>
-</tr>
+<p>csv2yapet – convert CSV file to YAPET file</p> <h2>SYNOPSIS</h2>
+<pre><code>csv2yapet [[-c] | [-h] | [-V]] | [[-p password] [-q] [-s separator]] src dst</code></pre><h2>DESCRIPTION</h2>
+<p>Convert a CSV file <i>src</i> to an YAPET file <i>dst</i>. The default character for delimiting the fields is '<i>,</i>' (comma) unless specified otherwise on the command line by providing the <b>-s</b>.</p>
+<p>Fields containing the field separator character have to be enclosed in double quotes (<i>&quot;</i>).</p>
+<p>In order to convert a double quote character it has to be preceded by another double quote character.</p>
+<p>The following table describes the fields of the source CSV file as expected by <b>csv2yapet</b>:</p>
+<p><b>Table 1. Source File Format</b></p>
+<table border="1" style="border-style: solid;"> <tr> <td style="vertical-align: top;">Column #</td> <td style="vertical-align: top;">YAPET Record Field</td> <td style="vertical-align: top;">Maximum size in bytes</td> </tr> <tr> <td style="vertical-align: top;">1</td> <td style="vertical-align: top;">Record Name</td> <td style="vertical-align: top;">127</td> </tr> <tr> <td style="vertical-align: top;">2</td> <td style="vertical-align: top;">Host Name</td> <td style="vertical-align: top;">255</td> </tr> <tr> <td style="vertical-align: top;">3</td> <td style="vertical-align: top;">User Name</td> <td style="vertical-align: top;">255</td> </tr> <tr> <td style="vertical-align: top;">4</td> <td style="vertical-align: top;">Password</td> <td style="vertical-align: top;">255</td> </tr> <tr> <td style="vertical-align: top;">5</td> <td style="vertical-align: top;">Comment</td> <td style="vertical-align: top;">511</td> </tr>
 </table>
-<p> See the section called &#8220;EXAMPLES&#8221; for an example CSV file.</p>
-<h2>OPTIONS</h2>
-<p> The following options are supported: </p>
-<p> <code>-c</code></p>
-<dl>
-<dd> Show copyright.</dd></dl>
-<p> <code>-h</code></p>
-<dl>
-<dd> Show help.</dd></dl>
-<p> <code>-V</code></p>
-<dl>
-<dd> Show version.</dd></dl>
-<p> <code>-p</code> <i>password</i></p>
-<dl>
-<dd> The password to be used to encrypt the YAPET file. If <code>csv2yapet</code> is invoked without this option, it will prompt for the password on the standard input.</dd></dl>
-<p> <code>-q</code></p>
-<dl>
-<dd> Enable the quiet mode. No details about errors are reported.</dd></dl>
-<p> <code>-s</code> <i>separator</i></p>
-<dl>
-<dd> Change the default field separator &#8216;,&#8217; (comma) to the single character <i>separator</i>.</dd></dl>
-<h2>OPERANDS</h2>
-<p> The following operands are required: </p>
-<p> <i>src</i></p>
-<dl>
-<dd> The source CSV file to be converted. It must be of the format described in Table 1, &#8220;Source file format&#8221;.</dd></dl>
-<p> <i>dst</i></p>
-<dl>
-<dd> The resulting YAPET file holding the content of <i>src</i> encrypted. This file must not exist prior to the conversion process, else <code>csv2yapet</code> will not start the conversion and abort.</dd></dl>
-<h2>EXAMPLES</h2>
-<p> <code>Example 1. An example of a CSV file accepted by csv2yapet.</code> </p>
-<p> The following example shows an excerpt of a CSV file as accepted for conversion by <code>csv2yapet</code>. </p>
-<p> As the second line shows, fields can be blank but the separator may not be omitted. </p>
-<dl>
-<dd>
-<pre>
-ssh host,host.example.org,johndoe,secret,Linux machine
-mail account,imap.email.org,john_doe,secret,
-...
-</pre>
-</dd></dl>
-<p> <code>Example 2. An example of a CSV file accepted by csv2yapet using double quotes.</code> </p>
-<p> The following example shows an excerpt of a CSV file as accepted for conversion by <code>csv2yapet</code>. </p>
-<p> The first line demonstrates how to double quote fields containing the separator character. The second line shows how to literally convert double quote characters. </p>
-<dl>
-<dd>
-<pre>
-&quot;ssh, ftp, and http server&quot;,server.example.org,johndoe,secret,Linux machine
-mail account,imap.email.org,john_doe,secret,&quot;John &quot;&quot;the Unknown&quot;&quot; Doe&quot;
-...
-</pre>
-</dd></dl>
-<p> <code>Example 3. Invoking csv2yapet.</code> </p>
-<p> The following example shows how to invoke <code>csv2yapet</code> in order to convert a CSV file to an YAPET file. If the <code>-s</code> option is not given, <code>csv2yapet</code> will ask for a password as shown: </p>
-<dl>
-<dd>
-<pre>
-$ <code>csv2yapet</code> passwords.csv passwords.pet
-Please enter the password for passwords.pet:
-Please re-type the password:
-passwords.pet successfully created.
-$
-</pre>
-</dd></dl>
-<h2>EXIT STATUS</h2>
-<p> 0</p>
-<dl>
-<dd> No error.</dd></dl>
-<p> 1</p>
-<dl>
-<dd> Error while parsing command line argument.</dd></dl>
-<p> 2</p>
-<dl>
-<dd> The passwords provided on the standard input do not match.</dd></dl>
-<p> 3</p>
-<dl>
-<dd> The destination file <i>dst</i> already exists.</dd></dl>
-<p> 4</p>
-<dl>
-<dd> An unexpected error occurred.</dd></dl>
-<h2>BUGS</h2>
-<p> Please report bugs to m[blue]<code><a rel="nofollow" href="http://bugs.guengel.ch/">http://bugs.guengel.ch/</a></code>m[].</p>
-<h2>AUTHOR</h2>
-<p> Rafael Ostertag rafi [at] guengel.ch</p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-yapet/">yapet</a></code>(1), <code><a href="/docs/linux/man/1-yapet2csv/">yapet2csv</a></code>(1)</p>
-<h2>COPYRIGHT</h2>
-<p> Copyright &#169; 2008, 2009, 2010, 2011, 2013, 2014 Rafael Ostertag &lt;rafi [at] guengel.ch&gt; </p>
+ <h2>OPTIONS</h2>
+<p>The following options are supported:</p>
+<p><b>-c</b></p>
+<p>Show copyright.</p>
+<p><b>-h</b></p>
+<p>Show help.</p>
+<p><b>-V</b></p>
+<p>Show version.</p>
+<p><b>-p</b> <i>password</i></p>
+<p>The password to be used to encrypt the YAPET file. If <b>csv2yapet</b>is invoked without this option, it will prompt for the password on the standard input.</p>
+<p><b>-q</b></p>
+<p>Enable the quiet mode. No details about errors are reported.</p>
+<p><b>-s</b> <i>separator</i></p>
+<p>Change the default field separator '<i>,</i>' (comma) to the single character <i>separator</i>.</p>
+<p><i>src</i></p>
+<p>The source CSV file to be converted.</p>
+<p><i>dst</i></p>
+<p>The resulting YAPET file holding the content of <i>src</i> encrypted. This file must not exist prior to the conversion process, else <b>csv2yapet</b> will not start the conversion and abort.</p>  <h2>AN EXAMPLE OF A CSV FILE ACCEPTED BY <b>CSV2YAPET</b>.</h2>
+<p>The following example shows an excerpt of a CSV file as accepted for conversion by <b>csv2yapet</b>.</p>
+<p>As the second line shows, fields can be blank but the separator may not be omitted.</p>
+ <pre>ssh host,host.example.org,johndoe,secret,Linux machine
+mail account,imap.email.org,john_doe,secret,</pre> <h3>An example of a CSV file accepted by <b>csv2yapet</b> using double quotes.</h3>
+<p>The following example shows an excerpt of a CSV file as accepted for conversion by <b>csv2yapet</b>.</p>
+<p>The first line demonstrates how to double quote fields containing the separator character. The second line shows how to literally convert double quote characters.</p>
+ <pre>&quot;ssh, ftp, and http server&quot;,server.example.org,johndoe,secret,Linux machine
+mail account,imap.email.org,john_doe,secret,&quot;John &quot;&quot;the Unknown&quot;&quot; Doe&quot;</pre> <h2>EXIT STATUS</h2>
+<p><b>0</b></p>
+<p>No error.</p>
+<p><b>1</b></p>
+<p>Error while parsing command line argument.</p>
+<p><b>2</b></p>
+<p>The passwords provided on the standard input do not match.</p>
+<p><b>3</b></p>
+<p>The destination file <i>dst</i> already exists.</p>
+<p><b>4</b></p>
+<p>An unexpected error occurred.</p> <h2>BUGS</h2>
+<p>Please report bugs to <i></i> &lt;https://github.com/RafaelOstertag/yapet/issues&gt;.</p> <h2>AUTHORS</h2>
+<p>Rafael Ostertag <i></i> &lt;rafi@guengel.ch&gt;.</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-yapet/">yapet</a></b>(1), <b><a href="/docs/linux/man/1-yapet2csv/">yapet2csv</a></b>(1)</p>
