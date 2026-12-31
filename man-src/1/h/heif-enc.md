@@ -8,48 +8,39 @@ url: "/docs/linux/man/1-heif-enc/"
 description: "heif-enc – convert image to HEIC/HEIF"
 ---
 
-<p> heif-enc &#8211; convert image to HEIC/HEIF </p>
-<h2>SYNOPSIS</h2>
-<p> <code>heif-enc</code> [<code>-h</code>|<code>--help</code>] [<code>-q</code> <i>QUALITY</i>|<code>--quality</code> <i>QUALITY</i>] [<code>-L</code>|<code>--lossless</code>] [<code>-t</code> <i>SIZE</i>|<code>--thumb</code> <i>SIZE</i>] [<code>--no-alpha</code>] [<code>--no-thumb-alpha</code>] [<code>-o</code> <i>FILENAME</i>|<code>--output</code> <i>FILENAME</i>] [<code>-v</code>|<code>--verbose</code>] [<code>-P</code>|<code>--params</code>] [<code>-b</code> <i>DEPTH</i>] [<code>-p</code> <i>NAME</i><code>=</code><i>VALUE</i>] <i>filename[.jpg|.png|.y4m]</i></p>
-<h2>DESCRIPTION</h2>
-<p> <code>heif-enc</code> Convert image to HEIC/HEIF.</p>
-<h2>OPTIONS</h2>
-<dl>
-<dt><code>-q</code>&nbsp;<i>QUALITY</i>, <code>--quality</code>&nbsp;<i>QUALITY</i></dt>
-<dd> Defines quality level between 0 and 100 for the generated output file.</dd>
-<dt><code>-L</code>, --lossless</dt>
-<dd> Generate lossless output (<code>-q</code> has no effect)</dd>
-<dt><code>-t</code>&nbsp;<i>SIZE</i>, <code>--thumb</code>&nbsp;<i>SIZE</i></dt>
-<dd> Generate thumbnail with maximum size <i>SIZE</i> pixels (default: off).</dd>
-<dt><code>--no-alpha</code></dt>
-<dd> Do not save alpha channel.</dd>
-<dt><code>--no-thumb-alpha</code></dt>
-<dd> Do not save alpha channel in thumbnail image.</dd>
-<dt><code>-o</code>&nbsp;<i>FILENAME</i>, <code>--output</code>&nbsp;<i>FILENAME</i></dt>
-<dd> Output filename (optional).</dd>
-<dt><code>-v</code>, --verbose</dt>
-<dd> Enable logging output (more <code>-v</code> will increase logging level).</dd>
-<dt><code>-P</code>, --params</dt>
-<dd> Show all encoder parameters.</dd>
-<dt><code>-b</code>&nbsp;<i>DEPTH</i></dt>
-<dd> Bit-depth of generated HEIF file when using 16-bit PNG input (default: 10 bit).</dd>
-<dt><code>-p</code>&nbsp;<i>NAME</i><code>=</code><i>VALUE</i></dt>
-<dd> Set additional encoder parameters. See <code>NOTES</code> below.</dd></dl>
-<h2>EXIT STATUS</h2>
-<p> <code>0</code></p>
-<dl>
-<dd> Success</dd></dl>
-<p> <code>1</code></p>
-<dl>
-<dd> Failure (syntax or usage error; error while loading, converting or writing image).</dd></dl>
-<h2>NOTES</h2>
-<p> The available input formats depend on the libraries that were available at compile time. Supported are JPEG, PNG and Y4M, the file type is determined based on the extension of the input file. </p>
-<p> When specifying multiple source images, they will all be saved into the same HEIF file. </p>
-<p> When using the x265 encoder, you may pass it any of its parameters by prefixing the parameter name with <code>x265:</code>. Hence, to set the <code>ctu</code> parameter, you will have to set <code>x265:ctu</code> in libheif (e.g.: <code>-p x265:ctu=64</code>). </p>
-<p> Note that there is no checking for valid parameters when using the prefix.</p>
-<h2>BUGS</h2>
-<p> Please reports bugs or issues at <a rel="nofollow" href="https://github.com/strukturag/libheif">https://github.com/strukturag/libheif</a></p>
-<h2>AUTHORS</h2>
-<p> Dirk Farin, struktur AG</p>
-<h2>COPYRIGHT</h2>
-<p> Copyright &#169; 2017 struktur AG </p>
+<p>heif-enc – convert image to HEIC/HEIF</p> <h2>SYNOPSIS</h2>
+<pre><code>heif-enc [-h|--help] [-q QUALITY|--quality QUALITY] [-L|--lossless] [-t SIZE|--thumb SIZE] [--no-alpha] [--no-thumb-alpha] [-o FILENAME|--output FILENAME] [-v|--verbose] [-P|--params] [-b DEPTH] [-p NAME=VALUE] filename[.jpg|.png|.y4m]</code></pre><h2>DESCRIPTION</h2>
+<p><b>heif-enc</b> Convert image to HEIC/HEIF.</p> <h2>OPTIONS</h2>
+<dl> 
+<dt><b>-q <i>QUALITY</i></b>, <b>--quality <i>QUALITY</i></b></dt> 
+<dd>Defines quality level between 0 and 100 for the generated output file.</dd> 
+<dt><b>-L</b>, <b>--lossless</b></dt> 
+<dd>Generate lossless output (<b>-q</b> has no effect)</dd> 
+<dt><b>-t <i>SIZE</i></b>, <b>--thumb <i>SIZE</i></b></dt> 
+<dd>Generate thumbnail with maximum size <i>SIZE</i> pixels (default: off).</dd> 
+<dt><b>--no-alpha</b></dt> 
+<dd>Do not save alpha channel.</dd> 
+<dt><b>--no-thumb-alpha</b></dt> 
+<dd>Do not save alpha channel in thumbnail image.</dd> 
+<dt><b>-o <i>FILENAME</i></b>, <b>--output <i>FILENAME</i></b></dt> 
+<dd>Output filename (optional).</dd> 
+<dt><b>--verbose</b></dt> 
+<dd>Enable logging output (more will increase logging level).</dd> 
+<dt><b>-P</b>, <b>--params</b></dt> 
+<dd>Show all encoder parameters and exit. Input file is not required or used.</dd> 
+<dt><b>-b <i>DEPTH</i></b></dt> 
+<dd>Bit-depth of generated HEIF file when using 16-bit PNG input (default: 10 bit).</dd> 
+<dt><b>-p <i>NAME</i><b>=</b><i>VALUE</i></b></dt> 
+<dd>Set additional encoder parameters. See <b>NOTES</b> below.</dd>
+</dl> <h2>EXIT STATUS</h2>
+<p><b>0</b></p>
+<p>Success</p>
+<p><b>1</b></p>
+<p>Failure (syntax or usage error; error while loading, converting or writing image).</p> <h2>NOTES</h2>
+<p>The available input formats depend on the libraries that were available at compile time. Supported are JPEG, PNG and Y4M, the file type is determined based on the extension of the input file.</p>
+<p>When specifying multiple source images, they will all be saved into the same HEIF file.</p>
+<p>When using the x265 encoder, you may pass it any of its parameters by prefixing the parameter name with <b>x265:</b>. Hence, to set the <b>ctu</b> parameter, you will have to set <b>x265:ctu</b> in libheif (e.g.: <b>-p x265:ctu=64</b>).</p>
+<p>Note that there is no checking for valid parameters when using the prefix.</p> <h2>BUGS</h2>
+<p>Please reports bugs or issues at https://github.com/strukturag/libheif</p> <h2>AUTHORS</h2>
+<p>Dirk Farin, struktur AG</p> <h2>COPYRIGHT</h2>
+<p>Copyright © 2017 struktur AG</p>

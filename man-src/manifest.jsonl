@@ -4932,7 +4932,7 @@
 {"id": 295960, "section": "1", "name": "grog", "url": "/docs/linux/man/1-grog/", "title": "grog(1)", "description": "grog – guess options for a following groff command"}
 {"id": 295961, "section": "1", "name": "grohtml", "url": "/docs/linux/man/1-grohtml/", "title": "grohtml(1)", "description": "grohtml, post-grohtml, pre-grohtml – groff output driver for HTML"}
 {"id": 295962, "section": "1", "name": "grok-dumb-pull", "url": "/docs/linux/man/1-grok-dumb-pull/", "title": "grok-dumb-pull(1)", "description": "GROK-DUMB-PULL – Update git repositories not managed by grokmirror"}
-{"id": 295963, "section": "1", "name": "grok-fsck", "url": "/docs/linux/man/1-grok-fsck/", "title": "grok-fsck(1)", "description": "GROK-FSCK – Check mirrored repositories for corruption"}
+{"id": 295963, "section": "1", "name": "grok-fsck", "url": "/docs/linux/man/1-grok-fsck/", "title": "grok-fsck(1)", "description": "GROK-FSCK – Optimize mirrored repositories and check for corruption"}
 {"id": 295964, "section": "1", "name": "grok-manifest", "url": "/docs/linux/man/1-grok-manifest/", "title": "grok-manifest(1)", "description": "GROK-MANIFEST – Create manifest for use with grokmirror"}
 {"id": 295965, "section": "1", "name": "grok-pull", "url": "/docs/linux/man/1-grok-pull/", "title": "grok-pull(1)", "description": "GROK-PULL – Clone or update local git repositories"}
 {"id": 295966, "section": "1", "name": "grolbp", "url": "/docs/linux/man/1-grolbp/", "title": "grolbp(1)", "description": "grolbp – groff output driver for Canon CaPSL printers"}
@@ -5058,9 +5058,9 @@
 {"id": 296097, "section": "1", "name": "gsymcheck", "url": "/docs/linux/man/1-gsymcheck/", "title": "gsymcheck(1)", "description": "gsymcheck – gEDA/gaf Symbol Checker"}
 {"id": 296098, "section": "1", "name": "gt", "url": "/docs/linux/man/1-gt/", "title": "gt(1)", "description": "gt – version of TiMidity MIDI to WAVE converter and player"}
 {"id": 296100, "section": "1", "name": "gt5", "url": "/docs/linux/man/1-gt5/", "title": "gt5(1)", "description": "gt5 – a diff-capable 'du-browser'"}
-{"id": 296101, "section": "1", "name": "gtags-cscope", "url": "/docs/linux/man/1-gtags-cscope/", "title": "gtags-cscope(1)", "description": "gtags-cscope – pseudo cscope which implements the line-oriented interface"}
+{"id": 296101, "section": "1", "name": "gtags-cscope", "url": "/docs/linux/man/1-gtags-cscope/", "title": "gtags-cscope(1)", "description": "gtags-cscope – interactively examine a C program"}
 {"id": 296102, "section": "1", "name": "gtags-parser", "url": "/docs/linux/man/1-gtags-parser/", "title": "gtags-parser(1)", "description": "gtags-parser – print cross reference list for gtags."}
-{"id": 296103, "section": "1", "name": "gtags", "url": "/docs/linux/man/1-gtags/", "title": "gtags(1)", "description": "gtags – create tag files for global."}
+{"id": 296103, "section": "1", "name": "gtags", "url": "/docs/linux/man/1-gtags/", "title": "gtags(1)", "description": "gtags – create tag files for global"}
 {"id": 296104, "section": "1", "name": "gtbl", "url": "/docs/linux/man/1-gtbl/", "title": "gtbl(1)", "description": "tbl – format tables for troff"}
 {"id": 296105, "section": "1", "name": "gtester-report", "url": "/docs/linux/man/1-gtester-report/", "title": "gtester-report(1)", "description": "gtester-report – test report formatting utility"}
 {"id": 296106, "section": "1", "name": "gtester", "url": "/docs/linux/man/1-gtester/", "title": "gtester(1)", "description": "gtester – test running utility"}
@@ -5086,7 +5086,7 @@
 {"id": 296129, "section": "1", "name": "gtk-query-immodules-3", "url": "/docs/linux/man/1-gtk-query-immodules-3/", "title": "gtk-query-immodules-3(1)", "description": "gtk-query-immodules-3.0 – Input method module registration utility"}
 {"id": 296130, "section": "1", "name": "gtk-query-settings", "url": "/docs/linux/man/1-gtk-query-settings/", "title": "gtk-query-settings(1)", "description": "gtk-query-settings – Utility to print name and value of all GtkSettings properties"}
 {"id": 296131, "section": "1", "name": "gtk-update-icon-cache-3", "url": "/docs/linux/man/1-gtk-update-icon-cache-3/", "title": "gtk-update-icon-cache-3(1)", "description": "gtk-update-icon-cache – Icon theme caching utility"}
-{"id": 296132, "section": "1", "name": "gtk-update-icon-cache", "url": "/docs/linux/man/1-gtk-update-icon-cache/", "title": "gtk-update-icon-cache(1)", "description": "gtk-update-icon-cache – Icon theme caching utility"}
+{"id": 296132, "section": "1", "name": "gtk-update-icon-cache", "url": "/docs/linux/man/1-gtk-update-icon-cache/", "title": "gtk-update-icon-cache(1)", "description": "gtk4-update-icon-cache – Icon theme caching utility"}
 {"id": 296133, "section": "1", "name": "gtk3-demo-application", "url": "/docs/linux/man/1-gtk3-demo-application/", "title": "gtk3-demo-application(1)", "description": "gtk3-demo-application – Demonstrate GtkApplication"}
 {"id": 296134, "section": "1", "name": "gtk3-demo", "url": "/docs/linux/man/1-gtk3-demo/", "title": "gtk3-demo(1)", "description": "gtk3-demo – Demonstrate GTK+ widgets"}
 {"id": 296135, "section": "1", "name": "gtk3-icon-browser", "url": "/docs/linux/man/1-gtk3-icon-browser/", "title": "gtk3-icon-browser(1)", "description": "gtk3-icon-browser – List themed icons"}
@@ -5196,7 +5196,7 @@
 {"id": 296239, "section": "1", "name": "gvhdl", "url": "/docs/linux/man/1-gvhdl/", "title": "gvhdl(1)", "description": "gvhdl – Frontend to the VHDL compiler/simulator FreeHDL."}
 {"id": 296240, "section": "1", "name": "gview", "url": "/docs/linux/man/1-gview/", "title": "gview(1)", "description": "vim – Vi IMproved, a programmer's text editor"}
 {"id": 296241, "section": "1", "name": "gvim", "url": "/docs/linux/man/1-gvim/", "title": "gvim(1)", "description": "vim – Vi IMproved, a programmer's text editor"}
-{"id": 296242, "section": "1", "name": "gvimdiff", "url": "/docs/linux/man/1-gvimdiff/", "title": "gvimdiff(1)", "description": "vimdiff – edit two, three or four versions of a file with Vim and show differences"}
+{"id": 296242, "section": "1", "name": "gvimdiff", "url": "/docs/linux/man/1-gvimdiff/", "title": "gvimdiff(1)", "description": "vimdiff – edit between two and eight versions of a file with Vim and show differences"}
 {"id": 296243, "section": "1", "name": "gvimtutor", "url": "/docs/linux/man/1-gvimtutor/", "title": "gvimtutor(1)", "description": "vimtutor – the Vim tutor"}
 {"id": 296244, "section": "1", "name": "gvmap", "url": "/docs/linux/man/1-gvmap/", "title": "gvmap(1)", "description": "gvmap – find clusters and create a geographical map highlighting clusters."}
 {"id": 296245, "section": "1", "name": "gvmap-sh", "url": "/docs/linux/man/1-gvmap-sh/", "title": "gvmap-sh(1)", "description": "gvmap.sh – pipeline for running gvmap"}
@@ -5255,10 +5255,10 @@
 {"id": 296298, "section": "1", "name": "hardlink", "url": "/docs/linux/man/1-hardlink/", "title": "hardlink(1)", "description": "hardlink – link multiple copies of a file"}
 {"id": 296299, "section": "1", "name": "hash", "url": "/docs/linux/man/1-hash/", "title": "hash(1)", "description": "hash – remember or report utility locations"}
 {"id": 296300, "section": "1", "name": "hashdeep", "url": "/docs/linux/man/1-hashdeep/", "title": "hashdeep(1)", "description": "hashdeep – Compute, compare, or audit multiple message digests"}
-{"id": 296301, "section": "1", "name": "hb_addnode", "url": "/docs/linux/man/1-hb_addnode/", "title": "hb_addnode(1)", "description": "hb_addnode – hb_addnode is a simple linux-ha shell script. It sends a message to the cluster to add new nodes."}
-{"id": 296302, "section": "1", "name": "hb_delnode", "url": "/docs/linux/man/1-hb_delnode/", "title": "hb_delnode(1)", "description": "hb_delnode – hb_delnode is a simple linux-ha shell script. It sends a message to the cluster to delete nodes."}
-{"id": 296303, "section": "1", "name": "hb_standby", "url": "/docs/linux/man/1-hb_standby/", "title": "hb_standby(1)", "description": "hb_standby – hb_standby is a simple linux-ha shell script. It issues a failover from the node where it is running to the other node, if available."}
-{"id": 296304, "section": "1", "name": "hb_takeover", "url": "/docs/linux/man/1-hb_takeover/", "title": "hb_takeover(1)", "description": "hb_takeover – hb_takeover is a simple linux-ha shell script. It issues a command to takeover resources from the other node, if available."}
+{"id": 296301, "section": "1", "name": "hb_addnode", "url": "/docs/linux/man/1-hb_addnode/", "title": "hb_addnode(1)", "description": "hb_addnode – sends a message to a Heartbeat cluster to add new nodes"}
+{"id": 296302, "section": "1", "name": "hb_delnode", "url": "/docs/linux/man/1-hb_delnode/", "title": "hb_delnode(1)", "description": "hb_delnode – sends a message to a Heartbeat cluster to remove one or more nodes"}
+{"id": 296303, "section": "1", "name": "hb_standby", "url": "/docs/linux/man/1-hb_standby/", "title": "hb_standby(1)", "description": "hb_standby – issues a failover request to the cluster manager"}
+{"id": 296304, "section": "1", "name": "hb_takeover", "url": "/docs/linux/man/1-hb_takeover/", "title": "hb_takeover(1)", "description": "hb_takeover – issues a failover request to the cluster manager"}
 {"id": 296305, "section": "1", "name": "hbf2gf", "url": "/docs/linux/man/1-hbf2gf/", "title": "hbf2gf(1)", "description": "hbf2gf – convert a CJK bitmap font into subfonts usable by TeX and Omega."}
 {"id": 296306, "section": "1", "name": "hciattach", "url": "/docs/linux/man/1-hciattach/", "title": "hciattach(1)", "description": "hciattach – attach serial devices via UART HCI to BlueZ stack"}
 {"id": 296307, "section": "1", "name": "hciconfig", "url": "/docs/linux/man/1-hciconfig/", "title": "hciconfig(1)", "description": "hciconfig – Configure Bluetooth devices"}
@@ -5269,7 +5269,7 @@
 {"id": 296312, "section": "1", "name": "hd", "url": "/docs/linux/man/1-hd/", "title": "hd(1)", "description": "hexdump – display file contents in hexadecimal, decimal, octal, or ascii"}
 {"id": 296313, "section": "1", "name": "hdf", "url": "/docs/linux/man/1-hdf/", "title": "hdf(1)", "description": "hdf – Hierarchical Data Format library"}
 {"id": 296314, "section": "1", "name": "hdifftopam", "url": "/docs/linux/man/1-hdifftopam/", "title": "hdifftopam(1)", "description": "hdifftopam – convert horizontal difference image to original PAM image"}
-{"id": 296315, "section": "1", "name": "heif-convert", "url": "/docs/linux/man/1-heif-convert/", "title": "heif-convert(1)", "description": "heif-convert – convert HEIC/HEIF image"}
+{"id": 296315, "section": "1", "name": "heif-convert", "url": "/docs/linux/man/1-heif-convert/", "title": "heif-convert(1)", "description": "heif-dec – decode HEIC/HEIF image"}
 {"id": 296316, "section": "1", "name": "heif-enc", "url": "/docs/linux/man/1-heif-enc/", "title": "heif-enc(1)", "description": "heif-enc – convert image to HEIC/HEIF"}
 {"id": 296317, "section": "1", "name": "heif-info", "url": "/docs/linux/man/1-heif-info/", "title": "heif-info(1)", "description": "heif-info – show information on HEIC/HEIF file"}
 {"id": 296318, "section": "1", "name": "heimdal-ftp", "url": "/docs/linux/man/1-heimdal-ftp/", "title": "heimdal-ftp(1)", "description": "ftp – ARPANET file transfer program"}
@@ -5291,7 +5291,7 @@
 {"id": 296334, "section": "1", "name": "help2man", "url": "/docs/linux/man/1-help2man/", "title": "help2man(1)", "description": "help2man – generate a simple manual page"}
 {"id": 296335, "section": "1", "name": "helptext", "url": "/docs/linux/man/1-helptext/", "title": "helptext(1)", "description": ""}
 {"id": 296336, "section": "1", "name": "helpztags", "url": "/docs/linux/man/1-helpztags/", "title": "helpztags(1)", "description": "helpztags – generate the help tags file for directory"}
-{"id": 296337, "section": "1", "name": "hercules", "url": "/docs/linux/man/1-hercules/", "title": "hercules(1)", "description": "Hercules – IBM System/370, ESA/390, and z/Architecture Emulator"}
+{"id": 296337, "section": "1", "name": "hercules", "url": "/docs/linux/man/1-hercules/", "title": "hercules(1)", "description": "hercules – System/370, ESA/390 and z/Architecture Emulator"}
 {"id": 296338, "section": "1", "name": "hesinfo", "url": "/docs/linux/man/1-hesinfo/", "title": "hesinfo(1)", "description": "hesinfo – find out what is stored in the Hesiod database"}
 {"id": 296339, "section": "1", "name": "hex2hcd", "url": "/docs/linux/man/1-hex2hcd/", "title": "hex2hcd(1)", "description": "hex2hcd – Broadcom Bluetooth firmware converter"}
 {"id": 296340, "section": "1", "name": "hexchat", "url": "/docs/linux/man/1-hexchat/", "title": "hexchat(1)", "description": "HexChat – IRC Client"}
@@ -5311,7 +5311,7 @@
 {"id": 296354, "section": "1", "name": "hipstopgm", "url": "/docs/linux/man/1-hipstopgm/", "title": "hipstopgm(1)", "description": "hipstopgm – convert a HIPS file into a PGM image"}
 {"id": 296355, "section": "1", "name": "hist2workspace", "url": "/docs/linux/man/1-hist2workspace/", "title": "hist2workspace(1)", "description": "hist2workspace – utility to create RooFit/RooStats workspace from histograms"}
 {"id": 296356, "section": "1", "name": "history", "url": "/docs/linux/man/1-history/", "title": "history(1)", "description": "bash, :, ., [, alias, bg, bind, break, builtin, caller, cd, command, compgen, complete, compopt, continue, declare, dirs, disown, echo, enable, eval, exec, exit, export, false, fc, fg, getopts, has..."}
-{"id": 296357, "section": "1", "name": "hivexget", "url": "/docs/linux/man/1-hivexget/", "title": "hivexget(1)", "description": ""}
+{"id": 296357, "section": "1", "name": "hivexget", "url": "/docs/linux/man/1-hivexget/", "title": "hivexget(1)", "description": "hivexget – Get subkey from a Windows Registry binary \"hive\" file"}
 {"id": 296358, "section": "1", "name": "hivexml", "url": "/docs/linux/man/1-hivexml/", "title": "hivexml(1)", "description": "hivexml – Convert Windows Registry binary \"hive\" into XML"}
 {"id": 296359, "section": "1", "name": "hivexregedit", "url": "/docs/linux/man/1-hivexregedit/", "title": "hivexregedit(1)", "description": "hivexregedit – Merge and export Registry changes from regedit-format files."}
 {"id": 296360, "section": "1", "name": "hivexsh", "url": "/docs/linux/man/1-hivexsh/", "title": "hivexsh(1)", "description": "hivexsh – Windows Registry hive shell"}
@@ -5328,42 +5328,42 @@
 {"id": 296371, "section": "1", "name": "hostnamectl", "url": "/docs/linux/man/1-hostnamectl/", "title": "hostnamectl(1)", "description": "hostnamectl – Control the system hostname"}
 {"id": 296372, "section": "1", "name": "hostnameutils", "url": "/docs/linux/man/1-hostnameutils/", "title": "hostnameutils(1)", "description": "gethostname, gethostbyname, gethostbyaddr, getservbyname – get local host information"}
 {"id": 296373, "section": "1", "name": "hotspotter", "url": "/docs/linux/man/1-hotspotter/", "title": "hotspotter(1)", "description": "hotspotter – Create CVA image from seamount locations"}
-{"id": 296374, "section": "1", "name": "hp-align", "url": "/docs/linux/man/1-hp-align/", "title": "hp-align(1)", "description": "hp-align – Printer Cartridge Alignment Utility"}
-{"id": 296375, "section": "1", "name": "hp-check", "url": "/docs/linux/man/1-hp-check/", "title": "hp-check(1)", "description": "hp-check – Dependency/Version Check Utility"}
-{"id": 296376, "section": "1", "name": "hp-clean", "url": "/docs/linux/man/1-hp-clean/", "title": "hp-clean(1)", "description": "hp-clean – Printer Printhead Cleaning Utility"}
-{"id": 296377, "section": "1", "name": "hp-colorcal", "url": "/docs/linux/man/1-hp-colorcal/", "title": "hp-colorcal(1)", "description": "hp-colorcal – Printer Cartridge Color Calibration Utility"}
-{"id": 296378, "section": "1", "name": "hp-config_usb_printer", "url": "/docs/linux/man/1-hp-config_usb_printer/", "title": "hp-config_usb_printer(1)", "description": "hp-config_usb_printer – HP device config using USB"}
+{"id": 296374, "section": "1", "name": "hp-align", "url": "/docs/linux/man/1-hp-align/", "title": "hp-align(1)", "description": "Cartridge alignment utility for HPLIP supported inkjet printers. (Note: Not all printers require the use of this utility)."}
+{"id": 296375, "section": "1", "name": "hp-check", "url": "/docs/linux/man/1-hp-check/", "title": "hp-check(1)", "description": "Checks dependency versions,permissions of HPLIP. (Run as 'python ./check.py' from the HPLIP tarball before installation.)"}
+{"id": 296376, "section": "1", "name": "hp-clean", "url": "/docs/linux/man/1-hp-clean/", "title": "hp-clean(1)", "description": "Printhead cleaning utility for HPLIP supported inkjet printers."}
+{"id": 296377, "section": "1", "name": "hp-colorcal", "url": "/docs/linux/man/1-hp-colorcal/", "title": "hp-colorcal(1)", "description": "hp-colorcal – Perform color calibration on HPLIP supported inkjet printers."}
+{"id": 296378, "section": "1", "name": "hp-config_usb_printer", "url": "/docs/linux/man/1-hp-config_usb_printer/", "title": "hp-config_usb_printer(1)", "description": "Udev invokes this tool. Tool detects the plugin, Smart Install (C/DVD-ROM) issues and notifies to logged-in user. Tool also downloads firmware to the device."}
 {"id": 296379, "section": "1", "name": "hp-devicesettings", "url": "/docs/linux/man/1-hp-devicesettings/", "title": "hp-devicesettings(1)", "description": "hp-devicesettings – Device Setup Utility"}
-{"id": 296380, "section": "1", "name": "hp-doctor", "url": "/docs/linux/man/1-hp-doctor/", "title": "hp-doctor(1)", "description": "hp-doctor – Self Diagnse Utility and Healing Utility"}
+{"id": 296380, "section": "1", "name": "hp-doctor", "url": "/docs/linux/man/1-hp-doctor/", "title": "hp-doctor(1)", "description": "Tool checks for the deprecated, plug-in, dependencies, queues, permission issues and provides self diagnose steps"}
 {"id": 296381, "section": "1", "name": "hp-fab", "url": "/docs/linux/man/1-hp-fab/", "title": "hp-fab(1)", "description": "hp-fab – Fax Address Book"}
 {"id": 296382, "section": "1", "name": "hp-faxsetup", "url": "/docs/linux/man/1-hp-faxsetup/", "title": "hp-faxsetup(1)", "description": "hp-faxsetup – Fax Device Setup Utility"}
-{"id": 296383, "section": "1", "name": "hp-firmware", "url": "/docs/linux/man/1-hp-firmware/", "title": "hp-firmware(1)", "description": "hp-firmware – Firmware Download Utility"}
-{"id": 296384, "section": "1", "name": "hp-info", "url": "/docs/linux/man/1-hp-info/", "title": "hp-info(1)", "description": "hp-info – Device Information Utility"}
-{"id": 296385, "section": "1", "name": "hp-levels", "url": "/docs/linux/man/1-hp-levels/", "title": "hp-levels(1)", "description": "hp-levels – Supply Levels Utility"}
+{"id": 296383, "section": "1", "name": "hp-firmware", "url": "/docs/linux/man/1-hp-firmware/", "title": "hp-firmware(1)", "description": "Download firmware to a device that requires downloaded firmware to function. (Note: Most printers do not require the use of this utility)."}
+{"id": 296384, "section": "1", "name": "hp-info", "url": "/docs/linux/man/1-hp-info/", "title": "hp-info(1)", "description": "Query a printer for static model information, dynamic status information, and CUPS printer queue settings."}
+{"id": 296385, "section": "1", "name": "hp-levels", "url": "/docs/linux/man/1-hp-levels/", "title": "hp-levels(1)", "description": "Display bar graphs of current supply levels for supported HPLIP printers."}
 {"id": 296386, "section": "1", "name": "hp-linefeedcal", "url": "/docs/linux/man/1-hp-linefeedcal/", "title": "hp-linefeedcal(1)", "description": "hp-linefeedcal – Printer Line Feed Calibration Utility"}
-{"id": 296387, "section": "1", "name": "hp-logcapture", "url": "/docs/linux/man/1-hp-logcapture/", "title": "hp-logcapture(1)", "description": "hp-logcapture – HPLIP logs capture Utility"}
+{"id": 296387, "section": "1", "name": "hp-logcapture", "url": "/docs/linux/man/1-hp-logcapture/", "title": "hp-logcapture(1)", "description": "Captures the HPLIP log files."}
 {"id": 296388, "section": "1", "name": "hp-makecopies", "url": "/docs/linux/man/1-hp-makecopies/", "title": "hp-makecopies(1)", "description": "hp-makecopies – Make Copies Utility"}
-{"id": 296389, "section": "1", "name": "hp-makeuri", "url": "/docs/linux/man/1-hp-makeuri/", "title": "hp-makeuri(1)", "description": "hp-makeuri – Device URI Creation Utility"}
+{"id": 296389, "section": "1", "name": "hp-makeuri", "url": "/docs/linux/man/1-hp-makeuri/", "title": "hp-makeuri(1)", "description": "Creates device URIs for local and network connected printers for use with CUPS."}
 {"id": 296390, "section": "1", "name": "hp-pkservice", "url": "/docs/linux/man/1-hp-pkservice/", "title": "hp-pkservice(1)", "description": "hp-pkservice – Policy Kit Service"}
-{"id": 296391, "section": "1", "name": "hp-plugin", "url": "/docs/linux/man/1-hp-plugin/", "title": "hp-plugin(1)", "description": "hp-plugin – Plugin Download and Install Utility"}
+{"id": 296391, "section": "1", "name": "hp-plugin", "url": "/docs/linux/man/1-hp-plugin/", "title": "hp-plugin(1)", "description": "HP Proprietary Plugin Download and Install Utility"}
 {"id": 296392, "section": "1", "name": "hp-pqdiag", "url": "/docs/linux/man/1-hp-pqdiag/", "title": "hp-pqdiag(1)", "description": "hp-pqdiag – Print Quality Diagnostic Utility"}
 {"id": 296393, "section": "1", "name": "hp-print", "url": "/docs/linux/man/1-hp-print/", "title": "hp-print(1)", "description": "hp-print – Print Utility"}
 {"id": 296394, "section": "1", "name": "hp-printsettings", "url": "/docs/linux/man/1-hp-printsettings/", "title": "hp-printsettings(1)", "description": "hp-printsettings – Printer Settings Utility"}
-{"id": 296395, "section": "1", "name": "hp-probe", "url": "/docs/linux/man/1-hp-probe/", "title": "hp-probe(1)", "description": "hp-probe – Printer Discovery Utility"}
-{"id": 296396, "section": "1", "name": "hp-query", "url": "/docs/linux/man/1-hp-query/", "title": "hp-query(1)", "description": "hp-query – Model Query Utility"}
-{"id": 296397, "section": "1", "name": "hp-scan", "url": "/docs/linux/man/1-hp-scan/", "title": "hp-scan(1)", "description": "hp-scan – Scan Utility"}
+{"id": 296395, "section": "1", "name": "hp-probe", "url": "/docs/linux/man/1-hp-probe/", "title": "hp-probe(1)", "description": "Discover HPLIP supported USB, parallel, and network attached printers."}
+{"id": 296396, "section": "1", "name": "hp-query", "url": "/docs/linux/man/1-hp-query/", "title": "hp-query(1)", "description": "Query a printer model for static model information. Designed to be called from other processes."}
+{"id": 296397, "section": "1", "name": "hp-scan", "url": "/docs/linux/man/1-hp-scan/", "title": "hp-scan(1)", "description": "SANE-based scan utility for HPLIP supported all-in-one/mfp devices."}
 {"id": 296398, "section": "1", "name": "hp-sendfax", "url": "/docs/linux/man/1-hp-sendfax/", "title": "hp-sendfax(1)", "description": "hp-sendfax – PC Sendfax Utility"}
-{"id": 296399, "section": "1", "name": "hp-setup", "url": "/docs/linux/man/1-hp-setup/", "title": "hp-setup(1)", "description": "hp-setup – Printer/Fax Setup Utility"}
+{"id": 296399, "section": "1", "name": "hp-setup", "url": "/docs/linux/man/1-hp-setup/", "title": "hp-setup(1)", "description": "Installs HPLIP printers and faxes in the CUPS spooler. Tries to automatically determine the correct PPD file to use. Allows the printing of a testpage. Performs basic fax parameter setup."}
 {"id": 296400, "section": "1", "name": "hp-systray", "url": "/docs/linux/man/1-hp-systray/", "title": "hp-systray(1)", "description": "hp-systray – System Tray Status Service"}
-{"id": 296401, "section": "1", "name": "hp-testpage", "url": "/docs/linux/man/1-hp-testpage/", "title": "hp-testpage(1)", "description": "hp-testpage – Testpage Print Utility"}
-{"id": 296402, "section": "1", "name": "hp-timedate", "url": "/docs/linux/man/1-hp-timedate/", "title": "hp-timedate(1)", "description": "hp-timedate – Time/Date Utility"}
+{"id": 296401, "section": "1", "name": "hp-testpage", "url": "/docs/linux/man/1-hp-testpage/", "title": "hp-testpage(1)", "description": "Print a tespage to a printer. Prints a summary of device information and shows the printer's margins."}
+{"id": 296402, "section": "1", "name": "hp-timedate", "url": "/docs/linux/man/1-hp-timedate/", "title": "hp-timedate(1)", "description": "Set the time and date on an HP Officejet all-in-one device using the PC time and date."}
 {"id": 296403, "section": "1", "name": "hp-toolbox", "url": "/docs/linux/man/1-hp-toolbox/", "title": "hp-toolbox(1)", "description": "hp-toolbox – HP Device Manager"}
 {"id": 296404, "section": "1", "name": "hp-unload", "url": "/docs/linux/man/1-hp-unload/", "title": "hp-unload(1)", "description": "hp-unload – Photo Card Access Utility"}
 {"id": 296405, "section": "1", "name": "hp-wificonfig", "url": "/docs/linux/man/1-hp-wificonfig/", "title": "hp-wificonfig(1)", "description": "hp-wificonfig – Wifi Configuration Utility"}
 {"id": 296406, "section": "1", "name": "hp2ps", "url": "/docs/linux/man/1-hp2ps/", "title": "hp2ps(1)", "description": "hp2ps – convert a heap profile to a POSTSCRIPT graph"}
-{"id": 296407, "section": "1", "name": "hpcd", "url": "/docs/linux/man/1-hpcd/", "title": "hpcd(1)", "description": "hpcd — change directory on an HFS+ volume"}
-{"id": 296408, "section": "1", "name": "hpcopy", "url": "/docs/linux/man/1-hpcopy/", "title": "hpcopy(1)", "description": "hpcopy — copy files from an HFS+ volume"}
-{"id": 296409, "section": "1", "name": "hpfsck", "url": "/docs/linux/man/1-hpfsck/", "title": "hpfsck(1)", "description": "hpfsck — check integrity of an HFS+ volume"}
+{"id": 296407, "section": "1", "name": "hpcd", "url": "/docs/linux/man/1-hpcd/", "title": "hpcd(1)", "description": "hpcd – change directory on an HFS+ volume"}
+{"id": 296408, "section": "1", "name": "hpcopy", "url": "/docs/linux/man/1-hpcopy/", "title": "hpcopy(1)", "description": "hpcopy – copy files from an HFS+ volume"}
+{"id": 296409, "section": "1", "name": "hpfsck", "url": "/docs/linux/man/1-hpfsck/", "title": "hpfsck(1)", "description": "hpfsck – check integrity of an HFS+ volume"}
 {"id": 296410, "section": "1", "name": "hpftodit", "url": "/docs/linux/man/1-hpftodit/", "title": "hpftodit(1)", "description": "hpftodit – create font description files for use with groff and grolj4"}
 {"id": 296411, "section": "1", "name": "hpi_shell", "url": "/docs/linux/man/1-hpi_shell/", "title": "hpi_shell(1)", "description": "hpi_shell – An openhpi sample application that allows a user to interactively perform a number of HPI operations."}
 {"id": 296412, "section": "1", "name": "hpialarms", "url": "/docs/linux/man/1-hpialarms/", "title": "hpialarms(1)", "description": "hpialarms – A openhpi sample application that shows \"Alarm Control\" management instruments"}
@@ -5383,19 +5383,19 @@
 {"id": 296426, "section": "1", "name": "hpitree", "url": "/docs/linux/man/1-hpitree/", "title": "hpitree(1)", "description": "hpitree – A openhpi sample application that shows in details the resources (rpt's) and resources' manamegement instruments (rdr's) data structures of the managed openHPI complex."}
 {"id": 296427, "section": "1", "name": "hpiwdt", "url": "/docs/linux/man/1-hpiwdt/", "title": "hpiwdt(1)", "description": "hpiwdt – This sample openhpi application reads and enables the watchdog timer."}
 {"id": 296428, "section": "1", "name": "hpixml", "url": "/docs/linux/man/1-hpixml/", "title": "hpixml(1)", "description": "hpxml – An openhpi sample application that displays system view in XML."}
-{"id": 296429, "section": "1", "name": "hpls", "url": "/docs/linux/man/1-hpls/", "title": "hpls(1)", "description": "hpls — list the contents of a directory on an HFS+ volume"}
-{"id": 296430, "section": "1", "name": "hpmkdir", "url": "/docs/linux/man/1-hpmkdir/", "title": "hpmkdir(1)", "description": "hpmkdir — create a directory on an HFS+ volume"}
-{"id": 296431, "section": "1", "name": "hpmount", "url": "/docs/linux/man/1-hpmount/", "title": "hpmount(1)", "description": "hpmount — change directory on an HFS+ volume"}
-{"id": 296432, "section": "1", "name": "hppwd", "url": "/docs/linux/man/1-hppwd/", "title": "hppwd(1)", "description": "hppwd — print the current working directory on an HFS+ volume"}
-{"id": 296433, "section": "1", "name": "hprm", "url": "/docs/linux/man/1-hprm/", "title": "hprm(1)", "description": "hprm — remove a file or directory on an HFS+ volume"}
+{"id": 296429, "section": "1", "name": "hpls", "url": "/docs/linux/man/1-hpls/", "title": "hpls(1)", "description": "hpls – list the contents of a directory on an HFS+ volume"}
+{"id": 296430, "section": "1", "name": "hpmkdir", "url": "/docs/linux/man/1-hpmkdir/", "title": "hpmkdir(1)", "description": "hpmkdir – create a directory on an HFS+ volume"}
+{"id": 296431, "section": "1", "name": "hpmount", "url": "/docs/linux/man/1-hpmount/", "title": "hpmount(1)", "description": "hpmount – change directory on an HFS+ volume"}
+{"id": 296432, "section": "1", "name": "hppwd", "url": "/docs/linux/man/1-hppwd/", "title": "hppwd(1)", "description": "hppwd – print the current working directory on an HFS+ volume"}
+{"id": 296433, "section": "1", "name": "hprm", "url": "/docs/linux/man/1-hprm/", "title": "hprm(1)", "description": "hprm – remove a file or directory on an HFS+ volume"}
 {"id": 296434, "section": "1", "name": "hpsa_lsmplugin", "url": "/docs/linux/man/1-hpsa_lsmplugin/", "title": "hpsa_lsmplugin(1)", "description": "hpsa_lsmplugin — LibstorageMgmt HP SmartArray plugin"}
-{"id": 296435, "section": "1", "name": "hpumount", "url": "/docs/linux/man/1-hpumount/", "title": "hpumount(1)", "description": "hpumount — unmount an HFS+ volume"}
+{"id": 296435, "section": "1", "name": "hpumount", "url": "/docs/linux/man/1-hpumount/", "title": "hpumount(1)", "description": "hpumount – unmount an HFS+ volume"}
 {"id": 296436, "section": "1", "name": "hqx2bin", "url": "/docs/linux/man/1-hqx2bin/", "title": "hqx2bin(1)", "description": "megatron, unhex, unbin, unsingle, hqx2bin, single2bin, macbinary – Macintosh file format transformer"}
 {"id": 296437, "section": "1", "name": "hrancid", "url": "/docs/linux/man/1-hrancid/", "title": "hrancid(1)", "description": "rancid – Cisco configuration filter"}
 {"id": 296438, "section": "1", "name": "hsmarkdown", "url": "/docs/linux/man/1-hsmarkdown/", "title": "hsmarkdown(1)", "description": ""}
 {"id": 296439, "section": "1", "name": "hspell", "url": "/docs/linux/man/1-hspell/", "title": "hspell(1)", "description": "hspell – Hebrew spellchecker"}
 {"id": 296440, "section": "1", "name": "hstr", "url": "/docs/linux/man/1-hstr/", "title": "hstr(1)", "description": "hh – easily view, navigate, sort and use your command history with shell history suggest box."}
-{"id": 296441, "section": "1", "name": "htags", "url": "/docs/linux/man/1-htags/", "title": "htags(1)", "description": "htags – generate hypertext from source code."}
+{"id": 296441, "section": "1", "name": "htags", "url": "/docs/linux/man/1-htags/", "title": "htags(1)", "description": "htags – generate a hypertext from a set of source files"}
 {"id": 296442, "section": "1", "name": "htcopy", "url": "/docs/linux/man/1-htcopy/", "title": "htcopy(1)", "description": "htcopy – HTTP client with LCGDM extensions"}
 {"id": 296443, "section": "1", "name": "htcp", "url": "/docs/linux/man/1-htcp/", "title": "htcp(1)", "description": "htcp, htmv, htrm, htls, htll, htmkdir, htfind, htping – file transfers and queries via HTTP/HTTPS/SiteCast"}
 {"id": 296444, "section": "1", "name": "htdbm", "url": "/docs/linux/man/1-htdbm/", "title": "htdbm(1)", "description": "htdbm – Manipulate DBM password databases"}
@@ -5433,7 +5433,7 @@
 {"id": 296476, "section": "1", "name": "htproxyrenew", "url": "/docs/linux/man/1-htproxyrenew/", "title": "htproxyrenew(1)", "description": "htproxyput, htproxydestroy, htproxytime, htproxyunixtime, htproxyrenew – GSI proxy delegations and querying, using GridSite/gLite delegation API"}
 {"id": 296477, "section": "1", "name": "htproxytime", "url": "/docs/linux/man/1-htproxytime/", "title": "htproxytime(1)", "description": "htproxyput, htproxydestroy, htproxytime, htproxyunixtime, htproxyrenew – GSI proxy delegations and querying, using GridSite/gLite delegation API"}
 {"id": 296478, "section": "1", "name": "htproxyunixtime", "url": "/docs/linux/man/1-htproxyunixtime/", "title": "htproxyunixtime(1)", "description": "htproxyput, htproxydestroy, htproxytime, htproxyunixtime, htproxyrenew – GSI proxy delegations and querying, using GridSite/gLite delegation API"}
-{"id": 296479, "section": "1", "name": "htpurge", "url": "/docs/linux/man/1-htpurge/", "title": "htpurge(1)", "description": "htpurge – remove unused odocuments from the database (general maintenance script)"}
+{"id": 296479, "section": "1", "name": "htpurge", "url": "/docs/linux/man/1-htpurge/", "title": "htpurge(1)", "description": "htpurge – remove unused documents from the database (general maintenance script)"}
 {"id": 296480, "section": "1", "name": "htrancid", "url": "/docs/linux/man/1-htrancid/", "title": "htrancid(1)", "description": "rancid – Cisco configuration filter"}
 {"id": 296481, "section": "1", "name": "htrm", "url": "/docs/linux/man/1-htrm/", "title": "htrm(1)", "description": "htcp, htmv, htrm, htls, htll, htmkdir, htfind, htping – file transfers and queries via HTTP/HTTPS/SiteCast"}
 {"id": 296482, "section": "1", "name": "htsearch", "url": "/docs/linux/man/1-htsearch/", "title": "htsearch(1)", "description": "htsearch – create document index and word database for the ht://Dig search engine"}
@@ -5476,13 +5476,13 @@
 {"id": 296519, "section": "1", "name": "hzip", "url": "/docs/linux/man/1-hzip/", "title": "hzip(1)", "description": "hunzip – compress and encrypt dictionary files"}
 {"id": 296520, "section": "1", "name": "i", "url": "/docs/linux/man/1-i/", "title": "i(1)", "description": "i.zc – Zero-crossing \"edge detection\" raster function for image processing."}
 {"id": 296521, "section": "1", "name": "i2f", "url": "/docs/linux/man/1-i2f/", "title": "i2f(1)", "description": "i2f – Write FITS files from IRAF image files"}
-{"id": 296522, "section": "1", "name": "i3-input", "url": "/docs/linux/man/1-i3-input/", "title": "i3-input(1)", "description": ""}
+{"id": 296522, "section": "1", "name": "i3-input", "url": "/docs/linux/man/1-i3-input/", "title": "i3-input(1)", "description": "i3-input – interactively take a command for i3 window manager"}
 {"id": 296523, "section": "1", "name": "i3-ipc", "url": "/docs/linux/man/1-i3-ipc/", "title": "i3-ipc(1)", "description": "i3-ipc — inter-process communication with i3"}
-{"id": 296524, "section": "1", "name": "i3-msg", "url": "/docs/linux/man/1-i3-msg/", "title": "i3-msg(1)", "description": ""}
+{"id": 296524, "section": "1", "name": "i3-msg", "url": "/docs/linux/man/1-i3-msg/", "title": "i3-msg(1)", "description": "i3-msg – send messages to i3 window manager"}
 {"id": 296525, "section": "1", "name": "i3-wsbar", "url": "/docs/linux/man/1-i3-wsbar/", "title": "i3-wsbar(1)", "description": "i3-wsbar – sample implementation of a standalone workspace bar"}
-{"id": 296526, "section": "1", "name": "i3", "url": "/docs/linux/man/1-i3/", "title": "i3(1)", "description": "i3 – an improved dynamic, tiling window manager"}
+{"id": 296526, "section": "1", "name": "i3", "url": "/docs/linux/man/1-i3/", "title": "i3(1)", "description": "i3 – an improved tiling window manager"}
 {"id": 296527, "section": "1", "name": "i3lock", "url": "/docs/linux/man/1-i3lock/", "title": "i3lock(1)", "description": "i3lock – slightly improved version of slock"}
-{"id": 296528, "section": "1", "name": "i3status", "url": "/docs/linux/man/1-i3status/", "title": "i3status(1)", "description": "i3status – Generates a status line for dzen2 or xmobar"}
+{"id": 296528, "section": "1", "name": "i3status", "url": "/docs/linux/man/1-i3status/", "title": "i3status(1)", "description": "i3status – Generates a status line for i3bar, dzen2, xmobar or lemonbar"}
 {"id": 296529, "section": "1", "name": "i686-pc-mingw32-addr2line", "url": "/docs/linux/man/1-i686-pc-mingw32-addr2line/", "title": "i686-pc-mingw32-addr2line(1)", "description": "addr2line – convert addresses into file names and line numbers."}
 {"id": 296530, "section": "1", "name": "i686-pc-mingw32-ar", "url": "/docs/linux/man/1-i686-pc-mingw32-ar/", "title": "i686-pc-mingw32-ar(1)", "description": "ar – create, modify, and extract from archives"}
 {"id": 296531, "section": "1", "name": "i686-pc-mingw32-as", "url": "/docs/linux/man/1-i686-pc-mingw32-as/", "title": "i686-pc-mingw32-as(1)", "description": "AS – the portable GNU assembler."}
@@ -5506,13 +5506,13 @@
 {"id": 296549, "section": "1", "name": "i686-pc-mingw32-strip", "url": "/docs/linux/man/1-i686-pc-mingw32-strip/", "title": "i686-pc-mingw32-strip(1)", "description": "strip – Discard symbols from object files."}
 {"id": 296550, "section": "1", "name": "i686-pc-mingw32-windmc", "url": "/docs/linux/man/1-i686-pc-mingw32-windmc/", "title": "i686-pc-mingw32-windmc(1)", "description": "windmc – generates Windows message resources."}
 {"id": 296551, "section": "1", "name": "i686-pc-mingw32-windres", "url": "/docs/linux/man/1-i686-pc-mingw32-windres/", "title": "i686-pc-mingw32-windres(1)", "description": "windres – manipulate Windows resources."}
-{"id": 296552, "section": "1", "name": "i686-w64-mingw32-addr2line", "url": "/docs/linux/man/1-i686-w64-mingw32-addr2line/", "title": "i686-w64-mingw32-addr2line(1)", "description": "addr2line – convert addresses into file names and line numbers."}
+{"id": 296552, "section": "1", "name": "i686-w64-mingw32-addr2line", "url": "/docs/linux/man/1-i686-w64-mingw32-addr2line/", "title": "i686-w64-mingw32-addr2line(1)", "description": "addr2line – convert addresses or symbol+offset into file names and line numbers"}
 {"id": 296553, "section": "1", "name": "i686-w64-mingw32-ar", "url": "/docs/linux/man/1-i686-w64-mingw32-ar/", "title": "i686-w64-mingw32-ar(1)", "description": "ar – create, modify, and extract from archives"}
 {"id": 296554, "section": "1", "name": "i686-w64-mingw32-as", "url": "/docs/linux/man/1-i686-w64-mingw32-as/", "title": "i686-w64-mingw32-as(1)", "description": "AS – the portable GNU assembler."}
 {"id": 296555, "section": "1", "name": "i686-w64-mingw32-cfilt", "url": "/docs/linux/man/1-i686-w64-mingw32-cfilt/", "title": "i686-w64-mingw32-cfilt(1)", "description": "c++filt – Demangle C++ and Java symbols."}
 {"id": 296556, "section": "1", "name": "i686-w64-mingw32-cpp", "url": "/docs/linux/man/1-i686-w64-mingw32-cpp/", "title": "i686-w64-mingw32-cpp(1)", "description": "cpp – The C Preprocessor"}
-{"id": 296557, "section": "1", "name": "i686-w64-mingw32-dlltool", "url": "/docs/linux/man/1-i686-w64-mingw32-dlltool/", "title": "i686-w64-mingw32-dlltool(1)", "description": "dlltool – Create files needed to build and use DLLs."}
-{"id": 296558, "section": "1", "name": "i686-w64-mingw32-elfedit", "url": "/docs/linux/man/1-i686-w64-mingw32-elfedit/", "title": "i686-w64-mingw32-elfedit(1)", "description": "elfedit – Update the ELF header of ELF files."}
+{"id": 296557, "section": "1", "name": "i686-w64-mingw32-dlltool", "url": "/docs/linux/man/1-i686-w64-mingw32-dlltool/", "title": "i686-w64-mingw32-dlltool(1)", "description": "dlltool – create files needed to build and use DLLs"}
+{"id": 296558, "section": "1", "name": "i686-w64-mingw32-elfedit", "url": "/docs/linux/man/1-i686-w64-mingw32-elfedit/", "title": "i686-w64-mingw32-elfedit(1)", "description": "elfedit – update ELF header and program property of ELF files"}
 {"id": 296559, "section": "1", "name": "i686-w64-mingw32-g", "url": "/docs/linux/man/1-i686-w64-mingw32-g/", "title": "i686-w64-mingw32-g(1)", "description": "gcc – GNU project C and C++ compiler"}
 {"id": 296560, "section": "1", "name": "i686-w64-mingw32-gcc", "url": "/docs/linux/man/1-i686-w64-mingw32-gcc/", "title": "i686-w64-mingw32-gcc(1)", "description": "gcc – GNU project C and C++ compiler"}
 {"id": 296561, "section": "1", "name": "i686-w64-mingw32-gcov", "url": "/docs/linux/man/1-i686-w64-mingw32-gcov/", "title": "i686-w64-mingw32-gcov(1)", "description": "gcov – coverage testing tool"}
@@ -5522,17 +5522,17 @@
 {"id": 296565, "section": "1", "name": "i686-w64-mingw32-nlmconv", "url": "/docs/linux/man/1-i686-w64-mingw32-nlmconv/", "title": "i686-w64-mingw32-nlmconv(1)", "description": "nlmconv – converts object code into an NLM."}
 {"id": 296566, "section": "1", "name": "i686-w64-mingw32-nm", "url": "/docs/linux/man/1-i686-w64-mingw32-nm/", "title": "i686-w64-mingw32-nm(1)", "description": "nm – list symbols from object files"}
 {"id": 296567, "section": "1", "name": "i686-w64-mingw32-objcopy", "url": "/docs/linux/man/1-i686-w64-mingw32-objcopy/", "title": "i686-w64-mingw32-objcopy(1)", "description": "objcopy – copy and translate object files"}
-{"id": 296568, "section": "1", "name": "i686-w64-mingw32-objdump", "url": "/docs/linux/man/1-i686-w64-mingw32-objdump/", "title": "i686-w64-mingw32-objdump(1)", "description": "objdump – display information from object files."}
+{"id": 296568, "section": "1", "name": "i686-w64-mingw32-objdump", "url": "/docs/linux/man/1-i686-w64-mingw32-objdump/", "title": "i686-w64-mingw32-objdump(1)", "description": "objdump – display information from object files"}
 {"id": 296569, "section": "1", "name": "i686-w64-mingw32-pkg-config", "url": "/docs/linux/man/1-i686-w64-mingw32-pkg-config/", "title": "i686-w64-mingw32-pkg-config(1)", "description": "pkg-config – Return metainformation about installed libraries"}
-{"id": 296570, "section": "1", "name": "i686-w64-mingw32-ranlib", "url": "/docs/linux/man/1-i686-w64-mingw32-ranlib/", "title": "i686-w64-mingw32-ranlib(1)", "description": "ranlib – generate index to archive."}
-{"id": 296571, "section": "1", "name": "i686-w64-mingw32-readelf", "url": "/docs/linux/man/1-i686-w64-mingw32-readelf/", "title": "i686-w64-mingw32-readelf(1)", "description": "readelf – Displays information about ELF files."}
-{"id": 296572, "section": "1", "name": "i686-w64-mingw32-size", "url": "/docs/linux/man/1-i686-w64-mingw32-size/", "title": "i686-w64-mingw32-size(1)", "description": "size – list section sizes and total size."}
-{"id": 296573, "section": "1", "name": "i686-w64-mingw32-strings", "url": "/docs/linux/man/1-i686-w64-mingw32-strings/", "title": "i686-w64-mingw32-strings(1)", "description": "strings – print the strings of printable characters in files."}
-{"id": 296574, "section": "1", "name": "i686-w64-mingw32-strip", "url": "/docs/linux/man/1-i686-w64-mingw32-strip/", "title": "i686-w64-mingw32-strip(1)", "description": "strip – Discard symbols from object files."}
-{"id": 296575, "section": "1", "name": "i686-w64-mingw32-windmc", "url": "/docs/linux/man/1-i686-w64-mingw32-windmc/", "title": "i686-w64-mingw32-windmc(1)", "description": "windmc – generates Windows message resources."}
-{"id": 296576, "section": "1", "name": "i686-w64-mingw32-windres", "url": "/docs/linux/man/1-i686-w64-mingw32-windres/", "title": "i686-w64-mingw32-windres(1)", "description": "windres – manipulate Windows resources."}
+{"id": 296570, "section": "1", "name": "i686-w64-mingw32-ranlib", "url": "/docs/linux/man/1-i686-w64-mingw32-ranlib/", "title": "i686-w64-mingw32-ranlib(1)", "description": "ranlib – generate an index to an archive"}
+{"id": 296571, "section": "1", "name": "i686-w64-mingw32-readelf", "url": "/docs/linux/man/1-i686-w64-mingw32-readelf/", "title": "i686-w64-mingw32-readelf(1)", "description": "readelf – display information about ELF files"}
+{"id": 296572, "section": "1", "name": "i686-w64-mingw32-size", "url": "/docs/linux/man/1-i686-w64-mingw32-size/", "title": "i686-w64-mingw32-size(1)", "description": "size – list section sizes and total size of binary files"}
+{"id": 296573, "section": "1", "name": "i686-w64-mingw32-strings", "url": "/docs/linux/man/1-i686-w64-mingw32-strings/", "title": "i686-w64-mingw32-strings(1)", "description": "strings – print the sequences of printable characters in files"}
+{"id": 296574, "section": "1", "name": "i686-w64-mingw32-strip", "url": "/docs/linux/man/1-i686-w64-mingw32-strip/", "title": "i686-w64-mingw32-strip(1)", "description": "strip – discard symbols and other data from object files"}
+{"id": 296575, "section": "1", "name": "i686-w64-mingw32-windmc", "url": "/docs/linux/man/1-i686-w64-mingw32-windmc/", "title": "i686-w64-mingw32-windmc(1)", "description": "windmc – generates Windows message resources"}
+{"id": 296576, "section": "1", "name": "i686-w64-mingw32-windres", "url": "/docs/linux/man/1-i686-w64-mingw32-windres/", "title": "i686-w64-mingw32-windres(1)", "description": "windres – manipulate Windows resources"}
 {"id": 296577, "section": "1", "name": "iasl", "url": "/docs/linux/man/1-iasl/", "title": "iasl(1)", "description": "iasl – ACPI Source Language compiler/decompiler"}
-{"id": 296578, "section": "1", "name": "ib_acme", "url": "/docs/linux/man/1-ib_acme/", "title": "ib_acme(1)", "description": ""}
+{"id": 296578, "section": "1", "name": "ib_acme", "url": "/docs/linux/man/1-ib_acme/", "title": "ib_acme(1)", "description": "ib_acme – test and configuration utility for the IB ACM"}
 {"id": 296579, "section": "1", "name": "ibacm", "url": "/docs/linux/man/1-ibacm/", "title": "ibacm(1)", "description": ""}
 {"id": 296580, "section": "1", "name": "ibd2sdi", "url": "/docs/linux/man/1-ibd2sdi/", "title": "ibd2sdi(1)", "description": "ibd2sdi – InnoDB utility for extracting serialized dictionary information (SDI) from an InnoDB tablespace"}
 {"id": 296581, "section": "1", "name": "ibdiagnet", "url": "/docs/linux/man/1-ibdiagnet/", "title": "ibdiagnet(1)", "description": "ibdiagnet – IB diagnostic net"}
@@ -5541,9 +5541,9 @@
 {"id": 296584, "section": "1", "name": "ibdm-ibnl-file", "url": "/docs/linux/man/1-ibdm-ibnl-file/", "title": "ibdm-ibnl-file(1)", "description": "ibnl – a generic IB netlist format"}
 {"id": 296585, "section": "1", "name": "ibdm-topo-file", "url": "/docs/linux/man/1-ibdm-topo-file/", "title": "ibdm-topo-file(1)", "description": "IBDM Topology File"}
 {"id": 296586, "section": "1", "name": "ibdmchk", "url": "/docs/linux/man/1-ibdmchk/", "title": "ibdmchk(1)", "description": "IBDM – Network Checker and Attributes Analyzer"}
-{"id": 296587, "section": "1", "name": "ibdmsh", "url": "/docs/linux/man/1-ibdmsh/", "title": "ibdmsh(1)", "description": "ibdmsh IB DATA MODEL – Extentended TCL shell"}
+{"id": 296587, "section": "1", "name": "ibdmsh", "url": "/docs/linux/man/1-ibdmsh/", "title": "ibdmsh(1)", "description": "ibdmsh – InfiniBand data model - an extentended TCL shell"}
 {"id": 296588, "section": "1", "name": "ibdmtr", "url": "/docs/linux/man/1-ibdmtr/", "title": "ibdmtr(1)", "description": "ibdmtr – Fabric Trace Route"}
-{"id": 296589, "section": "1", "name": "ibis", "url": "/docs/linux/man/1-ibis/", "title": "ibis(1)", "description": "ibis – IB management Inband Services – an extended TCL shell"}
+{"id": 296589, "section": "1", "name": "ibis", "url": "/docs/linux/man/1-ibis/", "title": "ibis(1)", "description": "ibis – IB management Inband Services - an extended TCL shell"}
 {"id": 296590, "section": "1", "name": "ibmsquit", "url": "/docs/linux/man/1-ibmsquit/", "title": "ibmsquit(1)", "description": "ibmsquit – Quit the management simulator"}
 {"id": 296591, "section": "1", "name": "ibmssh", "url": "/docs/linux/man/1-ibmssh/", "title": "ibmssh(1)", "description": "ibmssh IB MANAGEMENT SIMULATOR – Extentended TCL shell"}
 {"id": 296592, "section": "1", "name": "ibod", "url": "/docs/linux/man/1-ibod/", "title": "ibod(1)", "description": "ibod – ISDN MPPP bandwidth on demand daemon"}

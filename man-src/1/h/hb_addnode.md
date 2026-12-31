@@ -5,17 +5,19 @@ name: "hb_addnode"
 section: "1"
 letter: "h"
 url: "/docs/linux/man/1-hb_addnode/"
-description: "hb_addnode – hb_addnode is a simple linux-ha shell script. It sends a message to the cluster to add new nodes."
+description: "hb_addnode – sends a message to a Heartbeat cluster to add new nodes"
 ---
 
-<p> hb_addnode &#8211; hb_addnode is a simple linux-ha shell script. It sends a message to the cluster to add new nodes.</p>
-<h2>SYNOPSIS</h2>
-<p> <code>hb_addnode</code> <code>&lt;node1&gt;</code> <code>[node2]</code> <code>[node3]</code> <code>&#8230;</code></p>
-<h2>DESCRIPTION</h2>
-<p> The full path is usually /usr/lib/heartbeat/hb_addnode. To get a list of the options, issue the command, <code> &quot;/usr/lib/heartbeat/hb_addnode --help&quot; </code> </p>
-<p> If there is any node in the arguments has already been in the cluster, the command will fail and no node will be added. </p>
-<h2>SEE ALSO</h2>
-<p> <a href="/docs/linux/man/1-hb_delnode/">hb_delnode</a>(1), <a href="/docs/linux/man/8-heartbeat/">heartbeat</a>(8), <a href="/docs/linux/man/1-cl_status/">cl_status</a>(1) </p>
-<h2>AUTHORS</h2>
-<p> linux-ha &#8212; Alan Robertson &lt;alanr [at] unix.sh&gt; <i>et al</i>. </p>
-<p> man page &#8212; Guochun Shi &lt;gshi [at] ncsa.uiuc.edu&gt; </p>
+<p>hb_addnode – sends a message to a Heartbeat cluster to add new nodes</p> <h2>SYNOPSIS</h2>
+<pre><code>hb_addnode node [node] [node]</code></pre><h2>DESCRIPTION</h2>
+<p>/usr/share/heartbeat/hb_addnode adds a new node, or multiple nodes, to the cluster configuration. If there is any node in the arguments that is already a cluster member, the command fails and no nodes are added.</p> <h2>OPTIONS</h2>
+<p>The following options are supported:</p>
+<p><b>--help</b></p>
+<p>Issues a brief usage message.</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-hb_delnode/">hb_delnode</a></b>(1), <b><a href="/docs/linux/man/8-heartbeat/">heartbeat</a></b>(8), <b><a href="/docs/linux/man/1-cl_status/">cl_status</a></b>(1)</p> <h2>AUTHORS</h2>
+<p><b>Alan Robertson</b> &lt;alanr@unix.sh&gt;</p>
+<p>hb_delnode</p>
+<p><b>Guochun Shi</b> &lt;gshi@ncsa.uiuc.edu&gt;</p>
+<p>man page</p>
+<p><b>Florian Haas</b> &lt;florian.haas@linbit.com&gt;</p>
+<p>man page</p>

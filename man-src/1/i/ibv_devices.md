@@ -8,15 +8,14 @@ url: "/docs/linux/man/1-ibv_devices/"
 description: "ibv_devices – list RDMA devices"
 ---
 
-<p> ibv_devices &#8211; list RDMA devices</p>
-<h2>SYNOPSIS</h2>
-<p> <code>ibv_devices</code> </p>
-<h2>DESCRIPTION</h2>
-<p> List RDMA devices available for use from userspace. </p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-ibv_devinfo/">ibv_devinfo</a></code>(1) </p>
-<h2>AUTHORS</h2>
-<dl>
-<dt>Roland Dreier</dt>
-<dd> &lt;<i>rolandd [at] cisco.com</i>&gt; </dd>
+<p>ibv_devices – list RDMA devices</p>
+ <h2>SYNOPSIS</h2>
+<pre><code>ibv_devices</code></pre><h2>DESCRIPTION</h2>
+<p>List RDMA devices available for use from userspace.</p>
+ <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-ibv_devinfo/">ibv_devinfo</a></b>(1)</p>
+ <h2>AUTHORS</h2>
+<dl> 
+<dt>Roland Dreier</dt> 
+<dd>&lt;<i>rolandd@cisco.com</i>&gt;</dd>
 </dl>
