@@ -8,12 +8,8 @@ url: "/docs/linux/man/1-arjdisp/"
 description: "arjdisp – ARJ simple graphical interface"
 ---
 
-<p> arjdisp &#8211; ARJ simple graphical interface </p>
-<h2>SYNOPSIS</h2>
-<p> <code>arj</code> [<i>test</i>|<i>archive_name</i> <i>filename uncompsize bytes compsize</i> <i>cmd_verb</i>]</p>
-<h2>DESCRIPTION</h2>
-<p> The <code>arjdisp</code> command is a graphical interface for arj.</p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-arj/">arj</a></code>(1).</p>
-<h2>AUTHOR</h2>
-<p> This manual page was written by Ola Lundqvist &lt;opal [at] debian.org&gt; in pod format, then converted by Guillem Jover &lt;guillem [at] debian.org&gt; to nroff format. </p>
+<p>arjdisp – ARJ simple graphical interface</p> <h2>SYNOPSIS</h2>
+<pre><code>arj [test|archive_name filename uncompsize bytes compsize cmd_verb]</code></pre><h2>DESCRIPTION</h2>
+<p>The <b>arjdisp</b> command is a graphical interface for arj.</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-arj/">arj</a></b>(1).</p> <h2>AUTHOR</h2>
+<p>This manual page was written by Ola Lundqvist &lt;opal@debian.org&gt; in pod format, then converted by Guillem Jover &lt;guillem@debian.org&gt; to nroff format.</p>

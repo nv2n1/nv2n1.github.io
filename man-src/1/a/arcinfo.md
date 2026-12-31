@@ -8,60 +8,68 @@ url: "/docs/linux/man/1-arcinfo/"
 description: "arcinfo – ARC Info"
 ---
 
-<p> arcinfo &#8211; ARC Info</p>
-<h2>DESCRIPTION</h2>
-<p> The <code>arcinfo</code> command is used for obtaining status and information of clusters on the grid. </p>
-<h2>SYNOPSIS</h2>
-<p> <code>arcinfo [options] [cluster &#8230;]</code> </p>
-<h2>OPTIONS</h2>
-<dl>
-<dt><code>-c</code>, <code>--cluster</code>=<i>name</i></dt>
-<dd> select one or more computing elements: <i>name</i> can be an alias for a single CE, a group of CEs or a URL</dd>
-<dt><code>-I</code>, <code>--infointerface</code>=<i>InterfaceName</i></dt>
-<dd> the computing element specified by URL at the command line should be queried using this information interface (possible options: org.nordugrid.ldapng, org.nordugrid.ldapglue2, org.nordugrid.wsrfglue2, org.ogf.glue.emies.resourceinfo)</dd>
-<dt><code>-g</code>, <code>--index</code>=<i>name</i></dt>
-<dd> select one or more registries: <i>name</i> can be an alias for a single registry, a group of registries or a URL</dd>
-<dt><code>-R</code>, <code>--rejectdiscovery</code>=<i>URL</i></dt>
-<dd> skip the service with the given URL during service discovery</dd>
-<dt><code>-S</code>, <code>--submissioninterface</code>=<i>InterfaceName</i></dt>
-<dd> only get information about executon targets which supports this job submission interface (e.g. org.nordugrid.gridftpjob, org.ogf.glue.emies.activitycreation, org.nordugrid.xbes)</dd>
-<dt><code>-l</code>, <code>--long</code></dt>
-<dd> long format (more information)</dd>
-<dt><code>-L</code>, <code>--list-configured-services</code></dt>
-<dd> print a list of services configured in the client.conf</dd>
-<dt><code>-P</code>, <code>--listplugins</code></dt>
-<dd> list the available plugins</dd>
-<dt><code>-t</code>, <code>--timeout</code>=<i>seconds</i></dt>
-<dd> timeout in seconds (default 20)</dd>
-<dt><code>-z</code>, <code>--conffile</code>=<i>filename</i></dt>
-<dd> configuration file (default ~/.arc/client.conf)</dd>
-<dt><code>-d</code>, <code>--debug</code>=<i>debuglevel</i></dt>
-<dd> FATAL, ERROR, WARNING, INFO, VERBOSE or DEBUG</dd>
-<dt><code>-v</code>, <code>--version</code></dt>
-<dd> print version information</dd>
-<dt><code>-?</code>, <code>--help</code></dt>
-<dd> print help</dd></dl>
-<h2>EXTENDED DESCRIPTION</h2>
-<p> The <code>arcinfo</code> command is used to get the status and information of clusters and queues available on the grid. You can specify the URLs of cluster with the <code>--cluster</code> option, or by just listing them as arguments. The <code>--index</code> flag can be used to specify an index server which should be queried for clusters. Both of these flags take a service endpoint as argument. See <code><a href="/docs/linux/man/1-arcsub/">arcsub</a></code>(1) for a discussion of this format. </p>
-<p> Detailed information about queried computing services can be obtained by specifying the <code>--long</code> flag. </p>
-<p> When specifying the <code>--index</code> flag, the information about the computing services registered at the index server will be queried rather than the status of the index server itself. Currently no command exists to query a index server. </p>
-<h2>FILES</h2>
-<dl>
-<dt><code>~/.arc/client.conf</code></dt>
-<dd> Some options can be given default values by specifying them in the ARC client configuration file. By using the <code>--conffile</code> option a different configuration file can be used than the default. </dd>
+<p>arcinfo – ARC Info</p> <h2>DESCRIPTION</h2> <h3>Usage:</h3>
+<dl> 
+ 
+<dd>arcinfo [OPTION...] [resource ...]</dd>
 </dl>
-<h2>ENVIRONMENT VARIABLES</h2>
-<dl>
-<dt><code>X509_USER_PROXY</code></dt>
-<dd> The location of the user&#8217;s Grid proxy file. Shouldn&#8217;t be set unless the proxy is in a non-standard location. Note that this could also be set in the client configuration file, however the environment variable overrides the settings in configuration. </dd>
-<dt><code>ARC_LOCATION</code></dt>
-<dd> The location where ARC is installed can be specified by this variable. If not specified the install location will be determined from the path to the command being executed, and if this fails a WARNING will be given stating the location which will be used. </dd>
-<dt><code>ARC_PLUGIN_PATH</code></dt>
-<dd> The location of ARC plugins can be specified by this variable. Multiple locations can be specified by separating them by : (; in Windows). The default location is <code>$ARC_LOCATION</code>/lib/arc (\ in Windows). </dd>
-</dl>
-<h2>COPYRIGHT</h2>
-<p> APACHE LICENSE Version 2.0 </p>
-<h2>AUTHOR</h2>
-<p> ARC software is developed by the NorduGrid Collaboration (<a rel="nofollow" href="http://www.nordugrid.org">http://www.nordugrid.org</a>), please consult the AUTHORS file distributed with ARC. Please report bugs and feature requests to <a rel="nofollow" href="http://bugzilla.nordugrid.org">http://bugzilla.nordugrid.org</a> </p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-arccat/">arccat</a></code>(1), <code><a href="/docs/linux/man/1-arcclean/">arcclean</a></code>(1), <code><a href="/docs/linux/man/1-arccp/">arccp</a></code>(1), <code><a href="/docs/linux/man/1-arcget/">arcget</a></code>(1), <code><a href="/docs/linux/man/1-arckill/">arckill</a></code>(1), <code><a href="/docs/linux/man/1-arcls/">arcls</a></code>(1), <code><a href="/docs/linux/man/1-arcmkdir/">arcmkdir</a></code>(1), <code><a href="/docs/linux/man/1-arcproxy/">arcproxy</a></code>(1), <code><a href="/docs/linux/man/1-arcrenew/">arcrenew</a></code>(1), <code><a href="/docs/linux/man/1-arcresub/">arcresub</a></code>(1), <code><a href="/docs/linux/man/1-arcresume/">arcresume</a></code>(1), <code><a href="/docs/linux/man/1-arcrm/">arcrm</a></code>(1), <code><a href="/docs/linux/man/1-arcstat/">arcstat</a></code>(1), <code><a href="/docs/linux/man/1-arcsub/">arcsub</a></code>(1), <code><a href="/docs/linux/man/1-arcsync/">arcsync</a></code>(1), <code><a href="/docs/linux/man/1-arctest/">arctest</a></code>(1) </p>
+<p>The arcinfo command is used for obtaining the status of computing resources on the Grid.</p> <h3>Target endpoint selection:</h3>
+<dl> 
+<dt><b>-C</b>, <b>--computing-element</b>=<i>ce</i></dt> 
+<dd>computing element hostname or a complete endpoint URL</dd> 
+<dt><b>-Y</b>, <b>--registry</b>=<i>registry</i></dt> 
+<dd>registry service URL with optional specification of protocol</dd> 
+<dt><b>-Q</b>, <b>--info-endpoint-type</b>=<i>type</i></dt> 
+<dd>require information query using the specified information endpoint type.</dd>
+<dd>Special value 'NONE' will disable all resource information queries and the following brokering. Allowed values are: ldap.nordugrid, ldap.glue2, arcrest and internal.</dd></dl>
+<dl> 
+<dt><b>-T</b>, <b>--submission-endpoint-type</b>=<i>type</i></dt> 
+<dd>only get information about executon targets that support this job submission endpoint type.</dd>
+<dd>Allowed values are: arcrest and internal.</dd></dl> <h3>Brokering and filtering:</h3>
+<dl> 
+<dt><b>-R</b>, <b>--rejectdiscovery</b>=<i>URL</i></dt> 
+<dd>skip the service with the given URL during service discovery</dd>
+</dl> <h3>Output format modifiers:</h3>
+<dl> 
+<dt><b>-l</b>, <b>--long</b></dt> 
+<dd>long format (more information)</dd>
+</dl> <h3>Behaviour tuning:</h3>
+<dl> 
+<dt><b>--no-authentication</b></dt> 
+<dd>do not perform any authentication for opened connections</dd> 
+<dt><b>--x509-authentication</b></dt> 
+<dd>perform X.509 authentication for opened connections</dd> 
+<dt><b>--token-authentication</b></dt> 
+<dd>perform token authentication for opened connections</dd> 
+<dt><b>--systemca</b></dt> 
+<dd>force using CA certificates configuration provided by OpenSSL</dd> 
+<dt><b>--gridca</b></dt> 
+<dd>force using CA certificates configuration for Grid services (typically IGTF)</dd> 
+<dt><b>--anyca</b></dt> 
+<dd>force using CA certificates configuration for Grid services (typically IGTF) and one provided by OpenSSL</dd>
+</dl> <h3>Other actions:</h3>
+<dl> 
+<dt><b>-P</b>, <b>--listplugins</b></dt> 
+<dd>list the available plugins</dd>
+</dl> <h3>Application Options:</h3>
+<dl> 
+<dt><b>-h</b>, <b>--help</b></dt> 
+<dd>Show help options</dd> 
+<dt><b>-z</b>, <b>--conffile</b>=<i>filename</i></dt> 
+<dd>configuration file (default ~/.arc/client.conf)</dd> 
+<dt><b>-t</b>, <b>--timeout</b>=<i>seconds</i></dt> 
+<dd>timeout in seconds (default 20)</dd> 
+<dt><b>-d</b>, <b>--debug</b>=<i>debuglevel</i></dt> 
+<dd>FATAL, ERROR, WARNING, INFO, VERBOSE or DEBUG</dd> 
+<dt><b>-v</b>, <b>--version</b></dt> 
+<dd>print version information</dd>
+</dl> <h2>EXTENDED DESCRIPTION</h2>
+<p>The <b>arcinfo</b> command is used to get the status and information about computing elements. You can specify the URLs of CE endpoint with the <b>--computing-element</b> option, or by just listing them as arguments. The <b>--registry</b> flag can be used to specify an registry server which should be queried for CEs endpoints.</p>
+<p>Detailed information about queried computing services can be obtained by specifying the <b>--long</b> flag.</p> <h2>FILES</h2>
+<dl> 
+<dt><b>~/.arc/client.conf</b></dt> 
+<dd>Some options can be given default values by specifying them in the ARC client configuration file. By using the <b>--conffile</b> option a different configuration file can be used than the default.</dd>
+</dl> <h2>AUTHOR</h2>
+<p>ARC software is developed by the NorduGrid Collaboration (http://www.nordugrid.org), please consult the AUTHORS file distributed with ARC. Please report bugs and feature requests to http://bugzilla.nordugrid.org</p> <h2>COPYRIGHT</h2>
+<p>APACHE LICENSE Version 2.0</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-arccat/">arccat</a></b>(1), <b><a href="/docs/linux/man/1-arcclean/">arcclean</a></b>(1), <b><a href="/docs/linux/man/1-arccp/">arccp</a></b>(1), <b><a href="/docs/linux/man/1-arcget/">arcget</a></b>(1), <b><a href="/docs/linux/man/1-arckill/">arckill</a></b>(1), <b><a href="/docs/linux/man/1-arcls/">arcls</a></b>(1), <b><a href="/docs/linux/man/1-arcmkdir/">arcmkdir</a></b>(1), <b><a href="/docs/linux/man/1-arcproxy/">arcproxy</a></b>(1), <b><a href="/docs/linux/man/1-arcrenew/">arcrenew</a></b>(1), <b><a href="/docs/linux/man/1-arcresume/">arcresume</a></b>(1), <b><a href="/docs/linux/man/1-arcrm/">arcrm</a></b>(1), <b><a href="/docs/linux/man/1-arcstat/">arcstat</a></b>(1), <b><a href="/docs/linux/man/1-arcsub/">arcsub</a></b>(1), <b><a href="/docs/linux/man/1-arcsync/">arcsync</a></b>(1), <b><a href="/docs/linux/man/1-arctest/">arctest</a></b>(1)</p>

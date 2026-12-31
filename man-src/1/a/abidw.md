@@ -8,61 +8,83 @@ url: "/docs/linux/man/1-abidw/"
 description: "abidw – serialize the ABI of an ELF file"
 ---
 
-<p> abidw &#8211; serialize the ABI of an ELF file </p>
-<p> abidw reads a shared library in <i>ELF</i> format and emits an XML representation of its ABI to standard output. The emitted representation includes all the globally defined functions and variables, along with a complete representation of their types. It also includes a representation of the globally defined ELF symbols of the file. The input shared library must contain associated debug information in <i>DWARF</i> format.</p>
-<h2>INVOCATION</h2>
-<pre><code>
-abidw[options][&lt;path - to - elf - file&gt;]
-</code></pre>
-<h2>OPTIONS</h2>
-<dl>
-<dt>&bull;</dt>
-<dd> <code>--help | -h</code> </dd>
-<p> Display a short help about the command and exit.</p>
-<dt>&bull;</dt>
-<dd> <i>--version | -v</i> </dd>
-<p> Display the version of the program and exit.</p>
-<dt>&bull;</dt>
-<dd> <code>--debug-info-dir | -d</code> &lt;<i>dir-path</i>&gt; </dd>
-<p> In cases where the debug info for <i>path-to-elf-file</i> is in a separate file that is located in a non-standard place, this tells <code>abidw</code> where to look for that debug info file. </p>
-<p> Note that <i>dir-path</i> must point to the root directory under which the debug information is arranged in a tree-like manner. Under Red Hat based systems, that directory is usually <code>&lt;root&gt;/usr/lib/debug</code>. </p>
-<p> Note that this option is not mandatory for split debug information installed by your system&#8217;s package manager because then <code>abidw</code> knows where to find it.</p>
-<dt>&bull;</dt>
-<dd> <code>--out-file</code> &lt;<i>file-path</i>&gt; </dd>
-<p> This option instructs <code>abidw</code> to emit the XML representation of <i>path-to-elf-file</i> into the file <i>file-path</i>, rather than emitting it to its standard output.</p>
-<dt>&bull;</dt>
-<dd> <code>--noout</code> </dd>
-<p> This option instructs <code>abidw</code> to not emit the XML representation of the ABI. So it only reads the ELF and debug information, builds the internal representation of the ABI and exits. This option is usually useful for debugging purposes.</p>
-<dt>&bull;</dt>
-<dd> <code>--suppressions | suppr</code> &lt;<i>path-to-suppression-specifications-file</i>&gt; </dd>
-<p> Use a <i>suppression specification</i> file located at <i>path-to-suppression-specifications-file</i>. Note that this option can appear multiple times on the command line. In that case, all of the provided suppression specification files are taken into account. ABI artifacts matched by the suppression specifications are suppressed from the output of this tool.</p>
-<dt>&bull;</dt>
-<dd> <code>--headers-dir | --hd</code> &lt;headers-directory-path-1&gt; </dd>
-<p> Specifies where to find the public headers of the first shared library that the tool has to consider. The tool will thus filter out types that are not defined in public headers.</p>
-<dt>&bull;</dt>
-<dd> <code>--check-alternate-debug-info</code> &lt;<i>elf-path</i>&gt; </dd>
-<p> If the debug info for the file <i>elf-path</i> contains a reference to an <i>alternate debug info</i> file, <code>abidw</code> checks that it can find that alternate debug info file. In that case, it emits a meaningful success message mentioning the full path to the alternate debug info file found. Otherwise, it emits an error code.</p>
-<dt>&bull;</dt>
-<dd> <code>--no-show-locs</code> Do not show information about where in the <i>second shared library</i> the respective type was changed.</dd>
-<dt>&bull;</dt>
-<dd> <code>--check-alternate-debug-info-base-name</code> &lt;<i>elf-path</i>&gt; </dd>
-<p> Like <code>--check-alternate-debug-info</code>, but in the success message, only mention the base name of the debug info file; not its full path.</p>
-<dt>&bull;</dt>
-<dd> <code>--load-all-types</code> </dd>
-<p> By default, <code>libabigail</code> (and thus <code>abidw</code>) only loads types that are reachable from functions and variables declarations that are publicly defined and exported by the binary. So only those types are present in the output of <code>abidw</code>. This option however makes <code>abidw</code> load <i>all</i> the types defined in the binaries, even those that are not reachable from public declarations.</p>
-<dt>&bull;</dt>
-<dd> <code>--abidiff</code> Load the ABI of the ELF binary given in argument, save it in libabigail&#8217;s XML format in a temporary file; read the ABI from the temporary XML file and compare the ABI that has been read back against the ABI of the ELF binary given in argument. The ABIs should compare equal. If they don&#8217;t, the program emits a diagnostic and exits with a non-zero code. </dd>
-<p> This is a debugging and sanity check option.</p>
-<dt>&bull;</dt>
-<dd> <code>--stats</code> </dd>
-<p> Emit statistics about various internal things.</p>
-<dt>&bull;</dt>
-<dd> <code>--verbose</code> </dd>
-<p> Emit verbose logs about the progress of miscellaneous internal things.</dl>
-<h2>NOTES</h2>
-<h3>Alternate debug info files</h3>
-<p> As of the version 4 of the DWARF specification, <i>Alternate debug information</i> is a <i>GNU</i> extension to the DWARF specification. It has however been proposed for inclusion into the upcoming version 5 of the DWARF standard. You can read more about the GNU extensions to the DWARF standard <i>here</i>.</p>
-<h2>AUTHOR</h2>
-<p> Dodji Seketeli</p>
-<h2>COPYRIGHT</h2>
-<p> 2014-2016, Red Hat, Inc. </p>
+<p>abidw – serialize the ABI of an ELF file</p>
+<p>abidw reads a shared library in ELF &lt;http://en.wikipedia.org/wiki/Executable_and_Linkable_Format&gt; format and emits an XML representation of its ABI to standard output. The emitted representation format, named <b>ABIXML</b>, includes all the globally defined functions and variables, along with a complete representation of their types. It also includes a representation of the globally defined ELF symbols of the file.</p>
+<p>When given the <b>--linux-tree</b> option, this program can also handle a Linux kernel &lt;https://kernel.org/&gt; tree. That is, a directory tree that contains both the vmlinux binary and Linux Kernel &lt;https://kernel.org/&gt; modules. It analyses those Linux Kernel &lt;https://kernel.org/&gt; binaries and emits an XML representation of the interface between the kernel and its module, to standard output. In this case, we don’t call it an ABI, but a KMI (Kernel Module Interface). The emitted KMI includes all the globally defined functions and variables, along with a complete representation of their types.</p>
+<p>To generate either ABI or KMI representation, by default <b>abidw</b> uses debug information in the DWARF &lt;http://www.dwarfstd.org&gt; format, if present, otherwise it looks for debug information in CTF &lt;https://raw.githubusercontent.com/wiki/oracle/binutils-gdb/files/ctf-spec.pdf&gt; or BTF &lt;https://docs.kernel.org/bpf/btf.html&gt; formats, if present. Finally, if no debug info in these formats is found, it only considers ELF &lt;http://en.wikipedia.org/wiki/Executable_and_Linkable_Format&gt; symbols and report about their addition or removal.</p>
+<p>This tool uses the libabigail library to analyze the binary as well as its associated debug information. Here is its general mode of operation.</p>
+<p>When instructed to do so, a binary and its associated debug information is read and analyzed. To that effect, libabigail analyzes by default the descriptions of the types reachable by the interfaces (functions and variables) that are visible outside of their translation unit. Once that analysis is done, an Application Binary Interface Corpus is constructed by only considering the subset of types reachable from interfaces associated to ELF &lt;http://en.wikipedia.org/wiki/Executable_and_Linkable_Format&gt; symbols that are defined and exported by the binary. It’s that final ABI corpus which libabigail considers as representing the ABI of the analyzed binary.</p>
+<p>Libabigail then has capabilities to generate textual representations of ABI Corpora, compare them, analyze their changes and report about them.</p> <h2>INVOCATION</h2> 
+<pre>abidw [options] [&lt;path-to-elf-file&gt;]
+</pre>
+<h2>OPTIONS</h2> <dl> 
+<dt>•</dt> 
+<dd><b>--abidiff</b></dd>
+</dl>
+
+<p>Load the ABI of the ELF binary given in argument, save it in libabigail’s XML format in a temporary file; read the ABI from the temporary XML file and compare the ABI that has been read back against the ABI of the ELF binary given in argument. The ABIs should compare equal. If they don’t, the program emits a diagnostic and exits with a non-zero code.</p><p>This is a debugging and sanity check option.</p>
+
+<ul> <li><b>--abixml-version</b> <p>Display the version of the ABIXML format emitted by this program and exit.</p> </li> <li><b>--add-binaries</b> &lt;<i>bin1,bin2,…</i>&gt; <p>For each of the comma-separated binaries given in argument to this option, if the binary is found in the directory specified by the <i>–added-binaries-dir</i> option, then load the ABI corpus of the binary and add it to a set of ABI corpora (called a ABI Corpus Group) made of the binary denoted by the Argument of <b>abidw</b>. That corpus group is then serialized out.</p> </li> <li><b>--added-binaries-dir | --abd</b> &lt;<i>dir-path</i>&gt; <p>This option is to be used in conjunction with the <b>--add-binaries</b>, the <b>--follow-dependencies</b> or the <b>--list-dependencies</b> option. Binaries listed as arguments of the <b>--add-binaries</b> option or being dependencies of the input binary in the case of the <b>--follow-dependencies</b> option and found in the directory &lt;<i>dir-path</i>&gt; are going to be loaded as ABI corpus and added to the set of ABI corpora (called an ABI corpus group) built and serialized.</p> </li> <li><b>--allow-non-exported-interfaces</b> <p>When looking at the debug information accompanying a binary, this tool analyzes the descriptions of the types reachable by the interfaces (functions and variables) that are visible outside of their translation unit. Once that analysis is done, an ABI corpus is constructed by only considering the subset of types reachable from interfaces associated to ELF &lt;http://en.wikipedia.org/wiki/Executable_and_Linkable_Format&gt; symbols that are defined and exported by the binary. It’s that final ABI corpus which textual representation is saved as <b>ABIXML</b>.</p> <p>The problem with that approach however is that analyzing all the interfaces that are visible from outside their translation unit can amount to a lot of data, especially when those binaries are applications, as opposed to shared libraries. One example of such applications is the Linux Kernel &lt;https://kernel.org/&gt;. Analyzing massive ABI corpora like these can be extremely slow.</p> <p>In the presence of an “average sized” binary however one can afford having libabigail analyze all interfaces that are visible outside of their translation unit, using this option.</p> <p>Note that this option is turned on by default, unless we are in the presence of the Linux Kernel &lt;https://kernel.org/&gt;.</p> </li> <li><b>--annotate</b></li>
+</ul>
+
+<p>Annotate the ABIXML output with comments above most elements. The comments are made of the pretty-printed form types, declaration or even ELF symbols. The purpose is to make the ABIXML output more human-readable for debugging or documenting purposes.</p>
+<ul> <li><b>--btf</b> <p>Extract ABI information from BTF &lt;https://docs.kernel.org/bpf/btf.html&gt; debug information, if present in the given object.</p> </li> <li><b>--check-alternate-debug-info</b> &lt;<i>elf-path</i>&gt; <p>If the debug info for the file <i>elf-path</i> contains a reference to an alternate debug info &lt;alt-di-label&gt; file, <b>abidw</b> checks that it can find that alternate debug info file. In that case, it emits a meaningful success message mentioning the full path to the alternate debug info file found. Otherwise, it emits an error code.</p> </li> <li><b>--check-alternate-debug-info-base-name</b> &lt;<i>elf-path</i>&gt; <p>Like <b>--check-alternate-debug-info</b>, but in the success message, only mention the base name of the debug info file; not its full path.</p> </li> <li><b>--debug-abidiff</b></li>
+</ul>
+
+<p>Same as <b>--abidiff</b> but in debug mode. In this mode, error messages are emitted for types which fail type canonicalization.</p><p>This is an optional debugging and sanity check option. To enable it the libabigail package needs to be configured with the –enable-debug-self-comparison option.</p>
+
+<ul> <li><b>--ctf</b> <p>Extract ABI information from CTF &lt;https://raw.githubusercontent.com/wiki/oracle/binutils-gdb/files/ctf-spec.pdf&gt; debug information, if present in the given object.</p> </li> <li><b>--debug-info-dir | -d</b> &lt;<i>dir-path</i>&gt; <p>In cases where the debug info for <i>path-to-elf-file</i> is in a separate file that is located in a non-standard place, this tells <b>abidw</b> where to look for that debug info file.</p> <p>Note that <i>dir-path</i> must point to the root directory under which the debug information is arranged in a tree-like manner. Under Red Hat based systems, that directory is usually <b>&lt;root&gt;/usr/lib/debug</b>.</p> <p>This option can be provided several times with different root directories. In that case, <b>abidw</b> will potentially look into all those root directories to find the split debug info for the elf file.</p> <p>Note that this option is not mandatory for split debug information installed by your system’s package manager because then <b>abidw</b> knows where to find it.</p> </li> <li><b>--debug-type-canonicalization | --debug-tc</b></li>
+</ul>
+
+<p>Debug the type canonicalization process. This is done by using structural and canonical equality when canonicalizing every single type. Structural and canonical equality should yield the same result. If they don’t yield the same result for a given type, then it means that the canonicalization of that type went wrong. In that case, an error message is emitted and the execution of the program is aborted.</p><p>This option is available only if the package was configured with the –enable-debug-type-canonicalization option.</p>
+
+<ul> <li><b>--drop-private-types</b> <p>This option is implicitly set by option –headers-dir and –header-file options.</p> <p>With this option, types that are <i>NOT</i> defined in the headers are entirely dropped from the internal representation build by Libabigail to represent the ABI and will not end up in the abi XML file.</p> <p>This option is provided or compatibility reasons only and should not be explicitly used anymore.</p> </li> <li><b>--drop-undefined-syms</b> <p>With this option functions or variables for which the (exported) ELF symbol is undefined are dropped from the internal representation build by Libabigail to represent the ABI and will not end up in the abi XML file.</p> </li> <li><b>--exported-interfaces-only</b> <p>By default, when looking at the debug information accompanying a binary, this tool analyzes the descriptions of the types reachable by the interfaces (functions and variables) that are visible outside of their translation unit. Once that analysis is done, an ABI corpus is constructed by only considering the subset of types reachable from interfaces associated to ELF &lt;http://en.wikipedia.org/wiki/Executable_and_Linkable_Format&gt; symbols that are defined and exported by the binary. It’s that final ABI corpus which textual representation is saved as <b>ABIXML</b>.</p> <p>The problem with that approach however is that analyzing all the interfaces that are visible from outside their translation unit can amount to a lot of data, especially when those binaries are applications, as opposed to shared libraries. One example of such applications is the Linux Kernel &lt;https://kernel.org/&gt;. Analyzing massive ABI corpora like these can be extremely slow.</p> <p>To mitigate that performance issue, this option allows libabigail to only analyze types that are reachable from interfaces associated with defined and exported ELF &lt;http://en.wikipedia.org/wiki/Executable_and_Linkable_Format&gt; symbols.</p> <p>Note that this option is turned on by default when analyzing the Linux Kernel &lt;https://kernel.org/&gt;. Otherwise, it’s turned off by default.</p> </li> <li><b>--fail-no-debug-info</b> <p>If the program could not find the debug info for the input binary, then it exits with a non-zero error code. Without this option, the program emits the ABI information about ELF symbols, in the absence of the debug info. In that case, type information is omitted.</p> </li> <li><b>--follow-dependencies</b> <p>For each dependency of the input binary of <b>abidw</b>, if it is found in the directory specified by the <b>--added-binaries-dir</b> option, then construct an ABI corpus out of the dependency and add it to a set of ABI corpora (called an ABI Corpus Group) along with the ABI corpus of the input binary of the program. The ABI Corpus Group is then serialized out.</p> </li> <li><b>--force-early-suppression</b> <p>This option must be used alongside option –suppression.</p> <p>It forces suppression specifications to be applied in early suppression mode. Artifacts of the internal representation that are matched by suppression specifications are thus suppressed from memory.</p> <p>If this option is not used then only suppression specifications with the drop property set to ‘yes’ are effective. All other suppression specification directives will appear to be ignored.</p> </li> <li><b>--headers-dir | --hd</b> &lt;headers-directory-path-1&gt; <p>Specifies where to find the public headers of the binary that the tool has to consider. The tool will thus filter out types that are not defined in public headers. This option implicitly sets option –drop-private-types.</p> <p>Note that several public header directories can be specified for the binary to consider. In that case the <b>--header-dir</b> option should be present several times on the command line, like in the following example:</p> </li>
+</ul> 
+<pre>$ abidw --header-dir /some/path       \
+        --header-dir /some/other/path \
+        binary &gt; binary.abi
+</pre>
+<ul> <li><b>--header-file | --hf</b> &lt;header-file-path&gt; <p>Specifies where to find one of the public headers of the abi file that the tool has to consider. The tool will thus filter out types that are not defined in public headers.</p> <p>This option implicitly sets option –drop-private-types.</p> </li> <li><b>--help | -h</b> <p>Display a short help about the command and exit.</p> </li> <li><b>--kmi-whitelist | --kmi-stablelist |-w</b> &lt;<i>path-to-stablelist</i>&gt; <p>When analyzing a Linux Kernel &lt;https://kernel.org/&gt; binary, this option points to the list of names of ELF symbols of functions and variables which ABI must be written out. Any function or variable with a name that is not included in that list will not ignored. That list is called a “ Kernel Module Interface stable list”. This is because for the Kernel, we don’t talk about the ABI; we rather talk about the interface between the Kernel and its module. Hence the term <b>KMI</b> rather than <b>KABI</b>.</p> <p>Any other function or variable which ELF symbol are not present in that stable list will not be considered by the KMI writing process.</p> <p>If this option is not provided – thus if no stable list is provided – then the entire KMI, that is, all publicly defined and exported functions and global variables by the Linux Kernel &lt;https://kernel.org/&gt; binaries is emitted.</p> </li> <li><b>--list-dependencies</b> <p>For each dependency of the input binary of``abidw``, if it’s found in the directory specified by the <b>--added-binaries-dir</b> option, then the name of the dependency is printed out.</p> </li> <li><b>--load-all-types</b> <p>By default, <b>libabigail</b> (and thus <b>abidw</b>) only loads types that are reachable from functions and variables declarations that are publicly defined and exported by the binary. So only those types are present in the output of <b>abidw</b>. This option however makes <b>abidw</b> load <i>all</i> the types defined in the binaries, even those that are not reachable from public declarations.</p> </li> <li><b>--linux-tree | --lt</b> <p>Make <b>abidw</b> to consider the input path as a path to a directory containing the vmlinux binary as several kernel modules binaries. In that case, this program emits the representation of the Kernel Module Interface (KMI) on the standard output.</p> <p>Below is an example of usage of <b>abidw</b> on a Linux Kernel &lt;https://kernel.org/&gt; tree.</p> <p>First, checkout a Linux Kernel &lt;https://kernel.org/&gt; source tree and build it. Then install the kernel modules in a directory somewhere. Copy the vmlinux binary into that directory too. And then serialize the KMI of that kernel to disk, using <b>abidw</b>:</p> </li>
+</ul> 
+<pre>$ git clone git://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git
+$ cd linux &amp;&amp; git checkout v4.5
+$ make allyesconfig all
+$ mkdir build-output
+$ make INSTALL_MOD_PATH=./build-output modules_install
+$ cp vmlinux build-output/modules/4.5.0
+$ abidw --linux-tree build-output/modules/4.5.0 &gt; build-output/linux-4.5.0.kmi
+</pre>
+<ul> <li><b>--no-assume-odr-for-cplusplus</b> <p>When analysing a binary originating from C++ code using DWARF &lt;http://www.dwarfstd.org&gt; debug information, libabigail assumes the One Definition Rule &lt;https://en.wikipedia.org/wiki/One_Definition_Rule&gt; to speed-up the analysis. In that case, when several types have the same name in the binary, they are assumed to all be equal.</p> <p>This option disables that assumption and instructs libabigail to actually actually compare the types to determine if they are equal.</p> </li> <li><b>--no-corpus-path</b> <p>Do not emit the path attribute for the ABI corpus.</p> </li> <li><b>--no-elf-needed</b> <p>Do not include the list of DT_NEEDED dependency names in the corpus.</p> </li> <li><b>--no-leverage-dwarf-factorization</b> <p>When analysing a binary which DWARF &lt;http://www.dwarfstd.org&gt; debug information was processed with the DWZ &lt;https://sourceware.org/dwz&gt; tool, the type information is supposed to be already factorized. That context is used by libabigail to perform some speed optimizations.</p> <p>This option disables those optimizations.</p> </li> <li><b>--no-load-undefined-interfaces</b> <p>By default, <b>libabigail</b> (and thus <b>abidw</b>) loads information about undefined function and variable symbols as well as functions and variables that are associated with those undefined symbols. Those are called undefined interfaces. This option however makes makes <b>abidw</b> avoid loading information about undefined interfaces. The resulting XML file thus doesn’t contain information about those undefined interfaces.</p> </li> <li><b>--no-linux-kernel-mode</b> <p>Without this option, if abipkgiff detects that the binaries it is looking at are Linux Kernel binaries (either vmlinux or modules) then it only considers functions and variables which ELF symbols are listed in the __ksymtab and __ksymtab_gpl sections.</p> <p>With this option, abipkgdiff considers the binary as a non-special ELF binary. It thus considers functions and variables which are defined and exported in the ELF sense.</p> </li> <li><b>--noout</b> <p>This option instructs <b>abidw</b> to not emit the XML representation of the ABI. So it only reads the ELF and debug information, builds the internal representation of the ABI and exits. This option is usually useful for debugging purposes.</p> </li> <li><b>--no-parameter-names</b> <p>In the emitted ABI representation, do not show names of function parameters, just the types.</p> </li> <li><b>--no-show-locs</b></li>
+</ul>
+
+<p>In the emitted ABI representation, do not show file, line or column where ABI artifacts are defined.</p>
+<ul> <li><b>--no-write-default-sizes</b> <p>In the XML ABI representation, do not write the size-in-bits for pointer type definitions, reference type definitions, function declarations and function types when they are equal to the default address size of the translation unit. Note that libabigail before 1.8 will not set the default size and will interpret types without a size-in-bits attribute as zero sized.</p> </li> <li><b>--out-file | -o</b> &lt;<i>file-path</i>&gt; <p>This option instructs <b>abidw</b> to emit the XML representation of <i>path-to-elf-file</i> into the file <i>file-path</i>, rather than emitting it to its standard output.</p> </li> <li><b>--stats</b> <p>Emit statistics about various internal things.</p> </li> <li><b>--suppressions | suppr</b> &lt;<i>path-to-suppression-specifications-file</i>&gt; <p>Use a suppression specification file located at <i>path-to-suppression-specifications-file</i>. Note that this option can appear multiple times on the command line. In that case, all of the provided suppression specification files are taken into account. ABI artifacts matched by the suppression specifications are suppressed from the output of this tool.</p> <p>Only suppression specifications that have the drop property set to ‘yes’ are going to be effective. All other suppression specification directives will appear as being ignored, unless the command line option –force-early-suppression is provided.</p> </li> <li><b>--type-id-style</b> &lt;<b>sequence``|``hash</b>&gt; <p>This option controls how types are idenfied in the generated XML files. The default <b>sequence</b> style just numbers (with <b>type-id-</b> as prefix) the types in the order they are encountered. The <b>hash</b> style uses a (stable, portable) hash of libabigail’s internal type names and is intended to make the XML files easier to diff.</p> </li> <li><b>--verbose</b> <p>Emit verbose logs about the progress of miscellaneous internal things.</p> </li> <li><b>--version | -v</b> <p>Display the version of the program and exit.</p> </li>
+</ul>
+<h2>USAGE EXAMPLES</h2> <dl> 
+<dt>1.</dt> 
+<dd>Emitting an <b>ABIXML</b> representation of a binary:</dd>
+</dl> 
+<pre>$ abidw binary &gt; binary.abi
+</pre>
+<dl> 
+<dt>2.</dt> 
+<dd>Emitting an <b>ABIXML</b> representation of a set of binaries specified on the command line:</dd>
+</dl> 
+<pre>$ abidw --added-binaries=bin1,bin2,bin3  \
+        --added-binaries-dir /some/where \
+        binary &gt; binaries.abi
+</pre>
+<p>Note that the binaries bin1, bin2 and bin3 are to be found in the directory <b>/some/where</b>. A representation of the ABI of the set of binaries <b>binary, bin1, bin2</b> and <b>bin3</b> called an <b>ABI corpus group</b> is serialized in the file binaries.abi.</p>
+<dl> 
+<dt>3.</dt> 
+<dd>Emitting an <b>ABIXML</b> representation of a binary and its dependencies:</dd>
+</dl> 
+<pre>$ abidw --follow-dependencies              \
+        --added-binaries-dir /some/where   \
+        binary &gt; binary.abi
+</pre>
+<p>Note that only the dependencies that are found in the directory <b>/some/where</b> are analysed. Their ABIs, along with the ABI the binary named <b>binary</b> are represented as an ABI corpus group and serialized in the file <b>binary.abi</b>, in the ABIXML format.</p>
+<h2>NOTES</h2> <h3>Alternate debug info files</h3>
+<p>As of the version 4 of the DWARF specification, Alternate debug information &lt;http://www.dwarfstd.org/ShowIssue.php?issue=120604.1&gt; is a GNU &lt;http://www.gnu.org&gt; extension to the DWARF specification. It has however been proposed for inclusion into the upcoming version 5 of the DWARF standard. You can read more about the GNU extensions to the DWARF standard here &lt;https://fedorahosted.org/elfutils/wiki/DwarfExtensions&gt;.</p> <h2>Author</h2>
+<p>Dodji Seketeli</p> <h2>Copyright</h2>
+<p>2014-2025, Red Hat, Inc.</p>

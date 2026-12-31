@@ -8,59 +8,65 @@ url: "/docs/linux/man/1-arcsync/"
 description: "arcsync – ARC Synchronize"
 ---
 
-<p> arcsync &#8211; ARC Synchronize</p>
-<h2>DESCRIPTION</h2>
-<p> The <code>arcsync</code> command synchronizes your local jobs list with the information at a given cluster or index server. </p>
-<h2>SYNOPSIS</h2>
-<p> <code>arcsync [options]</code> </p>
-<h2>OPTIONS</h2>
-<dl>
-<dt><code>-c</code>, <code>--cluster</code>=<i>name</i></dt>
-<dd> select one or more computing elements: <i>name</i> can be an alias for a single CE, a group of CEs or a URL</dd>
-<dt><code>-g</code>, <code>--index</code>=<i>name</i></dt>
-<dd> select one or more registries: <i>name</i> can be an alias for a single registry, a group of registries or a URL</dd>
-<dt><code>-j</code>, <code>--joblist</code>=<i>filename</i></dt>
-<dd> the file storing information about active jobs (default ~/.arc/jobs.xml)</dd>
-<dt><code>-f</code>, <code>--force</code></dt>
-<dd> don&#8217;t ask for verification</dd>
-<dt><code>-T</code>, <code>--truncate</code></dt>
-<dd> shrinks the joblist before synchronizing</dd>
-<dt><code>-P</code>, <code>--listplugins</code></dt>
-<dd> list the available plugins</dd>
-<dt><code>-t</code>, <code>--timeout</code>=<i>seconds</i></dt>
-<dd> timeout in seconds (default 20)</dd>
-<dt><code>-z</code>, <code>--conffile</code>=<i>filename</i></dt>
-<dd> configuration file (default ~/.arc/client.conf)</dd>
-<dt><code>-d</code>, <code>--debug</code>=<i>debuglevel</i></dt>
-<dd> FATAL, ERROR, WARNING, INFO, VERBOSE or DEBUG</dd>
-<dt><code>-v</code>, <code>--version</code></dt>
-<dd> print version information</dd>
-<dt><code>-?</code>, <code>--help</code></dt>
-<dd> print help</dd></dl>
-<h2>EXTENDED DESCRIPTION</h2>
-<p> The ARC user interface keeps a local list of active jobs in the users home directory (see <code><a href="/docs/linux/man/1-arcsub/">arcsub</a></code>(1)). If this file is lost, or the user wants to recreate the file on a different computer,the <code>arcsync</code> command can be used to recreate the file from the information available the specified cluster or index server. </p>
-<p> Since the information about a job retrieved from a cluster can be slightly out of date if the user very recently submitted or removed a job a warning is issued when this command is run. The <code>--force</code> option disables this warning. </p>
-<p> The <code>--cluster</code> options can be used to select or reject clusters that should be considered in the synchronization. This options can be repeated several times. See <code><a href="/docs/linux/man/1-arcsub/">arcsub</a></code>(1) for a discussion of the format of arguments to this option. </p>
-<p> If the joblist is not empty when invoking synchronization the old jobs will be merged with the new jobs, unless the <code>--truncate</code> option is given, in which case the joblist will first be cleaned of old jobs and then the new jobs will be added. </p>
-<h2>FILES</h2>
-<dl>
-<dt><code>~/.arc/client.conf</code></dt>
-<dd> Some options can be given default values by specifying them in the ARC client configuration file. By using the <code>--conffile</code> option a different configuration file can be used than the default. </dd>
-<dt><code>~/.arc/jobs.xml</code></dt>
-<dd> This is a local list of the user&#8217;s active jobs. When a job is successfully submitted it is added to this list and when it is removed from the remote cluster it is removed from this list. This list is used as the list of all active jobs when the user specifies the <code>--all</code> option to the various NorduGrid ARC user interface commands. By using the <code>--joblist</code> option a different file can be used than the default. </dd>
+<p>arcsync – ARC Synchronize</p> <h2>DESCRIPTION</h2> <h3>Usage:</h3>
+<dl> 
+ 
+<dd>arcsync [OPTION...]</dd>
 </dl>
-<h2>ENVIRONMENT VARIABLES</h2>
-<dl>
-<dt><code>X509_USER_PROXY</code></dt>
-<dd> The location of the user&#8217;s Grid proxy file. Shouldn&#8217;t be set unless the proxy is in a non-standard location. </dd>
-<dt><code>ARC_LOCATION</code></dt>
-<dd> The location where ARC is installed can be specified by this variable. If not specified the install location will be determined from the path to the command being executed, and if this fails a WARNING will be given stating the location which will be used. </dd>
-<dt><code>ARC_PLUGIN_PATH</code></dt>
-<dd> The location of ARC plugins can be specified by this variable. Multiple locations can be specified by separating them by : (; in Windows). The default location is <code>$ARC_LOCATION</code>/lib/arc (\ in Windows). </dd>
-</dl>
-<h2>COPYRIGHT</h2>
-<p> APACHE LICENSE Version 2.0 </p>
-<h2>AUTHOR</h2>
-<p> ARC software is developed by the NorduGrid Collaboration (<a rel="nofollow" href="http://www.nordugrid.org">http://www.nordugrid.org</a>), please consult the AUTHORS file distributed with ARC. Please report bugs and feature requests to <a rel="nofollow" href="http://bugzilla.nordugrid.org">http://bugzilla.nordugrid.org</a> </p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-arccat/">arccat</a></code>(1), <code><a href="/docs/linux/man/1-arcclean/">arcclean</a></code>(1), <code><a href="/docs/linux/man/1-arccp/">arccp</a></code>(1), <code><a href="/docs/linux/man/1-arcget/">arcget</a></code>(1), <code><a href="/docs/linux/man/1-arcinfo/">arcinfo</a></code>(1), <code><a href="/docs/linux/man/1-arckill/">arckill</a></code>(1), <code><a href="/docs/linux/man/1-arcls/">arcls</a></code>(1), <code><a href="/docs/linux/man/1-arcmkdir/">arcmkdir</a></code>(1), <code><a href="/docs/linux/man/1-arcproxy/">arcproxy</a></code>(1), <code><a href="/docs/linux/man/1-arcrenew/">arcrenew</a></code>(1), <code><a href="/docs/linux/man/1-arcresub/">arcresub</a></code>(1), <code><a href="/docs/linux/man/1-arcresume/">arcresume</a></code>(1), <code><a href="/docs/linux/man/1-arcrm/">arcrm</a></code>(1), <code><a href="/docs/linux/man/1-arcstat/">arcstat</a></code>(1), <code><a href="/docs/linux/man/1-arcsub/">arcsub</a></code>(1), <code><a href="/docs/linux/man/1-arctest/">arctest</a></code>(1) </p>
+<p>The arcsync command synchronizes your local job list with the information at the given CEs or registry servers.</p> <h3>Target endpoint selection:</h3>
+<dl> 
+<dt><b>-C</b>, <b>--computing-element</b>=<i>ce</i></dt> 
+<dd>computing element hostname or a complete endpoint URL</dd> 
+<dt><b>-Y</b>, <b>--registry</b>=<i>registry</i></dt> 
+<dd>registry service URL with optional specification of protocol</dd>
+</dl> <h3>Behaviour tuning:</h3>
+<dl> 
+<dt><b>-f</b>, <b>--force</b></dt> 
+<dd>do not ask for verification</dd> 
+<dt><b>-T</b>, <b>--truncate</b></dt> 
+<dd>truncate the joblist before synchronizing</dd> 
+<dt><b>-j</b>, <b>--joblist</b>=<i>filename</i></dt> 
+<dd>the file storing information about active jobs (default <i>/build/nordugrid-arc-TBAMTA/nordugrid-arc-7.1</i>.2/debian/.debhelper/generated/_source/home/.arc/jobs.dat)</dd> 
+<dt><b>--no-authentication</b></dt> 
+<dd>do not perform any authentication for opened connections</dd> 
+<dt><b>--x509-authentication</b></dt> 
+<dd>perform X.509 authentication for opened connections</dd> 
+<dt><b>--token-authentication</b></dt> 
+<dd>perform token authentication for opened connections</dd> 
+<dt><b>--systemca</b></dt> 
+<dd>force using CA certificates configuration provided by OpenSSL</dd> 
+<dt><b>--gridca</b></dt> 
+<dd>force using CA certificates configuration for Grid services (typically IGTF)</dd> 
+<dt><b>--anyca</b></dt> 
+<dd>force using CA certificates configuration for Grid services (typically IGTF) and one provided by OpenSSL</dd>
+</dl> <h3>Other actions:</h3>
+<dl> 
+<dt><b>--convert</b></dt> 
+<dd>do not collect information, only convert jobs storage format</dd> 
+<dt><b>-P</b>, <b>--listplugins</b></dt> 
+<dd>list the available plugins</dd>
+</dl> <h3>Application Options:</h3>
+<dl> 
+<dt><b>-h</b>, <b>--help</b></dt> 
+<dd>Show help options</dd> 
+<dt><b>-z</b>, <b>--conffile</b>=<i>filename</i></dt> 
+<dd>configuration file (default ~/.arc/client.conf)</dd> 
+<dt><b>-t</b>, <b>--timeout</b>=<i>seconds</i></dt> 
+<dd>timeout in seconds (default 20)</dd> 
+<dt><b>-d</b>, <b>--debug</b>=<i>debuglevel</i></dt> 
+<dd>FATAL, ERROR, WARNING, INFO, VERBOSE or DEBUG</dd> 
+<dt><b>-v</b>, <b>--version</b></dt> 
+<dd>print version information</dd>
+</dl> <h2>EXTENDED DESCRIPTION</h2>
+<p>The ARC CLI keeps a local database of active jobs in the users home directory (see <b><a href="/docs/linux/man/1-arcsub/">arcsub</a></b>(1)). If this file is lost, or the user wants to recreate the file on a different computer, the <b>arcsync</b> command can be used to recreate the file from the information available at the specified computing element or registry.</p>
+<p>Since the information about a job retrieved from a CE can be slightly out of date if the user very recently submitted or removed a job a warning is issued when this command is run. The <b>--force</b> option disables this warning.</p>
+<p>If the joblist is not empty when invoking synchronization the old jobs will be merged with the new jobs, unless the <b>--truncate</b> option is given, in which case the joblist will first be cleaned of old jobs and then the new jobs will be added.</p> <h2>FILES</h2>
+<dl> 
+<dt><b>~/.arc/client.conf</b></dt> 
+<dd>Some options can be given default values by specifying them in the ARC client configuration file. By using the <b>--conffile</b> option a different configuration file can be used than the default.  </dd> 
+<dt><b>~/.arc/jobs.dat</b></dt> 
+<dd>This a local database of the user's active jobs. When a job is successfully submitted it is added to database and when it is removed from the remote CE it is removed from this list. This database is used as the list of all active jobs when the user specifies the <b>--all</b> option to the various NorduGrid ARC user interface commands. By using the <b>--joblist</b> option a different file can be used than the default.</dd>
+</dl> <h2>AUTHOR</h2>
+<p>ARC software is developed by the NorduGrid Collaboration (http://www.nordugrid.org), please consult the AUTHORS file distributed with ARC. Please report bugs and feature requests to http://bugzilla.nordugrid.org</p> <h2>COPYRIGHT</h2>
+<p>APACHE LICENSE Version 2.0</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-arccat/">arccat</a></b>(1), <b><a href="/docs/linux/man/1-arcclean/">arcclean</a></b>(1), <b><a href="/docs/linux/man/1-arccp/">arccp</a></b>(1), <b><a href="/docs/linux/man/1-arcget/">arcget</a></b>(1), <b><a href="/docs/linux/man/1-arcinfo/">arcinfo</a></b>(1), <b><a href="/docs/linux/man/1-arckill/">arckill</a></b>(1), <b><a href="/docs/linux/man/1-arcls/">arcls</a></b>(1), <b><a href="/docs/linux/man/1-arcmkdir/">arcmkdir</a></b>(1), <b><a href="/docs/linux/man/1-arcproxy/">arcproxy</a></b>(1), <b><a href="/docs/linux/man/1-arcrenew/">arcrenew</a></b>(1), <b><a href="/docs/linux/man/1-arcresume/">arcresume</a></b>(1), <b><a href="/docs/linux/man/1-arcrm/">arcrm</a></b>(1), <b><a href="/docs/linux/man/1-arcstat/">arcstat</a></b>(1), <b><a href="/docs/linux/man/1-arcsub/">arcsub</a></b>(1), <b><a href="/docs/linux/man/1-arctest/">arctest</a></b>(1)</p>

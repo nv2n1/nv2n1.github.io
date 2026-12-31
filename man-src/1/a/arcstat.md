@@ -5,96 +5,99 @@ name: "arcstat"
 section: "1"
 letter: "a"
 url: "/docs/linux/man/1-arcstat/"
-description: "arcstat – ARC Status"
+description: "arcstat – ARC Job Status"
 ---
 
-<p> arcstat &#8211; ARC Status</p>
-<h2>DESCRIPTION</h2>
-<p> The <code>arcstat</code> command is used for obtaining the status of jobs that have been submitted to grid enabled resources. </p>
-<h2>SYNOPSIS</h2>
-<p> <code>arcstat [options] [job &#8230;]</code> </p>
-<h2>OPTIONS</h2>
-<dl>
-<dt><code>-a</code>, <code>--all</code></dt>
-<dd> all jobs</dd>
-<dt><code>-j</code>, <code>--joblist</code>=<i>filename</i></dt>
-<dd> the file storing information about active jobs (default ~/.arc/jobs.xml)</dd>
-<dt><code>-i</code>, <code>--jobids-from-file</code>=<i>filename</i></dt>
-<dd> a file containing a list of jobIDs</dd>
-<dt><code>-c</code>, <code>--cluster</code>=<i>name</i></dt>
-<dd> select one or more computing elements: <i>name</i> can be an alias for a single CE, a group of CEs or a URL</dd>
-<dt><code>-r</code>, <code>--rejectmanagement</code>=<i>URL</i></dt>
-<dd> skip jobs which are on a computing element with a given URL</dd>
-<dt><code>-s</code>, <code>--status</code>=<i>statusstr</i></dt>
-<dd> only select jobs whose status is statusstr</dd>
-<dt><code>-l</code>, <code>--long</code></dt>
-<dd> long format (more information)</dd>
-<dt><code>-S</code>, <code>--sort</code></dt>
-<dd> sort jobs according to jobid, submissiontime or jobname</dd>
-<dt><code>-R</code>, <code>--rsort</code></dt>
-<dd> reverse sorting of jobs according to jobid, submissiontime or jobname</dd>
-<dt><code>-u</code>, <code>--show-unavailable</code></dt>
-<dd> show jobs where status information is unavailable</dd>
-<dt><code>-p</code>, <code>--print-jobids</code></dt>
-<dd> instead of the status only the IDs of the selected jobs will be printed</dd>
-<dt><code>-P</code>, <code>--listplugins</code></dt>
-<dd> list the available plugins</dd>
-<dt><code>-t</code>, <code>--timeout</code>=<i>seconds</i></dt>
-<dd> timeout in seconds (default 20)</dd>
-<dt><code>-z</code>, <code>--conffile</code>=<i>filename</i></dt>
-<dd> configuration file (default ~/.arc/client.conf)</dd>
-<dt><code>-d</code>, <code>--debug</code>=<i>debuglevel</i></dt>
-<dd> FATAL, ERROR, WARNING, INFO, VERBOSE or DEBUG</dd>
-<dt><code>-v</code>, <code>--version</code></dt>
-<dd> print version information</dd>
-<dt><code>-?</code>, <code>--help</code></dt>
-<dd> print help</dd></dl>
-<h2>ARGUMENTS</h2>
-<dl>
-<dt><code>job</code> &#8230;</dt>
-<dd> list of jobids and/or jobnames</dd></dl>
-<h2>EXTENDED DESCRIPTION</h2>
-<p> The <code>arcstat</code> command gives the status of a job submitted to a ARC enabled resource. The job can be referred to either by the jobid that was returned by <code><a href="/docs/linux/man/1-arcsub/">arcsub</a></code>(1) at submission time or by its jobname if the job description that was submitted contained a jobname attribute. </p>
-<p> More than one jobid and/or jobname can be given. If several jobs were submitted with the same jobname the status of all those jobs are shown. If the <code>--joblist</code> option is used the list of jobs is read from a file with the specified filename. By specifying the <code>--all</code> option, the status of all active jobs will be shown. </p>
-<p> By default <code>arcstat</code> presents job states as defined internally followed by middleware specific representation of job state in brackets. The following internal job states are defined: </p>
-<p> <code>Accepted</code> &#8211; job accepted on cluster but not being processed yet </p>
-<p> <code>Preparing</code> &#8211; job is in phase of preparing for submission to batch system </p>
-<p> <code>Submitting</code> &#8211; communication with batch system in ongoing </p>
-<p> <code>Hold</code> &#8211; job&#8217;s processing is suspended dueto internal reason or user request </p>
-<p> <code>Queuing</code> &#8211; job is passed to batch system but not being executed yet </p>
-<p> <code>Running</code> &#8211; job being execcuted in batch system </p>
-<p> <code>Finishing</code> &#8211; job in phase of post-execution procedures being run </p>
-<p> <code>Finished</code> &#8211; job successfully completed all processing phases </p>
-<p> <code>Killed</code> &#8211; job processing was interrupted by user request </p>
-<p> <code>Failed</code> &#8211; job processing was interrupted due to detected failure </p>
-<p> <code>Deleted</code> &#8211; job was removed from cluster (usually because it stayed there too long) </p>
-<p> <code>Other</code> &#8211; middleware specific job state could not be adequately mappped to internal state </p>
-<p> Those are also states which are used by <code><a href="/docs/linux/man/1-arccat/">arccat</a></code>(1), <code><a href="/docs/linux/man/1-arcclean/">arcclean</a></code>(1), <code><a href="/docs/linux/man/1-arcget/">arcget</a></code>(1), <code><a href="/docs/linux/man/1-arckill/">arckill</a></code>(1), <code><a href="/docs/linux/man/1-arcrenew/">arcrenew</a></code>(1), <code><a href="/docs/linux/man/1-arcresub/">arcresub</a></code>(1), <code><a href="/docs/linux/man/1-arcresume/">arcresume</a></code>(1) to perform job filtering. </p>
-<p> If the <code>--long</code> option is given more detailed information is shown. </p>
-<p> Jobs can be sorted according to the jobid, submissiontime or jobname, either in normal or reverse order. By using the <code>--sort</code> or <code>--rsort</code> option followed by the desired ordering (&#8216;jobid&#8217;, &#8216;submissiontime&#8217; or &#8216;jobname&#8217;), jobs will be sorted in normal or reverse order. Note that the options <code>--sort</code> and <code>--rsort</code> cannot be used at the same time. </p>
-<p> The <code>--cluster</code> option can be used to select or reject jobs at specific clusters. See <code><a href="/docs/linux/man/1-arcsub/">arcsub</a></code>(1) for a discussion of the format of arguments to this option. The <code>--status</code> option can be used to select jobs in a specific state. These options can be repeated several times. </p>
-<p> The <code>arcstat</code> command locates the available clusters by querying information index servers. Which servers to query can be specified by giving the <code>--index</code> option to the command. See <code><a href="/docs/linux/man/1-arcsub/">arcsub</a></code>(1) for a discussion of the format of arguments to this option. </p>
-<p> Also in this case the <code>--long</code> option can be used to obtain more detailed information. </p>
-<p> Previously the <code>arcstat</code> command was also used to query information of clusters and/or index servers. This functionality have been moved to the new command <code>arcinfo</code> </p>
-<h2>FILES</h2>
-<dl>
-<dt><code>~/.arc/client.conf</code></dt>
-<dd> Some options can be given default values by specifying them in the ARC client configuration file. By using the <code>--conffile</code> option a different configuration file can be used than the default. </dd>
-<dt><code>~/.arc/jobs.xml</code></dt>
-<dd> This a local list of the user&#8217;s active jobs. When a job is successfully submitted it is added to this list and when it is removed from the remote cluster it is removed from this list. This list is used as the list of all active jobs when the user specifies the <code>--all</code> option to the various NorduGrid ARC user interface commands. By using the <code>--joblist</code> option a different file can be used than the default. </dd>
+<p>arcstat – ARC Job Status</p> <h2>DESCRIPTION</h2> <h3>Usage:</h3>
+<dl> 
+ 
+<dd>arcstat [OPTION...] [job ...]</dd>
 </dl>
-<h2>ENVIRONMENT VARIABLES</h2>
-<dl>
-<dt><code>X509_USER_PROXY</code></dt>
-<dd> The location of the user&#8217;s Grid proxy file. Shouldn&#8217;t be set unless the proxy is in a non-standard location. </dd>
-<dt><code>ARC_LOCATION</code></dt>
-<dd> The location where ARC is installed can be specified by this variable. If not specified the install location will be determined from the path to the command being executed, and if this fails a WARNING will be given stating the location which will be used. </dd>
-<dt><code>ARC_PLUGIN_PATH</code></dt>
-<dd> The location of ARC plugins can be specified by this variable. Multiple locations can be specified by separating them by : (; in Windows). The default location is <code>$ARC_LOCATION</code>/lib/arc (\ in Windows). </dd>
-</dl>
-<h2>COPYRIGHT</h2>
-<p> APACHE LICENSE Version 2.0 </p>
-<h2>AUTHOR</h2>
-<p> ARC software is developed by the NorduGrid Collaboration (<a rel="nofollow" href="http://www.nordugrid.org">http://www.nordugrid.org</a>), please consult the AUTHORS file distributed with ARC. Please report bugs and feature requests to <a rel="nofollow" href="http://bugzilla.nordugrid.org">http://bugzilla.nordugrid.org</a> </p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-arccat/">arccat</a></code>(1), <code><a href="/docs/linux/man/1-arcclean/">arcclean</a></code>(1), <code><a href="/docs/linux/man/1-arccp/">arccp</a></code>(1), <code><a href="/docs/linux/man/1-arcget/">arcget</a></code>(1), <code><a href="/docs/linux/man/1-arcinfo/">arcinfo</a></code>(1), <code><a href="/docs/linux/man/1-arckill/">arckill</a></code>(1), <code><a href="/docs/linux/man/1-arcls/">arcls</a></code>(1), <code><a href="/docs/linux/man/1-arcmkdir/">arcmkdir</a></code>(1), <code><a href="/docs/linux/man/1-arcproxy/">arcproxy</a></code>(1), <code><a href="/docs/linux/man/1-arcrenew/">arcrenew</a></code>(1), <code><a href="/docs/linux/man/1-arcresub/">arcresub</a></code>(1), <code><a href="/docs/linux/man/1-arcresume/">arcresume</a></code>(1), <code><a href="/docs/linux/man/1-arcrm/">arcrm</a></code>(1), <code><a href="/docs/linux/man/1-arcsub/">arcsub</a></code>(1), <code><a href="/docs/linux/man/1-arcsync/">arcsync</a></code>(1), <code><a href="/docs/linux/man/1-arctest/">arctest</a></code>(1) </p>
+<p>The arcstat command is used for obtaining the status of jobs that have been submitted to Grid enabled resources.</p> <h3>Brokering and filtering:</h3>
+<dl> 
+<dt><b>-C</b>, <b>--computing-element</b>=<i>ce</i></dt> 
+<dd>only select jobs that were submitted to this computing element</dd> 
+<dt><b>-s</b>, <b>--status</b>=<i>statusstr</i></dt> 
+<dd>only select jobs whose status is statusstr</dd> 
+<dt><b>-a</b>, <b>--all</b></dt> 
+<dd>all jobs</dd> 
+<dt><b>-r</b>, <b>--rejectmanagement</b>=<i>URL</i></dt> 
+<dd>skip jobs that are on a computing element with a given URL</dd>
+</dl> <h3>Output format modifiers:</h3>
+<dl> 
+<dt><b>-l</b>, <b>--long</b></dt> 
+<dd>long format (more information)</dd> 
+<dt><b>-J</b>, <b>--json</b></dt> 
+<dd>show status information in JSON format</dd>
+</dl> <h3>Behaviour tuning:</h3>
+<dl> 
+<dt><b>-S</b>, <b>--sort</b>=<i>order</i></dt> 
+<dd>sort jobs according to jobid, submissiontime or jobname</dd> 
+<dt><b>-R</b>, <b>--rsort</b>=<i>order</i></dt> 
+<dd>reverse sorting of jobs according to jobid, submissiontime or jobname</dd> 
+<dt><b>-u</b>, <b>--show-unavailable</b></dt> 
+<dd>show jobs where status information is unavailable</dd> 
+<dt><b>-i</b>, <b>--jobids-from-file</b>=<i>filename</i></dt> 
+<dd>a file containing a list of jobIDs</dd> 
+<dt><b>-j</b>, <b>--joblist</b>=<i>filename</i></dt> 
+<dd>the file storing information about active jobs (default <i>/build/nordugrid-arc-TBAMTA/nordugrid-arc-7.1</i>.2/debian/.debhelper/generated/_source/home/.arc/jobs.dat)</dd> 
+<dt><b>--no-authentication</b></dt> 
+<dd>do not perform any authentication for opened connections</dd> 
+<dt><b>--x509-authentication</b></dt> 
+<dd>perform X.509 authentication for opened connections</dd> 
+<dt><b>--token-authentication</b></dt> 
+<dd>perform token authentication for opened connections</dd> 
+<dt><b>--systemca</b></dt> 
+<dd>force using CA certificates configuration provided by OpenSSL</dd> 
+<dt><b>--gridca</b></dt> 
+<dd>force using CA certificates configuration for Grid services (typically IGTF)</dd> 
+<dt><b>--anyca</b></dt> 
+<dd>force using CA certificates configuration for Grid services (typically IGTF) and one provided by OpenSSL</dd>
+</dl> <h3>Other actions:</h3>
+<dl> 
+<dt><b>-p</b>, <b>--print-jobids</b></dt> 
+<dd>instead of the status only the IDs of the selected jobs will be printed</dd> 
+<dt><b>-P</b>, <b>--listplugins</b></dt> 
+<dd>list the available plugins</dd>
+</dl> <h3>Application Options:</h3>
+<dl> 
+<dt><b>-h</b>, <b>--help</b></dt> 
+<dd>Show help options</dd> 
+<dt><b>-z</b>, <b>--conffile</b>=<i>filename</i></dt> 
+<dd>configuration file (default ~/.arc/client.conf)</dd> 
+<dt><b>-t</b>, <b>--timeout</b>=<i>seconds</i></dt> 
+<dd>timeout in seconds (default 20)</dd> 
+<dt><b>-d</b>, <b>--debug</b>=<i>debuglevel</i></dt> 
+<dd>FATAL, ERROR, WARNING, INFO, VERBOSE or DEBUG</dd> 
+<dt><b>-v</b>, <b>--version</b></dt> 
+<dd>print version information</dd>
+</dl> <h2>EXTENDED DESCRIPTION</h2>
+<p>The <b>arcstat</b> command gives the status of a job submitted to a ARC CE. The job can be referred to either by the jobid that was returned by <b><a href="/docs/linux/man/1-arcsub/">arcsub</a></b>(1) at submission time or by its jobname if the job description that was submitted contained a jobname attribute.</p>
+<p>More than one jobid and/or jobname can be given. If several jobs were submitted with the same jobname the status of all those jobs are shown. If the <b>--joblist</b> option is used the list of jobs is read from a file with the specified filename. By specifying the <b>--all</b> option, the status of all active jobs will be shown.</p>
+<p>By default <b>arcstat</b> presents job states as defined internally followed by middleware specific representation of job state in brackets. The following internal job states are defined:</p>
+<p><b>Accepted</b> - job accepted on cluster but not being processed yet</p>
+<p><b>Preparing</b> - job is in phase of preparing for submission to batch system</p>
+<p><b>Submitting</b> - communication with batch system in ongoing</p>
+<p><b>Hold</b> - job's processing is suspended dueto internal reason or user request</p>
+<p><b>Queuing</b> - job is passed to batch system but not being executed yet</p>
+<p><b>Running</b> - job being execcuted in batch system</p>
+<p><b>Finishing</b> - job in phase of post-execution procedures being run</p>
+<p><b>Finished</b> - job successfully completed all processing phases</p>
+<p><b>Killed</b> - job processing was interrupted by user request</p>
+<p><b>Failed</b> - job processing was interrupted due to detected failure</p>
+<p><b>Deleted</b> - job was removed from cluster (usually because it stayed there too long)</p>
+<p><b>Other</b> - middleware specific job state could not be adequately mappped to internal state</p>
+<p>Those are also states which are used by <b><a href="/docs/linux/man/1-arccat/">arccat</a></b>(1), <b><a href="/docs/linux/man/1-arcclean/">arcclean</a></b>(1), <b><a href="/docs/linux/man/1-arcget/">arcget</a></b>(1), <b><a href="/docs/linux/man/1-arckill/">arckill</a></b>(1), <b><a href="/docs/linux/man/1-arcrenew/">arcrenew</a></b>(1), <b><a href="/docs/linux/man/1-arcresume/">arcresume</a></b>(1) to perform job filtering.</p>
+<p>If the <b>--long</b> option is given more detailed information is shown.</p>
+<p>Jobs can be sorted according to the jobid, submissiontime or jobname, either in normal or reverse order. By using the <b>--sort</b> or <b>--rsort</b> option followed by the desired ordering ('jobid', 'submissiontime' or 'jobname'), jobs will be sorted in normal or reverse order. Note that the options <b>--sort</b> and <b>--rsort</b> cannot be used at the same time.</p>
+<p>The <b>--computing-element</b> option can be used to select or reject jobs at specific clusters. The <b>--status</b> option can be used to select jobs in a specific state. These options can be repeated several times. See <b><a href="/docs/linux/man/1-arcstat/">arcstat</a></b>(1) for possible state values.</p>
+<p>Also in this case the <b>--long</b> option can be used to obtain more detailed information.</p> <h2>FILES</h2>
+<dl> 
+<dt><b>~/.arc/client.conf</b></dt> 
+<dd>Some options can be given default values by specifying them in the ARC client configuration file. By using the <b>--conffile</b> option a different configuration file can be used than the default.  </dd> 
+<dt><b>~/.arc/jobs.dat</b></dt> 
+<dd>This a local database of the user's active jobs. When a job is successfully submitted it is added to database and when it is removed from the remote CE it is removed from this list. This database is used as the list of all active jobs when the user specifies the <b>--all</b> option to the various NorduGrid ARC user interface commands. By using the <b>--joblist</b> option a different file can be used than the default.</dd>
+</dl> <h2>AUTHOR</h2>
+<p>ARC software is developed by the NorduGrid Collaboration (http://www.nordugrid.org), please consult the AUTHORS file distributed with ARC. Please report bugs and feature requests to http://bugzilla.nordugrid.org</p> <h2>COPYRIGHT</h2>
+<p>APACHE LICENSE Version 2.0</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-arccat/">arccat</a></b>(1), <b><a href="/docs/linux/man/1-arcclean/">arcclean</a></b>(1), <b><a href="/docs/linux/man/1-arccp/">arccp</a></b>(1), <b><a href="/docs/linux/man/1-arcget/">arcget</a></b>(1), <b><a href="/docs/linux/man/1-arcinfo/">arcinfo</a></b>(1), <b><a href="/docs/linux/man/1-arckill/">arckill</a></b>(1), <b><a href="/docs/linux/man/1-arcls/">arcls</a></b>(1), <b><a href="/docs/linux/man/1-arcmkdir/">arcmkdir</a></b>(1), <b><a href="/docs/linux/man/1-arcproxy/">arcproxy</a></b>(1), <b><a href="/docs/linux/man/1-arcrenew/">arcrenew</a></b>(1), <b><a href="/docs/linux/man/1-arcresume/">arcresume</a></b>(1), <b><a href="/docs/linux/man/1-arcrm/">arcrm</a></b>(1), <b><a href="/docs/linux/man/1-arcsub/">arcsub</a></b>(1), <b><a href="/docs/linux/man/1-arcsync/">arcsync</a></b>(1), <b><a href="/docs/linux/man/1-arctest/">arctest</a></b>(1)</p>

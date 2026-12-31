@@ -8,22 +8,17 @@ url: "/docs/linux/man/1-avahi-set-host-name/"
 description: "avahi-set-host-name – Change mDNS host name"
 ---
 
-<p> avahi-set-host-name &#8211; Change mDNS host name </p>
-<h2>SYNOPSIS</h2>
-<p> <code>avahi-set-host-name </code><i>host-name</i></p>
-<h2>DESCRIPTION</h2>
-<p> Set the mDNS host name of a currently running Avahi daemon. The effect of this operation is not persistent across daemon restarts. This operation is usually privileged.</p>
-<h2>OPTIONS</h2>
-<dl>
-<dt><code>-v | --verbose</code></dt>
-<dd> Enable verbose mode.</dd>
-<dt><code>-h | --help</code></dt>
-<dd> Show help.</dd>
-<dt><code>-V | --version</code></dt>
-<dd> Show version information.</dd></dl>
-<h2>AUTHORS</h2>
-<p> The Avahi Developers &lt;avahi (at) lists (dot) freedesktop (dot) org&gt;; Avahi is available from <code><a rel="nofollow" href="http://avahi.org/">http://avahi.org/</a></code></p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/8-avahi-daemon/">avahi-daemon</a>(8)</code></p>
-<h2>COMMENTS</h2>
-<p> This man page was written using <code>xml2man(1)</code> by Oliver Kurth. </p>
+<p>avahi-set-host-name – Change mDNS host name</p> <h2>SYNOPSIS</h2>
+<pre><code>avahi-set-host-name host-name</code></pre><h2>DESCRIPTION</h2>
+<p>Set the mDNS host name of a currently running Avahi daemon. The effect of this operation is not persistent across daemon restarts. This operation is usually privileged.</p> <h2>OPTIONS</h2>
+<dl> 
+<dt><b>-v | --verbose</b></dt> 
+<dd>Enable verbose mode.</dd> 
+<dt><b>-h | --help</b></dt> 
+<dd>Show help.</dd> 
+<dt><b>-V | --version</b></dt> 
+<dd>Show version information.</dd>
+</dl> <h2>AUTHORS</h2>
+<p>The Avahi Developers &lt;avahi (at) lists (dot) freedesktop (dot) org&gt;; Avahi is available from <b>http://avahi.org/</b></p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/8-avahi-daemon/">avahi-daemon</a>(8)</b></p> <h2>COMMENTS</h2>
+<p>This man page was written using <b>xml2man(1)</b> by Oliver Kurth.</p>

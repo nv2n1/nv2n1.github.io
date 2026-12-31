@@ -8,89 +8,109 @@ url: "/docs/linux/man/1-abipkgdiff/"
 description: "abipkgdiff – compare ABIs of ELF files in software packages"
 ---
 
-<p> abipkgdiff &#8211; compare ABIs of ELF files in software packages </p>
-<p> <code>abipkgdiff</code> compares the Application Binary Interfaces (ABI) of the <i>ELF</i> binaries contained in two software packages. The software package formats currently supported are <i>Deb</i>, <i>RPM</i>, <i>tar</i> archives (either compressed or not) and plain directories that contain binaries. </p>
-<p> For a comprehensive ABI change report that includes changes about function and variable sub-types, the two input packages must be accompanied with their debug information packages that contain debug information in <i>DWARF</i> format.</p>
-<h2>INVOCATION</h2>
-<pre>
-abipkgdiff [option] &lt;package1&gt; &lt;package2&gt;
+<p>abipkgdiff – compare ABIs of ELF files in software packages</p>
+<p><b>abipkgdiff</b> compares the Application Binary Interfaces (ABI) of the ELF &lt;http://en.wikipedia.org/wiki/Executable_and_Linkable_Format&gt; binaries contained in two sets of software packages. The software package formats currently supported are Deb &lt;https://en.wikipedia.org/wiki/Deb_%28file_format%29&gt;, RPM &lt;https://en.wikipedia.org/wiki/RPM_Package_Manager&gt;, tar &lt;https://en.wikipedia.org/wiki/Tar_%28computing%29&gt; archives (either compressed or not) and plain directories that contain binaries.</p>
+<p>The ABI of the binaries contained in the second set of packages is compared against the ABI of the binaries contained in the first set of packages.</p>
+<p>For a comprehensive ABI change report that includes changes about function and variable sub-types, the two input package sets must be accompanied with their debug information packages that contain debug information either in DWARF &lt;http://www.dwarfstd.org&gt;, CTF &lt;https://raw.githubusercontent.com/wiki/oracle/binutils-gdb/files/ctf-spec.pdf&gt; or in BTF &lt;https://docs.kernel.org/bpf/btf.html&gt; formats. Please note however that some packages contain binaries that embed the debug information directly in a section of said binaries. In those cases, obviously, no separate debug information package is needed as the tool will find the debug information inside the binaries.</p>
+<p>By default, <b>abipkgdiff</b> uses debug information in DWARF &lt;http://www.dwarfstd.org&gt; format, if present, otherwise it compares binaries interfaces using debug information in CTF &lt;https://raw.githubusercontent.com/wiki/oracle/binutils-gdb/files/ctf-spec.pdf&gt; or in BTF &lt;https://docs.kernel.org/bpf/btf.html&gt; formats, if present. Finally, if no debug info in these formats is found, it only considers ELF &lt;http://en.wikipedia.org/wiki/Executable_and_Linkable_Format&gt; symbols and report about their addition or removal.</p>
+<p>This tool uses the libabigail library to analyze the binary as well as its associated debug information. Here is its general mode of operation.</p>
+<p>When instructed to do so, a binary and its associated debug information is read and analyzed. To that effect, libabigail analyzes by default the descriptions of the types reachable by the interfaces (functions and variables) that are visible outside of their translation unit. Once that analysis is done, an Application Binary Interface Corpus is constructed by only considering the subset of types reachable from interfaces associated to ELF &lt;http://en.wikipedia.org/wiki/Executable_and_Linkable_Format&gt; symbols that are defined and exported by the binary. It’s that final ABI corpus which libabigail considers as representing the ABI of the analyzed binary.</p>
+<p>Libabigail then has capabilities to generate textual representations of ABI Corpora, compare them, analyze their changes and report about them.</p> <h2>INVOCATION</h2> 
+<pre>abipkgdiff [options] &lt;package1&gt; &lt;package2&gt;
 </pre>
-<p> <code>package1</code> and <code>package2</code> are the packages that contain the binaries to be compared.</p>
-<h2>ENVIRONMENT</h2>
-<p> abipkgdiff loads two default <i>suppression specifications files</i>, merges their content and use it to filter out ABI change reports that might be considered as false positives to users.</p>
-<dl>
-<dt>&bull;</dt>
-<dd> Default system-wide suppression specification file </dd>
-<p> It&#8217;s located by the optional environment variable LIBABIGAIL_DEFAULT_SYSTEM_SUPPRESSION_FILE. If that environment variable is not set, then abipkgdiff tries to load the suppression file $libdir/libabigail/libabigail-default.abignore. If that file is not present, then no default system-wide suppression specification file is loaded.</p>
-<dt>&bull;</dt>
-<dd> Default user suppression specification file. </dd>
-<p> It&#8217;s located by the optional environment LIBABIGAIL_DEFAULT_USER_SUPPRESSION_FILE. If that environment variable is not set, then abipkgdiff tries to load the suppression file $HOME/.abignore. If that file is not present, then no default user suppression specification is loaded.</dl>
-<h2>OPTIONS</h2>
-<dl>
-<dt>&bull;</dt>
-<dd> <code>--help | -h</code> </dd>
-<p> Display a short help about the command and exit.</p>
-<dt>&bull;</dt>
-<dd> <i>--version | -v</i> </dd>
-<p> Display the version of the program and exit.</p>
-<dt>&bull;</dt>
-<dd> <code>--debug-info-pkg1 | --d1</code> &lt;path&gt; </dd>
-<p> For cases where the debug information for <i>package1</i> is split out into a separate file, tells <code>abipkgdiff</code> where to find that separate debug information package.</p>
-<dt>&bull;</dt>
-<dd> <code>--debug-info-pkg2 | --d2</code> &lt;path&gt; </dd>
-<p> For cases where the debug information for <i>package2</i> is split out into a separate file, tells <code>abipkgdiff</code> where to find that separate debug information package.</p>
-<dt>&bull;</dt>
-<dd> <code>--devel-pkg1 | --devel1</code> &lt;path&gt; </dd>
-<p> Specifies where to find the <i>Development Package</i> associated with the first package to be compared. That <i>Development Package</i> at <code>path</code> should at least contain header files in which public types exposed by the libraries (of the first package to be compared) are defined. When this option is provided, the tool filters out reports about ABI changes to types that are <i>NOT</i> defined in these header files.</p>
-<dt>&bull;</dt>
-<dd> <code>--devel-pkg2 | --devel2</code> &lt;path&gt; </dd>
-<p> Specifies where to find the <i>Development Package</i> associated with the second package to be compared. That <i>Development Package</i> at <code>path</code> should at least contains header files in which public types exposed by the libraries (of the second package to be compared) are defined. When this option is provided, the tool filters out reports about ABI changes to types that are <i>NOT</i> defined in these header files.</p>
-<dt>&bull;</dt>
-<dd> <code>--dso-only</code> </dd>
-<p> Compare ELF files that are shared libraries, only. Do not compare executable files, for instance.</p>
-<dt>&bull;</dt>
-<dd> <code>--redundant</code> In the diff reports, do display redundant changes. A redundant change is a change that has been displayed elsewhere in a given report.</dd>
-<dt>&bull;</dt>
-<dd> <code>--no-linkage-name</code> </dd>
-<p> In the resulting report, do not display the linkage names of the added, removed, or changed functions or variables.</p>
-<dt>&bull;</dt>
-<dd> <code>--no-added-syms</code> </dd>
-<p> Do not show the list of functions, variables, or any symbol that was added.</p>
-<dt>&bull;</dt>
-<dd> <code>--no-added-binaries</code> </dd>
-<p> Do not show the list of binaries that got added to the second package. </p>
-<p> Please note that the presence of such added binaries is not considered like an ABI change by this tool; as such, it doesn&#8217;t have any impact on the exit code of the tool. It does only have an informational value. Removed binaries are, however, considered as an ABI change.</p>
-<dt>&bull;</dt>
-<dd> <code>--no-abignore</code> </dd>
-<p> Do not search the <i>package2</i> for the presence of suppression files.</p>
-<dt>&bull;</dt>
-<dd> <code>--no-parallel</code> </dd>
-<p> By default, <code>abipkgdiff</code> will use all the processors it has available to execute concurrently. This option tells it not to extract packages or run comparisons in parallel.</p>
-<dt>&bull;</dt>
-<dd> <code>--no-default-suppression</code> </dd>
-<p> Do not load the <i>default suppression specification files</i>.</p>
-<dt>&bull;</dt>
-<dd> <code>--suppressions | --suppr</code> &lt;<i>path-to-suppressions</i>&gt; </dd>
-<p> Use a <i>suppression specification</i> file located at <i>path-to-suppressions</i>. Note that this option can appear multiple times on the command line. In that case, all of the suppression specification files are taken into account. </p>
-<p> Please note that, by default, if this option is not provided, then the <i>default suppression specification files</i> are loaded .</p>
-<dt>&bull;</dt>
-<dd> <code>--no-show-locs</code> Do not show information about where in the <i>second shared library</i> the respective type was changed.</dd>
-<dt>&bull;</dt>
-<dd> <code>--show-identical-binaries</code> Show the names of the all binaries compared, including the binaries whose ABI compare equal. By default, when this option is not provided, only binaries with ABI changes are mentionned in the output.</dd>
-<dt>&bull;</dt>
-<dd> <code>--fail-no-dbg</code> </dd>
-<p> Make the program fail and return a non-zero exit code if couldn&#8217;t read any of the debug information that comes from the debug info packages that were given on the command line. If no debug info package were provided on the command line then this option is not active. </p>
-<p> Note that the non-zero exit code returned by the program as a result of this option is the constant <code>ABIDIFF_ERROR</code>. To know the numerical value of that constant, please refer to the <i>exit code documentation</i>.</p>
-<dt>&bull;</dt>
-<dd> <code>--keep-tmp-files</code> </dd>
-<p> Do not erase the temporary directory files that are created during the execution of the tool.</p>
-<dt>&bull;</dt>
-<dd> <code>--verbose</code> </dd>
-<p> Emit verbose progress messages.</dl>
+<p><b>package1</b> and <b>package2</b> are the packages that contain the binaries to be compared.</p>
+<p>An alternate invocation style would be:</p> 
+<pre>abipkgdiff [options] --set1 &lt;pkg1-v1&gt; &lt;pkg2-v1&gt; &lt;pkg3-v1&gt; \
+                     --set2 &lt;pkg1-v2&gt; &lt;pkg2-v2&gt; &lt;pkg3-v2&gt;
+</pre>
+<p>where the ABI of binaries contained in the second set of packages are compared against binaries contained in the first set of packages.</p> <h2>ENVIRONMENT</h2>
+<p>abipkgdiff loads two default suppression specifications files, merges their content and use it to filter out ABI change reports that might be considered as false positives to users.</p> <ul> <li>Default system-wide suppression specification file <p>It’s located by the optional environment variable LIBABIGAIL_DEFAULT_SYSTEM_SUPPRESSION_FILE. If that environment variable is not set, then abipkgdiff tries to load the suppression file $libdir/libabigail/libabigail-default.abignore. If that file is not present, then no default system-wide suppression specification file is loaded.</p> </li> <li>Default user suppression specification file. <p>It’s located by the optional environment LIBABIGAIL_DEFAULT_USER_SUPPRESSION_FILE. If that environment variable is not set, then abipkgdiff tries to load the suppression file $HOME/.abignore. If that file is not present, then no default user suppression specification is loaded.</p> </li>
+</ul><p>In addition to those default suppression specification files, abipkgdiff will also look inside the packages being compared and if it sees a file that ends with the extension <b>.abignore</b>, then it will consider it as a suppression specification and it will combine it to the default suppression specification that might be already loaded.</p>
+<p>The user might as well use the <b>--suppressions</b> option (that is documented further below) to provide a suppression specification.</p> <h2>OPTIONS</h2> <ul> <li><b>--allow-non-exported-interfaces</b> <p>When looking at the debug information accompanying a binary, this tool analyzes the descriptions of the types reachable by the interfaces (functions and variables) that are visible outside of their translation unit. Once that analysis is done, an ABI corpus is constructed by only considering the subset of types reachable from interfaces associated to ELF &lt;http://en.wikipedia.org/wiki/Executable_and_Linkable_Format&gt; symbols that are defined and exported by the binary. It’s those final ABI Corpora that are compared by this tool.</p> <p>The problem with that approach however is that analyzing all the interfaces that are visible from outside their translation unit can amount to a lot of data, especially when those binaries are applications, as opposed to shared libraries. One example of such applications is the Linux Kernel &lt;https://kernel.org/&gt;. Analyzing massive ABI Corpora like these can be extremely slow.</p> <p>In the presence of an “average sized” binary however one can afford having libabigail analyze all interfaces that are visible outside of their translation unit, using this option.</p> <p>Note that this option is turned on by default, unless we are in the presence of the Linux Kernel &lt;https://kernel.org/&gt;.</p> </li> <li><b>--btf</b></li>
+</ul> <p>This is used to compare packages with BTF &lt;https://docs.kernel.org/bpf/btf.html&gt; debug information, if present.</p><dl> 
+<dt>•</dt> 
+<dd><b>--ctf</b></dd>
+</dl> <p>This is used to compare packages with CTF &lt;https://raw.githubusercontent.com/wiki/oracle/binutils-gdb/files/ctf-spec.pdf&gt; debug information, if present.</p><ul> <li><b>--debug-info-pkg1 | --d1</b> &lt;path&gt; <p>For cases where the debug information for <i>package1</i> is split out into a separate file, tells <b>abipkgdiff</b> where to find that separate debug information package.</p> <p>Note that the debug info for <i>package1</i> can have been split into several different debug info packages. In that case, several instances of this options can be provided, along with those several different debug info packages.</p> </li> <li><b>--debug-info-pkg2 | --d2</b> &lt;path&gt; <p>For cases where the debug information for <i>package2</i> is split out into a separate file, tells <b>abipkgdiff</b> where to find that separate debug information package.</p> <p>Note that the debug info for <i>package2</i> can have been split into several different debug info packages. In that case, several instances of this options can be provided, along with those several different debug info packages.</p> </li> <li><b>--devel-pkg1 | --devel1</b> &lt;path&gt; <p>Specifies where to find the Development Package &lt;https://fedoraproject.org/wiki/Packaging:Guidelines?rd=Packaging/Guidelines#Devel_Packages&gt; associated with the first package to be compared. That Development Package &lt;https://fedoraproject.org/wiki/Packaging:Guidelines?rd=Packaging/Guidelines#Devel_Packages&gt; at <b>path</b> should at least contain header files in which public types exposed by the libraries (of the first package to be compared) are defined. When this option is provided, the tool filters out reports about ABI changes to types that are <i>NOT</i> defined in these header files.</p> </li> <li><b>--devel-pkg2 | --devel2</b> &lt;path&gt; <p>Specifies where to find the Development Package &lt;https://fedoraproject.org/wiki/Packaging:Guidelines?rd=Packaging/Guidelines#Devel_Packages&gt; associated with the second package to be compared. That Development Package &lt;https://fedoraproject.org/wiki/Packaging:Guidelines?rd=Packaging/Guidelines#Devel_Packages&gt; at <b>path</b> should at least contains header files in which public types exposed by the libraries (of the second package to be compared) are defined. When this option is provided, the tool filters out reports about ABI changes to types that are <i>NOT</i> defined in these header files.</p> </li> <li><b>--drop-private-types</b> <p>This option is to be used with the <b>--devel-pkg1</b> and <b>--devel-pkg2</b> options. With this option, types that are <i>NOT</i> defined in the headers are entirely dropped from the internal representation build by Libabigail to represent the ABI. They thus don’t have to be filtered out from the final ABI change report because they are not even present in Libabigail’s representation.</p> <p>Without this option however, those private types are kept in the internal representation and later filtered out from the report.</p> <p>This options thus potentially makes Libabigail consume less memory. It’s meant to be mainly used to optimize the memory consumption of the tool on binaries with a lot of publicly defined and exported types.</p> </li> <li><b>--dso-only</b> <p>Compare ELF files that are shared libraries, only. Do not compare executable files, for instance.</p> </li> <li><b>--exported-interfaces-only</b> <p>By default, when looking at the debug information accompanying a binary, this tool analyzes the descriptions of the types reachable by the interfaces (functions and variables) that are visible outside of their translation unit. Once that analysis is done, an ABI corpus is constructed by only considering the subset of types reachable from interfaces associated to ELF &lt;http://en.wikipedia.org/wiki/Executable_and_Linkable_Format&gt; symbols that are defined and exported by the binary. It’s those final ABI Corpora that are compared by this tool.</p> <p>The problem with that approach however is that analyzing all the interfaces that are visible from outside their translation unit can amount to a lot of data, especially when those binaries are applications, as opposed to shared libraries. One example of such applications is the Linux Kernel &lt;https://kernel.org/&gt;. Analyzing massive ABI corpora like these can be extremely slow.</p> <p>To mitigate that performance issue, this option allows libabigail to only analyze types that are reachable from interfaces associated with defined and exported ELF &lt;http://en.wikipedia.org/wiki/Executable_and_Linkable_Format&gt; symbols.</p> <p>Note that this option is turned on by default when analyzing the Linux Kernel &lt;https://kernel.org/&gt;. Otherwise, it’s turned off by default.</p> </li> <li><b>--fail-no-dbg</b> <p>Make the program fail and return a non-zero exit code if couldn’t read any of the debug information that comes from the debug info packages that were given on the command line. If no debug info package were provided on the command line then this option is not active.</p> <p>Note that the non-zero exit code returned by the program as a result of this option is the constant <b>ABIDIFF_ERROR</b>. To know the numerical value of that constant, please refer to the exit code documentation.</p> </li> <li><b>--full-impact|-f</b> <p>When comparing two Linux Kernel packages, this function instructs <b>abipkgdiff</b> to emit the so-called <b>full impact report</b>, which is the default report kind emitted by the <b>abidiff</b> tool:</p> </li>
+</ul> 
+<pre>$ abidiff libtest-v0.so libtest-v1.so
+Functions changes summary: 0 Removed, 1 Changed, 0 Added function
+Variables changes summary: 0 Removed, 0 Changed, 0 Added variable
+1 function with some indirect sub-type change:
+  [C]'function void fn(C&amp;)' at test-v1.cc:13:1 has some indirect sub-type changes:
+    parameter 1 of type 'C&amp;' has sub-type changes:
+      in referenced type 'struct C' at test-v1.cc:7:1:
+        type size hasn't changed
+        1 data member change:
+         type of 'leaf* C::m0' changed:
+           in pointed to type 'struct leaf' at test-v1.cc:1:1:
+             type size changed from 32 to 64 bits
+             1 data member insertion:
+               'char leaf::m1', at offset 32 (in bits) at test-v1.cc:4:1
+$
+</pre>
+<ul> <li><b>--harmless</b> <p>In the diff report, display only the harmless changes. By default, the harmless changes are filtered out of the diff report keep the clutter to a minimum and have a greater chance to spot real ABI issues.</p> </li> <li><b>--help | -h</b> <p>Display a short help about the command and exit.</p> </li> <li><b>--ignore-soname</b> <p>If two binaries with different SONAMEs have the same name in the old and new packages to be compared, this option forces abipkgdiff to compare them regardless of their obvious SONAME change. This allows the analysis of the ABI changes that might have led developers to change the SONAME.</p> </li> <li><b>--impacted-interfaces</b></li>
+</ul>
+
+<p>When showing leaf changes, this option instructs abipkgdiff to show the list of impacted interfaces. This option is thus to be used in addition to the <b>--leaf-changes-only</b> option, or, when comparing two Linux Kernel packages. Otherwise, it’s simply ignored.</p>
+<ul> <li><b>--keep-tmp-files</b> <p>Do not erase the temporary directory files that are created during the execution of the tool.</p> </li> <li><b>--leaf-changes-only|-l</b> only show leaf changes, so don’t show impact analysis report. This option implies <b>--redundant</b> <p>The typical output of <b>abipkgdiff</b> and <b>abidiff</b> when comparing two binaries, that we shall call <b>full impact report</b>, looks like this</p> </li>
+</ul> 
+<pre>$ abidiff libtest-v0.so libtest-v1.so
+Functions changes summary: 0 Removed, 1 Changed, 0 Added function
+Variables changes summary: 0 Removed, 0 Changed, 0 Added variable
+1 function with some indirect sub-type change:
+  [C]'function void fn(C&amp;)' at test-v1.cc:13:1 has some indirect sub-type changes:
+    parameter 1 of type 'C&amp;' has sub-type changes:
+      in referenced type 'struct C' at test-v1.cc:7:1:
+        type size hasn't changed
+        1 data member change:
+         type of 'leaf* C::m0' changed:
+           in pointed to type 'struct leaf' at test-v1.cc:1:1:
+             type size changed from 32 to 64 bits
+             1 data member insertion:
+               'char leaf::m1', at offset 32 (in bits) at test-v1.cc:4:1
+$
+</pre>
+<p>So in that example the report emits information about how the data member insertion change of “struct leaf” is reachable from function “void fn(C&amp;)”. In other words, the report not only shows the data member change on “struct leaf”, but it also shows the impact of that change on the function “void fn(C&amp;)”.</p>
+<p>In abidiff (and abipkgdiff) parlance, the change on “struct leaf” is called a leaf change. So the <b>--leaf-changes-only</b> <b>--impacted-interfaces</b> options show, well, only the leaf change. And it goes like this:</p> 
+<pre>$ abidiff -l libtest-v0.so libtest-v1.so
+'struct leaf' changed:
+  type size changed from 32 to 64 bits
+  1 data member insertion:
+    'char leaf::m1', at offset 32 (in bits) at test-v1.cc:4:1
+  one impacted interface:
+    function void fn(C&amp;)
+$
+</pre>
+<p>Note how the report ends up by showing the list of interfaces impacted by the leaf change. That’s the effect of the additional <b>--impacted-interfaces</b> option.</p>
+<p>Now if you don’t want to see that list of impacted interfaces, then you can just avoid using the <b>--impacted-interface</b> option. You can learn about that option below, in any case.</p>
+<p>Please note that when comparing two Linux Kernel packages, it’s this <b>leaf changes report</b> that is emitted, by default. The normal so-called <b>full impact report</b> can be emitted with the option <b>--full-impact</b> which is documented later below.</p>
+<ul> <li><b>--linux-kernel-abi-whitelist | -w</b> &lt;<i>path-to-whitelist</i>&gt; <p>When comparing two Linux kernel RPM packages, this option points to the white list of names of ELF symbols of functions and variables that must be compared for ABI changes. That white list is called a “Linux kernel ABI white list”.</p> <p>Any other function or variable which ELF symbol are not present in that white list will not be considered by the ABI comparison process.</p> <p>If this option is not provided – thus if no white list is provided – then the ABI of all publicly defined and exported functions and global variables by the Linux Kernel binaries are compared.</p> <p>Please note that if a white list package is given in parameter, this option handles it just fine, like if the –wp option was used.</p> </li> <li><b>--no-abignore</b> <p>Do not search the package for the presence of suppression files.</p> </li> <li><b>--no-added-binaries</b> <p>Do not show the list of binaries that got added to the second package.</p> <p>Please note that the presence of such added binaries is not considered like an ABI change by this tool; as such, it doesn’t have any impact on the exit code of the tool. It does only have an informational value. Removed binaries are, however, considered as an ABI change.</p> </li> <li><b>--no-added-syms</b> <p>Do not show the list of functions, variables, or any symbol that was added.</p> </li> <li><b>--no-assume-odr-for-cplusplus</b> <p>When analysing a binary originating from C++ code using DWARF &lt;http://www.dwarfstd.org&gt; debug information, libabigail assumes the One Definition Rule &lt;https://en.wikipedia.org/wiki/One_Definition_Rule&gt; to speed-up the analysis. In that case, when several types have the same name in the binary, they are assumed to all be equal.</p> <p>This option disables that assumption and instructs libabigail to actually actually compare the types to determine if they are equal.</p> </li> <li><b>--no-default-suppression</b> <p>Do not load the default suppression specification files.</p> </li> <li><b>--no-leverage-dwarf-factorization</b> <p>When analysing a binary which DWARF &lt;http://www.dwarfstd.org&gt; debug information was processed with the DWZ &lt;https://sourceware.org/dwz&gt; tool, the type information is supposed to be already factorized. That context is used by libabigail to perform some speed optimizations.</p> <p>This option disables those optimizations.</p> </li> <li><b>--no-linkage-name</b> <p>In the resulting report, do not display the linkage names of the added, removed, or changed functions or variables.</p> </li> <li><b>--no-parallel</b> <p>By default, <b>abipkgdiff</b> will use all the processors it has available to execute concurrently. This option tells it not to extract packages or run comparisons in parallel.</p> </li> <li><b>--non-reachable-types|-t</b> <p>Analyze and emit change reports for all the types of the binary, including those that are not reachable from global functions and variables.</p> <p>This option might incur some serious performance degradation as the number of types analyzed can be huge. However, if paired with the <b>--devel-pkg{1,2}</b> options, the additional non-reachable types analyzed are restricted to those defined in the public headers files carried by the referenced development packages, thus hopefully making the performance hit acceptable.</p> <p>Also, using this option alongside suppression specifications (by also using the <b>--suppressions</b> option) might help keep the number of analyzed types (and the potential performance degradation) in control.</p> <p>Note that without this option, only types that are reachable from global functions and variables are analyzed, so the tool detects and reports changes on these reachable types only.</p> </li> <li><b>--no-show-locs</b></li>
+</ul>
+
+<p>Do not show information about where in the <i>second shared library</i> the respective type was changed.</p>
+<dl> 
+<dt>•</dt> 
+<dd><b>--no-show-relative-offset-changes</b></dd>
+</dl> <p>Without this option, when the offset of a data member changes, the change report not only mentions the older and newer offset, but it also mentions by how many bits the data member changes. With this option, the latter is not shown.</p><ul> <li><b>--no-unreferenced-symbols</b> <p>In the resulting report, do not display change information about function and variable symbols that are not referenced by any debug information. Note that for these symbols not referenced by any debug information, the change information displayed is either added or removed symbols.</p> </li> <li><b>--show-bits</b> <p>Show sizes and offsets in bits, not bytes. This option is activated by default.</p> </li> <li><b>--show-bytes</b> <p>Show sizes and offsets in bytes, not bits. By default, sizes and offsets are shown in bits.</p> </li> <li><b>--show-dec</b> <p>Show sizes and offsets in decimal base. This option is activated by default.</p> </li> <li><b>--show-hex</b> <p>Show sizes and offsets in hexadecimal base.</p> </li> <li><b>--show-identical-binaries</b></li>
+</ul>
+
+<p>Show the names of the all binaries compared, including the binaries whose ABI compare equal. By default, when this option is not provided, only binaries with ABI changes are mentionned in the output.</p>
+<ul> <li><b>--private-dso</b> <p>By default, <b>abipkgdiff</b> does not compare DSOs that are private to the RPM package. A private DSO is a DSO which SONAME is <i>NOT</i> advertised in the “provides” property of the RPM.</p> <p>This option instructs <b>abipkgdiff</b> to <i>also</i> compare DSOs that are <i>NOT</i> advertised in the “provides” property of the RPM.</p> <p>Please note that the fact that (by default) <b>abipkgdiff</b> skips private DSO is a feature that is available only for RPMs, at the moment. We would happily accept patches adding that feature for other package formats.</p> </li> <li><b>--redundant</b></li>
+</ul>
+
+<p>In the diff reports, do display redundant changes. A redundant change is a change that has been displayed elsewhere in a given report.</p>
+<dl> 
+<dt>•</dt> 
+<dd><b>--self-check</b> <p>This is used to test the underlying Libabigail library. When in used, the command expects only on input package, along with its associated debug info packages. The command then compares each binary inside the package against its own ABIXML representation. The result of the comparison should yield the empty set if Libabigail behaves correctly. Otherwise, it means there is an issue that ought to be fixed. This option is used by people interested in Libabigail development for regression testing purposes. Here is an example of the use of this option:</p> </dd>
+</dl> 
+<pre>$ abipkgdiff --self-check --d1 mesa-libGLU-debuginfo-9.0.1-3.fc33.x86_64.rpm  mesa-libGLU-9.0.1-3.fc33.x86_64.rpm
+ ==== SELF CHECK SUCCEEDED for 'libGLU.so.1.3.1' ====
+$
+</pre>
+<ul> <li><b>--set1</b> &lt;package1-path&gt; &lt;package2-path&gt; &lt;package2-path&gt; … <p>Specifies the first set of packages whose binaries are to be compared against the second one. Note that the second set of packages is to be specified using the option <b>--set2</b>.</p> </li> <li><b>--set2</b> &lt;package1-path&gt; &lt;package2-path&gt; &lt;package2-path&gt; … <p>Specifies the second set of packages whose binaries are to be compared against the second one. Note that the first set of packages is to be specified using the option <b>--set1</b>.</p> </li> <li><b>--suppressions | --suppr</b> &lt;<i>path-to-suppressions</i>&gt; <p>Use a suppression specification file located at <i>path-to-suppressions</i>. Note that this option can appear multiple times on the command line. In that case, all of the suppression specification files are taken into account.</p> <p>Please note that, by default, if this option is not provided, then the default suppression specification files are loaded .</p> </li> <li><i>–version | -v</i> <p>Display the version of the program and exit.</p> </li> <li><b>--wp</b> &lt;<i>path-to-whitelist-package</i>&gt; <p>When comparing two Linux kernel RPM packages, this option points an RPM package containining several white lists of names of ELF symbols of functions and variables that must be compared for ABI changes. Those white lists are called “Linux kernel ABI white lists”.</p> <p>From the content of that white list package, this program then chooses the appropriate Linux kernel ABI white list to consider when comparing the ABI of Linux kernel binaries contained in the Linux kernel packages provided on the command line.</p> <p>That choosen Linux kernel ABI white list contains the list of names of ELF symbols of functions and variables that must be compared for ABI changes.</p> <p>Any other function or variable which ELF symbol are not present in that white list will not be considered by the ABI comparison process.</p> <p>Note that this option can be provided twice (not mor than twice), specifying one white list package for each Linux Kernel package that is provided on the command line.</p> <p>If this option is not provided – thus if no white list is provided – then the ABI of all publicly defined and exported functions and global variables by the Linux Kernel binaries are compared.</p> </li> <li><b>--verbose</b> <p>Emit verbose progress messages.</p> </li> <li><b>--verbose-diff</b> <p>Emit timed verbose progress messages about the diffing process. This option implies the –verbose one.</p> </li>
+</ul>
 <h2>RETURN VALUE</h2>
-<p> The exit code of the <code>abipkgdiff</code> command is either 0 if the ABI of the binaries compared are equal, or non-zero if they differ or if the tool encountered an error. </p>
-<p> In the later case, the value of the exit code is the same as for the <i>abidiff tool</i>.</p>
-<h2>AUTHOR</h2>
-<p> Dodji Seketeli</p>
-<h2>COPYRIGHT</h2>
-<p> 2014-2016, Red Hat, Inc. </p>
+<p>The exit code of the <b>abipkgdiff</b> command is either 0 if the ABI of the binaries compared are equal, or non-zero if they differ or if the tool encountered an error.</p>
+<p>In the later case, the value of the exit code is the same as for the abidiff tool.</p> <h2>Author</h2>
+<p>Dodji Seketeli</p> <h2>Copyright</h2>
+<p>2014-2025, Red Hat, Inc.</p>

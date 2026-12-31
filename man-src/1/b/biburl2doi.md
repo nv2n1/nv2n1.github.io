@@ -8,19 +8,15 @@ url: "/docs/linux/man/1-biburl2doi/"
 description: "biburl2doi.pl – convert URLs pointing to doi.org to DOIs"
 ---
 
-<p> biburl2doi.pl &#8211; convert URLs pointing to doi.org to DOIs </p>
-<h2>SYNOPSIS</h2>
-<p> biburl2doi [<code>-D</code>] [<code>-o</code> <i>output</i>] <i>bib_file</i></p>
-<h2>OPTIONS</h2>
-<dl>
-<dt><code>-D</code></dt>
-<dd> Do not delete URLs converted to DOIs</dd>
-<dt><code>-o</code> <i>output</i></dt>
-<dd> Output file. If this option is not used, the name for the output file is formed by adding <tt>&quot;_cleaned&quot;</tt> to the input file</dd></dl>
-<h2>DESCRIPTION</h2>
-<p> The script recognizes URL fields of the kind <tt>&quot;<a rel="nofollow" href="http://dx.doi.org">http://dx.doi.org</a>&quot;</tt> and their variants and converts them to DOI fields.</p>
-<h2>AUTHOR</h2>
-<p> Boris Veytsman</p>
-<h2>COPYRIGHT AND LICENSE</h2>
-<p> Copyright (C) 2021 Boris Veytsman </p>
-<p> This is free software. You may redistribute copies of it under the terms of the GNU General Public License &lt;<a rel="nofollow" href="http://www.gnu.org/licenses/gpl.html">http://www.gnu.org/licenses/gpl.html</a>&gt;. There is NO WARRANTY, to the extent permitted by law. </p>
+<p>biburl2doi.pl – convert URLs pointing to doi.org to DOIs</p> <h2>SYNOPSIS</h2>
+<pre><code>biburl2doi [-D] [-o output] bib_file</code></pre><h2>OPTIONS</h2>
+<dl> 
+<dt><b>-D</b></dt> 
+<dd>Do not delete URLs converted to DOIs</dd> 
+<dt><b>-o</b> <i>output</i></dt> 
+<dd>Output file. If this option is not used, the name for the output file is formed by adding &quot;_cleaned&quot; to the input file</dd>
+</dl> <h2>DESCRIPTION</h2>
+<p>The script recognizes URL fields of the kind &quot;http://dx.doi.org&quot; and their variants and converts them to DOI fields.</p> <h2>AUTHOR</h2>
+<p>Boris Veytsman</p> <h2>COPYRIGHT AND LICENSE</h2>
+<p>Copyright (C) 2021-2026 Boris Veytsman</p>
+<p>This is free software. You may redistribute copies of it under the terms of the GNU General Public License &lt;http://www.gnu.org/licenses/gpl.html&gt;. There is NO WARRANTY, to the extent permitted by law.</p>

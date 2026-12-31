@@ -8,52 +8,24 @@ url: "/docs/linux/man/1-amqp-publish/"
 description: "amqp-publish – Publish a message on an AMQP server"
 ---
 
-<p> amqp-publish &#8211; Publish a message on an AMQP server </p>
-<h2>SYNOPSIS</h2>
-<dl>
-<dt> <code>amqp-publish</code> [<i>OPTION</i>&#8230;]</dt></dl>
-<h2>DESCRIPTION</h2>
-<dd>Publishes a message to an exchange on an AMQP server. Options allow the various properties of the message and parameters of the AMQP <code>basic.publish</code> method to be specified. </dd>
-<p> By default, the message body is read from standard input. Alternatively, the <code>-b</code> option allows the message body to be provided as part of the command.</p>
-<h2>OPTIONS</h2>
-<p> <code>-e</code>, <code>--exchange</code>=<i>exchange name</i></p>
-<dl>
-<dd> The name of the exchange to publish to. If omitted, the default exchange (also known as the nameless exchange) is used.</dd></dl>
-<p> <code>-r</code>, <code>--routing-key</code>=<i>routing key</i></p>
-<dl>
-<dd> The routing key to publish with. If omitted, an empty routing key is assumed. A routing key must be specified when publishing to the default exchange; in that case, accoding to the AMQP specification, the routing key corresponds to a queue name.</dd></dl>
-<p> <code>-p</code>, <code>--persistent</code></p>
-<dl>
-<dd> Use the persistent delivery mode. Without this option, non-persistent delivery is used.</dd></dl>
-<p> <code>-C</code>, <code>--content-type</code>=<i>MIME type</i></p>
-<dl>
-<dd> Specifies the content-type property for the message. If omitted, the content-type property is not set on the message.</dd></dl>
-<p> <code>-E</code>, <code>--content-encoding</code>=<i>content coding</i></p>
-<dl>
-<dd> Specifies the content-encoding property for the message. If omitted, the content-encoding property is not set on the message.</dd></dl>
-<p> <code>-b</code>, <code>--body</code>=<i>message body</i></p>
-<dl>
-<dd> Specifies the message body. If omitted, the message body is read from standard input.</dd></dl>
-<h2>EXAMPLES</h2>
-<p> Send a short message, consisting of the word &#8220;Hello&#8221; to the queue &#8220;myqueue&#8221; via the default exchange:</p>
-<dl>
-<dl>
-<dd>
-<pre>
-$ <code>amqp-publish -r myqueue -b Hello</code>
-</pre>
-</dd></dl>
-</dl>
-<p> Send some XML data from a file to the exchange &#8220;events&#8221;, with persistent delivery mode, setting the content-type property on the message to make the data format explicit:</p>
-<dl>
-<dl>
-<dd>
-<pre>
-$ <code>amqp-publish -e events -p -C text/xml &lt;event.xml</code>
-</pre>
-</dd></dl>
-</dl>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/7-librabbitmq-tools/">librabbitmq-tools</a></code>(7) describes connection-related options common to all the RabbitMQ C Client tools.</p>
-<h2>AUTHOR</h2>
-<p> <code>The RabbitMQ Team &lt;</code><code>m[blue]&lt;info [at] rabbitmq.com&gt;</code>m[]<code>&gt;</code> </p>
+<p>amqp-publish – Publish a message on an AMQP server</p> <h2>SYNOPSIS</h2>
+<pre><code>amqp-publish [OPTION...]</code></pre><h2>DESCRIPTION</h2>
+<p>Publishes a message to an exchange on an AMQP server. Options allow the various properties of the message and parameters of the AMQP <b>basic.publish</b> method to be specified.</p>
+<p>By default, the message body is read from standard input. Alternatively, the <b>-b</b> option allows the message body to be provided as part of the command.</p> <h2>OPTIONS</h2>
+<p><b>-e</b>, <b>--exchange</b>=<i>exchange name</i></p>
+<p>The name of the exchange to publish to. If omitted, the default exchange (also known as the nameless exchange) is used.</p>
+<p><b>-r</b>, <b>--routing-key</b>=<i>routing key</i></p>
+<p>The routing key to publish with. If omitted, an empty routing key is assumed. A routing key must be specified when publishing to the default exchange; in that case, according to the AMQP specification, the routing key corresponds to a queue name.</p>
+<p><b>-p</b>, <b>--persistent</b></p>
+<p>Use the persistent delivery mode. Without this option, non-persistent delivery is used.</p>
+<p><b>-C</b>, <b>--content-type</b>=<i>MIME type</i></p>
+<p>Specifies the content-type property for the message. If omitted, the content-type property is not set on the message.</p>
+<p><b>-E</b>, <b>--content-encoding</b>=<i>content coding</i></p>
+<p>Specifies the content-encoding property for the message. If omitted, the content-encoding property is not set on the message.</p>
+<p><b>-b</b>, <b>--body</b>=<i>message body</i></p>
+<p>Specifies the message body. If omitted, the message body is read from standard input.</p>
+<p><b>-H</b>, <b>--header</b>=<i>header</i></p>
+<p>Specifies an optional header in the form &quot;key: value&quot;.</p> <h2>EXAMPLES</h2>
+<p>Send a short message, consisting of the word “Hello” to the queue “myqueue” via the default exchange:</p>  <pre>$ <b>amqp-publish -r myqueue -b Hello</b></pre> <p>Send some XML data from a file to the exchange “events”, with persistent delivery mode, setting the content-type property on the message to make the data format explicit:</p>  <pre>$ <b>amqp-publish -e events -p -C text/xml &lt;event.xml</b></pre> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/7-librabbitmq-tools/">librabbitmq-tools</a></b>(7) describes connection-related options common to all the RabbitMQ C Client tools.</p> <h2>AUTHOR</h2>
+<p><b>The RabbitMQ Team &lt;</b><b></b><b>&lt;info@rabbitmq.com&gt;</b><b>&gt;</b></p>
