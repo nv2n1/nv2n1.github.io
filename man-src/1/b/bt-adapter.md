@@ -8,78 +8,39 @@ url: "/docs/linux/man/1-bt-adapter/"
 description: "bt-adapter – a bluetooth adapter manager"
 ---
 
-<p> bt-adapter &#8211; a bluetooth adapter manager </p>
-<h2>SYNOPSIS</h2>
-<p> bt-adapter [OPTION&#8230;] </p>
-<p> Help Options:<br/>
-&nbsp;&nbsp;-h, --help </p>
-<p> Application Options:<br/>
-&nbsp;&nbsp;-l, --list<br/>
-&nbsp;&nbsp;-a, --adapter=&lt;name|mac&gt;<br/>
-&nbsp;&nbsp;-i, --info<br/>
-&nbsp;&nbsp;-d, --discover<br/>
-&nbsp;&nbsp;&#8211;set&nbsp;&lt;property&gt;&nbsp;&lt;value&gt;</p>
-<h2>DESCRIPTION</h2>
-<p> This utility is used to manage Bluetooth adapters. You can list all available adapters, show information about adapter, change adapter properties or discover remote devices.</p>
-<h2>OPTIONS</h2>
-<p> <code>-h, --help</code><br/>
-&nbsp;Show help </p>
-<p> <code>-l, --list</code><br/>
-&nbsp;List all available adapters </p>
-<p> <code>-a, --adapter &lt;name|mac&gt;</code><br/>
-&nbsp;Specify adapter to use by his Name or&nbsp;MAC&nbsp;address<br/>
-&nbsp;(if this option does not defined &#8211; default adapter used) </p>
-<p> <code>-i, --info</code><br/>
-&nbsp;Show information about adapter&nbsp;(returns all properties) </p>
-<p> <code>-d, --discover</code><br/>
-&nbsp;Discover remote devices&nbsp;(with remote device name resolving) </p>
-<p> <code>--set &lt;property&gt; &lt;value&gt;</code><br/>
-&nbsp;Change adapter properties&nbsp;(see&nbsp;ADAPTER PROPERTIES&nbsp;section for list<br/>
-&nbsp;of available properties)</p>
-<h2>ADAPTER PROPERTIES</h2>
-<p> string Address [ro]<br/>
-&nbsp;&nbsp;The Bluetooth adapter address&nbsp;(MAC). </p>
-<p> string Alias [rw]<br/>
-&nbsp;&nbsp;The Bluetooth adapter friendly name. </p>
-<p> uint32 Class [ro]<br/>
-&nbsp;&nbsp;The Bluetooth class of device. </p>
-<p> boolean Powered [rw]<br/>
-&nbsp;&nbsp;Switch an adapter on or off. This will also set the<br/>
-&nbsp;&nbsp;appropiate connectable state. </p>
-<p> boolean Discoverable [rw]<br/>
-&nbsp;&nbsp;Switch an adapter to discoverable or non-discoverable<br/>
-&nbsp;&nbsp;to either make it visible or hide it. </p>
-<pre>
-        If the DiscoverableTimeout is set to a non-zero
+<p>bt-adapter – a bluetooth adapter manager</p> <h2>SYNOPSIS</h2>
+<p>bt-adapter [OPTION...]</p><p>Help Options: -h, --help</p><p>Application Options: -l, --list -a, --adapter=&lt;name|mac&gt; -i, --info -d, --discover --set &lt;property&gt; &lt;value&gt;</p><h2>DESCRIPTION</h2>
+<p>This utility is used to manage Bluetooth adapters. You can list all available adapters, show information about adapter, change adapter properties or discover remote devices.</p> <h2>OPTIONS</h2>
+<p><b>-h, --help</b> <br/> Show help</p>
+<p><b>-l, --list</b> <br/> List all available adapters</p>
+<p><b>-a, --adapter &lt;name|mac&gt;</b> <br/> Specify adapter to use by his Name or MAC address <br/> (if this option does not defined - default adapter used)</p>
+<p><b>-i, --info</b> <br/> Show information about adapter (returns all properties)</p>
+<p><b>-d, --discover</b> <br/> Discover remote devices (with remote device name resolving)</p>
+<p><b>--set &lt;property&gt; &lt;value&gt;</b> <br/> Change adapter properties (see ADAPTER PROPERTIES section for list <br/> of available properties)</p> <h2>ADAPTER PROPERTIES</h2>
+<p>string Address [ro] <br/> The Bluetooth adapter address (MAC).</p>
+<p>string Alias [rw] <br/> The Bluetooth adapter friendly name.</p>
+<p>uint32 Class [ro] <br/> The Bluetooth class of device.</p>
+<p>boolean Powered [rw] <br/> Switch an adapter on or off. This will also set the <br/> appropiate connectable state.</p>
+<p>boolean Discoverable [rw] <br/> Switch an adapter to discoverable or non-discoverable <br/> to either make it visible or hide it.</p>
+
+<pre>        If the DiscoverableTimeout is set to a non-zero
         value then the system will set this value back to
         false after the timer expired.
         In case the adapter is switched off, setting this
         value will fail.
 </pre>
-<p> boolean Pairable [rw]<br/>
-&nbsp;&nbsp;Switch an adapter to pairable or non-pairable. </p>
-<pre>
-        Note that this property only affects incoming pairing
+<p>boolean Pairable [rw] <br/> Switch an adapter to pairable or non-pairable.</p>
+
+<pre>        Note that this property only affects incoming pairing
         requests.
 </pre>
-<p> uint32 PaireableTimeout [rw]<br/>
-&nbsp;&nbsp;The pairable timeout in seconds. A value of zero<br/>
-&nbsp;&nbsp;means that the timeout is disabled and it will stay in<br/>
-&nbsp;&nbsp;pareable mode forever. </p>
-<p> uint32 DiscoverableTimeout [rw]<br/>
-&nbsp;&nbsp;The discoverable timeout in seconds. A value of zero<br/>
-&nbsp;&nbsp;means that the timeout is disabled and it will stay in<br/>
-&nbsp;&nbsp;discoverable/limited mode forever. </p>
-<pre>
-        The default value for the discoverable timeout should
+<p>uint32 PaireableTimeout [rw] <br/> The pairable timeout in seconds. A value of zero <br/> means that the timeout is disabled and it will stay in <br/> pareable mode forever.</p>
+<p>uint32 DiscoverableTimeout [rw] <br/> The discoverable timeout in seconds. A value of zero <br/> means that the timeout is disabled and it will stay in <br/> discoverable/limited mode forever.</p>
+
+<pre>        The default value for the discoverable timeout should
         be 180 seconds (3 minutes).
 </pre>
-<p> boolean Discovering [ro]<br/>
-&nbsp;&nbsp;Indicates that a device discovery procedure is active. </p>
-<p> list UUIDs [ro]<br/>
-&nbsp;&nbsp;List of 128-bit UUIDs that represents the available local<br/>
-&nbsp;&nbsp;services.</p>
-<h2>AUTHOR</h2>
-<p> Alexander Orlenko &lt;zxteam [at] gmail.com&gt;.</p>
-<h2>SEE ALSO</h2>
-<p> <i><a href="/docs/linux/man/1-bt-agent/">bt-agent</a></i>(1) <i><a href="/docs/linux/man/1-bt-device/">bt-device</a></i>(1) <i><a href="/docs/linux/man/1-bt-network/">bt-network</a></i>(1) </p>
+<p>boolean Discovering [ro] <br/> Indicates that a device discovery procedure is active.</p>
+<p>list UUIDs [ro] <br/> List of 128-bit UUIDs that represents the available local <br/> services.</p> <h2>AUTHOR</h2>
+<p>Alexander Orlenko &lt;zxteam@gmail.com&gt;.</p> <h2>SEE ALSO</h2>
+<p><i><a href="/docs/linux/man/1-bt-agent/">bt-agent</a></i>(1) <i><a href="/docs/linux/man/1-bt-device/">bt-device</a></i>(1) <i><a href="/docs/linux/man/1-bt-network/">bt-network</a></i>(1)</p>

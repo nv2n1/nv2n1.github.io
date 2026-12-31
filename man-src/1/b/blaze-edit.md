@@ -5,64 +5,67 @@ name: "blaze-edit"
 section: "1"
 letter: "b"
 url: "/docs/linux/man/1-blaze-edit/"
-description: "blaze-edit – edit a blog post or a page in the BlazeBlogger repository"
+description: "blaze-edit – edits a blog post or a page in the BlazeBlogger repository"
 ---
 
-<p> blaze-edit &#8211; edit a blog post or a page in the BlazeBlogger repository </p>
-<h2>SYNOPSIS</h2>
-<p> <code>blaze-edit</code> [<code>-fpqCPV</code>] [<code>-b</code> <i>directory</i>] <i>id</i> </p>
-<p> <code>blaze-edit</code> <code>-h</code> | <code>-v</code></p>
-<h2>DESCRIPTION</h2>
-<p> <code>blaze-edit</code> enables you to edit a blog post or a page in your favourite text editor. </p>
-<p> Note that inside your posts and pages, you can use several special placeholders to be replaced by appropriate data later, when the static content is being generated; the case is not significant, and supported placeholders are as follows:</p>
-<dl>
-<dt><code>%root%</code></dt>
-<dd> Relative path to the root directory of the blog; to be used inside links.</dd>
-<dt><code>%home%</code></dt>
-<dd> Relative path to the website home (index) page; to be used inside links.</dd>
-<dt><code>%page[</code><i>id</i><code>]%</code></dt>
-<dd> Relative path to the page with given <i>id</i>; to be used inside links.</dd>
-<dt><code>%post[</code><i>id</i><code>]%</code></dt>
-<dd> Relative path to the post with given <i>id</i>; to be used inside links.</dd>
-<dt><code>%tag[</code><i>name</i><code>]%</code></dt>
-<dd> Relative path to the tag with given <i>name</i>; to be used inside links.</dd></dl>
-<p> You can also use a special form, <code>&lt;!-- break --&gt;</code>, to mark the end of a part to be displayed on index page.</p>
-<h2>OPTIONS</h2>
-<dl>
-<dt><code>-b</code>, <code>--blogdir</code> <i>directory</i></dt>
-<dd> Specify the <i>directory</i> where the BlazeBlogger repository is placed. The default option is the current working directory.</dd>
-<dt><code>-p</code>, <code>--page</code></dt>
-<dd> Edit page instead of blog post.</dd>
-<dt><code>-P</code>, <code>--post</code></dt>
-<dd> Edit blog post; this is the default option.</dd>
-<dt><code>-f</code>, <code>--force</code></dt>
-<dd> Force creating a new, empty raw file when it does not already exist, although the <tt>&quot;core.processor&quot;</tt> is enabled in the configuration; just be warned that this will rewrite whatever content is in the existing target file.</dd>
-<dt><code>-C</code>, <code>--no-processor</code></dt>
-<dd> Disable the use of external processor; just be warned that you will be editing the target (i.e. potentially previously processed) file instead of the raw source. Unless the <tt>&quot;core.processor&quot;</tt> is enabled in the configuration, this is the default behaviour.</dd>
-<dt><code>-q</code>, <code>--quiet</code></dt>
-<dd> Avoid displaying messages that are not necessary.</dd>
-<dt><code>-V</code>, <code>--verbose</code></dt>
-<dd> Display all messages. This is the default option.</dd>
-<dt><code>-h</code>, <code>--help</code></dt>
-<dd> Display usage information and exit.</dd>
-<dt><code>-v</code>, <code>--version</code></dt>
-<dd> Display version information and exit.</dd></dl>
-<h2>ENVIRONMENT</h2>
-<dl>
-<dt><code>EDITOR</code></dt>
-<dd> Unless the BlazeBlogger specific option <i>core.editor</i> is set, blaze-edit tries to use system wide settings to decide which editor to run. If neither of these options are supplied, the <code>vi</code> is used instead as a considerably reasonable choice.</dd></dl>
-<h2>FILES</h2>
-<dl>
-<dt><i>.blaze/config</i></dt>
-<dd> BlazeBlogger configuration file.</dd></dl>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-blaze-config/">blaze-config</a></code>(1), <code><a href="/docs/linux/man/1-perl/">perl</a></code>(1).</p>
-<h2>BUGS</h2>
-<p> To report bug or even send patch, either add new issue to the project bugtracker at &lt;<a rel="nofollow" href="http://code.google.com/p/blazeblogger/issues/">http://code.google.com/p/blazeblogger/issues/</a>&gt;, or visit the discussion group at &lt;<a rel="nofollow" href="http://groups.google.com/group/blazeblogger/">http://groups.google.com/group/blazeblogger/</a>&gt;. You can also contact the author directly via e-mail.</p>
-<h2>AUTHOR</h2>
-<p> Written by Jaromir Hradilek &lt;jhradilek [at] gmail.com&gt;. </p>
-<p> Permission is granted to copy, distribute and/or modify this document under the terms of the GNU Free Documentation License, Version 1.3 or any later version published by the Free Software Foundation; with no Invariant Sections, no Front-Cover Texts, and no Back-Cover Texts. </p>
-<p> A copy of the license is included as a file called FDL in the main directory of the BlazeBlogger source package.</p>
-<h2>COPYRIGHT</h2>
-<p> Copyright (C) 2008, 2009 Jaromir Hradilek </p>
-<p> This program is free software; see the source for copying conditions. It is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. </p>
+<p>blaze-edit – edits a blog post or a page in the BlazeBlogger repository</p> <h2>SYNOPSIS</h2>
+<p>blaze-edit [-fpqCPV] [-b directory] [-E editor] id</p><p>blaze-edit -h|-v</p><h2>DESCRIPTION</h2>
+<p><b>blaze-edit</b> opens an existing blog post or a page with the specified <i>id</i> in an external text editor. Note that there are several special forms and placeholders that can be used in the text, and that will be replaced with a proper data when the blog is generated.</p> <h3>Special Forms</h3>
+<dl> 
+<dt><b>&lt;!-- break --&gt;</b></dt> 
+<dd>A mark to delimit a blog post synopsis.</dd>
+</dl> <h3>Placeholders</h3>
+<dl> 
+<dt><b>%root</b><b>%</b></dt> 
+<dd>A relative path to the root directory of the blog.</dd> 
+<dt><b>%home</b><b>%</b></dt> 
+<dd>A relative path to the index page of the blog.</dd> 
+<dt><b>%page</b><b>[</b><i>id</i><b>]%</b></dt> 
+<dd>A relative path to a page with the supplied <i>id</i>.</dd> 
+<dt><b>%post</b><b>[</b><i>id</i><i>]%</i></dt> 
+<dd>A relative path to a blog post with the supplied <i>id</i>.</dd> 
+<dt><b>%tag</b><b>[</b><i>name</i><b>]%</b></dt> 
+<dd>A relative path to a tag with the supplied <i>name</i>.</dd>
+</dl> <h2>OPTIONS</h2>
+<dl> 
+<dt><b>-b</b> <i>directory</i>, <b>--blogdir</b> <i>directory</i></dt> 
+<dd>Allows you to specify a <i>directory</i> in which the BlazeBlogger repository is placed. The default option is a current working directory.</dd> 
+<dt><b>-E</b> <i>editor</i>, <b>--editor</b> <i>editor</i></dt> 
+<dd>Allows you to specify an external text <i>editor</i>. When supplied, this option overrides the relevant configuration option.</dd> 
+<dt><b>-p</b>, <b>--page</b></dt> 
+<dd>Tells <b>blaze-edit</b> to edit a page or pages.</dd> 
+<dt><b>-P</b>, <b>--post</b></dt> 
+<dd>Tells <b>blaze-edit</b> to edit a blog post or blog posts. This is the default option.</dd> 
+<dt><b>-f</b>, <b>--force</b></dt> 
+<dd>Tells <b>blaze-edit</b> to create an empty source file in case it does not already exist. If the <b>core.processor</b> option is enabled, this file is used as the input to be processed by the selected application.</dd> 
+<dt><b>-C</b>, <b>--no-processor</b></dt> 
+<dd>Disables processing a blog post or page with an external application.</dd> 
+<dt><b>-q</b>, <b>--quiet</b></dt> 
+<dd>Disables displaying of unnecessary messages.</dd> 
+<dt><b>-V</b>, <b>--verbose</b></dt> 
+<dd>Enables displaying of all messages. This is the default option.</dd> 
+<dt><b>-h</b>, <b>--help</b></dt> 
+<dd>Displays usage information and exits.</dd> 
+<dt><b>-v</b>, <b>--version</b></dt> 
+<dd>Displays version information and exits.</dd>
+</dl> <h2>ENVIRONMENT</h2>
+<dl> 
+<dt><b>EDITOR</b></dt> 
+<dd>Unless the <b>core.editor</b> option is set, BlazeBlogger tries to use system-wide settings to decide which editor to use.</dd>
+</dl> <h2>EXAMPLE USAGE</h2>
+<p>Edit a blog post in an external text editor:</p>
+
+<pre>  ~]$ blaze-edit 10
+</pre>
+<p>Edit a page in an external text editor:</p>
+
+<pre>  ~]$ blaze-edit -p 4
+</pre>
+<p>Edit a page in <b>nano</b>:</p>
+
+<pre>  ~]$ blaze-edit -p 2 -E nano
+</pre> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-blaze-config/">blaze-config</a></b>(1), <b><a href="/docs/linux/man/1-blaze-add/">blaze-add</a></b>(1), <b><a href="/docs/linux/man/1-blaze-list/">blaze-list</a></b>(1)</p> <h2>BUGS</h2>
+<p>To report a bug or to send a patch, please, add a new issue to the bug tracker at &lt;http://code.google.com/p/blazeblogger/issues/&gt;, or visit the discussion group at &lt;http://groups.google.com/group/blazeblogger/&gt;.</p> <h2>COPYRIGHT</h2>
+<p>Copyright (C) 2008-2011 Jaromir Hradilek</p>
+<p>This program is free software; see the source for copying conditions. It is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.</p>

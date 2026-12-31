@@ -5,70 +5,35 @@ name: "alevt-cap"
 section: "1"
 letter: "a"
 url: "/docs/linux/man/1-alevt-cap/"
-description: "alevt-cap – simple capture of teletext pages"
+description: "alevt-cap – capture teletext windows."
 ---
 
-<p> alevt-cap &#8211; simple capture of teletext pages </p>
-<h2>SYNOPSIS</h2>
-<p> <code>alevt-cap</code> [<i>options</i>] <i>ppp</i>[<i>.ss</i>] <i>&#8230;</i> </p>
-<h2>DESCRIPTION</h2>
-<p> <code>alevt-cap</code> is a simple program to capture teletext pages and write them to disk. You just give it a list of pages to fetch and it will save them. Nothing fancy like time-outs, page ranges, or channel name detection is supported. Though, it supports different file formats &#8211; at the moment ascii, ansi (ascii with color escape sequences), html, png, and ppm. </p>
-<h2>OPTIONS</h2>
-<p> A summary of options is included below.</p>
-<dl>
-<dt><code>-name</code><i>&nbsp;filename</i></dt>
-<dd> Gives the filename under which the pages should be saved. It may contain a couple of %-sequences (see below). (default: ttext-%s.%e)</dd>
-<dt><code>-format</code><i>&nbsp;format-specifier</i></dt>
-<dd> Sets the file format used to save pages (see below). (default: ascii)</dd>
-<dt><code>-format</code><i>&nbsp;list|help</i></dt>
-<dd> Lists all known file formats and their options.</dd>
-<dt><code>-vbi</code><i>&nbsp;device</i></dt>
-<dd> Use the given device name (default: /dev/vbi0).</dd>
-<dt><code>-finetune</code><i>&nbsp;-4..4|auto</i></dt>
-<dd> Specify the fine tuning for the decoder. For the right value play with <code>alevt</code>. Default: 1.</dd>
-<dt><code>-timeout</code><i>&nbsp;seconds</i></dt>
-<dd> If the pages cannot be captured in <i>seconds</i>, the program terminates with exit status 1 after saving the already captured pages. The default is to wait forever.</dd>
-<dt><code>-charset</code><i>&nbsp;latin-1|latin-2|russian</i></dt>
-<dd> Selects the character set to use. Characters not present in the selected set are replaced by similar looking symbols. (default: latin-1)</dd>
-<dt><code>--help</code></dt>
-<dd> Show summary of options.</dd>
-<dt><code>--version</code></dt>
-<dd> Show version of program.</dd></dl>
-<p> Every non-option argument is taken as a page number. Subpages may be given in the form <i>ppp</i><code>.</code><i>ss</i> where <i>ppp</i> is the page number and <i>ss</i> is the subpage number. If no subpage is specified, the first transmitted subpage of that page is taken. The page is saved with the prior given format and name. </p>
-<h3>Filenames</h3>
-<p> The filename may contain %-sequences. The following sequences are defined:</p>
-<dl>
-<dl>
-<dt><code>%%</code></dt>
-<dd> a single % sign.</dd>
-<dt><code>%e</code></dt>
-<dd> the default extension of the selected output format.</dd>
-<dt><code>%p</code></dt>
-<dd> the page number and an optional subpage number.</dd>
-<dt><code>%P</code></dt>
-<dd> the page number.</dd>
-<dt><code>%S</code></dt>
-<dd> the subpage number.</dd>
-<dt><code>%s</code></dt>
-<dd> the page number as given on the command line.</dd></dl>
-</dl>
-<p> Between the % sign and the letter you can give a field width to which the replacement string should be padded. </p>
-<h3>Format specifiers</h3>
-<p> The output format and associated options are given by the format specifier. It is made up of one or more comma separated words. The first word selects the output format and the others are options for that format. There are common options valid for all output formats and format specific (private) ones. Some options have the form of an assignment. The order of the options is free. Only the format name itself must be the first word. An example:</p>
-<dl>
-<dt><code>ansi,reveal,bg=none</code></dt>
-<dd> The <code>ansi</code> is the format and <code>reveal</code>, and <code>bg=none</code> are options.</dd></dl>
-<p> At the moment there are only two common options: <code>reveal</code>, and <code>hide</code>. They control whether the hidden characters present in a page should be shown in the output or not. The default is <code>hide</code>. </p>
-<p> The special format string <code>list</code> (or <code>help</code>) will give you a list of all supported output formats and their options. </p>
-<p> (The <code>ansi</code> format is an alias for <code>ascii,color</code>.) </p>
-<h2>DIAGNOSTICS</h2>
-<p> If the program timed out and some pages are missing the exit status is 1. On fatal errors the exit status is 2. </p>
-<h2>NOTE</h2>
-<p> Before starting this program, you have to set the TV channel with another program like <code>xawtv</code> of <code>set-tv</code>. </p>
-<h2>FILES</h2>
-<p> <i>/dev/vbi*</i> </p>
-<h2>SEE ALSO</h2>
-<p> <code>alevt</code>(1x), <code><a href="/docs/linux/man/1-alevt-date/">alevt-date</a></code>(1), </p>
-<h2>BUGS</h2>
-<p> If you give a page number that is never transmitted the program will not terminate. </p>
-<p> Bug reports to &lt;froese [at] gmx.de&gt;. </p>
+<p>alevt-cap – capture teletext windows.</p> <h2>SYNOPSIS</h2>
+<pre><code>alevt-cap [options]</code></pre><h2>DESCRIPTION</h2>
+<p>This manual page documents briefly the <b>alevt-cap</b> commands.</p>
+<p><b>alevt-cap</b> is a program to capture teletext pages.</p> <h2>OPTIONS</h2>
+<dl> 
+<dt><b>-cs -charset &lt;latin-1/2/koi8-r/iso-8859-7&gt;</b></dt> 
+<dd>character set</dd> 
+<dt><b>-f -format &lt;fmt[,options]&gt;</b></dt> 
+<dd>format to save</dd> 
+<dt><b>-f help -format help</b></dt> 
+<dd>lists available storage formats</dd> 
+<dt><b>-h -help</b></dt> 
+<dd>print this page</dd> 
+<dt><b>-n -name &lt;filename&gt;</b></dt> 
+<dd>page name to save <b>-t -timeout &lt;secs&gt;</b> timeout</dd> 
+<dt><b>-s -sid &lt;sid&gt;</b></dt> 
+<dd>service pid</dd> 
+<dt><b>-t -ttpid &lt;ttpid&gt;</b></dt> 
+<dd>teletext pid</dd> 
+<dt><b>-v -vbi &lt;vbidev&gt;</b></dt> 
+<dd>vbi device</dd> 
+<dt>Sequence: /dev/vbi; /dev/vbi0; /dev/video0; /dev/dvb/adapter0/demux0</dt> 
+ 
+<dt>ppp.ss stands for a page number and an optional</dt> 
+<dd>subpage number (example: 123.4).</dd>
+</dl> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-alevt-date/">alevt-date</a></b>(1)<b>,</b>alevt<b>(1).</b></p> <h2>AUTHOR</h2>
+<p>alevt-cap was written by Edgar Toernig &lt;froese@gmx.de&gt;.</p>
+<p>This manual page was written by Uwe Bugla &lt;uwe.bugla@gmx.de&gt;.</p>

@@ -5,65 +5,98 @@ name: "blaze-list"
 section: "1"
 letter: "b"
 url: "/docs/linux/man/1-blaze-list/"
-description: "blaze-list – browse the content of the BlazeBlogger repository"
+description: "blaze-list – lists blog posts or pages in the BlazeBlogger repository"
 ---
 
-<p> blaze-list &#8211; browse the content of the BlazeBlogger repository </p>
-<h2>SYNOPSIS</h2>
-<p> <code>blaze-list</code> [<code>-cpqrsCPSV</code>] [<code>-b</code> <i>directory</i>] [<code>-I</code> <i>id</i>] [<code>-a</code> <i>author</i>] [<code>-t</code> <i>title</i>] [<code>-T</code> <i>tag</i>] [<code>-d</code> <i>day</i>] [<code>-m</code> <i>month</i>] [<code>-y</code> <i>year</i>] [<code>-n</code> <i>number</i>] </p>
-<p> <code>blaze-list</code> <code>-h</code> | <code>-v</code></p>
-<h2>DESCRIPTION</h2>
-<p> <code>blaze-list</code> displays the content of the BlazeBlogger repository. All items are listed by default, but desired subset can be easily selected via additional options.</p>
-<h2>OPTIONS</h2>
-<dl>
-<dt><code>-b</code>, <code>--blogdir</code> <i>directory</i></dt>
-<dd> Specify the <i>directory</i> where the BlazeBlogger repository is placed. The default option is the current working directory.</dd>
-<dt><code>-I</code>, <code>--id</code> <i>id</i></dt>
-<dd> Display the record with specified <i>id</i> only.</dd>
-<dt><code>-a</code>, <code>--author</code> <i>author</i></dt>
-<dd> List records by specified <i>author</i> only.</dd>
-<dt><code>-t</code>, <code>--title</code> <i>title</i></dt>
-<dd> List records with matching <i>title</i>.</dd>
-<dt><code>-T</code>, <code>--tag</code> <i>tag</i></dt>
-<dd> List records tagged as <i>tag</i>.</dd>
-<dt><code>-d</code>, <code>--day</code> <i>day</i></dt>
-<dd> List records from the specified day where <i>day</i> is in the DD format. Do not forget to specify the month and year as well, unless you, for example, want to list all records from the first day of every month.</dd>
-<dt><code>-m</code>, <code>--month</code> <i>month</i></dt>
-<dd> List records from the specified month where <i>month</i> is in the MM format. Do not forget to specify the year as well, unless you, for example, want to list all july records.</dd>
-<dt><code>-y</code>, <code>--year</code> <i>year</i></dt>
-<dd> List records from the specified year where <i>year</i> is in the YYYY format.</dd>
-<dt><code>-n</code>, <code>--number</code> <i>number</i></dt>
-<dd> List selected <i>number</i> of records only.</dd>
-<dt><code>-p</code>, <code>--pages</code></dt>
-<dd> List pages instead of blog posts.</dd>
-<dt><code>-P</code>, <code>--posts</code></dt>
-<dd> List blog posts; this is the default option.</dd>
-<dt><code>-S</code>, <code>--stats</code></dt>
-<dd> Show repository statistics instead of blog posts.</dd>
-<dt><code>-s</code>, <code>--short</code></dt>
-<dd> Display each record on a single line.</dd>
-<dt><code>-r</code>, <code>--reverse</code></dt>
-<dd> Display records in reverse order.</dd>
-<dt><code>-c</code>, <code>--color</code>, <code>--colour</code></dt>
-<dd> Enable coloured output, no matter what is set in the configuration.</dd>
-<dt><code>-C</code>, <code>--no-color</code>, <code>--no-colour</code></dt>
-<dd> Disable coloured output, no matter what is set in the configuration.</dd>
-<dt><code>-q</code>, <code>--quiet</code></dt>
-<dd> Avoid displaying messages that are not necessary.</dd>
-<dt><code>-V</code>, <code>--verbose</code></dt>
-<dd> Display all messages. This is the default option.</dd>
-<dt><code>-h</code>, <code>--help</code></dt>
-<dd> Display usage information and exit.</dd>
-<dt><code>-v</code>, <code>--version</code></dt>
-<dd> Display version information and exit.</dd></dl>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-perl/">perl</a></code>(1).</p>
-<h2>BUGS</h2>
-<p> To report bug or even send patch, either add new issue to the project bugtracker at &lt;<a rel="nofollow" href="http://code.google.com/p/blazeblogger/issues/">http://code.google.com/p/blazeblogger/issues/</a>&gt;, or visit the discussion group at &lt;<a rel="nofollow" href="http://groups.google.com/group/blazeblogger/">http://groups.google.com/group/blazeblogger/</a>&gt;. You can also contact the author directly via e-mail.</p>
-<h2>AUTHOR</h2>
-<p> Written by Jaromir Hradilek &lt;jhradilek [at] gmail.com&gt;. </p>
-<p> Permission is granted to copy, distribute and/or modify this document under the terms of the GNU Free Documentation License, Version 1.3 or any later version published by the Free Software Foundation; with no Invariant Sections, no Front-Cover Texts, and no Back-Cover Texts. </p>
-<p> A copy of the license is included as a file called FDL in the main directory of the BlazeBlogger source package.</p>
-<h2>COPYRIGHT</h2>
-<p> Copyright (C) 2009 Jaromir Hradilek </p>
-<p> This program is free software; see the source for copying conditions. It is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. </p>
+<p>blaze-list – lists blog posts or pages in the BlazeBlogger repository</p> <h2>SYNOPSIS</h2>
+<p>blaze-list [-cpqrsCPSV] [-b directory] [-I id] [-a author] [-t title] [-T tag] [-d day] [-m month] [-y year] [-n number]</p><p>blaze-list -h|-v</p><h2>DESCRIPTION</h2>
+<p><b>blaze-list</b> lists existing blog posts or pages in the BlazeBlogger repository. Additionally, it can also display basic repository statistics.</p> <h2>OPTIONS</h2>
+<dl> 
+<dt><b>-b</b> <i>directory</i>, <b>--blogdir</b> <i>directory</i></dt> 
+<dd>Allows you to specify a <i>directory</i> in which the BlazeBlogger repository is placed. The default option is a current working directory.</dd> 
+<dt><b>-I</b> <i>id</i>, <b>--id</b> <i>id</i></dt> 
+<dd>Allows you to display a single blog post or a page with the specified <i>id</i>.</dd> 
+<dt><b>-a</b> <i>author</i>, <b>--author</b> <i>author</i></dt> 
+<dd>Allows you to list blog posts or pages by the selected <i>author</i>.</dd> 
+<dt><b>-t</b> <i>title</i>, <b>--title</b> <i>title</i></dt> 
+<dd>Allows you to list blog posts or pages with matching <i>title</i>.</dd> 
+<dt><b>-T</b> <i>tag</i>, <b>--tag</b> <i>tag</i></dt> 
+<dd>Allows you to list blog posts or pages with matching <i>tag</i>.</dd> 
+<dt><b>-d</b> <i>day</i>, <b>--day</b> <i>day</i></dt> 
+<dd>Allows you to list blog posts or pages from the specified <i>day</i> of a month. The value has to be in the &quot;DD&quot; form.</dd> 
+<dt><b>-m</b> <i>month</i>, <b>--month</b> <i>month</i></dt> 
+<dd>Allows you to list blog posts or pages from the specified <i>month</i>. The value has to be in the &quot;MM&quot; form.</dd> 
+<dt><b>-y</b> <i>year</i>, <b>--year</b> <i>year</i></dt> 
+<dd>Allows you to list blog posts or pages from the specified <i>year</i>. The value has to be in the &quot;YYYY&quot; form.</dd> 
+<dt><b>-n</b> <i>number</i>, <b>--number</b> <i>number</i></dt> 
+<dd>Allows you to specify a <i>number</i> of blog posts or pages to be listed.</dd> 
+<dt><b>-p</b>, <b>--page</b></dt> 
+<dd>Tells <b>blaze-list</b> to list pages.</dd> 
+<dt><b>-P</b>, <b>--post</b></dt> 
+<dd>Tells <b>blaze-list</b> to list blog posts. This is the default option.</dd> 
+<dt><b>-S</b>, <b>--stats</b></dt> 
+<dd>Tells <b>blaze-list</b> to display statistics.</dd> 
+<dt><b>-s</b>, <b>--short</b></dt> 
+<dd>Tells <b>blaze-list</b> to display each blog post or page information on a single line.</dd> 
+<dt><b>-r</b>, <b>--reverse</b></dt> 
+<dd>Tells <b>blaze-list</b> to display blog posts or pages in reverse order.</dd> 
+<dt><b>-c</b>, <b>--color</b></dt> 
+<dd>Enables colored output. When supplied, this option overrides the relevant configuration option.</dd> 
+<dt><b>-C</b>, <b>--no-color</b></dt> 
+<dd>Disables colored output. When supplied, this option overrides the relevant configuration option.</dd> 
+<dt><b>-q</b>, <b>--quiet</b></dt> 
+<dd>Disables displaying of unnecessary messages.</dd> 
+<dt><b>-V</b>, <b>--verbose</b></dt> 
+<dd>Enables displaying of all messages. This is the default option.</dd> 
+<dt><b>-h</b>, <b>--help</b></dt> 
+<dd>Displays usage information and exits.</dd> 
+<dt><b>-v</b>, <b>--version</b></dt> 
+<dd>Displays version information and exits.</dd>
+</dl> <h2>EXAMPLE USAGE</h2>
+<p>List all blog post:</p>
+
+<pre>  ~]$ blaze-list
+  ID: 11 | 2010-07-05 | Jaromir Hradilek
+      Title: Join #blazeblogger on IRC
+      Tags:  announcement
+  ID: 10 | 2009-12-16 | Jaromir Hradilek
+      Title: Debian and Fedora Packages
+      Tags:  announcement
+  etc.
+</pre>
+<p>List all blog post in reverse order:</p>
+
+<pre>  ~]$ blaze-list -r
+  ID: 1 | 2009-02-10 | Jaromir Hradilek
+      Title: BlazeBlogger 0.7.0
+      Tags:  release
+  ID: 2 | 2009-02-11 | Jaromir Hradilek
+      Title: BlazeBlogger 0.7.1
+      Tags:  release
+  etc.
+</pre>
+<p>List all pages:</p>
+
+<pre>  ~]$ blaze-list -p
+  ID: 5 | 2009-02-10 | Jaromir Hradilek
+      Title: Downloads
+  ID: 4 | 2009-02-10 | Jaromir Hradilek
+      Title: Themes
+  etc.
+</pre>
+<p>List each blog post on a single line:</p>
+
+<pre>  ~]$ blaze-list -s
+  ID: 11 | 2010-07-05 | Join #blazeblogger on IRC
+  ID: 10 | 2009-12-16 | Debian and Fedora Packages
+  etc.
+</pre>
+<p>Display a short version of blog statistics:</p>
+
+<pre>  ~]$ blaze-list -Ss
+  There is a total number of 11 blog posts and 5 pages in the repository.
+</pre> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-blaze-config/">blaze-config</a></b>(1), <b><a href="/docs/linux/man/1-blaze-add/">blaze-add</a></b>(1)</p> <h2>BUGS</h2>
+<p>To report a bug or to send a patch, please, add a new issue to the bug tracker at &lt;http://code.google.com/p/blazeblogger/issues/&gt;, or visit the discussion group at &lt;http://groups.google.com/group/blazeblogger/&gt;.</p> <h2>COPYRIGHT</h2>
+<p>Copyright (C) 2009-2011 Jaromir Hradilek</p>
+<p>This program is free software; see the source for copying conditions. It is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.</p>

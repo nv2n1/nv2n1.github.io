@@ -53,9 +53,9 @@
 {"id": 290918, "section": "2", "name": "listen", "url": "/docs/linux/man/2-listen/", "title": "listen(2)", "description": "listen – listen for connections on a socket"}
 {"id": 290919, "section": "1", "name": "2to3-2-7", "url": "/docs/linux/man/1-2to3-2-7/", "title": "2to3-2-7(1)", "description": "2to3-2.7 – Python2 to Python3 converter"}
 {"id": 290920, "section": "1", "name": "411toppm", "url": "/docs/linux/man/1-411toppm/", "title": "411toppm(1)", "description": "411toppm – convert Sony Mavica .411 image to PPM"}
-{"id": 290921, "section": "1", "name": "7z", "url": "/docs/linux/man/1-7z/", "title": "7z(1)", "description": "7z – A file archiver with high compression ratio format"}
-{"id": 290922, "section": "1", "name": "7za", "url": "/docs/linux/man/1-7za/", "title": "7za(1)", "description": "7za – A file archiver with high compression ratio format"}
-{"id": 290927, "section": "1", "name": "7zr", "url": "/docs/linux/man/1-7zr/", "title": "7zr(1)", "description": "7zr – A file archiver with high compression ratio format"}
+{"id": 290921, "section": "1", "name": "7z", "url": "/docs/linux/man/1-7z/", "title": "7z(1)", "description": "7z – 7-Zip file archiver with a high compression ratio"}
+{"id": 290922, "section": "1", "name": "7za", "url": "/docs/linux/man/1-7za/", "title": "7za(1)", "description": "7z – 7-Zip file archiver with a high compression ratio"}
+{"id": 290927, "section": "1", "name": "7zr", "url": "/docs/linux/man/1-7zr/", "title": "7zr(1)", "description": "7z – 7-Zip file archiver with a high compression ratio"}
 {"id": 290928, "section": "1", "name": "atob", "url": "/docs/linux/man/1-atob/", "title": "atob(1)", "description": "AtoB – Convert ASCII base-64 encoded data to binary base-64 encoded data."}
 {"id": 290929, "section": "1", "name": "auditverify", "url": "/docs/linux/man/1-auditverify/", "title": "auditverify(1)", "description": "AuditVerify – Command-Line utility for verifying Certificate System signed audit logs."}
 {"id": 290930, "section": "1", "name": "bermudanswaption", "url": "/docs/linux/man/1-bermudanswaption/", "title": "bermudanswaption(1)", "description": "BermudanSwaption – Example of using QuantLib"}
@@ -196,7 +196,7 @@
 {"id": 291070, "section": "1", "name": "xwayland", "url": "/docs/linux/man/1-xwayland/", "title": "xwayland(1)", "description": "Xwayland – an X server for running X clients under Wayland."}
 {"id": 291071, "section": "1", "name": "a2p", "url": "/docs/linux/man/1-a2p/", "title": "a2p(1)", "description": "a2p – Awk to Perl translator"}
 {"id": 291072, "section": "1", "name": "a2ping", "url": "/docs/linux/man/1-a2ping/", "title": "a2ping(1)", "description": "a2ping.pl – convert between PS, EPS and PDF and other page description formats"}
-{"id": 291073, "section": "1", "name": "a2ps-lpr-wrapper", "url": "/docs/linux/man/1-a2ps-lpr-wrapper/", "title": "a2ps-lpr-wrapper(1)", "description": "a2ps-lpr-wrapper — lp/lpr wrapper script for GNU a2ps on Debian"}
+{"id": 291073, "section": "1", "name": "a2ps-lpr-wrapper", "url": "/docs/linux/man/1-a2ps-lpr-wrapper/", "title": "a2ps-lpr-wrapper(1)", "description": "a2ps-lpr-wrapper – lp/lpr wrapper script for GNU a2ps on Debian"}
 {"id": 291074, "section": "1", "name": "a2ps", "url": "/docs/linux/man/1-a2ps/", "title": "a2ps(1)", "description": "a2ps – format files for printing on a PostScript printer"}
 {"id": 291075, "section": "1", "name": "a2query", "url": "/docs/linux/man/1-a2query/", "title": "a2query(1)", "description": "a2query – retrieve runtime configuration from a local Apache 2 HTTP server"}
 {"id": 291076, "section": "1", "name": "a2x", "url": "/docs/linux/man/1-a2x/", "title": "a2x(1)", "description": "a2x – A toolchain manager for AsciiDoc (converts Asciidoc text files to other file formats)"}
@@ -324,7 +324,7 @@
 {"id": 291225, "section": "1", "name": "aide", "url": "/docs/linux/man/1-aide/", "title": "aide(1)", "description": "aide – Advanced Intrusion Detection Environment"}
 {"id": 291226, "section": "1", "name": "airbase-ng", "url": "/docs/linux/man/1-airbase-ng/", "title": "airbase-ng(1)", "description": "airbase-ng – multi-purpose tool aimed at attacking clients as opposed to the Access Point (AP) itself"}
 {"id": 291227, "section": "1", "name": "aircrack-ng", "url": "/docs/linux/man/1-aircrack-ng/", "title": "aircrack-ng(1)", "description": "aircrack-ng – a 802.11 WEP / WPA-PSK key cracker"}
-{"id": 291228, "section": "1", "name": "airdecap-ng", "url": "/docs/linux/man/1-airdecap-ng/", "title": "airdecap-ng(1)", "description": "airdecap-ng – decrypt a WEP/WPA crypted pcap file"}
+{"id": 291228, "section": "1", "name": "airdecap-ng", "url": "/docs/linux/man/1-airdecap-ng/", "title": "airdecap-ng(1)", "description": "airdecap-ng – decrypt a WEP/WPA encrypted pcap file"}
 {"id": 291229, "section": "1", "name": "airdecloak-ng", "url": "/docs/linux/man/1-airdecloak-ng/", "title": "airdecloak-ng(1)", "description": "airuncloak-ng – Removes wep cloaked framed from a pcap file."}
 {"id": 291230, "section": "1", "name": "airdriver-ng", "url": "/docs/linux/man/1-airdriver-ng/", "title": "airdriver-ng(1)", "description": "airdriver-ng – automatically install/uninstall and patch drivers and 802.11 stacks"}
 {"id": 291231, "section": "1", "name": "aireplay-ng", "url": "/docs/linux/man/1-aireplay-ng/", "title": "aireplay-ng(1)", "description": "aireplay-ng – inject packets into a wireless network to generate traffic"}
@@ -351,8 +351,8 @@
 {"id": 291252, "section": "1", "name": "ale", "url": "/docs/linux/man/1-ale/", "title": "ale(1)", "description": "ale – a synthetic capture engine and renderer"}
 {"id": 291253, "section": "1", "name": "alembic", "url": "/docs/linux/man/1-alembic/", "title": "alembic(1)", "description": "alembic – manual page for alembic 0.8.7"}
 {"id": 291254, "section": "1", "name": "aleph", "url": "/docs/linux/man/1-aleph/", "title": "aleph(1)", "description": "aleph – extended Unicode TeX"}
-{"id": 291255, "section": "1", "name": "alevt-cap", "url": "/docs/linux/man/1-alevt-cap/", "title": "alevt-cap(1)", "description": "alevt-cap – simple capture of teletext pages"}
-{"id": 291256, "section": "1", "name": "alevt-date", "url": "/docs/linux/man/1-alevt-date/", "title": "alevt-date(1)", "description": "alevt-date – display/set time received via Teletext"}
+{"id": 291255, "section": "1", "name": "alevt-cap", "url": "/docs/linux/man/1-alevt-cap/", "title": "alevt-cap(1)", "description": "alevt-cap – capture teletext windows."}
+{"id": 291256, "section": "1", "name": "alevt-date", "url": "/docs/linux/man/1-alevt-date/", "title": "alevt-date(1)", "description": "alevt-date – print out UTC date."}
 {"id": 291257, "section": "1", "name": "alevtd", "url": "/docs/linux/man/1-alevtd/", "title": "alevtd(1)", "description": "alevtd – webserver for videotext pages"}
 {"id": 291258, "section": "1", "name": "alexandria", "url": "/docs/linux/man/1-alexandria/", "title": "alexandria(1)", "description": "alexandria – a book collection manager"}
 {"id": 291259, "section": "1", "name": "ali", "url": "/docs/linux/man/1-ali/", "title": "ali(1)", "description": "ali – list nmh mail aliases"}
@@ -496,7 +496,7 @@
 {"id": 291424, "section": "1", "name": "arcresub", "url": "/docs/linux/man/1-arcresub/", "title": "arcresub(1)", "description": "arcresub – ARC Resubmission"}
 {"id": 291425, "section": "1", "name": "arcresume", "url": "/docs/linux/man/1-arcresume/", "title": "arcresume(1)", "description": "arcresume – ARC Resume"}
 {"id": 291426, "section": "1", "name": "arcrm", "url": "/docs/linux/man/1-arcrm/", "title": "arcrm(1)", "description": "arcrm – delete files"}
-{"id": 291427, "section": "1", "name": "arcstat", "url": "/docs/linux/man/1-arcstat/", "title": "arcstat(1)", "description": "arcstat – ARC Status"}
+{"id": 291427, "section": "1", "name": "arcstat", "url": "/docs/linux/man/1-arcstat/", "title": "arcstat(1)", "description": "arcstat – ARC Job Status"}
 {"id": 291428, "section": "1", "name": "arcsub", "url": "/docs/linux/man/1-arcsub/", "title": "arcsub(1)", "description": "arcsub – ARC Submission"}
 {"id": 291429, "section": "1", "name": "arcsync", "url": "/docs/linux/man/1-arcsync/", "title": "arcsync(1)", "description": "arcsync – ARC Synchronize"}
 {"id": 291430, "section": "1", "name": "arctest", "url": "/docs/linux/man/1-arctest/", "title": "arctest(1)", "description": "arctest – ARC Test Suite"}
@@ -551,7 +551,7 @@
 {"id": 291503, "section": "1", "name": "as86", "url": "/docs/linux/man/1-as86/", "title": "as86(1)", "description": "as86 – Assembler for 8086..80386 processors"}
 {"id": 291504, "section": "1", "name": "asa", "url": "/docs/linux/man/1-asa/", "title": "asa(1)", "description": "asa – interpret carriage-control characters"}
 {"id": 291505, "section": "1", "name": "ascii-xfr", "url": "/docs/linux/man/1-ascii-xfr/", "title": "ascii-xfr(1)", "description": "ascii-xfr – upload/download files using the ASCII protocol"}
-{"id": 291506, "section": "1", "name": "ascii", "url": "/docs/linux/man/1-ascii/", "title": "ascii(1)", "description": "ascii – report character aliases"}
+{"id": 291506, "section": "1", "name": "ascii", "url": "/docs/linux/man/1-ascii/", "title": "ascii(1)", "description": "ascii, unicode – interpret ASCII, Unicode characters"}
 {"id": 291507, "section": "1", "name": "asciidoc", "url": "/docs/linux/man/1-asciidoc/", "title": "asciidoc(1)", "description": "asciidoc – converts an AsciiDoc text file to HTML or DocBook"}
 {"id": 291508, "section": "1", "name": "asciinema", "url": "/docs/linux/man/1-asciinema/", "title": "asciinema(1)", "description": "asciinema – terminal session recorder"}
 {"id": 291509, "section": "1", "name": "asciitopgm", "url": "/docs/linux/man/1-asciitopgm/", "title": "asciitopgm(1)", "description": "asciitopgm – convert ASCII graphics into a PGM"}
@@ -634,7 +634,7 @@
 {"id": 291589, "section": "1", "name": "automake-1", "url": "/docs/linux/man/1-automake-1/", "title": "automake-1(1)", "description": "automake – manual page for automake 1.13.4"}
 {"id": 291590, "section": "1", "name": "automake", "url": "/docs/linux/man/1-automake/", "title": "automake(1)", "description": "automake – Generate Makefile.in files for configure from Makefile.am"}
 {"id": 291591, "section": "1", "name": "autooptimiser", "url": "/docs/linux/man/1-autooptimiser/", "title": "autooptimiser(1)", "description": "autooptimiser – Optimize image positions"}
-{"id": 291592, "section": "1", "name": "autoopts-config", "url": "/docs/linux/man/1-autoopts-config/", "title": "autoopts-config(1)", "description": "autoopts-config – script to get information about installed version of autoopts"}
+{"id": 291592, "section": "1", "name": "autoopts-config", "url": "/docs/linux/man/1-autoopts-config/", "title": "autoopts-config(1)", "description": "autoopts-config – wrapper script around pkgconf for autoopts"}
 {"id": 291593, "section": "1", "name": "autopoint", "url": "/docs/linux/man/1-autopoint/", "title": "autopoint(1)", "description": "autopoint – copies standard gettext infrastructure"}
 {"id": 291595, "section": "1", "name": "autoreconf", "url": "/docs/linux/man/1-autoreconf/", "title": "autoreconf(1)", "description": "autoreconf – Update generated configuration files"}
 {"id": 291596, "section": "1", "name": "autoscan", "url": "/docs/linux/man/1-autoscan/", "title": "autoscan(1)", "description": "autoscan – Generate a preliminary configure.ac"}
@@ -656,7 +656,7 @@
 {"id": 291612, "section": "1", "name": "avahi-resolve-host-name", "url": "/docs/linux/man/1-avahi-resolve-host-name/", "title": "avahi-resolve-host-name(1)", "description": "avahi-resolve – Resolve one or more mDNS/DNS host name(s) to IP address(es) (and vice versa) using the Avahi daemon"}
 {"id": 291613, "section": "1", "name": "avahi-resolve", "url": "/docs/linux/man/1-avahi-resolve/", "title": "avahi-resolve(1)", "description": "avahi-resolve – Resolve one or more mDNS/DNS host name(s) to IP address(es) (and vice versa) using the Avahi daemon"}
 {"id": 291614, "section": "1", "name": "avahi-set-host-name", "url": "/docs/linux/man/1-avahi-set-host-name/", "title": "avahi-set-host-name(1)", "description": "avahi-set-host-name – Change mDNS host name"}
-{"id": 291615, "section": "1", "name": "avarice", "url": "/docs/linux/man/1-avarice/", "title": "avarice(1)", "description": "avarice – Provides an interface from avr-gdb to Atmel's JTAGICE box."}
+{"id": 291615, "section": "1", "name": "avarice", "url": "/docs/linux/man/1-avarice/", "title": "avarice(1)", "description": "avarice – Provides an interface from avr-gdb to Atmel's AVR in-circuit debugging tools"}
 {"id": 291616, "section": "1", "name": "avifix", "url": "/docs/linux/man/1-avifix/", "title": "avifix(1)", "description": "avifix – fix header of AVI-file"}
 {"id": 291617, "section": "1", "name": "aviindex", "url": "/docs/linux/man/1-aviindex/", "title": "aviindex(1)", "description": "aviindex – Write and read text files describing the index of an AVI file"}
 {"id": 291618, "section": "1", "name": "avimerge", "url": "/docs/linux/man/1-avimerge/", "title": "avimerge(1)", "description": "avimerge – merge several AVI-files into one"}
@@ -665,12 +665,12 @@
 {"id": 291621, "section": "1", "name": "avlcpt", "url": "/docs/linux/man/1-avlcpt/", "title": "avlcpt(1)", "description": "avlcpt – convert ArcView Legend gradients to GMT colour palette tables"}
 {"id": 291622, "section": "1", "name": "avologin", "url": "/docs/linux/man/1-avologin/", "title": "avologin(1)", "description": "clogin – Cisco login script"}
 {"id": 291623, "section": "1", "name": "avorancid", "url": "/docs/linux/man/1-avorancid/", "title": "avorancid(1)", "description": "rancid – Cisco configuration filter"}
-{"id": 291624, "section": "1", "name": "avr-addr2line", "url": "/docs/linux/man/1-avr-addr2line/", "title": "avr-addr2line(1)", "description": "addr2line – convert addresses into file names and line numbers."}
+{"id": 291624, "section": "1", "name": "avr-addr2line", "url": "/docs/linux/man/1-avr-addr2line/", "title": "avr-addr2line(1)", "description": "addr2line – convert addresses or symbol+offset into file names and line numbers"}
 {"id": 291625, "section": "1", "name": "avr-ar", "url": "/docs/linux/man/1-avr-ar/", "title": "avr-ar(1)", "description": "ar – create, modify, and extract from archives"}
 {"id": 291626, "section": "1", "name": "avr-as", "url": "/docs/linux/man/1-avr-as/", "title": "avr-as(1)", "description": "AS – the portable GNU assembler."}
 {"id": 291627, "section": "1", "name": "avr-cfilt", "url": "/docs/linux/man/1-avr-cfilt/", "title": "avr-cfilt(1)", "description": "c++filt – Demangle C++ and Java symbols."}
 {"id": 291628, "section": "1", "name": "avr-cpp", "url": "/docs/linux/man/1-avr-cpp/", "title": "avr-cpp(1)", "description": "cpp – The C Preprocessor"}
-{"id": 291629, "section": "1", "name": "avr-elfedit", "url": "/docs/linux/man/1-avr-elfedit/", "title": "avr-elfedit(1)", "description": "elfedit – Update the ELF header of ELF files."}
+{"id": 291629, "section": "1", "name": "avr-elfedit", "url": "/docs/linux/man/1-avr-elfedit/", "title": "avr-elfedit(1)", "description": "elfedit – update ELF header and program property of ELF files"}
 {"id": 291630, "section": "1", "name": "avr-g", "url": "/docs/linux/man/1-avr-g/", "title": "avr-g(1)", "description": "gcc – GNU project C and C++ compiler"}
 {"id": 291631, "section": "1", "name": "avr-gcc", "url": "/docs/linux/man/1-avr-gcc/", "title": "avr-gcc(1)", "description": "gcc – GNU project C and C++ compiler"}
 {"id": 291632, "section": "1", "name": "avr-gcov", "url": "/docs/linux/man/1-avr-gcov/", "title": "avr-gcov(1)", "description": "gcov – coverage testing tool"}
@@ -680,12 +680,12 @@
 {"id": 291636, "section": "1", "name": "avr-ld", "url": "/docs/linux/man/1-avr-ld/", "title": "avr-ld(1)", "description": "ld – The GNU linker"}
 {"id": 291637, "section": "1", "name": "avr-nm", "url": "/docs/linux/man/1-avr-nm/", "title": "avr-nm(1)", "description": "nm – list symbols from object files"}
 {"id": 291638, "section": "1", "name": "avr-objcopy", "url": "/docs/linux/man/1-avr-objcopy/", "title": "avr-objcopy(1)", "description": "objcopy – copy and translate object files"}
-{"id": 291639, "section": "1", "name": "avr-objdump", "url": "/docs/linux/man/1-avr-objdump/", "title": "avr-objdump(1)", "description": "objdump – display information from object files."}
-{"id": 291640, "section": "1", "name": "avr-ranlib", "url": "/docs/linux/man/1-avr-ranlib/", "title": "avr-ranlib(1)", "description": "ranlib – generate index to archive."}
-{"id": 291641, "section": "1", "name": "avr-readelf", "url": "/docs/linux/man/1-avr-readelf/", "title": "avr-readelf(1)", "description": "readelf – Displays information about ELF files."}
-{"id": 291642, "section": "1", "name": "avr-size", "url": "/docs/linux/man/1-avr-size/", "title": "avr-size(1)", "description": "size – list section sizes and total size."}
-{"id": 291643, "section": "1", "name": "avr-strings", "url": "/docs/linux/man/1-avr-strings/", "title": "avr-strings(1)", "description": "strings – print the strings of printable characters in files."}
-{"id": 291644, "section": "1", "name": "avr-strip", "url": "/docs/linux/man/1-avr-strip/", "title": "avr-strip(1)", "description": "strip – Discard symbols from object files."}
+{"id": 291639, "section": "1", "name": "avr-objdump", "url": "/docs/linux/man/1-avr-objdump/", "title": "avr-objdump(1)", "description": "objdump – display information from object files"}
+{"id": 291640, "section": "1", "name": "avr-ranlib", "url": "/docs/linux/man/1-avr-ranlib/", "title": "avr-ranlib(1)", "description": "ranlib – generate an index to an archive"}
+{"id": 291641, "section": "1", "name": "avr-readelf", "url": "/docs/linux/man/1-avr-readelf/", "title": "avr-readelf(1)", "description": "readelf – display information about ELF files"}
+{"id": 291642, "section": "1", "name": "avr-size", "url": "/docs/linux/man/1-avr-size/", "title": "avr-size(1)", "description": "size – list section sizes and total size of binary files"}
+{"id": 291643, "section": "1", "name": "avr-strings", "url": "/docs/linux/man/1-avr-strings/", "title": "avr-strings(1)", "description": "strings – print the sequences of printable characters in files"}
+{"id": 291644, "section": "1", "name": "avr-strip", "url": "/docs/linux/man/1-avr-strip/", "title": "avr-strip(1)", "description": "strip – discard symbols and other data from object files"}
 {"id": 291645, "section": "1", "name": "avr-windmc", "url": "/docs/linux/man/1-avr-windmc/", "title": "avr-windmc(1)", "description": "windmc – generates Windows message resources."}
 {"id": 291669, "section": "1", "name": "avrdude", "url": "/docs/linux/man/1-avrdude/", "title": "avrdude(1)", "description": "avrdude – driver program for \"simple\" Atmel AVR MCU programmer"}
 {"id": 291670, "section": "1", "name": "avstopam", "url": "/docs/linux/man/1-avstopam/", "title": "avstopam(1)", "description": "avstopam – convert an AVS X image to a Netpbm image"}
@@ -700,7 +700,7 @@
 {"id": 291679, "section": "1", "name": "axlisten", "url": "/docs/linux/man/1-axlisten/", "title": "axlisten(1)", "description": "axlisten – monitor AX.25 traffic"}
 {"id": 291680, "section": "1", "name": "axohelp", "url": "/docs/linux/man/1-axohelp/", "title": "axohelp(1)", "description": "axohelp – helper program for use of LaTeX package axodraw2 with pdflatex."}
 {"id": 291681, "section": "1", "name": "ayttm", "url": "/docs/linux/man/1-ayttm/", "title": "ayttm(1)", "description": "Ayttm – Universal Instant Messaging client"}
-{"id": 291682, "section": "1", "name": "b2", "url": "/docs/linux/man/1-b2/", "title": "b2(1)", "description": "Boost.Build – software build tool"}
+{"id": 291682, "section": "1", "name": "b2", "url": "/docs/linux/man/1-b2/", "title": "b2(1)", "description": "B2 – software build tool"}
 {"id": 291683, "section": "1", "name": "b2m", "url": "/docs/linux/man/1-b2m/", "title": "b2m(1)", "description": "b2m – convert old Emacs Rmail Babyl format to mbox format"}
 {"id": 291684, "section": "1", "name": "b2sum", "url": "/docs/linux/man/1-b2sum/", "title": "b2sum(1)", "description": "b2sum – compute and check BLAKE2 message digest"}
 {"id": 291685, "section": "1", "name": "b43-fwcutter", "url": "/docs/linux/man/1-b43-fwcutter/", "title": "b43-fwcutter(1)", "description": "b43-fwcutter – Utility for extracting Broadcom 43xx firmware"}
@@ -806,8 +806,8 @@
 {"id": 291813, "section": "1", "name": "bglprof", "url": "/docs/linux/man/1-bglprof/", "title": "bglprof(1)", "description": "bglprof – display call graph profile data for Bigloo programs"}
 {"id": 291814, "section": "1", "name": "bgltags", "url": "/docs/linux/man/1-bgltags/", "title": "bgltags(1)", "description": "bgltags – generate tag file for Emacs"}
 {"id": 291815, "section": "1", "name": "biasbat", "url": "/docs/linux/man/1-biasbat/", "title": "biasbat(1)", "description": "biasbat – CCD bias-frame correction"}
-{"id": 291816, "section": "1", "name": "bib2bib", "url": "/docs/linux/man/1-bib2bib/", "title": "bib2bib(1)", "description": "BibTeX2HTML – A translator of bibliography databases into HTML"}
-{"id": 291817, "section": "1", "name": "bib2gls", "url": "/docs/linux/man/1-bib2gls/", "title": "bib2gls(1)", "description": ""}
+{"id": 291816, "section": "1", "name": "bib2bib", "url": "/docs/linux/man/1-bib2bib/", "title": "bib2bib(1)", "description": "BibX2bib – Filter BibTeX data bases"}
+{"id": 291817, "section": "1", "name": "bib2gls", "url": "/docs/linux/man/1-bib2gls/", "title": "bib2gls(1)", "description": "bib2gls is designed to work with the glossaries-extra LaTeX package."}
 {"id": 291818, "section": "1", "name": "bibdoiadd", "url": "/docs/linux/man/1-bibdoiadd/", "title": "bibdoiadd(1)", "description": "bibdoiadd.pl – add DOI numbers to papers in a given bib file"}
 {"id": 291819, "section": "1", "name": "bibmradd", "url": "/docs/linux/man/1-bibmradd/", "title": "bibmradd(1)", "description": "bibmradd.pl – add MR numbers to papers in a given bib file"}
 {"id": 291820, "section": "1", "name": "bibtex-original", "url": "/docs/linux/man/1-bibtex-original/", "title": "bibtex-original(1)", "description": "bibtex – make a bibliography for (La)TeX"}
@@ -834,21 +834,21 @@
 {"id": 291841, "section": "1", "name": "bipmkpw", "url": "/docs/linux/man/1-bipmkpw/", "title": "bipmkpw(1)", "description": "bipmkpw – Password hasher for BIP"}
 {"id": 291842, "section": "1", "name": "bison", "url": "/docs/linux/man/1-bison/", "title": "bison(1)", "description": "bison – GNU Project parser generator (yacc replacement)"}
 {"id": 291843, "section": "1", "name": "bitmap", "url": "/docs/linux/man/1-bitmap/", "title": "bitmap(1)", "description": "bitmap, bmtoa, atobm – bitmap editor and converter utilities for the X Window System"}
-{"id": 291844, "section": "1", "name": "bjam", "url": "/docs/linux/man/1-bjam/", "title": "bjam(1)", "description": "Boost.Build – software build tool"}
+{"id": 291844, "section": "1", "name": "bjam", "url": "/docs/linux/man/1-bjam/", "title": "bjam(1)", "description": "B2 – software build tool"}
 {"id": 291845, "section": "1", "name": "bjam148", "url": "/docs/linux/man/1-bjam148/", "title": "bjam148(1)", "description": "bjam – Command-line utility to build Boost-related C++ projects with Boost.Build"}
 {"id": 291846, "section": "1", "name": "bjam159", "url": "/docs/linux/man/1-bjam159/", "title": "bjam159(1)", "description": "bjam – Command-line utility to build Boost-related C++ projects with Boost.Build"}
 {"id": 291847, "section": "1", "name": "bjavaloader", "url": "/docs/linux/man/1-bjavaloader/", "title": "bjavaloader(1)", "description": "bjavaloader – Barry Project's program to manage BlackBerry applications"}
 {"id": 291848, "section": "1", "name": "bjdwp", "url": "/docs/linux/man/1-bjdwp/", "title": "bjdwp(1)", "description": "bjdwp – Command line USB Blackberry Java Debug Wire Protocol"}
 {"id": 291849, "section": "1", "name": "bkhive", "url": "/docs/linux/man/1-bkhive/", "title": "bkhive(1)", "description": "bkhive dumps the syskey bootkey from a Windows NT/2K/XP/Vista system hive."}
 {"id": 291850, "section": "1", "name": "blackbox", "url": "/docs/linux/man/1-blackbox/", "title": "blackbox(1)", "description": "blackbox – a window manager for X11"}
-{"id": 291851, "section": "1", "name": "blaze-add", "url": "/docs/linux/man/1-blaze-add/", "title": "blaze-add(1)", "description": "blaze-add – add a blog post or a page to the BlazeBlogger repository"}
-{"id": 291852, "section": "1", "name": "blaze-config", "url": "/docs/linux/man/1-blaze-config/", "title": "blaze-config(1)", "description": "blaze-config – display or set the BlazeBlogger repository options"}
-{"id": 291853, "section": "1", "name": "blaze-edit", "url": "/docs/linux/man/1-blaze-edit/", "title": "blaze-edit(1)", "description": "blaze-edit – edit a blog post or a page in the BlazeBlogger repository"}
-{"id": 291854, "section": "1", "name": "blaze-init", "url": "/docs/linux/man/1-blaze-init/", "title": "blaze-init(1)", "description": "blaze-init – create or recover a BlazeBlogger repository"}
-{"id": 291855, "section": "1", "name": "blaze-list", "url": "/docs/linux/man/1-blaze-list/", "title": "blaze-list(1)", "description": "blaze-list – browse the content of the BlazeBlogger repository"}
-{"id": 291856, "section": "1", "name": "blaze-log", "url": "/docs/linux/man/1-blaze-log/", "title": "blaze-log(1)", "description": "blaze-log – display the BlazeBlogger repository log"}
-{"id": 291857, "section": "1", "name": "blaze-make", "url": "/docs/linux/man/1-blaze-make/", "title": "blaze-make(1)", "description": "blaze-make – generate static content from the BlazeBlogger repository"}
-{"id": 291858, "section": "1", "name": "blaze-remove", "url": "/docs/linux/man/1-blaze-remove/", "title": "blaze-remove(1)", "description": "blaze-remove – remove a post/page from the BlazeBlogger repository"}
+{"id": 291851, "section": "1", "name": "blaze-add", "url": "/docs/linux/man/1-blaze-add/", "title": "blaze-add(1)", "description": "blaze-add – adds a blog post or a page to the BlazeBlogger repository"}
+{"id": 291852, "section": "1", "name": "blaze-config", "url": "/docs/linux/man/1-blaze-config/", "title": "blaze-config(1)", "description": "blaze-config – displays or sets BlazeBlogger configuration options"}
+{"id": 291853, "section": "1", "name": "blaze-edit", "url": "/docs/linux/man/1-blaze-edit/", "title": "blaze-edit(1)", "description": "blaze-edit – edits a blog post or a page in the BlazeBlogger repository"}
+{"id": 291854, "section": "1", "name": "blaze-init", "url": "/docs/linux/man/1-blaze-init/", "title": "blaze-init(1)", "description": "blaze-init – creates or recovers a BlazeBlogger repository"}
+{"id": 291855, "section": "1", "name": "blaze-list", "url": "/docs/linux/man/1-blaze-list/", "title": "blaze-list(1)", "description": "blaze-list – lists blog posts or pages in the BlazeBlogger repository"}
+{"id": 291856, "section": "1", "name": "blaze-log", "url": "/docs/linux/man/1-blaze-log/", "title": "blaze-log(1)", "description": "blaze-log – displays the BlazeBlogger repository log"}
+{"id": 291857, "section": "1", "name": "blaze-make", "url": "/docs/linux/man/1-blaze-make/", "title": "blaze-make(1)", "description": "blaze-make – generates a blog from the BlazeBlogger repository"}
+{"id": 291858, "section": "1", "name": "blaze-remove", "url": "/docs/linux/man/1-blaze-remove/", "title": "blaze-remove(1)", "description": "blaze-remove – removes a post or page from the BlazeBlogger repository"}
 {"id": 291859, "section": "1", "name": "blender", "url": "/docs/linux/man/1-blender/", "title": "blender(1)", "description": "blender – a 3D modelling and rendering package"}
 {"id": 291860, "section": "1", "name": "blenderplayer", "url": "/docs/linux/man/1-blenderplayer/", "title": "blenderplayer(1)", "description": "blenderplayer – a utility for previewing .blend files"}
 {"id": 291861, "section": "1", "name": "blkcalc", "url": "/docs/linux/man/1-blkcalc/", "title": "blkcalc(1)", "description": "blkcalc – Converts between unallocated disk unit numbers and regular disk unit numbers."}
@@ -892,10 +892,10 @@
 {"id": 291899, "section": "1", "name": "boinccmd", "url": "/docs/linux/man/1-boinccmd/", "title": "boinccmd(1)", "description": "boinccmd – The command line interface to the BOINC client."}
 {"id": 291900, "section": "1", "name": "boincmgr", "url": "/docs/linux/man/1-boincmgr/", "title": "boincmgr(1)", "description": "boincmgr – The graphical BOINC manager for the client."}
 {"id": 291901, "section": "1", "name": "boltctl", "url": "/docs/linux/man/1-boltctl/", "title": "boltctl(1)", "description": "boltctl – control the thunderbolt device manager"}
-{"id": 291902, "section": "1", "name": "bombardment", "url": "/docs/linux/man/1-bombardment/", "title": "bombardment(1)", "description": ""}
+{"id": 291902, "section": "1", "name": "bombardment", "url": "/docs/linux/man/1-bombardment/", "title": "bombardment(1)", "description": "bombardment – Run siege with an ever-increasing number of users"}
 {"id": 291903, "section": "1", "name": "bon_csv2html", "url": "/docs/linux/man/1-bon_csv2html/", "title": "bon_csv2html(1)", "description": "bon_csv2html program to convert CSV format Bonnie++ data to a HTML form using tables suitable for display on a web page. NB Lynx can't display this properly, and due to the size it probably requires 1024x768 monitor to display properly."}
 {"id": 291904, "section": "1", "name": "bon_csv2txt", "url": "/docs/linux/man/1-bon_csv2txt/", "title": "bon_csv2txt(1)", "description": "bon_csv2html program to convert CSV format Bonnie++ data to a HTML form using tables suitable for display on a web page. NB Lynx can't display this properly, and due to the size it probably requires 1024x768 monitor to display properly."}
-{"id": 291905, "section": "1", "name": "bond2team", "url": "/docs/linux/man/1-bond2team/", "title": "bond2team(1)", "description": "bond2team — Converts bonding configuration to team"}
+{"id": 291905, "section": "1", "name": "bond2team", "url": "/docs/linux/man/1-bond2team/", "title": "bond2team(1)", "description": "bond2team – Converts bonding configuration to team"}
 {"id": 291906, "section": "1", "name": "bonobo-activation-server", "url": "/docs/linux/man/1-bonobo-activation-server/", "title": "bonobo-activation-server(1)", "description": "bonobo-activation-server – GNOME component tracker"}
 {"id": 291907, "section": "1", "name": "bookman", "url": "/docs/linux/man/1-bookman/", "title": "bookman(1)", "description": "bookman – Generate a book from man pages"}
 {"id": 291908, "section": "1", "name": "booldnf", "url": "/docs/linux/man/1-booldnf/", "title": "booldnf(1)", "description": "booldnf – converts a boolean expression to the DNF"}

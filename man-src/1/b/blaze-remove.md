@@ -5,43 +5,56 @@ name: "blaze-remove"
 section: "1"
 letter: "b"
 url: "/docs/linux/man/1-blaze-remove/"
-description: "blaze-remove – remove a post/page from the BlazeBlogger repository"
+description: "blaze-remove – removes a post or page from the BlazeBlogger repository"
 ---
 
-<p> blaze-remove &#8211; remove a post/page from the BlazeBlogger repository </p>
-<h2>SYNOPSIS</h2>
-<p> <code>blaze-remove</code> [<code>-fipqPV</code>] [<code>-b</code> <i>directory</i>] <i>id</i>&#8230; </p>
-<p> <code>blaze-remove</code> <code>-h</code> | <code>-v</code></p>
-<h2>DESCRIPTION</h2>
-<p> <code>blaze-remove</code> deletes the blog posts or pages with given <i>id</i>s from the BlazeBlogger repository.</p>
-<h2>OPTIONS</h2>
-<dl>
-<dt><code>-b</code>, <code>--blogdir</code> <i>directory</i></dt>
-<dd> Specify the <i>directory</i> where the BlazeBlogger repository is placed. The default option is the current working directory.</dd>
-<dt><code>-p</code>, <code>--page</code>, <code>--pages</code></dt>
-<dd> Remove pages instead of blog posts.</dd>
-<dt><code>-P</code>, <code>--post</code>, <code>--posts</code></dt>
-<dd> Remove blog posts; this is the default option.</dd>
-<dt><code>-i</code>, <code>--interactive</code></dt>
-<dd> Prompt before post/page removal.</dd>
-<dt><code>-f</code>, <code>--force</code></dt>
-<dd> Do not prompt before post/page removal; this is the default option.</dd>
-<dt><code>-q</code>, <code>--quiet</code></dt>
-<dd> Avoid displaying messages that are not necessary.</dd>
-<dt><code>-V</code>, <code>--verbose</code></dt>
-<dd> Display all messages. This is the default option.</dd>
-<dt><code>-h</code>, <code>--help</code></dt>
-<dd> Display usage information and exit.</dd>
-<dt><code>-v</code>, <code>--version</code></dt>
-<dd> Display version information and exit.</dd></dl>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-perl/">perl</a></code>(1).</p>
-<h2>BUGS</h2>
-<p> To report bug or even send patch, either add new issue to the project bugtracker at &lt;<a rel="nofollow" href="http://code.google.com/p/blazeblogger/issues/">http://code.google.com/p/blazeblogger/issues/</a>&gt;, or visit the discussion group at &lt;<a rel="nofollow" href="http://groups.google.com/group/blazeblogger/">http://groups.google.com/group/blazeblogger/</a>&gt;. You can also contact the author directly via e-mail.</p>
-<h2>AUTHOR</h2>
-<p> Written by Jaromir Hradilek &lt;jhradilek [at] gmail.com&gt;. </p>
-<p> Permission is granted to copy, distribute and/or modify this document under the terms of the GNU Free Documentation License, Version 1.3 or any later version published by the Free Software Foundation; with no Invariant Sections, no Front-Cover Texts, and no Back-Cover Texts. </p>
-<p> A copy of the license is included as a file called FDL in the main directory of the BlazeBlogger source package.</p>
-<h2>COPYRIGHT</h2>
-<p> Copyright (C) 2008, 2009 Jaromir Hradilek </p>
-<p> This program is free software; see the source for copying conditions. It is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. </p>
+<p>blaze-remove – removes a post or page from the BlazeBlogger repository</p> <h2>SYNOPSIS</h2>
+<p>blaze-remove [-fipqPV] [-b directory] id...</p><p>blaze-remove -h|-v</p><h2>DESCRIPTION</h2>
+<p><b>blaze-remove</b> removes a blog post or a page with the specified <i>id</i> from the BlazeBlogger repository.</p> <h2>OPTIONS</h2>
+<dl> 
+<dt><b>-b</b> <i>directory</i>, <b>--blogdir</b> <i>directory</i></dt> 
+<dd>Allows you to specify a <i>directory</i> in which the BlazeBlogger repository is placed. The default option is a current working directory.</dd> 
+<dt><b>-p</b>, <b>--page</b>, <b>--pages</b></dt> 
+<dd>Tells <b>blaze-remove</b> to remove a page or pages.</dd> 
+<dt><b>-P</b>, <b>--post</b>, <b>--posts</b></dt> 
+<dd>Tells <b>blaze-remove</b> to remove a blog post or blog posts. This is the default option.</dd> 
+<dt><b>-f</b>, <b>--force</b></dt> 
+<dd>Disables requiring manual confirmation of each blog post or page removal. This is the default option.</dd> 
+<dt><b>-i</b>, <b>--interactive</b></dt> 
+<dd>Enables requiring manual confirmation of each blog post or page removal.</dd> 
+<dt><b>-q</b>, <b>--quiet</b></dt> 
+<dd>Disables displaying of unnecessary messages.</dd> 
+<dt><b>-V</b>, <b>--verbose</b></dt> 
+<dd>Enables displaying of all messages. This is the default option.</dd> 
+<dt><b>-h</b>, <b>--help</b></dt> 
+<dd>Displays usage information and exits.</dd> 
+<dt><b>-v</b>, <b>--version</b></dt> 
+<dd>Displays version information and exits.</dd>
+</dl> <h2>EXAMPLE USAGE</h2>
+<p>Remove a blog post:</p>
+
+<pre>  ~]$ blaze-remove 10
+  Successfully removed the post with ID 10.
+</pre>
+<p>Remove a page:</p>
+
+<pre>  ~]$ blaze-remove -p 4
+  Successfully removed the page with ID 4.
+</pre>
+<p>Remove multiple blog posts:</p>
+
+<pre>  ~]$ blaze-remove 10 4 6
+  Successfully removed the post with ID 10, 4 and 6.
+</pre>
+<p>Remove multiple blog posts safely:</p>
+
+<pre>  ~]$ blaze-remove -i 10 4 6
+  Remove the post with ID 10 titled `Debian and Fedora Packages'? y
+  Remove the post with ID 4 titled `BlazeBlogger 0.8.0 RC2'? y
+  Remove the post with ID 6 titled `BlazeBlogger 0.8.1'? y
+  Successfully removed the post with ID 10, 4 and 6.
+</pre> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-blaze-config/">blaze-config</a></b>(1), <b><a href="/docs/linux/man/1-blaze-add/">blaze-add</a></b>(1), <b><a href="/docs/linux/man/1-blaze-list/">blaze-list</a></b>(1)</p> <h2>BUGS</h2>
+<p>To report a bug or to send a patch, please, add a new issue to the bug tracker at &lt;http://code.google.com/p/blazeblogger/issues/&gt;, or visit the discussion group at &lt;http://groups.google.com/group/blazeblogger/&gt;.</p> <h2>COPYRIGHT</h2>
+<p>Copyright (C) 2008-2011 Jaromir Hradilek</p>
+<p>This program is free software; see the source for copying conditions. It is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.</p>

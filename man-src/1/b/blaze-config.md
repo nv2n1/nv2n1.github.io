@@ -5,86 +5,129 @@ name: "blaze-config"
 section: "1"
 letter: "b"
 url: "/docs/linux/man/1-blaze-config/"
-description: "blaze-config – display or set the BlazeBlogger repository options"
+description: "blaze-config – displays or sets BlazeBlogger configuration options"
 ---
 
-<p> blaze-config &#8211; display or set the BlazeBlogger repository options </p>
-<h2>SYNOPSIS</h2>
-<p> <code>blaze-config</code> [<code>-qV</code>] [<code>-b</code> <i>directory</i>] <i>name</i> [<i>value&#8230;</i>] </p>
-<p> <code>blaze-config</code> <code>-e</code> [<code>-b</code> <i>directory</i>] </p>
-<p> <code>blaze-config</code> <code>-h</code> | <code>-v</code></p>
-<h2>DESCRIPTION</h2>
-<p> <code>blaze-config</code> is a simple configuration tool for the BlazeBlogger. Depending on the number of given command-line arguments, it either displays the current value of the specified option, or sets/replaces it with the new one. </p>
-<p> The accepted option <i>name</i> is in the form of dot separated section and key (e.g. user.name). For the complete list of available options along with the explanation of their meaning, see the appropriate section below.</p>
-<h2>OPTIONS</h2>
-<h2>Command-line options</h2>
-<dl>
-<dt><code>-b</code>, <code>--blogdir</code> <i>directory</i></dt>
-<dd> Specify the <i>directory</i> where the BlazeBlogger repository is placed. The default option is the current working directory.</dd>
-<dt><code>-e</code>, <code>--edit</code></dt>
-<dd> Open the configuration file in the external text editor.</dd>
-<dt><code>-q</code>, <code>--quiet</code></dt>
-<dd> Avoid displaying messages that are not necessary.</dd>
-<dt><code>-V</code>, <code>--verbose</code></dt>
-<dd> Display all messages. This is the default option.</dd>
-<dt><code>-h</code>, <code>--help</code></dt>
-<dd> Display usage information and exit.</dd>
-<dt><code>-v</code>, <code>--version</code></dt>
-<dd> Display version information and exit.</dd></dl>
-<h2>Available option names</h2>
-<dl>
-<dt><code>blog.title</code></dt>
-<dd> Blog title.</dd>
-<dt><code>blog.subtitle</code></dt>
-<dd> Blog subtitle, supposedly a brief, single-line description of what should an occasional visitor expect to find.</dd>
-<dt><code>blog.theme</code></dt>
-<dd> Blog theme; the value should point to an existing file in the .blaze/theme directory.</dd>
-<dt><code>blog.style</code></dt>
-<dd> Blog stylesheet; the value should point to an existing file, either in <tt>&quot;.blaze/style&quot;</tt> (recommended), or in the destination directory where the static content is to be placed.</dd>
-<dt><code>blog.lang</code></dt>
-<dd> Blog language; the value should point to an existing file in the <tt>&quot;.blaze/lang&quot;</tt> directory.</dd>
-<dt><code>blog.posts</code></dt>
-<dd> Number of posts to be listed on a single page; the default value is 10.</dd>
-<dt><code>blog.url</code></dt>
-<dd> Blog base url; required for RSS feeds only.</dd>
-<dt><code>color.list</code></dt>
-<dd> Whether to use coloured post/pages listing; the value has to be either <tt>&quot;true&quot;</tt>, or <tt>&quot;false&quot;</tt>. Colours are turned off by default.</dd>
-<dt><code>color.log</code></dt>
-<dd> Whether to use coloured log listing; the value has to be either <tt>&quot;true&quot;</tt>, or <tt>&quot;false&quot;</tt>. Colours are turned off by default.</dd>
-<dt><code>core.encoding</code></dt>
-<dd> Records encoding in the form recognised by the W3C HTML 4.01 standard (e.g. the default UTF-8).</dd>
-<dt><code>core.extension</code></dt>
-<dd> File extension for the generated pages. By default, the <tt>&quot;html&quot;</tt> is used as a reasonable choice.</dd>
-<dt><code>core.editor</code></dt>
-<dd> Text editor to be used for editing purposes. Unless this option is set, BlazeBlogger tries to use system wide settings by looking for <tt>&quot;EDITOR&quot;</tt> environment variable, and if neither of these options is supplied, <tt>&quot;vi&quot;</tt> is used as a considerably reasonable option.</dd>
-<dt><code>core.processor</code></dt>
-<dd> Optional external application to be used to process the entries; use <tt>&quot;%in%&quot;</tt> and <tt>&quot;%out%&quot;</tt> in place of input and output file names (e.g. <tt>&quot;markdown --html4tags %in% &gt; %out%&quot;</tt>). Nevertheless, if you intend to write your content in HTML directly, feel free to leave this option empty (the default setting).</dd>
-<dt><code>post.author</code></dt>
-<dd> Location of the post author information; available options are <tt>&quot;top&quot;</tt>, <tt>&quot;bottom&quot;</tt>, or <tt>&quot;none&quot;</tt>. Author is placed above the post (below its heading) by default.</dd>
-<dt><code>post.date</code></dt>
-<dd> Location of the post date of publishing information; available options are <tt>&quot;top&quot;</tt>, <tt>&quot;bottom&quot;</tt>, or <tt>&quot;none&quot;</tt>. Date of publishing is placed above the post (below its heading) by default.</dd>
-<dt><code>post.tags</code></dt>
-<dd> Location of the post tags; available options are <tt>&quot;top&quot;</tt>, <tt>&quot;bottom&quot;</tt>, or <tt>&quot;none&quot;</tt>. Tags are placed above the post (below its heading) by default.</dd>
-<dt><code>user.name</code></dt>
-<dd> User&#8217;s name to be used as a default posts&#8217; author and optionally anywhere on the page, depending on the theme (e.g. in the copyright notice).</dd>
-<dt><code>user.email</code></dt>
-<dd> User&#8217;s e-mail. Depending on the theme, it can be used anywhere on the page (e.g. in the copyright notice). However, non of the official themes actually use it.</dd></dl>
-<h2>ENVIRONMENT</h2>
-<dl>
-<dt><code>EDITOR</code></dt>
-<dd> Unless the BlazeBlogger specific option <i>core.editor</i> is set, blaze-edit tries to use system wide settings to decide which editor to run. If neither of these options are supplied, the <code>vi</code> is used instead as a considerably reasonable choice.</dd></dl>
-<h2>FILES</h2>
-<dl>
-<dt><i>.blaze/config</i></dt>
-<dd> BlazeBlogger configuration file.</dd></dl>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-perl/">perl</a></code>(1).</p>
-<h2>BUGS</h2>
-<p> To report bug or even send patch, either add new issue to the project bugtracker at &lt;<a rel="nofollow" href="http://code.google.com/p/blazeblogger/issues/">http://code.google.com/p/blazeblogger/issues/</a>&gt;, or visit the discussion group at &lt;<a rel="nofollow" href="http://groups.google.com/group/blazeblogger/">http://groups.google.com/group/blazeblogger/</a>&gt;. You can also contact the author directly via e-mail.</p>
-<h2>AUTHOR</h2>
-<p> Written by Jaromir Hradilek &lt;jhradilek [at] gmail.com&gt;. </p>
-<p> Permission is granted to copy, distribute and/or modify this document under the terms of the GNU Free Documentation License, Version 1.3 or any later version published by the Free Software Foundation; with no Invariant Sections, no Front-Cover Texts, and no Back-Cover Texts. </p>
-<p> A copy of the license is included as a file called FDL in the main directory of the BlazeBlogger source package.</p>
-<h2>COPYRIGHT</h2>
-<p> Copyright (C) 2008, 2009 Jaromir Hradilek </p>
-<p> This program is free software; see the source for copying conditions. It is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. </p>
+<p>blaze-config – displays or sets BlazeBlogger configuration options</p> <h2>SYNOPSIS</h2>
+<p>blaze-config [-qV] [-b directory] [-E editor] option [value...]</p><p>blaze-config -e [-b directory]</p><p>blaze-config -h|-v</p><h2>DESCRIPTION</h2>
+<p><b>blaze-config</b> either sets BlazeBlogger configuration options, or displays their current value. Additionally, it can also open a configuration file in an external text editor.</p> <h2>OPTIONS</h2> <h3>Command Line Options</h3>
+<dl> 
+<dt><b>-b</b> <i>directory</i>, <b>--blogdir</b> <i>directory</i></dt> 
+<dd>Allows you to specify a <i>directory</i> in which the BlazeBlogger repository is placed. The default option is a current working directory.</dd> 
+<dt><b>-E</b> <i>editor</i>, <b>--editor</b> <i>editor</i></dt> 
+<dd>Allows you to specify an external text <i>editor</i>. When supplied, this option overrides the relevant configuration option.</dd> 
+<dt><b>-e</b>, <b>--edit</b></dt> 
+<dd>Allows you to edit the configuration in a text editor.</dd> 
+<dt><b>-q</b>, <b>--quiet</b></dt> 
+<dd>Disables displaying of unnecessary messages.</dd> 
+<dt><b>-V</b>, <b>--verbose</b></dt> 
+<dd>Enables displaying of all messages. This is the default option.</dd> 
+<dt><b>-h</b>, <b>--help</b></dt> 
+<dd>Displays usage information and exits.</dd> 
+<dt><b>-v</b>, <b>--version</b></dt> 
+<dd>Displays version information and exits.</dd>
+</dl> <h3>Configuration Options</h3>
+<dl> 
+<dt><b>blog.title</b>=<i>string</i></dt> 
+<dd>A title of your blog.</dd> 
+<dt><b>blog.subtitle</b>=<i>string</i></dt> 
+<dd>A subtitle of your blog.</dd> 
+<dt><b>blog.description</b>=<i>string</i></dt> 
+<dd>A brief description of your blog.</dd> 
+<dt><b>blog.keywords</b>=<i>list</i></dt> 
+<dd>A comma-separated list of keywords.</dd> 
+<dt><b>blog.theme</b>=<i>string</i></dt> 
+<dd>A theme for your blog. Note that it must point to an existing file in the &quot;.blaze/theme/&quot; directory. The default option is &quot;default.html&quot;.</dd> 
+<dt><b>blog.style</b>=<i>string</i></dt> 
+<dd>A style sheet for your blog. Note that it must point to an existing file in the &quot;.blaze/style/&quot; directory. The default option is &quot;default.css&quot;.</dd> 
+<dt><b>blog.lang</b>=<i>string</i></dt> 
+<dd>A translation of your blog. Note that it must point to an existing file in the &quot;.blaze/lang/&quot; directory. The default option is &quot;en_US&quot;.</dd> 
+<dt><b>blog.posts</b>=<i>integer</i></dt> 
+<dd>A number of blog posts to be listed on a single page. The default option is 10.</dd> 
+<dt><b>color.list</b>=<i>boolean</i></dt> 
+<dd>A boolean to enable (&quot;true&quot;) or disable (&quot;false&quot;) colors in the <b>blaze-list</b> output. The default option is &quot;false&quot;.</dd> 
+<dt><b>color.log</b>=<i>boolean</i></dt> 
+<dd>A boolean to enable (&quot;true&quot;) or disable (&quot;false&quot;) colors in the <b>blaze-log</b> output. The default option is &quot;false&quot;.</dd> 
+<dt><b>core.doctype</b>=<i>string</i></dt> 
+<dd>A document type. It can be either &quot;html&quot; for HTML, or &quot;xhtml&quot; for the XHTML standard. The default option is &quot;html&quot;.</dd> 
+<dt><b>core.extension</b>=<i>string</i></dt> 
+<dd>A file extension. The default option is &quot;html&quot;.</dd> 
+<dt><b>core.encoding</b>=<i>string</i></dt> 
+<dd>A character encoding. Note that it has to be in a form that is recognized by W3C standards. The default option is &quot;UTF-8&quot;.</dd> 
+<dt><b>core.editor</b>=<i>string</i></dt> 
+<dd>An external text editor. When supplied, this option overrides the system-wide settings.</dd> 
+<dt><b>core.processor</b>=<i>string</i></dt> 
+<dd>An external application to be used to process newly added or edited blog posts and pages. Note that you must supply &quot;%in%&quot; and &quot;%out%&quot; in place of an input and output file name respectively. This option is disabled by default.</dd> 
+<dt><b>feed.baseurl</b>=<i>string</i></dt> 
+<dd>A URL of your blog, for example &quot;http://example.com&quot;.</dd> 
+<dt><b>feed.posts</b>=<i>integer</i></dt> 
+<dd>A number of blog posts to be listed in the feed. The default option is 10.</dd> 
+<dt><b>feed.fullposts</b>=<i>boolean</i></dt> 
+<dd>A boolean to enable (&quot;true&quot;) or disable (&quot;false&quot;) inclusion of the whole content of a blog post in the feed, even though the <b>&lt;!-- break --&gt;</b> form is used. The default option is &quot;false&quot;.</dd> 
+<dt><b>post.author</b>=<i>string</i></dt> 
+<dd>A location of a blog post author name. It can be placed above the post (&quot;top&quot;), below it (&quot;bottom&quot;), or nowhere on the page (&quot;none&quot;). The default option is &quot;top&quot;.</dd> 
+<dt><b>post.date</b>=<i>string</i></dt> 
+<dd>A location of a date of publishing. It can be placed above the post (&quot;top&quot;), below it (&quot;bottom&quot;), or nowhere on the page (&quot;none&quot;). The default option is top.</dd> 
+<dt><b>post.tags</b>=<i>string</i></dt> 
+<dd>A location of post tags. They can be placed above the post (&quot;top&quot;), below it (&quot;bottom&quot;), or nowhere on the page (&quot;none&quot;). The default option is &quot;top&quot;.</dd> 
+<dt><b>user.name</b>=<i>string</i></dt> 
+<dd>Your full name to be used in the copyright notice, and as the default post author. The default option is &quot;admin&quot;.</dd> 
+<dt><b>user.nickname</b>=<i>string</i></dt> 
+<dd>Your nickname to be used as the default post author. When supplied, it overrides the <b>user.name</b> setting. This option is disabled by default.</dd> 
+<dt><b>user.email</b>=<i>string</i></dt> 
+<dd>Your email address. The default option is &quot;admin@localhost&quot;.</dd>
+</dl> <h2>ENVIRONMENT</h2>
+<dl> 
+<dt><b>EDITOR</b></dt> 
+<dd>Unless the <b>core.editor</b> option is set, BlazeBlogger tries to use system-wide settings to decide which editor to use.</dd>
+</dl> <h2>FILES</h2>
+<dl> 
+<dt><i>.blaze/config</i></dt> 
+<dd>A file containing the configuration.</dd> 
+<dt><i>.blaze/theme/</i></dt> 
+<dd>A directory containing blog themes.</dd> 
+<dt><i>.blaze/style/</i></dt> 
+<dd>A directory containing style sheets.</dd> 
+<dt><i>.blaze/lang/</i></dt> 
+<dd>A directory containing language files.</dd>
+</dl> <h2>EXAMPLE USAGE</h2>
+<p>Configure the default text editor:</p>
+
+<pre>  ~]$ blaze-config core.editor nano
+  The option has been successfully saved.
+</pre>
+<p>Configure the user information:</p>
+
+<pre>  ~]$ blaze-config user.name Jaromir Hradilek
+  The option has been successfully saved.
+  ~]$ blaze-config user.email jhradilek@gmail.com
+  The option has been successfully saved.
+</pre>
+<p>Configure the blog appearance:</p>
+
+<pre>  ~]$ blaze-config blog.title BlazeBlogger
+  The option has been successfully saved.
+  ~]$ blaze-config blog.subtitle a CMS without boundaries
+  The option has been successfully saved.
+  ~]$ blaze-config blog.theme keepitsimple.html
+  The option has been successfully saved.
+  ~]$ blaze-config blog.style keepitsimple.css
+  The option has been successfully saved.
+</pre>
+<p>Configure the RSS feed:</p>
+
+<pre>  ~]$ blaze-config feed.fullposts true
+  The option has been successfully saved.
+  ~]$ blaze-config feed.posts 10
+  The option has been successfully saved.
+  ~]$ blaze-config feed.baseurl http://blaze.blackened.cz/
+  The option has been successfully saved.
+</pre>
+<p>Open the configuration in a text editor:</p>
+
+<pre>  ~]$ blaze-config -e
+</pre> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-blaze-init/">blaze-init</a></b>(1)</p> <h2>BUGS</h2>
+<p>To report a bug or to send a patch, please, add a new issue to the bug tracker at &lt;http://code.google.com/p/blazeblogger/issues/&gt;, or visit the discussion group at &lt;http://groups.google.com/group/blazeblogger/&gt;.</p> <h2>COPYRIGHT</h2>
+<p>Copyright (C) 2008-2011 Jaromir Hradilek</p>
+<p>This program is free software; see the source for copying conditions. It is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.</p>

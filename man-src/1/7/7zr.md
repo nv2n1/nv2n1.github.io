@@ -5,179 +5,166 @@ name: "7zr"
 section: "1"
 letter: "7"
 url: "/docs/linux/man/1-7zr/"
-description: "7zr – A file archiver with high compression ratio format"
+description: "7z – 7-Zip file archiver with a high compression ratio"
 ---
 
-<p> 7zr &#8211; A file archiver with high compression ratio format </p>
-<h2>SYNOPSIS</h2>
-<p> <code>7zr</code> <code>&lt;command&gt;</code> [<code>&lt;switches&gt;</code>&#8230; ] <code>&lt;archive_name&gt;</code> [<code>&lt;file_names&gt;</code>&#8230; ] [<code>&lt;@listfiles&gt;</code>&#8230; ] </p>
-<h2>DESCRIPTION</h2>
-<p> 7-Zip is a file archiver supporting 7z (that implements LZMA compression algorithm featuring very high compression ratio), LZMA2, XZ, ZIP, Zip64, CAB, RAR (if the non-free p7zip-rar package is installed), ARJ, GZIP, BZIP2, TAR, CPIO, RPM, ISO, most filesystem images and DEB formats. Compression ratio in the new 7z format is 30-50% better than ratio in ZIP format. </p>
-<p> <code>7zr</code> is a stand-alone executable. <code>7zr</code> is a &quot;light-version&quot; of <code><a href="/docs/linux/man/1-7za/">7za</a></code>(1). <code>7zr</code> handles password-less archives in the 7z, LZMA2, and XZ formats only.</p>
-<h2>COMMANDS</h2>
-<dl>
-<dt><code>a</code></dt>
-<dd> Add files to archive</dd>
-<dt><code>b</code></dt>
-<dd> Benchmark</dd>
-<dt><code>d</code></dt>
-<dd> Delete files from archive</dd>
-<dt><code>e</code></dt>
-<dd> Extract files from archive (without using directory names)</dd>
-<dt><code>h</code></dt>
-<dd> Calculate hash values for files</dd>
-<dt><code>i</code></dt>
-<dd> Show information about supported formats</dd>
-<dt><code>l</code></dt>
-<dd> List contents of archive</dd>
-<dt><code>rn</code></dt>
-<dd> Rename files in archive</dd>
-<dt><code>t</code></dt>
-<dd> Test integrity of archive</dd>
-<dt><code>u</code></dt>
-<dd> Update files to archive</dd>
-<dt><code>x</code></dt>
-<dd> eXtract files with full paths</dd></dl>
-<h2>SWITCHES</h2>
-<dl>
-<dt><code>&#8212;</code></dt>
-<dd> Stop switches parsing</dd>
-<dt><code>-ai[r[-|0]]{@listfile|!wildcard}</code></dt>
-<dd> Include archives</dd>
-<dt><code>-ax[r[-|0]]{@listfile|!wildcard}</code></dt>
-<dd> Exclude archives</dd>
-<dt><code>-ao{a|s|t|u}</code></dt>
-<dd> Set Overwrite mode</dd>
-<dt><code>-an</code></dt>
-<dd> Disable archive_name field</dd>
-<dt><code>-bb[0-3]</code></dt>
-<dd> Set output log level</dd>
-<dt><code>-bd</code></dt>
-<dd> Disable progress indicator</dd>
-<dt><code>-bs{o|e|p}{0|1|2}</code></dt>
-<dd> Set output stream for output/error/progress line</dd>
-<dt><code>-bt</code></dt>
-<dd> Show execution time statistics</dd>
-<dt><code>-i[r[-|0]]{@listfile|!wildcard}</code></dt>
-<dd> Include filenames</dd>
-<dt><code>-m{Parameters}</code></dt>
-<dd> Set Compression Method (see /usr/share/doc/p7zip/DOC/MANUAL/cmdline/switches/method.htm from the p7zip-full package for a list of methods)</dd>
-<dt><code>-o{Directory}</code></dt>
-<dd> Set Output directory</dd>
-<dt><code>-r[-|0]</code></dt>
-<dd> Recurse subdirectories (CAUTION: this flag does not do what you think, avoid using it)</dd>
-<dt><code>-sa{a|e|s}</code></dt>
-<dd> Set archive name mode</dd>
-<dt><code>-scc{UTF-8|WIN|DOS}</code></dt>
-<dd> Set charset for for console input/output</dd>
-<dt><code>-scs{UTF-8|UTF-16LE|UTF-16BE|WIN|DOS|{id}}</code></dt>
-<dd> Set charset for list files</dd>
-<dt><code>-scrc[CRC32|CRC64|SHA1|SHA256|*]</code></dt>
-<dd> Set hash function for x, e, h commands</dd>
-<dt><code>-sdel</code></dt>
-<dd> Delete files after compression</dd>
-<dt><code>-seml[.]</code></dt>
-<dd> Send archive by email</dd>
-<dt><code>-sfx[{name}]</code></dt>
-<dd> Create SFX archive</dd>
-<dt><code>-si[{name}]</code></dt>
-<dd> Read data from stdin (e.g. tar cf &#8211; directory | 7zr a -si directory.tar.7z)</dd>
-<dt><code>-slp</code></dt>
-<dd> Set Large Pages mode</dd>
-<dt><code>-slt</code></dt>
-<dd> Show technical information for l (List) command</dd>
-<dt><code>-snh</code></dt>
-<dd> Store hard links as links</dd>
-<dt><code>-snl</code></dt>
-<dd> Store symbolic links as links</dd>
-<dt><code>-sni</code></dt>
-<dd> Store NT security information</dd>
-<dt><code>-sns[-]</code></dt>
-<dd> Store NTFS alternate streams</dd>
-<dt><code>-sfx[{name}]</code></dt>
-<dd> Create SFX archive</dd>
-<dt><code>-so</code></dt>
-<dd> Write data to stdout (e.g. 7zr x -so directory.tar.7z | tar xf -)</dd>
-<dt><code>-spd</code></dt>
-<dd> Disable wildcard matching for file names</dd>
-<dt><code>-spe</code></dt>
-<dd> Eliminate duplication of root folder for extract command</dd>
-<dt><code>-spf</code></dt>
-<dd> Use fully qualified file paths</dd>
-<dt><code>-ssc[-]</code></dt>
-<dd> Set sensitive case mode</dd>
-<dt><code>-ssw</code></dt>
-<dd> Compress shared files</dd>
-<dt><code>-stl</code></dt>
-<dd> Set archive timestamp from the most recently modified file</dd>
-<dt><code>-stm{HexMask}</code></dt>
-<dd> Set CPU thread affinity mask (hexadecimal number)</dd>
-<dt><code>-stx{Type}</code></dt>
-<dd> Exclude archive type</dd>
-<dt><code>-t{Type}</code></dt>
-<dd> Set type of archive</dd>
-<dt><code>-u[-][p#][q#][r#][x#][y#][z#][!newArchiveName]</code></dt>
-<dd> Update options</dd>
-<dt><code>-v{Size}[b|k|m|g]</code></dt>
-<dd> Create volumes</dd>
-<dt><code>-w[path]</code></dt>
-<dd> Set working directory. Empty path means a temporary directory</dd>
-<dt><code>-x[r[-|0]]]{@listfile|!wildcard}</code></dt>
-<dd> Exclude filenames</dd>
-<dt><code>-y</code></dt>
-<dd> Assume Yes on all queries</dd></dl>
-<h2>DIAGNOSTICS</h2>
-<p> 7-Zip returns the following exit codes:</p>
-<dl>
-<dl>
-<dt>0</dt>
-<dd> Normal (no errors or warnings detected)</dd>
-<dt>1</dt>
-<dd> Warning (Non fatal error(s)). For example, some files cannot be read during compressing, so they were not compressed</dd>
-<dt>2</dt>
-<dd> Fatal error</dd>
-<dt>7</dt>
-<dd> Bad command line parameters</dd>
-<dt>8</dt>
-<dd> Not enough memory for operation</dd>
-<dt>255</dt>
-<dd> User stopped the process with control-C (or similar)</dd></dl>
-</dl>
-<h2>Backup and limitations</h2>
-<p> DO NOT USE the 7-zip format for backup purpose on Linux/Unix because :<br/>
-&nbsp;&#8211; 7-zip does not store the owner/group of the file. </p>
-<p> On Linux/Unix, in order to backup directories you must use tar :<br/>
-&nbsp;&#8211; to backup a directory&nbsp;&nbsp;: tar cf &#8211; directory | 7zr a -si directory.tar.7z<br/>
-&nbsp;&#8211; to restore your backup : 7zr x -so directory.tar.7z | tar xf &#8211; </p>
-<p> If you want to send files and directories (not the owner of file) to others Unix/MacOS/Windows users, you can use the 7-zip format. </p>
-<p>&nbsp;&nbsp;example : 7zr a directory.7z&nbsp;&nbsp;directory </p>
-<p> Do not use &quot;-r&quot; because this flag does not do what you think. </p>
-<p> Do not use directory/* because of &quot;.*&quot; files (example : &quot;directory/*&quot; does not match &quot;directory/.profile&quot;)</p>
-<h2>EXAMPLE 1</h2>
-<dl>
-<dt><code>7zr a -t7z -m0=lzma -mx=9 -mfb=64 -md=32m -ms=on archive.7z dir1</code></dt>
-<dd> adds all files from directory &quot;dir1&quot; to archive archive.7z using &quot;ultra settings&quot;</dd>
-<dt><code>-t7z</code></dt>
-<dd> 7z archive</dd>
-<dt><code>-m0=lzma</code></dt>
-<dd> lzma method</dd>
-<dt><code>-mx=9</code></dt>
-<dd> level of compression = 9 (Ultra)</dd>
-<dt><code>-mfb=64</code></dt>
-<dd> number of fast bytes for LZMA = 64</dd>
-<dt><code>-md=32m</code></dt>
-<dd> dictionary size = 32 megabytes</dd>
-<dt><code>-ms=on</code></dt>
-<dd> solid archive = on</dd></dl>
-<h2>EXAMPLE 2</h2>
-<dl>
-<dt><code>7zr a -sfx archive.exe dir1</code></dt>
-<dd> add all files from directory &quot;dir1&quot; to SFX archive archive.exe (Remark : SFX archive MUST end with &quot;.exe&quot;)</dd></dl>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-7za/">7za</a></code>(1), <code><a href="/docs/linux/man/1-7z/">7z</a></code>(1), <code><a href="/docs/linux/man/1-p7zip/">p7zip</a></code>(1), <code><a href="/docs/linux/man/1-bzip2/">bzip2</a></code>(1), <code><a href="/docs/linux/man/1-gzip/">gzip</a></code>(1), <code><a href="/docs/linux/man/1-zip/">zip</a>(1),</code> </p>
-<h2>HTML Documentation</h2>
-<p> /usr/share/doc/p7zip/DOC/MANUAL/start.htm (avabilable when the p7zip-full package is installed)</p>
-<h2>AUTHOR</h2>
-<dl>
-<dt>Written for Debian by Mohammed Adnene Trojette. Updated by Robert Luberda.</dt>
-</dl>
+<p>7z – 7-Zip file archiver with a high compression ratio</p> <h2>SYNOPSIS</h2>
+<table> <tr> <td><code>7z</code></td> <td><i>command</i> [<i>switches</i>...] <i>archive_name</i> [<i>file_names</i>] [@<i>listfile</i>]</td> </tr>
+</table><table> <tr> <td><code>7zz</code></td> <td><i>command</i> [<i>switches</i>...] <i>archive_name</i> [<i>file_names</i>] [@<i>listfile</i>]</td> </tr>
+</table><table> <tr> <td><code>7za</code></td> <td><i>command</i> [<i>switches</i>...] <i>archive_name</i> [<i>file_names</i>] [@<i>listfile</i>]</td> </tr>
+</table><table> <tr> <td><code>7zr</code></td> <td><i>command</i> [<i>switches</i>...] <i>archive_name</i> [<i>file_names</i>] [@<i>listfile</i>]</td> </tr>
+</table><h2>DESCRIPTION</h2>
+<p>7-Zip file archiver with a high compression ratio <br/> There are some variants for 7z executable.</p>
+<dl> 
+<dt>7z</dt> 
+<dd>Full featured with plugin support</dd> 
+<dt>7zz</dt> 
+<dd>Full featured single binary executable with no plugins support</dd> 
+<dt>7za</dt> 
+<dd>Supports major formats only, no plugins, but smaller executable size</dd> 
+<dt>7zr</dt> 
+<dd>Only supports LZMA codec and related formats (7z, lzma, xz), no plugins, but smallest executable size</dd>
+</dl> <h2>Important Note of 7zip behavior</h2>
+<p>When used without any <i>file_names</i> argument, 7z implicitly uses &quot;.&quot; for <i>file_names</i>. This behavior leads some unexpected result.</p>
+<dl> 
+<dt>&quot;a&quot; (add) command</dt> 
+<dd>Recursively add files from current directory into <i>archive_name</i> file.</dd> 
+<dt>&quot;d&quot; (delete) command</dt> 
+<dd>Recursively delete files from <i>archive_name</i> file. This means <b>delete all files</b> from <i>archive_name</i> file.</dd>
+</dl> <h2>OPTIONS</h2> <h3>Commands</h3>
+<dl> 
+<dt>a</dt> 
+<dd>Add files to archive</dd> 
+<dt>b</dt> 
+<dd>Benchmark</dd> 
+<dt>d</dt> 
+<dd>Delete files from archive</dd> 
+<dt>e</dt> 
+<dd>Extract files from archive (without using directory names)</dd> 
+<dt>h</dt> 
+<dd>Calculate hash values for files</dd> 
+<dt>i</dt> 
+<dd>Show information about supported formats</dd> 
+<dt>l</dt> 
+<dd>List contents of archive</dd> 
+<dt>rn</dt> 
+<dd>Rename files in archive</dd> 
+<dt>t</dt> 
+<dd>Test integrity of archive</dd> 
+<dt>u</dt> 
+<dd>Update files to archive</dd> 
+<dt>x</dt> 
+<dd>eXtract files with full paths</dd>
+</dl> <h3>Switches</h3>
+<dl> 
+<dt>--</dt> 
+<dd>Stop switches and @<i>listfile</i> parsing</dd> 
+<dt>-ai[r[-|0]]{@<i>listfile</i>|!<i>wildcard</i>}</dt> 
+<dd>Include archives</dd> 
+<dt>-ax[r[-|0]]{@<i>listfile</i>|!<i>wildcard</i>}</dt> 
+<dd>eXclude archives</dd> 
+<dt>-ao{a|s|t|u}</dt> 
+<dd>set Overwrite mode</dd> 
+<dt>-an</dt> 
+<dd>disable archive_name field</dd> 
+<dt>-bb[0-3]</dt> 
+<dd>set output log level</dd> 
+<dt>-bd</dt> 
+<dd>disable progress indicator</dd> 
+<dt>-bs{o|e|p}{0|1|2}</dt> 
+<dd>set output stream for output/error/progress line</dd> 
+<dt>-bt</dt> 
+<dd>show execution time statistics</dd> 
+<dt>-i[r[-|0]]{@<i>listfile</i>|!<i>wildcard</i>}</dt> 
+<dd>Include filenames</dd> 
+<dt>-m{<i>Parameters</i>}</dt> 
+<dd>set compression Method</dd>
+</dl> <dl> 
+<dt>-mmt[<i>N</i>]</dt> 
+<dd>set number of CPU threads</dd> 
+<dt>-mx[<i>N</i>]</dt> 
+<dd>set compression level: -mx1 (fastest) ... -mx9 (ultra)  </dd> 
+<dt>-mcp=[<i>codepage number</i>]</dt> 
+<dd>[Extra options for Zip format]: <br/> Use <i>codepage number</i> for internal file name encoding in the archive file. When 7-Zip detects legacy (MS-DOS etc.) Zip format, 7-Zip automatically choose suitable legacy encoding codepage number for internal file name encoding by your current locale, and converts to UTF-8 for external file name encoding. If automatic codepage chooser fails, use this option to manually set codepage number. <br/> (example): Use &quot;-mcp=437&quot; for CP437</dd>
+</dl> <dl> 
+<dt>-o{<i>Directory</i>}</dt> 
+<dd>set Output directory</dd> 
+<dt>-p{<i>Password</i>}</dt> 
+<dd>set Password</dd> 
+<dt>-r[-|0]</dt> 
+<dd>Recurse subdirectories for name search</dd> 
+<dt>-sa{a|e|s}</dt> 
+<dd>set Archive name mode</dd> 
+<dt>-scc{UTF-8|WIN|DOS}</dt> 
+<dd>set charset for for console input/output</dd> 
+<dt>-scs{UTF-8|UTF-16LE|UTF-16BE|WIN|DOS|{<i>id</i>}}</dt> 
+<dd>set charset for list files</dd> 
+<dt>-scrc[CRC32|CRC64|SHA1|SHA256|*]</dt> 
+<dd>set hash function for <b>x</b>, <b>e</b>, <b>h</b> commands</dd> 
+<dt>-sdel</dt> 
+<dd>delete files after compression</dd> 
+<dt>-seml[.]</dt> 
+<dd>send archive by email</dd> 
+<dt>-sfx[{<i>name</i>}]</dt> 
+<dd>Create SFX archive</dd> 
+<dt>-si[{<i>name</i>}]</dt> 
+<dd>read data from stdin</dd> 
+<dt>-slp</dt> 
+<dd>set Large Pages mode</dd> 
+<dt>-slt</dt> 
+<dd>show technical information for <b>l</b> (List) command</dd> 
+<dt>-snh</dt> 
+<dd>store hard links as links</dd> 
+<dt>-snl</dt> 
+<dd>store symbolic links as links</dd> 
+<dt>-sni</dt> 
+<dd>store NT security information</dd> 
+<dt>-sns[-]</dt> 
+<dd>store NTFS alternate streams</dd> 
+<dt>-so</dt> 
+<dd>write data to stdout</dd> 
+<dt>-spd</dt> 
+<dd>disable wildcard matching for file names</dd> 
+<dt>-spe</dt> 
+<dd>eliminate duplication of root folder for extract command</dd> 
+<dt>-spf</dt> 
+<dd>use fully qualified file paths</dd> 
+<dt>-spo{d|c|r}</dt> 
+<dd>specifies the path generation mode for the output directory for archive extraction. The output directory path is generated from the path specified in the -o{<i>dir_path</i>} switch and the name of the archive being unpacked.</dd>
+</dl> <dl> 
+<dt>-spod</dt> 
+<dd>for Linux/Posix/macOS: -o{<i>dir_path</i>} specifies the direct path to the output directory. The asterisk (*) character in {<i>dir_path</i>} will not be replaced by the archive name.</dd> 
+<dt>-spoc</dt> 
+<dd>7-Zip will concatenate the path specified in -o{<i>dir_path</i>} with the archive name to form the final path to the output directory.</dd> 
+<dt>-spor</dt> 
+<dd>7-Zip will replace asterisk (*) character in the path specified in the -o{<i>dir_path</i>} with the archive name. This is the default option.</dd>
+</dl> <dl> 
+<dt>-ssc[-]</dt> 
+<dd>set sensitive case mode</dd> 
+<dt>-sse</dt> 
+<dd>stop archive creating, if it can't open some input file</dd> 
+<dt>-ssp</dt> 
+<dd>do not change Last Access Time of source files while archiving</dd> 
+<dt>-ssw</dt> 
+<dd>compress shared files</dd> 
+<dt>-stl</dt> 
+<dd>set archive timestamp from the most recently modified file</dd> 
+<dt>-stm{<i>HexMask</i>}</dt> 
+<dd>set CPU thread affinity mask (hexadecimal number)</dd> 
+<dt>-stx{<i>Type</i>}</dt> 
+<dd>exclude archive type</dd> 
+<dt>-t{<i>Type</i>}</dt> 
+<dd>Set type of archive</dd> 
+<dt>-u[-][p<i>#</i>][q<i>#</i>][r<i>#</i>][x<i>#</i>][y<i>#</i>][z<i>#</i>][!<i>newArchiveName</i>]</dt> 
+<dd>Update options</dd> 
+<dt>-v{<i>Size</i>}[b|k|m|g]</dt> 
+<dd>Create volumes</dd> 
+<dt>-w[{<i>path</i>}]</dt> 
+<dd>assign Work directory. Empty path means a temporary directory</dd> 
+<dt>-x[r[-|0]]{@<i>listfile</i>|!<i>wildcard</i>}</dt> 
+<dd>eXclude filenames</dd> 
+<dt>-y</dt> 
+<dd>assume Yes on all queries</dd>
+</dl> <h2>SEE ALSO</h2>
+<p>7-Zip <a href="https://www.7-zip.org/">https://www.7-zip.org/</a></p> <h2>COPYRIGHT</h2>
+<p>Copyright © 1999-2026 Igor Pavlov. <br/> Distributed under the LGPL-2.1+ license.</p>
