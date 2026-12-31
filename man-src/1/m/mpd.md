@@ -5,7 +5,7 @@ name: "mpd"
 section: "1"
 letter: "m"
 url: "/docs/linux/man/1-mpd/"
-description: "mpd – MPD documentation"
+description: "MPD – A daemon for playing music"
 ---
 
 <p>mpd – MPD documentation</p> <h2>SYNOPSIS</h2>

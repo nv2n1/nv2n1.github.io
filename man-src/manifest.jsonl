@@ -7444,8 +7444,8 @@
 {"id": 298492, "section": "1", "name": "mpage", "url": "/docs/linux/man/1-mpage/", "title": "mpage(1)", "description": "mpage – print multiple pages per sheet on PostScript printer"}
 {"id": 298493, "section": "1", "name": "mpartition", "url": "/docs/linux/man/1-mpartition/", "title": "mpartition(1)", "description": "mpartition – partition an MSDOS hard disk"}
 {"id": 298494, "section": "1", "name": "mpaste", "url": "/docs/linux/man/1-mpaste/", "title": "mpaste(1)", "description": "mpaste – command-line client for https://paste.mate-desktop.org"}
-{"id": 298495, "section": "1", "name": "mpc", "url": "/docs/linux/man/1-mpc/", "title": "mpc(1)", "description": "mpc – mpc Documentation"}
-{"id": 298496, "section": "1", "name": "mpd", "url": "/docs/linux/man/1-mpd/", "title": "mpd(1)", "description": "mpd – MPD documentation"}
+{"id": 298495, "section": "1", "name": "mpc", "url": "/docs/linux/man/1-mpc/", "title": "mpc(1)", "description": "mpc – Program for controlling Music Player Daemon (MPD)"}
+{"id": 298496, "section": "1", "name": "mpd", "url": "/docs/linux/man/1-mpd/", "title": "mpd(1)", "description": "MPD – A daemon for playing music"}
 {"id": 298497, "section": "1", "name": "mpdscribble", "url": "/docs/linux/man/1-mpdscribble/", "title": "mpdscribble(1)", "description": "mpdscribble – A Music Player Daemon (MPD) client which submits information about tracks being played to a scrobbler (e.g. last.fm)."}
 {"id": 298498, "section": "1", "name": "mpeg2dec", "url": "/docs/linux/man/1-mpeg2dec/", "title": "mpeg2dec(1)", "description": "mpeg2dec – decode MPEG and MPEG2 video streams"}
 {"id": 298499, "section": "1", "name": "mpeg2desc", "url": "/docs/linux/man/1-mpeg2desc/", "title": "mpeg2desc(1)", "description": "mpeg2desc – multiplex audio/video streams"}

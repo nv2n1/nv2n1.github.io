@@ -5,7 +5,7 @@ name: "mpc"
 section: "1"
 letter: "m"
 url: "/docs/linux/man/1-mpc/"
-description: "mpc – mpc Documentation"
+description: "mpc – Program for controlling Music Player Daemon (MPD)"
 ---
 
 <p>mpc – mpc Documentation</p> <h2>DESCRIPTION</h2>
