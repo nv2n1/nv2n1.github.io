@@ -4,15 +4,9 @@ name: "smbldap-groupshow"
 section: "8"
 letter: "s"
 url: "/docs/linux/man/8-smbldap-groupshow/"
-description: "smbldap-groupshow - Display group informations"
+description: "smbldap-groupshow – Display group information"
 ---
 
-smbldap-groupshow - Display group informations
-
-<h2>Synopsis</h2>
-
-smbldap-groupshow groupname
-
-<h2>Description</h2>
-
-The smbldap-groupshow command displays informations associated with the given group. 
+<p>smbldap-groupshow – Display group information</p> <h2>SYNOPSIS</h2>
+<pre><code>smbldap-groupshow groupname</code></pre><h2>DESCRIPTION</h2>
+<p>The smbldap-groupshow command displays information associated with the given group.</p>

@@ -4,39 +4,35 @@ name: "tuned"
 section: "8"
 letter: "t"
 url: "/docs/linux/man/8-tuned/"
-description: "tuned – dynamic adaptive system tuning daemon"
+description: "TuneD – dynamic adaptive system tuning daemon"
 ---
 
-<p>tuned &#8211; dynamic adaptive system tuning daemon</p>
-<h2>Synopsis</h2>
-<p><code>tuned</code> [<i>options</i>]</p>
-<h2>Description</h2>
-<p><code>tuned</code> is a dynamic adaptive system tuning daemon that tunes system settings dynamically depending on usage. </p>
-<h2>Options</h2>
-<dl>
-<dt><code>-c</code><i> CONFFILE</i>, <i></i><code>--conffile=</code><i>CONFFILE</i></dt>
-<dd>Specify the name and path of the configuration file. By default the <code>/etc/tuned.conf</code> is used.</dd>
-<dt><code>-d</code><i></i>, <code>--daemon</code></dt>
-<dd>This options starts <code>tuned</code> as a daemon as opposed to in the foreground without forking at startup.</dd>
-<dt><code>-D</code><i></i>, <code>--debug</code></dt>
-<dd>Sets the highest logging level. This could be very useful when having trouble with <code>tuned</code>.</dd>
-<dt><code>-h</code><i></i>, <code>--help</code></dt>
-<dd>Show this help.</dd>
-<dt><code>-l</code><i> </i>[<i>LOG</i>], <code>--log</code><i></i>[<code>=</code><i>LOG</i>]</dt>
-<dd>Log to the file <i>LOG</i>. If no <i>LOG</i> file is specified <code>/var/log/tuned/tuned.log</code> is used.</dd>
-<dt><code>--no-dbus</code></dt>
-<dd>Do not attach to DBus.</dd>
-<dt><code>-P</code><i> </i>[<i>PID</i>], <code>--pid</code><i></i>[<code>=</code><i>PID</i>]</dt>
-<dd>Write process ID to the <code>PID</code> file. If no <i>PID</i> file is specified <code>/run/tuned/tuned.pid</code> is used.</dd>
-<dt><code>-p</code><i></i> <i>PROFILE</i><i></i>, <code>--profile</code><i></i> <i>PROFILE</i></dt>
-<dd>Tunning profile to be activated. It will override other settings (e.g. from <code>tuned-adm</code>). This is intended for debugging purposes.</dd>
-<dt><code>-v</code><i></i>, <code>--version</code></dt>
-<dd>Show version information.</dd></dl>
-<h2>Files</h2>
-<p>/etc/tuned /usr/share/doc/tuned/README</p>
-<h2>See Also</h2>
-<p><a href="/docs/linux/man/5-tuned-conf/">tuned.conf</a>(5) <a href="/docs/linux/man/8-tuned-adm/">tuned-adm</a>(8)</p>
-<h2>Author</h2>
-<p>Jan Kaluža &lt;jkaluza [at] redhat.com&gt; Jan Včelák &lt;jvcelak [at] redhat.com&gt; Jaroslav Škarvada &lt;jskarvad [at] redhat.com&gt; Phil Knirsch &lt;pknirsch [at] redhat.com&gt;</p>
-<h2>Reporting Bugs</h2>
-<p>Report bugs to <a rel="nofollow" href="https://bugzilla.redhat.com/.">https://bugzilla.redhat.com/.</a></p>
+<p>TuneD – dynamic adaptive system tuning daemon</p> <h2>SYNOPSIS</h2>
+<pre><code>tuned [options]</code></pre><h2>DESCRIPTION</h2>
+<p><b>tuned</b> is a dynamic adaptive system tuning daemon that tunes system settings dynamically depending on usage.</p>
+ <h2>OPTIONS</h2>
+<dl> 
+<dt><b>-d</b><i>, </i><b>--daemon</b></dt> 
+<dd>This options starts <b>tuned</b> as a daemon as opposed to in the foreground without forking at startup.</dd> 
+<dt><b>-D</b><i>, </i><b>--debug</b></dt> 
+<dd>Sets the highest logging level. This could be very useful when having trouble with <b>tuned</b>.</dd> 
+<dt><b>-h</b><i>, </i><b>--help</b></dt> 
+<dd>Show this help.</dd> 
+<dt><b>-l</b><i> [</i><b><i>LOG</i></b><i><i></i>], </i><b><b>--log</b></b><i><b></b>[</i><b><b>=</b><i>LOG</i>]<i></i></b></dt> 
+<dd>Log to the file <i>LOG</i>. If no <i>LOG</i> file is specified <b>/var/log/tuned/tuned.log</b> is used.</dd> 
+<dt><b>--no-dbus</b></dt> 
+<dd>Do not attach to DBus.</dd> 
+<dt><b>-P</b><i> [</i><b><i>PID</i></b><i><i></i>], </i><b><b>--pid</b></b><i><b></b>[</i><b><b>=</b><i>PID</i>]<i></i></b></dt> 
+<dd>Write process ID to the <b>PID</b> file. If no <i>PID</i> file is specified <b>/run/tuned/tuned.pid</b> is used.</dd> 
+<dt><b>-p</b><i> </i><b><i>PROFILE</i></b><i>, </i><b>--profile</b><i> </i><b><i>PROFILE</i></b></dt> 
+<dd>Tuning profile to be activated. It will override other settings (e.g. from <b>tuned-adm</b>). This is intended for debugging purposes.</dd> 
+<dt><b>-v</b><i>, </i><b>--version</b></dt> 
+<dd>Show version information.</dd>
+</dl> <h2>FILES</h2>
+<pre>/etc/tuned</pre> <h2>SEE ALSO</h2>
+<p><a href="/docs/linux/man/5-tuned-conf/">tuned.conf</a>(5) <a href="/docs/linux/man/8-tuned-adm/">tuned-adm</a>(8)</p> <h2>AUTHOR</h2>
+<pre>Jan Kaluža &lt;jkaluza@redhat.com&gt;
+Jan Včelák &lt;jvcelak@redhat.com&gt;
+Jaroslav Škarvada &lt;jskarvad@redhat.com&gt;
+Phil Knirsch &lt;pknirsch@redhat.com&gt;</pre> <h2>REPORTING BUGS</h2>
+<p>Report bugs to https://bugzilla.redhat.com/.</p>

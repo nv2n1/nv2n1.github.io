@@ -7,25 +7,22 @@ url: "/docs/linux/man/8-tpm_resetdalock/"
 description: "tpm_resetdalock – reset the dictionary attack lock for the user (require owner authentication)"
 ---
 
-<p>TPM Management &#8211; tpm_resetdalock<br/>
- </center></p>
-<h2>Name</h2>
-<p>tpm_resetdalock &#8211; reset the dictionary attack lock for the user (require owner authentication)</p>
-<h2>Synopsis</h2>
-<p><code>tpm_resetdalock</code> </p>
-<h2>Description</h2>
-<p><code>tpm_resetdalock</code> resets the dictionary attack lock. It prompts for owner authentication and, if password is correct, calls &#8216;tpmSetStatus&#8217; which does necessary action to reset dictionary attack lock.</p>
-<dl>
-<dt><code>-h</code>, <code>--help</code></dt>
-<dd>Display command usage info.</dd>
-<dt><code>-v</code>, <code>--version</code></dt>
-<dd>Display command version info.</dd>
-<dt><code>-l</code>, <code>--log</code> [none|error|info|debug]</dt>
-<dd>Set logging level.</dd>
-<dt><code>-z</code>, <code>--well-known</code></dt>
-<dd>Authenticate using 20 bytes of zeros as owner password (the default TSS Well Known Secret), instead of prompting for an owner password. </dd>
-<h2>See Also</h2>
-<p><code>tpm_reset</code>(8) </p>
-<h2>Reporting Bugs</h2>
-<p>Report bugs to &lt;trousers-users [at] lists.sourceforge.net&gt;</p>
-</dl>
+<p><br/>
+TPM Management - tpm_resetdalock
+</p><h2>NAME</h2>
+<p>tpm_resetdalock - reset the dictionary attack lock for the user (require owner authentication)</p> <h2>SYNOPSIS</h2>
+<pre><code>tpm_resetdalock</code></pre><h2>DESCRIPTION</h2>
+<p><b>tpm_resetdalock</b> resets the dictionary attack lock. It prompts for owner authentication and, if password is correct, calls 'tpmSetStatus' which does necessary action to reset dictionary attack lock.</p>
+<dl> 
+<dt><b>-h</b>, <b>--help</b></dt> 
+<dd>Display command usage info.</dd> 
+<dt><b>-v</b>, <b>--version</b></dt> 
+<dd>Display command version info.</dd> 
+<dt><b>-l</b>, <b>--log</b> [none|error|info|debug]</dt> 
+<dd>Set logging level.</dd> 
+<dt><b>-z</b>, <b>--well-known</b></dt> 
+<dd>Authenticate using 20 bytes of zeros as owner password (the default TSS Well Known Secret), instead of prompting for an owner password.  </dd>
+</dl> <h2>SEE ALSO</h2>
+<p><b>tpm_reset</b>(8)</p>
+ <h2>REPORTING BUGS</h2>
+<p>Report bugs to &lt;trousers-users@lists.sourceforge.net&gt;</p>

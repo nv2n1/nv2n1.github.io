@@ -7,25 +7,25 @@ url: "/docs/linux/man/8-ypset/"
 description: "ypset – bind ypbind to a particular NIS server"
 ---
 
-<p>ypset &#8211; bind ypbind to a particular NIS server</p>
-<h2>Synopsis</h2>
-<p><code>ypset</code> [ <code>-d</code><i> domain</i> ] [ <code>-h</code><i> hostname</i> ] <i>server</i> </p>
-<h2>Description</h2>
-<p>In order to run <code>ypset</code>, <code>ypbind</code> must be initiated with the <code>-ypset</code> or <code>-ypsetme</code> options. See <code><a href="/docs/linux/man/8-ypbind/">ypbind</a></code>(8). <code>ypset</code> tells <code>ypbind</code> to get NIS services for the specified <i>domain</i> from the <code><a href="/docs/linux/man/8-ypserv/">ypserv</a></code>(8) process running on <i>server.</i> In cases where several hosts on the local net are supplying NIS services, it is possible for <code>ypbind</code> to rebind to another host even while you attempt to find out if the <code>ypset</code> operation succeeded. For example, you can type:</p>
-<dl>
-<dt><code>example% ypset host1</dt>
-<dt>example% ypwhich</dt>
-<dt>host2</dt>
+<p>ypset – bind ypbind to a particular NIS server</p> <h2>SYNOPSIS</h2>
+<pre><code>ypset [ -d domain ] [ -h hostname ] server</code></pre><h2>DESCRIPTION</h2>
+<p>In order to run <b>ypset</b>, <b>ypbind</b> must be initiated with the <b>-ypset</b> or <b>-ypsetme</b> options. See <b><a href="/docs/linux/man/8-ypbind/">ypbind</a></b>(8). <b>ypset</b> tells <b>ypbind</b> to get NIS services for the specified <i>domain</i> from the <b><a href="/docs/linux/man/8-ypserv/">ypserv</a></b>(8) process running on <i>server.</i></p>
+<p>In cases where several hosts on the local net are supplying NIS services, it is possible for <b>ypbind</b> to rebind to another host even while you attempt to find out if the <b>ypset</b> operation succeeded. For example, you can type:</p>
+<dl> 
+<dt><b>example% ypset host1</b></dt> 
+ 
+<dt><b>example% ypwhich</b></dt> 
+ 
+<dt><b>host2</b></dt> 
+
 </dl>
-<p> which can be confusing. This is a function of the NIS subsystem&#8217;s attempt to know always a running NIS server, and occurs when host1 does not respond to ypbind because it is not running ypserv (or is overloaded), and host2, running ypserv, gets the binding. </code><i>Server</i> indicates the NIS server to bind to, and must be specified as a name or an IP address. This will work only if the node has a current valid binding for the domain in question, and <code>ypbind</code> has been set to allow use of <code>ypset</code>. In most cases, <i>server</i> should be specified as an IP address. </p>
-<h2>Options</h2>
-<dl>
-<dt><code>-d</code><i> domain</i></dt>
-<dd>Specify a domain other than the default domain as returned by <code>domainname</code>(8).</dd>
-<dt><code>-h</code><i> hostname</i></dt>
-<dd>Set the NIS binding on host <i>hostname</i><br/>
-&nbsp;instead of the local machine.</dd></dl>
-<h2>See Also</h2>
-<p><code>domainname</code>(8), <code><a href="/docs/linux/man/8-ypbind/">ypbind</a></code>(8), <code>ypcat</code>(8), <code><a href="/docs/linux/man/1-ypmatch/">ypmatch</a></code>(1), <code><a href="/docs/linux/man/8-ypserv/">ypserv</a></code>(8), <code><a href="/docs/linux/man/8-yppoll/">yppoll</a></code>(8), <code><a href="/docs/linux/man/1-ypwhich/">ypwhich</a></code>(1) </p>
-<h2>Author</h2>
-<p><code>ypset</code> is part of the <code>yp-tools</code> package, which was written by Thorsten Kukuk &lt;kukuk [at] linux-nis.org&gt;.</p>
+<p>which can be confusing. This is a function of the NIS subsystem's attempt to know always a running NIS server, and occurs when host1 does not respond to ypbind because it is not running ypserv (or is overloaded), and host2, running ypserv, gets the binding.</p>
+<p><i>Server</i> indicates the NIS server to bind to, and must be specified as a name or an IP address. This will work only if the node has a current valid binding for the domain in question, and <b>ypbind</b> has been set to allow use of <b>ypset</b>. In most cases, <i>server</i> should be specified as an IP address.</p> <h2>OPTIONS</h2>
+<dl> 
+<dt><b>-d</b><i> domain</i></dt> 
+<dd>Specify a domain other than the default domain as returned by <b>domainname</b>(8).</dd> 
+<dt><b>-h</b><i> hostname</i></dt> 
+<dd>Set the NIS binding on host <i>hostname</i> <br/> instead of the local machine.</dd>
+</dl> <h2>SEE ALSO</h2>
+<p><b>domainname</b>(8), <b><a href="/docs/linux/man/8-ypbind/">ypbind</a></b>(8), <b>ypcat</b>(8), <b><a href="/docs/linux/man/1-ypmatch/">ypmatch</a></b>(1), <b><a href="/docs/linux/man/8-ypserv/">ypserv</a></b>(8), <b><a href="/docs/linux/man/8-yppoll/">yppoll</a></b>(8), <b><a href="/docs/linux/man/1-ypwhich/">ypwhich</a></b>(1)</p> <h2>AUTHOR</h2>
+<p><b>ypset</b> is part of the <b>yp-tools</b> package, which was written by Thorsten Kukuk &lt;kukuk@linux-nis.org&gt;.</p>

@@ -7,41 +7,40 @@ url: "/docs/linux/man/8-tcsd/"
 description: "tcsd – daemon that manages Trusted Computing resources"
 ---
 
-<p>TCG Software Stack<br/>
- </center></p>
-<h2>Name</h2>
-<p>tcsd &#8211; daemon that manages Trusted Computing resources</p>
-<h2>Synopsis</h2>
-<p><code>tcsd</code> [<code>-f</code>] [<code>-e</code>] [<code>-c&nbsp;&lt;configfile&gt;&nbsp;]</code> [<code>-h</code>] </p>
-<h2>Description</h2>
-<p>Trousers is an open-source TCG Software Stack (TSS), released under the BSD License. Trousers aims to be compliant with the current (1.1b) and upcoming (1.2) TSS specifications available from the Trusted Computing Group website: <a rel="nofollow" href="http://www.trustedcomputinggroup.org.">http://www.trustedcomputinggroup.org.</a> <code>tcsd</code> is a user space daemon that should be (according to the TSS spec) the only portal to the TPM device driver. At boot time, <code>tcsd</code> should be started, it should open the TPM device driver and from that point on, all requests to the TPM should go through the TSS stack. The <code>tcsd</code> manages TPM resources and handles requests from TSP&#8217;s both local and remote.</p>
-<dl>
-<dt><code>-f, --foreground</code></dt>
-<dd>run the daemon in the foreground</dd>
-<dt><code>-e</code></dt>
-<dd>attempt to connect to software TPMs over TCP</dd>
-<dt><code>-c, --config &lt;configfile&gt;</code></dt>
-<dd>use the provided configuration file rather than the default configuration file</dd>
-<dt><code>-h, --help</code></dt>
-<dd>display help message </dd>
-<h2>Access Control</h2>
-<p>There are two types of access control for the <code>tcsd</code>, access to the daemon&#8217;s socket itself and access to specific commands internal to the <code>tcsd</code>. Access to the <code>tcsd</code>&#8216;s port should be controlled by the system administrator using firewall rules. If using iptables, the following rule will allow a specific host access to the tcsd: </p>
-<p> # iptables -A INPUT -s $IP_ADDRESS -p tcp --destination-port 30003 -j ACCEPT </p>
-<p> Access to individual commands internal to the tcsd is configured by the <code>tcsd</code> configuration file&#8217;s &quot;remote_ops&quot; directive. Each function call in the TCS API is reachable by a unique ordinal. Each labeled &quot;remote op&quot; actually defines a set of ordinals (usually more than one) necessary to accomplish the operation. So, for example, the &quot;random&quot; operation enables the ordinals for opening and closing a context, calling TCS_StirRandom and TCS_GetRandom, as well as TCS_FreeMemory. By default, connections from localhost will allow any ordinals.</p>
-<h2>Data Files</h2>
-<p>TSS applications have access to 2 different kinds of &#8216;persistant&#8217; storage. &#8216;User&#8217; persistant storage has the lifetime of that of the application using it and therefore is destroyed when an application exits. User PS is controlled by the TSP of the application. &#8216;System&#8217; persistent storage is controlled by the TCS and stays valid across application lifetimes, <code>tcsd</code> restarts and system resets. Data registered in system PS stays valid until an application requests that it be removed. User PS files are by default stored as /var/lib/tpm/user.{pid} and the system PS file by default is /var/lib/tpm/system.data. The system PS file is initially created when ownership of the TPM is first taken.</p>
-<h2>Configuration</h2>
-<p><code>tcsd</code> configuration is stored by default in /etc/tcsd.conf</p>
-<h2>Debug Output</h2>
+<p><br/>
+TCG Software Stack
+</p><h2>NAME</h2>
+<p>tcsd - daemon that manages Trusted Computing resources</p> <h2>SYNOPSIS</h2>
+<pre><code>tcsd [-f] [-e] [-c &lt;configfile&gt; ] [-h]</code></pre><h2>DESCRIPTION</h2>
+<p>Trousers is an open-source TCG Software Stack (TSS), released under the BSD License. Trousers aims to be compliant with the current (1.1b) and upcoming (1.2) TSS specifications available from the Trusted Computing Group website: http://www.trustedcomputinggroup.org.</p>
+<p><b>tcsd</b> is a user space daemon that should be (according to the TSS spec) the only portal to the TPM device driver. At boot time, <b>tcsd</b> should be started, it should open the TPM device driver and from that point on, all requests to the TPM should go through the TSS stack. The <b>tcsd</b> manages TPM resources and handles requests from TSP's both local and remote.</p>
+
+<dl> 
+<dt><b>-f, --foreground</b></dt> 
+<dd>run the daemon in the foreground  </dd> 
+<dt><b>-e</b></dt> 
+<dd>attempt to connect to software TPMs over TCP  </dd> 
+<dt><b>-c, --config &lt;configfile&gt;</b></dt> 
+<dd>use the provided configuration file rather than the default configuration file  </dd> 
+<dt><b>-h, --help</b></dt> 
+<dd>display help message  </dd>
+</dl> <h2>ACCESS CONTROL</h2>
+<p>There are two types of access control for the <b>tcsd</b>, access to the daemon's socket itself and access to specific commands internal to the <b>tcsd</b>. Access to the <b>tcsd</b>'s port should be controlled by the system administrator using firewall rules. If using iptables, the following rule will allow a specific host access to the tcsd:</p>
+<p># iptables -A INPUT -s $IP_ADDRESS -p tcp --destination-port 30003 -j ACCEPT</p>
+<p>Access to individual commands internal to the tcsd is configured by the <b>tcsd</b> configuration file's &quot;remote_ops&quot; directive. Each function call in the TCS API is reachable by a unique ordinal. Each labeled &quot;remote op&quot; actually defines a set of ordinals (usually more than one) necessary to accomplish the operation. So, for example, the &quot;random&quot; operation enables the ordinals for opening and closing a context, calling TCS_StirRandom and TCS_GetRandom, as well as TCS_FreeMemory. By default, connections from localhost will allow any ordinals.</p>
+ <h2>DATA FILES</h2>
+<p>TSS applications have access to 2 different kinds of 'persistent' storage. 'User' persistent storage has the lifetime of that of the application using it and therefore is destroyed when an application exits. User PS is controlled by the TSP of the application. 'System' persistent storage is controlled by the TCS and stays valid across application lifetimes, <b>tcsd</b> restarts and system resets. Data registered in system PS stays valid until an application requests that it be removed. User PS files are by default stored as /var/tpm/user.{pid} and the system PS file by default is /var/tpm/system.data. The system PS file is initially created when ownership of the TPM is first taken.</p>
+ <h2>CONFIGURATION</h2>
+<p><b>tcsd</b> configuration is stored by default in /etc/tcsd.conf</p>
+ <h2>DEBUG OUTPUT</h2>
 <p>If TrouSerS has been compiled with debugging enabled, the debugging output can be supressed by setting the TSS_DEBUG_OFF environment variable.</p>
-<h2>Device Drivers</h2>
-<p><code>tcsd</code> is compatible with the IBM Research TPM device driver available from <a rel="nofollow" href="http://ibmswtpm.sourceforge.net/">http://ibmswtpm.sourceforge.net/</a> and the TPM device driver available from <a rel="nofollow" href="http://sf.net/projects/tpmdd,">http://sf.net/projects/tpmdd,</a> which is also available in the upstream Linux kernel and many Linux distros.</p>
-<h2>Conforming To</h2>
-<p><code>tcsd</code> conforms to the Trusted Computing Group Software Specification version 1.1 Golden </p>
-<h2>See Also</h2>
-<p><code><a href="/docs/linux/man/5-tcsd-conf/">tcsd.conf</a></code>(5) </p>
-<h2>Author</h2>
+ <h2>DEVICE DRIVERS</h2>
+<p><b>tcsd</b> is compatible with the IBM Research TPM device driver available from http://ibmswtpm.sourceforge.net/ and the TPM device driver available from http://sf.net/projects/tpmdd, which is also available in the upstream Linux kernel and many Linux distros.</p>
+ <h2>CONFORMING TO</h2>
+<p><b>tcsd</b> conforms to the Trusted Computing Group Software Specification version 1.1 Golden</p>
+ <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/5-tcsd-conf/">tcsd.conf</a></b>(5)</p>
+ <h2>AUTHOR</h2>
 <p>Kent Yoder</p>
-<h2>Reporting Bugs</h2>
-<p>Report bugs to &lt;trousers-tech [at] lists.sf.net&gt;</p>
-</dl>
+ <h2>REPORTING BUGS</h2>
+<p>Report bugs to &lt;trousers-tech@lists.sf.net&gt;</p>

@@ -7,47 +7,29 @@ url: "/docs/linux/man/8-sss_seed/"
 description: "sss_seed – seed the SSSD cache with a user"
 ---
 
-<p>sss_seed &#8211; seed the SSSD cache with a user</p>
-<h2>Synopsis</h2>
-<dl>
-<dt> <code>sss_seed</code> [<i>options</i>] -D&nbsp;<i>DOMAIN</i> -n&nbsp;<i>USER</i></dt></dl>
-<h2>Description</h2>
-<p><code>sss_seed</code></p>
-<dd>seeds the SSSD cache with a user entry and temporary password. If a user entry is already present in the SSSD cache then the entry is updated with the temporary password. </dd>
-<h2>Options</h2>
-<p><code>-D</code>,<code>--domain</code> <i>DOMAIN</i></p>
-<dl>
-<dd>Provide the name of the domain in which the user is a member of. The domain is also used to retrieve user information. The domain must be configured in sssd.conf. The <i>DOMAIN</i> option must be provided. Information retrieved from the domain overrides what is provided in the options.</dd></dl>
-<p> <code>-n</code>,<code>--username</code> <i>USER</i></p>
-<dl>
-<dd>The username of the entry to be created or modified in the cache. The <i>USER</i> option must be provided.</dd></dl>
-<p> <code>-u</code>,<code>--uid</code> <i>UID</i></p>
-<dl>
-<dd>Set the UID of the user to <i>UID</i>.</dd></dl>
-<p> <code>-g</code>,<code>--gid</code> <i>GID</i></p>
-<dl>
-<dd>Set the GID of the user to <i>GID</i>.</dd></dl>
-<p> <code>-c</code>,<code>--gecos</code> <i>COMMENT</i></p>
-<dl>
-<dd>Any text string describing the user. Often used as the field for the user&#8217;s full name.</dd></dl>
-<p> <code>-h</code>,<code>--home</code> <i>HOME_DIR</i></p>
-<dl>
-<dd>Set the home directory of the user to <i>HOME_DIR</i>.</dd></dl>
-<p> <code>-s</code>,<code>--shell</code> <i>SHELL</i></p>
-<dl>
-<dd>Set the login shell of the user to <i>SHELL</i>.</dd></dl>
-<p> <code>-i</code>,<code>--interactive</code></p>
-<dl>
-<dd>Interactive mode for entering user information. This option will only prompt for information not provided in the options or retrieved from the domain.</dd></dl>
-<p> <code>-p</code>,<code>--password-file</code> <i>PASS_FILE</i></p>
-<dl>
-<dd>Specify file to read user&#8217;s password from. (if not specified password is prompted for)</dd></dl>
-<p> <code>-?</code>,<code>--help</code></p>
-<dl>
-<dd>Display help message and exit.</dd></dl>
-<h2>Notes</h2>
-<p>The length of the password (or the size of file specified with -p or --password-file option) must be less than or equal to PASS_MAX bytes (64 bytes on systems with no globally-defined PASS_MAX value). </p>
-<h2>See Also</h2>
-<p><code><a href="/docs/linux/man/8-sssd/">sssd</a></code>(8), <code><a href="/docs/linux/man/5-sssd-conf/">sssd.conf</a></code>(5), <code><a href="/docs/linux/man/5-sssd-ldap/">sssd-ldap</a></code>(5), <code><a href="/docs/linux/man/5-sssd-krb5/">sssd-krb5</a></code>(5), <code><a href="/docs/linux/man/5-sssd-simple/">sssd-simple</a></code>(5), <code><a href="/docs/linux/man/5-sssd-ipa/">sssd-ipa</a></code>(5), <code><a href="/docs/linux/man/5-sssd-ad/">sssd-ad</a></code>(5), <code><a href="/docs/linux/man/5-sssd-sudo/">sssd-sudo</a></code>(5),<code><a href="/docs/linux/man/8-sss_cache/">sss_cache</a></code>(8), <code><a href="/docs/linux/man/8-sss_debuglevel/">sss_debuglevel</a></code>(8), <code><a href="/docs/linux/man/8-sss_groupadd/">sss_groupadd</a></code>(8), <code><a href="/docs/linux/man/8-sss_groupdel/">sss_groupdel</a></code>(8), <code><a href="/docs/linux/man/8-sss_groupshow/">sss_groupshow</a></code>(8), <code><a href="/docs/linux/man/8-sss_groupmod/">sss_groupmod</a></code>(8), <code><a href="/docs/linux/man/8-sss_useradd/">sss_useradd</a></code>(8), <code><a href="/docs/linux/man/8-sss_userdel/">sss_userdel</a></code>(8), <code><a href="/docs/linux/man/8-sss_usermod/">sss_usermod</a></code>(8), <code><a href="/docs/linux/man/8-sss_obfuscate/">sss_obfuscate</a></code>(8), <code><a href="/docs/linux/man/8-sss_seed/">sss_seed</a></code>(8), <code><a href="/docs/linux/man/8-sssd_krb5_locator_plugin/">sssd_krb5_locator_plugin</a></code>(8), <code>sss_ssh_authorizedkeys</code>(8), <code>sss_ssh_knownhostsproxy</code>(8),<code><a href="/docs/linux/man/5-sssd-ifp/">sssd-ifp</a></code>(5),<code><a href="/docs/linux/man/8-pam_sss/">pam_sss</a></code>(8). <code><a href="/docs/linux/man/5-sss_rpcidmapd/">sss_rpcidmapd</a></code>(5)</p>
-<h2>Authors</h2>
-<p><code>The SSSD upstream -- <a rel="nofollow" href="http://fedorahosted.org/sssd">http://fedorahosted.org/sssd</a></code></p>
+<p>sss_seed – seed the SSSD cache with a user</p> <h2>SYNOPSIS</h2>
+<pre><code>sss_seed [options] -D DOMAIN -n USER</code></pre><h2>DESCRIPTION</h2>
+<p><b>sss_seed</b> seeds the SSSD cache with a user entry and temporary password. If a user entry is already present in the SSSD cache then the entry is updated with the temporary password.</p> <h2>OPTIONS</h2>
+<p><b>-D</b>,<b>--domain</b> <i>DOMAIN</i></p>
+<p>Provide the name of the domain in which the user is a member of. The domain is also used to retrieve user information. The domain must be configured in sssd.conf. The <i>DOMAIN</i> option must be provided. Information retrieved from the domain overrides what is provided in the options.</p>
+<p><b>-n</b>,<b>--username</b> <i>USER</i></p>
+<p>The username of the entry to be created or modified in the cache. The <i>USER</i> option must be provided.</p>
+<p><b>-u</b>,<b>--uid</b> <i>UID</i></p>
+<p>Set the UID of the user to <i>UID</i>.</p>
+<p><b>-g</b>,<b>--gid</b> <i>GID</i></p>
+<p>Set the GID of the user to <i>GID</i>.</p>
+<p><b>-c</b>,<b>--gecos</b> <i>COMMENT</i></p>
+<p>Any text string describing the user. Often used as the field for the user's full name.</p>
+<p><b>-h</b>,<b>--home</b> <i>HOME_DIR</i></p>
+<p>Set the home directory of the user to <i>HOME_DIR</i>.</p>
+<p><b>-s</b>,<b>--shell</b> <i>SHELL</i></p>
+<p>Set the login shell of the user to <i>SHELL</i>.</p>
+<p><b>-i</b>,<b>--interactive</b></p>
+<p>Interactive mode for entering user information. This option will only prompt for information not provided in the options or retrieved from the domain.</p>
+<p><b>-p</b>,<b>--password-file</b> <i>PASS_FILE</i></p>
+<p>Specify file to read user's password from. (if not specified password is prompted for)</p>
+<p><b>-?</b>,<b>--help</b></p>
+<p>Display help message and exit.</p> <h2>NOTES</h2>
+<p>The length of the password (or the size of file specified with -p or --password-file option) must be less than or equal to PASS_MAX bytes (64 bytes on systems with no globally-defined PASS_MAX value).</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/8-sssd/">sssd</a></b>(8), <b><a href="/docs/linux/man/5-sssd-conf/">sssd.conf</a></b>(5), <b><a href="/docs/linux/man/5-sssd-ldap/">sssd-ldap</a></b>(5), <b>sssd-ldap-attributes</b>(5), <b><a href="/docs/linux/man/5-sssd-krb5/">sssd-krb5</a></b>(5), <b><a href="/docs/linux/man/5-sssd-simple/">sssd-simple</a></b>(5), <b><a href="/docs/linux/man/5-sssd-ipa/">sssd-ipa</a></b>(5), <b><a href="/docs/linux/man/5-sssd-ad/">sssd-ad</a></b>(5), <b>sssd-idp</b>(5), <b><a href="/docs/linux/man/5-sssd-sudo/">sssd-sudo</a></b>(5), <b>sssd-session-recording</b>(5), <b><a href="/docs/linux/man/8-sss_cache/">sss_cache</a></b>(8), <b><a href="/docs/linux/man/8-sss_debuglevel/">sss_debuglevel</a></b>(8), <b><a href="/docs/linux/man/8-sss_obfuscate/">sss_obfuscate</a></b>(8), <b><a href="/docs/linux/man/8-sss_seed/">sss_seed</a></b>(8), <b><a href="/docs/linux/man/8-sssd_krb5_locator_plugin/">sssd_krb5_locator_plugin</a></b>(8), <b><a href="/docs/linux/man/1-sss_ssh_authorizedkeys/">sss_ssh_authorizedkeys</a></b>(1), <b>sss_ssh_knownhosts</b>(1), <b><a href="/docs/linux/man/5-sssd-ifp/">sssd-ifp</a></b>(5), <b><a href="/docs/linux/man/8-pam_sss/">pam_sss</a></b>(8). <b><a href="/docs/linux/man/5-sss_rpcidmapd/">sss_rpcidmapd</a></b>(5) <b>sssd-systemtap</b>(5)</p> <h2>AUTHORS</h2>
+<p><b>The SSSD upstream - https://github.com/SSSD/sssd/</b></p>
