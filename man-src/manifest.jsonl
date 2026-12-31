@@ -50853,7 +50853,7 @@
 {"id": 345752, "section": "8", "name": "kdb5_util", "url": "/docs/linux/man/8-kdb5_util/", "title": "kdb5_util(8)", "description": "kdb5_util – Kerberos database maintenance utility"}
 {"id": 345753, "section": "8", "name": "kdc", "url": "/docs/linux/man/8-kdc/", "title": "kdc(8)", "description": "kdc – Kerberos 5 server"}
 {"id": 345754, "section": "8", "name": "kded4", "url": "/docs/linux/man/8-kded4/", "title": "kded4(8)", "description": "kded4 – KDE daemon – triggers Sycoca database updates when needed."}
-{"id": 345755, "section": "8", "name": "kded5", "url": "/docs/linux/man/8-kded5/", "title": "kded5(8)", "description": "kded5 – KDE daemon – triggers Sycoca database updates when needed."}
+{"id": 345755, "section": "8", "name": "kded5", "url": "/docs/linux/man/8-kded5/", "title": "kded5(8)", "description": "kded5 – KDE daemon - triggers Sycoca database updates when needed."}
 {"id": 345756, "section": "8", "name": "kdeinit4", "url": "/docs/linux/man/8-kdeinit4/", "title": "kdeinit4(8)", "description": "kdeinit4 – KDE process launcher."}
 {"id": 345757, "section": "8", "name": "kdeinit5", "url": "/docs/linux/man/8-kdeinit5/", "title": "kdeinit5(8)", "description": "kdeinit5 – Launcher for applications built with kdeinit support, and for KIO slaves."}
 {"id": 345758, "section": "8", "name": "kdigest", "url": "/docs/linux/man/8-kdigest/", "title": "kdigest(8)", "description": "kdigest – userland tool to access digest interface in the KDC"}
@@ -50901,8 +50901,8 @@
 {"id": 345800, "section": "8", "name": "knotd", "url": "/docs/linux/man/8-knotd/", "title": "knotd(8)", "description": "knotd – Knot DNS server daemon"}
 {"id": 345801, "section": "8", "name": "kpartx", "url": "/docs/linux/man/8-kpartx/", "title": "kpartx(8)", "description": "kpartx – Create device maps from partition tables."}
 {"id": 345802, "section": "8", "name": "kpasswdd", "url": "/docs/linux/man/8-kpasswdd/", "title": "kpasswdd(8)", "description": "kpasswdd – Kerberos 5 password changing server"}
-{"id": 345803, "section": "8", "name": "kprop", "url": "/docs/linux/man/8-kprop/", "title": "kprop(8)", "description": "kprop – propagate a Kerberos V5 principal database to a slave server"}
-{"id": 345804, "section": "8", "name": "kpropd", "url": "/docs/linux/man/8-kpropd/", "title": "kpropd(8)", "description": "kpropd – Kerberos V5 slave KDC update server"}
+{"id": 345803, "section": "8", "name": "kprop", "url": "/docs/linux/man/8-kprop/", "title": "kprop(8)", "description": "kprop – propagate a Kerberos V5 principal database to a replica server"}
+{"id": 345804, "section": "8", "name": "kpropd", "url": "/docs/linux/man/8-kpropd/", "title": "kpropd(8)", "description": "kpropd – Kerberos V5 replica KDC update server"}
 {"id": 345805, "section": "8", "name": "kpropd_selinux", "url": "/docs/linux/man/8-kpropd_selinux/", "title": "kpropd_selinux(8)", "description": "kpropd_selinux – Security Enhanced Linux Policy for the kpropd processes"}
 {"id": 345806, "section": "8", "name": "kproplog", "url": "/docs/linux/man/8-kproplog/", "title": "kproplog(8)", "description": "kproplog – display the contents of the Kerberos principal update log"}
 {"id": 345807, "section": "8", "name": "krb5kdc", "url": "/docs/linux/man/8-krb5kdc/", "title": "krb5kdc(8)", "description": "krb5kdc – Kerberos V5 KDC"}
@@ -50950,7 +50950,7 @@
 {"id": 345849, "section": "8", "name": "libntfs", "url": "/docs/linux/man/8-libntfs/", "title": "libntfs(8)", "description": "libntfs – library for accessing and managing NTFS volumes"}
 {"id": 345850, "section": "8", "name": "libra_selinux", "url": "/docs/linux/man/8-libra_selinux/", "title": "libra_selinux(8)", "description": "libra_selinux – Security Enhanced Linux Policy for the libra processes"}
 {"id": 345851, "section": "8", "name": "libvirt_selinux", "url": "/docs/linux/man/8-libvirt_selinux/", "title": "libvirt_selinux(8)", "description": "virtd_selinux – Security Enhanced Linux Policy for the virtd processes"}
-{"id": 345852, "section": "8", "name": "libvirtd", "url": "/docs/linux/man/8-libvirtd/", "title": "libvirtd(8)", "description": "libvirtd – libvirtd management daemon"}
+{"id": 345852, "section": "8", "name": "libvirtd", "url": "/docs/linux/man/8-libvirtd/", "title": "libvirtd(8)", "description": "libvirtd – libvirt management daemon"}
 {"id": 345853, "section": "8", "name": "liebert-esp2", "url": "/docs/linux/man/8-liebert-esp2/", "title": "liebert-esp2(8)", "description": "liebert-esp2 – Driver for Liebert UPS, using the ESP-II serial protocol"}
 {"id": 345854, "section": "8", "name": "liebert", "url": "/docs/linux/man/8-liebert/", "title": "liebert(8)", "description": "liebert – Driver for Liebert contact-closure UPS equipment"}
 {"id": 345855, "section": "8", "name": "liebertgxt2", "url": "/docs/linux/man/8-liebertgxt2/", "title": "liebertgxt2(8)", "description": "liebertgxt2 – Driver for Liebert GXT2 UPS, using the ESP2 serial protocol"}
@@ -50976,7 +50976,7 @@
 {"id": 345875, "section": "8", "name": "lldptool-vdp", "url": "/docs/linux/man/8-lldptool-vdp/", "title": "lldptool-vdp(8)", "description": "vdp – Show / manipulate VDP TLV configuration"}
 {"id": 345876, "section": "8", "name": "lldptool", "url": "/docs/linux/man/8-lldptool/", "title": "lldptool(8)", "description": "lldptool – manage the LLDP settings and status of lldpad"}
 {"id": 345877, "section": "8", "name": "lmtp", "url": "/docs/linux/man/8-lmtp/", "title": "lmtp(8)", "description": "smtp, lmtp – Postfix SMTP+LMTP client"}
-{"id": 345878, "section": "8", "name": "lmtpd", "url": "/docs/linux/man/8-lmtpd/", "title": "lmtpd(8)", "description": "lmtpd – LMTP server process"}
+{"id": 345878, "section": "8", "name": "lmtpd", "url": "/docs/linux/man/8-lmtpd/", "title": "lmtpd(8)", "description": "lmtpd – local mail transfer protocol daemon."}
 {"id": 345879, "section": "8", "name": "lnstat", "url": "/docs/linux/man/8-lnstat/", "title": "lnstat(8)", "description": "lnstat – unified Linux network statistics"}
 {"id": 345880, "section": "8", "name": "load_policy", "url": "/docs/linux/man/8-load_policy/", "title": "load_policy(8)", "description": "load_policy – load a new SELinux policy into the kernel"}
 {"id": 345881, "section": "8", "name": "load_policy_selinux", "url": "/docs/linux/man/8-load_policy_selinux/", "title": "load_policy_selinux(8)", "description": "load_policy_selinux – Security Enhanced Linux Policy for the load_policy processes"}
@@ -51051,8 +51051,8 @@
 {"id": 345950, "section": "8", "name": "lvmdiskscan", "url": "/docs/linux/man/8-lvmdiskscan/", "title": "lvmdiskscan(8)", "description": "lvmdiskscan – List devices that may be used as physical volumes"}
 {"id": 345951, "section": "8", "name": "lvmdump", "url": "/docs/linux/man/8-lvmdump/", "title": "lvmdump(8)", "description": "lvmdump – create lvm2 information dumps for diagnostic purposes"}
 {"id": 345952, "section": "8", "name": "lvmetad", "url": "/docs/linux/man/8-lvmetad/", "title": "lvmetad(8)", "description": "lvmetad — LVM metadata cache daemon"}
-{"id": 345953, "section": "8", "name": "lvmlockctl", "url": "/docs/linux/man/8-lvmlockctl/", "title": "lvmlockctl(8)", "description": "lvmlockctl — Control for lvmlockd"}
-{"id": 345954, "section": "8", "name": "lvmlockd", "url": "/docs/linux/man/8-lvmlockd/", "title": "lvmlockd(8)", "description": "lvmlockd — LVM locking daemon"}
+{"id": 345953, "section": "8", "name": "lvmlockctl", "url": "/docs/linux/man/8-lvmlockctl/", "title": "lvmlockctl(8)", "description": "lvmlockctl – Control for lvmlockd"}
+{"id": 345954, "section": "8", "name": "lvmlockd", "url": "/docs/linux/man/8-lvmlockd/", "title": "lvmlockd(8)", "description": "lvmlockd – LVM locking daemon"}
 {"id": 345955, "section": "8", "name": "lvmpolld", "url": "/docs/linux/man/8-lvmpolld/", "title": "lvmpolld(8)", "description": "lvmpolld – LVM poll daemon"}
 {"id": 345956, "section": "8", "name": "lvmsadc", "url": "/docs/linux/man/8-lvmsadc/", "title": "lvmsadc(8)", "description": "lvmsadc – LVM system activity data collector"}
 {"id": 345957, "section": "8", "name": "lvmsar", "url": "/docs/linux/man/8-lvmsar/", "title": "lvmsar(8)", "description": "lvmsar – LVM system activity reporter"}
@@ -51106,7 +51106,7 @@
 {"id": 346005, "section": "8", "name": "mce-inject", "url": "/docs/linux/man/8-mce-inject/", "title": "mce-inject(8)", "description": ""}
 {"id": 346006, "section": "8", "name": "mcelog", "url": "/docs/linux/man/8-mcelog/", "title": "mcelog(8)", "description": "mcelog – Decode kernel machine check log on x86 machines"}
 {"id": 346007, "section": "8", "name": "mcelog_selinux", "url": "/docs/linux/man/8-mcelog_selinux/", "title": "mcelog_selinux(8)", "description": "mcelog_selinux – Security Enhanced Linux Policy for the mcelog processes"}
-{"id": 346008, "section": "8", "name": "mcs", "url": "/docs/linux/man/8-mcs/", "title": "mcs(8)", "description": ""}
+{"id": 346008, "section": "8", "name": "mcs", "url": "/docs/linux/man/8-mcs/", "title": "mcs(8)", "description": "mcs – Multi-Category System"}
 {"id": 346009, "section": "8", "name": "mcstransd", "url": "/docs/linux/man/8-mcstransd/", "title": "mcstransd(8)", "description": "mcstransd – MCS (Multiple Category System) daemon. Translates SELinux MCS/MLS labels to human readable form."}
 {"id": 346010, "section": "8", "name": "md-mx-ctrl", "url": "/docs/linux/man/8-md-mx-ctrl/", "title": "md-mx-ctrl(8)", "description": "md-mx-ctrl – Control mimedefang-multiplexor"}
 {"id": 346011, "section": "8", "name": "mdadm", "url": "/docs/linux/man/8-mdadm/", "title": "mdadm(8)", "description": "mdadm – manage MD devices aka Linux Software RAID"}
@@ -51147,7 +51147,7 @@
 {"id": 346046, "section": "8", "name": "mimedefang-pl", "url": "/docs/linux/man/8-mimedefang-pl/", "title": "mimedefang-pl(8)", "description": "mimedefang.pl – Perl script to scan MIME messages."}
 {"id": 346047, "section": "8", "name": "mingetty", "url": "/docs/linux/man/8-mingetty/", "title": "mingetty(8)", "description": "mingetty – minimal getty for consoles"}
 {"id": 346048, "section": "8", "name": "minidlna_selinux", "url": "/docs/linux/man/8-minidlna_selinux/", "title": "minidlna_selinux(8)", "description": "minidlna_selinux – Security Enhanced Linux Policy for the minidlna processes"}
-{"id": 346049, "section": "8", "name": "minidlnad", "url": "/docs/linux/man/8-minidlnad/", "title": "minidlnad(8)", "description": "minidlnad – MiniDLNA DLNA/UPnP-AV Server"}
+{"id": 346049, "section": "8", "name": "minidlnad", "url": "/docs/linux/man/8-minidlnad/", "title": "minidlnad(8)", "description": "minidlnad – lightweight DLNA/UPnP-AV server"}
 {"id": 346050, "section": "8", "name": "minissdpd_selinux", "url": "/docs/linux/man/8-minissdpd_selinux/", "title": "minissdpd_selinux(8)", "description": "minissdpd_selinux – Security Enhanced Linux Policy for the minissdpd processes"}
 {"id": 346051, "section": "8", "name": "mip6d_selinux", "url": "/docs/linux/man/8-mip6d_selinux/", "title": "mip6d_selinux(8)", "description": "mip6d_selinux – Security Enhanced Linux Policy for the mip6d processes"}
 {"id": 346052, "section": "8", "name": "miredo-checkconf", "url": "/docs/linux/man/8-miredo-checkconf/", "title": "miredo-checkconf(8)", "description": "miredo-checkconf – Miredo configuration file syntax checking tool"}
@@ -51302,7 +51302,7 @@
 {"id": 346201, "section": "8", "name": "namespace_init_selinux", "url": "/docs/linux/man/8-namespace_init_selinux/", "title": "namespace_init_selinux(8)", "description": "namespace_init_selinux – Security Enhanced Linux Policy for the namespace_init processes"}
 {"id": 346202, "section": "8", "name": "namespace_selinux", "url": "/docs/linux/man/8-namespace_selinux/", "title": "namespace_selinux(8)", "description": "namespace_selinux – Security Enhanced Linux Policy for the namespace processes"}
 {"id": 346203, "section": "8", "name": "nash", "url": "/docs/linux/man/8-nash/", "title": "nash(8)", "description": "nash – script interpretor to interpret linuxrc images"}
-{"id": 346204, "section": "8", "name": "nbd-client", "url": "/docs/linux/man/8-nbd-client/", "title": "nbd-client(8)", "description": "nbd-client – connect to a server running"}
+{"id": 346204, "section": "8", "name": "nbd-client", "url": "/docs/linux/man/8-nbd-client/", "title": "nbd-client(8)", "description": "nbd-client – connect to a server running nbd-server(1), to use its exported block device"}
 {"id": 346205, "section": "8", "name": "ncftool_selinux", "url": "/docs/linux/man/8-ncftool_selinux/", "title": "ncftool_selinux(8)", "description": "ncftool_selinux – Security Enhanced Linux Policy for the ncftool processes"}
 {"id": 346206, "section": "8", "name": "ncidd", "url": "/docs/linux/man/8-ncidd/", "title": "ncidd(8)", "description": "ncidd – Network Caller ID Server"}
 {"id": 346207, "section": "8", "name": "ncidsip", "url": "/docs/linux/man/8-ncidsip/", "title": "ncidsip(8)", "description": "ncidsip – Inject CID info by snooping SIP invites"}
@@ -51315,7 +51315,7 @@
 {"id": 346214, "section": "8", "name": "ndisc6", "url": "/docs/linux/man/8-ndisc6/", "title": "ndisc6(8)", "description": "ndisc6 – ICMPv6 Neighbor Discovery tool"}
 {"id": 346215, "section": "8", "name": "ndiswrapper-1", "url": "/docs/linux/man/8-ndiswrapper-1/", "title": "ndiswrapper-1(8)", "description": "ndiswrapper – Linux kernel module and user space tool to load and run Windows XP drivers for wireless cards"}
 {"id": 346216, "section": "8", "name": "ndiswrapper", "url": "/docs/linux/man/8-ndiswrapper/", "title": "ndiswrapper(8)", "description": "ndiswrapper – install/modify/remove ndis driver (wrapper)"}
-{"id": 346217, "section": "8", "name": "ndptool", "url": "/docs/linux/man/8-ndptool/", "title": "ndptool(8)", "description": "ndptool — Neighbor Discovery Protocol tool"}
+{"id": 346217, "section": "8", "name": "ndptool", "url": "/docs/linux/man/8-ndptool/", "title": "ndptool(8)", "description": "ndptool – Neighbor Discovery Protocol tool"}
 {"id": 346218, "section": "8", "name": "negotiate_kerberos_auth", "url": "/docs/linux/man/8-negotiate_kerberos_auth/", "title": "negotiate_kerberos_auth(8)", "description": "negotiate_kerberos_auth – Squid kerberos based authentication helper"}
 {"id": 346219, "section": "8", "name": "nepomukserver", "url": "/docs/linux/man/8-nepomukserver/", "title": "nepomukserver(8)", "description": "nepomukserver – KDE daemon – The Nepomuk server application."}
 {"id": 346220, "section": "8", "name": "nepomukservicestub", "url": "/docs/linux/man/8-nepomukservicestub/", "title": "nepomukservicestub(8)", "description": "nepomukservicestub – KDE wrapper around Nepomuk service plugins."}
@@ -51427,7 +51427,7 @@
 {"id": 346326, "section": "8", "name": "ns-inactivate-pl", "url": "/docs/linux/man/8-ns-inactivate-pl/", "title": "ns-inactivate-pl(8)", "description": "ns-inactivate.pl – Directory Server perl script for inactivating entries."}
 {"id": 346327, "section": "8", "name": "ns-newpwpolicy-pl", "url": "/docs/linux/man/8-ns-newpwpolicy-pl/", "title": "ns-newpwpolicy-pl(8)", "description": "ns-newpwpolicy.pl – Directory Server perl script for preparing new password policies."}
 {"id": 346328, "section": "8", "name": "ns-slapd", "url": "/docs/linux/man/8-ns-slapd/", "title": "ns-slapd(8)", "description": "ns‐slapd – The main Directory Server daemon"}
-{"id": 346329, "section": "8", "name": "nscd", "url": "/docs/linux/man/8-nscd/", "title": "nscd(8)", "description": "nscd – name service cache daemon"}
+{"id": 346329, "section": "8", "name": "nscd", "url": "/docs/linux/man/8-nscd/", "title": "nscd(8)", "description": "nscd – name service caching daemon"}
 {"id": 346330, "section": "8", "name": "nscd_selinux", "url": "/docs/linux/man/8-nscd_selinux/", "title": "nscd_selinux(8)", "description": "nscd_selinux – Security Enhanced Linux Policy for the nscd processes"}
 {"id": 346331, "section": "8", "name": "nsd-checkconf", "url": "/docs/linux/man/8-nsd-checkconf/", "title": "nsd-checkconf(8)", "description": "nsd-checkconf – NSD configuration file checker."}
 {"id": 346332, "section": "8", "name": "nsd-checkzone", "url": "/docs/linux/man/8-nsd-checkzone/", "title": "nsd-checkzone(8)", "description": "nsd-checkzone – NSD zone file syntax checker."}
@@ -51458,7 +51458,7 @@
 {"id": 346357, "section": "8", "name": "nsec3hash", "url": "/docs/linux/man/8-nsec3hash/", "title": "nsec3hash(8)", "description": "nsec3hash – generate NSEC3 hash"}
 {"id": 346358, "section": "8", "name": "nslcd", "url": "/docs/linux/man/8-nslcd/", "title": "nslcd(8)", "description": "nslcd – local LDAP name service daemon"}
 {"id": 346359, "section": "8", "name": "nslcd_selinux", "url": "/docs/linux/man/8-nslcd_selinux/", "title": "nslcd_selinux(8)", "description": "nslcd_selinux – Security Enhanced Linux Policy for the nslcd processes"}
-{"id": 346360, "section": "8", "name": "nss-myhostname", "url": "/docs/linux/man/8-nss-myhostname/", "title": "nss-myhostname(8)", "description": "nss-myhostname, libnss_myhostname.so.2 – Provide hostname resolution for the locally configured system hostname."}
+{"id": 346360, "section": "8", "name": "nss-myhostname", "url": "/docs/linux/man/8-nss-myhostname/", "title": "nss-myhostname(8)", "description": "nss-myhostname, libnss_myhostname.so.2 – Hostname resolution for the locally configured system hostname"}
 {"id": 346361, "section": "8", "name": "nss-mymachines", "url": "/docs/linux/man/8-nss-mymachines/", "title": "nss-mymachines(8)", "description": "nss-mymachines, libnss_mymachines.so.2 – Provide hostname resolution for local container instances."}
 {"id": 346362, "section": "8", "name": "nss-systemd", "url": "/docs/linux/man/8-nss-systemd/", "title": "nss-systemd(8)", "description": "nss-systemd, libnss_systemd.so.2 – UNIX user and group name resolution for user/group lookup via Varlink"}
 {"id": 346363, "section": "8", "name": "nss_pcache", "url": "/docs/linux/man/8-nss_pcache/", "title": "nss_pcache(8)", "description": "nss_pcache – Helper program used to store token password pins"}

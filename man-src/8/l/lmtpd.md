@@ -5,33 +5,99 @@ name: "lmtpd"
 section: "8"
 letter: "l"
 url: "/docs/linux/man/8-lmtpd/"
-description: "lmtpd – LMTP server process"
+description: "lmtpd – local mail transfer protocol daemon."
 ---
 
-<p>&nbsp;*</p>
-
-<p>lmtpd &#8211; LMTP server process</p>
-<h2>Synopsis</h2>
-<p><code>lmtpd</code> [ <code>-C</code> <i>config-file</i> ] [ <code>-U</code> <i>uses</i> ] [ <code>-T</code> <i>timeout</i> ] [ <code>-D</code> ] </p>
-<p>[ <code>-a</code> ]</p>
-<h2>Description</h2>
-<p><i>Lmtpd</i> is an LMTP server used to deliver mail to the IMAP mailstore. It accepts commands on its standard input and responds on its standard output. It MUST be invoked by <i><a href="/docs/linux/man/8-master/">master</a></i>(8) with those descriptors attached to a remote client connection. </p>
-<p> <i>Lmtpd</i> reads its configuration options out of the <i><a href="/docs/linux/man/5-imapd-conf/">imapd.conf</a></i>(5) file unless specified otherwise by <code>-C</code>.</p>
-<h2>Options</h2>
-<dl>
-<dt><code>-C</code><i> config-file</i></dt>
-<dd>Read configuration options from <i>config-file</i>.</dd>
-<dt><code>-U</code><i> uses</i></dt>
-<dd>The maximum number of times that the process should be used for new connections before shutting down. The default is 250.</dd>
-<dt><code>-T</code><i> timeout</i></dt>
-<dd>The number of seconds that the process will wait for a new connection before shutting down. Note that a value of 0 (zero) will disable the timeout. The default is 60.</dd>
-<dt><code>-D</code></dt>
-<dd>Run external debugger specified in debug_command.</dd>
-<dt><code>-a</code></dt>
-<dd>Preauthorize connections initiated on an internet socket, instead of requiring LMTP AUTH. This should only be used for connections coming from trusted hosts.</dd></dl>
-<h2>Files</h2>
-<dl>
-<dt><code>/etc/imapd.conf</code></dt>
+<p>lmtpd – local mail transfer protocol daemon.</p> <h2>SYNOPSIS</h2>
+<pre><code>lmtpd [OPTION...]</code></pre><h2>DESCRIPTION</h2>
+<p>GNU lmtpd <b>--</b> local mail transfer protocol daemon.</p>
+<dl> 
+ 
+<dd>General options</dd>
 </dl>
-<h2>See Also</h2>
-<p><code><a href="/docs/linux/man/5-imapd-conf/">imapd.conf</a>(5)</code>, <code><a href="/docs/linux/man/8-cyrus-master/">cyrus-master</a>(8)</code> </p>
+<dl> 
+<dt><b>-d</b>, <b>--daemon</b>[=<i>NUMBER</i>]</dt> 
+<dd>runs in daemon mode with a maximum of NUMBER children</dd> 
+<dt><b>--[no-]foreground</b></dt> 
+<dd>remain in foreground</dd> 
+<dt><b>-i</b>, <b>--[no-]inetd</b></dt> 
+<dd>run in inetd mode</dd> 
+<dt><b>--stderr</b></dt> 
+<dd>log to standard error</dd> 
+<dt><b>--[no-]transcript</b></dt> 
+<dd>enable session transcript</dd>
+<dd>Global debugging settings</dd></dl>
+<dl> 
+<dt><b>--debug-level</b>=<i>LEVEL</i></dt> 
+<dd>set Mailutils debugging level</dd>
+</dl>
+<p><b>--[no-]debug-line-info</b> show source info with debugging messages</p>
+<dl> 
+<dt><b>--log-facility</b>=<i>FACILITY</i></dt> 
+<dd>output logs to syslog FACILITY</dd> 
+<dt><b>-M</b>, <b>--mailer</b>=<i>MAILER</i></dt> 
+<dd>use specified URL as the default mailer</dd>
+<dd>Sieve options</dd></dl>
+<dl> 
+<dt><b>--clear-include-path</b></dt> 
+<dd>clear Sieve include path</dd> 
+<dt><b>--clear-library-path</b>, <b>--clearpath</b></dt> 
+<dd>clear Sieve library path</dd> 
+<dt><b>-I</b>, <b>--includedir</b>=<i>DIR</i></dt> 
+<dd>append DIR to the list of directories searched for include files</dd> 
+<dt><b>-L</b>, <b>--libdir</b>=<i>DIR</i></dt> 
+<dd>append DIR to the list of directories searched for library files</dd> 
+<dt><b>--libdir-prefix</b>=<i>DIR</i></dt> 
+<dd>add DIR to the beginning of the list of directories searched for library files</dd>
+<dd>Delivery options</dd></dl>
+<dl> 
+<dt><b>-f</b>, <b>-r</b>, <b>--from</b>=<i>EMAIL</i></dt> 
+<dd>specify the sender's name</dd>
+<dd>Scripting options</dd></dl>
+<dl> 
+<dt><b>-l</b>, <b>--language</b>=<i>STRING</i></dt> 
+<dd>define scripting language for the next <b>--script</b> option</dd> 
+<dt><b>--message-id-header</b>=<i>STRING</i></dt> 
+<dd>use this header to identify messages when logging Sieve actions</dd> 
+<dt><b>-s</b>, <b>--script</b>=<i>PATTERN</i></dt> 
+<dd>set name pattern for user-defined mail filter</dd> 
+<dt><b>-x</b>, <b>--script-debug</b>=<i>FLAGS</i></dt> 
+<dd>enable script debugging; FLAGS are: g - guile stack traces t - sieve trace (MU_SIEVE_DEBUG_TRACE) i - sieve instructions trace (MU_SIEVE_DEBUG_INSTR) l - sieve action logs</dd>
+<dd>Configuration handling</dd></dl>
+<dl> 
+<dt><b>--config-file</b>=<i>FILE</i></dt> 
+<dd>load this configuration file; implies <b>--no-config</b></dd> 
+<dt><b>--config-lint</b></dt> 
+<dd>check configuration file syntax and exit</dd> 
+<dt><b>--config-verbose</b></dt> 
+<dd>verbosely log parsing of the configuration files</dd> 
+<dt><b>--no-config</b></dt> 
+<dd>do not load site and user configuration files</dd> 
+<dt><b>--no-site-config</b></dt> 
+<dd>do not load site-wide configuration file</dd> 
+<dt><b>--no-user-config</b></dt> 
+<dd>do not load user configuration file</dd> 
+<dt><b>--set</b>=<i>PARAM=VALUE</i></dt> 
+<dd>set configuration parameter</dd>
+<dd>Informational options</dd></dl>
+<dl> 
+<dt><b>--config-help</b></dt> 
+<dd>show configuration file summary</dd> 
+<dt><b>--show-config-options</b></dt> 
+<dd>show compilation options</dd> 
+<dt>-?, <b>--help</b></dt> 
+<dd>give this help list</dd> 
+<dt><b>--usage</b></dt> 
+<dd>give a short usage message</dd> 
+<dt><b>-V</b>, <b>--version</b></dt> 
+<dd>print program version</dd>
+</dl>
+<p>Mandatory or optional arguments to long options are also mandatory or optional for any corresponding short options.</p> <h2>REPORTING BUGS</h2>
+<p>Report bugs to &lt;bug-mailutils@gnu.org&gt;. <br/> GNU Mailutils home page: &lt;http://mailutils.org&gt; <br/> General help using GNU software: &lt;http://www.gnu.org/gethelp/&gt;</p> <h2>COPYRIGHT</h2>
+<p>Copyright © 2007-2025 Free Software Foundation, inc. License GPLv3+: GNU GPL version 3 or later &lt;http://gnu.org/licenses/gpl.html&gt; <br/> This is free software: you are free to change and redistribute it. There is NO WARRANTY, to the extent permitted by law.</p> <h2>SEE ALSO</h2>
+<p>The complete GNU mailutils documentation is maintained as a Texinfo manual. If the <b>mailutils-doc</b> package is installed, the command</p>
+<dl> 
+ 
+<dd><b>info mailutils</b></dd>
+</dl>
+<p>should give you access to the complete manual. <br/> You can also find this manual online in the GNU mailutils webpage: <br/> https://www.gnu.org/software/mailutils/manual/index.html. <br/> Please note this manpage was automatically generated by the Debian mailutils packagers. Do not file bugs for its content to the GNU Mailutils upstream authors.</p>

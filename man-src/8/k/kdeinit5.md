@@ -7,73 +7,44 @@ url: "/docs/linux/man/8-kdeinit5/"
 description: "kdeinit5 – Launcher for applications built with kdeinit support, and for KIO slaves."
 ---
 
-<p>kdeinit5 &#8211; Launcher for applications built with kdeinit support, and for KIO slaves.</p>
-<h2>Synopsis</h2>
-<dl>
-<dt> <code>kdeinit5</code> [--help] [[--no-fork] | [--no-kded] | [--suicide]] [[+programs] | [programs]]</dt></dl>
-<h2>Description</h2>
-<dd>kdeinit5 is a process launcher somewhat similar to the famous <code>init</code> used for booting UNIX. It executes KDE programs and kdeinit loadable modules (KLMs) starting them more efficiently. </dd>
-<p> Using kdeinit5 to launch KDE applications makes starting a typical KDE application a couple times faster and reduces memory consumption by a substantial amount. </p>
-<p> kdeinit5 is linked against all libraries a standard KDE application needs. With this technique, starting an application becomes much faster because now only the application itself needs to be linked whereas otherwise both the application as well as all the libraries it uses need to be linked.</p>
-<h2>Disadvantages</h2>
-<p>The process name of applications started via kdeinit5 is &quot;kdeinit5&quot;. This problem can be corrected to a degree by changing the application name as shown by <code>ps</code>. However, applications like <code>killall</code> will only see kdeinit5 as the process name. To workaround this, use <code>kdekillall</code> (from kdesdk/scripts) for applications started via kdeinit5.</p>
-<h2>Options</h2>
-<p><code>--help</code></p>
-<dl>
-<dd>Show help about options</dd></dl>
-<p> <code>--no-fork</code></p>
-<dl>
-<dd>Do not fork, i.e. do not exit until all the executed programs ends</dd></dl>
-<p> <code>--no-kded</code></p>
-<dl>
-<dd>Do not start kded</dd></dl>
-<p> <code>--suicide</code></p>
-<dl>
-<dd>Terminate when no KDE applications are left running</dd></dl>
-<p> <code>+programs</code></p>
-<dl>
-<dd>runs the programs handling requests</dd></dl>
-<p> <code>programs</code></p>
-<dl>
-<dd>runs the programs without handling requests</dd></dl>
-<h2>Usage</h2>
-<p>A standard way to run this program is by simply specifying the following command at the prompt <code>kdeinit5</code><code> program</code> or <code>kdeinit5</code><code> +program </code></p>
-<h2>Files</h2>
+<p>kdeinit5 – Launcher for applications built with kdeinit support, and for KIO slaves.</p> <h2>SYNOPSIS</h2>
+<pre><code>kdeinit5 [--help] [[--no-fork] | [--no-kded] | [--suicide]] [[+programs] | [programs]]</code></pre><h2>DESCRIPTION</h2>
+<p>kdeinit5 is a process launcher somewhat similar to the famous <b>init</b> used for booting UNIX. It executes KDE programs and kdeinit loadable modules (KLMs) starting them more efficiently.</p>
+<p>Using kdeinit5 to launch KDE applications makes starting a typical KDE application a couple times faster and reduces memory consumption by a substantial amount.</p>
+<p>kdeinit5 is linked against all libraries a standard KDE application needs. With this technique, starting an application becomes much faster because now only the application itself needs to be linked whereas otherwise both the application as well as all the libraries it uses need to be linked.</p> <h2>DISADVANTAGES</h2>
+<p>The process name of applications started via kdeinit5 is &quot;kdeinit5&quot;. This problem can be corrected to a degree by changing the application name as shown by <b>ps</b>. However, applications like <b>killall</b> will only see kdeinit5 as the process name. To workaround this, use <b>kdekillall</b> (from kdesdk/scripts) for applications started via kdeinit5.</p> <h2>OPTIONS</h2>
+<p><b>--help</b></p>
+<p>Show help about options</p>
+<p><b>--no-fork</b></p>
+<p>Do not fork, i.e. do not exit until all the executed programs ends</p>
+<p><b>--no-kded</b></p>
+<p>Do not start kded</p>
+<p><b>--suicide</b></p>
+<p>Terminate when no KDE applications are left running</p>
+<p><b>+programs</b></p>
+<p>runs the programs handling requests</p>
+<p><b>programs</b></p>
+<p>runs the programs without handling requests</p> <h2>USAGE</h2>
+<p>A standard way to run this program is by simply specifying the following command at the prompt <b></b><b>kdeinit5</b><b> program</b> or <b></b><b>kdeinit5</b><b> +program </b></p> <h2>FILES</h2>
 <p>/tmp/kde-$USER/kdeinit5_$INSTANCE</p>
-<dl>
-<dd>&#8230;</dd></dl>
-<h2>Environment Variables</h2>
-<p>$<code>HOME</code></p>
-<dl>
-<dd>Specifies the home directory of the current user</dd></dl>
-<p> $<code>KDE_HOME_READONLY</code></p>
-<dl>
-<dd>Specifies if the home directory of the current user is read only</dd></dl>
-<p> $<code>KDE_IS_PRELINKED</code></p>
-<dl>
-<dd>If set, tells kdeinit5 that the KDE programs are pre-linked. </dd>
-<p> (Prelinking is a process that allows you to speed up the process of dynamic linking.)</dl>
-<p> $<code>KDE_DISPLAY</code></p>
-<dl>
-<dd>If set, tells kdeinit5 that it is running on a KDE desktop.</dd></dl>
-<h2>See Also</h2>
-<p>kded5, kdekillall</p>
-<h2>Bugs</h2>
-<p>Please use m[blue]<code>KDE&#8217;s bugtracker</code>m[][1] to report bugs.</p>
-<h2>Authors</h2>
-<p><code>Waldo Bastian</code> &lt;bastian [at] kde.org&gt;</p>
-<dl>
-<dd>Author.</dd></dl>
-<p> <code>Mario Weilguni</code> &lt;mweilguni [at] sime.com&gt;</p>
-<dl>
-<dd>Author.</dd></dl>
-<p> <code>Lubos Lunak</code> &lt;l.lunak [at] kde.org&gt;</p>
-<dl>
-<dd>Author.</dd></dl>
-<h2>Notes</h2>
-<dl>
-<dt> 1.</dt>
-<dd>KDE&#8217;s bugtracker</dd>
-<dl>
-<dd><a rel="nofollow" href="http://bugs.kde.org">http://bugs.kde.org</a></dd></dl>
+<p>...</p> <h2>ENVIRONMENT VARIABLES</h2>
+<p>$<b>HOME</b></p>
+<p>Specifies the home directory of the current user</p>
+<p>$<b>KDE_HOME_READONLY</b></p>
+<p>Specifies if the home directory of the current user is read only</p>
+<p>$<b>KDE_IS_PRELINKED</b></p>
+<p>If set, tells kdeinit5 that the KDE programs are pre-linked.</p><p>(Prelinking is a process that allows you to speed up the process of dynamic linking.)</p> <p>$<b>KDE_DISPLAY</b></p>
+<p>If set, tells kdeinit5 that it is running on a KDE desktop.</p> <h2>SEE ALSO</h2>
+<p>kded5, kdekillall</p> <h2>BUGS</h2>
+<p>Please use <b>KDE's bugtracker</b>[1] to report bugs.</p> <h2>AUTHORS</h2>
+<p><b>Waldo Bastian</b> &lt;bastian@kde.org&gt;</p>
+<p>Author.</p>
+<p><b>Mario Weilguni</b> &lt;mweilguni@sime.com&gt;</p>
+<p>Author.</p>
+<p><b>Lubos Lunak</b> &lt;l.lunak@kde.org&gt;</p>
+<p>Author.</p> <h2>NOTES</h2>
+<dl> 
+<dt> 1.</dt> 
+<dd>KDE's bugtracker</dd>
 </dl>
+<p>http://bugs.kde.org</p>
