@@ -5,144 +5,59 @@ name: "google"
 section: "1"
 letter: "g"
 url: "/docs/linux/man/1-google/"
-description: "google – command-line access to (some) Google services"
+description: "elvi – surfraw(1) search tools"
 ---
 
-<p> google &#8211; command-line access to (some) Google services</p>
-<h2>SYNOPSIS</h2>
-<p> <code>google</code> [<i>picasa|blogger|youtube|docs|contacts|calendar</i>] <i>TASK </i>[<i>options</i>]</p>
-<h2>DESCRIPTION</h2>
-<p> This program provides command-line access to (some) google services via their gdata APIs. Called without a service name, it starts an interactive session. </p>
-<p> Available tasks for service picasa: &#8216;get&#8217;, &#8216;create&#8217;, &#8216;list&#8217;, &#8216;list-albums&#8217;, &#8216;tag&#8217;, &#8216;post&#8217;, &#8216;delete&#8217;</p>
-<dl>
-<dd> get: Download albums</dd>
-<dd> Requires: none Optional: title, owner, format Arguments: LOCATION</dd>
-<dd> create: Create an album</dd>
-<dd> Requires: title Optional: date, summary, tags Arguments: PATH_TO_PHOTOS</dd>
-<dd> list: List photos</dd>
-<dd> Requires: delimiter Optional: title, query, owner</dd>
-<dd> list-albums: List albums</dd>
-<dd> Requires: delimiter Optional: title, owner</dd>
-<dd> tag: Tag photos</dd>
-<dd> Requires: tags AND (title OR query) Optional: owner</dd>
-<dd> post: Post photos to an album</dd>
-<dd> Requires: title Optional: tags, owner Arguments: PATH_TO_PHOTOS</dd>
-<dd> delete: Delete photos or albums</dd>
-<dd> Requires: (title OR query)</dd></dl>
-<p> Available tasks for service blogger: &#8216;post&#8217;, &#8216;tag&#8217;, &#8216;list&#8217;, &#8216;delete&#8217;</p>
-<dl>
-<dd> post: Post content.</dd>
-<dd> Requires: none Optional: blog, title, tags Arguments: PATH_TO_CONTENT or CONTENT</dd>
-<dd> tag: Label posts</dd>
-<dd> Requires: tags AND title Optional: blog</dd>
-<dd> list: List posts in a blog</dd>
-<dd> Requires: delimiter Optional: blog, title, owner</dd>
-<dd> delete: Delete a post.</dd>
-<dd> Requires: title Optional: blog</dd></dl>
-<p> Available tasks for service youtube: &#8216;post&#8217;, &#8216;tag&#8217;, &#8216;list&#8217;, &#8216;delete&#8217;</p>
-<dl>
-<dd> post: Post a video.</dd>
-<dd> Requires: category AND devkey Optional: title, summary, tags Arguments: PATH_TO_VIDEO</dd>
-<dd> tag: Add tags to a video and/or change its category.</dd>
-<dd> Requires: devkey AND title AND (category OR tags)</dd>
-<dd> list: List videos by user.</dd>
-<dd> Requires: delimiter Optional: title, owner</dd>
-<dd> delete: Delete videos.</dd>
-<dd> Requires: devkey Optional: title</dd></dl>
-<p> Available tasks for service docs: &#8216;edit&#8217;, &#8216;delete&#8217;, &#8216;list&#8217;, &#8216;upload&#8217;, &#8216;get&#8217;</p>
-<dl>
-<dd> edit: Edit a document</dd>
-<dd> Requires: title Optional: format, editor, folder</dd>
-<dd> delete: Delete documents</dd>
-<dd> Requires: none Optional: title</dd>
-<dd> list: List documents</dd>
-<dd> Requires: delimiter Optional: title, folder</dd>
-<dd> upload: Upload a document</dd>
-<dd> Requires: none Optional: title, folder, format Arguments: PATH_TO_FILE</dd>
-<dd> get: Download a document</dd>
-<dd> Requires: (title OR folder) Optional: format Arguments: LOCATION</dd></dl>
-<p> Available tasks for service contacts: &#8216;list&#8217;, &#8216;list-groups&#8217;, &#8216;add&#8217;, &#8216;add-groups&#8217;, &#8216;delete-groups&#8217;, &#8216;delete&#8217;</p>
-<dl>
-<dd> list: List contacts</dd>
-<dd> Requires: none Arguments: Fields to show (example: name,email)</dd>
-<dd> list-groups: List contact groups</dd>
-<dd> Requires: none Arguments: Specific groups to list (if any)</dd>
-<dd> add: Add contacts</dd>
-<dd> Requires: none Arguments: &quot;name,email&quot; pair or CSV filename</dd>
-<dd> add-groups: Add contact group(s)</dd>
-<dd> Requires: none Arguments: Group name(s)</dd>
-<dd> delete-groups: Delete contact group(s)</dd>
-<dd> Requires: none Arguments: Group name(s)</dd>
-<dd> delete: Delete contacts</dd>
-<dd> Requires: none Arguments: names of contact(s) to delete (e.g. &quot;John Doe&quot; &quot;Jane Doe&quot;)</dd></dl>
-<p> Available tasks for service calendar: &#8216;add&#8217;, &#8216;list&#8217;, &#8216;today&#8217;, &#8216;delete&#8217;</p>
-<dl>
-<dd> add: Add event to a calendar</dd>
-<dd> Requires: none Optional: cal Arguments: QUICK_ADD_TEXT</dd>
-<dd> list: List events on a calendar</dd>
-<dd> Requires: delimiter Optional: title, query, date, cal</dd>
-<dd> today: List events for the next 24 hours</dd>
-<dd> Requires: delimiter Optional: title, query, cal</dd>
-<dd> delete: Delete event from a calendar</dd>
-<dd> Requires: (title OR query) Optional: date, cal</dd></dl>
-<h2>OPTIONS</h2>
-<dl>
-<dt><code>--version</code></dt>
-<dd> show program&#8217;s version number and exit</dd>
-<dt><code>-h</code>, <code>--help</code></dt>
-<dd> show this help message and exit</dd>
-<dt><code>--blog</code>=<i>BLOG</i></dt>
-<dd> Blogger only &#8211; specify a blog other than your primary.</dd>
-<dt><code>--cal</code>=<i>CAL</i></dt>
-<dd> Calendar only &#8211; specify a calendar other than your primary.</dd>
-<dt><code>-c</code> CATEGORY, <code>--category</code>=<i>CATEGORY</i></dt>
-<dd> YouTube only &#8211; specify video categories as a commaseparated list, e.g. &quot;Film, Travel&quot;</dd>
-<dt><code>--config</code>=<i>CONFIG</i></dt>
-<dd> Specify location of config file.</dd>
-<dt><code>--devtags</code>=<i>DEVTAGS</i></dt>
-<dd> YouTube only &#8211; specify developer tags as a commaseparated list.</dd>
-<dt><code>--devkey</code>=<i>DEVKEY</i></dt>
-<dd> YouTube only &#8211; specify a developer key</dd>
-<dt><code>-d</code> DATE, <code>--date</code>=<i>DATE</i></dt>
-<dd> Date in YYYY-MM-DD format. Picasa only &#8211; sets the date of the album Calendar only &#8211; date of the event to add / look for. Can also specify a range with a comma: &quot;YYYY-MM-DD&quot;, events between date and future. &quot;YYYYMM-DD,YYYY-MM-DD&quot; events between two dates.</dd>
-<dt><code>--debug</code></dt>
-<dd> Enable all debugging output, including HTTP data</dd>
-<dt><code>--delimiter</code>=<i>DELIMITER</i></dt>
-<dd> Specify a delimiter for the output of the list task.</dd>
-<dt><code>--draft</code></dt>
-<dd> Blogger only &#8211; post as a draft</dd>
-<dt><code>--editor</code>=<i>EDITOR</i></dt>
-<dd> Docs only &#8211; editor to use on a file.</dd>
-<dt><code>-f</code> FOLDER, <code>--folder</code>=<i>FOLDER</i></dt>
-<dd> Docs only &#8211; specify folder(s) to upload to / search in.</dd>
-<dt><code>--format</code>=<i>FORMAT</i></dt>
-<dd> Docs only &#8211; format to download documents as.</dd>
-<dt><code>--hostid</code>=<i>HOSTID</i></dt>
-<dd> Label the machine being used.</dd>
-<dt><code>-n</code> TITLE, <code>--title</code>=<i>TITLE</i></dt>
-<dd> Title of the item</dd>
-<dt><code>--no-convert</code></dt>
-<dd> Google Apps Premier only &#8211; do not convert the file on upload. (Else converts to native Google Docs format)</dd>
-<dt><code>-o</code> OWNER, <code>--owner</code>=<i>OWNER</i></dt>
-<dd> Username or ID of the owner of the resource. For example, &#8216;picasa list-albums <code>-o</code> bob&#8217; to list bob&#8217;s albums</dd>
-<dt><code>-q</code> QUERY, <code>--query</code>=<i>QUERY</i></dt>
-<dd> Full text query string for specifying items. Searches on titles, captions, and tags.</dd>
-<dt><code>--quiet</code></dt>
-<dd> Print only prompts and error messages</dd>
-<dt><code>--reminder</code>=<i>REMINDER</i></dt>
-<dd> Calendar only &#8211; specify time for added event&#8217;s reminder, e.g. &quot;10m&quot;, &quot;3h&quot;, &quot;1d&quot;</dd>
-<dt><code>-s</code> SUMMARY, <code>--summary</code>=<i>SUMMARY</i></dt>
-<dd> Description of the upload, or file containing the description.</dd>
-<dt><code>-t</code> TAGS, <code>--tags</code>=<i>TAGS</i></dt>
-<dd> Tags for item, e.g. &quot;Sunsets, Earth Day&quot;</dd>
-<dt><code>-u</code> USER, <code>--user</code>=<i>USER</i></dt>
-<dd> Username to log in with for the service.</dd>
-<dt><code>-v</code>, <code>--verbose</code></dt>
-<dd> Print all messages.</dd></dl>
-<h2>EXAMPLES</h2>
-<pre><code>
-google blogger post-- title 'foo' 'command line posting' google calendar add 'Lunch with Jim at noon tomorrow' google contacts list name, email &gt; contacts.csv
-                                                                                                                                                          google docs edit-- title 'Shopping list' google.py picasa create-- title 'Cat Photos' ~ /
-                                                                                                                                                      photos / cats/*.jpg
-google youtube post --category Education killer_robots.avi
-</code></pre>
+<p>elvi – surfraw(1) search tools</p>
+ <h2>SYNOPSIS</h2>
+<pre><code>surfraw elviname [options] search words ...
+sr elviname [options] search words ...
+sr elviname -help
+sr -elvi</code></pre><h2>DESCRIPTION</h2>
+<p>This is the man page for the elvi, a set of search tools that form part of <b>surfraw(1)</b>.</p>
+<p>Surfraw provides a fast unix command line interface to a variety of popular WWW search engines and other artifacts of power. It reclaims google, altavista, dejanews, freshmeat, research index, slashdot and many others from the false‐prophet, pox‐infested heathen lands of html‐forms, placing these wonders where they belong, deep in unix heartland, as god loving extensions to the shell.</p>
+<p>To search using this elvis, do:</p>
+<p> <br/> sr elvisname [options] search terms.</p>
+<p>For example, to search google for information on Debian ports, using the &quot;I'm feeling lucky&quot; option:</p>
+<p> <br/> sr google -l debian ports</p>
+<p>To find out about options specific to this elvis, do:</p>
+<p> <br/> sr elvisname -local-help</p>
+<p>To find out about surfraw, see the man page for surfraw(1). To see the full list of elvi, do:</p>
+<p> <br/> sr -elvi</p>
+ <h3>Adding the elvi to your path</h3>
+<p>If you are a regular user of surfraw, you will probably get sick of typing sr or surfraw each time. You can regain the old behaviour of running the elvi directly by adding the elvi directory (/usr/lib/surfraw) to your path, either manually or using <b>surfraw-update-path(1)</b>.</p>
+ <h2>OPTIONS</h2>
+<p>Use	<b>sr elviname -local-help</b> for elvi‐specific options.</p>
+<p>The following options work with all elvi.</p>
+
+<dl> 
+<dt><b>-help</b></dt> 
+<dd>Show summary of options (including elvi‐specific options).  </dd> 
+<dt><b>-local-help</b></dt> 
+<dd>Show elvi‐specific options.  </dd> 
+<dt><b>-version</b></dt> 
+<dd>Show version of program.  </dd> 
+<dt><b>-browser=</b><i>EXECUTABLE</i></dt> 
+<dd>Set browser (default: sensible-browser).  </dd> 
+<dt><b>-elvi</b></dt> 
+<dd>Display a list of other Surfraw mechanisms for conquering evil.  </dd> 
+<dt><b>-escape-url-args=yes|no</b></dt> 
+<dd>Apply url escaping to arguments (default: yes)  </dd> 
+<dt><b>-q|-quote</b></dt> 
+<dd>Bracket arguments with &quot; characters (default: no) Note that putting quotes round arguments works now, so you can do, for example: <p> <br/> sr google foo &quot;bar baz&quot; bam</p> <p>and the quoting is passed on to the search engine</p>  </dd>
+</dl> <h2>EXAMPLES</h2><p> $ sr ask why is jeeves gay? <br/> $ surfraw google -results=100 RMS, GNU, which is sinner, which is sin? <br/> $ sr austlii -method=phrase dog like <br/> $ /usr/lib/surfraw/rhyme -method=perfect Julian</p>
+ <h2>BUGS</h2>
+<p>Please report any bugs found (or any web sites in need of surfrawizing) either via the debian bug tracking system (http://bugs.debian.org/) or to the surfraw-devel list (surfraw-devel@lists.alioth.debian.org).</p>
+ <h2>SEE ALSO</h2>
+<p>http://alioth.debian.org/projects/surfraw/</p>
+ <h2>PROPAGANDA</h2><p>Oh Baybe <br/> I need some <br/> Deep Linking <br/> Let us go <br/> Surfin' in the raw! <br/> <br/>
+</p>
+<p>Read HACKING. Surfrawize the soul of your favourite internet wonder. Join the <b>S</b>hell <b>U</b>sers' <b>R</b>evolutionary <b>Fr</b>ont <b>A</b>gainst the WW<b>W</b> by submitting code. Reclaim heathen lands. Bear witness to the truth. Its love will set you free.</p>
+<p>Join us on surfraw-devel@lists.alioth.debian.org</p>
+ <h2>AUTHORS</h2>
+<p>Originally written by Julian Assange.</p>
+<p>Now maintained by the surfraw-devel team &lt;surfraw-devel@lists.alioth.debian.org&gt;.</p>
+<p>See the file AUTHORS for the full list of contributors.</p>
+<p>Man page by Ian Beckwith, based on the original README and an earlier man page for surfraw(1) by Christian Surchi.</p>
+ <h2>COPYRIGHT</h2><p> Copyright (c) 2003‐2018 The Surfraw-Devel Team <br/> &lt;surfraw-devel@lists.alioth.debian.org&gt; <br/> Copyright (c) 2000‐2001 Julian Assange &lt;proff@iq.org&gt; <br/> Copyright (c) 2001 Australian Institute for Collaborative Research <br/> Copyright (c) 2000 Melbourne Institute for Advanced Study</p>
+<p>The copyright holders listed above assert no rights on this release of the software ``surfraw'' and thereby explicity place this release into the into the public domain. Do what you will.</p>

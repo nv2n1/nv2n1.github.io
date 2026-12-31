@@ -110,11 +110,11 @@
 {"id": 290982, "section": "1", "name": "fvwmwindowmenu", "url": "/docs/linux/man/1-fvwmwindowmenu/", "title": "fvwmwindowmenu(1)", "description": "FvwmWindowMenu – open configurable fvwm menu listing current windows"}
 {"id": 290983, "section": "1", "name": "get", "url": "/docs/linux/man/1-get/", "title": "get(1)", "description": "get – get a version of an SCCS file (DEVELOPMENT)"}
 {"id": 290984, "section": "1", "name": "gmt", "url": "/docs/linux/man/1-gmt/", "title": "gmt(1)", "description": "gmt – The Generic Mapping Tools data processing and display software package"}
-{"id": 290985, "section": "1", "name": "geoconvert", "url": "/docs/linux/man/1-geoconvert/", "title": "geoconvert(1)", "description": "GeoConvert — convert geographic coordinates"}
-{"id": 290986, "section": "1", "name": "geodsolve", "url": "/docs/linux/man/1-geodsolve/", "title": "geodsolve(1)", "description": "GeodSolve — perform geodesic calculations"}
-{"id": 290987, "section": "1", "name": "geodesicproj", "url": "/docs/linux/man/1-geodesicproj/", "title": "geodesicproj(1)", "description": "GeodesicProj — perform projections based on geodesics"}
-{"id": 290988, "section": "1", "name": "geoideval", "url": "/docs/linux/man/1-geoideval/", "title": "geoideval(1)", "description": "GeoidEval — look up geoid heights"}
-{"id": 290989, "section": "1", "name": "gravity", "url": "/docs/linux/man/1-gravity/", "title": "gravity(1)", "description": "Gravity — compute the earth's gravity field"}
+{"id": 290985, "section": "1", "name": "geoconvert", "url": "/docs/linux/man/1-geoconvert/", "title": "geoconvert(1)", "description": "GeoConvert – convert geographic coordinates"}
+{"id": 290986, "section": "1", "name": "geodsolve", "url": "/docs/linux/man/1-geodsolve/", "title": "geodsolve(1)", "description": "GeodSolve – perform geodesic calculations"}
+{"id": 290987, "section": "1", "name": "geodesicproj", "url": "/docs/linux/man/1-geodesicproj/", "title": "geodesicproj(1)", "description": "GeodesicProj – perform projections based on geodesics"}
+{"id": 290988, "section": "1", "name": "geoideval", "url": "/docs/linux/man/1-geoideval/", "title": "geoideval(1)", "description": "GeoidEval – look up geoid heights"}
+{"id": 290989, "section": "1", "name": "gravity", "url": "/docs/linux/man/1-gravity/", "title": "gravity(1)", "description": "Gravity – compute the earth's gravity field"}
 {"id": 290990, "section": "1", "name": "gridmapnavsimul", "url": "/docs/linux/man/1-gridmapnavsimul/", "title": "gridmapnavsimul(1)", "description": "GridmapNavSimul – GUI robot simulation within a gridmap"}
 {"id": 290992, "section": "1", "name": "hpxcvt", "url": "/docs/linux/man/1-hpxcvt/", "title": "hpxcvt(1)", "description": "HPXcvt – Reorganise HEALPix data into a 2-D FITS image"}
 {"id": 290993, "section": "1", "name": "htmllinker", "url": "/docs/linux/man/1-htmllinker/", "title": "htmllinker(1)", "description": "HTMLLinker – tool to fix up href references in HTML files"}
@@ -3696,7 +3696,7 @@
 {"id": 294711, "section": "1", "name": "funtable", "url": "/docs/linux/man/1-funtable/", "title": "funtable(1)", "description": "funtable – copy selected rows from a Funtools file to a FITS binary table"}
 {"id": 294712, "section": "1", "name": "funtbl", "url": "/docs/linux/man/1-funtbl/", "title": "funtbl(1)", "description": "funtbl – extract a table from Funtools ASCII output"}
 {"id": 294713, "section": "1", "name": "funzip", "url": "/docs/linux/man/1-funzip/", "title": "funzip(1)", "description": "funzip – filter for extracting from a ZIP archive in a pipe"}
-{"id": 294714, "section": "1", "name": "fuse-utils", "url": "/docs/linux/man/1-fuse-utils/", "title": "fuse-utils(1)", "description": ""}
+{"id": 294714, "section": "1", "name": "fuse-utils", "url": "/docs/linux/man/1-fuse-utils/", "title": "fuse-utils(1)", "description": "fuse-utils – various ZX Spectrum related utilities"}
 {"id": 294715, "section": "1", "name": "fuse-zip", "url": "/docs/linux/man/1-fuse-zip/", "title": "fuse-zip(1)", "description": "fuse-zip – a FUSE filesystem for zip archives with write support"}
 {"id": 294716, "section": "1", "name": "fuse", "url": "/docs/linux/man/1-fuse/", "title": "fuse(1)", "description": "fuse – Sinclair ZX Spectrum emulator"}
 {"id": 294717, "section": "1", "name": "fusecompress", "url": "/docs/linux/man/1-fusecompress/", "title": "fusecompress(1)", "description": "fusecompress – mounts an compressed virtual filesystem"}
@@ -3941,7 +3941,7 @@
 {"id": 294966, "section": "1", "name": "gammu-smsd-inject", "url": "/docs/linux/man/1-gammu-smsd-inject/", "title": "gammu-smsd-inject(1)", "description": "gammu-smsd-inject – Inject messages into queue of SMS daemon for Gammu"}
 {"id": 294967, "section": "1", "name": "gammu-smsd-monitor", "url": "/docs/linux/man/1-gammu-smsd-monitor/", "title": "gammu-smsd-monitor(1)", "description": "gammu-smsd-monitor – Monitor state of SMS daemon for Gammu"}
 {"id": 294968, "section": "1", "name": "gammu-smsd", "url": "/docs/linux/man/1-gammu-smsd/", "title": "gammu-smsd(1)", "description": "gammu-smsd – SMS daemon for Gammu"}
-{"id": 294969, "section": "1", "name": "gammu", "url": "/docs/linux/man/1-gammu/", "title": "gammu(1)", "description": "Gammu – Does some neat things with your cellular phone or modem."}
+{"id": 294969, "section": "1", "name": "gammu", "url": "/docs/linux/man/1-gammu/", "title": "gammu(1)", "description": "gammu – Does some neat things with your cellular phone or modem."}
 {"id": 294970, "section": "1", "name": "gamt", "url": "/docs/linux/man/1-gamt/", "title": "gamt(1)", "description": "gamt – Intel AMT serial-over-lan (sol) client."}
 {"id": 294971, "section": "1", "name": "ganglia2pcp", "url": "/docs/linux/man/1-ganglia2pcp/", "title": "ganglia2pcp(1)", "description": "ganglia2pcp – import ganglia data and create a PCP archive"}
 {"id": 294972, "section": "1", "name": "gappletviewer", "url": "/docs/linux/man/1-gappletviewer/", "title": "gappletviewer(1)", "description": "gappletviewer – Load and runs an applet"}
@@ -3971,20 +3971,20 @@
 {"id": 294996, "section": "1", "name": "gcc-7", "url": "/docs/linux/man/1-gcc-7/", "title": "gcc-7(1)", "description": "gcc – GNU project C and C++ compiler"}
 {"id": 294997, "section": "1", "name": "gcc-8", "url": "/docs/linux/man/1-gcc-8/", "title": "gcc-8(1)", "description": "gcc – GNU project C and C++ compiler"}
 {"id": 294998, "section": "1", "name": "gcc-9", "url": "/docs/linux/man/1-gcc-9/", "title": "gcc-9(1)", "description": "gcc – GNU project C and C++ compiler"}
-{"id": 294999, "section": "1", "name": "gcc-ar-11", "url": "/docs/linux/man/1-gcc-ar-11/", "title": "gcc-ar-11(1)", "description": "gcc-ar – a wrapper around ar adding the –plugin option"}
-{"id": 295000, "section": "1", "name": "gcc-ar-12", "url": "/docs/linux/man/1-gcc-ar-12/", "title": "gcc-ar-12(1)", "description": "gcc-ar – a wrapper around ar adding the –plugin option"}
+{"id": 294999, "section": "1", "name": "gcc-ar-11", "url": "/docs/linux/man/1-gcc-ar-11/", "title": "gcc-ar-11(1)", "description": "gcc-ar – a wrapper around ar adding the --plugin option"}
+{"id": 295000, "section": "1", "name": "gcc-ar-12", "url": "/docs/linux/man/1-gcc-ar-12/", "title": "gcc-ar-12(1)", "description": "gcc-ar – a wrapper around ar adding the --plugin option"}
 {"id": 295001, "section": "1", "name": "gcc-ar-7", "url": "/docs/linux/man/1-gcc-ar-7/", "title": "gcc-ar-7(1)", "description": "gcc-ar – a wrapper around ar adding the –plugin option"}
 {"id": 295002, "section": "1", "name": "gcc-ar-8", "url": "/docs/linux/man/1-gcc-ar-8/", "title": "gcc-ar-8(1)", "description": "gcc-ar – a wrapper around ar adding the –plugin option"}
 {"id": 295003, "section": "1", "name": "gcc-ar-9", "url": "/docs/linux/man/1-gcc-ar-9/", "title": "gcc-ar-9(1)", "description": "gcc-ar – a wrapper around ar adding the –plugin option"}
 {"id": 295004, "section": "1", "name": "gcc-ar", "url": "/docs/linux/man/1-gcc-ar/", "title": "gcc-ar(1)", "description": "gcc-ar – a wrapper around ar adding the --plugin option"}
-{"id": 295005, "section": "1", "name": "gcc-nm-11", "url": "/docs/linux/man/1-gcc-nm-11/", "title": "gcc-nm-11(1)", "description": "gcc-nm – a wrapper around nm adding the –plugin option"}
-{"id": 295006, "section": "1", "name": "gcc-nm-12", "url": "/docs/linux/man/1-gcc-nm-12/", "title": "gcc-nm-12(1)", "description": "gcc-nm – a wrapper around nm adding the –plugin option"}
+{"id": 295005, "section": "1", "name": "gcc-nm-11", "url": "/docs/linux/man/1-gcc-nm-11/", "title": "gcc-nm-11(1)", "description": "gcc-nm – a wrapper around nm adding the --plugin option"}
+{"id": 295006, "section": "1", "name": "gcc-nm-12", "url": "/docs/linux/man/1-gcc-nm-12/", "title": "gcc-nm-12(1)", "description": "gcc-nm – a wrapper around nm adding the --plugin option"}
 {"id": 295007, "section": "1", "name": "gcc-nm-7", "url": "/docs/linux/man/1-gcc-nm-7/", "title": "gcc-nm-7(1)", "description": "gcc-nm – a wrapper around nm adding the –plugin option"}
 {"id": 295008, "section": "1", "name": "gcc-nm-8", "url": "/docs/linux/man/1-gcc-nm-8/", "title": "gcc-nm-8(1)", "description": "gcc-nm – a wrapper around nm adding the –plugin option"}
 {"id": 295009, "section": "1", "name": "gcc-nm-9", "url": "/docs/linux/man/1-gcc-nm-9/", "title": "gcc-nm-9(1)", "description": "gcc-nm – a wrapper around nm adding the –plugin option"}
 {"id": 295010, "section": "1", "name": "gcc-nm", "url": "/docs/linux/man/1-gcc-nm/", "title": "gcc-nm(1)", "description": "gcc-nm – a wrapper around nm adding the --plugin option"}
-{"id": 295011, "section": "1", "name": "gcc-ranlib-11", "url": "/docs/linux/man/1-gcc-ranlib-11/", "title": "gcc-ranlib-11(1)", "description": "gcc-ranlib – a wrapper around ranlib adding the –plugin option"}
-{"id": 295012, "section": "1", "name": "gcc-ranlib-12", "url": "/docs/linux/man/1-gcc-ranlib-12/", "title": "gcc-ranlib-12(1)", "description": "gcc-ranlib – a wrapper around ranlib adding the –plugin option"}
+{"id": 295011, "section": "1", "name": "gcc-ranlib-11", "url": "/docs/linux/man/1-gcc-ranlib-11/", "title": "gcc-ranlib-11(1)", "description": "gcc-ranlib – a wrapper around ranlib adding the --plugin option"}
+{"id": 295012, "section": "1", "name": "gcc-ranlib-12", "url": "/docs/linux/man/1-gcc-ranlib-12/", "title": "gcc-ranlib-12(1)", "description": "gcc-ranlib – a wrapper around ranlib adding the --plugin option"}
 {"id": 295013, "section": "1", "name": "gcc-ranlib-4", "url": "/docs/linux/man/1-gcc-ranlib-4/", "title": "gcc-ranlib-4(1)", "description": "gcc-ranlib – a wrapper around ranlib adding the –plugin option"}
 {"id": 295014, "section": "1", "name": "gcc-ranlib-7", "url": "/docs/linux/man/1-gcc-ranlib-7/", "title": "gcc-ranlib-7(1)", "description": "gcc-ranlib – a wrapper around ranlib adding the –plugin option"}
 {"id": 295015, "section": "1", "name": "gcc-ranlib-8", "url": "/docs/linux/man/1-gcc-ranlib-8/", "title": "gcc-ranlib-8(1)", "description": "gcc-ranlib – a wrapper around ranlib adding the –plugin option"}
@@ -4036,7 +4036,7 @@
 {"id": 295061, "section": "1", "name": "gcov-tool-9", "url": "/docs/linux/man/1-gcov-tool-9/", "title": "gcov-tool-9(1)", "description": "gcov-tool – offline gcda profile processing tool"}
 {"id": 295062, "section": "1", "name": "gcov-tool", "url": "/docs/linux/man/1-gcov-tool/", "title": "gcov-tool(1)", "description": "gcov-tool – offline gcda profile processing tool"}
 {"id": 295063, "section": "1", "name": "gcov", "url": "/docs/linux/man/1-gcov/", "title": "gcov(1)", "description": "gcov – coverage testing tool"}
-{"id": 295064, "section": "1", "name": "gcov2perl", "url": "/docs/linux/man/1-gcov2perl/", "title": "gcov2perl(1)", "description": ""}
+{"id": 295064, "section": "1", "name": "gcov2perl", "url": "/docs/linux/man/1-gcov2perl/", "title": "gcov2perl(1)", "description": "gcov2perl – convert gcov files to Devel::Cover databases"}
 {"id": 295065, "section": "1", "name": "gcov44", "url": "/docs/linux/man/1-gcov44/", "title": "gcov44(1)", "description": "gcov – coverage testing tool"}
 {"id": 295066, "section": "1", "name": "gcrystal", "url": "/docs/linux/man/1-gcrystal/", "title": "gcrystal(1)", "description": "gcrystal – light model visualizer for crystal structures"}
 {"id": 295067, "section": "1", "name": "gcstar", "url": "/docs/linux/man/1-gcstar/", "title": "gcstar(1)", "description": "GCstar – Personal collection manager"}
@@ -4082,16 +4082,16 @@
 {"id": 295107, "section": "1", "name": "gdbus", "url": "/docs/linux/man/1-gdbus/", "title": "gdbus(1)", "description": "gdbus – Tool for working with D-Bus objects"}
 {"id": 295108, "section": "1", "name": "gdc", "url": "/docs/linux/man/1-gdc/", "title": "gdc(1)", "description": "gdc – Client utility for GoodData on-demand Business Intelligence platform"}
 {"id": 295109, "section": "1", "name": "gdcm2vtk", "url": "/docs/linux/man/1-gdcm2vtk/", "title": "gdcm2vtk(1)", "description": "gdcm2vtk – .TH \"gdcm2vtk\" 1 \"Fri Oct 29 2010\" \"Version 2.0.16\" \"GDCM\""}
-{"id": 295110, "section": "1", "name": "gdcmanon", "url": "/docs/linux/man/1-gdcmanon/", "title": "gdcmanon(1)", "description": "gdcmanon – .TH \"gdcmanon\" 1 \"Fri Oct 29 2010\" \"Version 2.0.16\" \"GDCM\""}
-{"id": 295111, "section": "1", "name": "gdcmconv", "url": "/docs/linux/man/1-gdcmconv/", "title": "gdcmconv(1)", "description": "gdcmconv – .TH \"gdcmconv\" 1 \"Fri Oct 29 2010\" \"Version 2.0.16\" \"GDCM\""}
-{"id": 295112, "section": "1", "name": "gdcmdump", "url": "/docs/linux/man/1-gdcmdump/", "title": "gdcmdump(1)", "description": "gdcmdump – .TH \"gdcmdump\" 1 \"Fri Oct 29 2010\" \"Version 2.0.16\" \"GDCM\""}
-{"id": 295113, "section": "1", "name": "gdcmgendir", "url": "/docs/linux/man/1-gdcmgendir/", "title": "gdcmgendir(1)", "description": "gdcmgendir – .TH \"gdcmgendir\" 1 \"Fri Oct 29 2010\" \"Version 2.0.16\" \"GDCM\""}
-{"id": 295114, "section": "1", "name": "gdcmimg", "url": "/docs/linux/man/1-gdcmimg/", "title": "gdcmimg(1)", "description": "gdcmimg – .TH \"gdcmimg\" 1 \"Fri Oct 29 2010\" \"Version 2.0.16\" \"GDCM\""}
-{"id": 295115, "section": "1", "name": "gdcminfo", "url": "/docs/linux/man/1-gdcminfo/", "title": "gdcminfo(1)", "description": "gdcminfo – .TH \"gdcminfo\" 1 \"Fri Oct 29 2010\" \"Version 2.0.16\" \"GDCM\""}
-{"id": 295116, "section": "1", "name": "gdcmpdf", "url": "/docs/linux/man/1-gdcmpdf/", "title": "gdcmpdf(1)", "description": "gdcmpdf – .TH \"gdcmpdf\" 1 \"Fri Oct 29 2010\" \"Version 2.0.16\" \"GDCM\""}
-{"id": 295117, "section": "1", "name": "gdcmraw", "url": "/docs/linux/man/1-gdcmraw/", "title": "gdcmraw(1)", "description": "gdcmraw – .TH \"gdcmraw\" 1 \"Fri Oct 29 2010\" \"Version 2.0.16\" \"GDCM\""}
-{"id": 295118, "section": "1", "name": "gdcmscanner", "url": "/docs/linux/man/1-gdcmscanner/", "title": "gdcmscanner(1)", "description": "gdcmscanner – .TH \"gdcmscanner\" 1 \"Fri Oct 29 2010\" \"Version 2.0.16\" \"GDCM\""}
-{"id": 295119, "section": "1", "name": "gdcmtar", "url": "/docs/linux/man/1-gdcmtar/", "title": "gdcmtar(1)", "description": "gdcmtar – .TH \"gdcmtar\" 1 \"Fri Oct 29 2010\" \"Version 2.0.16\" \"GDCM\""}
+{"id": 295110, "section": "1", "name": "gdcmanon", "url": "/docs/linux/man/1-gdcmanon/", "title": "gdcmanon(1)", "description": "gdcmanon – Tool to anonymize a DICOM file."}
+{"id": 295111, "section": "1", "name": "gdcmconv", "url": "/docs/linux/man/1-gdcmconv/", "title": "gdcmconv(1)", "description": "gdcmconv – Tool to convert DICOM to DICOM."}
+{"id": 295112, "section": "1", "name": "gdcmdump", "url": "/docs/linux/man/1-gdcmdump/", "title": "gdcmdump(1)", "description": "gdcmdump – dumps a DICOM file, it will display the structure and values contained in the specified DICOM file."}
+{"id": 295113, "section": "1", "name": "gdcmgendir", "url": "/docs/linux/man/1-gdcmgendir/", "title": "gdcmgendir(1)", "description": "gdcmgendir – Tool to generate a DICOMDIR file from a File-Set."}
+{"id": 295114, "section": "1", "name": "gdcmimg", "url": "/docs/linux/man/1-gdcmimg/", "title": "gdcmimg(1)", "description": "gdcmimg – Manipulate DICOM image file."}
+{"id": 295115, "section": "1", "name": "gdcminfo", "url": "/docs/linux/man/1-gdcminfo/", "title": "gdcminfo(1)", "description": "gdcminfo – Display meta info about the input DICOM file."}
+{"id": 295116, "section": "1", "name": "gdcmpdf", "url": "/docs/linux/man/1-gdcmpdf/", "title": "gdcmpdf(1)", "description": "gdcmpdf – Tool to convert PDF to PDF/DICOM."}
+{"id": 295117, "section": "1", "name": "gdcmraw", "url": "/docs/linux/man/1-gdcmraw/", "title": "gdcmraw(1)", "description": "gdcmraw – Extract Data Element Value Field."}
+{"id": 295118, "section": "1", "name": "gdcmscanner", "url": "/docs/linux/man/1-gdcmscanner/", "title": "gdcmscanner(1)", "description": "gdcmscanner – Scan a directory containing DICOM files."}
+{"id": 295119, "section": "1", "name": "gdcmtar", "url": "/docs/linux/man/1-gdcmtar/", "title": "gdcmtar(1)", "description": "gdcmtar – Concatenate/Extract DICOM files."}
 {"id": 295120, "section": "1", "name": "gdcmviewer", "url": "/docs/linux/man/1-gdcmviewer/", "title": "gdcmviewer(1)", "description": "gdcmviewer – .TH \"gdcmviewer\" 1 \"Fri Oct 29 2010\" \"Version 2.0.16\" \"GDCM\""}
 {"id": 295121, "section": "1", "name": "gdebi-gtk", "url": "/docs/linux/man/1-gdebi-gtk/", "title": "gdebi-gtk(1)", "description": "gdebi-gtk – Simple tool to install deb files"}
 {"id": 295122, "section": "1", "name": "gdebi", "url": "/docs/linux/man/1-gdebi/", "title": "gdebi(1)", "description": "gdebi – Simple tool to install deb files"}
@@ -4152,7 +4152,7 @@
 {"id": 295177, "section": "1", "name": "gentoo", "url": "/docs/linux/man/1-gentoo/", "title": "gentoo(1)", "description": "gentoo – A highly configurable file manager for X"}
 {"id": 295178, "section": "1", "name": "genxs", "url": "/docs/linux/man/1-genxs/", "title": "genxs(1)", "description": "genxs – Mono's Xml Serializer Generator"}
 {"id": 295179, "section": "1", "name": "geocpset", "url": "/docs/linux/man/1-geocpset/", "title": "geocpset(1)", "description": "geocpset – adds control points based on geometric position"}
-{"id": 295180, "section": "1", "name": "geod", "url": "/docs/linux/man/1-geod/", "title": "geod(1)", "description": "geod – direct geodesic computations invgeod – inverse geodesic computations"}
+{"id": 295180, "section": "1", "name": "geod", "url": "/docs/linux/man/1-geod/", "title": "geod(1)", "description": "geod – Geodesic computations"}
 {"id": 295181, "section": "1", "name": "geoiplookup", "url": "/docs/linux/man/1-geoiplookup/", "title": "geoiplookup(1)", "description": ""}
 {"id": 295182, "section": "1", "name": "geoiplookup6", "url": "/docs/linux/man/1-geoiplookup6/", "title": "geoiplookup6(1)", "description": ""}
 {"id": 295183, "section": "1", "name": "geoipupdate", "url": "/docs/linux/man/1-geoipupdate/", "title": "geoipupdate(1)", "description": ""}
@@ -4222,9 +4222,9 @@
 {"id": 295247, "section": "1", "name": "gfcli", "url": "/docs/linux/man/1-gfcli/", "title": "gfcli(1)", "description": "gfcli – manual page for gfcli (glusterfs-coreutils) 0.2.0"}
 {"id": 295248, "section": "1", "name": "gfcp", "url": "/docs/linux/man/1-gfcp/", "title": "gfcp(1)", "description": "gfcp – manual page for gfcp (glusterfs-coreutils) 0.2.0"}
 {"id": 295249, "section": "1", "name": "gfix", "url": "/docs/linux/man/1-gfix/", "title": "gfix(1)", "description": "gfix — miscelenous Firebird database maintenance"}
-{"id": 295250, "section": "1", "name": "gfls", "url": "/docs/linux/man/1-gfls/", "title": "gfls(1)", "description": "gfls – manual page for gfls (glusterfs-coreutils) 0.2.0"}
+{"id": 295250, "section": "1", "name": "gfls", "url": "/docs/linux/man/1-gfls/", "title": "gfls(1)", "description": "gfls – list contents of Gfarm directory"}
 {"id": 295251, "section": "1", "name": "gfm", "url": "/docs/linux/man/1-gfm/", "title": "gfm(1)", "description": "gfm – a program to manipulate files for TI's handhelds"}
-{"id": 295252, "section": "1", "name": "gfmkdir", "url": "/docs/linux/man/1-gfmkdir/", "title": "gfmkdir(1)", "description": "gfmkdir – manual page for gfmkdir (glusterfs-coreutils) 0.2.0"}
+{"id": 295252, "section": "1", "name": "gfmkdir", "url": "/docs/linux/man/1-gfmkdir/", "title": "gfmkdir(1)", "description": "gfmkdir – make Gfarm directories"}
 {"id": 295253, "section": "1", "name": "gforth", "url": "/docs/linux/man/1-gforth/", "title": "gforth(1)", "description": "gforth, gforth-fast, gforthmi – a fast and portable Forth system"}
 {"id": 295254, "section": "1", "name": "gfortran-11", "url": "/docs/linux/man/1-gfortran-11/", "title": "gfortran-11(1)", "description": "gfortran – GNU Fortran compiler"}
 {"id": 295255, "section": "1", "name": "gfortran-8", "url": "/docs/linux/man/1-gfortran-8/", "title": "gfortran-8(1)", "description": "gfortran – GNU Fortran compiler"}
@@ -4232,8 +4232,8 @@
 {"id": 295257, "section": "1", "name": "gfortran", "url": "/docs/linux/man/1-gfortran/", "title": "gfortran(1)", "description": "gfortran – GNU Fortran compiler"}
 {"id": 295258, "section": "1", "name": "gfortran44", "url": "/docs/linux/man/1-gfortran44/", "title": "gfortran44(1)", "description": "gfortran – GNU Fortran compiler"}
 {"id": 295259, "section": "1", "name": "gfput", "url": "/docs/linux/man/1-gfput/", "title": "gfput(1)", "description": "gfput – manual page for gfput (glusterfs-coreutils) 0.2.0"}
-{"id": 295260, "section": "1", "name": "gfrm", "url": "/docs/linux/man/1-gfrm/", "title": "gfrm(1)", "description": "gfrm – manual page for gfrm (glusterfs-coreutils) 0.2.0"}
-{"id": 295261, "section": "1", "name": "gfstat", "url": "/docs/linux/man/1-gfstat/", "title": "gfstat(1)", "description": "gfstat – manual page for gfstat (glusterfs-coreutils) 0.2.0"}
+{"id": 295260, "section": "1", "name": "gfrm", "url": "/docs/linux/man/1-gfrm/", "title": "gfrm(1)", "description": "gfrm – remove Gfarm files, directories, or file replicas"}
+{"id": 295261, "section": "1", "name": "gfstat", "url": "/docs/linux/man/1-gfstat/", "title": "gfstat(1)", "description": "gfstat – display file or directory status"}
 {"id": 295262, "section": "1", "name": "gftail", "url": "/docs/linux/man/1-gftail/", "title": "gftail(1)", "description": "gftail – manual page for gftail (glusterfs-coreutils) 0.2.0"}
 {"id": 295263, "section": "1", "name": "gftodvi", "url": "/docs/linux/man/1-gftodvi/", "title": "gftodvi(1)", "description": "gftodvi – make proof sheets from generic font files"}
 {"id": 295264, "section": "1", "name": "gftopk", "url": "/docs/linux/man/1-gftopk/", "title": "gftopk(1)", "description": "gftopk – convert generic font files to packed font files"}
@@ -4568,7 +4568,7 @@
 {"id": 295593, "section": "1", "name": "glite-lb-statistics", "url": "/docs/linux/man/1-glite-lb-statistics/", "title": "glite-lb-statistics(1)", "description": "glite-lb-statistics – tool for converting L&B job dump to Job History Record in XML"}
 {"id": 295594, "section": "1", "name": "glite-proxy-renew", "url": "/docs/linux/man/1-glite-proxy-renew/", "title": "glite-proxy-renew(1)", "description": "glite-proxy-renew – simple client for the proxy renewal daemon."}
 {"id": 295595, "section": "1", "name": "gliv", "url": "/docs/linux/man/1-gliv/", "title": "gliv(1)", "description": "gliv – An OpenGL Image Viewer"}
-{"id": 295596, "section": "1", "name": "global", "url": "/docs/linux/man/1-global/", "title": "global(1)", "description": "global – print the locations of specified object."}
+{"id": 295596, "section": "1", "name": "global", "url": "/docs/linux/man/1-global/", "title": "global(1)", "description": "global – print locations of given symbols"}
 {"id": 295597, "section": "1", "name": "globaltime", "url": "/docs/linux/man/1-globaltime/", "title": "globaltime(1)", "description": "globaltime – International multiclock timeconverter for the Xfce Desktop Environment. It is part of Orage"}
 {"id": 295598, "section": "1", "name": "globus-domainname", "url": "/docs/linux/man/1-globus-domainname/", "title": "globus-domainname(1)", "description": "globus-domainname – Print the local system's DNS domain name"}
 {"id": 295599, "section": "1", "name": "globus-hostname", "url": "/docs/linux/man/1-globus-hostname/", "title": "globus-hostname(1)", "description": "globus-hostname – Print the system host name"}
@@ -4583,11 +4583,11 @@
 {"id": 295608, "section": "1", "name": "globus-sh-exec", "url": "/docs/linux/man/1-globus-sh-exec/", "title": "globus-sh-exec(1)", "description": "globus-sh-exec – Run a shell script"}
 {"id": 295609, "section": "1", "name": "globus-spec-creator", "url": "/docs/linux/man/1-globus-spec-creator/", "title": "globus-spec-creator(1)", "description": "globus-spec-creator – Generate an RPM spec file from a GPT source package description"}
 {"id": 295610, "section": "1", "name": "globus-url-copy", "url": "/docs/linux/man/1-globus-url-copy/", "title": "globus-url-copy(1)", "description": "globus-url-copy – globus-url-copy"}
-{"id": 295611, "section": "1", "name": "globus-version", "url": "/docs/linux/man/1-globus-version/", "title": "globus-version(1)", "description": "globus-version – Display the Globus Toolkit version"}
+{"id": 295611, "section": "1", "name": "globus-version", "url": "/docs/linux/man/1-globus-version/", "title": "globus-version(1)", "description": "globus-version – Display the Grid Community Toolkit version"}
 {"id": 295612, "section": "1", "name": "globusrun", "url": "/docs/linux/man/1-globusrun/", "title": "globusrun(1)", "description": "globusrun – Execute and manage jobs via GRAM"}
 {"id": 295613, "section": "1", "name": "glunarclock", "url": "/docs/linux/man/1-glunarclock/", "title": "glunarclock(1)", "description": "glunarclock – A lunar clock applet for the gnome panel"}
 {"id": 295614, "section": "1", "name": "glxdemo", "url": "/docs/linux/man/1-glxdemo/", "title": "glxdemo(1)", "description": "glxdemo – a demonstration of the GLX functions"}
-{"id": 295615, "section": "1", "name": "glxgears", "url": "/docs/linux/man/1-glxgears/", "title": "glxgears(1)", "description": "glxgears – \"gears\" demo for GLX"}
+{"id": 295615, "section": "1", "name": "glxgears", "url": "/docs/linux/man/1-glxgears/", "title": "glxgears(1)", "description": "glxgears – ``gears'' demo for GLX"}
 {"id": 295616, "section": "1", "name": "glxheads", "url": "/docs/linux/man/1-glxheads/", "title": "glxheads(1)", "description": "glxheads – exercise multiple GLX connections"}
 {"id": 295617, "section": "1", "name": "glxinfo", "url": "/docs/linux/man/1-glxinfo/", "title": "glxinfo(1)", "description": "glxinfo – show information about the GLX implementation"}
 {"id": 295618, "section": "1", "name": "gm", "url": "/docs/linux/man/1-gm/", "title": "gm(1)", "description": "gm – command-line utility to create, edit, compare, convert, or display images"}
@@ -4745,14 +4745,14 @@
 {"id": 295773, "section": "1", "name": "gold", "url": "/docs/linux/man/1-gold/", "title": "gold(1)", "description": "gold – The GNU ELF linker"}
 {"id": 295774, "section": "1", "name": "google-chrome-stable", "url": "/docs/linux/man/1-google-chrome-stable/", "title": "google-chrome-stable(1)", "description": "google-chrome – the web browser from Google"}
 {"id": 295775, "section": "1", "name": "google-chrome", "url": "/docs/linux/man/1-google-chrome/", "title": "google-chrome(1)", "description": "google-chrome – the web browser from Google"}
-{"id": 295776, "section": "1", "name": "google", "url": "/docs/linux/man/1-google/", "title": "google(1)", "description": "google – command-line access to (some) Google services"}
+{"id": 295776, "section": "1", "name": "google", "url": "/docs/linux/man/1-google/", "title": "google(1)", "description": "elvi – surfraw(1) search tools"}
 {"id": 295777, "section": "1", "name": "gopen", "url": "/docs/linux/man/1-gopen/", "title": "gopen(1)", "description": "gopen – open files"}
 {"id": 295778, "section": "1", "name": "gorbd", "url": "/docs/linux/man/1-gorbd/", "title": "gorbd(1)", "description": "gorbd – – An object request broker daemon"}
 {"id": 295779, "section": "1", "name": "gosh", "url": "/docs/linux/man/1-gosh/", "title": "gosh(1)", "description": "gosh – a Scheme script interpreter"}
 {"id": 295780, "section": "1", "name": "gosnake", "url": "/docs/linux/man/1-gosnake/", "title": "gosnake(1)", "description": "GoSnake – The Console Snake Game"}
 {"id": 295781, "section": "1", "name": "gouldtoppm", "url": "/docs/linux/man/1-gouldtoppm/", "title": "gouldtoppm(1)", "description": "gouldtoppm – convert Gould scanner file into a PPM image"}
 {"id": 295782, "section": "1", "name": "gource", "url": "/docs/linux/man/1-gource/", "title": "gource(1)", "description": "Gource – a software version control visualization"}
-{"id": 295783, "section": "1", "name": "gozilla", "url": "/docs/linux/man/1-gozilla/", "title": "gozilla(1)", "description": "gozilla – force mozilla to display specified source file."}
+{"id": 295783, "section": "1", "name": "gozilla", "url": "/docs/linux/man/1-gozilla/", "title": "gozilla(1)", "description": "gozilla – force firefox to display specified part of a source file"}
 {"id": 295784, "section": "1", "name": "gpac", "url": "/docs/linux/man/1-gpac/", "title": "gpac(1)", "description": "GPAC – MPEG-4 Systems Framework and Software Development Kit"}
 {"id": 295785, "section": "1", "name": "gpasm", "url": "/docs/linux/man/1-gpasm/", "title": "gpasm(1)", "description": "gpasm – GNU PIC assembler"}
 {"id": 295786, "section": "1", "name": "gpasswd", "url": "/docs/linux/man/1-gpasswd/", "title": "gpasswd(1)", "description": "gpasswd – administer /etc/group and /etc/gshadow"}
@@ -4796,7 +4796,7 @@
 {"id": 295824, "section": "1", "name": "gplib", "url": "/docs/linux/man/1-gplib/", "title": "gplib(1)", "description": "gplib – GNU PIC librarian"}
 {"id": 295825, "section": "1", "name": "gplink", "url": "/docs/linux/man/1-gplink/", "title": "gplink(1)", "description": "gplink – GNU PIC linker"}
 {"id": 295826, "section": "1", "name": "gpm-root", "url": "/docs/linux/man/1-gpm-root/", "title": "gpm-root(1)", "description": "gpm-root – a default handler for gpm, used to draw menus on the root window"}
-{"id": 295827, "section": "1", "name": "gpmetis", "url": "/docs/linux/man/1-gpmetis/", "title": "gpmetis(1)", "description": "gpmetis – Partitions a graph into a specified number of parts."}
+{"id": 295827, "section": "1", "name": "gpmetis", "url": "/docs/linux/man/1-gpmetis/", "title": "gpmetis(1)", "description": "gpmetis – manual page for gpmetis 5.1.0"}
 {"id": 295828, "section": "1", "name": "gpodder-backup", "url": "/docs/linux/man/1-gpodder-backup/", "title": "gpodder-backup(1)", "description": "gpodder-backup – Backup and restore utility for gPodder user data"}
 {"id": 295829, "section": "1", "name": "gpodder", "url": "/docs/linux/man/1-gpodder/", "title": "gpodder(1)", "description": "gpodder – A Media aggregator and Podcast catcher"}
 {"id": 295830, "section": "1", "name": "gpointing-device-settings", "url": "/docs/linux/man/1-gpointing-device-settings/", "title": "gpointing-device-settings(1)", "description": "gpointing-device-settings – program to configure pointing devices"}
@@ -4808,7 +4808,7 @@
 {"id": 295836, "section": "1", "name": "gps2udp", "url": "/docs/linux/man/1-gps2udp/", "title": "gps2udp(1)", "description": "gps2udp – feed the take from gpsd to one or more aggregation sites"}
 {"id": 295837, "section": "1", "name": "gpscat", "url": "/docs/linux/man/1-gpscat/", "title": "gpscat(1)", "description": "gpscat – dump the output from a GPS"}
 {"id": 295838, "section": "1", "name": "gpscorrelate", "url": "/docs/linux/man/1-gpscorrelate/", "title": "gpscorrelate(1)", "description": "gpscorrelate – correlates digital images with GPS data filling EXIF fields"}
-{"id": 295839, "section": "1", "name": "gpsctl", "url": "/docs/linux/man/1-gpsctl/", "title": "gpsctl(1)", "description": "gpsctl – control the modes of a GPS"}
+{"id": 295839, "section": "1", "name": "gpsctl", "url": "/docs/linux/man/1-gpsctl/", "title": "gpsctl(1)", "description": "gpsctl – control the modes of a GNSS receiver"}
 {"id": 295840, "section": "1", "name": "gpsd_nmea", "url": "/docs/linux/man/1-gpsd_nmea/", "title": "gpsd_nmea(1)", "description": "gpsd_nmea.sh – switches your gpsd to NMEA mode"}
 {"id": 295841, "section": "1", "name": "gpsdecode", "url": "/docs/linux/man/1-gpsdecode/", "title": "gpsdecode(1)", "description": "gpsdecode – decode GPS, RTCM or AIS streams into a readable format"}
 {"id": 295842, "section": "1", "name": "gpsdrive", "url": "/docs/linux/man/1-gpsdrive/", "title": "gpsdrive(1)", "description": "gpsdrive – displays GPS position on a map"}
@@ -4825,8 +4825,8 @@
 {"id": 295853, "section": "1", "name": "gpxlogger", "url": "/docs/linux/man/1-gpxlogger/", "title": "gpxlogger(1)", "description": "gps, xgps, xgpsspeed, cgps, lcdgps, cgpxlogger – test clients for gpsd"}
 {"id": 295854, "section": "1", "name": "gqview", "url": "/docs/linux/man/1-gqview/", "title": "gqview(1)", "description": "GQview – GTK based multiformat image viewer"}
 {"id": 295855, "section": "1", "name": "grab_vcsa", "url": "/docs/linux/man/1-grab_vcsa/", "title": "grab_vcsa(1)", "description": "grab_vcsa – Linux console vcsa grabber"}
-{"id": 295856, "section": "1", "name": "grace", "url": "/docs/linux/man/1-grace/", "title": "grace(1)", "description": "grace – command line interface xmgrace – full-featured GUI mode gracebat – batch mode – print and exit"}
-{"id": 295857, "section": "1", "name": "gracebat", "url": "/docs/linux/man/1-gracebat/", "title": "gracebat(1)", "description": "grace – command line interface xmgrace – full-featured GUI mode gracebat – batch mode – print and exit"}
+{"id": 295856, "section": "1", "name": "grace", "url": "/docs/linux/man/1-grace/", "title": "grace(1)", "description": "grace – command line interface xmgrace - full-featured GUI mode gracebat - batch mode - print and exit"}
+{"id": 295857, "section": "1", "name": "gracebat", "url": "/docs/linux/man/1-gracebat/", "title": "gracebat(1)", "description": "grace – command line interface xmgrace – full-featured GUI mode gracebat - batch mode - print and exit"}
 {"id": 295858, "section": "1", "name": "gradient-convert", "url": "/docs/linux/man/1-gradient-convert/", "title": "gradient-convert(1)", "description": "gradient-convert – convert gradients between formats"}
 {"id": 295859, "section": "1", "name": "gramps", "url": "/docs/linux/man/1-gramps/", "title": "gramps(1)", "description": "gramps – Genealogical Research and Analysis Management Programming System."}
 {"id": 295860, "section": "1", "name": "grap2graph", "url": "/docs/linux/man/1-grap2graph/", "title": "grap2graph(1)", "description": "grap2graph – convert a grap diagram into a cropped image"}
@@ -4840,7 +4840,7 @@
 {"id": 295868, "section": "1", "name": "grass-sqlite", "url": "/docs/linux/man/1-grass-sqlite/", "title": "grass-sqlite(1)", "description": ""}
 {"id": 295869, "section": "1", "name": "grass6", "url": "/docs/linux/man/1-grass6/", "title": "grass6(1)", "description": "grass63 – The GRASS startup program"}
 {"id": 295870, "section": "1", "name": "gravfft", "url": "/docs/linux/man/1-gravfft/", "title": "gravfft(1)", "description": "gravfft – Compute gravitational attraction of 3-D surfaces in the wavenumber (or frequency) domain"}
-{"id": 295871, "section": "1", "name": "grconvert", "url": "/docs/linux/man/1-grconvert/", "title": "grconvert(1)", "description": "grconvert"}
+{"id": 295871, "section": "1", "name": "grconvert", "url": "/docs/linux/man/1-grconvert/", "title": "grconvert(1)", "description": "grconvert – convert Xmgr 4.0 files to Grace 5.x format"}
 {"id": 295872, "section": "1", "name": "grd2cpt", "url": "/docs/linux/man/1-grd2cpt/", "title": "grd2cpt(1)", "description": "grd2cpt – Make linear or histogram-equalized color palette table from grid"}
 {"id": 295873, "section": "1", "name": "grd2rgb", "url": "/docs/linux/man/1-grd2rgb/", "title": "grd2rgb(1)", "description": "grd2rgb – Write r/g/b grid files from a grid file, a raw RGB file, or SUN rasterfile"}
 {"id": 295874, "section": "1", "name": "grd2xyz", "url": "/docs/linux/man/1-grd2xyz/", "title": "grd2xyz(1)", "description": "grd2xyz – Convert grid file to data table"}

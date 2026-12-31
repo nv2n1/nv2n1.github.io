@@ -5,39 +5,23 @@ name: "gfrm"
 section: "1"
 letter: "g"
 url: "/docs/linux/man/1-gfrm/"
-description: "gfrm – manual page for gfrm (glusterfs-coreutils) 0.2.0"
+description: "gfrm – remove Gfarm files, directories, or file replicas"
 ---
 
-<p> gfrm &#8211; manual page for gfrm (glusterfs-coreutils) 0.2.0</p>
-<h2>SYNOPSIS</h2>
-<p> <code>gfrm</code> [<i>OPTION</i>]&#8230; <i>URL</i></p>
-<h2>DESCRIPTION</h2>
-<p> Remove (unlink) the files (or directories) from a remote Gluster volume.</p>
-<dl>
-<dt><code>-f</code>, <code>--force</code></dt>
-<dd> ignore nonexistent files, never prompt</dd>
-<dt><code>-o</code>, <code>--xlator-option</code>=<i>OPTION</i></dt>
-<dd> specify a translator option for the connection. Multiple options are supported and take the form xlator.key=value.</dd>
-<dt><code>-p</code>, <code>--port</code>=<i>PORT</i></dt>
-<dd> specify the port on which to connect</dd>
-<dt><code>-r</code>, <code>--recursive</code></dt>
-<dd> remove directories and their contents recursively</dd>
-<dt><code>--help</code></dt>
-<dd> display this help and exit</dd>
-<dt><code>--version</code></dt>
-<dd> output version information and exit</dd></dl>
-<h2>EXAMPLES</h2>
-<dl>
-<dd> gfrm <a href="glfs://localhost/groot/path/to/file">glfs://localhost/groot/path/to/file</a></dd>
-<dd> Remove the file /path/to/file on the Gluster volume of groot on host localhost.</dd>
-<dd> gfrm -r <a href="glfs://localhost/groot/path/to/directory">glfs://localhost/groot/path/to/directory</a></dd>
-<dd> Recursively remove the directory /path/to/directory on the Gluster volume of groot on host localhost.</dd>
-<dd> gfcli (localhost/groot)&gt; rm /file</dd>
-<dd> In the context of a shell with a connection established, remove the file on the root of the Gluster volume groot on localhost.</dd></dl>
-<h2>AUTHOR</h2>
-<p> Written by Craig Cabrey.</p>
-<h2>COPYRIGHT</h2>
-<p> Copyright &#169; 2015 Facebook, Inc. License GPLv3: GNU GPL version 3 &lt;<a rel="nofollow" href="http://www.gnu.org/licenses/gpl-3.0.en.html">http://www.gnu.org/licenses/gpl-3.0.en.html</a>&gt;.<br/>
- This is free software: you are free to change and redistribute it. There is NO WARRANTY, to the extent permitted by law.</p>
-<h2>SEE ALSO</h2>
-<p> <a href="/docs/linux/man/1-gfcli/">gfcli</a>(1) </p>
+<p>gfrm – remove Gfarm files, directories, or file replicas</p> <h2>SYNOPSIS</h2>
+<pre><code>gfrm [-frn] [-h filesystem-node] [-D domain-name] gfarm-URL...</code></pre><h2>DESCRIPTION</h2>
+<p><b>gfrm</b> removes each specified file. It does not remove directories unless the <b>-r</b> option is specified.</p>
+<p>With the <b>-h</b> or <b>-D</b> option, <b>gfrm</b> removes file replicas on the specified filesystem node(s). A file replica cannot be removed when the number of replicas is less than gfarm.ncopy or gfarm.replicainfo extended attribute.</p> <h2>OPTIONS</h2>
+<p><b>-f</b></p>
+<p>Ignores no such file or directory error.</p>
+<p><b>-n</b></p>
+<p>Prints file names to be deleted, but does not delete them.</p>
+<p><b>-r</b></p>
+<p>Removes all entries under the directories specified by the command-line argument recursively.</p>
+<p><b>-h</b> <i>filesystem-node</i></p>
+<p>Specifies a filesystem node from which file replicas will be removed.</p>
+<p><b>-D</b> <i>domain-name</i></p>
+<p>Specifies a domain name of filesystem nodes on which file replicas will be removed.</p>
+<p><b>-?</b></p>
+<p>Displays a list of command options.</p> <h2>SEE ALSO</h2>
+<p><b>gfncopy</b>(1), <b>gfarm_attr</b>(5)</p>

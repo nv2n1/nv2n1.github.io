@@ -4,162 +4,168 @@ name: "geoconvert"
 section: "1"
 letter: "g"
 url: "/docs/linux/man/1-geoconvert/"
-description: "GeoConvert — convert geographic coordinates"
+description: "GeoConvert – convert geographic coordinates"
 ---
 
-<p>GeoConvert &#8212; convert geographic coordinates </p>
-<h2>Synopsis</h2>
-<p><code>GeoConvert</code> [ <code>-g</code> | <code>-d</code> | <code>-:</code> | <code>-u</code> | <code>-m</code> | <code>-c</code> ] [ <code>-p</code> <i>prec</i> ] [ <code>-z</code> <i>zone</i> | <code>-s</code> | <code>-t</code> ] [ <code>-n</code> ] [ <code>-w</code> ] [ <code>-l</code> | <code>-a</code> ] [ <code>--comment-delimiter</code> <i>commentdelim</i> ] [ <code>--version</code> | <code>-h</code> | <code>--help</code> ] [ <code>--input-file</code> <i>infile</i> | <code>--input-string</code> <i>instring</i> ] [ <code>--line-separator</code> <i>linesep</i> ] [ <code>--output-file</code> <i>outfile</i> ]</p>
-<h2>Description</h2>
-<p><code>GeoConvert</code> reads from standard input interpreting each line as a geographic coordinate and prints the coordinate in the format specified by the options on standard output. The input is interpreted in one of three different ways depending on how many space or comma delimited tokens there are on the line. The options <code>-g</code>, <code>-d</code>, <code>-u</code>, and <code>-m</code> govern the format of output. In all cases, the WGS84 model of the earth is used (<i>a</i> = 6378137 m, <i>f</i> = 1/298.257223563).</p>
-<dl>
-<dt><code>geographic</code></dt>
-<dd>2 tokens (output options <code>-g</code>, <code>-d</code>, or <code>-:</code>) given as <i>latitude</i> <i>longitude</i> using decimal degrees or degrees minutes seconds. d, &#8216;, and &quot; are used to denote degrees, minutes, and seconds, with the least significant designator optional. (See &#8220;QUOTING&#8221; for how to quote the characters &#8216; and &#8220; when entering coordinates on the command line.) Various unicode characters (encoded with UTF-8) may also be used to denote degrees, minutes, and seconds, e.g., the degree, prime, and double prime symbols; in addition two single quotes can be used to represent &#8221;. Alternatively, : (colon) may be used to separate the various components. Latitude is given first (unless the <code>-w</code> option is given); however, on input, either may be given first by appending or prepending <i>N</i> or <i>S</i> to the latitude and <i>E</i> or <i>W</i> to the longitude. For example, the following are all equivalent </dd>
-<pre> 33.3 44.4
- E44.4 N33.3
- 33d18'N 44d24'E
- 44d24 33d18N
- 33:18 44:24</pre>
-<p>It is also possible to carry out addition or subtraction operations in geographic coordinates. For example the point 15&quot; east of 39N 70W is </p>
-<pre> 39N 70W+0:0:15E</pre>
-<dt><code>UTM/UPS</code></dt>
-<dd>3 tokens (output option <code>-u</code>) given as <i>zone</i>+<i>hemisphere</i> <i>easting</i> <i>northing</i> or <i>easting</i> <i>northing</i> <i>zone</i>+<i>hemisphere</i>, where <i>hemisphere</i> is either <i>n</i> (or <i>north</i>) or <i>s</i> (or <i>south</i>). The <i>zone</i> is absent for a UPS specification. For example, </dd>
-<pre> 38n 444140.54 3684706.36
- 444140.54 3684706.36 38n
- s 2173854.98 2985980.58
- 2173854.98 2985980.58 s</pre>
-<dt><code>MRGS</code></dt>
-<dd>1 token (output option <code>-m</code>) is used to specify the center of an MGRS grid square. For example, </dd>
-<pre> 38SMB4484
- 38SMB44140847064</pre>
-</dl>
-<h2>Options</h2>
-<dl>
-<dt><code>-g</code></dt>
-<dd>output latitude and longitude using decimal degrees. Default output mode.</dd>
-<dt><code>-d</code></dt>
-<dd>output latitude and longitude using degrees, minutes, and seconds (DMS).</dd>
-<dt><code>-:</code></dt>
-<dd>like <code>-d</code>, except use : as a separator instead of the d, &#8216;, and &quot; delimiters.</dd>
-<dt><code>-u</code></dt>
-<dd>output UTM or UPS.</dd>
-<dt><code>-m</code></dt>
-<dd>output MGRS.</dd>
-<dt><code>-c</code></dt>
-<dd>output meridian convergence and scale for the corresponding UTM or UPS projection. Convergence is the bearing of grid north given as degrees clockwise from true north.</dd>
-<dt><code>-p</code></dt>
-<dd>set the output precision to <i>prec</i> (default 0); <i>prec</i> is the precision relative to 1 m. See &#8220;PRECISION&#8221;.</dd>
-<dt><code>-z</code></dt>
-<dd>set the zone to <i>zone</i> for output. Use either 0 &lt; <i>zone</i> &lt;= 60 for a UTM zone or <i>zone</i> = 0 for UPS.  Alternatively use a <i>zone</i>+<i>hemisphere</i> designation, e.g., 38n. See &#8220;ZONE&#8221;.</dd>
-<dt><code>-s</code></dt>
-<dd>use the standard UPS and UTM zones.</dd>
-<dt><code>-t</code></dt>
-<dd>similar to <code>-s</code> but forces UPS regions to the closest UTM zone.</dd>
-<dt><code>-n</code></dt>
-<dd>on input, MGRS coordinates refer to the south-west corner of the MGRS square instead of the center; see &#8220;MGRS&#8221;.</dd>
-<dt><code>-w</code></dt>
-<dd>on input and output, longitude precedes latitude (except that on input this can be overridden by a hemisphere designator, <i>N</i>, <i>S</i>, <i>E</i>, <i>W</i>).</dd>
-<dt><code>-l</code></dt>
-<dd>on output, UTM/UPS uses the long forms <i>north</i> and <i>south</i> to designate the hemisphere instead of <i>n</i> or <i>s</i>.</dd>
-<dt><code>-a</code></dt>
-<dd>on output, UTM/UPS uses the abbreviations <i>n</i> and <i>s</i> to designate the hemisphere instead of <i>north</i> or <i>south</i>; this is the default representation.</dd>
-<dt><code>--comment-delimiter</code></dt>
-<dd>set the comment delimiter to <i>commentdelim</i> (e.g., &#8220;#&#8221; or &#8220;//&#8221;). If set, the input lines will be scanned for this delimiter and, if found, the delimiter and the rest of the line will be removed prior to processing and subsequently appended to the output line (separated by a space).</dd>
-<dt><code>--version</code></dt>
-<dd>print version and exit.</dd>
-<dt><code>-h</code></dt>
-<dd>print usage and exit.</dd>
-<dt><code>--help</code></dt>
-<dd>print full documentation and exit.</dd>
-<dt><code>--input-file</code></dt>
-<dd>read input from the file <i>infile</i> instead of from standard input; a file name of &#8220;-&#8221; stands for standard input.</dd>
-<dt><code>--input-string</code></dt>
-<dd>read input from the string <i>instring</i> instead of from standard input. All occurrences of the line separator character (default is a semicolon) in <i>instring</i> are converted to newlines before the reading begins.</dd>
-<dt><code>--line-separator</code></dt>
-<dd>set the line separator character to <i>linesep</i>. By default this is a semicolon.</dd>
-<dt><code>--output-file</code></dt>
-<dd>write output to the file <i>outfile</i> instead of to standard output; a file name of &#8220;-&#8221; stands for standard output.</dd></dl>
-<h2>Precision</h2>
-<p><i>prec</i> gives precision of the output with <i>prec</i> = 0 giving 1 m precision, <i>prec</i> = 3 giving 1 mm precision, etc. <i>prec</i> is the number of digits after the decimal point for UTM/UPS.  The number of digits per coordinate for MGRS is 5 + <i>prec</i>. For decimal degrees, the number of digits after the decimal point is 5 + <i>prec</i>. For DMS (degree, minute, seconds) output, the number of digits after the decimal point in the seconds components is 1 + <i>prec</i>; if this is negative then use minutes (<i>prec</i> = -2 or -3) or degrees (<i>prec</i> &lt;= -4) as the least significant component. Print convergence, resp. scale, with 5 + <i>prec</i>, resp. 7 + <i>prec</i>, digits after the decimal point. The minimum value of <i>prec</i> is -5 and the maximum is 9 for UTM/UPS, 9 for decimal degrees, 10 for DMS, 6 for MGRS, and 8 for convergence and scale.</p>
-<h2>Mgrs</h2>
-<p>MGRS coordinates represent a square patch of the earth, thus <tt>&quot;38SMB4488&quot;</tt> is in zone <tt>&quot;38n&quot;</tt> with 444km &lt;= <i>easting</i> &lt; 445km and 3688km &lt;= <i>northing</i> &lt; 3689km. Consistent with this representation, coordinates are <i>truncated</i> (instead of <i>rounded</i>) to the requested precision. Similarly, on input an MGRS coordinate represents the <i>center</i> of the square (<tt>&quot;38n 444500 3688500&quot;</tt> in the example above). However, if the <code>-n</code> option is given then the south-west corner of the square is returned instead (<tt>&quot;38n 444000 3688000&quot;</tt> in the example above).</p>
-<h2>Zone</h2>
-<p>If the input is <code>geographic</code>, <code>GeoConvert</code> uses the standard rules of selecting UTM vs UPS and for assigning the UTM zone (with the Norway and Svalbard exceptions). If the input is <code>UTM/UPS</code> or <code>MGRS</code>, then the choice between UTM and UPS and the UTM zone mirrors the input. The <code>-z</code> <i>zone</i>, <code>-s</code>, and <code>-t</code> options allow these rules to be overridden with <i>zone</i> = 0 being used to indicate UPS.  For example, the point </p>
-<pre> 79.9S 6.1E</pre>
-<p>corresponds to possible MGRS coordinates </p>
-<pre> 32CMS4324728161 (standard UTM zone = 32)
- 31CEM6066227959 (neighboring UTM zone = 31)
- BBZ1945517770 (neighboring UPS zone)</pre>
-<p>then </p>
-<pre> echo 79.9S 6.1E | GeoConvert -p -3 -m =&gt; 32CMS4328
- echo 31CEM6066227959 | GeoConvert -p -3 -m =&gt; 31CEM6027
- echo 31CEM6066227959 | GeoConvert -p -3 -m -s =&gt; 32CMS4328
- echo 31CEM6066227959 | GeoConvert -p -3 -m -z 0 =&gt; BBZ1917</pre>
-<p>Is <i>zone</i> is specified with a hemisphere, then this is honored when printing UTM coordinates: </p>
-<pre> echo -1 3 | GeoConvert -u =&gt; 31s 500000 9889470
- echo -1 3 | GeoConvert -u -z 31 =&gt; 31s 500000 9889470
- echo -1 3 | GeoConvert -u -z 31s =&gt; 31s 500000 9889470
- echo -1 3 | GeoConvert -u -z 31n =&gt; 31n 500000 -110530</pre>
-<p><code>NOTE</code>: the letter in the zone specification for UTM is a hemisphere designator <i>n</i> or <i>s</i> and <i>not</i> an MGRS latitude band letter. Convert the MGRS latitude band letter to a hemisphere as follows: replace <i>C</i> thru <i>M</i> by <i>s</i> (or <i>south</i>); replace <i>N</i> thru <i>X</i> by <i>n</i> (or <i>north</i>).</p>
-<h2>Quoting</h2>
-<p>Unfortunately the characters &#8216; and &#8220; have special meanings in many shells and have to be entered with care. However note (1) that the trailing designator is optional and that (2) you can use colons as a separator character. Thus 10d20&#8217; can be entered as 10d20 or 10:20 and 10d20&#8217;30&#8221; can be entered as 10:20:30.</p>
-<dl>
-<dt>Unix shells (sh, bash, tsch)</dt>
-<dd>The characters &#8216; and &#8220; can be quoted by preceding them with a \ (backslash); or you can quote a string containing &#8216; with a pair of &#8221;s. The two alternatives are illustrated by </dd>
-<pre> echo 10d20\'30\&quot; &quot;20d30'40&quot; | GeoConvert -d -p -1
- =&gt; 10d20'30&quot;N 020d30'40&quot;E</pre>
-<p>Quoting of command line arguments is similar </p>
-<pre> GeoConvert -d -p -1 --input-string &quot;10d20'30\&quot; 20d30'40&quot;
- =&gt; 10d20'30&quot;N 020d30'40&quot;E</pre>
-<dt>Windows command shell (cmd)</dt>
-<dd>The &#8216; character needs no quoting; the &quot; character can either be quoted by a ^ or can be represented by typing &#8216; twice. (This quoting is usually unnecessary because the trailing designator can be omitted.) Thus </dd>
-<pre> echo 10d20'30'' 20d30'40 | GeoConvert -d -p -1
- =&gt; 10d20'30&quot;N 020d30'40&quot;E</pre>
-<p>Use \ to quote the &quot; character in a command line argument </p>
-<pre> GeoConvert -d -p -1 --input-string &quot;10d20'30\&quot; 20d30'40&quot;
- =&gt; 10d20'30&quot;N 020d30'40&quot;E</pre>
-<dt>Input from a file</dt>
-<dd>No quoting need be done if the input from a file. Thus each line of the file <tt>&quot;input.txt&quot;</tt> should just contain the plain coordinates. </dd>
-<pre> GeoConvert -d -p -1 &lt; input.txt</pre>
-</dl>
-<h2>Examples</h2>
-<pre> echo 38SMB4488 | GeoConvert =&gt; 33.33424 44.40363
- echo 38SMB4488 | GeoConvert -: -p 1 =&gt; 33:20:03.25N 044:2413.06E
- echo 38SMB4488 | GeoConvert -u =&gt; 38n 444500 3688500
- echo E44d24 N33d20 | GeoConvert -m -p -3 =&gt; 38SMB4488</pre>
-<p>GeoConvert can be used to do simple arithmetic using degree, minutes, and seconds. For example, sometimes data is tiled in 15 second squares tagged by the DMS representation of the SW corner. The tags of the tile at 38:59:45N 077:02:00W and its 8 neighbors are then given by </p>
-<pre> t=0:0:15
- for y in -$t +0 +$t; do
- for x in -$t +0 +$t; do
- echo 38:59:45N$y 077:02:00W$x
- done
- done | GeoConvert -: -p -1 | tr -d ': '
- =&gt;
- 385930N0770215W
- 385930N0770200W
- 385930N0770145W
- 385945N0770215W
- 385945N0770200W
- 385945N0770145W
- 390000N0770215W
- 390000N0770200W
- 390000N0770145W</pre>
-<h2>Errors</h2>
-<p>An illegal line of input will print an error message to standard output beginning with <tt>&quot;ERROR:&quot;</tt> and causes <code>GeoConvert</code> to return an exit code of 1. However, an error does not cause <code>GeoConvert</code> to terminate; following lines will be converted.</p>
-<h2>Abbreviations</h2>
-<dl>
-<dt><code>UTM</code></dt>
-<dd>Universal Transverse Mercator, &lt;<a rel="nofollow" href="https://en.wikipedia.org/wiki/Universal_Transverse_Mercator_coordinate_system">https://en.wikipedia.org/wiki/Universal_Transverse_Mercator_coordinate_system</a>&gt;.</dd>
-<dt><code>UPS</code></dt>
-<dd>Universal Polar Stereographic, &lt;<a rel="nofollow" href="https://en.wikipedia.org/wiki/Universal_Polar_Stereographic">https://en.wikipedia.org/wiki/Universal_Polar_Stereographic</a>&gt;.</dd>
-<dt><code>MGRS</code></dt>
-<dd>Military Grid Reference System, &lt;<a rel="nofollow" href="https://en.wikipedia.org/wiki/Military_grid_reference_system">https://en.wikipedia.org/wiki/Military_grid_reference_system</a>&gt;.</dd>
-<dt><code>WGS84</code></dt>
-<dd>World Geodetic System 1984, &lt;<a rel="nofollow" href="https://en.wikipedia.org/wiki/WGS84">https://en.wikipedia.org/wiki/WGS84</a>&gt;.</dd></dl>
-<h2>See Also</h2>
-<p>An online version of this utility is availbable at &lt;<a rel="nofollow" href="http://geographiclib.sourceforge.net/cgi-bin/GeoConvert">http://geographiclib.sourceforge.net/cgi-bin/GeoConvert</a>&gt;. </p>
-<p> The algorithms for the transverse Mercator projection are described in C. F. F. Karney, <i>Transverse Mercator with an accuracy of a few nanometers</i>, J. Geodesy <code>85</code>(8), 475-485 (Aug. 2011); DOI &lt;<a rel="nofollow" href="https://dx.doi.org/10.1007/s00190-011-0445-3">https://dx.doi.org/10.1007/s00190-011-0445-3</a>&gt;; preprint &lt;<a rel="nofollow" href="http://arxiv.org/abs/1002.1417">http://arxiv.org/abs/1002.1417</a>&gt;.</p>
-<h2>Author</h2>
-<p><code>GeoConvert</code> was written by Charles Karney.</p>
-<h2>History</h2>
-<p><code>GeoConvert</code> was added to GeographicLib, &lt;<a rel="nofollow" href="http://geographiclib.sf.net">http://geographiclib.sf.net</a>&gt;, in 2009-01.</p>
+<p>GeoConvert -- convert geographic coordinates</p> <h2>SYNOPSIS</h2>
+<pre><code>GeoConvert [ -g | -d | -: | -u | -m | -c ] [ -z zone | -s | -t | -S | -T ] [ -n ] [ -w ] [ -p prec ] [ -l | -a ] [ --comment-delimiter commentdelim ] [ --version | -h | --help ] [ --input-file infile | --input-string instring ] [ --line-separator linesep ] [ --output-file outfile ]</code></pre><h2>DESCRIPTION</h2>
+<p><b>GeoConvert</b> reads from standard input interpreting each line as a geographic coordinate and prints the coordinate in the format specified by the options on standard output. The input is interpreted in one of three different ways depending on how many space or comma delimited tokens there are on the line. The options <b>-g</b>, <b>-d</b>, <b>-u</b>, and <b>-m</b> govern the format of output. In all cases, the WGS84 model of the earth is used (<i>a</i> = 6378137 m, <i>f</i> = 1/298.257223563).</p>
+<dl> 
+<dt><b>geographic</b></dt> 
+<dd>2 tokens (output options <b>-g</b>, <b>-d</b>, or <b>-:</b>) given as <i>latitude</i> <i>longitude</i> using decimal degrees or degrees, minutes, and seconds. Latitude is given first (unless the <b>-w</b> option is given). See &quot;GEOGRAPHIC COORDINATES&quot; for a description of the format. For example, the following are all equivalent  <pre>    33.3 44.4
+    E44.4 N33.3
+    33d18'N 44d24'E
+    44d24 33d18N
+    33:18 +44:24
+    </pre> </dd> 
+<dt><b>UTM/UPS</b></dt> 
+<dd>3 tokens (output option <b>-u</b>) given as <i>zone</i>+<i>hemisphere</i> <i>easting</i> <i>northing</i> or <i>easting</i> <i>northing</i> <i>zone</i>+<i>hemisphere</i>, where <i>hemisphere</i> is either <i>n</i> (or <i>north</i>) or <i>s</i> (or <i>south</i>). The <i>zone</i> is absent for a UPS specification. For example,  <pre>    38n 444140.54 3684706.36
+    444140.54 3684706.36 38n
+    s 2173854.98 2985980.58
+    2173854.98 2985980.58 s
+    </pre> </dd> 
+<dt><b>MRGS</b></dt> 
+<dd>1 token (output option <b>-m</b>) is used to specify the center of an MGRS grid square. For example,  <pre>    38SMB4484
+    38SMB44140847064
+    </pre> </dd>
+</dl> <h2>OPTIONS</h2>
+<dl> 
+<dt><b>-g</b></dt> 
+<dd>output latitude and longitude using decimal degrees. Default output mode.</dd> 
+<dt><b>-d</b></dt> 
+<dd>output latitude and longitude using degrees, minutes, and seconds (DMS).</dd> 
+<dt><b>-:</b></dt> 
+<dd>like <b>-d</b>, except use : as a separator instead of the d, ', and &quot; delimiters.</dd> 
+<dt><b>-u</b></dt> 
+<dd>output UTM or UPS.</dd> 
+<dt><b>-m</b></dt> 
+<dd>output MGRS.</dd> 
+<dt><b>-c</b></dt> 
+<dd>output meridian convergence and scale for the corresponding UTM or UPS projection. The meridian convergence is the bearing of grid north given as degrees clockwise from true north.</dd> 
+<dt><b>-z</b> <i>zone</i></dt> 
+<dd>set the zone to <i>zone</i> for output. Use either 0 &lt; <i>zone</i> &lt;= 60 for a UTM zone or <i>zone</i> = 0 for UPS. Alternatively use a <i>zone</i>+<i>hemisphere</i> designation, e.g., 38n. See &quot;ZONE&quot;.</dd> 
+<dt><b>-s</b></dt> 
+<dd>use the standard UPS and UTM zones.</dd> 
+<dt><b>-t</b></dt> 
+<dd>similar to <b>-s</b> but forces UPS regions to the closest UTM zone.</dd> 
+<dt><b>-S</b> or <b>-T</b></dt> 
+<dd>behave the same as <b>-s</b> and <b>-t</b>, respectively, until the first legal conversion is performed. For subsequent points, the zone and hemisphere of that conversion are used. This enables a sequence of points to be converted into UTM or UPS using a consistent coordinate system.</dd> 
+<dt><b>-n</b></dt> 
+<dd>on input, MGRS coordinates refer to the south-west corner of the MGRS square instead of the center; see &quot;MGRS&quot;.</dd> 
+<dt><b>-w</b></dt> 
+<dd>toggle the longitude first flag (it starts off); if the flag is on, then on input and output, longitude precedes latitude (except that, on input, this can be overridden by a hemisphere designator, <i>N</i>, <i>S</i>, <i>E</i>, <i>W</i>).</dd> 
+<dt><b>-p</b> <i>prec</i></dt> 
+<dd>set the output precision to <i>prec</i> (default 0); <i>prec</i> is the precision relative to 1 m. See &quot;PRECISION&quot;.</dd> 
+<dt><b>-l</b></dt> 
+<dd>on output, UTM/UPS uses the long forms <i>north</i> and <i>south</i> to designate the hemisphere instead of <i>n</i> or <i>s</i>.</dd> 
+<dt><b>-a</b></dt> 
+<dd>on output, UTM/UPS uses the abbreviations <i>n</i> and <i>s</i> to designate the hemisphere instead of <i>north</i> or <i>south</i>; this is the default representation.</dd> 
+<dt><b>--comment-delimiter</b> <i>commentdelim</i></dt> 
+<dd>set the comment delimiter to <i>commentdelim</i> (e.g., &quot;#&quot; or &quot;//&quot;). If set, the input lines will be scanned for this delimiter and, if found, the delimiter and the rest of the line will be removed prior to processing and subsequently appended to the output line (separated by a space).</dd> 
+<dt><b>--version</b></dt> 
+<dd>print version and exit.</dd> 
+<dt><b>-h</b></dt> 
+<dd>print usage and exit.</dd> 
+<dt><b>--help</b></dt> 
+<dd>print full documentation and exit.</dd> 
+<dt><b>--input-file</b> <i>infile</i></dt> 
+<dd>read input from the file <i>infile</i> instead of from standard input; a file name of &quot;-&quot; stands for standard input.</dd> 
+<dt><b>--input-string</b> <i>instring</i></dt> 
+<dd>read input from the string <i>instring</i> instead of from standard input. All occurrences of the line separator character (default is a semicolon) in <i>instring</i> are converted to newlines before the reading begins.</dd> 
+<dt><b>--line-separator</b> <i>linesep</i></dt> 
+<dd>set the line separator character to <i>linesep</i>. By default this is a semicolon.</dd> 
+<dt><b>--output-file</b> <i>outfile</i></dt> 
+<dd>write output to the file <i>outfile</i> instead of to standard output; a file name of &quot;-&quot; stands for standard output.</dd>
+</dl> <h2>PRECISION</h2>
+<p><i>prec</i> gives precision of the output with <i>prec</i> = 0 giving 1 m precision, <i>prec</i> = 3 giving 1 mm precision, etc. <i>prec</i> is the number of digits after the decimal point for UTM/UPS. For MGRS, The number of digits per coordinate is 5 + <i>prec</i>; <i>prec</i> = -6 results in just the grid zone. For decimal degrees, the number of digits after the decimal point is 5 + <i>prec</i>. For DMS (degree, minute, seconds) output, the number of digits after the decimal point in the seconds components is 1 + <i>prec</i>; if this is negative then use minutes (<i>prec</i> = -2 or -3) or degrees (<i>prec</i> &lt;= -4) as the least significant component. Print convergence, resp. scale, with 5 + <i>prec</i>, resp. 7 + <i>prec</i>, digits after the decimal point. The minimum value of <i>prec</i> is -5 (-6 for MGRS) and the maximum is 9 for UTM/UPS, 9 for decimal degrees, 10 for DMS, 6 for MGRS, and 8 for convergence and scale.</p> <h2>GEOGRAPHIC COORDINATES</h2>
+<p>The utility accepts geographic coordinates, latitude and longitude, in a number of common formats. Latitude precedes longitude, unless the <b>-w</b> option is given which switches this convention. On input, either coordinate may be given first by appending or prepending <i>N</i> or <i>S</i> to the latitude and <i>E</i> or <i>W</i> to the longitude. These hemisphere designators carry an implied sign, positive for <i>N</i> and <i>E</i> and negative for <i>S</i> and <i>W</i>. This sign multiplies any +/- sign prefixing the coordinate. The coordinates may be given as decimal degree or as degrees, minutes, and seconds. d, ', and &quot; are used to denote degrees, minutes, and seconds, with the least significant designator optional. (See &quot;QUOTING&quot; for how to quote the characters ' and &quot; when entering coordinates on the command line.) Alternatively, : (colon) may be used to separate the various components. Only the final component of coordinate can include a decimal point, and the minutes and seconds components must be less than 60.</p>
+<p>It is also possible to carry out addition or subtraction operations in geographic coordinates. If the coordinate includes interior signs (i.e., not at the beginning or immediately after an initial hemisphere designator), then the coordinate is split before such signs; the pieces are parsed separately and the results summed. For example the point 15&quot; east of 39N 70W is</p>
+
+<pre>    39N 70W+0:0:15E
+</pre>
+<p><b>WARNING:</b> &quot;Exponential&quot; notation is not recognized for geographic coordinates. Thus 7.0E1 is illegal, while 7.0E+1 is parsed as (7.0E) + (+1), yielding the same result as 8.0E.</p>
+<p>Various unicode characters (encoded with UTF-8) may also be used to denote degrees, minutes, and seconds, e.g., the degree, prime, and double prime symbols; in addition two single quotes can be used to represent &quot;.</p>
+<p>The other GeographicLib utilities use the same rules for interpreting geographic coordinates; in addition, azimuths and arc lengths are interpreted the same way.</p> <h2>QUOTING</h2>
+<p>Unfortunately the characters ' and &quot; have special meanings in many shells and have to be entered with care. However note (1) that the trailing designator is optional and that (2) you can use colons as a separator character. Thus 10d20' can be entered as 10d20 or 10:20 and 10d20'30&quot; can be entered as 10:20:30.</p>
+<dl> 
+<dt>Unix shells (sh, bash, tsch)</dt> 
+<dd>The characters ' and &quot; can be quoted by preceding them with a \ (backslash); or you can quote a string containing ' with a pair of &quot;s. The two alternatives are illustrated by  <pre>   echo 10d20\'30\&quot; &quot;20d30'40&quot; | GeoConvert -d -p -1
+   =&gt; 10d20'30&quot;N 020d30'40&quot;E
+    </pre> <p>Quoting of command line arguments is similar</p>  <pre>   GeoConvert -d -p -1 --input-string &quot;10d20'30\&quot; 20d30'40&quot;
+   =&gt; 10d20'30&quot;N 020d30'40&quot;E
+    </pre> </dd> 
+<dt>Windows command shell (cmd)</dt> 
+<dd>The ' character needs no quoting; the &quot; character can either be quoted by a ^ or can be represented by typing ' twice. (This quoting is usually unnecessary because the trailing designator can be omitted.) Thus  <pre>   echo 10d20'30'' 20d30'40 | GeoConvert -d -p -1
+   =&gt; 10d20'30&quot;N 020d30'40&quot;E
+    </pre> <p>Use \ to quote the &quot; character in a command line argument</p>  <pre>   GeoConvert -d -p -1 --input-string &quot;10d20'30\&quot; 20d30'40&quot;
+   =&gt; 10d20'30&quot;N 020d30'40&quot;E
+    </pre> </dd> 
+<dt>Input from a file</dt> 
+<dd>No quoting need be done if the input from a file. Thus each line of the file &quot;input.txt&quot; should just contain the plain coordinates.  <pre>  GeoConvert -d -p -1 &lt; input.txt
+    </pre> </dd>
+</dl> <h2>MGRS</h2>
+<p>MGRS coordinates represent a square patch of the earth, thus &quot;38SMB4488&quot; is in zone &quot;38n&quot; with 444km &lt;= <i>easting</i> &lt; 445km and 3688km &lt;= <i>northing</i> &lt; 3689km. Consistent with this representation, coordinates are <i>truncated</i> (instead of <i>rounded</i>) to the requested precision. When an MGRS coordinate is provided as input, <b>GeoConvert</b> treats this as a representative point within the square. By default, this representative point is the <i>center</i> of the square (&quot;38n 444500 3688500&quot; in the example above). (This leads to a stable conversion between MGRS and geographic coordinates.) However, if the <b>-n</b> option is given then the south-west corner of the square is returned instead (38n 444000 3688000 in the example above).</p> <h2>ZONE</h2>
+<p>If the input is <b>geographic</b>, <b>GeoConvert</b> uses the standard rules of selecting UTM vs UPS and for assigning the UTM zone (with the Norway and Svalbard exceptions). If the input is <b>UTM/UPS</b> or <b>MGRS</b>, then the choice between UTM and UPS and the UTM zone mirrors the input. The <b>-z</b> <i>zone</i>, <b>-s</b>, and <b>-t</b> options allow these rules to be overridden with <i>zone</i> = 0 being used to indicate UPS. For example, the point</p>
+
+<pre>   79.9S 6.1E
+</pre>
+<p>corresponds to possible MGRS coordinates</p>
+
+<pre>   32CMS4324728161 (standard UTM zone = 32)
+   31CEM6066227959 (neighboring UTM zone = 31)
+     BBZ1945517770 (neighboring UPS zone)
+</pre>
+<p>then</p>
+
+<pre>   echo 79.9S 6.1E      | GeoConvert -p -3 -m       =&gt; 32CMS4328
+   echo 31CEM6066227959 | GeoConvert -p -3 -m       =&gt; 31CEM6027
+   echo 31CEM6066227959 | GeoConvert -p -3 -m -s    =&gt; 32CMS4328
+   echo 31CEM6066227959 | GeoConvert -p -3 -m -z 0  =&gt;   BBZ1917
+</pre>
+<p>Is <i>zone</i> is specified with a hemisphere, then this is honored when printing UTM coordinates:</p>
+
+<pre>   echo -1 3 | GeoConvert -u         =&gt; 31s 500000 9889470
+   echo -1 3 | GeoConvert -u -z 31   =&gt; 31s 500000 9889470
+   echo -1 3 | GeoConvert -u -z 31s  =&gt; 31s 500000 9889470
+   echo -1 3 | GeoConvert -u -z 31n  =&gt; 31n 500000 -110530
+</pre>
+<p><b>NOTE</b>: the letter in the zone specification for UTM is a hemisphere designator <i>n</i> or <i>s</i> and <i>not</i> an MGRS latitude band letter. Convert the MGRS latitude band letter to a hemisphere as follows: replace <i>C</i> thru <i>M</i> by <i>s</i> (or <i>south</i>); replace <i>N</i> thru <i>X</i> by <i>n</i> (or <i>north</i>).</p> <h2>EXAMPLES</h2>
+<pre>   echo 38SMB4488 | GeoConvert         =&gt; 33.33424 44.40363
+   echo 38SMB4488 | GeoConvert -: -p 1 =&gt; 33:20:03.25N 044:2413.06E
+   echo 38SMB4488 | GeoConvert -u      =&gt; 38n 444500 3688500
+   echo E44d24 N33d20 | GeoConvert -m -p -3 =&gt; 38SMB4488
+</pre>
+<p>GeoConvert can be used to do simple arithmetic using degree, minutes, and seconds. For example, sometimes data is tiled in 15 second squares tagged by the DMS representation of the SW corner. The tags of the tile at 38:59:45N 077:02:00W and its 8 neighbors are then given by</p>
+
+<pre>    t=0:0:15
+    for y in -$t +0 +$t; do
+        for x in -$t +0 +$t; do
+            echo 38:59:45N$y 077:02:00W$x
+        done
+    done | GeoConvert -: -p -1 | tr -d ': '
+    =&gt;
+    385930N0770215W
+    385930N0770200W
+    385930N0770145W
+    385945N0770215W
+    385945N0770200W
+    385945N0770145W
+    390000N0770215W
+    390000N0770200W
+    390000N0770145W
+</pre> <h2>ERRORS</h2>
+<p>An illegal line of input will print an error message to standard output beginning with &quot;ERROR:&quot; and causes <b>GeoConvert</b> to return an exit code of 1. However, an error does not cause <b>GeoConvert</b> to terminate; following lines will be converted.</p> <h2>ABBREVIATIONS</h2>
+<dl> 
+<dt><b>UTM</b></dt> 
+<dd>Universal Transverse Mercator, &lt;https://en.wikipedia.org/wiki/Universal_Transverse_Mercator_coordinate_system&gt;.</dd> 
+<dt><b>UPS</b></dt> 
+<dd>Universal Polar Stereographic, &lt;https://en.wikipedia.org/wiki/Universal_Polar_Stereographic&gt;.</dd> 
+<dt><b>MGRS</b></dt> 
+<dd>Military Grid Reference System, &lt;https://en.wikipedia.org/wiki/Military_grid_reference_system&gt;.</dd> 
+<dt><b>WGS84</b></dt> 
+<dd>World Geodetic System 1984, &lt;https://en.wikipedia.org/wiki/WGS84&gt;.</dd>
+</dl> <h2>SEE ALSO</h2>
+<p>An online version of this utility is available at &lt;https://geographiclib.sourceforge.io/cgi-bin/GeoConvert&gt;.</p>
+<p>The algorithms for the transverse Mercator projection are described in C. F. F. Karney, <i>Transverse Mercator with an accuracy of a few</i> <i>nanometers</i>, J. Geodesy <b>85</b>(8), 475-485 (Aug. 2011); DOI &lt;https://doi.org/10.1007/s00190-011-0445-3&gt;; preprint &lt;https://arxiv.org/abs/1002.1417&gt;.</p> <h2>AUTHOR</h2>
+<p><b>GeoConvert</b> was written by Charles Karney.</p> <h2>HISTORY</h2>
+<p><b>GeoConvert</b> was added to GeographicLib, &lt;https://geographiclib.sourceforge.io&gt;, in 2009-01.</p>

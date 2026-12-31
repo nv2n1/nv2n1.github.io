@@ -5,36 +5,14 @@ name: "gfmkdir"
 section: "1"
 letter: "g"
 url: "/docs/linux/man/1-gfmkdir/"
-description: "gfmkdir – manual page for gfmkdir (glusterfs-coreutils) 0.2.0"
+description: "gfmkdir – make Gfarm directories"
 ---
 
-<p> gfmkdir &#8211; manual page for gfmkdir (glusterfs-coreutils) 0.2.0</p>
-<h2>SYNOPSIS</h2>
-<p> <code>gfmkdir</code> [<i>OPTION</i>]&#8230; <i>URL</i></p>
-<h2>DESCRIPTION</h2>
-<dl>
-<dt><code>-o</code>, <code>--xlator-option</code>=<i>OPTION</i></dt>
-<dd> specify a translator option for the connection. Multiple options are supported and take the form xlator.key=value.</dd>
-<dt><code>-p</code>, <code>--port</code>=<i>PORT</i></dt>
-<dd> specify the port on which to connect</dd>
-<dt><code>-r</code>, <code>--parents</code></dt>
-<dd> no error if existing, make parent directories as needed</dd>
-<dt><code>--help</code></dt>
-<dd> display this help and exit</dd>
-<dt><code>--version</code></dt>
-<dd> output version information and exit</dd></dl>
-<h2>EXAMPLES</h2>
-<dl>
-<dd> gfmkdir <a href="glfs://localhost/groot/directory">glfs://localhost/groot/directory</a></dd>
-<dd> Create the directory /directory on the Gluster volume of groot on host localhost.</dd>
-<dd> gfmkdir -r <a href="glfs://localhost/groot/directory/subdirectory">glfs://localhost/groot/directory/subdirectory</a></dd>
-<dd> Recursively create the directory /directory/subdirectory on the Gluster volume of groot host localhost.</dd>
-<dd> gfcli (localhost/groot)&gt; mkdir /directory</dd>
-<dd> In the context of a shell with a connection established, create a directory on the root of the Gluster volume groot on localhost.</dd></dl>
-<h2>AUTHOR</h2>
-<p> Written by Craig Cabrey.</p>
-<h2>COPYRIGHT</h2>
-<p> Copyright &#169; 2015 Facebook, Inc. License GPLv3: GNU GPL version 3 &lt;<a rel="nofollow" href="http://www.gnu.org/licenses/gpl-3.0.en.html">http://www.gnu.org/licenses/gpl-3.0.en.html</a>&gt;.<br/>
- This is free software: you are free to change and redistribute it. There is NO WARRANTY, to the extent permitted by law.</p>
-<h2>SEE ALSO</h2>
-<p> <a href="/docs/linux/man/1-gfcli/">gfcli</a>(1) </p>
+<p>gfmkdir – make Gfarm directories</p> <h2>SYNOPSIS</h2>
+<pre><code>gfmkdir [options] path...</code></pre><h2>DESCRIPTION</h2>
+<p><b>gfmkdir</b> makes directories specified in the arguments. The arguments must be a pathname in Gfarm file system.</p> <h2>OPTIONS</h2>
+<p><b>-p</b></p>
+<p>Even if the specified directory exists, do not return error. Create parent directories if needed.</p>
+<p><b>-?</b></p>
+<p>displays a list of command options.</p> <h2>SEE ALSO</h2>
+<p><b>gfrmdir</b>(1)</p>

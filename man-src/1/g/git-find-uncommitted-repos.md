@@ -8,22 +8,18 @@ url: "/docs/linux/man/1-git-find-uncommitted-repos/"
 description: "git-find-uncommitted-repos – Recursively list repositories with uncommitted changes"
 ---
 
-<p> git-find-uncommitted-repos &#8211; Recursively list repositories with uncommitted changes </p>
-<h2>SYNOPSIS</h2>
-<p> <code>git-find-uncommitted-repos</code> [<i>DIR</i>&#8230;]</p>
-<h2>DESCRIPTION</h2>
-<p> Recursively list repositories with uncommitted changes.</p>
-<h2>OPTIONS</h2>
-<dl>
-<dt><code>-h</code>,<code>&nbsp;--help</code></dt>
-<dd> show usage information.</dd>
-<dt><code>-v</code>,<code>&nbsp;--verbose</code></dt>
-<dd> print more details about what is being done.</dd>
-<dt><code>-u</code>,<code>&nbsp;--untracked</code></dt>
-<dd> count untracked files as &#8216;uncommitted&#8217;</dd>
-<dt><i>DIR</i>&#8230;</dt>
-<dd> the directories to scan, or current directory if none is specified.</dd></dl>
-<h2>SEE ALSO</h2>
-<p> <code><a rel="nofollow" href="https://github.com/MestreLion/git-tools">https://github.com/MestreLion/git-tools</a></code></p>
-<h2>AUTHOR</h2>
-<p> Rodrigo Silva (MestreLion) linux [at] rodrigosilva.com </p>
+<p>git-find-uncommitted-repos – Recursively list repositories with uncommitted changes</p> <h2>SYNOPSIS</h2>
+<pre><code>git-find-uncommitted-repos [DIR...]</code></pre><h2>DESCRIPTION</h2>
+<p>Recursively list repositories with uncommitted changes.</p> <h2>OPTIONS</h2>
+<dl> 
+<dt><b>-h</b>,<b> --help</b></dt> 
+<dd>show usage information.</dd> 
+<dt><b>-v</b>,<b> --verbose</b></dt> 
+<dd>print more details about what is being done.</dd> 
+<dt><b>-u</b>,<b> --untracked</b></dt> 
+<dd>count untracked files as 'uncommitted'</dd> 
+<dt><i>DIR</i>...</dt> 
+<dd>the directories to scan, or current directory if none is specified.</dd>
+</dl> <h2>SEE ALSO</h2>
+<p><b>https://github.com/MestreLion/git-tools</b></p> <h2>AUTHOR</h2>
+<p>Rodrigo Silva (MestreLion) linux@rodrigosilva.com</p>

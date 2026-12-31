@@ -8,17 +8,12 @@ url: "/docs/linux/man/1-globus-hostname/"
 description: "globus-hostname – Print the system host name"
 ---
 
-<p> globus-hostname &#8211; Print the system host name </p>
-<h2>SYNOPSIS</h2>
-<p> <code>globus-hostname</code> [ -help | -h ] [ -version|-versions ]</p>
-<h2>DESCRIPTION</h2>
-<p> <code>globus-hostname</code> attempts to determine a fully-qualified name for the host it is executing on. It performs the same name checks that the C globus_common library uses, including checking for the GLOBUS_HOSTNAME environment variable, and optionally performing a name server lookup of the local host name. </p>
-<p> The full set of options to <code>globus-hostname</code> are </p>
-<p> <code>-help, -h</code></p>
-<dl>
-<dd> Show usage information and exit.</dd></dl>
-<p> <code>-version, -versions</code></p>
-<dl>
-<dd> Show version information and exit.</dd></dl>
-<h2>AUTHOR</h2>
-<p> Copyright &#169; 1999-2016 University of Chicago </p>
+<p>globus-hostname – Print the system host name</p> <h2>SYNOPSIS</h2>
+<pre><code>globus-hostname [ -help | -h ] [ -version|-versions ]</code></pre><h2>DESCRIPTION</h2>
+<p><b>globus-hostname</b> attempts to determine a fully-qualified name for the host it is executing on. It performs the same name checks that the C globus_common library uses, including checking for the GLOBUS_HOSTNAME environment variable, and optionally performing a name server lookup of the local host name.</p>
+<p>The full set of options to <b>globus-hostname</b> are</p>
+<p><b>-help, -h</b></p>
+<p>Show usage information and exit.</p>
+<p><b>-version, -versions</b></p>
+<p>Show version information and exit.</p> <h2>AUTHOR</h2>
+<p>Copyright © 1999-2016 University of Chicago</p>
