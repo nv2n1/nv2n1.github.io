@@ -5,155 +5,104 @@ name: "condor_dagman"
 section: "1"
 letter: "c"
 url: "/docs/linux/man/1-condor_dagman/"
-description: "condor_dagman meta scheduler of the jobs submitted as the nodes of a DAG or DAGs"
+description: "Node scheduler for automating HTCondor job workflows."
 ---
 
-<p> <i>condor_dagman</i> meta scheduler of the jobs submitted as the nodes of a DAG or DAGs </p>
-<h2>Synopsis</h2>
-<p> <i>condor_dagman</i> <i>-f</i> <i>-t</i> <i>-l .</i> <code>-help</code> </p>
-<p> <i>condor_dagman</i> <code>-version</code> </p>
-<p> <i>condor_dagman</i> <i>-f</i> <i>-l .</i> <code>-csdversion </code> <i>version_string</i> [ <code>-debug </code> <i>level</i> ] [ <code>-maxidle </code> <i>numberOfJobs</i> ] [ <code>-maxjobs </code> <i>numberOfJobs</i> ] [ <code>-maxpre </code> <i>NumberOfPREscripts</i> ] [ <code>-maxpost </code> <i>NumberOfPOSTscripts</i> ] [ <code>-noeventchecks</code> ] [ <code>-allowlogerror</code> ] [ <code>-usedagdir</code> ] <code>-lockfile </code> <i>filename</i> [ <code>-waitfordebug</code> ] [ <code>-autorescue </code> <i>0|1</i> ] [ <code>-dorescuefrom </code> <i>number</i> ] [ <code>-allowversionmismatch</code> ] [ <code>-DumpRescue</code> ] [ <code>-verbose</code> ] [ <code>-force</code> ] [ <code>-notification </code> <i>value</i> ] [ <code>-suppress_notification</code> ] [ <code>-dont_suppress_notification</code> ] [ <code>-dagman </code> <i>DagmanExecutable</i> ] [ <code>-outfile_dir </code> <i>directory</i> ] [ <code>-update_submit</code> ] [ <code>-import_env</code> ] [ <code>-priority </code> <i>number</i> ] [ <code>-dont_use_default_node_log</code> ] [ <code>-DontAlwaysRunPost</code> ] [ <code>-DoRecovery</code> ] <code>-dag </code> <i>dag_file</i> [ <i></i><code>-dag </code> <i>dag_file_2</i> &#8230; <code>-dag </code> <i>dag_file_n</i> ] </p>
-<h2>Description</h2>
-<p> <i>condor_dagman</i> is a meta scheduler for the HTCondor jobs within a DAG (directed acyclic graph) (or multiple DAGs). In typical usage, a submitter of jobs that are organized into a DAG submits the DAG using <i>condor_submit_dag</i> . <i>condor_submit_dag</i> does error checking on aspects of the DAG and then submits <i>condor_dagman</i> as an HTCondor job. <i>condor_dagman</i> uses log files to coordinate the further submission of the jobs within the DAG. </p>
-<p> All command line arguments to the <i>DaemonCore</i> library functions work for <i>condor_dagman</i> . When invoked from the command line, <i>condor_dagman</i> requires the arguments <i>-f -l .</i> to appear first on the command line, to be processed by <i>DaemonCore</i> . The <code>csdversion</code> must also be specified; at start up, <i>condor_dagman</i> checks for a version mismatch with the <i>condor_submit_dag</i> version in this argument. The <i>-t</i> argument must also be present for the <code>-help</code> option, such that output is sent to the terminal. </p>
-<p> Arguments to <i>condor_dagman</i> are either automatically set by <i>condor_submit_dag</i> or they are specified as command-line arguments to <i>condor_submit_dag</i> and passed on to <i>condor_dagman</i> . The method by which the arguments are set is given in their description below. </p>
-<p> <i>condor_dagman</i> can run multiple, independent DAGs. This is done by specifying multiple <code>-dag </code> <i>a</i> rguments. Pass multiple DAG input files as command-line arguments to <i>condor_submit_dag</i> . </p>
-<p> Debugging output may be obtained by using the <code>-debug </code> <i>level</i> option. Level values and what they produce is described as</p>
-<dl>
-<dd> * level = 0; never produce output, except for usage info</dd>
-<dd> * level = 1; very quiet, output severe errors</dd>
-<dd> * level = 2; normal output, errors and warnings</dd>
-<dd> * level = 3; output errors, as well as all warnings</dd>
-<dd> * level = 4; internal debugging output</dd>
-<dd> * level = 5; internal debugging output; outer loop debugging</dd>
-<dd> * level = 6; internal debugging output; inner loop debugging; output DAG input file lines as they are parsed</dd>
-<dd> * level = 7; internal debugging output; rarely used; output DAG input file lines as they are parsed</dd></dl>
-<h2>Options</h2>
-<p> <code>-help</code></p>
-<dl>
-<dd> Display usage information and exit.</dd>
+<p>condor_dagman – HTCondor Manual</p>
+<p>Node scheduler for automating HTCondor job workflows.</p>
+
+ <h2>SYNOPSIS</h2>
+<p>condor_dagman [-help | -version]</p><p>condor_dagman -p 0 -f -l . [OPTIONS] DAG_file [DAG_file...]</p><p>condor_dagman -p 0 -f -l . [-WaitForDebug] [-CsdVersion VersionString] [-AllowVersionMismatch] [-Batch-Name name] [-Dag DAG_file] [-Debug level] [-Dot] [-DryRun] [-Lockfile filename] [-Priority priority] [-SubmitMethod value] [-UseDagDir] [-AlwaysRunPost | -DontAlwaysRunPost] [-suppress_notification | -dont_suppress_notification] [-AutoRescue &lt;0|1&gt;] [-DoRescueFrom N] [-DoRecovery] [-RescueFile filename] [-load_save filename] [-MaxHold N] [-MaxIdle N] [-MaxJobs N] [-MaxPost N] [-MaxPre N]</p><h2>DESCRIPTION</h2>
+<p>A meta node scheduler that automatically manages HTCondor user workflows that describe jobs as nodes in a Directed Acyclic Graph (DAG). All parts of the DAG (nodes, dependencies, visualizations, etc) are described in a DAG Description File (<b>*.dag</b>) using the DAG Description Language (DDL).</p> <h2>OPTIONS</h2> <dl> 
+<dt><b>-help</b></dt> 
+<dd>Display usage information.</dd> 
+<dt><b>-version</b></dt> 
+<dd>Display version information.</dd> 
+<dt><b>-WaitForDebug</b></dt> 
+<dd>Pause execution of DAGMan until debugger is attached. <p><b>Note:</b></p> </dd>
+</dl> <p>Requires manual setting of <b>wait_for_debug</b> variable to <b>false</b> to continue execution.</p><dl> 
+<dt><b>-CsdVersion</b> <i>VersionString</i></dt> 
+<dd>Version of condor_submit_dag that produced the scheduler universe job representing this DAGMan instance.</dd> 
+<dt><b>-AllowVersionMismatch</b></dt> 
+<dd>Allow a version difference between <i>condor_dagman</i> itself and the <b>*.condor.sub</b> file produced by condor_submit_dag. <p><b>Warning:</b></p> </dd>
+</dl> <p>This option should only be used if absolutely necessary because version mismatches can cause subtle problems when running DAGMan.</p><dl> 
+<dt><b>-Batch-Name</b> <i>name</i></dt> 
+<dd>Set the JobBatchName &lt;href=&quot;../classad-attributes/job-classad-attributes.html#JobBatchName&quot;&gt; to <i>name</i> for all jobs placed to the AP by <i>condor_dagman</i>.</dd> 
+<dt><b>-dag</b> <i>DAG_file</i></dt> 
+<dd>Specify a file detailing a DAG structure for <i>condor_dagman</i> for manage.</dd> 
+<dt><b>-Debug</b> <i>level</i></dt> 
+<dd>Set the debug log level (see below).</dd> 
+<dt><b>-Dot</b></dt> 
+<dd>Exit immediately after producing the first DAG visual DOT &lt;href=&quot;../automated-workflows/dagman-reference.html#DOT&quot;&gt; file.</dd> 
+<dt><b>-DryRun</b></dt> 
+<dd>Inform <i>condor_dagman</i> to execute the DAG without actually placing any jobs to the AP.</dd> 
+<dt><b>-Lockfile</b> <i>filename</i></dt> 
+<dd>Path to a file to write <i>condor_dagman</i> process information. This prevents other <i>condor_dagman</i> executing the same DAG(s) from being executed in the same directory.</dd> 
+<dt><b>-Priority</b> <i>priority</i></dt> 
+<dd>Set the minimum JobPrio &lt;href=&quot;../classad-attributes/job-classad-attributes.html#JobPrio&quot;&gt; for jobs managed by <i>condor_dagman</i>.</dd> 
+<dt><b>-SubmitMethod</b> <i>value</i></dt> 
+<dd>Specify how <i>condor_dagman</i> will place managed jobs to the AP.</dd> 
+<dt><b>-UseDagDir</b></dt> 
+<dd>Inform <i>condor_dagman</i> to execute each specified DAG from their respective directories.</dd> 
+<dt><b>-AlwaysRunPost</b></dt> 
+<dd>Always execute <b>POST</b> scripts even upon failure of any <b>PRE</b> scripts.</dd> 
+<dt><b>-DontAlwaysRunPost</b></dt> 
+<dd>Only execute <b>POST</b> scripts after a node's list of jobs have completed (Success or Failure). Default.</dd> 
+<dt><b>-suppress_notification</b></dt> 
+<dd>Suppress email notifications for all managed jobs.</dd> 
+<dt><b>-dont_suppress_notification</b></dt> 
+<dd>Allow email notifications for any managed jobs that have notifications specified. Default.</dd> 
+<dt><b>-AutoRescue</b> <i>&lt;0|1&gt;</i></dt> 
+<dd>Automatically detect rescue DAG files upon startup and rescue from the most recent (highest number) rescue file discovered. <b>0</b> is <b>False</b>. Default <b>1</b> is <b>True</b>.</dd> 
+<dt><b>-DoRescueFrom</b> <i>N</i></dt> 
+<dd>Specify a specific rescue number to locate and restore state from.</dd> 
+<dt><b>-RescueFile</b> <i>filename</i></dt> 
+<dd>Specify a specific rescue file by name to restore state from.</dd> 
+<dt><b>-DoRecovery</b></dt> 
+<dd>Specify to startup in recovery mode (restore state from <b>*.nodes.log</b>).</dd> 
+<dt><b>-load_save</b> <i>filename</i></dt> 
+<dd>Specify a specific SAVE_POINT_FILE &lt;href=&quot;../automated-workflows/dagman-reference.html#SAVE_POINT_FILE&quot;&gt; to restore state from.</dd> 
+<dt><b>-MaxIdle</b> <i>N</i></dt> 
+<dd>Set the maximum number of idle jobs allowed before placing more jobs to the AP. If not specified then this is set to the value of DAGMAN_MAX_JOBS_IDLE &lt;href=&quot;../admin-manual/configuration/dagman.html#DAGMAN_MAX_JOBS_IDLE&quot;&gt;. <p><b>Note:</b></p> </dd>
+</dl> <p><i>condor_dagman</i> can place jobs beyond this threshold in a single job placement cycle, but won't place more jobs until the detected number of idle jobs drops below the specified threshold again.</p><dl> 
+<dt><b>-MaxJobs</b> <i>N</i></dt> 
+<dd>Set the maximum number of nodes that have placed a list of jobs to the AP at any given moment. If not specified then this is set to the value of DAGMAN_MAX_JOBS_SUBMITTED &lt;href=&quot;../admin-manual/configuration/dagman.html#DAGMAN_MAX_JOBS_SUBMITTED&quot;&gt;.</dd> 
+<dt><b>-MaxPre</b> <i>N</i></dt> 
+<dd>Set the maximum number of <b>PRE</b> scripts being executed at any given moment. If not specified then this value is set to DAGMAN_MAX_PRE_SCRIPTS &lt;href=&quot;../admin-manual/configuration/dagman.html#DAGMAN_MAX_PRE_SCRIPTS&quot;&gt;.</dd> 
+<dt><b>-MaxPost</b> <i>N</i></dt> 
+<dd>Set the maximum number of <b>POST</b> scripts being executed at any given moment. If not specified then this value is set to DAGMAN_MAX_POST_SCRIPTS &lt;href=&quot;../admin-manual/configuration/dagman.html#DAGMAN_MAX_POST_SCRIPTS&quot;&gt;.</dd> 
+<dt><b>-MaxHold</b> <i>N</i></dt> 
+<dd>Set the maximum number of <b>HOLD</b> scripts being executed at any given moment. If not specified then this value is set to DAGMAN_MAX_HOLD_SCRIPTS &lt;href=&quot;../admin-manual/configuration/dagman.html#DAGMAN_MAX_HOLD_SCRIPTS&quot;&gt;.</dd>
 </dl>
-<p> <code>-version</code></p>
-<dl>
-<dd> Display version information and exit.</dd>
-</dl>
-<p> <code>-debug </code> <i>level</i></p>
-<dl>
-<dd> An integer level of debugging output. <i>level</i> is an integer, with values of 0-7 inclusive, where 7 is the most verbose output. This command-line option to <i>condor_submit_dag</i> is passed to <i>condor_dagman</i> or defaults to the value 3.</dd>
-</dl>
-<p> <code>-maxidle </code> <i>NumberOfJobs</i></p>
-<dl>
-<dd> Sets the maximum number of idle jobs allowed before <i>condor_dagman</i> stops submitting more jobs. If DAG nodes have a cluster with more than one job in it, each job in the cluster is counted individually. Once idle jobs start to run, <i>condor_dagman</i> will resume submitting jobs. <i>NumberOfJobs</i> is a positive integer. This command-line option to <i>condor_submit_dag</i> is passed to <i>condor_dagman</i> . If not specified, the number of idle jobs is defined by configuration variable DAGMAN_MAX_JOBS_IDLE , which defaults to 1000. Note that nothing special is done to the submit description file. Setting queue 5000 in the submit description file, where <i>-maxidle</i> is set to 250 will result in a cluster of 5000 new jobs being submitted to the <i>condor_schedd</i> . In this case, <i>condor_dagman</i> will resume submitting jobs when the number of idle jobs falls below 250.</dd>
-</dl>
-<p> <code>-maxjobs </code> <i>numberOfJobs</i></p>
-<dl>
-<dd> Sets the maximum number of clusters within the DAG that will be submitted to HTCondor at one time. <i>numberOfJobs</i> is a positive integer. This command-line option to <i>condor_submit_dag</i> is passed to <i>condor_dagman</i> . If not specified, the default number of clusters is unlimited. If a cluster contains more than one job, only the cluster is counted for purposes of <code>maxjobs</code> .</dd>
-</dl>
-<p> <code>-maxpre </code> <i>NumberOfPREscripts</i></p>
-<dl>
-<dd> Sets the maximum number of PRE scripts within the DAG that may be running at one time. <i>NumberOfPREScripts</i> is a positive integer. This command-line option to <i>condor_submit_dag</i> is passed to <i>condor_dagman</i> . If not specified, the default number of PRE scripts is unlimited.</dd>
-</dl>
-<p> <code>-maxpost </code> <i>NumberOfPOSTscripts</i></p>
-<dl>
-<dd> Sets the maximum number of POST scripts within the DAG that may be running at one time. <i>NumberOfPOSTScripts</i> is a positive integer. This command-line option to <i>condor_submit_dag</i> is passed to <i>condor_dagman</i> . If not specified, the default number of POST scripts is unlimited.</dd>
-</dl>
-<p> <code>-noeventchecks</code></p>
-<dl>
-<dd> This argument is no longer used; it is now ignored. Its functionality is now implemented by the DAGMAN_ALLOW_EVENTS configuration variable.</dd>
-</dl>
-<p> <code>-allowlogerror</code></p>
-<dl>
-<dd> This optional argument has <i>condor_dagman</i> try to run the specified DAG, even in the case of detected errors in the job event log specification. As of version 7.3.2, this argument has an effect only on DAGs containing Stork job nodes.</dd>
-</dl>
-<p> <code>-usedagdir</code></p>
-<dl>
-<dd> This optional argument causes <i>condor_dagman</i> to run each specified DAG as if the directory containing that DAG file was the current working directory. This option is most useful when running multiple DAGs in a single <i>condor_dagman</i> .</dd>
-</dl>
-<p> <code>-lockfile </code> <i>filename</i></p>
-<dl>
-<dd> Names the file created and used as a lock file. The lock file prevents execution of two of the same DAG, as defined by a DAG input file. A default lock file ending with the suffix .dag.lock is passed to <i>condor_dagman</i> by <i>condor_submit_dag</i> .</dd>
-</dl>
-<p> <code>-waitfordebug</code></p>
-<dl>
-<dd> This optional argument causes <i>condor_dagman</i> to wait at startup until someone attaches to the process with a debugger and sets the wait_for_debug variable in main_init() to false.</dd>
-</dl>
-<p> <code>-autorescue </code> <i>0|1</i></p>
-<dl>
-<dd> Whether to automatically run the newest rescue DAG for the given DAG file, if one exists (0 = false , 1 = true ).</dd>
-</dl>
-<p> <code>-dorescuefrom </code> <i>number</i></p>
-<dl>
-<dd> Forces <i>condor_dagman</i> to run the specified rescue DAG number for the given DAG. A value of 0 is the same as not specifying this option. Specifying a nonexistent rescue DAG is a fatal error.</dd>
-</dl>
-<p> <code>-allowversionmismatch</code></p>
-<dl>
-<dd> This optional argument causes <i>condor_dagman</i> to allow a version mismatch between <i>condor_dagman</i> itself and the .condor.sub file produced by <i>condor_submit_dag</i> (or, in other words, between <i>condor_submit_dag</i> and <i>condor_dagman</i> ). WARNING! This option should be used only if absolutely necessary. Allowing version mismatches can cause subtle problems when running DAGs. (Note that, starting with version 7.4.0, <i>condor_dagman</i> no longer requires an exact version match between itself and the .condor.sub file. Instead, a &quot;minimum compatible version&quot; is defined, and any .condor.sub file of that version or newer is accepted.)</dd>
-</dl>
-<p> <code>-DumpRescue</code></p>
-<dl>
-<dd> This optional argument causes <i>condor_dagman</i> to immediately dump a Rescue DAG and then exit, as opposed to actually running the DAG. This feature is mainly intended for testing. The Rescue DAG file is produced whether or not there are parse errors reading the original DAG input file. The name of the file differs if there was a parse error.</dd>
-</dl>
-<p> <code>-verbose</code></p>
-<dl>
-<dd> (This argument is included only to be passed to <i>condor_submit_dag</i> if lazy submit file generation is used for nested DAGs.) Cause <i>condor_submit_dag</i> to give verbose error messages.</dd>
-</dl>
-<p> <code>-force</code></p>
-<dl>
-<dd> (This argument is included only to be passed to <i>condor_submit_dag</i> if lazy submit file generation is used for nested DAGs.) Require <i>condor_submit_dag</i> to overwrite the files that it produces, if the files already exist. Note that dagman.out will be appended to, not overwritten. If new-style rescue DAG mode is in effect, and any new-style rescue DAGs exist, the <code>-force</code> flag will cause them to be renamed, and the original DAG will be run. If old-style rescue DAG mode is in effect, any existing old-style rescue DAGs will be deleted, and the original DAG will be run. See the HTCondor manual section on Rescue DAGs for more information.</dd>
-</dl>
-<p> <code>-notification </code> <i>value</i></p>
-<dl>
-<dd> This argument is only included to be passed to <i>condor_submit_dag</i> if lazy submit file generation is used for nested DAGs. Sets the e-mail notification for DAGMan itself. This information will be used within the HTCondor submit description file for DAGMan. This file is produced by <i>condor_submit_dag</i> . The <code>notification</code> option is described in the <i>condor_submit</i> manual page.</dd>
-</dl>
-<p> <code>-suppress_notification</code></p>
-<dl>
-<dd> Causes jobs submitted by <i>condor_dagman</i> to not send email notification for events. The same effect can be achieved by setting the configuration variable DAGMAN_SUPPRESS_NOTIFICATION to True . This command line option is independent of the <code>-notification</code> command line option, which controls notification for the <i>condor_dagman</i> job itself. This flag is generally superfluous, as DAGMAN_SUPPRESS_NOTIFICATION defaults to True .</dd>
-</dl>
-<p> <code>-dont_suppress_notification</code></p>
-<dl>
-<dd> Causes jobs submitted by <i>condor_dagman</i> to defer to content within the submit description file when deciding to send email notification for events. The same effect can be achieved by setting the configuration variable DAGMAN_SUPPRESS_NOTIFICATION to False . This command line flag is independent of the <code>-notification</code> command line option, which controls notification for the <i>condor_dagman</i> job itself. If both <code>-dont_suppress_notification</code> and <code>-suppress_notification</code> are specified within the same command line, the last argument is used.</dd>
-</dl>
-<p> <code>-dagman </code> <i>DagmanExecutable</i></p>
-<dl>
-<dd> (This argument is included only to be passed to <i>condor_submit_dag</i> if lazy submit file generation is used for nested DAGs.) Allows the specification of an alternate <i>condor_dagman</i> executable to be used instead of the one found in the user&#8217;s path. This must be a fully qualified path.</dd>
-</dl>
-<p> <code>-outfile_dir </code> <i>directory</i></p>
-<dl>
-<dd> (This argument is included only to be passed to <i>condor_submit_dag</i> if lazy submit file generation is used for nested DAGs.) Specifies the directory in which the .dagman.out file will be written. The <i>directory</i> may be specified relative to the current working directory as <i>condor_submit_dag</i> is executed, or specified with an absolute path. Without this option, the .dagman.out file is placed in the same directory as the first DAG input file listed on the command line.</dd>
-</dl>
-<p> <code>-update_submit</code></p>
-<dl>
-<dd> (This argument is included only to be passed to <i>condor_submit_dag</i> if lazy submit file generation is used for nested DAGs.) This optional argument causes an existing .condor.sub file to not be treated as an error; rather, the .condor.sub file will be overwritten, but the existing values of <code>-maxjobs</code> , <code>-maxidle</code> , <code>-maxpre</code> , and <code>-maxpost</code> will be preserved.</dd>
-</dl>
-<p> <code>-import_env</code></p>
-<dl>
-<dd> (This argument is included only to be passed to <i>condor_submit_dag</i> if lazy submit file generation is used for nested DAGs.) This optional argument causes <i>condor_submit_dag</i> to import the current environment into the <code>environment</code> command of the .condor.sub file it generates.</dd>
-</dl>
-<p> <code>-priority </code> <i>number</i></p>
-<dl>
-<dd> Sets the minimum job priority of node jobs submitted and running under this <i>condor_dagman</i> job.</dd>
-</dl>
-<p> <code>-dont_use_default_node_log</code></p>
-<dl>
-<dd> <code>This option is disabled as of HTCondor version 8.3.1.</code> Tells <i>condor_dagman</i> to use the file specified by the job ClassAd attribute UserLog to monitor job status. If this command line argument is used, then the job event log file cannot be defined with a macro.</dd>
-</dl>
-<p> <code>-DontAlwaysRunPost</code></p>
-<dl>
-<dd> This option causes <i>condor_dagman</i> to observe the exit status of the PRE script when deciding whether or not to run the POST script. Versions of <i>condor_dagman</i> previous to HTCondor version 7.7.2 would not run the POST script if the PRE script exited with a nonzero status, but this default has been changed such that the POST script will run, regardless of the exit status of the PRE script. Using this option restores the previous behavior, in which <i>condor_dagman</i> will not run the POST script if the PRE script fails.</dd>
-</dl>
-<p> <code>-DoRecovery</code></p>
-<dl>
-<dd> Causes <i>condor_dagman</i> to start in recovery mode. This means that it reads the relevant job user log(s) and catches up to the given DAG&#8217;s previous state before submitting any new jobs.</dd>
-</dl>
-<p> <code>-dag </code> <i>filename</i></p>
-<dl>
-<dd> <i>filename</i> is the name of the DAG input file that is set as an argument to <i>condor_submit_dag</i> , and passed to <i>condor_dagman</i> .</dd>
-</dl>
-<h2>Exit Status</h2>
-<p> <i>condor_dagman</i> will exit with a status value of 0 (zero) upon success, and it will exit with the value 1 (one) upon failure. </p>
-<h2>Examples</h2>
-<p> <i>condor_dagman</i> is normally not run directly, but submitted as an HTCondor job by running condor_submit_dag. See the condor_submit_dag manual page for examples. </p>
-<h2>Author</h2>
-<p> Center for High Throughput Computing, University of Wisconsin-Madison</p>
-<h2>Copyright</h2>
-<p> Copyright (C) 1990-2015 Center for High Throughput Computing, Computer Sciences Department, University of Wisconsin-Madison, Madison, WI. All Rights Reserved. Licensed under the Apache License, Version 2.0. </p>
+<h2>GENERAL REMARKS</h2>
+<p><b>condor_dagman</b> is not intended to be ran manually unless to debug or test DAGMan for a specific reason. Instead to execute a DAG place a meta scheduler universe job to the local AP via condor_submit_dag or htcondor.</p>
+<p>The following options that appear first are for <i>DaemonCore</i>:</p> <ul> <li><b>-p 0</b> : Causes DAGMan to run without a Socket.</li> <li><b>-f</b> : Run in foreground (i.e. not spawned by <b>condor_master</b>).</li> <li><b>-l .</b> : Sets the debug log directory to the execution directory.</li>
+</ul>
+<p>The following options from condor_submit_dag can also be provided to <b>condor_dagman</b> which will be used for submitting SUBDAG &lt;href=&quot;../automated-workflows/dagman-reference.html#SUBDAG&quot;&gt;'s:</p> <ul> <li><b>-dagman</b></li> <li><b>-f/-force</b></li> <li><b>-import_env</b></li> <li><b>-include_env</b> <i>Var1[,Var2...]</i></li> <li><b>-insert_env</b> <i>key=value[,key=value...]</i></li> <li><b>-notification</b></li> <li><b>-outfile_dir</b></li> <li><b>-update_submit</b></li> <li><b>-v/-verbose</b></li>
+</ul>
+<h3>Debug Level Values</h3>
+<table style="border-style: solid;"> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;">level</td> <td>Details</td> </tr> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;">0</td> <td>Never produce output except for usage info.</td> </tr> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;">1</td> <td>Very quiet. Only output severe errors.</td> </tr> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;">2</td> <td>Normal output and error messages</td> </tr> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;">3</td> <td>(Default) Print warnings.</td> </tr> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;">4</td> <td>Internal debugging output.</td> </tr> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;">5</td> <td>Outer loop debugging.</td> </tr> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;">6</td> <td>Inner loop debugging.</td> </tr> <tr> <td style="border-right-style: solid;">7</td> <td>Output parsed DAG input lines.</td> </tr>
+</table> <h3>Submit Method Values</h3>
+<table style="border-style: solid;"> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;">Value</td> <td>Method</td> </tr> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;">0</td> <td>Run condor_submit</td> </tr> <tr> <td style="border-right-style: solid;">1</td> <td>Direct place job(s) to local <i>condor_schedd</i></td> </tr>
+</table> <h2>EXIT STATUS</h2>
+<p>0 - Success</p>
+<p>1 - Failure has occurred</p>
+<p>2 - DAGMan aborted</p>
+<p>3 - DAGMan restart</p> <h2>EXAMPLES</h2>
+<p>Display installed <i>condor_dagman</i> version:</p> 
+<pre>$ condor_dagman -version
+</pre>
+<p>Display <i>condor_dagman</i> usage:</p> 
+<pre>$ condor_dagman -help
+</pre>
+<p>Manually run <b>sample.dag</b>:</p> 
+<pre>$ condor_dagman -p 0 -f -l . sample.dag
+</pre>
+<p>Execute <i>condor_dagman</i> in a debugger:</p> 
+<pre>$ condor_dagman -p 0 -f -l . -waitfordebug -dag sample.dag
+</pre>
+<h2>SEE ALSO</h2>
+<p>condor_submit_dag</p> <h2>AVAILABILITY</h2>
+<p>Linux, MacOS, Windows</p> <h2>Author</h2>
+<p>HTCondor Team</p> <h2>Copyright</h2>
+<p>1990-2026, Center for High Throughput Computing, Computer Sciences Department, University of Wisconsin-Madison, Madison, WI, US. Licensed under the Apache License, Version 2.0.</p>

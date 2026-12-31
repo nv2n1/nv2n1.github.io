@@ -5,65 +5,45 @@ name: "condor_reschedule"
 section: "1"
 letter: "c"
 url: "/docs/linux/man/1-condor_reschedule/"
-description: "condor_reschedule Update scheduling information to the central manager"
+description: "Update scheduling information to the central manager"
 ---
 
-<p> <i>condor_reschedule</i> Update scheduling information to the central manager </p>
-<h2>Synopsis</h2>
-<p> <i>condor_reschedule</i> [ <code>-help -version</code> ] </p>
-<p> <i>condor_reschedule</i> [ <code>-debug</code> ] [ <code>-pool </code> <i>centralmanagerhostname[:portnumber]</i> ] [ <code>-name </code> <i>hostname</i> <i>hostname</i> <code>-addr </code> <i>&lt;a.b.c.d:port&gt;</i> <i>&lt;a.b.c.d:port&gt;</i> <code>-constraint </code> <i>expression</i> <code>-all</code> ] </p>
-<h2>Description</h2>
-<p> <i>condor_reschedule</i> updates the information about a set of machines&#8217; resources and jobs to the central manager. This command is used to force an update before viewing the current status of a machine. Viewing the status of a machine is done with the <i>condor_status</i> command. <i>condor_reschedule</i> also starts a new negotiation cycle between resource owners and resource providers on the central managers, so that jobs can be matched with machines right away. This can be useful in situations where the time between negotiation cycles is somewhat long, and an administrator wants to see if a job in the queue will get matched without waiting for the next negotiation cycle. </p>
-<p> A new negotiation cycle cannot occur more frequently than every 20 seconds. Requests for new negotiation cycle within that 20 second window will be deferred until 20 seconds have passed since that last cycle. </p>
-<h2>Options</h2>
-<p> <code>-help</code></p>
-<dl>
-<dd> Display usage information</dd>
+<p>condor_reschedule – HTCondor Manual</p>
+<p>Update scheduling information to the central manager</p>
+
+ <h2>SYNOPSIS</h2>
+<p>condor_reschedule [-help | -version ]</p><p>condor_reschedule [-debug ] [-pool centralmanagerhostname[:portnumber]] [ -name hostname | hostname | -addr "&lt;a.b.c.d:port&gt;" | "&lt;a.b.c.d:port&gt;" | -constraint expression | -all ]</p><h2>DESCRIPTION</h2>
+<p><i>condor_reschedule</i> updates the information about a set of machines' resources and jobs to the central manager. This command is used to force an update before viewing the current status of a machine. Viewing the status of a machine is done with the <i>condor_status</i> command. <i>condor_reschedule</i> also starts a new negotiation cycle between resource owners and resource providers on the central managers, so that jobs can be matched with machines right away. This can be useful in situations where the time between negotiation cycles is somewhat long, and an administrator wants to see if a job in the queue will get matched without waiting for the next negotiation cycle.</p>
+<p>A new negotiation cycle cannot occur more frequently than every 20 seconds. Requests for new negotiation cycle within that 20 second window will be deferred until 20 seconds have passed since that last cycle.</p> <h2>OPTIONS</h2> <dl> 
+<dt><b>-help</b></dt> 
+<dd>Display usage information</dd> 
+<dt><b>-version</b></dt> 
+<dd>Display version information</dd> 
+<dt><b>-debug</b></dt> 
+<dd>Causes debugging information to be sent to <b>stderr</b>, based on the value of the configuration variable TOOL_DEBUG &lt;href=&quot;../admin-manual/configuration/global.html#TOOL_DEBUG&quot;&gt;.</dd> 
+<dt><b>-pool</b> <i>centralmanagerhostname[:portnumber]</i></dt> 
+<dd>Specify a pool by giving the central manager's host name and an optional port number</dd> 
+<dt><b>-name</b> <i>hostname</i></dt> 
+<dd>Send the command to a machine identified by <i>hostname</i></dd> 
+<dt><b><i>hostname</i></b></dt> 
+<dd>Send the command to a machine identified by <i>hostname</i></dd> 
+<dt><b>-addr</b> <i>&quot;&lt;a.b.c.d:port&gt;&quot;</i></dt> 
+<dd>Send the command to a machine's master located at <i>&quot;&lt;a.b.c.d:port&gt;&quot;</i></dd> 
+<dt><b><i>&quot;&lt;a.b.c.d:port&gt;&quot;</i></b></dt> 
+<dd>Send the command to a machine located at <i>&quot;&lt;a.b.c.d:port&gt;&quot;</i></dd> 
+<dt><b>-constraint</b> <i>expression</i></dt> 
+<dd>Apply this command only to machines matching the given ClassAd <i>expression</i></dd> 
+<dt><b>-all</b></dt> 
+<dd>Send the command to all machines in the pool</dd>
 </dl>
-<p> <code>-version</code></p>
-<dl>
-<dd> Display version information</dd>
-</dl>
-<p> <code>-debug</code></p>
-<dl>
-<dd> Causes debugging information to be sent to stderr , based on the value of the configuration variable TOOL_DEBUG</dd>
-</dl>
-<p> <code>-pool </code> <i>centralmanagerhostname[:portnumber]</i></p>
-<dl>
-<dd> Specify a pool by giving the central manager&#8217;s host name and an optional port number</dd>
-</dl>
-<p> <code>-name </code> <i>hostname</i></p>
-<dl>
-<dd> Send the command to a machine identified by <i>hostname</i></dd>
-</dl>
-<p> <i>hostname</i></p>
-<dl>
-<dd> Send the command to a machine identified by <i>hostname</i></dd>
-</dl>
-<p> <code>-addr </code> <i>&lt;a.b.c.d:port&gt;</i></p>
-<dl>
-<dd> Send the command to a machine&#8217;s master located at <i>&lt;a.b.c.d:port&gt;</i></dd>
-</dl>
-<p> <i>&lt;a.b.c.d:port&gt;</i></p>
-<dl>
-<dd> Send the command to a machine located at <i>&lt;a.b.c.d:port&gt;</i></dd>
-</dl>
-<p> <code>-constraint </code> <i>expression</i></p>
-<dl>
-<dd> Apply this command only to machines matching the given ClassAd <i>expression</i></dd>
-</dl>
-<p> <code>-all</code></p>
-<dl>
-<dd> Send the command to all machines in the pool</dd>
-</dl>
-<h2>Exit Status</h2>
-<p> <i>condor_reschedule</i> will exit with a status value of 0 (zero) upon success, and it will exit with the value 1 (one) upon failure. </p>
-<h2>Examples</h2>
-<p> To update the information on three named machines: </p>
-<p> % condor_reschedule robin cardinal bluejay </p>
-<p> To reschedule on a machine within a pool other than the local pool, use the <code>-pool</code> option. The argument is the name of the central manager for the pool. Note that one or more machines within the pool must be specified as the targets for the command. This command reschedules the single machine named <code>cae17</code> within the pool of machines that has <code>condor.cae.wisc.edu</code> as its central manager: </p>
-<p> % condor_reschedule -pool condor.cae.wisc.edu -name cae17 </p>
+<h2>EXIT STATUS</h2>
+<p><i>condor_reschedule</i> will exit with a status value of 0 (zero) upon success, and it will exit with the value 1 (one) upon failure.</p> <h2>EXAMPLES</h2>
+<p>To update the information on three named machines:</p> 
+<pre>$ condor_reschedule robin cardinal bluejay
+</pre>
+<p>To reschedule on a machine within a pool other than the local pool, use the <b>-pool</b> option. The argument is the name of the central manager for the pool. Note that one or more machines within the pool must be specified as the targets for the command. This command reschedules the single machine named <b>cae17</b> within the pool of machines that has <b>condor.cae.wisc.edu</b> as its central manager:</p> 
+<pre>$ condor_reschedule -pool condor.cae.wisc.edu -name cae17
+</pre>
 <h2>Author</h2>
-<p> Center for High Throughput Computing, University of Wisconsin-Madison</p>
-<h2>Copyright</h2>
-<p> Copyright (C) 1990-2015 Center for High Throughput Computing, Computer Sciences Department, University of Wisconsin-Madison, Madison, WI. All Rights Reserved. Licensed under the Apache License, Version 2.0. </p>
+<p>HTCondor Team</p> <h2>Copyright</h2>
+<p>1990-2026, Center for High Throughput Computing, Computer Sciences Department, University of Wisconsin-Madison, Madison, WI, US. Licensed under the Apache License, Version 2.0.</p>

@@ -8,25 +8,16 @@ url: "/docs/linux/man/1-flatpak-kill/"
 description: "flatpak-kill – Stop a running application"
 ---
 
-<p> flatpak-kill &#8211; Stop a running application </p>
-<h2>SYNOPSIS</h2>
-<dl>
-<dt> <code>flatpak kill</code> INSTANCE</dt></dl>
-<h2>DESCRIPTION</h2>
-<dd>Stop a running Flatpak instance. </dd>
-<p> INSTANCE can be either the numeric instance ID or the application ID of a running Flatpak. You can use <code>flatpak ps</code> to find the instance IDs of running flatpaks.</p>
-<h2>OPTIONS</h2>
-<p> The following options are understood: </p>
-<p> <code>-h</code>, <code>--help</code></p>
-<dl>
-<dd> Show help options and exit.</dd></dl>
-<p> <code>-v</code>, <code>--verbose</code></p>
-<dl>
-<dd> Print debug information during command processing.</dd></dl>
-<p> <code>--ostree-verbose</code></p>
-<dl>
-<dd> Print OSTree debug information during command processing.</dd></dl>
-<h2>EXAMPLES</h2>
-<p> <code>$ flatpak kill org.gnome.Todo</code></p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-flatpak/">flatpak</a></code>(1), <code><a href="/docs/linux/man/1-flatpak-run/">flatpak-run</a></code>(1), <code><a href="/docs/linux/man/1-flatpak-ps/">flatpak-ps</a></code>(1) </p>
+<p>flatpak-kill – Stop a running application</p> <h2>SYNOPSIS</h2>
+<pre><code>flatpak kill INSTANCE</code></pre><h2>DESCRIPTION</h2>
+<p>Stop a running Flatpak instance.</p>
+<p>INSTANCE can be either the numeric instance ID or the application ID of a running Flatpak. You can use <b>flatpak ps</b> to find the instance IDs of running flatpaks.</p> <h2>OPTIONS</h2>
+<p>The following options are understood:</p>
+<p><b>-h</b>, <b>--help</b></p>
+<p>Show help options and exit.</p>
+<p><b>-v</b>, <b>--verbose</b></p>
+<p>Print debug information during command processing.</p>
+<p><b>--ostree-verbose</b></p>
+<p>Print OSTree debug information during command processing.</p> <h2>EXAMPLES</h2>
+<p><b>$ flatpak kill org.gnome.Todo</b></p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-flatpak/">flatpak</a></b>(1), <b><a href="/docs/linux/man/1-flatpak-run/">flatpak-run</a></b>(1), <b><a href="/docs/linux/man/1-flatpak-ps/">flatpak-ps</a></b>(1)</p>

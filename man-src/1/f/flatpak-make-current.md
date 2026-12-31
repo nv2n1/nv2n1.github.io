@@ -8,38 +8,25 @@ url: "/docs/linux/man/1-flatpak-make-current/"
 description: "flatpak-make-current – Make a specific version of an app current"
 ---
 
-<p> flatpak-make-current &#8211; Make a specific version of an app current </p>
-<h2>SYNOPSIS</h2>
-<dl>
-<dt> <code>flatpak make-current</code> [OPTION&#8230;] APP BRANCH</dt></dl>
-<h2>DESCRIPTION</h2>
-<dd>Makes a particular branch of an application current. Only the current branch of an app has its exported files (such as desktop files and icons) made visible to the host. </dd>
-<p> When a new branch is installed it will automatically be made current, so this command is often not needed. </p>
-<p> Unless overridden with the <code>--user</code> or <code>--installation</code> options, this command changes the default system-wide installation.</p>
-<h2>OPTIONS</h2>
-<p> The following options are understood: </p>
-<p> <code>-h</code>, <code>--help</code></p>
-<dl>
-<dd> Show help options and exit.</dd></dl>
-<p> <code>--user</code></p>
-<dl>
-<dd> Update a per-user installation.</dd></dl>
-<p> <code>--system</code></p>
-<dl>
-<dd> Update the default system-wide installation.</dd></dl>
-<p> <code>--installation=NAME</code></p>
-<dl>
-<dd> Updates a system-wide installation specified by NAME among those defined in /etc/flatpak/installations.d/. Using <code>--installation=default</code> is equivalent to using <code>--system</code>.</dd></dl>
-<p> <code>--arch=ARCH</code></p>
-<dl>
-<dd> The architecture to make current for. See <code>flatpak --supported-arches</code> for architectures supported by the host.</dd></dl>
-<p> <code>-v</code>, <code>--verbose</code></p>
-<dl>
-<dd> Print debug information during command processing.</dd></dl>
-<p> <code>--ostree-verbose</code></p>
-<dl>
-<dd> Print OSTree debug information during command processing.</dd></dl>
-<h2>EXAMPLES</h2>
-<p> <code>$ flatpak --user make-current org.gnome.gedit 3.14</code></p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-flatpak/">flatpak</a></code>(1), <code><a href="/docs/linux/man/1-flatpak-install/">flatpak-install</a></code>(1), <code><a href="/docs/linux/man/1-flatpak-list/">flatpak-list</a></code>(1) </p>
+<p>flatpak-make-current – Make a specific version of an app current</p> <h2>SYNOPSIS</h2>
+<pre><code>flatpak make-current [OPTION...] APP BRANCH</code></pre><h2>DESCRIPTION</h2>
+<p>Makes a particular branch of an application current. Only the current branch of an app has its exported files (such as desktop files and icons) made visible to the host.</p>
+<p>When a new branch is installed it will automatically be made current, so this command is often not needed.</p>
+<p>Unless overridden with the <b>--user</b> or <b>--installation</b> options, this command changes the default system-wide installation.</p> <h2>OPTIONS</h2>
+<p>The following options are understood:</p>
+<p><b>-h</b>, <b>--help</b></p>
+<p>Show help options and exit.</p>
+<p><b>-u</b>, <b>--user</b></p>
+<p>Update a per-user installation.</p>
+<p><b>--system</b></p>
+<p>Update the default system-wide installation.</p>
+<p><b>--installation=NAME</b></p>
+<p>Updates a system-wide installation specified by NAME among those defined in /etc/flatpak/installations.d/. Using <b>--installation=default</b> is equivalent to using <b>--system</b>.</p>
+<p><b>--arch=ARCH</b></p>
+<p>The architecture to make current for. See <b>flatpak --supported-arches</b> for architectures supported by the host.</p>
+<p><b>-v</b>, <b>--verbose</b></p>
+<p>Print debug information during command processing.</p>
+<p><b>--ostree-verbose</b></p>
+<p>Print OSTree debug information during command processing.</p> <h2>EXAMPLES</h2>
+<p><b>$ flatpak --user make-current org.gnome.gedit 3.14</b></p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-flatpak/">flatpak</a></b>(1), <b><a href="/docs/linux/man/1-flatpak-install/">flatpak-install</a></b>(1), <b><a href="/docs/linux/man/1-flatpak-list/">flatpak-list</a></b>(1)</p>

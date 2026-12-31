@@ -8,62 +8,40 @@ url: "/docs/linux/man/1-flatpak-search/"
 description: "flatpak-search – Search for applications and runtimes"
 ---
 
-<p> flatpak-search &#8211; Search for applications and runtimes </p>
-<h2>SYNOPSIS</h2>
-<dl>
-<dt> <code>flatpak search</code> TEXT</dt></dl>
-<h2>DESCRIPTION</h2>
-<dd>Searches for applications and runtimes matching TEXT. Note that this uses appstream data that can be updated with the <code>flatpak update</code> command. The appstream data is updated automatically only if it&#8217;s at least a day old.</dd>
-<h2>OPTIONS</h2>
-<p> The following options are understood: </p>
-<p> <code>--user</code></p>
-<dl>
-<dd> Only search through remotes in the per-user installation.</dd></dl>
-<p> <code>--system</code></p>
-<dl>
-<dd> Only search through remotes in the default system-wide installation.</dd></dl>
-<p> <code>--installation=NAME</code></p>
-<dl>
-<dd> Show a system-wide installation by NAME among those defined in /etc/flatpak/installations.d/. Using <code>--installation=default</code> is equivalent to using <code>--system</code>.</dd></dl>
-<p> <code>-h</code>, <code>--help</code></p>
-<dl>
-<dd> Show help options and exit.</dd></dl>
-<p> <code>-v</code>, <code>--verbose</code></p>
-<dl>
-<dd> Print debug information during command processing.</dd></dl>
-<p> <code>--ostree-verbose</code></p>
-<dl>
-<dd> Print OSTree debug information during command processing.</dd></dl>
-<p> <code>--columns=FIELD,&#8230;</code></p>
-<dl>
-<dd> Specify what information to show about each result. You can list multiple fields, or use this option multiple times. </dd>
-<p> Append :s[tart], :m[iddle], :e[nd] or :f[ull] to column names to change ellipsization.</dl>
-<h2>FIELDS</h2>
-<p> The following fields are understood by the <code>--columns</code> option: </p>
-<p> name</p>
-<dl>
-<dd> Show the name</dd></dl>
-<p> description</p>
-<dl>
-<dd> Show the description</dd></dl>
-<p> application</p>
-<dl>
-<dd> Show the application ID</dd></dl>
-<p> version</p>
-<dl>
-<dd> Show the version</dd></dl>
-<p> version</p>
-<dl>
-<dd> Show the branch</dd></dl>
-<p> remotes</p>
-<dl>
-<dd> Show the remotes</dd></dl>
-<p> all</p>
-<dl>
-<dd> Show all columns</dd></dl>
-<p> help</p>
-<dl>
-<dd> Show the list of available columns</dd></dl>
-<p> Note that field names can be abbreviated to a unique prefix.</p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-flatpak/">flatpak</a></code>(1) </p>
+<p>flatpak-search – Search for applications and runtimes</p> <h2>SYNOPSIS</h2>
+<pre><code>flatpak search TEXT</code></pre><h2>DESCRIPTION</h2>
+<p>Searches for applications and runtimes matching TEXT. Note that this uses appstream data that can be updated with the <b>flatpak update</b> command. The appstream data is updated automatically only if it's at least a day old.</p> <h2>OPTIONS</h2>
+<p>The following options are understood:</p>
+<p><b>-u</b>, <b>--user</b></p>
+<p>Only search through remotes in the per-user installation.</p>
+<p><b>--system</b></p>
+<p>Only search through remotes in the default system-wide installation.</p>
+<p><b>--installation=NAME</b></p>
+<p>Show a system-wide installation by NAME among those defined in /etc/flatpak/installations.d/. Using <b>--installation=default</b> is equivalent to using <b>--system</b>.</p>
+<p><b>-h</b>, <b>--help</b></p>
+<p>Show help options and exit.</p>
+<p><b>-v</b>, <b>--verbose</b></p>
+<p>Print debug information during command processing.</p>
+<p><b>--ostree-verbose</b></p>
+<p>Print OSTree debug information during command processing.</p>
+<p><b>--columns=FIELD,...</b></p>
+<p>Specify what information to show about each result. You can list multiple fields, or use this option multiple times.</p><p>Append :s[tart], :m[iddle], :e[nd] or :f[ull] to column names to change ellipsization.</p> <h2>FIELDS</h2>
+<p>The following fields are understood by the <b>--columns</b> option:</p>
+<p>name</p>
+<p>Show the name</p>
+<p>description</p>
+<p>Show the description</p>
+<p>application</p>
+<p>Show the application ID</p>
+<p>version</p>
+<p>Show the version</p>
+<p>branch</p>
+<p>Show the branch</p>
+<p>remotes</p>
+<p>Show the remotes</p>
+<p>all</p>
+<p>Show all columns</p>
+<p>help</p>
+<p>Show the list of available columns</p>
+<p>Note that field names can be abbreviated to a unique prefix.</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-flatpak/">flatpak</a></b>(1)</p>

@@ -8,32 +8,31 @@ url: "/docs/linux/man/1-blkcalc/"
 description: "blkcalc – Converts between unallocated disk unit numbers and regular disk unit numbers."
 ---
 
-<p> blkcalc &#8211; Converts between unallocated disk unit numbers and regular disk unit numbers. </p>
-<h2>SYNOPSIS</h2>
-<p> <code>blkcalc [-dsu unit_addr] [-vV] [-i imgtype] [-o imgoffset] [-b dev_sector_size] [-f fstype] image [images]</code></p>
-<h2>DESCRIPTION</h2>
-<p> <code>blkcalc</code> creates a disk unit number mapping between two images, one normal and another that only contains the unallocated units of the first (the default behavior of the <code><a href="/docs/linux/man/1-blkls/">blkls</a>(1)</code> program). One of the <code>-d, -s, </code> or <code>-u </code> options must be given. If the <code>-d</code> option is given, then the <code>unit_addr</code> value is the disk unit address in the regular image (i.e. from <code>dd</code> ). If the unit is unallocated, its address in an unallocated image is given. If the <code>-u</code> option is given, then the <code>unit_addr</code> value is the disk unit address in the unallocated unit image (i.e. from <code><a href="/docs/linux/man/1-blkls/">blkls</a>(1)</code> ). Its disk unit address in the original image is determined. If the <code>-s</code> option is given, then the <code>unit_addr</code> value is the disk unit address in the slack image (i.e. from blkls -s). The <code>image</code> is the full, original image (i.e. from dd). <code>blkcalc</code> was called <code>dcalc</code> in TSK versions prior to 3.0.0. </p>
-<dl>
-<dt>-f fstype</dt>
-<dd> Identify the File System type of the image. Use &#8216;-f list&#8217; to list the supported file system types. If not given, autodetection methods are used.</dd>
-<dt>-i imgtype</dt>
-<dd> Identify the type of image file, such as raw. Use &#8216;-i list&#8217; to list the supported types. If not given, autodetection methods are used.</dd>
-<dt>-o imgoffset</dt>
-<dd> The sector offset where the file system starts in the image.</dd>
-<dt>-b dev_sector_size</dt>
-<dd> The size, in bytes, of the underlying device sectors. If not given, the value in the image format is used (if it exists) or 512-bytes is assumed.</dd>
-<dt>-v</dt>
-<dd> Verbose output to STDERR.</dd>
-<dt>-V</dt>
-<dd> Display version.</dd>
-<dt>image [images]</dt>
-<dd> The disk or partition image to read, whose format is given with &#8216;-i&#8217;. Multiple image file names can be given if the image is split into multiple segments. If only one image file is given, and its name is the first in a sequence (e.g., as indicated by ending in &#8216;.001&#8217;), subsequent image segments will be included automatically. </dd>
+<p>blkcalc – Converts between unallocated disk unit numbers and regular disk unit numbers.</p> <h2>SYNOPSIS</h2>
+<pre><code>blkcalc [-dsu unit_addr] [-vV] [-i imgtype] [-o imgoffset] [-b dev_sector_size] [-f fstype] image [images]</code></pre><h2>DESCRIPTION</h2>
+<p><b>blkcalc</b> creates a disk unit number mapping between two images, one normal and another that only contains the unallocated units of the first (the default behavior of the <b><a href="/docs/linux/man/1-blkls/">blkls</a>(1)</b> program). One of the <b>-d, -s,</b> or <b>-u</b> options must be given. If the <b>-d</b> option is given, then the <b>unit_addr</b> value is the disk unit address in the regular image (i.e. from <b>dd</b> ). If the unit is unallocated, its address in an unallocated image is given. If the <b>-u</b> option is given, then the <b>unit_addr</b> value is the disk unit address in the unallocated unit image (i.e. from <b><a href="/docs/linux/man/1-blkls/">blkls</a>(1)</b> ). Its disk unit address in the original image is determined. If the <b>-s</b> option is given, then the <b>unit_addr</b> value is the disk unit address in the slack image (i.e. from blkls -s). The <b>image</b> is the full, original image (i.e. from dd). <b>blkcalc</b> was called <b>dcalc</b> in TSK versions prior to 3.0.0.</p>
+
+<dl> 
+<dt>-f fstype</dt> 
+<dd>Identify the File System type of the image. Use '-f list' to list the supported file system types. If not given, autodetection methods are used.</dd> 
+<dt>-i imgtype</dt> 
+<dd>Identify the type of image file, such as raw. Use '-i list' to list the supported types. If not given, autodetection methods are used.</dd> 
+<dt>-o imgoffset</dt> 
+<dd>The sector offset where the file system starts in the image.</dd> 
+<dt>-b dev_sector_size</dt> 
+<dd>The size, in bytes, of the underlying device sectors. If not given, the value in the image format is used (if it exists) or 512-bytes is assumed.</dd> 
+<dt>-v</dt> 
+<dd>Verbose output to STDERR.</dd> 
+<dt>-V</dt> 
+<dd>Display version.</dd> 
+<dt>image [images]</dt> 
+<dd>The disk or partition image to read, whose format is given with '-i'. Multiple image file names can be given if the image is split into multiple segments. If only one image file is given, and its name is the first in a sequence (e.g., as indicated by ending in '.001'), subsequent image segments will be included automatically.  </dd>
 </dl>
-<p> This is useful when keyword searching an image generated by <code>blkls.</code> This allows one to identify the original unit address and provides better documentation. </p>
-<h2>EXAMPLE</h2>
-<p> # blkcalc -u 64 images/wd0e </p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-blkls/">blkls</a></code>(1), </p>
-<h2>AUTHOR</h2>
-<p> Brian Carrier &lt;carrier at sleuthkit dot org&gt; </p>
-<p> Send documentation updates to &lt;doc-updates at sleuthkit dot org&gt; </p>
+<p>This is useful when keyword searching an image generated by <b>blkls.</b> This allows one to identify the original unit address and provides better documentation.</p>
+ <h2>EXAMPLE</h2>
+<p># blkcalc -u 64 images/wd0e</p>
+ <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-blkls/">blkls</a></b>(1),</p>
+ <h2>AUTHOR</h2>
+<p>Brian Carrier &lt;carrier at sleuthkit dot org&gt;</p>
+<p>Send documentation updates to &lt;doc-updates at sleuthkit dot org&gt;</p>

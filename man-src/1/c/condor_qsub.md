@@ -5,154 +5,81 @@ name: "condor_qsub"
 section: "1"
 letter: "c"
 url: "/docs/linux/man/1-condor_qsub/"
-description: "condor_qsub Queue jobs that use PBS/SGE-style submission"
+description: "Queue jobs that use PBS/SGE-style submission"
 ---
 
-<p> <i>condor_qsub</i> Queue jobs that use PBS/SGE-style submission </p>
-<h2>Synopsis</h2>
-<p> <i>condor_qsub</i> [ &#8212; <code>version</code> ] </p>
-<p> <i>condor_qsub</i> [ <code>Specific options</code> ] [ <code>Directory options</code> ] [ <code>Environmental options</code> ] [ <code>File options</code> ] [ <code>Notification options</code> ] [ <code>Resource options</code> ] [ <code>Status options</code> ] [ <code>Submission options</code> ] <i>commandfile</i> </p>
-<h2>Description</h2>
-<p> <i>condor_qsub</i> submits an HTCondor job. This job is specified in a PBS/Torque style or an SGE style. <i>condor_qsub</i> permits the submission of dependent jobs without the need to specify the full dependency graph at submission time. Doing things this way is neither as efficient as HTCondor&#8217;s DAGMan, nor as functional as SGE&#8217;s <i>qsub</i> or <i>qalter</i> . <i>condor_qsub</i> serves as a minimal translator to be able to use software originally written to interact with PBS, Torque, and SGE in an HTCondor pool. </p>
-<p> <i>condor_qsub</i> attempts to behave like <i>qsub</i> . Less than half of the <i>qsub</i> functionality is implemented. Option descriptions describe the differences between the behavior of <i>qsub</i> and <i>condor_qsub</i> . <i>qsub</i> options not listed here are not supported. Some concepts present in PBS and SGE do not apply to HTCondor, and so these options are not implemented. </p>
-<p> For a full listing of <i>qsub</i> options, please see </p>
-<p> <code>POSIX</code></p>
-<dl>
-<dd> : <a rel="nofollow" href="http://pubs.opengroup.org/onlinepubs/9699919799/utilities/qsub.html">http://pubs.opengroup.org/onlinepubs/9699919799/utilities/qsub.html</a></dd>
+<p>condor_qsub – HTCondor Manual</p>
+<p>Queue jobs that use PBS/SGE-style submission</p>
+ <h2>SYNOPSIS</h2>
+<p>condor_qsub [--version]</p><p>condor_qsub [Specific options ] [Directory options ] [Environmental options ] [File options ] [Notification options ] [Resource options ] [Status options ] [Submission options ] commandfile</p><h2>DESCRIPTION</h2>
+<p><i>condor_qsub</i> submits an HTCondor job. This job is specified in a PBS/Torque style or an SGE style. <i>condor_qsub</i> permits the submission of dependent jobs without the need to specify the full dependency graph at submission time. Doing things this way is neither as efficient as HTCondor's DAGMan, nor as functional as SGE's <i>qsub</i> or <i>qalter</i>. <i>condor_qsub</i> serves as a minimal translator to be able to use software originally written to interact with PBS, Torque, and SGE in an HTCondor pool.</p>
+<p><i>condor_qsub</i> attempts to behave like <i>qsub</i>. Less than half of the <i>qsub</i> functionality is implemented. Option descriptions describe the differences between the behavior of <i>qsub</i> and <i>condor_qsub</i>. <i>qsub</i> options not listed here are not supported. Some concepts present in PBS and SGE do not apply to HTCondor, and so these options are not implemented.</p>
+<p>For a full listing of <i>qsub</i> options, please see</p> <dl> 
+<dt><b>POSIX</b></dt> 
+<dd>: &lt;http://pubs.opengroup.org/onlinepubs/9699919799/utilities/qsub.html&gt;</dd> 
+<dt><b>SGE</b></dt> 
+<dd>: &lt;http://gridscheduler.sourceforge.net/htmlman/htmlman1/qsub.html&gt;</dd> 
+<dt><b>PBS/Torque</b></dt> 
+<dd>: &lt;http://docs.adaptivecomputing.com/torque/4-1-3/Content/topics/commands/qsub.htm&gt;</dd>
 </dl>
-<p> <code>SGE</code></p>
-<dl>
-<dd> : <a rel="nofollow" href="http://gridscheduler.sourceforge.net/htmlman/htmlman1/qsub.html">http://gridscheduler.sourceforge.net/htmlman/htmlman1/qsub.html</a></dd>
+<p><i>condor_qsub</i> accepts either command line options or the single file, <i>commandfile</i>, that contains all of the commands.</p>
+<p><i>condor_qsub</i> does the opposite of job submission within the <b>grid</b> universe <b>batch</b> grid type, which takes HTCondor jobs submitted with HTCondor syntax and submits them to PBS, SGE, or LSF.</p> <h2>OPTIONS</h2> <dl> 
+<dt><b>-a</b> <i>date_time</i></dt> 
+<dd>(Submission option) Specify a deferred execution date and time. The PBS/Torque syntax of <i>date_time</i> is a string in the form <i>[[[[CC]YY]MM]DD]hhmm[.SS]</i>. The portions of this string which are optional are <i>CC</i>, <i>YY</i>, <i>MM</i>, <i>DD</i>, and <i>SS</i>. For SGE, <i>MM</i> and <i>DD</i> are not optional. For PBS, <i>MM</i> and <i>DD</i> are optional. <i>condor_qsub</i> follows the PBS style.</dd> 
+<dt><b>-A</b> <i>account_string</i></dt> 
+<dd>(Status option) Uses group accounting where the string <i>account_string</i> is the accounting group associated with this job. Unlike SGE, there is no default group of <b>&quot;sge&quot;</b>.</dd> 
+<dt><b>-b</b> <i>y|n</i></dt> 
+<dd>(Submission option) Using the SGE definition of its <i>-b</i> option, a value of <i>y</i> causes <i>condor_qsub</i> to not parse the file for additional <i>condor_qsub</i> commands. The default value is <i>n</i>. If the command line argument <b>-f</b> <i>filename</i> is also specified, it negates a value of <i>y</i>.</dd> 
+<dt><b>-condor-keep-files</b></dt> 
+<dd>(Specific option) Directs HTCondor to not remove temporary files generated by <i>condor_qsub</i>, such as HTCondor submit files and sentinel jobs. These temporary files may be important for debugging.</dd> 
+<dt><b>-cwd</b></dt> 
+<dd>(Directory option) Specifies the initial directory in which the job will run to be the current directory from which the job was submitted. This sets initialdir &lt;href=&quot;../man-pages/htcondor-jdl.html#initialdir&quot;&gt; for <i>condor_submit</i>.</dd> 
+<dt><b>-d</b> <i>path</i> or <b>-wd</b> <i>path</i></dt> 
+<dd>(Directory option) Specifies the initial directory in which the job will run to be <i>path</i>. This sets initialdir &lt;href=&quot;../man-pages/htcondor-jdl.html#initialdir&quot;&gt; for <i>condor_submit</i>.</dd> 
+<dt><b>-e</b> <i>filename</i></dt> 
+<dd>(File option) Specifies the <i>condor_submit</i> command error &lt;href=&quot;../man-pages/htcondor-jdl.html#error&quot;&gt;, the file where <b>stderr</b> is written. If not specified, set to the default name of `` &lt;commandfile&gt;.e&lt;ClusterId&gt;``, where <b>&lt;commandfile&gt;</b> is the <i>condor_qsub</i> argument, and `` &lt;ClusterId&gt;`` is the job attribute ClusterId &lt;href=&quot;../classad-attributes/job-classad-attributes.html#ClusterId&quot;&gt; assigned for the job.</dd> 
+<dt><b>-f</b> <i>qsub_file</i></dt> 
+<dd>(Specific option) Parse <i>qsub_file</i> to search for and set additional <i>condor_submit</i> commands. Within the file, commands will appear as <b>#PBS</b> or <b>#SGE</b>. <i>condor_qsub</i> will parse the batch file listed as <i>qsub_file</i>.</dd> 
+<dt><b>-h</b></dt> 
+<dd>(Status option) Placed submitted job directly into the hold state.</dd> 
+<dt><b>-help</b></dt> 
+<dd>(Specific option) Print usage information and exit.</dd> 
+<dt><b>-hold_jid</b> <i>&lt;jid&gt;</i></dt> 
+<dd>(Status option) Submits a job in the hold state. This job is released only when a previously submitted job, identified by its cluster ID as <i>&lt;jid&gt;</i>, exits successfully. Successful completion is defined as not exiting with exit code 100. In implementation, there are three jobs that define this SGE feature. The first job is the previously submitted job. The second job is the newly submitted one that is waiting for the first to finish successfully. The third job is what SGE calls a sentinel job; this is an HTCondor local universe job that watches the history for the first job's exit code. This third job will exit once it has seen the exit code and, for a successful termination of the first job, run <i>condor_release</i> on the second job. If the first job is an array job, the second job will only be released after all individual jobs of the first job have completed.</dd> 
+<dt><b>-i</b> <i>[hostname:]filename</i></dt> 
+<dd>(File option) Specifies the <i>condor_submit</i> command input &lt;href=&quot;../man-pages/htcondor-jdl.html#input&quot;&gt;, the file from which <b>stdin</b> is read.</dd> 
+<dt><b>-j</b> <i>characters</i></dt> 
+<dd>(File option) Acceptable characters for this option are <b>e</b>, <b>o</b>, and <b>n</b>. The only sequence that is relevant is <b>eo</b>; it specifies that both standard output and standard error are to be sent to the same file. The file will be the one specified by the <b>-o</b> option, if both the <b>-o</b> and <b>-e</b> options exist. The file will be the one specified by the <b>-e</b> option, if only the <b>-e</b> option is provided. If neither the <b>-o</b> nor the <b>-e</b> options are provided, the file will be the default used for the <b>-o</b> option.</dd> 
+<dt><b>-l</b> <i>resource_spec</i></dt> 
+<dd>(Resource option) Specifies requirements for the job, such as the amount of RAM and the number of CPUs. Only PBS-style resource requests are supported. <i>resource_spec</i> is a comma separated list of key/value pairs. Each pair is of the form <b>resource_name=value</b>. <b>resource_name</b> and <b>value</b> may be +--------------------------+--------------------------+--------------------------+ | <b>resource_name</b> | <b>value</b> | Description | +--------------------------+--------------------------+--------------------------+ | arch | string | Sets Arch &lt;href=&quot;../classad-attributes/machine-classad-attributes.html#Arch&quot;&gt; machine | | | | attribute. Enclose in | | | | double quotes. | +--------------------------+--------------------------+--------------------------+ | file | size | Disk space requested. | +--------------------------+--------------------------+--------------------------+ | host | string | Host machine on which | | | | the job must run. | +--------------------------+--------------------------+--------------------------+ | mem | size | Amount of memory | | | | requested. | +--------------------------+--------------------------+--------------------------+ | nodes | <b>{&lt;node_count&gt; | &lt;hostn | Number and/or properties |</b> <b>| | ame&gt;} [:ppn=&lt;ppn&gt;] [:gpu | of nodes to be used. For |</b> <b>| | s=&lt;gpu&gt;] [:&lt;property&gt; [: | examples, please see |</b> <b>| | &lt;property&gt;] ...] [+ ...]</b> | http://docs.adaptivecom | | | | puting.com/torque/4-1-3/ | | | | Content/topics/2-jobs/re | | | | questingRes.htm#qsub &lt;ht||||tp://docs.adaptivecomput||||ing.com/torque/4-1-3/Con||||tent/topics/2-jobs/reque||||stingRes.htm#qsub&gt; | +--------------------------+--------------------------+--------------------------+ | opsys | string | Sets OpSys &lt;href=&quot;../classad-attributes/machine-classad-attributes.html#OpSys&quot;&gt; machine | | | | attribute. Enclose in | | | | double quotes. | +--------------------------+--------------------------+--------------------------+ | procs | integer | Number of CPUs | | | | requested. | +--------------------------+--------------------------+--------------------------+ <p>A size value is an integer specified in bytes, following the PBS/Torque default. Append <b>Kb</b>, <b>Mb</b>, <b>Gb</b>, or <b>Tb</b> to specify the value in powers of two quantities greater than bytes.</p> </dd> 
+<dt><b>-m</b> <i>a|e|n</i></dt> 
+<dd>(Notification option) Identify when HTCondor sends notification e-mail. If <i>a</i>, send e-mail when the job terminates abnormally. If <i>e</i>, send e-mail when the job terminates. If <i>n</i>, never send e-mail.</dd> 
+<dt><b>-M</b> <i>e-mail_address</i></dt> 
+<dd>(Notification option) Sets the destination address for HTCondor e-mail.</dd> 
+<dt><b>-o</b> <i>filename</i></dt> 
+<dd>(File option) Specifies the <i>condor_submit</i> command output &lt;href=&quot;../man-pages/htcondor-jdl.html#output&quot;&gt;, the file where <b>stdout</b> is written. If not specified, set to the default name of `` &lt;commandfile&gt;.o&lt;ClusterId&gt;``, where <b>&lt;commandfile&gt;</b> is the <i>condor_qsub</i> argument, and `` &lt;ClusterId&gt;`` is the job attribute ClusterId &lt;href=&quot;../classad-attributes/job-classad-attributes.html#ClusterId&quot;&gt; assigned for the job.</dd> 
+<dt><b>-p</b> <i>integer</i></dt> 
+<dd>(Status option) Sets the priority &lt;href=&quot;../man-pages/htcondor-jdl.html#priority&quot;&gt; submit command for the job, with 0 being the default. Jobs with higher numerical priority will run before jobs with lower numerical priority.</dd> 
+<dt><b>-print</b></dt> 
+<dd>(Specific option) Send to <b>stdout</b> the contents of the HTCondor submit description file that <i>condor_qsub</i> generates.</dd> 
+<dt><b>-r</b> <i>y|n</i></dt> 
+<dd>(Status option) The default value of <i>y</i> implements the default HTCondor policy of assuming that jobs that do not complete are placed back in the queue to be run again. When <i>n</i>, job submission is restricted to only running the job if the job ClassAd attribute NumJobStarts &lt;href=&quot;../classad-attributes/job-classad-attributes.html#NumJobStarts&quot;&gt; is currently 0. This identifies the job as not re-runnable, limiting it to start once.</dd> 
+<dt><b>-S</b> <i>shell</i></dt> 
+<dd>(Submission option) Specifies the path and executable name of a shell. Alters the HTCondor submit description file produced, such that the executable becomes a wrapper script. Within the submit description file will be <b>executable = &lt;shell&gt;</b> and <b>arguments = &lt;commandfile&gt;</b>.</dd> 
+<dt><b>-t</b> <i>start [-stop:step]</i></dt> 
+<dd>(Submission option) Queues a set of nearly identical jobs. The SGE-style syntax is supported. <i>start</i>, <i>stop</i>, and <i>step</i> are all integers. <i>start</i> is the starting index of the jobs, <i>stop</i> is the ending index (inclusive) of the jobs, and <i>step</i> is the step size through the indices. Note that using more than one processor or node in a job will not work with this option.</dd> 
+<dt><b>-test</b></dt> 
+<dd>(Specific option) With the intention of testing a potential job submission, parse files and commands to generate error output. Produces, but then removes the HTCondor submit description file. Never submits the job, even if no errors are encountered.</dd> 
+<dt><b>-v</b> <i>variable list</i></dt> 
+<dd>(Environmental option) Used to set the submit command environment &lt;href=&quot;../man-pages/htcondor-jdl.html#environment&quot;&gt; for the job. <i>variable list</i> is as that defined for the submit command. Note that the syntax needed is specialized to deal with quote marks and white space characters.</dd> 
+<dt><b>-V</b></dt> 
+<dd>(Environmental option) Sets <b>getenv = True</b> in the submit description file.</dd> 
+<dt><b>-W</b> <i>attr_name=attr_value[,attr_name=attr_value...]</i></dt> 
+<dd>(File option) PBS/Torque supports a number of attributes. However, <i>condor_qsub</i> only supports the names <i>stagein</i> and <i>stageout</i> for <i>attr_name</i>. The format of <i>attr_value</i> for <i>stagein</i> and <i>stageout</i> is <b>local_file@hostname:remote_file[,...]</b> and we strip it to <b>remote_file[,...]</b>. HTCondor's file transfer mechanism is then used if needed.</dd> 
+<dt><b>-version</b></dt> 
+<dd>(Specific option) Print version information for the <i>condor_qsub</i> program and exit. Note that <i>condor_qsub</i> has its own version numbers which are separate from those of HTCondor.</dd>
 </dl>
-<p> <code>PBS/Torque</code></p>
-<dl>
-<dd> : <a rel="nofollow" href="http://docs.adaptivecomputing.com/torque/4-1-3/Content/topics/commands/qsub.htm">http://docs.adaptivecomputing.com/torque/4-1-3/Content/topics/commands/qsub.htm</a></dd>
-</dl>
-<p> <i>condor_qsub</i> accepts either command line options or the single file, <i>commandfile</i> , that contains all of the commands. </p>
-<p> <i>condor_qsub</i> does the opposite of job submission within the <code>grid</code> universe <code>batch</code> grid type, which takes HTCondor jobs submitted with HTCondor syntax and submits them to PBS, SGE, or LSF. </p>
-<h2>Options</h2>
-<p> <code>-a </code> <i>date_time</i></p>
-<dl>
-<dd> (Submission option) Specify a deferred execution date and time. The PBS/Torque syntax of <i>date_time</i> is a string in the form <i>[[[[CC]YY]MM]DD]hhmm[.SS]</i> . The portions of this string which are optional are <i>CC</i> , <i>YY</i> , <i>MM</i> , <i>DD</i> , and <i>SS</i> . For SGE, <i>MM</i> and <i>DD</i> are <i>not</i> optional. For PBS, <i>MM</i> and <i>DD</i> are optional. <i>condor_qsub</i> follows the PBS style.</dd>
-</dl>
-<p> <code>-A </code> <i>account_string</i></p>
-<dl>
-<dd> (Status option) Uses group accounting where the string <i>account_string</i> is the accounting group associated with this job. Unlike SGE, there is no default group of &quot;sge&quot; .</dd>
-</dl>
-<p> <code>-b </code> <i>y|n</i></p>
-<dl>
-<dd> (Submission option) Using the SGE definition of its <i>-b</i> option, a value of <i>y</i> causes <i>condor_qsub</i> to <i>not</i> parse the file for additional <i>condor_qsub</i> commands. The default value is <i>n</i> . If the command line argument <code>-f </code> <i>filename</i> is also specified, it negates a value of <i>y</i> .</dd>
-</dl>
-<p> <code>-c </code> <i>checkpoint_option</i></p>
-<dl>
-<dd> (Submission option) For standard universe jobs only, controls the how HTCondor produces checkpoints. <i>checkpoint_options</i> may be one of</dd>
-<dd> <code>n or N</code></dd>
-<dd> Do not produce checkpoints.</dd>
-<dd> <code>s or S</code></dd>
-<dd> Do not produce periodic checkpoints. A job will only produce a checkpoint when the job is evicted.</dd>
-<dd> More options may be implemented in the future.</dd>
-</dl>
-<p> <code>--condor-keep-files</code></p>
-<dl>
-<dd> (Specific option) Directs HTCondor to <i>not</i> remove temporary files generated by <i>condor_qsub</i> , such as HTCondor submit files and sentinel jobs. These temporary files may be important for debugging.</dd>
-</dl>
-<p> <code>-cwd</code></p>
-<dl>
-<dd> (Directory option) Specifies the initial directory in which the job will run to be the current directory from which the job was submitted. This sets <code>initialdir</code> for <i>condor_submit</i> .</dd>
-</dl>
-<p> <code>-d </code> <i>path</i> or <code>-wd </code> <i>path</i></p>
-<dl>
-<dd> (Directory option) Specifies the initial directory in which the job will run to be <i>path</i> . This sets <code>initialdir</code> for <i>condor_submit</i> .</dd>
-</dl>
-<p> <code>-e </code> <i>filename</i></p>
-<dl>
-<dd> (File option) Specifies the <i>condor_submit</i> command <code>error</code> , the file where stderr is written. If not specified, set to the default name of &lt;commandfile&gt;.e&lt;ClusterId&gt; , where &lt;commandfile&gt; is the <i>condor_qsub</i> argument, and &lt;ClusterId&gt; is the job attribute ClusterId assigned for the job.</dd>
-</dl>
-<p> <code>--f </code> <i>qsub_file</i></p>
-<dl>
-<dd> (Specific option) Parse <i>qsub_file</i> to search for and set additional <i>condor_submit</i> commands. Within the file, commands will appear as #PBS or #SGE . <i>condor_qsub</i> will parse the batch file listed as <i>qsub_file</i> .</dd>
-</dl>
-<p> <code>-h</code></p>
-<dl>
-<dd> (Status option) Placed submitted job directly into the hold state.</dd>
-</dl>
-<p> <code>--help</code></p>
-<dl>
-<dd> (Specific option) Print usage information and exit.</dd>
-</dl>
-<p> <code>-hold_jid </code> <i>&lt;jid&gt;</i></p>
-<dl>
-<dd> (Status option) Submits a job in the hold state. This job is released only when a previously submitted job, identified by its cluster ID as <i>&lt;jid&gt;</i> , exits successfully. Successful completion is defined as not exiting with exit code 100. In implementation, there are three jobs that define this SGE feature. The first job is the previously submitted job. The second job is the newly submitted one that is waiting for the first to finish successfully. The third job is what SGE calls a <i>sentinel</i> job; this is an HTCondor local universe job that watches the history for the first job&#8217;s exit code. This third job will exit once it has seen the exit code and, for a successful termination of the first job, run <i>condor_release</i> on the second job. If the first job is an array job, the second job will only be released after all individual jobs of the first job have completed.</dd>
-</dl>
-<p> <code>-i </code> <i>[hostname:]filename </i></p>
-<dl>
-<dd> (File option) Specifies the <i>condor_submit</i> command <code>input</code> , the file from which stdin is read.</dd>
-</dl>
-<p> <code>-j </code> <i>characters</i></p>
-<dl>
-<dd> (File option) Acceptable characters for this option are e , o , and n . The only sequence that is relevant is eo ; it specifies that both standard output and standard error are to be sent to the same file. The file will be the one specified by the <code>-o</code> option, if both the <code>-o</code> and <code>-e</code> options exist. The file will be the one specified by the <code>-e</code> option, if only the <code>-e</code> option is provided. If neither the <code>-o</code> nor the <code>-e</code> options are provided, the file will be the default used for the <code>-o</code> option.</dd>
-</dl>
-<p> <code>-l </code> <i>resource_spec</i></p>
-<dl>
-<dd> (Resource option) Specifies requirements for the job, such as the amount of RAM and the number of CPUs. Only PBS-style resource requests are supported. <i>resource_spec</i> is a comma separated list of key/value pairs. Each pair is of the form resource_name=value . resource_name and value may be</dd>
-<dd>
-&nbsp;resource_name&nbsp;&nbsp;value DescriptionarchstringSets&nbsp;&nbsp;Arch machine attribute. Enclose in double quotes.filesizeDisk space requested.hoststringHost machine on which the job must run.memsizeAmount of memory requested.nodes&nbsp;{&lt;node_count&gt;&nbsp;|&nbsp;&lt;hostname&gt;}&nbsp;[:ppn=&lt;ppn&gt;]&nbsp;[:gpus=&lt;gpu&gt;]&nbsp;[:&lt;property&gt;&nbsp;[:&lt;property&gt;]&nbsp;&#8230;]&nbsp;[+&nbsp;&#8230;]&nbsp;Number and/or properties of nodes to be used. For examples, please see&nbsp;<a rel="nofollow" href="http://docs.adaptivecomputing.com/torque/4-1-3/Content/topics/2-jobs/requestingRes.htm#qsubopsysstringSets">http://docs.adaptivecomputing.com/torque/4-1-3/Content/topics/2-jobs/requestingRes.htm#qsubopsysstringSets</a>&nbsp;&nbsp;OpSys machine attribute. Enclose in double quotes.procsintegerNumber of CPUs requested.A size value is an integer specified in bytes, following the PBS/Torque default. Append&nbsp;&nbsp;Kb ,&nbsp;&nbsp;Mb ,&nbsp;&nbsp;Gb , or&nbsp;&nbsp;Tb to specify the value in powers of two quantities greater than bytes.&nbsp;</dd>
-</dl>
-<p> <code>-m </code> <i>a|e|n</i></p>
-<dl>
-<dd> (Notification option) Identify when HTCondor sends notification e-mail. If <i>a</i> , send e-mail when the job terminates abnormally. If <i>e</i> , send e-mail when the job terminates. If <i>n</i> , never send e-mail.</dd>
-</dl>
-<p> <code>-M </code> <i>e-mail_address</i></p>
-<dl>
-<dd> (Notification option) Sets the destination address for HTCondor e-mail.</dd>
-</dl>
-<p> <code>-o </code> <i>filename</i></p>
-<dl>
-<dd> (File option) Specifies the <i>condor_submit</i> command <code>output</code> , the file where stdout is written. If not specified, set to the default name of &lt;commandfile&gt;.o&lt;ClusterId&gt; , where &lt;commandfile&gt; is the <i>condor_qsub</i> argument, and &lt;ClusterId&gt; is the job attribute ClusterId assigned for the job.</dd>
-</dl>
-<p> <code>-p </code> <i>integer</i></p>
-<dl>
-<dd> (Status option) Sets the <code>priority</code> submit command for the job, with 0 being the default. Jobs with higher numerical priority will run before jobs with lower numerical priority.</dd>
-</dl>
-<p> <code>--print</code></p>
-<dl>
-<dd> (Specific option) Send to stdout the contents of the HTCondor submit description file that <i>condor_qsub</i> generates.</dd>
-</dl>
-<p> <code>-r </code> <i>y|n</i></p>
-<dl>
-<dd> (Status option) The default value of <i>y</i> implements the default HTCondor policy of assuming that jobs that do not complete are placed back in the queue to be run again. When <i>n</i> , job submission is restricted to only running the job if the job ClassAd attribute NumJobStarts is currently 0. This identifies the job as not re-runnable, limiting it to start once.</dd>
-</dl>
-<p> <code>-S </code> <i>shell</i></p>
-<dl>
-<dd> (Submission option) Specifies the path and executable name of a shell. Alters the HTCondor submit description file produced, such that the executable becomes a wrapper script. Within the submit description file will be executable = &lt;shell&gt; and arguments = &lt;commandfile&gt; .</dd>
-</dl>
-<p> <code>-t </code> <i>start [-stop:step] </i></p>
-<dl>
-<dd> (Submission option) Queues a set of nearly identical jobs. The SGE-style syntax is supported. <i>start</i> , <i>stop</i> , and <i>step</i> are all integers. <i>start</i> is the starting index of the jobs, <i>stop</i> is the ending index (inclusive) of the jobs, and <i>step</i> is the step size through the indices. Note that using more than one processor or node in a job will not work with this option.</dd>
-</dl>
-<p> <code>--test</code></p>
-<dl>
-<dd> (Specific option) With the intention of testing a potential job submission, parse files and commands to generate error output. Produces, but then removes the HTCondor submit description file. Never submits the job, even if no errors are encountered.</dd>
-</dl>
-<p> <code>-v </code> <i>variable list</i></p>
-<dl>
-<dd> (Environmental option) Used to set the submit command <code>environment</code> for the job. <i>variable list</i> is as that defined for the submit command. Note that the syntax needed is specialized to deal with quote marks and white space characters.</dd>
-</dl>
-<p> <code>-V</code></p>
-<dl>
-<dd> (Environmental option) Sets getenv = True in the submit description file.</dd>
-</dl>
-<p> <code>-W </code> <i>attr_name=attr_value[,attr_name=attr_value&#8230;]</i></p>
-<dl>
-<dd> (File option) PBS/Torque supports a number of attributes. However, <i>condor_qsub</i> only supports the names <i>stagein</i> and <i>stageout</i> for <i>attr_name</i> . The format of <i>attr_value</i> for <i>stagein</i> and <i>stageout</i> is local_file [at] hostname:remote_file[,&#8230;] and we strip it to remote_file[,&#8230;] . HTCondor&#8217;s file transfer mechanism is then used if needed.</dd>
-</dl>
-<p> <code>--version</code></p>
-<dl>
-<dd> (Specific option) Print version information for the <i>condor_qsub</i> program and exit. Note that <i>condor_qsub</i> has its own version numbers which are separate from those of HTCondor.</dd>
-</dl>
-<h2>Exit Status</h2>
-<p> <i>condor_qsub</i> will exit with a status value of 0 (zero) upon success, and it will exit with the value 1 (one) upon failure to submit a job. </p>
-<h2>Author</h2>
-<p> Center for High Throughput Computing, University of Wisconsin-Madison</p>
-<h2>Copyright</h2>
-<p> Copyright (C) 1990-2015 Center for High Throughput Computing, Computer Sciences Department, University of Wisconsin-Madison, Madison, WI. All Rights Reserved. Licensed under the Apache License, Version 2.0. </p>
+<h2>EXIT STATUS</h2>
+<p><i>condor_qsub</i> will exit with a status value of 0 (zero) upon success, and it will exit with the value 1 (one) upon failure to submit a job.</p> <h2>Author</h2>
+<p>HTCondor Team</p> <h2>Copyright</h2>
+<p>1990-2026, Center for High Throughput Computing, Computer Sciences Department, University of Wisconsin-Madison, Madison, WI, US. Licensed under the Apache License, Version 2.0.</p>

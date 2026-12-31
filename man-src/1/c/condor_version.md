@@ -5,35 +5,36 @@ name: "condor_version"
 section: "1"
 letter: "c"
 url: "/docs/linux/man/1-condor_version/"
-description: "condor_version print HTCondor version and platform information"
+description: "Display current HTCondor installation details."
 ---
 
-<p> <i>condor_version</i> print HTCondor version and platform information </p>
-<h2>Synopsis</h2>
-<p> <i>condor_version</i> [ <code>-help</code> ] </p>
-<p> <i>condor_version</i> [ <code>-arch</code> ] [ <code>-opsys</code> ] [ <code>-syscall</code> ] </p>
-<h2>Description</h2>
-<p> With no arguments, <i>condor_version</i> prints the currently installed HTCondor version number and platform information. The version number includes a build identification number, as well as the date built. </p>
-<h2>Options</h2>
-<p> <code>help</code></p>
-<dl>
-<dd> Print usage information</dd>
+<p>condor_version – HTCondor Manual</p>
+<p>Display current HTCondor installation details.</p>
+
+ <h2>SYNOPSIS</h2>
+<p>condor_version [-help]</p><p>condor_version [-arch] [-opsys]</p><h2>DESCRIPTION</h2>
+<p>Display the current HTCondor installation's version number and platform information.</p> <h2>OPTIONS</h2> <dl> 
+<dt><b>-help</b></dt> 
+<dd>Print usage information.</dd> 
+<dt><b>-arch</b></dt> 
+<dd>Print this machine's computer architecture (Arch &lt;href=&quot;../classad-attributes/machine-classad-attributes.html#Arch&quot;&gt;).</dd> 
+<dt><b>-opsys</b></dt> 
+<dd>Print this machine's operating system (OpSys &lt;href=&quot;../classad-attributes/machine-classad-attributes.html#OpSys&quot;&gt;).</dd>
 </dl>
-<p> <code>arch</code></p>
-<dl>
-<dd> Print this machine&#8217;s ClassAd value for Arch</dd>
-</dl>
-<p> <code>opsys</code></p>
-<dl>
-<dd> Print this machine&#8217;s ClassAd value for OpSys</dd>
-</dl>
-<p> <code>syscall</code></p>
-<dl>
-<dd> Get any requested version and/or platform information from the libcondorsyscall.a that this HTCondor pool is configured to use, instead of using the values that are compiled into the tool itself. This option may be used in combination with any other options to modify where the information is coming from.</dd>
-</dl>
-<h2>Exit Status</h2>
-<p> <i>condor_version</i> will exit with a status value of 0 (zero) upon success, and it should never exit with a failing value. </p>
-<h2>Author</h2>
-<p> Center for High Throughput Computing, University of Wisconsin-Madison</p>
-<h2>Copyright</h2>
-<p> Copyright (C) 1990-2015 Center for High Throughput Computing, Computer Sciences Department, University of Wisconsin-Madison, Madison, WI. All Rights Reserved. Licensed under the Apache License, Version 2.0. </p>
+<h2>GENERAL REMARKS</h2>
+<p>The version number includes the following information:</p> <ul> <li>The build date.</li> <li>A build identification number.</li> <li>A package identification string.</li> <li>The GitSHA for the build.</li>
+</ul>
+<h2>EXIT STATUS</h2>
+<p>0 - Success</p>
+<p>1 - Failure has occurred</p> <h2>EXAMPLES</h2>
+<p>Get current HTCondor installation's version and platform information:</p> 
+<pre>$ condor_version
+</pre>
+<p>Get current machine's computer architecture:</p> 
+<pre>$ condor_version -arch
+</pre>
+<h2>SEE ALSO</h2>
+<p>None</p> <h2>AVAILABILITY</h2>
+<p>Linux, MacOS, Windows</p> <h2>Author</h2>
+<p>HTCondor Team</p> <h2>Copyright</h2>
+<p>1990-2026, Center for High Throughput Computing, Computer Sciences Department, University of Wisconsin-Madison, Madison, WI, US. Licensed under the Apache License, Version 2.0.</p>

@@ -5,227 +5,159 @@ name: "condor_userprio"
 section: "1"
 letter: "c"
 url: "/docs/linux/man/1-condor_userprio/"
-description: "condor_userprio Manage user priorities"
+description: "Manage submitter priorities."
 ---
 
-<p> <i>condor_userprio</i> Manage user priorities </p>
-<h2>Synopsis</h2>
-<p> <i>condor_userprio</i> <code>-help</code> </p>
-<p> <i>condor_userprio</i> [ <code>-pool </code> <i>centralmanagerhostname[:portnumber]</i> ] [ <code>Edit option</code> ] [ <code>Display options</code> ] [ <code>-inputfile </code> <i>filename</i> ] </p>
-<h2>Description</h2>
-<p> <i>condor_userprio</i> either modifies priority-related information or displays priority-related information. Displayed information comes from the accountant log, where the <i>condor_negotiator</i> daemon stores historical usage information in the file at $(SPOOL) /Accountantnew.log . Which fields are displayed changes based on command line arguments. <i>condor_userprio</i> with no arguments, lists the active users along with their priorities, in increasing priority order. The <code>-all</code> option can be used to display more detailed information about each user, resulting in a rather wide display, and includes the following columns: </p>
-<p> <code>Effective Priority</code></p>
-<dl>
-<dd> The effective priority value of the user, which is used to calculate the user&#8217;s share when allocating resources. A lower value means a higher priority, and the minimum value (highest priority) is 0.5. The effective priority is calculated by multiplying the real priority by the priority factor.</dd>
+<p>condor_userprio – HTCondor Manual</p>
+<p>Manage submitter priorities.</p>
+
+ <h2>SYNOPSIS</h2>
+<p>condor_userprio [-help]</p><p>condor_userprio [-name negotiatorname] [-inputfile filename] [-pool hostname[:port]] [Edit Option | Display Options [submitter]]</p><h2>DESCRIPTION</h2>
+<p>Modify or display priority information for submitters and/or groups from HTCondor's accounting. By default, only display active submitters (i.e. submitters whose usage was recorded in the last 24 hours).</p>
+<p><b>Note:</b></p> <p>For the purposes of accounting and fair share, HTCondor &quot;charges&quot; usage to a submitter. A submitter, by default, is the same as the operating system user. This means one user of HTCondor, such as <b>Taylor</b>, may have multiple submitter accounts on different Access Points i.e. <b>taylor@ap1.chtc.wisc.edu</b> and <b>taylor@ap2.chtc.wisc.edu</b>.</p><h2>OPTIONS</h2> <h3>General</h3> <dl> 
+<dt><b>-debug[:level]</b></dt> 
+<dd>Causes debugging information to be sent to <b>stderr</b>, based on the value of the configuration variable TOOL_DEBUG &lt;href=&quot;../admin-manual/configuration/global.html#TOOL_DEBUG&quot;&gt;. Optional debug <i>level</i>s can be specified.</dd> 
+<dt><b>-help</b></dt> 
+<dd>Display tool usage information.</dd> 
+<dt><b>-inputfile</b> <i>filename</i></dt> 
+<dd>Read priority information from <i>filename</i>.</dd> 
+<dt><b>-name</b> <i>negotiatorname</i></dt> 
+<dd>Send the command to a machine identified by <i>negotiatorname</i>.</dd> 
+<dt><b>-pool</b> <i>hostname[:port]</i></dt> 
+<dd>Specify a pool by giving the central manager's host name and an optional port number.</dd>
 </dl>
-<p> <code>Real Priority</code></p>
-<dl>
-<dd> The value of the real priority of the user. This value follows the user&#8217;s resource usage.</dd>
+<h3>Edit Options</h3> <dl> 
+<dt><b>-delete</b> <i>submitter</i></dt> 
+<dd>Remove the specified <i>submitter</i> from HTCondor's accounting.</dd> 
+<dt><b>-resetall</b></dt> 
+<dd>Reset the accumulated usage of all the submitters to zero.</dd> 
+<dt><b>-resetusage</b> <i>submitter</i></dt> 
+<dd>Reset the accumulated usage of the submitter specified by <i>submitter</i> to zero.</dd> 
+<dt><b>-setaccum</b> <i>submitter</i> <i>value</i></dt> 
+<dd>Set the accumulated usage of the submitter specified by <i>submitter</i> to the specified floating point <i>value</i>.</dd> 
+<dt><b>-setbegin</b> <i>submitter</i> <i>value</i></dt> 
+<dd>Set the begin usage time of the submitter specified by <i>submitter</i> to the specified <i>value</i>.</dd> 
+<dt><b>-setlast</b> <i>submitter</i> <i>value</i></dt> 
+<dd>Set the last usage time of the submitter specified by <i>submitter</i> to the specified <i>value</i>.</dd> 
+<dt><b>-setfactor</b> <i>submitter</i> <i>value</i></dt> 
+<dd>Set the priority factor of the submitter specified by <i>submitter</i> to the specified <i>value</i>. When combined with <b>-duration</b>, the priority factor is set as a temporary <i>lease</i>: at the next negotiation cycle on or after <i>seconds</i> have elapsed, the priority factor is automatically restored to its prior value. Lease state is persistent across a <i>condor_negotiator</i> restart. It is an error to set a lease while one is already in effect for the same submitter; cancel the existing lease first with <b>-cancelfactorlease</b>.</dd> 
+<dt><b>-setprio</b> <i>submitter</i> <i>value</i></dt> 
+<dd>Set the real priority of the submitter specified by <i>submitter</i> to the specified <i>value</i>.</dd> 
+<dt><b>-setceiling</b> <i>submitter</i> <i>value</i></dt> 
+<dd>Set the ceiling for the submitter specified by <i>submitter</i> to the specified <i>value</i>. Where <i>value</i> is the sum of the SlotWeight of all running jobs (See SLOT_WEIGHT &lt;href=&quot;../admin-manual/configuration/startd.html#SLOT_WEIGHT&quot;&gt;). Setting the ceiling to -1 clears any previously set ceiling, and sets the effective ceiling to unlimited. When combined with <b>-duration</b>, the ceiling is set as a temporary <i>lease</i>: at the next negotiation cycle on or after <i>seconds</i> have elapsed, the ceiling is automatically restored to its prior value. Lease state is persistent, so it survives a <i>condor_negotiator</i> restart. It is an error to set a lease while one is already in effect for the same submitter; cancel the existing lease first with <b>-cancelceilinglease</b>.</dd> 
+<dt><b>-duration</b> <i>seconds</i></dt> 
+<dd>Only valid with <b>-setceiling</b>, <b>-setfloor</b>, or <b>-setfactor</b>. Make the corresponding value a lease that expires after <i>seconds</i> seconds, at which point the prior value is restored.</dd> 
+<dt><b>-cancelceilinglease</b> <i>submitter</i></dt> 
+<dd>Cancel an in-effect ceiling lease for <i>submitter</i>, immediately restoring the ceiling value that was in effect before the lease was set. It is an error if no lease is in effect.</dd> 
+<dt><b>-cancelfloorlease</b> <i>submitter</i></dt> 
+<dd>Cancel an in-effect floor lease for <i>submitter</i>, immediately restoring the floor value that was in effect before the lease was set. It is an error if no lease is in effect.</dd> 
+<dt><b>-cancelfactorlease</b> <i>submitter</i></dt> 
+<dd>Cancel an in-effect priority-factor lease for <i>submitter</i>, immediately restoring the priority factor that was in effect before the lease was set. It is an error if no lease is in effect.</dd> 
+<dt><b>-setfloor</b> <i>submitter</i> <i>value</i></dt> 
+<dd>Set the floor for the submitter specified by <i>submitter</i> to the specified <i>value</i>. Where <i>value</i> is the sum of the SlotWeight of all running jobs (See SLOT_WEIGHT &lt;href=&quot;../admin-manual/configuration/startd.html#SLOT_WEIGHT&quot;&gt;). Setting the floor to 0 clears any previously set floor. When combined with <b>-duration</b>, the floor is set as a temporary <i>lease</i>: at the next negotiation cycle on or after <i>seconds</i> have elapsed, the floor is automatically restored to its prior value. Lease state is persistent across a <i>condor_negotiator</i> restart. It is an error to set a lease while one is already in effect for the same submitter; cancel the existing lease first with <b>-cancelfloorlease</b>.</dd>
 </dl>
-<p> <code>Priority Factor</code></p>
-<dl>
-<dd> The system administrator can set this value for each user, thus controlling a user&#8217;s effective priority relative to other users. This can be used to create different classes of users.</dd>
+<h3>Display Options</h3> <dl> 
+<dt><b>-activefrom</b> <i>month</i> <i>day</i> <i>year</i></dt> 
+<dd>Display information for submitters who have some recorded accumulated usage since the specified date.</dd> 
+<dt><b>-all</b></dt> 
+<dd>Display all available fields about each group or submitters (active).</dd> 
+<dt><b>-allusers</b></dt> 
+<dd>Display information for all the submitters (active and inactive) who have some recorded accumulated usage.</dd> 
+<dt><b>-collector</b></dt> 
+<dd>Force the query to come from the collector.</dd> 
+<dt><b>-negotiator</b></dt> 
+<dd>Force the query to come from the negotiator instead of the collector.</dd> 
+<dt><b>-af/-autoformat[:jlhVr,tng]</b> <i>Attribute [Attribute ...]</i></dt> 
+<dd>Display attribute(s) or expression(s) formatted in a default way depending on the type of each <i>Attribute</i> specified after the option. It is assumed that no <i>Attribute</i>s begin with a dash character so that the next word that begins with a dash is considered another option. This option may be followed by a colon character and formatting qualifiers to deviate the output formatting from the default:</dd>
+</dl> <ul> <li><b>j</b> print the ClassAds associated JobID as the first field.</li> <li><b>l</b> label each field.</li> <li><b>h</b> print column headings before the first line of output.</li> <li><b>V</b> use <b>%V</b> rather than <b>%v</b> for formatting (string values are quoted).</li> <li><b>r</b> print &quot;raw&quot;, or unevaluated values.</li> <li><b>,</b> add a comma character after each field.</li> <li><b>t</b> add a tab character before each field instead of the default space character.</li> <li><b>n</b> add a newline character after each field.</li> <li><b>g</b> add a newline character between ClassAds, and suppress spaces before each field.</li>
+</ul>
+<p><b>Warning:</b></p> <p>The <b>n</b> and <b>,</b> qualifiers may not be used together.</p><p>The <b>l</b> and <b>h</b> qualifiers may not be used together.</p>
+<dl> 
+<dt><b>-constraint</b> <i>expr</i></dt> 
+<dd>Display submitters and groups that satisfy the expression.</dd> 
+<dt><b>-flat</b></dt> 
+<dd>Display information such that submitters within hierarchical groups are not listed with their group.</dd> 
+<dt><b>-groupid</b></dt> 
+<dd>Display group ID.</dd> 
+<dt><b>-getreslist</b> <i>submitter</i></dt> 
+<dd>Display all the resources currently allocated to the submitter specified by <i>submitter</i>.</dd> 
+<dt><b>-grouporder</b></dt> 
+<dd>Display submitter information with accounting group entries at the top of the list, and in breadth-first order within the group hierarchy tree.</dd> 
+<dt><b>-grouprollup</b></dt> 
+<dd>For hierarchical groups, the display shows sums as computed for groups, and these sums include sub groups.</dd> 
+<dt><b>-hierarchical</b></dt> 
+<dd>Display information such that submitters within hierarchical groups are listed with their group.</dd> 
+<dt><b>-legacy</b></dt> 
+<dd>For use with the <b>-long</b> option, displays attribute names and values as a single ClassAd.</dd> 
+<dt><b>-long</b></dt> 
+<dd>Display ClassAds in long format.</dd> 
+<dt><b>-modular</b></dt> 
+<dd>Modifies the display when using the <b>-long</b> option, such that attribute names and values are shown as distinct ClassAds.</dd> 
+<dt><b>-order</b></dt> 
+<dd>Display group order.</dd> 
+<dt><b>-priority</b></dt> 
+<dd>Display fields with submitter priority information.</dd> 
+<dt><b>-most</b></dt> 
+<dd>Display fields considered to be the most useful. This is the default set of fields displayed.</dd> 
+<dt><b>-quotas</b></dt> 
+<dd>Display fields relevant to hierarchical group quotas.</dd> 
+<dt><b>-sortkey</b></dt> 
+<dd>Display group sort key.</dd> 
+<dt><b>-surplus</b></dt> 
+<dd>Display usage surplus.</dd> 
+<dt><b>-usage</b></dt> 
+<dd>Display usage information for each group or submitter.</dd> 
+<dt><b><i>submitter</i></b></dt> 
+<dd>Display information only for the specified submitter.</dd>
 </dl>
-<p> <code>Res Used</code></p>
-<dl>
-<dd> The number of resources currently used.</dd>
-</dl>
-<p> <code>Accumulated Usage</code></p>
-<dl>
-<dd> The accumulated number of resource-hours used by the user since the usage start time.</dd>
-</dl>
-<p> <code>Usage Start Time</code></p>
-<dl>
-<dd> The time since when usage has been recorded for the user. This time is set when a user job runs for the first time. It is reset to the present time when the usage for the user is reset.</dd>
-</dl>
-<p> <code>Last Usage Time</code></p>
-<dl>
-<dd> The most recent time a resource usage has been recorded for the user.</dd>
-</dl>
-<p> By default only users for whom usage was recorded in the last 24 hours, or whose priority is greater than the minimum are listed. </p>
-<p> The <code>-pool</code> option can be used to contact a different central manager than the local one (the default). </p>
-<p> For security purposes of authentication and authorization, specifying an Edit Option requires the ADMINISTRATOR level of access. </p>
-<h2>Options</h2>
-<p> <code>-help</code></p>
-<dl>
-<dd> Display usage information and exit.</dd>
-</dl>
-<p> <code>-pool </code> <i>centralmanagerhostname[:portnumber]</i></p>
-<dl>
-<dd> Contact the specified <i>centralmanagerhostname</i> with an optional port number, instead of the local central manager. This can be used to check other pools. NOTE: The host name (and optional port) specified refer to the host name (and port) of the <i>condor_negotiator</i> to query for user priorities. This is slightly different than most HTCondor tools that support a <code>-pool</code> option, and instead expect the host name (and port) of the <i>condor_collector</i> .</dd>
-</dl>
-<p> <code>-inputfile </code> <i>filename</i></p>
-<dl>
-<dd> Introduced for debugging purposes, read priority information from <i>filename</i> . The contents of <i>filename</i> are expected to be the same as captured output from running a condor_userprio -long command.</dd>
-</dl>
-<p> <code>-delete </code> <i>username</i></p>
-<dl>
-<dd> (Edit option) Remove the specified <i>username</i> from HTCondor&#8217;s accounting.</dd>
-</dl>
-<p> <code>-resetall</code></p>
-<dl>
-<dd> (Edit option) Reset the accumulated usage of all the users to zero.</dd>
-</dl>
-<p> <code>-resetusage </code> <i>username</i></p>
-<dl>
-<dd> (Edit option) Reset the accumulated usage of the user specified by <i>username</i> to zero.</dd>
-</dl>
-<p> <code>-setaccum </code> <i>username value</i></p>
-<dl>
-<dd> (Edit option) Set the accumulated usage of the user specified by <i>username</i> to the specified floating point <i>value</i> .</dd>
-</dl>
-<p> <code>-setbegin </code> <i>username value</i></p>
-<dl>
-<dd> (Edit option) Set the begin usage time of the user specified by <i>username</i> to the specified <i>value</i> .</dd>
-</dl>
-<p> <code>-setfactor </code> <i>username value</i></p>
-<dl>
-<dd> (Edit option) Set the priority factor of the user specified by <i>username</i> to the specified <i>value</i> .</dd>
-</dl>
-<p> <code>-setlast </code> <i>username value</i></p>
-<dl>
-<dd> (Edit option) Set the last usage time of the user specified by <i>username</i> to the specified <i>value</i> .</dd>
-</dl>
-<p> <code>-setprio </code> <i>username value</i></p>
-<dl>
-<dd> (Edit option) Set the real priority of the user specified by <i>username</i> to the specified <i>value</i> .</dd>
-</dl>
-<p> <code>-activefrom </code> <i>month day year</i></p>
-<dl>
-<dd> (Display option) Display information for users who have some recorded accumulated usage since the specified date.</dd>
-</dl>
-<p> <code>-af[:rtgn,lVh] </code> <i>attr1 [attr2 &#8230;]</i></p>
-<dl>
-<dd> (Display option) The same as <code>-autoformat</code> .</dd>
-</dl>
-<p> <code>-all</code></p>
-<dl>
-<dd> (Display option) Display all available fields about each group or user.</dd>
-</dl>
-<p> <code>-allusers</code></p>
-<dl>
-<dd> (Display option) Display information for all the users who have some recorded accumulated usage.</dd>
-</dl>
-<p> <code>-autoformat[:rtgn,lVh] </code> <i>attr1 [attr2 &#8230;]</i></p>
-<dl>
-<dd> (Display option) Modifies the display of information when using the <code>-long</code> option. Implies use of the <code>-modular</code> option and displays ClassAd attribute values formatted in a default way according to their attribute types and with attribute names consistent with the <code>-modular</code> option. This option takes an arbitrary number of attribute names as arguments, and prints out their values. It is assumed that no attribute names begin with a dash character, so that the next word that begins with dash is the start of the next option. Option <code>-autoformat:h</code> gives a tabular output with column headings. The <code>-autoformat</code> option may be followed by a colon character and formatting qualifiers:</dd>
-<dd> <code>r</code> print unevaluated, or raw values,</dd>
-<dd> <code>t</code> add a tab character before each field instead of the default space character,</dd>
-<dd> <code>g</code> inject a newline between ClassAds,</dd>
-<dd> <code>n</code> add a newline character after each field,</dd>
-<dd> <code>,</code> add a comma character after each field,</dd>
-<dd> <code>l</code> label each field,</dd>
-<dd> <code>V</code> use %V formatting, where string values are quoted,</dd>
-<dd> <code>h</code> print headings before the first line of output.</dd>
-<dd> The newline and comma characters may <i>not</i> be used together.</dd>
-</dl>
-<p> <code>-constraint </code> <i>&lt;expr&gt;</i></p>
-<dl>
-<dd> (Display option) To be used in conjunction with the <code>-long</code> <code>-modular</code> or the <code>-autoformat</code> options. Displays users and groups that match the &lt;expr&gt; .</dd>
-</dl>
-<p> <code>-debug[:&lt;opts&gt;]</code></p>
-<dl>
-<dd> (Display option) Without <code>:&lt;opts&gt;</code> specified, use configured debug level to send debugging output to stderr . With <code>:&lt;opts&gt;</code> specified, these options are debug levels that override any configured debug levels for this command&#8217;s execution to send debugging output to stderr .</dd>
-</dl>
-<p> <code>-flat</code></p>
-<dl>
-<dd> (Display option) Display information such that users within hierarchical groups are <i>not</i> listed with their group.</dd>
-</dl>
-<p> <code>-getreslist </code> <i>username</i></p>
-<dl>
-<dd> (Display option) Display all the resources currently allocated to the user specified by <i>username</i> .</dd>
-</dl>
-<p> <code>-grouporder</code></p>
-<dl>
-<dd> (Display option) Display submitter information with accounting group entries at the top of the list, and in breadth-first order within the group hierarchy tree.</dd>
-</dl>
-<p> <code>-grouprollup</code></p>
-<dl>
-<dd> (Display option) For hierarchical groups, the display shows sums as computed for groups, and these sums include sub groups.</dd>
-</dl>
-<p> <code>-hierarchical</code></p>
-<dl>
-<dd> (Display option) Display information such that users within hierarchical groups are listed with their group.</dd>
-</dl>
-<p> <code>-legacy</code></p>
-<dl>
-<dd> (Display option) For use with the <code>-long</code> option, displays attribute names and values as a single ClassAd.</dd>
-</dl>
-<p> <code>-long</code></p>
-<dl>
-<dd> (Display option) A verbose output which displays entire ClassAds.</dd>
-</dl>
-<p> <code>-modular</code></p>
-<dl>
-<dd> (Display option) Modifies the display when using the <code>-long</code> option, such that attribute names and values are shown as distinct ClassAds.</dd>
-</dl>
-<p> <code>-most</code></p>
-<dl>
-<dd> (Display option) Display fields considered to be the most useful. This is the default set of fields displayed.</dd>
-</dl>
-<p> <code>-priority</code></p>
-<dl>
-<dd> (Display option) Display fields with user priority information.</dd>
-</dl>
-<p> <code>-quotas</code></p>
-<dl>
-<dd> (Display option) Display fields relevant to hierarchical group quotas.</dd>
-</dl>
-<p> <code>-usage</code></p>
-<dl>
-<dd> (Display option) Display usage information for each group or user.</dd>
-</dl>
-<h2>Examples</h2>
-<p> <i>Example 1</i> Since the output varies due to command line arguments, here is an example of the default output for a pool that does not use Hierarchical Group Quotas. This default output is the same as given with the <code>-most</code> Display option. </p>
-<p> Last Priority Update: 1/19 13:14 </p>
-<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Effective&nbsp;&nbsp;&nbsp;Priority&nbsp;&nbsp;&nbsp;Res&nbsp;&nbsp;&nbsp;Total Usage&nbsp;&nbsp;Time Since<br/>
- User Name Priority Factor In Use (wghted-hrs) Last Usage<br/>
- &#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;- &#8212;&#8212;&#8212;&#8212; &#8212;&#8212;&#8212; &#8212;&#8212; &#8212;&#8212;&#8212;&#8212; &#8212;&#8212;&#8212;-<br/>
- www-cndr [at] cs.wisc.edu 0.56 1.00 0 591998.44 0+16:30<br/>
- joey [at] cs.wisc.edu 1.00 1.00 1 990.15 &lt;now&gt;<br/>
- suzy [at] cs.wisc.edu 1.53 1.00 0 261.78 0+09:31<br/>
- leon [at] cs.wisc.edu 1.63 1.00 2 12597.82 &lt;now&gt;<br/>
- raj [at] cs.wisc.edu 3.34 1.00 0 8049.48 0+01:39<br/>
- jose [at] cs.wisc.edu 3.62 1.00 4 58137.63 &lt;now&gt;<br/>
- betsy [at] cs.wisc.edu 13.47 1.00 0 1475.31 0+22:46<br/>
- petra [at] cs.wisc.edu 266.02 500.00 1 288082.03 &lt;now&gt;<br/>
- carmen [at] cs.wisc.edu 329.87 10.00 634 2685305.25 &lt;now&gt;<br/>
- carlos [at] cs.wisc.edu 687.36 10.00 0 76555.13 0+14:31<br/>
- ali [at] proj1.wisc.edu 5000.00 10000.00 0 1315.56 0+03:33<br/>
- apu [at] nnland.edu 5000.00 10000.00 0 482.63 0+09:56<br/>
- pop [at] proj1.wisc.edu 26688.11 10000.00 1 49560.88 &lt;now&gt;<br/>
- franz [at] cs.wisc.edu 29352.06 500.00 109 600277.88 &lt;now&gt;<br/>
- martha [at] nnland.edu 58030.94 10000.00 0 48212.79 0+12:32<br/>
- izzi [at] nnland.edu 62106.40 10000.00 0 6569.75 0+02:26<br/>
- marta [at] cs.wisc.edu 62577.84 500.00 29 193706.30 &lt;now&gt;<br/>
- kris [at] proj1.wisc.edu 100597.94 10000.00 0 20814.24 0+04:26<br/>
- boss [at] proj1.wisc.edu 318229.25 10000.00 3 324680.47 &lt;now&gt;<br/>
- &#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;- &#8212;&#8212;&#8212;&#8212; &#8212;&#8212;&#8212; &#8212;&#8212; &#8212;&#8212;&#8212;&#8212; &#8212;&#8212;&#8212;-<br/>
- Number of users: 19 784 4969073.00 0+23:59 </p>
-<p> <i>Example 2</i> This is an example of the default output for a pool that uses hierarchical groups, and the groups accept surplus. This leads to a very wide display. </p>
-<p> % condor_userprio -pool crane.cs.wisc.edu -allusers<br/>
- Last Priority Update: 1/19 13:18<br/>
- Group Config Use Effective Priority Res Total Usage Time Since </p>
-<p>&nbsp;&nbsp;User Name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Quota&nbsp;&nbsp;&nbsp;Surplus&nbsp;&nbsp;&nbsp;Priority&nbsp;&nbsp;&nbsp;&nbsp;Factor&nbsp;&nbsp;&nbsp;In Use&nbsp;(wghted-hrs)&nbsp;Last Usage<br/>
- &#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212; &#8212;&#8212;&#8212; &#8212;&#8212;- &#8212;&#8212;&#8212;&#8212; &#8212;&#8212;&#8212; &#8212;&#8212; &#8212;&#8212;&#8212;&#8212; &#8212;&#8212;&#8212;-<br/>
- &lt;none&gt; 0.00 yes 1.00 0 6.78 9+03:52 </p>
-<p>&nbsp;&nbsp;johnsm [at] crane.cs.wisc.edu&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0.50&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.00&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;6.62&nbsp;&nbsp;&nbsp;&nbsp;9+19:42 </p>
-<p>&nbsp;&nbsp;John.Smith [at] crane.cs.wisc.edu&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0.50&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.00&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0.02&nbsp;&nbsp;&nbsp;&nbsp;9+03:52 </p>
-<p>&nbsp;&nbsp;Sedge [at] crane.cs.wisc.edu&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0.50&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.00&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0.05&nbsp;&nbsp;&nbsp;13+03:03 </p>
-<p>&nbsp;&nbsp;Duck [at] crane.cs.wisc.edu&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0.50&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.00&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0.02&nbsp;&nbsp;&nbsp;31+00:28 </p>
-<p>&nbsp;&nbsp;other [at] crane.cs.wisc.edu&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0.50&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.00&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0.04&nbsp;&nbsp;&nbsp;16+03:42<br/>
- Duck 2.00 no 1.00 0 0.02 13+02:57 </p>
-<p>&nbsp;&nbsp;goose [at] crane.cs.wisc.edu&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0.50&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.00&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0.02&nbsp;&nbsp;&nbsp;13+02:57<br/>
- Sedge 4.00 no 1.00 0 0.17 9+03:07 </p>
-<p>&nbsp;&nbsp;johnsm [at] crane.cs.wisc.edu&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0.50&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.00&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0.13&nbsp;&nbsp;&nbsp;&nbsp;9+03:08 </p>
-<p>&nbsp;&nbsp;Half [at] crane.cs.wisc.edu&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0.50&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.00&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0.02&nbsp;&nbsp;&nbsp;31+00:02 </p>
-<p>&nbsp;&nbsp;John.Smith [at] crane.cs.wisc.edu&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0.50&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.00&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0.05&nbsp;&nbsp;&nbsp;&nbsp;9+03:07 </p>
-<p>&nbsp;&nbsp;other [at] crane.cs.wisc.edu&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0.50&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1.00&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0.01&nbsp;&nbsp;&nbsp;28+19:34<br/>
- &#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212;&#8212; &#8212;&#8212;&#8212; &#8212;&#8212;- &#8212;&#8212;&#8212;&#8212; &#8212;&#8212;&#8212; &#8212;&#8212; &#8212;&#8212;&#8212;&#8212; &#8212;&#8212;&#8212;-<br/>
- Number of users: 10 ByQuota 0 6.97 </p>
-<h2>Exit Status</h2>
-<p> <i>condor_userprio</i> will exit with a status value of 0 (zero) upon success, and it will exit with the value 1 (one) upon failure. </p>
-<h2>Author</h2>
-<p> Center for High Throughput Computing, University of Wisconsin-Madison</p>
-<h2>Copyright</h2>
-<p> Copyright (C) 1990-2015 Center for High Throughput Computing, Computer Sciences Department, University of Wisconsin-Madison, Madison, WI. All Rights Reserved. Licensed under the Apache License, Version 2.0. </p>
+<h2>GENERAL REMARKS</h2>
+<p>The default tool output will display the following information for each active submitter</p>
+<table style="border-style: solid;"> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;">Field</td> <td>Description</td> </tr> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;">Effective Priority</td> <td>The effective priority value of the submitter, which is used to calculate the submitter's share when allocating resources. A lower value means a higher priority, and the minimum value (highest priority) is 0.5. The effective priority is calculated by multiplying the real priority by the priority factor.</td> </tr> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;">Priority Factor</td> <td>The system administrator can set this value for each submitter, thus controlling a submitter's effective priority relative to other submitters. This can be used to create different classes of submitters.</td> </tr> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;">Weighted In Use</td> <td>The number of resources currently used.</td> </tr> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;">Total Usage (Weighted hours)</td> <td>The accumulated number of resource-hours used by the submitter since the usage start time.</td> </tr> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;">Time Since Last Usage</td> <td>Elapsed time since the specific submitter last had claimed resources.</td> </tr> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;">Submitter Floor</td> <td>The minimum guaranteed number of CPU cores assigned to the specific submitter.</td> </tr> <tr> <td style="border-right-style: solid;">Submitter Ceiling</td> <td>Maximum number of CPU cores assigned to the specific submitter.</td> </tr>
+</table>
+<p>When executed with the <b>-all</b> option, the following additional columns of information will be displayed</p>
+<table style="border-style: solid;"> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;">Field</td> <td>Description</td> </tr> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;">Real Priority</td> <td>The value of the real priority of the submitter. This value follows the submitter's resource usage.</td> </tr> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;">Usage Start Time</td> <td>The time since when usage has been recorded for the submitter. This time is set when a submitter job runs for the first time. It is reset to the present time when the usage for the submitter is reset.</td> </tr> <tr> <td style="border-right-style: solid;">Last Usage Time</td> <td>The most recent time a resource usage has been recorded for the submitter.</td> </tr>
+</table>
+<p>For security purposes of authentication and authorization, specifying an Edit Option requires the ADMINISTRATOR level of access.</p> <h2>EXIT STATUS</h2>
+<p>0 - Success</p>
+<p>1 - Failure has occurred</p> <h2>EXAMPLES</h2>
+<p>Display default information about active submitters</p> 
+<pre>$ condor_userprio
+</pre>
+<p>Display all information about active submitters</p> 
+<pre>$ condor_userprio -all
+</pre>
+<p>Display default information for active submitters Bill and Ted associated with Access Point <b>excellent.host.machine</b></p> 
+<pre>$ condor_userprio bill@excellent.host.machine ted@excellent.host.machine
+</pre>
+<p>Display default information for every submitter</p> 
+<pre>$ condor_userprio -allusers
+</pre>
+<p>Display usage information for all active submitters</p> 
+<pre>$ condor_userprio -usage
+</pre>
+<p>Remove submitter <b>taylor@ap2.chtc.wisc.edu</b> from HTCondor's accounting</p> 
+<pre>$ condor_userprio -delete taylor@ap2.chtc.wisc.edu
+</pre>
+<p>Reset accumulated usages for all submitters to zero</p> 
+<pre>$ condor_userprio -resetall
+</pre>
+<p>Reset accumulated usage for submitter <b>jfk@white.house.gov</b> to zero</p> 
+<pre>$ condor_userprio -resetusage jfk@white.house.gov
+</pre>
+<p>Set submitter <b>frodo@mount.doom.mordor</b> accumulated usage to <b>6.0</b></p> 
+<pre>$ condor_userprio -setaccum frodo@mount.doom.mordor 6.0
+</pre>
+<p>Set submitter <b>taylor@ap1.cthc.wisc.edu</b> priority to <b>100</b></p> 
+<pre>$ condor_userprio -setprio taylor@ap1.cthc.wisc.edu 100
+</pre>
+<p>Set submitter <b>taylor@ap1.cthc.wisc.edu</b> usage ceiling to <b>50</b></p> 
+<pre>$ condor_userprio -setceiling taylor@ap1.cthc.wisc.edu 50
+</pre>
+<p>Set submitter <b>taylor@ap1.cthc.wisc.edu</b> usage floor floor to <b>5</b></p> 
+<pre>$ condor_userprio -setfloor taylor@ap1.cthc.wisc.edu 5
+</pre>
+<h2>SEE ALSO</h2>
+<p>None.</p> <h2>AVAILABILITY</h2>
+<p>Linux, MacOS, Windows</p> <h2>Author</h2>
+<p>HTCondor Team</p> <h2>Copyright</h2>
+<p>1990-2026, Center for High Throughput Computing, Computer Sciences Department, University of Wisconsin-Madison, Madison, WI, US. Licensed under the Apache License, Version 2.0.</p>
