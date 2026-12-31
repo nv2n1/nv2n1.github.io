@@ -5,32 +5,19 @@ name: "rcvdist"
 section: "1"
 letter: "r"
 url: "/docs/linux/man/1-rcvdist/"
-description: "rcvdist – asynchronously redistribute new mail"
+description: "rcvdist – asynchronously receive and distribute new email"
 ---
 
-<p> rcvdist &#8211; asynchronously redistribute new mail </p>
-<h2>SYNOPSIS</h2>
-<dl>
-<dt> <code>/usr/libexec/nmh/rcvdist</code> [<code>-form</code> <i>formfile</i>] [switches for <i>postproc</i>] <i>address1</i> &#8230; [<code>-version</code>] [<code>-help</code>]</dt></dl>
-<h2>DESCRIPTION</h2>
-<dd>The <code>rcvdist</code> program will accept a message on its standard input and resend a copy of this message to all of the addresses listed on its command line. </dd>
-<p> When a message is redistributed with the <code>rcvdist</code> command, the format of the Resent-xxx header fields is controlled by the forms files &#8220;<i>rcvdistcomps</i>&#8221;. If a file named &#8220;<i>rcvdistcomps</i>&#8221; exists in the user&#8217;s nmh directory, it will be used instead of the default one. You may specify an alternate forms file with the switch <code>-form</code> <i>formfile</i>. </p>
-<p> The &#8220;<i>rcvdistcomps</i>&#8221; file uses the format string facility described in <i><a href="/docs/linux/man/5-mh-format/">mh-format</a></i>(5). In addition to the standard format escapes, <code>rcvdist</code> also recognizes the following additional <i>component</i> escape: </p>
-<dl>
-<dd>
-<pre>
-<i>Escape   Returns  Description</i>
-addresses string   the addresses to distribute to
-</pre>
-</dd></dl>
-<p> By default, <code>rcvdist</code> uses the program <code>post</code> to do the actual delivery of the message, although this can be changed by defining the <i>postproc</i> profile component.</p>
-<h2>FILES</h2>
-<pre>
-^/etc/nmh/rcvdistcomps~^Default message skeleton
-^or &lt;mh-dir&gt;/rcvdistcomps~^Rather than standard message skeleton
+<p>rcvdist – asynchronously receive and distribute new email</p> <h2>SYNOPSIS</h2>
+<pre><code>/usr/lib/mh/rcvdist [-help] [-version] [-form formfile] [switches for postproc] address1 ...</code></pre><h2>DESCRIPTION</h2>
+<p><b>rcvdist</b> accepts a message on its standard input and resends a copy of the message to all of the addresses listed on its command line.</p>
+<p>The format of the Resent-xxx header fields is specified by the form file “<i>rcvdistcomps</i>”. If a file named “<i>rcvdistcomps</i>” exists in the user's nmh directory, it will be used instead of the default file. You may specify an alternate forms file with <b>-form</b> <i>formfile</i>.</p>
+<p>The “<i>rcvdistcomps</i>” file uses the format string facility described in <i><a href="/docs/linux/man/5-mh-format/">mh-format</a></i>(5). In addition to the standard format escapes, <b>rcvdist</b> also recognizes the following <i>component</i> escape:</p>
+ <pre><i>Escape	Returns	Description</i>
+addresses	string	the addresses to distribute to</pre> <p>By default, <b>rcvdist</b> uses the <b>post</b> program to deliver the message, although this can be changed by defining the <i>postproc</i> profile component.</p> <h2>FILES</h2>
+<pre>^/etc/nmh/rcvdistcomps~^Default message skeleton
+^or &lt;mh-dir&gt;/rcvdistcomps~^User's message skeleton
 ^/etc/nmh/mts.conf~^nmh mts configuration file
-^$HOME/.maildelivery~^The file controlling local delivery
-^/etc/nmh/maildelivery~^Rather than the standard file
-</pre>
-<h2>SEE ALSO</h2>
-<p> <i><a href="/docs/linux/man/1-rcvpack/">rcvpack</a></i>(1), <i><a href="/docs/linux/man/1-rcvstore/">rcvstore</a></i>(1), <i><a href="/docs/linux/man/1-rcvtty/">rcvtty</a></i>(1), <i><a href="/docs/linux/man/1-slocal/">slocal</a></i>(1), <i><a href="/docs/linux/man/5-mh-format/">mh-format</a></i>(5) </p>
+^/etc/nmh/maildelivery~^Default delivery file
+^$HOME/.maildelivery~^User's delivery file</pre> <h2>SEE ALSO</h2>
+<p><i><a href="/docs/linux/man/1-rcvpack/">rcvpack</a></i>(1), <i><a href="/docs/linux/man/1-rcvstore/">rcvstore</a></i>(1), <i><a href="/docs/linux/man/1-rcvtty/">rcvtty</a></i>(1), <i><a href="/docs/linux/man/1-slocal/">slocal</a></i>(1), <i><a href="/docs/linux/man/5-mh-format/">mh-format</a></i>(5)</p>

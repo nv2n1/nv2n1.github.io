@@ -8,21 +8,18 @@ url: "/docs/linux/man/3-bitmap_color_depth/"
 description: "bitmap_color_depth – Returns the color depth of the specified bitmap. Allegro game programming library."
 ---
 
-<p> bitmap_color_depth &#8211; Returns the color depth of the specified bitmap. Allegro game programming library.</p>
-<h2>SYNOPSIS</h2>
-<p> <code>#include &lt;<a href="file:/usr/include/allegro.h">allegro.h</a>&gt;</code> </p>
-<p> <code>int bitmap_color_depth(BITMAP *bmp);</code></p>
-<h2>DESCRIPTION</h2>
-<p> Returns the color depth of the specified bitmap (8, 15, 16, 24, or 32). Example: </p>
-<pre><code>
-switch (bitmap_color_depth(screen)) {
-case 8:
-    /* Access screen using optimized 8-bit code. */
-    break;
-default:
-    /* Use generic slow functions. */
-    break;
-}
-</code></pre>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/3-set_color_depth/">set_color_depth</a></code>(3), <code><a href="/docs/linux/man/3-bitmap_mask_color/">bitmap_mask_color</a></code>(3), <code><a href="/docs/linux/man/3-ex3d/">ex3d</a></code>(3), <code><a href="/docs/linux/man/3-exlights/">exlights</a></code>(3), <code><a href="/docs/linux/man/3-exscn3d/">exscn3d</a></code>(3), <code><a href="/docs/linux/man/3-exswitch/">exswitch</a></code>(3), <code><a href="/docs/linux/man/3-extrans/">extrans</a></code>(3), <code><a href="/docs/linux/man/3-exupdate/">exupdate</a></code>(3), <code><a href="/docs/linux/man/3-exzbuf/">exzbuf</a></code>(3) </p>
+<p>bitmap_color_depth – Returns the color depth of the specified bitmap. Allegro game programming library.</p> <h2>SYNOPSIS</h2>
+<pre><code>#include &lt;allegro.h&gt;
+int bitmap_color_depth(BITMAP *bmp);</code></pre><h2>DESCRIPTION</h2>
+<p>Returns the color depth of the specified bitmap (8, 15, 16, 24, or 32). Example:</p>
+
+<pre>   switch (bitmap_color_depth(screen)) {
+      case 8:
+         /* Access screen using optimized 8-bit code. */
+         break;
+      default:
+         /* Use generic slow functions. */
+         break;
+   }</pre>
+ <h2>SEE ALSO</h2>
+<p><b>set_color_depth</b>(3alleg4), <b>bitmap_mask_color</b>(3alleg4), <b>ex3d</b>(3alleg4), <b>exlights</b>(3alleg4), <b>exscn3d</b>(3alleg4), <b>exswitch</b>(3alleg4), <b>extrans</b>(3alleg4), <b>exupdate</b>(3alleg4), <b>exzbuf</b>(3alleg4)</p>

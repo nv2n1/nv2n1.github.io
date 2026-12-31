@@ -5,88 +5,43 @@ name: "pmwebd"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-pmwebd/"
-description: "pmwebd – web access to PCP"
+description: "PCPCompat, pcp-collectl, pmmgr, pmwebd – backward-compatibility in the Performance Co-Pilot (PCP)"
 ---
 
-<p> <code>pmwebd</code> &#8211; web access to PCP</p>
-<h2>SYNOPSIS</h2>
-<p> <code>pmwebd</code> [<code>-p</code> <i>port</i>] [<code>-4</code>] [<code>-6</code>] [<code>-t</code> <i>timeout</i>] [<code>-R</code> <i>resdir</i>] [<code>-c</code> <i>number</i>] [<code>-h</code> <i>hostname</i>] [<code>-a</code> <i>archive</i>] [<code>-P</code>] [<code>-L</code>] [<code>-N</code>] [<code>-G</code>] [<code>-X</code>] [<code>-i</code> <i>min-interval</i>] [<code>-I</code> [<code>-K</code> <i>spec</i>] [<code>-A</code> <i>archivesdir</i>] [<code>-S</code>] [<code>-l</code> <i>logfile</i>] [<code>-U</code> <i>username</i>] [<code>-x</code> <i>file</i>] [<code>-v</code>] [<code>-?</code>]</p>
-<h2>DESCRIPTION</h2>
-<p> <code>pmwebd</code> is a network daemon that binds a subset of the Performance Co-Pilot (PCP) client API (<code><a href="/docs/linux/man/3-pmapi/">PMAPI</a></code>(3)) to RESTful web applications using the HTTP (<code><a href="/docs/linux/man/3-pmwebapi/">PMWEBAPI</a></code>(3)) protocol. Web clients request a URI with the prefix <code>/pmapi</code> to access the bindings. <code>pmwebd</code> creates PCP contexts as requested by a dynamic pool of remote clients, and maintains them as long as the clients regularly reconnect to request PMAPI operations. Otherwise, PCP contexts are closed after a timeout. Permanent contexts may be requested on the command line. </p>
-<p> In addition to the API binding, <code>pmwebd</code> may be optionally configured as a simple HTTP file server, in order to feed the web application itself to a web browser. URIs not matching the <code>/pmapi</code> prefix are mapped to files under the configured resource directory, if the <code>-R</code> option was given. </p>
-<p> In addition, <code>pmwebd</code> may be optionally configured as a server of a subset of the graphite 0.9.12 web API, for URLs with the <code>/graphite</code> prefix, in order to expose PCP archives to interactive data-graphing web applications. </p>
-<p> The options to <code>pmwebd</code> are as follows.</p>
-<dl>
-<dt><code>-p</code> <i>port</i></dt>
-<dd> Set the TCP port number on which <code>pmwebd</code> will listen for HTTP requests. The default is 44323.</dd>
-<dt><code>-4</code> or <code>-6</code></dt>
-<dd> Listen only on IPv4 or IPv6. By default, <code>pmwebd</code> will listen on both protocols, if possible.</dd>
-<dt><code>-A</code> <i>archdir</i></dt>
-<dd> Limit remote access to archives to only those beneath the given directory. By default, only files beneath the initial <code>pmwebd</code> working directory may be accessed.</dd>
-<dt><code>-R</code> <i>resdir</i></dt>
-<dd> Activate file serving beneath the given resource directory. All regular files there may be read and transcribed to remote clients. By default, file serving is disabled.</dd>
-<dt><code>-G</code></dt>
-<dd> Activate servicing of a subset of the graphite webapi. This exposes all PCP archives under the <code>-A</code> directory to remote clients. By default, graphite webapi serving is disabled. To use the graphite and/or grafana web applications included with <code>pmwebd</code>, use both <code>-G</code> and <code>-R</code>, and connect your web browser to <code><a rel="nofollow" href="http://127.0.0.1:43323/">http://127.0.0.1:43323/</a></code></dd>
-<dt><code>-X</code></dt>
-<dd> Disable encoding of common characters for metric names, which allows shorter graphite metric names.</dd>
-<dt><code>-i</code> <i>min-interval</i></dt>
-<dd> Set the minimum sampling interval for graphite time series in seconds. The default is 60. Smaller values give higher precision (but not necessarily accuracy) data, but may cost extra processing time at <code>pmwebd</code> or the web browser; and vice versa.</dd>
-<dt><code>-I</code></dt>
-<dd> Attempt to open an entire directory as an archive when traversing the <code>-A</code> DIR paths to serve graphite-api metrics. If successful, it can make the metric names much shorter (omitting individual encoded file names) and span across time. If the attempt fails, <code>pmwebd</code> will recurse to each individual archive file, just as though <code>-I</code> were not given. The difference is that if the <code>-I</code> attempt succeeds, a subdirectory is not recursed further, so if any other archives or subdirectories are present, they won&#8217;t be exposed to graphite-api clients.</dd>
-<dt><code>-t</code> <i>timeout</i></dt>
-<dd> Set the maximum timeout (in seconds) after the last operation on a pmapi web context, before it is closed by <code>pmwebd</code>. A smaller timeout may be requested by the web client.</dd>
-<dt><code>-c</code> <i>number</i></dt>
-<dd> Reset the next PMWEBAPI permanent context identifier as given. The default is 1.</dd>
-<dt><code>-h</code> <i>hostname</i> or <code>-a</code> <i>archive</i> or <code>-L</code></dt>
-<dd> Assign the next permanent PMWEBAPI context identifier to a PMAPI connection to the given host (with an extended syntax as given in <code><a href="/docs/linux/man/1-pcpintro/">PCPIntro</a></code>(1)), or archive file, or the PM_CONTEXT_LOCAL.</dd>
-<dt><code>-P</code></dt>
-<dd> Run in permissive mode, allowing Unix domain socket connections and/or local PMDA contexts. By default these are not allowed due to the automatic authentication that is performed on the server in these modes. Only enable this option if you understand the risks involved, and are sure that all remote <code>pmwebd</code> accesses will be from benevolent users. If enabled, unauthenticated remote <code><a href="/docs/linux/man/3-pmwebapi/">PMWEBAPI</a></code>(3) clients will be able to access potentially sensitive performance metric values which an unauthenticated <code><a href="/docs/linux/man/3-pmapi/">PMAPI</a></code>(3) client usually would not be able to.</dd>
-<dt><code>-N</code></dt>
-<dd> Disable creation of new PMWEBAPI contexts via HTTP requests, leaving only permanent ones accessible.</dd>
-<dt><code>-K</code> <i>spec</i></dt>
-<dd> When fetching metrics from a local context, the <code>-K</code> option may be used to control the DSO PMDAs that should be made accessible. The <i>spec</i> argument conforms to the syntax described in <code>__pmSpecLocalPMDA</code>(3). More than one <code>-K</code> option may be used.</dd>
-<dt><code>-l</code> <i>logfile</i></dt>
-<dd> By default, logging goes to standard output/error file handles. The verbosity flag <code>-v</code> affects the amount of traffic. The <code>-l</code> option causes the log file to be written to <i>logfile</i> instead. If the log file cannot be created or is not writable, output is written to the standard error instead.</dd>
-<dt><code>-U</code> <i>username</i></dt>
-<dd> If invoked as root, assume the identity of <i>username</i> before starting to accept incoming requests from web clients.</dd>
-<dt><code>-S</code></dt>
-<dd> Disable service advertisement. By default, <code>pmwebd</code> will advertise its presence on the network using any available mechanisms (such as Avahi/DNS-SD), assisting remote monitoring tools with finding it. These mechanisms are disabled with this option.</dd>
-<dt><code>-x</code> <i>file</i></dt>
-<dd> Before the <code>pmwebd</code> <i>logfile</i> can be opened, <code>pmwebd</code> may encounter a fatal error which prevents it from starting. By default, the output describing this error is sent to <code>/dev/tty</code> but it may redirected to <i>file</i>.</dd>
-<dt><code>-v</code></dt>
-<dd> Increase the verbosity of the <code>pmwebd</code> program as it logs to its standard output/error.</dd>
-<dt><code>-?</code></dt>
-<dd> Show <code>pmwebd</code> invocation help and exit.</dd></dl>
-<h2>SECURITY</h2>
-<p> The current release of <code>pmwebd</code> is suitable for direct exposure to trusted networks only, due to several security limitations. Most or all of these limitations may be worked around by use of a web application firewall (for example, an Apache HTTPD proxy), which would add the constraints and capabilities absent within <code>pmwebd</code>. Such configuration is beyond the scope of this document.</p>
-<dl>
-<dt>encryption/confidentiality</dt>
-<dd> The <code>pmwebd</code> program is does not currently support HTTPS (SSL/TLS), so the HTTP traffic is not protected against network-level attacks.</dd>
-<dt>authentication</dt>
-<dd> The PMAPI layer does not possess a mandatory authentication mechanism, so any remote connection can access any metric exposed by suchly connected PMAPI contexts. However, a new host-context string may use authentication clauses of the longer host URLs, for example <i><a href="pcps://hostname?method=plain">pcps://hostname?method=plain</a>&amp;user=userid&amp;pass=password</i>. Use of resulting pmwebapi contexts later requires matching HTTP PLAIN authentication; see below.</dd>
-<dt>inbound admission control</dt>
-<dd> The <code>pmwebd</code> program does not impose access control on the origin or rate of its incoming requests. It may be possible for some clients to starve others.</dd>
-<dt>outbound admission control</dt>
-<dd> The <code>pmwebd</code> program does not impose access control on outbound connections when a new PMAPI context is created for a PMCD. (Without the <code>-P</code> option, connections to UNIX-domain / local PMCDs are blocked.) This enables hypothetical use of a <code>pmwebd</code> instance to be used as a network proxy/scanner. For an archive type context, the files must be located under the <code>pmwebd</code> current directory, or another directory specified by <code>-A</code>. One may entirely disable remotely specified PMAPI context creation using the <code>-N</code> option; in this case, specify a static set of contexts using the <code>-h</code>, <code>-a</code>, and/or <code>-L</code> options. You may assign them arbitrary context numbers with the <code>-c</code> option.</dd>
-<dt>context ownership</dt>
-<dd> Authenticated PCP contexts are protected by requiring the same HTTP PLAIN/simple userid/password credentials for related /pmapi requests. However, unauthenticated contexts for different web clients are kept distinct only by the assignment of large pseudorandom identifiers. It may be possible to find these by brute-force search or other techniques, thereby letting a web client impersonate another. For more privacy of the permanent contexts, use the <code>-c</code> option to reset their starting web context identifiers to a number much different from 1. On the other hand, context ownership is not that precious, since there exist no state-destructive operations for them, except perhaps metric store or instance profile settings.</dd></dl>
-<h2>STARTING AND STOPPING PMWEBD</h2>
-<p> The <code>pmwebd</code> server may be started automatically at boot time and stopped when the system is being brought down. Users may also run customized <code>pmwebd</code> instances (under separate <code>-p</code> PORT numbers), for example for their own archive farms. <code>For management fo the system</code> <code>pmwebd</code>, become superuser and type </p>
-<p> # $PCP_RC_DIR/pmwebd start </p>
-<p> to start <code>pmwebd</code>, or </p>
-<p> # $PCP_RC_DIR/pmwebd stop </p>
-<p> to stop <code>pmwebd</code>. Starting <code>pmwebd</code> when it is already running is the same as stopping it and then starting it again.</p>
-<h2>FILES</h2>
-<dl>
-<dt><code>$PCP_PMWEBDOPTIONS_PATH</code></dt>
-<dd> command line options and environment variable settings for <code>pmwebd</code> when launched from <code>$PCP_RC_DIR/pmwebd</code> This file is interpreted as a Bourne Shell script, expecting variable settings of the form &quot;OPTIONS=value&quot; and possibly others.</dd>
-<dt><code>$PCP_LOG_DIR/pmwebd/pmwebd.log</code></dt>
-<dd> Log file for system <code>pmwebd</code> service.</dd>
-<dt><code>$PCP_LOG_DIR</code></dt>
-<dd> Default directory for <code>-A</code> option: a base directory containing PCP archives.</dd>
-<dt><code>$PCP_SHARE_DIR/webapps</code></dt>
-<dd> Default directory for <code>-R</code> option: a base directory containing web applications.</dd></dl>
-<h2>PCP ENVIRONMENT</h2>
-<p> Environment variables with the prefix <code>PCP_</code> are used to parameterize the file and directory names used by PCP. On each installation, the file <i>/etc/pcp.conf</i> contains the local values for these variables. The <code>$PCP_CONF</code> variable may be used to specify an alternative configuration file, as described in <code><a href="/docs/linux/man/5-pcp-conf/">pcp.conf</a></code>(5).</p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-pcpintro/">PCPIntro</a></code>(1), <code><a href="/docs/linux/man/3-pmapi/">PMAPI</a></code>(3), <code><a href="/docs/linux/man/3-pmwebapi/">PMWEBAPI</a></code>(3), <code><a href="/docs/linux/man/5-pcp-conf/">pcp.conf</a></code>(5), <code><a href="/docs/linux/man/5-pcp-env/">pcp.env</a></code>(5) <code><a rel="nofollow" href="http://graphite.readthedocs.org/">http://graphite.readthedocs.org/</a></code> and <code><a href="/docs/linux/man/5-pmns/">pmns</a></code>(5). </p>
+<p><b>PCPCompat</b>, <b>pcp-collectl</b>, <b>pmmgr</b>, <b>pmwebd</b> - backward-compatibility in the Performance Co-Pilot (PCP)</p> <h2>INTRODUCTION</h2>
+<p>The Performance Co-Pilot (PCP) is a toolkit designed for monitoring and managing system-level performance. These services are distributed and scalable to accommodate the most complex system configurations and performance problems.</p>
+<p>In order to achieve these goals effectively, protocol and on-disk compatibility is provided between different versions of PCP. It is feasible (and indeed encouraged) to use current PCP tools to interrogate any remote, down-rev or up-rev <b><a href="/docs/linux/man/1-pmcd/">pmcd</a></b>(1) and also to replay any historical PCP archive (the PCP testsuite includes PCP archives created over 20 years ago!).</p>
+<p>From time to time the PCP developers deprecate and remove PCP utilities, replacing them with new versions of utilities providing comparable features. This page describes replacement utilities for historical PCP tools.</p> <h2>PYTHON2</h2>
+<p>PCP provides <b><a href="/docs/linux/man/1-python/">python</a></b>(1) interfaces for the <b><a href="/docs/linux/man/3-pmapi/">PMAPI</a></b>(3) (Performance Metrics API), the <b><a href="/docs/linux/man/3-pmda/">PMDA</a></b>(3) API (Performance Metrics Domain Agents), the <b>mmv_stats_register</b>(3) API (Memory-Mapped Values) and PCP archive creation <b><a href="/docs/linux/man/3-logimport/">LOGIMPORT</a></b>(3) API.</p>
+<p>With <b>python</b> version 2 reaching end-of-life in 2020 we have now removed all support for this version (from PCP version 7 and later). All PCP APIs and <b>python</b>-based tools support <b>python</b> version 3 and have for several years - upgrading is strongly recommended.</p> <h2>QT4</h2>
+<p>PCP provides optional graphical user interfaces built on the cross-platform Qt library, particularly <b><a href="/docs/linux/man/1-pmchart/">pmchart</a></b>(1) and <b><a href="/docs/linux/man/1-pmtime/">pmtime</a></b>(1).</p>
+<p>With Qt v4 reaching end-of-life in 2015 we have removed support for all versions before Qt v5. In addition, some features are missing in early versions of Qt v5 that are now mandatory when building and using PCP Qt tools. As a result the minimum required version of Qt for PCP v6 and beyond is now Qt 5.6.</p> <h2>NSS</h2>
+<p>Versions of PCP before v6 used a combination of both Mozilla NSS (Network Security Services) and OpenSSL for the encryption component of the secure sockets functionality. Starting with PCP v6 this has been simplified into exclusive use of OpenSSL for all use of encryption across PCP. This change affects configuration of optional functionality in <b><a href="/docs/linux/man/1-pmcd/">pmcd</a></b>(1) and <b><a href="/docs/linux/man/3-pmapi/">PMAPI</a></b>(3) client tools using secure sockets.</p>
+<p>The net effect of this change is that encryption is configured in the same ways, using the same certificates, across the HTTPS functionality in <b><a href="/docs/linux/man/1-pmproxy/">pmproxy</a></b>(1), as well as the encrypted PCP protocol functionality between <b>pmcd</b>, <b>pmproxy</b> and <b>PMAPI</b> client tools. Additionally, the key-value server service used by <b>pmseries</b>(1) and <b>pmproxy</b> also exclusively uses OpenSSL, and in a manner similar to PCP, which makes administering these services significantly simpler.</p> <h2>SAR2PCP, IOSTAT2PCP</h2>
+<p>The <b><a href="/docs/linux/man/1-sar2pcp/">sar2pcp</a></b>(1) and <b><a href="/docs/linux/man/1-iostat2pcp/">iostat2pcp</a></b>(1) utilities are deprecated, and will be retired in a future version of PCP (v7). This is being replaced by native support for generating PCP archives within the tools of the <i>sysstat</i> package (which provides <b>sar</b> itself, as well as the <b>sadf</b> utility which produces PCP archives via the <b>-l</b> option).</p> <h2>PMLOGCONF-SETUP</h2>
+<p>Earlier versions of PCP (prior to v5.1.1) provided a shell script that was used internally by <b><a href="/docs/linux/man/1-pmlogconf/">pmlogconf</a></b>(1), located in the <b>PCP_BINADM_DIR</b> directory, named <b>pmlogconf-setup</b>. This script has been retired. The equivalent functionality remains available in the unlikely event it should be needed via the <b>-s</b> or <b>--setup</b> option to <b><a href="/docs/linux/man/1-pmlogconf/">pmlogconf</a></b>(1).</p>
+<p>The version 1 <b>pmlogconf-setup</b> configuration file format (from IRIX) was also retired in this release, after more than 10 years of automatic transition to version 2 format by <b>pmlogconf</b>.</p> <h2>PMMGR</h2>
+<p>The stand-alone PCP daemon manager <b>pmmgr</b> has been retired from PCP v5.2.0 onward. It was phased out in favour of the simpler <b><a href="/docs/linux/man/1-pmfind/">pmfind</a></b>(1) service for setting up <b><a href="/docs/linux/man/1-pmie/">pmie</a></b>(1) and <b><a href="/docs/linux/man/1-pmlogger/">pmlogger</a></b>(1) ``farms'' of discovered PCP collector systems with <b>pmfind_check</b>(1). The new mechanisms, especially when integrated with <b>systemd</b>, require no additional daemons and are better integrated with the <b>pmie</b> and <b>pmlogger</b> service management used elsewhere in PCP.</p> <h2>PCP-COLLECTL</h2>
+<p>The <b>pcp-collectl</b> utility has been superseded by <b><a href="/docs/linux/man/1-pmrep/">pmrep</a></b>(1) from PCP v5 onward.</p>
+<p>The equivalent of <b>pcp-collectl</b> subsystem reporting is achieved as follows:</p>
+<dl> 
+<dt><b>pmrep :collectl-sc</b></dt> 
+<dd>Processor subsystem view.</dd> 
+<dt><b>pmrep :collectl-sm</b></dt> 
+<dd>Memory subsystem view.</dd> 
+<dt><b>pmrep :collectl-sd</b></dt> 
+<dd>Aggregate disks view.</dd> 
+<dt><b>pmrep :collectl-sD</b></dt> 
+<dd>Per-disk-device view.</dd> 
+<dt><b>pmrep :collectl-dm-sD</b></dt> 
+<dd>Device mapper view.</dd> 
+<dt><b>pmrep :collectl-sn</b></dt> 
+<dd>Network subsystem view.</dd>
+</dl> <h2>PCP-WEBAPPS</h2>
+<p>The stand-alone web applications packaged with older PCP versions have been superseded by <b>grafana-server</b>(1) with the <b>grafana-pcp</b> plugin <b>https://github.com/performancecopilot/grafana-pcp</b>.</p>
+<p>This plugin provides an implementation of the Vector application, as well as data sources for <b>pmdabpftrace</b>(1) (<b></b><b><a href="/docs/linux/man/8-bpftrace/">bpftrace</a></b>(8) scripts) and <b>pmseries</b>(1) (fast, scalable, distributed time series analysis).</p> <h2>PMWEBD</h2>
+<p>The <b>pmwebd</b> daemon has been superseded by <b><a href="/docs/linux/man/1-pmproxy/">pmproxy</a></b>(1) from PCP v5 onward.</p>
+<p>By default, <b>pmproxy</b> will now listen on both its original port (44322) and the PCP web API port (44323) when the time series support is built.</p>
+<p><b>pmproxy</b> provides a compatible implementation of the live <b><a href="/docs/linux/man/3-pmwebapi/">PMWEBAPI</a></b>(3) interfaces used traditionally by the Vector web application (see the ``PCP-WEBAPPS'' section). It also provides extensions to the original <b>pmwebd</b> REST APIs (such as derived metrics, namespace lookups and instance domain profiles), support for the HTTPS protocol, and fast, scalable time series querying using the <b>pmseries</b>(1) REST API with a distributed key-value server such as <b>https://valkey.io/</b>.</p>
+<p>The partial Graphite API emulation provided by <b>pmwebd</b> has not been re-implemented - applications wishing to use similar services could use the scalable time series REST APIs described on <b><a href="/docs/linux/man/3-pmwebapi/">PMWEBAPI</a></b>(3).</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-pcp/">pcp</a></b>(1), <b><a href="/docs/linux/man/1-pmcd/">pmcd</a></b>(1), <b><a href="/docs/linux/man/1-iostat2pcp/">iostat2pcp</a></b>(1), <b><a href="/docs/linux/man/1-sar2pcp/">sar2pcp</a></b>(1), <b><a href="/docs/linux/man/1-pmrep/">pmrep</a></b>(1), <b><a href="/docs/linux/man/1-pmfind/">pmfind</a></b>(1), <b>pmfind_check</b>(1), <b><a href="/docs/linux/man/1-pmlogconf/">pmlogconf</a></b>(1), <b><a href="/docs/linux/man/1-pmproxy/">pmproxy</a></b>(1), <b>pmseries</b>(1), <b>pmdabpftrace</b>(1), <b><a href="/docs/linux/man/1-python/">python</a></b>(1), <b>grafana-server</b>(1), <b>mmv_stats_register</b>(3), <b><a href="/docs/linux/man/3-logimport/">LOGIMPORT</a></b>(3), <b><a href="/docs/linux/man/3-pmapi/">PMAPI</a></b>(3), <b><a href="/docs/linux/man/3-pmda/">PMDA</a></b>(3) and <b><a href="/docs/linux/man/3-pmwebapi/">PMWEBAPI</a></b>(3).</p>

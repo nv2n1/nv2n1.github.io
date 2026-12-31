@@ -8,134 +8,112 @@ url: "/docs/linux/man/1-pmview/"
 description: "pmview – performance metrics 3D visualization back-end"
 ---
 
-<p> <code>pmview</code> &#8211; performance metrics 3D visualization back-end</p>
-<h2>SYNOPSIS</h2>
-<p> <code>pmview</code> [<code>-Cz</code>] [<code>-A</code> <i>align</i>] [<code>-a</code> <i>archive</i>[<code>,</code><i>archive</i><code>,</code>&#8230;]] [<code>-c</code> <i>configfile</i>] [<code>-h</code> <i>host</i>] [<code>-n</code> <i>pmnsfile</i>] [<code>-O</code> <i>origin</i>] [<code>-p</code> <i>port</i>] [<code>-R</code> <i>logconfig</i>] [<code>-r</code> <i>addconfig</i>] [<code>-S</code> <i>starttime</i>] [<code>-t</code> <i>interval</i>] [<code>-T</code> <i>endtime</i>] [<code>-x</code> <i>version</i>] [<code>-Z</code> <i>timezone</i>] [<code>-geometry</code> <i>geometry</i>] [<code>-display</code> <i>display</i>] [<code>-name</code> <i>name</i>] [<code>-title</code> <i>title</i>] [<code>-xrm &quot;</code><i>resourceName</i><code>:</code><i> value</i><code>&quot;</code> &#8230;] [<i>other X11-args</i>]</p>
-<h2>DESCRIPTION</h2>
-<p> <code>pmview </code> is a generalized 3D performance metrics visualization tool for the Performance Co-Pilot (<code><a href="/docs/linux/man/1-pcp/">PCP</a></code>(1)). </p>
-<p> <code>pmview</code> is the base utility behind performance metrics visualization tools such as <code>dkvis</code>(1), <code>mpvis</code>(1), <code>osvis</code>(1) and <code>nfsvis</code>(1), It is also used by a range of related tools that are specific to optional Performance Domain Agents (PMDA) and/or PCP add-on products. <code>pmview</code> may also be used to construct customized 3D performance displays. </p>
-<p> <code>pmview</code> displays performance metrics as colored blocks and cylinders arranged on monochrome base planes. Each object may represent a single performance metric, or a stack of several performance metrics. Since the objects are modulated by the value of the metric they represent, only numerical metrics may be visualized. Objects representing a single metric may be modulated in terms of height, color, or height and color. Objects in a stack may only be height modulated, but the stack can be normalized to the maximum height. Labels may be added to the scene to help identify groups of metrics. </p>
-<p> A configuration file (as specified by the <code>-c</code> option, or read from standard input) is used to specify the position, color, maximum value and labels of metrics and metric instances in the scene. The maximum value acts as a normalization factor and is used to scale the object height and/or color in proportion to the metric values. Metric values which exceed the associated maximum value are displayed as solid white objects. If a metric is unavailable, the object will have minimum height and will be colored grey. </p>
-<p> Normally, the tool operates in &#8220;live&#8221; mode where performance metrics are fetched in real-time. The user can view metrics from any host running <code><a href="/docs/linux/man/1-pmcd/">pmcd</a></code>(1). <code>pmview</code> can also replay archives of performance metrics (see <code><a href="/docs/linux/man/1-pmlogger/">pmlogger</a></code>(1)) and allow the user to interactively control the current replay time and rate using the VCR paradigm. This is particularly useful for retrospective comparisons and for post-mortem analysis of performance problems where a remote system is not accessible or a performance analyst is not available on-site. </p>
-<p> All metrics in the Performance Metrics Name Space (PMNS) with numeric value semantics from any number of hosts or archives may be visualized. <code>pmview</code> examines the semantics of the metrics and where sensible, converts metric values to a rate before scaling.</p>
-<h2>COMMAND LINE OPTIONS</h2>
-<p> The <code>-S</code>, <code>-T</code>, <code>-O</code> and <code>-A</code> options may be used to define a time window to restrict the samples retrieved, set an initial origin within the time window, or specify a &#8220;natural&#8221; alignment of the sample times; refer to <code><a href="/docs/linux/man/1-pcpintro/">PCPIntro</a>(1)</code> for a complete description of these options. </p>
-<p> The other available options are:</p>
-<dl>
-<dt><code>-a</code> <i>archive</i>[<code>,</code><i>archive</i><code>,</code>&#8230;]]</dt>
-<dd> Specify an <i>archive</i> from which metrics can be obtained for a particular host. <i>archive</i> is the basename of an archive, or the name of a directory conytaining archives, previously created by <code><a href="/docs/linux/man/1-pmlogger/">pmlogger</a></code>(1). Multiple sets of archives (separated by commas or in different <code>-a</code> options) from different hosts may be given, but an error will occur if there is more than one set of archives from the same host. Any metrics that are not associated with a specific host or archive in the configuration file will use the first set of archives as their source.</dd>
-<dt><code>-C</code></dt>
-<dd> Parse the configuration file and exit before displaying the <code>pmview</code> window. Any errors in the configuration file are displayed.</dd>
-<dt><code>-c</code> <i>configfile</i></dt>
-<dd> Load the configuration from <i>configfile</i> rather than standard input.</dd>
-<dt><code>-h</code> <i>host</i></dt>
-<dd> Fetch performance metrics from <code><a href="/docs/linux/man/1-pmcd/">pmcd</a></code>(1) on <i>host</i>, rather than the default localhost. Implies that <code>pmview</code> will run in live mode, so no archives can be specified on the command line or in the configuration file. Only one <code>-h</code> option may be given.</dd>
-<dt><code>-n</code> <i>pmnsfile</i></dt>
-<dd> Normally <code>pmview</code> operates on the distributed Performance Metrics Name Space (PMNS), however if the <code>-n</code> option is specified an alternative local PMNS is loaded from the file <i>pmnsfile</i>.</dd>
-<dt><code>-p</code> <i>port</i></dt>
-<dd> Connect to the time controls (see <code><a href="/docs/linux/man/1-pmtime/">pmtime</a></code>(1)) on this <code>port</code>. Used when a tool launches another tool so that they can connect to the same time controls.</dd>
-<dt><code>-R</code> <i>logconfig</i></dt>
-<dd> Use <i>logconfig</i> as the <code><a href="/docs/linux/man/1-pmlogger/">pmlogger</a></code>(1) config when recording.</dd>
-<dt><code>-r</code> <i>addconfig</i></dt>
-<dd> Append <i>addconfig</i> onto the <code><a href="/docs/linux/man/1-pmlogger/">pmlogger</a></code>(1) config generated by <code>pmview</code> when recording.</dd>
-<dt><code>-t</code> <i>interval</i></dt>
-<dd> The update <i>interval</i> used to fetch metrics from the live or archive sources. The <i>interval</i> argument follows the syntax described in <code><a href="/docs/linux/man/1-pcpintro/">PCPIntro</a></code>(1), and in the simplest form may be an unsigned integer (the implied units in this case are seconds). The default is 2.0 seconds.</dd>
-<dt><code>-x</code> <i>version</i></dt>
-<dd> Use the specified <i>version</i> of the <code>pmlaunch</code>(5) specification. The versions currently supported are &#8220;1.0&#8221; and the default version &#8220;2.0&#8221;.</dd>
-<dt><code>-Z</code> <i>timezone</i></dt>
-<dd> By default, <code>pmview</code> reports the time of day according to the local timezone on the system where <code>pmview</code> is run. The <code>-Z</code> option changes the default timezone to <i>timezone</i> which should be in the format of the environment variable <code>TZ</code> as described in <code><a href="/docs/linux/man/7-environ/">environ</a></code>(7).</dd>
-<dt><code>-z</code></dt>
-<dd> Change the reporting timezone to the local timezone at the host that is the source of the performance metrics, as identified via either the <code>-h</code> option, or the first <code>-a</code> option.</dd></dl>
-<p> <code>-geometry</code> <i>geometry</i><br/>
- <code>-display</code> <i>display</i><br/>
- <code>-name</code> <i>name</i><br/>
- <code>-title</code> <i>title</i><br/>
- <code>-xrm</code> <code>&quot;</code><i>resourceName: value</i><code>&quot;</code></p>
-<dl>
-<dd> Most standard <code>X</code>(1) command line arguments may be used.</dd></dl>
-<h2>WINDOW</h2>
-<p> The <code>pmview </code> window is comprised of a menu bar, time and scale controls, metric and time values, and an &#8220;examiner&#8221; viewer (see <code>ivview</code>(1)), which displays the 3D scene.</p>
-<h2>EXAMINER VIEWER</h2>
-<p> The left, right and bottom edges of the examiner viewer contain a variety of thumb wheels and buttons that can be used to adjust the visualization of the 3D scene. The <i>Rotx</i> and <i>Roty</i> thumb wheels allow the user to rotate the scene about the x and y axes, respectively. The <i>dolly</i> thumb wheel moves the virtual camera closer and further from the scene allowing the user to examine specific parts in detail or view the entire scene. On the right edge of the viewer are eight buttons which affect the way the user can interact with the scene.</p>
-<dl>
-<dt><i>Pointer</i></dt>
-<dd> Changes the cursor to a pointer which allows blocks to be selected in the scene. See the Metric Selection section below.</dd>
-<dt><i>Hand</i></dt>
-<dd> Changes the cursor to a hand which allows the scene to be rotated, translated and dollied using a combination of mouse buttons. The left mouse button can be used to rotate the scene in the direction of the mouse. Releasing the left mouse button before the mouse has stopped moving will cause the scene to continue to rotate, which can be stopped by pressing the left mouse button again. The middle mouse button will &#8220;pan&#8221; the scene, and both mouse buttons act as a dolly for the virtual camera.</dd>
-<dt><i>Question Mark</i></dt>
-<dd> Displays the SGI Help information for the examiner viewer.</dd>
-<dt><i>Home</i></dt>
-<dd> Changes the scene back to its original position, unless the home position has been changed by the home pointer button.</dd>
-<dt><i>Home Pointer</i></dt>
-<dd> Changes the home position of the scene to be the scene currently in view.</dd>
-<dt><i>Eye</i></dt>
-<dd> Resizes the scene so that it completely fits into the 3D viewing area.</dd>
-<dt><i>Cross-hairs</i></dt>
-<dd> Moves the object under the cursor to the center of the viewing area, if the hand cursor has been selected. Pressing the &#8220;s&#8221; key while the cursor is over an object has the same effect.</dd>
-<dt><i>Perspective Box</i></dt>
-<dd> Switches the display between perspective and orthogonal projections.</dd></dl>
-<p> Pressing the right mouse button within the scene window will bring up a menu of options which affect how the 3D scene is drawn. The options include drawing the blocks as wire frames, and turning on stereo viewing.</p>
-<h2>METRIC SELECTION</h2>
-<p> When the pointer cursor is active, more information about the 3D scene can be obtained. Text describing the metric represented by the block under the cursor will be displayed in the top text box of the <code>pmview</code> window. The text contains the source and name of the metric, current value and units, and the percentage of the expected maximum (or normalization) value. The text box is updated whenever the scene is updated with the latest metric values or when the cursor is moved over another block in the scene. Moving the cursor over a base plane block, text or the surrounding space will clear the text box. </p>
-<p> Clicking the left mouse button on a block will bind the text box on that metric instance so that the metric can be monitored while performing other actions with the mouse. The block will be highlighted with a red wire frame. Clicking the left mouse button on text or the space surrounding the scene will unselect the object, causing the text box to revert to the original behavior of showing the metric underneath the cursor. </p>
-<p> Selecting a base plane instead of a modulated block will cause all the blocks on that base plane to be selected. When more than one object is selected, the text box behaves as if nothing is selected, so the metric displayed is the metric currently under the cursor. Multiple selections are also possible by pressing the SHIFT key while selecting an object with the left mouse button.</p>
-<h2>MENUS</h2>
-<p> There are four menus in <code>pmview</code>&#8216;s user interface which allow scenes to be recorded, saved and printed (<code>File</code>), access to the time controls (<code>Options</code>), launching other tools (<code>Launch</code>) and online help (<code>Help</code>).</p>
-<dl>
-<dt><code>File/Record</code></dt>
-<dd> When in &#8220;live&#8221; mode, this option will launch <code><a href="/docs/linux/man/1-pmlogger/">pmlogger</a></code>(1) processes to record the current scene into an archive folio (see <code><a href="/docs/linux/man/1-pmafm/">pmafm</a>(1))</code> so that it may be replayed at a later time. This option is not available in &#8220;replay&#8221; mode. </dd>
-<p> When <code>File/Record</code> is selected, a file chooser dialog will prompt for the name of the new archive folio. If the directory to the folio does not exist, <code>pmview</code> will attempt to create it. It is usually convenient to keep each folio within its own directory as there will be several other files associated with the folio, including the generated archives. </p>
-<p> Once a valid folio has been created, <code>pmview</code> will launch a <code><a href="/docs/linux/man/1-pmlogger/">pmlogger</a></code>(1) process for each host to collect the metrics required from that host in the current scene. The current selections do not affect the set of metrics that are recorded. </p>
-<p> While recording is in progress, a red dot will appear in the time controls button in the top left-hand corner of the <code>pmview</code> window. The <code>File/Record</code> option will also change to <code>File/Stop Recording</code> as only one recording session is possible at any one time. Selecting blocks or launching other tools will have no affect on the recording session. </p>
-<p> The record session may be terminated by selecting <code>File/Stop Recording</code>. This will display dialogs for each <code><a href="/docs/linux/man/1-pmlogger/">pmlogger</a></code>(1) instance describing the size and location of the archive files before terminating each process. When all <code><a href="/docs/linux/man/1-pmlogger/">pmlogger</a></code>(1) processes have been terminated, the red dot is removed from the time controls button, and the menu reverts back to <code>File/Record</code> to allow another recording session to take place. </p>
-<p> If the application exists while recording, a dialog will appear allowing you to terminate each <code><a href="/docs/linux/man/1-pmlogger/">pmlogger</a></code>(1) process, or leave it running unattached. </p>
-<p> An archive folio may be replayed using the command: &#8220;<code>pmafm</code> <i>folio</i> <code>replay</code>&#8221;. See <code><a href="/docs/linux/man/1-pmafm/">pmafm</a></code>(1) for more details. </p>
-<p> It is not uncommon for a front-end script which generates a <code>pmview</code> scene to use metrics that are not contained in the scene. For example, <code>osvis</code>(1) uses several <i>hinv</i> metrics to determine the size and layout of some objects. As these metrics are also needed when replaying the generated archive with the front-end script, a complete <code><a href="/docs/linux/man/1-pmlogger/">pmlogger</a></code>(1) config can be specified (<code>-R</code>) that overrides the <code>pmview</code> generated config, or an additional config can be appended (<code>-r</code>) to the <code>pmview</code> generated config.</p>
-<dt><code>File/Save</code></dt>
-<dd> Saves the current scene to a human-readable Open Inventor file (see <code>inventor</code>(1)). A file dialog will prompt for the location of the file. The default file extension is &#8220;.iv&#8221; which is recognized by <code>ivview</code>(1) and some Web browsers.</dd>
-<dt><code>File/Print</code></dt>
-<dd> Outputs the current scene to a printer. A print dialog will be displayed allowing a specific printer to be selected.</dd>
-<dt><code>File/Quit</code></dt>
-<dd> <code>pmview</code> immediately exits. If recording was active, dialogs will be displayed for each <code><a href="/docs/linux/man/1-pmlogger/">pmlogger</a></code>(1) process so that they may be terminated.</dd>
-<dt><code>Options/Show Time Control</code></dt>
-<dd> Displays the time controls (see <code><a href="/docs/linux/man/1-pmtime/">pmtime</a></code>(1)) that are driving this instance of <code>pmview</code>. The time controls may be shared by other tools, including <code><a href="/docs/linux/man/1-pmchart/">pmchart</a></code>(1), that have been launched by other instances of <code>pmview</code> and <code>oview</code>(1). Therefore, this menu item may appear to have no affect if the time controls are already visible.</dd>
-<dt><code>Options/New Time Control</code></dt>
-<dd> Disconnect with the current time controls (which may be shared by other tools, see <code><a href="/docs/linux/man/1-pmtime/">pmtime</a></code>(1)) and use a new time control that is not connected to any other tools. The new time control will be immediately displayed.</dd>
-<dt><code>Launch</code></dt>
-<dd> The launch menu is generated from a menu specification file (see <code>pmlaunch</code>(5)). The menu contains tools that may be launched based on the sources and names of the selected metrics in the scene. For example, if the selected metrics are from three different hosts, then three copies of a tool may be launched, one for each host. The behavior of a launch depends on the selected metrics and the tools being launched. </dd>
-<p> On selection of a <code>Launch</code> menu item <code>pmview</code> generates state information in the <code>pmlaunch</code>(5) metrics specification format. This provides a description of the selected metrics (or if there are no selections, all the metrics) in the scene without any geometry information. </p>
-<p> Tools which can monitor multiple hosts and user specified metrics may be launched only once for those metrics (eg <code><a href="/docs/linux/man/1-pmdumptext/">pmdumptext</a></code>(1)). Other tools which have a fixed view for one host (eg <code>mpvis</code>(1)), may be launched multiple times, once for each host in the selected metric list. If the launched tools have time controls, they will share the time controls with the launching <code>pmview</code>. </p>
-<p> The set of launched tools is configurable, and may include IRIX and user applications. See <code>pmlaunch</code>(5) for more details.</p>
-<dt><code>Help/&#8230;</code></dt>
-<dd> If <i>pcp.books.help</i> has been installed, then the <code><a href="/docs/linux/man/1-insight/">insight</a></code>(1) books for <code>pmview</code> are displayed.</dd></dl>
-<h2>TIME CONTROLS</h2>
-<p> In addition to the menu options for time controls, the current direction of the time controls (see <code><a href="/docs/linux/man/1-pmtime/">pmtime</a></code>(1)) is shown in a button in the top-left corner of the <code>pmview</code> window. Pressing this button will display the time control and is identical in behavior to <code>Options/Show Time Control</code>.</p>
-<h2>SCALE CONTROLS</h2>
-<p> Above the examiner window is a thumb wheel and an editable text box which allow the user to apply a multiplier to all values represented in the scene. Spinning the wheel to the right and/or increasing the text value for the scale will increase the height of the bars. Spinning the wheel to the left and/or lowering the text value will decrease the height of the bars. The button to the right of the thumb wheel will reset the scale so that the bars appear at the original height for their current value.</p>
-<h2>TIME INFORMATION</h2>
-<p> Beside the scale controls is another text box which displays the time of the fetched metrics. The time will change with the time controller (see <code><a href="/docs/linux/man/1-pmtime/">pmtime</a></code>(1)).</p>
-<h2>ENVIRONMENT</h2>
-<p> The default face of the 3D font in the <code>pmview </code> window can be altered via <i>PMVIEW_FONT</i> environment variable which can be set to the base name of a Type1 font file in the default Inventor fonts directory.</p>
-<h2>FILES</h2>
-<dl>
-<dt><code>$PCP_VAR_DIR/pmns/*</code></dt>
-<dd> default PMNS specification files</dd>
-<dt><code>$PCP_VAR_DIR/config/pmlaunch/pmlaunchrc</code></dt>
-<dd> menu specification file &#8211; provides a mapping between menu item and launched program</dd>
-<dt><code>$HOME/.pcp/pmlaunch/pmlaunchrc</code></dt>
-<dd> individual users menu specification</dd>
-<dt><code>/usr/lib/X11/app-defaults/PmView</code></dt>
-<dd> application resources</dd>
-<dt><code>/usr/lib/images/PmView.icon</code></dt>
-<dd> icon for <code>pmview</code></dd>
-<dt><code>$PCP_SHARE_DIR/lib/pmview-args</code></dt>
-<dd> shell procedures for parsing <code>pmview</code> command line options in front end scripts</dd>
-<dt><code>/usr/lib/DPS/outline/base/</code></dt>
-<dd> directory where Inventor normally looks for the outlines of Type1 fonts.</dd></dl>
-<h2>PCP ENVIRONMENT</h2>
-<p> Environment variables with the prefix <code>PCP_</code> are used to parameterize the file and directory names used by PCP. On each installation, the file <i>/etc/pcp.conf</i> contains the local values for these variables. The <code>$PCP_CONF</code> variable may be used to specify an alternative configuration file, as described in <code><a href="/docs/linux/man/5-pcp-conf/">pcp.conf</a></code>(5).</p>
-<h2>SEE ALSO</h2>
-<p> <code>dkvis</code>(1), <code><a href="/docs/linux/man/1-insight/">insight</a></code>(1), <code>inventor</code>(1), <code>ivview</code>(1), <code>mpvis</code>(1), <code>nfsvis</code>(1), <code>osvis</code>(1), <code>oview</code>(1), <code><a href="/docs/linux/man/1-pcp/">pcp</a></code>(1), <code><a href="/docs/linux/man/1-pcpintro/">PCPIntro</a></code>(1), <code><a href="/docs/linux/man/1-pmafm/">pmafm</a></code>(1), <code><a href="/docs/linux/man/1-pmcd/">pmcd</a></code>(1), <code><a href="/docs/linux/man/1-pmchart/">pmchart</a></code>(1), <code><a href="/docs/linux/man/1-pmdumptext/">pmdumptext</a></code>(1), <code><a href="/docs/linux/man/1-pmlogger/">pmlogger</a></code>(1), <code><a href="/docs/linux/man/1-pmtime/">pmtime</a></code>(1), <code><a href="/docs/linux/man/1-pmview/">pmview</a></code>(1), <code>X</code>(1), <code>xconfirm</code>(1), <code>xlv_vis</code>(1), <code><a href="/docs/linux/man/5-pcp-conf/">pcp.conf</a></code>(5), <code><a href="/docs/linux/man/5-pmview/">pmview</a></code>(5), <code><a href="/docs/linux/man/7-environ/">environ</a></code>(7) and <code>pmlaunch</code>(5). </p>
-<p> Relevant information is also available from the on-line PCP Tutorial. Provided the <code>pcp.man.tutorial</code> subsystem from the PCP images has been installed, access the URL <code>file:$PCP_DOC_DIR/Tutorial/pmview.html </code> from your web browser. </p>
-<h2>DIAGNOSTICS</h2>
-<p> Are intended to be self-explanatory. The environment variable <code>PCP_STDERR</code> can be set to force most startup warnings and errors to be sent to the standard error stream rather than posted in a dialog. </p>
+<p><b>pmview</b> - performance metrics 3D visualization back-end</p> <h2>SYNOPSIS</h2>
+<pre><code>pmview [-Cz] [-A align] [-a archive[,archive,...]] [-c configfile] [-D debug] [-h host] [-n pmnsfile] [-O origin] [-p port] [-R logconfig] [-r addconfig] [-S starttime] [-t interval] [-T endtime] [-x version] [-Z timezone] [-geometry geometry] [-display display] [-name name] [-title title]</code></pre><h2>DESCRIPTION</h2>
+<p><b>pmview</b> is a generalized 3D performance metrics visualization tool for the Performance Co-Pilot (<b><a href="/docs/linux/man/1-pcp/">PCP</a></b>(1)).</p>
+<p><b>pmview</b> is the base utility behind performance metrics visualization tools such as <b>dkvis</b>(1), <b>mpvis</b>(1), <b>osvis</b>(1) and <b>nfsvis</b>(1), It is also used by a range of related tools that are specific to optional Performance Domain Agents (PMDA) and/or PCP add-on products. <b>pmview</b> may also be used to construct customized 3D performance displays.</p>
+<p><b>pmview</b> displays performance metrics as colored blocks and cylinders arranged on monochrome base planes. Each object may represent a single performance metric, or a stack of several performance metrics. Since the objects are modulated by the value of the metric they represent, only numerical metrics may be visualized. Objects representing a single metric may be modulated in terms of height, color, or height and color. Objects in a stack may only be height modulated, but the stack can be normalized to the maximum height. Labels may be added to the scene to help identify groups of metrics.</p>
+<p>A configuration file (as specified by the <b>-c</b> option, or read from standard input) is used to specify the position, color, maximum value and labels of metrics and metric instances in the scene. The maximum value acts as a normalization factor and is used to scale the object height and/or color in proportion to the metric values. Metric values which exceed the associated maximum value are displayed as solid white objects. If a metric is unavailable, the object will have minimum height and will be colored grey.</p>
+<p>The full syntax of the scene description language is provided in <b><a href="/docs/linux/man/5-pmview/">pmview</a></b>(5).</p>
+<p>Normally, the tool operates in ``live'' mode where performance metrics are fetched in real-time. The user can view metrics from any host running <b><a href="/docs/linux/man/1-pmcd/">pmcd</a></b>(1). <b>pmview</b> can also replay archives of performance metrics (see <b><a href="/docs/linux/man/1-pmlogger/">pmlogger</a></b>(1)) and allow the user to interactively control the current replay time and rate using the VCR paradigm. This is particularly useful for retrospective comparisons and for postmortem analysis of performance problems where a remote system is not accessible or a performance analyst is not available on-site.</p>
+<p>All metrics in the Performance Metrics Name Space (PMNS) with numeric value semantics from any number of hosts or archives may be visualized. <b>pmview</b> examines the semantics of the metrics and where sensible, converts metric values to a rate before scaling.</p> <h2>COMMAND LINE OPTIONS</h2>
+<p>The <b>-S</b>, <b>-T</b>, <b>-O</b> and <b>-A</b> options may be used to define a time window to restrict the samples retrieved, set an initial origin within the time window, or specify a ``natural'' alignment of the sample times; refer to <b><a href="/docs/linux/man/1-pcpintro/">PCPIntro</a>(1)</b> for a complete description of these options.</p>
+<p>The other available options are:</p>
+<dl> 
+<dt><b>-a</b> <i>archive</i>[<b>,</b><i>archive</i><b>,</b>...]]</dt> 
+<dd>Specify an <i>archive</i> from which metrics can be obtained for a particular host. <i>archive</i> is the basename of an archive, or the name of a directory containing archives, previously created by <b><a href="/docs/linux/man/1-pmlogger/">pmlogger</a></b>(1). Multiple sets of archives (separated by commas or in different <b>-a</b> options) from different hosts may be given, but an error will occur if there is more than one set of archives from the same host. Any metrics that are not associated with a specific host or archive in the configuration file will use the first set of archives as their source.</dd> 
+<dt><b>-C</b></dt> 
+<dd>Parse the configuration file and exit before displaying the <b>pmview</b> window. Any errors in the configuration file are displayed.</dd> 
+<dt><b>-c</b> <i>configfile</i></dt> 
+<dd>Load the configuration from <i>configfile</i> rather than standard input.</dd> 
+<dt><b>-h</b> <i>host</i></dt> 
+<dd>Fetch performance metrics from <b><a href="/docs/linux/man/1-pmcd/">pmcd</a></b>(1) on <i>host</i>, rather than the default localhost. Implies that <b>pmview</b> will run in live mode, so no archives can be specified on the command line or in the configuration file. Only one <b>-h</b> option may be given.</dd> 
+<dt><b>-n</b> <i>pmnsfile</i></dt> 
+<dd>Normally <b>pmview</b> operates on the distributed Performance Metrics Name Space (PMNS), however if the <b>-n</b> option is specified an alternative local PMNS is loaded from the file <i>pmnsfile</i>.</dd> 
+<dt><b>-p</b> <i>port</i></dt> 
+<dd>Connect to the time controls (see <b><a href="/docs/linux/man/1-pmtime/">pmtime</a></b>(1)) on this <b>port</b>. Used when a tool launches another tool so that they can connect to the same time controls.</dd> 
+<dt><b>-R</b> <i>logconfig</i></dt> 
+<dd>Use <i>logconfig</i> as the <b><a href="/docs/linux/man/1-pmlogger/">pmlogger</a></b>(1) config when recording.</dd> 
+<dt><b>-r</b> <i>addconfig</i></dt> 
+<dd>Append <i>addconfig</i> onto the <b><a href="/docs/linux/man/1-pmlogger/">pmlogger</a></b>(1) config generated by <b>pmview</b> when recording.</dd> 
+<dt><b>-t</b> <i>interval</i></dt> 
+<dd>The update <i>interval</i> used to fetch metrics from the live or archive sources. The <i>interval</i> argument follows the syntax described in <b><a href="/docs/linux/man/1-pcpintro/">PCPIntro</a></b>(1), and in the simplest form may be an unsigned integer (the implied units in this case are seconds). The default is 2.0 seconds.</dd> 
+<dt><b>-x</b> <i>version</i></dt> 
+<dd>Use the specified <i>version</i> of the <b>pmlaunch</b>(5) specification. The versions currently supported are ``1.0'' and the default version ``2.0''.</dd> 
+<dt><b>-Z</b> <i>timezone</i></dt> 
+<dd>By default, <b>pmview</b> reports the time of day according to the local timezone on the system where <b>pmview</b> is run. The <b>-Z</b> option changes the default timezone to <i>timezone</i> which should be in the format of the environment variable <b>TZ</b> as described in <b><a href="/docs/linux/man/7-environ/">environ</a></b>(7).</dd> 
+<dt><b>-z</b></dt> 
+<dd>Change the reporting timezone to the local timezone at the host that is the source of the performance metrics, as identified via either the <b>-h</b> option, or the first <b>-a</b> option.</dd>
+</dl>
+<p><b>-geometry</b> <i>geometry</i> <br/> <b>-display</b> <i>display</i> <br/> <b>-name</b> <i>name</i> <br/> <b>-title</b> <i>title</i></p> <h2>WINDOW</h2>
+<p>The <b>pmview</b> window is comprised of a menu bar, time and scale controls, metric and time values, and an ``examiner'' viewer.</p> <h2>EXAMINER VIEWER</h2>
+<p>The left, right and bottom edges of the examiner viewer contain a variety of thumb wheels and buttons that can be used to adjust the visualization of the 3D scene. The <i>Rotx</i> and <i>Roty</i> thumb wheels allow the user to rotate the scene about the x and y axes, respectively. The <i>dolly</i> thumb wheel moves the virtual camera closer and further from the scene allowing the user to examine specific parts in detail or view the entire scene. On the right edge of the viewer are eight buttons which affect the way the user can interact with the scene.</p>
+<dl> 
+<dt><i>Pointer</i></dt> 
+<dd>Changes the cursor to a pointer which allows blocks to be selected in the scene. See the Metric Selection section below.</dd> 
+<dt><i>Hand</i></dt> 
+<dd>Changes the cursor to a hand which allows the scene to be rotated, translated and dollied using a combination of mouse buttons. The left mouse button can be used to rotate the scene in the direction of the mouse. Releasing the left mouse button before the mouse has stopped moving will cause the scene to continue to rotate, which can be stopped by pressing the left mouse button again. The middle mouse button will ``pan'' the scene, and both mouse buttons act as a dolly for the virtual camera.</dd> 
+<dt><i>Question Mark</i></dt> 
+<dd>Displays the SGI Help information for the examiner viewer.</dd> 
+<dt><i>Home</i></dt> 
+<dd>Changes the scene back to its original position, unless the home position has been changed by the home pointer button.</dd> 
+<dt><i>Home Pointer</i></dt> 
+<dd>Changes the home position of the scene to be the scene currently in view.</dd> 
+<dt><i>Eye</i></dt> 
+<dd>Resizes the scene so that it completely fits into the 3D viewing area.</dd> 
+<dt><i>Cross-hairs</i></dt> 
+<dd>Moves the object under the cursor to the center of the viewing area, if the hand cursor has been selected. Pressing the ``s'' key while the cursor is over an object has the same effect.</dd> 
+<dt><i>Perspective Box</i></dt> 
+<dd>Switches the display between perspective and orthogonal projections.</dd>
+</dl>
+<p>Pressing the right mouse button within the scene window will bring up a menu of options which affect how the 3D scene is drawn. The options include drawing the blocks as wire frames, and turning on stereo viewing.</p> <h2>METRIC SELECTION</h2>
+<p>When the pointer cursor is active, more information about the 3D scene can be obtained. Text describing the metric represented by the block under the cursor will be displayed in the top text box of the <b>pmview</b> window. The text contains the source and name of the metric, current value and units, and the percentage of the expected maximum (or normalization) value. The text box is updated whenever the scene is updated with the latest metric values or when the cursor is moved over another block in the scene. Moving the cursor over a base plane block, text or the surrounding space will clear the text box.</p>
+<p>Clicking the left mouse button on a block will bind the text box on that metric instance so that the metric can be monitored while performing other actions with the mouse. The block will be highlighted with a red wire frame. Clicking the left mouse button on text or the space surrounding the scene will unselect the object, causing the text box to revert to the original behavior of showing the metric underneath the cursor.</p>
+<p>Selecting a base plane instead of a modulated block will cause all the blocks on that base plane to be selected. When more than one object is selected, the text box behaves as if nothing is selected, so the metric displayed is the metric currently under the cursor. Multiple selections are also possible by pressing the SHIFT key while selecting an object with the left mouse button.</p> <h2>MENUS</h2>
+<p>There are four menus in <b>pmview</b>'s user interface which allow scenes to be recorded, saved and printed (<b>File</b>), access to the time controls (<b>Options</b>), launching other tools (<b>Launch</b>) and online help (<b>Help</b>).</p>
+<dl> 
+<dt><b>File/Record</b></dt> 
+<dd>When in ``live'' mode, this option will launch <b><a href="/docs/linux/man/1-pmlogger/">pmlogger</a></b>(1) processes to record the current scene into an archive folio (see <b><a href="/docs/linux/man/1-pmafm/">pmafm</a>(1))</b> so that it may be replayed at a later time. This option is not available in ``replay'' mode. <p>When <b>File/Record</b> is selected, a file chooser dialog will prompt for the name of the new archive folio. If the directory to the folio does not exist, <b>pmview</b> will attempt to create it. It is usually convenient to keep each folio within its own directory as there will be several other files associated with the folio, including the generated archives.</p> <p>Once a valid folio has been created, <b>pmview</b> will launch a <b><a href="/docs/linux/man/1-pmlogger/">pmlogger</a></b>(1) process for each host to collect the metrics required from that host in the current scene. The current selections do not affect the set of metrics that are recorded.</p> <p>While recording is in progress, a red dot will appear in the time controls button in the top left-hand corner of the <b>pmview</b> window. The <b>File/Record</b> option will also change to <b>File/Stop Recording</b> as only one recording session is possible at any one time. Selecting blocks or launching other tools will have no affect on the recording session.</p> <p>The record session may be terminated by selecting <b>File/Stop Recording</b>. This will display dialogs for each <b><a href="/docs/linux/man/1-pmlogger/">pmlogger</a></b>(1) instance describing the size and location of the archive files before terminating each process. When all <b><a href="/docs/linux/man/1-pmlogger/">pmlogger</a></b>(1) processes have been terminated, the red dot is removed from the time controls button, and the menu reverts back to <b>File/Record</b> to allow another recording session to take place.</p> <p>If the application exists while recording, a dialog will appear allowing you to terminate each <b><a href="/docs/linux/man/1-pmlogger/">pmlogger</a></b>(1) process, or leave it running unattached.</p> <p>An archive folio may be replayed using the command: ``<b>pmafm</b> <i>folio</i> <b>replay</b>''. See <b><a href="/docs/linux/man/1-pmafm/">pmafm</a></b>(1) for more details.</p> <p>It is not uncommon for a front-end script which generates a <b>pmview</b> scene to use metrics that are not contained in the scene. For example, <b>osvis</b>(1) uses several <i>hinv</i> metrics to determine the size and layout of some objects. As these metrics are also needed when replaying the generated archive with the front-end script, a complete <b><a href="/docs/linux/man/1-pmlogger/">pmlogger</a></b>(1) config can be specified (<b>-R</b>) that overrides the <b>pmview</b> generated config, or an additional config can be appended (<b>-r</b>) to the <b>pmview</b> generated config.</p> </dd> 
+<dt><b>File/Save</b></dt> 
+<dd>Saves the current scene to a human-readable Open Inventor file (see <b>inventor</b>(1)). A file dialog will prompt for the location of the file. The default file extension is ``.iv'' which is recognized by <b>ivview</b>(1) and some Web browsers.</dd> 
+<dt><b>File/Print</b></dt> 
+<dd>Outputs the current scene to a printer. A print dialog will be displayed allowing a specific printer to be selected.</dd> 
+<dt><b>File/Quit</b></dt> 
+<dd><b>pmview</b> immediately exits. If recording was active, dialogs will be displayed for each <b><a href="/docs/linux/man/1-pmlogger/">pmlogger</a></b>(1) process so that they may be terminated.</dd> 
+<dt><b>Options/Show Time Control</b></dt> 
+<dd>Displays the time controls (see <b><a href="/docs/linux/man/1-pmtime/">pmtime</a></b>(1)) that are driving this instance of <b>pmview</b>. The time controls may be shared by other tools, including <b><a href="/docs/linux/man/1-pmchart/">pmchart</a></b>(1), that have been launched by other instances of <b>pmview</b> and <b>oview</b>(1). Therefore, this menu item may appear to have no affect if the time controls are already visible.</dd> 
+<dt><b>Options/New Time Control</b></dt> 
+<dd>Disconnect with the current time controls (which may be shared by other tools, see <b><a href="/docs/linux/man/1-pmtime/">pmtime</a></b>(1)) and use a new time control that is not connected to any other tools. The new time control will be immediately displayed.</dd> 
+<dt><b>Launch</b></dt> 
+<dd>The launch menu is generated from a menu specification file (see <b>pmlaunch</b>(5)). The menu contains tools that may be launched based on the sources and names of the selected metrics in the scene. For example, if the selected metrics are from three different hosts, then three copies of a tool may be launched, one for each host. The behavior of a launch depends on the selected metrics and the tools being launched. <p>On selection of a <b>Launch</b> menu item <b>pmview</b> generates state information in the <b>pmlaunch</b>(5) metrics specification format. This provides a description of the selected metrics (or if there are no selections, all the metrics) in the scene without any geometry information.</p> <p>Tools which can monitor multiple hosts and user specified metrics may be launched only once for those metrics (eg <b><a href="/docs/linux/man/1-pmdumptext/">pmdumptext</a></b>(1)). Other tools which have a fixed view for one host (eg <b>mpvis</b>(1)), may be launched multiple times, once for each host in the selected metric list. If the launched tools have time controls, they will share the time controls with the launching <b>pmview</b>.</p> <p>The set of launched tools is configurable, and may include IRIX and user applications. See <b>pmlaunch</b>(5) for more details.</p> </dd> 
+<dt><b>Help/...</b></dt> 
+<dd>If <i>pcp.books.help</i> has been installed, then the <b><a href="/docs/linux/man/1-insight/">insight</a></b>(1) books for <b>pmview</b> are displayed.</dd>
+</dl> <h2>TIME CONTROLS</h2>
+<p>In addition to the menu options for time controls, the current direction of the time controls (see <b><a href="/docs/linux/man/1-pmtime/">pmtime</a></b>(1)) is shown in a button in the top-left corner of the <b>pmview</b> window. Pressing this button will display the time control and is identical in behavior to <b>Options/Show Time Control</b>.</p> <h2>SCALE CONTROLS</h2>
+<p>Above the examiner window is a thumb wheel and an editable text box which allow the user to apply a multiplier to all values represented in the scene. Spinning the wheel to the right and/or increasing the text value for the scale will increase the height of the bars. Spinning the wheel to the left and/or lowering the text value will decrease the height of the bars. The button to the right of the thumb wheel will reset the scale so that the bars appear at the original height for their current value.</p> <h2>TIME INFORMATION</h2>
+<p>Beside the scale controls is another text box which displays the time of the fetched metrics. The time will change with the time controller (see <b><a href="/docs/linux/man/1-pmtime/">pmtime</a></b>(1)).</p> <h2>DIAGNOSTICS</h2>
+<p>Are intended to be self-explanatory. The environment variable <b>PCP_STDERR</b> can be set to force most startup warnings and errors to be sent to the standard error stream rather than posted in a dialog.</p> <h2>FILES</h2>
+<dl> 
+<dt><i>$PCP_VAR_DIR/pmns/*</i></dt> 
+<dd>default PMNS specification files</dd> 
+<dt><i>$PCP_VAR_DIR/config/pmlaunch/pmlaunchrc</i></dt> 
+<dd>menu specification file - provides a mapping between menu item and launched program</dd> 
+<dt><i>$HOME/.pcp/pmlaunch/pmlaunchrc</i></dt> 
+<dd>individual users menu specification</dd> 
+<dt><i>/usr/lib/X11/app-defaults/PmView</i></dt> 
+<dd>application resources</dd> 
+<dt><i>/usr/lib/images/PmView.icon</i></dt> 
+<dd>icon for <b>pmview</b></dd> 
+<dt><i>$PCP_SHARE_DIR/lib/pmview-args</i></dt> 
+<dd>shell procedures for parsing <b>pmview</b> command line options in front end scripts</dd> 
+<dt><i>/usr/lib/DPS/outline/base/</i></dt> 
+<dd>directory where Inventor normally looks for the outlines of Type1 fonts.</dd>
+</dl> <h2>ENVIRONMENT</h2>
+<p>The default face of the 3D font in the <b>pmview</b> window can be altered via <i>PMVIEW_FONT</i> environment variable which can be set to the base name of a Type1 font file in the default Inventor fonts directory.</p> <h2>PCP ENVIRONMENT</h2>
+<p>Environment variables with the prefix <b>PCP_</b> are used to parameterize the file and directory names used by PCP. On each installation, the file <i>/etc/pcp.conf</i> contains the local values for these variables. The <b>$PCP_CONF</b> variable may be used to specify an alternative configuration file, as described in <b><a href="/docs/linux/man/5-pcp-conf/">pcp.conf</a></b>(5).</p> <h2>DEBUGGING OPTIONS</h2>
+<p>The <b>-D</b> or <b>--debug</b> option enables the output of additional diagnostics on <i>stderr</i> to help triage problems, although the information is sometimes cryptic and primarily intended to provide guidance for developers rather than for end-users. <i>debug</i> is a comma separated list of debugging options; use <b><a href="/docs/linux/man/1-pmdbg/">pmdbg</a></b>(1) with the <b>-l</b> option to obtain a list of the available debugging options and their meaning.</p>
+<p>Debugging options specific to <b>pmvew</b> are as follows:</p>
+<table style="border-style: solid;"> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;">Option</td> <td>Description</td> </tr> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;">appl0</td> <td>scene construction</td> </tr> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;">appl1</td> <td>object selection, deselection and launch</td> </tr> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;">appl2</td> <td>fetching and object modulation</td> </tr> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;">appl3</td> <td>object refreshing</td> </tr> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;">appl4</td> <td>UI objects (other than the Inventor window)</td> </tr> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;">pmc</td> <td>metrics class operations (<i>libpcp_qmc</i>)</td> </tr> <tr style="border-bottom-style: solid;"> <td style="border-right-style: solid;">timecontrol</td> <td><b><a href="/docs/linux/man/1-pmtime/">pmtime</a></b>(1) interactions</td> </tr> <tr> <td style="border-right-style: solid;">qed</td> <td><i>libpcp_qed</i> methods</td> </tr>
+</table> <h2>SEE ALSO</h2>
+<p><b>dkvis</b>(1), <b><a href="/docs/linux/man/1-insight/">insight</a></b>(1), <b>inventor</b>(1), <b>mpvis</b>(1), <b>nfsvis</b>(1), <b>osvis</b>(1), <b><a href="/docs/linux/man/1-pcp/">pcp</a></b>(1), <b><a href="/docs/linux/man/1-pcpintro/">PCPIntro</a></b>(1), <b><a href="/docs/linux/man/1-pmafm/">pmafm</a></b>(1), <b><a href="/docs/linux/man/1-pmcd/">pmcd</a></b>(1), <b><a href="/docs/linux/man/1-pmchart/">pmchart</a></b>(1), <b><a href="/docs/linux/man/1-pmdumptext/">pmdumptext</a></b>(1), <b><a href="/docs/linux/man/1-pmlogger/">pmlogger</a></b>(1), <b><a href="/docs/linux/man/1-pmtime/">pmtime</a></b>(1), <b><a href="/docs/linux/man/1-pmview/">pmview</a></b>(1), <b>xconfirm</b>(1), <b><a href="/docs/linux/man/5-pcp-conf/">pcp.conf</a></b>(5), <b><a href="/docs/linux/man/5-pmview/">pmview</a></b>(5), <b><a href="/docs/linux/man/7-environ/">environ</a></b>(7) and <b>pmlaunch</b>(5).</p>
+<p>Relevant information is also available from the on-line PCP Tutorial.</p>

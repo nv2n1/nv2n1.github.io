@@ -8,10 +8,7 @@ url: "/docs/linux/man/1-zstdless/"
 description: "zstdless – view zstandard-compressed files"
 ---
 
-<p> <code>zstdless</code> &#8211; view zstandard-compressed files </p>
-<h2>SYNOPSIS</h2>
-<p> <code>zstdless</code> [<i>flags</i>] [<i>file</i> &#8230;]</p>
-<h2>DESCRIPTION</h2>
-<p> <code>zstdless</code> runs <code>less (1)</code> on files or stdin, if no files argument is given, after decompressing them with <code>zstdcat (1)</code>.</p>
-<h2>SEE ALSO</h2>
-<p> <code>zstd (1)</code> </p>
+<p><b>zstdless</b> - view zstandard-compressed files</p> <h2>SYNOPSIS</h2>
+<pre><code>zstdless [flags] [file ...]</code></pre><h2>DESCRIPTION</h2>
+<p><b>zstdless</b> runs <b><a href="/docs/linux/man/1-less/">less</a></b>(1) on files or stdin, if no <i>file</i> argument is given, after decompressing them with <b><a href="/docs/linux/man/1-zstdcat/">zstdcat</a></b>(1).</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-zstd/">zstd</a></b>(1)</p>

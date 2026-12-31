@@ -9547,7 +9547,7 @@
 {"id": 300600, "section": "1", "name": "pmprobe", "url": "/docs/linux/man/1-pmprobe/", "title": "pmprobe(1)", "description": "pmprobe – lightweight probe for performance metrics"}
 {"id": 300601, "section": "1", "name": "pmproxy", "url": "/docs/linux/man/1-pmproxy/", "title": "pmproxy(1)", "description": "pmproxy – proxy for performance metrics collector and querying"}
 {"id": 300602, "section": "1", "name": "pmpython", "url": "/docs/linux/man/1-pmpython/", "title": "pmpython(1)", "description": "pmpython – run a python script using a preferred python variant"}
-{"id": 300603, "section": "1", "name": "pmrep", "url": "/docs/linux/man/1-pmrep/", "title": "pmrep(1)", "description": "pmrep – performance metrics reporter"}
+{"id": 300603, "section": "1", "name": "pmrep", "url": "/docs/linux/man/1-pmrep/", "title": "pmrep(1)", "description": "pmrep, pcp2csv – performance metrics reporter"}
 {"id": 300604, "section": "1", "name": "pmsignal", "url": "/docs/linux/man/1-pmsignal/", "title": "pmsignal(1)", "description": "pmsignal – send a signal to one or more processes"}
 {"id": 300605, "section": "1", "name": "pmsnap", "url": "/docs/linux/man/1-pmsnap/", "title": "pmsnap(1)", "description": "pmsnap – generate performance summary snapshot images"}
 {"id": 300606, "section": "1", "name": "pmsocks", "url": "/docs/linux/man/1-pmsocks/", "title": "pmsocks(1)", "description": "pmsocks – shell wrapper for performance monitoring across firewalls"}
@@ -9557,7 +9557,7 @@
 {"id": 300610, "section": "1", "name": "pmv", "url": "/docs/linux/man/1-pmv/", "title": "pmv(1)", "description": "pmv – move (rename) files"}
 {"id": 300611, "section": "1", "name": "pmvers", "url": "/docs/linux/man/1-pmvers/", "title": "pmvers(1)", "description": ""}
 {"id": 300612, "section": "1", "name": "pmview", "url": "/docs/linux/man/1-pmview/", "title": "pmview(1)", "description": "pmview – performance metrics 3D visualization back-end"}
-{"id": 300613, "section": "1", "name": "pmwebd", "url": "/docs/linux/man/1-pmwebd/", "title": "pmwebd(1)", "description": "pmwebd – web access to PCP"}
+{"id": 300613, "section": "1", "name": "pmwebd", "url": "/docs/linux/man/1-pmwebd/", "title": "pmwebd(1)", "description": "PCPCompat, pcp-collectl, pmmgr, pmwebd – backward-compatibility in the Performance Co-Pilot (PCP)"}
 {"id": 300614, "section": "1", "name": "pmxab", "url": "/docs/linux/man/1-pmxab/", "title": "pmxab(1)", "description": "pmxab – a MusiXTeX preprocessor"}
 {"id": 300615, "section": "1", "name": "pmxchords", "url": "/docs/linux/man/1-pmxchords/", "title": "pmxchords(1)", "description": "pmxchords – This script processes pmx files with chord symbols, allowing for key transpositions"}
 {"id": 300616, "section": "1", "name": "png2icns", "url": "/docs/linux/man/1-png2icns/", "title": "png2icns(1)", "description": "png2icns – convert png images to Mac OS icns files"}
@@ -9874,7 +9874,7 @@
 {"id": 300929, "section": "1", "name": "presage_simulator", "url": "/docs/linux/man/1-presage_simulator/", "title": "presage_simulator(1)", "description": "presage_simulator – presage simulator program"}
 {"id": 300930, "section": "1", "name": "pretranslate", "url": "/docs/linux/man/1-pretranslate/", "title": "pretranslate(1)", "description": "pretranslate – Fill localization files with suggested translations based on translation memory and existing translations."}
 {"id": 300931, "section": "1", "name": "preunzip", "url": "/docs/linux/man/1-preunzip/", "title": "preunzip(1)", "description": "prezip, preunzip, precat – prefix delta compressor for Aspell"}
-{"id": 300932, "section": "1", "name": "prev", "url": "/docs/linux/man/1-prev/", "title": "prev(1)", "description": "prev – show the previous message"}
+{"id": 300932, "section": "1", "name": "prev", "url": "/docs/linux/man/1-prev/", "title": "prev(1)", "description": "prev – show the previous nmh message"}
 {"id": 300933, "section": "1", "name": "prezip-bin", "url": "/docs/linux/man/1-prezip-bin/", "title": "prezip-bin(1)", "description": "prezip-bin – prefix zip delta word list compressor/decompressor"}
 {"id": 300934, "section": "1", "name": "prezip", "url": "/docs/linux/man/1-prezip/", "title": "prezip(1)", "description": "prezip, preunzip, precat – prefix delta compressor for Aspell"}
 {"id": 300935, "section": "1", "name": "prg2lout", "url": "/docs/linux/man/1-prg2lout/", "title": "prg2lout(1)", "description": "prg2lout – convert computer program text into Lout"}
@@ -9903,7 +9903,7 @@
 {"id": 300958, "section": "1", "name": "proj", "url": "/docs/linux/man/1-proj/", "title": "proj(1)", "description": "proj – forward cartographic projection filter invproj – inverse cartographic projection filter"}
 {"id": 300959, "section": "1", "name": "project", "url": "/docs/linux/man/1-project/", "title": "project(1)", "description": "project – Project table data onto lines or great circles, generate tracks, or translate coordinates"}
 {"id": 300960, "section": "1", "name": "projectionintro", "url": "/docs/linux/man/1-projectionintro/", "title": "projectionintro(1)", "description": ""}
-{"id": 300961, "section": "1", "name": "prompter", "url": "/docs/linux/man/1-prompter/", "title": "prompter(1)", "description": "prompter – prompting editor front-end for nmh"}
+{"id": 300961, "section": "1", "name": "prompter", "url": "/docs/linux/man/1-prompter/", "title": "prompter(1)", "description": "prompter – nmh's prompting editor front-end"}
 {"id": 300962, "section": "1", "name": "proofd", "url": "/docs/linux/man/1-proofd/", "title": "proofd(1)", "description": "proofd – PROOF (The Parallel ROOT Facility)"}
 {"id": 300963, "section": "1", "name": "proofgeneral", "url": "/docs/linux/man/1-proofgeneral/", "title": "proofgeneral(1)", "description": "proofgeneral – manual page for proofgeneral ()"}
 {"id": 300964, "section": "1", "name": "proofserv", "url": "/docs/linux/man/1-proofserv/", "title": "proofserv(1)", "description": "proofserv – PROOF (The Parallel ROOT Facility)"}
@@ -10150,7 +10150,7 @@
 {"id": 301205, "section": "1", "name": "pythonvxi11", "url": "/docs/linux/man/1-pythonvxi11/", "title": "pythonvxi11(1)", "description": "pythonvxi11 – Python VXI11 Documentation"}
 {"id": 301206, "section": "1", "name": "pytrademgen", "url": "/docs/linux/man/1-pytrademgen/", "title": "pytrademgen(1)", "description": "pytrademgen –"}
 {"id": 301207, "section": "1", "name": "pyvenv-3", "url": "/docs/linux/man/1-pyvenv-3/", "title": "pyvenv-3(1)", "description": "pyvenv-3.3 – create virtual python environments"}
-{"id": 301208, "section": "1", "name": "pzstd", "url": "/docs/linux/man/1-pzstd/", "title": "pzstd(1)", "description": "PZSTD – parallelised Zstandard compression, al la pigz"}
+{"id": 301208, "section": "1", "name": "pzstd", "url": "/docs/linux/man/1-pzstd/", "title": "pzstd(1)", "description": "PZSTD – parallelized Zstandard compression, a la pigz"}
 {"id": 301209, "section": "1", "name": "qacct", "url": "/docs/linux/man/1-qacct/", "title": "qacct(1)", "description": "qacct – report and account for xxQS_NAMExx usage"}
 {"id": 301210, "section": "1", "name": "qalter-torque", "url": "/docs/linux/man/1-qalter-torque/", "title": "qalter-torque(1)", "description": "qalter – alter pbs batch job"}
 {"id": 301211, "section": "1", "name": "qbittorrent-nox", "url": "/docs/linux/man/1-qbittorrent-nox/", "title": "qbittorrent-nox(1)", "description": "qBittorrent-nox – a command line Bittorrent client written in C++ / Qt"}
@@ -10348,10 +10348,10 @@
 {"id": 301404, "section": "1", "name": "rcsintro", "url": "/docs/linux/man/1-rcsintro/", "title": "rcsintro(1)", "description": "rcsintro – introduction to RCS commands"}
 {"id": 301405, "section": "1", "name": "rcsmerge", "url": "/docs/linux/man/1-rcsmerge/", "title": "rcsmerge(1)", "description": "rcsmerge – merge RCS revisions"}
 {"id": 301406, "section": "1", "name": "rctest", "url": "/docs/linux/man/1-rctest/", "title": "rctest(1)", "description": "rctest – RFCOMM testing"}
-{"id": 301407, "section": "1", "name": "rcvdist", "url": "/docs/linux/man/1-rcvdist/", "title": "rcvdist(1)", "description": "rcvdist – asynchronously redistribute new mail"}
-{"id": 301408, "section": "1", "name": "rcvpack", "url": "/docs/linux/man/1-rcvpack/", "title": "rcvpack(1)", "description": "rcvpack – append message to file"}
-{"id": 301409, "section": "1", "name": "rcvstore", "url": "/docs/linux/man/1-rcvstore/", "title": "rcvstore(1)", "description": "rcvstore – asynchronously incorporate mail into a folder"}
-{"id": 301410, "section": "1", "name": "rcvtty", "url": "/docs/linux/man/1-rcvtty/", "title": "rcvtty(1)", "description": "rcvtty – report new mail"}
+{"id": 301407, "section": "1", "name": "rcvdist", "url": "/docs/linux/man/1-rcvdist/", "title": "rcvdist(1)", "description": "rcvdist – asynchronously receive and distribute new email"}
+{"id": 301408, "section": "1", "name": "rcvpack", "url": "/docs/linux/man/1-rcvpack/", "title": "rcvpack(1)", "description": "rcvpack – append an email from standard input to a file"}
+{"id": 301409, "section": "1", "name": "rcvstore", "url": "/docs/linux/man/1-rcvstore/", "title": "rcvstore(1)", "description": "rcvstore – asynchronously incorporate mail into an nmh folder"}
+{"id": 301410, "section": "1", "name": "rcvtty", "url": "/docs/linux/man/1-rcvtty/", "title": "rcvtty(1)", "description": "rcvtty – report new mail with nmh"}
 {"id": 301411, "section": "1", "name": "rdate", "url": "/docs/linux/man/1-rdate/", "title": "rdate(1)", "description": "rdate – get the time via the network"}
 {"id": 301412, "section": "1", "name": "rdesktop", "url": "/docs/linux/man/1-rdesktop/", "title": "rdesktop(1)", "description": "rdesktop – Remote Desktop Protocol client"}
 {"id": 301413, "section": "1", "name": "rdf2bin", "url": "/docs/linux/man/1-rdf2bin/", "title": "rdf2bin(1)", "description": "rdf2bin, rdf2com – convert an RDOFF object file to flat binary"}
@@ -10415,7 +10415,7 @@
 {"id": 301471, "section": "1", "name": "redland-db-upgrade", "url": "/docs/linux/man/1-redland-db-upgrade/", "title": "redland-db-upgrade(1)", "description": "redland-db-upgrade – upgrade older Redland databases to 0.9.12 format"}
 {"id": 301472, "section": "1", "name": "redshift", "url": "/docs/linux/man/1-redshift/", "title": "redshift(1)", "description": "redshift – set color temperature of display according to time of day"}
 {"id": 301473, "section": "1", "name": "refer", "url": "/docs/linux/man/1-refer/", "title": "refer(1)", "description": "refer – process bibliographic references for groff"}
-{"id": 301474, "section": "1", "name": "refile", "url": "/docs/linux/man/1-refile/", "title": "refile(1)", "description": "refile – file message in other folders"}
+{"id": 301474, "section": "1", "name": "refile", "url": "/docs/linux/man/1-refile/", "title": "refile(1)", "description": "refile – file message in nmh folders"}
 {"id": 301475, "section": "1", "name": "reformail", "url": "/docs/linux/man/1-reformail/", "title": "reformail(1)", "description": "reformail – E-mail reformatting tool"}
 {"id": 301476, "section": "1", "name": "reformime", "url": "/docs/linux/man/1-reformime/", "title": "reformime(1)", "description": "reformime – MIME E-mail reformatting tool"}
 {"id": 301477, "section": "1", "name": "regdiff", "url": "/docs/linux/man/1-regdiff/", "title": "regdiff(1)", "description": "regdiff – Diff program for Windows registry files"}
@@ -10443,7 +10443,7 @@
 {"id": 301499, "section": "1", "name": "renrot", "url": "/docs/linux/man/1-renrot/", "title": "renrot(1)", "description": "renrot – rename and rotate images according EXIF data"}
 {"id": 301500, "section": "1", "name": "reordercap", "url": "/docs/linux/man/1-reordercap/", "title": "reordercap(1)", "description": "reordercap – Reorder input file by timestamp into output file"}
 {"id": 301501, "section": "1", "name": "repl-monitor", "url": "/docs/linux/man/1-repl-monitor/", "title": "repl-monitor(1)", "description": "repl-monitor – Directory Server replication monitor"}
-{"id": 301502, "section": "1", "name": "repl", "url": "/docs/linux/man/1-repl/", "title": "repl(1)", "description": "repl – reply to a message"}
+{"id": 301502, "section": "1", "name": "repl", "url": "/docs/linux/man/1-repl/", "title": "repl(1)", "description": "repl – reply to an nmh message"}
 {"id": 301503, "section": "1", "name": "replace", "url": "/docs/linux/man/1-replace/", "title": "replace(1)", "description": "replace – a string-replacement utility"}
 {"id": 301504, "section": "1", "name": "repo-graph", "url": "/docs/linux/man/1-repo-graph/", "title": "repo-graph(1)", "description": "repo-graph – output a full package dependency graph in dot format"}
 {"id": 301505, "section": "1", "name": "repo-rss", "url": "/docs/linux/man/1-repo-rss/", "title": "repo-rss(1)", "description": "repo-rss – generates an RSS feed from one or more Yum repositories"}
@@ -10580,14 +10580,14 @@
 {"id": 301637, "section": "1", "name": "rmiregistry-java-1", "url": "/docs/linux/man/1-rmiregistry-java-1/", "title": "rmiregistry-java-1(1)", "description": "rmiregistry – Starts a remote object registry on the specified port on the current host."}
 {"id": 301638, "section": "1", "name": "rmiregistry", "url": "/docs/linux/man/1-rmiregistry/", "title": "rmiregistry(1)", "description": "rmiregistry – Starts a remote object registry on the specified port on the current host."}
 {"id": 301639, "section": "1", "name": "rmkdepend", "url": "/docs/linux/man/1-rmkdepend/", "title": "rmkdepend(1)", "description": "rmkdepend – create dependencies in makefiles (ROOT Version)"}
-{"id": 301640, "section": "1", "name": "rmm", "url": "/docs/linux/man/1-rmm/", "title": "rmm(1)", "description": "rmm – remove messages"}
+{"id": 301640, "section": "1", "name": "rmm", "url": "/docs/linux/man/1-rmm/", "title": "rmm(1)", "description": "rmm – remove nmh messages"}
 {"id": 301641, "section": "1", "name": "rmol-config", "url": "/docs/linux/man/1-rmol-config/", "title": "rmol-config(1)", "description": "rmol-config –"}
 {"id": 301642, "section": "1", "name": "rmol", "url": "/docs/linux/man/1-rmol/", "title": "rmol(1)", "description": "rmol –"}
 {"id": 301643, "section": "1", "name": "rmol_drawbpc", "url": "/docs/linux/man/1-rmol_drawbpc/", "title": "rmol_drawbpc(1)", "description": "rmol_drawBPC –"}
 {"id": 301644, "section": "1", "name": "rmol_extractbpc", "url": "/docs/linux/man/1-rmol_extractbpc/", "title": "rmol_extractbpc(1)", "description": "rmol_extractBPC –"}
 {"id": 301645, "section": "1", "name": "rmt", "url": "/docs/linux/man/1-rmt/", "title": "rmt(1)", "description": "rmt – remote magnetic tape protocol server"}
 {"id": 301646, "section": "1", "name": "rnano", "url": "/docs/linux/man/1-rnano/", "title": "rnano(1)", "description": "rnano – a restricted nano"}
-{"id": 301647, "section": "1", "name": "rnews", "url": "/docs/linux/man/1-rnews/", "title": "rnews(1)", "description": "rnews – Inject individual articles and UUCP batches into INN"}
+{"id": 301647, "section": "1", "name": "rnews", "url": "/docs/linux/man/1-rnews/", "title": "rnews(1)", "description": "rnews – Inject individual articles and UUCP batches"}
 {"id": 301648, "section": "1", "name": "rngtest", "url": "/docs/linux/man/1-rngtest/", "title": "rngtest(1)", "description": "rngtest – Check the randomness of data using FIPS 140-2 tests"}
 {"id": 301649, "section": "1", "name": "ro-localization", "url": "/docs/linux/man/1-ro-localization/", "title": "ro-localization(1)", "description": "ro-localization – Monte-Carlo localization for beacon range-only measurements"}
 {"id": 301650, "section": "1", "name": "robodoc", "url": "/docs/linux/man/1-robodoc/", "title": "robodoc(1)", "description": "ROBODoc – Extract documentation from source code."}
@@ -10796,7 +10796,7 @@
 {"id": 301853, "section": "1", "name": "scaladoc", "url": "/docs/linux/man/1-scaladoc/", "title": "scaladoc(1)", "description": "scaladoc – Documentation generator for the Scala 2 language"}
 {"id": 301854, "section": "1", "name": "scalap", "url": "/docs/linux/man/1-scalap/", "title": "scalap(1)", "description": "scalap – Scala class file decoder for the Scala 2 language"}
 {"id": 301855, "section": "1", "name": "scan-build", "url": "/docs/linux/man/1-scan-build/", "title": "scan-build(1)", "description": "scan-build – Clang static analyzer"}
-{"id": 301856, "section": "1", "name": "scan", "url": "/docs/linux/man/1-scan/", "title": "scan(1)", "description": "scan – produce a one line per message scan listing"}
+{"id": 301856, "section": "1", "name": "scan", "url": "/docs/linux/man/1-scan/", "title": "scan(1)", "description": "scan – produce a summary listing of nmh messages"}
 {"id": 301857, "section": "1", "name": "scan_mojibake", "url": "/docs/linux/man/1-scan_mojibake/", "title": "scan_mojibake(1)", "description": ""}
 {"id": 301858, "section": "1", "name": "scanadf", "url": "/docs/linux/man/1-scanadf/", "title": "scanadf(1)", "description": "scanadf – acquire multiple images from a scanner equipped with an ADF"}
 {"id": 301859, "section": "1", "name": "scandeps", "url": "/docs/linux/man/1-scandeps/", "title": "scandeps(1)", "description": "scandeps.pl – Scan file prerequisites"}
@@ -10874,8 +10874,8 @@
 {"id": 301932, "section": "1", "name": "select-editor", "url": "/docs/linux/man/1-select-editor/", "title": "select-editor(1)", "description": "select-editor – select your default sensible-editor from all installed editors"}
 {"id": 301933, "section": "1", "name": "selfsign-getcert", "url": "/docs/linux/man/1-selfsign-getcert/", "title": "selfsign-getcert(1)", "description": "selfsign-getcert"}
 {"id": 301934, "section": "1", "name": "semver", "url": "/docs/linux/man/1-semver/", "title": "semver(1)", "description": "semver – The semantic versioner for npm"}
-{"id": 301935, "section": "1", "name": "send", "url": "/docs/linux/man/1-send/", "title": "send(1)", "description": "send – send a message"}
-{"id": 301936, "section": "1", "name": "sendfiles", "url": "/docs/linux/man/1-sendfiles/", "title": "sendfiles(1)", "description": "sendfiles – send multiple files via a MIME message"}
+{"id": 301935, "section": "1", "name": "send", "url": "/docs/linux/man/1-send/", "title": "send(1)", "description": "send – send an nmh message"}
+{"id": 301936, "section": "1", "name": "sendfiles", "url": "/docs/linux/man/1-sendfiles/", "title": "sendfiles(1)", "description": "sendfiles – send multiple files by MIME message with nmh"}
 {"id": 301937, "section": "1", "name": "sendiso", "url": "/docs/linux/man/1-sendiso/", "title": "sendiso(1)", "description": "sendiso – send IEEE 1394 isochronous packets from dump file"}
 {"id": 301938, "section": "1", "name": "sendmail", "url": "/docs/linux/man/1-sendmail/", "title": "sendmail(1)", "description": "sendmail – Postfix to Sendmail compatibility interface"}
 {"id": 301939, "section": "1", "name": "sensible-browser", "url": "/docs/linux/man/1-sensible-browser/", "title": "sensible-browser(1)", "description": "sensible-browser – sensible web browsing"}
@@ -11011,14 +11011,14 @@
 {"id": 302069, "section": "1", "name": "shotwell", "url": "/docs/linux/man/1-shotwell/", "title": "shotwell(1)", "description": "shotwell – Digital photo manager"}
 {"id": 302070, "section": "1", "name": "show-changed-rco", "url": "/docs/linux/man/1-show-changed-rco/", "title": "show-changed-rco(1)", "description": "show-changed-rco – show changes in an RPM package"}
 {"id": 302071, "section": "1", "name": "show-installed", "url": "/docs/linux/man/1-show-installed/", "title": "show-installed(1)", "description": "show-installed – show installed RPM packages and descriptions"}
-{"id": 302072, "section": "1", "name": "show", "url": "/docs/linux/man/1-show/", "title": "show(1)", "description": "show – show (display) messages"}
+{"id": 302072, "section": "1", "name": "show", "url": "/docs/linux/man/1-show/", "title": "show(1)", "description": "show – display nmh messages"}
 {"id": 302073, "section": "1", "name": "showchar", "url": "/docs/linux/man/1-showchar/", "title": "showchar(1)", "description": "showchar – show character with information"}
 {"id": 302074, "section": "1", "name": "showfont", "url": "/docs/linux/man/1-showfont/", "title": "showfont(1)", "description": "showfont – font dumper for X font server"}
 {"id": 302075, "section": "1", "name": "showkey", "url": "/docs/linux/man/1-showkey/", "title": "showkey(1)", "description": "showkey – examine the codes sent by the keyboard"}
 {"id": 302076, "section": "1", "name": "showrgb", "url": "/docs/linux/man/1-showrgb/", "title": "showrgb(1)", "description": "showrgb – display an rgb color-name database"}
 {"id": 302077, "section": "1", "name": "showriff", "url": "/docs/linux/man/1-showriff/", "title": "showriff(1)", "description": "showriff – show structure of RIFF files (wav, avi, ...)"}
 {"id": 302078, "section": "1", "name": "shred", "url": "/docs/linux/man/1-shred/", "title": "shred(1)", "description": "shred – overwrite a file to hide its contents, and optionally delete it"}
-{"id": 302079, "section": "1", "name": "shrinkfile", "url": "/docs/linux/man/1-shrinkfile/", "title": "shrinkfile(1)", "description": "shrinkfile – shrink a file on a line boundary"}
+{"id": 302079, "section": "1", "name": "shrinkfile", "url": "/docs/linux/man/1-shrinkfile/", "title": "shrinkfile(1)", "description": "shrinkfile – Shrink files on line boundaries"}
 {"id": 302080, "section": "1", "name": "shtool-arx", "url": "/docs/linux/man/1-shtool-arx/", "title": "shtool-arx(1)", "description": "shtool arx – GNU shtool"}
 {"id": 302081, "section": "1", "name": "shtool-echo", "url": "/docs/linux/man/1-shtool-echo/", "title": "shtool-echo(1)", "description": "shtool echo – GNU shtool"}
 {"id": 302082, "section": "1", "name": "shtool-fixperm", "url": "/docs/linux/man/1-shtool-fixperm/", "title": "shtool-fixperm(1)", "description": "shtool fixperm – GNU shtool file permission fixing command"}
@@ -11106,7 +11106,7 @@
 {"id": 302164, "section": "1", "name": "slim", "url": "/docs/linux/man/1-slim/", "title": "slim(1)", "description": "slim – Simple LogIn Manager"}
 {"id": 302165, "section": "1", "name": "slimlock", "url": "/docs/linux/man/1-slimlock/", "title": "slimlock(1)", "description": "slimlock – Unholy Screen Locker"}
 {"id": 302166, "section": "1", "name": "slist", "url": "/docs/linux/man/1-slist/", "title": "slist(1)", "description": "slist – Lists available NetWare Servers"}
-{"id": 302167, "section": "1", "name": "slocal", "url": "/docs/linux/man/1-slocal/", "title": "slocal(1)", "description": "slocal – asynchronously filter and deliver new mail"}
+{"id": 302167, "section": "1", "name": "slocal", "url": "/docs/linux/man/1-slocal/", "title": "slocal(1)", "description": "slocal – asynchronously filter and deliver new mail to nmh"}
 {"id": 302168, "section": "1", "name": "sloccount", "url": "/docs/linux/man/1-sloccount/", "title": "sloccount(1)", "description": "sloccount – count source lines of code (SLOC)"}
 {"id": 302169, "section": "1", "name": "slogin", "url": "/docs/linux/man/1-slogin/", "title": "slogin(1)", "description": "ssh – OpenSSH remote login client"}
 {"id": 302170, "section": "1", "name": "slowhttptest", "url": "/docs/linux/man/1-slowhttptest/", "title": "slowhttptest(1)", "description": "slowhttptest – Denial Of Service attacks simulator"}
@@ -11201,7 +11201,7 @@
 {"id": 302259, "section": "1", "name": "sordi", "url": "/docs/linux/man/1-sordi/", "title": "sordi(1)", "description": "sordi – Load and re-serialise RDF data"}
 {"id": 302260, "section": "1", "name": "sort-dctrl", "url": "/docs/linux/man/1-sort-dctrl/", "title": "sort-dctrl(1)", "description": "sort-dctrl – sort Debian control files"}
 {"id": 302261, "section": "1", "name": "sorter", "url": "/docs/linux/man/1-sorter/", "title": "sorter(1)", "description": "sorter – Sort files in an image into categories based on file type"}
-{"id": 302262, "section": "1", "name": "sortm", "url": "/docs/linux/man/1-sortm/", "title": "sortm(1)", "description": "sortm – sort messages"}
+{"id": 302262, "section": "1", "name": "sortm", "url": "/docs/linux/man/1-sortm/", "title": "sortm(1)", "description": "sortm – sort nmh messages"}
 {"id": 302263, "section": "1", "name": "sosreport", "url": "/docs/linux/man/1-sosreport/", "title": "sosreport(1)", "description": "sosreport – Collect and package diagnostic and support data"}
 {"id": 302264, "section": "1", "name": "sotruss", "url": "/docs/linux/man/1-sotruss/", "title": "sotruss(1)", "description": "sotruss – trace shared library calls through PLT"}
 {"id": 302265, "section": "1", "name": "sound-juicer", "url": "/docs/linux/man/1-sound-juicer/", "title": "sound-juicer(1)", "description": "sound-juicer – GNOME-desktop CD ripper and player using GStreamer"}
@@ -11385,7 +11385,7 @@
 {"id": 302443, "section": "1", "name": "stoken-gui", "url": "/docs/linux/man/1-stoken-gui/", "title": "stoken-gui(1)", "description": "stoken-gui – GTK+ software token"}
 {"id": 302444, "section": "1", "name": "stoken", "url": "/docs/linux/man/1-stoken/", "title": "stoken(1)", "description": "stoken – software token for cryptographic authentication"}
 {"id": 302445, "section": "1", "name": "stompclt", "url": "/docs/linux/man/1-stompclt/", "title": "stompclt(1)", "description": "stompclt – versatile STOMP client"}
-{"id": 302446, "section": "1", "name": "storagectl", "url": "/docs/linux/man/1-storagectl/", "title": "storagectl(1)", "description": "storagectl – The storaged command line tool"}
+{"id": 302446, "section": "1", "name": "storagectl", "url": "/docs/linux/man/1-storagectl/", "title": "storagectl(1)", "description": "storagectl, mount.storage – Enumerate and mount storage volumes provided by storage providers"}
 {"id": 302447, "section": "1", "name": "storescp", "url": "/docs/linux/man/1-storescp/", "title": "storescp(1)", "description": "storescp – DICOM storage (C-STORE) SCP"}
 {"id": 302448, "section": "1", "name": "storescu", "url": "/docs/linux/man/1-storescu/", "title": "storescu(1)", "description": "storescu – DICOM storage (C-STORE) SCU"}
 {"id": 302449, "section": "1", "name": "strace-log-merge", "url": "/docs/linux/man/1-strace-log-merge/", "title": "strace-log-merge(1)", "description": "strace-log-merge – merge strace -ff -tt output"}
@@ -12035,7 +12035,7 @@
 {"id": 303094, "section": "1", "name": "uhd_images_downloader", "url": "/docs/linux/man/1-uhd_images_downloader/", "title": "uhd_images_downloader(1)", "description": "uhd_images_downloader – USRP Hardware Driver firmware/FPGA downloader"}
 {"id": 303095, "section": "1", "name": "uhd_usrp_probe", "url": "/docs/linux/man/1-uhd_usrp_probe/", "title": "uhd_usrp_probe(1)", "description": "uhd_usrp_probe – USRP Hardware Driver Peripheral Report Utility"}
 {"id": 303096, "section": "1", "name": "uid_wrapper", "url": "/docs/linux/man/1-uid_wrapper/", "title": "uid_wrapper(1)", "description": "uid_wrapper – A wrapper to fake privilege separation"}
-{"id": 303097, "section": "1", "name": "uil", "url": "/docs/linux/man/1-uil/", "title": "uil(1)", "description": "uil — The user interface language compiler"}
+{"id": 303097, "section": "1", "name": "uil", "url": "/docs/linux/man/1-uil/", "title": "uil(1)", "description": "uil – The user interface language compiler \"user interface language\" \"user interface language\" \"compiler\" \"uil\" \"uil\" \"compiler\""}
 {"id": 303098, "section": "1", "name": "uim-xim", "url": "/docs/linux/man/1-uim-xim/", "title": "uim-xim(1)", "description": "uim-xim – XIM interface to UIM"}
 {"id": 303099, "section": "1", "name": "ukwm", "url": "/docs/linux/man/1-ukwm/", "title": "ukwm(1)", "description": "Ukwm – Clutter based compositing GTK2 Window Manager"}
 {"id": 303100, "section": "1", "name": "ul", "url": "/docs/linux/man/1-ul/", "title": "ul(1)", "description": "ul – do underlining"}
@@ -12096,7 +12096,7 @@
 {"id": 303155, "section": "1", "name": "unrar-nonfree", "url": "/docs/linux/man/1-unrar-nonfree/", "title": "unrar-nonfree(1)", "description": "unrar – extract files from rar archives"}
 {"id": 303156, "section": "1", "name": "unrar", "url": "/docs/linux/man/1-unrar/", "title": "unrar(1)", "description": "unrar – extract files from rar archives"}
 {"id": 303157, "section": "1", "name": "unrtf", "url": "/docs/linux/man/1-unrtf/", "title": "unrtf(1)", "description": "UnRTF – converts document in RTF format to other formats"}
-{"id": 303158, "section": "1", "name": "unseen", "url": "/docs/linux/man/1-unseen/", "title": "unseen(1)", "description": "new – report on folders with new messages"}
+{"id": 303158, "section": "1", "name": "unseen", "url": "/docs/linux/man/1-unseen/", "title": "unseen(1)", "description": "new – report on nmh folders with new messages fnext – set current nmh folder to next folder with new messages fprev - set current nmh folder to previous folder with new messages unseen - scan any new messages in all..."}
 {"id": 303159, "section": "1", "name": "unset", "url": "/docs/linux/man/1-unset/", "title": "unset(1)", "description": "unset – unset values and attributes of variables and functions"}
 {"id": 303160, "section": "1", "name": "unsf", "url": "/docs/linux/man/1-unsf/", "title": "unsf(1)", "description": "unsf – break up SoundFont .sf2 files into GUS-type instrument patches."}
 {"id": 303161, "section": "1", "name": "unshare", "url": "/docs/linux/man/1-unshare/", "title": "unshare(1)", "description": "unshare – run program in new namespaces"}
@@ -12108,7 +12108,7 @@
 {"id": 303167, "section": "1", "name": "unxz", "url": "/docs/linux/man/1-unxz/", "title": "unxz(1)", "description": "xz, unxz, xzcat, lzma, unlzma, lzcat – Compress or decompress .xz and .lzma files"}
 {"id": 303168, "section": "1", "name": "unzip", "url": "/docs/linux/man/1-unzip/", "title": "unzip(1)", "description": "unzip – list, test and extract compressed files in a ZIP archive"}
 {"id": 303169, "section": "1", "name": "unzipsfx", "url": "/docs/linux/man/1-unzipsfx/", "title": "unzipsfx(1)", "description": "unzipsfx – self-extracting stub for prepending to ZIP archives"}
-{"id": 303170, "section": "1", "name": "unzstd", "url": "/docs/linux/man/1-unzstd/", "title": "unzstd(1)", "description": "zstd – zstd, zstdmt, unzstd, zstdcat – Compress or decompress .zst files"}
+{"id": 303170, "section": "1", "name": "unzstd", "url": "/docs/linux/man/1-unzstd/", "title": "unzstd(1)", "description": "zstd – zstd, zstdmt, unzstd, zstdcat - Compress or decompress .zst files"}
 {"id": 303171, "section": "1", "name": "update-alternatives", "url": "/docs/linux/man/1-update-alternatives/", "title": "update-alternatives(1)", "description": "update-alternatives – maintain symbolic links determining default commands"}
 {"id": 303172, "section": "1", "name": "update-desktop-database", "url": "/docs/linux/man/1-update-desktop-database/", "title": "update-desktop-database(1)", "description": "update-desktop-database – Build cache database of MIME types handled by desktop files"}
 {"id": 303173, "section": "1", "name": "update-gtk-immodules", "url": "/docs/linux/man/1-update-gtk-immodules/", "title": "update-gtk-immodules(1)", "description": "update-gtk-immodules – Update GTK+ immodule cache"}
@@ -12481,7 +12481,7 @@
 {"id": 303544, "section": "1", "name": "wflinfo", "url": "/docs/linux/man/1-wflinfo/", "title": "wflinfo(1)", "description": "wflinfo – a utility for printing OpenGL or OpenGL ES driver information"}
 {"id": 303545, "section": "1", "name": "wftopfa", "url": "/docs/linux/man/1-wftopfa/", "title": "wftopfa(1)", "description": "wftopfa – Convert a Wadalab base font to Postscript .PFA (or .PFB) format using ghostscript"}
 {"id": 303546, "section": "1", "name": "whatis", "url": "/docs/linux/man/1-whatis/", "title": "whatis(1)", "description": "whatis – display one-line manual page descriptions"}
-{"id": 303547, "section": "1", "name": "whatnow", "url": "/docs/linux/man/1-whatnow/", "title": "whatnow(1)", "description": "whatnow – prompting front-end for sending messages"}
+{"id": 303547, "section": "1", "name": "whatnow", "url": "/docs/linux/man/1-whatnow/", "title": "whatnow(1)", "description": "whatnow – prompting front-end for writing nmh messages"}
 {"id": 303548, "section": "1", "name": "whatsup", "url": "/docs/linux/man/1-whatsup/", "title": "whatsup(1)", "description": "whatsup – list up and/or down nodes in a cluster"}
 {"id": 303549, "section": "1", "name": "whereami", "url": "/docs/linux/man/1-whereami/", "title": "whereami(1)", "description": "whereami-1.0 – displays work location"}
 {"id": 303550, "section": "1", "name": "whereis", "url": "/docs/linux/man/1-whereis/", "title": "whereis(1)", "description": "whereis – locate the binary, source, and manual page files for a command"}
@@ -12505,7 +12505,7 @@
 {"id": 303568, "section": "1", "name": "whois-jwhois", "url": "/docs/linux/man/1-whois-jwhois/", "title": "whois-jwhois(1)", "description": "jwhois – client for the whois service"}
 {"id": 303569, "section": "1", "name": "whois-md", "url": "/docs/linux/man/1-whois-md/", "title": "whois-md(1)", "description": "whois – client for the whois directory service"}
 {"id": 303570, "section": "1", "name": "whois", "url": "/docs/linux/man/1-whois/", "title": "whois(1)", "description": "whois – client for the whois directory service"}
-{"id": 303571, "section": "1", "name": "whom", "url": "/docs/linux/man/1-whom/", "title": "whom(1)", "description": "whom – report to whom a message would go"}
+{"id": 303571, "section": "1", "name": "whom", "url": "/docs/linux/man/1-whom/", "title": "whom(1)", "description": "whom – show to whom an nmh message would be sent"}
 {"id": 303572, "section": "1", "name": "whowatch", "url": "/docs/linux/man/1-whowatch/", "title": "whowatch(1)", "description": "whowatch – console, interactive, process and users monitoring tool."}
 {"id": 303573, "section": "1", "name": "wicd-client", "url": "/docs/linux/man/1-wicd-client/", "title": "wicd-client(1)", "description": "wicd-client – frontend to the WICD daemon"}
 {"id": 303574, "section": "1", "name": "wicd-gtk", "url": "/docs/linux/man/1-wicd-gtk/", "title": "wicd-gtk(1)", "description": "wicd-client – frontend to the WICD daemon"}
@@ -12985,7 +12985,7 @@
 {"id": 304049, "section": "1", "name": "xml2-config", "url": "/docs/linux/man/1-xml2-config/", "title": "xml2-config(1)", "description": "xml2-config – script to get information about the installed version of libxml2"}
 {"id": 304050, "section": "1", "name": "xml2ag", "url": "/docs/linux/man/1-xml2ag/", "title": "xml2ag(1)", "description": "xml2ag – XML to AutoGen Definiton Converter"}
 {"id": 304051, "section": "1", "name": "xml2dcm", "url": "/docs/linux/man/1-xml2dcm/", "title": "xml2dcm(1)", "description": "xml2dcm – Convert XML document to DICOM file or data set"}
-{"id": 304052, "section": "1", "name": "xml2dsr", "url": "/docs/linux/man/1-xml2dsr/", "title": "xml2dsr(1)", "description": "xml2dsr – Convert DICOM SR file and data set to XML"}
+{"id": 304052, "section": "1", "name": "xml2dsr", "url": "/docs/linux/man/1-xml2dsr/", "title": "xml2dsr(1)", "description": "xml2dsr – Convert XML document to DICOM SR file"}
 {"id": 304053, "section": "1", "name": "xml2odf", "url": "/docs/linux/man/1-xml2odf/", "title": "xml2odf(1)", "description": "xml2odf – Create ODF package from OpenDocument in XML form"}
 {"id": 304054, "section": "1", "name": "xml2pmx", "url": "/docs/linux/man/1-xml2pmx/", "title": "xml2pmx(1)", "description": ""}
 {"id": 304055, "section": "1", "name": "xml2po", "url": "/docs/linux/man/1-xml2po/", "title": "xml2po(1)", "description": "xml2po – program to create a PO-template file from a DocBook XML file and merge it back into a (translated) XML file"}
@@ -13261,11 +13261,11 @@
 {"id": 304325, "section": "1", "name": "zshzle", "url": "/docs/linux/man/1-zshzle/", "title": "zshzle(1)", "description": "zshzle – zsh command line editor"}
 {"id": 304326, "section": "1", "name": "zsnes", "url": "/docs/linux/man/1-zsnes/", "title": "zsnes(1)", "description": "ZSNES – Super Nintendo console emulator"}
 {"id": 304327, "section": "1", "name": "zsoelim", "url": "/docs/linux/man/1-zsoelim/", "title": "zsoelim(1)", "description": "zsoelim – satisfy .so requests in roff input"}
-{"id": 304328, "section": "1", "name": "zstd", "url": "/docs/linux/man/1-zstd/", "title": "zstd(1)", "description": "zstd – zstd, zstdmt, unzstd, zstdcat – Compress or decompress .zst files"}
-{"id": 304329, "section": "1", "name": "zstdcat", "url": "/docs/linux/man/1-zstdcat/", "title": "zstdcat(1)", "description": "zstd – zstd, zstdmt, unzstd, zstdcat – Compress or decompress .zst files"}
+{"id": 304328, "section": "1", "name": "zstd", "url": "/docs/linux/man/1-zstd/", "title": "zstd(1)", "description": "zstd – zstd, zstdmt, unzstd, zstdcat - Compress or decompress .zst files"}
+{"id": 304329, "section": "1", "name": "zstdcat", "url": "/docs/linux/man/1-zstdcat/", "title": "zstdcat(1)", "description": "zstd – zstd, zstdmt, unzstd, zstdcat - Compress or decompress .zst files"}
 {"id": 304330, "section": "1", "name": "zstdgrep", "url": "/docs/linux/man/1-zstdgrep/", "title": "zstdgrep(1)", "description": "zstdgrep – print lines matching a pattern in zstandard-compressed files"}
 {"id": 304331, "section": "1", "name": "zstdless", "url": "/docs/linux/man/1-zstdless/", "title": "zstdless(1)", "description": "zstdless – view zstandard-compressed files"}
-{"id": 304332, "section": "1", "name": "zstdmt", "url": "/docs/linux/man/1-zstdmt/", "title": "zstdmt(1)", "description": "zstd – zstd, zstdmt, unzstd, zstdcat – Compress or decompress .zst files"}
+{"id": 304332, "section": "1", "name": "zstdmt", "url": "/docs/linux/man/1-zstdmt/", "title": "zstdmt(1)", "description": "zstd – zstd, zstdmt, unzstd, zstdcat - Compress or decompress .zst files"}
 {"id": 304333, "section": "1", "name": "zsync", "url": "/docs/linux/man/1-zsync/", "title": "zsync(1)", "description": "zsync – Partial/differential file download client over HTTP"}
 {"id": 304334, "section": "1", "name": "zsyncmake", "url": "/docs/linux/man/1-zsyncmake/", "title": "zsyncmake(1)", "description": "zsyncmake – Build control file for"}
 {"id": 304335, "section": "1", "name": "ztee", "url": "/docs/linux/man/1-ztee/", "title": "ztee(1)", "description": "ztee – output buffer and splitter"}
@@ -13995,7 +13995,7 @@
 {"id": 305064, "section": "3", "name": "analytichestonhullwhiteengine", "url": "/docs/linux/man/3-analytichestonhullwhiteengine/", "title": "analytichestonhullwhiteengine(3)", "description": "ql/pricingengines/vanilla/analytichestonhullwhiteengine.hpp – analytic heston engine incl. stochastic interest rates"}
 {"id": 305065, "section": "3", "name": "analyticperformanceengine", "url": "/docs/linux/man/3-analyticperformanceengine/", "title": "analyticperformanceengine(3)", "description": "QuantLib::AnalyticPerformanceEngine – Pricing engine for performance options using analytical formulae."}
 {"id": 305066, "section": "3", "name": "annual", "url": "/docs/linux/man/3-annual/", "title": "annual(3)", "description": "Date and time calculations –"}
-{"id": 305067, "section": "3", "name": "applicationshell", "url": "/docs/linux/man/3-applicationshell/", "title": "applicationshell(3)", "description": "ApplicationShell — The ApplicationShell widget class"}
+{"id": 305067, "section": "3", "name": "applicationshell", "url": "/docs/linux/man/3-applicationshell/", "title": "applicationshell(3)", "description": "ApplicationShell – The ApplicationShell widget class \"ApplicationShell\" \"widget class\" \"ApplicationShell\""}
 {"id": 305068, "section": "3", "name": "argentina", "url": "/docs/linux/man/3-argentina/", "title": "argentina(3)", "description": "QuantLib::Argentina – Argentinian calendars."}
 {"id": 305069, "section": "3", "name": "armijolinesearch", "url": "/docs/linux/man/3-armijolinesearch/", "title": "armijolinesearch(3)", "description": "QuantLib::ArmijoLineSearch – Armijo line search."}
 {"id": 305070, "section": "3", "name": "array", "url": "/docs/linux/man/3-array/", "title": "array(3)", "description": "ql/math/array.hpp – 1-D array used in linear algebra."}
@@ -14075,7 +14075,7 @@
 {"id": 305144, "section": "3", "name": "available_native_calls_page", "url": "/docs/linux/man/3-available_native_calls_page/", "title": "available_native_calls_page(3)", "description": "Available_Native_Calls_Page – Available Calls Embryo provides a minimal set of native calls that can be used within any Embryo script."}
 {"id": 305145, "section": "3", "name": "averagebmacoupon", "url": "/docs/linux/man/3-averagebmacoupon/", "title": "averagebmacoupon(3)", "description": "ql/cashflows/averagebmacoupon.hpp – coupon paying a weighted average of BMA-index fixings"}
 {"id": 305146, "section": "3", "name": "averagebmaleg", "url": "/docs/linux/man/3-averagebmaleg/", "title": "averagebmaleg(3)", "description": "QuantLib::AverageBMALeg – helper class building a sequence of average BMA coupons"}
-{"id": 305147, "section": "3", "name": "b", "url": "/docs/linux/man/3-b/", "title": "b(3)", "description": "QuantLib::AbcdAtmVolCurve – Abcd-interpolated at-the-money (no-smile) volatility curve."}
+{"id": 305147, "section": "3", "name": "b", "url": "/docs/linux/man/3-b/", "title": "b(3)", "description": "B – The Perl Compiler Backend"}
 {"id": 305148, "section": "3", "name": "bcs_", "url": "/docs/linux/man/3-bcs_/", "title": "bcs_(3)", "description": "QuantLib::MixedScheme – Mixed (explicit/implicit) scheme for finite difference methods."}
 {"id": 305149, "section": "3", "name": "bej", "url": "/docs/linux/man/3-bej/", "title": "bej(3)", "description": "QuantLib::Indonesia – Indonesian calendars"}
 {"id": 305150, "section": "3", "name": "bitmap", "url": "/docs/linux/man/3-bitmap/", "title": "bitmap(3)", "description": "BITMAP – Stores the contents of a bitmap. Allegro game programming library."}
@@ -22904,7 +22904,7 @@
 {"id": 314055, "section": "3", "name": "aa_mouserecommended", "url": "/docs/linux/man/3-aa_mouserecommended/", "title": "aa_mouserecommended(3)", "description": "aa_mouserecommended – List of recommended drivers."}
 {"id": 314056, "section": "3", "name": "aa_parseoptions", "url": "/docs/linux/man/3-aa_parseoptions/", "title": "aa_parseoptions(3)", "description": "aa_parseoptions – parse the standard command line options used by AA-lib."}
 {"id": 314057, "section": "3", "name": "aa_printf", "url": "/docs/linux/man/3-aa_printf/", "title": "aa_printf(3)", "description": "aa_printf – print text to AA-lib output buffers."}
-{"id": 314058, "section": "3", "name": "aa_putpixel", "url": "/docs/linux/man/3-aa_putpixel/", "title": "aa_putpixel(3)", "description": ""}
+{"id": 314058, "section": "3", "name": "aa_putpixel", "url": "/docs/linux/man/3-aa_putpixel/", "title": "aa_putpixel(3)", "description": "aa_putpixel – put pixel to emulated framebuffer"}
 {"id": 314059, "section": "3", "name": "aa_puts", "url": "/docs/linux/man/3-aa_puts/", "title": "aa_puts(3)", "description": "aa_puts – output string to AA-lib output buffers."}
 {"id": 314060, "section": "3", "name": "aa_recommendhi", "url": "/docs/linux/man/3-aa_recommendhi/", "title": "aa_recommendhi(3)", "description": "aa_recommendhi – insert the given driver on beggining of the list of recommended drivers."}
 {"id": 314061, "section": "3", "name": "aa_recommendhidisplay", "url": "/docs/linux/man/3-aa_recommendhidisplay/", "title": "aa_recommendhidisplay(3)", "description": "aa_recommendhidisplay – insert the given driver on beggining of the list of recommended display drivers."}
@@ -22920,7 +22920,7 @@
 {"id": 314071, "section": "3", "name": "aa_resizehandler", "url": "/docs/linux/man/3-aa_resizehandler/", "title": "aa_resizehandler(3)", "description": "aa_resizehandler – Set user handler to be called on resize event."}
 {"id": 314072, "section": "3", "name": "aa_scrheight", "url": "/docs/linux/man/3-aa_scrheight/", "title": "aa_scrheight(3)", "description": "aa_scrheight – returns height of the output screen in characters."}
 {"id": 314073, "section": "3", "name": "aa_scrwidth", "url": "/docs/linux/man/3-aa_scrwidth/", "title": "aa_scrwidth(3)", "description": "aa_scrwidth – returns width of the output screen in characters."}
-{"id": 314074, "section": "3", "name": "aa_setfont", "url": "/docs/linux/man/3-aa_setfont/", "title": "aa_setfont(3)", "description": ""}
+{"id": 314074, "section": "3", "name": "aa_setfont", "url": "/docs/linux/man/3-aa_setfont/", "title": "aa_setfont(3)", "description": "aa_setfont – set font specification to be used by rendering functions."}
 {"id": 314075, "section": "3", "name": "aa_setsupported", "url": "/docs/linux/man/3-aa_setsupported/", "title": "aa_setsupported(3)", "description": "aa_setsupported – alter the \"supported\" field of hardware_params structure used by AA-lib"}
 {"id": 314076, "section": "3", "name": "aa_showcursor", "url": "/docs/linux/man/3-aa_showcursor/", "title": "aa_showcursor(3)", "description": "aa_showcursor – show the hardware cursor."}
 {"id": 314077, "section": "3", "name": "aa_showmouse", "url": "/docs/linux/man/3-aa_showmouse/", "title": "aa_showmouse(3)", "description": "aa_showmouse – show the mouse cursor."}
@@ -23004,8 +23004,8 @@
 {"id": 314157, "section": "3", "name": "addtimesto", "url": "/docs/linux/man/3-addtimesto/", "title": "addtimesto(3)", "description": "QuantLib::CalibrationHelper – liquid market instrument used during calibration"}
 {"id": 314158, "section": "3", "name": "addweekend", "url": "/docs/linux/man/3-addweekend/", "title": "addweekend(3)", "description": "QuantLib::BespokeCalendar – Bespoke calendar."}
 {"id": 314159, "section": "3", "name": "add_clip_rect", "url": "/docs/linux/man/3-add_clip_rect/", "title": "add_clip_rect(3)", "description": "add_clip_rect – Intersects a bitmap's clipping rectangle with the given area. Allegro game programming library."}
-{"id": 314160, "section": "3", "name": "add_mibdir", "url": "/docs/linux/man/3-add_mibdir/", "title": "add_mibdir(3)", "description": "add_mibdir, netsnmp_init_mib, shutdown_mib, netsnmp_read_module, read_mib, read_all_mibs, add_module_replacement, snmp_set_mib_errors, snmp_set_mib_warnings, snmp_set_save_descriptions, read_objid,..."}
-{"id": 314161, "section": "3", "name": "add_module_replacement", "url": "/docs/linux/man/3-add_module_replacement/", "title": "add_module_replacement(3)", "description": "add_mibdir, netsnmp_init_mib, shutdown_mib, netsnmp_read_module, read_mib, read_all_mibs, add_module_replacement, snmp_set_mib_errors, snmp_set_mib_warnings, snmp_set_save_descriptions, read_objid,..."}
+{"id": 314160, "section": "3", "name": "add_mibdir", "url": "/docs/linux/man/3-add_mibdir/", "title": "add_mibdir(3)", "description": "add_mibdir – netsnmp_mib_api functions"}
+{"id": 314161, "section": "3", "name": "add_module_replacement", "url": "/docs/linux/man/3-add_module_replacement/", "title": "add_module_replacement(3)", "description": "add_module_replacement – netsnmp_mib_api functions"}
 {"id": 314162, "section": "3", "name": "addedholidays", "url": "/docs/linux/man/3-addedholidays/", "title": "addedholidays(3)", "description": "QuantLib::Calendar::Impl – abstract base class for calendar implementations"}
 {"id": 314163, "section": "3", "name": "additionalresults", "url": "/docs/linux/man/3-additionalresults/", "title": "additionalresults(3)", "description": "QuantLib::Instrument – Abstract instrument class."}
 {"id": 314164, "section": "3", "name": "additionalresults_", "url": "/docs/linux/man/3-additionalresults_/", "title": "additionalresults_(3)", "description": "QuantLib::Instrument – Abstract instrument class."}
@@ -23972,13 +23972,13 @@
 {"id": 315136, "section": "3", "name": "auparse_goto_field_num", "url": "/docs/linux/man/3-auparse_goto_field_num/", "title": "auparse_goto_field_num(3)", "description": "auparse_goto_field_num – move field cursor to specific field"}
 {"id": 315137, "section": "3", "name": "auparse_goto_record_num", "url": "/docs/linux/man/3-auparse_goto_record_num/", "title": "auparse_goto_record_num(3)", "description": "auparse_goto_record_num – move record cursor to specific record"}
 {"id": 315138, "section": "3", "name": "auparse_init", "url": "/docs/linux/man/3-auparse_init/", "title": "auparse_init(3)", "description": "auparse_init – initialize an instance of the audit parsing library"}
-{"id": 315139, "section": "3", "name": "auparse_interpret_field", "url": "/docs/linux/man/3-auparse_interpret_field/", "title": "auparse_interpret_field(3)", "description": "auparse_interpret_field – get current field's value interpreted"}
+{"id": 315139, "section": "3", "name": "auparse_interpret_field", "url": "/docs/linux/man/3-auparse_interpret_field/", "title": "auparse_interpret_field(3)", "description": "auparse_interpret_field allows access to the interpreted value in the current field of the current record in the current event."}
 {"id": 315140, "section": "3", "name": "auparse_next_event", "url": "/docs/linux/man/3-auparse_next_event/", "title": "auparse_next_event(3)", "description": "auparse_next_event – get the next event"}
 {"id": 315141, "section": "3", "name": "auparse_next_field", "url": "/docs/linux/man/3-auparse_next_field/", "title": "auparse_next_field(3)", "description": "auparse_next_field – move field cursor"}
 {"id": 315142, "section": "3", "name": "auparse_next_record", "url": "/docs/linux/man/3-auparse_next_record/", "title": "auparse_next_record(3)", "description": "auparse_next_record – move record cursor"}
 {"id": 315143, "section": "3", "name": "auparse_node_compare", "url": "/docs/linux/man/3-auparse_node_compare/", "title": "auparse_node_compare(3)", "description": "auparse_node_compare – compares node name values"}
 {"id": 315144, "section": "3", "name": "auparse_normalize", "url": "/docs/linux/man/3-auparse_normalize/", "title": "auparse_normalize(3)", "description": "auparse_normalize – normalize the current event"}
-{"id": 315145, "section": "3", "name": "auparse_normalize_functions", "url": "/docs/linux/man/3-auparse_normalize_functions/", "title": "auparse_normalize_functions(3)", "description": "auparse_normalize_get_event_kind, auparse_normalize_get_action, auparse_normalize_object_kind, auparse_normalize_how, auparse_normalize_session, auparse_normalize_subject_primary, auparse_normalize..."}
+{"id": 315145, "section": "3", "name": "auparse_normalize_functions", "url": "/docs/linux/man/3-auparse_normalize_functions/", "title": "auparse_normalize_functions(3)", "description": "auparse_normalize_functions – After calling the auparse_normalize function, you will probably want to access the audit event data."}
 {"id": 315146, "section": "3", "name": "auparse_reset", "url": "/docs/linux/man/3-auparse_reset/", "title": "auparse_reset(3)", "description": "auparse_reset – reset audit parser instance"}
 {"id": 315147, "section": "3", "name": "auparse_set_escape_mode", "url": "/docs/linux/man/3-auparse_set_escape_mode/", "title": "auparse_set_escape_mode(3)", "description": "auparse_set_escape_mode – choose escape method"}
 {"id": 315148, "section": "3", "name": "auparse_timestamp_compare", "url": "/docs/linux/man/3-auparse_timestamp_compare/", "title": "auparse_timestamp_compare(3)", "description": "auparse_timestamp_compare – compares timestamp values"}

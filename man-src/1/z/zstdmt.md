@@ -5,254 +5,268 @@ name: "zstdmt"
 section: "1"
 letter: "z"
 url: "/docs/linux/man/1-zstdmt/"
-description: "zstd – zstd, zstdmt, unzstd, zstdcat – Compress or decompress .zst files"
+description: "zstd – zstd, zstdmt, unzstd, zstdcat - Compress or decompress .zst files"
 ---
 
-<p> <code>zstd</code> &#8211; zstd, zstdmt, unzstd, zstdcat &#8211; Compress or decompress .zst files </p>
-<h2>SYNOPSIS</h2>
-<p> <code>zstd</code> [<i>OPTIONS</i>] [-|<i>INPUT-FILE</i>] [-o <i>OUTPUT-FILE</i>] </p>
-<p> <code>zstdmt</code> is equivalent to <code>zstd -T0</code> </p>
-<p> <code>unzstd</code> is equivalent to <code>zstd -d</code> </p>
-<p> <code>zstdcat</code> is equivalent to <code>zstd -dcf</code></p>
-<h2>DESCRIPTION</h2>
-<p> <code>zstd</code> is a fast lossless compression algorithm and data compression tool, with command line syntax similar to <code>gzip (1)</code> and <code>xz (1)</code>. It is based on the <code>LZ77</code> family, with further FSE &amp; huff0 entropy stages. <code>zstd</code> offers highly configurable compression speed, with fast modes at &gt; 200 MB/s per core, and strong modes nearing lzma compression ratios. It also features a very fast decoder, with speeds &gt; 500 MB/s per core. </p>
-<p> <code>zstd</code> command line syntax is generally similar to gzip, but features the following differences :</p>
-<dl>
-<dt>&bull;</dt>
-<dd> Source files are preserved by default. It&#8217;s possible to remove them automatically by using the <code>--rm</code> command.</dd>
-<dt>&bull;</dt>
-<dd> When compressing a single file, <code>zstd</code> displays progress notifications and result summary by default. Use <code>-q</code> to turn them off.</dd>
-<dt>&bull;</dt>
-<dd> <code>zstd</code> does not accept input from console, but it properly accepts <code>stdin</code> when it&#8217;s not the console.</dd>
-<dt>&bull;</dt>
-<dd> <code>zstd</code> displays a short help page when command line is an error. Use <code>-q</code> to turn it off.</dd>
+<p><b>zstd</b> - zstd, zstdmt, unzstd, zstdcat - Compress or decompress .zst files</p> <h2>SYNOPSIS</h2>
+<p>zstdmt is equivalent to zstd -T0</p><p>unzstd is equivalent to zstd -d</p><p>zstdcat is equivalent to zstd -dcf</p><h2>DESCRIPTION</h2>
+<p><b>zstd</b> is a fast lossless compression algorithm and data compression tool, with command line syntax similar to <b><a href="/docs/linux/man/1-gzip/">gzip</a></b>(1) and <b><a href="/docs/linux/man/1-xz/">xz</a></b>(1). It is based on the <b>LZ77</b> family, with further FSE &amp; huff0 entropy stages. <b>zstd</b> offers highly configurable compression speed, from fast modes at &gt; 200 MB/s per core, to strong modes with excellent compression ratios. It also features a very fast decoder, with speeds &gt; 500 MB/s per core, which remains roughly stable at all compression settings.</p>
+<p><b>zstd</b> command line syntax is generally similar to gzip, but features the following few differences:</p>
+<ul> <li>Source files are preserved by default. It's possible to remove them automatically by using the <b>--rm</b> command.</li> <li>When compressing a single file, <b>zstd</b> displays progress notifications and result summary by default. Use <b>-q</b> to turn them off.</li> <li><b>zstd</b> displays a short help page when command line is an error. Use <b>-q</b> to turn it off.</li> <li><b>zstd</b> does not accept input from console, though it does accept <b>stdin</b> when it's not the console.</li> <li><b>zstd</b> does not store the input's filename or attributes, only its contents.</li>
+</ul>
+<dl> 
+ 
+
 </dl>
-<p> <code>zstd</code> compresses or decompresses each <i>file</i> according to the selected operation mode. If no <i>files</i> are given or <i>file</i> is <code>--</code>, <code>zstd</code> reads from standard input and writes the processed data to standard output. <code>zstd</code> will refuse to write compressed data to standard output if it is a terminal : it will display an error message and skip the <i>file</i>. Similarly, <code>zstd</code> will refuse to read compressed data from standard input if it is a terminal. </p>
-<p> Unless <code>--stdout</code> or <code>-o</code> is specified, <i>files</i> are written to a new file whose name is derived from the source <i>file</i> name:</p>
-<dl>
-<dt>&bull;</dt>
-<dd> When compressing, the suffix <code>.zst</code> is appended to the source filename to get the target filename.</dd>
-<dt>&bull;</dt>
-<dd> When decompressing, the <code>.zst</code> suffix is removed from the source filename to get the target filename</dd>
+<p><b>zstd</b> processes each <i>file</i> according to the selected operation mode. If no <i>files</i> are given or <i>file</i> is <b>-</b>, <b>zstd</b> reads from standard input and writes the processed data to standard output. <b>zstd</b> will refuse to write compressed data to standard output if it is a terminal: it will display an error message and skip the file. Similarly, <b>zstd</b> will refuse to read compressed data from standard input if it is a terminal.</p>
+<p>Unless <b>--stdout</b> or <b>-o</b> is specified, <i>files</i> are written to a new file whose name is derived from the source <i>file</i> name:</p>
+<ul> <li>When compressing, the suffix <b>.zst</b> is appended to the source filename to get the target filename.</li> <li>When decompressing, the <b>.zst</b> suffix is removed from the source filename to get the target filename</li>
+</ul>
+<dl> 
+ 
+
+</dl> <h3>Concatenation with .zst Files</h3>
+<p>It is possible to concatenate multiple <b>.zst</b> files. <b>zstd</b> will decompress such agglomerated file as if it was a single <b>.zst</b> file.</p> <h2>OPTIONS</h2> <h3>Integer Suffixes and Special Values</h3>
+<p>In most places where an integer argument is expected, an optional suffix is supported to easily indicate large integers. There must be no space between the integer and the suffix.</p>
+<dl> 
+<dt><b>KiB</b></dt> 
+<dd>Multiply the integer by 1,024 (2\^10). <b>Ki</b>, <b>K</b>, and <b>KB</b> are accepted as synonyms for <b>KiB</b>.</dd> 
+<dt><b>MiB</b></dt> 
+<dd>Multiply the integer by 1,048,576 (2\^20). <b>Mi</b>, <b>M</b>, and <b>MB</b> are accepted as synonyms for <b>MiB</b>.</dd>
+</dl> <h3>Operation Mode</h3>
+<p>If multiple operation mode options are given, the last one takes effect.</p>
+<dl> 
+<dt><b>-z</b>, <b>--compress</b></dt> 
+<dd>Compress. This is the default operation mode when no operation mode option is specified and no other operation mode is implied from the command name (for example, <b>unzstd</b> implies <b>--decompress</b>).</dd> 
+<dt><b>-d</b>, <b>--decompress</b>, <b>--uncompress</b></dt> 
+<dd>Decompress.</dd> 
+<dt><b>-t</b>, <b>--test</b></dt> 
+<dd>Test the integrity of compressed <i>files</i>. This option is equivalent to <b>--decompress --stdout &gt; /dev/null</b>, decompressed data is discarded and checksummed for errors. No files are created or removed.</dd> 
+<dt><b>-b#</b></dt> 
+<dd>Benchmark file(s) using compression level <i>#</i>. See <i>BENCHMARK</i> below for a description of this operation.</dd> 
+<dt><b>--train FILES</b></dt> 
+<dd>Use <i>FILES</i> as a training set to create a dictionary. The training set should contain a lot of small files (&gt; 100). See <i>DICTIONARY BUILDER</i> below for a description of this operation.</dd> 
+<dt><b>-l</b>, <b>--list</b></dt> 
+<dd>Display information related to a zstd compressed file, such as size, ratio, and checksum. Some of these fields may not be available. This command's output can be augmented with the <b>-v</b> modifier.</dd>
+</dl> <h3>Operation Modifiers</h3>
+<ul> <li><b>-#</b>: selects <b>#</b> compression level [1-19] (default: 3). Higher compression levels <i>generally</i> produce higher compression ratio at the expense of speed and memory. A rough rule of thumb is that compression speed is expected to be divided by 2 every 2 levels. Technically, each level is mapped to a set of advanced parameters (that can also be modified individually, see below). Because the compressor's behavior highly depends on the content to compress, there's no guarantee of a smooth progression from one level to another.</li> <li><b>--ultra</b>: unlocks high compression levels 20+ (maximum 22), using a lot more memory. Note that decompression will also require more memory when using these levels.</li> <li><b>--fast[=#]</b>: switch to ultra-fast compression levels. If <b>=#</b> is not present, it defaults to <b>1</b>. The higher the value, the faster the compression speed, at the cost of some compression ratio. This setting overwrites compression level if one was set previously. Similarly, if a compression level is set after <b>--fast</b>, it overrides it.</li> <li><b>-T#</b>, <b>--threads=#</b>: Compress using <b>#</b> working threads (default: 1). If <b>#</b> is 0, attempt to detect and use the number of physical CPU cores. In all cases, the nb of threads is capped to <b>ZSTDMT_NBWORKERS_MAX</b>, which is either 64 in 32-bit mode, or 256 for 64-bit environments. This modifier does nothing if <b>zstd</b> is compiled without multithread support.</li> <li><b>--single-thread</b>: Use a single thread for both I/O and compression. As compression is serialized with I/O, this can be slightly slower. Single-thread mode features significantly lower memory usage, which can be useful for systems with limited amount of memory, such as 32-bit systems.</li>
+</ul>
+<dl> 
+ 
+<dd>Note 1: this mode is the only available one when multithread support is disabled.</dd> 
+ 
+<dd>Note 2: this mode is different from <b>-T1</b>, which spawns 1 compression thread in parallel with I/O. Final compressed result is also slightly different from <b>-T1</b>.</dd>
 </dl>
-<h3>Concatenation with .zst files</h3>
-<p> It is possible to concatenate <code>.zst</code> files as is. <code>zstd</code> will decompress such files as if they were a single <code>.zst</code> file.</p>
-<h2>OPTIONS</h2>
-<h3>Integer suffixes and special values</h3>
-<p> In most places where an integer argument is expected, an optional suffix is supported to easily indicate large integers. There must be no space between the integer and the suffix.</p>
-<dl>
-<dt><code>KiB</code></dt>
-<dd> Multiply the integer by 1,024 (2^10). <code>Ki</code>, <code>K</code>, and <code>KB</code> are accepted as synonyms for <code>KiB</code>.</dd>
-<dt><code>MiB</code></dt>
-<dd> Multiply the integer by 1,048,576 (2^20). <code>Mi</code>, <code>M</code>, and <code>MB</code> are accepted as synonyms for <code>MiB</code>.</dd></dl>
-<h3>Operation mode</h3>
-<p> If multiple operation mode options are given, the last one takes effect.</p>
-<dl>
-<dt><code>-z</code>, <code>--compress</code></dt>
-<dd> Compress. This is the default operation mode when no operation mode option is specified and no other operation mode is implied from the command name (for example, <code>unzstd</code> implies <code>--decompress</code>).</dd>
-<dt><code>-d</code>, <code>--decompress</code>, <code>--uncompress</code></dt>
-<dd> Decompress.</dd>
-<dt><code>-t</code>, <code>--test</code></dt>
-<dd> Test the integrity of compressed <i>files</i>. This option is equivalent to <code>--decompress --stdout</code> except that the decompressed data is discarded instead of being written to standard output. No files are created or removed.</dd>
-<dt><code>-b#</code></dt>
-<dd> Benchmark file(s) using compression level #</dd>
-<dt><code>--train FILEs</code></dt>
-<dd> Use FILEs as a training set to create a dictionary. The training set should contain a lot of small files (&gt; 100).</dd>
-<dt><code>-l</code>, <code>--list</code></dt>
-<dd> Display information related to a zstd compressed file, such as size, ratio, and checksum. Some of these fields may not be available. This command can be augmented with the <code>-v</code> modifier.</dd></dl>
-<h3>Operation modifiers</h3>
-<dl>
-<dt>&bull;</dt>
-<dd> <code>-#</code>: <code>#</code> compression level [1-19] (default: 3)</dd>
-<dt>&bull;</dt>
-<dd> <code>--ultra</code>: unlocks high compression levels 20+ (maximum 22), using a lot more memory. Note that decompression will also require more memory when using these levels.</dd>
-<dt>&bull;</dt>
-<dd> <code>--fast[=#]</code>: switch to ultra-fast compression levels. If <code>=#</code> is not present, it defaults to <code>1</code>. The higher the value, the faster the compression speed, at the cost of some compression ratio. This setting overwrites compression level if one was set previously. Similarly, if a compression level is set after <code>--fast</code>, it overrides it.</dd>
-<dt>&bull;</dt>
-<dd> <code>-T#</code>, <code>--threads=#</code>: Compress using <code>#</code> working threads (default: 1). If <code>#</code> is 0, attempt to detect and use the number of physical CPU cores. In all cases, the nb of threads is capped to ZSTDMT_NBWORKERS_MAX==200. This modifier does nothing if <code>zstd</code> is compiled without multithread support.</dd>
-<dt>&bull;</dt>
-<dd> <code>--single-thread</code>: Does not spawn a thread for compression, use a single thread for both I/O and compression. In this mode, compression is serialized with I/O, which is slightly slower. (This is different from <code>-T1</code>, which spawns 1 compression thread in parallel of I/O). This mode is the only one available when multithread support is disabled. Single-thread mode features lower memory usage. Final compressed result is slightly different from <code>-T1</code>.</dd>
-<dt>&bull;</dt>
-<dd> <code>--adapt[=min=#,max=#]</code> : <code>zstd</code> will dynamically adapt compression level to perceived I/O conditions. Compression level adaptation can be observed live by using command <code>-v</code>. Adaptation can be constrained between supplied <code>min</code> and <code>max</code> levels. The feature works when combined with multi-threading and <code>--long</code> mode. It does not work with <code>--single-thread</code>. It sets window size to 8 MB by default (can be changed manually, see <code>wlog</code>). Due to the chaotic nature of dynamic adaptation, compressed result is not reproducible. <i>note</i> : at the time of this writing, <code>--adapt</code> can remain stuck at low speed when combined with multiple worker threads (&gt;=2).</dd>
-<dt>&bull;</dt>
-<dd> <code>--long[=#]</code>: enables long distance matching with <code>#</code> <code>windowLog</code>, if not <code>#</code> is not present it defaults to <code>27</code>. This increases the window size (<code>windowLog</code>) and memory usage for both the compressor and decompressor. This setting is designed to improve the compression ratio for files with long matches at a large distance.</dd>
-<dd> Note: If <code>windowLog</code> is set to larger than 27, <code>--long=windowLog</code> or <code>--memory=windowSize</code> needs to be passed to the decompressor.</dd>
-<dt>&bull;</dt>
-<dd> <code>-D DICT</code>: use <code>DICT</code> as Dictionary to compress or decompress FILE(s)</dd>
-<dt>&bull;</dt>
-<dd> <code>--patch-from FILE</code>: Specify the file to be used as a reference point for zstd&#8217;s diff engine. This is effectively dictionary compression with some convenient parameter selection, namely that windowSize &gt; srcSize.</dd>
-<dd> Note: cannot use both this and -D together Note: <code>--long</code> mode will be automatically activated if chainLog &lt; fileLog (fileLog being the windowLog required to cover the whole file). You can also manually force it. Node: for all levels, you can use --patch-from in --single-thread mode to improve compression ratio at the cost of speed Note: for level 19, you can get increased compression ratio at the cost of speed by specifying <code>--zstd=targetLength=</code> to be something large (i.e 4096), and by setting a large <code>--zstd=chainLog=</code></dd>
-<dt>&bull;</dt>
-<dd> <code>--rsyncable</code> : <code>zstd</code> will periodically synchronize the compression state to make the compressed file more rsync-friendly. There is a negligible impact to compression ratio, and the faster compression levels will see a small compression speed hit. This feature does not work with <code>--single-thread</code>. You probably don&#8217;t want to use it with long range mode, since it will decrease the effectiveness of the synchronization points, but your milage may vary.</dd>
-<dt>&bull;</dt>
-<dd> <code>-C</code>, <code>--[no-]check</code>: add integrity check computed from uncompressed data (default: enabled)</dd>
-<dt>&bull;</dt>
-<dd> <code>--[no-]content-size</code>: enable / disable whether or not the original size of the file is placed in the header of the compressed file. The default option is --content-size (meaning that the original size will be placed in the header).</dd>
-<dt>&bull;</dt>
-<dd> <code>--no-dictID</code>: do not store dictionary ID within frame header (dictionary compression). The decoder will have to rely on implicit knowledge about which dictionary to use, it won&#8217;t be able to check if it&#8217;s correct.</dd>
-<dt>&bull;</dt>
-<dd> <code>-M#</code>, <code>--memory=#</code>: Set a memory usage limit. By default, Zstandard uses 128 MB for decompression as the maximum amount of memory the decompressor is allowed to use, but you can override this manually if need be in either direction (ie. you can increase or decrease it).</dd>
-<dd> This is also used during compression when using with --patch-from=. In this case, this parameter overrides that maximum size allowed for a dictionary. (128 MB).</dd>
-<dt>&bull;</dt>
-<dd> <code>--stream-size=#</code> : Sets the pledged source size of input coming from a stream. This value must be exact, as it will be included in the produced frame header. Incorrect stream sizes will cause an error. This information will be used to better optimize compression parameters, resulting in better and potentially faster compression, especially for smaller source sizes.</dd>
-<dt>&bull;</dt>
-<dd> <code>--size-hint=#</code>: When handling input from a stream, <code>zstd</code> must guess how large the source size will be when optimizing compression parameters. If the stream size is relatively small, this guess may be a poor one, resulting in a higher compression ratio than expected. This feature allows for controlling the guess when needed. Exact guesses result in better compression ratios. Overestimates result in slightly degraded compression ratios, while underestimates may result in significant degradation.</dd>
-<dt>&bull;</dt>
-<dd> <code>-o FILE</code>: save result into <code>FILE</code></dd>
-<dt>&bull;</dt>
-<dd> <code>-f</code>, <code>--force</code>: overwrite output without prompting, and (de)compress symbolic links</dd>
-<dt>&bull;</dt>
-<dd> <code>-c</code>, <code>--stdout</code>: force write to standard output, even if it is the console</dd>
-<dt>&bull;</dt>
-<dd> <code>--[no-]sparse</code>: enable / disable sparse FS support, to make files with many zeroes smaller on disk. Creating sparse files may save disk space and speed up decompression by reducing the amount of disk I/O. default: enabled when output is into a file, and disabled when output is stdout. This setting overrides default and can force sparse mode over stdout.</dd>
-<dt>&bull;</dt>
-<dd> <code>--rm</code>: remove source file(s) after successful compression or decompression. If used in combination with -o, will trigger a confirmation prompt (which can be silenced with -f), as this is a destructive operation.</dd>
-<dt>&bull;</dt>
-<dd> <code>-k</code>, <code>--keep</code>: keep source file(s) after successful compression or decompression. This is the default behavior.</dd>
-<dt>&bull;</dt>
-<dd> <code>-r</code>: operate recursively on directories</dd>
-<dt>&bull;</dt>
-<dd> <code>--filelist FILE</code> read a list of files to process as content from <code>FILE</code>. Format is compatible with <code>ls</code> output, with one file per line.</dd>
-<dt>&bull;</dt>
-<dd> <code>--output-dir-flat DIR</code>: resulting files are stored into target <code>DIR</code> directory, instead of same directory as origin file. Be aware that this command can introduce name collision issues, if multiple files, from different directories, end up having the same name. Collision resolution ensures first file with a given name will be present in <code>DIR</code>, while in combination with <code>-f</code>, the last file will be present instead.</dd>
-<dt>&bull;</dt>
-<dd> <code>--output-dir-mirror DIR</code>: similar to <code>--output-dir-flat</code>, the output files are stored underneath target <code>DIR</code> directory, but this option will replicate input directory hierarchy into output <code>DIR</code>.</dd>
-<dd> If input directory contains &quot;..&quot;, the files in this directory will be ignored. If input directory is an absolute directory (i.e. &quot;/var/tmp/abc&quot;), it will be stored into the &quot;output-dir/var/tmp/abc&quot;. If there are multiple input files or directories, name collision resolution will follow the same rules as <code>--output-dir-flat</code>.</dd>
-<dt>&bull;</dt>
-<dd> <code>--format=FORMAT</code>: compress and decompress in other formats. If compiled with support, zstd can compress to or decompress from other compression algorithm formats. Possibly available options are <code>zstd</code>, <code>gzip</code>, <code>xz</code>, <code>lzma</code>, and <code>lz4</code>. If no such format is provided, <code>zstd</code> is the default.</dd>
-<dt>&bull;</dt>
-<dd> <code>-h</code>/<code>-H</code>, <code>--help</code>: display help/long help and exit</dd>
-<dt>&bull;</dt>
-<dd> <code>-V</code>, <code>--version</code>: display version number and exit. Advanced : <code>-vV</code> also displays supported formats. <code>-vvV</code> also displays POSIX support. <code>-q</code> will only display the version number, suitable for machine reading.</dd>
-<dt>&bull;</dt>
-<dd> <code>-v</code>, <code>--verbose</code>: verbose mode, display more information</dd>
-<dt>&bull;</dt>
-<dd> <code>-q</code>, <code>--quiet</code>: suppress warnings, interactivity, and notifications. specify twice to suppress errors too.</dd>
-<dt>&bull;</dt>
-<dd> <code>--no-progress</code>: do not display the progress bar, but keep all other messages.</dd>
-<dt>&bull;</dt>
-<dd> <code>--show-default-cparams</code>: Shows the default compression parameters that will be used for a particular src file. If the provided src file is not a regular file (eg. named pipe), the cli will just output the default parameters. That is, the parameters that are used when the src size is unknown.</dd>
-<dt>&bull;</dt>
-<dd> <code>&#8212;</code>: All arguments after <code>&#8212;</code> are treated as files</dd>
+<ul> <li><b>--auto-threads={physical,logical} (default: physical)</b>: When using a default amount of threads via <b>-T0</b>, choose the default based on the number of detected physical or logical cores.</li> <li><b>--adapt[=min=#,max=#]</b>: <b>zstd</b> will dynamically adapt compression level to perceived I/O conditions. Compression level adaptation can be observed live by using command <b>-v</b>. Adaptation can be constrained between supplied <b>min</b> and <b>max</b> levels. The feature works when combined with multi-threading and <b>--long</b> mode. It does not work with <b>--single-thread</b>. It sets window size to 8 MiB by default (can be changed manually, see <b>wlog</b>). Due to the chaotic nature of dynamic adaptation, compressed result is not reproducible.</li>
+</ul>
+<dl> 
+ 
+<dd><i>Note</i>: at the time of this writing, <b>--adapt</b> can remain stuck at low speed when combined with multiple worker threads (&gt;=2).</dd>
 </dl>
-<h3>Restricted usage of Environment Variables</h3>
-<p> Using environment variables to set parameters has security implications. Therefore, this avenue is intentionally restricted. Only <code>ZSTD_CLEVEL</code> and <code>ZSTD_NBTHREADS</code> are currently supported. They set the compression level and number of threads to use during compression, respectively. </p>
-<p> <code>ZSTD_CLEVEL</code> can be used to set the level between 1 and 19 (the &quot;normal&quot; range). If the value of <code>ZSTD_CLEVEL</code> is not a valid integer, it will be ignored with a warning message. <code>ZSTD_CLEVEL</code> just replaces the default compression level (<code>3</code>). </p>
-<p> <code>ZSTD_NBTHREADS</code> can be used to set the number of threads <code>zstd</code> will attempt to use during compression. If the value of <code>ZSTD_NBTHREADS</code> is not a valid unsigned integer, it will be ignored with a warning message. &#8216;ZSTD_NBTHREADS<code>has a default value of (</code>1<code>), and is capped at ZSTDMT_NBWORKERS_MAX==200.</code>zstd` must be compiled with multithread support for this to have any effect. </p>
-<p> They can both be overridden by corresponding command line arguments: <code>-#</code> for compression level and <code>-T#</code> for number of compression threads.</p>
-<h2>DICTIONARY BUILDER</h2>
-<p> <code>zstd</code> offers <i>dictionary</i> compression, which greatly improves efficiency on small files and messages. It&#8217;s possible to train <code>zstd</code> with a set of samples, the result of which is saved into a file called a <code>dictionary</code>. Then during compression and decompression, reference the same dictionary, using command <code>-D dictionaryFileName</code>. Compression of small files similar to the sample set will be greatly improved.</p>
-<dl>
-<dt><code>--train FILEs</code></dt>
-<dd> Use FILEs as training set to create a dictionary. The training set should contain a lot of small files (&gt; 100), and weight typically 100x the target dictionary size (for example, 10 MB for a 100 KB dictionary).</dd>
-<dd> Supports multithreading if <code>zstd</code> is compiled with threading support. Additional parameters can be specified with <code>--train-fastcover</code>. The legacy dictionary builder can be accessed with <code>--train-legacy</code>. The cover dictionary builder can be accessed with <code>--train-cover</code>. Equivalent to <code>--train-fastcover=d=8,steps=4</code>.</dd>
-<dt><code>-o file</code></dt>
-<dd> Dictionary saved into <code>file</code> (default name: dictionary).</dd>
-<dt><code>--maxdict=#</code></dt>
-<dd> Limit dictionary to specified size (default: 112640).</dd>
-<dt><code>-#</code></dt>
-<dd> Use <code>#</code> compression level during training (optional). Will generate statistics more tuned for selected compression level, resulting in a <i>small</i> compression ratio improvement for this level.</dd>
-<dt><code>-B#</code></dt>
-<dd> Split input files in blocks of size # (default: no split)</dd>
-<dt><code>--dictID=#</code></dt>
-<dd> A dictionary ID is a locally unique ID that a decoder can use to verify it is using the right dictionary. By default, zstd will create a 4-bytes random number ID. It&#8217;s possible to give a precise number instead. Short numbers have an advantage : an ID &lt; 256 will only need 1 byte in the compressed frame header, and an ID &lt; 65536 will only need 2 bytes. This compares favorably to 4 bytes default. However, it&#8217;s up to the dictionary manager to not assign twice the same ID to 2 different dictionaries.</dd>
-<dt><code>--train-cover[=k#,d=#,steps=#,split=#,shrink[=#]]</code></dt>
-<dd> Select parameters for the default dictionary builder algorithm named cover. If <i>d</i> is not specified, then it tries <i>d</i> = 6 and <i>d</i> = 8. If <i>k</i> is not specified, then it tries <i>steps</i> values in the range [50, 2000]. If <i>steps</i> is not specified, then the default value of 40 is used. If <i>split</i> is not specified or split &lt;= 0, then the default value of 100 is used. Requires that <i>d</i> &lt;= <i>k</i>. If <i>shrink</i> flag is not used, then the default value for <i>shrinkDict</i> of 0 is used. If <i>shrink</i> is not specified, then the default value for <i>shrinkDictMaxRegression</i> of 1 is used.</dd>
-<dd> Selects segments of size <i>k</i> with highest score to put in the dictionary. The score of a segment is computed by the sum of the frequencies of all the subsegments of size <i>d</i>. Generally <i>d</i> should be in the range [6, 8], occasionally up to 16, but the algorithm will run faster with d &lt;= <i>8</i>. Good values for <i>k</i> vary widely based on the input data, but a safe range is [2 * <i>d</i>, 2000]. If <i>split</i> is 100, all input samples are used for both training and testing to find optimal <i>d</i> and <i>k</i> to build dictionary. Supports multithreading if <code>zstd</code> is compiled with threading support. Having <i>shrink</i> enabled takes a truncated dictionary of minimum size and doubles in size until compression ratio of the truncated dictionary is at most <i>shrinkDictMaxRegression%</i> worse than the compression ratio of the largest dictionary.</dd>
-<dd> Examples:</dd>
-<dd> <code>zstd --train-cover FILEs</code></dd>
-<dd> <code>zstd --train-cover=k=50,d=8 FILEs</code></dd>
-<dd> <code>zstd --train-cover=d=8,steps=500 FILEs</code></dd>
-<dd> <code>zstd --train-cover=k=50 FILEs</code></dd>
-<dd> <code>zstd --train-cover=k=50,split=60 FILEs</code></dd>
-<dd> <code>zstd --train-cover=shrink FILEs</code></dd>
-<dd> <code>zstd --train-cover=shrink=2 FILEs</code></dd>
-<dt><code>--train-fastcover[=k#,d=#,f=#,steps=#,split=#,accel=#]</code></dt>
-<dd> Same as cover but with extra parameters <i>f</i> and <i>accel</i> and different default value of split If <i>split</i> is not specified, then it tries <i>split</i> = 75. If <i>f</i> is not specified, then it tries <i>f</i> = 20. Requires that 0 &lt; <i>f</i> &lt; 32. If <i>accel</i> is not specified, then it tries <i>accel</i> = 1. Requires that 0 &lt; <i>accel</i> &lt;= 10. Requires that <i>d</i> = 6 or <i>d</i> = 8.</dd>
-<dd> <i>f</i> is log of size of array that keeps track of frequency of subsegments of size <i>d</i>. The subsegment is hashed to an index in the range [0,2^<i>f</i> &#8211; 1]. It is possible that 2 different subsegments are hashed to the same index, and they are considered as the same subsegment when computing frequency. Using a higher <i>f</i> reduces collision but takes longer.</dd>
-<dd> Examples:</dd>
-<dd> <code>zstd --train-fastcover FILEs</code></dd>
-<dd> <code>zstd --train-fastcover=d=8,f=15,accel=2 FILEs</code></dd>
-<dt><code>--train-legacy[=selectivity=#]</code></dt>
-<dd> Use legacy dictionary builder algorithm with the given dictionary <i>selectivity</i> (default: 9). The smaller the <i>selectivity</i> value, the denser the dictionary, improving its efficiency but reducing its possible maximum size. <code>--train-legacy=s=#</code> is also accepted.</dd>
-<dd> Examples:</dd>
-<dd> <code>zstd --train-legacy FILEs</code></dd>
-<dd> <code>zstd --train-legacy=selectivity=8 FILEs</code></dd></dl>
-<h2>BENCHMARK</h2>
-<dl>
-<dt><code>-b#</code></dt>
-<dd> benchmark file(s) using compression level #</dd>
-<dt><code>-e#</code></dt>
-<dd> benchmark file(s) using multiple compression levels, from <code>-b#</code> to <code>-e#</code> (inclusive)</dd>
-<dt><code>-i#</code></dt>
-<dd> minimum evaluation time, in seconds (default: 3s), benchmark mode only</dd>
-<dt><code>-B#</code>, <code>--block-size=#</code></dt>
-<dd> cut file(s) into independent blocks of size # (default: no block)</dd>
-<dt><code>--priority=rt</code></dt>
-<dd> set process priority to real-time</dd></dl>
-<p> <code>Output Format:</code> CompressionLevel#Filename : IntputSize -&gt; OutputSize (CompressionRatio), CompressionSpeed, DecompressionSpeed </p>
-<p> <code>Methodology:</code> For both compression and decompression speed, the entire input is compressed/decompressed in-memory to measure speed. A run lasts at least 1 sec, so when files are small, they are compressed/decompressed several times per run, in order to improve measurement accuracy.</p>
-<h2>ADVANCED COMPRESSION OPTIONS</h2>
-<h3>--zstd[=options]:</h3>
-<p> <code>zstd</code> provides 22 predefined compression levels. The selected or default predefined compression level can be changed with advanced compression options. The <i>options</i> are provided as a comma-separated list. You may specify only the options you want to change and the rest will be taken from the selected or default compression level. The list of available <i>options</i>:</p>
-<dl>
-<dt><code>strategy</code>=<i>strat</i>, <code>strat</code>=<i>strat</i></dt>
-<dd> Specify a strategy used by a match finder.</dd>
-<dd> There are 9 strategies numbered from 1 to 9, from faster to stronger: 1=ZSTD_fast, 2=ZSTD_dfast, 3=ZSTD_greedy, 4=ZSTD_lazy, 5=ZSTD_lazy2, 6=ZSTD_btlazy2, 7=ZSTD_btopt, 8=ZSTD_btultra, 9=ZSTD_btultra2.</dd>
-<dt><code>windowLog</code>=<i>wlog</i>, <code>wlog</code>=<i>wlog</i></dt>
-<dd> Specify the maximum number of bits for a match distance.</dd>
-<dd> The higher number of increases the chance to find a match which usually improves compression ratio. It also increases memory requirements for the compressor and decompressor. The minimum <i>wlog</i> is 10 (1 KiB) and the maximum is 30 (1 GiB) on 32-bit platforms and 31 (2 GiB) on 64-bit platforms.</dd>
-<dd> Note: If <code>windowLog</code> is set to larger than 27, <code>--long=windowLog</code> or <code>--memory=windowSize</code> needs to be passed to the decompressor.</dd>
-<dt><code>hashLog</code>=<i>hlog</i>, <code>hlog</code>=<i>hlog</i></dt>
-<dd> Specify the maximum number of bits for a hash table.</dd>
-<dd> Bigger hash tables cause less collisions which usually makes compression faster, but requires more memory during compression.</dd>
-<dd> The minimum <i>hlog</i> is 6 (64 B) and the maximum is 30 (1 GiB).</dd>
-<dt><code>chainLog</code>=<i>clog</i>, <code>clog</code>=<i>clog</i></dt>
-<dd> Specify the maximum number of bits for a hash chain or a binary tree.</dd>
-<dd> Higher numbers of bits increases the chance to find a match which usually improves compression ratio. It also slows down compression speed and increases memory requirements for compression. This option is ignored for the ZSTD_fast strategy.</dd>
-<dd> The minimum <i>clog</i> is 6 (64 B) and the maximum is 29 (524 Mib) on 32-bit platforms and 30 (1 Gib) on 64-bit platforms.</dd>
-<dt><code>searchLog</code>=<i>slog</i>, <code>slog</code>=<i>slog</i></dt>
-<dd> Specify the maximum number of searches in a hash chain or a binary tree using logarithmic scale.</dd>
-<dd> More searches increases the chance to find a match which usually increases compression ratio but decreases compression speed.</dd>
-<dd> The minimum <i>slog</i> is 1 and the maximum is &#8216;windowLog&#8217; &#8211; 1.</dd>
-<dt><code>minMatch</code>=<i>mml</i>, <code>mml</code>=<i>mml</i></dt>
-<dd> Specify the minimum searched length of a match in a hash table.</dd>
-<dd> Larger search lengths usually decrease compression ratio but improve decompression speed.</dd>
-<dd> The minimum <i>mml</i> is 3 and the maximum is 7.</dd>
-<dt><code>targetLength</code>=<i>tlen</i>, <code>tlen</code>=<i>tlen</i></dt>
-<dd> The impact of this field vary depending on selected strategy.</dd>
-<dd> For ZSTD_btopt, ZSTD_btultra and ZSTD_btultra2, it specifies the minimum match length that causes match finder to stop searching. A larger <code>targetLength</code> usually improves compression ratio but decreases compression speed. t For ZSTD_fast, it triggers ultra-fast mode when &gt; 0. The value represents the amount of data skipped between match sampling. Impact is reversed : a larger <code>targetLength</code> increases compression speed but decreases compression ratio.</dd>
-<dd> For all other strategies, this field has no impact.</dd>
-<dd> The minimum <i>tlen</i> is 0 and the maximum is 128 Kib.</dd>
-<dt><code>overlapLog</code>=<i>ovlog</i>, <code>ovlog</code>=<i>ovlog</i></dt>
-<dd> Determine <code>overlapSize</code>, amount of data reloaded from previous job. This parameter is only available when multithreading is enabled. Reloading more data improves compression ratio, but decreases speed.</dd>
-<dd> The minimum <i>ovlog</i> is 0, and the maximum is 9. 1 means &quot;no overlap&quot;, hence completely independent jobs. 9 means &quot;full overlap&quot;, meaning up to <code>windowSize</code> is reloaded from previous job. Reducing <i>ovlog</i> by 1 reduces the reloaded amount by a factor 2. For example, 8 means &quot;windowSize/2&quot;, and 6 means &quot;windowSize/8&quot;. Value 0 is special and means &quot;default&quot; : <i>ovlog</i> is automatically determined by <code>zstd</code>. In which case, <i>ovlog</i> will range from 6 to 9, depending on selected <i>strat</i>.</dd>
-<dt><code>ldmHashLog</code>=<i>lhlog</i>, <code>lhlog</code>=<i>lhlog</i></dt>
-<dd> Specify the maximum size for a hash table used for long distance matching.</dd>
-<dd> This option is ignored unless long distance matching is enabled.</dd>
-<dd> Bigger hash tables usually improve compression ratio at the expense of more memory during compression and a decrease in compression speed.</dd>
-<dd> The minimum <i>lhlog</i> is 6 and the maximum is 30 (default: 20).</dd>
-<dt><code>ldmMinMatch</code>=<i>lmml</i>, <code>lmml</code>=<i>lmml</i></dt>
-<dd> Specify the minimum searched length of a match for long distance matching.</dd>
-<dd> This option is ignored unless long distance matching is enabled.</dd>
-<dd> Larger/very small values usually decrease compression ratio.</dd>
-<dd> The minimum <i>lmml</i> is 4 and the maximum is 4096 (default: 64).</dd>
-<dt><code>ldmBucketSizeLog</code>=<i>lblog</i>, <code>lblog</code>=<i>lblog</i></dt>
-<dd> Specify the size of each bucket for the hash table used for long distance matching.</dd>
-<dd> This option is ignored unless long distance matching is enabled.</dd>
-<dd> Larger bucket sizes improve collision resolution but decrease compression speed.</dd>
-<dd> The minimum <i>lblog</i> is 1 and the maximum is 8 (default: 3).</dd>
-<dt><code>ldmHashRateLog</code>=<i>lhrlog</i>, <code>lhrlog</code>=<i>lhrlog</i></dt>
-<dd> Specify the frequency of inserting entries into the long distance matching hash table.</dd>
-<dd> This option is ignored unless long distance matching is enabled.</dd>
-<dd> Larger values will improve compression speed. Deviating far from the default value will likely result in a decrease in compression ratio.</dd>
-<dd> The default value is <code>wlog -- lhlog</code>.</dd></dl>
-<h3>Example</h3>
-<p> The following parameters sets advanced compression options to something similar to predefined level 19 for files bigger than 256 KB: </p>
-<p> <code>--zstd</code>=wlog=23,clog=23,hlog=22,slog=6,mml=3,tlen=48,strat=6</p>
-<h3>-B#:</h3>
-<p> Select the size of each compression job. This parameter is available only when multi-threading is enabled. Default value is <code>4 * windowSize</code>, which means it varies depending on compression level. <code>-B#</code> makes it possible to select a custom value. Note that job size must respect a minimum value which is enforced transparently. This minimum is either 1 MB, or <code>overlapSize</code>, whichever is largest.</p>
-<h2>BUGS</h2>
-<p> Report bugs at: <a rel="nofollow" href="https://github.com/facebook/zstd/issues">https://github.com/facebook/zstd/issues</a></p>
-<h2>AUTHOR</h2>
-<p> Yann Collet </p>
+<dl> 
+<dt>•</dt> 
+<dd><b>--long[=#]</b>: enables long distance matching with <b>#</b> <b>windowLog</b>, if <b>#</b> is not present it defaults to <b>27</b>. This increases the window size (<b>windowLog</b>) and memory usage for both the compressor and decompressor. This setting is designed to improve the compression ratio for files with long matches at a large distance.</dd>
+<dd>Note: If <b>windowLog</b> is set to larger than 27, <b>--long=windowLog</b> or <b>--memory=windowSize</b> needs to be passed to the decompressor.</dd></dl>
+<ul> <li><b>-D DICT</b>: use <b>DICT</b> as Dictionary to compress or decompress FILE(s)</li> <li><b>--patch-from FILE</b>: Specify the file to be used as a reference point for zstd's diff engine. This is effectively dictionary compression with some convenient parameter selection, namely that <i>windowSize</i> &gt; <i>srcSize</i>.</li>
+</ul>
+<dl> 
+ 
+<dd>Note: cannot use both this and <b>-D</b> together.</dd> 
+ 
+<dd>Note: <b>--long</b> mode will be automatically activated if <i>chainLog</i> &lt; <i>fileLog</i> (<i>fileLog</i> being the <i>windowLog</i> required to cover the whole file). You can also manually force it.</dd> 
+ 
+<dd>Note: up to level 15, you can use <b>--patch-from</b> in <b>--single-thread</b> mode to improve compression ratio marginally at the cost of speed. Using '--single-thread' above level 15 will lead to lower compression ratios.</dd> 
+ 
+<dd>Note: for level 19, you can get increased compression ratio at the cost of speed by specifying <b>--zstd=targetLength=</b> to be something large (i.e. 4096), and by setting a large <b>--zstd=chainLog=</b>.</dd>
+</dl>
+<ul> <li><b>--rsyncable</b>: <b>zstd</b> will periodically synchronize the compression state to make the compressed file more rsync-friendly. There is a negligible impact to compression ratio, and a potential impact to compression speed, perceptible at higher speeds, for example when combining <b>--rsyncable</b> with many parallel worker threads. This feature does not work with <b>--single-thread</b>. You probably don't want to use it with long range mode, since it will decrease the effectiveness of the synchronization points, but your mileage may vary.</li> <li><b>-C</b>, <b>--[no-]check</b>: add integrity check computed from uncompressed data (default: enabled)</li> <li><b>--[no-]content-size</b>: enable / disable whether or not the original size of the file is placed in the header of the compressed file. The default option is <b>--content-size</b> (meaning that the original size will be placed in the header).</li> <li><b>--no-dictID</b>: do not store dictionary ID within frame header (dictionary compression). The decoder will have to rely on implicit knowledge about which dictionary to use, it won't be able to check if it's correct.</li> <li><b>-M#</b>, <b>--memory=#</b>: Set a memory usage limit. By default, <b>zstd</b> uses 128 MiB for decompression as the maximum amount of memory the decompressor is allowed to use, but you can override this manually if need be in either direction (i.e. you can increase or decrease it).</li>
+</ul>
+<dl> 
+ 
+<dd>This is also used during compression when using with <b>--patch-from=</b>. In this case, this parameter overrides that maximum size allowed for a dictionary. (128 MiB).</dd> 
+ 
+<dd>Additionally, this can be used to limit memory for dictionary training. This parameter overrides the default limit of 2 GiB. zstd will load training samples up to the memory limit and ignore the rest.</dd>
+</dl>
+<ul> <li><b>--stream-size=#</b>: Sets the pledged source size of input coming from a stream. This value must be exact, as it will be included in the produced frame header. Incorrect stream sizes will cause an error. This information will be used to better optimize compression parameters, resulting in better and potentially faster compression, especially for smaller source sizes.</li> <li><b>--size-hint=#</b>: When handling input from a stream, <b>zstd</b> must guess how large the source size will be when optimizing compression parameters. If the stream size is relatively small, this guess may be a poor one, resulting in a higher compression ratio than expected. This feature allows for controlling the guess when needed. Exact guesses result in better compression ratios. Overestimates result in slightly degraded compression ratios, while underestimates may result in significant degradation.</li> <li><b>--target-compressed-block-size=#</b>: Attempt to produce compressed blocks of approximately this size. This will split larger blocks in order to approach this target. This feature is notably useful for improved latency, when the receiver can leverage receiving early incomplete data. This parameter defines a loose target: compressed blocks will target this size &quot;on average&quot;, but individual blocks can still be larger or smaller. Enabling this feature can decrease compression speed by up to ~10% at level 1. Higher levels will see smaller relative speed regression, becoming invisible at higher settings.</li> <li><b>-f</b>, <b>--force</b>: disable input and output checks. Allows overwriting existing files, input from console, output to stdout, operating on links, block devices, etc. During decompression and when the output destination is stdout, pass-through unrecognized formats as-is.</li> <li><b>-c</b>, <b>--stdout</b>: write to standard output (even if it is the console); keep original files (disable <b>--rm</b>).</li> <li><b>-o FILE</b>: save result into <b>FILE</b>. Note that this operation is in conflict with <b>-c</b>. If both operations are present on the command line, the last expressed one wins.</li> <li><b>--[no-]sparse</b>: enable / disable sparse FS support, to make files with many zeroes smaller on disk. Creating sparse files may save disk space and speed up decompression by reducing the amount of disk I/O. default: enabled when output is into a file, and disabled when output is stdout. This setting overrides default and can force sparse mode over stdout.</li> <li><b>--[no-]pass-through</b> enable / disable passing through uncompressed files as-is. During decompression when pass-through is enabled, unrecognized formats will be copied as-is from the input to the output. By default, pass-through will occur when the output destination is stdout and the force (<b>-f</b>) option is set.</li> <li><b>--rm</b>: remove source file(s) after successful compression or decompression. This command is silently ignored if output is <b>stdout</b>. If used in combination with <b>-o</b>, triggers a confirmation prompt (which can be silenced with <b>-f</b>), as this is a destructive operation.</li> <li><b>-k</b>, <b>--keep</b>: keep source file(s) after successful compression or decompression. This is the default behavior.</li> <li><b>-r</b>: operate recursively on directories. It selects all files in the named directory and all its subdirectories. This can be useful both to reduce command line typing, and to circumvent shell expansion limitations, when there are a lot of files and naming breaks the maximum size of a command line.</li> <li><b>--filelist FILE</b> read a list of files to process as content from <b>FILE</b>. Format is compatible with <b>ls</b> output, with one file per line.</li> <li><b>--output-dir-flat DIR</b>: resulting files are stored into target <b>DIR</b> directory, instead of same directory as origin file. Be aware that this command can introduce name collision issues, if multiple files, from different directories, end up having the same name. Collision resolution ensures first file with a given name will be present in <b>DIR</b>, while in combination with <b>-f</b>, the last file will be present instead.</li> <li><b>--output-dir-mirror DIR</b>: similar to <b>--output-dir-flat</b>, the output files are stored underneath target <b>DIR</b> directory, but this option will replicate input directory hierarchy into output <b>DIR</b>.</li>
+</ul>
+<dl> 
+ 
+<dd>If input directory contains &quot;..&quot;, the files in this directory will be ignored. If input directory is an absolute directory (i.e. &quot;/var/tmp/abc&quot;), it will be stored into the &quot;output-dir/var/tmp/abc&quot;. If there are multiple input files or directories, name collision resolution will follow the same rules as <b>--output-dir-flat</b>.</dd>
+</dl>
+<ul> <li><b>--format=FORMAT</b>: compress and decompress in other formats. If compiled with support, zstd can compress to or decompress from other compression algorithm formats. Possibly available options are <b>zstd</b>, <b>gzip</b>, <b>xz</b>, <b>lzma</b>, and <b>lz4</b>. If no such format is provided, <b>zstd</b> is the default.</li> <li><b>-h</b>/<b>-H</b>, <b>--help</b>: display help/long help and exit</li> <li><b>-V</b>, <b>--version</b>: display version number and immediately exit. note that, since it exits, flags specified after <b>-V</b> are effectively ignored. Advanced: <b>-vV</b> also displays supported formats. <b>-vvV</b> also displays POSIX support. <b>-qV</b> will only display the version number, suitable for machine reading.</li> <li><b>-v</b>, <b>--verbose</b>: verbose mode, display more information</li> <li><b>-q</b>, <b>--quiet</b>: suppress warnings, interactivity, and notifications. specify twice to suppress errors too.</li> <li><b>--no-progress</b>: do not display the progress bar, but keep all other messages.</li> <li><b>--show-default-cparams</b>: shows the default compression parameters that will be used for a particular input file, based on the provided compression level and the input size. If the provided file is not a regular file (e.g. a pipe), this flag will output the parameters used for inputs of unknown size.</li> <li><b>--exclude-compressed</b>: only compress files that are not already compressed.</li> <li><b>--</b>: All arguments after <b>--</b> are treated as files</li>
+</ul>
+<dl> 
+ 
+
+</dl> <h3>gzip Operation Modifiers</h3>
+<p>When invoked via a <b>gzip</b> symlink, <b>zstd</b> will support further options that intend to mimic the <b>gzip</b> behavior:</p>
+<dl> 
+<dt><b>-n</b>, <b>--no-name</b></dt> 
+<dd>do not store the original filename and timestamps when compressing a file. This is the default behavior and hence a no-op.</dd> 
+<dt><b>--best</b></dt> 
+<dd>alias to the option <b>-9</b>.</dd>
+</dl> <h3>Environment Variables</h3>
+<p>Employing environment variables to set parameters has security implications. Therefore, this avenue is intentionally limited. Only <b>ZSTD_CLEVEL</b> and <b>ZSTD_NBTHREADS</b> are currently supported. They set the default compression level and number of threads to use during compression, respectively.</p>
+<p><b>ZSTD_CLEVEL</b> can be used to set the level between 1 and 19 (the &quot;normal&quot; range). If the value of <b>ZSTD_CLEVEL</b> is not a valid integer, it will be ignored with a warning message. <b>ZSTD_CLEVEL</b> just replaces the default compression level (<b>3</b>).</p>
+<p><b>ZSTD_NBTHREADS</b> can be used to set the number of threads <b>zstd</b> will attempt to use during compression. If the value of <b>ZSTD_NBTHREADS</b> is not a valid unsigned integer, it will be ignored with a warning message. <b>ZSTD_NBTHREADS</b> has a default value of (<b>1</b>), and is capped at ZSTDMT_NBWORKERS_MAX==200. <b>zstd</b> must be compiled with multithread support for this variable to have any effect.</p>
+<p>They can both be overridden by corresponding command line arguments: <b>-#</b> for compression level and <b>-T#</b> for number of compression threads.</p> <h2>ADVANCED COMPRESSION OPTIONS</h2>
+<p><b>zstd</b> provides 22 predefined regular compression levels plus the fast levels. A compression level is translated internally into multiple advanced parameters that control the behavior of the compressor (one can observe the result of this translation with <b>--show-default-cparams</b>). These advanced parameters can be overridden using advanced compression options.</p> <h3>--zstd[=options]:</h3>
+<p>The <i>options</i> are provided as a comma-separated list. You may specify only the options you want to change and the rest will be taken from the selected or default compression level. The list of available <i>options</i>:</p>
+<dl> 
+<dt><b>strategy</b>=<i>strat</i>, <b>strat</b>=<i>strat</i></dt> 
+<dd>Specify a strategy used by a match finder.</dd>
+<dd>There are 9 strategies numbered from 1 to 9, from fastest to strongest: 1=<b>ZSTD_fast</b>, 2=<b>ZSTD_dfast</b>, 3=<b>ZSTD_greedy</b>, 4=<b>ZSTD_lazy</b>, 5=<b>ZSTD_lazy2</b>, 6=<b>ZSTD_btlazy2</b>, 7=<b>ZSTD_btopt</b>, 8=<b>ZSTD_btultra</b>, 9=<b>ZSTD_btultra2</b>.</dd></dl>
+<dl> 
+<dt><b>windowLog</b>=<i>wlog</i>, <b>wlog</b>=<i>wlog</i></dt> 
+<dd>Specify the maximum number of bits for a match distance.</dd>
+<dd>The higher number of increases the chance to find a match which usually improves compression ratio. It also increases memory requirements for the compressor and decompressor. The minimum <i>wlog</i> is 10 (1 KiB) and the maximum is 30 (1 GiB) on 32-bit platforms and 31 (2 GiB) on 64-bit platforms.</dd> 
+ 
+<dd>Note: If <b>windowLog</b> is set to larger than 27, <b>--long=windowLog</b> or <b>--memory=windowSize</b> needs to be passed to the decompressor.</dd></dl>
+<dl> 
+<dt><b>hashLog</b>=<i>hlog</i>, <b>hlog</b>=<i>hlog</i></dt> 
+<dd>Specify the maximum number of bits for a hash table.</dd>
+<dd>Bigger hash tables cause fewer collisions which usually makes compression faster, but requires more memory during compression.</dd> 
+ 
+<dd>The minimum <i>hlog</i> is 6 (64 entries / 256 B) and the maximum is 30 (1B entries / 4 GiB).</dd></dl>
+<dl> 
+<dt><b>chainLog</b>=<i>clog</i>, <b>clog</b>=<i>clog</i></dt> 
+<dd>Specify the maximum number of bits for the secondary search structure, whose form depends on the selected <b>strategy</b>.</dd>
+<dd>Higher numbers of bits increases the chance to find a match which usually improves compression ratio. It also slows down compression speed and increases memory requirements for compression. This option is ignored for the <b>ZSTD_fast</b> <b>strategy</b>, which only has the primary hash table.</dd> 
+ 
+<dd>The minimum <i>clog</i> is 6 (64 entries / 256 B) and the maximum is 29 (512M entries / 2 GiB) on 32-bit platforms and 30 (1B entries / 4 GiB) on 64-bit platforms.</dd></dl>
+<dl> 
+<dt><b>searchLog</b>=<i>slog</i>, <b>slog</b>=<i>slog</i></dt> 
+<dd>Specify the maximum number of searches in a hash chain or a binary tree using logarithmic scale.</dd>
+<dd>More searches increases the chance to find a match which usually increases compression ratio but decreases compression speed.</dd> 
+ 
+<dd>The minimum <i>slog</i> is 1 and the maximum is 'windowLog' - 1.</dd></dl>
+<dl> 
+<dt><b>minMatch</b>=<i>mml</i>, <b>mml</b>=<i>mml</i></dt> 
+<dd>Specify the minimum searched length of a match in a hash table.</dd>
+<dd>Larger search lengths usually decrease compression ratio but improve decompression speed.</dd> 
+ 
+<dd>The minimum <i>mml</i> is 3 and the maximum is 7.</dd></dl>
+<dl> 
+<dt><b>targetLength</b>=<i>tlen</i>, <b>tlen</b>=<i>tlen</i></dt> 
+<dd>The impact of this field vary depending on selected strategy.</dd>
+<dd>For <b>ZSTD_btopt</b>, <b>ZSTD_btultra</b> and <b>ZSTD_btultra2</b>, it specifies the minimum match length that causes match finder to stop searching. A larger <b>targetLength</b> usually improves compression ratio but decreases compression speed.</dd> 
+ 
+<dd>For <b>ZSTD_fast</b>, it triggers ultra-fast mode when &gt; 0. The value represents the amount of data skipped between match sampling. Impact is reversed: a larger <b>targetLength</b> increases compression speed but decreases compression ratio.</dd> 
+ 
+<dd>For all other strategies, this field has no impact.</dd> 
+ 
+<dd>The minimum <i>tlen</i> is 0 and the maximum is 128 KiB.</dd></dl>
+<dl> 
+<dt><b>overlapLog</b>=<i>ovlog</i>, <b>ovlog</b>=<i>ovlog</i></dt> 
+<dd>Determine <b>overlapSize</b>, amount of data reloaded from previous job. This parameter is only available when multithreading is enabled. Reloading more data improves compression ratio, but decreases speed.</dd>
+<dd>The minimum <i>ovlog</i> is 0, and the maximum is 9. 1 means &quot;no overlap&quot;, hence completely independent jobs. 9 means &quot;full overlap&quot;, meaning up to <b>windowSize</b> is reloaded from previous job. Reducing <i>ovlog</i> by 1 reduces the reloaded amount by a factor 2. For example, 8 means &quot;windowSize/2&quot;, and 6 means &quot;windowSize/8&quot;. Value 0 is special and means &quot;default&quot;: <i>ovlog</i> is automatically determined by <b>zstd</b>. In which case, <i>ovlog</i> will range from 6 to 9, depending on selected <i>strat</i>.</dd></dl>
+<dl> 
+<dt><b>ldmHashLog</b>=<i>lhlog</i>, <b>lhlog</b>=<i>lhlog</i></dt> 
+<dd>Specify the maximum size for a hash table used for long distance matching.</dd>
+<dd>This option is ignored unless long distance matching is enabled.</dd> 
+ 
+<dd>Bigger hash tables usually improve compression ratio at the expense of more memory during compression and a decrease in compression speed.</dd> 
+ 
+<dd>The minimum <i>lhlog</i> is 6 and the maximum is 30 (default: 20).</dd></dl>
+<dl> 
+<dt><b>ldmMinMatch</b>=<i>lmml</i>, <b>lmml</b>=<i>lmml</i></dt> 
+<dd>Specify the minimum searched length of a match for long distance matching.</dd>
+<dd>This option is ignored unless long distance matching is enabled.</dd> 
+ 
+<dd>Larger/very small values usually decrease compression ratio.</dd> 
+ 
+<dd>The minimum <i>lmml</i> is 4 and the maximum is 4096 (default: 64).</dd></dl>
+<dl> 
+<dt><b>ldmBucketSizeLog</b>=<i>lblog</i>, <b>lblog</b>=<i>lblog</i></dt> 
+<dd>Specify the size of each bucket for the hash table used for long distance matching.</dd>
+<dd>This option is ignored unless long distance matching is enabled.</dd> 
+ 
+<dd>Larger bucket sizes improve collision resolution but decrease compression speed.</dd> 
+ 
+<dd>The minimum <i>lblog</i> is 1 and the maximum is 8 (default: 3).</dd></dl>
+<dl> 
+<dt><b>ldmHashRateLog</b>=<i>lhrlog</i>, <b>lhrlog</b>=<i>lhrlog</i></dt> 
+<dd>Specify the frequency of inserting entries into the long distance matching hash table.</dd>
+<dd>This option is ignored unless long distance matching is enabled.</dd> 
+ 
+<dd>Larger values will improve compression speed. Deviating far from the default value will likely result in a decrease in compression ratio.</dd> 
+ 
+<dd>The default value is <b>wlog - lhlog</b>.</dd></dl> <h3>Example</h3>
+<p>The following parameters sets advanced compression options to something similar to predefined level 19 for files bigger than 256 KB:</p>
+<p><b>--zstd</b>=wlog=23,clog=23,hlog=22,slog=6,mml=3,tlen=48,strat=6</p> <h3>-B#:</h3>
+<p>Specify the size of each compression job. This parameter is only available when multi-threading is enabled. Each compression job is run in parallel, so this value indirectly impacts the nb of active threads. Default job size varies depending on compression level (generally <b>4 * windowSize</b>). <b>-B#</b> makes it possible to manually select a custom size. Note that job size must respect a minimum value which is enforced transparently. This minimum is either 512 KB, or <b>overlapSize</b>, whichever is largest. Different job sizes will lead to non-identical compressed frames.</p> <h2>DICTIONARY BUILDER</h2>
+<p><b>zstd</b> offers <i>dictionary</i> compression, which greatly improves efficiency on small files and messages. It's possible to train <b>zstd</b> with a set of samples, the result of which is saved into a file called a <b>dictionary</b>. Then, during compression and decompression, reference the same dictionary, using command <b>-D dictionaryFileName</b>. Compression of small files similar to the sample set will be greatly improved.</p>
+<dl> 
+<dt><b>--train FILEs</b></dt> 
+<dd>Use FILEs as training set to create a dictionary. The training set should ideally contain a lot of samples (&gt; 100), and weight typically 100x the target dictionary size (for example, ~10 MB for a 100 KB dictionary). <b>--train</b> can be combined with <b>-r</b> to indicate a directory rather than listing all the files, which can be useful to circumvent shell expansion limits.</dd>
+<dd>Since dictionary compression is mostly effective for small files, the expectation is that the training set will only contain small files. In the case where some samples happen to be large, only the first 128 KiB of these samples will be used for training.</dd> 
+ 
+<dd><b>--train</b> supports multithreading if <b>zstd</b> is compiled with threading support (default). Additional advanced parameters can be specified with <b>--train-fastcover</b>. The legacy dictionary builder can be accessed with <b>--train-legacy</b>. The slower cover dictionary builder can be accessed with <b>--train-cover</b>. Default <b>--train</b> is equivalent to <b>--train-fastcover=d=8,steps=4</b>.</dd></dl>
+<dl> 
+<dt><b>-o FILE</b></dt> 
+<dd>Dictionary saved into <b>FILE</b> (default name: dictionary).</dd> 
+<dt><b>--maxdict=#</b></dt> 
+<dd>Limit dictionary to specified size (default: 112640 bytes). As usual, quantities are expressed in bytes by default, and it's possible to employ suffixes (like <b>KB</b> or <b>MB</b>) to specify larger values.</dd> 
+<dt><b>-#</b></dt> 
+<dd>Use <b>#</b> compression level during training (optional). Will generate statistics more tuned for selected compression level, resulting in a <i>small</i> compression ratio improvement for this level.</dd> 
+<dt><b>-B#</b></dt> 
+<dd>Split input files into blocks of size # (default: no split)</dd> 
+<dt><b>-M#</b>, <b>--memory=#</b></dt> 
+<dd>Limit the amount of sample data loaded for training (default: 2 GB). Note that the default (2 GB) is also the maximum. This parameter can be useful in situations where the training set size is not well controlled and could be potentially very large. Since speed of the training process is directly correlated to the size of the training sample set, a smaller sample set leads to faster training.</dd>
+<dd>In situations where the training set is larger than maximum memory, the CLI will randomly select samples among the available ones, up to the maximum allowed memory budget. This is meant to improve dictionary relevance by mitigating the potential impact of clustering, such as selecting only files from the beginning of a list sorted by modification date, or sorted by alphabetical order. The randomization process is deterministic, so training of the same list of files with the same parameters will lead to the creation of the same dictionary.</dd></dl>
+<dl> 
+<dt><b>--dictID=#</b></dt> 
+<dd>A dictionary ID is a locally unique ID. The decoder will use this value to verify it is using the right dictionary. By default, zstd will create a 4-bytes random number ID. It's possible to provide an explicit number ID instead. It's up to the dictionary manager to not assign twice the same ID to 2 different dictionaries. Note that short numbers have an advantage: an ID &lt; 256 will only need 1 byte in the compressed frame header, and an ID &lt; 65536 will only need 2 bytes. This compares favorably to 4 bytes default.</dd>
+<dd>Note that RFC8878 reserves IDs less than 32768 and greater than or equal to 2\^31, so they should not be used in public.</dd></dl>
+<dl> 
+<dt><b>--train-cover[=k#,d=#,steps=#,split=#,shrink[=#]]</b></dt> 
+<dd>Select parameters for the default dictionary builder algorithm named cover. If <i>d</i> is not specified, then it tries <i>d</i> = 6 and <i>d</i> = 8. If <i>k</i> is not specified, then it tries <i>steps</i> values in the range [50, 2000]. If <i>steps</i> is not specified, then the default value of 40 is used. If <i>split</i> is not specified or split &lt;= 0, then the default value of 100 is used. Requires that <i>d</i> &lt;= <i>k</i>. If <i>shrink</i> flag is not used, then the default value for <i>shrinkDict</i> of 0 is used. If <i>shrink</i> is not specified, then the default value for <i>shrinkDictMaxRegression</i> of 1 is used.</dd>
+<dd>Selects segments of size <i>k</i> with highest score to put in the dictionary. The score of a segment is computed by the sum of the frequencies of all the subsegments of size <i>d</i>. Generally <i>d</i> should be in the range [6, 8], occasionally up to 16, but the algorithm will run faster with d &lt;= <i>8</i>. Good values for <i>k</i> vary widely based on the input data, but a safe range is [2 * <i>d</i>, 2000]. If <i>split</i> is 100, all input samples are used for both training and testing to find optimal <i>d</i> and <i>k</i> to build dictionary. Supports multithreading if <b>zstd</b> is compiled with threading support. Having <i>shrink</i> enabled takes a truncated dictionary of minimum size and doubles in size until compression ratio of the truncated dictionary is at most <i>shrinkDictMaxRegression%</i> worse than the compression ratio of the largest dictionary.</dd> 
+ 
+<dd>Examples:</dd> 
+ 
+<dd><b>zstd --train-cover FILEs</b></dd> 
+ 
+<dd><b>zstd --train-cover=k=50,d=8 FILEs</b></dd> 
+ 
+<dd><b>zstd --train-cover=d=8,steps=500 FILEs</b></dd> 
+ 
+<dd><b>zstd --train-cover=k=50 FILEs</b></dd> 
+ 
+<dd><b>zstd --train-cover=k=50,split=60 FILEs</b></dd> 
+ 
+<dd><b>zstd --train-cover=shrink FILEs</b></dd> 
+ 
+<dd><b>zstd --train-cover=shrink=2 FILEs</b></dd></dl>
+<dl> 
+<dt><b>--train-fastcover[=k#,d=#,f=#,steps=#,split=#,accel=#]</b></dt> 
+<dd>Same as cover but with extra parameters <i>f</i> and <i>accel</i> and different default value of split If <i>split</i> is not specified, then it tries <i>split</i> = 75. If <i>f</i> is not specified, then it tries <i>f</i> = 20. Requires that 0 &lt; <i>f</i> &lt; 32. If <i>accel</i> is not specified, then it tries <i>accel</i> = 1. Requires that 0 &lt; <i>accel</i> &lt;= 10. Requires that <i>d</i> = 6 or <i>d</i> = 8.</dd>
+<dd><i>f</i> is log of size of array that keeps track of frequency of subsegments of size <i>d</i>. The subsegment is hashed to an index in the range [0,2^<i>f</i> - 1]. It is possible that 2 different subsegments are hashed to the same index, and they are considered as the same subsegment when computing frequency. Using a higher <i>f</i> reduces collision but takes longer.</dd> 
+ 
+<dd>Examples:</dd> 
+ 
+<dd><b>zstd --train-fastcover FILEs</b></dd> 
+ 
+<dd><b>zstd --train-fastcover=d=8,f=15,accel=2 FILEs</b></dd></dl>
+<dl> 
+<dt><b>--train-legacy[=selectivity=#]</b></dt> 
+<dd>Use legacy dictionary builder algorithm with the given dictionary <i>selectivity</i> (default: 9). The smaller the <i>selectivity</i> value, the denser the dictionary, improving its efficiency but reducing its achievable maximum size. <b>--train-legacy=s=#</b> is also accepted.</dd>
+<dd>Examples:</dd> 
+ 
+<dd><b>zstd --train-legacy FILEs</b></dd> 
+ 
+<dd><b>zstd --train-legacy=selectivity=8 FILEs</b></dd></dl> <h2>BENCHMARK</h2>
+<p>The <b>zstd</b> CLI provides a benchmarking mode that can be used to easily find suitable compression parameters, or alternatively to benchmark a computer's performance. <b>zstd -b [FILE(s)]</b> will benchmark <b>zstd</b> for both compression and decompression using default compression level. Note that results are very dependent on the content being compressed. It's possible to pass multiple files to the benchmark, and even a directory with <b>-r DIRECTORY</b>. When no <b>FILE</b> is provided, the benchmark will use a procedurally generated <b>lorem ipsum</b> text.</p>
+<ul> <li><b>-b#</b>: benchmark file(s) using compression level #</li> <li><b>-e#</b>: benchmark file(s) using multiple compression levels, from <b>-b#</b> to <b>-e#</b> (inclusive)</li> <li><b>-d</b>: benchmark decompression speed only (requires providing a zstd-compressed content)</li> <li><b>-i#</b>: minimum evaluation time, in seconds (default: 3s), benchmark mode only</li> <li><b>-B#</b>, <b>--block-size=#</b>: cut file(s) into independent chunks of size # (default: no chunking)</li> <li><b>-S</b>: output one benchmark result per input file (default: consolidated result)</li> <li><b>-D dictionary</b> benchmark using dictionary</li> <li><b>--priority=rt</b>: set process priority to real-time (Windows)</li>
+</ul>
+<dl> 
+ 
+
+</dl>
+<p>Beyond compression levels, benchmarking is also compatible with other parameters, such as number of threads (<b>-T#</b>), advanced compression parameters (<b>--zstd=###</b>), dictionary compression (<b>-D dictionary</b>), or even disabling checksum verification for example.</p>
+<p><b>Output Format:</b> CompressionLevel#Filename: InputSize -&gt; OutputSize (CompressionRatio), CompressionSpeed, DecompressionSpeed</p>
+<p><b>Methodology:</b> For speed measurement, the entire input is compressed/decompressed in-memory to measure speed. A run lasts at least 1 sec, so when files are small, they are compressed/decompressed several times per run, in order to improve measurement accuracy.</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-zstdgrep/">zstdgrep</a></b>(1), <b><a href="/docs/linux/man/1-zstdless/">zstdless</a></b>(1), <b><a href="/docs/linux/man/1-gzip/">gzip</a></b>(1), <b><a href="/docs/linux/man/1-xz/">xz</a></b>(1)</p>
+<p>The <i>zstandard</i> format is specified in Y. Collet, &quot;Zstandard Compression and the 'application/zstd' Media Type&quot;, https://www.ietf.org/rfc/rfc8878.txt, Internet RFC 8878 (February 2021).</p> <h2>BUGS</h2>
+<p>Report bugs at: https://github.com/facebook/zstd/issues</p> <h2>AUTHOR</h2>
+<p>Yann Collet</p>
