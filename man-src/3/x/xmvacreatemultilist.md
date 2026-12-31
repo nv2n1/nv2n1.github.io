@@ -4,33 +4,30 @@ name: "xmvacreatemultilist"
 section: "3"
 letter: "x"
 url: "/docs/linux/man/3-xmvacreatemultilist/"
-description: "XmVaCreateMultiList, XmVaCreateManagedMultiList — A MultiList widget convenience creation functions."
+description: "XmVaCreateMultiList, XmVaCreateManagedMultiList – A MultiList widget convenience creation functions. \"XmVaCreateToggleMultiList\" \"XmVaCreateManagedMultiList\" \"creation functions\" \"XmVaCreateMultiList\""
 ---
 
-<p><code>XmVaCreateMultiList</code>, <code>XmVaCreateManagedMultiList</code> &#8212; A MultiList widget convenience creation functions.</p>
-<h2>Synopsis</h2>
-<pre>#include &lt;Xm/MultiList.h&gt;
-<code>Widget XmVaCreateMultiList</code>(
-<code>Widget parent</code>,
-<code>String name</code>,
+<p><b>XmVaCreateMultiList</b>, <b>XmVaCreateManagedMultiList</b> – A MultiList widget convenience creation functions. &quot;XmVaCreateToggleMultiList&quot; &quot;XmVaCreateManagedMultiList&quot; &quot;creation functions&quot; &quot;XmVaCreateMultiList&quot;</p> <h2>SYNOPSIS</h2>
+<pre><code>#include &lt;Xm/MultiList.h&gt;
+Widget XmVaCreateMultiList(
+Widget parent,
+String name,
 ...);
-<code>Widget XmVaCreateManagedMultiList</code>(
-<code>Widget parent</code>,
-<code>String name</code>,
-...);</pre>
-<h2>Description</h2>
-<p>These functions create an instance of a ToggleButtonGadget widget and returns the associated widget ID. These routines use the ANSI C variable-length argument list (<i>varargs</i>) calling convention. </p>
-<p> The <code>XmVaCreateMultiList</code> function is a convenience routine that calls <code>XtCreateWidget</code>. </p>
-<p> The <code>XmVaCreateMultiList</code> function is a convenience routine that calls <code>XtCreateManagedWidget</code>. </p>
-<dl COMPACT>
-<dt><i>parent</i></dt>
-<dd>Specifies the parent widget ID.</dd>
-<dt><i>name</i></dt>
-<dd>Specifies the name of the created widget.</dd>
-<dt><i>&#8230;</i></dt>
-<dd>Specifies the variable argument list to override the resource defaults.</dd></dl>
-<p> For a complete definition of MultiList and its associated resources, see <code><a href="/docs/linux/man/3-xmmultilist/">XmMultiList</a></code>(3).</p>
-<h2>Return</h2>
-<p>Returns the MultiList widget ID.</p>
-<h2>Related</h2>
-<p><code><a href="/docs/linux/man/3-xmmultilist/">XmMultiList</a></code>(3), <code>XmCreateMultiList</code>(3), <code><a href="/docs/linux/man/3-xtcreatewidget/">XtCreateWidget</a></code>(3), and <code><a href="/docs/linux/man/3-xtcreatemanagedwidget/">XtCreateManagedWidget</a></code>(3).</p>
+Widget XmVaCreateManagedMultiList(
+Widget parent,
+String name,
+...);</code></pre><h2>DESCRIPTION</h2>
+<p>These functions create an instance of a ToggleButtonGadget widget and returns the associated widget ID. These routines use the ANSI C variable-length argument list (<i>varargs</i>) calling convention.</p>
+<p>The <b>XmVaCreateMultiList</b> function is a convenience routine that calls <b>XtCreateWidget</b>.</p>
+<p>The <b>XmVaCreateMultiList</b> function is a convenience routine that calls <b>XtCreateManagedWidget</b>.</p>
+<dl> 
+<dt><i>parent</i></dt> 
+<dd>Specifies the parent widget ID.</dd> 
+<dt><i>name</i></dt> 
+<dd>Specifies the name of the created widget.</dd> 
+<dt><i>...</i></dt> 
+<dd>Specifies the variable argument list to override the resource defaults.</dd>
+</dl>
+<p>For a complete definition of MultiList and its associated resources, see <b><a href="/docs/linux/man/3-xmmultilist/">XmMultiList</a></b>(3).</p> <h2>RETURN</h2>
+<p>Returns the MultiList widget ID.</p> <h2>RELATED</h2>
+<p><b><a href="/docs/linux/man/3-xmmultilist/">XmMultiList</a></b>(3), <b>XmCreateMultiList</b>(3), <b><a href="/docs/linux/man/3-xtcreatewidget/">XtCreateWidget</a></b>(3), and <b><a href="/docs/linux/man/3-xtcreatemanagedwidget/">XtCreateManagedWidget</a></b>(3).</p>
