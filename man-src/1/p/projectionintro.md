@@ -4,7 +4,7 @@ name: "projectionintro"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-projectionintro/"
-description: "projectionintro"
+description: "projectionintro(1) Linux manual page"
 ---
 
 <h2>Projections and spatial transformations in GRASS</h2> <h3>Projection management in general</h3>
