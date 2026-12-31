@@ -457,7 +457,7 @@
 {"id": 291384, "section": "1", "name": "apt-java-1-6-0-openjdk", "url": "/docs/linux/man/1-apt-java-1-6-0-openjdk/", "title": "apt-java-1-6-0-openjdk(1)", "description": ""}
 {"id": 291385, "section": "1", "name": "apt-java-1-7-0-openjdk-1-7-0-131-2-6-9-0-el7_3-x86_64", "url": "/docs/linux/man/1-apt-java-1-7-0-openjdk-1-7-0-131-2-6-9-0-el7_3-x86_64/", "title": "apt-java-1-7-0-openjdk-1-7-0-131-2-6-9-0-el7_3-x86_64(1)", "description": "apt – annotation processing tool"}
 {"id": 291386, "section": "1", "name": "apt-java-1", "url": "/docs/linux/man/1-apt-java-1/", "title": "apt-java-1(1)", "description": "apt – annotation processing tool"}
-{"id": 291387, "section": "1", "name": "apt-mirror", "url": "/docs/linux/man/1-apt-mirror/", "title": "apt-mirror(1)", "description": ""}
+{"id": 291387, "section": "1", "name": "apt-mirror", "url": "/docs/linux/man/1-apt-mirror/", "title": "apt-mirror(1)", "description": "apt-mirror – apt sources mirroring tool"}
 {"id": 291388, "section": "1", "name": "apt-sortpkgs", "url": "/docs/linux/man/1-apt-sortpkgs/", "title": "apt-sortpkgs(1)", "description": "apt-sortpkgs – Utility to sort package index files"}
 {"id": 291389, "section": "1", "name": "apt-transport-http", "url": "/docs/linux/man/1-apt-transport-http/", "title": "apt-transport-http(1)", "description": "apt-transport-http – APT transport for downloading via the Hypertext Transfer Protocol (HTTP)"}
 {"id": 291390, "section": "1", "name": "apt-transport-https", "url": "/docs/linux/man/1-apt-transport-https/", "title": "apt-transport-https(1)", "description": "apt-transport-https – APT transport for downloading via the HTTP Secure protocol (HTTPS)"}
@@ -482,7 +482,7 @@
 {"id": 291410, "section": "1", "name": "arch", "url": "/docs/linux/man/1-arch/", "title": "arch(1)", "description": "arch – print machine hardware name (same as uname -m)"}
 {"id": 291411, "section": "1", "name": "archdetect", "url": "/docs/linux/man/1-archdetect/", "title": "archdetect(1)", "description": "archdetect – detect hardware architecture"}
 {"id": 291412, "section": "1", "name": "archivemail", "url": "/docs/linux/man/1-archivemail/", "title": "archivemail(1)", "description": "archivemail – archive and compress your old email"}
-{"id": 291413, "section": "1", "name": "archivemount", "url": "/docs/linux/man/1-archivemount/", "title": "archivemount(1)", "description": "archivemount – mounts an archive for access as a file system"}
+{"id": 291413, "section": "1", "name": "archivemount", "url": "/docs/linux/man/1-archivemount/", "title": "archivemount(1)", "description": "archivemount – mount an archive for access as a filesystem"}
 {"id": 291414, "section": "1", "name": "archmage", "url": "/docs/linux/man/1-archmage/", "title": "archmage(1)", "description": "archmage – CHM(Compiled HTML) Decompressor."}
 {"id": 291415, "section": "1", "name": "arcinfo", "url": "/docs/linux/man/1-arcinfo/", "title": "arcinfo(1)", "description": "arcinfo – ARC Info"}
 {"id": 291416, "section": "1", "name": "arckill", "url": "/docs/linux/man/1-arckill/", "title": "arckill(1)", "description": "arckill – ARC Kill"}
@@ -501,9 +501,9 @@
 {"id": 291429, "section": "1", "name": "arcsync", "url": "/docs/linux/man/1-arcsync/", "title": "arcsync(1)", "description": "arcsync – ARC Synchronize"}
 {"id": 291430, "section": "1", "name": "arctest", "url": "/docs/linux/man/1-arctest/", "title": "arctest(1)", "description": "arctest – ARC Test Suite"}
 {"id": 291431, "section": "1", "name": "arcwsrf", "url": "/docs/linux/man/1-arcwsrf/", "title": "arcwsrf(1)", "description": "arcwsrf – run WSRF query against service"}
-{"id": 291432, "section": "1", "name": "ardour", "url": "/docs/linux/man/1-ardour/", "title": "ardour(1)", "description": "ardour – a digital audio workstation"}
+{"id": 291432, "section": "1", "name": "ardour", "url": "/docs/linux/man/1-ardour/", "title": "ardour(1)", "description": "Ardour – digital audio workstation"}
 {"id": 291433, "section": "1", "name": "ardour3", "url": "/docs/linux/man/1-ardour3/", "title": "ardour3(1)", "description": "ardour – a digital audio workstation"}
-{"id": 291434, "section": "1", "name": "arduino", "url": "/docs/linux/man/1-arduino/", "title": "arduino(1)", "description": ""}
+{"id": 291434, "section": "1", "name": "arduino", "url": "/docs/linux/man/1-arduino/", "title": "arduino(1)", "description": "arduino – Integrated development environment for Arduino boards"}
 {"id": 291435, "section": "1", "name": "arecord", "url": "/docs/linux/man/1-arecord/", "title": "arecord(1)", "description": "arecord, aplay – command-line sound recorder and player for ALSA soundcard driver"}
 {"id": 291436, "section": "1", "name": "arecordmidi", "url": "/docs/linux/man/1-arecordmidi/", "title": "arecordmidi(1)", "description": "arecordmidi – record Standard MIDI Files"}
 {"id": 291438, "section": "1", "name": "aria2c", "url": "/docs/linux/man/1-aria2c/", "title": "aria2c(1)", "description": "aria2c – The ultra fast download utility"}
@@ -558,7 +558,7 @@
 {"id": 291510, "section": "1", "name": "aseqdump", "url": "/docs/linux/man/1-aseqdump/", "title": "aseqdump(1)", "description": "aseqdump – show the events received at an ALSA sequencer port"}
 {"id": 291511, "section": "1", "name": "aseqnet", "url": "/docs/linux/man/1-aseqnet/", "title": "aseqnet(1)", "description": "aseqnet – ALSA sequencer connectors over network"}
 {"id": 291512, "section": "1", "name": "asfxload", "url": "/docs/linux/man/1-asfxload/", "title": "asfxload(1)", "description": "sfxload, asfxload – load a SoundFont file on the Emux WaveTable"}
-{"id": 291513, "section": "1", "name": "asip-status", "url": "/docs/linux/man/1-asip-status/", "title": "asip-status(1)", "description": "asip-status.pl – Queries AFP servers for their capabilities"}
+{"id": 291513, "section": "1", "name": "asip-status", "url": "/docs/linux/man/1-asip-status/", "title": "asip-status(1)", "description": "asip-status – Queries an AFP server for its capabilities"}
 {"id": 291514, "section": "1", "name": "askmara", "url": "/docs/linux/man/1-askmara/", "title": "askmara(1)", "description": "askmara – do simple dns queries"}
 {"id": 291515, "section": "1", "name": "asl", "url": "/docs/linux/man/1-asl/", "title": "asl(1)", "description": "asl – cross assembler for microprocessors and -controllers"}
 {"id": 291516, "section": "1", "name": "asn1coding", "url": "/docs/linux/man/1-asn1coding/", "title": "asn1coding(1)", "description": "asn1Coding – ASN.1 DER encoder"}
@@ -604,11 +604,11 @@
 {"id": 291558, "section": "1", "name": "attr", "url": "/docs/linux/man/1-attr/", "title": "attr(1)", "description": "attr – extended attributes on filesystem objects"}
 {"id": 291559, "section": "1", "name": "audacious", "url": "/docs/linux/man/1-audacious/", "title": "audacious(1)", "description": "audacious – an advanced audio player."}
 {"id": 291560, "section": "1", "name": "audacious2", "url": "/docs/linux/man/1-audacious2/", "title": "audacious2(1)", "description": "audacious2 – an advanced audio player."}
-{"id": 291561, "section": "1", "name": "audacity", "url": "/docs/linux/man/1-audacity/", "title": "audacity(1)", "description": "audacity – Graphical cross-platform audio editor"}
+{"id": 291561, "section": "1", "name": "audacity", "url": "/docs/linux/man/1-audacity/", "title": "audacity(1)", "description": "audacity – audio editor"}
 {"id": 291562, "section": "1", "name": "audio2tape", "url": "/docs/linux/man/1-audio2tape/", "title": "audio2tape(1)", "description": "audio2tape – Sinclair ZX Spectrum audio to tape file converter"}
 {"id": 291563, "section": "1", "name": "audit2allow", "url": "/docs/linux/man/1-audit2allow/", "title": "audit2allow(1)", "description": "audit2allow – generate SELinux policy allow/dontaudit rules from logs of denied operations"}
 {"id": 291564, "section": "1", "name": "audit2why", "url": "/docs/linux/man/1-audit2why/", "title": "audit2why(1)", "description": "audit2allow – generate SELinux policy allow/dontaudit rules from logs of denied operations"}
-{"id": 291565, "section": "1", "name": "audtool", "url": "/docs/linux/man/1-audtool/", "title": "audtool(1)", "description": "audtool – a small tool to modify behavior of a running Audacious instance."}
+{"id": 291565, "section": "1", "name": "audtool", "url": "/docs/linux/man/1-audtool/", "title": "audtool(1)", "description": "audtool – a small tool to control Audacious from the command line."}
 {"id": 291566, "section": "1", "name": "audtool2", "url": "/docs/linux/man/1-audtool2/", "title": "audtool2(1)", "description": "audtool2 – a small tool to modify behavior of a running audacious2 instance."}
 {"id": 291567, "section": "1", "name": "audtty", "url": "/docs/linux/man/1-audtty/", "title": "audtty(1)", "description": "audtty – Control Audacious from the command line with a friendly ncurses interface"}
 {"id": 291568, "section": "1", "name": "augparse", "url": "/docs/linux/man/1-augparse/", "title": "augparse(1)", "description": "augparse – execute an Augeas module"}
@@ -623,7 +623,7 @@
 {"id": 291578, "section": "1", "name": "autogsdoc", "url": "/docs/linux/man/1-autogsdoc/", "title": "autogsdoc(1)", "description": "autogsdoc – GNUstep API documentation generator and XML->HTML converter"}
 {"id": 291579, "section": "1", "name": "autoheader", "url": "/docs/linux/man/1-autoheader/", "title": "autoheader(1)", "description": "autoheader – Create a template header for configure"}
 {"id": 291580, "section": "1", "name": "autoinst", "url": "/docs/linux/man/1-autoinst/", "title": "autoinst(1)", "description": "autoinst – wrapper around the LCDF TypeTools, for installing and using OpenType fonts in LaTeX."}
-{"id": 291581, "section": "1", "name": "autojump", "url": "/docs/linux/man/1-autojump/", "title": "autojump(1)", "description": ""}
+{"id": 291581, "section": "1", "name": "autojump", "url": "/docs/linux/man/1-autojump/", "title": "autojump(1)", "description": "autojump – Sometimes it's convenient to jump to a child directory (sub-directory of current directory) rather than typing out the full name."}
 {"id": 291582, "section": "1", "name": "autokey-gtk", "url": "/docs/linux/man/1-autokey-gtk/", "title": "autokey-gtk(1)", "description": "autokey-gtk – keyboard automation utility for GNOME and GTK"}
 {"id": 291583, "section": "1", "name": "autokey-qt", "url": "/docs/linux/man/1-autokey-qt/", "title": "autokey-qt(1)", "description": "autokey-qt – keyboard automation utility for KDE and QT"}
 {"id": 291584, "section": "1", "name": "autokey-run", "url": "/docs/linux/man/1-autokey-run/", "title": "autokey-run(1)", "description": "autokey-run – command-line execution utility for AutoKey"}
@@ -674,7 +674,7 @@
 {"id": 291630, "section": "1", "name": "avr-g", "url": "/docs/linux/man/1-avr-g/", "title": "avr-g(1)", "description": "gcc – GNU project C and C++ compiler"}
 {"id": 291631, "section": "1", "name": "avr-gcc", "url": "/docs/linux/man/1-avr-gcc/", "title": "avr-gcc(1)", "description": "gcc – GNU project C and C++ compiler"}
 {"id": 291632, "section": "1", "name": "avr-gcov", "url": "/docs/linux/man/1-avr-gcov/", "title": "avr-gcov(1)", "description": "gcov – coverage testing tool"}
-{"id": 291633, "section": "1", "name": "avr-gdb", "url": "/docs/linux/man/1-avr-gdb/", "title": "avr-gdb(1)", "description": "gdb – The GNU Debugger"}
+{"id": 291633, "section": "1", "name": "avr-gdb", "url": "/docs/linux/man/1-avr-gdb/", "title": "avr-gdb(1)", "description": "avr-gdb – The GBU debugger for AVR"}
 {"id": 291634, "section": "1", "name": "avr-gdbtui", "url": "/docs/linux/man/1-avr-gdbtui/", "title": "avr-gdbtui(1)", "description": "gdb – The GNU Debugger"}
 {"id": 291635, "section": "1", "name": "avr-gprof", "url": "/docs/linux/man/1-avr-gprof/", "title": "avr-gprof(1)", "description": "gprof – display call graph profile data"}
 {"id": 291636, "section": "1", "name": "avr-ld", "url": "/docs/linux/man/1-avr-ld/", "title": "avr-ld(1)", "description": "ld – The GNU linker"}
@@ -687,7 +687,7 @@
 {"id": 291643, "section": "1", "name": "avr-strings", "url": "/docs/linux/man/1-avr-strings/", "title": "avr-strings(1)", "description": "strings – print the sequences of printable characters in files"}
 {"id": 291644, "section": "1", "name": "avr-strip", "url": "/docs/linux/man/1-avr-strip/", "title": "avr-strip(1)", "description": "strip – discard symbols and other data from object files"}
 {"id": 291645, "section": "1", "name": "avr-windmc", "url": "/docs/linux/man/1-avr-windmc/", "title": "avr-windmc(1)", "description": "windmc – generates Windows message resources."}
-{"id": 291669, "section": "1", "name": "avrdude", "url": "/docs/linux/man/1-avrdude/", "title": "avrdude(1)", "description": "avrdude – driver program for \"simple\" Atmel AVR MCU programmer"}
+{"id": 291669, "section": "1", "name": "avrdude", "url": "/docs/linux/man/1-avrdude/", "title": "avrdude(1)", "description": "avrdude – driver program for ``simple'' Atmel AVR MCU programmer"}
 {"id": 291670, "section": "1", "name": "avstopam", "url": "/docs/linux/man/1-avstopam/", "title": "avstopam(1)", "description": "avstopam – convert an AVS X image to a Netpbm image"}
 {"id": 291671, "section": "1", "name": "axcall", "url": "/docs/linux/man/1-axcall/", "title": "axcall(1)", "description": "axcall – make an AX.25, NET/ROM or Rose connection."}
 {"id": 291672, "section": "1", "name": "axel", "url": "/docs/linux/man/1-axel/", "title": "axel(1)", "description": "axel – light command line download accelerator"}
@@ -705,10 +705,10 @@
 {"id": 291684, "section": "1", "name": "b2sum", "url": "/docs/linux/man/1-b2sum/", "title": "b2sum(1)", "description": "b2sum – compute and check BLAKE2 message digest"}
 {"id": 291685, "section": "1", "name": "b43-fwcutter", "url": "/docs/linux/man/1-b43-fwcutter/", "title": "b43-fwcutter(1)", "description": "b43-fwcutter – Utility for extracting Broadcom 43xx firmware"}
 {"id": 291686, "section": "1", "name": "babel", "url": "/docs/linux/man/1-babel/", "title": "babel(1)", "description": "babel , obabel – a converter for chemistry and molecular modeling data files"}
-{"id": 291687, "section": "1", "name": "babeltrace-log", "url": "/docs/linux/man/1-babeltrace-log/", "title": "babeltrace-log(1)", "description": "babeltrace-log — Babeltrace Log Converter"}
-{"id": 291688, "section": "1", "name": "babeltrace", "url": "/docs/linux/man/1-babeltrace/", "title": "babeltrace(1)", "description": "babeltrace — Babeltrace Trace Viewer and Converter"}
+{"id": 291687, "section": "1", "name": "babeltrace-log", "url": "/docs/linux/man/1-babeltrace-log/", "title": "babeltrace-log(1)", "description": "babeltrace-log – Babeltrace Log Converter"}
+{"id": 291688, "section": "1", "name": "babeltrace", "url": "/docs/linux/man/1-babeltrace/", "title": "babeltrace(1)", "description": "babeltrace – Babeltrace Trace Viewer and Converter"}
 {"id": 291689, "section": "1", "name": "backintime-gnome", "url": "/docs/linux/man/1-backintime-gnome/", "title": "backintime-gnome(1)", "description": "backintime-gnome – a simple backup tool for Gnome."}
-{"id": 291690, "section": "1", "name": "backintime", "url": "/docs/linux/man/1-backintime/", "title": "backintime(1)", "description": "backintime – a simple backup tool for Linux."}
+{"id": 291690, "section": "1", "name": "backintime", "url": "/docs/linux/man/1-backintime/", "title": "backintime(1)", "description": "backintime – Create and manage incremental backups using rsync"}
 {"id": 291691, "section": "1", "name": "backtracker", "url": "/docs/linux/man/1-backtracker/", "title": "backtracker(1)", "description": "backtracker – Generate forward and backward flowlines and hotspot tracks"}
 {"id": 291692, "section": "1", "name": "backup-light", "url": "/docs/linux/man/1-backup-light/", "title": "backup-light(1)", "description": "Backup-light – backups up the active users $HOME directory"}
 {"id": 291693, "section": "1", "name": "backupninja", "url": "/docs/linux/man/1-backupninja/", "title": "backupninja(1)", "description": "BACKUPNINJA – A lightweight, extensible meta-backup system \"a silent flower blossom death strike to lost data.\""}
@@ -719,7 +719,7 @@
 {"id": 291698, "section": "1", "name": "bakefile_gen", "url": "/docs/linux/man/1-bakefile_gen/", "title": "bakefile_gen(1)", "description": "bakefile_gen – batch bakefile generation"}
 {"id": 291699, "section": "1", "name": "bakefilize", "url": "/docs/linux/man/1-bakefilize/", "title": "bakefilize(1)", "description": "bakefilize – prepare Bakefile project for use with Autoconf"}
 {"id": 291700, "section": "1", "name": "balance", "url": "/docs/linux/man/1-balance/", "title": "balance(1)", "description": "balance 3.42 – A simple TCP proxy with load balancing and failover mechanisms."}
-{"id": 291701, "section": "1", "name": "balsa", "url": "/docs/linux/man/1-balsa/", "title": "balsa(1)", "description": "Balsa – the GNOME email client."}
+{"id": 291701, "section": "1", "name": "balsa", "url": "/docs/linux/man/1-balsa/", "title": "balsa(1)", "description": "Balsa – the GNOME e-mail client."}
 {"id": 291702, "section": "1", "name": "banner", "url": "/docs/linux/man/1-banner/", "title": "banner(1)", "description": "banner – prints a short string to the console in very large letters"}
 {"id": 291703, "section": "1", "name": "bannergrab", "url": "/docs/linux/man/1-bannergrab/", "title": "bannergrab(1)", "description": "bannergrab – a network service banner grabbing tool"}
 {"id": 291704, "section": "1", "name": "banshee", "url": "/docs/linux/man/1-banshee/", "title": "banshee(1)", "description": "Banshee – Media Management and Playback application Muinshee – Media Management and Playback application"}
