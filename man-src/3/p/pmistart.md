@@ -7,37 +7,28 @@ url: "/docs/linux/man/3-pmistart/"
 description: "pmiStart – establish a new LOGIMPORT context"
 ---
 
-<p><code>pmiStart</code> &#8211; establish a new LOGIMPORT context</p>
-<h2>C Synopsis</h2>
-<p><code> #include &lt;pcp/pmapi.h&gt;<br/>
- #include &lt;pcp/impl.h&gt;<br/>
- #include &lt;pcp/import.h&gt; </p>
-<p> int pmiStart(const char *</code><i>archive</i>, int <i>inherit</i>); </p>
-<p> cc &#8230; -lpcp_import -lpcp</p>
-<h2>Perl SYNOPSIS</h2>
-<p><code> use PCP::LogImport; </p>
-<p> pmiStart($</code><i>archive</i>, $<i>inherit</i>);</p>
-<h2>Description</h2>
-<p>As part of the Performance Co-Pilot Log Import API (see <code><a href="/docs/linux/man/3-logimport/">LOGIMPORT</a></code>(3)), <code>pmiStart</code> creates a new context. Each context maintains the following state and metadata:</p>
-<dl>
-<dt>&bull;</dt>
-<dd>The base name (<i>archive</i>) for the physical files that constitute the output PCP archive.</dd>
-<dt>&bull;</dt>
-<dd>The source hostname for the data that will be written to the PCP archive. Defaults to the hostname of the localhost, but can be set using <code><a href="/docs/linux/man/3-pmisethostname/">pmiSetHostname</a></code>(3).</dd>
-<dt>&bull;</dt>
-<dd>The source timezone for the PCP archive. Defaults to the timezone of the localhost, but can be set using <code><a href="/docs/linux/man/3-pmisettimezone/">pmiSetTimezone</a></code>(3).</dd>
-<dt>&bull;</dt>
-<dd>Metrics and instance domains, as defined by <code><a href="/docs/linux/man/3-pmiaddmetric/">pmiAddMetric</a></code>(3).</dd>
-<dt>&bull;</dt>
-<dd>Instances for each instance domain, as defined by <code><a href="/docs/linux/man/3-pmiaddinstance/">pmiAddInstance</a></code>(3).</dd>
-<dt>&bull;</dt>
-<dd>Handles as defined by <code><a href="/docs/linux/man/3-pmigethandle/">pmiGetHandle</a></code>(3). Each handle is a metric-instance pair, and each metric-instance pair may have an associated value in each record written to the output PCP archive.</dd>
-<dt>&bull;</dt>
-<dd>An optional set of data values for one or more metric-instance pairs (ready for the next record to be written to the output PCP archive) as defined by calls to <code>pmPutValue</code>(3) or <code>pmPutValuehandle</code>(3).</dd></dl>
-<p> If <i>inherit</i> is true, then the new context will inherit any and all metadata (metrics, instance domains, instances and handles) from the current context, otherwise the new context is created with no metadata. The basename for the output PCP archive, the source hostname, the source timezone and any data values from the current context are <code>not</code> inherited. If this is the first call to <code>pmiStart</code> the metadata will be empty independent of the value of <i>inherit</i>. </p>
-<p> Since no physical files for the output PCP archive will be created until the first call to <code><a href="/docs/linux/man/3-pmiwrite/">pmiWrite</a></code>(3) or <code>pmiPutRecord(3),</code> <i>archive</i> could be NULL to create a convenience context that is populated with metadata to be inherited by subsequent contexts. </p>
-<p> The return value is a context identifier that could be used in a subsequent call to <code><a href="/docs/linux/man/3-pmusecontext/">pmUseContext</a></code>(3) and the new context becomes the current context which persists for all subsequent calls up to either another <code>pmiStart</code> call or a call to <code><a href="/docs/linux/man/3-pmiusecontext/">pmiUseContext</a></code>(3) or a call to <code><a href="/docs/linux/man/3-pmiend/">pmiEnd</a></code>(3).</p>
-<h2>Diagnostics</h2>
-<p>It is an error if the physical files <i>archive</i>.<code>0</code> and/or <i>archive</i>.<code>index</code> and/or <i>archive</i>.<code>meta</code> already exist, but this is not discovered until the first attempt is made to output some data by calling <code><a href="/docs/linux/man/3-pmiwrite/">pmiWrite</a></code>(3) or <code>pmiPutRecord(3),</code> so <code>pmiStart</code> always returns a positive context identifier.</p>
-<h2>See Also</h2>
-<p><code><a href="/docs/linux/man/3-logimport/">LOGIMPORT</a></code>(3), <code><a href="/docs/linux/man/3-pmiaddinstance/">pmiAddInstance</a></code>(3), <code><a href="/docs/linux/man/3-pmiaddmetric/">pmiAddMetric</a></code>(3), <code><a href="/docs/linux/man/3-pmiend/">pmiEnd</a></code>(3), <code><a href="/docs/linux/man/3-pmierrstr/">pmiErrStr</a></code>(3), <code><a href="/docs/linux/man/3-pmigethandle/">pmiGetHandle</a></code>(3), <code><a href="/docs/linux/man/3-pmiputresult/">pmiPutResult</a></code>(3), <code><a href="/docs/linux/man/3-pmiputvalue/">pmiPutValue</a></code>(3), <code><a href="/docs/linux/man/3-pmiputvaluehandle/">pmiPutValueHandle</a></code>(3), <code><a href="/docs/linux/man/3-pmisethostname/">pmiSetHostname</a></code>(3), <code><a href="/docs/linux/man/3-pmisettimezone/">pmiSetTimezone</a></code>(3), <code><a href="/docs/linux/man/3-pmiusecontext/">pmiUseContext</a></code>(3) and <code><a href="/docs/linux/man/3-pmiwrite/">pmiWrite</a></code>(3). </p>
+<p><b>pmiStart</b> - establish a new LOGIMPORT context</p> <h2>C SYNOPSIS</h2>
+<p><b>#include &lt;pcp/pmapi.h&gt;</b> <br/> #include &lt;pcp/import.h&gt;</p>
+<p>int pmiStart(const char *<i>archive</i>, int <i>flags</i>);</p>
+<p>cc ... -lpcp_import -lpcp</p> <h2>Perl SYNOPSIS</h2>
+<p><b>use PCP::LogImport;</b></p>
+<p>pmiStart($<i>archive</i>, $<i>flags</i>);</p> <h2>Python SYNOPSIS</h2>
+<p><b>from pcp import pmi</b></p>
+<p>log = pmi.pmiLogImport(<i>archive</i>, <i>flags</i>)</p> <h2>DESCRIPTION</h2>
+<p>As part of the Performance Co-Pilot Log Import API (see <b><a href="/docs/linux/man/3-logimport/">LOGIMPORT</a></b>(3)), <b>pmiStart</b> creates a new context. Each context maintains the following state and metadata:</p>
+<ul> <li>The base name (<i>archive</i>) for the physical files that constitute the output PCP archive.</li> <li>The source hostname for the data that will be written to the PCP archive. Defaults to the hostname of the localhost, but can be set using <b><a href="/docs/linux/man/3-pmisethostname/">pmiSetHostname</a></b>(3).</li> <li>The source timezone for the PCP archive. Defaults to the timezone of the localhost, but can be set using <b><a href="/docs/linux/man/3-pmisettimezone/">pmiSetTimezone</a></b>(3).</li> <li>The output archive version number for the PCP archive. Defaults to the traditional version 2 format, but can be set using <b>pmiSetVersion</b>(3).</li> <li>Metrics and instance domains, as defined by <b><a href="/docs/linux/man/3-pmiaddmetric/">pmiAddMetric</a></b>(3).</li> <li>Instances for each instance domain, as defined by <b><a href="/docs/linux/man/3-pmiaddinstance/">pmiAddInstance</a></b>(3).</li> <li>Handles as defined by <b><a href="/docs/linux/man/3-pmigethandle/">pmiGetHandle</a></b>(3). Each handle is a metric-instance pair, and each metric-instance pair may have an associated value in each record written to the output PCP archive.</li> <li>An optional set of data values for one or more metric-instance pairs (ready for the next record to be written to the output PCP archive) as defined by calls to <b><a href="/docs/linux/man/3-pmiputvalue/">pmiPutValue</a></b>(3) or <b><a href="/docs/linux/man/3-pmiputvaluehandle/">pmiPutValueHandle</a></b>(3).</li>
+</ul>
+<p>The <i>flags</i> argument is a bitwise-OR of zero or more of the following constants:</p>
+<dl> 
+<dt><b>PMI_INHERIT</b></dt> 
+<dd>The new context will inherit any and all metadata (metrics, instance domains, instances and handles) from the current context. The basename for the output PCP archive, the source hostname, the source timezone and any data values from the current context are <b>not</b> inherited. If this is the first call to <b>pmiStart</b> the metadata will be empty independent of whether <b>PMI_INHERIT</b> is set.</dd> 
+<dt><b>PMI_APPEND</b></dt> 
+<dd>Open an existing PCP archive for appending rather than creating a new one. The archive label (hostname, timezone, version, start timestamp) is read from the existing <i>archive</i>.meta file and used to initialise the new context. The temporal index is read to seed the last-written timestamp; all subsequent <b><a href="/docs/linux/man/3-pmiwrite/">pmiWrite</a></b>(3) calls must use timestamps strictly later than this value. The <i>archive</i>.meta and <i>archive</i>.index files are opened in read/write mode and positioned at end-of-file; the highest-numbered data volume is opened in append mode. Metrics and instance domains must still be registered via <b><a href="/docs/linux/man/3-pmiaddmetric/">pmiAddMetric</a></b>(3) and <b><a href="/docs/linux/man/3-pmiaddinstance/">pmiAddInstance</a></b>(3) before calling <b><a href="/docs/linux/man/3-pmiputvalue/">pmiPutValue</a></b>(3) — if the metric descriptor is already present in the archive the duplicate entry in <i>archive .meta</i> is harmless and will be ignored by readers. If the archive files do not yet exist, <b>PMI_APPEND</b> behaves identically to creating a new archive (no flags).</dd>
+</dl>
+<p><b>PMI_APPEND</b> and <b>PMI_INHERIT</b> may be used together. The inherited metric and instance-domain definitions are carried into the new context, and when the archive is opened on the first <b><a href="/docs/linux/man/3-pmiwrite/">pmiWrite</a></b>(3) call, each inherited descriptor is checked against what is already on disk: compatible descriptors are silently skipped (no duplicate written); incompatible ones are rejected with an appropriate error (e.g. <b>PM_ERR_LOGCHANGETYPE</b>). When the previous context was writing to the same archive, every inherited descriptor already exists on disk so the combination is effectively a no-op beyond convenience.</p>
+<p>If <i>flags</i> is zero, or neither <b>PMI_INHERIT</b> nor <b>PMI_APPEND</b> is set, the new context is created with no metadata and a new archive will be created from scratch.</p>
+<p>Since no physical files for the output PCP archive will be created until the first call to <b><a href="/docs/linux/man/3-pmiwrite/">pmiWrite</a></b>(3) or <b><a href="/docs/linux/man/3-pmiputresult/">pmiPutResult</a>(3),</b> <i>archive</i> could be NULL to create a convenience context that is populated with metadata to be inherited by subsequent contexts.</p>
+<p>The return value is a context identifier that could be used in a subsequent call to <b><a href="/docs/linux/man/3-pmusecontext/">pmUseContext</a></b>(3) and the new context becomes the current context which persists for all subsequent calls up to either another <b>pmiStart</b> call or a call to <b><a href="/docs/linux/man/3-pmiusecontext/">pmiUseContext</a></b>(3) or a call to <b><a href="/docs/linux/man/3-pmiend/">pmiEnd</a></b>(3).</p> <h2>DIAGNOSTICS</h2>
+<p>When creating a new archive (neither <b>PMI_APPEND</b> nor any other flag that implies file creation), it is an error if the physical files <i>archive</i>.<b>0</b> and/or <i>archive</i>.<b>index</b> and/or <i>archive</i>.<b>meta</b> already exist, but this is not discovered until the first attempt is made to output some data by calling <b><a href="/docs/linux/man/3-pmiwrite/">pmiWrite</a></b>(3) or <b><a href="/docs/linux/man/3-pmiputresult/">pmiPutResult</a>(3),</b> so <b>pmiStart</b> always returns a positive context identifier.</p>
+<p>When <b>PMI_APPEND</b> is set and the archive files do not exist, <b>pmiStart</b> silently falls back to creating a new archive, making it safe to use <b>PMI_APPEND</b> unconditionally on the first invocation of a data collector.</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/3-logimport/">LOGIMPORT</a></b>(3), <b><a href="/docs/linux/man/3-pmapi/">PMAPI</a></b>(3), <b><a href="/docs/linux/man/3-pmiaddinstance/">pmiAddInstance</a></b>(3), <b><a href="/docs/linux/man/3-pmiaddmetric/">pmiAddMetric</a></b>(3), <b><a href="/docs/linux/man/3-pmiend/">pmiEnd</a></b>(3), <b><a href="/docs/linux/man/3-pmierrstr/">pmiErrStr</a></b>(3), <b><a href="/docs/linux/man/3-pmigethandle/">pmiGetHandle</a></b>(3), <b>pmiPutLabel</b>(3), <b><a href="/docs/linux/man/3-pmiputresult/">pmiPutResult</a></b>(3), <b>pmiPutText</b>(3), <b><a href="/docs/linux/man/3-pmiputvalue/">pmiPutValue</a></b>(3), <b><a href="/docs/linux/man/3-pmiputvaluehandle/">pmiPutValueHandle</a></b>(3), <b><a href="/docs/linux/man/3-pmisethostname/">pmiSetHostname</a></b>(3), <b><a href="/docs/linux/man/3-pmisettimezone/">pmiSetTimezone</a></b>(3), <b>pmiSetVersion</b>(3), <b><a href="/docs/linux/man/3-pmiusecontext/">pmiUseContext</a></b>(3) and <b><a href="/docs/linux/man/3-pmiwrite/">pmiWrite</a></b>(3).</p>

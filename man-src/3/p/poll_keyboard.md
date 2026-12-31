@@ -7,15 +7,12 @@ url: "/docs/linux/man/3-poll_keyboard/"
 description: "poll_keyboard – Polls the keyboard. Allegro game programming library."
 ---
 
-<p>poll_keyboard &#8211; Polls the keyboard. Allegro game programming library.</p>
-<h2>Synopsis</h2>
+<p>poll_keyboard – Polls the keyboard. Allegro game programming library.</p> <h2>SYNOPSIS</h2>
 <pre><code>#include &lt;allegro.h&gt;
-int poll_keyboard();</code></pre>
-<h2>Description</h2>
-<p>Wherever possible, Allegro will read the keyboard input asynchronously (ie. from inside an interrupt handler), but on some platforms that may not be possible, in which case you must call this routine at regular intervals to update the keyboard state variables. </p>
-<p> To help you test your keyboard polling code even if you are programming on a platform that doesn&#8217;t require it, after the first time that you call this function Allegro will switch into polling mode, so from that point onwards you will have to call this routine in order to get any keyboard input at all, regardless of whether the current driver actually needs to be polled or not. </p>
-<p> The keypressed(), readkey(), and ureadkey() functions call poll_keyboard() automatically, so you only need to use this function when accessing the key[] array and key_shifts variable.</p>
-<h2>Return Value</h2>
-<p>Returns zero on success, or a negative number on failure (ie. no keyboard driver installed). </p>
-<h2>See Also</h2>
-<p><code>keyboard_needs_poll</code>(3), <code>install_keyboard</code>(3), <code><a href="/docs/linux/man/3-key/">key</a></code>(3), <code><a href="/docs/linux/man/3-key_shifts/">key_shifts</a></code>(3), <code><a href="/docs/linux/man/3-excamera/">excamera</a></code>(3), <code><a href="/docs/linux/man/3-exsample/">exsample</a></code>(3), <code><a href="/docs/linux/man/3-exstars/">exstars</a></code>(3) </p>
+int poll_keyboard();</code></pre><h2>DESCRIPTION</h2>
+<p>Wherever possible, Allegro will read the keyboard input asynchronously (ie. from inside an interrupt handler), but on some platforms that may not be possible, in which case you must call this routine at regular intervals to update the keyboard state variables.</p>
+<p>To help you test your keyboard polling code even if you are programming on a platform that doesn't require it, after the first time that you call this function Allegro will switch into polling mode, so from that point onwards you will have to call this routine in order to get any keyboard input at all, regardless of whether the current driver actually needs to be polled or not.</p>
+<p>The keypressed(), readkey(), and ureadkey() functions call poll_keyboard() automatically, so you only need to use this function when accessing the key[] array and key_shifts variable.</p> <h2>RETURN VALUE</h2>
+<p>Returns zero on success, or a negative number on failure (ie. no keyboard driver installed).</p>
+ <h2>SEE ALSO</h2>
+<p><b>keyboard_needs_poll</b>(3alleg4), <b>install_keyboard</b>(3alleg4), <b>key</b>(3alleg4), <b>key_shifts</b>(3alleg4), <b>excamera</b>(3alleg4), <b>exsample</b>(3alleg4), <b>exstars</b>(3alleg4)</p>
