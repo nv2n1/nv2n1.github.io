@@ -1,0 +1,144 @@
+---
+title: "Tk::Scale(3)"
+name: "tk-scale"
+section: "3"
+letter: "t"
+url: "/docs/linux/man/3-tk-scale/"
+description: "Tk::Scale – Create and manipulate Scale widgets"
+---
+
+<p>Tk::Scale – Create and manipulate Scale widgets</p> <h2>SYNOPSIS</h2>
+<pre><code>$scale = $parent-&gt;Scale(?options?);</code></pre><h2>STANDARD OPTIONS</h2>
+<p><b>-activebackground</b>	<b>-font</b>	<b>-highlightthickness</b>	<b>-repeatinterval</b> <b>-background</b>	<b>-foreground</b>	<b>-orient</b>	<b>-takefocus</b> <b>-borderwidth</b>	<b>-highlightbackground</b>	<b>-relief</b>	<b>-troughcolor</b> <b>-cursor</b>	<b>-highlightcolor</b>	<b>-repeatdelay</b></p>
+<p>See Tk::options for details of the standard options.</p> <h2>WIDGET-SPECIFIC OPTIONS</h2>
+<dl> 
+<dt>Name:	<b>bigIncrement</b></dt> 
+ 
+<dt>Class:	<b>BigIncrement</b></dt> 
+ 
+<dt>Switch:	<b>-bigincrement</b></dt> 
+<dd>Some interactions with the scale cause its value to change by ``large'' increments; this option specifies the size of the large increments. If specified as 0, the large increments default to 1/10 the range of the scale.</dd> 
+<dt>Name:	<b>command</b></dt> 
+ 
+<dt>Class:	<b>Command</b></dt> 
+ 
+<dt>Switch:	<b>-command</b></dt> 
+<dd>Specifies the prefix of a perl/Tk callback to invoke whenever the scale's value is changed via a method. The actual command consists of this option followed by a space and a real number indicating the new value of the scale.</dd> 
+<dt>Name:	<b>digits</b></dt> 
+ 
+<dt>Class:	<b>Digits</b></dt> 
+ 
+<dt>Switch:	<b>-digits</b></dt> 
+<dd>An integer specifying how many significant digits should be retained when converting the value of the scale to a string. If the number is less than or equal to zero, then the scale picks the smallest value that guarantees that every possible slider position prints as a different string.</dd> 
+<dt>Name:	<b>from</b></dt> 
+ 
+<dt>Class:	<b>From</b></dt> 
+ 
+<dt>Switch:	<b>-from</b></dt> 
+<dd>A real value corresponding to the left or top end of the scale.</dd> 
+<dt>Name:	<b>label</b></dt> 
+ 
+<dt>Class:	<b>Label</b></dt> 
+ 
+<dt>Switch:	<b>-label</b></dt> 
+<dd>A string to display as a label for the scale. For vertical scales the label is displayed just to the right of the top end of the scale. For horizontal scales the label is displayed just above the left end of the scale. If the option is specified as an empty string, no label is displayed.</dd> 
+<dt>Name:	<b>length</b></dt> 
+ 
+<dt>Class:	<b>Length</b></dt> 
+ 
+<dt>Switch:	<b>-length</b></dt> 
+<dd>Specifies the desired long dimension of the scale in screen units (i.e. any of the forms acceptable to <b>Tk_GetPixels</b>). For vertical scales this is the scale's height; for horizontal scales it is the scale's width.</dd> 
+<dt>Name:	<b>resolution</b></dt> 
+ 
+<dt>Class:	<b>Resolution</b></dt> 
+ 
+<dt>Switch:	<b>-resolution</b></dt> 
+<dd>A real value specifying the resolution for the scale. If this value is greater than zero then the scale's value will always be rounded to an even multiple of this value, as will tick marks and the endpoints of the scale. If the value is less than zero then no rounding occurs. Defaults to 1 (i.e., the value will be integral).</dd> 
+<dt>Name:	<b>showValue</b></dt> 
+ 
+<dt>Class:	<b>ShowValue</b></dt> 
+ 
+<dt>Switch:	<b>-showvalue</b></dt> 
+<dd>Specifies a boolean value indicating whether or not the current value of the scale is to be displayed.</dd> 
+<dt>Name:	<b>sliderLength</b></dt> 
+ 
+<dt>Class:	<b>SliderLength</b></dt> 
+ 
+<dt>Switch:	<b>-sliderlength</b></dt> 
+<dd>Specfies the size of the slider, measured in screen units along the slider's long dimension. The value may be specified in any of the forms acceptable to <b>Tk_GetPixels</b>.</dd> 
+<dt>Name:	<b>sliderRelief</b></dt> 
+ 
+<dt>Class:	<b>SliderRelief</b></dt> 
+ 
+<dt>Switch:	<b>-sliderrelief</b></dt> 
+<dd>Specifies the relief to use when drawing the slider, such as <b>raised</b> or <b>sunken</b>.</dd> 
+<dt>Name:	<b>state</b></dt> 
+ 
+<dt>Class:	<b>State</b></dt> 
+ 
+<dt>Switch:	<b>-state</b></dt> 
+<dd>Specifies one of three states for the scale: <b>normal</b>, <b>active</b>, or <b>disabled</b>. If the scale is disabled then the value may not be changed and the scale won't activate. If the scale is active, the slider is displayed using the color specified by the <b>activeBackground</b> option.</dd> 
+<dt>Name:	<b>tickInterval</b></dt> 
+ 
+<dt>Class:	<b>TickInterval</b></dt> 
+ 
+<dt>Switch:	<b>-tickinterval</b></dt> 
+<dd>Must be a real value. Determines the spacing between numerical tick marks displayed below or to the left of the slider. If 0, no tick marks will be displayed.</dd> 
+<dt>Name:	<b>to</b></dt> 
+ 
+<dt>Class:	<b>To</b></dt> 
+ 
+<dt>Switch:	<b>-to</b></dt> 
+<dd>Specifies a real value corresponding to the right or bottom end of the scale. This value may be either less than or greater than the <b>from</b> option.</dd> 
+<dt>Name:	<b>variable</b></dt> 
+ 
+<dt>Class:	<b>Variable</b></dt> 
+ 
+<dt>Switch:	<b>-variable</b></dt> 
+<dd>Specifies the name of a global variable to link to the scale. Whenever the value of the variable changes, the scale will update to reflect this value. Whenever the scale is manipulated interactively, the variable will be modified to reflect the scale's new value.</dd> 
+<dt>Name:	<b>width</b></dt> 
+ 
+<dt>Class:	<b>Width</b></dt> 
+ 
+<dt>Switch:	<b>-width</b></dt> 
+<dd>Specifies the desired narrow dimension of the trough in screen units (i.e. any of the forms acceptable to <b>Tk_GetPixels</b>). For vertical scales this is the trough's width; for horizontal scales this is the trough's height.</dd>
+</dl> <h2>DESCRIPTION</h2>
+<p>The <b>Scale</b> method creates a new window (given by the $widget argument) and makes it into a scale widget. Additional options, described above, may be specified on the command line or in the option database to configure aspects of the scale such as its colors, orientation, and relief. The <b>scale</b> command returns its $widget argument. At the time this command is invoked, there must not exist a window named $widget, but $widget's parent must exist.</p>
+<p>A scale is a widget that displays a rectangular <i>trough</i> and a small <i>slider</i>. The trough corresponds to a range of real values (determined by the <b>from</b>, <b>to</b>, and <b>resolution</b> options), and the position of the slider selects a particular real value. The slider's position (and hence the scale's value) may be adjusted with the mouse or keyboard as described in the &quot;BINDINGS&quot; section below. Whenever the scale's value is changed, a Tcl command is invoked (using the <b>command</b> option) to notify other interested widgets of the change. In addition, the value of the scale can be linked to a Tcl variable (using the <b>variable</b> option), so that changes in either are reflected in the other.</p>
+<p>Three annotations may be displayed in a scale widget: a label appearing at the top right of the widget (top left for horizontal scales), a number displayed just to the left of the slider (just above the slider for horizontal scales), and a collection of numerical tick marks just to the left of the current value (just below the trough for horizontal scales). Each of these three annotations may be enabled or disabled using the configuration options.</p> <h2>WIDGET METHODS</h2>
+<p>The <b>Scale</b> method creates a widget object. This object supports the <b>configure</b> and <b>cget</b> methods described in Tk::options which can be used to enquire and modify the options described above. The widget also inherits all the methods provided by the generic Tk::Widget class.</p>
+<p>The following additional methods are available for scale widgets:</p>
+<dl> 
+<dt><i>$scale</i><i></i>-&gt;<b>coords</b>(?<i>value</i>?)</dt> 
+<dd>Returns a list whose elements are the x and y coordinates of the point along the centerline of the trough that corresponds to <i>value</i>. If <i>value</i> is omitted then the scale's current value is used.</dd> 
+<dt><i>$scale</i><i></i>-&gt;<b>get</b>(?<i>x, y</i>?)</dt> 
+<dd>If <i>x</i> and <i>y</i> are omitted, returns the current value of the scale. If <i>x</i> and <i>y</i> are specified, they give pixel coordinates within the widget; the command returns the scale value corresponding to the given pixel. Only one of <i>x</i> or <i>y</i> is used: for horizontal scales <i>y</i> is ignored, and for vertical scales <i>x</i> is ignored.</dd> 
+<dt><i>$scale</i><i></i>-&gt;<b>identify</b>(<i>x, y</i>)</dt> 
+<dd>Returns a string indicating what part of the scale lies under the coordinates given by <i>x</i> and <i>y</i>. A return value of <b>slider</b> means that the point is over the slider; <b>trough1</b> means that the point is over the portion of the slider above or to the left of the slider; and <b>trough2</b> means that the point is over the portion of the slider below or to the right of the slider. If the point isn't over one of these elements, an empty string is returned.</dd> 
+<dt><i>$scale</i><i></i>-&gt;<b>set</b>(<i>value</i>)</dt> 
+<dd>This command is invoked to change the current value of the scale, and hence the position at which the slider is displayed. <i>Value</i> gives the new value for the scale. The command has no effect if the scale is disabled.</dd>
+</dl> <h2>BINDINGS</h2>
+<p>Tk automatically creates class bindings for scales that give them the following default behavior. Where the behavior is different for vertical and horizontal scales, the horizontal behavior is described in parentheses.</p>
+<dl> 
+<dt>[1]</dt> 
+<dd>If button 1 is pressed in the trough, the scale's value will be incremented or decremented by the value of the <b>resolution</b> option so that the slider moves in the direction of the cursor. If the button is held down, the action auto-repeats.</dd> 
+<dt>[2]</dt> 
+<dd>If button 1 is pressed over the slider, the slider can be dragged with the mouse.</dd> 
+<dt>[3]</dt> 
+<dd>If button 1 is pressed in the trough with the Control key down, the slider moves all the way to the end of its range, in the direction towards the mouse cursor.</dd> 
+<dt>[4]</dt> 
+<dd>If button 2 is pressed, the scale's value is set to the mouse position. If the mouse is dragged with button 2 down, the scale's value changes with the drag.</dd> 
+<dt>[5]</dt> 
+<dd>The Up and Left keys move the slider up (left) by the value of the <b>resolution</b> option.</dd> 
+<dt>[6]</dt> 
+<dd>The Down and Right keys move the slider down (right) by the value of the <b>resolution</b> option.</dd> 
+<dt>[7]</dt> 
+<dd>Control-Up and Control-Left move the slider up (left) by the value of the <b>bigIncrement</b> option.</dd> 
+<dt>[8]</dt> 
+<dd>Control-Down and Control-Right move the slider down (right) by the value of the <b>bigIncrement</b> option.</dd> 
+<dt>[9]</dt> 
+<dd>Home moves the slider to the top (left) end of its range.</dd> 
+<dt>[10]</dt> 
+<dd>End moves the slider to the bottom (right) end of its range. <p>If the scale is disabled using the <b>state</b> option then none of the above bindings have any effect.</p> <p>The behavior of scales can be changed by defining new bindings for individual widgets or by redefining the class bindings.</p> </dd>
+</dl> <h2>KEYWORDS</h2>
+<p>scale, slider, trough, widget</p>
