@@ -5,89 +5,84 @@ name: "yubico-piv-tool"
 section: "1"
 letter: "y"
 url: "/docs/linux/man/1-yubico-piv-tool/"
-description: "yubico-piv-tool – Yubico PIV tool"
+description: "yubico-piv-tool – Tool for managing Personal Identity Verification credentials on Yubikeys"
 ---
 
-<p> yubico-piv-tool &#8211; Yubico PIV tool</p>
-<h2>SYNOPSIS</h2>
-<p> <code>yubico-piv-tool</code> [<i>OPTIONS</i>]&#8230;</p>
-<h2>DESCRIPTION</h2>
-<p> yubico-piv-tool 1.1.1</p>
-<dl>
-<dt><code>-h</code>, <code>--help</code></dt>
-<dd> Print help and exit</dd>
-<dt><code>--full-help</code></dt>
-<dd> Print help, including hidden options, and exit</dd>
-<dt><code>-V</code>, <code>--version</code></dt>
-<dd> Print version and exit</dd>
-<dt><code>-v</code>, <code>--verbose</code>[=<i>INT</i>]</dt>
-<dd> Print more information (default=`0&#8242;)</dd>
-<dt><code>-r</code>, <code>--reader</code>=<i>STRING</i></dt>
-<dd> Only use a matching reader (default=`Yubikey&#8217;)</dd>
-<dt><code>-k</code>, <code>--key</code>[=<i>STRING</i>]</dt>
-<dd> Authentication key to use (default=`010203040506070801020304050607080102030405060708&#8242;)</dd>
-<dt><code>-a</code>, <code>--action</code>=<i>ENUM</i></dt>
-<dd> Action to take (possible values=&quot;version&quot;, &quot;generate&quot;, &quot;set-mgm-key&quot;, &quot;reset&quot;, &quot;pin-retries&quot;, &quot;import-key&quot;, &quot;import-certificate&quot;, &quot;set-chuid&quot;, &quot;request-certificate&quot;, &quot;verify-pin&quot;, &quot;change-pin&quot;, &quot;change-puk&quot;, &quot;unblock-pin&quot;, &quot;selfsign-certificate&quot;, &quot;delete-certificate&quot;, &quot;read-certificate&quot;, &quot;status&quot;, &quot;test-signature&quot;, &quot;test-decipher&quot;, &quot;list-readers&quot;)</dd>
-<dd> Multiple actions may be given at once and will be executed in order for example <code>--action</code>=<i>verify-pin</i> <code>--action</code>=<i>request-certificate</i></dd>
-<dt><code>-s</code>, <code>--slot</code>=<i>ENUM</i></dt>
-<dd> What key slot to operate on (possible values=&quot;9a&quot;, &quot;9c&quot;, &quot;9d&quot;, &quot;9e&quot;, &quot;82&quot;, &quot;83&quot;, &quot;84&quot;, &quot;85&quot;, &quot;86&quot;, &quot;87&quot;, &quot;88&quot;, &quot;89&quot;, &quot;8a&quot;, &quot;8b&quot;, &quot;8c&quot;, &quot;8d&quot;, &quot;8e&quot;, &quot;8f&quot;, &quot;90&quot;, &quot;91&quot;, &quot;92&quot;, &quot;93&quot;, &quot;94&quot;, &quot;95&quot;)</dd>
-<dd> 9a is for PIV Authentication 9c is for Digital Signature (PIN always checked) 9d is for Key Management 9e is for Card Authentication (PIN never checked) 82-95 is for Retired Key Management</dd>
-<dt><code>-A</code>, <code>--algorithm</code>=<i>ENUM</i></dt>
-<dd> What algorithm to use (possible values=&quot;RSA1024&quot;, &quot;RSA2048&quot;, &quot;ECCP256&quot;, &quot;ECCP384&quot; default=`RSA2048&#8242;)</dd>
-<dt><code>-H</code>, <code>--hash</code>=<i>ENUM</i></dt>
-<dd> Hash to use for signatures (possible values=&quot;SHA1&quot;, &quot;SHA256&quot;, &quot;SHA384&quot;, &quot;SHA512&quot; default=`SHA256&#8242;)</dd>
-<dt><code>-n</code>, <code>--new-key</code>=<i>STRING</i></dt>
-<dd> New authentication key to use</dd>
-<dt><code>--pin-retries</code>=<i>INT</i></dt>
-<dd> Number of retries before the pin code is blocked</dd>
-<dt><code>--puk-retries</code>=<i>INT</i></dt>
-<dd> Number of retries before the puk code is blocked</dd>
-<dt><code>-i</code>, <code>--input</code>=<i>STRING</i></dt>
-<dd> Filename to use as input, &#8211; for stdin (default=`-&#8216;)</dd>
-<dt><code>-o</code>, <code>--output</code>=<i>STRING</i></dt>
-<dd> Filename to use as output, &#8211; for stdout (default=`-&#8216;)</dd>
-<dt><code>-K</code>, <code>--key-format</code>=<i>ENUM</i></dt>
-<dd> Format of the key being read/written (possible values=&quot;PEM&quot;, &quot;PKCS12&quot;, &quot;GZIP&quot;, &quot;DER&quot; default=`PEM&#8217;)</dd>
-<dt><code>-p</code>, <code>--password</code>=<i>STRING</i></dt>
-<dd> Password for decryption of private key file</dd>
-<dt><code>-S</code>, <code>--subject</code>=<i>STRING</i></dt>
-<dd> The subject to use for certificate request</dd>
-<dd> The subject must be written as: /CN=host.example.com/OU=test/O=example.com/</dd>
-<dt><code>-P</code>, <code>--pin</code>=<i>STRING</i></dt>
-<dd> Pin/puk code for verification</dd>
-<dt><code>-N</code>, <code>--new-pin</code>=<i>STRING</i></dt>
-<dd> New pin/puk code for changing</dd>
-<dt><code>--pin-policy</code>=<i>ENUM</i></dt>
-<dd> Set pin policy for action generate or import-key (possible values=&quot;never&quot;, &quot;once&quot;, &quot;always&quot;)</dd>
-<dt><code>--touch-policy</code>=<i>ENUM</i></dt>
-<dd> Set touch policy for action generate, import-key or set-mgm-key (possible values=&quot;never&quot;, &quot;always&quot;)</dd></dl>
-<h2>EXAMPLES</h2>
-<p> For more information about what&#8217;s happening --verbose can be added to any command. For much more information --verbose=2 may be used. </p>
-<p> Display what version of the application is running on the YubiKey: </p>
-<p>yubico-piv-tool -a version </p>
-<p> Generate a new ECC-P256 key on device in slot 9a, will print the public key on stdout: </p>
-<p>yubico-piv-tool -s 9a -A ECCP256 -a generate </p>
-<p> Generate a certificate request with public key from stdin, will print the resulting request on stdout: </p>
-<p>yubico-piv-tool -s 9a -S&nbsp;&#8216;/CN=foo/OU=test/O=example.com/&#8217;&nbsp;-P 123456&nbsp;\<br/>
-&nbsp;&nbsp;-a verify -a request </p>
-<p> Generate a self-signed certificate with public key from stdin, will print the certificate, for later import, on stdout: </p>
-<p>yubico-piv-tool -s 9a -S&nbsp;&#8216;/CN=bar/OU=test/O=example.com/&#8217;&nbsp;-P 123456&nbsp;\<br/>
-&nbsp;&nbsp;-a verify -a selfsign </p>
-<p> Import a certificate from stdin: </p>
-<p>yubico-piv-tool -s 9a -a import-certificate </p>
-<p> Set a random chuid, import a key and import a certificate from a PKCS12 file with password test, into slot 9c: </p>
-<p>yubico-piv-tool -s 9c -i test.pfx -K PKCS12 -p test -a set-chuid&nbsp;\<br/>
-&nbsp;&nbsp;-a import-key -a import-cert </p>
-<p> Import a certificate which is larger than 2048 bytes and thus requires compression in order to fit: </p>
-<p>&nbsp;&nbsp;openssl x509 -in cert.pem -outform DER | gzip -9&nbsp;&gt;&nbsp;der.gz<br/>
-&nbsp;&nbsp;yubico-piv-tool -s 9c -i der.gz -K GZIP -a import-cert </p>
-<p> Change the management key used for administrative authentication: </p>
-<p>yubico-piv-tool -n 0807605403020108070605040302010807060504030201&nbsp;\<br/>
-&nbsp;&nbsp;-a set-mgm-key </p>
-<p> Delete a certificate in slot 9a: </p>
-<p>&nbsp;&nbsp;yubico-piv-tool -a delete-certificate -s 9a </p>
-<p> Show some information on certificates and other data: </p>
-<p>&nbsp;&nbsp;yubico-piv-tool -a status </p>
-<p> Read out the certificate from a slot and then run a signature test: </p>
-<p>&nbsp;&nbsp;yubico-piv-tool -a read-cert -s 9a<br/>
-&nbsp;&nbsp;yubico-piv-tool -a verify-pin -P 123456 -a test-signature -s 9a </p>
+<p>yubico-piv-tool – Tool for managing Personal Identity Verification credentials on Yubikeys</p> <h2>SYNOPSIS</h2>
+<pre><code>yubico-piv-tool [OPTION]...</code></pre><h2>DESCRIPTION</h2>
+<dl> 
+<dt><b>-h</b>, <b>--help</b></dt> 
+<dd>Print help and exit</dd> 
+<dt><b>--full-help</b></dt> 
+<dd>Print help, including hidden options, and exit</dd> 
+<dt><b>-V</b>, <b>--version</b></dt> 
+<dd>Print version and exit</dd> 
+<dt><b>-v</b>, <b>--verbose</b>[=<i>INT</i>]</dt> 
+<dd>Print more information (default=`0')</dd> 
+<dt><b>-r</b>, <b>--reader</b>=<i>STRING</i></dt> 
+<dd>Only use a matching reader (default=`Yubikey')</dd> 
+<dt><b>-k</b>, <b>--key</b>[=<i>STRING</i>]</dt> 
+<dd>Management key to use, if no value is specified key will be asked for (default=`010203040506070801020304050607080102030405060708')</dd> 
+<dt><b>-a</b>, <b>--action</b>=<i>ENUM</i></dt> 
+<dd>Action to take (possible values=&quot;version&quot;, &quot;generate&quot;, &quot;set-mgm-key&quot;, &quot;reset&quot;, &quot;pin-retries&quot;, &quot;import-key&quot;, &quot;import-certificate&quot;, &quot;set-chuid&quot;, &quot;request-certificate&quot;, &quot;verify-pin&quot;, &quot;verify-bio&quot;, &quot;change-pin&quot;, &quot;change-puk&quot;, &quot;unblock-pin&quot;, &quot;selfsign-certificate&quot;, &quot;delete-certificate&quot;, &quot;read-certificate&quot;, &quot;read-public-key&quot;, &quot;status&quot;, &quot;test-signature&quot;, &quot;test-decipher&quot;, &quot;list-readers&quot;, &quot;set-ccc&quot;, &quot;write-object&quot;, &quot;read-object&quot;, &quot;attest&quot;, &quot;move-key&quot;, &quot;delete-key&quot;)</dd>
+<dd>Multiple actions may be given at once and will be executed in order for example <b>--action</b>=<i>verify-pin</i> <b>--action</b>=<i>request-certificate</i></dd></dl>
+<dl> 
+<dt><b>-s</b>, <b>--slot</b>=<i>ENUM</i></dt> 
+<dd>What key slot to operate on (possible values=&quot;9a&quot;, &quot;9c&quot;, &quot;9d&quot;, &quot;9e&quot;, &quot;82&quot;, &quot;83&quot;, &quot;84&quot;, &quot;85&quot;, &quot;86&quot;, &quot;87&quot;, &quot;88&quot;, &quot;89&quot;, &quot;8a&quot;, &quot;8b&quot;, &quot;8c&quot;, &quot;8d&quot;, &quot;8e&quot;, &quot;8f&quot;, &quot;90&quot;, &quot;91&quot;, &quot;92&quot;, &quot;93&quot;, &quot;94&quot;, &quot;95&quot;, &quot;f9&quot;)</dd>
+<dd>9a is for PIV Authentication 9c is for Digital Signature (PIN always checked) 9d is for Key Management 9e is for Card Authentication (PIN never checked) 82-95 is for Retired Key Management f9 is for Attestation</dd></dl>
+<dl> 
+<dt><b>--to-slot</b>=<i>ENUM</i></dt> 
+<dd>What slot to move an existing key to (possible values=&quot;9a&quot;, &quot;9c&quot;, &quot;9d&quot;, &quot;9e&quot;, &quot;82&quot;, &quot;83&quot;, &quot;84&quot;, &quot;85&quot;, &quot;86&quot;, &quot;87&quot;, &quot;88&quot;, &quot;89&quot;, &quot;8a&quot;, &quot;8b&quot;, &quot;8c&quot;, &quot;8d&quot;, &quot;8e&quot;, &quot;8f&quot;, &quot;90&quot;, &quot;91&quot;, &quot;92&quot;, &quot;93&quot;, &quot;94&quot;, &quot;95&quot;, &quot;f9&quot;)</dd>
+<dd>9a is for PIV Authentication 9c is for Digital Signature (PIN always checked) 9d is for Key Management 9e is for Card Authentication (PIN never checked) 82-95 is for Retired Key Management f9 is for Attestation</dd></dl>
+<dl> 
+<dt><b>-A</b>, <b>--algorithm</b>=<i>ENUM</i></dt> 
+<dd>What algorithm to use (possible values=&quot;RSA1024&quot;, &quot;RSA2048&quot;, &quot;RSA3072&quot;, &quot;RSA4096&quot;, &quot;ECCP256&quot;, &quot;ECCP384&quot;, &quot;ED25519&quot;, &quot;X25519&quot; default=`RSA2048')</dd> 
+<dt><b>-H</b>, <b>--hash</b>=<i>ENUM</i></dt> 
+<dd>Hash to use for signatures (possible values=&quot;SHA1&quot;, &quot;SHA256&quot;, &quot;SHA384&quot;, &quot;SHA512&quot; default=`SHA256')</dd> 
+<dt><b>-n</b>, <b>--new-key</b>=<i>STRING</i></dt> 
+<dd>New management key to use for action set-mgm-key, if omitted key will be asked for</dd> 
+<dt><b>--pin-retries</b>=<i>INT</i></dt> 
+<dd>Number of retries before the pin code is blocked</dd> 
+<dt><b>--puk-retries</b>=<i>INT</i></dt> 
+<dd>Number of retries before the puk code is blocked</dd> 
+<dt><b>-i</b>, <b>--input</b>=<i>STRING</i></dt> 
+<dd>Filename to use as input, - for stdin (default=`-')</dd> 
+<dt><b>-o</b>, <b>--output</b>=<i>STRING</i></dt> 
+<dd>Filename to use as output, - for stdout (default=`-')</dd> 
+<dt><b>-K</b>, <b>--key-format</b>=<i>ENUM</i></dt> 
+<dd>Format of the key being read/written (possible values=&quot;PEM&quot;, &quot;PKCS12&quot;, &quot;GZIP&quot;, &quot;DER&quot;, &quot;SSH&quot; default=`PEM')</dd> 
+<dt><b>--compress</b></dt> 
+<dd>Compress a large certificate using GZIP before import (default=off)</dd> 
+<dt><b>--global</b></dt> 
+<dd>Reset the whole device over all applications (default=off)</dd> 
+<dt><b>-p</b>, <b>--password</b>=<i>STRING</i></dt> 
+<dd>Password for decryption of private key file, if omitted password will be asked for</dd> 
+<dt><b>-S</b>, <b>--subject</b>=<i>STRING</i></dt> 
+<dd>The subject to use for certificate request</dd>
+<dd>The subject must be written as: /CN=host.example.com/OU=test/O=example.com/</dd></dl>
+<dl> 
+<dt><b>--serial</b>=<i>INT</i></dt> 
+<dd>Serial number of the self-signed certificate</dd> 
+<dt><b>--valid-days</b>=<i>INT</i></dt> 
+<dd>Time (in days) until the self-signed certificate expires (default=`365')</dd> 
+<dt><b>-P</b>, <b>--pin</b>=<i>STRING</i></dt> 
+<dd>Pin/puk code for verification, if omitted pin/puk will be asked for</dd> 
+<dt><b>-N</b>, <b>--new-pin</b>=<i>STRING</i></dt> 
+<dd>New pin/puk code for changing, if omitted pin/puk will be asked for</dd> 
+<dt><b>--pin-policy</b>=<i>ENUM</i></dt> 
+<dd>Set pin policy for action generate or import-key. Only available on YubiKey 4 or newer (possible values=&quot;never&quot;, &quot;once&quot;, &quot;always&quot;, &quot;matchonce&quot;, &quot;matchalways&quot;)</dd> 
+<dt><b>--touch-policy</b>=<i>ENUM</i></dt> 
+<dd>Set touch policy for action generate, import-key or set-mgm-key. Only available on YubiKey 4 or newer (possible values=&quot;never&quot;, &quot;always&quot;, &quot;cached&quot;)</dd> 
+<dt><b>--id</b>=<i>INT</i></dt> 
+<dd>Id of object for write/read object</dd> 
+<dt><b>-f</b>, <b>--format</b>=<i>ENUM</i></dt> 
+<dd>Format of data for write/read object (possible values=&quot;hex&quot;, &quot;base64&quot;, &quot;binary&quot; default=`hex')</dd> 
+<dt><b>--attestation</b></dt> 
+<dd>Add attestation cross-signature (default=off)</dd> 
+<dt><b>-m</b>, <b>--new-key-algo</b>=<i>ENUM</i></dt> 
+<dd>New management key algorithm to use for action set-mgm-key (possible values=&quot;TDES&quot;, &quot;AES128&quot;, &quot;AES192&quot;, &quot;AES256&quot; default=`TDES')</dd> 
+<dt><b>--scp11</b></dt> 
+<dd>Communication with the YubiKey is done over an encrypted channel. DEPRECATED! Please use the '--enc' flag instead (default=off)</dd> 
+<dt><b>--enc</b></dt> 
+<dd>Communication with the YubiKey is done over an encrypted channel (default=off)</dd>
+</dl>
