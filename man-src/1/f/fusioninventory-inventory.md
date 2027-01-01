@@ -5,17 +5,11 @@ name: "fusioninventory-inventory"
 section: "1"
 letter: "f"
 url: "/docs/linux/man/1-fusioninventory-inventory/"
-description: "fusioninventory-inventory - Standalone inventory"
+description: "fusioninventory-inventory – Standalone inventory"
 ---
 
-fusioninventory-inventory - Standalone inventory 
-
-<h2>SYNOPSIS</h2>
-
- fusioninventory-inventory [options] 
-
- <pre><code>
-  Options:
+<p>fusioninventory-inventory – Standalone inventory</p> <h2>SYNOPSIS</h2>
+<p>fusioninventory-inventory [options]</p><pre><code>  Options:
     --scan-homedirs                scan use home directories (false)
     --scan-profiles                scan user profiles (false)
     --html                         save the inventory as HTML (false)
@@ -27,9 +21,5 @@ fusioninventory-inventory - Standalone inventory
     --verbose                      verbose output (control messages)
     --debug                        debug output (execution traces)
     -h --help                      print this message and exit
-    --version                      print the task version and exit
-</code></pre>
-
-<h2>DESCRIPTION</h2>
-
- <i>fusioninventory-inventory</i> allows to run an inventory task without a GLPI server.
+    --version                      print the task version and exit</code></pre><h2>DESCRIPTION</h2>
+<p><i>fusioninventory-inventory</i> can be used to run an inventory task without a GLPI server.</p>

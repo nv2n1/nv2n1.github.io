@@ -5,26 +5,21 @@ name: "g-ir-generate"
 section: "1"
 letter: "g"
 url: "/docs/linux/man/1-g-ir-generate/"
-description: "g-ir-generate – typelib generator"
+description: "g-ir-generate – Typelib generator"
 ---
 
-<p> g-ir-generate &#8211; typelib generator</p>
-<h2>SYNOPSIS</h2>
-<p> <code>g-ir-generate</code> [OPTION&#8230;] FILES&#8230;</p>
-<h2>DESCRIPTION</h2>
-<p> g-ir-generate is an GIR generator, using the repository API. It generates GIR files from a raw typelib or in a shared library (--shlib). The output will be written to standard output unless the --output is specified.</p>
-<h2>OPTIONS</h2>
-<dl>
-<dt><code>, --help</code></dt>
-<dd> Show help options</dd>
-<dt><code>, --shlib=FILENAME</code></dt>
-<dd> The shared library to read the symbols from.</dd>
-<dt><code>, --output=FILENAME</code></dt>
-<dd> Save the resulting output in FILENAME.</dd>
-</dl>
-<h2>BUGS</h2>
-<dd> Report bugs at <a rel="nofollow" href="http://bugzilla.gnome.org/">http://bugzilla.gnome.org/</a> in the gobject-introspection product.</dd>
-<h2>HOMEPAGE and CONTACT</h2>
-<p> <a rel="nofollow" href="http://live.gnome.org/GObjectIntrospection">http://live.gnome.org/GObjectIntrospection</a></p>
-<h2>AUTHORS</h2>
-<p> Mattias Clasen </p>
+<p>g-ir-generate – Typelib generator</p> <h2>SYNOPSIS</h2>
+<pre><code>g-ir-generate [OPTION...] FILES...</code></pre><h2>DESCRIPTION</h2>
+<p>g-ir-generate is an GIR generator, using the repository API. It generates GIR files from a raw typelib or in a shared library (<b>--shlib</b>). The output will be written to standard output unless the <b>--output</b> is specified.</p> <h2>OPTIONS</h2> <dl> 
+<dt><b>--help</b></dt> 
+<dd>Show help options</dd> 
+<dt><b>--shlib<b>=</b></b><i><b>FILENAME</b></i></dt> 
+<dd>The shared library to read the symbols from.</dd> 
+<dt><b>--output<b>=</b></b><i><b>FILENAME</b></i></dt> 
+<dd>Save the resulting output in FILENAME.</dd> 
+<dt><b>--version</b></dt> 
+<dd>Show program's version number and exit</dd>
+</dl><h2>BUGS</h2>
+<p>Report bugs at <i>https://gitlab.gnome.org/GNOME/gobject-introspection/issues</i></p> <h2>HOMEPAGE AND CONTACT</h2>
+<p><i>https://gi.readthedocs.io/</i></p> <h2>AUTHORS</h2>
+<p>Mattias Clasen</p>
