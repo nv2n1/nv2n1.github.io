@@ -2,6 +2,8 @@
 <h1>{{ .Title }}</h1>
 <p>Every category is a learning topic inside an academy and learning path.</p>
 
+{{ partial "ad.html" (dict "id" "categories-top" "fallbackSlot" "7135370395") }}
+
 {{ $cats := site.Taxonomies.categories }}
 {{ $academyOrder := slice "linux-systems-administration-academy" "distributed-systems-academy" "programming-academy" "ai-engineering-hub" "web3-crypto-academy" }}
 {{ $pathMap := dict

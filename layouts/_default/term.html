@@ -21,7 +21,8 @@
 <p>{{ len .Pages }} posts.</p>
 {{ end }}
 {{ if ge (len .Pages) 10 }}
-{{ partial "ad.html" (dict "slot" "7135370395" "class" "ad-slot" "format" "auto" "label" "hub-bottom-1") }}
+{{ $adID := cond (eq .Data.Plural "categories") "category-top" "author-top" }}
+{{ partial "ad.html" (dict "id" $adID "fallbackSlot" "7135370395") }}
 {{ end }}
 <ul class="posts">
 {{ range .Pages.ByDate.Reverse }}

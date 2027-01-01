@@ -17,17 +17,14 @@ $(document).ready(function() {
 <h1>BB Code Editor</h1>
 <p>Welcome to the online bb code editor! Edit your text and click the "[BBCODE]" button to get your bb code.</p>
 
-<textarea id="editor"></textarea>
-
-<div class="ad-slot ad-in-content">
-  <!-- bb-code-editor-1 -->
-  <ins class="adsbygoogle"
-       style="display:block;width:100%"
-       data-ad-client="ca-pub-5988258742963952"
-       data-ad-slot="4712122667"
-       data-ad-format="auto"
-       data-full-width-responsive="true"></ins>
+<div class="ad-slot" data-adsense-fallback="4712122667">
+  <div id="bbeditor-top"
+       class="horizontal adaptive flat"
+       data-ea-publisher="systutorialscom"
+       data-ea-type="image"></div>
 </div>
+
+<textarea id="editor"></textarea>
 
 <h2>BB Code Editor shortcuts</h2>
 <ul>
@@ -56,16 +53,6 @@ $(document).ready(function() {
 <li><strong>Colors/sizes</strong>: <code>[color=red]text[/color]</code>, <code>[size=14]text[/size]</code></li>
 </ul>
 <p>Tags can be nested (e.g., <code>[b][i]bold italic[/i][/b]</code>), but must be properly closed in reverse order.</p>
-
-<div class="ad-slot ad-in-content">
-  <!-- bb-code-editor-2 -->
-  <ins class="adsbygoogle ad-lazy"
-       style="display:block;width:100%"
-       data-ad-client="ca-pub-5988258742963952"
-       data-ad-slot="8448452066"
-       data-ad-format="auto"
-       data-full-width-responsive="true"></ins>
-</div>
 
 <h2>License</h2>
 <p>This tool uses WysiBB v1.5.0, distributed under the MIT license.</p>

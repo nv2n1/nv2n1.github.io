@@ -1,22 +1,35 @@
-# AdSense Arrangement and Parameters
+# EthicalAds Arrangement and AdSense Fallback
 
-Reference for the Google AdSense setup across `www.systutorials.com` (`ca-pub-5988258742963952`).
+Reference for the ad setup across `www.systutorials.com`.
+
+- **Primary network:** EthicalAds (`data-ea-publisher="systutorialscom"`)
+- **Format & theme:** Single horizontal image placement (`class="horizontal adaptive flat"`, `data-ea-type="image"`) placed above the fold and outside the main reading flow
+- **Contextual targeting:** Relies on EthicalAds' crawler (`EthicalAds Analyzer`); no manual `data-ea-keywords` attributes
+- **Fallback network:** Single dynamic Google AdSense unit (`ca-pub-5988258742963952`) loaded only when EthicalAds returns no ad, fails to load, or times out
 
 ---
 
-## 1. Ad Units Inventory
+## 1. Per-Surface Placements
 
-| Slot ID | AdSense Name & Label | Format | Loading | Surface |
+Every monetized page renders **exactly one** `*-top` placement via `layouts/partials/ad.html` (or inline on `/tools/bbeditor/`):
+
+| Placement ID | AdSense Fallback Slot | Surface | Rule | Template |
 |---|---|---|---|---|
-| `4315544630` | `above-the-fold-1` | `auto` | Eager | Intro position on `medium` & `long` blog posts and man pages |
-| `5987558224` | `in-the-content-1` | `auto` | Lazy | Mid-content (~45% text) on `long` blog posts and man pages |
-| `3544342269` | `after-the-content-1` | `auto` | Eager (`compact`) / Lazy (`medium` & `long`) | Intro/after content on `compact` blog posts; after content on `medium` & `long` blog posts and man pages |
-| `9514121721` | `man-compact-bottom` | `auto` | Eager | Intro/after content on `compact` (`150–299` word) man pages |
-| `4712122667` | `bb-code-editor-1` | `auto` | Eager | Directly below the editor textarea on `/tools/bbeditor/` |
-| `8448452066` | `bb-code-editor-2` | `auto` | Lazy | Below *Basic Grammar* on `/tools/bbeditor/` |
-| `7135370395` | `hub-bottom-1` | `auto` | Eager | Upper content on `/`, `/archive/`, `/docs/linux/man/`, Academy/Path/Hub pages, and Category/Author pages (`>= 10` posts) |
+| `post-top` | `4315544630` | Blog posts | Skip if `< 150` body words (`short`) | `layouts/posts/single.html` |
+| `man-top` | `4315544630` | Linux man pages | Skip if `< 150` body words (`short`) | `layouts/man/single.html` |
+| `home-top` | `7135370395` | Home (`/`) | Always shown (after hero intro, before first `<h2>`) | `layouts/index.html` |
+| `search-top` | `7135370395` | Search (`/search/`) | Always shown (above Google Programmable Search) | `layouts/_default/search.html` |
+| `archive-top` | `7135370395` | Archive (`/archive/`) | Always shown (below intro line) | `layouts/_default/archive.html` |
+| `archive-year-top` | `7135370395` | Archive year (`/archive/YYYY/`) | Skip if `< 10` posts | `layouts/_default/archive-year.html` |
+| `authors-top` | `7135370395` | Authors index (`/authors/`) | Always shown (below `<h1>`) | `layouts/_default/authors.html` |
+| `categories-top` | `7135370395` | Categories index (`/categories/`) | Always shown (below intro line) | `layouts/_default/categories.html` |
+| `category-top` | `7135370395` | Category term (`/category/<slug>/`) | Skip if `< 10` posts | `layouts/_default/term.html` |
+| `author-top` | `7135370395` | Author term (`/author/<slug>/`) | Skip if `< 10` posts | `layouts/_default/term.html` |
+| `hub-top` | `7135370395` | Academy, Path, and Hub pages | Always shown (above first `<h2>`) | `layouts/_default/single.html` |
+| `man-landing-top` | `7135370395` | Linux man landing (`/docs/linux/man/`) | Always shown (above section table) | `layouts/man/man-landing.html` |
+| `bbeditor-top` | `4712122667` | BBCode editor (`/tools/bbeditor/`) | Always shown (above `<textarea id="editor">`) | `content/tools/bbeditor.md` |
 
-All ad units across the site use `data-ad-format="auto"` and `data-full-width-responsive="true"` to maximize AdSense fill rate on both desktop and mobile. Auto Ads in the AdSense console is configured for **link intent only** (no in-page banner Auto Ads).
+Ad-free pages: `/404.html`, redirect stubs, `/about/`, `/contact/`, `/privacy-policy/`, `/license/`, short posts/man pages (`< 150` words), and category/author/archive-year pages with `< 10` posts.
 
 ---
 
@@ -24,74 +37,53 @@ All ad units across the site use `data-ad-format="auto"` and `data-full-width-re
 
 Length tags are generated at CI build time (`.github/workflows/pages.yml`) into gitignored JSON files under `data/`:
 
-- **Blog posts** (`scripts/gen-post-page-length.py` → `data/post-page-length.json`):
-  - `short`: `< 150` body words → **0 ads**
-  - `compact`: `150–299` body words → **1 eager ad** (`3544342269`, near intro or after content)
-  - `medium`: `300–799` body words → **≤ 2 ads**
-  - `long`: `>= 800` body words → **≤ 3 ads**
-- **Linux man pages** (`scripts/gen-man-page-length.py` → `data/man-page-length.json`):
-  - `short`: `< 150` body words → **0 ads**
-  - `compact`: `150–299` body words → **1 eager ad** (`9514121721`, near intro/SYNOPSIS or after content)
-  - `medium`: `300–799` body words → **≤ 2 ads**
-  - `long`: `>= 800` body words → **≤ 3 ads**
+- **Blog posts** (`scripts/gen-post-page-length.py` -> `data/post-page-length.json`):
+  - `short`: `< 150` body words -> **0 ads**
+  - `compact` (`150-299w`), `medium` (`300-799w`), `long` (`>= 800w`) -> **1 ad** (`post-top`)
+- **Linux man pages** (`scripts/gen-man-page-length.py` -> `data/man-page-length.json`):
+  - `short`: `< 150` body words -> **0 ads**
+  - `compact` (`150-299w`), `medium` (`300-799w`), `long` (`>= 800w`) -> **1 ad** (`man-top`)
+
+If a page-length JSON file is absent during a local build, both templates fall back to checking `.WordCount < 150`.
 
 ---
 
-## 3. Placement & Clearance Rules (`layouts/partials/ad-content.html`)
+## 3. Loading, Single-Network Policy, and Fallback (`layouts/partials/ad-init.html`)
 
-### Parameters Passed by Callers
-- **Blog posts** (`layouts/posts/single.html`):
-  `slotTop="4315544630"`, `slotMid="5987558224"`, `slotBottom="3544342269"`, `format="auto"`, `intro="paragraphs"`
-- **Man pages** (`layouts/man/single.html`):
-  `slotTop="4315544630"`, `slotMid="5987558224"`, `slotBottom="3544342269"`, `slotCompact="9514121721"`, `format="auto"`, `intro="synopsis"`
+EthicalAds' publisher policy requires **one ad per page** and prohibits showing EthicalAds alongside competing ad networks on the same page:
 
-### Cut & Spacing Thresholds
-| Rule | Value | Purpose |
-|---|---|---|
-| `$maxShare` | `50%` of visible text | `slotTop` must sit in the top half of the page |
-| Intro (`synopsis`) | After `SYNOPSIS` (min `30` chars), else before `SYNOPSIS`, else after section 1/2 (`150` chars), else between first 2 `<pre>` blocks | Places `slotTop` cleanly on man pages |
-| Intro (`paragraphs`, `long` posts) | Before first `<h2>` (or `<h3>` if no early `<h2>`) if `>= 120` visible chars and `<= 25%` of text | Keeps `slotTop` above the fold while preventing tables/lists from pushing it into `slotMid` |
-| Intro (`paragraphs`, fallback) | After 1st top-level `</p>` (`<= 75%` of text; or 2nd if `< 100` visible chars and `<= 50%` of text), skipping `</p>` inside `<blockquote>`, lists, tables, `<details>`, or `<pre>` | Higher blog intro placement without injecting slots inside container elements |
-| `$minGap` (mid-content) | `900` visible chars on both sides, capped at `<= 75%` of text | Picks the break nearest `45%` of text within `[$cut1 + 900, min(75%, end - 900)]`: prefers `<h2>`, falls back to `<h3>`, then top-level `</p>` |
-| `$minBottomGap` | `800` chars (`medium`) / `400` chars (`long`) | Prevents `slotBottom` from stacking right after `slotTop` (`$skipBottom` check) |
+- **Head scripts:** `layouts/_default/baseof.html` and `layouts/man/baseof.html` preconnect to `media.ethicalads.io` and `server.ethicalads.io` and load `ethicalads.min.js` asynchronously (gated to skip `404` and `redirect` layouts). No static `adsbygoogle.js` or `<ins class="adsbygoogle">` is emitted in HTML.
+- **Fallback trigger:** `ad-init.html` waits for `ethicalads.wait`. It triggers the AdSense fallback only when:
+  - `ethicalads.wait` resolves with an empty array (`!placements.length`),
+  - `ethicalads.wait` rejects,
+  - `ethicalads.min.js` fires `error` (`window.__eaError`), or
+  - a `4000ms` safety timer expires before `window.ethicalads.wait` is available.
+- **Clean swap:** Before injecting `adsbygoogle.js` and creating `<ins class="adsbygoogle">`, `ad-init.html` clears `slot.innerHTML = ''` so the EthicalAds DOM is completely removed before AdSense loads. It also adds `.ad-slot-adsense` so the `"Advertisement"` micro-label and `100px` min-height only apply to the AdSense fallback.
+- **Unfilled/blocked collapse:** A `MutationObserver` watches `data-ad-status` (`unfilled` or `unfill-optimized`) plus a `5000ms` timer to add `.ad-empty` and collapse unused space if the fallback AdSense unit is blocked or unfilled.
+- **Why JS does not check `campaign_type !== "paid"`:** During EthicalAds' initial site review, EthicalAds serves non-paid/house ads to verify placement. Keep house campaigns enabled until approved, then disable **Allow house campaigns** in the dashboard so unfilled paid impressions return an empty response and trigger the AdSense fallback.
 
 ---
 
-## 4. Per-Surface Max Ad Caps
+## 4. Styling (`static/css/site.css`)
 
-| Surface | Max Ads | Template |
-|---|---|---|
-| `/search/`, `/404.html`, `/about/`, `/contact/`, `/privacy-policy/`, `/license/`, `/authors/`, `/categories/` | **0** | `layouts/_default/*.html` |
-| Small categories (`< 10` posts) | **0** | `layouts/_default/term.html` |
-| Short posts & short man pages (`< 150w`) | **0** | `layouts/partials/ad-content.html` |
-| Compact posts & compact man pages (`150–299w`) | **1** (eager) | `layouts/partials/ad-content.html` |
-| Home (`/`), `/archive/`, `/docs/linux/man/`, Academy/Path/Hub pages, Categories & Authors (`>= 10` posts) | **1** (eager) | `index.html`, `archive.html`, `man-landing.html`, `_default/single.html`, `_default/term.html` |
-| `/tools/bbeditor/` | **2** | `content/tools/bbeditor.md` |
-| Medium posts & medium man pages (`300–799w`) | **≤ 2** | `layouts/partials/ad-content.html` |
-| Long posts & long man pages (`800+w`) | **≤ 3** | `layouts/partials/ad-content.html` |
+- EthicalAds custom properties (`--ea-bgcolor`, `--ea-bgcolor-dark`, `--ea-color-link*`, `--ea-color-link-bold*`, `--ea-color-link-callout*`, `--ea-font-family`, `--ea-image-placement-width-horizontal`) match the site's light and dark color scheme (`prefers-color-scheme: dark` via the `.adaptive` class).
+- EthicalAds renders its own `"Ad by EthicalAds"` attribution, so the `"Advertisement"` micro-label is scoped strictly to `.ad-slot.ad-slot-adsense:not(.ad-empty)`.
+- `.ad-slot` stays excluded from Pagefind/search indexing patterns and centers the horizontal card with `max-width: 728px` on desktop.
 
 ---
 
-## 5. Loading, CLS & Utility Gating
+## 5. Dashboard Configuration
 
-- **Script loading (`<head>`):** Both `layouts/_default/baseof.html` and `layouts/man/baseof.html` preconnect to `pagead2.googlesyndication.com` and `googleads.g.doubleclick.net` and load `adsbygoogle.js`. Ad blocking recovery (`fundingchoicesmessages.google.com` / error-protection snippet) is disabled.
-- **Utility page gating:** `layouts/partials/ad-init.html` skips `404`, `search`, and `redirect` layouts.
-- **Lazy loading (`layouts/partials/ad-init.html`):**
-  - Eager units (`slotTop`, `compact` units, `bb-code-editor-1`, `hub-bottom-1`) push immediately (guarded against `data-adsbygoogle-status="done"` to avoid duplicate `TagError`s).
-  - Units with `.ad-lazy` (`slotMid`, `slotBottom` on `medium`/`long`, `bb-code-editor-2`) push via `IntersectionObserver` with `rootMargin: '800px 0px'`, flushing any earlier unpushed lazy units in DOM order so `adsbygoogle.push({})` always matches the observed slot.
-- **Unfilled / blocked collapse:**
-  - `MutationObserver` watches `data-ad-status` on each `<ins.adsbygoogle>`, adding `.ad-empty` immediately when `data-ad-status` is `"unfilled"` or `"unfill-optimized"` and removing `.ad-empty` if a late-arriving ad later transitions to `data-ad-status="filled"`.
-  - A `5000ms` fallback timer adds `.ad-empty` if `adsbygoogle.js` is blocked or fails to insert an iframe (while keeping `MutationObserver` active for late fills).
-- **CSS reservations (`static/css/site.css`):**
-  - `.ad-slot`: `min-height: 300px`, `margin: 2rem auto`, `text-align: center`, desktop `max-width: 728px`.
-  - `.ad-slot.ad-empty`: `min-height: 0; margin: 0`, with `.ad-slot.ad-empty ins.adsbygoogle[data-ad-status="unfilled"], .ad-slot.ad-empty ins.adsbygoogle[data-ad-status="unfill-optimized"] { display: none !important; height: 0 !important; }` so confirmed unfilled slots collapse cleanly while late-loading scripts can still fill slots after the 5s timer.
-  - `.ad-slot:not(.ad-empty)::before`: renders a muted `"Advertisement"` micro-label.
+1. **EthicalAds dashboard -> Settings -> Record placements:** Enable this so impressions, clicks, and CTR are tracked per placement `id` (`post-top`, `man-top`, `home-top`, etc.).
+2. **EthicalAds dashboard -> Settings -> Control advertiser campaign types:** Keep house campaigns enabled during the initial placement review. After paid ads are approved, disable **Allow house campaigns** so unfilled paid views trigger the AdSense fallback.
+3. **Google AdSense console:** Turn off Auto Ads (link intent) so AdSense only runs inside the single fallback slot when EthicalAds returns no ad.
+4. **`static/ads.txt`:** Keep committed for the AdSense fallback.
 
 ---
 
 ## 6. Verification Guardrail
 
-Run the live-site verification suite (defaults `--base-url` to `https://www.systutorials.com`):
+Run the verification suite against a local build or live deployment (defaults `--base-url` to `https://www.systutorials.com`):
 
 ```bash
 python3 scripts/verify-live-site.py

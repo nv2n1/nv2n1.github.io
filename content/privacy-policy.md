@@ -4,7 +4,7 @@ layout: home
 url: /privacy-policy/
 ---
 
-Last updated: November 20, 2026.
+Last updated: January 1, 2027.
 
 ## Privacy Policy
 
@@ -36,11 +36,18 @@ tool](https://tools.google.com/dlpage/gaoptout) to opt out.
 
 ### Advertising
 
-This website shows advertising through Google AdSense. Third-party
-vendors, including Google, use cookies to serve ads based on your prior
-visits to this and other websites. Google's use of advertising cookies
-enables it and its partners to serve ads based on your visits. You can
-opt out of personalized advertising in [Google Ads
+This website uses [EthicalAds](https://www.ethicalads.io/) as its primary
+advertising network. EthicalAds serves contextual ads based on page
+content without tracking cookies, personal data, or cross-site user
+profiles. See the [EthicalAds privacy
+policy](https://www.ethicalads.io/privacy-policy/) for details.
+
+When EthicalAds does not have an ad to display, this website may fall
+back to showing a single ad from Google AdSense. In that case,
+third-party vendors, including Google, use cookies to serve ads based on
+your prior visits to this and other websites. Google's use of
+advertising cookies enables it and its partners to serve ads based on
+your visits. You can opt out of personalized advertising in [Google Ads
 Settings](https://adssettings.google.com/), and you can opt out of
 third-party vendor cookies for personalized advertising at
 [aboutads.info](https://www.aboutads.info/choices/) and the [Network
@@ -49,10 +56,11 @@ Advertising Initiative](https://optout.networkadvertising.org/).
 ### Cookies
 
 Cookies are small files stored by your browser. This website does not set
-its own cookies. The third-party services above set cookies for
-analytics and advertising as described in their policies. You can block
-or delete cookies in your browser settings, though blocking them may
-affect some features of third-party services.
+its own cookies, and EthicalAds does not use cookies. Google Analytics
+and the fallback Google AdSense service may set cookies as described in
+their policies above. You can block or delete cookies in your browser
+settings, though blocking them may affect some features of third-party
+services.
 
 ### Contact by email
 
@@ -64,8 +72,8 @@ marketing lists, and we do not add you to any list.
 
 We do not sell personal data. Data described in this policy is shared
 only with the services that process it on our behalf (website hosting on
-GitHub Pages, Google Analytics, and Google AdSense advertising) or
-when disclosure is required by law.
+GitHub Pages, Google Analytics, EthicalAds, and fallback Google AdSense
+advertising) or when disclosure is required by law.
 
 ### Retention
 

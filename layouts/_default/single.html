@@ -5,14 +5,14 @@
   {{ if ge (len $sections) 2 }}
 <article>
 {{ index $sections 0 | safeHTML }}
-{{ partial "ad.html" (dict "slot" "7135370395" "class" "ad-slot" "format" "auto" "label" "hub-bottom-1") }}
+{{ partial "ad.html" (dict "id" "hub-top" "fallbackSlot" "7135370395") }}
 {{ print "<h2" (delimit (after 1 $sections) "<h2") | safeHTML }}
 </article>
   {{ else }}
 <article>
 {{ .Content }}
 </article>
-{{ partial "ad.html" (dict "slot" "7135370395" "class" "ad-slot" "format" "auto" "label" "hub-bottom-1") }}
+{{ partial "ad.html" (dict "id" "hub-top" "fallbackSlot" "7135370395") }}
   {{ end }}
 {{ else }}
 <article>

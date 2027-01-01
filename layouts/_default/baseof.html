@@ -6,12 +6,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{{ template "pageTitle" . }}</title>
 {{ partial "head-meta.html" . }}
-  <link rel="stylesheet" href="/css/site.css?v=5">
+  <link rel="stylesheet" href="/css/site.css?v=6">
   {{ block "pageStyles" . }}{{ end }}
-  <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin>
-  <link rel="preconnect" href="https://googleads.g.doubleclick.net" crossorigin>
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5988258742963952"
-       crossorigin="anonymous"></script>
+  {{- if and (ne .Kind "404") (ne .Layout "redirect") -}}
+  <link rel="preconnect" href="https://media.ethicalads.io" crossorigin>
+  <link rel="preconnect" href="https://server.ethicalads.io" crossorigin>
+  <script id="ethicalads-client" async src="https://media.ethicalads.io/media/client/ethicalads.min.js" onerror="window.__eaError=true"></script>
+  {{- end -}}
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZEXV9L9E6P"></script>
   <script>
     window.dataLayer = window.dataLayer || [];

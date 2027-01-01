@@ -1,26 +1,24 @@
-{{- if and (ne .Kind "404") (ne .Layout "search") (ne .Layout "redirect") -}}
+{{- if and (ne .Kind "404") (ne .Layout "redirect") -}}
 {{/*
-  Starts every AdSense unit on the page (ad.html emits no inline push script).
-  Eager units load at once; units marked ad-lazy load only when they come
-  near the viewport, so the impression is viewable. Pushes follow document
-  order, which is the order AdSense matches them to its units.
-  A slot whose ad never arrives (blocked script, no fill) is marked
-  ad-empty so its reserved space collapses instead of leaving a hole.
+  Initializes the single EthicalAds placement on the page and falls back to
+  a single Google AdSense unit if EthicalAds returns no ad, fails to load,
+  or times out. The EthicalAds element is removed completely before AdSense
+  is injected so both networks never appear on the same page.
 */}}
 <script>
 (function () {
+  var slot = document.querySelector('.ad-slot[data-adsense-fallback]');
+  if (!slot) { return; }
+  var eaDiv = slot.querySelector('[data-ea-publisher]');
+  if (!eaDiv) { return; }
+
+  var settled = false;
+
   var isUnfilled = function (st) {
     return st === 'unfilled' || st === 'unfill-optimized';
   };
-  var push = function (ins) {
-    if (ins && ins.getAttribute('data-adsbygoogle-status') === 'done') { return; }
-    (adsbygoogle = window.adsbygoogle || []).push({});
-  };
-  var eager = document.querySelectorAll('ins.adsbygoogle:not(.ad-lazy)');
-  var lazy = document.querySelectorAll('ins.adsbygoogle.ad-lazy');
+
   var collapseIfUnfilled = function (ins) {
-    var slot = ins.closest('.ad-slot');
-    if (!slot) { return; }
     var initSt = ins.getAttribute('data-ad-status');
     if (isUnfilled(initSt)) { slot.classList.add('ad-empty'); return; }
     if (initSt === 'filled') { slot.classList.remove('ad-empty'); return; }
@@ -46,33 +44,85 @@
       mo.observe(ins, { attributes: true, attributeFilter: ['data-ad-status'] });
     }
   };
-  eager.forEach(function (ins) { push(ins); collapseIfUnfilled(ins); });
-  // Script blocked: nothing will ever arrive, drop every reserved space.
-  setTimeout(function () {
-    if (!window.adsbygoogle || Array.isArray(window.adsbygoogle)) {
-      document.querySelectorAll('.ad-slot').forEach(function (el) { el.classList.add('ad-empty'); });
+
+  var loadAdsenseFallback = function () {
+    if (settled) { return; }
+    settled = true;
+
+    var fallbackSlot = slot.getAttribute('data-adsense-fallback');
+    if (!fallbackSlot) {
+      slot.classList.add('ad-empty');
+      return;
     }
-  }, 5000);
-  if (!lazy.length) { return; }
-  if (!('IntersectionObserver' in window)) {
-    lazy.forEach(function (ins) { push(ins); collapseIfUnfilled(ins); });
+
+    // Remove EthicalAds DOM before inserting AdSense so both networks never
+    // appear on the same page simultaneously.
+    slot.innerHTML = '';
+    slot.classList.add('ad-slot-adsense');
+
+    var ins = document.createElement('ins');
+    ins.className = 'adsbygoogle';
+    ins.style.display = 'block';
+    ins.style.width = '100%';
+    ins.setAttribute('data-ad-client', 'ca-pub-5988258742963952');
+    ins.setAttribute('data-ad-slot', fallbackSlot);
+    ins.setAttribute('data-ad-format', 'auto');
+    ins.setAttribute('data-full-width-responsive', 'true');
+    slot.appendChild(ins);
+
+    var src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5988258742963952';
+    if (!document.querySelector('script[src*="pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"]')) {
+      var s = document.createElement('script');
+      s.async = true;
+      s.crossOrigin = 'anonymous';
+      s.src = src;
+      document.head.appendChild(s);
+    }
+
+    (window.adsbygoogle = window.adsbygoogle || []).push({});
+    collapseIfUnfilled(ins);
+  };
+
+  var checkEA = function () {
+    if (settled) { return; }
+    if (window.ethicalads && window.ethicalads.wait) {
+      window.ethicalads.wait.then(function (placements) {
+        if (settled) { return; }
+        if (placements && placements.length > 0) {
+          settled = true;
+          return;
+        }
+        loadAdsenseFallback();
+      }).catch(loadAdsenseFallback);
+    } else {
+      loadAdsenseFallback();
+    }
+  };
+
+  if (window.__eaError) {
+    loadAdsenseFallback();
     return;
   }
-  var lazyQueue = Array.prototype.slice.call(lazy);
-  var io = new IntersectionObserver(function (entries) {
-    entries.forEach(function (entry) {
-      if (!entry.isIntersecting) { return; }
-      var idx = lazyQueue.indexOf(entry.target);
-      if (idx === -1) { return; }
-      var batch = lazyQueue.splice(0, idx + 1);
-      batch.forEach(function (el) {
-        io.unobserve(el);
-        push(el);
-        collapseIfUnfilled(el);
-      });
-    });
-  }, { rootMargin: '800px 0px' });
-  lazyQueue.forEach(function (el) { io.observe(el); });
+
+  if (window.ethicalads && window.ethicalads.wait) {
+    checkEA();
+    return;
+  }
+
+  var eaScript = document.getElementById('ethicalads-client');
+  if (eaScript) {
+    eaScript.addEventListener('load', checkEA, { once: true });
+    eaScript.addEventListener('error', loadAdsenseFallback, { once: true });
+  } else {
+    loadAdsenseFallback();
+    return;
+  }
+
+  setTimeout(function () {
+    if (!settled && (!window.ethicalads || !window.ethicalads.wait)) {
+      loadAdsenseFallback();
+    }
+  }, 4000);
 })();
 </script>
 {{- end -}}
