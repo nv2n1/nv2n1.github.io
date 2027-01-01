@@ -1,0 +1,50 @@
+---
+title: "pg_virtualenv(1)"
+name: "pg_virtualenv"
+section: "1"
+letter: "p"
+url: "/docs/linux/man/1-pg_virtualenv/"
+description: "pg_virtualenv – Create a throw-away PostgreSQL environment for running regression tests"
+---
+
+<p>pg_virtualenv – Create a throw-away PostgreSQL environment for running regression tests</p> <h2>SYNOPSIS</h2>
+<pre><code>pg_virtualenv [OPTIONS] [-v 'version ...'] [command]</code></pre><h2>DESCRIPTION</h2>
+<p><b>pg_virtualenv</b> creates a virtual PostgreSQL server environment, and sets environment variables such that <i>command</i> can access the PostgreSQL database server(s). The servers are destroyed when <i>command</i> exits.</p>
+<p>The environment variables <b>PGHOST</b>, <b>PGDATABASE</b>, <b>PGUSER</b>, and <b>PGPASSWORD</b> will be set. Per default, a single new cluster is created, using the newest PostgreSQL server version installed. The cluster will use the first available port number starting from <b>5432</b>, and <b>PGPORT</b> will be set. <b>PGVERSION</b> is set the the PostgreSQL major version number.</p>
+<p>When clusters for more than one versions are created, they will differ in the port number used, and <b>PGPORT</b> and <b>PGVERSION</b> are not set. The clusters are named <i>version</i>/regress. To access a cluster, set <b>PGCLUSTER=</b><i>version</i><b>/regress</b>. For ease of access, the clusters are also registered in <i>/etc/postgresql-common/pg_service.conf</i>, with the version number as cluster name. Clusters can be accessed by passing the connection string &quot;<b>service=</b><i>version</i>&quot;, e.g. <b>psql service=9.2</b>.</p>
+<p>When invoked as root, the clusters are created in <i>/etc/postgresql/</i> as usual; for other users, <b>PG_CLUSTER_CONF_ROOT</b> and <b>PGSYSCONFDIR</b> are set to a temporary directory where all files belonging to the clusters are created.</p>
+<p>If <i>command</i> fails, the tail of the PostgreSQL server log is shown. Additionally, if <b>gdb</b> is available, the backtrace from any PostgreSQL coredump is show.</p> <h2>OPTIONS</h2>
+<dl> 
+<dt><b>-a</b></dt> 
+<dd>Use all PostgreSQL server versions installed.</dd> 
+<dt><b>-v</b> <i>version ...</i></dt> 
+<dd>Use these versions (space-separated list).</dd> 
+<dt><b>-c</b> <i>pg_createcluster options</i></dt> 
+<dd>Extra options to pass to <b>pg_createcluster</b>.</dd> 
+<dt><b>-i</b> <i>initdb options</i></dt> 
+<dd>Extra initdb options to pass to <b>pg_createcluster</b>.</dd> 
+<dt><b>-o</b> <i>guc</i><b>=</b><i>value</i></dt> 
+<dd>Configuration option to set in the postgresql.conf file, passed to <b>pg_createcluster</b>.</dd> 
+<dt><b>-p</b> <i>package</i></dt> 
+<dd>Set <b>extension_control_path</b> (<b>extension_destdir</b> on older versions) and <b>dynamic_library_path</b> in cluster to enable loading and testing extensions at build-time from <b>debian/</b><i>package</i><b>/</b>. <p>This is a Debian-specific PostgreSQL patch.</p> </dd> 
+<dt><b>-s</b></dt> 
+<dd>Launch a shell inside the virtual environment when <i>command</i> fails.</dd> 
+<dt><b>-t</b></dt> 
+<dd>Install clusters in a temporary directory, even when running as root.</dd> 
+<dt><b>-h</b></dt> 
+<dd>Show program help.</dd>
+</dl> <h2>EXAMPLE</h2>
+<pre>  # pg_virtualenv make check
+</pre> <h2>NOTES</h2>
+<p>When run with <b><a href="/docs/linux/man/1-fakeroot/">fakeroot</a></b>(1), <b>pg_virtualenv</b> will fall back to the non-root mode of operation. Running &quot;fakeroot pg_virtualenv&quot; as root will fail, though.</p> <h2>ENVIRONMENT</h2>
+<dl> 
+<dt><b>PG_VIRTUALENV_NEWPID</b>=yes</dt> 
+<dd>When non-empty, <b>pg_virtualenv</b> will re-exec itself using <b>newpid</b>(1).</dd> 
+<dt><b>PG_VIRTUALENV_UNSHARE</b>=<i>flags</i></dt> 
+<dd>When non-empty, <b>pg_virtualenv</b> will re-exec itself using <b><a href="/docs/linux/man/1-unshare/">unshare</a></b>(1) using these flags.</dd> 
+<dt><b>PGPORT</b>=<i>n</i></dt> 
+<dd>When set, the value is used for the (single) cluster created.</dd>
+</dl> <h2>COMPATIBILITY</h2>
+<p><b>PGVERSION</b> is set in postgresql-common (&gt;= 219~).</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-initdb/">initdb</a></b>(1), <b>pg_createcluster</b>(1).</p> <h2>AUTHOR</h2>
+<p>Christoph Berg &lt;myon@debian.org&gt;</p>

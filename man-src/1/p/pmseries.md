@@ -1,0 +1,225 @@
+---
+title: "pmseries(1)"
+name: "pmseries"
+section: "1"
+letter: "p"
+url: "/docs/linux/man/1-pmseries/"
+description: "pmseries – display information about performance metric timeseries"
+---
+
+<p><b>pmseries</b> - display information about performance metric timeseries</p> <h2>SYNOPSIS</h2>
+<pre><code>pmseries [-adFiIlLmMnqsStvV?] [-c config] [-D debug] [-g pattern] [-h host] [-p port] [-w window] [-Z timezone] [query | labels ... | series ... | source ... ]</code></pre><h2>DESCRIPTION</h2>
+<p><b>pmseries</b> displays various types of information about performance metrics available through the scalable timeseries facilities of the Performance Co-Pilot (PCP) and a distributed key-value data store such as <b>https://valkey/io/</b>..</p>
+<p>By default <b>pmseries</b> communicates with a local key-value server however the <b>-h</b> and <b>-p</b> options can be used to specify an alternate key-value server. If this instance is a node within a cluster, all other instances in the cluster will be discovered and used automatically.</p>
+<p><b>pmseries</b> runs in several different modes - either querying timeseries identifiers, metadata or values (already stored in the key-value store), or manually loading timeseries. The latter mode is generally only used for loading previously collected (inactive) archives, since <b><a href="/docs/linux/man/1-pmproxy/">pmproxy</a></b>(1) automatically performs this function for &quot;live&quot; (actively growing) local <b><a href="/docs/linux/man/1-pmlogger/">pmlogger</a></b>(1) instances, when running in its default time series mode. See the <b>TIMESERIES LOADING</b> section below and the <b>-L</b> option for further details.</p>
+<p>Without command line options specifying otherwise, <b>pmseries</b> will issue a timeseries query to find matching timeseries and values. All timeseries are identified using a unique SHA-1 hash which is always displayed in a 40-hexdigit human readable form. These hashes are formed using the metadata associated with every metric.</p>
+<p>Importantly, this includes all metric metadata (labels, names, descriptors). Metric labels in particular are (as far as possible) unique for every machine - on Linux for example the labels associated with every metric include the unique <i>/etc/machine-id</i>, the hostname, domainname, and other automatically generated machine labels, as well as any administrator-defined labels from <i>/etc/pcp/labels</i>. These labels can be reported with <b><a href="/docs/linux/man/1-pminfo/">pminfo</a></b>(1) and the <i>pmcd.labels</i> metric.</p>
+<p>See <b>pmLookupLabels</b>(3), <b><a href="/docs/linux/man/3-pmlookupindom/">pmLookupInDom</a></b>(3), <b><a href="/docs/linux/man/3-pmlookupname/">pmLookupName</a></b>(3) and <b><a href="/docs/linux/man/3-pmlookupdesc/">pmLookupDesc</a></b>(3) for detailed information about metric labels and other metric metadata used in each timeseries identifier hash calculation.</p>
+<p>The timeseries identifiers provide a higher level (and machine independent) identifier than the traditional PCP performance metric identifiers (pmID), instance domain identifiers (pmInDom) and metric names. See <b><a href="/docs/linux/man/1-pcpintro/">PCPIntro</a></b>(1) for more details about these traditional identifiers. However, <b>pmseries</b> uses timeseries identifiers in much the same way that <b><a href="/docs/linux/man/1-pminfo/">pminfo</a></b>(1) uses the lower level indom, metric identifiers and metric names.</p>
+<p>The default mode of <b>pmseries</b> operation (i.e. with no command line options) depends on the arguments it is presented. If all non-option arguments appear to be timeseries identifiers (in 40 hex digit form) <b>pmseries</b> will report metadata for these timeseries - refer to the <b>-a</b> option for details. Otherwise, the parameters will be treated as a timeseries query.</p> <h2>TIMESERIES QUERIES</h2>
+<p>Query expressions are formed using the <b>pmseries</b> query language described below, but can be as simple as a metric name.</p>
+<p>The following is an example of querying timeseries from all hosts that match a metric name pattern (globbed):</p>
+ <pre>$ pmseries kernel.all.cpu*
+1d7b0bb3f6aec0f49c54f5210885464a53629b60
+379db729afd63fb9eff436625bd6c55a7adc5cfd
+3dd3b45bb05f96636043e5d58b52b441ce542285
+[...]
+ed2bf325ff6dc7589ec966698e5404b67252306a
+dcb2a032a308b5717bf605ba8f8737e9c6e1ed19</pre> <p>To identify timeseries expression operands, the query language uses the general syntax:</p>
+ <pre>[<i>metric.name</i>] '<b>{</b><i>metadata qualifiers</i><b>}</b>' '<b>[</b><i>time specification</i><b>]</b>'</pre> <p>The <i>metric.name</i> component restricts the timeseries query to any matching PCP metric name (the list of metric names for a PCP archive or live host is reported by <b><a href="/docs/linux/man/1-pminfo/">pminfo</a></b>(1) with no arguments beyond --<b>host</b> or --<b>archive</b>). The <b>pmseries</b> syntax extends on that of <b>pminfo</b> and allows for <b><a href="/docs/linux/man/7-glob/">glob</a></b>(7) based pattern matching within the metric name. The above describes operands available as the leaves of <b>pmseries</b> expressions, which may include functions, arithmetic operators and other features. See the <b>EXPRESSIONS</b> section below for further details.</p> <h2>METADATA QUALIFIERS AND METADATA OPERATORS</h2>
+<p>Metadata qualifiers are enclosed by ``curly'' braces (<b>{}</b>), and further restrict the query results to timeseries operands with various metadata properties. These qualifiers are based on metric or instance names, and metric label values, and take the general form <i>metadata.name</i> OPERATOR <i>value</i>, such as:</p>
+ <pre>instance.name == &quot;cpu0&quot;
+metric.name != &quot;kernel.all.pswitch&quot;</pre> <p>When using label names, the metadata qualifier is optional and can be dropped, such as:</p>
+ <pre>label.hostname == &quot;www.acme.com&quot;
+hostname == &quot;www.acme.com&quot;</pre> <p>For metric and instance names only the string operators apply, but for metric label values all operators are available. The set of available operators is:</p> <h3>Boolean operators</h3>
+<p>All string (label, metrics and instances) and numeric (label) values can be tested for equality (&quot;==&quot;) or inequality (&quot;!=&quot;).</p> <h3>String operators</h3>
+<p>Strings can be subject to pattern matching in the form of glob matching (&quot;~~&quot;), regular expression matching (&quot;=~&quot;), and regular expression non-matching (&quot;!~&quot;). The &quot;:&quot; operator is equivalent to &quot;~~&quot; - i.e., glob matching.</p> <h3>Relational operators (numeric label values only)</h3>
+<p>Numeric label values can be subject to the less than (&quot;&lt;&quot;), greater than (&quot;&gt;&quot;), less than or equal (&quot;&lt;=&quot;), greater than or equal (&quot;&gt;=&quot;), equal (&quot;==&quot;) and not equal (&quot;!=&quot;) operators.</p> <h3>Logical operators</h3>
+<p>Multiple metadata qualifiers can be combined with the logical operators for AND (&quot;&amp;&amp;&quot;) and OR (&quot;||&quot;) as in many programming languages. The comma (&quot;,&quot;) character is equivalent to logical AND (&quot;&amp;&amp;&quot;).</p> <h2>TIME SPECIFICATION</h2>
+<p>The final (optional) component of a query allows the user to specify a specific time window of interest. Any time specification will result in values being returned for all matching timeseries only for the time window specified.</p>
+<p>The specification is ``square'' bracket (<b>[]</b>) enclosed, and consists of one or more comma-separated components. Each component specifies some aspect related to time, taking the general form: <b>keyword</b>: <i>value</i>, such as:</p>
+ <pre>samples:10</pre> <h3>Sample count</h3>
+<p>The number of samples to return, specified via either the <b>samples</b> or (equivalent) <b>count</b> keyword. The <i>value</i> provided must be a positive integer. If no end time is explicitly set (see ``Time window'' later) then the most recent samples will be returned.</p> <h3>Sample interval</h3>
+<p>An interval between successive samples can be requested using the <b>interval</b> or (equivalent) <b>delta</b> keyword. The <i>value</i> provided should be either a numeric or string value that will be parsed by <b><a href="/docs/linux/man/3-pmparseinterval/">pmParseInterval</a></b>(3), such as <b>5</b> (seconds) or <b>2min</b> (minutes).</p> <h3>Time window</h3>
+<p>Start and end times, and alignments, affecting the returned values. The keywords match the parameters to the <b><a href="/docs/linux/man/3-pmparsetimewindow/">pmParseTimeWindow</a></b>(3) function which will be used to parse them, and are: <b>start</b> or (equivalent) <b>begin</b>, <b>finish</b> or (equivalent) <b>end</b>, <b>align</b> and <b>offset</b>.</p> <h3>Time zones</h3>
+<p>The resulting timestamps can be returned having been evaluated for a specific timezone, using the <b>timezone</b> or <b>hostzone</b> keywords. The <i>value</i> associated with <b>timezone</b> will be interpreted by <b><a href="/docs/linux/man/3-pmnewzone/">pmNewZone</a></b>(3). A <b>true</b> or <b>false</b> value should be associated with <b>hostzone</b>, and when set to <b>true</b> this has the same effect as described by <b><a href="/docs/linux/man/3-pmnewcontextzone/">pmNewContextZone</a></b>(3).</p> <h2>EXPRESSIONS</h2>
+<p>As described above, operands are the leaves of a query expression tree.</p>
+ <pre>[<i>metric.name</i>] '<b>{</b><i>metadata qualifiers</i><b>}</b>' '<b>[</b><i>time specification</i><b>]</b>'</pre><p>Note in most of the query expression examples below, the <i>metadata qualifiers</i> have been omitted for brevity. In all cases, multiple time series may qualify, particularly for the <b>hostname</b> label.</p><p>In the simple case, a query expression consists of a single operand and may just be a metric name. In the more general case, a query expression is either an operand or the argument to a function, or two operands in a binary arithmetic or logical expression. Most functions take a single argument (an expression), though some require additional arguments, e.g. <b>rescale</b>.</p>
+ <pre><i>operand</i> | <i>expr</i> <i>operator</i> <i>expr</i> | <i>func</i>(<i>expr</i>[, <i>arg</i>])</pre> <p>This grammar shows expressions may be nested, e.g. using the addition (<b>+</b>) operator as an example,</p>
+ <pre><i>func1</i><b>(</b><i>func2</i><b>(</b><i>expr</i><b>))</b>
+<i>func1</i><b>(</b><i>expr</i><b>)</b> <b>+</b> <i>func2</i><b>(</b><i>expr</i><b>)</b>
+<i>expr</i> <b>+</b> <i>func</i><b>(</b><i>expr</i><b>)</b>
+<i>func</i><b>(</b><i>expr</i><b>)</b> <b>+</b> <i>expr</i>
+<i>expr</i> <b>+</b> <i>expr</i></pre> <p>Rules governing compatibility of operands in an expression generally depend on the function and/or operators and are described below individually. An important rule is that if any time windows are specified, then all operands must cover the same number of samples, though the time windows may differ individually. If no time windows or sample counts are given, then <b>pmseries</b> will return a series identifier (SID) instead of a series of timestamps and values. This SID may be used in subsequent <b>/series/values?series=<i>SID</i></b> RESTAPI calls, along with a specific time window.</p> <h3>Arithmetic Operators</h3>
+<p><b>pmseries</b> support addition, subtraction, division and multiplication on each value in the time series of a binary pair of operands. No unary or ternary operators are supported (yet). In all cases, the instance domain and the number of samples of time series operands must be the same. The metadata (units and dimensions) must also be compatible. Depending on the function, the result will usually have the same instance domain and (unless noted otherwise), the same units as the operands. The metadata dimensions (space, time, count) of the result may differ (see below).</p>
+<p>Expression operands may have different qualifiers, e.g. you can perform binary arithmetic on metrics qualified by different labels (such as <b>hostname</b>), or metric names. For example, to add the two most recent samples of the process context switch (pswitch) counter metric for hosts <b>node88</b> and <b>node89</b>, and then perform rate conversion:</p>
+ <pre>$ pmseries 'rate(kernel.all.pswitch{hostname:<b>node88</b>}[count:2] +
+                 kernel.all.pswitch{hostname:<b>node89</b>}[count:2])'
+1cf1a85d5978640ef94c68264d3ae8866cc11f7c
+    [Tue Nov 10 14:39:48.771868000 2020] 71.257509 8e0a59304eb99237b89593a3e839b5bb8b9a9924</pre> <p>Note the resulting time series of values has one less sample than the expression operand passed to the <b>rate</b> function.</p>
+<p>Other rules for arithmetic expressions:</p>
+<dl> 
+<dt>1. if both operands have the semantics of a counter, then only addition and subtraction are allowed</dt> 
+ 
+<dt>2. if the left operand is a counter and the right operand is not, then only multiplication or division are allowed</dt> 
+ 
+<dt>3. if the left operand is not a counter and the right operand is a counter, then only multiplication is allowed.</dt> 
+ 
+<dt>4. addition and subtraction - the dimensions of the result are the same as the dimensions of the operands.</dt> 
+ 
+<dt>5. multiplication - the dimensions of the result are the sum of the dimensions of the operands.</dt> 
+ 
+<dt>6. division - the dimensions of the result are the difference of the dimensions of the operands.</dt> 
+
+</dl> <h3>Functions</h3>
+<p>Expression functions operate on vectors of time series values, and may be nested with other functions or expressions as described above. When an operand has multiple instances, there will generally be one result for each series of instances. For example, the result for</p>
+ <pre>$ pmseries 'min_sample(kernel.all.load[count:100])'</pre> <p>will be the smallest value of the 100 most recent samples, treating each of the three load average instances as a separate time series. As an example, for the two most recent samples for each of the three instances of the load average metric:</p>
+ <pre>$ pmseries 'kernel.all.load[count:2]'
+726a325c4c1ba4339ecffcdebd240f441ea77848
+    [Tue Nov 10 11:52:30.833379000 2020] 1.100000e+00 a7c96e5e2e0431a12279756d11590fa9fed8f306
+    [Tue Nov 10 11:52:30.833379000 2020] 9.900000e-01 ee9b506935fd0976a893dc27242926f49326b9a1
+    [Tue Nov 10 11:52:30.833379000 2020] 1.070000e+00 d5e1c360d13064c461169091997e1e8be7488133
+    [Tue Nov 10 11:52:20.827134000 2020] 1.120000e+00 a7c96e5e2e0431a12279756d11590fa9fed8f306
+    [Tue Nov 10 11:52:20.827134000 2020] 9.900000e-01 ee9b506935fd0976a893dc27242926f49326b9a1
+    [Tue Nov 10 11:52:20.827134000 2020] 1.070000e+00 d5e1c360d13064c461169091997e1e8be7488133</pre> <p>Using the <b>min_sample</b> function :</p>
+ <pre>$ pmseries 'min_sample(kernel.all.load[count:2])'
+11b965bc5f9598034ed9139fb3a78c6c0b7065ba
+    [Tue Nov 10 11:52:30.833379000 2020] 1.100000e+00 a7c96e5e2e0431a12279756d11590fa9fed8f306
+    [Tue Nov 10 11:52:30.833379000 2020] 9.900000e-01 ee9b506935fd0976a893dc27242926f49326b9a1
+    [Tue Nov 10 11:52:30.833379000 2020] 1.070000e+00 d5e1c360d13064c461169091997e1e8be7488133</pre> <p>For singular metrics (with no instance domain), a single value will result, e.g. for the five most recent samples of the context switching metric:</p>
+ <pre>$ pmseries 'kernel.all.pswitch[count:5]'
+d7832c4fba33bcc980b1a1b614e0508043288480
+    [Tue Nov 10 12:44:59.380666000 2020] 460774294
+    [Tue Nov 10 12:44:49.382070000 2020] 460747232
+    [Tue Nov 10 12:44:39.378545000 2020] 460722370
+    [Tue Nov 10 12:44:29.379029000 2020] 460697388
+    [Tue Nov 10 12:44:19.379096000 2020] 460657412
+$ pmseries 'min_sample(kernel.all.pswitch[count:5])'
+1b6e92fb5bc012372f54452734dd03f0f131fa06
+    [Tue Nov 10 12:44:19.379096000 2020] 460657412 d7832c4fba33bcc980b1a1b614e0508043288480
+</pre> <p>Some <b>pmseries</b> functions provide operations across both time and instances domain. For example, <b>max_inst</b>(<i>expr</i>) finds the maximum value across instances while <b>max_sample</b>(<i>expr</i>) finds the maximum value across time.</p>
+<p>Future versions of <b>pmseries</b> may provide functions that perform aggregation, interpolation, filtering or transforms in other ways.</p> <h3>Function Reference</h3>
+<p><b>max_inst</b>(<i>expr</i>) the maximum value in the time series for each instance of <i>expr</i>. For backwards compatibility, the synonym <b>max</b> is equivalent to <b>max_inst</b>.</p>
+<p><b>max_sample(<i>expr</i>)</b> the maximum value in the time series for each sample of <i>expr</i> across time.</p>
+<p><b>min_inst(<i>expr</i>)</b> the minimum value in the time series for each instance of <i>expr</i>. For backwards compatibility, the synonym <b>min</b> is equivalent to <b>min_inst</b>.</p>
+<p><b>min_sample(<i>expr</i>)</b> the minimum value in the time series for each sample of <i>expr</i> across time.</p>
+<p><b>sum_inst(<i>expr</i>)</b> sum of the values in the time series for each instance of <i>expr</i>. For backwards compatibility, the synonym <b>sum</b> is equivalent to <b>sum_inst</b>.</p>
+<p><b>sum_sample(<i>expr</i>)</b> sum of the values in the time series for each sample of <i>expr</i> across time.</p>
+<p><b>avg_inst(<i>expr</i>)</b> average of the values in the time series for each instance of <i>expr</i>. For backwards compatibility, the synonym <b>avg</b> is equivalent to <b>avg_inst</b>.</p>
+<p><b>avg_sample(<i>expr</i>)</b> average of the values in the time series for each sample of <i>expr</i> across time.</p>
+<p><b>rate(<i>expr</i>)</b> the rate with respect to time of each sample. The given <i>expr</i> must have <b>counter</b> semantics and the result will have <b>instant</b> semantics (the time dimension reduced by one). In addition, the result will have one less sample than the operand - this is because the first sample cannot be rate converted (two samples are required).</p>
+<p><b>rescale(<i>expr</i>,</b><i>scale</i>) rescale the values in the time series for each instance of <i>expr</i> to <i>scale</i> (units). Note that <i>expr</i> should have <b>instant</b> or <b>discrete</b> semantics (not <b>counter</b> - rate conversion should be done first if needed). The time, space and count dimensions between <i>expr</i> and <i>scale</i> must be compatible. Example: rate convert the read throughput counter for each disk instance and then rescale to mbytes per second. Note the native units of <b>disk.dev.read_bytes</b> is a <b>counter</b> of kbytes read from each device instance since boot.</p>
+ <pre>$ pmseries 'rescale(rate(disk.dev.read_bytes[count:4]), &quot;mbytes/s&quot;)'</pre> <p><b>abs(<i>expr</i>)</b> the absolute value of each value in the time series for each instance of <i>expr</i>. This has no effect if the type of <i>expr</i> is unsigned.</p>
+<p><b>floor(<i>expr</i>)</b> rounded down to the nearest integer value of the time series for each instance of <i>expr</i>.</p>
+<p><b>round(<i>expr</i>)</b> rounded up or down to the nearest integer for each value in the time series for each instance of <i>expr</i>.</p>
+<p><b>log(<i>expr</i>)</b> logarithm of the values in the time series for each instance of <i>expr</i></p>
+<p><b>sqrt(<i>expr</i>)</b> square root of the values in the time series for each instance of <i>expr</i></p>
+<p><b>stdev_inst(<i>expr</i>)</b> standard deviation of the values in the time series for each instance of <i>expr</i>.</p>
+<p><b>stdev_sample(<i>expr</i>)</b> standard deviation of the values in the time series for each sample of <i>expr</i> across time.</p>
+<p><b>topk_inst(<i>expr</i>,</b><i>k</i>) the top <i>k</i> values in the time series for each instance of <i>expr</i>.</p>
+<p><b>topk_sample(<i>expr</i>,</b><i>k</i>) the top <i>k</i> values in the time series for each sample of <i>expr</i> across time.</p>
+<p><b>nth_percentile_inst(<i>expr</i>,</b><i>percentile_value</i>) the nth percentile of the values in the time series for each instance of <i>expr</i>. Note that <i>percentile_value</i> has value in the range 0 to 100.</p>
+<p><b>nth_percentile_sample(<i>expr</i>,</b><i>percentile_value</i>) the nth percentile of the values in the time series for each sample of <i>expr</i> across time. Note that <i>percentile_value</i> has value in the range 0 to 100.</p>
+ <h3>Compatibility</h3>
+<p>All operands in an expression must have the same number of samples, but not necessarily the same time window. e.g. you could subtract some metric time series from today from that of yesterday by giving different time windows and different metrics or qualifiers, ensuring the same number of samples are given as the operands.</p>
+<p>Operands in an expression must either all have a time window, or none. If no operands have a time window, then instead of a series of time stamps and values, the result will be a time series identifier (<i>SID</i>) that may be passed to the <b>/series/values?series=<i>SID</i></b> REST API function, along with a time window. For further details, see <b><a href="/docs/linux/man/3-pmwebapi/">PMWEBAPI</a></b>(3).</p>
+<p>If the semantics of both operands in an arithmetic expression are not counter (i.e. <b>PM_SEM_INSTANT</b> or <b>PM_SEM_DISCRETE</b>) then the result will have semantics <b>PM_SEM_INSTANT</b> unless both operands are <b>PM_SEM_DISCRETE</b> in which case the result is also <b>PM_SEM_DISCRETE</b>.</p> <h2>TIMESERIES METADATA</h2>
+<p>Using command line options, <b>pmseries</b> can be requested to provide metadata (metric names, instance names, labels, descriptors) associated with either individual timeseries or a group of timeseries, for example:</p>
+ <pre>$ pmseries -a dcb2a032a308b5717bf605ba8f8737e9c6e1ed19
+dcb2a032a308b5717bf605ba8f8737e9c6e1ed19
+    PMID: 60.0.21
+    Data Type: 64-bit unsigned int  InDom: PM_INDOM_NULL 0xffffffff
+    Semantics: counter  Units: millisec
+    Source: f5ca7481da8c038325d15612bb1c6473ce1ef16f
+    Metric: kernel.all.cpu.nice
+    labels {&quot;agent&quot;:&quot;linux&quot;,&quot;domainname&quot;:&quot;localdomain&quot;,\
+            &quot;groupid&quot;:1000,&quot;hostname&quot;:&quot;shard&quot;,\
+            &quot;latitude&quot;:-25.28496,&quot;longitude&quot;:152.87886,\
+            &quot;machineid&quot;:&quot;295b16e3b6074cc8bdbda8bf96f6930a&quot;,\
+            &quot;userid&quot;:1000}</pre> <p>The complete set of <b>pmseries</b> metadata reporting options are:</p>
+<dl> 
+<dt><b>-a</b>, <b>--all</b></dt> 
+<dd>Convenience option to report all metadata for the given timeseries, equivalent to <b>-deilms</b>.</dd> 
+<dt><b>-d</b>, <b>--desc</b></dt> 
+<dd>Metric descriptions detailing the PMID, data type, data semantics, units, scale and associated instance domain. This option has a direct <b><a href="/docs/linux/man/1-pminfo/">pminfo</a></b>(1) equivalent.</dd> 
+<dt><b>-F</b>, <b>--fast</b></dt> 
+<dd>Query or load series metadata only, not values.</dd> 
+<dt><b>-g</b> <i>pattern</i>, <b>--glob</b>=<i>pattern</i></dt> 
+<dd>Provide a <b><a href="/docs/linux/man/7-glob/">glob</a></b>(7) <i>pattern</i> to restrict the report provided by the <b>-i</b>, <b>-l</b>, <b>-m</b>, and <b>-S</b>.</dd> 
+<dt><b>-i</b>, <b>--instances</b></dt> 
+<dd>Metric descriptions detailing the PMID, data type, data semantics, units, scale and associated instance domain.</dd> 
+<dt><b>-I</b>, <b>--fullindom</b></dt> 
+<dd>Print the InDom in verbose mode. This option has a direct <b><a href="/docs/linux/man/1-pminfo/">pminfo</a></b>(1) equivalent.</dd> 
+<dt><b>-l</b>, <b>--labels</b></dt> 
+<dd>Print label sets associated with metrics and instances. Labels are optional metric metadata described in detail in <b>pmLookupLabels</b>(3). This option has a direct <b><a href="/docs/linux/man/1-pminfo/">pminfo</a></b>(1) equivalent.</dd> 
+<dt><b>-m</b>, <b>--metrics</b></dt> 
+<dd>Print metric names.</dd> 
+<dt><b>-M</b>, <b>--fullpmid</b></dt> 
+<dd>Print the PMID in verbose mode. This option has a direct <b><a href="/docs/linux/man/1-pminfo/">pminfo</a></b>(1) equivalent.</dd> 
+<dt><b>-n</b>, <b>--names</b></dt> 
+<dd>Print comma-separated label names only (not values) for the labels associated with metrics and instances.</dd> 
+<dt><b>-s</b>, <b>--series</b></dt> 
+<dd>Print timeseries identifiers associated with metrics, instances and sources. These unique identifiers are calculated from intrinsic (non-optional) labels and other metric metadata associated with each PMAPI context (sources), metrics and instances. Archive, local context or <b><a href="/docs/linux/man/1-pmcd/">pmcd</a></b>(1) connections for the same host all produce the same source identifier. This option has a direct <b><a href="/docs/linux/man/1-pminfo/">pminfo</a></b>(1) equivalent. See also <b>pmLookupLabels</b>(3) and the <b>-l/</b><b>--labels</b> option.</dd>
+</dl> <h2>TIMESERIES SOURCES</h2>
+<p>A source is a unique identifier (represented externally as a 40-byte hexadecimal SHA-1 hash) that represents both the live host and/or archives from which each timeseries originated. The context for a source identifier (obtained with <b>-s</b>) can be reported with:</p>
+<dl> 
+<dt><b>-S</b>, <b>--sources</b></dt> 
+<dd>Print names for timeseries sources. These names are either hostnames or fully qualified archive paths.</dd>
+</dl>
+<p>It is important to note that live and archive sources can and will generate the same SHA-1 source identifier hash, provided that the context labels remain the same for that host (labels are stored in PCP archives and can also be fetched live from <b><a href="/docs/linux/man/1-pmcd/">pmcd</a></b>(1)).</p> <h2>TIMESERIES LOADING</h2>
+<p>Timeseries metadata and data are loaded either automatically by a local <b><a href="/docs/linux/man/1-pmproxy/">pmproxy</a></b>(1), or manually using a specially crafted <b>pmseries</b> query and the <b>-L</b>/<b>--load</b> option:</p>
+ <pre>$ pmseries --load &quot;{source.path: \&quot;$PCP_LOG_DIR/pmlogger/acme\&quot;}&quot;
+pmseries: [Info] processed 2275 archive records from [...]</pre> <p>This query must specify a source archive path, but can also restrict the import to specific timeseries (using metric names, labels, etc) and to a specific time window using the time specification component of the query language.</p>
+<p>As a convenience, if the argument to load is a valid file path as determined by <b><a href="/docs/linux/man/2-access/">access</a></b>(2), then a short-hand form can be used:</p>
+ <pre>$ pmseries --load $PCP_LOG_DIR/pmlogger/acme.0</pre> <p>NOTE: Timeseries loading is <b>append-only</b> (timestamp-wise) and if more than <b>stream.maxlen</b> entries (defined in <i>$PCP_SYSCONF_DIR/pmseries/pmseries.conf</i>) are loaded for a given metric, the oldest entries are dropped.</p> <h2>OPTIONS</h2>
+<p>The available command line options, in addition to timeseries metadata and sources options described above, are:</p>
+<dl> 
+<dt><b>-c</b> <i>config</i>, <b>--config</b>=<i>config</i></dt> 
+<dd>Specify the <i>config</i> file to use.</dd> 
+<dt><b>-h</b> <i>host</i>, <b>--host</b>=<i>host</i></dt> 
+<dd>Connect to the key-value server at <i>host</i>, rather than the one the localhost.</dd> 
+<dt><b>-L</b>, <b>--load</b></dt> 
+<dd>Load timeseries metadata and data into the key-value cluster.</dd> 
+<dt><b>-p</b> <i>port</i>, <b>--port</b>=<i>port</i></dt> 
+<dd>Connect to the key-value server at <i>port</i>, rather than the default <b>6379</b>.</dd> 
+<dt><b>-q</b>, <b>--query</b></dt> 
+<dd>Perform a timeseries query. This is the default action.</dd> 
+<dt><b>-t</b>, <b>--times</b></dt> 
+<dd>Report time stamps numerically (in milliseconds) instead of the default human readable form.</dd> 
+<dt><b>-v</b>, <b>--values</b></dt> 
+<dd>Report all of the known values for given <i>label</i> name(s), or report values for the given <i>series</i> identifiers.</dd> 
+<dt><b>-w</b>, <b>--window</b></dt> 
+<dd>Provide a time specification that will be applied to values being returned when returning values via use of <i>series</i> identifiers (i.e. when not using a <i>query</i> string). The time specification uses the same square-bracket enclosed form described earlier in the ``TIME SPECIFICATION'' section.</dd> 
+<dt><b>-V</b>, <b>--version</b></dt> 
+<dd>Display version number and exit.</dd> 
+<dt><b>-Z</b> <i>timezone</i>, <b>--timezone</b>=<i>timezone</i></dt> 
+<dd>Use <i>timezone</i> for the date and time. <i>Timezone</i> is in the format of the environment variable <b>TZ</b> as described in <b><a href="/docs/linux/man/7-environ/">environ</a></b>(7).</dd> 
+<dt><b>-?</b>, <b>--help</b></dt> 
+<dd>Display usage message and exit.</dd>
+</dl> <h2>EXAMPLES</h2>
+<p>The following sample query shows several fundamental aspects of the <b>pmseries</b> query language:</p>
+ <pre>$ pmseries 'kernel.all.load{hostname:&quot;toium&quot;}[count:2]'
+eb713a9cf472f775aa59ae90c43cd7f960f7870f
+    [Thu Nov 14 05:57:06.082861000 2019] 1.0e-01 b84040ffccd54f839b65140cf139bab51cbbcf62
+    [Thu Nov 14 05:57:06.082861000 2019] 6.8e-01 a60b5b3bf25e71071c41934fa4d7d251f765f30c
+    [Thu Nov 14 05:57:06.082861000 2019] 6.4e-01 e1974a062375e6e62370ffadf5b0650dad739480
+    [Thu Nov 14 05:57:16.091546000 2019] 1.6e-01 b84040ffccd54f839b65140cf139bab51cbbcf62
+    [Thu Nov 14 05:57:16.091546000 2019] 6.7e-01 a60b5b3bf25e71071c41934fa4d7d251f765f30c
+    [Thu Nov 14 05:57:16.091546000 2019] 6.4e-01 e1974a062375e6e62370ffadf5b0650dad739480</pre> <p>This query returns the two most recent values for all instances of the <b>kernel.all.load</b> metric with a <i>label.hostname</i> matching the regular expression &quot;toium&quot;. This is a set-valued metric (i.e., a metric with an ``instance domain'' which in this case consists of three instances: 1, 5 and 15 minute averages). The first column returned is a timestamp, then a floating point value, and finally an instance identifier timeseries hash (two values returned for three instances, so six rows are returned). The metadata for these timeseries can then be further examined:</p>
+ <pre>$ pmseries -a eb713a9cf472f775aa59ae90c43cd7f960f7870f
+eb713a9cf472f775aa59ae90c43cd7f960f7870f
+    PMID: 60.2.0
+    Data Type: float  InDom: 60.2 0xf000002
+    Semantics: instant  Units: none
+    Source: 0e89c1192db79326900d82131c31399524f0b3ee
+    Metric: kernel.all.load
+    inst [1 or &quot;1 minute&quot;] series b84040ffccd54f839b65140cf139bab51cbbcf62
+    inst [5 or &quot;5 minute&quot;] series a60b5b3bf25e71071c41934fa4d7d251f765f30c
+    inst [15 or &quot;15 minute&quot;] series e1974a062375e6e62370ffadf5b0650dad739480
+    inst [1 or &quot;1 minute&quot;] labels {&quot;agent&quot;:&quot;linux&quot;,&quot;hostname&quot;:&quot;toium&quot;}
+    inst [5 or &quot;5 minute&quot;] labels {&quot;agent&quot;:&quot;linux&quot;,&quot;hostname&quot;:&quot;toium&quot;}
+    inst [15 or &quot;15 minute&quot;] labels {&quot;agent&quot;:&quot;linux&quot;,&quot;hostname&quot;:&quot;toium&quot;}</pre> <h2>PCP ENVIRONMENT</h2>
+<p>Environment variables with the prefix <b>PCP_</b> are used to parameterize the file and directory names used by PCP. On each installation, the file <i>/etc/pcp.conf</i> contains the local values for these variables. The <b>$PCP_CONF</b> variable may be used to specify an alternative configuration file, as described in <b><a href="/docs/linux/man/5-pcp-conf/">pcp.conf</a></b>(5).</p>
+<p>For environment variables affecting PCP tools, see <b>pmGetOptions</b>(3).</p> <h2>DEBUGGING OPTIONS</h2>
+<p>The <b>-D</b> or <b>--debug</b> option enables the output of additional diagnostics on <i>stderr</i> to help triage problems, although the information is sometimes cryptic and primarily intended to provide guidance for developers rather than for end-users. <i>debug</i> is a comma separated list of debugging options; use <b><a href="/docs/linux/man/1-pmdbg/">pmdbg</a></b>(1) with the <b>-l</b> option to obtain a list of the available debugging options and their meaning.</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-pcpintro/">PCPIntro</a></b>(1), <b><a href="/docs/linux/man/1-pmcd/">pmcd</a></b>(1), <b><a href="/docs/linux/man/1-pminfo/">pminfo</a></b>(1), <b><a href="/docs/linux/man/1-pmproxy/">pmproxy</a></b>(1), <b><a href="/docs/linux/man/2-access/">access</a></b>(2), <b><a href="/docs/linux/man/3-pmapi/">PMAPI</a></b>(3), <b><a href="/docs/linux/man/3-pmwebapi/">PMWEBAPI</a></b>(3), <b><a href="/docs/linux/man/3-pmlookupdesc/">pmLookupDesc</a></b>(3), <b><a href="/docs/linux/man/3-pmlookupindom/">pmLookupInDom</a></b>(3), <b>pmLookupLabels</b>(3), <b><a href="/docs/linux/man/3-pmlookupname/">pmLookupName</a></b>(3), <b><a href="/docs/linux/man/3-pmnewcontextzone/">pmNewContextZone</a></b>(3), <b><a href="/docs/linux/man/3-pmnewzone/">pmNewZone</a></b>(3), <b><a href="/docs/linux/man/3-pmparseinterval/">pmParseInterval</a></b>(3), <b><a href="/docs/linux/man/3-pmparsetimewindow/">pmParseTimeWindow</a></b>(3), <b><a href="/docs/linux/man/5-pcp-conf/">pcp.conf</a></b>(5), <b><a href="/docs/linux/man/7-environ/">environ</a></b>(7), <b><a href="/docs/linux/man/7-glob/">glob</a></b>(7) and <b><a href="/docs/linux/man/7-regex/">regex</a></b>(7).</p>
