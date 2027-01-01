@@ -4,86 +4,66 @@ name: "oidentd"
 section: "8"
 letter: "o"
 url: "/docs/linux/man/8-oidentd/"
-description: "oidentd – TCP/IP IDENT protocol server"
+description: "oidentd – flexible, RFC 1413 compliant Ident daemon with NAT support"
 ---
 
-<p>oidentd &#8211; TCP/IP IDENT protocol server</p>
-<h2>Synopsis</h2>
-<p><code>oidentd [options]</code> <code>[ -dehiImoqSv ]</code><br/>
- <code>[ -a &lt;host&gt; ]</code><br/>
- <code>[ -c &lt;charset&gt; ]</code><br/>
- <code>[ -C &lt;config file&gt; ]</code><br/>
- <code>[ -f &lt;port&gt; ]</code><br/>
- <code>[ -p &lt;port&gt; ]</code><br/>
- <code>[ -P &lt;host&gt; ]</code><br/>
- <code>[ -o or --other=[&lt;OS string&gt;] ]</code><br/>
- <code>[ -t or --timeout=&lt;seconds&gt; ]</code><br/>
- <code>[ -g or --group=&lt;group|GID&gt; ]</code><br/>
- <code>[ -l or --limit=&lt;number&gt;]</code><br/>
- <code>[ -r or --reply=&lt;string&gt; ]</code><br/>
- <code>[ -u or --user=&lt;username|UID&gt; ]</code> </p>
-<h2>Description</h2>
-<p><code>oidentd</code> is a server that implements the TCP/IP standard IDENT user identification protocol as specified in the RFC 1413 document. <code>oidentd</code> operates by looking up specific TCP connections and returning the user name of the process owning the connection. </p>
-<h2>Options</h2>
-<dl>
-<dt><code>-a or --address=&lt;address|hostname&gt;</code></dt>
-<dd>Listen for connections on the specified address. The default is to listen for connections on all configured IP addresses. </dd>
-<dt><code>-c or --charset=&lt;charset&gt;</code></dt>
-<dd>Use the specified alternate charset. </dd>
-<dt><code>-C or --config=&lt;config file&gt;</code></dt>
-<dd>Use the specified file as the configuration file. The default location of the configuration file is <code>/etc/oidentd.conf</code>. </dd>
-<dt><code>-d or --debug</code></dt>
-<dd>Enable debugging. This causes debugging messages to be printed via syslog. This option can be useful when trying to track down the cause of failed lookups. </dd>
-<dt><code>-e or --error</code></dt>
-<dd>Return &quot;UNKNOWN-ERROR&quot; for all errors, so as not to divulge any unnecessary information to remote clients. </dd>
-<dt><code>-f or --forward=[&lt;port&gt;]</code></dt>
-<dd>When IP masquerading support is enabled, forward requests for machines that masquerade through us to those machines on the specified port. If a port is not given, oidentd will use the default port for the ident service (&quot;auth&quot; or port 113). If the forwarded request fails, <code>oidentd</code> will fall back to reading the <code>/etc/oidentd_masq.conf</code> file. In order for forwarding to work, the machine to which the connection is forwarded must also be running oidentd, and oidentd must be run with the -P switch specifying the host that is forwarding the connections. If the ident daemon on the host to which the connection is forwarded is capable of returning a fixed string for any lookup (for example, the ident server built in to the mIRC windows IRC client), it is not necessary to run oidentd on that host. </dd>
-<dt><code>-g or --group=&lt;group|GID&gt;</code></dt>
-<dd>Run with specified GID or group. </dd>
-<dt><code>-i or --foreground</code></dt>
-<dd>Run interactively, not as a daemon. This is useful when debugging, or when running from a service manager such as daemontools. </dd>
-<dt><code>-I or --stdio</code></dt>
-<dd>Service only a single client request then exit. The client is expected to be already connected via stdin and stdout. This mode is useful when running from listener utilities such as <code>inetd</code>(8), <code><a href="/docs/linux/man/8-xinetd/">xinetd</a></code>(8) or <code>tcpserver</code>(8). This option implies <code>-i</code> (run in foreground) also. </dd>
-<dt><code>-l or --limit=&lt;number&gt;</code></dt>
-<dd>Allow, at most, the specified number of open connections at once. </dd>
-<dt><code>-m or --masq</code></dt>
-<dd>Enable support for ident queries for masqueraded/NAT connections. See <code><a href="/docs/linux/man/5-oidentd_masq-conf/">oidentd_masq.conf</a></code>(5) for details on configuring support for masqueraded/NAT connections. </dd>
-<dt><code>-o or --other=[&lt;string&gt;]</code></dt>
-<dd>The string specified will be returned as the OS string by default for all successful ident lookups. If no argument is given, &quot;OTHER&quot; will be returned instead of the name of the operating system. Some requests may be interpreted as having failed by the client side (with ident in general, not just with <code>oidentd</code>), when some other string is returned instead of the actual name of the operating system. </dd>
-<dt><code>-p or --port=&lt;port&gt;</code></dt>
-<dd>Listen on the specified port. </dd>
-<dt><code>-P or --proxy=&lt;host&gt;</code></dt>
-<dd>The specified host acts as a proxy, forwarding connections to us. This option must be enabled when connections on the machine on which oidentd is running are masqueraded through another host and the host through which the connections are masqueraded forwards requests to us. </dd>
-<dt><code>-q or --quiet</code></dt>
-<dd>Quiet mode; do not log any status messages to syslog. </dd>
-<dt><code>-S or --nosyslog</code></dt>
-<dd>Log any status messages to stderr, not syslog. This is useful for debugging or integration with external loggers such as <code>multilog</code>(8). </dd>
-<dt><code>-t or --timeout=&lt;seconds&gt;</code></dt>
-<dd>Sets the number of seconds to wait for input from a client before closing the connection. </dd>
-<dt><code>-u or --user=&lt;user|UID&gt;</code></dt>
-<dd>Run with specified username or UID. </dd>
-<dt><code>-U or --udb</code></dt>
-<dd>Perform lookups in the UDB shared memory tables, both for connections originating on the local host and for masqueraded connections. When a match is found, it will be used instead of the values supplied by the operating system, for either masqueraded entries (with the -m flag) or normal TCP connections. Entries in the table which don&#8217;t match any local user will be returned verbatim. This allows oidentd to cooperate with other programs (e.g. RADIUS servers or proxies) to give valid replies for dynamic connections. </dd>
-<dt><code>-r or --reply=&lt;string&gt;</code></dt>
-<dd>Upon a failed lookup, the specified string will be returned to the client as if the lookup had succeeded. </dd>
-<dt><code>-v or --version</code></dt>
-<dd>Display version information and exit. </dd>
-<dt><code>-h or --help</code></dt>
-<dd>Display options and exit. </dd>
-</dl>
-<h2>Files</h2>
-<dl>
-<dt><code>/etc/oidentd.conf</code></dt>
-<dd>The system-wide configuration file. </dd>
-<dt><code>/etc/oidentd_masq.conf</code></dt>
-<dd>The NAT/IP masquerading mappings. </dd>
-<dt><code>$HOME/.oidentd.conf</code></dt>
-<dd>Per-user configuration file. </dd>
-</dl>
-<h2>Author</h2>
-<p>Ryan McCabe &lt;ryan [at] numb.org&gt;<br/>
- <a rel="nofollow" href="http://dev.ojnk.net">http://dev.ojnk.net</a></p>
-<h2>Bugs</h2>
-<p>Solaris lacks IPv6 support and NAT support. </p>
-<h2>See Also</h2>
-<p><code><a href="/docs/linux/man/5-oidentd-conf/">oidentd.conf</a></code>(5) <code><a href="/docs/linux/man/5-oidentd_masq-conf/">oidentd_masq.conf</a></code>(5) </p>
+<p>oidentd – flexible, RFC 1413 compliant Ident daemon with NAT support</p> <h2>SYNOPSIS</h2>
+<pre><code>oidentd [OPTIONS]</code></pre><h2>DESCRIPTION</h2>
+<p><b>oidentd</b> implements the Identification Protocol as described in RFC 1413. By default, <b>oidentd</b> replies with the username of the owner of connections. This behavior can be altered in <b><a href="/docs/linux/man/5-oidentd-conf/">oidentd.conf</a></b>(5) and by using the options specified in this document.</p> <h2>OPTIONS</h2>
+<p><b>-a, --address</b>=<i>ADDRESS</i></p>
+<p>Bind to the specified address. This option causes <b>oidentd</b> to listen for incoming connections only on the specified address or addresses instead of on all interfaces. This option may be specified more than once to configure multiple addresses.</p>
+<p><b>-c, --charset</b>=<i>CHARSET</i></p>
+<p>Inform clients that Ident replies use the specified character set as defined in RFC 1340 or its successors. The default is not to send a character set to clients.</p>
+<p><b>-C, --config</b>=<i>FILE</i></p>
+<p>Use the specified system-wide configuration file. If this option is not given, <b>oidentd</b> defaults to <b>/etc/oidentd.conf</b>. The format of the system-wide configuration file is described in <b><a href="/docs/linux/man/5-oidentd-conf/">oidentd.conf</a></b>(5).</p>
+<p><b>-d, --debug</b></p>
+<p>Show debug messages, including detailed lookup information that may be useful for diagnosing issues with failed lookups. This option is only available if <b>oidentd</b> was compiled with debugging support.</p>
+<p><b>-e, --error</b></p>
+<p>Hide error messages, returning <b>UNKNOWN-ERROR</b> for all errors. This includes the <b>NO-USER</b>, <b>HIDDEN-USER</b> and <b>INVALID-PORT</b> errors. This option may be used to conceal the fact that <b>oidentd</b> is hiding Ident responses for a user.</p>
+<p><b>-f, --forward</b>=[<i>PORT</i>]</p>
+<p>Forward requests for hosts masquerading through the server <b>oidentd</b> is running on to the host that established the corresponding connection. The target host must be running <b>oidentd</b> with the <b>--proxy</b> option, or some Ident server returning static responses regardless of the query. If no port is specified, the default Ident port (113) is used. If forwarding fails, <b>oidentd</b> falls back to the response specified in <b><a href="/docs/linux/man/5-oidentd_masq-conf/">oidentd_masq.conf</a></b>(5). This option implies <b>--masquerade</b>. The <b>--masquerade-first</b> option can be used to forward queries only if no response was specified in <b><a href="/docs/linux/man/5-oidentd_masq-conf/">oidentd_masq.conf</a></b>(5).</p>
+<p><b>-g, --group</b>=<i>GROUP|GID</i></p>
+<p>Run as the specified group or GID. If this option is not given, <b>oidentd</b> falls back to running as &quot;oidentd&quot;, &quot;nobody&quot;, &quot;nogroup&quot; or GID 65534, in this order. On systems that require <b>oidentd</b> to run as the superuser, a warning is shown and the group is not changed automatically.</p>
+<p><b>-h, --help</b></p>
+<p>Print a summary of options and exit.</p>
+<p><b>-i, --foreground</b></p>
+<p>Do not fork to background. This option may be useful for debugging, or for running <b>oidentd</b> from a service manager like <b><a href="/docs/linux/man/1-systemd/">systemd</a></b>(1) with <b>Type=simple</b>.</p>
+<p><b>-I, --stdio</b></p>
+<p>Read a single Ident query from standard input, write the response to standard output, then exit. This option may be useful for debugging, or when running <b>oidentd</b> from a listener daemon such as <b><a href="/docs/linux/man/8-xinetd/">xinetd</a></b>(8).</p>
+<p><b>-l, --limit</b>=<i>MAX</i></p>
+<p>Limit the maximum number of concurrent connections to the specified value. Further connections beyond this limit will be closed immediately without spawning a new process. If this option is not specified, no limit is enforced.</p>
+<p><b>-m, --masquerade</b></p>
+<p>Enable support for NAT connections, allowing Ident lookups intended for hosts masquerading through the server running <b>oidentd</b>. Ident responses for NAT connections can be configured in the <b><a href="/docs/linux/man/5-oidentd_masq-conf/">oidentd_masq.conf</a></b>(5) configuration file.</p>
+<p><b>-M, --masquerade-first</b></p>
+<p>If an entry matching the target host exists in the <b><a href="/docs/linux/man/5-oidentd_masq-conf/">oidentd_masq.conf</a></b>(5) configuration file, return the configured Ident response instead of forwarding the query. With this option, queries are forwarded only if no static response has been configured. If this option is not specified, the default behavior of <b>--forward</b> is to forward queries before checking the <b><a href="/docs/linux/man/5-oidentd_masq-conf/">oidentd_masq.conf</a></b>(5) file. This option implies <b>--forward</b> and <b>--masquerade</b>.</p>
+<p><b>-o, --other</b>=[<i>OS</i>]</p>
+<p>Set an alternative operating system string to send alongside Ident responses. Note that some clients may interpret queries as having failed when an unknown operating system is returned. If this option is not specified, the value <b>UNIX</b> is used. If this option is specified without an argument, <b>OTHER</b> is returned.</p>
+<p><b>-p, --port</b>=<i>PORT</i></p>
+<p>Listen on the specified port instead of port 113.</p>
+<p><b>-P, --proxy</b>=<i>ORIGIN</i></p>
+<p>Allow the specified host to forward queries to this instance using the <b>--forward</b> option. If <b>--reply</b> is not specified, this option must be enabled for <b>oidentd</b> to correctly handle forwarded connections.</p>
+<p><b>-q, --quiet</b></p>
+<p>Suppress normal logging, showing only critical messages.</p>
+<p><b>-r, --reply</b>=<i>REPLY</i></p>
+<p>When a lookup fails, send the specified Ident response as if it had succeeded.</p>
+<p><b>-R, --reply-all</b>=<i>REPLY</i></p>
+<p>Send the specified reply in response to all well-formed queries. When this option is used, the configuration files are not read and connection lookups are never performed. Privileged initialization is not performed on systems that would otherwise require it, so unprivileged users can run oidentd with this option as long as they have permission to bind the requested port.</p>
+<p><b>-S, --nosyslog</b></p>
+<p>Log messages to the standard error stream, even if it is not a terminal. If standard error is a terminal, messages are written to it by default.</p>
+<p><b>-t, --timeout</b>=<i>SECONDS</i></p>
+<p>Close connections if no Ident query is received within the specified number of seconds. By default, connections are closed after 30 seconds.</p>
+<p><b>-u, --user</b>=<i>USER|UID</i></p>
+<p>Run as the specified user or UID. If this option is not given, <b>oidentd</b> falls back to running as &quot;oidentd&quot;, &quot;nobody&quot; or UID 65534, in this order. On systems that require <b>oidentd</b> to run as the superuser, a warning is shown and the user is not changed automatically.</p>
+<p><b>-v, --version</b></p>
+<p>Print version and build information and exit.</p> <h2>FILES</h2>
+<p><b>/etc/oidentd.conf</b></p>
+<p>System-wide configuration file; see <b><a href="/docs/linux/man/5-oidentd-conf/">oidentd.conf</a></b>(5).</p>
+<p><b>~/.config/oidentd.conf</b>, <b>~/.oidentd.conf</b></p>
+<p>User configuration files; see <b><a href="/docs/linux/man/5-oidentd-conf/">oidentd.conf</a></b>(5).</p>
+<p><b>/etc/oidentd_masq.conf</b></p>
+<p>Masquerading configuration file; see <b><a href="/docs/linux/man/5-oidentd_masq-conf/">oidentd_masq.conf</a></b>(5).</p> <h2>AUTHOR</h2>
+<p><i>Janik Rabe</i> &lt;info@janikrabe.com&gt;</p>
+<p><i></i> &lt;https://janikrabe.com&gt;</p>
+<p>Originally written by Ryan McCabe.</p> <h2>BUGS</h2>
+<p>Please report any bugs to <i>Janik Rabe</i> &lt;info@janikrabe.com&gt;.</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/5-oidentd-conf/">oidentd.conf</a></b>(5) <b><a href="/docs/linux/man/5-oidentd_masq-conf/">oidentd_masq.conf</a></b>(5)</p>

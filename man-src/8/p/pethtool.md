@@ -4,36 +4,20 @@ name: "pethtool"
 section: "8"
 letter: "p"
 url: "/docs/linux/man/8-pethtool/"
-description: "pethtool - Display or change ethernet card settings"
+description: "pethtool – Display or change ethernet card settings"
 ---
 
-pethtool - Display or change ethernet card settings
-
-<h2>Synopsis</h2>
-
-pethtool [OPTIONS] [&lt;INTERFACE&gt;]
-
-<h2>Description</h2>
-
-This script mimic ethtool behavior, but is written purely in python and python module ethtool.
-
-<h2>Options</h2>
-
-INTERFACE
-<dl><dd>Is the name of the ethernet device on which pethtool should operate.</dd></dl>
- 
-
- -h, --help
-<dl><dd>Show help message and exit.</dd></dl>
- 
-
- -c|--show-coalesce
-<dl><dd>Show coalesce options</dd></dl>
- 
-
- -C|--coalesce
-<dl><dd>Set coalesce options 
-</dd><dl><dd><pre>adaptive-rx on|off
+<p>pethtool – Display or change ethernet card settings</p> <h2>SYNOPSIS</h2>
+<pre><code>pethtool [OPTIONS] [&lt;INTERFACE&gt;]</code></pre><h2>DESCRIPTION</h2>
+<p>This script mimic ethtool behavior, but is written purely in python and python module ethtool.</p> <h2>OPTIONS</h2>
+<p>INTERFACE</p>
+<p>Is the name of the ethernet device on which pethtool should operate.</p>
+<p>-h, --help</p>
+<p>Show help message and exit.</p>
+<p>-c|--show-coalesce</p>
+<p>Show coalesce options</p>
+<p>-C|--coalesce</p>
+<p>Set coalesce options</p> <pre>adaptive-rx on|off
 adaptive-tx on|off
 rx-usecs N
 rx-frames N
@@ -54,27 +38,12 @@ rx-usecs-high N
 rx-frames-high N
 tx-usecs-high N
 tx-frames-high N
-sample-interval N</pre></dd></dl></dl>
- 
-
- -i|--driver
-<dl><dd>Show driver information</dd></dl>
- 
-
- -k|--show-offload
-<dl><dd>Get protocol offload information</dd></dl>
- 
-
- -K|--offload
-<dl><dd>Set protocol offload
-</dd><dl><dd>[ tso on|off ]</dd></dl></dl>
-
-<h2>See Also</h2>
-
-<a HREF="/docs/linux/man/8-ethtool/">ethtool</a>(8)
-
-<h2>Authors</h2>
-
-Arnaldo Carvalho de Melo &lt;acme [at] redhat.com&gt; 
-
- Man page written by Miroslav Suchý &lt;msuchy [at] redhat.com&gt;
+sample-interval N</pre> <p>-i|--driver</p>
+<p>Show driver information</p>
+<p>-k|--show-offload</p>
+<p>Get protocol offload information</p>
+<p>-K|--offload</p> <p>Set protocol offload</p>
+<p>[ tso on|off ]</p> <h2>SEE ALSO</h2>
+<p><a href="/docs/linux/man/8-ethtool/">ethtool</a>(8)</p> <h2>AUTHORS</h2>
+<p>Arnaldo Carvalho de Melo &lt;acme@redhat.com&gt;</p>
+<p>Man page written by Miroslav Suchý &lt;msuchy@redhat.com&gt;</p>

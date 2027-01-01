@@ -51459,7 +51459,7 @@
 {"id": 346358, "section": "8", "name": "nslcd", "url": "/docs/linux/man/8-nslcd/", "title": "nslcd(8)", "description": "nslcd – local LDAP name service daemon"}
 {"id": 346359, "section": "8", "name": "nslcd_selinux", "url": "/docs/linux/man/8-nslcd_selinux/", "title": "nslcd_selinux(8)", "description": "nslcd_selinux – Security Enhanced Linux Policy for the nslcd processes"}
 {"id": 346360, "section": "8", "name": "nss-myhostname", "url": "/docs/linux/man/8-nss-myhostname/", "title": "nss-myhostname(8)", "description": "nss-myhostname, libnss_myhostname.so.2 – Hostname resolution for the locally configured system hostname"}
-{"id": 346361, "section": "8", "name": "nss-mymachines", "url": "/docs/linux/man/8-nss-mymachines/", "title": "nss-mymachines(8)", "description": "nss-mymachines, libnss_mymachines.so.2 – Provide hostname resolution for local container instances."}
+{"id": 346361, "section": "8", "name": "nss-mymachines", "url": "/docs/linux/man/8-nss-mymachines/", "title": "nss-mymachines(8)", "description": "nss-mymachines, libnss_mymachines.so.2 – Hostname resolution for local container instances"}
 {"id": 346362, "section": "8", "name": "nss-systemd", "url": "/docs/linux/man/8-nss-systemd/", "title": "nss-systemd(8)", "description": "nss-systemd, libnss_systemd.so.2 – UNIX user and group name resolution for user/group lookup via Varlink"}
 {"id": 346363, "section": "8", "name": "nss_pcache", "url": "/docs/linux/man/8-nss_pcache/", "title": "nss_pcache(8)", "description": "nss_pcache – Helper program used to store token password pins"}
 {"id": 346364, "section": "8", "name": "nstat", "url": "/docs/linux/man/8-nstat/", "title": "nstat(8)", "description": "nstat, rtacct – network statistics tools"}
@@ -51549,9 +51549,9 @@
 {"id": 346448, "section": "8", "name": "ods-getconf", "url": "/docs/linux/man/8-ods-getconf/", "title": "ods-getconf(8)", "description": "ods-getconf – OpenDNSSEC get configuration values"}
 {"id": 346449, "section": "8", "name": "ods-signer", "url": "/docs/linux/man/8-ods-signer/", "title": "ods-signer(8)", "description": "ods-signer – OpenDNSSEC Signer Engine client"}
 {"id": 346450, "section": "8", "name": "ods-signerd", "url": "/docs/linux/man/8-ods-signerd/", "title": "ods-signerd(8)", "description": "ods-signerd – OpenDNSSEC Signer Engine daemon"}
-{"id": 346451, "section": "8", "name": "oidentd", "url": "/docs/linux/man/8-oidentd/", "title": "oidentd(8)", "description": "oidentd – TCP/IP IDENT protocol server"}
+{"id": 346451, "section": "8", "name": "oidentd", "url": "/docs/linux/man/8-oidentd/", "title": "oidentd(8)", "description": "oidentd – flexible, RFC 1413 compliant Ident daemon with NAT support"}
 {"id": 346452, "section": "8", "name": "omnimapper", "url": "/docs/linux/man/8-omnimapper/", "title": "omnimapper(8)", "description": "omniMapper – Simple proxy for CORBA naming service from omniORB"}
-{"id": 346453, "section": "8", "name": "omninames", "url": "/docs/linux/man/8-omninames/", "title": "omninames(8)", "description": "omniNames – omniORB Naming Service"}
+{"id": 346453, "section": "8", "name": "omninames", "url": "/docs/linux/man/8-omninames/", "title": "omninames(8)", "description": "omniNames – OmniORB Interoperable Naming Service"}
 {"id": 346454, "section": "8", "name": "omping", "url": "/docs/linux/man/8-omping/", "title": "omping(8)", "description": "omping – test IP multicast"}
 {"id": 346455, "section": "8", "name": "oneac", "url": "/docs/linux/man/8-oneac/", "title": "oneac(8)", "description": "oneac – Driver for Oneac UPS equipment"}
 {"id": 346456, "section": "8", "name": "opaallanalysis", "url": "/docs/linux/man/8-opaallanalysis/", "title": "opaallanalysis(8)", "description": "opaallanalysis"}
@@ -51612,7 +51612,7 @@
 {"id": 346511, "section": "8", "name": "opaxmlindent", "url": "/docs/linux/man/8-opaxmlindent/", "title": "opaxmlindent(8)", "description": "opaxmlindent"}
 {"id": 346512, "section": "8", "name": "open_init_pty", "url": "/docs/linux/man/8-open_init_pty/", "title": "open_init_pty(8)", "description": "open_init_pty – run an program under a pseudo terminal"}
 {"id": 346513, "section": "8", "name": "openais_overview", "url": "/docs/linux/man/8-openais_overview/", "title": "openais_overview(8)", "description": ""}
-{"id": 346514, "section": "8", "name": "openconnect", "url": "/docs/linux/man/8-openconnect/", "title": "openconnect(8)", "description": "openconnect – Connect to Cisco AnyConnect VPN"}
+{"id": 346514, "section": "8", "name": "openconnect", "url": "/docs/linux/man/8-openconnect/", "title": "openconnect(8)", "description": "openconnect – Multi-protocol VPN client, for Cisco AnyConnect VPNs and others"}
 {"id": 346515, "section": "8", "name": "openct_selinux", "url": "/docs/linux/man/8-openct_selinux/", "title": "openct_selinux(8)", "description": "openct_selinux – Security Enhanced Linux Policy for the openct processes"}
 {"id": 346516, "section": "8", "name": "opendnssec_selinux", "url": "/docs/linux/man/8-opendnssec_selinux/", "title": "opendnssec_selinux(8)", "description": "opendnssec_selinux – Security Enhanced Linux Policy for the opendnssec processes"}
 {"id": 346517, "section": "8", "name": "openhpid", "url": "/docs/linux/man/8-openhpid/", "title": "openhpid(8)", "description": "openhpid – HPI instance to which multiple clients can connect."}
@@ -51635,10 +51635,10 @@
 {"id": 346534, "section": "8", "name": "oqmgr", "url": "/docs/linux/man/8-oqmgr/", "title": "oqmgr(8)", "description": "oqmgr – old Postfix queue manager"}
 {"id": 346535, "section": "8", "name": "oracleasm_selinux", "url": "/docs/linux/man/8-oracleasm_selinux/", "title": "oracleasm_selinux(8)", "description": "oracleasm_selinux – Security Enhanced Linux Policy for the oracleasm processes"}
 {"id": 346536, "section": "8", "name": "osad_selinux", "url": "/docs/linux/man/8-osad_selinux/", "title": "osad_selinux(8)", "description": "osad_selinux – Security Enhanced Linux Policy for the osad processes"}
-{"id": 346537, "section": "8", "name": "oscap-chroot", "url": "/docs/linux/man/8-oscap-chroot/", "title": "oscap-chroot(8)", "description": ""}
+{"id": 346537, "section": "8", "name": "oscap-chroot", "url": "/docs/linux/man/8-oscap-chroot/", "title": "oscap-chroot(8)", "description": "oscap-chroot – Tool for offline SCAP evaluation of filesystems mounted at arbitrary paths."}
 {"id": 346538, "section": "8", "name": "oscap-docker", "url": "/docs/linux/man/8-oscap-docker/", "title": "oscap-docker(8)", "description": "oscap-docker – Tool for running oscap within docker container or image"}
-{"id": 346539, "section": "8", "name": "oscap-ssh", "url": "/docs/linux/man/8-oscap-ssh/", "title": "oscap-ssh(8)", "description": ""}
-{"id": 346540, "section": "8", "name": "oscap-vm", "url": "/docs/linux/man/8-oscap-vm/", "title": "oscap-vm(8)", "description": ""}
+{"id": 346539, "section": "8", "name": "oscap-ssh", "url": "/docs/linux/man/8-oscap-ssh/", "title": "oscap-ssh(8)", "description": "oscap-ssh – Tool for running oscap over SSH and collecting results."}
+{"id": 346540, "section": "8", "name": "oscap-vm", "url": "/docs/linux/man/8-oscap-vm/", "title": "oscap-vm(8)", "description": "oscap-vm – Tool for offline SCAP evaluation of virtual machines."}
 {"id": 346541, "section": "8", "name": "oscap", "url": "/docs/linux/man/8-oscap/", "title": "oscap(8)", "description": "oscap – OpenSCAP command line tool"}
 {"id": 346542, "section": "8", "name": "ospf6d", "url": "/docs/linux/man/8-ospf6d/", "title": "ospf6d(8)", "description": "ospf6d – an OSPFv3 routing engine for use with Quagga routing software."}
 {"id": 346543, "section": "8", "name": "ospfd", "url": "/docs/linux/man/8-ospfd/", "title": "ospfd(8)", "description": "ospfd – an OSPFv2 routing engine for use with Quagga routing software."}
@@ -51728,7 +51728,7 @@
 {"id": 346628, "section": "8", "name": "pam_snapper", "url": "/docs/linux/man/8-pam_snapper/", "title": "pam_snapper(8)", "description": "pam_snapper – PAM module which creates filesystem snapshots via \"snapper\""}
 {"id": 346629, "section": "8", "name": "pam_ssh", "url": "/docs/linux/man/8-pam_ssh/", "title": "pam_ssh(8)", "description": "pam_ssh – authentication and session management with SSH private keys"}
 {"id": 346630, "section": "8", "name": "pam_ssh_add", "url": "/docs/linux/man/8-pam_ssh_add/", "title": "pam_ssh_add(8)", "description": "pam_ssh_add – PAM module to auto load ssh keys into an agent"}
-{"id": 346631, "section": "8", "name": "pam_ssh_agent_auth", "url": "/docs/linux/man/8-pam_ssh_agent_auth/", "title": "pam_ssh_agent_auth(8)", "description": ""}
+{"id": 346631, "section": "8", "name": "pam_ssh_agent_auth", "url": "/docs/linux/man/8-pam_ssh_agent_auth/", "title": "pam_ssh_agent_auth(8)", "description": "pam_ssh_agent_auth – PAM module for granting permissions based on SSH agent requests"}
 {"id": 346632, "section": "8", "name": "pam_sss", "url": "/docs/linux/man/8-pam_sss/", "title": "pam_sss(8)", "description": "pam_sss – PAM module for SSSD"}
 {"id": 346633, "section": "8", "name": "pam_succeed_if", "url": "/docs/linux/man/8-pam_succeed_if/", "title": "pam_succeed_if(8)", "description": "pam_succeed_if – test account characteristics"}
 {"id": 346634, "section": "8", "name": "pam_systemd", "url": "/docs/linux/man/8-pam_systemd/", "title": "pam_systemd(8)", "description": "pam_systemd – Register user sessions in the systemd login manager"}
@@ -51766,7 +51766,7 @@
 {"id": 346666, "section": "8", "name": "pbs_server", "url": "/docs/linux/man/8-pbs_server/", "title": "pbs_server(8)", "description": "pbs_server – start a pbs batch server"}
 {"id": 346667, "section": "8", "name": "pbsnodes", "url": "/docs/linux/man/8-pbsnodes/", "title": "pbsnodes(8)", "description": "pbsnodes – pbs node manipulation"}
 {"id": 346668, "section": "8", "name": "pcbitctl", "url": "/docs/linux/man/8-pcbitctl/", "title": "pcbitctl(8)", "description": "pcbitctl – PCBIT-D firmware loader"}
-{"id": 346669, "section": "8", "name": "pccardctl", "url": "/docs/linux/man/8-pccardctl/", "title": "pccardctl(8)", "description": "pccardctl – PCMCIA card control utility lspcmcia – display extended PCMCIA debugging information"}
+{"id": 346669, "section": "8", "name": "pccardctl", "url": "/docs/linux/man/8-pccardctl/", "title": "pccardctl(8)", "description": "pccardctl – PCMCIA card control utility lspcmcia - display extended PCMCIA debugging information"}
 {"id": 346670, "section": "8", "name": "pcimodules", "url": "/docs/linux/man/8-pcimodules/", "title": "pcimodules(8)", "description": "pcimodules – List kernel driver modules available for all currently plugged in PCI devices"}
 {"id": 346671, "section": "8", "name": "pcp_pmcd_selinux", "url": "/docs/linux/man/8-pcp_pmcd_selinux/", "title": "pcp_pmcd_selinux(8)", "description": "pcp_pmcd_selinux – Security Enhanced Linux Policy for the pcp_pmcd processes"}
 {"id": 346672, "section": "8", "name": "pcp_pmie_selinux", "url": "/docs/linux/man/8-pcp_pmie_selinux/", "title": "pcp_pmie_selinux(8)", "description": "pcp_pmie_selinux – Security Enhanced Linux Policy for the pcp_pmie processes"}
@@ -51791,8 +51791,8 @@
 {"id": 346691, "section": "8", "name": "perfquery", "url": "/docs/linux/man/8-perfquery/", "title": "perfquery(8)", "description": "perfquery – query InfiniBand port counters on a single port"}
 {"id": 346692, "section": "8", "name": "perl-nocem", "url": "/docs/linux/man/8-perl-nocem/", "title": "perl-nocem(8)", "description": "perl-nocem – A NoCeM-on-spool implementation for INN 2.x"}
 {"id": 346693, "section": "8", "name": "pesign_selinux", "url": "/docs/linux/man/8-pesign_selinux/", "title": "pesign_selinux(8)", "description": "pesign_selinux – Security Enhanced Linux Policy for the pesign processes"}
-{"id": 346694, "section": "8", "name": "pethtool", "url": "/docs/linux/man/8-pethtool/", "title": "pethtool(8)", "description": ""}
-{"id": 346695, "section": "8", "name": "pgpool", "url": "/docs/linux/man/8-pgpool/", "title": "pgpool(8)", "description": "pgpool – PostgreSQL connection pool daemon"}
+{"id": 346694, "section": "8", "name": "pethtool", "url": "/docs/linux/man/8-pethtool/", "title": "pethtool(8)", "description": "pethtool – Display or change ethernet card settings"}
+{"id": 346695, "section": "8", "name": "pgpool", "url": "/docs/linux/man/8-pgpool/", "title": "pgpool(8)", "description": "pgpool – Pgpool-II main server"}
 {"id": 346696, "section": "8", "name": "pgtune", "url": "/docs/linux/man/8-pgtune/", "title": "pgtune(8)", "description": ""}
 {"id": 346697, "section": "8", "name": "phc2sys_selinux", "url": "/docs/linux/man/8-phc2sys_selinux/", "title": "phc2sys_selinux(8)", "description": "phc2sys_selinux – Security Enhanced Linux Policy for the phc2sys processes"}
 {"id": 346698, "section": "8", "name": "photorec", "url": "/docs/linux/man/8-photorec/", "title": "photorec(8)", "description": "photorec – Recover lost files from harddisk, digital camera and cdrom"}
@@ -51800,7 +51800,7 @@
 {"id": 346700, "section": "8", "name": "pi", "url": "/docs/linux/man/8-pi/", "title": "pi(8)", "description": ""}
 {"id": 346701, "section": "8", "name": "pickup", "url": "/docs/linux/man/8-pickup/", "title": "pickup(8)", "description": "pickup – Postfix local mail pickup"}
 {"id": 346702, "section": "8", "name": "pidof", "url": "/docs/linux/man/8-pidof/", "title": "pidof(8)", "description": "pidof — find the process ID of a running program."}
-{"id": 346703, "section": "8", "name": "pifconfig", "url": "/docs/linux/man/8-pifconfig/", "title": "pifconfig(8)", "description": ""}
+{"id": 346703, "section": "8", "name": "pifconfig", "url": "/docs/linux/man/8-pifconfig/", "title": "pifconfig(8)", "description": "pifconfig – display information about a network interface"}
 {"id": 346704, "section": "8", "name": "ping", "url": "/docs/linux/man/8-ping/", "title": "ping(8)", "description": "ping – send ICMP ECHO_REQUEST to network hosts"}
 {"id": 346705, "section": "8", "name": "ping4", "url": "/docs/linux/man/8-ping4/", "title": "ping4(8)", "description": "ping – send ICMP ECHO_REQUEST to network hosts"}
 {"id": 346706, "section": "8", "name": "ping6", "url": "/docs/linux/man/8-ping6/", "title": "ping6(8)", "description": "ping – send ICMP ECHO_REQUEST to network hosts"}
@@ -51866,7 +51866,7 @@
 {"id": 346766, "section": "8", "name": "polipo_session_selinux", "url": "/docs/linux/man/8-polipo_session_selinux/", "title": "polipo_session_selinux(8)", "description": "polipo_session_selinux – Security Enhanced Linux Policy for the polipo_session processes"}
 {"id": 346767, "section": "8", "name": "polkit", "url": "/docs/linux/man/8-polkit/", "title": "polkit(8)", "description": "polkit – Authorization Manager"}
 {"id": 346768, "section": "8", "name": "polkitd", "url": "/docs/linux/man/8-polkitd/", "title": "polkitd(8)", "description": "polkitd – The polkit system daemon"}
-{"id": 346769, "section": "8", "name": "popcon-largest-unused", "url": "/docs/linux/man/8-popcon-largest-unused/", "title": "popcon-largest-unused(8)", "description": ""}
+{"id": 346769, "section": "8", "name": "popcon-largest-unused", "url": "/docs/linux/man/8-popcon-largest-unused/", "title": "popcon-largest-unused(8)", "description": "popcon-largest-unused – List size of unused packages"}
 {"id": 346770, "section": "8", "name": "popper", "url": "/docs/linux/man/8-popper/", "title": "popper(8)", "description": "popper – POP3 server"}
 {"id": 346771, "section": "8", "name": "popularity-contest", "url": "/docs/linux/man/8-popularity-contest/", "title": "popularity-contest(8)", "description": "popularity-contest – list the most popular Debian packages"}
 {"id": 346772, "section": "8", "name": "portmap_helper_selinux", "url": "/docs/linux/man/8-portmap_helper_selinux/", "title": "portmap_helper_selinux(8)", "description": "portmap_helper_selinux – Security Enhanced Linux Policy for the portmap_helper processes"}
@@ -51895,7 +51895,7 @@
 {"id": 346795, "section": "8", "name": "postgrey_selinux", "url": "/docs/linux/man/8-postgrey_selinux/", "title": "postgrey_selinux(8)", "description": "postgrey_selinux – Security Enhanced Linux Policy for the postgrey processes"}
 {"id": 346796, "section": "8", "name": "postscreen", "url": "/docs/linux/man/8-postscreen/", "title": "postscreen(8)", "description": "postscreen – Postfix zombie blocker"}
 {"id": 346797, "section": "8", "name": "pound", "url": "/docs/linux/man/8-pound/", "title": "pound(8)", "description": "pound – HTTP/HTTPS reverse-proxy and load-balancer"}
-{"id": 346798, "section": "8", "name": "poundctl", "url": "/docs/linux/man/8-poundctl/", "title": "poundctl(8)", "description": "poundctl – control the pound(8) daemon"}
+{"id": 346798, "section": "8", "name": "poundctl", "url": "/docs/linux/man/8-poundctl/", "title": "poundctl(8)", "description": "poundctl – control the pound daemon"}
 {"id": 346799, "section": "8", "name": "powercom", "url": "/docs/linux/man/8-powercom/", "title": "powercom(8)", "description": "powercom – UPS driver for serial Powercom/Trust/Advice UPS equipment"}
 {"id": 346800, "section": "8", "name": "powerman-pdu", "url": "/docs/linux/man/8-powerman-pdu/", "title": "powerman-pdu(8)", "description": "powerman-pdu – Driver for Powerman PDU"}
 {"id": 346801, "section": "8", "name": "powermand", "url": "/docs/linux/man/8-powermand/", "title": "powermand(8)", "description": "powermand – power control and monitoring daemon"}
@@ -51919,7 +51919,7 @@
 {"id": 346819, "section": "8", "name": "pppoe-status", "url": "/docs/linux/man/8-pppoe-status/", "title": "pppoe-status(8)", "description": "pppoe-status – Shell script to report on status of PPPoE link"}
 {"id": 346820, "section": "8", "name": "pppoe-stop", "url": "/docs/linux/man/8-pppoe-stop/", "title": "pppoe-stop(8)", "description": "pppoe-stop – Shell script to shut down a PPPoE link"}
 {"id": 346821, "section": "8", "name": "pppoe", "url": "/docs/linux/man/8-pppoe/", "title": "pppoe(8)", "description": "pppoe – user-space PPPoE client."}
-{"id": 346822, "section": "8", "name": "pppoeconf", "url": "/docs/linux/man/8-pppoeconf/", "title": "pppoeconf(8)", "description": "pppoeconf — configures a PPPoE (ADSL) connection"}
+{"id": 346822, "section": "8", "name": "pppoeconf", "url": "/docs/linux/man/8-pppoeconf/", "title": "pppoeconf(8)", "description": "pppoeconf – configures a PPPoE (ADSL) connection"}
 {"id": 346823, "section": "8", "name": "pppstats", "url": "/docs/linux/man/8-pppstats/", "title": "pppstats(8)", "description": "pppstats – print PPP statistics"}
 {"id": 346824, "section": "8", "name": "pptp", "url": "/docs/linux/man/8-pptp/", "title": "pptp(8)", "description": "pptp – PPTP driver"}
 {"id": 346825, "section": "8", "name": "pptp_selinux", "url": "/docs/linux/man/8-pptp_selinux/", "title": "pptp_selinux(8)", "description": "pptp_selinux – Security Enhanced Linux Policy for the pptp processes"}
