@@ -5,111 +5,33 @@ name: "quvi"
 section: "1"
 letter: "q"
 url: "/docs/linux/man/1-quvi/"
-description: "quvi – query video tool"
+description: "quvi – The silly suite to access the flash media stream properties"
 ---
 
-<p> quvi &#8211; query video tool </p>
-<h2>SYNOPSIS</h2>
-<p> quvi [options] [url&#8230;]</p>
-<h2>DESCRIPTION</h2>
-<p> quvi is a command line tool for parsing video download links. It supports Youtube and other similar video websites.</p>
-<h2>OPTIONS</h2>
-<dl>
-<dt><code>-h, --help</code></dt>
-<dd> Print help and exit.</dd>
-<dt><code>-v, --version</code></dt>
-<dd> Print program version and exit.</dd>
-<dt><code>--hosts</code></dt>
-<dd> Print supported hosts and exit.</dd>
-<dt><code>-q, --quiet</code></dt>
-<dd> Turn off all output.</dd>
-<dt><code>--debug</code></dt>
-<dd> Turn on libcurl verbose mode.</dd>
-<dt><code>-n, --no-verify</code></dt>
-<dd> Do not verify video link. Note that quvi will not report video file length, content-type or file suffix if this option is used.</dd>
-<dt><code>--page-title</code>=<i>string</i></dt>
-<dd> Match parsed video page title to <i>string</i>.</dd>
-<dt><code>--video-id</code>=<i>string</i></dt>
-<dd> Match parsed video ID to <i>string</i>.</dd>
-<dt><code>--file-length</code>=<i>length</i></dt>
-<dd> Match parsed video file length to <i>length</i>.</dd>
-<dt><code>--file-suffix</code>=<i>string</i></dt>
-<dd> Match parsed video file suffix to <i>string</i>.</dd>
-<dt><code>-a, --test-all</code></dt>
-<dd> Run all built-in tests. quvi will test all built-in video page links.</dd>
-<dt><code>-t, --test</code>=<i>pattern</i></dt>
-<dd> Match <i>pattern</i> to a built-in test page link and test it.</dd>
-<dt><code>-d, --dump</code></dt>
-<dd> Dump video details when running tests. To be used with <code>--test-all</code>.</dd>
-<dt><code>--agent</code>=<i>string</i></dt>
-<dd> Identify quvi as <i>string</i> to servers. Default is &#8220;Mozilla/5.0&#8221;.</dd>
-<dt><code>--proxy</code>=<i>host[:port]</i></dt>
-<dd> Use the specified HTTP proxy. Note that quvi will use http_proxy environment setting if it is set.</dd>
-<dt><code>--connect-timeout</code>=<i>seconds</i></dt>
-<dd> Maximum seconds allowed connection to server take. Default is 30.</dd>
-<dt><code>-f, --format</code>[=]<i>format_id</i></dt>
-<dd> Query video format, <i>format_id</i> depends on the host, see <code>--hosts</code> output.</dd></dl>
-<h2>EXAMPLES</h2>
-<dl>
-<dt>quvi URL</dt>
-<dd> Test URL.</dd>
-<dt>quvi -a</dt>
-<dd> Run all built-in host tests.</dd>
-<dt>quvi -t youtube</dt>
-<dd> Match &#8216;youtube&#8217; string to built-in video page links and test it.</dd>
-<dt>quvi URL -f best</dt>
-<dd> Query &#8216;best&#8217; of the video from the URL.</dd></dl>
-<h2>BUGS</h2>
-<p> Sure to be some. Please report them. </p>
-<pre>
-  &lt;<a rel="nofollow" href="http://quvi.googlecode.com/">http://quvi.googlecode.com/</a>&gt;
-</pre>
-<h2>DEBUGGING</h2>
-<dl>
-<dt>quvi --debug URL</dt>
-<dd> Spew out libcurl verbose mode messages.</dd>
-<dt>$prefix/share/quvi/lua/README</dt>
-<dt>$prefix/share/quvi/lua/website/README</dt>
-<dd> Contain details about working with the quvi Lua scripts (e.g. website rules). If video link parsing breaks, have a look at these files.</dd>
-<dt>$prefix/share/doc/quvi</dt>
-<dd> Various HOWTOs can be found in this directory.</dd></dl>
-<h2>FILES</h2>
-<dl>
-<dt><code>$HOME/.quvirc</code></dt>
-<dd> You can define most of the command line options in the config file. For example: </dd>
-<pre><code>
-agent = some_agent / 1.0 #--agent
-                         proxy = http : // foo:1234    # --proxy
-                                        no -
-                                        verify #--no - verify debug #--debug
-</code></pre>
-<p> Note that you can also define QUVI_HOME and use it instead.</dl>
-<h2>EXIT STATUS</h2>
-<p> quvi exits with 0 on success and &gt;0 if an error occurred. </p>
-<pre>
-  QUVI_OK               = 0x00
-  QUVI_MEM              = 0x01, Memory allocation failed
-  QUVI_BADHANDLE        = 0x02, Bad session handle
-  QUVI_INVARG           = 0x03, Invalid function argument
-  QUVI_CURLINIT         = 0x04, libcurl initialization failed
-  QUVI_LAST             = 0x05, Indicates end of list iteration
-  QUVI_ABORTEDBYCALLBACK= 0x06, Aborted by callback function
-  QUVI_LUAINIT          = 0x07, Lua initialization failure
-  QUVI_NOLUAWEBSITE     = 0x08, Failed to find lua website scripts
-  --
-  QUVI_PCRE             = 0x40, libpcre error occurred
-  QUVI_NOSUPPORT        = 0x41, libquvi does not support the video host
-  QUVI_CURL             = 0x42, libcurl error occurred
-  QUVI_ICONV            = 0x43, libiconv error occurred
-  QUVI_LUA              = 0x44, lua error occurred
-</pre>
-<h2>OTHER</h2>
-<dl>
-<dt>Project page:</dt>
-<dd> &lt;<a rel="nofollow" href="http://quvi.googlecode.com/">http://quvi.googlecode.com/</a>&gt;</dd>
-<dt>FAQ:</dt>
-<dd> &lt;<a rel="nofollow" href="http://code.google.com/p/quvi/wiki/FAQ">http://code.google.com/p/quvi/wiki/FAQ</a>&gt;</dd>
-<dt>Development code:</dt>
-<dd> % git clone <a href="git://repo.or.cz/quvi.git">git://repo.or.cz/quvi.git</a></dd></dl>
-<h2>AUTHOR</h2>
-<p> Toni Gundogdu. </p>
+<p>quvi – The silly suite to access the flash media stream properties</p> <h2>SYNOPSIS</h2>
+<pre><code>quvi [--version|--help] COMMAND [ARGS]</code></pre><h2>DESCRIPTION</h2>
+<p>quvi is a Free Software suite to access the flash media stream properties. It can parse flash media streams from a variety of websites including YouTube, Vimeo and DailyMotion.</p>
+<p>You can use the suite to parse media stream properties, copy media streams to local files, scan URLs for embedded media URLs and load entire playlists.</p>
+<p>The functionality of quvi is typically utilized from the command line, or you can use the features from programs using the C API.</p>
+<p>quvi includes a number of commands. In the paragraph below, you will find a brief description for each command line utility.</p>
+<p><b>quvi-dump</b>(1)</p>
+<p>Print {media,playlist,subtitle} properties in different data-interchangeable formats, e.g. json or xml.</p>
+<p><b>quvi-get</b>(1)</p>
+<p>Save a media stream to a file.</p>
+<p><b>quvi-info</b>(1)</p>
+<p>Inspect the configuration and the script properties.</p>
+<p><b>quvi-scan</b>(1)</p>
+<p>Scan an URL for embedded media URLs.</p> <h2>CONFIGURATION</h2>
+<p>See <b>quvirc</b>(5) for more information about the groups and the variables that quvi parses.</p> <h2>ENVIRONMENT</h2>
+<p>QUVI_SHOW_CONFIG</p>
+<p>If defined, the program will output information about the process of parsing the configuration files.</p>
+<p>QUVI_CONFIG</p>
+<p>Full path of the <b>quvirc</b>(5) file to read. If defined, the program will parse only the specified file, skipping the search of other default paths for the configuration file.</p>
+<p>See also <b><a href="/docs/linux/man/3-libquvi/">libquvi</a></b>(3) for the other supported environment variables.</p> <h2>SEE ALSO</h2>
+<p><b>quvirc</b>(5), <b><a href="/docs/linux/man/3-libquvi/">libquvi</a></b>(3)</p> <h2>FURTHER RESOURCES</h2>
+<p>Home</p> <p>http://quvi.sourceforge.net/</p> <p>Development code</p> <p>git://repo.or.cz/quvi-tool.git</p> <p>gitweb</p> <p>http://repo.or.cz/w/quvi-tool.git</p> <h2>AUTHORS</h2>
+<p>Toni Gundogdu &lt;legatvs@gmail.com&gt;</p>
+<p>Author.</p> <h2>REPORTING BUGS</h2>
+<p>Report bugs to the quvi-devel mailing list &lt;quvi-devel@lists.sourceforge.net&gt; where the development and the maintenance is primarily done. You do not have to be subscribed to the list to send a message there.</p> <h2>LICENSE</h2>
+<p>quvi is Free Software licensed under the GNU Affero GPLv3+</p> <h2>QUVI</h2>
+<p>Part of the <i><a href="/docs/linux/man/1-quvi/">quvi</a>(1)</i> suite</p>

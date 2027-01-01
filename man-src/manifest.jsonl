@@ -10039,7 +10039,7 @@
 {"id": 301094, "section": "1", "name": "ptx", "url": "/docs/linux/man/1-ptx/", "title": "ptx(1)", "description": "ptx – produce a permuted index of file contents"}
 {"id": 301095, "section": "1", "name": "pub2raw", "url": "/docs/linux/man/1-pub2raw/", "title": "pub2raw(1)", "description": "Usage: – debug the conversion library"}
 {"id": 301096, "section": "1", "name": "pub2xhtml", "url": "/docs/linux/man/1-pub2xhtml/", "title": "pub2xhtml(1)", "description": "Usage: – convert Publisher document into SVG"}
-{"id": 301097, "section": "1", "name": "publican", "url": "/docs/linux/man/1-publican/", "title": "publican(1)", "description": ""}
+{"id": 301097, "section": "1", "name": "publican", "url": "/docs/linux/man/1-publican/", "title": "publican(1)", "description": "publican – a DocBook XML publishing tool."}
 {"id": 301098, "section": "1", "name": "publictoip6", "url": "/docs/linux/man/1-publictoip6/", "title": "publictoip6(1)", "description": "publictoip6 — Derive cjdns IP6 address from a public key"}
 {"id": 301099, "section": "1", "name": "puddletag", "url": "/docs/linux/man/1-puddletag/", "title": "puddletag(1)", "description": "puddletag – puddletag"}
 {"id": 301100, "section": "1", "name": "pullnews", "url": "/docs/linux/man/1-pullnews/", "title": "pullnews(1)", "description": "pullnews – Pull news from multiple news servers and feed it to another"}
@@ -10049,7 +10049,7 @@
 {"id": 301104, "section": "1", "name": "pure", "url": "/docs/linux/man/1-pure/", "title": "pure(1)", "description": "pure – the Pure interpreter"}
 {"id": 301105, "section": "1", "name": "purifyeps", "url": "/docs/linux/man/1-purifyeps/", "title": "purifyeps(1)", "description": "purifyeps – make an Encapsulated PostScript file work with both dvips and pdflatex"}
 {"id": 301106, "section": "1", "name": "pushd", "url": "/docs/linux/man/1-pushd/", "title": "pushd(1)", "description": "bash, :, ., [, alias, bg, bind, break, builtin, caller, cd, command, compgen, complete, compopt, continue, declare, dirs, disown, echo, enable, eval, exec, exit, export, false, fc, fg, getopts, has..."}
-{"id": 301107, "section": "1", "name": "putty", "url": "/docs/linux/man/1-putty/", "title": "putty(1)", "description": "putty – GUI SSH, Telnet and Rlogin client for X"}
+{"id": 301107, "section": "1", "name": "putty", "url": "/docs/linux/man/1-putty/", "title": "putty(1)", "description": "putty – GUI SSH, Telnet, Rlogin, and SUPDUP client for X"}
 {"id": 301108, "section": "1", "name": "puttygen", "url": "/docs/linux/man/1-puttygen/", "title": "puttygen(1)", "description": "puttygen – public-key generator for the PuTTY tools"}
 {"id": 301109, "section": "1", "name": "puttytel", "url": "/docs/linux/man/1-puttytel/", "title": "puttytel(1)", "description": "puttytel – GUI Telnet and Rlogin client for X"}
 {"id": 301110, "section": "1", "name": "puudecode", "url": "/docs/linux/man/1-puudecode/", "title": "puudecode(1)", "description": ""}
@@ -10090,7 +10090,7 @@
 {"id": 301145, "section": "1", "name": "pybabelfishd", "url": "/docs/linux/man/1-pybabelfishd/", "title": "pybabelfishd(1)", "description": "pybabelfishd – convert Python objects into human-readable strings"}
 {"id": 301146, "section": "1", "name": "pybuild", "url": "/docs/linux/man/1-pybuild/", "title": "pybuild(1)", "description": "pybuild – invokes various build systems for requested Python versions in order to build modules and extensions"}
 {"id": 301147, "section": "1", "name": "pyclean", "url": "/docs/linux/man/1-pyclean/", "title": "pyclean(1)", "description": "pyclean – removes .pyc and .pyo files"}
-{"id": 301148, "section": "1", "name": "pycodestyle", "url": "/docs/linux/man/1-pycodestyle/", "title": "pycodestyle(1)", "description": "pycodestyle – pycodestyle documentation"}
+{"id": 301148, "section": "1", "name": "pycodestyle", "url": "/docs/linux/man/1-pycodestyle/", "title": "pycodestyle(1)", "description": "pycodestyle – A tool to check your Python code against some of the style conventions in PEP 8."}
 {"id": 301149, "section": "1", "name": "pycolor", "url": "/docs/linux/man/1-pycolor/", "title": "pycolor(1)", "description": "pycolor – Colorize a python file or stdin using ANSI and print to stdout."}
 {"id": 301150, "section": "1", "name": "pycompile", "url": "/docs/linux/man/1-pycompile/", "title": "pycompile(1)", "description": "pycompile – byte compile Python source files"}
 {"id": 301151, "section": "1", "name": "pydb", "url": "/docs/linux/man/1-pydb/", "title": "pydb(1)", "description": "pydb — enhanced Python debugger"}
@@ -10119,7 +10119,7 @@
 {"id": 301174, "section": "1", "name": "pylint", "url": "/docs/linux/man/1-pylint/", "title": "pylint(1)", "description": "pylint – python code static checker"}
 {"id": 301175, "section": "1", "name": "pyreverse-3-4", "url": "/docs/linux/man/1-pyreverse-3-4/", "title": "pyreverse-3-4(1)", "description": "pyreverse – parse python sources files and extract diagrams from them."}
 {"id": 301176, "section": "1", "name": "pyreverse", "url": "/docs/linux/man/1-pyreverse/", "title": "pyreverse(1)", "description": "pyreverse – parse python sources files and extract diagrams from them."}
-{"id": 301177, "section": "1", "name": "pyscss", "url": "/docs/linux/man/1-pyscss/", "title": "pyscss(1)", "description": "pyscss – pyScss Documentation"}
+{"id": 301177, "section": "1", "name": "pyscss", "url": "/docs/linux/man/1-pyscss/", "title": "pyscss(1)", "description": "pyscss – Converts Scss files to CSS."}
 {"id": 301178, "section": "1", "name": "pysetup3-10", "url": "/docs/linux/man/1-pysetup3-10/", "title": "pysetup3-10(1)", "description": "pysetup3.3 – pysetup tool"}
 {"id": 301179, "section": "1", "name": "pysetup3-6", "url": "/docs/linux/man/1-pysetup3-6/", "title": "pysetup3-6(1)", "description": "pysetup3.3 – pysetup tool"}
 {"id": 301180, "section": "1", "name": "pysetup3-8", "url": "/docs/linux/man/1-pysetup3-8/", "title": "pysetup3-8(1)", "description": "pysetup3.3 – pysetup tool"}
@@ -10154,7 +10154,7 @@
 {"id": 301209, "section": "1", "name": "qacct", "url": "/docs/linux/man/1-qacct/", "title": "qacct(1)", "description": "qacct – report and account for Grid Engine usage"}
 {"id": 301210, "section": "1", "name": "qalter-torque", "url": "/docs/linux/man/1-qalter-torque/", "title": "qalter-torque(1)", "description": "qalter – alter pbs batch job"}
 {"id": 301211, "section": "1", "name": "qbittorrent-nox", "url": "/docs/linux/man/1-qbittorrent-nox/", "title": "qbittorrent-nox(1)", "description": "qBittorrent-nox – a command line Bittorrent client written in C++ / Qt"}
-{"id": 301212, "section": "1", "name": "qbittorrent", "url": "/docs/linux/man/1-qbittorrent/", "title": "qbittorrent(1)", "description": ""}
+{"id": 301212, "section": "1", "name": "qbittorrent", "url": "/docs/linux/man/1-qbittorrent/", "title": "qbittorrent(1)", "description": "qBittorrent – a Bittorrent client written in C++ / Qt"}
 {"id": 301213, "section": "1", "name": "qbrowser", "url": "/docs/linux/man/1-qbrowser/", "title": "qbrowser(1)", "description": "qbrowser – QGIS Geographic Information System Browser"}
 {"id": 301214, "section": "1", "name": "qcatool-qt5", "url": "/docs/linux/man/1-qcatool-qt5/", "title": "qcatool-qt5(1)", "description": "qcatool – command line tool for the Qt Cryptographic Architecture"}
 {"id": 301215, "section": "1", "name": "qcatool2", "url": "/docs/linux/man/1-qcatool2/", "title": "qcatool2(1)", "description": "qcatool – command line tool for the Qt Cryptographic Architecture"}
@@ -10167,8 +10167,8 @@
 {"id": 301222, "section": "1", "name": "qemu-img", "url": "/docs/linux/man/1-qemu-img/", "title": "qemu-img(1)", "description": "qemu-img – QEMU disk image utility"}
 {"id": 301223, "section": "1", "name": "qemu-io", "url": "/docs/linux/man/1-qemu-io/", "title": "qemu-io(1)", "description": "qemu-io – QEMU Disk exerciser"}
 {"id": 301224, "section": "1", "name": "qemu-kvm", "url": "/docs/linux/man/1-qemu-kvm/", "title": "qemu-kvm(1)", "description": ""}
-{"id": 301225, "section": "1", "name": "qemu-system-i386", "url": "/docs/linux/man/1-qemu-system-i386/", "title": "qemu-system-i386(1)", "description": "qemu-doc – QEMU version 4.2.0 User Documentation"}
-{"id": 301226, "section": "1", "name": "qemu-system-x86_64", "url": "/docs/linux/man/1-qemu-system-x86_64/", "title": "qemu-system-x86_64(1)", "description": "qemu-doc – QEMU version 4.2.0 User Documentation"}
+{"id": 301225, "section": "1", "name": "qemu-system-i386", "url": "/docs/linux/man/1-qemu-system-i386/", "title": "qemu-system-i386(1)", "description": "qemu – QEMU User Documentation"}
+{"id": 301226, "section": "1", "name": "qemu-system-x86_64", "url": "/docs/linux/man/1-qemu-system-x86_64/", "title": "qemu-system-x86_64(1)", "description": "qemu – QEMU User Documentation"}
 {"id": 301227, "section": "1", "name": "qemu-system", "url": "/docs/linux/man/1-qemu-system/", "title": "qemu-system(1)", "description": "qemu – QEMU User Documentation"}
 {"id": 301228, "section": "1", "name": "qemu", "url": "/docs/linux/man/1-qemu/", "title": "qemu(1)", "description": "qemu-doc – QEMU Emulator User Documentation"}
 {"id": 301229, "section": "1", "name": "qevent", "url": "/docs/linux/man/1-qevent/", "title": "qevent(1)", "description": "qevent – subscribe and respond to Grid Engine events"}
@@ -10180,7 +10180,7 @@
 {"id": 301235, "section": "1", "name": "qhold-torque", "url": "/docs/linux/man/1-qhold-torque/", "title": "qhold-torque(1)", "description": "qhold – hold pbs batch jobs"}
 {"id": 301236, "section": "1", "name": "qhold", "url": "/docs/linux/man/1-qhold/", "title": "qhold(1)", "description": "qhold – hold batch jobs"}
 {"id": 301237, "section": "1", "name": "qhost", "url": "/docs/linux/man/1-qhost/", "title": "qhost(1)", "description": "qhost – show the status of Grid Engine hosts, queues, jobs"}
-{"id": 301238, "section": "1", "name": "qhull", "url": "/docs/linux/man/1-qhull/", "title": "qhull(1)", "description": ""}
+{"id": 301238, "section": "1", "name": "qhull", "url": "/docs/linux/man/1-qhull/", "title": "qhull(1)", "description": "qhull – convex hull, Delaunay triangulation, Voronoi diagram, halfspace intersection about a point, hull volume, facet area"}
 {"id": 301239, "section": "1", "name": "qjackctl", "url": "/docs/linux/man/1-qjackctl/", "title": "qjackctl(1)", "description": "qjackctl – User interface for controlling JACK (Jack Audio Connection Kit)"}
 {"id": 301240, "section": "1", "name": "qlandkartegt", "url": "/docs/linux/man/1-qlandkartegt/", "title": "qlandkartegt(1)", "description": "QLandkarteGT – GPS mapping (GeoTiff and vector) and GPSr management"}
 {"id": 301241, "section": "1", "name": "qmake-ge", "url": "/docs/linux/man/1-qmake-ge/", "title": "qmake-ge(1)", "description": "qmake – distributed parallel make, scheduling by Grid Engine."}
@@ -10190,7 +10190,7 @@
 {"id": 301245, "section": "1", "name": "qmi-network", "url": "/docs/linux/man/1-qmi-network/", "title": "qmi-network(1)", "description": "qmi-network – Simple network management of QMI devices"}
 {"id": 301246, "section": "1", "name": "qmicli", "url": "/docs/linux/man/1-qmicli/", "title": "qmicli(1)", "description": "qmicli – Control QMI devices"}
 {"id": 301247, "section": "1", "name": "qmod", "url": "/docs/linux/man/1-qmod/", "title": "qmod(1)", "description": "qmod – modify a Grid Engine queue and running job"}
-{"id": 301248, "section": "1", "name": "qmon", "url": "/docs/linux/man/1-qmon/", "title": "qmon(1)", "description": "qmon – X-Windows OSF/Motif graphical user interface for xxQS_NAMExx"}
+{"id": 301248, "section": "1", "name": "qmon", "url": "/docs/linux/man/1-qmon/", "title": "qmon(1)", "description": "qmon – X-Windows OSF/Motif graphical user interface for Grid Engine"}
 {"id": 301249, "section": "1", "name": "qmove", "url": "/docs/linux/man/1-qmove/", "title": "qmove(1)", "description": "qmove – move batch jobs"}
 {"id": 301250, "section": "1", "name": "qmqp-sink", "url": "/docs/linux/man/1-qmqp-sink/", "title": "qmqp-sink(1)", "description": "qmqp-sink – parallelized QMQP test server"}
 {"id": 301251, "section": "1", "name": "qmqp-source", "url": "/docs/linux/man/1-qmqp-source/", "title": "qmqp-source(1)", "description": "qmqp-source – parallelized QMQP test generator"}
@@ -10219,18 +10219,18 @@
 {"id": 301274, "section": "1", "name": "qselect", "url": "/docs/linux/man/1-qselect/", "title": "qselect(1)", "description": "qselect – select batch jobs"}
 {"id": 301275, "section": "1", "name": "qsexec", "url": "/docs/linux/man/1-qsexec/", "title": "qsexec(1)", "description": ""}
 {"id": 301276, "section": "1", "name": "qsfilter2", "url": "/docs/linux/man/1-qsfilter2/", "title": "qsfilter2(1)", "description": ""}
-{"id": 301277, "section": "1", "name": "qsgeo", "url": "/docs/linux/man/1-qsgeo/", "title": "qsgeo(1)", "description": ""}
+{"id": 301277, "section": "1", "name": "qsgeo", "url": "/docs/linux/man/1-qsgeo/", "title": "qsgeo(1)", "description": "qsgeo – an utility to lookup a client's country code."}
 {"id": 301278, "section": "1", "name": "qsgrep", "url": "/docs/linux/man/1-qsgrep/", "title": "qsgrep(1)", "description": ""}
 {"id": 301279, "section": "1", "name": "qshape", "url": "/docs/linux/man/1-qshape/", "title": "qshape(1)", "description": "qshape – Print Postfix queue domain and age distribution"}
 {"id": 301280, "section": "1", "name": "qshead", "url": "/docs/linux/man/1-qshead/", "title": "qshead(1)", "description": ""}
 {"id": 301281, "section": "1", "name": "qsig", "url": "/docs/linux/man/1-qsig/", "title": "qsig(1)", "description": "qsig – signal batch jobs"}
-{"id": 301282, "section": "1", "name": "qslog", "url": "/docs/linux/man/1-qslog/", "title": "qslog(1)", "description": ""}
+{"id": 301282, "section": "1", "name": "qslog", "url": "/docs/linux/man/1-qslog/", "title": "qslog(1)", "description": "qslog – collects request statistics from access log data."}
 {"id": 301283, "section": "1", "name": "qslogger", "url": "/docs/linux/man/1-qslogger/", "title": "qslogger(1)", "description": ""}
 {"id": 301284, "section": "1", "name": "qspng", "url": "/docs/linux/man/1-qspng/", "title": "qspng(1)", "description": ""}
 {"id": 301285, "section": "1", "name": "qsrotate", "url": "/docs/linux/man/1-qsrotate/", "title": "qsrotate(1)", "description": ""}
 {"id": 301286, "section": "1", "name": "qssign", "url": "/docs/linux/man/1-qssign/", "title": "qssign(1)", "description": ""}
 {"id": 301287, "section": "1", "name": "qstail", "url": "/docs/linux/man/1-qstail/", "title": "qstail(1)", "description": ""}
-{"id": 301288, "section": "1", "name": "qstardict", "url": "/docs/linux/man/1-qstardict/", "title": "qstardict(1)", "description": "qstardict – a Qt4 dictionary"}
+{"id": 301288, "section": "1", "name": "qstardict", "url": "/docs/linux/man/1-qstardict/", "title": "qstardict(1)", "description": "qstardict – international dictionary written using Qt"}
 {"id": 301289, "section": "1", "name": "qstat-ge", "url": "/docs/linux/man/1-qstat-ge/", "title": "qstat-ge(1)", "description": "qstat – show the status of Grid Engine jobs and queues"}
 {"id": 301290, "section": "1", "name": "qstat-torque", "url": "/docs/linux/man/1-qstat-torque/", "title": "qstat-torque(1)", "description": "qstat – show status of pbs batch jobs"}
 {"id": 301291, "section": "1", "name": "qstat", "url": "/docs/linux/man/1-qstat/", "title": "qstat(1)", "description": "qstat – show status of batch jobs"}
@@ -10249,7 +10249,7 @@
 {"id": 301304, "section": "1", "name": "quodlibet", "url": "/docs/linux/man/1-quodlibet/", "title": "quodlibet(1)", "description": "quodlibet – audio library manager and player"}
 {"id": 301305, "section": "1", "name": "quota", "url": "/docs/linux/man/1-quota/", "title": "quota(1)", "description": "quota – display disk usage and limits"}
 {"id": 301306, "section": "1", "name": "quotasync", "url": "/docs/linux/man/1-quotasync/", "title": "quotasync(1)", "description": "quotasync – synchronize in-kernel file system usage and limits to disk format"}
-{"id": 301307, "section": "1", "name": "quvi", "url": "/docs/linux/man/1-quvi/", "title": "quvi(1)", "description": "quvi – query video tool"}
+{"id": 301307, "section": "1", "name": "quvi", "url": "/docs/linux/man/1-quvi/", "title": "quvi(1)", "description": "quvi – The silly suite to access the flash media stream properties"}
 {"id": 301308, "section": "1", "name": "qvlc", "url": "/docs/linux/man/1-qvlc/", "title": "qvlc(1)", "description": "vlc, qvlc, svlc, nvlc, rvlc, cvlc – the VLC media player"}
 {"id": 301310, "section": "1", "name": "r2e", "url": "/docs/linux/man/1-r2e/", "title": "r2e(1)", "description": "r2e – receive RSS feeds by email"}
 {"id": 301311, "section": "1", "name": "r3", "url": "/docs/linux/man/1-r3/", "title": "r3(1)", "description": "r3.univar – Calculates univariate statistics from the non-null 3d cells of a raster3d map."}
