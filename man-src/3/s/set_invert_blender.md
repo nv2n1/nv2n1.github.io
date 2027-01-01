@@ -1,0 +1,15 @@
+---
+title: "set_invert_blender(3)"
+name: "set_invert_blender"
+section: "3"
+letter: "s"
+url: "/docs/linux/man/3-set_invert_blender/"
+description: "set_invert_blender – Enables an invert blender mode. Allegro game programming library."
+---
+
+<p>set_invert_blender – Enables an invert blender mode. Allegro game programming library.</p> <h2>SYNOPSIS</h2>
+<pre><code>#include &lt;allegro.h&gt;
+void set_invert_blender(int r, int g, int b, int a);</code></pre><h2>DESCRIPTION</h2>
+<p>Enables an invert blender mode for combining translucent or lit truecolor pixels. Blends the inverse (or negative) colour of the source with the destination.</p>
+ <h2>SEE ALSO</h2>
+<p><b>set_trans_blender</b>(3alleg4), <b>drawing_mode</b>(3alleg4)</p>
