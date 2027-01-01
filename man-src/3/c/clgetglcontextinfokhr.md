@@ -32,9 +32,9 @@ description: "clGetGLContextInfoKHR – Get OpenGL context information."
 
 <p>•CL_INVALID_GL_SHAREGROUP_REFERENCE_KHR if a context was specified by any of the following means:</p>
 
-<p>•A context was specified for an EGL-based OpenGL ES or OpenGL implementation by setting the attributes <b>CL_GL_CONTEXT_KHR</b> and <b>CL_EGL_DISPLAY_KHR</b>.RE</p>
-<p>•A context was specified for a GLX-based OpenGL implementation by setting the attributes <b>CL_GL_CONTEXT_KHR</b> and <b>CL_GLX_DISPLAY_KHR</b>.RE</p>
-<p>•A context was specified for a WGL-based OpenGL implementation by setting the attributes <b>CL_GL_CONTEXT_KHR</b> and <b>CL_WGL_HDC_KHR</b>.RE</p><p>and any of the following conditions hold:</p>
+<p>•A context was specified for an EGL-based OpenGL ES or OpenGL implementation by setting the attributes <b>CL_GL_CONTEXT_KHR</b> and <b>CL_EGL_DISPLAY_KHR</b></p>
+<p>•A context was specified for a GLX-based OpenGL implementation by setting the attributes <b>CL_GL_CONTEXT_KHR</b> and <b>CL_GLX_DISPLAY_KHR</b></p>
+<p>•A context was specified for a WGL-based OpenGL implementation by setting the attributes <b>CL_GL_CONTEXT_KHR</b> and <b>CL_WGL_HDC_KHR</b></p><p>and any of the following conditions hold:</p>
 
 <p>•The specified display and context attributes do not identify a valid OpenGL or OpenGL ES context.</p>
 

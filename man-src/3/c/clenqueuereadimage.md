@@ -60,7 +60,7 @@ description: "clEnqueueReadImage – Enqueue commands to read from an image or i
 
 <p>•CL_INVALID_OPERATION if the device associated with <i>command_queue</i> does not support images (i.e. <b>CL_DEVICE_IMAGE_SUPPORT</b> specified in the table of allowed values for <i>param_name</i> for <b>clGetDeviceInfo</b>(3clc) is <b>CL_FALSE</b>).</p>
 
-<p>•CL_INVALID_OPERATION if <b>clEnqueueReadImage</b> is called on <i>image</i> which has been created with <b>CL_MEM_HOST_WRITE_ONLY</b> or <b>CL_MEM_HOST_NO_ACCESS</b>.RE</p>
+<p>•CL_INVALID_OPERATION if <b>clEnqueueReadImage</b> is called on <i>image</i> which has been created with <b>CL_MEM_HOST_WRITE_ONLY</b> or <b>CL_MEM_HOST_NO_ACCESS</b></p>
 <p>•CL_EXEC_STATUS_ERROR_FOR_EVENTS_IN_WAIT_LIST if the read and write operations are blocking and the execution status of any of the events in <i>event_wait_list</i> is a negative integer value.</p>
 
 <p>•CL_OUT_OF_RESOURCES if there is a failure to allocate resources required by the OpenCL implementation on the device.</p>

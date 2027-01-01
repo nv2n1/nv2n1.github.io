@@ -21,12 +21,12 @@ description: "clSetMemObjectDestructorCallback – Registers a user callback fun
 <p>When the user callback function is called by the implementation, the contents of the memory region pointed to by <i>host_ptr</i> (if the memory object is created with <b>CL_MEM_USE_HOST_PTR</b>) are undefined. The callback function is typically used by the application to either free or reuse the memory region pointed to by <i>host_ptr</i>.</p>
 <p>The behavior of calling expensive system routines, OpenCL API calls to create contexts or command-queues, or blocking OpenCL operations from the following list below, in a callback is undefined.</p>
 
-<p>•<b>clFinish</b>(3clc).RE</p>
-<p>•<b>clWaitForEvents</b>(3clc).RE</p>
-<p>• blocking calls to <b>clEnqueueReadBuffer</b>(3clc), <b>clEnqueueReadBufferRect</b>(3clc), <b>clEnqueueWriteBuffer</b>(3clc), <b>clEnqueueWriteBufferRect</b>(3clc).RE</p>
-<p>• blocking calls to <b>clEnqueueReadImage</b>(3clc) and <b>clEnqueueWriteImage</b>(3clc).RE</p>
-<p>• blocking calls to <b>clEnqueueMapBuffer</b>(3clc) and <b>clEnqueueMapImage</b>(3clc).RE</p>
-<p>• blocking calls to <b>clBuildProgram</b>(3clc), <b>clCompileProgram</b>(3clc), or <b>clLinkProgram</b>(3clc).RE</p><p>If an application needs to wait for completion of a routine from the above list in a callback, please use the non-blocking form of the function, and assign a completion callback to it to do the remainder of your work. Note that when a callback (or other code) enqueues commands to a command-queue, the commands are not required to begin execution until the queue is flushed. In standard usage, blocking enqueue calls serve this role by implicitly flushing the queue. Since blocking calls are not permitted in callbacks, those callbacks that enqueue commands on a command queue should either call <b>clFlush</b>(3clc) on the queue before returning or arrange for <b>clFlush</b>(3clc) to be called later on another thread.</p>
+<p>•<b>clFinish</b>(3clc)</p>
+<p>•<b>clWaitForEvents</b>(3clc)</p>
+<p>• blocking calls to <b>clEnqueueReadBuffer</b>(3clc), <b>clEnqueueReadBufferRect</b>(3clc), <b>clEnqueueWriteBuffer</b>(3clc), <b>clEnqueueWriteBufferRect</b>(3clc)</p>
+<p>• blocking calls to <b>clEnqueueReadImage</b>(3clc) and <b>clEnqueueWriteImage</b>(3clc)</p>
+<p>• blocking calls to <b>clEnqueueMapBuffer</b>(3clc) and <b>clEnqueueMapImage</b>(3clc)</p>
+<p>• blocking calls to <b>clBuildProgram</b>(3clc), <b>clCompileProgram</b>(3clc), or <b>clLinkProgram</b>(3clc)</p><p>If an application needs to wait for completion of a routine from the above list in a callback, please use the non-blocking form of the function, and assign a completion callback to it to do the remainder of your work. Note that when a callback (or other code) enqueues commands to a command-queue, the commands are not required to begin execution until the queue is flushed. In standard usage, blocking enqueue calls serve this role by implicitly flushing the queue. Since blocking calls are not permitted in callbacks, those callbacks that enqueue commands on a command queue should either call <b>clFlush</b>(3clc) on the queue before returning or arrange for <b>clFlush</b>(3clc) to be called later on another thread.</p>
 <p>The user callback function may not call OpenCL APIs with the memory object for which the callback function is invoked and for such cases the behavior of OpenCL APIs is considered to be undefined.</p> <h2>ERRORS</h2>
 <p>Returns CL_SUCCESS if the function is executed successfully. Otherwise, it returns one of the following errors:</p>
 

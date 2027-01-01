@@ -24,11 +24,11 @@ description: "clSetEventCallback – Registers a user callback function for a sp
 <p>Each call to <b>clSetEventCallback</b> registers the specified user callback function on a callback stack associated with <i>event</i>. The order in which the registered user callback functions are called is undefined.</p>
 <p>All callbacks registered for an event object must be called. All enqueued callbacks shall be called before the event object is destroyed. Callbacks must return promptly. The behavior of calling expensive system routines, OpenCL API calls to create contexts or command-queues, or blocking OpenCL operations from the following list below, in a callback is undefined.</p>
 
-<p>•<b>clFinish</b>(3clc).RE</p>
-<p>•<b>clWaitForEvents</b>(3clc).RE</p>
-<p>• blocking calls to <b>clEnqueueReadBuffer</b>(3clc), <b>clEnqueueReadBufferRect</b>(3clc), <b>clEnqueueWriteBuffer</b>(3clc), and <b>clEnqueueWriteBufferRect</b>(3clc).RE</p>
-<p>• blocking calls to <b>clEnqueueReadImage</b>(3clc) and <b>clEnqueueWriteImage</b>(3clc).RE</p>
-<p>• blocking calls to <b>clEnqueueMapBuffer</b>(3clc) and <b>clEnqueueMapImage</b>(3clc).RE</p>
+<p>•<b>clFinish</b>(3clc)</p>
+<p>•<b>clWaitForEvents</b>(3clc)</p>
+<p>• blocking calls to <b>clEnqueueReadBuffer</b>(3clc), <b>clEnqueueReadBufferRect</b>(3clc), <b>clEnqueueWriteBuffer</b>(3clc), and <b>clEnqueueWriteBufferRect</b>(3clc)</p>
+<p>• blocking calls to <b>clEnqueueReadImage</b>(3clc) and <b>clEnqueueWriteImage</b>(3clc)</p>
+<p>• blocking calls to <b>clEnqueueMapBuffer</b>(3clc) and <b>clEnqueueMapImage</b>(3clc)</p>
 <p>• blocking calls to <b>clBuildProgram</b>(3clc), <b>clCompileProgram</b>(3clc), or <b>clLinkProgram</b>(3clc).</p>
 <p>If an application needs to wait for completion of a routine from the above list in a callback, please use the non-blocking form of the function, and assign a completion callback to it to do the remainder of your work. Note that when a callback (or other code) enqueues commands to a command-queue, the commands are not required to begin execution until the queue is flushed. In standard usage, blocking enqueue calls serve this role by implicitly flushing the queue. Since blocking calls are not permitted in callbacks, those callbacks that enqueue commands on a command queue should either call <b>clFlush</b>(3clc) on the queue before returning or arrange for <b>clFlush</b>(3clc) to be called later on another thread.</p> <h2>ERRORS</h2>
 <p>Returns CL_SUCCESS if the function is executed successfully. Otherwise, it returns one of the following errors:</p>
