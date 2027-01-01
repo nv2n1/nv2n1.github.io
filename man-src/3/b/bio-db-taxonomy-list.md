@@ -1,0 +1,99 @@
+---
+title: "Bio::DB::Taxonomy::list(3)"
+name: "bio-db-taxonomy-list"
+section: "3"
+letter: "b"
+url: "/docs/linux/man/3-bio-db-taxonomy-list/"
+description: "Bio::DB::Taxonomy::list – An implementation of Bio::DB::Taxonomy that accepts lists of words to build a database"
+---
+
+<p>Bio::DB::Taxonomy::list – An implementation of Bio::DB::Taxonomy that accepts lists of words to build a database</p> <h2>SYNOPSIS</h2>
+<pre><code>  use Bio::DB::Taxonomy;
+  my $db = Bio::DB::Taxonomy-&gt;new( -source =&gt; 'list' );
+  my @ranks = ('superkingdom', 'class', 'genus', 'species');
+  my @names = ('Eukaryota', 'Mammalia', 'Homo', 'Homo sapiens');
+  $db-&gt;add_lineage(-names =&gt; \@names, -ranks =&gt; \@ranks);
+  @names = ('Eukaryota', 'Mammalia', 'Mus', 'Mus musculus');
+  $db-&gt;add_lineage(-names =&gt; \@names, -ranks =&gt; \@ranks);</code></pre><h2>DESCRIPTION</h2>
+<p>This is an implementation which uses supplied lists of words to create a database from which you can extract Bio::Taxon objects.</p> <h2>TODO</h2>
+<p>It is possible this module could do something like store the data it builds up to disc. Would that be useful? At any rate, this is why the module is called 'list' and not 'in_memory' or similar.</p> <h2>FEEDBACK</h2> <h3>Mailing Lists</h3>
+<p>User feedback is an integral part of the evolution of this and other Bioperl modules. Send your comments and suggestions preferably to the Bioperl mailing list. Your participation is much appreciated.</p>
+
+<pre>  bioperl-l@bioperl.org                  - General discussion
+  http://bioperl.org/wiki/Mailing_lists  - About the mailing lists
+</pre> <h3>Support</h3>
+<p>Please direct usage questions or support issues to the mailing list:</p>
+<p><i>bioperl-l@bioperl.org</i></p>
+<p>rather than to the module maintainer directly. Many experienced and reponsive experts will be able look at the problem and quickly address it. Please include a thorough description of the problem with code and data examples if at all possible.</p> <h3>Reporting Bugs</h3>
+<p>Report bugs to the Bioperl bug tracking system to help us keep track of the bugs and their resolution. Bug reports can be submitted via the web:</p>
+
+<pre>  https://github.com/bioperl/bioperl-live/issues
+</pre> <h2>AUTHOR - Sendu Bala</h2>
+<p>Email bix@sendu.me.uk</p> <h2>APPENDIX</h2>
+<p>The rest of the documentation details each of the object methods. Internal methods are usually preceded with a _</p> <h3>new</h3>
+<pre> Title   : new
+ Usage   : my $obj = Bio::DB::Taxonomy::list-&gt;new();
+ Function: Builds a new Bio::DB::Taxonomy::list object 
+ Returns : an instance of Bio::DB::Taxonomy::list
+ Args    : optional, as per the add_lineage() method.
+</pre> <h3>add_lineage</h3>
+<pre> Title   : add_lineage
+ Usage   : my @names = ('Eukaryota', 'Mammalia', 'Homo', 'Homo sapiens');
+           my @ranks = ('superkingdom', 'class', 'genus', 'species');
+           $db-&gt;add_lineage( -names =&gt; \@names, -ranks =&gt; \@ranks );
+ Function: Add a lineage to the database, where the lineage is described by
+           a list of scientific names in the order root-&gt;leaf. The rank of each
+           name can optionally be described by supplying an additional list
+           of rank names in the same order (eg. superkingdom-&gt;species).
+ Returns : 1 for success
+ Args    : -names =&gt; [] : array ref of scientific names, REQUIRED
+           -ranks =&gt; [] : array ref of rank names, same order as above, OPTIONAL
+</pre> <h3>Bio::DB::Taxonomy Interface implementation</h3> <h3>get_num_taxa</h3>
+<pre> Title   : get_num_taxa
+ Usage   : my $num = $db-&gt;get_num_taxa();
+ Function: Get the number of taxa stored in the database.
+ Returns : A number
+ Args    : None
+</pre> <h3>get_taxon</h3>
+<pre> Title   : get_taxon
+ Usage   : my $taxon = $db-&gt;get_taxon(-taxonid =&gt; $taxonid)
+ Function: Get a Bio::Taxon object from the database.
+ Returns : Bio::Taxon object
+ Args    : A single value which is the ID of the taxon to retrieve
+             OR named args, as follows:
+           -taxonid =&gt; Taxonomy ID (NB: these are not NCBI taxonomy ids but
+                       'list' pre-fixed ids unique to the list database).
+             OR
+           -name    =&gt; String (to query by a taxonomy name). A given taxon name
+                       can match different taxonomy objects. When that is the
+                       case, a warning is displayed and the first matching taxon
+                       is reported. See get_taxonids() to get all matching taxon
+                       IDs.
+             OR
+           -names   =&gt; Array ref of lineage names, like in add_lineage(). To
+                       overcome the limitations of -name, you can use -names to
+                       provide the full lineage of the taxon you want and get a
+                       unique, unambiguous taxon object.
+</pre> <h3>get_taxonids</h3>
+<pre> Title   : get_taxonids
+ Usage   : my @taxonids = $db-&gt;get_taxonids('Homo sapiens');
+ Function: Searches for a taxonid (generated by the list module) based on a
+           query string. Note that multiple taxonids can match to the same
+           supplied name.
+ Returns : array of integer ids in list context, one of these in scalar context
+ Args    : string representing taxon's name
+</pre> <h3>ancestor</h3>
+<pre> Title   : ancestor
+ Usage   : my $ancestor_taxon = $db-&gt;ancestor($taxon)
+ Function: Retrieve the full ancestor taxon of a supplied Taxon from the
+           database. 
+ Returns : Bio::Taxon
+ Args    : Bio::Taxon (that was retrieved from this database)
+</pre> <h3>each_Descendent</h3>
+<pre> Title   : each_Descendent
+ Usage   : my @taxa = $db-&gt;each_Descendent($taxon);
+ Function: Get all the descendents of the supplied Taxon (but not their
+           descendents, ie. not a recursive fetchall).
+ Returns : Array of Bio::Taxon objects
+ Args    : Bio::Taxon (that was retrieved from this database)
+</pre>
