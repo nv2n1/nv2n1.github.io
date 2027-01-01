@@ -92992,3 +92992,139 @@
 {"id": 388184, "section": "4", "name": "padlock", "url": "/docs/linux/man/4-padlock/", "title": "padlock(4)", "description": "padlock – driver for the cryptographic functions and RNG in VIA C3, C7 and Eden processors"}
 {"id": 388185, "section": "4", "name": "pae", "url": "/docs/linux/man/4-pae/", "title": "PAE(4)", "description": "PAE – Physical Address Extensions"}
 {"id": 388186, "section": "4", "name": "pass", "url": "/docs/linux/man/4-pass/", "title": "pass(4)", "description": "pass – CAM application passthrough driver"}
+{"id": 388187, "section": "4", "name": "pbio", "url": "/docs/linux/man/4-pbio/", "title": "pbio(4)", "description": "pbio – 8255 parallel peripheral interface basic I/O driver"}
+{"id": 388188, "section": "4", "name": "pccard", "url": "/docs/linux/man/4-pccard/", "title": "pccard(4)", "description": "pccard – PC Card bus driver"}
+{"id": 388189, "section": "4", "name": "pccbb", "url": "/docs/linux/man/4-pccbb/", "title": "pccbb(4)", "description": "pccbb – cardbus bridge driver"}
+{"id": 388190, "section": "4", "name": "pcf", "url": "/docs/linux/man/4-pcf/", "title": "pcf(4)", "description": "pcf – Philips I2C bus controller"}
+{"id": 388191, "section": "4", "name": "pci", "url": "/docs/linux/man/4-pci/", "title": "pci(4)", "description": "pci – generic PCI bus driver"}
+{"id": 388192, "section": "4", "name": "pcib", "url": "/docs/linux/man/4-pcib/", "title": "pcib(4)", "description": "pcib – PCI bridge driver"}
+{"id": 388193, "section": "4", "name": "pcic", "url": "/docs/linux/man/4-pcic/", "title": "pcic(4)", "description": "pcic – PC Card bridge driver"}
+{"id": 388194, "section": "4", "name": "pcm", "url": "/docs/linux/man/4-pcm/", "title": "pcm(4)", "description": "sound, pcm, snd – FreeBSD PCM audio device infrastructure"}
+{"id": 388195, "section": "4", "name": "pcn", "url": "/docs/linux/man/4-pcn/", "title": "pcn(4)", "description": "pcn – AMD PCnet/PCI Fast Ethernet device driver"}
+{"id": 388196, "section": "4", "name": "perfmon", "url": "/docs/linux/man/4-perfmon/", "title": "perfmon(4)", "description": "perfmon – CPU performance-monitoring interface"}
+{"id": 388197, "section": "4", "name": "pf", "url": "/docs/linux/man/4-pf/", "title": "pf(4)", "description": "pf – packet filter"}
+{"id": 388198, "section": "4", "name": "pflog", "url": "/docs/linux/man/4-pflog/", "title": "pflog(4)", "description": "pflog – packet filter logging interface"}
+{"id": 388199, "section": "4", "name": "pfsync", "url": "/docs/linux/man/4-pfsync/", "title": "pfsync(4)", "description": "pfsync – packet filter state table sychronisation interface"}
+{"id": 388200, "section": "4", "name": "pim", "url": "/docs/linux/man/4-pim/", "title": "pim(4)", "description": "pim – Protocol Independent Multicast"}
+{"id": 388201, "section": "4", "name": "plip", "url": "/docs/linux/man/4-plip/", "title": "plip(4)", "description": "lp – printer port Internet Protocol driver"}
+{"id": 388202, "section": "4", "name": "pms", "url": "/docs/linux/man/4-pms/", "title": "pms(4)", "description": "pms – PMC-Sierra PM8001/8081/8088/8089/8074/8076/8077 SAS/SATA HBA Controller driver"}
+{"id": 388203, "section": "4", "name": "pmspcv", "url": "/docs/linux/man/4-pmspcv/", "title": "pmspcv(4)", "description": "pms – PMC-Sierra PM8001/8081/8088/8089/8074/8076/8077 SAS/SATA HBA Controller driver"}
+{"id": 388204, "section": "4", "name": "pnfs", "url": "/docs/linux/man/4-pnfs/", "title": "pnfs(4)", "description": "pNFS – NFS Version 4.1 Parallel NFS Protocol"}
+{"id": 388205, "section": "4", "name": "pnfsserver", "url": "/docs/linux/man/4-pnfsserver/", "title": "pnfsserver(4)", "description": "pNFSserver – NFS Version 4.1 Parallel NFS Protocol Server"}
+{"id": 388206, "section": "4", "name": "pnp", "url": "/docs/linux/man/4-pnp/", "title": "pnp(4)", "description": "pnp – support for “Plug and Play” (PnP) ISA devices"}
+{"id": 388207, "section": "4", "name": "pnpbios", "url": "/docs/linux/man/4-pnpbios/", "title": "pnpbios(4)", "description": "pnpbios – support for embedded devices on the motherboard"}
+{"id": 388208, "section": "4", "name": "polling", "url": "/docs/linux/man/4-polling/", "title": "polling(4)", "description": "polling – device polling support"}
+{"id": 388209, "section": "4", "name": "ppbus", "url": "/docs/linux/man/4-ppbus/", "title": "ppbus(4)", "description": "ppbus – Parallel Port Bus system"}
+{"id": 388210, "section": "4", "name": "ppc", "url": "/docs/linux/man/4-ppc/", "title": "ppc(4)", "description": "ppc – Parallel Port Chipset driver"}
+{"id": 388211, "section": "4", "name": "ppi", "url": "/docs/linux/man/4-ppi/", "title": "ppi(4)", "description": "ppi – user-space interface to ppbus parallel 'geek' port"}
+{"id": 388212, "section": "4", "name": "procdesc", "url": "/docs/linux/man/4-procdesc/", "title": "procdesc(4)", "description": "procdesc – process descriptor facility"}
+{"id": 388213, "section": "4", "name": "proto", "url": "/docs/linux/man/4-proto/", "title": "proto(4)", "description": "proto – Generic prototyping and diagnostics driver"}
+{"id": 388214, "section": "4", "name": "psm", "url": "/docs/linux/man/4-psm/", "title": "psm(4)", "description": "psm – PS/2 mouse style pointing device driver"}
+{"id": 388215, "section": "4", "name": "pst", "url": "/docs/linux/man/4-pst/", "title": "pst(4)", "description": "pst – device driver for Promise Supertrak SX6000"}
+{"id": 388216, "section": "4", "name": "pt", "url": "/docs/linux/man/4-pt/", "title": "pt(4)", "description": "pt – SCSI processor type driver"}
+{"id": 388217, "section": "4", "name": "ptnet", "url": "/docs/linux/man/4-ptnet/", "title": "ptnet(4)", "description": "ptnet – Ethernet driver for passed-through netmap ports"}
+{"id": 388218, "section": "4", "name": "pty", "url": "/docs/linux/man/4-pty/", "title": "pty(4)", "description": "pty – old-style compatibility pseudo-terminal driver"}
+{"id": 388219, "section": "4", "name": "puc", "url": "/docs/linux/man/4-puc/", "title": "puc(4)", "description": "puc – PCI “Universal” Communications driver"}
+{"id": 388220, "section": "4", "name": "pwmc", "url": "/docs/linux/man/4-pwmc/", "title": "pwmc(4)", "description": "pwmc – PWM (Pulse Width Modulation) control device driver"}
+{"id": 388221, "section": "4", "name": "ral", "url": "/docs/linux/man/4-ral/", "title": "ral(4)", "description": "ral – Ralink Technology IEEE 802.11a/g/n wireless network device"}
+{"id": 388222, "section": "4", "name": "rawip", "url": "/docs/linux/man/4-rawip/", "title": "rawip(4)", "description": "ip – Internet Protocol"}
+{"id": 388223, "section": "4", "name": "rc", "url": "/docs/linux/man/4-rc/", "title": "rc(4)", "description": "rc – RISCom/8 multiport card"}
+{"id": 388224, "section": "4", "name": "rctl", "url": "/docs/linux/man/4-rctl/", "title": "rctl(4)", "description": "rctl – resource limits"}
+{"id": 388225, "section": "4", "name": "re", "url": "/docs/linux/man/4-re/", "title": "re(4)", "description": "re – RealTek 8139C+/8169/816xS/811xS/8168/810xE/8111 PCI/PCIe Ethernet adapter driver"}
+{"id": 388226, "section": "4", "name": "rgephy", "url": "/docs/linux/man/4-rgephy/", "title": "rgephy(4)", "description": "rgephy – RealTek RTL8168/8169/8110/8211 series 10/100/1000 Gigabit Ethernet PHY driver"}
+{"id": 388227, "section": "4", "name": "rights", "url": "/docs/linux/man/4-rights/", "title": "rights(4)", "description": "Capability rights – Capsicum capability rights for file descriptors"}
+{"id": 388228, "section": "4", "name": "rl", "url": "/docs/linux/man/4-rl/", "title": "rl(4)", "description": "rl – RealTek 8129/8139 Fast Ethernet device driver"}
+{"id": 388229, "section": "4", "name": "rndtest", "url": "/docs/linux/man/4-rndtest/", "title": "rndtest(4)", "description": "rndtest – FIPS 140-2 random number generator test monitor"}
+{"id": 388230, "section": "4", "name": "route", "url": "/docs/linux/man/4-route/", "title": "route(4)", "description": "route – kernel packet forwarding database"}
+{"id": 388231, "section": "4", "name": "rp", "url": "/docs/linux/man/4-rp/", "title": "rp(4)", "description": "rp – driver for Comtrol RocketPort Intelligent Serial Port Cards"}
+{"id": 388232, "section": "4", "name": "rr232x", "url": "/docs/linux/man/4-rr232x/", "title": "rr232x(4)", "description": "hptrr – HighPoint RocketRAID device driver"}
+{"id": 388233, "section": "4", "name": "rsu", "url": "/docs/linux/man/4-rsu/", "title": "rsu(4)", "description": "rsu – Realtek RTL8188SU/RTL8192SU USB IEEE 802.11b/g/n wireless network device"}
+{"id": 388234, "section": "4", "name": "rsufw", "url": "/docs/linux/man/4-rsufw/", "title": "rsufw(4)", "description": "rsufw – Firmware Module for Realtek driver"}
+{"id": 388235, "section": "4", "name": "rtwn", "url": "/docs/linux/man/4-rtwn/", "title": "rtwn(4)", "description": "rtwn – Realtek IEEE 802.11 wireless network driver"}
+{"id": 388236, "section": "4", "name": "rtwn_pci", "url": "/docs/linux/man/4-rtwn_pci/", "title": "rtwn_pci(4)", "description": "rtwn_pci – Realtek PCI device glue"}
+{"id": 388237, "section": "4", "name": "rtwn_usb", "url": "/docs/linux/man/4-rtwn_usb/", "title": "rtwn_usb(4)", "description": "rtwn_usb – Realtek USB device glue"}
+{"id": 388238, "section": "4", "name": "rtwnfw", "url": "/docs/linux/man/4-rtwnfw/", "title": "rtwnfw(4)", "description": "rtwnfw – Firmware Module for Realtek Wireless driver"}
+{"id": 388239, "section": "4", "name": "rue", "url": "/docs/linux/man/4-rue/", "title": "rue(4)", "description": "rue – RealTek RTL8150 USB to Fast Ethernet controller driver"}
+{"id": 388240, "section": "4", "name": "rum", "url": "/docs/linux/man/4-rum/", "title": "rum(4)", "description": "rum – Ralink Technology USB IEEE 802.11a/b/g wireless network device"}
+{"id": 388241, "section": "4", "name": "run", "url": "/docs/linux/man/4-run/", "title": "run(4)", "description": "run – Ralink Technology USB IEEE 802.11a/g/n wireless network device"}
+{"id": 388242, "section": "4", "name": "runfw", "url": "/docs/linux/man/4-runfw/", "title": "runfw(4)", "description": "runfw – Firmware Module for Ralink driver"}
+{"id": 388243, "section": "4", "name": "sa", "url": "/docs/linux/man/4-sa/", "title": "sa(4)", "description": "sa – SCSI Sequential Access device driver"}
+{"id": 388244, "section": "4", "name": "safe", "url": "/docs/linux/man/4-safe/", "title": "safe(4)", "description": "safe – SafeNet crypto accelerator"}
+{"id": 388245, "section": "4", "name": "safexcel", "url": "/docs/linux/man/4-safexcel/", "title": "safexcel(4)", "description": "safexcel – Inside Secure SafeXcel-IP-97 security packet engine"}
+{"id": 388246, "section": "4", "name": "sbni", "url": "/docs/linux/man/4-sbni/", "title": "sbni(4)", "description": "sbni – Granch SBNI12 leased line modem driver"}
+{"id": 388247, "section": "4", "name": "sbp", "url": "/docs/linux/man/4-sbp/", "title": "sbp(4)", "description": "sbp – Serial Bus Protocol 2 (SBP-2) Mass Storage Devices driver"}
+{"id": 388248, "section": "4", "name": "sbp_targ", "url": "/docs/linux/man/4-sbp_targ/", "title": "sbp_targ(4)", "description": "sbp_targ – Serial Bus Protocol 2 (SBP-2) Target Mode devices driver"}
+{"id": 388249, "section": "4", "name": "sc", "url": "/docs/linux/man/4-sc/", "title": "sc(4)", "description": "syscons, sc – the console driver"}
+{"id": 388250, "section": "4", "name": "scbus", "url": "/docs/linux/man/4-scbus/", "title": "scbus(4)", "description": "CAM – Common Access Method Storage subsystem"}
+{"id": 388251, "section": "4", "name": "scc", "url": "/docs/linux/man/4-scc/", "title": "scc(4)", "description": "scc – driver for Serial Communications Controllers (SCC) devices"}
+{"id": 388252, "section": "4", "name": "sched_4bsd", "url": "/docs/linux/man/4-sched_4bsd/", "title": "sched_4bsd(4)", "description": "sched_4bsd – 4.4BSD scheduler"}
+{"id": 388253, "section": "4", "name": "sched_ule", "url": "/docs/linux/man/4-sched_ule/", "title": "sched_ule(4)", "description": "sched_ule – ULE scheduler"}
+{"id": 388254, "section": "4", "name": "screen", "url": "/docs/linux/man/4-screen/", "title": "screen(4)", "description": "screen – pc display interface"}
+{"id": 388255, "section": "4", "name": "screensaver", "url": "/docs/linux/man/4-screensaver/", "title": "screensaver(4)", "description": "splash – splash screen / screen saver interface"}
+{"id": 388256, "section": "4", "name": "scsi", "url": "/docs/linux/man/4-scsi/", "title": "SCSI(4)", "description": "CAM – Common Access Method Storage subsystem"}
+{"id": 388257, "section": "4", "name": "sctp", "url": "/docs/linux/man/4-sctp/", "title": "sctp(4)", "description": "sctp – Internet Stream Control Transmission Protocol"}
+{"id": 388258, "section": "4", "name": "sdhci", "url": "/docs/linux/man/4-sdhci/", "title": "sdhci(4)", "description": "sdhci – PCI SD Host Controller bridge driver"}
+{"id": 388259, "section": "4", "name": "sem", "url": "/docs/linux/man/4-sem/", "title": "sem(4)", "description": "sem – POSIX semaphores"}
+{"id": 388260, "section": "4", "name": "send", "url": "/docs/linux/man/4-send/", "title": "send(4)", "description": "send – Kernel side support for Secure Neighbor Discovery (SeND)"}
+{"id": 388261, "section": "4", "name": "ses", "url": "/docs/linux/man/4-ses/", "title": "ses(4)", "description": "ses – SCSI Environmental Services driver"}
+{"id": 388262, "section": "4", "name": "sf", "url": "/docs/linux/man/4-sf/", "title": "sf(4)", "description": "sf – Adaptec AIC-6915 \"Starfire\" PCI Fast Ethernet adapter driver"}
+{"id": 388263, "section": "4", "name": "sge", "url": "/docs/linux/man/4-sge/", "title": "sge(4)", "description": "sge – Silicon Integrated Systems SiS190/191 Fast/Gigabit Ethernet driver"}
+{"id": 388264, "section": "4", "name": "siba", "url": "/docs/linux/man/4-siba/", "title": "siba(4)", "description": "siba – Sonic Inc. Silicon Backplane driver"}
+{"id": 388265, "section": "4", "name": "siftr", "url": "/docs/linux/man/4-siftr/", "title": "siftr(4)", "description": "SIFTR – Statistical Information For TCP Research"}
+{"id": 388266, "section": "4", "name": "siis", "url": "/docs/linux/man/4-siis/", "title": "siis(4)", "description": "siis – SiliconImage Serial ATA Host Controller driver"}
+{"id": 388267, "section": "4", "name": "simplebus", "url": "/docs/linux/man/4-simplebus/", "title": "simplebus(4)", "description": "simplebus – ePAPR simple-bus driver"}
+{"id": 388268, "section": "4", "name": "sio", "url": "/docs/linux/man/4-sio/", "title": "sio(4)", "description": "sio – fast interrupt driven asynchronous serial communications interface"}
+{"id": 388269, "section": "4", "name": "sk", "url": "/docs/linux/man/4-sk/", "title": "sk(4)", "description": "sk – SysKonnect SK-984x and SK-982x PCI Gigabit Ethernet adapter driver"}
+{"id": 388270, "section": "4", "name": "skey", "url": "/docs/linux/man/4-skey/", "title": "skey(4)", "description": "OPIE – One-time Passwords In Everything"}
+{"id": 388271, "section": "4", "name": "smapi", "url": "/docs/linux/man/4-smapi/", "title": "smapi(4)", "description": "smapi – System Management Application Program Interface driver"}
+{"id": 388272, "section": "4", "name": "smb", "url": "/docs/linux/man/4-smb/", "title": "smb(4)", "description": "smb – SMB generic I/O device driver"}
+{"id": 388273, "section": "4", "name": "smbios", "url": "/docs/linux/man/4-smbios/", "title": "smbios(4)", "description": "smbios – System Management BIOS"}
+{"id": 388274, "section": "4", "name": "smbus", "url": "/docs/linux/man/4-smbus/", "title": "smbus(4)", "description": "smbus – System Management Bus"}
+{"id": 388275, "section": "4", "name": "smp", "url": "/docs/linux/man/4-smp/", "title": "SMP(4)", "description": "SMP – description of the FreeBSD Symmetric Multi-Processor kernel"}
+{"id": 388276, "section": "4", "name": "smsc", "url": "/docs/linux/man/4-smsc/", "title": "smsc(4)", "description": "smsc – USB SMSC LAN9xxx Fast Ethernet driver"}
+{"id": 388277, "section": "4", "name": "sn", "url": "/docs/linux/man/4-sn/", "title": "sn(4)", "description": "sn – Ethernet driver for SMC91Cxx based cards"}
+{"id": 388278, "section": "4", "name": "snd", "url": "/docs/linux/man/4-snd/", "title": "snd(4)", "description": "sound, pcm, snd – FreeBSD PCM audio device infrastructure"}
+{"id": 388279, "section": "4", "name": "snd_ad1816", "url": "/docs/linux/man/4-snd_ad1816/", "title": "snd_ad1816(4)", "description": "snd_ad1816 – Analog Devices AD1816 ISA bridge device driver"}
+{"id": 388280, "section": "4", "name": "snd_ak452x", "url": "/docs/linux/man/4-snd_ak452x/", "title": "snd_ak452x(4)", "description": "snd_envy24 – VIA Envy24 and compatible bridge device driver"}
+{"id": 388281, "section": "4", "name": "snd_als4000", "url": "/docs/linux/man/4-snd_als4000/", "title": "snd_als4000(4)", "description": "snd_als4000 – Avance Logic ALS4000 PCI bridge device driver"}
+{"id": 388282, "section": "4", "name": "snd_atiixp", "url": "/docs/linux/man/4-snd_atiixp/", "title": "snd_atiixp(4)", "description": "snd_atiixp – ATI IXP bridge device driver"}
+{"id": 388283, "section": "4", "name": "snd_cmi", "url": "/docs/linux/man/4-snd_cmi/", "title": "snd_cmi(4)", "description": "snd_cmi – CMedia CMI8338/CMI8738 PCI bridge device driver"}
+{"id": 388284, "section": "4", "name": "snd_cs4281", "url": "/docs/linux/man/4-snd_cs4281/", "title": "snd_cs4281(4)", "description": "snd_cs4281 – Crystal Semiconductor CS4281 PCI bridge device driver"}
+{"id": 388285, "section": "4", "name": "snd_csa", "url": "/docs/linux/man/4-snd_csa/", "title": "snd_csa(4)", "description": "snd_csa – Crystal Semiconductor CS461x/462x/4280 PCI bridge device driver"}
+{"id": 388286, "section": "4", "name": "snd_ds1", "url": "/docs/linux/man/4-snd_ds1/", "title": "snd_ds1(4)", "description": "snd_ds1 – Yamaha DS-1 PCI bridge device driver"}
+{"id": 388287, "section": "4", "name": "snd_emu10k1", "url": "/docs/linux/man/4-snd_emu10k1/", "title": "snd_emu10k1(4)", "description": "snd_emu10k1 – SoundBlaster Live! and Audigy PCI bridge device driver"}
+{"id": 388288, "section": "4", "name": "snd_emu10kx", "url": "/docs/linux/man/4-snd_emu10kx/", "title": "snd_emu10kx(4)", "description": "snd_emu10kx – Creative SoundBlaster Live! and Audigy sound cards device driver"}
+{"id": 388289, "section": "4", "name": "snd_envy24", "url": "/docs/linux/man/4-snd_envy24/", "title": "snd_envy24(4)", "description": "snd_envy24 – VIA Envy24 and compatible bridge device driver"}
+{"id": 388290, "section": "4", "name": "snd_envy24ht", "url": "/docs/linux/man/4-snd_envy24ht/", "title": "snd_envy24ht(4)", "description": "snd_envy24ht – VIA Envy24HT and compatible bridge device driver"}
+{"id": 388291, "section": "4", "name": "snd_es137x", "url": "/docs/linux/man/4-snd_es137x/", "title": "snd_es137x(4)", "description": "snd_es137x – Ensoniq AudioPCI ES137x bridge device driver"}
+{"id": 388292, "section": "4", "name": "snd_ess", "url": "/docs/linux/man/4-snd_ess/", "title": "snd_ess(4)", "description": "snd_ess – Ensoniq ESS ISA PnP/non-PnP bridge device driver"}
+{"id": 388293, "section": "4", "name": "snd_fm801", "url": "/docs/linux/man/4-snd_fm801/", "title": "snd_fm801(4)", "description": "snd_fm801 – Forte Media FM801 bridge device driver"}
+{"id": 388294, "section": "4", "name": "snd_gusc", "url": "/docs/linux/man/4-snd_gusc/", "title": "snd_gusc(4)", "description": "snd_gusc – Gravis UltraSound ISA bridge device driver"}
+{"id": 388295, "section": "4", "name": "snd_hda", "url": "/docs/linux/man/4-snd_hda/", "title": "snd_hda(4)", "description": "snd_hda – Intel High Definition Audio bridge device driver"}
+{"id": 388296, "section": "4", "name": "snd_hdspe", "url": "/docs/linux/man/4-snd_hdspe/", "title": "snd_hdspe(4)", "description": "snd_hdspe – RME HDSPe bridge device driver"}
+{"id": 388297, "section": "4", "name": "snd_ich", "url": "/docs/linux/man/4-snd_ich/", "title": "snd_ich(4)", "description": "snd_ich – Intel ICH AC'97 and compatible bridge device driver"}
+{"id": 388298, "section": "4", "name": "snd_maestro", "url": "/docs/linux/man/4-snd_maestro/", "title": "snd_maestro(4)", "description": "snd_maestro – ESS Maestro bridge device driver"}
+{"id": 388299, "section": "4", "name": "snd_maestro3", "url": "/docs/linux/man/4-snd_maestro3/", "title": "snd_maestro3(4)", "description": "snd_maestro3 – ESS Maestro3/Allegro-1 bridge device driver"}
+{"id": 388300, "section": "4", "name": "snd_mss", "url": "/docs/linux/man/4-snd_mss/", "title": "snd_mss(4)", "description": "snd_mss – Microsoft Sound System ISA PnP/non-PnP bridge device driver"}
+{"id": 388301, "section": "4", "name": "snd_neomagic", "url": "/docs/linux/man/4-snd_neomagic/", "title": "snd_neomagic(4)", "description": "snd_neomagic – NeoMagic 256AV/ZX bridge device driver"}
+{"id": 388302, "section": "4", "name": "snd_sb16", "url": "/docs/linux/man/4-snd_sb16/", "title": "snd_sb16(4)", "description": "snd_sbc, snd_sb16, snd_sb8 – Creative Sound Blaster ISA and compatible bridge device driver"}
+{"id": 388303, "section": "4", "name": "snd_sb8", "url": "/docs/linux/man/4-snd_sb8/", "title": "snd_sb8(4)", "description": "snd_sbc, snd_sb16, snd_sb8 – Creative Sound Blaster ISA and compatible bridge device driver"}
+{"id": 388304, "section": "4", "name": "snd_sbc", "url": "/docs/linux/man/4-snd_sbc/", "title": "snd_sbc(4)", "description": "snd_sbc, snd_sb16, snd_sb8 – Creative Sound Blaster ISA and compatible bridge device driver"}
+{"id": 388305, "section": "4", "name": "snd_solo", "url": "/docs/linux/man/4-snd_solo/", "title": "snd_solo(4)", "description": "snd_solo – ESS Solo-1/1E PCI bridge device driver"}
+{"id": 388306, "section": "4", "name": "snd_spicds", "url": "/docs/linux/man/4-snd_spicds/", "title": "snd_spicds(4)", "description": "snd_spicds – I2S SPI audio codec driver"}
+{"id": 388307, "section": "4", "name": "snd_t4dwave", "url": "/docs/linux/man/4-snd_t4dwave/", "title": "snd_t4dwave(4)", "description": "snd_t4dwave – Trident 4DWave bridge device driver"}
+{"id": 388308, "section": "4", "name": "snd_uaudio", "url": "/docs/linux/man/4-snd_uaudio/", "title": "snd_uaudio(4)", "description": "snd_uaudio – USB audio and MIDI device driver"}
+{"id": 388309, "section": "4", "name": "snd_via8233", "url": "/docs/linux/man/4-snd_via8233/", "title": "snd_via8233(4)", "description": "snd_via8233 – VIA Technologies VT8233 bridge device driver"}
+{"id": 388310, "section": "4", "name": "snd_via82c686", "url": "/docs/linux/man/4-snd_via82c686/", "title": "snd_via82c686(4)", "description": "snd_via82c686 – VIA Technologies 82C686A bridge device driver"}
+{"id": 388311, "section": "4", "name": "snd_vibes", "url": "/docs/linux/man/4-snd_vibes/", "title": "snd_vibes(4)", "description": "snd_vibes – S3 SonicVibes bridge device driver"}
+{"id": 388312, "section": "4", "name": "snp", "url": "/docs/linux/man/4-snp/", "title": "snp(4)", "description": "snp – tty snoop interface"}
+{"id": 388313, "section": "4", "name": "sound", "url": "/docs/linux/man/4-sound/", "title": "sound(4)", "description": "sound, pcm, snd – FreeBSD PCM audio device infrastructure"}
+{"id": 388314, "section": "4", "name": "speaker", "url": "/docs/linux/man/4-speaker/", "title": "speaker(4)", "description": "speaker, spkr – console speaker device driver"}
+{"id": 388315, "section": "4", "name": "spigen", "url": "/docs/linux/man/4-spigen/", "title": "spigen(4)", "description": "spigen – SPI generic I/O device driver"}
+{"id": 388316, "section": "4", "name": "spkr", "url": "/docs/linux/man/4-spkr/", "title": "spkr(4)", "description": "speaker, spkr – console speaker device driver"}
+{"id": 388317, "section": "4", "name": "splash", "url": "/docs/linux/man/4-splash/", "title": "splash(4)", "description": "splash – splash screen / screen saver interface"}
+{"id": 388318, "section": "4", "name": "sppp", "url": "/docs/linux/man/4-sppp/", "title": "sppp(4)", "description": "sppp – point to point protocol network layer for synchronous lines"}
+{"id": 388319, "section": "4", "name": "stderr", "url": "/docs/linux/man/4-stderr/", "title": "stderr(4)", "description": "fd, stdin, stdout, stderr – file descriptor files"}
+{"id": 388320, "section": "4", "name": "stdin", "url": "/docs/linux/man/4-stdin/", "title": "stdin(4)", "description": "fd, stdin, stdout, stderr – file descriptor files"}
+{"id": 388321, "section": "4", "name": "stdout", "url": "/docs/linux/man/4-stdout/", "title": "stdout(4)", "description": "fd, stdin, stdout, stderr – file descriptor files"}
+{"id": 388322, "section": "4", "name": "ste", "url": "/docs/linux/man/4-ste/", "title": "ste(4)", "description": "ste – Sundance Technologies ST201 Fast Ethernet device driver"}
