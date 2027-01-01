@@ -1,0 +1,15 @@
+---
+title: "__gnu_cxx::constant_void_fun(3)"
+name: "__gnu_cxx-constant_void_fun"
+section: "3"
+letter: "_"
+url: "/docs/linux/man/3-__gnu_cxx-constant_void_fun/"
+description: "__gnu_cxx::constant_void_fun< _Result > – An SGI extension ."
+---
+
+<p>__gnu_cxx::constant_void_fun&lt; _Result &gt; – An <b>SGI extension </b>.</p>
+ <h2>SYNOPSIS</h2>
+<pre><code>#include &lt;functional&gt;</code></pre><h3>Public Types</h3><pre><code>typedef _Result result_type</code></pre><h3>Public Member Functions</h3><p>constant_void_fun (const _Result &amp;__v) const result_type &amp; operator() () const</p><h3>Public Attributes</h3><p>result_type _M_val</p><h2>Detailed Description</h2> <h3>template&lt;class _Result&gt;</h3>
+<p>struct __gnu_cxx::constant_void_fun&lt; _Result &gt;&quot;An <b>SGI extension </b>.</p>
+ <h2>Author</h2>
+<p>Generated automatically by Doxygen for libstdc++ from the source code.</p>
