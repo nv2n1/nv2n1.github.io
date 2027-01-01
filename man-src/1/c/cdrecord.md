@@ -222,7 +222,7 @@ description: "wodim – write data to optical disk media"
 <dt><b>-inq</b></dt> 
 <dd>Do an inquiry for the drive, print the inquiry info and exit.</dd> 
 <dt><b>-scanbus</b></dt> 
-<dd>Scan all SCSI devices on all SCSI busses and print the inquiry strings. This option may be used to find SCSI address of the CD/DVD-Recorder on a system. If some device types are invisible, try using <b>dev=ATA:</b> or similar option to give a hint about the device type you are looking for. The numbers printed out as labels are computed by: <b>bus * 100 + target.</b> On platforms and device systems without persistent SCSI number management the results are not reliable. Use the .B --devices option instead.</dd> 
+<dd>Scan all SCSI devices on all SCSI busses and print the inquiry strings. This option may be used to find SCSI address of the CD/DVD-Recorder on a system. If some device types are invisible, try using <b>dev=ATA:</b> or similar option to give a hint about the device type you are looking for. The numbers printed out as labels are computed by: <b>bus * 100 + target.</b> On platforms and device systems without persistent SCSI number management the results are not reliable. Use the <b>--devices</b> option instead.</dd> 
 <dt><b>--devices</b></dt> 
 <dd>Look for useable devices using the system specific functions, eg. probing with usual device nodes in /dev/*, and display the detections using symbolic device names in OS specific syntax.</dd> 
 <dt><b>-reset</b></dt> 

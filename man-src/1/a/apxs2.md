@@ -45,7 +45,8 @@ $ _
 </dl> <h3>Query Options</h3>
 <dl> 
 <dt><b>-q</b></dt> 
-<dd>Performs a query for variables and environment settings used to build <b>httpd</b>. When invoked without <i>query</i> parameters, it prints all known variables and their values. The optional <b>-v</b> parameter formats the list output. .PP Use this to manually determine settings used to build the <b>httpd</b> that will load your module. For instance use INC=-I`apxs -q INCLUDEDIR` .PP inside your own Makefiles if you need manual access to Apache's C header files.  </dd>
+<dd>Performs a query for variables and environment settings used to build <b>httpd</b>. When invoked without <i>query</i> parameters, it prints all known variables and their values. The optional <b>-v</b> parameter formats the list output.</dd>
+<dd>Use this to manually determine settings used to build the <b>httpd</b> that will load your module. For instance use INC=-I`apxs -q INCLUDEDIR` inside your own Makefiles if you need manual access to Apache's C header files.  </dd>
 </dl> <h3>Configuration Options</h3>
 <dl> 
 <dt><b>-S </b><i>name</i>=<i>value</i></dt> 
