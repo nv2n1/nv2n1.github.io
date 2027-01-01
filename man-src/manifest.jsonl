@@ -91496,3 +91496,139 @@
 {"id": 386688, "section": "3", "name": "tapset-signal", "url": "/docs/linux/man/3-tapset-signal/", "title": "tapset::signal(3)", "description": "tapset::signal – systemtap signal tapset"}
 {"id": 386689, "section": "3", "name": "tapset-socket", "url": "/docs/linux/man/3-tapset-socket/", "title": "tapset::socket(3)", "description": "tapset::socket – systemtap socket tapset"}
 {"id": 386690, "section": "3", "name": "tapset-speculative", "url": "/docs/linux/man/3-tapset-speculative/", "title": "tapset::speculative(3)", "description": "tapset::speculative – systemtap speculative tapset"}
+{"id": 386691, "section": "3", "name": "tapset-stap_staticmarkers", "url": "/docs/linux/man/3-tapset-stap_staticmarkers/", "title": "tapset::stap_staticmarkers(3)", "description": "tapset::stap_staticmarkers – systemtap stap_staticmarkers tapset"}
+{"id": 386692, "section": "3", "name": "tapset-stopwatch", "url": "/docs/linux/man/3-tapset-stopwatch/", "title": "tapset::stopwatch(3)", "description": "tapset::stopwatch – systemtap stopwatch tapset"}
+{"id": 386693, "section": "3", "name": "tapset-string", "url": "/docs/linux/man/3-tapset-string/", "title": "tapset::string(3)", "description": "tapset::string – systemtap string tapset"}
+{"id": 386694, "section": "3", "name": "tapset-switchfile", "url": "/docs/linux/man/3-tapset-switchfile/", "title": "tapset::switchfile(3)", "description": "tapset::switchfile – systemtap switchfile tapset"}
+{"id": 386695, "section": "3", "name": "tapset-syscall_any", "url": "/docs/linux/man/3-tapset-syscall_any/", "title": "tapset::syscall_any(3)", "description": "tapset::syscall_any – systemtap syscall_any tapset"}
+{"id": 386696, "section": "3", "name": "tapset-syscalls", "url": "/docs/linux/man/3-tapset-syscalls/", "title": "tapset::syscalls(3)", "description": "tapset::syscalls – systemtap syscall tapset"}
+{"id": 386697, "section": "3", "name": "tapset-system", "url": "/docs/linux/man/3-tapset-system/", "title": "tapset::system(3)", "description": "tapset::system – systemtap system tapset"}
+{"id": 386698, "section": "3", "name": "tapset-target_set", "url": "/docs/linux/man/3-tapset-target_set/", "title": "tapset::target_set(3)", "description": "tapset::target_set – systemtap target_set tapset"}
+{"id": 386699, "section": "3", "name": "tapset-task", "url": "/docs/linux/man/3-tapset-task/", "title": "tapset::task(3)", "description": "tapset::task – systemtap task tapset"}
+{"id": 386700, "section": "3", "name": "tapset-task_ancestry", "url": "/docs/linux/man/3-tapset-task_ancestry/", "title": "tapset::task_ancestry(3)", "description": "tapset::task_ancestry – systemtap task_ancestry tapset"}
+{"id": 386701, "section": "3", "name": "tapset-task_time", "url": "/docs/linux/man/3-tapset-task_time/", "title": "tapset::task_time(3)", "description": "tapset::task_time – systemtap task_time tapset"}
+{"id": 386702, "section": "3", "name": "tapset-tcp", "url": "/docs/linux/man/3-tapset-tcp/", "title": "tapset::tcp(3)", "description": "tapset::tcp – systemtap tcp tapset"}
+{"id": 386703, "section": "3", "name": "tapset-tcpmib-filter-default", "url": "/docs/linux/man/3-tapset-tcpmib-filter-default/", "title": "tapset::tcpmib-filter-default(3)", "description": "tapset::tcpmib-filter-default – systemtap tcpmib-filter-default tapset"}
+{"id": 386704, "section": "3", "name": "tapset-tcpmib", "url": "/docs/linux/man/3-tapset-tcpmib/", "title": "tapset::tcpmib(3)", "description": "tapset::tcpmib – systemtap tcpmib tapset"}
+{"id": 386705, "section": "3", "name": "tapset-timestamp", "url": "/docs/linux/man/3-tapset-timestamp/", "title": "tapset::timestamp(3)", "description": "tapset::timestamp – systemtap timestamp tapset"}
+{"id": 386706, "section": "3", "name": "tapset-timestamp_gtod", "url": "/docs/linux/man/3-tapset-timestamp_gtod/", "title": "tapset::timestamp_gtod(3)", "description": "tapset::timestamp_gtod – systemtap timestamp_gtod tapset"}
+{"id": 386707, "section": "3", "name": "tapset-timestamp_monotonic", "url": "/docs/linux/man/3-tapset-timestamp_monotonic/", "title": "tapset::timestamp_monotonic(3)", "description": "tapset::timestamp_monotonic – systemtap timestamp_monotonic tapset"}
+{"id": 386708, "section": "3", "name": "tapset-tokenize", "url": "/docs/linux/man/3-tapset-tokenize/", "title": "tapset::tokenize(3)", "description": "tapset::tokenize – systemtap tokenize tapset"}
+{"id": 386709, "section": "3", "name": "tapset-tty", "url": "/docs/linux/man/3-tapset-tty/", "title": "tapset::tty(3)", "description": "tapset::tty – systemtap tty tapset"}
+{"id": 386710, "section": "3", "name": "tapset-tzinfo", "url": "/docs/linux/man/3-tapset-tzinfo/", "title": "tapset::tzinfo(3)", "description": "tapset::tzinfo – systemtap tzinfo tapset"}
+{"id": 386711, "section": "3", "name": "tapset-ucontext-symbols", "url": "/docs/linux/man/3-tapset-ucontext-symbols/", "title": "tapset::ucontext-symbols(3)", "description": "tapset::ucontext-symbols – systemtap ucontext-symbols tapset"}
+{"id": 386712, "section": "3", "name": "tapset-ucontext-unwind", "url": "/docs/linux/man/3-tapset-ucontext-unwind/", "title": "tapset::ucontext-unwind(3)", "description": "tapset::ucontext-unwind – systemtap ucontext-unwind tapset"}
+{"id": 386713, "section": "3", "name": "tapset-ucontext", "url": "/docs/linux/man/3-tapset-ucontext/", "title": "tapset::ucontext(3)", "description": "tapset::ucontext – systemtap ucontext tapset"}
+{"id": 386714, "section": "3", "name": "tapset-uconversions-guru", "url": "/docs/linux/man/3-tapset-uconversions-guru/", "title": "tapset::uconversions-guru(3)", "description": "tapset::uconversions-guru – systemtap uconversions-guru tapset"}
+{"id": 386715, "section": "3", "name": "tapset-uconversions", "url": "/docs/linux/man/3-tapset-uconversions/", "title": "tapset::uconversions(3)", "description": "tapset::uconversions – systemtap uconversions tapset"}
+{"id": 386716, "section": "3", "name": "tapset-udp", "url": "/docs/linux/man/3-tapset-udp/", "title": "tapset::udp(3)", "description": "tapset::udp – systemtap udp tapset"}
+{"id": 386717, "section": "3", "name": "tar", "url": "/docs/linux/man/3-tar/", "title": "tar(3)", "description": "tar – Tar file creation, extraction & manipulation"}
+{"id": 386718, "section": "3", "name": "tbcon", "url": "/docs/linux/man/3-tbcon/", "title": "tbcon(3)", "description": "tbcon – tbcon: condition number estimate"}
+{"id": 386719, "section": "3", "name": "tbmv", "url": "/docs/linux/man/3-tbmv/", "title": "tbmv(3)", "description": "tbmv – tbmv: triangular matrix-vector multiply"}
+{"id": 386720, "section": "3", "name": "tbrfs", "url": "/docs/linux/man/3-tbrfs/", "title": "tbrfs(3)", "description": "tbrfs – tbrfs: triangular iterative refinement"}
+{"id": 386721, "section": "3", "name": "tbsv", "url": "/docs/linux/man/3-tbsv/", "title": "tbsv(3)", "description": "tbsv – tbsv: triangular matrix-vector solve"}
+{"id": 386722, "section": "3", "name": "tbsv_comp", "url": "/docs/linux/man/3-tbsv_comp/", "title": "tbsv_comp(3)", "description": "tbsv_comp – --- banded ---"}
+{"id": 386723, "section": "3", "name": "tbtrs", "url": "/docs/linux/man/3-tbtrs/", "title": "tbtrs(3)", "description": "tbtrs – tbtrs: triangular solve"}
+{"id": 386724, "section": "3", "name": "tcl_parse", "url": "/docs/linux/man/3-tcl_parse/", "title": "tcl_parse(3)", "description": "doctools::tcl::parse – Processing text in 'subst -novariables' format"}
+{"id": 386725, "section": "3", "name": "tcldes", "url": "/docs/linux/man/3-tcldes/", "title": "tcldes(3)", "description": "tclDES – Implementation of the DES and triple-DES ciphers"}
+{"id": 386726, "section": "3", "name": "tcldesjr", "url": "/docs/linux/man/3-tcldesjr/", "title": "tcldesjr(3)", "description": "tclDESjr – Implementation of the DES and triple-DES ciphers"}
+{"id": 386727, "section": "3", "name": "tcllib_coroutine", "url": "/docs/linux/man/3-tcllib_coroutine/", "title": "tcllib_coroutine(3)", "description": "coroutine – Coroutine based event and IO handling"}
+{"id": 386728, "section": "3", "name": "tcllib_dns", "url": "/docs/linux/man/3-tcllib_dns/", "title": "tcllib_dns(3)", "description": "dns – Tcl Domain Name Service Client"}
+{"id": 386729, "section": "3", "name": "tcllib_fhome", "url": "/docs/linux/man/3-tcllib_fhome/", "title": "tcllib_fhome(3)", "description": "file::home – file home – Return home directory of current or other user"}
+{"id": 386730, "section": "3", "name": "tcllib_fifo", "url": "/docs/linux/man/3-tcllib_fifo/", "title": "tcllib_fifo(3)", "description": "tcl::chan::fifo – In-memory fifo channel"}
+{"id": 386731, "section": "3", "name": "tcllib_fifo2", "url": "/docs/linux/man/3-tcllib_fifo2/", "title": "tcllib_fifo2(3)", "description": "tcl::chan::fifo2 – In-memory interconnected fifo channels"}
+{"id": 386732, "section": "3", "name": "tcllib_interp", "url": "/docs/linux/man/3-tcllib_interp/", "title": "tcllib_interp(3)", "description": "interp – Interp creation and aliasing"}
+{"id": 386733, "section": "3", "name": "tcllib_ip", "url": "/docs/linux/man/3-tcllib_ip/", "title": "tcllib_ip(3)", "description": "tcllib_ip – IPv4 and IPv6 address manipulation"}
+{"id": 386734, "section": "3", "name": "tcllib_memchan", "url": "/docs/linux/man/3-tcllib_memchan/", "title": "tcllib_memchan(3)", "description": "tcl::chan::memchan – In-memory channel"}
+{"id": 386735, "section": "3", "name": "tcllib_msgcat", "url": "/docs/linux/man/3-tcllib_msgcat/", "title": "tcllib_msgcat(3)", "description": "doctools::msgcat – Message catalog management for the various document parsers"}
+{"id": 386736, "section": "3", "name": "tcllib_null", "url": "/docs/linux/man/3-tcllib_null/", "title": "tcllib_null(3)", "description": "tcl::chan::null – Null channel"}
+{"id": 386737, "section": "3", "name": "tcllib_random", "url": "/docs/linux/man/3-tcllib_random/", "title": "tcllib_random(3)", "description": "tcl::chan::random – Random channel"}
+{"id": 386738, "section": "3", "name": "tcllib_string", "url": "/docs/linux/man/3-tcllib_string/", "title": "tcllib_string(3)", "description": "tcl::chan::string – Read-only in-memory channel"}
+{"id": 386739, "section": "3", "name": "tcllib_throw", "url": "/docs/linux/man/3-tcllib_throw/", "title": "tcllib_throw(3)", "description": "throw – throw – Throw an error exception with a message"}
+{"id": 386740, "section": "3", "name": "tcllib_try", "url": "/docs/linux/man/3-tcllib_try/", "title": "tcllib_try(3)", "description": "try – try – Trap and process errors and exceptions"}
+{"id": 386741, "section": "3", "name": "tcllib_variable", "url": "/docs/linux/man/3-tcllib_variable/", "title": "tcllib_variable(3)", "description": "tcl::chan::variable – In-memory channel using variable for storage"}
+{"id": 386742, "section": "3", "name": "tcllib_zero", "url": "/docs/linux/man/3-tcllib_zero/", "title": "tcllib_zero(3)", "description": "tcl::chan::zero – Zero channel"}
+{"id": 386743, "section": "3", "name": "tcllib_zlib", "url": "/docs/linux/man/3-tcllib_zlib/", "title": "tcllib_zlib(3)", "description": "tcl::transform::zlib – zlib (de)compression"}
+{"id": 386744, "section": "3", "name": "tdb", "url": "/docs/linux/man/3-tdb/", "title": "tdb(3)", "description": "tdb – trivial database"}
+{"id": 386745, "section": "3", "name": "tdb_chainlock", "url": "/docs/linux/man/3-tdb_chainlock/", "title": "tdb_chainlock(3)", "description": "tdb_chainlock – lock a group of keys tdb_chainunlock - unlock a previously locked group of keys"}
+{"id": 386746, "section": "3", "name": "tdb_close", "url": "/docs/linux/man/3-tdb_close/", "title": "tdb_close(3)", "description": "tdb_close – close a tdb database"}
+{"id": 386747, "section": "3", "name": "tdb_delete", "url": "/docs/linux/man/3-tdb_delete/", "title": "tdb_delete(3)", "description": "tdb_delete – delete a record from a tdb database"}
+{"id": 386748, "section": "3", "name": "tdb_error", "url": "/docs/linux/man/3-tdb_error/", "title": "tdb_error(3)", "description": "tdb_error – return tdb database error state information. tdb_errorstr - return a printable string representing the error state of a tdb database"}
+{"id": 386749, "section": "3", "name": "tdb_exists", "url": "/docs/linux/man/3-tdb_exists/", "title": "tdb_exists(3)", "description": "tdb_exists – check for the existence of a record in a tdb database"}
+{"id": 386750, "section": "3", "name": "tdb_fetch", "url": "/docs/linux/man/3-tdb_fetch/", "title": "tdb_fetch(3)", "description": "tdb_fetch – fetch a record from a tdb database"}
+{"id": 386751, "section": "3", "name": "tdb_firstkey", "url": "/docs/linux/man/3-tdb_firstkey/", "title": "tdb_firstkey(3)", "description": "tdb_firstkey – return the key of the first record in a tdb database tdb_nextkey - return the key of next record in the tdb database"}
+{"id": 386752, "section": "3", "name": "tdb_open", "url": "/docs/linux/man/3-tdb_open/", "title": "tdb_open(3)", "description": "tdb_open – Open a tdb database."}
+{"id": 386753, "section": "3", "name": "tdb_store", "url": "/docs/linux/man/3-tdb_store/", "title": "tdb_store(3)", "description": "tdb_store – store a record in a tdb database."}
+{"id": 386754, "section": "3", "name": "tdb_traverse", "url": "/docs/linux/man/3-tdb_traverse/", "title": "tdb_traverse(3)", "description": "tdb_traverse – visit every element in a tdb database"}
+{"id": 386755, "section": "3", "name": "tdomcmd", "url": "/docs/linux/man/3-tdomcmd/", "title": "tdomcmd(3)", "description": "tdom – tdom is an expat parser object extension to create an in-memory DOM tree from the input while parsing."}
+{"id": 386756, "section": "3", "name": "templatesdrs", "url": "/docs/linux/man/3-templatesdrs/", "title": "templatesdrs(3)", "description": "drstemplates.c – Functions, Structures, and Data for Data Representation Templates (DRT)."}
+{"id": 386757, "section": "3", "name": "templatesgrid", "url": "/docs/linux/man/3-templatesgrid/", "title": "templatesgrid(3)", "description": "gridtemplates.c – Returns grid template information for a specified Grid Definition Template for Section 3 – the Grid Definition Section (GDS)."}
+{"id": 386758, "section": "3", "name": "templatespds", "url": "/docs/linux/man/3-templatespds/", "title": "templatespds(3)", "description": "pdstemplates.c – Functions for GRIB2 Product Definition Templates used in Section 4 – the Product Definition Section (PDS)."}
+{"id": 386759, "section": "3", "name": "tempstream", "url": "/docs/linux/man/3-tempstream/", "title": "tempstream(3)", "description": "FBB::TempStream – Temporary fstream"}
+{"id": 386760, "section": "3", "name": "tepam_argument_dialogbox", "url": "/docs/linux/man/3-tepam_argument_dialogbox/", "title": "tepam_argument_dialogbox(3)", "description": "tepam::argument_dialogbox – TEPAM argument_dialogbox, reference manual"}
+{"id": 386761, "section": "3", "name": "tepam_doc_gen", "url": "/docs/linux/man/3-tepam_doc_gen/", "title": "tepam_doc_gen(3)", "description": "tepam::doc_gen – TEPAM DOC Generation, reference manual"}
+{"id": 386762, "section": "3", "name": "tepam_introduction", "url": "/docs/linux/man/3-tepam_introduction/", "title": "tepam_introduction(3)", "description": "tepam – An introduction into TEPAM, Tcl's Enhanced Procedure and Argument Manager"}
+{"id": 386763, "section": "3", "name": "tepam_procedure", "url": "/docs/linux/man/3-tepam_procedure/", "title": "tepam_procedure(3)", "description": "tepam::procedure – TEPAM procedure, reference manual"}
+{"id": 386764, "section": "3", "name": "term", "url": "/docs/linux/man/3-term/", "title": "term(3)", "description": "term – General terminal control"}
+{"id": 386765, "section": "3", "name": "term_bind", "url": "/docs/linux/man/3-term_bind/", "title": "term_bind(3)", "description": "term::receive::bind – Keyboard dispatch from terminals"}
+{"id": 386766, "section": "3", "name": "term_send", "url": "/docs/linux/man/3-term_send/", "title": "term_send(3)", "description": "term::send – General output to terminals"}
+{"id": 386767, "section": "3", "name": "textutil", "url": "/docs/linux/man/3-textutil/", "title": "textutil(3)", "description": "textutil – Procedures to manipulate texts and strings."}
+{"id": 386768, "section": "3", "name": "textutil_split", "url": "/docs/linux/man/3-textutil_split/", "title": "textutil_split(3)", "description": "textutil::split – Procedures to split texts"}
+{"id": 386769, "section": "3", "name": "textutil_string", "url": "/docs/linux/man/3-textutil_string/", "title": "textutil_string(3)", "description": "textutil::string – Procedures to manipulate texts and strings."}
+{"id": 386770, "section": "3", "name": "textwindow", "url": "/docs/linux/man/3-textwindow/", "title": "textwindow(3)", "description": "tcl::chan::textwindow – Textwindow channel"}
+{"id": 386771, "section": "3", "name": "tfsm", "url": "/docs/linux/man/3-tfsm/", "title": "tfsm(3)", "description": "tfsm – tfsm: triangular-matrix solve, RFP format"}
+{"id": 386772, "section": "3", "name": "tfsv_comp", "url": "/docs/linux/man/3-tfsv_comp/", "title": "tfsv_comp(3)", "description": "tfsv_comp – --- rectangular full packed (RFP) ---"}
+{"id": 386773, "section": "3", "name": "tftri", "url": "/docs/linux/man/3-tftri/", "title": "tftri(3)", "description": "tftri – tftri: triangular inverse, RFP"}
+{"id": 386774, "section": "3", "name": "tfttp", "url": "/docs/linux/man/3-tfttp/", "title": "tfttp(3)", "description": "tfttp – tfttp: triangular matrix, RFP (tf) to packed (tp)"}
+{"id": 386775, "section": "3", "name": "tfttr", "url": "/docs/linux/man/3-tfttr/", "title": "tfttr(3)", "description": "tfttr – tfttr: triangular matrix, RFP (tf) to full (tr)"}
+{"id": 386776, "section": "3", "name": "tgevc", "url": "/docs/linux/man/3-tgevc/", "title": "tgevc(3)", "description": "tgevc – tgevc: eigvec of pair of matrices"}
+{"id": 386777, "section": "3", "name": "tgex2", "url": "/docs/linux/man/3-tgex2/", "title": "tgex2(3)", "description": "tgex2 – tgex2: reorder generalized Schur form"}
+{"id": 386778, "section": "3", "name": "tgexc", "url": "/docs/linux/man/3-tgexc/", "title": "tgexc(3)", "description": "tgexc – tgexc: reorder generalized Schur form"}
+{"id": 386779, "section": "3", "name": "tgsen", "url": "/docs/linux/man/3-tgsen/", "title": "tgsen(3)", "description": "tgsen – tgsen: reorder generalized Schur form"}
+{"id": 386780, "section": "3", "name": "tgsja", "url": "/docs/linux/man/3-tgsja/", "title": "tgsja(3)", "description": "tgsja – tgsja: generalized SVD of trapezoidal matrices, step in ggsvd3"}
+{"id": 386781, "section": "3", "name": "tgsna", "url": "/docs/linux/man/3-tgsna/", "title": "tgsna(3)", "description": "tgsna – tgsna: reciprocal cond est"}
+{"id": 386782, "section": "3", "name": "tgsy2", "url": "/docs/linux/man/3-tgsy2/", "title": "tgsy2(3)", "description": "tgsy2 – tgsy2: Sylvester equation panel (?)"}
+{"id": 386783, "section": "3", "name": "tgsyl", "url": "/docs/linux/man/3-tgsyl/", "title": "tgsyl(3)", "description": "tgsyl – tgsyl: Sylvester equation"}
+{"id": 386784, "section": "3", "name": "tie", "url": "/docs/linux/man/3-tie/", "title": "tie(3)", "description": "tie – Array persistence"}
+{"id": 386785, "section": "3", "name": "tie_std", "url": "/docs/linux/man/3-tie_std/", "title": "tie_std(3)", "description": "tie – Array persistence, standard data sources"}
+{"id": 386786, "section": "3", "name": "tiff", "url": "/docs/linux/man/3-tiff/", "title": "tiff(3)", "description": "tiff – TIFF reading, writing, and querying and manipulation of meta data"}
+{"id": 386787, "section": "3", "name": "time-h", "url": "/docs/linux/man/3-time-h/", "title": "time.h(3)", "description": "time.h"}
+{"id": 386788, "section": "3", "name": "timer_enable_int", "url": "/docs/linux/man/3-timer_enable_int/", "title": "timer_enable_int(3)", "description": "deprecated_items – <compat/deprecated.h>: Deprecated items"}
+{"id": 386789, "section": "3", "name": "timing", "url": "/docs/linux/man/3-timing/", "title": "timing(3)", "description": "benchmp, benchmp_getstate, benchmp_interval, start, stop, get_n, set_n, gettime, settime, get_enough, t_overhead, l_overhead – the lmbench timing subsystem"}
+{"id": 386790, "section": "3", "name": "tk-widgetdemo", "url": "/docs/linux/man/3-tk-widgetdemo/", "title": "Tk::WidgetDemo(3)", "description": "Tk::WidgetDemo – create a standard widget demonstration window."}
+{"id": 386791, "section": "3", "name": "tk-widgets", "url": "/docs/linux/man/3-tk-widgets/", "title": "Tk::widgets(3)", "description": "Tk::widgets – preload widget classes"}
+{"id": 386792, "section": "3", "name": "tk-winphoto", "url": "/docs/linux/man/3-tk-winphoto/", "title": "Tk::WinPhoto(3)", "description": "Tk::WinPhoto – Load a Photo image from a window"}
+{"id": 386793, "section": "3", "name": "tk-wm", "url": "/docs/linux/man/3-tk-wm/", "title": "Tk::Wm(3)", "description": "Tk::Wm – Communicate with window manager"}
+{"id": 386794, "section": "3", "name": "tk-x", "url": "/docs/linux/man/3-tk-x/", "title": "Tk::X(3)", "description": "Tk::X – Perl extension for Xlib constants."}
+{"id": 386795, "section": "3", "name": "tk-x11font", "url": "/docs/linux/man/3-tk-x11font/", "title": "Tk::X11Font(3)", "description": "Tk::Font – a class for finding X Fonts"}
+{"id": 386796, "section": "3", "name": "tk-xrm", "url": "/docs/linux/man/3-tk-xrm/", "title": "Tk::Xrm(3)", "description": "Tk::Xrm – X Resource/Defaults/Options routines that obey the rules."}
+{"id": 386797, "section": "3", "name": "tkx_init", "url": "/docs/linux/man/3-tkx_init/", "title": "Tkx_Init(3)", "description": "Tclx_Init, Tclxcmd_Init, TclX_Main, Tkx_Init, TkX_Main – Extended Tcl initialization."}
+{"id": 386798, "section": "3", "name": "tkx_main", "url": "/docs/linux/man/3-tkx_main/", "title": "TkX_Main(3)", "description": "Tclx_Init, Tclxcmd_Init, TclX_Main, Tkx_Init, TkX_Main – Extended Tcl initialization."}
+{"id": 386799, "section": "3", "name": "tm_hour", "url": "/docs/linux/man/3-tm_hour/", "title": "tm_hour(3)", "description": "tm"}
+{"id": 386800, "section": "3", "name": "tm_isdst", "url": "/docs/linux/man/3-tm_isdst/", "title": "tm_isdst(3)", "description": "tm"}
+{"id": 386801, "section": "3", "name": "tm_mday", "url": "/docs/linux/man/3-tm_mday/", "title": "tm_mday(3)", "description": "tm"}
+{"id": 386802, "section": "3", "name": "tm_min", "url": "/docs/linux/man/3-tm_min/", "title": "tm_min(3)", "description": "tm"}
+{"id": 386803, "section": "3", "name": "tm_mon", "url": "/docs/linux/man/3-tm_mon/", "title": "tm_mon(3)", "description": "tm"}
+{"id": 386804, "section": "3", "name": "tm_sec", "url": "/docs/linux/man/3-tm_sec/", "title": "tm_sec(3)", "description": "tm"}
+{"id": 386805, "section": "3", "name": "tm_wday", "url": "/docs/linux/man/3-tm_wday/", "title": "tm_wday(3)", "description": "tm"}
+{"id": 386806, "section": "3", "name": "tm_yday", "url": "/docs/linux/man/3-tm_yday/", "title": "tm_yday(3)", "description": "tm"}
+{"id": 386807, "section": "3", "name": "tm_year", "url": "/docs/linux/man/3-tm_year/", "title": "tm_year(3)", "description": "tm"}
+{"id": 386808, "section": "3", "name": "tnc", "url": "/docs/linux/man/3-tnc/", "title": "tnc(3)", "description": "tnc – tnc is an expat parser object extension, that validates the XML stream against the document DTD while parsing."}
+{"id": 386809, "section": "3", "name": "toc_container", "url": "/docs/linux/man/3-toc_container/", "title": "toc_container(3)", "description": "doctools::toc – Holding tables of contents"}
+{"id": 386810, "section": "3", "name": "toc_export", "url": "/docs/linux/man/3-toc_export/", "title": "toc_export(3)", "description": "doctools::toc::export – Exporting tables of contents"}
+{"id": 386811, "section": "3", "name": "toc_export_html", "url": "/docs/linux/man/3-toc_export_html/", "title": "toc_export_html(3)", "description": "doctools::toc::export::html – HTML export plugin"}
+{"id": 386812, "section": "3", "name": "toc_export_json", "url": "/docs/linux/man/3-toc_export_json/", "title": "toc_export_json(3)", "description": "doctools::toc::export::json – JSON export plugin"}
+{"id": 386813, "section": "3", "name": "toc_export_nroff", "url": "/docs/linux/man/3-toc_export_nroff/", "title": "toc_export_nroff(3)", "description": "doctools::toc::export::nroff – nroff export plugin"}
+{"id": 386814, "section": "3", "name": "toc_export_text", "url": "/docs/linux/man/3-toc_export_text/", "title": "toc_export_text(3)", "description": "doctools::toc::export::text – plain text export plugin"}
+{"id": 386815, "section": "3", "name": "toc_export_wiki", "url": "/docs/linux/man/3-toc_export_wiki/", "title": "toc_export_wiki(3)", "description": "doctools::toc::export::wiki – wiki export plugin"}
+{"id": 386816, "section": "3", "name": "toc_import", "url": "/docs/linux/man/3-toc_import/", "title": "toc_import(3)", "description": "doctools::toc::import – Importing keyword indices"}
+{"id": 386817, "section": "3", "name": "toc_import_json", "url": "/docs/linux/man/3-toc_import_json/", "title": "toc_import_json(3)", "description": "doctools::toc::import::json – JSON import plugin"}
+{"id": 386818, "section": "3", "name": "toc_introduction", "url": "/docs/linux/man/3-toc_introduction/", "title": "toc_introduction(3)", "description": "doctools2toc_introduction – DocTools – Tables of Contents"}
+{"id": 386819, "section": "3", "name": "toc_msgcat_c", "url": "/docs/linux/man/3-toc_msgcat_c/", "title": "toc_msgcat_c(3)", "description": "doctools::msgcat::toc::c – Message catalog for the doctoc parser (C)"}
+{"id": 386820, "section": "3", "name": "toc_msgcat_de", "url": "/docs/linux/man/3-toc_msgcat_de/", "title": "toc_msgcat_de(3)", "description": "doctools::msgcat::toc::de – Message catalog for the doctoc parser (DE)"}
+{"id": 386821, "section": "3", "name": "toc_msgcat_en", "url": "/docs/linux/man/3-toc_msgcat_en/", "title": "toc_msgcat_en(3)", "description": "doctools::msgcat::toc::en – Message catalog for the doctoc parser (EN)"}
+{"id": 386822, "section": "3", "name": "toc_msgcat_fr", "url": "/docs/linux/man/3-toc_msgcat_fr/", "title": "toc_msgcat_fr(3)", "description": "doctools::msgcat::toc::fr – Message catalog for the doctoc parser (FR)"}
+{"id": 386823, "section": "3", "name": "toc_parse", "url": "/docs/linux/man/3-toc_parse/", "title": "toc_parse(3)", "description": "doctools::toc::parse – Parsing text in doctoc format"}
+{"id": 386824, "section": "3", "name": "toc_structure", "url": "/docs/linux/man/3-toc_structure/", "title": "toc_structure(3)", "description": "doctools::toc::structure – Doctoc serialization utilities"}
+{"id": 386825, "section": "3", "name": "token", "url": "/docs/linux/man/3-token/", "title": "token(3)", "description": "string::token – Regex based iterative lexing"}
+{"id": 386826, "section": "3", "name": "token_shell", "url": "/docs/linux/man/3-token_shell/", "title": "token_shell(3)", "description": "string::token::shell – Parsing of shell command line"}
