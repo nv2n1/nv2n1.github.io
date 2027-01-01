@@ -87416,3 +87416,139 @@
 {"id": 382608, "section": "3", "name": "g2c_aecpackd", "url": "/docs/linux/man/3-g2c_aecpackd/", "title": "g2c_aecpackd(3)", "description": "grib2.h – Header file for NCEPLIBS-g2c library."}
 {"id": 382609, "section": "3", "name": "g2c_aecpackf", "url": "/docs/linux/man/3-g2c_aecpackf/", "title": "g2c_aecpackf(3)", "description": "grib2.h – Header file for NCEPLIBS-g2c library."}
 {"id": 382610, "section": "3", "name": "g2c_aecunpackd", "url": "/docs/linux/man/3-g2c_aecunpackd/", "title": "g2c_aecunpackd(3)", "description": "grib2.h – Header file for NCEPLIBS-g2c library."}
+{"id": 382611, "section": "3", "name": "g2c_aecunpackf", "url": "/docs/linux/man/3-g2c_aecunpackf/", "title": "g2c_aecunpackf(3)", "description": "grib2.h – Header file for NCEPLIBS-g2c library."}
+{"id": 382612, "section": "3", "name": "g2c_check_msg", "url": "/docs/linux/man/3-g2c_check_msg/", "title": "g2c_check_msg(3)", "description": "grib2_int.h – Header file with internal function prototypes NCEPLIBS-g2c library."}
+{"id": 382613, "section": "3", "name": "g2c_close", "url": "/docs/linux/man/3-g2c_close/", "title": "g2c_close(3)", "description": "grib2.h – Header file for NCEPLIBS-g2c library."}
+{"id": 382614, "section": "3", "name": "g2c_compare-c", "url": "/docs/linux/man/3-g2c_compare-c/", "title": "g2c_compare.c(3)", "description": "g2c_compare.c – This is a utility to compare two GRIB2 files."}
+{"id": 382615, "section": "3", "name": "g2c_compare", "url": "/docs/linux/man/3-g2c_compare/", "title": "g2c_compare(3)", "description": "grib2.h – Header file for NCEPLIBS-g2c library."}
+{"id": 382616, "section": "3", "name": "g2c_csv_init", "url": "/docs/linux/man/3-g2c_csv_init/", "title": "g2c_csv_init(3)", "description": "grib2.h – Header file for NCEPLIBS-g2c library."}
+{"id": 382617, "section": "3", "name": "g2c_csv_strsep", "url": "/docs/linux/man/3-g2c_csv_strsep/", "title": "g2c_csv_strsep(3)", "description": "g2ccsv.c – This file reads the GRIB2 CSV files."}
+{"id": 382618, "section": "3", "name": "g2c_dec_aec", "url": "/docs/linux/man/3-g2c_dec_aec/", "title": "g2c_dec_aec(3)", "description": "grib2.h – Header file for NCEPLIBS-g2c library."}
+{"id": 382619, "section": "3", "name": "g2c_dec_jpeg2000", "url": "/docs/linux/man/3-g2c_dec_jpeg2000/", "title": "g2c_dec_jpeg2000(3)", "description": "grib2.h – Header file for NCEPLIBS-g2c library."}
+{"id": 382620, "section": "3", "name": "g2c_dec_png", "url": "/docs/linux/man/3-g2c_dec_png/", "title": "g2c_dec_png(3)", "description": "grib2.h – Header file for NCEPLIBS-g2c library."}
+{"id": 382621, "section": "3", "name": "g2c_degrib2-c", "url": "/docs/linux/man/3-g2c_degrib2-c/", "title": "g2c_degrib2.c(3)", "description": "g2c_degrib2.c – This is a utility to print a summary of a GRIB2 file."}
+{"id": 382622, "section": "3", "name": "g2c_degrib2", "url": "/docs/linux/man/3-g2c_degrib2/", "title": "g2c_degrib2(3)", "description": "grib2.h – Header file for NCEPLIBS-g2c library."}
+{"id": 382623, "section": "3", "name": "g2c_enc_aec", "url": "/docs/linux/man/3-g2c_enc_aec/", "title": "g2c_enc_aec(3)", "description": "grib2.h – Header file for NCEPLIBS-g2c library."}
+{"id": 382624, "section": "3", "name": "g2c_enc_jpeg2000", "url": "/docs/linux/man/3-g2c_enc_jpeg2000/", "title": "g2c_enc_jpeg2000(3)", "description": "grib2.h – Header file for NCEPLIBS-g2c library."}
+{"id": 382625, "section": "3", "name": "g2c_enc_png", "url": "/docs/linux/man/3-g2c_enc_png/", "title": "g2c_enc_png(3)", "description": "grib2.h – Header file for NCEPLIBS-g2c library."}
+{"id": 382626, "section": "3", "name": "g2c_file", "url": "/docs/linux/man/3-g2c_file/", "title": "g2c_file(3)", "description": "g2ccompare.c – Compare the metadata of two open GRIB2 files."}
+{"id": 382627, "section": "3", "name": "g2c_file_io", "url": "/docs/linux/man/3-g2c_file_io/", "title": "g2c_file_io(3)", "description": "g2cio.c – File I/O functions for the g2c library."}
+{"id": 382628, "section": "3", "name": "g2c_file_io_byte", "url": "/docs/linux/man/3-g2c_file_io_byte/", "title": "g2c_file_io_byte(3)", "description": "g2cio.c – File I/O functions for the g2c library."}
+{"id": 382629, "section": "3", "name": "g2c_file_io_int", "url": "/docs/linux/man/3-g2c_file_io_int/", "title": "g2c_file_io_int(3)", "description": "g2cio.c – File I/O functions for the g2c library."}
+{"id": 382630, "section": "3", "name": "g2c_file_io_longlong", "url": "/docs/linux/man/3-g2c_file_io_longlong/", "title": "g2c_file_io_longlong(3)", "description": "g2cio.c – File I/O functions for the g2c library."}
+{"id": 382631, "section": "3", "name": "g2c_file_io_short", "url": "/docs/linux/man/3-g2c_file_io_short/", "title": "g2c_file_io_short(3)", "description": "g2cio.c – File I/O functions for the g2c library."}
+{"id": 382632, "section": "3", "name": "g2c_file_io_template", "url": "/docs/linux/man/3-g2c_file_io_template/", "title": "g2c_file_io_template(3)", "description": "g2cio.c – File I/O functions for the g2c library."}
+{"id": 382633, "section": "3", "name": "g2c_file_io_ubyte", "url": "/docs/linux/man/3-g2c_file_io_ubyte/", "title": "g2c_file_io_ubyte(3)", "description": "g2cio.c – File I/O functions for the g2c library."}
+{"id": 382634, "section": "3", "name": "g2c_file_io_uint", "url": "/docs/linux/man/3-g2c_file_io_uint/", "title": "g2c_file_io_uint(3)", "description": "g2cio.c – File I/O functions for the g2c library."}
+{"id": 382635, "section": "3", "name": "g2c_file_io_ulonglong", "url": "/docs/linux/man/3-g2c_file_io_ulonglong/", "title": "g2c_file_io_ulonglong(3)", "description": "g2cio.c – File I/O functions for the g2c library."}
+{"id": 382636, "section": "3", "name": "g2c_file_io_ushort", "url": "/docs/linux/man/3-g2c_file_io_ushort/", "title": "g2c_file_io_ushort(3)", "description": "g2cio.c – File I/O functions for the g2c library."}
+{"id": 382637, "section": "3", "name": "g2c_find_desc", "url": "/docs/linux/man/3-g2c_find_desc/", "title": "g2c_find_desc(3)", "description": "grib2.h – Header file for NCEPLIBS-g2c library."}
+{"id": 382638, "section": "3", "name": "g2c_find_desc_str", "url": "/docs/linux/man/3-g2c_find_desc_str/", "title": "g2c_find_desc_str(3)", "description": "grib2.h – Header file for NCEPLIBS-g2c library."}
+{"id": 382639, "section": "3", "name": "g2c_find_entry", "url": "/docs/linux/man/3-g2c_find_entry/", "title": "g2c_find_entry(3)", "description": "g2ccsv.c – This file reads the GRIB2 CSV files."}
+{"id": 382640, "section": "3", "name": "g2c_find_msg2", "url": "/docs/linux/man/3-g2c_find_msg2/", "title": "g2c_find_msg2(3)", "description": "grib2.h – Header file for NCEPLIBS-g2c library."}
+{"id": 382641, "section": "3", "name": "g2c_find_table", "url": "/docs/linux/man/3-g2c_find_table/", "title": "g2c_find_table(3)", "description": "g2ccsv.c – This file reads the GRIB2 CSV files."}
+{"id": 382642, "section": "3", "name": "g2c_free_tables", "url": "/docs/linux/man/3-g2c_free_tables/", "title": "g2c_free_tables(3)", "description": "grib2.h – Header file for NCEPLIBS-g2c library."}
+{"id": 382643, "section": "3", "name": "g2c_gbit_int", "url": "/docs/linux/man/3-g2c_gbit_int/", "title": "g2c_gbit_int(3)", "description": "grib2.h – Header file for NCEPLIBS-g2c library."}
+{"id": 382644, "section": "3", "name": "g2c_gbits_int", "url": "/docs/linux/man/3-g2c_gbits_int/", "title": "g2c_gbits_int(3)", "description": "grib2.h – Header file for NCEPLIBS-g2c library."}
+{"id": 382645, "section": "3", "name": "g2c_get_datetime", "url": "/docs/linux/man/3-g2c_get_datetime/", "title": "g2c_get_datetime(3)", "description": "g2cdegrib2.c – Write summary output to a file, as is done by utility grb2index."}
+{"id": 382646, "section": "3", "name": "g2c_get_drs_template", "url": "/docs/linux/man/3-g2c_get_drs_template/", "title": "g2c_get_drs_template(3)", "description": "grib2.h – Header file for NCEPLIBS-g2c library."}
+{"id": 382647, "section": "3", "name": "g2c_get_gdt_len", "url": "/docs/linux/man/3-g2c_get_gdt_len/", "title": "g2c_get_gdt_len(3)", "description": "grib2.h – Header file for NCEPLIBS-g2c library."}
+{"id": 382648, "section": "3", "name": "g2c_get_grid_template", "url": "/docs/linux/man/3-g2c_get_grid_template/", "title": "g2c_get_grid_template(3)", "description": "grib2.h – Header file for NCEPLIBS-g2c library."}
+{"id": 382649, "section": "3", "name": "g2c_get_grid_template_extension", "url": "/docs/linux/man/3-g2c_get_grid_template_extension/", "title": "g2c_get_grid_template_extension(3)", "description": "grib2.h – Header file for NCEPLIBS-g2c library."}
+{"id": 382650, "section": "3", "name": "g2c_get_level_desc", "url": "/docs/linux/man/3-g2c_get_level_desc/", "title": "g2c_get_level_desc(3)", "description": "g2cdegrib2.c – Write summary output to a file, as is done by utility grb2index."}
+{"id": 382651, "section": "3", "name": "g2c_get_msg", "url": "/docs/linux/man/3-g2c_get_msg/", "title": "g2c_get_msg(3)", "description": "grib2.h – Header file for NCEPLIBS-g2c library."}
+{"id": 382652, "section": "3", "name": "g2c_get_pds_template", "url": "/docs/linux/man/3-g2c_get_pds_template/", "title": "g2c_get_pds_template(3)", "description": "grib2.h – Header file for NCEPLIBS-g2c library."}
+{"id": 382653, "section": "3", "name": "g2c_get_pds_template_extension", "url": "/docs/linux/man/3-g2c_get_pds_template_extension/", "title": "g2c_get_pds_template_extension(3)", "description": "grib2.h – Header file for NCEPLIBS-g2c library."}
+{"id": 382654, "section": "3", "name": "g2c_get_pdt_len", "url": "/docs/linux/man/3-g2c_get_pdt_len/", "title": "g2c_get_pdt_len(3)", "description": "grib2.h – Header file for NCEPLIBS-g2c library."}
+{"id": 382655, "section": "3", "name": "g2c_get_prod", "url": "/docs/linux/man/3-g2c_get_prod/", "title": "g2c_get_prod(3)", "description": "grib2.h – Header file for NCEPLIBS-g2c library."}
+{"id": 382656, "section": "3", "name": "g2c_get_prod_sections", "url": "/docs/linux/man/3-g2c_get_prod_sections/", "title": "g2c_get_prod_sections(3)", "description": "g2cindex.c – Write summary output to an index file, as is done by utility grb2index."}
+{"id": 382657, "section": "3", "name": "g2c_index-c", "url": "/docs/linux/man/3-g2c_index-c/", "title": "g2c_index.c(3)", "description": "g2c_index.c – Write a GRIB2 index file."}
+{"id": 382658, "section": "3", "name": "g2c_inq", "url": "/docs/linux/man/3-g2c_inq/", "title": "g2c_inq(3)", "description": "grib2.h – Header file for NCEPLIBS-g2c library."}
+{"id": 382659, "section": "3", "name": "g2c_inq_dim", "url": "/docs/linux/man/3-g2c_inq_dim/", "title": "g2c_inq_dim(3)", "description": "grib2.h – Header file for NCEPLIBS-g2c library."}
+{"id": 382660, "section": "3", "name": "g2c_inq_dim_info", "url": "/docs/linux/man/3-g2c_inq_dim_info/", "title": "g2c_inq_dim_info(3)", "description": "grib2.h – Header file for NCEPLIBS-g2c library."}
+{"id": 382661, "section": "3", "name": "g2c_inq_msg", "url": "/docs/linux/man/3-g2c_inq_msg/", "title": "g2c_inq_msg(3)", "description": "grib2.h – Header file for NCEPLIBS-g2c library."}
+{"id": 382662, "section": "3", "name": "g2c_inq_msg_time", "url": "/docs/linux/man/3-g2c_inq_msg_time/", "title": "g2c_inq_msg_time(3)", "description": "grib2.h – Header file for NCEPLIBS-g2c library."}
+{"id": 382663, "section": "3", "name": "g2c_inq_prod", "url": "/docs/linux/man/3-g2c_inq_prod/", "title": "g2c_inq_prod(3)", "description": "grib2.h – Header file for NCEPLIBS-g2c library."}
+{"id": 382664, "section": "3", "name": "g2c_jpcpackd", "url": "/docs/linux/man/3-g2c_jpcpackd/", "title": "g2c_jpcpackd(3)", "description": "grib2.h – Header file for NCEPLIBS-g2c library."}
+{"id": 382665, "section": "3", "name": "g2c_jpcpackf", "url": "/docs/linux/man/3-g2c_jpcpackf/", "title": "g2c_jpcpackf(3)", "description": "grib2.h – Header file for NCEPLIBS-g2c library."}
+{"id": 382666, "section": "3", "name": "g2c_jpcunpackd", "url": "/docs/linux/man/3-g2c_jpcunpackd/", "title": "g2c_jpcunpackd(3)", "description": "grib2.h – Header file for NCEPLIBS-g2c library."}
+{"id": 382667, "section": "3", "name": "g2c_jpcunpackf", "url": "/docs/linux/man/3-g2c_jpcunpackf/", "title": "g2c_jpcunpackf(3)", "description": "grib2.h – Header file for NCEPLIBS-g2c library."}
+{"id": 382668, "section": "3", "name": "g2c_log_file", "url": "/docs/linux/man/3-g2c_log_file/", "title": "g2c_log_file(3)", "description": "grib2.h – Header file for NCEPLIBS-g2c library."}
+{"id": 382669, "section": "3", "name": "g2c_log_section", "url": "/docs/linux/man/3-g2c_log_section/", "title": "g2c_log_section(3)", "description": "g2cutil.c – Internal utility functions for the NCEPLIBS-g2c library for the new g2c API."}
+{"id": 382670, "section": "3", "name": "g2c_log_section1", "url": "/docs/linux/man/3-g2c_log_section1/", "title": "g2c_log_section1(3)", "description": "g2cutil.c – Internal utility functions for the NCEPLIBS-g2c library for the new g2c API."}
+{"id": 382671, "section": "3", "name": "g2c_next_g2cid", "url": "/docs/linux/man/3-g2c_next_g2cid/", "title": "g2c_next_g2cid(3)", "description": "g2cfile.c – File functions for the g2c library."}
+{"id": 382672, "section": "3", "name": "g2c_open", "url": "/docs/linux/man/3-g2c_open/", "title": "g2c_open(3)", "description": "grib2.h – Header file for NCEPLIBS-g2c library."}
+{"id": 382673, "section": "3", "name": "g2c_open_index", "url": "/docs/linux/man/3-g2c_open_index/", "title": "g2c_open_index(3)", "description": "grib2.h – Header file for NCEPLIBS-g2c library."}
+{"id": 382674, "section": "3", "name": "g2c_open_index1", "url": "/docs/linux/man/3-g2c_open_index1/", "title": "g2c_open_index1(3)", "description": "grib2.h – Header file for NCEPLIBS-g2c library."}
+{"id": 382675, "section": "3", "name": "g2c_param_abbrev", "url": "/docs/linux/man/3-g2c_param_abbrev/", "title": "g2c_param_abbrev(3)", "description": "grib2.h – Header file for NCEPLIBS-g2c library."}
+{"id": 382676, "section": "3", "name": "g2c_param_all", "url": "/docs/linux/man/3-g2c_param_all/", "title": "g2c_param_all(3)", "description": "grib2.h – Header file for NCEPLIBS-g2c library."}
+{"id": 382677, "section": "3", "name": "g2c_param_g1tog2", "url": "/docs/linux/man/3-g2c_param_g1tog2/", "title": "g2c_param_g1tog2(3)", "description": "grib2.h – Header file for NCEPLIBS-g2c library."}
+{"id": 382678, "section": "3", "name": "g2c_param_g2tog1", "url": "/docs/linux/man/3-g2c_param_g2tog1/", "title": "g2c_param_g2tog1(3)", "description": "grib2.h – Header file for NCEPLIBS-g2c library."}
+{"id": 382679, "section": "3", "name": "g2c_pngpackd", "url": "/docs/linux/man/3-g2c_pngpackd/", "title": "g2c_pngpackd(3)", "description": "grib2.h – Header file for NCEPLIBS-g2c library."}
+{"id": 382680, "section": "3", "name": "g2c_pngpackf", "url": "/docs/linux/man/3-g2c_pngpackf/", "title": "g2c_pngpackf(3)", "description": "grib2.h – Header file for NCEPLIBS-g2c library."}
+{"id": 382681, "section": "3", "name": "g2c_pngunpackd", "url": "/docs/linux/man/3-g2c_pngunpackd/", "title": "g2c_pngunpackd(3)", "description": "grib2.h – Header file for NCEPLIBS-g2c library."}
+{"id": 382682, "section": "3", "name": "g2c_pngunpackf", "url": "/docs/linux/man/3-g2c_pngunpackf/", "title": "g2c_pngunpackf(3)", "description": "grib2.h – Header file for NCEPLIBS-g2c library."}
+{"id": 382683, "section": "3", "name": "g2c_print_tables", "url": "/docs/linux/man/3-g2c_print_tables/", "title": "g2c_print_tables(3)", "description": "g2ccsv.c – This file reads the GRIB2 CSV files."}
+{"id": 382684, "section": "3", "name": "g2c_rw_section1_metadata", "url": "/docs/linux/man/3-g2c_rw_section1_metadata/", "title": "g2c_rw_section1_metadata(3)", "description": "g2cfile.c – File functions for the g2c library."}
+{"id": 382685, "section": "3", "name": "g2c_rw_section3_metadata", "url": "/docs/linux/man/3-g2c_rw_section3_metadata/", "title": "g2c_rw_section3_metadata(3)", "description": "g2cfile.c – File functions for the g2c library."}
+{"id": 382686, "section": "3", "name": "g2c_rw_section4_metadata", "url": "/docs/linux/man/3-g2c_rw_section4_metadata/", "title": "g2c_rw_section4_metadata(3)", "description": "g2cfile.c – File functions for the g2c library."}
+{"id": 382687, "section": "3", "name": "g2c_rw_section5_metadata", "url": "/docs/linux/man/3-g2c_rw_section5_metadata/", "title": "g2c_rw_section5_metadata(3)", "description": "g2cfile.c – File functions for the g2c library."}
+{"id": 382688, "section": "3", "name": "g2c_rw_section6_metadata", "url": "/docs/linux/man/3-g2c_rw_section6_metadata/", "title": "g2c_rw_section6_metadata(3)", "description": "g2cfile.c – File functions for the g2c library."}
+{"id": 382689, "section": "3", "name": "g2c_seekmsg", "url": "/docs/linux/man/3-g2c_seekmsg/", "title": "g2c_seekmsg(3)", "description": "grib2.h – Header file for NCEPLIBS-g2c library."}
+{"id": 382690, "section": "3", "name": "g2c_set_log_level", "url": "/docs/linux/man/3-g2c_set_log_level/", "title": "g2c_set_log_level(3)", "description": "grib2.h – Header file for NCEPLIBS-g2c library."}
+{"id": 382691, "section": "3", "name": "g2c_start_index1_record", "url": "/docs/linux/man/3-g2c_start_index1_record/", "title": "g2c_start_index1_record(3)", "description": "g2cindex.c – Write summary output to an index file, as is done by utility grb2index."}
+{"id": 382692, "section": "3", "name": "g2c_start_index_record", "url": "/docs/linux/man/3-g2c_start_index_record/", "title": "g2c_start_index_record(3)", "description": "g2cindex.c – Write summary output to an index file, as is done by utility grb2index."}
+{"id": 382693, "section": "3", "name": "g2c_start_index_record_lf", "url": "/docs/linux/man/3-g2c_start_index_record_lf/", "title": "g2c_start_index_record_lf(3)", "description": "g2cindex.c – Write summary output to an index file, as is done by utility grb2index."}
+{"id": 382694, "section": "3", "name": "g2c_strerror", "url": "/docs/linux/man/3-g2c_strerror/", "title": "g2c_strerror(3)", "description": "grib2.h – Header file for NCEPLIBS-g2c library."}
+{"id": 382695, "section": "3", "name": "g2c_table", "url": "/docs/linux/man/3-g2c_table/", "title": "g2c_table(3)", "description": "g2ccsv.c – This file reads the GRIB2 CSV files."}
+{"id": 382696, "section": "3", "name": "g2c_unpack7", "url": "/docs/linux/man/3-g2c_unpack7/", "title": "g2c_unpack7(3)", "description": "grib2.h – Header file for NCEPLIBS-g2c library."}
+{"id": 382697, "section": "3", "name": "g2c_unpack7_int", "url": "/docs/linux/man/3-g2c_unpack7_int/", "title": "g2c_unpack7_int(3)", "description": "g2_unpack7.c – Unpack Section 7 (Data Section) of a GRIB2 message."}
+{"id": 382698, "section": "3", "name": "g2c_write_index", "url": "/docs/linux/man/3-g2c_write_index/", "title": "g2c_write_index(3)", "description": "grib2.h – Header file for NCEPLIBS-g2c library."}
+{"id": 382699, "section": "3", "name": "g2ccompare-c", "url": "/docs/linux/man/3-g2ccompare-c/", "title": "g2ccompare.c(3)", "description": "g2ccompare.c – Compare the metadata of two open GRIB2 files."}
+{"id": 382700, "section": "3", "name": "g2ccsv-c", "url": "/docs/linux/man/3-g2ccsv-c/", "title": "g2ccsv.c(3)", "description": "g2ccsv.c – This file reads the GRIB2 CSV files."}
+{"id": 382701, "section": "3", "name": "g2cdegrib2-c", "url": "/docs/linux/man/3-g2cdegrib2-c/", "title": "g2cdegrib2.c(3)", "description": "g2cdegrib2.c – Write summary output to a file, as is done by utility grb2index."}
+{"id": 382702, "section": "3", "name": "g2cfile-c", "url": "/docs/linux/man/3-g2cfile-c/", "title": "g2cfile.c(3)", "description": "g2cfile.c – File functions for the g2c library."}
+{"id": 382703, "section": "3", "name": "g2cindex-c", "url": "/docs/linux/man/3-g2cindex-c/", "title": "g2cindex.c(3)", "description": "g2cindex.c – Write summary output to an index file, as is done by utility grb2index."}
+{"id": 382704, "section": "3", "name": "g2cinq-c", "url": "/docs/linux/man/3-g2cinq-c/", "title": "g2cinq.c(3)", "description": "g2cinq.c – Inquiry functions."}
+{"id": 382705, "section": "3", "name": "g2cio-c", "url": "/docs/linux/man/3-g2cio-c/", "title": "g2cio.c(3)", "description": "g2cio.c – File I/O functions for the g2c library."}
+{"id": 382706, "section": "3", "name": "g2cparams-c", "url": "/docs/linux/man/3-g2cparams-c/", "title": "g2cparams.c(3)", "description": "g2cparams.c – Functions for serving up NOAA parameter abbreviations and GRIB1/GRIB2 translations."}
+{"id": 382707, "section": "3", "name": "g2cprod-c", "url": "/docs/linux/man/3-g2cprod-c/", "title": "g2cprod.c(3)", "description": "g2cprod.c – Product functions for the g2c library."}
+{"id": 382708, "section": "3", "name": "g2cutil-c", "url": "/docs/linux/man/3-g2cutil-c/", "title": "g2cutil.c(3)", "description": "g2cutil.c – Internal utility functions for the NCEPLIBS-g2c library for the new g2c API."}
+{"id": 382709, "section": "3", "name": "g2float", "url": "/docs/linux/man/3-g2float/", "title": "g2float(3)", "description": "grib2.h – Header file for NCEPLIBS-g2c library."}
+{"id": 382710, "section": "3", "name": "g2int", "url": "/docs/linux/man/3-g2int/", "title": "g2int(3)", "description": "grib2.h – Header file for NCEPLIBS-g2c library."}
+{"id": 382711, "section": "3", "name": "g2intu", "url": "/docs/linux/man/3-g2intu/", "title": "g2intu(3)", "description": "grib2.h – Header file for NCEPLIBS-g2c library."}
+{"id": 382712, "section": "3", "name": "gasm", "url": "/docs/linux/man/3-gasm/", "title": "gasm(3)", "description": "grammar::me::cpu::gasm – ME assembler"}
+{"id": 382713, "section": "3", "name": "gbbrd", "url": "/docs/linux/man/3-gbbrd/", "title": "gbbrd(3)", "description": "gbbrd – gbbrd: band to bidiagonal"}
+{"id": 382714, "section": "3", "name": "gbcon", "url": "/docs/linux/man/3-gbcon/", "title": "gbcon(3)", "description": "gbcon – gbcon: condition number estimate"}
+{"id": 382715, "section": "3", "name": "gbequ", "url": "/docs/linux/man/3-gbequ/", "title": "gbequ(3)", "description": "gbequ – gbequ: equilibration"}
+{"id": 382716, "section": "3", "name": "gbequb", "url": "/docs/linux/man/3-gbequb/", "title": "gbequb(3)", "description": "gbequb – gbequb: equilibration, power of 2"}
+{"id": 382717, "section": "3", "name": "gbit", "url": "/docs/linux/man/3-gbit/", "title": "gbit(3)", "description": "gbits.c – Functions to pack and unpack bits to/from a packed bit string."}
+{"id": 382718, "section": "3", "name": "gbits-c", "url": "/docs/linux/man/3-gbits-c/", "title": "gbits.c(3)", "description": "gbits.c – Functions to pack and unpack bits to/from a packed bit string."}
+{"id": 382719, "section": "3", "name": "gbits", "url": "/docs/linux/man/3-gbits/", "title": "gbits(3)", "description": "gbits.c – Functions to pack and unpack bits to/from a packed bit string."}
+{"id": 382720, "section": "3", "name": "gbmv", "url": "/docs/linux/man/3-gbmv/", "title": "gbmv(3)", "description": "gbmv – gbmv: general matrix-vector multiply"}
+{"id": 382721, "section": "3", "name": "gbrfs", "url": "/docs/linux/man/3-gbrfs/", "title": "gbrfs(3)", "description": "gbrfs – gbrfs: iterative refinement"}
+{"id": 382722, "section": "3", "name": "gbrfsx", "url": "/docs/linux/man/3-gbrfsx/", "title": "gbrfsx(3)", "description": "gbrfsx – gbrfsx: iterative refinement, expert"}
+{"id": 382723, "section": "3", "name": "gbsv", "url": "/docs/linux/man/3-gbsv/", "title": "gbsv(3)", "description": "gbsv – gbsv: factor and solve"}
+{"id": 382724, "section": "3", "name": "gbsv_comp", "url": "/docs/linux/man/3-gbsv_comp/", "title": "gbsv_comp(3)", "description": "gbsv_comp – --- banded ---"}
+{"id": 382725, "section": "3", "name": "gbsv_driver", "url": "/docs/linux/man/3-gbsv_driver/", "title": "gbsv_driver(3)", "description": "gbsv_driver – --- banded ---"}
+{"id": 382726, "section": "3", "name": "gbsvx", "url": "/docs/linux/man/3-gbsvx/", "title": "gbsvx(3)", "description": "gbsvx – gbsvx: factor and solve, expert"}
+{"id": 382727, "section": "3", "name": "gbsvxx", "url": "/docs/linux/man/3-gbsvxx/", "title": "gbsvxx(3)", "description": "gbsvxx – gbsvxx: factor and solve, extra precise"}
+{"id": 382728, "section": "3", "name": "gbtf2", "url": "/docs/linux/man/3-gbtf2/", "title": "gbtf2(3)", "description": "gbtf2 – gbtf2: triangular factor, level 2"}
+{"id": 382729, "section": "3", "name": "gbtrf", "url": "/docs/linux/man/3-gbtrf/", "title": "gbtrf(3)", "description": "gbtrf – gbtrf: triangular factor"}
+{"id": 382730, "section": "3", "name": "gbtrs", "url": "/docs/linux/man/3-gbtrs/", "title": "gbtrs(3)", "description": "gbtrs – gbtrs: triangular solve using factor"}
+{"id": 382731, "section": "3", "name": "gc_malloc", "url": "/docs/linux/man/3-gc_malloc/", "title": "gc_malloc(3)", "description": "GC_malloc, GC_malloc_atomic, GC_free, GC_realloc, GC_enable_incremental, GC_register_finalizer, GC_malloc_ignore_off_page, GC_malloc_atomic_ignore_off_page, GC_set_warn_proc – Garbage collecting malloc replacement"}
+{"id": 382732, "section": "3", "name": "gd_add", "url": "/docs/linux/man/3-gd_add/", "title": "gd_add(3)", "description": "gd_add, gd_madd – add a field to a Dirfile"}
+{"id": 382733, "section": "3", "name": "gd_add_alias", "url": "/docs/linux/man/3-gd_add_alias/", "title": "gd_add_alias(3)", "description": "gd_add_alias, gd_madd_alias – add a field to a Dirfile"}
+{"id": 382734, "section": "3", "name": "gd_add_bit", "url": "/docs/linux/man/3-gd_add_bit/", "title": "gd_add_bit(3)", "description": "gd_add_bit – add a field to a Dirfile"}
+{"id": 382735, "section": "3", "name": "gd_add_carray", "url": "/docs/linux/man/3-gd_add_carray/", "title": "gd_add_carray(3)", "description": "gd_add_carray – add a field to a Dirfile"}
+{"id": 382736, "section": "3", "name": "gd_add_clincom", "url": "/docs/linux/man/3-gd_add_clincom/", "title": "gd_add_clincom(3)", "description": "gd_add_clincom – add a field to a Dirfile"}
+{"id": 382737, "section": "3", "name": "gd_add_const", "url": "/docs/linux/man/3-gd_add_const/", "title": "gd_add_const(3)", "description": "gd_add_const – add a field to a Dirfile"}
+{"id": 382738, "section": "3", "name": "gd_add_cpolynom", "url": "/docs/linux/man/3-gd_add_cpolynom/", "title": "gd_add_cpolynom(3)", "description": "gd_add_cpolynom – add a field to a Dirfile"}
+{"id": 382739, "section": "3", "name": "gd_add_crecip", "url": "/docs/linux/man/3-gd_add_crecip/", "title": "gd_add_crecip(3)", "description": "gd_add_crecip – add a field to a Dirfile"}
+{"id": 382740, "section": "3", "name": "gd_add_divide", "url": "/docs/linux/man/3-gd_add_divide/", "title": "gd_add_divide(3)", "description": "gd_add_divide – add a field to a Dirfile"}
+{"id": 382741, "section": "3", "name": "gd_add_indir", "url": "/docs/linux/man/3-gd_add_indir/", "title": "gd_add_indir(3)", "description": "gd_add_indir – add a field to a Dirfile"}
+{"id": 382742, "section": "3", "name": "gd_add_lincom", "url": "/docs/linux/man/3-gd_add_lincom/", "title": "gd_add_lincom(3)", "description": "gd_add_lincom – add a field to a Dirfile"}
+{"id": 382743, "section": "3", "name": "gd_add_linterp", "url": "/docs/linux/man/3-gd_add_linterp/", "title": "gd_add_linterp(3)", "description": "gd_add_linterp – add a field to a Dirfile"}
+{"id": 382744, "section": "3", "name": "gd_add_mplex", "url": "/docs/linux/man/3-gd_add_mplex/", "title": "gd_add_mplex(3)", "description": "gd_add_mplex – add a field to a Dirfile"}
+{"id": 382745, "section": "3", "name": "gd_add_multiply", "url": "/docs/linux/man/3-gd_add_multiply/", "title": "gd_add_multiply(3)", "description": "gd_add_multiply – add a field to a Dirfile"}
+{"id": 382746, "section": "3", "name": "gd_add_phase", "url": "/docs/linux/man/3-gd_add_phase/", "title": "gd_add_phase(3)", "description": "gd_add_phase – add a field to a Dirfile"}
