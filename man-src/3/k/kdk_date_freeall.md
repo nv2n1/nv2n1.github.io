@@ -1,0 +1,70 @@
+---
+title: "kdk_date_freeall(3)"
+name: "kdk_date_freeall"
+section: "3"
+letter: "k"
+url: "/docs/linux/man/3-kdk_date_freeall/"
+description: "kdk_date_freeall – 用于回收字符串列表"
+---
+
+<p>kdk_date_freeall – 用于回收字符串列表</p> <h2>SYNOPSIS</h2>
+<pre><code>#include &lt;libkydate.h&gt;
+extern inline void kdk_date_freeall(char **ptr);
+Link with -lkydate.</code></pre><h2>Detailed Description</h2>
+<p>The main function of this interface is to release string lists.</p>
+<p>The argument <i>ptr</i> is a pointer of type char**, such as the return value of <i>kdk_system_get_dateformat.</i> The return value of the dateformat.</p> <h2>RETURN VALUE</h2>
+<p>No return value</p> <h2>EXAMPLES</h2>
+<pre>#include &quot;libkydate.h&quot;
+#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;string.h&gt;
+#include &lt;time.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;glib.h&gt;
+#include &lt;glib-object.h&gt;
+int main()
+{
+	int ret = kdk_system_set_long_dateformat(&quot;2230年3月4日&quot;);
+	ret = kdk_system_set_short_dateformat(&quot;22/5/3&quot;);
+	char *ld = kdk_system_get_longformat_date();
+	printf(&quot;long res = %s0, ld);
+	free(ld);
+	
+	char *sd = kdk_system_get_shortformat_date();
+	printf(&quot;short res = %s0, sd);
+	free(sd);
+	char *ll = kdk_system_get_longformat();
+	printf(&quot;longformat = %s0, ll);
+	free(ll);
+	char *ss = kdk_system_get_shortformat();
+	printf(&quot;shortformat = %s0, ss);
+	free(ss);
+	struct tm ptr;
+	
+	ptr.tm_year = 2322;
+	ptr.tm_mon = 9;
+	ptr.tm_mday = 3;
+	char *lt = kdk_system_longformat_transform(&amp;ptr);
+	printf(&quot;longformat_transform = %s0, lt);
+	free(lt);
+	ptr.tm_year = 2022;
+	ptr.tm_mon = 3;
+	ptr.tm_mday = 2;
+	char *st = kdk_system_shortformat_transform(&amp;ptr);
+	printf(&quot;shortformat_transform = %s0, st);
+	free(st);
+	kdk_logn_dateinfo *info = kdk_system_login_lock_dateinfo(&quot;szm&quot;);
+	printf(&quot;date = %s,time = %s,week = %s0,info-&gt;date,info-&gt;time,info-&gt;week);
+	kdk_free_logn_dateinfo(info);
+	ptr.tm_hour = 19;
+	ptr.tm_min = 3;
+	ptr.tm_sec = 2;
+	kdk_timeinfo *ti = kdk_system_timeformat_transform(&amp;ptr);
+	printf(&quot;time = %s, timesec = %s0, ti-&gt;time, ti-&gt;timesec);
+	kdk_free_timeinfo(ti);
+    return 0;
+}
+</pre> <h2>CONFORMING TO</h2>
+<p>These functions are as per the withdrawn POSIX.1e draft specification. The following functions are Linux extensions: <b>kdk_system_get_dateformat</b>(), <b>kdk_system_set_dateformat</b>(), <b>kdk_system_set_24_timeformat</b>(), <b>kdk_system_set_12_timeformat</b>(), <b>kdk_system_get_now_dateformat</b>(), <b>kdk_system_get_now_timeformat</b>(), <b>kdk_system_tran_dateformat</b>(), <b>kdk_system_nowtime</b>(), <b>kdk_system_nowdate</b>(), <b>kdk_system_shortweek</b>(), <b>kdk_system_longweek</b>(), <b>kdk_system_second</b>(), <b>kdk_system_logn_dateinfo</b>(), <b>kdk_system_gjx_time</b>(), <b>kdk_free_dateinfo</b>(), <b>kdk_free_logn_dateinfo</b>(), <b>kdk_system_set_long_dateformat</b>(), <b>kdk_system_set_short_dateformat</b>(), <b>kdk_system_get_longformat_date</b>(), <b>kdk_system_get_shortformat_date</b>(), <b>kdk_system_get_longformat</b>(), <b>kdk_system_get_shortformat</b>(), <b>kdk_system_longformat_transform</b>(), <b>kdk_system_shortformat_transform</b>(), <b>kdk_system_login_lock_dateinfo</b>(), <b>kdk_system_timeformat_transform</b>() and <b>kdk_free_timeinfo</b>().</p>
+ <h2>SEE ALSO</h2>
+<p><b>kdk_system_get_dateformat</b>(3), <b>kdk_system_set_dateformat</b>(3), <b>kdk_system_set_24_timeformat</b>(3), <b>kdk_system_set_12_timeformat</b>(3), <b>kdk_system_get_now_dateformat</b>(3), <b>kdk_system_get_now_timeformat</b>(3), <b>kdk_system_tran_dateformat</b>(3), <b>kdk_system_nowtime</b>(3), <b>kdk_system_nowdate</b>(3), <b>kdk_system_shortweek</b>(3), <b>kdk_system_longweek</b>(3), <b>kdk_system_second</b>(3), <b>kdk_system_logn_dateinfo</b>(3), <b>kdk_system_gjx_time</b>(3), <b>kdk_free_dateinfo</b>(3), <b>kdk_free_logn_dateinfo</b>(3), <b>kdk_system_set_long_dateformat</b>(3), <b>kdk_system_set_short_dateformat</b>(3), <b>kdk_system_get_longformat_date</b>(3), <b>kdk_system_get_shortformat_date</b>(3), <b>kdk_system_get_longformat</b>(3), <b>kdk_system_get_shortformat</b>(3), <b>kdk_system_longformat_transform</b>(3), <b>kdk_system_shortformat_transform</b>(3), <b>kdk_system_login_lock_dateinfo</b>(3), <b>kdk_system_timeformat_transform</b>(3) and <b>kdk_free_timeinfo</b>(3).</p>
