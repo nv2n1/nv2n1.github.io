@@ -8,56 +8,61 @@ url: "/docs/linux/man/1-darktable-cli/"
 description: "darktable-cli – a command line darktable variant"
 ---
 
-<p> darktable-cli &#8211; a command line darktable variant </p>
-<h2>SYNOPSIS</h2>
-<pre><code>
-darktable - cli IMG_1234.{RAW, ...}[&lt;xmp file&gt;]&lt;output file&gt;[options][--core&lt;darktable options&gt;]
-</code></pre>
-<p> Options: </p>
-<pre><code>
---width&lt;max width&gt; --height&lt;max height&gt; --bpp&lt;bpp&gt; --hq&lt;0 | 1 | true | false&gt; --upscale&lt;0 | 1 | true | false&gt; --verbose
-</code></pre>
-<h2>DESCRIPTION</h2>
-<p> <code>darktable</code> is a digital photography workflow application for <code>Linux</code>, <code>Mac </code><code>OS X</code> and several other <code>Unices</code>. It&#8217;s described further in <i><a href="/docs/linux/man/1-darktable/">darktable</a></i>(1). </p>
-<p> <code>darktable-cli</code> is a command line variant to be used to export images given the raw file and the accompanying xmp file.</p>
-<h2>OPTIONS</h2>
-<p> The user needs to supply an input filename and an output filename. All other parameters are optional.</p>
-<dl>
-<dt><code>&lt;input file&gt;</code></dt>
-<dd> The name of the input file to export.</dd>
-<dt><code>&lt;xmp file&gt;</code></dt>
-<dd> The optional name of an XMP sidecar file containing the history stack data to be applied during export. If this option is not given darktable will search for an XMP file that belongs to the given input file.</dd>
-<dt><code>&lt;output file&gt;</code></dt>
-<dd> The name of the output file. darktable derives the export file format from the file extension. You can also use all the variables available in <code>darktable</code>&#8216;s export module in the output filename.</dd>
-<dt><code>--width &lt;max width&gt;</code></dt>
-<dd> This optional parameter allows one to limit the width of the exported image to that number of pixels.</dd>
-<dt><code>--height &lt;max height&gt;</code></dt>
-<dd> This optional parameter allows one to limit the height of the exported image to that number of pixels.</dd>
-<dt><code>--bpp &lt;bpp&gt;</code></dt>
-<dd> An optional parameter to define the bit depth of the exported image; allowed values depend on the file format. Currently this option is not yet functional. If you need to define the bit depth you need to use the following workaround: </dd>
-<pre>
-    --core --conf plugins/imageio/format/&lt;FORMAT&gt;/bpp=&lt;VALUE&gt;
-</pre>
-<p> where <code>FORMAT</code> is the name of the selected output format, for example <code>png</code>.</p>
-<dt><code>--hq &lt;0|1|true|false&gt;</code></dt>
-<dd> A flag that defines whether to use high quality resampling during export. Defaults to true.</dd>
-<dt><code>--upscale &lt;0|1|true|false&gt;</code></dt>
-<dd> A flag that defines whether to allow upscaling during export. Defaults to false.</dd>
-<dt><code>--verbose</code></dt>
-<dd> Enables verbose output.</dd>
-<dt><code>--core &lt;darktable options&gt;</code></dt>
-<dd> All command line parameters following <code>--core</code> are passed to the darktable core and handled as standard parameters. See <i><a href="/docs/linux/man/1-darktable/">darktable</a></i>(1) for a detailed description of the options.</dd></dl>
-<h2>SEE ALSO</h2>
-<p> <i><a href="/docs/linux/man/1-darktable/">darktable</a></i>(1)</p>
-<h2>AUTHORS</h2>
-<p> The principal developer of darktable is Johannes Hanika. The (hopefully) complete list of contributors to the project is: </p>
-<p> * developers: Henrik Andersson, Johannes Hanika, Tobias Ellinghaus, Ulrich Pegelow. </p>
-<p> * ubuntu packaging, color management, video tutorials: Pascal de Bruijn. </p>
-<p> * opencl pipeline, usermanual: Ulrich Pegelow. </p>
-<p> * networking, battle testing, translation expert: Alexandre Prokoudine. </p>
-<p> * translation: a3novy, Alexandre Prokoudine, Anocha Yimsiriwattana, Artur de Sousa Rocha, Daniele Giorgis, Dimitrios Psychogios, Ger Siemerink, Guilherme Brondani Torri, Henrik Andersson, José Carlos Casimiro, Josep Puigdemont, María Leandro, Mauro Bartoccelli, Michał Prędotka, Mikko Ruohola, Milan Knížek, Olivier Tribout, Pascal Obry, Richard Levitte, Roberto Quintero, Sebastien Delcoigne, Thomas Costis, Thomas Pryds, Tobias Ellinghaus, Victor Lamoine. </p>
-<p> * contributors: Aldric Renaudin, Alexandre Prokoudine, Alexey Dokuchaev, Ammon Riley, Anton Keks, Antony Dovgal, Ari Makela, Benjamin Cahill, Brian Teague, Bruce Guenter, Cherrot Luo, Chris Mason, Christian Tellefsen, David Morel, Denis Cheremisov, Dennis Gnad, Diego Segura, Dimitrios Psychogios, Eckhart Pedersen, Edouard Gomez, Edward Herr, František Šidák, Gaspard Jankowiak, Ger Siemerink, Gianluigi Calcaterra, Guilherme Brondani Torri, Ivan Tarozzi, James C. McPherson, Jan Kundrát, Jean-Sébastien Pédron, Jérémy Rosen, Jesper Pedersen, Joao Trindade, Jon Leighton, Jose Carlos Garcia Sogo, Josef Wells, Julian J. M, Mattias Eriksson, Michal Babej, Michał Prędotka, Moritz Lipp, Olivier Tribout, Pascal de Bruijn, Pascal Obry, parafin, Petr Styblo, Pierre Le Magourou, Richard Levitte, Richard Tollerton, Robert Bieber, Roland Riegel, Roman Lebedev, Rostyslav Pidgornyi, Sergey Pavlov, Simon Harhues, Simon Spannagel, Stuart Henderson, Terry Jeffress, Tim Harder, Togan Muftuoglu, Tom Vanderpoel, Ulrich Pegelow, Wolfgang Goetz, Wolfgang Kuehnel, Yari Adan, hal, jan, maigl, tuxuser. And all those of you that made previous releases possible. </p>
-<p> This man page was written by Richard Levitte &lt;richard [at] levittr.org&gt;. Additions were made by Tobias Ellinghaus &lt;me [at] houz.org&gt;.</p>
-<h2>COPYRIGHT AND LICENSE</h2>
-<p> <code>Copyright (C)</code> 2009-2015 by Authors. </p>
-<p> <code>darktable</code> is free software; you can redistribute it and/or modify it under the terms of the GPL v3 or (at your option) any later version. </p>
+<p>darktable-cli – a command line darktable variant</p> <h2>SYNOPSIS</h2>
+<pre><code>    darktable-cli IMG_1234.{RAW,...} [&lt;xmp file&gt;] &lt;output file&gt; [options] [--core &lt;darktable options&gt;]</code></pre><p>Options:</p><pre><code>    --width &lt;max width&gt;
+    --height &lt;max height&gt;
+    --bpp &lt;bpp&gt;
+    --hq &lt;0|1|false|true&gt;
+    --upscale &lt;0|1|false|true&gt;
+    --export_masks &lt;0|1|false|true&gt;
+    --style &lt;style name&gt;
+    --style-overwrite
+    --apply-custom-presets &lt;0|1|false|true&gt;
+    --verbose
+    --help
+    --version</code></pre><h2>DESCRIPTION</h2>
+<p><b>darktable</b> is a digital photography workflow application for <b>Linux</b>, <b>Mac OS X</b> and several other <b>Unices</b>. It's described further in <b><a href="/docs/linux/man/1-darktable/">darktable</a></b>(1).</p>
+<p><b>darktable-cli</b> is a command line variant to be used to export images given the raw file and the accompanying xmp file.</p> <h2>OPTIONS</h2>
+<p>The user needs to supply an input filename and an output filename. All other parameters are optional.</p>
+<dl> 
+<dt><b>&lt;input file&gt;</b></dt> 
+<dd>The name of the input file to export.</dd> 
+<dt><b>&lt;xmp file&gt;</b></dt> 
+<dd>The optional name of an XMP sidecar file containing the history stack data to be applied during export. If this option is not given darktable will search for an XMP file that belongs to the given input file.</dd> 
+<dt><b>&lt;output file&gt;</b></dt> 
+<dd>The name of the output file. darktable derives the export file format from the file extension. You can also use all the variables available in <b>darktable</b>'s export module in the output filename.</dd> 
+<dt><b>--width &lt;max width&gt;</b></dt> 
+<dd>This optional parameter allows one to limit the width of the exported image to that number of pixels.</dd> 
+<dt><b>--height &lt;max height&gt;</b></dt> 
+<dd>This optional parameter allows one to limit the height of the exported image to that number of pixels.</dd> 
+<dt><b>--bpp &lt;bpp&gt;</b></dt> 
+<dd>An optional parameter to define the bit depth of the exported image; allowed values depend on the file format. Currently this option is not yet functional. If you need to define the bit depth you need to use the following workaround:  <pre>    --core --conf plugins/imageio/format/&lt;FORMAT&gt;/bpp=&lt;VALUE&gt;
+    </pre> <p>where <b>FORMAT</b> is the name of the selected output format, for example <b>png</b>.</p> </dd> 
+<dt><b>--hq &lt;0|1|true|false&gt;</b></dt> 
+<dd>A flag that defines whether to use high quality resampling during export. Defaults to true.</dd> 
+<dt><b>--upscale &lt;0|1|true|false&gt;</b></dt> 
+<dd>A flag that defines whether to allow upscaling during export. Defaults to false.</dd> 
+<dt><b>--export_masks &lt;0|1|true|false&gt;</b></dt> 
+<dd>A flag that defines whether masks used in the image will be stored as layers in the exported image (provided the format supports it). Defaults to false.</dd> 
+<dt><b>--style &lt;style name&gt;</b></dt> 
+<dd>Specify the name of a style to be applied during export. If a style is specified, the path to the darktable configuration directory must also be specified (i.e. --core --configdir ~/.config/darktable). Defaults to no style specified.</dd> 
+<dt><b>--style-overwrite</b></dt> 
+<dd>The specified style overwrites the history stack instead of being appended to it.</dd> 
+<dt><b>--apply-custom-presets</b></dt> 
+<dd>With this option you can decide if darktable loads its set of default parameters from <b>data.db</b> and applies them. Otherwise the defaults that ship with darktable are used. <p>Set this flag to false in order to run multiple instances.</p> </dd> 
+<dt><b>--verbose</b></dt> 
+<dd>Enables verbose output.</dd> 
+<dt><b>--core &lt;darktable options&gt;</b></dt> 
+<dd>All command line parameters following <b>--core</b> are passed to the darktable core and handled as standard parameters. See <b><a href="/docs/linux/man/1-darktable/">darktable</a></b>(1) for a detailed description of the options.</dd>
+</dl> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-darktable/">darktable</a></b>(1)</p> <h2>AUTHORS</h2>
+<p>The principal developer of darktable is Johannes Hanika. The (hopefully) complete list of contributors to the project is:</p>
+<p>* Developers: Pascal Obry Victor Forsiuk Hanno Schwalm Mario Zimmermann Ralf Brown Roman Lebedev Kofa Diederik ter Rahe Jeronimo Pellegrini Martin Straeten Bill Ferguson Miloš Komarčević Vladimir Tyrtov EdgarLux Marko Vertainen Matjaž Jeran Jonas Schäfer Hwanyong Lee bajdero</p>
+<p>* Translators: Victor Forsiuk Pascal Obry Jeronimo Pellegrini Martin Straeten EdgarLux Marko Vertainen Matjaž Jeran Hwanyong Lee bajdero Besmir Godolja Elia Devito Kang-Wei Hsu Яна Тунгушпаева Báthory Péter Jan Šmucr Johan Schiff Reinder Mulder Ryo Shinozaki Tianhao Chai</p>
+<p>* Sub-module rawspeed contributors (at least 1 commit): Miloš Komarčević Roman Lebedev Jonas Schäfer</p>
+<p>* Sub-module integration contributors (at least 1 commit): Pascal Obry ralfbrown</p>
+<p>* Sub-module lua-scripts contributors (at least 1 commit): wpferguson Bill Ferguson Michael Reiger Tasos Bakogiannis deekayhd Balázs Dura-Kovács sjjh</p>
+<p>And all those of you that made previous releases possible</p>
+<p>This man page was written by Richard Levitte &lt;richard@levitte.org&gt;. Additions were made by Tobias Ellinghaus &lt;me@houz.org&gt;.</p> <h2>COPYRIGHT AND LICENSE</h2>
+<p><b>Copyright (C)</b> 2009-2019 by Authors.</p>
+<p><b>darktable</b> is free software; you can redistribute it and/or modify it under the terms of the GPL v3 or (at your option) any later version.</p>

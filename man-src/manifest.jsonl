@@ -1522,14 +1522,14 @@
 {"id": 292529, "section": "1", "name": "cone", "url": "/docs/linux/man/1-cone/", "title": "cone(1)", "description": "cone – Read and send E-mail messages"}
 {"id": 292530, "section": "1", "name": "config-guess", "url": "/docs/linux/man/1-config-guess/", "title": "config-guess(1)", "description": "config.guess – guess the build system triplet"}
 {"id": 292531, "section": "1", "name": "config-sub", "url": "/docs/linux/man/1-config-sub/", "title": "config-sub(1)", "description": "config.sub – validate and canonicalize a configuration triplet"}
-{"id": 292532, "section": "1", "name": "config_data", "url": "/docs/linux/man/1-config_data/", "title": "config_data(1)", "description": ""}
+{"id": 292532, "section": "1", "name": "config_data", "url": "/docs/linux/man/1-config_data/", "title": "config_data(1)", "description": "config_data – Query or change configuration of Perl modules"}
 {"id": 292533, "section": "1", "name": "configsnap", "url": "/docs/linux/man/1-configsnap/", "title": "configsnap(1)", "description": "configsnap – manual page for configsnap 0.11"}
 {"id": 292534, "section": "1", "name": "conjure-im6", "url": "/docs/linux/man/1-conjure-im6/", "title": "conjure-im6(1)", "description": "conjure – interprets and executes scripts written in the Magick Scripting Language (MSL)."}
 {"id": 292535, "section": "1", "name": "conjure-im6-q16", "url": "/docs/linux/man/1-conjure-im6-q16/", "title": "conjure-im6-q16(1)", "description": "conjure – interprets and executes scripts written in the Magick Scripting Language (MSL)."}
 {"id": 292536, "section": "1", "name": "conjure", "url": "/docs/linux/man/1-conjure/", "title": "conjure(1)", "description": "conjure – interprets and executes scripts written in the Magick Scripting Language (MSL)."}
-{"id": 292537, "section": "1", "name": "conky", "url": "/docs/linux/man/1-conky/", "title": "conky(1)", "description": "conky – A system monitor for X originally based on the torsmo code, but more kickass. It just keeps on given'er. Yeah."}
+{"id": 292537, "section": "1", "name": "conky", "url": "/docs/linux/man/1-conky/", "title": "conky(1)", "description": "conky – A system monitor for X"}
 {"id": 292538, "section": "1", "name": "conman", "url": "/docs/linux/man/1-conman/", "title": "conman(1)", "description": "conman – ConMan client"}
-{"id": 292539, "section": "1", "name": "connect-proxy", "url": "/docs/linux/man/1-connect-proxy/", "title": "connect-proxy(1)", "description": "connect-proxy — connect over SOCKS4/5 proxy"}
+{"id": 292539, "section": "1", "name": "connect-proxy", "url": "/docs/linux/man/1-connect-proxy/", "title": "connect-proxy(1)", "description": "connect-proxy – connect over SOCKS4/5 proxy"}
 {"id": 292540, "section": "1", "name": "console", "url": "/docs/linux/man/1-console/", "title": "console(1)", "description": "console – console server client program"}
 {"id": 292541, "section": "1", "name": "consoletype", "url": "/docs/linux/man/1-consoletype/", "title": "consoletype(1)", "description": "consoletype – print type of the console connected to standard input"}
 {"id": 292542, "section": "1", "name": "conspy", "url": "/docs/linux/man/1-conspy/", "title": "conspy(1)", "description": "conspy – virtual console spy tool"}
@@ -1543,7 +1543,7 @@
 {"id": 292550, "section": "1", "name": "convdate", "url": "/docs/linux/man/1-convdate/", "title": "convdate(1)", "description": "convdate – Convert to/from RFC 5322 dates and seconds since epoch"}
 {"id": 292551, "section": "1", "name": "convert-im6", "url": "/docs/linux/man/1-convert-im6/", "title": "convert-im6(1)", "description": "convert – convert between image formats as well as resize an image, blur, crop, despeckle, dither, draw on, flip, join, re-sample, and much more."}
 {"id": 292552, "section": "1", "name": "convert-im6-q16", "url": "/docs/linux/man/1-convert-im6-q16/", "title": "convert-im6-q16(1)", "description": "convert – convert between image formats as well as resize an image, blur, crop, despeckle, dither, draw on, flip, join, re-sample, and much more."}
-{"id": 292553, "section": "1", "name": "convert-ly", "url": "/docs/linux/man/1-convert-ly/", "title": "convert-ly(1)", "description": "convert-ly – manual page for convert-ly 2.12.2"}
+{"id": 292553, "section": "1", "name": "convert-ly", "url": "/docs/linux/man/1-convert-ly/", "title": "convert-ly(1)", "description": "convert-ly – manual page for convert-ly 2.24.4"}
 {"id": 292554, "section": "1", "name": "convert", "url": "/docs/linux/man/1-convert/", "title": "convert(1)", "description": "convert – convert between image formats as well as resize an image, blur, crop, despeckle, dither, draw on, flip, join, re-sample, and much more."}
 {"id": 292555, "section": "1", "name": "convertgls2bib", "url": "/docs/linux/man/1-convertgls2bib/", "title": "convertgls2bib(1)", "description": "convertgls2bib – Converts a .tex file containing glossary definitions using commands like \"\\newglossaryentry\" and \"\\newacronym\" to a .bib file in the format required for bib2gls."}
 {"id": 292556, "section": "1", "name": "convertior", "url": "/docs/linux/man/1-convertior/", "title": "convertior(1)", "description": "convertior – Utility for creating a new IOR from existing. changing the hostname of an existing stringified IOR"}
@@ -1562,7 +1562,7 @@
 {"id": 292569, "section": "1", "name": "cpack3", "url": "/docs/linux/man/1-cpack3/", "title": "cpack3(1)", "description": "cpack – CPack Command-Line Reference"}
 {"id": 292570, "section": "1", "name": "cpaldjvu", "url": "/docs/linux/man/1-cpaldjvu/", "title": "cpaldjvu(1)", "description": "cpaldjvu – DjVuDocument encoder for low-color images."}
 {"id": 292571, "section": "1", "name": "cpan", "url": "/docs/linux/man/1-cpan/", "title": "cpan(1)", "description": "cpan – easily interact with CPAN from the command line"}
-{"id": 292572, "section": "1", "name": "cpan2dist", "url": "/docs/linux/man/1-cpan2dist/", "title": "cpan2dist(1)", "description": ""}
+{"id": 292572, "section": "1", "name": "cpan2dist", "url": "/docs/linux/man/1-cpan2dist/", "title": "cpan2dist(1)", "description": "cpan2dist – The CPANPLUS distribution creator"}
 {"id": 292573, "section": "1", "name": "cpan5-26-x86_64-linux-gnu", "url": "/docs/linux/man/1-cpan5-26-x86_64-linux-gnu/", "title": "cpan5-26-x86_64-linux-gnu(1)", "description": ""}
 {"id": 292574, "section": "1", "name": "cpan5-30-x86_64-linux-gnu", "url": "/docs/linux/man/1-cpan5-30-x86_64-linux-gnu/", "title": "cpan5-30-x86_64-linux-gnu(1)", "description": "cpan – easily interact with CPAN from the command line"}
 {"id": 292575, "section": "1", "name": "cpan5-34-x86_64-linux-gnu", "url": "/docs/linux/man/1-cpan5-34-x86_64-linux-gnu/", "title": "cpan5-34-x86_64-linux-gnu(1)", "description": "cpan – easily interact with CPAN from the command line"}
@@ -1570,7 +1570,7 @@
 {"id": 292577, "section": "1", "name": "cpanel_json_xs", "url": "/docs/linux/man/1-cpanel_json_xs/", "title": "cpanel_json_xs(1)", "description": "cpanel_json_xs – Cpanel::JSON::XS commandline utility"}
 {"id": 292578, "section": "1", "name": "cpanm", "url": "/docs/linux/man/1-cpanm/", "title": "cpanm(1)", "description": "cpanm – get, unpack build and install modules from CPAN"}
 {"id": 292579, "section": "1", "name": "cpanp", "url": "/docs/linux/man/1-cpanp/", "title": "cpanp(1)", "description": "cpanp – The CPANPLUS launcher"}
-{"id": 292580, "section": "1", "name": "cpansign", "url": "/docs/linux/man/1-cpansign/", "title": "cpansign(1)", "description": ""}
+{"id": 292580, "section": "1", "name": "cpansign", "url": "/docs/linux/man/1-cpansign/", "title": "cpansign(1)", "description": "cpansign – CPAN signature management utility"}
 {"id": 292581, "section": "1", "name": "cpanspec", "url": "/docs/linux/man/1-cpanspec/", "title": "cpanspec(1)", "description": "cpanspec – Generate a spec file for a CPAN module"}
 {"id": 292582, "section": "1", "name": "cpants_lint-pl", "url": "/docs/linux/man/1-cpants_lint-pl/", "title": "cpants_lint-pl(1)", "description": "cpants_lint.pl – commandline frontend to Module::CPANTS::Analyse"}
 {"id": 292583, "section": "1", "name": "cpclean", "url": "/docs/linux/man/1-cpclean/", "title": "cpclean(1)", "description": "cpclean – Remove wrong control points by statistical methods"}
@@ -1667,12 +1667,12 @@
 {"id": 292674, "section": "1", "name": "cslinker", "url": "/docs/linux/man/1-cslinker/", "title": "cslinker(1)", "description": "cslinker – manual page for cslinker 1.3.2"}
 {"id": 292675, "section": "1", "name": "csmock", "url": "/docs/linux/man/1-csmock/", "title": "csmock(1)", "description": "csmock – run static analysis of the given SRPM using mock"}
 {"id": 292676, "section": "1", "name": "cspctl", "url": "/docs/linux/man/1-cspctl/", "title": "cspctl(1)", "description": "cspctl – Sound Blaster 16 ASP/CSP control program"}
-{"id": 292677, "section": "1", "name": "csplain", "url": "/docs/linux/man/1-csplain/", "title": "csplain(1)", "description": "pdftex – PDF output from TeX"}
+{"id": 292677, "section": "1", "name": "csplain", "url": "/docs/linux/man/1-csplain/", "title": "csplain(1)", "description": "pdftex, pdfetex – PDF output from TeX"}
 {"id": 292678, "section": "1", "name": "csplit", "url": "/docs/linux/man/1-csplit/", "title": "csplit(1)", "description": "csplit – split a file into sections determined by context lines"}
 {"id": 292679, "section": "1", "name": "csscapture_py2", "url": "/docs/linux/man/1-csscapture_py2/", "title": "csscapture_py2(1)", "description": "csscapture – Downloads CSS stylesheets."}
 {"id": 292680, "section": "1", "name": "csscombine_py2", "url": "/docs/linux/man/1-csscombine_py2/", "title": "csscombine_py2(1)", "description": "csscombine – Utility to combine several stylesheets into one."}
 {"id": 292681, "section": "1", "name": "cssh", "url": "/docs/linux/man/1-cssh/", "title": "cssh(1)", "description": "cssh – Cluster administration tool"}
-{"id": 292682, "section": "1", "name": "cssort", "url": "/docs/linux/man/1-cssort/", "title": "cssort(1)", "description": "cssort – manual page for cssort 1.3.2"}
+{"id": 292682, "section": "1", "name": "cssort", "url": "/docs/linux/man/1-cssort/", "title": "cssort(1)", "description": "cssort – Czech sort"}
 {"id": 292683, "section": "1", "name": "cssparse_py2", "url": "/docs/linux/man/1-cssparse_py2/", "title": "cssparse_py2(1)", "description": "cssparse – A CSS parser."}
 {"id": 292684, "section": "1", "name": "cssrancid", "url": "/docs/linux/man/1-cssrancid/", "title": "cssrancid(1)", "description": "rancid – Cisco configuration filter"}
 {"id": 292685, "section": "1", "name": "csv", "url": "/docs/linux/man/1-csv/", "title": "csv(1)", "description": "csv – process CSV files from the command line"}
@@ -1707,11 +1707,11 @@
 {"id": 292714, "section": "1", "name": "ctxtools", "url": "/docs/linux/man/1-ctxtools/", "title": "ctxtools(1)", "description": "ctxtools – clean up temporary ConTeXt files, install latest ConTeXt"}
 {"id": 292715, "section": "1", "name": "cu", "url": "/docs/linux/man/1-cu/", "title": "cu(1)", "description": "cu – Call up another system"}
 {"id": 292716, "section": "1", "name": "cue2toc", "url": "/docs/linux/man/1-cue2toc/", "title": "cue2toc(1)", "description": "cue2toc – convert CUE to TOC format"}
-{"id": 292717, "section": "1", "name": "cups-config", "url": "/docs/linux/man/1-cups-config/", "title": "cups-config(1)", "description": "cups-config – get cups api, compiler, directory, and link information."}
+{"id": 292717, "section": "1", "name": "cups-config", "url": "/docs/linux/man/1-cups-config/", "title": "cups-config(1)", "description": "cups-config – get cups api, compiler, directory, and link information (deprecated)."}
 {"id": 292718, "section": "1", "name": "cups", "url": "/docs/linux/man/1-cups/", "title": "cups(1)", "description": "cups – a standards-based, open source printing system"}
 {"id": 292719, "section": "1", "name": "cupstestdsc", "url": "/docs/linux/man/1-cupstestdsc/", "title": "cupstestdsc(1)", "description": "cupstestdsc – test conformance of postscript files (deprecated)"}
 {"id": 292720, "section": "1", "name": "cupstestppd", "url": "/docs/linux/man/1-cupstestppd/", "title": "cupstestppd(1)", "description": "cupstestppd – test conformance of ppd files (deprecated)"}
-{"id": 292721, "section": "1", "name": "curator", "url": "/docs/linux/man/1-curator/", "title": "curator(1)", "description": "curator – manual page for curator, version 3.0.3"}
+{"id": 292721, "section": "1", "name": "curator", "url": "/docs/linux/man/1-curator/", "title": "curator(1)", "description": "curator – Elasticsearch time-series index manager"}
 {"id": 292722, "section": "1", "name": "curl-config", "url": "/docs/linux/man/1-curl-config/", "title": "curl-config(1)", "description": "curl-config – Get information about a libcurl installation"}
 {"id": 292723, "section": "1", "name": "curlftpfs", "url": "/docs/linux/man/1-curlftpfs/", "title": "curlftpfs(1)", "description": "curlftpfs – mount a ftp host as a local directory"}
 {"id": 292724, "section": "1", "name": "curvecpclient", "url": "/docs/linux/man/1-curvecpclient/", "title": "curvecpclient(1)", "description": "CurveCP – Message-handling programs"}
@@ -1866,7 +1866,7 @@
 {"id": 292873, "section": "1", "name": "dbsessmgr", "url": "/docs/linux/man/1-dbsessmgr/", "title": "dbsessmgr(1)", "description": "dbsessmgr – session state database manager"}
 {"id": 292874, "section": "1", "name": "dbsort", "url": "/docs/linux/man/1-dbsort/", "title": "dbsort(1)", "description": "dbsort – sort rows based on the the specified columns"}
 {"id": 292875, "section": "1", "name": "dbstats", "url": "/docs/linux/man/1-dbstats/", "title": "dbstats(1)", "description": ""}
-{"id": 292876, "section": "1", "name": "dbus-binding-tool", "url": "/docs/linux/man/1-dbus-binding-tool/", "title": "dbus-binding-tool(1)", "description": "dbus-binding-tool – C language GLib bindings generation utility."}
+{"id": 292876, "section": "1", "name": "dbus-binding-tool", "url": "/docs/linux/man/1-dbus-binding-tool/", "title": "dbus-binding-tool(1)", "description": "dbus-binding-tool – C language dbus-glib bindings generation utility."}
 {"id": 292877, "section": "1", "name": "dbus-cleanup-sockets", "url": "/docs/linux/man/1-dbus-cleanup-sockets/", "title": "dbus-cleanup-sockets(1)", "description": "dbus-cleanup-sockets – clean up leftover sockets in a directory"}
 {"id": 292878, "section": "1", "name": "dbus-daemon", "url": "/docs/linux/man/1-dbus-daemon/", "title": "dbus-daemon(1)", "description": "dbus-daemon – Message bus daemon"}
 {"id": 292879, "section": "1", "name": "dbus-launch", "url": "/docs/linux/man/1-dbus-launch/", "title": "dbus-launch(1)", "description": "dbus-launch – Utility to start a message bus from a shell script"}
