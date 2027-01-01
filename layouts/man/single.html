@@ -8,6 +8,11 @@
 <header class="man-header">
   <h1>{{ .Title }}</h1>
 </header>
-{{ partial "ad-content.html" (dict "page" . "length" $lengthTag "slotTop" "4315544630" "slotMid" "5987558224" "slotBottom" "3544342269" "slotCompact" "9514121721" "format" "auto" "intro" "synopsis") }}
+{{ $isShort := eq $lengthTag "short" }}
+{{ if and (eq $lengthTag "") (lt .WordCount 150) }}{{ $isShort = true }}{{ end }}
+{{ if not $isShort }}
+{{ partial "ad.html" (dict "id" "man-top" "fallbackSlot" "4315544630") }}
+{{ end }}
+{{ .Content }}
 </article>
 {{ end }}

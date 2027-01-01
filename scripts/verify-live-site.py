@@ -2,7 +2,7 @@
 """Post-deploy live site guardrail suite for https://www.systutorials.com/.
 
 Verifies SEO metadata, feeds, sitemaps, dynamic index counts, Google Programmable Search,
-man-page formatting, 404 legacy redirects, and AdSense slot placement/density
+man-page formatting, 404 legacy redirects, and EthicalAds placement/fallback guardrails
 against the live site (or a local/staging --base-url).
 
 Usage:
@@ -21,8 +21,14 @@ AD_SLOT_RE = re.compile(
     r'<ins\s+[^>]*class=["\']?adsbygoogle[^"\'>]*(?:["\']|\s)[^>]*>',
     re.I,
 )
-ATTR_SLOT_RE = re.compile(r'data-ad-slot=["\']?(\d+)["\']?', re.I)
-ATTR_FMT_RE = re.compile(r'data-ad-format=["\']?([a-z]+)["\']?', re.I)
+EA_SLOT_RE = re.compile(
+    r'<div\s+[^>]*data-ea-publisher=["\']?systutorialscom["\']?[^>]*>',
+    re.I,
+)
+ATTR_ID_RE = re.compile(r'\bid=["\']?([a-z0-9-]+)["\']?', re.I)
+ATTR_EA_TYPE_RE = re.compile(r'data-ea-type=["\']?([a-z0-9-]+)["\']?', re.I)
+ATTR_CLASS_RE = re.compile(r'\bclass=(?:"([^"]*)"|\'([^\']*)\'|([^\s>]+))', re.I)
+ATTR_FALLBACK_RE = re.compile(r'data-adsense-fallback=["\']?(\d+)["\']?', re.I)
 JSONLD_RE = re.compile(
     r'<script\s+type=["\']?application/ld\+json["\']?>(.*?)</script>',
     re.S | re.I,
@@ -46,13 +52,27 @@ def fetch(url, timeout=15):
 
 
 def extract_ads(html):
+    """Return any static AdSense <ins class="adsbygoogle"> tags (should be empty)."""
+    return AD_SLOT_RE.findall(html)
+
+
+def extract_ea_ads(html):
+    """Return list of (id, ea_type, classes) for EthicalAds placements."""
     ads = []
-    for m in AD_SLOT_RE.finditer(html):
+    for m in EA_SLOT_RE.finditer(html):
         tag = m.group(0)
-        sm = ATTR_SLOT_RE.search(tag)
-        fm = ATTR_FMT_RE.search(tag)
-        ads.append((sm.group(1) if sm else "", fm.group(1) if fm else ""))
+        im = ATTR_ID_RE.search(tag)
+        tm = ATTR_EA_TYPE_RE.search(tag)
+        cm = ATTR_CLASS_RE.search(tag)
+        classes = ""
+        if cm:
+            classes = cm.group(1) or cm.group(2) or cm.group(3) or ""
+        ads.append((im.group(1) if im else "", tm.group(1) if tm else "", classes))
     return ads
+
+
+def extract_fallbacks(html):
+    return ATTR_FALLBACK_RE.findall(html)
 
 
 def extract_jsonld(html):
@@ -60,6 +80,20 @@ def extract_jsonld(html):
     for m in JSONLD_RE.finditer(html):
         objs.append(json.loads(m.group(1)))
     return objs
+
+
+def assert_single_ea(html, path, expected_id, expected_fallback):
+    assert extract_ads(html) == [], f"{path} should have 0 static AdSense <ins> tags"
+    ea = extract_ea_ads(html)
+    assert len(ea) == 1, f"{path} expected 1 EthicalAds unit, got {ea}"
+    ad_id, ea_type, classes = ea[0]
+    assert ad_id == expected_id, f"{path} expected id={expected_id!r}, got {ad_id!r}"
+    assert ea_type == "image", f"{path} expected data-ea-type='image', got {ea_type!r}"
+    for cls in ("horizontal", "adaptive", "flat"):
+        assert cls in classes.split(), f"{path} missing class {cls!r} in {classes!r}"
+    fbs = extract_fallbacks(html)
+    assert fbs == [expected_fallback], f"{path} expected fallback [{expected_fallback}], got {fbs}"
+    assert html.count("ethicalads.min.js") == 1, f"{path} expected 1 ethicalads.min.js tag"
 
 
 class GuardrailRunner:
@@ -97,14 +131,15 @@ class GuardrailRunner:
             assert re.search(r'/css/site\.css\?v=\d+', html), "missing /css/site.css"
             lds = extract_jsonld(html)
             assert any(o.get("@type") == "WebSite" for o in lds), "missing WebSite JSON-LD"
-            assert extract_ads(html) == [("7135370395", "auto")], f"home page expected [('7135370395','auto')], got {extract_ads(html)}"
+            assert_single_ea(html, "/", "home-top", "7135370395")
             assert "fundingchoicesmessages.google.com" not in html and "__h82AlnkH6D91__" not in html, "ad-recovery should be removed"
-            return "nav, CSS, icon, JSON-LD, 1 eager hub auto ad"
+            return "nav, CSS, icon, JSON-LD, home-top EthicalAds"
 
         def test_css():
-            css = self.get("/css/site.css?v=5")
-            assert ".chroma" in css and "prefers-color-scheme:dark" in css.replace(" ", "") or "prefers-color-scheme: dark" in css, "missing chroma or dark mode"
-            assert "Advertisement" in css, "missing Advertisement label style"
+            css = self.get("/css/site.css?v=6")
+            assert ".chroma" in css and ("prefers-color-scheme:dark" in css.replace(" ", "") or "prefers-color-scheme: dark" in css), "missing chroma or dark mode"
+            assert "--ea-bgcolor" in css, "missing EthicalAds CSS custom properties"
+            assert "ad-slot-adsense" in css, "missing fallback ad-slot-adsense CSS"
             return f"{len(css)} bytes"
 
         def test_feed():
@@ -148,17 +183,21 @@ class GuardrailRunner:
             s = self.get("/search/")
             assert re.search(r'name=["\']?robots["\']?\s+content=["\']?noindex', s, re.I), "/search/ missing noindex"
             assert "cse.google.com/cse.js" in s, "/search/ missing Google Programmable Search"
-            assert "collapseIfUnfilled" not in s, "/search/ should skip ad-init script"
+            assert_single_ea(s, "/search/", "search-top", "7135370395")
+            assert "ethicalads.wait" in s and "ad-slot-adsense" in s, "/search/ missing ad-init fallback loader"
 
             not_found = self.get("/this-page-should-404-guardrail/", expected_status=404)
             assert "<h1" in not_found, "404 missing <h1>"
             assert re.search(r'name=["\']?robots["\']?\s+content=["\']?noindex', not_found, re.I), "404 missing noindex"
             assert 'action="/search/"' in not_found or "action=/search/" in not_found, "404 missing whole-site search"
-            assert "collapseIfUnfilled" not in not_found, "404 should skip ad-init script"
+            assert extract_ea_ads(not_found) == [], "404 should have 0 EthicalAds units"
+            assert extract_ads(not_found) == [], "404 should have 0 static AdSense units"
+            assert "ethicalads.min.js" not in not_found, "404 should skip ethicalads.min.js"
+            assert "data-adsense-fallback" not in not_found, "404 should skip ad-init script"
             for pat in ("qa|p", "topic", "=([a-zA-Z0-9])"):
                 assert pat in not_found, f"404 missing legacy redirect pattern {pat!r}"
             assert "linux-systems-admin-academy" in not_found and "privacy-policy" in not_found, "404 missing legacy aliases"
-            return "noindex, ad-gating, legacy rescues"
+            return "search=search-top, 404=ad-free & gated"
 
         # 4. Man Pages Formatting & Descriptions
         def test_man_pages():
@@ -173,46 +212,44 @@ class GuardrailRunner:
             assert dm and len(dm.group(1).strip()) > 10, "9-register_filesystem missing meta description"
             return "letter nav, ASCII flags, meta descriptions"
 
-        # 5. Ad Placement & Density Guardrails
+        # 5. EthicalAds Placement & Density Guardrails
         def test_ads_short():
             for path in ("/docs/linux/man/1-whoami/",):
-                ads = extract_ads(self.get(path))
-                assert ads == [], f"{path} expected 0 ads, got {ads}"
+                html = self.get(path)
+                assert extract_ea_ads(html) == [], f"{path} expected 0 EthicalAds units"
+                assert extract_ads(html) == [], f"{path} expected 0 static AdSense units"
             return "0 ads on short man (<150w)"
 
-        def test_ads_compact():
-            man_ads = extract_ads(self.get("/docs/linux/man/1-uname/"))
-            assert man_ads == [("9514121721", "auto")], f"1-uname expected [('9514121721','auto')], got {man_ads}"
-            post_ads = extract_ads(self.get("/crypto-futures-vs-perpetuals-key-differences-explained/"))
-            assert post_ads == [("3544342269", "auto")], f"compact post expected [('3544342269','auto')], got {post_ads}"
-            return "1 eager compact auto ad (man=9514121721, post=3544342269)"
-
-        def test_ads_medium():
-            for path in ("/3-ways-of-odt-to-txt-file-conversion-in-command-line-in-linux/", "/docs/linux/man/1-chown/"):
+        def test_ads_posts_and_man():
+            man_paths = (
+                "/docs/linux/man/1-uname/",
+                "/docs/linux/man/1-chown/",
+                "/docs/linux/man/3-packet-transport-tcp/",
+                "/docs/linux/man/1-bc/",
+            )
+            for path in man_paths:
                 html = self.get(path)
-                ads = extract_ads(html)
-                assert 1 <= len(ads) <= 2, f"{path} expected 1-2 ads, got {ads}"
-                assert all(fmt == "auto" for _, fmt in ads), f"{path} expected all auto, got {ads}"
-                if any(slot == "3544342269" for slot, _ in ads):
-                    assert "ad-lazy" in html.split("3544342269")[0].split("<ins")[-1], f"{path} slotBottom should be lazy"
-            tcp = self.get("/docs/linux/man/3-packet-transport-tcp/")
-            tcp_ads = extract_ads(tcp)
-            assert len(tcp_ads) == 2, f"3-packet-transport-tcp expected 2 ads, got {tcp_ads}"
-            assert all(fmt == "auto" for _, fmt in tcp_ads), f"3-packet-transport-tcp expected all auto, got {tcp_ads}"
-            return "<=2 auto ads (incl. 3-packet-transport-tcp)"
+                assert_single_ea(html, path, "man-top", "4315544630")
+                assert html.find("man-top") < html.find("<h2"), f"{path} man-top should appear before body headings"
 
-        def test_ads_long_posts():
-            ecrypt = self.get("/setting-up-ecryptfs-in-linux/")
-            ads = extract_ads(ecrypt)
-            assert len(ads) == 3, f"setting-up-ecryptfs-in-linux expected 3 ads, got {ads}"
-            assert all(fmt == "auto" for _, fmt in ads), f"expected all auto on long post, got {ads}"
-            assert "ad-lazy" in ecrypt.split("3544342269")[0].split("<ins")[-1], "long post slotBottom should be lazy"
-            assert "MutationObserver" in ecrypt and "800px 0px" in ecrypt, "missing updated ad-init"
+            post_paths = (
+                "/crypto-futures-vs-perpetuals-key-differences-explained/",
+                "/3-ways-of-odt-to-txt-file-conversion-in-command-line-in-linux/",
+                "/setting-up-ecryptfs-in-linux/",
+                "/claude-code-vs-opencode-vs-claude-desktop-vs-google-antigravity/",
+                "/mrcc-a-distributed-c-compiler-system-on-mapreduce/",
+            )
+            for path in post_paths:
+                html = self.get(path)
+                assert_single_ea(html, path, "post-top", "4315544630")
+                first_ad_pos = html.find("post-top")
+                assert html[:first_ad_pos].count("<blockquote") == html[:first_ad_pos].count("</blockquote"), (
+                    f"{path} post-top injected inside blockquote"
+                )
+                header_end = html.find("</header>", html.find("post-header"))
+                assert header_end != -1 and first_ad_pos > header_end, f"{path} post-top should follow post-header"
 
             cmp_html = self.get("/claude-code-vs-opencode-vs-claude-desktop-vs-google-antigravity/")
-            cmp_ads = extract_ads(cmp_html)
-            assert 1 <= len(cmp_ads) <= 3, f"comparison post expected <=3 ads, got {cmp_ads}"
-            assert all(fmt == "auto" for _, fmt in cmp_ads), f"expected auto on long post, got {cmp_ads}"
             dm = META_DESC_RE.search(cmp_html)
             assert dm and "In late 2025" in dm.group(1), "missing .Summary meta description"
             lds = extract_jsonld(cmp_html)
@@ -221,40 +258,38 @@ class GuardrailRunner:
 
             mig = self.get("/migrate-wordpress-to-github-pages/")
             assert "class=chroma" in mig or 'class="chroma"' in mig, "missing Chroma highlight classes"
-
-            mrcc = self.get("/mrcc-a-distributed-c-compiler-system-on-mapreduce/")
-            mrcc_ads = extract_ads(mrcc)
-            assert len(mrcc_ads) == 3, f"mrcc (h3-only long post) expected 3 ads, got {mrcc_ads}"
-            assert all(fmt == "auto" for _, fmt in mrcc_ads), f"expected all auto on mrcc, got {mrcc_ads}"
-            first_ad_pos = mrcc.find("data-ad-slot")
-            assert mrcc[:first_ad_pos].count("<blockquote") == mrcc[:first_ad_pos].count("</blockquote"), "mrcc top ad injected inside blockquote"
-
-            bc = self.get("/docs/linux/man/1-bc/")
-            bc_ads = extract_ads(bc)
-            assert len(bc_ads) == 3, f"1-bc expected 3 ads, got {bc_ads}"
-            assert all(fmt == "auto" for _, fmt in bc_ads), f"expected all auto on 1-bc, got {bc_ads}"
-            mid_pos = bc.find("5987558224")
-            env_pos = bc.find("ENVIRONMENT VARIABLES")
-            assert mid_pos != -1 and env_pos != -1 and mid_pos < env_pos, "1-bc mid ad should appear before ENVIRONMENT VARIABLES"
-            return "3 auto ads (incl. h3-only mrcc, 1-bc), JSON-LD, Chroma, ad-init"
+            return "1 *-top EthicalAds unit above content on all tested posts & man pages"
 
         def test_ads_bbeditor():
             bb = self.get("/tools/bbeditor/")
-            ads = extract_ads(bb)
-            assert ads == [("4712122667", "auto"), ("8448452066", "auto")], f"bbeditor ads mismatch: {ads}"
-            assert bb.count("adsbygoogle.js") == 1, f"expected 1 adsbygoogle.js tag, got {bb.count('adsbygoogle.js')}"
-            return "2 auto ads, 1 script tag"
+            assert_single_ea(bb, "/tools/bbeditor/", "bbeditor-top", "4712122667")
+            ad_pos = bb.find("bbeditor-top")
+            ta_m = re.search(r'<textarea\s+id=["\']?editor["\']?', bb, re.I)
+            assert ta_m and ad_pos < ta_m.start(), "bbeditor-top should appear before #editor textarea"
+            return "1 bbeditor-top unit above #editor textarea"
 
-        def test_ads_hubs():
-            for path in ("/", "/archive/", "/docs/linux/man/", "/linux-systems-administration-academy/", "/category/programming-languages/"):
+        def test_ads_indexes_and_hubs():
+            expected = (
+                ("/", "home-top"),
+                ("/search/", "search-top"),
+                ("/archive/", "archive-top"),
+                ("/archive/2026/", "archive-year-top"),
+                ("/authors/", "authors-top"),
+                ("/categories/", "categories-top"),
+                ("/docs/linux/man/", "man-landing-top"),
+                ("/linux-systems-administration-academy/", "hub-top"),
+                ("/category/programming-languages/", "category-top"),
+                ("/author/zma/", "author-top"),
+            )
+            for path, ad_id in expected:
                 html = self.get(path)
-                ads = extract_ads(html)
-                assert ads == [("7135370395", "auto")], f"{path} expected hub-bottom-1 auto, got {ads}"
-                assert "ad-lazy" not in html.split("7135370395")[0].split("<ins")[-1], f"{path} hub ad should be eager"
-            for path in ("/category/blockchain-fundamentals/", "/about/"):
-                ads = extract_ads(self.get(path))
-                assert ads == [], f"{path} expected 0 ads, got {ads}"
-            return "hubs/home/archive=7135370395 eager auto, small-cat/about=0"
+                assert_single_ea(html, path, ad_id, "7135370395")
+
+            for path in ("/category/blockchain-fundamentals/", "/about/", "/privacy-policy/"):
+                html = self.get(path)
+                assert extract_ea_ads(html) == [], f"{path} expected 0 EthicalAds units"
+                assert extract_ads(html) == [], f"{path} expected 0 static AdSense units"
+            return "all index/hub/term *-top IDs verified; small-cat/about/privacy=0"
 
         self.check("Home page & base assets", test_home)
         self.check("Shared stylesheet & dark mode", test_css)
@@ -265,11 +300,9 @@ class GuardrailRunner:
         self.check("Search & 404 guardrails", test_search_and_404)
         self.check("Man pages formatting & descriptions", test_man_pages)
         self.check("Ads: short pages (0 ads)", test_ads_short)
-        self.check("Ads: compact pages (1 ad)", test_ads_compact)
-        self.check("Ads: medium pages (<=2, auto)", test_ads_medium)
-        self.check("Ads: long posts (<=3, auto, JSON-LD)", test_ads_long_posts)
-        self.check("Ads: BBCode editor (2 auto)", test_ads_bbeditor)
-        self.check("Ads: hubs & ad-free pages", test_ads_hubs)
+        self.check("Ads: posts & man pages (1 *-top above body)", test_ads_posts_and_man)
+        self.check("Ads: BBCode editor (1 bbeditor-top)", test_ads_bbeditor)
+        self.check("Ads: indexes, hubs & ad-free pages", test_ads_indexes_and_hubs)
 
         print(f"\nSummary: {self.passed} passed, {self.failed} failed")
         return 0 if self.failed == 0 else 1

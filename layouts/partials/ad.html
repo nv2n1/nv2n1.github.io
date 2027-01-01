@@ -1,20 +1,14 @@
 {{/*
-  One AdSense display unit.
+  One EthicalAds horizontal image placement with an AdSense fallback slot ID.
 
   Context: dict with
-    slot      (string, required) AdSense ad unit id
-    class     (string, optional) wrapper class, default "ad-slot"
-    format    (string, optional) data-ad-format, default "auto"
-    fullWidth (string, optional) data-full-width-responsive, default "true"
-    lazy      (bool, optional)   load only when near the viewport (ad-init.html)
-    label     (string, optional) HTML comment label
+    id           (string, required) EthicalAds placement identifier for dashboard reporting
+    fallbackSlot (string, optional) AdSense slot ID used by ad-init.html if EthicalAds returns no ad
+    class        (string, optional) wrapper class, default "ad-slot"
 */}}
-<div class="{{ .class | default "ad-slot" }}">
-  <!-- {{ .label | default .slot }} -->
-  <ins class="adsbygoogle{{ if .lazy }} ad-lazy{{ end }}"
-       style="display:block;width:100%"
-       data-ad-client="ca-pub-5988258742963952"
-       data-ad-slot="{{ .slot }}"
-       data-ad-format="{{ .format | default "auto" }}"
-       data-full-width-responsive="{{ .fullWidth | default "true" }}"></ins>
+<div class="{{ .class | default "ad-slot" }}" data-adsense-fallback="{{ .fallbackSlot | default "4315544630" }}">
+  <div id="{{ .id }}"
+       class="horizontal adaptive flat"
+       data-ea-publisher="systutorialscom"
+       data-ea-type="image"></div>
 </div>

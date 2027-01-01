@@ -15,12 +15,13 @@
 <meta property="og:image" content="{{ "/logo.png" | absURL }}">
 <link rel="icon" type="image/png" href="/logo.png">
 <link rel="alternate" type="application/atom+xml" title="SysTutorials" href="/feed.xml">
-<link rel="stylesheet" href="/css/site.css?v=5">
+<link rel="stylesheet" href="/css/site.css?v=6">
 <link rel="stylesheet" href="/docs/linux/man/man.css?v=14">
-<link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin>
-<link rel="preconnect" href="https://googleads.g.doubleclick.net" crossorigin>
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5988258742963952"
-     crossorigin="anonymous"></script>
+{{- if and (ne .Kind "404") (ne .Layout "redirect") -}}
+<link rel="preconnect" href="https://media.ethicalads.io" crossorigin>
+<link rel="preconnect" href="https://server.ethicalads.io" crossorigin>
+<script id="ethicalads-client" async src="https://media.ethicalads.io/media/client/ethicalads.min.js" onerror="window.__eaError=true"></script>
+{{- end -}}
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZEXV9L9E6P"></script>
 <script>
 window.dataLayer = window.dataLayer || [];

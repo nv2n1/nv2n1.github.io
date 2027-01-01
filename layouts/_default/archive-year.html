@@ -6,6 +6,10 @@
 
 <p>{{ $n }} {{ if eq $n 1 }}post{{ else }}posts{{ end }}.</p>
 
+{{ if ge $n 10 }}
+{{ partial "ad.html" (dict "id" "archive-year-top" "fallbackSlot" "7135370395") }}
+{{ end }}
+
 <ul class="posts">
   {{ range $posts.ByDate.Reverse }}
   <li><time>{{ .Date.Format "2006-01-02" }}</time> <a href="{{ .RelPermalink }}">{{ .Title }}</a></li>

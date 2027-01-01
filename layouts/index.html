@@ -1,9 +1,15 @@
 {{ define "main" }}
+{{ $sections := split .Content "<h2" }}
+{{ if ge (len $sections) 2 }}
+{{ index $sections 0 | safeHTML }}
+{{ partial "ad.html" (dict "id" "home-top" "fallbackSlot" "7135370395") }}
+{{ print "<h2" (delimit (after 1 $sections) "<h2") | safeHTML }}
+{{ else }}
 {{ .Content }}
+{{ partial "ad.html" (dict "id" "home-top" "fallbackSlot" "7135370395") }}
+{{ end }}
 
 <p><a href="/search/">Search the whole website</a></p>
-
-{{ partial "ad.html" (dict "slot" "7135370395" "class" "ad-slot" "format" "auto" "label" "hub-bottom-1") }}
 
 <h2 id="posts">Recent Posts</h2>
 

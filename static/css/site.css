@@ -15,6 +15,20 @@
   --card-bg: #ffffff;
   --btn-bg: rgba(255, 255, 255, 0.9);
   --btn-hover-bg: #e9ecef;
+  --ea-bgcolor: #f4f5f7;
+  --ea-bgcolor-dark: #161b22;
+  --ea-color-link: #4a4a4a;
+  --ea-color-link-active: #333333;
+  --ea-color-link-dark: #c9d1d9;
+  --ea-color-link-dark-active: #e6edf3;
+  --ea-color-link-bold: #0a58ca;
+  --ea-color-link-bold-dark: #58a6ff;
+  --ea-color-link-callout: #666666;
+  --ea-color-link-callout-active: #333333;
+  --ea-color-link-callout-dark: #8b949e;
+  --ea-color-link-callout-dark-active: #e6edf3;
+  --ea-font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --ea-image-placement-width-horizontal: 460px;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -310,16 +324,25 @@ nav.crumbs, .crumbs {
   margin-bottom: 1.6rem;
 }
 
-/* AdSense slots: units use auto responsive format; reserve 300px so
-   rectangle/in-content units do not shift the page on load, and cap the
-   width on desktop so no 970px unit lands inside the text */
+/* EthicalAds primary placement (with dynamic AdSense fallback) */
 .ad-slot {
-  margin: 2rem auto;
-  min-height: 300px;
+  margin: 1.5rem auto;
   text-align: center;
 }
 
-.ad-slot:not(.ad-empty)::before {
+.ad-slot [data-ea-publisher].loaded .ea-content,
+.ad-slot [data-ea-publisher].loaded .ea-callout {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Only show the "Advertisement" label and reserve height when the AdSense
+   fallback is active; EthicalAds renders its own "Ad by EthicalAds" callout. */
+.ad-slot.ad-slot-adsense:not(.ad-empty) {
+  min-height: 100px;
+}
+
+.ad-slot.ad-slot-adsense:not(.ad-empty)::before {
   content: "Advertisement";
   display: block;
   font-size: 0.72rem;
