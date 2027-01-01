@@ -5,160 +5,277 @@ name: "mosquitto_pub"
 section: "1"
 letter: "m"
 url: "/docs/linux/man/1-mosquitto_pub/"
-description: "mosquitto_pub – an MQTT version 3.1/3.1.1 client for publishing simple messages"
+description: "mosquitto_pub – an MQTT version 5/3.1.1/3.1 client for publishing simple messages"
 ---
 
-<p> mosquitto_pub &#8211; an MQTT version 3.1/3.1.1 client for publishing simple messages </p>
-<h2>SYNOPSIS</h2>
-<dl>
-<dt> <code>mosquitto_pub</code> [<code>-A</code>&nbsp;<i>bind_address</i>] [<code>-d</code>] [<code>-h</code>&nbsp;<i>hostname</i>] [<code>-i</code>&nbsp;<i>client_id</i>] [<code>-I</code>&nbsp;<i>client id prefix</i>] [<code>-k</code>&nbsp;<i>keepalive time</i>] [<code>-p</code>&nbsp;<i>port number</i>] [<code>-q</code>&nbsp;<i>message QoS</i>] [<code>--quiet</code>] [<code>-r</code>] [<code>-S</code>] {<code>-f</code>&nbsp;<i>file</i> | <code>-l</code> | <code>-m</code>&nbsp;<i>message</i> | <code>-n</code> | <code>-s</code>} [[<code>-u</code>&nbsp;<i>username</i>]&nbsp;[<code>-P</code>&nbsp;<i>password</i>]] [<code>--will-topic</code>&nbsp;<i>topic</i>&nbsp;[<code>--will-payload</code>&nbsp;<i>payload</i>]&nbsp;[<code>--will-qos</code>&nbsp;<i>qos</i>]&nbsp;[<code>--will-retain</code>]] [[{<code>--cafile</code>&nbsp;<i>file</i>&nbsp;|&nbsp;<code>--capath</code>&nbsp;<i>dir</i>}&nbsp;[<code>--cert</code>&nbsp;<i>file</i>]&nbsp;[<code>--key</code>&nbsp;<i>file</i>]&nbsp;[<code>--ciphers</code>&nbsp;<i>ciphers</i>]&nbsp;[<code>--tls-version</code>&nbsp;<i>version</i>]&nbsp;[<code>--insecure</code>]] | [<code>--psk</code>&nbsp;<i>hex-key</i>&nbsp;<code>--psk-identity</code>&nbsp;<i>identity</i>&nbsp;[<code>--ciphers</code>&nbsp;<i>ciphers</i>]&nbsp;[<code>--tls-version</code>&nbsp;<i>version</i>]]] [<code>--proxy</code>&nbsp;<i>socks-url</i>] [<code>-V</code>&nbsp;<i>protocol-version</i>] <code>-t</code>&nbsp;<i>message-topic</i></dt>
-<dt> <code>mosquitto_pub</code> [<code>--help</code>]</dt></dl>
-<h2>DESCRIPTION</h2>
-<p> <code>mosquitto_pub</code></p>
-<dd>is a simple MQTT version 3.1 client that will publish a single message on a topic and exit.</dd>
-<h2>OPTIONS</h2>
-<p> The options below may be given on the command line, but may also be placed in a config file located at <code>$XDG_CONFIG_HOME/mosquitto_pub</code> or <code>$HOME/.config/mosquitto_sub</code> with one pair of <code>-option </code><i>value</i> per line. The values in the config file will be used as defaults and can be overridden by using the command line. The exceptions to this are the message type options, of which only one can be specified. Note also that currently some options cannot be negated, e.g. <code>-S</code>. Config file lines that have a <code>#</code> as the first character are treated as comments and not processed any further. </p>
-<p> <code>-A</code></p>
-<dl>
-<dd> Bind the outgoing connection to a local ip address/hostname. Use this argument if you need to restrict network communication to a particular interface.</dd></dl>
-<p> <code>--cafile</code></p>
-<dl>
-<dd> Define the path to a file containing PEM encoded CA certificates that are trusted. Used to enable SSL communication. </dd>
-<p> See also <code>--capath</code></dl>
-<p> <code>--capath</code></p>
-<dl>
-<dd> Define the path to a directory containing PEM encoded CA certificates that are trusted. Used to enable SSL communication. </dd>
-<p> For <code>--capath</code> to work correctly, the certificate files must have &quot;.crt&quot; as the file ending and you must run &quot;c_rehash &lt;path to capath&gt;&quot; each time you add/remove a certificate. </p>
-<p> See also <code>--cafile</code></dl>
-<p> <code>--cert</code></p>
-<dl>
-<dd> Define the path to a file containing a PEM encoded certificate for this client, if required by the server. </dd>
-<p> See also <code>--key</code>.</dl>
-<p> <code>--ciphers</code></p>
-<dl>
-<dd> An openssl compatible list of TLS ciphers to support in the client. See <code>ciphers</code>(1) for more information.</dd></dl>
-<p> <code>-d</code>, <code>--debug</code></p>
-<dl>
-<dd> Enable debug messages.</dd></dl>
-<p> <code>-f</code>, <code>--file</code></p>
-<dl>
-<dd> Send the contents of a file as the message.</dd></dl>
-<p> <code>--help</code></p>
-<dl>
-<dd> Display usage information.</dd></dl>
-<p> <code>-h</code>, <code>--host</code></p>
-<dl>
-<dd> Specify the host to connect to. Defaults to localhost.</dd></dl>
-<p> <code>-i</code>, <code>--id</code></p>
-<dl>
-<dd> The id to use for this client. If not given, defaults to mosquitto_pub_ appended with the process id of the client. Cannot be used at the same time as the <code>--id-prefix</code> argument.</dd></dl>
-<p> <code>-I</code>, <code>--id-prefix</code></p>
-<dl>
-<dd> Provide a prefix that the client id will be built from by appending the process id of the client. This is useful where the broker is using the clientid_prefixes option. Cannot be used at the same time as the <code>--id</code> argument.</dd></dl>
-<p> <code>--insecure</code></p>
-<dl>
-<dd> When using certificate based encryption, this option disables verification of the server hostname in the server certificate. This can be useful when testing initial server configurations but makes it possible for a malicious third party to impersonate your server through DNS spoofing, for example. Use this option in testing <i>only</i>. If you need to resort to using this option in a production environment, your setup is at fault and there is no point using encryption.</dd></dl>
-<p> <code>-k</code>, <code>--keepalive</code></p>
-<dl>
-<dd> The number of seconds between sending PING commands to the broker for the purposes of informing it we are still connected and functioning. Defaults to 60 seconds.</dd></dl>
-<p> <code>--key</code></p>
-<dl>
-<dd> Define the path to a file containing a PEM encoded private key for this client, if required by the server. </dd>
-<p> See also <code>--cert</code>.</dl>
-<p> <code>-l</code>, <code>--stdin-line</code></p>
-<dl>
-<dd> Send messages read from stdin, splitting separate lines into separate messages. Note that blank lines won&#8217;t be sent.</dd></dl>
-<p> <code>-m</code>, <code>--message</code></p>
-<dl>
-<dd> Send a single message from the command line.</dd></dl>
-<p> <code>-n</code>, <code>--null-message</code></p>
-<dl>
-<dd> Send a null (zero length) message.</dd></dl>
-<p> <code>-p</code>, <code>--port</code></p>
-<dl>
-<dd> Connect to the port specified instead of the default 1883.</dd></dl>
-<p> <code>-P</code>, <code>--pw</code></p>
-<dl>
-<dd> Provide a password to be used for authenticating with the broker. Using this argument without also specifying a username is invalid. This requires a broker that supports MQTT v3.1. See also the <code>--username</code> option.</dd></dl>
-<p> <code>--proxy</code></p>
-<dl>
-<dd> Specify a SOCKS5 proxy to connect through. &quot;None&quot; and &quot;username&quot; authentication types are supported. The <code>socks-url</code> must be of the form <code>socks5h://[username[:password]@]host[:port]</code>. The protocol prefix <code>socks5h</code> means that hostnames are resolved by the proxy. The symbols %25, %3A and %40 are URL decoded into %, : and @ respectively, if present in the username or password. </dd>
-<p> If username is not given, then no authentication is attempted. If the port is not given, then the default of 1080 is used. </p>
-<p> More SOCKS versions may be available in the future, depending on demand, and will use different protocol prefixes as described in <code><a href="/docs/linux/man/1-curl/">curl</a></code>(1).</dl>
-<p> <code>--psk</code></p>
-<dl>
-<dd> Provide the hexadecimal (no leading 0x) pre-shared-key matching the one used on the broker to use TLS-PSK encryption support. <code>--psk-identity</code> must also be provided to enable TLS-PSK.</dd></dl>
-<p> <code>--psk-identity</code></p>
-<dl>
-<dd> The client identity to use with TLS-PSK support. This may be used instead of a username if the broker is configured to do so.</dd></dl>
-<p> <code>-q</code>, <code>--qos</code></p>
-<dl>
-<dd> Specify the quality of service to use for the message, from 0, 1 and 2. Defaults to 0.</dd></dl>
-<p> <code>--quiet</code></p>
-<dl>
-<dd> If this argument is given, no runtime errors will be printed. This excludes any error messages given in case of invalid user input (e.g. using <code>--port</code> without a port).</dd></dl>
-<p> <code>-r</code>, <code>--retain</code></p>
-<dl>
-<dd> If retain is given, the message will be retained as a &quot;last known good&quot; value on the broker. See <code><a href="/docs/linux/man/7-mqtt/">mqtt</a></code>(7) for more information.</dd></dl>
-<p> <code>-s</code>, <code>--stdin-file</code></p>
-<dl>
-<dd> Send a message read from stdin, sending the entire content as a single message.</dd></dl>
-<p> <code>-S</code></p>
-<dl>
-<dd> Use SRV lookups to determine which host to connect to. Performs lookups to <code>_mqtt._tcp.&lt;host&gt;</code> when used in conjunction with <code>-h</code>, otherwise uses <code>_mqtt._tcp.&lt;local dns domain&gt;</code>.</dd></dl>
-<p> <code>-t</code>, <code>--topic</code></p>
-<dl>
-<dd> The MQTT topic on which to publish the message. See <code><a href="/docs/linux/man/7-mqtt/">mqtt</a></code>(7) for more information on MQTT topics.</dd></dl>
-<p> <code>--tls-version</code></p>
-<dl>
-<dd> Choose which TLS protocol version to use when communicating with the broker. Valid options are <code>tlsv1.2</code>, <code>tlsv1.1</code> and <code>tlsv1</code>. The default value is <code>tlsv1.2</code>. If the installed version of openssl is too old, only <code>tlsv1</code> will be available. Must match the protocol version used by the broker.</dd></dl>
-<p> <code>-u</code>, <code>--username</code></p>
-<dl>
-<dd> Provide a username to be used for authenticating with the broker. This requires a broker that supports MQTT v3.1. See also the <code>--pw</code> argument.</dd></dl>
-<p> <code>-V</code>, <code>--protocol-version</code></p>
-<dl>
-<dd> Specify which version of the MQTT protocol should be used when connecting to the rmeote broker. Can be <code>mqttv31</code> or <code>mqttv311</code>. Defaults to <code>mqttv31</code>.</dd></dl>
-<p> <code>--will-payload</code></p>
-<dl>
-<dd> Specify a message that will be stored by the broker and sent out if this client disconnects unexpectedly. This must be used in conjunction with <code>--will-topic</code>.</dd></dl>
-<p> <code>--will-qos</code></p>
-<dl>
-<dd> The QoS to use for the Will. Defaults to 0. This must be used in conjunction with <code>--will-topic</code>.</dd></dl>
-<p> <code>--will-retain</code></p>
-<dl>
-<dd> If given, if the client disconnects unexpectedly the message sent out will be treated as a retained message. This must be used in conjunction with <code>--will-topic</code>.</dd></dl>
-<p> <code>--will-topic</code></p>
-<dl>
-<dd> The topic on which to send a Will, in the event that the client disconnects unexpectedly.</dd></dl>
-<h2>WILLS</h2>
-<p> mosquitto_sub can register a message with the broker that will be sent out if it disconnects unexpectedly. See <code><a href="/docs/linux/man/7-mqtt/">mqtt</a></code>(7) for more information. </p>
-<p> The minimum requirement for this is to use <code>--will-topic</code> to specify which topic the will should be sent out on. This will result in a non-retained, zero length message with QoS 0. </p>
-<p> Use the <code>--will-retain</code>, <code>--will-payload</code> and <code>--will-qos</code> arguments to modify the other will parameters.</p>
-<h2>EXAMPLES</h2>
-<p> Publish temperature information to localhost with QoS 1: </p>
-<dl>
-<dd> &bull; mosquitto_pub -t sensors/temperature -m 32 -q 1</dd></dl>
-<p> Publish timestamp and temperature information to a remote host on a non-standard port and QoS 0: </p>
-<dl>
-<dd> &bull; mosquitto_pub -h 192.168.1.1 -p 1885 -t sensors/temperature -m &quot;1266193804 32&quot;</dd></dl>
-<p> Publish light switch status. Message is set to retained because there may be a long period of time between light switch events: </p>
-<dl>
-<dd> &bull; mosquitto_pub -r -t switches/kitchen_lights/status -m &quot;on&quot;</dd></dl>
-<p> Send the contents of a file in two ways: </p>
-<dl>
-<dd> &bull; mosquitto_pub -t my/topic -f ./data</dd></dl>
-<dl>
-<dd> &bull; mosquitto_pub -t my/topic -s &lt; ./data</dd></dl>
-<p> Send parsed electricity usage data from a Current Cost meter, reading from stdin with one line/reading as one message: </p>
-<dl>
-<dd> &bull; read_cc128.pl | mosquitto_pub -t sensors/cc128 -l</dd></dl>
-<h2>FILES</h2>
-<p> $XDG_CONFIG_HOME/mosquitto_pub, $HOME/.config/mosquitto_pub</p>
-<dl>
-<dd> Configuration file for default options.</dd></dl>
-<h2>BUGS</h2>
-<p> <code>mosquitto_pub</code> bug information can be found at <a rel="nofollow" href="https://bugs.eclipse.org/bugs/describecomponents.cgi?product=Mosquitto">https://bugs.eclipse.org/bugs/describecomponents.cgi?product=Mosquitto</a></p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/7-mqtt/">mqtt</a></code>(7), <code><a href="/docs/linux/man/1-mosquitto_sub/">mosquitto_sub</a></code>(1), <code><a href="/docs/linux/man/8-mosquitto/">mosquitto</a></code>(8), <code><a href="/docs/linux/man/3-libmosquitto/">libmosquitto</a></code>(3), <code><a href="/docs/linux/man/7-mosquitto-tls/">mosquitto-tls</a></code>(7)</p>
-<h2>AUTHOR</h2>
-<p> Roger Light &lt;roger [at] atchoo.org&gt; </p>
+<p>mosquitto_pub – an MQTT version 5/3.1.1/3.1 client for publishing simple messages</p> <h2>SYNOPSIS</h2>
+<p>mosquitto_pub [options] -t topic {payload-options}</p><p>options: [auth-options] [connection-options] [misc-options] [mqtt-options] [output-options] [publish-options] [tls-certificate-options | tls-psk-options]</p><p>auth-options: [-u username] [-P password]</p><p>connection-options {[-h hostname] [--unix socket path] [-p port-number] | -L URL} [-A bind-address] [--nodelay] [-S] [--ws] [--proxy socks-url]</p><p>misc-options: [-o config-file]</p><p>mqtt-options: [-c] [-D command identifier value] [-i client-id] [-I client-id-prefix] [-k keepalive-time] [-x session-expiry-interval] [-V protocol-version] [--will-topic topic [--will-payload payload] [--will-qos qos] [--will-retain]]</p><p>output-options: [-d] [--quiet]</p><p>payload-options: -f file | -l | -m message | -n | -s</p><p>publish-options: [-q message-QoS] [-r] [--repeat count] [--repeat-delay seconds]</p><p>tls-certificate-options: [--no-tls] {--cafile file | --capath dir} [--tls-use-os-certs] [--cert file] [--key file] [--ciphers ciphers] [--insecure] [--tls-alpn protocol] [--tls-keylog file] [--tls-version version] [--tls-engine engine] [--keyform {pem | engine}] [--tls-engine-kpass-sha1 kpass-sha1]</p><p>tls-psk-options: --psk hex-key --psk-identity identity [--ciphers ciphers] [--tls-version version]</p><p>mosquitto_pub [--help]</p><h2>DESCRIPTION</h2>
+<p><b>mosquitto_pub</b> is a simple MQTT version 5/3.1.1 client that will publish a single message on a topic and exit.</p> <h2>ENCRYPTED CONNECTIONS</h2>
+<p>This client supports TLS encrypted connections. It is strongly recommended that you use an encrypted connection for anything more than the most basic setup.</p>
+<p>To enable TLS connections when using x509 certificates, one of either <b>--cafile</b> or <b>--capath</b> can be provided as an option.</p>
+<p>Alternatively, if the <b>-p 8883</b> option is used then the OS provided certificates will be loaded and neither <b>--cafile</b> or <b>--capath</b> are needed.</p>
+<p>To enable TLS connections when using TLS-PSK, you must use the <b>--psk</b> and the <b>--psk-identity</b> options.</p> <h2>OPTIONS</h2>
+<p>There are three ways to provide options to mosquitto_pub: the default config file, a specified config file, or options on the command line.</p> <h3>Default Config File</h3>
+<p>The default config file is located at <b>$XDG_CONFIG_HOME/mosquitto_pub</b> or <b>$HOME/.config/mosquitto_pub</b> on POSIX systems, or <b>%USERPROFILE%\mosquitto_pub</b> on Windows.</p>
+<p>The contents of the config file should consist of options, one per line in the format: <b>-option </b><b></b><i>value</i>. If options are also specified on the command line, those options will override the same options set in the config file. The exceptions to this are the message type options, of which only one can be specified. Note also that currently some options cannot be negated, e.g. <b>-S</b>. TLS encryption options can be negated with the <b>--no-tls</b> option.</p>
+<p>Config file lines that have a <b>#</b> as the first character are treated as comments and not processed any further.</p>
+<p>It is suggested that config files are primarily used for authentication purposes. Use of a config file allows you to authenticate without the need to show the username and password on the command line.</p> <h3>Config File</h3>
+<p>Available from version 2.1.</p>
+<p>A config file can be specified on the command line using <b>-o </b><b></b><i>config-file</i>. If the <b>-o</b> option is used, the default config file will not be loaded.</p>
+<p>The format is the same as for the default config file.</p> <h3>The options</h3>
+<p><b>-A</b></p>
+<p>Bind the outgoing connection to a local ip address/hostname. Use this argument if you need to restrict network communication to a particular interface.</p>
+<p><b>-c</b>, <b>--disable-clean-session</b></p>
+<p>Disable 'clean session' / enable persistent client mode. When this argument is used, the broker will be instructed not to clean existing sessions for the same client id when the client connects, and sessions will never expire when the client disconnects. MQTT v5 clients can change their session expiry interval with the <b>-x</b> argument.</p><p>When a session is persisted on the broker, the subscriptions for the client will be maintained after it disconnects, along with subsequent QoS 1 and QoS 2 messages that arrive. When the client reconnects and does not clean the session, it will receive all of the queued messages.</p>
+<p>If using this option, the client id must be set manually with <b>--id</b>.</p> <p><b>--cafile</b></p>
+<p>Define the path to a file containing PEM encoded CA certificates that are trusted. Used to enable SSL communication.</p><p>See also <b>--capath</b></p> <p><b>--capath</b></p>
+<p>Define the path to a directory containing PEM encoded CA certificates that are trusted. Used to enable SSL communication.</p><p>For <b>--capath</b> to work correctly, the certificate files must have &quot;.crt&quot; as the file ending and you must run &quot;openssl rehash &lt;path to capath&gt;&quot; each time you add/remove a certificate.</p>
+<p>See also <b>--cafile</b></p> <p><b>--cert</b></p>
+<p>Define the path to a file containing a PEM encoded certificate for this client, if required by the server.</p><p>See also <b>--key</b> and the Encrypted Connections section.</p> <p><b>--ciphers</b></p>
+<p>An openssl compatible list of TLS ciphers to support in the client. See <b>ciphers</b>(1) for more information.</p>
+<p><b>-d</b>, <b>--debug</b></p>
+<p>Enable debug messages.</p>
+<p><b>-D</b>, <b>--property</b></p>
+<p>Set MQTT v5 properties for with this client. If you use this option, the client will be set to be an MQTT v5 client. This option has two forms:</p><p><b>-D command identifier value</b></p>
+<p><b>-D command identifier name value</b></p>
+<p><b>command</b> is the MQTT command/packet identifier and can be one of CONNECT, PUBLISH, PUBACK, PUBREC, PUBCOMP, SUBSCRIBE, UNSUBSCRIBE, DISCONNECT, AUTH, or WILL. The properties available for each command are listed in the Properties section.</p>
+<p><b>identifier</b> is the name of the property to add. This is as described in the specification, but with '-' as a word separator. For example: <b>payload-format-indicator</b>. More details are in the Properties section.</p>
+<p><b>value</b> is the value of the property to add, with a data type that is property specific.</p>
+<p><b>name</b> is only used for the <b>user-property</b> property as the first of the two strings in the string pair. In that case, <b>value</b> is the second of the strings in the pair.</p> <p><b>-f</b>, <b>--file</b></p>
+<p>Send the contents of a file as the message.</p>
+<p><b>--help</b></p>
+<p>Display usage information.</p>
+<p><b>-h</b>, <b>--host</b></p>
+<p>Specify the host to connect to. Defaults to localhost.</p>
+<p><b>-i</b>, <b>--id</b></p>
+<p>The id to use for this client. If not given, a client id will be generated depending on the MQTT version being used. For v3.1.1/v3.1, the client generates a client id in the format <b>mosq-XXXXXXXXXXXXXXXXXX</b>, where the <b>X</b> are replaced with random alphanumeric characters. For v5.0, the client sends a zero length client id, and the server will generate a client id for the client.</p>
+<p><b>-I</b>, <b>--id-prefix</b></p>
+<p>Provide a prefix that the client id will be built from by appending the process id of the client. This is useful where the broker is using the clientid_prefixes option. Cannot be used at the same time as the <b>--id</b> argument.</p>
+<p><b>--insecure</b></p>
+<p>When using certificate based encryption, this option disables verification of the server hostname in the server certificate. This can be useful when testing initial server configurations but makes it possible for a malicious third party to impersonate your server through DNS spoofing, for example. Use this option in testing only. If you need to resort to using this option in a production environment, your setup is at fault and there is no point using encryption.</p>
+<p><b>-k</b>, <b>--keepalive</b></p>
+<p>The number of seconds between sending PING commands to the broker for the purposes of informing it we are still connected and functioning. Defaults to 60 seconds.</p>
+<p><b>--key</b></p>
+<p>Define the path to a file containing a PEM encoded private key for this client, carrying out mutual TLS with the server.</p><p>See also <b>--cert</b> and the Encrypted Connections section.</p> <p><b>--keyform</b></p>
+<p>Specifies the type of private key in use when making TLS connections.. This can be &quot;pem&quot; or &quot;engine&quot;. This parameter is useful when a TPM module is being used and the private key has been created with it. Defaults to &quot;pem&quot;, which means normal private key files are used.</p><p>See also <b>--tls-engine</b>.</p> <p><b>-L</b>, <b>--url</b></p>
+<p>Specify specify user, password, hostname, port and topic at once as a URL. The URL must be in the form: mqtt(s)://[username[:password]@]host[:port]/topic or ws(s)://[username[:password]@]host[:port]/path</p><p>Depending on the scheme, the port will default to different values. mqtt:// - 1883, mqtts:// - 8883, ws:// - 80, wss:// - 443.</p> <p><b>-l</b>, <b>--stdin-line</b></p>
+<p>Send messages read from stdin, splitting separate lines into separate messages.</p>
+<p><b>-m</b>, <b>--message</b></p>
+<p>Send a single request message from the command line.</p>
+<p><b>-n</b>, <b>--null-message</b></p>
+<p>Send a null (zero length) message.</p>
+<p><b>--nodelay</b></p>
+<p>Disable Nagle's algorithm for the socket. This means that latency of sent messages is reduced, which is particularly noticeable for small, reasonably infrequent messages. Using this option may result in more packets being sent than would normally be necessary.</p>
+<p><b>--no-tls</b></p>
+<p>Available from version 2.1.</p><p>Disable all use of TLS encryption. This is useful if you specify TLS options in a configuration file but want to disable those options. It also stops the automatic use of TLS when connecting to port 8883.</p> <p><b>-o</b> <i>config-file</i></p>
+<p>Available from version 2.1.</p><p>Load options from a config file. See the Default Config File and Config File sections at the start of the Options section.</p> <p><b>-p</b>, <b>--port</b></p>
+<p>Connect to the port specified. If not given, the default of 1883 for plain MQTT or 8883 for MQTT over TLS will be used.</p>
+<p><b>-P</b>, <b>--pw</b></p>
+<p>Provide a password to be used for authenticating with the broker. Using this argument without also specifying a username is invalid when using MQTT v3.1 or v3.1.1.</p><p>See also the <b>--username</b> option.</p> <p><b>--proxy</b></p>
+<p>Specify a SOCKS5 proxy to connect through. &quot;None&quot; and &quot;username&quot; authentication types are supported. The <b>socks-url</b> must be of the form <b>socks5h://[username[:password]@]host[:port]</b>. The protocol prefix <b>socks5h</b> means that hostnames are resolved by the proxy. The symbols %25, %3A and %40 are URL decoded into %, : and @ respectively, if present in the username or password.</p><p>If username is not given, then no authentication is attempted. If the port is not given, then the default of 1080 is used.</p>
+<p>If the host is given as an IPv6 address, it must be enclosed in square brackets, e.g. <b>socks5h://[::1]:1080</b>. Note that square brackets have special meaning in some shells, so the proxy url may need quoting in double or single quotes.</p>
+<p>More SOCKS versions may be available in the future, depending on demand, and will use different protocol prefixes as described in <b><a href="/docs/linux/man/1-curl/">curl</a></b>(1).</p> <p><b>--psk</b></p>
+<p>Provide the hexadecimal (no leading 0x) pre-shared-key matching the one used on the broker to use TLS-PSK encryption support. <b>--psk-identity</b> must also be provided to enable TLS-PSK.</p>
+<p><b>--psk-identity</b></p>
+<p>The client identity to use with TLS-PSK support. This may be used instead of a username if the broker is configured to do so.</p>
+<p><b>-q</b>, <b>--qos</b></p>
+<p>Specify the quality of service to use for the message, from 0, 1 and 2. Defaults to 0.</p>
+<p><b>--quiet</b></p>
+<p>If this argument is given, no runtime errors will be printed. This excludes any error messages given in case of invalid user input (e.g. using <b>--port</b> without a port).</p>
+<p><b>-r</b>, <b>--retain</b></p>
+<p>If retain is given, the message will be retained as a &quot;last known good&quot; value on the broker. See <b><a href="/docs/linux/man/7-mqtt/">mqtt</a></b>(7) for more information. Note that zero length payloads are never retained. If you send a zero length payload retained message it will clear any retained message on the topic.</p>
+<p><b>--repeat</b></p>
+<p>If the publish mode is<b>-m</b>, <b>-f</b>, or <b>-s</b> (i.e. the modes where only a single message is sent), then <b>--repeat</b> can be used to specify that the message will be published multiple times.</p><p>See also <b>--repeat-delay</b>.</p> <p><b>--repeat-delay</b></p>
+<p>If using <b>--repeat</b>, then the default behaviour is to publish repeated messages as soon as the previous message is delivered. Use <b>--repeat-delay</b> to specify the number of seconds to wait after the previous message was delivered before publishing the next. Does not need to be an integer number of seconds.</p><p>Note that there is no guarantee as to the actual interval between messages, this option simply defines the minimum time from delivery of one message to the start of the publish of the next.</p> <p><b>-s</b>, <b>--stdin-file</b></p>
+<p>Send a request message read from stdin, sending the entire content as a single message.</p>
+<p><b>-S</b></p>
+<p>Use SRV lookups to determine which host to connect to. Performs lookups to <b>_mqtt._tcp.&lt;host&gt;</b> when used in conjunction with <b>-h</b>, otherwise uses <b>_mqtt._tcp.&lt;local dns domain&gt;</b>.</p>
+<p><b>-t</b>, <b>--topic</b></p>
+<p>The MQTT topic on which to publish the message. See <b><a href="/docs/linux/man/7-mqtt/">mqtt</a></b>(7) for more information on MQTT topics.</p>
+<p><b>--tls-alpn</b></p>
+<p>Provide a protocol to use when connecting to a broker that has multiple protocols available on a single port, e.g. MQTT and WebSockets.</p>
+<p><b>--tls-engine</b></p>
+<p>A valid openssl engine id. These can be listed with the <b>openssl engine</b> command.</p><p>See also <b>--keyform</b>.</p> <p><b>--tls-engine-kpass-sha1</b></p>
+<p>SHA1 of the private key password when using an TLS engine. Some TLS engines such as the TPM engine may require the use of a password in order to be accessed. This option allows a hex encoded SHA1 hash of the password to the engine directly, instead of the user being prompted for the password.</p><p>See also <b>--tls-engine</b>.</p> <p><b>--tls-keylog</b> <i>file</i></p>
+<p>Available from version 2.1.</p><p>Log TLS connection information to <i>file</i>. This option allows tools such as <b>tcpdump</b>, <b>wireshark</b> and <b>mqttshark</b> to decrypt TLS traffic and inspect the MQTT traffic. In Wireshark this can be done by setting the <b>(Pre)-Master-Secret log filename</b> option for the <b>Transport Layer Security</b> protocol.</p>
+<p>This option should be used for debugging only, it must not be used in production.</p> <p><b>--tls-use-os-certs</b></p>
+<p>If used, this will load and trust the OS provided CA certificates. This can be used in conjunction with <b>--cafile</b> and <b>--capath</b> and can be used on its own to enable TLS mode. This will be set by default if <b>-L mqtts://...</b> is used, or if port is 8883 and no other certificate options are used.</p>
+<p><b>--tls-version</b></p>
+<p>Choose which TLS protocol version to use when communicating with the broker. Valid options are <b>tlsv1.3</b> and <b>tlsv1.2</b>. The default value is <b>tlsv1.2</b>. Must match the protocol version used by the broker.</p>
+<p><b>-u</b>, <b>--username</b></p>
+<p>Provide a username to be used for authenticating with the broker.</p><p>See also the <b>--pw</b> argument.</p> <p><b>--unix</b></p>
+<p>Connect to a broker through a local unix domain socket instead of a TCP socket. This is a replacement for <b>-h</b> and <b>-L</b>. For example: <b>mosquitto_pub --unix /tmp/mosquitto.sock ...</b></p><p>See the <b>socket_domain</b> option in <b><a href="/docs/linux/man/5-mosquitto-conf/">mosquitto.conf</a></b>(5) to configure Mosquitto to listen on a unix socket.</p> <p><b>-V</b>, <b>--protocol-version</b></p>
+<p>Specify which version of the MQTT protocol should be used when connecting to the remote broker. Can be <b>5</b>, <b>311</b>, <b>31</b>, or the more verbose <b>mqttv5</b>, <b>mqttv311</b>, or <b>mqttv31</b>. Defaults to <b>311</b>.</p>
+<p><b>--will-payload</b></p>
+<p>Specify a message that will be stored by the broker and sent out if this client disconnects unexpectedly. This must be used in conjunction with <b>--will-topic</b>.</p>
+<p><b>--will-qos</b></p>
+<p>The QoS to use for the Will. Defaults to 0. This must be used in conjunction with <b>--will-topic</b>.</p>
+<p><b>--will-retain</b></p>
+<p>If given, if the client disconnects unexpectedly the message sent out will be treated as a retained message. This must be used in conjunction with <b>--will-topic</b>.</p>
+<p><b>--will-topic</b></p>
+<p>The topic on which to send a Will, in the event that the client disconnects unexpectedly.</p>
+<p><b>--ws</b></p>
+<p>Connect using WebSockets instead of plain TCP.</p>
+<p><b>-x</b></p>
+<p>Set the session-expiry-interval property on the CONNECT packet. If you use this option, the client will be set to be an MQTT v5 client. Set to 0-4294967294 to specify the session will expire in that many seconds after the client disconnects, or use -1, 4294967295, or ∞ for a session that does not expire. Defaults to -1 if -c is also given, or 0 if -c not given.</p><p>If the session is set to never expire, either with -x or -c, then a client id must be provided.</p> <h2>WILLS</h2>
+<p>The client can register a message with the broker that will be sent out if it disconnects unexpectedly. See <b><a href="/docs/linux/man/7-mqtt/">mqtt</a></b>(7) for more information.</p>
+<p>The minimum requirement for this is to use <b>--will-topic</b> to specify which topic the will should be sent out on. This will result in a non-retained, zero length message with QoS 0.</p>
+<p>Use the <b>--will-retain</b>, <b>--will-payload</b> and <b>--will-qos</b> arguments to modify the other will parameters.</p> <h2>PROPERTIES</h2>
+<p>The <b>-D</b> / <b>--property</b> option allows adding properties to different stages of the mosquitto_pub run. The properties supported for each command are as follows:</p> <h3>Connect</h3>
+<p>•<b>authentication-data</b> (binary data - note treated as a string)</p>
+
+<p>•<b>authentication-method</b> (UTF-8 string pair)</p>
+
+<p>•<b>maximum-packet-size</b> (32-bit unsigned integer)</p>
+
+<p>•<b>receive-maximum</b> (16-bit unsigned integer)</p>
+
+<p>•<b>request-problem-information</b> (8-bit unsigned integer)</p>
+
+<p>•<b>request-response-information</b> (8-bit unsigned integer)</p>
+
+<p>•<b>session-expiry-interval</b> (32-bit unsigned integer, note use <b>-x</b> instead)</p>
+
+<p>•<b>topic-alias-maximum</b> (16-bit unsigned integer)</p>
+
+<p>•<b>user-property</b> (UTF-8 string pair)</p> <h3>Publish</h3>
+<p>•<b>content-type</b> (UTF-8 string)</p>
+
+<p>•<b>correlation-data</b> (binary data - note treated as a string)</p>
+
+<p>•<b>message-expiry-interval</b> (32-bit unsigned integer)</p>
+
+<p>•<b>payload-format-indicator</b> (8-bit unsigned integer)</p>
+
+<p>•<b>response-topic</b> (UTF-8 string)</p>
+
+<p>•<b>topic-alias</b> (16-bit unsigned integer)</p>
+
+<p>•<b>user-property</b> (UTF-8 string pair)</p> <h3>Disconnect</h3>
+<p>•<b>session-expiry-interval</b> (32-bit unsigned integer)</p>
+
+<p>•<b>user-property</b> (UTF-8 string pair)</p> <h3>Will properties</h3>
+<p>•<b>content-type</b> (UTF-8 string)</p>
+
+<p>•<b>correlation-data</b> (binary data - note treated as a string)</p>
+
+<p>•<b>message-expiry-interval</b> (32-bit unsigned integer)</p>
+
+<p>•<b>payload-format-indicator</b> (8-bit unsigned integer)</p>
+
+<p>•<b>response-topic</b> (UTF-8 string)</p>
+
+<p>•<b>user-property</b> (UTF-8 string pair)</p>
+
+<p>•<b>will-delay-interval</b> (32-bit unsigned integer)</p> <h2>EXIT STATUS</h2>
+<p>Zero on success, or non-zero on error. If the connection is refused by the broker at the MQTT level, then the exit code is the CONNACK reason code. If another error occurs, the exit code is a libmosquitto return value.</p>
+<p>MQTT v3.1.1 CONNACK codes:</p>
+
+<p>•<b>0</b> Success</p>
+
+<p>•<b>1</b> Connection refused: Bad protocol version</p>
+
+<p>•<b>2</b> Connection refused: Identifier rejected</p>
+
+<p>•<b>3</b> Connection refused: Server unavailable</p>
+
+<p>•<b>4</b> Connection refused: Bad username/password</p>
+
+<p>•<b>5</b> Connection refused: Not authorized</p>
+<p>MQTT v5 CONNACK codes:</p>
+
+<p>•<b>0</b> Success</p>
+
+<p>•<b>128</b> Unspecified error</p>
+
+<p>•<b>129</b> Malformed packet</p>
+
+<p>•<b>130</b> Protocol error</p>
+
+<p>•<b>131</b> Implementation specific error</p>
+
+<p>•<b>132</b> Unsupported protocol version</p>
+
+<p>•<b>133</b> Client ID not valid</p>
+
+<p>•<b>134</b> Bad username or password</p>
+
+<p>•<b>135</b> Not authorized</p>
+
+<p>•<b>136</b> Server unavailable</p>
+
+<p>•<b>137</b> Server busy</p>
+
+<p>•<b>138</b> Banned</p>
+
+<p>•<b>139</b> Server shutting down</p>
+
+<p>•<b>140</b> Bad authentication method</p>
+
+<p>•<b>141</b> Keep alive timeout</p>
+
+<p>•<b>142</b> Session taken over</p>
+
+<p>•<b>143</b> Topic filter invalid</p>
+
+<p>•<b>144</b> Topic name invalid</p>
+
+<p>•<b>147</b> Receive maximum exceeded</p>
+
+<p>•<b>148</b> Topic alias invalid</p>
+
+<p>•<b>149</b> Packet too large</p>
+
+<p>•<b>148</b> Message rate too high</p>
+
+<p>•<b>151</b> Quota exceeded</p>
+
+<p>•<b>152</b> Administrative action</p>
+
+<p>•<b>153</b> Payload format invalid</p>
+
+<p>•<b>154</b> Retain not supported</p>
+
+<p>•<b>155</b> QoS not supported</p>
+
+<p>•<b>156</b> Use another server</p>
+
+<p>•<b>157</b> Server moved</p>
+
+<p>•<b>158</b> Shared subscriptions not supported</p>
+
+<p>•<b>159</b> Connection rate exceeded</p>
+
+<p>•<b>160</b> Maximum connect time</p>
+
+<p>•<b>161</b> Subscription IDs not supported</p>
+
+<p>•<b>162</b> Wildcard subscriptions not supported</p>
+<p>Other codes:</p>
+
+<p>•<b>27</b> Timed out waiting for message</p> <h2>EXAMPLES</h2>
+<p>Publish temperature information to localhost with QoS 1:</p>
+
+<p>•mosquitto_pub -t sensors/temperature -m 32 -q 1</p>
+<p>Publish timestamp and temperature information to a remote host on a non-standard port and QoS 0:</p>
+
+<p>•mosquitto_pub -h 192.168.1.1 -p 1885 -t sensors/temperature -m &quot;1266193804 32&quot;</p>
+<p>Publish light switch status. Message is set to retained because there may be a long period of time between light switch events:</p>
+
+<p>•mosquitto_pub -r -t switches/kitchen_lights/status -m &quot;on&quot;</p>
+<p>Send the contents of a file in two ways:</p>
+
+<p>•mosquitto_pub -t my/topic -f ./data</p>
+
+<p>•mosquitto_pub -t my/topic -s &lt; ./data</p>
+<p>Send parsed electricity usage data from a Current Cost meter, reading from stdin with one line/reading as one message:</p>
+
+<p>•read_cc128.pl | mosquitto_pub -t sensors/cc128 -l</p>
+<p>Power on an appliance using zigbee2mqtt and an appropriately configured power socket:</p>
+
+<p>•mosquitto_pub -t zigbee2mqtt/power-microwave/set -m '{&quot;state&quot;:&quot;ON&quot;}'</p> <h2>FILES</h2>
+<p>$XDG_CONFIG_HOME/mosquitto_pub, $HOME/.config/mosquitto_pub, $HOME/snap/mosquitto/current/.config/mosquitto_pub (for snap installs)</p>
+<p>Configuration file for default options.</p> <h2>BUGS</h2>
+<p><b>mosquitto</b> bug information can be found at <b>https://github.com/eclipse-mosquitto/mosquitto/issues</b></p> <h2>SEE ALSO</h2>
+<p><b>mosquitto</b>(7), <b><a href="/docs/linux/man/7-mqtt/">mqtt</a></b>(7), <b>mosquitto_rr</b>(1), <b><a href="/docs/linux/man/1-mosquitto_sub/">mosquitto_sub</a></b>(1), <b><a href="/docs/linux/man/8-mosquitto/">mosquitto</a></b>(8), <b><a href="/docs/linux/man/3-libmosquitto/">libmosquitto</a></b>(3), <b><a href="/docs/linux/man/7-mosquitto-tls/">mosquitto-tls</a></b>(7)</p> <h2>AUTHOR</h2>
+<p>Roger Light &lt;roger@atchoo.org&gt;</p>

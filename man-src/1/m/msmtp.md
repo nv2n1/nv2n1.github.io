@@ -8,311 +8,293 @@ url: "/docs/linux/man/1-msmtp/"
 description: "msmtp – An SMTP client"
 ---
 
-<p> msmtp &#8211; An SMTP client</p>
-<h2>SYNOPSIS</h2>
-<dl>
-<dt>Sendmail mode (default):</dt>
-<dd> <code>msmtp</code> [option&#8230;] [&#8211;] recipient&#8230;<br/>
- <code>msmtp</code> [option&#8230;] -t [&#8211;] [recipient&#8230;]</dd>
-<dt>Server information mode:</dt>
-<dd> <code>msmtp</code> [option&#8230;] --serverinfo</dd>
-<dt>Remote Message Queue Starting mode:</dt>
-<dd> <code>msmtp</code> [option&#8230;] --rmqs=<i>host</i>|<i>@domain</i>|<i>#queue</i></dd></dl>
-<h2>DESCRIPTION</h2>
-<p> In the default sendmail mode, msmtp reads a mail from standard input and sends it to an SMTP server for delivery.<br/>
- In server information mode, msmtp prints information about an SMTP server.<br/>
- In Remote Message Queue Starting mode, msmtp sends a Remote Message Queue Starting request for a host, domain, or queue to an SMTP server.</p>
-<h2>EXIT STATUS</h2>
-<p> The standard sendmail exit status codes are used, as defined in sysexits.h.</p>
-<h2>OPTIONS</h2>
-<p> Options override configuration file settings.<br/>
- They are compatible with sendmail where appropriate.</p>
-<dl>
-<dt><code>General options</code></dt>
-<dl>
-<dl>
-<dt>--version</dt>
-<dd> Print version information. This includes information about the library used for TLS/SSL support (if any), the library used for authentication, the authentication mechanisms supported by this library, and the default locations of the system and user configuration files.</dd>
-<dt>--help</dt>
-<dd> Print help.</dd>
-<dt>-P, --pretend</dt>
-<dd> Print the configuration settings that would be used, but do not take further action. An asterisk (`*&#8217;) will be printed instead of your password.</dd>
-<dt>-v, -d, --debug</dt>
-<dd> Print lots of debugging information, including the whole conversation with the SMTP server. Be careful with this option: the (potentially dangerous) output will not be sanitized, and your password may get printed in an easily decodable format!</dd></dl>
+<p>msmtp – An SMTP client</p> <h2>SYNOPSIS</h2>
+<dl> 
+<dt>Sendmail mode (default):</dt> 
+<dd><b>msmtp</b> [option...] [--] recipient... <br/> <b>msmtp</b> [option...] -t [--] [recipient...]</dd> 
+<dt>Configuration mode:</dt> 
+<dd><b>msmtp</b> --configure &lt;mailaddress&gt;</dd> 
+<dt>Server information mode:</dt> 
+<dd><b>msmtp</b> [option...] --serverinfo</dd> 
+<dt>Remote Message Queue Starting mode:</dt> 
+<dd><b>msmtp</b> [option...] --rmqs=<i>host</i>|<i>@domain</i>|<i>#queue</i></dd>
+</dl><h2>DESCRIPTION</h2>
+<p>In the default sendmail mode, msmtp reads a mail from standard input and sends it to an SMTP server for delivery. <br/> In server information mode, msmtp prints information about an SMTP server. <br/> In Remote Message Queue Starting mode, msmtp sends a Remote Message Queue Starting request for a host, domain, or queue to an SMTP server.</p> <h2>EXIT STATUS</h2>
+<p>The standard sendmail exit status codes are used, as defined in sysexits.h.</p> <h2>OPTIONS</h2>
+<p>Options override configuration file settings. <br/> They are compatible with sendmail where appropriate.</p>
+<dl> 
+<dt><b>General options</b></dt> 
+
+</dl> <dl> 
+<dt>--version</dt> 
+<dd>Print version information, including information about the libraries used.</dd> 
+<dt>--help</dt> 
+<dd>Print help.</dd> 
+<dt>-P, --pretend</dt> 
+<dd>Print the configuration settings that would be used, but do not take further action. An asterisk (`*') will be printed instead of your password.</dd> 
+<dt>-v, -d, --debug</dt> 
+<dd>Print lots of debugging information, including the whole conversation with the SMTP server. Be careful with this option: the (potentially dangerous) output will not be sanitized, and your password may get printed in an easily decodable format!</dd>
+</dl> <dl> 
+<dt><b>Changing the mode of operation</b></dt> 
+
+</dl> <dl> 
+<dt>--configure=<i>mailaddress</i></dt> 
+<dd>Generate a configuration for the given mail address and print it. This can be modified or copied unchanged to the configuration file. Note that this only works for mail domains that publish appropriate SRV records; see RFC 8314.</dd> 
+<dt>-S, --serverinfo</dt> 
+<dd>Print information about the SMTP server and exit. This includes information about supported features (mail size limit, authentication, TLS, DSN, ...) and about the TLS certificate (if TLS is active).</dd> 
+<dt>--rmqs=(<i>host</i>|<i>@domain</i>|<i>#queue</i>)</dt> 
+<dd>Send a Remote Message Queue Starting request for the given host, domain, or queue to the SMTP server and exit.</dd>
+</dl> <dl> 
+<dt><b>Configuration options</b></dt> 
+
+</dl> <dl> 
+<dt>-C, --file=<i>filename</i></dt> 
+<dd>Use the given file instead of ~/.msmtprc or $XDG_CONFIG_HOME/msmtp/config as the user configuration file.</dd> 
+<dt>-a, --account=<i>account_name</i></dt> 
+<dd>Use the given account instead of the account named &quot;default&quot;. The settings of this account may be changed with command line options. This option cannot be used together with the <b>--host</b> option.</dd> 
+<dt>--host=<i>hostname</i></dt> 
+<dd>Use this SMTP server with settings from the command line; do not use any configuration file data. This option cannot be used together with the <b>--account</b> option.</dd> 
+<dt>--port=<i>number</i></dt> 
+<dd>Set the port number to connect to. See the <b>port</b> command.</dd> 
+<dt>--source-ip=[<i>IP</i>]</dt> 
+<dd>Set or unset an IP address to bind the socket to. See the <b>source_ip</b> command.</dd> 
+<dt>--proxy-host=[<i>IP</i>|<i>hostname</i>]</dt> 
+<dd>Set or unset a SOCKS proxy to use. See the <b>proxy_host</b> command.</dd> 
+<dt>--proxy-port=[<i>number</i>]</dt> 
+<dd>Set or unset a port number for the proxy host. See the <b>proxy_port</b> command.</dd> 
+<dt>--socket=[<i>socketname</i>]</dt> 
+<dd>Set or unset a local unix domain socket name to connect to. See the <b>socket</b> command.</dd> 
+<dt>--timeout=(<i>off</i>|<i>seconds</i>)</dt> 
+<dd>Set or unset a network timeout, in seconds. See the <b>timeout</b> command.</dd> 
+<dt>--protocol=(<i>smtp</i>|<i>lmtp</i>)</dt> 
+<dd>Set the protocol. See the <b>protocol</b> command.</dd> 
+<dt>--domain=[<i>string</i>]</dt> 
+<dd>Set the argument of the SMTP EHLO (or LMTP LHLO) command, and the domain part for the Message-ID header. See the <b>domain</b> command.</dd> 
+<dt>--auth[=(<i>on</i>|<i>off</i>|<i>method</i>)]</dt> 
+<dd>Enable or disable authentication and optionally choose the method. See the <b>auth</b> command.</dd> 
+<dt>--user=<i>[username]</i></dt> 
+<dd>Set or unset the user name for authentication. See the <b>user</b> command.</dd> 
+<dt>--passwordeval=[<i>cmd</i>]</dt> 
+<dd>Evaluate password for authentication. See the <b>passwordeval</b> command.</dd> 
+<dt>--tls[=(<i>on</i>|<i>off</i>)]</dt> 
+<dd>Enable or disable TLS/SSL. See the <b>tls</b> command.</dd> 
+<dt>--tls-starttls[=(<i>on</i>|<i>off</i>)]</dt> 
+<dd>Enable or disable STARTTLS for TLS. See the <b>tls_starttls</b> command.</dd> 
+<dt>--tls-trust-file=[<i>file</i>]</dt> 
+<dd>Set or unset a trust file for TLS. See the <b>tls_trust_file</b> command.</dd> 
+<dt>--tls-crl-file=[<i>file</i>]</dt> 
+<dd>Deprecated. Set or unset a certificate revocation list (CRL) file for TLS. See the <b>tls_crl_file</b> command.</dd> 
+<dt>--tls-fingerprint=[<i>fingerprint</i>]</dt> 
+<dd>Set or unset the fingerprint of a trusted TLS certificate. See the <b>tls_fingerprint</b> command.</dd> 
+<dt>--tls-key-file=[<i>file</i>]</dt> 
+<dd>Set or unset a key file for TLS. See the <b>tls_key_file</b> command.</dd> 
+<dt>--tls-cert-file=[<i>file</i>]</dt> 
+<dd>Set or unset a cert file for TLS. See the <b>tls_cert_file</b> command.</dd> 
+<dt>--tls-certcheck[=(<i>on</i>|<i>off</i>)]</dt> 
+<dd>Enable or disable server certificate checks for TLS. See the <b>tls_certcheck</b> command.</dd> 
+<dt>--tls-priorities=[<i>priorities</i>]</dt> 
+<dd>Set or unset TLS priorities. See the <b>tls_priorities</b> command.</dd> 
+<dt>--tls-host-override=[<i>host</i>]</dt> 
+<dd>Set or unset override for TLS host verification. See the <b>tls_host_override</b> command.</dd> 
+<dt>--tls-min-dh-prime-bits=[<i>bits</i>]</dt> 
+<dd>Deprecated, use --tls-priorities instead. Set or unset minimum bit size of the Diffie-Hellman (DH) prime. See the <b>tls_min_dh_prime_bits</b> command.</dd>
+</dl> <dl> 
+<dt><b>Options specific to sendmail mode</b></dt> 
+
+</dl> <dl> 
+<dt>-f, --from=<i>address</i></dt> 
+<dd>Set the envelope-from address. <br/> If no account was chosen yet (with <b>--account</b> or <b>--host</b>), this option will choose the first account that has the given envelope-from address (set with the <b>from</b> command). If no such account is found, &quot;default&quot; is used. <br/> See the <b>from</b> and <b>allow_from_override</b> commands.</dd> 
+<dt>-N, --dsn-notify=(<i>off</i>|<i>cond</i>)</dt> 
+<dd>Set or unset DSN notification conditions. See the <b>dsn_notify</b> command.</dd> 
+<dt>-R, --dsn-return=(<i>off</i>|<i>ret</i>)</dt> 
+<dd>Set or unset the DSN notification amount. See the <b>dsn_return</b> command. Note that <i>hdrs</i> is accepted as an alias for <i>headers</i> to be compatible with sendmail.</dd> 
+<dt>--set-from-header[=(<i>auto</i>|<i>on</i>|<i>off</i>)]</dt> 
+<dd>Set From header handling. See the <b>set_from_header</b> command.</dd> 
+<dt>--set-date-header[=(<i>auto</i>|<i>off</i>)]</dt> 
+<dd>Set Date header handling. See the <b>set_date_header</b> command.</dd> 
+<dt>--set-msgid-header[=(<i>auto</i>|<i>off</i>)]</dt> 
+<dd>Set Message-ID header handling. See the <b>set_msgid_header</b> command.</dd> 
+<dt>--set-to-header[=(<i>on</i>|<i>off</i>|<i>undisclosed_recipients</i>)]</dt> 
+<dd>Set To header handling. See the <b>set_to_header</b> command.</dd> 
+<dt>--remove-bcc-headers[=(<i>on</i>|<i>off</i>)]</dt> 
+<dd>Enable or disable the removal of Bcc headers. See the <b>remove_bcc_headers</b> command.</dd> 
+<dt>-X, --logfile=[<i>file</i>]</dt> 
+<dd>Set or unset the log file. See the <b>logfile</b> command.</dd> 
+<dt>--logfile-time-format=[<i>fmt</i>]</dt> 
+<dd>Set or unset the log file time format. See the <b>logfile_time_format</b> command.</dd> 
+<dt>--syslog[=(<i>on</i>|<i>off</i>|<i>facility</i>)]</dt> 
+<dd>Enable or disable syslog logging. See the <b>syslog</b> command.</dd> 
+<dt>-t, --read-recipients</dt> 
+<dd>Read recipient addresses from the To, Cc, and Bcc headers of the mail in addition to the recipients given on the command line. If any Resent- headers are present, then the addresses from any Resent-To, Resent-Cc, and Resent-Bcc headers in the first block of Resent- headers are used instead.</dd> 
+<dt>--read-envelope-from</dt> 
+<dd>Read the envelope from address from the From header of the mail, or from Resent-From if such a header is present and appears before any From header. Note that you can also use the pattern %F in the envelope from address; see the <b>from</b> command.</dd> 
+<dt>--aliases=[<i>file</i>]</dt> 
+<dd>Set or unset an aliases file. See the <b>aliases</b> command.</dd> 
+<dt>-F<i>name</i></dt> 
+<dd>Set a full name to be used in a From header if msmtp adds one. See the <b>from_full_name</b> command.</dd> 
+<dt>--auto-from[=(<i>on</i>|<i>off</i>)]</dt> 
+<dd>Obsolete. See the <b>auto_from</b> command.</dd> 
+<dt>--maildomain=[<i>domain</i>]</dt> 
+<dd>Obsolete. See the <b>maildomain</b> command.</dd> 
+<dt>--</dt> 
+<dd>This marks the end of options. All following arguments will be treated as recipient addresses, even if they start with a `-'.</dd>
+</dl> <p>The following options are accepted but ignored for sendmail compatibility: <br/> -A<i>mode</i>, -B<i>type</i>, -bm, -G, -h<i>N</i>, -i, -L <i>tag</i>, -m, -n, -O <i>option=value</i>, -o<i>x</i> <i>value</i></p> <h2>USAGE</h2>
+<p>A suggestion for a suitable configuration file can be generated using the --configure option. Normally, a system wide configuration file and/or a user configuration file contain information about which SMTP server to use and how to use it, but all settings can also be configured on the command line. <br/> The information about SMTP servers is organized in accounts. Each account describes one SMTP server: host name, authentication settings, TLS settings, and so on. Each configuration file can define multiple accounts.</p>
+<p>The user can choose which account to use in one of three ways:</p>
+<dl> 
+<dt>--account=<i>id</i></dt> 
+<dd>Use the given account. Command line settings override configuration file settings.</dd> 
+<dt>--host=<i>hostname</i></dt> 
+<dd>Use only the settings from the command line; do not use any configuration file data.</dd> 
+<dt>--from=<i>address</i> or --read-envelope-from</dt> 
+<dd>Choose the first account from the system or user configuration file that has a matching envelope-from address as specified by a <b>from</b> command. This works only when neither <b>--account</b> nor <b>--host</b> is used. <br/> Subadresses are supported. For example, the envelope from address <i>user+detail@example.com</i> will match the account for <i>user@example.com</i>. <br/> Furthermore, the envelope-from address of the account may be a wildcard pattern. See the <b>from</b> command.</dd>
 </dl>
-<dt><code>Changing the mode of operation</code></dt>
-<dl>
-<dl>
-<dt>-S, --serverinfo</dt>
-<dd> Print information about the SMTP server and exit. This includes information about supported features (mail size limit, authentication, TLS, DSN, &#8230;) and about the TLS certificate (if TLS is active).</dd>
-<dt>--rmqs=(<i>host</i>|<i>@domain</i>|<i>#queue</i>)</dt>
-<dd> Send a Remote Message Queue Starting request for the given host, domain, or queue to the SMTP server and exit.</dd></dl>
-</dl>
-<dt><code>Configuration options</code></dt>
-<dl>
-<dl>
-<dt>-C, --file=<i>filename</i></dt>
-<dd> Use the given file instead of ~/.msmtprc as the user configuration file.</dd>
-<dt>-a, --account=<i>account_name</i></dt>
-<dd> Use the given account instead of the account named &quot;default&quot;. The settings of this account may be changed with command line options. This option cannot be used together with the <code>--host</code> option.</dd>
-<dt>--host=<i>hostname</i></dt>
-<dd> Use this SMTP server with settings from the command line; do not use any configuration file data. This option cannot be used together with the <code>--account</code> option.</dd>
-<dt>--port=<i>number</i></dt>
-<dd> Set the port number to connect to. See the <code>port</code> command below.</dd>
-<dt>--timeout=(<i>off</i>|<i>seconds</i>)</dt>
-<dd> Set a network timeout. See the <code>timeout</code> command below. For compatibility with older versions, --connect-timeout is accepted as an alias for this option.</dd>
-<dt>--protocol=(<i>smtp</i>|<i>lmtp</i>)</dt>
-<dd> Set the protocol to use. See the <code>protocol</code> command below.</dd>
-<dt>--auth[=(<i>on</i>|<i>off</i>|<i>method</i>)]</dt>
-<dd> Enable or disable authentication. You can optionally choose the method. See the <code>auth</code> command below.</dd>
-<dt>--user=<i>[username]</i></dt>
-<dd> Set or unset the user name for authentication. See the <code>user</code> command below.</dd>
-<dt>--passwordeval=[<i>eval</i>]</dt>
-<dd> Set your password for SMTP authentication to the output (stdout) of the execution of <i>eval</i>.</dd>
-<dt>--tls[=(<i>on</i>|<i>off</i>)]</dt>
-<dd> Enable or disable TLS/SSL encryption. See the <code>tls</code> command below.</dd>
-<dt>--tls-starttls[=(<i>on</i>|<i>off</i>)]</dt>
-<dd> Enable or disable STARTTLS for TLS encryption. See the <code>tls_starttls</code> command below.</dd>
-<dt>--tls-trust-file=[<i>file</i>]</dt>
-<dd> Set or unset a trust file for TLS encryption. See the <code>tls_trust_file</code> command below.</dd>
-<dt>--tls-crl-file=[<i>file</i>]</dt>
-<dd> Set or unset a certificate revocation list (CRL) file for TLS. See the <code>tls_crl_file</code> command below.</dd>
-<dt>--tls-fingerprint=[<i>fingerprint</i>]</dt>
-<dd> Set ot unset the fingerprint of a trusted TLS certificate. See the <code>tls_fingerprint</code> command below.</dd>
-<dt>--tls-key-file=[<i>file</i>]</dt>
-<dd> Set or unset a key file for TLS encryption. See the <code>tls_key_file</code> command below.</dd>
-<dt>--tls-cert-file=[<i>file</i>]</dt>
-<dd> Set or unset a cert file for TLS encryption. See the <code>tls_cert_file</code> command below.</dd>
-<dt>--tls-certcheck[=(<i>on</i>|<i>off</i>)]</dt>
-<dd> Enable or disable server certificate checks for TLS encryption. See the <code>tls_certcheck</code> command below.</dd>
-<dt>--tls-force-sslv3[=(<i>on</i>|<i>off</i>)]</dt>
-<dd> Force TLS/SSL version SSLv3. See the <code>tls_force_sslv3</code> command below.</dd>
-<dt>--tls-min-dh-prime-bits=[<i>bits</i>]</dt>
-<dd> Set or unset minimum bit size of the Diffie-Hellman (DH) prime. See the <code>tls_min_dh_prime_bits</code> command below.</dd>
-<dt>--tls-priorities=[<i>priorities</i>]</dt>
-<dd> Set or unset TLS priorities. See the <code>tls_priorities</code> command below.</dd>
-<dt>--domain=[<i>string</i>]</dt>
-<dd> Set the argument of the SMTP EHLO (or LMTP LHLO) command. See the <code>domain</code> command below.</dd></dl>
-</dl>
-<dt><code>Options specific to sendmail mode</code></dt>
-<dl>
-<dl>
-<dt>--auto-from[=(<i>on</i>|<i>off</i>)]</dt>
-<dd> Enable or disable automatic envelope-from addresses. The default is off. See the <code>auto_from</code> command below.</dd>
-<dt>-f, --from=<i>address</dt>
-<dd> Set the envelope-from address. It is only used when auto_from</i> is off.<br/>
- If no account was chosen yet (with <code>--account</code> or <code>--host</code>), this option will choose the first account that has the given envelope-from address (set with the <code>from</code> command). If no such account is found, &quot;default&quot; is used.</dd>
-<dt>--maildomain=[<i>domain</i>]</dt>
-<dd> Set the domain part for generated envelope-from addresses. It is only used when <i>auto_from</i> is on. See the <code>maildomain</code> command below.</dd>
-<dt>-N, --dsn-notify=(<i>off</i>|<i>cond</i>)</dt>
-<dd> Set or unset DSN notification conditions. See the <code>dsn_notify</code> command below.</dd>
-<dt>-R, --dsn-return=(<i>off</i>|<i>ret</i>)</dt>
-<dd> Set or unset the DSN notification amount. See the <code>dsn_return</code> command below. Note that <i>hdrs</i> is accepted as an alias for <i>headers</i> to be compatible with sendmail.</dd>
-<dt>--keepbcc[=(<i>on</i>|<i>off</i>)]</dt>
-<dd> Enable or disable the preservation of the Bcc header. See the <code>keepbcc</code> command below.</dd>
-<dt>-X, --logfile=[<i>file</i>]</dt>
-<dd> Set or unset the log file. See the <code>logfile</code> command below.</dd>
-<dt>--syslog[=(<i>on</i>|<i>off</i>|<i>facility</i>)]</dt>
-<dd> Enable or disable syslog logging. See the <code>syslog</code> command below.</dd>
-<dt>-t, --read-recipients</dt>
-<dd> Read recipient addresses from the To, Cc, and Bcc headers of the mail in addition to the recipients given on the command line. If any Resent- headers are present, then the addresses from any Resent-To, Resent-Cc, and Resent-Bcc headers in the first block of Resent- headers are used instead.</dd>
-<dt>--read-envelope-from</dt>
-<dd> Read the envelope from address from the From header of the mail. Currently this header must be on a single line for this option to work correctly.</dd>
-<dt>--aliases=[<i>file</i>]</dt>
-<dd> Set or unset an aliases file. See the <code>aliases</code> command below.</dd>
-<dt>&#8212;</dt>
-<dd> This marks the end of options. All following arguments will be treated as recipient addresses, even if they start with a `-&#8216;.</dd></dl>
-</dl>
-</dl>
-<p> The following options are accepted but ignored for sendmail compatibility:<br/>
- -B<i>type</i>, -bm, -F<i>name</i>, -G, -h<i>N</i>, -i, -L <i>tag</i>, -m, -n, -O <i>option=value</i>, -o<i>x</i> <i>value</i></p>
-<h2>USAGE</h2>
-<p> Normally, a system wide configuration file and/or a user configuration file contain information about which SMTP server to use (and how to use it), but almost all settings can also be configured on the command line. </p>
-<p> Information about SMTP servers is organized in <i>accounts</i>. Each account describes one SMTP server: host name, authentication settings, TLS settings, and so on. Each configuration file can define multiple accounts. </p>
-<p> In sendmail mode, an envelope-from address is necessary to send mail. This is the mail address that will be presented to the SMTP server as the originator of the mail. Envelope-from addresses can be generated automatically (when <i>auto_from</i> is enabled) or set explicitly with the <code>from</code> command or <code>--from</code> option. When <i>auto_from</i> is enabled, an envelope-from address of the form user [at] domain will be generated. The local part will be set to <code>USER</code> or, if that fails, to <code>LOGNAME</code> or, if that fails, to the login name of the current user. The domain part can be set with the <code>maildomain</code> command. If the maildomain is empty, the envelope-from address will only consist of the user name and not have a domain part. </p>
-<p> The user can choose which account to use in one of three ways:</p>
-<dl>
-<dt>--account=<i>id</i></dt>
-<dd> Use the given account. Command line settings override configuration file settings.</dd>
-<dt>--host=<i>hostname</i></dt>
-<dd> Use only the settings from the command line; do not use any configuration file data.</dd>
-<dt>--from=<i>address</i> or --read-envelope-from</dt>
-<dd> Choose the first account from the system or user configuration file that has a matching envelope-from address as specified by a <code>from</code> command. This works only when neither <code>--account</code> nor <code>--host</code> is used.</dd></dl>
-<p> If none of the above options is used (or if no account has a matching <code>from</code> command), then the account &quot;default&quot; is used. </p>
-<p> Skip to the EXAMPLES section for a quick start.</p>
-<h2>CONFIGURATION FILES</h2>
-<p> If it exists and is readable, a system wide configuration file SYSCONFDIR/msmtprc will be loaded, where SYSCONFDIR depends on your platform. Use <code>--version</code> to find out which directory is used.<br/>
- If it exists and is readable, a user configuration file will be loaded (~/.msmtprc by default). Accounts defined in the user configuration file override accounts from the system configuration file. The user configuration file must have no more permissions than user read/write. Configuration data from either file can be changed by command line options. </p>
-<p> A configuration file is a simple text file. Empty lines and comment lines (whose first non-blank character is `#&#8217;) are ignored.<br/>
- Every other line must contain a command and may contain an argument to that command.<br/>
- The argument may be enclosed in double quotes (&quot;), for example if its first or last character is a blank.<br/>
- If the first character of a filename is the tilde (~), this tilde will be replaced by HOME. If a command accepts the argument <i>on</i>, it also accepts an empty argument and treats that as if it was <i>on</i>.<br/>
- Commands form groups. Each group begins with the <code>account</code> command and defines the settings for one SMTP server. </p>
-<p> Skip to the EXAMPLES section for a quick start. </p>
-<p> Commands are as follows:</p>
-<dl>
-<dt>defaults</dt>
-<dd> Set defaults. The following configuration commands will set default values for all following account definitions in the current configuration file.</dd>
-<dt>account <i>name</i> [:<i>account</i>[,&#8230;]]</dt>
-<dd> Start a new account definition with the given name. The current default values are filled in.<br/>
- If a colon and a list of previously defined accounts is given after the account name, the new account, with the filled in default values, will inherit all settings from the accounts in the list.</dd>
-<dt>host <i>hostname</i></dt>
-<dd> The SMTP server to send the mail to. The argument may be a host name or a network address. Every account definition must contain this command.</dd>
-<dt>port <i>number</i></dt>
-<dd> The port that the SMTP server listens on. The default port will be acquired from your operating system&#8217;s service database: for SMTP, the service is &quot;smtp&quot; (default port 25), unless TLS without STARTTLS is used, in which case it is &quot;smtps&quot; (465). For LMTP, it is &quot;lmtp&quot;.</dd>
-<dt>timeout (<i>off</i>|<i>seconds</i>)</dt>
-<dd> Set or unset a network timeout, in seconds. The argument <i>off</i> means that no timeout will be set, which means that the operating system default will be used.<br/>
- For compatibility with older versions, <code>connect_timeout</code> is accepted as an alias for this command.</dd>
-<dt>protocol (<i>smtp</i>|<i>lmtp</i>)</dt>
-<dd> Set the protocol to use. Currently only SMTP and LMTP are supported. SMTP is the default. See the <code>port</code> command above for default ports.</dd>
-<dt>auto_from [(<i>on</i>|<i>off</i>)]</dt>
-<dd> Enable or disable automatic envelope-from addresses. The default is off. When enabled, an envelope-from address of the form user [at] domain will be generated. The local part will be set to <code>USER</code> or, if that fails, to <code>LOGNAME</code> or, if that fails, to the login name of the current user. The domain part can be set with the <code>maildomain</code> command. If the maildomain is empty, the envelope-from address will only consist of the user name and not have a domain part. When auto_from is disabled, the envelope-from address must be set explicitly.</dd>
-<dt>from <i>envelope_from</i></dt>
-<dd> Set the envelope-from address. This address will only be used when <i>auto_from</i> is off.</dd>
-<dt>maildomain [<i>domain</i>]</dt>
-<dd> Set a domain part for the generation of an envelope-from address. This is only used when <i>auto_from</i> is on. The domain may be empty.</dd>
-<dt>auth [(<i>on</i>|<i>off</i>|<i>method</i>)]</dt>
-<dd> This command enables or disables SMTP authentication. You should not need to set the method yourself; with the argument <i>on</i>, msmtp will choose the best one available for you (see below).<br/>
- You probably need to set a username (with <code>user</code>) and password (with <code>password</code>). If no password is set but one is needed during authentication, msmtp will try to find it in ~/.netrc. If that fails, it will try to find it in SYSCONFDIR/netrc (use <code>--version</code> to find out what SYSCONFDIR is on your platform). If that fails, it will try to get it from a system specific keyring (if available). If that fails but a controlling terminal is available, msmtp will prompt you for it.<br/>
- Currently supported keyrings are the Gnome Keyring and the Mac OS X Keychain. The script <code>msmtp-gnome-tool.py</code> can be used to manage Gnome Keyring passwords for msmtp. To manage Mac OS X Keychain passwords, use the Keychain Access GUI application. The <i>account name</i> is same as the msmtp <code>user</code> argument. The <i>keychain item name</i> is <code>smtp://&lt;hostname&gt;</code> where <code>&lt;hostname&gt;</code> matches the msmtp <code>host</code> argument.<br/>
- Available authentication methods are <i>plain</i>, <i>scram-sha-1</i>, <i>cram-md5</i>, <i>gssapi</i>, <i>external</i>, <i>digest-md5</i>, <i>login</i>, and <i>ntlm</i>. Note that one or more of these methods may be unavailable due to lack of support in the underlying authentication library. Use the <code>--version</code> option to find out which methods are supported.<br/>
- The <i>plain</i> and <i>login</i> methods send your authentication data in cleartext over the net, and the <i>ntlm</i> method may be vulnerable to attacks. These methods should therefore only be used together with the <code>tls</code> command.<br/>
- If you don&#8217;t choose the method yourself, msmtp chooses the best secure method that the SMTP server supports. Secure means that your authentication data will not be sent in cleartext (or in an easily decryptable form) over the net. For TLS encrypted connections, every authentication method is secure in this sense. If TLS is not active, only gssapi, scram-sha-1, and cram-md5 are secure in this sense.<br/>
- The <i>external</i> is special: the actual authentication happens outside of the SMTP protocol, typically by sending a TLS client certificate (see the <code>tls_cert_file</code> command). The <i>external</i> method merely confirms that this authentication succeeded for the given user (or, if no user name is given, confirms that authentication succeeded). This authentication method is not chosen automatically; you have to request it manually.</dd>
-<dt>user [<i>username</i>]</dt>
-<dd> Set your user name for SMTP authentication. An empty argument unsets the user name. Authentication must be activated with the <code>auth</code> command.</dd>
-<dt>password [<i>secret</i>]</dt>
-<dd> Set your password for SMTP authentication. An empty argument unsets the password. Authentication must be activated with the <code>auth</code> command. If no password is set but one is needed during authentication, msmtp will try to find it. First, if <code>passwordeval</code> is set, it will evaluate that command. If <code>passwordeval</code> is not set, msmtp will try to find the password in ~/.netrc. If that fails, it will try to find it in SYSCONFDIR/netrc (use <code>--version</code> to find out what SYSCONFDIR is on your platform). If that fails, it will try to get it from a system specific keychain (if available). If that fails but a controlling terminal is available, msmtp will prompt you for it.</dd>
-<dt>passwordeval [<i>eval</i>]</dt>
-<dd> Set your password for SMTP authentication to the output (stdout) of the execution of <i>eval</i>.</dd>
-<dt>ntlmdomain [<i>domain</i>]</dt>
-<dd> Set a domain for the <i>ntlm</i> authentication method. The default is to use no domain (equivalent to an empty argument), but some servers seem to require one, even if it is an arbitrary string.</dd>
-<dt>tls [(<i>on</i>|<i>off</i>)]</dt>
-<dd> This command enables or disables TLS (also known as SSL) encrypted connections to the SMTP server. Not every server supports TLS.<br/>
- With TLS/SSL, the connection with the SMTP server will be protected against eavesdroppers and man-in-the-middle attacks. To use TLS/SSL, it is required to either use the <code>tls_trust_file</code> command (highly recommended) or to disable <code>tls_certcheck</code>.</dd>
-<dt>tls_starttls [(<i>on</i>|<i>off</i>)]</dt>
-<dd> By default, TLS encryption is activated using the STARTTLS SMTP command. By disabling this, TLS encryption is immediately started instead (this is known as SMTP tunneled through TLS/SSL). The default port is set to 465 for this mode of operation.<br/>
- For compatibility with older versions, <code>tls_nostarttls</code> is accepted as an alias for <code>tls_starttls off</code>.</dd>
-<dt>tls_trust_file [<i>file</i>]</dt>
-<dd> This command activates strict server certificate verification.<br/>
- The filename must be the absolute path name of a file in PEM format containing one or more certificates of trusted Certification Authorities (CAs).<br/>
- On Debian based systems, you can install the <code>ca-certificates</code> package and use the file <code>/etc/ssl/certs/ca-certificates.crt</code>.</dd>
-<dt>tls_crl_file [<i>file</i>]</dt>
-<dd> This command sets or unsets a certificate revocation list (CRL) file for TLS, to be used during strict server certificate verification as enabled by the <code>tls_trust_file</code> command. This allows the verification procedure to detect revoked certificates.</dd>
-<dt>tls_fingerprint [<i>fingerprint</i>]</dt>
-<dd> This command sets or unsets the fingerprint of a particular TLS certificate. This certificate will then be trusted, regardless of its contents. This can be used to trust broken certificates (e.g. with a non-matching hostname) or in situations where <code>tls_trust_file</code> cannot be used for some reason.<br/>
- You can give either an SHA1 (recommended) or an MD5 fingerprint in the format 01:23:45:67:&#8230;<br/>
- You can use <code>--serverinfo --tls --tls-certcheck=off</code> to get the peer certificate&#8217;s fingerprints.</dd>
-<dt>tls_key_file [<i>file</i>]</dt>
-<dd> This command (together with the <code>tls_cert_file</code> command) enables msmtp to send a client certificate to the SMTP server if requested. The file must contain the private key of a certificate in PEM format. An empty argument disables this feature.</dd>
-<dt>tls_cert_file [<i>file</i>]</dt>
-<dd> This command (together with the <code>tls_key_file</code> command) enables msmtp to send a client certificate to the SMTP server if requested. The file must contain a certificate in PEM format. An empty argument disables this feature.</dd>
-<dt>tls_certcheck [(<i>on</i>|<i>off</i>)]</dt>
-<dd> This command enables or disables checks for the server certificate.<br/>
- <code>WARNING</code>: When the checks are disabled, TLS/SSL sessions will be vulnerable to man-in-the-middle attacks!<br/>
- For compatibility with older versions, <code>tls_nocertcheck</code> is accepted as an alias for <code>tls_certcheck off</code>.</dd>
-<dt>tls_force_sslv3 [(<i>on</i>|<i>off</i>)]</dt>
-<dd> Force TLS/SSL version SSLv3. This might be needed to use SSL with some old and broken servers. Do not use this unless you have to.</dd>
-<dt>tls_min_dh_prime_bits [<i>bits</i>]</dt>
-<dd> Set or unset the minimum number of Diffie-Hellman (DH) prime bits that msmtp will accept for TLS sessions. The default is set by the TLS library and can be selected by using an empty argument to this command. Only lower the default (for example to 512 bits) if there is no other way to make TLS work with the remote server.</dd>
-<dt>tls_priorities [<i>priorities</i>]</dt>
-<dd> Set the priorities for TLS sessions. The default is set by the TLS library and can be selected by using an empty argument to this command. Currently this command only works with sufficiently recent GnuTLS releases. See the GnuTLS documentation of the <code>gnutls_priority_init</code> function for a description of the <i>priorities</i> string.</dd>
-<dt>dsn_notify (<i>off</i>|<i>condition</i>)</dt>
-<dd> This command sets the condition(s) under which the mail system should send DSN (Delivery Status Notification) messages. The argument <i>off</i> disables explicit DSN requests, which means the mail system decides when to send DSN messages. This is the default. The <i>condition</i> must be <i>never</i>, to never request notification, or a comma separated list (no spaces!) of one or more of the following: <i>failure</i>, to request notification on transmission failure, <i>delay</i>, to be notified of message delays, <i>success</i>, to be notified of successful transmission. The SMTP server must support the DSN extension.</dd>
-<dt>dsn_return (<i>off</i>|<i>amount</i>)</dt>
-<dd> This command controls how much of a mail should be returned in DSN (Delivery Status Notification) messages. The argument <i>off</i> disables explicit DSN requests, which means the mail system decides how much of a mail it returns in DSN messages. This is the default. The <i>amount</i> must be <i>headers</i>, to just return the message headers, or <i>full</i>, to return the full mail. The SMTP server must support the DSN extension.</dd>
-<dt>domain <i>argument</i></dt>
-<dd> Use this command to set the argument of the SMTP EHLO (or LMTP LHLO) command. The default is <i>localhost</i>, which is stupid but usually works. Try to change the default if mails get rejected due to anti-SPAM measures. Possible choices are the domain part of your mail address (provider.example for joe [at] provider.example) or the fully qualified domain name of your host (if available).</dd>
-<dt>keepbcc [(<i>on</i>|<i>off</i>)]</dt>
-<dd> This command controls whether to remove or keep the Bcc header when sending a mail. The default is to remove it.</dd>
-<dt>logfile [<i>file</i>]</dt>
-<dd> An empty argument disables logging (this is the default).<br/>
- When logging is enabled by choosing a log file, msmtp will append one line to the log file for each mail it tries to send via the account that this log file was chosen for.<br/>
- The line will include the following information: date and time, host name of the SMTP server, whether TLS was used, whether authentication was used, authentication user name (only if authentication is used), envelope-from address, recipient addresses, size of the mail as transferred to the server (only if the delivery succeeded), SMTP status code and SMTP error message (only in case of failure and only if available), error message (only in case of failure and only if available), exit code (from sysexits.h; EX_OK indicates success).<br/>
- If the filename is a dash (-), msmtp prints the log line to the standard output.</dd>
-<dt>syslog [(<i>on</i>|<i>off</i>|<i>facility</i>)]</dt>
-<dd> Enable or disable syslog logging. The facility can be one of LOG_USER, LOG_MAIL, LOG_LOCAL0, &#8230;, LOG_LOCAL7. The default is LOG_USER.<br/>
- Each time msmtp tries to send a mail via the account that contains this syslog command, it will log one entry to the syslog service with the chosen facility.<br/>
- The line will include the following information: host name of the SMTP server, whether TLS was used, whether authentication was used, envelope-from address, recipient addresses, size of the mail as transferred to the server (only if the delivery succeeded), SMTP status code and SMTP error message (only in case of failure and only if available), error message (only in case of failure and only if available), exit code (from sysexits.h; EX_OK indicates success). </dd>
-<dt>aliases [<i>file</i>]</dt>
-<dd> Replace local recipients with addresses in the aliases file. The aliases file is a plain text file containing mappings between a local address and a list of domain addresses. A local address is defined as one without an `@&#8217; character and a domain address is one with an `@&#8217; character. The mappings are of the form: </dd>
-<p>&nbsp;local: someone [at] example.com, person [at] domain.example<br/>
- Multiple domain addresses are separated with commas. Comments start with `#&#8217; and continue to the end of the line.<br/>
- The local address <i>default</i> has special significance and is matched if the local address is not found in the aliases file. If no <i>default</i> alias is found, then the local address is left as is.<br/>
- An empty argument to the aliases command disables the replacement of local addresses. This is the default.
-</dl>
-<h2>EXAMPLES</h2>
-<p> <code>Configuration file</code> </p>
-<p> # Set default values for all following accounts.<br/>
- defaults<br/>
- tls on<br/>
- tls_trust_file /etc/ssl/certs/ca-certificates.crt<br/>
- logfile ~/.msmtp.log </p>
-<p> # A freemail service<br/>
- account freemail<br/>
- host smtp.freemail.example<br/>
- from joe_smith [at] freemail.example<br/>
- auth on<br/>
- user joe.smith<br/>
- password secret </p>
-<p> # A second mail address at the same freemail service<br/>
- account freemail2 : freemail<br/>
- from joey [at] freemail.example </p>
-<p> # The SMTP server of the provider.<br/>
- account provider<br/>
- host mail.provider.example<br/>
- from smithjoe [at] provider.example<br/>
- auth on<br/>
- user 123456789<br/>
- passwordeval gpg -d ~/.msmtp.password.gpg </p>
-<p> # Set a default account<br/>
- account default : provider </p>
-<p> <code>Using msmtp with Mutt</code> </p>
-<p> Create a configuration file for msmtp and add the following lines to your Mutt configuration file:<br/>
- <code>set sendmail=/path/to/msmtp</code><br/>
- <code>set use_from=yes</code><br/>
- <code>set realname=Your Name</code><br/>
- <code>set from=you [at] example.com</code><br/>
- <code>set envelope_from=yes</code><br/>
- The envelope_from=yes option lets Mutt use the <code>-f</code> option of msmtp. Therefore msmtp chooses the first account that matches the from address you [at] example.com.<br/>
- Alternatively, you can use the <code>-a</code> option:<br/>
- <code>set sendmail=/path/to/msmtp -a my-account</code><br/>
- Or set everything from the command line (but note that you cannot set a password this way):<br/>
- <code>set sendmail=/path/to/msmtp --host=mailhub -f me [at] example.com --tls</code> <code>--tls-trust-file=trust.crt</code> </p>
-<p> If you have multiple mail accounts in your msmtp configuration file and let Mutt use the <code>-f</code> option to choose the right one, you can easily switch accounts in Mutt with the following Mutt configuration lines:<br/>
- <code>macro generic&nbsp;&lt;esc&gt;1 :set from=you [at] example.com</code><br/>
- <code>macro generic&nbsp;&lt;esc&gt;2 :set from=you [at] your-employer.example</code><br/>
- <code>macro generic&nbsp;&lt;esc&gt;3 :set from=you [at] some-other-provider.example</code> </p>
-<p> <code>Using msmtp with mail</code> </p>
-<p> Define a default account, and put the following in your ~/.mailrc:<br/>
- <code>set sendmail=/path/to/msmtp</code> </p>
-<p> <code>Aliases file</code> </p>
-<p> # Example aliases file </p>
-<p> # Send root to Joe and Jane<br/>
- root: joe_smith [at] example.com, jane_chang [at] example.com </p>
-<p> # Send cron to Mark<br/>
- cron: mark_jones [at] example.com </p>
-<p> # Send everything else to admin<br/>
- default: admin [at] domain.example </p>
-<h2>FILES</h2>
-<dl>
-<dt>SYSCONFDIR/msmtprc</dt>
-<dd> System configuration file. Use <code>--version</code> to find out what SYSCONFDIR is on your platform.</dd>
-<dt>~/.msmtprc</dt>
-<dd> User configuration file.</dd>
-<dt>~/.netrc and SYSCONFDIR/netrc</dt>
-<dd> The netrc file contains login information. If a password is not found in the configuration file, msmtp will search it in ~/.netrc and SYSCONFDIR/netrc before prompting the user for it. The syntax of netrc files is described in <code><a href="/docs/linux/man/5-netrc/">netrc</a></code>(5) or <code><a href="/docs/linux/man/1-ftp/">ftp</a></code>(1).</dd></dl>
-<h2>ENVIRONMENT</h2>
-<dl>
-<dt>USER, LOGNAME</dt>
-<dd> These variables override the user&#8217;s login name when constructing an envelope-from address. LOGNAME is only used if USER is unset.</dd>
-<dt>TMPDIR</dt>
-<dd> Directory to create temporary files in. If this is unset, a system specific default directory is used.<br/>
- A temporary file is only created when the <code>-t/--read-recipients</code> or <code>--read-envelope-from</code> option is used. The file is then used to buffer the headers of the mail (but not the body, so the file won&#8217;t get very large).</dd>
-<dt>EMAIL, SMTPSERVER</dt>
-<dd> These environment variables are used only if neither <code>--host</code> nor <code>--account</code> is used and there is no default account defined in the configuration files. In this case, the host name is taken from SMTPSERVER, and the envelope from address is taken from EMAIL, unless overridden by <code>--from</code> or <code>--read-envelope-from</code>. Currently SMTPSERVER must contain a plain host name (no URL), and EMAIL must contain a plain address (no names or additional information).</dd></dl>
-<h2>AUTHORS</h2>
-<p> msmtp was written by Martin Lambers &lt;marlam [at] marlam.de&gt;.<br/>
- Other authors are listed in the AUTHORS file in the source distribution.</p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-mutt/">mutt</a></code>(1), <code><a href="/docs/linux/man/1-mail/">mail</a></code>(1), <code>sendmail</code>(8), <code><a href="/docs/linux/man/5-netrc/">netrc</a></code>(5) or <code><a href="/docs/linux/man/1-ftp/">ftp</a></code>(1) </p>
+<p>If none of the above options is used (or if no account has a matching <b>from</b> command), then the account &quot;default&quot; is used.</p>
+<p>Msmtp transmits mails unaltered to the SMTP server, with the following exceptions: <br/> - The Bcc header(s) will be removed. This behavior can be changed with the <b>remove_bcc_headers</b> command and <b>--remove-bcc-headers</b> option. <br/> - A From header will be added if the mail does not have one. This can be changed with the <b>set_from_header</b> command and <b>--set-from-header</b> option. The header will use the envelope from address and optionally a full name set with the <b>-F</b> option or <b>from_full_name</b> command. <br/> - A Date header will be added if the mail does not have one. This can be changed with the <b>set_date_header</b> command and <b>--set-date-header</b> option. <br/> - A Message-ID header will be added if the mail does not have one. This can be changed with the <b>set_msgid_header</b> command and <b>--set-msgid-header</b> option. <br/> - When <b>set_to_header</b> is set, the original To, Cc, and Bcc headers are replaced with a new To header.</p>
+<p>Skip to the EXAMPLES section for a quick start.</p> <h2>CONFIGURATION FILES</h2>
+<p>If it exists and is readable, a system wide configuration file SYSCONFDIR/msmtprc will be loaded, where SYSCONFDIR depends on your platform. Use <b>--version</b> to find out which directory is used. <br/> If it exists and is readable, a user configuration file will be loaded (~/.msmtprc will be tried first followed by $XDG_CONFIG_HOME/msmtp/config by default, but see <b>--version</b>). Accounts defined in the user configuration file override accounts from the system configuration file. <br/> Configuration data from either file can be changed by command line options.</p>
+<p>A configuration file is a simple text file. Empty lines and comment lines (whose first non-blank character is `#') are ignored. <br/> Every other line must contain a command and may contain an argument to that command. <br/> The argument may be enclosed in double quotes (&quot;), for example if its first or last character is a blank. <br/> If a file name starts with the tilde (~), this tilde will be replaced by $HOME. If a command accepts the argument <i>on</i>, it also accepts an empty argument and treats that as if it was <i>on</i>. <br/> Commands are organized in accounts. Each account starts with the <b>account</b> command and defines the settings for one SMTP account.</p>
+<p>Skip to the EXAMPLES section for a quick start.</p>
+<p>Commands are as follows:</p>
+<dl> 
+<dt>defaults</dt> 
+<dd>Set defaults. The following configuration commands will set default values for all following account definitions in the current configuration file.</dd> 
+<dt>account <i>name</i> [:<i>account</i>[,...]]</dt> 
+<dd>Start a new account definition with the given name. The current default values are filled in. <br/> If a colon and a list of previously defined accounts is given after the account name, the new account, with the filled in default values, will inherit all settings from the accounts in the list.</dd> 
+<dt>eval <i>cmd</i></dt> 
+<dd>Replace the current configuration file line with the first line of the output (stdout) of the command <i>cmd</i>. This can be used to decrypt settings or to create them via scripts. For example, <i>eval echo host localhost</i> replaces the current line with <i>host localhost</i>. <br/> Note that every <b>eval</b> line will be evaluated when the configuration file is read. <br/> The <i>cmd</i> command must not mess with standard input; if in doubt, append <i>&lt; /dev/null</i>. <br/> Note that for passwords you can also use the <b>passwordeval</b> command instead of <i>eval password cmd</i>. This has the advantage that the command is only evaluated if needed.</dd> 
+<dt>host <i>hostname</i></dt> 
+<dd>The SMTP server to send the mail to. The argument may be a host name or a network address. Every account definition must contain this command.</dd> 
+<dt>port <i>number</i></dt> 
+<dd>The port that the SMTP server listens on. The default is 25 (&quot;smtp&quot;), unless TLS without STARTTLS is used, in which case it is 465 (&quot;smtps&quot;).</dd> 
+<dt>source_ip [<i>IP</i>]</dt> 
+<dd>Set a source IP address to bind the outgoing connection to. Useful only in special cases on multi-home systems. An empty argument disables this.</dd> 
+<dt>proxy_host [<i>IP|hostname</i>]</dt> 
+<dd>Use a SOCKS proxy. All network traffic will go through this proxy host, including DNS queries, except for a DNS query that might be necessary to resolve the proxy host name itself (this can be avoided by using an IP address as proxy host name). An empty <i>hostname</i> argument disables proxy usage. The supported SOCKS protocol version is 5. If you want to use this with Tor, see also &quot;Using msmtp with Tor&quot; below.</dd> 
+<dt>proxy_port [<i>number</i>]</dt> 
+<dd>Set the port number for the proxy host. An empty <i>number</i> argument resets this to the default port.</dd> 
+<dt>socket <i>socketname</i></dt> 
+<dd>Set the file name of a unix domain socket to connect to. This overrides both <b>host</b>/<b>port</b> and <b>proxy_host</b>/<b>proxy_port</b>.</dd> 
+<dt>timeout (<i>off</i>|<i>seconds</i>)</dt> 
+<dd>Set or unset a network timeout, in seconds. The argument <i>off</i> means that no timeout will be set, which means that the operating system default will be used.</dd> 
+<dt>protocol (<i>smtp</i>|<i>lmtp</i>)</dt> 
+<dd>Set the protocol to use. Currently only SMTP and LMTP are supported. SMTP is the default. See the <b>port</b> command above for default ports.</dd> 
+<dt>domain <i>argument</i></dt> 
+<dd>Use this command to set the argument of the SMTP EHLO (or LMTP LHLO) command, and the domain part of Message-ID headers if msmtp generates them (see the <b>set_msgid_header</b> command). <br/> The default value <i>localhost</i> is stupid but usually works for EHLO. However it does not make sense for Message-ID headers. See the <b>set_msgid_header</b> command for details. <br/> Possible choices are the domain part of your mail address (provider.example for joe@provider.example) or the fully qualified domain name of your host (if available). <br/> The following substitution patterns are supported: <br/> %H will be replaced by $HOSTNAME, or if that fails by the host name of the system. <br/> %C will be replaced by the canonical name of %H. <br/> %M will be replaced by the contents of /etc/mailname (potentially a different directory is used depending on the build configuration; see the output of msmtp --version and look for the location of the system configuration file).</dd> 
+<dt>auth [(<i>on</i>|<i>off</i>|<i>method</i>)]</dt> 
+<dd>Enable or disable authentication and optionally choose a method to use. The argument <i>on</i> chooses a method automatically. <br/> Usually a user name and a password are used for authentication. The user name is specified in the configuration file with the <b>user</b> command. There are five different methods to specify the password: <br/> 1. Add the password to the system key ring. Currently supported key rings are the Gnome key ring and the Mac OS X Keychain. For the Gnome key ring, use the command secret-tool (part of Gnome's libsecret) to store passwords: secret-tool store --label=msmtp host mail.freemail.example service smtp user joe.smith. On Mac OS X, use the following command: security add-internet-password -s mail.freemail.example -r smtp -a joe.smith -w. In both examples, replace mail.freemail.example with the SMTP server name, and joe.smith with your user name. <br/> 2. Store the password in an encrypted files, and use <b>passwordeval</b> to specify a command to decrypt that file, e.g. using GnuPG. See EXAMPLES. <br/> 3. Store the password in the configuration file using the <b>password</b> command. (Usually it is not considered a good idea to store passwords in cleartext files. If you do it anyway, you must make sure that the file can only be read by yourself.) <br/> 4. Store the password in ~/.netrc. This method is probably obsolete. <br/> 5. Type the password into the terminal when it is required. <br/> It is recommended to use method 1 or 2. <br/> Multiple authentication methods exist. Most servers support only some of them. <br/> The following user / password methods are supported: <i>plain</i> (a simple cleartext method, with base64 encoding, supported by almost all servers), <i>scram-sha-1</i> and <i>scram-sha-1-plus</i> (a method that avoids cleartext passwords and requires the server to prove that it is in posession of the (hashed and salted) password, which prevents some man-in-the-middle-attacks. The <i>-plus</i> variant additionally uses TLS channel binding information for even better security guarantees), <i>scram-sha-256</i> and <i>scram-sha-256-plus</i> (same but with a stronger hash function), <i>cram-md5</i> (an obsolete method that avoids cleartext passwords, but is not considered secure anymore), <i>digest-md5</i> (an overcomplicated obsolete method that avoids cleartext passwords, but is not considered secure anymore), <i>login</i> (a non-standard cleartext method similar to but worse than the plain method), <i>ntlm</i> (an obscure non-standard method that is now considered broken; it sometimes requires a special domain parameter passed via <b>ntlmdomain</b>). <br/> If no method is specified, msmtp will autoselect one based on security benefits. With TLS, the order is <i>scram-sha-256-plus</i>, <i>scram-sha-1-plus</i>, <i>scram-sha-256</i>, <i>scram-sha-1</i>, <i>plain</i>, followed by some of the obsolete methods if nothing else is available. Without TLS, only <i>scram-sha-256</i> and <i>scram-sha-1</i> are considered. <br/> There are currently three authentication methods that are not based on user / password information and have to be chosen manually: <i>oauthbearer</i> or its predecessor <i>xoauth2</i> (an OAuth2 token from the mail provider is used as the password. See the documentation of your mail provider for details on how to get this token. The <b>passwordeval</b> command can be used to pass the regularly changing tokens into msmtp from a script or an environment variable), <i>external</i> (the authentication happens outside of the protocol, typically by sending a TLS client certificate, and the method merely confirms that this authentication succeeded), and <i>gssapi</i> (the Kerberos framework takes care of secure authentication, only a user name is required). <br/> It depends on the underlying authentication library and its version whether a particular method is supported or not. Use <b>--version</b> to find out which methods are supported.</dd> 
+<dt>user <i>login</i></dt> 
+<dd>Set the user name for authentication. An empty argument unsets the user name.</dd> 
+<dt>password <i>secret</i></dt> 
+<dd>Set the password for authentication. An empty argument unsets the password. Consider using the <b>passwordeval</b> command or a key ring instead of this command, to avoid storing cleartext passwords in the configuration file.</dd> 
+<dt>passwordeval [<i>cmd</i>]</dt> 
+<dd>Set the password for authentication to the output (stdout) of the command <i>cmd</i>. This can be used e.g. to decrypt password files on the fly or to query key rings, and thus to avoid storing cleartext passwords. <br/> The <i>cmd</i> command must not mess with standard input; if in doubt, append <i>&lt; /dev/null</i>.</dd> 
+<dt>ntlmdomain [<i>domain</i>]</dt> 
+<dd>Set a domain for the <b>ntlm</b> authentication method. This is obsolete.</dd> 
+<dt>tls [(<i>on</i>|<i>off</i>)]</dt> 
+<dd>Enable or disable TLS (also known as SSL) for secured connections. <br/> Transport Layer Security (TLS) &quot;... provides communications privacy over the Internet. The protocol allows client/server applications to communicate in a way that is designed to prevent eavesdropping, tampering, or message forgery&quot; (quote from RFC2246). <br/> A server can use TLS in one of two modes: via a STARTTLS command (the session starts with the normal protocol initialization, and TLS is then started using the protocol's STARTTLS command), or immediately (TLS is initialized before the normal protocol initialization; this requires a separate port). The first mode is the default, but you can switch to the second mode by disabling <b>tls_starttls</b>. <br/> When TLS is started, the server sends a certificate to identify itself. To verify the server identity, a client program is expected to check that the certificate is formally correct and that it was issued by a Certificate Authority (CA) that the user trusts. (There can also be certificate chains with intermediate CAs.) <br/> The list of trusted CAs is specified using the <b>tls_trust_file</b> command. The default value ist &quot;system&quot; and chooses the system-wide default, but you can also choose the trusted CAs yourself. <br/> A fundamental problem with this is that you need to trust CAs. Like any other organization, a CA can be incompetent, malicious, subverted by bad people, or forced by government agencies to compromise end users without telling them. All of these things happened and continue to happen worldwide. The idea to have central organizations that have to be trusted for your communication to be secure is fundamentally broken. <br/> Instead of putting trust in a CA, you can choose to trust only a single certificate for the server you want to connect to. For that purpose, specify the certificate fingerprint with <b>tls_fingerprint</b>. This makes sure that no man-in-the-middle can fake the identity of the server by presenting you a fraudulent certificate issued by some CA that happens to be in your trust list. However, you have to update the fingerprint whenever the server certificate changes, and you have to make sure that the change is legitimate each time, e.g. when the old certificate expired. This is inconvenient, but it's the price to pay. <br/> Information about a server certificate can be obtained with <i>--serverinfo</i> <i>--tls --tls-certcheck=off</i>. This includes the issuer CA of the certificate (so you can trust that CA via <b>tls_trust_file</b>), and the fingerprint of the certificate (so you can trust that particular certificate via <b>tls_fingerprint</b>). <br/> TLS also allows the server to verify the identity of the client. For this purpose, the client has to present a certificate issued by a CA that the server trusts. To present that certificate, the client also needs the matching key file. You can set the certificate and key files using <b>tls_cert_file</b> and <b>tls_key_file</b>. This mechanism can also be used to authenticate users, so that traditional user / password authentication is not necessary anymore. See the <i>external</i> mechanism in <b>auth</b>. <br/> You can also use client certificates stored on some external authentication device by specifying GnuTLS device URIs in <b>tls_cert_file</b> and <b>tls_key_file</b>. You can find the correct URIs using <b>p11tool</b> <b>--list-privkeys --login</b> (p11tool is bundled with GnuTLS). If your device requires a PIN to access the data, you can specify that using one of the password mechanisms (e.g. <b>passwordeval</b>, <b>password</b>).</dd> 
+<dt>tls_starttls [(<i>on</i>|<i>off</i>)]</dt> 
+<dd>Choose the TLS variant: start TLS from within the session (<i>on</i>, default), or tunnel the session through TLS (<i>off</i>).</dd> 
+<dt>tls_trust_file <i>file</i></dt> 
+<dd>Activate server certificate verification using a list of trusted Certification Authorities (CAs). The default is the special value &quot;system&quot;, which selects the system default. An empty argument disables trust in CAs. If you select a file, it must be in PEM format, and you should also use <b>tls_crl_file</b>.</dd> 
+<dt>tls_crl_file [<i>file</i>]</dt> 
+<dd>This sets a certificate revocation list (CRL) file for TLS, to check for revoked certificates (an empty argument, which is the default, disables this). <br/> OCSP is an alternative to CRL files. When GnuTLS is used, stapled OCSP information will be checked automatically, and the MustStaple TLS extension is supported, however no manual OCSP queries will be sent when stapled OCSP information is missing. With other TLS libraries, behavior may be different.</dd> 
+<dt>tls_fingerprint [<i>fingerprint</i>]</dt> 
+<dd>Set the fingerprint of a single certificate to accept for TLS. This certificate will be trusted regardless of its contents (this overrides <b>tls_trust_file</b>). The fingerprint should be of type SHA256, but can for backwards compatibility also be of type SHA1 or MD5 (please avoid this). The format should be 01:23:45:67:.... Use <i>--serverinfo --tls --tls-certcheck=off --tls-fingerprint=</i> to get the server certificate fingerprint.</dd> 
+<dt>tls_key_file <i>file</i></dt> 
+<dd>Send a client certificate to the server (use this together with <b>tls_cert_file}</b>). The file must contain the private key of a certificate in PEM format. An empty argument disables this feature.</dd> 
+<dt>tls_cert_file <i>file</i></dt> 
+<dd>Send a client certificate to the server (use this together with <b>tls_key_file</b>). The file must contain a certificate in PEM format. An empty argument disables this feature.</dd> 
+<dt>tls_certcheck [(<i>on</i>|<i>off</i>)]</dt> 
+<dd>Enable or disable checks of the server certificate. They are enabled by default. Disabling them will override <b>tls_trust_file</b> and <b>tls_fingerprint</b>. WARNING: When the checks are disabled, TLS sessions will not be secure!</dd> 
+<dt>tls_priorities [<i>priorities</i>]</dt> 
+<dd>Set priorities for TLS session parameters. The default is set by the TLS library and can be selected by using an empty argument to this command. The interpretation of the <i>priorities</i> string depends on the TLS library. Use <i>--version</i> to find out which TLS library you use. <br/> For GnuTLS, see the section on Priority Strings in the manual. <br/> For libtls, the <i>priorites</i> string is a space-separated list of parameter strings prefixed with either PROTOCOLS=, CIPHERS=, or ECDHECURVES=. These parameter strings will be passed to the functions <i>tls_config_parse_protocols</i>, <i>tls_config_set_ciphers</i>, and <i>tls_config_set_ecdhecurves</i>. Unrecognized parts of the <i>priorities</i> string will be ignored. Example: &quot;PROTOCOLS=TLSv1.3 CIPHERS=ECDHE-RSA-AES128-SHA256 ECDHECURVES=P-384&quot;.</dd> 
+<dt>tls_host_override [<i>host</i>]</dt> 
+<dd>By default, TLS host verification uses the host name given by the <b>host</b> command. This command allows one to use a different host name for verification. This is only useful in special cases.</dd> 
+<dt>tls_min_dh_prime_bits [<i>bits</i>]</dt> 
+<dd>Deprecated, use <b>tls_priorities</b> instead. Set or unset the minimum number of Diffie-Hellman (DH) prime bits accepted for TLS sessions. The default is set by the TLS library and can be selected by using an empty argument to this command. Only lower the default (for example to 512 bits) if there is no other way to make TLS work with the remote server.</dd> 
+<dt>from <i>envelope_from</i></dt> 
+<dd>Set the envelope-from address. The following substitution patterns are supported: <br/> %F will be replaced by the address extracted from the From header of the mail, or from Resent-From if such a header is present and appears before any From header. <br/> %U will be replaced by $USER, or if that fails by $LOGNAME, or if that fails by the login name of the user running msmtp. <br/> %H will be replaced by $HOSTNAME, or if that fails by the host name of the system. <br/> %C will be replaced by the canonical name of %H. <br/> %M will be replaced by the contents of /etc/mailname (potentially a different directory is used depending on the build configuration; see the output of msmtp --version and look for the location of the system configuration file). <br/> Note that the obsolete <b>auto_from</b> command replaces this envelope-from address. <br/> To enforce the use of this envelope-from address and ignore the -f / --from option, see the <b>allow_from_override</b> command. <br/> Furthermore, the envelope-from address may be a wildcard pattern as used for file name matching in the shell. This is the case if it contains one of the characters ?, * or [. This allows a variety of envelope-from addresses given with the <i>--from</i> option to match a single account.</dd> 
+<dt>from_full_name <i>name</i></dt> 
+<dd>Set a full name to be used in a From header if msmtp adds one. See the <b>set_from_header</b> command.</dd> 
+<dt>allow_from_override (<i>on</i>|<i>off</i>)</dt> 
+<dd>By default, the <i>--from</i> option overrides the <b>from</b> command. Set to <i>off</i> to disable this.</dd> 
+<dt>dsn_notify (<i>off</i>|<i>condition</i>)</dt> 
+<dd>This command sets the condition(s) under which the mail system should send DSN (Delivery Status Notification) messages. The argument <i>off</i> disables explicit DSN requests, which means the mail system decides when to send DSN messages. This is the default. The <i>condition</i> must be <i>never</i>, to never request notification, or a comma separated list (no spaces!) of one or more of the following: <i>failure</i>, to request notification on transmission failure, <i>delay</i>, to be notified of message delays, <i>success</i>, to be notified of successful transmission. The SMTP server must support the DSN extension.</dd> 
+<dt>dsn_return (<i>off</i>|<i>amount</i>)</dt> 
+<dd>This command controls how much of a mail should be returned in DSN (Delivery Status Notification) messages. The argument <i>off</i> disables explicit DSN requests, which means the mail system decides how much of a mail it returns in DSN messages. This is the default. The <i>amount</i> must be <i>headers</i>, to just return the message headers, or <i>full</i>, to return the full mail. The SMTP server must support the DSN extension.</dd> 
+<dt>set_from_header [(<i>auto</i>|<i>on</i>|<i>off</i>)]</dt> 
+<dd>When to set a From header: <i>auto</i> adds a From header if the mail does not have one (this is the default), <i>on</i> always sets a From header and overrides any existing one, and <i>off</i> never sets a From header. <br/> If the mail server rejects the mail because its From header does not match the envelope-from address (a common anti-spam measure), then you might want to set this option to <i>on</i>. <br/> The From header is created based on the envelope-from address. Disable <b>allow_from_override</b> to prevent programs from setting their own envelope-from address. <br/> For compatibility with older versions, <b>add_missing_from_header</b> [(<i>on</i>|<i>off</i>)] is still supported and corresponds to the <i>auto</i> and <i>off</i> settings.</dd> 
+<dt>set_date_header [(<i>auto</i>|<i>off</i>)]</dt> 
+<dd>When to set a Date header: <i>auto</i> adds a Date header if the mail does not have one (this is the default), and <i>off</i> never sets a Date header. <br/> For compatibility with older versions, <b>add_missing_date_header</b> [(<i>on</i>|<i>off</i>)] is still supported and corresponds to the <i>auto</i> and <i>off</i> settings.</dd> 
+<dt>set_msgid_header [(<i>auto</i>|<i>off</i>)]</dt> 
+<dd>When to set a Message-ID header: <i>auto</i> adds a Message-ID header if the mail does not have one (this is the default), and <i>off</i> never sets a Message-ID header. <br/> Message-IDs have the form <i>hash@domain</i>, where <i>hash</i> is a hash over some values that uniquely identify the mail, and <i>domain</i> is either the value of the <b>domain</b> command (unless that is the default value <i>localhost</i>), or the domain part of the envelope-from address (if available), or the host name of the SMTP server.</dd> 
+<dt>set_to_header [(<i>on</i>|<i>off</i>|<i>undisclosed_recipients</i>)]</dt> 
+<dd>When set to <i>on</i> or <i>undisclosed_recipients</i>, the original To, Cc, and Bcc headers are removed and a new To header is added. When set to <i>on</i>, this new header contains all recipients, regardless of how they were originally specified. When set to <i>undisclosed_recipients</i>, the To header will be &quot;To: undisclosed-recipients:;&quot;. The default setting is off. <br/> For compatibility with older versions, <b>undisclosed_recipients</b> [(<i>on</i>|<i>off</i>)] is still supported and corresponds to the <i>undisclosed_recipients</i> and <i>off</i> settings.</dd> 
+<dt>remove_bcc_headers [(<i>on</i>|<i>off</i>)]</dt> 
+<dd>This command controls whether to remove Bcc headers. The default is to remove them.</dd> 
+<dt>logfile [<i>file</i>]</dt> 
+<dd>An empty argument disables logging (this is the default). <br/> When logging is enabled by choosing a log file, msmtp will append one line to the log file for each mail it tries to send via the account that this log file was chosen for. <br/> The line will include the following information: date and time in the format specified by <b>logfile_time_format</b>, host name of the SMTP server, whether TLS was used, whether authentication was used, authentication user name (only if authentication is used), envelope-from address, recipient addresses, size of the mail as transferred to the server (only if the delivery succeeded), SMTP status code and SMTP error message (only in case of failure and only if available), error message (only in case of failure and only if available), exit code (from sysexits.h; EX_OK indicates success). <br/> If the filename is a dash (-), msmtp prints the log line to the standard output.</dd> 
+<dt>logfile_time_format [<i>fmt</i>]</dt> 
+<dd>Set or unset the log file time format. This will be used as the format string for the strftime() function. An empty argument chooses the default (&quot;%b %d %H:%M:%S&quot;). The special value <i>none</i> suppresses output of time.</dd> 
+<dt>syslog [(<i>on</i>|<i>off</i>|<i>facility</i>)]</dt> 
+<dd>Enable or disable syslog logging. The facility can be one of LOG_USER, LOG_MAIL, LOG_LOCAL0, ..., LOG_LOCAL7. The default is LOG_USER. <br/> Each time msmtp tries to send a mail via the account that contains this syslog command, it will log one entry to the syslog service with the chosen facility. <br/> The line will include the following information: host name of the SMTP server, whether TLS was used, whether authentication was used, envelope-from address, recipient addresses, size of the mail as transferred to the server (only if the delivery succeeded), SMTP status code and SMTP error message (only in case of failure and only if available), error message (only in case of failure and only if available), exit code (from sysexits.h; EX_OK indicates success).</dd> 
+<dt>aliases [<i>file</i>]</dt> 
+<dd>Replace local recipients with addresses in the aliases file. The aliases file is a cleartext file containing mappings between a local address and a list of replacement addresses. The mappings are of the form: <br/> local: someone@example.com, person@domain.example <br/> Multiple replacement addresses are separated with commas. Comments start with `#' and continue to the end of the line. <br/> The local address <i>default</i> has special significance and is matched if the local address is not found in the aliases file. If no <i>default</i> alias is found, then the local address is left as is. <br/> Note that alias expansion only affects the mail envelope. The To and Cc headers are not modified. <br/> An empty argument to the aliases command disables the replacement of local addresses. This is the default.</dd> 
+<dt>auto_from [(<i>on</i>|<i>off</i>)]</dt> 
+<dd>Obsolete; you can achieve the same and more using the substitution patterns of the <i>from</i> command. <br/> Enable or disable automatic envelope-from addresses. The default is off. When enabled, an envelope-from address of the form user@domain will be generated. The local part will be set to <b>USER</b> or, if that fails, to <b>LOGNAME</b> or, if that fails, to the login name of the current user. The domain part can be set with the <b>maildomain</b> command. If the maildomain is empty, the envelope-from address will only consist of the user name and not have a domain part. When auto_from is disabled, the envelope-from address must be set explicitly.</dd> 
+<dt>maildomain [<i>domain</i>]</dt> 
+<dd>Obsolete; you can achieve the same and more using the substitution patterns of the <i>from</i> command. <br/> Set a domain part for the generation of an envelope-from address. This is only used when <i>auto_from</i> is on. The domain may be empty.</dd>
+</dl> <h2>EXAMPLES</h2>
+<p><b>Configuration file</b></p>
+<p># Example for a user configuration file ~/.msmtprc <br/> # <br/> # This file focusses on TLS and authentication. Features not used here include <br/> # logging, timeouts, SOCKS proxies, TLS parameters, Delivery Status Notification <br/> # (DSN) settings, and more.</p>
+<p># Set default values for all following accounts. <br/> defaults</p>
+<p># Use the mail submission port 587 instead of the SMTP port 25. <br/> port 587</p>
+<p># Always use TLS. <br/> tls on</p>
+<p># Set a list of trusted CAs for TLS. The default is to use system settings, but <br/> # you can select your own file. <br/> #tls_trust_file /etc/ssl/certs/ca-certificates.crt</p>
+<p># A freemail service <br/> account freemail</p>
+<p># Host name of the SMTP server <br/> host smtp.freemail.example</p>
+<p># As an alternative to tls_trust_file, you can use tls_fingerprint <br/> # to pin a single certificate. You have to update the fingerprint when the <br/> # server certificate changes, but an attacker cannot trick you into accepting <br/> # a fraudulent certificate. Get the fingerprint with <br/> # $ msmtp --serverinfo --tls --tls-certcheck=off --host=smtp.freemail.example <br/> #tls_fingerprint 00:11:22:33:44:55:66:77:88:99:AA:BB:CC:DD:EE:FF:00:11:22:33</p>
+<p># Envelope-from address <br/> from joe_smith@freemail.example</p>
+<p># Authentication. The password is given using one of five methods, see below. <br/> auth on <br/> user joe.smith</p>
+<p># Password method 1: Add the password to the system keyring, and let msmtp get <br/> # it automatically. To set the keyring password using Gnome's libsecret: <br/> # $ secret-tool store --label=msmtp \ <br/> # host smtp.freemail.example \ <br/> # service smtp \ <br/> # user joe.smith</p>
+<p># Password method 2: Store the password in an encrypted file, and tell msmtp <br/> # which command to use to decrypt it. This is usually used with GnuPG, as in <br/> # this example. Usually gpg-agent will ask once for the decryption password. <br/> passwordeval gpg2 --no-tty -q -d ~/.msmtp-password.gpg</p>
+<p># Password method 3: Store the password directly in this file. Usually it is not <br/> # a good idea to store passwords in cleartext files. If you do it anyway, at <br/> # least make sure that this file can only be read by yourself. <br/> #password secret123</p>
+<p># Password method 4: Store the password in ~/.netrc. This method is probably not <br/> # relevant anymore.</p>
+<p># Password method 5: Do not specify a password. Msmtp will then prompt you for <br/> # it. This means you need to be able to type into a terminal when msmtp runs.</p>
+<p># A second mail address at the same freemail service <br/> account freemail2 : freemail <br/> from joey@freemail.example</p>
+<p># The SMTP server of your ISP <br/> account isp <br/> host mail.isp.example <br/> from smithjoe@isp.example <br/> auth on <br/> user 12345</p>
+<p># Set a default account <br/> account default : freemail</p>
+
+<p><b>Using msmtp with Mutt</b></p>
+<p>Create a configuration file for msmtp and add the following lines to your Mutt configuration file: <br/> <b>set sendmail=&quot;/path/to/msmtp&quot;</b> <br/> <b>set use_from=yes</b> <br/> <b>set realname=&quot;Your Name&quot;</b> <br/> <b>set from=you@example.com</b> <br/> <b>set envelope_from=yes</b> <br/> The envelope_from=yes option lets Mutt use the <b>-f</b> option of msmtp. Therefore msmtp chooses the first account that matches the from address you@example.com. <br/> Alternatively, you can use the <b>-a</b> option: <br/> <b>set sendmail=&quot;/path/to/msmtp -a my-account&quot;</b> <br/> Or set everything from the command line (but note that you cannot set a password this way): <br/> <b>set sendmail=&quot;/path/to/msmtp --host=mailhub -f me@example.com --tls</b> <b>--tls-trust-file=trust.crt&quot;</b></p>
+<p>If you have multiple mail accounts in your msmtp configuration file and let Mutt use the <b>-f</b> option to choose the right one, you can easily switch accounts in Mutt with the following Mutt configuration lines: <br/> <b>macro generic &quot;&lt;esc&gt;1&quot; &quot;:set from=you@example.com&quot;</b> <br/> <b>macro generic &quot;&lt;esc&gt;2&quot; &quot;:set from=you@your-employer.example&quot;</b> <br/> <b>macro generic &quot;&lt;esc&gt;3&quot; &quot;:set from=you@some-other-provider.example&quot;</b></p>
+
+<p><b>Using msmtp with mail</b></p>
+<p>Define a default account, and put the following in your ~/.mailrc: <br/> <b>set sendmail=&quot;/path/to/msmtp&quot;</b></p>
+
+<p><b>Using msmtp with Tor</b></p>
+<p>Use the following settings: <br/> <b>proxy_host 127.0.0.1</b> <br/> <b>proxy_port 9050</b> <br/> <b>tls on</b> <br/> Use an IP address as proxy host name, so that msmtp does not leak a DNS query when resolving it. <br/> TLS is required to prevent exit hosts from reading your SMTP session. <br/> Do not set <b>domain</b> to something that you do not want to reveal (do not set it at all if possible).</p>
+
+<p><b>Aliases file</b></p>
+<p># Example aliases file</p>
+<p># Send root to Joe and Jane <br/> root: joe_smith@example.com, jane_chang@example.com</p>
+<p># Send cron to Mark <br/> cron: mark_jones@example.com</p>
+<p># Send everything else to admin <br/> default: admin@domain.example</p>
+ <h2>FILES</h2>
+<dl> 
+<dt>SYSCONFDIR/msmtprc</dt> 
+<dd>System configuration file. Use <b>--version</b> to find out what SYSCONFDIR is on your platform.</dd> 
+<dt>~/.msmtprc or $XDG_CONFIG_HOME/msmtp/config</dt> 
+<dd>User configuration file.</dd> 
+<dt>~/.netrc and SYSCONFDIR/netrc</dt> 
+<dd>The netrc file contains login information. Before prompting for a password, msmtp will search it in ~/.netrc and SYSCONFDIR/netrc.</dd>
+</dl> <h2>ENVIRONMENT</h2>
+<dl> 
+<dt>USER, LOGNAME</dt> 
+<dd>These variables override the user's login name when constructing an envelope-from address. LOGNAME is only used if USER is unset.</dd> 
+<dt>EMAIL, SMTPSERVER</dt> 
+<dd>These environment variables are used only if neither <b>--host</b> nor <b>--account</b> is used and there is no default account defined in the configuration files. In this case, the host name is taken from SMTPSERVER, and the envelope from address is taken from EMAIL, unless overridden by <b>--from</b> or <b>--read-envelope-from</b>. Currently SMTPSERVER must contain a plain host name (no URL), and EMAIL must contain a plain address (no names or additional information).</dd>
+</dl> <h2>AUTHORS</h2>
+<p>msmtp was written by Martin Lambers &lt;marlam@marlam.de&gt;. <br/> Other authors are listed in the AUTHORS file in the source distribution.</p> <h2>SEE ALSO</h2>
+<p><b>sendmail</b>(8), <b><a href="/docs/linux/man/5-netrc/">netrc</a></b>(5) or <b><a href="/docs/linux/man/1-ftp/">ftp</a></b>(1)</p>

@@ -8,31 +8,26 @@ url: "/docs/linux/man/1-muffin/"
 description: "MUFFIN – Clutter based compositing GTK2 Window Manager"
 ---
 
-<p> MUFFIN &#8211; Clutter based compositing GTK2 Window Manager </p>
-<h2>SYNOPSIS</h2>
-<p> <code>muffin</code> [--display=<i>DISPLAY</i>] [--replace] [--sm-client-id=<i>ID</i>] [--sm-disable] [--sm-save-file=<i>FILENAME</i>] [--version] [--help]</p>
-<h2>DESCRIPTION</h2>
-<p> This manual page documents briefly <code>muffin</code>. </p>
-<p> <code>muffin</code> is a minimal X window manager aimed at nontechnical users and is designed to integrate well with the GNOME desktop. <code>muffin</code> lacks some features that may be expected by traditional UNIX or other technical users; these users may want to investigate other available window managers for use with GNOME or standalone.</p>
-<h2>OPTIONS</h2>
-<dl>
-<dt><code>--display=DISPLAY</code></dt>
-<dd> Connect to X display <i>DISPLAY</i>.</dd>
-<dt><code>--replace</code></dt>
-<dd> a window manager which is running is replaced by <code>muffin</code>. Users are encouraged to change the GNOME window manager by running the new WM with the --replace or -replace option, and subsequently saving the session.</dd>
-<dt><code>--sm-client-id=ID</code></dt>
-<dd> Specify a session management <i>ID</i>.</dd>
-<dt><code>--sm-disable</code></dt>
-<dd> Disable the session management.</dd>
-<dt><code>--sm-save-file=FILENAME</code></dt>
-<dd> Load a session from <i>FILENAME</i>.</dd>
-<dt><code>--version</code></dt>
-<dd> Print the version number.</dd>
-<dt><code>-?, --help</code></dt>
-<dd> Show summary of options.</dd></dl>
-<h2>CONFIGURATION</h2>
-<p> <code>muffin</code> configuration can be found under <i>Preferences</i>-&gt;<i>Windows</i> and <i>Preferences</i>-&gt;<i>Keyboard Shortcuts</i> on the menu-panel. Advanced configuration can be achieved directly through gsettings.</p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-muffin-message/">muffin-message</a></code>(1)</p>
-<h2>AUTHOR</h2>
-<p> The original manual page was written by Thom May &lt;thom [at] debian.org&gt;. It was updated by Akira TAGOH &lt;tagoh [at] debian.org&gt; for the Debian GNU/Linux system (with permission to use by others), and then updated by Luke Morton and Philip O&#8217;Brien for inclusion in muffin. </p>
+<p>MUFFIN – Clutter based compositing GTK2 Window Manager</p> <h2>SYNOPSIS</h2>
+<pre><code>MUFFIN [--display=DISPLAY] [--replace] [--sm-client-id=ID] [--sm-disable] [--sm-save-file=FILENAME] [--version] [--help]</code></pre><h2>DESCRIPTION</h2>
+<p>This manual page documents briefly <b>MUFFIN<i>.</i></b></p>
+<p><b>MUFFIN</b> is a minimal X window manager aimed at nontechnical users and is designed to integrate well with the Cinnamon desktop. <b>MUFFIN</b> lacks some features that may be expected by traditional UNIX or other technical users; these users may want to investigate other available window managers for use with Cinnamon or standalone.</p> <h2>OPTIONS</h2>
+<dl> 
+<dt><b>--display=DISPLAY</b></dt> 
+<dd>Connect to X display <i>DISPLAY</i>.</dd> 
+<dt><b>--replace</b></dt> 
+<dd>a window manager which is running is replaced by <b>MUFFIN</b>. Users are encouraged to change the Cinnamon window manager by running the new WM with the --replace or -replace option, and subsequently saving the session.</dd> 
+<dt><b>--sm-client-id=ID</b></dt> 
+<dd>Specify a session management <i>ID</i>.</dd> 
+<dt><b>--sm-disable</b></dt> 
+<dd>Disable the session management.</dd> 
+<dt><b>--sm-save-file=FILENAME</b></dt> 
+<dd>Load a session from <i>FILENAME</i>.</dd> 
+<dt><b>--version</b></dt> 
+<dd>Print the version number.</dd> 
+<dt><b>-?, --help</b></dt> 
+<dd>Show summary of options.</dd>
+</dl> <h2>CONFIGURATION</h2>
+<p><b>MUFFIN</b> configuration can be found under <i>Preferences</i>-&gt;<i>Windows</i> and <i>Preferences</i>-&gt;<i>Keyboard Shortcuts</i> on the menu-panel. Advanced configuration can be achieved directly through gsettings.</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-muffin-message/">MUFFIN-message</a></b>(1)</p> <h2>AUTHOR</h2>
+<p>The original manual page was written by Thom May &lt;thom@debian.org&gt;. It was updated by Akira TAGOH &lt;tagoh@debian.org&gt; for the Debian GNU/Linux system (with permission to use by others), and then updated by Luke Morton and Philip O'Brien for inclusion in MUFFIN.</p>
