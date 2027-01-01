@@ -53181,7 +53181,7 @@
 {"id": 348089, "section": "8", "name": "timemaster_selinux", "url": "/docs/linux/man/8-timemaster_selinux/", "title": "timemaster_selinux(8)", "description": "timemaster_selinux – Security Enhanced Linux Policy for the timemaster processes"}
 {"id": 348090, "section": "8", "name": "timsieved", "url": "/docs/linux/man/8-timsieved/", "title": "timsieved(8)", "description": "timsieved – CMU hack for getting sieve scripts onto the server"}
 {"id": 348091, "section": "8", "name": "tincd", "url": "/docs/linux/man/8-tincd/", "title": "tincd(8)", "description": "tincd – tinc VPN daemon"}
-{"id": 348092, "section": "8", "name": "tinydns", "url": "/docs/linux/man/8-tinydns/", "title": "tinydns(8)", "description": "tinydns – DNS server."}
+{"id": 348092, "section": "8", "name": "tinydns", "url": "/docs/linux/man/8-tinydns/", "title": "tinydns(8)", "description": "tinydns – a DNS server."}
 {"id": 348093, "section": "8", "name": "tinyleaf", "url": "/docs/linux/man/8-tinyleaf/", "title": "tinyleaf(8)", "description": "tinyleaf – Very simple IHAVE-only NNTP server"}
 {"id": 348094, "section": "8", "name": "tinyproxy", "url": "/docs/linux/man/8-tinyproxy/", "title": "tinyproxy(8)", "description": "tinyproxy – A light-weight HTTP proxy daemon"}
 {"id": 348095, "section": "8", "name": "tipc-bearer", "url": "/docs/linux/man/8-tipc-bearer/", "title": "tipc-bearer(8)", "description": "tipc-bearer – show or modify TIPC bearers"}
@@ -53291,7 +53291,7 @@
 {"id": 348199, "section": "8", "name": "uname26", "url": "/docs/linux/man/8-uname26/", "title": "uname26(8)", "description": "setarch – change reported architecture in new program environment and set personality flags"}
 {"id": 348200, "section": "8", "name": "unattended-upgrade", "url": "/docs/linux/man/8-unattended-upgrade/", "title": "unattended-upgrade(8)", "description": "unattended-upgrade – automatic installation of security (and other) upgrades"}
 {"id": 348201, "section": "8", "name": "unattended-upgrades", "url": "/docs/linux/man/8-unattended-upgrades/", "title": "unattended-upgrades(8)", "description": "unattended-upgrade – automatic installation of security (and other) upgrades"}
-{"id": 348202, "section": "8", "name": "unbound-anchor", "url": "/docs/linux/man/8-unbound-anchor/", "title": "unbound-anchor(8)", "description": "unbound-anchor – Unbound anchor utility."}
+{"id": 348202, "section": "8", "name": "unbound-anchor", "url": "/docs/linux/man/8-unbound-anchor/", "title": "unbound-anchor(8)", "description": "unbound-anchor – Unbound 1.25.1 anchor utility."}
 {"id": 348203, "section": "8", "name": "unbound-checkconf", "url": "/docs/linux/man/8-unbound-checkconf/", "title": "unbound-checkconf(8)", "description": "unbound-checkconf – Check Unbound 1.25.1 configuration file for errors."}
 {"id": 348204, "section": "8", "name": "unbound-control-setup", "url": "/docs/linux/man/8-unbound-control-setup/", "title": "unbound-control-setup(8)", "description": "unbound-control – Unbound 1.25.1 remote server control utility."}
 {"id": 348205, "section": "8", "name": "unbound-control", "url": "/docs/linux/man/8-unbound-control/", "title": "unbound-control(8)", "description": "unbound-control – Unbound 1.25.1 remote server control utility."}
@@ -53304,8 +53304,8 @@
 {"id": 348212, "section": "8", "name": "unconfined_sendmail_selinux", "url": "/docs/linux/man/8-unconfined_sendmail_selinux/", "title": "unconfined_sendmail_selinux(8)", "description": "unconfined_sendmail_selinux – Security Enhanced Linux Policy for the unconfined_sendmail processes"}
 {"id": 348213, "section": "8", "name": "unconfined_service_selinux", "url": "/docs/linux/man/8-unconfined_service_selinux/", "title": "unconfined_service_selinux(8)", "description": "unconfined_service_selinux – Security Enhanced Linux Policy for the unconfined_service processes"}
 {"id": 348214, "section": "8", "name": "unexpunge", "url": "/docs/linux/man/8-unexpunge/", "title": "unexpunge(8)", "description": "unexpunge – restore expunged (but yet unremoved) messages"}
-{"id": 348215, "section": "8", "name": "unhide-tcp", "url": "/docs/linux/man/8-unhide-tcp/", "title": "unhide-tcp(8)", "description": "unhide-tcp — forensic tool to find hidden TCP/UDP ports"}
-{"id": 348216, "section": "8", "name": "unhide", "url": "/docs/linux/man/8-unhide/", "title": "unhide(8)", "description": "unhide — forensic tool to find hidden processes"}
+{"id": 348215, "section": "8", "name": "unhide-tcp", "url": "/docs/linux/man/8-unhide-tcp/", "title": "unhide-tcp(8)", "description": "unhide-tcp – forensic tool to find hidden TCP/UDP ports"}
+{"id": 348216, "section": "8", "name": "unhide", "url": "/docs/linux/man/8-unhide/", "title": "unhide(8)", "description": "unhide – forensic tool to find hidden processes"}
 {"id": 348217, "section": "8", "name": "unix_chkpwd", "url": "/docs/linux/man/8-unix_chkpwd/", "title": "unix_chkpwd(8)", "description": "unix_chkpwd – Helper binary that verifies the password of the current user"}
 {"id": 348218, "section": "8", "name": "unix_update", "url": "/docs/linux/man/8-unix_update/", "title": "unix_update(8)", "description": "unix_update – Helper binary that updates the password of a given user"}
 {"id": 348219, "section": "8", "name": "unmkinitramfs", "url": "/docs/linux/man/8-unmkinitramfs/", "title": "unmkinitramfs(8)", "description": "unmkinitramfs – extract content from an initramfs image"}
@@ -53360,7 +53360,7 @@
 {"id": 348268, "section": "8", "name": "update_modules_selinux", "url": "/docs/linux/man/8-update_modules_selinux/", "title": "update_modules_selinux(8)", "description": "update_modules_selinux – Security Enhanced Linux Policy for the update_modules processes"}
 {"id": 348269, "section": "8", "name": "update_selinux", "url": "/docs/linux/man/8-update_selinux/", "title": "update_selinux(8)", "description": "update_selinux – Security Enhanced Linux Policy for the update processes"}
 {"id": 348270, "section": "8", "name": "updatedb-mlocate", "url": "/docs/linux/man/8-updatedb-mlocate/", "title": "updatedb-mlocate(8)", "description": "updatedb – update a database for mlocate"}
-{"id": 348271, "section": "8", "name": "updatedb", "url": "/docs/linux/man/8-updatedb/", "title": "updatedb(8)", "description": "updatedb – update a database for mlocate"}
+{"id": 348271, "section": "8", "name": "updatedb", "url": "/docs/linux/man/8-updatedb/", "title": "updatedb(8)", "description": "updatedb – update a database for plocate"}
 {"id": 348272, "section": "8", "name": "updatenews", "url": "/docs/linux/man/8-updatenews/", "title": "updatenews(8)", "description": "updatenews – post articles from outgoing spool directory and prefetch newsgroups"}
 {"id": 348273, "section": "8", "name": "updfstab_selinux", "url": "/docs/linux/man/8-updfstab_selinux/", "title": "updfstab_selinux(8)", "description": "updfstab_selinux – Security Enhanced Linux Policy for the updfstab processes"}
 {"id": 348274, "section": "8", "name": "updpwd_selinux", "url": "/docs/linux/man/8-updpwd_selinux/", "title": "updpwd_selinux(8)", "description": "updpwd_selinux – Security Enhanced Linux Policy for the updpwd processes"}
@@ -53391,7 +53391,7 @@
 {"id": 348299, "section": "8", "name": "ureadahead", "url": "/docs/linux/man/8-ureadahead/", "title": "ureadahead(8)", "description": "ureadahead – Read files in advance during boot"}
 {"id": 348300, "section": "8", "name": "urfkilld", "url": "/docs/linux/man/8-urfkilld/", "title": "urfkilld(8)", "description": "urfkilld – urfkill Daemon"}
 {"id": 348301, "section": "8", "name": "urlsnarf", "url": "/docs/linux/man/8-urlsnarf/", "title": "urlsnarf(8)", "description": "urlsnarf – sniff HTTP requests in Common Log Format"}
-{"id": 348302, "section": "8", "name": "usb-creator-gtk", "url": "/docs/linux/man/8-usb-creator-gtk/", "title": "usb-creator-gtk(8)", "description": "usb-creator-gtk – Ubuntu startup disk creation tool for Gtk+"}
+{"id": 348302, "section": "8", "name": "usb-creator-gtk", "url": "/docs/linux/man/8-usb-creator-gtk/", "title": "usb-creator-gtk(8)", "description": "usb-creator-gtk ‐ Ubuntu startup disk creation tool for Gtk+"}
 {"id": 348303, "section": "8", "name": "usbguard-daemon", "url": "/docs/linux/man/8-usbguard-daemon/", "title": "usbguard-daemon(8)", "description": "usbguard-daemon – USBGuard daemon"}
 {"id": 348304, "section": "8", "name": "usbguard-dbus", "url": "/docs/linux/man/8-usbguard-dbus/", "title": "usbguard-dbus(8)", "description": "usbguard-dbus – USBGuard D-Bus interface service"}
 {"id": 348305, "section": "8", "name": "usbhid-dump", "url": "/docs/linux/man/8-usbhid-dump/", "title": "usbhid-dump(8)", "description": "usbhid-dump – dump USB HID device report descriptors and streams"}
@@ -53425,7 +53425,7 @@
 {"id": 348333, "section": "8", "name": "uuxqt", "url": "/docs/linux/man/8-uuxqt/", "title": "uuxqt(8)", "description": "uuxqt – UUCP execution daemon"}
 {"id": 348334, "section": "8", "name": "v4l-conf", "url": "/docs/linux/man/8-v4l-conf/", "title": "v4l-conf(8)", "description": "v4l-conf – configure a video4linux driver"}
 {"id": 348335, "section": "8", "name": "validlocale", "url": "/docs/linux/man/8-validlocale/", "title": "validlocale(8)", "description": "validlocale – Test if a given locale is available"}
-{"id": 348336, "section": "8", "name": "varnetload", "url": "/docs/linux/man/8-varnetload/", "title": "varnetload(8)", "description": "varnetload – tool to create reproducable network traffic"}
+{"id": 348336, "section": "8", "name": "varnetload", "url": "/docs/linux/man/8-varnetload/", "title": "varnetload(8)", "description": "varnetload – tool to create reproducible network traffic"}
 {"id": 348337, "section": "8", "name": "varnishd_selinux", "url": "/docs/linux/man/8-varnishd_selinux/", "title": "varnishd_selinux(8)", "description": "varnishd_selinux – Security Enhanced Linux Policy for the varnishd processes"}
 {"id": 348338, "section": "8", "name": "varnishlog_selinux", "url": "/docs/linux/man/8-varnishlog_selinux/", "title": "varnishlog_selinux(8)", "description": "varnishlog_selinux – Security Enhanced Linux Policy for the varnishlog processes"}
 {"id": 348339, "section": "8", "name": "vbetool_selinux", "url": "/docs/linux/man/8-vbetool_selinux/", "title": "vbetool_selinux(8)", "description": "vbetool_selinux – Security Enhanced Linux Policy for the vbetool processes"}
@@ -53556,7 +53556,7 @@
 {"id": 348464, "section": "8", "name": "vss_strip", "url": "/docs/linux/man/8-vss_strip/", "title": "vss_strip(8)", "description": "vss_strip – program for extracting file data from a file containing VSS headers"}
 {"id": 348465, "section": "8", "name": "vtep-ctl", "url": "/docs/linux/man/8-vtep-ctl/", "title": "vtep-ctl(8)", "description": "vtep-ctl – utility for querying and configuring a VTEP database"}
 {"id": 348466, "section": "8", "name": "w3c_validator_script_selinux", "url": "/docs/linux/man/8-w3c_validator_script_selinux/", "title": "w3c_validator_script_selinux(8)", "description": "w3c_validator_script_selinux – Security Enhanced Linux Policy for the w3c_validator_script processes"}
-{"id": 348467, "section": "8", "name": "walldns", "url": "/docs/linux/man/8-walldns/", "title": "walldns(8)", "description": "walldns – a reverse DNS wall."}
+{"id": 348467, "section": "8", "name": "walldns", "url": "/docs/linux/man/8-walldns/", "title": "walldns(8)", "description": "walldns – a reverse DNS wall"}
 {"id": 348468, "section": "8", "name": "warnquota", "url": "/docs/linux/man/8-warnquota/", "title": "warnquota(8)", "description": "warnquota – send mail to users over quota"}
 {"id": 348469, "section": "8", "name": "watch-mimedefang", "url": "/docs/linux/man/8-watch-mimedefang/", "title": "watch-mimedefang(8)", "description": "watch-mimedefang – Keep an eye on mimedefang-multiplexor"}
 {"id": 348470, "section": "8", "name": "watch-multiple-mimedefangs", "url": "/docs/linux/man/8-watch-multiple-mimedefangs/", "title": "watch-multiple-mimedefangs(8)", "description": "watch-multiple-mimdefangs.tcl – Keep an eye on a cluster of MIMEDefang machines"}
@@ -53656,8 +53656,8 @@
 {"id": 348564, "section": "8", "name": "xtables-nft-multi", "url": "/docs/linux/man/8-xtables-nft-multi/", "title": "xtables-nft-multi(8)", "description": "xtables-nft – iptables using nftables kernel api"}
 {"id": 348565, "section": "8", "name": "xtables-nft", "url": "/docs/linux/man/8-xtables-nft/", "title": "xtables-nft(8)", "description": "xtables-nft – iptables using nftables kernel api"}
 {"id": 348566, "section": "8", "name": "xtables-translate", "url": "/docs/linux/man/8-xtables-translate/", "title": "xtables-translate(8)", "description": "iptables-translate – translation tool to migrate from iptables to nftables"}
-{"id": 348567, "section": "8", "name": "yadifa", "url": "/docs/linux/man/8-yadifa/", "title": "yadifa(8)", "description": "YADIFA is an utility for controlling YADIFAD"}
-{"id": 348568, "section": "8", "name": "yadifad", "url": "/docs/linux/man/8-yadifad/", "title": "yadifad(8)", "description": "yadifad – an authoritative Internet domain name server."}
+{"id": 348567, "section": "8", "name": "yadifa", "url": "/docs/linux/man/8-yadifa/", "title": "yadifa(8)", "description": "yadifa – utility for controlling yadifad(8)"}
+{"id": 348568, "section": "8", "name": "yadifad", "url": "/docs/linux/man/8-yadifad/", "title": "yadifad(8)", "description": "YADIFAD – an authoritative Internet domain name server."}
 {"id": 348569, "section": "8", "name": "ypbind", "url": "/docs/linux/man/8-ypbind/", "title": "ypbind(8)", "description": "ypbind – NIS binding process"}
 {"id": 348570, "section": "8", "name": "ypbind_selinux", "url": "/docs/linux/man/8-ypbind_selinux/", "title": "ypbind_selinux(8)", "description": "ypbind_selinux – Security Enhanced Linux Policy for NIS."}
 {"id": 348571, "section": "8", "name": "yphelper", "url": "/docs/linux/man/8-yphelper/", "title": "yphelper(8)", "description": "yphelper – helper application for internal use"}
@@ -53695,7 +53695,7 @@
 {"id": 348603, "section": "8", "name": "zebra", "url": "/docs/linux/man/8-zebra/", "title": "zebra(8)", "description": "zebra – a routing manager for use with associated Quagga components."}
 {"id": 348604, "section": "8", "name": "zebra_selinux", "url": "/docs/linux/man/8-zebra_selinux/", "title": "zebra_selinux(8)", "description": "zebra_selinux – Security Enhanced Linux Policy for the zebra processes"}
 {"id": 348605, "section": "8", "name": "zeppelin", "url": "/docs/linux/man/8-zeppelin/", "title": "zeppelin(8)", "description": "zeppelin – ATM LAN Emulation client demon (LED) Zeppelin"}
-{"id": 348606, "section": "8", "name": "zerofree", "url": "/docs/linux/man/8-zerofree/", "title": "zerofree(8)", "description": "zerofree — zero free blocks from ext2, ext3 and ext4 file-systems"}
+{"id": 348606, "section": "8", "name": "zerofree", "url": "/docs/linux/man/8-zerofree/", "title": "zerofree(8)", "description": "zerofree – zero free blocks from ext2, ext3 and ext4 file-systems"}
 {"id": 348607, "section": "8", "name": "zic", "url": "/docs/linux/man/8-zic/", "title": "zic(8)", "description": "zic – timezone compiler"}
 {"id": 348608, "section": "8", "name": "zonec", "url": "/docs/linux/man/8-zonec/", "title": "zonec(8)", "description": "zonec – NSD zone compiler version 3.2.4."}
 {"id": 348609, "section": "8", "name": "zoneminder_script_selinux", "url": "/docs/linux/man/8-zoneminder_script_selinux/", "title": "zoneminder_script_selinux(8)", "description": "zoneminder_script_selinux – Security Enhanced Linux Policy for the zoneminder_script processes"}
