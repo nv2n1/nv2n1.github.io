@@ -13,7 +13,9 @@ description: "plslabelfunc – Assign a function to use for generating custom ax
 <p>This function is used in example 19.</p> <h2>ARGUMENTS</h2>
 <dl> 
 <dt><i>label_func</i> (<b>PLLABEL_FUNC_callback</b>(3plplot), input)</dt> 
-<dd>This is the custom label function. In order to reset to the default labelling, set this to NULL. The labelling function parameters are, in order: .TP <i>axis</i> This indicates which axis a label is being requested for. The value will be one of PL_X_AXIS, PL_Y_AXIS or PL_Z_AXIS.</dd> 
+<dd>This is the custom label function. In order to reset to the default labelling, set this to NULL. The labelling function parameters are, in order:</dd>
+<dt><i>axis</i></dt>
+<dd>This indicates which axis a label is being requested for. The value will be one of PL_X_AXIS, PL_Y_AXIS or PL_Z_AXIS.</dd> 
 <dt><i>value</i></dt> 
 <dd>This is the value along the axis which is being labelled.</dd> 
 <dt><i>label_text</i></dt> 
