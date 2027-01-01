@@ -5,26 +5,23 @@ name: "cerfc"
 section: "3"
 letter: "c"
 url: "/docs/linux/man/3-cerfc/"
-description: "cerf, cerff, cerfl, cerfc, cerfcf, cerfcl – complex error function"
+description: "cerf, cerfc – complex error functions"
 ---
 
-<p> cerf, cerff, cerfl, cerfc, cerfcf, cerfcl &#8211; complex error function</p>
-<h2>SYNOPSIS</h2>
-<p> <code>#include &lt;complex.h&gt;</code> </p>
-<p> <code>double complex cerf(double complex </code><i>z</i><code>);</code><br/>
- <code>float complex cerff(float complex </code><i>z</i><code>);</code><br/>
- <code>long double complex cerfl(long double complex </code><i>z</i><code>);</code> </p>
-<p> <code>double complex cerfc(double complex </code><i>z</i><code>);</code><br/>
- <code>float complex cerfcf(float complex </code><i>z</i><code>);</code><br/>
- <code>long double complex cerfcl(long double complex </code><i>z</i><code>);</code> </p>
-<p> Link with <i>-lm</i>.</p>
-<h2>DESCRIPTION</h2>
-<p> The (unimplemented) function <code>cerf</code>() is the complex version of the error function. erf(z) = 2/sqrt(pi) * integral from 0 to z of exp(-t*t) dt. The function <code>cerfc</code>() is defined as cerfc(z) = 1-cerf(z).</p>
-<h2>CONFORMING TO</h2>
-<p> The function names are reserved for future use in C99.</p>
-<h2>AVAILABILITY</h2>
-<p> Not yet in glibc, as at version 2.12.</p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/3-erf/">erf</a></code>(3), <code><a href="/docs/linux/man/7-complex/">complex</a></code>(7)</p>
-<h2>COLOPHON</h2>
-<p> This page is part of release 3.53 of the Linux <i>man-pages</i> project. A description of the project, and information about reporting bugs, can be found at <a rel="nofollow" href="http://www.kernel.org/doc/man-pages/.">http://www.kernel.org/doc/man-pages/.</a> </p>
+<p>cerf, cerfc – complex error functions</p> <h2>SYNOPSIS</h2>
+<pre><code>#include &lt;cerf.h&gt;
+double _Complex cerf ( double _Complex z );
+double _Complex cerfc ( double _Complex z );</code></pre><h2>DESCRIPTION</h2>
+<p>The function <b>cerf</b> is the complex version of the error function: erf(z) = 2/sqrt(pi) * integral from 0 to z of exp(-t*t) dt.</p>
+<p>The complementary complex error function <b>cerfc</b> is defined as erfc(z) = 1-cerf(z).</p> <h2>SEE ALSO</h2>
+<p>The computations are based on Faddeeva's function <b>w_of_z(3)</b>.</p>
+<p>Other complex error functions in libcerf: <b>w_of_z</b>(3), <b>dawson</b>(3), <b>voigt</b>(3), <b>erfcx</b>(3), <b>erfi</b>(3).</p>
+<p>The real error function comes with recent versions of glibc, as requested by the C99 standard: <b><a href="/docs/linux/man/3-erf/">erf</a></b>(3)</p>
+<p>Homepage: http://apps.jcns.fz-juelich.de/libcerf</p> <h2>AUTHORS</h2>
+<p>Steven G. Johnson, http://math.mit.edu/~stevenj, <br/> Massachusetts Institute of Technology, <br/> researched the numerics, and implemented the Faddeeva function.</p>
+<p>Joachim Wuttke &lt;j.wuttke@fz-juelich.de&gt;, Forschungszentrum Juelich, <br/> reorganized the code into a library, and wrote this man page.</p>
+<p>Please report bugs to the authors.</p> <h2>COPYING</h2>
+<p>Copyright (c) 2012 Massachusetts Institute of Technology</p>
+<p>Copyright (c) 2013 Forschungszentrum Juelich GmbH</p>
+<p>Software: MIT License.</p>
+<p>This documentation: Creative Commons Attribution Share Alike.</p>
