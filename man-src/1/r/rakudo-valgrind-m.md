@@ -70,7 +70,9 @@ description: "raku – Rakudo Raku Compiler"
 <dl> 
 <dt>&quot;RAKUDO_PREFIX&quot; (<i>Str</i>; <i>src/core.c/CompUnit/RepositoryRegistry.pm6</i>)</dt> 
 <dd>When this is set, Rakudo will look for the standard repositories (perl, vendor, site) in the specified directory. This is intended as an escape hatch for build-time bootstrapping issues, where Rakudo may be built as an unprivileged user without write access to the runtime paths in NQP's config.</dd> 
-<dt>&quot;RAKUDO_PRECOMP_DIST&quot; (<i>src/core.c/CompUnit/PrecompilationRepository.pm6</i>) =item &quot;RAKUDO_PRECOMP_LOADING&quot; (<i>src/core.c/CompUnit/PrecompilationRepository.pm6</i>) =item &quot;RAKUDO_PRECOMP_WITH&quot; (<i>src/core.c/CompUnit/PrecompilationRepository.pm6</i>)</dt> 
+<dt>&quot;RAKUDO_PRECOMP_DIST&quot; (<i>src/core.c/CompUnit/PrecompilationRepository.pm6</i>)</dt>
+<dt>&quot;RAKUDO_PRECOMP_LOADING&quot; (<i>src/core.c/CompUnit/PrecompilationRepository.pm6</i>)</dt>
+<dt>&quot;RAKUDO_PRECOMP_WITH&quot; (<i>src/core.c/CompUnit/PrecompilationRepository.pm6</i>)</dt> 
 <dd>These are internal variables for passing serialized state to precompilation jobs in child processes. Please do not set them manually.</dd> 
 <dt>&quot;RAKUDO_LOG_PRECOMP&quot;</dt> 
 <dd>If set to 1, diagnostic information about the precompilation process is emitted.</dd>
