@@ -12907,7 +12907,7 @@
 {"id": 303971, "section": "1", "name": "xfd", "url": "/docs/linux/man/1-xfd/", "title": "xfd(1)", "description": "xfd – display all the characters in an X font"}
 {"id": 303972, "section": "1", "name": "xfdesktop-settings", "url": "/docs/linux/man/1-xfdesktop-settings/", "title": "xfdesktop-settings(1)", "description": "xfdesktop-settings – Desktop settings for Xfce"}
 {"id": 303973, "section": "1", "name": "xfdesktop", "url": "/docs/linux/man/1-xfdesktop/", "title": "xfdesktop(1)", "description": "xfdesktop – The Xfce 4 Desktop Environment's desktop manager"}
-{"id": 303974, "section": "1", "name": "xfig", "url": "/docs/linux/man/1-xfig/", "title": "xfig(1)", "description": "xfig – Facility for Interactive Generation of figures under X11 Version 3.2.7b"}
+{"id": 303974, "section": "1", "name": "xfig", "url": "/docs/linux/man/1-xfig/", "title": "xfig(1)", "description": "xfig – Facility for Interactive Generation of figures under X11 Version 3.2.9a"}
 {"id": 303975, "section": "1", "name": "xfontsel", "url": "/docs/linux/man/1-xfontsel/", "title": "xfontsel(1)", "description": "xfontsel – point and click selection of X11 font names"}
 {"id": 303976, "section": "1", "name": "xfreerdp", "url": "/docs/linux/man/1-xfreerdp/", "title": "xfreerdp(1)", "description": "xfreerdp – FreeRDP X11 client"}
 {"id": 303977, "section": "1", "name": "xfrun4", "url": "/docs/linux/man/1-xfrun4/", "title": "xfrun4(1)", "description": "xfce4-appfinder – Xfce 4 Appfinder"}
@@ -12924,11 +12924,11 @@
 {"id": 303988, "section": "1", "name": "xgfconfig", "url": "/docs/linux/man/1-xgfconfig/", "title": "xgfconfig(1)", "description": "xgfconfig – configuration program for Xgridfit"}
 {"id": 303989, "section": "1", "name": "xgfmerge", "url": "/docs/linux/man/1-xgfmerge/", "title": "xgfmerge(1)", "description": "xgfmerge – merges two Xgridfit program files"}
 {"id": 303990, "section": "1", "name": "xgfupdate", "url": "/docs/linux/man/1-xgfupdate/", "title": "xgfupdate(1)", "description": "xgfupdate – updates an Xgridfit program file to the latest version."}
-{"id": 303991, "section": "1", "name": "xgps", "url": "/docs/linux/man/1-xgps/", "title": "xgps(1)", "description": "gps, xgps, xgpsspeed, cgps, lcdgps, gegps – test clients for gpsd"}
-{"id": 303992, "section": "1", "name": "xgpsspeed", "url": "/docs/linux/man/1-xgpsspeed/", "title": "xgpsspeed(1)", "description": "gps, xgps, xgpsspeed, cgps, lcdgps, gegps – test clients for gpsd"}
+{"id": 303991, "section": "1", "name": "xgps", "url": "/docs/linux/man/1-xgps/", "title": "xgps(1)", "description": "xgps – X client for gpsd"}
+{"id": 303992, "section": "1", "name": "xgpsspeed", "url": "/docs/linux/man/1-xgpsspeed/", "title": "xgpsspeed(1)", "description": "xgpsspeed – X speedometer for gpsd"}
 {"id": 303993, "section": "1", "name": "xgridfit", "url": "/docs/linux/man/1-xgridfit/", "title": "xgridfit(1)", "description": "xgridfit – a program for gridfitting, or \"hinting,\" TrueType fonts"}
 {"id": 303994, "section": "1", "name": "xhost", "url": "/docs/linux/man/1-xhost/", "title": "xhost(1)", "description": "xhost – server access control program for X"}
-{"id": 303995, "section": "1", "name": "xhydra", "url": "/docs/linux/man/1-xhydra/", "title": "xhydra(1)", "description": "xhydra – Gtk+2 frontend for thc-hydra"}
+{"id": 303995, "section": "1", "name": "xhydra", "url": "/docs/linux/man/1-xhydra/", "title": "xhydra(1)", "description": "xhydra – Gtk+3 frontend for thc-hydra"}
 {"id": 303996, "section": "1", "name": "xilogin", "url": "/docs/linux/man/1-xilogin/", "title": "xilogin(1)", "description": "clogin – Cisco login script"}
 {"id": 303997, "section": "1", "name": "ximtoppm", "url": "/docs/linux/man/1-ximtoppm/", "title": "ximtoppm(1)", "description": "ximtoppm – convert an Xim file to a PPM image"}
 {"id": 303998, "section": "1", "name": "xine-bugreport", "url": "/docs/linux/man/1-xine-bugreport/", "title": "xine-bugreport(1)", "description": "xine-check – a checker for the xine video player"}
@@ -13015,11 +13015,11 @@
 {"id": 304079, "section": "1", "name": "xmms2-et", "url": "/docs/linux/man/1-xmms2-et/", "title": "xmms2-et(1)", "description": "xmms2-et – transmits an anonymous informative packet to the XMMS2 team on each song change"}
 {"id": 304080, "section": "1", "name": "xmms2-launcher", "url": "/docs/linux/man/1-xmms2-launcher/", "title": "xmms2-launcher(1)", "description": "xmms2-launcher – XMMS2 daemon launcher"}
 {"id": 304081, "section": "1", "name": "xmms2-mdns-avahi", "url": "/docs/linux/man/1-xmms2-mdns-avahi/", "title": "xmms2-mdns-avahi(1)", "description": "xmms2-mdns-avahi – announces XMMS2 via mDNS"}
-{"id": 304082, "section": "1", "name": "xmms2", "url": "/docs/linux/man/1-xmms2/", "title": "xmms2(1)", "description": "xmms2 – offers a simple command-line interface to the XMMS2 daemon"}
+{"id": 304082, "section": "1", "name": "xmms2", "url": "/docs/linux/man/1-xmms2/", "title": "xmms2(1)", "description": "xmms2 – The official XMMS2 command line interface"}
 {"id": 304083, "section": "1", "name": "xmms2d", "url": "/docs/linux/man/1-xmms2d/", "title": "xmms2d(1)", "description": "xmms2d – XMMS2 daemon which handles the playback of music and storage of music metadata"}
-{"id": 304084, "section": "1", "name": "xmode2", "url": "/docs/linux/man/1-xmode2/", "title": "xmode2(1)", "description": "mode2, smode2, xmode2 – shows the pulse/space length of infrared signals"}
+{"id": 304084, "section": "1", "name": "xmode2", "url": "/docs/linux/man/1-xmode2/", "title": "xmode2(1)", "description": "xmode2 – Show the pulse/space length of infrared signals"}
 {"id": 304085, "section": "1", "name": "xmodmap", "url": "/docs/linux/man/1-xmodmap/", "title": "xmodmap(1)", "description": "xmodmap – utility for modifying keymaps and pointer button mappings in X"}
-{"id": 304086, "section": "1", "name": "xmonad", "url": "/docs/linux/man/1-xmonad/", "title": "xmonad(1)", "description": "xmonad – a tiling window manager"}
+{"id": 304086, "section": "1", "name": "xmonad", "url": "/docs/linux/man/1-xmonad/", "title": "xmonad(1)", "description": "xmonad – Tiling Window Manager"}
 {"id": 304087, "section": "1", "name": "xmonisdn", "url": "/docs/linux/man/1-xmonisdn/", "title": "xmonisdn(1)", "description": "xmonisdn – monitor for ISDN network"}
 {"id": 304088, "section": "1", "name": "xmore", "url": "/docs/linux/man/1-xmore/", "title": "xmore(1)", "description": "xmore – plain text display program for the X Window System"}
 {"id": 304089, "section": "1", "name": "xmove", "url": "/docs/linux/man/1-xmove/", "title": "xmove(1)", "description": ""}

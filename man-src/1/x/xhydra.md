@@ -5,23 +5,14 @@ name: "xhydra"
 section: "1"
 letter: "x"
 url: "/docs/linux/man/1-xhydra/"
-description: "xhydra – Gtk+2 frontend for thc-hydra"
+description: "xhydra – Gtk+3 frontend for thc-hydra"
 ---
 
-<p> xhydra &#8211; Gtk+2 frontend for thc-hydra</p>
-<h2>SYNOPSIS</h2>
-<p> Execute xhydra in a terminal to start the application.</p>
-<h2>DESCRIPTION</h2>
-<p> Hydra is a parallized login cracker which supports numerous protocols to attack. New modules are easy to add, beside that, it is flexible and very fast. </p>
-<p> This tool gives researchers and security consultants the possiblity to show how easy it would be to gain unauthorized access from remote to a system. </p>
-<p> Currently this tool supports:<br/>
-&nbsp;AFP, Cisco AAA, Cisco auth, Cisco enable, CVS, Firebird, FTP, HTTP-FORM-GET,<br/>
-&nbsp;HTTP-FORM-POST, HTTP-GET, HTTP-HEAD, HTTP-PROXY, HTTPS-FORM-GET, HTTPS-FORM-POST,<br/>
-&nbsp;HTTPS-GET, HTTPS-HEAD, ICQ, IMAP, IRC, LDAP, MS-SQL, MYSQL, NCP, NNTP, PCNFS, POP3,<br/>
-&nbsp;POSTGRES, RDP, REXEC, SAP/R3, SMB, SMTP, SNMP, SOCKS5, SSH(v1 and v2),<br/>
-&nbsp;Subversion, Teamspeak&nbsp;(TS2), TELNET, VMware-Auth, VNC and XMPP.</p>
-<h2>SEE ALSO</h2>
-<p> <code><a href="/docs/linux/man/1-hydra/">hydra</a></code>(1), <code><a href="/docs/linux/man/1-pw-inspector/">pw-inspector</a></code>(1). </p>
-<h2>AUTHOR</h2>
-<p> hydra was written by van Hauser &lt;vh [at] thc.org&gt; </p>
-<p> This manual page was written by Daniel Echeverry &lt;epsilon77 [at] gmail.com&gt;, for the Debian project (and may be used by others). </p>
+<p>xhydra – Gtk+3 frontend for thc-hydra</p> <h2>SYNOPSIS</h2>
+<pre><code>Execute xhydra in a terminal to start the application.</code></pre><h2>DESCRIPTION</h2>
+<p>Hydra is a parallelized login cracker which supports numerous protocols to attack. New modules are easy to add, beside that, it is flexible and very fast.</p>
+<p><b>xhydra</b> is the graphical fronend for the <b><a href="/docs/linux/man/1-hydra/">hydra</a></b>(1) tool.</p> <h2>SEE ALSO</h2>
+<p><b><a href="/docs/linux/man/1-hydra/">hydra</a></b>(1), <b><a href="/docs/linux/man/1-pw-inspector/">pw-inspector</a></b>(1).</p> <h2>AUTHOR</h2>
+<p>hydra was written by van Hauser &lt;vh@thc.org&gt;</p>
+
+<p>This manual page was written by Daniel Echeverry &lt;epsilon77@gmail.com&gt;, for the Debian project (and may be used by others).</p>

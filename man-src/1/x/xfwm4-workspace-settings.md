@@ -8,25 +8,24 @@ url: "/docs/linux/man/1-xfwm4-workspace-settings/"
 description: "xfwm4 – Workspace settings for Xfce window manager"
 ---
 
-<p> xfwm4 &#8211; Workspace settings for Xfce window manager </p>
-<h2>DESCRIPTION</h2>
-<h3>Usage:</h3>
-<dl>
-<dd> xfwm4-workspace-settings [OPTION&#8230;] .</dd></dl>
-<h3>Help Options:</h3>
-<dl>
-<dt><code>-h</code>, <code>--help</code></dt>
-<dd> Show help options</dd>
-<dt><code>--help-all</code></dt>
-<dd> Show all help options</dd>
-<dt><code>--help-gtk</code></dt>
-<dd> Show GTK+ Options</dd></dl>
-<h3>Application Options:</h3>
-<dl>
-<dt><code>-s</code>, <code>--socket-id</code>=<i>SOCKET</i> ID</dt>
-<dd> Settings manager socket</dd>
-<dt><code>-V</code>, <code>--version</code></dt>
-<dd> Version information</dd>
-<dt><code>--display</code>=<i>DISPLAY</i></dt>
-<dd> X display to use </dd>
+<p>xfwm4 – Workspace settings for Xfce window manager</p> <h2>DESCRIPTION</h2> <h3>Usage:</h3>
+<dl> 
+ 
+<dd>xfwm4-workspace-settings [OPTION...] .</dd>
+</dl> <h3>Help Options:</h3>
+<dl> 
+<dt><b>-h</b>, <b>--help</b></dt> 
+<dd>Show help options</dd> 
+<dt><b>--help-all</b></dt> 
+<dd>Show all help options</dd> 
+<dt><b>--help-gtk</b></dt> 
+<dd>Show GTK+ Options</dd>
+</dl> <h3>Application Options:</h3>
+<dl> 
+<dt><b>-s</b>, <b>--socket-id</b>=<i>SOCKET</i> ID</dt> 
+<dd>Settings manager socket</dd> 
+<dt><b>-V</b>, <b>--version</b></dt> 
+<dd>Version information</dd> 
+<dt><b>--display</b>=<i>DISPLAY</i></dt> 
+<dd>X display to use</dd>
 </dl>
