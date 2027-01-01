@@ -76538,3 +76538,253 @@
 {"id": 371724, "section": "1", "name": "marketmodels", "url": "/docs/linux/man/1-marketmodels/", "title": "MarketModels(1)", "description": "MarketModel – Example of Interst Rate Derivative Pricing"}
 {"id": 371725, "section": "1", "name": "mass-bug", "url": "/docs/linux/man/1-mass-bug/", "title": "mass-bug(1)", "description": "mass-bug – mass-file a bug report against a list of packages"}
 {"id": 371726, "section": "1", "name": "match_parens", "url": "/docs/linux/man/1-match_parens/", "title": "match_parens(1)", "description": "match_parens – find mismatches of various brackets and quotes"}
+{"id": 371727, "section": "1", "name": "mate-calculator", "url": "/docs/linux/man/1-mate-calculator/", "title": "mate-calculator(1)", "description": "mate-calc – (mate-calculator) – The MATE Desktop Environment Calculator"}
+{"id": 371728, "section": "1", "name": "mate-panel-screenshot", "url": "/docs/linux/man/1-mate-panel-screenshot/", "title": "mate-panel-screenshot(1)", "description": "mate-screenshot – capture the screen, a window, or an user-defined area and save the snapshot image to a file."}
+{"id": 371729, "section": "1", "name": "mate-terminal-wrapper", "url": "/docs/linux/man/1-mate-terminal-wrapper/", "title": "mate-terminal.wrapper(1)", "description": "mate-terminal – manual page for MATE Terminal Emulator"}
+{"id": 371730, "section": "1", "name": "mate-time-admin", "url": "/docs/linux/man/1-mate-time-admin/", "title": "mate-time-admin(1)", "description": "mate-time-admin – set date and time"}
+{"id": 371731, "section": "1", "name": "mate-volume-control-status-icon", "url": "/docs/linux/man/1-mate-volume-control-status-icon/", "title": "mate-volume-control-status-icon(1)", "description": "mate-volume-control-applet – The MATE Volume Control Applet"}
+{"id": 371732, "section": "1", "name": "matho", "url": "/docs/linux/man/1-matho/", "title": "matho(1)", "description": "rmath – a computer algebra system with functions and readline matho – a computer algebra system with functions"}
+{"id": 371733, "section": "1", "name": "mathworld", "url": "/docs/linux/man/1-mathworld/", "title": "mathworld(1)", "description": "elvi – surfraw(1) search tools"}
+{"id": 371734, "section": "1", "name": "mbackground", "url": "/docs/linux/man/1-mbackground/", "title": "mBackground(1)", "description": "mBackground – Remove a background plane from a FITS image"}
+{"id": 371735, "section": "1", "name": "mbestimage", "url": "/docs/linux/man/1-mbestimage/", "title": "mBestImage(1)", "description": "mBestImage – Determine which image covers a location \"best\""}
+{"id": 371736, "section": "1", "name": "mbgexec", "url": "/docs/linux/man/1-mbgexec/", "title": "mBgExec(1)", "description": "mBgExec – Run mBackground on all the images in a metadata table"}
+{"id": 371737, "section": "1", "name": "mbgmodel", "url": "/docs/linux/man/1-mbgmodel/", "title": "mBgModel(1)", "description": "mBgModel – Re-project and mosaic your images, with background rectification"}
+{"id": 371738, "section": "1", "name": "mcalexec", "url": "/docs/linux/man/1-mcalexec/", "title": "mCalExec(1)", "description": "mCalExec – Undocumented module of the \"Montage\" package"}
+{"id": 371739, "section": "1", "name": "mcalibrate", "url": "/docs/linux/man/1-mcalibrate/", "title": "mCalibrate(1)", "description": "mCalibrate – Undocumented module of the \"Montage\" package"}
+{"id": 371740, "section": "1", "name": "mcatmap", "url": "/docs/linux/man/1-mcatmap/", "title": "mCatMap(1)", "description": "mCatMap – Point-source imaging program"}
+{"id": 371741, "section": "1", "name": "mcatsearch", "url": "/docs/linux/man/1-mcatsearch/", "title": "mCatSearch(1)", "description": "mCatSearch – Undocumented module of the \"Montage\" package"}
+{"id": 371742, "section": "1", "name": "mcmc_analysis", "url": "/docs/linux/man/1-mcmc_analysis/", "title": "mcmc_analysis(1)", "description": "mcmc_analysis – Analysis of the MCMC"}
+{"id": 371743, "section": "1", "name": "mconnect", "url": "/docs/linux/man/1-mconnect/", "title": "mconnect(1)", "description": "mconnect – connects to a remote SMTP server."}
+{"id": 371744, "section": "1", "name": "mconvert", "url": "/docs/linux/man/1-mconvert/", "title": "mConvert(1)", "description": "mConvert – Convert FITS data to a different data type (ie, integer to floating-point)"}
+{"id": 371745, "section": "1", "name": "mcoveragecheck", "url": "/docs/linux/man/1-mcoveragecheck/", "title": "mCoverageCheck(1)", "description": "mCoverageCheck – Filter an image metadata table down to those records representing FITS files that overlap a footprint on the sky"}
+{"id": 371746, "section": "1", "name": "mcp", "url": "/docs/linux/man/1-mcp/", "title": "mcp(1)", "description": "mmv – move/copy/link multiple files by wildcard patterns"}
+{"id": 371747, "section": "1", "name": "md2po", "url": "/docs/linux/man/1-md2po/", "title": "md2po(1)", "description": "md2po – Convert Markdown files to Gettext PO localization files."}
+{"id": 371748, "section": "1", "name": "mdaggalacticplane", "url": "/docs/linux/man/1-mdaggalacticplane/", "title": "mDAGGalacticPlane(1)", "description": "mDAGGalacticPlane – Undocumented module of the \"Montage\" package"}
+{"id": 371749, "section": "1", "name": "mdb-count", "url": "/docs/linux/man/1-mdb-count/", "title": "mdb-count(1)", "description": "mdb-count – Get listing of tables in an MDB database"}
+{"id": 371750, "section": "1", "name": "mdb-import", "url": "/docs/linux/man/1-mdb-import/", "title": "mdb-import(1)", "description": "mdb-import – Import CSV data into an MDB database."}
+{"id": 371751, "section": "1", "name": "mdb-json", "url": "/docs/linux/man/1-mdb-json/", "title": "mdb-json(1)", "description": "mdb-json – Export data in an MDB database table to JSON."}
+{"id": 371752, "section": "1", "name": "mdb-queries", "url": "/docs/linux/man/1-mdb-queries/", "title": "mdb-queries(1)", "description": "mdb-queries – Get listing of tables in an MDB database"}
+{"id": 371753, "section": "1", "name": "mdecrypt", "url": "/docs/linux/man/1-mdecrypt/", "title": "mdecrypt(1)", "description": "crypt, mcrypt, mdecrypt – encrypt or decrypt files"}
+{"id": 371754, "section": "1", "name": "mdiffexec", "url": "/docs/linux/man/1-mdiffexec/", "title": "mDiffExec(1)", "description": "mDiffExec – Re-project and mosaic your images, with background rectification"}
+{"id": 371755, "section": "1", "name": "mdifffitexec", "url": "/docs/linux/man/1-mdifffitexec/", "title": "mDiffFitExec(1)", "description": "mDiffFitExec – Run mDiff and mFitplane for each record found by mOverlaps"}
+{"id": 371756, "section": "1", "name": "mdk2solv", "url": "/docs/linux/man/1-mdk2solv/", "title": "mdk2solv(1)", "description": "mdk2solv – convert files in Mandriva synthesis format into a solv file"}
+{"id": 371757, "section": "1", "name": "mdn", "url": "/docs/linux/man/1-mdn/", "title": "mdn(1)", "description": "elvi – surfraw(1) search tools"}
+{"id": 371758, "section": "1", "name": "mdoctorfat", "url": "/docs/linux/man/1-mdoctorfat/", "title": "mdoctorfat(1)", "description": "mdoctorfat – doctors the allocation table of a file"}
+{"id": 371759, "section": "1", "name": "mdsearch", "url": "/docs/linux/man/1-mdsearch/", "title": "mdsearch(1)", "description": "mdsearch – Run Spotlight searches against an SMB server"}
+{"id": 371760, "section": "1", "name": "med2xml", "url": "/docs/linux/man/1-med2xml/", "title": "med2xml(1)", "description": "bibutils – bibliography conversion utilities"}
+{"id": 371761, "section": "1", "name": "megatools-copy", "url": "/docs/linux/man/1-megatools-copy/", "title": "megatools-copy(1)", "description": "megatools copy – Upload/download entire directories to/from your Mega.nz account"}
+{"id": 371762, "section": "1", "name": "megatools-df", "url": "/docs/linux/man/1-megatools-df/", "title": "megatools-df(1)", "description": "megatools df – Show total available, used, or free space in the cloud"}
+{"id": 371763, "section": "1", "name": "megatools-dl", "url": "/docs/linux/man/1-megatools-dl/", "title": "megatools-dl(1)", "description": "megatools dl – download exported files and directories from Mega.nz"}
+{"id": 371764, "section": "1", "name": "megatools-export", "url": "/docs/linux/man/1-megatools-export/", "title": "megatools-export(1)", "description": "megatools export – create public links for remote files"}
+{"id": 371765, "section": "1", "name": "megatools-get", "url": "/docs/linux/man/1-megatools-get/", "title": "megatools-get(1)", "description": "megatools get – download files from your Mega.nz account"}
+{"id": 371766, "section": "1", "name": "megatools-ls", "url": "/docs/linux/man/1-megatools-ls/", "title": "megatools-ls(1)", "description": "megatools ls – List files stored in the cloud"}
+{"id": 371767, "section": "1", "name": "megatools-mkdir", "url": "/docs/linux/man/1-megatools-mkdir/", "title": "megatools-mkdir(1)", "description": "megatools mkdir – Create remote folder under your Mega.nz account"}
+{"id": 371768, "section": "1", "name": "megatools-put", "url": "/docs/linux/man/1-megatools-put/", "title": "megatools-put(1)", "description": "megatools put – upload files to your Mega.nz account"}
+{"id": 371769, "section": "1", "name": "megatools-reg", "url": "/docs/linux/man/1-megatools-reg/", "title": "megatools-reg(1)", "description": "megatools reg – Register new Mega.nz account"}
+{"id": 371770, "section": "1", "name": "megatools-rm", "url": "/docs/linux/man/1-megatools-rm/", "title": "megatools-rm(1)", "description": "megatools rm – Remove files and folders from your Mega.nz account"}
+{"id": 371771, "section": "1", "name": "megatools-test", "url": "/docs/linux/man/1-megatools-test/", "title": "megatools-test(1)", "description": "megatools test – Test for existence of files or folders"}
+{"id": 371772, "section": "1", "name": "megatools", "url": "/docs/linux/man/1-megatools/", "title": "megatools(1)", "description": "megatools – Mega.nz command line tools"}
+{"id": 371773, "section": "1", "name": "memoize-clean", "url": "/docs/linux/man/1-memoize-clean/", "title": "memoize-clean(1)", "description": "memoize-clean.pl, memoize-clean.py – Remove (stale) memo and extern files"}
+{"id": 371774, "section": "1", "name": "memoize-extract", "url": "/docs/linux/man/1-memoize-extract/", "title": "memoize-extract(1)", "description": "memoize-extract.pl, memoize-extract.py – Extract extern pages out of the PDF"}
+{"id": 371775, "section": "1", "name": "mergechanges", "url": "/docs/linux/man/1-mergechanges/", "title": "mergechanges(1)", "description": "mergechanges – merge multiple changes files"}
+{"id": 371776, "section": "1", "name": "mergeword", "url": "/docs/linux/man/1-mergeword/", "title": "mergeword(1)", "description": "mergeword – merge words in canna dictionary files"}
+{"id": 371777, "section": "1", "name": "metapixel-imagesize", "url": "/docs/linux/man/1-metapixel-imagesize/", "title": "metapixel-imagesize(1)", "description": "metapixel – generator for photomosaics"}
+{"id": 371778, "section": "1", "name": "metapixel-prepare", "url": "/docs/linux/man/1-metapixel-prepare/", "title": "metapixel-prepare(1)", "description": "metapixel – generator for photomosaics"}
+{"id": 371779, "section": "1", "name": "metapixel-sizesort", "url": "/docs/linux/man/1-metapixel-sizesort/", "title": "metapixel-sizesort(1)", "description": "metapixel – generator for photomosaics"}
+{"id": 371780, "section": "1", "name": "mew-pinentry", "url": "/docs/linux/man/1-mew-pinentry/", "title": "mew-pinentry(1)", "description": "mew-pinentry – simple pinentry for gpg-agent"}
+{"id": 371781, "section": "1", "name": "mewest", "url": "/docs/linux/man/1-mewest/", "title": "mewest(1)", "description": "mewest – register messages into an index for Hyper Estraier"}
+{"id": 371782, "section": "1", "name": "mewstunnel", "url": "/docs/linux/man/1-mewstunnel/", "title": "mewstunnel(1)", "description": "mewstunnel – stunnel wrapper for Mew"}
+{"id": 371783, "section": "1", "name": "mexamine", "url": "/docs/linux/man/1-mexamine/", "title": "mExamine(1)", "description": "mExamine – Information about the sky coverage of a FITS image"}
+{"id": 371784, "section": "1", "name": "mexec", "url": "/docs/linux/man/1-mexec/", "title": "mExec(1)", "description": "mExec – Create a 2MASS, SDSS or DSS mosaic based on a size and location"}
+{"id": 371785, "section": "1", "name": "mfitexec", "url": "/docs/linux/man/1-mfitexec/", "title": "mFitExec(1)", "description": "mFitExec – Re-project and mosaic your images, with background rectification"}
+{"id": 371786, "section": "1", "name": "mfitplane", "url": "/docs/linux/man/1-mfitplane/", "title": "mFitplane(1)", "description": "mFitplane – Use least squares to fit a plane to an image"}
+{"id": 371787, "section": "1", "name": "mfixhdr", "url": "/docs/linux/man/1-mfixhdr/", "title": "mFixHdr(1)", "description": "mFixHdr – Undocumented module of the \"Montage\" package"}
+{"id": 371788, "section": "1", "name": "mfixnan", "url": "/docs/linux/man/1-mfixnan/", "title": "mFixNaN(1)", "description": "mFixNaN – Replace a particular set of values in a FITS image with NaNs (or vice-versa)"}
+{"id": 371789, "section": "1", "name": "mflattenexec", "url": "/docs/linux/man/1-mflattenexec/", "title": "mFlattenExec(1)", "description": "mFlattenExec – Remove the background from an image"}
+{"id": 371790, "section": "1", "name": "mgethdr", "url": "/docs/linux/man/1-mgethdr/", "title": "mGetHdr(1)", "description": "mGetHdr – Retrieve the header from a FITS image"}
+{"id": 371791, "section": "1", "name": "mgetty-fax", "url": "/docs/linux/man/1-mgetty-fax/", "title": "mgetty-fax(1)", "description": "fax – fax sending and receiving with mgetty+sendfax"}
+{"id": 371792, "section": "1", "name": "mgl-cgi", "url": "/docs/linux/man/1-mgl-cgi/", "title": "mgl.cgi(1)", "description": "mgl.cgi – Execute MathGL scripts to produce PNG image."}
+{"id": 371793, "section": "1", "name": "mhdr", "url": "/docs/linux/man/1-mhdr/", "title": "mHdr(1)", "description": "mHdr – Connect to the IRSA service to create a header template"}
+{"id": 371794, "section": "1", "name": "mhdrcheck", "url": "/docs/linux/man/1-mhdrcheck/", "title": "mHdrCheck(1)", "description": "mHdrCheck – Check the validity of a FITS image's header"}
+{"id": 371795, "section": "1", "name": "mhdrtbl", "url": "/docs/linux/man/1-mhdrtbl/", "title": "mHdrtbl(1)", "description": "mHdrtbl – Generate metadata from a set of header files"}
+{"id": 371796, "section": "1", "name": "mhdrwwt", "url": "/docs/linux/man/1-mhdrwwt/", "title": "mHdrWWT(1)", "description": "mHdrWWT – None"}
+{"id": 371797, "section": "1", "name": "mhdrwwtexec", "url": "/docs/linux/man/1-mhdrwwtexec/", "title": "mHdrWWTExec(1)", "description": "mHdrWWTExec – None"}
+{"id": 371798, "section": "1", "name": "mhical", "url": "/docs/linux/man/1-mhical/", "title": "mhical(1)", "description": "mhical – nmh's manipulator of iCalendar event requests"}
+{"id": 371799, "section": "1", "name": "mhistogram", "url": "/docs/linux/man/1-mhistogram/", "title": "mHistogram(1)", "description": "mHistogram – None"}
+{"id": 371800, "section": "1", "name": "mhlogin", "url": "/docs/linux/man/1-mhlogin/", "title": "mhlogin(1)", "description": "mhlogin – nmh login to external (OAuth) services"}
+{"id": 371801, "section": "1", "name": "midistats", "url": "/docs/linux/man/1-midistats/", "title": "midistats(1)", "description": "midistats – program to summarize the statistical properties of a midi file"}
+{"id": 371802, "section": "1", "name": "mimgtbl", "url": "/docs/linux/man/1-mimgtbl/", "title": "mImgtbl(1)", "description": "mImgtbl – Generate metadata from a set of FITS images"}
+{"id": 371803, "section": "1", "name": "mininova", "url": "/docs/linux/man/1-mininova/", "title": "mininova(1)", "description": "elvi – surfraw(1) search tools"}
+{"id": 371804, "section": "1", "name": "minisat", "url": "/docs/linux/man/1-minisat/", "title": "minisat(1)", "description": "minisat – fast and lightweight SAT solver"}
+{"id": 371805, "section": "1", "name": "miscellaneous", "url": "/docs/linux/man/1-miscellaneous/", "title": "miscellaneous(1)", "description": "miscellaneous"}
+{"id": 371806, "section": "1", "name": "miscellaneous_graphical", "url": "/docs/linux/man/1-miscellaneous_graphical/", "title": "miscellaneous_graphical(1)", "description": ".img-list { margin: 0; padding: 0; list-style-type: none; } .img-list li { padding: 5px; overflow: auto; } .img-list li:hover { background-color: #eee; } .img-list li a { color: initial; text-decoration: none..."}
+{"id": 371807, "section": "1", "name": "mk-build-deps", "url": "/docs/linux/man/1-mk-build-deps/", "title": "mk-build-deps(1)", "description": "mk-build-deps – build a package satisfying a package's build-dependencies"}
+{"id": 371808, "section": "1", "name": "mk-origtargz", "url": "/docs/linux/man/1-mk-origtargz/", "title": "mk-origtargz(1)", "description": "mk-origtargz – rename upstream tarball, optionally changing the compression and removing unwanted files"}
+{"id": 371809, "section": "1", "name": "mk", "url": "/docs/linux/man/1-mk/", "title": "mk(1)", "description": "mk – maintain (make) related files"}
+{"id": 371810, "section": "1", "name": "mkcamlp5-opt", "url": "/docs/linux/man/1-mkcamlp5-opt/", "title": "mkcamlp5.opt(1)", "description": "camlp5 – Pre-Precessor-Pretty-Printer for ocaml mkcamlp5 – Create custom camlp5 mkcamlp5.opt - Create custom camlp5 (native code) ocpp5 - Universal preprocessor"}
+{"id": 371811, "section": "1", "name": "mkcsmapper", "url": "/docs/linux/man/1-mkcsmapper/", "title": "mkcsmapper(1)", "description": "mkcsmapper – Create csmapper conversion files for oficonv"}
+{"id": 371812, "section": "1", "name": "mkd2html", "url": "/docs/linux/man/1-mkd2html/", "title": "mkd2html(1)", "description": "mkd2html – markdown to html converter"}
+{"id": 371813, "section": "1", "name": "mkdep", "url": "/docs/linux/man/1-mkdep/", "title": "mkdep(1)", "description": "mkdep – construct Makefile dependency list"}
+{"id": 371814, "section": "1", "name": "mkepmlist", "url": "/docs/linux/man/1-mkepmlist/", "title": "mkepmlist(1)", "description": "mkepmlist – make an epm list file from a directory."}
+{"id": 371815, "section": "1", "name": "mkesdb", "url": "/docs/linux/man/1-mkesdb/", "title": "mkesdb(1)", "description": "mkesdb – Create encoding scheme database (esdb) files for oficonv"}
+{"id": 371816, "section": "1", "name": "mkid", "url": "/docs/linux/man/1-mkid/", "title": "mkid(1)", "description": "mkid – Build an identifier database"}
+{"id": 371817, "section": "1", "name": "mkpic", "url": "/docs/linux/man/1-mkpic/", "title": "mkpic(1)", "description": "mkpic – interface for making pictures with mfpic"}
+{"id": 371818, "section": "1", "name": "mkromdic", "url": "/docs/linux/man/1-mkromdic/", "title": "mkromdic(1)", "description": "mkromdic – To compile romaji-kana conversion table"}
+{"id": 371819, "section": "1", "name": "mkthumbs", "url": "/docs/linux/man/1-mkthumbs/", "title": "mkThumbs(1)", "description": "mkThumbs – script to create thumbnails from an ogg video file"}
+{"id": 371820, "section": "1", "name": "ml", "url": "/docs/linux/man/1-ml/", "title": "ml(1)", "description": "ml – handy command interface to the Modules package"}
+{"id": 371821, "section": "1", "name": "ml_count", "url": "/docs/linux/man/1-ml_count/", "title": "ml_count(1)", "description": "*_count – count physical lines of code, in each input file"}
+{"id": 371822, "section": "1", "name": "mlmmj", "url": "/docs/linux/man/1-mlmmj/", "title": "mlmmj(1)", "description": "mlmmj – maling list management made joyful"}
+{"id": 371823, "section": "1", "name": "mln", "url": "/docs/linux/man/1-mln/", "title": "mln(1)", "description": "mmv – move/copy/link multiple files by wildcard patterns"}
+{"id": 371824, "section": "1", "name": "mm-common-get", "url": "/docs/linux/man/1-mm-common-get/", "title": "mm-common-get(1)", "description": "mm-common-get – Copy files from mm-common to a C++ binding module that uses Meson"}
+{"id": 371825, "section": "1", "name": "mmakehdr", "url": "/docs/linux/man/1-mmakehdr/", "title": "mMakeHdr(1)", "description": "mMakeHdr – Create a FITS header template for use in mosaic creation"}
+{"id": 371826, "section": "1", "name": "mmakeimg", "url": "/docs/linux/man/1-mmakeimg/", "title": "mMakeImg(1)", "description": "mMakeImg – Generate synthetic FITS images"}
+{"id": 371827, "section": "1", "name": "mmc-tool", "url": "/docs/linux/man/1-mmc-tool/", "title": "mmc-tool(1)", "description": "mmc-tool – libcdio Multimedia commands"}
+{"id": 371828, "section": "1", "name": "mocha", "url": "/docs/linux/man/1-mocha/", "title": "mocha(1)", "description": "mocha – simple, flexible, fun test framework"}
+{"id": 371829, "section": "1", "name": "mod2opus", "url": "/docs/linux/man/1-mod2opus/", "title": "mod2opus(1)", "description": "mod2opus – wrapper for tracker module/MIDI to Opus transcoding"}
+{"id": 371830, "section": "1", "name": "mod_qos", "url": "/docs/linux/man/1-mod_qos/", "title": "mod_qos(1)", "description": "mod_qos – quality of service module for the Apache Web server"}
+{"id": 371831, "section": "1", "name": "modsclean", "url": "/docs/linux/man/1-modsclean/", "title": "modsclean(1)", "description": "bibutils – bibliography conversion utilities"}
+{"id": 371832, "section": "1", "name": "modula3_count", "url": "/docs/linux/man/1-modula3_count/", "title": "modula3_count(1)", "description": "*_count – count physical lines of code, in each input file"}
+{"id": 371833, "section": "1", "name": "modularize", "url": "/docs/linux/man/1-modularize/", "title": "modularize(1)", "description": "modularize – manual page for modularize 22"}
+{"id": 371834, "section": "1", "name": "mojo", "url": "/docs/linux/man/1-mojo/", "title": "mojo(1)", "description": "mojo – The Mojolicious command system"}
+{"id": 371835, "section": "1", "name": "monfailures", "url": "/docs/linux/man/1-monfailures/", "title": "monfailures(1)", "description": "monfailures – Lists mon failures"}
+{"id": 371836, "section": "1", "name": "monitorwharf", "url": "/docs/linux/man/1-monitorwharf/", "title": "MonitorWharf(1)", "description": "Wharf – AfterStep module for launching or docking applications aka button bar"}
+{"id": 371837, "section": "1", "name": "monop2", "url": "/docs/linux/man/1-monop2/", "title": "monop2(1)", "description": "monop, monop2 – Mono Class Outline Viewer"}
+{"id": 371838, "section": "1", "name": "morbo", "url": "/docs/linux/man/1-morbo/", "title": "morbo(1)", "description": "morbo – Morbo HTTP and WebSocket development server"}
+{"id": 371839, "section": "1", "name": "mosquitto_ctrl", "url": "/docs/linux/man/1-mosquitto_ctrl/", "title": "mosquitto_ctrl(1)", "description": "mosquitto_ctrl – a tool for initialising/configuring a Mosquitto broker instance"}
+{"id": 371840, "section": "1", "name": "mosquitto_ctrl_dynsec", "url": "/docs/linux/man/1-mosquitto_ctrl_dynsec/", "title": "mosquitto_ctrl_dynsec(1)", "description": "mosquitto_ctrl_dynsec – mosquitto_ctrl module for controlling the Mosquitto Dynamic Security plugin."}
+{"id": 371841, "section": "1", "name": "mosquitto_ctrl_shell", "url": "/docs/linux/man/1-mosquitto_ctrl_shell/", "title": "mosquitto_ctrl_shell(1)", "description": "mosquitto_ctrl_shell – a interactive shell for configuring a Mosquitto broker instance"}
+{"id": 371842, "section": "1", "name": "mosquitto_rr", "url": "/docs/linux/man/1-mosquitto_rr/", "title": "mosquitto_rr(1)", "description": "mosquitto_rr – an MQTT version 5/3.1.1 client for request/response messaging"}
+{"id": 371843, "section": "1", "name": "mosquitto_signal", "url": "/docs/linux/man/1-mosquitto_signal/", "title": "mosquitto_signal(1)", "description": "mosquitto_signal – a utility for sending signal events to Mosquitto brokers running on the local computer."}
+{"id": 371844, "section": "1", "name": "moverlaps", "url": "/docs/linux/man/1-moverlaps/", "title": "mOverlaps(1)", "description": "mOverlaps – Re-project and mosaic your images, with background rectification"}
+{"id": 371845, "section": "1", "name": "mozlang2po", "url": "/docs/linux/man/1-mozlang2po/", "title": "mozlang2po(1)", "description": "mozlang2po – Convert Mozilla .lang files to Gettext PO localization files."}
+{"id": 371846, "section": "1", "name": "mpad", "url": "/docs/linux/man/1-mpad/", "title": "mPad(1)", "description": "mPad – None"}
+{"id": 371847, "section": "1", "name": "mpexpand", "url": "/docs/linux/man/1-mpexpand/", "title": "mpexpand(1)", "description": "mpexpand – Markup processor"}
+{"id": 371848, "section": "1", "name": "mpicc-mpich", "url": "/docs/linux/man/1-mpicc-mpich/", "title": "mpicc.mpich(1)", "description": "mpicc – Compiles and links MPI programs written in C"}
+{"id": 371849, "section": "1", "name": "mpicxx-mpich", "url": "/docs/linux/man/1-mpicxx-mpich/", "title": "mpicxx.mpich(1)", "description": "mpicxx – Compiles and links MPI programs written in C++"}
+{"id": 371850, "section": "1", "name": "mpiexec-mpich", "url": "/docs/linux/man/1-mpiexec-mpich/", "title": "mpiexec.mpich(1)", "description": "mpiexec – Run an MPI program"}
+{"id": 371851, "section": "1", "name": "mpifort-mpich", "url": "/docs/linux/man/1-mpifort-mpich/", "title": "mpifort.mpich(1)", "description": "mpifort – Compiles and links MPI programs written in Fortran 90"}
+{"id": 371852, "section": "1", "name": "mpijavac", "url": "/docs/linux/man/1-mpijavac/", "title": "mpijavac(1)", "description": "mpicc, mpic++, mpicxx, mpifort, mpijavac – Open MPI wrapper compilers"}
+{"id": 371853, "section": "1", "name": "mpix2coord", "url": "/docs/linux/man/1-mpix2coord/", "title": "mPix2Coord(1)", "description": "mPix2Coord – Output the sky location corresponding to a pixel coordinate"}
+{"id": 371854, "section": "1", "name": "mpngwwtexec", "url": "/docs/linux/man/1-mpngwwtexec/", "title": "mPNGWWTExec(1)", "description": "mPNGWWTExec – None"}
+{"id": 371855, "section": "1", "name": "mpopd", "url": "/docs/linux/man/1-mpopd/", "title": "mpopd(1)", "description": "mpopd – A minimal POP3 server"}
+{"id": 371856, "section": "1", "name": "mproject", "url": "/docs/linux/man/1-mproject/", "title": "mProject(1)", "description": "mProject – Re-project FITS images"}
+{"id": 371857, "section": "1", "name": "mprojectcube", "url": "/docs/linux/man/1-mprojectcube/", "title": "mProjectCube(1)", "description": "mProjectCube – Reproject a single cube to a user specified scale and coordinate system"}
+{"id": 371858, "section": "1", "name": "mprojectpp", "url": "/docs/linux/man/1-mprojectpp/", "title": "mProjectPP(1)", "description": "mProjectPP – Re-project FITS images"}
+{"id": 371859, "section": "1", "name": "mprojectql", "url": "/docs/linux/man/1-mprojectql/", "title": "mProjectQL(1)", "description": "mProjectQL – Undocumented module of the \"Montage\" package"}
+{"id": 371860, "section": "1", "name": "mprojexec", "url": "/docs/linux/man/1-mprojexec/", "title": "mProjExec(1)", "description": "mProjExec – Re-project and mosaic your images, with background rectification"}
+{"id": 371861, "section": "1", "name": "mprojwwtexec", "url": "/docs/linux/man/1-mprojwwtexec/", "title": "mProjWWTExec(1)", "description": "mProjWWTExec – None"}
+{"id": 371862, "section": "1", "name": "mputhdr", "url": "/docs/linux/man/1-mputhdr/", "title": "mPutHdr(1)", "description": "mPutHdr – Replace a FITS image's header with one from an ASCII header template"}
+{"id": 371863, "section": "1", "name": "mpvis", "url": "/docs/linux/man/1-mpvis/", "title": "mpvis(1)", "description": "mpvis – visualize cpu utilization/performance"}
+{"id": 371864, "section": "1", "name": "mrotate", "url": "/docs/linux/man/1-mrotate/", "title": "mRotate(1)", "description": "mRotate – Rotate a FITS image by an arbitrary angle"}
+{"id": 371865, "section": "1", "name": "mrtg-traffic-sum", "url": "/docs/linux/man/1-mrtg-traffic-sum/", "title": "mrtg-traffic-sum(1)", "description": "mrtg-traffic-sum – Builds monthly traffic summary from mrtg log files"}
+{"id": 371866, "section": "1", "name": "mshrink", "url": "/docs/linux/man/1-mshrink/", "title": "mShrink(1)", "description": "mShrink – Re-size a FITS image"}
+{"id": 371867, "section": "1", "name": "mshrinkcube", "url": "/docs/linux/man/1-mshrinkcube/", "title": "mShrinkCube(1)", "description": "mShrinkCube – Reduce the size of a FITS cube"}
+{"id": 371868, "section": "1", "name": "mshrinkhdr", "url": "/docs/linux/man/1-mshrinkhdr/", "title": "mShrinkHdr(1)", "description": "mShrinkHdr – Make a FITS header from a template with different pixel scale"}
+{"id": 371869, "section": "1", "name": "msubcube", "url": "/docs/linux/man/1-msubcube/", "title": "mSubCube(1)", "description": "mSubCube – Create a subimage of a cube"}
+{"id": 371870, "section": "1", "name": "msubimage", "url": "/docs/linux/man/1-msubimage/", "title": "mSubimage(1)", "description": "mSubimage – Create a \"cutout\" of a FITS image"}
+{"id": 371871, "section": "1", "name": "mt-st", "url": "/docs/linux/man/1-mt-st/", "title": "mt-st(1)", "description": "mt – control magnetic tape drive operation"}
+{"id": 371872, "section": "1", "name": "mtanhdr", "url": "/docs/linux/man/1-mtanhdr/", "title": "mTANHdr(1)", "description": "mTANHdr – Determine if there would be an equivalent distorted TAN projection"}
+{"id": 371873, "section": "1", "name": "mtblexec", "url": "/docs/linux/man/1-mtblexec/", "title": "mTblExec(1)", "description": "mTblExec – Undocumented module of the \"Montage\" package"}
+{"id": 371874, "section": "1", "name": "mtblsort", "url": "/docs/linux/man/1-mtblsort/", "title": "mTblSort(1)", "description": "mTblSort – Sorts a table on numeric values"}
+{"id": 371875, "section": "1", "name": "mtilehdr", "url": "/docs/linux/man/1-mtilehdr/", "title": "mTileHdr(1)", "description": "mTileHdr – Create a set of tiled images or header templates from a FITS file or header"}
+{"id": 371876, "section": "1", "name": "mtileimage", "url": "/docs/linux/man/1-mtileimage/", "title": "mTileImage(1)", "description": "mTileImage – Create a set of tiled images or header templates from a FITS file or header"}
+{"id": 371877, "section": "1", "name": "mtime", "url": "/docs/linux/man/1-mtime/", "title": "mtime(1)", "description": "fsize, mtime – print file information"}
+{"id": 371878, "section": "1", "name": "mtranspose", "url": "/docs/linux/man/1-mtranspose/", "title": "mTranspose(1)", "description": "mTranspose – Re-order axes of multi-dimensional data sets"}
+{"id": 371879, "section": "1", "name": "mtxrun-babel", "url": "/docs/linux/man/1-mtxrun-babel/", "title": "mtxrun-babel(1)", "description": "mtx-babel – Babel Input To UTF Conversion"}
+{"id": 371880, "section": "1", "name": "mtxrun-bibtex", "url": "/docs/linux/man/1-mtxrun-bibtex/", "title": "mtxrun-bibtex(1)", "description": "mtx-bibtex – bibtex helpers"}
+{"id": 371881, "section": "1", "name": "mtxrun-cache", "url": "/docs/linux/man/1-mtxrun-cache/", "title": "mtxrun-cache(1)", "description": "mtx-cache – ConTeXt & MetaTeX Cache Management"}
+{"id": 371882, "section": "1", "name": "mtxrun-chars", "url": "/docs/linux/man/1-mtxrun-chars/", "title": "mtxrun-chars(1)", "description": "mtx-chars – MkII Character Table Generators"}
+{"id": 371883, "section": "1", "name": "mtxrun-check", "url": "/docs/linux/man/1-mtxrun-check/", "title": "mtxrun-check(1)", "description": "mtx-check – Basic ConTeXt Syntax Checking"}
+{"id": 371884, "section": "1", "name": "mtxrun-colors", "url": "/docs/linux/man/1-mtxrun-colors/", "title": "mtxrun-colors(1)", "description": "mtx-colors – ConTeXt Color Management"}
+{"id": 371885, "section": "1", "name": "mtxrun-context", "url": "/docs/linux/man/1-mtxrun-context/", "title": "mtxrun-context(1)", "description": "mtx-context – ConTeXt Process Management"}
+{"id": 371886, "section": "1", "name": "mtxrun-convert", "url": "/docs/linux/man/1-mtxrun-convert/", "title": "mtxrun-convert(1)", "description": "mtx-convert – ConTeXT Graphic Conversion Helpers"}
+{"id": 371887, "section": "1", "name": "mtxrun-ctan", "url": "/docs/linux/man/1-mtxrun-ctan/", "title": "mtxrun-ctan(1)", "description": "mtx-ctan – Dealing with CTAN"}
+{"id": 371888, "section": "1", "name": "mtxrun-dvi", "url": "/docs/linux/man/1-mtxrun-dvi/", "title": "mtxrun-dvi(1)", "description": "mtx-dvi – ConTeXt DVI Helpers"}
+{"id": 371889, "section": "1", "name": "mtxrun-epub", "url": "/docs/linux/man/1-mtxrun-epub/", "title": "mtxrun-epub(1)", "description": "mtx-epub – ConTeXt EPUB Helpers"}
+{"id": 371890, "section": "1", "name": "mtxrun-evohome", "url": "/docs/linux/man/1-mtxrun-evohome/", "title": "mtxrun-evohome(1)", "description": "mtx-evohome – Evohome Fetcher"}
+{"id": 371891, "section": "1", "name": "mtxrun-fcd", "url": "/docs/linux/man/1-mtxrun-fcd/", "title": "mtxrun-fcd(1)", "description": "mtx-fcd – Fast Directory Change"}
+{"id": 371892, "section": "1", "name": "mtxrun-fixpdf", "url": "/docs/linux/man/1-mtxrun-fixpdf/", "title": "mtxrun-fixpdf(1)", "description": "mtx-tools – Some File Related Goodies"}
+{"id": 371893, "section": "1", "name": "mtxrun-flac", "url": "/docs/linux/man/1-mtxrun-flac/", "title": "mtxrun-flac(1)", "description": "mtx-flac – ConTeXt Flac Helpers"}
+{"id": 371894, "section": "1", "name": "mtxrun-fonts", "url": "/docs/linux/man/1-mtxrun-fonts/", "title": "mtxrun-fonts(1)", "description": "mtx-fonts – ConTeXt Font Database Management"}
+{"id": 371895, "section": "1", "name": "mtxrun-grep", "url": "/docs/linux/man/1-mtxrun-grep/", "title": "mtxrun-grep(1)", "description": "mtx-grep – Simple Grepper"}
+{"id": 371896, "section": "1", "name": "mtxrun-interface", "url": "/docs/linux/man/1-mtxrun-interface/", "title": "mtxrun-interface(1)", "description": "mtx-interface – ConTeXt Interface Related Goodies"}
+{"id": 371897, "section": "1", "name": "mtxrun-kpse", "url": "/docs/linux/man/1-mtxrun-kpse/", "title": "mtxrun-kpse(1)", "description": "mtx-kpse – ConTeXt KPSE checking utility"}
+{"id": 371898, "section": "1", "name": "mtxrun-metapost", "url": "/docs/linux/man/1-mtxrun-metapost/", "title": "mtxrun-metapost(1)", "description": "mtx-metapost – MetaPost to PDF processor"}
+{"id": 371899, "section": "1", "name": "mtxrun-modules", "url": "/docs/linux/man/1-mtxrun-modules/", "title": "mtxrun-modules(1)", "description": "mtx-modules – ConTeXt Module Documentation Generators"}
+{"id": 371900, "section": "1", "name": "mtxrun-package", "url": "/docs/linux/man/1-mtxrun-package/", "title": "mtxrun-package(1)", "description": "mtx-package – Distribution Related Goodies"}
+{"id": 371901, "section": "1", "name": "mtxrun-patterns", "url": "/docs/linux/man/1-mtxrun-patterns/", "title": "mtxrun-patterns(1)", "description": "mtx-patterns – ConTeXt Pattern File Management"}
+{"id": 371902, "section": "1", "name": "mtxrun-pdf", "url": "/docs/linux/man/1-mtxrun-pdf/", "title": "mtxrun-pdf(1)", "description": "mtx-pdf – ConTeXt PDF Helpers"}
+{"id": 371903, "section": "1", "name": "mtxrun-plain", "url": "/docs/linux/man/1-mtxrun-plain/", "title": "mtxrun-plain(1)", "description": "mtx-plain – Plain TeX Runner"}
+{"id": 371904, "section": "1", "name": "mtxrun-profile", "url": "/docs/linux/man/1-mtxrun-profile/", "title": "mtxrun-profile(1)", "description": "mtx-profile – ConTeXt MkIV LuaTeX Profiler"}
+{"id": 371905, "section": "1", "name": "mtxrun-rsync", "url": "/docs/linux/man/1-mtxrun-rsync/", "title": "mtxrun-rsync(1)", "description": "mtx-rsync – Rsync Helpers"}
+{"id": 371906, "section": "1", "name": "mtxrun-scite", "url": "/docs/linux/man/1-mtxrun-scite/", "title": "mtxrun-scite(1)", "description": "mtx-scite – Scite Helper Script"}
+{"id": 371907, "section": "1", "name": "mtxrun-server", "url": "/docs/linux/man/1-mtxrun-server/", "title": "mtxrun-server(1)", "description": "mtx-server – Simple Webserver For Helpers"}
+{"id": 371908, "section": "1", "name": "mtxrun-spell", "url": "/docs/linux/man/1-mtxrun-spell/", "title": "mtxrun-spell(1)", "description": "mtx-spell – ConTeXt Word Filtering"}
+{"id": 371909, "section": "1", "name": "mtxrun-synctex", "url": "/docs/linux/man/1-mtxrun-synctex/", "title": "mtxrun-synctex(1)", "description": "mtx-synctex – SyncTeX Checker"}
+{"id": 371910, "section": "1", "name": "mtxrun-texworks", "url": "/docs/linux/man/1-mtxrun-texworks/", "title": "mtxrun-texworks(1)", "description": "mtx-texworks – TeXworks Startup Script"}
+{"id": 371911, "section": "1", "name": "mtxrun-tools", "url": "/docs/linux/man/1-mtxrun-tools/", "title": "mtxrun-tools(1)", "description": "mtx-tools – Some File Related Goodies"}
+{"id": 371912, "section": "1", "name": "mtxrun-unicode", "url": "/docs/linux/man/1-mtxrun-unicode/", "title": "mtxrun-unicode(1)", "description": "mtx-unicode – Checker for char-dat.lua"}
+{"id": 371913, "section": "1", "name": "mtxrun-unzip", "url": "/docs/linux/man/1-mtxrun-unzip/", "title": "mtxrun-unzip(1)", "description": "mtx-unzip – Simple Unzipper"}
+{"id": 371914, "section": "1", "name": "mtxrun-update", "url": "/docs/linux/man/1-mtxrun-update/", "title": "mtxrun-update(1)", "description": "mtx-update – ConTeXt Minimals Updater"}
+{"id": 371915, "section": "1", "name": "mtxrun-vscode", "url": "/docs/linux/man/1-mtxrun-vscode/", "title": "mtxrun-vscode(1)", "description": "mtx-vscode – vscode extension generator"}
+{"id": 371916, "section": "1", "name": "mtxrun-watch", "url": "/docs/linux/man/1-mtxrun-watch/", "title": "mtxrun-watch(1)", "description": "mtx-watch – ConTeXt Request Watchdog"}
+{"id": 371917, "section": "1", "name": "mtxrun-youless", "url": "/docs/linux/man/1-mtxrun-youless/", "title": "mtxrun-youless(1)", "description": "mtx-youless – youless Fetcher"}
+{"id": 371918, "section": "1", "name": "multicurvebootstrapping", "url": "/docs/linux/man/1-multicurvebootstrapping/", "title": "MulticurveBootstrapping(1)", "description": "MulticurveBootstrapping – Example of using QuantLib"}
+{"id": 371919, "section": "1", "name": "multidimintegral", "url": "/docs/linux/man/1-multidimintegral/", "title": "MultidimIntegral(1)", "description": "MultidimIntegral – Example of Multi-dimensional Numerical Integration"}
+{"id": 371920, "section": "1", "name": "mupdf-gl", "url": "/docs/linux/man/1-mupdf-gl/", "title": "mupdf-gl(1)", "description": "mupdf-gl –"}
+{"id": 371921, "section": "1", "name": "musescore", "url": "/docs/linux/man/1-musescore/", "title": "musescore(1)", "description": "mscore, musescore – MuseScore 2 sheet music editor"}
+{"id": 371922, "section": "1", "name": "musicbrainz", "url": "/docs/linux/man/1-musicbrainz/", "title": "musicbrainz(1)", "description": "elvi – surfraw(1) search tools"}
+{"id": 371923, "section": "1", "name": "mviewer", "url": "/docs/linux/man/1-mviewer/", "title": "mViewer(1)", "description": "mViewer – Render multi-dimensional images and large-scale images"}
+{"id": 371924, "section": "1", "name": "mygpo-bpsync", "url": "/docs/linux/man/1-mygpo-bpsync/", "title": "mygpo-bpsync(1)", "description": "mygpo-bpsync – Synchronize BashPodder subscriptions with gpodder.net"}
+{"id": 371925, "section": "1", "name": "mymeta-cpanfile", "url": "/docs/linux/man/1-mymeta-cpanfile/", "title": "mymeta-cpanfile(1)", "description": "mymeta-cpanfile – Dump cpanfile out of (MY)META files"}
+{"id": 371926, "section": "1", "name": "myproxy-get-trustroots", "url": "/docs/linux/man/1-myproxy-get-trustroots/", "title": "myproxy-get-trustroots(1)", "description": "myproxy-get-trustroots – fetch trustroots from a myproxy-server"}
+{"id": 371927, "section": "1", "name": "mysql-test-run-pl", "url": "/docs/linux/man/1-mysql-test-run-pl/", "title": "mysql-test-run.pl(1)", "description": "mariadb-test-run.pl – run MariaDB test suite"}
+{"id": 371928, "section": "1", "name": "mysqld_safe_helper", "url": "/docs/linux/man/1-mysqld_safe_helper/", "title": "mysqld_safe_helper(1)", "description": "mariadbd-safe-helper – helper script (mysqld_safe_helper is now a symlink to mariadbd-safe-helper)"}
+{"id": 371929, "section": "1", "name": "mysqldoc", "url": "/docs/linux/man/1-mysqldoc/", "title": "mysqldoc(1)", "description": "elvi – surfraw(1) search tools"}
+{"id": 371930, "section": "1", "name": "mytool", "url": "/docs/linux/man/1-mytool/", "title": "mytool(1)", "description": "mytool – manipulate map files for yudit, uniconv and uniprint"}
+{"id": 371931, "section": "1", "name": "name2addr", "url": "/docs/linux/man/1-name2addr/", "title": "name2addr(1)", "description": "addr2name, name2addr – perform DNS lookups from scripts"}
+{"id": 371932, "section": "1", "name": "namecheck", "url": "/docs/linux/man/1-namecheck/", "title": "namecheck(1)", "description": "namecheck – Check project names are not already taken."}
+{"id": 371933, "section": "1", "name": "nbd-trplay", "url": "/docs/linux/man/1-nbd-trplay/", "title": "nbd-trplay(1)", "description": "nbd-trplay – replay all or parts of an nbd transaction log"}
+{"id": 371934, "section": "1", "name": "nbdcopy", "url": "/docs/linux/man/1-nbdcopy/", "title": "nbdcopy(1)", "description": "nbdcopy – copy to and from an NBD server"}
+{"id": 371935, "section": "1", "name": "nbddiscard", "url": "/docs/linux/man/1-nbddiscard/", "title": "nbddiscard(1)", "description": "nbddiscard, nbdzero – discard or zero all data on a Network Block Device"}
+{"id": 371936, "section": "1", "name": "nbddump", "url": "/docs/linux/man/1-nbddump/", "title": "nbddump(1)", "description": "nbddump – hexdump the content of a disk over NBD"}
+{"id": 371937, "section": "1", "name": "nbdfuse", "url": "/docs/linux/man/1-nbdfuse/", "title": "nbdfuse(1)", "description": "nbdfuse – mount a network block device in the local filesystem"}
+{"id": 371938, "section": "1", "name": "nbdinfo", "url": "/docs/linux/man/1-nbdinfo/", "title": "nbdinfo(1)", "description": "nbdinfo – display information and metadata about NBD servers and exports"}
+{"id": 371939, "section": "1", "name": "nbdkit-blkio-plugin", "url": "/docs/linux/man/1-nbdkit-blkio-plugin/", "title": "nbdkit-blkio-plugin(1)", "description": "nbdkit-blkio-plugin – libblkio plugin for NVMe, vhost-user, vDPA, VFIO"}
+{"id": 371940, "section": "1", "name": "nbdkit-blocksize-filter", "url": "/docs/linux/man/1-nbdkit-blocksize-filter/", "title": "nbdkit-blocksize-filter(1)", "description": "nbdkit-blocksize-filter – nbdkit blocksize filter"}
+{"id": 371941, "section": "1", "name": "nbdkit-blocksize-policy-filter", "url": "/docs/linux/man/1-nbdkit-blocksize-policy-filter/", "title": "nbdkit-blocksize-policy-filter(1)", "description": "nbdkit-blocksize-policy-filter – set minimum, preferred and maximum block size, and apply error policy"}
+{"id": 371942, "section": "1", "name": "nbdkit-bzip2-filter", "url": "/docs/linux/man/1-nbdkit-bzip2-filter/", "title": "nbdkit-bzip2-filter(1)", "description": "nbdkit-bzip2-filter – decompress a .bz2 file"}
+{"id": 371943, "section": "1", "name": "nbdkit-cache-filter", "url": "/docs/linux/man/1-nbdkit-cache-filter/", "title": "nbdkit-cache-filter(1)", "description": "nbdkit-cache-filter – nbdkit caching filter"}
+{"id": 371944, "section": "1", "name": "nbdkit-captive", "url": "/docs/linux/man/1-nbdkit-captive/", "title": "nbdkit-captive(1)", "description": "nbdkit-captive – run nbdkit under another process and have it reliably cleaned up"}
+{"id": 371945, "section": "1", "name": "nbdkit-cdi-plugin", "url": "/docs/linux/man/1-nbdkit-cdi-plugin/", "title": "nbdkit-cdi-plugin(1)", "description": "nbdkit-cdi-plugin – export a layer from a container image"}
+{"id": 371946, "section": "1", "name": "nbdkit-checkwrite-filter", "url": "/docs/linux/man/1-nbdkit-checkwrite-filter/", "title": "nbdkit-checkwrite-filter(1)", "description": "nbdkit-checkwrite-filter – check writes match contents of plugin"}
+{"id": 371947, "section": "1", "name": "nbdkit-client", "url": "/docs/linux/man/1-nbdkit-client/", "title": "nbdkit-client(1)", "description": "nbdkit-client – how to mount NBD filesystems on a client machine"}
+{"id": 371948, "section": "1", "name": "nbdkit-count-filter", "url": "/docs/linux/man/1-nbdkit-count-filter/", "title": "nbdkit-count-filter(1)", "description": "nbdkit-count-filter – count bytes read, written, zeroed and trimmed"}
+{"id": 371949, "section": "1", "name": "nbdkit-cow-filter", "url": "/docs/linux/man/1-nbdkit-cow-filter/", "title": "nbdkit-cow-filter(1)", "description": "nbdkit-cow-filter – nbdkit copy-on-write (COW) filter"}
+{"id": 371950, "section": "1", "name": "nbdkit-curl-plugin", "url": "/docs/linux/man/1-nbdkit-curl-plugin/", "title": "nbdkit-curl-plugin(1)", "description": "nbdkit-curl-plugin – nbdkit curl plugin (HTTP, FTP and other protocols)"}
+{"id": 371951, "section": "1", "name": "nbdkit-data-plugin", "url": "/docs/linux/man/1-nbdkit-data-plugin/", "title": "nbdkit-data-plugin(1)", "description": "nbdkit-data-plugin – nbdkit plugin for serving data from the command line"}
+{"id": 371952, "section": "1", "name": "nbdkit-ddrescue-filter", "url": "/docs/linux/man/1-nbdkit-ddrescue-filter/", "title": "nbdkit-ddrescue-filter(1)", "description": "nbdkit-ddrescue-filter – nbdkit filter for serving from ddrescue dump"}
+{"id": 371953, "section": "1", "name": "nbdkit-delay-filter", "url": "/docs/linux/man/1-nbdkit-delay-filter/", "title": "nbdkit-delay-filter(1)", "description": "nbdkit-delay-filter – nbdkit delay filter"}
+{"id": 371954, "section": "1", "name": "nbdkit-error-filter", "url": "/docs/linux/man/1-nbdkit-error-filter/", "title": "nbdkit-error-filter(1)", "description": "nbdkit-error-filter – inject errors for testing clients"}
+{"id": 371955, "section": "1", "name": "nbdkit-eval-plugin", "url": "/docs/linux/man/1-nbdkit-eval-plugin/", "title": "nbdkit-eval-plugin(1)", "description": "nbdkit-eval-plugin – write a shell script plugin on the command line"}
+{"id": 371956, "section": "1", "name": "nbdkit-evil-filter", "url": "/docs/linux/man/1-nbdkit-evil-filter/", "title": "nbdkit-evil-filter(1)", "description": "nbdkit-evil-filter – add random data corruption to reads"}
+{"id": 371957, "section": "1", "name": "nbdkit-exitlast-filter", "url": "/docs/linux/man/1-nbdkit-exitlast-filter/", "title": "nbdkit-exitlast-filter(1)", "description": "nbdkit-exitlast-filter – exit on last client connection"}
+{"id": 371958, "section": "1", "name": "nbdkit-exitwhen-filter", "url": "/docs/linux/man/1-nbdkit-exitwhen-filter/", "title": "nbdkit-exitwhen-filter(1)", "description": "nbdkit-exitwhen-filter – exit gracefully when an event occurs"}
+{"id": 371959, "section": "1", "name": "nbdkit-exportname-filter", "url": "/docs/linux/man/1-nbdkit-exportname-filter/", "title": "nbdkit-exportname-filter(1)", "description": "nbdkit-exportname-filter – adjust export names between client and plugin"}
+{"id": 371960, "section": "1", "name": "nbdkit-ext2-filter", "url": "/docs/linux/man/1-nbdkit-ext2-filter/", "title": "nbdkit-ext2-filter(1)", "description": "nbdkit-ext2-filter – read and write files inside ext2, ext3 or ext4 filesystems"}
+{"id": 371961, "section": "1", "name": "nbdkit-extentlist-filter", "url": "/docs/linux/man/1-nbdkit-extentlist-filter/", "title": "nbdkit-extentlist-filter(1)", "description": "nbdkit-extentlist-filter – place extent list over a plugin"}
+{"id": 371962, "section": "1", "name": "nbdkit-file-plugin", "url": "/docs/linux/man/1-nbdkit-file-plugin/", "title": "nbdkit-file-plugin(1)", "description": "nbdkit-file-plugin – nbdkit file plugin"}
+{"id": 371963, "section": "1", "name": "nbdkit-floppy-plugin", "url": "/docs/linux/man/1-nbdkit-floppy-plugin/", "title": "nbdkit-floppy-plugin(1)", "description": "nbdkit-floppy-plugin – create virtual floppy disk from directory"}
+{"id": 371964, "section": "1", "name": "nbdkit-fua-filter", "url": "/docs/linux/man/1-nbdkit-fua-filter/", "title": "nbdkit-fua-filter(1)", "description": "nbdkit-fua-filter – modify nbdkit flush and Forced Unit Access (FUA)"}
+{"id": 371965, "section": "1", "name": "nbdkit-full-plugin", "url": "/docs/linux/man/1-nbdkit-full-plugin/", "title": "nbdkit-full-plugin(1)", "description": "nbdkit-full-plugin – nbdkit plugin which is always full"}
+{"id": 371966, "section": "1", "name": "nbdkit-gcs-plugin", "url": "/docs/linux/man/1-nbdkit-gcs-plugin/", "title": "nbdkit-gcs-plugin(1)", "description": "nbdkit-gcs-plugin – expose data in Google Cloud Storage (GCS) buckets as block device"}
+{"id": 371967, "section": "1", "name": "nbdkit-gzip-filter", "url": "/docs/linux/man/1-nbdkit-gzip-filter/", "title": "nbdkit-gzip-filter(1)", "description": "nbdkit-gzip-filter – decompress a .gz file"}
+{"id": 371968, "section": "1", "name": "nbdkit-indexed-gzip-filter", "url": "/docs/linux/man/1-nbdkit-indexed-gzip-filter/", "title": "nbdkit-indexed-gzip-filter(1)", "description": "nbdkit-indexed-gzip-filter – access .gz contents efficiently"}
+{"id": 371969, "section": "1", "name": "nbdkit-info-plugin", "url": "/docs/linux/man/1-nbdkit-info-plugin/", "title": "nbdkit-info-plugin(1)", "description": "nbdkit-info-plugin – serve client and server information"}
+{"id": 371970, "section": "1", "name": "nbdkit-ip-filter", "url": "/docs/linux/man/1-nbdkit-ip-filter/", "title": "nbdkit-ip-filter(1)", "description": "nbdkit-ip-filter – filter clients by IP address, process ID, user ID, group ID and more"}
+{"id": 371971, "section": "1", "name": "nbdkit-iso-plugin", "url": "/docs/linux/man/1-nbdkit-iso-plugin/", "title": "nbdkit-iso-plugin(1)", "description": "nbdkit-iso-plugin – create virtual ISO (CD-ROM) from directory"}
+{"id": 371972, "section": "1", "name": "nbdkit-limit-filter", "url": "/docs/linux/man/1-nbdkit-limit-filter/", "title": "nbdkit-limit-filter(1)", "description": "nbdkit-limit-filter – limit number of clients that can connect concurrently"}
+{"id": 371973, "section": "1", "name": "nbdkit-linuxdisk-plugin", "url": "/docs/linux/man/1-nbdkit-linuxdisk-plugin/", "title": "nbdkit-linuxdisk-plugin(1)", "description": "nbdkit-linuxdisk-plugin – create virtual Linux disk from directory"}
+{"id": 371974, "section": "1", "name": "nbdkit-log-filter", "url": "/docs/linux/man/1-nbdkit-log-filter/", "title": "nbdkit-log-filter(1)", "description": "nbdkit-log-filter – nbdkit log filter"}
+{"id": 371975, "section": "1", "name": "nbdkit-loop", "url": "/docs/linux/man/1-nbdkit-loop/", "title": "nbdkit-loop(1)", "description": "nbdkit-loop – use nbdkit with the Linux kernel client to create loop devices and loop mounts"}
+{"id": 371976, "section": "1", "name": "nbdkit", "url": "/docs/linux/man/1-nbdkit/", "title": "nbdkit(1)", "description": "nbdkit – network block device (NBD) server"}
