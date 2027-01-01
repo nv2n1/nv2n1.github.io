@@ -1,0 +1,42 @@
+---
+title: "RawVoxels(3)"
+name: "rawvoxels"
+section: "3"
+letter: "r"
+url: "/docs/linux/man/3-rawvoxels/"
+description: "vpSetRawVoxels – specify an array of volume data"
+---
+
+<p>vpSetRawVoxels – specify an array of volume data</p> <h2>SYNOPSIS</h2>
+<pre><code>#include &lt;volpack.h&gt;</code></pre><p>vpResult</p><pre><code>vpSetRawVoxels(vpc, voxels, size, xstride, ystride, zstride)</code></pre><dl> 
+ 
+<dd>vpContext *<i>vpc;</i></dd> 
+ 
+<dd>void *<i>voxels;</i></dd> 
+ 
+<dd>int <i>size;</i></dd> 
+ 
+<dd>int <i>xstride, ystride, zstride;</i></dd>
+</dl><h2>ARGUMENTS</h2>
+<dl> 
+<dt><i>vpc</i></dt> 
+<dd>VolPack context from <b>vpCreateContext.</b></dd> 
+<dt><i>voxels</i></dt> 
+<dd>3D array of voxels.</dd> 
+<dt><i>size</i></dt> 
+<dd>Size of the voxel array in bytes.</dd> 
+<dt><i>xstride</i></dt> 
+<dd>Number of bytes from the beginning of one voxel to the beginning of the next voxel in the first array dimension.</dd> 
+<dt><i>ystride</i></dt> 
+<dd>Number of bytes from the beginning of one voxel to the beginning of the next voxel in the second array dimension.</dd> 
+<dt><i>zstride</i></dt> 
+<dd>Number of bytes from the beginning of one voxel to the beginning of the next voxel in the third array dimension.</dd>
+</dl> <h2>DESCRIPTION</h2>
+<p><b>vpSetRawVoxels</b> is used to specify a 3D array that contains the volume data. The array must be large enough for the volume dimensions specified with <b>vpSetVolumeSize</b> and the voxel size specified with <b>vpSetVoxelSize</b>. The data in the array may be initialized before or after calling <b>vpSetRawVoxels</b>.</p>
+<p>Some of the VolPack routines operate faster if the volume is stored in z-major order (<i>xstride &lt; ystride &lt; zstride</i>) but it is not strictly necessary.</p>
+<p>The voxel array is not automatically deallocated when the context is destroyed with <b>vpDestroyContext</b>. The application is responsible for managing the memory associated with the volume array.</p>
+<p>The voxel array can be a very large data structure, possibly larger than available main memory. It is sometimes possible to precompute the optimized data structures required for the fast rendering algorithm without explicitly allocating a voxel array. See <a href="/docs/linux/man/3-vpclassifyscalars/">vpClassifyScalars</a>(3).</p>
+<p>During the call to <b>vpSetRawVoxels</b>, any existing precomputed volume data structures in the context are destroyed.</p> <h2>STATE VARIABLES</h2>
+<p>The current voxel array parameters can be retrieved with the following state variable codes (see <a href="/docs/linux/man/3-vpgeti/">vpGeti</a>(3)): VP_VOXEL_DATA, VP_VOXEL_DATA_SIZE, VP_VOXEL_XSTRIDE, VP_VOXEL_YSTRIDE, VP_VOXEL_ZSTRIDE.</p> <h2>ERRORS</h2>
+<p>The routine always returns VP_OK.</p> <h2>SEE ALSO</h2>
+<p><a href="/docs/linux/man/3-volpack/">VolPack</a>(3), <a href="/docs/linux/man/3-vpcreatecontext/">vpCreateContext</a>(3)</p>
