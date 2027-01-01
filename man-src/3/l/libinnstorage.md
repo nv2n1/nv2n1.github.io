@@ -1,0 +1,217 @@
+---
+title: "libinnstorage(3)"
+name: "libinnstorage"
+section: "3"
+letter: "l"
+url: "/docs/linux/man/3-libinnstorage/"
+description: "libinnstorage – Routines for managing INN storage"
+---
+
+<p>libinnstorage – Routines for managing INN storage</p> <h2>SYNOPSIS</h2>
+<pre><code>    #include &lt;inn/storage.h&gt;
+    typedef enum {
+        RETR_ALL,
+        RETR_HEAD,
+        RETR_BODY,
+        RETR_STAT
+    } RETRTYPE;
+    typedef enum {
+        SM_RDWR,
+        SM_PREOPEN
+    } SMSETUP;
+    typedef unsigned char STORAGECLASS;
+    typedef unsigned char STORAGETYPE;
+    typedef struct token {
+        STORAGETYPE  type;
+        STORAGECLASS class;
+        char         token[STORAGE_TOKEN_LENGTH];
+    } TOKEN;
+    typedef struct {
+        unsigned char type;
+        const char    *data;
+        struct iovec  *iov;
+        int           iovcnt;
+        size_t        len;
+        unsigned char nextmethod;
+        void          *private;
+        time_t        arrived;
+        time_t        expires;
+        char          *groups;
+        int           groupslen;
+        TOKEN         *token;
+    } ARTHANDLE;
+    typedef enum {
+        SELFEXPIRE,
+        SMARTNGNUM,
+        EXPENSIVESTAT
+    } PROBETYPE;
+    typedef enum {
+        SM_ALL,
+        SM_HEAD,
+        SM_CANCELLEDART
+    } FLUSHTYPE;
+    struct artngnum {
+        char   *groupname;
+        ARTNUM artnum;
+    };
+    bool IsToken(const char *text);
+    char *TokenToText(const TOKEN token);
+    TOKEN TextToToken(const char *text);
+    bool SMsetup(SMSETUP type, void *value);
+    bool SMinit(void);
+    TOKEN SMstore(const ARTHANDLE article);
+    ARTHANDLE *SMretrieve(const TOKEN token, const RETRTYPE amount);
+    ARTHANDLE *SMnext(const ARTHANDLE *article, const RETRTYPE amount);
+    void SMfreearticle(ARTHANDLE *article);
+    bool SMcancel(TOKEN token);
+    bool SMprobe(PROBETYPE type, TOKEN *token, void *value);
+    void SMprintfiles(FILE *file, TOKEN token, char **xref,
+                      int ngroups);
+    bool SMflushcacheddata(FLUSHTYPE type);
+    char *SMexplaintoken(const TOKEN token);
+    void SMshutdown(void);
+    int SMerrno;
+    char *SMerrorstr;
+    #include &lt;inn/ov.h&gt;
+    #define OV_NOSPACE ...
+    typedef enum {
+        OVSPACE,
+        OVSORT,
+        OVCUTOFFLOW,
+        OVGROUPBASEDEXPIRE,
+        OVSTATICSEARCH,
+        OVSTATALL,
+        OVCACHEKEEP,
+        OVCACHEFREE
+    } OVCTLTYPE;
+    typedef enum {
+        OVNEWSGROUP,
+        OVARRIVED,
+        OVNOSORT
+    } OVSORTTYPE;
+    typedef enum {
+        OVADDCOMPLETED,
+        OVADDFAILED,
+        OVADDGROUPNOMATCH
+    } OVADDRESULT;
+    bool OVopen(int mode);
+    bool OVctl(OVCTLTYPE type, void *val);
+    bool OVgroupstats(char *group, int *lo, int *hi, int *count,
+                      int *flag);
+    bool OVgroupadd(char *group, ARTNUM lo, ARTNUM hi, char *flag);
+    bool OVgroupdel(char *group);
+    OVADDRESULT OVadd(TOKEN token, char *data, int len, time_t arrived,
+                      time_t expires);
+    bool OVcancel(TOKEN token);
+    void *OVopensearch(char *group, int low, int high);
+    bool OVsearch(void *handle, ARTNUM *artnum, char **data, int *len,
+                                TOKEN *token, time_t *arrived);
+    void OVclosesearch(void *handle);
+    bool OVgetartinfo(char *group, ARTNUM artnum, TOKEN *token);
+    bool OVexpiregroup(char *group, int *lo, struct history *h);
+    typedef struct _OVGE {
+        bool   delayrm;
+        bool   usepost;
+        bool   quiet;
+        bool   keep;
+        bool   earliest;
+        bool   ignoreselfexpire;
+        char   *filename;
+        time_t now;
+        float  timewarp;
+    } OVGE;
+    void OVclose(void);</code></pre><h2>DESCRIPTION</h2>
+<p><b>libinnstorage</b> is a library of common utility (the storage manager) routines for accessing Usenet articles and related data independent of particular storage method; this is known as the storage API.</p>
+<p>The storage manager's function is to isolate the applications from the individual methods and make the policy decisions as to which storage method should be called to store an article. One of the core concepts in the storage API is that articles are not manipulated using the message-ID or article number, but rather a token that uniquely identifies the article to the method that stored it. This may seem to be redundant since the message-ID already is a unique identifier for the article; however, since the storage method generates the token, it can encode all the information it needs to locate the article in the token.</p>
+<p><b>OV</b> is a common utility routines for accessing newsgroups and overview data independent of particular overview method.</p>
+<p>The <b>OV</b> function is to isolate the applications from the individual methods. All articles passed through the storage API are assumed to be in wire format. Wire format means &quot;\r\n&quot; at the end of lines, dot-stuffed lines (that is to say &quot;.&quot; at the beginning of lines which already start with &quot;.&quot;), and &quot;.\r\n&quot; at the end of article on NNTP stream are not stripped. This has a performance win when transferring articles. Note that for the tradspool method, wire format can be disabled. This is just for compatibility which is needed by some old tools written for traditional spool.</p>
+<p>The <b>IsToken</b> function checks to see if the text is formatted as a text token string. It returns true if formatted correctly or returns false if not.</p>
+<p>The <b>TokenToText</b> function converts a token into a text string for output.</p>
+<p>The <b>TextToToken</b> function converts a text string into a token.</p>
+<p>The <b>SMsetup</b> function configures some parameters for use by the storage manager. <i>type</i> is one of following:</p>
+<dl> 
+<dt>&quot;SM_RDWR&quot;</dt> 
+<dd>Allow read/write open for storage files (default is false).</dd> 
+<dt>&quot;SM_PREOPEN&quot;</dt> 
+<dd>Open all storage files at startup time and keep them (default is false).</dd>
+</dl>
+<p><i>value</i> is the pointer which tells each type's value. It returns true if setup is successful, or false if not.</p>
+<p>The <b>SMinit</b> function calls the setup function for all of the configured methods based on <b>SMsetup</b>. This function should be called prior to all other storage API functions which begin with &quot;SM&quot; except <b>SMsetup</b>. It returns true if initialization is successful or returns false if not. <b>SMinit</b> returns true, unless all storage methods fail initialization.</p>
+<p>The <b>SMstore</b> function stores an article specified with <i>article</i>. The headers and body of the article are supplied to <b>SMstore</b> using the <i>iov</i> and <i>iovcnt</i> members of <b>ARTHANDLE</b>. (<i>data</i> and <i>private</i> are ignored by <b>SMstore</b>.) If <i>arrived</i> is specified, <b>SMstore</b> uses its value as article's arrival time; otherwise <b>SMstore</b> uses the current time for it. <b>SMstore</b> returns the token type or returns <b>TOKEN_EMPTY</b> if the article is not stored because some error occurs or simply does not match any <i>uwildmat</i> expression in <i>storage.conf</i>. <b>SMstore</b> fails if <b>SM_RDWR</b> has not been set to true with <b>SMsetup</b>.</p>
+<p>The <b>SMretrieve</b> function retrieves an article specified with <i>token</i>. <i>amount</i> is the one of following which specifies retrieving type:</p>
+<dl> 
+<dt>&quot;RETR_ALL&quot;</dt> 
+<dd>Retrieve the whole article.</dd> 
+<dt>&quot;RETR_HEAD&quot;</dt> 
+<dd>Retrieve the headers of the article.</dd> 
+<dt>&quot;RETR_BODY&quot;</dt> 
+<dd>Retrieve the body of the article.</dd> 
+<dt>&quot;RETR_STAT&quot;</dt> 
+<dd>Just check to see if the article exists.</dd>
+</dl>
+<p><b>SMretrieve</b> provides the article data via the <i>data</i> and <i>len</i> members of <b>ARTHANDLE</b>. (<i>iov</i> is not set by <b>SMretrieve</b>.) The data area indicated by <b>ARTHANDLE</b> should not be modified.</p>
+<p>The <b>SMnext</b> function is similar in function to <b>SMretrieve</b> except that it is intended for traversing the method's article store sequentially. To start a query, <b>SMnext</b> should be called with a NULL pointer <b>ARTHANDLE</b>. Then <b>SMnext</b> returns <b>ARTHANDLE</b> which should be used for the next query. If a NULL pointer <b>ARTHANDLE</b> is returned, no articles are left to be queried. If <i>data</i> of <b>ARTHANDLE</b> is NULL pointer or <i>len</i> of <b>ARTHANDLE</b> is &quot;0&quot;, it indicates the article may be corrupted and should be cancelled by <i>SMcancel</i>. The data area indicated by <b>ARTHANDLE</b> should not be modified.</p>
+<p>The <b>SMfreearticle</b> function frees all allocated memory used by <b>SMretrieve</b> and <b>SMnext</b>. If <b>SMnext</b> will be called with previously returned <b>ARTHANDLE</b>, <b>SMfreearticle</b> should not be called as <b>SMnext</b> frees allocated memory internally.</p>
+<p>The <b>SMcancel</b> function removes the article specified with <i>token</i>. It returns true if cancellation is successful or returns false if not. <b>SMcancel</b> fails if <b>SM_RDWR</b> has not been set to true with <b>SMsetup</b>.</p>
+<p>The <b>SMprobe</b> function checks the token on <b>PROBETYPE</b>. <i>type</i> is one of following:</p>
+<dl> 
+<dt>&quot;SELFEXPIRE&quot;</dt> 
+<dd>Check to see if the method of the token has self expire functionality.</dd> 
+<dt>&quot;SMARTNGNUM&quot;</dt> 
+<dd>Get the newsgroup name and the article number of the token.</dd> 
+<dt>&quot;EXPENSIVESTAT&quot;</dt> 
+<dd>Check to see whether checking the existence of an article is expensive or not.</dd>
+</dl>
+<p>The <b>SMprintfiles</b> function shows file name or token usable by <a href="/docs/linux/man/1-fastrm/">fastrm</a>(1).</p>
+<p>The <b>SMflushcacheddata</b> function flushes cached data on each storage method. <i>type</i> is one of following:</p>
+<dl> 
+<dt>&quot;SM_HEAD&quot;</dt> 
+<dd>Flush cached header.</dd> 
+<dt>&quot;SM_CANCELLEDART&quot;</dt> 
+<dd>Flush the articles which should be cancelled.</dd> 
+<dt>&quot;SM_ALL&quot;</dt> 
+<dd>Flush all cached data.</dd>
+</dl>
+<p>The <b>SMexplaintoken</b> function returns a human-readable text string with a clear, decoded form of the storage API token.</p>
+<p>The <b>SMshutdown</b> function calls the shutdown for each configured storage method and then frees any resources it has allocated for itself.</p>
+<p><b>SMerrno</b> and <b>SMerrorstr</b> indicate the reason of the last error concerning storage manager.</p>
+<p><b>OVopen</b> calls the setup function for configured method which is specified as <i>ovmethod</i> in <i>inn.conf</i>. <i>mode</i> is constructed from following:</p>
+<dl> 
+<dt>&quot;OV_READ&quot;</dt> 
+<dd>Allow read open for the overview method.</dd> 
+<dt>&quot;OV_WRITE&quot;</dt> 
+<dd>Allow write open for the overview method.</dd>
+</dl>
+<p>This function should be called prior to all other OV functions which begin with &quot;OV&quot;.</p>
+<p>The <b>OVctl</b> function probes or sets some parameters for the overview method. <i>type</i> is one of following:</p>
+<dl> 
+<dt>&quot;OVGROUPBASEDEXPIRE&quot;</dt> 
+<dd>Setup how group-based expiry is done.</dd> 
+<dt>&quot;OVCUTOFFLOW&quot;</dt> 
+<dd>Do not add overview data if the data is under the lowest article.</dd> 
+<dt>&quot;OVSORT&quot;</dt> 
+<dd>Probe which key is suitable for the overview method.</dd> 
+<dt>&quot;OVSPACE&quot;</dt> 
+<dd>Probe the overview space usage.</dd> 
+<dt>&quot;OVSTATALL&quot;</dt> 
+<dd>Stat all the articles when <b>OVexpiregroup</b> is called.</dd> 
+<dt>&quot;OVSTATICSEARCH&quot;</dt> 
+<dd>Setup if results of <b>OVsearch</b> are stored in a static buffer and must be copied before the next call to <b>OVsearch</b>.</dd> 
+<dt>&quot;OVCACHEKEEP&quot;</dt> 
+<dd>Setup whether the cache should be kept.</dd> 
+<dt>&quot;OVCACHEFREE&quot;</dt> 
+<dd>Free the cache.</dd>
+</dl>
+<p>The <b>OVgroupstats</b> function retrieves the specified newsgroup information from the overview method.</p>
+<p>The <b>OVgroupadd</b> function informs the overview method that the specified newsgroup is being added.</p>
+<p>The <b>OVgroupdel</b> function informs the overview method that the specified newsgroup is being removed.</p>
+<p>The <b>OVadd</b> function stores an overview data.</p>
+<p>The <b>OVcancel</b> function requests the overview method delete overview data specified with token.</p>
+<p>The <b>OVopensearch</b> function requests the overview method prepare overview data retrieval. The request range is determined by <i>low</i> and <i>high</i>. The setting of <b>OVSTATICSEARCH</b> determines how search result data must be handled. (Note that with some storage methods, each call to <b>OVopensearch</b> may cause internal storage to be remapped. Therefore, multiple simultaneous searches may require data to be copied in between <b>OVsearch</b> calls even if <b>OVSTATICSEARCH</b> is false.)</p>
+<p>The <b>OVsearch</b> function retrieves information, article number, overview data, or arrival time. It should be called with NULL handle when it is the first time; subsequent <b>OVsearch</b> calls should use the handle returned by the previous call to <b>OVsearch</b>. <b>OVsearch</b> returns true, unless it reaches <i>high</i>, which is specified by <b>OVopensearch</b>. Retrieved overview data are sorted by article number, and <i>len</i> is &quot;0&quot; if there is no overview data for the article. Note that the retrieved data is not necessarily null-terminated; you should only rely on <i>len</i> octets of overview data being present.</p>
+<p>The <b>OVclosesearch</b> function frees all resources which have been allocated by <b>OVopensearch</b>.</p>
+<p>The <b>OVgetartinfo</b> function retrieves the overview data and the token specified with <i>artnum</i>.</p>
+<p>The <b>OVexpiregroup</b> function expires the overview data for the newsgroup. It checks the existence of the article and purges the overview data if the article no longer exists. If <i>groupbaseexpiry</i> in <i>inn.conf</i> is true, <b>OVexpiregroup</b> also expires articles.</p>
+<p>The <b>OVclose</b> function frees all resources which are used by the overview method.</p> <h2>HISTORY</h2>
+<p>Written by Katsuhiro Kondou &lt;kondou@nec.co.jp&gt; for InterNetNews. Converted to POD by Julien Elie.</p> <h2>SEE ALSO</h2>
+<p><a href="/docs/linux/man/8-expire/">expire</a>(8), <a href="/docs/linux/man/1-fastrm/">fastrm</a>(1), <a href="/docs/linux/man/5-inn-conf/">inn.conf</a>(5), libinn_uwildmat(3), <a href="/docs/linux/man/5-storage-conf/">storage.conf</a>(5).</p>
