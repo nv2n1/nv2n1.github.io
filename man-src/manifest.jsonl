@@ -91360,3 +91360,139 @@
 {"id": 386552, "section": "3", "name": "stev", "url": "/docs/linux/man/3-stev/", "title": "stev(3)", "description": "stev – stev: eig, QR iteration"}
 {"id": 386553, "section": "3", "name": "stev_comp_grp", "url": "/docs/linux/man/3-stev_comp_grp/", "title": "stev_comp_grp(3)", "description": "stev_comp_grp – tridiag bisection routines"}
 {"id": 386554, "section": "3", "name": "stev_driver", "url": "/docs/linux/man/3-stev_driver/", "title": "stev_driver(3)", "description": "stev_driver – --- tridiagonal ---"}
+{"id": 386555, "section": "3", "name": "stevd", "url": "/docs/linux/man/3-stevd/", "title": "stevd(3)", "description": "stevd – stevd: eig, divide and conquer"}
+{"id": 386556, "section": "3", "name": "stevr", "url": "/docs/linux/man/3-stevr/", "title": "stevr(3)", "description": "stevr – stevr: eig, MRRR"}
+{"id": 386557, "section": "3", "name": "stevx", "url": "/docs/linux/man/3-stevx/", "title": "stevx(3)", "description": "stevx – stevx: eig, bisection"}
+{"id": 386558, "section": "3", "name": "stooop", "url": "/docs/linux/man/3-stooop/", "title": "stooop(3)", "description": "stooop – Object oriented extension."}
+{"id": 386559, "section": "3", "name": "stop_audio_stream", "url": "/docs/linux/man/3-stop_audio_stream/", "title": "stop_audio_stream(3)", "description": "stop_audio_stream – Destroys an audio stream when it is no longer required. Allegro game programming library."}
+{"id": 386560, "section": "3", "name": "stop_midi", "url": "/docs/linux/man/3-stop_midi/", "title": "stop_midi(3)", "description": "stop_midi – Stops whatever music is currently playing. Allegro game programming library."}
+{"id": 386561, "section": "3", "name": "stop_sample", "url": "/docs/linux/man/3-stop_sample/", "title": "stop_sample(3)", "description": "stop_sample – Stops a sample from playing. Allegro game programming library."}
+{"id": 386562, "section": "3", "name": "stop_sound_input", "url": "/docs/linux/man/3-stop_sound_input/", "title": "stop_sound_input(3)", "description": "stop_sound_input – Stops audio recording. Allegro game programming library."}
+{"id": 386563, "section": "3", "name": "storagequalifiers", "url": "/docs/linux/man/3-storagequalifiers/", "title": "storageQualifiers(3)", "description": "Storage-class_Qualifiers – The typedef, extern and static storage-class specifiers."}
+{"id": 386564, "section": "3", "name": "strcasecmp_p", "url": "/docs/linux/man/3-strcasecmp_p/", "title": "strcasecmp_P(3)", "description": "avr_pgmspace – <avr/pgmspace.h>: Program Space Utilities"}
+{"id": 386565, "section": "3", "name": "strcasecmp_pf", "url": "/docs/linux/man/3-strcasecmp_pf/", "title": "strcasecmp_PF(3)", "description": "avr_pgmspace – <avr/pgmspace.h>: Program Space Utilities"}
+{"id": 386566, "section": "3", "name": "strcasestr_p", "url": "/docs/linux/man/3-strcasestr_p/", "title": "strcasestr_P(3)", "description": "avr_pgmspace – <avr/pgmspace.h>: Program Space Utilities"}
+{"id": 386567, "section": "3", "name": "strcat_p", "url": "/docs/linux/man/3-strcat_p/", "title": "strcat_P(3)", "description": "avr_pgmspace – <avr/pgmspace.h>: Program Space Utilities"}
+{"id": 386568, "section": "3", "name": "strcat_pf", "url": "/docs/linux/man/3-strcat_pf/", "title": "strcat_PF(3)", "description": "avr_pgmspace – <avr/pgmspace.h>: Program Space Utilities"}
+{"id": 386569, "section": "3", "name": "strchr_p", "url": "/docs/linux/man/3-strchr_p/", "title": "strchr_P(3)", "description": "avr_pgmspace – <avr/pgmspace.h>: Program Space Utilities"}
+{"id": 386570, "section": "3", "name": "strchr_pf", "url": "/docs/linux/man/3-strchr_pf/", "title": "strchr_PF(3)", "description": "avr_pgmspace – <avr/pgmspace.h>: Program Space Utilities"}
+{"id": 386571, "section": "3", "name": "strchrnul_p", "url": "/docs/linux/man/3-strchrnul_p/", "title": "strchrnul_P(3)", "description": "avr_pgmspace – <avr/pgmspace.h>: Program Space Utilities"}
+{"id": 386572, "section": "3", "name": "strcmp_p", "url": "/docs/linux/man/3-strcmp_p/", "title": "strcmp_P(3)", "description": "avr_pgmspace – <avr/pgmspace.h>: Program Space Utilities"}
+{"id": 386573, "section": "3", "name": "strcmp_pf", "url": "/docs/linux/man/3-strcmp_pf/", "title": "strcmp_PF(3)", "description": "avr_pgmspace – <avr/pgmspace.h>: Program Space Utilities"}
+{"id": 386574, "section": "3", "name": "strcpy_p", "url": "/docs/linux/man/3-strcpy_p/", "title": "strcpy_P(3)", "description": "avr_pgmspace – <avr/pgmspace.h>: Program Space Utilities"}
+{"id": 386575, "section": "3", "name": "strcpy_pf", "url": "/docs/linux/man/3-strcpy_pf/", "title": "strcpy_PF(3)", "description": "avr_pgmspace – <avr/pgmspace.h>: Program Space Utilities"}
+{"id": 386576, "section": "3", "name": "strcspn_p", "url": "/docs/linux/man/3-strcspn_p/", "title": "strcspn_P(3)", "description": "avr_pgmspace – <avr/pgmspace.h>: Program Space Utilities"}
+{"id": 386577, "section": "3", "name": "strictures-extra", "url": "/docs/linux/man/3-strictures-extra/", "title": "strictures::extra(3)", "description": "strictures::extra – enable or disable strictures additional checks"}
+{"id": 386578, "section": "3", "name": "strictures", "url": "/docs/linux/man/3-strictures/", "title": "strictures(3)", "description": "strictures – Turn on strict and make most warnings fatal"}
+{"id": 386579, "section": "3", "name": "string-h", "url": "/docs/linux/man/3-string-h/", "title": "string.h(3)", "description": "string.h"}
+{"id": 386580, "section": "3", "name": "stringline", "url": "/docs/linux/man/3-stringline/", "title": "stringline(3)", "description": "FBB::StringLine – extracting lines using operator>>"}
+{"id": 386581, "section": "3", "name": "stringprep_data", "url": "/docs/linux/man/3-stringprep_data/", "title": "stringprep_data(3)", "description": "stringprep::data – stringprep data tables, generated, internal"}
+{"id": 386582, "section": "3", "name": "stripwhitespace", "url": "/docs/linux/man/3-stripwhitespace/", "title": "stripWhiteSpace(3)", "description": "cdk_util – Cdk utility functions"}
+{"id": 386583, "section": "3", "name": "strlcat_p", "url": "/docs/linux/man/3-strlcat_p/", "title": "strlcat_P(3)", "description": "avr_pgmspace – <avr/pgmspace.h>: Program Space Utilities"}
+{"id": 386584, "section": "3", "name": "strlcat_pf", "url": "/docs/linux/man/3-strlcat_pf/", "title": "strlcat_PF(3)", "description": "avr_pgmspace – <avr/pgmspace.h>: Program Space Utilities"}
+{"id": 386585, "section": "3", "name": "strlcpy_p", "url": "/docs/linux/man/3-strlcpy_p/", "title": "strlcpy_P(3)", "description": "avr_pgmspace – <avr/pgmspace.h>: Program Space Utilities"}
+{"id": 386586, "section": "3", "name": "strlcpy_pf", "url": "/docs/linux/man/3-strlcpy_pf/", "title": "strlcpy_PF(3)", "description": "avr_pgmspace – <avr/pgmspace.h>: Program Space Utilities"}
+{"id": 386587, "section": "3", "name": "strlen_p", "url": "/docs/linux/man/3-strlen_p/", "title": "strlen_P(3)", "description": "avr_pgmspace – <avr/pgmspace.h>: Program Space Utilities"}
+{"id": 386588, "section": "3", "name": "strlen_pf", "url": "/docs/linux/man/3-strlen_pf/", "title": "strlen_PF(3)", "description": "avr_pgmspace – <avr/pgmspace.h>: Program Space Utilities"}
+{"id": 386589, "section": "3", "name": "strlwr", "url": "/docs/linux/man/3-strlwr/", "title": "strlwr(3)", "description": "avr_string – <string.h>: Strings"}
+{"id": 386590, "section": "3", "name": "strncasecmp_p", "url": "/docs/linux/man/3-strncasecmp_p/", "title": "strncasecmp_P(3)", "description": "avr_pgmspace – <avr/pgmspace.h>: Program Space Utilities"}
+{"id": 386591, "section": "3", "name": "strncasecmp_pf", "url": "/docs/linux/man/3-strncasecmp_pf/", "title": "strncasecmp_PF(3)", "description": "avr_pgmspace – <avr/pgmspace.h>: Program Space Utilities"}
+{"id": 386592, "section": "3", "name": "strncat_p", "url": "/docs/linux/man/3-strncat_p/", "title": "strncat_P(3)", "description": "avr_pgmspace – <avr/pgmspace.h>: Program Space Utilities"}
+{"id": 386593, "section": "3", "name": "strncat_pf", "url": "/docs/linux/man/3-strncat_pf/", "title": "strncat_PF(3)", "description": "avr_pgmspace – <avr/pgmspace.h>: Program Space Utilities"}
+{"id": 386594, "section": "3", "name": "strncmp_p", "url": "/docs/linux/man/3-strncmp_p/", "title": "strncmp_P(3)", "description": "avr_pgmspace – <avr/pgmspace.h>: Program Space Utilities"}
+{"id": 386595, "section": "3", "name": "strncmp_pf", "url": "/docs/linux/man/3-strncmp_pf/", "title": "strncmp_PF(3)", "description": "avr_pgmspace – <avr/pgmspace.h>: Program Space Utilities"}
+{"id": 386596, "section": "3", "name": "strncpy_p", "url": "/docs/linux/man/3-strncpy_p/", "title": "strncpy_P(3)", "description": "avr_pgmspace – <avr/pgmspace.h>: Program Space Utilities"}
+{"id": 386597, "section": "3", "name": "strncpy_pf", "url": "/docs/linux/man/3-strncpy_pf/", "title": "strncpy_PF(3)", "description": "avr_pgmspace – <avr/pgmspace.h>: Program Space Utilities"}
+{"id": 386598, "section": "3", "name": "strnlen_p", "url": "/docs/linux/man/3-strnlen_p/", "title": "strnlen_P(3)", "description": "avr_pgmspace – <avr/pgmspace.h>: Program Space Utilities"}
+{"id": 386599, "section": "3", "name": "strnlen_pf", "url": "/docs/linux/man/3-strnlen_pf/", "title": "strnlen_PF(3)", "description": "avr_pgmspace – <avr/pgmspace.h>: Program Space Utilities"}
+{"id": 386600, "section": "3", "name": "strpbrk_p", "url": "/docs/linux/man/3-strpbrk_p/", "title": "strpbrk_P(3)", "description": "avr_pgmspace – <avr/pgmspace.h>: Program Space Utilities"}
+{"id": 386601, "section": "3", "name": "strrchr_p", "url": "/docs/linux/man/3-strrchr_p/", "title": "strrchr_P(3)", "description": "avr_pgmspace – <avr/pgmspace.h>: Program Space Utilities"}
+{"id": 386602, "section": "3", "name": "strrev", "url": "/docs/linux/man/3-strrev/", "title": "strrev(3)", "description": "avr_string – <string.h>: Strings"}
+{"id": 386603, "section": "3", "name": "strspn_p", "url": "/docs/linux/man/3-strspn_p/", "title": "strspn_P(3)", "description": "pgmspace.h"}
+{"id": 386604, "section": "3", "name": "strstr_p", "url": "/docs/linux/man/3-strstr_p/", "title": "strstr_P(3)", "description": "avr_pgmspace – <avr/pgmspace.h>: Program Space Utilities"}
+{"id": 386605, "section": "3", "name": "strstr_pf", "url": "/docs/linux/man/3-strstr_pf/", "title": "strstr_PF(3)", "description": "avr_pgmspace – <avr/pgmspace.h>: Program Space Utilities"}
+{"id": 386606, "section": "3", "name": "strtok_p", "url": "/docs/linux/man/3-strtok_p/", "title": "strtok_P(3)", "description": "avr_pgmspace – <avr/pgmspace.h>: Program Space Utilities"}
+{"id": 386607, "section": "3", "name": "strtok_rp", "url": "/docs/linux/man/3-strtok_rp/", "title": "strtok_rP(3)", "description": "avr_pgmspace – <avr/pgmspace.h>: Program Space Utilities"}
+{"id": 386608, "section": "3", "name": "struct_list", "url": "/docs/linux/man/3-struct_list/", "title": "struct_list(3)", "description": "struct::list – Procedures for manipulating lists"}
+{"id": 386609, "section": "3", "name": "struct_map", "url": "/docs/linux/man/3-struct_map/", "title": "struct_map(3)", "description": "struct::map – Manage key/value maps"}
+{"id": 386610, "section": "3", "name": "struct_set", "url": "/docs/linux/man/3-struct_set/", "title": "struct_set(3)", "description": "struct::set – Procedures for manipulating sets"}
+{"id": 386611, "section": "3", "name": "struct_tree", "url": "/docs/linux/man/3-struct_tree/", "title": "struct_tree(3)", "description": "struct::tree – Create and manipulate tree objects"}
+{"id": 386612, "section": "3", "name": "struct_tree1", "url": "/docs/linux/man/3-struct_tree1/", "title": "struct_tree1(3)", "description": "struct::tree_v1 – Create and manipulate tree objects"}
+{"id": 386613, "section": "3", "name": "strupr", "url": "/docs/linux/man/3-strupr/", "title": "strupr(3)", "description": "avr_string – <string.h>: Strings"}
+{"id": 386614, "section": "3", "name": "sub_sat", "url": "/docs/linux/man/3-sub_sat/", "title": "sub_sat(3)", "description": "sub_sat – Returns x - y and saturates the result."}
+{"id": 386615, "section": "3", "name": "sum", "url": "/docs/linux/man/3-sum/", "title": "sum(3)", "description": "sum – Calculate a sum(1) compatible checksum"}
+{"id": 386616, "section": "3", "name": "sum1", "url": "/docs/linux/man/3-sum1/", "title": "sum1(3)", "description": "sum1 – sum1: sum | x_i | (in LAPACK)"}
+{"id": 386617, "section": "3", "name": "sun_rise", "url": "/docs/linux/man/3-sun_rise/", "title": "sun_rise(3)", "description": "avr_time – <time.h>: Time"}
+{"id": 386618, "section": "3", "name": "sun_set", "url": "/docs/linux/man/3-sun_set/", "title": "sun_set(3)", "description": "avr_time – <time.h>: Time"}
+{"id": 386619, "section": "3", "name": "supportedimageformats", "url": "/docs/linux/man/3-supportedimageformats/", "title": "supportedImageFormats(3)", "description": "Supported_Image_Formats – Supported Image Formats"}
+{"id": 386620, "section": "3", "name": "svd_driver_grp", "url": "/docs/linux/man/3-svd_driver_grp/", "title": "svd_driver_grp(3)", "description": "svd_driver_grp – Standard SVD driver, A = UΣV^H"}
+{"id": 386621, "section": "3", "name": "svd_top", "url": "/docs/linux/man/3-svd_top/", "title": "svd_top(3)", "description": "svd_top – Singular Value Decomposition (SVD)"}
+{"id": 386622, "section": "3", "name": "switched", "url": "/docs/linux/man/3-switched/", "title": "switched(3)", "description": "switched – switch/option management."}
+{"id": 386623, "section": "3", "name": "syconv", "url": "/docs/linux/man/3-syconv/", "title": "syconv(3)", "description": "syconv – syconv: convert to/from L and D from hetrf"}
+{"id": 386624, "section": "3", "name": "syconvf", "url": "/docs/linux/man/3-syconvf/", "title": "syconvf(3)", "description": "syconvf – syconvf: convert to/from hetrf to hetrf_rk format"}
+{"id": 386625, "section": "3", "name": "syconvf_rook", "url": "/docs/linux/man/3-syconvf_rook/", "title": "syconvf_rook(3)", "description": "syconvf_rook – syconvf_rook: convert to/from hetrf_rook to hetrf_rk format"}
+{"id": 386626, "section": "3", "name": "symdiff", "url": "/docs/linux/man/3-symdiff/", "title": "symdiff(3)", "description": "math::calculus::symdiff – Symbolic differentiation for Tcl"}
+{"id": 386627, "section": "3", "name": "sysctl", "url": "/docs/linux/man/3-sysctl/", "title": "sysctl(3)", "description": "sysctl, sysctlbyname, sysctlnametomib – get or set system information"}
+{"id": 386628, "section": "3", "name": "syslogbuf", "url": "/docs/linux/man/3-syslogbuf/", "title": "syslogbuf(3)", "description": "FBB::SyslogBuf – A streambuf object inserting syslog messages"}
+{"id": 386629, "section": "3", "name": "syslogstream", "url": "/docs/linux/man/3-syslogstream/", "title": "syslogstream(3)", "description": "FBB::SyslogStream – An output stream inserting syslog messages"}
+{"id": 386630, "section": "3", "name": "system_tick", "url": "/docs/linux/man/3-system_tick/", "title": "system_tick(3)", "description": "avr_time – <time.h>: Time"}
+{"id": 386631, "section": "3", "name": "systemclock", "url": "/docs/linux/man/3-systemclock/", "title": "systemclock(3)", "description": "FBB::*Clock – classes wrapping std::chrono::*_clock facilities"}
+{"id": 386632, "section": "3", "name": "tabify", "url": "/docs/linux/man/3-tabify/", "title": "tabify(3)", "description": "textutil::tabify – Procedures to (un)tabify strings"}
+{"id": 386633, "section": "3", "name": "table", "url": "/docs/linux/man/3-table/", "title": "table(3)", "description": "FBB::Table – Generates row- or column-wise filled tables"}
+{"id": 386634, "section": "3", "name": "tablebuf", "url": "/docs/linux/man/3-tablebuf/", "title": "tablebuf(3)", "description": "FBB::Table – Generates row- or column-wise filled tables from information inserted into a std::ostream"}
+{"id": 386635, "section": "3", "name": "tablelines", "url": "/docs/linux/man/3-tablelines/", "title": "tablelines(3)", "description": "FBB::TableLines – A TableSupport specialization writing horizontal separation lines"}
+{"id": 386636, "section": "3", "name": "tablesupport", "url": "/docs/linux/man/3-tablesupport/", "title": "tablesupport(3)", "description": "FBB::TableSupport – Defines protocols for Table-support classes"}
+{"id": 386637, "section": "3", "name": "tapset-ansi", "url": "/docs/linux/man/3-tapset-ansi/", "title": "tapset::ansi(3)", "description": "tapset::ansi – systemtap ansi tapset"}
+{"id": 386638, "section": "3", "name": "tapset-atomic", "url": "/docs/linux/man/3-tapset-atomic/", "title": "tapset::atomic(3)", "description": "tapset::atomic – systemtap atomic tapset"}
+{"id": 386639, "section": "3", "name": "tapset-context-caller", "url": "/docs/linux/man/3-tapset-context-caller/", "title": "tapset::context-caller(3)", "description": "tapset::context-caller – systemtap context-caller tapset"}
+{"id": 386640, "section": "3", "name": "tapset-context-envvar", "url": "/docs/linux/man/3-tapset-context-envvar/", "title": "tapset::context-envvar(3)", "description": "tapset::context-envvar – systemtap context-envvar tapset"}
+{"id": 386641, "section": "3", "name": "tapset-context-symbols", "url": "/docs/linux/man/3-tapset-context-symbols/", "title": "tapset::context-symbols(3)", "description": "tapset::context-symbols – systemtap context-symbols tapset"}
+{"id": 386642, "section": "3", "name": "tapset-context-unwind", "url": "/docs/linux/man/3-tapset-context-unwind/", "title": "tapset::context-unwind(3)", "description": "tapset::context-unwind – systemtap context-unwind tapset"}
+{"id": 386643, "section": "3", "name": "tapset-context", "url": "/docs/linux/man/3-tapset-context/", "title": "tapset::context(3)", "description": "tapset::context – systemtap context tapset"}
+{"id": 386644, "section": "3", "name": "tapset-conversions-guru", "url": "/docs/linux/man/3-tapset-conversions-guru/", "title": "tapset::conversions-guru(3)", "description": "tapset::conversions-guru – systemtap conversions-guru tapset"}
+{"id": 386645, "section": "3", "name": "tapset-conversions", "url": "/docs/linux/man/3-tapset-conversions/", "title": "tapset::conversions(3)", "description": "tapset::conversions – systemtap conversions tapset"}
+{"id": 386646, "section": "3", "name": "tapset-ctime", "url": "/docs/linux/man/3-tapset-ctime/", "title": "tapset::ctime(3)", "description": "tapset::ctime – systemtap ctime tapset"}
+{"id": 386647, "section": "3", "name": "tapset-dentry", "url": "/docs/linux/man/3-tapset-dentry/", "title": "tapset::dentry(3)", "description": "tapset::dentry – systemtap dentry tapset"}
+{"id": 386648, "section": "3", "name": "tapset-dev", "url": "/docs/linux/man/3-tapset-dev/", "title": "tapset::dev(3)", "description": "tapset::dev – systemtap dev tapset"}
+{"id": 386649, "section": "3", "name": "tapset-errno", "url": "/docs/linux/man/3-tapset-errno/", "title": "tapset::errno(3)", "description": "tapset::errno – systemtap errno tapset"}
+{"id": 386650, "section": "3", "name": "tapset-floatingpoint", "url": "/docs/linux/man/3-tapset-floatingpoint/", "title": "tapset::floatingpoint(3)", "description": "tapset::floatingpoint – systemtap floatingpoint tapset"}
+{"id": 386651, "section": "3", "name": "tapset-guru-delay", "url": "/docs/linux/man/3-tapset-guru-delay/", "title": "tapset::guru-delay(3)", "description": "tapset::guru-delay – systemtap guru-delay tapset"}
+{"id": 386652, "section": "3", "name": "tapset-guru-signal", "url": "/docs/linux/man/3-tapset-guru-signal/", "title": "tapset::guru-signal(3)", "description": "tapset::guru-signal – systemtap guru-signal tapset"}
+{"id": 386653, "section": "3", "name": "tapset-indent", "url": "/docs/linux/man/3-tapset-indent/", "title": "tapset::indent(3)", "description": "tapset::indent – systemtap indent tapset"}
+{"id": 386654, "section": "3", "name": "tapset-inet", "url": "/docs/linux/man/3-tapset-inet/", "title": "tapset::inet(3)", "description": "tapset::inet – systemtap inet tapset"}
+{"id": 386655, "section": "3", "name": "tapset-inet_sock", "url": "/docs/linux/man/3-tapset-inet_sock/", "title": "tapset::inet_sock(3)", "description": "tapset::inet_sock – systemtap inet_sock tapset"}
+{"id": 386656, "section": "3", "name": "tapset-ioblock", "url": "/docs/linux/man/3-tapset-ioblock/", "title": "tapset::ioblock(3)", "description": "tapset::ioblock – systemtap ioblock tapset"}
+{"id": 386657, "section": "3", "name": "tapset-ioscheduler", "url": "/docs/linux/man/3-tapset-ioscheduler/", "title": "tapset::ioscheduler(3)", "description": "tapset::ioscheduler – systemtap ioscheduler tapset"}
+{"id": 386658, "section": "3", "name": "tapset-ip", "url": "/docs/linux/man/3-tapset-ip/", "title": "tapset::ip(3)", "description": "tapset::ip – systemtap ip tapset"}
+{"id": 386659, "section": "3", "name": "tapset-ipmib-filter-default", "url": "/docs/linux/man/3-tapset-ipmib-filter-default/", "title": "tapset::ipmib-filter-default(3)", "description": "tapset::ipmib-filter-default – systemtap ipmib-filter-default tapset"}
+{"id": 386660, "section": "3", "name": "tapset-ipmib", "url": "/docs/linux/man/3-tapset-ipmib/", "title": "tapset::ipmib(3)", "description": "tapset::ipmib – systemtap ipmib tapset"}
+{"id": 386661, "section": "3", "name": "tapset-irq", "url": "/docs/linux/man/3-tapset-irq/", "title": "tapset::irq(3)", "description": "tapset::irq – systemtap irq tapset"}
+{"id": 386662, "section": "3", "name": "tapset-json", "url": "/docs/linux/man/3-tapset-json/", "title": "tapset::json(3)", "description": "tapset::json – systemtap json tapset"}
+{"id": 386663, "section": "3", "name": "tapset-kprocess", "url": "/docs/linux/man/3-tapset-kprocess/", "title": "tapset::kprocess(3)", "description": "tapset::kprocess – systemtap kprocess tapset"}
+{"id": 386664, "section": "3", "name": "tapset-linuxmib-filter-default", "url": "/docs/linux/man/3-tapset-linuxmib-filter-default/", "title": "tapset::linuxmib-filter-default(3)", "description": "tapset::linuxmib-filter-default – systemtap linuxmib-filter-default tapset"}
+{"id": 386665, "section": "3", "name": "tapset-linuxmib", "url": "/docs/linux/man/3-tapset-linuxmib/", "title": "tapset::linuxmib(3)", "description": "tapset::linuxmib – systemtap linuxmib tapset"}
+{"id": 386666, "section": "3", "name": "tapset-livepatch", "url": "/docs/linux/man/3-tapset-livepatch/", "title": "tapset::livepatch(3)", "description": "tapset::livepatch – systemtap livepatch tapset"}
+{"id": 386667, "section": "3", "name": "tapset-loadavg", "url": "/docs/linux/man/3-tapset-loadavg/", "title": "tapset::loadavg(3)", "description": "tapset::loadavg – systemtap loadavg tapset"}
+{"id": 386668, "section": "3", "name": "tapset-logging", "url": "/docs/linux/man/3-tapset-logging/", "title": "tapset::logging(3)", "description": "tapset::logging – systemtap logging tapset"}
+{"id": 386669, "section": "3", "name": "tapset-memory", "url": "/docs/linux/man/3-tapset-memory/", "title": "tapset::memory(3)", "description": "tapset::memory – systemtap memory tapset"}
+{"id": 386670, "section": "3", "name": "tapset-netfilter", "url": "/docs/linux/man/3-tapset-netfilter/", "title": "tapset::netfilter(3)", "description": "tapset::netfilter – systemtap netfilter tapset"}
+{"id": 386671, "section": "3", "name": "tapset-networking", "url": "/docs/linux/man/3-tapset-networking/", "title": "tapset::networking(3)", "description": "tapset::networking – systemtap networking tapset"}
+{"id": 386672, "section": "3", "name": "tapset-nfs", "url": "/docs/linux/man/3-tapset-nfs/", "title": "tapset::nfs(3)", "description": "tapset::nfs – systemtap nfs tapset"}
+{"id": 386673, "section": "3", "name": "tapset-nfs_proc", "url": "/docs/linux/man/3-tapset-nfs_proc/", "title": "tapset::nfs_proc(3)", "description": "tapset::nfs_proc – systemtap nfs_proc tapset"}
+{"id": 386674, "section": "3", "name": "tapset-nfsd", "url": "/docs/linux/man/3-tapset-nfsd/", "title": "tapset::nfsd(3)", "description": "tapset::nfsd – systemtap nfsd tapset"}
+{"id": 386675, "section": "3", "name": "tapset-nfsderrno", "url": "/docs/linux/man/3-tapset-nfsderrno/", "title": "tapset::nfsderrno(3)", "description": "tapset::nfsderrno – systemtap nfsderrno tapset"}
+{"id": 386676, "section": "3", "name": "tapset-panic", "url": "/docs/linux/man/3-tapset-panic/", "title": "tapset::panic(3)", "description": "tapset::panic – systemtap panic tapset"}
+{"id": 386677, "section": "3", "name": "tapset-pn", "url": "/docs/linux/man/3-tapset-pn/", "title": "tapset::pn(3)", "description": "tapset::pn – systemtap pn tapset"}
+{"id": 386678, "section": "3", "name": "tapset-proc_mem", "url": "/docs/linux/man/3-tapset-proc_mem/", "title": "tapset::proc_mem(3)", "description": "tapset::proc_mem – systemtap proc_mem tapset"}
+{"id": 386679, "section": "3", "name": "tapset-pstrace", "url": "/docs/linux/man/3-tapset-pstrace/", "title": "tapset::pstrace(3)", "description": "tapset::pstrace – systemtap pstrace tapset"}
+{"id": 386680, "section": "3", "name": "tapset-queue_stats", "url": "/docs/linux/man/3-tapset-queue_stats/", "title": "tapset::queue_stats(3)", "description": "tapset::queue_stats – systemtap queue_stats tapset"}
+{"id": 386681, "section": "3", "name": "tapset-random", "url": "/docs/linux/man/3-tapset-random/", "title": "tapset::random(3)", "description": "tapset::random – systemtap random tapset"}
+{"id": 386682, "section": "3", "name": "tapset-regex", "url": "/docs/linux/man/3-tapset-regex/", "title": "tapset::regex(3)", "description": "tapset::regex – systemtap regex tapset"}
+{"id": 386683, "section": "3", "name": "tapset-registers", "url": "/docs/linux/man/3-tapset-registers/", "title": "tapset::registers(3)", "description": "tapset::registers – systemtap registers tapset"}
+{"id": 386684, "section": "3", "name": "tapset-rlimit", "url": "/docs/linux/man/3-tapset-rlimit/", "title": "tapset::rlimit(3)", "description": "tapset::rlimit – systemtap rlimit tapset"}
+{"id": 386685, "section": "3", "name": "tapset-rpc", "url": "/docs/linux/man/3-tapset-rpc/", "title": "tapset::rpc(3)", "description": "tapset::rpc – systemtap rpc tapset"}
+{"id": 386686, "section": "3", "name": "tapset-scheduler", "url": "/docs/linux/man/3-tapset-scheduler/", "title": "tapset::scheduler(3)", "description": "tapset::scheduler – systemtap scheduler tapset"}
+{"id": 386687, "section": "3", "name": "tapset-scsi", "url": "/docs/linux/man/3-tapset-scsi/", "title": "tapset::scsi(3)", "description": "tapset::scsi – systemtap scsi tapset"}
+{"id": 386688, "section": "3", "name": "tapset-signal", "url": "/docs/linux/man/3-tapset-signal/", "title": "tapset::signal(3)", "description": "tapset::signal – systemtap signal tapset"}
+{"id": 386689, "section": "3", "name": "tapset-socket", "url": "/docs/linux/man/3-tapset-socket/", "title": "tapset::socket(3)", "description": "tapset::socket – systemtap socket tapset"}
+{"id": 386690, "section": "3", "name": "tapset-speculative", "url": "/docs/linux/man/3-tapset-speculative/", "title": "tapset::speculative(3)", "description": "tapset::speculative – systemtap speculative tapset"}
