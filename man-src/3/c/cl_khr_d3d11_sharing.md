@@ -15,12 +15,12 @@ description: "cl_khr_d3d11_sharing – Provide interoperability between OpenCL a
 <p>The interfaces for this extension are provided in the header file cl_d3d11.h.</p>
 <p>If the <b>cl_khr_d3d11_sharing</b> extension is supported, then the following functions are enabled:</p>
 
-<p>•<b>clGetDeviceIDsFromD3D11KHR</b>(3clc).RE</p>
-<p>•<b>clCreateFromD3D11BufferKHR</b>(3clc).RE</p>
-<p>•<b>clCreateFromD3D11Texture2DKHR</b>(3clc).RE</p>
-<p>•<b>clCreateFromD3D11Texture3DKHR</b>(3clc).RE</p>
-<p>•<b>clEnqueueAcquireD3D11ObjectsKHR</b>(3clc).RE</p>
-<p>•<b>clEnqueueReleaseD3D11ObjectsKHR</b>(3clc).RE</p><p>The OpenCL functions enabled by the <b>cl_khr_d3d11_sharing</b> extension allow applications to use Direct3D 11 resources as OpenCL memory objects. This allows efficient sharing of data between OpenCL and Direct3D 11. The OpenCL API may be used to execute kernels that read and/or write memory objects that are also Direct3D 11 resources. An OpenCL image object may be created from a Direct3D 11 texture resource. An OpenCL buffer object may be created from a Direct3D 11 buffer resource. OpenCL memory objects may be created from Direct3D 11 objects if and only if the OpenCL context has been created from a Direct3D 11 device.</p> <h2>SPECIFICATION</h2>
+<p>•<b>clGetDeviceIDsFromD3D11KHR</b>(3clc)</p>
+<p>•<b>clCreateFromD3D11BufferKHR</b>(3clc)</p>
+<p>•<b>clCreateFromD3D11Texture2DKHR</b>(3clc)</p>
+<p>•<b>clCreateFromD3D11Texture3DKHR</b>(3clc)</p>
+<p>•<b>clEnqueueAcquireD3D11ObjectsKHR</b>(3clc)</p>
+<p>•<b>clEnqueueReleaseD3D11ObjectsKHR</b>(3clc)</p><p>The OpenCL functions enabled by the <b>cl_khr_d3d11_sharing</b> extension allow applications to use Direct3D 11 resources as OpenCL memory objects. This allows efficient sharing of data between OpenCL and Direct3D 11. The OpenCL API may be used to execute kernels that read and/or write memory objects that are also Direct3D 11 resources. An OpenCL image object may be created from a Direct3D 11 texture resource. An OpenCL buffer object may be created from a Direct3D 11 buffer resource. OpenCL memory objects may be created from Direct3D 11 objects if and only if the OpenCL context has been created from a Direct3D 11 device.</p> <h2>SPECIFICATION</h2>
 <p><b>OpenCL Specification</b>[1]</p> <h2>SEE ALSO</h2>
 <p><b>EXTENSION</b>(3clc), <b>clGetDeviceIDsFromD3D11KHR</b>(3clc), <b>clCreateFromD3D11BufferKHR</b>(3clc), <b>clCreateFromD3D11Texture2DKHR</b>(3clc), <b>clCreateFromD3D11Texture3DKHR</b>(3clc), <b>clEnqueueAcquireD3D10ObjectsKHR</b>(3clc), <b>clEnqueueReleaseD3D11ObjectsKHR</b>(3clc)</p> <h2>AUTHORS</h2>
 <p><b>The Khronos Group</b></p> <h2>COPYRIGHT</h2>

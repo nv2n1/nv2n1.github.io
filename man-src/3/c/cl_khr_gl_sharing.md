@@ -23,7 +23,8 @@ description: "cl_khr_gl_sharing – Allow applications to use OpenGL buffer, tex
 </table>
 
 <p>Lifetime of Shared Objects</p>
-<p>OpenCL Functions That Allow Sharing.PP Click an item in the table for details about that function.</p> <h2></h2>
+<p>OpenCL Functions That Allow Sharing</p>
+<p>Click an item in the table for details about that function.</p> <h2></h2>
 <table border="1" style="border-style: solid;"> <tr> <td><b>clGetGLContextInfoKHR</b>(3clc)</td> <td>Query the device.</td> </tr> <tr> <td><b>clCreateFromGLBuffer</b>(3clc)</td> <td>Creates an OpenCL buffer object from an OpenGL buffer object.</td> </tr> <tr> <td><b>clCreateFromGLTexture</b>(3clc)</td> <td>Creates an OpenCL image object, image array object, or image buffer object from an OpenGL texture object, texture array object, texture buffer object, or a single face of an OpenGL cubemap texture object.</td> </tr> <tr> <td><b>clCreateFromGLRenderbuffer</b>(3clc)</td> <td>Creates an OpenCL 2D image object from an OpenGL renderbuffer object.</td> </tr> <tr> <td><b>clGetGLObjectInfo</b>(3clc)</td> <td>Query an OpenGL memory object used to create an OpenCL memory object.</td> </tr> <tr> <td><b>clGetGLTextureInfo</b>(3clc)</td> <td>Get additional information about the GL texture object associated with a memory object.</td> </tr> <tr> <td><b>clEnqueueAcquireGLObjects</b>(3clc)</td> <td>Acquire OpenCL memory objects that have been created from OpenGL objects.</td> </tr> <tr> <td><b>clEnqueueReleaseGLObjects</b>(3clc)</td> <td>Release OpenCL memory objects that have been created from OpenGL objects.</td> </tr>
 </table>
  <h2>SPECIFICATION</h2>

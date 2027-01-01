@@ -15,12 +15,12 @@ description: "cl_khr_d3d10_sharing – Provide interoperability between OpenCL a
 <p>As currently proposed the interfaces for this extension would be provided in cl_d3d10.h.</p>
 <p>If the <b>cl_khr_d3d10_sharing</b> extension is supported, then the following functions are enabled:</p>
 
-<p>•<b>clGetDeviceIDsFromD3D10KHR</b>(3clc).RE</p>
-<p>•<b>clCreateFromD3D10BufferKHR</b>(3clc).RE</p>
-<p>•<b>clCreateFromD3D10Texture2DKHR</b>(3clc).RE</p>
-<p>•<b>clCreateFromD3D10Texture3DKHR</b>(3clc).RE</p>
-<p>•<b>clEnqueueAcquireD3D10ObjectsKHR</b>(3clc).RE</p>
-<p>•<b>clEnqueueReleaseD3D10ObjectsKHR</b>(3clc).RE</p><p>The OpenCL functions enabled by the <b>cl_khr_d3d10_sharing</b> extension allow applications to use Direct3D 10 resources as OpenCL memory objects. This allows efficient sharing of data between OpenCL and Direct3D 10. The OpenCL API may be used to execute kernels that read and/or write memory objects that are also Direct3D 10 resources. An OpenCL image object may be created from a Direct3D 10 texture resource. An OpenCL buffer object may be created from a Direct3D 10 buffer resource. OpenCL memory objects may be created from Direct3D 10 objects if and only if the OpenCL context has been created from a Direct3D 10 device.</p> <h2>SPECIFICATION</h2>
+<p>•<b>clGetDeviceIDsFromD3D10KHR</b>(3clc)</p>
+<p>•<b>clCreateFromD3D10BufferKHR</b>(3clc)</p>
+<p>•<b>clCreateFromD3D10Texture2DKHR</b>(3clc)</p>
+<p>•<b>clCreateFromD3D10Texture3DKHR</b>(3clc)</p>
+<p>•<b>clEnqueueAcquireD3D10ObjectsKHR</b>(3clc)</p>
+<p>•<b>clEnqueueReleaseD3D10ObjectsKHR</b>(3clc)</p><p>The OpenCL functions enabled by the <b>cl_khr_d3d10_sharing</b> extension allow applications to use Direct3D 10 resources as OpenCL memory objects. This allows efficient sharing of data between OpenCL and Direct3D 10. The OpenCL API may be used to execute kernels that read and/or write memory objects that are also Direct3D 10 resources. An OpenCL image object may be created from a Direct3D 10 texture resource. An OpenCL buffer object may be created from a Direct3D 10 buffer resource. OpenCL memory objects may be created from Direct3D 10 objects if and only if the OpenCL context has been created from a Direct3D 10 device.</p> <h2>SPECIFICATION</h2>
 <p><b>OpenCL Specification</b>[1]</p> <h2>SEE ALSO</h2>
 <p><b>EXTENSION</b>(3clc), <b>clGetDeviceIDsFromD3D10KHR</b>(3clc), <b>clCreateFromD3D10BufferKHR</b>(3clc), <b>clCreateFromD3D10Texture2DKHR</b>(3clc), <b>clCreateFromD3D10Texture3DKHR</b>(3clc), <b>clEnqueueAcquireD3D10ObjectsKHR</b>(3clc), <b>clEnqueueReleaseD3D10ObjectsKHR</b>(3clc)</p> <h2>AUTHORS</h2>
 <p><b>The Khronos Group</b></p> <h2>COPYRIGHT</h2>
