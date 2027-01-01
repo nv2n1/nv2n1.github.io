@@ -8,14 +8,9 @@ url: "/docs/linux/man/1-remmina-file-wrapper/"
 description: "remmina-file-wrapper"
 ---
 
-<p>Linux</p>
-
-<p> <code>remmina-file-wrapper</code> </p>
-<h2>SYNOPSIS</h2>
-<p> <code>remmina-file-wrapper</code> [<i>protocol:///file</i> ] [<i>remmina options</i> ]</p>
-<h2>DESCRIPTION</h2>
-<p> Wrapper script to execute Remmina with protocol handlers.</p>
-<h2>SEE ALSO</h2>
-<p> <a href="/docs/linux/man/1-remmina/">remmina</a>(1)</p>
-<h2>AUTHORS</h2>
-<p> An Antenore Gatta Aq Mt antenore [at] simbiosi.org </p>
+<p><code>remmina-file-wrapper</code></p> <h2>SYNOPSIS</h2>
+<table> <tr> <td><code>remmina-file-wrapper</code></td> <td>[<var>protocol:///file</var>] [<var>remmina options</var>]</td> </tr>
+</table><h2>DESCRIPTION</h2>
+<p>Wrapper script to execute Remmina with protocol handlers.</p> <h2>SEE ALSO</h2>
+<p><a href="/docs/linux/man/1-remmina/">remmina</a>(1)</p> <h2>AUTHORS</h2>
+<p>Antenore Gatta &lt;<a href="mailto:antenore@simbiosi.org">antenore@simbiosi.org</a>&gt;</p>
