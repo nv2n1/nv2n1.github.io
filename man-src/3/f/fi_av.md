@@ -136,16 +136,14 @@ int fi_av_set_user_id(struct fid_av *av, fi_addr_t fi_addr,
 </dl>
 <p>If an AV is opened with FI_EVENT, any insertions attempted before an EQ is bound to the AV will fail with -FI_ENOEQ.</p>
 <p>Error completions for failed insertions will contain the index of the failed address in the index field of the error completion entry.</p>
-<p>Note that the order of delivery of insert completions may not match the order in which the calls to fi_av_insert were made. The only guarantee is that all error completions for a given call to fi_av_insert will precede the single associated non-error completion. • .RS 2</p>
+<p>Note that the order of delivery of insert completions may not match the order in which the calls to fi_av_insert were made. The only guarantee is that all error completions for a given call to fi_av_insert will precede the single associated non-error completion.</p>
 <dl> 
 <dt><i>FI_READ</i></dt> 
 <dd>Opens an AV for read-only access. An AV opened for read-only access must be named (name attribute specified), and the AV must exist.</dd>
-</dl><p><br/>
-• .RS 2</p><dl> 
+</dl><dl> 
 <dt><i>FI_SYMMETRIC</i></dt> 
 <dd>Indicates that each node will be associated with the same number of endpoints, the same transport addresses will be allocated on each node, and the transport addresses will be sequential. This feature targets distributed applications on large fabrics and allows for highly-optimized storage of remote endpoint addressing.</dd>
-</dl><p><br/>
-• .RS 2</p><dl> 
+</dl><dl> 
 <dt><i>FI_AV_USER_ID</i></dt> 
 <dd>Indicates that the user will be associating user-defined IDs with a address vector via fi_av_set_user_id. If the domain has been configured with FI_AV_AUTH_KEY or the user requires FI_AV_USER_ID support, using the FI_AV_USER_ID flag per fi_av_insert / fi_av_insertsvc / fi_av_remove is not supported. fi_av_set_user_id must be used.</dd>
 </dl> <h3>fi_close</h3>
@@ -170,7 +168,7 @@ int fi_av_set_user_id(struct fid_av *av, fi_addr_t fi_addr,
 <dd>For address vectors configured without FI_AV_USER_ID specified, this flag associates a user-assigned identifier with each AV entry that is returned with any completion entry in place of the AV’s address. If a provider does not support FI_AV_USER_ID with insert, requesting this flag during insert will result runtime failure.</dd>
 </dl>
 <p>Using the FI_AV_USER_ID flag per insert is invalid if the AV was opened with the FI_AV_USER_ID or if the corresponding domain was configured with FI_AV_AUTH_KEY.</p>
-<p>With libfabric 1.20, users are encouraged to specify the FI_AV_USER_ID when opening an AV and use fi_av_set_user_id. • .RS 2</p>
+<p>With libfabric 1.20, users are encouraged to specify the FI_AV_USER_ID when opening an AV and use fi_av_set_user_id.</p>
 <dl> 
 <dt><i>FI_AUTH_KEY</i></dt> 
 <dd>Denotes that the address being inserted should be associated with the passed in authorization key fi_addr_t. See the user ID section below.</dd>

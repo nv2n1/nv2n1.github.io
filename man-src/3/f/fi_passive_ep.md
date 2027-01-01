@@ -176,16 +176,14 @@ DEPRECATED ssize_t fi_tx_size_left(struct fid_ep *ep);
 </dl> <h3>fi_getopt / fi_setopt</h3>
 <p>Endpoint protocol operations may be retrieved using fi_getopt or set using fi_setopt. Applications specify the level that a desired option exists, identify the option, and provide input/output buffers to get or set the option. fi_setopt provides an application a way to adjust low-level protocol and implementation specific details of an endpoint, and must be called before the endpoint is enabled (fi_enable).</p>
 <p>The following option levels and option names and parameters are defined.</p>
-<p><i>FI_OPT_ENDPOINT</i> • .RS 2</p>
+<p><i>FI_OPT_ENDPOINT</i></p>
 <dl> 
 <dt><i>FI_OPT_CM_DATA_SIZE - size_t</i></dt> 
 <dd>Defines the size of available space in CM messages for user-defined data. This value limits the amount of data that applications can exchange between peer endpoints using the fi_connect, fi_accept, and fi_reject operations. The size returned is dependent upon the properties of the endpoint, except in the case of passive endpoints, in which the size reflects the maximum size of the data that may be present as part of a connection request event. This option is read only.</dd>
-</dl><p><br/>
-• .RS 2</p><dl> 
+</dl><dl> 
 <dt><i>FI_OPT_MIN_MULTI_RECV - size_t</i></dt> 
 <dd>Defines the minimum receive buffer space available below which the receive buffer is released by the provider (see FI_MULTI_RECV). Modifying this value is only guaranteed to set the minimum buffer space needed on receives posted after the value has been changed. It is recommended that applications that want to override the default MIN_MULTI_RECV value set this option before enabling the corresponding endpoint.</dd>
-</dl><p><br/>
-• .RS 2</p><dl> 
+</dl><dl> 
 <dt><i>FI_OPT_FI_HMEM_P2P - int</i></dt> 
 <dd>Defines how the provider should handle peer to peer FI_HMEM transfers for this endpoint. By default, the provider will chose whether to use peer to peer support based on the type of transfer (FI_HMEM_P2P_ENABLED). Valid values defined in fi_endpoint.h are:</dd>
 </dl> <dl> 
@@ -197,44 +195,35 @@ DEPRECATED ssize_t fi_tx_size_left(struct fid_ep *ep);
 <dd>FI_HMEM_P2P_PREFERRED: Peer to peer support should be used by the provider for all transfers if available, but the provider may choose to copy the data to initiate the transfer if peer to peer support is unavailable.</dd> 
 <dt>•</dt> 
 <dd>FI_HMEM_P2P_DISABLED: Peer to peer support should not be used.</dd>
-</dl> <p>fi_setopt() will return -FI_EOPNOTSUPP if the mode requested cannot be supported by the provider. The FI_HMEM_DISABLE_P2P environment variable discussed in fi_mr(3) takes precedence over this setopt option. <br/> • .RS 2</p>
+</dl> <p>fi_setopt() will return -FI_EOPNOTSUPP if the mode requested cannot be supported by the provider. The FI_HMEM_DISABLE_P2P environment variable discussed in fi_mr(3) takes precedence over this setopt option.</p>
 <dl> 
 <dt><i>FI_OPT_CUDA_API_PERMITTED - bool</i></dt> 
 <dd>This option only applies to the fi_setopt call. It is used to control endpoint’s behavior in making calls to CUDA API. By default, an endpoint is permitted to call CUDA API. If user wish to prohibit an endpoint from making such calls, user can achieve that by set this option to false. If an endpoint’s support of CUDA memory relies on making calls to CUDA API, it will return -FI_EOPNOTSUPP for the call to fi_setopt. If either CUDA library or CUDA device is not available, endpoint will return -FI_EINVAL. All providers that support FI_HMEM capability implement this option.</dd>
-</dl><p><br/>
-• .RS 2</p><dl> 
+</dl><dl> 
 <dt><i>FI_OPT_SHARED_MEMORY_PERMITTED - bool</i></dt> 
 <dd>This option only applies to the fi_setopt call. This option controls the use of shared memory for intra-node communication. Setting it to true will allow the use of shared memory. When set to false, shared memory will not be used and the implementation of intra-node communication is provider dependent.</dd>
-</dl><p><br/>
-• .RS 2</p><dl> 
+</dl><dl> 
 <dt><i>FI_OPT_MAX_MSG_SIZE - size_t</i></dt> 
 <dd>Define the maximum message size that can be transferred by the endpoint in a single untagged message. The size is limited by the endpoint’s configuration and the provider’s capabilities, and must be less than or equal to ep_attr-&gt;max_msg_size. Providers that don’t support this option will return -FI_ENOPROTOOPT. In that case, ep_attr-&gt;max_msg_size should be used.</dd>
-</dl><p><br/>
-• .RS 2</p><dl> 
+</dl><dl> 
 <dt><i>FI_OPT_MAX_TAGGED_SIZE - size_t</i></dt> 
 <dd>Define the maximum message size that can be transferred by the endpoint in a single tagged message. The size is limited by the endpoint’s configuration and the provider’s capabilities, and must be less than or equal to ep_attr-&gt;max_msg_size. Providers that don’t support this option will return -FI_ENOPROTOOPT. In that case, ep_attr-&gt;max_msg_size should be used.</dd>
-</dl><p><br/>
-• .RS 2</p><dl> 
+</dl><dl> 
 <dt><i>FI_OPT_MAX_RMA_SIZE - size_t</i></dt> 
 <dd>Define the maximum message size that can be transferred by the endpoint via a single RMA operation. The size is limited by the endpoint’s configuration and the provider’s capabilities, and must be less than or equal to ep_attr-&gt;max_msg_size. Providers that don’t support this option will return -FI_ENOPROTOOPT. In that case, ep_attr-&gt;max_msg_size should be used.</dd>
-</dl><p><br/>
-• .RS 2</p><dl> 
+</dl><dl> 
 <dt><i>FI_OPT_MAX_ATOMIC_SIZE - size_t</i></dt> 
 <dd>Define the maximum data size that can be transferred by the endpoint via a single atomic operation. The size is limited by the endpoint’s configuration and the provider’s capabilities, and must be less than or equal to ep_attr-&gt;max_msg_size. Providers that don’t support this option will return -FI_ENOPROTOOPT. In that case, ep_attr-&gt;max_msg_size should be used.</dd>
-</dl><p><br/>
-• .RS 2</p><dl> 
+</dl><dl> 
 <dt><i>FI_OPT_INJECT_MSG_SIZE - size_t</i></dt> 
 <dd>Define the maximum message size that can be injected by the endpoint in a single untagged message. The size is limited by the endpoint’s configuration and the provider’s capabilities, and must be less than or equal to tx_attr-&gt;inject_size. Providers that don’t support this option will return -FI_ENOPROTOOPT. In that case, tx_attr-&gt;inject_size should be used.</dd>
-</dl><p><br/>
-• .RS 2</p><dl> 
+</dl><dl> 
 <dt><i>FI_OPT_INJECT_TAGGED_SIZE - size_t</i></dt> 
 <dd>Define the maximum message size that can be injected by the endpoint in a single tagged message. The size is limited by the endpoint’s configuration and the provider’s capabilities, and must be less than or equal to tx_attr-&gt;inject_size. Providers that don’t support this option will return -FI_ENOPROTOOPT. In that case, tx_attr-&gt;inject_size should be used.</dd>
-</dl><p><br/>
-• .RS 2</p><dl> 
+</dl><dl> 
 <dt><i>FI_OPT_INJECT_RMA_SIZE - size_t</i></dt> 
 <dd>Define the maximum data size that can be injected by the endpoint in a single RMA operation. The size is limited by the endpoint’s configuration and the provider’s capabilities, and must be less than or equal to tx_attr-&gt;inject_size. Providers that don’t support this option will return -FI_ENOPROTOOPT. In that case, tx_attr-&gt;inject_size should be used.</dd>
-</dl><p><br/>
-• .RS 2</p><dl> 
+</dl><dl> 
 <dt><i>FI_OPT_INJECT_ATOMIC_SIZE - size_t</i></dt> 
 <dd>Define the maximum data size that can be injected by the endpoint in a single atomic operation. The size is limited by the endpoint’s configuration and the provider’s capabilities, and must be less than or equal to tx_attr-&gt;inject_size. Providers that don’t support this option will return -FI_ENOPROTOOPT. In that case, tx_attr-&gt;inject_size should be used.</dd>
 </dl> <h3>fi_tc_dscp_set</h3>

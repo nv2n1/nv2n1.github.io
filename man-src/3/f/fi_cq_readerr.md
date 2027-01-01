@@ -107,7 +107,7 @@ const char * fi_cq_strerror(struct fid_cq *cq, int prov_errno,
 <dd> <pre>struct fi_cq_entry {
     void     *op_context; /* operation context */
 };
-    </pre> • .RS 2</dd></dl>
+    </pre></dd></dl>
 <dl> 
 <dt><i>FI_CQ_FORMAT_MSG</i></dt> 
 <dd>Provides minimal data for processing completions, with expanded support for reporting information about received messages.</dd>
@@ -116,7 +116,7 @@ const char * fi_cq_strerror(struct fid_cq *cq, int prov_errno,
     uint64_t flags;       /* completion flags */
     size_t   len;         /* size of received data */
 };
-    </pre> • .RS 2</dd></dl>
+    </pre></dd></dl>
 <dl> 
 <dt><i>FI_CQ_FORMAT_DATA</i></dt> 
 <dd>Provides data associated with a completion. Includes support for received message length, remote CQ data, and multi-receive buffers.</dd>
@@ -127,7 +127,7 @@ const char * fi_cq_strerror(struct fid_cq *cq, int prov_errno,
     void     *buf;        /* receive data buffer */
     uint64_t data;        /* completion data */
 };
-    </pre> • .RS 2</dd></dl>
+    </pre></dd></dl>
 <dl> 
 <dt><i>FI_CQ_FORMAT_TAGGED</i></dt> 
 <dd>Expands completion data to include support for the tagged message interfaces.</dd>
