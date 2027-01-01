@@ -8,90 +8,54 @@ url: "/docs/linux/man/1-boltctl/"
 description: "boltctl – control the thunderbolt device manager"
 ---
 
-<p> boltctl &#8211; control the thunderbolt device manager </p>
-<h2>SYNOPSIS</h2>
-<pre>
-<code>boltctl</code> <i>authorize</i> <i>DEVICE</i>
-<code>boltctl</code> <i>config</i>
-<code>boltctl</code> <i>domains</i>
-<code>boltctl</code> <i>enroll</i> <i>DEVICE</i>
-<code>boltctl</code> <i>forget</i> <i>DEVICE</i>
-<code>boltctl</code> <i>info</i> <i>DEVICE</i>
-<code>boltctl</code> <i>list</i>
-<code>boltctl</code> <i>monitor</i>
-<code>boltctl</code> <i>power</i>
-</pre>
-<h2>DESCRIPTION</h2>
-<p> <i>boltctl</i> is the command line interface to interact with <i>boltd</i>, the system daemon that manages Thunderbolt 3(TM) devices. It can be used to query the state of devices as well as manage them. </p>
-<p> Devices can be globally identified via their unique identifier (uuid). All commands that take a <i>DEVICE</i> identifier expect this unique id. </p>
-<p> If no command is given, it is equivalent to <i>boltctl list</i>.</p>
-<h2>OPTIONS</h2>
-<p> <code>--version</code></p>
-<dl>
-<dd> Print version information and exit.</dd></dl>
-<p> <code>-U | --uuid {</code><i>full</i><code> | </code><i>short</i><code> | </code><i>alias</i><code> | N}</code></p>
-<dl>
-<dd> Control how UUIDs are printed. Since they are somewhat sensitive data it is not advisable to share them publicly in full length. Instead <i>short</i> or <i>alias</i> can and should be used when sharing the output of <i>boltctl</i>. </dd>
-<p> <i>full</i></p>
-<dl>
-<dd> Print all UUIDs in full length.</dd></dl>
-<p> <i>short</i></p>
-<dl>
-<dd> Truncate all UUIDs so only the first 13 characters are printed.</dd></dl>
-<p> <i>alias</i></p>
-<dl>
-<dd> All UUIDs are replaced by a random string that is derived from the UUID, therefore the devices can be uniquely identified without revealing the original UUID.</dd></dl>
-<p> N</p>
-<dl>
-<dd> If a integer <i>N</i> is specified, all UUIDs are truncated to only show up to <i>N</i>.</dd></dl>
-</dl>
-<h2>COMMANDS</h2>
-<h3>authorize [-F | --first-time] <i>DEVICE</i></h3>
-<p> Authorize a currently unauthorized device identified via its unique id (uuid) <i>DEVICE</i>. If a key is stored in the database it will be used, given the security level of the domain supports secure device connection. Use <i>boltctl list</i> to find out the uuid of a device. </p>
-<p> <code>-F | --first-time</code></p>
-<dl>
-<dd> Normally, when attempting to authorize an already authorized device <code>boltctl</code> will do nothing and return a successful status code. When using this option, the attempt will fail and result in a negative exit code if the device is already authorized.</dd></dl>
-<h3>config --describe [global|domain|device]</h3>
-<p> List global, domain, or all (if nothing is specified) properties. The format is 3 columns: permission, name, description. Permission indicates if the property is only readable or can also be written.</p>
-<h3>config <i>KEY</i> [<i>VALUE</i>]</h3>
-<p> Get or set, if <i>VALUE</i> is specified, a global property.</p>
-<h3>config <i>&lt;domain|device&gt;.KEY</i> <i>TARGET</i> [<i>VALUE</i>]</h3>
-<p> Get or set, if <i>VALUE</i> is specified, a domain or device property, where <i>TARGET</i> is the unique id of the domain or the device.</p>
-<h3>domains [-v | --verbose]</h3>
-<p> List all currently active Thunderbolt domains. A Thunderbolt domain represents the Thunderbolt controller hardware. There will be one domain (and host device) for each Thunderbolt controller present in the system. The <i>security</i> property shows the security level of the controller. If <i>iommu</i> support is active (see the <code>boltd</code> man page) it will be indicated by a <i>+iommu</i> suffix for &quot;secure&quot; or &quot;user&quot; mode, or just plain <i>iommu</i> in case the security level is &quot;none&quot; (sl0). <i>bootacl</i> shows the used and total slots of the boot access control list (BootACL) and the content of all non-empty entries. NB: if BootACL is unsupported it will show 0 for both (0/0). The <i>online</i> property shows if the thunderbolt controller is currently powered by the firmware. <code>NB</code>: if the controller is currently offline the BootACL list will reflect what <i>boltd</i> estimates the list will look like once the controller is back online and local changes have been synchronized to the controller. This might not be accurate if the list was modified in the meantime, e.g. from a different installation or OS.</p>
-<h3>enroll [--policy <i>policy</i>] <i>DEVICE</i></h3>
-<p> Authorize and record the device with the unique id <i>DEVICE</i> in the database. If the domain supports secure connection a new key will be generated and stored in the database alongside the device name and vendor name. The key, if created, will be used in the future to securely authorize the device. </p>
-<p> <code>--policy {</code><i>default</i><code> | </code><i>auto</i><code> | </code><i>manual</i><code>}</code></p>
-<dl>
-<dd> Specify the policy to be used for the newly enrolled device. </dd>
-<p> <i>default</i></p>
-<dl>
-<dd> Use the global default policy of the daemon; this can be changed, but is normally also <i>auto</i>.</dd></dl>
-<p> <i>auto</i></p>
-<dl>
-<dd> Automatically authorize this device whenever it is connected.</dd></dl>
-<p> <i>manual</i></p>
-<dl>
-<dd> Do <code>not</code> automatically authorize the device; instead require manual authorization via <code>boltctl authorize</code>.</dd></dl>
-</dl>
-<h3>forget <i>DEVICE</i></h3>
-<p> Remove the information about the device with the unique id <i>DEVICE</i> from the database. This includes the key, if one was previously generated. If you pass <i>--all</i> instead of the <i>DEVICE</i> all devices are removed instead of just one.</p>
-<h3>info <i>DEVICE</i></h3>
-<p> Display information about the device with the unique id <i>DEVICE</i>.</p>
-<h3>list [-a | --all]</h3>
-<p> List and print information about all connected and stored devices. </p>
-<p> <code>-a | --all</code></p>
-<dl>
-<dd> Normally, the only the device type that will be shown is peripherals. Therefore the device that represents the host itself will be omitted. Using this option will instead include all device types in the list.</dd></dl>
-<h3>monitor</h3>
-<p> Listen for and show changes in connected devices.</p>
-<h3>power [-t | --timeout <i>seconds</i>] [-q | --query]</h3>
-<p> Power up the Thunderbolt controller. If the Thunderbolt controller is not in &quot;native enumeration mode&quot; it can be completely powered down by the host firmware/BIOS. On supported systems there is an interface to &quot;force&quot; power the thunderbolt controller. If supported this command will request the daemon to do so. The daemon will keep track of all client requests and will release the force power override when the last request is released. </p>
-<p> <code>-t | --timeout </code><i>seconds</i></p>
-<dl>
-<dd> Release the force power request after the specified amount of <i>seconds</i> and exit.</dd></dl>
-<p> <code>-q | --query</code></p>
-<dl>
-<dd> Query the current force power status of the daemon.</dd></dl>
-<h2>AUTHOR</h2>
-<p> Written by Christian Kellner &lt;ckellner [at] redhat.com&gt;. </p>
+<p>boltctl – control the thunderbolt device manager</p> <h2>SYNOPSIS</h2>
+<pre><code>boltctl authorize DEVICE
+boltctl config
+boltctl domains
+boltctl enroll DEVICE
+boltctl forget DEVICE
+boltctl info DEVICE
+boltctl list
+boltctl monitor
+boltctl power</code></pre><h2>DESCRIPTION</h2>
+<p><i>boltctl</i> is the command line interface to interact with <i>boltd</i>, the system daemon that manages Thunderbolt 3(TM) devices. It can be used to query the state of devices as well as manage them.</p>
+<p>Devices can be globally identified via their unique identifier (uuid). All commands that take a <i>DEVICE</i> identifier expect this unique id.</p>
+<p>If no command is given, it is equivalent to <i>boltctl list</i>.</p> <h2>OPTIONS</h2>
+<p><b>--version</b></p>
+<p>Print version information and exit.</p>
+<p><b>-U | --uuid {</b><b></b><i>full</i><b> | </b><b></b><i>short</i><b> | </b><b></b><i>alias</i><b> | N}</b></p>
+<p>Control how UUIDs are printed. Since they are somewhat sensitive data it is not advisable to share them publicly in full length. Instead <i>short</i> or <i>alias</i> can and should be used when sharing the output of <i>boltctl</i>.</p><p><i>full</i></p>
+<p>Print all UUIDs in full length.</p>
+<p><i>short</i></p>
+<p>Truncate all UUIDs so only the first 13 characters are printed.</p>
+<p><i>alias</i></p>
+<p>All UUIDs are replaced by a random string that is derived from the UUID, therefore the devices can be uniquely identified without revealing the original UUID.</p>
+<p>N</p>
+<p>If a integer <i>N</i> is specified, all UUIDs are truncated to only show up to <i>N</i>.</p> <h2>COMMANDS</h2> <h3>authorize [-F | --first-time] <i>DEVICE</i></h3>
+<p>Authorize a currently unauthorized device identified via its unique id (uuid) <i>DEVICE</i>. If a key is stored in the database it will be used, given the security level of the domain supports secure device connection. Use <i>boltctl list</i> to find out the uuid of a device.</p>
+<p><b>-F | --first-time</b></p>
+<p>Normally, when attempting to authorize an already authorized device <b>boltctl</b> will do nothing and return a successful status code. When using this option, the attempt will fail and result in a negative exit code if the device is already authorized.</p> <h3>config --describe [global|domain|device]</h3>
+<p>List global, domain, or all (if nothing is specified) properties. The format is 3 columns: permission, name, description. Permission indicates if the property is only readable or can also be written.</p> <h3>config <i>KEY</i> [<i>VALUE</i>]</h3>
+<p>Get or set, if <i>VALUE</i> is specified, a global property.</p> <h3>config <i>&lt;domain|device&gt;.KEY</i> <i>TARGET</i> [<i>VALUE</i>]</h3>
+<p>Get or set, if <i>VALUE</i> is specified, a domain or device property, where <i>TARGET</i> is the unique id of the domain or the device.</p> <h3>domains [-v | --verbose]</h3>
+<p>List all currently active Thunderbolt domains. A Thunderbolt domain represents the Thunderbolt controller hardware. There will be one domain (and host device) for each Thunderbolt controller present in the system. The <i>security</i> property shows the security level of the controller. If <i>iommu</i> support is active (see the <b>boltd</b> man page) it will be indicated by a <i>+iommu</i> suffix for &quot;secure&quot; or &quot;user&quot; mode, or just plain <i>iommu</i> in case the security level is &quot;none&quot; (sl0). <i>bootacl</i> shows the used and total slots of the boot access control list (BootACL) and the content of all non-empty entries. NB: if BootACL is unsupported it will show 0 for both (0/0). The <i>online</i> property shows if the thunderbolt controller is currently powered by the firmware. <b>NB</b>: if the controller is currently offline the BootACL list will reflect what <i>boltd</i> estimates the list will look like once the controller is back online and local changes have been synchronized to the controller. This might not be accurate if the list was modified in the meantime, e.g. from a different installation or OS.</p> <h3>enroll [--policy <i>policy</i>] <i>DEVICE</i></h3>
+<p>Authorize and record the device with the unique id <i>DEVICE</i> in the database. If the domain supports secure connection a new key will be generated and stored in the database alongside the device name and vendor name. The key, if created, will be used in the future to securely authorize the device.</p>
+<p><b>--policy {</b><b></b><i>default</i><b> | </b><b></b><i>auto</i><b> | </b><b></b><i>manual</i><b>}</b></p>
+<p>Specify the policy to be used for the newly enrolled device.</p><p><i>default</i></p>
+<p>Use the global default policy of the daemon; this can be changed, but is normally also <i>auto</i>.</p>
+<p><i>auto</i></p>
+<p>Automatically authorize this device whenever it is connected.</p>
+<p><i>manual</i></p>
+<p>Do <b>not</b> automatically authorize the device; instead require manual authorization via <b>boltctl authorize</b>.</p> <h3>forget <i>DEVICE</i></h3>
+<p>Remove the information about the device with the unique id <i>DEVICE</i> from the database. This includes the key, if one was previously generated. If you pass <i>--all</i> instead of the <i>DEVICE</i> all devices are removed instead of just one.</p> <h3>info <i>DEVICE</i></h3>
+<p>Display information about the device with the unique id <i>DEVICE</i>.</p> <h3>list [-a | --all]</h3>
+<p>List and print information about all connected and stored devices.</p>
+<p><b>-a | --all</b></p>
+<p>Normally, the only the device type that will be shown is peripherals. Therefore the device that represents the host itself will be omitted. Using this option will instead include all device types in the list.</p> <h3>monitor</h3>
+<p>Listen for and show changes in connected devices.</p> <h3>power [-t | --timeout <i>seconds</i>] [-q | --query]</h3>
+<p>Power up the Thunderbolt controller. If the Thunderbolt controller is not in &quot;native enumeration mode&quot; it can be completely powered down by the host firmware/BIOS. On supported systems there is an interface to &quot;force&quot; power the thunderbolt controller. If supported this command will request the daemon to do so. The daemon will keep track of all client requests and will release the force power override when the last request is released.</p>
+<p><b>-t | --timeout </b><b></b><i>seconds</i></p>
+<p>Release the force power request after the specified amount of <i>seconds</i> and exit.</p>
+<p><b>-q | --query</b></p>
+<p>Query the current force power status of the daemon.</p> <h2>AUTHOR</h2>
+<p>Written by Christian Kellner &lt;ckellner@redhat.com&gt;.</p>

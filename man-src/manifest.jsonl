@@ -724,7 +724,7 @@
 {"id": 291703, "section": "1", "name": "bannergrab", "url": "/docs/linux/man/1-bannergrab/", "title": "bannergrab(1)", "description": "bannergrab – a network service banner grabbing tool"}
 {"id": 291704, "section": "1", "name": "banshee", "url": "/docs/linux/man/1-banshee/", "title": "banshee(1)", "description": "Banshee – Media Management and Playback application Muinshee – Media Management and Playback application"}
 {"id": 291705, "section": "1", "name": "baobab", "url": "/docs/linux/man/1-baobab/", "title": "baobab(1)", "description": "baobab – A graphical disk usage analyzer for the GNOME desktop"}
-{"id": 291706, "section": "1", "name": "barcode", "url": "/docs/linux/man/1-barcode/", "title": "barcode(1)", "description": "barcode – a stand alone program to run the barcode library"}
+{"id": 291706, "section": "1", "name": "barcode", "url": "/docs/linux/man/1-barcode/", "title": "barcode(1)", "description": "barcode – a standalone program to convert text strings to printed bars"}
 {"id": 291707, "section": "1", "name": "bareftp", "url": "/docs/linux/man/1-bareftp/", "title": "bareftp(1)", "description": "bareftp – graphical file transfer client"}
 {"id": 291708, "section": "1", "name": "barrybackup", "url": "/docs/linux/man/1-barrybackup/", "title": "barrybackup(1)", "description": "barrybackup – Barry Project's backup program for the BlackBerry handheld"}
 {"id": 291709, "section": "1", "name": "base32", "url": "/docs/linux/man/1-base32/", "title": "base32(1)", "description": "base32 – base32 encode/decode data and print to standard output"}
@@ -753,7 +753,7 @@
 {"id": 291735, "section": "1", "name": "bcp", "url": "/docs/linux/man/1-bcp/", "title": "bcp(1)", "description": "bcp – extract subsets of Boost"}
 {"id": 291736, "section": "1", "name": "bcrypt", "url": "/docs/linux/man/1-bcrypt/", "title": "bcrypt(1)", "description": "bcrypt – blowfish file encryption"}
 {"id": 291737, "section": "1", "name": "bct_dump", "url": "/docs/linux/man/1-bct_dump/", "title": "bct_dump(1)", "description": "bct_dump – tegra BCT disassembly tool"}
-{"id": 291738, "section": "1", "name": "bdf2gdfont", "url": "/docs/linux/man/1-bdf2gdfont/", "title": "bdf2gdfont(1)", "description": ""}
+{"id": 291738, "section": "1", "name": "bdf2gdfont", "url": "/docs/linux/man/1-bdf2gdfont/", "title": "bdf2gdfont(1)", "description": "bdf2gdfont.pl – Convert X11 \"BDF\" fonts into a loadable font format for GD."}
 {"id": 291739, "section": "1", "name": "bdf2gdfont-pl", "url": "/docs/linux/man/1-bdf2gdfont-pl/", "title": "bdf2gdfont-pl(1)", "description": ""}
 {"id": 291740, "section": "1", "name": "bdftopcf", "url": "/docs/linux/man/1-bdftopcf/", "title": "bdftopcf(1)", "description": "bdftopcf – convert X font from Bitmap Distribution Format to Portable Compiled Format"}
 {"id": 291741, "section": "1", "name": "bdftruncate", "url": "/docs/linux/man/1-bdftruncate/", "title": "bdftruncate(1)", "description": "bdftruncate – generate truncated BDF font from ISO 10646-1-encoded BDF font"}
@@ -792,8 +792,8 @@
 {"id": 291774, "section": "1", "name": "bf_tar", "url": "/docs/linux/man/1-bf_tar/", "title": "bf_tar(1)", "description": "bf_tar – shell script to write a tar file of a bogofilter directory to stdout"}
 {"id": 291798, "section": "1", "name": "bfuse", "url": "/docs/linux/man/1-bfuse/", "title": "bfuse(1)", "description": "bfuse – Create a FUSE filesystem out of BlackBerry databases."}
 {"id": 291799, "section": "1", "name": "bg", "url": "/docs/linux/man/1-bg/", "title": "bg(1)", "description": "bg – run jobs in the background"}
-{"id": 291800, "section": "1", "name": "bg5latex", "url": "/docs/linux/man/1-bg5latex/", "title": "bg5latex(1)", "description": "bg5latex – Use LaTeX directly on a Big5 encoded .tex file bg5pdflatex – Use pdfLaTeX directly on a Big5 encoded .tex file bg5+latex – Use LaTeX directly on a Big5+ encoded .tex file bg5+pdflatex – ..."}
-{"id": 291801, "section": "1", "name": "bg5pdflatex", "url": "/docs/linux/man/1-bg5pdflatex/", "title": "bg5pdflatex(1)", "description": "bg5latex – Use LaTeX directly on a Big5 encoded .tex file bg5pdflatex – Use pdfLaTeX directly on a Big5 encoded .tex file bg5+latex – Use LaTeX directly on a Big5+ encoded .tex file bg5+pdflatex – ..."}
+{"id": 291800, "section": "1", "name": "bg5latex", "url": "/docs/linux/man/1-bg5latex/", "title": "bg5latex(1)", "description": "bg5latex – Use LaTeX directly on a Big5 encoded .tex file bg5pdflatex - Use pdfLaTeX directly on a Big5 encoded .tex file bg5+latex - Use LaTeX directly on a Big5+ encoded .tex file bg5+pdflatex - Use pdfLaTeX..."}
+{"id": 291801, "section": "1", "name": "bg5pdflatex", "url": "/docs/linux/man/1-bg5pdflatex/", "title": "bg5pdflatex(1)", "description": "bg5latex – Use LaTeX directly on a Big5 encoded .tex file bg5pdflatex – Use pdfLaTeX directly on a Big5 encoded .tex file bg5+latex - Use LaTeX directly on a Big5+ encoded .tex file bg5+pdflatex - Use pdfLaTeX..."}
 {"id": 291802, "section": "1", "name": "bg5conv", "url": "/docs/linux/man/1-bg5conv/", "title": "bg5conv(1)", "description": "bg5conv – convert a TeX document in Big 5 encoding into `preprocessed' form."}
 {"id": 291805, "section": "1", "name": "bget", "url": "/docs/linux/man/1-bget/", "title": "bget(1)", "description": "axgetput – upload or download files via AX.25 / axspawn Linux login session."}
 {"id": 291806, "section": "1", "name": "bggen", "url": "/docs/linux/man/1-bggen/", "title": "bggen(1)", "description": "bggen – generates colored backgrounds on X11 displays"}
@@ -826,7 +826,7 @@
 {"id": 291833, "section": "1", "name": "bin2obj", "url": "/docs/linux/man/1-bin2obj/", "title": "bin2obj(1)", "description": "bin2obj – The Free Pascal binary to pascal include file converter."}
 {"id": 291834, "section": "1", "name": "bin_dec_hex", "url": "/docs/linux/man/1-bin_dec_hex/", "title": "bin_dec_hex(1)", "description": "bin_dec_hex – How to use binary, decimal, and hexadecimal notation."}
 {"id": 291835, "section": "1", "name": "bind", "url": "/docs/linux/man/1-bind/", "title": "bind(1)", "description": "bash, :, ., [, alias, bg, bind, break, builtin, caller, cd, command, compgen, complete, compopt, continue, declare, dirs, disown, echo, enable, eval, exec, exit, export, false, fc, fg, getopts, has..."}
-{"id": 291836, "section": "1", "name": "bindfs", "url": "/docs/linux/man/1-bindfs/", "title": "bindfs(1)", "description": "bindfs – mount –bind in user-space"}
+{"id": 291836, "section": "1", "name": "bindfs", "url": "/docs/linux/man/1-bindfs/", "title": "bindfs(1)", "description": "bindfs ‐ mount --bind in user-space"}
 {"id": 291837, "section": "1", "name": "binlegs", "url": "/docs/linux/man/1-binlegs/", "title": "binlegs(1)", "description": "binlegs – Maintain the GMT index files for mgg supplement"}
 {"id": 291838, "section": "1", "name": "bioradtopgm", "url": "/docs/linux/man/1-bioradtopgm/", "title": "bioradtopgm(1)", "description": "bioradtopgm – convert a Biorad confocal file into a PGM image"}
 {"id": 291839, "section": "1", "name": "biosdevname", "url": "/docs/linux/man/1-biosdevname/", "title": "biosdevname(1)", "description": "biosdevname – give BIOS-given name of a device"}
@@ -849,7 +849,7 @@
 {"id": 291856, "section": "1", "name": "blaze-log", "url": "/docs/linux/man/1-blaze-log/", "title": "blaze-log(1)", "description": "blaze-log – displays the BlazeBlogger repository log"}
 {"id": 291857, "section": "1", "name": "blaze-make", "url": "/docs/linux/man/1-blaze-make/", "title": "blaze-make(1)", "description": "blaze-make – generates a blog from the BlazeBlogger repository"}
 {"id": 291858, "section": "1", "name": "blaze-remove", "url": "/docs/linux/man/1-blaze-remove/", "title": "blaze-remove(1)", "description": "blaze-remove – removes a post or page from the BlazeBlogger repository"}
-{"id": 291859, "section": "1", "name": "blender", "url": "/docs/linux/man/1-blender/", "title": "blender(1)", "description": "blender – a 3D modelling and rendering package"}
+{"id": 291859, "section": "1", "name": "blender", "url": "/docs/linux/man/1-blender/", "title": "blender(1)", "description": "blender – a full-featured 3D application"}
 {"id": 291860, "section": "1", "name": "blenderplayer", "url": "/docs/linux/man/1-blenderplayer/", "title": "blenderplayer(1)", "description": "blenderplayer – a utility for previewing .blend files"}
 {"id": 291861, "section": "1", "name": "blkcalc", "url": "/docs/linux/man/1-blkcalc/", "title": "blkcalc(1)", "description": "blkcalc – Converts between unallocated disk unit numbers and regular disk unit numbers."}
 {"id": 291862, "section": "1", "name": "blkcat", "url": "/docs/linux/man/1-blkcat/", "title": "blkcat(1)", "description": "blkcat – Display the contents of file system data unit in a disk image."}
@@ -905,9 +905,9 @@
 {"id": 291912, "section": "1", "name": "bournal", "url": "/docs/linux/man/1-bournal/", "title": "bournal(1)", "description": "bournal – When nobody else cares what you have to say!"}
 {"id": 291913, "section": "1", "name": "boxes", "url": "/docs/linux/man/1-boxes/", "title": "boxes(1)", "description": "boxes – text mode box and comment drawing filter"}
 {"id": 291914, "section": "1", "name": "bput", "url": "/docs/linux/man/1-bput/", "title": "bput(1)", "description": "axgetput – upload or download files via AX.25 / axspawn Linux login session."}
-{"id": 291915, "section": "1", "name": "bpython", "url": "/docs/linux/man/1-bpython/", "title": "bpython(1)", "description": "bpython – a fancy {curses, GTK+, urwid} interface to the Python interactive interpreter"}
+{"id": 291915, "section": "1", "name": "bpython", "url": "/docs/linux/man/1-bpython/", "title": "bpython(1)", "description": "bpython – a fancy {curtsies, curses, urwid} interface to the Python interactive interpreter"}
 {"id": 291916, "section": "1", "name": "brancid", "url": "/docs/linux/man/1-brancid/", "title": "brancid(1)", "description": "rancid – Cisco configuration filter"}
-{"id": 291917, "section": "1", "name": "brasero", "url": "/docs/linux/man/1-brasero/", "title": "brasero(1)", "description": "brasero – Simple and easy to use CD/DVD burning application for the GNOME Desktop"}
+{"id": 291917, "section": "1", "name": "brasero", "url": "/docs/linux/man/1-brasero/", "title": "brasero(1)", "description": "brasero – Simple and easy to use CD/DVD burning application for the Gnome Desktop"}
 {"id": 291918, "section": "1", "name": "break", "url": "/docs/linux/man/1-break/", "title": "break(1)", "description": "break – exit from for, while, or until loop"}
 {"id": 291919, "section": "1", "name": "brecsum", "url": "/docs/linux/man/1-brecsum/", "title": "brecsum(1)", "description": "brecsum – Generate SHA1 sums of raw Blackberry database records."}
 {"id": 291920, "section": "1", "name": "brltty", "url": "/docs/linux/man/1-brltty/", "title": "brltty(1)", "description": "brltty – refreshable braille display driver for Linux/Unix"}
@@ -926,7 +926,7 @@
 {"id": 291933, "section": "1", "name": "bsetroot", "url": "/docs/linux/man/1-bsetroot/", "title": "bsetroot(1)", "description": "bsetroot – blackbox utility to change root window appearance"}
 {"id": 291934, "section": "1", "name": "bsmtp", "url": "/docs/linux/man/1-bsmtp/", "title": "bsmtp(1)", "description": "bsmtp – Bacula's SMTP client (mail submission program)"}
 {"id": 291935, "section": "1", "name": "bsondump", "url": "/docs/linux/man/1-bsondump/", "title": "bsondump(1)", "description": "bsondump – MongoDB BSON Utility"}
-{"id": 291936, "section": "1", "name": "bspatch", "url": "/docs/linux/man/1-bspatch/", "title": "bspatch(1)", "description": "bspatch – apply a patch built with"}
+{"id": 291936, "section": "1", "name": "bspatch", "url": "/docs/linux/man/1-bspatch/", "title": "bspatch(1)", "description": "bspatch – apply a patch built with bsdiff(1)"}
 {"id": 291937, "section": "1", "name": "bsqldb", "url": "/docs/linux/man/1-bsqldb/", "title": "bsqldb(1)", "description": "bsqldb – batch SQL script processor using DB-Library"}
 {"id": 291938, "section": "1", "name": "bsqlodbc", "url": "/docs/linux/man/1-bsqlodbc/", "title": "bsqlodbc(1)", "description": "bsqlodbc – batch SQL script processor using ODBC"}
 {"id": 291939, "section": "1", "name": "bssh", "url": "/docs/linux/man/1-bssh/", "title": "bssh(1)", "description": "bssh/bvnc/bshell – Browse for SSH/VNC servers on the local network"}
