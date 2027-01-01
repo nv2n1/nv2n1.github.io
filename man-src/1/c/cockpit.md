@@ -8,30 +8,10 @@ url: "/docs/linux/man/1-cockpit/"
 description: "cockpit – Cockpit"
 ---
 
-<p> cockpit &#8211; Cockpit </p>
-<h2>DESCRIPTION</h2>
-<p> Cockpit is a web accessible interactive admin interface for Linux machines. Cockpit can usually be accessed on port 9090 of the machine it&#8217;s installed on. Cockpit starts on demand. Use your system credentials to log in.</p>
-<h2>COMPONENTS</h2>
-<p> The <code>cockpit-ws</code> web service listens on port 9090 and is started on demand by <code>systemd</code>. The Cockpit web service authenticates the user, loads Cockpit into the browser, and starts <code>cockpit-bridge</code> in a Linux user session. </p>
-<p> The <code>cockpit-bridge</code> provides Cockpit in the web browser with access to the system APIs. It does this over its standard in and standard out. The bridge is started like a shell once per Linux user session.</p>
-<h2>BUGS</h2>
-<p> Please send bug reports to either the distribution bug tracker or the m[blue]<code>upstream bug tracker</code>m[][1].</p>
-<h2>AUTHOR</h2>
-<p> Cockpit has been written by many m[blue]<code>contributors</code>m[][2].</p>
-<h2>SEE ALSO</h2>
-<p> m[blue]<code>Cockpit Guide</code>m[][3], <code><a href="/docs/linux/man/8-cockpit-ws/">cockpit-ws</a></code>(8), <code><a href="/docs/linux/man/1-cockpit-bridge/">cockpit-bridge</a></code>(1), <code><a href="/docs/linux/man/5-cockpit-conf/">cockpit.conf</a></code>(5), <code><a href="/docs/linux/man/1-systemd/">systemd</a></code>(1)</p>
-<h2>NOTES</h2>
-<dl>
-<dt> 1.</dt>
-<dd> upstream bug tracker</dd>
-<dl>
-<dd> <a rel="nofollow" href="https://github.com/cockpit-project/cockpit/issues/new">https://github.com/cockpit-project/cockpit/issues/new</a></dd></dl>
-<dt> 2.</dt>
-<dd> contributors</dd>
-<dl>
-<dd> <a rel="nofollow" href="https://github.com/cockpit-project/cockpit/">https://github.com/cockpit-project/cockpit/</a></dd></dl>
-<dt> 3.</dt>
-<dd> Cockpit Guide</dd>
-<dl>
-<dd> <a rel="nofollow" href="http://cockpit-project.org/guide/latest/">http://cockpit-project.org/guide/latest/</a></dd></dl>
-</dl>
+<p>cockpit – Cockpit</p> <h2>DESCRIPTION</h2>
+<p>Cockpit is a web accessible interactive admin interface for Linux machines. Cockpit can usually be accessed on port 9090 of the machine it’s installed on. Cockpit starts on demand. Use your system credentials to log in.</p> <h2>COMPONENTS</h2>
+<p>The <b>cockpit-ws</b> web service listens on port 9090 and is started on demand by <b>systemd</b>. The Cockpit web service authenticates the user, loads Cockpit into the browser, and starts <b>cockpit-bridge</b> in a Linux user session.</p>
+<p>The <b>cockpit-bridge</b> provides Cockpit in the web browser with access to the system APIs. It does this over its standard in and standard out. The bridge is started like a shell once per Linux user session.</p> <h2>BUGS</h2>
+<p>Please send bug reports to either the distribution bug tracker or the <i>upstream bug tracker</i> &lt;https://github.com/cockpit-project/cockpit/issues/new&gt;.</p> <h2>AUTHOR</h2>
+<p>Cockpit has been written by many <i>contributors</i> &lt;https://github.com/cockpit-project/cockpit&gt;.</p> <h2>SEE ALSO</h2>
+<p><b>cockpit-tls</b>(8) , <b><a href="/docs/linux/man/1-cockpit-bridge/">cockpit-bridge</a></b>(1) , <b><a href="/docs/linux/man/1-systemd/">systemd</a></b>(1), <b></b><b></b><i>Cockpit guide</i><b> &lt;https://docs.cockpit-project.org/cockpit-guide/latest&gt;</b><i></i></p>

@@ -8,39 +8,28 @@ url: "/docs/linux/man/1-clipit/"
 description: "ClipIt – Lightweight GTK+ Clipboard Manager"
 ---
 
-<p> ClipIt &#8211; Lightweight GTK+ Clipboard Manager</p>
-<h2>SYNOPSIS</h2>
-<p> <code>clipit</code> [<i>OPTION</i>]</p>
-<h2>DESCRIPTION</h2>
-<p> <code>ClipIt</code> is a lightweight GTK+ clipboard manager. </p>
-<p> <code>ClipIt</code> features a clipboard CLI. Unrecognized options and the contents of your standard input get copied to your clipboard. See <code>CLI EXAMPLES</code>.</p>
-<h2><code>OPTIONS</code></h2>
-<dl>
-<dt><code>-?</code>, <code>--help</code></dt>
-<dd> Show help options.</dd>
-<dt><code>-d</code>, <code>--daemon</code></dt>
-<dd> Run as daemon. Use this mode if you just want <code>ClipIt</code> to keep your clipboard and primary contents safe.</dd>
-<dt><code>-n</code>, <code>--no-icon</code></dt>
-<dd> Do not use status icon.</dd>
-<dt><code>-c</code>, <code>--clipboard</code></dt>
-<dd> Print clipboard contents.</dd>
-<dt><code>-p</code>, <code>--primary</code></dt>
-<dd> Print primary contents.</dd></dl>
-<h2>NOTES</h2>
-<h3>ACTIONS</h3>
-<p> <code>ClipIt&#8217;s</code> actions perform commands using the contents of your clipboard. &quot;<code>%s</code>&quot; in the command is replaced with the clipboard contents.</p>
-<h3>CLI EXAMPLES</h3>
-<dl>
-<dt>Put text in the clipboard</dt>
-<dd>
-&nbsp;echo&nbsp;&quot;copied to clipboard&quot;&nbsp;| clipit<br/>
-&nbsp;clipit&nbsp;&quot;copied to clipboard&quot;</dd>
-<dt>Put text in the clipboard and print the clipboard contents</dt>
-<dd>
-&nbsp;echo&nbsp;&quot;copied to clipboard&quot;&nbsp;| clipit -c</dd></dl>
-<h3>Hotkeys</h3>
-<p>&nbsp;The available hotkey modifiers are&nbsp;&lt;Ctrl&gt;,&nbsp;&lt;Alt&gt;&nbsp;&lt;Shift&gt;,&nbsp;&lt;Release&gt;,&nbsp;&lt;Meta&gt;,&nbsp;&lt;Super&gt;,&nbsp;&lt;Hyper&gt;,&nbsp;&lt;Mod[1-5]&gt;</p>
-<h2>SEE ALSO</h2>
-<p> Website: <a rel="nofollow" href="http://sourceforge.net/projects/gtkclipit/">http://sourceforge.net/projects/gtkclipit/</a></p>
-<h2>AUTHOR</h2>
-<p> Maintained by Cristian Henzel &lt;oss [at] rspwn.com&gt;. Forked from parcellite, which was written by Gilberto &quot;Xyhthyx&quot; Miralla &lt;xyhthyx [at] gmail.com&gt;. </p>
+<p>ClipIt – Lightweight GTK+ Clipboard Manager</p> <h2>SYNOPSIS</h2>
+<pre><code>clipit [OPTION]</code></pre><h2>DESCRIPTION</h2>
+<p><b>ClipIt</b> is a lightweight GTK+ clipboard manager.</p>
+<p><b>ClipIt</b> features a clipboard CLI. Unrecognized options and the contents of your standard input get copied to your clipboard. See <b>CLI EXAMPLES</b>.</p> <h2><b>OPTIONS</b></h2>
+<dl> 
+<dt><b>-?, <b>--help</b></b></dt> 
+<dd>Show help options.</dd> 
+<dt><b>-d, <b>--daemon</b></b></dt> 
+<dd>Run as daemon. Use this mode if you just want <b>ClipIt</b> to keep your clipboard and primary contents safe.</dd> 
+<dt><b>-n, <b>--no-icon</b></b></dt> 
+<dd>Do not use status icon.</dd> 
+<dt><b>-c, <b>--clipboard</b></b></dt> 
+<dd>Print clipboard contents.</dd> 
+<dt><b>-p, <b>--primary</b></b></dt> 
+<dd>Print primary contents.</dd>
+</dl> <h2>NOTES</h2> <h3>ACTIONS</h3>
+<p><b>ClipIt's</b> actions perform commands using the contents of your clipboard. &quot;<b>%s</b>&quot; in the command is replaced with the clipboard contents.</p> <h3>CLI EXAMPLES</h3>
+<dl> 
+<dt>Put text in the clipboard</dt> 
+<dd>echo &quot;copied to clipboard&quot; | clipit <br/> clipit &quot;copied to clipboard&quot;</dd> 
+<dt>Put text in the clipboard and print the clipboard contents</dt> 
+<dd>echo &quot;copied to clipboard&quot; | clipit -c</dd>
+</dl> <h3>Hotkeys</h3><p> The available hotkey modifiers are &lt;Ctrl&gt;, &lt;Alt&gt; &lt;Shift&gt;, &lt;Release&gt;, &lt;Meta&gt;, &lt;Super&gt;, &lt;Hyper&gt;, &lt;Mod[1-5]&gt;</p> <h2>SEE ALSO</h2>
+<p>Website: https://github.com/CristianHenzel/ClipIt</p> <h2>AUTHOR</h2>
+<p>Maintained by Cristian Henzel &lt;oss@rspwn.com&gt;. Forked from parcellite, which was written by Gilberto &quot;Xyhthyx&quot; Miralla &lt;xyhthyx@gmail.com&gt;.</p>
