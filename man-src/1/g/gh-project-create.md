@@ -1,0 +1,31 @@
+---
+title: "gh-project-create(1)"
+name: "gh-project-create"
+section: "1"
+letter: "g"
+url: "/docs/linux/man/1-gh-project-create/"
+description: "gh-project-create – Create a project"
+---
+
+<p>gh-project-create – Create a project</p>
+
+ <h2>SYNOPSIS</h2>
+<pre><code>gh project create [flags]</code></pre><h2>OPTIONS</h2>
+<dl> 
+<dt><b>--format</b> <b>&lt;string&gt;</b></dt> 
+<dd>Output format: {json}  </dd> 
+<dt><b>-q</b>, <b>--jq</b> <b>&lt;expression&gt;</b></dt> 
+<dd>Filter JSON output using a jq expression  </dd> 
+<dt><b>--owner</b> <b>&lt;string&gt;</b></dt> 
+<dd>Login of the owner. Use &quot;@me&quot; for the current user.  </dd> 
+<dt><b>-t</b>, <b>--template</b> <b>&lt;string&gt;</b></dt> 
+<dd>Format JSON output using a Go template; see &quot;gh help formatting&quot;  </dd> 
+<dt><b>--title</b> <b>&lt;string&gt;</b></dt> 
+<dd>Title for the project   </dd>
+</dl> <h2>EXAMPLE</h2>
+<pre># create a new project owned by login monalisa
+gh project create --owner monalisa --title &quot;a new project&quot;
+</pre>
+
+ <h2>SEE ALSO</h2>
+<p><b>gh-project(1)</b></p>
