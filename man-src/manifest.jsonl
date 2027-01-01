@@ -8781,7 +8781,7 @@
 {"id": 299834, "section": "1", "name": "pcapinfo", "url": "/docs/linux/man/1-pcapinfo/", "title": "pcapinfo(1)", "description": "pcapinfo – Prints detailed information about the network devices"}
 {"id": 299835, "section": "1", "name": "pcdindex", "url": "/docs/linux/man/1-pcdindex/", "title": "pcdindex(1)", "description": "pcdindex – renamed to pcdovtoppm"}
 {"id": 299836, "section": "1", "name": "pcdovtoppm", "url": "/docs/linux/man/1-pcdovtoppm/", "title": "pcdovtoppm(1)", "description": "pcdovtoppm – create index image for a photo CD"}
-{"id": 299837, "section": "1", "name": "pchrt", "url": "/docs/linux/man/1-pchrt/", "title": "pchrt(1)", "description": "pchrt (python-schedutils) – manipulate the real-time attributes of a process"}
+{"id": 299837, "section": "1", "name": "pchrt", "url": "/docs/linux/man/1-pchrt/", "title": "pchrt(1)", "description": "pchrt – manipulate the real-time attributes of a process (python-schedutils)"}
 {"id": 299838, "section": "1", "name": "pcmanfm-qt", "url": "/docs/linux/man/1-pcmanfm-qt/", "title": "pcmanfm-qt(1)", "description": "PCManFM-Qt – A lightweight Qt-based file manager for X Window."}
 {"id": 299839, "section": "1", "name": "pcp-atop", "url": "/docs/linux/man/1-pcp-atop/", "title": "pcp-atop(1)", "description": "pcp-atop, pmatop – Advanced System and Process Monitor"}
 {"id": 299840, "section": "1", "name": "pcp-atopsar", "url": "/docs/linux/man/1-pcp-atopsar/", "title": "pcp-atopsar(1)", "description": "pcp-atopsar – Advanced System Activity Report (pcp-atop related)"}
@@ -8824,26 +8824,26 @@
 {"id": 299877, "section": "1", "name": "pdf2djvu", "url": "/docs/linux/man/1-pdf2djvu/", "title": "pdf2djvu(1)", "description": "pdf2djvu – creates DjVu files from PDF files"}
 {"id": 299878, "section": "1", "name": "pdf2dsc", "url": "/docs/linux/man/1-pdf2dsc/", "title": "pdf2dsc(1)", "description": "pdf2dsc – generate a PostScript page list of a PDF document"}
 {"id": 299879, "section": "1", "name": "pdf2ps", "url": "/docs/linux/man/1-pdf2ps/", "title": "pdf2ps(1)", "description": "pdf2ps – Ghostscript PDF to PostScript translator"}
-{"id": 299880, "section": "1", "name": "pdfarranger", "url": "/docs/linux/man/1-pdfarranger/", "title": "pdfarranger(1)", "description": "PDF Arranger – Application for PDF Merging, Rearranging, Splitting, and Cropping"}
+{"id": 299880, "section": "1", "name": "pdfarranger", "url": "/docs/linux/man/1-pdfarranger/", "title": "pdfarranger(1)", "description": "pdfarranger – Application for PDF Merging, Rearranging, Splitting, and Cropping"}
 {"id": 299881, "section": "1", "name": "pdfatfi", "url": "/docs/linux/man/1-pdfatfi/", "title": "pdfatfi(1)", "description": "pdfatfi – Help program for the LaTeX package attachfile2."}
 {"id": 299882, "section": "1", "name": "pdfattach", "url": "/docs/linux/man/1-pdfattach/", "title": "pdfattach(1)", "description": "pdfattach – Portable Document Format (PDF) document embedded file creator (version 3.03)"}
 {"id": 299883, "section": "1", "name": "pdfbook2", "url": "/docs/linux/man/1-pdfbook2/", "title": "pdfbook2(1)", "description": "pdfbook2 – transform pdf files into booklets for double-sided printing"}
 {"id": 299884, "section": "1", "name": "pdfclose", "url": "/docs/linux/man/1-pdfclose/", "title": "pdfclose(1)", "description": "pdfopen, pdfclose – open or close a PDF file viewer"}
 {"id": 299885, "section": "1", "name": "pdfcrack", "url": "/docs/linux/man/1-pdfcrack/", "title": "pdfcrack(1)", "description": "pdfcrack – Password recovery tool for PDF-files"}
 {"id": 299886, "section": "1", "name": "pdfcslatex", "url": "/docs/linux/man/1-pdfcslatex/", "title": "pdfcslatex(1)", "description": "latex, pdflatex, xelatex, lualatex, dvilualatex, cslatex, pdfcslatex, platex, uplatex, lamed – structured text formatting and typesetting"}
-{"id": 299887, "section": "1", "name": "pdfcsplain", "url": "/docs/linux/man/1-pdfcsplain/", "title": "pdfcsplain(1)", "description": "pdftex – PDF output from TeX"}
+{"id": 299887, "section": "1", "name": "pdfcsplain", "url": "/docs/linux/man/1-pdfcsplain/", "title": "pdfcsplain(1)", "description": "pdftex, pdfetex – PDF output from TeX"}
 {"id": 299888, "section": "1", "name": "pdfdetach", "url": "/docs/linux/man/1-pdfdetach/", "title": "pdfdetach(1)", "description": "pdfdetach – Portable Document Format (PDF) document embedded file extractor (version 3.03)"}
 {"id": 299889, "section": "1", "name": "pdfedit", "url": "/docs/linux/man/1-pdfedit/", "title": "pdfedit(1)", "description": "pdfedit – Editor for PDF files"}
 {"id": 299890, "section": "1", "name": "pdfetex", "url": "/docs/linux/man/1-pdfetex/", "title": "pdfetex(1)", "description": "pdfetex – PDF output from e-TeX"}
 {"id": 299891, "section": "1", "name": "pdffonts", "url": "/docs/linux/man/1-pdffonts/", "title": "pdffonts(1)", "description": "pdffonts – Portable Document Format (PDF) font analyzer (version 3.03)"}
-{"id": 299892, "section": "1", "name": "pdfgrep", "url": "/docs/linux/man/1-pdfgrep/", "title": "pdfgrep(1)", "description": "pdfgrep – search pdf files for a regular expression"}
+{"id": 299892, "section": "1", "name": "pdfgrep", "url": "/docs/linux/man/1-pdfgrep/", "title": "pdfgrep(1)", "description": "pdfgrep – search PDF files for a regular expression"}
 {"id": 299893, "section": "1", "name": "pdfimages", "url": "/docs/linux/man/1-pdfimages/", "title": "pdfimages(1)", "description": "pdfimages – Portable Document Format (PDF) image extractor (version 3.03)"}
 {"id": 299894, "section": "1", "name": "pdfinfo", "url": "/docs/linux/man/1-pdfinfo/", "title": "pdfinfo(1)", "description": "pdfinfo – Portable Document Format (PDF) document information extractor (version 3.03)"}
 {"id": 299895, "section": "1", "name": "pdfjadetex", "url": "/docs/linux/man/1-pdfjadetex/", "title": "pdfjadetex(1)", "description": "pdfjadetex – PDF output from JadeTeX"}
 {"id": 299896, "section": "1", "name": "pdfjam", "url": "/docs/linux/man/1-pdfjam/", "title": "pdfjam(1)", "description": "pdfjam – A shell script for manipulating PDF files"}
 {"id": 299897, "section": "1", "name": "pdflatex-dev", "url": "/docs/linux/man/1-pdflatex-dev/", "title": "pdflatex-dev(1)", "description": "latex-dev, pdflatex-dev, xelatex-dev, lualatex-dev, dvilualatex-dev, platex-dev, uplatex-dev – release candidate LaTeX testing"}
 {"id": 299898, "section": "1", "name": "pdflatex", "url": "/docs/linux/man/1-pdflatex/", "title": "pdflatex(1)", "description": "pdftex, pdfetex – PDF output from TeX"}
-{"id": 299899, "section": "1", "name": "pdfmex", "url": "/docs/linux/man/1-pdfmex/", "title": "pdfmex(1)", "description": "pdftex – PDF output from TeX"}
+{"id": 299899, "section": "1", "name": "pdfmex", "url": "/docs/linux/man/1-pdfmex/", "title": "pdfmex(1)", "description": "pdftex, pdfetex – PDF output from TeX"}
 {"id": 299900, "section": "1", "name": "pdfmom", "url": "/docs/linux/man/1-pdfmom/", "title": "pdfmom(1)", "description": "pdfmom – produce PDF documents using the mom macro package for groff"}
 {"id": 299901, "section": "1", "name": "pdfopen", "url": "/docs/linux/man/1-pdfopen/", "title": "pdfopen(1)", "description": "pdfopen, pdfclose – open or close a PDF file viewer"}
 {"id": 299902, "section": "1", "name": "pdfopt", "url": "/docs/linux/man/1-pdfopt/", "title": "pdfopt(1)", "description": "pdfopt – Ghostscript PDF Optimizer"}
@@ -8865,11 +8865,11 @@
 {"id": 299918, "section": "1", "name": "pdfunite", "url": "/docs/linux/man/1-pdfunite/", "title": "pdfunite(1)", "description": "pdfunite – Portable Document Format (PDF) page merger"}
 {"id": 299919, "section": "1", "name": "pdfxup", "url": "/docs/linux/man/1-pdfxup/", "title": "pdfxup(1)", "description": "pdfxup – n-up tool with reduced margins"}
 {"id": 299920, "section": "1", "name": "pdiff", "url": "/docs/linux/man/1-pdiff/", "title": "pdiff(1)", "description": "pdiff – produce a pretty comparison between files"}
-{"id": 299921, "section": "1", "name": "pdl2", "url": "/docs/linux/man/1-pdl2/", "title": "pdl2(1)", "description": ""}
+{"id": 299921, "section": "1", "name": "pdl2", "url": "/docs/linux/man/1-pdl2/", "title": "pdl2(1)", "description": "pdl2 – Simple shell (version 2) for PDL"}
 {"id": 299922, "section": "1", "name": "pdldoc", "url": "/docs/linux/man/1-pdldoc/", "title": "pdldoc(1)", "description": "pdldoc – shell interface to PDL documentation"}
 {"id": 299923, "section": "1", "name": "pdns-zone2ldap", "url": "/docs/linux/man/1-pdns-zone2ldap/", "title": "pdns-zone2ldap(1)", "description": "zone2ldap – convert zonefiles to ldif"}
 {"id": 299924, "section": "1", "name": "pdns_control", "url": "/docs/linux/man/1-pdns_control/", "title": "pdns_control(1)", "description": "pdns_control – Control the PowerDNS nameserver"}
-{"id": 299925, "section": "1", "name": "pdns_recursor", "url": "/docs/linux/man/1-pdns_recursor/", "title": "pdns_recursor(1)", "description": "pdns_recursor – high-performance, simple and secure recursing nameserver"}
+{"id": 299925, "section": "1", "name": "pdns_recursor", "url": "/docs/linux/man/1-pdns_recursor/", "title": "pdns_recursor(1)", "description": "pdns_recursor – The PowerDNS Recursor binary"}
 {"id": 299926, "section": "1", "name": "pdns_server", "url": "/docs/linux/man/1-pdns_server/", "title": "pdns_server(1)", "description": "pdns_server – The PowerDNS Authoritative Nameserver"}
 {"id": 299927, "section": "1", "name": "pdnssec", "url": "/docs/linux/man/1-pdnssec/", "title": "pdnssec(1)", "description": "pdnssec – PowerDNSSEC command and control"}
 {"id": 299928, "section": "1", "name": "pdsh", "url": "/docs/linux/man/1-pdsh/", "title": "pdsh(1)", "description": "pdsh – issue commands to groups of hosts in parallel"}
@@ -9006,8 +9006,8 @@
 {"id": 300059, "section": "1", "name": "perl593delta", "url": "/docs/linux/man/1-perl593delta/", "title": "perl593delta(1)", "description": "perl593delta – what is new for perl v5.9.3"}
 {"id": 300060, "section": "1", "name": "perl594delta", "url": "/docs/linux/man/1-perl594delta/", "title": "perl594delta(1)", "description": "perl594delta – what is new for perl v5.9.4"}
 {"id": 300061, "section": "1", "name": "perl595delta", "url": "/docs/linux/man/1-perl595delta/", "title": "perl595delta(1)", "description": "perl595delta – what is new for perl v5.9.5"}
-{"id": 300062, "section": "1", "name": "perl6-m", "url": "/docs/linux/man/1-perl6-m/", "title": "perl6-m(1)", "description": ""}
-{"id": 300063, "section": "1", "name": "perl6", "url": "/docs/linux/man/1-perl6/", "title": "perl6(1)", "description": ""}
+{"id": 300062, "section": "1", "name": "perl6-m", "url": "/docs/linux/man/1-perl6-m/", "title": "perl6-m(1)", "description": "raku – Rakudo Raku Compiler"}
+{"id": 300063, "section": "1", "name": "perl6", "url": "/docs/linux/man/1-perl6/", "title": "perl6(1)", "description": "raku – Rakudo Raku Compiler"}
 {"id": 300064, "section": "1", "name": "perlaix", "url": "/docs/linux/man/1-perlaix/", "title": "perlaix(1)", "description": "perlaix – Perl version 5 on IBM AIX (UNIX) systems"}
 {"id": 300065, "section": "1", "name": "perlamiga", "url": "/docs/linux/man/1-perlamiga/", "title": "perlamiga(1)", "description": "perlamiga – Perl under AmigaOS 4.1"}
 {"id": 300066, "section": "1", "name": "perlandroid", "url": "/docs/linux/man/1-perlandroid/", "title": "perlandroid(1)", "description": "perlandroid – Perl under Android"}
@@ -9015,7 +9015,7 @@
 {"id": 300068, "section": "1", "name": "perlapio", "url": "/docs/linux/man/1-perlapio/", "title": "perlapio(1)", "description": "perlapio – perl's IO abstraction interface."}
 {"id": 300069, "section": "1", "name": "perlapollo", "url": "/docs/linux/man/1-perlapollo/", "title": "perlapollo(1)", "description": ""}
 {"id": 300070, "section": "1", "name": "perlartistic", "url": "/docs/linux/man/1-perlartistic/", "title": "perlartistic(1)", "description": "perlartistic – the Perl Artistic License"}
-{"id": 300071, "section": "1", "name": "perlbal", "url": "/docs/linux/man/1-perlbal/", "title": "perlbal(1)", "description": ""}
+{"id": 300071, "section": "1", "name": "perlbal", "url": "/docs/linux/man/1-perlbal/", "title": "perlbal(1)", "description": "Perlbal – Reverse-proxy load balancer and webserver"}
 {"id": 300072, "section": "1", "name": "perlbeos", "url": "/docs/linux/man/1-perlbeos/", "title": "perlbeos(1)", "description": ""}
 {"id": 300073, "section": "1", "name": "perlbook", "url": "/docs/linux/man/1-perlbook/", "title": "perlbook(1)", "description": "perlbook – Books about and related to Perl"}
 {"id": 300074, "section": "1", "name": "perlbot", "url": "/docs/linux/man/1-perlbot/", "title": "perlbot(1)", "description": "perlbot – Links to information on object-oriented programming in Perl"}
@@ -9133,7 +9133,7 @@
 {"id": 300186, "section": "1", "name": "perlriscos", "url": "/docs/linux/man/1-perlriscos/", "title": "perlriscos(1)", "description": "perlriscos – Perl version 5 for RISC OS"}
 {"id": 300187, "section": "1", "name": "perlrun", "url": "/docs/linux/man/1-perlrun/", "title": "perlrun(1)", "description": "perlrun – how to execute the Perl interpreter"}
 {"id": 300188, "section": "1", "name": "perlsec", "url": "/docs/linux/man/1-perlsec/", "title": "perlsec(1)", "description": "perlsec – Perl security"}
-{"id": 300189, "section": "1", "name": "perlsh", "url": "/docs/linux/man/1-perlsh/", "title": "perlsh(1)", "description": ""}
+{"id": 300189, "section": "1", "name": "perlsh", "url": "/docs/linux/man/1-perlsh/", "title": "perlsh(1)", "description": "perlsh – one-line perl evaluator with line editing function and variable name completion function"}
 {"id": 300190, "section": "1", "name": "perlsolaris", "url": "/docs/linux/man/1-perlsolaris/", "title": "perlsolaris(1)", "description": "perlsolaris – Perl version 5 on Solaris systems"}
 {"id": 300191, "section": "1", "name": "perlsource", "url": "/docs/linux/man/1-perlsource/", "title": "perlsource(1)", "description": "perlsource – A guide to the Perl source tree"}
 {"id": 300192, "section": "1", "name": "perlstyle", "url": "/docs/linux/man/1-perlstyle/", "title": "perlstyle(1)", "description": "perlstyle – Perl style guide"}
@@ -9158,7 +9158,7 @@
 {"id": 300211, "section": "1", "name": "perlutil", "url": "/docs/linux/man/1-perlutil/", "title": "perlutil(1)", "description": "perlutil – utilities packaged with the Perl distribution"}
 {"id": 300212, "section": "1", "name": "perluts", "url": "/docs/linux/man/1-perluts/", "title": "perluts(1)", "description": ""}
 {"id": 300213, "section": "1", "name": "perlvar", "url": "/docs/linux/man/1-perlvar/", "title": "perlvar(1)", "description": "perlvar – Perl predefined variables"}
-{"id": 300214, "section": "1", "name": "perlver", "url": "/docs/linux/man/1-perlver/", "title": "perlver(1)", "description": ""}
+{"id": 300214, "section": "1", "name": "perlver", "url": "/docs/linux/man/1-perlver/", "title": "perlver(1)", "description": "perlver – The Perl Minimum Version Analyzer"}
 {"id": 300215, "section": "1", "name": "perlvmesa", "url": "/docs/linux/man/1-perlvmesa/", "title": "perlvmesa(1)", "description": ""}
 {"id": 300216, "section": "1", "name": "perlvms", "url": "/docs/linux/man/1-perlvms/", "title": "perlvms(1)", "description": "perlvms – VMS-specific documentation for Perl"}
 {"id": 300217, "section": "1", "name": "perlvos", "url": "/docs/linux/man/1-perlvos/", "title": "perlvos(1)", "description": "perlvos – Perl for Stratus OpenVOS"}
@@ -9171,12 +9171,12 @@
 {"id": 300224, "section": "1", "name": "pf-localization", "url": "/docs/linux/man/1-pf-localization/", "title": "pf-localization(1)", "description": "pf-localization – MonteCarlo mobile robot localization"}
 {"id": 300225, "section": "1", "name": "pf2afm", "url": "/docs/linux/man/1-pf2afm/", "title": "pf2afm(1)", "description": "pf2afm – Make an AFM file from Postscript (PFB/PFA/PFM) font files using ghostscript"}
 {"id": 300226, "section": "1", "name": "pfb2pfa", "url": "/docs/linux/man/1-pfb2pfa/", "title": "pfb2pfa(1)", "description": ""}
-{"id": 300227, "section": "1", "name": "pfb2t1c", "url": "/docs/linux/man/1-pfb2t1c/", "title": "pfb2t1c(1)", "description": "pfb2t1c – convert from binary PostScript Type1 into compressible .t1c t1c2pfb – convert from compressible .t1c to binary PostScript Type1"}
+{"id": 300227, "section": "1", "name": "pfb2t1c", "url": "/docs/linux/man/1-pfb2t1c/", "title": "pfb2t1c(1)", "description": "pfb2t1c – convert from binary PostScript Type1 into compressible .t1c t1c2pfb - convert from compressible .t1c to binary PostScript Type1"}
 {"id": 300228, "section": "1", "name": "pfbtopfa", "url": "/docs/linux/man/1-pfbtopfa/", "title": "pfbtopfa(1)", "description": "pfbtopfa – Convert Postscript .pfb fonts to .pfa format using ghostscript"}
 {"id": 300229, "section": "1", "name": "pfbtops", "url": "/docs/linux/man/1-pfbtops/", "title": "pfbtops(1)", "description": "pfbtops – translate PostScript Printer Font Binary files to Printer Font ASCII"}
 {"id": 300230, "section": "1", "name": "pfc", "url": "/docs/linux/man/1-pfc/", "title": "pfc(1)", "description": "pfc – active precompiled filters generator"}
 {"id": 300231, "section": "1", "name": "pfcat", "url": "/docs/linux/man/1-pfcat/", "title": "pfcat(1)", "description": "pfcat – grep out function definitions from perlfunc"}
-{"id": 300232, "section": "1", "name": "pflogsumm", "url": "/docs/linux/man/1-pflogsumm/", "title": "pflogsumm(1)", "description": ""}
+{"id": 300232, "section": "1", "name": "pflogsumm", "url": "/docs/linux/man/1-pflogsumm/", "title": "pflogsumm(1)", "description": "pflogsumm – Produce Postfix MTA logfile summary"}
 {"id": 300233, "section": "1", "name": "pfmtopam", "url": "/docs/linux/man/1-pfmtopam/", "title": "pfmtopam(1)", "description": "pfmtopam – Convert PFM (Portable Float Map) image to Netpbm format"}
 {"id": 300234, "section": "1", "name": "pfrom", "url": "/docs/linux/man/1-pfrom/", "title": "pfrom(1)", "description": "pfrom – fetch a list of the current mail via POP"}
 {"id": 300235, "section": "1", "name": "pftp", "url": "/docs/linux/man/1-pftp/", "title": "pftp(1)", "description": "ftp – Internet file transfer program"}
@@ -9226,7 +9226,7 @@
 {"id": 300279, "section": "1", "name": "pgmtoy4m", "url": "/docs/linux/man/1-pgmtoy4m/", "title": "pgmtoy4m(1)", "description": "pgmtoy4m – Convert mpeg2dec pgm and pgmpipe output to YUV4MPEG2"}
 {"id": 300280, "section": "1", "name": "pgpdump", "url": "/docs/linux/man/1-pgpdump/", "title": "pgpdump(1)", "description": "pgpdump – A PGP packet visualizer"}
 {"id": 300281, "section": "1", "name": "pgpewrap", "url": "/docs/linux/man/1-pgpewrap/", "title": "pgpewrap(1)", "description": "pgpewrap – Mutt command line munging tool"}
-{"id": 300282, "section": "1", "name": "pgpring", "url": "/docs/linux/man/1-pgpring/", "title": "pgpring(1)", "description": "pgpring – Mutt key ring dumper"}
+{"id": 300282, "section": "1", "name": "pgpring", "url": "/docs/linux/man/1-pgpring/", "title": "pgpring(1)", "description": "pgpring – key ring dumper"}
 {"id": 300283, "section": "1", "name": "pgpverify", "url": "/docs/linux/man/1-pgpverify/", "title": "pgpverify(1)", "description": "pgpverify – Cryptographically verify Usenet control messages"}
 {"id": 300284, "section": "1", "name": "pgrep", "url": "/docs/linux/man/1-pgrep/", "title": "pgrep(1)", "description": "pgrep, pkill, pidwait – look up, signal, or wait for processes based on name and other attributes"}
 {"id": 300285, "section": "1", "name": "phar-phar-default", "url": "/docs/linux/man/1-phar-phar-default/", "title": "phar-phar-default(1)", "description": "phar, phar.phar – PHAR (PHP archive) command line tool"}
@@ -9264,9 +9264,9 @@
 {"id": 300317, "section": "1", "name": "pic2tpic", "url": "/docs/linux/man/1-pic2tpic/", "title": "pic2tpic(1)", "description": "pic2tpic – Convert pic files to tpic format"}
 {"id": 300318, "section": "1", "name": "pick", "url": "/docs/linux/man/1-pick/", "title": "pick(1)", "description": "pick – search nmh messages"}
 {"id": 300319, "section": "1", "name": "pico", "url": "/docs/linux/man/1-pico/", "title": "pico(1)", "description": "nano – Nano's ANOther text editor, inspired by Pico"}
-{"id": 300320, "section": "1", "name": "picomus", "url": "/docs/linux/man/1-picomus/", "title": "picomus(1)", "description": "picomus – Minimal Unsatisfiable Core (MUS) generator"}
+{"id": 300320, "section": "1", "name": "picomus", "url": "/docs/linux/man/1-picomus/", "title": "picomus(1)", "description": "picomus – simple minimal unsatisfiable core extractor"}
 {"id": 300321, "section": "1", "name": "piconv", "url": "/docs/linux/man/1-piconv/", "title": "piconv(1)", "description": "piconv – - iconv(1), reinvented in perl"}
-{"id": 300322, "section": "1", "name": "picosat", "url": "/docs/linux/man/1-picosat/", "title": "picosat(1)", "description": "picosat – Satisfiability (SAT) solver with proof and core support"}
+{"id": 300322, "section": "1", "name": "picosat", "url": "/docs/linux/man/1-picosat/", "title": "picosat(1)", "description": "picosat – SAT solver with proof and core support"}
 {"id": 300323, "section": "1", "name": "pidgin", "url": "/docs/linux/man/1-pidgin/", "title": "pidgin(1)", "description": "pidgin – Instant Messaging client"}
 {"id": 300324, "section": "1", "name": "pidl", "url": "/docs/linux/man/1-pidl/", "title": "pidl(1)", "description": ""}
 {"id": 300325, "section": "1", "name": "pidof", "url": "/docs/linux/man/1-pidof/", "title": "pidof(1)", "description": "pidof — find the process ID of a running program."}
@@ -9314,13 +9314,13 @@
 {"id": 300367, "section": "1", "name": "pinentry-kwallet", "url": "/docs/linux/man/1-pinentry-kwallet/", "title": "pinentry-kwallet(1)", "description": "pinentry-kwallet – kwallet-based pass-phrase dialog for use with GnuPG"}
 {"id": 300368, "section": "1", "name": "pinentry-x11", "url": "/docs/linux/man/1-pinentry-x11/", "title": "pinentry-x11(1)", "description": "pinentry-gnome3 – PIN or pass-phrase entry dialog for GnuPG"}
 {"id": 300369, "section": "1", "name": "pinentry", "url": "/docs/linux/man/1-pinentry/", "title": "pinentry(1)", "description": "pinentry-gnome3 – PIN or pass-phrase entry dialog for GnuPG"}
-{"id": 300370, "section": "1", "name": "pinfo", "url": "/docs/linux/man/1-pinfo/", "title": "pinfo(1)", "description": "pinfo – curses based lynx-style info browser"}
+{"id": 300370, "section": "1", "name": "pinfo", "url": "/docs/linux/man/1-pinfo/", "title": "pinfo(1)", "description": "pinfo – is user-friendly, console-based viewer for Info documents"}
 {"id": 300371, "section": "1", "name": "ping_pong", "url": "/docs/linux/man/1-ping_pong/", "title": "ping_pong(1)", "description": "ping_pong – measures the ping-pong byte range lock latency"}
 {"id": 300372, "section": "1", "name": "pinky", "url": "/docs/linux/man/1-pinky/", "title": "pinky(1)", "description": "pinky – lightweight finger"}
 {"id": 300373, "section": "1", "name": "pinta", "url": "/docs/linux/man/1-pinta/", "title": "pinta(1)", "description": "Pinta – simple image editor"}
-{"id": 300374, "section": "1", "name": "pip", "url": "/docs/linux/man/1-pip/", "title": "pip(1)", "description": "pip – A tool for installing and managing Python packages"}
+{"id": 300374, "section": "1", "name": "pip", "url": "/docs/linux/man/1-pip/", "title": "pip(1)", "description": "pip3 – package manager for Python packages"}
 {"id": 300375, "section": "1", "name": "pip2", "url": "/docs/linux/man/1-pip2/", "title": "pip2(1)", "description": "pip – A tool for installing and managing Python packages"}
-{"id": 300376, "section": "1", "name": "pip3", "url": "/docs/linux/man/1-pip3/", "title": "pip3(1)", "description": "pip – A tool for installing and managing Python packages"}
+{"id": 300376, "section": "1", "name": "pip3", "url": "/docs/linux/man/1-pip3/", "title": "pip3(1)", "description": "pip3 – package manager for Python packages"}
 {"id": 300377, "section": "1", "name": "pipewire", "url": "/docs/linux/man/1-pipewire/", "title": "pipewire(1)", "description": "pipewire – The PipeWire media server"}
 {"id": 300378, "section": "1", "name": "pitchplay", "url": "/docs/linux/man/1-pitchplay/", "title": "pitchplay(1)", "description": "pitchplay – wrapper script to play audio tracks with cdda2wav with different pitches through a soundcard (cdda2wav must have soundcard support enabled)."}
 {"id": 300379, "section": "1", "name": "pjtoppm", "url": "/docs/linux/man/1-pjtoppm/", "title": "pjtoppm(1)", "description": "pjtoppm – convert an HP PaintJet file to a PPM image"}
@@ -9373,7 +9373,7 @@
 {"id": 300426, "section": "1", "name": "pkttyagent", "url": "/docs/linux/man/1-pkttyagent/", "title": "pkttyagent(1)", "description": "pkttyagent – Textual authentication helper"}
 {"id": 300427, "section": "1", "name": "pktype", "url": "/docs/linux/man/1-pktype/", "title": "pktype(1)", "description": "pktype – verify and translate a packed font bitmap file to plain text"}
 {"id": 300428, "section": "1", "name": "pl2pm", "url": "/docs/linux/man/1-pl2pm/", "title": "pl2pm(1)", "description": "pl2pm – Rough tool to translate Perl4 .pl files to Perl5 .pm modules."}
-{"id": 300429, "section": "1", "name": "plackup", "url": "/docs/linux/man/1-plackup/", "title": "plackup(1)", "description": ""}
+{"id": 300429, "section": "1", "name": "plackup", "url": "/docs/linux/man/1-plackup/", "title": "plackup(1)", "description": "plackup – Run PSGI application with Plack handlers"}
 {"id": 300430, "section": "1", "name": "plank", "url": "/docs/linux/man/1-plank/", "title": "plank(1)", "description": "Plank – Stupidly simple."}
 {"id": 300431, "section": "1", "name": "plasmaengineexplorer", "url": "/docs/linux/man/1-plasmaengineexplorer/", "title": "plasmaengineexplorer(1)", "description": "plasmaengineexplorer – Provides direct access to plasma data engines"}
 {"id": 300432, "section": "1", "name": "plasmapkg", "url": "/docs/linux/man/1-plasmapkg/", "title": "plasmapkg(1)", "description": "plasmapkg – Install, list, remove Plasma packages"}

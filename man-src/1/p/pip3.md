@@ -5,143 +5,111 @@ name: "pip3"
 section: "1"
 letter: "p"
 url: "/docs/linux/man/1-pip3/"
-description: "pip – A tool for installing and managing Python packages"
+description: "pip3 – package manager for Python packages"
 ---
 
-<p> pip &#8211; A tool for installing and managing Python packages </p>
-<h2>SYNOPSIS</h2>
-<p> pip &lt;command&gt; [options] </p>
-<p> pip3 &lt;command&gt; [options]</p>
-<h2>DESCRIPTION</h2>
-<p> <code>pip</code> is a Python package installer, recommended for installing Python packages which are not available in the Debian archive. It can work with version control repositories (currently only Git, Mercurial, and Bazaar repositories), logs output extensively, and prevents partial installs by downloading all requirements before starting installation. </p>
-<p> On Debian, <code>pip</code> is the command to use when installing packages for Python 2, while <code>pip3</code> is the command to use when installing packages for Python 3.</p>
-<h2>COMMANDS</h2>
-<p> The command comes before any options. The following commands are recognized:</p>
-<dl>
-<dt><code>help</code></dt>
-<dd> Show help for commands.</dd>
-<dt><code>install</code></dt>
-<dd> Install packages.</dd>
-<dt><code>uninstall</code></dt>
-<dd> Uninstall packages.</dd>
-<dt><code>freeze</code></dt>
-<dd> Output installed packages in requirements format.</dd>
-<dt><code>list</code></dt>
-<dd> List installed packages.</dd>
-<dt><code>show</code></dt>
-<dd> Show information about installed packages.</dd>
-<dt><code>search</code></dt>
-<dd> Search PyPI for packages.</dd>
-<dt><code>wheel</code></dt>
-<dd> Build wheels from your requirements.</dd></dl>
-<h2>GENERAL OPTIONS</h2>
-<p> This list is by no means complete, and it only describes options available to all commands. Use <code>pip &lt;command&gt; --help</code> for more details on command specific options. A few command options are provided below.</p>
-<dl>
-<dt><code>-h</code>,<code> --help</code></dt>
-<dd> Show more detailed command help.</dd>
-<dt><code>-v</code>,<code> --verbose</code></dt>
-<dd> Give more output. Option is additive, and can be used up to 3 times.</dd>
-<dt><code>-V</code>,<code> --version</code></dt>
-<dd> Show version and exit.</dd>
-<dt><code>-q</code>,<code> --quiet</code></dt>
-<dd> Give less output.</dd>
-<dt><code>--log-file</code><i>&nbsp;&lt;path&gt;</i></dt>
-<dd> Path to a verbose non-appending log, that only logs failures. This log is active by default at <i>~/.pip/pip.log</i>.</dd>
-<dt><code>--log</code><i>&nbsp;&lt;path&gt;</i></dt>
-<dd> Path to a verbose appending log. This log is inactive by default.</dd>
-<dt><code>--proxy</code><i>&nbsp;&lt;proxy&gt;</i></dt>
-<dd> Specify a proxy in the form <code>[user:passwd@]proxy.server:port</code>.</dd>
-<dt><code>--timeout</code><i>&nbsp;&lt;sec&gt;</i></dt>
-<dd> Set the socket timeout (default 15 seconds).</dd>
-<dt><code>--exists-action</code><i>&nbsp;&lt;action&gt;</i></dt>
-<dd> Default action when a path already exists: (s)witch, (i)gnore, (w)ipe, (b)ackup.</dd>
-<dt><code>--cert</code><i>&nbsp;&lt;path&gt;</i></dt>
-<dd> Path to alternate CA bundle.</dd></dl>
-<h2>INSTALL OPTIONS</h2>
-<p> <code>pip install</code> installs packages from:</p>
-<dl>
-<dt>&bull;</dt>
-<dd> PyPI (a.k.a. The Cheeseshop) and other indexes, using requirements specifiers.</dd>
-<dt>&bull;</dt>
-<dd> VCS project urls.</dd>
-<dt>&bull;</dt>
-<dd> Local project directories.</dd>
-<dt>&bull;</dt>
-<dd> Local or remote source archives</dd>
-<dt>&bull;</dt>
-<dd> Local wheel directories (python-pip-whl installs its wheels in /usr/share/ python-wheels and they can be locally installed by pip using --find-links)</dd>
-<dt><code>-e</code>,<i>--editable</i><code>&nbsp;&lt;path/url&gt;</code></dt>
-<dd> Install a project in editable mode (i.e. setuptools &quot;develop mode&quot;) from a local project path or a VCS url.</dd>
-<dt><code>-r</code>,<i>--requirement</i><code>&nbsp;&lt;file&gt;</code></dt>
-<dd> Install from the given requirements file. This option can be used multiple times.</dd>
-<dt><code>-b</code>,<i>--build</i><code>&nbsp;&lt;dir&gt;</code></dt>
-<dd> Directory to unpack packages into and build in. The default in a virtualenv is &quot;&lt;venv path&gt;/build&quot;. The default for global installs is &quot;&lt;OS temp dir&gt;/pip_build_&lt;username&gt;&quot;.</dd>
-<dt><code>-t</code>,<i>--target</i><code>&nbsp;&lt;dir&gt;</code></dt>
-<dd> Install packages into &lt;dir&gt;.</dd>
-<dt><code>-d</code>,<i>--download</i><code>&nbsp;&lt;dir&gt;</code></dt>
-<dd> Download packages into &lt;dir&gt; instead of installing them, regardless of what&#8217;s already installed.</dd>
-<dt><code>--download-cache</code><i>&nbsp;&lt;dir&gt;</i></dt>
-<dd> Cache downloaded packages in &lt;dir&gt;.</dd>
-<dt><code>--src</code><i>&nbsp;&lt;dir&gt;</i></dt>
-<dd> Directory to check out editable projects into. The default in a virtualenv is &quot;&lt;venv path&gt;/src&quot;. The default for global installs is &quot;&lt;current dir&gt;/src&quot;.</dd>
-<dt><code>-U</code>,<code> --upgrade</code></dt>
-<dd> Upgrade all packages to the newest available version. This process is recursive regardless of whether a dependency is already satisfied.</dd>
-<dt><code>--force-reinstall</code></dt>
-<dd> When upgrading, reinstall all packages even if they are already up-to-date.</dd>
-<dt><code>-I</code>,<code> --ignore-installed</code></dt>
-<dd> Ignore the installed packages (reinstalling instead).</dd>
-<dt><code>--no-deps</code></dt>
-<dd> Don&#8217;t install package dependencies.</dd>
-<dt><code>--install-option</code><i>&nbsp;&lt;options&gt;</i></dt>
-<dd> Extra arguments to be supplied to the setup.py install command (use like --install-option =&quot;&#8211;install-scripts=/usr/local/bin&quot;). Use multiple --install-option options to pass multiple options to setup.py install. If you are using an option with a directory path, be sure to use absolute path.</dd>
-<dt><code>--global-option</code><i>&nbsp;&lt;options&gt;</i></dt>
-<dd> Extra global options to be supplied to the setup.py call before the install command.</dd>
-<dt><code>--user</code></dt>
-<dd> Install using the user scheme.</dd>
-<dt><code>--egg</code></dt>
-<dd> Install packages as eggs, not &#8216;flat&#8217;, like pip normally does. This option is not about installing <i>from</i> eggs. (WARNING: Because this option overrides pip&#8217;s normal install logic, requirements files may not behave as expected.)</dd>
-<dt><code>--root</code><i>&nbsp;&lt;dir&gt;</i></dt>
-<dd> Install everything relative to this alternate root directory.</dd>
-<dt><code>--compile</code></dt>
-<dd> Compile py files to pyc.</dd>
-<dt><code>--no-compile</code></dt>
-<dd> Do not compile py files to pyc.</dd>
-<dt><code>--no-use-wheel</code></dt>
-<dd> Do not find and prefer wheel archives when searching indexes and find-links locations.</dd>
-<dt><code>--pre</code></dt>
-<dd> Include pre-release and development versions. By default, pip only finds stable versions.</dd>
-<dt><code>--no-clean</code></dt>
-<dd> Don&#8217;t clean up build directories. </dd>
-<p> Package Index Options:</p>
-<dt><code>-i</code>,<i>--index-url</i><code>&nbsp;&lt;url&gt;</code></dt>
-<dd> Base URL of Python Package Index (default <i><a rel="nofollow" href="https://pypi.python.org/simple/">https://pypi.python.org/simple/</a></i>).</dd>
-<dt><code>--extra-index-url</code><i>&nbsp;&lt;url&gt;</i></dt>
-<dd> Extra URLs of package indexes to use in addition to --index-url.</dd>
-<dt><code>--no-index</code></dt>
-<dd> Ignore package index (only looking at --find-links URLs instead).</dd>
-<dt><code>-f</code>,<i>--find-links</i><code>&nbsp;&lt;url&gt;</code></dt>
-<dd> If a url or path to an html file, then parse for links to archives. If a local path or <i>file://</i> url that&#8217;s a directory, then look for archives in the directory listing.</dd>
-<dt><code>--allow-external</code><i>&nbsp;&lt;package&gt;</i></dt>
-<dd> Allow the installation of externally hosted files</dd>
-<dt><code>--allow-all-external</code></dt>
-<dd> Allow the installation of all externally hosted files</dd>
-<dt><code>--allow-unverified</code><i>&nbsp;&lt;package&gt;</i></dt>
-<dd> Allow the installation of insecure and unverifiable files</dd>
-<dt><code>--process-dependency-links</code></dt>
-<dd> Enable the processing of dependency links.</dd></dl>
-<h2>UNINSTALL OPTIONS</h2>
-<p> pip is able to uninstall most installed packages. Known exceptions are:</p>
-<dl>
-<dt>&bull;</dt>
-<dd> Pure distutils packages installed with <code>python setup.py install</code>, which leave behind no metadata to determine what files were installed.</dd>
-<dt>&bull;</dt>
-<dd> Script wrappers installed by <code>python setup.py develop</code>.</dd>
-<dt><code>-r</code>,<i>--requirement</i><code>&nbsp;&lt;file&gt;</code></dt>
-<dd> Uninstall all the packages listed in the given requirements file. This option can be used multiple times.</dd>
-<dt><code>-y</code>,<code> --yes</code></dt>
-<dd> Don&#8217;t ask for confirmation of uninstall deletions.</dd></dl>
-<h2>AUTHORS</h2>
-<p> This manual page was originally written by Jeff Licquia &lt;<i>licquia [at] debian.org</i>&gt;, later rewritten by Carl Chenet &lt;<i>chaica [at] debian.org</i>&gt;. It was rewritten again and the source converted to reStructuredText by Barry Warsaw &lt;<i>barry [at] debian.org</i>&gt;. </p>
-<p> Permission is granted to copy, distribute and/or modify this document under the terms of the GNU General Public License, version 3 or any later version published by the Free Software Foundation.</p>
-<h2>AUTHOR</h2>
-<p> Barry Warsaw &lt;barry [at] debian.org&gt; </p>
+<p>pip3 – package manager for Python packages</p> <h2>SYNOPSIS</h2>
+<pre><code>pip3 &lt;command&gt; [options]</code></pre><h2>DESCRIPTION</h2>
+<p>pip3 is the PyPA recommended package manager for Python packages</p> <h2>OPTIONS</h2> <dl> 
+<dt><b>-h, --help</b></dt> 
+<dd>Show help. <p>(environment variable: <b>PIP_HELP</b>)</p> </dd>
+</dl><dl> 
+<dt><b>--debug</b></dt> 
+<dd>Let unhandled exceptions propagate outside the main subroutine, instead of logging them to stderr. <p>(environment variable: <b>PIP_DEBUG</b>)</p> </dd>
+</dl><dl> 
+<dt><b>--isolated</b></dt> 
+<dd>Run pip in an isolated mode, ignoring environment variables and user configuration. <p>(environment variable: <b>PIP_ISOLATED</b>)</p> </dd>
+</dl><dl> 
+<dt><b>--require-virtualenv</b></dt> 
+<dd>Allow pip to only run in a virtual environment; exit with an error otherwise. <p>(environment variable: <b>PIP_REQUIRE_VIRTUALENV</b>, <b>PIP_REQUIRE_VENV</b>)</p> </dd>
+</dl><dl> 
+<dt><b>--python &lt;python&gt;</b></dt> 
+<dd>Run pip with the specified Python interpreter. <p>(environment variable: <b>PIP_PYTHON</b>)</p> </dd>
+</dl><dl> 
+<dt><b>-v, --verbose</b></dt> 
+<dd>Give more output. Option is additive, and can be used up to 3 times. <p>(environment variable: <b>PIP_VERBOSE</b>)</p> </dd>
+</dl><dl> 
+<dt><b>-V, --version</b></dt> 
+<dd>Show version and exit. <p>(environment variable: <b>PIP_VERSION</b>)</p> </dd>
+</dl><dl> 
+<dt><b>-q, --quiet</b></dt> 
+<dd>Give less output. Option is additive, and can be used up to 3 times (corresponding to WARNING, ERROR, and CRITICAL logging levels). <p>(environment variable: <b>PIP_QUIET</b>)</p> </dd>
+</dl><dl> 
+<dt><b>--log &lt;path&gt;</b></dt> 
+<dd>Path to a verbose appending log. <p>(environment variable: <b>PIP_LOG</b>, <b>PIP_LOG_FILE</b>, <b>PIP_LOCAL_LOG</b>)</p> </dd>
+</dl><dl> 
+<dt><b>--no-input</b></dt> 
+<dd>Disable prompting for input. <p>(environment variable: <b>PIP_NO_INPUT</b>)</p> </dd>
+</dl><dl> 
+<dt><b>--keyring-provider &lt;keyring_provider&gt;</b></dt> 
+<dd>Enable the credential lookup via the keyring library if user input is allowed. Specify which mechanism to use [auto, disabled, import, subprocess]. (default: auto) <p>(environment variable: <b>PIP_KEYRING_PROVIDER</b>)</p> </dd>
+</dl><dl> 
+<dt><b>--proxy &lt;proxy&gt;</b></dt> 
+<dd>Specify a proxy in the form scheme://[user:passwd@]proxy.server:port. <p>(environment variable: <b>PIP_PROXY</b>)</p> </dd>
+</dl><dl> 
+<dt><b>--retries &lt;retries&gt;</b></dt> 
+<dd>Maximum attempts to establish a new HTTP connection. (default: 5) <p>(environment variable: <b>PIP_RETRIES</b>)</p> </dd>
+</dl><dl> 
+<dt><b>--timeout &lt;sec&gt;</b></dt> 
+<dd>Set the socket timeout (default 15 seconds). <p>(environment variable: <b>PIP_TIMEOUT</b>, <b>PIP_DEFAULT_TIMEOUT</b>)</p> </dd>
+</dl><dl> 
+<dt><b>--exists-action &lt;action&gt;</b></dt> 
+<dd>Default action when a path already exists: (s)witch, (i)gnore, (w)ipe, (b)ackup, (a)bort. <p>(environment variable: <b>PIP_EXISTS_ACTION</b>)</p> </dd>
+</dl><dl> 
+<dt><b>--trusted-host &lt;hostname&gt;</b></dt> 
+<dd>Mark this host or host:port pair as trusted, even though it does not have valid or any HTTPS. <p>(environment variable: <b>PIP_TRUSTED_HOST</b>)</p> </dd>
+</dl><dl> 
+<dt><b>--cert &lt;path&gt;</b></dt> 
+<dd>Path to PEM-encoded CA certificate bundle. If provided, overrides the default. See 'SSL Certificate Verification' in pip documentation for more information. <p>(environment variable: <b>PIP_CERT</b>)</p> </dd>
+</dl><dl> 
+<dt><b>--client-cert &lt;path&gt;</b></dt> 
+<dd>Path to SSL client certificate, a single file containing the private key and the certificate in PEM format. <p>(environment variable: <b>PIP_CLIENT_CERT</b>)</p> </dd>
+</dl><dl> 
+<dt><b>--cache-dir &lt;dir&gt;</b></dt> 
+<dd>Store the cache data in &lt;dir&gt;. <p>(environment variable: <b>PIP_CACHE_DIR</b>)</p> </dd>
+</dl><dl> 
+<dt><b>--no-cache-dir</b></dt> 
+<dd>Disable the cache. <p>(environment variable: <b>PIP_NO_CACHE_DIR</b>)</p> </dd>
+</dl><dl> 
+<dt><b>--disable-pip-version-check</b></dt> 
+<dd>Don't periodically check PyPI to determine whether a new version of pip is available for download. Implied with --no-index. <p>(environment variable: <b>PIP_DISABLE_PIP_VERSION_CHECK</b>)</p> </dd>
+</dl><dl> 
+<dt><b>--no-color</b></dt> 
+<dd>Suppress colored output. <p>(environment variable: <b>PIP_NO_COLOR</b>)</p> </dd>
+</dl><dl> 
+<dt><b>--use-feature &lt;feature&gt;</b></dt> 
+<dd>Enable new functionality, that may be backward incompatible. <p>(environment variable: <b>PIP_USE_FEATURE</b>)</p> </dd>
+</dl><dl> 
+<dt><b>--use-deprecated &lt;feature&gt;</b></dt> 
+<dd>Enable deprecated functionality, that will be removed in the future. <p>(environment variable: <b>PIP_USE_DEPRECATED</b>)</p> </dd>
+</dl><dl> 
+<dt><b>--resume-retries &lt;resume_retries&gt;</b></dt> 
+<dd>Maximum attempts to resume or restart an incomplete download. (default: 5) <p>(environment variable: <b>PIP_RESUME_RETRIES</b>)</p> </dd>
+</dl> <h2>COMMANDS</h2> <dl> 
+<dt><b>pip3-install(1)</b></dt> 
+<dd>Install packages.</dd> 
+<dt><b>pip3-download(1)</b></dt> 
+<dd>Download packages.</dd> 
+<dt><b>pip3-uninstall(1)</b></dt> 
+<dd>Uninstall packages.</dd> 
+<dt><b>pip3-freeze(1)</b></dt> 
+<dd>Output installed packages in requirements format.</dd> 
+<dt><b>pip3-lock(1)</b></dt> 
+<dd>Generate a lock file for requirements and their dependencies.</dd> 
+<dt><b>pip3-list(1)</b></dt> 
+<dd>List installed packages.</dd> 
+<dt><b>pip3-show(1)</b></dt> 
+<dd>Show information about installed packages.</dd> 
+<dt><b>pip3-check(1)</b></dt> 
+<dd>Verify installed packages have compatible dependencies.</dd> 
+<dt><b>pip3-search(1)</b></dt> 
+<dd>Search PyPI for packages.</dd> 
+<dt><b>pip3-wheel(1)</b></dt> 
+<dd>Build wheels from your requirements.</dd> 
+<dt><b>pip3-hash(1)</b></dt> 
+<dd>Compute hashes of package archives.</dd> 
+<dt><b>pip3-help(1)</b></dt> 
+<dd>Show help for pip commands.</dd>
+</dl><h2>Author</h2>
+<p>pip developers</p> <h2>Copyright</h2>
+<p>The pip developers</p>
