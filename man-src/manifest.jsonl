@@ -87688,3 +87688,139 @@
 {"id": 382880, "section": "3", "name": "gd_open", "url": "/docs/linux/man/3-gd_open/", "title": "gd_open(3)", "description": "gd_open, gd_cbopen – open or create a Dirfile"}
 {"id": 382881, "section": "3", "name": "gd_open_limit", "url": "/docs/linux/man/3-gd_open_limit/", "title": "gd_open_limit(3)", "description": "gd_open_limit – set a Dirfile's allowed number of open files"}
 {"id": 382882, "section": "3", "name": "gd_parent_fragment", "url": "/docs/linux/man/3-gd_parent_fragment/", "title": "gd_parent_fragment(3)", "description": "gd_parent_fragment – retrieve the parent fragment of a fragment in a Dirfile"}
+{"id": 382883, "section": "3", "name": "gd_parser_callback", "url": "/docs/linux/man/3-gd_parser_callback/", "title": "gd_parser_callback(3)", "description": "gd_parser_callback – set the syntax error callback handler for a Dirfile"}
+{"id": 382884, "section": "3", "name": "gd_protection", "url": "/docs/linux/man/3-gd_protection/", "title": "gd_protection(3)", "description": "gd_protection – report the protection level of a Dirfile fragment"}
+{"id": 382885, "section": "3", "name": "gd_put_carray", "url": "/docs/linux/man/3-gd_put_carray/", "title": "gd_put_carray(3)", "description": "gd_put_carray, gd_put_carray_slice, gd_put_constant – write CONST or CARRAY data to a dirfile database"}
+{"id": 382886, "section": "3", "name": "gd_put_carray_slice", "url": "/docs/linux/man/3-gd_put_carray_slice/", "title": "gd_put_carray_slice(3)", "description": "gd_put_carray, gd_put_carray_slice, gd_put_constant – write CONST or CARRAY data to a dirfile database"}
+{"id": 382887, "section": "3", "name": "gd_put_constant", "url": "/docs/linux/man/3-gd_put_constant/", "title": "gd_put_constant(3)", "description": "gd_put_carray, gd_put_carray_slice, gd_put_constant – write CONST or CARRAY data to a dirfile database"}
+{"id": 382888, "section": "3", "name": "gd_put_sarray", "url": "/docs/linux/man/3-gd_put_sarray/", "title": "gd_put_sarray(3)", "description": "gd_put_sarray, gd_put_sarray_slice – write STRING or SARRAY data to a Dirfile database"}
+{"id": 382889, "section": "3", "name": "gd_put_sarray_slice", "url": "/docs/linux/man/3-gd_put_sarray_slice/", "title": "gd_put_sarray_slice(3)", "description": "gd_put_sarray, gd_put_sarray_slice – write STRING or SARRAY data to a Dirfile database"}
+{"id": 382890, "section": "3", "name": "gd_put_string", "url": "/docs/linux/man/3-gd_put_string/", "title": "gd_put_string(3)", "description": "gd_put_string – write a STRING or SARRAY element to a Dirfile database"}
+{"id": 382891, "section": "3", "name": "gd_putdata", "url": "/docs/linux/man/3-gd_putdata/", "title": "gd_putdata(3)", "description": "gd_putdata – write data to a Dirfile database"}
+{"id": 382892, "section": "3", "name": "gd_putdata64", "url": "/docs/linux/man/3-gd_putdata64/", "title": "gd_putdata64(3)", "description": "gd_putdata64 – write data to a Dirfile database, with largefile support"}
+{"id": 382893, "section": "3", "name": "gd_raw_close", "url": "/docs/linux/man/3-gd_raw_close/", "title": "gd_raw_close(3)", "description": "gd_flush gd_raw_close gd_sync – write all pending Dirfile changes to disk or close open raw fields"}
+{"id": 382894, "section": "3", "name": "gd_raw_filename", "url": "/docs/linux/man/3-gd_raw_filename/", "title": "gd_raw_filename(3)", "description": "gd_raw_filename – retrieve the pathname of a binary file in a Dirfile"}
+{"id": 382895, "section": "3", "name": "gd_reference", "url": "/docs/linux/man/3-gd_reference/", "title": "gd_reference(3)", "description": "gd_reference – retrieve or set the reference field for a Dirfile"}
+{"id": 382896, "section": "3", "name": "gd_rename", "url": "/docs/linux/man/3-gd_rename/", "title": "gd_rename(3)", "description": "gd_rename – change the name of a Dirfile field or alias"}
+{"id": 382897, "section": "3", "name": "gd_rewrite_fragment", "url": "/docs/linux/man/3-gd_rewrite_fragment/", "title": "gd_rewrite_fragment(3)", "description": "gd_rewrite_fragment – re-write a Dirfile format specification fragment"}
+{"id": 382898, "section": "3", "name": "gd_sarrays", "url": "/docs/linux/man/3-gd_sarrays/", "title": "gd_sarrays(3)", "description": "gd_sarrays, gd_msarrays – retrieve a list of SARRAY values from a Dirfile"}
+{"id": 382899, "section": "3", "name": "gd_seek", "url": "/docs/linux/man/3-gd_seek/", "title": "gd_seek(3)", "description": "gd_seek – reposition a Dirfile field pointer"}
+{"id": 382900, "section": "3", "name": "gd_seek64", "url": "/docs/linux/man/3-gd_seek64/", "title": "gd_seek64(3)", "description": "gd_seek64 – retrieve data from a Dirfile database, with largefile support"}
+{"id": 382901, "section": "3", "name": "gd_spf", "url": "/docs/linux/man/3-gd_spf/", "title": "gd_spf(3)", "description": "gd_spf – returns the samples per frame for a field in a dirfile"}
+{"id": 382902, "section": "3", "name": "gd_strings", "url": "/docs/linux/man/3-gd_strings/", "title": "gd_strings(3)", "description": "gd_strings – retrieve a list of string values from a Dirfile"}
+{"id": 382903, "section": "3", "name": "gd_strtok", "url": "/docs/linux/man/3-gd_strtok/", "title": "gd_strtok(3)", "description": "gd_strtok – tokenise a string using the GetData parser"}
+{"id": 382904, "section": "3", "name": "gd_sync", "url": "/docs/linux/man/3-gd_sync/", "title": "gd_sync(3)", "description": "gd_flush gd_raw_close gd_sync – write all pending Dirfile changes to disk or close open raw fields"}
+{"id": 382905, "section": "3", "name": "gd_tell", "url": "/docs/linux/man/3-gd_tell/", "title": "gd_tell(3)", "description": "gd_tell – report the position of a Dirfile field I/O pointer"}
+{"id": 382906, "section": "3", "name": "gd_tell64", "url": "/docs/linux/man/3-gd_tell64/", "title": "gd_tell64(3)", "description": "gd_tell64 – retrieve data from a Dirfile database, with largefile support"}
+{"id": 382907, "section": "3", "name": "gd_unhide", "url": "/docs/linux/man/3-gd_unhide/", "title": "gd_unhide(3)", "description": "gd_hide, gd_unhide – hide or unhide a Dirfile database entry"}
+{"id": 382908, "section": "3", "name": "gd_uninclude", "url": "/docs/linux/man/3-gd_uninclude/", "title": "gd_uninclude(3)", "description": "gd_uninclude – remove a format specification fragment from a Dirfile"}
+{"id": 382909, "section": "3", "name": "gd_validate", "url": "/docs/linux/man/3-gd_validate/", "title": "gd_validate(3)", "description": "gd_validate – check a Dirfile field code for validity"}
+{"id": 382910, "section": "3", "name": "gd_vector_list", "url": "/docs/linux/man/3-gd_vector_list/", "title": "gd_vector_list(3)", "description": "gd_entry_list, gd_field_list, gd_field_list_by_type gd_mfield_list, gd_mfield_list_by_type, gd_mvector_list, gd_vector_list – list field entries in a Dirfile"}
+{"id": 382911, "section": "3", "name": "gd_verbose_prefix", "url": "/docs/linux/man/3-gd_verbose_prefix/", "title": "gd_verbose_prefix(3)", "description": "gd_verbose_prefix – set the prefix on error messages printed by GetData"}
+{"id": 382912, "section": "3", "name": "gebak", "url": "/docs/linux/man/3-gebak/", "title": "gebak(3)", "description": "gebak – gebak: back-transform eigvec"}
+{"id": 382913, "section": "3", "name": "gebal", "url": "/docs/linux/man/3-gebal/", "title": "gebal(3)", "description": "gebal – gebal: balance matrix"}
+{"id": 382914, "section": "3", "name": "gebd2", "url": "/docs/linux/man/3-gebd2/", "title": "gebd2(3)", "description": "gebd2 – gebd2: reduction to bidiagonal, level 2"}
+{"id": 382915, "section": "3", "name": "gebrd", "url": "/docs/linux/man/3-gebrd/", "title": "gebrd(3)", "description": "gebrd – gebrd: reduction to bidiagonal"}
+{"id": 382916, "section": "3", "name": "gecon", "url": "/docs/linux/man/3-gecon/", "title": "gecon(3)", "description": "gecon – gecon: condition number estimate"}
+{"id": 382917, "section": "3", "name": "gecs_comp_grp", "url": "/docs/linux/man/3-gecs_comp_grp/", "title": "gecs_comp_grp(3)", "description": "gecs_comp_grp – Cosine-Sine (CS) decomposition"}
+{"id": 382918, "section": "3", "name": "gedmd", "url": "/docs/linux/man/3-gedmd/", "title": "gedmd(3)", "description": "gedmd – DMD driver, Dynamic Mode Decomposition"}
+{"id": 382919, "section": "3", "name": "geequ", "url": "/docs/linux/man/3-geequ/", "title": "geequ(3)", "description": "geequ – geequ: equilibration"}
+{"id": 382920, "section": "3", "name": "geequb", "url": "/docs/linux/man/3-geequb/", "title": "geequb(3)", "description": "geequb – geequb: equilibration, power of 2"}
+{"id": 382921, "section": "3", "name": "gees", "url": "/docs/linux/man/3-gees/", "title": "gees(3)", "description": "gees – gees: Schur form"}
+{"id": 382922, "section": "3", "name": "geesx", "url": "/docs/linux/man/3-geesx/", "title": "geesx(3)", "description": "geesx – geesx: Schur form, expert"}
+{"id": 382923, "section": "3", "name": "geev", "url": "/docs/linux/man/3-geev/", "title": "geev(3)", "description": "geev – geev: eig"}
+{"id": 382924, "section": "3", "name": "geev_comp_grp", "url": "/docs/linux/man/3-geev_comp_grp/", "title": "geev_comp_grp(3)", "description": "geev_comp_grp – Eig computational routines"}
+{"id": 382925, "section": "3", "name": "geev_driver_grp", "url": "/docs/linux/man/3-geev_driver_grp/", "title": "geev_driver_grp(3)", "description": "geev_driver_grp – Standard eig driver, AV = VΛ"}
+{"id": 382926, "section": "3", "name": "geev_top", "url": "/docs/linux/man/3-geev_top/", "title": "geev_top(3)", "description": "geev_top – Non-symmetric eigenvalues"}
+{"id": 382927, "section": "3", "name": "geevx", "url": "/docs/linux/man/3-geevx/", "title": "geevx(3)", "description": "geevx – geevx: eig, expert"}
+{"id": 382928, "section": "3", "name": "gehd2", "url": "/docs/linux/man/3-gehd2/", "title": "gehd2(3)", "description": "gehd2 – gehd2: reduction to Hessenberg, level 2"}
+{"id": 382929, "section": "3", "name": "gehrd", "url": "/docs/linux/man/3-gehrd/", "title": "gehrd(3)", "description": "gehrd – gehrd: reduction to Hessenberg"}
+{"id": 382930, "section": "3", "name": "gejsv", "url": "/docs/linux/man/3-gejsv/", "title": "gejsv(3)", "description": "gejsv – gejsv: SVD, Jacobi, high-level"}
+{"id": 382931, "section": "3", "name": "gelq", "url": "/docs/linux/man/3-gelq/", "title": "gelq(3)", "description": "gelq – gelq: LQ factor, flexible"}
+{"id": 382932, "section": "3", "name": "gelq2", "url": "/docs/linux/man/3-gelq2/", "title": "gelq2(3)", "description": "gelq2 – gelq2: LQ factor, level 2"}
+{"id": 382933, "section": "3", "name": "gelq_comp1", "url": "/docs/linux/man/3-gelq_comp1/", "title": "gelq_comp1(3)", "description": "gelq_comp1 – --- flexible ---"}
+{"id": 382934, "section": "3", "name": "gelq_comp2", "url": "/docs/linux/man/3-gelq_comp2/", "title": "gelq_comp2(3)", "description": "gelq_comp2 – --- classic ---"}
+{"id": 382935, "section": "3", "name": "gelq_comp3", "url": "/docs/linux/man/3-gelq_comp3/", "title": "gelq_comp3(3)", "description": "gelq_comp3 – --- with T ---"}
+{"id": 382936, "section": "3", "name": "gelq_comp_grp", "url": "/docs/linux/man/3-gelq_comp_grp/", "title": "gelq_comp_grp(3)", "description": "gelq_comp_grp – LQ"}
+{"id": 382937, "section": "3", "name": "gelqf", "url": "/docs/linux/man/3-gelqf/", "title": "gelqf(3)", "description": "gelqf – gelqf: LQ factor"}
+{"id": 382938, "section": "3", "name": "gelqt", "url": "/docs/linux/man/3-gelqt/", "title": "gelqt(3)", "description": "gelqt – gelqt: LQ factor, with T"}
+{"id": 382939, "section": "3", "name": "gelqt3", "url": "/docs/linux/man/3-gelqt3/", "title": "gelqt3(3)", "description": "gelqt3 – gelqt3: LQ factor, with T, recursive"}
+{"id": 382940, "section": "3", "name": "gels", "url": "/docs/linux/man/3-gels/", "title": "gels(3)", "description": "gels – gels: least squares using QR/LQ"}
+{"id": 382941, "section": "3", "name": "gels_aux_grp", "url": "/docs/linux/man/3-gels_aux_grp/", "title": "gels_aux_grp(3)", "description": "gels_aux_grp – Auxiliary routines"}
+{"id": 382942, "section": "3", "name": "gels_driver_grp", "url": "/docs/linux/man/3-gels_driver_grp/", "title": "gels_driver_grp(3)", "description": "gels_driver_grp – Standard least squares, min || Ax - b ||_2"}
+{"id": 382943, "section": "3", "name": "gels_top", "url": "/docs/linux/man/3-gels_top/", "title": "gels_top(3)", "description": "gels_top – Least squares"}
+{"id": 382944, "section": "3", "name": "gelsd", "url": "/docs/linux/man/3-gelsd/", "title": "gelsd(3)", "description": "gelsd – gelsd: least squares using SVD, divide and conquer"}
+{"id": 382945, "section": "3", "name": "gelss", "url": "/docs/linux/man/3-gelss/", "title": "gelss(3)", "description": "gelss – gelss: least squares using SVD, QR iteration"}
+{"id": 382946, "section": "3", "name": "gelst", "url": "/docs/linux/man/3-gelst/", "title": "gelst(3)", "description": "gelst – gelst: least squares using QR/LQ with T matrix"}
+{"id": 382947, "section": "3", "name": "gelsy", "url": "/docs/linux/man/3-gelsy/", "title": "gelsy(3)", "description": "gelsy – gelsy: least squares using complete orthogonal factor"}
+{"id": 382948, "section": "3", "name": "gemlq", "url": "/docs/linux/man/3-gemlq/", "title": "gemlq(3)", "description": "gemlq – gemlq: multiply by Q from gelq"}
+{"id": 382949, "section": "3", "name": "gemlqt", "url": "/docs/linux/man/3-gemlqt/", "title": "gemlqt(3)", "description": "gemlqt – gemlqt: multiply by Q from gelqt"}
+{"id": 382950, "section": "3", "name": "gemm", "url": "/docs/linux/man/3-gemm/", "title": "gemm(3)", "description": "gemm – gemm: general matrix-matrix multiply"}
+{"id": 382951, "section": "3", "name": "gemmtr", "url": "/docs/linux/man/3-gemmtr/", "title": "gemmtr(3)", "description": "gemmtr – gemmtr: general matrix-matrix multiply with triangular output"}
+{"id": 382952, "section": "3", "name": "gemqr", "url": "/docs/linux/man/3-gemqr/", "title": "gemqr(3)", "description": "gemqr – gemqr: multiply by Q from geqr"}
+{"id": 382953, "section": "3", "name": "gemqrt", "url": "/docs/linux/man/3-gemqrt/", "title": "gemqrt(3)", "description": "gemqrt – gemqrt: multiply by Q from geqrt"}
+{"id": 382954, "section": "3", "name": "gemv", "url": "/docs/linux/man/3-gemv/", "title": "gemv(3)", "description": "gemv – gemv: general matrix-vector multiply"}
+{"id": 382955, "section": "3", "name": "gen-scale", "url": "/docs/linux/man/3-gen-scale/", "title": "gen-scale(3)", "description": "cdk_<MODEL>scale – Cdk scale widget (type <CTYPE>)"}
+{"id": 382956, "section": "3", "name": "gen-slider", "url": "/docs/linux/man/3-gen-slider/", "title": "gen-slider(3)", "description": "cdk_<MODEL>slider – Cdk slider widget (type <CTYPE>)"}
+{"id": 382957, "section": "3", "name": "generator", "url": "/docs/linux/man/3-generator/", "title": "generator(3)", "description": "generator – Procedures for creating and using generators."}
+{"id": 382958, "section": "3", "name": "geometricfunctions", "url": "/docs/linux/man/3-geometricfunctions/", "title": "geometricFunctions(3)", "description": "Geometric_Built-In_Functions – Click an item in the table below for details about that function."}
+{"id": 382959, "section": "3", "name": "geql2", "url": "/docs/linux/man/3-geql2/", "title": "geql2(3)", "description": "geql2 – geql2: QL factor, level 2"}
+{"id": 382960, "section": "3", "name": "geql_comp_grp", "url": "/docs/linux/man/3-geql_comp_grp/", "title": "geql_comp_grp(3)", "description": "geql_comp_grp – QL"}
+{"id": 382961, "section": "3", "name": "geqlf", "url": "/docs/linux/man/3-geqlf/", "title": "geqlf(3)", "description": "geqlf – geqlf: QL factor"}
+{"id": 382962, "section": "3", "name": "geqp3", "url": "/docs/linux/man/3-geqp3/", "title": "geqp3(3)", "description": "geqp3 – geqp3: QR factor with pivoting, level 3"}
+{"id": 382963, "section": "3", "name": "geqpf_comp_grp", "url": "/docs/linux/man/3-geqpf_comp_grp/", "title": "geqpf_comp_grp(3)", "description": "geqpf_comp_grp – QR with pivoting"}
+{"id": 382964, "section": "3", "name": "geqr", "url": "/docs/linux/man/3-geqr/", "title": "geqr(3)", "description": "geqr – geqr: QR factor, flexible"}
+{"id": 382965, "section": "3", "name": "geqr2", "url": "/docs/linux/man/3-geqr2/", "title": "geqr2(3)", "description": "geqr2 – geqr2: QR factor, level 2"}
+{"id": 382966, "section": "3", "name": "geqr2p", "url": "/docs/linux/man/3-geqr2p/", "title": "geqr2p(3)", "description": "geqr2p – geqr2p: QR factor, diag( R ) ≥ 0, level 2"}
+{"id": 382967, "section": "3", "name": "geqr_comp1", "url": "/docs/linux/man/3-geqr_comp1/", "title": "geqr_comp1(3)", "description": "geqr_comp1 – --- flexible ---"}
+{"id": 382968, "section": "3", "name": "geqr_comp2", "url": "/docs/linux/man/3-geqr_comp2/", "title": "geqr_comp2(3)", "description": "geqr_comp2 – --- classic ---"}
+{"id": 382969, "section": "3", "name": "geqr_comp3", "url": "/docs/linux/man/3-geqr_comp3/", "title": "geqr_comp3(3)", "description": "geqr_comp3 – --- with T ---"}
+{"id": 382970, "section": "3", "name": "geqr_comp4", "url": "/docs/linux/man/3-geqr_comp4/", "title": "geqr_comp4(3)", "description": "geqr_comp4 – --- positive ---"}
+{"id": 382971, "section": "3", "name": "geqr_comp_grp", "url": "/docs/linux/man/3-geqr_comp_grp/", "title": "geqr_comp_grp(3)", "description": "geqr_comp_grp – QR"}
+{"id": 382972, "section": "3", "name": "geqrf", "url": "/docs/linux/man/3-geqrf/", "title": "geqrf(3)", "description": "geqrf – geqrf: QR factor"}
+{"id": 382973, "section": "3", "name": "geqrfp", "url": "/docs/linux/man/3-geqrfp/", "title": "geqrfp(3)", "description": "geqrfp – geqrfp: QR factor, diag( R ) ≥ 0"}
+{"id": 382974, "section": "3", "name": "geqrt", "url": "/docs/linux/man/3-geqrt/", "title": "geqrt(3)", "description": "geqrt – geqrt: QR factor, with T"}
+{"id": 382975, "section": "3", "name": "geqrt2", "url": "/docs/linux/man/3-geqrt2/", "title": "geqrt2(3)", "description": "geqrt2 – geqrt2: QR factor, with T, level 2"}
+{"id": 382976, "section": "3", "name": "geqrt3", "url": "/docs/linux/man/3-geqrt3/", "title": "geqrt3(3)", "description": "geqrt3 – geqrt3: QR factor, with T, recursive panel"}
+{"id": 382977, "section": "3", "name": "ger", "url": "/docs/linux/man/3-ger/", "title": "ger(3)", "description": "ger – ger: general matrix rank-1 update"}
+{"id": 382978, "section": "3", "name": "gerfs", "url": "/docs/linux/man/3-gerfs/", "title": "gerfs(3)", "description": "gerfs – gerfs: iterative refinement"}
+{"id": 382979, "section": "3", "name": "gerfsx", "url": "/docs/linux/man/3-gerfsx/", "title": "gerfsx(3)", "description": "gerfsx – gerfsx: iterative refinement, expert"}
+{"id": 382980, "section": "3", "name": "gerq2", "url": "/docs/linux/man/3-gerq2/", "title": "gerq2(3)", "description": "gerq2 – gerq2: RQ factor, level 2"}
+{"id": 382981, "section": "3", "name": "gerq_comp_grp", "url": "/docs/linux/man/3-gerq_comp_grp/", "title": "gerq_comp_grp(3)", "description": "gerq_comp_grp – RQ"}
+{"id": 382982, "section": "3", "name": "gerqf", "url": "/docs/linux/man/3-gerqf/", "title": "gerqf(3)", "description": "gerqf – gerqf: RQ factor"}
+{"id": 382983, "section": "3", "name": "gerz_comp_grp", "url": "/docs/linux/man/3-gerz_comp_grp/", "title": "gerz_comp_grp(3)", "description": "gerz_comp_grp – RZ"}
+{"id": 382984, "section": "3", "name": "gesc2", "url": "/docs/linux/man/3-gesc2/", "title": "gesc2(3)", "description": "gesc2 – gesc2: triangular solve using factor, with complete pivoting"}
+{"id": 382985, "section": "3", "name": "gesdd", "url": "/docs/linux/man/3-gesdd/", "title": "gesdd(3)", "description": "gesdd – gesdd: SVD, divide and conquer"}
+{"id": 382986, "section": "3", "name": "gesv", "url": "/docs/linux/man/3-gesv/", "title": "gesv(3)", "description": "gesv – gesv: factor and solve"}
+{"id": 382987, "section": "3", "name": "gesv_comp", "url": "/docs/linux/man/3-gesv_comp/", "title": "gesv_comp(3)", "description": "gesv_comp – --- full ---"}
+{"id": 382988, "section": "3", "name": "gesv_comp_grp", "url": "/docs/linux/man/3-gesv_comp_grp/", "title": "gesv_comp_grp(3)", "description": "gesv_comp_grp – LU: computational routines (factor, cond, etc.)"}
+{"id": 382989, "section": "3", "name": "gesv_driver", "url": "/docs/linux/man/3-gesv_driver/", "title": "gesv_driver(3)", "description": "gesv_driver – --- full ---"}
+{"id": 382990, "section": "3", "name": "gesv_driver_grp", "url": "/docs/linux/man/3-gesv_driver_grp/", "title": "gesv_driver_grp(3)", "description": "gesv_driver_grp – LU: General matrix, driver"}
+{"id": 382991, "section": "3", "name": "gesv_mixed", "url": "/docs/linux/man/3-gesv_mixed/", "title": "gesv_mixed(3)", "description": "gesv_mixed – gesv: factor and solve, mixed precision"}
+{"id": 382992, "section": "3", "name": "gesvd", "url": "/docs/linux/man/3-gesvd/", "title": "gesvd(3)", "description": "gesvd – gesvd: SVD, QR iteration"}
+{"id": 382993, "section": "3", "name": "gesvd_aux", "url": "/docs/linux/man/3-gesvd_aux/", "title": "gesvd_aux(3)", "description": "gesvd_aux – --- auxiliary routines ---"}
+{"id": 382994, "section": "3", "name": "gesvd_comp_grp", "url": "/docs/linux/man/3-gesvd_comp_grp/", "title": "gesvd_comp_grp(3)", "description": "gesvd_comp_grp – SVD computational routines"}
+{"id": 382995, "section": "3", "name": "gesvd_driver", "url": "/docs/linux/man/3-gesvd_driver/", "title": "gesvd_driver(3)", "description": "gesvd_driver – --- full ---"}
+{"id": 382996, "section": "3", "name": "gesvdq", "url": "/docs/linux/man/3-gesvdq/", "title": "gesvdq(3)", "description": "gesvdq – gesvdq: SVD, QR with pivoting"}
+{"id": 382997, "section": "3", "name": "gesvdx", "url": "/docs/linux/man/3-gesvdx/", "title": "gesvdx(3)", "description": "gesvdx – gesvdx: SVD, bisection"}
+{"id": 382998, "section": "3", "name": "gesvj", "url": "/docs/linux/man/3-gesvj/", "title": "gesvj(3)", "description": "gesvj – gesvj: SVD, Jacobi, low-level"}
+{"id": 382999, "section": "3", "name": "gesvx", "url": "/docs/linux/man/3-gesvx/", "title": "gesvx(3)", "description": "gesvx – gesvx: factor and solve, expert"}
+{"id": 383000, "section": "3", "name": "gesvxx", "url": "/docs/linux/man/3-gesvxx/", "title": "gesvxx(3)", "description": "gesvxx – gesvxx: factor and solve, extra precise"}
+{"id": 383001, "section": "3", "name": "geswlq_comp_grp", "url": "/docs/linux/man/3-geswlq_comp_grp/", "title": "geswlq_comp_grp(3)", "description": "geswlq_comp_grp – LQ, short-wide"}
+{"id": 383002, "section": "3", "name": "get_align_matrix_f", "url": "/docs/linux/man/3-get_align_matrix_f/", "title": "get_align_matrix_f(3)", "description": "get_align_matrix_f – Floating point version of get_align_matrix(). Allegro game programming library."}
+{"id": 383003, "section": "3", "name": "get_camera_matrix_f", "url": "/docs/linux/man/3-get_camera_matrix_f/", "title": "get_camera_matrix_f(3)", "description": "get_camera_matrix_f – Floating point version of get_camera_matrix(). Allegro game programming library."}
+{"id": 383004, "section": "3", "name": "get_color", "url": "/docs/linux/man/3-get_color/", "title": "get_color(3)", "description": "get_color – Retrieves the specified palette entry. Allegro game programming library."}
+{"id": 383005, "section": "3", "name": "get_color_conversion", "url": "/docs/linux/man/3-get_color_conversion/", "title": "get_color_conversion(3)", "description": "get_color_conversion – Returns the current color conversion mode. Allegro game programming library."}
+{"id": 383006, "section": "3", "name": "get_display_switch_mode", "url": "/docs/linux/man/3-get_display_switch_mode/", "title": "get_display_switch_mode(3)", "description": "get_display_switch_mode – Returns the current display switching mode. Allegro game programming library."}
+{"id": 383007, "section": "3", "name": "get_filename_encoding", "url": "/docs/linux/man/3-get_filename_encoding/", "title": "get_filename_encoding(3)", "description": "get_filename_encoding – Returns the encoding currently assumed for filenames. Allegro game programming library."}
+{"id": 383008, "section": "3", "name": "get_gfx_mode", "url": "/docs/linux/man/3-get_gfx_mode/", "title": "get_gfx_mode(3)", "description": "get_gfx_mode – Returns the id of the current graphics driver. Allegro game programming library."}
+{"id": 383009, "section": "3", "name": "get_gfx_mode_type", "url": "/docs/linux/man/3-get_gfx_mode_type/", "title": "get_gfx_mode_type(3)", "description": "get_gfx_mode_type – Retrieves type information for a specific graphics card. Allegro game programming library."}
+{"id": 383010, "section": "3", "name": "get_global_id", "url": "/docs/linux/man/3-get_global_id/", "title": "get_global_id(3)", "description": "get_global_id – Returns the unique global work-item ID value for dimension identified by dimindx."}
+{"id": 383011, "section": "3", "name": "get_global_offset", "url": "/docs/linux/man/3-get_global_offset/", "title": "get_global_offset(3)", "description": "get_global_offset – Returns the offset values specified in global_work_offset argument to clEnqueueNDRangeKernel."}
+{"id": 383012, "section": "3", "name": "get_global_size", "url": "/docs/linux/man/3-get_global_size/", "title": "get_global_size(3)", "description": "get_global_size – Returns the number of global work-items specified for dimension identified by dimindx."}
+{"id": 383013, "section": "3", "name": "get_group_id", "url": "/docs/linux/man/3-get_group_id/", "title": "get_group_id(3)", "description": "get_group_id – Returns the work-group ID."}
+{"id": 383014, "section": "3", "name": "get_image_array_size", "url": "/docs/linux/man/3-get_image_array_size/", "title": "get_image_array_size(3)", "description": "get_image_array_size – Return the number of images in an image array."}
+{"id": 383015, "section": "3", "name": "get_image_channel_data_type", "url": "/docs/linux/man/3-get_image_channel_data_type/", "title": "get_image_channel_data_type(3)", "description": "get_image_channel_data_type – Return the channel data type."}
+{"id": 383016, "section": "3", "name": "get_image_channel_order", "url": "/docs/linux/man/3-get_image_channel_order/", "title": "get_image_channel_order(3)", "description": "get_image_channel_order – Return the image channel data order."}
+{"id": 383017, "section": "3", "name": "get_image_depth", "url": "/docs/linux/man/3-get_image_depth/", "title": "get_image_depth(3)", "description": "get_image_depth – Return the 3D image depth in pixels."}
+{"id": 383018, "section": "3", "name": "get_image_dim", "url": "/docs/linux/man/3-get_image_dim/", "title": "get_image_dim(3)", "description": "get_image_dim – Return the image dimensions."}
