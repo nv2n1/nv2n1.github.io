@@ -324,24 +324,40 @@ nav.crumbs, .crumbs {
   margin-bottom: 1.6rem;
 }
 
-/* EthicalAds primary placement (with dynamic AdSense fallback) */
+/* EthicalAds primary placement (with dynamic AdSense fallback).
+   Reserve height pre-load to prevent downward layout shift (CLS) on
+   both mobile (4-5 wrapped lines) and desktop (3-4 lines at 460px). */
 .ad-slot {
   margin: 1.5rem auto;
+  min-height: 172px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
   text-align: center;
 }
 
-.ad-slot [data-ea-publisher].loaded .ea-content,
-.ad-slot [data-ea-publisher].loaded .ea-callout {
+/* Trim EthicalAds' redundant outer top/bottom 1em margins inside .ad-slot
+   (higher specificity than ethicalads.min.js injected rules) and center. */
+.ad-slot [data-ea-publisher].loaded.horizontal .ea-content {
+  margin-top: 0;
   margin-left: auto;
   margin-right: auto;
 }
 
-/* Only show the "Advertisement" label and reserve height when the AdSense
-   fallback is active; EthicalAds renders its own "Ad by EthicalAds" callout. */
-.ad-slot.ad-slot-adsense:not(.ad-empty) {
-  min-height: 100px;
+.ad-slot [data-ea-publisher].loaded.horizontal .ea-callout {
+  margin-bottom: 0;
+  margin-left: auto;
+  margin-right: auto;
 }
 
+@media (min-width: 480px) {
+  .ad-slot {
+    min-height: 156px;
+  }
+}
+
+/* Only show the "Advertisement" label when the AdSense fallback is active;
+   EthicalAds renders its own "Ad by EthicalAds" callout. */
 .ad-slot.ad-slot-adsense:not(.ad-empty)::before {
   content: "Advertisement";
   display: block;

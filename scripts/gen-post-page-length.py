@@ -11,10 +11,10 @@ front matter path (e.g. "/how-to-make-tee-catch-the-stderr-only-in-linux/") to:
     "medium"  body has SHORT_MAX words but fewer than MEDIUM_MAX words
     "long"    body has MEDIUM_MAX words or more
 
-The posts single.html layout reads this file through hugo.Data and places
-the ad units accordingly (layouts/partials/ad-content.html); short pages
-carry none. Data file is generated at build time
-(.github/workflows/pages.yml), not committed.
+The posts single.html layout reads this file through hugo.Data and skips
+the top EthicalAds placement on "short" (< 150 body words) pages.
+Data file is generated at build time (.github/workflows/pages.yml), not
+committed.
 
 Run locally: python3 scripts/gen-post-page-length.py content/posts data
 """
@@ -25,7 +25,7 @@ import re
 import sys
 
 COMPACT_MIN = 150  # pages below this many body words count as short (0 ads)
-SHORT_MAX = 300  # pages below this many body words count as compact (1 bottom ad)
+SHORT_MAX = 300  # pages below this many body words count as compact
 MEDIUM_MAX = 800  # pages below this many body words count as medium
 
 TAG_RE = re.compile(r"<[^>]+>")

@@ -3,7 +3,7 @@
 
 Verifies SEO metadata, feeds, sitemaps, dynamic index counts, Google Programmable Search,
 man-page formatting, 404 legacy redirects, and EthicalAds placement/fallback guardrails
-against the live site (or a local/staging --base-url).
+(on both desktop and mobile user agents) against the live site (or a local --base-url).
 
 Usage:
     python3 scripts/verify-live-site.py
@@ -17,10 +17,16 @@ import urllib.error
 import urllib.request
 import xml.etree.ElementTree as ET
 
+MOBILE_UA = (
+    "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) "
+    "AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1"
+)
+
 AD_SLOT_RE = re.compile(
     r'<ins\s+[^>]*class=["\']?adsbygoogle[^"\'>]*(?:["\']|\s)[^>]*>',
     re.I,
 )
+STATIC_ADSENSE_SCRIPT_RE = re.compile(r'<script[^>]+adsbygoogle\.js', re.I)
 EA_SLOT_RE = re.compile(
     r'<div\s+[^>]*data-ea-publisher=["\']?systutorialscom["\']?[^>]*>',
     re.I,
@@ -29,6 +35,7 @@ ATTR_ID_RE = re.compile(r'\bid=["\']?([a-z0-9-]+)["\']?', re.I)
 ATTR_EA_TYPE_RE = re.compile(r'data-ea-type=["\']?([a-z0-9-]+)["\']?', re.I)
 ATTR_CLASS_RE = re.compile(r'\bclass=(?:"([^"]*)"|\'([^\']*)\'|([^\s>]+))', re.I)
 ATTR_FALLBACK_RE = re.compile(r'data-adsense-fallback=["\']?(\d+)["\']?', re.I)
+VIEWPORT_META_RE = re.compile(r'<meta\s+name=["\']?viewport["\']?', re.I)
 JSONLD_RE = re.compile(
     r'<script\s+type=["\']?application/ld\+json["\']?>(.*?)</script>',
     re.S | re.I,
@@ -39,10 +46,10 @@ META_DESC_RE = re.compile(
 )
 
 
-def fetch(url, timeout=15):
+def fetch(url, timeout=15, user_agent="SysTutorials-Guardrail/1.0"):
     req = urllib.request.Request(
         url,
-        headers={"User-Agent": "SysTutorials-Guardrail/1.0"},
+        headers={"User-Agent": user_agent},
     )
     try:
         with urllib.request.urlopen(req, timeout=timeout) as resp:
@@ -54,6 +61,11 @@ def fetch(url, timeout=15):
 def extract_ads(html):
     """Return any static AdSense <ins class="adsbygoogle"> tags (should be empty)."""
     return AD_SLOT_RE.findall(html)
+
+
+def extract_static_adsense_scripts(html):
+    """Return any static AdSense <script ... adsbygoogle.js> tags (should be empty)."""
+    return STATIC_ADSENSE_SCRIPT_RE.findall(html)
 
 
 def extract_ea_ads(html):
@@ -82,8 +94,15 @@ def extract_jsonld(html):
     return objs
 
 
+def assert_ad_free(html, path):
+    assert extract_ea_ads(html) == [], f"{path} expected 0 EthicalAds units"
+    assert extract_ads(html) == [], f"{path} expected 0 static AdSense <ins> tags"
+    assert extract_static_adsense_scripts(html) == [], f"{path} expected 0 static adsbygoogle.js <script> tags"
+
+
 def assert_single_ea(html, path, expected_id, expected_fallback):
     assert extract_ads(html) == [], f"{path} should have 0 static AdSense <ins> tags"
+    assert extract_static_adsense_scripts(html) == [], f"{path} should have 0 static adsbygoogle.js <script> tags"
     ea = extract_ea_ads(html)
     assert len(ea) == 1, f"{path} expected 1 EthicalAds unit, got {ea}"
     ad_id, ea_type, classes = ea[0]
@@ -115,10 +134,16 @@ class GuardrailRunner:
             self.failed += 1
             print(f"[FAIL] {name}: {type(e).__name__}: {e}")
 
-    def get(self, path, expected_status=200):
-        status, body = fetch(f"{self.base}{path}")
+    def get(self, path, expected_status=200, user_agent=None):
+        kw = {}
+        if user_agent:
+            kw["user_agent"] = user_agent
+        status, body = fetch(f"{self.base}{path}", **kw)
         assert status == expected_status, f"{path} returned HTTP {status}, expected {expected_status}"
         return body
+
+    def _is_local_base(self):
+        return "127.0.0.1" in self.base or "localhost" in self.base
 
     def run_all(self):
         # 1. Home, CSS, Feed, Sitemap, Robots
@@ -136,11 +161,14 @@ class GuardrailRunner:
             return "nav, CSS, icon, JSON-LD, home-top EthicalAds"
 
         def test_css():
-            css = self.get("/css/site.css?v=6")
-            assert ".chroma" in css and ("prefers-color-scheme:dark" in css.replace(" ", "") or "prefers-color-scheme: dark" in css), "missing chroma or dark mode"
+            css = self.get("/css/site.css?v=7")
+            norm = css.replace(" ", "")
+            assert ".chroma" in css and "prefers-color-scheme:dark" in norm, "missing chroma or dark mode"
             assert "--ea-bgcolor" in css, "missing EthicalAds CSS custom properties"
             assert "ad-slot-adsense" in css, "missing fallback ad-slot-adsense CSS"
-            return f"{len(css)} bytes"
+            assert "min-height:172px" in norm, "missing mobile CLS min-height: 172px"
+            assert "min-height:156px" in norm, "missing desktop CLS min-height: 156px"
+            return f"{len(css)} bytes, CLS reservations present"
 
         def test_feed():
             xml_txt = self.get("/feed.xml")
@@ -187,11 +215,14 @@ class GuardrailRunner:
             assert "ethicalads.wait" in s and "ad-slot-adsense" in s, "/search/ missing ad-init fallback loader"
 
             not_found = self.get("/this-page-should-404-guardrail/", expected_status=404)
+            # Local python3 -m http.server returns its built-in 404 body rather
+            # than Hugo's 404.html; validate Hugo's rendered /404.html when local.
+            if self._is_local_base():
+                not_found = self.get("/404.html", expected_status=200)
             assert "<h1" in not_found, "404 missing <h1>"
             assert re.search(r'name=["\']?robots["\']?\s+content=["\']?noindex', not_found, re.I), "404 missing noindex"
             assert 'action="/search/"' in not_found or "action=/search/" in not_found, "404 missing whole-site search"
-            assert extract_ea_ads(not_found) == [], "404 should have 0 EthicalAds units"
-            assert extract_ads(not_found) == [], "404 should have 0 static AdSense units"
+            assert_ad_free(not_found, "/404.html")
             assert "ethicalads.min.js" not in not_found, "404 should skip ethicalads.min.js"
             assert "data-adsense-fallback" not in not_found, "404 should skip ad-init script"
             for pat in ("qa|p", "topic", "=([a-zA-Z0-9])"):
@@ -215,9 +246,7 @@ class GuardrailRunner:
         # 5. EthicalAds Placement & Density Guardrails
         def test_ads_short():
             for path in ("/docs/linux/man/1-whoami/",):
-                html = self.get(path)
-                assert extract_ea_ads(html) == [], f"{path} expected 0 EthicalAds units"
-                assert extract_ads(html) == [], f"{path} expected 0 static AdSense units"
+                assert_ad_free(self.get(path), path)
             return "0 ads on short man (<150w)"
 
         def test_ads_posts_and_man():
@@ -285,11 +314,36 @@ class GuardrailRunner:
                 html = self.get(path)
                 assert_single_ea(html, path, ad_id, "7135370395")
 
-            for path in ("/category/blockchain-fundamentals/", "/about/", "/privacy-policy/"):
-                html = self.get(path)
-                assert extract_ea_ads(html) == [], f"{path} expected 0 EthicalAds units"
-                assert extract_ads(html) == [], f"{path} expected 0 static AdSense units"
-            return "all index/hub/term *-top IDs verified; small-cat/about/privacy=0"
+            ad_free_paths = (
+                "/archive/2025/",
+                "/archive/2021/",
+                "/author/danielliu/",
+                "/category/blockchain-fundamentals/",
+                "/about/",
+                "/privacy-policy/",
+            )
+            for path in ad_free_paths:
+                assert_ad_free(self.get(path), path)
+
+            ads_txt = self.get("/ads.txt")
+            assert "pub-5988258742963952" in ads_txt, "/ads.txt missing publisher ID"
+            privacy = self.get("/privacy-policy/")
+            assert "EthicalAds" in privacy and "AdSense" in privacy, "/privacy-policy/ missing EthicalAds/AdSense disclosure"
+            return "all *-top IDs, <10-post exclusions, ads.txt, privacy-policy verified"
+
+        def test_mobile_loading():
+            mobile_targets = (
+                ("/", "home-top", "7135370395"),
+                ("/setting-up-ecryptfs-in-linux/", "post-top", "4315544630"),
+                ("/docs/linux/man/1-ls/", "man-top", "4315544630"),
+                ("/tools/bbeditor/", "bbeditor-top", "4712122667"),
+            )
+            for path, ad_id, fb_slot in mobile_targets:
+                html = self.get(path, user_agent=MOBILE_UA)
+                assert VIEWPORT_META_RE.search(html), f"{path} missing viewport meta tag"
+                assert "/css/site.css?v=7" in html, f"{path} missing /css/site.css?v=7"
+                assert_single_ea(html, path, ad_id, fb_slot)
+            return "viewport, CSS v7, single EthicalAds unit verified with mobile UA"
 
         self.check("Home page & base assets", test_home)
         self.check("Shared stylesheet & dark mode", test_css)
@@ -303,6 +357,7 @@ class GuardrailRunner:
         self.check("Ads: posts & man pages (1 *-top above body)", test_ads_posts_and_man)
         self.check("Ads: BBCode editor (1 bbeditor-top)", test_ads_bbeditor)
         self.check("Ads: indexes, hubs & ad-free pages", test_ads_indexes_and_hubs)
+        self.check("Mobile viewport & ad loading", test_mobile_loading)
 
         print(f"\nSummary: {self.passed} passed, {self.failed} failed")
         return 0 if self.failed == 0 else 1

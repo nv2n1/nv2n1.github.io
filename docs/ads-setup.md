@@ -67,6 +67,7 @@ EthicalAds' publisher policy requires **one ad per page** and prohibits showing 
 ## 4. Styling (`static/css/site.css`)
 
 - EthicalAds custom properties (`--ea-bgcolor`, `--ea-bgcolor-dark`, `--ea-color-link*`, `--ea-color-link-bold*`, `--ea-color-link-callout*`, `--ea-font-family`, `--ea-image-placement-width-horizontal`) match the site's light and dark color scheme (`prefers-color-scheme: dark` via the `.adaptive` class).
+- **CLS reservation:** `.ad-slot` reserves `min-height: 172px` on mobile (`< 480px`) and `min-height: 156px` at `>= 480px` desktop with vertical flex centering (`display: flex; flex-direction: column; justify-content: center;`) so content below does not jump downward when EthicalAds loads. Redundant outer `1em` top margin on `.ea-content` and bottom margin on `.ea-callout` are trimmed to `0`.
 - EthicalAds renders its own `"Ad by EthicalAds"` attribution, so the `"Advertisement"` micro-label is scoped strictly to `.ad-slot.ad-slot-adsense:not(.ad-empty)`.
 - `.ad-slot` stays excluded from Pagefind/search indexing patterns and centers the horizontal card with `max-width: 728px` on desktop.
 
